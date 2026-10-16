@@ -1,0 +1,53 @@
+# Imports and layers
+
+## Import order
+
+1. `From HoTT Require Import ...` lines, most general first
+   (`Basics Types`, then `HoTT.Classes...`, then specific spaces).
+2. `From Quince.<Subject> Require Import ...` lines, in dependency
+   order (the file's own layer last).
+3. Stdlib tactic-support imports, only from the allow-list below.
+4. `Import`, `Open Scope`, `Local Set` lines.
+
+Always `From X Require Import Y`, never a bare `Require Import Y`: the
+bare form resolves against the load path and can silently pick a
+different library. Use `Require Export` only in a file whose purpose is
+to re-export (a facade), and say so in its docstring.
+
+## Stdlib allow-list
+
+The library is compiled with `-noinit`, so Rocq's `Init` prelude is not
+loaded and Stdlib's notions of `eq`, `nat`, and `list` conflict with
+Coq-HoTT's. The only Stdlib modules a file may import are the ones the
+`ring` and `field` tactics need:
+
+```
+Setoid Morphisms Ring_theory Field_theory Ring Field InitialRing
+```
+
+The script rejects any other `From Stdlib Require`. To use another
+Stdlib module, first add it here with the reason, then to the script.
+
+## Layer order
+
+Lower layers never import higher ones. The script enforces the first
+three rows and the last.
+
+| Layer (directory) | May import from |
+| --- | --- |
+| `Reals/` | HoTT, Stdlib allow-list, `Reals/` |
+| `Combinatorics/` | HoTT, `Combinatorics/` |
+| `OrderTheory/` | HoTT, `OrderTheory/` |
+| `StatsBook/` | HoTT, `Reals/`, `StatsBook/` |
+| `Experiments/` | anything; nothing imports `Experiments/` |
+
+Add a row when adding a directory. A dependency that would create a
+cycle means the shared part belongs in a lower layer, not that the table
+needs an exception.
+
+## Why
+
+`-noinit` makes a wrong import an error at a distance: the file that
+imports Stdlib's `List` compiles, and the file three layers up that
+mixes HoTT and Stdlib `list` fails with a confusing unification error.
+Checking imports at the source is cheaper than debugging the consumer.

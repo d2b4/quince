@@ -1,0 +1,43 @@
+# AGENTS.md
+
+Guidance for coding agents working in Quince. `CLAUDE.md` is a symlink to
+this file.
+
+## What this is
+
+A library of proofs ported to homotopy type theory in Rocq. The library
+is `theories/` (namespace `Quince`). The rules it must satisfy are in
+`docs/standards/`; the way work is chosen and recorded is in
+`docs/process/`; the origin of every ported proof is in `docs/sources/`.
+
+## Start here
+
+- To build or check: `make`, then `make verify`. If `make` fails with a
+  missing `rocq`, run `make setup` first (it creates `./_opam`).
+- To add or change a proof: read `docs/standards/README.md` (the rules)
+  and `docs/process/porting-workflow.md` (the steps), then the file
+  headers in the directory you are changing.
+- To find where a theorem came from: `docs/sources/ledger.md`.
+- To compile one file:
+  `opam exec --switch=. -- rocq compile -Q theories Quince -noinit -indices-matter theories/<path>.v`
+
+## Rules that apply everywhere
+
+- Never import from `Stdlib` except the ring/field tactic modules listed
+  in `docs/standards/imports-and-layers.md`. The library is built with
+  `-noinit`; Stdlib's `Init` is not loaded.
+- Never commit `Admitted` to `main` without the `TODO: stuck` marker, and
+  never add an `Axiom` outside the files listed in
+  `scripts/check_standards.sh`.
+- Every new `.v` file needs a `(** ... *)` header with the source and
+  layer, and an entry in `_CoqProject` and in `docs/sources/ledger.md`.
+- Run `make verify` before handoff. It runs the toolchain pin check, the
+  full build, and `scripts/check_standards.sh`.
+- Do not edit `_opam/`, `Makefile.rocq`, or the lock file by hand. Change
+  `quince.opam`, then run `make setup` and `make lock`.
+
+## Interactive proving
+
+Prefer stepping through proofs with coq-lsp (installed in `./_opam`) over
+blind compile-edit cycles. The editor or MCP client must pick up
+`_CoqProject` from the repository root so `-noinit -indices-matter` apply.

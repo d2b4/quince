@@ -1,0 +1,34 @@
+opam-version: "2.0"
+name: "quince"
+version: "~dev"
+synopsis: "A library of proofs ported to homotopy type theory in Rocq"
+description: """
+Quince collects proofs imported from various sources (StatProofBook,
+UniMath, the HoTT Book, and others) and ports them to a single foundation:
+Coq-HoTT on the Rocq prover, compiled with -noinit -indices-matter.
+"""
+maintainer: "Dan Blick <github@d2b4.com>"
+authors: "Dan Blick"
+license: "MIT"
+homepage: "https://github.com/d2b4/quince"
+bug-reports: "https://github.com/d2b4/quince/issues"
+dev-repo: "git+https://github.com/d2b4/quince.git"
+
+depends: [
+  "ocaml" {= "5.2.1"}
+  "rocq-runtime" {= "9.1.1"}
+  "rocq-core" {= "9.1.1"}
+  "rocq-stdlib" {= "9.1.0"}
+  "coq-hott" {= "9.1"}
+  "coq-lsp" {= "0.2.5+9.1"}
+]
+
+pin-depends: [
+  [
+    "coq-hott.9.1"
+    "git+https://github.com/HoTT/Coq-HoTT.git#fd312335d7949eb2b29aa33ad8552d5f49018a32"
+  ]
+]
+
+build: [make "-j%{jobs}%"]
+install: [make "install"]

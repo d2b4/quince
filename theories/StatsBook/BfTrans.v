@@ -1,0 +1,19 @@
+(** Transitivity of Bayes Factors.
+    StatProofBook P163 (bf-trans).
+    BF_12 * BF_23 = BF_13, where BF_ij = p(y|m_i) / p(y|m_j). *)
+
+From HoTT Require Import Basics Types.
+From HoTT.Classes Require Import interfaces.canonical_names.
+From Quince.Reals Require Import Axioms Ring Order.
+
+Definition bayes_factor (py_m1 py_m2 : R) : R :=
+  py_m1 / py_m2.
+
+Theorem bf_trans : forall (py_m1 py_m2 py_m3 : R),
+  0 < py_m2 -> 0 < py_m3 ->
+  bayes_factor py_m1 py_m2 * bayes_factor py_m2 py_m3 =
+  bayes_factor py_m1 py_m3.
+Proof.
+  intros py_m1 py_m2 py_m3 H2 H3.
+  unfold bayes_factor. field_lra.
+Defined.

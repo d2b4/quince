@@ -1,0 +1,100 @@
+# Source ledger
+
+Where every file in `theories/` came from. One section per source; one
+row per file. Line counts are `wc -l` on 2026-10-16. Port kind:
+`mechanical` (imports and tactic names changed only), `adapted` (same
+proof shape with new helper lemmas), `reproved` (different proof),
+`original` (no upstream proof).
+
+The first 41 files were ported in an earlier, private experiment and
+moved here on 2026-10-16 under the `Quince` namespace.
+
+## StatProofBook
+
+- Upstream: <https://github.com/StatProofBook/StatProofBook.github.io>
+- License: CC BY-SA 4.0, stated in the repository README, read 2026-10-16.
+- Commit the first ports read from: `c93146bfb023d90e0f1037d48b88bf354e87494a`
+  (the commit the earlier experiment pinned).
+- Route: StatProofBook page, then a Rocq Stdlib proof written for the earlier
+  experiment and kept outside this repository, then the HoTT port. The "upstream lines"
+  column counts the Stdlib proof, which is the file the port translated.
+
+| StatProofBook ID | Quince file | Upstream lines | Quince lines | Port kind |
+| --- | --- | --- | --- | --- |
+| P163 (bf-trans) | `theories/StatsBook/BfTrans.v` | 21 | 20 | mechanical |
+| P119 (cov-corr) | `theories/StatsBook/CovCorr.v` | 19 | 17 | mechanical |
+| P158 (cov-ind) | `theories/StatsBook/CovInd.v` | 15 | 21 | mechanical |
+| P118 (cov-mean) | `theories/StatsBook/CovMean.v` | 21 | 23 | mechanical |
+| P353 (cov-symm) | `theories/StatsBook/CovSymm.v` | 14 | 16 | mechanical |
+| P352 (cov-var) | `theories/StatsBook/CovVar.v` | 14 | 16 | mechanical |
+| P53 (mean-lin) | `theories/StatsBook/MeanLin.v` | 25 | 23 | mechanical |
+| P55 (mean-mult) | `theories/StatsBook/MeanMult.v` | 26 | 70 | mechanical |
+| P52 (mean-nonneg) | `theories/StatsBook/MeanNonneg.v` | 15 | 17 | mechanical |
+| P167 (momcent-1st) | `theories/StatsBook/MomcentFirst.v` | 13 | 15 | mechanical |
+| P171 (momraw-1st) | `theories/StatsBook/MomrawFirst.v` | 17 | 19 | mechanical |
+| P247 (prob-add) | `theories/StatsBook/ProbAdd.v` | 15 | 34 | mechanical |
+| P245 (prob-comp) | `theories/StatsBook/ProbComp.v` | 13 | 34 | adapted |
+| P244 (prob-emp) | `theories/StatsBook/ProbEmp.v` | 15 | 27 | mechanical |
+| P242 (prob-exc) | `theories/StatsBook/ProbExc.v` | 15 | 27 | mechanical |
+| P249 (prob-exh) | `theories/StatsBook/ProbExh.v` | 21 | 23 | mechanical |
+| P319 (prob-exh2) | `theories/StatsBook/ProbExh2.v` | 14 | 16 | mechanical |
+| P241 (prob-ind) | `theories/StatsBook/ProbInd.v` | 25 | 29 | adapted |
+| P246 (prob-range) | `theories/StatsBook/ProbRange.v` | 16 | 23 | adapted |
+| P248 (prob-tot) | `theories/StatsBook/ProbTot.v` | 14 | 16 | mechanical |
+| (shared library) | `theories/StatsBook/StatsLibCov.v` | 16 | 18 | mechanical |
+| P130 (var-add) | `theories/StatsBook/VarAdd.v` | 17 | 19 | adapted |
+| P124 (var-const) | `theories/StatsBook/VarConst.v` | 14 | 16 | mechanical |
+| P126 (var-inv) | `theories/StatsBook/VarInv.v` | 14 | 16 | mechanical |
+| P104 (var-mean) | `theories/StatsBook/VarMean.v` | 20 | 24 | mechanical |
+| P127 (var-scal) | `theories/StatsBook/VarScal.v` | 14 | 15 | mechanical |
+| P128 (var-sum) | `theories/StatsBook/VarSum.v` | 15 | 17 | mechanical |
+
+The port-kind column was set by a text heuristic: a proof body that
+uses order lemmas, `Req` rewriting, `transport`, or case analysis is
+`adapted`; one that closes with `ring_paths`, `field_paths`, or
+`field_lra` alone is `mechanical`. Correct a row when you re-read the
+file.
+
+## UniMath
+
+- Upstream: <https://github.com/UniMath/UniMath>
+- License: the UniMath license (MIT-style: free use and redistribution
+  with the notice kept), `LICENSE.md` in the repository, read 2026-10-16.
+- Commit the ports read from: `5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94`
+  (the commit the earlier experiment pinned).
+- Route: translated by hand from UniMath's Coq into Coq-HoTT vocabulary;
+  the header of each file names the UniMath module and author.
+
+| UniMath module | Quince file | Upstream lines | Quince lines | Port kind |
+| --- | --- | --- | --- | --- |
+| UniMath.Combinatorics.Equivalence_Relations | `theories/Combinatorics/EquivRelClosure.v` | not measured | 68 | reproved |
+| UniMath.Combinatorics.GraphPaths | `theories/Combinatorics/GraphPaths.v` | not measured | 109 | reproved |
+| UniMath.OrderTheory.DCPOs.Core.Basics | `theories/OrderTheory/DCPOs.v` | not measured | 141 | reproved |
+| UniMath.OrderTheory.DCPOs.Core.DirectedSets | `theories/OrderTheory/DirectedSets.v` | not measured | 96 | reproved |
+| UniMath.OrderTheory.Lattice.Lattice | `theories/OrderTheory/Lattice.v` | not measured | 217 | reproved |
+| UniMath.OrderTheory.Preorders | `theories/OrderTheory/Preorders.v` | not measured | 138 | reproved |
+
+UniMath upstream line counts were not measured because the UniMath
+checkout is not present on the porting machine; fill them in from the
+pinned commit when next touched.
+
+## Original
+
+No upstream proof. `Reals/Axioms.v` follows the shape of Rocq Stdlib's
+`Raxioms.v` (an Archimedean ordered field declared axiomatically) but is
+written fresh against Coq-HoTT; `Ring.v` and `Order.v` are new.
+`Experiments/SpecEquiv.v` is a demonstration written for the HoTT
+experiment. `Reals/Construction/` is an unfinished attempt at
+constructive rationals using Coq-HoTT's `natpair_integers` and
+`field_of_fractions`.
+
+| Quince file | Lines | Note |
+| --- | --- | --- |
+| `theories/Smoke.v` | 16 | original |
+| `theories/Experiments/SpecEquiv.v` | 168 | original |
+| `theories/Reals/Axioms.v` | 199 | original |
+| `theories/Reals/Construction/Cauchy.v` | 58 | original |
+| `theories/Reals/Construction/QOrder.v` | 170 | original |
+| `theories/Reals/Construction/Rationals.v` | 72 | original |
+| `theories/Reals/Order.v` | 65 | original |
+| `theories/Reals/Ring.v` | 150 | original |

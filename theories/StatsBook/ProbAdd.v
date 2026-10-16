@@ -1,0 +1,33 @@
+(** Addition law of probability.
+    StatProofBook P247 (prob-add).
+    P(A union B) = P(A) + P(B) - P(A inter B).
+    From the third axiom of probability applied twice. *)
+
+From HoTT Require Import Basics Types.
+From HoTT.Classes Require Import interfaces.canonical_names.
+From Quince.Reals Require Import Axioms Ring Order.
+
+Theorem prob_add : forall P_A P_B P_AuB P_BmA P_AnB : R,
+  P_AuB = P_A + P_BmA ->
+  P_B = P_BmA + P_AnB ->
+  P_AuB = P_A + P_B - P_AnB.
+Proof.
+  intros P_A P_B P_AuB P_BmA P_AnB H1 H2.
+  (* H1: P_AuB = P_A + P_BmA, H2: P_B = P_BmA + P_AnB *)
+  (* Goal: P_AuB = P_A + P_B - P_AnB *)
+  (* P_AuB = P_A + P_BmA [H1]
+           = P_A + (P_B - P_AnB) [since P_BmA = P_B - P_AnB from H2]
+           = P_A + P_B - P_AnB [ring] *)
+  transitivity (P_A + P_BmA).
+  - exact H1.
+  - (* Need: P_BmA = P_B - P_AnB from H2: P_B = P_BmA + P_AnB *)
+    assert (H3 : P_BmA = P_B - P_AnB).
+    { transitivity (- P_AnB + (P_BmA + P_AnB)).
+      - ring_paths.
+      - transitivity (- P_AnB + P_B).
+        + exact (ap (fun w => - P_AnB + w) H2^).
+        + ring_paths. }
+    transitivity (P_A + (P_B - P_AnB)).
+    + exact (ap (fun w => P_A + w) H3).
+    + ring_paths.
+Defined.

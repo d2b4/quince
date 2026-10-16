@@ -1,0 +1,141 @@
+(** Directed-complete partial orders (DCPOs).
+
+    Translated from UniMath.OrderTheory.DCPOs.Core.Basics
+    (Tom de Jong) into the Coq-HoTT foundation.
+
+    A DCPO is a partial order where every directed family has a least
+    upper bound.  We define upper bounds, least upper bounds, the
+    DCPO property, and pointed DCPOs (with a least element).
+
+    Contents:
+    1. Upper bounds and least upper bounds
+    2. Uniqueness of least upper bounds
+    3. Directed completeness
+    4. Bundled DCPO type
+    5. Pointed DCPOs
+
+    Layer: OrderTheory.
+    Dependencies: DirectedSets, HoTT Basics/Types/Truncations. *)
+
+From HoTT Require Import Basics Types Truncations.Core.
+From Quince.OrderTheory Require Import DirectedSets.
+
+(** * 1. Upper bounds and least upper bounds *)
+
+Section UpperBounds.
+
+  Context `{Funext}.
+  Context {X : Type} (R : Relation X) `{!PreOrder R}.
+  Context `{forall x y, IsHProp (R x y)}.
+  Context {I : Type} (D : I -> X).
+
+  Definition is_upperbound (x : X) : Type :=
+    forall (i : I), R (D i) x.
+
+  Definition is_least_upperbound (x : X) : Type :=
+    is_upperbound x * (forall y, is_upperbound y -> R x y).
+
+  Global Instance ishprop_is_upperbound (x : X) : IsHProp (is_upperbound x).
+  Proof.
+    unfold is_upperbound. exact _.
+  Qed.
+
+  Global Instance ishprop_is_least_upperbound (x : X)
+    : IsHProp (is_least_upperbound x).
+  Proof.
+    unfold is_least_upperbound. exact _.
+  Qed.
+
+  Definition lub_is_ub {x : X} (Hx : is_least_upperbound x)
+    : is_upperbound x := fst Hx.
+
+  Definition lub_is_least {x : X} (Hx : is_least_upperbound x)
+      {y : X} (Hy : is_upperbound y) : R x y := snd Hx y Hy.
+
+End UpperBounds.
+
+Arguments is_upperbound {X} R {I} D x.
+Arguments is_least_upperbound {X} R {I} D x.
+Arguments lub_is_ub {X R I D x} Hx.
+Arguments lub_is_least {X R I D x} Hx {y} Hy.
+
+(** * 2. Uniqueness of least upper bounds *)
+
+Section LubUnique.
+
+  Context `{Funext}.
+  Context {X : Type} (R : Relation X) `{!PreOrder R}.
+  Context `{forall x y, IsHProp (R x y)}.
+  Context (antisymm : forall x y : X, R x y -> R y x -> x = y).
+  Context {I : Type} (D : I -> X).
+
+  Lemma eq_lub {x y : X}
+      (Hx : is_least_upperbound R D x)
+      (Hy : is_least_upperbound R D y)
+    : x = y.
+  Proof.
+    apply antisymm.
+    - exact (lub_is_least Hx (lub_is_ub Hy)).
+    - exact (lub_is_least Hy (lub_is_ub Hx)).
+  Defined.
+
+End LubUnique.
+
+(** The type of least upper bounds. *)
+Definition Lub {X : Type} (R : Relation X) {I : Type} (D : I -> X) : Type :=
+  { x : X & is_least_upperbound R D x }.
+
+Definition lub_element {X : Type} {R : Relation X} {I : Type}
+    {D : I -> X} (l : Lub R D) : X := l.1.
+
+Definition lub_property {X : Type} {R : Relation X} {I : Type}
+    {D : I -> X} (l : Lub R D) : is_least_upperbound R D l.1 := l.2.
+
+(** * 3. Directed completeness *)
+
+(** A partial order is directed-complete if every directed family
+    has a least upper bound. *)
+Definition is_dcpo `{Funext} {X : Type} (R : Relation X)
+    `{!PreOrder R} `{forall x y, IsHProp (R x y)} : Type :=
+  forall (I : Type) (D : I -> X),
+    is_directed R D -> Lub R D.
+
+(** * 4. Bundled DCPO type *)
+
+Section BundledDCPO.
+
+  Context `{Funext}.
+
+  Record DCPO := {
+    dcpo_carrier :> Type ;
+    dcpo_rel : Relation dcpo_carrier ;
+    dcpo_preorder : PreOrder dcpo_rel ;
+    dcpo_antisymm : forall x y, dcpo_rel x y -> dcpo_rel y x -> x = y ;
+    dcpo_mere_rel : forall x y, IsHProp (dcpo_rel x y) ;
+    dcpo_completeness : @is_dcpo H dcpo_carrier dcpo_rel dcpo_preorder
+                          dcpo_mere_rel
+  }.
+
+  Existing Instance dcpo_preorder.
+  Existing Instance dcpo_mere_rel.
+
+  (** The lub of a directed set in a DCPO. *)
+  Definition dcpo_lub {X : DCPO} (D : directed_set (dcpo_rel X)) : X :=
+    lub_element (dcpo_completeness X _ _ (ds_is_directed D)).
+
+  Definition dcpo_lub_is_least_ub {X : DCPO}
+      (D : directed_set (dcpo_rel X))
+    : is_least_upperbound (dcpo_rel X) (ds_map D) (dcpo_lub D) :=
+    lub_property (dcpo_completeness X _ _ (ds_is_directed D)).
+
+  (** * 5. Pointed DCPOs *)
+
+  (** A pointed DCPO has a least element. *)
+  Record PointedDCPO := {
+    pdcpo_dcpo :> DCPO ;
+    pdcpo_bottom : pdcpo_dcpo ;
+    pdcpo_is_bottom : forall x : pdcpo_dcpo,
+      dcpo_rel pdcpo_dcpo pdcpo_bottom x
+  }.
+
+End BundledDCPO.

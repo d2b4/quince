@@ -1,0 +1,26 @@
+# Naming
+
+**Files** are `PascalCase.v`, named after the subject or, for a single
+ported theorem, after the source's identifier in PascalCase
+(StatProofBook `var-mean` becomes `VarMean.v`).
+
+**Theorems and lemmas** are `snake_case` of the form
+`<object>_<property>`: `var_mean`, `concat_paths`, `lub_unique`. A
+single-theorem file names its main result after the file
+(`VarMean.v` proves `var_mean`). Helper lemmas that exist only to split
+a proof take the main name plus a suffix: `var_mean_expand`.
+
+**Definitions** are `snake_case` nouns: `variance`, `gpaths_of_length`.
+Records and classes are `PascalCase`: `SpecA`, `IsDirected`.
+
+**Hypothesis names** in sections follow Coq-HoTT: `` `{Funext} ``,
+`` `{Univalence} ``, `{X : Type}`, `(R : Relation X)`. Ask for `Funext`
+or `Univalence` only in the section that uses it, not at file level.
+
+**Notation** stays inside a declared scope (`R_scope` for the reals) and
+is opened per file, never globally.
+
+**Why:** a reader should be able to guess the lemma name from the
+statement, and the file name from the source identifier, without a
+search. These are the conventions the ported files already follow; the
+rule records them so new files match.

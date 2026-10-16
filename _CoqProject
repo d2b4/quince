@@ -1,0 +1,44 @@
+-Q theories Quince
+-arg -noinit
+-arg -indices-matter
+theories/Combinatorics/EquivRelClosure.v
+theories/Combinatorics/GraphPaths.v
+theories/Experiments/SpecEquiv.v
+theories/OrderTheory/DCPOs.v
+theories/OrderTheory/DirectedSets.v
+theories/OrderTheory/Lattice.v
+theories/OrderTheory/Preorders.v
+theories/Reals/Axioms.v
+theories/Reals/Construction/Cauchy.v
+theories/Reals/Construction/QOrder.v
+theories/Reals/Construction/Rationals.v
+theories/Reals/Order.v
+theories/Reals/Ring.v
+theories/Smoke.v
+theories/StatsBook/BfTrans.v
+theories/StatsBook/CovCorr.v
+theories/StatsBook/CovInd.v
+theories/StatsBook/CovMean.v
+theories/StatsBook/CovSymm.v
+theories/StatsBook/CovVar.v
+theories/StatsBook/MeanLin.v
+theories/StatsBook/MeanMult.v
+theories/StatsBook/MeanNonneg.v
+theories/StatsBook/MomcentFirst.v
+theories/StatsBook/MomrawFirst.v
+theories/StatsBook/ProbAdd.v
+theories/StatsBook/ProbComp.v
+theories/StatsBook/ProbEmp.v
+theories/StatsBook/ProbExc.v
+theories/StatsBook/ProbExh.v
+theories/StatsBook/ProbExh2.v
+theories/StatsBook/ProbInd.v
+theories/StatsBook/ProbRange.v
+theories/StatsBook/ProbTot.v
+theories/StatsBook/StatsLibCov.v
+theories/StatsBook/VarAdd.v
+theories/StatsBook/VarConst.v
+theories/StatsBook/VarInv.v
+theories/StatsBook/VarMean.v
+theories/StatsBook/VarScal.v
+theories/StatsBook/VarSum.v

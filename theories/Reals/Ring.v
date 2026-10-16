@@ -1,0 +1,150 @@
+(** Registration of R as a ring and field for Rocq's ring/field tactics.
+
+    Key finding: Stdlib's Ring_theory, Field_theory, Ring, and Field modules
+    CAN be imported under -noinit. The ring and field tactics work with our
+    axiomatic R via a Prop-valued equality wrapper (Req).
+
+    The bridge works as follows:
+    - Req : R -> R -> Prop   (Prop-valued, needed by Stdlib's ring/field)
+    - paths : R -> R -> Type (HoTT's identity type, used in all proofs)
+    - paths_Req : paths -> Req (always valid: Type -> Prop)
+    - Req_paths : Req -> paths (axiom: safe because R is an hSet)
+
+    Proof workflow:
+    - For Req goals: use ring/field directly
+    - For paths goals: use ring_paths/field_paths (apply Req_paths first) *)
+
+From HoTT Require Import Basics Types.
+From HoTT.Classes Require Import interfaces.canonical_names.
+From Quince.Reals Require Import Axioms.
+
+From Stdlib Require Import Setoid Morphisms.
+From Stdlib Require Import Ring_theory Field_theory Ring Field InitialRing.
+
+(** *** Prop-valued equality for R *)
+
+Inductive Req : R -> R -> Prop :=
+  | Req_refl : forall x, Req x x.
+
+Lemma paths_Req (x y : R) : x = y -> Req x y.
+Proof. intros []. constructor. Defined.
+
+(** Safe axiom: R is an hSet, so all paths are mere propositions.
+    This bridges HoTT's Type-valued paths with Prop-valued Req. *)
+Axiom Req_paths : forall x y : R, Req x y -> x = y.
+
+Lemma Req_sym : forall x y, Req x y -> Req y x.
+Proof.
+  intros x y H. apply paths_Req. symmetry. exact (Req_paths _ _ H).
+Defined.
+
+Lemma Req_trans : forall x y z, Req x y -> Req y z -> Req x z.
+Proof.
+  intros x y z H1 H2. apply paths_Req.
+  exact (Req_paths _ _ H1 @ Req_paths _ _ H2).
+Defined.
+
+#[export] Instance Req_Equivalence : Equivalence Req :=
+  Build_Equivalence _ Req_refl Req_sym Req_trans.
+
+(** *** Setoid morphisms for operations *)
+
+#[export] Instance Rplus_Proper : Proper (Req ==> Req ==> Req) plus.
+Proof.
+  intros ?? Hx ?? Hy. apply paths_Req.
+  exact (ap (fun w => w + _) (Req_paths _ _ Hx) @
+         ap (fun w => _ + w) (Req_paths _ _ Hy)).
+Defined.
+
+#[export] Instance Rmult_Proper : Proper (Req ==> Req ==> Req) mult.
+Proof.
+  intros ?? Hx ?? Hy. apply paths_Req.
+  exact (ap (fun w => w * _) (Req_paths _ _ Hx) @
+         ap (fun w => _ * w) (Req_paths _ _ Hy)).
+Defined.
+
+#[export] Instance Ropp_Proper : Proper (Req ==> Req) negate.
+Proof.
+  intros ?? H. apply paths_Req. exact (ap negate (Req_paths _ _ H)).
+Defined.
+
+#[export] Instance Rinv_Proper : Proper (Req ==> Req) dec_recip.
+Proof.
+  intros ?? H. apply paths_Req. exact (ap dec_recip (Req_paths _ _ H)).
+Defined.
+
+(** *** Derived lemmas *)
+
+Lemma Rmult_plus_distr_r : forall x y z : R, (x + y) * z = x * z + y * z.
+Proof.
+  intros. exact (Rmult_comm _ z @ Rmult_plus_distr_l z x y @
+                 ap (fun w => w + _) (Rmult_comm z x) @
+                 ap (fun w => _ + w) (Rmult_comm z y)).
+Defined.
+
+Lemma Rinv_l_left : forall x : R, x <> 0 -> (/ x) * x = 1.
+Proof. intros x H. exact (Rmult_comm (/ x) x @ Rinv_l x H). Defined.
+
+(** *** Bridge HoTT Empty <-> Stdlib False *)
+
+Definition Empty_False : Empty -> Logic.False :=
+  fun e => match e with end.
+Definition False_Empty : Logic.False -> Empty :=
+  fun f => match f with end.
+
+(** *** Ring registration *)
+
+Lemma R_ring_theory :
+  ring_theory 0 1 plus mult (fun x y => plus x (negate y)) negate Req.
+Proof.
+  constructor.
+  - intro x. apply paths_Req. exact (Rplus_0_l x).
+  - intros x y. apply paths_Req. exact (Rplus_comm x y).
+  - intros x y z. apply paths_Req. exact (Rplus_assoc x y z).
+  - intro x. apply paths_Req. exact (Rmult_1_l x).
+  - intros x y. apply paths_Req. exact (Rmult_comm x y).
+  - intros x y z. apply paths_Req. exact (Rmult_assoc x y z).
+  - intros x y z. apply paths_Req. exact (Rmult_plus_distr_r x y z).
+  - intros x y. apply Req_refl.
+  - intro x. apply paths_Req. exact (Rplus_opp_r x).
+Defined.
+
+Add Ring R_ring : R_ring_theory.
+
+(** *** Field registration *)
+
+Lemma Req_1_neq_0 : Logic.not (Req 1 0).
+Proof. intro H. exact (Empty_False (R1_neq_R0 (Req_paths _ _ H))). Defined.
+
+Lemma R_field_theory :
+  field_theory 0 1 plus mult (fun x y => plus x (negate y)) negate
+               (fun x y => mult x (dec_recip y)) dec_recip Req.
+Proof.
+  constructor.
+  - exact R_ring_theory.
+  - exact Req_1_neq_0.
+  - intros x y. apply Req_refl.
+  - intros x H. apply paths_Req. apply Rinv_l_left.
+    intro Hp. exact (False_Empty (H (paths_Req _ _ Hp))).
+Defined.
+
+Add Field R_field : R_field_theory.
+
+(** *** Convenience tactics *)
+
+(** Solve a paths (=) goal using the ring tactic. *)
+Ltac ring_paths := apply Req_paths; ring.
+
+(** Solve a paths (=) goal using the field tactic.
+    Non-zero side conditions remain as Req goals. *)
+Ltac field_paths := apply Req_paths; field.
+
+(** *** Order-to-Req utilities *)
+
+(** Strict inequality implies Req-disequality (for field side conditions). *)
+Lemma Rlt_Req_neq : forall x y : R, x < y -> Logic.not (Req y x).
+Proof.
+  intros x y Hlt Heq.
+  pose proof (Req_paths _ _ Heq) as Hp.
+  exact (Empty_False (Rlt_irrefl x (transport (Rlt x) Hp Hlt))).
+Defined.

@@ -1,0 +1,33 @@
+(** Probability of the complement.
+    StatProofBook P245 (prob-comp).
+    P(Ac) = 1 - P(A). *)
+
+From HoTT Require Import Basics Types.
+From HoTT.Classes Require Import interfaces.canonical_names.
+From Quince.Reals Require Import Axioms Ring Order.
+From Stdlib Require Import Setoid Morphisms Ring Field.
+
+Theorem prob_comp : forall P_A P_Ac : R,
+  P_A + P_Ac = 1 ->
+  P_Ac = 1 - P_A.
+Proof.
+  intros P_A P_Ac H.
+  (* Rewrite H as P_Ac = 1 - P_A by subtracting P_A *)
+  apply Req_paths.
+  apply paths_Req in H.
+  (* From H: Req (P_A + P_Ac) 1, derive Req P_Ac (1 - P_A).
+     Equivalently: Req (P_Ac - (1 - P_A)) 0, which ring can verify
+     given that (P_A + P_Ac) - 1 = 0 from H. *)
+  assert (Hsub : Req (P_A + P_Ac - 1) 0).
+  { rewrite H. ring. }
+  (* Now: P_Ac - (1 - P_A) = P_A + P_Ac - 1 = 0, so P_Ac = 1 - P_A *)
+  assert (Hgoal : Req (P_Ac - (1 - P_A)) 0).
+  { assert (Heq : Req (P_Ac - (1 - P_A)) (P_A + P_Ac - 1)) by ring.
+    rewrite Heq. exact Hsub. }
+  (* From Req (P_Ac - (1 - P_A)) 0, deduce Req P_Ac (1 - P_A) *)
+  assert (Hfinal : Req (P_Ac - (1 - P_A) + (1 - P_A)) (0 + (1 - P_A))).
+  { rewrite Hgoal. ring. }
+  assert (Hlhs : Req (P_Ac - (1 - P_A) + (1 - P_A)) P_Ac) by ring.
+  assert (Hrhs : Req (0 + (1 - P_A)) (1 - P_A)) by ring.
+  rewrite Hlhs in Hfinal. rewrite Hrhs in Hfinal. exact Hfinal.
+Defined.

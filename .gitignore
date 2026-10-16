@@ -1,0 +1,22 @@
+# Project-local OPAM switch
+/_opam
+
+# Generated build rules
+/Makefile.rocq
+/Makefile.rocq.conf
+/.Makefile.rocq.d
+/.lia.cache
+/.nia.cache
+
+# Rocq build outputs
+*.vo
+*.vos
+*.vok
+*.glob
+*.aux
+.*.aux
+.coqdeps.d
+
+# Editor and tool state
+.claude/settings.local.json
+.vscode/

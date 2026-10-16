@@ -1,0 +1,17 @@
+(** Common definitions for covariance, variance, and correlation. *)
+
+From HoTT Require Import Basics Types.
+From HoTT.Classes Require Import interfaces.canonical_names.
+From Quince.Reals Require Import Axioms Ring.
+
+(** Covariance via partition: Cov(X,Y) = E[XY] - E[X]*E[Y]. *)
+Definition cov (E_XY E_X E_Y : R) : R :=
+  E_XY - E_X * E_Y.
+
+(** Variance: Var(X) = E[X^2] - (E[X])^2. *)
+Definition variance (E_X2 E_X : R) : R :=
+  E_X2 - E_X * E_X.
+
+(** Correlation coefficient: rho(X,Y) = Cov(X,Y) / (sigma_X * sigma_Y). *)
+Definition correlation (Cov_XY sigma_X sigma_Y : R) : R :=
+  Cov_XY / (sigma_X * sigma_Y).

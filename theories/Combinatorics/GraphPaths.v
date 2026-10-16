@@ -1,0 +1,109 @@
+(** Graph paths: paths of edges in a directed graph.
+
+    Translated from UniMath.Combinatorics.GraphPaths (Floris van Doorn, 2017)
+    into the Coq-HoTT foundation.
+
+    A graph has a vertex type V and an edge type E : V -> V -> Type.
+    We define paths (finite sequences of composable edges), an induction
+    principle, concatenation, reversal, and the symmetric closure of
+    an edge relation.
+
+    Layer: Combinatorics (self-contained).
+    Dependencies: HoTT Basics, Types. *)
+
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+
+(** * Symmetric graphs *)
+
+Definition IsSymmetric {V : Type} (E : V -> V -> Type) : Type :=
+  forall u v, E u v <~> E v u.
+
+(** * Paths of fixed length *)
+
+Fixpoint gpaths_of_length {V : Type} (E : V -> V -> Type)
+    (v w : V) (n : nat) {struct n} : Type :=
+  match n with
+  | O => v = w
+  | S n' => { u : V & prod (E v u) (gpaths_of_length E u w n') }
+  end.
+
+(** * Graph paths (existentially quantified length) *)
+
+Definition gpaths {V : Type} (E : V -> V -> Type) (v w : V) : Type :=
+  { n : nat & gpaths_of_length E v w n }.
+
+Definition gnil {V : Type} {E : V -> V -> Type} (v : V)
+  : gpaths E v v :=
+  (O; idpath v).
+
+Definition gcons {V : Type} {E : V -> V -> Type} {u v w : V}
+    (e : E u v) (p : gpaths E v w) : gpaths E u w :=
+  (S p.1; (v; pair e p.2)).
+
+(** * Induction principle *)
+
+Lemma gpaths_ind {V : Type} {E : V -> V -> Type} {w : V}
+    (P : forall {u}, gpaths E u w -> Type)
+    (Hnil : P (gnil w))
+    (Hcons : forall {u v} (e : E u v) (p : gpaths E v w),
+             P p -> P (gcons e p))
+    {u : V} (p : gpaths E u w) : P p.
+Proof.
+  destruct p as [n p]. revert u p. induction n as [|n IH].
+  - intros u p. destruct p. exact Hnil.
+  - intros u p. destruct p as [v [e p]].
+    apply (Hcons _ _ e (n; p)). apply IH.
+Defined.
+
+(** * Right fold *)
+
+Definition gfoldr {V : Type} {E : V -> V -> Type} {w : V}
+    {B : V -> Type} (f : forall u v, E u v -> B v -> B u)
+    (b : B w) {u : V} (p : gpaths E u w) : B u.
+Proof.
+  revert u p. apply (@gpaths_ind V E w (fun u _ => B u)).
+  - exact b.
+  - intros u' v' e _ b'. exact (f u' v' e b').
+Defined.
+
+(** * Concatenation *)
+
+Definition gconcat {V : Type} {E : V -> V -> Type} {u v w : V}
+    (p : gpaths E u v) (q : gpaths E v w) : gpaths E u w :=
+  gfoldr (fun u' v' e acc => gcons e acc) q p.
+
+(** * Append a single edge *)
+
+Definition gappend {V : Type} {E : V -> V -> Type} {u v w : V}
+    (p : gpaths E u v) (e : E v w) : gpaths E u w :=
+  gconcat p (gcons e (gnil w)).
+
+(** * Reverse a path in a symmetric graph *)
+
+Definition greverse {V : Type} {E : V -> V -> Type}
+    (H : IsSymmetric E) {u v : V} (p : gpaths E u v)
+  : gpaths E v u.
+Proof.
+  revert u p. apply gpaths_ind.
+  - exact (gnil _).
+  - intros u u' e _ q. exact (gappend q (H u u' e)).
+Defined.
+
+(** * Symmetric closure *)
+
+Definition symmetric_closure {V : Type} (E : V -> V -> Type)
+    (u v : V) : Type :=
+  E u v + E v u.
+
+Definition issymmetric_symmetric_closure {V : Type}
+    (E : V -> V -> Type)
+  : IsSymmetric (symmetric_closure E).
+Proof.
+  intros u v. apply equiv_sum_symm.
+Defined.
+
+(** Reverse a path in the symmetric closure. *)
+Definition greverse_in_closure {V : Type} {E : V -> V -> Type}
+    {u v : V} (p : gpaths (symmetric_closure E) u v)
+  : gpaths (symmetric_closure E) v u :=
+  greverse (issymmetric_symmetric_closure E) p.
