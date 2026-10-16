@@ -67,16 +67,26 @@ file.
 
 | UniMath module | Quince file | Upstream lines | Quince lines | Port kind |
 | --- | --- | --- | --- | --- |
-| UniMath.Combinatorics.Equivalence_Relations | `theories/Combinatorics/EquivRelClosure.v` | not measured | 68 | reproved |
-| UniMath.Combinatorics.GraphPaths | `theories/Combinatorics/GraphPaths.v` | not measured | 109 | reproved |
-| UniMath.OrderTheory.DCPOs.Core.Basics | `theories/OrderTheory/DCPOs.v` | not measured | 141 | reproved |
-| UniMath.OrderTheory.DCPOs.Core.DirectedSets | `theories/OrderTheory/DirectedSets.v` | not measured | 96 | reproved |
-| UniMath.OrderTheory.Lattice.Lattice | `theories/OrderTheory/Lattice.v` | not measured | 217 | reproved |
-| UniMath.OrderTheory.Preorders | `theories/OrderTheory/Preorders.v` | not measured | 138 | reproved |
+| UniMath.Combinatorics.Equivalence_Relations | `theories/Combinatorics/EquivRelClosure.v` | 35 | 68 | reproved |
+| UniMath.Combinatorics.GraphPaths | `theories/Combinatorics/GraphPaths.v` | 79 | 109 | reproved |
+| UniMath.Combinatorics.BoundedSearch | `theories/Combinatorics/BoundedSearch.v` | 124 | 105 | adapted (minimality truncated, no Funext; Coq-HoTT has its own port, HoTT.Misc.BoundedSearch) |
+| UniMath.OrderTheory.DCPOs.Core.Basics | `theories/OrderTheory/DCPOs.v` | 413 | 145 | reproved |
+| UniMath.OrderTheory.DCPOs.Core.DirectedSets | `theories/OrderTheory/DirectedSets.v` | 310 | 96 | reproved |
+| UniMath.OrderTheory.DCPOs.Core.WayBelow | `theories/OrderTheory/WayBelow.v` | 194 | 133 | mechanical |
+| UniMath.OrderTheory.Lattice.Lattice | `theories/OrderTheory/Lattice.v` | 1612 | 226 | reproved (partial: core laws, derived order, dual lattice) |
+| UniMath.OrderTheory.Lattice.Bounded | `theories/OrderTheory/BoundedLattice.v` | 55 | 111 | adapted (record instead of sigma; Bool instance added) |
+| UniMath.OrderTheory.Lattice.Lattice (`hProp_lattice`) and Lattice.Bounded (`hProp_bounded_lattice`) | `theories/OrderTheory/HPropLattice.v` | 55 | 123 | reproved (under Univalence) |
+| UniMath.OrderTheory.Lattice.Complement | `theories/OrderTheory/Complement.v` | 35 | 83 | mechanical |
+| UniMath.OrderTheory.Lattice.Distributive | `theories/OrderTheory/DistributiveLattice.v` | 109 | 127 | adapted (dual laws proved directly) |
+| UniMath.OrderTheory.Lattice.Boolean | `theories/OrderTheory/BooleanAlgebra.v` | 83 | 99 | adapted (aborted Heyting lemma dropped; double complement added) |
+| UniMath.OrderTheory.Preorders | `theories/OrderTheory/Preorders.v` | 132 | 138 | reproved |
 
-UniMath upstream line counts were not measured because the UniMath
-checkout is not present on the porting machine; fill them in from the
-pinned commit when next touched.
+Upstream line counts are `wc -l` of the module at the pinned commit;
+the hProp row counts the Bounded module it completes. The 2026-10-16
+batch (BoundedSearch, WayBelow, Bounded, Complement, Distributive,
+Boolean) ported without any stuck proof; Complement and WayBelow were
+mechanical, the rest needed small helper lemmas or a record in place
+of an upstream sigma type.
 
 ## Original
 

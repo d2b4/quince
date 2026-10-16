@@ -36,8 +36,8 @@ source. The exact versions live in `quince.opam` and `quince.opam.locked`.
 | --- | --- | --- |
 | `theories/Reals/` | Axiomatic Archimedean ordered field, ring/field tactic bridge, order lemmas, partial constructive rationals | Original, following Rocq Stdlib's axiomatization |
 | `theories/StatsBook/` | 27 elementary probability and statistics theorems | StatProofBook |
-| `theories/Combinatorics/` | Graph paths, equivalence-relation closure | UniMath |
-| `theories/OrderTheory/` | Preorders, directed sets, DCPOs, lattices | UniMath |
+| `theories/Combinatorics/` | Graph paths, equivalence-relation closure, bounded search | UniMath |
+| `theories/OrderTheory/` | Preorders, directed sets, DCPOs and the way-below relation, lattices through Boolean algebras | UniMath |
 | `theories/Experiments/` | Theorem transport between equivalent specifications | Original |
 
 See `docs/sources/ledger.md` for exact upstream commits and licenses.

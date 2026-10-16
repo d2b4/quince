@@ -139,3 +139,7 @@ Section BundledDCPO.
   }.
 
 End BundledDCPO.
+
+(** The order of a DCPO is a preorder and a mere relation, also
+    outside the section above. *)
+Existing Instances dcpo_preorder dcpo_mere_rel.

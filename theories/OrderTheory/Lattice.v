@@ -15,6 +15,7 @@
     2. Accessor lemmas (idempotence, etc.)
     3. Derived partial order [lattice_le]
     4. Meet/join interaction with the order
+    5. The dual lattice
 
     Layer: OrderTheory.
     Dependencies: HoTT Basics, Types. *)
@@ -215,3 +216,11 @@ Section LatticeOrderProperties.
   Defined.
 
 End LatticeOrderProperties.
+
+(** * 5. The dual lattice *)
+
+(** Swapping meet and join gives a lattice again. *)
+Definition dual_lattice (L : Lattice) : Lattice :=
+  Build_Lattice L _ lattice_join lattice_meet
+    (join_assoc L) (join_comm L) (meet_assoc L) (meet_comm L)
+    (join_absorb L) (meet_absorb L).
