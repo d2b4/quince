@@ -74,6 +74,8 @@ file.
 | --- | --- | --- | --- | --- |
 | UniMath.Combinatorics.Equivalence_Relations | `theories/Combinatorics/EquivRelClosure.v` | 35 | 68 | reproved |
 | UniMath.Combinatorics.GraphPaths | `theories/Combinatorics/GraphPaths.v` | 79 | 109 | reproved |
+| UniMath.Combinatorics.Maybe | `theories/Combinatorics/Maybe.v` | 43 | 73 | mechanical |
+| UniMath.Combinatorics.DecSet | `theories/Combinatorics/DecSet.v` | 18 | 41 | adapted (record over DecidablePaths; Bool instance added) |
 | UniMath.Combinatorics.BoundedSearch | `theories/Combinatorics/BoundedSearch.v` | 124 | 105 | adapted (minimality truncated, no Funext; Coq-HoTT has its own port, HoTT.Misc.BoundedSearch) |
 | UniMath.OrderTheory.DCPOs.Core.Basics | `theories/OrderTheory/DCPOs.v` | 413 | 208 | reproved |
 | UniMath.OrderTheory.DCPOs.Core.DirectedSets | `theories/OrderTheory/DirectedSets.v` | 310 | 191 | reproved |
@@ -101,6 +103,9 @@ file.
 | UniMath.OrderTheory.DCPOs.Core.CoordinateContinuity | `theories/OrderTheory/CoordinateContinuity.v` | 93 | 79 | reproved (by antisymmetry, not through Fubini) |
 | UniMath.OrderTheory.DCPOs.Core.ScottTopology (sections 1-5, 7, 8) and ScottContinuous (section 8) | `theories/OrderTheory/ScottTopology.v` | 491 | 192 | adapted (section 6 needs the unported Continuous module) |
 | UniMath.OrderTheory.DCPOs.Core.ScottTopology (section 9) | `theories/OrderTheory/ScottOpenSets.v` | 491 | 113 | mechanical |
+| UniMath.OrderTheory.DCPOs.Examples.Exponentials | `theories/OrderTheory/ExponentialDCPO.v` | 356 | 208 | adapted (constant-directed-set lemmas replaced by the cofinality lemma) |
+| UniMath.OrderTheory.DCPOs.Core.IntrinsicApartness (sections 1-6, non-continuous parts) and ScottContinuous (section 9) | `theories/OrderTheory/IntrinsicApartness.v` | 254 | 124 | mechanical (continuous-DCPO characterisations need the unported Continuous module) |
+| UniMath.OrderTheory.DCPOs.FixpointTheorems.LeastFixpoint (section 3) | `theories/OrderTheory/LeastFixpointMap.v` | 251 | 104 | adapted (cofinality lemma instead of pointwise rewriting) |
 
 Upstream line counts are `wc -l` of the module at the pinned commit;
 the hProp row counts the Bounded module it completes, and a row naming
@@ -116,7 +121,9 @@ accessors to DCPOs.v, which WayBelow.v now uses. The third 2026-10-16
 batch (Discrete, Equalizers, BinaryProducts, Products, Fubini,
 CoordinateContinuity, ScottTopology split in two) had no stuck proof;
 it added the product order and `prod_directed_set` to DirectedSets.v
-and the lub-is-a-proposition and cofinality lemmas to DCPOs.v.
+and the lub-is-a-proposition and cofinality lemmas to DCPOs.v. The
+fourth 2026-10-16 batch (Exponentials, IntrinsicApartness, LeastFixpoint
+section 3, Maybe, DecSet) had no stuck proof and no helper changes.
 
 ## Original
 

@@ -2,8 +2,10 @@
 -arg -noinit
 -arg -indices-matter
 theories/Combinatorics/BoundedSearch.v
+theories/Combinatorics/DecSet.v
 theories/Combinatorics/EquivRelClosure.v
 theories/Combinatorics/GraphPaths.v
+theories/Combinatorics/Maybe.v
 theories/Experiments/SpecEquiv.v
 theories/OrderTheory/BooleanAlgebra.v
 theories/OrderTheory/BoundedLattice.v
@@ -15,13 +17,16 @@ theories/OrderTheory/DirectedSets.v
 theories/OrderTheory/DiscreteDCPO.v
 theories/OrderTheory/DistributiveLattice.v
 theories/OrderTheory/EqualizerDCPO.v
+theories/OrderTheory/ExponentialDCPO.v
 theories/OrderTheory/FixpointDCPO.v
 theories/OrderTheory/Fubini.v
 theories/OrderTheory/HPropDCPO.v
 theories/OrderTheory/HPropLattice.v
 theories/OrderTheory/Heyting.v
+theories/OrderTheory/IntrinsicApartness.v
 theories/OrderTheory/Lattice.v
 theories/OrderTheory/LeastFixpoint.v
+theories/OrderTheory/LeastFixpointMap.v
 theories/OrderTheory/Preorders.v
 theories/OrderTheory/ProductDCPO.v
 theories/OrderTheory/ScottContinuous.v
