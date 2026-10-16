@@ -12,6 +12,8 @@
     3. Precomposition with a monotone map
     4. Constant directed sets
     5. Chains indexed by the natural numbers [nat_directed_set]
+    6. The product order and products of directed sets
+       [prod_directed_set]
 
     Layer: OrderTheory.
     Dependencies: HoTT Basics, Types, Truncations, Spaces.Nat.
@@ -130,3 +132,60 @@ Section NatChain.
     Build_directed_set nat D is_directed_nat_chain.
 
 End NatChain.
+
+(** * 6. The product order and products of directed sets *)
+
+(** The componentwise order on a product of two preorders. *)
+Definition prod_rel {X Y : Type} (RX : Relation X) (RY : Relation Y)
+  : Relation (X * Y) :=
+  fun a b => RX (fst a) (fst b) * RY (snd a) (snd b).
+
+Section ProdRel.
+
+  Context {X Y : Type} {RX : Relation X} {RY : Relation Y}.
+  Context `{!PreOrder RX} `{!PreOrder RY}.
+
+  Global Instance preorder_prod_rel : PreOrder (prod_rel RX RY).
+  Proof.
+    constructor.
+    - intro a. exact (reflexivity _, reflexivity _).
+    - intros a b c [p1 p2] [q1 q2].
+      exact (transitivity p1 q1, transitivity p2 q2).
+  Defined.
+
+  Global Instance ishprop_prod_rel
+      `{forall x y, IsHProp (RX x y)} `{forall x y, IsHProp (RY x y)}
+      (a b : X * Y) : IsHProp (prod_rel RX RY a b).
+  Proof.
+    unfold prod_rel. exact _.
+  Qed.
+
+End ProdRel.
+
+Section ProdDirected.
+
+  Context `{Funext}.
+  Context {X Y : Type} {RX : Relation X} {RY : Relation Y}.
+  Context `{!PreOrder RX} `{!PreOrder RY}.
+  Context `{forall x y, IsHProp (RX x y)} `{forall x y, IsHProp (RY x y)}.
+  Context (D1 : directed_set RX) (D2 : directed_set RY).
+
+  Lemma is_directed_prod
+    : is_directed (prod_rel RX RY)
+        (fun ij : ds_index D1 * ds_index D2 =>
+           (ds_map D1 (fst ij), ds_map D2 (snd ij))).
+  Proof.
+    split.
+    - refine (Trunc_rec _ (ds_inhabited D1)). intro i.
+      refine (Trunc_rec _ (ds_inhabited D2)). intro j.
+      exact (tr (i, j)).
+    - intros [i1 j1] [i2 j2].
+      refine (Trunc_rec _ (ds_upper D1 i1 i2)). intros [k [p1 p2]].
+      refine (Trunc_rec _ (ds_upper D2 j1 j2)). intros [l [q1 q2]].
+      apply tr. exact ((k, l); ((p1, q1), (p2, q2))).
+  Qed.
+
+  Definition prod_directed_set : directed_set (prod_rel RX RY) :=
+    Build_directed_set _ _ is_directed_prod.
+
+End ProdDirected.

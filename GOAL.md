@@ -28,4 +28,7 @@ One line per landed batch: date, source, files, commit.
   BoundedSearch), no stuck proofs. Commit `b62c0d3`.
 - 2026-10-16: UniMath, 8 files (ScottContinuous, ScottContinuousMaps,
   UnitDCPO, HPropDCPO, SubDCPO, FixpointDCPO, LeastFixpoint, Heyting),
-  no stuck proofs. Commit `5b44872`.
+  no stuck proofs. Commit `b35f37c`.
+- 2026-10-16: UniMath, 8 files (ProductDCPO, DiscreteDCPO, EqualizerDCPO,
+  DepProductDCPO, Fubini, CoordinateContinuity, ScottTopology,
+  ScottOpenSets), no stuck proofs. Commit `COMMIT_HASH`.

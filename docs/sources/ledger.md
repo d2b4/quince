@@ -75,8 +75,8 @@ file.
 | UniMath.Combinatorics.Equivalence_Relations | `theories/Combinatorics/EquivRelClosure.v` | 35 | 68 | reproved |
 | UniMath.Combinatorics.GraphPaths | `theories/Combinatorics/GraphPaths.v` | 79 | 109 | reproved |
 | UniMath.Combinatorics.BoundedSearch | `theories/Combinatorics/BoundedSearch.v` | 124 | 105 | adapted (minimality truncated, no Funext; Coq-HoTT has its own port, HoTT.Misc.BoundedSearch) |
-| UniMath.OrderTheory.DCPOs.Core.Basics | `theories/OrderTheory/DCPOs.v` | 413 | 186 | reproved |
-| UniMath.OrderTheory.DCPOs.Core.DirectedSets | `theories/OrderTheory/DirectedSets.v` | 310 | 132 | reproved |
+| UniMath.OrderTheory.DCPOs.Core.Basics | `theories/OrderTheory/DCPOs.v` | 413 | 208 | reproved |
+| UniMath.OrderTheory.DCPOs.Core.DirectedSets | `theories/OrderTheory/DirectedSets.v` | 310 | 191 | reproved |
 | UniMath.OrderTheory.DCPOs.Core.WayBelow | `theories/OrderTheory/WayBelow.v` | 194 | 129 | mechanical |
 | UniMath.OrderTheory.Lattice.Lattice | `theories/OrderTheory/Lattice.v` | 1612 | 226 | reproved (partial: core laws, derived order, dual lattice) |
 | UniMath.OrderTheory.Lattice.Bounded | `theories/OrderTheory/BoundedLattice.v` | 55 | 111 | adapted (record instead of sigma; Bool instance added) |
@@ -93,6 +93,14 @@ file.
 | UniMath.OrderTheory.DCPOs.Examples.Fixpoints | `theories/OrderTheory/FixpointDCPO.v` | 60 | 55 | mechanical |
 | UniMath.OrderTheory.DCPOs.FixpointTheorems.LeastFixpoint (sections 1-2) | `theories/OrderTheory/LeastFixpoint.v` | 251 | 88 | mechanical (section 3 needs the unported exponentials of DCPOs) |
 | UniMath.OrderTheory.Lattice.Heyting | `theories/OrderTheory/Heyting.v` | 30 | 148 | adapted (uniqueness, Bool and Boolean-algebra exponentials added) |
+| UniMath.OrderTheory.DCPOs.Examples.Discrete (sections 1-3) | `theories/OrderTheory/DiscreteDCPO.v` | 323 | 111 | adapted (basis section needs the unported Basis module) |
+| UniMath.OrderTheory.DCPOs.Examples.Equalizers | `theories/OrderTheory/EqualizerDCPO.v` | 216 | 114 | reproved (as a sub-DCPO) |
+| UniMath.OrderTheory.DCPOs.Examples.BinaryProducts (sections 1-7) | `theories/OrderTheory/ProductDCPO.v` | 939 | 219 | adapted (sections 8-10 need Basis, ScottTopology section 6, Maximal) |
+| UniMath.OrderTheory.DCPOs.Examples.Products | `theories/OrderTheory/DepProductDCPO.v` | 252 | 179 | adapted (cofinality lemma replaces pointwise lub rewriting) |
+| UniMath.OrderTheory.DCPOs.Core.FubiniTheorem | `theories/OrderTheory/Fubini.v` | 240 | 155 | reproved (swap for a pair of directed sets proved directly) |
+| UniMath.OrderTheory.DCPOs.Core.CoordinateContinuity | `theories/OrderTheory/CoordinateContinuity.v` | 93 | 79 | reproved (by antisymmetry, not through Fubini) |
+| UniMath.OrderTheory.DCPOs.Core.ScottTopology (sections 1-5, 7, 8) and ScottContinuous (section 8) | `theories/OrderTheory/ScottTopology.v` | 491 | 192 | adapted (section 6 needs the unported Continuous module) |
+| UniMath.OrderTheory.DCPOs.Core.ScottTopology (section 9) | `theories/OrderTheory/ScottOpenSets.v` | 491 | 113 | mechanical |
 
 Upstream line counts are `wc -l` of the module at the pinned commit;
 the hProp row counts the Bounded module it completes, and a row naming
@@ -104,7 +112,11 @@ of an upstream sigma type. The second 2026-10-16 batch (ScottContinuous
 split in two, Unit, Propositions, SubDCPO, Fixpoints, LeastFixpoint,
 Heyting) also had no stuck proof; it added `nat_directed_set` to
 DirectedSets.v and the set-ness lemma, the `⊑` notation, and lub
-accessors to DCPOs.v, which WayBelow.v now uses.
+accessors to DCPOs.v, which WayBelow.v now uses. The third 2026-10-16
+batch (Discrete, Equalizers, BinaryProducts, Products, Fubini,
+CoordinateContinuity, ScottTopology split in two) had no stuck proof;
+it added the product order and `prod_directed_set` to DirectedSets.v
+and the lub-is-a-proposition and cofinality lemmas to DCPOs.v.
 
 ## Original
 

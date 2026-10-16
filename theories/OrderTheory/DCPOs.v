@@ -14,7 +14,8 @@
     4. Bundled DCPO type
     5. Pointed DCPOs
     6. The carrier of a DCPO is a set; the order notation [⊑];
-       accessors for the lub [le_dcpo_lub], [dcpo_lub_le]
+       accessors for the lub [le_dcpo_lub], [dcpo_lub_le], and
+       cofinality lemmas [dcpo_lub_eq_cofinal]
 
     Layer: OrderTheory.
     Dependencies: DirectedSets, HoTT Basics/Types/Truncations,
@@ -84,6 +85,14 @@ Section LubUnique.
     - exact (lub_is_least Hx (lub_is_ub Hy)).
     - exact (lub_is_least Hy (lub_is_ub Hx)).
   Defined.
+
+  (** In a partial order, the type of least upper bounds is a mere
+      proposition. *)
+  Global Instance ishprop_lub_sig : IsHProp { x : X & is_least_upperbound R D x }.
+  Proof.
+    apply hprop_allpath. intros [x Hx] [y Hy].
+    apply path_sigma_hprop. exact (eq_lub Hx Hy).
+  Qed.
 
 End LubUnique.
 
@@ -182,5 +191,18 @@ Section LubAccessors.
 
   Definition eq_to_le_dcpo {x y : X} (p : x = y) : dcpo_rel X x y :=
     transport (dcpo_rel X x) p (reflexivity x).
+
+  (** Suprema are monotone along cofinal maps of index types, and
+      equal when the families are mutually cofinal. *)
+  Definition dcpo_lub_le_cofinal {D D' : directed_set (dcpo_rel X)}
+      (c : forall i, { j : ds_index D' & dcpo_rel X (ds_map D i) (ds_map D' j) })
+    : dcpo_rel X (dcpo_lub D) (dcpo_lub D') :=
+    dcpo_lub_le D (fun i => transitivity (c i).2 (le_dcpo_lub D' (c i).1)).
+
+  Definition dcpo_lub_eq_cofinal {D D' : directed_set (dcpo_rel X)}
+      (c : forall i, { j : ds_index D' & dcpo_rel X (ds_map D i) (ds_map D' j) })
+      (c' : forall j, { i : ds_index D & dcpo_rel X (ds_map D' j) (ds_map D i) })
+    : dcpo_lub D = dcpo_lub D' :=
+    dcpo_antisymm X _ _ (dcpo_lub_le_cofinal c) (dcpo_lub_le_cofinal c').
 
 End LubAccessors.

@@ -16,8 +16,9 @@ maintain status columns.
   85 Stdlib proofs kept outside the repository, judged mechanical by the
   original experiment).
 - 2026-10-16: Next UniMath batch candidates, by what they unlock:
-  `Combinatorics.Lists` (411), `OrderTheory.DCPOs.Examples.BinaryProducts`
-  (939, needed before Exponentials and the rest of LeastFixpoint),
-  `OrderTheory.DCPOs.Core.ScottTopology` (491, unlocks ScottContinuous
-  sections 8-9), `OrderTheory.DCPOs.Basis.Basis` (620, unlocks the
-  basis sections of the Unit and Discrete examples).
+  `OrderTheory.DCPOs.Examples.Exponentials` (356, unlocks LeastFixpoint
+  section 3 and BinaryProducts section 9), `OrderTheory.DCPOs.Basis.Basis`
+  (620) with `Basis.Continuous` (541, unlock the basis sections of the
+  Unit, Discrete and BinaryProducts examples and ScottTopology section
+  6), `OrderTheory.DCPOs.Core.IntrinsicApartness` (254, unlocks
+  ScottContinuous section 9), `Combinatorics.Lists` (411).
