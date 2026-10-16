@@ -31,4 +31,4 @@ One line per landed batch: date, source, files, commit.
   no stuck proofs. Commit `b35f37c`.
 - 2026-10-16: UniMath, 8 files (ProductDCPO, DiscreteDCPO, EqualizerDCPO,
   DepProductDCPO, Fubini, CoordinateContinuity, ScottTopology,
-  ScottOpenSets), no stuck proofs. Commit `COMMIT_HASH`.
+  ScottOpenSets), no stuck proofs. Commit `aca0616`.
