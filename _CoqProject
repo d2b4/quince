@@ -11,9 +11,17 @@ theories/OrderTheory/Complement.v
 theories/OrderTheory/DCPOs.v
 theories/OrderTheory/DirectedSets.v
 theories/OrderTheory/DistributiveLattice.v
+theories/OrderTheory/FixpointDCPO.v
+theories/OrderTheory/HPropDCPO.v
 theories/OrderTheory/HPropLattice.v
+theories/OrderTheory/Heyting.v
 theories/OrderTheory/Lattice.v
+theories/OrderTheory/LeastFixpoint.v
 theories/OrderTheory/Preorders.v
+theories/OrderTheory/ScottContinuous.v
+theories/OrderTheory/ScottContinuousMaps.v
+theories/OrderTheory/SubDCPO.v
+theories/OrderTheory/UnitDCPO.v
 theories/OrderTheory/WayBelow.v
 theories/Reals/Axioms.v
 theories/Reals/Construction/Cauchy.v

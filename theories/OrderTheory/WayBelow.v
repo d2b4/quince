@@ -23,10 +23,7 @@
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.OrderTheory Require Import DirectedSets DCPOs.
 
-Declare Scope dcpo_scope.
 Local Open Scope dcpo_scope.
-
-Notation "x ⊑ y" := (dcpo_rel _ x y) (at level 70) : dcpo_scope.
 
 (** * 1. Definition of the way-below relation *)
 
@@ -57,10 +54,6 @@ Section PropertiesOfWayBelow.
   Definition way_below_elem {x y : X} (p : x ≪ y)
       (D : directed_set (dcpo_rel X)) (HD : y ⊑ dcpo_lub D)
     : merely { i : ds_index D & x ⊑ ds_map D i } := p D HD.
-
-  (** Every element of a directed set is below its supremum. *)
-  Definition le_dcpo_lub (D : directed_set (dcpo_rel X)) (i : ds_index D)
-    : ds_map D i ⊑ dcpo_lub D := lub_is_ub (dcpo_lub_is_least_ub D) i.
 
   (** * 2. Transitivity of the way-below relation *)
 

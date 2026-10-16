@@ -13,14 +13,17 @@
     3. Directed completeness
     4. Bundled DCPO type
     5. Pointed DCPOs
+    6. The carrier of a DCPO is a set; the order notation [⊑];
+       accessors for the lub [le_dcpo_lub], [dcpo_lub_le]
 
     Layer: OrderTheory.
-    Dependencies: DirectedSets, HoTT Basics/Types/Truncations.
+    Dependencies: DirectedSets, HoTT Basics/Types/Truncations,
+    Universes.HSet.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core.
+From HoTT Require Import Basics Types Truncations.Core Universes.HSet.
 From Quince.OrderTheory Require Import DirectedSets.
 
 (** * 1. Upper bounds and least upper bounds *)
@@ -146,3 +149,38 @@ End BundledDCPO.
 (** The order of a DCPO is a preorder and a mere relation, also
     outside the section above. *)
 Existing Instances dcpo_preorder dcpo_mere_rel.
+
+(** * 6. The carrier of a DCPO is a set; the order notation *)
+
+(** Upstream takes the carrier to be an hSet; here it follows from the
+    order being a reflexive, antisymmetric mere relation. *)
+Global Instance ishset_dcpo `{Funext} (X : DCPO) : IsHSet X.
+Proof.
+  snapply (ishset_hrel_subpaths (R := fun x y => dcpo_rel X x y * dcpo_rel X y x)).
+  - intro x. exact (reflexivity x, reflexivity x).
+  - exact _.
+  - intros x y [p q]. exact (dcpo_antisymm X x y p q).
+Qed.
+
+Declare Scope dcpo_scope.
+
+Notation "x ⊑ y" := (dcpo_rel _ x y) (at level 70) : dcpo_scope.
+
+Section LubAccessors.
+
+  Context `{Funext} {X : DCPO}.
+
+  (** Every element of a directed set is below its supremum. *)
+  Definition le_dcpo_lub (D : directed_set (dcpo_rel X)) (i : ds_index D)
+    : dcpo_rel X (ds_map D i) (dcpo_lub D) :=
+    lub_is_ub (dcpo_lub_is_least_ub D) i.
+
+  (** The supremum is below every upper bound. *)
+  Definition dcpo_lub_le (D : directed_set (dcpo_rel X)) {y : X}
+      (Hy : forall i, dcpo_rel X (ds_map D i) y) : dcpo_rel X (dcpo_lub D) y :=
+    lub_is_least (dcpo_lub_is_least_ub D) Hy.
+
+  Definition eq_to_le_dcpo {x y : X} (p : x = y) : dcpo_rel X x y :=
+    transport (dcpo_rel X x) p (reflexivity x).
+
+End LubAccessors.

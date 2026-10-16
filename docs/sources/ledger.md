@@ -75,23 +75,36 @@ file.
 | UniMath.Combinatorics.Equivalence_Relations | `theories/Combinatorics/EquivRelClosure.v` | 35 | 68 | reproved |
 | UniMath.Combinatorics.GraphPaths | `theories/Combinatorics/GraphPaths.v` | 79 | 109 | reproved |
 | UniMath.Combinatorics.BoundedSearch | `theories/Combinatorics/BoundedSearch.v` | 124 | 105 | adapted (minimality truncated, no Funext; Coq-HoTT has its own port, HoTT.Misc.BoundedSearch) |
-| UniMath.OrderTheory.DCPOs.Core.Basics | `theories/OrderTheory/DCPOs.v` | 413 | 145 | reproved |
-| UniMath.OrderTheory.DCPOs.Core.DirectedSets | `theories/OrderTheory/DirectedSets.v` | 310 | 96 | reproved |
-| UniMath.OrderTheory.DCPOs.Core.WayBelow | `theories/OrderTheory/WayBelow.v` | 194 | 133 | mechanical |
+| UniMath.OrderTheory.DCPOs.Core.Basics | `theories/OrderTheory/DCPOs.v` | 413 | 186 | reproved |
+| UniMath.OrderTheory.DCPOs.Core.DirectedSets | `theories/OrderTheory/DirectedSets.v` | 310 | 132 | reproved |
+| UniMath.OrderTheory.DCPOs.Core.WayBelow | `theories/OrderTheory/WayBelow.v` | 194 | 129 | mechanical |
 | UniMath.OrderTheory.Lattice.Lattice | `theories/OrderTheory/Lattice.v` | 1612 | 226 | reproved (partial: core laws, derived order, dual lattice) |
 | UniMath.OrderTheory.Lattice.Bounded | `theories/OrderTheory/BoundedLattice.v` | 55 | 111 | adapted (record instead of sigma; Bool instance added) |
 | UniMath.OrderTheory.Lattice.Lattice (`hProp_lattice`) and Lattice.Bounded (`hProp_bounded_lattice`) | `theories/OrderTheory/HPropLattice.v` | 55 | 123 | reproved (under Univalence) |
 | UniMath.OrderTheory.Lattice.Complement | `theories/OrderTheory/Complement.v` | 35 | 83 | mechanical |
 | UniMath.OrderTheory.Lattice.Distributive | `theories/OrderTheory/DistributiveLattice.v` | 109 | 127 | adapted (dual laws proved directly) |
-| UniMath.OrderTheory.Lattice.Boolean | `theories/OrderTheory/BooleanAlgebra.v` | 83 | 99 | adapted (aborted Heyting lemma dropped; double complement added) |
+| UniMath.OrderTheory.Lattice.Boolean | `theories/OrderTheory/BooleanAlgebra.v` | 83 | 99 | adapted (double complement added; the aborted Heyting lemma is proved in Heyting.v) |
 | UniMath.OrderTheory.Preorders | `theories/OrderTheory/Preorders.v` | 132 | 138 | reproved |
+| UniMath.OrderTheory.DCPOs.Core.ScottContinuous (sections 1-3) | `theories/OrderTheory/ScottContinuous.v` | 619 | 188 | adapted (is_monotone defined here; structure-identity, Scott-topology and apartness sections not ported) |
+| UniMath.OrderTheory.DCPOs.Core.ScottContinuous (sections 5-7) | `theories/OrderTheory/ScottContinuousMaps.v` | 619 | 172 | adapted (record instead of sigma) |
+| UniMath.OrderTheory.DCPOs.Examples.Unit (sections 1-4) | `theories/OrderTheory/UnitDCPO.v` | 149 | 96 | mechanical (basis section needs the unported Basis module) |
+| UniMath.OrderTheory.DCPOs.Examples.Propositions | `theories/OrderTheory/HPropDCPO.v` | 82 | 92 | mechanical (under Univalence) |
+| UniMath.OrderTheory.DCPOs.Examples.SubDCPO | `theories/OrderTheory/SubDCPO.v` | 132 | 95 | adapted (reuses sub_rel from Preorders) |
+| UniMath.OrderTheory.DCPOs.Examples.Fixpoints | `theories/OrderTheory/FixpointDCPO.v` | 60 | 55 | mechanical |
+| UniMath.OrderTheory.DCPOs.FixpointTheorems.LeastFixpoint (sections 1-2) | `theories/OrderTheory/LeastFixpoint.v` | 251 | 88 | mechanical (section 3 needs the unported exponentials of DCPOs) |
+| UniMath.OrderTheory.Lattice.Heyting | `theories/OrderTheory/Heyting.v` | 30 | 148 | adapted (uniqueness, Bool and Boolean-algebra exponentials added) |
 
 Upstream line counts are `wc -l` of the module at the pinned commit;
-the hProp row counts the Bounded module it completes. The 2026-10-16
+the hProp row counts the Bounded module it completes, and a row naming
+sections counts the whole module. The 2026-10-16
 batch (BoundedSearch, WayBelow, Bounded, Complement, Distributive,
 Boolean) ported without any stuck proof; Complement and WayBelow were
 mechanical, the rest needed small helper lemmas or a record in place
-of an upstream sigma type.
+of an upstream sigma type. The second 2026-10-16 batch (ScottContinuous
+split in two, Unit, Propositions, SubDCPO, Fixpoints, LeastFixpoint,
+Heyting) also had no stuck proof; it added `nat_directed_set` to
+DirectedSets.v and the set-ness lemma, the `⊑` notation, and lub
+accessors to DCPOs.v, which WayBelow.v now uses.
 
 ## Original
 

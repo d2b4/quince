@@ -26,3 +26,6 @@ One line per landed batch: date, source, files, commit.
 - 2026-10-16: UniMath, 7 files (BoundedLattice, HPropLattice,
   Complement, DistributiveLattice, BooleanAlgebra, WayBelow,
   BoundedSearch), no stuck proofs. Commit `b62c0d3`.
+- 2026-10-16: UniMath, 8 files (ScottContinuous, ScottContinuousMaps,
+  UnitDCPO, HPropDCPO, SubDCPO, FixpointDCPO, LeastFixpoint, Heyting),
+  no stuck proofs. Commit `5b44872`.

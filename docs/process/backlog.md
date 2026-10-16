@@ -16,7 +16,8 @@ maintain status columns.
   85 Stdlib proofs kept outside the repository, judged mechanical by the
   original experiment).
 - 2026-10-16: Next UniMath batch candidates, by what they unlock:
-  `OrderTheory.DCPOs.Core.ScottContinuous` (619 upstream lines, needs
-  splitting into three or four files), `Combinatorics.Lists` (411),
-  `OrderTheory.Lattice.Heyting` (unblocks the Boolean-is-Heyting lemma
-  that upstream leaves aborted).
+  `Combinatorics.Lists` (411), `OrderTheory.DCPOs.Examples.BinaryProducts`
+  (939, needed before Exponentials and the rest of LeastFixpoint),
+  `OrderTheory.DCPOs.Core.ScottTopology` (491, unlocks ScottContinuous
+  sections 8-9), `OrderTheory.DCPOs.Basis.Basis` (620, unlocks the
+  basis sections of the Unit and Discrete examples).

@@ -11,14 +11,15 @@
     2. Bundled directed sets [directed_set]
     3. Precomposition with a monotone map
     4. Constant directed sets
+    5. Chains indexed by the natural numbers [nat_directed_set]
 
     Layer: OrderTheory.
-    Dependencies: HoTT Basics, Types, Truncations.
+    Dependencies: HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core.
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 
 (** * 1. Directed families *)
 
@@ -97,3 +98,35 @@ Proof.
   - exact (tr tt).
   - intros _ _. apply tr. exact (tt; (reflexivity x, reflexivity x)).
 Defined.
+
+(** * 5. Chains indexed by the natural numbers *)
+
+(** A family D : nat -> X with D n ≤ D (n+1) is directed: i and j have
+    the common upper bound i + j. *)
+Section NatChain.
+
+  Context `{Funext}.
+  Context {X : Type} {R : Relation X} `{!PreOrder R}.
+  Context `{forall x y, IsHProp (R x y)}.
+  Context (D : nat -> X) (HD : forall n, R (D n) (D (S n))).
+
+  Lemma nat_chain_le_add (n m : nat) : R (D n) (D (n + m)).
+  Proof.
+    induction m as [|m IH].
+    - rewrite nat_add_zero_r. reflexivity.
+    - rewrite nat_add_succ_r. exact (transitivity IH (HD _)).
+  Qed.
+
+  Lemma is_directed_nat_chain : is_directed R D.
+  Proof.
+    split.
+    - exact (tr 0%nat).
+    - intros i j. apply tr. exists (i + j)%nat. split.
+      + apply nat_chain_le_add.
+      + rewrite nat_add_comm. apply nat_chain_le_add.
+  Qed.
+
+  Definition nat_directed_set : directed_set R :=
+    Build_directed_set nat D is_directed_nat_chain.
+
+End NatChain.

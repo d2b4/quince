@@ -1,0 +1,96 @@
+(** The unit DCPO: the one-point partial order, its pointed structure,
+    its universal property, and its way-below relation.
+
+    Translated from UniMath.OrderTheory.DCPOs.Examples.Unit
+    (Niels van der Weide), sections 1 to 4, into the Coq-HoTT
+    foundation.  Section 5 (a basis for the unit DCPO) needs the
+    unported Basis module.
+
+    Contents:
+    1. The unit DCPO [unit_dcpo]
+    2. The unit DCPO is pointed [unit_pdcpo]
+    3. The universal property: the map to the unit is Scott-continuous
+    4. Every element is way-below every element
+
+    Layer: OrderTheory.
+    Dependencies: DirectedSets, DCPOs, ScottContinuous,
+    ScottContinuousMaps, WayBelow, HoTT Basics, Types, Truncations.
+
+    License: UniMath license (MIT-style); the notice is kept verbatim in
+    docs/sources/licenses/UniMath.md. *)
+
+From HoTT Require Import Basics Types Truncations.Core.
+From Quince.OrderTheory Require Import
+  DirectedSets DCPOs ScottContinuous ScottContinuousMaps WayBelow.
+
+Local Open Scope dcpo_scope.
+
+(** * 1. The unit DCPO *)
+
+Section UnitDCPO.
+
+  Context `{Funext}.
+
+  Definition unit_rel : Relation Unit := fun _ _ => Unit.
+
+  Global Instance preorder_unit_rel : PreOrder unit_rel.
+  Proof.
+    constructor.
+    - intro x. exact tt.
+    - intros x y z _ _. exact tt.
+  Defined.
+
+  Global Instance ishprop_unit_rel (x y : Unit) : IsHProp (unit_rel x y).
+  Proof.
+    unfold unit_rel. exact _.
+  Qed.
+
+  Lemma is_dcpo_unit : is_dcpo unit_rel.
+  Proof.
+    intros I D HD.
+    exists tt. split.
+    - intro i. exact tt.
+    - intros y _. exact tt.
+  Defined.
+
+  Definition unit_dcpo : DCPO :=
+    Build_DCPO Unit unit_rel _
+      (fun x y _ _ => path_unit x y) _ is_dcpo_unit.
+
+  (** * 2. The unit DCPO is pointed *)
+
+  Definition unit_pdcpo : PointedDCPO :=
+    Build_PointedDCPO unit_dcpo tt (fun _ => tt).
+
+  (** * 3. The universal property *)
+
+  Lemma to_unit_is_scott_continuous (X : DCPO)
+    : is_scott_continuous (fun _ : X => (tt : unit_dcpo)).
+  Proof.
+    split.
+    - intros x y _. exact tt.
+    - intros I D HD x Hx. split.
+      + intro i. exact tt.
+      + intros y _. exact tt.
+  Qed.
+
+  Definition to_unit_scm (X : DCPO) : ScottContinuousMap X unit_dcpo :=
+    Build_ScottContinuousMap _ (to_unit_is_scott_continuous X).
+
+  (** Any two maps into the unit DCPO are equal. *)
+  Lemma scm_to_unit_unique {X : DCPO} (f : ScottContinuousMap X unit_dcpo)
+    : f = to_unit_scm X.
+  Proof.
+    apply path_scm. intro x. apply path_unit.
+  Qed.
+
+  (** * 4. The way-below relation *)
+
+  Lemma unit_dcpo_way_below (x y : unit_dcpo) : x ≪ y.
+  Proof.
+    intros D _.
+    refine (Trunc_rec _ (ds_inhabited D)).
+    intro i. apply tr. exact (i; tt).
+  Qed.
+
+End UnitDCPO.
