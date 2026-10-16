@@ -14,6 +14,7 @@ runs it.
 | How things are named | [naming.md](naming.md) | No |
 | How proofs are written and what may be assumed | [proofs.md](proofs.md) | Yes (Admitted, Axiom) |
 | What makes the repository portable | [portability.md](portability.md) | Partly (pins) |
+| Which licenses apply where, and the gate for new sources | [licensing.md](licensing.md) | Yes (header line, share-alike directories, notices) |
 
 When a rule and a ported source conflict, the rule wins inside
 `theories/`; the source's original form is recorded in

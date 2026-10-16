@@ -15,7 +15,10 @@
 
     Layer: OrderTheory.
     Dependencies: Lattice, BoundedLattice, HoTT Basics, Types,
-    Truncations, Universes.TruncType. *)
+    Truncations, Universes.TruncType.
+
+    License: UniMath license (MIT-style); the notice is kept verbatim in
+    docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType.
 From Quince.OrderTheory Require Import Lattice BoundedLattice.

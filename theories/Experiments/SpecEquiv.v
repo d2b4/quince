@@ -10,7 +10,9 @@
               forward(x) = W'x' (no separate bias)
 
     We prove the specs are equivalent (as types), then show that
-    a property proved about Spec A automatically holds for Spec B. *)
+    a property proved about Spec A automatically holds for Spec B.
+
+    License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From HoTT.Classes Require Import interfaces.canonical_names.

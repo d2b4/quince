@@ -12,7 +12,11 @@ moved here on 2026-10-16 under the `Quince` namespace.
 ## StatProofBook
 
 - Upstream: <https://github.com/StatProofBook/StatProofBook.github.io>
-- License: CC BY-SA 4.0, stated in the repository README, read 2026-10-16.
+- License: CC BY-SA 4.0, stated in the repository README, read 2026-10-16;
+  notice in `docs/sources/licenses/StatProofBook.md`. The ports are
+  treated as adaptations: `theories/StatsBook/` is CC BY-SA 4.0 with
+  its own `LICENSE`, and each file header attributes the page's author,
+  date, and URL.
 - Commit the first ports read from: `c93146bfb023d90e0f1037d48b88bf354e87494a`
   (the commit the earlier experiment pinned).
 - Route: StatProofBook page, then a Rocq Stdlib proof written for the earlier
@@ -59,7 +63,8 @@ file.
 
 - Upstream: <https://github.com/UniMath/UniMath>
 - License: the UniMath license (MIT-style: free use and redistribution
-  with the notice kept), `LICENSE.md` in the repository, read 2026-10-16.
+  with the notice kept), `LICENSE.md` in the repository, read 2026-10-16;
+  kept verbatim in `docs/sources/licenses/UniMath.md`.
 - Commit the ports read from: `5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94`
   (the commit the earlier experiment pinned).
 - Route: translated by hand from UniMath's Coq into Coq-HoTT vocabulary;

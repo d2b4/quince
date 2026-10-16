@@ -13,6 +13,8 @@ AXIOM_FILES=(
     theories/Reals/Ring.v
     theories/Reals/Construction/QOrder.v
 )
+# License names a file header may declare (standards: licensing.md).
+LICENSE_ALLOWED='MIT|CC BY-SA 4\.0|UniMath license|BSD 2-clause'
 # Stdlib modules that may be imported under -noinit (standards: imports-and-layers.md).
 STDLIB_ALLOWED='Setoid|Morphisms|Ring_theory|Field_theory|Ring|Field|InitialRing'
 
@@ -59,6 +61,28 @@ for f in "${VFILES[@]}"; do
 
     # No trailing whitespace.
     grep -nE '[[:space:]]+$' "$f" >/dev/null && report "$f has trailing whitespace"
+
+    # License line in the header, from the allow-list (standards: licensing.md).
+    hdr_end=$(grep -n -m1 '\*)' "$f" | cut -d: -f1)
+    if ! head -n "$hdr_end" "$f" | grep -qE "^ *License: ($LICENSE_ALLOWED)"; then
+        report "$f header has no 'License:' line naming one of: $LICENSE_ALLOWED"
+    fi
+
+    # Share-alike directories: every file carries that directory's license.
+    case "$f" in
+        theories/StatsBook/*)
+            head -n "$hdr_end" "$f" | grep -q 'License: CC BY-SA 4.0' ||
+                report "$f is in theories/StatsBook (CC BY-SA 4.0) but its header says otherwise"
+            ;;
+    esac
+done
+
+# Share-alike directories carry their own LICENSE file (standards: licensing.md).
+[ -f theories/StatsBook/LICENSE ] || report "theories/StatsBook/LICENSE is missing"
+
+# Every upstream license notice referenced from headers exists.
+for n in UniMath Coq-HoTT StatProofBook CC-BY-SA-4.0; do
+    ls docs/sources/licenses/"$n".* >/dev/null 2>&1 || report "docs/sources/licenses/$n.* is missing"
 done
 
 # Layer rule: nothing imports Quince.Experiments (standards: imports-and-layers.md).

@@ -1,6 +1,13 @@
 (** Probability of the complement.
     StatProofBook P245 (prob-comp).
-    P(Ac) = 1 - P(A). *)
+    P(Ac) = 1 - P(A).
+
+    Source: StatProofBook P245 (prob-comp), "Probability of the
+    complement", Joram Soch, 2021-07-30,
+    https://statproofbook.github.io/P/prob-comp.
+    License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
+    the stated theorem); see the LICENSE file in this directory and
+    docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
 From HoTT.Classes Require Import interfaces.canonical_names.

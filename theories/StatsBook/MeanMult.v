@@ -1,7 +1,14 @@
 (** (Non-)Multiplicativity of the expected value.
     StatProofBook P55 (mean-mult).
     Part 1: If X, Y independent, then E[XY] = E[X]*E[Y].
-    Part 2: Counterexample showing non-multiplicativity for dependent RVs. *)
+    Part 2: Counterexample showing non-multiplicativity for dependent RVs.
+
+    Source: StatProofBook P55 (mean-mult), "(Non-)Multiplicativity of
+    the expected value", Joram Soch, 2020-02-17,
+    https://statproofbook.github.io/P/mean-mult.
+    License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
+    the stated theorem); see the LICENSE file in this directory and
+    docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
 From HoTT.Classes Require Import interfaces.canonical_names.

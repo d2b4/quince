@@ -1,6 +1,13 @@
 (** Scaling of the variance upon multiplication with a constant.
     StatProofBook P127 (var-scal).
-    Var(aX) = a^2 * Var(X). *)
+    Var(aX) = a^2 * Var(X).
+
+    Source: StatProofBook P127 (var-scal), "Scaling of the variance upon
+    multiplication with a constant", Joram Soch, 2020-07-07,
+    https://statproofbook.github.io/P/var-scal.
+    License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
+    the stated theorem); see the LICENSE file in this directory and
+    docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
 From HoTT.Classes Require Import interfaces.canonical_names.

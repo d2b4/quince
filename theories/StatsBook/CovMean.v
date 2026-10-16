@@ -2,7 +2,14 @@
     StatProofBook P118 (cov-mean).
     Cov(X,Y) = E[XY] - E[X] * E[Y].
     Starting from the centered definition E[(X-mu_X)(Y-mu_Y)],
-    expand the product and apply linearity of expectation. *)
+    expand the product and apply linearity of expectation.
+
+    Source: StatProofBook P118 (cov-mean), "Partition of covariance into
+    expected values", Joram Soch, 2020-06-02,
+    https://statproofbook.github.io/P/cov-mean.
+    License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
+    the stated theorem); see the LICENSE file in this directory and
+    docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
 From HoTT.Classes Require Import interfaces.canonical_names.

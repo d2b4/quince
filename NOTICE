@@ -1,0 +1,14 @@
+This repository is MIT licensed (see LICENSE) except for the directory
+theories/StatsBook/, which is CC BY-SA 4.0 (see theories/StatsBook/LICENSE).
+
+It contains work derived from, or depending on, the following projects.
+The notices are kept verbatim under docs/sources/licenses/ and the
+per-file attribution is in each file header and in docs/sources/ledger.md.
+
+- UniMath (https://github.com/UniMath/UniMath), UniMath license:
+  docs/sources/licenses/UniMath.md
+- The Book of Statistical Proofs (https://statproofbook.github.io/),
+  CC BY-SA 4.0: docs/sources/licenses/StatProofBook.md and
+  docs/sources/licenses/CC-BY-SA-4.0.txt
+- Coq-HoTT (https://github.com/HoTT/Coq-HoTT), BSD 2-clause, build
+  dependency: docs/sources/licenses/Coq-HoTT.md

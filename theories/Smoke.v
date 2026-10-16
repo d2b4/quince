@@ -1,4 +1,6 @@
-(** Smoke test: verify Coq-HoTT is installed and usable. *)
+(** Smoke test: verify Coq-HoTT is installed and usable.
+
+    License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 

@@ -13,7 +13,10 @@
     4. Constant directed sets
 
     Layer: OrderTheory.
-    Dependencies: HoTT Basics, Types, Truncations. *)
+    Dependencies: HoTT Basics, Types, Truncations.
+
+    License: UniMath license (MIT-style); the notice is kept verbatim in
+    docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
 

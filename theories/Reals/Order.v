@@ -6,7 +6,9 @@
 
     This file provides:
     - Non-zero from strict inequality (field side conditions)
-    - Convenience tactics (lra_ring, solve_nonzero, field_lra) *)
+    - Convenience tactics (lra_ring, solve_nonzero, field_lra)
+
+    License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
 From HoTT.Classes Require Import interfaces.canonical_names.

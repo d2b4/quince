@@ -1,7 +1,14 @@
 (** Probability under mutual exclusivity.
     StatProofBook P242 (prob-exc).
     If A and B are mutually exclusive (P(A,B) = 0), then
-    P(A or B) = P(A) + P(B). *)
+    P(A or B) = P(A) + P(B).
+
+    Source: StatProofBook P242 (prob-exc), "Probability under mutual
+    exclusivity", Joram Soch, 2021-07-23,
+    https://statproofbook.github.io/P/prob-exc.
+    License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
+    the stated theorem); see the LICENSE file in this directory and
+    docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
 From HoTT.Classes Require Import interfaces.canonical_names.

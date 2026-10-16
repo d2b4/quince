@@ -8,9 +8,12 @@ because those port by translation of vocabulary alone.
 
 **Before porting anything from a new source:**
 
-1. Confirm the license permits derivative work and note what it
-   requires (attribution, share-alike). Record it in
-   `docs/sources/ledger.md` with the date and the URL checked.
+1. Pass the license gate in `docs/standards/licensing.md`: identify
+   the license, save its text under `docs/sources/licenses/`, confirm
+   it permits derivative work, list its obligations, and give a
+   share-alike source its own directory and `LICENSE`. Record all of
+   it in `docs/sources/ledger.md` with the date and the URL checked.
+   A source that fails the gate is not ported.
 2. Pin the upstream commit the port reads from. Record it in the ledger.
    Later ports from the same source may use a newer commit; each file's
    row says which.

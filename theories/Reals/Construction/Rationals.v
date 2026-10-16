@@ -2,7 +2,10 @@
 
     Pipeline: nat -> Z (natpair_integers) -> Q (FracField.F Z)
 
-    Funext and Univalence are required for the quotient construction. *)
+    Funext and Univalence are required for the quotient construction.
+
+    License: MIT (this repository's LICENSE). Original; builds on Coq-
+    HoTT's Classes library, which is imported, not copied. *)
 
 From HoTT Require Import Basics Types HIT.quotient.
 From HoTT.Classes Require Import interfaces.canonical_names.

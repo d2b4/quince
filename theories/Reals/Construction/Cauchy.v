@@ -31,7 +31,11 @@
       construction as a pattern.
 
     Reference: submodules/coq-hott/theories/Classes/implementations/
-    natpair_integers.v lines 492-700 (Zle, Zlt, order proofs). *)
+    natpair_integers.v lines 492-700 (Zle, Zlt, order proofs).
+
+    License: MIT (this repository's LICENSE). Original; the plan follows
+    Coq-HoTT's natpair_integers.v and premetric.v (BSD 2-clause, notice
+    kept in docs/sources/licenses/Coq-HoTT.md). *)
 
 From HoTT Require Import Basics Types HIT.quotient.
 From HoTT.Classes Require Import interfaces.canonical_names.

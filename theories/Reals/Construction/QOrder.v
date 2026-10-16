@@ -12,7 +12,11 @@
     Since Z has decidable order, we split into cases:
       if 0 < b*d then a*d ≤ c*b
       if b*d < 0 then c*b ≤ a*d
-    (b*d = 0 is impossible since b,d ≠ 0 and Z is an integral domain.) *)
+    (b*d = 0 is impossible since b,d ≠ 0 and Z is an integral domain.)
+
+    License: MIT (this repository's LICENSE). Original; the proof
+    structure follows Coq-HoTT's natpair_integers.v (BSD 2-clause,
+    notice kept in docs/sources/licenses/Coq-HoTT.md). *)
 
 From HoTT Require Import Basics Types TruncType HIT.quotient.
 From HoTT.Classes Require Import interfaces.canonical_names.

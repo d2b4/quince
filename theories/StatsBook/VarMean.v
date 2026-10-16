@@ -1,6 +1,13 @@
 (** Partition of variance into expected values.
     StatProofBook P104 (var-mean).
-    Var(X) = E[X^2] - E[X]^2. *)
+    Var(X) = E[X^2] - E[X]^2.
+
+    Source: StatProofBook P104 (var-mean), "Partition of variance into
+    expected values", Joram Soch, 2020-05-19,
+    https://statproofbook.github.io/P/var-mean.
+    License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
+    the stated theorem); see the LICENSE file in this directory and
+    docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
 From HoTT.Classes Require Import interfaces.canonical_names.

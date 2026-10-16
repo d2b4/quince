@@ -21,16 +21,20 @@ counts, and the port kind.
 
 ## License obligations
 
-- **BSD 2-clause** (Coq-HoTT): keep the copyright notice when copying
-  code; Quince imports Coq-HoTT rather than copying it.
-- **UniMath license** (MIT-style): the notice must accompany copies or
-  substantial portions. Translated files cite the module and author in
-  the header; that is the notice.
-- **CC BY-SA 4.0** (StatProofBook): attribution plus share-alike for
-  adaptations. The formal proofs are new work stating the same theorem;
-  the header cites the proof ID and the ledger links the page. If a
-  file ever reproduces StatProofBook prose, that file is CC BY-SA 4.0
-  and says so in its header.
+The rules are in `docs/standards/licensing.md`; this is how they show
+up in a file.
+
+- **UniMath** (MIT-style, notice required): the header's `License:`
+  line points at the verbatim notice in `docs/sources/licenses/`.
+- **StatProofBook** (CC BY-SA 4.0): the port is an adaptation. The
+  header's `Source:` line gives the proof ID, slug, title, author, date,
+  and page URL; the `License:` line says CC BY-SA 4.0 and points at the
+  directory `LICENSE`. The whole of `theories/StatsBook/` is under that
+  license.
+- **Coq-HoTT** (BSD 2-clause): imported, not copied. A file whose
+  proof follows a Coq-HoTT construction as a pattern says so in its
+  `License:` line and the notice is kept in `docs/sources/licenses/`.
+- **Original**: `License: MIT (this repository's LICENSE). Original.`
 
 Licenses were read on 2026-10-16 from the upstream repositories; the
-ledger carries the URLs.
+ledger and `docs/sources/licenses/` carry the URLs and texts.

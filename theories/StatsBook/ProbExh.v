@@ -2,7 +2,14 @@
     StatProofBook P249 (prob-exh).
     If B_1, ..., B_n are mutually exclusive and exhaustive,
     then sum P(B_i) = 1.
-    Modeled for a two-partition: P(B1) + P(B2) = 1. *)
+    Modeled for a two-partition: P(B1) + P(B2) = 1.
+
+    Source: StatProofBook P249 (prob-exh), "Probability of exhaustive
+    events", Joram Soch, 2021-08-08,
+    https://statproofbook.github.io/P/prob-exh.
+    License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
+    the stated theorem); see the LICENSE file in this directory and
+    docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
 From HoTT.Classes Require Import interfaces.canonical_names.

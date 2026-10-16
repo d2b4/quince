@@ -15,7 +15,10 @@
     5. Pointed DCPOs
 
     Layer: OrderTheory.
-    Dependencies: DirectedSets, HoTT Basics/Types/Truncations. *)
+    Dependencies: DirectedSets, HoTT Basics/Types/Truncations.
+
+    License: UniMath license (MIT-style); the notice is kept verbatim in
+    docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.OrderTheory Require Import DirectedSets.

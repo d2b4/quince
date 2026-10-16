@@ -9,7 +9,10 @@
     an edge relation.
 
     Layer: Combinatorics (self-contained).
-    Dependencies: HoTT Basics, Types. *)
+    Dependencies: HoTT Basics, Types.
+
+    License: UniMath license (MIT-style); the notice is kept verbatim in
+    docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 

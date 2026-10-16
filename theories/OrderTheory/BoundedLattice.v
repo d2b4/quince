@@ -15,7 +15,10 @@
     3. Bool as a bounded lattice
 
     Layer: OrderTheory.
-    Dependencies: Lattice, HoTT Basics, Types. *)
+    Dependencies: Lattice, HoTT Basics, Types.
+
+    License: UniMath license (MIT-style); the notice is kept verbatim in
+    docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types.
 From Quince.OrderTheory Require Import Lattice.

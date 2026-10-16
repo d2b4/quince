@@ -9,7 +9,10 @@
     relation.  The universal property (minimality) is proved.
 
     Layer: Combinatorics.
-    Dependencies: GraphPaths, HoTT Basics/Types/Truncations. *)
+    Dependencies: GraphPaths, HoTT Basics/Types/Truncations.
+
+    License: UniMath license (MIT-style); the notice is kept verbatim in
+    docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
 From HoTT.Classes Require Import interfaces.canonical_names.

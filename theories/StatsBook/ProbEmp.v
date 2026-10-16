@@ -2,7 +2,14 @@
     StatProofBook P244 (prob-emp).
     P(empty) = 0.
     From finite additivity: A and empty are disjoint, A ∪ empty = A,
-    so P(A) = P(A) + P(empty), hence P(empty) = 0. *)
+    so P(A) = P(A) + P(empty), hence P(empty) = 0.
+
+    Source: StatProofBook P244 (prob-emp), "Probability of the empty
+    set", Joram Soch, 2021-07-30,
+    https://statproofbook.github.io/P/prob-emp.
+    License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
+    the stated theorem); see the LICENSE file in this directory and
+    docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
 From HoTT.Classes Require Import interfaces.canonical_names.

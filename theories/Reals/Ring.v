@@ -12,7 +12,9 @@
 
     Proof workflow:
     - For Req goals: use ring/field directly
-    - For paths goals: use ring_paths/field_paths (apply Req_paths first) *)
+    - For paths goals: use ring_paths/field_paths (apply Req_paths first)
+
+    License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
 From HoTT.Classes Require Import interfaces.canonical_names.

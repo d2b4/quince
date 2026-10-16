@@ -1,7 +1,13 @@
 (** Law of total probability.
     StatProofBook P248 (prob-tot).
     For a 2-partition {B, Bc}: P(A) = P(A ∩ B) + P(A ∩ Bc).
-    Follows from A = (A∩B) ∪ (A∩Bc) disjoint and additivity. *)
+    Follows from A = (A∩B) ∪ (A∩Bc) disjoint and additivity.
+
+    Source: StatProofBook P248 (prob-tot), "Law of total probability",
+    Joram Soch, 2021-08-08, https://statproofbook.github.io/P/prob-tot.
+    License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
+    the stated theorem); see the LICENSE file in this directory and
+    docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
 From HoTT.Classes Require Import interfaces.canonical_names.

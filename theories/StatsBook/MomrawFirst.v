@@ -1,7 +1,14 @@
 (** First raw moment is mean.
     StatProofBook P171 (momraw-1st).
     mu'_1 = E[(X-0)^1] = E[X] = mu.
-    The first raw moment is the expected value by definition. *)
+    The first raw moment is the expected value by definition.
+
+    Source: StatProofBook P171 (momraw-1st), "The first raw moment
+    equals the mean", Joram Soch, 2020-10-08,
+    https://statproofbook.github.io/P/momraw-1st.
+    License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
+    the stated theorem); see the LICENSE file in this directory and
+    docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
 From HoTT.Classes Require Import interfaces.canonical_names.

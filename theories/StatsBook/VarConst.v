@@ -1,7 +1,14 @@
 (** Variance of constant is zero.
     StatProofBook P124 (var-const).
     Var(a) = 0 for any constant a.
-    Since E[a] = a and E[a^2] = a^2, Var = a^2 - a^2 = 0. *)
+    Since E[a] = a and E[a^2] = a^2, Var = a^2 - a^2 = 0.
+
+    Source: StatProofBook P124 (var-const), "Variance of constant is
+    zero", Joram Soch, 2020-06-27,
+    https://statproofbook.github.io/P/var-const.
+    License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
+    the stated theorem); see the LICENSE file in this directory and
+    docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
 From HoTT.Classes Require Import interfaces.canonical_names.

@@ -1,7 +1,14 @@
 (** Addition law of probability.
     StatProofBook P247 (prob-add).
     P(A union B) = P(A) + P(B) - P(A inter B).
-    From the third axiom of probability applied twice. *)
+    From the third axiom of probability applied twice.
+
+    Source: StatProofBook P247 (prob-add), "Addition law of
+    probability", Joram Soch, 2021-07-30,
+    https://statproofbook.github.io/P/prob-add.
+    License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
+    the stated theorem); see the LICENSE file in this directory and
+    docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
 From HoTT.Classes Require Import interfaces.canonical_names.

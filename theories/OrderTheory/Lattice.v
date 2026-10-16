@@ -18,7 +18,10 @@
     5. The dual lattice
 
     Layer: OrderTheory.
-    Dependencies: HoTT Basics, Types. *)
+    Dependencies: HoTT Basics, Types.
+
+    License: UniMath license (MIT-style); the notice is kept verbatim in
+    docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types.
 

@@ -44,5 +44,8 @@ See `docs/sources/ledger.md` for exact upstream commits and licenses.
 
 ## License
 
-MIT, see `LICENSE`. Ported material keeps its upstream license and
-attribution as recorded in `docs/sources/ledger.md`.
+MIT, see `LICENSE`, with one exception: `theories/StatsBook/` is
+CC BY-SA 4.0 because its proofs adapt StatProofBook, and carries its own
+`LICENSE`. Every file states its license in its header; upstream
+notices are kept verbatim in `docs/sources/licenses/` and listed in
+`NOTICE`. The rules are in `docs/standards/licensing.md`.

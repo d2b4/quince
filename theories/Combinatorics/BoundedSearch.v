@@ -15,7 +15,10 @@
     3. From mere existence to a witness [minimal_n]
 
     Layer: Combinatorics.
-    Dependencies: HoTT Basics, Types, Truncations, Spaces.Nat. *)
+    Dependencies: HoTT Basics, Types, Truncations, Spaces.Nat.
+
+    License: UniMath license (MIT-style); the notice is kept verbatim in
+    docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 

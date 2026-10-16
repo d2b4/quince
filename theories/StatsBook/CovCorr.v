@@ -1,6 +1,13 @@
 (** Relationship between covariance and correlation.
     StatProofBook P119 (cov-corr).
-    Cov(X,Y) = rho(X,Y) * sigma_X * sigma_Y. *)
+    Cov(X,Y) = rho(X,Y) * sigma_X * sigma_Y.
+
+    Source: StatProofBook P119 (cov-corr), "Relationship between
+    covariance and correlation", Joram Soch, 2020-06-02,
+    https://statproofbook.github.io/P/cov-corr.
+    License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
+    the stated theorem); see the LICENSE file in this directory and
+    docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
 From HoTT.Classes Require Import interfaces.canonical_names.

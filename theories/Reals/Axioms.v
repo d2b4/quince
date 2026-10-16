@@ -8,7 +8,11 @@
     it transparent and eliminates a large class of order axioms.
 
     Consistency will be validated in a later phase by constructing
-    Dedekind or Cauchy reals. *)
+    Dedekind or Cauchy reals.
+
+    License: MIT (this repository's LICENSE). Original: the axiom list
+    follows the shape of Rocq Stdlib's Raxioms.v but is written fresh
+    against Coq-HoTT. *)
 
 From HoTT Require Import Basics Types.
 From HoTT Require Import Spaces.Nat.Core.

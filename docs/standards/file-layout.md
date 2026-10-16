@@ -14,6 +14,8 @@ stating, in this order:
    (for example `P104 (var-mean)`).
 3. The layer (the `theories/` subdirectory) and the project files it
    depends on.
+4. A `License:` line naming the file's license and where its notice is
+   kept, per [licensing.md](licensing.md).
 
 Example:
 
@@ -24,7 +26,10 @@ Example:
     (Tom de Jong) into the Coq-HoTT foundation.
 
     Layer: OrderTheory.
-    Dependencies: DirectedSets, HoTT Basics/Types/Truncations. *)
+    Dependencies: DirectedSets, HoTT Basics/Types/Truncations.
+
+    License: UniMath license (MIT-style); the notice is kept verbatim in
+    docs/sources/licenses/UniMath.md. *)
 ```
 
 **Then imports, then content.** Imports come in the order given in

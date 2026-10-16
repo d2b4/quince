@@ -1,0 +1,18 @@
+The files in this directory are adaptations of theorems from The Book of
+Statistical Proofs (StatProofBook, https://statproofbook.github.io/),
+each formalized as a Rocq proof over the Coq-HoTT foundation. Each file
+names the page, its author, and the date in its header.
+
+StatProofBook content is licensed under the Creative Commons
+Attribution-ShareAlike 4.0 International Public License (CC BY-SA 4.0).
+As adaptations, the files in this directory are distributed under the
+same license, CC BY-SA 4.0, and not under the MIT license that covers
+the rest of this repository.
+
+- License text: ../../docs/sources/licenses/CC-BY-SA-4.0.txt, or
+  https://creativecommons.org/licenses/by-sa/4.0/legalcode
+- Upstream license statement and attribution notes:
+  ../../docs/sources/licenses/StatProofBook.md
+- Changes: the informal proofs were restated as machine-checked proofs
+  over an axiomatic real number type; see docs/sources/ledger.md for the
+  commit each port read from and the kind of change made.
