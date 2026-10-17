@@ -72,6 +72,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P246 (prob-range) | `theories/StatsBook/ProbRange.v` | 16 | 30 | adapted |
 | P248 (prob-tot) | `theories/StatsBook/ProbTot.v` | 14 | 22 | mechanical |
 | P440 (rsq-resvar) | `theories/StatsBook/RsqResvar.v` | 25 | 31 | mechanical |
+| P407 (skew-mean) | `theories/StatsBook/SkewMean.v` | 23 | 33 | mechanical |
 | (shared library) | `theories/StatsBook/StatsLibCov.v` | 16 | 24 | mechanical |
 | P130 (var-add) | `theories/StatsBook/VarAdd.v` | 17 | 26 | adapted |
 | P124 (var-const) | `theories/StatsBook/VarConst.v` | 14 | 23 | mechanical |
