@@ -106,6 +106,6 @@ nothing imports it.
 2. Section 3, monotone maps and sub-DCPOs: sigma-type packaging exposed
    to consumers (`wc` counts about ninety `.1`/`.2` projections across
    the OrderTheory files on 2026-10-16).
-3. Section 1, kernel line: thirty-five files import
+3. Section 1, kernel line: thirty-five files (grep on 2026-10-16) import
    `HoTT.Classes.interfaces.canonical_names` for notation; they switch
    to Quince's operation classes when section 1 lands.

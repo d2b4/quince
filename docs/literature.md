@@ -140,7 +140,9 @@ theory [Cohen et al. 2018] and the Cartesian variant [Angiuli et al.
 2021; Angiuli Harper Wilson 2017], with HITs added [Coquand Huber
 Mörtberg 2018; Cavallo Harper 2019]. Canonicity and normalization were
 proved [Huber 2019; Coquand Huber Sattler 2019; Sterling Angiuli 2021],
-the models unified [Cavallo Mörtberg Swan 2020; Awodey 2023], and the
+extending earlier canonicity results for book HoTT over inverse
+diagrams and for dependent type theory in general [Shulman 2015;
+Coquand 2019]; the models were unified [Cavallo Mörtberg Swan 2020; Awodey 2023], and the
 whole thing implemented as Cubical Agda [Vezzosi Mörtberg Abel 2019].
 A practical payoff is representation independence by construction:
 two implementations related by a correspondence become equal, with the
@@ -176,7 +178,7 @@ specific encoding of univalence.
 
 The practical use of univalence in a library is moving theorems across
 equivalences. Tabareau, Tanter, and Sozeau's univalent parametricity
-gives a Coq framework for this [Tabareau Tanter Sozeau 2018; 2021], and
+gives a Coq framework for this [Tabareau Tanter Sozeau 2018; Tabareau Tanter Sozeau 2021], and
 Trocq generalizes it to relations weaker than equivalence and to
 statements that need no univalence at all [Cohen Crance Mahboubi 2024†].
 

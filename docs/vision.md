@@ -26,6 +26,18 @@ hierarchy is the only way to get one library, and it is the work that
 agents do well: faithful translation, comparison of alternatives, and
 relentless uniformity.
 
+The bet is on the substrate, not on the reasoner. Homotopy type theory
+does not make an agent prove better; what it offers a library that
+agents grow is that sameness is enforced by the type theory (equivalent
+structures are equal, so one theorem serves every presentation), proofs
+carry programs an agent can run, and transport replaces re-proving.
+Those are the properties that keep an agent-built library from decaying
+into duplicates. The evidence that agents can build in this foundation
+at all is recent and direct: a coding agent formalized a homotopy group
+calculation in agda-unimath in three weeks with no human-written code,
+and its authors credit the libraries it could read. Section 10 of the
+[literature review](literature.md) has the reference.
+
 ## What surpassing means
 
 Quince commits to four properties. Each is measurable, and each is one
@@ -50,6 +62,24 @@ that no source library has in full.
    `Defined`, propositions in `Qed`, and every definition carries an
    example that reduces. The library is usable for extraction and for
    applied work, not only for checking.
+
+## Large, efficient, flexible, coherent
+
+The four words the library is measured by, and which commitment carries
+each:
+
+- **Large** means the concept map, not the file count. The map is
+  written ahead of the content and coverage is counted against it.
+- **Efficient** means build cost stays flat as the tree grows: opaque
+  proofs for propositions, acyclic layers so `make -j` scales, a
+  per-file time budget, and no instance chains whose resolution cost
+  depends on unrelated imports. Commitment 4 and `standards/portability.md`.
+- **Flexible** means a theorem proved once applies everywhere it
+  should: unbundled classes over an explicit carrier, so a result about
+  `IsLattice A` reaches every lattice-shaped thing in the tree, and
+  transport along equivalences for the rest. Commitment 1.
+- **Coherent** means one definition per concept, one tower, one record
+  of where everything came from. Commitments 1 and 3.
 
 Two further properties are methods rather than commitments: agent-native
 uniformity (a concrete example for every definition, canonical statement
@@ -85,14 +115,15 @@ otherwise:
 | Measure | Method |
 | --- | --- |
 | Concept-map coverage | Nodes marked present, over nodes listed |
-| Definitions per concept | Structures with exactly one definition in the tree; the target is all of them |
+| Single definitions | Structures with exactly one definition in the tree, over structures; the target is all of them |
 | Assumption audit coverage | Theorems whose `Print Assumptions` output is in the generated table |
 | Computing examples | Definitions with an `Example` that reduces, over definitions |
 | Build cost | Seconds per file and per subject under `make -j`, against the budget in `standards/portability.md` |
 
 Files landed is not a measure. It is what the first day of automated
-work optimized, and it produced forty files of order theory against a
-lattice definition the hierarchy rule retires.
+work optimized, and it produced forty files of order theory (the
+OrderTheory files added on 2026-10-16, per the batch log in `GOAL.md`)
+against a lattice definition the hierarchy rule retires.
 
 ## Non-goals
 
@@ -107,7 +138,8 @@ lattice definition the hierarchy rule retires.
 
 ## Status on 2026-10-16
 
-The library holds about ninety files: an axiomatic Archimedean ordered
+The library holds about ninety files (`find theories -name '*.v'` on
+2026-10-16): an axiomatic Archimedean ordered
 field, twenty-seven statistics theorems, and a large order-theory
 development translated from UniMath, including DCPOs, bases, Scott
 topology, and fixpoint theorems. The order-theory development is sound

@@ -36,7 +36,8 @@ than another source's, Quince keeps Coq-HoTT's and says so in the row.
 
 ## Migration
 
-On 2026-10-16, thirty-five files import from `Classes`, almost all for
+On 2026-10-16, thirty-five files import from `Classes` (a grep of
+`From HoTT` lines), almost all for
 `canonical_names` (the operation classes `Le`, `Plus`, `Mult`, and their
 notations) and a few for `orders`, `abstract_algebra`, `rings`,
 `naturals`, `integers`, `premetric`, and the constructions

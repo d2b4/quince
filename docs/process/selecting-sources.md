@@ -63,7 +63,8 @@ so each session lands a whole node.
 
 Selecting by source, which this document did until 2026-10-16, rewards
 whatever is cheapest to translate next. A day of automated work under
-that rule produced forty files of order theory, correct and well-formed,
+that rule produced forty files of order theory (the batch log in
+`GOAL.md`), correct and well-formed,
 built on a lattice definition the hierarchy standard retires, while the
 foundation gaps that block the statistics line sat untouched. Selecting
 by map makes the library's shape a decision rather than an outcome.
