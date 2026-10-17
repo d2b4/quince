@@ -12,7 +12,7 @@
     2. The product DCPO [depfun_dcpo] and its universal property
     3. The pointed version [depfun_pdcpo]
     4. Function DCPOs [funset_dcpo] and the subtype DCPO
-    5. The DCPO of monotone maps [monotone_map_dcpo]
+    5. Monotone maps [MonotoneMapDCPO] and their DCPO [monotone_map_dcpo]
 
     Layer: OrderTheory.
     Dependencies: Preorders, DirectedSets, DCPOs, ScottContinuous,
@@ -59,15 +59,15 @@ Section DepProduct.
   Qed.
 
   (** Evaluating a directed family of functions at a point. *)
-  Definition app_directed_set (E : directed_set depfun_rel) (i : I)
-    : directed_set (dcpo_rel (D i)) :=
-    Build_directed_set (ds_index E) (fun e => ds_map E e i)
+  Definition app_directed_set (E : DirectedSet depfun_rel) (i : I)
+    : DirectedSet (dcpo_rel (D i)) :=
+    Build_DirectedSet (ds_index E) (fun e => ds_map E e i)
       (is_directed_comp (fun f => f i) (fun f g p => p i) (ds_is_directed E)).
 
-  Definition pointwise_lub (E : directed_set depfun_rel) : forall i, D i :=
+  Definition pointwise_lub (E : DirectedSet depfun_rel) : forall i, D i :=
     fun i => dcpo_lub (app_directed_set E i).
 
-  Lemma is_lub_pointwise_lub (E : directed_set depfun_rel)
+  Lemma is_lub_pointwise_lub (E : DirectedSet depfun_rel)
     : is_least_upperbound depfun_rel (ds_map E) (pointwise_lub E).
   Proof.
     split.
@@ -80,8 +80,8 @@ Section DepProduct.
   Lemma is_dcpo_depfun : is_dcpo depfun_rel.
   Proof.
     intros J E HE.
-    exists (pointwise_lub (Build_directed_set J E HE)).
-    exact (is_lub_pointwise_lub (Build_directed_set J E HE)).
+    exists (pointwise_lub (Build_DirectedSet J E HE)).
+    exact (is_lub_pointwise_lub (Build_DirectedSet J E HE)).
   Defined.
 
   Definition depfun_dcpo : DCPO :=
@@ -158,11 +158,28 @@ Definition subtype_pdcpo `{Univalence} (A : Type) : PointedDCPO :=
 
 (** * 5. The DCPO of monotone maps *)
 
+(** A monotone map between DCPOs as a record with named projections;
+    the DCPO structure on it is the sub-DCPO of the function space,
+    transported along the equivalence with the record (standards:
+    hierarchy.md, "Sigma types are not packaging"). *)
+Record MonotoneMapDCPO `{Funext} (X Y : DCPO) := {
+  mm_fun :> X -> Y ;
+  mm_monotone : is_monotone mm_fun
+}.
+
+Arguments Build_MonotoneMapDCPO {_ X Y} _ _.
+Arguments mm_fun {_ X Y} _ _.
+Arguments mm_monotone {_ X Y} _.
+
+Example mm_fun_build `{Funext} {X Y : DCPO} (f : X -> Y) (Hf : is_monotone f) (x : X)
+  : mm_fun (Build_MonotoneMapDCPO f Hf) x = f x
+  := idpath.
+
 Section MonotoneMapDCPO.
 
   Context `{Funext} (X Y : DCPO).
 
-  Lemma lub_is_monotone (E : directed_set (dcpo_rel (funset_dcpo X Y)))
+  Lemma lub_is_monotone (E : DirectedSet (dcpo_rel (funset_dcpo X Y)))
       (HE : forall e, is_monotone (ds_map E e : X -> Y))
     : is_monotone (dcpo_lub E : X -> Y).
   Proof.
@@ -172,8 +189,21 @@ Section MonotoneMapDCPO.
     exact (transitivity (HE e x y p) (le_dcpo_lub (app_directed_set _ E y) e)).
   Qed.
 
-  Definition monotone_map_dcpo : DCPO :=
+  Definition monotone_map_sub_dcpo : DCPO :=
     sub_dcpo (funset_dcpo X Y) (fun f => Build_HProp (is_monotone (f : X -> Y)))
       lub_is_monotone.
+
+  Definition issig_monotone_map_dcpo
+    : { f : X -> Y & is_monotone f } <~> MonotoneMapDCPO X Y := ltac:(issig).
+
+  Definition monotone_map_dcpo : DCPO :=
+    equiv_dcpo monotone_map_sub_dcpo (equiv_inverse issig_monotone_map_dcpo).
+
+  (** The order is pointwise. *)
+  Example monotone_map_dcpo_le (f g : monotone_map_dcpo)
+    : (f ⊑ g) = (forall x, mm_fun f x ⊑ mm_fun g x).
+  Proof.
+    reflexivity.
+  Qed.
 
 End MonotoneMapDCPO.

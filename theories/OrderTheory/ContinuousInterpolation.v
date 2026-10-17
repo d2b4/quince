@@ -44,8 +44,8 @@ Section Interpolation.
 
     Context {x y : X} (p : x ≪ y).
 
-    Let D : directed_set (dcpo_rel X) := approximating_family CX y.
-    Let Da (i : ds_index D) : directed_set (dcpo_rel X) :=
+    Let D : DirectedSet (dcpo_rel X) := approximating_family CX y.
+    Let Da (i : ds_index D) : DirectedSet (dcpo_rel X) :=
       approximating_family CX (ds_map D i).
 
     Lemma unary_interpolation_cofinal {i1 i2 : ds_index D}
@@ -74,8 +74,8 @@ Section Interpolation.
         exact (transitivity r1 s1, transitivity r2 s2).
     Qed.
 
-    Definition unary_interpolation_directed_set : directed_set (dcpo_rel X) :=
-      Build_directed_set _ _ is_directed_unary_interpolation.
+    Definition unary_interpolation_directed_set : DirectedSet (dcpo_rel X) :=
+      Build_DirectedSet _ _ is_directed_unary_interpolation.
 
     Lemma unary_interpolation : merely { z : X & (x ≪ z) * (z ≪ y) }.
     Proof.

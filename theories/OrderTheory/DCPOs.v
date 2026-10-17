@@ -8,7 +8,7 @@
     DCPO property, and pointed DCPOs (with a least element).
 
     Contents:
-    1. Upper bounds and least upper bounds
+    1. Upper bounds and least upper bounds; the record [Lub]
     2. Uniqueness of least upper bounds
     3. Directed completeness
     4. Bundled DCPO type
@@ -66,6 +66,22 @@ Arguments is_least_upperbound {X} R {I} D x.
 Arguments lub_is_ub {X R I D x} Hx.
 Arguments lub_is_least {X R I D x} Hx {y} Hy.
 
+(** The type of least upper bounds, as a record with named projections
+    (standards: hierarchy.md, "Sigma types are not packaging"). *)
+Record Lub {X : Type} (R : Relation X) {I : Type} (D : I -> X) := {
+  lub_element : X ;
+  lub_property : is_least_upperbound R D lub_element
+}.
+
+Arguments Build_Lub {X R I D} _ _.
+Arguments lub_element {X R I D} _.
+Arguments lub_property {X R I D} _.
+
+Example lub_element_build {X : Type} (R : Relation X) {I : Type} (D : I -> X)
+    (x : X) (Hx : is_least_upperbound R D x)
+  : lub_element (Build_Lub x Hx) = x
+  := idpath.
+
 (** * 2. Uniqueness of least upper bounds *)
 
 Section LubUnique.
@@ -88,23 +104,17 @@ Section LubUnique.
 
   (** In a partial order, the type of least upper bounds is a mere
       proposition. *)
-  Global Instance ishprop_lub_sig : IsHProp { x : X & is_least_upperbound R D x }.
+  Definition issig_lub : { x : X & is_least_upperbound R D x } <~> Lub R D
+    := ltac:(issig).
+
+  Global Instance ishprop_lub : IsHProp (Lub R D).
   Proof.
+    refine (istrunc_equiv_istrunc _ issig_lub).
     apply hprop_allpath. intros [x Hx] [y Hy].
     apply path_sigma_hprop. exact (eq_lub Hx Hy).
   Qed.
 
 End LubUnique.
-
-(** The type of least upper bounds. *)
-Definition Lub {X : Type} (R : Relation X) {I : Type} (D : I -> X) : Type :=
-  { x : X & is_least_upperbound R D x }.
-
-Definition lub_element {X : Type} {R : Relation X} {I : Type}
-    {D : I -> X} (l : Lub R D) : X := l.1.
-
-Definition lub_property {X : Type} {R : Relation X} {I : Type}
-    {D : I -> X} (l : Lub R D) : is_least_upperbound R D l.1 := l.2.
 
 (** * 3. Directed completeness *)
 
@@ -135,11 +145,11 @@ Section BundledDCPO.
   Existing Instance dcpo_mere_rel.
 
   (** The lub of a directed set in a DCPO. *)
-  Definition dcpo_lub {X : DCPO} (D : directed_set (dcpo_rel X)) : X :=
+  Definition dcpo_lub {X : DCPO} (D : DirectedSet (dcpo_rel X)) : X :=
     lub_element (dcpo_completeness X _ _ (ds_is_directed D)).
 
   Definition dcpo_lub_is_least_ub {X : DCPO}
-      (D : directed_set (dcpo_rel X))
+      (D : DirectedSet (dcpo_rel X))
     : is_least_upperbound (dcpo_rel X) (ds_map D) (dcpo_lub D) :=
     lub_property (dcpo_completeness X _ _ (ds_is_directed D)).
 
@@ -180,12 +190,12 @@ Section LubAccessors.
   Context `{Funext} {X : DCPO}.
 
   (** Every element of a directed set is below its supremum. *)
-  Definition le_dcpo_lub (D : directed_set (dcpo_rel X)) (i : ds_index D)
+  Definition le_dcpo_lub (D : DirectedSet (dcpo_rel X)) (i : ds_index D)
     : dcpo_rel X (ds_map D i) (dcpo_lub D) :=
     lub_is_ub (dcpo_lub_is_least_ub D) i.
 
   (** The supremum is below every upper bound. *)
-  Definition dcpo_lub_le (D : directed_set (dcpo_rel X)) {y : X}
+  Definition dcpo_lub_le (D : DirectedSet (dcpo_rel X)) {y : X}
       (Hy : forall i, dcpo_rel X (ds_map D i) y) : dcpo_rel X (dcpo_lub D) y :=
     lub_is_least (dcpo_lub_is_least_ub D) Hy.
 
@@ -194,12 +204,12 @@ Section LubAccessors.
 
   (** Suprema are monotone along cofinal maps of index types, and
       equal when the families are mutually cofinal. *)
-  Definition dcpo_lub_le_cofinal {D D' : directed_set (dcpo_rel X)}
+  Definition dcpo_lub_le_cofinal {D D' : DirectedSet (dcpo_rel X)}
       (c : forall i, { j : ds_index D' & dcpo_rel X (ds_map D i) (ds_map D' j) })
     : dcpo_rel X (dcpo_lub D) (dcpo_lub D') :=
     dcpo_lub_le D (fun i => transitivity (c i).2 (le_dcpo_lub D' (c i).1)).
 
-  Definition dcpo_lub_eq_cofinal {D D' : directed_set (dcpo_rel X)}
+  Definition dcpo_lub_eq_cofinal {D D' : DirectedSet (dcpo_rel X)}
       (c : forall i, { j : ds_index D' & dcpo_rel X (ds_map D i) (ds_map D' j) })
       (c' : forall j, { i : ds_index D & dcpo_rel X (ds_map D' j) (ds_map D i) })
     : dcpo_lub D = dcpo_lub D' :=

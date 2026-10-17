@@ -12,7 +12,7 @@ standard and must be refounded before the node grows), **absent**.
 Order within a section is the intended build order; later nodes depend
 on earlier ones.
 
-Last revised 2026-10-16, from the file list on that date. Revise the
+Last revised 2026-10-16, from the file list on that date; defect list revised the same day. Revise the
 map when a node changes state, not on a schedule.
 
 ## 0. Kernel (imported, not built)
@@ -100,12 +100,16 @@ nothing imports it.
 
 ## Known defects, in the order the process takes them
 
+Fixed on 2026-10-16: section 3's sigma-type packaging of directed sets,
+lubs, downward closed subtypes, the monotone-map DCPO and progressive
+maps (now records with named projections). The remaining `.1`/`.2`
+projections in `OrderTheory/` act on subtype carriers formed once, which
+the hierarchy standard allows, or on the Boolean-algebra structure that
+defect 1 refounds.
+
 1. Section 1, lattices: bundled records with packed carriers in
    `OrderTheory/Lattice`, `BoundedLattice`, `DistributiveLattice`,
    `Complement`, `BooleanAlgebra`, `Heyting`, `HPropLattice`.
-2. Section 3, monotone maps and sub-DCPOs: sigma-type packaging exposed
-   to consumers (`wc` counts about ninety `.1`/`.2` projections across
-   the OrderTheory files on 2026-10-16).
-3. Section 1, kernel line: thirty-five files (grep on 2026-10-16) import
+2. Section 1, kernel line: thirty-five files (grep on 2026-10-16) import
    `HoTT.Classes.interfaces.canonical_names` for notation; they switch
    to Quince's operation classes when section 1 lands.

@@ -41,14 +41,14 @@ Section ProductWayBelow.
   Context `{Funext} {X Y : DCPO}.
 
   (** The constant directed set at [x], indexed by the unit type. *)
-  Let const_ds {Z : DCPO} (z : Z) : directed_set (dcpo_rel Z) :=
-    Build_directed_set _ _ (is_directed_const z).
+  Let const_ds {Z : DCPO} (z : Z) : DirectedSet (dcpo_rel Z) :=
+    Build_DirectedSet _ _ (is_directed_const z).
 
   Lemma way_below_prod_pr1 {a b : X × Y} (p : a ≪ b) : fst a ≪ fst b.
   Proof.
     intros D q.
     pose (D' := prod_directed_set D (const_ds (snd b))
-                : directed_set (dcpo_rel (X × Y))).
+                : DirectedSet (dcpo_rel (X × Y))).
     assert (HD : b ⊑ dcpo_lub D').
     { refine (transport (fun z => b ⊑ z) (prod_dcpo_lub' D (const_ds (snd b)))^ _).
       exact (q, le_dcpo_lub (const_ds (snd b)) tt). }
@@ -60,7 +60,7 @@ Section ProductWayBelow.
   Proof.
     intros D q.
     pose (D' := prod_directed_set (const_ds (fst b)) D
-                : directed_set (dcpo_rel (X × Y))).
+                : DirectedSet (dcpo_rel (X × Y))).
     assert (HD : b ⊑ dcpo_lub D').
     { refine (transport (fun z => b ⊑ z) (prod_dcpo_lub' (const_ds (fst b)) D)^ _).
       exact (le_dcpo_lub (const_ds (fst b)) tt, q). }
@@ -152,7 +152,7 @@ Section ProductContinuous.
   Context `{Funext} {X Y : DCPO}
     (CX : continuous_dcpo_struct X) (CY : continuous_dcpo_struct Y).
 
-  Definition prod_approximating_family (xy : X × Y) : directed_set (dcpo_rel (X × Y)) :=
+  Definition prod_approximating_family (xy : X × Y) : DirectedSet (dcpo_rel (X × Y)) :=
     prod_directed_set (approximating_family CX (fst xy))
       (approximating_family CY (snd xy)).
 

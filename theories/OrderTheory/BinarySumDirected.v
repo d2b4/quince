@@ -92,7 +92,7 @@ Section BinarySum.
 
   Section DirectedSetInSum.
 
-    Context (D : directed_set R).
+    Context (D : DirectedSet R).
 
     Definition all_inl : Type := forall i, is_inl (ds_map D i).
     Definition all_inr : Type := forall i, is_inr (ds_map D i).
@@ -145,8 +145,8 @@ Section BinarySum.
           exact (tr (k; (le_left_map p1, le_left_map p2))).
       Qed.
 
-      Definition left_directed_set : directed_set (dcpo_rel X) :=
-        Build_directed_set _ _ is_directed_left_map.
+      Definition left_directed_set : DirectedSet (dcpo_rel X) :=
+        Build_DirectedSet _ _ is_directed_left_map.
 
       Lemma is_lub_left
         : is_least_upperbound R (ds_map D) (inl (dcpo_lub left_directed_set)).
@@ -190,8 +190,8 @@ Section BinarySum.
           exact (tr (k; (le_right_map p1, le_right_map p2))).
       Qed.
 
-      Definition right_directed_set : directed_set (dcpo_rel Y) :=
-        Build_directed_set _ _ is_directed_right_map.
+      Definition right_directed_set : DirectedSet (dcpo_rel Y) :=
+        Build_DirectedSet _ _ is_directed_right_map.
 
       Lemma is_lub_right
         : is_least_upperbound R (ds_map D) (inr (dcpo_lub right_directed_set)).
@@ -213,8 +213,8 @@ Section BinarySum.
     Definition sum_lub : Lub R (ds_map D).
     Proof.
       destruct all_inl_or_all_inr as [HD | HD].
-      - exact (inl (dcpo_lub (left_directed_set HD)); is_lub_left HD).
-      - exact (inr (dcpo_lub (right_directed_set HD)); is_lub_right HD).
+      - exact (Build_Lub (inl (dcpo_lub (left_directed_set HD))) (is_lub_left HD)).
+      - exact (Build_Lub (inr (dcpo_lub (right_directed_set HD))) (is_lub_right HD)).
     Defined.
 
   End DirectedSetInSum.

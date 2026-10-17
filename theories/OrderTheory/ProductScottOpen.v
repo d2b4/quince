@@ -31,8 +31,8 @@ Section ProductScottOpen.
 
   Context `{Funext} {X Y : DCPO}.
 
-  Let const_ds {Z : DCPO} (z : Z) : directed_set (dcpo_rel Z) :=
-    Build_directed_set _ _ (is_directed_const z).
+  Let const_ds {Z : DCPO} (z : Z) : DirectedSet (dcpo_rel Z) :=
+    Build_DirectedSet _ _ (is_directed_const z).
 
   (** * 1. Sections of a Scott open *)
 
@@ -43,7 +43,7 @@ Section ProductScottOpen.
     - intros x1 x2 p q.
       exact (scott_open_upper (scott_open_is_open P) (x := (x1, y)) (y := (x2, y)) p (q, reflexivity y)).
     - intros D HD.
-      pose (D' := prod_directed_set D (const_ds y) : directed_set (dcpo_rel (X × Y))).
+      pose (D' := prod_directed_set D (const_ds y) : DirectedSet (dcpo_rel (X × Y))).
       assert (HD' : P (dcpo_lub D')).
       { refine (transport (fun z => P z) (prod_dcpo_lub' D (const_ds y))^ _).
         exact (scott_open_upper (scott_open_is_open P) (x := (dcpo_lub D, y))
@@ -63,7 +63,7 @@ Section ProductScottOpen.
     - intros y1 y2 p q.
       exact (scott_open_upper (scott_open_is_open P) (x := (x, y1)) (y := (x, y2)) p (reflexivity x, q)).
     - intros D HD.
-      pose (D' := prod_directed_set (const_ds x) D : directed_set (dcpo_rel (X × Y))).
+      pose (D' := prod_directed_set (const_ds x) D : DirectedSet (dcpo_rel (X × Y))).
       assert (HD' : P (dcpo_lub D')).
       { refine (transport (fun z => P z) (prod_dcpo_lub' (const_ds x) D)^ _).
         exact (scott_open_upper (scott_open_is_open P) (x := (x, dcpo_lub D))

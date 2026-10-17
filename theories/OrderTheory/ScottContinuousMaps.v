@@ -63,7 +63,7 @@ Section Accessors.
     is_scott_continuous_monotone (scm_is_scott_continuous f) x y p.
 
   Definition scm_image {X Y : DCPO} (f : ScottContinuousMap X Y)
-      (D : directed_set (dcpo_rel X)) : directed_set (dcpo_rel Y) :=
+      (D : DirectedSet (dcpo_rel X)) : DirectedSet (dcpo_rel Y) :=
     directed_set_image
       (is_scott_continuous_monotone (scm_is_scott_continuous f)) D.
 
@@ -101,14 +101,14 @@ Section Builders.
 
   Definition Build_ScottContinuousMap_lub {X Y : DCPO} (f : X -> Y)
       (Hf1 : is_monotone f)
-      (Hf2 : forall D : directed_set (dcpo_rel X),
+      (Hf2 : forall D : DirectedSet (dcpo_rel X),
           f (dcpo_lub D) = dcpo_lub (directed_set_image Hf1 D))
     : ScottContinuousMap X Y :=
     Build_ScottContinuousMap f (is_scott_continuous_chosen_lub f Hf1 Hf2).
 
   Definition Build_StrictScottContinuousMap_lub {X Y : PointedDCPO}
       (f : X -> Y) (Hf1 : is_monotone f)
-      (Hf2 : forall D : directed_set (dcpo_rel X),
+      (Hf2 : forall D : DirectedSet (dcpo_rel X),
           f (dcpo_lub D) = dcpo_lub (directed_set_image Hf1 D))
       (Hf3 : f (pdcpo_bottom X) = pdcpo_bottom Y)
     : StrictScottContinuousMap X Y :=
@@ -120,7 +120,7 @@ End Builders.
 (** * 4. Action on least upper bounds *)
 
 Lemma scm_on_lub `{Funext} {X Y : DCPO} (f : ScottContinuousMap X Y)
-    (D : directed_set (dcpo_rel X))
+    (D : DirectedSet (dcpo_rel X))
   : f (dcpo_lub D) = dcpo_lub (scm_image f D).
 Proof.
   exact (is_scott_continuous_on_lub (scm_is_scott_continuous f) D).

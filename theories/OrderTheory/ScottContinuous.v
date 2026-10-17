@@ -73,21 +73,21 @@ Section ScottContinuity.
 
   (** The image of a directed set under a monotone map. *)
   Definition directed_set_image {f : X -> Y} (Hf : is_monotone f)
-      (D : directed_set (dcpo_rel X)) : directed_set (dcpo_rel Y) :=
-    Build_directed_set (ds_index D) (fun i => f (ds_map D i))
+      (D : DirectedSet (dcpo_rel X)) : DirectedSet (dcpo_rel Y) :=
+    Build_DirectedSet (ds_index D) (fun i => f (ds_map D i))
       (is_directed_comp f Hf (ds_is_directed D)).
 
   (** Scott continuity can be checked against the chosen lubs. *)
   Lemma is_scott_continuous_chosen_lub (f : X -> Y)
       (Hf1 : is_monotone f)
-      (Hf2 : forall D : directed_set (dcpo_rel X),
+      (Hf2 : forall D : DirectedSet (dcpo_rel X),
           f (dcpo_lub D) = dcpo_lub (directed_set_image Hf1 D))
     : is_scott_continuous f.
   Proof.
     split.
     - exact Hf1.
     - intros I D HD x Hx.
-      pose (Ds := Build_directed_set I D HD).
+      pose (Ds := Build_DirectedSet I D HD).
       assert (p : x = dcpo_lub Ds).
       { exact (eq_lub (dcpo_rel X) (dcpo_antisymm X) D Hx
                  (dcpo_lub_is_least_ub Ds)). }
@@ -96,7 +96,7 @@ Section ScottContinuity.
   Qed.
 
   Lemma is_scott_continuous_on_lub {f : X -> Y}
-      (Hf : is_scott_continuous f) (D : directed_set (dcpo_rel X))
+      (Hf : is_scott_continuous f) (D : DirectedSet (dcpo_rel X))
     : f (dcpo_lub D)
       = dcpo_lub (directed_set_image (is_scott_continuous_monotone Hf) D).
   Proof.

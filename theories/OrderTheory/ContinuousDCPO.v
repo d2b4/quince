@@ -33,7 +33,7 @@ Local Open Scope dcpo_scope.
 
 Definition continuous_dcpo_struct `{Funext} (X : DCPO) : Type :=
   forall x : X,
-    { D : directed_set (dcpo_rel X) &
+    { D : DirectedSet (dcpo_rel X) &
       (forall i : ds_index D, ds_map D i ≪ x) *
       is_least_upperbound (dcpo_rel X) (ds_map D) x }.
 
@@ -44,7 +44,7 @@ Section ContinuousDCPOAccessors.
 
   Context `{Funext} {X : DCPO} (CX : continuous_dcpo_struct X).
 
-  Definition approximating_family (x : X) : directed_set (dcpo_rel X) :=
+  Definition approximating_family (x : X) : DirectedSet (dcpo_rel X) :=
     (CX x).1.
 
   Definition approximating_family_way_below (x : X)
@@ -172,8 +172,8 @@ Section ContinuityFromProperty.
   Qed.
 
   Definition way_below_principal_directed_set (CX : is_continuous_dcpo X) (x : X)
-    : directed_set (dcpo_rel X) :=
-    Build_directed_set _ _ (is_directed_way_below_principal CX x).
+    : DirectedSet (dcpo_rel X) :=
+    Build_DirectedSet _ _ (is_directed_way_below_principal CX x).
 
   Definition is_continuous_to_continuous_struct (CX : is_continuous_dcpo X)
     : continuous_dcpo_struct X :=

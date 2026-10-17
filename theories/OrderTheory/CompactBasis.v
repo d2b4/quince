@@ -61,8 +61,8 @@ Section CompactBasisAccessors.
 
   Context `{Funext} {X : DCPO} (B : compact_basis X).
 
-  Definition directed_set_from_compact_basis (x : X) : directed_set (dcpo_rel X) :=
-    Build_directed_set _ _ (cbasis_directed B x).
+  Definition directed_set_from_compact_basis (x : X) : DirectedSet (dcpo_rel X) :=
+    Build_DirectedSet _ _ (cbasis_directed B x).
 
   Lemma approximating_compact_basis_lub (x : X)
     : dcpo_lub (directed_set_from_compact_basis x) = x.
@@ -139,7 +139,7 @@ Section CompactBasisFromAlgebraic.
   Context `{Funext} {X : DCPO} (AX : algebraic_dcpo_struct X)
     (cmp : X -> Type) (e : forall x, cmp x <~> is_compact_el x).
 
-  Let D (x : X) : directed_set (dcpo_rel X) := compact_approximating_family AX x.
+  Let D (x : X) : DirectedSet (dcpo_rel X) := compact_approximating_family AX x.
   Let s (x : X) : x ⊑ dcpo_lub (D x) :=
     eq_to_le_dcpo (compact_approximating_family_lub AX x)^.
   Let el (x : X) (i : ds_index (D x)) : compact_basis_le_element (pr1 : { y : X & cmp y } -> X) x :=

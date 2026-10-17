@@ -65,7 +65,7 @@ Section HPropDCPO.
   Qed.
 
   Definition hprop_lub {I : Type} (D : I -> HProp) : Lub hprop_le D :=
-    (hprop_exists D; is_least_upperbound_hprop_exists D).
+    Build_Lub (hprop_exists D) (is_least_upperbound_hprop_exists D).
 
   (** * 3. The DCPO *)
 
@@ -77,7 +77,7 @@ Section HPropDCPO.
   Definition hprop_dcpo : DCPO :=
     Build_DCPO HProp hprop_le _ antisymm_hprop_le _ is_dcpo_hprop.
 
-  Example hprop_dcpo_lub_is_exists (D : directed_set hprop_le)
+  Example hprop_dcpo_lub_is_exists (D : DirectedSet hprop_le)
     : dcpo_lub (X := hprop_dcpo) D = hprop_exists (ds_map D).
   Proof.
     reflexivity.

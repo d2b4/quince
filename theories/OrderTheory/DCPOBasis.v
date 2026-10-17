@@ -111,8 +111,8 @@ Section BasisAccessors.
   Definition is_directed_basis (x : X)
     : is_directed (dcpo_rel X) (basis_below_map B x) := fst (basis_laws B x).
 
-  Definition directed_set_from_basis (x : X) : directed_set (dcpo_rel X) :=
-    Build_directed_set _ _ (is_directed_basis x).
+  Definition directed_set_from_basis (x : X) : DirectedSet (dcpo_rel X) :=
+    Build_DirectedSet _ _ (is_directed_basis x).
 
   Definition is_least_upperbound_basis (x : X)
     : is_least_upperbound (dcpo_rel X) (basis_below_map B x) x :=

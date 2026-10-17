@@ -46,11 +46,11 @@ Section ScottPredicates.
     forall x y, P x -> x ⊑ y -> P y.
 
   Definition is_lub_inaccessible (P : hsubtype X) : Type :=
-    forall D : directed_set (dcpo_rel X),
+    forall D : DirectedSet (dcpo_rel X),
       P (dcpo_lub D) -> merely { i : ds_index D & P (ds_map D i) }.
 
   Definition is_closed_under_lub (P : hsubtype X) : Type :=
-    forall D : directed_set (dcpo_rel X),
+    forall D : DirectedSet (dcpo_rel X),
       (forall i, P (ds_map D i)) -> P (dcpo_lub D).
 
   Definition is_scott_closed (P : hsubtype X) : Type :=
@@ -77,14 +77,14 @@ Section ScottPredicates.
       {x y : X} (Px : P x) (p : x ⊑ y) : P y := fst HP x y Px p.
 
   Definition scott_open_inaccessible {P : hsubtype X} (HP : is_scott_open P)
-      (D : directed_set (dcpo_rel X)) (HD : P (dcpo_lub D))
+      (D : DirectedSet (dcpo_rel X)) (HD : P (dcpo_lub D))
     : merely { i : ds_index D & P (ds_map D i) } := snd HP D HD.
 
   Definition scott_closed_lower {P : hsubtype X} (HP : is_scott_closed P)
       {x y : X} (Py : P y) (p : x ⊑ y) : P x := fst HP x y Py p.
 
   Definition scott_closed_lub {P : hsubtype X} (HP : is_scott_closed P)
-      (D : directed_set (dcpo_rel X)) (HD : forall i, P (ds_map D i))
+      (D : DirectedSet (dcpo_rel X)) (HD : forall i, P (ds_map D i))
     : P (dcpo_lub D) := snd HP D HD.
 
 End ScottPredicates.

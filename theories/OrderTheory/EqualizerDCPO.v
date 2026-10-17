@@ -33,7 +33,7 @@ Section Equalizer.
 
   Definition is_equalized : hsubtype X := fun x => Build_HProp (f x = g x).
 
-  Lemma lub_equalized (D : directed_set (dcpo_rel X))
+  Lemma lub_equalized (D : DirectedSet (dcpo_rel X))
       (HD : forall i, f (ds_map D i) = g (ds_map D i))
     : f (dcpo_lub D) = g (dcpo_lub D).
   Proof.

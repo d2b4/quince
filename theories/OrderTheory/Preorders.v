@@ -83,30 +83,25 @@ Section DownwardClosed.
     forall (x : carrier A) (y : X), R y x.1 -> A y.
 
   (** A downward closed subtype bundles a subtype with a proof
-      that it is downward closed. *)
-  Definition DownwardClosedSubtype : Type :=
-    { A : hsubtype X & IsDownwardClosed A }.
-
-  Definition dc_subtype (f : DownwardClosedSubtype) : hsubtype X :=
-    f.1.
+      that it is downward closed, as a record with named projections
+      (standards: hierarchy.md, "Sigma types are not packaging"). *)
+  Record DownwardClosedSubtype : Type := {
+    dc_subtype : hsubtype X ;
+    dc_is_downward_closed : IsDownwardClosed dc_subtype
+  }.
   Coercion dc_subtype : DownwardClosedSubtype >-> hsubtype.
 
-  Definition dc_is_downward_closed (f : DownwardClosedSubtype)
-    : IsDownwardClosed f :=
-    f.2.
-
-  Definition Build_DownwardClosedSubtype
-      (A : hsubtype X) (H : IsDownwardClosed A)
-    : DownwardClosedSubtype :=
-    (A; H).
+  Example dc_subtype_build (A : hsubtype X) (HA : IsDownwardClosed A)
+    : dc_subtype (Build_DownwardClosedSubtype A HA) = A
+    := idpath.
 
 End DownwardClosed.
 
 Arguments IsDownwardClosed {X} R A.
 Arguments DownwardClosedSubtype {X} R.
-Arguments dc_subtype {X R} f.
-Arguments dc_is_downward_closed {X R} f.
-Arguments Build_DownwardClosedSubtype {X R} A H.
+Arguments dc_subtype {X R} _.
+Arguments dc_is_downward_closed {X R} _.
+Arguments Build_DownwardClosedSubtype {X R} _ _.
 
 (** * 5. The downward closure *)
 

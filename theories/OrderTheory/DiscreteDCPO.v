@@ -52,7 +52,7 @@ Section DiscreteDCPO.
   Lemma is_dcpo_discrete : is_dcpo discrete_rel.
   Proof.
     intros I D HD.
-    pose proof (ishprop_lub_sig discrete_rel (fun x y p _ => p) D) as HL.
+    pose proof (ishprop_lub discrete_rel (fun x y p _ => p) D) as HL.
     refine (Trunc_rec _ (fst HD)). intro i.
     exists (D i). split.
     - intro j.
@@ -64,7 +64,7 @@ Section DiscreteDCPO.
   Definition discrete_dcpo : DCPO :=
     Build_DCPO A discrete_rel _ (fun x y p _ => p) _ is_dcpo_discrete.
 
-  Lemma discrete_dcpo_lub (D : directed_set (dcpo_rel discrete_dcpo))
+  Lemma discrete_dcpo_lub (D : DirectedSet (dcpo_rel discrete_dcpo))
       (i : ds_index D)
     : dcpo_lub D = ds_map D i.
   Proof.

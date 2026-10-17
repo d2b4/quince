@@ -50,20 +50,20 @@ Section Fubini.
 
   (** * 2. The inner suprema are monotone *)
 
-  Definition fubini_l (D2 : directed_set (dcpo_rel Y)) (x : X) : Z :=
+  Definition fubini_l (D2 : DirectedSet (dcpo_rel Y)) (x : X) : Z :=
     dcpo_lub (directed_set_image (is_monotone_app_l x) D2).
 
-  Definition fubini_r (D1 : directed_set (dcpo_rel X)) (y : Y) : Z :=
+  Definition fubini_r (D1 : DirectedSet (dcpo_rel X)) (y : Y) : Z :=
     dcpo_lub (directed_set_image (is_monotone_app_r y) D1).
 
-  Lemma is_monotone_fubini_l (D2 : directed_set (dcpo_rel Y))
+  Lemma is_monotone_fubini_l (D2 : DirectedSet (dcpo_rel Y))
     : is_monotone (fubini_l D2).
   Proof.
     intros x1 x2 p. apply dcpo_lub_le_cofinal. intro j. exists j.
     exact (Hf (x1, ds_map D2 j) (x2, ds_map D2 j) (p, reflexivity _)).
   Qed.
 
-  Lemma is_monotone_fubini_r (D1 : directed_set (dcpo_rel X))
+  Lemma is_monotone_fubini_r (D1 : DirectedSet (dcpo_rel X))
     : is_monotone (fubini_r D1).
   Proof.
     intros y1 y2 p. apply dcpo_lub_le_cofinal. intro i. exists i.
@@ -72,7 +72,7 @@ Section Fubini.
 
   (** * 3. Fubini: the iterated suprema agree *)
 
-  Theorem fubini_swap (D1 : directed_set (dcpo_rel X)) (D2 : directed_set (dcpo_rel Y))
+  Theorem fubini_swap (D1 : DirectedSet (dcpo_rel X)) (D2 : DirectedSet (dcpo_rel Y))
     : dcpo_lub (directed_set_image (is_monotone_fubini_l D2) D1)
       = dcpo_lub (directed_set_image (is_monotone_fubini_r D1) D2).
   Proof.
@@ -95,7 +95,7 @@ Section Fubini.
 
   (** * 4. Suprema over a directed set in the product *)
 
-  Theorem fubini_pair_l (D : directed_set (dcpo_rel (X × Y)))
+  Theorem fubini_pair_l (D : DirectedSet (dcpo_rel (X × Y)))
     : dcpo_lub (directed_set_image Hf D)
       = dcpo_lub (directed_set_image
                     (is_monotone_fubini_l (scm_image pr2_scm D)) (scm_image pr1_scm D)).
@@ -119,7 +119,7 @@ Section Fubini.
       exact (eq_to_le_dcpo (ap f (eta_prod (ds_map D k)))).
   Qed.
 
-  Theorem fubini_pair_r (D : directed_set (dcpo_rel (X × Y)))
+  Theorem fubini_pair_r (D : DirectedSet (dcpo_rel (X × Y)))
     : dcpo_lub (directed_set_image Hf D)
       = dcpo_lub (directed_set_image
                     (is_monotone_fubini_r (scm_image pr1_scm D)) (scm_image pr2_scm D)).
@@ -143,7 +143,7 @@ Section Fubini.
       exact (eq_to_le_dcpo (ap f (eta_prod (ds_map D k)))).
   Qed.
 
-  Corollary fubini_swap_pair (D : directed_set (dcpo_rel (X × Y)))
+  Corollary fubini_swap_pair (D : DirectedSet (dcpo_rel (X × Y)))
     : dcpo_lub (directed_set_image
                   (is_monotone_fubini_l (scm_image pr2_scm D)) (scm_image pr1_scm D))
       = dcpo_lub (directed_set_image

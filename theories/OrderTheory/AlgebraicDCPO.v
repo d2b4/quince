@@ -58,7 +58,7 @@ Definition compact_elements_incl `{Funext} {X : DCPO}
 
 Definition algebraic_dcpo_struct `{Funext} (X : DCPO) : Type :=
   forall x : X,
-    { D : directed_set (dcpo_rel X) &
+    { D : DirectedSet (dcpo_rel X) &
       (forall i : ds_index D, is_compact_el (ds_map D i)) *
       is_least_upperbound (dcpo_rel X) (ds_map D) x }.
 
@@ -69,7 +69,7 @@ Section AlgebraicDCPOAccessors.
 
   Context `{Funext} {X : DCPO} (AX : algebraic_dcpo_struct X).
 
-  Definition compact_approximating_family (x : X) : directed_set (dcpo_rel X) :=
+  Definition compact_approximating_family (x : X) : DirectedSet (dcpo_rel X) :=
     (AX x).1.
 
   Definition is_compact_approximating_family (x : X)
@@ -154,8 +154,8 @@ Section AlgebraicFromProperty.
   Qed.
 
   Definition compact_below_directed_set (AX : is_algebraic_dcpo X) (x : X)
-    : directed_set (dcpo_rel X) :=
-    Build_directed_set _ _ (is_directed_compact_below AX x).
+    : DirectedSet (dcpo_rel X) :=
+    Build_DirectedSet _ _ (is_directed_compact_below AX x).
 
   Definition is_algebraic_to_algebraic_struct (AX : is_algebraic_dcpo X)
     : algebraic_dcpo_struct X :=

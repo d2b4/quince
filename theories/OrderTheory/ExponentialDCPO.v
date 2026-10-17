@@ -62,23 +62,23 @@ Section FunspaceDCPO.
 
   (** * 2. Pointwise suprema are Scott-continuous *)
 
-  Definition app_scm_directed_set (D : directed_set scm_rel) (x : X)
-    : directed_set (dcpo_rel Y) :=
-    Build_directed_set (ds_index D) (fun i => scm_map (ds_map D i) x)
+  Definition app_scm_directed_set (D : DirectedSet scm_rel) (x : X)
+    : DirectedSet (dcpo_rel Y) :=
+    Build_DirectedSet (ds_index D) (fun i => scm_map (ds_map D i) x)
       (is_directed_comp (fun f : ScottContinuousMap X Y => scm_map f x)
          (fun f g p => p x) (ds_is_directed D)).
 
-  Definition pointwise_lub_scm (D : directed_set scm_rel) (x : X) : Y :=
+  Definition pointwise_lub_scm (D : DirectedSet scm_rel) (x : X) : Y :=
     dcpo_lub (app_scm_directed_set D x).
 
-  Lemma is_monotone_pointwise_lub_scm (D : directed_set scm_rel)
+  Lemma is_monotone_pointwise_lub_scm (D : DirectedSet scm_rel)
     : is_monotone (pointwise_lub_scm D).
   Proof.
     intros x1 x2 p. apply dcpo_lub_le_cofinal. intro i. exists i.
     exact (scm_monotone (ds_map D i) p).
   Qed.
 
-  Lemma is_scott_continuous_pointwise_lub_scm (D : directed_set scm_rel)
+  Lemma is_scott_continuous_pointwise_lub_scm (D : DirectedSet scm_rel)
     : is_scott_continuous (pointwise_lub_scm D).
   Proof.
     apply (is_scott_continuous_chosen_lub _ (is_monotone_pointwise_lub_scm D)).
@@ -96,10 +96,10 @@ Section FunspaceDCPO.
       exact (scm_monotone (ds_map D i) (le_dcpo_lub D' j)).
   Qed.
 
-  Definition lub_scm (D : directed_set scm_rel) : ScottContinuousMap X Y :=
+  Definition lub_scm (D : DirectedSet scm_rel) : ScottContinuousMap X Y :=
     Build_ScottContinuousMap _ (is_scott_continuous_pointwise_lub_scm D).
 
-  Lemma is_lub_lub_scm (D : directed_set scm_rel)
+  Lemma is_lub_lub_scm (D : DirectedSet scm_rel)
     : is_least_upperbound scm_rel (ds_map D) (lub_scm D).
   Proof.
     split.
@@ -112,8 +112,8 @@ Section FunspaceDCPO.
   Lemma is_dcpo_scm : is_dcpo scm_rel.
   Proof.
     intros I E HE.
-    exists (lub_scm (Build_directed_set I E HE)).
-    exact (is_lub_lub_scm (Build_directed_set I E HE)).
+    exists (lub_scm (Build_DirectedSet I E HE)).
+    exact (is_lub_lub_scm (Build_DirectedSet I E HE)).
   Defined.
 
   Definition funspace_dcpo : DCPO :=
@@ -189,7 +189,7 @@ Section Lam.
              (scm_is_scott_continuous f)).
   Qed.
 
-  Lemma lam_lub (D : directed_set (dcpo_rel Z))
+  Lemma lam_lub (D : DirectedSet (dcpo_rel Z))
     : lam_fun (dcpo_lub D) = dcpo_lub (directed_set_image lam_monotone D).
   Proof.
     apply path_scm. intro x.

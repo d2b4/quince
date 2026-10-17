@@ -52,7 +52,7 @@ Section SigmaSum.
 
   Section DirectedSetInSum.
 
-    Context (D : directed_set R).
+    Context (D : DirectedSet R).
 
     Lemma same_index (i j : ds_index D) : (ds_map D i).1 = (ds_map D j).1.
     Proof.
@@ -92,8 +92,8 @@ Section SigmaSum.
           exact (tr (k; (transport_le (Ha i) (Ha k) p1, transport_le (Ha j) (Ha k) p2))).
       Qed.
 
-      Definition fibre_directed_set : directed_set (dcpo_rel (Y a)) :=
-        Build_directed_set _ _ is_directed_fibre_map.
+      Definition fibre_directed_set : DirectedSet (dcpo_rel (Y a)) :=
+        Build_DirectedSet _ _ is_directed_fibre_map.
 
       Lemma is_lub_fibre
         : is_least_upperbound R (ds_map D) (a; dcpo_lub fibre_directed_set).
@@ -112,8 +112,8 @@ Section SigmaSum.
     End Fibre.
 
     Definition sigma_lub : Lub R (ds_map D) :=
-      ((index_data.1; dcpo_lub (fibre_directed_set index_data.1 index_data.2));
-       is_lub_fibre index_data.1 index_data.2).
+      Build_Lub (index_data.1; dcpo_lub (fibre_directed_set index_data.1 index_data.2))
+        (is_lub_fibre index_data.1 index_data.2).
 
   End DirectedSetInSum.
 
@@ -124,13 +124,13 @@ Section SigmaSum.
 
   Lemma is_dcpo_sigma : is_dcpo R.
   Proof.
-    intros I D HD. exact (sigma_lub (Build_directed_set I D HD)).
+    intros I D HD. exact (sigma_lub (Build_DirectedSet I D HD)).
   Defined.
 
   Definition sigma_dcpo : DCPO :=
     Build_DCPO { a : A & Yc a } R _ antisymm_sigma_dcpo_rel _ is_dcpo_sigma.
 
-  Lemma sigma_dcpo_lub (D : directed_set (dcpo_rel sigma_dcpo)) (a : A)
+  Lemma sigma_dcpo_lub (D : DirectedSet (dcpo_rel sigma_dcpo)) (a : A)
       (Ha : forall i, (ds_map D i).1 = a)
     : dcpo_lub D = (a; dcpo_lub (fibre_directed_set D a Ha)).
   Proof.
@@ -139,7 +139,7 @@ Section SigmaSum.
 
   (** * 3. The inclusions are Scott-continuous *)
 
-  Lemma is_lub_in_image (a : A) (D : directed_set (dcpo_rel (Y a)))
+  Lemma is_lub_in_image (a : A) (D : DirectedSet (dcpo_rel (Y a)))
     : is_least_upperbound R (fun i => (a; ds_map D i)) (a; dcpo_lub D).
   Proof.
     split.
@@ -180,7 +180,7 @@ Section SigmaSum.
       destruct p. reflexivity.
     Qed.
 
-    Lemma sigma_copair_lub (D : directed_set (dcpo_rel sigma_dcpo))
+    Lemma sigma_copair_lub (D : DirectedSet (dcpo_rel sigma_dcpo))
       : sigma_copair_fun (dcpo_lub D)
         = dcpo_lub (directed_set_image sigma_copair_is_monotone D).
     Proof.

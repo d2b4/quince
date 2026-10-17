@@ -75,7 +75,7 @@ Section LeastFixpointMap.
              (pdcpo_is_bottom X _, reflexivity f)).
   Qed.
 
-  Definition least_fixpoint_chain : directed_set (dcpo_rel (funspace_dcpo F X)) :=
+  Definition least_fixpoint_chain : DirectedSet (dcpo_rel (funspace_dcpo F X)) :=
     nat_directed_set least_fixpoint_on_N least_fixpoint_on_N_le_S.
 
   Definition least_fixpoint_scm : ScottContinuousMap F X :=

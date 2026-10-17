@@ -33,7 +33,7 @@ Section WayBelow.
   Context {X : DCPO}.
 
   Definition way_below (x y : X) : Type :=
-    forall D : directed_set (dcpo_rel X),
+    forall D : DirectedSet (dcpo_rel X),
       y ⊑ dcpo_lub D ->
       merely { i : ds_index D & x ⊑ ds_map D i }.
 
@@ -52,7 +52,7 @@ Section PropertiesOfWayBelow.
   Context {X : DCPO}.
 
   Definition way_below_elem {x y : X} (p : x ≪ y)
-      (D : directed_set (dcpo_rel X)) (HD : y ⊑ dcpo_lub D)
+      (D : DirectedSet (dcpo_rel X)) (HD : y ⊑ dcpo_lub D)
     : merely { i : ds_index D & x ⊑ ds_map D i } := p D HD.
 
   (** * 2. Transitivity of the way-below relation *)
@@ -84,7 +84,7 @@ Section PropertiesOfWayBelow.
 
   Lemma way_below_le {x y : X} (p : x ≪ y) : x ⊑ y.
   Proof.
-    pose (D := Build_directed_set (R := dcpo_rel X) Unit (fun _ => y)
+    pose (D := Build_DirectedSet (R := dcpo_rel X) Unit (fun _ => y)
                  (is_directed_const y)).
     refine (Trunc_rec _ (way_below_elem p D (le_dcpo_lub D tt))).
     intros [i Hi]. exact Hi.

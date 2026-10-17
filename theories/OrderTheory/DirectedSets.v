@@ -8,7 +8,7 @@
 
     Contents:
     1. Directed families [is_directed]
-    2. Bundled directed sets [directed_set]
+    2. Bundled directed sets [DirectedSet]
     3. Precomposition with a monotone map
     4. Constant directed sets
     5. Chains indexed by the natural numbers [nat_directed_set]
@@ -37,10 +37,21 @@ Definition is_directed `{Funext}
 
 (** * 2. Bundled directed sets *)
 
-Definition directed_set `{Funext}
+(** A directed set is a record, not a sigma type, so consumers use the
+    named projections [ds_index], [ds_map], [ds_is_directed]
+    (standards: hierarchy.md, "Sigma types are not packaging"). *)
+Record DirectedSet `{Funext}
     {X : Type} (R : Relation X) `{!PreOrder R}
-    `{forall x y, IsHProp (R x y)} : Type :=
-  { I : Type & { D : I -> X & is_directed R D } }.
+    `{forall x y, IsHProp (R x y)} := {
+  ds_index : Type ;
+  ds_map : ds_index -> X ;
+  ds_is_directed : is_directed R ds_map
+}.
+
+Arguments Build_DirectedSet {_ _ R _ _} _ _ _.
+Arguments ds_index {_ _ R _ _} _.
+Arguments ds_map {_ _ R _ _} _ _.
+Arguments ds_is_directed {_ _ R _ _} _.
 
 Section DirectedSetAccessors.
 
@@ -48,24 +59,22 @@ Section DirectedSetAccessors.
   Context {X : Type} {R : Relation X} `{!PreOrder R}.
   Context `{forall x y, IsHProp (R x y)}.
 
-  Definition ds_index (D : directed_set R) : Type := D.1.
-
-  Definition ds_map (D : directed_set R) : ds_index D -> X := D.2.1.
-
-  Definition ds_is_directed (D : directed_set R)
-    : is_directed R (ds_map D) := D.2.2.
-
-  Definition ds_inhabited (D : directed_set R) : merely (ds_index D) :=
+  Definition ds_inhabited (D : DirectedSet R) : merely (ds_index D) :=
     fst (ds_is_directed D).
 
-  Definition ds_upper (D : directed_set R) (i j : ds_index D)
+  Definition ds_upper (D : DirectedSet R) (i j : ds_index D)
     : merely { k : ds_index D & R (ds_map D i) (ds_map D k) *
                                  R (ds_map D j) (ds_map D k) } :=
     snd (ds_is_directed D) i j.
 
-  Definition Build_directed_set (I : Type) (D : I -> X)
-      (HD : is_directed R D) : directed_set R :=
-    (I; (D; HD)).
+  (** The record and the sigma type it replaces are equivalent. *)
+  Definition issig_directed_set
+    : { I : Type & { D : I -> X & is_directed R D } } <~> DirectedSet R
+    := ltac:(issig).
+
+  Example ds_map_build (I : Type) (D : I -> X) (HD : is_directed R D) (i : I)
+    : ds_map (Build_DirectedSet I D HD) i = D i
+    := idpath.
 
 End DirectedSetAccessors.
 
@@ -128,8 +137,8 @@ Section NatChain.
       + rewrite nat_add_comm. apply nat_chain_le_add.
   Qed.
 
-  Definition nat_directed_set : directed_set R :=
-    Build_directed_set nat D is_directed_nat_chain.
+  Definition nat_directed_set : DirectedSet R :=
+    Build_DirectedSet nat D is_directed_nat_chain.
 
 End NatChain.
 
@@ -168,7 +177,7 @@ Section ProdDirected.
   Context {X Y : Type} {RX : Relation X} {RY : Relation Y}.
   Context `{!PreOrder RX} `{!PreOrder RY}.
   Context `{forall x y, IsHProp (RX x y)} `{forall x y, IsHProp (RY x y)}.
-  Context (D1 : directed_set RX) (D2 : directed_set RY).
+  Context (D1 : DirectedSet RX) (D2 : DirectedSet RY).
 
   Lemma is_directed_prod
     : is_directed (prod_rel RX RY)
@@ -185,7 +194,7 @@ Section ProdDirected.
       apply tr. exact ((k, l); ((p1, q1), (p2, q2))).
   Qed.
 
-  Definition prod_directed_set : directed_set (prod_rel RX RY) :=
-    Build_directed_set _ _ is_directed_prod.
+  Definition prod_directed_set : DirectedSet (prod_rel RX RY) :=
+    Build_DirectedSet _ _ is_directed_prod.
 
 End ProdDirected.

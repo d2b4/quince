@@ -42,19 +42,19 @@ Section BinarySum.
 
   Lemma is_dcpo_sum : is_dcpo R.
   Proof.
-    intros I D HD. exact (sum_lub X Y (Build_directed_set I D HD)).
+    intros I D HD. exact (sum_lub X Y (Build_DirectedSet I D HD)).
   Defined.
 
   Definition sum_dcpo : DCPO :=
     Build_DCPO (X + Y) R _ antisymm_sum_dcpo_rel _ is_dcpo_sum.
 
-  Lemma sum_dcpo_lub_inl (D : directed_set (dcpo_rel sum_dcpo)) (HD : all_inl X Y D)
+  Lemma sum_dcpo_lub_inl (D : DirectedSet (dcpo_rel sum_dcpo)) (HD : all_inl X Y D)
     : dcpo_lub D = inl (dcpo_lub (left_directed_set X Y D HD)).
   Proof.
     exact (eq_lub R antisymm_sum_dcpo_rel _ (dcpo_lub_is_least_ub D) (is_lub_left X Y D HD)).
   Qed.
 
-  Lemma sum_dcpo_lub_inr (D : directed_set (dcpo_rel sum_dcpo)) (HD : all_inr X Y D)
+  Lemma sum_dcpo_lub_inr (D : DirectedSet (dcpo_rel sum_dcpo)) (HD : all_inr X Y D)
     : dcpo_lub D = inr (dcpo_lub (right_directed_set X Y D HD)).
   Proof.
     exact (eq_lub R antisymm_sum_dcpo_rel _ (dcpo_lub_is_least_ub D) (is_lub_right X Y D HD)).
@@ -62,7 +62,7 @@ Section BinarySum.
 
   (** * 2. The inclusions are Scott-continuous *)
 
-  Lemma is_lub_inl_image (D : directed_set (dcpo_rel X))
+  Lemma is_lub_inl_image (D : DirectedSet (dcpo_rel X))
     : is_least_upperbound R (fun i => inl (ds_map D i)) (inl (dcpo_lub D)).
   Proof.
     split.
@@ -72,7 +72,7 @@ Section BinarySum.
       + refine (Trunc_rec _ (ds_inhabited D)). intro i. exact (Hy i).
   Qed.
 
-  Lemma is_lub_inr_image (D : directed_set (dcpo_rel Y))
+  Lemma is_lub_inr_image (D : DirectedSet (dcpo_rel Y))
     : is_least_upperbound R (fun i => inr (ds_map D i)) (inr (dcpo_lub D)).
   Proof.
     split.
@@ -106,7 +106,7 @@ Section BinarySum.
     Definition copair_is_monotone : is_monotone copair_fun :=
       copair_monotone (fun x x' p => scm_monotone f p) (fun y y' p => scm_monotone g p).
 
-    Lemma copair_lub (D : directed_set (dcpo_rel sum_dcpo))
+    Lemma copair_lub (D : DirectedSet (dcpo_rel sum_dcpo))
       : copair_fun (dcpo_lub D) = dcpo_lub (directed_set_image copair_is_monotone D).
     Proof.
       destruct (all_inl_or_all_inr X Y D) as [HD | HD].

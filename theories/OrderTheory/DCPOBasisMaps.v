@@ -94,8 +94,8 @@ Section MapsViaBasis.
         exact (tr ((k; basis_wb_from r); (Hf _ _ p, Hf _ _ q))).
     Qed.
 
-    Definition map_directed_set_from_basis (x : X) : directed_set (dcpo_rel Y) :=
-      Build_directed_set _ _ (is_directed_map_from_basis x).
+    Definition map_directed_set_from_basis (x : X) : DirectedSet (dcpo_rel Y) :=
+      Build_DirectedSet _ _ (is_directed_map_from_basis x).
 
     (** The extension sends [x] to the supremum of [f] over the basis
         elements way-below [x]. *)
@@ -109,7 +109,7 @@ Section MapsViaBasis.
                (i; basis_wb_from (trans_way_below_le (basis_wb_to q) p))).
     Qed.
 
-    Lemma map_from_basis_lub (D : directed_set (dcpo_rel X))
+    Lemma map_from_basis_lub (D : DirectedSet (dcpo_rel X))
       : map_from_basis (dcpo_lub D)
         = dcpo_lub (directed_set_image map_from_basis_monotone D).
     Proof.

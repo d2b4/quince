@@ -48,7 +48,7 @@ Section LeastFixpoint.
     - exact (scm_monotone f IH).
   Qed.
 
-  Definition bot_iteration_directed_set : directed_set (dcpo_rel X) :=
+  Definition bot_iteration_directed_set : DirectedSet (dcpo_rel X) :=
     nat_directed_set bot_iteration_map bot_iteration_map_le_S.
 
   (** * 2. The least fixpoint *)

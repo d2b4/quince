@@ -43,7 +43,7 @@ Section Coordinates.
 
   (** * 2. Preservation of suprema *)
 
-  Lemma coordinates_lub (D : directed_set (dcpo_rel (X × Y)))
+  Lemma coordinates_lub (D : DirectedSet (dcpo_rel (X × Y)))
     : f (dcpo_lub D) = dcpo_lub (directed_set_image coordinates_monotone D).
   Proof.
     pose (D1 := scm_image pr1_scm D).

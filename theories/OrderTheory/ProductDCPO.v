@@ -61,9 +61,9 @@ Section ProductDCPO.
   Lemma is_dcpo_prod : is_dcpo R.
   Proof.
     intros I D HD.
-    pose (Dx := Build_directed_set I (fun i => fst (D i))
+    pose (Dx := Build_DirectedSet I (fun i => fst (D i))
                   (is_directed_comp fst (fun a b p => fst p) HD)).
-    pose (Dy := Build_directed_set I (fun i => snd (D i))
+    pose (Dy := Build_DirectedSet I (fun i => snd (D i))
                   (is_directed_comp snd (fun a b p => snd p) HD)).
     exists (dcpo_lub Dx, dcpo_lub Dy).
     apply is_least_upperbound_pair.
@@ -192,7 +192,7 @@ Section ProductLub.
 
   Context `{Funext} {X Y : DCPO}.
 
-  Lemma prod_dcpo_lub (D : directed_set (dcpo_rel (X × Y)))
+  Lemma prod_dcpo_lub (D : DirectedSet (dcpo_rel (X × Y)))
     : dcpo_lub D = (dcpo_lub (scm_image pr1_scm D), dcpo_lub (scm_image pr2_scm D)).
   Proof.
     refine (eq_lub _ (dcpo_antisymm (X × Y)) _ (dcpo_lub_is_least_ub D) _).
@@ -201,7 +201,7 @@ Section ProductLub.
     - exact (dcpo_lub_is_least_ub (scm_image pr2_scm D)).
   Qed.
 
-  Lemma prod_dcpo_lub' (D1 : directed_set (dcpo_rel X)) (D2 : directed_set (dcpo_rel Y))
+  Lemma prod_dcpo_lub' (D1 : DirectedSet (dcpo_rel X)) (D2 : DirectedSet (dcpo_rel Y))
     : dcpo_lub (X := X × Y) (prod_directed_set D1 D2) = (dcpo_lub D1, dcpo_lub D2).
   Proof.
     apply (dcpo_antisymm (X × Y)).
@@ -209,7 +209,7 @@ Section ProductLub.
       exact (le_dcpo_lub D1 i, le_dcpo_lub D2 j).
     - refine (Trunc_rec _ (ds_inhabited D1)). intro i.
       refine (Trunc_rec _ (ds_inhabited D2)). intro j.
-      pose (P := prod_directed_set D1 D2 : directed_set (dcpo_rel (X × Y))).
+      pose (P := prod_directed_set D1 D2 : DirectedSet (dcpo_rel (X × Y))).
       split.
       + apply dcpo_lub_le. intro i'.
         exact (fst (le_dcpo_lub P (i', j))).

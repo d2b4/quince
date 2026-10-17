@@ -32,7 +32,7 @@ Section FixpointDCPO.
 
   (** * 1. Fixpoints are closed under least upper bounds *)
 
-  Lemma lub_fixpoint (D : directed_set (dcpo_rel X))
+  Lemma lub_fixpoint (D : DirectedSet (dcpo_rel X))
       (HD : forall i, f (ds_map D i) = ds_map D i)
     : f (dcpo_lub D) = dcpo_lub D.
   Proof.
