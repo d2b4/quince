@@ -131,6 +131,7 @@ theories/StatsBook/DmiMje.v
 theories/StatsBook/FstatRsq.v
 theories/StatsBook/IndSelf.v
 theories/StatsBook/MeanLin.v
+theories/StatsBook/MeanMono.v
 theories/StatsBook/MeanMult.v
 theories/StatsBook/MeanNonneg.v
 theories/StatsBook/MomcentFirst.v

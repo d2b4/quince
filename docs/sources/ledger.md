@@ -50,6 +50,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P442 (fstat-rsq) | `theories/StatsBook/FstatRsq.v` | 23 | 41 | adapted |
 | P470 (ind-self) | `theories/StatsBook/IndSelf.v` | 23 | 32 | adapted |
 | P53 (mean-lin) | `theories/StatsBook/MeanLin.v` | 25 | 30 | mechanical |
+| P54 (mean-mono) | `theories/StatsBook/MeanMono.v` | 15 | 28 | adapted |
 | P55 (mean-mult) | `theories/StatsBook/MeanMult.v` | 26 | 77 | mechanical |
 | P52 (mean-nonneg) | `theories/StatsBook/MeanNonneg.v` | 15 | 24 | mechanical |
 | P167 (momcent-1st) | `theories/StatsBook/MomcentFirst.v` | 13 | 22 | mechanical |
