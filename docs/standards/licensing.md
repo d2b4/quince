@@ -49,7 +49,7 @@ ledger before any file is written:
 | Coq-HoTT | BSD 2-clause | The kernel directories are a build dependency, imported not copied. Files re-proved from `Classes` (`theories/Hierarchy/`) are derived work kept under BSD 2-clause; the notice is kept verbatim and each header names the module. |
 | UniMath | UniMath license (MIT-style) | Translated files are derived work, kept under MIT; the UniMath notice is kept verbatim and cited in each header. |
 | StatProofBook | CC BY-SA 4.0 | Formal proofs are treated as adaptations: `theories/StatsBook/` is CC BY-SA 4.0 with its own `LICENSE`, and each file attributes page, author, date, and URL. |
-| Rocq Stdlib | LGPL 2.1 | Only the ring/field tactic modules are imported. `Reals/Axioms.v` follows the shape of `Raxioms.v` but is written fresh; nothing is copied. |
+| Rocq Stdlib | LGPL 2.1 | Only the ring/field tactic modules are imported. `Reals/Axioms.v` follows the shape of `Raxioms.v`, and the files whose ledger rows name a Stdlib module (`Reals/Inequalities`, `Sum`, `Pow`, `MinMax`, `Abs`, `AbsTriangle`, `Dist`, `Combinatorics/Permutation`) take its statement list as shape only; all are written fresh; nothing is copied. |
 | HoTT Book | CC BY-SA 3.0 | Not yet ported. Would need its own share-alike directory, as StatsBook does. |
 
 ## Why

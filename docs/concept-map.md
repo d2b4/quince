@@ -12,7 +12,7 @@ standard and must be refounded before the node grows), **absent**.
 Order within a section is the intended build order; later nodes depend
 on earlier ones.
 
-Last revised 2026-10-17, when section 1 (operation classes, lattice, order, algebra and ordered-algebra predicates, structure records), section 2's naturals, integers, integer ring tactic and rationals (b) and (c), section 3's Galois connections, complete lattices, well-founded relations and ordinals (as a set and as an ordinal), section 4's finite sums, lists and finite types and section 5's transcendental stubs landed and section 3's partial-order and DCPO records were refounded; defect list revised the same day. Revise the
+Last revised 2026-10-17, when section 1 (operation classes, lattice, order, algebra and ordered-algebra predicates, structure records), section 2's naturals, integers, integer ring tactic and rationals (b) and (c), section 3's Galois connections, complete lattices, well-founded relations and ordinals (as a set and as an ordinal), section 4's finite sums, lists and finite types and section 5's transcendental stubs landed, and section 5's sequences node was split into four rows, of which the first (absolute value, maximum, minimum, distance) landed and section 3's partial-order and DCPO records were refounded; defect list revised the same day. Revise the
 map when a node changes state, not on a schedule.
 
 ## 0. Kernel (imported, not built)
@@ -76,7 +76,10 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Node | State | Sources |
 | --- | --- | --- |
 | Transcendental functions as axiomatic stubs: `exp`, `ln`, `sqrt`, `pow`, with the identities the statistics line needs | present | Quince `Analysis/Exp` (four axioms), `Ln` (two), `Rpower` and `Sqrt` (defined from them), `Reals/Pow` and `Reals/Inequalities`; Rocq Stdlib `Exp_prop`, `Rpower`, `R_sqrt` gave the statement list |
-| Sequences, limits, series over the reals | absent | Coquelicot for the Stdlib shapes; HoTT Book chapter 11 |
+| Absolute value, maximum and minimum on the reals; the distance | present | Quince `Reals/MinMax` (`Rmax`, `Rmin` by the decidable order, bound and selection laws, opposites), `Abs` (`Rabs` by the sign, its value on each sign, `Rle_abs`, `Rabs_Ropp`, the two-sided bounds, positivity off zero), `AbsTriangle` (`Rabs_mult`, the triangle inequality and its inverse forms), `Dist` (`Rdist`, a metric); original over `Reals/Axioms`, Rocq Stdlib `Rbasic_fun`, `Rfunctions` for the statement list only, as `Reals/Inequalities` uses `RIneq` |
+| Sequences and limits: convergence, uniqueness, the algebra of limits, order and squeeze, the Archimedean limit of 1/n | absent | Rocq Stdlib `Rseries`, `SeqProp`, `Rlimit` and Coquelicot for the statement shapes; original; needs the row above |
+| Series: convergence of partial sums over `Reals/Sum`, linearity, the geometric series, comparison | absent | Rocq Stdlib `Rseries` (`GP_infinite`), `PartSum`; Coquelicot; needs the two rows above |
+| Completeness: least upper bounds, monotone and Cauchy convergence | absent | Blocked: `Reals/Axioms` has no completeness axiom (nine axioms, Archimedean ordered field) and section 2's constructed reals are blocked; the backlog records the decision to make |
 | Derivatives | absent | Coquelicot |
 
 ## 6. Probability and statistics (`theories/StatsBook/`)

@@ -1,6 +1,7 @@
 (** Inequalities for the axiomatic reals: positivity of sums, products,
     inverses and squares, cancellation of addition and multiplication,
-    and the sign of the naturals.
+    the sign of the naturals, opposites, two-sided addition and right
+    multiplication.
 
     Original. The statements follow Rocq Stdlib's RIneq.v in name
     where a name exists there; the proofs are written against the
@@ -174,3 +175,69 @@ Proof.
   exact (Rlt_le_trans 0 1 (1 + INR n) Rlt_0_1
            (Rle_plus_nonneg 1 (INR n) (INR_nonneg n))).
 Defined.
+
+(** * Rewriting along paths in a non-strict inequality *)
+
+Lemma Rle_rewrite_l {x x' y : R} (p : x = x') : x ≤ y -> x' ≤ y.
+Proof. intro H. exact (transport (fun w => w ≤ y) p H). Defined.
+
+Lemma Rle_rewrite_r {x y y' : R} (p : y = y') : x ≤ y -> x ≤ y'.
+Proof. intro H. exact (transport (fun w => x ≤ w) p H). Defined.
+
+(** * Opposites *)
+
+Lemma Ropp_involutive (x : R) : - - x = x.
+Proof. ring_paths. Qed.
+
+Lemma Ropp_0 : - (0 : R) = 0.
+Proof. ring_paths. Qed.
+
+Lemma Ropp_eq_0 (x : R) : - x = 0 -> x = 0.
+Proof. intro e. exact ((Ropp_involutive x)^ @ ap Ropp e @ Ropp_0). Qed.
+
+Lemma Ropp_lt_contravar (x y : R) : x < y -> - y < - x.
+Proof.
+  intro H.
+  refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rplus_lt_compat_l (- x - y) x y H))); ring_paths.
+Qed.
+
+Lemma Ropp_le_contravar (x y : R) : x ≤ y -> - y ≤ - x.
+Proof.
+  intros [H | e].
+  - left. exact (Ropp_lt_contravar x y H).
+  - right. exact (ap Ropp e^).
+Qed.
+
+Lemma Ropp_le_0 (x : R) : 0 ≤ x -> - x ≤ 0.
+Proof. intro H. exact (Rle_rewrite_r Ropp_0 (Ropp_le_contravar 0 x H)). Qed.
+
+Lemma Ropp_0_le (x : R) : x ≤ 0 -> 0 ≤ - x.
+Proof. intro H. exact (Rle_rewrite_l Ropp_0 (Ropp_le_contravar x 0 H)). Qed.
+
+(** * Two-sided addition, right multiplication *)
+
+Lemma Rplus_le_compat (x y z w : R) (H1 : x ≤ y) (H2 : z ≤ w) : x + z ≤ y + w.
+Proof. exact (Rle_trans _ _ _ (Rplus_le_compat_r x y z H1) (Rplus_le_compat_l y z w H2)). Qed.
+
+Lemma Rplus_lt_le_compat (x y z w : R) (H1 : x < y) (H2 : z ≤ w) : x + z < y + w.
+Proof. exact (Rlt_le_trans _ _ _ (Rplus_lt_compat_r x y z H1) (Rplus_le_compat_l y z w H2)). Qed.
+
+Lemma Rplus_lt_compat (x y z w : R) (H1 : x < y) (H2 : z < w) : x + z < y + w.
+Proof. exact (Rlt_trans _ _ _ (Rplus_lt_compat_r x y z H1) (Rplus_lt_compat_l y z w H2)). Qed.
+
+Lemma Rmult_le_pos (x y : R) : 0 ≤ x -> 0 ≤ y -> 0 ≤ x * y.
+Proof.
+  intros Hx Hy. refine (Rle_rewrite_l _ (Rmult_le_compat_l x 0 y Hx Hy)). ring_paths.
+Qed.
+
+Lemma Rmult_le_compat_r (x y z : R) : 0 ≤ x -> y ≤ z -> y * x ≤ z * x.
+Proof.
+  intros Hx H.
+  refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rmult_le_compat_l x y z Hx H))); ring_paths.
+Qed.
+
+Lemma Rmult_lt_compat_r (x y z : R) : 0 < x -> y < z -> y * x < z * x.
+Proof.
+  intros Hx H.
+  refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rmult_lt_compat_l x y z Hx H))); ring_paths.
+Qed.

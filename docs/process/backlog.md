@@ -49,3 +49,11 @@ maintain status columns.
   audited-assumptions measure; its kernel-line warning (added
   2026-10-17) becomes an error when the last `HoTT.Classes` import
   migrates.
+- 2026-10-17: Section 5 "Completeness" is blocked by the same decision
+  as section 2's constructed reals: `Reals/Axioms` is an Archimedean
+  ordered field with nine axioms and no least-upper-bound axiom, so
+  monotone and Cauchy convergence cannot be proved. Either add a tenth
+  axiom (the shape of Stdlib `Raxioms.completeness`, over a predicate
+  `R -> HProp`) and extend the allow-list and the axiom count in
+  `docs/standards/proofs.md`, or wait for the constructed reals and
+  prove it. The sequence, limit and series rows do not need it.

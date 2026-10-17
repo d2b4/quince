@@ -104,8 +104,12 @@ theories/OrderTheory/SumPreorder.v
 theories/OrderTheory/UnitDCPO.v
 theories/OrderTheory/WayBelow.v
 theories/OrderTheory/WellFounded.v
+theories/Reals/Abs.v
+theories/Reals/AbsTriangle.v
 theories/Reals/Axioms.v
+theories/Reals/Dist.v
 theories/Reals/Inequalities.v
+theories/Reals/MinMax.v
 theories/Reals/Order.v
 theories/Reals/Pow.v
 theories/Reals/Ring.v

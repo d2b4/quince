@@ -275,7 +275,10 @@ the permutation relation on the kernel's lists, with Rocq Stdlib's
 `Combinatorics/Binomial.v` and `Counting.v` (2026-10-17) are powers on
 the hierarchy, the binomial theorem and the bridge from the kernel's
 `fcard` to Quince's sums, with Mathlib's statement shapes; `Reals/Pow.v`
-became a facade over `Power.v` the same day. `Analysis/` (2026-10-17) stubs the exponential and the
+became a facade over `Power.v` the same day. `Reals/MinMax.v`, `Abs.v`,
+`AbsTriangle.v` and `Dist.v` (2026-10-17) are the maximum, minimum,
+absolute value and distance on the axiomatic reals, with Rocq Stdlib's
+`Rbasic_fun.v` and `Rfunctions.v` as statement lists only. `Analysis/` (2026-10-17) stubs the exponential and the
 logarithm with six axioms, the textbook properties from which Rocq
 Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
 statistics line uses; the lemma names follow Stdlib's, nothing is
@@ -314,8 +317,12 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Experiments/SpecEquiv.v` | 171 | original |
 | `theories/Reals/Axioms.v` | 248 | original (since 2026-10-17 one structure axiom, `IsArchimedeanField R`, and eight for the type and operations; the laws of Stdlib's `Raxioms.v` are projections under Stdlib's names) |
 | `theories/Reals/Order.v` | 68 | original |
-| `theories/Reals/Inequalities.v` | 176 | original (positivity and cancellation lemmas, after Stdlib's RIneq names) |
+| `theories/Reals/Inequalities.v` | 243 | original (positivity and cancellation lemmas, opposites, two-sided addition and right multiplication, after Stdlib's RIneq names) |
 | `theories/Reals/Pow.v` | 48 | original (since 2026-10-17 a facade: `pow` is `Hierarchy/Power`'s `npow` at `R`, the Rocq Stdlib `Rfunctions` names projections; before that a recursion of its own) |
+| `theories/Reals/MinMax.v` | 159 | original (`Rmax`, `Rmin` by `Rle_lt_dec`; bounds, selection, commutativity, least upper bound and greatest lower bound in both senses, opposites; Stdlib `Rbasic_fun` names) |
+| `theories/Reals/Abs.v` | 139 | original (`Rabs` by the sign; value on each sign, non-negativity, `Rle_abs`, `Rabs_Ropp`, `Rabs_minus_sym`, the bounds `Rabs_def1`, `Rabs_def2`, `Rabs_le`, positivity off zero, `Rabs_eq_0`, idempotence; Stdlib `Rbasic_fun` names) |
+| `theories/Reals/AbsTriangle.v` | 74 | original (`Rabs_mult`, `Rabs_triang`, `Rabs_triang_inv`, `Rabs_triang_inv2`; Stdlib `Rbasic_fun` names) |
+| `theories/Reals/Dist.v` | 53 | original (`Rdist x y := Rabs (x - y)`; non-negativity, symmetry, zero iff equal, triangle inequality, additivity, scaling; Stdlib `Rfunctions` names) |
 | `theories/Analysis/Exp.v` | 119 | original (stub: four axioms; the rest derived) |
 | `theories/Analysis/Ln.v` | 121 | original (stub: two axioms; the rest derived) |
 | `theories/Analysis/Rpower.v` | 53 | original (defined as exp (y * ln x)) |
