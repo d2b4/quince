@@ -54,20 +54,22 @@ notations) and a few for `orders`, `abstract_algebra`, `rings`,
    changing one import line. Landed 2026-10-17: `Hierarchy/Operations.v`
    and `Notations.v`, with thirty-one files switched;
    `Combinatorics/EquivRelClosure.v` followed the same day once
-   `Hierarchy/Orders.v` defined `IsEquivRel`. Three files still import
-   from `Classes`: the ones in `Reals/Construction/` (step 3).
+   `Hierarchy/Orders.v` defined `IsEquivRel`. The three files of
+   `Reals/Construction/` remained until step 3.
 2. Move the ordered-field interface in `Reals/` onto the Quince tower.
    Landed 2026-10-17: `Reals/Axioms.v` has one structure axiom,
    `IsArchimedeanField R` of `Hierarchy/OrderedRing.v`, and projects
    the named laws from it.
 3. Re-prove the integer and fraction-field constructions that
-   `Reals/Construction/` uses, or defer that directory until the
-   rationals' order is solved, which the backlog already names as its
-   blocker.
+   `Reals/Construction/` uses. Landed 2026-10-17: `Numbers/Int`,
+   `IntOrder`, `Rationals`, `RationalsRing`, `RationalsField`,
+   `RationalsOrder` and `RationalsOrderedField` give the integers and
+   the rationals as a decidable ordered field on the kernel's `Int` and
+   `Colimits.Quotient`; `Reals/Construction/` was retired the same day
+   with nothing imported from it.
 
-The standards script reports every `From HoTT` import outside the
-kernel directories as a warning; the warning becomes an error when the
-last of the three migrates.
+The standards script rejects every `From HoTT` import outside the
+kernel directories; no file in `theories/` has one.
 
 ## Why
 
@@ -79,6 +81,6 @@ universe machinery are the prover's, and re-implementing them would
 mean forking Coq-HoTT rather than building a library on it.
 
 **Checked by:** the Stdlib allow-list in `scripts/check_standards.sh`
-already limits Stdlib imports; the kernel-line check in the same script
-warns on `From HoTT` imports outside the kernel directories and will
-reject them once the last one migrates.
+limits Stdlib imports; the kernel-line check in the same script rejects
+every `From HoTT` import outside the kernel directories (an error since
+2026-10-17, when `Reals/Construction/` was retired).

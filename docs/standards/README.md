@@ -15,7 +15,7 @@ runs it.
 | How things are named | [naming.md](naming.md) | No |
 | How proofs are written and what may be assumed | [proofs.md](proofs.md) | Yes (Admitted, Axiom) |
 | How structures are defined: one tower, unbundled classes | [hierarchy.md](hierarchy.md) | Not yet (checks on the backlog) |
-| What is imported from Coq-HoTT and what is re-proved | [kernel.md](kernel.md) | Not yet (after the notation migration) |
+| What is imported from Coq-HoTT and what is re-proved | [kernel.md](kernel.md) | Yes (kernel-line check) |
 | What makes the repository portable | [portability.md](portability.md) | Partly (pins) |
 | Which licenses apply where, and the gate for new sources | [licensing.md](licensing.md) | Yes (header line, share-alike directories, notices) |
 

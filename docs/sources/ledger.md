@@ -209,7 +209,7 @@ instances live in the file of each class.
 | HoTT.Classes.implementations.natpair_integers (`Zle`, `Zlt`, the semiring orders) | `theories/Numbers/IntOrder.v` | 1116 | 226 | reproved (order by the sign of the difference, decidable by computation; `IsStrictOrderedRing`, `IsTotalOrder`, trichotomy, tight apartness) |
 | HoTT.Classes.implementations.field_of_fractions (module Frac: the fraction record, its equivalence, the operations and their respect proofs) | `theories/Numbers/Rationals.v` | 560 | 166 | reproved (over `Numbers/Int` with a positive denominator, not an arbitrary integral domain with a nonzero one; `Q` the kernel's `Colimits.Quotient`, operations by `Quotient_rec2`; respect proofs one cancellation and `int_ring`) |
 | HoTT.Classes.implementations.field_of_fractions (module Frac ring laws, FracField `F_ring`) | `theories/Numbers/RationalsRing.v` | 560 | 118 | reproved (each law one `int_ring` call after quotient induction into an hProp; no Funext) |
-| HoTT.Classes.implementations.field_of_fractions (FracField `F_dec`, `Fdec_rec`, `F_field`) | `theories/Numbers/RationalsField.v` | 560 | 202 | reproved (decidable paths by a Boolean test descended to the quotient, no univalence; the inverse by the sign of the numerator keeps the denominator positive; `IsDecField` with no axiom, `IsField` and `IsIntegralDomain` under Funext by Hierarchy/Field) |
+| HoTT.Classes.implementations.field_of_fractions (FracField `F_dec`, `Fdec_rec`, `F_field`) | `theories/Numbers/RationalsField.v` | 560 | 216 | reproved (decidable paths by a Boolean test descended to the quotient, no univalence; the inverse by the sign of the numerator keeps the denominator positive; `IsDecField` with no axiom, `IsField` and `IsIntegralDomain` under Funext by Hierarchy/Field) |
 
 On 2026-10-17 the thirty-one files that imported `canonical_names` only
 for its classes and notations (the `StatsBook/` directory, `Reals/Axioms`,
@@ -231,9 +231,16 @@ Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
 statistics line uses; the lemma names follow Stdlib's, nothing is
 copied, and `sqrt`, `pow` and `Rpower` are definitions.
 `Experiments/SpecEquiv.v` is a demonstration written for the HoTT
-experiment. `Reals/Construction/` is an unfinished attempt at
-constructive rationals using Coq-HoTT's `natpair_integers` and
-`field_of_fractions`.
+experiment. `Reals/Construction/` (three files, 311 lines) was an
+unfinished attempt at constructive rationals on Coq-HoTT's
+`natpair_integers` and `field_of_fractions`, with two axioms; it was
+retired on 2026-10-17 when `Numbers/Rationals*` landed the rationals
+as a decidable ordered field on the kernel's quotient with no axiom.
+`Numbers/IntSign.v`, `RationalsOrder.v` and `RationalsOrderedField.v`
+are original: the fraction order a/b ≤ c/d iff a*d ≤ c*b follows the
+`Zle` pattern of Coq-HoTT's `natpair_integers`, the statement list is
+`Hierarchy/OrderedRing`, and every law is lifted from fractions
+through a Boolean encoding so that no Funext is assumed.
 
 | Quince file | Lines | Note |
 | --- | --- | --- |
@@ -241,11 +248,11 @@ constructive rationals using Coq-HoTT's `natpair_integers` and
 | `theories/Hierarchy/OrderStructures.v` | 133 | original (structure records for the order and lattice predicates; mechanical) |
 | `theories/Hierarchy/AlgebraStructures.v` | 195 | original (structure records for the algebra and ordered-algebra predicates; mechanical) |
 | `theories/Numbers/IntRing.v` | 114 | original (Stdlib `ring` for `Int` through a decidable Prop-valued equality; axiom-free) |
+| `theories/Numbers/IntSign.v` | 102 | original (Boolean sign tests on `Int`, invariant under a positive factor; cancellation, antisymmetry) |
+| `theories/Numbers/RationalsOrder.v` | 232 | original (comparison tests on fractions descended to `Q` by `Quotient_rec2`; `Le`, `Lt` decidable by computation; implications lifted through `implb`; total order, ordered ring) |
+| `theories/Numbers/RationalsOrderedField.v` | 191 | original (strict order, strictly ordered ring, decidable trichotomy, `isorderedfield_Q`, apartness) |
 | `theories/Experiments/SpecEquiv.v` | 171 | original |
 | `theories/Reals/Axioms.v` | 248 | original (since 2026-10-17 one structure axiom, `IsArchimedeanField R`, and eight for the type and operations; the laws of Stdlib's `Raxioms.v` are projections under Stdlib's names) |
-| `theories/Reals/Construction/Cauchy.v` | 62 | original |
-| `theories/Reals/Construction/QOrder.v` | 174 | original |
-| `theories/Reals/Construction/Rationals.v` | 75 | original |
 | `theories/Reals/Order.v` | 68 | original |
 | `theories/Reals/Inequalities.v` | 176 | original (positivity and cancellation lemmas, after Stdlib's RIneq names) |
 | `theories/Reals/Pow.v` | 66 | original (natural-number powers by recursion) |

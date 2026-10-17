@@ -33,9 +33,12 @@ theories/Hierarchy/Ring.v
 theories/Numbers/Int.v
 theories/Numbers/IntOrder.v
 theories/Numbers/IntRing.v
+theories/Numbers/IntSign.v
 theories/Numbers/Nat.v
 theories/Numbers/Rationals.v
 theories/Numbers/RationalsField.v
+theories/Numbers/RationalsOrder.v
+theories/Numbers/RationalsOrderedField.v
 theories/Numbers/RationalsRing.v
 theories/OrderTheory/AlgebraicDCPO.v
 theories/OrderTheory/BinarySumDCPO.v
@@ -85,9 +88,6 @@ theories/OrderTheory/SumPreorder.v
 theories/OrderTheory/UnitDCPO.v
 theories/OrderTheory/WayBelow.v
 theories/Reals/Axioms.v
-theories/Reals/Construction/Cauchy.v
-theories/Reals/Construction/QOrder.v
-theories/Reals/Construction/Rationals.v
 theories/Reals/Inequalities.v
 theories/Reals/Order.v
 theories/Reals/Pow.v

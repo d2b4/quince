@@ -12,7 +12,7 @@ standard and must be refounded before the node grows), **absent**.
 Order within a section is the intended build order; later nodes depend
 on earlier ones.
 
-Last revised 2026-10-17, when section 1 (operation classes, lattice, order, algebra and ordered-algebra predicates, structure records), section 2's naturals, integers, integer ring tactic and rationals (b) and section 5's transcendental stubs landed and section 3's partial-order and DCPO records were refounded; defect list revised the same day. Revise the
+Last revised 2026-10-17, when section 1 (operation classes, lattice, order, algebra and ordered-algebra predicates, structure records), section 2's naturals, integers, integer ring tactic and rationals (b) and (c) and section 5's transcendental stubs landed and section 3's partial-order and DCPO records were refounded; defect list revised the same day. Revise the
 map when a node changes state, not on a schedule.
 
 ## 0. Kernel (imported, not built)
@@ -40,7 +40,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Integers; ring and order | present | Quince `Numbers/Int` (the kernel's `Spaces.Int` as a commutative ring and integral domain), `IntOrder` (strictly ordered ring, total order, trichotomy); statement list from Coq-HoTT `Classes.implementations.natpair_integers`, whose quotient of pairs the kernel's type replaces |
 | Rationals (a): a ring tactic for the integers, so the quotient-respect proofs of (b) and (c) are mechanical | present | Quince `Numbers/IntRing` (`int_ring`, through a Prop-valued equality decided by cases, axiom-free; `Reals/Ring` made axiom-free the same way); Rocq Stdlib `Ring` through the allow-list |
 | Rationals (b): Q as a quotient of pairs of integers; ring and decidable field | present | Quince `Numbers/Rationals` (fractions with a positive denominator, `Q` as the kernel's `Colimits.Quotient`, operations by `Quotient_rec2`), `RationalsRing` (`iscommutativering_Q`, each law one `int_ring` call), `RationalsField` (decidable paths without univalence, the inverse by sign, `isdecfield_Q`; a field and integral domain under Funext); re-proved from Coq-HoTT `Classes.implementations.field_of_fractions` |
-| Rationals (c): the order on Q, total and compatible with the field; retire `Reals/Construction/` | defect | Quince `Reals/Construction/QOrder` leaves two quotient-respect proofs as axioms on Coq-HoTT's `FracField`, the last three files above the kernel line; replaced, not repaired |
+| Rationals (c): the order on Q, total and compatible with the field; retire `Reals/Construction/` | present | Quince `Numbers/RationalsOrder` (comparison tests descended to the quotient, `Le` and `Lt` decidable by computation, total order, ordered ring), `RationalsOrderedField` (`isorderedfield_Q` with trichotomy, apartness), `IntSign`; no axiom, no Funext. `Reals/Construction/` retired 2026-10-17; nothing in `theories/` imports above the kernel line |
 | Reals, axiomatic: Archimedean ordered field | present | Quince `Reals/Axioms` (one structure axiom `IsArchimedeanField R` over section 1, the laws of Rocq Stdlib's `Raxioms` projected from it), `Ring`, `Order` |
 | Reals, constructed: Cauchy completion, agreement with the axioms | absent | HoTT Book chapter 11; Coq-HoTT `Classes.theory.premetric`; UniMath Dedekind reals |
 | Ring and field tactic bridge | present | Quince `Reals/Ring` (axiom-free since 2026-10-17: the Prop-valued equality has its carrier as a parameter, so it eliminates into paths); Stdlib `Ring`, `Field` through the allow-list |
@@ -119,10 +119,9 @@ and `DCPO` records, whose three law fields each are now one
 building them from the kernel's `PreOrder`; the order of a DCPO is
 typeclass-opaque so that its instances come from the record.
 
-1. Section 1, kernel line: three files (grep on 2026-10-17) import from
-   `HoTT.Classes`: `Reals/Construction/Rationals`, `QOrder` and `Cauchy`
-   (the integer and fraction-field constructions, migration step 3 of
-   [kernel.md](standards/kernel.md)). `Combinatorics/EquivRelClosure`
-   switched to `IsEquivRel` on 2026-10-17; the thirty-one files that
-   wanted only the operation classes and notations switched the same
-   day.
+Fixed on 2026-10-17: section 1's kernel line. The three files of
+`Reals/Construction/` that imported `HoTT.Classes` were retired once
+`Numbers/Rationals*` gave the rationals as a decidable ordered field on
+the kernel's `Colimits.Quotient` (migration step 3 of
+[kernel.md](standards/kernel.md)); the standards script now rejects an
+import above the line. No defect is open.

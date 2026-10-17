@@ -22,7 +22,6 @@ call Stdlib's `lra`; it cannot see the axiomatic `R`.
 reals, its seven operations and the one structure axiom
 `R_archimedean_field : IsArchimedeanField R`, nine axioms; the laws
 are projections),
-`Reals/Construction/QOrder.v` (two deferred quotient-respect proofs),
 `Analysis/Exp.v` (the exponential and three of its laws, four axioms)
 and `Analysis/Ln.v` (the logarithm and its inversion of the
 exponential, two axioms).

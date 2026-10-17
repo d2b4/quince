@@ -7,9 +7,6 @@ maintain status columns.
   written but have not been run; confirm the clean-machine build passes
   (`docker build .`) and that the CI cache key works, then remove this
   line.
-- 2026-10-16: `theories/Reals/Construction/QOrder.v` leaves two
-  quotient-respect proofs as axioms; the rationals' order is the
-  blocker for a constructive `R`.
 - 2026-10-16: Foundation gap that blocks further StatProofBook ports:
   finite sums over lists (the transcendental stubs landed 2026-10-17).
 - 2026-10-16: Port the remaining StatProofBook ring/field proofs (about
@@ -26,10 +23,6 @@ maintain status columns.
   which needs the natural-number distance lemmas of UniMath's
   `MoreFoundations.Nat`; `Combinatorics.WellFoundedRelations` (277),
   heavy on function-extensionality path algebra.
-- 2026-10-16: Coherence defect named in `docs/concept-map.md`: move the
-  three remaining `HoTT.Classes` imports (`Reals/Construction/`) onto
-  the hierarchy (`docs/standards/kernel.md`, migration steps 2 and 3);
-  `Combinatorics/EquivRelClosure` migrated 2026-10-17.
 - 2026-10-17: The `PartialOrder` and `DCPO` records of `OrderTheory/`
   were refounded on `Hierarchy/Orders` the same day; the remaining
   restatements of hierarchy laws in `OrderTheory/` are the explicit

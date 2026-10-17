@@ -10,7 +10,6 @@ MAX_LINES=250
 # Files allowed to declare axioms (standards: proofs.md, "Axioms").
 AXIOM_FILES=(
     theories/Reals/Axioms.v
-    theories/Reals/Construction/QOrder.v
     theories/Analysis/Exp.v
     theories/Analysis/Ln.v
 )
@@ -116,13 +115,12 @@ done
 # Kernel line (standards: kernel.md): a Quince file imports only kernel
 # modules of Coq-HoTT. Each imported module is resolved to its file under
 # the installed library, as Rocq resolves a suffix, and classified by its
-# top-level directory or, for a module at the root, its own name. Reported
-# as a warning, not a failure, until the last importer of a re-prove
-# directory migrates (kernel.md, migration).
+# top-level directory or, for a module at the root, its own name. An
+# import from a re-prove directory is a failure since 2026-10-17, when
+# the last such importer (Reals/Construction/) was retired.
 KERNEL_MODULES='Basics|Types|Tactics|Axioms|Metatheory|Truncations|HIT|Colimits|Limits|Diagrams|Modalities|Cubical|Universes|Equiv|Pointed|Homotopy|Spectra|Spaces|Utf8|Utf8Minimal|HFiber|EquivGroupoids|ExcludedMiddle|Extensions|Factorization|Functorish|Idempotents|Projective'
 HOTT_ROOT="${OPAM_SWITCH:-$ROOT_DIR}/_opam/lib/coq/user-contrib/HoTT"
 if [ -d "$HOTT_ROOT" ]; then
-    kernel_warnings=0
     for f in "${VFILES[@]}"; do
         above=""
         while IFS= read -r line; do
@@ -138,11 +136,9 @@ if [ -d "$HOTT_ROOT" ]; then
             done
         done < <(grep -E '^From HoTT' "$f" || true)
         if [ -n "$above" ]; then
-            echo "standards: warning: $f imports above the kernel line:$(tr ' ' '\n' <<<"$above" | sort -u | tr '\n' ' ')" >&2
-            kernel_warnings=$((kernel_warnings + 1))
+            report "$f imports above the kernel line:$(tr ' ' '\n' <<<"$above" | sort -u | tr '\n' ' ')"
         fi
     done
-    [ "$kernel_warnings" = 0 ] || echo "standards: $kernel_warnings file(s) import above the kernel line (warning)" >&2
 else
     echo "standards: kernel-line check skipped ($HOTT_ROOT not found)" >&2
 fi

@@ -49,6 +49,13 @@ Proof.
   - reflexivity.
 Qed.
 
+Lemma frac_eqb_true (q r : Frac) (e : frac_eq q r) : frac_eqb q r = true.
+Proof.
+  unfold frac_eqb. destruct (dec (frac_eq q r)) as [_ | ne].
+  - reflexivity.
+  - elim (ne e).
+Qed.
+
 Definition Q_eqb : Q -> Q -> Bool
   := Quotient_rec2 frac_eq Bool frac_eqb
        (fun q q' r e => frac_eqb_iff (transitivity (symmetry _ _ e)) (transitivity e))
@@ -101,6 +108,13 @@ Proof.
   - exact (inl p).
   - exact (inr (fun p => true_ne_false ((Q_eqb_paths p)^ @ h))).
 Defined.
+
+Lemma Q_paths_of_eqb (x y : Q) (e : Q_eqb x y = true) : x = y.
+Proof.
+  destruct (Q_eq_or_eqb_false x y) as [p | h].
+  - exact p.
+  - elim (true_ne_false (e^ @ h)).
+Qed.
 
 Lemma Q_one_ne_zero : (1 : Q) <> 0.
 Proof.
