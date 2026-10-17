@@ -12,7 +12,7 @@ standard and must be refounded before the node grows), **absent**.
 Order within a section is the intended build order; later nodes depend
 on earlier ones.
 
-Last revised 2026-10-17, when section 1 (operation classes, lattice, order, algebra and ordered-algebra predicates, structure records), section 2's naturals, integers, integer ring tactic and rationals (b) and (c), section 3's Galois connections, complete lattices and well-founded relations with ordinals as a set, section 4's finite sums and section 5's transcendental stubs landed and section 3's partial-order and DCPO records were refounded; defect list revised the same day. Revise the
+Last revised 2026-10-17, when section 1 (operation classes, lattice, order, algebra and ordered-algebra predicates, structure records), section 2's naturals, integers, integer ring tactic and rationals (b) and (c), section 3's Galois connections, complete lattices, well-founded relations and ordinals (as a set and as an ordinal), section 4's finite sums and section 5's transcendental stubs landed and section 3's partial-order and DCPO records were refounded; defect list revised the same day. Revise the
 map when a node changes state, not on a schedule.
 
 ## 0. Kernel (imported, not built)
@@ -59,7 +59,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Galois connections, closure operators | present | Quince `OrderTheory/GaloisConnection` (over `IsPartialOrder`; monotonicity, triple identities, uniqueness, composition, the opposite order), `ClosureOperator` (closure and kernel operators, closed elements, from and to a Galois connection); original, shapes from Mathlib `Order.GaloisConnection`, `Order.Closure`; UniMath `OrderTheory.Posets` has neither |
 | Complete lattices, Knaster-Tarski | present | Quince `Hierarchy/CompleteLattice` (`IsCompleteLattice` refining `IsLattice` by the operation class `Sup`; `inf`, top, bottom derived; `HProp` under Univalence), `OrderTheory/KnasterTarski` (`lfp`, `gfp` of a monotone endomap); re-proved from UniMath `OrderTheory.Lattice.CompleteHeyting`, fixpoints original with Mathlib `Order.FixedPoints` shapes |
 | Well-founded relations; ordinals as a set: extensionality, order isomorphisms, simulations | present | Quince `OrderTheory/WellFounded` (`IsWellFounded`, induction, recursion, pullback, subrelations, `nat`), `Ordinal` (`IsExtensional`, `IsOrdinal` over `Lt`, the record `Ordinal`, `OrderIso`, paths under Univalence), `Simulation` (`IsSimulation`, injectivity, uniqueness, `Ordinal` an hSet under Univalence, ordinals by an injective simulation); re-proved from Coq-HoTT `Sets.Ordinals`; HoTT Book section 10.3 |
-| The ordinal of ordinals: initial segments, `<` on `Ordinal`, successor, limit | absent | Coq-HoTT `Sets.Ordinals` (re-prove; needs `PropResizing`, which no Quince file assumes yet); HoTT Book section 10.3 |
+| The ordinal of ordinals: initial segments, `<` on `Ordinal`, successor, limit | present | Quince `OrderTheory/InitialSegment` (the segment below an element, its inclusion a simulation, injectivity, the isomorphism along a simulation), `OrdinalOfOrdinals` (`<` on `Ordinal`, `Ordinal` an ordinal under Univalence, an ordinal is its own initial segment in `Ordinal`), `OrdinalSuccessor`, `OrdinalLimit` (the limit as the kernel's set quotient, `≤` on `Ordinal`, upper bound); re-proved from Coq-HoTT `Sets.Ordinals` without its `PropResizing`, the relation of an ordinal constrained to its carrier's universe; HoTT Book section 10.3 |
 
 ## 4. Combinatorics (`theories/Combinatorics/`)
 

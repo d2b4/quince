@@ -64,6 +64,7 @@ theories/OrderTheory/Fubini.v
 theories/OrderTheory/GaloisConnection.v
 theories/OrderTheory/HPropDCPO.v
 theories/OrderTheory/HausdorffSeparated.v
+theories/OrderTheory/InitialSegment.v
 theories/OrderTheory/IntrinsicApartness.v
 theories/OrderTheory/KnasterTarski.v
 theories/OrderTheory/LeastFixpoint.v
@@ -73,6 +74,9 @@ theories/OrderTheory/MaximalElements.v
 theories/OrderTheory/MonotoneMapOrder.v
 theories/OrderTheory/MonotoneMaps.v
 theories/OrderTheory/Ordinal.v
+theories/OrderTheory/OrdinalLimit.v
+theories/OrderTheory/OrdinalOfOrdinals.v
+theories/OrderTheory/OrdinalSuccessor.v
 theories/OrderTheory/PartialOrder.v
 theories/OrderTheory/Pataraia.v
 theories/OrderTheory/PointedPartialOrder.v

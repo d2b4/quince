@@ -21,7 +21,7 @@
     1. Simulations, identity, composition, a proposition under Funext
     2. Injectivity and uniqueness between ordinals
     3. Order isomorphisms are simulations; [Ordinal] is a set
-    4. Ordinals by an injective simulation
+    4. Ordinals by an injective simulation, along an equivalence
 
     Layer: OrderTheory.
     Dependencies: WellFounded, Ordinal, Hierarchy Operations,
@@ -182,6 +182,27 @@ Proof.
       by exact (transitivity (simulation_hom f ab) (simulation_hom f bc)).
     refine (Trunc_rec _ (simulation_minimal f ac)). intros [a' [a'c e]].
     destruct (injective f _ _ e). exact a'c.
+Defined.
+
+(** Any type equivalent to an ordinal is an ordinal, with the relation
+    transported along the equivalence; no resizing, the relation lands
+    in the universe of the original one. *)
+Definition lt_equiv {A B : Type} `{Lt B} (g : A <~> B) : Lt A
+  := fun a a' => g a < g a'.
+
+Lemma isordinal_equiv {A B : Type} `{IsOrdinal B} (g : A <~> B)
+  : @IsOrdinal A (lt_equiv g).
+Proof.
+  pose (hs := istrunc_equiv_istrunc B (equiv_inverse g) : IsHSet A).
+  assert (inj : IsInjective g) by (intros a a' e; exact (equiv_inj g e)).
+  assert (sim : @IsSimulation A B (lt_equiv g) _ g).
+  { constructor.
+    - intros a a' r. exact r.
+    - intros a b r. apply tr. exists (g^-1 b). split.
+      + unfold lt, lt_equiv. rewrite eisretr. exact r.
+      + apply eisretr. }
+  exact (@isordinal_simulation A B (lt_equiv g) _ _ hs
+           (fun a a' => ordinal_mere (g a) (g a')) g inj sim).
 Defined.
 
 (** The identity simulation computes on the ordinal [nat]. *)
