@@ -115,6 +115,7 @@ theories/StatsBook/BmaDer.v
 theories/StatsBook/BonfIneq.v
 theories/StatsBook/BoolIneq.v
 theories/StatsBook/CmiJcde.v
+theories/StatsBook/CmiMcde.v
 theories/StatsBook/CovCorr.v
 theories/StatsBook/CovInd.v
 theories/StatsBook/CovMean.v
