@@ -107,8 +107,9 @@ A` applies to every lattice-shaped thing in the tree, including ones
 defined later. A bundled record proves the theorem for the record only.
 The first day of automated porting produced a bundled `Record Lattice`
 with its own carrier and laws; nothing proved about it applies to any
-other order in the library. That file is the first migration this
-standard asks for.
+other order in the library. That file was the first migration this
+standard asked for; it was refounded on 2026-10-17 as the lattice
+classes in `theories/Hierarchy/`.
 
 **Checked by:** nothing yet. A duplicate-definition check (two
 `Class`/`Record` declarations whose field sets coincide) and a

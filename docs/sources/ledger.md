@@ -81,12 +81,13 @@ file.
 | UniMath.OrderTheory.DCPOs.Core.Basics | `theories/OrderTheory/DCPOs.v` | 413 | 218 | reproved (the type of lubs is a record, not a sigma type) |
 | UniMath.OrderTheory.DCPOs.Core.DirectedSets | `theories/OrderTheory/DirectedSets.v` | 310 | 200 | reproved (directed sets are a record, not a sigma type) |
 | UniMath.OrderTheory.DCPOs.Core.WayBelow | `theories/OrderTheory/WayBelow.v` | 194 | 129 | mechanical |
-| UniMath.OrderTheory.Lattice.Lattice | `theories/OrderTheory/Lattice.v` | 1612 | 229 | reproved (partial: core laws, derived order, dual lattice) |
-| UniMath.OrderTheory.Lattice.Bounded | `theories/OrderTheory/BoundedLattice.v` | 55 | 114 | adapted (record instead of sigma; Bool instance added) |
-| UniMath.OrderTheory.Lattice.Lattice (`hProp_lattice`) and Lattice.Bounded (`hProp_bounded_lattice`) | `theories/OrderTheory/HPropLattice.v` | 55 | 126 | reproved (under Univalence) |
-| UniMath.OrderTheory.Lattice.Complement | `theories/OrderTheory/Complement.v` | 35 | 86 | mechanical |
-| UniMath.OrderTheory.Lattice.Distributive | `theories/OrderTheory/DistributiveLattice.v` | 109 | 130 | adapted (dual laws proved directly) |
-| UniMath.OrderTheory.Lattice.Boolean | `theories/OrderTheory/BooleanAlgebra.v` | 83 | 102 | adapted (double complement added; the aborted Heyting lemma is proved in Heyting.v) |
+| UniMath.OrderTheory.Lattice.Lattice (lattice axioms) | `theories/Hierarchy/Lattice.v` | 1612 | 157 | reproved (partial: `IsMeetSemiLattice`, `IsJoinSemiLattice`, `IsLattice` classes in the shape of Coq-HoTT abstract_algebra; idempotence from absorption kept as a constructor; duality as a named instance) |
+| UniMath.OrderTheory.Lattice.Lattice (the `Lle` sections) | `theories/Hierarchy/LatticeOrder.v` | 1612 | 161 | reproved (the order is a low-priority `Le` instance) |
+| UniMath.OrderTheory.Lattice.Bounded | `theories/Hierarchy/BoundedLattice.v` | 55 | 109 | reproved (`IsBoundedLattice` class; Bool instance added) |
+| UniMath.OrderTheory.Lattice.Lattice (`hProp_lattice`) and Lattice.Bounded (`hProp_bounded_lattice`) | `theories/Hierarchy/HPropLattice.v` | 55 | 139 | reproved (under Univalence; instances of the lattice classes) |
+| UniMath.OrderTheory.Lattice.Complement | `theories/Hierarchy/Complement.v` | 35 | 72 | adapted (over `IsBoundedLattice`; the choice of complements moved into `IsBooleanAlgebra`) |
+| UniMath.OrderTheory.Lattice.Distributive | `theories/Hierarchy/DistributiveLattice.v` | 109 | 131 | reproved (`IsDistributiveLattice` class; dual laws proved directly; duality as a named instance) |
+| UniMath.OrderTheory.Lattice.Boolean | `theories/Hierarchy/BooleanAlgebra.v` | 83 | 85 | reproved (`IsBooleanAlgebra` class, a proposition carrying the choice of complement; `compl` derived; double complement added; the aborted Heyting lemma is proved in Heyting.v) |
 | UniMath.OrderTheory.Preorders | `theories/OrderTheory/Preorders.v` | 132 | 136 | reproved (downward closed subtypes are a record, not a sigma type) |
 | UniMath.OrderTheory.DCPOs.Core.ScottContinuous (sections 1-3) | `theories/OrderTheory/ScottContinuous.v` | 619 | 188 | adapted (is_monotone defined here; structure-identity, Scott-topology and apartness sections not ported) |
 | UniMath.OrderTheory.DCPOs.Core.ScottContinuous (sections 5-7) | `theories/OrderTheory/ScottContinuousMaps.v` | 619 | 172 | adapted (record instead of sigma) |
@@ -95,7 +96,8 @@ file.
 | UniMath.OrderTheory.DCPOs.Examples.SubDCPO | `theories/OrderTheory/SubDCPO.v` | 132 | 159 | adapted (reuses sub_rel from Preorders; section 3, the DCPO transported along an equivalence of carriers, is original) |
 | UniMath.OrderTheory.DCPOs.Examples.Fixpoints | `theories/OrderTheory/FixpointDCPO.v` | 60 | 55 | mechanical |
 | UniMath.OrderTheory.DCPOs.FixpointTheorems.LeastFixpoint (sections 1-2) | `theories/OrderTheory/LeastFixpoint.v` | 251 | 88 | mechanical (section 3 needs the unported exponentials of DCPOs) |
-| UniMath.OrderTheory.Lattice.Heyting | `theories/OrderTheory/Heyting.v` | 30 | 148 | adapted (uniqueness, Bool and Boolean-algebra exponentials added) |
+| UniMath.OrderTheory.Lattice.Heyting (the exponential structure) | `theories/Hierarchy/Exponential.v` | 30 | 92 | adapted (`Exponential` record over `IsLattice`; uniqueness added) |
+| UniMath.OrderTheory.Lattice.Heyting (as a class) | `theories/Hierarchy/Heyting.v` | 30 | 135 | reproved (`IsHeytingAlgebra` class with derived `himp`; Bool and Boolean-algebra instances original) |
 | UniMath.OrderTheory.DCPOs.Examples.Discrete | `theories/OrderTheory/DiscreteDCPO.v` | 323 | 153 | adapted |
 | UniMath.OrderTheory.DCPOs.Examples.Equalizers | `theories/OrderTheory/EqualizerDCPO.v` | 216 | 114 | reproved (as a sub-DCPO) |
 | UniMath.OrderTheory.DCPOs.Examples.BinaryProducts (sections 1-7) | `theories/OrderTheory/ProductDCPO.v` | 939 | 220 | adapted (sections 8, 9, 10 are in ProductDCPOBasis.v, ProductScottOpen.v, ProductMaximal.v) |
@@ -172,6 +174,10 @@ above are from after that change. The subtype carriers `carrier P`,
 `{x : X & is_strongly_maximal x}`, `complement x`,
 `way_below_principal x` and the sigma carrier of the sum DCPO remain
 sigma types, which the standard allows for a subobject formed once.
+On 2026-10-17 the seven lattice files were refounded as `IsX` classes
+over the `Hierarchy` operation classes and moved to `theories/Hierarchy/`
+(concept-map defect 1), Lattice and Heyting each split in two; the Bool
+instances live in the file of each class.
 
 ## Coq-HoTT
 
@@ -190,8 +196,8 @@ sigma types, which the standard allows for a subobject formed once.
 
 | Coq-HoTT module | Quince file | Upstream lines | Quince lines | Port kind |
 | --- | --- | --- | --- | --- |
-| HoTT.Classes.interfaces.canonical_names (operation classes) | `theories/Hierarchy/Operations.v` | 513 | 84 | reproved (the thirteen classes the map names, of the module's operation, law and comparison classes; `Bot`, `Neg`, `Inv` after Mathlib; no coercions between operation kinds) |
-| HoTT.Classes.interfaces.canonical_names (`mc_scope` notations) | `theories/Hierarchy/Notations.v` | 513 | 93 | adapted (`hierarchy_scope`, never opened globally; chained inequalities, operator sections, numerals above 4 and the order hints dropped) |
+| HoTT.Classes.interfaces.canonical_names (operation classes) | `theories/Hierarchy/Operations.v` | 513 | 91 | reproved (the thirteen classes the map names, of the module's operation, law and comparison classes; `Bot`, `Neg`, `Inv` after Mathlib; no coercions between operation kinds) |
+| HoTT.Classes.interfaces.canonical_names (`mc_scope` notations) | `theories/Hierarchy/Notations.v` | 513 | 90 | adapted (`hierarchy_scope`, never opened globally; chained inequalities, operator sections, numerals above 4 and the order hints dropped) |
 
 On 2026-10-17 the thirty-one files that imported `canonical_names` only
 for its classes and notations (the `StatsBook/` directory, `Reals/Axioms`,

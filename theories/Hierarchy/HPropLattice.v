@@ -3,35 +3,50 @@
 
     Translated from [hProp_lattice] in UniMath.OrderTheory.Lattice.Lattice
     and [hProp_bounded_lattice] in UniMath.OrderTheory.Lattice.Bounded
-    (Catherine Lelay, 2016) into the Coq-HoTT foundation.
+    (Catherine Lelay, 2016) into the Coq-HoTT foundation; refounded on
+    2026-10-17 as instances of the lattice classes.
 
-    Equalities between propositions are paths in [HProp], so the file
-    assumes Univalence throughout.
+    The operations are instances without hypotheses; the laws are
+    equalities between propositions, so the instances of the classes
+    assume Univalence.
 
     Contents:
-    1. Meet and join on [HProp]
-    2. The lattice laws
-    3. The bounded lattice [hprop_bounded_lattice]
+    1. Meet, join, top and bottom on [HProp]
+    2. The lattice laws and [islattice_hprop]
+    3. The bounded lattice [isboundedlattice_hprop]
 
-    Layer: OrderTheory.
-    Dependencies: Lattice, BoundedLattice, HoTT Basics, Types,
-    Truncations, Universes.TruncType.
+    Layer: Hierarchy.
+    Dependencies: Lattice, LatticeOrder, BoundedLattice, Operations,
+    Notations, HoTT Basics, Types, Truncations, Universes.TruncType.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType.
-From Quince.OrderTheory Require Import Lattice BoundedLattice.
+From Quince.Hierarchy Require Import
+  Operations Notations Lattice LatticeOrder BoundedLattice.
+Local Open Scope hierarchy_scope.
+
+(** * 1. The operations *)
+
+Definition hprop_and (P Q : HProp) : HProp := Build_HProp (P * Q).
+
+Definition hprop_or (P Q : HProp) : HProp := hor P Q.
+
+Global Instance meet_hprop : Meet HProp := hprop_and.
+Global Instance join_hprop : Join HProp := hprop_or.
+Global Instance top_hprop : Top HProp := Build_HProp Unit.
+Global Instance bot_hprop : Bot HProp := Build_HProp Empty.
+
+Example hprop_top_example : (⊤ : HProp) := tt.
+
+Example hprop_meet_example : (⊤ ⊓ ⊤ : HProp) := (tt, tt).
+
+Example hprop_join_example : (⊥ ⊔ ⊤ : HProp) := tr (inr tt).
 
 Section HPropLattice.
 
   Context `{Univalence}.
-
-  (** * 1. Meet and join on [HProp] *)
-
-  Definition hprop_and (P Q : HProp) : HProp := Build_HProp (P * Q).
-
-  Definition hprop_or (P Q : HProp) : HProp := hor P Q.
 
   (** A biimplication between propositions is a path. *)
   Local Definition path_iff {P Q : HProp} (f : P -> Q) (g : Q -> P)
@@ -91,8 +106,8 @@ Section HPropLattice.
     - intro p. exact (tr (inl p)).
   Qed.
 
-  Definition hprop_lattice : Lattice :=
-    Build_Lattice HProp _ hprop_and hprop_or
+  Global Instance islattice_hprop : IsLattice HProp :=
+    islattice_of_absorb
       hprop_and_assoc hprop_and_comm hprop_or_assoc hprop_or_comm
       hprop_and_absorb hprop_or_absorb.
 
@@ -114,13 +129,11 @@ Section HPropLattice.
     - intro p. exact (tt, p).
   Qed.
 
-  Definition hprop_bounded_lattice : BoundedLattice :=
-    Build_BoundedLattice hprop_lattice
-      (Build_HProp Empty) (Build_HProp Unit)
-      hprop_or_empty hprop_and_unit.
+  Global Instance isboundedlattice_hprop : IsBoundedLattice HProp :=
+    {| bounded_lattice_lattice := islattice_hprop ;
+       join_bot_l := hprop_or_empty ;
+       meet_top_l := hprop_and_unit |}.
 
-  Example hprop_empty_le_unit
-    : lattice_le (L := hprop_lattice) (Build_HProp Empty) (Build_HProp Unit)
-    := bot_le hprop_bounded_lattice _.
+  Example hprop_empty_le_unit : (⊥ : HProp) ≤ ⊤ := bot_le ⊤.
 
 End HPropLattice.

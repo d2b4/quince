@@ -61,3 +61,9 @@ One line per landed batch: date, source, files, commit.
   Experiments/SpecEquiv), 4 remain (Reals/Construction x3,
   EquivRelClosure); kernel-line warning added to the standards script;
   no stuck proofs. Commit `6c55b19`.
+- 2026-10-17: coherence defect 1 (section 1): the seven lattice files
+  refounded as `IsX` classes over `Meet`, `Join`, `Top`, `Bot` and
+  moved to `Hierarchy/` (Lattice, LatticeOrder, BoundedLattice,
+  HPropLattice, Complement, DistributiveLattice, BooleanAlgebra,
+  Exponential, Heyting), Bool and HProp instances, no stuck proofs.
+  Commit `COMMIT`.

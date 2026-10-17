@@ -12,7 +12,7 @@ standard and must be refounded before the node grows), **absent**.
 Order within a section is the intended build order; later nodes depend
 on earlier ones.
 
-Last revised 2026-10-17, when section 1's operation classes landed; defect list revised the same day. Revise the
+Last revised 2026-10-17, when section 1's operation classes and lattice predicates landed; defect list revised the same day. Revise the
 map when a node changes state, not on a schedule.
 
 ## 0. Kernel (imported, not built)
@@ -27,7 +27,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | --- | --- | --- |
 | Operation classes and notations: `Le`, `Lt`, `Meet`, `Join`, `Top`, `Bot`, `Plus`, `Mult`, `Zero`, `One`, `Neg`, `Inv`, `Apart` | present | Quince `Hierarchy/Operations`, `Notations` (`hierarchy_scope`); re-proved from Coq-HoTT `Classes.interfaces.canonical_names`, with Mathlib's `Order` and `Algebra` names where they differ |
 | Order predicates: `IsPreOrder`, `IsPartialOrder`, `IsTotalOrder`, `IsStrictOrder`, apartness | absent | Coq-HoTT `Classes.interfaces.orders`; Quince `OrderTheory/Preorders`, `PartialOrder` (to migrate) |
-| Semilattice and lattice predicates through Boolean and Heyting | defect | Quince `OrderTheory/Lattice` and successors are bundled records with packed carriers; refound as `IsX` classes per [hierarchy.md](standards/hierarchy.md). Sources: UniMath `OrderTheory.Lattice.*`, Coq-HoTT `Classes.theory.lattices` |
+| Semilattice and lattice predicates through Boolean and Heyting | present | Quince `Hierarchy/Lattice`, `LatticeOrder`, `BoundedLattice`, `Complement`, `DistributiveLattice`, `BooleanAlgebra`, `Exponential`, `Heyting`, with `HPropLattice` as the second instance; from UniMath `OrderTheory.Lattice.*` in the shape of Coq-HoTT `Classes.interfaces.abstract_algebra` |
 | Algebra predicates: semigroup, monoid, group, abelian group, semiring, ring, commutative ring, integral domain, field, decidable field | absent | Coq-HoTT `Classes.interfaces.abstract_algebra`, `Classes.theory.*`; UniMath `Algebra.*` |
 | Ordered algebra: ordered ring, ordered field, Archimedean field | partial | Quince `Reals/Axioms` registers the operation classes but states its laws directly; restate them as an instance of the hierarchy. Coq-HoTT `Classes.orders.*`, `Classes.interfaces.archimedean` |
 | Structure records derived from the predicates, one per structure | absent | Mechanical from the rows above |
@@ -104,13 +104,14 @@ Fixed on 2026-10-16: section 3's sigma-type packaging of directed sets,
 lubs, downward closed subtypes, the monotone-map DCPO and progressive
 maps (now records with named projections). The remaining `.1`/`.2`
 projections in `OrderTheory/` act on subtype carriers formed once, which
-the hierarchy standard allows, or on the Boolean-algebra structure that
-defect 1 refounds.
+the hierarchy standard allows.
 
-1. Section 1, lattices: bundled records with packed carriers in
-   `OrderTheory/Lattice`, `BoundedLattice`, `DistributiveLattice`,
-   `Complement`, `BooleanAlgebra`, `Heyting`, `HPropLattice`.
-2. Section 1, kernel line: four files (grep on 2026-10-17) import from
+Fixed on 2026-10-17: section 1's lattices, which were bundled records
+with packed carriers in `OrderTheory/`; they are `IsX` classes over
+`Meet`, `Join`, `Top` and `Bot` in `Hierarchy/`, with the order a
+low-priority `Le` instance.
+
+1. Section 1, kernel line: four files (grep on 2026-10-17) import from
    `HoTT.Classes`: `Reals/Construction/Rationals`, `QOrder` and `Cauchy`
    (the integer and fraction-field constructions, migration step 3 of
    [kernel.md](standards/kernel.md)) and `Combinatorics/EquivRelClosure`

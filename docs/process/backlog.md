@@ -26,10 +26,8 @@ maintain status columns.
   which needs the natural-number distance lemmas of UniMath's
   `MoreFoundations.Nat`; `Combinatorics.WellFoundedRelations` (277),
   heavy on function-extensionality path algebra.
-- 2026-10-16: Coherence defects named in `docs/concept-map.md`: refound
-  the lattice files as `IsX` classes over the `Meet`, `Join`, `Top`,
-  `Bot` classes of `theories/Hierarchy/Operations.v`; move the four
-  remaining `HoTT.Classes` imports (`Reals/Construction/`,
+- 2026-10-16: Coherence defect named in `docs/concept-map.md`: move the
+  four remaining `HoTT.Classes` imports (`Reals/Construction/`,
   `Combinatorics/EquivRelClosure`) onto the hierarchy
   (`docs/standards/kernel.md`, migration steps 2 and 3).
 - 2026-10-16: `scripts/check_standards.sh` lacks the checks the new

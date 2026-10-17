@@ -45,21 +45,28 @@ Class Inv (A : Type) := inv : A -> A.
 #[global] Typeclasses Transparent
   Le Lt Apart Meet Join Top Bot Plus Mult Zero One Neg Inv.
 
+(** * Bool as a lattice *)
+
+(** The two-element type with conjunction and disjunction is the
+    running example of the lattice classes, so its four lattice
+    operations are exported instances. *)
+
+Global Instance meet_bool : Meet Bool := andb.
+Global Instance join_bool : Join Bool := orb.
+Global Instance top_bool : Top Bool := true.
+Global Instance bot_bool : Bot Bool := false.
+
 (** * Examples *)
 
-(** The two-element type carries every class: the Boolean lattice and
-    the Boolean semiring. These instances are local to the section; the
-    lattice node declares the exported ones. *)
+(** Bool also carries the remaining classes, as the Boolean semiring
+    with the implication order; these instances are local to the
+    section. *)
 
 Section Examples.
 
   #[local] Instance le_bool : Le Bool := fun a b => implb a b = true.
   #[local] Instance lt_bool : Lt Bool := fun a b => (a = false) * (b = true).
   #[local] Instance apart_bool : Apart Bool := fun a b => a <> b.
-  #[local] Instance meet_bool : Meet Bool := andb.
-  #[local] Instance join_bool : Join Bool := orb.
-  #[local] Instance top_bool : Top Bool := true.
-  #[local] Instance bot_bool : Bot Bool := false.
   #[local] Instance plus_bool : Plus Bool := orb.
   #[local] Instance mult_bool : Mult Bool := andb.
   #[local] Instance zero_bool : Zero Bool := false.

@@ -18,7 +18,7 @@ Records and classes are `PascalCase`: `SpecA`, `IsDirected`.
 or `Univalence` only in the section that uses it, not at file level.
 
 **Notation** stays inside a declared scope (`hierarchy_scope` for the
-operation classes, `dcpo_scope` and `lattice_scope` in order theory)
+operation classes, `dcpo_scope` in order theory)
 and is opened per file with `Local Open Scope`, never globally.
 
 **Why:** a reader should be able to guess the lemma name from the

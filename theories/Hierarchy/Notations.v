@@ -65,17 +65,14 @@ Notation "4" := (plus one (plus one (plus one one))) : hierarchy_scope.
 (** * Examples *)
 
 (** The symbols parse to the class projections, checked on the Boolean
-    semiring and lattice with instances local to the section. *)
+    lattice of Operations.v and the Boolean semiring, whose instances
+    are local to the section. *)
 
 Section Examples.
 
   Local Open Scope hierarchy_scope.
 
   #[local] Instance le_bool : Le Bool := fun a b => implb a b = true.
-  #[local] Instance meet_bool : Meet Bool := andb.
-  #[local] Instance join_bool : Join Bool := orb.
-  #[local] Instance top_bool : Top Bool := true.
-  #[local] Instance bot_bool : Bot Bool := false.
   #[local] Instance plus_bool : Plus Bool := orb.
   #[local] Instance mult_bool : Mult Bool := andb.
   #[local] Instance zero_bool : Zero Bool := false.
