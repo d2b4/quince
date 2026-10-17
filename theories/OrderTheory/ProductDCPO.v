@@ -4,8 +4,9 @@
 
     Translated from UniMath.OrderTheory.DCPOs.Examples.BinaryProducts
     (Niels van der Weide), sections 1 to 7, into the Coq-HoTT
-    foundation.  Sections 8 to 10 (a basis, products of Scott opens,
-    strongly maximal elements) need unported modules.
+    foundation.  Section 8 (a basis) is in ProductDCPOBasis.v; sections
+    9 and 10 (products of Scott opens, strongly maximal elements) need
+    unported modules.
 
     Contents:
     1. Least upper bounds in the product

@@ -2,26 +2,28 @@
     its universal property, and its way-below relation.
 
     Translated from UniMath.OrderTheory.DCPOs.Examples.Unit
-    (Niels van der Weide), sections 1 to 4, into the Coq-HoTT
-    foundation.  Section 5 (a basis for the unit DCPO) needs the
-    unported Basis module.
+    (Niels van der Weide), sections 1 to 5, into the Coq-HoTT
+    foundation.
 
     Contents:
     1. The unit DCPO [unit_dcpo]
     2. The unit DCPO is pointed [unit_pdcpo]
     3. The universal property: the map to the unit is Scott-continuous
     4. Every element is way-below every element
+    5. A basis and a continuity structure [unit_dcpo_basis]
 
     Layer: OrderTheory.
     Dependencies: DirectedSets, DCPOs, ScottContinuous,
-    ScottContinuousMaps, WayBelow, HoTT Basics, Types, Truncations.
+    ScottContinuousMaps, WayBelow, ContinuousDCPO, DCPOBasis, HoTT
+    Basics, Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.OrderTheory Require Import
-  DirectedSets DCPOs ScottContinuous ScottContinuousMaps WayBelow.
+  DirectedSets DCPOs ScottContinuous ScottContinuousMaps WayBelow ContinuousDCPO
+  DCPOBasis.
 
 Local Open Scope dcpo_scope.
 
@@ -94,3 +96,32 @@ Section UnitDCPO.
   Qed.
 
 End UnitDCPO.
+
+(** * 5. A basis and a continuity structure *)
+
+Section UnitBasis.
+
+  Context `{Funext}.
+
+  Definition unit_dcpo_basis_data : dcpo_basis_data unit_dcpo :=
+    Build_dcpo_basis_data Unit (fun _ => (tt : unit_dcpo)) (fun _ _ => Unit)
+      (fun b x => equiv_iff_hprop (fun _ => unit_dcpo_way_below tt x) (fun _ => tt)).
+
+  Lemma unit_dcpo_basis_laws : dcpo_basis_laws unit_dcpo_basis_data.
+  Proof.
+    intro x. split.
+    - split.
+      + exact (tr (tt; tt)).
+      + intros i j. exact (tr ((tt; tt); (tt, tt))).
+    - split.
+      + intro i. exact tt.
+      + intros y _. exact tt.
+  Qed.
+
+  Definition unit_dcpo_basis : dcpo_basis unit_dcpo :=
+    Build_dcpo_basis _ unit_dcpo_basis_laws.
+
+  Definition unit_continuous_struct : continuous_dcpo_struct unit_dcpo :=
+    continuous_struct_from_basis unit_dcpo_basis.
+
+End UnitBasis.

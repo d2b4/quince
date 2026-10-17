@@ -89,23 +89,30 @@ file.
 | UniMath.OrderTheory.Preorders | `theories/OrderTheory/Preorders.v` | 132 | 138 | reproved |
 | UniMath.OrderTheory.DCPOs.Core.ScottContinuous (sections 1-3) | `theories/OrderTheory/ScottContinuous.v` | 619 | 188 | adapted (is_monotone defined here; structure-identity, Scott-topology and apartness sections not ported) |
 | UniMath.OrderTheory.DCPOs.Core.ScottContinuous (sections 5-7) | `theories/OrderTheory/ScottContinuousMaps.v` | 619 | 172 | adapted (record instead of sigma) |
-| UniMath.OrderTheory.DCPOs.Examples.Unit (sections 1-4) | `theories/OrderTheory/UnitDCPO.v` | 149 | 96 | mechanical (basis section needs the unported Basis module) |
+| UniMath.OrderTheory.DCPOs.Examples.Unit | `theories/OrderTheory/UnitDCPO.v` | 149 | 127 | mechanical |
 | UniMath.OrderTheory.DCPOs.Examples.Propositions | `theories/OrderTheory/HPropDCPO.v` | 82 | 92 | mechanical (under Univalence) |
 | UniMath.OrderTheory.DCPOs.Examples.SubDCPO | `theories/OrderTheory/SubDCPO.v` | 132 | 95 | adapted (reuses sub_rel from Preorders) |
 | UniMath.OrderTheory.DCPOs.Examples.Fixpoints | `theories/OrderTheory/FixpointDCPO.v` | 60 | 55 | mechanical |
 | UniMath.OrderTheory.DCPOs.FixpointTheorems.LeastFixpoint (sections 1-2) | `theories/OrderTheory/LeastFixpoint.v` | 251 | 88 | mechanical (section 3 needs the unported exponentials of DCPOs) |
 | UniMath.OrderTheory.Lattice.Heyting | `theories/OrderTheory/Heyting.v` | 30 | 148 | adapted (uniqueness, Bool and Boolean-algebra exponentials added) |
-| UniMath.OrderTheory.DCPOs.Examples.Discrete (sections 1-3) | `theories/OrderTheory/DiscreteDCPO.v` | 323 | 111 | adapted (basis section needs the unported Basis module) |
+| UniMath.OrderTheory.DCPOs.Examples.Discrete | `theories/OrderTheory/DiscreteDCPO.v` | 323 | 153 | adapted |
 | UniMath.OrderTheory.DCPOs.Examples.Equalizers | `theories/OrderTheory/EqualizerDCPO.v` | 216 | 114 | reproved (as a sub-DCPO) |
-| UniMath.OrderTheory.DCPOs.Examples.BinaryProducts (sections 1-7) | `theories/OrderTheory/ProductDCPO.v` | 939 | 219 | adapted (sections 8-10 need Basis, ScottTopology section 6, Maximal) |
+| UniMath.OrderTheory.DCPOs.Examples.BinaryProducts (sections 1-7) | `theories/OrderTheory/ProductDCPO.v` | 939 | 219 | adapted (section 8 is in ProductDCPOBasis.v; sections 9-10 need ScottTopology section 6 restated for products, and Maximal) |
 | UniMath.OrderTheory.DCPOs.Examples.Products | `theories/OrderTheory/DepProductDCPO.v` | 252 | 179 | adapted (cofinality lemma replaces pointwise lub rewriting) |
 | UniMath.OrderTheory.DCPOs.Core.FubiniTheorem | `theories/OrderTheory/Fubini.v` | 240 | 155 | reproved (swap for a pair of directed sets proved directly) |
 | UniMath.OrderTheory.DCPOs.Core.CoordinateContinuity | `theories/OrderTheory/CoordinateContinuity.v` | 93 | 79 | reproved (by antisymmetry, not through Fubini) |
-| UniMath.OrderTheory.DCPOs.Core.ScottTopology (sections 1-5, 7, 8) and ScottContinuous (section 8) | `theories/OrderTheory/ScottTopology.v` | 491 | 192 | adapted (section 6 needs the unported Continuous module) |
+| UniMath.OrderTheory.DCPOs.Core.ScottTopology (sections 1-8) and ScottContinuous (section 8) | `theories/OrderTheory/ScottTopology.v` | 491 | 227 | adapted |
 | UniMath.OrderTheory.DCPOs.Core.ScottTopology (section 9) | `theories/OrderTheory/ScottOpenSets.v` | 491 | 113 | mechanical |
 | UniMath.OrderTheory.DCPOs.Examples.Exponentials | `theories/OrderTheory/ExponentialDCPO.v` | 356 | 208 | adapted (constant-directed-set lemmas replaced by the cofinality lemma) |
-| UniMath.OrderTheory.DCPOs.Core.IntrinsicApartness (sections 1-6, non-continuous parts) and ScottContinuous (section 9) | `theories/OrderTheory/IntrinsicApartness.v` | 254 | 124 | mechanical (continuous-DCPO characterisations need the unported Continuous module) |
+| UniMath.OrderTheory.DCPOs.Core.IntrinsicApartness and ScottContinuous (section 9) | `theories/OrderTheory/IntrinsicApartness.v` | 254 | 172 | mechanical |
 | UniMath.OrderTheory.DCPOs.FixpointTheorems.LeastFixpoint (section 3) | `theories/OrderTheory/LeastFixpointMap.v` | 251 | 104 | adapted (cofinality lemma instead of pointwise rewriting) |
+| UniMath.OrderTheory.DCPOs.Basis.Continuous (sections 1-4, 8) | `theories/OrderTheory/ContinuousDCPO.v` | 541 | 187 | adapted (structure from the property keeps the way-below family one universe up instead of taking its supremum) |
+| UniMath.OrderTheory.DCPOs.Basis.Continuous (sections 5-7) | `theories/OrderTheory/ContinuousInterpolation.v` | 541 | 112 | mechanical |
+| UniMath.OrderTheory.DCPOs.Basis.Basis (sections 1-5) | `theories/OrderTheory/DCPOBasis.v` | 620 | 232 | adapted (basis data carries a small copy of way-below, after de Jong, in place of upstream's unchecked universes) |
+| UniMath.OrderTheory.DCPOs.Basis.Basis (sections 6-8) | `theories/OrderTheory/DCPOBasisMaps.v` | 620 | 153 | adapted (transitivity chains replace rewriting along suprema) |
+| UniMath.OrderTheory.DCPOs.Basis.Algebraic | `theories/OrderTheory/AlgebraicDCPO.v` | 250 | 165 | adapted (as ContinuousDCPO: the compact family one universe up) |
+| UniMath.OrderTheory.DCPOs.Basis.CompactBasis | `theories/OrderTheory/CompactBasis.v` | 420 | 205 | adapted (record; the order is the small copy of way-below) |
+| UniMath.OrderTheory.DCPOs.Examples.BinaryProducts (section 8) | `theories/OrderTheory/ProductDCPOBasis.v` | 939 | 181 | reproved (way-below characterisation without bases via constant directed sets; continuity structure from the product of approximating families) |
 
 Upstream line counts are `wc -l` of the module at the pinned commit;
 the hProp row counts the Bounded module it completes, and a row naming
@@ -123,7 +130,12 @@ CoordinateContinuity, ScottTopology split in two) had no stuck proof;
 it added the product order and `prod_directed_set` to DirectedSets.v
 and the lub-is-a-proposition and cofinality lemmas to DCPOs.v. The
 fourth 2026-10-16 batch (Exponentials, IntrinsicApartness, LeastFixpoint
-section 3, Maybe, DecSet) had no stuck proof and no helper changes.
+section 3, Maybe, DecSet) had no stuck proof and no helper changes. The
+fifth 2026-10-16 batch (Continuous split in two, Basis split in two,
+Algebraic, CompactBasis, BinaryProducts section 8, and the basis or
+continuity sections of ScottTopology, IntrinsicApartness, Unit, Discrete)
+had no stuck proof and no helper changes; its universe handling follows
+de Jong's thesis rather than upstream's unchecked universes.
 
 ## Original
 

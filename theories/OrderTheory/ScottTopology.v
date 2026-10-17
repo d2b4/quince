@@ -5,11 +5,9 @@
     complements of opens) and preimages under Scott-continuous maps.
 
     Translated from UniMath.OrderTheory.DCPOs.Core.ScottTopology
-    (Niels van der Weide), sections 1 to 5, 7, and 8, into the
-    Coq-HoTT foundation.  Section 6 (way-below upper sets are open)
-    needs the unported Continuous module.  The preimage lemma is
-    section 8 of upstream's ScottContinuous.  Intersections and unions
-    are in ScottOpenSets.v.
+    (Niels van der Weide), sections 1 to 8, into the Coq-HoTT
+    foundation.  The preimage lemma is section 8 of upstream's
+    ScottContinuous.  Intersections and unions are in ScottOpenSets.v.
 
     Contents:
     1. Lower and upper sets, Scott open and Scott closed predicates
@@ -17,10 +15,12 @@
     3. Accessors
     4. Examples: principal lower sets, full and empty sets, complements
     5. Preimages under Scott-continuous maps
+    6. Way-below upper sets are Scott open in a continuous DCPO
 
     Layer: OrderTheory.
     Dependencies: Preorders, DirectedSets, DCPOs, ScottContinuous,
-    ScottContinuousMaps, HoTT Basics, Types, Truncations,
+    ScottContinuousMaps, WayBelow, ContinuousDCPO,
+    ContinuousInterpolation, HoTT Basics, Types, Truncations,
     Universes.TruncType.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
@@ -28,7 +28,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType.
 From Quince.OrderTheory Require Import
-  Preorders DirectedSets DCPOs ScottContinuous ScottContinuousMaps.
+  Preorders DirectedSets DCPOs ScottContinuous ScottContinuousMaps WayBelow
+  ContinuousDCPO ContinuousInterpolation.
 
 Local Open Scope dcpo_scope.
 
@@ -190,3 +191,37 @@ Section Preimage.
     Build_ScottOpen (fun x => P (f x)) (preimage_is_scott_open (scott_open_is_open P)).
 
 End Preimage.
+
+(** * 6. Way-below upper sets are Scott open in a continuous DCPO *)
+
+Section WayBelowUpperSet.
+
+  Context `{Funext} {X : DCPO}.
+
+  Definition way_below_upper_set (x : X) : hsubtype X :=
+    fun y => Build_HProp (x ≪ y).
+
+  (** Inaccessibility is unary interpolation. *)
+  Lemma way_below_upper_set_is_scott_open (CX : continuous_dcpo_struct X) (x : X)
+    : is_scott_open (way_below_upper_set x).
+  Proof.
+    split.
+    - intros y1 y2 p q. exact (trans_way_below_le p q).
+    - intros D p.
+      refine (Trunc_rec _ (unary_interpolation CX p)). intros [z [q1 q2]].
+      refine (Trunc_rec _ (q2 D (reflexivity _))). intros [i r].
+      exact (tr (i; trans_way_below_le q1 r)).
+  Qed.
+
+  Definition way_below_upper_scott_open (CX : continuous_dcpo_struct X) (x : X)
+    : ScottOpen X :=
+    Build_ScottOpen _ (way_below_upper_set_is_scott_open CX x).
+
+  Lemma way_below_upper_set_subset {x1 x2 y : X} (p : x2 ≪ x1)
+      (q : way_below_upper_set x1 y)
+    : way_below_upper_set x2 y.
+  Proof.
+    exact (trans_way_below p q).
+  Qed.
+
+End WayBelowUpperSet.

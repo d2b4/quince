@@ -7,10 +7,16 @@ theories/Combinatorics/EquivRelClosure.v
 theories/Combinatorics/GraphPaths.v
 theories/Combinatorics/Maybe.v
 theories/Experiments/SpecEquiv.v
+theories/OrderTheory/AlgebraicDCPO.v
 theories/OrderTheory/BooleanAlgebra.v
 theories/OrderTheory/BoundedLattice.v
+theories/OrderTheory/CompactBasis.v
 theories/OrderTheory/Complement.v
+theories/OrderTheory/ContinuousDCPO.v
+theories/OrderTheory/ContinuousInterpolation.v
 theories/OrderTheory/CoordinateContinuity.v
+theories/OrderTheory/DCPOBasis.v
+theories/OrderTheory/DCPOBasisMaps.v
 theories/OrderTheory/DCPOs.v
 theories/OrderTheory/DepProductDCPO.v
 theories/OrderTheory/DirectedSets.v
@@ -29,6 +35,7 @@ theories/OrderTheory/LeastFixpoint.v
 theories/OrderTheory/LeastFixpointMap.v
 theories/OrderTheory/Preorders.v
 theories/OrderTheory/ProductDCPO.v
+theories/OrderTheory/ProductDCPOBasis.v
 theories/OrderTheory/ScottContinuous.v
 theories/OrderTheory/ScottContinuousMaps.v
 theories/OrderTheory/ScottOpenSets.v

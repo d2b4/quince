@@ -5,27 +5,30 @@
     Translated from UniMath.OrderTheory.DCPOs.Core.IntrinsicApartness
     (Niels van der Weide), sections 1 to 6, and section 9 of
     UniMath.OrderTheory.DCPOs.Core.ScottContinuous, into the Coq-HoTT
-    foundation.  The characterisations for continuous DCPOs need the
-    unported Continuous module and are left out.  Constructively the
-    apartness is neither tight nor cotransitive in general.
+    foundation.  Constructively the apartness is neither tight nor
+    cotransitive in general.  In a continuous DCPO the specialisation
+    preorder is the order, and non-specialisation is witnessed by an
+    approximant.
 
     Contents:
     1. The specialisation preorder [specializes]
     2. The "does not specialise" relation [not_specializes]
     3. The intrinsic apartness [apart]
     4. Scott-continuous maps reflect apartness
+    5. Continuous DCPOs
 
     Layer: OrderTheory.
     Dependencies: Preorders, DirectedSets, DCPOs, ScottContinuous,
-    ScottContinuousMaps, ScottTopology, HoTT Basics, Types,
-    Truncations.
+    ScottContinuousMaps, ScottTopology, WayBelow, ContinuousDCPO, HoTT
+    Basics, Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.OrderTheory Require Import
-  Preorders DirectedSets DCPOs ScottContinuous ScottContinuousMaps ScottTopology.
+  Preorders DirectedSets DCPOs ScottContinuous ScottContinuousMaps ScottTopology
+  WayBelow ContinuousDCPO.
 
 Local Open Scope dcpo_scope.
 
@@ -122,3 +125,48 @@ Section Reflect.
   Qed.
 
 End Reflect.
+
+(** * 5. Continuous DCPOs *)
+
+Section Continuous.
+
+  Context `{Funext} {X : DCPO} (CX : continuous_dcpo_struct X).
+
+  (** The way-below upper sets separate enough to recover the order. *)
+  Lemma specializes_le {x y : X} (p : specializes x y) : x ⊑ y.
+  Proof.
+    apply (continuous_le_via_approximation_from CX). intros z q.
+    exact (p _ (way_below_upper_set_is_scott_open CX z) q).
+  Qed.
+
+  Definition le_iff_specializes (x y : X) : (x ⊑ y) <~> specializes x y :=
+    equiv_iff_hprop le_specializes specializes_le.
+
+  Lemma not_specializes_to_approximant {x y : X} (p : not_specializes x y)
+    : merely { b : X & (b ≪ x) * (~ (b ⊑ y)) }.
+  Proof.
+    revert p. refine (Trunc_rec _). intros [P [[HP Px] nPy]].
+    pose (D := approximating_family CX x).
+    assert (HD : P (dcpo_lub D)).
+    { exact (transport P (approximating_family_lub CX x)^ Px). }
+    refine (Trunc_rec _ (scott_open_inaccessible HP D HD)). intros [i Pi].
+    apply tr. exists (ds_map D i). split.
+    - exact (approximating_family_way_below CX x i).
+    - intro q. exact (nPy (scott_open_upper HP Pi q)).
+  Qed.
+
+  Lemma approximant_to_not_specializes {x y : X}
+      (p : merely { b : X & (b ≪ x) * (~ (b ⊑ y)) })
+    : not_specializes x y.
+  Proof.
+    revert p. refine (Trunc_rec _). intros [b [q1 q2]].
+    apply tr. exists (way_below_upper_set b).
+    refine ((way_below_upper_set_is_scott_open CX b, q1), _).
+    intro r. exact (q2 (way_below_le r)).
+  Qed.
+
+  Definition continuous_not_specializes_iff (x y : X)
+    : not_specializes x y <~> merely { b : X & (b ≪ x) * (~ (b ⊑ y)) } :=
+    equiv_iff_hprop not_specializes_to_approximant approximant_to_not_specializes.
+
+End Continuous.

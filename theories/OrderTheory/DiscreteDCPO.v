@@ -3,24 +3,27 @@
     on a DCPO's carrier is the counit of the discrete adjunction.
 
     Translated from UniMath.OrderTheory.DCPOs.Examples.Discrete
-    (Niels van der Weide), sections 1 to 3, into the Coq-HoTT
-    foundation.  Section 4 (a basis) needs the unported Basis module.
+    (Niels van der Weide), sections 1 to 4, into the Coq-HoTT
+    foundation.
 
     Contents:
     1. The discrete DCPO [discrete_dcpo] and its suprema
     2. Maps from the discrete DCPO
     3. The counit [discrete_counit_scm]
+    4. Way-below is equality; a basis and a continuity structure
 
     Layer: OrderTheory.
     Dependencies: DirectedSets, DCPOs, ScottContinuous,
-    ScottContinuousMaps, HoTT Basics, Types, Truncations.
+    ScottContinuousMaps, WayBelow, ContinuousDCPO, DCPOBasis, HoTT
+    Basics, Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.OrderTheory Require Import
-  DirectedSets DCPOs ScottContinuous ScottContinuousMaps.
+  DirectedSets DCPOs ScottContinuous ScottContinuousMaps WayBelow ContinuousDCPO
+  DCPOBasis.
 
 Local Open Scope dcpo_scope.
 
@@ -109,3 +112,42 @@ Definition discrete_counit_scm `{Funext} (X : DCPO)
 
 Example discrete_counit_id `{Funext} (X : DCPO) (x : X)
   : discrete_counit_scm X x = x := idpath.
+
+(** * 4. Way-below is equality; a basis and a continuity structure *)
+
+Section DiscreteBasis.
+
+  Context `{Funext} (A : Type) `{IsHSet A}.
+
+  Lemma discrete_eq_to_way_below {x y : discrete_dcpo A} (p : x = y) : x ≪ y.
+  Proof.
+    destruct p. intros D q.
+    refine (Trunc_rec _ (ds_inhabited D)). intro i.
+    exact (tr (i; q @ discrete_dcpo_lub A D i)).
+  Qed.
+
+  Definition discrete_way_below_to_eq {x y : discrete_dcpo A} (p : x ≪ y) : x = y :=
+    way_below_le p.
+
+  Definition discrete_dcpo_basis_data : dcpo_basis_data (discrete_dcpo A) :=
+    Build_dcpo_basis_data A (idmap : A -> discrete_dcpo A) paths
+      (fun b x => equiv_iff_hprop discrete_eq_to_way_below discrete_way_below_to_eq).
+
+  Lemma discrete_dcpo_basis_laws : dcpo_basis_laws discrete_dcpo_basis_data.
+  Proof.
+    intro x. split.
+    - split.
+      + exact (tr (x; idpath)).
+      + intros [y1 p1] [y2 p2]. exact (tr ((x; idpath); (p1, p2))).
+    - split.
+      + intros [y p]. exact p.
+      + intros y Hy. exact (Hy (x; idpath)).
+  Qed.
+
+  Definition discrete_dcpo_basis : dcpo_basis (discrete_dcpo A) :=
+    Build_dcpo_basis _ discrete_dcpo_basis_laws.
+
+  Definition discrete_continuous_struct : continuous_dcpo_struct (discrete_dcpo A) :=
+    continuous_struct_from_basis discrete_dcpo_basis.
+
+End DiscreteBasis.

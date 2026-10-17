@@ -15,7 +15,25 @@ In this repository, repeatedly plan and complete porting batches until no furthe
 
 ## Current batch
 
-None in progress.
+Source: UniMath, commit `5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94` (read-only
+checkout at `/home/dan/.cache/quince-daily/sources/unimath`). The basis and
+continuity cluster, which the backlog ranks highest among UniMath
+candidates because it unblocks the basis sections of several already
+ported modules.
+
+| Upstream module (lines) | Quince file | Why |
+| --- | --- | --- |
+| `OrderTheory/DCPOs/Basis/Continuous.v` (541), sections 1-4 and 8 | `theories/OrderTheory/ContinuousDCPO.v` | Continuous DCPOs as structure and property, order and way-below characterisations, structure from property. |
+| `OrderTheory/DCPOs/Basis/Continuous.v` (541), sections 5-7 | `theories/OrderTheory/ContinuousInterpolation.v` | Nullary, unary and binary interpolation. Split for the 250-line budget. |
+| `OrderTheory/DCPOs/Basis/Basis.v` (620), sections 1-5 | `theories/OrderTheory/DCPOBasis.v` | Bases of a DCPO, bases versus continuity structures, approximation and interpolation via a basis. |
+| `OrderTheory/DCPOs/Basis/Basis.v` (620), sections 6-8 | `theories/OrderTheory/DCPOBasisMaps.v` | Scott-continuous maps determined and ordered by their values on a basis; extension of a monotone map on the basis. Split for the 250-line budget. |
+| `OrderTheory/DCPOs/Basis/Algebraic.v` (250) | `theories/OrderTheory/AlgebraicDCPO.v` | Compact elements, algebraic DCPOs as structure and property, algebraic implies continuous. |
+| `OrderTheory/DCPOs/Basis/CompactBasis.v` (420) | `theories/OrderTheory/CompactBasis.v` | Compact bases, their relation to bases and algebraicity, unique extension of maps from a compact basis. |
+| `OrderTheory/DCPOs/Core/ScottTopology.v` (491), section 6 | `theories/OrderTheory/ScottTopology.v` (extended) | Way-below upper sets are Scott open in a continuous DCPO; the section left out when the module was first ported. |
+| `OrderTheory/DCPOs/Core/IntrinsicApartness.v` (254), continuous-DCPO parts | `theories/OrderTheory/IntrinsicApartness.v` (extended) | Specialisation coincides with the order, and non-specialisation is witnessed by an approximant, in a continuous DCPO. |
+| `OrderTheory/DCPOs/Examples/Unit.v` (149), section 5 | `theories/OrderTheory/UnitDCPO.v` (extended) | Basis and continuity structure of the unit DCPO. |
+| `OrderTheory/DCPOs/Examples/Discrete.v` (323), section 4 | `theories/OrderTheory/DiscreteDCPO.v` (extended) | Basis and continuity structure of the discrete DCPO. |
+| `OrderTheory/DCPOs/Examples/BinaryProducts.v` (939), section 8 | `theories/OrderTheory/ProductDCPOBasis.v` | Way-below in a product is componentwise; the product of two bases is a basis. Section 9 and 10 wait for the Maximal module. |
 
 ## Batch log
 
