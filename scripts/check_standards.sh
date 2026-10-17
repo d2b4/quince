@@ -94,12 +94,13 @@ fi
 
 # Layer rule: Hierarchy imports only HoTT; Reals, Combinatorics, OrderTheory
 # import only HoTT, the Stdlib allow-list, Hierarchy, or their own directory;
-# Analysis may also import Reals.
+# Numbers may also import Combinatorics; Analysis may also import Reals.
 for f in "${VFILES[@]}"; do
     case "$f" in
         theories/Hierarchy/*) own=Hierarchy ;;
         theories/Reals/*) own=Reals ;;
         theories/Combinatorics/*) own=Combinatorics ;;
+        theories/Numbers/*) own=Numbers ;;
         theories/OrderTheory/*) own=OrderTheory ;;
         theories/Analysis/*) own=Analysis ;;
         *) continue ;;
@@ -107,6 +108,7 @@ for f in "${VFILES[@]}"; do
     while IFS= read -r line; do
         dir=$(sed -E 's/^From Quince\.([A-Za-z]+).*/\1/' <<<"$line")
         [ "$dir" = "$own" ] || [ "$dir" = Hierarchy ] ||
+            { [ "$own" = Numbers ] && [ "$dir" = Combinatorics ]; } ||
             { [ "$own" = Analysis ] && [ "$dir" = Reals ]; } ||
             report "$f (layer $own) imports from Quince.$dir"
     done < <(grep -E '^From Quince\.' "$f" || true)
