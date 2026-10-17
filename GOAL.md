@@ -60,4 +60,4 @@ One line per landed batch: date, source, files, commit.
   off `HoTT.Classes` (27 StatsBook, Reals/Axioms, Ring, Order,
   Experiments/SpecEquiv), 4 remain (Reals/Construction x3,
   EquivRelClosure); kernel-line warning added to the standards script;
-  no stuck proofs. Commit `COMMIT`.
+  no stuck proofs. Commit `6c55b19`.
