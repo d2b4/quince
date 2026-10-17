@@ -127,6 +127,7 @@ theories/StatsBook/CorrInd.v
 theories/StatsBook/CorrRange.v
 theories/StatsBook/DmiJce.v
 theories/StatsBook/DmiMce.v
+theories/StatsBook/DmiMje.v
 theories/StatsBook/FstatRsq.v
 theories/StatsBook/MeanLin.v
 theories/StatsBook/MeanMult.v

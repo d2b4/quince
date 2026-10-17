@@ -46,6 +46,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P300 (corr-range) | `theories/StatsBook/CorrRange.v` | 16 | 66 | adapted |
 | P21 (dmi-jce) | `theories/StatsBook/DmiJce.v` | 17 | 31 | adapted |
 | P19 (dmi-mce) | `theories/StatsBook/DmiMce.v` | 17 | 27 | mechanical |
+| P20 (dmi-mje) | `theories/StatsBook/DmiMje.v` | 16 | 24 | mechanical |
 | P442 (fstat-rsq) | `theories/StatsBook/FstatRsq.v` | 23 | 41 | adapted |
 | P53 (mean-lin) | `theories/StatsBook/MeanLin.v` | 25 | 30 | mechanical |
 | P55 (mean-mult) | `theories/StatsBook/MeanMult.v` | 26 | 77 | mechanical |
