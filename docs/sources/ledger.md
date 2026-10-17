@@ -35,6 +35,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P483 (bool-ineq) | `theories/StatsBook/BoolIneq.v` | 16 | 52 | adapted |
 | P60 (cmi-jcde) | `theories/StatsBook/CmiJcde.v` | 17 | 32 | adapted |
 | P58 (cmi-mcde) | `theories/StatsBook/CmiMcde.v` | 17 | 28 | mechanical |
+| P59 (cmi-mjde) | `theories/StatsBook/CmiMjde.v` | 16 | 25 | mechanical |
 | P119 (cov-corr) | `theories/StatsBook/CovCorr.v` | 19 | 24 | mechanical |
 | P158 (cov-ind) | `theories/StatsBook/CovInd.v` | 15 | 28 | mechanical |
 | P118 (cov-mean) | `theories/StatsBook/CovMean.v` | 21 | 30 | mechanical |
