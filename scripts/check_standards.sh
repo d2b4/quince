@@ -41,8 +41,8 @@ for f in "${VFILES[@]}"; do
         report "$f uses Admitted without a 'TODO: stuck' marker"
     fi
 
-    # Only the Quince namespace is used for project imports.
-    grep -q 'theory_hott' "$f" && report "$f still references the theory_hott namespace"
+    # No pre-Quince locations in headers or imports (stale provenance).
+    grep -qE 'theory_hott|stats_book/|y20[0-9][0-9]/m[0-9]' "$f" && report "$f names a pre-Quince location"
 
     # Stdlib imports restricted to tactic-support modules.
     while IFS= read -r line; do

@@ -20,8 +20,9 @@ moved here on 2026-10-16 under the `Quince` namespace.
 - Commit the first ports read from: `c93146bfb023d90e0f1037d48b88bf354e87494a`
   (the commit the earlier experiment pinned).
 - Route: StatProofBook page, then a Rocq Stdlib proof written for the earlier
-  experiment and kept outside this repository, then the HoTT port. The "upstream lines"
-  column counts the Stdlib proof, which is the file the port translated.
+  experiment and kept outside this repository, then the HoTT port. The
+  "upstream lines" column counts that Stdlib proof, which is the file
+  the port translated.
 
 | StatProofBook ID | Quince file | Upstream lines | Quince lines | Port kind |
 | --- | --- | --- | --- | --- |
