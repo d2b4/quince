@@ -12,7 +12,7 @@ standard and must be refounded before the node grows), **absent**.
 Order within a section is the intended build order; later nodes depend
 on earlier ones.
 
-Last revised 2026-10-17, when section 1 (operation classes, lattice, order, algebra and ordered-algebra predicates, structure records), section 2's naturals, integers and integer ring tactic and section 5's transcendental stubs landed and section 3's partial-order and DCPO records were refounded; defect list revised the same day. Revise the
+Last revised 2026-10-17, when section 1 (operation classes, lattice, order, algebra and ordered-algebra predicates, structure records), section 2's naturals, integers, integer ring tactic and rationals (b) and section 5's transcendental stubs landed and section 3's partial-order and DCPO records were refounded; defect list revised the same day. Revise the
 map when a node changes state, not on a schedule.
 
 ## 0. Kernel (imported, not built)
@@ -39,7 +39,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Natural numbers as the initial semiring; order, distance, bounded search | present | Quince `Numbers/Nat` (instances on the kernel's `Spaces.Nat`, initiality of `of_nat`, distance), `Combinatorics/BoundedSearch`; re-proved from Coq-HoTT `Classes.implementations.peano_naturals`, `Classes.theory.naturals` |
 | Integers; ring and order | present | Quince `Numbers/Int` (the kernel's `Spaces.Int` as a commutative ring and integral domain), `IntOrder` (strictly ordered ring, total order, trichotomy); statement list from Coq-HoTT `Classes.implementations.natpair_integers`, whose quotient of pairs the kernel's type replaces |
 | Rationals (a): a ring tactic for the integers, so the quotient-respect proofs of (b) and (c) are mechanical | present | Quince `Numbers/IntRing` (`int_ring`, through a Prop-valued equality decided by cases, axiom-free; `Reals/Ring` made axiom-free the same way); Rocq Stdlib `Ring` through the allow-list |
-| Rationals (b): Q as a quotient of pairs of integers; ring and decidable field | absent | Coq-HoTT `Classes.implementations.field_of_fractions` (re-prove on `Numbers/Int`); kernel `Colimits.Quotient` |
+| Rationals (b): Q as a quotient of pairs of integers; ring and decidable field | present | Quince `Numbers/Rationals` (fractions with a positive denominator, `Q` as the kernel's `Colimits.Quotient`, operations by `Quotient_rec2`), `RationalsRing` (`iscommutativering_Q`, each law one `int_ring` call), `RationalsField` (decidable paths without univalence, the inverse by sign, `isdecfield_Q`; a field and integral domain under Funext); re-proved from Coq-HoTT `Classes.implementations.field_of_fractions` |
 | Rationals (c): the order on Q, total and compatible with the field; retire `Reals/Construction/` | defect | Quince `Reals/Construction/QOrder` leaves two quotient-respect proofs as axioms on Coq-HoTT's `FracField`, the last three files above the kernel line; replaced, not repaired |
 | Reals, axiomatic: Archimedean ordered field | present | Quince `Reals/Axioms` (one structure axiom `IsArchimedeanField R` over section 1, the laws of Rocq Stdlib's `Raxioms` projected from it), `Ring`, `Order` |
 | Reals, constructed: Cauchy completion, agreement with the axioms | absent | HoTT Book chapter 11; Coq-HoTT `Classes.theory.premetric`; UniMath Dedekind reals |

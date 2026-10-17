@@ -17,7 +17,7 @@
     1. Semirings [IsSemiRing]
     2. Rings [IsRing]; a ring is a semiring; negation lemmas
     3. Commutative rings [IsCommutativeRing]
-    4. Integral domains [IsIntegralDomain]
+    4. Integral domains [IsIntegralDomain]; cancellation
     5. Examples on [Bool]: the Boolean semiring, the two-element ring
 
     Layer: Hierarchy.
@@ -148,6 +148,26 @@ Proof.
   destruct (path_ishprop r r'), (path_ishprop n n'), (path_ishprop z z').
   reflexivity.
 Qed.
+
+Section IntegralDomainLemmas.
+
+  Context {A : Type} `{IsIntegralDomain A}.
+
+  (** Multiplication by a nonzero element is injective: the difference
+      of the two factors is a zero divisor's partner, so it is zero. *)
+  Lemma intdom_mult_cancel_l (x a b : A) (nx : x <> 0) (e : x * a = x * b) : a = b.
+  Proof.
+    assert (h : x * (a - b) = 0).
+    { refine (ring_distr_l x a (- b) @ _).
+      refine (ap011 plus e (ring_neg_mult_r x b) @ _).
+      exact (group_inv_r (op := plus) (x * b)). }
+    refine (Trunc_rec _ (intdom_zero_product x (a - b) h)).
+    intros [ex | eab].
+    - elim (nx ex).
+    - exact (group_cancel_r (op := plus) (- b) a b (eab @ (group_inv_r (op := plus) b)^)).
+  Qed.
+
+End IntegralDomainLemmas.
 
 (** * 5. Examples on [Bool] *)
 
