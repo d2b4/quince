@@ -187,3 +187,8 @@ One line per landed batch: date, source, files, commit.
   CorrZ, MeanMse, BetaMome, GammaMome, WaldMome, AiccAic as `Un_cv`),
   `Rle_0_sqr` in Reals/Inequalities; concept-map section 6 third row
   present; no stuck proofs. Commit `9a3893f`.
+- 2026-10-17: StatProofBook, 10 new files (Combinatorics/ListConcat,
+  ListSumMap, ListMap2; StatsBook/StatsLibList, MeanMinimizesSse,
+  BayesTh, Anova1Ols, Anova1F, Anova1Fols, SlrOlsvar); StatsBook may
+  import Combinatorics; concept-map section 6 fourth row present; no
+  stuck proofs. Commit `9a1c518`.
