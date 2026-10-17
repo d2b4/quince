@@ -269,7 +269,9 @@ of the `Hierarchy` classes and, since 2026-10-17, its laws one axiom
 `Pow.v` are new; `OrderTheory/GaloisConnection.v` and `ClosureOperator.v`
 (2026-10-17) are original over `Hierarchy/Orders`, with Mathlib's
 statement lists; `Sum.v` (2026-10-17) is the Stdlib-named facade over
-`Hierarchy/RangeSum`. `Analysis/` (2026-10-17) stubs the exponential and the
+`Hierarchy/RangeSum`; `Combinatorics/Permutation.v` (2026-10-17) is
+the permutation relation on the kernel's lists, with Rocq Stdlib's
+`Lists.Permutation` as statement list only. `Analysis/` (2026-10-17) stubs the exponential and the
 logarithm with six axioms, the textbook properties from which Rocq
 Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
 statistics line uses; the lemma names follow Stdlib's, nothing is
@@ -293,6 +295,7 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Hierarchy/AlgebraStructures.v` | 195 | original (structure records for the algebra and ordered-algebra predicates; mechanical) |
 | `theories/Hierarchy/RangeSum.v` | 203 | original (`fold_range`, `sum_range`, `prod_range` over the naturals below n; laws under the monoid, semiring, ring and ordered-ring classes; shapes from Mathlib `Finset.sum_range_*`) |
 | `theories/Combinatorics/ListSum.v` | 105 | original (`fold_list`, `list_sum`, `list_prod` on the kernel's lists; range folds as list folds over `seq`; `sum_fin` over the kernel's `Fin`) |
+| `theories/Combinatorics/Permutation.v` | 247 | original (the inductive `Permutation` relation on the kernel's lists, an equivalence; invariance of length, `InList`, `for_all`, `list_map`, concatenation, reversal, and of `fold_list` under `IsCommutativeMonoid`, hence of `list_sum` and `list_prod`; proofs structural so they compute; statement list of Rocq Stdlib `Lists.Permutation`, nothing copied) |
 | `theories/Reals/Sum.v` | 85 | original (`sum_f_R0` and the Stdlib `PartSum` names the StatProofBook route uses, each one application of RangeSum; nothing copied) |
 | `theories/OrderTheory/KnasterTarski.v` | 104 | original (least and greatest fixpoints of a monotone endomap of a complete lattice; shapes from Mathlib `Order.FixedPoints`) |
 | `theories/OrderTheory/GaloisConnection.v` | 150 | original (adjunctions between `IsPartialOrder` carriers; monotonicity, unit and counit, triple identities, uniqueness of each adjoint, identity, composition, the opposite order; shapes from Mathlib `Order.GaloisConnection`) |

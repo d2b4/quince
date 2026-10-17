@@ -15,7 +15,26 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-None in progress.
+- Node: section 4 "Lists: induction, maps, folds, membership,
+  permutations", state absent. The kernel's `Spaces.List` (Core,
+  Theory, Paths) already carries induction, maps, folds, membership
+  (`InList`, `for_all`, `list_exists`, `list_filter`, `nth`, `take`,
+  `drop`, `seq`, `repeat`) and the truncation level of lists, so those
+  parts are present by import and are not re-proved. Absent in the
+  kernel and in UniMath `Combinatorics.Lists` (vector-encoded; folds,
+  maps, concatenation, reversal, flatten): permutations.
+- Files: `theories/Combinatorics/Permutation.v` (the inductive
+  permutation relation; reflexive, symmetric, transitive; invariance
+  of length, membership, `for_all`, maps, concatenation, reversal, and
+  of a fold under a commutative monoid, hence of `list_sum` and
+  `list_prod` of `ListSum`; a proposition-free, computing example).
+- Sources: original, with the statement list of Rocq Stdlib
+  `Lists.Permutation` as shape only (nothing copied), as
+  `Reals/Inequalities` does with `RIneq`; kernel `Spaces.List` at the
+  `coq-hott` 9.1 pin for everything imported.
+- Why: no coherence defect and no foundation gap is open; this is the
+  next absent node in map order and its prerequisites (the kernel's
+  lists, `Hierarchy/Monoid`, `Combinatorics/ListSum`) are present.
 
 ## Batch log
 

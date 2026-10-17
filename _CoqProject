@@ -11,6 +11,7 @@ theories/Combinatorics/EquivRelClosure.v
 theories/Combinatorics/GraphPaths.v
 theories/Combinatorics/ListSum.v
 theories/Combinatorics/Maybe.v
+theories/Combinatorics/Permutation.v
 theories/Experiments/SpecEquiv.v
 theories/Hierarchy/AlgebraStructures.v
 theories/Hierarchy/Apartness.v
