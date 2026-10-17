@@ -80,6 +80,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P130 (var-add) | `theories/StatsBook/VarAdd.v` | 17 | 26 | adapted |
 | P124 (var-const) | `theories/StatsBook/VarConst.v` | 14 | 23 | mechanical |
 | P126 (var-inv) | `theories/StatsBook/VarInv.v` | 14 | 23 | mechanical |
+| P129 (var-lincomb) | `theories/StatsBook/VarLincomb.v` | 15 | 24 | mechanical |
 | P104 (var-mean) | `theories/StatsBook/VarMean.v` | 20 | 31 | mechanical |
 | P127 (var-scal) | `theories/StatsBook/VarScal.v` | 14 | 22 | mechanical |
 | P128 (var-sum) | `theories/StatsBook/VarSum.v` | 15 | 24 | mechanical |
