@@ -15,33 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-- Node: section 5 "Absolute value, maximum and minimum on the reals;
-  the distance", state absent; the first of the four rows the former
-  "Sequences, limits, series" node was split into this cycle (the
-  fourth, completeness, recorded as blocked in the backlog). Nothing
-  in `theories/` defines `Rabs`, `Rmax`, `Rmin` or a distance; the
-  limit rows need all four.
-- Files: `theories/Reals/MinMax.v` (`Rmax`, `Rmin` by `Rle_lt_dec`;
-  bounds, selection, commutativity, least upper bound and greatest
-  lower bound laws, strict versions, opposites), `theories/Reals/Abs.v`
-  (`Rabs` by the sign; value on each sign, non-negativity, `x ≤ |x|`,
-  `|-x| = |x|`, `|x - y| = |y - x|`, the bounds `Rabs_def1`,
-  `Rabs_def2`, `Rabs_le`, positivity off zero, idempotence),
-  `theories/Reals/AbsTriangle.v` (`|x * y| = |x| * |y|`, the triangle
-  inequality and its two inverse forms), `theories/Reals/Dist.v`
-  (`Rdist x y := Rabs (x - y)`; non-negativity, symmetry, zero iff
-  equal, the triangle inequality, additivity and scaling bounds). The
-  order lemmas the proofs need (opposites, two-sided addition and
-  right multiplication) go to `Reals/Inequalities.v`.
-- Sources: original over `Reals/Axioms`, `Ring`, `Order`,
-  `Inequalities`; statement list of Rocq Stdlib `Rbasic_fun.v` and
-  `Rfunctions.v` (`Rdist`) as shape only, nothing copied, as
-  `Reals/Inequalities` does with `RIneq`; no new source, no license
-  gate.
-- Why: no coherence defect and no foundation gap is open; sections 1
-  to 4 are present or blocked, and this is the first absent node of
-  section 5 whose prerequisites (the axiomatic reals and their order
-  lemmas) are present.
+None in progress.
 
 ## Batch log
 
@@ -187,3 +161,9 @@ One line per landed batch: date, source, files, commit.
   over Power, of_nat's laws moved to Hierarchy/OrderedRing; the rest
   of the node present by import from the kernel's Spaces.Finite and
   Spaces.Nat.Binomial; no stuck proofs. Commit `0c6970b`.
+- 2026-10-17: section 5 absolute value, original, 4 new files
+  (Reals/MinMax, Abs, AbsTriangle, Dist): Rmax and Rmin by the
+  decidable order, Rabs by the sign with its bounds and triangle
+  inequalities, Rdist a metric; opposites and two-sided addition
+  added to Inequalities; the sequences node split into four map rows,
+  completeness recorded as blocked; no stuck proofs. Commit `45ea2ce`.
