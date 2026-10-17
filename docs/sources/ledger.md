@@ -123,6 +123,14 @@ file.
 | UniMath.OrderTheory.DCPOs.Examples.BinarySums (sections 2-4) | `theories/OrderTheory/BinarySumDCPO.v` | 755 | 133 | reproved (cofinality lemma replaces rewriting along suprema) |
 | UniMath.OrderTheory.DCPOs.Examples.Sums | `theories/OrderTheory/SumDCPO.v` | 442 | 205 | reproved (the common index is a proposition; fibres by transport; one transport lemma replaces the rewriting) |
 | UniMath.OrderTheory.DCPOs.FixpointTheorems.Pataraia | `theories/OrderTheory/Pataraia.v` | 295 | 172 | mechanical (accessors for the monotone-map DCPO added) |
+| UniMath.OrderTheory.Posets.Basics | `theories/OrderTheory/PartialOrder.v` | 203 | 164 | adapted (record on any type; set-ness derived) |
+| UniMath.OrderTheory.Posets.MonotoneFunctions (sections 1-3) | `theories/OrderTheory/MonotoneMaps.v` | 355 | 186 | adapted (record; preorder structures shown to be propositions for the equality of orders) |
+| UniMath.OrderTheory.Posets.MonotoneFunctions (section 4) | `theories/OrderTheory/MonotoneMapOrder.v` | 355 | 80 | mechanical |
+| UniMath.OrderTheory.Posets.PointedPosets (sections 1-5) | `theories/OrderTheory/PointedPartialOrder.v` | 529 | 192 | adapted (records) |
+| UniMath.OrderTheory.Posets.PointedPosets (sections 6-8) | `theories/OrderTheory/PointedPartialOrderMaps.v` | 529 | 99 | mechanical |
+| UniMath.OrderTheory.Posets.LiftPoset | `theories/OrderTheory/LiftPartialOrder.v` | 169 | 103 | mechanical |
+| UniMath.OrderTheory.Posets.QuotientPoset (sections 1, 2, 4) | `theories/OrderTheory/QuotientPartialOrder.v` | 534 | 190 | reproved (one general quotient through Coq-HoTT's set quotient, the canonical one as an instance; univalence for the order) |
+| UniMath.OrderTheory.Posets.QuotientPoset (section 3) | `theories/OrderTheory/SmashLowerSet.v` | 534 | 58 | adapted (the smash product named as the quotient) |
 
 Upstream line counts are `wc -l` of the module at the pinned commit;
 the hProp row counts the Bounded module it completes, and a row naming
@@ -150,7 +158,11 @@ de Jong's thesis rather than upstream's unchecked universes. The sixth
 and 10, PosetSum, BinarySums split in two, Sums, Pataraia) had no stuck
 proof and no helper changes; the two sum modules were reproved around
 propositions ([is_inl], the common index) in place of upstream's
-rewriting, which roughly halved their length.
+rewriting, which roughly halved their length. The seventh 2026-10-16
+batch (the Posets directory: Basics, MonotoneFunctions and
+PointedPosets each split in two, LiftPoset, QuotientPoset split in two)
+had no stuck proof and no helper changes; Subposets was left out
+because its one theorem is aborted upstream.
 
 ## Original
 

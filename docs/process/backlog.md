@@ -19,6 +19,10 @@ maintain status columns.
   `OrderTheory.DCPOs.Examples.IdealCompletion` (745), the last DCPO
   module apart from AlternativeDefinitions, which needs a treatment of
   the universe of ideals (upstream uses propositional resizing);
-  `Combinatorics.Lists` (411) now that Maybe and DecSet are in; the
-  `OrderTheory.Posets` modules (2068 lines: LiftPoset, QuotientPoset,
-  Subposets, PointedPosets, MonotoneFunctions), not yet examined.
+  `Combinatorics.Lists` (411), `Vectors` (358) and `MoreLists` (441),
+  which need a port of `StandardFiniteSets` or a restatement over
+  Coq-HoTT's `Fin`; `Combinatorics.Graph` (143) and `CGraph` (287),
+  which depend on nothing unported; `Combinatorics.MetricTree` (102),
+  which needs the natural-number distance lemmas of UniMath's
+  `MoreFoundations.Nat`; `Combinatorics.WellFoundedRelations` (277),
+  heavy on function-extensionality path algebra.

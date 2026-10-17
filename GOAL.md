@@ -15,7 +15,25 @@ In this repository, repeatedly plan and complete porting batches until no furthe
 
 ## Current batch
 
-None in progress.
+Source: UniMath, commit `5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94` (read-only
+checkout at `/home/dan/.cache/quince-daily/sources/unimath`). The
+`OrderTheory/Posets` directory: partial orders, monotone and strict maps,
+lifting and quotients, in the vocabulary the DCPO files already use.
+Chosen over the Combinatorics modules because those depend on
+StandardFiniteSets, whose Coq-HoTT counterpart ([Fin]) differs in shape,
+and over IdealCompletion, which needs propositional resizing.
+`Posets/Subposets.v` (53) is left out: its one theorem is aborted upstream.
+
+| Upstream module (lines) | Quince file | Why |
+| --- | --- | --- |
+| `OrderTheory/Posets/Basics.v` (203) | `theories/OrderTheory/PartialOrder.v` | The partial-order record, accessors, and the unit, product, dependent-product, equalizer, Boolean and discrete orders. |
+| `OrderTheory/Posets/MonotoneFunctions.v` (355), sections 1-3 | `theories/OrderTheory/MonotoneMaps.v` | Monotone maps between partial orders, their set, equality of orders through monotone identities, the standard examples. |
+| `OrderTheory/Posets/MonotoneFunctions.v` (355), section 4 | `theories/OrderTheory/MonotoneMapOrder.v` | The partial order of monotone maps with evaluation and currying. Split for the 250-line budget. |
+| `OrderTheory/Posets/PointedPosets.v` (529), sections 1-5 | `theories/OrderTheory/PointedPartialOrder.v` | Bottom elements, pointed partial orders, strict monotone maps, equality of pointed orders, examples. |
+| `OrderTheory/Posets/PointedPosets.v` (529), sections 6-8 | `theories/OrderTheory/PointedPartialOrderMaps.v` | Equalizers, dependent products and function spaces of pointed partial orders. Split for the 250-line budget. |
+| `OrderTheory/Posets/LiftPoset.v` (169) | `theories/OrderTheory/LiftPartialOrder.v` | Adding a bottom to a partial order; the comonad structure on pointed orders. |
+| `OrderTheory/Posets/QuotientPoset.v` (534), sections 1, 2 and 4 | `theories/OrderTheory/QuotientPartialOrder.v` | Collapsing a downward closed set to a point, through Coq-HoTT's set quotient; the general quotient by an equivalent relation proved once, the canonical one derived. |
+| `OrderTheory/Posets/QuotientPoset.v` (534), section 3 | `theories/OrderTheory/SmashLowerSet.v` | The lower set of the smash product of pointed partial orders. Small, kept apart so the quotient file fits the budget. |
 
 ## Batch log
 
