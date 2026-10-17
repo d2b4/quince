@@ -15,33 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-- Node: section 2, "Rationals (c): the order on Q, total and
-  compatible with the field; retire `Reals/Construction/`"; the map's
-  coherence defect 1 (the last three files above the kernel line),
-  unblocked by rationals (b).
-- State: defect. `Reals/Construction/QOrder` leaves two quotient-
-  respect proofs as axioms on Coq-HoTT's `FracField`; `Rationals` and
-  `Cauchy` there import `HoTT.Classes`; `Numbers/Rationals*` now
-  provide Q without them.
-- Files: `theories/Numbers/IntSign.v` (Boolean sign tests on the
-  integers, invariant under a positive factor, related to IntOrder's
-  propositions), `theories/Numbers/RationalsOrder.v` (comparison tests
-  on fractions descended to `Q` by `Quotient_rec2`, `Le` and `Lt` as
-  the tests being true, a Funext-free lifting of implications through
-  `implb`, the total order and ordered ring), and
-  `theories/Numbers/RationalsOrderedField.v` (the strict order, the
-  strictly ordered ring, trichotomy, `isorderedfield_Q`, apartness).
-  Retired: `theories/Reals/Construction/` (three files, their
-  `_CoqProject` lines and ledger rows); `QOrder` leaves the axiom
-  allow-list; the kernel-line warning of `scripts/check_standards.sh`
-  becomes an error, as kernel.md promised.
-- Sources: original; the fraction order a/b ≤ c/d iff a*d ≤ c*b
-  follows the `Zle` pattern of Coq-HoTT
-  `Classes.implementations.natpair_integers` at the pinned commit
-  `fd312335d7949eb2b29aa33ad8552d5f49018a32` (gated 2026-10-17); the
-  statement list is `Hierarchy/OrderedRing`.
-- Why: the highest item in the selection order is a coherence defect;
-  this is the only one the map lists, and (b) unblocked it.
+None in progress.
 
 ## Batch log
 
@@ -142,3 +116,10 @@ One line per landed batch: date, source, files, commit.
   decidable paths without univalence, decidable field with no axiom;
   `intdom_mult_cancel_l` added to Hierarchy/Ring; no stuck proofs.
   Commit `92027cf`.
+- 2026-10-17: section 2 rationals (c) and coherence defect 1, 3 new
+  files (Numbers/IntSign, RationalsOrder, RationalsOrderedField): the
+  order of Q decidable by computation, total order, strictly ordered
+  ring, `isorderedfield_Q` with no axiom and no Funext;
+  `Reals/Construction/` (3 files, 2 axioms) retired, the kernel-line
+  check an error, no file above the line; no stuck proofs. Commit
+  `b2c0469`.
