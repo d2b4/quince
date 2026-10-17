@@ -152,6 +152,7 @@ theories/StatsBook/ProbInd.v
 theories/StatsBook/ProbMon.v
 theories/StatsBook/ProbRange.v
 theories/StatsBook/ProbTot.v
+theories/StatsBook/RsqResvar.v
 theories/StatsBook/StatsLibCov.v
 theories/StatsBook/VarAdd.v
 theories/StatsBook/VarConst.v
