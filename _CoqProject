@@ -209,3 +209,7 @@ theories/StatsBook/Anova1F.v
 theories/StatsBook/Anova1Fols.v
 theories/StatsBook/SlrOlsvar.v
 theories/Combinatorics/ListMap2.v
+theories/StatsBook/StatsLibRange.v
+theories/StatsBook/Anova2Means.v
+theories/StatsBook/Anova2Pss.v
+theories/StatsBook/Anova2Fme.v

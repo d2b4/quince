@@ -1,0 +1,57 @@
+(** F-test for main effects in two-way analysis of variance: the mean
+    squares of the two factors and of the residuals, the F-statistics
+    F_A = MS_A / MS_res and F_B = MS_B / MS_res, and the form of the
+    factor sums of squares as a multiple of the squared deviations of
+    the row and column means.
+    StatProofBook P372 (anova2-fme).
+
+    Source: StatProofBook P372 (anova2-fme), "F-test for main effect in
+    two-way analysis of variance", Joram Soch, 2022-11-10,
+    https://statproofbook.github.io/P/anova2-fme. The data is indexed
+    by three natural numbers, the page's y_ijk.
+    Layer: StatsBook.
+    Dependencies: Hierarchy/RangeSum; Reals/Axioms, Ring, Order;
+    StatsBook/StatsLibRange, Anova2Means, Anova2Pss.
+    License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
+    the stated theorem); see the LICENSE file in this directory and
+    docs/sources/licenses/StatProofBook.md. *)
+
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Operations Notations RangeSum.
+From Quince.Reals Require Import Axioms Ring Order.
+From Quince.StatsBook Require Import StatsLibRange Anova2Means Anova2Pss.
+Local Open Scope hierarchy_scope.
+
+Section TwoWayF.
+  Context (a b n : nat) (y : nat -> nat -> nat -> R).
+
+  (** The mean squares: each sum of squares over its degrees of
+      freedom, a - 1, b - 1 and a b (n - 1). *)
+  Definition ms_a : R := ss_a a b n y / (INR a - 1).
+  Definition ms_b : R := ss_b a b n y / (INR b - 1).
+  Definition ms_res : R := ss_res a b n y / (INR a * INR b * (INR n - 1)).
+
+  Definition F_a : R := ms_a / ms_res.
+  Definition F_b : R := ms_b / ms_res.
+
+  (** The factor sums of squares in the form the F-statistics use. *)
+  Lemma ss_a_balanced_form
+    : ss_a a b n y
+      = INR b * INR n * sum_range (fun i => (row_mean b n y i - grand_mean a b n y)
+                                            * (row_mean b n y i - grand_mean a b n y)) a.
+  Proof. reflexivity. Qed.
+
+  Lemma ss_b_balanced_form
+    : ss_b a b n y
+      = INR a * INR n * sum_range (fun j => (col_mean a n y j - grand_mean a b n y)
+                                            * (col_mean a n y j - grand_mean a b n y)) b.
+  Proof. reflexivity. Qed.
+
+End TwoWayF.
+
+Example F_a_unfold (a b n : nat) (y : nat -> nat -> nat -> R)
+  : F_a a b n y = ms_a a b n y / ms_res a b n y := idpath.
+Example F_b_unfold (a b n : nat) (y : nat -> nat -> nat -> R)
+  : F_b a b n y = ms_b a b n y / ms_res a b n y := idpath.
+Example ms_res_unfold (a b n : nat) (y : nat -> nat -> nat -> R)
+  : ms_res a b n y = ss_res a b n y / (INR a * INR b * (INR n - 1)) := idpath.

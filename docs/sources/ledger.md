@@ -30,6 +30,8 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P370 (anova1-f) | `theories/StatsBook/Anova1F.v` | 58 | 46 | reproved (the per-group decomposition through `list_sum_map_ext`; the non-empty-groups hypothesis dropped) |
 | P377 (anova1-fols) | `theories/StatsBook/Anova1Fols.v` | 79 | 58 | adapted |
 | P369 (anova1-ols) | `theories/StatsBook/Anova1Ols.v` | 56 | 46 | adapted (`rss` over the kernel's `list_map2`; the group step is `MeanMinimizesSse`) |
+| P372 (anova2-fme) | `theories/StatsBook/Anova2Fme.v` | 38 | 57 | reproved (data indexed by `nat -> nat -> nat -> R`; the mean squares and F-statistics defined, the factor sums of squares in their form) |
+| P379 (anova2-pss) | `theories/StatsBook/Anova2Pss.v` | 606 | 173 | reproved (data indexed by `nat -> nat -> nat -> R`, the page's y_ijk; the partition through the deviations and the double-sum laws, no nested lists or default elements) |
 | P316 (aicc-aic) | `theories/StatsBook/AiccAic.v` | 141 | 54 | reproved (stated as `Un_cv`; the limit from `Un_cv_inv_INR`, the shift and the limit algebra, no epsilon argument) |
 | P12 (bayes-rule) | `theories/StatsBook/BayesRule.v` | 22 | 28 | mechanical |
 | P4 (bayes-th) | `theories/StatsBook/BayesTh.v` | 63 | 61 | adapted (`joints` and `evidence` over the kernel's `list_map2`; `nth'` with bounds for `nth` with a default) |
@@ -100,6 +102,8 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P63 (snr-rsq) | `theories/StatsBook/SnrRsq.v` | 23 | 47 | adapted |
 | (shared library) | `theories/StatsBook/StatsLibCov.v` | 16 | 24 | mechanical |
 | (shared library) | `theories/StatsBook/StatsLibList.v` | 163 | 104 | adapted (`mean`, `sse`, the centred sum, the shift and mean decompositions, the one-way ANOVA sums of squares; sums are `Combinatorics/ListSum`'s `list_sum`) |
+| (shared library) | `theories/StatsBook/StatsLibRange.v` | 71 | 125 | adapted (`range_mean`, `range_sse`, the centred sum, the shift and mean decompositions, the double range-sum laws; for the Stdlib `StatsLibSum.v` and the list lemmas of `StatsLib.v`) |
+| (shared library) | `theories/StatsBook/Anova2Means.v` | 65 | 94 | reproved (the cell, row, column and grand means of indexed data and the four mean identities; for the Stdlib `StatsLibANOVA.v`) |
 | P130 (var-add) | `theories/StatsBook/VarAdd.v` | 17 | 26 | adapted |
 | P124 (var-const) | `theories/StatsBook/VarConst.v` | 14 | 23 | mechanical |
 | P126 (var-inv) | `theories/StatsBook/VarInv.v` | 14 | 23 | mechanical |
@@ -332,7 +336,7 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Smoke.v` | 18 | original |
 | `theories/Hierarchy/OrderStructures.v` | 133 | original (structure records for the order and lattice predicates; mechanical) |
 | `theories/Hierarchy/AlgebraStructures.v` | 195 | original (structure records for the algebra and ordered-algebra predicates; mechanical) |
-| `theories/Hierarchy/RangeSum.v` | 203 | original (`fold_range`, `sum_range`, `prod_range` over the naturals below n; laws under the monoid, semiring, ring and ordered-ring classes; shapes from Mathlib `Finset.sum_range_*`) |
+| `theories/Hierarchy/RangeSum.v` | 213 | original (`fold_range`, `sum_range`, `prod_range` over the naturals below n; laws under the monoid, semiring, ring and ordered-ring classes; shapes from Mathlib `Finset.sum_range_*`; the exchange of two range folds `fold_range_swap`) |
 | `theories/Combinatorics/ListSum.v` | 113 | original (`fold_list`, `list_sum`, `list_prod` on the kernel's lists; range folds as list folds over `seq`; `sum_fin` over the kernel's `Fin`, with pointwise extension) |
 | `theories/Combinatorics/ListSumMap.v` | 72 | original (sums of mapped lists: extensionality under `InList`; under a semiring the pointwise sum, left and right scalar multiples and the constant map, after Mathlib's `List.sum_map_add`, `List.sum_const`) |
 | `theories/Combinatorics/ListConcat.v` | 61 | original (`list_concat` on the kernel's lists, its `app` and `list_map` laws, the sum of a flattened list under a monoid) |

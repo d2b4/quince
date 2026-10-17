@@ -100,6 +100,16 @@ Section FoldCommutativeMonoid.
     - exact (ap (fun w => op w (op (f n) (g n))) IH @ monoid_interchange _ _ _ _).
   Qed.
 
+  (** Two range folds exchange. *)
+  Lemma fold_range_swap (f : nat -> nat -> A) (n m : nat)
+    : fold_range op unit (fun i => fold_range op unit (fun j => f i j) m) n
+      = fold_range op unit (fun j => fold_range op unit (fun i => f i j) n) m.
+  Proof.
+    induction n as [| n IH].
+    - exact (fold_range_unit m)^.
+    - exact (ap (fun w => op w _) IH @ (fold_range_op _ _ m)^).
+  Qed.
+
 End FoldCommutativeMonoid.
 
 (** * 3. Laws under the semiring and ring classes *)
