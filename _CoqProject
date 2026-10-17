@@ -2,8 +2,11 @@
 -arg -noinit
 -arg -indices-matter
 theories/Analysis/Exp.v
+theories/Analysis/LimitAlgebra.v
+theories/Analysis/LimitOrder.v
 theories/Analysis/Ln.v
 theories/Analysis/Rpower.v
+theories/Analysis/Sequences.v
 theories/Analysis/Sqrt.v
 theories/Combinatorics/Binomial.v
 theories/Combinatorics/BoundedSearch.v
@@ -106,6 +109,7 @@ theories/OrderTheory/WayBelow.v
 theories/OrderTheory/WellFounded.v
 theories/Reals/Abs.v
 theories/Reals/AbsTriangle.v
+theories/Reals/Archimedean.v
 theories/Reals/Axioms.v
 theories/Reals/Dist.v
 theories/Reals/Inequalities.v

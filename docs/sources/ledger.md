@@ -278,7 +278,12 @@ the hierarchy, the binomial theorem and the bridge from the kernel's
 became a facade over `Power.v` the same day. `Reals/MinMax.v`, `Abs.v`,
 `AbsTriangle.v` and `Dist.v` (2026-10-17) are the maximum, minimum,
 absolute value and distance on the axiomatic reals, with Rocq Stdlib's
-`Rbasic_fun.v` and `Rfunctions.v` as statement lists only. `Analysis/` (2026-10-17) stubs the exponential and the
+`Rbasic_fun.v` and `Rfunctions.v` as statement lists only;
+`Reals/Archimedean.v` and `Analysis/Sequences.v`, `LimitAlgebra.v`,
+`LimitOrder.v` (2026-10-17) are convergent sequences and the algebra,
+order and Archimedean limits, with Stdlib's `Rseries.v`, `SeqProp.v`
+and `Rlimit.v` as statement lists only and the truncated existential
+in place of `exists`. `Analysis/` (2026-10-17) stubs the exponential and the
 logarithm with six axioms, the textbook properties from which Rocq
 Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
 statistics line uses; the lemma names follow Stdlib's, nothing is
@@ -319,12 +324,16 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Reals/Order.v` | 68 | original |
 | `theories/Reals/Inequalities.v` | 243 | original (positivity and cancellation lemmas, opposites, two-sided addition and right multiplication, after Stdlib's RIneq names) |
 | `theories/Reals/Pow.v` | 48 | original (since 2026-10-17 a facade: `pow` is `Hierarchy/Power`'s `npow` at `R`, the Rocq Stdlib `Rfunctions` names projections; before that a recursion of its own) |
-| `theories/Reals/MinMax.v` | 159 | original (`Rmax`, `Rmin` by `Rle_lt_dec`; bounds, selection, commutativity, least upper bound and greatest lower bound in both senses, opposites; Stdlib `Rbasic_fun` names) |
+| `theories/Reals/MinMax.v` | 172 | original (`Rmax`, `Rmin` by `Rle_lt_dec`; bounds, selection, commutativity, least upper bound and greatest lower bound in both senses, opposites, the bound of a `fold_range Rmax`; Stdlib `Rbasic_fun` names) |
 | `theories/Reals/Abs.v` | 139 | original (`Rabs` by the sign; value on each sign, non-negativity, `Rle_abs`, `Rabs_Ropp`, `Rabs_minus_sym`, the bounds `Rabs_def1`, `Rabs_def2`, `Rabs_le`, positivity off zero, `Rabs_eq_0`, idempotence; Stdlib `Rbasic_fun` names) |
 | `theories/Reals/AbsTriangle.v` | 74 | original (`Rabs_mult`, `Rabs_triang`, `Rabs_triang_inv`, `Rabs_triang_inv2`; Stdlib `Rbasic_fun` names) |
-| `theories/Reals/Dist.v` | 53 | original (`Rdist x y := Rabs (x - y)`; non-negativity, symmetry, zero iff equal, triangle inequality, additivity, scaling; Stdlib `Rfunctions` names) |
+| `theories/Reals/Dist.v` | 97 | original (`Rdist x y := Rabs (x - y)`; non-negativity, symmetry, zero iff equal, triangle inequality, additivity, opposites, scaling, the two-sided bounds `Rdist_lt_bounds`, `Rdist_lt_of_bounds`, the product bound; Stdlib `Rfunctions` names) |
+| `theories/Reals/Archimedean.v` | 96 | original (`INR` monotone, `Rinv_lt_contravar`, `Rinv_le_contravar`, `Rinv_involutive_pos`, `archimedes_inv` and `Rinv_INR_lt`: the terms `/ INR (S n)` eventually below any positive `eps`; Stdlib `RIneq`, `Rlimit` names) |
 | `theories/Analysis/Exp.v` | 119 | original (stub: four axioms; the rest derived) |
 | `theories/Analysis/Ln.v` | 121 | original (stub: two axioms; the rest derived) |
 | `theories/Analysis/Rpower.v` | 53 | original (defined as exp (y * ln x)) |
 | `theories/Analysis/Sqrt.v` | 70 | original (defined by cases on trichotomy) |
+| `theories/Analysis/Sequences.v` | 114 | original (`Un_cv` with the truncated existential, a proposition under Funext; constants, extensionality, shifts both ways, `cond_eq`, `UL_sequence`; halves; Stdlib `Rseries`, `SeqProp` names) |
+| `theories/Analysis/LimitAlgebra.v` | 121 | original (`CV_plus`, `CV_opp`, `CV_minus`, `cv_cvabs`, `CV_scal`, `Un_cv_bounded`, `CV_mult`; Stdlib `SeqProp` names) |
+| `theories/Analysis/LimitOrder.v` | 76 | original (`Un_cv_le` and its constant forms, `Un_cv_squeeze`, `Un_cv_inv_INR`; Stdlib `SeqProp`, `Rlimit` shapes) |
 | `theories/Reals/Ring.v` | 180 | original (axiom-free since 2026-10-17: `Req` by decidable cases) |

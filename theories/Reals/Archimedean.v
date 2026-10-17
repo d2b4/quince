@@ -1,0 +1,96 @@
+(** The Archimedean property of the axiomatic reals in the forms the
+    limits of Analysis/ use: [INR] is monotone, the inverse reverses the
+    order on positives, and for every positive [eps] the terms
+    [/ INR (S n)] are eventually below it.
+
+    Original. The statements follow Rocq Stdlib's RIneq.v and
+    Rlimit.v in name where a name exists there; nothing is copied,
+    the proofs are written against Axioms.v, whose [archimedes] is the
+    projection of the structure axiom.
+
+    Contents:
+    1. [INR] is monotone
+    2. The inverse on positives
+    3. Archimedean bounds
+
+    Layer: Reals.
+    Dependencies: Axioms, Ring, Order, Inequalities, Hierarchy
+    Operations and Notations, HoTT Basics, Types, Truncations,
+    Spaces.Nat.
+
+    License: MIT (this repository's LICENSE). *)
+
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Stdlib Require Import Setoid Morphisms Ring Field.
+Local Open Scope hierarchy_scope.
+
+(** * 1. [INR] is monotone *)
+
+Lemma INR_le (n m : nat) : (n <= m)%nat -> INR n ≤ INR m.
+Proof.
+  intro p. induction p as [| m p IH].
+  - exact (Rle_refl _).
+  - refine (Rle_trans _ _ _ IH _).
+    refine (Rle_rewrite_r _ (Rle_plus_nonneg (INR m) 1 (Rlt_le_incl 0 1 Rlt_0_1))).
+    cbn. ring_paths.
+Qed.
+
+Lemma INR_lt (n m : nat) : (n < m)%nat -> INR n < INR m.
+Proof.
+  intro p.
+  refine (Rlt_le_trans _ (INR (S n)) _ _ (INR_le (S n) m p)).
+  refine (Rlt_rewrite_r _ (Rlt_plus_pos (INR n) 1 Rlt_0_1)). cbn. ring_paths.
+Qed.
+
+(** * 2. The inverse on positives *)
+
+Lemma Rinv_involutive_pos (x : R) : 0 < x -> / / x = x.
+Proof.
+  intro Hx.
+  pose proof (Rinv_l x (Rlt_neq x Hx)) as H1.
+  pose proof (Rinv_l (/ x) (Rlt_neq _ (Rinv_pos x Hx))) as H2.
+  transitivity (/ / x * (x * / x)). { rewrite H1. ring_paths. }
+  transitivity (x * (/ x * / / x)). { ring_paths. }
+  rewrite H2. ring_paths.
+Qed.
+
+Lemma Rinv_lt_contravar (x y : R) : 0 < x -> x < y -> / y < / x.
+Proof.
+  intros Hx Hxy.
+  pose proof (Rlt_trans 0 x y Hx Hxy) as Hy.
+  apply (Rmult_lt_reg_l (x * y) _ _ (Rmult_lt_0_compat x y Hx Hy)).
+  refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ Hxy)); field_lra.
+Qed.
+
+Lemma Rinv_le_contravar (x y : R) : 0 < x -> x ≤ y -> / y ≤ / x.
+Proof.
+  intros Hx [Hxy | e].
+  - left. exact (Rinv_lt_contravar x y Hx Hxy).
+  - right. exact (ap Rinv e^).
+Qed.
+
+(** * 3. Archimedean bounds *)
+
+(** Some [/ INR (S N)] lies below any positive [eps]. *)
+Lemma archimedes_inv (eps : R) : 0 < eps -> merely {N : nat & / INR (S N) < eps}.
+Proof.
+  intro Heps.
+  refine (Trunc_rec _ (archimedes (/ eps))). intros [N HN].
+  apply tr. exists N.
+  refine (Rlt_rewrite_r (Rinv_involutive_pos eps Heps) _).
+  refine (Rinv_lt_contravar _ _ (Rinv_pos eps Heps) _).
+  exact (Rlt_le_trans _ _ _ HN (INR_le N (S N) (leq_succ_r (leq_refl N)))).
+Qed.
+
+(** And so do all the later terms. *)
+Lemma Rinv_INR_lt (eps : R)
+  : 0 < eps -> merely {N : nat & forall n : nat, (N <= n)%nat -> / INR (S n) < eps}.
+Proof.
+  intro Heps.
+  refine (Trunc_rec _ (archimedes_inv eps Heps)). intros [N HN].
+  apply tr. exists N. intros n Hn.
+  refine (Rle_lt_trans _ _ _ _ HN).
+  exact (Rinv_le_contravar _ _ (INR_S_pos N) (INR_le (S N) (S n) (leq_succ Hn))).
+Qed.

@@ -15,7 +15,38 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-None in progress.
+- Node: section 5 "Sequences and limits: convergence, uniqueness, the
+  algebra of limits, order and squeeze, the Archimedean limit of 1/n",
+  state absent; the second of the four rows of the split sequences
+  node. Nothing in `theories/` defines convergence of a sequence; the
+  reals have `Rdist` (previous batch) and the Archimedean property
+  `archimedes` (`Reals/Axioms`).
+- Files: `theories/Reals/Archimedean.v` (new: `INR` monotone in both
+  senses, the inverse reverses the order on positives, the inverse of
+  an inverse, and the Archimedean consequences: for every positive
+  `eps` some `/ INR (S N)` is below it, and so is every later term),
+  `theories/Analysis/Sequences.v` (new: `Un_cv u l` as, for every
+  positive `eps`, merely an index past which `Rdist (u n) l < eps`; a
+  proposition under Funext; constant sequences, extensionality, shifts
+  both ways, `cond_eq`, uniqueness `UL_sequence`),
+  `theories/Analysis/LimitAlgebra.v` (new: `CV_plus`, `CV_opp`,
+  `CV_minus`, `CV_scal`, `cv_cvabs`, a convergent sequence is bounded,
+  `CV_mult`), `theories/Analysis/LimitOrder.v` (new: limits preserve
+  `≤` against a sequence and a constant, the squeeze theorem, and
+  `Un_cv (fun n => / INR (S n)) 0`). `Reals/Dist.v` gains the
+  two-sided bound lemmas and the product bound; `Reals/MinMax.v` gains
+  the bound of a `fold_range Rmax`.
+- Sources: original over `Reals/Axioms`, `Inequalities`, `Abs`,
+  `AbsTriangle`, `Dist`, `MinMax`, `Hierarchy/RangeSum`; statement
+  list of Rocq Stdlib `Rseries.v`, `SeqProp.v` (`Un_cv`, `UL_sequence`,
+  `CV_plus`, `CV_mult`, `CV_opp`, `CV_minus`, `cv_cvabs`, `cond_eq`,
+  `CV_shift`) and `Rlimit.v` as shape only, nothing copied, with the
+  truncated existential in place of Stdlib's `exists`; no new source,
+  no license gate.
+- Why: no coherence defect and no foundation gap is open; this is the
+  next absent row of section 5 whose prerequisites (the absolute value
+  and distance, the Archimedean axiom) are present, and series (the
+  next row) needs it.
 
 ## Batch log
 

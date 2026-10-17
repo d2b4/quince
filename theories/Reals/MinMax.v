@@ -11,16 +11,17 @@
     1. [Rmax]
     2. [Rmin]
     3. Opposites
-    4. Examples
+    4. The maximum of finitely many terms
+    5. Examples
 
     Layer: Reals.
     Dependencies: Axioms, Ring, Order, Inequalities, Hierarchy
-    Operations and Notations, HoTT Basics, Types.
+    Operations, Notations and RangeSum, HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Operations Notations RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
@@ -152,7 +153,19 @@ Proof.
                           (Ropp_le_contravar _ _ (Rmin_r x y))).
 Qed.
 
-(** * 4. Examples *)
+(** * 4. The maximum of finitely many terms *)
+
+(** Each term below [N] is bounded by the fold of [Rmax] over the
+    range; the limits of Analysis/ bound a convergent sequence by it. *)
+Lemma fold_range_Rmax_le (f : nat -> R) (N n : nat) (p : (n < N)%nat)
+  : f n ≤ fold_range Rmax 0 f N.
+Proof.
+  induction p as [| m p IH].
+  - exact (Rmax_r _ _).
+  - exact (Rle_trans _ _ _ IH (Rmax_l _ _)).
+Qed.
+
+(** * 5. Examples *)
 
 Example Rmax_example : Rmax 0 1 = 1 := Rmax_right 0 1 (Rlt_le_incl 0 1 Rlt_0_1).
 

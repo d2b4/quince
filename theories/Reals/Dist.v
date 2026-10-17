@@ -1,6 +1,13 @@
 (** The distance between two reals, [Rdist x y := Rabs (x - y)]:
     non-negative, symmetric, zero exactly on the diagonal, the triangle
-    inequality, and its behaviour under addition and scaling.
+    inequality, its behaviour under addition, opposites and scaling,
+    the two-sided bounds a small distance gives and is given by, and
+    the bound on the distance of two products.
+
+    Contents:
+    1. [Rdist], a metric
+    2. Two-sided bounds and products
+    3. Example
 
     Original. The statements follow Rocq Stdlib's Rfunctions.v in
     name; nothing is copied, the proofs are one application each of
@@ -17,6 +24,8 @@ From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
+
+(** * 1. [Rdist], a metric *)
 
 Definition Rdist (x y : R) : R := Rabs (x - y).
 
@@ -48,6 +57,41 @@ Qed.
 
 Lemma Rdist_mult_l (a b c : R) : Rdist (a * b) (a * c) = Rabs a * Rdist b c.
 Proof. unfold Rdist. refine (ap Rabs _ @ Rabs_mult a (b - c)). ring_paths. Qed.
+
+Lemma Rdist_opp (x y : R) : Rdist (- x) (- y) = Rdist x y.
+Proof. unfold Rdist. refine (ap Rabs _ @ Rabs_Ropp (x - y)). ring_paths. Qed.
+
+Lemma Rdist_0_r (x : R) : Rdist x 0 = Rabs x.
+Proof. unfold Rdist. apply ap. ring_paths. Qed.
+
+(** * 2. Two-sided bounds and products *)
+
+Lemma Rdist_lt_bounds (x y e : R) : Rdist x y < e -> (y - e < x) * (x < y + e).
+Proof.
+  intro H. destruct (Rabs_def2 (x - y) e H) as [H1 H2]. split.
+  - refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rplus_lt_compat_r _ _ y H2))); ring_paths.
+  - refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rplus_lt_compat_r _ _ y H1))); ring_paths.
+Qed.
+
+Lemma Rdist_lt_of_bounds (x y e : R) : y - e < x -> x < y + e -> Rdist x y < e.
+Proof.
+  intros H1 H2. unfold Rdist. apply Rabs_def1.
+  - refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rplus_lt_compat_r _ _ (- y) H2))); ring_paths.
+  - refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rplus_lt_compat_r _ _ (- y) H1))); ring_paths.
+Qed.
+
+(** The distance of two products, as the algebra of limits splits it. *)
+Lemma Rdist_mult_bound (a b c d : R)
+  : Rdist (a * b) (c * d) ≤ Rabs a * Rdist b d + Rabs d * Rdist a c.
+Proof.
+  unfold Rdist.
+  refine (Rle_rewrite_l (ap Rabs _)
+            (Rle_rewrite_r (ap011 plus (Rabs_mult a (b - d)) (Rabs_mult d (a - c)))
+               (Rabs_triang (a * (b - d)) (d * (a - c))))).
+  ring_paths.
+Qed.
+
+(** * 3. Example *)
 
 Example Rdist_example : Rdist 1 0 = 1.
 Proof. unfold Rdist. refine (ap Rabs _ @ Rabs_R1). ring_paths. Qed.
