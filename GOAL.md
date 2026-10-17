@@ -15,7 +15,26 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-None in progress.
+- Node: section 2, "Rationals (a): a ring tactic for the integers";
+  absent, the next node in map order (the rationals node was split
+  into (a), (b), (c) this cycle, per `selecting-sources.md`),
+  prerequisites (`Numbers/Int`, the Stdlib allow-list) present.
+- State: absent. `Reals/Ring` bridges `R` to Stdlib's `ring` through
+  a Prop-valued equality `Req` and an axiom `Req_paths`.
+- Files: `theories/Numbers/IntRing.v` (`Ieq` with its left argument a
+  parameter, so `Ieq_paths` is a definition by singleton elimination;
+  the setoid and `Proper` instances; `Int_ring_theory`; `Add Ring`;
+  the tactic `int_ring`), `theories/Reals/Ring.v` (the same change
+  to `Req`, removing the axiom `Req_paths`; the allow-list in
+  `scripts/check_standards.sh` and `docs/standards/proofs.md`
+  shrink), `docs/standards/imports-and-layers.md` (the `Numbers/`
+  row gains the Stdlib allow-list).
+- Sources: Quince `Reals/Ring` (this repository); Rocq Stdlib
+  `Ring_theory`, `Ring`, `InitialRing` through the allow-list; no
+  upstream proof.
+- Why: no coherence defect is unblocked until (c); the foundation gaps
+  are blocked; this is the map's next absent node and the tool (b)
+  and (c) need.
 
 ## Batch log
 

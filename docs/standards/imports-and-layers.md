@@ -40,7 +40,7 @@ six rows and the last.
 | `Hierarchy/` | HoTT |
 | `Reals/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Reals/` |
 | `Combinatorics/` | HoTT, `Hierarchy/`, `Combinatorics/` |
-| `Numbers/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/` |
+| `Numbers/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Numbers/` |
 | `OrderTheory/` | HoTT, `Hierarchy/`, `OrderTheory/` |
 | `Analysis/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Reals/`, `Analysis/` |
 | `StatsBook/` | HoTT, `Hierarchy/`, `Reals/`, `Analysis/`, `StatsBook/` |

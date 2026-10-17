@@ -8,7 +8,8 @@
     - Req : R -> R -> Prop   (Prop-valued, needed by Stdlib's ring/field)
     - paths : R -> R -> Type (HoTT's identity type, used in all proofs)
     - paths_Req : paths -> Req (always valid: Type -> Prop)
-    - Req_paths : Req -> paths (axiom: safe because R is an hSet)
+    - Req_paths : Req -> paths (a definition: paths in R are
+      decidable by trichotomy, so Req is True or False by cases)
 
     Proof workflow:
     - For Req goals: use ring/field directly
@@ -26,15 +27,41 @@ Local Open Scope hierarchy_scope.
 
 (** *** Prop-valued equality for R *)
 
-Inductive Req : R -> R -> Prop :=
-  | Req_refl : forall x, Req x x.
+(** Paths in [R] are decidable, by trichotomy. *)
+Definition R_decidable_paths (x y : R) : Decidable (x = y).
+Proof.
+  destruct (Rlt_trichotomy x y) as [[l | e] | g].
+  - right. intro e. exact (Rlt_irrefl x (transport (fun w => x < w) e^ l)).
+  - left. exact e.
+  - right. intro e. exact (Rlt_irrefl y (transport (fun w => y < w) e g)).
+Defined.
+
+(** [Req x y] is [True] or [False] by cases, so it is a proposition in
+    Stdlib's sense that eliminates into paths without an axiom. Until
+    2026-10-17 the bridge back was an axiom on an inductive [Req],
+    which -indices-matter keeps from eliminating into [Type]. *)
+Definition Req (x y : R) : Prop :=
+  match R_decidable_paths x y with
+  | inl _ => Logic.True
+  | inr _ => Logic.False
+  end.
+
+Lemma Req_refl (x : R) : Req x x.
+Proof.
+  unfold Req. destruct (R_decidable_paths x x) as [_ | n].
+  - exact Logic.I.
+  - exact (Empty_rec (n idpath)).
+Defined.
 
 Lemma paths_Req (x y : R) : x = y -> Req x y.
-Proof. intros []. constructor. Defined.
+Proof. intros []. apply Req_refl. Defined.
 
-(** Safe axiom: R is an hSet, so all paths are mere propositions.
-    This bridges HoTT's Type-valued paths with Prop-valued Req. *)
-Axiom Req_paths : forall x y : R, Req x y -> x = y.
+Definition Req_paths (x y : R) : Req x y -> x = y.
+Proof.
+  unfold Req. destruct (R_decidable_paths x y) as [p | n].
+  - exact (fun _ => p).
+  - exact (fun f => match f with end).
+Defined.
 
 Lemma Req_sym : forall x y, Req x y -> Req y x.
 Proof.

@@ -237,6 +237,7 @@ constructive rationals using Coq-HoTT's `natpair_integers` and
 | `theories/Smoke.v` | 18 | original |
 | `theories/Hierarchy/OrderStructures.v` | 133 | original (structure records for the order and lattice predicates; mechanical) |
 | `theories/Hierarchy/AlgebraStructures.v` | 195 | original (structure records for the algebra and ordered-algebra predicates; mechanical) |
+| `theories/Numbers/IntRing.v` | 114 | original (Stdlib `ring` for `Int` through a decidable Prop-valued equality; axiom-free) |
 | `theories/Experiments/SpecEquiv.v` | 171 | original |
 | `theories/Reals/Axioms.v` | 248 | original (since 2026-10-17 one structure axiom, `IsArchimedeanField R`, and eight for the type and operations; the laws of Stdlib's `Raxioms.v` are projections under Stdlib's names) |
 | `theories/Reals/Construction/Cauchy.v` | 62 | original |
@@ -249,4 +250,4 @@ constructive rationals using Coq-HoTT's `natpair_integers` and
 | `theories/Analysis/Ln.v` | 121 | original (stub: two axioms; the rest derived) |
 | `theories/Analysis/Rpower.v` | 53 | original (defined as exp (y * ln x)) |
 | `theories/Analysis/Sqrt.v` | 70 | original (defined by cases on trichotomy) |
-| `theories/Reals/Ring.v` | 153 | original |
+| `theories/Reals/Ring.v` | 180 | original (axiom-free since 2026-10-17: `Req` by decidable cases) |

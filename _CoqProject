@@ -32,6 +32,7 @@ theories/Hierarchy/Orders.v
 theories/Hierarchy/Ring.v
 theories/Numbers/Int.v
 theories/Numbers/IntOrder.v
+theories/Numbers/IntRing.v
 theories/Numbers/Nat.v
 theories/OrderTheory/AlgebraicDCPO.v
 theories/OrderTheory/BinarySumDCPO.v
