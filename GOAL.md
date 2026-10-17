@@ -15,7 +15,26 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-None in progress.
+- Node: section 3, "Directed sets, DCPOs, pointed DCPOs,
+  Scott-continuous maps"; concept-map defect 1, the `DCPO` record of
+  `OrderTheory/DCPOs` restating the laws of `Hierarchy/Orders`.
+- State: defect. The record has `dcpo_preorder`, `dcpo_antisymm` and
+  `dcpo_mere_rel` fields; nine files build it with `Build_DCPO`.
+- Files: `theories/OrderTheory/DCPOs.v` (the record keeps
+  `dcpo_carrier`, `dcpo_rel` and `dcpo_completeness` and gains one
+  field, `dcpo_is_partial_order : IsPartialOrder`; `dcpo_preorder`,
+  `dcpo_mere_rel`, `dcpo_antisymm` and `ishset_dcpo` become derived,
+  with the same signatures; `dcpo_partial_order` is the bundled
+  `PartialOrder` of a DCPO; `make_dcpo` keeps the old constructor's
+  arguments) and the nine `Build_DCPO` sites in `UnitDCPO`,
+  `DiscreteDCPO`, `HPropDCPO`, `ProductDCPO`, `DepProductDCPO`,
+  `SumDCPO`, `BinarySumDCPO`, `ExponentialDCPO`, `SubDCPO`.
+- Sources: Quince `Hierarchy/Orders` and `OrderTheory/PartialOrder`
+  (this repository, 2026-10-17); UniMath
+  `OrderTheory.DCPOs.Core.Basics` at the ledger's pinned commit stays
+  the origin of the record.
+- Why: a coherence defect outranks every gap; this is the only one
+  left in the map's order before the kernel line.
 
 ## Batch log
 

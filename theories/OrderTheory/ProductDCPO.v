@@ -72,7 +72,7 @@ Section ProductDCPO.
   Defined.
 
   Definition prod_dcpo : DCPO :=
-    Build_DCPO (X * Y) R _ antisymm_prod_rel _ is_dcpo_prod.
+    make_dcpo (X * Y) R _ antisymm_prod_rel _ is_dcpo_prod.
 
 End ProductDCPO.
 

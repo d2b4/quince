@@ -75,7 +75,7 @@ Section SubDCPO.
   Defined.
 
   Definition sub_dcpo : DCPO :=
-    Build_DCPO (carrier P) R _ antisymm_sub_rel _ is_dcpo_sub.
+    make_dcpo (carrier P) R _ antisymm_sub_rel _ is_dcpo_sub.
 
   (** * 2. The first projection is Scott-continuous *)
 
@@ -148,7 +148,7 @@ Section EquivDCPO.
   Defined.
 
   Definition equiv_dcpo : DCPO :=
-    Build_DCPO Y equiv_rel _ antisymm_equiv_rel _ is_dcpo_equiv.
+    make_dcpo Y equiv_rel _ antisymm_equiv_rel _ is_dcpo_equiv.
 
   Example equiv_dcpo_lub_eq (D : DirectedSet (dcpo_rel equiv_dcpo))
     : e (dcpo_lub D) = dcpo_lub (equiv_directed_set D).

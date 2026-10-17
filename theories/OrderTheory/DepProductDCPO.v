@@ -85,7 +85,7 @@ Section DepProduct.
   Defined.
 
   Definition depfun_dcpo : DCPO :=
-    Build_DCPO (forall i, D i) depfun_rel _ antisymm_depfun_rel _ is_dcpo_depfun.
+    make_dcpo (forall i, D i) depfun_rel _ antisymm_depfun_rel _ is_dcpo_depfun.
 
   Lemma depfun_pr_is_scott_continuous (i : I)
     : is_scott_continuous (fun f : depfun_dcpo => f i : D i).

@@ -46,7 +46,7 @@ Section BinarySum.
   Defined.
 
   Definition sum_dcpo : DCPO :=
-    Build_DCPO (X + Y) R _ antisymm_sum_dcpo_rel _ is_dcpo_sum.
+    make_dcpo (X + Y) R _ antisymm_sum_dcpo_rel _ is_dcpo_sum.
 
   Lemma sum_dcpo_lub_inl (D : DirectedSet (dcpo_rel sum_dcpo)) (HD : all_inl X Y D)
     : dcpo_lub D = inl (dcpo_lub (left_directed_set X Y D HD)).

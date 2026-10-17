@@ -128,7 +128,7 @@ Section SigmaSum.
   Defined.
 
   Definition sigma_dcpo : DCPO :=
-    Build_DCPO { a : A & Yc a } R _ antisymm_sigma_dcpo_rel _ is_dcpo_sigma.
+    make_dcpo { a : A & Yc a } R _ antisymm_sigma_dcpo_rel _ is_dcpo_sigma.
 
   Lemma sigma_dcpo_lub (D : DirectedSet (dcpo_rel sigma_dcpo)) (a : A)
       (Ha : forall i, (ds_map D i).1 = a)

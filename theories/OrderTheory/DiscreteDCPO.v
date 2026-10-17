@@ -62,7 +62,7 @@ Section DiscreteDCPO.
   Defined.
 
   Definition discrete_dcpo : DCPO :=
-    Build_DCPO A discrete_rel _ (fun x y p _ => p) _ is_dcpo_discrete.
+    make_dcpo A discrete_rel _ (fun x y p _ => p) _ is_dcpo_discrete.
 
   Lemma discrete_dcpo_lub (D : DirectedSet (dcpo_rel discrete_dcpo))
       (i : ds_index D)

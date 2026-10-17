@@ -117,7 +117,7 @@ Section FunspaceDCPO.
   Defined.
 
   Definition funspace_dcpo : DCPO :=
-    Build_DCPO (ScottContinuousMap X Y) scm_rel _ antisymm_scm_rel _ is_dcpo_scm.
+    make_dcpo (ScottContinuousMap X Y) scm_rel _ antisymm_scm_rel _ is_dcpo_scm.
 
 End FunspaceDCPO.
 

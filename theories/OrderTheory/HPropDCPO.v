@@ -75,7 +75,7 @@ Section HPropDCPO.
   Defined.
 
   Definition hprop_dcpo : DCPO :=
-    Build_DCPO HProp hprop_le _ antisymm_hprop_le _ is_dcpo_hprop.
+    make_dcpo HProp hprop_le _ antisymm_hprop_le _ is_dcpo_hprop.
 
   Example hprop_dcpo_lub_is_exists (D : DirectedSet hprop_le)
     : dcpo_lub (X := hprop_dcpo) D = hprop_exists (ds_map D).

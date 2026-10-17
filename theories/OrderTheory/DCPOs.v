@@ -11,21 +11,25 @@
     1. Upper bounds and least upper bounds; the record [Lub]
     2. Uniqueness of least upper bounds
     3. Directed completeness
-    4. Bundled DCPO type
+    4. Bundled DCPO type, its laws the one field
+       [dcpo_is_partial_order] (refounded 2026-10-17 from three fields
+       that restated them), the constructor [make_dcpo] from the laws
     5. Pointed DCPOs
-    6. The carrier of a DCPO is a set; the order notation [⊑];
+    6. The carrier of a DCPO is a set; its [PartialOrder]; the order
+       notation [⊑];
        accessors for the lub [le_dcpo_lub], [dcpo_lub_le], and
        cofinality lemmas [dcpo_lub_eq_cofinal]
 
     Layer: OrderTheory.
-    Dependencies: DirectedSets, HoTT Basics/Types/Truncations,
-    Universes.HSet.
+    Dependencies: DirectedSets, PartialOrder, Hierarchy Operations,
+    Orders, HoTT Basics/Types/Truncations, Universes.HSet.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.HSet.
-From Quince.OrderTheory Require Import DirectedSets.
+From Quince.Hierarchy Require Import Operations Orders.
+From Quince.OrderTheory Require Import DirectedSets PartialOrder.
 
 (** * 1. Upper bounds and least upper bounds *)
 
@@ -134,15 +138,44 @@ Section BundledDCPO.
   Record DCPO := {
     dcpo_carrier :> Type ;
     dcpo_rel : Relation dcpo_carrier ;
-    dcpo_preorder : PreOrder dcpo_rel ;
-    dcpo_antisymm : forall x y, dcpo_rel x y -> dcpo_rel y x -> x = y ;
-    dcpo_mere_rel : forall x y, IsHProp (dcpo_rel x y) ;
-    dcpo_completeness : @is_dcpo H dcpo_carrier dcpo_rel dcpo_preorder
-                          dcpo_mere_rel
+    dcpo_is_partial_order : @IsPartialOrder dcpo_carrier dcpo_rel ;
+    dcpo_completeness : @is_dcpo H dcpo_carrier dcpo_rel
+                          (@preorder_le dcpo_carrier dcpo_rel
+                             (@partial_order_preorder dcpo_carrier dcpo_rel
+                                dcpo_is_partial_order))
+                          (@preorder_mere dcpo_carrier dcpo_rel
+                             (@partial_order_preorder dcpo_carrier dcpo_rel
+                                dcpo_is_partial_order))
   }.
 
-  Existing Instance dcpo_preorder.
-  Existing Instance dcpo_mere_rel.
+  (** Typeclass search does not unfold the order of a DCPO: its
+      preorder and mere-relation instances are the ones below, not
+      whatever the order reduces to for a particular construction. *)
+  #[global] Typeclasses Opaque dcpo_rel.
+
+  (** The accessors the files of this directory use, derived from the
+      one law field. *)
+  Global Instance dcpo_preorder (X : DCPO) : PreOrder (dcpo_rel X)
+    := @preorder_le X (dcpo_rel X)
+         (@partial_order_preorder X (dcpo_rel X) (dcpo_is_partial_order X)).
+
+  Global Instance dcpo_mere_rel (X : DCPO) (x y : X) : IsHProp (dcpo_rel X x y)
+    := @preorder_mere X (dcpo_rel X)
+         (@partial_order_preorder X (dcpo_rel X) (dcpo_is_partial_order X)) x y.
+
+  Definition dcpo_antisymm (X : DCPO) (x y : X)
+    : dcpo_rel X x y -> dcpo_rel X y x -> x = y
+    := @antisymmetry X (dcpo_rel X)
+         (@partial_order_antisymmetric X (dcpo_rel X) (dcpo_is_partial_order X)) x y.
+
+  (** The constructor from the laws: a preorder in the kernel's sense,
+      antisymmetry, mereness and completeness. *)
+  Definition make_dcpo (X : Type) (R : Relation X) (pre : PreOrder R)
+      (anti : forall x y, R x y -> R y x -> x = y)
+      (mere : forall x y, IsHProp (R x y))
+      (compl : @is_dcpo H X R pre mere)
+    : DCPO
+    := Build_DCPO X R (ispartialorder_of_laws R pre mere anti) compl.
 
   (** The lub of a directed set in a DCPO. *)
   Definition dcpo_lub {X : DCPO} (D : DirectedSet (dcpo_rel X)) : X :=
@@ -165,21 +198,20 @@ Section BundledDCPO.
 
 End BundledDCPO.
 
-(** The order of a DCPO is a preorder and a mere relation, also
-    outside the section above. *)
-Existing Instances dcpo_preorder dcpo_mere_rel.
-
-(** * 6. The carrier of a DCPO is a set; the order notation *)
+(** * 6. The carrier of a DCPO is a set; its partial order; the order
+    notation *)
 
 (** Upstream takes the carrier to be an hSet; here it follows from the
-    order being a reflexive, antisymmetric mere relation. *)
-Global Instance ishset_dcpo `{Funext} (X : DCPO) : IsHSet X.
-Proof.
-  snapply (ishset_hrel_subpaths (R := fun x y => dcpo_rel X x y * dcpo_rel X y x)).
-  - intro x. exact (reflexivity x, reflexivity x).
-  - exact _.
-  - intros x y [p q]. exact (dcpo_antisymm X x y p q).
-Qed.
+    order being a partial order. *)
+Global Instance ishset_dcpo `{Funext} (X : DCPO) : IsHSet X
+  := @ishset_ispartialorder X (dcpo_rel X) (dcpo_is_partial_order X).
+
+(** The bundled partial order underlying a DCPO. *)
+Definition dcpo_partial_order `{Funext} (X : DCPO) : PartialOrder X
+  := Build_PartialOrder (dcpo_rel X) (dcpo_is_partial_order X).
+
+Example dcpo_partial_order_rel `{Funext} (X : DCPO) (x y : X)
+  : dcpo_partial_order X x y = dcpo_rel X x y := idpath.
 
 Declare Scope dcpo_scope.
 

@@ -56,7 +56,7 @@ Section UnitDCPO.
   Defined.
 
   Definition unit_dcpo : DCPO :=
-    Build_DCPO Unit unit_rel _
+    make_dcpo Unit unit_rel _
       (fun x y _ _ => path_unit x y) _ is_dcpo_unit.
 
   (** * 2. The unit DCPO is pointed *)

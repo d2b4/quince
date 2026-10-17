@@ -30,12 +30,12 @@ maintain status columns.
   three remaining `HoTT.Classes` imports (`Reals/Construction/`) onto
   the hierarchy (`docs/standards/kernel.md`, migration steps 2 and 3);
   `Combinatorics/EquivRelClosure` migrated 2026-10-17.
-- 2026-10-17: Coherence defect named in `docs/concept-map.md`: refound
-  the `DCPO` record of `OrderTheory/DCPOs` on `Hierarchy/Orders` as
-  `OrderTheory/PartialOrder` was the same day, with the three law
-  fields replaced by one `IsPartialOrder` (or a `PartialOrder`) field
-  and `dcpo_preorder`, `dcpo_antisymm`, `dcpo_mere_rel` derived; nine
-  `Build_DCPO` sites change.
+- 2026-10-17: The `PartialOrder` and `DCPO` records of `OrderTheory/`
+  were refounded on `Hierarchy/Orders` the same day; the remaining
+  restatements of hierarchy laws in `OrderTheory/` are the explicit
+  `PreOrder`/`IsHProp` contexts of `DirectedSets`, `Preorders` and
+  the `Lub` sections of `DCPOs`, which quantify over the kernel's
+  classes rather than `IsPreOrder` and are not duplicates.
 - 2026-10-16: `scripts/check_standards.sh` lacks the checks the new
   standards name: duplicate structure definitions, packed carriers in
   records, and a generated `Print Assumptions` table for the
