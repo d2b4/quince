@@ -163,5 +163,6 @@ theories/StatsBook/VarConst.v
 theories/StatsBook/VarInv.v
 theories/StatsBook/VarLincomb.v
 theories/StatsBook/VarMean.v
+theories/StatsBook/VarNonneg.v
 theories/StatsBook/VarScal.v
 theories/StatsBook/VarSum.v
