@@ -1,0 +1,66 @@
+(** Correlation always falls between -1 and +1.
+    StatProofBook P300 (corr-range).
+    -1 <= rho(X,Y) <= 1.
+
+    Source: StatProofBook P300 (corr-range), "Correlation always falls
+    between -1 and +1", Joram Soch, 2021-12-14,
+    https://statproofbook.github.io/P/corr-range.
+    License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
+    the stated theorem); see the LICENSE file in this directory and
+    docs/sources/licenses/StatProofBook.md. *)
+
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing.
+From Quince.Reals Require Import Axioms Ring Order.
+Local Open Scope hierarchy_scope.
+
+(** * Helper lemmas *)
+
+Lemma Rlt_0_2 : 0 < 2.
+Proof.
+  pose proof (Rplus_lt_compat_l 1 0 1 strict_ordered_ring_zero_lt_one) as H.
+  assert (H12 : 1 < 2).
+  { exact (transport (fun w => w < 2) (Rplus_0_r 1) H). }
+  exact (Rlt_trans 0 1 2 strict_ordered_ring_zero_lt_one H12).
+Defined.
+
+Lemma Rlt_not_le (x y : R) : x < y -> y ≤ x -> Empty.
+Proof.
+  intros H [H' | p].
+  - exact (Rlt_irrefl x (Rlt_trans x y x H H')).
+  - exact (Rlt_irrefl x (transport (fun w => x < w) p H)).
+Defined.
+
+Theorem corr_range : forall rho : R,
+  0 ≤ 2 + 2 * rho ->
+  0 ≤ 2 - 2 * rho ->
+  (neg 1 ≤ rho) * (rho ≤ 1).
+Proof.
+  intros rho H1 H2.
+  split.
+  - (* neg 1 ≤ rho *)
+    destruct (Rle_lt_dec (neg 1) rho) as [H | Hneg].
+    + exact H.
+    + (* rho < neg 1 *)
+      pose proof (Rmult_lt_compat_l 2 rho (neg 1) Rlt_0_2 Hneg) as Hm.
+      assert (Hm' : 2 * rho < neg 2).
+      { assert (p : 2 * neg 1 = neg 2) by ring_paths. rewrite <- p. exact Hm. }
+      pose proof (Rplus_lt_compat_l 2 (2 * rho) (neg 2) Hm') as Ha.
+      assert (Ha' : 2 + 2 * rho < 0).
+      { assert (p : 2 + neg 2 = 0) by ring_paths. rewrite <- p. exact Ha. }
+      exact (Empty_rec (Rlt_not_le (2 + 2 * rho) 0 Ha' H1)).
+  - (* rho ≤ 1 *)
+    destruct (Rle_lt_dec rho 1) as [H | Hneg].
+    + exact H.
+    + (* 1 < rho *)
+      pose proof (Rmult_lt_compat_l 2 1 rho Rlt_0_2 Hneg) as Hm.
+      assert (Hm' : 2 < 2 * rho).
+      { assert (p : 2 * 1 = 2) by ring_paths.
+        exact (transport (fun w => w < 2 * rho) p Hm). }
+      pose proof (Rplus_lt_compat_l (neg (2 * rho)) 2 (2 * rho) Hm') as Ha.
+      assert (Ha' : 2 - 2 * rho < 0).
+      { assert (pA : neg (2 * rho) + 2 = 2 - 2 * rho) by ring_paths.
+        assert (pB : neg (2 * rho) + 2 * rho = 0) by ring_paths.
+        rewrite <- pA. rewrite <- pB. exact Ha. }
+      exact (Empty_rec (Rlt_not_le (2 - 2 * rho) 0 Ha' H2)).
+Defined.
