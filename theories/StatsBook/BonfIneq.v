@@ -1,0 +1,30 @@
+(** Bonferroni's inequality.
+    StatProofBook P484 (bonf-ineq).
+    P(A ∩ B) >= P(A) + P(B) - 1.
+
+    Source: StatProofBook P484 (bonf-ineq), "Bonferroni's inequality",
+    Joram Soch, 2025-01-10, https://statproofbook.github.io/P/bonf-ineq.
+    License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
+    the stated theorem); see the LICENSE file in this directory and
+    docs/sources/licenses/StatProofBook.md. *)
+
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Reals Require Import Axioms Ring Order.
+Local Open Scope hierarchy_scope.
+
+Theorem bonf_ineq : forall P_A P_B P_AB P_AuB : R,
+  P_AuB = P_A + P_B - P_AB ->
+  P_AuB ≤ 1 ->
+  P_A + P_B - 1 ≤ P_AB.
+Proof.
+  intros P_A P_B P_AB P_AuB H1 H2.
+  rewrite H1 in H2.
+  (* H2 : P_A + P_B - P_AB ≤ 1 *)
+  assert (H3 : (P_A + P_B - P_AB) + (P_AB - 1) ≤ 1 + (P_AB - 1)).
+  { apply (Rplus_le_compat_r (P_A + P_B - P_AB) 1 (P_AB - 1) H2). }
+  assert (Hl : (P_A + P_B - P_AB) + (P_AB - 1) = P_A + P_B - 1) by ring_paths.
+  assert (Hr : 1 + (P_AB - 1) = P_AB) by ring_paths.
+  exact (transport (fun y => P_A + P_B - 1 ≤ y) Hr
+           (transport (fun x => x ≤ 1 + (P_AB - 1)) Hl H3)).
+Defined.
