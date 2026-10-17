@@ -85,6 +85,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P123 (var-nonneg) | `theories/StatsBook/VarNonneg.v` | 17 | 32 | adapted |
 | P127 (var-scal) | `theories/StatsBook/VarScal.v` | 14 | 22 | mechanical |
 | P128 (var-sum) | `theories/StatsBook/VarSum.v` | 15 | 24 | mechanical |
+| P292 (var-tot) | `theories/StatsBook/VarTot.v` | 19 | 27 | mechanical |
 
 The port-kind column was set by a text heuristic: a proof body that
 uses order lemmas, `Req` rewriting, `transport`, or case analysis is
