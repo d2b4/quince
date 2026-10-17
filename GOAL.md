@@ -15,27 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-- Node: section 1, "Structure records derived from the predicates, one
-  per structure"; absent, the next node in map order, prerequisites
-  (every predicate of section 1) present.
-- State: absent.
-- Files: `theories/Hierarchy/OrderStructures.v` (records `Preorder`,
-  `Poset`, `TotalOrder`, `StrictOrder`, `Apartness`, `TightApartness`,
-  `MeetSemiLattice`, `JoinSemiLattice`, `Lattice`, `BoundedLattice`,
-  `DistributiveLattice`, `BooleanAlgebra`, `HeytingAlgebra`) and
-  `theories/Hierarchy/AlgebraStructures.v` (`SemiGroup`,
-  `CommutativeSemiGroup`, `Monoid`, `CommutativeMonoid`, `Group`,
-  `AbGroup`, `SemiRing`, `Ring`, `CommutativeRing`, `IntegralDomain`,
-  `Field`, `DecField`, `OrderedRing`, `StrictOrderedRing`,
-  `OrderedField`, `ArchimedeanField`), each a carrier with coercion,
-  its operation instances and its `IsX` proof, in the shape
-  `docs/standards/hierarchy.md` prescribes; the Bool, Unit and
-  two-element structures as examples.
-- Sources: Quince's own predicates (this repository, 2026-10-17);
-  mechanical, no upstream.
-- Why: no coherence defect is unblocked (the kernel line waits on
-  migration step 3, which the backlog's tooling blocker holds), the
-  foundation gaps are blocked, so the map's next absent node is taken.
+None in progress.
 
 ## Batch log
 
@@ -115,3 +95,6 @@ One line per landed batch: date, source, files, commit.
   axiom `IsArchimedeanField R` (nine axioms, from twenty-seven); the
   Stdlib-named laws projected; no stuck proofs. Commit `41c8924`,
   with `91cd615` bringing Axioms.v under the line limit.
+- 2026-10-17: section 1 node 6, structure records, 2 new files
+  (Hierarchy/OrderStructures, AlgebraStructures), twenty-nine records
+  with Bool and Unit examples; no stuck proofs. Commit `5d08099`.
