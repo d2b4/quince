@@ -225,7 +225,9 @@ No upstream proof. `Reals/Axioms.v` follows the shape of Rocq Stdlib's
 written fresh against Coq-HoTT, its operations registered as instances
 of the `Hierarchy` classes and, since 2026-10-17, its laws one axiom
 `IsArchimedeanField R` of `Hierarchy/OrderedRing`; `Ring.v`, `Order.v`, `Inequalities.v` and
-`Pow.v` are new; `Sum.v` (2026-10-17) is the Stdlib-named facade over
+`Pow.v` are new; `OrderTheory/GaloisConnection.v` and `ClosureOperator.v`
+(2026-10-17) are original over `Hierarchy/Orders`, with Mathlib's
+statement lists; `Sum.v` (2026-10-17) is the Stdlib-named facade over
 `Hierarchy/RangeSum`. `Analysis/` (2026-10-17) stubs the exponential and the
 logarithm with six axioms, the textbook properties from which Rocq
 Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
@@ -251,6 +253,8 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Hierarchy/RangeSum.v` | 203 | original (`fold_range`, `sum_range`, `prod_range` over the naturals below n; laws under the monoid, semiring, ring and ordered-ring classes; shapes from Mathlib `Finset.sum_range_*`) |
 | `theories/Combinatorics/ListSum.v` | 105 | original (`fold_list`, `list_sum`, `list_prod` on the kernel's lists; range folds as list folds over `seq`; `sum_fin` over the kernel's `Fin`) |
 | `theories/Reals/Sum.v` | 85 | original (`sum_f_R0` and the Stdlib `PartSum` names the StatProofBook route uses, each one application of RangeSum; nothing copied) |
+| `theories/OrderTheory/GaloisConnection.v` | 150 | original (adjunctions between `IsPartialOrder` carriers; monotonicity, unit and counit, triple identities, uniqueness of each adjoint, identity, composition, the opposite order; shapes from Mathlib `Order.GaloisConnection`) |
+| `theories/OrderTheory/ClosureOperator.v` | 156 | original (closure and kernel operators, closed elements, both from a Galois connection, the connection of a closure operator onto its closed elements; shapes from Mathlib `Order.Closure`) |
 | `theories/Numbers/IntRing.v` | 114 | original (Stdlib `ring` for `Int` through a decidable Prop-valued equality; axiom-free) |
 | `theories/Numbers/IntSign.v` | 102 | original (Boolean sign tests on `Int`, invariant under a positive factor; cancellation, antisymmetry) |
 | `theories/Numbers/RationalsOrder.v` | 232 | original (comparison tests on fractions descended to `Q` by `Quotient_rec2`; `Le`, `Lt` decidable by computation; implications lifted through `implb`; total order, ordered ring) |

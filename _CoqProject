@@ -45,6 +45,7 @@ theories/Numbers/RationalsRing.v
 theories/OrderTheory/AlgebraicDCPO.v
 theories/OrderTheory/BinarySumDCPO.v
 theories/OrderTheory/BinarySumDirected.v
+theories/OrderTheory/ClosureOperator.v
 theories/OrderTheory/CompactBasis.v
 theories/OrderTheory/ContinuousDCPO.v
 theories/OrderTheory/ContinuousInterpolation.v
@@ -59,6 +60,7 @@ theories/OrderTheory/EqualizerDCPO.v
 theories/OrderTheory/ExponentialDCPO.v
 theories/OrderTheory/FixpointDCPO.v
 theories/OrderTheory/Fubini.v
+theories/OrderTheory/GaloisConnection.v
 theories/OrderTheory/HPropDCPO.v
 theories/OrderTheory/HausdorffSeparated.v
 theories/OrderTheory/IntrinsicApartness.v

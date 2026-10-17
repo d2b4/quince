@@ -15,7 +15,29 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-None in progress.
+- Node: section 3, "Galois connections, closure operators"; absent;
+  the next absent node in map order whose prerequisites (section 1's
+  `IsPartialOrder`, section 3's partial orders and monotone maps) are
+  present, after section 2's two remaining nodes were found blocked
+  (backlog lines dated 2026-10-17).
+- State: absent. Nothing in `theories/` names an adjunction between
+  orders or a closure operator; UniMath `OrderTheory.Posets` has
+  neither (checked at the pinned commit).
+- Files: `theories/OrderTheory/GaloisConnection.v`
+  (`is_galois_connection l u` over two `IsPartialOrder` carriers as
+  l x ≤ y iff x ≤ u y; monotonicity of both maps, the unit and counit
+  inequalities, the identities l u l = l and u l u = u, identity and
+  composition, the record `GaloisConnection`; a proposition under
+  Funext) and `theories/OrderTheory/ClosureOperator.v`
+  (`IsClosureOperator c`: monotone, inflationary, idempotent; closed
+  elements and their characterisation; `u o l` of a Galois connection
+  is a closure operator and `l o u` a kernel operator; the closure of
+  a closure operator's image).
+- Sources: original; statement list from Mathlib
+  `Order.GaloisConnection.Basic` and `Order.Closure` (names in
+  snake_case), nothing copied.
+- Why: the selection order's third item; the first absent node in map
+  order that can be started.
 
 ## Batch log
 

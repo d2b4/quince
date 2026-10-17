@@ -7,6 +7,22 @@ maintain status columns.
   written but have not been run; confirm the clean-machine build passes
   (`docker build .`) and that the CI cache key works, then remove this
   line.
+- 2026-10-17: Section 2 "Reals, constructed" is blocked by a design
+  decision, not a prerequisite: HoTT Book 11.3's Cauchy completion is a
+  higher inductive-inductive type that Coq-HoTT builds with a private
+  inductive in its re-prove directory `Classes`, and kernel.md reserves
+  private inductives to the kernel; the alternative, UniMath
+  `RealNumbers.DedekindCuts` (587 lines), lands a universe higher and
+  needs resizing or a bump in `Reals/Axioms`. Decide between a
+  Quince-owned private inductive and Dedekind cuts, then split the node
+  into sub-nodes (completion, operations, order, agreement with the
+  axioms) before starting.
+- 2026-10-17: Section 2 "Linear arithmetic decision procedure" is
+  blocked for want of a source: Rocq's `lra` is a plugin fixed to
+  Stdlib's `R`, so the node is an original reflective procedure over
+  `IsOrderedField`; sized at several files, to be split before work
+  starts. The `Reals/Order` and `Inequalities` lemmas cover the
+  statistics line so far.
 - 2026-10-16: Port the remaining StatProofBook ring/field proofs (about
   85 Stdlib proofs kept outside the repository, judged mechanical by the
   original experiment).
