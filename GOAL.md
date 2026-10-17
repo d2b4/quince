@@ -15,31 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-- Node: section 2, "Rationals (b): Q as a quotient of pairs of
-  integers; ring and decidable field"; absent, the next node in map
-  order, prerequisites (`Numbers/Int`, `IntRing`, the kernel's
-  `Colimits.Quotient`) present.
-- State: absent. `Reals/Construction/Rationals` builds Q on Coq-HoTT's
-  `FracField` above the kernel line; it is replaced by (c), not
-  repaired.
-- Files: `theories/Numbers/Rationals.v` (fractions with positive
-  denominators, their equivalence as an `IsEquivRel`, `Q` as the
-  kernel's set quotient, addition, multiplication and negation by
-  `Quotient_rec2`), `theories/Numbers/RationalsRing.v` (the ring laws
-  by quotient induction and `int_ring`, the commutative ring
-  `iscommutativering_Q`; split from Rationals.v at the file-size
-  limit) and `theories/Numbers/RationalsField.v` (decidable paths by
-  a Boolean test descended to the quotient, the inverse by sign
-  cases, the decidable field `isdecfield_Q` with no axiom; a field and
-  an integral domain under Funext). The cancellation lemma it needs is
-  `intdom_mult_cancel_l` in `Hierarchy/Ring.v`, the lowest layer that
-  states it.
-- Sources: Coq-HoTT `Classes.implementations.field_of_fractions` at
-  the pinned commit `fd312335d7949eb2b29aa33ad8552d5f49018a32` (gated
-  2026-10-17), for the construction and statement list; the
-  quotient-respect proofs are by `int_ring`.
-- Why: no coherence defect is unblocked until (c); the foundation gaps
-  are blocked; this is the map's next absent node.
+None in progress.
 
 ## Batch log
 
@@ -134,3 +110,9 @@ One line per landed batch: date, source, files, commit.
   Stdlib `ring` for `Int` through a decidable Prop equality, and
   `Reals/Ring` freed of its `Req_paths` axiom the same way; no stuck
   proofs. Commit `a8f022a`.
+- 2026-10-17: section 2 rationals (b), 3 new files (Numbers/Rationals,
+  RationalsRing, RationalsField): Q as the kernel's set quotient of
+  fractions with positive denominators, commutative ring by `int_ring`,
+  decidable paths without univalence, decidable field with no axiom;
+  `intdom_mult_cancel_l` added to Hierarchy/Ring; no stuck proofs.
+  Commit `92027cf`.
