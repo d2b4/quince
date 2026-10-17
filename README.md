@@ -9,7 +9,8 @@ standard library except for the ring and field tactic support modules.
 
 The vision, and what distinguishes Quince from the libraries it draws
 on, is in [`docs/vision.md`](docs/vision.md); what it intends to cover
-is in [`docs/concept-map.md`](docs/concept-map.md).
+is in [`docs/concept-map.md`](docs/concept-map.md); the literature the
+library draws on is reviewed in [`docs/literature.md`](docs/literature.md).
 
 ## Build
 

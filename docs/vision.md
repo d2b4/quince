@@ -18,7 +18,8 @@ builds on `-type-in-type`, has no higher inductive types, and repeats
 several notions in parallel developments. TypeTopology and agda-unimath
 are better organized than either but live in Agda. No library in Rocq
 combines a sound kernel, univalence, set-level breadth, and one
-organization. That empty intersection is where Quince stands.
+organization. That empty intersection is where Quince stands. The literature behind
+this assessment is reviewed in [literature.md](literature.md).
 
 Importing would inherit the sources' incoherence. Re-proving onto one
 hierarchy is the only way to get one library, and it is the work that
