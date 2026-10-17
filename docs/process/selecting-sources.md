@@ -15,9 +15,9 @@ Take the highest item in this order that is not blocked:
    [kernel line](../standards/kernel.md). These come first because every
    file added on top of a defect makes it costlier to fix. The concept
    map marks them.
-2. **A foundation gap that blocks several map nodes.** Today: finite
-   sums (the operation classes, the rationals' order and the
-   transcendental stubs landed on 2026-10-17).
+2. **A foundation gap that blocks several map nodes.** None is open
+   on 2026-10-17: the operation classes, the rationals' order, finite
+   sums and the transcendental stubs all landed that day.
 3. **The next unfilled node of the map in its listed order**, where
    the node's prerequisites are present.
 

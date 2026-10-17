@@ -9,6 +9,7 @@ theories/Combinatorics/BoundedSearch.v
 theories/Combinatorics/DecSet.v
 theories/Combinatorics/EquivRelClosure.v
 theories/Combinatorics/GraphPaths.v
+theories/Combinatorics/ListSum.v
 theories/Combinatorics/Maybe.v
 theories/Experiments/SpecEquiv.v
 theories/Hierarchy/AlgebraStructures.v
@@ -28,6 +29,7 @@ theories/Hierarchy/Notations.v
 theories/Hierarchy/Operations.v
 theories/Hierarchy/OrderStructures.v
 theories/Hierarchy/OrderedRing.v
+theories/Hierarchy/RangeSum.v
 theories/Hierarchy/Orders.v
 theories/Hierarchy/Ring.v
 theories/Numbers/Int.v
@@ -92,6 +94,7 @@ theories/Reals/Inequalities.v
 theories/Reals/Order.v
 theories/Reals/Pow.v
 theories/Reals/Ring.v
+theories/Reals/Sum.v
 theories/Smoke.v
 theories/StatsBook/BfTrans.v
 theories/StatsBook/CovCorr.v

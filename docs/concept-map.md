@@ -12,7 +12,7 @@ standard and must be refounded before the node grows), **absent**.
 Order within a section is the intended build order; later nodes depend
 on earlier ones.
 
-Last revised 2026-10-17, when section 1 (operation classes, lattice, order, algebra and ordered-algebra predicates, structure records), section 2's naturals, integers, integer ring tactic and rationals (b) and (c) and section 5's transcendental stubs landed and section 3's partial-order and DCPO records were refounded; defect list revised the same day. Revise the
+Last revised 2026-10-17, when section 1 (operation classes, lattice, order, algebra and ordered-algebra predicates, structure records), section 2's naturals, integers, integer ring tactic and rationals (b) and (c), section 4's finite sums and section 5's transcendental stubs landed and section 3's partial-order and DCPO records were refounded; defect list revised the same day. Revise the
 map when a node changes state, not on a schedule.
 
 ## 0. Kernel (imported, not built)
@@ -67,7 +67,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Graph paths, equivalence-relation closure | present | UniMath `Combinatorics.GraphPaths`, `Equivalence_Relations` |
 | Option type, decidable sets, bounded search | present | UniMath `Combinatorics.Maybe`, `DecSet`, `BoundedSearch` |
 | Lists: induction, maps, folds, membership, permutations | absent | UniMath `Combinatorics.Lists`; kernel `Spaces.List` (check before writing) |
-| Finite sums and products over lists and finite types | absent | Blocks section 6. UniMath `Combinatorics.FiniteSequences`; Mathlib `Algebra.BigOperators` for the statement shapes |
+| Finite sums and products over lists and finite types | present | Quince `Hierarchy/RangeSum` (`fold_range`, `sum_range`, `prod_range`; laws under the monoid, semiring, ring and ordered-ring classes), `Combinatorics/ListSum` (`list_sum`, `list_prod`, range folds as list folds, `sum_fin` over the kernel's `Fin`), `Reals/Sum` (Stdlib `PartSum` names for the StatProofBook route); shapes from Mathlib `Algebra.BigOperators`; UniMath `Combinatorics.FiniteSequences` builds on `stn` and was not followed |
 | Finite types, cardinality, counting | absent | Kernel `Spaces.Finite`; UniMath `Combinatorics.StandardFiniteSets` |
 
 ## 5. Analysis (`theories/Analysis/`)
@@ -83,8 +83,8 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Node | State | Sources |
 | --- | --- | --- |
 | Probability axioms and elementary theorems (27 files) | present | StatProofBook, through Rocq Stdlib proofs kept outside the repository |
-| Expectation, variance, covariance identities (ring and field proofs, about 85 files) | partial | Same route; needs finite sums (section 4) and the stubs (section 5) |
-| Discrete distributions: Bernoulli, binomial, discrete uniform | absent | StatProofBook; needs finite sums |
+| Expectation, variance, covariance identities (ring and field proofs, about 85 files) | partial | Same route; finite sums (section 4, `Reals/Sum`) and the stubs (section 5) are present since 2026-10-17 |
+| Discrete distributions: Bernoulli, binomial, discrete uniform | absent | StatProofBook; finite sums present; the binomial coefficient is not |
 | Entropy and information theory | absent | StatProofBook; needs `ln` |
 | Measure-theoretic probability | absent | Long-run; MathComp Analysis for reference only |
 

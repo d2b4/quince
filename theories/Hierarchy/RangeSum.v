@@ -1,0 +1,203 @@
+(** Finite sums and products over a range of naturals: [fold_range op
+    unit f n] is [f 0] through [f (n - 1)] folded through a binary
+    operation, [sum_range] and [prod_range] its instances at [plus],
+    [zero] and [mult], [one]. The laws are those of Mathlib's
+    [Finset.sum_range_*]: extension, the unit, shifting the index,
+    pointwise operations under a commutative monoid; distributivity,
+    the constant sum and negation under the semiring and ring classes;
+    non-negativity and monotonicity under an ordered ring. Sums over
+    lists and finite types are Combinatorics/ListSum.v.
+
+    Original. Statement shapes from Mathlib Algebra.BigOperators (the
+    range form) and Rocq Stdlib Reals.PartSum; nothing is copied.
+
+    Contents:
+    1. [fold_range], [sum_range], [prod_range]
+    2. Laws under the monoid classes
+    3. Laws under the semiring and ring classes
+    4. Laws under an ordered ring
+    5. Examples on the two-element ring
+
+    Layer: Hierarchy.
+    Dependencies: Operations, Notations, Orders, Monoid, Ring,
+    OrderedRing, HoTT Basics, Types, Spaces.Nat.
+
+    License: MIT (this repository's LICENSE). Original. *)
+
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring OrderedRing.
+Local Open Scope hierarchy_scope.
+
+(** * 1. Folding a range *)
+
+Fixpoint fold_range {A : Type} (op : A -> A -> A) (unit : A) (f : nat -> A) (n : nat) : A :=
+  match n with
+  | O => unit
+  | S n => op (fold_range op unit f n) (f n)
+  end.
+
+(** [f 0 + ... + f (n - 1)] and [f 0 * ... * f (n - 1)]. *)
+Definition sum_range {A : Type} `{Plus A, Zero A} : (nat -> A) -> nat -> A
+  := fold_range plus zero.
+
+Definition prod_range {A : Type} `{Mult A, One A} : (nat -> A) -> nat -> A
+  := fold_range mult one.
+
+Definition fold_range_succ {A : Type} (op : A -> A -> A) (unit : A) (f : nat -> A) (n : nat)
+  : fold_range op unit f (S n) = op (fold_range op unit f n) (f n)
+  := idpath.
+
+(** Functions equal below [n] fold equally. *)
+Lemma fold_range_ext {A : Type} (op : A -> A -> A) (unit : A) (f g : nat -> A) (n : nat)
+  (h : forall i, (i < n)%nat -> f i = g i)
+  : fold_range op unit f n = fold_range op unit g n.
+Proof.
+  induction n as [| n IH].
+  - reflexivity.
+  - exact (ap011 op (IH (fun i p => h i (leq_succ_r p))) (h n (leq_refl _))).
+Qed.
+
+(** * 2. Laws under the monoid classes *)
+
+Section FoldMonoid.
+
+  Context {A : Type} {op : A -> A -> A} {unit : A} `{!IsMonoid op unit}.
+
+  Lemma fold_range_unit (n : nat) : fold_range op unit (fun _ => unit) n = unit.
+  Proof.
+    induction n as [| n IH].
+    - reflexivity.
+    - exact (ap (fun w => op w unit) IH @ monoid_unit_l unit).
+  Qed.
+
+  (** Peeling the first term instead of the last. *)
+  Lemma fold_range_shift (f : nat -> A) (n : nat)
+    : fold_range op unit f (S n) = op (f O) (fold_range op unit (fun i => f (S i)) n).
+  Proof.
+    induction n as [| n IH].
+    - exact (monoid_unit_l (f O) @ (monoid_unit_r (f O))^).
+    - exact (ap (fun w => op w (f (S n))) IH @ (sg_assoc (f O) _ _)^).
+  Qed.
+
+End FoldMonoid.
+
+Section FoldCommutativeMonoid.
+
+  Context {A : Type} {op : A -> A -> A} {unit : A} `{!IsCommutativeMonoid op unit}.
+
+  Lemma monoid_interchange (a b c d : A) : op (op a b) (op c d) = op (op a c) (op b d).
+  Proof.
+    refine ((sg_assoc a b (op c d))^ @ ap (op a) _ @ sg_assoc a c (op b d)).
+    refine (sg_assoc b c d @ ap (fun w => op w d) (commonoid_comm b c) @ (sg_assoc c b d)^).
+  Qed.
+
+  Lemma fold_range_op (f g : nat -> A) (n : nat)
+    : fold_range op unit (fun i => op (f i) (g i)) n
+      = op (fold_range op unit f n) (fold_range op unit g n).
+  Proof.
+    induction n as [| n IH].
+    - exact (monoid_unit_l unit)^.
+    - exact (ap (fun w => op w (op (f n) (g n))) IH @ monoid_interchange _ _ _ _).
+  Qed.
+
+End FoldCommutativeMonoid.
+
+(** * 3. Laws under the semiring and ring classes *)
+
+Section SumSemiRing.
+
+  Context {A : Type} `{IsSemiRing A}.
+
+  Lemma sum_range_mult_l (c : A) (f : nat -> A) (n : nat)
+    : c * sum_range f n = sum_range (fun i => c * f i) n.
+  Proof.
+    induction n as [| n IH].
+    - exact (semiring_absorb_r c).
+    - exact (semiring_distr_l c _ _ @ ap (fun w => w + c * f n) IH).
+  Qed.
+
+  Lemma sum_range_mult_r (c : A) (f : nat -> A) (n : nat)
+    : sum_range f n * c = sum_range (fun i => f i * c) n.
+  Proof.
+    induction n as [| n IH].
+    - exact (semiring_absorb_l c).
+    - exact (semiring_distr_r _ _ c @ ap (fun w => w + f n * c) IH).
+  Qed.
+
+  Lemma sum_range_const (c : A) (n : nat) : sum_range (fun _ => c) n = of_nat n * c.
+  Proof.
+    induction n as [| n IH].
+    - exact (semiring_absorb_l c)^.
+    - refine (ap (fun w => w + c) IH @ _ @ (semiring_distr_r one (of_nat n) c)^).
+      exact (commonoid_comm (of_nat n * c) c
+               @ ap (fun w => w + of_nat n * c) (monoid_unit_l (op := mult) (unit := one) c)^).
+  Qed.
+
+End SumSemiRing.
+
+Section SumRing.
+
+  Context {A : Type} `{IsRing A}.
+
+  #[local] Instance iscommutativemonoid_plus_ring : IsCommutativeMonoid (A := A) plus zero
+    := iscommutativemonoid_isabgroup.
+
+  Lemma sum_range_neg (f : nat -> A) (n : nat) : sum_range (fun i => - f i) n = - sum_range f n.
+  Proof.
+    induction n as [| n IH].
+    - exact (group_inv_unit (op := plus) (unit := zero) (inv := neg))^.
+    - refine (ap (fun w => w + - f n) IH @ _).
+      refine (abgroup_comm (op := plus) _ _ @ _).
+      exact (group_inv_op (op := plus) (unit := zero) (inv := neg) _ _)^.
+  Qed.
+
+  Lemma sum_range_minus (f g : nat -> A) (n : nat)
+    : sum_range (fun i => f i - g i) n = sum_range f n - sum_range g n.
+  Proof.
+    exact (fold_range_op f (fun i => - g i) n @ ap (plus _) (sum_range_neg g n)).
+  Qed.
+
+End SumRing.
+
+(** * 4. Laws under an ordered ring *)
+
+Section SumOrderedRing.
+
+  Context {A : Type} `{IsOrderedRing A}.
+
+  Lemma sum_range_nonneg (f : nat -> A) (n : nat) (h : forall i, (i < n)%nat -> 0 ≤ f i)
+    : 0 ≤ sum_range f n.
+  Proof.
+    induction n as [| n IH].
+    - exact (reflexivity 0).
+    - exact (ordered_ring_plus_nonneg _ _ (IH (fun i p => h i (leq_succ_r p)))
+               (h n (leq_refl _))).
+  Qed.
+
+  Lemma sum_range_le (f g : nat -> A) (n : nat) (h : forall i, (i < n)%nat -> f i ≤ g i)
+    : sum_range f n ≤ sum_range g n.
+  Proof.
+    induction n as [| n IH].
+    - exact (reflexivity 0).
+    - exact (ordered_ring_plus_le _ _ _ _ (IH (fun i p => h i (leq_succ_r p)))
+               (h n (leq_refl _))).
+  Qed.
+
+End SumOrderedRing.
+
+(** * 5. Examples on the two-element ring *)
+
+Section Examples.
+
+  #[local] Existing Instance plus_bool_xor.
+  #[local] Existing Instance mult_bool_and'.
+  #[local] Existing Instance zero_bool.
+  #[local] Existing Instance one_bool.
+
+  Example sum_range_three_ones : sum_range (fun _ => true) 3 = true := idpath.
+  Example sum_range_two_ones : sum_range (fun _ => true) 2 = false := idpath.
+  Example prod_range_ones : prod_range (fun _ => true) 2 = true := idpath.
+  Example prod_range_zero_term
+    : prod_range (fun i => match i with S O => false | _ => true end) 3 = false := idpath.
+
+End Examples.

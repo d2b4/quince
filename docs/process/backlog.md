@@ -7,8 +7,6 @@ maintain status columns.
   written but have not been run; confirm the clean-machine build passes
   (`docker build .`) and that the CI cache key works, then remove this
   line.
-- 2026-10-16: Foundation gap that blocks further StatProofBook ports:
-  finite sums over lists (the transcendental stubs landed 2026-10-17).
 - 2026-10-16: Port the remaining StatProofBook ring/field proofs (about
   85 Stdlib proofs kept outside the repository, judged mechanical by the
   original experiment).

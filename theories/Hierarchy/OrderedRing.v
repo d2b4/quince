@@ -92,6 +92,17 @@ Section OrderedRingLemmas.
     exact (transport (fun w => w ≤ _) (e y) (transport (fun w => _ ≤ w) (e z) q)).
   Qed.
 
+  Lemma ordered_ring_plus_le (x y z w : A) (p : x ≤ y) (q : z ≤ w) : x + z ≤ y + w.
+  Proof.
+    exact (transitivity (ordered_ring_plus_le_r x y z p) (ordered_ring_plus_le_l y z w q)).
+  Qed.
+
+  Lemma ordered_ring_plus_nonneg (x y : A) (p : 0 ≤ x) (q : 0 ≤ y) : 0 ≤ x + y.
+  Proof.
+    exact (transport (fun v => v ≤ x + y) (monoid_unit_l (op := plus) (unit := zero) 0)
+             (ordered_ring_plus_le 0 x 0 y p q)).
+  Qed.
+
 End OrderedRingLemmas.
 
 (** * 3. Strictly ordered rings *)
