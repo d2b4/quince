@@ -68,8 +68,12 @@ One line per landed batch: date, source, files, commit.
   Exponential, Heyting), Bool and HProp instances, no stuck proofs.
   Commit `747db3f`.
 - 2026-10-17: section 5 transcendental stubs, original, 6 files
-- 2026-10-17: section 1 node 2, order predicates and apartness (`Hierarchy/Orders`, `Apartness`; lattice order an `IsPartialOrder`; `EquivRelClosure` off `HoTT.Classes`), commit `20c8e5b`; new defect: `OrderTheory/PartialOrder` restates the laws.
   (Reals/Inequalities, Reals/Pow, Analysis/Exp, Ln, Rpower, Sqrt): exp
   and ln stubbed with six axioms, the identities the statistics line
   uses derived, sqrt, pow and Rpower defined; no stuck proofs. Commit
   `179dff1`.
+- 2026-10-17: section 1 node 2, order predicates and apartness, 2 new
+  files (Hierarchy/Orders, Apartness), the lattice order an
+  `IsPartialOrder`, EquivRelClosure off `HoTT.Classes`; no stuck
+  proofs. New defect: `OrderTheory/PartialOrder` restates the laws.
+  Commit `20c8e5b`.
