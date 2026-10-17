@@ -72,6 +72,7 @@ theories/OrderTheory/LiftPartialOrder.v
 theories/OrderTheory/MaximalElements.v
 theories/OrderTheory/MonotoneMapOrder.v
 theories/OrderTheory/MonotoneMaps.v
+theories/OrderTheory/Ordinal.v
 theories/OrderTheory/PartialOrder.v
 theories/OrderTheory/Pataraia.v
 theories/OrderTheory/PointedPartialOrder.v
@@ -87,12 +88,14 @@ theories/OrderTheory/ScottContinuousMaps.v
 theories/OrderTheory/ScottOpenSets.v
 theories/OrderTheory/ScottTopology.v
 theories/OrderTheory/SharpElements.v
+theories/OrderTheory/Simulation.v
 theories/OrderTheory/SmashLowerSet.v
 theories/OrderTheory/SubDCPO.v
 theories/OrderTheory/SumDCPO.v
 theories/OrderTheory/SumPreorder.v
 theories/OrderTheory/UnitDCPO.v
 theories/OrderTheory/WayBelow.v
+theories/OrderTheory/WellFounded.v
 theories/Reals/Axioms.v
 theories/Reals/Inequalities.v
 theories/Reals/Order.v

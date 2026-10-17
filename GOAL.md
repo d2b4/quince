@@ -15,7 +15,23 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-None in progress.
+- Node: section 3 "Well-founded orders, ordinals", state absent. The
+  node is split in the map into two sub-nodes before building: (a)
+  well-founded relations and ordinals as a set (accessibility,
+  well-founded induction and recursion, extensionality, `IsOrdinal`,
+  the record `Ordinal`, isomorphisms, simulations, `Ordinal` an hSet
+  under Univalence), this batch; (b) the ordinal of ordinals (initial
+  segments, `<` on `Ordinal`, successor, limit), which needs
+  `PropResizing` and stays absent.
+- Files: `theories/OrderTheory/WellFounded.v`,
+  `theories/OrderTheory/Ordinal.v`, `theories/OrderTheory/Simulation.v`.
+- Sources: Coq-HoTT `Sets.Ordinals` at
+  `fd312335d7949eb2b29aa33ad8552d5f49018a32` (above the kernel line, so
+  re-proved onto `Hierarchy/Orders`); HoTT Book section 10.3 for the
+  statements.
+- Why: no coherence defect and no foundation gap is open; this is the
+  next absent node in map order and its prerequisites (`Lt`,
+  `IsStrictOrder`, `Transitive`, `Irreflexive`) are present.
 
 ## Batch log
 
