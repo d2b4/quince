@@ -15,29 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-- Node: section 3, "Preorders, partial orders, monotone maps, lifts,
-  quotients, sums"; concept-map defect 1, the `PartialOrder` record of
-  `OrderTheory/PartialOrder` restating the laws of
-  `Hierarchy/Orders`.
-- State: defect. The record has `po_preorder`, `po_antisymm` and
-  `po_mere` fields; sixteen files in `OrderTheory/` consume it, four
-  of them through `Build_PartialOrder`.
-- Files: `theories/OrderTheory/PartialOrder.v` (the record keeps
-  `po_rel` and gains one field, `po_is_partial_order : IsPartialOrder`;
-  `po_preorder`, `po_antisymm`, `po_mere`, `po_refl`, `po_trans` and
-  `ishset_partial_order` become derived, with the same signatures;
-  `make_partial_order` builds the record from the kernel's `PreOrder`,
-  antisymmetry and mereness), `theories/Hierarchy/Orders.v` (gains
-  `ispartialorder_of_laws`, the same construction for the class),
-  and the four `Build_PartialOrder` sites in `MonotoneMapOrder`,
-  `LiftPartialOrder`, `QuotientPartialOrder`,
-  `PointedPartialOrderMaps`. The `DCPO` record of `OrderTheory/DCPOs`
-  restates the same laws and becomes the next listed defect.
-- Sources: Quince `Hierarchy/Orders` (this repository, 2026-10-17);
-  UniMath `OrderTheory.Posets.Basics` at the ledger's pinned commit
-  stays the origin of the record's constructions.
-- Why: a coherence defect outranks every gap; this is the first one in
-  the map's order.
+None in progress.
 
 ## Batch log
 
@@ -99,3 +77,8 @@ One line per landed batch: date, source, files, commit.
   `IsPartialOrder`, EquivRelClosure off `HoTT.Classes`; no stuck
   proofs. New defect: `OrderTheory/PartialOrder` restates the laws.
   Commit `20c8e5b`.
+- 2026-10-17: section 3 defect, the `PartialOrder` record refounded
+  on `IsPartialOrder` (OrderTheory/PartialOrder, `make_partial_order`;
+  `ispartialorder_of_laws` in Hierarchy/Orders; five consumers
+  touched); no stuck proofs. New defect: the `DCPO` record restates
+  the laws. Commit `8ca71ca`.
