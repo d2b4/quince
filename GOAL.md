@@ -15,23 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-- Node: section 3 "Well-founded orders, ordinals", state absent. The
-  node is split in the map into two sub-nodes before building: (a)
-  well-founded relations and ordinals as a set (accessibility,
-  well-founded induction and recursion, extensionality, `IsOrdinal`,
-  the record `Ordinal`, isomorphisms, simulations, `Ordinal` an hSet
-  under Univalence), this batch; (b) the ordinal of ordinals (initial
-  segments, `<` on `Ordinal`, successor, limit), which needs
-  `PropResizing` and stays absent.
-- Files: `theories/OrderTheory/WellFounded.v`,
-  `theories/OrderTheory/Ordinal.v`, `theories/OrderTheory/Simulation.v`.
-- Sources: Coq-HoTT `Sets.Ordinals` at
-  `fd312335d7949eb2b29aa33ad8552d5f49018a32` (above the kernel line, so
-  re-proved onto `Hierarchy/Orders`); HoTT Book section 10.3 for the
-  statements.
-- Why: no coherence defect and no foundation gap is open; this is the
-  next absent node in map order and its prerequisites (`Lt`,
-  `IsStrictOrder`, `Transitive`, `Irreflexive`) are present.
+None in progress.
 
 ## Batch log
 
@@ -154,3 +138,7 @@ One line per landed batch: date, source, files, commit.
   OrderTheory/KnasterTarski original) and the operation class `Sup`;
   `HProp` a complete lattice for small families under Univalence; no
   stuck proofs. Commit `980153e`.
+- 2026-10-17: Coq-HoTT Sets.Ordinals re-proved, 3 files
+  (OrderTheory/WellFounded, Ordinal, Simulation), node split into
+  "ordinals as a set" (present) and "the ordinal of ordinals" (absent,
+  needs PropResizing), no stuck proofs. Commit `18d6ef8`.
