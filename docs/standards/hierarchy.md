@@ -63,6 +63,14 @@ on the same carrier must be visible from the statement.
 `IsLattice A` with a top and a bottom; it does not repeat the lattice
 laws. The parent is a field marked `::` so instances chain.
 
+**A structure a carrier can carry twice takes its operations as
+explicit arguments.** A ring is a monoid under addition and under
+multiplication, so `IsMonoid` is `IsMonoid op unit` over an explicit
+operation and `IsRing A` asks for `IsAbGroup plus zero neg` and
+`IsMonoid mult one`. A structure that a carrier carries at most once
+(a lattice, a ring, an order) reads its operations from the operation
+classes.
+
 **Derived operations are definitions, not fields.** The order of a
 lattice is `Definition lattice_le x y := meet x y = x`, with an instance
 `Le A` declared from it, not a record field that must be supplied.

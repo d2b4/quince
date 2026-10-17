@@ -17,13 +17,16 @@ theories/Hierarchy/BoundedLattice.v
 theories/Hierarchy/Complement.v
 theories/Hierarchy/DistributiveLattice.v
 theories/Hierarchy/Exponential.v
+theories/Hierarchy/Field.v
 theories/Hierarchy/HPropLattice.v
 theories/Hierarchy/Heyting.v
 theories/Hierarchy/Lattice.v
 theories/Hierarchy/LatticeOrder.v
+theories/Hierarchy/Monoid.v
 theories/Hierarchy/Notations.v
 theories/Hierarchy/Operations.v
 theories/Hierarchy/Orders.v
+theories/Hierarchy/Ring.v
 theories/OrderTheory/AlgebraicDCPO.v
 theories/OrderTheory/BinarySumDCPO.v
 theories/OrderTheory/BinarySumDirected.v
