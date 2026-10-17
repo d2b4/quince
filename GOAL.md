@@ -66,4 +66,4 @@ One line per landed batch: date, source, files, commit.
   moved to `Hierarchy/` (Lattice, LatticeOrder, BoundedLattice,
   HPropLattice, Complement, DistributiveLattice, BooleanAlgebra,
   Exponential, Heyting), Bool and HProp instances, no stuck proofs.
-  Commit `COMMIT`.
+  Commit `747db3f`.
