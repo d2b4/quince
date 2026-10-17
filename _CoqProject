@@ -109,6 +109,7 @@ theories/Reals/Sum.v
 theories/Smoke.v
 theories/StatsBook/AiccMll.v
 theories/StatsBook/BayesRule.v
+theories/StatsBook/BernVarrange.v
 theories/StatsBook/BfTrans.v
 theories/StatsBook/CovCorr.v
 theories/StatsBook/CovInd.v
