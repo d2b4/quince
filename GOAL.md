@@ -15,29 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-- Node: known defect 2 in `docs/concept-map.md` (section 3,
-  `theories/OrderTheory/`): sigma-type packaging exposed to consumers.
-- Current state: `directed_set` (DirectedSets.v) and `Lub` (DCPOs.v)
-  are sigma types with accessor definitions; the monotone-map DCPO
-  (DepProductDCPO.v, section 5) has a sigma carrier that Pataraia.v
-  projects with `.1`/`.2` and builds as pairs; `progressive_map`
-  (Pataraia.v) and `DownwardClosedSubtype` (Preorders.v) are sigma
-  types.
-- Files: DirectedSets.v (`Record DirectedSet`), DCPOs.v (`Record Lub`),
-  Preorders.v (`Record DownwardClosedSubtype`), SubDCPO.v (new section:
-  the DCPO structure transported along an equivalence of carriers,
-  `equiv_dcpo`), DepProductDCPO.v (`Record MonotoneMapDCPO` with
-  `mm_fun`, `mm_monotone`; `monotone_map_dcpo` built on it through
-  `equiv_dcpo`), Pataraia.v (`Record ProgressiveMap`); the mechanical
-  rename `directed_set` to `DirectedSet` in the OrderTheory files that
-  use it, and `Build_Lub` at the four sites that build a lub as a pair
-  (HPropDCPO, BinarySumDirected, SubDCPO, SumDCPO).
-- Sources: none new. The files keep their UniMath rows (commit
-  `5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94`); the Quince line counts
-  and port-kind notes of the changed rows are updated.
-- Why: `docs/standards/hierarchy.md`, "Sigma types are not packaging".
-  Defects 1 and 3 are blocked on the absent section-1 operation
-  classes, so this is the highest unblocked item in the selection order.
+None in progress.
 
 ## Batch log
 
@@ -70,3 +48,9 @@ One line per landed batch: date, source, files, commit.
   MonotoneMapOrder, PointedPartialOrder, PointedPartialOrderMaps,
   LiftPartialOrder, QuotientPartialOrder, SmashLowerSet), no stuck
   proofs. Commit `b6373e6`.
+- 2026-10-16: coherence defect 2 (section 3): directed sets, lubs,
+  downward closed subtypes, the monotone-map DCPO carrier and
+  progressive maps refounded as records with named projections
+  (DirectedSets, DCPOs, Preorders, SubDCPO with `equiv_dcpo`,
+  DepProductDCPO, Pataraia; 31 files touched by the rename), no stuck
+  proofs. Commit `c1088bb`.
