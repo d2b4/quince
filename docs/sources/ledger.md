@@ -31,6 +31,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P303 (bern-varrange) | `theories/StatsBook/BernVarrange.v` | 31 | 113 | adapted |
 | P163 (bf-trans) | `theories/StatsBook/BfTrans.v` | 21 | 27 | mechanical |
 | P143 (bma-der) | `theories/StatsBook/BmaDer.v` | 15 | 32 | adapted |
+| P67 (bma-lme) | `theories/StatsBook/BmaLme.v` | 18 | 30 | mechanical |
 | P484 (bonf-ineq) | `theories/StatsBook/BonfIneq.v` | 16 | 30 | adapted |
 | P483 (bool-ineq) | `theories/StatsBook/BoolIneq.v` | 16 | 52 | adapted |
 | P60 (cmi-jcde) | `theories/StatsBook/CmiJcde.v` | 17 | 32 | adapted |
@@ -49,6 +50,11 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P20 (dmi-mje) | `theories/StatsBook/DmiMje.v` | 16 | 24 | mechanical |
 | P442 (fstat-rsq) | `theories/StatsBook/FstatRsq.v` | 23 | 41 | adapted |
 | P470 (ind-self) | `theories/StatsBook/IndSelf.v` | 23 | 32 | adapted |
+| P137 (lbf-der) | `theories/StatsBook/LbfDer.v` | 23 | 34 | adapted (`ln_div` in place of `ln_mult`, `ln_Rinv` and `ring`) |
+| P64 (lbf-lme) | `theories/StatsBook/LbfLme.v` | 22 | 33 | adapted (`ln_div`) |
+| P65 (lfe-lme) | `theories/StatsBook/LfeLme.v` | 15 | 28 | mechanical (`ap011` for `subst`) |
+| P72 (logreg-lonp) | `theories/StatsBook/LogregLonp.v` | 25 | 36 | adapted (two order hypotheses for the conjunction; positivity lemmas before `field_lra`) |
+| P105 (logreg-pnlo) | `theories/StatsBook/LogregPnlo.v` | 19 | 30 | adapted (positivity lemmas before `field_lra`) |
 | P53 (mean-lin) | `theories/StatsBook/MeanLin.v` | 25 | 30 | mechanical |
 | P54 (mean-mono) | `theories/StatsBook/MeanMono.v` | 15 | 28 | adapted |
 | P55 (mean-mult) | `theories/StatsBook/MeanMult.v` | 26 | 77 | mechanical |
@@ -61,6 +67,8 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P5 (mse-bnv) | `theories/StatsBook/MseBnv.v` | 21 | 30 | mechanical |
 | P74 (pmp-bf) | `theories/StatsBook/PmpBf.v` | 18 | 27 | mechanical |
 | P139 (pmp-der) | `theories/StatsBook/PmpDer.v` | 15 | 25 | mechanical |
+| P73 (pmp-lbf) | `theories/StatsBook/PmpLbf.v` | 35 | 49 | adapted (the two-model odds lemma is `pmp_bf_equal_priors`, proved by path algebra in place of `lra`) |
+| P66 (pmp-lme) | `theories/StatsBook/PmpLme.v` | 16 | 30 | mechanical (`ap011` for `subst`) |
 | P247 (prob-add) | `theories/StatsBook/ProbAdd.v` | 15 | 41 | mechanical |
 | P245 (prob-comp) | `theories/StatsBook/ProbComp.v` | 13 | 41 | adapted |
 | P244 (prob-emp) | `theories/StatsBook/ProbEmp.v` | 15 | 34 | mechanical |

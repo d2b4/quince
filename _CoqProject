@@ -182,3 +182,11 @@ theories/StatsBook/VarNonneg.v
 theories/StatsBook/VarScal.v
 theories/StatsBook/VarSum.v
 theories/StatsBook/VarTot.v
+theories/StatsBook/BmaLme.v
+theories/StatsBook/LbfDer.v
+theories/StatsBook/LbfLme.v
+theories/StatsBook/LfeLme.v
+theories/StatsBook/PmpLbf.v
+theories/StatsBook/PmpLme.v
+theories/StatsBook/LogregLonp.v
+theories/StatsBook/LogregPnlo.v

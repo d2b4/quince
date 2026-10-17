@@ -1,0 +1,36 @@
+(** Log-odds and probability in logistic regression.
+    If l = ln(p / (1 - p)) then p = exp l / (1 + exp l).
+    StatProofBook P72 (logreg-lonp).
+
+    Source: StatProofBook P72 (logreg-lonp), "Log-odds and probability in logistic regression", Joram Soch, 2020-03-03,
+    https://statproofbook.github.io/P/logreg-lonp.
+    Layer: StatsBook.
+    Dependencies: Reals/Axioms, Ring, Order, Inequalities;
+    Analysis/Exp, Ln.
+    License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
+    the stated theorem); see the LICENSE file in this directory and
+    docs/sources/licenses/StatProofBook.md. *)
+
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Analysis Require Import Exp Ln.
+Local Open Scope hierarchy_scope.
+
+(** The log-odds (logit) of a probability. *)
+Definition log_odds (p : R) : R := ln (p / (1 - p)).
+
+Example log_odds_unfold (p : R) : log_odds p = ln (p / (1 - p)) := idpath.
+
+(** For 0 < p < 1 the probability is recovered from its log-odds. *)
+Theorem logreg_lonp : forall p : R,
+  0 < p -> p < 1 ->
+  p = exp (log_odds p) / (1 + exp (log_odds p)).
+Proof.
+  intros p Hp0 Hp1.
+  pose proof (Rlt_minus_pos p 1 Hp1) as H1p.
+  pose proof (Rdiv_pos p (1 - p) Hp0 H1p) as Hq.
+  pose proof (Rplus_lt_0_compat _ _ Rlt_0_1 Hq) as Hden.
+  assert (Hone : 0 < 1 - p + p). { refine (Rlt_rewrite_r _ Rlt_0_1). ring_paths. }
+  unfold log_odds. rewrite (exp_ln _ Hq). field_lra.
+Qed.

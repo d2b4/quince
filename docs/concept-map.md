@@ -12,7 +12,7 @@ standard and must be refounded before the node grows), **absent**.
 Order within a section is the intended build order; later nodes depend
 on earlier ones.
 
-Last revised 2026-10-17, when section 1 (operation classes, lattice, order, algebra and ordered-algebra predicates, structure records), section 2's naturals, integers, integer ring tactic and rationals (b) and (c), section 3's Galois connections, complete lattices, well-founded relations and ordinals (as a set and as an ordinal), section 4's finite sums, lists and finite types and section 5's transcendental stubs landed, and section 5's sequences node was split into four rows, of which the first three (absolute value, maximum, minimum, distance; sequences and limits; series) landed and section 3's partial-order and DCPO records were refounded; defect list revised the same day. Revise the
+Last revised 2026-10-17, when section 1 (operation classes, lattice, order, algebra and ordered-algebra predicates, structure records), section 2's naturals, integers, integer ring tactic and rationals (b) and (c), section 3's Galois connections, complete lattices, well-founded relations and ordinals (as a set and as an ordinal), section 4's finite sums, lists and finite types and section 5's transcendental stubs landed, and section 5's sequences node was split into four rows, of which the first three (absolute value, maximum, minimum, distance; sequences and limits; series) landed, and section 6's expectation node was split into four rows and section 3's partial-order and DCPO records were refounded; defect list revised the same day. Revise the
 map when a node changes state, not on a schedule.
 
 ## 0. Kernel (imported, not built)
@@ -87,7 +87,10 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Node | State | Sources |
 | --- | --- | --- |
 | Probability axioms and elementary theorems (27 files) | present | StatProofBook, through Rocq Stdlib proofs kept outside the repository |
-| Expectation, variance, covariance identities (ring and field proofs, about 85 files) | partial | Same route; finite sums (section 4, `Reals/Sum`) and the stubs (section 5) are present since 2026-10-17 |
+| Expectation, variance, covariance and correlation identities, and the model-comparison identities that need only the real field (60 files) | present | Same route; the ledger's StatProofBook table lists them |
+| Model evidence: log Bayes factors, log model and family evidences, posterior model probabilities under `exp` and `ln`, Bayesian model averaging; logistic regression log-odds | present | Quince `StatsBook/BmaLme`, `LbfDer`, `LbfLme`, `LfeLme`, `PmpLbf`, `PmpLme`, `LogregLonp`, `LogregPnlo`; StatProofBook P67, P137, P64, P65, P73, P66, P72, P105 through the same route, over section 5's `exp` and `ln` stubs |
+| Goodness of fit and maximum log-likelihood, standard scores, the mean as the minimiser of mean squared error, method of moments for the Beta, Gamma and Wald distributions, the corrected AIC limit | absent | StatProofBook P443, P14, P444, P299, P469, P28, P423, P316 and the Gamma method of moments; needs section 5's sequences row for the AIC limit, present since 2026-10-17 |
+| Sample statistics over lists: the sample mean minimises the sum of squares, Bayes' theorem over a finite partition, one-way and two-way ANOVA sums of squares, the variance of the OLS estimators in simple linear regression | absent | StatProofBook P4, P369, P370, P273 and the remaining ANOVA pages; over the kernel's lists and `Combinatorics/ListSum`; the two-way ANOVA proof (606 Stdlib lines) splits across files |
 | Discrete distributions: Bernoulli, binomial, discrete uniform | absent | StatProofBook; finite sums, the kernel's binomial coefficient, powers and the binomial theorem (section 4) are present since 2026-10-17 |
 | Entropy and information theory | absent | StatProofBook; needs `ln` |
 | Measure-theoretic probability | absent | Long-run; MathComp Analysis for reference only |
