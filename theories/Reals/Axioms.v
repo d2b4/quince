@@ -1,22 +1,29 @@
-(** Axiomatic real number type for the HoTT foundation experiment.
+(** Axiomatic real numbers: a type with the field and order operations
+    and one structure axiom, that they form an Archimedean ordered
+    field in the sense of Hierarchy/OrderedRing. Every law that Rocq
+    Stdlib's Raxioms.v states one by one is a lemma projected from
+    that axiom, under Stdlib's name and with the same statement, so the
+    files above see no change. Refounded on 2026-10-17 from
+    twenty-seven axioms that stated the laws directly.
 
-    We declare R as an hSet with ordered field structure. The axiom set
-    is minimal: redundant properties (right identity, right inverse, etc.)
-    are derived from the core axioms + commutativity.
-
-    Rle is DEFINED as (Rlt x y) + (x = y), not axiomatized. This makes
-    it transparent and eliminates a large class of order axioms.
+    Rle is DEFINED as (Rlt x y) + (x = y), not axiomatized; the
+    structure axiom couples it to Rlt through the strictly ordered
+    ring's x < y iff x ≤ y and not y ≤ x.
 
     Consistency will be validated in a later phase by constructing
     Dedekind or Cauchy reals.
 
-    The operations are registered as instances of the Hierarchy
-    operation classes, so the notations of hierarchy_scope apply; the
-    laws are stated directly until the ordered-field predicates land.
+    Contents:
+    1. The type and its operations (eight axioms)
+    2. Registration as instances of the operation classes
+    3. The structure axiom [R_archimedean_field]
+    4. The laws of Raxioms.v, projected
+    5. Derived ring and order properties, as before
 
     Layer: Reals.
-    Dependencies: Hierarchy Operations and Notations, HoTT Basics,
-    Types, Truncations, Spaces.Nat.
+    Dependencies: Hierarchy Operations, Notations, Orders, Monoid,
+    Ring, Field, OrderedRing, HoTT Basics, Types, Truncations,
+    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original: the axiom list
     follows the shape of Rocq Stdlib's Raxioms.v but is written fresh
@@ -24,16 +31,13 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From HoTT Require Import Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field
+  OrderedRing.
 Local Open Scope hierarchy_scope.
 
-(** * The type *)
+(** * 1. The type and its operations *)
 
 Axiom R : Type.
-Axiom R_ishset : IsHSet R.
-#[export] Existing Instance R_ishset.
-
-(** * Operations *)
 
 Axiom R0 : R.
 Axiom R1 : R.
@@ -42,13 +46,9 @@ Axiom Rmult : R -> R -> R.
 Axiom Ropp : R -> R.
 Axiom Rinv : R -> R.   (** Decidable: Rinv 0 = 0 *)
 
-(** * Strict order *)
-
 Axiom Rlt : R -> R -> Type.
-Axiom Rlt_ishprop : forall x y, IsHProp (Rlt x y).
-#[export] Existing Instance Rlt_ishprop.
 
-(** * Typeclass registration *)
+(** * 2. Typeclass registration *)
 
 #[export] Instance R_zero : Zero R := R0.
 #[export] Instance R_one : One R := R1.
@@ -58,36 +58,84 @@ Axiom Rlt_ishprop : forall x y, IsHProp (Rlt x y).
 #[export] Instance R_inv : Inv R := Rinv.
 #[export] Instance R_lt : Lt R := Rlt.
 
-(** * Core axioms: commutative ring *)
+(** The non-strict order is defined, not axiomatized. *)
+Definition Rle (x y : R) : Type := (Rlt x y) + (x = y).
 
-Axiom Rplus_comm : forall x y : R, x + y = y + x.
-Axiom Rplus_assoc : forall x y z : R, x + (y + z) = (x + y) + z.
-Axiom Rplus_0_l : forall x : R, 0 + x = x.
-Axiom Rplus_opp_l : forall x : R, - x + x = 0.
+#[export] Instance R_le : Le R := Rle.
 
-Axiom Rmult_comm : forall x y : R, x * y = y * x.
-Axiom Rmult_assoc : forall x y z : R, x * (y * z) = (x * y) * z.
-Axiom Rmult_1_l : forall x : R, 1 * x = x.
+(** * 3. The structure axiom *)
 
-Axiom Rmult_plus_distr_l : forall x y z : R, x * (y + z) = x * y + x * z.
+Axiom R_archimedean_field : IsArchimedeanField R.
+#[export] Existing Instance R_archimedean_field.
 
-(** * Core axioms: decidable field *)
+(** The substructures, named once so the projections below are short. *)
+Definition R_ordered_field : IsOrderedField R := _.
+Definition R_strict_ordered_ring : IsStrictOrderedRing R := _.
+Definition R_ordered_ring : IsOrderedRing R := _.
+Definition R_strict_order : IsStrictOrder R := _.
+Definition R_partial_order : IsPartialOrder R := _.
+Definition R_decfield : IsDecField R := _.
+Definition R_cring : IsCommutativeRing R := _.
+Definition R_ring : IsRing R := _.
+Definition R_plus_group : IsAbGroup (A := R) plus zero neg := ring_plus_group.
+Definition R_plus_monoid : IsMonoid (A := R) plus zero
+  := group_monoid (IsGroup := abgroup_group (IsAbGroup := R_plus_group)).
+Definition R_mult_monoid : IsMonoid (A := R) mult one := ring_mult_monoid.
 
-Axiom R1_neq_R0 : ~ ((1 : R) = 0).
-Axiom Rinv_0 : / 0 = 0.
-Axiom Rinv_l : forall x : R, x <> 0 -> x / x = 1.
+(** * 4. The laws of Raxioms.v *)
 
-(** * Core axioms: strict ordered field *)
+#[export] Instance R_ishset : IsHSet R
+  := sg_set (IsSemiGroup := monoid_semigroup (IsMonoid := R_plus_monoid)).
 
-Axiom Rlt_trans : Transitive (A:=R) (<).
-Axiom Rlt_irrefl : Irreflexive (A:=R) (<).
-Axiom Rlt_trichotomy : forall x y : R, (x < y) + (x = y) + (y < x).
+#[export] Instance Rlt_ishprop : forall x y, IsHProp (Rlt x y)
+  := strict_order_mere (IsStrictOrder := R_strict_order).
 
-Axiom Rplus_lt_compat_l : forall x y z : R, y < z -> x + y < x + z.
-Axiom Rmult_lt_compat_l : forall x y z : R,
-  0 < x -> y < z -> x * y < x * z.
+(** Commutative ring *)
 
-(** * Core axioms: Archimedean *)
+Definition Rplus_comm : forall x y : R, x + y = y + x
+  := abgroup_comm (IsAbGroup := R_plus_group).
+Definition Rplus_assoc : forall x y z : R, x + (y + z) = (x + y) + z
+  := sg_assoc (IsSemiGroup := monoid_semigroup (IsMonoid := R_plus_monoid)).
+Definition Rplus_0_l : forall x : R, 0 + x = x
+  := monoid_unit_l (IsMonoid := R_plus_monoid).
+Definition Rplus_opp_l : forall x : R, - x + x = 0
+  := group_inv_l (IsGroup := abgroup_group (IsAbGroup := R_plus_group)).
+
+Definition Rmult_comm : forall x y : R, x * y = y * x
+  := cring_mult_comm (IsCommutativeRing := R_cring).
+Definition Rmult_assoc : forall x y z : R, x * (y * z) = (x * y) * z
+  := sg_assoc (IsSemiGroup := monoid_semigroup (IsMonoid := R_mult_monoid)).
+Definition Rmult_1_l : forall x : R, 1 * x = x
+  := monoid_unit_l (IsMonoid := R_mult_monoid).
+
+Definition Rmult_plus_distr_l : forall x y z : R, x * (y + z) = x * y + x * z
+  := ring_distr_l (IsRing := R_ring).
+
+(** Decidable field *)
+
+Definition R1_neq_R0 : ~ ((1 : R) = 0)
+  := decfield_nontrivial (IsDecField := R_decfield).
+Definition Rinv_0 : / 0 = 0
+  := decfield_inv_0 (IsDecField := R_decfield).
+Definition Rinv_l : forall x : R, x <> 0 -> x / x = 1
+  := decfield_mult_inv (IsDecField := R_decfield).
+
+(** Strictly ordered field *)
+
+Definition Rlt_trans : Transitive (A:=R) (<)
+  := strict_order_transitive (IsStrictOrder := R_strict_order).
+Definition Rlt_irrefl : Irreflexive (A:=R) (<)
+  := strict_order_irreflexive (IsStrictOrder := R_strict_order).
+Definition Rlt_trichotomy : forall x y : R, (x < y) + (x = y) + (y < x)
+  := ordered_field_trichotomy (IsOrderedField := R_ordered_field).
+
+Definition Rplus_lt_compat_l : forall x y z : R, y < z -> x + y < x + z
+  := strict_ordered_ring_plus_lt_l.
+Definition Rmult_lt_compat_l : forall x y z : R,
+  0 < x -> y < z -> x * y < x * z
+  := strict_ordered_ring_mult_lt_l (IsStrictOrderedRing := R_strict_ordered_ring).
+
+(** Archimedean *)
 
 Fixpoint INR (n : nat) : R :=
   match n with
@@ -95,9 +143,22 @@ Fixpoint INR (n : nat) : R :=
   | S n' => 1 + INR n'
   end.
 
-Axiom archimedes : forall x : R, merely (sig (fun n : nat => x < INR n)).
+Lemma INR_of_nat : forall n : nat, INR n = of_nat n.
+Proof.
+  intro n. induction n as [| n IH].
+  - reflexivity.
+  - exact (ap (plus 1) IH).
+Defined.
 
-(** * Derived ring properties *)
+Lemma archimedes : forall x : R, merely (sig (fun n : nat => x < INR n)).
+Proof.
+  intro x.
+  refine (Trunc_rec _ (archimedean_field_archimedean x)). intros [n p].
+  apply tr. exists n.
+  exact (transport (fun w => x < w) (INR_of_nat n)^ p).
+Defined.
+
+(** * 5. Derived ring properties *)
 
 Lemma Rplus_0_r : forall x : R, x + 0 = x.
 Proof. intro x. exact (Rplus_comm x 0 @ Rplus_0_l x). Defined.
@@ -108,11 +169,7 @@ Proof. intro x. exact (Rplus_comm x (-x) @ Rplus_opp_l x). Defined.
 Lemma Rmult_1_r : forall x : R, x * 1 = x.
 Proof. intro x. exact (Rmult_comm x one @ Rmult_1_l x). Defined.
 
-(** * Non-strict order (DEFINED, not axiomatized) *)
-
-Definition Rle (x y : R) : Type := (Rlt x y) + (x = y).
-
-#[export] Instance R_le : Le R := Rle.
+(** * Non-strict order *)
 
 (** Rle is an hProp because Rlt x y and x = y are disjoint hProps. *)
 #[export] Instance Rle_ishprop : forall x y, IsHProp (Rle x y).

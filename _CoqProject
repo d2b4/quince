@@ -25,6 +25,7 @@ theories/Hierarchy/LatticeOrder.v
 theories/Hierarchy/Monoid.v
 theories/Hierarchy/Notations.v
 theories/Hierarchy/Operations.v
+theories/Hierarchy/OrderedRing.v
 theories/Hierarchy/Orders.v
 theories/Hierarchy/Ring.v
 theories/OrderTheory/AlgebraicDCPO.v

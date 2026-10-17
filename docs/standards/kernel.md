@@ -57,6 +57,9 @@ notations) and a few for `orders`, `abstract_algebra`, `rings`,
    `Hierarchy/Orders.v` defined `IsEquivRel`. Three files still import
    from `Classes`: the ones in `Reals/Construction/` (step 3).
 2. Move the ordered-field interface in `Reals/` onto the Quince tower.
+   Landed 2026-10-17: `Reals/Axioms.v` has one structure axiom,
+   `IsArchimedeanField R` of `Hierarchy/OrderedRing.v`, and projects
+   the named laws from it.
 3. Re-prove the integer and fraction-field constructions that
    `Reals/Construction/` uses, or defer that directory until the
    rationals' order is solved, which the backlog already names as its

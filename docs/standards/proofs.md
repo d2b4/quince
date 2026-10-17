@@ -18,8 +18,10 @@ from `theories/Reals/Ring.v`; inequalities use the lemmas in
 call Stdlib's `lra`; it cannot see the axiomatic `R`.
 
 **Axioms** are allowed only in files named in the allow-list in
-`scripts/check_standards.sh`, today `Reals/Axioms.v` (the Archimedean
-ordered field, 27 axioms), `Reals/Ring.v` (`Req_paths`, one axiom),
+`scripts/check_standards.sh`, today `Reals/Axioms.v` (the type of
+reals, its seven operations and the one structure axiom
+`R_archimedean_field : IsArchimedeanField R`, nine axioms; the laws
+are projections), `Reals/Ring.v` (`Req_paths`, one axiom),
 `Reals/Construction/QOrder.v` (two deferred quotient-respect proofs),
 `Analysis/Exp.v` (the exponential and three of its laws, four axioms)
 and `Analysis/Ln.v` (the logarithm and its inversion of the

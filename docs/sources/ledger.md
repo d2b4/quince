@@ -203,6 +203,7 @@ instances live in the file of each class.
 | HoTT.Classes.interfaces.abstract_algebra (`IsSemiGroup` through `IsAbGroup`) | `theories/Hierarchy/Monoid.v` | 463 | 239 | reproved (the operation, unit and inverse are explicit arguments, not the `SgOp`, `MonUnit`, `Inverse` classes; laws stated directly; cancellation and inverse lemmas from `Classes.theory.groups` in the form Ring.v needs) |
 | HoTT.Classes.interfaces.abstract_algebra (`IsSemiCRing`, `IsRing`, `IsCRing`, `IsIntegralDomain`) | `theories/Hierarchy/Ring.v` | 463 | 211 | reproved (semiring and ring noncommutative with both distributive laws, after Mathlib; commutative ring a refinement of ring; zero-product law in Mathlib's positive form; the two-element ring as example) |
 | HoTT.Classes.interfaces.abstract_algebra (`IsField`, `IsDecField`) | `theories/Hierarchy/Field.v` | 463 | 148 | reproved (inverse is the total `Inv`, constrained on elements apart from zero, not `Recip` on a subtype; strong extensionality stated directly; a decidable field with decidable paths is a field and an integral domain, original; the two-element field as example) |
+| HoTT.Classes.interfaces.orders (`SemiRingOrder`, `StrictSemiRingOrder`, `OrderedField`) | `theories/Hierarchy/OrderedRing.v` | 199 | 201 | reproved (`IsOrderedRing`, `IsStrictOrderedRing`, `IsOrderedField`, `IsArchimedeanField` in the shape of Mathlib's `IsOrderedRing`, `IsStrictOrderedRing`, `LinearOrderedField`: a partial order and a strict order coupled by x < y iff x ≤ y and not y ≤ x, decidable trichotomy; the Archimedean property through `of_nat` original) |
 
 On 2026-10-17 the thirty-one files that imported `canonical_names` only
 for its classes and notations (the `StatsBook/` directory, `Reals/Axioms`,
@@ -216,7 +217,8 @@ Coq-HoTT's law classes. The line counts below are from after that change.
 No upstream proof. `Reals/Axioms.v` follows the shape of Rocq Stdlib's
 `Raxioms.v` (an Archimedean ordered field declared axiomatically) but is
 written fresh against Coq-HoTT, its operations registered as instances
-of the `Hierarchy` classes; `Ring.v`, `Order.v`, `Inequalities.v` and
+of the `Hierarchy` classes and, since 2026-10-17, its laws one axiom
+`IsArchimedeanField R` of `Hierarchy/OrderedRing`; `Ring.v`, `Order.v`, `Inequalities.v` and
 `Pow.v` are new. `Analysis/` (2026-10-17) stubs the exponential and the
 logarithm with six axioms, the textbook properties from which Rocq
 Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
@@ -231,7 +233,7 @@ constructive rationals using Coq-HoTT's `natpair_integers` and
 | --- | --- | --- |
 | `theories/Smoke.v` | 18 | original |
 | `theories/Experiments/SpecEquiv.v` | 171 | original |
-| `theories/Reals/Axioms.v` | 210 | original |
+| `theories/Reals/Axioms.v` | 267 | original (since 2026-10-17 one structure axiom, `IsArchimedeanField R`, and eight for the type and operations; the laws of Stdlib's `Raxioms.v` are projections under Stdlib's names) |
 | `theories/Reals/Construction/Cauchy.v` | 62 | original |
 | `theories/Reals/Construction/QOrder.v` | 174 | original |
 | `theories/Reals/Construction/Rationals.v` | 75 | original |

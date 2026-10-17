@@ -12,7 +12,7 @@ standard and must be refounded before the node grows), **absent**.
 Order within a section is the intended build order; later nodes depend
 on earlier ones.
 
-Last revised 2026-10-17, when section 1's operation classes, lattice, order and algebra predicates and section 5's transcendental stubs landed and section 3's partial-order and DCPO records were refounded; defect list revised the same day. Revise the
+Last revised 2026-10-17, when section 1's operation classes, lattice, order, algebra and ordered-algebra predicates and section 5's transcendental stubs landed and section 3's partial-order and DCPO records were refounded; defect list revised the same day. Revise the
 map when a node changes state, not on a schedule.
 
 ## 0. Kernel (imported, not built)
@@ -29,7 +29,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Order predicates: `IsPreOrder`, `IsPartialOrder`, `IsTotalOrder`, `IsStrictOrder`, apartness | present | Quince `Hierarchy/Orders` (with `IsEquivRel`), `Apartness`; re-proved from Coq-HoTT `Classes.interfaces.orders`, `abstract_algebra` (`IsApart`). `OrderTheory/PartialOrder` still restates the laws: defect 1 below |
 | Semilattice and lattice predicates through Boolean and Heyting | present | Quince `Hierarchy/Lattice`, `LatticeOrder`, `BoundedLattice`, `Complement`, `DistributiveLattice`, `BooleanAlgebra`, `Exponential`, `Heyting`, with `HPropLattice` as the second instance; from UniMath `OrderTheory.Lattice.*` in the shape of Coq-HoTT `Classes.interfaces.abstract_algebra` |
 | Algebra predicates: semigroup, monoid, group, abelian group, semiring, ring, commutative ring, integral domain, field, decidable field | present | Quince `Hierarchy/Monoid` (over explicit operations), `Ring`, `Field`; re-proved from Coq-HoTT `Classes.interfaces.abstract_algebra`, with Mathlib's noncommutative semiring and ring and its zero-product law; `Classes.theory.*` and UniMath `Algebra.*` remain sources for the theory of each |
-| Ordered algebra: ordered ring, ordered field, Archimedean field | partial | Quince `Reals/Axioms` registers the operation classes but states its laws directly; restate them as an instance of the hierarchy. Coq-HoTT `Classes.orders.*`, `Classes.interfaces.archimedean` |
+| Ordered algebra: ordered ring, ordered field, Archimedean field | present | Quince `Hierarchy/OrderedRing` (`IsOrderedRing`, `IsStrictOrderedRing`, `IsOrderedField` with decidable trichotomy, `IsArchimedeanField`), with `Reals/Axioms` as the instance; re-proved from Coq-HoTT `Classes.interfaces.orders` in Mathlib's shape. The constructive ordered field of HoTT book chapter 11 (Coq-HoTT `OrderedField` over an apartness) is a later refinement |
 | Structure records derived from the predicates, one per structure | absent | Mechanical from the rows above |
 
 ## 2. Numbers (`theories/Numbers/`)
@@ -39,7 +39,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Natural numbers as the initial semiring; order, distance, bounded search | partial | Kernel `Spaces.Nat`; Quince `Combinatorics/BoundedSearch`; Coq-HoTT `Classes.theory.naturals` (re-prove) |
 | Integers as a quotient of pairs; ring and order | absent | Coq-HoTT `Classes.implementations.natpair_integers` (re-prove) |
 | Rationals as the field of fractions; order | defect | Quince `Reals/Construction/QOrder` leaves two quotient-respect proofs as axioms; the backlog names the tooling blocker |
-| Reals, axiomatic: Archimedean ordered field | present | Quince `Reals/Axioms`, `Ring`, `Order`; follows Rocq Stdlib `Raxioms` |
+| Reals, axiomatic: Archimedean ordered field | present | Quince `Reals/Axioms` (one structure axiom `IsArchimedeanField R` over section 1, the laws of Rocq Stdlib's `Raxioms` projected from it), `Ring`, `Order` |
 | Reals, constructed: Cauchy completion, agreement with the axioms | absent | HoTT Book chapter 11; Coq-HoTT `Classes.theory.premetric`; UniMath Dedekind reals |
 | Ring and field tactic bridge | present | Quince `Reals/Ring`; Stdlib `Ring`, `Field` through the allow-list |
 | Linear arithmetic decision procedure for the ordered field | absent | Stdlib `Lra`, `Psatz` for the algorithm; nothing to port directly |
