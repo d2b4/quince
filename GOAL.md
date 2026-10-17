@@ -15,29 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-- Node: section 2, "Natural numbers as the initial semiring; order,
-  distance, bounded search"; partial, the next node in map order,
-  prerequisites (the semiring, order and apartness predicates, the
-  kernel's `Spaces.Nat`) present.
-- State: partial. The kernel has the arithmetic and order lemmas,
-  `Combinatorics/BoundedSearch` the search; nothing registers `nat`
-  on the hierarchy.
-- Files: `theories/Numbers/Nat.v` (operation-class instances for
-  `nat`; `IsSemiRing nat` with commutative multiplication,
-  `IsTotalOrder nat`, `IsStrictOrder nat`, the tight apartness of
-  decidable paths; initiality: `of_nat` into any semiring preserves
-  0, 1, + and *, and is the only map that does; the distance
-  `nat_distance` with its specification), a `Numbers/` layer row in
-  `docs/standards/imports-and-layers.md` and
-  `scripts/check_standards.sh` (imports HoTT, `Hierarchy/`,
-  `Combinatorics/`, its own directory).
-- Sources: Coq-HoTT `Classes.implementations.peano_naturals` and
-  `Classes.theory.naturals` at the pinned commit
-  `fd312335d7949eb2b29aa33ad8552d5f49018a32` (gated 2026-10-17), for
-  the statement list; the proofs are the kernel's `Spaces.Nat.Core`
-  lemmas, re-stated on the hierarchy.
-- Why: no coherence defect is unblocked, the foundation gaps are
-  blocked, section 1 is complete, so section 2's first node is taken.
+None in progress.
 
 ## Batch log
 
@@ -120,3 +98,7 @@ One line per landed batch: date, source, files, commit.
 - 2026-10-17: section 1 node 6, structure records, 2 new files
   (Hierarchy/OrderStructures, AlgebraStructures), twenty-nine records
   with Bool and Unit examples; no stuck proofs. Commit `5d08099`.
+- 2026-10-17: section 2 node 1, the naturals on the hierarchy, 1 new
+  file (Numbers/Nat) and the `Numbers/` layer; semiring, orders,
+  apartness, initiality of `of_nat`, distance; no stuck proofs.
+  Commit `a79d544`.
