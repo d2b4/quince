@@ -15,30 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-- Node: section 1, "Order predicates: `IsPreOrder`, `IsPartialOrder`,
-  `IsTotalOrder`, `IsStrictOrder`, apartness"; the next absent node in
-  map order whose prerequisites (the operation classes) are present,
-  and the one that frees `Combinatorics/EquivRelClosure` from
-  `HoTT.Classes`.
-- State: absent. `OrderTheory/Preorders` uses the kernel's `PreOrder`
-  over an explicit relation and `OrderTheory/PartialOrder` is a record
-  restating the laws; `EquivRelClosure` imports Coq-HoTT's `EquivRel`.
-- Files: `theories/Hierarchy/Orders.v` (`IsEquivRel` over an explicit
-  relation, `IsPreOrder`, `IsPartialOrder` with set-ness derived,
-  `IsTotalOrder` with mere totality, `IsStrictOrder` with asymmetry
-  derived; each a proposition) and `theories/Hierarchy/Apartness.v`
-  (`IsApart`, `IsTightApart` with set-ness derived, the tight apartness
-  of a type with decidable paths). `LatticeOrder.v` gains the
-  `IsPartialOrder` instance of the lattice order; `EquivRelClosure.v`
-  switches to `IsEquivRel`. The record in `OrderTheory/PartialOrder`
-  becomes a listed defect for the next cycle.
-- Sources: Coq-HoTT `Classes.interfaces.orders`, `canonical_names`
-  (`EquivRel`) and `abstract_algebra` (`IsApart`) at the pinned commit
-  `fd312335d7949eb2b29aa33ad8552d5f49018a32` (gated 2026-10-17).
-- Why: no defect or foundation gap is unblocked (the kernel line waits
-  on this node and on migration step 3; finite sums on Lists; the
-  rationals' order on its tooling blocker), so the map's next absent
-  node is taken.
+None in progress.
 
 ## Batch log
 
@@ -91,6 +68,7 @@ One line per landed batch: date, source, files, commit.
   Exponential, Heyting), Bool and HProp instances, no stuck proofs.
   Commit `747db3f`.
 - 2026-10-17: section 5 transcendental stubs, original, 6 files
+- 2026-10-17: section 1 node 2, order predicates and apartness (`Hierarchy/Orders`, `Apartness`; lattice order an `IsPartialOrder`; `EquivRelClosure` off `HoTT.Classes`), commit `20c8e5b`; new defect: `OrderTheory/PartialOrder` restates the laws.
   (Reals/Inequalities, Reals/Pow, Analysis/Exp, Ln, Rpower, Sqrt): exp
   and ln stubbed with six axioms, the identities the statistics line
   uses derived, sqrt, pow and Rpower defined; no stuck proofs. Commit
