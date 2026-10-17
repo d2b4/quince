@@ -183,3 +183,7 @@ One line per landed batch: date, source, files, commit.
   and logistic-regression identities under `exp` and `ln`; concept-map
   section 6 expectation node split into four rows, second row present;
   no stuck proofs. Commit `2ed4cba`.
+- 2026-10-17: StatProofBook, 9 new files (FstatMll, RsqMll, SnrMll,
+  CorrZ, MeanMse, BetaMome, GammaMome, WaldMome, AiccAic as `Un_cv`),
+  `Rle_0_sqr` in Reals/Inequalities; concept-map section 6 third row
+  present; no stuck proofs. Commit `9a3893f`.
