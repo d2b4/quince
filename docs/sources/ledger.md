@@ -97,7 +97,7 @@ file.
 | UniMath.OrderTheory.Lattice.Heyting | `theories/OrderTheory/Heyting.v` | 30 | 148 | adapted (uniqueness, Bool and Boolean-algebra exponentials added) |
 | UniMath.OrderTheory.DCPOs.Examples.Discrete | `theories/OrderTheory/DiscreteDCPO.v` | 323 | 153 | adapted |
 | UniMath.OrderTheory.DCPOs.Examples.Equalizers | `theories/OrderTheory/EqualizerDCPO.v` | 216 | 114 | reproved (as a sub-DCPO) |
-| UniMath.OrderTheory.DCPOs.Examples.BinaryProducts (sections 1-7) | `theories/OrderTheory/ProductDCPO.v` | 939 | 219 | adapted (section 8 is in ProductDCPOBasis.v; sections 9-10 need ScottTopology section 6 restated for products, and Maximal) |
+| UniMath.OrderTheory.DCPOs.Examples.BinaryProducts (sections 1-7) | `theories/OrderTheory/ProductDCPO.v` | 939 | 220 | adapted (sections 8, 9, 10 are in ProductDCPOBasis.v, ProductScottOpen.v, ProductMaximal.v) |
 | UniMath.OrderTheory.DCPOs.Examples.Products | `theories/OrderTheory/DepProductDCPO.v` | 252 | 179 | adapted (cofinality lemma replaces pointwise lub rewriting) |
 | UniMath.OrderTheory.DCPOs.Core.FubiniTheorem | `theories/OrderTheory/Fubini.v` | 240 | 155 | reproved (swap for a pair of directed sets proved directly) |
 | UniMath.OrderTheory.DCPOs.Core.CoordinateContinuity | `theories/OrderTheory/CoordinateContinuity.v` | 93 | 79 | reproved (by antisymmetry, not through Fubini) |
@@ -113,6 +113,16 @@ file.
 | UniMath.OrderTheory.DCPOs.Basis.Algebraic | `theories/OrderTheory/AlgebraicDCPO.v` | 250 | 165 | adapted (as ContinuousDCPO: the compact family one universe up) |
 | UniMath.OrderTheory.DCPOs.Basis.CompactBasis | `theories/OrderTheory/CompactBasis.v` | 420 | 205 | adapted (record; the order is the small copy of way-below) |
 | UniMath.OrderTheory.DCPOs.Examples.BinaryProducts (section 8) | `theories/OrderTheory/ProductDCPOBasis.v` | 939 | 181 | reproved (way-below characterisation without bases via constant directed sets; continuity structure from the product of approximating families) |
+| UniMath.OrderTheory.DCPOs.Elements.Sharp | `theories/OrderTheory/SharpElements.v` | 227 | 115 | mechanical |
+| UniMath.OrderTheory.DCPOs.Elements.Maximal (sections 2-4) | `theories/OrderTheory/HausdorffSeparated.v` | 467 | 131 | adapted (bundled Scott opens; transport replaces rewriting with the basis supremum) |
+| UniMath.OrderTheory.DCPOs.Elements.Maximal (sections 1, 5-10) | `theories/OrderTheory/MaximalElements.v` | 467 | 162 | mechanical |
+| UniMath.OrderTheory.DCPOs.Examples.BinaryProducts (section 9) | `theories/OrderTheory/ProductScottOpen.v` | 939 | 108 | adapted (upward closure replaces rewriting with the constant supremum) |
+| UniMath.OrderTheory.DCPOs.Examples.BinaryProducts (section 10) | `theories/OrderTheory/ProductMaximal.v` | 939 | 101 | adapted (componentwise way-below needs no bases) |
+| UniMath.OrderTheory.Posets.PosetSum | `theories/OrderTheory/SumPreorder.v` | 225 | 149 | adapted (relations on preorders with antisymmetry separate, as DCPOs.v expects) |
+| UniMath.OrderTheory.DCPOs.Examples.BinarySums (section 1) | `theories/OrderTheory/BinarySumDirected.v` | 755 | 221 | reproved (summand located through [is_inl]/[un_inl], the decision is a proposition) |
+| UniMath.OrderTheory.DCPOs.Examples.BinarySums (sections 2-4) | `theories/OrderTheory/BinarySumDCPO.v` | 755 | 133 | reproved (cofinality lemma replaces rewriting along suprema) |
+| UniMath.OrderTheory.DCPOs.Examples.Sums | `theories/OrderTheory/SumDCPO.v` | 442 | 205 | reproved (the common index is a proposition; fibres by transport; one transport lemma replaces the rewriting) |
+| UniMath.OrderTheory.DCPOs.FixpointTheorems.Pataraia | `theories/OrderTheory/Pataraia.v` | 295 | 172 | mechanical (accessors for the monotone-map DCPO added) |
 
 Upstream line counts are `wc -l` of the module at the pinned commit;
 the hProp row counts the Bounded module it completes, and a row naming
@@ -135,7 +145,12 @@ fifth 2026-10-16 batch (Continuous split in two, Basis split in two,
 Algebraic, CompactBasis, BinaryProducts section 8, and the basis or
 continuity sections of ScottTopology, IntrinsicApartness, Unit, Discrete)
 had no stuck proof and no helper changes; its universe handling follows
-de Jong's thesis rather than upstream's unchecked universes.
+de Jong's thesis rather than upstream's unchecked universes. The sixth
+2026-10-16 batch (Sharp, Maximal split in two, BinaryProducts sections 9
+and 10, PosetSum, BinarySums split in two, Sums, Pataraia) had no stuck
+proof and no helper changes; the two sum modules were reproved around
+propositions ([is_inl], the common index) in place of upstream's
+rewriting, which roughly halved their length.
 
 ## Original
 

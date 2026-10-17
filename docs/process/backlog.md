@@ -16,8 +16,9 @@ maintain status columns.
   85 Stdlib proofs kept outside the repository, judged mechanical by the
   original experiment).
 - 2026-10-16: Next UniMath batch candidates, by what they unlock:
-  `OrderTheory.DCPOs.Examples.Sums` (442) and `BinarySums` (755);
-  `OrderTheory.DCPOs.FixpointTheorems.Pataraia` (295);
-  `Combinatorics.Lists` (411) now that Maybe and DecSet are in;
-  BinaryProducts sections 9 and 10 (products of Scott opens, strongly
-  maximal elements) once the Maximal module is ported.
+  `OrderTheory.DCPOs.Examples.IdealCompletion` (745), the last DCPO
+  module apart from AlternativeDefinitions, which needs a treatment of
+  the universe of ideals (upstream uses propositional resizing);
+  `Combinatorics.Lists` (411) now that Maybe and DecSet are in; the
+  `OrderTheory.Posets` modules (2068 lines: LiftPoset, QuotientPoset,
+  Subposets, PointedPosets, MonotoneFunctions), not yet examined.
