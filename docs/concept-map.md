@@ -12,7 +12,7 @@ standard and must be refounded before the node grows), **absent**.
 Order within a section is the intended build order; later nodes depend
 on earlier ones.
 
-Last revised 2026-10-17, when section 1's operation classes, lattice, order, algebra and ordered-algebra predicates and section 5's transcendental stubs landed and section 3's partial-order and DCPO records were refounded; defect list revised the same day. Revise the
+Last revised 2026-10-17, when section 1 (operation classes, lattice, order, algebra and ordered-algebra predicates, structure records) and section 5's transcendental stubs landed and section 3's partial-order and DCPO records were refounded; defect list revised the same day. Revise the
 map when a node changes state, not on a schedule.
 
 ## 0. Kernel (imported, not built)
@@ -30,7 +30,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Semilattice and lattice predicates through Boolean and Heyting | present | Quince `Hierarchy/Lattice`, `LatticeOrder`, `BoundedLattice`, `Complement`, `DistributiveLattice`, `BooleanAlgebra`, `Exponential`, `Heyting`, with `HPropLattice` as the second instance; from UniMath `OrderTheory.Lattice.*` in the shape of Coq-HoTT `Classes.interfaces.abstract_algebra` |
 | Algebra predicates: semigroup, monoid, group, abelian group, semiring, ring, commutative ring, integral domain, field, decidable field | present | Quince `Hierarchy/Monoid` (over explicit operations), `Ring`, `Field`; re-proved from Coq-HoTT `Classes.interfaces.abstract_algebra`, with Mathlib's noncommutative semiring and ring and its zero-product law; `Classes.theory.*` and UniMath `Algebra.*` remain sources for the theory of each |
 | Ordered algebra: ordered ring, ordered field, Archimedean field | present | Quince `Hierarchy/OrderedRing` (`IsOrderedRing`, `IsStrictOrderedRing`, `IsOrderedField` with decidable trichotomy, `IsArchimedeanField`), with `Reals/Axioms` as the instance; re-proved from Coq-HoTT `Classes.interfaces.orders` in Mathlib's shape. The constructive ordered field of HoTT book chapter 11 (Coq-HoTT `OrderedField` over an apartness) is a later refinement |
-| Structure records derived from the predicates, one per structure | absent | Mechanical from the rows above |
+| Structure records derived from the predicates, one per structure | present | Quince `Hierarchy/OrderStructures` (`Preorder`, `Poset`, ..., `HeytingAlgebra`), `AlgebraStructures` (`SemiGroup`, ..., `ArchimedeanField`); mechanical from the rows above |
 
 ## 2. Numbers (`theories/Numbers/`)
 

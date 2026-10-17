@@ -11,6 +11,7 @@ theories/Combinatorics/EquivRelClosure.v
 theories/Combinatorics/GraphPaths.v
 theories/Combinatorics/Maybe.v
 theories/Experiments/SpecEquiv.v
+theories/Hierarchy/AlgebraStructures.v
 theories/Hierarchy/Apartness.v
 theories/Hierarchy/BooleanAlgebra.v
 theories/Hierarchy/BoundedLattice.v
@@ -25,6 +26,7 @@ theories/Hierarchy/LatticeOrder.v
 theories/Hierarchy/Monoid.v
 theories/Hierarchy/Notations.v
 theories/Hierarchy/Operations.v
+theories/Hierarchy/OrderStructures.v
 theories/Hierarchy/OrderedRing.v
 theories/Hierarchy/Orders.v
 theories/Hierarchy/Ring.v
