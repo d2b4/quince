@@ -26,6 +26,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 
 | StatProofBook ID | Quince file | Upstream lines | Quince lines | Port kind |
 | --- | --- | --- | --- | --- |
+| P315 (aicc-mll) | `theories/StatsBook/AiccMll.v` | 24 | 34 | adapted |
 | P163 (bf-trans) | `theories/StatsBook/BfTrans.v` | 21 | 27 | mechanical |
 | P119 (cov-corr) | `theories/StatsBook/CovCorr.v` | 19 | 24 | mechanical |
 | P158 (cov-ind) | `theories/StatsBook/CovInd.v` | 15 | 28 | mechanical |
