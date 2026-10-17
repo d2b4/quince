@@ -40,6 +40,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P118 (cov-mean) | `theories/StatsBook/CovMean.v` | 21 | 30 | mechanical |
 | P353 (cov-symm) | `theories/StatsBook/CovSymm.v` | 14 | 22 | mechanical |
 | P352 (cov-var) | `theories/StatsBook/CovVar.v` | 14 | 23 | mechanical |
+| P442 (fstat-rsq) | `theories/StatsBook/FstatRsq.v` | 23 | 41 | adapted |
 | P53 (mean-lin) | `theories/StatsBook/MeanLin.v` | 25 | 30 | mechanical |
 | P55 (mean-mult) | `theories/StatsBook/MeanMult.v` | 26 | 77 | mechanical |
 | P52 (mean-nonneg) | `theories/StatsBook/MeanNonneg.v` | 15 | 24 | mechanical |
