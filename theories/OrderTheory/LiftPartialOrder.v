@@ -38,7 +38,7 @@ Section Lift.
 
   Definition lift_partial_order : PartialOrder (X + Unit).
   Proof.
-    refine (Build_PartialOrder (lift_rel R) _ _ _).
+    refine (make_partial_order (lift_rel R) _ _ _).
     - constructor.
       + intros [x | []]; cbn.
         * exact (po_refl R x).

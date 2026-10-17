@@ -15,7 +15,8 @@
     1. The kernel's relation classes are propositions
     2. Equivalence relations [IsEquivRel]
     3. Preorders [IsPreOrder]
-    4. Partial orders [IsPartialOrder], whose carriers are sets
+    4. Partial orders [IsPartialOrder], whose carriers are sets, and
+       their construction from the kernel's [PreOrder]
     5. Total orders [IsTotalOrder]
     6. Strict orders [IsStrictOrder], which are asymmetric
     7. Examples on [Unit]
@@ -117,6 +118,22 @@ Proof.
   destruct (path_ishprop p p'), (path_ishprop a a').
   reflexivity.
 Qed.
+
+(** A partial order from the kernel's [PreOrder] over an explicit
+    relation, antisymmetry and mereness: the form the bundled records of
+    [OrderTheory] are built in. *)
+Definition ispartialorder_of_laws {A : Type} (R : Relation A)
+    (pre : PreOrder R) (mere : forall x y : A, IsHProp (R x y))
+    (anti : forall x y : A, R x y -> R y x -> x = y)
+  : @IsPartialOrder A R.
+Proof.
+  split.
+  - split.
+    + exact mere.
+    + exact (@PreOrder_Reflexive A R pre).
+    + exact (@PreOrder_Transitive A R pre).
+  - exact anti.
+Defined.
 
 (** * 5. Total orders *)
 

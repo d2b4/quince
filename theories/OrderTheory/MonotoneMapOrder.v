@@ -30,7 +30,7 @@ Section MonotoneMapOrder.
 
   Definition monotone_map_partial_order : PartialOrder (MonotoneMap RX RY).
   Proof.
-    refine (Build_PartialOrder monotone_map_rel _ _ _).
+    refine (make_partial_order monotone_map_rel _ _ _).
     - constructor.
       + intros f x. exact (po_refl RY _).
       + intros f g h p q x. exact (po_trans RY (p x) (q x)).

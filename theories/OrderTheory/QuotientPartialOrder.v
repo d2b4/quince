@@ -144,7 +144,7 @@ Section QuotientOrder.
 
   Definition quotient_partial_order : PartialOrder (X / E).
   Proof.
-    refine (Build_PartialOrder (fun a b => qrel a b) _ qrel_antisymm _).
+    refine (make_partial_order (fun a b => qrel a b) _ qrel_antisymm _).
     constructor.
     - exact qrel_refl.
     - exact qrel_trans.

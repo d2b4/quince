@@ -81,7 +81,7 @@ Section FunctionOrder.
 
   Definition strict_monotone_map_partial_order : PartialOrder (StrictMonotoneMap RX RY).
   Proof.
-    refine (Build_PartialOrder strict_monotone_map_rel _ _ _).
+    refine (make_partial_order strict_monotone_map_rel _ _ _).
     - constructor.
       + intros f x. exact (po_refl RY _).
       + intros f g h p q x. exact (po_trans RY (p x) (q x)).

@@ -31,9 +31,11 @@ maintain status columns.
   the hierarchy (`docs/standards/kernel.md`, migration steps 2 and 3);
   `Combinatorics/EquivRelClosure` migrated 2026-10-17.
 - 2026-10-17: Coherence defect named in `docs/concept-map.md`: refound
-  `OrderTheory/PartialOrder` (and `Preorders`) on `Hierarchy/Orders`,
-  keeping the record for quantification with a `Le` instance and an
-  `IsPartialOrder` field in place of the restated laws.
+  the `DCPO` record of `OrderTheory/DCPOs` on `Hierarchy/Orders` as
+  `OrderTheory/PartialOrder` was the same day, with the three law
+  fields replaced by one `IsPartialOrder` (or a `PartialOrder`) field
+  and `dcpo_preorder`, `dcpo_antisymm`, `dcpo_mere_rel` derived; nine
+  `Build_DCPO` sites change.
 - 2026-10-16: `scripts/check_standards.sh` lacks the checks the new
   standards name: duplicate structure definitions, packed carriers in
   records, and a generated `Print Assumptions` table for the

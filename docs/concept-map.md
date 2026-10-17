@@ -12,7 +12,7 @@ standard and must be refounded before the node grows), **absent**.
 Order within a section is the intended build order; later nodes depend
 on earlier ones.
 
-Last revised 2026-10-17, when section 1's operation classes, lattice predicates and order predicates and section 5's transcendental stubs landed; defect list revised the same day. Revise the
+Last revised 2026-10-17, when section 1's operation classes, lattice predicates and order predicates and section 5's transcendental stubs landed and section 3's partial-order record was refounded; defect list revised the same day. Revise the
 map when a node changes state, not on a schedule.
 
 ## 0. Kernel (imported, not built)
@@ -48,8 +48,8 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 
 | Node | State | Sources |
 | --- | --- | --- |
-| Preorders, partial orders, monotone maps, lifts, quotients, sums | defect | UniMath `OrderTheory.Preorders`, `OrderTheory.Posets.*`; the `PartialOrder` record restates section 1's laws (defect 1) |
-| Directed sets, DCPOs, pointed DCPOs, Scott-continuous maps | present | UniMath `OrderTheory.DCPOs.Core.*`; TypeTopology `DomainTheory` is the origin of this material |
+| Preorders, partial orders, monotone maps, lifts, quotients, sums | present | UniMath `OrderTheory.Preorders`, `OrderTheory.Posets.*`; the `PartialOrder` record carries section 1's `IsPartialOrder` |
+| Directed sets, DCPOs, pointed DCPOs, Scott-continuous maps | defect | UniMath `OrderTheory.DCPOs.Core.*`; TypeTopology `DomainTheory` is the origin of this material. The `DCPO` record restates section 1's laws (defect 1) |
 | DCPO constructions: products, sums, exponentials, equalizers, sub-DCPOs, lifts | present | UniMath `OrderTheory.DCPOs.Examples.*` |
 | Scott topology, way-below, bases, continuous and algebraic DCPOs | present | UniMath `OrderTheory.DCPOs.Core.*`, `Basis.*` |
 | Fixpoint theorems: least fixpoint, Pataraia | present | UniMath `OrderTheory.DCPOs.FixpointTheorems.*` |
@@ -111,13 +111,17 @@ with packed carriers in `OrderTheory/`; they are `IsX` classes over
 `Meet`, `Join`, `Top` and `Bot` in `Hierarchy/`, with the order a
 low-priority `Le` instance.
 
-1. Section 3, restated laws: `OrderTheory/PartialOrder` is a record
-   `PartialOrder X` with its own `po_preorder`, `po_antisymm` and
-   `po_mere` fields, the laws `Hierarchy/Orders` states as
-   `IsPartialOrder`; sixteen files in `OrderTheory/` build or consume
-   it (grep on 2026-10-17). The refound keeps the record, as the
-   standard allows for quantification, but its fields become a `Le`
-   instance and an `IsPartialOrder` proof.
+Fixed on 2026-10-17, later the same day: section 3's `PartialOrder`
+record, whose three law fields are now one `IsPartialOrder` field,
+with `make_partial_order` building it from the kernel's `PreOrder`.
+
+1. Section 3, restated laws: `OrderTheory/DCPOs` is a record `DCPO`
+   with its own `dcpo_preorder`, `dcpo_antisymm` and `dcpo_mere_rel`
+   fields, the laws `Hierarchy/Orders` states as `IsPartialOrder` and
+   `OrderTheory/PartialOrder` already carries; nine files build it
+   with `Build_DCPO` (grep on 2026-10-17). The refound keeps the
+   record but makes its order a `PartialOrder dcpo_carrier`, or its
+   laws one `IsPartialOrder` field, with the three accessors derived.
 2. Section 1, kernel line: three files (grep on 2026-10-17) import from
    `HoTT.Classes`: `Reals/Construction/Rationals`, `QOrder` and `Cauchy`
    (the integer and fraction-field constructions, migration step 3 of

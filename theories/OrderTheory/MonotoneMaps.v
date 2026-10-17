@@ -16,12 +16,14 @@
     3. Examples of monotone maps
 
     Layer: OrderTheory.
-    Dependencies: PartialOrder, HoTT Basics, Types, Universes.HSet.
+    Dependencies: PartialOrder, Hierarchy Orders, HoTT Basics, Types,
+    Universes.HSet.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Universes.HSet.
+From Quince.Hierarchy Require Import Orders.
 From Quince.OrderTheory Require Import PartialOrder.
 
 (** * 1. Monotone maps *)
@@ -78,10 +80,7 @@ Global Instance ishprop_preorder `{Funext} {X : Type} (R : Relation X)
     `{forall x y, IsHProp (R x y)}
   : IsHProp (PreOrder R).
 Proof.
-  refine (istrunc_equiv_istrunc _ (issig_preorder R)).
-  napply istrunc_sigma.
-  - unfold Reflexive. exact _.
-  - intro. unfold Transitive. exact _.
+  exact (istrunc_equiv_istrunc _ (issig_preorder R)).
 Qed.
 
 Lemma path_partial_order `{Univalence} {X : Type} {R R' : PartialOrder X}
@@ -89,14 +88,12 @@ Lemma path_partial_order `{Univalence} {X : Type} {R R' : PartialOrder X}
   : R = R'.
 Proof.
   pose proof (ishset_partial_order R).
-  destruct R as [R pre anti mere], R' as [R' pre' anti' mere'].
+  destruct R as [R pre], R' as [R' pre'].
   assert (e : R = R').
   { apply path_forall; intro x; apply path_forall; intro y.
     apply path_universe_uncurried. exact (equiv_iff_hprop (p x y) (q x y)). }
   destruct e.
   assert (e1 : pre = pre') by apply path_ishprop. destruct e1.
-  assert (e2 : anti = anti') by apply path_ishprop. destruct e2.
-  assert (e3 : mere = mere') by apply path_ishprop. destruct e3.
   reflexivity.
 Qed.
 

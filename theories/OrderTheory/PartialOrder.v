@@ -1,15 +1,18 @@
-(** Partial orders on a type: a mere, reflexive, transitive and
-    antisymmetric relation, bundled as a record, with the unit,
-    product, dependent-product, equalizer, Boolean and discrete orders.
+(** Partial orders on a type, bundled as a record over the hierarchy's
+    [IsPartialOrder], with the unit, product, dependent-product,
+    equalizer, Boolean and discrete orders.
 
     Translated from UniMath.OrderTheory.Posets.Basics
     (Niels van der Weide) into the Coq-HoTT foundation.  Upstream
     works with partial orders on sets; here the carrier is any type,
     and being a set follows from the order (as for DCPOs in DCPOs.v).
-    The record replaces the upstream sigma type.
+    The record replaces the upstream sigma type; its laws are the one
+    field [po_is_partial_order], refounded on 2026-10-17 from three
+    fields that restated them.
 
     Contents:
-    1. The record [PartialOrder] and accessors
+    1. The record [PartialOrder], its constructor from the laws, and
+       the accessors
     2. The unit order
     3. Products
     4. Dependent products
@@ -18,46 +21,55 @@
     7. Discrete orders
 
     Layer: OrderTheory.
-    Dependencies: HoTT Basics, Types, Universes.HSet.
+    Dependencies: Hierarchy Operations, Orders, HoTT Basics, Types,
+    Universes.HSet.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Universes.HSet.
+From Quince.Hierarchy Require Import Operations Orders.
 
-(** * 1. The record and accessors *)
+(** * 1. The record, its constructor, and accessors *)
 
 Record PartialOrder (X : Type) := {
   po_rel :> X -> X -> Type ;
-  po_preorder : PreOrder po_rel ;
-  po_antisymm : forall x y, po_rel x y -> po_rel y x -> x = y ;
-  po_mere : forall x y, IsHProp (po_rel x y)
+  po_is_partial_order : @IsPartialOrder X po_rel
 }.
 
 Arguments po_rel {X} _ _ _.
-Arguments po_preorder {X} _.
-Arguments po_antisymm {X} _ {x y} _ _.
-Arguments po_mere {X} _ _ _.
-Arguments Build_PartialOrder {X} _ _ _ _.
+Arguments po_is_partial_order {X} _.
+Arguments Build_PartialOrder {X} _ _.
 
-Existing Instances po_preorder po_mere.
+(** The constructor the files of this directory use: a preorder in the
+    kernel's sense, antisymmetry and mereness. *)
+Definition make_partial_order {X : Type} (R : X -> X -> Type)
+    (pre : PreOrder R)
+    (anti : forall x y, R x y -> R y x -> x = y)
+    (mere : forall x y, IsHProp (R x y))
+  : PartialOrder X
+  := Build_PartialOrder R (ispartialorder_of_laws R pre mere anti).
 
 Section Accessors.
 
   Context {X : Type} (R : PartialOrder X).
+
+  Global Instance po_preorder : PreOrder R
+    := @preorder_le X R (@partial_order_preorder X R (po_is_partial_order R)).
+
+  Global Instance po_mere (x y : X) : IsHProp (R x y)
+    := @preorder_mere X R (@partial_order_preorder X R (po_is_partial_order R)) x y.
+
+  Definition po_antisymm {x y : X} (p : R x y) (q : R y x) : x = y
+    := @antisymmetry X R (@partial_order_antisymmetric X R (po_is_partial_order R)) x y p q.
 
   Definition po_refl (x : X) : R x x := reflexivity x.
 
   Definition po_trans {x y z : X} (p : R x y) (q : R y z) : R x z := transitivity p q.
 
   (** The carrier of a partial order is a set. *)
-  Global Instance ishset_partial_order : IsHSet X.
-  Proof.
-    snapply (ishset_hrel_subpaths (R := fun x y => R x y * R y x)).
-    - intro x. exact (po_refl x, po_refl x).
-    - exact _.
-    - intros x y [p q]. exact (po_antisymm R p q).
-  Qed.
+  Global Instance ishset_partial_order : IsHSet X
+    := @ishset_ispartialorder X R (po_is_partial_order R).
 
 End Accessors.
 
@@ -65,7 +77,7 @@ End Accessors.
 
 Definition unit_partial_order : PartialOrder Unit.
 Proof.
-  refine (Build_PartialOrder (fun _ _ => Unit) _ _ _).
+  refine (make_partial_order (fun _ _ => Unit) _ _ _).
   - constructor.
     + intro x. exact tt.
     + intros x y z _ _. exact tt.
@@ -83,7 +95,7 @@ Section Product.
 
   Definition prod_partial_order : PartialOrder (X * Y).
   Proof.
-    refine (Build_PartialOrder prod_rel' _ _ _).
+    refine (make_partial_order prod_rel' _ _ _).
     - constructor.
       + intro a. exact (po_refl RX _, po_refl RY _).
       + intros a b c [p1 p2] [q1 q2]. exact (po_trans RX p1 q1, po_trans RY p2 q2).
@@ -107,7 +119,7 @@ Section DepProduct.
 
   Definition depfun_partial_order : PartialOrder (forall i, Y i).
   Proof.
-    refine (Build_PartialOrder depfun_rel' _ _ _).
+    refine (make_partial_order depfun_rel' _ _ _).
     - constructor.
       + intros f i. exact (po_refl (RY i) _).
       + intros f g h p q i. exact (po_trans (RY i) (p i) (q i)).
@@ -124,7 +136,7 @@ Section Equalizer.
 
   Definition equalizer_partial_order : PartialOrder { x : X & f x = g x }.
   Proof.
-    refine (Build_PartialOrder (fun a b => RX a.1 b.1) _ _ _).
+    refine (make_partial_order (fun a b => RX a.1 b.1) _ _ _).
     - constructor.
       + intro a. exact (po_refl RX _).
       + intros a b c p q. exact (po_trans RX p q).
@@ -143,7 +155,7 @@ Definition bool_rel (a b : Bool) : Type :=
 
 Definition bool_partial_order : PartialOrder Bool.
 Proof.
-  refine (Build_PartialOrder bool_rel _ _ _).
+  refine (make_partial_order bool_rel _ _ _).
   - constructor.
     + intros [|]; exact tt.
     + intros [|] [|] [|] p q; cbn in *; try exact tt; try destruct p; destruct q.
@@ -156,7 +168,7 @@ Example bool_false_le_true : bool_partial_order false true := tt.
 
 Definition discrete_partial_order (A : Type) `{IsHSet A} : PartialOrder A.
 Proof.
-  refine (Build_PartialOrder paths _ _ _).
+  refine (make_partial_order paths _ _ _).
   - constructor.
     + intro x. exact idpath.
     + intros x y z p q. exact (p @ q).
