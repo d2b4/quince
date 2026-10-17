@@ -129,6 +129,7 @@ theories/StatsBook/DmiJce.v
 theories/StatsBook/DmiMce.v
 theories/StatsBook/DmiMje.v
 theories/StatsBook/FstatRsq.v
+theories/StatsBook/IndSelf.v
 theories/StatsBook/MeanLin.v
 theories/StatsBook/MeanMult.v
 theories/StatsBook/MeanNonneg.v
