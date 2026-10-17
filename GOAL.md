@@ -15,26 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-- Node: section 3 "The ordinal of ordinals: initial segments, `<` on
-  `Ordinal`, successor, limit", state absent. Upstream assumes
-  `PropResizing` to keep the relation's universe independent of the
-  carrier's; this batch instead constrains the relation to the
-  carrier's universe (the inferred constraint on `Ordinal`'s universe
-  parameters) and replaces the resized image in the limit by the
-  kernel's `Colimits.Quotient` of the small kernel relation
-  (`OrderIso` of initial segments, which equals a path under
-  Univalence), so no new hypothesis enters the library.
-- Files: `theories/OrderTheory/InitialSegment.v`,
-  `theories/OrderTheory/OrdinalOfOrdinals.v`,
-  `theories/OrderTheory/OrdinalSuccessor.v`,
-  `theories/OrderTheory/OrdinalLimit.v`; `Simulation.v` gains the
-  transport of an ordinal structure along an equivalence.
-- Sources: Coq-HoTT `Sets.Ordinals` at
-  `fd312335d7949eb2b29aa33ad8552d5f49018a32` (above the kernel line,
-  re-proved); HoTT Book section 10.3 (lemmas 10.3.12 to 10.3.22).
-- Why: no coherence defect and no foundation gap is open; this is the
-  next absent node in map order and its prerequisites (the previous
-  batch's `Ordinal`, `OrderIso`, `IsSimulation`) are present.
+None in progress.
 
 ## Batch log
 
@@ -161,3 +142,8 @@ One line per landed batch: date, source, files, commit.
   (OrderTheory/WellFounded, Ordinal, Simulation), node split into
   "ordinals as a set" (present) and "the ordinal of ordinals" (absent,
   needs PropResizing), no stuck proofs. Commit `18d6ef8`.
+- 2026-10-17: Coq-HoTT Sets.Ordinals re-proved, 4 files
+  (OrderTheory/InitialSegment, OrdinalOfOrdinals, OrdinalSuccessor,
+  OrdinalLimit) and a section in Simulation; upstream's PropResizing
+  replaced by a universe constraint and the kernel's set quotient; no
+  stuck proofs. Commit `2a31369`.
