@@ -17,6 +17,7 @@ theories/Hierarchy/Apartness.v
 theories/Hierarchy/BooleanAlgebra.v
 theories/Hierarchy/BoundedLattice.v
 theories/Hierarchy/Complement.v
+theories/Hierarchy/CompleteLattice.v
 theories/Hierarchy/DistributiveLattice.v
 theories/Hierarchy/Exponential.v
 theories/Hierarchy/Field.v
@@ -64,6 +65,7 @@ theories/OrderTheory/GaloisConnection.v
 theories/OrderTheory/HPropDCPO.v
 theories/OrderTheory/HausdorffSeparated.v
 theories/OrderTheory/IntrinsicApartness.v
+theories/OrderTheory/KnasterTarski.v
 theories/OrderTheory/LeastFixpoint.v
 theories/OrderTheory/LeastFixpointMap.v
 theories/OrderTheory/LiftPartialOrder.v

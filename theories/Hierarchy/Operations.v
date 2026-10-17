@@ -31,6 +31,10 @@ Class Join (A : Type) := join : A -> A -> A.
 Class Top (A : Type) := top : A.
 Class Bot (A : Type) := bot : A.
 
+(** The supremum of an indexed family; the complete lattices of
+    CompleteLattice.v read it. *)
+Class Sup (A : Type) := sup : forall {I : Type}, (I -> A) -> A.
+
 (** * Algebraic operations and constants *)
 
 Class Plus (A : Type) := plus : A -> A -> A.
@@ -43,7 +47,7 @@ Class Inv (A : Type) := inv : A -> A.
 (** Each class is a definition, not a record, so that an instance
     unfolds to the operation during inference and in [cbn]. *)
 #[global] Typeclasses Transparent
-  Le Lt Apart Meet Join Top Bot Plus Mult Zero One Neg Inv.
+  Le Lt Apart Meet Join Top Bot Sup Plus Mult Zero One Neg Inv.
 
 (** * Bool as a lattice *)
 

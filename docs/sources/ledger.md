@@ -81,6 +81,7 @@ file.
 | UniMath.OrderTheory.DCPOs.Core.Basics | `theories/OrderTheory/DCPOs.v` | 413 | 250 | reproved (the type of lubs is a record, not a sigma type; the DCPO record carries `Hierarchy/Orders`'s `IsPartialOrder`, its laws one field) |
 | UniMath.OrderTheory.DCPOs.Core.DirectedSets | `theories/OrderTheory/DirectedSets.v` | 310 | 200 | reproved (directed sets are a record, not a sigma type) |
 | UniMath.OrderTheory.DCPOs.Core.WayBelow | `theories/OrderTheory/WayBelow.v` | 194 | 129 | mechanical |
+| UniMath.OrderTheory.Lattice.CompleteHeyting (`is_complete_lattice`, the derived top, bottom and lub) | `theories/Hierarchy/CompleteLattice.v` | 756 | 140 | reproved (`IsCompleteLattice` over `Meet`, `Join` and the operation class `Sup`, refining `IsLattice`; `inf` derived as the supremum of the lower bounds; `HProp` the example under Univalence) |
 | UniMath.OrderTheory.Lattice.Lattice (lattice axioms) | `theories/Hierarchy/Lattice.v` | 1612 | 157 | reproved (partial: `IsMeetSemiLattice`, `IsJoinSemiLattice`, `IsLattice` classes in the shape of Coq-HoTT abstract_algebra; idempotence from absorption kept as a constructor; duality as a named instance) |
 | UniMath.OrderTheory.Lattice.Lattice (the `Lle` sections) | `theories/Hierarchy/LatticeOrder.v` | 1612 | 170 | reproved (the order is a low-priority `Le` instance and an `IsPartialOrder`) |
 | UniMath.OrderTheory.Lattice.Bounded | `theories/Hierarchy/BoundedLattice.v` | 55 | 109 | reproved (`IsBoundedLattice` class; Bool instance added) |
@@ -196,7 +197,7 @@ instances live in the file of each class.
 
 | Coq-HoTT module | Quince file | Upstream lines | Quince lines | Port kind |
 | --- | --- | --- | --- | --- |
-| HoTT.Classes.interfaces.canonical_names (operation classes) | `theories/Hierarchy/Operations.v` | 513 | 91 | reproved (the thirteen classes the map names, of the module's operation, law and comparison classes; `Bot`, `Neg`, `Inv` after Mathlib; no coercions between operation kinds) |
+| HoTT.Classes.interfaces.canonical_names (operation classes) | `theories/Hierarchy/Operations.v` | 513 | 95 | reproved (the thirteen classes the map names and, since 2026-10-17, `Sup` for indexed suprema, of the module's operation, law and comparison classes; `Bot`, `Neg`, `Inv` after Mathlib; no coercions between operation kinds) |
 | HoTT.Classes.interfaces.canonical_names (`mc_scope` notations) | `theories/Hierarchy/Notations.v` | 513 | 90 | adapted (`hierarchy_scope`, never opened globally; chained inequalities, operator sections, numerals above 4 and the order hints dropped) |
 | HoTT.Classes.interfaces.orders (`PartialOrder`, `TotalOrder`, `StrictOrder`) and canonical_names (`EquivRel`) | `theories/Hierarchy/Orders.v` | 199 | 222 | reproved (`IsEquivRel`, `IsPreOrder`, `IsPartialOrder`, `IsTotalOrder`, `IsStrictOrder` as propositions over `Le`/`Lt`; totality merely, where upstream's `TotalRelation` is a sum; set-ness of a partial order derived, not assumed; asymmetry of a strict order derived) |
 | HoTT.Classes.interfaces.abstract_algebra (`IsApart`) | `theories/Hierarchy/Apartness.v` | 463 | 128 | reproved (`IsApart` and `IsTightApart` as propositions over `Apart`; set-ness derived under Funext; the tight apartness of decidable paths original) |
@@ -253,6 +254,7 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Hierarchy/RangeSum.v` | 203 | original (`fold_range`, `sum_range`, `prod_range` over the naturals below n; laws under the monoid, semiring, ring and ordered-ring classes; shapes from Mathlib `Finset.sum_range_*`) |
 | `theories/Combinatorics/ListSum.v` | 105 | original (`fold_list`, `list_sum`, `list_prod` on the kernel's lists; range folds as list folds over `seq`; `sum_fin` over the kernel's `Fin`) |
 | `theories/Reals/Sum.v` | 85 | original (`sum_f_R0` and the Stdlib `PartSum` names the StatProofBook route uses, each one application of RangeSum; nothing copied) |
+| `theories/OrderTheory/KnasterTarski.v` | 104 | original (least and greatest fixpoints of a monotone endomap of a complete lattice; shapes from Mathlib `Order.FixedPoints`) |
 | `theories/OrderTheory/GaloisConnection.v` | 150 | original (adjunctions between `IsPartialOrder` carriers; monotonicity, unit and counit, triple identities, uniqueness of each adjoint, identity, composition, the opposite order; shapes from Mathlib `Order.GaloisConnection`) |
 | `theories/OrderTheory/ClosureOperator.v` | 156 | original (closure and kernel operators, closed elements, both from a Galois connection, the connection of a closure operator onto its closed elements; shapes from Mathlib `Order.Closure`) |
 | `theories/Numbers/IntRing.v` | 114 | original (Stdlib `ring` for `Int` through a decidable Prop-valued equality; axiom-free) |

@@ -12,7 +12,7 @@ standard and must be refounded before the node grows), **absent**.
 Order within a section is the intended build order; later nodes depend
 on earlier ones.
 
-Last revised 2026-10-17, when section 1 (operation classes, lattice, order, algebra and ordered-algebra predicates, structure records), section 2's naturals, integers, integer ring tactic and rationals (b) and (c), section 3's Galois connections, section 4's finite sums and section 5's transcendental stubs landed and section 3's partial-order and DCPO records were refounded; defect list revised the same day. Revise the
+Last revised 2026-10-17, when section 1 (operation classes, lattice, order, algebra and ordered-algebra predicates, structure records), section 2's naturals, integers, integer ring tactic and rationals (b) and (c), section 3's Galois connections and complete lattices, section 4's finite sums and section 5's transcendental stubs landed and section 3's partial-order and DCPO records were refounded; defect list revised the same day. Revise the
 map when a node changes state, not on a schedule.
 
 ## 0. Kernel (imported, not built)
@@ -57,7 +57,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Fixpoint theorems: least fixpoint, Pataraia | present | UniMath `OrderTheory.DCPOs.FixpointTheorems.*` |
 | Sharp and maximal elements, Hausdorff separation, intrinsic apartness | present | UniMath `OrderTheory.DCPOs.Elements.*` |
 | Galois connections, closure operators | present | Quince `OrderTheory/GaloisConnection` (over `IsPartialOrder`; monotonicity, triple identities, uniqueness, composition, the opposite order), `ClosureOperator` (closure and kernel operators, closed elements, from and to a Galois connection); original, shapes from Mathlib `Order.GaloisConnection`, `Order.Closure`; UniMath `OrderTheory.Posets` has neither |
-| Complete lattices, Knaster-Tarski | absent | Mathlib `Order.FixedPoints`; UniMath |
+| Complete lattices, Knaster-Tarski | present | Quince `Hierarchy/CompleteLattice` (`IsCompleteLattice` refining `IsLattice` by the operation class `Sup`; `inf`, top, bottom derived; `HProp` under Univalence), `OrderTheory/KnasterTarski` (`lfp`, `gfp` of a monotone endomap); re-proved from UniMath `OrderTheory.Lattice.CompleteHeyting`, fixpoints original with Mathlib `Order.FixedPoints` shapes |
 | Well-founded orders, ordinals | absent | Coq-HoTT `Sets.Ordinals` (re-prove); HoTT Book chapter 10 |
 
 ## 4. Combinatorics (`theories/Combinatorics/`)
