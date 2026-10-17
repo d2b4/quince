@@ -53,6 +53,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P54 (mean-mono) | `theories/StatsBook/MeanMono.v` | 15 | 28 | adapted |
 | P55 (mean-mult) | `theories/StatsBook/MeanMult.v` | 26 | 77 | mechanical |
 | P52 (mean-nonneg) | `theories/StatsBook/MeanNonneg.v` | 15 | 24 | mechanical |
+| P291 (mean-tot) | `theories/StatsBook/MeanTot.v` | 15 | 24 | mechanical |
 | P167 (momcent-1st) | `theories/StatsBook/MomcentFirst.v` | 13 | 22 | mechanical |
 | P171 (momraw-1st) | `theories/StatsBook/MomrawFirst.v` | 17 | 26 | mechanical |
 | P247 (prob-add) | `theories/StatsBook/ProbAdd.v` | 15 | 41 | mechanical |

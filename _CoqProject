@@ -134,6 +134,7 @@ theories/StatsBook/MeanLin.v
 theories/StatsBook/MeanMono.v
 theories/StatsBook/MeanMult.v
 theories/StatsBook/MeanNonneg.v
+theories/StatsBook/MeanTot.v
 theories/StatsBook/MomcentFirst.v
 theories/StatsBook/MomrawFirst.v
 theories/StatsBook/ProbAdd.v
