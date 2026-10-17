@@ -71,4 +71,4 @@ One line per landed batch: date, source, files, commit.
   (Reals/Inequalities, Reals/Pow, Analysis/Exp, Ln, Rpower, Sqrt): exp
   and ln stubbed with six axioms, the identities the statistics line
   uses derived, sqrt, pow and Rpower defined; no stuck proofs. Commit
-  `COMMIT`.
+  `179dff1`.
