@@ -155,6 +155,7 @@ theories/StatsBook/ProbTot.v
 theories/StatsBook/RsqResvar.v
 theories/StatsBook/SkewMean.v
 theories/StatsBook/SlrComp.v
+theories/StatsBook/SlrCorr.v
 theories/StatsBook/StatsLibCov.v
 theories/StatsBook/VarAdd.v
 theories/StatsBook/VarConst.v
