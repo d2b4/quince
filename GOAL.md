@@ -15,30 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-- Node: section 3, "Complete lattices, Knaster-Tarski"; absent; the
-  next absent node in map order, prerequisites (section 1's lattice
-  classes and lattice order, `IsPartialOrder`) present.
-- State: absent. The lattice classes have binary meets and joins and
-  the bounded lattice a top and bottom; no file has arbitrary suprema
-  or a fixpoint theorem outside the DCPO line.
-- Files: `theories/Hierarchy/Operations.v` gains the operation class
-  `Sup` (indexed suprema); `theories/Hierarchy/CompleteLattice.v`
-  (`IsCompleteLattice A` refining `IsLattice A` by `sup` being a least
-  upper bound for the lattice order of every indexed family; derived
-  `inf`, top and bottom with their laws, the bounded lattice, binary
-  joins as suprema over `Bool`; `HProp` as the example under
-  Univalence); `theories/OrderTheory/KnasterTarski.v` (for a monotone
-  endomap of a complete lattice, `lfp` as the infimum of the
-  prefixpoints and `gfp` as the supremum of the postfixpoints, both
-  fixpoints, least and greatest among fixpoints).
-- Sources: UniMath `OrderTheory.Lattice.CompleteHeyting`
-  (`is_complete_lattice` and the derived operations) at the pinned
-  commit `5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94` for the complete
-  lattice; the fixpoint theorem is original with the statement list of
-  Mathlib `Order.FixedPoints` (lfp, gfp, lfp_le, le_lfp, map_lfp,
-  isLeast_lfp), nothing copied.
-- Why: the selection order's third item; the first absent node in map
-  order after Galois connections.
+None in progress.
 
 ## Batch log
 
@@ -156,3 +133,8 @@ One line per landed batch: date, source, files, commit.
   over `IsPartialOrder`; section 2's constructed reals and linear
   arithmetic recorded as blocked in the backlog; no stuck proofs.
   Commit `86c99b8`.
+- 2026-10-17: section 3 complete lattices and Knaster-Tarski, 2 new
+  files (Hierarchy/CompleteLattice from UniMath CompleteHeyting,
+  OrderTheory/KnasterTarski original) and the operation class `Sup`;
+  `HProp` a complete lattice for small families under Univalence; no
+  stuck proofs. Commit `980153e`.
