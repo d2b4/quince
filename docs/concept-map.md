@@ -1,0 +1,111 @@
+# Concept map
+
+The library's table of contents, written ahead of its content. Each
+node is a subject Quince intends to cover, with its state, the
+`theories/` directory it lands in, and the sources it draws on. Work is
+chosen by walking this map; see
+[process/selecting-sources.md](process/selecting-sources.md).
+
+States: **present** (the node's files exist and follow the standards),
+**partial** (some files exist), **defect** (files exist but violate a
+standard and must be refounded before the node grows), **absent**.
+Order within a section is the intended build order; later nodes depend
+on earlier ones.
+
+Last revised 2026-10-16, from the file list on that date. Revise the
+map when a node changes state, not on a schedule.
+
+## 0. Kernel (imported, not built)
+
+Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
+`Modalities`, `Universes`, `Spaces`. The line is
+[standards/kernel.md](standards/kernel.md). Nothing to fill.
+
+## 1. Hierarchy (`theories/Hierarchy/`)
+
+| Node | State | Sources |
+| --- | --- | --- |
+| Operation classes and notations: `Le`, `Lt`, `Meet`, `Join`, `Top`, `Bot`, `Plus`, `Mult`, `Zero`, `One`, `Neg`, `Inv`, `Apart` | absent | Coq-HoTT `Classes.interfaces.canonical_names` (re-prove); Mathlib's `Order` and `Algebra` notation conventions for reference |
+| Order predicates: `IsPreOrder`, `IsPartialOrder`, `IsTotalOrder`, `IsStrictOrder`, apartness | absent | Coq-HoTT `Classes.interfaces.orders`; Quince `OrderTheory/Preorders`, `PartialOrder` (to migrate) |
+| Semilattice and lattice predicates through Boolean and Heyting | defect | Quince `OrderTheory/Lattice` and successors are bundled records with packed carriers; refound as `IsX` classes per [hierarchy.md](standards/hierarchy.md). Sources: UniMath `OrderTheory.Lattice.*`, Coq-HoTT `Classes.theory.lattices` |
+| Algebra predicates: semigroup, monoid, group, abelian group, semiring, ring, commutative ring, integral domain, field, decidable field | absent | Coq-HoTT `Classes.interfaces.abstract_algebra`, `Classes.theory.*`; UniMath `Algebra.*` |
+| Ordered algebra: ordered ring, ordered field, Archimedean field | partial | Quince `Reals/Axioms` states an Archimedean ordered field directly; restate it as an instance of the hierarchy. Coq-HoTT `Classes.orders.*`, `Classes.interfaces.archimedean` |
+| Structure records derived from the predicates, one per structure | absent | Mechanical from the rows above |
+
+## 2. Numbers (`theories/Numbers/`)
+
+| Node | State | Sources |
+| --- | --- | --- |
+| Natural numbers as the initial semiring; order, distance, bounded search | partial | Kernel `Spaces.Nat`; Quince `Combinatorics/BoundedSearch`; Coq-HoTT `Classes.theory.naturals` (re-prove) |
+| Integers as a quotient of pairs; ring and order | absent | Coq-HoTT `Classes.implementations.natpair_integers` (re-prove) |
+| Rationals as the field of fractions; order | defect | Quince `Reals/Construction/QOrder` leaves two quotient-respect proofs as axioms; the backlog names the tooling blocker |
+| Reals, axiomatic: Archimedean ordered field | present | Quince `Reals/Axioms`, `Ring`, `Order`; follows Rocq Stdlib `Raxioms` |
+| Reals, constructed: Cauchy completion, agreement with the axioms | absent | HoTT Book chapter 11; Coq-HoTT `Classes.theory.premetric`; UniMath Dedekind reals |
+| Ring and field tactic bridge | present | Quince `Reals/Ring`; Stdlib `Ring`, `Field` through the allow-list |
+| Linear arithmetic decision procedure for the ordered field | absent | Stdlib `Lra`, `Psatz` for the algorithm; nothing to port directly |
+
+## 3. Order theory and domains (`theories/OrderTheory/`)
+
+| Node | State | Sources |
+| --- | --- | --- |
+| Preorders, partial orders, monotone maps, lifts, quotients, sums | present | UniMath `OrderTheory.Preorders`, `OrderTheory.Posets.*`; to migrate onto section 1 |
+| Directed sets, DCPOs, pointed DCPOs, Scott-continuous maps | present | UniMath `OrderTheory.DCPOs.Core.*`; TypeTopology `DomainTheory` is the origin of this material |
+| DCPO constructions: products, sums, exponentials, equalizers, sub-DCPOs, lifts | present | UniMath `OrderTheory.DCPOs.Examples.*` |
+| Scott topology, way-below, bases, continuous and algebraic DCPOs | present | UniMath `OrderTheory.DCPOs.Core.*`, `Basis.*` |
+| Fixpoint theorems: least fixpoint, Pataraia | present | UniMath `OrderTheory.DCPOs.FixpointTheorems.*` |
+| Sharp and maximal elements, Hausdorff separation, intrinsic apartness | present | UniMath `OrderTheory.DCPOs.Elements.*` |
+| Galois connections, closure operators | absent | UniMath `OrderTheory.Posets.*`; Mathlib `Order.GaloisConnection` |
+| Complete lattices, Knaster-Tarski | absent | Mathlib `Order.FixedPoints`; UniMath |
+| Well-founded orders, ordinals | absent | Coq-HoTT `Sets.Ordinals` (re-prove); HoTT Book chapter 10 |
+
+## 4. Combinatorics (`theories/Combinatorics/`)
+
+| Node | State | Sources |
+| --- | --- | --- |
+| Graph paths, equivalence-relation closure | present | UniMath `Combinatorics.GraphPaths`, `Equivalence_Relations` |
+| Option type, decidable sets, bounded search | present | UniMath `Combinatorics.Maybe`, `DecSet`, `BoundedSearch` |
+| Lists: induction, maps, folds, membership, permutations | absent | UniMath `Combinatorics.Lists`; kernel `Spaces.List` (check before writing) |
+| Finite sums and products over lists and finite types | absent | Blocks section 6. UniMath `Combinatorics.FiniteSequences`; Mathlib `Algebra.BigOperators` for the statement shapes |
+| Finite types, cardinality, counting | absent | Kernel `Spaces.Finite`; UniMath `Combinatorics.StandardFiniteSets` |
+
+## 5. Analysis (`theories/Analysis/`)
+
+| Node | State | Sources |
+| --- | --- | --- |
+| Transcendental functions as axiomatic stubs: `exp`, `ln`, `sqrt`, `pow`, with the identities the statistics line needs | absent | Blocks section 6. Rocq Stdlib `Rtrigo`, `Rpower` for the statement list |
+| Sequences, limits, series over the reals | absent | Coquelicot for the Stdlib shapes; HoTT Book chapter 11 |
+| Derivatives | absent | Coquelicot |
+
+## 6. Probability and statistics (`theories/StatsBook/`)
+
+| Node | State | Sources |
+| --- | --- | --- |
+| Probability axioms and elementary theorems (27 files) | present | StatProofBook, through Rocq Stdlib proofs kept outside the repository |
+| Expectation, variance, covariance identities (ring and field proofs, about 85 files) | partial | Same route; needs finite sums (section 4) and the stubs (section 5) |
+| Discrete distributions: Bernoulli, binomial, discrete uniform | absent | StatProofBook; needs finite sums |
+| Entropy and information theory | absent | StatProofBook; needs `ln` |
+| Measure-theoretic probability | absent | Long-run; MathComp Analysis for reference only |
+
+## 7. Category theory (`theories/Categories/`)
+
+| Node | State | Sources |
+| --- | --- | --- |
+| Precategories, functors, natural transformations, univalent categories | absent | UniMath `CategoryTheory.*`; Coq-HoTT `Categories` (re-prove); HoTT Book chapter 9 |
+| Adjunctions, limits, colimits, Yoneda | absent | UniMath |
+
+## 8. Experiments (`theories/Experiments/`)
+
+Theorem transport between equivalent specifications: present. A leaf;
+nothing imports it.
+
+## Known defects, in the order the process takes them
+
+1. Section 1, lattices: bundled records with packed carriers in
+   `OrderTheory/Lattice`, `BoundedLattice`, `DistributiveLattice`,
+   `Complement`, `BooleanAlgebra`, `Heyting`, `HPropLattice`.
+2. Section 3, monotone maps and sub-DCPOs: sigma-type packaging exposed
+   to consumers (`wc` counts about ninety `.1`/`.2` projections across
+   the OrderTheory files on 2026-10-16).
+3. Section 1, kernel line: thirty-five files import
+   `HoTT.Classes.interfaces.canonical_names` for notation; they switch
+   to Quince's operation classes when section 1 lands.

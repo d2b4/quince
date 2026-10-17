@@ -26,3 +26,14 @@ maintain status columns.
   which needs the natural-number distance lemmas of UniMath's
   `MoreFoundations.Nat`; `Combinatorics.WellFoundedRelations` (277),
   heavy on function-extensionality path algebra.
+- 2026-10-16: Coherence defects named in `docs/concept-map.md`: refound
+  the lattice files as `IsX` classes over an explicit carrier; replace
+  sigma-packaged monotone maps and sub-DCPOs with named records; create
+  `theories/Hierarchy/` operation classes and switch the thirty-five
+  `HoTT.Classes` imports to them (`docs/standards/kernel.md`, migration
+  step 1).
+- 2026-10-16: `scripts/check_standards.sh` lacks the checks the new
+  standards name: `From HoTT` imports limited to kernel directories
+  (warn until the notation migration lands, then error), duplicate
+  structure definitions, packed carriers in records, and a generated
+  `Print Assumptions` table for the audited-assumptions measure.

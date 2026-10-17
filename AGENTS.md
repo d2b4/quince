@@ -12,6 +12,8 @@ is `theories/` (namespace `Quince`). The rules it must satisfy are in
 
 ## Start here
 
+- To know what the library is for and what to build next: `docs/vision.md`,
+  then `docs/concept-map.md`. Work is a gap in the map, never a source.
 - To build or check: `make`, then `make verify`. If `make` fails with a
   missing `rocq`, run `make setup` first (it creates `./_opam`).
 - To add or change a proof: read `docs/standards/README.md` (the rules)

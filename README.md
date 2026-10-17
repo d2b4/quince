@@ -7,6 +7,10 @@ foundation: homotopy type theory, as implemented by
 `-noinit -indices-matter` and imports from `HoTT`, never from the Rocq
 standard library except for the ring and field tactic support modules.
 
+The vision, and what distinguishes Quince from the libraries it draws
+on, is in [`docs/vision.md`](docs/vision.md); what it intends to cover
+is in [`docs/concept-map.md`](docs/concept-map.md).
+
 ## Build
 
 ```bash

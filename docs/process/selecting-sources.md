@@ -1,12 +1,33 @@
-# Selecting sources
+# Selecting work
 
-**Pick a source for the capability it adds, not for its size.** Good
-candidates are libraries whose statements are set-level (hSet-valued)
-and whose proofs are algebraic, because those port mechanically; and
-libraries already in a univalent foundation (UniMath, the HoTT Book),
-because those port by translation of vocabulary alone.
+**Work is a gap in the [concept map](../concept-map.md), never a
+source.** A session picks the next node of the map to fill, reads the
+sources that node names, and ports or re-proves onto Quince's hierarchy.
+A source is reference material for a gap. It does not choose the gap.
 
-**Before porting anything from a new source:**
+## Choosing the next gap
+
+Take the highest item in this order that is not blocked:
+
+1. **A coherence defect.** A structure defined twice, a bundled
+   definition where the [hierarchy standard](../standards/hierarchy.md)
+   wants an unbundled one, a file naming a declaration from above the
+   [kernel line](../standards/kernel.md). These come first because every
+   file added on top of a defect makes it costlier to fix. The concept
+   map marks them.
+2. **A foundation gap that blocks several map nodes.** Today: the
+   operation classes of the hierarchy, finite sums, the transcendental
+   stubs, the rationals' order.
+3. **The next unfilled node of the map in its listed order**, where
+   the node's prerequisites are present.
+
+A node is blocked when a prerequisite node is absent or when the backlog
+records a tooling obstacle for it. Record a newly found blocker as a
+dated backlog line and take the next node instead.
+
+## Using a source for a gap
+
+Before porting from a source for the first time:
 
 1. Pass the license gate in `docs/standards/licensing.md`: identify
    the license, save its text under `docs/sources/licenses/`, confirm
@@ -17,19 +38,32 @@ because those port by translation of vocabulary alone.
 2. Pin the upstream commit the port reads from. Record it in the ledger.
    Later ports from the same source may use a newer commit; each file's
    row says which.
-3. Choose a batch of 5 to 10 files that span the source's proof styles,
-   port them, and write down what was mechanical and what was not. Use
-   that to estimate the rest before committing to it.
+3. Read the whole upstream module before writing, and read the
+   corresponding Quince files, so the port lands on the existing
+   definitions rather than beside them.
 
-**Prefer re-proving over importing.** Quince carries its own copy of each
-result so the library has one foundation and one build. Only Coq-HoTT
-itself is a build dependency.
+When two sources cover the same node, port the one whose definitions
+are closest to Quince's hierarchy, then prove agreement with the other
+where the notions differ. Record which was kept and why in the ledger
+section for the node.
 
-**Order of preference for the next batch**, by how much each unlocks:
+**Prefer re-proving over importing.** Quince carries its own copy of
+every result above the kernel line so the library has one hierarchy and
+one build. The exception is the kernel itself, which is imported and
+trusted.
 
-1. Foundation gaps that block many ports (today: transcendental
-   functions, finite sums over lists, the constructive rationals' order).
-2. Sources in HoTT vocabulary (UniMath, HoTT Book exercises).
-3. Set-level sources with ring/field proofs (StatProofBook remainder).
-4. Sources needing new tactic support (anything leaning on `lra`,
-   `nra`, or measure theory).
+## Sizing a batch
+
+A batch is one map node or one coherence defect, whichever the order
+above selects. It is not a count of files. A node that needs more than
+about ten files is split into sub-nodes in the map before work starts,
+so each session lands a whole node.
+
+## Why
+
+Selecting by source, which this document did until 2026-10-16, rewards
+whatever is cheapest to translate next. A day of automated work under
+that rule produced forty files of order theory, correct and well-formed,
+built on a lattice definition the hierarchy standard retires, while the
+foundation gaps that block the statistics line sat untouched. Selecting
+by map makes the library's shape a decision rather than an outcome.

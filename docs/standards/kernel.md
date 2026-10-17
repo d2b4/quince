@@ -1,0 +1,69 @@
+# Kernel boundary
+
+**Quince imports a fixed lower part of Coq-HoTT and re-proves the
+rest.** The imported part is the kernel: the modules that cannot be
+re-proved in user code because they need private inductive types or the
+universe settings, plus the basic homotopy theory built directly on
+them. Everything above the line is mathematics Quince defines in its own
+hierarchy, per [hierarchy.md](hierarchy.md), even where Coq-HoTT has a
+version.
+
+## The line
+
+| Coq-HoTT directory | Status | Reason |
+| --- | --- | --- |
+| `Basics`, `Types`, `Tactics`, `Axioms`, `Metatheory` | Kernel | Paths, equivalences, universe settings, the axioms as typeclasses |
+| `Truncations`, `HIT`, `Colimits`, `Limits`, `Diagrams`, `Modalities`, `Cubical` | Kernel | Higher inductive types and what is built on their private inductives |
+| `Universes`, `Equiv`, `Pointed`, `Homotopy`, `Spectra` | Kernel | Synthetic homotopy theory; Quince has no competing development |
+| `Spaces` | Kernel | `Nat`, `Int`, `Finite`, the circle and spheres; arithmetic Quince builds on |
+| `Classes`, `Algebra` | Re-prove | Set-level algebra and order; this is the hierarchy Quince owns |
+| `Categories`, `WildCat` | Re-prove | Category theory lands in Quince's tower when the concept map reaches it |
+| `Sets`, `Analysis`, `Misc` | Re-prove | Set-level mathematics |
+
+A Quince file imports only from kernel directories. A kernel module may
+load re-prove directories internally (for example `Pointed` loads
+`WildCat`); that is Coq-HoTT's business and does not make the loaded
+names part of Quince's interface. A Quince file never names a
+declaration from a re-prove directory.
+
+## What re-proving a Coq-HoTT module means
+
+The content is translated onto Quince's hierarchy, not copied. The
+ledger row records the Coq-HoTT module as the source, with port kind
+`reproved` when the definition changed shape to fit the tower and
+`mechanical` when only names changed. Where Coq-HoTT's proof is better
+than another source's, Quince keeps Coq-HoTT's and says so in the row.
+
+## Migration
+
+On 2026-10-16, thirty-five files import from `Classes`, almost all for
+`canonical_names` (the operation classes `Le`, `Plus`, `Mult`, and their
+notations) and a few for `orders`, `abstract_algebra`, `rings`,
+`naturals`, `integers`, `premetric`, and the constructions
+`natpair_integers` and `field_of_fractions`. The migration order:
+
+1. Define Quince's operation classes and notations
+   (`theories/Hierarchy/`), matching `canonical_names` where the names
+   are good, so the thirty-odd files that only want notation switch by
+   changing one import line.
+2. Move the ordered-field interface in `Reals/` onto the Quince tower.
+3. Re-prove the integer and fraction-field constructions that
+   `Reals/Construction/` uses, or defer that directory until the
+   rationals' order is solved, which the backlog already names as its
+   blocker.
+
+Until step 1 lands, the standards script allows `Classes` imports and
+reports them as warnings. After it, they are errors.
+
+## Why
+
+A library that imports its algebra from one place and defines more of
+it in another has two hierarchies by construction. The only way to have
+one is to own it. The kernel is excluded from this rule because it is
+not mathematics a user library can own: private inductive types and the
+universe machinery are the prover's, and re-implementing them would
+mean forking Coq-HoTT rather than building a library on it.
+
+**Checked by:** the Stdlib allow-list in `scripts/check_standards.sh`
+already limits Stdlib imports; the same mechanism will limit `From HoTT`
+imports to the kernel directories once step 1 of the migration lands.

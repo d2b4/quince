@@ -1,6 +1,7 @@
 # Coding standards
 
-These rules keep the library portable (it builds the same way on any
+These rules serve the [vision](../vision.md): one hierarchy, audited
+assumptions, recorded provenance, computing definitions. They keep the library portable (it builds the same way on any
 machine from a clean checkout) and scalable (adding a thousand files
 should not make the existing ones harder to build, read, or trust).
 `scripts/check_standards.sh` enforces the mechanical ones; `make verify`
@@ -13,6 +14,8 @@ runs it.
 | What a file may import, and the layer order | [imports-and-layers.md](imports-and-layers.md) | Yes (Stdlib allow-list, layer order) |
 | How things are named | [naming.md](naming.md) | No |
 | How proofs are written and what may be assumed | [proofs.md](proofs.md) | Yes (Admitted, Axiom) |
+| How structures are defined: one tower, unbundled classes | [hierarchy.md](hierarchy.md) | Not yet (checks on the backlog) |
+| What is imported from Coq-HoTT and what is re-proved | [kernel.md](kernel.md) | Not yet (after the notation migration) |
 | What makes the repository portable | [portability.md](portability.md) | Partly (pins) |
 | Which licenses apply where, and the gate for new sources | [licensing.md](licensing.md) | Yes (header line, share-alike directories, notices) |
 
