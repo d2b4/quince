@@ -192,3 +192,8 @@ One line per landed batch: date, source, files, commit.
   BayesTh, Anova1Ols, Anova1F, Anova1Fols, SlrOlsvar); StatsBook may
   import Combinatorics; concept-map section 6 fourth row present; no
   stuck proofs. Commit `9a1c518`.
+- 2026-10-17: StatProofBook, 4 new files (StatsBook/StatsLibRange,
+  Anova2Means, Anova2Pss, Anova2Fme) over data indexed by three
+  naturals, `fold_range_swap` in Hierarchy/RangeSum; concept-map
+  section 6 expectation node complete (all five rows present); no
+  stuck proofs. Commit `d6a2fcd`.
