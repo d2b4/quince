@@ -8,8 +8,8 @@
     (the semiring and order instances, the distance) and
     Classes.theory.naturals (initiality) onto the Quince tower; the
     proofs are the kernel's Spaces.Nat.Core lemmas. Differences:
-    initiality is stated for [of_nat] of Hierarchy/OrderedRing, as
-    preservation of 0, 1, + and * and uniqueness among such maps,
+    initiality is stated for [of_nat] of Hierarchy/OrderedRing, which
+    proves it preserves 0, 1, + and *, as uniqueness among such maps,
     rather than through upstream's NaturalsToSemiRing class; the
     distance is the sum of the two truncated differences, with the
     specification upstream's NatDistance gives as its type. Bounded
@@ -20,7 +20,8 @@
     2. The commutative semiring [issemiring_nat]
     3. The orders [istotalorder_nat], [isstrictorder_nat] and the
        apartness [istightapart_nat]
-    4. Initiality: [of_nat] is a semiring map and the only one
+    4. Initiality: [of_nat] is the only semiring map (that it is one
+       is Hierarchy/OrderedRing)
     5. Distance [nat_distance]
 
     Layer: Numbers.
@@ -132,24 +133,9 @@ Section Initiality.
 
   Context {A : Type} `{IsSemiRing A}.
 
-  Definition of_nat_zero : of_nat (A := A) O = 0 := idpath.
-  Definition of_nat_one : of_nat (A := A) (S O) = 1 := monoid_unit_r 1.
-
-  Lemma of_nat_add (n m : nat) : of_nat (A := A) (n + m) = of_nat n + of_nat m.
-  Proof.
-    induction n as [| n IH].
-    - exact (monoid_unit_l _)^.
-    - cbn. refine (ap (plus one) IH @ _). exact (sg_assoc (op := plus) one _ _).
-  Qed.
-
-  Lemma of_nat_mul (n m : nat) : of_nat (A := A) (n * m) = of_nat n * of_nat m.
-  Proof.
-    induction n as [| n IH].
-    - exact (semiring_absorb_l _)^.
-    - cbn. refine (of_nat_add m (n * m) @ _). refine (ap (plus _) IH @ _).
-      refine (_ @ (semiring_distr_r one (of_nat n) (of_nat m))^).
-      exact (ap (fun w => w + _) (monoid_unit_l _)^).
-  Qed.
+  (** Zero, one, addition and multiplication are preserved by
+      [of_nat_zero], [of_nat_one], [of_nat_add], [of_nat_mul] of
+      Hierarchy/OrderedRing. *)
 
   (** Any map preserving zero and successor is [of_nat]; hence any map
       preserving 0, 1 and + is. *)

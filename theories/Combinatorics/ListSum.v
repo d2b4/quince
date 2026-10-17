@@ -91,6 +91,14 @@ Section FinSum.
     | S n => fun f => sum_fin n (fun k => f (inl k)) + f (inr tt)
     end.
 
+  Lemma sum_fin_ext (n : nat) (f g : Fin n -> A) (h : forall k, f k = g k)
+    : sum_fin n f = sum_fin n g.
+  Proof.
+    induction n as [| n IH].
+    - reflexivity.
+    - exact (ap011 plus (IH _ _ (fun k => h (inl k))) (h (inr tt))).
+  Qed.
+
   Lemma sum_fin_range (f : nat -> A) (n : nat)
     : sum_fin n (fun k => f (fin_to_nat k)) = sum_range f n.
   Proof.

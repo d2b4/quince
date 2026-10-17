@@ -237,8 +237,8 @@ instances live in the file of each class.
 | HoTT.Classes.interfaces.abstract_algebra (`IsSemiGroup` through `IsAbGroup`) | `theories/Hierarchy/Monoid.v` | 463 | 239 | reproved (the operation, unit and inverse are explicit arguments, not the `SgOp`, `MonUnit`, `Inverse` classes; laws stated directly; cancellation and inverse lemmas from `Classes.theory.groups` in the form Ring.v needs) |
 | HoTT.Classes.interfaces.abstract_algebra (`IsSemiCRing`, `IsRing`, `IsCRing`, `IsIntegralDomain`) | `theories/Hierarchy/Ring.v` | 463 | 231 | reproved (semiring and ring noncommutative with both distributive laws, after Mathlib; commutative ring a refinement of ring; zero-product law in Mathlib's positive form; left cancellation in an integral domain, from `Classes.theory.integral_domains`, added 2026-10-17 for the rationals; the two-element ring as example) |
 | HoTT.Classes.interfaces.abstract_algebra (`IsField`, `IsDecField`) | `theories/Hierarchy/Field.v` | 463 | 148 | reproved (inverse is the total `Inv`, constrained on elements apart from zero, not `Recip` on a subtype; strong extensionality stated directly; a decidable field with decidable paths is a field and an integral domain, original; the two-element field as example) |
-| HoTT.Classes.interfaces.orders (`SemiRingOrder`, `StrictSemiRingOrder`, `OrderedField`) | `theories/Hierarchy/OrderedRing.v` | 199 | 212 | reproved (`IsOrderedRing`, `IsStrictOrderedRing`, `IsOrderedField`, `IsArchimedeanField` in the shape of Mathlib's `IsOrderedRing`, `IsStrictOrderedRing`, `LinearOrderedField`: a partial order and a strict order coupled by x < y iff x ≤ y and not y ≤ x, decidable trichotomy; the Archimedean property through `of_nat` original) |
-| HoTT.Classes.implementations.peano_naturals (semiring, order, distance) and Classes.theory.naturals (initiality) | `theories/Numbers/Nat.v` | 960 | 210 | reproved (instances on the kernel's `nat` proved by its `Spaces.Nat.Core` lemmas; initiality as preservation and uniqueness for `of_nat`, not a `NaturalsToSemiRing` class; distance as the sum of truncated differences with upstream's specification as a lemma) |
+| HoTT.Classes.interfaces.orders (`SemiRingOrder`, `StrictSemiRingOrder`, `OrderedField`) | `theories/Hierarchy/OrderedRing.v` | 199 | 239 | reproved (`IsOrderedRing`, `IsStrictOrderedRing`, `IsOrderedField`, `IsArchimedeanField` in the shape of Mathlib's `IsOrderedRing`, `IsStrictOrderedRing`, `LinearOrderedField`: a partial order and a strict order coupled by x < y iff x ≤ y and not y ≤ x, decidable trichotomy; the Archimedean property through `of_nat` original; the laws of `of_nat` into a semiring moved here from `Numbers/Nat` on 2026-10-17) |
+| HoTT.Classes.implementations.peano_naturals (semiring, order, distance) and Classes.theory.naturals (initiality) | `theories/Numbers/Nat.v` | 960 | 195 | reproved (instances on the kernel's `nat` proved by its `Spaces.Nat.Core` lemmas; initiality as preservation and uniqueness for `of_nat`, not a `NaturalsToSemiRing` class; distance as the sum of truncated differences with upstream's specification as a lemma) |
 | HoTT.Classes.implementations.natpair_integers (ring, integral domain) | `theories/Numbers/Int.v` | 1116 | 154 | reproved (on the kernel's `Spaces.Int`, not a quotient of pairs; the zero-product law by signs) |
 | HoTT.Classes.implementations.natpair_integers (`Zle`, `Zlt`, the semiring orders) | `theories/Numbers/IntOrder.v` | 1116 | 226 | reproved (order by the sign of the difference, decidable by computation; `IsStrictOrderedRing`, `IsTotalOrder`, trichotomy, tight apartness) |
 | HoTT.Classes.implementations.field_of_fractions (module Frac: the fraction record, its equivalence, the operations and their respect proofs) | `theories/Numbers/Rationals.v` | 560 | 166 | reproved (over `Numbers/Int` with a positive denominator, not an arbitrary integral domain with a nonzero one; `Q` the kernel's `Colimits.Quotient`, operations by `Quotient_rec2`; respect proofs one cancellation and `int_ring`) |
@@ -271,7 +271,11 @@ of the `Hierarchy` classes and, since 2026-10-17, its laws one axiom
 statement lists; `Sum.v` (2026-10-17) is the Stdlib-named facade over
 `Hierarchy/RangeSum`; `Combinatorics/Permutation.v` (2026-10-17) is
 the permutation relation on the kernel's lists, with Rocq Stdlib's
-`Lists.Permutation` as statement list only. `Analysis/` (2026-10-17) stubs the exponential and the
+`Lists.Permutation` as statement list only. `Hierarchy/Power.v`,
+`Combinatorics/Binomial.v` and `Counting.v` (2026-10-17) are powers on
+the hierarchy, the binomial theorem and the bridge from the kernel's
+`fcard` to Quince's sums, with Mathlib's statement shapes; `Reals/Pow.v`
+became a facade over `Power.v` the same day. `Analysis/` (2026-10-17) stubs the exponential and the
 logarithm with six axioms, the textbook properties from which Rocq
 Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
 statistics line uses; the lemma names follow Stdlib's, nothing is
@@ -294,8 +298,11 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Hierarchy/OrderStructures.v` | 133 | original (structure records for the order and lattice predicates; mechanical) |
 | `theories/Hierarchy/AlgebraStructures.v` | 195 | original (structure records for the algebra and ordered-algebra predicates; mechanical) |
 | `theories/Hierarchy/RangeSum.v` | 203 | original (`fold_range`, `sum_range`, `prod_range` over the naturals below n; laws under the monoid, semiring, ring and ordered-ring classes; shapes from Mathlib `Finset.sum_range_*`) |
-| `theories/Combinatorics/ListSum.v` | 105 | original (`fold_list`, `list_sum`, `list_prod` on the kernel's lists; range folds as list folds over `seq`; `sum_fin` over the kernel's `Fin`) |
+| `theories/Combinatorics/ListSum.v` | 113 | original (`fold_list`, `list_sum`, `list_prod` on the kernel's lists; range folds as list folds over `seq`; `sum_fin` over the kernel's `Fin`, with pointwise extension) |
 | `theories/Combinatorics/Permutation.v` | 247 | original (the inductive `Permutation` relation on the kernel's lists, an equivalence; invariance of length, `InList`, `for_all`, `list_map`, concatenation, reversal, and of `fold_list` under `IsCommutativeMonoid`, hence of `list_sum` and `list_prod`; proofs structural so they compute; statement list of Rocq Stdlib `Lists.Permutation`, nothing copied) |
+| `theories/Hierarchy/Power.v` | 151 | original (`npow` under `Mult`, `One`; exponent laws under a monoid, the power of a product under a commutative monoid, `0 ^ (S n) = 0` under a semiring, non-negativity and positivity under the ordered-ring classes; shapes from Mathlib `Monoid.npow` and its `pow_*` lemmas) |
+| `theories/Combinatorics/Binomial.v` | 170 | original (the binomial theorem `binomial_theorem` for `npow (a + b) n` under `IsSemiRing` and a commutative multiplication, by induction through Pascal's rule, which the kernel's `nat_choose` satisfies by computation; the row sum of Pascal's triangle `sum_choose_row`; shape of Mathlib `add_pow`) |
+| `theories/Combinatorics/Counting.v` | 95 | original (the cardinality of a sigma over `Fin n` as `sum_fin`, so the kernel's `finadd` is `sum_fin`; the sum of a constant; `indicator` of a decidable predicate and the cardinality of a decidable subset of `Fin n` as the sum of its indicator; shapes from Mathlib `Fintype.card_sigma`, `Finset.card_eq_sum_ones`) |
 | `theories/Reals/Sum.v` | 85 | original (`sum_f_R0` and the Stdlib `PartSum` names the StatProofBook route uses, each one application of RangeSum; nothing copied) |
 | `theories/OrderTheory/KnasterTarski.v` | 104 | original (least and greatest fixpoints of a monotone endomap of a complete lattice; shapes from Mathlib `Order.FixedPoints`) |
 | `theories/OrderTheory/GaloisConnection.v` | 150 | original (adjunctions between `IsPartialOrder` carriers; monotonicity, unit and counit, triple identities, uniqueness of each adjoint, identity, composition, the opposite order; shapes from Mathlib `Order.GaloisConnection`) |
@@ -308,7 +315,7 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Reals/Axioms.v` | 248 | original (since 2026-10-17 one structure axiom, `IsArchimedeanField R`, and eight for the type and operations; the laws of Stdlib's `Raxioms.v` are projections under Stdlib's names) |
 | `theories/Reals/Order.v` | 68 | original |
 | `theories/Reals/Inequalities.v` | 176 | original (positivity and cancellation lemmas, after Stdlib's RIneq names) |
-| `theories/Reals/Pow.v` | 66 | original (natural-number powers by recursion) |
+| `theories/Reals/Pow.v` | 48 | original (since 2026-10-17 a facade: `pow` is `Hierarchy/Power`'s `npow` at `R`, the Rocq Stdlib `Rfunctions` names projections; before that a recursion of its own) |
 | `theories/Analysis/Exp.v` | 119 | original (stub: four axioms; the rest derived) |
 | `theories/Analysis/Ln.v` | 121 | original (stub: two axioms; the rest derived) |
 | `theories/Analysis/Rpower.v` | 53 | original (defined as exp (y * ln x)) |

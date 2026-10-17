@@ -1,0 +1,151 @@
+(** Natural-number powers in a type with a multiplication and a one:
+    [npow x n] is x multiplied n times, by recursion on the exponent.
+    The laws: zero and successor exponents, the unit, addition and
+    multiplication of exponents under a monoid; the power of a product
+    under a commutative monoid; [0 ^ (S n) = 0] under a semiring;
+    non-negativity under an ordered ring and positivity under a strictly
+    ordered ring. Reals/Pow is this definition at [R] under Rocq
+    Stdlib's names.
+
+    Original. Statement shapes from Mathlib's [Monoid.npow] and its
+    [pow_*] lemmas; nothing is copied. No notation: HoTT reserves the
+    symbol ^ for path inversion.
+
+    Contents:
+    1. [npow]
+    2. Laws under a monoid
+    3. Laws under a commutative monoid
+    4. Laws under the semiring and ordered-ring classes
+    5. Examples on the Booleans
+
+    Layer: Hierarchy.
+    Dependencies: Operations, Notations, Orders, Monoid, Ring,
+    OrderedRing, RangeSum, HoTT Basics, Types, Spaces.Nat.
+
+    License: MIT (this repository's LICENSE). Original. *)
+
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring OrderedRing
+  RangeSum.
+Local Open Scope hierarchy_scope.
+
+(** * 1. [npow] *)
+
+Fixpoint npow {A : Type} `{Mult A, One A} (x : A) (n : nat) : A :=
+  match n with
+  | O => 1
+  | S n => x * npow x n
+  end.
+
+(** * 2. Laws under a monoid *)
+
+Section PowerMonoid.
+
+  Context {A : Type} `{Mult A, One A} `{!IsMonoid (A := A) mult one}.
+
+  Definition npow_zero (x : A) : npow x 0 = 1 := idpath.
+
+  Definition npow_succ (x : A) (n : nat) : npow x (S n) = x * npow x n := idpath.
+
+  Lemma npow_one_r (x : A) : npow x 1 = x.
+  Proof.
+    exact (monoid_unit_r x).
+  Qed.
+
+  Lemma npow_one_l (n : nat) : npow (1 : A) n = 1.
+  Proof.
+    induction n as [| n IH].
+    - reflexivity.
+    - exact (monoid_unit_l _ @ IH).
+  Qed.
+
+  (** The factor may be peeled on the right as well. *)
+  Lemma npow_succ_r (x : A) (n : nat) : npow x (S n) = npow x n * x.
+  Proof.
+    induction n as [| n IH].
+    - exact (monoid_unit_r x @ (monoid_unit_l x)^).
+    - exact (ap (mult x) IH @ sg_assoc x _ x).
+  Qed.
+
+  Lemma npow_add (x : A) (m n : nat) : npow x (m + n)%nat = npow x m * npow x n.
+  Proof.
+    induction m as [| m IH].
+    - exact (monoid_unit_l _)^.
+    - exact (ap (mult x) IH @ sg_assoc x _ _).
+  Qed.
+
+  Lemma npow_mul (x : A) (m n : nat) : npow x (m * n)%nat = npow (npow x n) m.
+  Proof.
+    induction m as [| m IH].
+    - reflexivity.
+    - exact (npow_add x n (m * n) @ ap (mult (npow x n)) IH).
+  Qed.
+
+End PowerMonoid.
+
+(** * 3. Laws under a commutative monoid *)
+
+Section PowerCommutativeMonoid.
+
+  Context {A : Type} `{Mult A, One A} `{!IsCommutativeMonoid (A := A) mult one}.
+
+  Lemma npow_mult_distrib (x y : A) (n : nat) : npow (x * y) n = npow x n * npow y n.
+  Proof.
+    induction n as [| n IH].
+    - exact (monoid_unit_l (op := mult) (unit := one) one)^.
+    - exact (ap (mult (x * y)) IH @ monoid_interchange x y _ _).
+  Qed.
+
+  Lemma npow_comm (x y : A) (n : nat) : x * npow y n = npow y n * x.
+  Proof.
+    exact (commonoid_comm x (npow y n)).
+  Qed.
+
+End PowerCommutativeMonoid.
+
+(** * 4. Laws under the semiring and ordered-ring classes *)
+
+Section PowerSemiRing.
+
+  Context {A : Type} `{IsSemiRing A}.
+
+  Lemma npow_zero_l (n : nat) : npow (0 : A) (S n) = 0.
+  Proof.
+    exact (semiring_absorb_l _).
+  Qed.
+
+End PowerSemiRing.
+
+Section PowerOrderedRing.
+
+  Context {A : Type} `{IsOrderedRing A}.
+
+  Lemma npow_nonneg (x : A) (n : nat) (p : 0 ≤ x) : 0 ≤ npow x n.
+  Proof.
+    induction n as [| n IH].
+    - exact ordered_ring_zero_le_one.
+    - exact (ordered_ring_mult_nonneg x _ p IH).
+  Qed.
+
+End PowerOrderedRing.
+
+Section PowerStrictOrderedRing.
+
+  Context {A : Type} `{IsStrictOrderedRing A}.
+
+  Lemma npow_pos (x : A) (n : nat) (p : 0 < x) : 0 < npow x n.
+  Proof.
+    induction n as [| n IH].
+    - exact strict_ordered_ring_zero_lt_one.
+    - exact (strict_ordered_ring_mult_pos x _ p IH).
+  Qed.
+
+End PowerStrictOrderedRing.
+
+(** * 5. Examples on the Booleans *)
+
+Example npow_bool_true : @npow Bool mult_bool_and' one_bool true 3 = true := idpath.
+
+Example npow_bool_false : @npow Bool mult_bool_and' one_bool false 2 = false := idpath.
+
+Example npow_bool_zero : @npow Bool mult_bool_and' one_bool false 0 = true := idpath.

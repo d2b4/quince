@@ -15,7 +15,47 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-None in progress.
+- Node: section 4 "Finite types, cardinality, counting", state absent.
+  Finite types and cardinality are present by import: the kernel's
+  `Spaces.Finite` (`Finite`, `fcard`, closure under sums, products,
+  sigmas, function types, detachable subsets, quotients and images,
+  `finadd`, `finmult`, the pigeonhole inequalities `leq_inj_finite`
+  and `geq_surj_finite`), `Spaces.Nat.Factorial` and
+  `Spaces.Nat.Binomial` (`nat_choose` with Pascal's rule, symmetry and
+  the factorial quotient). Absent: powers on the hierarchy (only
+  `Reals/Pow` on `R`), the binomial theorem, and the bridge between
+  the kernel's counting (`fcard` of a sigma over `Fin n`, `finadd`)
+  and Quince's sums (`sum_fin`, `sum_range`).
+- Files: `theories/Hierarchy/Power.v` (new: `npow` by recursion on the
+  exponent under `Mult`, `One`; zero, successor, unit, addition and
+  multiplication of exponents under `IsMonoid mult one`; the power of
+  a product under commutativity; `0 ^ (S n) = 0` under `IsSemiRing`;
+  non-negativity and positivity under `IsOrderedRing`),
+  `theories/Combinatorics/Binomial.v` (new: the binomial theorem
+  `npow (a + b) n = sum_range (fun k => of_nat (nat_choose n k) *
+  (npow a k * npow b (n - k))) (S n)` under `IsSemiRing A` and
+  `IsCommutativeMonoid mult one`, with the row sum of Pascal's
+  triangle `sum_range (fun k => of_nat (nat_choose n k)) (S n) =
+  npow (1 + 1) n` as corollary), `theories/Combinatorics/Counting.v`
+  (new: `fcard (Fin n) = n`; `fcard {k : Fin n & Y k}` and `finadd`
+  over `Fin n` as `sum_fin`; the cardinality of a decidable subset of
+  `Fin n` as the `sum_fin` of its indicator), and `theories/Reals/Pow.v`
+  refounded as a facade: `pow` is `npow` at `R`, the Stdlib-named
+  lemmas kept as projections.
+- Sources: original. Statement shapes from Mathlib `Monoid.npow` and
+  its `pow_*` lemmas, `add_pow` (the binomial theorem) and
+  `Finset.card_eq_sum_ones`, nothing copied; the kernel's
+  `Spaces.Finite`, `Spaces.Nat.Binomial`, `Spaces.Nat.Factorial` at the
+  `coq-hott` 9.1 pin for everything imported. UniMath
+  `Combinatorics.StandardFiniteSets` (`stn`, `stnsum`, 2079 lines), the
+  map's other source, is covered by the kernel's `Fin` and `Finite` and
+  is not followed.
+- Why: no coherence defect and no foundation gap is open; this is the
+  next absent node in map order and its prerequisites (the kernel's
+  finite types, `Hierarchy/RangeSum`, `Combinatorics/ListSum`,
+  `Hierarchy/Monoid`, `Ring`) are present. It also removes the
+  "binomial coefficient is not present" blocker the map records for
+  section 6's discrete distributions.
 
 ## Batch log
 

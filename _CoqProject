@@ -5,7 +5,9 @@ theories/Analysis/Exp.v
 theories/Analysis/Ln.v
 theories/Analysis/Rpower.v
 theories/Analysis/Sqrt.v
+theories/Combinatorics/Binomial.v
 theories/Combinatorics/BoundedSearch.v
+theories/Combinatorics/Counting.v
 theories/Combinatorics/DecSet.v
 theories/Combinatorics/EquivRelClosure.v
 theories/Combinatorics/GraphPaths.v
@@ -31,6 +33,7 @@ theories/Hierarchy/Notations.v
 theories/Hierarchy/Operations.v
 theories/Hierarchy/OrderStructures.v
 theories/Hierarchy/OrderedRing.v
+theories/Hierarchy/Power.v
 theories/Hierarchy/RangeSum.v
 theories/Hierarchy/Orders.v
 theories/Hierarchy/Ring.v

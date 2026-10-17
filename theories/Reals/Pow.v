@@ -1,28 +1,25 @@
-(** Natural-number powers of a real, by recursion on the exponent.
+(** Natural-number powers of a real: [pow] is Hierarchy/Power's [npow]
+    at [R], under the names of Rocq Stdlib's [pow] in Rfunctions.v
+    where one exists, each a projection of the Power lemma at the
+    ordered field of reals. No notation: HoTT reserves the symbol ^
+    for path inversion.
 
-    Original. [pow x n] is x multiplied n times, as Rocq Stdlib's
-    [pow] in Rfunctions.v; the names of the lemmas follow Stdlib's
-    where one exists. No notation: HoTT reserves the symbol ^ for
-    path inversion.
+    Original. A facade over Hierarchy/Power since 2026-10-17; before
+    that a recursion of its own.
 
     Layer: Reals.
-    Dependencies: Axioms, Ring, Inequalities, Hierarchy Operations and
-    Notations, HoTT Basics, Types, Spaces.Nat.
+    Dependencies: Axioms, Hierarchy Operations, Notations, Monoid, Ring,
+    OrderedRing, Power, HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
 From HoTT Require Import Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Inequalities.
-From Stdlib Require Import Setoid Morphisms Ring Field.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring OrderedRing Power.
+From Quince.Reals Require Import Axioms.
 Local Open Scope hierarchy_scope.
 
-Fixpoint pow (x : R) (n : nat) : R :=
-  match n with
-  | O => 1
-  | S n' => x * pow x n'
-  end.
+Definition pow : R -> nat -> R := npow.
 
 Example pow_two (x : R) : pow x 2 = x * (x * 1) := idpath.
 
@@ -33,34 +30,19 @@ Lemma pow_S (x : R) (n : nat) : pow x (S n) = x * pow x n.
 Proof. reflexivity. Defined.
 
 Lemma pow_1 (x : R) : pow x 1 = x.
-Proof. exact (Rmult_1_r x). Defined.
+Proof. exact (npow_one_r x). Defined.
 
 Lemma pow_1_l (n : nat) : pow 1 n = 1.
-Proof.
-  induction n as [| n IH].
-  - reflexivity.
-  - exact (Rmult_1_l _ @ IH).
-Defined.
+Proof. exact (npow_one_l n). Defined.
 
 Lemma pow_plus (x : R) (n m : nat) : pow x (n + m)%nat = pow x n * pow x m.
-Proof.
-  induction n as [| n IH].
-  - exact (Rmult_1_l _)^.
-  - cbn. rewrite IH. ring_paths.
-Defined.
+Proof. exact (npow_add x n m). Defined.
+
+Lemma pow_mult (x : R) (n m : nat) : pow x (n * m)%nat = pow (pow x m) n.
+Proof. exact (npow_mul x n m). Defined.
 
 Lemma pow_lt (x : R) (n : nat) : 0 < x -> 0 < pow x n.
-Proof.
-  intro Hx. induction n as [| n IH].
-  - exact Rlt_0_1.
-  - exact (Rmult_lt_0_compat x _ Hx IH).
-Defined.
+Proof. exact (npow_pos x n). Defined.
 
 Lemma pow_le (x : R) (n : nat) : 0 ≤ x -> 0 ≤ pow x n.
-Proof.
-  intros [Hx | Hx].
-  - left. exact (pow_lt x n Hx).
-  - destruct n as [| n].
-    + left. exact Rlt_0_1.
-    + right. destruct Hx. cbn. ring_paths.
-Defined.
+Proof. exact (npow_nonneg x n). Defined.

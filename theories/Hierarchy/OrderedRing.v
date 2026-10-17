@@ -16,7 +16,8 @@
     upstream's ArchimedeanProperty goes through the rationals.
 
     Contents:
-    1. The natural numbers in any type with 0, 1 and + [of_nat]
+    1. The natural numbers in any type with 0, 1 and + [of_nat]; its
+       laws into a semiring
     2. Ordered rings [IsOrderedRing]; translation and cancellation
     3. Strictly ordered rings [IsStrictOrderedRing]; strict
        translation, positivity of products
@@ -48,6 +49,33 @@ Example of_nat_two_bool
 
 Example of_nat_three_bool
   : @of_nat Bool plus_bool_xor zero_bool one_bool (S (S (S O))) = true := idpath.
+
+(** [of_nat] preserves zero, one, addition and multiplication into any
+    semiring; that it is the unique such map is Numbers/Nat. *)
+Section OfNat.
+
+  Context {A : Type} `{IsSemiRing A}.
+
+  Definition of_nat_zero : of_nat (A := A) O = 0 := idpath.
+  Definition of_nat_one : of_nat (A := A) (S O) = 1 := monoid_unit_r 1.
+
+  Lemma of_nat_add (n m : nat) : of_nat (A := A) (n + m) = of_nat n + of_nat m.
+  Proof.
+    induction n as [| n IH].
+    - exact (monoid_unit_l _)^.
+    - cbn. refine (ap (plus one) IH @ _). exact (sg_assoc (op := plus) one _ _).
+  Qed.
+
+  Lemma of_nat_mul (n m : nat) : of_nat (A := A) (n * m) = of_nat n * of_nat m.
+  Proof.
+    induction n as [| n IH].
+    - exact (semiring_absorb_l _)^.
+    - cbn. refine (of_nat_add m (n * m) @ _). refine (ap (plus _) IH @ _).
+      refine (_ @ (semiring_distr_r one (of_nat n) (of_nat m))^).
+      exact (ap (fun w => w + _) (monoid_unit_l _)^).
+  Qed.
+
+End OfNat.
 
 (** * 2. Ordered rings *)
 
