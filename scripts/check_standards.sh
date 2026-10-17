@@ -90,9 +90,11 @@ if grep -lE '^From Quince\.Experiments' "${VFILES[@]}" 2>/dev/null; then
     report "a file imports from Quince.Experiments; Experiments is a leaf layer"
 fi
 
-# Layer rule: Reals, Combinatorics, OrderTheory import only HoTT, Stdlib allow-list, or their own directory.
+# Layer rule: Hierarchy imports only HoTT; Reals, Combinatorics, OrderTheory
+# import only HoTT, the Stdlib allow-list, Hierarchy, or their own directory.
 for f in "${VFILES[@]}"; do
     case "$f" in
+        theories/Hierarchy/*) own=Hierarchy ;;
         theories/Reals/*) own=Reals ;;
         theories/Combinatorics/*) own=Combinatorics ;;
         theories/OrderTheory/*) own=OrderTheory ;;
@@ -100,9 +102,44 @@ for f in "${VFILES[@]}"; do
     esac
     while IFS= read -r line; do
         dir=$(sed -E 's/^From Quince\.([A-Za-z]+).*/\1/' <<<"$line")
-        [ "$dir" = "$own" ] || report "$f (layer $own) imports from Quince.$dir"
+        [ "$dir" = "$own" ] || [ "$dir" = Hierarchy ] ||
+            report "$f (layer $own) imports from Quince.$dir"
     done < <(grep -E '^From Quince\.' "$f" || true)
 done
+
+# Kernel line (standards: kernel.md): a Quince file imports only kernel
+# modules of Coq-HoTT. Each imported module is resolved to its file under
+# the installed library, as Rocq resolves a suffix, and classified by its
+# top-level directory or, for a module at the root, its own name. Reported
+# as a warning, not a failure, until the last importer of a re-prove
+# directory migrates (kernel.md, migration).
+KERNEL_MODULES='Basics|Types|Tactics|Axioms|Metatheory|Truncations|HIT|Colimits|Limits|Diagrams|Modalities|Cubical|Universes|Equiv|Pointed|Homotopy|Spectra|Spaces|Utf8|Utf8Minimal|HFiber|EquivGroupoids|ExcludedMiddle|Extensions|Factorization|Functorish|Idempotents|Projective'
+HOTT_ROOT="${OPAM_SWITCH:-$ROOT_DIR}/_opam/lib/coq/user-contrib/HoTT"
+if [ -d "$HOTT_ROOT" ]; then
+    kernel_warnings=0
+    for f in "${VFILES[@]}"; do
+        above=""
+        while IFS= read -r line; do
+            prefix=$(sed -E 's/^From HoTT\.?([A-Za-z.]*) Require.*/\1/' <<<"$line")
+            mods=$(sed -E 's/^From [A-Za-z.]+ Require (Import|Export) //; s/\.$//' <<<"$line")
+            for m in $mods; do
+                rel="$m"; [ -n "$prefix" ] && rel="$prefix.$m"
+                rel=$(tr . / <<<"$rel")
+                full=$(find "$HOTT_ROOT" -path "*/$rel.vo" | awk '{ print length, $0 }' | sort -n | head -1 | cut -d' ' -f2-)
+                [ -n "$full" ] || continue
+                top=${full#"$HOTT_ROOT"/}; top=${top%%/*}; top=${top%.vo}
+                grep -qE "^($KERNEL_MODULES)$" <<<"$top" || above="$above HoTT.$top"
+            done
+        done < <(grep -E '^From HoTT' "$f" || true)
+        if [ -n "$above" ]; then
+            echo "standards: warning: $f imports above the kernel line:$(tr ' ' '\n' <<<"$above" | sort -u | tr '\n' ' ')" >&2
+            kernel_warnings=$((kernel_warnings + 1))
+        fi
+    done
+    [ "$kernel_warnings" = 0 ] || echo "standards: $kernel_warnings file(s) import above the kernel line (warning)" >&2
+else
+    echo "standards: kernel-line check skipped ($HOTT_ROOT not found)" >&2
+fi
 
 if [ "$status" = 0 ]; then
     echo "standards: ${#VFILES[@]} files checked, no violations"

@@ -7,8 +7,9 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From HoTT.Classes Require Import interfaces.canonical_names.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring.
+Local Open Scope hierarchy_scope.
 
 (** Covariance via partition: Cov(X,Y) = E[XY] - E[X]*E[Y]. *)
 Definition cov (E_XY E_X E_Y : R) : R :=

@@ -17,8 +17,9 @@ Records and classes are `PascalCase`: `SpecA`, `IsDirected`.
 `` `{Univalence} ``, `{X : Type}`, `(R : Relation X)`. Ask for `Funext`
 or `Univalence` only in the section that uses it, not at file level.
 
-**Notation** stays inside a declared scope (`R_scope` for the reals) and
-is opened per file, never globally.
+**Notation** stays inside a declared scope (`hierarchy_scope` for the
+operation classes, `dcpo_scope` and `lattice_scope` in order theory)
+and is opened per file with `Local Open Scope`, never globally.
 
 **Why:** a reader should be able to guess the lemma name from the
 statement, and the file name from the source identifier, without a

@@ -11,4 +11,5 @@ per-file attribution is in each file header and in docs/sources/ledger.md.
   CC BY-SA 4.0: docs/sources/licenses/StatProofBook.md and
   docs/sources/licenses/CC-BY-SA-4.0.txt
 - Coq-HoTT (https://github.com/HoTT/Coq-HoTT), BSD 2-clause, build
-  dependency: docs/sources/licenses/Coq-HoTT.md
+  dependency and the source of the operation classes re-proved in
+  theories/Hierarchy/: docs/sources/licenses/Coq-HoTT.md

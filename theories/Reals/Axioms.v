@@ -10,15 +10,22 @@
     Consistency will be validated in a later phase by constructing
     Dedekind or Cauchy reals.
 
+    The operations are registered as instances of the Hierarchy
+    operation classes, so the notations of hierarchy_scope apply; the
+    laws are stated directly until the ordered-field predicates land.
+
+    Layer: Reals.
+    Dependencies: Hierarchy Operations and Notations, HoTT Basics,
+    Types, Truncations, Spaces.Nat.
+
     License: MIT (this repository's LICENSE). Original: the axiom list
     follows the shape of Rocq Stdlib's Raxioms.v but is written fresh
     against Coq-HoTT. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types Truncations.Core.
 From HoTT Require Import Spaces.Nat.Core.
-From HoTT.Classes Require Import interfaces.canonical_names.
-From HoTT.Classes Require Import interfaces.abstract_algebra.
-From HoTT.Classes Require Import interfaces.orders.
+From Quince.Hierarchy Require Import Operations Notations.
+Local Open Scope hierarchy_scope.
 
 (** * The type *)
 
@@ -47,22 +54,22 @@ Axiom Rlt_ishprop : forall x y, IsHProp (Rlt x y).
 #[export] Instance R_one : One R := R1.
 #[export] Instance R_plus : Plus R := Rplus.
 #[export] Instance R_mult : Mult R := Rmult.
-#[export] Instance R_negate : Negate R := Ropp.
-#[export] Instance R_dec_recip : DecRecip R := Rinv.
+#[export] Instance R_neg : Neg R := Ropp.
+#[export] Instance R_inv : Inv R := Rinv.
 #[export] Instance R_lt : Lt R := Rlt.
 
 (** * Core axioms: commutative ring *)
 
-Axiom Rplus_comm : Commutative (A:=R) (+).
-Axiom Rplus_assoc : Associative (A:=R) (+).
-Axiom Rplus_0_l : LeftIdentity (A:=R) (+) 0.
-Axiom Rplus_opp_l : LeftInverse (A:=R) (+) (-) 0.
+Axiom Rplus_comm : forall x y : R, x + y = y + x.
+Axiom Rplus_assoc : forall x y z : R, x + (y + z) = (x + y) + z.
+Axiom Rplus_0_l : forall x : R, 0 + x = x.
+Axiom Rplus_opp_l : forall x : R, - x + x = 0.
 
-Axiom Rmult_comm : Commutative (A:=R) (.*.).
-Axiom Rmult_assoc : Associative (A:=R) (.*.).
-Axiom Rmult_1_l : LeftIdentity (A:=R) (.*.) 1.
+Axiom Rmult_comm : forall x y : R, x * y = y * x.
+Axiom Rmult_assoc : forall x y z : R, x * (y * z) = (x * y) * z.
+Axiom Rmult_1_l : forall x : R, 1 * x = x.
 
-Axiom Rmult_plus_distr_l : LeftDistribute (A:=R) (.*.) (+).
+Axiom Rmult_plus_distr_l : forall x y z : R, x * (y + z) = x * y + x * z.
 
 (** * Core axioms: decidable field *)
 
@@ -92,13 +99,13 @@ Axiom archimedes : forall x : R, merely (sig (fun n : nat => x < INR n)).
 
 (** * Derived ring properties *)
 
-Lemma Rplus_0_r : RightIdentity (A:=R) (+) 0.
+Lemma Rplus_0_r : forall x : R, x + 0 = x.
 Proof. intro x. exact (Rplus_comm x 0 @ Rplus_0_l x). Defined.
 
-Lemma Rplus_opp_r : RightInverse (A:=R) (+) (-) 0.
+Lemma Rplus_opp_r : forall x : R, x + - x = 0.
 Proof. intro x. exact (Rplus_comm x (-x) @ Rplus_opp_l x). Defined.
 
-Lemma Rmult_1_r : RightIdentity (A:=R) (.*.) 1.
+Lemma Rmult_1_r : forall x : R, x * 1 = x.
 Proof. intro x. exact (Rmult_comm x one @ Rmult_1_l x). Defined.
 
 (** * Non-strict order (DEFINED, not axiomatized) *)

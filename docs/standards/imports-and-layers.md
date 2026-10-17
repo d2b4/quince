@@ -3,11 +3,13 @@
 ## Import order
 
 1. `From HoTT Require Import ...` lines, most general first
-   (`Basics Types`, then `HoTT.Classes...`, then specific spaces).
+   (`Basics Types`, then `Truncations`, then specific spaces), from the
+   kernel directories of [kernel.md](kernel.md) only.
 2. `From Quince.<Subject> Require Import ...` lines, in dependency
-   order (the file's own layer last).
+   order (`Hierarchy` first, the file's own layer last).
 3. Stdlib tactic-support imports, only from the allow-list below.
-4. `Import`, `Open Scope`, `Local Set` lines.
+4. `Import`, `Open Scope`, `Local Set` lines. A file that uses the
+   operation notations writes `Local Open Scope hierarchy_scope.` here.
 
 Always `From X Require Import Y`, never a bare `Require Import Y`: the
 bare form resolves against the load path and can silently pick a
@@ -31,14 +33,15 @@ Stdlib module, first add it here with the reason, then to the script.
 ## Layer order
 
 Lower layers never import higher ones. The script enforces the first
-three rows and the last.
+four rows and the last.
 
 | Layer (directory) | May import from |
 | --- | --- |
-| `Reals/` | HoTT, Stdlib allow-list, `Reals/` |
-| `Combinatorics/` | HoTT, `Combinatorics/` |
-| `OrderTheory/` | HoTT, `OrderTheory/` |
-| `StatsBook/` | HoTT, `Reals/`, `StatsBook/` |
+| `Hierarchy/` | HoTT |
+| `Reals/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Reals/` |
+| `Combinatorics/` | HoTT, `Hierarchy/`, `Combinatorics/` |
+| `OrderTheory/` | HoTT, `Hierarchy/`, `OrderTheory/` |
+| `StatsBook/` | HoTT, `Hierarchy/`, `Reals/`, `StatsBook/` |
 | `Experiments/` | anything; nothing imports `Experiments/` |
 
 Add a row when adding a directory. A dependency that would create a

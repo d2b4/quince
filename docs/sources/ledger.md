@@ -26,33 +26,33 @@ moved here on 2026-10-16 under the `Quince` namespace.
 
 | StatProofBook ID | Quince file | Upstream lines | Quince lines | Port kind |
 | --- | --- | --- | --- | --- |
-| P163 (bf-trans) | `theories/StatsBook/BfTrans.v` | 21 | 20 | mechanical |
-| P119 (cov-corr) | `theories/StatsBook/CovCorr.v` | 19 | 17 | mechanical |
-| P158 (cov-ind) | `theories/StatsBook/CovInd.v` | 15 | 21 | mechanical |
-| P118 (cov-mean) | `theories/StatsBook/CovMean.v` | 21 | 23 | mechanical |
-| P353 (cov-symm) | `theories/StatsBook/CovSymm.v` | 14 | 16 | mechanical |
-| P352 (cov-var) | `theories/StatsBook/CovVar.v` | 14 | 16 | mechanical |
-| P53 (mean-lin) | `theories/StatsBook/MeanLin.v` | 25 | 23 | mechanical |
-| P55 (mean-mult) | `theories/StatsBook/MeanMult.v` | 26 | 70 | mechanical |
-| P52 (mean-nonneg) | `theories/StatsBook/MeanNonneg.v` | 15 | 17 | mechanical |
-| P167 (momcent-1st) | `theories/StatsBook/MomcentFirst.v` | 13 | 15 | mechanical |
-| P171 (momraw-1st) | `theories/StatsBook/MomrawFirst.v` | 17 | 19 | mechanical |
-| P247 (prob-add) | `theories/StatsBook/ProbAdd.v` | 15 | 34 | mechanical |
-| P245 (prob-comp) | `theories/StatsBook/ProbComp.v` | 13 | 34 | adapted |
-| P244 (prob-emp) | `theories/StatsBook/ProbEmp.v` | 15 | 27 | mechanical |
-| P242 (prob-exc) | `theories/StatsBook/ProbExc.v` | 15 | 27 | mechanical |
-| P249 (prob-exh) | `theories/StatsBook/ProbExh.v` | 21 | 23 | mechanical |
-| P319 (prob-exh2) | `theories/StatsBook/ProbExh2.v` | 14 | 16 | mechanical |
-| P241 (prob-ind) | `theories/StatsBook/ProbInd.v` | 25 | 29 | adapted |
-| P246 (prob-range) | `theories/StatsBook/ProbRange.v` | 16 | 23 | adapted |
-| P248 (prob-tot) | `theories/StatsBook/ProbTot.v` | 14 | 16 | mechanical |
-| (shared library) | `theories/StatsBook/StatsLibCov.v` | 16 | 18 | mechanical |
-| P130 (var-add) | `theories/StatsBook/VarAdd.v` | 17 | 19 | adapted |
-| P124 (var-const) | `theories/StatsBook/VarConst.v` | 14 | 16 | mechanical |
-| P126 (var-inv) | `theories/StatsBook/VarInv.v` | 14 | 16 | mechanical |
-| P104 (var-mean) | `theories/StatsBook/VarMean.v` | 20 | 24 | mechanical |
-| P127 (var-scal) | `theories/StatsBook/VarScal.v` | 14 | 15 | mechanical |
-| P128 (var-sum) | `theories/StatsBook/VarSum.v` | 15 | 17 | mechanical |
+| P163 (bf-trans) | `theories/StatsBook/BfTrans.v` | 21 | 27 | mechanical |
+| P119 (cov-corr) | `theories/StatsBook/CovCorr.v` | 19 | 24 | mechanical |
+| P158 (cov-ind) | `theories/StatsBook/CovInd.v` | 15 | 28 | mechanical |
+| P118 (cov-mean) | `theories/StatsBook/CovMean.v` | 21 | 30 | mechanical |
+| P353 (cov-symm) | `theories/StatsBook/CovSymm.v` | 14 | 22 | mechanical |
+| P352 (cov-var) | `theories/StatsBook/CovVar.v` | 14 | 23 | mechanical |
+| P53 (mean-lin) | `theories/StatsBook/MeanLin.v` | 25 | 30 | mechanical |
+| P55 (mean-mult) | `theories/StatsBook/MeanMult.v` | 26 | 77 | mechanical |
+| P52 (mean-nonneg) | `theories/StatsBook/MeanNonneg.v` | 15 | 24 | mechanical |
+| P167 (momcent-1st) | `theories/StatsBook/MomcentFirst.v` | 13 | 22 | mechanical |
+| P171 (momraw-1st) | `theories/StatsBook/MomrawFirst.v` | 17 | 26 | mechanical |
+| P247 (prob-add) | `theories/StatsBook/ProbAdd.v` | 15 | 41 | mechanical |
+| P245 (prob-comp) | `theories/StatsBook/ProbComp.v` | 13 | 41 | adapted |
+| P244 (prob-emp) | `theories/StatsBook/ProbEmp.v` | 15 | 34 | mechanical |
+| P242 (prob-exc) | `theories/StatsBook/ProbExc.v` | 15 | 34 | mechanical |
+| P249 (prob-exh) | `theories/StatsBook/ProbExh.v` | 21 | 30 | mechanical |
+| P319 (prob-exh2) | `theories/StatsBook/ProbExh2.v` | 14 | 23 | mechanical |
+| P241 (prob-ind) | `theories/StatsBook/ProbInd.v` | 25 | 36 | adapted |
+| P246 (prob-range) | `theories/StatsBook/ProbRange.v` | 16 | 30 | adapted |
+| P248 (prob-tot) | `theories/StatsBook/ProbTot.v` | 14 | 22 | mechanical |
+| (shared library) | `theories/StatsBook/StatsLibCov.v` | 16 | 24 | mechanical |
+| P130 (var-add) | `theories/StatsBook/VarAdd.v` | 17 | 26 | adapted |
+| P124 (var-const) | `theories/StatsBook/VarConst.v` | 14 | 23 | mechanical |
+| P126 (var-inv) | `theories/StatsBook/VarInv.v` | 14 | 23 | mechanical |
+| P104 (var-mean) | `theories/StatsBook/VarMean.v` | 20 | 31 | mechanical |
+| P127 (var-scal) | `theories/StatsBook/VarScal.v` | 14 | 22 | mechanical |
+| P128 (var-sum) | `theories/StatsBook/VarSum.v` | 15 | 24 | mechanical |
 
 The port-kind column was set by a text heuristic: a proof body that
 uses order lemmas, `Req` rewriting, `transport`, or case analysis is
@@ -73,20 +73,20 @@ file.
 
 | UniMath module | Quince file | Upstream lines | Quince lines | Port kind |
 | --- | --- | --- | --- | --- |
-| UniMath.Combinatorics.Equivalence_Relations | `theories/Combinatorics/EquivRelClosure.v` | 35 | 68 | reproved |
-| UniMath.Combinatorics.GraphPaths | `theories/Combinatorics/GraphPaths.v` | 79 | 109 | reproved |
+| UniMath.Combinatorics.Equivalence_Relations | `theories/Combinatorics/EquivRelClosure.v` | 35 | 71 | reproved |
+| UniMath.Combinatorics.GraphPaths | `theories/Combinatorics/GraphPaths.v` | 79 | 112 | reproved |
 | UniMath.Combinatorics.Maybe | `theories/Combinatorics/Maybe.v` | 43 | 73 | mechanical |
 | UniMath.Combinatorics.DecSet | `theories/Combinatorics/DecSet.v` | 18 | 41 | adapted (record over DecidablePaths; Bool instance added) |
-| UniMath.Combinatorics.BoundedSearch | `theories/Combinatorics/BoundedSearch.v` | 124 | 105 | adapted (minimality truncated, no Funext; Coq-HoTT has its own port, HoTT.Misc.BoundedSearch) |
+| UniMath.Combinatorics.BoundedSearch | `theories/Combinatorics/BoundedSearch.v` | 124 | 108 | adapted (minimality truncated, no Funext; Coq-HoTT has its own port, HoTT.Misc.BoundedSearch) |
 | UniMath.OrderTheory.DCPOs.Core.Basics | `theories/OrderTheory/DCPOs.v` | 413 | 218 | reproved (the type of lubs is a record, not a sigma type) |
 | UniMath.OrderTheory.DCPOs.Core.DirectedSets | `theories/OrderTheory/DirectedSets.v` | 310 | 200 | reproved (directed sets are a record, not a sigma type) |
 | UniMath.OrderTheory.DCPOs.Core.WayBelow | `theories/OrderTheory/WayBelow.v` | 194 | 129 | mechanical |
-| UniMath.OrderTheory.Lattice.Lattice | `theories/OrderTheory/Lattice.v` | 1612 | 226 | reproved (partial: core laws, derived order, dual lattice) |
-| UniMath.OrderTheory.Lattice.Bounded | `theories/OrderTheory/BoundedLattice.v` | 55 | 111 | adapted (record instead of sigma; Bool instance added) |
-| UniMath.OrderTheory.Lattice.Lattice (`hProp_lattice`) and Lattice.Bounded (`hProp_bounded_lattice`) | `theories/OrderTheory/HPropLattice.v` | 55 | 123 | reproved (under Univalence) |
-| UniMath.OrderTheory.Lattice.Complement | `theories/OrderTheory/Complement.v` | 35 | 83 | mechanical |
-| UniMath.OrderTheory.Lattice.Distributive | `theories/OrderTheory/DistributiveLattice.v` | 109 | 127 | adapted (dual laws proved directly) |
-| UniMath.OrderTheory.Lattice.Boolean | `theories/OrderTheory/BooleanAlgebra.v` | 83 | 99 | adapted (double complement added; the aborted Heyting lemma is proved in Heyting.v) |
+| UniMath.OrderTheory.Lattice.Lattice | `theories/OrderTheory/Lattice.v` | 1612 | 229 | reproved (partial: core laws, derived order, dual lattice) |
+| UniMath.OrderTheory.Lattice.Bounded | `theories/OrderTheory/BoundedLattice.v` | 55 | 114 | adapted (record instead of sigma; Bool instance added) |
+| UniMath.OrderTheory.Lattice.Lattice (`hProp_lattice`) and Lattice.Bounded (`hProp_bounded_lattice`) | `theories/OrderTheory/HPropLattice.v` | 55 | 126 | reproved (under Univalence) |
+| UniMath.OrderTheory.Lattice.Complement | `theories/OrderTheory/Complement.v` | 35 | 86 | mechanical |
+| UniMath.OrderTheory.Lattice.Distributive | `theories/OrderTheory/DistributiveLattice.v` | 109 | 130 | adapted (dual laws proved directly) |
+| UniMath.OrderTheory.Lattice.Boolean | `theories/OrderTheory/BooleanAlgebra.v` | 83 | 102 | adapted (double complement added; the aborted Heyting lemma is proved in Heyting.v) |
 | UniMath.OrderTheory.Preorders | `theories/OrderTheory/Preorders.v` | 132 | 136 | reproved (downward closed subtypes are a record, not a sigma type) |
 | UniMath.OrderTheory.DCPOs.Core.ScottContinuous (sections 1-3) | `theories/OrderTheory/ScottContinuous.v` | 619 | 188 | adapted (is_monotone defined here; structure-identity, Scott-topology and apartness sections not ported) |
 | UniMath.OrderTheory.DCPOs.Core.ScottContinuous (sections 5-7) | `theories/OrderTheory/ScottContinuousMaps.v` | 619 | 172 | adapted (record instead of sigma) |
@@ -173,11 +173,39 @@ above are from after that change. The subtype carriers `carrier P`,
 `way_below_principal x` and the sigma carrier of the sum DCPO remain
 sigma types, which the standard allows for a subobject formed once.
 
+## Coq-HoTT
+
+- Upstream: <https://github.com/HoTT/Coq-HoTT>
+- License: BSD 2-clause, `LICENSE.txt` in the repository, read 2026-10-16;
+  kept verbatim in `docs/sources/licenses/Coq-HoTT.md`. The kernel
+  directories of `docs/standards/kernel.md` are a build dependency,
+  imported and not copied. Files re-proved from the directories above
+  the kernel line are derived work: they stay under BSD 2-clause, carry
+  the notice, and name the module in their header.
+- Commit the ports read from: `fd312335d7949eb2b29aa33ad8552d5f49018a32`
+  (the `coq-hott` 9.1 pin in `quince.opam`).
+- Route: translated onto the Quince tower per `docs/standards/hierarchy.md`;
+  `reproved` when the shape changed, `adapted` when only names and scope
+  handling changed.
+
+| Coq-HoTT module | Quince file | Upstream lines | Quince lines | Port kind |
+| --- | --- | --- | --- | --- |
+| HoTT.Classes.interfaces.canonical_names (operation classes) | `theories/Hierarchy/Operations.v` | 513 | 84 | reproved (the thirteen classes the map names, of the module's operation, law and comparison classes; `Bot`, `Neg`, `Inv` after Mathlib; no coercions between operation kinds) |
+| HoTT.Classes.interfaces.canonical_names (`mc_scope` notations) | `theories/Hierarchy/Notations.v` | 513 | 93 | adapted (`hierarchy_scope`, never opened globally; chained inequalities, operator sections, numerals above 4 and the order hints dropped) |
+
+On 2026-10-17 the thirty-one files that imported `canonical_names` only
+for its classes and notations (the `StatsBook/` directory, `Reals/Axioms`,
+`Ring`, `Order`, `Experiments/SpecEquiv`) switched to these two files,
+each gaining a `Local Open Scope hierarchy_scope` line; `Reals/Axioms`
+states its eight ring laws as plain universal statements instead of
+Coq-HoTT's law classes. The line counts below are from after that change.
+
 ## Original
 
 No upstream proof. `Reals/Axioms.v` follows the shape of Rocq Stdlib's
 `Raxioms.v` (an Archimedean ordered field declared axiomatically) but is
-written fresh against Coq-HoTT; `Ring.v` and `Order.v` are new.
+written fresh against Coq-HoTT, its operations registered as instances
+of the `Hierarchy` classes; `Ring.v` and `Order.v` are new.
 `Experiments/SpecEquiv.v` is a demonstration written for the HoTT
 experiment. `Reals/Construction/` is an unfinished attempt at
 constructive rationals using Coq-HoTT's `natpair_integers` and
@@ -185,11 +213,11 @@ constructive rationals using Coq-HoTT's `natpair_integers` and
 
 | Quince file | Lines | Note |
 | --- | --- | --- |
-| `theories/Smoke.v` | 16 | original |
-| `theories/Experiments/SpecEquiv.v` | 168 | original |
-| `theories/Reals/Axioms.v` | 199 | original |
-| `theories/Reals/Construction/Cauchy.v` | 58 | original |
-| `theories/Reals/Construction/QOrder.v` | 170 | original |
-| `theories/Reals/Construction/Rationals.v` | 72 | original |
-| `theories/Reals/Order.v` | 65 | original |
-| `theories/Reals/Ring.v` | 150 | original |
+| `theories/Smoke.v` | 18 | original |
+| `theories/Experiments/SpecEquiv.v` | 171 | original |
+| `theories/Reals/Axioms.v` | 210 | original |
+| `theories/Reals/Construction/Cauchy.v` | 62 | original |
+| `theories/Reals/Construction/QOrder.v` | 174 | original |
+| `theories/Reals/Construction/Rationals.v` | 75 | original |
+| `theories/Reals/Order.v` | 68 | original |
+| `theories/Reals/Ring.v` | 153 | original |

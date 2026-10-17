@@ -20,6 +20,11 @@ version.
 | `Categories`, `WildCat` | Re-prove | Category theory lands in Quince's tower when the concept map reaches it |
 | `Sets`, `Analysis`, `Misc` | Re-prove | Set-level mathematics |
 
+The modules at the root of the library (`HFiber`, `Extensions`,
+`Factorization`, `Idempotents`, `Projective`, `ExcludedMiddle`,
+`EquivGroupoids`, `Functorish`, `Utf8`) are kernel too; the root
+facades `Categories` and `WildCat` are not.
+
 A Quince file imports only from kernel directories. A kernel module may
 load re-prove directories internally (for example `Pointed` loads
 `WildCat`); that is Coq-HoTT's business and does not make the loaded
@@ -46,15 +51,20 @@ notations) and a few for `orders`, `abstract_algebra`, `rings`,
 1. Define Quince's operation classes and notations
    (`theories/Hierarchy/`), matching `canonical_names` where the names
    are good, so the thirty-odd files that only want notation switch by
-   changing one import line.
+   changing one import line. Landed 2026-10-17: `Hierarchy/Operations.v`
+   and `Notations.v`, with thirty-one files switched. Four files still
+   import from `Classes`: the three in `Reals/Construction/` (step 3)
+   and `Combinatorics/EquivRelClosure.v`, which uses `EquivRel` until
+   the order-predicates node defines `IsEquivRel`.
 2. Move the ordered-field interface in `Reals/` onto the Quince tower.
 3. Re-prove the integer and fraction-field constructions that
    `Reals/Construction/` uses, or defer that directory until the
    rationals' order is solved, which the backlog already names as its
    blocker.
 
-Until step 1 lands, the standards script allows `Classes` imports and
-reports them as warnings. After it, they are errors.
+The standards script reports every `From HoTT` import outside the
+kernel directories as a warning; the warning becomes an error when the
+last of the four migrates.
 
 ## Why
 
@@ -66,5 +76,6 @@ universe machinery are the prover's, and re-implementing them would
 mean forking Coq-HoTT rather than building a library on it.
 
 **Checked by:** the Stdlib allow-list in `scripts/check_standards.sh`
-already limits Stdlib imports; the same mechanism will limit `From HoTT`
-imports to the kernel directories once step 1 of the migration lands.
+already limits Stdlib imports; the kernel-line check in the same script
+warns on `From HoTT` imports outside the kernel directories and will
+reject them once the last one migrates.

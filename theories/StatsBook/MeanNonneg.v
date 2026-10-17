@@ -12,8 +12,9 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From HoTT.Classes Require Import interfaces.canonical_names.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order.
+Local Open Scope hierarchy_scope.
 
 Theorem mean_nonneg : forall E_X : R,
   0 ≤ E_X ->

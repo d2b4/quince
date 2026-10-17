@@ -7,6 +7,8 @@ theories/Combinatorics/EquivRelClosure.v
 theories/Combinatorics/GraphPaths.v
 theories/Combinatorics/Maybe.v
 theories/Experiments/SpecEquiv.v
+theories/Hierarchy/Notations.v
+theories/Hierarchy/Operations.v
 theories/OrderTheory/AlgebraicDCPO.v
 theories/OrderTheory/BinarySumDCPO.v
 theories/OrderTheory/BinarySumDirected.v

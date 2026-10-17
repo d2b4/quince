@@ -27,12 +27,14 @@ maintain status columns.
   `MoreFoundations.Nat`; `Combinatorics.WellFoundedRelations` (277),
   heavy on function-extensionality path algebra.
 - 2026-10-16: Coherence defects named in `docs/concept-map.md`: refound
-  the lattice files as `IsX` classes over an explicit carrier; create
-  `theories/Hierarchy/` operation classes and switch the thirty-five
-  `HoTT.Classes` imports to them (`docs/standards/kernel.md`, migration
-  step 1).
+  the lattice files as `IsX` classes over the `Meet`, `Join`, `Top`,
+  `Bot` classes of `theories/Hierarchy/Operations.v`; move the four
+  remaining `HoTT.Classes` imports (`Reals/Construction/`,
+  `Combinatorics/EquivRelClosure`) onto the hierarchy
+  (`docs/standards/kernel.md`, migration steps 2 and 3).
 - 2026-10-16: `scripts/check_standards.sh` lacks the checks the new
-  standards name: `From HoTT` imports limited to kernel directories
-  (warn until the notation migration lands, then error), duplicate
-  structure definitions, packed carriers in records, and a generated
-  `Print Assumptions` table for the audited-assumptions measure.
+  standards name: duplicate structure definitions, packed carriers in
+  records, and a generated `Print Assumptions` table for the
+  audited-assumptions measure; its kernel-line warning (added
+  2026-10-17) becomes an error when the last `HoTT.Classes` import
+  migrates.

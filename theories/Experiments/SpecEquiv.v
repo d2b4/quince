@@ -15,8 +15,9 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From HoTT.Classes Require Import interfaces.canonical_names.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order.
+Local Open Scope hierarchy_scope.
 
 Section SpecEquiv.
 Context `{Univalence}.

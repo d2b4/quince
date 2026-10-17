@@ -10,9 +10,10 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From HoTT.Classes Require Import interfaces.canonical_names.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order.
 From Quince.StatsBook Require Import StatsLibCov.
+Local Open Scope hierarchy_scope.
 
 Theorem cov_corr : forall Cov_XY sigma_X sigma_Y : R,
   0 < sigma_X -> 0 < sigma_Y ->

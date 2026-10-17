@@ -11,8 +11,9 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From HoTT.Classes Require Import interfaces.canonical_names.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order.
+Local Open Scope hierarchy_scope.
 
 Theorem prob_add : forall P_A P_B P_AuB P_BmA P_AnB : R,
   P_AuB = P_A + P_BmA ->

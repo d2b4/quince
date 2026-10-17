@@ -39,6 +39,7 @@ source. The exact versions live in `quince.opam` and `quince.opam.locked`.
 
 | Directory | Subject | Source |
 | --- | --- | --- |
+| `theories/Hierarchy/` | Operation classes (`Le`, `Meet`, `Plus`, ...) and their notations, the base of the structure tower | Coq-HoTT `Classes` (re-proved) |
 | `theories/Reals/` | Axiomatic Archimedean ordered field, ring/field tactic bridge, order lemmas, partial constructive rationals | Original, following Rocq Stdlib's axiomatization |
 | `theories/StatsBook/` | 27 elementary probability and statistics theorems | StatProofBook |
 | `theories/Combinatorics/` | Graph paths, equivalence-relation closure, bounded search | UniMath |

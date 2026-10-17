@@ -10,9 +10,10 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From HoTT.Classes Require Import interfaces.canonical_names.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order.
 From Stdlib Require Import Setoid Morphisms Ring Field.
+Local Open Scope hierarchy_scope.
 
 Theorem prob_comp : forall P_A P_Ac : R,
   P_A + P_Ac = 1 ->

@@ -17,11 +17,12 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From HoTT.Classes Require Import interfaces.canonical_names.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms.
 
 From Stdlib Require Import Setoid Morphisms.
 From Stdlib Require Import Ring_theory Field_theory Ring Field InitialRing.
+Local Open Scope hierarchy_scope.
 
 (** *** Prop-valued equality for R *)
 
@@ -65,14 +66,14 @@ Proof.
          ap (fun w => _ * w) (Req_paths _ _ Hy)).
 Defined.
 
-#[export] Instance Ropp_Proper : Proper (Req ==> Req) negate.
+#[export] Instance Ropp_Proper : Proper (Req ==> Req) neg.
 Proof.
-  intros ?? H. apply paths_Req. exact (ap negate (Req_paths _ _ H)).
+  intros ?? H. apply paths_Req. exact (ap neg (Req_paths _ _ H)).
 Defined.
 
-#[export] Instance Rinv_Proper : Proper (Req ==> Req) dec_recip.
+#[export] Instance Rinv_Proper : Proper (Req ==> Req) inv.
 Proof.
-  intros ?? H. apply paths_Req. exact (ap dec_recip (Req_paths _ _ H)).
+  intros ?? H. apply paths_Req. exact (ap inv (Req_paths _ _ H)).
 Defined.
 
 (** *** Derived lemmas *)
@@ -97,7 +98,7 @@ Definition False_Empty : Logic.False -> Empty :=
 (** *** Ring registration *)
 
 Lemma R_ring_theory :
-  ring_theory 0 1 plus mult (fun x y => plus x (negate y)) negate Req.
+  ring_theory 0 1 plus mult (fun x y => plus x (neg y)) neg Req.
 Proof.
   constructor.
   - intro x. apply paths_Req. exact (Rplus_0_l x).
@@ -119,8 +120,8 @@ Lemma Req_1_neq_0 : Logic.not (Req 1 0).
 Proof. intro H. exact (Empty_False (R1_neq_R0 (Req_paths _ _ H))). Defined.
 
 Lemma R_field_theory :
-  field_theory 0 1 plus mult (fun x y => plus x (negate y)) negate
-               (fun x y => mult x (dec_recip y)) dec_recip Req.
+  field_theory 0 1 plus mult (fun x y => plus x (neg y)) neg
+               (fun x y => mult x (inv y)) inv Req.
 Proof.
   constructor.
   - exact R_ring_theory.

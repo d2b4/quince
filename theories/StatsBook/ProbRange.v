@@ -10,8 +10,9 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From HoTT.Classes Require Import interfaces.canonical_names.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order.
+Local Open Scope hierarchy_scope.
 
 Theorem prob_range : forall P_E P_Ec : R,
   0 ≤ P_E ->

@@ -9,9 +9,10 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From HoTT.Classes Require Import interfaces.canonical_names.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order.
 From Quince.StatsBook Require Import StatsLibCov.
+Local Open Scope hierarchy_scope.
 
 (** Cov(X,Y) = Cov(Y,X) since E[XY] = E[YX] and multiplication commutes. *)
 Theorem cov_symm : forall E_XY E_X E_Y : R,

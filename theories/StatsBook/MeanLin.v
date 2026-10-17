@@ -9,8 +9,9 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From HoTT.Classes Require Import interfaces.canonical_names.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring.
+Local Open Scope hierarchy_scope.
 
 (** Additivity: E[X+Y] = E[X] + E[Y]. *)
 Theorem mean_add : forall E_XplusY E_X E_Y : R,

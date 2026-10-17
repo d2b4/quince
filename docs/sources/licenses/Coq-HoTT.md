@@ -1,4 +1,4 @@
-<!-- Verbatim copy of the Coq-HoTT LICENSE file as installed by the pinned coq-hott 9.1 package, retrieved 2026-10-16. Coq-HoTT is a build dependency, not copied into theories/; the notice is kept here in case any code is ever copied. -->
+<!-- Verbatim copy of the Coq-HoTT LICENSE file as installed by the pinned coq-hott 9.1 package (commit fd312335d7949eb2b29aa33ad8552d5f49018a32), retrieved 2026-10-16. The kernel directories are a build dependency, not copied into theories/; theories/Hierarchy/ re-proves Classes.interfaces.canonical_names and carries this notice (ledger section "Coq-HoTT"). -->
 
 PREAMBLE
 ========

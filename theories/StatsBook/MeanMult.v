@@ -11,8 +11,9 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From HoTT.Classes Require Import interfaces.canonical_names.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order.
+Local Open Scope hierarchy_scope.
 
 (** Part 1: Under independence, E[XY] = E[X]*E[Y].
     Independence means the joint pmf/pdf factors: p(x,y) = p(x)*p(y),
@@ -68,9 +69,9 @@ Proof.
       + exact (ap (fun w => w * 2) H1x).
     - exact H1. }
   (* Step 3: 1 = 0 from 2 = 1 *)
-  transitivity (2 + negate (1 : R)).
+  transitivity (2 + neg (1 : R)).
   - ring_paths.
-  - transitivity (1 + negate (1 : R)).
-    + exact (ap (fun w => w + negate (1 : R)) H2eq1).
+  - transitivity (1 + neg (1 : R)).
+    + exact (ap (fun w => w + neg (1 : R)) H2eq1).
     + ring_paths.
 Defined.

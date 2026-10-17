@@ -12,9 +12,10 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From HoTT.Classes Require Import interfaces.canonical_names.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order.
 From Quince.StatsBook Require Import StatsLibCov.
+Local Open Scope hierarchy_scope.
 
 Theorem var_add : forall E_X2 E_X E_Y2 E_Y E_XY : R,
   E_XY = E_X * E_Y ->

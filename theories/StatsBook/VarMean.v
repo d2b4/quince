@@ -10,8 +10,9 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From HoTT.Classes Require Import interfaces.canonical_names.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring.
+Local Open Scope hierarchy_scope.
 
 (** Variance: Var(X) = E[X^2] - E[X]^2. *)
 Definition variance (E_X2 E_X : R) : R :=

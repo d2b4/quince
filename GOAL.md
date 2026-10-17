@@ -54,3 +54,10 @@ One line per landed batch: date, source, files, commit.
   (DirectedSets, DCPOs, Preorders, SubDCPO with `equiv_dcpo`,
   DepProductDCPO, Pataraia; 31 files touched by the rename), no stuck
   proofs. Commit `c1088bb`.
+- 2026-10-17: section 1 node "Operation classes and notations" (kernel
+  migration step 1). Coq-HoTT `canonical_names` re-proved as
+  `Hierarchy/Operations` and `Hierarchy/Notations`; 31 files switched
+  off `HoTT.Classes` (27 StatsBook, Reals/Axioms, Ring, Order,
+  Experiments/SpecEquiv), 4 remain (Reals/Construction x3,
+  EquivRelClosure); kernel-line warning added to the standards script;
+  no stuck proofs. Commit `COMMIT`.

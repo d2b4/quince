@@ -26,7 +26,7 @@ For one file from an already-selected source.
 
    | Upstream | Quince |
    | --- | --- |
-   | Stdlib `R`, `Rplus`, ... | `Quince.Reals.Axioms` `R`, `+` in `R_scope` |
+   | Stdlib `R`, `Rplus`, ... | `Quince.Reals.Axioms` `R`, `+` in `hierarchy_scope` |
    | `ring`, `field` | `ring_paths`, `field_paths` |
    | `field; split; lra` | `field_lra` |
    | `lra` on an inequality | lemmas in `Quince.Reals.Order` |

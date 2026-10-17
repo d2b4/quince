@@ -46,7 +46,7 @@ ledger before any file is written:
 
 | Source | License | Treatment |
 | --- | --- | --- |
-| Coq-HoTT | BSD 2-clause | Build dependency, imported not copied. Notice kept in case code is ever copied. |
+| Coq-HoTT | BSD 2-clause | The kernel directories are a build dependency, imported not copied. Files re-proved from `Classes` (`theories/Hierarchy/`) are derived work kept under BSD 2-clause; the notice is kept verbatim and each header names the module. |
 | UniMath | UniMath license (MIT-style) | Translated files are derived work, kept under MIT; the UniMath notice is kept verbatim and cited in each header. |
 | StatProofBook | CC BY-SA 4.0 | Formal proofs are treated as adaptations: `theories/StatsBook/` is CC BY-SA 4.0 with its own `LICENSE`, and each file attributes page, author, date, and URL. |
 | Rocq Stdlib | LGPL 2.1 | Only the ring/field tactic modules are imported. `Reals/Axioms.v` follows the shape of `Raxioms.v` but is written fresh; nothing is copied. |
