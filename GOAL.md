@@ -15,33 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-- Node: section 4, "Finite sums and products over lists and finite
-  types"; absent; the foundation gap that blocks section 6's three
-  remaining nodes (the backlog's finite-sums line), taken as the
-  selection order's second item since no coherence defect is open.
-- State: absent. The kernel's `Spaces.List` has lists, folds, maps
-  and `seq`; nothing in `theories/` sums a list or a range.
-- Files: `theories/Hierarchy/RangeSum.v` (`fold_range op unit f n`
-  over the naturals below n, `sum_range` and `prod_range`; extension,
-  unit, shift and pointwise-operation laws under the monoid classes;
-  distributivity, the constant sum `of_nat n * c`, negation under the
-  ring classes; non-negativity and monotonicity under
-  `IsOrderedRing`), `theories/Combinatorics/ListSum.v` (`fold_list`,
-  `list_sum`, `list_prod` over the kernel's lists, the append law,
-  `fold_range` as the fold of `list_map f (seq n)`, and `sum_fin` over
-  the kernel's `Fin n` agreeing with `sum_range`), and
-  `theories/Reals/Sum.v` (`sum_f_R0` and the Stdlib-named lemmas the
-  StatProofBook route uses: `tech5`, `sum_eq`, `plus_sum`,
-  `minus_sum`, `scal_sum`, `sum_cte`, `cond_pos_sum`, `sum_Rle`,
-  `decomp_sum`, each one application of RangeSum). Two helper lemmas
-  on ordered rings are added to `Hierarchy/OrderedRing.v`.
-- Sources: original. Statement shapes from Mathlib `Algebra.BigOperators`
-  (sums over `range n`) and Rocq Stdlib `Reals.PartSum` (the facade's
-  names; nothing copied); UniMath `Combinatorics.FiniteSequences`, the
-  map's other source, builds on `stn` and is not followed.
-- Why: the selection order's second item, a foundation gap blocking
-  several nodes; its prerequisites (the monoid, ring and ordered-ring
-  classes, the kernel's lists and `Fin`) are present.
+None in progress.
 
 ## Batch log
 
@@ -149,3 +123,8 @@ One line per landed batch: date, source, files, commit.
   `Reals/Construction/` (3 files, 2 axioms) retired, the kernel-line
   check an error, no file above the line; no stuck proofs. Commit
   `b2c0469`.
+- 2026-10-17: section 4 finite sums, original, 3 new files
+  (Hierarchy/RangeSum, Combinatorics/ListSum, Reals/Sum): range folds
+  with laws under the monoid, semiring, ring and ordered-ring classes,
+  list sums and products, sums over `Fin`, and the Stdlib `PartSum`
+  names for the StatProofBook route; no stuck proofs. Commit `6bb41cb`.
