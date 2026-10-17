@@ -15,7 +15,30 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-None in progress.
+- Node: section 1, "Order predicates: `IsPreOrder`, `IsPartialOrder`,
+  `IsTotalOrder`, `IsStrictOrder`, apartness"; the next absent node in
+  map order whose prerequisites (the operation classes) are present,
+  and the one that frees `Combinatorics/EquivRelClosure` from
+  `HoTT.Classes`.
+- State: absent. `OrderTheory/Preorders` uses the kernel's `PreOrder`
+  over an explicit relation and `OrderTheory/PartialOrder` is a record
+  restating the laws; `EquivRelClosure` imports Coq-HoTT's `EquivRel`.
+- Files: `theories/Hierarchy/Orders.v` (`IsEquivRel` over an explicit
+  relation, `IsPreOrder`, `IsPartialOrder` with set-ness derived,
+  `IsTotalOrder` with mere totality, `IsStrictOrder` with asymmetry
+  derived; each a proposition) and `theories/Hierarchy/Apartness.v`
+  (`IsApart`, `IsTightApart` with set-ness derived, the tight apartness
+  of a type with decidable paths). `LatticeOrder.v` gains the
+  `IsPartialOrder` instance of the lattice order; `EquivRelClosure.v`
+  switches to `IsEquivRel`. The record in `OrderTheory/PartialOrder`
+  becomes a listed defect for the next cycle.
+- Sources: Coq-HoTT `Classes.interfaces.orders`, `canonical_names`
+  (`EquivRel`) and `abstract_algebra` (`IsApart`) at the pinned commit
+  `fd312335d7949eb2b29aa33ad8552d5f49018a32` (gated 2026-10-17).
+- Why: no defect or foundation gap is unblocked (the kernel line waits
+  on this node and on migration step 3; finite sums on Lists; the
+  rationals' order on its tooling blocker), so the map's next absent
+  node is taken.
 
 ## Batch log
 

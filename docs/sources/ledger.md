@@ -73,7 +73,7 @@ file.
 
 | UniMath module | Quince file | Upstream lines | Quince lines | Port kind |
 | --- | --- | --- | --- | --- |
-| UniMath.Combinatorics.Equivalence_Relations | `theories/Combinatorics/EquivRelClosure.v` | 35 | 71 | reproved |
+| UniMath.Combinatorics.Equivalence_Relations | `theories/Combinatorics/EquivRelClosure.v` | 35 | 72 | reproved (the closure is an `IsEquivRel` of `Hierarchy/Orders`) |
 | UniMath.Combinatorics.GraphPaths | `theories/Combinatorics/GraphPaths.v` | 79 | 112 | reproved |
 | UniMath.Combinatorics.Maybe | `theories/Combinatorics/Maybe.v` | 43 | 73 | mechanical |
 | UniMath.Combinatorics.DecSet | `theories/Combinatorics/DecSet.v` | 18 | 41 | adapted (record over DecidablePaths; Bool instance added) |
@@ -82,7 +82,7 @@ file.
 | UniMath.OrderTheory.DCPOs.Core.DirectedSets | `theories/OrderTheory/DirectedSets.v` | 310 | 200 | reproved (directed sets are a record, not a sigma type) |
 | UniMath.OrderTheory.DCPOs.Core.WayBelow | `theories/OrderTheory/WayBelow.v` | 194 | 129 | mechanical |
 | UniMath.OrderTheory.Lattice.Lattice (lattice axioms) | `theories/Hierarchy/Lattice.v` | 1612 | 157 | reproved (partial: `IsMeetSemiLattice`, `IsJoinSemiLattice`, `IsLattice` classes in the shape of Coq-HoTT abstract_algebra; idempotence from absorption kept as a constructor; duality as a named instance) |
-| UniMath.OrderTheory.Lattice.Lattice (the `Lle` sections) | `theories/Hierarchy/LatticeOrder.v` | 1612 | 161 | reproved (the order is a low-priority `Le` instance) |
+| UniMath.OrderTheory.Lattice.Lattice (the `Lle` sections) | `theories/Hierarchy/LatticeOrder.v` | 1612 | 170 | reproved (the order is a low-priority `Le` instance and an `IsPartialOrder`) |
 | UniMath.OrderTheory.Lattice.Bounded | `theories/Hierarchy/BoundedLattice.v` | 55 | 109 | reproved (`IsBoundedLattice` class; Bool instance added) |
 | UniMath.OrderTheory.Lattice.Lattice (`hProp_lattice`) and Lattice.Bounded (`hProp_bounded_lattice`) | `theories/Hierarchy/HPropLattice.v` | 55 | 139 | reproved (under Univalence; instances of the lattice classes) |
 | UniMath.OrderTheory.Lattice.Complement | `theories/Hierarchy/Complement.v` | 35 | 72 | adapted (over `IsBoundedLattice`; the choice of complements moved into `IsBooleanAlgebra`) |
@@ -198,6 +198,8 @@ instances live in the file of each class.
 | --- | --- | --- | --- | --- |
 | HoTT.Classes.interfaces.canonical_names (operation classes) | `theories/Hierarchy/Operations.v` | 513 | 91 | reproved (the thirteen classes the map names, of the module's operation, law and comparison classes; `Bot`, `Neg`, `Inv` after Mathlib; no coercions between operation kinds) |
 | HoTT.Classes.interfaces.canonical_names (`mc_scope` notations) | `theories/Hierarchy/Notations.v` | 513 | 90 | adapted (`hierarchy_scope`, never opened globally; chained inequalities, operator sections, numerals above 4 and the order hints dropped) |
+| HoTT.Classes.interfaces.orders (`PartialOrder`, `TotalOrder`, `StrictOrder`) and canonical_names (`EquivRel`) | `theories/Hierarchy/Orders.v` | 199 | 205 | reproved (`IsEquivRel`, `IsPreOrder`, `IsPartialOrder`, `IsTotalOrder`, `IsStrictOrder` as propositions over `Le`/`Lt`; totality merely, where upstream's `TotalRelation` is a sum; set-ness of a partial order derived, not assumed; asymmetry of a strict order derived) |
+| HoTT.Classes.interfaces.abstract_algebra (`IsApart`) | `theories/Hierarchy/Apartness.v` | 463 | 128 | reproved (`IsApart` and `IsTightApart` as propositions over `Apart`; set-ness derived under Funext; the tight apartness of decidable paths original) |
 
 On 2026-10-17 the thirty-one files that imported `canonical_names` only
 for its classes and notations (the `StatsBook/` directory, `Reals/Axioms`,

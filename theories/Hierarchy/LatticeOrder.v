@@ -9,18 +9,20 @@
 
     Contents:
     1. The derived order [lattice_le] and its [Le] instance
-    2. Reflexivity, antisymmetry, transitivity, propositionality
+    2. Reflexivity, antisymmetry, transitivity, propositionality:
+       the order is an [IsPartialOrder]
     3. Meet and join against the order
     4. Equivalent characterisations of the order
 
     Layer: Hierarchy.
-    Dependencies: Lattice, Operations, Notations, HoTT Basics, Types.
+    Dependencies: Lattice, Orders, Operations, Notations, HoTT Basics,
+    Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Lattice.
+From Quince.Hierarchy Require Import Operations Notations Orders Lattice.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The derived order *)
@@ -65,6 +67,13 @@ Section LatticeOrder.
   Global Instance preorder_lattice_le : PreOrder (A := A) le.
   Proof.
     constructor; exact _.
+  Defined.
+
+  Global Instance ispartialorder_lattice : IsPartialOrder A.
+  Proof.
+    constructor.
+    - constructor; exact _.
+    - exact antisymm_lattice_le.
   Defined.
 
 End LatticeOrder.

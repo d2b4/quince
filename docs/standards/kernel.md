@@ -52,10 +52,10 @@ notations) and a few for `orders`, `abstract_algebra`, `rings`,
    (`theories/Hierarchy/`), matching `canonical_names` where the names
    are good, so the thirty-odd files that only want notation switch by
    changing one import line. Landed 2026-10-17: `Hierarchy/Operations.v`
-   and `Notations.v`, with thirty-one files switched. Four files still
-   import from `Classes`: the three in `Reals/Construction/` (step 3)
-   and `Combinatorics/EquivRelClosure.v`, which uses `EquivRel` until
-   the order-predicates node defines `IsEquivRel`.
+   and `Notations.v`, with thirty-one files switched;
+   `Combinatorics/EquivRelClosure.v` followed the same day once
+   `Hierarchy/Orders.v` defined `IsEquivRel`. Three files still import
+   from `Classes`: the ones in `Reals/Construction/` (step 3).
 2. Move the ordered-field interface in `Reals/` onto the Quince tower.
 3. Re-prove the integer and fraction-field constructions that
    `Reals/Construction/` uses, or defer that directory until the
@@ -64,7 +64,7 @@ notations) and a few for `orders`, `abstract_algebra`, `rings`,
 
 The standards script reports every `From HoTT` import outside the
 kernel directories as a warning; the warning becomes an error when the
-last of the four migrates.
+last of the three migrates.
 
 ## Why
 

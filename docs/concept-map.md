@@ -12,7 +12,7 @@ standard and must be refounded before the node grows), **absent**.
 Order within a section is the intended build order; later nodes depend
 on earlier ones.
 
-Last revised 2026-10-17, when section 1's operation classes and lattice predicates and section 5's transcendental stubs landed; defect list revised the same day. Revise the
+Last revised 2026-10-17, when section 1's operation classes, lattice predicates and order predicates and section 5's transcendental stubs landed; defect list revised the same day. Revise the
 map when a node changes state, not on a schedule.
 
 ## 0. Kernel (imported, not built)
@@ -26,7 +26,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Node | State | Sources |
 | --- | --- | --- |
 | Operation classes and notations: `Le`, `Lt`, `Meet`, `Join`, `Top`, `Bot`, `Plus`, `Mult`, `Zero`, `One`, `Neg`, `Inv`, `Apart` | present | Quince `Hierarchy/Operations`, `Notations` (`hierarchy_scope`); re-proved from Coq-HoTT `Classes.interfaces.canonical_names`, with Mathlib's `Order` and `Algebra` names where they differ |
-| Order predicates: `IsPreOrder`, `IsPartialOrder`, `IsTotalOrder`, `IsStrictOrder`, apartness | absent | Coq-HoTT `Classes.interfaces.orders`; Quince `OrderTheory/Preorders`, `PartialOrder` (to migrate) |
+| Order predicates: `IsPreOrder`, `IsPartialOrder`, `IsTotalOrder`, `IsStrictOrder`, apartness | present | Quince `Hierarchy/Orders` (with `IsEquivRel`), `Apartness`; re-proved from Coq-HoTT `Classes.interfaces.orders`, `abstract_algebra` (`IsApart`). `OrderTheory/PartialOrder` still restates the laws: defect 1 below |
 | Semilattice and lattice predicates through Boolean and Heyting | present | Quince `Hierarchy/Lattice`, `LatticeOrder`, `BoundedLattice`, `Complement`, `DistributiveLattice`, `BooleanAlgebra`, `Exponential`, `Heyting`, with `HPropLattice` as the second instance; from UniMath `OrderTheory.Lattice.*` in the shape of Coq-HoTT `Classes.interfaces.abstract_algebra` |
 | Algebra predicates: semigroup, monoid, group, abelian group, semiring, ring, commutative ring, integral domain, field, decidable field | absent | Coq-HoTT `Classes.interfaces.abstract_algebra`, `Classes.theory.*`; UniMath `Algebra.*` |
 | Ordered algebra: ordered ring, ordered field, Archimedean field | partial | Quince `Reals/Axioms` registers the operation classes but states its laws directly; restate them as an instance of the hierarchy. Coq-HoTT `Classes.orders.*`, `Classes.interfaces.archimedean` |
@@ -48,7 +48,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 
 | Node | State | Sources |
 | --- | --- | --- |
-| Preorders, partial orders, monotone maps, lifts, quotients, sums | present | UniMath `OrderTheory.Preorders`, `OrderTheory.Posets.*`; to migrate onto section 1 |
+| Preorders, partial orders, monotone maps, lifts, quotients, sums | defect | UniMath `OrderTheory.Preorders`, `OrderTheory.Posets.*`; the `PartialOrder` record restates section 1's laws (defect 1) |
 | Directed sets, DCPOs, pointed DCPOs, Scott-continuous maps | present | UniMath `OrderTheory.DCPOs.Core.*`; TypeTopology `DomainTheory` is the origin of this material |
 | DCPO constructions: products, sums, exponentials, equalizers, sub-DCPOs, lifts | present | UniMath `OrderTheory.DCPOs.Examples.*` |
 | Scott topology, way-below, bases, continuous and algebraic DCPOs | present | UniMath `OrderTheory.DCPOs.Core.*`, `Basis.*` |
@@ -111,11 +111,17 @@ with packed carriers in `OrderTheory/`; they are `IsX` classes over
 `Meet`, `Join`, `Top` and `Bot` in `Hierarchy/`, with the order a
 low-priority `Le` instance.
 
-1. Section 1, kernel line: four files (grep on 2026-10-17) import from
+1. Section 3, restated laws: `OrderTheory/PartialOrder` is a record
+   `PartialOrder X` with its own `po_preorder`, `po_antisymm` and
+   `po_mere` fields, the laws `Hierarchy/Orders` states as
+   `IsPartialOrder`; sixteen files in `OrderTheory/` build or consume
+   it (grep on 2026-10-17). The refound keeps the record, as the
+   standard allows for quantification, but its fields become a `Le`
+   instance and an `IsPartialOrder` proof.
+2. Section 1, kernel line: three files (grep on 2026-10-17) import from
    `HoTT.Classes`: `Reals/Construction/Rationals`, `QOrder` and `Cauchy`
    (the integer and fraction-field constructions, migration step 3 of
-   [kernel.md](standards/kernel.md)) and `Combinatorics/EquivRelClosure`
-   (Coq-HoTT's `EquivRel`, replaced when the order-predicates node
-   defines `IsEquivRel`). The thirty-one files that wanted only the
-   operation classes and notations switched to `Hierarchy/` on
-   2026-10-17.
+   [kernel.md](standards/kernel.md)). `Combinatorics/EquivRelClosure`
+   switched to `IsEquivRel` on 2026-10-17; the thirty-one files that
+   wanted only the operation classes and notations switched the same
+   day.

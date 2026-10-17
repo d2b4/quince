@@ -9,13 +9,14 @@
     relation.  The universal property (minimality) is proved.
 
     Layer: Combinatorics.
-    Dependencies: GraphPaths, HoTT Basics/Types/Truncations.
+    Dependencies: GraphPaths, Hierarchy Orders, HoTT Basics, Types,
+    Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From HoTT.Classes Require Import interfaces.canonical_names.
+From Quince.Hierarchy Require Import Orders.
 From Quince.Combinatorics Require Import GraphPaths.
 
 (** * The closure relation *)
@@ -45,8 +46,8 @@ Proof.
   exact (tr (gconcat p q)).
 Defined.
 
-Global Instance equivrel_eqrel_closure {V : Type} (R : Relation V)
-  : EquivRel (eqrel_closure R).
+Global Instance isequivrel_eqrel_closure {V : Type} (R : Relation V)
+  : IsEquivRel (eqrel_closure R).
 Proof.
   constructor; exact _.
 Defined.

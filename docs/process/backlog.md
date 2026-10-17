@@ -27,9 +27,13 @@ maintain status columns.
   `MoreFoundations.Nat`; `Combinatorics.WellFoundedRelations` (277),
   heavy on function-extensionality path algebra.
 - 2026-10-16: Coherence defect named in `docs/concept-map.md`: move the
-  four remaining `HoTT.Classes` imports (`Reals/Construction/`,
-  `Combinatorics/EquivRelClosure`) onto the hierarchy
-  (`docs/standards/kernel.md`, migration steps 2 and 3).
+  three remaining `HoTT.Classes` imports (`Reals/Construction/`) onto
+  the hierarchy (`docs/standards/kernel.md`, migration steps 2 and 3);
+  `Combinatorics/EquivRelClosure` migrated 2026-10-17.
+- 2026-10-17: Coherence defect named in `docs/concept-map.md`: refound
+  `OrderTheory/PartialOrder` (and `Preorders`) on `Hierarchy/Orders`,
+  keeping the record for quantification with a `Le` instance and an
+  `IsPartialOrder` field in place of the restated laws.
 - 2026-10-16: `scripts/check_standards.sh` lacks the checks the new
   standards name: duplicate structure definitions, packed carriers in
   records, and a generated `Print Assumptions` table for the
