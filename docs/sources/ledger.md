@@ -32,6 +32,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P163 (bf-trans) | `theories/StatsBook/BfTrans.v` | 21 | 27 | mechanical |
 | P143 (bma-der) | `theories/StatsBook/BmaDer.v` | 15 | 32 | adapted |
 | P484 (bonf-ineq) | `theories/StatsBook/BonfIneq.v` | 16 | 30 | adapted |
+| P483 (bool-ineq) | `theories/StatsBook/BoolIneq.v` | 16 | 52 | adapted |
 | P119 (cov-corr) | `theories/StatsBook/CovCorr.v` | 19 | 24 | mechanical |
 | P158 (cov-ind) | `theories/StatsBook/CovInd.v` | 15 | 28 | mechanical |
 | P118 (cov-mean) | `theories/StatsBook/CovMean.v` | 21 | 30 | mechanical |
