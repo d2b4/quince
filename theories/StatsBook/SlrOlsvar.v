@@ -1,0 +1,111 @@
+(** Variance of the parameter estimates for simple linear regression.
+    With the regressors fixed and homoscedastic noise of variance
+    sigma^2, the OLS slope has variance sigma^2 / s_xx and the OLS
+    intercept has variance sigma^2 sum x_i^2 / (n s_xx), where s_xx is
+    the sum of squares of the regressors about their mean.
+    StatProofBook P273 (slr-olsvar).
+
+    Source: StatProofBook P273 (slr-olsvar), "Variance of parameter estimates for simple linear regression", Joram Soch, 2021-10-27,
+    https://statproofbook.github.io/P/slr-olsvar.
+    Layer: StatsBook.
+    Dependencies: Combinatorics/ListSum, ListSumMap, ListMap2; Reals/Axioms,
+    Ring, Order, Inequalities; StatsBook/StatsLibList.
+    License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
+    the stated theorem); see the LICENSE file in this directory and
+    docs/sources/licenses/StatProofBook.md. *)
+
+From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core Spaces.List.Theory.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring OrderedRing.
+From Quince.Combinatorics Require Import ListSum ListSumMap ListMap2.
+From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.StatsBook Require Import StatsLibList.
+Local Open Scope hierarchy_scope.
+Local Open Scope list_scope.
+
+#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
+
+(** The variance of a linear combination of independent observations of
+    variance sigma^2. *)
+Definition variance_of_linear_comb (weights : list R) (sigma2 : R) : R
+  := sigma2 * list_sum (list_map (fun w => w * w) weights).
+
+(** The OLS slope as a linear combination of the observations. *)
+Definition ols_slope_weights (x : list R) : list R
+  := list_map (fun xi => (xi - mean x) / sse (mean x) x) x.
+
+(** The OLS intercept as a linear combination of the observations. *)
+Definition ols_intercept_weights (x : list R) : list R
+  := list_map2 (fun _ ci => 1 / INR (length x) - mean x * ci)
+       (fun _ => nil) (fun _ => nil) x (ols_slope_weights x).
+
+Example variance_of_linear_comb_nil (s : R) : variance_of_linear_comb nil s = s * 0 := idpath.
+Example ols_slope_weights_nil : ols_slope_weights nil = nil := idpath.
+Example ols_intercept_weights_nil : ols_intercept_weights nil = nil := idpath.
+
+Section OLSVariance.
+  Context (x : list R) (Hlen : (0 < length x)%nat) (Hsxx : sse (mean x) x <> 0).
+
+  Let Hn : 0 < INR (length x) := INR_length_pos x Hlen.
+  Let Hs : Logic.not (Req (sse (mean x) x) 0) := fun h => Empty_False (Hsxx (Req_paths _ _ h)).
+
+  (** The slope weights sum to zero. *)
+  Lemma ols_slope_weights_sum : list_sum (ols_slope_weights x) = 0.
+  Proof.
+    unfold ols_slope_weights.
+    refine (list_sum_map_ext _ (fun xi => / sse (mean x) x * (xi - mean x)) x
+              (fun xi _ => _) @ _); [ring_paths |].
+    refine (list_sum_map_mult_l _ _ x @ _).
+    rewrite (list_sum_centered_zero x Hlen). ring_paths.
+  Qed.
+
+  (** The squared slope weights sum to 1 / s_xx. *)
+  Lemma ols_slope_weights_sum_sq
+    : list_sum (list_map (fun w => w * w) (ols_slope_weights x)) = 1 / sse (mean x) x.
+  Proof.
+    unfold ols_slope_weights. rewrite <- list_map_compose.
+    refine (list_sum_map_ext _
+              (fun xi => (/ sse (mean x) x * / sse (mean x) x) * ((xi - mean x) * (xi - mean x)))
+              x (fun xi _ => _) @ _); [ring_paths |].
+    refine (list_sum_map_mult_l _ _ x @ _).
+    change (list_sum (list_map (fun xi => (xi - mean x) * (xi - mean x)) x))
+      with (sse (mean x) x).
+    field_paths. exact Hs.
+  Qed.
+
+  Theorem var_beta1 (sigma2 : R)
+    : variance_of_linear_comb (ols_slope_weights x) sigma2 = sigma2 / sse (mean x) x.
+  Proof.
+    unfold variance_of_linear_comb. rewrite ols_slope_weights_sum_sq. field_paths. exact Hs.
+  Qed.
+
+  (** The sum of the squared regressors in terms of s_xx and the mean. *)
+  Lemma sum_sq_regressors
+    : list_sum (list_map (fun xi => xi * xi) x)
+      = sse (mean x) x + INR (length x) * (0 - mean x) * (0 - mean x).
+  Proof.
+    refine (_ @ sse_decomp_mean x 0 Hlen). unfold sse.
+    refine (list_sum_map_ext _ _ x (fun xi _ => _)). ring_paths.
+  Qed.
+
+  Theorem var_beta0 (sigma2 : R)
+    : variance_of_linear_comb (ols_intercept_weights x) sigma2
+      = sigma2 * list_sum (list_map (fun xi => xi * xi) x)
+        / (INR (length x) * sse (mean x) x).
+  Proof.
+    unfold variance_of_linear_comb, ols_intercept_weights.
+    rewrite (list_map2_snd _ _ _ (length_list_map _ _)^), <- list_map_compose.
+    refine (ap (mult sigma2)
+              (list_sum_map_ext _
+                 (fun ci => one / INR (length x) * (one / INR (length x))
+                            + ((- (one + one) * (one / INR (length x)) * mean x) * ci
+                               + (mean x * mean x) * (ci * ci)))
+                 _ (fun ci _ => _)) @ _); [ring_paths |].
+    rewrite list_sum_map_plus, list_sum_map_plus, list_sum_map_const,
+      list_sum_map_mult_l, list_sum_map_mult_l, length_list_map,
+      (list_map_id idmap _ (fun _ _ => idpath)).
+    fold (ols_slope_weights x).
+    rewrite ols_slope_weights_sum, ols_slope_weights_sum_sq, <- INR_of_nat,
+      sum_sq_regressors.
+    field_lra.
+  Qed.
+End OLSVariance.

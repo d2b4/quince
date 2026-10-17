@@ -27,8 +27,12 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | StatProofBook ID | Quince file | Upstream lines | Quince lines | Port kind |
 | --- | --- | --- | --- | --- |
 | P315 (aicc-mll) | `theories/StatsBook/AiccMll.v` | 24 | 34 | adapted |
+| P370 (anova1-f) | `theories/StatsBook/Anova1F.v` | 58 | 46 | reproved (the per-group decomposition through `list_sum_map_ext`; the non-empty-groups hypothesis dropped) |
+| P377 (anova1-fols) | `theories/StatsBook/Anova1Fols.v` | 79 | 58 | adapted |
+| P369 (anova1-ols) | `theories/StatsBook/Anova1Ols.v` | 56 | 46 | adapted (`rss` over the kernel's `list_map2`; the group step is `MeanMinimizesSse`) |
 | P316 (aicc-aic) | `theories/StatsBook/AiccAic.v` | 141 | 54 | reproved (stated as `Un_cv`; the limit from `Un_cv_inv_INR`, the shift and the limit algebra, no epsilon argument) |
 | P12 (bayes-rule) | `theories/StatsBook/BayesRule.v` | 22 | 28 | mechanical |
+| P4 (bayes-th) | `theories/StatsBook/BayesTh.v` | 63 | 61 | adapted (`joints` and `evidence` over the kernel's `list_map2`; `nth'` with bounds for `nth` with a default) |
 | P303 (bern-varrange) | `theories/StatsBook/BernVarrange.v` | 31 | 113 | adapted |
 | P28 (beta-mome) | `theories/StatsBook/BetaMome.v` | 59 | 58 | adapted (positivity facts as section lets; two theorems for the pair) |
 | P163 (bf-trans) | `theories/StatsBook/BfTrans.v` | 21 | 27 | mechanical |
@@ -62,6 +66,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P105 (logreg-pnlo) | `theories/StatsBook/LogregPnlo.v` | 19 | 30 | adapted (positivity lemmas before `field_lra`) |
 | P53 (mean-lin) | `theories/StatsBook/MeanLin.v` | 25 | 30 | mechanical |
 | P54 (mean-mono) | `theories/StatsBook/MeanMono.v` | 15 | 28 | adapted |
+| (original, no page) | `theories/StatsBook/MeanMinimizesSse.v` | 111 | 31 | adapted (the list lemmas moved to `StatsLibList`) |
 | P469 (mean-mse) | `theories/StatsBook/MeanMse.v` | 31 | 40 | adapted (`Rle_0_sqr` and `Rplus_le_compat_l` for `lra`; the unused variance hypothesis dropped) |
 | P55 (mean-mult) | `theories/StatsBook/MeanMult.v` | 26 | 77 | mechanical |
 | P52 (mean-nonneg) | `theories/StatsBook/MeanNonneg.v` | 15 | 24 | mechanical |
@@ -90,9 +95,11 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P407 (skew-mean) | `theories/StatsBook/SkewMean.v` | 23 | 33 | mechanical |
 | P275 (slr-comp) | `theories/StatsBook/SlrComp.v` | 14 | 23 | mechanical |
 | P279 (slr-corr) | `theories/StatsBook/SlrCorr.v` | 16 | 25 | mechanical |
+| P273 (slr-olsvar) | `theories/StatsBook/SlrOlsvar.v` | 190 | 111 | adapted (a section of positivity facts; the weight sums as lemmas; `list_map2_snd` for `map2_snd_only`) |
 | P444 (snr-mll) | `theories/StatsBook/SnrMll.v` | 17 | 27 | mechanical |
 | P63 (snr-rsq) | `theories/StatsBook/SnrRsq.v` | 23 | 47 | adapted |
 | (shared library) | `theories/StatsBook/StatsLibCov.v` | 16 | 24 | mechanical |
+| (shared library) | `theories/StatsBook/StatsLibList.v` | 163 | 104 | adapted (`mean`, `sse`, the centred sum, the shift and mean decompositions, the one-way ANOVA sums of squares; sums are `Combinatorics/ListSum`'s `list_sum`) |
 | P130 (var-add) | `theories/StatsBook/VarAdd.v` | 17 | 26 | adapted |
 | P124 (var-const) | `theories/StatsBook/VarConst.v` | 14 | 23 | mechanical |
 | P126 (var-inv) | `theories/StatsBook/VarInv.v` | 14 | 23 | mechanical |
@@ -327,6 +334,9 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Hierarchy/AlgebraStructures.v` | 195 | original (structure records for the algebra and ordered-algebra predicates; mechanical) |
 | `theories/Hierarchy/RangeSum.v` | 203 | original (`fold_range`, `sum_range`, `prod_range` over the naturals below n; laws under the monoid, semiring, ring and ordered-ring classes; shapes from Mathlib `Finset.sum_range_*`) |
 | `theories/Combinatorics/ListSum.v` | 113 | original (`fold_list`, `list_sum`, `list_prod` on the kernel's lists; range folds as list folds over `seq`; `sum_fin` over the kernel's `Fin`, with pointwise extension) |
+| `theories/Combinatorics/ListSumMap.v` | 72 | original (sums of mapped lists: extensionality under `InList`; under a semiring the pointwise sum, left and right scalar multiples and the constant map, after Mathlib's `List.sum_map_add`, `List.sum_const`) |
+| `theories/Combinatorics/ListConcat.v` | 61 | original (`list_concat` on the kernel's lists, its `app` and `list_map` laws, the sum of a flattened list under a monoid) |
+| `theories/Combinatorics/ListMap2.v` | 32 | original (two laws of the kernel's `list_map2` with truncating defaults: a second-argument map is a `list_map`, a post-composed function factors out) |
 | `theories/Combinatorics/Permutation.v` | 247 | original (the inductive `Permutation` relation on the kernel's lists, an equivalence; invariance of length, `InList`, `for_all`, `list_map`, concatenation, reversal, and of `fold_list` under `IsCommutativeMonoid`, hence of `list_sum` and `list_prod`; proofs structural so they compute; statement list of Rocq Stdlib `Lists.Permutation`, nothing copied) |
 | `theories/Hierarchy/Power.v` | 151 | original (`npow` under `Mult`, `One`; exponent laws under a monoid, the power of a product under a commutative monoid, `0 ^ (S n) = 0` under a semiring, non-negativity and positivity under the ordered-ring classes; shapes from Mathlib `Monoid.npow` and its `pow_*` lemmas) |
 | `theories/Combinatorics/Binomial.v` | 170 | original (the binomial theorem `binomial_theorem` for `npow (a + b) n` under `IsSemiRing` and a commutative multiplication, by induction through Pascal's rule, which the kernel's `nat_choose` satisfies by computation; the row sum of Pascal's triangle `sum_choose_row`; shape of Mathlib `add_pow`) |

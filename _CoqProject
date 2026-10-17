@@ -199,3 +199,13 @@ theories/StatsBook/BetaMome.v
 theories/StatsBook/GammaMome.v
 theories/StatsBook/WaldMome.v
 theories/StatsBook/AiccAic.v
+theories/Combinatorics/ListConcat.v
+theories/Combinatorics/ListSumMap.v
+theories/StatsBook/StatsLibList.v
+theories/StatsBook/MeanMinimizesSse.v
+theories/StatsBook/BayesTh.v
+theories/StatsBook/Anova1Ols.v
+theories/StatsBook/Anova1F.v
+theories/StatsBook/Anova1Fols.v
+theories/StatsBook/SlrOlsvar.v
+theories/Combinatorics/ListMap2.v

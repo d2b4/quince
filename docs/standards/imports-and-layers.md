@@ -43,7 +43,7 @@ six rows and the last.
 | `Numbers/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Numbers/` |
 | `OrderTheory/` | HoTT, `Hierarchy/`, `OrderTheory/` |
 | `Analysis/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Reals/`, `Analysis/` |
-| `StatsBook/` | HoTT, `Hierarchy/`, `Reals/`, `Analysis/`, `StatsBook/` |
+| `StatsBook/` | HoTT, `Hierarchy/`, `Reals/`, `Combinatorics/`, `Analysis/`, `StatsBook/` |
 | `Experiments/` | anything; nothing imports `Experiments/` |
 
 Add a row when adding a directory. A dependency that would create a
