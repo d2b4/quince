@@ -138,6 +138,7 @@ theories/StatsBook/MeanTot.v
 theories/StatsBook/MomcentFirst.v
 theories/StatsBook/MomcentSecond.v
 theories/StatsBook/MomrawFirst.v
+theories/StatsBook/MomrawSecond.v
 theories/StatsBook/ProbAdd.v
 theories/StatsBook/ProbComp.v
 theories/StatsBook/ProbEmp.v
