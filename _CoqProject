@@ -149,6 +149,7 @@ theories/StatsBook/ProbExc.v
 theories/StatsBook/ProbExh.v
 theories/StatsBook/ProbExh2.v
 theories/StatsBook/ProbInd.v
+theories/StatsBook/ProbMon.v
 theories/StatsBook/ProbRange.v
 theories/StatsBook/ProbTot.v
 theories/StatsBook/StatsLibCov.v

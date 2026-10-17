@@ -68,6 +68,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P249 (prob-exh) | `theories/StatsBook/ProbExh.v` | 21 | 30 | mechanical |
 | P319 (prob-exh2) | `theories/StatsBook/ProbExh2.v` | 14 | 23 | mechanical |
 | P241 (prob-ind) | `theories/StatsBook/ProbInd.v` | 25 | 36 | adapted |
+| P243 (prob-mon) | `theories/StatsBook/ProbMon.v` | 16 | 24 | adapted |
 | P246 (prob-range) | `theories/StatsBook/ProbRange.v` | 16 | 30 | adapted |
 | P248 (prob-tot) | `theories/StatsBook/ProbTot.v` | 14 | 22 | mechanical |
 | (shared library) | `theories/StatsBook/StatsLibCov.v` | 16 | 24 | mechanical |
