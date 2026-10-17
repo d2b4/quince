@@ -12,7 +12,7 @@
 
     Contents:
     1. Halves
-    2. [Un_cv]; constants, extensionality, shifts
+    2. [Un_cv]; constants, extensionality, shifts (by [k] and by one)
     3. Uniqueness of the limit
 
     Layer: Analysis.
@@ -85,6 +85,19 @@ Proof.
   refine (Trunc_rec _ (Hu eps Heps)). intros [N HN]. apply tr. exists (N + k)%nat. intros n Hn.
   refine (Rlt_rewrite_l (ap (fun i => Rdist (u i) l) _) (HN (n - k)%nat (leq_moveL_nV k Hn))).
   exact (nat_add_sub_l_cancel (leq_trans (leq_add_l k N) Hn)).
+Qed.
+
+Definition nat_add_1 (n : nat) : (n + 1)%nat = S n
+  := nat_add_succ_r n 0 @ ap S (nat_add_zero_r n).
+
+Lemma Un_cv_shift_S (u : nat -> R) (l : R) : Un_cv u l -> Un_cv (fun n => u (S n)) l.
+Proof.
+  intro Hu. exact (Un_cv_ext _ _ _ (fun n => ap u (nat_add_1 n)) (Un_cv_shift u l 1 Hu)).
+Qed.
+
+Lemma Un_cv_unshift_S (u : nat -> R) (l : R) : Un_cv (fun n => u (S n)) l -> Un_cv u l.
+Proof.
+  intro Hu. exact (Un_cv_unshift u l 1 (Un_cv_ext _ _ _ (fun n => ap u (nat_add_1 n)^) Hu)).
 Qed.
 
 (** * 3. Uniqueness of the limit *)

@@ -2,11 +2,14 @@
 -arg -noinit
 -arg -indices-matter
 theories/Analysis/Exp.v
+theories/Analysis/GeometricSeries.v
 theories/Analysis/LimitAlgebra.v
 theories/Analysis/LimitOrder.v
 theories/Analysis/Ln.v
+theories/Analysis/PowLimit.v
 theories/Analysis/Rpower.v
 theories/Analysis/Sequences.v
+theories/Analysis/Series.v
 theories/Analysis/Sqrt.v
 theories/Combinatorics/Binomial.v
 theories/Combinatorics/BoundedSearch.v

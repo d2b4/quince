@@ -283,7 +283,10 @@ absolute value and distance on the axiomatic reals, with Rocq Stdlib's
 `LimitOrder.v` (2026-10-17) are convergent sequences and the algebra,
 order and Archimedean limits, with Stdlib's `Rseries.v`, `SeqProp.v`
 and `Rlimit.v` as statement lists only and the truncated existential
-in place of `exists`. `Analysis/` (2026-10-17) stubs the exponential and the
+in place of `exists`; `Analysis/Series.v`, `PowLimit.v` and
+`GeometricSeries.v` (2026-10-17) are series, the vanishing of powers
+below one and the geometric series, with Stdlib's `Rfunctions.v`,
+`PartSum.v` and `Rseries.v` as statement lists only. `Analysis/` (2026-10-17) stubs the exponential and the
 logarithm with six axioms, the textbook properties from which Rocq
 Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
 statistics line uses; the lemma names follow Stdlib's, nothing is
@@ -323,7 +326,7 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Reals/Axioms.v` | 248 | original (since 2026-10-17 one structure axiom, `IsArchimedeanField R`, and eight for the type and operations; the laws of Stdlib's `Raxioms.v` are projections under Stdlib's names) |
 | `theories/Reals/Order.v` | 68 | original |
 | `theories/Reals/Inequalities.v` | 243 | original (positivity and cancellation lemmas, opposites, two-sided addition and right multiplication, after Stdlib's RIneq names) |
-| `theories/Reals/Pow.v` | 48 | original (since 2026-10-17 a facade: `pow` is `Hierarchy/Power`'s `npow` at `R`, the Rocq Stdlib `Rfunctions` names projections; before that a recursion of its own) |
+| `theories/Reals/Pow.v` | 103 | original (since 2026-10-17 a facade: `pow` is `Hierarchy/Power`'s `npow` at `R`, the Rocq Stdlib `Rfunctions` names projections; then `pow_mult_distrib`, `pow_abs`, `pow_incr`, `pow_R1_Rle` and Bernoulli's inequality `pow_bernoulli`) |
 | `theories/Reals/MinMax.v` | 172 | original (`Rmax`, `Rmin` by `Rle_lt_dec`; bounds, selection, commutativity, least upper bound and greatest lower bound in both senses, opposites, the bound of a `fold_range Rmax`; Stdlib `Rbasic_fun` names) |
 | `theories/Reals/Abs.v` | 139 | original (`Rabs` by the sign; value on each sign, non-negativity, `Rle_abs`, `Rabs_Ropp`, `Rabs_minus_sym`, the bounds `Rabs_def1`, `Rabs_def2`, `Rabs_le`, positivity off zero, `Rabs_eq_0`, idempotence; Stdlib `Rbasic_fun` names) |
 | `theories/Reals/AbsTriangle.v` | 74 | original (`Rabs_mult`, `Rabs_triang`, `Rabs_triang_inv`, `Rabs_triang_inv2`; Stdlib `Rbasic_fun` names) |
@@ -333,7 +336,10 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Analysis/Ln.v` | 121 | original (stub: two axioms; the rest derived) |
 | `theories/Analysis/Rpower.v` | 53 | original (defined as exp (y * ln x)) |
 | `theories/Analysis/Sqrt.v` | 70 | original (defined by cases on trichotomy) |
-| `theories/Analysis/Sequences.v` | 114 | original (`Un_cv` with the truncated existential, a proposition under Funext; constants, extensionality, shifts both ways, `cond_eq`, `UL_sequence`; halves; Stdlib `Rseries`, `SeqProp` names) |
+| `theories/Analysis/Sequences.v` | 127 | original (`Un_cv` with the truncated existential, a proposition under Funext; constants, extensionality, shifts both ways and by one, `cond_eq`, `UL_sequence`; halves; Stdlib `Rseries`, `SeqProp` names) |
 | `theories/Analysis/LimitAlgebra.v` | 121 | original (`CV_plus`, `CV_opp`, `CV_minus`, `cv_cvabs`, `CV_scal`, `Un_cv_bounded`, `CV_mult`; Stdlib `SeqProp` names) |
 | `theories/Analysis/LimitOrder.v` | 76 | original (`Un_cv_le` and its constant forms, `Un_cv_squeeze`, `Un_cv_inv_INR`; Stdlib `SeqProp`, `Rlimit` shapes) |
+| `theories/Analysis/Series.v` | 94 | original (`infinite_sum` as `Un_cv` of `sum_f_R0`; uniqueness, sums, scalars, opposites, differences, non-negativity, termwise comparison of sums, the terms tend to zero; Stdlib `Rfunctions`, `PartSum` names) |
+| `theories/Analysis/PowLimit.v` | 89 | original (`pow_lt_1_zero` as `Un_cv`: a positive base below one through `a (1 + h) = 1`, Bernoulli's inequality and the squeeze against `/ h * / INR (S n)`; the general base through its absolute value; Stdlib `Rfunctions` name) |
+| `theories/Analysis/GeometricSeries.v` | 60 | original (`GP_finite`, `GP_sum` off `x = 1`, `GP_infinite` for `Rabs x < 1`; Stdlib `Rfunctions`, `PartSum` (`tech3`), `Rseries` names) |
 | `theories/Reals/Ring.v` | 180 | original (axiom-free since 2026-10-17: `Req` by decidable cases) |
