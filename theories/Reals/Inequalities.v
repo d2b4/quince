@@ -92,9 +92,7 @@ Defined.
 
 Lemma Rmult_lt_0_compat (x y : R) : 0 < x -> 0 < y -> 0 < x * y.
 Proof.
-  intros Hx Hy. pose proof (Rmult_lt_compat_l x 0 y Hx Hy) as H.
-  assert (p : x * 0 = 0) by ring_paths.
-  exact (Rlt_rewrite_l p H).
+  intros Hx Hy. refine (Rlt_rewrite_l _ (Rmult_lt_compat_l x 0 y Hx Hy)). ring_paths.
 Defined.
 
 Lemma Rmult_lt_reg_l (x y z : R) : 0 < x -> x * y < x * z -> y < z.
@@ -240,4 +238,10 @@ Lemma Rmult_lt_compat_r (x y z : R) : 0 < x -> y < z -> y * x < z * x.
 Proof.
   intros Hx H.
   refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rmult_lt_compat_l x y z Hx H))); ring_paths.
+Qed.
+
+Lemma Rle_0_sqr (x : R) : 0 ≤ x * x.
+Proof.
+  destruct (Rle_lt_dec 0 x) as [H | H]; [exact (Rmult_le_pos x x H H) | left].
+  refine (Rlt_rewrite_r _ (Rmult_lt_0_compat _ _ (Ropp_lt_0 x H) (Ropp_lt_0 x H))). ring_paths.
 Qed.

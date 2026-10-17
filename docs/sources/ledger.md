@@ -27,8 +27,10 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | StatProofBook ID | Quince file | Upstream lines | Quince lines | Port kind |
 | --- | --- | --- | --- | --- |
 | P315 (aicc-mll) | `theories/StatsBook/AiccMll.v` | 24 | 34 | adapted |
+| P316 (aicc-aic) | `theories/StatsBook/AiccAic.v` | 141 | 54 | reproved (stated as `Un_cv`; the limit from `Un_cv_inv_INR`, the shift and the limit algebra, no epsilon argument) |
 | P12 (bayes-rule) | `theories/StatsBook/BayesRule.v` | 22 | 28 | mechanical |
 | P303 (bern-varrange) | `theories/StatsBook/BernVarrange.v` | 31 | 113 | adapted |
+| P28 (beta-mome) | `theories/StatsBook/BetaMome.v` | 59 | 58 | adapted (positivity facts as section lets; two theorems for the pair) |
 | P163 (bf-trans) | `theories/StatsBook/BfTrans.v` | 21 | 27 | mechanical |
 | P143 (bma-der) | `theories/StatsBook/BmaDer.v` | 15 | 32 | adapted |
 | P67 (bma-lme) | `theories/StatsBook/BmaLme.v` | 18 | 30 | mechanical |
@@ -45,10 +47,13 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P352 (cov-var) | `theories/StatsBook/CovVar.v` | 14 | 23 | mechanical |
 | P472 (corr-ind) | `theories/StatsBook/CorrInd.v` | 18 | 28 | mechanical |
 | P300 (corr-range) | `theories/StatsBook/CorrRange.v` | 16 | 66 | adapted |
+| P299 (corrsamp-z) | `theories/StatsBook/CorrZ.v` | 26 | 35 | mechanical |
 | P21 (dmi-jce) | `theories/StatsBook/DmiJce.v` | 17 | 31 | adapted |
 | P19 (dmi-mce) | `theories/StatsBook/DmiMce.v` | 17 | 27 | mechanical |
 | P20 (dmi-mje) | `theories/StatsBook/DmiMje.v` | 16 | 24 | mechanical |
+| P443 (fstat-mll) | `theories/StatsBook/FstatMll.v` | 17 | 27 | mechanical |
 | P442 (fstat-rsq) | `theories/StatsBook/FstatRsq.v` | 23 | 41 | adapted |
+| (original, no page) | `theories/StatsBook/GammaMome.v` | 45 | 50 | adapted (the Gamma companion of P28; positivity facts as section lets; two theorems for the pair) |
 | P470 (ind-self) | `theories/StatsBook/IndSelf.v` | 23 | 32 | adapted |
 | P137 (lbf-der) | `theories/StatsBook/LbfDer.v` | 23 | 34 | adapted (`ln_div` in place of `ln_mult`, `ln_Rinv` and `ring`) |
 | P64 (lbf-lme) | `theories/StatsBook/LbfLme.v` | 22 | 33 | adapted (`ln_div`) |
@@ -57,6 +62,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P105 (logreg-pnlo) | `theories/StatsBook/LogregPnlo.v` | 19 | 30 | adapted (positivity lemmas before `field_lra`) |
 | P53 (mean-lin) | `theories/StatsBook/MeanLin.v` | 25 | 30 | mechanical |
 | P54 (mean-mono) | `theories/StatsBook/MeanMono.v` | 15 | 28 | adapted |
+| P469 (mean-mse) | `theories/StatsBook/MeanMse.v` | 31 | 40 | adapted (`Rle_0_sqr` and `Rplus_le_compat_l` for `lra`; the unused variance hypothesis dropped) |
 | P55 (mean-mult) | `theories/StatsBook/MeanMult.v` | 26 | 77 | mechanical |
 | P52 (mean-nonneg) | `theories/StatsBook/MeanNonneg.v` | 15 | 24 | mechanical |
 | P291 (mean-tot) | `theories/StatsBook/MeanTot.v` | 15 | 24 | mechanical |
@@ -79,10 +85,12 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P243 (prob-mon) | `theories/StatsBook/ProbMon.v` | 16 | 24 | adapted |
 | P246 (prob-range) | `theories/StatsBook/ProbRange.v` | 16 | 30 | adapted |
 | P248 (prob-tot) | `theories/StatsBook/ProbTot.v` | 14 | 22 | mechanical |
+| P14 (rsq-mll) | `theories/StatsBook/RsqMll.v` | 16 | 25 | mechanical |
 | P440 (rsq-resvar) | `theories/StatsBook/RsqResvar.v` | 25 | 31 | mechanical |
 | P407 (skew-mean) | `theories/StatsBook/SkewMean.v` | 23 | 33 | mechanical |
 | P275 (slr-comp) | `theories/StatsBook/SlrComp.v` | 14 | 23 | mechanical |
 | P279 (slr-corr) | `theories/StatsBook/SlrCorr.v` | 16 | 25 | mechanical |
+| P444 (snr-mll) | `theories/StatsBook/SnrMll.v` | 17 | 27 | mechanical |
 | P63 (snr-rsq) | `theories/StatsBook/SnrRsq.v` | 23 | 47 | adapted |
 | (shared library) | `theories/StatsBook/StatsLibCov.v` | 16 | 24 | mechanical |
 | P130 (var-add) | `theories/StatsBook/VarAdd.v` | 17 | 26 | adapted |
@@ -94,6 +102,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P127 (var-scal) | `theories/StatsBook/VarScal.v` | 14 | 22 | mechanical |
 | P128 (var-sum) | `theories/StatsBook/VarSum.v` | 15 | 24 | mechanical |
 | P292 (var-tot) | `theories/StatsBook/VarTot.v` | 19 | 27 | mechanical |
+| P423 (wald-mome) | `theories/StatsBook/WaldMome.v` | 26 | 46 | adapted (positivity facts as section lets) |
 
 The port-kind column was set by a text heuristic: a proof body that
 uses order lemmas, `Req` rewriting, `transport`, or case analysis is
@@ -333,7 +342,7 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Experiments/SpecEquiv.v` | 171 | original |
 | `theories/Reals/Axioms.v` | 248 | original (since 2026-10-17 one structure axiom, `IsArchimedeanField R`, and eight for the type and operations; the laws of Stdlib's `Raxioms.v` are projections under Stdlib's names) |
 | `theories/Reals/Order.v` | 68 | original |
-| `theories/Reals/Inequalities.v` | 243 | original (positivity and cancellation lemmas, opposites, two-sided addition and right multiplication, after Stdlib's RIneq names) |
+| `theories/Reals/Inequalities.v` | 247 | original (positivity and cancellation lemmas, opposites, two-sided addition and right multiplication, the non-negative square, after Stdlib's RIneq names) |
 | `theories/Reals/Pow.v` | 103 | original (since 2026-10-17 a facade: `pow` is `Hierarchy/Power`'s `npow` at `R`, the Rocq Stdlib `Rfunctions` names projections; then `pow_mult_distrib`, `pow_abs`, `pow_incr`, `pow_R1_Rle` and Bernoulli's inequality `pow_bernoulli`) |
 | `theories/Reals/MinMax.v` | 172 | original (`Rmax`, `Rmin` by `Rle_lt_dec`; bounds, selection, commutativity, least upper bound and greatest lower bound in both senses, opposites, the bound of a `fold_range Rmax`; Stdlib `Rbasic_fun` names) |
 | `theories/Reals/Abs.v` | 139 | original (`Rabs` by the sign; value on each sign, non-negativity, `Rle_abs`, `Rabs_Ropp`, `Rabs_minus_sym`, the bounds `Rabs_def1`, `Rabs_def2`, `Rabs_le`, positivity off zero, `Rabs_eq_0`, idempotence; Stdlib `Rbasic_fun` names) |

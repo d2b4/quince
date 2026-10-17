@@ -190,3 +190,12 @@ theories/StatsBook/PmpLbf.v
 theories/StatsBook/PmpLme.v
 theories/StatsBook/LogregLonp.v
 theories/StatsBook/LogregPnlo.v
+theories/StatsBook/FstatMll.v
+theories/StatsBook/RsqMll.v
+theories/StatsBook/SnrMll.v
+theories/StatsBook/CorrZ.v
+theories/StatsBook/MeanMse.v
+theories/StatsBook/BetaMome.v
+theories/StatsBook/GammaMome.v
+theories/StatsBook/WaldMome.v
+theories/StatsBook/AiccAic.v
