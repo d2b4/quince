@@ -40,6 +40,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P158 (cov-ind) | `theories/StatsBook/CovInd.v` | 15 | 28 | mechanical |
 | P118 (cov-mean) | `theories/StatsBook/CovMean.v` | 21 | 30 | mechanical |
 | P353 (cov-symm) | `theories/StatsBook/CovSymm.v` | 14 | 22 | mechanical |
+| P293 (cov-tot) | `theories/StatsBook/CovTot.v` | 23 | 31 | mechanical |
 | P352 (cov-var) | `theories/StatsBook/CovVar.v` | 14 | 23 | mechanical |
 | P472 (corr-ind) | `theories/StatsBook/CorrInd.v` | 18 | 28 | mechanical |
 | P300 (corr-range) | `theories/StatsBook/CorrRange.v` | 16 | 66 | adapted |
