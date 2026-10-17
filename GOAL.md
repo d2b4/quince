@@ -15,33 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-- Node: section 1, "Algebra predicates: semigroup, monoid, group,
-  abelian group, semiring, ring, commutative ring, integral domain,
-  field, decidable field"; the next absent node in map order whose
-  prerequisites (the operation classes, apartness) are present.
-- State: absent. `Reals/Axioms` states the field laws of `R` directly
-  (node 5's work, next).
-- Files: `theories/Hierarchy/Monoid.v` (`IsSemiGroup`,
-  `IsCommutativeSemiGroup`, `IsMonoid`, `IsCommutativeMonoid`,
-  `IsGroup`, `IsAbGroup` over explicit operations, since a ring's
-  carrier has two of each; cancellation and uniqueness of inverses),
-  `theories/Hierarchy/Ring.v` (`IsSemiRing`, `IsRing`,
-  `IsCommutativeRing`, `IsIntegralDomain` over the operation classes;
-  a ring is a semiring), `theories/Hierarchy/Field.v` (`IsField` over
-  `Apart` and the total `Inv`, `IsDecField` with `/ 0 = 0`; a
-  decidable field with decidable paths is a field and an integral
-  domain). Each class a proposition; the two-element ring and field
-  as the computing examples. `docs/standards/hierarchy.md` records the
-  explicit-operation convention.
-- Sources: Coq-HoTT `Classes.interfaces.abstract_algebra` (the
-  `upper_classes` section) at the pinned commit
-  `fd312335d7949eb2b29aa33ad8552d5f49018a32` (gated 2026-10-17);
-  Mathlib's noncommutative semiring and ring, and its `NoZeroDivisors`
-  shape, where the two differ.
-- Why: no coherence defect is unblocked (the kernel line waits on
-  nodes 4 and 5 and on migration step 3), the foundation gaps are
-  blocked (finite sums on Lists, the rationals' order on tooling), so
-  the map's next absent node is taken.
+None in progress.
 
 ## Batch log
 
@@ -112,3 +86,7 @@ One line per landed batch: date, source, files, commit.
   `IsPartialOrder` (OrderTheory/DCPOs, `make_dcpo`, `dcpo_rel`
   typeclass-opaque; ten constructor sites in nine files renamed); no
   stuck proofs. Commit `9e00549`.
+- 2026-10-17: section 1 node 4, algebra predicates, 3 new files
+  (Hierarchy/Monoid, Ring, Field): semigroup through decidable field
+  as propositions, the two-element ring and field as examples; no
+  stuck proofs. Commit `beaeb46`.
