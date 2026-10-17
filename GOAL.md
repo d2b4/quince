@@ -178,3 +178,8 @@ One line per landed batch: date, source, files, commit.
   GeometricSeries) and additions to Reals/Pow and Analysis/Sequences,
   concept-map section 5 series row present, no stuck proofs. Commit
   `af8a784`.
+- 2026-10-17: StatProofBook, 8 new files (BmaLme, LbfDer, LbfLme,
+  LfeLme, PmpLbf, PmpLme, LogregLonp, LogregPnlo), the model-evidence
+  and logistic-regression identities under `exp` and `ln`; concept-map
+  section 6 expectation node split into four rows, second row present;
+  no stuck proofs. Commit `2ed4cba`.
