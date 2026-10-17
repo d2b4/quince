@@ -55,6 +55,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P52 (mean-nonneg) | `theories/StatsBook/MeanNonneg.v` | 15 | 24 | mechanical |
 | P291 (mean-tot) | `theories/StatsBook/MeanTot.v` | 15 | 24 | mechanical |
 | P167 (momcent-1st) | `theories/StatsBook/MomcentFirst.v` | 13 | 22 | mechanical |
+| P173 (momcent-2nd) | `theories/StatsBook/MomcentSecond.v` | 19 | 28 | mechanical |
 | P171 (momraw-1st) | `theories/StatsBook/MomrawFirst.v` | 17 | 26 | mechanical |
 | P247 (prob-add) | `theories/StatsBook/ProbAdd.v` | 15 | 41 | mechanical |
 | P245 (prob-comp) | `theories/StatsBook/ProbComp.v` | 13 | 41 | adapted |

@@ -136,6 +136,7 @@ theories/StatsBook/MeanMult.v
 theories/StatsBook/MeanNonneg.v
 theories/StatsBook/MeanTot.v
 theories/StatsBook/MomcentFirst.v
+theories/StatsBook/MomcentSecond.v
 theories/StatsBook/MomrawFirst.v
 theories/StatsBook/ProbAdd.v
 theories/StatsBook/ProbComp.v
