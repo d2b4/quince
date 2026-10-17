@@ -15,7 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-None in progress.
+(none)
 
 ## Batch log
 
@@ -173,3 +173,8 @@ One line per landed batch: date, source, files, commit.
   scalars, absolute values, boundedness and products, order and
   squeeze, 1/n to 0; bound lemmas added to Dist and MinMax; no stuck
   proofs. Commit `25c190f`.
+- 2026-10-17: original (Stdlib `Rfunctions`, `PartSum`, `Rseries`
+  statement lists), 3 new files (Analysis/Series, PowLimit,
+  GeometricSeries) and additions to Reals/Pow and Analysis/Sequences,
+  concept-map section 5 series row present, no stuck proofs. Commit
+  `af8a784`.
