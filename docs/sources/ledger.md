@@ -59,6 +59,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P171 (momraw-1st) | `theories/StatsBook/MomrawFirst.v` | 17 | 26 | mechanical |
 | P172 (momraw-2nd) | `theories/StatsBook/MomrawSecond.v` | 14 | 24 | mechanical |
 | P5 (mse-bnv) | `theories/StatsBook/MseBnv.v` | 21 | 30 | mechanical |
+| P74 (pmp-bf) | `theories/StatsBook/PmpBf.v` | 18 | 27 | mechanical |
 | P247 (prob-add) | `theories/StatsBook/ProbAdd.v` | 15 | 41 | mechanical |
 | P245 (prob-comp) | `theories/StatsBook/ProbComp.v` | 13 | 41 | adapted |
 | P244 (prob-emp) | `theories/StatsBook/ProbEmp.v` | 15 | 34 | mechanical |

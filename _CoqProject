@@ -140,6 +140,7 @@ theories/StatsBook/MomcentSecond.v
 theories/StatsBook/MomrawFirst.v
 theories/StatsBook/MomrawSecond.v
 theories/StatsBook/MseBnv.v
+theories/StatsBook/PmpBf.v
 theories/StatsBook/ProbAdd.v
 theories/StatsBook/ProbComp.v
 theories/StatsBook/ProbEmp.v
