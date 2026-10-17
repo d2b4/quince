@@ -12,7 +12,7 @@ standard and must be refounded before the node grows), **absent**.
 Order within a section is the intended build order; later nodes depend
 on earlier ones.
 
-Last revised 2026-10-17, when section 1 (operation classes, lattice, order, algebra and ordered-algebra predicates, structure records), section 2's naturals and section 5's transcendental stubs landed and section 3's partial-order and DCPO records were refounded; defect list revised the same day. Revise the
+Last revised 2026-10-17, when section 1 (operation classes, lattice, order, algebra and ordered-algebra predicates, structure records), section 2's naturals and integers and section 5's transcendental stubs landed and section 3's partial-order and DCPO records were refounded; defect list revised the same day. Revise the
 map when a node changes state, not on a schedule.
 
 ## 0. Kernel (imported, not built)
@@ -37,7 +37,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Node | State | Sources |
 | --- | --- | --- |
 | Natural numbers as the initial semiring; order, distance, bounded search | present | Quince `Numbers/Nat` (instances on the kernel's `Spaces.Nat`, initiality of `of_nat`, distance), `Combinatorics/BoundedSearch`; re-proved from Coq-HoTT `Classes.implementations.peano_naturals`, `Classes.theory.naturals` |
-| Integers as a quotient of pairs; ring and order | absent | Coq-HoTT `Classes.implementations.natpair_integers` (re-prove) |
+| Integers; ring and order | present | Quince `Numbers/Int` (the kernel's `Spaces.Int` as a commutative ring and integral domain), `IntOrder` (strictly ordered ring, total order, trichotomy); statement list from Coq-HoTT `Classes.implementations.natpair_integers`, whose quotient of pairs the kernel's type replaces |
 | Rationals as the field of fractions; order | defect | Quince `Reals/Construction/QOrder` leaves two quotient-respect proofs as axioms; the backlog names the tooling blocker |
 | Reals, axiomatic: Archimedean ordered field | present | Quince `Reals/Axioms` (one structure axiom `IsArchimedeanField R` over section 1, the laws of Rocq Stdlib's `Raxioms` projected from it), `Ring`, `Order` |
 | Reals, constructed: Cauchy completion, agreement with the axioms | absent | HoTT Book chapter 11; Coq-HoTT `Classes.theory.premetric`; UniMath Dedekind reals |
