@@ -15,31 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-- Node: section 1, "Ordered algebra: ordered ring, ordered field,
-  Archimedean field"; partial, the next node in map order; also
-  migration step 2 of `docs/standards/kernel.md`.
-- State: partial. `Reals/Axioms` registers the operation classes but
-  states its twenty-seven laws as separate axioms.
-- Files: `theories/Hierarchy/OrderedRing.v` (`of_nat`,
-  `IsOrderedRing` over `Le`, `IsStrictOrderedRing` over `Le` and `Lt`
-  coupled by x < y iff x ≤ y and not y ≤ x, `IsOrderedField` with
-  decidable trichotomy, `IsArchimedeanField` with the natural numbers
-  cofinal; each a proposition; the order-translation lemmas the reals
-  need) and `theories/Reals/Axioms.v` (the type, its seven operations
-  and one structure axiom `R_archimedean_field : IsArchimedeanField R`,
-  nine axioms in place of twenty-seven; every law Rocq Stdlib's
-  `Raxioms` names becomes a lemma projected from it, with the same
-  name and statement, so no file above changes). `docs/standards/proofs.md`
-  and `docs/standards/kernel.md` updated.
-- Sources: Coq-HoTT `Classes.interfaces.orders` (`SemiRingOrder`,
-  `StrictSemiRingOrder`, `OrderedField`) at the pinned commit
-  `fd312335d7949eb2b29aa33ad8552d5f49018a32` (gated 2026-10-17);
-  Mathlib's `IsOrderedRing`, `IsStrictOrderedRing` and
-  `LinearOrderedField` for the shape where the two differ; the
-  Archimedean property through the natural numbers is original.
-- Why: no coherence defect is unblocked, the foundation gaps are
-  blocked, and this is the map's next node; it is also what the
-  kernel-line defect waits on besides migration step 3.
+None in progress.
 
 ## Batch log
 
@@ -114,3 +90,7 @@ One line per landed batch: date, source, files, commit.
   (Hierarchy/Monoid, Ring, Field): semigroup through decidable field
   as propositions, the two-element ring and field as examples; no
   stuck proofs. Commit `beaeb46`.
+- 2026-10-17: section 1 node 5, ordered algebra, 1 new file
+  (Hierarchy/OrderedRing) and Reals/Axioms refounded on one structure
+  axiom `IsArchimedeanField R` (nine axioms, from twenty-seven); the
+  Stdlib-named laws projected; no stuck proofs. Commit `41c8924`.
