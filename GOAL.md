@@ -15,26 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-- Node: section 2, "Integers as a quotient of pairs; ring and order";
-  absent, the next node in map order, prerequisites (the ring, order
-  and ordered-ring predicates, the kernel's `Spaces.Int`) present.
-- State: absent. The kernel has `Int` with its ring laws and no
-  order; the map's "quotient of pairs" is Coq-HoTT's construction,
-  which the kernel line makes a duplicate of the kernel's `Int`, so
-  the node lands on the kernel's type.
-- Files: `theories/Numbers/Int.v` (operation-class instances for
-  `Int`; `IsCommutativeRing Int` and `IsIntegralDomain Int` from the
-  kernel's laws; the order x ≤ y := y - x is non-negative and
-  x < y := y - x is positive, with `IsStrictOrderedRing Int`,
-  `IsTotalOrder Int`, `IsStrictOrder Int`, trichotomy, and the tight
-  apartness of decidable paths; `of_nat` into `Int` is the kernel's
-  `int_of_nat`).
-- Sources: Coq-HoTT `Classes.implementations.natpair_integers` at the
-  pinned commit `fd312335d7949eb2b29aa33ad8552d5f49018a32` (gated
-  2026-10-17), for the statement list of the ring order; the proofs
-  are the kernel's `Spaces.Int` lemmas, re-stated on the hierarchy.
-- Why: no coherence defect is unblocked, the foundation gaps are
-  blocked, so section 2's next absent node is taken.
+None in progress.
 
 ## Batch log
 
@@ -121,3 +102,7 @@ One line per landed batch: date, source, files, commit.
   file (Numbers/Nat) and the `Numbers/` layer; semiring, orders,
   apartness, initiality of `of_nat`, distance; no stuck proofs.
   Commit `a79d544`.
+- 2026-10-17: section 2 node 2, the integers on the hierarchy, 2 new
+  files (Numbers/Int, IntOrder): commutative ring, integral domain,
+  strictly ordered ring with trichotomy; no stuck proofs. Commit
+  `4a991a4`.
