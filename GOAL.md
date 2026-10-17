@@ -67,3 +67,8 @@ One line per landed batch: date, source, files, commit.
   HPropLattice, Complement, DistributiveLattice, BooleanAlgebra,
   Exponential, Heyting), Bool and HProp instances, no stuck proofs.
   Commit `747db3f`.
+- 2026-10-17: section 5 transcendental stubs, original, 6 files
+  (Reals/Inequalities, Reals/Pow, Analysis/Exp, Ln, Rpower, Sqrt): exp
+  and ln stubbed with six axioms, the identities the statistics line
+  uses derived, sqrt, pow and Rpower defined; no stuck proofs. Commit
+  `COMMIT`.

@@ -12,7 +12,7 @@ standard and must be refounded before the node grows), **absent**.
 Order within a section is the intended build order; later nodes depend
 on earlier ones.
 
-Last revised 2026-10-17, when section 1's operation classes and lattice predicates landed; defect list revised the same day. Revise the
+Last revised 2026-10-17, when section 1's operation classes and lattice predicates and section 5's transcendental stubs landed; defect list revised the same day. Revise the
 map when a node changes state, not on a schedule.
 
 ## 0. Kernel (imported, not built)
@@ -72,7 +72,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 
 | Node | State | Sources |
 | --- | --- | --- |
-| Transcendental functions as axiomatic stubs: `exp`, `ln`, `sqrt`, `pow`, with the identities the statistics line needs | absent | Blocks section 6. Rocq Stdlib `Rtrigo`, `Rpower` for the statement list |
+| Transcendental functions as axiomatic stubs: `exp`, `ln`, `sqrt`, `pow`, with the identities the statistics line needs | present | Quince `Analysis/Exp` (four axioms), `Ln` (two), `Rpower` and `Sqrt` (defined from them), `Reals/Pow` and `Reals/Inequalities`; Rocq Stdlib `Exp_prop`, `Rpower`, `R_sqrt` gave the statement list |
 | Sequences, limits, series over the reals | absent | Coquelicot for the Stdlib shapes; HoTT Book chapter 11 |
 | Derivatives | absent | Coquelicot |
 

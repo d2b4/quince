@@ -12,6 +12,8 @@ AXIOM_FILES=(
     theories/Reals/Axioms.v
     theories/Reals/Ring.v
     theories/Reals/Construction/QOrder.v
+    theories/Analysis/Exp.v
+    theories/Analysis/Ln.v
 )
 # License names a file header may declare (standards: licensing.md).
 LICENSE_ALLOWED='MIT|CC BY-SA 4\.0|UniMath license|BSD 2-clause'
@@ -91,18 +93,21 @@ if grep -lE '^From Quince\.Experiments' "${VFILES[@]}" 2>/dev/null; then
 fi
 
 # Layer rule: Hierarchy imports only HoTT; Reals, Combinatorics, OrderTheory
-# import only HoTT, the Stdlib allow-list, Hierarchy, or their own directory.
+# import only HoTT, the Stdlib allow-list, Hierarchy, or their own directory;
+# Analysis may also import Reals.
 for f in "${VFILES[@]}"; do
     case "$f" in
         theories/Hierarchy/*) own=Hierarchy ;;
         theories/Reals/*) own=Reals ;;
         theories/Combinatorics/*) own=Combinatorics ;;
         theories/OrderTheory/*) own=OrderTheory ;;
+        theories/Analysis/*) own=Analysis ;;
         *) continue ;;
     esac
     while IFS= read -r line; do
         dir=$(sed -E 's/^From Quince\.([A-Za-z]+).*/\1/' <<<"$line")
         [ "$dir" = "$own" ] || [ "$dir" = Hierarchy ] ||
+            { [ "$own" = Analysis ] && [ "$dir" = Reals ]; } ||
             report "$f (layer $own) imports from Quince.$dir"
     done < <(grep -E '^From Quince\.' "$f" || true)
 done

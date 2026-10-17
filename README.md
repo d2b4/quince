@@ -41,6 +41,7 @@ source. The exact versions live in `quince.opam` and `quince.opam.locked`.
 | --- | --- | --- |
 | `theories/Hierarchy/` | Operation classes (`Le`, `Meet`, `Plus`, ...), their notations, and the lattice tower from semilattices through Boolean and Heyting algebras | Coq-HoTT `Classes` (re-proved), UniMath |
 | `theories/Reals/` | Axiomatic Archimedean ordered field, ring/field tactic bridge, order lemmas, partial constructive rationals | Original, following Rocq Stdlib's axiomatization |
+| `theories/Analysis/` | Exponential and logarithm as axiomatic stubs (six axioms), real powers and square roots defined from them | Original, statement list from Rocq Stdlib |
 | `theories/StatsBook/` | 27 elementary probability and statistics theorems | StatProofBook |
 | `theories/Combinatorics/` | Graph paths, equivalence-relation closure, bounded search | UniMath |
 | `theories/OrderTheory/` | Preorders, directed sets, DCPOs and the way-below relation | UniMath |

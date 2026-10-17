@@ -211,7 +211,12 @@ Coq-HoTT's law classes. The line counts below are from after that change.
 No upstream proof. `Reals/Axioms.v` follows the shape of Rocq Stdlib's
 `Raxioms.v` (an Archimedean ordered field declared axiomatically) but is
 written fresh against Coq-HoTT, its operations registered as instances
-of the `Hierarchy` classes; `Ring.v` and `Order.v` are new.
+of the `Hierarchy` classes; `Ring.v`, `Order.v`, `Inequalities.v` and
+`Pow.v` are new. `Analysis/` (2026-10-17) stubs the exponential and the
+logarithm with six axioms, the textbook properties from which Rocq
+Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
+statistics line uses; the lemma names follow Stdlib's, nothing is
+copied, and `sqrt`, `pow` and `Rpower` are definitions.
 `Experiments/SpecEquiv.v` is a demonstration written for the HoTT
 experiment. `Reals/Construction/` is an unfinished attempt at
 constructive rationals using Coq-HoTT's `natpair_integers` and
@@ -226,4 +231,10 @@ constructive rationals using Coq-HoTT's `natpair_integers` and
 | `theories/Reals/Construction/QOrder.v` | 174 | original |
 | `theories/Reals/Construction/Rationals.v` | 75 | original |
 | `theories/Reals/Order.v` | 68 | original |
+| `theories/Reals/Inequalities.v` | 176 | original (positivity and cancellation lemmas, after Stdlib's RIneq names) |
+| `theories/Reals/Pow.v` | 66 | original (natural-number powers by recursion) |
+| `theories/Analysis/Exp.v` | 119 | original (stub: four axioms; the rest derived) |
+| `theories/Analysis/Ln.v` | 121 | original (stub: two axioms; the rest derived) |
+| `theories/Analysis/Rpower.v` | 53 | original (defined as exp (y * ln x)) |
+| `theories/Analysis/Sqrt.v` | 70 | original (defined by cases on trichotomy) |
 | `theories/Reals/Ring.v` | 153 | original |

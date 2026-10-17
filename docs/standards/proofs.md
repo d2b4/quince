@@ -14,13 +14,16 @@ an `hProp` ends in `Qed` unless something must reduce through it.
 
 **Equality goals over the reals** use `ring_paths` and `field_paths`
 from `theories/Reals/Ring.v`; inequalities use the lemmas in
-`theories/Reals/Order.v`. Do not call Stdlib's `lra`; it cannot see the
-axiomatic `R`.
+`theories/Reals/Order.v` and `theories/Reals/Inequalities.v`. Do not
+call Stdlib's `lra`; it cannot see the axiomatic `R`.
 
 **Axioms** are allowed only in files named in the allow-list in
 `scripts/check_standards.sh`, today `Reals/Axioms.v` (the Archimedean
-ordered field, 27 axioms), `Reals/Ring.v` (`Req_paths`, one axiom), and
-`Reals/Construction/QOrder.v` (two deferred quotient-respect proofs).
+ordered field, 27 axioms), `Reals/Ring.v` (`Req_paths`, one axiom),
+`Reals/Construction/QOrder.v` (two deferred quotient-respect proofs),
+`Analysis/Exp.v` (the exponential and three of its laws, four axioms)
+and `Analysis/Ln.v` (the logarithm and its inversion of the
+exponential, two axioms).
 Adding an axiom anywhere means editing that list and the docstring that
 counts them. Every theorem's assumption set should be reproducible with
 `Print Assumptions`.

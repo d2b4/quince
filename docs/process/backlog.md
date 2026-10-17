@@ -10,8 +10,8 @@ maintain status columns.
 - 2026-10-16: `theories/Reals/Construction/QOrder.v` leaves two
   quotient-respect proofs as axioms; the rationals' order is the
   blocker for a constructive `R`.
-- 2026-10-16: Foundation gaps that block further StatProofBook ports:
-  finite sums over lists, `ln`/`exp`/`sqrt`/`pow` as axiomatic stubs.
+- 2026-10-16: Foundation gap that blocks further StatProofBook ports:
+  finite sums over lists (the transcendental stubs landed 2026-10-17).
 - 2026-10-16: Port the remaining StatProofBook ring/field proofs (about
   85 Stdlib proofs kept outside the repository, judged mechanical by the
   original experiment).

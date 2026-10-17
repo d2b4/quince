@@ -1,6 +1,10 @@
 -Q theories Quince
 -arg -noinit
 -arg -indices-matter
+theories/Analysis/Exp.v
+theories/Analysis/Ln.v
+theories/Analysis/Rpower.v
+theories/Analysis/Sqrt.v
 theories/Combinatorics/BoundedSearch.v
 theories/Combinatorics/DecSet.v
 theories/Combinatorics/EquivRelClosure.v
@@ -69,7 +73,9 @@ theories/Reals/Axioms.v
 theories/Reals/Construction/Cauchy.v
 theories/Reals/Construction/QOrder.v
 theories/Reals/Construction/Rationals.v
+theories/Reals/Inequalities.v
 theories/Reals/Order.v
+theories/Reals/Pow.v
 theories/Reals/Ring.v
 theories/Smoke.v
 theories/StatsBook/BfTrans.v

@@ -33,7 +33,7 @@ Stdlib module, first add it here with the reason, then to the script.
 ## Layer order
 
 Lower layers never import higher ones. The script enforces the first
-four rows and the last.
+five rows and the last.
 
 | Layer (directory) | May import from |
 | --- | --- |
@@ -41,7 +41,8 @@ four rows and the last.
 | `Reals/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Reals/` |
 | `Combinatorics/` | HoTT, `Hierarchy/`, `Combinatorics/` |
 | `OrderTheory/` | HoTT, `Hierarchy/`, `OrderTheory/` |
-| `StatsBook/` | HoTT, `Hierarchy/`, `Reals/`, `StatsBook/` |
+| `Analysis/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Reals/`, `Analysis/` |
+| `StatsBook/` | HoTT, `Hierarchy/`, `Reals/`, `Analysis/`, `StatsBook/` |
 | `Experiments/` | anything; nothing imports `Experiments/` |
 
 Add a row when adding a directory. A dependency that would create a

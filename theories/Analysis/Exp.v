@@ -1,0 +1,119 @@
+(** The exponential function as an axiomatic stub: a function R -> R
+    with exp 0 = 1, exp (x + y) = exp x * exp y and 1 + x ≤ exp x.
+    Positivity, monotonicity, injectivity and exp (- x) = / exp x are
+    derived.
+
+    Original. The axioms are the three textbook properties from which
+    the rest follows; the lemma names follow Rocq Stdlib's Exp_prop.v
+    and Rpower.v where one exists, nothing is copied. Nothing computes:
+    [exp] is an axiom, so the examples are instances of the laws.
+
+    Layer: Analysis.
+    Dependencies: Reals Axioms, Ring, Order, Inequalities, Hierarchy
+    Operations and Notations, HoTT Basics, Types.
+
+    License: MIT (this repository's LICENSE). *)
+
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Stdlib Require Import Setoid Morphisms Ring Field.
+Local Open Scope hierarchy_scope.
+
+(** * The stub: four axioms *)
+
+Axiom exp : R -> R.
+Axiom exp_0 : exp 0 = 1.
+Axiom exp_plus : forall x y : R, exp (x + y) = exp x * exp y.
+Axiom exp_ineq1_le : forall x : R, 1 + x ≤ exp x.
+
+Example exp_double (x : R) : exp (x + x) = exp x * exp x := exp_plus x x.
+
+(** * Positivity *)
+
+Lemma exp_mult_opp (x : R) : exp x * exp (- x) = 1.
+Proof.
+  assert (p : x + - x = 0) by ring_paths.
+  exact ((exp_plus x (- x))^ @ ap exp p @ exp_0).
+Defined.
+
+Lemma exp_ne_0 (x : R) : exp x <> 0.
+Proof.
+  intro H.
+  assert (p : exp x * exp (- x) = 0) by (rewrite H; ring_paths).
+  exact (R1_neq_R0 ((exp_mult_opp x)^ @ p)).
+Defined.
+
+Lemma exp_half (x : R) : exp x = exp (x / 2) * exp (x / 2).
+Proof.
+  assert (p : x = x / 2 + x / 2).
+  { pose proof Rlt_0_2. field_lra. }
+  exact (ap exp p @ exp_plus _ _).
+Defined.
+
+Lemma exp_pos (x : R) : 0 < exp x.
+Proof.
+  refine (Rlt_rewrite_r (exp_half x)^ _).
+  exact (Rsqr_pos _ (exp_ne_0 (x / 2))).
+Defined.
+
+Example exp_0_pos : 0 < exp 0 := exp_pos 0.
+
+(** * The inverse *)
+
+Lemma exp_Ropp (x : R) : exp (- x) = / exp x.
+Proof.
+  pose proof (exp_pos x) as H.
+  assert (p : exp (- x) = / exp x * (exp x * exp (- x))) by field_lra.
+  exact (p @ ap (mult (/ exp x)) (exp_mult_opp x) @ Rmult_1_r _).
+Defined.
+
+(** * Monotonicity and injectivity *)
+
+Lemma exp_increasing (x y : R) : x < y -> exp x < exp y.
+Proof.
+  intro H.
+  assert (p : exp y = exp x * exp (y - x)).
+  { assert (q : y = x + (y - x)) by ring_paths.
+    exact (ap exp q @ exp_plus _ _). }
+  refine (Rlt_rewrite_r p^ _).
+  refine (Rlt_rewrite_l (Rmult_1_r (exp x)) _).
+  apply (Rmult_lt_compat_l (exp x) 1 (exp (y - x)) (exp_pos x)).
+  exact (Rlt_le_trans 1 (1 + (y - x)) (exp (y - x))
+           (Rlt_plus_pos 1 (y - x) (Rlt_minus_pos x y H))
+           (exp_ineq1_le (y - x))).
+Defined.
+
+Lemma exp_le (x y : R) : x ≤ y -> exp x ≤ exp y.
+Proof.
+  intros [H | H].
+  - left. exact (exp_increasing x y H).
+  - right. exact (ap exp H).
+Defined.
+
+Lemma exp_lt_inv (x y : R) : exp x < exp y -> x < y.
+Proof.
+  intro H.
+  destruct (Rlt_trichotomy x y) as [[Hlt | Heq] | Hgt].
+  - exact Hlt.
+  - destruct Heq. exact (Empty_rec (Rlt_irrefl _ H)).
+  - exact (Empty_rec (Rlt_asym _ _ H (exp_increasing y x Hgt))).
+Defined.
+
+Lemma exp_le_inv (x y : R) : exp x ≤ exp y -> x ≤ y.
+Proof.
+  intros [H | H].
+  - left. exact (exp_lt_inv x y H).
+  - destruct (Rlt_trichotomy x y) as [[Hlt | Heq] | Hgt].
+    + left. exact Hlt.
+    + right. exact Heq.
+    + exact (Empty_rec (Rlt_irrefl _
+               (Rlt_rewrite_r H (exp_increasing y x Hgt)))).
+Defined.
+
+Lemma exp_inv (x y : R) : exp x = exp y -> x = y.
+Proof.
+  intro H. apply Rle_antisym.
+  - exact (exp_le_inv x y (inr H)).
+  - exact (exp_le_inv y x (inr H^)).
+Defined.
