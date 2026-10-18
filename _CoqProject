@@ -23,6 +23,7 @@ theories/Analysis/IntegralAdditive.v
 theories/Analysis/IntegralContinuous.v
 theories/Analysis/IntegralDerivative.v
 theories/Analysis/IntegralLinear.v
+theories/Analysis/IntegrationRules.v
 theories/Analysis/IntermediateValue.v
 theories/Analysis/IntervalCover.v
 theories/Analysis/LimitAlgebra.v

@@ -401,7 +401,9 @@ have no statement list. `Analysis/IntermediateValue.v` and
 the continuous inverse of a continuous strictly increasing function,
 with Stdlib's `Rsqrt_def.v` (`IVT`) and `Ranalysis5.v` as statement
 lists only; Stdlib bisects, Quince takes the least upper bound, and
-neither file needs `ExcludedMiddle`. `Analysis/` (2026-10-17) stubs the exponential and the
+neither file needs `ExcludedMiddle`. `Analysis/IntegrationRules.v`
+(2026-10-18) is integration by parts and by substitution, with Stdlib's
+`RiemannInt.v` and `NewtonInt.v` as statement lists only. `Analysis/` (2026-10-17) stubs the exponential and the
 logarithm with six axioms, the textbook properties from which Rocq
 Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
 statistics line uses; the lemma names follow Stdlib's, nothing is
@@ -523,4 +525,5 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Analysis/ImproperExp.v` | 109 | original (`exp_decay`, its derivative and primitive; under `ExcludedMiddle`, `RiemannInt_exp_decay` by `FTC_Riemann`, `exp_decay_small`, `improper_exp_decay`) |
 | `theories/Analysis/IntermediateValue.v` | 137 | original (`ivt_zero` by the least upper bound of the points where `f ≤ 0`, `ivt_value`, `ivt_value_rev`; no `ExcludedMiddle`) |
 | `theories/Analysis/MonotoneInverse.v` | 175 | original (`strict_incr_on`, order reflection and injectivity; `finv` through `ivt_value` after clamping, `f_finv`, `finv_f`, `finv_incr`, `finv_continuous` at interior points by a bracket) |
+| `theories/Analysis/IntegrationRules.v` | 123 | original (under `ExcludedMiddle`: `RiemannInt_by_parts` by the product rule and `FTC_Riemann`, its form for continuous derivatives; `RiemannInt_substitution` by the chain rule into the oriented `primitive`, and over `[phi a, phi b]`) |
 | `theories/Reals/Ring.v` | 180 | original (axiom-free since 2026-10-17: `Req` by decidable cases) |
