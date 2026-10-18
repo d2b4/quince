@@ -15,7 +15,33 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-(none)
+Plan: section 7 node "Equivalences of categories: fully faithful and
+essentially surjective functors, adjoint equivalences, and between
+univalent categories equivalence is equality", absent. The node needs
+about 2000 upstream lines across four UniMath modules, so it is split
+in the map: (a) fully faithful and essentially surjective functors and
+adjoint equivalences, with a fully faithful, essentially surjective
+functor out of a univalent category an adjoint equivalence; (b)
+isomorphisms of precategories and, under Univalence, equivalence as
+equality. This batch is (a). Files: Categories/FullyFaithful.v
+(functors on isomorphisms; fully faithful functors, the inverse on
+morphisms, its identity and composition laws, reflection of
+isomorphisms; essentially and split essentially surjective functors),
+Categories/Equivalence.v (the record of an adjoint equivalence: a right
+adjoint whose unit and counit are isomorphisms; the identity; the
+functor of one is fully faithful and split essentially surjective),
+Categories/EquivalenceFromFF.v (out of a univalent category the
+preimages of an object up to isomorphism under a fully faithful
+functor form a proposition, so essential surjectivity splits; a fully
+faithful, split essentially surjective functor is an adjoint
+equivalence, the inverse built on objects from the splitting).
+Sources: UniMath CategoryTheory.Core.Functors (fully faithful
+functors, `functor_on_z_iso`), Equivalences.Core,
+Equivalences.FullyFaithful, at the ledger's pinned commit
+5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94. Why: section 6's remaining
+nodes are blocked (sections 11 and 13), and this is the next absent
+node in map order, its prerequisites (functors, isomorphisms,
+univalence, adjunctions) present.
 
 ## Batch log
 

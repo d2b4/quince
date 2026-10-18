@@ -18,7 +18,7 @@ checked out: a session writes the statements from that reference and
 proves them fresh, as the HoTT Book rows of section 2 did. Such a node is
 not blocked for want of a checkout.
 
-Last revised 2026-10-17. Revise the map when a node changes state, not
+Last revised 2026-10-18. Revise the map when a node changes state, not
 on a schedule: update this date and the node's row, and record what
 changed in the batch log in `GOAL.md`, not here.
 
@@ -151,7 +151,8 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Adjunctions | present | Quince `Categories/Adjunction` (unit, counit, triangle identities, the hom-set equivalence, the identity adjunction); UniMath `CategoryTheory.Adjunctions.Core` |
 | Terminal and initial objects, binary products and coproducts | present | Quince `Categories/Terminal`, `BinProduct` (sets as examples); UniMath `CategoryTheory.Limits.Terminal`, `Initial`, `BinProducts`, `BinCoproducts` |
 | Limits and colimits of diagrams: graphs, diagrams, cones, limits and colimits, equalizers and pullbacks | present | Quince `Categories/Diagram`, `Equalizer` (equalizers and pullbacks of sets); UniMath `CategoryTheory.Limits.Graphs`, `Equalizers`, `Pullbacks` |
-| Equivalences of categories: fully faithful and essentially surjective functors, adjoint equivalences, and between univalent categories equivalence is equality | absent | UniMath `CategoryTheory.Equivalences.*`, `catiso`, `CategoryEquality` |
+| Equivalences of categories (a): fully faithful and essentially surjective functors, adjoint equivalences; a fully faithful, essentially surjective functor out of a univalent category is an adjoint equivalence | present | Quince `Categories/FullyFaithful` (`functor_on_iso`, `fully_faithful`, `ff_inv`, `ff_reflect_iso`, `essentially_surjective`, `split_essentially_surjective`), `Equivalence` (`AdjEquivalence`, `identity_adj_equivalence`, `ae_fully_faithful`, `ae_split_essentially_surjective`), `EquivalenceFromFF` (`ishprop_preimage`, `rad`, `rad_adj_equivalence`, `ff_essentially_surjective_adj_equivalence`); UniMath `CategoryTheory.Core.Functors`, `Equivalences.Core`, `Equivalences.FullyFaithful`, reproved onto records; split from the equivalences node 2026-10-18 |
+| Equivalences of categories (b): isomorphisms of precategories; under Univalence, paths between precategories are isomorphisms, and between univalent categories adjoint equivalences are paths | absent | UniMath `CategoryTheory.catiso`, `CategoryEquality`, `Equivalences.Core` (`adj_equiv_of_cats_is_weq_of_objects`); needs (a) |
 | Slice, coslice and comma categories | absent | UniMath `CategoryTheory.slicecat`, `coslicecat`, `CommaCategories` |
 | Monads, their algebras, the Kleisli category, and the monad of an adjunction | absent | UniMath `CategoryTheory.Monads.Monads`, `MonadAlgebras`, `KleisliCategory` |
 | Exponentials and cartesian closed categories; sets cartesian closed | absent | UniMath `CategoryTheory.Exponentials`, `Limits.*` |

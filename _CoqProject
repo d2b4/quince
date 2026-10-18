@@ -357,3 +357,6 @@ theories/Categories/Terminal.v
 theories/Categories/BinProduct.v
 theories/Categories/Diagram.v
 theories/Categories/Equalizer.v
+theories/Categories/FullyFaithful.v
+theories/Categories/Equivalence.v
+theories/Categories/EquivalenceFromFF.v
