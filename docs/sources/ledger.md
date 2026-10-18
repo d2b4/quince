@@ -406,7 +406,13 @@ neither file needs `ExcludedMiddle`. `Analysis/IntegrationRules.v`
 `RiemannInt.v` and `NewtonInt.v` as statement lists only.
 `Analysis/TaylorPoly.v` and `Taylor.v` (2026-10-18) are Taylor
 polynomials and the Lagrange remainder, with Spivak's *Calculus* as the
-statement list only. `Analysis/` (2026-10-17) stubs the exponential and the
+statement list only. `Analysis/AbsoluteSeries.v`, `RatioTest.v`,
+`Radius.v` and `CauchyProduct.v` (2026-10-18) are absolute
+convergence, the ratio test, the radius of convergence and Mertens'
+theorem, with Stdlib's `Rseries.v`, `PartSum.v`, `Alembert.v`,
+`PSeries_reg.v` and `Cauchy_prod.v` as statement lists only; Stdlib
+proves the Cauchy product for two absolutely convergent series, Quince
+for one. `Analysis/` (2026-10-17) stubs the exponential and the
 logarithm with six axioms, the textbook properties from which Rocq
 Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
 statistics line uses; the lemma names follow Stdlib's, nothing is
@@ -531,4 +537,8 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Analysis/IntegrationRules.v` | 123 | original (under `ExcludedMiddle`: `RiemannInt_by_parts` by the product rule and `FTC_Riemann`, its form for continuous derivatives; `RiemannInt_substitution` by the chain rule into the oriented `primitive`, and over `[phi a, phi b]`) |
 | `theories/Analysis/TaylorPoly.v` | 132 | original (`Rfact` from the kernel's `factorial`, `derivs_upto`, `taylor_term`, `taylor`, `taylor_centre`, `derivable_pt_lim_pow_sub`, `derivable_pt_lim_taylor`: the derivative in the centre telescopes to `D (S n) t (x - t)^n / n!`) |
 | `theories/Analysis/Taylor.v` | 119 | original (under `ExcludedMiddle`: `taylor_K`, `taylor_aux` and its derivative, `taylor_lagrange` by Rolle on the auxiliary function, for `a < x`) |
+| `theories/Analysis/AbsoluteSeries.v` | 149 | original (`cv_cauchy`; `block_sum` and `sum_f_R0_block`, `Rabs_sum_range_le`, `partial_sums_dist_le`; the comparison test `sum_cv_compare` through the Cauchy criterion, `sum_cv_abs`, `sum_abs_le`; the geometric series absolutely) |
+| `theories/Analysis/RatioTest.v` | 146 | original (`sum_term_le`; `ratio_geometric_bound` with `ratio_const` covering the first terms, `ratio_cauchy`, `ratio_test_bound`; the limit form `ratio_test` with `k = (L + 1) / 2`) |
+| `theories/Analysis/Radius.v` | 118 | original (`ps_bounded`, `radius_set`; Abel's lemma `abel_lemma`, `abel_cv`; `ps_cv_bounded`; `is_radius`, `radius_exists` by completeness, `radius_outside`, `radius_inside` under `ExcludedMiddle`) |
+| `theories/Analysis/CauchyProduct.v` | 160 | original (`cauchy_coef`, `cauchy_reindex`, `cauchy_defect_sum`, `cauchy_defect_cv` by a split at an index, Mertens' `cauchy_product`) |
 | `theories/Reals/Ring.v` | 180 | original (axiom-free since 2026-10-17: `Req` by decidable cases) |

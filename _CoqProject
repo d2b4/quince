@@ -1,7 +1,9 @@
 -Q theories Quince
 -arg -noinit
 -arg -indices-matter
+theories/Analysis/AbsoluteSeries.v
 theories/Analysis/CauchyComplete.v
+theories/Analysis/CauchyProduct.v
 theories/Analysis/ChainRule.v
 theories/Analysis/Continuity.v
 theories/Analysis/DarbouxAlgebra.v
@@ -31,10 +33,12 @@ theories/Analysis/LimitOrder.v
 theories/Analysis/Ln.v
 theories/Analysis/LnDerivative.v
 theories/Analysis/MeanValue.v
-theories/Analysis/MonotoneInverse.v
 theories/Analysis/MonotoneConvergence.v
+theories/Analysis/MonotoneInverse.v
 theories/Analysis/PowLimit.v
 theories/Analysis/Primitive.v
+theories/Analysis/Radius.v
+theories/Analysis/RatioTest.v
 theories/Analysis/Rolle.v
 theories/Analysis/Rpower.v
 theories/Analysis/Sequences.v
