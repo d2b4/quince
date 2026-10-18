@@ -92,6 +92,19 @@ described in the library paper [Bauer et al. 2017]. The kernel line
 sits where it does because of this implementation technique, not
 because of the mathematics.
 
+Verified implementations of type theory are out of scope. McTT, a
+typechecker for Martin-Löf type theory proved sound and complete in Rocq
+and extracted to OCaml [Gaulin Hu Jang 2024], was assessed on 2026-10-17
+and not ported. Three reasons. It fills no node of the concept map. It
+uses nothing that homotopy type theory provides. And its model of a
+universe hierarchy needs an impredicative `Prop`: the relation for each
+universe level quantifies over all relations, so in `Type` the
+construction rises one universe per level. Porting it would mean either
+a second foundation in the tree or `PropResizing` as a hypothesis on
+every downstream theorem. A treatment of syntax native to homotopy type
+theory would use the quotient inductive-inductive types above, which
+Rocq cannot express directly.
+
 ## 4. Synthetic homotopy theory
 
 Synthetic homotopy theory proves classical results of homotopy theory
@@ -300,6 +313,7 @@ arXiv's record.
 - **[de Jong et al. 2023]** de Jong, T., Kraus, N., Nordvall Forsberg, F., Xu, C. (2023). Set-theoretic and type-theoretic ordinals coincide. *LICS 2023*.
 - **[de Jong et al. 2025]** de Jong, T., Kraus, N., Nordvall Forsberg, F., Xu, C. (2025). Ordinal exponentiation in homotopy type theory. *LICS 2025*, DOI 10.1109/LICS65433.2025.00027. Distinguished paper. arXiv:2501.14542 (later versions titled "Constructive ordinal exponentiation"). †
 - **[Escardó 2019]** Escardó, M. H. (2019). Introduction to univalent foundations of mathematics with Agda. arXiv:1911.00580. Maintained at https://www.cs.bham.ac.uk/~mhe/HoTT-UF-in-Agda-Lecture-Notes/
+- **[Gaulin Hu Jang 2024]** Gaulin, A., Hu, J., Jang, J. (2024). McTT: a verified, runnable typechecker for Martin-Löf type theory. Software, MIT license, CompLogic group, McGill University. https://github.com/Beluga-lang/McTT, read at commit `2643df3` (2026-08-05). Authors and title taken from the repository's `mctt.opam` and `README.md` on 2026-10-17; no paper checked.
 - **[Gilbert 2017]** Gilbert, G. (2017). Formalising real numbers in homotopy type theory. *CPP 2017*.
 - **[Gilbert et al. 2019]** Gilbert, G., Cockx, J., Sozeau, M., Tabareau, N. (2019). Definitional proof-irrelevance without K. *Proceedings of the ACM on Programming Languages* 3(POPL).
 - **[Gross Chlipala Spivak 2014]** Gross, J., Chlipala, A., Spivak, D. I. (2014). Experience implementing a performant category-theory library in Coq. *ITP 2014*, LNCS 8558. arXiv:1401.7694.
