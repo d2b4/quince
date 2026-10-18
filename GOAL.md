@@ -15,18 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-Plan: section 6 node "Differential entropy (a): the continuous uniform,
-`ln (b - a)`, and the exponential, `1 - ln λ`", absent. Files:
-Analysis/ImproperAlgebra.v (whole-line improper integrals respect
-pointwise equality, sums and scalar multiples), Probability/
-DiffEntropy.v (`xlogx` with 0 ln 0 = 0; the differential entropy of a
-density as the improper integral of - f ln f; the uniform density on
-[a, b] has entropy ln (b - a), the integrand being constant on the
-interval; the exponential density of rate λ has entropy 1 - ln λ, its
-integrand being λ x f (x) - ln λ f (x), from its mean and total mass).
-Sources: original; Cover and Thomas, Elements of Information Theory,
-chapter 8, for the statements only. Why: the next absent node in map
-order, its prerequisite (densities) now present.
+(none)
 
 ## Batch log
 
@@ -465,3 +454,9 @@ One line per landed batch: date, source, files, commit.
   expectations; uniform mean (a + b) / 2 and variance (b - a)² / 12;
   exponential cdf 1 - exp (- λ x), mean 1 / λ, variance 1 / λ²);
   section 6 densities present; no stuck proofs. Commit `dc888c4`.
+- 2026-10-18: differential entropy (a). Analysis/ImproperAlgebra
+  (whole-line improper integrals under pointwise equality, sums and
+  scalars) and Probability/DiffEntropy (`xlogx`, `is_diff_entropy`;
+  `uniform_entropy`: ln (b - a); `exponential_entropy`: 1 - ln λ);
+  Cover and Thomas chapter 8 for the statements; section 6
+  differential entropy (a) present; no stuck proofs. Commit `52f7bac`.
