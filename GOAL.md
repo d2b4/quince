@@ -584,3 +584,11 @@ One line per landed batch: date, source, files, commit.
   `grouphom_sum_fin`), Cyclic (`multiples`, `cyclic`, `cyclic_in`,
   `cyclic_generated`, `cyclic_rec`); section 9 row present; no stuck
   proofs. Commit `6abcdfc`.
+- 2026-10-18: zero objects, monics and epis, kernels and cokernels
+  (section 7, additive and abelian (a); the node split into (a)-(e)).
+  ZeroObject (`IsZero`, `ZeroObject`, `zero_arrow`, its composition
+  laws, `zero_arrows_agree`, `iso_zero`, `unit_zero`), MonicEpi
+  (`IsMonic`, `IsEpi`, composites, cancellation, isomorphisms,
+  `ismonic_hset`), Kernel (`IsKernel`, `Kernel`, `ker_in`,
+  `ismonic_ker_arrow`, `iso_kernel`, `kernel_id`), Cokernel (the duals);
+  section 7 row (a) present; no stuck proofs. Commit `6e3cb69`.
