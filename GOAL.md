@@ -283,3 +283,8 @@ One line per landed batch: date, source, files, commit.
   `ExcludedMiddle`, `interval_cover` and the extreme value theorem;
   section 5 mean-value row split, extreme values present; no stuck
   proofs. Commit `83b076b`.
+- 2026-10-17: original (Stdlib `Rolle`, `MVT` statement lists), 2 new
+  files (Analysis/Rolle, MeanValue): derivatives at local extrema,
+  Rolle, the mean value theorem, monotonicity and constancy from the
+  derivative, under `ExcludedMiddle`; section 5 complete; no stuck
+  proofs. Commit `7e651f7`.
