@@ -43,3 +43,18 @@ maintain status columns.
   (`Numbers/CutsField`, `CutsComplete`), but nothing yet states the
   model as one record matching `Reals/Axioms` and `Reals/Completeness`
   field by field. Add that statement when a consumer needs it.
+- 2026-10-17: Planning found no gap that can be started after section 5
+  was completed (the exp and ln derivatives and integration (a) to (e)).
+  Section 6 "Differential entropy and continuous information measures"
+  has its prerequisites but no readable source: the StatProofBook route
+  (Rocq Stdlib proofs kept outside the repository) contains no proof
+  about continuous distributions, and no read-only checkout of the
+  StatProofBook pages at the pinned commit is available to a session.
+  To unblock it, either provide that checkout or re-source the row as
+  original (textbook statements) and split it: the continuous uniform
+  (`ln (b - a)`), the exponential (`1 - ln λ`, which needs
+  `∫ x exp (- λ x)` over [0, ∞) by `FTC_Riemann`), and the normal,
+  which needs a Gaussian-integral row in section 5 first. Section 2's
+  linear arithmetic procedure stays blocked (no source; see the line
+  above) and section 6's measure-theoretic probability stays long-run
+  (no measure-theory node in the map).
