@@ -326,3 +326,8 @@ One line per landed batch: date, source, files, commit.
   refinements, `RiemannInt` by completeness, `continuity_implies_RiemannInt`
   under `ExcludedMiddle`; section 5 integration (b) present; no stuck
   proofs. Commit `50a2126`.
+- 2026-10-17: original (Stdlib `RiemannInt` statement list), 4 new
+  files (Analysis/DarbouxAlgebra, DarbouxPlus, IntegralLinear,
+  IntegralAdditive): linearity, monotonicity, min/max bounds,
+  integrability on adjacent and sub-intervals, Chasles; section 5
+  integration (c) present; no stuck proofs. Commit `57a6ee8`.
