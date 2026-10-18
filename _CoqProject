@@ -219,3 +219,8 @@ theories/StatsBook/BernPmf.v
 theories/StatsBook/BernMean.v
 theories/StatsBook/BernVar.v
 theories/StatsBook/DuniPmf.v
+theories/StatsBook/StatsLibBin.v
+theories/StatsBook/BinPmf.v
+theories/StatsBook/BinMean.v
+theories/StatsBook/BinVar.v
+theories/StatsBook/BinVarrange.v

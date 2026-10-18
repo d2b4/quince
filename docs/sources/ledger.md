@@ -40,6 +40,10 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P301 (bern-var) | `theories/StatsBook/BernVar.v` | 13 | 20 | mechanical |
 | P303 (bern-varrange) | `theories/StatsBook/BernVarrange.v` | 31 | 113 | adapted |
 | P28 (beta-mome) | `theories/StatsBook/BetaMome.v` | 59 | 58 | adapted (positivity facts as section lets; two theorems for the pair) |
+| P23 (bin-mean) | `theories/StatsBook/BinMean.v` | 13 | 20 | mechanical |
+| P97 (bin-pmf) | `theories/StatsBook/BinPmf.v` | 18 | 24 | adapted (the two bounds on p as separate hypotheses) |
+| P302 (bin-var) | `theories/StatsBook/BinVar.v` | 13 | 20 | mechanical |
+| P304 (bin-varrange) | `theories/StatsBook/BinVarrange.v` | 36 | 31 | adapted (stated of `Var_disc` through `bin_var` rather than a separate definition) |
 | P163 (bf-trans) | `theories/StatsBook/BfTrans.v` | 21 | 27 | mechanical |
 | P143 (bma-der) | `theories/StatsBook/BmaDer.v` | 15 | 32 | adapted |
 | P67 (bma-lme) | `theories/StatsBook/BmaLme.v` | 18 | 30 | mechanical |
@@ -110,6 +114,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | (shared library) | `theories/StatsBook/Anova2Means.v` | 65 | 94 | reproved (the cell, row, column and grand means of indexed data and the four mean identities; for the Stdlib `StatsLibANOVA.v`) |
 | (shared library) | `theories/StatsBook/StatsLibPMF.v` | 115 | 114 | adapted (`E_disc`, `Var_disc` over `Reals/Sum`'s `sum_f_R0`; the variance centred by linearity) |
 | (shared library) | `theories/StatsBook/StatsLibBern.v` | 32 | 46 | adapted (`bern_pmf` over `Reals/Pow`, `H_bern` over `Analysis/Ln`, computing examples) |
+| (shared library) | `theories/StatsBook/StatsLibBin.v` | 147 | 154 | reproved (`C` is `INR` of the kernel's `nat_choose`, not a quotient of factorials; absorption by Pascal's rule and induction; the sum by `Combinatorics/Binomial`'s `binomial_theorem`; mean, factorial moment and variance in the upstream shape without the bound on p) |
 | P130 (var-add) | `theories/StatsBook/VarAdd.v` | 17 | 26 | adapted |
 | P124 (var-const) | `theories/StatsBook/VarConst.v` | 14 | 23 | mechanical |
 | P126 (var-inv) | `theories/StatsBook/VarInv.v` | 14 | 23 | mechanical |
