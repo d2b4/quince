@@ -452,3 +452,8 @@ theories/Algebra/PolyRing.v
 theories/Algebra/PolyEval.v
 theories/Algebra/PolyDegree.v
 theories/Algebra/PolyDivision.v
+theories/Algebra/UAlgebra.v
+theories/Algebra/UAHom.v
+theories/Algebra/UATerm.v
+theories/Algebra/UATermSet.v
+theories/Algebra/UATermRec.v

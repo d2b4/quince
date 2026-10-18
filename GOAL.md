@@ -15,7 +15,26 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-(none)
+Plan: section 9 node "Universal algebra: signatures with finite
+arities, algebras, homomorphisms, term algebras and their universal
+property", absent; split on 2026-10-18 from the universal algebra row,
+whose second half (congruences, quotients, subalgebras, isomorphism
+theorems) is the next batch. Files: Algebra/UAlgebra.v (multi-sorted
+signatures whose symbols have finite arities, operations, algebras on
+families of sets, paths of algebras), Algebra/UAHom.v (homomorphisms,
+identity, composition and its laws, paths of homomorphisms),
+Algebra/UATerm.v (terms over a family of variables, their induction
+principle, and the extension of a family of relations to terms, an
+equivalence relation when the family is one), Algebra/UATermSet.v
+(terms form sets, the variables and operations are injective, the term
+algebra), Algebra/UATermRec.v (the homomorphism determined by values
+on variables, and the universal property: homomorphisms out of the
+term algebra are equivalent to maps on variables). Sources: Coq-HoTT
+`Algebra.Universal.Algebra`, `Homomorphism`, `TermAlgebra` at fd31233,
+restated to finite arities (`Fin n`) as in Coq-HoTT's
+`Classes.interfaces.ua_algebra`, so that quotient algebras exist
+without choice in the next batch. Why: the next absent node in map
+order; its prerequisites (sets, quotients, finite types) are present.
 
 ## Batch log
 
