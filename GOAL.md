@@ -15,18 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-Plan: section 6 node "Kullback-Leibler divergence between densities and
-its non-negativity", absent. Files: Analysis/ImproperAlgebra.v (gains
-`improper_le`: a function below another has the smaller improper
-integral over the line), Probability/DensityKL.v (the integrand
-f ln (f / g) with 0 ln 0 = 0; the divergence of one density from
-another as its improper integral; it vanishes from a density to itself;
-Gibbs' inequality, non-negativity when the second density is positive,
-from ln y ≤ y - 1 giving f ln (f / g) ≥ f - g; the divergence between
-exponential densities of rates λ and μ, ln (λ / μ) + μ / λ - 1).
-Sources: original; Cover and Thomas, Elements of Information Theory,
-chapter 8, for the statements only. Why: the next absent node in map
-order, its prerequisites (densities, `ln_le_sub1`) present.
+(none)
 
 ## Batch log
 
@@ -479,3 +468,8 @@ One line per landed batch: date, source, files, commit.
   NormalEntropy (`normal_entropy`: ln (2 π e σ²) / 2); Cover and Thomas
   chapter 8 for the statements; section 6 differential entropy (b)
   present; no stuck proofs. Commit `5922e1b`.
+- 2026-10-18: KL between densities. Analysis/ImproperAlgebra gains
+  `improper_le`; Probability/DensityKL (`kl_integrand`, `is_kl`,
+  `kl_self`, `kl_nonneg` by Gibbs' inequality, `exponential_kl`:
+  ln (λ / μ) + μ / λ - 1); Cover and Thomas chapter 8 for the
+  statements; section 6 KL row present; no stuck proofs. Commit `43d1614`.
