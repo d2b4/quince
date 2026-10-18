@@ -15,7 +15,22 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-(none)
+- Node: section 11 "Gaussian elimination (c): back substitution; an
+  upper triangular matrix with non-zero diagonal is invertible; a
+  square matrix with a one-sided inverse is invertible; every square
+  matrix is decidably invertible", absent.
+- Files: LinearAlgebra/BackSubstitution.v (`is_upper_triangular`,
+  `diagonal_nonzero`, `back_sub` by recursion on the size,
+  `back_sub_spec`, `back_sub_unique`, `upper_triangular_inverse`),
+  LinearAlgebra/Invertible.v (a square pivoted matrix with all its
+  pivots is upper triangular with non-zero diagonal, otherwise it has a
+  zero row and no right inverse; `matrix_invertible_dec`;
+  `right_inverse_invertible`, `left_inverse_invertible`).
+- Sources: UniMath `Algebra.GaussianElimination.Corollaries` (Daniel
+  Skantz, commit `5ed6c6b7`) for the statements; the recursion peeling
+  the last row and column, and the zero-row argument, are original.
+- Why: the next absent node of section 11 in map order; (b) landed in
+  the previous batch.
 
 ## Batch log
 
