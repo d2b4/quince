@@ -40,6 +40,8 @@ theories/Analysis/Rpower.v
 theories/Analysis/Sequences.v
 theories/Analysis/Series.v
 theories/Analysis/Sqrt.v
+theories/Analysis/Taylor.v
+theories/Analysis/TaylorPoly.v
 theories/Analysis/UniformContinuity.v
 theories/Combinatorics/Binomial.v
 theories/Combinatorics/BoundedSearch.v
