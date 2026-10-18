@@ -495,3 +495,5 @@ theories/NumberTheory/WilsonResidues.v
 theories/NumberTheory/Wilson.v
 theories/NumberTheory/IntCRT.v
 theories/NumberTheory/IntModCRT.v
+theories/LinearAlgebra/VectorSpace.v
+theories/LinearAlgebra/LinearMap.v

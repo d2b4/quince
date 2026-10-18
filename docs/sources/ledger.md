@@ -580,6 +580,17 @@ only. The Chinese remainder theorem for the integers (`IntCRT`,
 `IntModCRT`) specialises section 9's `ChineseRemainder`; its round
 trips are checked on least residues, so no Univalence is assumed.
 
+`LinearAlgebra/` (2026-10-18) starts on section 9's free modules and
+matrices: vectors over a field are `fvec`, with no second type.
+`VectorSpace` gives the span as the image of the combination map,
+linear independence, the standard basis and cancellation of a non-zero
+scalar; `LinearMap` gives the equivalence of matrices with linear maps
+and invertibility, over any commutative ring. Coq-HoTT's
+`Algebra.Rings.Vector` and `Matrix` (commit `fd312335`) and UniMath's
+`Algebra.Matrix` (commit `5ed6c6b7`) were read for coverage; neither
+states the span, independence or the correspondence with maps, so the
+files are original, with Mathlib's statements as the list only.
+
 | Quince file | Lines | Note |
 | --- | --- | --- |
 | `theories/Smoke.v` | 18 | original |
@@ -771,3 +782,5 @@ trips are checked on least residues, so no Univalence is assumed.
 | `theories/NumberTheory/Wilson.v` | 172 | original (`zmod_inv_unique`, `zmod_inv_inv`, `zmod_square_one` by Euclid's lemma, `zmod_pairs_rest`, `wilson_zmod`, `wilson`; statement from Mathlib `ZMod.wilsons_lemma`) |
 | `theories/NumberTheory/IntCRT.v` | 94 | original, section 9's `ChineseRemainder` specialised (`int_ideal_coprime`, `int_crt_solution` the Bézout combination, `int_crt_solution_l`, `int_crt_solution_r`, `int_chinese_remainder`, `int_chinese_remainder_unique`; the solution computes; statement list from Stdlib `ZArith.Znumtheory`, Mathlib `Int.chineseRemainder`) |
 | `theories/NumberTheory/IntModCRT.v` | 105 | original (`zmod_crt_map`, `isringhom_zmod_crt_map`, `zmod_crt_inv` by least residues, `zmod_crt_inv_map`, `zmod_crt_map_inv`, `zmod_crt_equiv`, `isringhom_zmod_crt_inv`; no Univalence; the inverse computes; statement from Mathlib `ZMod.chineseRemainder`) |
+| `theories/LinearAlgebra/VectorSpace.v` | 170 | original over section 9's `FreeModuleRec` (`span` the image of `fvec_rec`, `issubmodule_span`, `span_in`, `submodule_sum_fin`, `span_least`, `lin_indep`, `fvec_rec_fbasis`, `span_fbasis`, `lin_indep_fbasis`, `scalar_cancel`, `scalar_inj`, `lin_indep_single` over a decidable field, `matrix_col`, `matrix_apply_columns`, `image_matrix_apply`; statement list from Mathlib `Submodule.span`, `LinearIndependent`, `Pi.basisFun`, `Matrix.mulVec`) |
+| `theories/LinearAlgebra/LinearMap.v` | 153 | original over section 9's `MatrixRing` (`ishprop_ismodulehom`, `modulehom_injective`, `lin_indep_injective`, `matrix_of_hom_compose`, `matrix_of_hom_ext`, `equiv_matrix_hom`, `matrix_inverse`, `isequiv_matrix_apply`, `matrix_inverse_of_equiv`, `matrix_invertible_iff`; statement list from Mathlib `LinearMap.toMatrix'`, `Matrix.toLin'_mul`, `LinearMap.ker_eq_bot`) |

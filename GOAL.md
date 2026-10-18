@@ -15,7 +15,27 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-(none)
+- Node: section 11 "Vectors over a field as `Fin n → F`: the vector
+  space, linear maps, matrices as linear maps", absent.
+- Files: LinearAlgebra/VectorSpace.v (vectors over a decidable field
+  are section 9's free module `fvec`; linear combinations, the span as
+  a submodule, linear independence, the standard basis spans and is
+  independent, a non-zero scalar cancels, a matrix applied to a vector
+  is the combination of its columns), LinearAlgebra/LinearMap.v
+  (`IsModuleHom` a proposition; `matrix_of_hom` takes composites to
+  products and the identity to the identity matrix; matrices are
+  equivalent to linear maps; a linear map is injective exactly when its
+  kernel is zero; a square matrix has a two-sided inverse exactly when
+  its linear map is an equivalence).
+- Sources: original over section 9's `Matrix`, `MatrixRing`,
+  `FreeModule`, `FreeModuleRec`; Coq-HoTT `Algebra.Rings.Vector`,
+  `Matrix` (commit `fd312335`) and UniMath `Algebra.Matrix` (commit
+  `5ed6c6b7`) read for coverage; Mathlib `LinearMap.toMatrix'`,
+  `Matrix.toLin'_mul`, `LinearIndependent`, `Submodule.span` for the
+  statement shapes only.
+- Why: the first absent node of section 11, the next unfilled section;
+  section 9's modules and matrices are present, and section 6's
+  regression row waits on section 11.
 
 ## Batch log
 

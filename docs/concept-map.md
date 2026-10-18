@@ -209,7 +209,7 @@ The theory of the structures whose predicates section 1 defines.
 
 | Node | State | Sources |
 | --- | --- | --- |
-| Vectors over a field as `Fin n → F`: the vector space, linear maps, matrices as linear maps | absent | Coq-HoTT `Algebra.Rings.Vector`, `Matrix`; UniMath `Algebra.Matrix`; needs section 9's matrices |
+| Vectors over a field as `Fin n → F`: the vector space, linear maps, matrices as linear maps | present | Quince `LinearAlgebra/VectorSpace` (`span`, `span_least`, `lin_indep`, `span_fbasis`, `lin_indep_fbasis`, `scalar_cancel`, `matrix_col`, `matrix_apply_columns`, `image_matrix_apply`), `LinearMap` (`ishprop_ismodulehom`, `modulehom_injective`, `matrix_of_hom_compose`, `equiv_matrix_hom`, `matrix_inverse`, `matrix_invertible_iff`); vectors are section 9's `fvec`; original, Coq-HoTT `Algebra.Rings.Vector`, `Matrix` and UniMath `Algebra.Matrix` read for coverage |
 | Gaussian elimination over a decidable field: row operations, echelon form, solving linear systems, invertibility; split into sub-nodes before work starts | absent | UniMath `Algebra.GaussianElimination.*` |
 | Determinants: the Leibniz formula, multiplicativity, a matrix invertible exactly when its determinant is non-zero | absent | Original; Mathlib `LinearAlgebra.Matrix.Determinant` for the statement shapes; needs section 9's sign row |
 | Inner products on `R`ⁿ: the dot product, Cauchy-Schwarz, the Euclidean norm, orthogonal projection onto the span of finitely many vectors | absent | Original; textbook statements |
