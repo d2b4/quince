@@ -377,3 +377,9 @@ One line per landed batch: date, source, files, commit.
   closure, K-finite with decidable paths is `Finite` (its `fcard`
   computes), finite choice over `Fin n`, K-finite singletons and unions;
   section 4 K-finite node present; no stuck proofs. Commit `08e41c4`.
+- 2026-10-18: Original, 2 new files (Analysis/IntermediateValue,
+  MonotoneInverse): `ivt_zero` by the least upper bound, `ivt_value`,
+  `ivt_value_rev`; the inverse `finv` of a continuous strictly
+  increasing function, its laws, monotonicity and continuity at interior
+  points; no `ExcludedMiddle`; section 5 IVT node present; no stuck
+  proofs. Commit `91aa114`.
