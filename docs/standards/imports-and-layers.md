@@ -53,6 +53,8 @@ except `StatsBook/`.
 | `Probability/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Measure/`, `Probability/` |
 | `Statistics/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Probability/`, `Statistics/` |
 | `Optimization/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Optimization/` |
+| `MDP/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Topology/`, `Measure/`, `Probability/`, `MDP/` |
+| `Tensor/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Tensor/` |
 | `Experiments/` | anything; nothing imports `Experiments/` |
 
 `Statistics/` and `Optimization/` may import `Algebra/` (since
@@ -60,7 +62,8 @@ except `StatsBook/`.
 `LinearAlgebra/` works over are defined there.
 
 `Analysis/`, and every layer that may import `Analysis/` (`Topology/`,
-`Measure/`, `Probability/`, `Statistics/`, `Optimization/`), may also
+`Measure/`, `Probability/`, `Statistics/`, `Optimization/`, `MDP/`,
+`Tensor/`), may also
 import `Numbers/Linarith` and no other file of `Numbers/` (since
 2026-10-18), so that the tactic `linarith` proves the linear
 inequalities over `R`. `Linarith` depends only on `Hierarchy/`, the
