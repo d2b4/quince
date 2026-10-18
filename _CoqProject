@@ -506,3 +506,5 @@ theories/LinearAlgebra/BackSubstitution.v
 theories/LinearAlgebra/Invertible.v
 theories/LinearAlgebra/Solutions.v
 theories/LinearAlgebra/LinearSystem.v
+theories/LinearAlgebra/PermSum.v
+theories/LinearAlgebra/Determinant.v
