@@ -366,3 +366,8 @@ One line per landed batch: date, source, files, commit.
   `linarith` over any ordered field by reflection to Fourier-Motzkin,
   eighteen `Reals/Inequalities` lemmas re-proved with it; section 2
   linear arithmetic complete; no stuck proofs. Commit `43c42ab`.
+- 2026-10-18: UniMath, 3 new files (Combinatorics/Graph, MetricTree,
+  Numbers/NatTree): pregraphs, `IsGraph`, graph morphisms with laws by
+  computation, `IsMetricTree` with tree induction, the naturals as a
+  metric tree; section 4 graphs present; no stuck proofs. Commit
+  `60c8bcd`.
