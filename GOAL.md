@@ -293,3 +293,7 @@ One line per landed batch: date, source, files, commit.
   (under Univalence) sets univalent; section 7 second row present;
   section 6 differential entropy recorded blocked (no integration
   node); no stuck proofs. Commit `4331074`.
+- 2026-10-17: UniMath, 1 new file (Categories/Yoneda): representable
+  presheaves, `yoneda_lemma`, `yoneda_fully_faithful`; section 7 last
+  node split into three, Yoneda present; no stuck proofs. Commit
+  `21361c5`.
