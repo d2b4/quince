@@ -297,3 +297,7 @@ One line per landed batch: date, source, files, commit.
   presheaves, `yoneda_lemma`, `yoneda_fully_faithful`; section 7 last
   node split into three, Yoneda present; no stuck proofs. Commit
   `21361c5`.
+- 2026-10-17: UniMath, 1 new file (Categories/Adjunction): unit,
+  counit, triangle identities, `adj_hom_equiv`, the identity
+  adjunction; section 7 adjunctions row present; no stuck proofs.
+  Commit `5dabf1e`.
