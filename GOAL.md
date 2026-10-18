@@ -243,3 +243,9 @@ One line per landed batch: date, source, files, commit.
   Q Archimedean, the approximation lemma, addition and negation of
   cuts and the group laws; section 2 row (b) split, (b1) present; no
   stuck proofs. Commit `44430b5`.
+- 2026-10-17: original (HoTT Book 11.2 statements), 5 new files
+  (Numbers/RationalsMinMax, QIntervals, CutsBox, CutsBoxDecide,
+  CutsMult): order and min/max on Q, corner and box-width bounds,
+  `cut_mult` with locatedness through narrow boxes, commutativity,
+  `cut_one`; section 2 row (b2) split, (b2a) present; no stuck proofs.
+  Commit `90d4076`.
