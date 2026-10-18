@@ -20,3 +20,6 @@
 # Editor and tool state
 .claude/settings.local.json
 .vscode/
+
+# Scratch files of the rocq MCP server
+/rocq_mcp_cache_*.v
