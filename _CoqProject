@@ -46,6 +46,10 @@ theories/Combinatorics/EquivRelClosure.v
 theories/Combinatorics/Graph.v
 theories/Combinatorics/GraphPaths.v
 theories/Combinatorics/MetricTree.v
+theories/Combinatorics/FinArith.v
+theories/Combinatorics/KFiniteTypes.v
+theories/Combinatorics/KFiniteDecidable.v
+theories/Combinatorics/KFiniteSubtypes.v
 theories/Combinatorics/ListSum.v
 theories/Combinatorics/Maybe.v
 theories/Combinatorics/Permutation.v
