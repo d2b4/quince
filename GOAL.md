@@ -220,3 +220,9 @@ One line per landed batch: date, source, files, commit.
   continuity, composition, sequential continuity; section 5
   derivatives node split into three, first row present; no stuck
   proofs. Commit `05ab22c`.
+- 2026-10-17: original (Stdlib `Ranalysis1`, `Ranalysis2`, `Rderiv`
+  statement lists), 2 new files (Analysis/Derivatives, ChainRule):
+  `derivable_pt_lim`, the sum, scalar and product rules, continuity
+  from derivability, the chain rule through the Caratheodory slope,
+  powers; section 5 second derivatives row present; no stuck proofs.
+  Commit `b0fb500`.
