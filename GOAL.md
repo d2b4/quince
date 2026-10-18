@@ -15,30 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-Plan: section 6 node "Finite probability spaces: a mass function on a
-finite type, events as decidable subsets, conditional probability,
-independence, random variables and expectation, agreeing with
-StatsLibPMF on {0, ..., n}", absent. Files:
-Combinatorics/FinSumPermute.v (sums over Fin n in a commutative monoid
-are invariant under every equivalence Fin n ≃ Fin m, by the kernel's
-decomposition of an equivalence into a last-element transposition and
-an equivalence fixing the last element), Combinatorics/FiniteSum.v (the
-sum of a family over a finite type, through the kernel's merely_rec_hset
-on its merely given enumeration; its value at any enumeration; units
-and sums), Probability/FiniteSpace.v (the record of a finite
-probability space; events as Bool-valued predicates; the probability of
-an event, of the complement, of a disjoint union, monotonicity),
-Probability/Conditional.v (conditional probability, the product rule,
-the law of total probability over an event and its complement, Bayes'
-theorem, independence and its closure under complements),
-Probability/Expectation.v (random variables, expectation, linearity,
-monotonicity, the expectation of an indicator, and the space on
-Fin (S n) from a mass function on {0, ..., n}, whose expectation is the
-formula of StatsLibPMF's E_disc; the layer table keeps Probability from
-importing StatsBook, so the agreement is with the formula). Sources:
-original; Mathlib Probability.ProbabilityMassFunction for the statement
-shapes only. Why: the next absent node in map order, after section 5
-is complete.
+(none)
 
 ## Batch log
 
@@ -456,3 +433,10 @@ One line per landed batch: date, source, files, commit.
   constant by Leibniz's rule, so `gaussian_integral : is_improper gauss
   (sqrt pi)`; section 5 π and the Gaussian present; no stuck proofs.
   Commit `c253980`.
+- 2026-10-18: finite probability spaces. Combinatorics/FinSumPermute and
+  FiniteSum (sums over Fin n invariant under equivalences; `fsum` over a
+  Finite type with no chosen enumeration), Probability/FiniteSpace,
+  Conditional and Expectation (`FinProbSpace`, events, `prob`, `bayes`,
+  `independent_not`, `expect`, `expect_indicator`, `expect_pmf_space`
+  agreeing with the formula of `E_disc`); section 6 finite probability
+  spaces present; no stuck proofs. Commit `bfdda3b`.
