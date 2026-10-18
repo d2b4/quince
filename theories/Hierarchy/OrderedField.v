@@ -1,0 +1,120 @@
+(** Lemmas on strictly ordered rings and ordered fields that the maps
+    of the integers and the rationals into them use: mixed strict and
+    non-strict transitivity, the positivity of [of_nat (S n)], the sign
+    of a difference, the inverse of a positive element, and the
+    decidable paths that trichotomy gives.
+
+    Original. The statement list is Mathlib's Order.Basic
+    ([lt_of_lt_of_le], [lt_of_le_of_lt]), Algebra.Order.Ring.Lemmas
+    ([Nat.cast_nonneg], [Nat.cast_add_one_pos], [sub_pos]) and
+    Algebra.Order.Field.Basic ([inv_pos]); the proofs use only the
+    fields of Hierarchy/OrderedRing. No type in this layer carries an
+    ordered field, so the example of [ordered_field_decidable_paths]
+    is in Numbers/OfQOrder.v, at [Q].
+
+    Contents:
+    1. Strictly ordered rings: mixed transitivity, [of_nat], differences
+    2. Ordered fields: decidable paths, the inverse of a positive element
+
+    Layer: Hierarchy.
+    Dependencies: Operations, Notations, Orders, Monoid, Ring, Field,
+    OrderedRing, HoTT Basics, Types, Spaces.Nat.
+
+    License: MIT (this repository's LICENSE). Original. *)
+
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing.
+Local Open Scope hierarchy_scope.
+
+(** * 1. Strictly ordered rings *)
+
+Section OrderedRingLemmas.
+
+  Context {A : Type} `{IsOrderedRing A}.
+
+  Lemma of_nat_nonneg (n : nat) : (0 : A) ≤ of_nat n.
+  Proof.
+    induction n as [| n IH].
+    - exact (reflexivity _).
+    - exact (ordered_ring_plus_nonneg 1 _ ordered_ring_zero_le_one IH).
+  Qed.
+
+End OrderedRingLemmas.
+
+Section StrictOrderedRingLemmas.
+
+  Context {A : Type} `{IsStrictOrderedRing A}.
+
+  Lemma lt_le_trans (x y z : A) (p : x < y) (q : y ≤ z) : x < z.
+  Proof.
+    apply (snd (strict_ordered_ring_lt_iff _ _)). split.
+    - exact (transitivity (strict_ordered_ring_lt_le x y p) q).
+    - intro r. exact (strict_ordered_ring_lt_not_le x y p (transitivity q r)).
+  Qed.
+
+  Lemma le_lt_trans (x y z : A) (p : x ≤ y) (q : y < z) : x < z.
+  Proof.
+    apply (snd (strict_ordered_ring_lt_iff _ _)). split.
+    - exact (transitivity p (strict_ordered_ring_lt_le y z q)).
+    - intro r. exact (strict_ordered_ring_lt_not_le y z q (transitivity r p)).
+  Qed.
+
+  Lemma of_nat_pos (n : nat) : (0 : A) < of_nat (S n).
+  Proof.
+    refine (lt_le_trans 0 1 _ strict_ordered_ring_zero_lt_one _).
+    refine (transport (fun w => w ≤ _) (monoid_unit_r (op := plus) (unit := zero) 1) _).
+    exact (ordered_ring_plus_le_l 1 0 _ (of_nat_nonneg n)).
+  Qed.
+
+  (** The sign of a difference. *)
+  Lemma lt_of_sub_pos (x y : A) (p : 0 < y - x) : x < y.
+  Proof.
+    pose proof (strict_ordered_ring_plus_lt_r _ _ x p) as q.
+    refine (transport (fun w => w < _) (monoid_unit_l (op := plus) (unit := zero) x) _).
+    refine (transport (fun w => _ < w) _ q).
+    refine ((sg_assoc (op := plus) y (- x) x)^ @ _).
+    refine (ap (plus y) (group_inv_l (op := plus) (unit := zero) x) @ _).
+    exact (monoid_unit_r (op := plus) (unit := zero) y).
+  Qed.
+
+  Lemma sub_pos_of_lt (x y : A) (p : x < y) : 0 < y - x.
+  Proof.
+    refine (transport (fun w => w < _) (group_inv_r (op := plus) (unit := zero) x) _).
+    exact (strict_ordered_ring_plus_lt_r x y (- x) p).
+  Qed.
+
+  Definition ne_of_lt (x y : A) (p : x < y) : x <> y
+    := fun e => irreflexivity x (transport (fun w => x < w) e^ p).
+
+End StrictOrderedRingLemmas.
+
+(** * 2. Ordered fields *)
+
+Section OrderedFieldLemmas.
+
+  Context {A : Type} `{IsOrderedField A}.
+
+  (** Trichotomy decides paths. A definition rather than an instance,
+      so that types with their own decision procedure keep it. *)
+  Definition ordered_field_decidable_paths : DecidablePaths A.
+  Proof.
+    intros x y. destruct (ordered_field_trichotomy x y) as [[l | e] | g].
+    - right. exact (ne_of_lt x y l).
+    - left. exact e.
+    - right. intro e. exact (ne_of_lt y x g e^).
+  Defined.
+
+  Lemma inv_pos (x : A) (p : 0 < x) : 0 < / x.
+  Proof.
+    pose proof (decfield_mult_inv x (fun e => ne_of_lt 0 x p e^)) as i.
+    destruct (ordered_field_trichotomy 0 (/ x)) as [[l | e] | g].
+    - exact l.
+    - refine (Empty_rec (decfield_nontrivial _)).
+      exact (i^ @ ap (mult x) e^ @ ring_mult_0_r x).
+    - pose proof (strict_ordered_ring_mult_lt_l x _ _ p g) as q.
+      rewrite i, ring_mult_0_r in q.
+      exact (Empty_rec (irreflexivity 0
+               (transitivity strict_ordered_ring_zero_lt_one q))).
+  Qed.
+
+End OrderedFieldLemmas.

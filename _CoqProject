@@ -66,6 +66,7 @@ theories/Hierarchy/Notations.v
 theories/Hierarchy/Operations.v
 theories/Hierarchy/OrderStructures.v
 theories/Hierarchy/OrderedRing.v
+theories/Hierarchy/OrderedField.v
 theories/Hierarchy/Power.v
 theories/Hierarchy/RangeSum.v
 theories/Hierarchy/Orders.v
@@ -100,6 +101,10 @@ theories/Numbers/RationalsOrder.v
 theories/Numbers/RationalsOrderedField.v
 theories/Numbers/RationalsRing.v
 theories/Numbers/RationalsTactic.v
+theories/Numbers/DecFieldTactic.v
+theories/Numbers/OfInt.v
+theories/Numbers/OfQ.v
+theories/Numbers/OfQOrder.v
 theories/OrderTheory/AlgebraicDCPO.v
 theories/OrderTheory/BinarySumDCPO.v
 theories/OrderTheory/BinarySumDirected.v

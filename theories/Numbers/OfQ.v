@@ -1,0 +1,181 @@
+(** The rationals in any ordered field: [of_Q] sends the class of a
+    fraction [n / d] to [of_int n / of_int d], well defined because a
+    positive denominator goes to a nonzero element; it preserves zero,
+    one, addition, negation and multiplication, and agrees with
+    [of_int] and [of_nat]. The order is OfQOrder.v.
+
+    Original. The statement list is Coq-HoTT
+    Classes.interfaces.rationals (RationalsToField and its
+    SemiRingPreserving instance) and Mathlib's Rat.cast with
+    [Rat.cast_add], [Rat.cast_mul], [Rat.cast_intCast]; every identity
+    in the field is one call of [dec_field], in a section of fraction
+    identities that is monomorphic because it registers the field's
+    theory; [of_Q] and its laws stay universe polymorphic.
+
+    Contents:
+    1. Fraction identities in a decidable field
+    2. [of_Q]
+    3. The ring-map laws
+    4. Agreement with [of_int] and [of_nat]
+
+    Layer: Numbers.
+    Dependencies: Int, IntOrder, IntRing, Rationals, RationalsRing,
+    RationalsField, OfInt, DecFieldTactic, Hierarchy Operations,
+    Notations, Orders, Monoid, Ring, Field, OrderedRing, OrderedField,
+    HoTT Basics, Types, Truncations, Colimits.Quotient, Spaces.Int;
+    Stdlib Setoid, Field.
+
+    License: MIT (this repository's LICENSE). Original. *)
+
+From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Int.
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field.
+From Quince.Hierarchy Require Import OrderedRing OrderedField.
+From Quince.Numbers Require Import Int IntOrder IntRing Rationals RationalsRing.
+From Quince.Numbers Require Import RationalsField OfInt DecFieldTactic.
+From Stdlib Require Import Setoid Field.
+Local Open Scope hierarchy_scope.
+
+(** * 1. Fraction identities in a decidable field *)
+
+(** The identities [of_Q] needs, over any decidable field with
+    decidable paths. The section registers the field's theory, so it is
+    monomorphic; the rest of the file is not. *)
+Section FractionIdentities.
+
+  Local Unset Universe Polymorphism.
+
+  Context {F : Type} `{IsDecField F} `{DecidablePaths F}.
+
+  Add Field F_field : (decfield_theory F).
+
+  Local Lemma nz {x : F} (h : x <> 0) : Logic.not (deq x 0).
+  Proof. intro e. exact (match h (deq_paths e) with end). Qed.
+
+  Local Ltac side := repeat split; apply nz; assumption.
+
+  Lemma div_cross (a b c d : F) (hb : b <> 0) (hd : d <> 0) (e : a * d = c * b)
+    : a / b = c / d.
+  Proof. refine (_ @ ap (fun w => w / (b * d)) e @ _); dec_field; side. Qed.
+
+  Lemma div_one (a : F) : a / 1 = a.
+  Proof. dec_field. exact (nz decfield_nontrivial). Qed.
+
+  Lemma zero_div (b : F) : 0 / b = 0.
+  Proof. dec_ring. Qed.
+
+  Lemma div_plus_div (a b c d : F) (hb : b <> 0) (hd : d <> 0)
+    : (a * d + c * b) / (b * d) = a / b + c / d.
+  Proof. dec_field; side. Qed.
+
+  Lemma div_mult_div (a b c d : F) (hb : b <> 0) (hd : d <> 0)
+    : (a * c) / (b * d) = (a / b) * (c / d).
+  Proof. dec_field; side. Qed.
+
+  Lemma neg_div (a b : F) : (- a) / b = - (a / b).
+  Proof. dec_ring. Qed.
+
+  Lemma div_sub_div (a b c d : F) (hb : b <> 0) (hd : d <> 0)
+    : c / d - a / b = (c * b - a * d) * (/ b * / d).
+  Proof. dec_field; side. Qed.
+
+End FractionIdentities.
+
+(** * 2. The rationals in an ordered field *)
+
+Section OfQ.
+
+  Context {F : Type} `{IsOrderedField F}.
+
+  #[local] Instance decidablepaths_F : DecidablePaths F := ordered_field_decidable_paths.
+
+  Lemma of_int_den_ne_zero (q : Frac) : of_int (A := F) (frac_den q) <> 0.
+  Proof.
+    intro e. exact (ne_of_lt _ _ (of_int_pos _ (frac_den_pos q)) e^).
+  Qed.
+
+  Definition frac_to_field (q : Frac) : F := of_int (frac_num q) / of_int (frac_den q).
+
+  Lemma frac_to_field_respect (q r : Frac) (e : frac_eq q r)
+    : frac_to_field q = frac_to_field r.
+  Proof.
+    apply div_cross; try apply of_int_den_ne_zero.
+    exact ((of_int_mul _ _)^ @ ap of_int e @ of_int_mul _ _).
+  Qed.
+
+  Definition of_Q : Q -> F := Quotient_rec frac_eq F frac_to_field frac_to_field_respect.
+
+  Definition of_Q_frac (n d : Int) (p : int_pos d)
+    : of_Q (frac n d p) = of_int n / of_int d := idpath.
+
+  (** * 3. The ring-map laws *)
+
+  Lemma of_Q_zero : of_Q 0 = 0.
+  Proof. exact (zero_div _). Qed.
+
+  Lemma of_Q_one : of_Q 1 = 1.
+  Proof. exact (ap (fun w : F => w / w) of_int_one @ div_one one). Qed.
+
+  Lemma of_Q_plus : forall x y : Q, of_Q (x + y) = of_Q x + of_Q y.
+  Proof.
+    srapply Quotient_ind2_hprop; intros q r.
+    change (frac_to_field (frac_plus q r) = frac_to_field q + frac_to_field r).
+    unfold frac_to_field; cbn [frac_num frac_den frac_plus].
+    rewrite of_int_add, !of_int_mul.
+    exact (div_plus_div _ _ _ _ (of_int_den_ne_zero q) (of_int_den_ne_zero r)).
+  Qed.
+
+  Lemma of_Q_mult : forall x y : Q, of_Q (x * y) = of_Q x * of_Q y.
+  Proof.
+    srapply Quotient_ind2_hprop; intros q r.
+    change (frac_to_field (frac_mult q r) = frac_to_field q * frac_to_field r).
+    unfold frac_to_field; cbn [frac_num frac_den frac_mult].
+    rewrite !of_int_mul.
+    exact (div_mult_div _ _ _ _ (of_int_den_ne_zero q) (of_int_den_ne_zero r)).
+  Qed.
+
+  Lemma of_Q_neg : forall x : Q, of_Q (- x) = - of_Q x.
+  Proof.
+    srapply Quotient_ind_hprop; intro q.
+    change (frac_to_field (frac_neg q) = - frac_to_field q).
+    unfold frac_to_field; cbn [frac_num frac_den frac_neg].
+    rewrite of_int_neg. exact (neg_div _ _).
+  Qed.
+
+  Lemma of_Q_sub (x y : Q) : of_Q (x - y) = of_Q x - of_Q y.
+  Proof. exact (of_Q_plus x (- y) @ ap (plus _) (of_Q_neg y)). Qed.
+
+  (** * 4. Agreement with [of_int] and [of_nat] *)
+
+  Lemma of_Q_frac_one (n : Int) : of_Q (frac n 1 tt) = of_int n.
+  Proof. exact (ap (fun w => of_int n / w) of_int_one @ div_one _). Qed.
+
+End OfQ.
+
+(** The integers in [Q] are the fractions over one. *)
+Local Definition int_succ_plus (x : Int) : int_succ x = 1 + x := idpath.
+Local Definition int_pred_plus (x : Int) : int_pred x = neg 1 + x := idpath.
+
+Lemma Q_of_int_frac (z : Int) : of_int (A := Q) z = frac z 1 tt.
+Proof.
+  induction z as [| n IH | n IH].
+  - reflexivity.
+  - refine (of_int_succ _ @ ap (plus one) IH @ _).
+    apply qglue. frac_simpl. rewrite (int_succ_plus n). int_ring.
+  - refine (of_int_pred _ @ ap (plus (neg one)) IH @ _).
+    apply qglue. frac_simpl. rewrite (int_pred_plus (int_neg n)). int_ring.
+Qed.
+
+Section Agreement.
+
+  Context {F : Type} `{IsOrderedField F}.
+
+  Lemma of_Q_of_int (z : Int) : of_Q (F := F) (of_int z) = of_int z.
+  Proof. exact (ap of_Q (Q_of_int_frac z) @ of_Q_frac_one z). Qed.
+
+  Lemma of_Q_of_nat (n : nat) : of_Q (F := F) (of_nat n) = of_nat n.
+  Proof.
+    refine (ap of_Q (of_int_of_nat (A := Q) n)^ @ _).
+    exact (of_Q_of_int _ @ of_int_of_nat n).
+  Qed.
+
+End Agreement.
