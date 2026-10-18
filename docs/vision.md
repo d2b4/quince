@@ -1,47 +1,52 @@
 # Vision
 
-Quince is one coherent library of univalent mathematics in Rocq, built
-by re-proving the best existing formalizations into a single hierarchy,
-with every theorem's assumptions audited and its provenance recorded.
-It aims to surpass each of its sources on coherence, on trust, and on
-the completeness of its record, not on raw size.
+Quince is a library of univalent mathematics in Rocq. It re-proves
+results from existing formalizations onto a single hierarchy, makes each
+theorem's assumptions explicit, and records where each result came from.
+It aims to do better than its sources on coherence, on assumption
+tracking, and on the provenance record; it does not aim to match their
+size.
 
 ## Why re-prove instead of import
 
-The existing univalent libraries each hold something the others lack
-and each carry a flaw the others avoid. Coq-HoTT has the sound kernel
-(universe polymorphism, higher inductive types, axioms tracked as
-hypotheses) and synthetic homotopy theory, but its set-level mathematics
-is thin and split across three partly overlapping hierarchies. UniMath
-has breadth in category theory, algebra, and constructive reals, but
-builds on `-type-in-type`, has no higher inductive types, and repeats
-several notions in parallel developments. TypeTopology and agda-unimath
-are better organized than either but live in Agda. No library in Rocq
-combines a sound kernel, univalence, set-level breadth, and one
-organization. That empty intersection is where Quince stands. The literature behind
+Each existing univalent library has strengths the others lack and a
+weakness the others avoid. Coq-HoTT has the sound kernel (universe
+polymorphism, higher inductive types, axioms tracked as hypotheses) and
+synthetic homotopy theory, but its set-level mathematics is thin and
+split across three partly overlapping hierarchies. UniMath has breadth
+in category theory, algebra, and constructive reals, but builds with
+`-type-in-type`, has no higher inductive types, and repeats several
+notions in parallel developments. TypeTopology and agda-unimath are
+better organized than either, but they are written in Agda. No Rocq
+library combines a sound kernel, univalence, set-level breadth, and one
+organization; Quince aims to be that library. The literature behind
 this assessment is reviewed in [literature.md](literature.md).
 
-Importing would inherit the sources' incoherence. Re-proving onto one
-hierarchy is the only way to get one library, and it is the work that
-agents do well: faithful translation, comparison of alternatives, and
-relentless uniformity.
+Importing would carry the sources' overlapping hierarchies into Quince.
+Re-proving each result onto one hierarchy avoids that. The work consists
+of faithful translation, comparison of alternative proofs, and uniform
+restatement, and the agent result described below suggests that coding
+agents can do it.
 
-The bet is on the substrate, not on the reasoner. Homotopy type theory
-does not make an agent prove better; what it offers a library that
-agents grow is that sameness is enforced by the type theory (equivalent
-structures are equal, so one theorem serves every presentation), proofs
-carry programs an agent can run, and transport replaces re-proving.
-Those are the properties that keep an agent-built library from decaying
-into duplicates. The evidence that agents can build in this foundation
-at all is recent and direct: a coding agent formalized a homotopy group
-calculation in agda-unimath in three weeks with no human-written code,
-and its authors credit the libraries it could read. Section 10 of the
+Quince chooses homotopy type theory for three properties it gives a
+library that agents grow. Equivalent structures are equal, so one
+theorem serves every presentation of a structure. Proofs carry programs
+an agent can run. Transport along an equivalence replaces re-proving a
+result for each presentation. These properties are meant to keep an
+agent-built library from filling with duplicates. The choice does not
+assume that the foundation makes an agent a better prover.
+
+There is recent, direct evidence that a coding agent can work in this
+foundation. Carranza, Liu, Riehl, and Rijke report that an agent
+formalized π_3(S^2) ≅ ℤ in agda-unimath over three weeks of prompting,
+with no human-written code, and they credit the existing libraries the
+agent could read. Section 10 of the
 [literature review](literature.md) has the reference.
 
-## What surpassing means
+## Four commitments
 
-Quince commits to four properties. Each is measurable, and each is one
-that no source library has in full.
+Quince commits to four properties. The
+[measures of progress](#measures-of-progress) say how each is counted.
 
 1. **One hierarchy.** Every mathematical structure is defined exactly
    once, in one style, as a refinement of one tower that runs from the
@@ -51,22 +56,22 @@ that no source library has in full.
    extensionality, univalence, propositional resizing, excluded middle,
    choice, the ordered-field axioms) is explicit at the statement,
    reproducible with `Print Assumptions`, and published in a generated
-   table. Coq-HoTT tracks axioms but publishes no map; UniMath cannot
-   audit at all.
+   table. Coq-HoTT tracks axioms but publishes no such table. UniMath's
+   `-type-in-type` build leaves universe consistency unchecked for every
+   theorem, so a per-theorem table there would omit that assumption.
 3. **Provenance as content.** Every result names the sources it was
-   proved from, and where two sources prove the same thing, Quince
-   records the comparison and which proof it kept. The library is both
-   the merged canonical copy and a map of the formal literature. The
-   record is `sources/ledger.md`.
+   proved from. Where two sources prove the same thing, Quince records
+   the comparison and which proof it kept, so the record also maps which
+   formal libraries prove what. The record is `sources/ledger.md`.
 4. **Computational content.** Definitions compute. Data ends in
    `Defined`, propositions in `Qed`, and every definition carries an
-   example that reduces. The library is usable for extraction and for
-   applied work, not only for checking.
+   example that reduces. Computing definitions let the library serve
+   extraction and applied work as well as proof checking.
 
 ## Large, efficient, flexible, coherent
 
-The four words the library is measured by, and which commitment carries
-each:
+These four words name the library's design goals. Each rests on one or
+more of the commitments above:
 
 - **Large** means the concept map, not the file count. The map is
   written ahead of the content and coverage is counted against it.
@@ -81,12 +86,13 @@ each:
 - **Coherent** means one definition per concept, one tower, one record
   of where everything came from. Commitments 1 and 3.
 
-Two further properties are methods rather than commitments: agent-native
-uniformity (a concrete example for every definition, canonical statement
-forms, a machine-readable index, and a continuous coherence pass that
-refactors toward the hierarchy), and reach into applied mathematics
-(probability, statistics, optimization), which is the long-run direction
-the library grows toward and which no univalent library serves today.
+Two further aims are methods rather than commitments. The first is
+uniformity that helps agents work in the library: a concrete example for
+every definition, canonical statement forms, a machine-readable index,
+and a continuous pass that refactors existing files toward the
+hierarchy. The second is reach into applied mathematics (probability,
+statistics, optimization), the direction the library grows toward in the
+long run.
 
 ## The trusted kernel
 
@@ -94,18 +100,18 @@ Quince does not re-prove everything. Higher inductive types need
 Coq-HoTT's private-inductive construction and the universe machinery
 needs its settings, so a fixed lower part of Coq-HoTT is imported and
 trusted. Everything above that line is Quince's to re-prove into its own
-hierarchy. The line is drawn in [standards/kernel.md](standards/kernel.md);
-the standards script will reject imports from above it once the current
-files are migrated.
+hierarchy. The line is drawn in [standards/kernel.md](standards/kernel.md),
+and `scripts/check_standards.sh` rejects imports from above it.
 
 ## How work is chosen
 
 The library's table of contents is written before its content. The
 [concept map](concept-map.md) lists the subjects Quince intends to cover,
-the state of each, and the sources each draws on. Work is a gap in the
-map, never a source. A source is reference material for a gap. This
-replaces selecting by source, which rewards whatever is cheapest to
-translate next; the process is [process/selecting-sources.md](process/selecting-sources.md).
+the state of each, and the sources each draws on. Each unit of work
+fills a gap in the map. A source is reference material for filling a
+gap, not a reason to start work: choosing by source rewards whatever is
+cheapest to translate next. The procedure is
+[process/selecting-sources.md](process/selecting-sources.md).
 
 ## Measures of progress
 
@@ -120,10 +126,11 @@ otherwise:
 | Computing examples | Definitions with an `Example` that reduces, over definitions |
 | Build cost | Seconds per file and per subject under `make -j`, against the budget in `standards/portability.md` |
 
-Files landed is not a measure. It is what the first day of automated
-work optimized, and it produced forty files of order theory (the
-OrderTheory files added on 2026-10-16, per the batch log in `GOAL.md`)
-against a lattice definition the hierarchy rule retires.
+The number of files added is not a measure. On 2026-10-16 the automated
+batches optimized for it and added about fifty order-theory files (the
+2026-10-16 entries in the `GOAL.md` batch log) on a lattice definition
+that the hierarchy rule required to be refounded, which happened on
+2026-10-17.
 
 ## Non-goals
 
@@ -136,14 +143,14 @@ against a lattice definition the hierarchy rule retires.
   decision procedure for the ordered field is a gap in the map, not a
   side project.
 
-## Status on 2026-10-16
+## Status
 
-The library holds about ninety files (`find theories -name '*.v'` on
-2026-10-16): an axiomatic Archimedean ordered
-field, twenty-seven statistics theorems, and a large order-theory
-development translated from UniMath, including DCPOs, bases, Scott
-topology, and fixpoint theorems. The order-theory development is sound
-content, but its lattice layer duplicates a structure the hierarchy rule
-says to define once, and its monotone maps keep the source's sigma-type
-packaging. The first coherence pass is to refound those on the hierarchy
-standard. The concept map records both as gaps.
+On 2026-10-16 the library held about ninety files
+(`find theories -name '*.v'` that day): an axiomatic Archimedean ordered
+field, twenty-seven statistics theorems, and an order-theory development
+translated from UniMath, including DCPOs, bases, Scott topology, and
+fixpoint theorems. The order-theory files were correct, but their
+lattice layer duplicated a structure the hierarchy rule says to define
+once, and their monotone maps kept the source's sigma-type packaging.
+Both were refounded by 2026-10-17. The [concept map](concept-map.md)
+holds the current state of every subject.

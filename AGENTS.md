@@ -13,7 +13,8 @@ is `theories/` (namespace `Quince`). The rules it must satisfy are in
 ## Start here
 
 - To know what the library is for and what to build next: `docs/vision.md`,
-  then `docs/concept-map.md`. Work is a gap in the map, never a source. The field's literature, with
+  then `docs/concept-map.md`. Choose work by finding a gap in the map,
+  not by picking a source to translate. The field's literature, with
   what each part means for Quince, is `docs/literature.md`.
 - To build or check: `make`, then `make verify`. If `make` fails with a
   missing `rocq`, run `make setup` first (it creates `./_opam`).

@@ -7,10 +7,12 @@ foundation: homotopy type theory, as implemented by
 `-noinit -indices-matter` and imports from `HoTT`, never from the Rocq
 standard library except for the ring and field tactic support modules.
 
-The vision, and what distinguishes Quince from the libraries it draws
-on, is in [`docs/vision.md`](docs/vision.md); what it intends to cover
-is in [`docs/concept-map.md`](docs/concept-map.md); the literature the
-library draws on is reviewed in [`docs/literature.md`](docs/literature.md).
+[`docs/vision.md`](docs/vision.md) explains why Quince re-proves its
+sources instead of importing them and what it commits to.
+[`docs/concept-map.md`](docs/concept-map.md) lists the subjects it
+intends to cover and the state of each.
+[`docs/literature.md`](docs/literature.md) reviews the field's
+literature and what each part means for the library.
 
 ## Build
 
@@ -39,15 +41,19 @@ source. The exact versions live in `quince.opam` and `quince.opam.locked`.
 
 | Directory | Subject | Source |
 | --- | --- | --- |
-| `theories/Hierarchy/` | Operation classes (`Le`, `Meet`, `Plus`, ...), their notations, and the lattice tower from semilattices through Boolean and Heyting algebras | Coq-HoTT `Classes` (re-proved), UniMath |
-| `theories/Reals/` | Axiomatic Archimedean ordered field, ring/field tactic bridge, order lemmas, partial constructive rationals | Original, following Rocq Stdlib's axiomatization |
-| `theories/Analysis/` | Exponential and logarithm as axiomatic stubs (six axioms), real powers and square roots defined from them | Original, statement list from Rocq Stdlib |
-| `theories/StatsBook/` | 27 elementary probability and statistics theorems | StatProofBook |
-| `theories/Combinatorics/` | Graph paths, equivalence-relation closure, bounded search | UniMath |
-| `theories/OrderTheory/` | Preorders, directed sets, DCPOs and the way-below relation | UniMath |
+| `theories/Hierarchy/` | Operation classes (`Le`, `Meet`, `Plus`, ...) and their notations; order, lattice, algebra, and ordered-algebra predicates; structure records; finite sums, powers, complete lattices | Coq-HoTT `Classes` (re-proved), UniMath, Mathlib names |
+| `theories/Numbers/` | Naturals, integers, and rationals with their ring and order; reals constructed as Dedekind cuts | Coq-HoTT `Classes` implementations (re-proved), HoTT Book section 11.2 |
+| `theories/Reals/` | Axiomatic Archimedean ordered field, ring/field tactic bridge, order lemmas, absolute value and distance, completeness | Original, following Rocq Stdlib's axiomatization |
+| `theories/Analysis/` | Exponential and logarithm as axiomatic stubs; sequences, series, continuity, derivatives, extreme values, the mean value theorem | Original, statement lists from Rocq Stdlib |
+| `theories/StatsBook/` | Probability and statistics theorems: expectation, variance, distributions, entropy, ANOVA, model evidence | StatProofBook |
+| `theories/Combinatorics/` | Graph paths, equivalence-relation closure, bounded search, permutations, finite sums, binomial theorem, counting | UniMath, original |
+| `theories/OrderTheory/` | Preorders, DCPOs, Scott topology, fixpoint theorems, Galois connections, Knaster-Tarski, well-founded relations, ordinals | UniMath, Coq-HoTT `Sets.Ordinals` (re-proved), original |
+| `theories/Categories/` | Precategories, functors, natural transformations, univalent categories, Yoneda, adjunctions, limits | UniMath `CategoryTheory` (re-proved) |
 | `theories/Experiments/` | Theorem transport between equivalent specifications | Original |
 
-See `docs/sources/ledger.md` for exact upstream commits and licenses.
+[`docs/concept-map.md`](docs/concept-map.md) has the state of each
+subject; `docs/sources/ledger.md` has exact upstream commits and
+licenses.
 
 ## License
 
