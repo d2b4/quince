@@ -271,3 +271,5 @@ theories/Categories/Iso.v
 theories/Categories/Univalent.v
 theories/Categories/Yoneda.v
 theories/Categories/Adjunction.v
+theories/Categories/Terminal.v
+theories/Categories/BinProduct.v

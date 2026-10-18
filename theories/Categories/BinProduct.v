@@ -1,0 +1,154 @@
+(** Binary products and coproducts. Projections [p1 : p -> a] and
+    [p2 : p -> b] make [p] a product when, for every pair of morphisms
+    into [a] and [b], the morphisms into [p] composing to them form a
+    contractible type; injections make a coproduct dually. Both are
+    propositions under Funext. A product determines its pairing, any
+    two products of the same objects are isomorphic, and in the
+    precategory of sets the cartesian product and the sum are a product
+    and a coproduct.
+
+    Translated from UniMath CategoryTheory.Limits.BinProducts
+    ([isBinProduct], [BinProduct], [BinProductArrow]; Benedikt Ahrens,
+    Ralph Matthes, Anders Mörtberg, Tomi Pannila, Langston Barrett),
+    CategoryTheory.Limits.BinCoproducts ([isBinCoproduct]; the same
+    authors and Kobe Wullaert) and CategoryTheory.Categories.HSET.Limits,
+    Colimits (the products and coproducts of sets) into the Coq-HoTT
+    foundation; records with named projections in place of sigma
+    types, the universal properties the kernel's [Contr].
+
+    Contents:
+    1. Binary products
+    2. Uniqueness up to isomorphism
+    3. Binary coproducts
+    4. Sets
+
+    Layer: Categories.
+    Dependencies: Category, Iso; Hierarchy Operations, Notations; HoTT
+    Basics, Types.
+
+    License: UniMath license (MIT-style); the notice is kept verbatim in
+    docs/sources/licenses/UniMath.md. *)
+
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Categories Require Import Category Iso.
+
+(** * 1. Binary products *)
+
+Definition IsBinProduct {C : PreCategory} {a b p : C} (p1 : hom p a) (p2 : hom p b) : Type
+  := forall (c : C) (f : hom c a) (g : hom c b),
+     Contr {h : hom c p & prod (cat_comp h p1 = f) (cat_comp h p2 = g)}.
+
+Global Instance ishprop_isbinproduct `{Funext} {C : PreCategory} {a b p : C}
+  (p1 : hom p a) (p2 : hom p b) : IsHProp (IsBinProduct p1 p2).
+Proof. unfold IsBinProduct. exact _. Defined.
+
+Record BinProduct {C : PreCategory} (a b : C) := {
+  bp_ob : C ;
+  bp_pr1 : hom bp_ob a ;
+  bp_pr2 : hom bp_ob b ;
+  bp_is : IsBinProduct bp_pr1 bp_pr2 }.
+
+Arguments bp_ob {C a b} _.
+Arguments bp_pr1 {C a b} _.
+Arguments bp_pr2 {C a b} _.
+Arguments bp_is {C a b} _.
+
+Section Pairing.
+
+  Context {C : PreCategory} {a b : C} (P : BinProduct a b).
+
+  Definition bp_pair {c : C} (f : hom c a) (g : hom c b) : hom c (bp_ob P)
+    := (@center _ (bp_is P c f g)).1.
+
+  Lemma bp_pair_pr1 {c : C} (f : hom c a) (g : hom c b) : cat_comp (bp_pair f g) (bp_pr1 P) = f.
+  Proof. exact (fst (@center _ (bp_is P c f g)).2). Defined.
+
+  Lemma bp_pair_pr2 {c : C} (f : hom c a) (g : hom c b) : cat_comp (bp_pair f g) (bp_pr2 P) = g.
+  Proof. exact (snd (@center _ (bp_is P c f g)).2). Defined.
+
+  (** Morphisms into a product agreeing after both projections agree. *)
+  Lemma bp_unique {c : C} (h h' : hom c (bp_ob P))
+    : cat_comp h (bp_pr1 P) = cat_comp h' (bp_pr1 P)
+      -> cat_comp h (bp_pr2 P) = cat_comp h' (bp_pr2 P) -> h = h'.
+  Proof.
+    intros e1 e2.
+    exact (ap pr1 (@path_contr _ (bp_is P c _ _) (h; (e1, e2)) (h'; (idpath, idpath)))).
+  Qed.
+
+End Pairing.
+
+(** * 2. Uniqueness up to isomorphism *)
+
+Definition iso_binproduct {C : PreCategory} {a b : C} (P Q : BinProduct a b)
+  : Iso (bp_ob P) (bp_ob Q).
+Proof.
+  refine (Build_Iso C _ _ (bp_pair Q (bp_pr1 P) (bp_pr2 P))
+            (Build_IsIso C _ _ _ (bp_pair P (bp_pr1 Q) (bp_pr2 Q)) _ _)).
+  - apply (bp_unique P).
+    + refine (assoc' _ _ _ @ ap (cat_comp _) (bp_pair_pr1 P _ _) @ bp_pair_pr1 Q _ _ @ _).
+      exact (id_left _)^.
+    + refine (assoc' _ _ _ @ ap (cat_comp _) (bp_pair_pr2 P _ _) @ bp_pair_pr2 Q _ _ @ _).
+      exact (id_left _)^.
+  - apply (bp_unique Q).
+    + refine (assoc' _ _ _ @ ap (cat_comp _) (bp_pair_pr1 Q _ _) @ bp_pair_pr1 P _ _ @ _).
+      exact (id_left _)^.
+    + refine (assoc' _ _ _ @ ap (cat_comp _) (bp_pair_pr2 Q _ _) @ bp_pair_pr2 P _ _ @ _).
+      exact (id_left _)^.
+Defined.
+
+(** * 3. Binary coproducts *)
+
+Definition IsBinCoproduct {C : PreCategory} {a b q : C} (i1 : hom a q) (i2 : hom b q) : Type
+  := forall (c : C) (f : hom a c) (g : hom b c),
+     Contr {h : hom q c & prod (cat_comp i1 h = f) (cat_comp i2 h = g)}.
+
+Global Instance ishprop_isbincoproduct `{Funext} {C : PreCategory} {a b q : C}
+  (i1 : hom a q) (i2 : hom b q) : IsHProp (IsBinCoproduct i1 i2).
+Proof. unfold IsBinCoproduct. exact _. Defined.
+
+Record BinCoproduct {C : PreCategory} (a b : C) := {
+  bc_ob : C ;
+  bc_in1 : hom a bc_ob ;
+  bc_in2 : hom b bc_ob ;
+  bc_is : IsBinCoproduct bc_in1 bc_in2 }.
+
+(** * 4. Sets *)
+
+Section Sets.
+
+  Context `{Funext}.
+
+  Definition prod_hset (A B : HSet) : HSet := Build_HSet (A * B).
+  Definition sum_hset (A B : HSet) : HSet := Build_HSet (A + B).
+
+  Lemma isbinproduct_hset (A B : HSet)
+    : IsBinProduct (C := hset_precategory) (p := prod_hset A B) (fst : A * B -> A) snd.
+  Proof.
+    intros c f g.
+    exact (@contr_equiv' {h : c -> A * B & (fun x => fst (h x), fun x => snd (h x))
+                                              = ((f : c -> A), (g : c -> B))} _
+             (equiv_functor_sigma_id (fun h => equiv_inverse (equiv_path_prod _ _)))
+             (@contr_map_isequiv _ _ _ (@isequiv_inverse _ _ _
+                                          (isequiv_prod_coind (fun _ : c => A) (fun _ => B))) (f, g))).
+  Defined.
+
+  Lemma isbincoproduct_hset (A B : HSet)
+    : IsBinCoproduct (C := hset_precategory) (q := sum_hset A B) (inl : A -> A + B) inr.
+  Proof.
+    intros c f g.
+    exact (@contr_equiv' {h : A + B -> c & (fun a => h (inl a), fun b => h (inr b))
+                                              = ((f : A -> c), (g : B -> c))} _
+             (equiv_functor_sigma_id (fun h => equiv_inverse (equiv_path_prod _ _)))
+             (@contr_map_isequiv _ _ _ (@isequiv_inverse _ _ _ (isequiv_sum_ind (fun _ : A + B => c)))
+                (f, g))).
+  Defined.
+
+  Definition binproduct_hset (A B : HSet) : BinProduct (C := hset_precategory) A B
+    := Build_BinProduct hset_precategory A B (prod_hset A B) fst snd (isbinproduct_hset A B).
+
+  Example bp_pair_hset (A B c : HSet) (f : c -> A) (g : c -> B) (x : c)
+    : fst (bp_pair (binproduct_hset A B) (c := c) f g x) = f x.
+  Proof. exact (ap10 (bp_pair_pr1 (binproduct_hset A B) (c := c) f g) x). Defined.
+
+End Sets.

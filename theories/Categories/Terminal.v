@@ -1,0 +1,70 @@
+(** Terminal and initial objects. An object is terminal when every hom
+    into it is contractible and initial when every hom out of it is;
+    both are propositions under Funext. Any two terminal objects are
+    isomorphic, and any two initial objects are. In the precategory of
+    sets the unit type is terminal and the empty type initial.
+
+    Translated from UniMath CategoryTheory.Limits.Terminal ([isTerminal],
+    [isaprop_isTerminal]) and CategoryTheory.Limits.Initial ([isInitial],
+    [ziso_Initials]); the UniMath contributors, no author being named in
+    these files; into the Coq-HoTT foundation; the universal properties
+    are the kernel's [Contr] on hom-types.
+
+    Contents:
+    1. Terminal and initial objects
+    2. Uniqueness up to isomorphism
+    3. Sets
+
+    Layer: Categories.
+    Dependencies: Category, Iso; Hierarchy Operations, Notations; HoTT
+    Basics, Types.
+
+    License: UniMath license (MIT-style); the notice is kept verbatim in
+    docs/sources/licenses/UniMath.md. *)
+
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Categories Require Import Category Iso.
+
+(** * 1. Terminal and initial objects *)
+
+Definition IsTerminal {C : PreCategory} (t : C) : Type := forall a : C, Contr (hom a t).
+Definition IsInitial {C : PreCategory} (i : C) : Type := forall a : C, Contr (hom i a).
+
+Global Instance ishprop_isterminal `{Funext} {C : PreCategory} (t : C) : IsHProp (IsTerminal t).
+Proof. unfold IsTerminal. exact _. Defined.
+
+Global Instance ishprop_isinitial `{Funext} {C : PreCategory} (i : C) : IsHProp (IsInitial i).
+Proof. unfold IsInitial. exact _. Defined.
+
+(** * 2. Uniqueness up to isomorphism *)
+
+Definition iso_terminal {C : PreCategory} {t t' : C} (h : IsTerminal t) (h' : IsTerminal t')
+  : Iso t t'
+  := Build_Iso C t t' (@center _ (h' t))
+       (Build_IsIso C t t' _ (@center _ (h t')) (@path_contr _ (h t) _ _) (@path_contr _ (h' t') _ _)).
+
+Definition iso_initial {C : PreCategory} {i i' : C} (h : IsInitial i) (h' : IsInitial i')
+  : Iso i i'
+  := Build_Iso C i i' (@center _ (h i'))
+       (Build_IsIso C i i' _ (@center _ (h' i)) (@path_contr _ (h i) _ _) (@path_contr _ (h' i') _ _)).
+
+(** * 3. Sets *)
+
+Section Sets.
+
+  Context `{Funext}.
+
+  Definition unit_hset : HSet := Build_HSet Unit.
+  Definition empty_hset : HSet := Build_HSet Empty.
+
+  Lemma isterminal_unit : IsTerminal (C := hset_precategory) unit_hset.
+  Proof. intro a. change (Contr (a -> Unit)). exact _. Defined.
+
+  Lemma isinitial_empty : IsInitial (C := hset_precategory) empty_hset.
+  Proof. intro a. change (Contr (Empty -> a)). exact _. Defined.
+
+  Example unit_terminal_center (a : HSet) : @center _ (isterminal_unit a) = fun _ => tt
+    := idpath.
+
+End Sets.
