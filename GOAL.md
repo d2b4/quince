@@ -15,7 +15,22 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-(none)
+- Node: section 11 "Gaussian elimination (b): row echelon form; over a
+  field with decidable paths every matrix is an invertible matrix times
+  one in row echelon form", absent.
+- Files: LinearAlgebra/Echelon.v (`is_leading`, `is_row_echelon`, the
+  invariant `IsPivoted A p` and `pivoted_echelon`),
+  LinearAlgebra/ClearColumn.v (a linear map on columns is left
+  multiplication by its matrix; the matrix subtracting multiples of one
+  row from the others, invertible when the pivot row's own multiple is
+  zero; products of invertible matrices), LinearAlgebra/Elimination.v
+  (the search for a non-zero entry, the step that adds one column, and
+  `gaussian_elimination`, by induction on the number of columns).
+- Sources: UniMath `Algebra.GaussianElimination.Elimination` (Daniel
+  Skantz, commit `5ed6c6b7`) for the definitions and the statement; the
+  proof by induction on columns, peeling the last one, is original.
+- Why: the next absent node of section 11 in map order; (a) landed in
+  the previous batch.
 
 ## Batch log
 

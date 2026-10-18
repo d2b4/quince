@@ -499,3 +499,6 @@ theories/LinearAlgebra/VectorSpace.v
 theories/LinearAlgebra/LinearMap.v
 theories/LinearAlgebra/RowOps.v
 theories/LinearAlgebra/RowSwitch.v
+theories/LinearAlgebra/Echelon.v
+theories/LinearAlgebra/ClearColumn.v
+theories/LinearAlgebra/Elimination.v
