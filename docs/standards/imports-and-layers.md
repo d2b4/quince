@@ -32,8 +32,8 @@ Stdlib module, first add it here with the reason, then to the script.
 
 ## Layer order
 
-Lower layers never import higher ones. The script enforces the first
-six rows, the `Categories/` row and the last.
+Lower layers never import higher ones. The script enforces every row
+except `StatsBook/`.
 
 | Layer (directory) | May import from |
 | --- | --- |
@@ -45,6 +45,14 @@ six rows, the `Categories/` row and the last.
 | `Analysis/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Reals/`, `Analysis/` |
 | `StatsBook/` | HoTT, `Hierarchy/`, `Reals/`, `Combinatorics/`, `Analysis/`, `StatsBook/` |
 | `Categories/` | HoTT, `Hierarchy/`, `Categories/` |
+| `Algebra/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/` |
+| `NumberTheory/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/`, `NumberTheory/` |
+| `LinearAlgebra/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Algebra/`, `LinearAlgebra/` |
+| `Topology/` | HoTT, `Hierarchy/`, `Reals/`, `Analysis/`, `Categories/`, `Topology/` |
+| `Measure/` | HoTT, `Hierarchy/`, `Reals/`, `Analysis/`, `Topology/`, `Measure/` |
+| `Probability/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Measure/`, `Probability/` |
+| `Statistics/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `LinearAlgebra/`, `Probability/`, `Statistics/` |
+| `Optimization/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Reals/`, `Analysis/`, `LinearAlgebra/`, `Optimization/` |
 | `Experiments/` | anything; nothing imports `Experiments/` |
 
 Add a row when adding a directory. A dependency that would create a

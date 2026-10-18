@@ -91,26 +91,29 @@ if grep -lE '^From Quince\.Experiments' "${VFILES[@]}" 2>/dev/null; then
     report "a file imports from Quince.Experiments; Experiments is a leaf layer"
 fi
 
-# Layer rule: Hierarchy imports only HoTT; Reals, Combinatorics, OrderTheory
-# import only HoTT, the Stdlib allow-list, Hierarchy, or their own directory;
-# Numbers may also import Combinatorics; Analysis may also import Reals;
-# Categories imports only HoTT, Hierarchy, or its own directory.
+# Layer rule: every layer may import HoTT, Hierarchy and its own directory;
+# LAYER_IMPORTS lists the other Quince directories each one may import.
+# StatsBook and Experiments are not checked here.
+declare -A LAYER_IMPORTS=(
+    [Hierarchy]="" [Reals]="" [Combinatorics]="" [OrderTheory]="" [Categories]=""
+    [Numbers]="Combinatorics"
+    [Analysis]="Reals"
+    [Algebra]="Combinatorics Numbers"
+    [NumberTheory]="Combinatorics Numbers Algebra"
+    [LinearAlgebra]="Combinatorics Reals Algebra"
+    [Topology]="Reals Analysis Categories"
+    [Measure]="Reals Analysis Topology"
+    [Probability]="Combinatorics Reals Analysis Measure"
+    [Statistics]="Combinatorics Reals Analysis LinearAlgebra Probability"
+    [Optimization]="Reals Analysis LinearAlgebra"
+)
 for f in "${VFILES[@]}"; do
-    case "$f" in
-        theories/Hierarchy/*) own=Hierarchy ;;
-        theories/Reals/*) own=Reals ;;
-        theories/Combinatorics/*) own=Combinatorics ;;
-        theories/Numbers/*) own=Numbers ;;
-        theories/OrderTheory/*) own=OrderTheory ;;
-        theories/Analysis/*) own=Analysis ;;
-        theories/Categories/*) own=Categories ;;
-        *) continue ;;
-    esac
+    own=$(sed -E 's|^theories/([A-Za-z]+)/.*|\1|' <<<"$f")
+    [ -n "${LAYER_IMPORTS[$own]+set}" ] || continue
     while IFS= read -r line; do
         dir=$(sed -E 's/^From Quince\.([A-Za-z]+).*/\1/' <<<"$line")
         [ "$dir" = "$own" ] || [ "$dir" = Hierarchy ] ||
-            { [ "$own" = Numbers ] && [ "$dir" = Combinatorics ]; } ||
-            { [ "$own" = Analysis ] && [ "$dir" = Reals ]; } ||
+            [[ " ${LAYER_IMPORTS[$own]} " == *" $dir "* ]] ||
             report "$f (layer $own) imports from Quince.$dir"
     done < <(grep -E '^From Quince\.' "$f" || true)
 done

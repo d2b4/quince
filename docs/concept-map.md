@@ -12,6 +12,12 @@ standard and must be refounded before the node grows), **absent**.
 Order within a section is the intended build order; later nodes depend
 on earlier ones.
 
+A node whose sources begin with "original" has no upstream proof. Its
+statement list comes from the reference it names, which need not be
+checked out: a session writes the statements from that reference and
+proves them fresh, as the HoTT Book rows of section 2 did. Such a node is
+not blocked for want of a checkout.
+
 Last revised 2026-10-17. Revise the map when a node changes state, not
 on a schedule: update this date and the node's row, and record what
 changed in the batch log in `GOAL.md`, not here.
@@ -52,7 +58,10 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Reals, constructed (d2): the field, and the cuts an `IsArchimedeanField` instance under a section hypothesis `ExcludedMiddle` (`Reals/Axioms` is classical: `IsOrderedField` carries decidable trichotomy) | present | Quince `Numbers/CutsRing` (instances, the commutative ring), `CutsField` (`isarchimedeanfield_cut` under `ExcludedMiddle` and `Univalence` as section hypotheses); HoTT Book section 11.2; the kernel's `ExcludedMiddle`, never a global axiom; needs (d1). The constructive ordered field over an apartness stays a later refinement |
 | Reals, constructed (e): completeness of the cuts, discharging the axiom of `Reals/Completeness` in the model | present | Quince `Numbers/CutsComplete` (`cut_completeness` under `ExcludedMiddle`); HoTT Book section 11.2; needs (d) |
 | Ring and field tactic bridge | present | Quince `Reals/Ring` (axiom-free since 2026-10-17: the Prop-valued equality has its carrier as a parameter, so it eliminates into paths); Stdlib `Ring`, `Field` through the allow-list |
-| Linear arithmetic decision procedure for the ordered field | absent | Stdlib `Lra`, `Psatz` for the algorithm; nothing to port directly |
+| Linear arithmetic (a): the rationals into any ordered field: `of_Q` an injective, order-preserving and order-reflecting ring map, agreeing with `of_nat` and `of_int` | absent | Original over `Numbers/Rationals*` and `Hierarchy/OrderedRing`; Coq-HoTT `Classes.theory.rationals`, `Classes.orders.fields` for the statement list only |
+| Linear arithmetic (b): linear forms: a reified syntax of linear terms with rational coefficients, its denotation in an ordered field, normalisation to a coefficient list, and soundness of normalisation | absent | Original; Rocq Stdlib `micromega/RingMicromega`, `EnvRing` for the shape only; needs (a) |
+| Linear arithmetic (c): Fourier-Motzkin elimination on systems of linear forms, computed in Gallina over `Q`, sound: a refutation it finds is a non-negative combination of the hypotheses that denotes `0 < 0` | absent | Original; Rocq Stdlib `micromega/Fourier`, `RingMicromega` (`checker`) for the certificate idea only; needs (b) |
+| Linear arithmetic (d): the tactic: Ltac reification of the goal and hypotheses over any `IsOrderedField`, negation of the goal, a call to (c); tested by re-proving ten lemmas of `Reals/Order` and `Reals/Inequalities` with it | absent | Original; Rocq Stdlib `Lra` for the user interface only; needs (c); no plugin |
 
 ## 3. Order theory and domains (`theories/OrderTheory/`)
 
@@ -78,6 +87,8 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Lists: induction, maps, folds, membership, permutations | present | Kernel `Spaces.List` (induction, `list_map`, `fold_right`, `InList`, `for_all`, `nth`, `take`, `drop`, `seq`, truncation level; imported, not re-proved), Quince `Combinatorics/Permutation` (the inductive `Permutation` relation, an equivalence; invariance of length, membership, `for_all`, maps, concatenation, reversal and of a commutative-monoid fold, hence of `list_sum` and `list_prod`); original, statement list of Rocq Stdlib `Lists.Permutation`; UniMath `Combinatorics.Lists` is vector-encoded and has no permutations, not followed |
 | Finite sums and products over lists and finite types | present | Quince `Hierarchy/RangeSum` (`fold_range`, `sum_range`, `prod_range`; laws under the monoid, semiring, ring and ordered-ring classes), `Combinatorics/ListSum` (`list_sum`, `list_prod`, range folds as list folds, `sum_fin` over the kernel's `Fin`), `Reals/Sum` (Stdlib `PartSum` names for the StatProofBook route); shapes from Mathlib `Algebra.BigOperators`; UniMath `Combinatorics.FiniteSequences` builds on `stn` and was not followed |
 | Finite types, cardinality, counting | present | Kernel `Spaces.Finite` (`Finite`, `fcard`, closure under sums, products, sigmas, function types, detachable subsets, quotients, the pigeonhole inequalities), `Spaces.Nat.Factorial`, `Spaces.Nat.Binomial` (`nat_choose`; imported, not re-proved); Quince `Hierarchy/Power` (`npow` and its laws under the monoid, semiring and ordered-ring classes; `Reals/Pow` its facade at `R`), `Combinatorics/Binomial` (the binomial theorem in a commutative semiring, the row sum of Pascal's triangle), `Combinatorics/Counting` (`fcard` of a sigma over `Fin n` and the kernel's `finadd` as `sum_fin`, decidable subsets counted by their `indicator`); original, shapes from Mathlib; UniMath `Combinatorics.StandardFiniteSets` is covered by the kernel's `Fin` and not followed |
+| Graphs: graphs as types of vertices and edges, morphisms of graphs, metric trees | absent | UniMath `Combinatorics.Graph`, `MetricTree` (the latter over `Numbers/Nat`'s distance) |
+| Kuratowski-finite types and subtypes, and their closure properties | absent | UniMath `Combinatorics.KFiniteTypes`, `KFiniteSubtypes` |
 
 ## 5. Analysis (`theories/Analysis/`)
 
@@ -98,6 +109,15 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Integration (c): linearity, monotonicity, bounds by the minimum and maximum, additivity over adjacent intervals | present | Quince `Analysis/DarbouxAlgebra` (order, negation, non-negative scalars, concatenation, splitting of sums), `DarbouxPlus` (sums of two functions over different partitions), `IntegralLinear` (`squeezed`, `RiemannInt_plus`, `RiemannInt_scal`, `RiemannInt_opp`, `RiemannInt_minus`, `RiemannInt_le`, `RiemannInt_bounds`), `IntegralAdditive` (`Riemann_integrable_concat`, `Riemann_integrable_sub_l`, `_sub_r`, `RiemannInt_Chasles`); original, Rocq Stdlib `RiemannInt` for the statement list only |
 | Integration (d): the fundamental theorem of calculus in both forms: `fun x => integral a x f` has derivative `f x` for continuous `f`, and the integral of `f'` over [a, b] is `f b - f a` | present | Quince `Analysis/IntegralDerivative` (`derivable_pt_lim_of_increments`: increments that are integrals of `f`, continuous at `x`, give derivative `f x`), `Primitive` (under `ExcludedMiddle`, `primitive` for `f` continuous everywhere, `derivable_pt_lim_primitive`), `FTC` (under `ExcludedMiddle`, `FTC_Riemann` for integrable `f` with `F' = f` on [a, b], every Darboux sum compared with `F b - F a` by monotonicity from the derivative; `RiemannInt_exp`); original, Rocq Stdlib `RiemannInt` (`RiemannInt_P28`, `FTC_Riemann`) for the statement list only |
 | Integration (e): improper integrals over [a, ∞) and over the whole line as limits of integrals over [a, b]; comparison; the integral of `exp (- λ x)` over [0, ∞) | present | Quince `Analysis/Improper` (`is_improper_from`; uniqueness, sums, scalars, order), `ImproperComparison` (under `ExcludedMiddle`, `improper_from_comparison` for `0 ≤ f ≤ g` by completeness), `ImproperLine` (`is_improper_to`, `is_improper` as the joint limit, uniqueness, `improper_of_halves`), `ImproperExp` (under `ExcludedMiddle`, `improper_exp_decay`: `exp (- λ x)` integrates to `/ λ` over [0, ∞) by `FTC_Riemann`); original; Rocq Stdlib has no improper integral |
+| The intermediate value theorem; a continuous strictly monotone function on an interval has a continuous inverse | absent | Original under `ExcludedMiddle`; Rocq Stdlib `Rsqrt_def` (`IVT`), `Ranalysis5` for the statement list only |
+| Integration (f): integration by parts and substitution, for continuous integrands and continuously differentiable maps on [a, b] | absent | Original; Rocq Stdlib `RiemannInt`, `NewtonInt` for the statement list only; needs (d) |
+| Higher derivatives and Taylor's theorem with the Lagrange remainder | absent | Original; Spivak, *Calculus*, the chapter on Taylor polynomials, for the statement list; needs the mean value row |
+| Power series (a): absolute convergence, the ratio test, the radius of convergence, the Cauchy product | absent | Original; Rocq Stdlib `Alembert`, `Cauchy_prod`, `PSeries_reg` for the statement list only |
+| Power series (b): continuity and termwise differentiation inside the radius of convergence | absent | Original; Rocq Stdlib `PSeries_reg` for the statement list only; needs (a) |
+| The exponential as a power series: the series satisfies the four `Analysis/Exp` axioms, stated as one record matching them field by field. A model, as the cuts are for `Reals/Axioms`; retiring the axioms is a separate decision, recorded in the backlog when this lands | absent | Original; Rocq Stdlib `Exp_prop` for the statement list only; needs power series (b) |
+| The logarithm as the inverse of the series exponential satisfies the two `Analysis/Ln` axioms, as one record | absent | Original; needs the intermediate value row and the row above |
+| Parametric integrals: uniform continuity on a rectangle; continuity and differentiation under the integral sign | absent | Original; Spivak, *Calculus*, for the statement list; needs integration (d) |
+| π and the Gaussian integral: `π` defined as `4 ∫₀¹ 1 / (1 + x²)`, and `∫ exp (- x²)` over the line equal to `sqrt π`, by differentiating `(∫₀ᵗ exp (- x²))² + ∫₀¹ exp (- t² (1 + x²)) / (1 + x²)` in `t` | absent | Original; K. Conrad, "The Gaussian integral", for the proof by differentiation under the integral sign; needs parametric integrals and integration (e) and (f) |
 
 ## 6. Probability and statistics (`theories/StatsBook/`)
 
@@ -112,8 +132,14 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Discrete expectation over a probability mass function on {0, ..., n}; the Bernoulli and discrete uniform distributions | present | Quince `StatsBook/StatsLibPMF` (shared: `E_disc`, `Var_disc`, linearity, the centred variance and its non-negativity), `StatsLibBern` (shared: `bern_pmf`, `E_bern`, `Var_bern`, `H_bern`), `BernPmf`, `BernMean`, `BernVar`, `DuniPmf` (with `duni_mean`); StatProofBook P96, P22, P301, P140 through the same route |
 | Binomial distribution: probability mass function, mean, variance and its range | present | Quince `StatsBook/StatsLibBin` (shared: `C` as `INR` of the kernel's `nat_choose`, `bin_pmf`, absorption, `bin_mean`, `bin_EXX1`, `bin_var`), `BinPmf`, `BinMean`, `BinVar`, `BinVarrange`; StatProofBook P97, P23, P302, P304 through the same route, the sum by `Combinatorics/Binomial`'s `binomial_theorem` |
 | Shannon entropy, cross-entropy and Kullback-Leibler divergence of distributions on {0, ..., n}: KL as cross-entropy minus entropy, non-negativity of entropy, Gibbs' inequality, the Bernoulli entropy and divergence, the uniform's entropy and its maximality | present | Quince `StatsBook/StatsLibEntropy` (shared: `H_disc`, `KL_disc`, `H_cross_disc`), `BernEnt`, `BernKl`, `EntNonneg`, `KlEnt`, `KlNonneg`, `DuniEnt`, `DuniMaxent`; StatProofBook P334, P419, P57, P113, P117, P410, P411 through the same route; the mutual-information identities `CmiJcde`, `CmiMcde`, `CmiMjde`, `DmiJce`, `DmiMce`, `DmiMje` were already present over abstract reals |
-| Differential entropy and continuous information measures | absent | StatProofBook; needs section 5's integration rows (a) to (e) and the derivatives of `exp` and `ln` |
-| Measure-theoretic probability | absent | Long-run; MathComp Analysis for reference only |
+| Finite probability spaces: a mass function on a finite type, events as decidable subsets, conditional probability, independence, random variables and expectation, agreeing with `StatsLibPMF` on {0, ..., n} | absent | Original, in `theories/Probability/`; Mathlib `Probability.ProbabilityMassFunction` for the statement shapes |
+| Markov's and Chebyshev's inequalities; the weak law of large numbers for Bernoulli trials, through the binomial variance | absent | Original, in `theories/Probability/`; standard statements; needs the row above and `StatsLibBin` |
+| Densities on the line: a non-negative function whose improper integral is 1, its distribution function, the expectation of a function under it; the continuous uniform and exponential densities, their means and variances | absent | Original, in `theories/Probability/`; textbook statements, re-sourced 2026-10-17 from the StatProofBook route, which has no continuous proofs; needs section 5's integration (e) and (f) |
+| Differential entropy (a): the continuous uniform, `ln (b - a)`, and the exponential, `1 - ln λ` | absent | Original, in `theories/Probability/`; Cover and Thomas, *Elements of Information Theory*, chapter 8, for the statements; needs the densities row |
+| Differential entropy (b): the normal density, its integral, mean and variance, and its entropy `ln (2 π e σ²) / 2` | absent | Original, in `theories/Probability/`; Cover and Thomas, chapter 8; needs section 5's Gaussian-integral row |
+| Kullback-Leibler divergence between densities and its non-negativity | absent | Original, in `theories/Probability/`; Cover and Thomas, chapter 8; needs the densities row and `ln_le_sub1` |
+| Multiple linear regression in matrix form: the normal equations, the least-squares estimate minimises the residual sum of squares, the hat matrix symmetric and idempotent | absent | Original, in `theories/Statistics/`; textbook statements; needs section 11's least-squares row |
+| Measure-theoretic probability: probability spaces as measure spaces, random variables as measurable maps | absent | Long-run; needs section 13; MathComp Analysis for reference only |
 
 ## 7. Category theory (`theories/Categories/`)
 
@@ -125,11 +151,89 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Adjunctions | present | Quince `Categories/Adjunction` (unit, counit, triangle identities, the hom-set equivalence, the identity adjunction); UniMath `CategoryTheory.Adjunctions.Core` |
 | Terminal and initial objects, binary products and coproducts | present | Quince `Categories/Terminal`, `BinProduct` (sets as examples); UniMath `CategoryTheory.Limits.Terminal`, `Initial`, `BinProducts`, `BinCoproducts` |
 | Limits and colimits of diagrams: graphs, diagrams, cones, limits and colimits, equalizers and pullbacks | present | Quince `Categories/Diagram`, `Equalizer` (equalizers and pullbacks of sets); UniMath `CategoryTheory.Limits.Graphs`, `Equalizers`, `Pullbacks` |
+| Equivalences of categories: fully faithful and essentially surjective functors, adjoint equivalences, and between univalent categories equivalence is equality | absent | UniMath `CategoryTheory.Equivalences.*`, `catiso`, `CategoryEquality` |
+| Slice, coslice and comma categories | absent | UniMath `CategoryTheory.slicecat`, `coslicecat`, `CommaCategories` |
+| Monads, their algebras, the Kleisli category, and the monad of an adjunction | absent | UniMath `CategoryTheory.Monads.Monads`, `MonadAlgebras`, `KleisliCategory` |
+| Exponentials and cartesian closed categories; sets cartesian closed | absent | UniMath `CategoryTheory.Exponentials`, `Limits.*` |
+| Presheaves, the category of elements, representable functors | absent | UniMath `CategoryTheory.Presheaf`, `Elements`, `RepresentableFunctors.*` |
+| Kan extensions; pointwise extensions of set-valued functors | absent | UniMath `CategoryTheory.LeftKanExtension`, `RightKanExtension` |
+| Monoidal categories and monoidal functors; split into sub-nodes before work starts | absent | UniMath `CategoryTheory.Monoidal.Categories`, `Functors` |
+| Additive and abelian categories, the five lemma; split into sub-nodes before work starts | absent | UniMath `CategoryTheory.PreAdditive`, `Additive`, `Abelian`, `FiveLemma`; needs section 9's abelian groups |
 
 ## 8. Experiments (`theories/Experiments/`)
 
 Theorem transport between equivalent specifications: present. A leaf;
 nothing imports it.
+
+## 9. Algebra (`theories/Algebra/`)
+
+The theory of the structures whose predicates section 1 defines.
+
+| Node | State | Sources |
+| --- | --- | --- |
+| Group homomorphisms, subgroups, kernels and images; the subgroup generated by a subset, by words, without resizing | absent | Coq-HoTT `Algebra.Groups.Group`, `Subgroup`; UniMath `Algebra.Groups`, `Groups2` |
+| Normal subgroups, quotient groups, and the first, second and third isomorphism theorems | absent | Coq-HoTT `Algebra.Groups.QuotientGroup`; `Classes.theory.ua_first_isomorphism`, `ua_second_isomorphism`, `ua_third_isomorphism` |
+| Finite groups: cosets and Lagrange's theorem; group actions, orbits, stabilisers, the orbit-stabiliser theorem | absent | Coq-HoTT `Algebra.Groups.Finite`; UniMath `Algebra.GroupAction` |
+| The symmetric group on `Fin n`: transpositions generate it, and the sign homomorphism | absent | Original; Mathlib `GroupTheory.Perm.Sign` for the statement shapes; the kernel's `Fin` |
+| Abelian groups: groups of homomorphisms, biproducts, finite sums, cyclic groups and the integers | absent | Coq-HoTT `Algebra.AbGroups.AbHom`, `Biproduct`, `FiniteSum`, `Cyclic`, `Z` |
+| Free monoids and free groups; presentations | absent | UniMath `Algebra.Free_Monoids_and_Groups`; Coq-HoTT `Algebra.Groups.FreeGroup`, `Presentation` |
+| Ring homomorphisms, ideals, quotient rings | absent | Coq-HoTT `Algebra.Rings.Ring`, `CRing`, `Ideal`, `QuotientRing`; UniMath `Algebra.RigsAndRings` |
+| The Chinese remainder theorem for commutative rings; localisation | absent | Coq-HoTT `Algebra.Rings.ChineseRemainder`, `Localization` |
+| Modules over a ring: submodules, quotient modules, homomorphisms, free modules of finite rank | absent | Coq-HoTT `Algebra.Rings.Module`; UniMath `Algebra.Modules.*` |
+| Matrices over a ring: the matrix ring, transpose, the Kronecker delta | absent | Coq-HoTT `Algebra.Rings.Matrix`, `KroneckerDelta`, `Vector`; UniMath `Algebra.Matrix` |
+| Polynomials over a commutative ring: the polynomial ring, evaluation, degree, division by a monic polynomial | absent | Original; Mathlib `Polynomial` for the statement shapes |
+| Universal algebra: signatures, algebras, homomorphisms, term algebras, the isomorphism theorems | absent | Coq-HoTT `Algebra.Universal.*`, `Classes.theory.ua_*`; UniMath `Algebra.Universal.*` |
+| Constructive algebra: apartness rings and constructive fields; the ordered field over an apartness of HoTT Book chapter 11, the refinement named in section 1 | absent | UniMath `Algebra.Apartness`, `ConstructiveStructures`; Coq-HoTT `Classes.orders.fields` |
+
+## 10. Number theory (`theories/NumberTheory/`)
+
+| Node | State | Sources |
+| --- | --- | --- |
+| Divisibility, gcd and Bézout on the integers, from the kernel's natural-number versions | absent | Kernel `Spaces.Nat.Division` (`nat_gcd`, `nat_bezout`; imported, not re-proved); Rocq Stdlib `ZArith.Znumtheory` for the statement list only |
+| Primes: Euclid's lemma, infinitely many primes, uniqueness of prime factorisation (the kernel proves existence) | absent | Kernel `Spaces.Nat.Division` (`IsPrime`, `prime_factorization`); Rocq Stdlib `Znumtheory` for the statement list only |
+| The integers modulo `n` as a quotient ring; its units are the residues coprime to `n`; modulo a prime it is a field | absent | Original; needs section 9's quotient rings |
+| Fermat's little theorem, Euler's theorem and the totient, Wilson's theorem | absent | Original; through section 9's Lagrange row |
+| The Chinese remainder theorem for the integers | absent | Original; section 9's Chinese remainder row specialised |
+
+## 11. Linear algebra (`theories/LinearAlgebra/`)
+
+| Node | State | Sources |
+| --- | --- | --- |
+| Vectors over a field as `Fin n → F`: the vector space, linear maps, matrices as linear maps | absent | Coq-HoTT `Algebra.Rings.Vector`, `Matrix`; UniMath `Algebra.Matrix`; needs section 9's matrices |
+| Gaussian elimination over a decidable field: row operations, echelon form, solving linear systems, invertibility; split into sub-nodes before work starts | absent | UniMath `Algebra.GaussianElimination.*` |
+| Determinants: the Leibniz formula, multiplicativity, a matrix invertible exactly when its determinant is non-zero | absent | Original; Mathlib `LinearAlgebra.Matrix.Determinant` for the statement shapes; needs section 9's sign row |
+| Inner products on `R`ⁿ: the dot product, Cauchy-Schwarz, the Euclidean norm, orthogonal projection onto the span of finitely many vectors | absent | Original; textbook statements |
+| Least squares: the normal equations, the projection characterisation of the minimiser | absent | Original; needs the inner-product and elimination rows |
+| Symmetric and positive semidefinite matrices; a covariance matrix is positive semidefinite | absent | Original; textbook statements |
+
+## 12. Topology and metric spaces (`theories/Topology/`)
+
+| Node | State | Sources |
+| --- | --- | --- |
+| Topological spaces: open sets as a predicate on subsets, continuous maps, bases, the order topology | absent | UniMath `Topology.Topology`, `Prelim` |
+| Filters and limits along filters | absent | UniMath `Topology.Filters` |
+| Metric spaces and their topology; `R` a metric space; section 5's continuity agrees with topological continuity | absent | Original; Mathlib `Topology.MetricSpace` for the statement shapes |
+| Compactness by open covers; closed bounded intervals compact under `ExcludedMiddle`, from `Analysis/IntervalCover` | absent | Original; textbook statements |
+| Complete metric spaces and the Banach fixed-point theorem | absent | Original; textbook statements |
+| The category of topological spaces | absent | UniMath `Topology.CategoryTop`; needs section 7 |
+
+## 13. Measure theory (`theories/Measure/`)
+
+Long-run. Each node is split into sub-nodes before work starts.
+
+| Node | State | Sources |
+| --- | --- | --- |
+| σ-algebras on a type as predicates on its subsets, one universe up; the σ-algebra generated by a family, without resizing | absent | Original; MathComp Analysis `measure` for reference only |
+| Measures: finite and countable additivity, monotonicity, continuity from below and above | absent | Original; needs the row above |
+| Lebesgue outer measure on `R`, and the measure of an interval | absent | Original; needs the row above and section 12 |
+
+## 14. Optimisation (`theories/Optimization/`)
+
+| Node | State | Sources |
+| --- | --- | --- |
+| Convex sets and convex functions on the reals; Jensen's inequality for finite convex combinations | absent | Original; Boyd and Vandenberghe, *Convex Optimization*, chapters 2 and 3, for the statements |
+| Convexity from derivatives: a non-negative second derivative gives convexity; at a stationary point a convex function has its minimum | absent | Original; needs section 5's Taylor row |
+| Convex functions on `R`ⁿ and their gradients; least squares is convex | absent | Original; needs section 11's least-squares row |
 
 ## Known defects, in the order the process takes them
 
