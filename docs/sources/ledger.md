@@ -370,7 +370,11 @@ Rolle's theorem, the mean value theorem and monotonicity, with Stdlib's
 the stubbed `exp` and `ln`, from the stub axioms alone, with Stdlib's
 `Exp_prop.v` and `Rpower.v` (rocq-stdlib 9.1.0) as statement lists
 only; Stdlib's proofs go through power series and the inverse-function
-rule, Quince's through a quadratic bound on the error. `Analysis/` (2026-10-17) stubs the exponential and the
+rule, Quince's through a quadratic bound on the error. `Analysis/UniformContinuity.v` (2026-10-17) is
+Heine-Cantor on [a, b] under `ExcludedMiddle`, with Stdlib's
+`Rtopology.v` and `RiemannInt.v` (`Heine_cor2`) as statement lists
+only; Stdlib goes through compactness of [a, b], Quince through the
+supremum argument of `IntervalCover.v`. `Analysis/` (2026-10-17) stubs the exponential and the
 logarithm with six axioms, the textbook properties from which Rocq
 Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
 statistics line uses; the lemma names follow Stdlib's, nothing is
@@ -462,4 +466,5 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Analysis/MeanValue.v` | 104 | original (under `ExcludedMiddle`: `MVT` through Rolle and the chord, `derive_increasing_interv`, `null_derivative_loc`) |
 | `theories/Analysis/ExpDerivative.v` | 111 | original (`(1 - h) (exp h - 1 - h) ≤ h * h` from `exp_ineq1_le` at `h` and `- h`; `derivable_pt_lim_exp` through `derivable_pt_lim_quadratic`, `continuity_exp`, `derivable_pt_lim_exp_comp`; Stdlib `Exp_prop` names, proof different: Stdlib differentiates the power series) |
 | `theories/Analysis/LnDerivative.v` | 127 | original (`(1 + t) (t - ln (1 + t)) ≤ t * t` from `ln_le_sub1` at `1 + t` and `/ (1 + t)`; `derivable_pt_lim_ln` for `x > 0` at `t = k / x`, `continuity_ln`, `derivable_pt_lim_ln_comp`; Stdlib `Rpower` names, proof different: Stdlib inverts the derivative of `exp`) |
+| `theories/Analysis/UniformContinuity.v` | 148 | original (`modulus_upto`, `uniform_continuity_ab`; `modulus_extend`, a modulus on [a, x] and a radius of continuity at `c` give one on [a, min b (c + d / 2)]; `Heine_cor2` under `ExcludedMiddle` by the supremum of the points with a modulus; Stdlib `Rtopology`, `RiemannInt` names, proof different: Stdlib uses compactness) |
 | `theories/Reals/Ring.v` | 180 | original (axiom-free since 2026-10-17: `Req` by decidable cases) |
