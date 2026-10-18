@@ -395,6 +395,8 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Numbers/CutsMult.v` | 118 | original (`cut_mult` through corner products after the HoTT Book 11.2, statement only; `cut_mult_comm`, `cut_one`) |
 | `theories/Numbers/CutsSep.v` | 105 | original (`cut_eq_sep`: equality of cuts from separation by roundedness and locatedness; `below_point`, `above_point`; common points of witness intervals) |
 | `theories/Numbers/CutsMultLaws.v` | 190 | original (`cut_mult_one_r`, `cut_mult_assoc` through `triple_point`, `cut_mult_plus_distr_l`, mirrored forms; each a separation at one common point) |
+| `theories/Numbers/CutsOrder.v` | 110 | original (`cut_lt` by a rational between, `cut_le` by inclusion of lower predicates, after the HoTT Book 11.2, statements only; irreflexive, transitive, cotransitive, partial order, rational cuts) |
+| `theories/Numbers/CutsOrderAlg.v` | 114 | original (monotone addition, `0 < 1`, positive and non-negative products, `cut_archimedean`) |
 | `theories/Experiments/SpecEquiv.v` | 171 | original |
 | `theories/Reals/Axioms.v` | 248 | original (since 2026-10-17 one structure axiom, `IsArchimedeanField R`, and eight for the type and operations; the laws of Stdlib's `Raxioms.v` are projections under Stdlib's names) |
 | `theories/Reals/Order.v` | 68 | original |

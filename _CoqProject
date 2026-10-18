@@ -55,6 +55,8 @@ theories/Numbers/CutsBox.v
 theories/Numbers/CutsBoxDecide.v
 theories/Numbers/CutsMult.v
 theories/Numbers/CutsMultLaws.v
+theories/Numbers/CutsOrder.v
+theories/Numbers/CutsOrderAlg.v
 theories/Numbers/CutsSep.v
 theories/Numbers/Int.v
 theories/Numbers/IntOrder.v
