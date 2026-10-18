@@ -1,0 +1,114 @@
+(** Injective maps between finite types [Fin n]. A property decidable
+    at each index is decided for all indices, or fails at a computed
+    one; so injectivity of a map [Fin n -> Fin m] is decided, with two
+    colliding places when it fails. An injective map [Fin n -> Fin n]
+    is an equivalence: follow it by the transposition carrying the
+    image of the last place back to the last place; the result fixes
+    the last place, so it restricts to an injective map on [Fin n],
+    an equivalence by induction, and the whole map is that equivalence
+    plus the last place, then the transposition.
+
+    Original over the kernel's [fin_transpose_last_with] and
+    [unfunctor_sum_l]; the statement shape is Mathlib's
+    [Finite.injective_iff_bijective].
+
+    Contents:
+    1. A decision for every index
+    2. Deciding injectivity
+    3. Injective maps of [Fin n] are equivalences
+
+    Layer: Combinatorics.
+    Dependencies: HoTT Basics, Types, Spaces.Nat, Spaces.Finite.
+
+    License: MIT (this repository's LICENSE). Original. *)
+
+From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin.
+
+Local Open Scope nat_scope.
+
+(** * 1. A decision for every index *)
+
+Definition fin_forall_dec {n : nat} (P : Fin n -> Type) (d : forall i, Decidable (P i))
+  : (forall i, P i) + {i : Fin n & ~ P i}.
+Proof.
+  induction n as [| n IH].
+  - left. intros [].
+  - destruct (IH (fun i => P (inl i)) (fun i => d (inl i))) as [a | [i r]].
+    + destruct (d (inr tt)) as [r | r].
+      * left. intros [i | []]; [exact (a i) | exact r].
+      * right. exact (inr tt; r).
+    + right. exact (inl i; r).
+Defined.
+
+Example fin_forall_dec_one
+  : match fin_forall_dec (n := 3) (fun i => fin_to_nat i = 0) (fun i => dec_paths _ _) with
+    | inl _ => 0 | inr s => fin_to_nat s.1 end = 1
+  := idpath.
+
+(** * 2. Deciding injectivity *)
+
+Definition IsFinInjective {n m : nat} (f : Fin n -> Fin m) : Type
+  := forall x y, f x = f y -> x = y.
+
+Definition fin_injective_dec {n m : nat} (f : Fin n -> Fin m)
+  : IsFinInjective f + {x : Fin n & {y : Fin n & ((f x = f y) * (x <> y))%type}}.
+Proof.
+  assert (d : forall x y, Decidable (f x = f y -> x = y)).
+  { intros x y. destruct (dec_paths (f x) (f y)) as [p | p].
+    - destruct (dec_paths x y) as [q | q].
+      + left. exact (fun _ => q).
+      + right. exact (fun h => q (h p)).
+    - left. intro p'. elim (p p'). }
+  destruct (fin_forall_dec (fun x => forall y, f x = f y -> x = y)
+              (fun x => match fin_forall_dec _ (d x) with
+                        | inl a => inl a
+                        | inr (y; r) => inr (fun a => r (a y)) end)) as [a | [x r]].
+  - left. exact a.
+  - right. destruct (fin_forall_dec _ (d x)) as [a | [y s]]; [elim (r a) |].
+    destruct (dec_paths (f x) (f y)) as [p | p].
+    + destruct (dec_paths x y) as [q | q]; [elim (s (fun _ => q)) |].
+      exact (x; (y; (p, q))).
+    + elim (s (fun p' => Empty_rec (p p'))).
+Defined.
+
+Example fin_injective_dec_const
+  : match fin_injective_dec (n := 2) (m := 2) (fun _ => inr tt) with
+    | inl _ => 0 | inr s => fin_to_nat s.2.1 end = 1
+  := idpath.
+
+(** * 3. Injective maps of [Fin n] are equivalences *)
+
+Theorem isequiv_fin_injective {n : nat} (f : Fin n -> Fin n) (inj : IsFinInjective f)
+  : IsEquiv f.
+Proof.
+  induction n as [| n IH].
+  - snapply isequiv_adjointify; [exact idmap | intros [] | intros []].
+  - pose (t := fin_transpose_last_with n (f (inr tt))).
+    pose (g := fun x => t (f x)).
+    assert (ginj : IsFinInjective g).
+    { intros x y p. exact (inj x y (equiv_inj t p)). }
+    assert (glast : g (inr tt) = inr tt) by exact (fin_transpose_last_with_with n _).
+    assert (gl : forall a, is_inl (g (inl a))).
+    { intro a. recall (g (inl a)) as z eqn:p. destruct z as [k | []].
+      - rewrite p. exact tt.
+      - elim (inl_ne_inr a tt (ginj _ _ (p @ glast^))). }
+    pose (h := unfunctor_sum_l g gl).
+    assert (hinj : IsFinInjective h).
+    { intros x y p. apply (path_sum_inl Unit).
+      apply ginj. exact ((unfunctor_sum_l_beta g gl x)^ @ ap inl p @ unfunctor_sum_l_beta g gl y). }
+    pose proof (IH h hinj) as he.
+    assert (gh : forall x, functor_sum h idmap x = g x).
+    { intros [a | []].
+      - exact (unfunctor_sum_l_beta g gl a).
+      - exact glast^. }
+    assert (ge : IsEquiv g) by exact (isequiv_homotopic _ gh).
+    refine (isequiv_homotopic (t^-1 o g) _).
+    intro x. exact (eissect t (f x)).
+Defined.
+
+Definition equiv_fin_injective {n : nat} (f : Fin n -> Fin n) (inj : IsFinInjective f)
+  : Fin n <~> Fin n
+  := Build_Equiv _ _ f (isequiv_fin_injective f inj).
+
+Example equiv_fin_injective_apply {n : nat} (f : Fin n -> Fin n) (inj : IsFinInjective f)
+  (x : Fin n) : equiv_fin_injective f inj x = f x := idpath.

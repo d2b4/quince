@@ -508,3 +508,6 @@ theories/LinearAlgebra/Solutions.v
 theories/LinearAlgebra/LinearSystem.v
 theories/LinearAlgebra/PermSum.v
 theories/LinearAlgebra/Determinant.v
+theories/Combinatorics/FinInjective.v
+theories/LinearAlgebra/FunSum.v
+theories/LinearAlgebra/DetMult.v

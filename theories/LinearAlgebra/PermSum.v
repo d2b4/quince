@@ -4,8 +4,8 @@
     reindexing along a permutation; it vanishes with one factor, and it
     is one factor times the product with that factor replaced by [1].
     A sum over a finite type, the library's [fsum], is unchanged by an
-    automorphism of the type, and equals its one term when all others
-    vanish. The sign of a permutation, read in a ring as [1] or [-1],
+    automorphism of the type, equals its one term when all others
+    vanish, and takes out a constant factor. The sign of a permutation, read in a ring as [1] or [-1],
     is multiplicative.
 
     Original over section 9's Sign and section 4's FiniteSum; the
@@ -13,14 +13,13 @@
     [Finset.sum_eq_single] and [Equiv.Perm.sign_mul].
 
     Contents:
-    1. A decision for every index
-    2. Products over [Fin n]
-    3. Sums over a finite type
-    4. The sign in a ring
+    1. Products over [Fin n]
+    2. Sums over a finite type
+    3. The sign in a ring
 
     Layer: LinearAlgebra.
-    Dependencies: Algebra GroupHom, SymmetricGroup, PairSums, Sign,
-    FreeModule, CRingTactic; Combinatorics ListSum, FinSumPermute,
+    Dependencies: Algebra GroupHom, SymmetricGroup, Sign, FreeModule,
+    Matrix, CRingTactic; Combinatorics ListSum, FinSumPermute,
     FiniteSum; Hierarchy Operations, Notations, Monoid, Ring; HoTT
     Basics, Types, Truncations, Spaces.Finite.
 
@@ -29,34 +28,15 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.Finite.Fin Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
 From Quince.Combinatorics Require Import ListSum FinSumPermute FiniteSum.
-From Quince.Algebra Require Import GroupHom SymmetricGroup PairSums Sign FreeModule CRingTactic.
+From Quince.Algebra Require Import GroupHom SymmetricGroup Sign FreeModule Matrix CRingTactic.
 
 Local Open Scope hierarchy_scope.
-
-(** * 1. A decision for every index *)
-
-Definition fin_forall_dec {n : nat} (P : Fin n -> Type) (d : forall i, Decidable (P i))
-  : (forall i, P i) + {i : Fin n & ~ P i}.
-Proof.
-  induction n as [| n IH].
-  - left. intros [].
-  - destruct (IH (fun i => P (inl i)) (fun i => d (inl i))) as [a | [i r]].
-    + destruct (d (inr tt)) as [r | r].
-      * left. intros [i | []]; [exact (a i) | exact r].
-      * right. exact (inr tt; r).
-    + right. exact (inl i; r).
-Defined.
-
-Example fin_forall_dec_two
-  : match fin_forall_dec (n := 3) (fun i => nat_ltb (fin_to_nat i) 2 = true) (fun i => dec_paths _ _) with
-    | inl _ => 0%nat | inr s => fin_to_nat s.1 end = 2%nat
-  := idpath.
 
 Section PermSum.
 
   Context {R : Type} `{IsCommutativeRing R}.
 
-  (** * 2. Products over [Fin n] *)
+  (** * 1. Products over [Fin n] *)
 
   #[local] Instance iscommutativemonoid_plus_permsum : IsCommutativeMonoid (A := R) plus zero
     := iscommutativemonoid_isabgroup.
@@ -124,7 +104,7 @@ Section PermSum.
     apply prod_fin_ext. intro i. destruct (dec_paths i r) as [_ | ne]; [reflexivity | exact (h i ne)].
   Qed.
 
-  (** * 3. Sums over a finite type *)
+  (** * 2. Sums over a finite type *)
 
   Context `{Funext}.
 
@@ -154,7 +134,14 @@ Section PermSum.
     apply fsum_ext. intro x. exact (group_inv_l (op := plus) _).
   Qed.
 
-  (** * 4. The sign in a ring *)
+  Lemma fsum_scale {X : Type} `{Finite X} (c : R) (f : X -> R)
+    : fsum (fun x => c * f x) = c * fsum f.
+  Proof.
+    pose proof (merely_equiv_fin X) as en. strip_truncations.
+    exact (fsum_enum _ en _ @ (sum_fin_mult_l c _ _)^ @ ap (mult c) (fsum_enum _ en f)^).
+  Qed.
+
+  (** * 3. The sign in a ring *)
 
   Definition sign_ring {n : nat} (s : perm (Fin n)) : R
     := if sign s then - (1 : R) else 1.

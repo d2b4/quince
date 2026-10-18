@@ -26,15 +26,15 @@
 
     Layer: LinearAlgebra.
     Dependencies: PermSum; Algebra SymmetricGroup, Sign, FreeModule,
-    Matrix, CRingTactic; Combinatorics ListSum, FiniteSum; Hierarchy
-    Operations, Notations, Monoid, Ring; HoTT Basics, Types,
-    Truncations, Spaces.Finite.
+    Matrix, CRingTactic; Combinatorics ListSum, FiniteSum,
+    FinInjective; Hierarchy Operations, Notations, Monoid, Ring; HoTT
+    Basics, Types, Truncations, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Finite.Fin Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
-From Quince.Combinatorics Require Import ListSum FiniteSum.
+From Quince.Combinatorics Require Import ListSum FiniteSum FinInjective.
 From Quince.Algebra Require Import SymmetricGroup Sign FreeModule Matrix CRingTactic.
 From Quince.LinearAlgebra Require Import PermSum.
 
@@ -54,13 +54,6 @@ Section Determinant.
 
   Definition det {n : nat} (A : matrix (R := R) n n) : R
     := fsum (fun s : Fin n <~> Fin n => leibniz_term A s).
-
-  Lemma fsum_scale {X : Type} `{Finite X} (c : R) (f : X -> R)
-    : fsum (fun x => c * f x) = c * fsum f.
-  Proof.
-    pose proof (merely_equiv_fin X) as en. strip_truncations.
-    exact (fsum_enum _ en _ @ (sum_fin_mult_l c _ _)^ @ ap (mult c) (fsum_enum _ en f)^).
-  Qed.
 
   (** Right multiplication by a permutation [t] with [t ∘ t = 1] is an involution. *)
   Definition equiv_perm_op_r {n : nat} (t : perm (Fin n)) (h : forall x, t (t x) = x)
