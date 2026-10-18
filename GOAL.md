@@ -613,3 +613,13 @@ One line per landed batch: date, source, files, commit.
   `ismonic_iskernel_zero`, `isepi_iscokernel_zero`,
   `ismonic_ker_zero`, `isepi_coker_zero`); row (d) present; no stuck
   proofs. Commit `71e8412`.
+- 2026-10-18: exact sequences and the five lemma (section 7, additive
+  and abelian (e)). AbelianPullback (`pb_ob`, `ispullback_pb`,
+  `isepi_pb_pr2`, `Cover`, `epi_cover`, `isepi_cover_id`), Exact
+  (`IsExact`, `exact_cover`, `exact_of_covers`, `ismonic_exact`,
+  `isepi_exact`, `exact_kernel`), ShortExact (`ShortExact`,
+  `iskernel_exact_monic`, `iscokernel_exact_epi`,
+  `short_exact_kernel`), FourLemma (`four_lemma_monic`,
+  `four_lemma_epi`), FiveLemma (`five_lemma_isiso`,
+  `short_five_lemma`); row (e) present; no stuck proofs. Commit
+  `56c90af`.
