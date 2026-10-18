@@ -15,28 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-Plan: section 9 node "Modules over a ring: submodules, quotient modules,
-homomorphisms, free modules of finite rank", absent. Files:
-Algebra/Module.v (a scalar-action class and left modules over a ring on
-an abelian group over the operation classes; scalars of zero, of
-negatives, as group homomorphisms, over finite sums; the ring as a
-module over itself), Algebra/ModuleHom.v (module homomorphisms; zero
-and negatives, identities, composites, inverses), Algebra/Submodule.v
-(submodules as subgroups closed under scalars; the zero and whole
-submodules, intersections, sums, kernels, images, preimages),
-Algebra/QuotientModule.v (the quotient of a module by a submodule, the
-projection a homomorphism with the submodule as kernel under
-Univalence, its universal property, the first isomorphism theorem),
-Algebra/FreeModule.v (functions on `Fin n` into the ring under Funext
-as a module; the Kronecker delta and its sums; the basis vectors and
-the decomposition of a vector), Algebra/FreeModuleRec.v (a family of
-`n` elements of a module extends uniquely to a homomorphism from the
-free module of rank `n` sending the basis to it). Sources: Coq-HoTT
-`Algebra.Rings.Module`, `Vector`, `KroneckerDelta` at fd31233 (BSD
-2-clause, in the ledger); the universal property of the free module
-original, Mathlib `Basis.constr` for the statement shape. Why: the
-next absent node in map order; its prerequisites, rings and quotient
-groups, are present.
+(none)
 
 ## Batch log
 
@@ -673,3 +652,13 @@ One line per landed batch: date, source, files, commit.
   (`iscommutativering_loc`, `loc_in`, `loc_in_recip`,
   `loc_ind_hprop`), LocalizationRec (`loc_rec`, `isringhom_loc_rec`,
   `loc_rec_unique`); row present; no stuck proofs. Commit `46444dc`.
+- 2026-10-18: modules over a ring (section 9). Module (`Scalar`,
+  `IsLeftModule`, `scalar_zero_l`, `scalar_neg_l`, `scalar_sum_fin`,
+  `isleftmodule_self`), ModuleHom (`IsModuleHom`,
+  `ismodulehom_compose`, `ismodulehom_inverse`), Submodule
+  (`IsSubmodule`, `isleftmodule_submodule`, `issubmodule_sum`,
+  `issubmodule_kernel`, `issubmodule_image`), QuotientModule
+  (`isleftmodule_qm`, `qm_rec`, `module_first_isomorphism`),
+  FreeModule (`fvec`, `kronecker`, `sum_fin_single`,
+  `fvec_decompose`), FreeModuleRec (`fvec_rec`, `fvec_rec_basis`,
+  `fvec_rec_unique`); row present; no stuck proofs. Commit `52978c0`.
