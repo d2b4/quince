@@ -15,29 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-Plan: section 6 node "Densities on the line: a non-negative function
-whose improper integral is 1, its distribution function, the
-expectation of a function under it; the continuous uniform and
-exponential densities, their means and variances", absent. Files:
-Analysis/IntegralPiecewise.v (a function that vanishes on an open
-interval integrates to zero over its closure, whatever its values at
-the ends; so functions agreeing on an open interval have the same
-integral), Analysis/ExpPolyDecay.v (exp y ≥ (y / k)^k for y ≥ 0, so
-x^k exp (- λ x) tends to zero), Analysis/ImproperPiecewise.v (improper
-integrals of functions vanishing on a half-line or outside an
-interval, shifted along the line, or given by a primitive with a
-limit), Probability/Density.v (the record of a
-density; distribution functions as limits of integrals from -∞, their
-increments and monotonicity; expectations, means and variances as
-improper integrals), Probability/UniformDensity.v (the uniform density
-on [a, b]: integrable on every interval by splitting at the clamped
-ends, total mass 1, its distribution function, mean (a + b) / 2 and
-variance (b - a)² / 12), Probability/ExponentialDensity.v (the
-exponential density of rate λ: total mass 1, distribution function
-1 - exp (- λ x), mean 1 / λ and variance 1 / λ², by primitives and the
-decay of x^k exp (- λ x)). Sources: original; textbook statements.
-Why: the next absent node in map order, its prerequisites (integration
-(e) and (f)) present.
+(none)
 
 ## Batch log
 
@@ -468,3 +446,11 @@ One line per landed batch: date, source, files, commit.
   for the proportion of successes; re-proved without StatsLibBin, which
   the layers keep out of reach; section 6 weak law present; no stuck
   proofs. Commit `0a39337`.
+- 2026-10-18: densities. Analysis/IntegralPiecewise, ExpPolyDecay and
+  ImproperPiecewise (integrals unchanged at the ends of an interval,
+  `x^k exp (- λ x)` tending to 0, improper integrals of piecewise
+  functions and by primitives), Probability/Density, UniformDensity and
+  ExponentialDensity (`Density`, `is_cdf`, `cdf_increment`, `cdf_mono`,
+  expectations; uniform mean (a + b) / 2 and variance (b - a)² / 12;
+  exponential cdf 1 - exp (- λ x), mean 1 / λ, variance 1 / λ²);
+  section 6 densities present; no stuck proofs. Commit `dc888c4`.
