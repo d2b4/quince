@@ -66,6 +66,9 @@ theories/Analysis/UniformDerivative.v
 theories/Probability/FiniteSpace.v
 theories/Probability/Conditional.v
 theories/Probability/Expectation.v
+theories/Probability/Markov.v
+theories/Probability/BinomialMoments.v
+theories/Probability/WeakLaw.v
 theories/Combinatorics/Binomial.v
 theories/Combinatorics/BoundedSearch.v
 theories/Combinatorics/Counting.v

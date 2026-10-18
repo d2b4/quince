@@ -15,7 +15,23 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-(none)
+Plan: section 6 node "Markov's and Chebyshev's inequalities; the weak
+law of large numbers for Bernoulli trials, through the binomial
+variance", absent. Files: Probability/Markov.v (variance; the event
+that a random variable is at least a; Markov's inequality for a
+non-negative variable; Chebyshev's inequality), Probability/
+BinomialMoments.v (the binomial mass function by its recursion in the
+number of trials, its support and normalisation, the recursion of its
+expectations, the mean n p, the second moment and the variance
+n p (1 - p), and the binomial space on Fin (S n) through pmf_space),
+Probability/WeakLaw.v (the proportion of successes in n trials has
+mean p and variance p (1 - p) / n, so by Chebyshev the probability that
+it is at least eps from p is at most p (1 - p) / (n eps²)). The node
+names StatsLibBin, but the layer table keeps Probability from importing
+StatsBook, and selecting-sources.md prefers re-proving: the binomial
+moments are re-proved here by a recursion StatsLibBin does not use.
+Sources: original; standard statements. Why: the next absent node in
+map order, its prerequisite (finite probability spaces) present.
 
 ## Batch log
 

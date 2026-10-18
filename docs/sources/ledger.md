@@ -433,7 +433,10 @@ Conrad's expository note "The Gaussian integral", cited for the idea
 only, nothing copied. `Combinatorics/FinSumPermute.v`, `FiniteSum.v`
 and `Probability/FiniteSpace.v`, `Conditional.v`, `Expectation.v`
 (2026-10-18) are original, with Mathlib's probability mass functions as
-statement shapes only. `Analysis/` (2026-10-17) stubs the exponential and the
+statement shapes only. `Probability/Markov.v`, `BinomialMoments.v`
+and `WeakLaw.v` (2026-10-18) are original, with standard statements;
+the binomial moments are re-proved by the recursion in the number of
+trials, not taken from the StatsBook binomial files. `Analysis/` (2026-10-17) stubs the exponential and the
 logarithm with six axioms, the textbook properties from which Rocq
 Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
 statistics line uses; the lemma names follow Stdlib's, nothing is
@@ -583,4 +586,7 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Probability/FiniteSpace.v` | 172 | original (`sum_fin_scal`, `sum_fin_le`, `sum_fin_const`, `fsum_scal`, `fsum_le`, `fsum_nonneg`; `FinProbSpace`, `event`, `prob`, `ev_not`, `ev_and`, `ev_or`, `prob_nonneg`, `prob_full`, `prob_empty`, `prob_le_1`, `prob_mono`, `prob_or_and`, `prob_disjoint`, `prob_not`, `uniform_space`) |
 | `theories/Probability/Conditional.v` | 107 | original (`prob_ext`, `prob_split`, `prob_and_comm`, `cond_prob`, `cond_prob_mult`, `total_probability`, `bayes`, `independent`, `independent_sym`, `independent_cond`, `independent_not`) |
 | `theories/Probability/Expectation.v` | 99 | original (`random_variable`, `expect`, `expect_plus`, `expect_scal`, `expect_const`, `expect_le`, `expect_nonneg`, `indicator`, `expect_indicator`, `pmf_space`, `expect_pmf_space`) |
+| `theories/Probability/Markov.v` | 96 | original (`variance`, `variance_nonneg`, `ev_ge`, `le_div_of_mult`, `markov`, `sqr_le_of_abs`, `chebyshev`) |
+| `theories/Probability/BinomialMoments.v` | 184 | original (`binp`, `binp_support`, `bin_expect`, `bin_expect_ext`, `bin_expect_plus`, `bin_expect_scal`, `bin_expect_succ`, `bin_total`, `bin_mean`, `bin_second`, `bin_variance`, `binp_nonneg`, `binp_sum`, `binomial_space`, `expect_binomial_space`) |
+| `theories/Probability/WeakLaw.v` | 76 | original (`trials`, `proportion`, `proportion_mean`, `proportion_variance`, `weak_law`) |
 | `theories/Reals/Ring.v` | 180 | original (axiom-free since 2026-10-17: `Req` by decidable cases) |
