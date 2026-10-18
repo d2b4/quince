@@ -457,3 +457,10 @@ theories/Algebra/UAHom.v
 theories/Algebra/UATerm.v
 theories/Algebra/UATermSet.v
 theories/Algebra/UATermRec.v
+theories/Algebra/FinQuotient.v
+theories/Algebra/UACongruence.v
+theories/Algebra/UAQuotient.v
+theories/Algebra/UASubalgebra.v
+theories/Algebra/UAFirstIso.v
+theories/Algebra/UASecondIso.v
+theories/Algebra/UAThirdIso.v
