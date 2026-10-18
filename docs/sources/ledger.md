@@ -436,7 +436,11 @@ and `Probability/FiniteSpace.v`, `Conditional.v`, `Expectation.v`
 statement shapes only. `Probability/Markov.v`, `BinomialMoments.v`
 and `WeakLaw.v` (2026-10-18) are original, with standard statements;
 the binomial moments are re-proved by the recursion in the number of
-trials, not taken from the StatsBook binomial files. `Analysis/` (2026-10-17) stubs the exponential and the
+trials, not taken from the StatsBook binomial files.
+`Analysis/IntegralPiecewise.v`, `ExpPolyDecay.v`, `ImproperPiecewise.v`
+and `Probability/Density.v`, `UniformDensity.v`,
+`ExponentialDensity.v` (2026-10-18) are original, with textbook
+statements. `Analysis/` (2026-10-17) stubs the exponential and the
 logarithm with six axioms, the textbook properties from which Rocq
 Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
 statistics line uses; the lemma names follow Stdlib's, nothing is
@@ -589,4 +593,10 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Probability/Markov.v` | 96 | original (`variance`, `variance_nonneg`, `ev_ge`, `le_div_of_mult`, `markov`, `sqr_le_of_abs`, `chebyshev`) |
 | `theories/Probability/BinomialMoments.v` | 184 | original (`binp`, `binp_support`, `bin_expect`, `bin_expect_ext`, `bin_expect_plus`, `bin_expect_scal`, `bin_expect_succ`, `bin_total`, `bin_mean`, `bin_second`, `bin_variance`, `binp_nonneg`, `binp_sum`, `binomial_space`, `expect_binomial_space`) |
 | `theories/Probability/WeakLaw.v` | 76 | original (`trials`, `proportion`, `proportion_mean`, `proportion_variance`, `weak_law`) |
+| `theories/Analysis/IntegralPiecewise.v` | 175 | original (`squeezed_zero_open`: a function vanishing on an open interval integrates to zero over its closure; `squeezed_degenerate`, `squeezed_agree_open`, `Riemann_integrable_agree_open`, `RiemannInt_agree_open`) |
+| `theories/Analysis/ExpPolyDecay.v` | 113 | original (`exp_nat_mult`, `exp_ge_pow`, `decay_rate`, `poly_exp_bound`, `poly_exp_decay`, `poly_plus_exp_decay`) |
+| `theories/Analysis/ImproperPiecewise.v` | 172 | original (`zero_integrable`, `RiemannInt_zero_open`, `improper_to_unique`, `improper_to_zero`, `improper_to_shift`, `improper_from_agree`, `improper_from_vanish`, `improper_from_primitive`, `improper_compact`, `improper_compact_primitive`) |
+| `theories/Probability/Density.v` | 112 | original (`Density`, `is_cdf`, `cdf_unique`, `cdf_increment`, `cdf_mono`, `is_expectation`, `expectation_unique`, `is_mean`, `is_variance`, `variance_unique`) |
+| `theories/Probability/UniformDensity.v` | 205 | original (`unif`, `unif_total`, `uniform`, `unif_cdf`, `uniform_cdf`, `uniform_mean`, `uniform_variance`) |
+| `theories/Probability/ExponentialDensity.v` | 183 | original (`expo`, `expo_total`, `exponential`, `expo_cdf`, `exponential_cdf`, `decay_lim`, `moment_from`, `exponential_mean`, `exponential_variance`) |
 | `theories/Reals/Ring.v` | 180 | original (axiom-free since 2026-10-17: `Req` by decidable cases) |

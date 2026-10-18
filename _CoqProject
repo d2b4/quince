@@ -14,6 +14,7 @@ theories/Analysis/Exp.v
 theories/Analysis/ExpBinomial.v
 theories/Analysis/ExpDerivative.v
 theories/Analysis/ExpModel.v
+theories/Analysis/ExpPolyDecay.v
 theories/Analysis/ExpSeries.v
 theories/Analysis/ExtremeValue.v
 theories/Analysis/FTC.v
@@ -25,11 +26,13 @@ theories/Analysis/Improper.v
 theories/Analysis/ImproperComparison.v
 theories/Analysis/ImproperExp.v
 theories/Analysis/ImproperLine.v
+theories/Analysis/ImproperPiecewise.v
 theories/Analysis/Integral.v
 theories/Analysis/IntegralAdditive.v
 theories/Analysis/IntegralContinuous.v
 theories/Analysis/IntegralDerivative.v
 theories/Analysis/IntegralLinear.v
+theories/Analysis/IntegralPiecewise.v
 theories/Analysis/IntegrationRules.v
 theories/Analysis/IntermediateValue.v
 theories/Analysis/IntervalCover.v
@@ -69,6 +72,9 @@ theories/Probability/Expectation.v
 theories/Probability/Markov.v
 theories/Probability/BinomialMoments.v
 theories/Probability/WeakLaw.v
+theories/Probability/Density.v
+theories/Probability/UniformDensity.v
+theories/Probability/ExponentialDensity.v
 theories/Combinatorics/Binomial.v
 theories/Combinatorics/BoundedSearch.v
 theories/Combinatorics/Counting.v
