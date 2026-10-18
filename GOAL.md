@@ -632,3 +632,13 @@ One line per landed batch: date, source, files, commit.
   `normal_closure_rec`), Presentation (`Presentation`,
   `presented_group`, `pres_rec`, `pres_rec_unique`); row present; no
   stuck proofs. Commit `2e7d050`.
+- 2026-10-18: ring homomorphisms, ideals, quotient rings (section 9).
+  RingHom (`IsRingHom`, `ringhom_zero`, `ringhom_neg`,
+  `isringhom_inverse`), Ideal (`IsLeftIdeal`, `IsRightIdeal`,
+  `IsIdeal`, `isideal_sum`, `isideal_kernel`, `isideal_preimage`,
+  `isideal_multiples`), IdealGenerated (`ideal_generated`,
+  `ideal_generated_rec`, `ideal_principal_multiples`), QuotientRing
+  (`quotient_ring`, `kernel_qr_class`, `qr_rec`,
+  `iscommutativering_qr`), RingFirstIsomorphism
+  (`isinjective_ring_first_iso_map`, `ring_first_isomorphism`); row
+  present; no stuck proofs. Commit `ea6a436`.
