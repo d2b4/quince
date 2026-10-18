@@ -15,26 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-Plan: section 9 node "Universal algebra: signatures with finite
-arities, algebras, homomorphisms, term algebras and their universal
-property", absent; split on 2026-10-18 from the universal algebra row,
-whose second half (congruences, quotients, subalgebras, isomorphism
-theorems) is the next batch. Files: Algebra/UAlgebra.v (multi-sorted
-signatures whose symbols have finite arities, operations, algebras on
-families of sets, paths of algebras), Algebra/UAHom.v (homomorphisms,
-identity, composition and its laws, paths of homomorphisms),
-Algebra/UATerm.v (terms over a family of variables, their induction
-principle, and the extension of a family of relations to terms, an
-equivalence relation when the family is one), Algebra/UATermSet.v
-(terms form sets, the variables and operations are injective, the term
-algebra), Algebra/UATermRec.v (the homomorphism determined by values
-on variables, and the universal property: homomorphisms out of the
-term algebra are equivalent to maps on variables). Sources: Coq-HoTT
-`Algebra.Universal.Algebra`, `Homomorphism`, `TermAlgebra` at fd31233,
-restated to finite arities (`Fin n`) as in Coq-HoTT's
-`Classes.interfaces.ua_algebra`, so that quotient algebras exist
-without choice in the next batch. Why: the next absent node in map
-order; its prerequisites (sets, quotients, finite types) are present.
+(none)
 
 ## Batch log
 
@@ -696,3 +677,11 @@ One line per landed batch: date, source, files, commit.
   (`deg_lt`, `pcoeff_mult_top`, `IsMonicDeg`), PolyDivision
   (`division_unique`, `division`, `pdiv_pmod`, `deg_lt_pmod`); row
   present; no stuck proofs. Commit `f9c6808`.
+- 2026-10-18: universal algebra, first half (section 9; row split),
+  Coq-HoTT `Algebra.Universal`, restated to finite arities. UAlgebra
+  (`Signature`, `UAlgebra`, `path_ualgebra`), UAHom (`IsUAHom`,
+  `UAHom`, `path_uahom`, `uahom_compose`, `isuahom_inverse`), UATerm
+  (`Term`, `extend_drel`, `isequivrel_extend_rel`), UATermSet
+  (`ishset_term`, `term_algebra`, `isinj_tops`), UATermRec
+  (`term_rec`, `term_algebra_ump`, `term_rec_unique`); row present; no
+  stuck proofs. Commit `4f7a335`.
