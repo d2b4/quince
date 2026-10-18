@@ -570,7 +570,10 @@ through the natural absolute value, with Rocq Stdlib 9.1.0
 the same way, and proves the uniqueness the kernel leaves open.
 `IntMod`, `IntModUnits` and `IntModField` are the integers modulo `n`
 over section 9's `QuotientRing`, with Mathlib's `ZMod` as the statement
-list only.
+list only; `IntResidue`, `IntModFinite`, `Totient`, `Euler` and
+`Algebra/FiniteAbelianPower` give Euler's and Fermat's theorems by the
+product of a finite abelian group, not through Lagrange's theorem, so
+no Univalence is assumed.
 
 | Quince file | Lines | Note |
 | --- | --- | --- |
@@ -752,3 +755,8 @@ list only.
 | `theories/NumberTheory/IntMod.v` | 158 | original (`zmod n` the quotient ring by `multiples_of n`; `zmod_eqb` a Boolean test descended by `Quotient_rec2`; `zmod_path_iff` and `zmod_zero_iff` without Univalence; `decidablepaths_zmod`; shapes from Mathlib `ZMod.intCast_eq_intCast_iff_dvd_sub`) |
 | `theories/NumberTheory/IntModUnits.v` | 73 | original (`cring_inverse_unique`, `zmod_bezout_inverse`, `zmod_unit_iff_coprime`; shape from Mathlib `ZMod.isUnit_iff_coprime`) |
 | `theories/NumberTheory/IntModField.v` | 101 | original (`zmod_inv_rep` by Bézout, `inv_zmod` well defined on classes, `isdecfield_zmod` for a prime modulus, `isfield_zmod` under Funext for the apartness `x <> y`; inverses compute) |
+| `theories/Algebra/FiniteAbelianPower.v` | 76 | original (`sum_fin_const_npow`, `translate_equiv`, `abgroup_pow_card`: in a finite abelian group `x ^ |G| = e`, by comparing the product of an enumeration with the product of its translates; statement from Mathlib `pow_card_eq_one`) |
+| `theories/NumberTheory/IntResidue.v` | 110 | original (`int_abs_sub_lt`, `nat_residue_unique`, `nat_residue_spec`, `int_residue` computing, `int_residue_lt`, `int_residue_spec`, `int_residue_unique`; statement list from Stdlib `Z.mod_pos_bound`, `Z.mod_unique`) |
+| `theories/NumberTheory/IntModFinite.v` | 107 | original (`zmod_residue` descended to classes, `equiv_zmod_finnat`, `equiv_fin_zmod`, `finite_zmod` with `fcard_zmod` by computation, `zmod_unit` a proposition, `decidable_zmod_unit`, `finite_zmod_units`; statement list from Mathlib `ZMod.card`) |
+| `theories/NumberTheory/Totient.v` | 102 | original (`totient` by counting, computing; `fcard_zmod_units`, `sum_fin_indicator_pos`, `totient_pred_prime`, `totient_prime`; statement list from Mathlib `Nat.totient`, `ZMod.card_units_eq_totient`, `Nat.totient_prime`) |
+| `theories/NumberTheory/Euler.v` | 116 | original (`isabgroup_units` the units of `zmod n`, `units_npow_pr1`, `zmod_class_npow`, `euler_zmod`, `euler`, `fermat`, `fermat_little`; statement list from Mathlib `ZMod.pow_totient`, `ZMod.pow_card_sub_one_eq_one`) |

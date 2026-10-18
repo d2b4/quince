@@ -484,3 +484,8 @@ theories/NumberTheory/PrimeFactorization.v
 theories/NumberTheory/IntMod.v
 theories/NumberTheory/IntModUnits.v
 theories/NumberTheory/IntModField.v
+theories/Algebra/FiniteAbelianPower.v
+theories/NumberTheory/IntResidue.v
+theories/NumberTheory/IntModFinite.v
+theories/NumberTheory/Totient.v
+theories/NumberTheory/Euler.v
