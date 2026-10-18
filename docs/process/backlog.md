@@ -50,3 +50,11 @@ maintain status columns.
   section 5 (the Riemann or Darboux integral of continuous functions
   on [a, b], uniform continuity, the fundamental theorem of calculus;
   sized at several rows) before starting.
+- 2026-10-17: Planning found no gap that can be started. The three
+  absent rows left in the concept map are blocked: section 2's linear
+  arithmetic procedure (no source; an original reflective procedure to
+  design and split), section 6's differential entropy (no integration
+  node in the map) and section 6's measure-theoretic probability
+  (long-run; needs integration and measure theory, neither in the
+  map). The next step is a map revision: add and split an integration
+  node in section 5, or decide the linear arithmetic design.
