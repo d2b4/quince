@@ -391,6 +391,7 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Reals/Abs.v` | 139 | original (`Rabs` by the sign; value on each sign, non-negativity, `Rle_abs`, `Rabs_Ropp`, `Rabs_minus_sym`, the bounds `Rabs_def1`, `Rabs_def2`, `Rabs_le`, positivity off zero, `Rabs_eq_0`, idempotence; Stdlib `Rbasic_fun` names) |
 | `theories/Reals/AbsTriangle.v` | 74 | original (`Rabs_mult`, `Rabs_triang`, `Rabs_triang_inv`, `Rabs_triang_inv2`; Stdlib `Rbasic_fun` names) |
 | `theories/Reals/Dist.v` | 97 | original (`Rdist x y := Rabs (x - y)`; non-negativity, symmetry, zero iff equal, triangle inequality, additivity, opposites, scaling, the two-sided bounds `Rdist_lt_bounds`, `Rdist_lt_of_bounds`, the product bound; Stdlib `Rfunctions` names) |
+| `theories/Reals/Completeness.v` | 65 | original (stub: one axiom, `completeness`, Stdlib `Raxioms` shape over `R -> HProp` with truncated boundedness and inhabitation; `is_upper_bound`, `bound`, `is_lub`, uniqueness) |
 | `theories/Reals/Archimedean.v` | 96 | original (`INR` monotone, `Rinv_lt_contravar`, `Rinv_le_contravar`, `Rinv_involutive_pos`, `archimedes_inv` and `Rinv_INR_lt`: the terms `/ INR (S n)` eventually below any positive `eps`; Stdlib `RIneq`, `Rlimit` names) |
 | `theories/Analysis/Exp.v` | 119 | original (stub: four axioms; the rest derived) |
 | `theories/Analysis/Ln.v` | 121 | original (stub: two axioms; the rest derived) |

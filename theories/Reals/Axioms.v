@@ -5,8 +5,8 @@
     that axiom, under Stdlib's name and statement. Refounded on
     2026-10-17 from twenty-seven axioms stating the laws directly.
     Rle is DEFINED as (Rlt x y) + (x = y); the structure axiom couples
-    it to Rlt through x < y iff x ≤ y and not y ≤ x. Consistency is to
-    be validated by constructing Dedekind or Cauchy reals.
+    it to Rlt through x < y iff x ≤ y and not y ≤ x. Completeness is
+    the tenth axiom, in Completeness.v; Dedekind cuts are the model.
 
     Contents:
     1. The type and its operations (eight axioms); registration

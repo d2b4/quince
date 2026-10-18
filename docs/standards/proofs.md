@@ -21,12 +21,18 @@ call Stdlib's `lra`; it cannot see the axiomatic `R`.
 `scripts/check_standards.sh`, today `Reals/Axioms.v` (the type of
 reals, its seven operations and the one structure axiom
 `R_archimedean_field : IsArchimedeanField R`, nine axioms; the laws
-are projections),
+are projections), `Reals/Completeness.v` (the least-upper-bound
+axiom `completeness` in the shape of Stdlib's `Raxioms.completeness`,
+over predicates `R -> HProp` with truncated hypotheses, one axiom;
+added 2026-10-17, so `R` rests on ten axioms),
 `Analysis/Exp.v` (the exponential and three of its laws, four axioms)
 and `Analysis/Ln.v` (the logarithm and its inversion of the
 exponential, two axioms).
 Adding an axiom anywhere means editing that list and the docstring that
-counts them. Every theorem's assumption set should be reproducible with
+counts them. Excluded middle is never an axiom: a file that needs it,
+such as the agreement of the constructed reals with `Reals/Axioms`
+(classical, since `IsOrderedField` carries decidable trichotomy),
+takes the kernel's `ExcludedMiddle` as a section hypothesis. Every theorem's assumption set should be reproducible with
 `Print Assumptions`.
 
 **`Admitted`** does not ship on `main` unless the proof carries the

@@ -7,16 +7,6 @@ maintain status columns.
   written but have not been run; confirm the clean-machine build passes
   (`docker build .`) and that the CI cache key works, then remove this
   line.
-- 2026-10-17: Section 2 "Reals, constructed" is blocked by a design
-  decision, not a prerequisite: HoTT Book 11.3's Cauchy completion is a
-  higher inductive-inductive type that Coq-HoTT builds with a private
-  inductive in its re-prove directory `Classes`, and kernel.md reserves
-  private inductives to the kernel; the alternative, UniMath
-  `RealNumbers.DedekindCuts` (587 lines), lands a universe higher and
-  needs resizing or a bump in `Reals/Axioms`. Decide between a
-  Quince-owned private inductive and Dedekind cuts, then split the node
-  into sub-nodes (completion, operations, order, agreement with the
-  axioms) before starting.
 - 2026-10-17: Section 2 "Linear arithmetic decision procedure" is
   blocked for want of a source: Rocq's `lra` is a plugin fixed to
   Stdlib's `R`, so the node is an original reflective procedure over
@@ -49,11 +39,8 @@ maintain status columns.
   audited-assumptions measure; its kernel-line warning (added
   2026-10-17) becomes an error when the last `HoTT.Classes` import
   migrates.
-- 2026-10-17: Section 5 "Completeness" is blocked by the same decision
-  as section 2's constructed reals: `Reals/Axioms` is an Archimedean
-  ordered field with nine axioms and no least-upper-bound axiom, so
-  monotone and Cauchy convergence cannot be proved. Either add a tenth
-  axiom (the shape of Stdlib `Raxioms.completeness`, over a predicate
-  `R -> HProp`) and extend the allow-list and the axiom count in
-  `docs/standards/proofs.md`, or wait for the constructed reals and
-  prove it. The sequence, limit and series rows do not need it.
+- 2026-10-17: `R` rests on ten axioms since `Reals/Completeness` added
+  the least-upper-bound axiom; the Dedekind-cut model (section 2 rows
+  (a) to (e)) is to prove the cuts satisfy all ten under
+  `ExcludedMiddle` as a section hypothesis, which shows them consistent
+  relative to the kernel with excluded middle.

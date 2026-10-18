@@ -10,6 +10,7 @@ MAX_LINES=250
 # Files allowed to declare axioms (standards: proofs.md, "Axioms").
 AXIOM_FILES=(
     theories/Reals/Axioms.v
+    theories/Reals/Completeness.v
     theories/Analysis/Exp.v
     theories/Analysis/Ln.v
 )

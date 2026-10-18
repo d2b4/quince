@@ -118,6 +118,7 @@ theories/Reals/Abs.v
 theories/Reals/AbsTriangle.v
 theories/Reals/Archimedean.v
 theories/Reals/Axioms.v
+theories/Reals/Completeness.v
 theories/Reals/Dist.v
 theories/Reals/Inequalities.v
 theories/Reals/MinMax.v
