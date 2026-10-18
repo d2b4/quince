@@ -518,4 +518,6 @@ theories/LinearAlgebra/EuclideanNorm.v
 theories/LinearAlgebra/GramSchmidt.v
 theories/LinearAlgebra/OrthogonalProjection.v
 theories/LinearAlgebra/LeastSquares.v
+theories/LinearAlgebra/Symmetric.v
+theories/LinearAlgebra/Semidefinite.v
 theories/Statistics/LinearRegression.v

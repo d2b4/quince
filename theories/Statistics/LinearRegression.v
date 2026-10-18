@@ -15,21 +15,21 @@
     ring, the inverse given; the minimisation needs an ordered field
     with decidable paths.
 
-    Original over section 11's LinearMap, DotProduct and LeastSquares;
+    Original over section 11's LinearMap, DotProduct, LeastSquares and
+    Symmetric, which defines the Gram matrix;
     the statements are the textbook ones, with Mathlib's
     [Matrix.transpose_mul_mulVec_eq_iff], [Matrix.transpose_nonsing_inv]
     and [Matrix.IsHermitian] as the statement shapes only.
 
     Contents:
     1. The residual sum of squares, the estimate and the hat matrix
-    2. The inverse of a symmetric matrix
-    3. The hat matrix
-    4. The estimate minimises the residual sum of squares
-    5. Over the two-element field
+    2. The hat matrix
+    3. The estimate minimises the residual sum of squares
+    4. Over the two-element field
 
     Layer: Statistics.
     Dependencies: LinearAlgebra VectorSpace, LinearMap, DotProduct,
-    OrthogonalProjection, LeastSquares; Algebra Module, FreeModule,
+    OrthogonalProjection, LeastSquares, Symmetric; Algebra Module, FreeModule,
     Matrix, MatrixRing, MatrixTranspose; Hierarchy Operations,
     Notations, Orders, Monoid, Ring, Field, OrderedRing; HoTT Basics,
     Types, Spaces.Finite.
@@ -40,7 +40,7 @@ From HoTT Require Import Basics Types Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing MatrixTranspose.
 From Quince.LinearAlgebra Require Import VectorSpace LinearMap DotProduct OrthogonalProjection
-  LeastSquares.
+  LeastSquares Symmetric.
 
 Local Open Scope hierarchy_scope.
 
@@ -53,9 +53,6 @@ Section Regression.
   Definition rss {m p : nat} (X : matrix (R := R) m p) (y : fvec m) (β : fvec p) : R
     := dot (y - matrix_apply X β) (y - matrix_apply X β).
 
-  Definition gram {m p : nat} (X : matrix (R := R) m p) : matrix p p
-    := matrix_mult (matrix_transpose X) X.
-
   (** The estimate and the hat matrix for a given inverse [M] of the
       Gram matrix. *)
 
@@ -67,28 +64,7 @@ Section Regression.
 
   Context `{Funext}.
 
-  (** * 2. The inverse of a symmetric matrix *)
-
-  Lemma gram_symmetric {m p : nat} (X : matrix (R := R) m p)
-    : matrix_transpose (gram X) = gram X.
-  Proof. exact (matrix_transpose_mult _ _). Qed.
-
-  Theorem matrix_inverse_symmetric {n : nat} (A M : matrix (R := R) n n)
-    (sA : matrix_transpose A = A) (inv : matrix_inverse A M)
-    : matrix_transpose M = M.
-  Proof.
-    refine ((matrix_mult_identity_r _)^ @ _).
-    refine (ap (matrix_mult _) (fst inv)^ @ _).
-    refine (matrix_mult_assoc _ _ _ @ _).
-    refine (_ @ matrix_mult_identity_l M).
-    apply (ap (fun B => matrix_mult B M)).
-    refine (ap (fun B => matrix_mult _ B) sA^ @ _).
-    refine ((matrix_transpose_mult A M)^ @ _).
-    refine (ap matrix_transpose (fst inv) @ _).
-    exact (matrix_transpose_identity n).
-  Qed.
-
-  (** * 3. The hat matrix *)
+  (** * 2. The hat matrix *)
 
   Section Hat.
 
@@ -98,7 +74,7 @@ Section Regression.
     Lemma hat_apply (y : fvec m) : matrix_apply (hat X M) y = matrix_apply X (ols X M y).
     Proof. exact (matrix_apply_mult _ _ _). Qed.
 
-    Theorem hat_symmetric : matrix_transpose (hat X M) = hat X M.
+    Theorem hat_symmetric : matrix_symmetric (hat X M).
     Proof.
       unfold hat. refine (matrix_transpose_mult _ _ @ _).
       refine (ap (fun B => matrix_mult B _) (matrix_transpose_mult M _) @ _).
@@ -143,7 +119,7 @@ Section Regression.
 
 End Regression.
 
-(** * 4. The estimate minimises the residual sum of squares *)
+(** * 3. The estimate minimises the residual sum of squares *)
 
 Section Minimise.
 
@@ -198,7 +174,7 @@ Section Minimise.
 
 End Minimise.
 
-(** * 5. Over the two-element field
+(** * 4. Over the two-element field
 
     The design is the single column [e₁] of two observations, whose
     Gram matrix is the identity; the hat matrix projects onto the first
