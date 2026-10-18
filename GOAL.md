@@ -521,3 +521,10 @@ One line per landed batch: date, source, files, commit.
   (`lan_sets`, by a set quotient), RanSets (`ran_sets`, by compatible
   families); section 7 Kan extensions row present; no stuck proofs.
   Commit `0b412df`.
+- 2026-10-18: monoidal categories (a); the monoidal node split into
+  (a), (b), (c) first. Monoidal (record `Monoidal`, `tensor_mor`,
+  `tensor_mor_id`, `tensor_mor_comp`, the structure isomorphisms,
+  `lunitor_inv_nat`, `runitor_inv_nat`), CartesianMonoidal
+  (`cartesian_monoidal` by a projection-splitting tactic,
+  `set_cartesian_monoidal`); section 7 monoidal (a) row present; no
+  stuck proofs. Commit `a5ca567`.
