@@ -115,7 +115,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Precategories, functors, natural transformations, the functor precategory | present | Quince `Categories/Category` (operation classes `Hom`, `CatId`, `CatComp`; `IsPreCategory`; the record `PreCategory`; opposites, preorders, sets), `Functor`, `NaturalTransformation`, `FunctorCategory`; UniMath `CategoryTheory.Core.*`, `opp_precat`, `whiskering`, `FunctorCategory`, reproved onto classes |
 | Isomorphisms and univalent categories: isomorphisms as a proposition, `idtoiso`, univalence, the category of sets univalent under Univalence | present | Quince `Categories/Iso`, `Univalent` (posets and, under Univalence, sets univalent); UniMath `CategoryTheory.Core.Isos`, `Univalence`, `PosetCat`, `Categories.HSET.Univalence`, reproved onto records |
 | The Yoneda lemma and the Yoneda embedding fully faithful | present | Quince `Categories/Yoneda` (under Funext); UniMath `CategoryTheory.yoneda` |
-| Adjunctions | absent | UniMath `CategoryTheory.Adjunctions.Core` |
+| Adjunctions | present | Quince `Categories/Adjunction` (unit, counit, triangle identities, the hom-set equivalence, the identity adjunction); UniMath `CategoryTheory.Adjunctions.Core` |
 | Limits and colimits | absent | UniMath `CategoryTheory.Limits` |
 
 ## 8. Experiments (`theories/Experiments/`)

@@ -270,3 +270,4 @@ theories/Categories/FunctorCategory.v
 theories/Categories/Iso.v
 theories/Categories/Univalent.v
 theories/Categories/Yoneda.v
+theories/Categories/Adjunction.v
