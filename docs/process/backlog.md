@@ -32,13 +32,6 @@ maintain status columns.
   (`Numbers/CutsField`, `CutsComplete`), but nothing yet states the
   model as one record matching `Reals/Axioms` and `Reals/Completeness`
   field by field. Add that statement when a consumer needs it.
-- 2026-10-17: `linarith` (`Numbers/Linarith`) works on the axiomatic
-  reals (checked on `R` outside the tree), but the layer table lets
-  neither `Reals/` nor `Analysis/` import `Numbers/`, so the files
-  that most need it cannot call it. Either allow `Analysis/` to import
-  the `Numbers/` files below `Linarith` (they depend only on
-  `Hierarchy/` and the kernel), or move them to a lower layer; then
-  replace hand-written inequality chains in `Analysis/`.
 - 2026-10-18: `Analysis/ExpModel.v` proves that the exponential series
   `exps` satisfies the four axioms of `Analysis/Exp` (`exp_series_model`).
   Retiring those axioms, by defining `exp` as `exps` and the stated
@@ -48,15 +41,3 @@ maintain status columns.
 - 2026-10-18: `Analysis/LnModel.v` gives the matching model of the two
   `Analysis/Ln` axioms over `exp_series_model` (`ln_series_model`), so
   both stubs now have a model; retiring them remains the decision above.
-- 2026-10-18: `Topology/Space` takes unions over type-indexed
-  families, whose index universe is that of the subsets' `HProp`, so a
-  subset which is a neighbourhood of each of its points is not shown
-  open (UniMath `neighborhood_isOpen`), nor a map continuous at every
-  point continuous (`Topology/FilterLimit`): the family of opens inside
-  a subset is indexed by subsets, one universe up. Both hold in metric
-  spaces, whose balls are indexed by a small type (`Topology/Metric`
-  `open_of_locally`, `MetricLimit` `continuous_of_continuous_at`); so
-  does the closedness of compact subsets, shown for metric spaces
-  (`MetricCompact` `compact_closed`) but not for Hausdorff spaces. The
-  general case needs propositional resizing (Coq-HoTT `PropResizing`,
-  as a section hypothesis); decide when a non-metric consumer needs it.

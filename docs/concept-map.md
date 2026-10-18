@@ -123,6 +123,9 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | The logarithm as the inverse of the series exponential satisfies the two `Analysis/Ln` axioms, as one record | present | Quince `Analysis/LnModel`; no `ExcludedMiddle`; original, Rocq Stdlib `Rpower` for the statement list only |
 | Parametric integrals: uniform continuity on a rectangle; continuity and differentiation under the integral sign | present | Quince `Analysis/ParamCover`, `ParamContinuity`, `ParamDerivative`; all under `ExcludedMiddle`; original, Spivak, *Calculus*, for the statement list |
 | π and the Gaussian integral: `π` defined as `4 ∫₀¹ 1 / (1 + x²)`, and `∫ exp (- x²)` over the line equal to `sqrt π`, by differentiating `(∫₀ᵗ exp (- x²))² + ∫₀¹ exp (- t² (1 + x²)) / (1 + x²)` in `t` | present | Quince `Analysis/LipschitzIntegrable`, `Pi` (without `ExcludedMiddle`), `JointContinuity`, `GaussianDerivative`, `Gaussian` (under `ExcludedMiddle`, over the `Exp` stub); original, K. Conrad, "The Gaussian integral", for the proof by differentiation under the integral sign |
+| Calculus on `R`ⁿ (a): vectors as section 11's `fvec` over `R`; partial and directional derivatives; the derivative as a linear map, with a remainder small against the Euclidean norm; a differentiable map has its partials and is continuous | absent | Original; needs the derivatives row above and section 11's vector and inner-product rows; the batch that starts it lets `Analysis/` import `Algebra/` and `LinearAlgebra/` in the layer table (neither imports `Analysis/`, so no cycle); Spivak, *Calculus on Manifolds*, chapter 2, for the statements |
+| Calculus on `R`ⁿ (b): the gradient as the vector of partials, the multivariable chain rule, maps with continuous partials differentiable | absent | Original; needs (a); Spivak, *Calculus on Manifolds*, chapter 2, for the statements |
+| Calculus on `R`ⁿ (c): second partials and the Hessian, symmetric for maps with continuous second partials; Taylor's theorem to second order; at a stationary point a positive definite Hessian gives a local minimum and a minimum gives a positive semidefinite Hessian | absent | Original; needs (b), the Taylor row above and section 11's symmetric and semidefinite row; Spivak, *Calculus on Manifolds*, chapter 2, and Apostol, *Mathematical Analysis*, chapters 12 and 13, for the statements |
 
 ## 6. Probability and statistics (`theories/StatsBook/`)
 
@@ -145,6 +148,9 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Kullback-Leibler divergence between densities and its non-negativity | present | Quince `Analysis/ImproperAlgebra`, `Probability/DensityKL` (the exponential case under `ExcludedMiddle`); original, Cover and Thomas, chapter 8, for the statements |
 | Multiple linear regression in matrix form: the normal equations, the least-squares estimate minimises the residual sum of squares, the hat matrix symmetric and idempotent | present | Quince `LinearAlgebra/Symmetric`, `Statistics/LinearRegression`; the estimate and hat matrix over any commutative ring given an inverse of `Xᵀ X`, the minimisation over any ordered field; original, textbook statements |
 | Measure-theoretic probability: probability spaces as measure spaces, random variables as measurable maps | present | Quince `Measure/Borel` (closed rays), `Pushforward`, `Probability/ProbabilityMeasure`, `RandomVariable`, `DistributionFunction`; probability measures refine section 13's finite measures; random variables Borel measurable into `R`, their laws and distribution functions; the closed rays Borel under `ExcludedMiddle`; original, Folland, *Real Analysis*, sections 1.5, 2.1 and 10.1, for the statements |
+| Independence of events and of random variables in a probability space; the Borel-Cantelli lemmas | absent | Original; needs the measure-theoretic probability row above; the second lemma under `ExcludedMiddle` as section 13's continuity is; Durrett, *Probability: Theory and Examples*, sections 2.1 and 2.3, for the statements |
+| Expectation as a Lebesgue integral: the expectation of an integrable random variable, linear and monotone, given by the law; agreeing with the finite-space and density expectations above | absent | Original; needs section 13's Lebesgue integral rows (d) and (e); Folland, *Real Analysis*, section 10.1, and Durrett, section 1.6, for the statements |
+| The strong law of large numbers: for independent identically distributed random variables, first with a finite fourth moment by Borel-Cantelli, then with a finite mean (Etemadi) | absent | Original; needs the independence and expectation rows above; Durrett, sections 2.3 and 2.4, for the statements |
 
 ## 7. Category theory (`theories/Categories/`)
 
@@ -236,6 +242,8 @@ The theory of the structures whose predicates section 1 defines.
 | Compactness by open covers; closed bounded intervals compact under `ExcludedMiddle`, from `Analysis/IntervalCover` | present | Quince `Topology/Compact`, `MetricCompact`, `CompactInterval`; finite subcovers as lists of indices of type-indexed covers; original, textbook statements, Mathlib `IsCompact`, `isCompact_Icc` for the shapes |
 | Complete metric spaces and the Banach fixed-point theorem | present | Quince `Topology/CompleteMetric`, `Contraction`; `R` complete from section 5's `R_complete`; original, textbook statements, Mathlib `ContractingWith.fixedPoint` for the shape |
 | The category of topological spaces | present | Quince `Topology/ContinuousMap`, `CategoryTop`, `TopAdjunction`, `TopUnivalent`; spaces on sets, the forgetful functor faithful with discrete and indiscrete adjoints, isomorphisms homeomorphisms, univalent under Univalence; UniMath `Topology.CategoryTop`, reproved without displayed categories |
+| General topology under propositional resizing (a): with Coq-HoTT's `PropResizing` (in the kernel's `Axioms`) as a section hypothesis, a subset that is a neighbourhood of each of its points is open, and a map continuous at every point is continuous; the metric cases (`Topology/Metric` `open_of_locally`, `MetricLimit` `continuous_of_continuous_at`) as corollaries | absent | Original; needs the topological-spaces and filters rows above; unions over type-indexed families, the family of opens inside a subset indexed by resized subsets; UniMath `Topology.Topology` (`neighborhood_isOpen`) and Munkres, *Topology*, sections 13 and 18, for the statements |
+| General topology under propositional resizing (b): Hausdorff spaces over `Topology/FilterLimit`'s `IsHausdorff`: compact subsets of a Hausdorff space are closed (shown for metric spaces in `MetricCompact` `compact_closed`), and a continuous bijection from a compact space onto a Hausdorff space is a homeomorphism | absent | Original; needs (a) and the compactness row above; Munkres, sections 17 and 26, for the statements |
 
 ## 13. Measure theory (`theories/Measure/`)
 
@@ -246,6 +254,12 @@ Long-run. Each node is split into sub-nodes before work starts.
 | σ-algebras on a type as predicates on its subsets, one universe up; the σ-algebra generated by a family, without resizing | present | Quince `Hierarchy/Subsets` (`complement`), `Measure/SigmaAlgebra`, `SigmaGenerated`, `MeasurableMap`, `Borel`; intersections under `ExcludedMiddle`; the generated σ-algebra quantifies over the universe below; continuous maps Borel measurable; original, Folland, *Real Analysis*, sections 1.2 and 2.1, for the statements |
 | Measures: finite and countable additivity, monotonicity, continuity from below and above | present | Quince `Measure/FiniteMeasure`, `MeasureMonotone`, `MeasureContinuity`; real-valued, so finite measures; monotonicity and continuity under `ExcludedMiddle`; `[0, ∞]`-valued measures not defined, the next row's outer measure being a relation instead; original, Folland, *Real Analysis*, section 1.3, for the statements |
 | Lebesgue outer measure on `R`, and the measure of an interval | present | Quince `Measure/IntervalLength`, `OuterMeasure`, `LebesgueInterval`; the outer measure a relation `is_outer_measure A r`, a subset with no outer bound having none, so no extended reals; existence and `[a, b]` under `ExcludedMiddle`, the interval by Heine-Borel; original, Folland, *Real Analysis*, section 1.5, and Royden, *Real Analysis*, chapter 2, for the statements |
+| The Lebesgue integral (a): the extended non-negative reals `[0, ∞]`, with order, addition, multiplication and suprema of sequences; section 13's outer-measure relation `is_outer_measure` restated as a `[0, ∞]`-valued function and shown to agree with it | absent | Original; needs `Reals/Completeness`; the batch chooses the encoding (an option type over the non-negative reals is the default), suprema under `ExcludedMiddle` as for the outer measure; Folland, *Real Analysis*, chapter 0 (the extended real numbers), for the statements |
+| The Lebesgue integral (b): `[0, ∞]`-valued measures, countably additive, monotone, continuous from below; section 13's finite measures the finite case; Lebesgue measure on the Borel subsets of `R` | absent | Original; needs (a) and the measures and outer-measure rows above; Folland, sections 1.3 and 1.5, for the statements |
+| The Lebesgue integral (c): measurable functions into `R` and `[0, ∞]`, closed under sums, products and limits of sequences; simple functions, and the increasing simple approximation of a non-negative measurable function | absent | Original; needs (a) and the σ-algebra rows above; Folland, section 2.1, for the statements |
+| The Lebesgue integral (d): the integral of non-negative simple functions and of non-negative measurable functions; the monotone convergence theorem; additivity, Fatou's lemma | absent | Original; needs (b) and (c); Folland, section 2.2, for the statements |
+| The Lebesgue integral (e): integrable functions and their integral into `R`, linear and monotone; the dominated convergence theorem; agreement with section 5's integral of a continuous function on `[a, b]` | absent | Original; needs (d) and section 5's integration rows; Folland, sections 2.3 and 2.4, for the statements |
+| The Lebesgue integral (f): product σ-algebras and product measures of σ-finite measures; the theorems of Tonelli and Fubini | absent | Original; needs (e); Folland, section 2.5, for the statements |
 
 ## 14. Optimisation (`theories/Optimization/`)
 
@@ -253,7 +267,19 @@ Long-run. Each node is split into sub-nodes before work starts.
 | --- | --- | --- |
 | Convex sets and convex functions on the reals; Jensen's inequality for finite convex combinations | present | Quince `Optimization/ConvexSet`, `ConvexFunction`, `Jensen`; convexity on a subset of `R`, combinations over `Reals/Sum`; no `ExcludedMiddle`; original, Boyd and Vandenberghe, *Convex Optimization*, chapters 2 and 3, for the statements |
 | Convexity from derivatives: a non-negative second derivative gives convexity; at a stationary point a convex function has its minimum | present | Quince `Optimization/ConvexTangent` (no `ExcludedMiddle`), `SecondDerivative` (the second-order condition under `ExcludedMiddle`, by the mean value theorem); `exp` convex; original, Boyd and Vandenberghe, *Convex Optimization*, sections 3.1.3, 3.1.4 and 4.2.3, for the statements |
-| Convex functions on `R`ⁿ and their gradients; least squares is convex | absent | Original; needs section 11's least-squares row |
+| Convex functions on `R`ⁿ and their gradients; least squares is convex | absent | Original; needs section 5's calculus on `R`ⁿ rows (a) and (b) and section 11's least-squares row |
+
+## Open foundation gaps, taken after defects and before new nodes
+
+- Linarith's layer (open since 2026-10-17). `Numbers/Linarith` works on
+  the axiomatic reals (checked on `R` outside the tree), but the layer
+  table lets neither `Reals/` nor `Analysis/` import `Numbers/`, so the
+  files that most need it cannot call it. Either let `Analysis/` import
+  the `Numbers/` files below `Linarith` (they depend only on
+  `Hierarchy/` and the kernel), or move them to a lower layer; then
+  replace hand-written inequality chains in `Analysis/`. The batch that
+  does it updates `docs/standards/imports-and-layers.md` and
+  `scripts/check_standards.sh`.
 
 ## Known defects, in the order the process takes them
 
