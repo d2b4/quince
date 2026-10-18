@@ -4,7 +4,13 @@ Where every file in `theories/` came from. One section per source; one
 row per file. Line counts are `wc -l` on 2026-10-16. Port kind:
 `mechanical` (imports and tactic names changed only), `adapted` (same
 proof shape with new helper lemmas), `reproved` (different proof),
-`original` (no upstream proof).
+`original` (no upstream proof). The port kind describes the proof, not
+the statement. When the statement differs from the source's (a
+hypothesis added or dropped, data added, a definition changed), the
+note in parentheses begins with `restated:` and says what changed and
+why. The marker was introduced on 2026-10-17 and applied to the rows
+whose notes already described a change of statement; older rows may
+describe one in free text without it.
 
 The first 41 files were ported in an earlier, private experiment and
 moved here on 2026-10-16 under the `Quince` namespace.
@@ -27,7 +33,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | StatProofBook ID | Quince file | Upstream lines | Quince lines | Port kind |
 | --- | --- | --- | --- | --- |
 | P315 (aicc-mll) | `theories/StatsBook/AiccMll.v` | 24 | 34 | adapted |
-| P370 (anova1-f) | `theories/StatsBook/Anova1F.v` | 58 | 46 | reproved (the per-group decomposition through `list_sum_map_ext`; the non-empty-groups hypothesis dropped) |
+| P370 (anova1-f) | `theories/StatsBook/Anova1F.v` | 58 | 46 | reproved (restated: the non-empty-groups hypothesis dropped; the per-group decomposition through `list_sum_map_ext`) |
 | P377 (anova1-fols) | `theories/StatsBook/Anova1Fols.v` | 79 | 58 | adapted |
 | P369 (anova1-ols) | `theories/StatsBook/Anova1Ols.v` | 56 | 46 | adapted (`rss` over the kernel's `list_map2`; the group step is `MeanMinimizesSse`) |
 | P372 (anova2-fme) | `theories/StatsBook/Anova2Fme.v` | 38 | 57 | reproved (data indexed by `nat -> nat -> nat -> R`; the mean squares and F-statistics defined, the factor sums of squares in their form) |
@@ -84,7 +90,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P53 (mean-lin) | `theories/StatsBook/MeanLin.v` | 25 | 30 | mechanical |
 | P54 (mean-mono) | `theories/StatsBook/MeanMono.v` | 15 | 28 | adapted |
 | (original, no page) | `theories/StatsBook/MeanMinimizesSse.v` | 111 | 31 | adapted (the list lemmas moved to `StatsLibList`) |
-| P469 (mean-mse) | `theories/StatsBook/MeanMse.v` | 31 | 40 | adapted (`Rle_0_sqr` and `Rplus_le_compat_l` for `lra`; the unused variance hypothesis dropped) |
+| P469 (mean-mse) | `theories/StatsBook/MeanMse.v` | 31 | 40 | adapted (restated: the unused variance hypothesis dropped; `Rle_0_sqr` and `Rplus_le_compat_l` for `lra`) |
 | P55 (mean-mult) | `theories/StatsBook/MeanMult.v` | 26 | 77 | mechanical |
 | P52 (mean-nonneg) | `theories/StatsBook/MeanNonneg.v` | 15 | 24 | mechanical |
 | P291 (mean-tot) | `theories/StatsBook/MeanTot.v` | 15 | 24 | mechanical |
@@ -192,10 +198,10 @@ file.
 | UniMath.OrderTheory.DCPOs.FixpointTheorems.LeastFixpoint (section 3) | `theories/OrderTheory/LeastFixpointMap.v` | 251 | 104 | adapted (cofinality lemma instead of pointwise rewriting) |
 | UniMath.OrderTheory.DCPOs.Basis.Continuous (sections 1-4, 8) | `theories/OrderTheory/ContinuousDCPO.v` | 541 | 187 | adapted (structure from the property keeps the way-below family one universe up instead of taking its supremum) |
 | UniMath.OrderTheory.DCPOs.Basis.Continuous (sections 5-7) | `theories/OrderTheory/ContinuousInterpolation.v` | 541 | 112 | mechanical |
-| UniMath.OrderTheory.DCPOs.Basis.Basis (sections 1-5) | `theories/OrderTheory/DCPOBasis.v` | 620 | 232 | adapted (basis data carries a small copy of way-below, after de Jong, in place of upstream's unchecked universes) |
+| UniMath.OrderTheory.DCPOs.Basis.Basis (sections 1-5) | `theories/OrderTheory/DCPOBasis.v` | 620 | 232 | adapted (restated: the basis data carries a small copy of way-below, after de Jong, because upstream's statement needs unchecked universes) |
 | UniMath.OrderTheory.DCPOs.Basis.Basis (sections 6-8) | `theories/OrderTheory/DCPOBasisMaps.v` | 620 | 153 | adapted (transitivity chains replace rewriting along suprema) |
 | UniMath.OrderTheory.DCPOs.Basis.Algebraic | `theories/OrderTheory/AlgebraicDCPO.v` | 250 | 165 | adapted (as ContinuousDCPO: the compact family one universe up) |
-| UniMath.OrderTheory.DCPOs.Basis.CompactBasis | `theories/OrderTheory/CompactBasis.v` | 420 | 205 | adapted (record; the order is the small copy of way-below) |
+| UniMath.OrderTheory.DCPOs.Basis.CompactBasis | `theories/OrderTheory/CompactBasis.v` | 420 | 205 | adapted (restated: the order is the small copy of way-below; record) |
 | UniMath.OrderTheory.DCPOs.Examples.BinaryProducts (section 8) | `theories/OrderTheory/ProductDCPOBasis.v` | 939 | 181 | reproved (way-below characterisation without bases via constant directed sets; continuity structure from the product of approximating families) |
 | UniMath.OrderTheory.DCPOs.Elements.Sharp | `theories/OrderTheory/SharpElements.v` | 227 | 115 | mechanical |
 | UniMath.OrderTheory.DCPOs.Elements.Maximal (sections 2-4) | `theories/OrderTheory/HausdorffSeparated.v` | 467 | 131 | adapted (bundled Scott opens; transport replaces rewriting with the basis supremum) |

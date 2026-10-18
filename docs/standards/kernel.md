@@ -34,9 +34,10 @@ declaration from a re-prove directory.
 ## What re-proving a Coq-HoTT module means
 
 The content is translated onto Quince's hierarchy, not copied. The
-ledger row records the Coq-HoTT module as the source, with port kind
-`reproved` when the definition changed shape to fit the tower and
-`mechanical` when only names changed. Where Coq-HoTT's proof is better
+ledger row records the Coq-HoTT module as the source, with a port kind
+from the ledger's legend (`mechanical`, `adapted` or `reproved`, which
+describe the proof), and a note beginning `restated:` when the
+statement changed shape to fit the tower. Where Coq-HoTT's proof is better
 than another source's, Quince keeps Coq-HoTT's and says so in the row.
 
 ## Migration

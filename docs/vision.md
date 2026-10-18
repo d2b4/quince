@@ -10,9 +10,10 @@ size.
 ## Why re-prove instead of import
 
 Each existing univalent library has strengths the others lack and a
-weakness the others avoid. Coq-HoTT has the sound kernel (universe
-polymorphism, higher inductive types, axioms tracked as hypotheses) and
-synthetic homotopy theory, but its set-level mathematics is thin and
+weakness the others avoid. Coq-HoTT keeps universe checking on (its
+universe-polymorphic library builds without `-type-in-type`), provides
+higher inductive types, tracks axioms as hypotheses, and has synthetic
+homotopy theory, but its set-level mathematics is thin and
 split across three partly overlapping hierarchies. UniMath has breadth
 in category theory, algebra, and constructive reals, but builds with
 `-type-in-type`, has no higher inductive types, and repeats several
@@ -31,8 +32,10 @@ agents can do it.
 Quince chooses homotopy type theory for three properties it gives a
 library that agents grow. Equivalent structures are equal, so one
 theorem serves every presentation of a structure. Proofs carry programs
-an agent can run. Transport along an equivalence replaces re-proving a
-result for each presentation. These properties are meant to keep an
+an agent can run, up to the axioms: Rocq takes univalence and function
+extensionality as axioms, so computation stops wherever a term uses
+them. Transport along an equivalence replaces re-proving a result for
+each presentation. These properties are meant to keep an
 agent-built library from filling with duplicates. The choice does not
 assume that the foundation makes an agent a better prover.
 
@@ -52,21 +55,37 @@ Quince commits to four properties. The
    once, in one style, as a refinement of one tower that runs from the
    kernel up. There are no parallel developments of the same notion.
    The rule is [standards/hierarchy.md](standards/hierarchy.md).
-2. **Audited assumptions.** Every theorem's assumption set (function
-   extensionality, univalence, propositional resizing, excluded middle,
-   choice, the ordered-field axioms) is explicit at the statement,
-   reproducible with `Print Assumptions`, and published in a generated
-   table. Coq-HoTT tracks axioms but publishes no such table. UniMath's
-   `-type-in-type` build leaves universe consistency unchecked for every
-   theorem, so a per-theorem table there would omit that assumption.
+2. **Audited assumptions.** Every theorem's assumption set is
+   reproducible with `Print Assumptions` and published in a generated
+   table. The assumptions fall into three groups:
+   - hypotheses explicit at the statement: function extensionality,
+     univalence, propositional resizing, excluded middle and choice;
+   - global axioms in the files allow-listed by
+     `scripts/check_standards.sh`: the axiomatic reals of `Reals/` and
+     the functions of `Analysis/`;
+   - the axioms behind Coq-HoTT's higher inductive types, such as the
+     path constructor `gqglue` under `Colimits.Quotient`, which
+     `Print Assumptions` lists for every theorem that uses quotients.
+
+   The table records which assumptions a theorem uses, not whether
+   they are consistent together. Consistency comes from a model of the
+   type theory, so the table also names, for each combination, the
+   model that justifies it, or says none is known. Coq-HoTT tracks
+   axioms but publishes no such table. UniMath turns universe checking
+   off for the whole library, so `Print Assumptions` there reports
+   every theorem as relying on a collapsed type hierarchy and cannot
+   tell which theorems need it.
 3. **Provenance as content.** Every result names the sources it was
    proved from. Where two sources prove the same thing, Quince records
    the comparison and which proof it kept, so the record also maps which
    formal libraries prove what. The record is `sources/ledger.md`.
-4. **Computational content.** Definitions compute. Data ends in
-   `Defined`, propositions in `Qed`, and every definition carries an
-   example that reduces. Computing definitions let the library serve
-   extraction and applied work as well as proof checking.
+4. **Computational content.** Definitions compute up to the axioms
+   of commitment 2. Data ends in `Defined`, propositions in `Qed`, and
+   every definition that uses no axiom carries an example that
+   reduces. Definitions over the axiomatic reals, and anything
+   transported along univalence, cannot reduce, so the measure counts
+   axiom-free definitions only. Computing definitions let the library
+   serve extraction and applied work as well as proof checking.
 
 ## Large, efficient, flexible, coherent
 
@@ -94,7 +113,7 @@ hierarchy. The second is reach into applied mathematics (probability,
 statistics, optimization), the direction the library grows toward in the
 long run.
 
-## The trusted kernel
+## The trusted base
 
 Quince does not re-prove everything. Higher inductive types need
 Coq-HoTT's private-inductive construction and the universe machinery
@@ -102,6 +121,17 @@ needs its settings, so a fixed lower part of Coq-HoTT is imported and
 trusted. Everything above that line is Quince's to re-prove into its own
 hierarchy. The line is drawn in [standards/kernel.md](standards/kernel.md),
 and `scripts/check_standards.sh` rejects imports from above it.
+
+The standards call that imported part the kernel. It is a trusted
+library base, distinct from Rocq's kernel, which checks every proof.
+A Quince theorem is trusted in four layers:
+
+1. Rocq's kernel, which checks the proof;
+2. Coq-HoTT's private-inductive encodings of higher inductive types,
+   whose safe use Rocq's kernel does not check: only the defining module
+   may match on a private inductive type;
+3. the axioms of commitment 2;
+4. the models, on paper, that make those axioms consistent together.
 
 ## How work is chosen
 
@@ -123,7 +153,7 @@ otherwise:
 | Concept-map coverage | Nodes marked present, over nodes listed |
 | Single definitions | Structures with exactly one definition in the tree, over structures; the target is all of them |
 | Assumption audit coverage | Theorems whose `Print Assumptions` output is in the generated table |
-| Computing examples | Definitions with an `Example` that reduces, over definitions |
+| Computing examples | Axiom-free definitions with an `Example` that reduces, over axiom-free definitions |
 | Build cost | Seconds per file and per subject under `make -j`, against the budget in `standards/portability.md` |
 
 The number of files added is not a measure. On 2026-10-16 the automated
