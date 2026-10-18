@@ -267,3 +267,5 @@ theories/Categories/Category.v
 theories/Categories/Functor.v
 theories/Categories/NaturalTransformation.v
 theories/Categories/FunctorCategory.v
+theories/Categories/Iso.v
+theories/Categories/Univalent.v

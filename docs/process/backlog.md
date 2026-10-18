@@ -44,3 +44,9 @@ maintain status columns.
   (`Numbers/CutsField`, `CutsComplete`), but nothing yet states the
   model as one record matching `Reals/Axioms` and `Reals/Completeness`
   field by field. Add that statement when a consumer needs it.
+- 2026-10-17: Section 6 "Differential entropy and continuous information
+  measures" is blocked by a missing node: it needs an integral on the
+  reals, and the concept map has no integration row. Add one to
+  section 5 (the Riemann or Darboux integral of continuous functions
+  on [a, b], uniform continuity, the fundamental theorem of calculus;
+  sized at several rows) before starting.
