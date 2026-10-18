@@ -401,6 +401,7 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Numbers/CutsInvLaw.v` | 70 | original (`cut_mult_inv_pos` by separation at witness points) |
 | `theories/Numbers/CutsRing.v` | 100 | original (operation and order instances on `Cut`; the abelian group, multiplicative monoid and commutative ring under Univalence; `Q_cut_plus`, `of_nat_cut`) |
 | `theories/Numbers/CutsField.v` | 189 | original (under the section hypotheses `ExcludedMiddle` and `Univalence`: trichotomy, `cut_inv` by cases, `IsDecField`, `IsStrictOrderedRing`, `isarchimedeanfield_cut`; `Print Assumptions` shows only the kernel's gated axioms) |
+| `theories/Numbers/CutsComplete.v` | 123 | original (under `ExcludedMiddle`: `cut_completeness` in the shape of `Reals/Completeness`; the bound's predicates decided to `Unit` or `Empty` to stay in the cuts' universe without resizing) |
 | `theories/Experiments/SpecEquiv.v` | 171 | original |
 | `theories/Reals/Axioms.v` | 248 | original (since 2026-10-17 one structure axiom, `IsArchimedeanField R`, and eight for the type and operations; the laws of Stdlib's `Raxioms.v` are projections under Stdlib's names) |
 | `theories/Reals/Order.v` | 68 | original |

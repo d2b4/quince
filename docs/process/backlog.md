@@ -39,8 +39,8 @@ maintain status columns.
   audited-assumptions measure; its kernel-line warning (added
   2026-10-17) becomes an error when the last `HoTT.Classes` import
   migrates.
-- 2026-10-17: `R` rests on ten axioms since `Reals/Completeness` added
-  the least-upper-bound axiom; the Dedekind-cut model (section 2 rows
-  (a) to (e)) is to prove the cuts satisfy all ten under
-  `ExcludedMiddle` as a section hypothesis, which shows them consistent
-  relative to the kernel with excluded middle.
+- 2026-10-17: `R` rests on ten axioms; the Dedekind cuts of section 2
+  satisfy all ten under `ExcludedMiddle` and `Univalence`
+  (`Numbers/CutsField`, `CutsComplete`), but nothing yet states the
+  model as one record matching `Reals/Axioms` and `Reals/Completeness`
+  field by field. Add that statement when a consumer needs it.
