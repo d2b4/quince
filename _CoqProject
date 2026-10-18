@@ -436,3 +436,9 @@ theories/Algebra/ChineseRemainder.v
 theories/Algebra/Localization.v
 theories/Algebra/LocalizationRing.v
 theories/Algebra/LocalizationRec.v
+theories/Algebra/Module.v
+theories/Algebra/ModuleHom.v
+theories/Algebra/Submodule.v
+theories/Algebra/QuotientModule.v
+theories/Algebra/FreeModule.v
+theories/Algebra/FreeModuleRec.v

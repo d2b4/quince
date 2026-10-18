@@ -15,7 +15,28 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-(none)
+Plan: section 9 node "Modules over a ring: submodules, quotient modules,
+homomorphisms, free modules of finite rank", absent. Files:
+Algebra/Module.v (a scalar-action class and left modules over a ring on
+an abelian group over the operation classes; scalars of zero, of
+negatives, as group homomorphisms, over finite sums; the ring as a
+module over itself), Algebra/ModuleHom.v (module homomorphisms; zero
+and negatives, identities, composites, inverses), Algebra/Submodule.v
+(submodules as subgroups closed under scalars; the zero and whole
+submodules, intersections, sums, kernels, images, preimages),
+Algebra/QuotientModule.v (the quotient of a module by a submodule, the
+projection a homomorphism with the submodule as kernel under
+Univalence, its universal property, the first isomorphism theorem),
+Algebra/FreeModule.v (functions on `Fin n` into the ring under Funext
+as a module; the Kronecker delta and its sums; the basis vectors and
+the decomposition of a vector), Algebra/FreeModuleRec.v (a family of
+`n` elements of a module extends uniquely to a homomorphism from the
+free module of rank `n` sending the basis to it). Sources: Coq-HoTT
+`Algebra.Rings.Module`, `Vector`, `KroneckerDelta` at fd31233 (BSD
+2-clause, in the ledger); the universal property of the free module
+original, Mathlib `Basis.constr` for the statement shape. Why: the
+next absent node in map order; its prerequisites, rings and quotient
+groups, are present.
 
 ## Batch log
 
