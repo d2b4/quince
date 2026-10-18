@@ -2,12 +2,13 @@
     class [Open X], a predicate on the subsets [X -> HProp] of
     Hierarchy/Subsets; [IsTopology X] asks that being open is a
     proposition, that the union of any type-indexed family of opens is
-    open, and that the whole space and the meet of two opens are open.
-    The record [TopologicalSpace] bundles a carrier with its opens. From
-    the laws: finite meets of opens are open, and under Univalence the
-    empty subset, binary joins, and any subset with the same members as
-    an open are open. An open is a neighbourhood of each of its points,
-    and a subset covered by opens inside it is open. A map is continuous when the
+    open, and that the whole space and the meet of two opens are open;
+    under Funext this is a proposition. The record [TopologicalSpace]
+    bundles a carrier with its opens. From the laws: finite meets of
+    opens are open, and under Univalence the empty subset, binary joins,
+    and any subset with the same members as an open are open. An open
+    is a neighbourhood of each of its points, and a subset covered by
+    opens inside it is open. A map is continuous when the
     preimage of every open is open; identities, composites and, under
     Univalence, constant maps are continuous. Every type carries the
     discrete topology, in which every subset is open, and the
@@ -54,6 +55,14 @@ Class IsTopology (X : Type) `{Open X} := {
   open_sup : forall (I : Type) (U : I -> X -> HProp), (forall i, is_open (U i)) -> is_open (sup U) ;
   open_top : is_open ⊤ ;
   open_meet : forall U V : X -> HProp, is_open U -> is_open V -> is_open (U ⊓ V) }.
+
+Global Instance ishprop_istopology `{Funext} (X : Type) `{Open X} : IsHProp (IsTopology X).
+Proof.
+  apply hprop_allpath. intros [h1 s1 t1 m1] [h2 s2 t2 m2].
+  destruct (path_ishprop h1 h2), (path_ishprop s1 s2), (path_ishprop t1 t2),
+    (path_ishprop m1 m2).
+  reflexivity.
+Qed.
 
 Record TopologicalSpace := {
   space_carrier :> Type ;

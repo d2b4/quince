@@ -235,7 +235,7 @@ The theory of the structures whose predicates section 1 defines.
 | Metric spaces and their topology; `R` a metric space; section 5's continuity agrees with topological continuity | present | Quince `Topology/Metric`, `MetricLimit`, `RealMetric`; original; Mathlib `Topology.MetricSpace` for the statement shapes |
 | Compactness by open covers; closed bounded intervals compact under `ExcludedMiddle`, from `Analysis/IntervalCover` | present | Quince `Topology/Compact`, `MetricCompact`, `CompactInterval`; finite subcovers as lists of indices of type-indexed covers; original, textbook statements, Mathlib `IsCompact`, `isCompact_Icc` for the shapes |
 | Complete metric spaces and the Banach fixed-point theorem | present | Quince `Topology/CompleteMetric`, `Contraction`; `R` complete from section 5's `R_complete`; original, textbook statements, Mathlib `ContractingWith.fixedPoint` for the shape |
-| The category of topological spaces | absent | UniMath `Topology.CategoryTop`; needs section 7 |
+| The category of topological spaces | present | Quince `Topology/ContinuousMap`, `CategoryTop`, `TopAdjunction`, `TopUnivalent`; spaces on sets, the forgetful functor faithful with discrete and indiscrete adjoints, isomorphisms homeomorphisms, univalent under Univalence; UniMath `Topology.CategoryTop`, reproved without displayed categories |
 
 ## 13. Measure theory (`theories/Measure/`)
 

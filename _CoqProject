@@ -536,3 +536,7 @@ theories/Topology/MetricCompact.v
 theories/Topology/CompactInterval.v
 theories/Topology/CompleteMetric.v
 theories/Topology/Contraction.v
+theories/Topology/ContinuousMap.v
+theories/Topology/CategoryTop.v
+theories/Topology/TopAdjunction.v
+theories/Topology/TopUnivalent.v
