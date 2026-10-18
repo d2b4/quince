@@ -557,3 +557,5 @@ theories/Probability/DistributionFunction.v
 theories/Optimization/ConvexSet.v
 theories/Optimization/ConvexFunction.v
 theories/Optimization/Jensen.v
+theories/Optimization/ConvexTangent.v
+theories/Optimization/SecondDerivative.v
