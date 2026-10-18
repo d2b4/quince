@@ -493,3 +493,10 @@ One line per landed batch: date, source, files, commit.
   `equiv_iso_slice`, `isunivalent_slice`), Coslice and Comma (`comma`,
   its projections, `comma_square`, `arrow_category`); section 7 slice
   row present; no stuck proofs. Commit `c1b4d6a`.
+- 2026-10-18: monads. Monad (record `Monad`, `bind`, `unit_bind`,
+  `bind_unit`, `bind_bind`, `identity_monad`, `adjunction_monad`),
+  MonadAlgebra (`Algebra`, `algebra_precategory`, `free_algebra`,
+  `forget_algebra`, `free_algebra_functor`, `free_forget_adjunction`),
+  Kleisli (`kleisli`, `kleisli_left`, `kleisli_right`,
+  `kleisli_adjunction`, `kleisli_monad_mult`); section 7 monads row
+  present; no stuck proofs. Commit `dc90846`.
