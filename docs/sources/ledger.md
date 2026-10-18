@@ -423,7 +423,9 @@ not. `Analysis/ExpSeries.v`, `ExpBinomial.v` and `ExpModel.v`
 `Analysis/Exp` axioms, with Stdlib's `Exp_prop.v` as a statement list
 only. `Analysis/LnModel.v` (2026-10-18) is its inverse by the
 intermediate value theorem, a model of the two `Analysis/Ln` axioms, with
-Stdlib's `Rpower.v` as a statement list only. `Analysis/` (2026-10-17) stubs the exponential and the
+Stdlib's `Rpower.v` as a statement list only. `Analysis/ParamCover.v`,
+`ParamContinuity.v` and `ParamDerivative.v` (2026-10-18) are parametric
+integrals, original, with Spivak's *Calculus* as a statement list only. `Analysis/` (2026-10-17) stubs the exponential and the
 logarithm with six axioms, the textbook properties from which Rocq
 Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
 statistics line uses; the lemma names follow Stdlib's, nothing is
@@ -560,4 +562,7 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Analysis/ExpBinomial.v` | 108 | original (`INR_add`, `INR_split`; `exp_cc` and the recursion `exp_cc_rec`; `exp_cauchy_coef`, the binomial theorem divided by `n!`, without binomial coefficients) |
 | `theories/Analysis/ExpModel.v` | 127 | original (`exps_plus` by Mertens' theorem, `exps_nonneg`, `exp_pair`, `exp_partial_pairs`, `Un_cv_subseq`, `exps_ineq1_le`; the record `ExpModel` of the four `Analysis/Exp` axioms and `exp_series_model`) |
 | `theories/Analysis/LnModel.v` | 139 | original (`exps_mult_opp`, `exps_pos`, `exps_opp`, `exps_increasing`, `exps_inj`, `exps_continuity`; `exps_upper`, `exps_lower`, `ln_spec` by the intermediate value theorem, `lns`, `exps_lns`, `lns_exps`; the record `LnModel` of the two `Analysis/Ln` axioms and `ln_series_model`) |
+| `theories/Analysis/ParamCover.v` | 93 | original (`radius_upto`, `tube_upto`, `tube_cover`: the tube lemma on [a, b] by the supremum argument of `IntervalCover`) |
+| `theories/Analysis/ParamContinuity.v` | 181 | original (`cont2_at`, `box_close`, `slice_uniform`, `uniform_continuity_rect`, `Heine_rect`, `Riemann_integrable_minus`, `RiemannInt_abs_bound`, `param_continuity`) |
+| `theories/Analysis/ParamDerivative.v` | 126 | original (`slice_quotient`, `integral_quotient`, `param_derivative`: Leibniz's rule) |
 | `theories/Reals/Ring.v` | 180 | original (axiom-free since 2026-10-17: `Req` by decidable cases) |

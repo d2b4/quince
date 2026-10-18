@@ -39,6 +39,9 @@ theories/Analysis/LnModel.v
 theories/Analysis/MeanValue.v
 theories/Analysis/MonotoneConvergence.v
 theories/Analysis/MonotoneInverse.v
+theories/Analysis/ParamContinuity.v
+theories/Analysis/ParamCover.v
+theories/Analysis/ParamDerivative.v
 theories/Analysis/PowLimit.v
 theories/Analysis/PowerSeries.v
 theories/Analysis/PowerSeriesTerms.v
