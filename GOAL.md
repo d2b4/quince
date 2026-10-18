@@ -331,3 +331,8 @@ One line per landed batch: date, source, files, commit.
   IntegralAdditive): linearity, monotonicity, min/max bounds,
   integrability on adjacent and sub-intervals, Chasles; section 5
   integration (c) present; no stuck proofs. Commit `57a6ee8`.
+- 2026-10-17: original (Stdlib `RiemannInt` statement list), 3 new
+  files (Analysis/IntegralDerivative, Primitive, FTC): the derivative
+  of the primitive of a continuous function, `FTC_Riemann` without
+  continuity of `f`, `RiemannInt_exp`; section 5 integration (d)
+  present; no stuck proofs. Commit `0d0f15c`.
