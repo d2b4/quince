@@ -197,3 +197,8 @@ One line per landed batch: date, source, files, commit.
   naturals, `fold_range_swap` in Hierarchy/RangeSum; concept-map
   section 6 expectation node complete (all five rows present); no
   stuck proofs. Commit `d6a2fcd`.
+- 2026-10-17: StatProofBook, 6 new files (StatsBook/StatsLibPMF,
+  StatsLibBern, BernPmf, BernMean, BernVar, DuniPmf): discrete
+  expectation and variance over a mass function on {0, ..., n}, the
+  Bernoulli and discrete uniform distributions; concept-map section 6
+  discrete row present; no stuck proofs. Commit `d1d0a60`.
