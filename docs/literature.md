@@ -18,7 +18,7 @@ says so.
 
 Hofmann and Streicher showed that Martin-Löf's identity type need not
 be proof-irrelevant by interpreting types as groupoids, which refutes
-uniqueness of identity proofs and opens the door to higher structure
+uniqueness of identity proofs and makes room for higher structure
 [Hofmann Streicher 1998]. Awodey and Warren made the homotopical reading
 precise: identity types are path objects in a Quillen model category
 [Awodey Warren 2009]. Voevodsky, working independently, identified the
@@ -35,20 +35,20 @@ reference statement of the theory: identity types, univalence, higher
 inductive types, h-levels, and chapters developing sets, category
 theory, and real numbers inside it [UFP 2013]. Rijke's textbook is the
 current pedagogical treatment and the one closest to the organization of
-agda-unimath [Rijke 2025†]. Escardó's Agda lecture notes are the most
-careful account of what each result assumes, and they are executable
+agda-unimath [Rijke 2025†]. Escardó's Agda lecture notes state what
+each result assumes, and they are executable
 [Escardó 2019]. The Symmetry book develops group theory from the
 univalent perspective, where a group is a pointed connected 1-type
 [Bezem et al. 2021].
 
-The philosophical literature is small and worth one afternoon: Awodey on
+The philosophical literature is short: Awodey on
 univalence as the formal content of structuralism [Awodey 2014] and his
 earlier survey of the homotopy interpretation [Awodey 2012], Shulman
 on the theory as a synthetic account of higher equality [Shulman 2017],
 and Corfield's book on modal extensions [Corfield 2020].
 
 **For Quince.** The kernel in `standards/kernel.md` is the part of this
-story that a user library cannot re-prove: identity types, univalence as
+foundation that a user library cannot re-prove: identity types, univalence as
 an axiom, and the h-level machinery. Everything above that is set-level
 or structured mathematics that the book's chapters 10 and 11 and Rijke's
 book show how to state.
@@ -68,16 +68,16 @@ generalize truncation; Rijke, Shulman, and Spitters give the theory
 generalization [Christensen et al. 2020].
 
 **For Quince.** Every `IsHProp`, `merely`, and `Trunc_rec` in the
-library is an instance of this section. The "audited assumptions"
+library uses the results of this section. The "audited assumptions"
 commitment in the vision is only meaningful because propositional
-resizing, excluded middle, and choice are separable here; the literature
-on what truncation can and cannot eliminate is the literature on which
-theorems need which of them.
+resizing, excluded middle, and choice are separable here; the work on
+what truncation can and cannot eliminate tells which theorems need
+which of them.
 
 ## 3. Higher inductive types
 
 HITs let a type be presented by point and path constructors. Their
-semantics took years to settle: Lumsdaine and Shulman give a general
+semantics was settled in stages: Lumsdaine and Shulman give a general
 semantics in model categories [Lumsdaine Shulman 2020]; Sojakova
 characterizes them as homotopy-initial algebras [Sojakova 2015]. The
 quotient inductive-inductive types that programming needs, including
@@ -87,30 +87,32 @@ Kovács Altenkirch 2019]. Basold, Geuvers, and van der Weide survey
 their use in programming [Basold Geuvers van der Weide 2017].
 
 **For Quince.** Rocq has no native HITs. Coq-HoTT implements them with
-private inductive types, a trick credited to Yves Bertot and described
-in the library paper [Bauer et al. 2017]. That trick, not any
-mathematics, is why the kernel line sits where it does.
+private inductive types, a technique credited to Yves Bertot and
+described in the library paper [Bauer et al. 2017]. The kernel line
+sits where it does because of this implementation technique, not
+because of the mathematics.
 
 ## 4. Synthetic homotopy theory
 
-The results that showed HoTT does mathematics nobody could do before:
-the fundamental group of the circle [Licata Shulman 2013], π_n(S^n)
-[Licata Brunerie 2013], Blakers–Massey mechanized before its
-classical proof was simplified [Hou et al. 2016], higher groups
+Synthetic homotopy theory proves classical results of homotopy theory
+directly in type theory: the fundamental group of the circle [Licata
+Shulman 2013], π_n(S^n) [Licata Brunerie 2013], the Blakers–Massey
+theorem [Hou et al. 2016], higher groups
 [Buchholtz van Doorn Rijke 2018], the join construction [Rijke 2017],
 and Brunerie's thesis computing π_4(S^3) with a number the theory
 defines but could not then evaluate [Brunerie 2016]. Ljungström and
-Mörtberg finished that story: the Brunerie number normalizes to −2 in
+Mörtberg later showed that the Brunerie number normalizes to −2 in
 Cubical Agda, after a reproof that avoids the step that would not
-compute [Ljungström Mörtberg 2023†]. Van Doorn's thesis is the best
-single account of formalizing this material [van Doorn 2018]. Cohesive
-HoTT extends the synthetic approach to real topology [Shulman 2018].
+compute [Ljungström Mörtberg 2023†]. Van Doorn's thesis is a thorough
+account of formalizing this material [van Doorn 2018]. Cohesive HoTT
+extends the synthetic approach to the topology of the real numbers
+[Shulman 2018].
 
-**For Quince.** Quince does not compete here; Coq-HoTT's `Homotopy`
-directory is in the kernel precisely because this is Coq-HoTT's
-strength. The lesson is methodological: these proofs are short because
-the foundation carries the structure, and that is the argument for
-keeping univalence rather than retreating to a set-level library.
+**For Quince.** Quince imports this material rather than re-proving
+it: Coq-HoTT's `Homotopy` directory is in the kernel. These proofs are
+short because univalence and higher inductive types carry the
+structure, which is why Quince keeps univalence instead of becoming a
+set-level library.
 
 ## 5. Category theory and higher categories
 
@@ -143,23 +145,25 @@ proved [Huber 2019; Coquand Huber Sattler 2019; Sterling Angiuli 2021],
 extending earlier canonicity results for book HoTT over inverse
 diagrams and for dependent type theory in general [Shulman 2015;
 Coquand 2019]; the models were unified [Cavallo Mörtberg Swan 2020; Awodey 2023], and the
-whole thing implemented as Cubical Agda [Vezzosi Mörtberg Abel 2019].
-A practical payoff is representation independence by construction:
+theory was implemented as Cubical Agda [Vezzosi Mörtberg Abel 2019].
+One practical consequence is representation independence by
+construction:
 two implementations related by a correspondence become equal, with the
 transport computed [Angiuli et al. 2021 POPL†].
 
 **For Quince.** Rocq is not cubical, so Quince's univalence does not
 compute, and the vision's "computational content" commitment is about
-set-level definitions, not transport along univalence. Know the
-difference when reading cubical papers for proofs: a cubical proof that
-leans on `transp` computing will need reworking.
+set-level definitions, not transport along univalence. Before porting
+a proof from a cubical paper, check whether it relies on `transp`
+computing; such a proof needs reworking.
 
 ## 7. Variants: two-level, observational, and parametric
 
 Voevodsky's Homotopy Type System proposed a second, strict equality
 alongside the homotopical one [Voevodsky 2013]. Two-level type theory
 makes this rigorous and uses it to define semisimplicial types and
-Reedy fibrant diagrams, which plain HoTT cannot [Altenkirch Capriotti
+Reedy fibrant diagrams, which plain HoTT has no known way to define
+[Altenkirch Capriotti
 Kraus 2016; Annenkov et al. 2023†]. Higher observational type theory is
 Shulman and collaborators' attempt at a computational HoTT without an
 interval, where identity types are defined by recursion on type
@@ -169,7 +173,7 @@ Observational equality in the set-level setting is now in Rocq's reach
 through `SProp` [Gilbert et al. 2019; Pujet Tabareau 2022].
 
 **For Quince.** None of this is implementable in Rocq today. It matters
-as a forecast: if higher observational type theory matures, the kernel
+for planning: if higher observational type theory matures, the kernel
 line moves, and material proved against Coq-HoTT's axiomatic univalence
 would port to a computing one. Nothing in Quince should depend on the
 specific encoding of univalence.
@@ -185,29 +189,31 @@ statements that need no univalence at all [Cohen Crance Mahboubi 2024†].
 **For Quince.** `Experiments/SpecEquiv.v` is a hand-made instance of
 this. If theorem transport becomes a library feature rather than an
 experiment, Trocq is the design to read first, and its "with or without
-univalence" distinction is exactly the audited-assumptions question.
+univalence" distinction is the question the audited-assumptions
+commitment asks.
 
 ## 9. Constructive mathematics in univalent foundations
 
 Set-level mathematics done carefully in HoTT, without resizing or
 choice unless stated, is the literature closest to Quince's content.
-Gilbert formalized the HoTT Book's Cauchy reals in Coq-HoTT, which is
-the `premetric` and `cauchy` material Quince's reals construction
-started from [Gilbert 2017]. Booij developed analysis in the same
+Gilbert formalized the HoTT Book's Cauchy reals in Coq-HoTT, the
+library's `premetric` and `cauchy` material [Gilbert 2017]; Quince
+constructs its reals as Dedekind cuts instead (concept map section 2). Booij developed analysis in the same
 setting [Booij 2020]. De Jong and Escardó built domain theory
 predicatively, which is the origin of the DCPO development Quince
 ported from UniMath [de Jong Escardó 2021; de Jong 2022†; de Jong
 Escardó 2023], and showed which order-theoretic statements are
-impossible without resizing [Escardó de Jong 2021]. Ordinals have a
-clean univalent theory [de Jong et al. 2023; de Jong et al. 2025†].
+impossible without resizing [Escardó de Jong 2021]. De Jong and
+collaborators also develop the theory of ordinals univalently [de Jong
+et al. 2023; de Jong et al. 2025†].
 Universal algebra in HoTT underlies Coq-HoTT's `Classes/ua_*` files
 [Lynge Spitters 2019].
 
 **For Quince.** This section is the reading list for sections 1 to 3 of
 the concept map. Two warnings from it: results stated with resizing do
 not transfer to a predicative library without saying so, and de Jong's
-thesis is the authoritative source for the DCPO material, more careful
-than the UniMath port of it.
+thesis is the primary source for the DCPO material, which the UniMath
+port Quince translated restates.
 
 ## 10. Implementations and libraries
 
@@ -215,7 +221,8 @@ Coq-HoTT is the Rocq library Quince builds on; its design paper
 explains the choices that constrain Quince: `-noinit`, private
 inductive types for HITs, universe polymorphism, and axioms as
 typeclass hypotheses [Bauer et al. 2017; Sozeau Tabareau 2014]. UniMath
-is Voevodsky's library, austere by design and built with type-in-type
+is Voevodsky's library, restricted by design to a small fragment of
+Coq and built with type-in-type
 [Voevodsky 2015; UniMath]. Agda-unimath is the community library whose
 organization, one concept per file with every file a documented page,
 is the model for Quince's concept map [agda-unimath]. The Cubical Agda
@@ -224,26 +231,26 @@ Escardó's Agda development and the original home of the domain theory
 and ordinal work [TypeTopology]. Lean 2 had a HoTT library, now
 unmaintained since Lean 3 and 4 bake in proof irrelevance [van Doorn
 von Raumer Buchholtz 2017]. Rzk implements simplicial type theory
-[Rzk]. Agda's `--without-K` is what makes it a HoTT-safe prover [Cockx
+[Rzk]. Agda's `--without-K` flag makes it compatible with HoTT [Cockx
 Devriese Piessens 2014]. Gross, Chlipala, and Spivak's experience report
-on a performant Coq category-theory library is the best account of what
-makes HoTT-style Coq developments slow and how to avoid it [Gross
+on a performant Coq category-theory library explains what makes
+HoTT-style Coq developments slow and how to avoid it [Gross
 Chlipala Spivak 2014].
 
-The most recent development is directly about how Quince is built:
+The most recent work bears directly on how Quince is built:
 Carranza, Liu, Riehl, and Rijke had an AI coding agent formalize
 π_3(S^2) ≅ ℤ in agda-unimath over three weeks of prompting, with no
 human-written code, and attribute the success to the existing libraries
 the agent could read, including Coq-HoTT's long exact sequence [Carranza
 et al. 2026†].
 
-**For Quince.** Three conclusions. First, the Coq-HoTT paper and the
+**For Quince.** Three conclusions follow. First, the Coq-HoTT paper and the
 Gross report together are the efficiency literature for this codebase.
 Second, agda-unimath's organization is the standard to measure the
-concept map against. Third, the autoformalization paper is evidence for
-the vision's premise that re-proving is work agents do well, and its
-finding that success rested on humans having done it before is the
-argument for keeping provenance as content.
+concept map against. Third, the autoformalization paper is evidence that
+a coding agent can do the re-proving the vision depends on, though it is
+one case, in Agda. Its finding that the agent relied on libraries people
+had written is an argument for keeping provenance as content.
 
 ## Bibliography
 
