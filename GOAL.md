@@ -15,26 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-Plan: section 9 node "The Chinese remainder theorem for commutative
-rings; localisation", absent. Files: Algebra/CRingNormal.v and
-Algebra/CRingTactic.v (originals: a reflective normaliser for
-commutative ring expressions, sorted signed monomials with cancellation,
-its soundness, and the `cring_paths` tactic; a foundation gap, as
-Rocq's `ring` needs a Prop-valued equality and the localisation needs
-many ring identities), Algebra/ProductRing.v (the product of two rings,
-its projections and pairing as ring homomorphisms), Algebra/ChineseRemainder.v
-(coprime ideals; the map to the product of the quotients is surjective
-when the ideals are coprime, and the map it induces from the quotient by
-the intersection is injective under Univalence, so a ring isomorphism),
-Algebra/Localization.v (multiplicative subsets, fractions, their
-equivalence up to a factor from the subset, and the operations on the
-quotient), Algebra/LocalizationRing.v (the ring laws, the commutative
-ring of fractions, the ring homomorphism from the ring, invertibility of
-the subset), Algebra/LocalizationRec.v (a homomorphism inverting the
-subset factors uniquely through the localisation). Sources: Coq-HoTT
-`Algebra.Rings.Ring`, `ChineseRemainder`, `Localization` at fd31233
-(BSD 2-clause, in the ledger). Why: the next absent node in map order;
-its prerequisites, ideals and quotient rings, are present.
+(none)
 
 ## Batch log
 
@@ -661,3 +642,13 @@ One line per landed batch: date, source, files, commit.
   `iscommutativering_qr`), RingFirstIsomorphism
   (`isinjective_ring_first_iso_map`, `ring_first_isomorphism`); row
   present; no stuck proofs. Commit `ea6a436`.
+- 2026-10-18: the Chinese remainder theorem and localisation
+  (section 9). CRingNormal (`cexpr`, `cnormalize`), CRingTactic
+  (`cnorm_sound`, the reflective `cring_paths` tactic for commutative
+  ring identities), ProductRing (`product_ring`, `ring_pair`),
+  ChineseRemainder (`ideal_coprime`, `issurj_crt_map`,
+  `chinese_remainder`, `crt_equiv`), Localization (`IsMultiplicative`,
+  `Fraction`, `fraction_eq`, `frac_plus_wd`), LocalizationRing
+  (`iscommutativering_loc`, `loc_in`, `loc_in_recip`,
+  `loc_ind_hprop`), LocalizationRec (`loc_rec`, `isringhom_loc_rec`,
+  `loc_rec_unique`); row present; no stuck proofs. Commit `46444dc`.
