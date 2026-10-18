@@ -233,3 +233,8 @@ One line per landed batch: date, source, files, commit.
   transformations with `path_nattrans`, whiskering, the functor
   precategory; section 7 first node split into two, first row present;
   no stuck proofs. Commit `b5a067f`.
+- 2026-10-17: original (HoTT Book 11.2 statements), 2 new files
+  (Numbers/RationalsTactic, Cuts): `q_ring`, `q_field` and density
+  for Q; the record `Cut`, closure and order of its predicates,
+  `path_cut` under Univalence, `IsHSet Cut`, rational cuts; section 2
+  constructed reals row (a) present; no stuck proofs. Commit `72cc6d4`.
