@@ -383,3 +383,7 @@ theories/Categories/CartesianMonoidal.v
 theories/Categories/MonoidalFunctor.v
 theories/Categories/MonoidalNat.v
 theories/Categories/MonoidalCoherence.v
+theories/Algebra/GroupHom.v
+theories/Algebra/Subgroup.v
+theories/Algebra/KernelImage.v
+theories/Algebra/SubgroupGenerated.v
