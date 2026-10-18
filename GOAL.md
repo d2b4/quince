@@ -623,3 +623,12 @@ One line per landed batch: date, source, files, commit.
   `four_lemma_epi`), FiveLemma (`five_lemma_isiso`,
   `short_five_lemma`); row (e) present; no stuck proofs. Commit
   `56c90af`.
+- 2026-10-18: free monoids and free groups, presentations (section 9).
+  FreeMonoid (`IsMonoidHom`, `free_monoid`, `free_monoid_rec`,
+  `free_monoid_rec_unique`, `equiv_free_monoid_rec`), FreeGroupWords
+  (`word_inv`, `reduce`, `fg_carrier`, `fg_mul`, `fg_inv`), FreeGroup
+  (`free_group`, `fg_gen`, `fg_rec`, `fg_rec_unique`, `equiv_fg_rec`),
+  NormalClosure (original: `normal_closure`, `isnormal_normal_closure`,
+  `normal_closure_rec`), Presentation (`Presentation`,
+  `presented_group`, `pres_rec`, `pres_rec_unique`); row present; no
+  stuck proofs. Commit `2e7d050`.
