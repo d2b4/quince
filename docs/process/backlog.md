@@ -13,10 +13,8 @@ maintain status columns.
   the universe of ideals (upstream uses propositional resizing);
   `Combinatorics.Lists` (411), `Vectors` (358) and `MoreLists` (441),
   which need a port of `StandardFiniteSets` or a restatement over
-  Coq-HoTT's `Fin`; `Combinatorics.Graph` (143) and `CGraph` (287),
-  which depend on nothing unported; `Combinatorics.MetricTree` (102),
-  which needs the natural-number distance lemmas of UniMath's
-  `MoreFoundations.Nat`; `Combinatorics.WellFoundedRelations` (277),
+  Coq-HoTT's `Fin`; `Combinatorics.CGraph` (287), now over the ported
+  `Combinatorics/Graph`; `Combinatorics.WellFoundedRelations` (277),
   heavy on function-extensionality path algebra.
 - 2026-10-17: The `PartialOrder` and `DCPO` records of `OrderTheory/`
   were refounded on `Hierarchy/Orders` the same day; the remaining

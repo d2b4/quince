@@ -43,7 +43,9 @@ theories/Combinatorics/BoundedSearch.v
 theories/Combinatorics/Counting.v
 theories/Combinatorics/DecSet.v
 theories/Combinatorics/EquivRelClosure.v
+theories/Combinatorics/Graph.v
 theories/Combinatorics/GraphPaths.v
+theories/Combinatorics/MetricTree.v
 theories/Combinatorics/ListSum.v
 theories/Combinatorics/Maybe.v
 theories/Combinatorics/Permutation.v
@@ -93,6 +95,7 @@ theories/Numbers/IntRing.v
 theories/Numbers/IntSign.v
 theories/Numbers/QIntervals.v
 theories/Numbers/Nat.v
+theories/Numbers/NatTree.v
 theories/Numbers/Rationals.v
 theories/Numbers/RationalsArchimedean.v
 theories/Numbers/RationalsMinMax.v

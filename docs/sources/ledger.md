@@ -161,6 +161,9 @@ file.
 | --- | --- | --- | --- | --- |
 | UniMath.Combinatorics.Equivalence_Relations | `theories/Combinatorics/EquivRelClosure.v` | 35 | 72 | reproved (the closure is an `IsEquivRel` of `Hierarchy/Orders`) |
 | UniMath.Combinatorics.GraphPaths | `theories/Combinatorics/GraphPaths.v` | 79 | 112 | reproved |
+| UniMath.Combinatorics.Graph | `theories/Combinatorics/Graph.v` | 143 | 118 | adapted (restated: pregraphs and morphisms as records with named projections, set-ness as the class `IsGraph` over an explicit edge family; the unit and associativity laws are `idpath` by eta, where upstream uses function extensionality; examples on `Bool`) |
+| UniMath.Combinatorics.MetricTree (Tree, tree_deceq, tree_isaset, tree_induction) | `theories/Combinatorics/MetricTree.v` | 102 | 121 | adapted (restated: the distance and the step are explicit arguments of the property class `IsMetricTree`, the step's existence field split into an operation and two laws, the record `MetricTree` bundles them; the class a proposition under Funext; the one-point tree as example) |
+| UniMath.Combinatorics.MetricTree (nat_tree) | `theories/Numbers/NatTree.v` | 102 | 133 | reproved (over `Numbers/Nat`'s `nat_distance` instead of `MoreFoundations.Nat`'s `nat_dist`; the triangle inequality through `n ≤ m + d n m`, the step by the kernel's `leq_dichotomy`; in `Numbers/` because `Combinatorics/` may not import it) |
 | UniMath.Combinatorics.Maybe | `theories/Combinatorics/Maybe.v` | 43 | 73 | mechanical |
 | UniMath.Combinatorics.DecSet | `theories/Combinatorics/DecSet.v` | 18 | 41 | adapted (record over DecidablePaths; Bool instance added) |
 | UniMath.Combinatorics.BoundedSearch | `theories/Combinatorics/BoundedSearch.v` | 124 | 108 | adapted (minimality truncated, no Funext; Coq-HoTT has its own port, HoTT.Misc.BoundedSearch) |
