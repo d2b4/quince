@@ -531,3 +531,6 @@ theories/Topology/FilterLimit.v
 theories/Topology/Metric.v
 theories/Topology/MetricLimit.v
 theories/Topology/RealMetric.v
+theories/Topology/Compact.v
+theories/Topology/MetricCompact.v
+theories/Topology/CompactInterval.v

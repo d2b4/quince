@@ -55,6 +55,8 @@ maintain status columns.
   point continuous (`Topology/FilterLimit`): the family of opens inside
   a subset is indexed by subsets, one universe up. Both hold in metric
   spaces, whose balls are indexed by a small type (`Topology/Metric`
-  `open_of_locally`, `MetricLimit` `continuous_of_continuous_at`). The
+  `open_of_locally`, `MetricLimit` `continuous_of_continuous_at`); so
+  does the closedness of compact subsets, shown for metric spaces
+  (`MetricCompact` `compact_closed`) but not for Hausdorff spaces. The
   general case needs propositional resizing (Coq-HoTT `PropResizing`,
   as a section hypothesis); decide when a non-metric consumer needs it.
