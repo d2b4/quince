@@ -1,0 +1,99 @@
+(** Random variables and expectation on a finite probability space. A
+    random variable is a real function of the outcome; its expectation
+    is the mass-weighted sum of its values. Expectation is linear,
+    monotone, fixes constants, and on the indicator of an event is the
+    probability of the event. A mass function [p] on {0, ..., n},
+    non-negative with [sum p = 1], is a finite probability space on
+    [Fin (S n)], and the expectation of [g] there is
+    [sum_f_R0 (fun i => g i * p i) n], the defining formula of
+    StatsBook/StatsLibPMF's [E_disc]; the layer table keeps Probability
+    from importing StatsBook, so the agreement is stated with the
+    formula.
+
+    Original; Mathlib's Probability.ProbabilityMassFunction gave the
+    statement shapes only.
+
+    Contents:
+    1. Expectation and its laws
+    2. Indicators
+    3. Mass functions on {0, ..., n}
+
+    Layer: Probability.
+    Dependencies: FiniteSpace; Combinatorics ListSum, FiniteSum; Reals
+    Axioms, Ring, Order, Inequalities, Sum; Hierarchy Operations,
+    Notations, RangeSum; HoTT Basics, Types, Spaces.Nat,
+    Spaces.Finite.
+
+    License: MIT (this repository's LICENSE). *)
+
+From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin Spaces.Finite.Finite.
+From Quince.Hierarchy Require Import Operations Notations RangeSum.
+From Quince.Combinatorics Require Import ListSum FiniteSum.
+From Quince.Reals Require Import Axioms Ring Order Inequalities Sum.
+From Quince.Probability Require Import FiniteSpace.
+Local Open Scope hierarchy_scope.
+
+(** * 1. Expectation and its laws *)
+
+Section Expectation.
+
+  Context (P : FinProbSpace).
+
+  Definition random_variable : Type := fp_outcome P -> R.
+
+  Definition expect (X : random_variable) : R := fsum (fun w => X w * fp_mass P w).
+
+  Lemma expect_plus (X Y : random_variable) : expect (fun w => X w + Y w) = expect X + expect Y.
+  Proof.
+    unfold expect. refine (fsum_ext _ _ (fun w => _) @ fsum_plus _ _). ring_paths.
+  Qed.
+
+  Lemma expect_scal (c : R) (X : random_variable) : expect (fun w => c * X w) = c * expect X.
+  Proof.
+    unfold expect. refine (fsum_ext _ _ (fun w => _) @ fsum_scal c _). ring_paths.
+  Qed.
+
+  Lemma expect_const (c : R) : expect (fun _ => c) = c.
+  Proof.
+    unfold expect. refine (fsum_scal c (fp_mass P) @ _).
+    rewrite (fp_mass_sum P). exact (Rmult_1_r c).
+  Qed.
+
+  Example expect_one : expect (fun _ => 1) = 1 := expect_const 1.
+
+  Lemma expect_le (X Y : random_variable) (h : forall w, X w ≤ Y w) : expect X ≤ expect Y.
+  Proof.
+    apply fsum_le. intro w. exact (Rmult_le_compat_r _ _ _ (fp_mass_nonneg P w) (h w)).
+  Qed.
+
+  Lemma expect_nonneg (X : random_variable) (h : forall w, 0 ≤ X w) : 0 ≤ expect X.
+  Proof. exact (Rle_rewrite_l (expect_const 0) (expect_le _ X h)). Qed.
+
+  (** * 2. Indicators *)
+
+  Definition indicator (E : event P) : random_variable := fun w => if E w then 1 else 0.
+
+  Example indicator_full (w : fp_outcome P) : indicator (fun _ => true) w = 1 := idpath.
+
+  Theorem expect_indicator (E : event P) : expect (indicator E) = prob P E.
+  Proof.
+    unfold expect, prob, indicator. apply fsum_ext. intro w. destruct (E w); ring_paths.
+  Qed.
+
+End Expectation.
+
+(** * 3. Mass functions on {0, ..., n} *)
+
+Definition pmf_space (n : nat) (p : nat -> R) (hp : forall i, 0 ≤ p i) (hs : sum_f_R0 p n = 1)
+  : FinProbSpace
+  := Build_FinProbSpace (Fin (S n)) _ (fun k => p (fin_to_nat k)) (fun k => hp _)
+       (fsum_fin (S n) _ @ sum_fin_range p (S n) @ hs).
+
+Example pmf_space_mass (n : nat) (p : nat -> R) (hp : forall i, 0 ≤ p i)
+  (hs : sum_f_R0 p n = 1) (k : Fin (S n))
+  : fp_mass (pmf_space n p hp hs) k = p (fin_to_nat k) := idpath.
+
+Theorem expect_pmf_space (n : nat) (p : nat -> R) (hp : forall i, 0 ≤ p i)
+  (hs : sum_f_R0 p n = 1) (g : nat -> R)
+  : expect (pmf_space n p hp hs) (fun k => g (fin_to_nat k)) = sum_f_R0 (fun i => g i * p i) n.
+Proof. exact (fsum_fin (S n) _ @ sum_fin_range (fun i => g i * p i) (S n)). Qed.

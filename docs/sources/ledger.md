@@ -430,7 +430,10 @@ integrals, original, with Spivak's *Calculus* as a statement list only. `Analysi
 (2026-10-18) are original; the proof of the Gaussian integral by
 differentiation under the integral sign follows the outline of K.
 Conrad's expository note "The Gaussian integral", cited for the idea
-only, nothing copied. `Analysis/` (2026-10-17) stubs the exponential and the
+only, nothing copied. `Combinatorics/FinSumPermute.v`, `FiniteSum.v`
+and `Probability/FiniteSpace.v`, `Conditional.v`, `Expectation.v`
+(2026-10-18) are original, with Mathlib's probability mass functions as
+statement shapes only. `Analysis/` (2026-10-17) stubs the exponential and the
 logarithm with six axioms, the textbook properties from which Rocq
 Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
 statistics line uses; the lemma names follow Stdlib's, nothing is
@@ -462,6 +465,8 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Combinatorics/Binomial.v` | 170 | original (the binomial theorem `binomial_theorem` for `npow (a + b) n` under `IsSemiRing` and a commutative multiplication, by induction through Pascal's rule, which the kernel's `nat_choose` satisfies by computation; the row sum of Pascal's triangle `sum_choose_row`; shape of Mathlib `add_pow`) |
 | `theories/Combinatorics/Counting.v` | 95 | original (the cardinality of a sigma over `Fin n` as `sum_fin`, so the kernel's `finadd` is `sum_fin`; the sum of a constant; `indicator` of a decidable predicate and the cardinality of a decidable subset of `Fin n` as the sum of its indicator; shapes from Mathlib `Fintype.card_sigma`, `Finset.card_eq_sum_ones`) |
 | `theories/Combinatorics/FinArith.v` | 88 | original (`Fin n + Fin m`, `Fin n * Fin m` and a sigma over `Fin n` of `Fin (J k)` equivalent to `Fin` of the sum, product and `sum_fin`, by induction on `n` from the kernel's rearrangements; the statements are UniMath's `weqfromcoprodofstn`, `weqfromprodofstn`, `weqstnsum1`) |
+| `theories/Combinatorics/FinSumPermute.v` | 94 | original (`sum_fin_transpose_last_two`, `sum_fin_plus_1`, `sum_fin_transpose_last_with`, `sum_fin_equiv`, `sum_fin_equiv'`, over the kernel's `fin_equiv_hfiber`) |
+| `theories/Combinatorics/FiniteSum.v` | 122 | original (`sum_along`, `sum_along_equiv`, `fsum` by `merely_rec_hset`, `fsum_enum`, `fsum_fin`, `fsum_ext`, `sum_fin_zero`, `sum_fin_plus`, `fsum_zero`, `fsum_plus`) |
 | `theories/Reals/Sum.v` | 85 | original (`sum_f_R0` and the Stdlib `PartSum` names the StatProofBook route uses, each one application of RangeSum; nothing copied) |
 | `theories/OrderTheory/KnasterTarski.v` | 104 | original (least and greatest fixpoints of a monotone endomap of a complete lattice; shapes from Mathlib `Order.FixedPoints`) |
 | `theories/OrderTheory/GaloisConnection.v` | 150 | original (adjunctions between `IsPartialOrder` carriers; monotonicity, unit and counit, triple identities, uniqueness of each adjoint, identity, composition, the opposite order; shapes from Mathlib `Order.GaloisConnection`) |
@@ -575,4 +580,7 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Analysis/JointContinuity.v` | 130 | original (`near2`, `near2_mono`, `near2_and`, `cont2_const`, `cont2_fst`, `cont2_snd`, `cont2_plus`, `cont2_bounded`, `cont2_mult`, `cont2_scal`, `cont2_comp`, `cont2_opp`) |
 | `theories/Analysis/GaussianDerivative.v` | 188 | original; outline from K. Conrad, "The Gaussian integral" (`gauss`, `gauss_param`, `gauss_dt`, `derivable_gauss_param`, `cont2_gauss_dt`, `RiemannInt_ext`, `gauss_G`, `gauss_B`, `RiemannInt_gauss_dt`, `derivable_gauss_B`, `derivable_gauss_sum`) |
 | `theories/Analysis/Gaussian.v` | 205 | original; outline from K. Conrad, "The Gaussian integral" (`gauss_sum_const`, `gauss_B_bounds`, `gauss_G_nonneg`, `gauss_half`, `dist_sq_bound`, `gauss_G_limit`, `improper_gauss_from`, `RiemannInt_gauss_neg`, `improper_gauss_to`, `gaussian_integral`) |
+| `theories/Probability/FiniteSpace.v` | 172 | original (`sum_fin_scal`, `sum_fin_le`, `sum_fin_const`, `fsum_scal`, `fsum_le`, `fsum_nonneg`; `FinProbSpace`, `event`, `prob`, `ev_not`, `ev_and`, `ev_or`, `prob_nonneg`, `prob_full`, `prob_empty`, `prob_le_1`, `prob_mono`, `prob_or_and`, `prob_disjoint`, `prob_not`, `uniform_space`) |
+| `theories/Probability/Conditional.v` | 107 | original (`prob_ext`, `prob_split`, `prob_and_comm`, `cond_prob`, `cond_prob_mult`, `total_probability`, `bayes`, `independent`, `independent_sym`, `independent_cond`, `independent_not`) |
+| `theories/Probability/Expectation.v` | 99 | original (`random_variable`, `expect`, `expect_plus`, `expect_scal`, `expect_const`, `expect_le`, `expect_nonneg`, `indicator`, `expect_indicator`, `pmf_space`, `expect_pmf_space`) |
 | `theories/Reals/Ring.v` | 180 | original (axiom-free since 2026-10-17: `Req` by decidable cases) |

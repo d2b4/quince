@@ -1,0 +1,122 @@
+(** The sum of a family over a finite type, in a commutative monoid.
+    The kernel's [Finite X] gives the cardinality [fcard X] and merely an
+    enumeration [X ≃ Fin (fcard X)]. Summing along an enumeration gives
+    the same value for any two, by FinSumPermute, so the kernel's
+    [merely_rec_hset] turns the merely given enumeration into one sum
+    [fsum f], with no choice. At any enumeration [X ≃ Fin n] the sum is
+    the [sum_fin] along it; hence the sum of zeros is zero, sums add
+    termwise, and [fsum] is extensional.
+
+    Original; the statement shapes are Mathlib's [Finset.sum_equiv] and
+    [Finset.sum_add_distrib].
+
+    Contents:
+    1. The sum over a finite type
+    2. Its value at an enumeration
+    3. Laws
+
+    Layer: Combinatorics.
+    Dependencies: FinSumPermute, ListSum; Hierarchy Operations,
+    Notations, Monoid, RangeSum; HoTT Basics, Types, Truncations,
+    Spaces.Nat, Spaces.Finite.
+
+    License: MIT (this repository's LICENSE). *)
+
+From HoTT Require Import Basics Types Truncations.Core Truncations.Constant Spaces.Nat.Core
+  Spaces.Finite.Fin Spaces.Finite.Finite.
+From Quince.Hierarchy Require Import Operations Notations Monoid RangeSum.
+From Quince.Combinatorics Require Import ListSum FinSumPermute.
+Local Open Scope hierarchy_scope.
+
+Section FiniteSum.
+
+  Context {A : Type} `{Plus A, Zero A} `{!IsCommutativeMonoid (A := A) plus zero}.
+
+  (** * 1. The sum over a finite type *)
+
+  Definition sum_along {X : Type} (n : nat) (f : X -> A) (e : X <~> Fin n) : A
+    := sum_fin n (fun k => f (e^-1 k)).
+
+  Lemma sum_along_equiv {X : Type} (n m : nat) (f : X -> A) (e1 : X <~> Fin n) (e2 : X <~> Fin m)
+    : sum_along n f e1 = sum_along m f e2.
+  Proof.
+    unfold sum_along.
+    refine (sum_fin_ext _ _ _ (fun k => ap f (eissect e2 (e1^-1 k))^) @ _).
+    exact (sum_fin_equiv' n m (e2 oE e1^-1) (fun j => f (e2^-1 j))).
+  Qed.
+
+  Global Instance weaklyconstant_sum_along {X : Type} (n : nat) (f : X -> A)
+    : WeaklyConstant (sum_along n f)
+    := fun e1 e2 => sum_along_equiv n n f e1 e2.
+
+  Definition fsum {X : Type} `{Finite X} (f : X -> A) : A
+    := merely_rec_hset (sum_along (fcard X) f) (merely_equiv_fin X).
+
+  (** * 2. Its value at an enumeration *)
+
+  Theorem fsum_enum {X : Type} `{fX : Finite X} (n : nat) (e : X <~> Fin n) (f : X -> A)
+    : fsum f = sum_along n f e.
+  Proof.
+    destruct fX as [m em]. strip_truncations. exact (sum_along_equiv m n f em e).
+  Qed.
+
+  Corollary fsum_fin (n : nat) (f : Fin n -> A) : fsum f = sum_fin n f.
+  Proof. exact (fsum_enum n (equiv_idmap _) f). Qed.
+
+  (** * 3. Laws *)
+
+  Lemma fsum_ext {X : Type} `{Finite X} (f g : X -> A) (h : forall x, f x = g x)
+    : fsum f = fsum g.
+  Proof.
+    pose proof (merely_equiv_fin X) as e. strip_truncations.
+    refine (fsum_enum _ e f @ _ @ (fsum_enum _ e g)^).
+    exact (sum_fin_ext _ _ _ (fun k => h _)).
+  Qed.
+
+  Lemma sum_fin_zero (n : nat) : sum_fin n (fun _ : Fin n => 0) = 0.
+  Proof.
+    induction n as [| n IH].
+    - reflexivity.
+    - exact (ap (fun w => w + 0) IH @ monoid_unit_l 0).
+  Qed.
+
+  Lemma sum_fin_plus (n : nat) (f g : Fin n -> A)
+    : sum_fin n (fun k => f k + g k) = sum_fin n f + sum_fin n g.
+  Proof.
+    induction n as [| n IH].
+    - exact (monoid_unit_l 0)^.
+    - exact (ap (fun w => w + _) (IH _ _) @ monoid_interchange (op := plus) _ _ _ _).
+  Qed.
+
+  Lemma fsum_zero {X : Type} `{Finite X} : fsum (fun _ : X => 0) = 0.
+  Proof.
+    pose proof (merely_equiv_fin X) as e. strip_truncations.
+    exact (fsum_enum _ e _ @ sum_fin_zero _).
+  Qed.
+
+  Lemma fsum_plus {X : Type} `{Finite X} (f g : X -> A)
+    : fsum (fun x => f x + g x) = fsum f + fsum g.
+  Proof.
+    pose proof (merely_equiv_fin X) as e. strip_truncations.
+    refine (fsum_enum _ e _ @ sum_fin_plus _ _ _ @ _).
+    exact (ap011 plus (fsum_enum _ e f)^ (fsum_enum _ e g)^).
+  Qed.
+
+End FiniteSum.
+
+Section Examples.
+
+  #[local] Instance plus_bool_example : Plus Bool := andb.
+  #[local] Instance zero_bool_example : Zero Bool := true.
+  #[local] Instance commonoid_bool_example : IsCommutativeMonoid (A := Bool) plus zero
+    := iscommutativemonoid_andb.
+
+  Example sum_along_bool_example : sum_along 2 (fun _ : Fin 2 => true) (equiv_idmap _) = true
+    := idpath.
+
+  Example fsum_bool_example : fsum (fun k : Fin 2 => true) = true := idpath.
+
+  Example fsum_bool_false_example : fsum (fun k : Fin 2 => match k with inr _ => false | _ => true end)
+    = false := idpath.
+
+End Examples.

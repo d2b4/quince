@@ -63,6 +63,9 @@ theories/Analysis/TaylorPoly.v
 theories/Analysis/UniformContinuity.v
 theories/Analysis/UniformConvergence.v
 theories/Analysis/UniformDerivative.v
+theories/Probability/FiniteSpace.v
+theories/Probability/Conditional.v
+theories/Probability/Expectation.v
 theories/Combinatorics/Binomial.v
 theories/Combinatorics/BoundedSearch.v
 theories/Combinatorics/Counting.v
@@ -76,6 +79,8 @@ theories/Combinatorics/KFiniteTypes.v
 theories/Combinatorics/KFiniteDecidable.v
 theories/Combinatorics/KFiniteSubtypes.v
 theories/Combinatorics/ListSum.v
+theories/Combinatorics/FinSumPermute.v
+theories/Combinatorics/FiniteSum.v
 theories/Combinatorics/Maybe.v
 theories/Combinatorics/Permutation.v
 theories/Experiments/SpecEquiv.v
