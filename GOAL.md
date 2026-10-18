@@ -341,3 +341,10 @@ One line per landed batch: date, source, files, commit.
   over half-lines and the line, comparison by completeness,
   `improper_exp_decay`; section 5 integration (e) present, section 5
   complete; no stuck proofs. Commit `88e7be8`.
+- 2026-10-17: original (Coq-HoTT `Classes.interfaces.rationals`,
+  Mathlib `Rat.cast` statement lists), 5 new files
+  (Hierarchy/OrderedField, Numbers/DecFieldTactic, OfInt, OfQ,
+  OfQOrder): `of_int` into any ring, `of_Q` into any ordered field, an
+  injective ring map preserving and reflecting both orders, and generic
+  `dec_ring`, `dec_field`; section 2 linear arithmetic (a) present; no
+  stuck proofs. Commit `a69bbee`.
