@@ -84,14 +84,8 @@ Definition covers_list_subset {X I : Type} (U : I -> X -> HProp) (l : list I)
 
 (** * 2. Closed subsets *)
 
-Definition complement `{Funext} {X : Type} (K : X -> HProp) : X -> HProp
-  := fun x => Build_HProp (~ K x).
-
 Definition closed `{Funext} {X : Type} `{Open X} (K : X -> HProp) : Type
   := is_open (complement K).
-
-Example complement_at `{Funext} {X : Type} (K : X -> HProp) (x : X)
-  : complement K x = Build_HProp (~ K x) := idpath.
 
 Example closed_at `{Funext} {X : Type} `{Open X} (K : X -> HProp)
   : closed K = is_open (fun x => Build_HProp (~ K x)) := idpath.

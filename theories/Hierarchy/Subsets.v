@@ -1,8 +1,9 @@
 (** Subsets of a type as predicates [X -> HProp], with the operations
     of the lattice of propositions taken pointwise: meet, join, top,
     bottom and suprema of type-indexed families. Inclusion is the
-    pointwise implication [subset], and [preimage f V] is the subset of
-    points that [f] sends into [V]. Under Univalence two subsets with
+    pointwise implication [subset], [preimage f V] is the subset of
+    points that [f] sends into [V], and under Funext [complement U] is
+    the subset of points not in [U]. Under Univalence two subsets with
     the same members are equal, so a statement about one subset
     transports to any subset with the same members.
 
@@ -48,6 +49,9 @@ Section Operations.
   Definition preimage {Y : Type} (f : X -> Y) (V : Y -> HProp) : X -> HProp
     := fun x => V (f x).
 
+  Definition complement `{Funext} (U : X -> HProp) : X -> HProp
+    := fun x => Build_HProp (~ U x).
+
   Example meet_subset_at (U V : X -> HProp) (x : X) : (U ⊓ V) x = Build_HProp (U x * V x)
     := idpath.
 
@@ -58,6 +62,9 @@ Section Operations.
 
   Example preimage_at {Y : Type} (f : X -> Y) (V : Y -> HProp) (x : X)
     : preimage f V x = V (f x) := idpath.
+
+  Example complement_at `{Funext} (U : X -> HProp) (x : X)
+    : complement U x = Build_HProp (~ U x) := idpath.
 
   (** * 2. Inclusion and suprema *)
 
