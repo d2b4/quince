@@ -396,7 +396,12 @@ differentiable function, Quince's for a derivative on [a, b] and an
 integrable `f`. `Analysis/Improper.v`, `ImproperComparison.v`,
 `ImproperLine.v` and `ImproperExp.v` (2026-10-17) are improper
 integrals over half-lines and the line; Rocq Stdlib has none, so they
-have no statement list. `Analysis/` (2026-10-17) stubs the exponential and the
+have no statement list. `Analysis/IntermediateValue.v` and
+`MonotoneInverse.v` (2026-10-18) are the intermediate value theorem and
+the continuous inverse of a continuous strictly increasing function,
+with Stdlib's `Rsqrt_def.v` (`IVT`) and `Ranalysis5.v` as statement
+lists only; Stdlib bisects, Quince takes the least upper bound, and
+neither file needs `ExcludedMiddle`. `Analysis/` (2026-10-17) stubs the exponential and the
 logarithm with six axioms, the textbook properties from which Rocq
 Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
 statistics line uses; the lemma names follow Stdlib's, nothing is
@@ -516,4 +521,6 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Analysis/ImproperComparison.v` | 109 | original (`RiemannInt_grows`, `integral_le_improper`; under `ExcludedMiddle`, `improper_from_comparison` as the least upper bound of the integrals over [a, b], with `lub_approx`) |
 | `theories/Analysis/ImproperLine.v` | 105 | original (`is_improper_to`, `is_improper` as a joint limit; `improper_unique`, `integrable_around`, `improper_of_halves` by Chasles) |
 | `theories/Analysis/ImproperExp.v` | 109 | original (`exp_decay`, its derivative and primitive; under `ExcludedMiddle`, `RiemannInt_exp_decay` by `FTC_Riemann`, `exp_decay_small`, `improper_exp_decay`) |
+| `theories/Analysis/IntermediateValue.v` | 137 | original (`ivt_zero` by the least upper bound of the points where `f ≤ 0`, `ivt_value`, `ivt_value_rev`; no `ExcludedMiddle`) |
+| `theories/Analysis/MonotoneInverse.v` | 175 | original (`strict_incr_on`, order reflection and injectivity; `finv` through `ivt_value` after clamping, `f_finv`, `finv_f`, `finv_incr`, `finv_continuous` at interior points by a bracket) |
 | `theories/Reals/Ring.v` | 180 | original (axiom-free since 2026-10-17: `Req` by decidable cases) |

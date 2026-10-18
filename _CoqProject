@@ -23,12 +23,14 @@ theories/Analysis/IntegralAdditive.v
 theories/Analysis/IntegralContinuous.v
 theories/Analysis/IntegralDerivative.v
 theories/Analysis/IntegralLinear.v
+theories/Analysis/IntermediateValue.v
 theories/Analysis/IntervalCover.v
 theories/Analysis/LimitAlgebra.v
 theories/Analysis/LimitOrder.v
 theories/Analysis/Ln.v
 theories/Analysis/LnDerivative.v
 theories/Analysis/MeanValue.v
+theories/Analysis/MonotoneInverse.v
 theories/Analysis/MonotoneConvergence.v
 theories/Analysis/PowLimit.v
 theories/Analysis/Primitive.v
