@@ -419,3 +419,8 @@ theories/Algebra/AbHom.v
 theories/Algebra/Biproduct.v
 theories/Algebra/IntPower.v
 theories/Algebra/Cyclic.v
+theories/Algebra/FreeMonoid.v
+theories/Algebra/FreeGroupWords.v
+theories/Algebra/FreeGroup.v
+theories/Algebra/NormalClosure.v
+theories/Algebra/Presentation.v
