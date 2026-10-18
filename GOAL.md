@@ -528,3 +528,8 @@ One line per landed batch: date, source, files, commit.
   (`cartesian_monoidal` by a projection-splitting tactic,
   `set_cartesian_monoidal`); section 7 monoidal (a) row present; no
   stuck proofs. Commit `a5ca567`.
+- 2026-10-18: monoidal categories (b). MonoidalFunctor (`LaxMonoidal`,
+  `StrongMonoidal`, `identity_strong_monoidal`, `comp_lax_monoidal`,
+  `comp_strong_monoidal`), MonoidalNat (`IsMonoidalNat`,
+  `ismonoidalnat_id`, `ismonoidalnat_comp`); section 7 monoidal (b) row
+  present; no stuck proofs. Commit `fb811be`.
