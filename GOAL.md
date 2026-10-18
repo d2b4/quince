@@ -310,3 +310,9 @@ One line per landed batch: date, source, files, commit.
   graphs, diagrams, cones, limits and colimits, uniqueness of limits,
   equalizers and pullbacks with the set instances; section 7 complete;
   no stuck proofs. Commit `aea2fc8`.
+- 2026-10-17: original (Stdlib `Exp_prop`, `Rpower` statement lists),
+  2 new files (Analysis/ExpDerivative, LnDerivative) and
+  `derivable_pt_lim_quadratic` in Derivatives: `exp' = exp`, `ln' x =
+  / x` for `x > 0`, continuity, the chain-rule forms, from the stub
+  axioms alone; section 5 row present; no stuck proofs. Commit
+  `72fa691`.
