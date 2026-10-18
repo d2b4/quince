@@ -15,24 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-- Node: section 10 "Fermat's little theorem, Euler's theorem and the
-  totient (a)", absent; the row was split into (a) and Wilson's theorem
-  (b) before work started.
-- Files: NumberTheory/IntResidue.v (the least non-negative residue of an
-  integer modulo a positive `n`, unique), NumberTheory/IntModFinite.v
-  (`zmod n` equivalent to `FinNat n`, hence finite with `n` elements;
-  the units of `zmod n` finite), NumberTheory/Totient.v (the totient as
-  the number of residues coprime to `n`, the cardinality of the units),
-  Algebra/FiniteAbelianPower.v (in a finite abelian group
-  `x ^ |G| = 1`, by comparing the product of all elements with the
-  product of their translates), NumberTheory/Euler.v (Euler's theorem
-  `x ^ φ(n) ≡ 1` for `x` coprime to `n`; Fermat's little theorem in both
-  forms).
-- Sources: original; Mathlib `ZMod.pow_totient`, `Nat.totient`,
-  `ZMod.pow_card_sub_one_eq_one` and Rocq Stdlib 9.1.0
-  `ZArith.Znumtheory` for the statement list only.
-- Why: the next absent node of section 10; its prerequisites (the
-  integers modulo `n`, their units, finite sums) are present.
+(none)
 
 ## Batch log
 
@@ -753,3 +736,10 @@ One line per landed batch: date, source, files, commit.
   (`zmod_unit_iff_coprime`), IntModField (`inv_zmod`,
   `isdecfield_zmod`, `isfield_zmod`); row present; no stuck proofs.
   Commit `1298d0f`.
+- 2026-10-18: Euler's and Fermat's theorems with the totient (section 10,
+  row (a) of a split row), original. FiniteAbelianPower
+  (`abgroup_pow_card`), IntResidue (`int_residue`,
+  `int_residue_unique`), IntModFinite (`equiv_zmod_finnat`,
+  `finite_zmod_units`), Totient (`totient`, `fcard_zmod_units`,
+  `totient_prime`), Euler (`euler`, `fermat`, `fermat_little`); row
+  present; no stuck proofs. Commit `c651821`.
