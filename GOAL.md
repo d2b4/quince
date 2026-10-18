@@ -15,7 +15,26 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-(none)
+Plan: section 9 node "The Chinese remainder theorem for commutative
+rings; localisation", absent. Files: Algebra/CRingNormal.v and
+Algebra/CRingTactic.v (originals: a reflective normaliser for
+commutative ring expressions, sorted signed monomials with cancellation,
+its soundness, and the `cring_paths` tactic; a foundation gap, as
+Rocq's `ring` needs a Prop-valued equality and the localisation needs
+many ring identities), Algebra/ProductRing.v (the product of two rings,
+its projections and pairing as ring homomorphisms), Algebra/ChineseRemainder.v
+(coprime ideals; the map to the product of the quotients is surjective
+when the ideals are coprime, and the map it induces from the quotient by
+the intersection is injective under Univalence, so a ring isomorphism),
+Algebra/Localization.v (multiplicative subsets, fractions, their
+equivalence up to a factor from the subset, and the operations on the
+quotient), Algebra/LocalizationRing.v (the ring laws, the commutative
+ring of fractions, the ring homomorphism from the ring, invertibility of
+the subset), Algebra/LocalizationRec.v (a homomorphism inverting the
+subset factors uniquely through the localisation). Sources: Coq-HoTT
+`Algebra.Rings.Ring`, `ChineseRemainder`, `Localization` at fd31233
+(BSD 2-clause, in the ledger). Why: the next absent node in map order;
+its prerequisites, ideals and quotient rings, are present.
 
 ## Batch log
 

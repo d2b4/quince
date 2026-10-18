@@ -429,3 +429,10 @@ theories/Algebra/Ideal.v
 theories/Algebra/IdealGenerated.v
 theories/Algebra/QuotientRing.v
 theories/Algebra/RingFirstIsomorphism.v
+theories/Algebra/CRingNormal.v
+theories/Algebra/CRingTactic.v
+theories/Algebra/ProductRing.v
+theories/Algebra/ChineseRemainder.v
+theories/Algebra/Localization.v
+theories/Algebra/LocalizationRing.v
+theories/Algebra/LocalizationRec.v
