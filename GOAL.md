@@ -15,7 +15,25 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-(none)
+Plan: section 5 node "π and the Gaussian integral", absent. Files:
+Analysis/LipschitzIntegrable.v (a function with a uniform modulus on
+[a, b] is integrable, without ExcludedMiddle, by the equal pieces of
+IntegralContinuous; Lipschitz functions have one), Analysis/Pi.v (the
+integrand 1 / (1 + x²) is Lipschitz on [0, 1]; π := 4 ∫₀¹ 1 / (1 + x²),
+defined without ExcludedMiddle; 2 ≤ π ≤ 4), Analysis/JointContinuity.v
+(the algebra of joint continuity: projections, constants, sums,
+products, composition with a continuous function),
+Analysis/GaussianDerivative.v (under ExcludedMiddle: G t = ∫₀ᵗ
+exp (- x²), B t = ∫₀¹ exp (- t² (1 + x²)) / (1 + x²); B' t =
+- 2 exp (- t²) G t by Leibniz's rule and the substitution x ↦ t x, so
+G² + B has derivative zero), Analysis/Gaussian.v (G² + B = π / 4,
+0 ≤ B t ≤ exp (- t²), so G t tends to sqrt π / 2; the improper
+integral of exp (- x²) over [0, ∞) is sqrt π / 2, over (-∞, 0] the
+same by the substitution x ↦ - x, over the line sqrt π). Sources:
+original; K. Conrad, "The Gaussian integral", for the proof by
+differentiation under the integral sign. Why: the next absent node in
+map order, its prerequisites (parametric integrals, integration (e) and
+(f)) present.
 
 ## Batch log
 

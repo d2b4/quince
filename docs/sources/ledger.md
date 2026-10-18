@@ -425,7 +425,12 @@ only. `Analysis/LnModel.v` (2026-10-18) is its inverse by the
 intermediate value theorem, a model of the two `Analysis/Ln` axioms, with
 Stdlib's `Rpower.v` as a statement list only. `Analysis/ParamCover.v`,
 `ParamContinuity.v` and `ParamDerivative.v` (2026-10-18) are parametric
-integrals, original, with Spivak's *Calculus* as a statement list only. `Analysis/` (2026-10-17) stubs the exponential and the
+integrals, original, with Spivak's *Calculus* as a statement list only. `Analysis/LipschitzIntegrable.v`,
+`Pi.v`, `JointContinuity.v`, `GaussianDerivative.v` and `Gaussian.v`
+(2026-10-18) are original; the proof of the Gaussian integral by
+differentiation under the integral sign follows the outline of K.
+Conrad's expository note "The Gaussian integral", cited for the idea
+only, nothing copied. `Analysis/` (2026-10-17) stubs the exponential and the
 logarithm with six axioms, the textbook properties from which Rocq
 Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
 statistics line uses; the lemma names follow Stdlib's, nothing is
@@ -565,4 +570,9 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Analysis/ParamCover.v` | 93 | original (`radius_upto`, `tube_upto`, `tube_cover`: the tube lemma on [a, b] by the supremum argument of `IntervalCover`) |
 | `theories/Analysis/ParamContinuity.v` | 181 | original (`cont2_at`, `box_close`, `slice_uniform`, `uniform_continuity_rect`, `Heine_rect`, `Riemann_integrable_minus`, `RiemannInt_abs_bound`, `param_continuity`) |
 | `theories/Analysis/ParamDerivative.v` | 126 | original (`slice_quotient`, `integral_quotient`, `param_derivative`: Leibniz's rule) |
+| `theories/Analysis/LipschitzIntegrable.v` | 74 | original (`uniform_continuity_integrable`, `lipschitz_on`, `lipschitz_uniform`, `lipschitz_integrable`) |
+| `theories/Analysis/Pi.v` | 162 | original (`atan_density`, its Lipschitz bound on [0, 1], `atan_density_integrable`, `pi`, `RiemannInt_atan_density`, `pi_bounds`, `pi_pos`, `inv_dist_le`, `continuity_atan_density`) |
+| `theories/Analysis/JointContinuity.v` | 130 | original (`near2`, `near2_mono`, `near2_and`, `cont2_const`, `cont2_fst`, `cont2_snd`, `cont2_plus`, `cont2_bounded`, `cont2_mult`, `cont2_scal`, `cont2_comp`, `cont2_opp`) |
+| `theories/Analysis/GaussianDerivative.v` | 188 | original; outline from K. Conrad, "The Gaussian integral" (`gauss`, `gauss_param`, `gauss_dt`, `derivable_gauss_param`, `cont2_gauss_dt`, `RiemannInt_ext`, `gauss_G`, `gauss_B`, `RiemannInt_gauss_dt`, `derivable_gauss_B`, `derivable_gauss_sum`) |
+| `theories/Analysis/Gaussian.v` | 205 | original; outline from K. Conrad, "The Gaussian integral" (`gauss_sum_const`, `gauss_B_bounds`, `gauss_G_nonneg`, `gauss_half`, `dist_sq_bound`, `gauss_G_limit`, `improper_gauss_from`, `RiemannInt_gauss_neg`, `improper_gauss_to`, `gaussian_integral`) |
 | `theories/Reals/Ring.v` | 180 | original (axiom-free since 2026-10-17: `Req` by decidable cases) |

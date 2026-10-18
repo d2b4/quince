@@ -18,6 +18,8 @@ theories/Analysis/ExpSeries.v
 theories/Analysis/ExtremeValue.v
 theories/Analysis/FTC.v
 theories/Analysis/FunctionLimits.v
+theories/Analysis/Gaussian.v
+theories/Analysis/GaussianDerivative.v
 theories/Analysis/GeometricSeries.v
 theories/Analysis/Improper.v
 theories/Analysis/ImproperComparison.v
@@ -31,8 +33,10 @@ theories/Analysis/IntegralLinear.v
 theories/Analysis/IntegrationRules.v
 theories/Analysis/IntermediateValue.v
 theories/Analysis/IntervalCover.v
+theories/Analysis/JointContinuity.v
 theories/Analysis/LimitAlgebra.v
 theories/Analysis/LimitOrder.v
+theories/Analysis/LipschitzIntegrable.v
 theories/Analysis/Ln.v
 theories/Analysis/LnDerivative.v
 theories/Analysis/LnModel.v
@@ -42,6 +46,7 @@ theories/Analysis/MonotoneInverse.v
 theories/Analysis/ParamContinuity.v
 theories/Analysis/ParamCover.v
 theories/Analysis/ParamDerivative.v
+theories/Analysis/Pi.v
 theories/Analysis/PowLimit.v
 theories/Analysis/PowerSeries.v
 theories/Analysis/PowerSeriesTerms.v
