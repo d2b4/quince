@@ -15,28 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-Plan: section 9 node "Universal algebra: congruences, quotient
-algebras, subalgebras, the first, second and third isomorphism
-theorems", absent. Files: Algebra/FinQuotient.v (original: functions
-on `Fin n` into set quotients; induction over them into propositions,
-and maps out of them from compatible maps on representatives, the
-finite choice that quotient algebras need), Algebra/UACongruence.v
-(compatible relations, congruences, the kernel of a homomorphism),
-Algebra/UAQuotient.v (the quotient algebra by a congruence, the
-quotient homomorphism and the universal property), Algebra/UASubalgebra.v
-(predicates closed under the operations, subalgebras, the inclusion,
-the image of a homomorphism, isomorphisms of algebras),
-Algebra/UAFirstIso.v (the quotient by the kernel is isomorphic to the
-image; the surjective and injective cases), Algebra/UASecondIso.v (a
-subalgebra modulo the trace of a congruence is isomorphic to the
-classes meeting it), Algebra/UAThirdIso.v (for congruences one finer
-than the other, the quotient of quotients). Sources: Coq-HoTT
-`Algebra.Universal.Congruence`, `Classes.theory.ua_quotient_algebra`,
-`ua_subalgebra`, `ua_first_isomorphism`, `ua_second_isomorphism`,
-`ua_third_isomorphism` at fd31233, restated to the uncurried finite
-arities of `UAlgebra`; isomorphisms as homomorphisms whose maps are
-equivalences, the paths of algebras under Univalence left out. Why:
-the next absent node in map order; its first half is present.
+(none)
 
 ## Batch log
 
@@ -706,3 +685,13 @@ One line per landed batch: date, source, files, commit.
   (`ishset_term`, `term_algebra`, `isinj_tops`), UATermRec
   (`term_rec`, `term_algebra_ump`, `term_rec_unique`); row present; no
   stuck proofs. Commit `4f7a335`.
+- 2026-10-18: universal algebra, second half (section 9), Coq-HoTT
+  `Algebra.Universal.Congruence` and `Classes.theory.ua_*`, restated to
+  finite arities. FinQuotient (original: `fin_quotient_ind_hprop`,
+  `fin_quotient_rec`, `fin_merely_choice`), UACongruence
+  (`IsCongruence`, `cong_ker`), UAQuotient (`quotient_algebra`,
+  `qa_rec`, `quotient_algebra_ump`), UASubalgebra (`subalgebra`,
+  `in_image`, `IsUAIso`), UAFirstIso (`first_isomorphism`,
+  `first_isomorphism_surj`, `first_isomorphism_inj`), UASecondIso
+  (`second_isomorphism`), UAThirdIso (`cong_quotient_class`,
+  `third_isomorphism`); row present; no stuck proofs. Commit `de2fe25`.
