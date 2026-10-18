@@ -15,20 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-- Node: section 10 "Fermat's little theorem, Euler's theorem and the
-  totient (b): Wilson's theorem", absent.
-- Files: Combinatorics/ListNoDup.v (lists without repetition, invariant
-  under permutation and selection), Algebra/InversePairs.v (a list
-  without repetition, closed under an involutive inverse with no fixed
-  point, has product one), NumberTheory/Wilson.v (the nonzero residues
-  modulo a prime, the self-inverse ones are `1` and `-1`, and
-  `(p - 1)! ≡ -1 (mod p)`).
-- Sources: original (Wilson's theorem, proved by Lagrange 1771, by
-  pairing each residue with its inverse); Mathlib `ZMod.wilsons_lemma`
-  and Rocq Stdlib's `Lists.Permutation` (`NoDup`) for the statement list
-  only.
-- Why: the next absent node of section 10; row (a) landed in the
-  previous batch.
+(none)
 
 ## Batch log
 
@@ -756,3 +743,9 @@ One line per landed batch: date, source, files, commit.
   `finite_zmod_units`), Totient (`totient`, `fcard_zmod_units`,
   `totient_prime`), Euler (`euler`, `fermat`, `fermat_little`); row
   present; no stuck proofs. Commit `c651821`.
+- 2026-10-18: Wilson's theorem (section 10, row (b)), original. ListNoDup
+  (`list_nodup`, `perm_nodup`), InversePairs (`inverse_pairs_prod`),
+  WilsonResidues (`residues`, `residues_prod`, `residues_full`,
+  `residues_nodup`), Wilson (`zmod_square_one`, `wilson_zmod`,
+  `wilson`); IntMod names its operations on `zmod n`; row present; no
+  stuck proofs. Commit `11466f1`.
