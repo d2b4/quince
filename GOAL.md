@@ -15,21 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-- Node: section 10 "The integers modulo `n` as a quotient ring; its
-  units are the residues coprime to `n`; modulo a prime it is a field",
-  absent.
-- Files: NumberTheory/IntMod.v (`zmod n`, the quotient ring of `Int` by
-  the multiples of `n`; equality of classes is divisibility of the
-  difference, without Univalence, by a decision descended to the
-  quotient; decidable paths), NumberTheory/IntModUnits.v (a class is a
-  unit exactly when its representative is coprime to `n`),
-  NumberTheory/IntModField.v (the inverse by Bézout; modulo a prime a
-  decidable field, hence a field).
-- Sources: original, over section 9's `QuotientRing` and the divisibility
-  rows; Rocq Stdlib 9.1.0 `ZArith.Znumtheory` and Mathlib `ZMod` for the
-  statement list only.
-- Why: the next absent node of section 10; its prerequisites (quotient
-  rings, divisibility, Bézout, primes) are present.
+(none)
 
 ## Batch log
 
@@ -744,3 +730,9 @@ One line per landed batch: date, source, files, commit.
   (`prime_gt`, `primes_unbounded`), PrimeFactorization
   (`prime_factorization_list`, `prime_factorization_unique`); row
   present; no stuck proofs. Commit `549abd3`.
+- 2026-10-18: the integers modulo `n` (section 10), original over
+  `QuotientRing`. IntMod (`zmod`, `zmod_eqb`, `zmod_path_iff` without
+  Univalence, `decidablepaths_zmod`), IntModUnits
+  (`zmod_unit_iff_coprime`), IntModField (`inv_zmod`,
+  `isdecfield_zmod`, `isfield_zmod`); row present; no stuck proofs.
+  Commit `1298d0f`.
