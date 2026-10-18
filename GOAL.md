@@ -15,22 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-- Node: section 11 "Gaussian elimination (b): row echelon form; over a
-  field with decidable paths every matrix is an invertible matrix times
-  one in row echelon form", absent.
-- Files: LinearAlgebra/Echelon.v (`is_leading`, `is_row_echelon`, the
-  invariant `IsPivoted A p` and `pivoted_echelon`),
-  LinearAlgebra/ClearColumn.v (a linear map on columns is left
-  multiplication by its matrix; the matrix subtracting multiples of one
-  row from the others, invertible when the pivot row's own multiple is
-  zero; products of invertible matrices), LinearAlgebra/Elimination.v
-  (the search for a non-zero entry, the step that adds one column, and
-  `gaussian_elimination`, by induction on the number of columns).
-- Sources: UniMath `Algebra.GaussianElimination.Elimination` (Daniel
-  Skantz, commit `5ed6c6b7`) for the definitions and the statement; the
-  proof by induction on columns, peeling the last one, is original.
-- Why: the next absent node of section 11 in map order; (a) landed in
-  the previous batch.
+(none)
 
 ## Batch log
 
@@ -782,3 +767,10 @@ One line per landed batch: date, source, files, commit.
   (`add_row_mult`, `scale_row`, their elementary matrices and
   inverses), RowSwitch (`switch_row`, `matrix_inverse_solutions`); row
   (a) present; no stuck proofs. Commit `8713661`.
+- 2026-10-18: Gaussian elimination (b), row echelon form (section 11),
+  from UniMath Elimination. Echelon (`is_leading`, `is_row_echelon`,
+  `IsPivoted`, `pivoted_echelon`, `pivoted_extend`), ClearColumn
+  (`clear_matrix`, `clear_matrix_inverse`, `matrix_inverse_mult`),
+  Elimination (`search_nonzero`, `elimination_found`,
+  `gaussian_elimination`, computing); row (b) present; no stuck
+  proofs. Commit `00164eb`.
