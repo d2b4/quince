@@ -11,7 +11,10 @@ theories/Analysis/DarbouxPlus.v
 theories/Analysis/DarbouxSums.v
 theories/Analysis/Derivatives.v
 theories/Analysis/Exp.v
+theories/Analysis/ExpBinomial.v
 theories/Analysis/ExpDerivative.v
+theories/Analysis/ExpModel.v
+theories/Analysis/ExpSeries.v
 theories/Analysis/ExtremeValue.v
 theories/Analysis/FTC.v
 theories/Analysis/FunctionLimits.v

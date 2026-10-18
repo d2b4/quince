@@ -39,3 +39,9 @@ maintain status columns.
   the `Numbers/` files below `Linarith` (they depend only on
   `Hierarchy/` and the kernel), or move them to a lower layer; then
   replace hand-written inequality chains in `Analysis/`.
+- 2026-10-18: `Analysis/ExpModel.v` proves that the exponential series
+  `exps` satisfies the four axioms of `Analysis/Exp` (`exp_series_model`).
+  Retiring those axioms, by defining `exp` as `exps` and the stated
+  lemmas from the model, is a separate decision not taken here: it
+  changes the trust base of every file that imports `Analysis/Exp` and
+  should be made together with the logarithm row of section 5.
