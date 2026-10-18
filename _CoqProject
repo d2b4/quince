@@ -1,7 +1,9 @@
 -Q theories Quince
 -arg -noinit
 -arg -indices-matter
+theories/Analysis/Continuity.v
 theories/Analysis/Exp.v
+theories/Analysis/FunctionLimits.v
 theories/Analysis/GeometricSeries.v
 theories/Analysis/LimitAlgebra.v
 theories/Analysis/LimitOrder.v

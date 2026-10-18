@@ -333,7 +333,10 @@ and `Rlimit.v` as statement lists only and the truncated existential
 in place of `exists`; `Analysis/Series.v`, `PowLimit.v` and
 `GeometricSeries.v` (2026-10-17) are series, the vanishing of powers
 below one and the geometric series, with Stdlib's `Rfunctions.v`,
-`PartSum.v` and `Rseries.v` as statement lists only. `Analysis/` (2026-10-17) stubs the exponential and the
+`PartSum.v` and `Rseries.v` as statement lists only;
+`Analysis/FunctionLimits.v` and `Continuity.v` (2026-10-17) are limits
+of functions at a point and continuity, with Stdlib's `Rlimit.v` and
+`Ranalysis1.v` as statement lists only. `Analysis/` (2026-10-17) stubs the exponential and the
 logarithm with six axioms, the textbook properties from which Rocq
 Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
 statistics line uses; the lemma names follow Stdlib's, nothing is
@@ -392,4 +395,6 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Analysis/Series.v` | 94 | original (`infinite_sum` as `Un_cv` of `sum_f_R0`; uniqueness, sums, scalars, opposites, differences, non-negativity, termwise comparison of sums, the terms tend to zero; Stdlib `Rfunctions`, `PartSum` names) |
 | `theories/Analysis/PowLimit.v` | 89 | original (`pow_lt_1_zero` as `Un_cv`: a positive base below one through `a (1 + h) = 1`, Bernoulli's inequality and the squeeze against `/ h * / INR (S n)`; the general base through its absolute value; Stdlib `Rfunctions` name) |
 | `theories/Analysis/GeometricSeries.v` | 60 | original (`GP_finite`, `GP_sum` off `x = 1`, `GP_infinite` for `Rabs x < 1`; Stdlib `Rfunctions`, `PartSum` (`tech3`), `Rseries` names) |
+| `theories/Analysis/FunctionLimits.v` | 175 | original (`near`, the punctured neighbourhood with a truncated existential; `limit_pt` for Stdlib's `limit1_in` off the point; constants, identity, sums, opposites, differences, scalars, local bounds, products; `single_limit` through `near_point`) |
+| `theories/Analysis/Continuity.v` | 105 | original (`continuity_pt` as the limit at the value, as in Stdlib; the full-neighbourhood form by `R_decidable_paths`; the algebra, `continuity_pt_comp`, `continuity_seq`; Stdlib `Ranalysis1` names) |
 | `theories/Reals/Ring.v` | 180 | original (axiom-free since 2026-10-17: `Req` by decidable cases) |
