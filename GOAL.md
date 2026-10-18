@@ -15,24 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-- Node: section 10 "Primes: Euclid's lemma, infinitely many primes,
-  uniqueness of prime factorisation (the kernel proves existence)",
-  absent.
-- Files: Combinatorics/PermutationCons.v (an element of a list is the
-  head of a permutation of it), NumberTheory/PrimeDivides.v (a prime
-  dividing a prime is it; Euclid's lemma over list products and over the
-  integers; a prime is coprime to what it does not divide),
-  NumberTheory/InfinitePrimes.v (a prime above every natural, by a prime
-  divisor of `n! + 1`), NumberTheory/PrimeFactorization.v (the kernel's
-  existence restated over `list_prod`, and uniqueness up to
-  `Permutation`).
-- Sources: kernel `Spaces.Nat.Division` (`IsPrime`, `Prime`,
-  `nat_divides_prime_l`, `exists_prime_divisor`, `prime_factorization`)
-  and `Spaces.Nat.Factorial`, imported, at Coq-HoTT `fd31233`; Rocq
-  Stdlib 9.1.0 `ZArith.Znumtheory` (`prime`, `prime_mult`,
-  `rel_prime_prime`) for the statement list only.
-- Why: the next absent node of section 10; its prerequisite, the
-  divisibility row, landed in the previous batch.
+(none)
 
 ## Batch log
 
@@ -740,3 +723,10 @@ One line per landed batch: date, source, files, commit.
   (`int_bezout`, `int_coprime_iff_bezout`, `int_gauss`,
   `int_coprime_mult_divides`); row present; no stuck proofs. Commit
   `2922317`.
+- 2026-10-18: primes (section 10), over the kernel's
+  `Spaces.Nat.Division`. PermutationCons (`perm_select`), PrimeDivides
+  (`prime_divides_prime`, `prime_divides_list_prod`,
+  `int_prime_divides_mult`, `int_coprime_prime`), InfinitePrimes
+  (`prime_gt`, `primes_unbounded`), PrimeFactorization
+  (`prime_factorization_list`, `prime_factorization_unique`); row
+  present; no stuck proofs. Commit `549abd3`.
