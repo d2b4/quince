@@ -203,7 +203,7 @@ The theory of the structures whose predicates section 1 defines.
 | The integers modulo `n` as a quotient ring; its units are the residues coprime to `n`; modulo a prime it is a field | present | Quince `NumberTheory/IntMod`, `IntModUnits`, `IntModField`; original; needs section 9's quotient rings |
 | Fermat's little theorem, Euler's theorem and the totient (a): residues below `n` represent the classes, so `zmod n` is finite; the totient counts its units; in a finite abelian group every element to the order of the group is one; Euler's and Fermat's theorems | present | Quince `NumberTheory/IntResidue`, `IntModFinite`, `Totient`, `Euler`, `Algebra/FiniteAbelianPower`; original, through section 9's group rows, by the product of a finite abelian group rather than Lagrange |
 | Fermat's little theorem, Euler's theorem and the totient (b): Wilson's theorem | present | Quince `NumberTheory/WilsonResidues`, `Wilson`, `Algebra/InversePairs`, `Combinatorics/ListNoDup`; original, Gauss's pairing proof |
-| The Chinese remainder theorem for the integers | absent | Original; section 9's Chinese remainder row specialised |
+| The Chinese remainder theorem for the integers | present | Quince `NumberTheory/IntCRT` (`int_crt_solution`, `int_chinese_remainder`, `int_chinese_remainder_unique`), `IntModCRT` (`zmod_crt_map`, `zmod_crt_inv`, `zmod_crt_equiv`, ring homomorphisms both ways); original; section 9's Chinese remainder row specialised, without Univalence |
 
 ## 11. Linear algebra (`theories/LinearAlgebra/`)
 

@@ -493,3 +493,5 @@ theories/Combinatorics/ListNoDup.v
 theories/Algebra/InversePairs.v
 theories/NumberTheory/WilsonResidues.v
 theories/NumberTheory/Wilson.v
+theories/NumberTheory/IntCRT.v
+theories/NumberTheory/IntModCRT.v

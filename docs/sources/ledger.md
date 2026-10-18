@@ -576,7 +576,9 @@ product of a finite abelian group, not through Lagrange's theorem, so
 no Univalence is assumed. Wilson's theorem (`Combinatorics/ListNoDup`,
 `Algebra/InversePairs`, `WilsonResidues`, `Wilson`) is Gauss's pairing
 proof over lists, with Mathlib's `ZMod.wilsons_lemma` as the statement
-only.
+only. The Chinese remainder theorem for the integers (`IntCRT`,
+`IntModCRT`) specialises section 9's `ChineseRemainder`; its round
+trips are checked on least residues, so no Univalence is assumed.
 
 | Quince file | Lines | Note |
 | --- | --- | --- |
@@ -767,3 +769,5 @@ only.
 | `theories/Algebra/InversePairs.v` | 92 | original (`IsInverseOn`, `IsInverseClosed`, `IsFixedPointFree`, `inverse_pairs_step`, `inverse_pairs_prod`: a list without repetition closed under a fixed-point-free involutive inverse has product one; Gauss, Disquisitiones art. 77) |
 | `theories/NumberTheory/WilsonResidues.v` | 124 | original (`residues` the classes of `m, ..., 1`, `residues_prod` the class of `m!`, `zmod_class_nonzero`, `inlist_residues`, `residues_inlist`, `residues_nonzero`, `residues_full`, `residues_nodup`; the product computes) |
 | `theories/NumberTheory/Wilson.v` | 172 | original (`zmod_inv_unique`, `zmod_inv_inv`, `zmod_square_one` by Euclid's lemma, `zmod_pairs_rest`, `wilson_zmod`, `wilson`; statement from Mathlib `ZMod.wilsons_lemma`) |
+| `theories/NumberTheory/IntCRT.v` | 94 | original, section 9's `ChineseRemainder` specialised (`int_ideal_coprime`, `int_crt_solution` the Bézout combination, `int_crt_solution_l`, `int_crt_solution_r`, `int_chinese_remainder`, `int_chinese_remainder_unique`; the solution computes; statement list from Stdlib `ZArith.Znumtheory`, Mathlib `Int.chineseRemainder`) |
+| `theories/NumberTheory/IntModCRT.v` | 105 | original (`zmod_crt_map`, `isringhom_zmod_crt_map`, `zmod_crt_inv` by least residues, `zmod_crt_inv_map`, `zmod_crt_map_inv`, `zmod_crt_equiv`, `isringhom_zmod_crt_inv`; no Univalence; the inverse computes; statement from Mathlib `ZMod.chineseRemainder`) |
