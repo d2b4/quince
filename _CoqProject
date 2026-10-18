@@ -387,3 +387,8 @@ theories/Algebra/GroupHom.v
 theories/Algebra/Subgroup.v
 theories/Algebra/KernelImage.v
 theories/Algebra/SubgroupGenerated.v
+theories/Algebra/NormalSubgroup.v
+theories/Algebra/QuotientGroup.v
+theories/Algebra/FirstIsomorphism.v
+theories/Algebra/SecondIsomorphism.v
+theories/Algebra/ThirdIsomorphism.v

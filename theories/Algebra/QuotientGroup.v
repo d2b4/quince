@@ -1,0 +1,139 @@
+(** Quotient groups. For a normal subgroup [N], the quotient of the
+    carrier by the coset relation, the kernel's set quotient, is a group
+    under [[x] · [y] = [x · y]], with unit [[e]] and inverse
+    [[x]⁻¹ = [x⁻¹]], well defined because the coset relation is
+    compatible with the operations. The projection is a surjective
+    homomorphism. A homomorphism [f] sending [N] to the unit factors
+    through the quotient by a homomorphism, uniquely. Under Univalence
+    the set quotient is effective, so [[x] = [y]] gives [N (x⁻¹ · y)],
+    and the kernel of the projection is [N].
+
+    Re-proved from Coq-HoTT Algebra.Groups.QuotientGroup
+    ([QuotientGroup], [grp_quotient_map], [grp_quotient_rec],
+    [grp_quotient_ind_hprop], [equiv_grp_quotient_ump],
+    [grp_kernel_quotient_iso]) onto the Quince tower: the quotient of a
+    carrier with explicit operations by the coset relation, the group
+    Hierarchy's [Group] record.
+
+    Contents:
+    1. The quotient group
+    2. The projection
+    3. The universal property
+    4. Effectiveness under Univalence
+
+    Layer: Algebra.
+    Dependencies: GroupHom, Subgroup, NormalSubgroup; Hierarchy
+    Operations, Notations, Monoid, AlgebraStructures; HoTT Basics,
+    Types, Truncations, Colimits.Quotient.
+
+    License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
+    verbatim in docs/sources/licenses/Coq-HoTT.md. *)
+
+From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
+From Quince.Hierarchy Require Import Operations Notations Monoid AlgebraStructures.
+From Quince.Algebra Require Import GroupHom Subgroup NormalSubgroup.
+
+Section QuotientGroup.
+
+  Context {A : Type} {op : A -> A -> A} {e : A} {inv : A -> A} `{!IsGroup op e inv}
+    (N : A -> Type) `{!IsNormalSubgroup op e inv N}.
+
+  (** * 1. The quotient group *)
+
+  Definition qrel : Relation A := coset (op := op) (inv := inv) N.
+
+  Definition quotient : Type := Quotient qrel.
+
+  Definition qclass (x : A) : quotient := class_of qrel x.
+
+  Definition qmul : quotient -> quotient -> quotient
+    := Quotient_rec2 qrel quotient (fun x y => qclass (op x y))
+         (fun a a' b r => qglue (coset_op_l N a a' b r))
+         (fun a b b' r => qglue (coset_op_r N a b b' r)).
+
+  Definition qone : quotient := qclass e.
+
+  Definition qinv : quotient -> quotient
+    := Quotient_rec qrel quotient (fun x => qclass (inv x)) (fun a b r => qglue (coset_inv N a b r)).
+
+  Example qmul_class (x y : A) : qmul (qclass x) (qclass y) = qclass (op x y) := idpath.
+
+  Example qinv_class (x : A) : qinv (qclass x) = qclass (inv x) := idpath.
+
+  Global Instance isgroup_quotient : IsGroup qmul qone qinv.
+  Proof.
+    snrefine (Build_IsGroup _ _ _ _ (Build_IsMonoid _ _ _ (Build_IsSemiGroup _ _ _ _) _ _) _ _).
+    - exact _.
+    - srapply Quotient_ind3_hprop. intros x y z. exact (ap qclass (sg_assoc x y z)).
+    - srapply Quotient_ind_hprop. intro x. exact (ap qclass (monoid_unit_l x)).
+    - srapply Quotient_ind_hprop. intro x. exact (ap qclass (monoid_unit_r x)).
+    - srapply Quotient_ind_hprop. intro x. exact (ap qclass (group_inv_l x)).
+    - srapply Quotient_ind_hprop. intro x. exact (ap qclass (group_inv_r x)).
+  Defined.
+
+  Definition quotient_group : Group := Build_Group quotient qmul qone qinv isgroup_quotient.
+
+  Example quotient_group_unit : group_unit quotient_group = qclass e := idpath.
+
+  (** * 2. The projection *)
+
+  Global Instance isgrouphom_qclass : IsGroupHom op qmul qclass
+    := Build_IsGroupHom _ _ op qmul qclass (fun _ _ => idpath).
+
+  Global Instance issurj_qclass : IsSurjection qclass.
+  Proof.
+    apply BuildIsSurjection. srapply Quotient_ind_hprop. intro x. exact (tr (x; idpath)).
+  Defined.
+
+  Lemma qclass_normal (x : A) : N x -> qclass x = qone.
+  Proof.
+    intro p. apply qglue. unfold qrel, coset.
+    refine (transport N _ (subgroup_inv N x p)). group_paths op e inv.
+  Qed.
+
+  (** * 3. The universal property *)
+
+  Context {B : Type} {opB : B -> B -> B} {eB : B} {invB : B -> B} `{!IsGroup opB eB invB}
+    (f : A -> B) `{!IsGroupHom op opB f} (vanish : forall x, N x -> f x = eB).
+
+  Definition quotient_rec : quotient -> B.
+  Proof.
+    srapply (Quotient_rec qrel B f). intros a b r.
+    refine (_ @ ap f (group_cancel_inv_r (op := op) (e := e) a b)).
+    refine ((monoid_unit_r (f a))^ @ _ @ (grouphom_op f a _)^).
+    exact (ap (opB (f a)) (vanish _ r)^).
+  Defined.
+
+  Example quotient_rec_class (x : A) : quotient_rec (qclass x) = f x := idpath.
+
+  Global Instance isgrouphom_quotient_rec : IsGroupHom qmul opB quotient_rec.
+  Proof.
+    constructor. srapply Quotient_ind2_hprop. intros x y. exact (grouphom_op f x y).
+  Defined.
+
+  Lemma quotient_rec_unique (g : quotient -> B) (h : forall x, g (qclass x) = f x)
+    : forall q, g q = quotient_rec q.
+  Proof. srapply Quotient_ind_hprop. exact h. Qed.
+
+End QuotientGroup.
+
+(** * 4. Effectiveness under Univalence *)
+
+Section Effective.
+
+  Context `{Univalence} {A : Type} {op : A -> A -> A} {e : A} {inv : A -> A} `{!IsGroup op e inv}
+    (N : A -> Type) `{!IsNormalSubgroup op e inv N}.
+
+  Lemma qclass_path_coset (x y : A) : qclass (op := op) (inv := inv) N x = qclass (op := op) (inv := inv) N y -> coset (op := op) (inv := inv) N x y.
+  Proof. exact (related_quotient_paths (qrel N) x y). Qed.
+
+  Theorem kernel_qclass (x : A)
+    : qclass (op := op) (inv := inv) N x = qone (op := op) (e := e) (inv := inv) N <-> N x.
+  Proof.
+    split.
+    - intro p. pose proof (qclass_path_coset x e p) as q. unfold coset in q.
+      refine (transport N _ (subgroup_inv N _ q)). group_paths op e inv.
+    - exact (qclass_normal N x).
+  Qed.
+
+End Effective.

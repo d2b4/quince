@@ -7,9 +7,9 @@
     sent to the unit, then [f x = f y] gives [f (x · y⁻¹) = e], so
     [x · y⁻¹ = e] and [x = y].
 
-    Re-proved from Coq-HoTT Algebra.Groups.Group ([grp_kernel],
-    [isinj_grp_homo]) and Algebra.Groups.Subgroup ([grp_image],
-    [grp_image_in]) onto the Quince tower: the kernel and image are
+    Re-proved from Coq-HoTT Algebra.Groups.Subgroup ([grp_kernel],
+    [isembedding_istrivial_kernel], [istrivial_kernel_isembedding],
+    [grp_image], [grp_image_in]) onto the Quince tower: the kernel and image are
     predicates with [IsSubgroup] instances, not bundled subgroups.
 
     Contents:
