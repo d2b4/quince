@@ -547,3 +547,15 @@ One line per landed batch: date, source, files, commit.
   `injective_kernel_trivial`), SubgroupGenerated (`word`, `generated`,
   `generated_rec`, `generated_functor`); section 9 groups row present;
   no stuck proofs. Commit `65b12f2`.
+- 2026-10-18: normal subgroups and the isomorphism theorems (section 9,
+  second node). NormalSubgroup (`IsNormalSubgroup`, trivial, whole,
+  abelian, `isnormal_kernel_hom`, `coset` with its relation instances,
+  `coset_op_l`/`_r`, `coset_inv`, the `group_paths` tactic),
+  QuotientGroup (`quotient_group`, `isgrouphom_qclass`,
+  `issurj_qclass`, `quotient_rec`, `quotient_rec_unique`, under
+  Univalence `kernel_qclass`), FirstIsomorphism (`first_isomorphism`
+  onto the image, `first_isomorphism_surj`; Funext), SecondIsomorphism
+  (`products`, `isnormal_restrict`, `second_isomorphism`; Univalence),
+  ThirdIsomorphism (`quotient_sub`, `third_isomorphism`; Univalence);
+  KernelImage header and ledger row corrected to the upstream names;
+  section 9 row present; no stuck proofs. Commit `e96b661`.
