@@ -34,3 +34,10 @@ maintain status columns.
   (`Numbers/CutsField`, `CutsComplete`), but nothing yet states the
   model as one record matching `Reals/Axioms` and `Reals/Completeness`
   field by field. Add that statement when a consumer needs it.
+- 2026-10-17: `linarith` (`Numbers/Linarith`) works on the axiomatic
+  reals (checked on `R` outside the tree), but the layer table lets
+  neither `Reals/` nor `Analysis/` import `Numbers/`, so the files
+  that most need it cannot call it. Either allow `Analysis/` to import
+  the `Numbers/` files below `Linarith` (they depend only on
+  `Hierarchy/` and the kernel), or move them to a lower layer; then
+  replace hand-written inequality chains in `Analysis/`.

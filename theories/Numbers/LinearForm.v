@@ -2,7 +2,8 @@
     coefficients, the i-th for the i-th variable; their sum, scaling,
     constants and variables, computed in Gallina over [Q]; and the
     denotation of a form in an ordered field under an environment of
-    values for the variables, through [of_Q], with its laws.
+    values for the variables, through [of_Q], with its laws; and the
+    product of two forms when one is a constant.
 
     Original. The shape is Rocq Stdlib micromega/RingMicromega and
     EnvRing (rocq-stdlib 9.1.0), whose polynomials are over a general
@@ -10,7 +11,7 @@
     denotation is into any ordered field.
 
     Contents:
-    1. Coefficient lists and linear forms
+    1. Coefficient lists and linear forms; constant forms and products
     2. Ring identities in a commutative ring with decidable paths
     3. The denotation and its laws
     4. Examples
@@ -67,6 +68,25 @@ Definition lf_scale (c : Q) (f : LinForm) : LinForm
 Definition lf_constant (q : Q) : LinForm := Build_LinForm q nil.
 
 Definition lf_var (n : nat) : LinForm := Build_LinForm 0 (coefs_var n).
+
+(** Whether every coefficient is zero, so that the form is a constant. *)
+Fixpoint coefs_zerob (cs : list Q) : Bool :=
+  match cs with
+  | nil => true
+  | c :: cs' => andb (Q_eqb c 0) (coefs_zerob cs')
+  end.
+
+(** The product of two forms one of which is a constant; it is the
+    product only under that condition, [lf_den_mult]. *)
+Definition lf_mult (f g : LinForm) : LinForm
+  := if coefs_zerob (lf_coefs f) then lf_scale (lf_const f) g
+     else lf_scale (lf_const g) f.
+
+Lemma andb_true (a b : Bool) (e : andb a b = true) : (a = true) * (b = true).
+Proof.
+  destruct a, b; try exact (idpath, idpath);
+    exact (Empty_rec (false_ne_true e)).
+Qed.
 
 (** * 2. Ring identities *)
 
@@ -163,6 +183,35 @@ Section Denotation.
   Proof.
     unfold lf_den, lf_var; cbn [lf_const lf_coefs].
     rewrite of_Q_zero, coefs_den_var. exact (monoid_unit_l (op := plus) _).
+  Qed.
+
+  Lemma coefs_den_zero (env : nat -> F) (cs : list Q) (z : coefs_zerob cs = true)
+    : coefs_den env cs = 0.
+  Proof.
+    revert env. induction cs as [| c cs IH]; intro env; cbn in *.
+    - reflexivity.
+    - destruct (andb_true _ _ z) as [e z'].
+      rewrite (Q_paths_of_eqb c 0 e), of_Q_zero, ring_mult_0_l, (IH z').
+      exact (monoid_unit_l (op := plus) 0).
+  Qed.
+
+  Lemma lf_den_of_zerob (env : nat -> F) (f : LinForm) (z : coefs_zerob (lf_coefs f) = true)
+    : lf_den env f = of_Q (lf_const f).
+  Proof.
+    unfold lf_den. rewrite (coefs_den_zero env _ z). exact (monoid_unit_r (op := plus) _).
+  Qed.
+
+  Lemma lf_den_mult (env : nat -> F) (f g : LinForm)
+    (z : orb (coefs_zerob (lf_coefs f)) (coefs_zerob (lf_coefs g)) = true)
+    : lf_den env (lf_mult f g) = lf_den env f * lf_den env g.
+  Proof.
+    unfold lf_mult. revert z.
+    refine (match coefs_zerob (lf_coefs f) as b
+              return coefs_zerob (lf_coefs f) = b ->
+                     orb b _ = true -> lf_den env (if b then _ else _) = _
+            with true => fun zf _ => _ | false => fun _ zg => _ end idpath).
+    - rewrite lf_den_scale, (lf_den_of_zerob env f zf). reflexivity.
+    - rewrite lf_den_scale, (lf_den_of_zerob env g zg). exact (cring_mult_comm _ _).
   Qed.
 
 End Denotation.

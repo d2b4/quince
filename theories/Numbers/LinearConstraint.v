@@ -51,24 +51,12 @@ Fixpoint coefs_nth (cs : list Q) (k : nat) : Q :=
 
 Definition cst_coef (k : nat) (c : Constraint) : Q := coefs_nth (lf_coefs (cst_form c)) k.
 
-Fixpoint coefs_zerob (cs : list Q) : Bool :=
-  match cs with
-  | nil => true
-  | c :: cs' => andb (Q_eqb c 0) (coefs_zerob cs')
-  end.
-
 (** A constant constraint that is false: [0 < k] with [k ≤ 0], or
     [0 ≤ k] with [k < 0]. *)
 Definition cst_contra (c : Constraint) : Bool
   := andb (coefs_zerob (lf_coefs (cst_form c)))
        (if cst_strict c then Q_leb (lf_const (cst_form c)) 0
         else Q_ltb (lf_const (cst_form c)) 0).
-
-Lemma andb_true (a b : Bool) (e : andb a b = true) : (a = true) * (b = true).
-Proof.
-  destruct a, b; try exact (idpath, idpath);
-    exact (Empty_rec (false_ne_true e)).
-Qed.
 
 (** * 2. When a constraint holds *)
 
@@ -101,16 +89,6 @@ Section Holds.
   Qed.
 
   (** * 3. The contradiction test *)
-
-  Lemma coefs_den_zero (env : nat -> F) (cs : list Q) (z : coefs_zerob cs = true)
-    : coefs_den env cs = 0.
-  Proof.
-    revert env. induction cs as [| c cs IH]; intro env; cbn in *.
-    - reflexivity.
-    - destruct (andb_true _ _ z) as [e z'].
-      rewrite (Q_paths_of_eqb c 0 e), of_Q_zero, ring_mult_0_l, (IH z').
-      exact (monoid_unit_l (op := plus) 0).
-  Qed.
 
   Lemma cst_contra_sound (env : nat -> F) (c : Constraint)
     (k : cst_contra c = true) (h : cst_holds env c) : Empty.

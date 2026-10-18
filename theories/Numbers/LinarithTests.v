@@ -1,0 +1,99 @@
+(** Tests of [linarith]: lemmas of Reals/Order.v and
+    Reals/Inequalities.v re-proved over any ordered field, each by one
+    call of the tactic. The names are the Reals names with [R] for the
+    field dropped; the axiomatic reals are an instance, so each
+    specialises to the lemma it re-proves. The layer table keeps
+    [Numbers/] from importing [Reals/], so the statements are copied,
+    not the lemmas.
+
+    Original.
+
+    Contents:
+    1. Strict order and addition
+    2. Opposites
+    3. Mixed and non-strict sums; constants and scalars
+
+    Layer: Numbers.
+    Dependencies: Linarith, Hierarchy Operations, Notations, Orders,
+    OrderedRing, HoTT Basics.
+
+    License: MIT (this repository's LICENSE). Original. *)
+
+From HoTT Require Import Basics.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
+From Quince.Numbers Require Import Linarith.
+Local Open Scope hierarchy_scope.
+
+Section Tests.
+
+  Context {F : Type} `{IsOrderedField F}.
+
+  (** * 1. Strict order and addition *)
+
+  Lemma lt_asym (x y : F) : x < y -> y < x -> Empty.
+  Proof. intros. linarith. Qed.
+
+  Lemma lt_not_le (x y : F) : x < y -> y ≤ x -> Empty.
+  Proof. intros. linarith. Qed.
+
+  Lemma plus_lt_compat_r (x y z : F) : x < y -> x + z < y + z.
+  Proof. intros. linarith. Qed.
+
+  Lemma plus_lt_reg_l (x y z : F) : x + y < x + z -> y < z.
+  Proof. intros. linarith. Qed.
+
+  Lemma lt_plus_pos (x d : F) : 0 < d -> x < x + d.
+  Proof. intros. linarith. Qed.
+
+  Lemma plus_lt_0_compat (x y : F) : 0 < x -> 0 < y -> 0 < x + y.
+  Proof. intros. linarith. Qed.
+
+  Lemma lt_minus_pos (x y : F) : x < y -> 0 < y - x.
+  Proof. intros. linarith. Qed.
+
+  (** * 2. Opposites *)
+
+  Lemma opp_lt_0 (x : F) : x < 0 -> 0 < - x.
+  Proof. intros. linarith. Qed.
+
+  Lemma opp_0_lt (x : F) : 0 < x -> - x < 0.
+  Proof. intros. linarith. Qed.
+
+  Lemma opp_lt_contravar (x y : F) : x < y -> - y < - x.
+  Proof. intros. linarith. Qed.
+
+  Lemma opp_le_contravar (x y : F) : x ≤ y -> - y ≤ - x.
+  Proof. intros. linarith. Qed.
+
+  Lemma opp_le_0 (x : F) : 0 ≤ x -> - x ≤ 0.
+  Proof. intros. linarith. Qed.
+
+  Lemma opp_0_le (x : F) : x ≤ 0 -> 0 ≤ - x.
+  Proof. intros. linarith. Qed.
+
+  (** * 3. Mixed and non-strict sums; constants and scalars *)
+
+  Lemma plus_le_compat (x y z w : F) : x ≤ y -> z ≤ w -> x + z ≤ y + w.
+  Proof. intros. linarith. Qed.
+
+  Lemma plus_lt_le_compat (x y z w : F) : x < y -> z ≤ w -> x + z < y + w.
+  Proof. intros. linarith. Qed.
+
+  Lemma plus_lt_compat (x y z w : F) : x < y -> z < w -> x + z < y + w.
+  Proof. intros. linarith. Qed.
+
+  Lemma lt_0_1 : (0 : F) < 1.
+  Proof. linarith. Qed.
+
+  Lemma lt_0_2 : (0 : F) < 2.
+  Proof. linarith. Qed.
+
+  (** Products with a constant factor on either side are linear. *)
+  Example linarith_scalars (x y : F) : 0 < x -> x ≤ y -> 2 * x < y * 3.
+  Proof. intros. linarith. Qed.
+
+  (** A product of two variables is an atom. *)
+  Example linarith_atom_product (x y : F) : 0 < x * y -> x * y < 1 -> 0 < 1 - x * y.
+  Proof. intros. linarith. Qed.
+
+End Tests.

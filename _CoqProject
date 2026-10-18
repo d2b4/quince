@@ -109,6 +109,9 @@ theories/Numbers/LinearForm.v
 theories/Numbers/LinearTerm.v
 theories/Numbers/LinearConstraint.v
 theories/Numbers/FourierMotzkin.v
+theories/Numbers/LinarithSound.v
+theories/Numbers/Linarith.v
+theories/Numbers/LinarithTests.v
 theories/OrderTheory/AlgebraicDCPO.v
 theories/OrderTheory/BinarySumDCPO.v
 theories/OrderTheory/BinarySumDirected.v

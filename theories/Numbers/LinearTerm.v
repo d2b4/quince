@@ -1,18 +1,22 @@
-(** Linear terms: a reified syntax of linear expressions in numbered
-    variables with rational constants and rational scalars, its
-    denotation in an ordered field, normalisation to a linear form
-    computed in Gallina, and soundness: a term and its normal form
-    denote the same element under every environment.
+(** Linear terms: a reified syntax of expressions in numbered
+    variables with the numerals 0 and 1, rational constants, rational
+    scalars and products, its denotation in an ordered field,
+    normalisation to a linear form computed in Gallina, the test
+    [lin_linearb] that every product has a constant factor, and
+    soundness: a linear term and its normal form denote the same
+    element under every environment. The numerals and products make
+    the denotation of a reified expression the expression itself, up
+    to conversion, which Linarith.v uses.
 
     Original. The shape is Rocq Stdlib micromega/RingMicromega and
     EnvRing (rocq-stdlib 9.1.0): a syntax ([PExpr]) normalised to
     coefficient lists ([Pol]) with a soundness lemma ([norm_aux_spec]);
-    here the syntax has no products of variables, and the forms are
+    here a product of two variables is not linear, and the forms are
     LinearForm.v's.
 
     Contents:
     1. Terms and their denotation
-    2. Normalisation
+    2. Normalisation; linearity
     3. Soundness
     4. Examples
 
@@ -35,11 +39,14 @@ Local Open Scope hierarchy_scope.
 
 Inductive LinTerm :=
   | lin_var (n : nat)
+  | lin_zero
+  | lin_one
   | lin_const (q : Q)
   | lin_add (s t : LinTerm)
   | lin_sub (s t : LinTerm)
   | lin_neg (t : LinTerm)
-  | lin_scale (q : Q) (t : LinTerm).
+  | lin_scale (q : Q) (t : LinTerm)
+  | lin_mult (s t : LinTerm).
 
 Section Denotation.
 
@@ -48,11 +55,14 @@ Section Denotation.
   Fixpoint lin_den (env : nat -> F) (t : LinTerm) : F :=
     match t with
     | lin_var n => env n
+    | lin_zero => 0
+    | lin_one => 1
     | lin_const q => of_Q q
     | lin_add s t => lin_den env s + lin_den env t
     | lin_sub s t => lin_den env s - lin_den env t
     | lin_neg t => - lin_den env t
     | lin_scale q t => of_Q q * lin_den env t
+    | lin_mult s t => lin_den env s * lin_den env t
     end.
 
 End Denotation.
@@ -62,11 +72,27 @@ End Denotation.
 Fixpoint lin_normalise (t : LinTerm) : LinForm :=
   match t with
   | lin_var n => lf_var n
+  | lin_zero => lf_constant 0
+  | lin_one => lf_constant 1
   | lin_const q => lf_constant q
   | lin_add s t => lf_add (lin_normalise s) (lin_normalise t)
   | lin_sub s t => lf_add (lin_normalise s) (lf_scale (neg 1) (lin_normalise t))
   | lin_neg t => lf_scale (neg 1) (lin_normalise t)
   | lin_scale q t => lf_scale q (lin_normalise t)
+  | lin_mult s t => lf_mult (lin_normalise s) (lin_normalise t)
+  end.
+
+(** A term is linear when each product has a factor whose normal form
+    is a constant. *)
+Fixpoint lin_linearb (t : LinTerm) : Bool :=
+  match t with
+  | lin_add s t | lin_sub s t => andb (lin_linearb s) (lin_linearb t)
+  | lin_neg t | lin_scale _ t => lin_linearb t
+  | lin_mult s t =>
+      andb (andb (lin_linearb s) (lin_linearb t))
+        (orb (coefs_zerob (lf_coefs (lin_normalise s)))
+             (coefs_zerob (lf_coefs (lin_normalise t))))
+  | _ => true
   end.
 
 (** * 3. Soundness *)
@@ -81,16 +107,23 @@ Section Soundness.
     exact (ap neg (monoid_unit_l (op := mult) x)).
   Qed.
 
-  Theorem lin_normalise_sound (env : nat -> F) (t : LinTerm)
+  Theorem lin_normalise_sound (env : nat -> F) (t : LinTerm) (l : lin_linearb t = true)
     : lf_den env (lin_normalise t) = lin_den env t.
   Proof.
-    induction t as [n | q | s IHs t IHt | s IHs t IHt | t IHt | q t IHt]; cbn.
+    induction t as [n | | | q | s IHs t IHt | s IHs t IHt | t IHt | q t IHt | s IHs t IHt];
+      cbn in *.
     - exact (lf_den_var env n).
+    - exact (lf_den_constant env zero @ of_Q_zero).
+    - exact (lf_den_constant env one @ of_Q_one).
     - exact (lf_den_constant env q).
-    - rewrite lf_den_add, IHs, IHt. reflexivity.
-    - rewrite lf_den_add, lf_den_scale, IHs, IHt, of_Q_neg_one_mult. reflexivity.
-    - rewrite lf_den_scale, IHt. exact (of_Q_neg_one_mult _).
-    - rewrite lf_den_scale, IHt. reflexivity.
+    - destruct (andb_true _ _ l) as [ls lt].
+      rewrite lf_den_add, (IHs ls), (IHt lt). reflexivity.
+    - destruct (andb_true _ _ l) as [ls lt].
+      rewrite lf_den_add, lf_den_scale, (IHs ls), (IHt lt), of_Q_neg_one_mult. reflexivity.
+    - rewrite lf_den_scale, (IHt l). exact (of_Q_neg_one_mult _).
+    - rewrite lf_den_scale, (IHt l). reflexivity.
+    - destruct (andb_true _ _ l) as [lst z]. destruct (andb_true _ _ lst) as [ls lt].
+      rewrite (lf_den_mult env _ _ z), (IHs ls), (IHt lt). reflexivity.
   Qed.
 
 End Soundness.
