@@ -89,7 +89,8 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Completeness: least upper bounds, monotone and Cauchy convergence | present | Quince `Reals/Completeness` (the tenth axiom of `R`, Stdlib `Raxioms.completeness` in shape), `Analysis/CauchyComplete` (constructive), `MonotoneConvergence` (under `ExcludedMiddle`) |
 | Limits of functions at a point and continuity: punctured neighbourhoods, the algebra of limits, uniqueness, continuity, composition, sequential continuity | present | Quince `Analysis/FunctionLimits`, `Continuity` (original; Stdlib `Rlimit`, `Ranalysis1` statement lists, the truncated existential in place of `exists`) |
 | Derivatives: the difference-quotient limit and the algebra of derivatives (constants, identity, sums, scalars, products, the chain rule, powers) | present | Quince `Analysis/Derivatives`, `ChainRule` (original; Stdlib `Ranalysis1`, `Ranalysis2`, `Rderiv` statement lists; the chain rule through the Caratheodory slope) |
-| Mean value theorem, Rolle, monotonicity from the sign of the derivative | absent | Needs this section's completeness row |
+| Extreme values: a function continuous on [a, b] is bounded there and attains its maximum and minimum | present | Quince `Analysis/IntervalCover`, `ExtremeValue` (under `ExcludedMiddle`); Stdlib `Rtopology`, `Ranalysis1` statement lists |
+| Rolle, the mean value theorem, monotonicity from the sign of the derivative | absent | Stdlib `Rolle`, `MVT` statement lists; needs the row above and the derivatives rows |
 
 ## 6. Probability and statistics (`theories/StatsBook/`)
 

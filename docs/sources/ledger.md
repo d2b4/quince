@@ -346,7 +346,10 @@ of functions at a point and continuity, with Stdlib's `Rlimit.v` and
 only; `Analysis/CauchyComplete.v` and `MonotoneConvergence.v`
 (2026-10-17) are Cauchy completeness and monotone convergence from the
 completeness axiom, with Stdlib's `Rseries.v`, `SeqProp.v` and
-`Rcomplete.v` as statement lists only. `Analysis/` (2026-10-17) stubs the exponential and the
+`Rcomplete.v` as statement lists only; `Analysis/IntervalCover.v` and
+`ExtremeValue.v` (2026-10-17) are bounds and extreme values on closed
+intervals, with Stdlib's `Rtopology.v` and `Ranalysis1.v` as statement
+lists only. `Analysis/` (2026-10-17) stubs the exponential and the
 logarithm with six axioms, the textbook properties from which Rocq
 Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
 statistics line uses; the lemma names follow Stdlib's, nothing is
@@ -432,4 +435,6 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Analysis/ChainRule.v` | 116 | original (`limit_comp_cont`; the Caratheodory `slope` by `R_decidable_paths`, its continuity and factorisation; `derivable_pt_lim_comp`, `derivable_pt_lim_pow`) |
 | `theories/Analysis/CauchyComplete.v` | 82 | original (`Cauchy_crit`; `R_complete` from the completeness axiom applied to the reals eventually below the sequence, constructively) |
 | `theories/Analysis/MonotoneConvergence.v` | 64 | original (`Un_growing`, `EUn`, `growing_cv` under `ExcludedMiddle` as a section hypothesis, the statement implying LPO) |
+| `theories/Analysis/IntervalCover.v` | 102 | original (under `ExcludedMiddle`: `lub_approx`; `interval_cover`, local bounds of a class closed under maximum give a global bound, by the supremum argument) |
+| `theories/Analysis/ExtremeValue.v` | 100 | original (`continuous_on`; under `ExcludedMiddle`: `continuity_ab_bound`, `continuity_ab_maj`, `continuity_ab_min`) |
 | `theories/Reals/Ring.v` | 180 | original (axiom-free since 2026-10-17: `Req` by decidable cases) |
