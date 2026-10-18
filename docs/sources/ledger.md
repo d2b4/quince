@@ -387,7 +387,10 @@ the same Stdlib file as a statement list only. `Analysis/IntegralDerivative.v`,
 fundamental theorem of calculus, with the same Stdlib file as a
 statement list only; Stdlib's `FTC_Riemann` asks for a continuously
 differentiable function, Quince's for a derivative on [a, b] and an
-integrable `f`. `Analysis/` (2026-10-17) stubs the exponential and the
+integrable `f`. `Analysis/Improper.v`, `ImproperComparison.v`,
+`ImproperLine.v` and `ImproperExp.v` (2026-10-17) are improper
+integrals over half-lines and the line; Rocq Stdlib has none, so they
+have no statement list. `Analysis/` (2026-10-17) stubs the exponential and the
 logarithm with six axioms, the textbook properties from which Rocq
 Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
 statistics line uses; the lemma names follow Stdlib's, nothing is
@@ -490,4 +493,8 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Analysis/IntegralDerivative.v` | 121 | original (`bounds_to_abs`, `interval_dist`, `integral_near_const`; `increments_integral`, `increment_bound` on both sides of `x`, `derivable_pt_lim_of_increments`) |
 | `theories/Analysis/Primitive.v` | 116 | original (`RiemannInt_degenerate`; under `ExcludedMiddle` for `f` continuous everywhere, `primitive` with sign by `Rle_lt_dec`, `primitive_increment` by Chasles in three cases, `derivable_pt_lim_primitive`; Stdlib `primitive`, `RiemannInt_P9`, `P28` statements, proof different) |
 | `theories/Analysis/FTC.v` | 122 | original (under `ExcludedMiddle`: `increment_ge_const`, `increment_le_const` by `derive_increasing_interv`, `lower_le_increment`, `upper_ge_increment`, `FTC_Riemann`, `RiemannInt_exp`; Stdlib `FTC_Riemann` statement, proof different) |
+| `theories/Analysis/Improper.v` | 125 | original (`tail_close`, `is_improper_from`, `past`; `improper_from_unique`, `improper_from_plus`, `improper_from_scal`, `improper_from_le`) |
+| `theories/Analysis/ImproperComparison.v` | 109 | original (`RiemannInt_grows`, `integral_le_improper`; under `ExcludedMiddle`, `improper_from_comparison` as the least upper bound of the integrals over [a, b], with `lub_approx`) |
+| `theories/Analysis/ImproperLine.v` | 105 | original (`is_improper_to`, `is_improper` as a joint limit; `improper_unique`, `integrable_around`, `improper_of_halves` by Chasles) |
+| `theories/Analysis/ImproperExp.v` | 109 | original (`exp_decay`, its derivative and primitive; under `ExcludedMiddle`, `RiemannInt_exp_decay` by `FTC_Riemann`, `exp_decay_small`, `improper_exp_decay`) |
 | `theories/Reals/Ring.v` | 180 | original (axiom-free since 2026-10-17: `Req` by decidable cases) |

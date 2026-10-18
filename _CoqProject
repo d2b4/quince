@@ -14,6 +14,10 @@ theories/Analysis/ExtremeValue.v
 theories/Analysis/FTC.v
 theories/Analysis/FunctionLimits.v
 theories/Analysis/GeometricSeries.v
+theories/Analysis/Improper.v
+theories/Analysis/ImproperComparison.v
+theories/Analysis/ImproperExp.v
+theories/Analysis/ImproperLine.v
 theories/Analysis/Integral.v
 theories/Analysis/IntegralAdditive.v
 theories/Analysis/IntegralContinuous.v
