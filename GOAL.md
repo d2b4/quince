@@ -268,3 +268,8 @@ One line per landed batch: date, source, files, commit.
   `isarchimedeanfield_cut` under `ExcludedMiddle` and `Univalence` as
   section hypotheses; section 2 row (d2) present; no stuck proofs.
   Commit `cb65075`.
+- 2026-10-17: original (HoTT Book 11.2 statement), 1 new file
+  (Numbers/CutsComplete): `cut_completeness` under `ExcludedMiddle`,
+  predicates decided into the cuts' universe without resizing; section
+  2 constructed reals complete (rows (a) to (e)); no stuck proofs.
+  Commit `70383f4`.
