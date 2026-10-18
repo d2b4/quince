@@ -525,3 +525,6 @@ theories/Statistics/LinearRegression.v
 theories/Topology/Space.v
 theories/Topology/Base.v
 theories/Topology/OrderTopology.v
+theories/Topology/Filter.v
+theories/Topology/FilterConstructions.v
+theories/Topology/FilterLimit.v

@@ -53,5 +53,9 @@ maintain status columns.
   points is open (UniMath `neighborhood_isOpen`) is not proved: the
   family of opens inside it is indexed by subsets, one universe up.
   It needs propositional resizing (Coq-HoTT `PropResizing`, as a
-  section hypothesis) or a cover chosen per point; decide when the
-  filters row of section 12 needs it.
+  section hypothesis) or a cover chosen per point. The filters row
+  (`Topology/FilterLimit`) meets the same obstacle: a map continuous
+  at every point is not shown continuous. Checked 2026-10-18: the index
+  universe of `open_sup` is that of the subsets' `HProp`, so a family
+  indexed by subsets does not fit. Decide at the metric-spaces row,
+  where balls give a base indexed by a small type.
