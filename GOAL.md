@@ -383,3 +383,8 @@ One line per landed batch: date, source, files, commit.
   increasing function, its laws, monotonicity and continuity at interior
   points; no `ExcludedMiddle`; section 5 IVT node present; no stuck
   proofs. Commit `91aa114`.
+- 2026-10-18: Original, 1 new file (Analysis/IntegrationRules):
+  `RiemannInt_by_parts` and its continuous-derivative form,
+  `RiemannInt_substitution` into the oriented primitive and its form
+  over `[phi a, phi b]`, under `ExcludedMiddle`; section 5 integration
+  (f) present; no stuck proofs. Commit `68dd47c`.
