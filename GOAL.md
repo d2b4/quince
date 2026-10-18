@@ -568,3 +568,11 @@ One line per landed batch: date, source, files, commit.
   original OrbitStabiliser (`orbit`, `stabiliser`, `orbit_stabiliser`,
   `orbit_stabiliser_card`); section 9 row present; no stuck proofs.
   Commit `eacf0c6`.
+- 2026-10-18: the symmetric group and the sign (section 9, fourth
+  node; original). SymmetricGroup (`perm`, `symmetric_group`, `swap`,
+  `swap_comm`, `swap_mul_self`, `swap_conj`), Transpositions
+  (`perm_extend`, `transpositions_generate`), PairSums (`nat_ltb`,
+  `fin_to_nat_inj`, `sum_fin_plus`, `sum_fin_swap`, `fold_pairs`), Sign
+  (`inversion`, `sign`, `sign_compose`, `isgrouphom_sign`,
+  `sign_last_two`, `sign_swap`); section 9 row present; no stuck
+  proofs. Commit `28e84e9`.
