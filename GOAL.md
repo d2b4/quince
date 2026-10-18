@@ -336,3 +336,8 @@ One line per landed batch: date, source, files, commit.
   of the primitive of a continuous function, `FTC_Riemann` without
   continuity of `f`, `RiemannInt_exp`; section 5 integration (d)
   present; no stuck proofs. Commit `0d0f15c`.
+- 2026-10-17: original, 4 new files (Analysis/Improper,
+  ImproperComparison, ImproperLine, ImproperExp): improper integrals
+  over half-lines and the line, comparison by completeness,
+  `improper_exp_decay`; section 5 integration (e) present, section 5
+  complete; no stuck proofs. Commit `88e7be8`.
