@@ -15,19 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-- Node: section 10 "The Chinese remainder theorem for the integers",
-  absent.
-- Files: NumberTheory/IntCRT.v (coprime integers give coprime ideals of
-  multiples, so section 9's theorem applies; simultaneous congruences
-  have a solution, unique modulo the product), NumberTheory/IntModCRT.v
-  (for coprime positive `m`, `n`, `zmod (m n)` is equivalent as a ring
-  to `zmod m × zmod n`, with an inverse computed by Bézout on residues,
-  without Univalence).
-- Sources: original, section 9's ChineseRemainder specialised; Mathlib
-  `ZMod.chineseRemainder` and Rocq Stdlib 9.1.0 `ZArith.Znumtheory` for
-  the statement list only.
-- Why: the last absent node of section 10; its prerequisites are
-  present.
+(none)
 
 ## Batch log
 
@@ -761,3 +749,9 @@ One line per landed batch: date, source, files, commit.
   `residues_nodup`), Wilson (`zmod_square_one`, `wilson_zmod`,
   `wilson`); IntMod names its operations on `zmod n`; row present; no
   stuck proofs. Commit `11466f1`.
+- 2026-10-18: The Chinese remainder theorem for the integers (section
+  10), original. IntCRT (`int_ideal_coprime`, `int_crt_solution`,
+  `int_chinese_remainder`, `int_chinese_remainder_unique`), IntModCRT
+  (`zmod_crt_map`, `zmod_crt_inv`, `zmod_crt_equiv`, ring
+  homomorphisms both ways, no Univalence); row present; section 10
+  complete; no stuck proofs. Commit `f86b45d`.
