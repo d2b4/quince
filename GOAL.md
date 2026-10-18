@@ -559,3 +559,12 @@ One line per landed batch: date, source, files, commit.
   ThirdIsomorphism (`quotient_sub`, `third_isomorphism`; Univalence);
   KernelImage header and ledger row corrected to the upstream names;
   section 9 row present; no stuck proofs. Commit `e96b661`.
+- 2026-10-18: finite groups and actions (section 9, third node).
+  LeftCoset (`left_cosets`, `lcoset`, `equiv_coset_subgroup`, under
+  Univalence `finite_left_cosets`, `index`), Lagrange (`lagrange`,
+  `divides_fcard_subgroup`, `fcard_quotient_group`), GroupAction
+  (`IsAction`, `action_equiv`, `isaction_left_mult`,
+  `isaction_trivial`, `isaction_cosets`, `IsEquivariant`), and the
+  original OrbitStabiliser (`orbit`, `stabiliser`, `orbit_stabiliser`,
+  `orbit_stabiliser_card`); section 9 row present; no stuck proofs.
+  Commit `eacf0c6`.
