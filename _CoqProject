@@ -21,6 +21,7 @@ theories/Analysis/FTC.v
 theories/Analysis/FunctionLimits.v
 theories/Analysis/Gaussian.v
 theories/Analysis/GaussianDerivative.v
+theories/Analysis/GaussianTail.v
 theories/Analysis/GeometricSeries.v
 theories/Analysis/Improper.v
 theories/Analysis/ImproperAlgebra.v
@@ -28,6 +29,7 @@ theories/Analysis/ImproperComparison.v
 theories/Analysis/ImproperExp.v
 theories/Analysis/ImproperLine.v
 theories/Analysis/ImproperPiecewise.v
+theories/Analysis/ImproperSubstitution.v
 theories/Analysis/Integral.v
 theories/Analysis/IntegralAdditive.v
 theories/Analysis/IntegralContinuous.v
@@ -77,6 +79,8 @@ theories/Probability/Density.v
 theories/Probability/UniformDensity.v
 theories/Probability/ExponentialDensity.v
 theories/Probability/DiffEntropy.v
+theories/Probability/NormalDensity.v
+theories/Probability/NormalEntropy.v
 theories/Combinatorics/Binomial.v
 theories/Combinatorics/BoundedSearch.v
 theories/Combinatorics/Counting.v

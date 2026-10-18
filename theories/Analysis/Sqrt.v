@@ -1,7 +1,8 @@
 (** The square root, defined by cases on the trichotomy of the order:
     exp (ln x / 2) on the positive reals and 0 elsewhere. It is
     non-negative, squares to its argument on the non-negative reals,
-    and fixes 0 and 1.
+    and fixes 0 and 1; on the positive reals it halves the logarithm
+    and is multiplicative.
 
     Original. The lemma names follow Rocq Stdlib's R_sqrt.v; the
     definition does not: Stdlib builds sqrt from a completeness
@@ -66,5 +67,23 @@ Proof.
   - exact (Empty_rec (R1_neq_R0 H^)).
   - exact (Empty_rec (Rlt_asym _ _ H Rlt_0_1)).
 Defined.
+
+Lemma sqrt_exp_ln (x : R) : 0 < x -> sqrt x = exp (ln x / 2).
+Proof.
+  intro Hx. unfold sqrt. destruct (Rlt_trichotomy 0 x) as [[H | H] | H].
+  - reflexivity.
+  - destruct H. exact (Empty_rec (Rlt_irrefl _ Hx)).
+  - exact (Empty_rec (Rlt_asym _ _ Hx H)).
+Qed.
+
+Lemma ln_sqrt (x : R) : 0 < x -> ln (sqrt x) = ln x / 2.
+Proof. intro Hx. rewrite (sqrt_exp_ln x Hx). exact (ln_exp _). Qed.
+
+Lemma sqrt_mult (x y : R) : 0 < x -> 0 < y -> sqrt (x * y) = sqrt x * sqrt y.
+Proof.
+  intros Hx Hy. rewrite (sqrt_exp_ln _ (Rmult_lt_0_compat _ _ Hx Hy)), (sqrt_exp_ln x Hx),
+    (sqrt_exp_ln y Hy), <- exp_plus, (ln_mult x y Hx Hy).
+  apply ap. pose proof Rlt_0_2. field_lra.
+Qed.
 
 Example sqrt_one : sqrt 1 = 1 := sqrt_1.

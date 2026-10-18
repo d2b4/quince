@@ -442,7 +442,9 @@ and `Probability/Density.v`, `UniformDensity.v`,
 `ExponentialDensity.v` (2026-10-18) are original, with textbook
 statements. `Analysis/ImproperAlgebra.v` and `Probability/DiffEntropy.v`
 (2026-10-18) are original, with Cover and Thomas, *Elements of
-Information Theory*, chapter 8, as a statement list only. `Analysis/` (2026-10-17) stubs the exponential and the
+Information Theory*, chapter 8, as a statement list only. `Analysis/ImproperSubstitution.v`, `GaussianTail.v` and
+`Probability/NormalDensity.v`, `NormalEntropy.v` (2026-10-18) are
+original, with the same statement list for the normal entropy. `Analysis/` (2026-10-17) stubs the exponential and the
 logarithm with six axioms, the textbook properties from which Rocq
 Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
 statistics line uses; the lemma names follow Stdlib's, nothing is
@@ -530,7 +532,7 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Analysis/Exp.v` | 119 | original (stub: four axioms; the rest derived) |
 | `theories/Analysis/Ln.v` | 121 | original (stub: two axioms; the rest derived) |
 | `theories/Analysis/Rpower.v` | 53 | original (defined as exp (y * ln x)) |
-| `theories/Analysis/Sqrt.v` | 70 | original (defined by cases on trichotomy) |
+| `theories/Analysis/Sqrt.v` | 89 | original (defined by cases on trichotomy; `sqrt_exp_ln`, `ln_sqrt`, `sqrt_mult` added 2026-10-18) |
 | `theories/Analysis/Sequences.v` | 127 | original (`Un_cv` with the truncated existential, a proposition under Funext; constants, extensionality, shifts both ways and by one, `cond_eq`, `UL_sequence`; halves; Stdlib `Rseries`, `SeqProp` names) |
 | `theories/Analysis/LimitAlgebra.v` | 121 | original (`CV_plus`, `CV_opp`, `CV_minus`, `cv_cvabs`, `CV_scal`, `Un_cv_bounded`, `CV_mult`; Stdlib `SeqProp` names) |
 | `theories/Analysis/LimitOrder.v` | 76 | original (`Un_cv_le` and its constant forms, `Un_cv_squeeze`, `Un_cv_inv_INR`; Stdlib `SeqProp`, `Rlimit` shapes) |
@@ -603,4 +605,8 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Probability/ExponentialDensity.v` | 183 | original (`expo`, `expo_total`, `exponential`, `expo_cdf`, `exponential_cdf`, `decay_lim`, `moment_from`, `exponential_mean`, `exponential_variance`) |
 | `theories/Analysis/ImproperAlgebra.v` | 81 | original (`improper_ext`, `improper_plus`, `improper_scal`: the whole-line counterparts of `Analysis/Improper`'s lemmas) |
 | `theories/Probability/DiffEntropy.v` | 118 | original; Cover and Thomas, *Elements of Information Theory*, chapter 8, statements only (`xlogx`, `xlogx_nonpos`, `xlogx_pos`, `is_diff_entropy`, `diff_entropy_unique`, `uniform_entropy`, `expo_entropy_integrand`, `exponential_entropy`) |
+| `theories/Analysis/ImproperSubstitution.v` | 150 | original (`vanishes`, `vanishes_ext`, `vanishes_scal`, `Rabs_affine_ge`, `vanishes_affine`, `derivable_affine`, `affine_le`, `affine_ge`, `improper_affine` by `RiemannInt_substitution_le`, `improper_derivative_vanishing`) |
+| `theories/Analysis/GaussianTail.v` | 85 | original (`gauss_pos`, `gauss_mul_le`, `abs_gauss_bound`, `abs_gauss_tail`, `id_gauss_vanishes`, `gauss_vanishes`) |
+| `theories/Probability/NormalDensity.v` | 178 | original (`normal_scale`, `normal`, `normal_formula`, `normal_total` from `gaussian_integral`, `normal_density`, `derivable_normal`, `normal_tail_vanishes`, `normal_moment_vanishes`, `normal_mean`, `normal_variance`) |
+| `theories/Probability/NormalEntropy.v` | 71 | original; Cover and Thomas, *Elements of Information Theory*, chapter 8, statement only (`normal_entropy_integrand`, `normal_entropy_value`, `normal_entropy`) |
 | `theories/Reals/Ring.v` | 180 | original (axiom-free since 2026-10-17: `Req` by decidable cases) |
