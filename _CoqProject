@@ -236,3 +236,7 @@ theories/StatsBook/KlEnt.v
 theories/StatsBook/KlNonneg.v
 theories/StatsBook/DuniEnt.v
 theories/StatsBook/DuniMaxent.v
+theories/Categories/Category.v
+theories/Categories/Functor.v
+theories/Categories/NaturalTransformation.v
+theories/Categories/FunctorCategory.v

@@ -12,7 +12,7 @@ standard and must be refounded before the node grows), **absent**.
 Order within a section is the intended build order; later nodes depend
 on earlier ones.
 
-Last revised 2026-10-17, when section 1 (operation classes, lattice, order, algebra and ordered-algebra predicates, structure records), section 2's naturals, integers, integer ring tactic and rationals (b) and (c), section 3's Galois connections, complete lattices, well-founded relations and ordinals (as a set and as an ordinal), section 4's finite sums, lists and finite types and section 5's transcendental stubs landed, and section 5's sequences node was split into four rows, of which the first three (absolute value, maximum, minimum, distance; sequences and limits; series) landed, and section 6's expectation node was split into five rows and its discrete-distributions node into two, both landed, and its entropy node into two, of which the first landed, and section 5's derivatives node was split into three, of which the first two (limits of functions and continuity; the algebra of derivatives) landed, and section 3's partial-order and DCPO records were refounded; defect list revised the same day. Revise the
+Last revised 2026-10-17, when section 1 (operation classes, lattice, order, algebra and ordered-algebra predicates, structure records), section 2's naturals, integers, integer ring tactic and rationals (b) and (c), section 3's Galois connections, complete lattices, well-founded relations and ordinals (as a set and as an ordinal), section 4's finite sums, lists and finite types and section 5's transcendental stubs landed, and section 5's sequences node was split into four rows, of which the first three (absolute value, maximum, minimum, distance; sequences and limits; series) landed, and section 6's expectation node was split into five rows and its discrete-distributions node into two, both landed, and its entropy node into two, of which the first landed, and section 5's derivatives node was split into three, of which the first two (limits of functions and continuity; the algebra of derivatives) landed, and section 7's first node was split into two, of which the first (precategories, functors, natural transformations) landed, and section 3's partial-order and DCPO records were refounded; defect list revised the same day. Revise the
 map when a node changes state, not on a schedule.
 
 ## 0. Kernel (imported, not built)
@@ -104,7 +104,8 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 
 | Node | State | Sources |
 | --- | --- | --- |
-| Precategories, functors, natural transformations, univalent categories | absent | UniMath `CategoryTheory.*`; Coq-HoTT `Categories` (re-prove); HoTT Book chapter 9 |
+| Precategories, functors, natural transformations, the functor precategory | present | Quince `Categories/Category` (operation classes `Hom`, `CatId`, `CatComp`; `IsPreCategory`; the record `PreCategory`; opposites, preorders, sets), `Functor`, `NaturalTransformation`, `FunctorCategory`; UniMath `CategoryTheory.Core.*`, `opp_precat`, `whiskering`, `FunctorCategory`, reproved onto classes |
+| Isomorphisms and univalent categories: isomorphisms as a proposition, `idtoiso`, univalence, the category of sets univalent under Univalence | absent | UniMath `CategoryTheory.Core.Isos`, `Univalence`; HoTT Book chapter 9; needs the row above |
 | Adjunctions, limits, colimits, Yoneda | absent | UniMath |
 
 ## 8. Experiments (`theories/Experiments/`)

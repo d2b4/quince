@@ -207,6 +207,10 @@ file.
 | UniMath.OrderTheory.DCPOs.Examples.BinarySums (sections 2-4) | `theories/OrderTheory/BinarySumDCPO.v` | 755 | 133 | reproved (cofinality lemma replaces rewriting along suprema) |
 | UniMath.OrderTheory.DCPOs.Examples.Sums | `theories/OrderTheory/SumDCPO.v` | 442 | 205 | reproved (the common index is a proposition; fibres by transport; one transport lemma replaces the rewriting) |
 | UniMath.OrderTheory.DCPOs.FixpointTheorems.Pataraia | `theories/OrderTheory/Pataraia.v` | 295 | 180 | mechanical (progressive maps are a record, not a sigma type) |
+| UniMath.CategoryTheory.Core.Categories, opp_precat, Categories.HSET.Core, Core.PosetCat | `theories/Categories/Category.v` | 1319 | 173 | reproved (partial: operation classes `Hom`, `CatId`, `CatComp`, the property class `IsPreCategory` with hom-sets a field, the record `PreCategory`; the opposite, preorders, sets and the unit as examples) |
+| UniMath.CategoryTheory.Core.Functors (`functor`, identity, composite), opp_precat (`functor_opp`) | `theories/Categories/Functor.v` | 2000 | 83 | reproved (partial: a record with named projections) |
+| UniMath.CategoryTheory.Core.NaturalTransformations, whiskering (`pre_whisker`, `post_whisker`) | `theories/Categories/NaturalTransformation.v` | 1016 | 116 | reproved (partial: a record, `issig_nattrans` to the sigma type, `path_nattrans` under Funext, identity, vertical composition, whiskering) |
+| UniMath.CategoryTheory.FunctorCategory (`functor_precategory`) | `theories/Categories/FunctorCategory.v` | 626 | 53 | reproved (partial: local named instances, the record the interface) |
 | UniMath.OrderTheory.Posets.Basics | `theories/OrderTheory/PartialOrder.v` | 203 | 176 | adapted (record on any type over `Hierarchy/Orders`'s `IsPartialOrder`, the laws one field; set-ness derived) |
 | UniMath.OrderTheory.Posets.MonotoneFunctions (sections 1-3) | `theories/OrderTheory/MonotoneMaps.v` | 355 | 183 | adapted (record; preorder structures shown to be propositions for the equality of orders) |
 | UniMath.OrderTheory.Posets.MonotoneFunctions (section 4) | `theories/OrderTheory/MonotoneMapOrder.v` | 355 | 80 | mechanical |

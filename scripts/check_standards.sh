@@ -92,7 +92,8 @@ fi
 
 # Layer rule: Hierarchy imports only HoTT; Reals, Combinatorics, OrderTheory
 # import only HoTT, the Stdlib allow-list, Hierarchy, or their own directory;
-# Numbers may also import Combinatorics; Analysis may also import Reals.
+# Numbers may also import Combinatorics; Analysis may also import Reals;
+# Categories imports only HoTT, Hierarchy, or its own directory.
 for f in "${VFILES[@]}"; do
     case "$f" in
         theories/Hierarchy/*) own=Hierarchy ;;
@@ -101,6 +102,7 @@ for f in "${VFILES[@]}"; do
         theories/Numbers/*) own=Numbers ;;
         theories/OrderTheory/*) own=OrderTheory ;;
         theories/Analysis/*) own=Analysis ;;
+        theories/Categories/*) own=Categories ;;
         *) continue ;;
     esac
     while IFS= read -r line; do
