@@ -360,3 +360,5 @@ theories/Categories/Equalizer.v
 theories/Categories/FullyFaithful.v
 theories/Categories/Equivalence.v
 theories/Categories/EquivalenceFromFF.v
+theories/Categories/CategoryIso.v
+theories/Categories/CategoryEquality.v

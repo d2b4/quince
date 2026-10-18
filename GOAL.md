@@ -15,7 +15,25 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-(none)
+Plan: section 7 node "Equivalences of categories (b): isomorphisms of
+precategories; under Univalence, paths between precategories are
+isomorphisms, and between univalent categories adjoint equivalences are
+paths", absent; (a) present. Files: Categories/CategoryIso.v (the
+record of an isomorphism of precategories, fully faithful and an
+equivalence on objects; the identity; an isomorphism is an adjoint
+equivalence through the splitting of essential surjectivity; between
+univalent categories an adjoint equivalence is an isomorphism, the
+unit and counit giving paths on objects), Categories/CategoryEquality.v
+(under Univalence the total space of isomorphisms out of a precategory
+is contractible, as a nested sigma type of based equivalence, path and
+homotopy spaces and an inhabited proposition; so paths between
+precategories are isomorphisms; between univalent categories paths are
+those of the underlying precategories, an adjoint equivalence gives a
+path whose isomorphism has the given functor, and a path gives an
+adjoint equivalence). Sources: UniMath CategoryTheory.catiso,
+CategoryEquality and Equivalences.Core at the ledger's pinned commit
+5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94. Why: the next absent node in
+map order, its prerequisite (a) present.
 
 ## Batch log
 
