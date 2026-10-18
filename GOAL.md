@@ -15,18 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-Plan: section 5 node "The logarithm as the inverse of the series
-exponential satisfies the two Analysis/Ln axioms, as one record",
-absent. File: Analysis/LnModel.v (exps is positive and strictly
-increasing, by the functional equation and 1 + x ≤ exps x, and
-continuous, by the continuity of a power series inside a radius; for
-x > 0, exps (- / x) ≤ x ≤ exps x, so the intermediate value theorem
-gives lns x with exps (lns x) = x, lns being 0 off the positive reals
-by the decidable order; lns (exps x) = x by injectivity; the record
-LnModel over an ExpModel and its inhabitant over exp_series_model). No
-ExcludedMiddle. Sources: original; Rocq Stdlib Rpower for the
-statement list only. Why: the next absent node in map order, its
-prerequisites (intermediate value, the exponential) present.
+(none)
 
 ## Batch log
 
@@ -424,3 +413,9 @@ One line per landed batch: date, source, files, commit.
   `ExpModel` of the four Analysis/Exp axioms is inhabited by
   `exp_series_model`; section 5 exponential present; no stuck proofs.
   Commit `56a13a1`.
+- 2026-10-18: the logarithm. Analysis/LnModel: the series exponential
+  is positive, strictly increasing and continuous, `lns` is its inverse
+  on the positive reals by the intermediate value theorem
+  (`exps_lns`, `lns_exps`), and the record `LnModel` of the two
+  Analysis/Ln axioms is inhabited over `exp_series_model`; section 5
+  logarithm present; no stuck proofs. Commit `e7eedd3`.
