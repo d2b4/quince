@@ -65,7 +65,7 @@ so each session lands a whole node.
 Selecting by source, which this document did until 2026-10-16, rewards
 whatever is cheapest to translate next. On 2026-10-16 the automated
 batches under that rule added about fifty order-theory files (the
-2026-10-16 entries in the `GOAL.md` batch log). The files were correct
+2026-10-16 port commits `43c15a5` to `6121963`). The files were correct
 and well-formed, but they were built on a lattice definition that the
 hierarchy standard required to be refounded (done 2026-10-17), and the
 foundation gaps that block the statistics line were not started.

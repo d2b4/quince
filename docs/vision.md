@@ -158,7 +158,7 @@ otherwise:
 
 The number of files added is not a measure. On 2026-10-16 the automated
 batches optimized for it and added about fifty order-theory files (the
-2026-10-16 entries in the `GOAL.md` batch log) on a lattice definition
+2026-10-16 port commits `43c15a5` to `6121963`) on a lattice definition
 that the hierarchy rule required to be refounded, which happened on
 2026-10-17.
 

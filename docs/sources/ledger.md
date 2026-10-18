@@ -1,7 +1,8 @@
 # Source ledger
 
 Where every file in `theories/` came from. One section per source; one
-row per file. Line counts are `wc -l` on 2026-10-16. Port kind:
+row per file. Line counts are `wc -l` on the day the row was added,
+2026-10-16 for the first rows. Port kind:
 `mechanical` (imports and tactic names changed only), `adapted` (same
 proof shape with new helper lemmas), `reproved` (different proof),
 `original` (no upstream proof). The port kind describes the proof, not
@@ -11,6 +12,12 @@ note in parentheses begins with `restated:` and says what changed and
 why. The marker was introduced on 2026-10-17 and applied to the rows
 whose notes already described a change of statement; older rows may
 describe one in free text without it.
+
+A row's note says what a reader of the provenance needs: the
+`restated:` change, a statement list taken from another source, or a
+helper the port added. It does not list the file's declarations; the
+file and its header hold them. Sessions read this ledger in ranges and
+append to one section at a time, so a row stays on one readable line.
 
 The first 41 files were ported in an earlier, private experiment and
 moved here on 2026-10-16 under the `Quince` namespace.

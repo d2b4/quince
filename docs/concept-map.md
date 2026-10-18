@@ -18,9 +18,14 @@ checked out: a session writes the statements from that reference and
 proves them fresh, as the HoTT Book rows of section 2 did. Such a node is
 not blocked for want of a checkout.
 
+A row's Sources cell names the node's upstream sources and the Quince
+files it landed in. It does not list declarations: the files hold them,
+and the ledger records each file's origin. Planning reads this map
+often, so a row stays short enough to compare with its neighbours.
+
 Last revised 2026-10-18. Revise the map when a node changes state, not
-on a schedule: update this date and the node's row, and record what
-changed in the batch log in `GOAL.md`, not here.
+on a schedule: update this date and the node's row. The batch's commit
+message records what changed.
 
 ## 0. Kernel (imported, not built)
 
