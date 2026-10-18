@@ -15,7 +15,20 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-(none)
+- Node: section 11 "Gaussian elimination over a decidable field", absent
+  and marked for splitting; split into (a) row operations, (b) echelon
+  form, (c) back substitution and invertibility, (d) linear systems.
+  This batch is (a).
+- Files: LinearAlgebra/RowOps.v (`add_row_mult`, `scale_row`, each
+  left multiplication by its elementary matrix, the operation applied
+  to the identity; each elementary matrix has an inverse, scaling by a
+  non-zero scalar of a decidable field), LinearAlgebra/RowSwitch.v
+  (`switch_row`, its own inverse; `matrix_inverse_solutions`: an
+  invertible left factor keeps the solutions of `A v = b`).
+- Sources: UniMath `Algebra.GaussianElimination.RowOps` (Daniel Skantz,
+  commit `5ed6c6b7`), translated onto section 9's matrices.
+- Why: the next absent node of section 11 in map order; row 1 landed
+  in the previous batch.
 
 ## Batch log
 

@@ -497,3 +497,5 @@ theories/NumberTheory/IntCRT.v
 theories/NumberTheory/IntModCRT.v
 theories/LinearAlgebra/VectorSpace.v
 theories/LinearAlgebra/LinearMap.v
+theories/LinearAlgebra/RowOps.v
+theories/LinearAlgebra/RowSwitch.v
