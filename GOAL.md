@@ -605,3 +605,11 @@ One line per landed batch: date, source, files, commit.
   (`Additive`, `ad_binproduct`, `ds_map` with its identity and
   composition laws, `opposite_additive`, `unit_additive`); row (c)
   present; no stuck proofs. Commit `b17c40e`.
+- 2026-10-18: abelian categories (section 7, additive and abelian
+  (d)). Abelian (`Abelian`, `monic_kernel`, `epi_cokernel`,
+  `monic_epi_isiso`, `monic_epi_iso`, `opposite_kernel`,
+  `opposite_cokernel`, `opposite_abelian`, `unit_abelian`),
+  AbelianKernel (`iszero_iso`, `zero_kernel`, `zero_cokernel`,
+  `ismonic_iskernel_zero`, `isepi_iscokernel_zero`,
+  `ismonic_ker_zero`, `isepi_coker_zero`); row (d) present; no stuck
+  proofs. Commit `71e8412`.
