@@ -15,23 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-Plan: section 6 node "Markov's and Chebyshev's inequalities; the weak
-law of large numbers for Bernoulli trials, through the binomial
-variance", absent. Files: Probability/Markov.v (variance; the event
-that a random variable is at least a; Markov's inequality for a
-non-negative variable; Chebyshev's inequality), Probability/
-BinomialMoments.v (the binomial mass function by its recursion in the
-number of trials, its support and normalisation, the recursion of its
-expectations, the mean n p, the second moment and the variance
-n p (1 - p), and the binomial space on Fin (S n) through pmf_space),
-Probability/WeakLaw.v (the proportion of successes in n trials has
-mean p and variance p (1 - p) / n, so by Chebyshev the probability that
-it is at least eps from p is at most p (1 - p) / (n eps²)). The node
-names StatsLibBin, but the layer table keeps Probability from importing
-StatsBook, and selecting-sources.md prefers re-proving: the binomial
-moments are re-proved here by a recursion StatsLibBin does not use.
-Sources: original; standard statements. Why: the next absent node in
-map order, its prerequisite (finite probability spaces) present.
+(none)
 
 ## Batch log
 
@@ -456,3 +440,9 @@ One line per landed batch: date, source, files, commit.
   `independent_not`, `expect`, `expect_indicator`, `expect_pmf_space`
   agreeing with the formula of `E_disc`); section 6 finite probability
   spaces present; no stuck proofs. Commit `bfdda3b`.
+- 2026-10-18: the weak law. Probability/Markov, BinomialMoments and
+  WeakLaw: Markov's and Chebyshev's inequalities, the binomial mass by
+  its recursion with mean n p and variance n p (1 - p), and `weak_law`
+  for the proportion of successes; re-proved without StatsLibBin, which
+  the layers keep out of reach; section 6 weak law present; no stuck
+  proofs. Commit `0a39337`.
