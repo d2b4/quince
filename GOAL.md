@@ -249,3 +249,8 @@ One line per landed batch: date, source, files, commit.
   `cut_mult` with locatedness through narrow boxes, commutativity,
   `cut_one`; section 2 row (b2) split, (b2a) present; no stuck proofs.
   Commit `90d4076`.
+- 2026-10-17: original (HoTT Book 11.2 statements), 2 new files
+  (Numbers/CutsSep, CutsMultLaws): `cut_eq_sep`, products at points
+  of a box, one, associativity and distributivity of multiplication;
+  section 2 row (b2b) present, so cuts form a commutative ring; no
+  stuck proofs. Commit `dc150ab`.
