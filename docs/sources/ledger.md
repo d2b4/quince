@@ -379,7 +379,10 @@ supremum argument of `IntervalCover.v`. `Analysis/DarbouxSums.v`,
 integral on [a, b] and the integrability of continuous functions, with
 Stdlib's `RiemannInt.v` as a statement list only; Stdlib integrates by
 step functions over either order of the endpoints, Quince by Darboux
-sums with `a ≤ b`. `Analysis/` (2026-10-17) stubs the exponential and the
+sums with `a ≤ b`. `Analysis/DarbouxAlgebra.v`, `DarbouxPlus.v`,
+`IntegralLinear.v` and `IntegralAdditive.v` (2026-10-17) are the
+linearity, monotonicity, bounds and additivity of that integral, with
+the same Stdlib file as a statement list only. `Analysis/` (2026-10-17) stubs the exponential and the
 logarithm with six axioms, the textbook properties from which Rocq
 Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
 statistics line uses; the lemma names follow Stdlib's, nothing is
@@ -475,4 +478,8 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Analysis/DarbouxSums.v` | 141 | original (`lower_sum`, `upper_sum` inductive over a partition with any bounding constant per piece; `upper_sum_ge_const`, `upper_sum_split` exact at a point, `lower_le_upper` by induction on the lower sum) |
 | `theories/Analysis/Integral.v` | 154 | original (`Riemann_integrable` as the Darboux criterion; `RiemannInt` by `completeness` on the lower sums, `RiemannInt_is_integral`, `RiemannInt_unique`, `RiemannInt_P_indep`, `RiemannInt_glb`, constants; Stdlib `RiemannInt` names, proof different: Stdlib uses step functions) |
 | `theories/Analysis/IntegralContinuous.v` | 140 | original (`equal_pieces`, constants `f x ± e` at the left end of each piece; `continuity_implies_RiemannInt` under `ExcludedMiddle` through `Heine_cor2` and `archimedes`; Stdlib `RiemannInt` name, proof different) |
+| `theories/Analysis/DarbouxAlgebra.v` | 144 | original (`lower_sum_mono`, `upper_sum_mono`, extensionality, `lower_sum_opp`, `upper_sum_opp`, non-negative scalars, concatenation, `lower_sum_split`) |
+| `theories/Analysis/DarbouxPlus.v` | 70 | original (`lower_sum_shift`; `lower_sum_plus` over two partitions by splitting one at the points of the other; `upper_sum_plus` by negation) |
+| `theories/Analysis/IntegralLinear.v` | 197 | original (`approx`, `squeezed`, `squeeze_integrable`, `RiemannInt_squeeze`; sums, scalars by sign, opposites, differences, `RiemannInt_le`, `RiemannInt_bounds`; Stdlib `RiemannInt_P10`, `P13`, `P19` statements, proof different) |
+| `theories/Analysis/IntegralAdditive.v` | 113 | original (`squeezed_concat`, `Riemann_integrable_concat`, `split_pair`, `Riemann_integrable_sub_l`, `_sub_r`, `RiemannInt_Chasles`; Stdlib `RiemannInt_P22`, `P23`, `P24`, `P26` statements, proof different) |
 | `theories/Reals/Ring.v` | 180 | original (axiom-free since 2026-10-17: `Req` by decidable cases) |
