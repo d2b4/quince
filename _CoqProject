@@ -534,3 +534,5 @@ theories/Topology/RealMetric.v
 theories/Topology/Compact.v
 theories/Topology/MetricCompact.v
 theories/Topology/CompactInterval.v
+theories/Topology/CompleteMetric.v
+theories/Topology/Contraction.v
