@@ -47,6 +47,7 @@ theories/Hierarchy/Power.v
 theories/Hierarchy/RangeSum.v
 theories/Hierarchy/Orders.v
 theories/Hierarchy/Ring.v
+theories/Numbers/Cuts.v
 theories/Numbers/Int.v
 theories/Numbers/IntOrder.v
 theories/Numbers/IntRing.v
@@ -57,6 +58,7 @@ theories/Numbers/RationalsField.v
 theories/Numbers/RationalsOrder.v
 theories/Numbers/RationalsOrderedField.v
 theories/Numbers/RationalsRing.v
+theories/Numbers/RationalsTactic.v
 theories/OrderTheory/AlgebraicDCPO.v
 theories/OrderTheory/BinarySumDCPO.v
 theories/OrderTheory/BinarySumDirected.v

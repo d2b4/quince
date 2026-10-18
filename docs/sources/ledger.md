@@ -382,6 +382,8 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Numbers/IntSign.v` | 102 | original (Boolean sign tests on `Int`, invariant under a positive factor; cancellation, antisymmetry) |
 | `theories/Numbers/RationalsOrder.v` | 232 | original (comparison tests on fractions descended to `Q` by `Quotient_rec2`; `Le`, `Lt` decidable by computation; implications lifted through `implb`; total order, ordered ring) |
 | `theories/Numbers/RationalsOrderedField.v` | 191 | original (strict order, strictly ordered ring, decidable trichotomy, `isorderedfield_Q`, apartness) |
+| `theories/Numbers/RationalsTactic.v` | 157 | original (Stdlib `ring` and `field` for `Q` through a decidable Prop equality, after `Numbers/IntRing` and `Reals/Ring`; `q_ring`, `q_field`; the midpoint `Q_mid` and density) |
+| `theories/Numbers/Cuts.v` | 139 | original (two-sided Dedekind cuts after the HoTT Book's definition 11.2.1, statements only; closure and order of the predicates, `path_cut` under Univalence, `IsHSet Cut` through `issig_cut`, the rational cuts `Q_cut`) |
 | `theories/Experiments/SpecEquiv.v` | 171 | original |
 | `theories/Reals/Axioms.v` | 248 | original (since 2026-10-17 one structure axiom, `IsArchimedeanField R`, and eight for the type and operations; the laws of Stdlib's `Raxioms.v` are projections under Stdlib's names) |
 | `theories/Reals/Order.v` | 68 | original |
