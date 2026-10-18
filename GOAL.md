@@ -263,3 +263,8 @@ One line per landed batch: date, source, files, commit.
   (Numbers/CutsInv, CutsInvLaw): `cut_inv_pos` and the product with
   it is one, constructively; section 2 row (d) split, (d1) present;
   no stuck proofs. Commit `d1caed6`.
+- 2026-10-17: original (HoTT Book 11.2 statements), 2 new files
+  (Numbers/CutsRing, CutsField): the commutative ring of cuts and
+  `isarchimedeanfield_cut` under `ExcludedMiddle` and `Univalence` as
+  section hypotheses; section 2 row (d2) present; no stuck proofs.
+  Commit `cb65075`.
