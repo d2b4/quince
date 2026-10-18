@@ -121,6 +121,7 @@ theories/Hierarchy/Operations.v
 theories/Hierarchy/OrderStructures.v
 theories/Hierarchy/OrderedRing.v
 theories/Hierarchy/OrderedField.v
+theories/Hierarchy/OrderedSquares.v
 theories/Hierarchy/PseudoOrder.v
 theories/Hierarchy/PseudoOrderedRing.v
 theories/Hierarchy/LatticeOfOrder.v
@@ -512,3 +513,7 @@ theories/Combinatorics/FinInjective.v
 theories/LinearAlgebra/FunSum.v
 theories/LinearAlgebra/DetMult.v
 theories/LinearAlgebra/DetInvertible.v
+theories/LinearAlgebra/DotProduct.v
+theories/LinearAlgebra/EuclideanNorm.v
+theories/LinearAlgebra/GramSchmidt.v
+theories/LinearAlgebra/OrthogonalProjection.v
