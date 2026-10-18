@@ -598,3 +598,10 @@ One line per landed batch: date, source, files, commit.
   PreadditiveKernel (`zero_arrow_unit`, `ismonic_vanish`,
   `isepi_vanish`, `ismonic_neg`, `isepi_neg`, `ker_in_add`,
   `coker_out_add`); row (b) present; no stuck proofs. Commit `a912a65`.
+- 2026-10-18: additive categories (section 7, additive and abelian
+  (c)). DirectSum (`IsDirectSum`, `DirectSum`, `ds_pair`, `ds_copair`,
+  the splitting and extensionality lemmas, `isbinproduct_ds`,
+  `isbincoproduct_ds`, injections monic, projections epi), Additive
+  (`Additive`, `ad_binproduct`, `ds_map` with its identity and
+  composition laws, `opposite_additive`, `unit_additive`); row (c)
+  present; no stuck proofs. Commit `b17c40e`.
