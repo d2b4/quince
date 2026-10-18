@@ -15,19 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-Plan: section 9 node "Matrices over a ring: the matrix ring, transpose,
-the Kronecker delta", absent. Files: Algebra/Matrix.v (matrices as
-functions on `Fin m` and `Fin n`, their module structure under Funext,
-products by `sum_fin`, the identity matrix by the Kronecker delta of
-`FreeModule`; associativity by exchanging finite sums, distributivity,
-identities, scalars), Algebra/MatrixRing.v (the ring of square matrices
-under Funext), Algebra/MatrixTranspose.v (the transpose: an involution
-preserving sums, scalars, zero and the identity, reversing products over
-a commutative ring; the trace, additive and invariant under exchanging
-the factors of a product over a commutative ring; diagonal matrices).
-Sources: Coq-HoTT `Algebra.Rings.Matrix` at fd31233 (BSD 2-clause, in
-the ledger). Why: the next absent node in map order; its prerequisites,
-rings, modules and the Kronecker delta, are present.
+(none)
 
 ## Batch log
 
@@ -674,3 +662,10 @@ One line per landed batch: date, source, files, commit.
   FreeModule (`fvec`, `kronecker`, `sum_fin_single`,
   `fvec_decompose`), FreeModuleRec (`fvec_rec`, `fvec_rec_basis`,
   `fvec_rec_unique`); row present; no stuck proofs. Commit `52978c0`.
+- 2026-10-18: matrices over a ring (section 9). Matrix (`matrix`,
+  `isleftmodule_matrix`, `matrix_mult`, `identity_matrix`,
+  `matrix_mult_assoc`, `matrix_mult_identity_l`), MatrixRing
+  (`isring_matrix`, `matrix_ring`, `matrix_apply`, `matrix_apply_mult`,
+  `matrix_of_hom_apply`, `matrix_apply_of_hom`), MatrixTranspose
+  (`matrix_transpose`, `matrix_transpose_mult`, `matrix_trace_mult`,
+  `matrix_diag_mult`); row present; no stuck proofs. Commit `a576854`.
