@@ -547,3 +547,7 @@ theories/Measure/Borel.v
 theories/Measure/FiniteMeasure.v
 theories/Measure/MeasureMonotone.v
 theories/Measure/MeasureContinuity.v
+theories/Measure/Pushforward.v
+theories/Probability/ProbabilityMeasure.v
+theories/Probability/RandomVariable.v
+theories/Probability/DistributionFunction.v

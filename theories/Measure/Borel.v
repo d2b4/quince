@@ -1,8 +1,9 @@
 (** The Borel σ-algebra of a topological space, the σ-algebra generated
     by its opens. Opens are Borel, and under [ExcludedMiddle] so are
     closed subsets; continuous maps are measurable for the Borel
-    σ-algebras. On the reals, under [ExcludedMiddle], every closed
-    interval [a, b] is Borel.
+    σ-algebras. The reals carry the Borel σ-algebra [measurable_R] of
+    their metric topology; under [ExcludedMiddle] every closed interval
+    [a, b] and every closed ray [(-∞, t]] is Borel.
 
     Original; Folland, *Real Analysis*, sections 1.2 and 2.1 (the Borel
     σ-algebra, continuous maps Borel measurable, corollary 2.2), over
@@ -11,21 +12,23 @@
     Contents:
     1. The Borel σ-algebra
     2. Continuous maps are Borel measurable
-    3. Closed intervals of the reals
+    3. Closed intervals and rays of the reals
 
     Layer: Measure.
     Dependencies: SigmaAlgebra, SigmaGenerated, MeasurableMap; Topology
-    Space, Compact, RealMetric, CompactInterval; Reals Axioms;
-    Hierarchy Operations, Subsets; HoTT Basics, Types,
-    ExcludedMiddle.
+    Space, Metric, Compact, RealMetric, CompactInterval; Reals Axioms,
+    Ring, Inequalities, Dist; Hierarchy Operations, Notations, Subsets; HoTT
+    Basics, Types, Truncations, Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Subsets.
-From Quince.Reals Require Import Axioms.
-From Quince.Topology Require Import Space Compact RealMetric CompactInterval.
+From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
+From Quince.Hierarchy Require Import Operations Notations Subsets.
+From Quince.Reals Require Import Axioms Ring Inequalities Dist.
+From Quince.Topology Require Import Space Metric Compact RealMetric CompactInterval.
 From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap.
+
+Local Open Scope hierarchy_scope.
 
 (** * 1. The Borel σ-algebra *)
 
@@ -63,10 +66,34 @@ Definition borel_continuous `{Funext} {X Y : Type} `{Open X, Open Y} (f : X -> Y
   := @measurable_into_generated X Y f (borel X) (issigmaalgebra_borel X) is_open
        (fun V oV => borel_open _ (continuous_preimage V oV)).
 
-(** * 3. Closed intervals of the reals *)
+(** * 3. Closed intervals and rays of the reals *)
 
 #[local] Existing Instance open_R.
+
+Definition measurable_R : Measurable R := borel R.
+
+Definition issigmaalgebra_R `{Funext} : @IsSigmaAlgebra R measurable_R := issigmaalgebra_borel R.
+
+Definition borel_continuous_R `{Funext} (g : R -> R) `{!IsContinuous g}
+  : @IsMeasurableMap R R measurable_R measurable_R g
+  := borel_continuous g.
 
 Lemma borel_closed_interval `{ExcludedMiddle} `{Funext} (a b : R)
   : borel R (closed_interval a b).
 Proof. exact (borel_closed _ (closed_closed_interval a b)). Qed.
+
+Definition ray_le (t : R) : R -> HProp := fun x => Build_HProp (x ≤ t).
+
+Example ray_le_at (t x : R) : ray_le t x = Build_HProp (x ≤ t) := idpath.
+
+Lemma closed_ray_le `{Funext} (t : R) : closed (ray_le t).
+Proof.
+  apply (snd (open_metric_iff Rdist _)). intros x nle.
+  destruct (Rle_lt_dec x t) as [le | lt]; [destruct (nle le) |].
+  refine (tr (x - t; (Rlt_minus_pos _ _ lt, _))). intros y b yle.
+  pose proof (fst (Rdist_lt_bounds y x (x - t) (Rlt_rewrite_l (Rdist_sym x y) b))) as c.
+  refine (Rlt_not_le _ _ (Rlt_rewrite_l _ c) yle). ring_paths.
+Qed.
+
+Lemma borel_ray_le `{ExcludedMiddle} `{Funext} (t : R) : measurable_R (ray_le t).
+Proof. exact (borel_closed _ (closed_ray_le t)). Qed.
