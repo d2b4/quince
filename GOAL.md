@@ -15,22 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-Plan: section 5 node "Parametric integrals: uniform continuity on a
-rectangle; continuity and differentiation under the integral sign",
-absent. Files: Analysis/ParamCover.v (under ExcludedMiddle, the tube
-lemma: a property of a point and a radius, closed under smaller radii,
-that holds with one radius near every point of [a, b] holds with one
-radius on all of [a, b], by the supremum argument of IntervalCover),
-Analysis/ParamContinuity.v (joint continuity at a point, closeness on a
-box; a function jointly continuous along the slice {t0} x [c, d] is
-uniformly close to its values at t0 on a strip around it; uniform
-continuity on [a, b] x [c, d]; the integral over [c, d] is continuous
-in the parameter at t0), Analysis/ParamDerivative.v (Leibniz's rule:
-if f t x has t-derivative g t x near t0 and g is jointly continuous
-along the slice at t0, the integral of f t has derivative the integral
-of g t0, by the increment bound of UniformDerivative). Sources:
-original; Spivak, Calculus, for the statement list. Why: the next
-absent node in map order, its prerequisite integration (d) present.
+(none)
 
 ## Batch log
 
@@ -434,3 +419,9 @@ One line per landed batch: date, source, files, commit.
   (`exps_lns`, `lns_exps`), and the record `LnModel` of the two
   Analysis/Ln axioms is inhabited over `exp_series_model`; section 5
   logarithm present; no stuck proofs. Commit `e7eedd3`.
+- 2026-10-18: parametric integrals. Analysis/ParamCover,
+  ParamContinuity and ParamDerivative: the tube lemma on [a, b], uniform
+  closeness along a segment, `Heine_rect` on [a, b] x [c, d],
+  `param_continuity` and Leibniz's `param_derivative`, all under
+  ExcludedMiddle; section 5 parametric integrals present; no stuck
+  proofs. Commit `6a43f82`.
