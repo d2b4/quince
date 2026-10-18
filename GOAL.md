@@ -320,3 +320,9 @@ One line per landed batch: date, source, files, commit.
   lists), 1 new file (Analysis/UniformContinuity): `Heine_cor2` under
   `ExcludedMiddle` by `IntervalCover`'s supremum argument with moduli;
   section 5 integration (a) present; no stuck proofs. Commit `af7c855`.
+- 2026-10-17: original (Stdlib `RiemannInt` statement list), 3 new
+  files (Analysis/DarbouxSums, Integral, IntegralContinuous): Darboux
+  sums as inductive derivations, `lower_le_upper` without common
+  refinements, `RiemannInt` by completeness, `continuity_implies_RiemannInt`
+  under `ExcludedMiddle`; section 5 integration (b) present; no stuck
+  proofs. Commit `50a2126`.
