@@ -384,6 +384,10 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Numbers/RationalsOrderedField.v` | 191 | original (strict order, strictly ordered ring, decidable trichotomy, `isorderedfield_Q`, apartness) |
 | `theories/Numbers/RationalsTactic.v` | 157 | original (Stdlib `ring` and `field` for `Q` through a decidable Prop equality, after `Numbers/IntRing` and `Reals/Ring`; `q_ring`, `q_field`; the midpoint `Q_mid` and density) |
 | `theories/Numbers/Cuts.v` | 139 | original (two-sided Dedekind cuts after the HoTT Book's definition 11.2.1, statements only; closure and order of the predicates, `path_cut` under Univalence, `IsHSet Cut` through `issig_cut`, the rational cuts `Q_cut`) |
+| `theories/Numbers/RationalsArchimedean.v` | 103 | original (a bound for a fraction by integer cases written through `of_nat`, `Q_archimedean`, `Q_archimedean_scaled`) |
+| `theories/Numbers/CutsApprox.v` | 104 | original (the HoTT Book's approximation lemma for cuts, statement only: locatedness stepped by induction and the Archimedean property; order lemmas on Q) |
+| `theories/Numbers/CutsAdd.v` | 144 | original (`sumset`, `cut_plus` with locatedness by approximation, `cut_neg`, `cut_zero`; HoTT Book 11.2 definitions, statements only) |
+| `theories/Numbers/CutsAddLaws.v` | 137 | original (commutativity and associativity through sums of predicates, unit by roundedness, inverses by approximation, each a `path_cut`) |
 | `theories/Experiments/SpecEquiv.v` | 171 | original |
 | `theories/Reals/Axioms.v` | 248 | original (since 2026-10-17 one structure axiom, `IsArchimedeanField R`, and eight for the type and operations; the laws of Stdlib's `Raxioms.v` are projections under Stdlib's names) |
 | `theories/Reals/Order.v` | 68 | original |

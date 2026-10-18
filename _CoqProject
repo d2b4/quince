@@ -48,12 +48,16 @@ theories/Hierarchy/RangeSum.v
 theories/Hierarchy/Orders.v
 theories/Hierarchy/Ring.v
 theories/Numbers/Cuts.v
+theories/Numbers/CutsAdd.v
+theories/Numbers/CutsAddLaws.v
+theories/Numbers/CutsApprox.v
 theories/Numbers/Int.v
 theories/Numbers/IntOrder.v
 theories/Numbers/IntRing.v
 theories/Numbers/IntSign.v
 theories/Numbers/Nat.v
 theories/Numbers/Rationals.v
+theories/Numbers/RationalsArchimedean.v
 theories/Numbers/RationalsField.v
 theories/Numbers/RationalsOrder.v
 theories/Numbers/RationalsOrderedField.v
