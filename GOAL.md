@@ -306,3 +306,7 @@ One line per landed batch: date, source, files, commit.
   propositions, uniqueness up to isomorphism, the instances in sets;
   section 7 limits node split, first row present; no stuck proofs.
   Commit `753d051`.
+- 2026-10-17: UniMath, 2 new files (Categories/Diagram, Equalizer):
+  graphs, diagrams, cones, limits and colimits, uniqueness of limits,
+  equalizers and pullbacks with the set instances; section 7 complete;
+  no stuck proofs. Commit `aea2fc8`.
