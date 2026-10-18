@@ -53,6 +53,8 @@ theories/Numbers/CutsAddLaws.v
 theories/Numbers/CutsApprox.v
 theories/Numbers/CutsBox.v
 theories/Numbers/CutsBoxDecide.v
+theories/Numbers/CutsInv.v
+theories/Numbers/CutsInvLaw.v
 theories/Numbers/CutsMult.v
 theories/Numbers/CutsMultLaws.v
 theories/Numbers/CutsOrder.v
