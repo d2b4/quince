@@ -353,3 +353,10 @@ One line per landed batch: date, source, files, commit.
   forms over `Q` and their denotation through `of_Q`, the syntax
   `LinTerm`, `lin_normalise` and its soundness; section 2 linear
   arithmetic (b) present; no stuck proofs. Commit `4c2fb7a`.
+- 2026-10-17: original (Rocq Stdlib `micromega/Fourier`,
+  `RingMicromega` for the certificate idea), 2 new files
+  (Numbers/LinearConstraint, FourierMotzkin) and lemmas in
+  Hierarchy/OrderedField: constraints and their positive combinations,
+  Fourier-Motzkin elimination over `Q`, `fm_refute_sound` in any
+  ordered field; section 2 linear arithmetic (c) present; no stuck
+  proofs. Commit `10bee6b`.
