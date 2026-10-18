@@ -117,7 +117,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | The Yoneda lemma and the Yoneda embedding fully faithful | present | Quince `Categories/Yoneda` (under Funext); UniMath `CategoryTheory.yoneda` |
 | Adjunctions | present | Quince `Categories/Adjunction` (unit, counit, triangle identities, the hom-set equivalence, the identity adjunction); UniMath `CategoryTheory.Adjunctions.Core` |
 | Terminal and initial objects, binary products and coproducts | present | Quince `Categories/Terminal`, `BinProduct` (sets as examples); UniMath `CategoryTheory.Limits.Terminal`, `Initial`, `BinProducts`, `BinCoproducts` |
-| Limits and colimits of diagrams: graphs, diagrams, cones, limits and colimits, equalizers and pullbacks | absent | UniMath `CategoryTheory.Limits.Graphs`, `Equalizers`, `Pullbacks` |
+| Limits and colimits of diagrams: graphs, diagrams, cones, limits and colimits, equalizers and pullbacks | present | Quince `Categories/Diagram`, `Equalizer` (equalizers and pullbacks of sets); UniMath `CategoryTheory.Limits.Graphs`, `Equalizers`, `Pullbacks` |
 
 ## 8. Experiments (`theories/Experiments/`)
 

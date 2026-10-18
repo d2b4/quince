@@ -273,3 +273,5 @@ theories/Categories/Yoneda.v
 theories/Categories/Adjunction.v
 theories/Categories/Terminal.v
 theories/Categories/BinProduct.v
+theories/Categories/Diagram.v
+theories/Categories/Equalizer.v

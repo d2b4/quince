@@ -1,0 +1,143 @@
+(** Limits and colimits of diagrams. A graph is a type of vertices with
+    a type of edges between any two; a diagram of shape [G] in [C] sends
+    vertices to objects and edges to morphisms. A cone over a diagram
+    from [c] is a family of morphisms out of [c] commuting with the
+    edges; a cone is a limit when every other cone factors through it
+    in a contractible way, a proposition under Funext. Cocones and
+    colimits are dual. Two limits of one diagram are isomorphic.
+
+    Translated from UniMath CategoryTheory.Limits.Graphs.Diagrams
+    ([graph], [diagram], [cone]), Graphs.Limits ([isLimCone],
+    [LimCone], [limArrow]) and Graphs.Colimits ([cocone],
+    [isColimCocone]); Benedikt Ahrens and Anders Mörtberg; into the
+    Coq-HoTT foundation; records with named projections in place of
+    sigma types.
+
+    Contents:
+    1. Graphs, diagrams, cones and cocones
+    2. Limits
+    3. Uniqueness of limits
+    4. Colimits
+
+    Layer: Categories.
+    Dependencies: Category, Iso; Hierarchy Operations, Notations; HoTT
+    Basics, Types.
+
+    License: UniMath license (MIT-style); the notice is kept verbatim in
+    docs/sources/licenses/UniMath.md. *)
+
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Categories Require Import Category Iso.
+
+(** * 1. Graphs, diagrams, cones and cocones *)
+
+Record Graph := {
+  vertex : Type ;
+  edge : vertex -> vertex -> Type }.
+
+Record Diagram (G : Graph) (C : PreCategory) := {
+  dob : vertex G -> C ;
+  dmor : forall u v : vertex G, edge G u v -> hom (dob u) (dob v) }.
+
+Arguments dob {G C} _ _.
+Arguments dmor {G C} _ {u v} _.
+
+Record Cone {G : Graph} {C : PreCategory} (D : Diagram G C) (c : C) := {
+  cone_mor : forall v : vertex G, hom c (dob D v) ;
+  cone_comm : forall (u v : vertex G) (e : edge G u v),
+    cat_comp (cone_mor u) (dmor D e) = cone_mor v }.
+
+Arguments cone_mor {G C D c} _ _.
+Arguments cone_comm {G C D c} _ {u v} _.
+
+Record Cocone {G : Graph} {C : PreCategory} (D : Diagram G C) (c : C) := {
+  cocone_mor : forall v : vertex G, hom (dob D v) c ;
+  cocone_comm : forall (u v : vertex G) (e : edge G u v),
+    cat_comp (dmor D e) (cocone_mor v) = cocone_mor u }.
+
+Arguments cocone_mor {G C D c} _ _.
+
+(** Precomposing a cone with a morphism into its apex. *)
+Definition cone_pre {G : Graph} {C : PreCategory} {D : Diagram G C} {c c' : C}
+  (h : hom c' c) (K : Cone D c) : Cone D c'.
+Proof.
+  srapply (Build_Cone G C D c' (fun v => cat_comp h (cone_mor K v))).
+  intros u v e. exact (assoc' _ _ _ @ ap (cat_comp h) (cone_comm K e)).
+Defined.
+
+Example cone_pre_mor {G : Graph} {C : PreCategory} {D : Diagram G C} {c c' : C}
+  (h : hom c' c) (K : Cone D c) (v : vertex G)
+  : cone_mor (cone_pre h K) v = cat_comp h (cone_mor K v) := idpath.
+
+(** * 2. Limits *)
+
+Definition IsLimCone {G : Graph} {C : PreCategory} {D : Diagram G C} {L : C} (K : Cone D L)
+  : Type
+  := forall (c : C) (K' : Cone D c),
+     Contr {h : hom c L & forall v, cat_comp h (cone_mor K v) = cone_mor K' v}.
+
+Global Instance ishprop_islimcone `{Funext} {G : Graph} {C : PreCategory} {D : Diagram G C}
+  {L : C} (K : Cone D L) : IsHProp (IsLimCone K).
+Proof. unfold IsLimCone. exact _. Defined.
+
+Record Limit {G : Graph} {C : PreCategory} (D : Diagram G C) := {
+  lim_ob : C ;
+  lim_cone : Cone D lim_ob ;
+  lim_is : IsLimCone lim_cone }.
+
+Arguments lim_ob {G C D} _.
+Arguments lim_cone {G C D} _.
+Arguments lim_is {G C D} _.
+
+Section LimitArrow.
+
+  Context {G : Graph} {C : PreCategory} {D : Diagram G C} (L : Limit D).
+
+  Definition lim_arrow {c : C} (K : Cone D c) : hom c (lim_ob L)
+    := (@center _ (lim_is L c K)).1.
+
+  Lemma lim_arrow_comm {c : C} (K : Cone D c) (v : vertex G)
+    : cat_comp (lim_arrow K) (cone_mor (lim_cone L) v) = cone_mor K v.
+  Proof. exact ((@center _ (lim_is L c K)).2 v). Defined.
+
+  Lemma lim_unique {c : C} (h h' : hom c (lim_ob L))
+    : (forall v, cat_comp h (cone_mor (lim_cone L) v) = cat_comp h' (cone_mor (lim_cone L) v))
+      -> h = h'.
+  Proof.
+    intro e.
+    exact (ap pr1 (@path_contr _ (lim_is L c (cone_pre h' (lim_cone L))) (h; e) (h'; fun _ => idpath))).
+  Qed.
+
+End LimitArrow.
+
+(** * 3. Uniqueness of limits *)
+
+Definition iso_limit {G : Graph} {C : PreCategory} {D : Diagram G C} (L M : Limit D)
+  : Iso (lim_ob L) (lim_ob M).
+Proof.
+  refine (Build_Iso C _ _ (lim_arrow M (lim_cone L))
+            (Build_IsIso C _ _ _ (lim_arrow L (lim_cone M)) _ _)).
+  - apply (lim_unique L). intro v.
+    refine (assoc' _ _ _ @ ap (cat_comp _) (lim_arrow_comm L _ v) @ lim_arrow_comm M _ v @ _).
+    exact (id_left _)^.
+  - apply (lim_unique M). intro v.
+    refine (assoc' _ _ _ @ ap (cat_comp _) (lim_arrow_comm M _ v) @ lim_arrow_comm L _ v @ _).
+    exact (id_left _)^.
+Defined.
+
+(** * 4. Colimits *)
+
+Definition IsColimCocone {G : Graph} {C : PreCategory} {D : Diagram G C} {L : C}
+  (K : Cocone D L) : Type
+  := forall (c : C) (K' : Cocone D c),
+     Contr {h : hom L c & forall v, cat_comp (cocone_mor K v) h = cocone_mor K' v}.
+
+Global Instance ishprop_iscolimcocone `{Funext} {G : Graph} {C : PreCategory} {D : Diagram G C}
+  {L : C} (K : Cocone D L) : IsHProp (IsColimCocone K).
+Proof. unfold IsColimCocone. exact _. Defined.
+
+Record Colimit {G : Graph} {C : PreCategory} (D : Diagram G C) := {
+  colim_ob : C ;
+  colim_cocone : Cocone D colim_ob ;
+  colim_is : IsColimCocone colim_cocone }.
