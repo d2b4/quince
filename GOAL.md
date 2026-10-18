@@ -288,3 +288,8 @@ One line per landed batch: date, source, files, commit.
   Rolle, the mean value theorem, monotonicity and constancy from the
   derivative, under `ExcludedMiddle`; section 5 complete; no stuck
   proofs. Commit `7e651f7`.
+- 2026-10-17: UniMath, 2 new files (Categories/Iso, Univalent):
+  isomorphisms as a proposition, `idtoiso`, univalence, posets and
+  (under Univalence) sets univalent; section 7 second row present;
+  section 6 differential entropy recorded blocked (no integration
+  node); no stuck proofs. Commit `4331074`.
