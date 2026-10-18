@@ -251,7 +251,7 @@ Long-run. Each node is split into sub-nodes before work starts.
 
 | Node | State | Sources |
 | --- | --- | --- |
-| Convex sets and convex functions on the reals; Jensen's inequality for finite convex combinations | absent | Original; Boyd and Vandenberghe, *Convex Optimization*, chapters 2 and 3, for the statements |
+| Convex sets and convex functions on the reals; Jensen's inequality for finite convex combinations | present | Quince `Optimization/ConvexSet`, `ConvexFunction`, `Jensen`; convexity on a subset of `R`, combinations over `Reals/Sum`; no `ExcludedMiddle`; original, Boyd and Vandenberghe, *Convex Optimization*, chapters 2 and 3, for the statements |
 | Convexity from derivatives: a non-negative second derivative gives convexity; at a stationary point a convex function has its minimum | absent | Original; needs section 5's Taylor row |
 | Convex functions on `R`ⁿ and their gradients; least squares is convex | absent | Original; needs section 11's least-squares row |
 

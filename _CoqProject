@@ -554,3 +554,6 @@ theories/Measure/LebesgueInterval.v
 theories/Probability/ProbabilityMeasure.v
 theories/Probability/RandomVariable.v
 theories/Probability/DistributionFunction.v
+theories/Optimization/ConvexSet.v
+theories/Optimization/ConvexFunction.v
+theories/Optimization/Jensen.v
