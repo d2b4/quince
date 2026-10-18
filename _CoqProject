@@ -370,3 +370,6 @@ theories/Categories/MonadAlgebra.v
 theories/Categories/Kleisli.v
 theories/Categories/Exponential.v
 theories/Categories/CartesianClosed.v
+theories/Categories/Presheaf.v
+theories/Categories/Elements.v
+theories/Categories/Representable.v
