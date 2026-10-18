@@ -481,3 +481,6 @@ theories/Combinatorics/PermutationCons.v
 theories/NumberTheory/PrimeDivides.v
 theories/NumberTheory/InfinitePrimes.v
 theories/NumberTheory/PrimeFactorization.v
+theories/NumberTheory/IntMod.v
+theories/NumberTheory/IntModUnits.v
+theories/NumberTheory/IntModField.v

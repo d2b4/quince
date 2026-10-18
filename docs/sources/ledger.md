@@ -568,6 +568,9 @@ through the natural absolute value, with Rocq Stdlib 9.1.0
 `Combinatorics/PermutationCons`) uses the kernel's `IsPrime`, `Prime`,
 `nat_divides_prime_l`, `exists_prime_divisor` and `prime_factorization`
 the same way, and proves the uniqueness the kernel leaves open.
+`IntMod`, `IntModUnits` and `IntModField` are the integers modulo `n`
+over section 9's `QuotientRing`, with Mathlib's `ZMod` as the statement
+list only.
 
 | Quince file | Lines | Note |
 | --- | --- | --- |
@@ -746,3 +749,6 @@ the same way, and proves the uniqueness the kernel leaves open.
 | `theories/NumberTheory/PrimeDivides.v` | 89 | original (`prime_not_divides_one`, `prime_divides_prime`, Euclid's lemma for list products `prime_divides_list_prod`, `int_prime_divides_mult`, `int_coprime_prime`; statement list from Stdlib `prime_mult`, `prime_rel_prime`, `rel_prime_prime`, `prime_div_prime`) |
 | `theories/NumberTheory/InfinitePrimes.v` | 47 | original (`prime_gt` a prime above every natural by a prime divisor of `n! + 1`, computing; `primes_unbounded`; Euclid, Elements IX.20) |
 | `theories/NumberTheory/PrimeFactorization.v` | 81 | original (`prime_factorization_list` the kernel's existence over `list_prod`, `prime_list_prod_one`, `prime_factorization_unique` up to `Permutation`, axiom-free) |
+| `theories/NumberTheory/IntMod.v` | 158 | original (`zmod n` the quotient ring by `multiples_of n`; `zmod_eqb` a Boolean test descended by `Quotient_rec2`; `zmod_path_iff` and `zmod_zero_iff` without Univalence; `decidablepaths_zmod`; shapes from Mathlib `ZMod.intCast_eq_intCast_iff_dvd_sub`) |
+| `theories/NumberTheory/IntModUnits.v` | 73 | original (`cring_inverse_unique`, `zmod_bezout_inverse`, `zmod_unit_iff_coprime`; shape from Mathlib `ZMod.isUnit_iff_coprime`) |
+| `theories/NumberTheory/IntModField.v` | 101 | original (`zmod_inv_rep` by Bézout, `inv_zmod` well defined on classes, `isdecfield_zmod` for a prime modulus, `isfield_zmod` under Funext for the apartness `x <> y`; inverses compute) |
