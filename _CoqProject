@@ -365,3 +365,6 @@ theories/Categories/CategoryEquality.v
 theories/Categories/Slice.v
 theories/Categories/Coslice.v
 theories/Categories/Comma.v
+theories/Categories/Monad.v
+theories/Categories/MonadAlgebra.v
+theories/Categories/Kleisli.v
