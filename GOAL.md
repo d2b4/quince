@@ -388,3 +388,8 @@ One line per landed batch: date, source, files, commit.
   `RiemannInt_substitution` into the oriented primitive and its form
   over `[phi a, phi b]`, under `ExcludedMiddle`; section 5 integration
   (f) present; no stuck proofs. Commit `68dd47c`.
+- 2026-10-18: Original, 2 new files (Analysis/TaylorPoly, Taylor):
+  towers of derivatives, `Rfact`, the Taylor polynomial, its value and
+  derivative in the centre; `taylor_lagrange` by Rolle under
+  `ExcludedMiddle`; section 5 Taylor node present; no stuck proofs.
+  Commit `159d78f`.
