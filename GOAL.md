@@ -301,3 +301,8 @@ One line per landed batch: date, source, files, commit.
   counit, triangle identities, `adj_hom_equiv`, the identity
   adjunction; section 7 adjunctions row present; no stuck proofs.
   Commit `5dabf1e`.
+- 2026-10-17: UniMath, 2 new files (Categories/Terminal, BinProduct):
+  terminal and initial objects, binary products and coproducts as
+  propositions, uniqueness up to isomorphism, the instances in sets;
+  section 7 limits node split, first row present; no stuck proofs.
+  Commit `753d051`.
