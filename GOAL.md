@@ -539,3 +539,11 @@ One line per landed batch: date, source, files, commit.
   Kelly's `unitors_coincide` and `unitors_inv_coincide`, `triangle_inv`,
   `triangle_lunitor_inv`, `pentagon_inv`); section 7 monoidal (c) row
   present; no stuck proofs. Commit `bc11b97`.
+- 2026-10-18: groups (section 9, first node; opens `theories/Algebra/`).
+  GroupHom (`IsGroupHom`, `grouphom_unit`, `grouphom_inv`, identity,
+  composites, `isgrouphom_inverse`), Subgroup (`IsSubgroup`,
+  `issubgroup_criterion`, `subgroup_group`, trivial, whole,
+  intersection, preimage), KernelImage (`kernel`, `image`,
+  `injective_kernel_trivial`), SubgroupGenerated (`word`, `generated`,
+  `generated_rec`, `generated_functor`); section 9 groups row present;
+  no stuck proofs. Commit `65b12f2`.
