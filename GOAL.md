@@ -399,3 +399,9 @@ One line per landed batch: date, source, files, commit.
   lemma and the radius with convergence inside (under `ExcludedMiddle`)
   and divergence outside, Mertens' theorem; section 5 power series (a)
   present; no stuck proofs. Commit `4df47d2`.
+- 2026-10-18: Original, 4 new files (Analysis/UniformConvergence,
+  UniformDerivative, PowerSeriesTerms, PowerSeries): uniform convergence,
+  continuity of uniform limits, the M-test, the derivative of a uniform
+  limit by the mean value theorem, and the continuity and termwise
+  derivative of a power series inside a radius; section 5 power series
+  (b) present; no stuck proofs. Commit `dff4cd4`.
