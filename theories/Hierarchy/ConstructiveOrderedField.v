@@ -1,0 +1,114 @@
+(** The ordered field of HoTT Book chapter 11. A constructive ordered
+    field is a constructive field ([IsField]) whose apartness carries a
+    pseudo-ordered ring ([IsPseudoOrderedRing]) and whose order is a
+    lattice order for a minimum and a maximum ([IsLatticeOrder]). No
+    trichotomy is assumed: two elements are apart exactly when one is
+    below the other, and [≤] is the negation of the flipped [<]. Then
+    [0 < 1], the inverse of a positive element is positive and of a
+    negative element negative, inversion reverses [<] between positive
+    elements, [0 < 2], and halves add up. The ordered fields of
+    [OrderedRing], with decidable trichotomy, are instances
+    ([DecidablePseudoOrder]), and so are the rationals
+    ([Numbers/RationalsConstructive]).
+
+    Re-proved from Coq-HoTT Classes.interfaces.orders ([OrderedField])
+    and Classes.orders.fields ([pos_recip_compat], [neg_recip_compat],
+    [flip_lt_recip], [field_split2]; the modules name no author) and
+    HoTT Book section 11.2 (Definition 11.2.7, ordered fields) onto the
+    Quince tower: a property class over the field, pseudo-ordered ring
+    and lattice order classes, with the total [Inv] in place of
+    upstream's [Recip] on the elements apart from zero.
+
+    Contents:
+    1. Constructive ordered fields [IsConstructiveOrderedField]
+    2. Inverses of positive and negative elements
+    3. Two and halves
+
+    Layer: Hierarchy.
+    Dependencies: Operations, Notations, Orders, Apartness, Monoid,
+    Ring, ApartRing, Field, ConstructiveField, PseudoOrder,
+    PseudoOrderedRing, LatticeOfOrder, HoTT Basics, Types, Truncations.
+
+    License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
+    verbatim in docs/sources/licenses/Coq-HoTT.md. *)
+
+From HoTT Require Import Basics Types Truncations.Core.
+From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Ring ApartRing
+  Field ConstructiveField PseudoOrder PseudoOrderedRing LatticeOfOrder.
+Local Open Scope hierarchy_scope.
+
+(** * 1. Constructive ordered fields *)
+
+Class IsConstructiveOrderedField (A : Type)
+  `{Plus A, Mult A, Zero A, One A, Neg A, Inv A, Apart A, Le A, Lt A, Meet A, Join A} := {
+  cof_field :: IsField A ;
+  cof_ring_order :: IsPseudoOrderedRing A ;
+  cof_lattice_order :: IsLatticeOrder A }.
+
+Global Instance ishprop_isconstructiveorderedfield `{Funext} {A : Type}
+  `{Plus A, Mult A, Zero A, One A, Neg A, Inv A, Apart A, Le A, Lt A, Meet A, Join A}
+  : IsHProp (IsConstructiveOrderedField A).
+Proof.
+  apply hprop_allpath. intros [a1 a2 a3] [b1 b2 b3].
+  destruct (path_ishprop a1 b1), (path_ishprop a2 b2), (path_ishprop a3 b3).
+  reflexivity.
+Qed.
+
+Section ConstructiveOrderedFieldLemmas.
+
+  Context {A : Type} `{IsConstructiveOrderedField A}.
+
+  Lemma cof_zero_lt_one : (0 : A) < 1.
+  Proof. exact (pseudo_zero_lt_one field_nontrivial). Qed.
+
+  (** * 2. Inverses of positive and negative elements *)
+
+  Lemma cof_inv_pos (x : A) (p : 0 < x) : 0 < / x.
+  Proof.
+    pose proof (lt_apart_flip 0 x p) as a.
+    destruct (apart_total_lt _ _ (field_inv_apart_zero x a)) as [q | q]; [| exact q].
+    pose proof (pseudo_mult_lt_l x _ _ p q) as r.
+    refine (Empty_rec (pseudo_order_antisym _ _ (cof_zero_lt_one, _))).
+    exact (transport (fun w => w < _) (field_inv_r x a)
+             (transport (fun w => _ < w) (ring_mult_0_r x) r)).
+  Qed.
+
+  Lemma cof_inv_neg (x : A) (p : x < 0) : / x < 0.
+  Proof.
+    pose proof (cof_inv_pos (- x) (pseudo_neg_pos x p)) as q.
+    pose proof (pseudo_pos_neg _ (transport (fun w => 0 < w) (field_inv_neg x (lt_apart x 0 p)) q))
+      as r.
+    exact (transport (fun w => w < 0) (ring_neg_neg _) r).
+  Qed.
+
+  Lemma cof_inv_lt (x y : A) (py : 0 < y) (p : y < x) : / x < / y.
+  Proof.
+    pose proof (transitivity py p : 0 < x) as px.
+    pose proof (lt_apart_flip 0 x px) as ax.
+    pose proof (lt_apart_flip 0 y py) as ay.
+    pose proof (pseudo_mult_lt_l _ _ _
+                  (pseudo_ordered_ring_mult_pos _ _ (cof_inv_pos x px) (cof_inv_pos y py)) p) as q.
+    refine (transport (fun w => w < _) _ (transport (fun w => _ < w) _ q)).
+    - refine ((sg_assoc (op := mult) _ _ _)^ @ ap (mult (/ x)) (field_inv_l y ay) @ _).
+      exact (monoid_unit_r (op := mult) _).
+    - refine (ap (fun w => w * x) (cring_mult_comm _ _) @ (sg_assoc (op := mult) _ _ _)^ @ _).
+      exact (ap (mult (/ y)) (field_inv_l x ax) @ monoid_unit_r (op := mult) _).
+  Qed.
+
+  (** * 3. Two and halves *)
+
+  Lemma cof_two_pos : (0 : A) < 2.
+  Proof.
+    refine (transitivity cof_zero_lt_one _).
+    refine (transport (fun w => w < _) (monoid_unit_r (op := plus) one) _).
+    exact (pseudo_ordered_ring_plus_lt_l one _ _ cof_zero_lt_one).
+  Qed.
+
+  Lemma cof_half_plus_half (x : A) : x / 2 + x / 2 = x.
+  Proof.
+    refine (ap011 plus (monoid_unit_r (op := mult) _)^ (monoid_unit_r (op := mult) _)^ @ _).
+    refine ((ring_distr_l _ _ _)^ @ _).
+    exact (field_div_mult x 2 (lt_apart_flip 0 2 cof_two_pos)).
+  Qed.
+
+End ConstructiveOrderedFieldLemmas.

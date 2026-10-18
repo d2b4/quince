@@ -121,6 +121,11 @@ theories/Hierarchy/Operations.v
 theories/Hierarchy/OrderStructures.v
 theories/Hierarchy/OrderedRing.v
 theories/Hierarchy/OrderedField.v
+theories/Hierarchy/PseudoOrder.v
+theories/Hierarchy/PseudoOrderedRing.v
+theories/Hierarchy/LatticeOfOrder.v
+theories/Hierarchy/ConstructiveOrderedField.v
+theories/Hierarchy/DecidablePseudoOrder.v
 theories/Hierarchy/Power.v
 theories/Hierarchy/RangeSum.v
 theories/Hierarchy/Orders.v
@@ -154,6 +159,7 @@ theories/Numbers/RationalsMinMax.v
 theories/Numbers/RationalsField.v
 theories/Numbers/RationalsOrder.v
 theories/Numbers/RationalsOrderedField.v
+theories/Numbers/RationalsConstructive.v
 theories/Numbers/RationalsRing.v
 theories/Numbers/RationalsTactic.v
 theories/Numbers/DecFieldTactic.v
