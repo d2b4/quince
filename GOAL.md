@@ -576,3 +576,11 @@ One line per landed batch: date, source, files, commit.
   (`inversion`, `sign`, `sign_compose`, `isgrouphom_sign`,
   `sign_last_two`, `sign_swap`); section 9 row present; no stuck
   proofs. Commit `28e84e9`.
+- 2026-10-18: abelian groups (section 9, fifth node). AbHom (`hom_add`,
+  `isabgroup_hom`, `ab_hom`, pre- and postcomposition homomorphisms),
+  Biproduct (`ab_biprod`, `biprod_rec`, `biprod_rec_eta`,
+  `isequiv_biprod_rec`, `biprod_corec`, diagonal, codiagonal), IntPower
+  (`pow`, `pow_add`, `pow_unique`, `pow_op`, `sum_fin_const`,
+  `grouphom_sum_fin`), Cyclic (`multiples`, `cyclic`, `cyclic_in`,
+  `cyclic_generated`, `cyclic_rec`); section 9 row present; no stuck
+  proofs. Commit `6abcdfc`.
