@@ -36,6 +36,8 @@ theories/Analysis/MeanValue.v
 theories/Analysis/MonotoneConvergence.v
 theories/Analysis/MonotoneInverse.v
 theories/Analysis/PowLimit.v
+theories/Analysis/PowerSeries.v
+theories/Analysis/PowerSeriesTerms.v
 theories/Analysis/Primitive.v
 theories/Analysis/Radius.v
 theories/Analysis/RatioTest.v
@@ -47,6 +49,8 @@ theories/Analysis/Sqrt.v
 theories/Analysis/Taylor.v
 theories/Analysis/TaylorPoly.v
 theories/Analysis/UniformContinuity.v
+theories/Analysis/UniformConvergence.v
+theories/Analysis/UniformDerivative.v
 theories/Combinatorics/Binomial.v
 theories/Combinatorics/BoundedSearch.v
 theories/Combinatorics/Counting.v

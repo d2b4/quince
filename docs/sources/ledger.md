@@ -412,7 +412,13 @@ convergence, the ratio test, the radius of convergence and Mertens'
 theorem, with Stdlib's `Rseries.v`, `PartSum.v`, `Alembert.v`,
 `PSeries_reg.v` and `Cauchy_prod.v` as statement lists only; Stdlib
 proves the Cauchy product for two absolutely convergent series, Quince
-for one. `Analysis/` (2026-10-17) stubs the exponential and the
+for one. `Analysis/UniformConvergence.v`, `UniformDerivative.v`,
+`PowerSeriesTerms.v` and `PowerSeries.v` (2026-10-18) are uniform
+convergence, the M-test, the derivative of a uniform limit and the
+continuity and termwise derivative of power series, with Stdlib's
+`PSeries_reg.v` as a statement list only; Stdlib's
+`derivable_pt_lim_CVU` asks for continuous derivatives, Quince's does
+not. `Analysis/` (2026-10-17) stubs the exponential and the
 logarithm with six axioms, the textbook properties from which Rocq
 Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
 statistics line uses; the lemma names follow Stdlib's, nothing is
@@ -541,4 +547,8 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Analysis/RatioTest.v` | 146 | original (`sum_term_le`; `ratio_geometric_bound` with `ratio_const` covering the first terms, `ratio_cauchy`, `ratio_test_bound`; the limit form `ratio_test` with `k = (L + 1) / 2`) |
 | `theories/Analysis/Radius.v` | 118 | original (`ps_bounded`, `radius_set`; Abel's lemma `abel_lemma`, `abel_cv`; `ps_cv_bounded`; `is_radius`, `radius_exists` by completeness, `radius_outside`, `radius_inside` under `ExcludedMiddle`) |
 | `theories/Analysis/CauchyProduct.v` | 160 | original (`cauchy_coef`, `cauchy_reindex`, `cauchy_defect_sum`, `cauchy_defect_cv` by a split at an index, Mertens' `cauchy_product`) |
+| `theories/Analysis/UniformConvergence.v` | 118 | original (`cvu` on `[lo, hi]`, `cvu_pointwise`, `cvu_continuity` at interior points, `sum_le_limit`, `tail_bound`, the Weierstrass M-test `weierstrass_m`) |
+| `theories/Analysis/UniformDerivative.v` | 158 | original (under `ExcludedMiddle`: `increment_bound` by the mean value theorem, `quotient`, `derivable_pt_lim_cvu` without continuity of the derivatives) |
+| `theories/Analysis/PowerSeriesTerms.v` | 133 | original (`ps_partial`, `ps_deriv`, `dpow`, `derivable_pt_lim_ps_partial`; `sum_n_geometric` by the ratio test; `pow_inv`, `coef_bound`, `term_bound`, `deriv_term_bound`) |
+| `theories/Analysis/PowerSeries.v` | 122 | original (`ps_rho`, `ps_continuity` by the M-test and Abel's lemma, `ps_deriv_cv`, `ps_derivative` under `ExcludedMiddle` through `derivable_pt_lim_cvu`) |
 | `theories/Reals/Ring.v` | 180 | original (axiom-free since 2026-10-17: `Req` by decidable cases) |
