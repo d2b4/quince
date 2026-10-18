@@ -238,3 +238,8 @@ One line per landed batch: date, source, files, commit.
   for Q; the record `Cut`, closure and order of its predicates,
   `path_cut` under Univalence, `IsHSet Cut`, rational cuts; section 2
   constructed reals row (a) present; no stuck proofs. Commit `72cc6d4`.
+- 2026-10-17: original (HoTT Book 11.2 statements), 4 new files
+  (Numbers/RationalsArchimedean, CutsApprox, CutsAdd, CutsAddLaws):
+  Q Archimedean, the approximation lemma, addition and negation of
+  cuts and the group laws; section 2 row (b) split, (b1) present; no
+  stuck proofs. Commit `44430b5`.
