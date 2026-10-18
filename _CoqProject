@@ -362,3 +362,6 @@ theories/Categories/Equivalence.v
 theories/Categories/EquivalenceFromFF.v
 theories/Categories/CategoryIso.v
 theories/Categories/CategoryEquality.v
+theories/Categories/Slice.v
+theories/Categories/Coslice.v
+theories/Categories/Comma.v

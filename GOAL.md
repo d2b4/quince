@@ -15,7 +15,20 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-(none)
+Plan: section 7 node "Slice, coslice and comma categories", absent.
+Files: Categories/Slice.v (the slice precategory C / x, its morphisms
+equal when their underlying morphisms are, the forgetful functor,
+isomorphisms in C / x as isomorphisms of C commuting with the maps to
+x, and C / x univalent when C is, by contracting the total space of
+isomorphisms out of an object), Categories/Coslice.v (the coslice
+precategory x / C and its forgetful functor), Categories/Comma.v (the
+comma precategory of two functors into a common category, its two
+projections and the natural transformation of the comma square; the
+arrow category as the comma of two identities). Sources: UniMath
+CategoryTheory.slicecat, coslicecat and CommaCategories at the
+ledger's pinned commit 5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94. Why:
+the next absent node in map order, its prerequisites (precategories,
+functors, isomorphisms, univalence) present.
 
 ## Batch log
 
