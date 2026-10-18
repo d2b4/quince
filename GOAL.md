@@ -15,7 +15,25 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-(none)
+- Node: section 10 "Divisibility, gcd and Bézout on the integers, from
+  the kernel's natural-number versions", absent.
+- Files: Algebra/Divisibility.v (divisibility in a commutative ring as
+  the existing `multiples_of` of `IdealGenerated`: reflexive,
+  transitive, closed under sums, negatives and multiples, preserved by
+  ring homomorphisms), NumberTheory/IntAbs.v (the natural absolute value
+  `int_abs` and its laws), NumberTheory/IntDivides.v (integer
+  divisibility agrees with the kernel's `NatDivides` on absolute values;
+  decidable; antisymmetric up to sign), NumberTheory/IntGcd.v (`int_gcd`
+  from `nat_gcd`: a common divisor divided by every common divisor,
+  commutative, non-negative, unique), NumberTheory/IntBezout.v
+  (`int_bezout` from `nat_bezout`, coprimality and Bézout, Gauss's
+  lemma, products of coprime divisors).
+- Sources: kernel `Spaces.Nat.Division` (`NatDivides`, `nat_gcd`,
+  `nat_bezout`; imported, not re-proved) at Coq-HoTT `fd31233`; Rocq
+  Stdlib 9.1.0 `ZArith.Znumtheory` for the statement list only.
+- Why: no defect or foundation gap is open, and every earlier node with
+  present prerequisites is present; this is the first absent node of
+  section 10 and section 9 is complete.
 
 ## Batch log
 

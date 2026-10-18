@@ -472,3 +472,8 @@ theories/Algebra/UASubalgebra.v
 theories/Algebra/UAFirstIso.v
 theories/Algebra/UASecondIso.v
 theories/Algebra/UAThirdIso.v
+theories/Algebra/Divisibility.v
+theories/NumberTheory/IntAbs.v
+theories/NumberTheory/IntDivides.v
+theories/NumberTheory/IntGcd.v
+theories/NumberTheory/IntBezout.v

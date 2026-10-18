@@ -557,6 +557,14 @@ are original: the fraction order a/b ≤ c/d iff a*d ≤ c*b follows the
 `Hierarchy/OrderedRing`, and every law is lifted from fractions
 through a Boolean encoding so that no Funext is assumed.
 
+`NumberTheory/` (2026-10-18) starts with the integers' divisibility,
+gcd and Bézout: `Algebra/Divisibility.v` gives the laws of the
+existing `multiples_of` in a commutative ring, and the four
+`NumberTheory/Int*` files reach the kernel's `Spaces.Nat.Division`
+(`NatDivides`, `nat_gcd`, `nat_bezout`, imported and not re-proved)
+through the natural absolute value, with Rocq Stdlib 9.1.0
+`ZArith.Znumtheory` as the statement list only.
+
 | Quince file | Lines | Note |
 | --- | --- | --- |
 | `theories/Smoke.v` | 18 | original |
@@ -725,3 +733,8 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Algebra/PolyDegree.v` | 131 | original (`deg_lt` degree bounds as vanishing coefficients, closure under sums, scalars, shifts, `deg_bound`, `pcoeff_mult_top`, `IsMonicDeg`, `pcoeff_mult_monic`; shapes from Mathlib `Polynomial.degree_lt_iff_coeff_zero`, `Polynomial.Monic`, `Polynomial.coeff_mul_degree_add_degree`) |
 | `theories/Algebra/PolyDivision.v` | 143 | original (`monic_mult_vanish`, `division_unique`, `ishprop_division`, `division` for every polynomial by a monic one, `pdiv`, `pmod`, `pdiv_pmod`, `deg_lt_pmod`; shapes from Mathlib `Polynomial.divByMonic`, `Polynomial.modByMonic`, `Polynomial.div_modByMonic_unique`) |
 | `theories/Algebra/FinQuotient.v` | 145 | original (`fin_join`, `fin_class`, `fin_quotient_ind_hprop`, `fin_quotient_lift`, `fin_quotient_rec` with its computation rule, `fin_merely_choice`: families of classes on `Fin n` by induction on `n`, without choice or Univalence; the shape of Coq-HoTT `Classes.theory.ua_quotient_algebra` `quotient_ind_prop_family_prod` and `Spaces.Finite.Finite` `finite_choice`) |
+| `theories/Algebra/Divisibility.v` | 128 | original (divisibility as the principal-ideal predicate `multiples_of` of `IdealGenerated`, no second definition: `multiples_of_trans`, zero and one, multiples, `multiples_of_plus`, `multiples_of_neg_iff`, `multiples_of_plus_cancel_l`, `multiples_of_neg_l`, `multiples_of_zero_l`, `multiples_of_ringhom`; statement list from Stdlib `Znumtheory`, generalised to a commutative ring) |
+| `theories/NumberTheory/IntAbs.v` | 108 | original (`int_abs : Int -> nat`, `int_abs_spec`, `int_abs_unit` with `int_abs_unit_mul`, `int_abs_eq` up to sign, `int_abs_mul`, `int_abs_nonneg`, `int_abs_pos`; statement list from Stdlib `Z.abs_nat`, `Zabs2Nat`) |
+| `theories/NumberTheory/IntDivides.v` | 102 | original (`multiples_of_iff_nat`: integer divisibility is the kernel's `NatDivides` on absolute values; `decidable_multiples_of_int` by computation, `multiples_of_antisym_int`, `multiples_of_int_abs_le`, `multiples_of_one_r_int`; statement list from Stdlib `Zdivide_dec`, `Zdivide_antisym`, `Zdivide_bounds`) |
+| `theories/NumberTheory/IntGcd.v` | 108 | original (`int_gcd` the kernel's `nat_gcd` of absolute values; `int_gcd_divides_l`, `int_gcd_divides_r`, `multiples_of_gcd`, commutativity, associativity, signs, zero and one, `int_gcd_zero_iff`, `int_gcd_unique`; statement list from Stdlib `Zis_gcd`, `Z.gcd_*`) |
+| `theories/NumberTheory/IntBezout.v` | 127 | original (`int_bezout` from the kernel's `nat_bezout`, computing; `int_coprime`, `int_coprime_iff_bezout`, Gauss's lemma `int_gauss`, `int_coprime_mult_divides`; statement list from Stdlib `Zis_gcd_bezout`, `rel_prime_bezout`, `Gauss`, `rel_prime_mult`) |
