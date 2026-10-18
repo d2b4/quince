@@ -15,20 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-Plan: section 5 node "The exponential as a power series: the series
-satisfies the four Analysis/Exp axioms, stated as one record", absent.
-Files: Analysis/ExpSeries.v (the coefficients 1/k! give bounded terms
-for every radius, by the ratio test; exps x is the sum of the series by
-Abel's lemma, absolutely convergent; exps 0 = 1), Analysis/ExpBinomial.v
-(the Cauchy coefficient of the series at x and y is (x + y)^n / n!, by
-induction through (n + 1) c (n + 1) = (x + y) c n), Analysis/ExpModel.v
-(exps (x + y) = exps x * exps y by Mertens' theorem; exps x ≥ 0; 1 + x ≤
-exps x by pairing terms for x ≥ -1 and positivity below; the record
-ExpModel of the four axioms, field by field, and its inhabitant). No
-ExcludedMiddle. Sources: original; Rocq Stdlib Exp_prop for the
-statement list only. Why: the next absent node in map order, its
-prerequisite power series (b) present. On landing, a dated backlog line
-records that retiring the Exp axioms is a separate decision.
+(none)
 
 ## Batch log
 
@@ -418,3 +405,11 @@ One line per landed batch: date, source, files, commit.
   limit by the mean value theorem, and the continuity and termwise
   derivative of a power series inside a radius; section 5 power series
   (b) present; no stuck proofs. Commit `dff4cd4`.
+- 2026-10-18: the exponential. Analysis/ExpSeries, ExpBinomial and
+  ExpModel: the series `exps` converges absolutely everywhere by the
+  ratio test and Abel's lemma, `exps (x + y) = exps x * exps y` by
+  Mertens' theorem and the binomial recursion of its Cauchy
+  coefficients, `1 + x ≤ exps x` by pairing terms; the record
+  `ExpModel` of the four Analysis/Exp axioms is inhabited by
+  `exp_series_model`; section 5 exponential present; no stuck proofs.
+  Commit `56a13a1`.
