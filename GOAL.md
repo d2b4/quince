@@ -348,3 +348,8 @@ One line per landed batch: date, source, files, commit.
   injective ring map preserving and reflecting both orders, and generic
   `dec_ring`, `dec_field`; section 2 linear arithmetic (a) present; no
   stuck proofs. Commit `a69bbee`.
+- 2026-10-17: original (Rocq Stdlib `micromega/RingMicromega`, `EnvRing`
+  for the shape), 2 new files (Numbers/LinearForm, LinearTerm): linear
+  forms over `Q` and their denotation through `of_Q`, the syntax
+  `LinTerm`, `lin_normalise` and its soundness; section 2 linear
+  arithmetic (b) present; no stuck proofs. Commit `4c2fb7a`.
