@@ -278,3 +278,8 @@ One line per landed batch: date, source, files, commit.
   MonotoneConvergence): `R_complete` constructively, `growing_cv`
   under `ExcludedMiddle`; section 5 completeness row present; no stuck
   proofs. Commit `b6ec763`.
+- 2026-10-17: original (Stdlib `Rtopology`, `Ranalysis1` statement
+  lists), 2 new files (Analysis/IntervalCover, ExtremeValue): under
+  `ExcludedMiddle`, `interval_cover` and the extreme value theorem;
+  section 5 mean-value row split, extreme values present; no stuck
+  proofs. Commit `83b076b`.
