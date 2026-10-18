@@ -391,6 +391,8 @@ theories/Categories/Preadditive.v
 theories/Categories/PreadditiveKernel.v
 theories/Categories/DirectSum.v
 theories/Categories/Additive.v
+theories/Categories/Abelian.v
+theories/Categories/AbelianKernel.v
 theories/Algebra/GroupHom.v
 theories/Algebra/Subgroup.v
 theories/Algebra/KernelImage.v
