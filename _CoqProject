@@ -368,3 +368,5 @@ theories/Categories/Comma.v
 theories/Categories/Monad.v
 theories/Categories/MonadAlgebra.v
 theories/Categories/Kleisli.v
+theories/Categories/Exponential.v
+theories/Categories/CartesianClosed.v
