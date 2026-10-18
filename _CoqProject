@@ -373,3 +373,8 @@ theories/Categories/CartesianClosed.v
 theories/Categories/Presheaf.v
 theories/Categories/Elements.v
 theories/Categories/Representable.v
+theories/Categories/Reflection.v
+theories/Categories/Coreflection.v
+theories/Categories/KanExtension.v
+theories/Categories/LanSets.v
+theories/Categories/RanSets.v
