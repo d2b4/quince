@@ -500,3 +500,9 @@ One line per landed batch: date, source, files, commit.
   Kleisli (`kleisli`, `kleisli_left`, `kleisli_right`,
   `kleisli_adjunction`, `kleisli_monad_mult`); section 7 monads row
   present; no stuck proofs. Commit `dc90846`.
+- 2026-10-18: exponentials. Exponential (`BinProducts`, `bp_map`,
+  `prod_functor`, `IsExponential`, `Exponential`, `exp_lam`, `exp_beta`,
+  `exp_eta`, `exp_lam_natural`, `iso_exponential`), CartesianClosed
+  (`exp_functor`, `exp_adjunction`, `exponential_of_adjunction`,
+  `CartesianClosed`, `cartesian_closed_hset`); section 7 exponentials
+  row present; no stuck proofs. Commit `c0d699e`.
