@@ -4,12 +4,15 @@
 theories/Analysis/CauchyComplete.v
 theories/Analysis/ChainRule.v
 theories/Analysis/Continuity.v
+theories/Analysis/DarbouxSums.v
 theories/Analysis/Derivatives.v
 theories/Analysis/Exp.v
 theories/Analysis/ExpDerivative.v
 theories/Analysis/ExtremeValue.v
 theories/Analysis/FunctionLimits.v
 theories/Analysis/GeometricSeries.v
+theories/Analysis/Integral.v
+theories/Analysis/IntegralContinuous.v
 theories/Analysis/IntervalCover.v
 theories/Analysis/LimitAlgebra.v
 theories/Analysis/LimitOrder.v

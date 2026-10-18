@@ -374,7 +374,12 @@ rule, Quince's through a quadratic bound on the error. `Analysis/UniformContinui
 Heine-Cantor on [a, b] under `ExcludedMiddle`, with Stdlib's
 `Rtopology.v` and `RiemannInt.v` (`Heine_cor2`) as statement lists
 only; Stdlib goes through compactness of [a, b], Quince through the
-supremum argument of `IntervalCover.v`. `Analysis/` (2026-10-17) stubs the exponential and the
+supremum argument of `IntervalCover.v`. `Analysis/DarbouxSums.v`,
+`Integral.v` and `IntegralContinuous.v` (2026-10-17) are the Darboux
+integral on [a, b] and the integrability of continuous functions, with
+Stdlib's `RiemannInt.v` as a statement list only; Stdlib integrates by
+step functions over either order of the endpoints, Quince by Darboux
+sums with `a ≤ b`. `Analysis/` (2026-10-17) stubs the exponential and the
 logarithm with six axioms, the textbook properties from which Rocq
 Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
 statistics line uses; the lemma names follow Stdlib's, nothing is
@@ -467,4 +472,7 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Analysis/ExpDerivative.v` | 111 | original (`(1 - h) (exp h - 1 - h) ≤ h * h` from `exp_ineq1_le` at `h` and `- h`; `derivable_pt_lim_exp` through `derivable_pt_lim_quadratic`, `continuity_exp`, `derivable_pt_lim_exp_comp`; Stdlib `Exp_prop` names, proof different: Stdlib differentiates the power series) |
 | `theories/Analysis/LnDerivative.v` | 127 | original (`(1 + t) (t - ln (1 + t)) ≤ t * t` from `ln_le_sub1` at `1 + t` and `/ (1 + t)`; `derivable_pt_lim_ln` for `x > 0` at `t = k / x`, `continuity_ln`, `derivable_pt_lim_ln_comp`; Stdlib `Rpower` names, proof different: Stdlib inverts the derivative of `exp`) |
 | `theories/Analysis/UniformContinuity.v` | 148 | original (`modulus_upto`, `uniform_continuity_ab`; `modulus_extend`, a modulus on [a, x] and a radius of continuity at `c` give one on [a, min b (c + d / 2)]; `Heine_cor2` under `ExcludedMiddle` by the supremum of the points with a modulus; Stdlib `Rtopology`, `RiemannInt` names, proof different: Stdlib uses compactness) |
+| `theories/Analysis/DarbouxSums.v` | 141 | original (`lower_sum`, `upper_sum` inductive over a partition with any bounding constant per piece; `upper_sum_ge_const`, `upper_sum_split` exact at a point, `lower_le_upper` by induction on the lower sum) |
+| `theories/Analysis/Integral.v` | 154 | original (`Riemann_integrable` as the Darboux criterion; `RiemannInt` by `completeness` on the lower sums, `RiemannInt_is_integral`, `RiemannInt_unique`, `RiemannInt_P_indep`, `RiemannInt_glb`, constants; Stdlib `RiemannInt` names, proof different: Stdlib uses step functions) |
+| `theories/Analysis/IntegralContinuous.v` | 140 | original (`equal_pieces`, constants `f x ± e` at the left end of each piece; `continuity_implies_RiemannInt` under `ExcludedMiddle` through `Heine_cor2` and `archimedes`; Stdlib `RiemannInt` name, proof different) |
 | `theories/Reals/Ring.v` | 180 | original (axiom-free since 2026-10-17: `Req` by decidable cases) |
