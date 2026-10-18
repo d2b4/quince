@@ -35,6 +35,9 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P316 (aicc-aic) | `theories/StatsBook/AiccAic.v` | 141 | 54 | reproved (stated as `Un_cv`; the limit from `Un_cv_inv_INR`, the shift and the limit algebra, no epsilon argument) |
 | P12 (bayes-rule) | `theories/StatsBook/BayesRule.v` | 22 | 28 | mechanical |
 | P4 (bayes-th) | `theories/StatsBook/BayesTh.v` | 63 | 61 | adapted (`joints` and `evidence` over the kernel's `list_map2`; `nth'` with bounds for `nth` with a default) |
+| P22 (bern-mean) | `theories/StatsBook/BernMean.v` | 13 | 19 | mechanical |
+| P96 (bern-pmf) | `theories/StatsBook/BernPmf.v` | 13 | 20 | mechanical |
+| P301 (bern-var) | `theories/StatsBook/BernVar.v` | 13 | 20 | mechanical |
 | P303 (bern-varrange) | `theories/StatsBook/BernVarrange.v` | 31 | 113 | adapted |
 | P28 (beta-mome) | `theories/StatsBook/BetaMome.v` | 59 | 58 | adapted (positivity facts as section lets; two theorems for the pair) |
 | P163 (bf-trans) | `theories/StatsBook/BfTrans.v` | 21 | 27 | mechanical |
@@ -54,6 +57,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P472 (corr-ind) | `theories/StatsBook/CorrInd.v` | 18 | 28 | mechanical |
 | P300 (corr-range) | `theories/StatsBook/CorrRange.v` | 16 | 66 | adapted |
 | P299 (corrsamp-z) | `theories/StatsBook/CorrZ.v` | 26 | 35 | mechanical |
+| P140 (duni-pmf) | `theories/StatsBook/DuniPmf.v` | 15 | 54 | adapted (the shared `duni_mean` and the sum of the first naturals moved here from the Stdlib `StatsLibDUni.v`; `Rlt_0_2` before `field_lra`) |
 | P21 (dmi-jce) | `theories/StatsBook/DmiJce.v` | 17 | 31 | adapted |
 | P19 (dmi-mce) | `theories/StatsBook/DmiMce.v` | 17 | 27 | mechanical |
 | P20 (dmi-mje) | `theories/StatsBook/DmiMje.v` | 16 | 24 | mechanical |
@@ -104,6 +108,8 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | (shared library) | `theories/StatsBook/StatsLibList.v` | 163 | 104 | adapted (`mean`, `sse`, the centred sum, the shift and mean decompositions, the one-way ANOVA sums of squares; sums are `Combinatorics/ListSum`'s `list_sum`) |
 | (shared library) | `theories/StatsBook/StatsLibRange.v` | 71 | 125 | adapted (`range_mean`, `range_sse`, the centred sum, the shift and mean decompositions, the double range-sum laws; for the Stdlib `StatsLibSum.v` and the list lemmas of `StatsLib.v`) |
 | (shared library) | `theories/StatsBook/Anova2Means.v` | 65 | 94 | reproved (the cell, row, column and grand means of indexed data and the four mean identities; for the Stdlib `StatsLibANOVA.v`) |
+| (shared library) | `theories/StatsBook/StatsLibPMF.v` | 115 | 114 | adapted (`E_disc`, `Var_disc` over `Reals/Sum`'s `sum_f_R0`; the variance centred by linearity) |
+| (shared library) | `theories/StatsBook/StatsLibBern.v` | 32 | 46 | adapted (`bern_pmf` over `Reals/Pow`, `H_bern` over `Analysis/Ln`, computing examples) |
 | P130 (var-add) | `theories/StatsBook/VarAdd.v` | 17 | 26 | adapted |
 | P124 (var-const) | `theories/StatsBook/VarConst.v` | 14 | 23 | mechanical |
 | P126 (var-inv) | `theories/StatsBook/VarInv.v` | 14 | 23 | mechanical |

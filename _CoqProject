@@ -213,3 +213,9 @@ theories/StatsBook/StatsLibRange.v
 theories/StatsBook/Anova2Means.v
 theories/StatsBook/Anova2Pss.v
 theories/StatsBook/Anova2Fme.v
+theories/StatsBook/StatsLibPMF.v
+theories/StatsBook/StatsLibBern.v
+theories/StatsBook/BernPmf.v
+theories/StatsBook/BernMean.v
+theories/StatsBook/BernVar.v
+theories/StatsBook/DuniPmf.v
