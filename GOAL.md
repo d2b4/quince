@@ -214,3 +214,9 @@ One line per landed batch: date, source, files, commit.
   inequality, the uniform maximises entropy; concept-map section 6
   entropy node split into two, first row present; no stuck proofs.
   Commit `342619d`.
+- 2026-10-17: original (Stdlib `Rlimit`, `Ranalysis1` statement
+  lists), 2 new files (Analysis/FunctionLimits, Continuity): punctured
+  neighbourhoods, limits of functions and their algebra, uniqueness,
+  continuity, composition, sequential continuity; section 5
+  derivatives node split into three, first row present; no stuck
+  proofs. Commit `05ab22c`.
