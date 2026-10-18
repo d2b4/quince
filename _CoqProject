@@ -13,8 +13,10 @@ theories/Analysis/IntervalCover.v
 theories/Analysis/LimitAlgebra.v
 theories/Analysis/LimitOrder.v
 theories/Analysis/Ln.v
+theories/Analysis/MeanValue.v
 theories/Analysis/MonotoneConvergence.v
 theories/Analysis/PowLimit.v
+theories/Analysis/Rolle.v
 theories/Analysis/Rpower.v
 theories/Analysis/Sequences.v
 theories/Analysis/Series.v
