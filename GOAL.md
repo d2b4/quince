@@ -15,25 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-Plan: section 7 node "Equivalences of categories (b): isomorphisms of
-precategories; under Univalence, paths between precategories are
-isomorphisms, and between univalent categories adjoint equivalences are
-paths", absent; (a) present. Files: Categories/CategoryIso.v (the
-record of an isomorphism of precategories, fully faithful and an
-equivalence on objects; the identity; an isomorphism is an adjoint
-equivalence through the splitting of essential surjectivity; between
-univalent categories an adjoint equivalence is an isomorphism, the
-unit and counit giving paths on objects), Categories/CategoryEquality.v
-(under Univalence the total space of isomorphisms out of a precategory
-is contractible, as a nested sigma type of based equivalence, path and
-homotopy spaces and an inhabited proposition; so paths between
-precategories are isomorphisms; between univalent categories paths are
-those of the underlying precategories, an adjoint equivalence gives a
-path whose isomorphism has the given functor, and a path gives an
-adjoint equivalence). Sources: UniMath CategoryTheory.catiso,
-CategoryEquality and Equivalences.Core at the ledger's pinned commit
-5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94. Why: the next absent node in
-map order, its prerequisite (a) present.
+(none)
 
 ## Batch log
 
@@ -499,3 +481,10 @@ One line per landed batch: date, source, files, commit.
   surjective) and EquivalenceFromFF (`ishprop_preimage`, `rad`,
   `ff_essentially_surjective_adj_equivalence`); section 7 equivalences
   (a) present, (b) absent; no stuck proofs. Commit `5f32009`.
+- 2026-10-18: equivalences of categories (b). UniMath catiso and
+  CategoryEquality at 5ed6c6b: Categories/CategoryIso (`Catiso`, an
+  isomorphism an adjoint equivalence, the converse between univalent
+  categories) and CategoryEquality (under Univalence, the total space
+  of isomorphisms contractible, `equiv_path_catiso`,
+  `equiv_univalent_path_catiso`, `adj_equivalence_path`); section 7
+  equivalences present; no stuck proofs. Commit `fe5ddfd`.
