@@ -45,3 +45,6 @@ maintain status columns.
   lemmas from the model, is a separate decision not taken here: it
   changes the trust base of every file that imports `Analysis/Exp` and
   should be made together with the logarithm row of section 5.
+- 2026-10-18: `Analysis/LnModel.v` gives the matching model of the two
+  `Analysis/Ln` axioms over `exp_series_model` (`ln_series_model`), so
+  both stubs now have a model; retiring them remains the decision above.

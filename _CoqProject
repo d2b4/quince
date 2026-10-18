@@ -35,6 +35,7 @@ theories/Analysis/LimitAlgebra.v
 theories/Analysis/LimitOrder.v
 theories/Analysis/Ln.v
 theories/Analysis/LnDerivative.v
+theories/Analysis/LnModel.v
 theories/Analysis/MeanValue.v
 theories/Analysis/MonotoneConvergence.v
 theories/Analysis/MonotoneInverse.v
