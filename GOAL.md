@@ -371,3 +371,9 @@ One line per landed batch: date, source, files, commit.
   computation, `IsMetricTree` with tree induction, the naturals as a
   metric tree; section 4 graphs present; no stuck proofs. Commit
   `60c8bcd`.
+- 2026-10-18: Kuratowski-finite types and subtypes (Combinatorics/FinArith,
+  KFiniteTypes, KFiniteDecidable, KFiniteSubtypes): the Fin sum, product
+  and sigma equivalences, `KFinStruct` and `IsKFinite` with their
+  closure, K-finite with decidable paths is `Finite` (its `fcard`
+  computes), finite choice over `Fin n`, K-finite singletons and unions;
+  section 4 K-finite node present; no stuck proofs. Commit `08e41c4`.
