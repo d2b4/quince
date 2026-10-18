@@ -513,3 +513,11 @@ One line per landed batch: date, source, files, commit.
   (`IsUniversal`, `Representation`, `rep_map`, `universal_initial`,
   `representation_iso`, `iso_representation`, `yoneda_representation`);
   section 7 presheaves row present; no stuck proofs. Commit `be02b1b`.
+- 2026-10-18: Kan extensions. Reflection (`Reflection`, `refl_map`,
+  `iso_reflection`, `reflection_of_adjunction`, `reflections_adjunction`),
+  Coreflection (the duals), KanExtension (`precompose`, `LeftKan`,
+  `RightKan`, `lan_map`, `ran_map`, `iso_lan`, `iso_ran`,
+  `global_lan_adjunction`, `global_ran_adjunction`), LanSets
+  (`lan_sets`, by a set quotient), RanSets (`ran_sets`, by compatible
+  families); section 7 Kan extensions row present; no stuck proofs.
+  Commit `0b412df`.
