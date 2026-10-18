@@ -316,3 +316,7 @@ One line per landed batch: date, source, files, commit.
   / x` for `x > 0`, continuity, the chain-rule forms, from the stub
   axioms alone; section 5 row present; no stuck proofs. Commit
   `72fa691`.
+- 2026-10-17: original (Stdlib `Rtopology`, `RiemannInt` statement
+  lists), 1 new file (Analysis/UniformContinuity): `Heine_cor2` under
+  `ExcludedMiddle` by `IntervalCover`'s supremum argument with moduli;
+  section 5 integration (a) present; no stuck proofs. Commit `af7c855`.
