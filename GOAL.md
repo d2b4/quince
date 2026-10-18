@@ -259,3 +259,7 @@ One line per landed batch: date, source, files, commit.
   cuts, cotransitivity, monotone addition, positive and non-negative
   products, the Archimedean property; section 2 row (c) present; no
   stuck proofs. Commit `65cfe70`.
+- 2026-10-17: original (HoTT Book 11.2 statements), 2 new files
+  (Numbers/CutsInv, CutsInvLaw): `cut_inv_pos` and the product with
+  it is one, constructively; section 2 row (d) split, (d1) present;
+  no stuck proofs. Commit `d1caed6`.
