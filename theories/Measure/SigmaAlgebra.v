@@ -8,9 +8,10 @@
     [MeasurableSpace] bundles a carrier with its measurable subsets.
     From the laws: the whole space is measurable, under Funext so is
     the complement of a measurable subset, and under Univalence so are
-    binary unions and any subset with the same members as a measurable
-    one. Under [ExcludedMiddle] countable and binary intersections and
-    differences of measurable subsets are measurable. Every type carries
+    binary unions, the unions of the sequences [U, V, ⊥, ⊥, ...], and
+    any subset with the same members as a measurable one. Under
+    [ExcludedMiddle] countable and binary intersections and differences
+    of measurable subsets are measurable. Every type carries
     the discrete σ-algebra, in which every subset is measurable.
 
     Original; Folland, *Real Analysis*, section 1.2, for the statements.
@@ -68,6 +69,19 @@ Definition seq_two {X : Type} (U V : X -> HProp) (n : nat) : X -> HProp
 
 Example seq_two_one {X : Type} (U V : X -> HProp) : seq_two U V 1 = V := idpath.
 
+Lemma path_sup_seq_two `{Univalence} {X : Type} (U V : X -> HProp)
+  : sup (seq_two U V) = U ⊔ V.
+Proof.
+  apply path_subset.
+  - apply subset_sup_least. intros [|[|n]] x w; cbn in w.
+    + exact (tr (inl w)).
+    + exact (tr (inr w)).
+    + destruct w.
+  - intros x w. strip_truncations. destruct w as [u|v].
+    + exact (tr (0%nat; u)).
+    + exact (tr (1%nat; v)).
+Qed.
+
 (** The intersection of a sequence of subsets. *)
 Definition inf_seq `{Funext} {X : Type} (U : nat -> X -> HProp) : X -> HProp
   := fun x => Build_HProp (forall n, U n x).
@@ -85,6 +99,11 @@ Section Laws.
     - intros _. exact tt.
   Qed.
 
+  Lemma measurable_seq_two (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
+    (n : nat)
+    : is_measurable (seq_two U V n).
+  Proof. destruct n as [|[|n]]; [exact mU | exact mV | exact measurable_bot]. Qed.
+
   Lemma measurable_compl `{Funext} (U : X -> HProp) (mU : is_measurable U)
     : is_measurable (complement U).
   Proof. exact (measurable_complement_of U _ mU (fun x => (idmap, idmap))). Qed.
@@ -99,15 +118,8 @@ Section Laws.
   Lemma measurable_join (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
     : is_measurable (U ⊔ V).
   Proof.
-    refine (measurable_ext (sup (seq_two U V)) _ _ _ _).
-    - apply subset_sup_least. intros [|[|n]] x w; cbn in w.
-      + exact (tr (inl w)).
-      + exact (tr (inr w)).
-      + destruct w.
-    - intros x w. strip_truncations. destruct w as [u|v].
-      + exact (tr (0%nat; u)).
-      + exact (tr (1%nat; v)).
-    - apply measurable_sup. intros [|[|n]]; [exact mU | exact mV | exact measurable_bot].
+    rewrite <- path_sup_seq_two.
+    exact (measurable_sup _ (measurable_seq_two U V mU mV)).
   Qed.
 
   (** * 3. Intersections and differences, under excluded middle *)

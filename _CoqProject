@@ -544,3 +544,6 @@ theories/Measure/SigmaAlgebra.v
 theories/Measure/SigmaGenerated.v
 theories/Measure/MeasurableMap.v
 theories/Measure/Borel.v
+theories/Measure/FiniteMeasure.v
+theories/Measure/MeasureMonotone.v
+theories/Measure/MeasureContinuity.v
