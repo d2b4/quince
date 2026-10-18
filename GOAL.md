@@ -226,3 +226,10 @@ One line per landed batch: date, source, files, commit.
   from derivability, the chain rule through the Caratheodory slope,
   powers; section 5 second derivatives row present; no stuck proofs.
   Commit `b0fb500`.
+- 2026-10-17: UniMath, 4 new files and the `Categories/` layer
+  (Categories/Category, Functor, NaturalTransformation,
+  FunctorCategory): operation classes `Hom`, `CatId`, `CatComp`,
+  `IsPreCategory`, the record `PreCategory`, functors, natural
+  transformations with `path_nattrans`, whiskering, the functor
+  precategory; section 7 first node split into two, first row present;
+  no stuck proofs. Commit `b5a067f`.
