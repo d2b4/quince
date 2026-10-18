@@ -382,3 +382,4 @@ theories/Categories/Monoidal.v
 theories/Categories/CartesianMonoidal.v
 theories/Categories/MonoidalFunctor.v
 theories/Categories/MonoidalNat.v
+theories/Categories/MonoidalCoherence.v
