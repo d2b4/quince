@@ -533,3 +533,9 @@ One line per landed batch: date, source, files, commit.
   `comp_strong_monoidal`), MonoidalNat (`IsMonoidalNat`,
   `ismonoidalnat_id`, `ismonoidalnat_comp`); section 7 monoidal (b) row
   present; no stuck proofs. Commit `fb811be`.
+- 2026-10-18: monoidal categories (c). MonoidalCoherence
+  (`lwhisker_unit_faithful`, `rwhisker_unit_faithful`,
+  `triangle_lunitor`, `triangle_runitor`, `lunitor_unit_tensor`,
+  Kelly's `unitors_coincide` and `unitors_inv_coincide`, `triangle_inv`,
+  `triangle_lunitor_inv`, `pentagon_inv`); section 7 monoidal (c) row
+  present; no stuck proofs. Commit `bc11b97`.
