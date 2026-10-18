@@ -15,7 +15,27 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-(none)
+Plan: section 9 node "Polynomials over a commutative ring: the
+polynomial ring, evaluation, degree, division by a monic polynomial",
+absent. Files (all original): Algebra/PolyList.v (coefficient lists,
+lowest degree first; their coefficients, sums, negatives, scalar
+multiples, shift by the variable and Horner products, with the
+coefficients of each), Algebra/PolyCongruence.v (lists with the same
+coefficients have sums and products with the same coefficients),
+Algebra/Polynomial.v (polynomials as the set quotient of lists by
+equality of coefficients; the operations, the abelian group, constants
+and the variable, and the Horner identity), Algebra/PolyRing.v (the
+commutative ring of polynomials; constants a ring homomorphism),
+Algebra/PolyEval.v (evaluation at an element, a ring homomorphism
+sending the variable to the element), Algebra/PolyDegree.v (degree
+bounds as vanishing of coefficients from an index on; sums, scalars,
+shifts and products; monic polynomials and the leading coefficient of
+a product by one), Algebra/PolyDivision.v (division by a monic
+polynomial: quotient and remainder of degree below it exist and are
+unique). Sources: none to port; Mathlib `Polynomial`, `Polynomial.eval`,
+`Polynomial.degree`, `Polynomial.modByMonic` for the statement shapes.
+Why: the next absent node in map order; its prerequisite, commutative
+rings, is present.
 
 ## Batch log
 

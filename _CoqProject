@@ -445,3 +445,10 @@ theories/Algebra/FreeModuleRec.v
 theories/Algebra/Matrix.v
 theories/Algebra/MatrixRing.v
 theories/Algebra/MatrixTranspose.v
+theories/Algebra/PolyList.v
+theories/Algebra/PolyCongruence.v
+theories/Algebra/Polynomial.v
+theories/Algebra/PolyRing.v
+theories/Algebra/PolyEval.v
+theories/Algebra/PolyDegree.v
+theories/Algebra/PolyDivision.v
