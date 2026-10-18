@@ -392,3 +392,7 @@ theories/Algebra/QuotientGroup.v
 theories/Algebra/FirstIsomorphism.v
 theories/Algebra/SecondIsomorphism.v
 theories/Algebra/ThirdIsomorphism.v
+theories/Algebra/LeftCoset.v
+theories/Algebra/Lagrange.v
+theories/Algebra/GroupAction.v
+theories/Algebra/OrbitStabiliser.v
