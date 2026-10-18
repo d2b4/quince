@@ -506,3 +506,10 @@ One line per landed batch: date, source, files, commit.
   (`exp_functor`, `exp_adjunction`, `exponential_of_adjunction`,
   `CartesianClosed`, `cartesian_closed_hset`); section 7 exponentials
   row present; no stuck proofs. Commit `c0d699e`.
+- 2026-10-18: presheaves. Presheaf (`presheaf_precategory`,
+  `constant_presheaf`, `isterminal_presheaf`, `binproduct_presheaf`,
+  `iso_functor_hset_pointwise`), Elements (`elements`, `elements_forget`,
+  `elements_reflect_iso`, `elements_on_nattrans`), Representable
+  (`IsUniversal`, `Representation`, `rep_map`, `universal_initial`,
+  `representation_iso`, `iso_representation`, `yoneda_representation`);
+  section 7 presheaves row present; no stuck proofs. Commit `be02b1b`.
