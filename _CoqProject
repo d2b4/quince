@@ -396,3 +396,7 @@ theories/Algebra/LeftCoset.v
 theories/Algebra/Lagrange.v
 theories/Algebra/GroupAction.v
 theories/Algebra/OrbitStabiliser.v
+theories/Algebra/SymmetricGroup.v
+theories/Algebra/Transpositions.v
+theories/Algebra/PairSums.v
+theories/Algebra/Sign.v
