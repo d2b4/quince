@@ -2,7 +2,8 @@
     sums and scalar multiples: if [f] and [g] have improper integrals
     [l] and [m], then [f + g] has [l + m] and [k f] has [k l]; past the
     larger of the two bounds, each integral over [[A, B]] is within
-    [eps / 2] of its limit.
+    [eps / 2] of its limit. A function below another has the smaller
+    improper integral.
 
     Original; the whole-line counterparts of Analysis/Improper's
     lemmas over [[a, ∞)].
@@ -10,10 +11,11 @@
     Contents:
     1. Pointwise equality
     2. Sums and scalars
+    3. Order
 
     Layer: Analysis.
     Dependencies: Sequences, LimitAlgebra, UniformContinuity, Integral,
-    IntegralLinear, ImproperLine; Reals Axioms, Ring, Order,
+    IntegralLinear, Improper, ImproperLine; Reals Axioms, Ring, Order,
     Inequalities, Abs, Dist, MinMax; Hierarchy Operations, Notations;
     HoTT Basics, Types, Truncations.
 
@@ -23,7 +25,7 @@ From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist MinMax.
 From Quince.Analysis Require Import Sequences LimitAlgebra UniformContinuity Integral IntegralLinear
-  ImproperLine.
+  Improper ImproperLine.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Pointwise equality *)
@@ -75,6 +77,29 @@ Proof.
   rewrite (RiemannInt_scal k f A B (pf A B AB) pr), Rdist_mult_l.
   exact (Rmult_bound_lt _ _ _ _ hk (Rlt_le_incl _ _ (Rlt_plus_pos _ _ Rlt_0_1)) (Rdist_pos _ _)
            (h A B _ hA hB)).
+Qed.
+
+(** * 3. Order *)
+
+Lemma improper_le (f g : R -> R) (l m : R) (hfg : forall y, f y ≤ g y)
+  : is_improper f l -> is_improper g m -> l ≤ m.
+Proof.
+  intros [pf hl] [pg hm].
+  destruct (Rle_lt_dec l m) as [p | p]; [exact p |].
+  pose proof (Rhalf_pos _ (Rlt_minus_pos _ _ p)) as he.
+  refine (Empty_rec (Trunc_rec _ (hl _ he))). intros [K1 h1].
+  refine (Trunc_rec _ (hm _ he)). intros [K2 h2].
+  set (K := past 0 K1 K2).
+  assert (AB : - K ≤ K).
+  { exact (Rle_trans _ _ _ (Ropp_le_0 _ (past_a 0 K1 K2)) (past_a 0 K1 K2)). }
+  pose proof (fst (Rdist_lt_bounds _ _ _ (h1 _ _ (pf _ _ AB)
+                (Ropp_le_contravar _ _ (past_1 0 K1 K2)) (past_1 0 K1 K2)))) as h1'.
+  pose proof (snd (Rdist_lt_bounds _ _ _ (h2 _ _ (pg _ _ AB)
+                (Ropp_le_contravar _ _ (past_2 0 K1 K2)) (past_2 0 K1 K2)))) as h2'.
+  pose proof (RiemannInt_le f g _ _ (pf _ _ AB) (pg _ _ AB) (fun y _ _ => hfg y)) as hle.
+  refine (Rlt_irrefl _ (Rlt_le_trans _ _ _ (Rlt_trans _ _ _ h2' _) hle)).
+  refine (Rlt_rewrite_l (x := l - (l - m) / 2) _ h1').
+  pose proof Rlt_0_2 as p2. field_paths. exact (Rlt_Req_neq' _ p2).
 Qed.
 
 Example improper_scal_zero (f : R -> R) (l : R) (h : is_improper f l)

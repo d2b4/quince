@@ -444,7 +444,8 @@ statements. `Analysis/ImproperAlgebra.v` and `Probability/DiffEntropy.v`
 (2026-10-18) are original, with Cover and Thomas, *Elements of
 Information Theory*, chapter 8, as a statement list only. `Analysis/ImproperSubstitution.v`, `GaussianTail.v` and
 `Probability/NormalDensity.v`, `NormalEntropy.v` (2026-10-18) are
-original, with the same statement list for the normal entropy. `Analysis/` (2026-10-17) stubs the exponential and the
+original, with the same statement list for the normal entropy. `Probability/DensityKL.v` (2026-10-18) is original, with the same
+statement list. `Analysis/` (2026-10-17) stubs the exponential and the
 logarithm with six axioms, the textbook properties from which Rocq
 Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
 statistics line uses; the lemma names follow Stdlib's, nothing is
@@ -603,10 +604,11 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Probability/Density.v` | 112 | original (`Density`, `is_cdf`, `cdf_unique`, `cdf_increment`, `cdf_mono`, `is_expectation`, `expectation_unique`, `is_mean`, `is_variance`, `variance_unique`) |
 | `theories/Probability/UniformDensity.v` | 205 | original (`unif`, `unif_total`, `uniform`, `unif_cdf`, `uniform_cdf`, `uniform_mean`, `uniform_variance`) |
 | `theories/Probability/ExponentialDensity.v` | 183 | original (`expo`, `expo_total`, `exponential`, `expo_cdf`, `exponential_cdf`, `decay_lim`, `moment_from`, `exponential_mean`, `exponential_variance`) |
-| `theories/Analysis/ImproperAlgebra.v` | 81 | original (`improper_ext`, `improper_plus`, `improper_scal`: the whole-line counterparts of `Analysis/Improper`'s lemmas) |
+| `theories/Analysis/ImproperAlgebra.v` | 106 | original (`improper_ext`, `improper_plus`, `improper_scal`, `improper_le`: the whole-line counterparts of `Analysis/Improper`'s lemmas) |
 | `theories/Probability/DiffEntropy.v` | 118 | original; Cover and Thomas, *Elements of Information Theory*, chapter 8, statements only (`xlogx`, `xlogx_nonpos`, `xlogx_pos`, `is_diff_entropy`, `diff_entropy_unique`, `uniform_entropy`, `expo_entropy_integrand`, `exponential_entropy`) |
 | `theories/Analysis/ImproperSubstitution.v` | 150 | original (`vanishes`, `vanishes_ext`, `vanishes_scal`, `Rabs_affine_ge`, `vanishes_affine`, `derivable_affine`, `affine_le`, `affine_ge`, `improper_affine` by `RiemannInt_substitution_le`, `improper_derivative_vanishing`) |
 | `theories/Analysis/GaussianTail.v` | 85 | original (`gauss_pos`, `gauss_mul_le`, `abs_gauss_bound`, `abs_gauss_tail`, `id_gauss_vanishes`, `gauss_vanishes`) |
 | `theories/Probability/NormalDensity.v` | 178 | original (`normal_scale`, `normal`, `normal_formula`, `normal_total` from `gaussian_integral`, `normal_density`, `derivable_normal`, `normal_tail_vanishes`, `normal_moment_vanishes`, `normal_mean`, `normal_variance`) |
 | `theories/Probability/NormalEntropy.v` | 71 | original; Cover and Thomas, *Elements of Information Theory*, chapter 8, statement only (`normal_entropy_integrand`, `normal_entropy_value`, `normal_entropy`) |
+| `theories/Probability/DensityKL.v` | 125 | original; Cover and Thomas, *Elements of Information Theory*, chapter 8, statements only (`kl_integrand`, `is_kl`, `kl_unique`, `kl_self`, `kl_integrand_ge`, `kl_nonneg`, `exponential_kl_integrand`, `exponential_kl`) |
 | `theories/Reals/Ring.v` | 180 | original (axiom-free since 2026-10-17: `Req` by decidable cases) |

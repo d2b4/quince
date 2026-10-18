@@ -81,6 +81,7 @@ theories/Probability/ExponentialDensity.v
 theories/Probability/DiffEntropy.v
 theories/Probability/NormalDensity.v
 theories/Probability/NormalEntropy.v
+theories/Probability/DensityKL.v
 theories/Combinatorics/Binomial.v
 theories/Combinatorics/BoundedSearch.v
 theories/Combinatorics/Counting.v
