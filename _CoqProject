@@ -1,6 +1,7 @@
 -Q theories Quince
 -arg -noinit
 -arg -indices-matter
+theories/Analysis/CauchyComplete.v
 theories/Analysis/ChainRule.v
 theories/Analysis/Continuity.v
 theories/Analysis/Derivatives.v
@@ -10,6 +11,7 @@ theories/Analysis/GeometricSeries.v
 theories/Analysis/LimitAlgebra.v
 theories/Analysis/LimitOrder.v
 theories/Analysis/Ln.v
+theories/Analysis/MonotoneConvergence.v
 theories/Analysis/PowLimit.v
 theories/Analysis/Rpower.v
 theories/Analysis/Sequences.v

@@ -343,7 +343,10 @@ of functions at a point and continuity, with Stdlib's `Rlimit.v` and
 `Ranalysis1.v` as statement lists only; `Analysis/Derivatives.v` and
 `ChainRule.v` (2026-10-17) are derivatives at a point, with Stdlib's
 `Ranalysis1.v`, `Ranalysis2.v` and `Rderiv.v` as statement lists
-only. `Analysis/` (2026-10-17) stubs the exponential and the
+only; `Analysis/CauchyComplete.v` and `MonotoneConvergence.v`
+(2026-10-17) are Cauchy completeness and monotone convergence from the
+completeness axiom, with Stdlib's `Rseries.v`, `SeqProp.v` and
+`Rcomplete.v` as statement lists only. `Analysis/` (2026-10-17) stubs the exponential and the
 logarithm with six axioms, the textbook properties from which Rocq
 Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
 statistics line uses; the lemma names follow Stdlib's, nothing is
@@ -427,4 +430,6 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Analysis/Continuity.v` | 105 | original (`continuity_pt` as the limit at the value, as in Stdlib; the full-neighbourhood form by `R_decidable_paths`; the algebra, `continuity_pt_comp`, `continuity_seq`; Stdlib `Ranalysis1` names) |
 | `theories/Analysis/Derivatives.v` | 150 | original (`derivable_pt_lim` as `limit_pt` of the difference quotient at 0; `limit_ext_off`, `limit_shift`; extensionality, uniqueness, constants, identity, sums, opposites, differences, scalars, continuity from derivability, Leibniz's rule; Stdlib `Ranalysis1` names) |
 | `theories/Analysis/ChainRule.v` | 116 | original (`limit_comp_cont`; the Caratheodory `slope` by `R_decidable_paths`, its continuity and factorisation; `derivable_pt_lim_comp`, `derivable_pt_lim_pow`) |
+| `theories/Analysis/CauchyComplete.v` | 82 | original (`Cauchy_crit`; `R_complete` from the completeness axiom applied to the reals eventually below the sequence, constructively) |
+| `theories/Analysis/MonotoneConvergence.v` | 64 | original (`Un_growing`, `EUn`, `growing_cv` under `ExcludedMiddle` as a section hypothesis, the statement implying LPO) |
 | `theories/Reals/Ring.v` | 180 | original (axiom-free since 2026-10-17: `Req` by decidable cases) |
