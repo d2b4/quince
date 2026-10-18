@@ -41,6 +41,13 @@ Definition zmod (n : Int) : Type := qr_carrier (multiples_of n).
 
 Definition zmod_class (n x : Int) : zmod n := qr_class (multiples_of n) x.
 
+(** The operations, named on [zmod n] so that inference finds them. *)
+Global Instance plus_zmod (n : Int) : Plus (zmod n) := plus_qr (multiples_of n).
+Global Instance mult_zmod (n : Int) : Mult (zmod n) := mult_qr (multiples_of n).
+Global Instance zero_zmod (n : Int) : Zero (zmod n) := zero_qr (multiples_of n).
+Global Instance one_zmod (n : Int) : One (zmod n) := one_qr (multiples_of n).
+Global Instance neg_zmod (n : Int) : Neg (zmod n) := neg_qr (multiples_of n).
+
 Global Instance iscommutativering_zmod (n : Int) : IsCommutativeRing (zmod n)
   := iscommutativering_qr (multiples_of n).
 

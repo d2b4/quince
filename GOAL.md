@@ -15,7 +15,20 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-(none)
+- Node: section 10 "Fermat's little theorem, Euler's theorem and the
+  totient (b): Wilson's theorem", absent.
+- Files: Combinatorics/ListNoDup.v (lists without repetition, invariant
+  under permutation and selection), Algebra/InversePairs.v (a list
+  without repetition, closed under an involutive inverse with no fixed
+  point, has product one), NumberTheory/Wilson.v (the nonzero residues
+  modulo a prime, the self-inverse ones are `1` and `-1`, and
+  `(p - 1)! ≡ -1 (mod p)`).
+- Sources: original (Wilson's theorem, proved by Lagrange 1771, by
+  pairing each residue with its inverse); Mathlib `ZMod.wilsons_lemma`
+  and Rocq Stdlib's `Lists.Permutation` (`NoDup`) for the statement list
+  only.
+- Why: the next absent node of section 10; row (a) landed in the
+  previous batch.
 
 ## Batch log
 

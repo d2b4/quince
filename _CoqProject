@@ -489,3 +489,7 @@ theories/NumberTheory/IntResidue.v
 theories/NumberTheory/IntModFinite.v
 theories/NumberTheory/Totient.v
 theories/NumberTheory/Euler.v
+theories/Combinatorics/ListNoDup.v
+theories/Algebra/InversePairs.v
+theories/NumberTheory/WilsonResidues.v
+theories/NumberTheory/Wilson.v
