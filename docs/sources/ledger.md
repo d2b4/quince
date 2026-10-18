@@ -382,7 +382,12 @@ step functions over either order of the endpoints, Quince by Darboux
 sums with `a ≤ b`. `Analysis/DarbouxAlgebra.v`, `DarbouxPlus.v`,
 `IntegralLinear.v` and `IntegralAdditive.v` (2026-10-17) are the
 linearity, monotonicity, bounds and additivity of that integral, with
-the same Stdlib file as a statement list only. `Analysis/` (2026-10-17) stubs the exponential and the
+the same Stdlib file as a statement list only. `Analysis/IntegralDerivative.v`,
+`Primitive.v` and `FTC.v` (2026-10-17) are the two forms of the
+fundamental theorem of calculus, with the same Stdlib file as a
+statement list only; Stdlib's `FTC_Riemann` asks for a continuously
+differentiable function, Quince's for a derivative on [a, b] and an
+integrable `f`. `Analysis/` (2026-10-17) stubs the exponential and the
 logarithm with six axioms, the textbook properties from which Rocq
 Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
 statistics line uses; the lemma names follow Stdlib's, nothing is
@@ -482,4 +487,7 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Analysis/DarbouxPlus.v` | 70 | original (`lower_sum_shift`; `lower_sum_plus` over two partitions by splitting one at the points of the other; `upper_sum_plus` by negation) |
 | `theories/Analysis/IntegralLinear.v` | 197 | original (`approx`, `squeezed`, `squeeze_integrable`, `RiemannInt_squeeze`; sums, scalars by sign, opposites, differences, `RiemannInt_le`, `RiemannInt_bounds`; Stdlib `RiemannInt_P10`, `P13`, `P19` statements, proof different) |
 | `theories/Analysis/IntegralAdditive.v` | 113 | original (`squeezed_concat`, `Riemann_integrable_concat`, `split_pair`, `Riemann_integrable_sub_l`, `_sub_r`, `RiemannInt_Chasles`; Stdlib `RiemannInt_P22`, `P23`, `P24`, `P26` statements, proof different) |
+| `theories/Analysis/IntegralDerivative.v` | 121 | original (`bounds_to_abs`, `interval_dist`, `integral_near_const`; `increments_integral`, `increment_bound` on both sides of `x`, `derivable_pt_lim_of_increments`) |
+| `theories/Analysis/Primitive.v` | 116 | original (`RiemannInt_degenerate`; under `ExcludedMiddle` for `f` continuous everywhere, `primitive` with sign by `Rle_lt_dec`, `primitive_increment` by Chasles in three cases, `derivable_pt_lim_primitive`; Stdlib `primitive`, `RiemannInt_P9`, `P28` statements, proof different) |
+| `theories/Analysis/FTC.v` | 122 | original (under `ExcludedMiddle`: `increment_ge_const`, `increment_le_const` by `derive_increasing_interv`, `lower_le_increment`, `upper_ge_increment`, `FTC_Riemann`, `RiemannInt_exp`; Stdlib `FTC_Riemann` statement, proof different) |
 | `theories/Reals/Ring.v` | 180 | original (axiom-free since 2026-10-17: `Req` by decidable cases) |
