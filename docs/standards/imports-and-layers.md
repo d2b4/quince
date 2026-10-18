@@ -51,9 +51,13 @@ except `StatsBook/`.
 | `Topology/` | HoTT, `Hierarchy/`, `Reals/`, `Analysis/`, `Categories/`, `Topology/` |
 | `Measure/` | HoTT, `Hierarchy/`, `Reals/`, `Analysis/`, `Topology/`, `Measure/` |
 | `Probability/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Measure/`, `Probability/` |
-| `Statistics/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `LinearAlgebra/`, `Probability/`, `Statistics/` |
-| `Optimization/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Reals/`, `Analysis/`, `LinearAlgebra/`, `Optimization/` |
+| `Statistics/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Probability/`, `Statistics/` |
+| `Optimization/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Optimization/` |
 | `Experiments/` | anything; nothing imports `Experiments/` |
+
+`Statistics/` and `Optimization/` may import `Algebra/` (since
+2026-10-18) because the matrices and their transpose that
+`LinearAlgebra/` works over are defined there.
 
 Add a row when adding a directory. A dependency that would create a
 cycle means the shared part belongs in a lower layer, not that the table

@@ -104,8 +104,8 @@ declare -A LAYER_IMPORTS=(
     [Topology]="Reals Analysis Categories"
     [Measure]="Reals Analysis Topology"
     [Probability]="Combinatorics Reals Analysis Measure"
-    [Statistics]="Combinatorics Reals Analysis LinearAlgebra Probability"
-    [Optimization]="Reals Analysis LinearAlgebra"
+    [Statistics]="Combinatorics Reals Analysis Algebra LinearAlgebra Probability"
+    [Optimization]="Reals Analysis Algebra LinearAlgebra"
 )
 for f in "${VFILES[@]}"; do
     own=$(sed -E 's|^theories/([A-Za-z]+)/.*|\1|' <<<"$f")
