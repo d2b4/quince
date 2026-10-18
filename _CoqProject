@@ -517,3 +517,4 @@ theories/LinearAlgebra/DotProduct.v
 theories/LinearAlgebra/EuclideanNorm.v
 theories/LinearAlgebra/GramSchmidt.v
 theories/LinearAlgebra/OrthogonalProjection.v
+theories/LinearAlgebra/LeastSquares.v

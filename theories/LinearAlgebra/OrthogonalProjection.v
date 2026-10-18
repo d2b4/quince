@@ -10,6 +10,9 @@
     vector of the span orthogonal to itself, hence zero. In particular
     the projection fixes the span.
 
+    The span lemmas and the projection's membership of the span hold
+    over any field with decidable paths; the rest needs the order.
+
     Original over section 11's VectorSpace, DotProduct, EuclideanNorm
     and GramSchmidt, with Mathlib's [orthogonalProjection],
     [orthogonalProjection_mem_subspace_eq_self],
@@ -40,9 +43,9 @@ From Quince.LinearAlgebra Require Import VectorSpace DotProduct EuclideanNorm Gr
 
 Local Open Scope hierarchy_scope.
 
-Section Projection.
+Section Spans.
 
-  Context `{Funext} {F : Type} `{IsOrderedField F} `{!DecidablePaths F}.
+  Context `{Funext} {F : Type} `{IsDecField F} `{!DecidablePaths F}.
 
   (** * 1. Gram-Schmidt keeps the span *)
 
@@ -99,6 +102,12 @@ Section Projection.
   Theorem orth_proj_span {n k : nat} (vs : Fin k -> fvec (R := F) n) (x : fvec n)
     : span vs (orth_proj vs x).
   Proof. exact (span_mono _ _ (gram_schmidt_span k vs) _ (span_proj_family _ x)). Qed.
+
+End Spans.
+
+Section Projection.
+
+  Context `{Funext} {F : Type} `{IsOrderedField F} `{!DecidablePaths F}.
 
   Theorem orth_proj_residual {n k : nat} (vs : Fin k -> fvec (R := F) n) (x : fvec n) (j : Fin k)
     : dot (x - orth_proj vs x) (vs j) = 0.
