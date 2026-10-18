@@ -399,6 +399,8 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Numbers/CutsOrderAlg.v` | 114 | original (monotone addition, `0 < 1`, positive and non-negative products, `cut_archimedean`) |
 | `theories/Numbers/CutsInv.v` | 148 | original (reciprocal lemmas on Q; `cut_inv_pos` for a cut above zero, after the HoTT Book 11.2, statement only; locatedness at the reciprocals) |
 | `theories/Numbers/CutsInvLaw.v` | 70 | original (`cut_mult_inv_pos` by separation at witness points) |
+| `theories/Numbers/CutsRing.v` | 100 | original (operation and order instances on `Cut`; the abelian group, multiplicative monoid and commutative ring under Univalence; `Q_cut_plus`, `of_nat_cut`) |
+| `theories/Numbers/CutsField.v` | 189 | original (under the section hypotheses `ExcludedMiddle` and `Univalence`: trichotomy, `cut_inv` by cases, `IsDecField`, `IsStrictOrderedRing`, `isarchimedeanfield_cut`; `Print Assumptions` shows only the kernel's gated axioms) |
 | `theories/Experiments/SpecEquiv.v` | 171 | original |
 | `theories/Reals/Axioms.v` | 248 | original (since 2026-10-17 one structure axiom, `IsArchimedeanField R`, and eight for the type and operations; the laws of Stdlib's `Raxioms.v` are projections under Stdlib's names) |
 | `theories/Reals/Order.v` | 68 | original |
