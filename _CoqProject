@@ -130,6 +130,7 @@ theories/Hierarchy/DecidablePseudoOrder.v
 theories/Hierarchy/Power.v
 theories/Hierarchy/RangeSum.v
 theories/Hierarchy/Orders.v
+theories/Hierarchy/Subsets.v
 theories/Hierarchy/Ring.v
 theories/Numbers/Cuts.v
 theories/Numbers/CutsAdd.v
@@ -521,3 +522,6 @@ theories/LinearAlgebra/LeastSquares.v
 theories/LinearAlgebra/Symmetric.v
 theories/LinearAlgebra/Semidefinite.v
 theories/Statistics/LinearRegression.v
+theories/Topology/Space.v
+theories/Topology/Base.v
+theories/Topology/OrderTopology.v

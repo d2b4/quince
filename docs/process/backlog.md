@@ -48,3 +48,10 @@ maintain status columns.
 - 2026-10-18: `Analysis/LnModel.v` gives the matching model of the two
   `Analysis/Ln` axioms over `exp_series_model` (`ln_series_model`), so
   both stubs now have a model; retiring them remains the decision above.
+- 2026-10-18: `Topology/Space` takes unions over type-indexed
+  families, so that a subset which is a neighbourhood of each of its
+  points is open (UniMath `neighborhood_isOpen`) is not proved: the
+  family of opens inside it is indexed by subsets, one universe up.
+  It needs propositional resizing (Coq-HoTT `PropResizing`, as a
+  section hypothesis) or a cover chosen per point; decide when the
+  filters row of section 12 needs it.
