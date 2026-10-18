@@ -36,9 +36,8 @@ maintain status columns.
 - 2026-10-16: `scripts/check_standards.sh` lacks the checks the new
   standards name: duplicate structure definitions, packed carriers in
   records, and a generated `Print Assumptions` table for the
-  audited-assumptions measure; its kernel-line warning (added
-  2026-10-17) becomes an error when the last `HoTT.Classes` import
-  migrates.
+  audited-assumptions measure. (Its kernel-line check, added as a
+  warning on 2026-10-17, became an error the same day.)
 - 2026-10-17: `R` rests on ten axioms; the Dedekind cuts of section 2
   satisfy all ten under `ExcludedMiddle` and `Univalence`
   (`Numbers/CutsField`, `CutsComplete`), but nothing yet states the

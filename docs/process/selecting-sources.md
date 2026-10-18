@@ -1,9 +1,10 @@
 # Selecting work
 
-**Work is a gap in the [concept map](../concept-map.md), never a
-source.** A session picks the next node of the map to fill, reads the
-sources that node names, and ports or re-proves onto Quince's hierarchy.
-A source is reference material for a gap. It does not choose the gap.
+**Choose work by finding a gap in the [concept map](../concept-map.md),
+not by picking a source.** A session picks the next node of the map to
+fill, reads the sources that node names, and ports or re-proves onto
+Quince's hierarchy. A source is reference material for filling a gap;
+it does not decide which gap comes next.
 
 ## Choosing the next gap
 
@@ -62,9 +63,11 @@ so each session lands a whole node.
 ## Why
 
 Selecting by source, which this document did until 2026-10-16, rewards
-whatever is cheapest to translate next. A day of automated work under
-that rule produced forty files of order theory (the batch log in
-`GOAL.md`), correct and well-formed,
-built on a lattice definition the hierarchy standard retires, while the
-foundation gaps that block the statistics line sat untouched. Selecting
-by map makes the library's shape a decision rather than an outcome.
+whatever is cheapest to translate next. On 2026-10-16 the automated
+batches under that rule added about fifty order-theory files (the
+2026-10-16 entries in the `GOAL.md` batch log). The files were correct
+and well-formed, but they were built on a lattice definition that the
+hierarchy standard required to be refounded (done 2026-10-17), and the
+foundation gaps that block the statistics line were not started.
+Selecting by map means the concept map decides the library's shape in
+advance, instead of the order in which sources happen to be cheap.

@@ -9,16 +9,16 @@ Before a commit to `main`:
   has a backlog entry.
 - No new `Axiom` outside the allow-list; if the allow-list changed, the
   counts in `docs/standards/proofs.md` changed with it.
-- `Print Assumptions <main theorem>.` lists only axioms from
-  `Quince.Reals.Axioms` and `Quince.Reals.Ring`, or `Funext`/`Univalence`
+- `Print Assumptions <main theorem>.` lists only axioms declared in the
+  allow-listed files, or `Funext`, `Univalence`, or `ExcludedMiddle`
   taken as section hypotheses.
 - No new file defines a structure `theories/` already has, every new
   structure is an `IsX` class over an explicit carrier
   (`docs/standards/hierarchy.md`), and no import names a declaration
   above the kernel line (`docs/standards/kernel.md`).
 - The concept map node the change fills has its state updated.
-- The commit touches the `.v` file, its `_CoqProject` line, and its
-  ledger row together.
+- The commit touches the `.v` file, its `_CoqProject` line, its
+  ledger row, and the concept map together.
 
-A reviewer who cannot run the build asks for the `make verify` output
-in the handoff rather than taking the summary's word for it.
+If a reviewer cannot run the build, the reviewer asks for the
+`make verify` output in the handoff rather than relying on a summary.

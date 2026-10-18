@@ -1,8 +1,9 @@
 # Research process
 
 Quince grows by re-proving results from other libraries and books into
-one hierarchy, toward the [vision](../vision.md). This directory says how a proof gets chosen, ported,
-reviewed, and recorded, and what evidence each step leaves behind.
+one hierarchy, toward the [vision](../vision.md). This directory says
+how a proof gets chosen, ported, reviewed, and recorded, and what
+evidence each step leaves behind.
 
 | Step | Document | Leaves behind |
 | --- | --- | --- |
@@ -15,6 +16,7 @@ The standards in `docs/standards/` say what the result must look like;
 this directory says how to get there. Neither is a work queue: open
 work lives in `docs/process/backlog.md`, dated, and nowhere else.
 
-The process is adopted from the experiment that preceded Quince, which
-ported the first files in `theories/` and measured that the port of set-level
-algebra is mostly mechanical.
+The process is adopted from the experiment that preceded Quince. That
+experiment ported the first files in `theories/` and found that most
+set-level algebra ported mechanically, with import and tactic renames
+only.

@@ -4,12 +4,13 @@ For one file from an already-selected source.
 
 1. **Read the statement upstream.** Identify the mathematical content,
    the hypotheses, and the proof's main steps. Note which tactics or
-   library facts it leans on.
+   library facts it uses.
 
 2. **Write the header first.** Create `theories/<Subject>/<Name>.v`
    starting with the docstring described in
    `docs/standards/file-layout.md`: content, source (module, author,
-   identifier), layer, dependencies. Add the file to `_CoqProject`.
+   identifier), layer, dependencies, and a `License:` line. Add the
+   file to `_CoqProject`.
 
 3. **Land on the hierarchy.** Before writing a definition, find the
    node in `docs/concept-map.md` and the existing Quince definition it
@@ -43,13 +44,14 @@ For one file from an already-selected source.
 7. **Record the metrics** in the ledger row: upstream line count, Quince
    line count, and one of `mechanical` (import and tactic renames
    only), `adapted` (new helper lemmas, same proof shape), or
-   `reproved` (different proof). These numbers are what the next
-   source-selection decision reads.
+   `reproved` (different proof). These numbers show how much
+   adaptation each source needed.
 
 8. **Run `make verify`**, then the review checklist, then commit the
-   `.v` file, the `_CoqProject` line, and the ledger row together.
+   `.v` file, the `_CoqProject` line, the ledger row, and the concept
+   map's state change together.
 
-A port that stalls after several attempts keeps its `Admitted` with the
-marker, gets a row in `docs/process/backlog.md` naming what was tried,
-and is committed so the next session starts from the stuck point rather
+If a port stalls after several attempts, keep its `Admitted` with the
+marker, add a line to `docs/process/backlog.md` naming what was tried,
+and commit it, so the next session starts from the stuck point rather
 than from scratch.
