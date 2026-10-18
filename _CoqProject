@@ -387,6 +387,8 @@ theories/Categories/ZeroObject.v
 theories/Categories/MonicEpi.v
 theories/Categories/Kernel.v
 theories/Categories/Cokernel.v
+theories/Categories/Preadditive.v
+theories/Categories/PreadditiveKernel.v
 theories/Algebra/GroupHom.v
 theories/Algebra/Subgroup.v
 theories/Algebra/KernelImage.v
