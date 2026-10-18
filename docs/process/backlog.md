@@ -48,11 +48,3 @@ maintain status columns.
 - 2026-10-18: `Analysis/LnModel.v` gives the matching model of the two
   `Analysis/Ln` axioms over `exp_series_model` (`ln_series_model`), so
   both stubs now have a model; retiring them remains the decision above.
-- 2026-10-18: Existing rows predate the size rules added today to the
-  preambles of `docs/concept-map.md` and `docs/sources/ledger.md`. The
-  map's 126 present rows hold about 45 KB of Sources cells (by `awk`
-  over the table on 2026-10-18), most of it declaration lists. Trim
-  each cell to its sources and Quince files in one batch, and do the
-  same for ledger notes that list declarations. Then add a cell-length
-  warning to `scripts/check_standards.sh` so the rule holds without
-  review.

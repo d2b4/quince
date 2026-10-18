@@ -149,6 +149,24 @@ else
     echo "standards: kernel-line check skipped ($HOTT_ROOT not found)" >&2
 fi
 
+# Concept-map Sources cells name sources and files, not declarations
+# (docs/concept-map.md, preamble). A warning, not a failure: the longest
+# cell was 381 characters after the 2026-10-18 trim.
+MAX_SOURCES_CELL=500
+awk -v max="$MAX_SOURCES_CELL" '
+    /^\| / && !/^\| -/ {
+        # The last cell, splitting on | outside backticks.
+        cell = ""; bt = 0
+        for (i = 1; i <= length($0); i++) {
+            c = substr($0, i, 1)
+            if (c == "`") bt = !bt
+            if (c == "|" && !bt) { last = cell; cell = "" } else cell = cell c
+        }
+        sub(/^ +/, "", last); sub(/ +$/, "", last)
+        if (length(last) > max)
+            printf "standards: warning: docs/concept-map.md:%d Sources cell has %d characters (limit %d)\n", NR, length(last), max > "/dev/stderr"
+    }' docs/concept-map.md
+
 if [ "$status" = 0 ]; then
     echo "standards: ${#VFILES[@]} files checked, no violations"
 fi
