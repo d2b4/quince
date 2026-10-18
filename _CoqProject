@@ -477,3 +477,7 @@ theories/NumberTheory/IntAbs.v
 theories/NumberTheory/IntDivides.v
 theories/NumberTheory/IntGcd.v
 theories/NumberTheory/IntBezout.v
+theories/Combinatorics/PermutationCons.v
+theories/NumberTheory/PrimeDivides.v
+theories/NumberTheory/InfinitePrimes.v
+theories/NumberTheory/PrimeFactorization.v

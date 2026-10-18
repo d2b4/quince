@@ -563,7 +563,11 @@ existing `multiples_of` in a commutative ring, and the four
 `NumberTheory/Int*` files reach the kernel's `Spaces.Nat.Division`
 (`NatDivides`, `nat_gcd`, `nat_bezout`, imported and not re-proved)
 through the natural absolute value, with Rocq Stdlib 9.1.0
-`ZArith.Znumtheory` as the statement list only.
+`ZArith.Znumtheory` as the statement list only. The primes row
+(`PrimeDivides`, `InfinitePrimes`, `PrimeFactorization`, with
+`Combinatorics/PermutationCons`) uses the kernel's `IsPrime`, `Prime`,
+`nat_divides_prime_l`, `exists_prime_divisor` and `prime_factorization`
+the same way, and proves the uniqueness the kernel leaves open.
 
 | Quince file | Lines | Note |
 | --- | --- | --- |
@@ -738,3 +742,7 @@ through the natural absolute value, with Rocq Stdlib 9.1.0
 | `theories/NumberTheory/IntDivides.v` | 102 | original (`multiples_of_iff_nat`: integer divisibility is the kernel's `NatDivides` on absolute values; `decidable_multiples_of_int` by computation, `multiples_of_antisym_int`, `multiples_of_int_abs_le`, `multiples_of_one_r_int`; statement list from Stdlib `Zdivide_dec`, `Zdivide_antisym`, `Zdivide_bounds`) |
 | `theories/NumberTheory/IntGcd.v` | 108 | original (`int_gcd` the kernel's `nat_gcd` of absolute values; `int_gcd_divides_l`, `int_gcd_divides_r`, `multiples_of_gcd`, commutativity, associativity, signs, zero and one, `int_gcd_zero_iff`, `int_gcd_unique`; statement list from Stdlib `Zis_gcd`, `Z.gcd_*`) |
 | `theories/NumberTheory/IntBezout.v` | 127 | original (`int_bezout` from the kernel's `nat_bezout`, computing; `int_coprime`, `int_coprime_iff_bezout`, Gauss's lemma `int_gauss`, `int_coprime_mult_divides`; statement list from Stdlib `Zis_gcd_bezout`, `rel_prime_bezout`, `Gauss`, `rel_prime_mult`) |
+| `theories/Combinatorics/PermutationCons.v` | 59 | original (`list_select` the other elements of a member, `perm_select` a list a permutation of the member followed by them, computing; statement from Stdlib `Permutation_cons_app` with `in_split`) |
+| `theories/NumberTheory/PrimeDivides.v` | 89 | original (`prime_not_divides_one`, `prime_divides_prime`, Euclid's lemma for list products `prime_divides_list_prod`, `int_prime_divides_mult`, `int_coprime_prime`; statement list from Stdlib `prime_mult`, `prime_rel_prime`, `rel_prime_prime`, `prime_div_prime`) |
+| `theories/NumberTheory/InfinitePrimes.v` | 47 | original (`prime_gt` a prime above every natural by a prime divisor of `n! + 1`, computing; `primes_unbounded`; Euclid, Elements IX.20) |
+| `theories/NumberTheory/PrimeFactorization.v` | 81 | original (`prime_factorization_list` the kernel's existence over `list_prod`, `prime_list_prod_one`, `prime_factorization_unique` up to `Permutation`, axiom-free) |
