@@ -20,7 +20,8 @@
     That a map continuous at every point is continuous needs the union
     of the opens inside the preimage of an open, a family indexed by
     subsets; as for [neighborhood_isOpen] (see Space), it needs
-    propositional resizing and is not stated.
+    propositional resizing and is not stated; MetricLimit proves it for
+    maps out of a metric space.
 
     Translated from UniMath Topology.Topology (Catherine Lelay: [locally],
     [is_filter_lim], [is_lim], [continuous_at], [continuous_comp]) into

@@ -528,3 +528,6 @@ theories/Topology/OrderTopology.v
 theories/Topology/Filter.v
 theories/Topology/FilterConstructions.v
 theories/Topology/FilterLimit.v
+theories/Topology/Metric.v
+theories/Topology/MetricLimit.v
+theories/Topology/RealMetric.v

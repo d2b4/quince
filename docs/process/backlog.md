@@ -49,13 +49,12 @@ maintain status columns.
   `Analysis/Ln` axioms over `exp_series_model` (`ln_series_model`), so
   both stubs now have a model; retiring them remains the decision above.
 - 2026-10-18: `Topology/Space` takes unions over type-indexed
-  families, so that a subset which is a neighbourhood of each of its
-  points is open (UniMath `neighborhood_isOpen`) is not proved: the
-  family of opens inside it is indexed by subsets, one universe up.
-  It needs propositional resizing (Coq-HoTT `PropResizing`, as a
-  section hypothesis) or a cover chosen per point. The filters row
-  (`Topology/FilterLimit`) meets the same obstacle: a map continuous
-  at every point is not shown continuous. Checked 2026-10-18: the index
-  universe of `open_sup` is that of the subsets' `HProp`, so a family
-  indexed by subsets does not fit. Decide at the metric-spaces row,
-  where balls give a base indexed by a small type.
+  families, whose index universe is that of the subsets' `HProp`, so a
+  subset which is a neighbourhood of each of its points is not shown
+  open (UniMath `neighborhood_isOpen`), nor a map continuous at every
+  point continuous (`Topology/FilterLimit`): the family of opens inside
+  a subset is indexed by subsets, one universe up. Both hold in metric
+  spaces, whose balls are indexed by a small type (`Topology/Metric`
+  `open_of_locally`, `MetricLimit` `continuous_of_continuous_at`). The
+  general case needs propositional resizing (Coq-HoTT `PropResizing`,
+  as a section hypothesis); decide when a non-metric consumer needs it.

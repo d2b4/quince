@@ -232,7 +232,7 @@ The theory of the structures whose predicates section 1 defines.
 | --- | --- | --- |
 | Topological spaces: open sets as a predicate on subsets, continuous maps, bases, the order topology | present | Quince `Hierarchy/Subsets`, `Topology/Space`, `Base`, `OrderTopology`; unions over type-indexed families, so no resizing; UniMath `Topology.Topology`, `Prelim` |
 | Filters and limits along filters | present | Quince `Topology/Filter`, `FilterConstructions`, `FilterLimit`; binary meets, no resizing; UniMath `Topology.Filters`, `Topology` |
-| Metric spaces and their topology; `R` a metric space; section 5's continuity agrees with topological continuity | absent | Original; Mathlib `Topology.MetricSpace` for the statement shapes |
+| Metric spaces and their topology; `R` a metric space; section 5's continuity agrees with topological continuity | present | Quince `Topology/Metric`, `MetricLimit`, `RealMetric`; original; Mathlib `Topology.MetricSpace` for the statement shapes |
 | Compactness by open covers; closed bounded intervals compact under `ExcludedMiddle`, from `Analysis/IntervalCover` | absent | Original; textbook statements |
 | Complete metric spaces and the Banach fixed-point theorem | absent | Original; textbook statements |
 | The category of topological spaces | absent | UniMath `Topology.CategoryTop`; needs section 7 |
