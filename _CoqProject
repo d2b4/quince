@@ -511,3 +511,4 @@ theories/LinearAlgebra/Determinant.v
 theories/Combinatorics/FinInjective.v
 theories/LinearAlgebra/FunSum.v
 theories/LinearAlgebra/DetMult.v
+theories/LinearAlgebra/DetInvertible.v

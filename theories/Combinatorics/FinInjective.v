@@ -6,7 +6,9 @@
     image of the last place back to the last place; the result fixes
     the last place, so it restricts to an injective map on [Fin n],
     an equivalence by induction, and the whole map is that equivalence
-    plus the last place, then the transposition.
+    plus the last place, then the transposition. In the same way an
+    injective map of [Fin n] that sends no index to a smaller one is
+    the identity.
 
     Original over the kernel's [fin_transpose_last_with] and
     [unfunctor_sum_l]; the statement shape is Mathlib's
@@ -16,13 +18,14 @@
     1. A decision for every index
     2. Deciding injectivity
     3. Injective maps of [Fin n] are equivalences
+    4. Maps that move no index down
 
     Layer: Combinatorics.
     Dependencies: HoTT Basics, Types, Spaces.Nat, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin.
+From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin Spaces.Finite.FinNat.
 
 Local Open Scope nat_scope.
 
@@ -112,3 +115,33 @@ Definition equiv_fin_injective {n : nat} (f : Fin n -> Fin n) (inj : IsFinInject
 
 Example equiv_fin_injective_apply {n : nat} (f : Fin n -> Fin n) (inj : IsFinInjective f)
   (x : Fin n) : equiv_fin_injective f inj x = f x := idpath.
+
+(** * 4. Maps that move no index down
+
+    An injective map of [Fin n] that sends no index to a smaller one is
+    the identity: the last place can only go to itself, so the rest
+    restricts to such a map one size down. *)
+
+Theorem fin_injective_ge_id {n : nat} (f : Fin n -> Fin n) (inj : IsFinInjective f)
+  (ge : forall i, fin_to_nat i <= fin_to_nat (f i)) : forall i, f i = i.
+Proof.
+  induction n as [| n IH]; [intros [] |].
+  assert (fl : f (inr tt) = inr tt).
+  { recall (f (inr tt)) as z eqn:p. destruct z as [k | []]; [| exact p].
+    pose proof (ge (inr tt)) as g. rewrite p in g.
+    elim (lt_irrefl _ (leq_trans (is_bounded_fin_to_nat k) g)). }
+  assert (gl : forall a, is_inl (f (inl a))).
+  { intro a. recall (f (inl a)) as z eqn:p. destruct z as [k | []].
+    - rewrite p. exact tt.
+    - elim (inl_ne_inr a tt (inj _ _ (p @ fl^))). }
+  pose (h := unfunctor_sum_l f gl).
+  assert (hinj : IsFinInjective h).
+  { intros x y p. apply (path_sum_inl Unit).
+    apply inj. exact ((unfunctor_sum_l_beta f gl x)^ @ ap inl p @ unfunctor_sum_l_beta f gl y). }
+  assert (hge : forall a, fin_to_nat a <= fin_to_nat (h a)).
+  { intro a. exact (transport (fun z : Fin (S n) => fin_to_nat (inl a : Fin (S n)) <= fin_to_nat z)
+                      (unfunctor_sum_l_beta f gl a)^ (ge (inl a))). }
+  intros [a | []].
+  - exact ((unfunctor_sum_l_beta f gl a)^ @ ap inl (IH h hinj hge a)).
+  - exact fl.
+Qed.
