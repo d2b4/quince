@@ -15,30 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-Plan: section 9 node "Constructive algebra: pseudo-orders,
-pseudo-ordered rings, and the ordered field over an apartness of HoTT
-Book chapter 11, the refinement named in section 1; ordered fields
-with decidable trichotomy, and the rationals, as instances", absent.
-Files: Hierarchy/PseudoOrder.v (pseudo-orders over a tight apartness
-and full pseudo-orders with `x ≤ y` iff not `y < x`: a strict order
-and a partial order, mixed transitivity), Hierarchy/PseudoOrderedRing.v
-(apartness rings with a full pseudo-order compatible with addition and
-positive products: translation, negation, positivity of squares and of
-one), Hierarchy/LatticeOfOrder.v (a meet and a join that are greatest
-lower and least upper bounds of a partial order make a lattice whose
-order is the given one), Hierarchy/ConstructiveOrderedField.v (the
-ordered field of HoTT Book chapter 11: a constructive field with a
-lattice and a pseudo-ordered ring structure; inverses of positive and
-negative elements, halves), Hierarchy/DecidablePseudoOrder.v (an
-ordered field with decidable trichotomy, with minimum and maximum by
-cases, is a constructive ordered field for the apartness `x <> y`),
-Numbers/RationalsConstructive.v (the rationals as a constructive
-ordered field). Sources: Coq-HoTT `Classes.interfaces.orders`
-(`PseudoOrder`, `FullPseudoOrder`, `FullPseudoSemiRingOrder`,
-`OrderedField`), `Classes.orders.orders`, `Classes.orders.rings`,
-`Classes.orders.lattices`, `Classes.orders.fields` at fd31233; HoTT Book
-section 11.2. Why: the next absent node in map order; its first half
-is present.
+(none)
 
 ## Batch log
 
@@ -726,3 +703,13 @@ One line per landed batch: date, source, files, commit.
   ConstructiveField (`field_inv_unique`, `field_mult_apart_zero`,
   `field_inv_mult`, `field_equal_quotients`); row present; no stuck
   proofs. Commit `87c0899`.
+- 2026-10-18: constructive algebra, second half (section 9), Coq-HoTT
+  `Classes.interfaces.orders`, `Classes.orders.*`, HoTT Book 11.2.
+  PseudoOrder (`IsPseudoOrder`, `IsFullPseudoOrder`), PseudoOrderedRing
+  (`IsPseudoOrderedRing`, `pseudo_mult_nonneg`, `pseudo_zero_lt_one`),
+  LatticeOfOrder (`IsLatticeOrder`, `islattice_latticeorder`),
+  ConstructiveOrderedField (`IsConstructiveOrderedField`, `cof_inv_pos`,
+  `cof_inv_lt`), DecidablePseudoOrder
+  (`isconstructiveorderedfield_decidable`), Numbers/RationalsConstructive
+  (`isconstructiveorderedfield_Q`); row present; no stuck proofs.
+  Commit `12d9547`.
