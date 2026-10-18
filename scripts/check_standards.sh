@@ -97,7 +97,7 @@ fi
 declare -A LAYER_IMPORTS=(
     [Hierarchy]="" [Reals]="" [Combinatorics]="" [OrderTheory]="" [Categories]=""
     [Numbers]="Combinatorics"
-    [Analysis]="Reals"
+    [Analysis]="Combinatorics Reals Algebra LinearAlgebra"
     [Algebra]="Combinatorics Numbers"
     [NumberTheory]="Combinatorics Numbers Algebra"
     [LinearAlgebra]="Combinatorics Reals Algebra"

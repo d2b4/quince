@@ -42,7 +42,7 @@ except `StatsBook/`.
 | `Combinatorics/` | HoTT, `Hierarchy/`, `Combinatorics/` |
 | `Numbers/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Numbers/` |
 | `OrderTheory/` | HoTT, `Hierarchy/`, `OrderTheory/` |
-| `Analysis/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Reals/`, `Analysis/` |
+| `Analysis/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Algebra/`, `LinearAlgebra/`, `Analysis/` |
 | `StatsBook/` | HoTT, `Hierarchy/`, `Reals/`, `Combinatorics/`, `Analysis/`, `StatsBook/` |
 | `Categories/` | HoTT, `Hierarchy/`, `Categories/` |
 | `Algebra/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/` |
@@ -60,6 +60,12 @@ except `StatsBook/`.
 `Statistics/` and `Optimization/` may import `Algebra/` (since
 2026-10-18) because the matrices and their transpose that
 `LinearAlgebra/` works over are defined there.
+
+`Analysis/` may import `Combinatorics/`, `Algebra/` and
+`LinearAlgebra/` (since 2026-10-18) for calculus on `R`ⁿ, whose
+vectors, finite sums and linear maps are section 9's `fvec`, section
+4's `sum_fin` and section 11's dot product. None of the three imports
+`Analysis/`, so this makes no cycle.
 
 `Analysis/`, and every layer that may import `Analysis/` (`Topology/`,
 `Measure/`, `Probability/`, `Statistics/`, `Optimization/`, `MDP/`,
