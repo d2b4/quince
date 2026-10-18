@@ -15,23 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-Plan: section 6 node "Differential entropy (b): the normal density, its
-integral, mean and variance, and its entropy `ln (2 π e σ²) / 2`",
-absent. Files: Analysis/Sqrt.v (gains `ln_sqrt` and `sqrt_mult`),
-Analysis/ImproperSubstitution.v (functions vanishing at infinity; an
-improper integral over the line under the affine change of variables
-x ↦ (x - m) / s, by the substitution rule; a continuous derivative of
-a function vanishing at infinity has improper integral 0),
-Analysis/GaussianTail.v (exp (- y²) (1 + y²) ≤ 1, so exp (- y²) and
-y exp (- y²) vanish at infinity), Probability/NormalDensity.v (the
-normal density of mean μ and standard deviation σ, its textbook
-formula, total mass 1 from the Gaussian integral, mean μ and variance
-σ² by primitives), Probability/NormalEntropy.v (its differential
-entropy ln (2 π e σ²) / 2, from ln of the density being a constant
-less (x - μ)² / (2 σ²)). Sources: original; Cover and Thomas, Elements
-of Information Theory, chapter 8, for the statements only. Why: the
-next absent node in map order, its prerequisites (the Gaussian
-integral, differential entropy (a)) present.
+(none)
 
 ## Batch log
 
@@ -476,3 +460,11 @@ One line per landed batch: date, source, files, commit.
   `uniform_entropy`: ln (b - a); `exponential_entropy`: 1 - ln λ);
   Cover and Thomas chapter 8 for the statements; section 6
   differential entropy (a) present; no stuck proofs. Commit `52f7bac`.
+- 2026-10-18: differential entropy (b). Analysis/Sqrt (`ln_sqrt`,
+  `sqrt_mult`), ImproperSubstitution (vanishing at infinity, the affine
+  change of variables over the line, derivatives of vanishing
+  functions), GaussianTail, Probability/NormalDensity (`normal`,
+  `normal_formula`, total mass 1, mean μ, variance σ²) and
+  NormalEntropy (`normal_entropy`: ln (2 π e σ²) / 2); Cover and Thomas
+  chapter 8 for the statements; section 6 differential entropy (b)
+  present; no stuck proofs. Commit `5922e1b`.
