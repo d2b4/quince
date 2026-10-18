@@ -15,7 +15,19 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-(none)
+Plan: section 9 node "Matrices over a ring: the matrix ring, transpose,
+the Kronecker delta", absent. Files: Algebra/Matrix.v (matrices as
+functions on `Fin m` and `Fin n`, their module structure under Funext,
+products by `sum_fin`, the identity matrix by the Kronecker delta of
+`FreeModule`; associativity by exchanging finite sums, distributivity,
+identities, scalars), Algebra/MatrixRing.v (the ring of square matrices
+under Funext), Algebra/MatrixTranspose.v (the transpose: an involution
+preserving sums, scalars, zero and the identity, reversing products over
+a commutative ring; the trace, additive and invariant under exchanging
+the factors of a product over a commutative ring; diagonal matrices).
+Sources: Coq-HoTT `Algebra.Rings.Matrix` at fd31233 (BSD 2-clause, in
+the ledger). Why: the next absent node in map order; its prerequisites,
+rings, modules and the Kronecker delta, are present.
 
 ## Batch log
 

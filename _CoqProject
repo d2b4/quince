@@ -442,3 +442,6 @@ theories/Algebra/Submodule.v
 theories/Algebra/QuotientModule.v
 theories/Algebra/FreeModule.v
 theories/Algebra/FreeModuleRec.v
+theories/Algebra/Matrix.v
+theories/Algebra/MatrixRing.v
+theories/Algebra/MatrixTranspose.v
