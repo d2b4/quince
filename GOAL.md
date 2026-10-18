@@ -202,3 +202,9 @@ One line per landed batch: date, source, files, commit.
   expectation and variance over a mass function on {0, ..., n}, the
   Bernoulli and discrete uniform distributions; concept-map section 6
   discrete row present; no stuck proofs. Commit `d1d0a60`.
+- 2026-10-17: StatProofBook, 5 new files (StatsBook/StatsLibBin,
+  BinPmf, BinMean, BinVar, BinVarrange): `C` as the kernel's
+  `nat_choose` in the reals, absorption by Pascal's rule, the sum by
+  the binomial theorem, mean, variance and its range; concept-map
+  section 6 discrete-distributions rows complete, section 1's stale
+  defect note cleared; no stuck proofs. Commit `90b8409`.
