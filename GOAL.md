@@ -15,7 +15,20 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-(none)
+- Node: section 11 "Gaussian elimination (d): linear systems: the
+  solutions of `A v = b` are one solution plus the kernel, decided by
+  elimination; an invertible matrix gives exactly one solution",
+  absent.
+- Files: LinearAlgebra/Solutions.v (`solutions`, `kernel`,
+  `equiv_solutions_kernel`, `contr_solutions_invertible`,
+  `equiv_solutions_mult`), LinearAlgebra/LinearSystem.v (a pivoted
+  system is solvable exactly when the right side vanishes on the zero
+  rows, the solution built by induction on the columns peeling the
+  last; `solutions_dec` through `elimination_pivoted`).
+- Sources: original; textbook statements (Mathlib `Matrix.mulVec`,
+  `LinearMap.ker` for the shapes).
+- Why: the next absent node of section 11 in map order; (c) landed in
+  the previous batch.
 
 ## Batch log
 

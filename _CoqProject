@@ -504,3 +504,5 @@ theories/LinearAlgebra/ClearColumn.v
 theories/LinearAlgebra/Elimination.v
 theories/LinearAlgebra/BackSubstitution.v
 theories/LinearAlgebra/Invertible.v
+theories/LinearAlgebra/Solutions.v
+theories/LinearAlgebra/LinearSystem.v
