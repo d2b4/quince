@@ -15,20 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-- Node: section 11 "Gaussian elimination over a decidable field", absent
-  and marked for splitting; split into (a) row operations, (b) echelon
-  form, (c) back substitution and invertibility, (d) linear systems.
-  This batch is (a).
-- Files: LinearAlgebra/RowOps.v (`add_row_mult`, `scale_row`, each
-  left multiplication by its elementary matrix, the operation applied
-  to the identity; each elementary matrix has an inverse, scaling by a
-  non-zero scalar of a decidable field), LinearAlgebra/RowSwitch.v
-  (`switch_row`, its own inverse; `matrix_inverse_solutions`: an
-  invertible left factor keeps the solutions of `A v = b`).
-- Sources: UniMath `Algebra.GaussianElimination.RowOps` (Daniel Skantz,
-  commit `5ed6c6b7`), translated onto section 9's matrices.
-- Why: the next absent node of section 11 in map order; row 1 landed
-  in the previous batch.
+(none)
 
 ## Batch log
 
@@ -775,3 +762,8 @@ One line per landed batch: date, source, files, commit.
   (`modulehom_injective`, `matrix_of_hom_compose`, `equiv_matrix_hom`,
   `matrix_invertible_iff`); row present; no stuck proofs. Commit
   `6f35383`.
+- 2026-10-18: Gaussian elimination (a), row operations (section 11),
+  from UniMath RowOps; the elimination row split into (a)-(d). RowOps
+  (`add_row_mult`, `scale_row`, their elementary matrices and
+  inverses), RowSwitch (`switch_row`, `matrix_inverse_solutions`); row
+  (a) present; no stuck proofs. Commit `8713661`.
