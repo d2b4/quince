@@ -365,7 +365,12 @@ completeness axiom, with Stdlib's `Rseries.v`, `SeqProp.v` and
 intervals, with Stdlib's `Rtopology.v` and `Ranalysis1.v` as statement
 lists only; `Analysis/Rolle.v` and `MeanValue.v` (2026-10-17) are
 Rolle's theorem, the mean value theorem and monotonicity, with Stdlib's
-`Rolle.v` and `MVT.v` as statement lists only. `Analysis/` (2026-10-17) stubs the exponential and the
+`Rolle.v` and `MVT.v` as statement lists only. `Analysis/ExpDerivative.v` and
+`LnDerivative.v` (2026-10-17) are the derivatives and continuity of
+the stubbed `exp` and `ln`, from the stub axioms alone, with Stdlib's
+`Exp_prop.v` and `Rpower.v` (rocq-stdlib 9.1.0) as statement lists
+only; Stdlib's proofs go through power series and the inverse-function
+rule, Quince's through a quadratic bound on the error. `Analysis/` (2026-10-17) stubs the exponential and the
 logarithm with six axioms, the textbook properties from which Rocq
 Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
 statistics line uses; the lemma names follow Stdlib's, nothing is
@@ -447,7 +452,7 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Analysis/GeometricSeries.v` | 60 | original (`GP_finite`, `GP_sum` off `x = 1`, `GP_infinite` for `Rabs x < 1`; Stdlib `Rfunctions`, `PartSum` (`tech3`), `Rseries` names) |
 | `theories/Analysis/FunctionLimits.v` | 175 | original (`near`, the punctured neighbourhood with a truncated existential; `limit_pt` for Stdlib's `limit1_in` off the point; constants, identity, sums, opposites, differences, scalars, local bounds, products; `single_limit` through `near_point`) |
 | `theories/Analysis/Continuity.v` | 105 | original (`continuity_pt` as the limit at the value, as in Stdlib; the full-neighbourhood form by `R_decidable_paths`; the algebra, `continuity_pt_comp`, `continuity_seq`; Stdlib `Ranalysis1` names) |
-| `theories/Analysis/Derivatives.v` | 150 | original (`derivable_pt_lim` as `limit_pt` of the difference quotient at 0; `limit_ext_off`, `limit_shift`; extensionality, uniqueness, constants, identity, sums, opposites, differences, scalars, continuity from derivability, Leibniz's rule; Stdlib `Ranalysis1` names) |
+| `theories/Analysis/Derivatives.v` | 197 | original (`derivable_pt_lim` as `limit_pt` of the difference quotient at 0; `limit_ext_off`, `limit_shift`; extensionality, uniqueness, constants, identity, sums, opposites, differences, scalars, continuity from derivability, Leibniz's rule; Stdlib `Ranalysis1` names; `derivable_pt_lim_quadratic`, a derivative from an error bound quadratic in the increment) |
 | `theories/Analysis/ChainRule.v` | 116 | original (`limit_comp_cont`; the Caratheodory `slope` by `R_decidable_paths`, its continuity and factorisation; `derivable_pt_lim_comp`, `derivable_pt_lim_pow`) |
 | `theories/Analysis/CauchyComplete.v` | 82 | original (`Cauchy_crit`; `R_complete` from the completeness axiom applied to the reals eventually below the sequence, constructively) |
 | `theories/Analysis/MonotoneConvergence.v` | 64 | original (`Un_growing`, `EUn`, `growing_cv` under `ExcludedMiddle` as a section hypothesis, the statement implying LPO) |
@@ -455,4 +460,6 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Analysis/ExtremeValue.v` | 100 | original (`continuous_on`; under `ExcludedMiddle`: `continuity_ab_bound`, `continuity_ab_maj`, `continuity_ab_min`) |
 | `theories/Analysis/Rolle.v` | 156 | original (`deriv_local_max`, `deriv_local_min`, `deriv_locally_const`; `Rolle` under `ExcludedMiddle` through the extreme value theorem) |
 | `theories/Analysis/MeanValue.v` | 104 | original (under `ExcludedMiddle`: `MVT` through Rolle and the chord, `derive_increasing_interv`, `null_derivative_loc`) |
+| `theories/Analysis/ExpDerivative.v` | 111 | original (`(1 - h) (exp h - 1 - h) ≤ h * h` from `exp_ineq1_le` at `h` and `- h`; `derivable_pt_lim_exp` through `derivable_pt_lim_quadratic`, `continuity_exp`, `derivable_pt_lim_exp_comp`; Stdlib `Exp_prop` names, proof different: Stdlib differentiates the power series) |
+| `theories/Analysis/LnDerivative.v` | 127 | original (`(1 + t) (t - ln (1 + t)) ≤ t * t` from `ln_le_sub1` at `1 + t` and `/ (1 + t)`; `derivable_pt_lim_ln` for `x > 0` at `t = k / x`, `continuity_ln`, `derivable_pt_lim_ln_comp`; Stdlib `Rpower` names, proof different: Stdlib inverts the derivative of `exp`) |
 | `theories/Reals/Ring.v` | 180 | original (axiom-free since 2026-10-17: `Req` by decidable cases) |

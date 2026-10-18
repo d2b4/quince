@@ -4,7 +4,8 @@
     pointwise equality; constants, the identity, sums, opposites,
     differences and scalar multiples have their derivatives; a
     function with a derivative at [x] is continuous there; products
-    obey Leibniz's rule.
+    obey Leibniz's rule. An error bound quadratic in the increment
+    gives the derivative ([derivable_pt_lim_quadratic]).
 
     Original. The statements follow Rocq Stdlib's Ranalysis1.v and
     Rderiv.v in name ([derivable_pt_lim], [uniqueness_limite],
@@ -19,18 +20,20 @@
     2. [derivable_pt_lim]; extensionality and uniqueness
     3. Constants, identity, sums, opposites, differences, scalars
     4. Continuity and products
+    5. Derivatives from a quadratic error bound
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, Dist;
-    Analysis FunctionLimits, Continuity; Hierarchy Operations and
+    Dependencies: Reals Axioms, Ring, Order, Inequalities, Abs,
+    AbsTriangle, Dist, MinMax; Analysis LimitAlgebra, FunctionLimits,
+    Continuity; Hierarchy Operations and
     Notations; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Dist.
-From Quince.Analysis Require Import FunctionLimits Continuity.
+From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist MinMax.
+From Quince.Analysis Require Import LimitAlgebra FunctionLimits Continuity.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Limits that agree off the point *)
@@ -147,4 +150,48 @@ Proof.
             (limit_plus _ _ 0 _ _ (limit_mult _ _ 0 _ _ Hf (derivable_limit_shift g x m Hg))
                (limit_scal (f x) _ 0 m Hg))).
   ring_paths.
+Qed.
+
+(** * 5. Derivatives from a quadratic error bound *)
+
+Lemma Rmult_le_reg_r (a b c : R) : 0 < c -> a * c ≤ b * c -> a ≤ b.
+Proof.
+  intros Hc H. destruct (Rle_lt_dec a b) as [Hab | Hba]; [exact Hab |].
+  exact (Empty_rec (Rlt_not_le _ _ (Rmult_lt_compat_r c b a Hc Hba) H)).
+Qed.
+
+(** |q - l| |k| is the error of the linear approximation, for q the
+    difference quotient at the increment k. *)
+Lemma quotient_error (f : R -> R) (x l k : R) (n : k <> 0)
+  : Rabs ((f (x + k) - f x) / k - l) * Rabs k = Rabs (f (x + k) - f x - l * k).
+Proof.
+  refine ((Rabs_mult _ _)^ @ ap Rabs _).
+  transitivity ((f (x + k) - f x) * (k / k) - l * k); [ring_paths |].
+  rewrite (Rdiv_self k n). ring_paths.
+Qed.
+
+Lemma derivable_pt_lim_quadratic (f : R -> R) (x l r K : R) (hr : 0 < r) (hK : 0 ≤ K)
+  (h : forall k, k <> 0 -> Rabs k < r -> Rabs (f (x + k) - f x - l * k) ≤ K * (k * k))
+  : derivable_pt_lim f x l.
+Proof.
+  intros eps Heps.
+  pose proof (Rlt_plus_pos K 1 Rlt_0_1) as HK1.
+  pose proof (Rle_lt_trans _ _ _ hK HK1) as HK1'.
+  apply tr. exists (Rmin r (eps / (K + 1))).
+  refine (Rmin_pos _ _ hr (Rdiv_pos _ _ Heps HK1'), fun k n Hk => _).
+  pose proof (Rlt_rewrite_l (Rdist_0_r k) Hk) as Hk'.
+  assert (Hq : Rabs ((f (x + k) - f x) / k - l) ≤ K * Rabs k).
+  { refine (Rmult_le_reg_r _ _ _ (Rabs_pos_lt k n) _).
+    refine (Rle_rewrite_l (quotient_error f x l k n)^ _).
+    refine (Rle_rewrite_r _ (h k n (Rlt_le_trans _ _ _ Hk' (Rmin_l _ _)))).
+    transitivity (K * (Rabs k * Rabs k)); [| ring_paths].
+    rewrite <- (Rabs_mult k k), (Rabs_pos_eq _ (Rle_0_sqr k)). reflexivity. }
+  exact (Rle_lt_trans _ _ _ Hq (Rmult_bound_lt _ _ _ _ HK1' (Rlt_le_incl _ _ HK1) (Rabs_pos k)
+           (Rlt_le_trans _ _ _ Hk' (Rmin_r _ _)))).
+Qed.
+
+Example derivable_pt_lim_quadratic_id (x : R) : derivable_pt_lim (fun y => y) x 1.
+Proof.
+  refine (derivable_pt_lim_quadratic _ x 1 1 0 Rlt_0_1 (Rle_refl 0) (fun k _ _ => _)).
+  right. refine (ap Rabs _ @ Rabs_R0 @ _); ring_paths.
 Qed.
