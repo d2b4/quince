@@ -3,22 +3,21 @@
     bound. Starting from a lower bound [a] and an upper bound below
     [a + n δ], locatedness at [a + δ] and [a + 2 δ] either finishes or
     moves [a] up by [δ]; induction on [n] and the Archimedean property
-    of the rationals give the result. With it, translation lemmas on
-    the rational order used by the operations on cuts.
+    of the rationals give the result.
 
     Original. The statement is the HoTT Book's approximation lemma for
     Dedekind cuts (section 11.2), cited for its statement only; the
     proof is written fresh.
 
     Contents:
-    1. Order lemmas on the rationals
+    1. Halves
     2. Stepping along a cut
     3. Approximation
 
     Layer: Numbers.
     Dependencies: Rationals, RationalsRing, RationalsField,
     RationalsOrder, RationalsOrderedField, RationalsTactic,
-    RationalsArchimedean, Cuts, Hierarchy Operations, Notations,
+    RationalsMinMax, RationalsArchimedean, Cuts, Hierarchy Operations, Notations,
     OrderedRing; HoTT Basics, Types, Truncations; Stdlib Setoid,
     Morphisms, Ring, Field.
 
@@ -27,40 +26,11 @@
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing.
 From Quince.Numbers Require Import Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsTactic RationalsArchimedean Cuts.
+  RationalsOrderedField RationalsTactic RationalsMinMax RationalsArchimedean Cuts.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
-(** * 1. Order lemmas on the rationals *)
-
-Lemma Q_lt_rewrite_l {x x' y : Q} : x = x' -> x < y -> x' < y.
-Proof. intros []. exact idmap. Qed.
-
-Lemma Q_lt_rewrite_r {x y y' : Q} : y = y' -> x < y -> x < y'.
-Proof. intros []. exact idmap. Qed.
-
-Lemma Q_lt_add_pos (r d : Q) : 0 < d -> r < r + d.
-Proof.
-  intro p. exact (Q_lt_rewrite_l (Q_plus_0_r r) (strict_ordered_ring_plus_lt_l r 0 d p)).
-Qed.
-
-Lemma Q_sub_pos_lt (r d : Q) : 0 < d -> r - d < r.
-Proof.
-  intro p. refine (Q_lt_rewrite_r (_ : r - d + d = r) (Q_lt_add_pos _ d p)). q_ring.
-Qed.
-
-Lemma Q_lt_sub_pos (q q' : Q) : q < q' -> 0 < q' - q.
-Proof.
-  intro p. refine (Q_lt_rewrite_l (_ : q - q = 0) (strict_ordered_ring_plus_lt_r q q' (- q) p)).
-  q_ring.
-Qed.
-
-Lemma Q_plus_lt_compat (a b c d : Q) : a < b -> c < d -> a + c < b + d.
-Proof.
-  intros p p'.
-  exact (Q_lt_trans _ _ _ (strict_ordered_ring_plus_lt_r a b c p)
-           (strict_ordered_ring_plus_lt_l b c d p')).
-Qed.
+(** * 1. Halves *)
 
 Lemma Q_half_of_pos (e : Q) : 0 < e -> 0 < e / Q_two.
 Proof. intro p. exact (strict_ordered_ring_mult_pos e (/ Q_two) p Q_half_pos). Qed.

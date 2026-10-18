@@ -15,8 +15,9 @@
 
     Layer: Numbers.
     Dependencies: Rationals, RationalsRing, RationalsField,
-    RationalsOrder, RationalsOrderedField, RationalsTactic, Cuts,
-    CutsApprox, Hierarchy Operations, Notations, OrderedRing; HoTT
+    RationalsOrder, RationalsOrderedField, RationalsTactic,
+    RationalsMinMax, Cuts, CutsApprox, Hierarchy Operations, Notations,
+    OrderedRing; HoTT
     Basics, Types, Truncations; Stdlib Setoid, Morphisms, Ring, Field.
 
     License: MIT (this repository's LICENSE). *)
@@ -24,7 +25,7 @@
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing.
 From Quince.Numbers Require Import Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsTactic Cuts CutsApprox.
+  RationalsOrderedField RationalsTactic RationalsMinMax Cuts CutsApprox.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
@@ -35,13 +36,6 @@ Definition sumset (A B : Q -> HProp) (q : Q) : HProp
 
 Lemma sumset_in (A B : Q -> HProp) (r s : Q) : A r -> B s -> sumset A B (r + s).
 Proof. intros a b. exact (tr (r; (s; ((a, b), idpath)))). Qed.
-
-Lemma Q_neg_lt (a b : Q) : a < b -> - b < - a.
-Proof.
-  intro p. refine (Q_lt_rewrite_l (_ : a + (- a - b) = - b)
-                     (Q_lt_rewrite_r (_ : b + (- a - b) = - a)
-                        (strict_ordered_ring_plus_lt_r a b _ p))); q_ring.
-Qed.
 
 (** * 2. Addition *)
 

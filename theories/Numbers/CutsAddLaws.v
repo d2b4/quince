@@ -17,7 +17,7 @@
 
     Layer: Numbers.
     Dependencies: Rationals, RationalsRing, RationalsField,
-    RationalsOrder, RationalsOrderedField,
+    RationalsOrder, RationalsOrderedField, RationalsMinMax,
     RationalsTactic, Cuts, CutsApprox, CutsAdd, Hierarchy Operations,
     Notations, OrderedRing; HoTT Basics, Types, Truncations; Stdlib
     Setoid, Morphisms, Ring, Field.
@@ -27,8 +27,7 @@
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing.
 From Quince.Numbers Require Import Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsTactic
-  Cuts CutsApprox CutsAdd.
+  RationalsOrderedField RationalsTactic RationalsMinMax Cuts CutsApprox CutsAdd.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 

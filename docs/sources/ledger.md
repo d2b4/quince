@@ -385,9 +385,14 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Numbers/RationalsTactic.v` | 157 | original (Stdlib `ring` and `field` for `Q` through a decidable Prop equality, after `Numbers/IntRing` and `Reals/Ring`; `q_ring`, `q_field`; the midpoint `Q_mid` and density) |
 | `theories/Numbers/Cuts.v` | 139 | original (two-sided Dedekind cuts after the HoTT Book's definition 11.2.1, statements only; closure and order of the predicates, `path_cut` under Univalence, `IsHSet Cut` through `issig_cut`, the rational cuts `Q_cut`) |
 | `theories/Numbers/RationalsArchimedean.v` | 103 | original (a bound for a fraction by integer cases written through `of_nat`, `Q_archimedean`, `Q_archimedean_scaled`) |
-| `theories/Numbers/CutsApprox.v` | 104 | original (the HoTT Book's approximation lemma for cuts, statement only: locatedness stepped by induction and the Archimedean property; order lemmas on Q) |
-| `theories/Numbers/CutsAdd.v` | 144 | original (`sumset`, `cut_plus` with locatedness by approximation, `cut_neg`, `cut_zero`; HoTT Book 11.2 definitions, statements only) |
-| `theories/Numbers/CutsAddLaws.v` | 137 | original (commutativity and associativity through sums of predicates, unit by roundedness, inverses by approximation, each a `path_cut`) |
+| `theories/Numbers/CutsApprox.v` | 74 | original (the HoTT Book's approximation lemma for cuts, statement only: locatedness stepped by induction and the Archimedean property) |
+| `theories/Numbers/CutsAdd.v` | 138 | original (`sumset`, `cut_plus` with locatedness by approximation, `cut_neg`, `cut_zero`; HoTT Book 11.2 definitions, statements only) |
+| `theories/Numbers/CutsAddLaws.v` | 136 | original (commutativity and associativity through sums of predicates, unit by roundedness, inverses by approximation, each a `path_cut`) |
+| `theories/Numbers/RationalsMinMax.v` | 205 | original (mixed strict and non-strict order lemmas on Q, rewriting, sums, negation, products by a factor of known sign, `Q_inv_pos`, `Q_min`, `Q_max`; the strict-order helpers moved here from `CutsApprox` and `CutsAdd`) |
+| `theories/Numbers/QIntervals.v` | 122 | original (a product of interval points lies above and below corner products, by sign cases; `prod_bound`; `diff_bound` over a box) |
+| `theories/Numbers/CutsBox.v` | 142 | original (boxes of witnesses, corners above and below, `min4`, `max4`, `corners_disjoint` through a common point) |
+| `theories/Numbers/CutsBoxDecide.v` | 120 | original (`box_close`, `box_decide`: a coarse box bounds the sides, a narrow box inside it decides) |
+| `theories/Numbers/CutsMult.v` | 118 | original (`cut_mult` through corner products after the HoTT Book 11.2, statement only; `cut_mult_comm`, `cut_one`) |
 | `theories/Experiments/SpecEquiv.v` | 171 | original |
 | `theories/Reals/Axioms.v` | 248 | original (since 2026-10-17 one structure axiom, `IsArchimedeanField R`, and eight for the type and operations; the laws of Stdlib's `Raxioms.v` are projections under Stdlib's names) |
 | `theories/Reals/Order.v` | 68 | original |
