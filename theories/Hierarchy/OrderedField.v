@@ -1,8 +1,9 @@
 (** Lemmas on strictly ordered rings and ordered fields that the maps
     of the integers and the rationals into them use: mixed strict and
     non-strict transitivity, the positivity of [of_nat (S n)], the sign
-    of a difference, the inverse of a positive element, and the
-    decidable paths that trichotomy gives.
+    of a difference, sums of positive and non-negative elements, the
+    inverse of a positive element, and the decidable paths that
+    trichotomy gives.
 
     Original. The statement list is Mathlib's Order.Basic
     ([lt_of_lt_of_le], [lt_of_le_of_lt]), Algebra.Order.Ring.Lemmas
@@ -13,7 +14,8 @@
     is in Numbers/OfQOrder.v, at [Q].
 
     Contents:
-    1. Strictly ordered rings: mixed transitivity, [of_nat], differences
+    1. Strictly ordered rings: mixed transitivity, [of_nat], differences,
+       negation and sums of positive and non-negative elements
     2. Ordered fields: decidable paths, the inverse of a positive element
 
     Layer: Hierarchy.
@@ -85,6 +87,29 @@ Section StrictOrderedRingLemmas.
 
   Definition ne_of_lt (x y : A) (p : x < y) : x <> y
     := fun e => irreflexivity x (transport (fun w => x < w) e^ p).
+
+  Lemma neg_pos_of_neg (x : A) (p : x < 0) : 0 < - x.
+  Proof.
+    pose proof (strict_ordered_ring_plus_lt_r x 0 (- x) p) as q.
+    rewrite (group_inv_r (op := plus) (unit := zero) x),
+      (monoid_unit_l (op := plus) (unit := zero) (- x)) in q.
+    exact q.
+  Qed.
+
+  (** Sums of a positive and a non-negative element. *)
+  Lemma plus_pos_nonneg (x y : A) (p : 0 < x) (q : 0 ≤ y) : 0 < x + y.
+  Proof.
+    refine (lt_le_trans _ (x + 0) _ _ (ordered_ring_plus_le_l x 0 y q)).
+    exact (transport (fun w => 0 < w) (monoid_unit_r (op := plus) (unit := zero) x)^ p).
+  Qed.
+
+  Lemma plus_nonneg_pos (x y : A) (p : 0 ≤ x) (q : 0 < y) : 0 < x + y.
+  Proof.
+    exact (transport (fun w => 0 < w) (abgroup_comm (op := plus) y x) (plus_pos_nonneg y x q p)).
+  Qed.
+
+  Lemma mult_pos_nonneg (x y : A) (p : 0 < x) (q : 0 ≤ y) : 0 ≤ x * y.
+  Proof. exact (ordered_ring_mult_nonneg x y (strict_ordered_ring_lt_le 0 x p) q). Qed.
 
 End StrictOrderedRingLemmas.
 

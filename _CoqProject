@@ -107,6 +107,8 @@ theories/Numbers/OfQ.v
 theories/Numbers/OfQOrder.v
 theories/Numbers/LinearForm.v
 theories/Numbers/LinearTerm.v
+theories/Numbers/LinearConstraint.v
+theories/Numbers/FourierMotzkin.v
 theories/OrderTheory/AlgebraicDCPO.v
 theories/OrderTheory/BinarySumDCPO.v
 theories/OrderTheory/BinarySumDirected.v
