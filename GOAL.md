@@ -592,3 +592,9 @@ One line per landed batch: date, source, files, commit.
   `ismonic_hset`), Kernel (`IsKernel`, `Kernel`, `ker_in`,
   `ismonic_ker_arrow`, `iso_kernel`, `kernel_id`), Cokernel (the duals);
   section 7 row (a) present; no stuck proofs. Commit `6e3cb69`.
+- 2026-10-18: preadditive categories (section 7, additive and abelian
+  (b)). Preadditive (`IsPreadditive`, `Preadditive`, composition with
+  zero and negatives, `ispreadditive_opposite`, `unit_preadditive`),
+  PreadditiveKernel (`zero_arrow_unit`, `ismonic_vanish`,
+  `isepi_vanish`, `ismonic_neg`, `isepi_neg`, `ker_in_add`,
+  `coker_out_add`); row (b) present; no stuck proofs. Commit `a912a65`.
