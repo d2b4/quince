@@ -360,3 +360,9 @@ One line per landed batch: date, source, files, commit.
   Fourier-Motzkin elimination over `Q`, `fm_refute_sound` in any
   ordered field; section 2 linear arithmetic (c) present; no stuck
   proofs. Commit `10bee6b`.
+- 2026-10-17: original (Rocq Stdlib `Lra` for the interface), 3 new
+  files (Numbers/LinarithSound, Linarith, LinarithTests) and numerals
+  and constant products in LinearForm and LinearTerm: the tactic
+  `linarith` over any ordered field by reflection to Fourier-Motzkin,
+  eighteen `Reals/Inequalities` lemmas re-proved with it; section 2
+  linear arithmetic complete; no stuck proofs. Commit `43c42ab`.
