@@ -208,3 +208,9 @@ One line per landed batch: date, source, files, commit.
   the binomial theorem, mean, variance and its range; concept-map
   section 6 discrete-distributions rows complete, section 1's stale
   defect note cleared; no stuck proofs. Commit `90b8409`.
+- 2026-10-17: StatProofBook, 8 new files (StatsBook/StatsLibEntropy,
+  BernEnt, BernKl, EntNonneg, KlEnt, KlNonneg, DuniEnt, DuniMaxent):
+  entropy, cross-entropy and KL divergence on {0, ..., n}, Gibbs'
+  inequality, the uniform maximises entropy; concept-map section 6
+  entropy node split into two, first row present; no stuck proofs.
+  Commit `342619d`.
