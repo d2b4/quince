@@ -424,3 +424,8 @@ theories/Algebra/FreeGroupWords.v
 theories/Algebra/FreeGroup.v
 theories/Algebra/NormalClosure.v
 theories/Algebra/Presentation.v
+theories/Algebra/RingHom.v
+theories/Algebra/Ideal.v
+theories/Algebra/IdealGenerated.v
+theories/Algebra/QuotientRing.v
+theories/Algebra/RingFirstIsomorphism.v
