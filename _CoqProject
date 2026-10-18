@@ -23,6 +23,7 @@ theories/Analysis/Gaussian.v
 theories/Analysis/GaussianDerivative.v
 theories/Analysis/GeometricSeries.v
 theories/Analysis/Improper.v
+theories/Analysis/ImproperAlgebra.v
 theories/Analysis/ImproperComparison.v
 theories/Analysis/ImproperExp.v
 theories/Analysis/ImproperLine.v
@@ -75,6 +76,7 @@ theories/Probability/WeakLaw.v
 theories/Probability/Density.v
 theories/Probability/UniformDensity.v
 theories/Probability/ExponentialDensity.v
+theories/Probability/DiffEntropy.v
 theories/Combinatorics/Binomial.v
 theories/Combinatorics/BoundedSearch.v
 theories/Combinatorics/Counting.v

@@ -440,7 +440,9 @@ trials, not taken from the StatsBook binomial files.
 `Analysis/IntegralPiecewise.v`, `ExpPolyDecay.v`, `ImproperPiecewise.v`
 and `Probability/Density.v`, `UniformDensity.v`,
 `ExponentialDensity.v` (2026-10-18) are original, with textbook
-statements. `Analysis/` (2026-10-17) stubs the exponential and the
+statements. `Analysis/ImproperAlgebra.v` and `Probability/DiffEntropy.v`
+(2026-10-18) are original, with Cover and Thomas, *Elements of
+Information Theory*, chapter 8, as a statement list only. `Analysis/` (2026-10-17) stubs the exponential and the
 logarithm with six axioms, the textbook properties from which Rocq
 Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
 statistics line uses; the lemma names follow Stdlib's, nothing is
@@ -599,4 +601,6 @@ through a Boolean encoding so that no Funext is assumed.
 | `theories/Probability/Density.v` | 112 | original (`Density`, `is_cdf`, `cdf_unique`, `cdf_increment`, `cdf_mono`, `is_expectation`, `expectation_unique`, `is_mean`, `is_variance`, `variance_unique`) |
 | `theories/Probability/UniformDensity.v` | 205 | original (`unif`, `unif_total`, `uniform`, `unif_cdf`, `uniform_cdf`, `uniform_mean`, `uniform_variance`) |
 | `theories/Probability/ExponentialDensity.v` | 183 | original (`expo`, `expo_total`, `exponential`, `expo_cdf`, `exponential_cdf`, `decay_lim`, `moment_from`, `exponential_mean`, `exponential_variance`) |
+| `theories/Analysis/ImproperAlgebra.v` | 81 | original (`improper_ext`, `improper_plus`, `improper_scal`: the whole-line counterparts of `Analysis/Improper`'s lemmas) |
+| `theories/Probability/DiffEntropy.v` | 118 | original; Cover and Thomas, *Elements of Information Theory*, chapter 8, statements only (`xlogx`, `xlogx_nonpos`, `xlogx_pos`, `is_diff_entropy`, `diff_entropy_unique`, `uniform_entropy`, `expo_entropy_integrand`, `exponential_entropy`) |
 | `theories/Reals/Ring.v` | 180 | original (axiom-free since 2026-10-17: `Req` by decidable cases) |
