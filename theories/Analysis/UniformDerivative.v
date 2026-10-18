@@ -19,16 +19,18 @@
     Dependencies: UniformConvergence; Reals Axioms, Ring, Order,
     Inequalities, MinMax, Abs, AbsTriangle, Dist; Analysis Sequences,
     LimitAlgebra, LimitOrder, FunctionLimits, Continuity, Derivatives,
-    ExtremeValue, Rolle, MeanValue, IntermediateValue; Hierarchy Operations, Notations;
-    HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.
+    ExtremeValue, Rolle, MeanValue, IntermediateValue; Hierarchy
+    Operations, Notations, OrderedRing; Numbers Linarith; HoTT Basics,
+    Types, Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Abs AbsTriangle Dist.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder FunctionLimits Continuity
   Derivatives ExtremeValue Rolle MeanValue IntermediateValue UniformConvergence.
+From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
 Section UniformDerivative.
@@ -38,10 +40,7 @@ Section UniformDerivative.
   (** * 1. A bounded derivative bounds the increments *)
 
   Lemma Rplus_le_lt (x y z w : R) : x ≤ y -> z < w -> x + z < y + w.
-  Proof.
-    intros h1 h2. refine (Rlt_rewrite_l (Rplus_comm _ _) (Rlt_rewrite_r (Rplus_comm _ _) _)).
-    exact (Rplus_lt_le_compat _ _ _ _ h2 h1).
-  Qed.
+  Proof. intros. linarith. Qed.
 
   Lemma increment_bound_lt (p p' : R -> R) (u v c : R) (uv : u < v)
     (hd : forall y, u ≤ y -> y ≤ v -> derivable_pt_lim p y (p' y))

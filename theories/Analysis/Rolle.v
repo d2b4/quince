@@ -19,23 +19,25 @@
     Layer: Analysis.
     Dependencies: Reals Axioms, Ring, Order, Inequalities, MinMax, Abs,
     Dist; Analysis Sequences, FunctionLimits, Continuity, Derivatives,
-    IntervalCover, ExtremeValue; Hierarchy Operations, Notations; HoTT
-    Basics, Types, Truncations, ExcludedMiddle.
+    IntervalCover, ExtremeValue; Hierarchy Operations, Notations,
+    OrderedRing; Numbers Linarith; HoTT Basics, Types, Truncations,
+    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Abs Dist.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives IntervalCover
   ExtremeValue.
+From Quince.Numbers Require Import Linarith.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Points near an interior point *)
 
 Lemma Rhalf_lt (m : R) : 0 < m -> m / 2 < m.
-Proof. intro p. exact (Rlt_rewrite_r (Rhalf_sum m) (Rlt_plus_pos (m / 2) _ (Rhalf_pos m p))). Qed.
+Proof. intro. linarith. Qed.
 
 Lemma dist_interior (a b x y : R) : Rdist y x < Rmin (x - a) (b - x) -> prod (a < y) (y < b).
 Proof.

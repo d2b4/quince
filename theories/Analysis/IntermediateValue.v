@@ -18,15 +18,17 @@
 
     Layer: Analysis.
     Dependencies: Reals Axioms, Ring, Order, Inequalities, Dist,
-    Completeness; Analysis Sequences, Continuity, ExtremeValue;
-    Hierarchy Operations, Notations; HoTT Basics, Types, Truncations.
+    Completeness; Analysis Sequences, Continuity, ExtremeValue; Hierarchy
+    Operations, Notations, OrderedRing; Numbers Linarith; HoTT Basics,
+    Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Dist Completeness.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity ExtremeValue.
+From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Inequalities near a point *)
@@ -38,19 +40,16 @@ Proof.
 Qed.
 
 Lemma Rminus_half_lt (c d : R) : 0 < d -> c - d < c - d / 2.
-Proof.
-  intro pd. refine (Rlt_rewrite_r _ (Rlt_plus_pos (c - d) (d / 2) (Rhalf_pos d pd))).
-  refine (ap (fun w => (c - w) + d / 2) (Rhalf_sum d)^ @ _). ring_paths.
-Qed.
+Proof. intro. linarith. Qed.
 
 Lemma Rhalf_lt_self (d : R) : 0 < d -> d / 2 < d.
-Proof. intro pd. exact (Rlt_rewrite_r (Rhalf_sum d) (Rlt_plus_pos _ _ (Rhalf_pos d pd))). Qed.
+Proof. intro. linarith. Qed.
 
 Lemma Rminus_self (x : R) : x - x = 0.
 Proof. exact (Rplus_opp_r x). Qed.
 
 Lemma Rminus_lt_self (c d : R) : 0 < d -> c - d < c.
-Proof. intro pd. refine (Rlt_rewrite_r _ (Rlt_plus_pos (c - d) d pd)). ring_paths. Qed.
+Proof. intro. linarith. Qed.
 
 (** * 2. The theorem at zero *)
 
@@ -95,10 +94,10 @@ Qed.
 (** * 3. Any intermediate value; decreasing functions *)
 
 Lemma Rle_minus_0 (x y : R) : x ≤ y -> x - y ≤ 0.
-Proof. intro h. exact (Rle_rewrite_r (Rminus_self y) (Rplus_le_compat_r _ _ (- y) h)). Qed.
+Proof. intro. linarith. Qed.
 
 Lemma Rminus_0_le (x y : R) : y ≤ x -> 0 ≤ x - y.
-Proof. intro h. exact (Rle_rewrite_l (Rminus_self y) (Rplus_le_compat_r _ _ (- y) h)). Qed.
+Proof. intro. linarith. Qed.
 
 Lemma Rminus_eq_0 (x y : R) : x - y = 0 -> x = y.
 Proof.

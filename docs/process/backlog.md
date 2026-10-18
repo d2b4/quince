@@ -41,3 +41,9 @@ maintain status columns.
 - 2026-10-18: `Analysis/LnModel.v` gives the matching model of the two
   `Analysis/Ln` axioms over `exp_series_model` (`ln_series_model`), so
   both stubs now have a model; retiring them remains the decision above.
+- 2026-10-18: `linarith` now runs in `Analysis/` and the layers above
+  it, and nineteen small inequality lemmas of `Analysis/` use it. The
+  inequality chains inside larger proofs there (`Rle_rewrite_l _
+  (Rle_rewrite_r _ (Rplus_le_compat ...))` and the like) are still
+  written by hand; replace them when a file is next touched. `Reals/`
+  may not import `Numbers/`, so `Reals/Inequalities` keeps its proofs.

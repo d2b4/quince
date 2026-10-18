@@ -660,15 +660,15 @@ files are original, with Mathlib's statements as the list only.
 | `theories/Hierarchy/OrderedSquares.v` | 147 | original (differences, monotone multiplication, squares in an ordered field; Mathlib's `sub_nonneg`, `mul_self_nonneg`, `mul_self_eq_zero`, `abs_le_of_sq_le_sq` for the statement list), added 2026-10-18 for section 11's inner products |
 | `theories/Numbers/DecFieldTactic.v` | 144 | original (Stdlib `ring` and `field` for any commutative ring or decidable field with decidable paths, generic in the carrier after `Numbers/IntRing` and `Reals/Ring`; a registering section unsets universe polymorphism) |
 | `theories/Numbers/OfInt.v` | 177 | original (`of_int` into any ring by the sign, the ring-map laws by the kernel's `Int_ind`, monotone and injective into a strictly ordered ring; statement list of Coq-HoTT `Classes.interfaces.integers` and Mathlib's `Int.cast`) |
-| `theories/Numbers/OfQ.v` | 181 | original (fraction identities by `dec_field` in one monomorphic section; `of_Q` into any ordered field by `Quotient_rec` with the ring-map laws; statement list of Coq-HoTT `Classes.interfaces.rationals` and Mathlib's `Rat.cast`) |
+| `theories/Numbers/OfQ.v` | 200 | original (fraction identities by `dec_field` in one monomorphic section; `of_Q` into any ordered field by `Quotient_rec` with the ring-map laws and inverses, the latter by uniqueness of inverses; statement list of Coq-HoTT `Classes.interfaces.rationals` and Mathlib's `Rat.cast`) |
 | `theories/Numbers/OfQOrder.v` | 131 | original (`of_Q` strictly monotone, reflecting both orders and injective; statement list of Coq-HoTT `Classes.orders.fields`, `Classes.theory.rationals` and Mathlib's `Rat.cast_strictMono`) |
 | `theories/Numbers/LinearForm.v` | 232 | original (linear forms over `Q` as a constant and a coefficient list, their operations and denotation in an ordered field through `of_Q`, the ring identities by `dec_ring` in one monomorphic section; shape of Rocq Stdlib `micromega/RingMicromega`, `EnvRing` only) |
-| `theories/Numbers/LinearTerm.v` | 146 | original (the syntax of linear terms, its denotation and normalisation to a linear form with soundness; shape of Stdlib `EnvRing`'s `PExpr`, `norm_aux_spec` only) |
+| `theories/Numbers/LinearTerm.v` | 152 | original (the syntax of linear terms, its denotation and normalisation to a linear form with soundness, inverses of atom-free terms as constants; shape of Stdlib `EnvRing`'s `PExpr`, `norm_aux_spec` only) |
 | `theories/Numbers/LinearConstraint.v` | 117 | original (strict and non-strict constraints over linear forms, positive combinations and the contradiction test, with soundness; the certificate idea of Rocq Stdlib `micromega/Fourier`, `RingMicromega`'s `checker` only) |
 | `theories/Numbers/FourierMotzkin.v` | 196 | original (Fourier-Motzkin elimination over `Q`, the refutation sound in any ordered field; examples computed by conversion; soundness only) |
 | `theories/Numbers/LinarithSound.v` | 139 | original (hypotheses as pairs of linear terms, the reflective soundness theorem, negation of the goal by trichotomy; Rocq Stdlib `Lra`'s design in outline only) |
-| `theories/Numbers/Linarith.v` | 178 | original (the tactic `linarith` over any `IsOrderedField`: Ltac reification whose denotation is the goal up to conversion, atoms for products of two non-constant factors, the check by `vm_compute`; the user interface of Rocq Stdlib `Lra`, the name of Mathlib's `linarith`; no plugin) |
-| `theories/Numbers/LinarithTests.v` | 99 | original (eighteen lemmas of `Reals/Order` and `Reals/Inequalities` restated over any ordered field and each proved by one `linarith`, with two examples of scalars and atoms) |
+| `theories/Numbers/Linarith.v` | 190 | original (the tactic `linarith` over any `IsOrderedField`: Ltac reification whose denotation is the goal up to conversion, atoms for products of two non-constant factors and inverses of non-constant terms, the check by `vm_compute`; the user interface of Rocq Stdlib `Lra`, the name of Mathlib's `linarith`; no plugin) |
+| `theories/Numbers/LinarithTests.v` | 119 | original (eighteen lemmas of `Reals/Order` and `Reals/Inequalities` restated over any ordered field and each proved by one `linarith`, with examples of scalars and atoms, and halves and thirds as inverses of constants) |
 | `theories/Experiments/SpecEquiv.v` | 171 | original |
 | `theories/Reals/Axioms.v` | 248 | original (since 2026-10-17 one structure axiom, `IsArchimedeanField R`, and eight for the type and operations; the laws of Stdlib's `Raxioms.v` are projections under Stdlib's names) |
 | `theories/Reals/Order.v` | 68 | original |
@@ -684,7 +684,7 @@ files are original, with Mathlib's statements as the list only.
 | `theories/Analysis/Ln.v` | 121 | original (stub: two axioms; the rest derived) |
 | `theories/Analysis/Rpower.v` | 53 | original (defined as exp (y * ln x)) |
 | `theories/Analysis/Sqrt.v` | 89 | original (defined by cases on trichotomy; `sqrt_exp_ln`, `ln_sqrt`, `sqrt_mult` added 2026-10-18) |
-| `theories/Analysis/Sequences.v` | 127 | original (`Un_cv` with the truncated existential, a proposition under Funext; Stdlib `Rseries`, `SeqProp` names) |
+| `theories/Analysis/Sequences.v` | 128 | original (`Un_cv` with the truncated existential, a proposition under Funext; Stdlib `Rseries`, `SeqProp` names) |
 | `theories/Analysis/LimitAlgebra.v` | 121 | original (the algebra of limits; Stdlib `SeqProp` names) |
 | `theories/Analysis/LimitOrder.v` | 76 | original (limits and order, the squeeze; Stdlib `SeqProp`, `Rlimit` shapes) |
 | `theories/Analysis/Series.v` | 94 | original (`infinite_sum` as `Un_cv` of `sum_f_R0`; Stdlib `Rfunctions`, `PartSum` names) |
@@ -698,36 +698,36 @@ files are original, with Mathlib's statements as the list only.
 | `theories/Analysis/MonotoneConvergence.v` | 64 | original (`growing_cv` under `ExcludedMiddle` as a section hypothesis, the statement implying LPO) |
 | `theories/Analysis/IntervalCover.v` | 102 | original (under `ExcludedMiddle`: `lub_approx`; `interval_cover`, local bounds of a class closed under maximum give a global bound, by the supremum argument) |
 | `theories/Analysis/ExtremeValue.v` | 100 | original (bounds and extreme values on [a, b] under `ExcludedMiddle`) |
-| `theories/Analysis/Rolle.v` | 156 | original (`Rolle` under `ExcludedMiddle` through the extreme value theorem) |
+| `theories/Analysis/Rolle.v` | 158 | original (`Rolle` under `ExcludedMiddle` through the extreme value theorem) |
 | `theories/Analysis/MeanValue.v` | 104 | original (under `ExcludedMiddle`: `MVT` through Rolle and the chord) |
 | `theories/Analysis/ExpDerivative.v` | 111 | original (`(1 - h) (exp h - 1 - h) ≤ h * h` from the stub axioms, then `derivable_pt_lim_quadratic`; Stdlib `Exp_prop` names, proof different: Stdlib differentiates the power series) |
 | `theories/Analysis/LnDerivative.v` | 127 | original (`(1 + t) (t - ln (1 + t)) ≤ t * t` from the stub axioms; Stdlib `Rpower` names, proof different: Stdlib inverts the derivative of `exp`) |
 | `theories/Analysis/UniformContinuity.v` | 148 | original (`Heine_cor2` under `ExcludedMiddle` by the supremum of the points with a modulus; Stdlib `Rtopology`, `RiemannInt` names, proof different: Stdlib uses compactness) |
 | `theories/Analysis/DarbouxSums.v` | 141 | original (lower and upper sums inductive over a partition with any bounding constant per piece) |
 | `theories/Analysis/Integral.v` | 154 | original (`Riemann_integrable` as the Darboux criterion, `RiemannInt` by `completeness` on the lower sums; Stdlib `RiemannInt` names, proof different: Stdlib uses step functions) |
-| `theories/Analysis/IntegralContinuous.v` | 140 | original (`continuity_implies_RiemannInt` under `ExcludedMiddle` through `Heine_cor2` and `archimedes`; Stdlib `RiemannInt` name, proof different) |
+| `theories/Analysis/IntegralContinuous.v` | 138 | original (`continuity_implies_RiemannInt` under `ExcludedMiddle` through `Heine_cor2` and `archimedes`; Stdlib `RiemannInt` name, proof different) |
 | `theories/Analysis/DarbouxAlgebra.v` | 144 | original (monotonicity, scaling and splitting of Darboux sums) |
 | `theories/Analysis/DarbouxPlus.v` | 70 | original (`lower_sum_shift`; `lower_sum_plus` over two partitions by splitting one at the points of the other; `upper_sum_plus` by negation) |
 | `theories/Analysis/IntegralLinear.v` | 197 | original (integrability by squeezing; Stdlib `RiemannInt_P10`, `P13`, `P19` statements, proof different) |
-| `theories/Analysis/IntegralAdditive.v` | 113 | original (Chasles' relation; Stdlib `RiemannInt_P22`, `P23`, `P24`, `P26` statements, proof different) |
+| `theories/Analysis/IntegralAdditive.v` | 111 | original (Chasles' relation; Stdlib `RiemannInt_P22`, `P23`, `P24`, `P26` statements, proof different) |
 | `theories/Analysis/IntegralDerivative.v` | 121 | original (the derivative of an integral from bounds on its increments) |
 | `theories/Analysis/Primitive.v` | 116 | original (under `ExcludedMiddle` for `f` continuous everywhere, the oriented `primitive` by `Rle_lt_dec`; Stdlib `primitive`, `RiemannInt_P9`, `P28` statements, proof different) |
 | `theories/Analysis/FTC.v` | 122 | original (under `ExcludedMiddle`: `FTC_Riemann` through bounds on increments; Stdlib `FTC_Riemann` statement, proof different) |
 | `theories/Analysis/Improper.v` | 125 | original (improper integrals over a half-line and their algebra) |
 | `theories/Analysis/ImproperComparison.v` | 109 | original (under `ExcludedMiddle`, the comparison test as the least upper bound of the integrals over [a, b]) |
-| `theories/Analysis/ImproperLine.v` | 105 | original (improper integrals over the line as a joint limit, and from two halves by Chasles) |
+| `theories/Analysis/ImproperLine.v` | 106 | original (improper integrals over the line as a joint limit, and from two halves by Chasles) |
 | `theories/Analysis/ImproperExp.v` | 109 | original (under `ExcludedMiddle`, the improper integral of the exponential decay by `FTC_Riemann`) |
-| `theories/Analysis/IntermediateValue.v` | 137 | original (the intermediate value theorem by the least upper bound of the points where `f ≤ 0`; no `ExcludedMiddle`) |
-| `theories/Analysis/MonotoneInverse.v` | 175 | original (the inverse through the intermediate value theorem after clamping, continuous at interior points by a bracket) |
+| `theories/Analysis/IntermediateValue.v` | 136 | original (the intermediate value theorem by the least upper bound of the points where `f ≤ 0`; no `ExcludedMiddle`) |
+| `theories/Analysis/MonotoneInverse.v` | 173 | original (the inverse through the intermediate value theorem after clamping, continuous at interior points by a bracket) |
 | `theories/Analysis/IntegrationRules.v` | 123 | original (under `ExcludedMiddle`: integration by parts by the product rule and `FTC_Riemann`; substitution by the chain rule into the oriented `primitive`) |
 | `theories/Analysis/TaylorPoly.v` | 132 | original (`Rfact` from the kernel's `factorial`; the derivative of the Taylor polynomial in its centre telescopes to `D (S n) t (x - t)^n / n!`) |
 | `theories/Analysis/Taylor.v` | 119 | original (under `ExcludedMiddle`: the Lagrange remainder by Rolle on an auxiliary function, for `a < x`) |
 | `theories/Analysis/AbsoluteSeries.v` | 149 | original (the comparison test through the Cauchy criterion; the geometric series absolutely) |
-| `theories/Analysis/RatioTest.v` | 146 | original (the ratio test, with the limit form at `k = (L + 1) / 2`) |
+| `theories/Analysis/RatioTest.v` | 141 | original (the ratio test, with the limit form at `k = (L + 1) / 2`) |
 | `theories/Analysis/Radius.v` | 118 | original (Abel's lemma; the radius by completeness, its inside under `ExcludedMiddle`) |
-| `theories/Analysis/CauchyProduct.v` | 160 | original (Mertens' theorem by a split at an index) |
+| `theories/Analysis/CauchyProduct.v` | 159 | original (Mertens' theorem by a split at an index) |
 | `theories/Analysis/UniformConvergence.v` | 118 | original (uniform convergence on `[lo, hi]`, continuity of the limit at interior points, the Weierstrass M-test) |
-| `theories/Analysis/UniformDerivative.v` | 158 | original (under `ExcludedMiddle`: differentiation of a uniform limit by the mean value theorem, without continuity of the derivatives) |
+| `theories/Analysis/UniformDerivative.v` | 157 | original (under `ExcludedMiddle`: differentiation of a uniform limit by the mean value theorem, without continuity of the derivatives) |
 | `theories/Analysis/PowerSeriesTerms.v` | 133 | original (partial sums of a power series and their derivatives, bounded by the ratio test) |
 | `theories/Analysis/PowerSeries.v` | 122 | original (continuity by the M-test and Abel's lemma; the derivative under `ExcludedMiddle`) |
 | `theories/Analysis/ExpSeries.v` | 108 | original (the exponential series converges at every radius by the ratio test) |
@@ -735,10 +735,10 @@ files are original, with Mathlib's statements as the list only.
 | `theories/Analysis/ExpModel.v` | 127 | original (the functional equation by Mertens' theorem; the record `ExpModel` of the four `Analysis/Exp` axioms and `exp_series_model`) |
 | `theories/Analysis/LnModel.v` | 139 | original (the logarithm by the intermediate value theorem; the record `LnModel` of the two `Analysis/Ln` axioms and `ln_series_model`) |
 | `theories/Analysis/ParamCover.v` | 93 | original (the tube lemma on [a, b] by the supremum argument of `IntervalCover`) |
-| `theories/Analysis/ParamContinuity.v` | 181 | original (joint continuity on a rectangle gives uniform continuity there and a continuous parametric integral) |
+| `theories/Analysis/ParamContinuity.v` | 182 | original (joint continuity on a rectangle gives uniform continuity there and a continuous parametric integral) |
 | `theories/Analysis/ParamDerivative.v` | 126 | original (`slice_quotient`, `integral_quotient`, `param_derivative`: Leibniz's rule) |
 | `theories/Analysis/LipschitzIntegrable.v` | 74 | original (uniformly continuous and Lipschitz functions are integrable) |
-| `theories/Analysis/Pi.v` | 162 | original (`pi` as twice the integral of `1 / (1 + x^2)` over [0, 1], with bounds) |
+| `theories/Analysis/Pi.v` | 161 | original (`pi` as twice the integral of `1 / (1 + x^2)` over [0, 1], with bounds) |
 | `theories/Analysis/JointContinuity.v` | 130 | original (joint continuity at a point and its algebra) |
 | `theories/Analysis/GaussianDerivative.v` | 188 | original; outline from K. Conrad, "The Gaussian integral" (the parametric integral and its derivative) |
 | `theories/Analysis/Gaussian.v` | 205 | original; outline from K. Conrad, "The Gaussian integral" (the bounds and limit giving `gaussian_integral`) |

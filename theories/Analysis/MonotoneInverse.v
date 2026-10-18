@@ -20,28 +20,26 @@
     Layer: Analysis.
     Dependencies: IntermediateValue; Reals Axioms, Ring, Order,
     Inequalities, MinMax, Dist; Analysis Sequences, FunctionLimits,
-    Continuity, ExtremeValue; Hierarchy Operations, Notations; HoTT
-    Basics, Types, Truncations.
+    Continuity, ExtremeValue; Hierarchy Operations, Notations,
+    OrderedRing; Numbers Linarith; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Dist.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity ExtremeValue
   IntermediateValue.
+From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Strictly increasing functions *)
 
 Lemma Rle_minus_swap (x u e : R) : e ≤ x - u -> u ≤ x - e.
-Proof.
-  intro h. refine (Rle_rewrite_l _ (Rplus_le_compat_l x _ _ (Ropp_le_contravar _ _ h))).
-  ring_paths.
-Qed.
+Proof. intro. linarith. Qed.
 
 Lemma Rle_plus_swap (x u e : R) : e ≤ u - x -> x + e ≤ u.
-Proof. intro h. refine (Rle_rewrite_r _ (Rplus_le_compat_l x _ _ h)). ring_paths. Qed.
+Proof. intro. linarith. Qed.
 
 Definition strict_incr_on (f : R -> R) (a b : R) : Type
   := forall x y, a ≤ x -> x < y -> y ≤ b -> f x < f y.

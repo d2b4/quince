@@ -14,17 +14,18 @@
     3. From the two half-lines
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, Dist,
-    MinMax; Analysis Sequences, UniformContinuity, Integral,
-    IntegralAdditive, Improper; Hierarchy Operations and Notations;
-    HoTT Basics, Types, Truncations.
+    Dependencies: Reals Axioms, Ring, Order, Inequalities, Dist, MinMax;
+    Analysis Sequences, UniformContinuity, Integral, IntegralAdditive,
+    Improper; Hierarchy Operations, Notations, OrderedRing; Numbers
+    Linarith; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Dist MinMax.
 From Quince.Analysis Require Import Sequences UniformContinuity Integral IntegralAdditive Improper.
+From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The left half-line and the whole line *)
@@ -40,7 +41,7 @@ Definition is_improper (f : R -> R) (l : R) : Type
                                            A ≤ - K -> K ≤ B -> Rdist (RiemannInt f A B pr) l < eps}).
 
 Lemma Ropp_le_swap (x K : R) : - x ≤ K -> - K ≤ x.
-Proof. intro h. exact (Rle_rewrite_r (Ropp_involutive x) (Ropp_le_contravar _ _ h)). Qed.
+Proof. intro. linarith. Qed.
 
 (** * 2. Uniqueness *)
 

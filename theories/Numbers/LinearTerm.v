@@ -46,7 +46,8 @@ Inductive LinTerm :=
   | lin_sub (s t : LinTerm)
   | lin_neg (t : LinTerm)
   | lin_scale (q : Q) (t : LinTerm)
-  | lin_mult (s t : LinTerm).
+  | lin_mult (s t : LinTerm)
+  | lin_inv (t : LinTerm).
 
 Section Denotation.
 
@@ -63,6 +64,7 @@ Section Denotation.
     | lin_neg t => - lin_den env t
     | lin_scale q t => of_Q q * lin_den env t
     | lin_mult s t => lin_den env s * lin_den env t
+    | lin_inv t => / lin_den env t
     end.
 
 End Denotation.
@@ -80,6 +82,7 @@ Fixpoint lin_normalise (t : LinTerm) : LinForm :=
   | lin_neg t => lf_scale (neg 1) (lin_normalise t)
   | lin_scale q t => lf_scale q (lin_normalise t)
   | lin_mult s t => lf_mult (lin_normalise s) (lin_normalise t)
+  | lin_inv t => lf_constant (/ lf_const (lin_normalise t))
   end.
 
 (** A term is linear when each product has a factor whose normal form
@@ -92,6 +95,7 @@ Fixpoint lin_linearb (t : LinTerm) : Bool :=
       andb (andb (lin_linearb s) (lin_linearb t))
         (orb (coefs_zerob (lf_coefs (lin_normalise s)))
              (coefs_zerob (lf_coefs (lin_normalise t))))
+  | lin_inv t => andb (lin_linearb t) (coefs_zerob (lf_coefs (lin_normalise t)))
   | _ => true
   end.
 
@@ -110,7 +114,7 @@ Section Soundness.
   Theorem lin_normalise_sound (env : nat -> F) (t : LinTerm) (l : lin_linearb t = true)
     : lf_den env (lin_normalise t) = lin_den env t.
   Proof.
-    induction t as [n | | | q | s IHs t IHt | s IHs t IHt | t IHt | q t IHt | s IHs t IHt];
+    induction t as [n | | | q | s IHs t IHt | s IHs t IHt | t IHt | q t IHt | s IHs t IHt | t IHt];
       cbn in *.
     - exact (lf_den_var env n).
     - exact (lf_den_constant env zero @ of_Q_zero).
@@ -124,6 +128,8 @@ Section Soundness.
     - rewrite lf_den_scale, (IHt l). reflexivity.
     - destruct (andb_true _ _ l) as [lst z]. destruct (andb_true _ _ lst) as [ls lt].
       rewrite (lf_den_mult env _ _ z), (IHs ls), (IHt lt). reflexivity.
+    - destruct (andb_true _ _ l) as [lt z].
+      rewrite lf_den_constant, of_Q_inv, <- (lf_den_of_zerob env _ z), (IHt lt). reflexivity.
   Qed.
 
 End Soundness.

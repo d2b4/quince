@@ -17,18 +17,20 @@
     3. Mertens' theorem
 
     Layer: Analysis.
-    Dependencies: AbsoluteSeries; Reals Axioms, Ring, Order,
-    Inequalities, Abs, AbsTriangle, Dist, Sum; Analysis Sequences,
-    LimitAlgebra, CauchyComplete, Series; Hierarchy Operations,
-    Notations, RangeSum; HoTT Basics, Types, Truncations, Spaces.Nat.
+    Dependencies: AbsoluteSeries; Reals Axioms, Ring, Order, Inequalities,
+    Abs, AbsTriangle, Dist, Sum; Analysis Sequences, LimitAlgebra,
+    CauchyComplete, Series; Hierarchy Operations, Notations, OrderedRing,
+    RangeSum; Numbers Linarith; HoTT Basics, Types, Truncations,
+    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
+From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra CauchyComplete Series
   AbsoluteSeries.
+From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
 Section Product.
@@ -81,10 +83,7 @@ Section Product.
   Proof. refine (Rle_rewrite_r _ (Rabs_triang x (- y))). rewrite Rabs_Ropp. reflexivity. Qed.
 
   Lemma Rplus_le_lt_compat (x y z w : R) : x ≤ y -> z < w -> x + z < y + w.
-  Proof.
-    intros h1 h2. refine (Rlt_rewrite_l (Rplus_comm _ _) (Rlt_rewrite_r (Rplus_comm _ _) _)).
-    exact (Rplus_lt_le_compat _ _ _ _ h2 h1).
-  Qed.
+  Proof. intros. linarith. Qed.
 
   Lemma block_sum_scal (f : nat -> R) (c : R) (M k : nat)
     : block_sum (fun i => f i * c) M k = block_sum f M k * c.

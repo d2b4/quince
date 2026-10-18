@@ -22,16 +22,17 @@
     Dependencies: ParamCover, UniformContinuity, IntermediateValue,
     Integral, IntegralLinear; Reals Axioms, Ring, Order, Inequalities,
     Abs, AbsTriangle, Dist; Analysis Sequences, FunctionLimits,
-    Continuity; Hierarchy Operations, Notations; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
+    Continuity; Hierarchy Operations, Notations, OrderedRing; Numbers
+    Linarith; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity UniformContinuity
   IntermediateValue Integral IntegralLinear ParamCover.
+From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Joint continuity and closeness on a box *)
@@ -149,7 +150,7 @@ Section Param.
   Qed.
 
   Lemma Rlength_pos (c d : R) (cd : c ≤ d) : 0 < d - c + 1.
-  Proof. exact (Rle_lt_trans _ _ _ (Rminus_0_le d c cd) (Rlt_plus_pos _ 1 Rlt_0_1)). Qed.
+  Proof. linarith. Qed.
 
   Lemma length_scaled_lt (c d eps : R) (cd : c ≤ d) (he : 0 < eps)
     : eps / (d - c + 1) * (d - c) < eps.

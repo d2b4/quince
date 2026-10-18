@@ -1,7 +1,7 @@
 (** The rationals in any ordered field: [of_Q] sends the class of a
     fraction [n / d] to [of_int n / of_int d], well defined because a
     positive denominator goes to a nonzero element; it preserves zero,
-    one, addition, negation and multiplication, and agrees with
+    one, addition, negation, multiplication and inverses, and agrees with
     [of_int] and [of_nat]. The order is OfQOrder.v.
 
     Original. The statement list is Coq-HoTT
@@ -78,6 +78,15 @@ Section FractionIdentities.
     : c / d - a / b = (c * b - a * d) * (/ b * / d).
   Proof. dec_field; side. Qed.
 
+  (** An element with a right inverse is non-zero, and the inverse is
+      its [/]. *)
+  Lemma inv_of_mult_one (a b : F) (e : a * b = 1) : b = / a.
+  Proof.
+    destruct (dec_paths a 0) as [z | na].
+    - elim decfield_nontrivial. refine (e^ @ _). rewrite z. dec_ring.
+    - refine (_ @ ap (fun w => w / a) e @ _); dec_field; side.
+  Qed.
+
 End FractionIdentities.
 
 (** * 2. The rationals in an ordered field *)
@@ -143,6 +152,16 @@ Section OfQ.
 
   Lemma of_Q_sub (x y : Q) : of_Q (x - y) = of_Q x - of_Q y.
   Proof. exact (of_Q_plus x (- y) @ ap (plus _) (of_Q_neg y)). Qed.
+
+  Lemma of_Q_inv (x : Q) : of_Q (/ x) = / of_Q x.
+  Proof.
+    destruct (Q_eq_or_eqb_false x 0) as [e | ne].
+    - destruct e^.
+      exact (ap of_Q decfield_inv_0 @ of_Q_zero @ decfield_inv_0^ @ ap inv of_Q_zero^).
+    - assert (nx : x <> 0) by exact (fun e => true_ne_false ((Q_eqb_paths e)^ @ ne)).
+      apply inv_of_mult_one.
+      exact ((of_Q_mult _ _)^ @ ap of_Q (Q_mult_inv x nx) @ of_Q_one).
+  Qed.
 
   (** * 4. Agreement with [of_int] and [of_nat] *)
 

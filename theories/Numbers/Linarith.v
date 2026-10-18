@@ -10,8 +10,9 @@
     Original. The user interface follows Rocq Stdlib's Lra
     (rocq-stdlib 9.1.0) and the name Mathlib's [linarith]; there is no
     plugin and no certificate search, only FourierMotzkin.v's
-    elimination. A product is linear when one factor is free of atoms;
-    any other product, and any other subterm, is an atom.
+    elimination. A product is linear when one factor is free of atoms,
+    and an inverse when its argument is, so [x / 2] is half of [x];
+    any other product or inverse, and any other subterm, is an atom.
 
     Contents:
     1. Atoms
@@ -76,8 +77,9 @@ Ltac linarith_has_var t :=
   | _ => constr:(false)
   end.
 
-(** A product with a factor free of atoms is reified as a product;
-    any other product is an atom. *)
+(** A product with a factor free of atoms is reified as a product, and
+    the inverse of a term free of atoms as an inverse; any other product
+    or inverse is an atom. *)
 Ltac linarith_reify t l :=
   lazymatch t with
   | @zero _ _ => constr:((lin_zero, l))
@@ -107,6 +109,16 @@ Ltac linarith_reify t l :=
   | @neg _ _ ?a =>
       let ra := linarith_reify a l in
       lazymatch ra with (?ta, ?la) => constr:((lin_neg ta, la)) end
+  | @inv _ _ ?a =>
+      let ra := linarith_reify a l in
+      lazymatch ra with
+      | (?ta, ?la) =>
+          let va := linarith_has_var ta in
+          lazymatch va with
+          | false => constr:((lin_inv ta, la))
+          | true => linarith_atom t l
+          end
+      end
   | @of_Q _ _ _ _ _ _ _ _ _ _ ?q => constr:((lin_const q, l))
   | _ => linarith_atom t l
   end.

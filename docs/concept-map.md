@@ -66,7 +66,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Linear arithmetic (a): the rationals into any ordered field: `of_Q` an injective, order-preserving and order-reflecting ring map, agreeing with `of_nat` and `of_int` | present | Quince `Numbers/OfInt`, `OfQ`, `OfQOrder`, over `Hierarchy/OrderedField` and `Numbers/DecFieldTactic`; original, Coq-HoTT `Classes.theory.rationals`, `Classes.orders.fields` for the statement list only |
 | Linear arithmetic (b): linear forms: a reified syntax of linear terms with rational coefficients, its denotation in an ordered field, normalisation to a coefficient list, and soundness of normalisation | present | Quince `Numbers/LinearForm`, `LinearTerm`; original, Rocq Stdlib `micromega/RingMicromega`, `EnvRing` for the shape only |
 | Linear arithmetic (c): Fourier-Motzkin elimination on systems of linear forms, computed in Gallina over `Q`, sound: a refutation it finds is a non-negative combination of the hypotheses that denotes `0 < 0` | present | Quince `Numbers/LinearConstraint`, `FourierMotzkin`; soundness only, no completeness; original, Rocq Stdlib `micromega/Fourier`, `RingMicromega` for the certificate idea only |
-| Linear arithmetic (d): the tactic: Ltac reification of the goal and hypotheses over any `IsOrderedField`, negation of the goal, a call to (c); tested by re-proving ten lemmas of `Reals/Order` and `Reals/Inequalities` with it | present | Quince `Numbers/LinarithSound`, `Linarith`, `LinarithTests` (lemmas of `Reals/Inequalities` restated over any ordered field, since `Numbers/` may not import `Reals/`); original, Rocq Stdlib `Lra` for the user interface only; no plugin |
+| Linear arithmetic (d): the tactic: Ltac reification of the goal and hypotheses over any `IsOrderedField`, negation of the goal, a call to (c); tested by re-proving ten lemmas of `Reals/Order` and `Reals/Inequalities` with it | present | Quince `Numbers/LinarithSound`, `Linarith`, `LinarithTests` (lemmas of `Reals/Inequalities` restated over any ordered field, since `Numbers/` may not import `Reals/`); inverses of atom-free terms read as constants since 2026-10-18, when `Analysis/` began to call it; original, Rocq Stdlib `Lra` for the user interface only; no plugin |
 
 ## 3. Order theory and domains (`theories/OrderTheory/`)
 
@@ -271,15 +271,11 @@ Long-run. Each node is split into sub-nodes before work starts.
 
 ## Open foundation gaps, taken after defects and before new nodes
 
-- Linarith's layer (open since 2026-10-17). `Numbers/Linarith` works on
-  the axiomatic reals (checked on `R` outside the tree), but the layer
-  table lets neither `Reals/` nor `Analysis/` import `Numbers/`, so the
-  files that most need it cannot call it. Either let `Analysis/` import
-  the `Numbers/` files below `Linarith` (they depend only on
-  `Hierarchy/` and the kernel), or move them to a lower layer; then
-  replace hand-written inequality chains in `Analysis/`. The batch that
-  does it updates `docs/standards/imports-and-layers.md` and
-  `scripts/check_standards.sh`.
+None is open. Closed on 2026-10-18: linarith's layer (open since
+2026-10-17). `Analysis/` and the layers that may import it may import
+`Numbers/Linarith` alone; the tactic reads the inverse of an atom-free
+term as a constant, so `x / 2` is half of `x`; nineteen hand-written
+inequality lemmas of `Analysis/` are now one call of it.
 
 ## Known defects, in the order the process takes them
 

@@ -15,18 +15,20 @@
     3. The limit form
 
     Layer: Analysis.
-    Dependencies: AbsoluteSeries; Reals Axioms, Ring, Order,
-    Inequalities, Abs, AbsTriangle, Dist, Pow, Sum; Analysis Sequences,
-    LimitOrder, CauchyComplete, Series, GeometricSeries; Hierarchy
-    Operations, Notations; HoTT Basics, Types, Truncations, Spaces.Nat.
+    Dependencies: AbsoluteSeries; Reals Axioms, Ring, Order, Inequalities,
+    Abs, AbsTriangle, Dist, Pow, Sum; Analysis Sequences, LimitOrder,
+    CauchyComplete, Series, GeometricSeries; Hierarchy Operations,
+    Notations, OrderedRing; Numbers Linarith; HoTT Basics, Types,
+    Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist Pow Sum.
 From Quince.Analysis Require Import Sequences LimitOrder CauchyComplete Series GeometricSeries
   AbsoluteSeries.
+From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
 (** * 1. A term below a sum of non-negative terms; midpoints *)
@@ -46,17 +48,10 @@ Proof.
 Qed.
 
 Lemma Rmid_gt (L M : R) : L < M -> L < (L + M) / 2.
-Proof.
-  intro h. refine (Rlt_rewrite_r _ (Rlt_plus_pos L _ (Rhalf_pos _ (Rlt_minus_pos _ _ h)))).
-  field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
-Qed.
+Proof. intro. linarith. Qed.
 
 Lemma Rmid_lt (L M : R) : L < M -> (L + M) / 2 < M.
-Proof.
-  intro h.
-  refine (Rlt_rewrite_r _ (Rlt_plus_pos ((L + M) / 2) _ (Rhalf_pos _ (Rlt_minus_pos _ _ h)))).
-  field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
-Qed.
+Proof. intro. linarith. Qed.
 
 (** * 2. The bound form *)
 

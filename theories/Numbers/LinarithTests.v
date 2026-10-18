@@ -12,6 +12,7 @@
     1. Strict order and addition
     2. Opposites
     3. Mixed and non-strict sums; constants and scalars
+    4. Inverses of constants
 
     Layer: Numbers.
     Dependencies: Linarith, Hierarchy Operations, Notations, Orders,
@@ -94,6 +95,25 @@ Section Tests.
 
   (** A product of two variables is an atom. *)
   Example linarith_atom_product (x y : F) : 0 < x * y -> x * y < 1 -> 0 < 1 - x * y.
+  Proof. intros. linarith. Qed.
+
+  (** * 4. Inverses of constants *)
+
+  (** Halves, as in the epsilon arguments of Analysis/. *)
+  Lemma half_pos (e : F) : 0 < e -> 0 < e / 2.
+  Proof. intros. linarith. Qed.
+
+  Lemma half_lt (e : F) : 0 < e -> e / 2 < e.
+  Proof. intros. linarith. Qed.
+
+  Example linarith_halves (x y e : F) : x - e / 2 < y -> y < x + e / 2 -> y - x < e.
+  Proof. intros. linarith. Qed.
+
+  Example linarith_thirds (e : F) : 0 < e -> e / 3 + e / 3 + e / 3 ≤ e.
+  Proof. intros. linarith. Qed.
+
+  (** The inverse of a variable is an atom. *)
+  Example linarith_atom_inverse (x : F) : 0 < / x -> 0 < / x + / x.
   Proof. intros. linarith. Qed.
 
 End Tests.

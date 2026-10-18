@@ -20,16 +20,17 @@
     Layer: Analysis.
     Dependencies: LipschitzIntegrable, Integral, IntegralLinear,
     FunctionLimits, Continuity; Reals Axioms, Ring, Order, Inequalities,
-    Archimedean, Abs, AbsTriangle, Dist; Hierarchy Operations,
-    Notations; HoTT Basics, Types, Truncations.
+    Archimedean, Abs, AbsTriangle, Dist; Hierarchy Operations, Notations,
+    OrderedRing; Numbers Linarith; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean Abs AbsTriangle Dist.
 From Quince.Analysis Require Import FunctionLimits Continuity Integral IntegralLinear
   LipschitzIntegrable.
+From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The integrand *)
@@ -39,7 +40,7 @@ Definition atan_density (x : R) : R := / (1 + x * x).
 Example atan_density_unfold (x : R) : atan_density x = / (1 + x * x) := idpath.
 
 Lemma one_plus_sqr_ge_1 (x : R) : 1 ≤ 1 + x * x.
-Proof. exact (Rle_plus_nonneg 1 _ (Rle_0_sqr x)). Qed.
+Proof. pose proof (Rle_0_sqr x). linarith. Qed.
 
 Lemma one_plus_sqr_pos (x : R) : 0 < 1 + x * x.
 Proof. exact (Rlt_le_trans _ _ _ Rlt_0_1 (one_plus_sqr_ge_1 x)). Qed.
@@ -92,9 +93,7 @@ Definition atan_density_integrable : Riemann_integrable atan_density 0 1
        atan_density_lipschitz.
 
 Lemma Rlt_0_4 : 0 < (4 : R).
-Proof.
-  refine (transport (fun w => 0 < w) _ (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2)). ring_paths.
-Qed.
+Proof. linarith. Qed.
 
 Definition pi : R := 4 * RiemannInt atan_density 0 1 atan_density_integrable.
 

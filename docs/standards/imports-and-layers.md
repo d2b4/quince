@@ -59,6 +59,16 @@ except `StatsBook/`.
 2026-10-18) because the matrices and their transpose that
 `LinearAlgebra/` works over are defined there.
 
+`Analysis/`, and every layer that may import `Analysis/` (`Topology/`,
+`Measure/`, `Probability/`, `Statistics/`, `Optimization/`), may also
+import `Numbers/Linarith` and no other file of `Numbers/` (since
+2026-10-18), so that the tactic `linarith` proves the linear
+inequalities over `R`. `Linarith` depends only on `Hierarchy/`, the
+kernel and the `Numbers/` files of the rationals and the tactic, none of
+which imports a layer above `Hierarchy/`, so this makes no cycle; a
+file that calls it also imports `Hierarchy/OrderedRing`, whose instances
+give `R` its ordered field.
+
 Add a row when adding a directory. A dependency that would create a
 cycle means the shared part belongs in a lower layer, not that the table
 needs an exception.

@@ -18,15 +18,16 @@
     Layer: Analysis.
     Dependencies: Reals Axioms, Ring, Order, Inequalities, Abs, Dist;
     Analysis Sequences, ExtremeValue, UniformContinuity, DarbouxSums,
-    Integral; Hierarchy Operations and Notations; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
+    Integral; Hierarchy Operations, Notations, OrderedRing; Numbers
+    Linarith; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
 From Quince.Analysis Require Import Sequences ExtremeValue UniformContinuity DarbouxSums Integral.
+From Quince.Numbers Require Import Linarith.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
@@ -89,10 +90,7 @@ Proof.
 Qed.
 
 Lemma two_L_plus_1_pos (L : R) : 0 ≤ L -> 0 < 2 * L + 1.
-Proof.
-  intro hL.
-  exact (Rle_lt_trans _ _ _ (Rmult_le_pos _ _ (Rlt_le_incl _ _ Rlt_0_2) hL) (Rlt_plus_pos _ _ Rlt_0_1)).
-Qed.
+Proof. intro. linarith. Qed.
 
 Lemma eps_split (eps L : R) : 0 < eps -> 0 ≤ L
   -> prod (0 < eps / (2 * L + 1)) (2 * (eps / (2 * L + 1)) * L < eps).

@@ -19,15 +19,16 @@
     Layer: Analysis.
     Dependencies: Reals Axioms, Ring, Order, Inequalities; Analysis
     Sequences, DarbouxSums, DarbouxAlgebra, Integral, IntegralLinear;
-    Hierarchy Operations and Notations; HoTT Basics, Types,
-    Truncations.
+    Hierarchy Operations, Notations, OrderedRing; Numbers Linarith; HoTT
+    Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Analysis Require Import Sequences DarbouxSums DarbouxAlgebra Integral IntegralLinear.
+From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Integrability on adjacent intervals *)
@@ -71,10 +72,7 @@ Proof.
 Defined.
 
 Lemma gap_part_l (x y z eps : R) : 0 ≤ y -> z = x + y -> z < eps -> x < eps.
-Proof.
-  intros hy p hz. refine (Rle_lt_trans _ _ _ _ hz).
-  refine (Rle_rewrite_r p^ (Rle_rewrite_l (Rplus_0_r x) (Rplus_le_compat_l _ _ _ hy))).
-Qed.
+Proof. intros hy p hz. rewrite p in hz. linarith. Qed.
 
 Lemma Riemann_integrable_sub_l (f : R -> R) (a b c : R) (ac : a ≤ c) (cb : c ≤ b)
   : Riemann_integrable f a b -> Riemann_integrable f a c.

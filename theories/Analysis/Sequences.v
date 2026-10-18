@@ -17,21 +17,22 @@
 
     Layer: Analysis.
     Dependencies: Reals Axioms, Ring, Order, Inequalities, Abs,
-    AbsTriangle, Dist, Hierarchy Operations and Notations, HoTT Basics,
-    Types, Truncations, Spaces.Nat.
+    AbsTriangle, Dist, Hierarchy Operations, Notations, OrderedRing;
+    Numbers Linarith, HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist.
+From Quince.Numbers Require Import Linarith.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Halves *)
 
 Lemma Rhalf_pos (eps : R) : 0 < eps -> 0 < eps / 2.
-Proof. intro H. exact (Rdiv_pos eps 2 H Rlt_0_2). Qed.
+Proof. intro. linarith. Qed.
 
 Lemma Rhalf_sum (eps : R) : eps / 2 + eps / 2 = eps.
 Proof.

@@ -107,11 +107,21 @@ declare -A LAYER_IMPORTS=(
     [Statistics]="Combinatorics Reals Analysis Algebra LinearAlgebra Probability"
     [Optimization]="Reals Analysis Algebra LinearAlgebra"
 )
+# A layer that may import Analysis may also import Numbers/Linarith, and
+# no other file of Numbers (imports-and-layers.md, since 2026-10-18).
 for f in "${VFILES[@]}"; do
     own=$(sed -E 's|^theories/([A-Za-z]+)/.*|\1|' <<<"$f")
     [ -n "${LAYER_IMPORTS[$own]+set}" ] || continue
     while IFS= read -r line; do
         dir=$(sed -E 's/^From Quince\.([A-Za-z]+).*/\1/' <<<"$line")
+        if [ "$dir" = Numbers ] && [ "$own" != Numbers ] &&
+            { [ "$own" = Analysis ] || [[ " ${LAYER_IMPORTS[$own]} " == *" Analysis "* ]]; } &&
+            ! [[ " ${LAYER_IMPORTS[$own]} " == *" Numbers "* ]]; then
+            mods=$(sed -E 's/^From Quince\.Numbers Require (Import |Export )?//; s/\.$//' <<<"$line")
+            [ "$mods" = Linarith ] ||
+                report "$f (layer $own) imports Quince.Numbers modules other than Linarith"
+            continue
+        fi
         [ "$dir" = "$own" ] || [ "$dir" = Hierarchy ] ||
             [[ " ${LAYER_IMPORTS[$own]} " == *" $dir "* ]] ||
             report "$f (layer $own) imports from Quince.$dir"
