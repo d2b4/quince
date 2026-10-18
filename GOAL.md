@@ -15,7 +15,24 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-(none)
+Plan: section 9 node "Constructive algebra: apartness rings,
+constructive fields and the arithmetic of apartness and inverses in
+them", absent; split on 2026-10-18 from the constructive algebra row,
+whose second half (pseudo-orders and the ordered field of HoTT Book
+chapter 11) is the next batch. Files: Hierarchy/ApartRing.v (rings
+with an apartness for which addition and multiplication are strongly
+extensional; apartness is invariant under translation and negation,
+`x ≶ y` iff `x - y ≶ 0`, a product apart from zero has both factors
+apart from zero; rings with decidable paths are apartness rings), with
+Hierarchy/Field.v refounded so that `IsField` extends `IsApartRing`
+rather than restating its fields, Hierarchy/ConstructiveField.v
+(inverses in a constructive field: inverses are unique and apart from
+zero, products of elements apart from zero are apart from zero, the
+inverse of a product, of a negative and of an inverse, equality of
+quotients). Sources: UniMath `Algebra.Apartness`,
+`Algebra.ConstructiveStructures`; Coq-HoTT `Classes.theory.apartness`,
+`Classes.theory.fields` at fd31233. Why: the next absent node in map
+order; its prerequisites (apartness, rings, fields) are present.
 
 ## Batch log
 

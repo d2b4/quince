@@ -6,8 +6,9 @@
     Differences: a field's inverse is the total [Inv] of the operation
     classes, constrained only on elements apart from zero, where
     upstream's Recip is defined on the subtype of such elements; the
-    strong extensionality of addition and multiplication is stated
-    directly rather than through a class. A decidable field has
+    strong extensionality of addition and multiplication is that of an
+    apartness ring ([IsApartRing], a parent since 2026-10-18, when the
+    two fields stated here directly moved there). A decidable field has
     / 0 = 0, as upstream, which is the convention of the axiomatic
     reals.
 
@@ -20,13 +21,13 @@
 
     Layer: Hierarchy.
     Dependencies: Operations, Notations, Orders, Apartness, Monoid,
-    Ring, HoTT Basics, Types, Truncations.
+    Ring, ApartRing, HoTT Basics, Types, Truncations.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Ring.
+From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Ring ApartRing.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Fields *)
@@ -34,11 +35,7 @@ Local Open Scope hierarchy_scope.
 Class IsField (A : Type)
   `{Plus A, Mult A, Zero A, One A, Neg A, Inv A, Apart A} := {
   field_cring :: IsCommutativeRing A ;
-  field_apart :: IsApart A ;
-  field_plus_ext : forall x1 y1 x2 y2 : A,
-    x1 + y1 ≶ x2 + y2 -> merely ((x1 ≶ x2) + (y1 ≶ y2)) ;
-  field_mult_ext : forall x1 y1 x2 y2 : A,
-    x1 * y1 ≶ x2 * y2 -> merely ((x1 ≶ x2) + (y1 ≶ y2)) ;
+  field_apartring :: IsApartRing A ;
   field_nontrivial : (1 : A) ≶ 0 ;
   field_mult_inv : forall x : A, x ≶ 0 -> x / x = 1 }.
 
@@ -46,9 +43,8 @@ Global Instance ishprop_isfield `{Funext} {A : Type}
   `{Plus A, Mult A, Zero A, One A, Neg A, Inv A, Apart A}
   : IsHProp (IsField A).
 Proof.
-  apply hprop_allpath. intros [r a pe me n i] [r' a' pe' me' n' i'].
+  apply hprop_allpath. intros [r a n i] [r' a' n' i'].
   destruct (path_ishprop r r'), (path_ishprop a a'),
-    (path_ishprop pe pe'), (path_ishprop me me'),
     (path_ishprop n n'), (path_ishprop i i').
   reflexivity.
 Qed.
@@ -98,26 +94,11 @@ Section DecidableField.
   Definition isintegraldomain_isdecfield : IsIntegralDomain A
     := Build_IsIntegralDomain A _ _ _ _ _ _ decfield_nontrivial decfield_zero_product.
 
-  (** Strong extensionality of a binary operation follows from
-      decidable paths: if both arguments agreed the results would. *)
-  Local Lemma decidable_ext (f : A -> A -> A) (x1 y1 x2 y2 : A)
-    : f x1 y1 <> f x2 y2 -> merely ((x1 <> x2) + (y1 <> y2)).
-  Proof.
-    intro ne.
-    destruct (dec (x1 = x2)) as [ex | nx].
-    - destruct (dec (y1 = y2)) as [ey | ny].
-      + destruct ex, ey. elim (ne idpath).
-      + exact (tr (inr ny)).
-    - exact (tr (inl nx)).
-  Qed.
-
   Definition isfield_isdecfield : @IsField A _ _ _ _ _ _ apart_decidable.
   Proof.
     constructor.
     - exact _.
-    - exact isapart_decidable.
-    - exact (decidable_ext plus).
-    - exact (decidable_ext mult).
+    - exact isapartring_decidable.
     - exact decfield_nontrivial.
     - exact decfield_mult_inv.
   Qed.

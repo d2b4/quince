@@ -108,7 +108,9 @@ theories/Hierarchy/Complement.v
 theories/Hierarchy/CompleteLattice.v
 theories/Hierarchy/DistributiveLattice.v
 theories/Hierarchy/Exponential.v
+theories/Hierarchy/ApartRing.v
 theories/Hierarchy/Field.v
+theories/Hierarchy/ConstructiveField.v
 theories/Hierarchy/HPropLattice.v
 theories/Hierarchy/Heyting.v
 theories/Hierarchy/Lattice.v
