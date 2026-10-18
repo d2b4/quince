@@ -1,0 +1,116 @@
+(** The chain rule and the derivative of powers. A limit passes through
+    a function continuous at the limit ([limit_comp_cont]). The
+    Caratheodory slope of [g] at [y] is the difference quotient off 0
+    and the derivative at 0, chosen by decidable paths in [R]; it is
+    continuous at 0 exactly when [g] has that derivative, and it
+    factors the difference quotient of a composite, which gives the
+    chain rule. Powers follow from products by induction.
+
+    Original. The statements follow Rocq Stdlib's Ranalysis1.v and
+    Ranalysis2.v in name ([derivable_pt_lim_comp],
+    [derivable_pt_lim_pow]); the Caratheodory form of the proof is the
+    textbook one, not Stdlib's; nothing is copied.
+
+    Contents:
+    1. Limits through a continuous function
+    2. The Caratheodory slope
+    3. The chain rule
+    4. Powers
+
+    Layer: Analysis.
+    Dependencies: Reals Axioms, Ring, Order, Inequalities, Pow;
+    Analysis FunctionLimits, Continuity, Derivatives; Hierarchy
+    Operations and Notations; HoTT Basics, Types, Truncations,
+    Spaces.Nat.
+
+    License: MIT (this repository's LICENSE). *)
+
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Reals Require Import Axioms Ring Order Inequalities Pow.
+From Quince.Analysis Require Import FunctionLimits Continuity Derivatives.
+Local Open Scope hierarchy_scope.
+
+(** * 1. Limits through a continuous function *)
+
+Lemma limit_comp_cont (k phi : R -> R) (x0 y0 : R)
+  : limit_pt k x0 y0 -> continuity_pt phi y0 -> limit_pt (fun x => phi (k x)) x0 (phi y0).
+Proof.
+  intros Hk Hphi eps Heps.
+  refine (Trunc_rec _ (continuity_pt_full phi y0 Hphi eps Heps)). intros [d [Hd H]].
+  exact (near_mono _ _ _ (fun x Hx => H (k x) Hx) (Hk d Hd)).
+Qed.
+
+(** * 2. The Caratheodory slope *)
+
+Definition slope (g : R -> R) (y l k : R) : R
+  := match R_decidable_paths k 0 with
+     | inl _ => l
+     | inr _ => (g (y + k) - g y) / k
+     end.
+
+Lemma slope_0 (g : R -> R) (y l : R) : slope g y l 0 = l.
+Proof.
+  unfold slope. destruct (R_decidable_paths 0 0) as [_ | n]; [reflexivity |].
+  exact (Empty_rec (n idpath)).
+Qed.
+
+Lemma slope_off (g : R -> R) (y l k : R) : k <> 0 -> slope g y l k = (g (y + k) - g y) / k.
+Proof.
+  intro n. unfold slope. destruct (R_decidable_paths k 0) as [e | _]; [| reflexivity].
+  exact (Empty_rec (n e)).
+Qed.
+
+Example slope_example (g : R -> R) : slope g 0 1 0 = 1 := slope_0 g 0 1.
+
+Lemma slope_continuous (g : R -> R) (y l : R)
+  : derivable_pt_lim g y l -> continuity_pt (slope g y l) 0.
+Proof.
+  intro Hg. unfold continuity_pt. rewrite slope_0.
+  exact (limit_ext_off _ _ 0 l (fun k n => (slope_off g y l k n)^) Hg).
+Qed.
+
+(** The difference quotient of [g] after [f] factors through the slope. *)
+Lemma slope_factor (f g : R -> R) (x l h : R)
+  : (g (f (x + h)) - g (f x)) / h
+    = slope g (f x) l (f (x + h) - f x) * ((f (x + h) - f x) / h).
+Proof.
+  unfold slope. destruct (R_decidable_paths (f (x + h) - f x) 0) as [e | n].
+  - assert (p : f (x + h) = f x).
+    { transitivity ((f (x + h) - f x) + f x); [ring_paths |]. rewrite e. ring_paths. }
+    rewrite e, p. ring_paths.
+  - assert (p : f x + (f (x + h) - f x) = f (x + h)) by ring_paths.
+    rewrite p.
+    transitivity ((g (f (x + h)) - g (f x)) / h * ((f (x + h) - f x) / (f (x + h) - f x)));
+      [rewrite (Rdiv_self _ n); ring_paths | ring_paths].
+Qed.
+
+(** * 3. The chain rule *)
+
+Lemma derivable_pt_lim_comp (f g : R -> R) (x l m : R)
+  : derivable_pt_lim f x l -> derivable_pt_lim g (f x) m
+    -> derivable_pt_lim (fun y => g (f y)) x (m * l).
+Proof.
+  intros Hf Hg.
+  assert (Hk : limit_pt (fun h => f (x + h) - f x) 0 0).
+  { refine (limit_value _ _ (f x - f x) _ _ _); [ring_paths |].
+    exact (limit_minus _ _ 0 _ _ (derivable_limit_shift f x l Hf) (limit_const (f x) 0)). }
+  pose proof (limit_comp_cont _ _ 0 0 Hk (slope_continuous g (f x) m Hg)) as Hs.
+  rewrite slope_0 in Hs.
+  exact (limit_ext _ _ 0 _ (fun h => (slope_factor f g x m h)^) (limit_mult _ _ 0 m l Hs Hf)).
+Qed.
+
+(** * 4. Powers *)
+
+Lemma derivable_pt_lim_pow (x : R) (n : nat)
+  : derivable_pt_lim (fun y => pow y (S n)) x (INR (S n) * pow x n).
+Proof.
+  induction n as [| n IH].
+  - refine (limit_value _ _ 1 _ _ _).
+    { rewrite pow_0. change (INR 1) with (1 + 0 : R). ring_paths. }
+    exact (derivable_pt_lim_ext (fun y => y) _ x 1 (fun y => (pow_1 y)^) (derivable_pt_lim_id x)).
+  - refine (limit_value _ _ (1 * pow x (S n) + x * (INR (S n) * pow x n)) _ _ _).
+    { rewrite (pow_S x n). change (INR (S (S n))) with (1 + INR (S n)). ring_paths. }
+    exact (derivable_pt_lim_ext (fun y => y * pow y (S n)) _ x _ (fun y => (pow_S y (S n))^)
+             (derivable_pt_lim_mult _ _ x 1 _ (derivable_pt_lim_id x) IH)).
+Qed.
