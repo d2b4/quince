@@ -393,3 +393,9 @@ One line per landed batch: date, source, files, commit.
   derivative in the centre; `taylor_lagrange` by Rolle under
   `ExcludedMiddle`; section 5 Taylor node present; no stuck proofs.
   Commit `159d78f`.
+- 2026-10-18: Original, 4 new files (Analysis/AbsoluteSeries, RatioTest,
+  Radius, CauchyProduct): the comparison test and absolute convergence
+  through the Cauchy criterion, the ratio test in both forms, Abel's
+  lemma and the radius with convergence inside (under `ExcludedMiddle`)
+  and divergence outside, Mertens' theorem; section 5 power series (a)
+  present; no stuck proofs. Commit `4df47d2`.
