@@ -224,3 +224,11 @@ theories/StatsBook/BinPmf.v
 theories/StatsBook/BinMean.v
 theories/StatsBook/BinVar.v
 theories/StatsBook/BinVarrange.v
+theories/StatsBook/StatsLibEntropy.v
+theories/StatsBook/BernEnt.v
+theories/StatsBook/BernKl.v
+theories/StatsBook/EntNonneg.v
+theories/StatsBook/KlEnt.v
+theories/StatsBook/KlNonneg.v
+theories/StatsBook/DuniEnt.v
+theories/StatsBook/DuniMaxent.v

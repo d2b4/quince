@@ -35,6 +35,8 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P316 (aicc-aic) | `theories/StatsBook/AiccAic.v` | 141 | 54 | reproved (stated as `Un_cv`; the limit from `Un_cv_inv_INR`, the shift and the limit algebra, no epsilon argument) |
 | P12 (bayes-rule) | `theories/StatsBook/BayesRule.v` | 22 | 28 | mechanical |
 | P4 (bayes-th) | `theories/StatsBook/BayesTh.v` | 63 | 61 | adapted (`joints` and `evidence` over the kernel's `list_map2`; `nth'` with bounds for `nth` with a default) |
+| P334 (bern-ent) | `theories/StatsBook/BernEnt.v` | 13 | 21 | mechanical |
+| P419 (bern-kl) | `theories/StatsBook/BernKl.v` | 18 | 31 | mechanical |
 | P22 (bern-mean) | `theories/StatsBook/BernMean.v` | 13 | 19 | mechanical |
 | P96 (bern-pmf) | `theories/StatsBook/BernPmf.v` | 13 | 20 | mechanical |
 | P301 (bern-var) | `theories/StatsBook/BernVar.v` | 13 | 20 | mechanical |
@@ -62,6 +64,9 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P300 (corr-range) | `theories/StatsBook/CorrRange.v` | 16 | 66 | adapted |
 | P299 (corrsamp-z) | `theories/StatsBook/CorrZ.v` | 26 | 35 | mechanical |
 | P140 (duni-pmf) | `theories/StatsBook/DuniPmf.v` | 15 | 54 | adapted (the shared `duni_mean` and the sum of the first naturals moved here from the Stdlib `StatsLibDUni.v`; `Rlt_0_2` before `field_lra`) |
+| P410 (duni-ent) | `theories/StatsBook/DuniEnt.v` | 24 | 33 | adapted (`ln_duni_pmf` by `ln_div`; the sum by `sum_cte`) |
+| P411 (duni-maxent) | `theories/StatsBook/DuniMaxent.v` | 14 | 43 | adapted (the upstream library's `duni_maxent` moved here over `DuniPmf`, the cross-entropy against the uniform as `H_cross_duni`) |
+| P57 (ent-nonneg) | `theories/StatsBook/EntNonneg.v` | 14 | 22 | mechanical |
 | P21 (dmi-jce) | `theories/StatsBook/DmiJce.v` | 17 | 31 | adapted |
 | P19 (dmi-mce) | `theories/StatsBook/DmiMce.v` | 17 | 27 | mechanical |
 | P20 (dmi-mje) | `theories/StatsBook/DmiMje.v` | 16 | 24 | mechanical |
@@ -69,6 +74,8 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P442 (fstat-rsq) | `theories/StatsBook/FstatRsq.v` | 23 | 41 | adapted |
 | (original, no page) | `theories/StatsBook/GammaMome.v` | 45 | 50 | adapted (the Gamma companion of P28; positivity facts as section lets; two theorems for the pair) |
 | P470 (ind-self) | `theories/StatsBook/IndSelf.v` | 23 | 32 | adapted |
+| P113 (kl-ent) | `theories/StatsBook/KlEnt.v` | 24 | 23 | reproved (stated of `KL_disc`, `H_cross_disc` and `H_disc` over mass functions, where upstream relates three opaque reals) |
+| P117 (kl-nonneg) | `theories/StatsBook/KlNonneg.v` | 17 | 23 | mechanical |
 | P137 (lbf-der) | `theories/StatsBook/LbfDer.v` | 23 | 34 | adapted (`ln_div` in place of `ln_mult`, `ln_Rinv` and `ring`) |
 | P64 (lbf-lme) | `theories/StatsBook/LbfLme.v` | 22 | 33 | adapted (`ln_div`) |
 | P65 (lfe-lme) | `theories/StatsBook/LfeLme.v` | 15 | 28 | mechanical (`ap011` for `subst`) |
@@ -115,6 +122,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | (shared library) | `theories/StatsBook/StatsLibPMF.v` | 115 | 114 | adapted (`E_disc`, `Var_disc` over `Reals/Sum`'s `sum_f_R0`; the variance centred by linearity) |
 | (shared library) | `theories/StatsBook/StatsLibBern.v` | 32 | 46 | adapted (`bern_pmf` over `Reals/Pow`, `H_bern` over `Analysis/Ln`, computing examples) |
 | (shared library) | `theories/StatsBook/StatsLibBin.v` | 147 | 154 | reproved (`C` is `INR` of the kernel's `nat_choose`, not a quotient of factorials; absorption by Pascal's rule and induction; the sum by `Combinatorics/Binomial`'s `binomial_theorem`; mean, factorial moment and variance in the upstream shape without the bound on p) |
+| (shared library) | `theories/StatsBook/StatsLibEntropy.v` | 131 | 89 | adapted (`H_disc`, `KL_disc`, `H_cross_disc`; Gibbs' inequality through a per-term bound `KL_term_lower`; non-negativity of entropy through `sum_f_R0_nonpos` and `ln_le_0`; `duni_maxent` moved to `DuniMaxent`) |
 | P130 (var-add) | `theories/StatsBook/VarAdd.v` | 17 | 26 | adapted |
 | P124 (var-const) | `theories/StatsBook/VarConst.v` | 14 | 23 | mechanical |
 | P126 (var-inv) | `theories/StatsBook/VarInv.v` | 14 | 23 | mechanical |
