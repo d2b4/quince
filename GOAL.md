@@ -15,27 +15,7 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-- Node: section 11 "Vectors over a field as `Fin n → F`: the vector
-  space, linear maps, matrices as linear maps", absent.
-- Files: LinearAlgebra/VectorSpace.v (vectors over a decidable field
-  are section 9's free module `fvec`; linear combinations, the span as
-  a submodule, linear independence, the standard basis spans and is
-  independent, a non-zero scalar cancels, a matrix applied to a vector
-  is the combination of its columns), LinearAlgebra/LinearMap.v
-  (`IsModuleHom` a proposition; `matrix_of_hom` takes composites to
-  products and the identity to the identity matrix; matrices are
-  equivalent to linear maps; a linear map is injective exactly when its
-  kernel is zero; a square matrix has a two-sided inverse exactly when
-  its linear map is an equivalence).
-- Sources: original over section 9's `Matrix`, `MatrixRing`,
-  `FreeModule`, `FreeModuleRec`; Coq-HoTT `Algebra.Rings.Vector`,
-  `Matrix` (commit `fd312335`) and UniMath `Algebra.Matrix` (commit
-  `5ed6c6b7`) read for coverage; Mathlib `LinearMap.toMatrix'`,
-  `Matrix.toLin'_mul`, `LinearIndependent`, `Submodule.span` for the
-  statement shapes only.
-- Why: the first absent node of section 11, the next unfilled section;
-  section 9's modules and matrices are present, and section 6's
-  regression row waits on section 11.
+(none)
 
 ## Batch log
 
@@ -775,3 +755,10 @@ One line per landed batch: date, source, files, commit.
   (`zmod_crt_map`, `zmod_crt_inv`, `zmod_crt_equiv`, ring
   homomorphisms both ways, no Univalence); row present; section 10
   complete; no stuck proofs. Commit `f86b45d`.
+- 2026-10-18: Vectors and linear maps (section 11, row 1), original
+  over section 9's free modules and matrices. VectorSpace (`span`,
+  `span_least`, `lin_indep`, `span_fbasis`, `lin_indep_fbasis`,
+  `scalar_cancel`, `matrix_apply_columns`), LinearMap
+  (`modulehom_injective`, `matrix_of_hom_compose`, `equiv_matrix_hom`,
+  `matrix_invertible_iff`); row present; no stuck proofs. Commit
+  `6f35383`.
