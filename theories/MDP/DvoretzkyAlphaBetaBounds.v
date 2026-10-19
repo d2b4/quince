@@ -4,7 +4,8 @@
     applies: with the clamp [b] of [βₙ] to [[0, 1]], equal to it almost
     surely, [Σ_{n<N} E βₙ² = E Σ_{n<N} bₙ²], at most the almost-sure
     bound; a tail bound [ε] from [N] on gives the bound [N + ε], as
-    [βₙ² ≤ 1]. Examples: none; no definitions.
+    [βₙ² ≤ 1]. The two bounds are lemmas of their own, used again by
+    [MDP/TsitsiklisTruncation]. Examples: none; no definitions.
 
     Re-proved from FormalML QLearn/Dvoretzky
     ([Dvoretzky_converge_W_alpha_beta_uniform],
@@ -109,12 +110,10 @@ Section Bounds.
   Lemma expectation_square_nonneg (n : nat) : 0 ≤ expectation P (fun x => beta n x * beta n x).
   Proof. exact (integral_nonneg (pmeasure P) _ (fun x => Rle_0_sqr _)). Qed.
 
-  (** * 2. Dvoretzky's theorem with bounded sums of squares *)
-
-  (** With [Σ βₙ²] bounded almost surely. *)
-  Theorem dvoretzky_alpha_beta (A : R)
+  (** [Σ E βₙ²] converges when [Σ βₙ²] is bounded almost surely. *)
+  Lemma square_sum_of_bound (A : R)
     (hA : ae (pmeasure P) (fun x => forall N, sum_range (fun n => beta n x * beta n x) N ≤ A))
-    : ae (pmeasure P) (fun x => Un_cv (fun n => W n x) 0).
+    : {lb : R & infinite_sum (fun n => expectation P (fun x => beta n x * beta n x)) lb}.
   Proof.
     set (A' := Rmax A 0). pose proof (Rmax_r A 0 : 0 ≤ A') as hA'.
     assert (hb : forall N, sum_range (fun n => expectation P (fun x => beta n x * beta n x)) N ≤ A').
@@ -132,17 +131,16 @@ Section Bounds.
         exact (Rle_trans _ _ _ (w1 N) (Rmax_l A 0)).
       - rewrite <- (integral_nonneg_eq (pmeasure P) (fun _ => A') (fun _ => hA')).
         exact (Rle_rewrite_l (expectation_const P A')^ (Rle_refl _)). }
-    destruct (summable_bounded _ expectation_square_nonneg A' hb) as [lb hsb].
-    exact (dvoretzky_alpha_beta_sum P F W w alpha beta mW ma mb ha0 ha1 hb0 hb1 hce c hv ha hrec lb hsb).
+    exact (summable_bounded _ expectation_square_nonneg A' hb).
   Qed.
 
-  (** With the tails of [Σ βₙ²] from [N] on bounded almost surely. *)
-  Theorem dvoretzky_alpha_beta_uniform (eps : R) (N : nat)
+  (** Tails of [Σ βₙ²] from [N] on below [ε] bound the whole sum by [N + ε]. *)
+  Lemma square_bound_of_tail (eps : R) (N : nat)
     (hT : ae (pmeasure P) (fun x => forall M, sum_range (fun k => beta (N + k)%nat x * beta (N + k)%nat x) M
                                               ≤ eps))
-    : ae (pmeasure P) (fun x => Un_cv (fun n => W n x) 0).
+    : ae (pmeasure P) (fun x => forall K, sum_range (fun n => beta n x * beta n x) K
+                                          ≤ sum_range (fun _ => 1) N + eps).
   Proof.
-    refine (dvoretzky_alpha_beta (sum_range (fun _ => 1) N + eps) _).
     refine (ae_mono (pmeasure P) _ _ (fun x v => _)
               (ae_and (pmeasure P) _ _ hT (ae_and (pmeasure P) _ _ (ae_countable (pmeasure P) _ hb0)
                                               (ae_countable (pmeasure P) _ hb1)))).
@@ -163,4 +161,22 @@ Section Bounds.
     - rewrite <- e2, e1. linarith.
     - linarith.
   Qed.
+
+  (** * 2. Dvoretzky's theorem with bounded sums of squares *)
+
+  (** With [Σ βₙ²] bounded almost surely. *)
+  Theorem dvoretzky_alpha_beta (A : R)
+    (hA : ae (pmeasure P) (fun x => forall N, sum_range (fun n => beta n x * beta n x) N ≤ A))
+    : ae (pmeasure P) (fun x => Un_cv (fun n => W n x) 0).
+  Proof.
+    destruct (square_sum_of_bound A hA) as [lb hsb].
+    exact (dvoretzky_alpha_beta_sum P F W w alpha beta mW ma mb ha0 ha1 hb0 hb1 hce c hv ha hrec lb hsb).
+  Qed.
+
+  (** With the tails of [Σ βₙ²] from [N] on bounded almost surely. *)
+  Theorem dvoretzky_alpha_beta_uniform (eps : R) (N : nat)
+    (hT : ae (pmeasure P) (fun x => forall M, sum_range (fun k => beta (N + k)%nat x * beta (N + k)%nat x) M
+                                              ≤ eps))
+    : ae (pmeasure P) (fun x => Un_cv (fun n => W n x) 0).
+  Proof. exact (dvoretzky_alpha_beta _ (square_bound_of_tail eps N hT)). Qed.
 End Bounds.
