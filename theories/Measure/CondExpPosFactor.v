@@ -6,7 +6,8 @@
     of them by additivity and scaling of the integral, and to [h] by the
     simple approximants and monotone convergence. Hence a conditional
     expectation bounded by [c] almost everywhere gives
-    [∫ f h ≤ c ∫ h].
+    [∫ f h ≤ c ∫ h]. The same approximants make the product of two
+    measurable maps to [[0, ∞]] measurable.
 
     Re-proved from FormalML ProbTheory/ConditionalExpectation
     ([NonNegCondexp_factor_out], lines 6032-6075 read; the module names
@@ -17,7 +18,7 @@
     uniqueness of the conditional expectation.
 
     Contents:
-    1. Products with representations
+    1. Products with representations, and products of measurable maps
     2. The factor
 
     Layer: Measure.
@@ -70,6 +71,23 @@ Section Factor.
       pose proof (measurable_mult_indicator g A (fst ml)). pose proof (IH (snd ml)).
       pose proof (measurable_ennreal_scale c (fun x => g x * indicator A x)).
       exact (measurable_ennreal_plus _ _).
+  Qed.
+
+  (** The product of two measurable maps to [[0, ∞]] is measurable: the second is the supremum
+      of its simple approximants. *)
+  Lemma measurable_ennreal_mult (k h : X -> ennreal) `{!IsMeasurableMap k} `{!IsMeasurableMap h}
+    : IsMeasurableMap (fun x => k x * h x).
+  Proof.
+    assert (e : forall x, k x * h x = sup_seq (fun n => k x * of_real (approx (h x) n))).
+    { intros x. refine (ap (mult (k x)) (sup_seq_approx (h x))^ @ ennreal_mult_comm _ _ @ _).
+      refine ((sup_seq_mult_r _ _)^ @ _). apply ap. apply path_forall. intros n.
+      exact (ennreal_mult_comm _ _). }
+    refine (transport IsMeasurableMap (path_forall _ _ (fun x => (e x)^)) _).
+    refine (measurable_sup_seq (fun n x => k x * of_real (approx (h x) n)) (fun n => _)).
+    pose proof (simple_srep (fun x => approx (h x) n)) as r. strip_truncations.
+    destruct r as [l [ml el]].
+    exact (transport IsMeasurableMap (path_forall _ _ (fun x => ap (mult (k x)) (el x)))
+             (measurable_mult_srep k l ml)).
   Qed.
 
   Lemma srep_measurable_of_sub (l : srep X) (ml : @srep_measurable X G l) : srep_measurable l.
