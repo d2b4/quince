@@ -46,6 +46,7 @@ theories/Analysis/IntervalCover.v
 theories/Analysis/JointContinuity.v
 theories/Analysis/LimitAlgebra.v
 theories/Analysis/LimitOrder.v
+theories/Analysis/LineDerivative.v
 theories/Analysis/LipschitzIntegrable.v
 theories/Analysis/Ln.v
 theories/Analysis/LnDerivative.v
@@ -66,10 +67,14 @@ theories/Analysis/Radius.v
 theories/Analysis/RatioTest.v
 theories/Analysis/Rolle.v
 theories/Analysis/Rpower.v
+theories/Analysis/SecondDifference.v
+theories/Analysis/SecondOrder.v
+theories/Analysis/SecondPartials.v
 theories/Analysis/Sequences.v
 theories/Analysis/Series.v
 theories/Analysis/Sqrt.v
 theories/Analysis/Taylor.v
+theories/Analysis/Taylor2.v
 theories/Analysis/TaylorPoly.v
 theories/Analysis/UniformContinuity.v
 theories/Analysis/UniformConvergence.v
