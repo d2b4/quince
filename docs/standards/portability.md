@@ -18,14 +18,15 @@ ignored by git. The `Makefile` finds it automatically; set
 `OPAM_SWITCH=/path/to/dir` to use another directory's `_opam` after
 checking it passes `make toolchain-check`.
 
-**No machine-specific flags.** `_CoqProject` holds every compiler flag.
+**No machine-specific flags.** `theories/dune` holds every compiler
+flag, mirrored in `_CoqProject` for editors.
 No file depends on an environment variable, an absolute path, or an
 editor setting to compile.
 
 **Source, not binaries.** Coq-HoTT and Rocq are built from the pinned
 sources by opam; no prebuilt `.vo` files are committed.
 
-**Scalability follows from the same rules.** A flat `-Q` mapping with
-subject directories, an acyclic layer table, and `rocq makefile`'s
-dependency graph let `make -j` scale with core count, and let a new
+**Scalability follows from the same rules.** One qualified theory with
+subject directories, an acyclic layer table, and dune's
+dependency graph let the build scale with core count, and let a new
 subject land as one directory, one table row, and one ledger section.

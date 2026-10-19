@@ -1,20 +1,26 @@
 # Foundation and build
 
 **One foundation.** Every file is homotopy type theory as implemented by
-Coq-HoTT. The compiler flags are `-noinit -indices-matter`, set once in
-`_CoqProject` and nowhere else. Coq-HoTT's global settings (universe
+Coq-HoTT. The compiler flags are `-noinit -indices-matter`, set in
+`theories/dune` for the build and in `_CoqProject` for editors, and
+nowhere else. Coq-HoTT's global settings (universe
 polymorphism, primitive projections, and the rest set by
 `HoTT.Basics.Settings`) apply to every file through `From HoTT Require
 Import Basics`; a file must not reset them.
 
-**One namespace.** The logical root is `Quince`, mapped from `theories/`
-by the single `-Q theories Quince` line in `_CoqProject`. A file at
-`theories/A/B.v` is `Quince.A.B`. No other `-Q` or `-R` lines.
+**One namespace.** The logical root is `Quince`: the `rocq.theory`
+named `Quince` in `theories/dune`, with `(include_subdirs qualified)`.
+A file at `theories/A/B.v` is `Quince.A.B`. `_CoqProject` maps the same
+root onto dune's output with its single `-R _build/default/theories
+Quince` line; no other `-Q` or `-R` lines.
 
-**One build.** `rocq makefile` generates `Makefile.rocq` from
-`_CoqProject`; the top-level `Makefile` wraps it and the scripts. Every
-`.v` file is listed in `_CoqProject` so editors, coq-lsp, and the build
-agree on the file set. Adding a file means adding its line.
+**One build.** dune builds the theory (`dune-project`, `theories/dune`);
+the top-level `Makefile` wraps it (`dune build -j4`) and the scripts.
+dune takes every `.v` file under `theories/`, so adding a file needs no
+list entry. It removes a deleted module's output, rebuilds by content
+hash and stops early when an interface does not change, so `make verify`
+needs no `make clean` first. No `.vo` file may sit next to a source:
+build single files with `dune build theories/<path>.vo`.
 
 **Equality is a path.** Theorems state `x = y` as Coq-HoTT's path type,
 never Stdlib's `eq`. Where a Stdlib tactic needs a `Prop`-valued

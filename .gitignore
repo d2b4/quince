@@ -1,7 +1,10 @@
 # Project-local OPAM switch
 /_opam
 
-# Generated build rules
+# dune build directory
+/_build/
+
+# Generated build rules of the former rocq makefile build
 /Makefile.rocq
 /Makefile.rocq.conf
 /.Makefile.rocq.d

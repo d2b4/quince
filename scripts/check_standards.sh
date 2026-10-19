@@ -26,11 +26,6 @@ warn() { echo "standards: warning: $*" >&2; }
 
 mapfile -t VFILES < <(find theories -name '*.v' | sort)
 
-# Every .v file is listed in _CoqProject.
-for f in "${VFILES[@]}"; do
-    grep -qxF "$f" _CoqProject || report "$f is not listed in _CoqProject"
-done
-
 for f in "${VFILES[@]}"; do
     # Top-level docstring on line 1 (standards: file-layout.md).
     head -1 "$f" | grep -q '^(\*\*' || report "$f does not start with a (** ... *) docstring"

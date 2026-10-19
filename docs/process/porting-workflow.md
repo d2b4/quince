@@ -9,8 +9,8 @@ For one file from an already-selected source.
 2. **Write the header first.** Create `theories/<Subject>/<Name>.v`
    starting with the docstring described in
    `docs/standards/file-layout.md`: content, source (module, author,
-   identifier), layer, dependencies, and a `License:` line. Add the
-   file to `_CoqProject`.
+   identifier), layer, dependencies, and a `License:` line. dune picks
+   the file up; `_CoqProject` lists no files.
 
 3. **Land on the hierarchy.** Before writing a definition, find the
    node in `docs/concept-map.md` and the existing Quince definition it
@@ -48,7 +48,7 @@ For one file from an already-selected source.
    adaptation each source needed.
 
 8. **Run `make verify`**, then the review checklist, then commit the
-   `.v` file, the `_CoqProject` line, the ledger row, and the concept
+   `.v` file, the ledger row, and the concept
    map's state change together.
 
 If a port stalls after several attempts, keep its `Admitted` with the

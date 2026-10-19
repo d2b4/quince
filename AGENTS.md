@@ -22,8 +22,11 @@ is `theories/` (namespace `Quince`). The rules it must satisfy are in
   and `docs/process/porting-workflow.md` (the steps), then the file
   headers in the directory you are changing.
 - To find where a theorem came from: `docs/sources/ledger.md`.
-- To compile one file:
-  `opam exec --switch=. -- rocq compile -Q theories Quince -noinit -indices-matter theories/<path>.v`
+- To build one file: `opam exec --switch=. -- dune build theories/<path>.vo`.
+  Never run `rocq compile` on a file inside `theories/`: dune refuses to
+  build while a `.vo` sits next to a source. Compile scratch or truncated
+  copies in a temporary directory outside the repository, with the flags
+  in `_CoqProject`.
 
 ## Rules that apply everywhere
 
@@ -34,16 +37,18 @@ is `theories/` (namespace `Quince`). The rules it must satisfy are in
   never add an `Axiom` outside the files listed in
   `scripts/check_standards.sh`.
 - Every new `.v` file needs a `(** ... *)` header with the source,
-  layer, and a `License:` line, and an entry in `_CoqProject` and in
-  `docs/sources/ledger.md`. A new source passes the license gate in
+  layer, and a `License:` line, and an entry in
+  `docs/sources/ledger.md`. dune finds every file under `theories/`;
+  `_CoqProject` lists no files. A new source passes the license gate in
   `docs/standards/licensing.md` before its first file is written.
 - Run `make verify` before handoff. It runs the toolchain pin check, the
   full build, and `scripts/check_standards.sh`.
-- Do not edit `_opam/`, `Makefile.rocq`, or the lock file by hand. Change
+- Do not edit `_opam/`, `_build/`, or the lock file by hand. Change
   `quince.opam`, then run `make setup` and `make lock`.
 
 ## Interactive proving
 
 Prefer stepping through proofs with coq-lsp (installed in `./_opam`) over
 blind compile-edit cycles. The editor or MCP client must pick up
-`_CoqProject` from the repository root so `-noinit -indices-matter` apply.
+`_CoqProject` from the repository root so `-noinit -indices-matter` apply;
+it maps `Quince` to `_build/default/theories`, so run `make` first.

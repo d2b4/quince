@@ -17,8 +17,8 @@ Before a commit to `main`:
   (`docs/standards/hierarchy.md`), and no import names a declaration
   above the kernel line (`docs/standards/kernel.md`).
 - The concept map node the change fills has its state updated.
-- The commit touches the `.v` file, its `_CoqProject` line, its
-  ledger row, and the concept map together.
+- The commit touches the `.v` file, its ledger row, and the concept map
+  together.
 
 If a reviewer cannot run the build, the reviewer asks for the
 `make verify` output in the handoff rather than relying on a summary.
