@@ -601,6 +601,9 @@ theories/Measure/SimpleRep.v
 theories/Measure/SimpleStandard.v
 theories/Measure/Integral.v
 theories/Measure/IntegralAdditive.v
+theories/Measure/IntegralScaling.v
+theories/Measure/Integrable.v
+theories/Measure/IntegralLinear.v
 theories/Probability/ProbabilityMeasure.v
 theories/Probability/RandomVariable.v
 theories/Probability/DistributionFunction.v

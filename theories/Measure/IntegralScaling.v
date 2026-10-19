@@ -1,0 +1,156 @@
+(** Finite multiples of the integral of a non-negative function, and the
+    real value of a finite element of [[0, ∞]]. For a simple function
+    the integral of [c g] is [c] times that of [g], since scaling a
+    representation scales its value and its integral (SimpleRep). A
+    measurable [f : X -> ennreal] is the supremum of its increasing
+    simple approximants (SimpleApproximation), and multiplication by a
+    finite constant commutes with suprema (ExtendedScaling), so monotone
+    convergence gives the integral of [c f] as [c] times the integral of
+    [f]. The real value [to_real a] of [a] is [0] at [∞]; on finite
+    elements it is additive, homogeneous and monotone.
+
+    Original; Folland, *Real Analysis*, section 2.2 (Proposition 2.14
+    for the multiples), for the statements.
+
+    Contents:
+    1. Finite multiples of the integral
+    2. The real value of a finite element
+
+    Layer: Measure.
+    Dependencies: IntegralAdditive, Integral, SimpleStandard, SimpleRep,
+    SimpleIntegral, SimpleApproximation, SimpleFunction, MeasurableReal,
+    MeasurableExtended, ExtendedScaling, Measure, SigmaAlgebra,
+    MeasurableMap, ExtendedReal, ExtendedSup, ExtendedSeries; Numbers
+    Linarith; Reals Axioms, Ring, Order, Inequalities; Hierarchy Operations,
+    Notations, Orders, OrderedRing; HoTT Basics, Types, Truncations,
+    ExcludedMiddle.
+
+    License: MIT (this repository's LICENSE). Original. *)
+
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
+From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Numbers Require Import Linarith.
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap ExtendedReal ExtendedSup
+  ExtendedSeries ExtendedScaling Measure MeasurableReal MeasurableExtended SimpleFunction
+  SimpleApproximation SimpleIntegral SimpleRep SimpleStandard Integral IntegralAdditive.
+
+Local Open Scope hierarchy_scope.
+
+#[local] Existing Instance measurable_ennreal.
+
+(** * 1. Finite multiples of the integral *)
+
+(** A finite multiple of [of_real y], for any real [y]. *)
+Lemma of_real_scale (c : nonneg_real) (y : R) : of_real (c.1 * y) = inl c * of_real y.
+Proof.
+  destruct c as [c hc]. destruct (Rle_lt_dec y 0) as [l | l].
+  - rewrite (of_real_nonpos y l), ennreal_mult_zero_r.
+    apply of_real_nonpos. cbn. assert (e : c * 0 = 0) by ring_paths.
+    rewrite <- e. exact (Rmult_le_compat_l _ _ _ hc l).
+  - rewrite (of_real_fin y (Rlt_le_incl _ _ l)).
+    exact (of_real_fin _ (Rmult_le_pos _ _ hc (Rlt_le_incl _ _ l))).
+Qed.
+
+Example of_real_scale_zero (c : nonneg_real) : of_real (c.1 * 0) = inl c * 0.
+Proof. rewrite (of_real_scale c 0). apply ap. exact of_real_zero. Qed.
+
+Section Scaling.
+
+  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
+
+  Lemma lintegral_simple_scale (c : nonneg_real) (g : X -> R) `{!IsSimple g}
+    : lintegral mu (fun x => of_real (c.1 * g x)) = inl c * lintegral mu (fun x => of_real (g x)).
+  Proof.
+    pose proof (simple_srep g) as rg. strip_truncations. destruct rg as [l [ml el]].
+    rewrite <- (lintegral_ext mu _ _ el).
+    rewrite <- (lintegral_ext mu (srep_value (srep_scale c l)) _
+                  (fun x => srep_value_scale c l x @ ap (mult (inl c)) (el x)
+                            @ (of_real_scale c (g x))^)).
+    rewrite (lintegral_srep mu _ (srep_measurable_scale c l ml)), (lintegral_srep mu _ ml).
+    exact (srep_integral_scale mu c l).
+  Qed.
+
+  Theorem lintegral_scale (c : nonneg_real) (f : X -> ennreal) `{!IsMeasurableMap f}
+    : lintegral mu (fun x => inl c * f x) = inl c * lintegral mu f.
+  Proof.
+    pose (u := fun n x => of_real (c.1 * approx (f x) n)).
+    assert (e : forall x, inl c * f x = sup_seq (fun n => u n x)).
+    { intros x. unfold u.
+      refine (ap (mult (inl c)) (sup_seq_approx (f x))^ @ _). rewrite <- sup_seq_mult_l.
+      apply ap. apply path_forall. intros n. exact (of_real_scale c _)^. }
+    rewrite (lintegral_ext mu _ _ e).
+    rewrite (lintegral_sup_seq mu u (fun n => _)).
+    - unfold u. rewrite (lintegral_approx mu f), <- sup_seq_mult_l.
+      apply ap. apply path_forall. intros n. exact (lintegral_simple_scale c _).
+    - intros n x. unfold u. rewrite !of_real_scale.
+      exact (ennreal_mult_le_compat_l _ _ _ (approx_succ_e (f x) n)).
+  Qed.
+
+End Scaling.
+
+(** * 2. The real value of a finite element *)
+
+(** The real value of [a], with [0] at [∞]. *)
+Definition to_real (a : ennreal) : R := match a with inl x => x.1 | inr _ => 0 end.
+
+Example to_real_infty : to_real infty = 0 := idpath.
+
+Example to_real_one : to_real 1 = 1 := idpath.
+
+Lemma to_real_nonneg (a : ennreal) : 0 ≤ to_real a.
+Proof. destruct a as [x | []]; [exact x.2 | exact (Rle_refl 0)]. Qed.
+
+Lemma to_real_of_real (y : R) (hy : 0 ≤ y) : to_real (of_real y) = y.
+Proof. rewrite (of_real_fin y hy). reflexivity. Qed.
+
+Lemma to_real_zero : to_real 0 = 0.
+Proof. reflexivity. Qed.
+
+Lemma of_real_to_real (a : ennreal) (ha : a <> infty) : of_real (to_real a) = a.
+Proof.
+  destruct a as [[x hx] | []]; [exact (of_real_fin x hx) | destruct (ha idpath)].
+Qed.
+
+Lemma finite_le (a b : ennreal) (p : a ≤ b) (hb : b <> infty) : a <> infty.
+Proof.
+  destruct b as [y | []]; [| destruct (hb idpath)].
+  destruct a as [x | []]; [intros q; exact (inl_ne_inr _ _ q) | destruct p].
+Qed.
+
+Lemma finite_plus (a b : ennreal) (ha : a <> infty) (hb : b <> infty) : a + b <> infty.
+Proof.
+  destruct a as [x | []]; [| destruct (ha idpath)].
+  destruct b as [y | []]; [| destruct (hb idpath)].
+  intros q; exact (inl_ne_inr _ _ q).
+Qed.
+
+Lemma finite_plus_l (a b : ennreal) (h : a + b <> infty) : a <> infty.
+Proof. exact (finite_le a (a + b) (ennreal_le_plus_r a b) h). Qed.
+
+Lemma finite_scale (c : nonneg_real) (a : ennreal) (ha : a <> infty) : inl c * a <> infty.
+Proof.
+  destruct a as [x | []]; [| destruct (ha idpath)].
+  intros q; exact (inl_ne_inr _ _ q).
+Qed.
+
+Lemma to_real_plus (a b : ennreal) (ha : a <> infty) (hb : b <> infty)
+  : to_real (a + b) = to_real a + to_real b.
+Proof.
+  destruct a as [x | []]; [| destruct (ha idpath)].
+  destruct b as [y | []]; [reflexivity | destruct (hb idpath)].
+Qed.
+
+Lemma to_real_scale (c : nonneg_real) (a : ennreal) : to_real (inl c * a) = c.1 * to_real a.
+Proof.
+  destruct a as [x | []]; [reflexivity |].
+  change (to_real (scale_infty c) = c.1 * 0). unfold scale_infty.
+  destruct (Rle_lt_dec c.1 0); cbn; ring_paths.
+Qed.
+
+Lemma to_real_mono (a b : ennreal) (p : a ≤ b) (hb : b <> infty) : to_real a ≤ to_real b.
+Proof.
+  destruct b as [y | []]; [| destruct (hb idpath)].
+  destruct a as [x | []]; [exact p | destruct p].
+Qed.
