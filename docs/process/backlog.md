@@ -78,7 +78,7 @@ maintain status columns.
   that does not unify with the unswapped one, so its results cannot be
   chained with the unswapped ones. `Measure/Tonelli` therefore takes
   both orders from `Measure/IteratedIntegral` along a pairing
-  `g : X -> Y -> Z`, with no swap; Fubini (f4) should do the same.
+  `g : X -> Y -> Z`, with no swap, and `Measure/Fubini` does the same.
   Separately, a section-level `Let` whose body mentions `lintegral`
   (about forty universe parameters) made each lemma using it take tens
   of seconds to check; a `Local Notation` costs nothing.

@@ -76,7 +76,8 @@ Section Tonelli.
   Proof.
     pose proof (ismeasure_prod_measure_sf mu nu en).
     exact (measurable_slice_lintegral (fun y x => (x, y))
-             (fun E mE y => measurable_section_r E mE y) nu mu (prod_measure mu nu) measurable_section_measure_r
+             (fun E mE y => measurable_section_r E mE y) nu mu (prod_measure mu nu)
+             measurable_section_measure_r
              (fun E mE => iterated_indicator_sf mu em nu en E mE) f).
   Qed.
 
