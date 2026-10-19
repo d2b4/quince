@@ -83,8 +83,8 @@ End RealValue.
 
 (** * 2. Finite measures from measures with finite values *)
 
-Lemma isfinitemeasure_to_real `{Funext} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
-  (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu} (hfin : forall U, nu U <> infty)
+Lemma isfinitemeasure_to_real_measurable `{Funext} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu} (hfin : forall U, is_measurable U -> nu U <> infty)
   : IsFiniteMeasure (fun U => to_real (nu U)).
 Proof.
   snapply Build_IsFiniteMeasure.
@@ -94,13 +94,18 @@ Proof.
     pose (a := fun n => to_real (nu (U n))).
     assert (ha : forall n, 0 ≤ a n) by (intros n; exact (to_real_nonneg _)).
     assert (s : is_sup (fun N => of_real (sum_range a N)) (of_real (to_real (nu (sup U))))).
-    { rewrite (of_real_to_real _ (hfin _)).
+    { rewrite (of_real_to_real _ (hfin _ (measurable_sup U mU))).
       refine (transport (fun v => is_sup v _) _ (emeasure_sigma_additive U mU dU)).
       apply path_forall. intros N. refine (_ @ sum_range_of_real a ha N).
-      apply fold_range_ext. intros n _. exact (of_real_to_real _ (hfin _))^. }
+      apply fold_range_ext. intros n _. exact (of_real_to_real _ (hfin _ (mU n)))^. }
     assert (inc : forall N, sum_range a N ≤ sum_range a (S N)).
     { intros N. change (sum_range a N ≤ sum_range a N + a N). pose proof (ha N). linarith. }
     refine (Un_cv_shift_S (sum_range a) _ _).
     exact (cv_of_is_sup_of_real _ (fun N => sum_range_nonneg a N (fun i _ => ha i)) inc
              _ (to_real_nonneg _) s).
 Qed.
+
+Lemma isfinitemeasure_to_real `{Funext} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  (nu : (X -> HProp) -> ennreal) `{!IsMeasure nu} (hfin : forall U, nu U <> infty)
+  : IsFiniteMeasure (fun U => to_real (nu U)).
+Proof. exact (isfinitemeasure_to_real_measurable nu (fun U _ => hfin U)). Qed.
