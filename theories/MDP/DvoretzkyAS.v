@@ -5,21 +5,20 @@
     [|Tₙ| ≤ max (alphaₙ, (1 + betaₙ) |Xₙ| - gammaₙ)] with [alphaₙ → 0],
     [Σ betaₙ] convergent and [Σ gammaₙ] divergent, all non-negative.
     Then [Xₙ → 0] almost surely. Almost surely the noise is eventually
-    below thresholds [αₙ → 0] ([Probability/SmallNoise]); with
-    [Aₙ = max (αₙ, alphaₙ)] and [sₙ] the clamp of [Tₙ / Aₙ] to [[-1, 1]],
-    [|Xₙ₊₁| ≤ max (2 Aₙ, (1 + betaₙ) |Xₙ| + sₙ Yₙ - gammaₙ)] from that
-    index on, since where [|Tₙ| > Aₙ] the sum [Tₙ + Yₙ] has the sign
-    [sₙ] of [Tₙ]. The signed noise [sₙ Yₙ] is orthogonal to the past, so
-    its series converges almost surely ([Probability/SquareMartingale]),
-    and the deterministic lemma of [Analysis/DermanSacks] applies
-    pointwise, through the one-step bound of [Analysis/SignClamp].
+    below thresholds [αₙ → 0] ([Probability/SmallNoise]); with [sₙ] the
+    clamp of [Tₙ / αₙ] to [[-1, 1]], the signed noise [sₙ Yₙ] is
+    orthogonal to the past, so its series converges almost surely
+    ([Probability/SquareMartingale]). Both hold off one null set
+    ([noise_pathwise]), where the recursion along the path
+    ([Analysis/SignClamp]) gives [Xₙ → 0]; [MDP/DvoretzkyExtended]
+    reuses the null set for random [alpha], [beta] and [gamma].
     Example: the signed noise at a point.
 
     Re-proved from FormalML QLearn/Dvoretzky ([IsFiniteExpectation_mult_sign],
     [DS_Dvor_ash_6_2_1], [Dvoretzky_DS]; lines 1616-1904 read;
     Koundinya Vajjha, Avraham Shinnar, Barry Trager, Vasily Pestun,
     Nathan Fulton; IBM's FormalML project).
-    Changes: the sign of [Tₙ] replaced by the clamp of [Tₙ / Aₙ], a
+    Changes: the sign of [Tₙ] replaced by the clamp of [Tₙ / αₙ], a
     composite of maxima and so measurable without cases, which agrees
     with the sign wherever it is used; the conditional expectation the
     [L²] projection of [Measure/CondExpL2], so the signed noise is
@@ -88,59 +87,29 @@ Section Dominated.
   Qed.
 End Dominated.
 
-Lemma Un_cv_abs_0 (u : nat -> R) (h : Un_cv (fun n => Rabs (u n)) 0) : Un_cv u 0.
-Proof.
-  intros eps he. pose proof (h eps he) as w. strip_truncations. destruct w as [N hN].
-  apply tr. exists N. intros n hn. specialize (hN n hn). unfold Rdist in *.
-  assert (e1 : Rabs (u n) - 0 = Rabs (u n)) by ring_paths. assert (e2 : u n - 0 = u n) by ring_paths.
-  rewrite e1, Rabs_Rabsolu in hN. rewrite e2. exact hN.
-Qed.
-
 (** * 2. The signed noise *)
 
 Section AlmostSure.
   Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
-  Context (Xs T Ys : nat -> X -> R) (alpha beta gamma : nat -> R)
-    `{hY : forall n, IsLp (pmeasure P) 2 (Ys n)}
+  Context (Xs T Ys : nat -> X -> R) `{hY : forall n, IsLp (pmeasure P) 2 (Ys n)}
     (mX : IsAdapted F Xs) (mT : IsAdapted F T)
     (hrec : forall n x, Xs (S n) x = T n x + Ys n x)
     (hce : forall n, cond_exp (pmeasure P) (F n) (filtration_sigma n) (filtration_sub n)
                        (l2_class (pmeasure P) (Ys n)) = zero_l2 (pmeasure P))
-    (hT : forall n x, Rabs (T n x) ≤ Rmax (alpha n) ((1 + beta n) * Rabs (Xs n x) - gamma n))
-    (ha0 : forall n, 0 ≤ alpha n) (hb0 : forall n, 0 ≤ beta n) (hc0 : forall n, 0 ≤ gamma n)
-    (ha : Un_cv alpha 0) (lb : R) (hb : infinite_sum beta lb) (hc : cv_infty (sum_range gamma))
     (l : R) (hs : infinite_sum (fun n => l2_inner (pmeasure P) (Ys n) (Ys n)) l).
 
   Local Notation thr := (threshold (fun n => l2_inner (pmeasure P) (Ys n) (Ys n)) l).
 
-  (** The bound [Aₙ = max (αₙ, alphaₙ)] on the noise and the threshold of [T]. *)
-  Definition noise_bound (n : nat) : R := Rmax (thr n) (alpha n).
-
-  (** The sign of [Tₙ] where [|Tₙ| ≥ Aₙ], measurable over [Fₙ]. *)
-  Definition step_sign (n : nat) (x : X) : R := clamp (/ noise_bound n * T n x).
+  (** The sign of [Tₙ] where [|Tₙ| ≥ αₙ], measurable over [Fₙ]. *)
+  Definition step_sign (n : nat) (x : X) : R := clamp (/ thr n * T n x).
 
   (** The noise turned by the sign, a martingale difference. *)
   Definition signed_noise (n : nat) (x : X) : R := Ys n x * step_sign n x.
 
   Example signed_noise_at (n : nat) (x : X)
-    : signed_noise n x = Ys n x * clamp (/ Rmax (thr n) (alpha n) * T n x) := idpath.
-
-  Lemma noise_bound_pos (n : nat) : 0 < noise_bound n.
-  Proof. exact (Rlt_le_trans _ _ _ (threshold_pos _ l n) (Rmax_l _ _)). Qed.
-
-  Lemma noise_bound_lim : Un_cv noise_bound 0.
-  Proof.
-    assert (e : (0 : R) + 0 = 0) by ring_paths.
-    pose proof (fun n => l2_inner_self_nonneg (pmeasure P) (Ys n)) as q0.
-    refine (Un_cv_squeeze (fun _ => 0) _ (fun n => thr n + alpha n) 0 (Un_cv_const 0) _
-              (fun n => Rlt_le_incl _ _ (noise_bound_pos n)) (fun n => _)).
-    - rewrite <- e. refine (CV_plus _ _ _ _ _ ha).
-      set (q := fun n => l2_inner (pmeasure P) (Ys n) (Ys n)) in *. exact (threshold_lim q q0 l hs).
-    - pose proof (Rlt_le_incl _ _ (threshold_pos (fun n => l2_inner (pmeasure P) (Ys n) (Ys n)) l n)).
-      pose proof (ha0 n). apply Rmax_lub; linarith.
-  Qed.
+    : signed_noise n x = Ys n x * clamp (/ thr n * T n x) := idpath.
 
   Lemma measurable_step_sign (n : nat) : @IsMeasurableMap X R (F n) _ (step_sign n).
   Proof.
@@ -176,7 +145,7 @@ Section AlmostSure.
 
   Lemma abs_sign_mult (n : nat) (x : X) (y : R) : Rabs (y * step_sign n x) ≤ Rabs y.
   Proof.
-    rewrite Rabs_mult. pose proof (clamp_abs (/ noise_bound n * T n x)) as c.
+    rewrite Rabs_mult. pose proof (clamp_abs (/ thr n * T n x)) as c.
     refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ (Rabs_pos y) c)). ring_paths.
   Qed.
 
@@ -217,25 +186,30 @@ Section AlmostSure.
     pose proof (series_rest_nonneg q q0 l hs N) as r. unfold series_rest in r. linarith.
   Qed.
 
-  (** * 3. Dvoretzky's theorem, almost surely *)
-
-  Theorem dvoretzky_almost_sure : ae (pmeasure P) (fun x => Un_cv (fun n => Xs n x) 0).
+  (** Almost surely the noise is eventually below the thresholds and the signed noise is
+      summable. *)
+  Theorem noise_pathwise
+    : ae (pmeasure P) (fun x => merely {N : nat & forall n, (N <= n)%nat -> Rabs (Ys n x) ≤ thr n}
+                                * {s : R & infinite_sum (fun n => signed_noise n x) s})%type.
   Proof.
     destruct (square_martingale_series P F signed_noise measurable_signed_noise signed_noise_orth l
                 signed_noise_sum) as [S a].
-    pose proof (noise_small P Ys l hs) as b.
-    refine (ae_mono (pmeasure P) _ _ (fun x w => _) (ae_and (pmeasure P) _ _ a b)).
-    destruct w as [hS hN]. strip_truncations. destruct hN as [N hN].
-    apply Un_cv_abs_0.
-    assert (e : 2 * (0 : R) = 0) by ring_paths.
-    (* off the null sets, [|Xₙ|] follows the recursion of Derman and Sacks *)
-    refine (derman_sacks (fun n => 2 * noise_bound n) beta gamma (fun n => signed_noise n x)
-              (fun n => Rabs (Xs n x)) (fun n => _) hb0 hc0 (fun n => Rabs_pos _) _ lb hb (S x) hS hc N
-              (fun n hn => _)).
-    - pose proof (noise_bound_pos n). linarith.
-    - rewrite <- e. exact (CV_scal 2 _ _ noise_bound_lim).
-    - rewrite hrec.
-      exact (step_bound (T n x) (Ys n x) (noise_bound n) (alpha n) (Rabs (Xs n x)) (beta n) (gamma n)
-               (noise_bound_pos n) (Rmax_r _ _) (Rle_trans _ _ _ (hN n hn) (Rmax_l _ _)) (hT n x)).
+    exact (ae_mono (pmeasure P) _ _ (fun x w => (fst w, (S x; snd w)))
+             (ae_and (pmeasure P) _ _ (noise_small P Ys l hs) a)).
+  Qed.
+
+  (** * 3. Dvoretzky's theorem, almost surely *)
+
+  Theorem dvoretzky_almost_sure (alpha beta gamma : nat -> R)
+    (hT : forall n x, Rabs (T n x) ≤ Rmax (alpha n) ((1 + beta n) * Rabs (Xs n x) - gamma n))
+    (ha0 : forall n, 0 ≤ alpha n) (hb0 : forall n, 0 ≤ beta n) (hc0 : forall n, 0 ≤ gamma n)
+    (ha : Un_cv alpha 0) (lb : R) (hb : infinite_sum beta lb) (hc : cv_infty (sum_range gamma))
+    : ae (pmeasure P) (fun x => Un_cv (fun n => Xs n x) 0).
+  Proof.
+    refine (ae_mono (pmeasure P) _ _ (fun x w => _) noise_pathwise).
+    destruct w as [hN [S hS]]. strip_truncations. destruct hN as [N hN].
+    exact (dvoretzky_path (fun n => Xs n x) (fun n => T n x) (fun n => Ys n x) thr alpha beta gamma
+             (threshold_pos _ l) ha0 hb0 hc0 (fun n => hrec n x) N (fun n _ => hT n x) hN
+             (threshold_lim _ (fun n => l2_inner_self_nonneg (pmeasure P) (Ys n)) l hs) ha lb hb hc S hS).
   Qed.
 End AlmostSure.
