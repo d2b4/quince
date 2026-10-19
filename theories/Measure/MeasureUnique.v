@@ -1,0 +1,127 @@
+(** Finite measures are determined by a π-system. Two finite measures on
+    a σ-algebra that agree on the whole space and on a π-system of
+    measurable subsets agree on the σ-algebra it generates: the
+    measurable subsets on which they agree are a λ-system, the whole
+    space being in it, complements by finite additivity, and disjoint
+    unions by the uniqueness of the limit of the partial sums, so
+    Dynkin's theorem applies. Without choice the generated σ-algebra is
+    read one universe above the measures' σ-algebra, so this does not
+    reach measures on the generated σ-algebra itself; under countable
+    choice, through [SigmaTree], it does, and two finite measures that
+    agree on a π-system generating the σ-algebra, and on the whole space,
+    are equal on every measurable subset.
+
+    Re-proved from FormalML ProbTheory/Dynkin
+    ([pi_prob_extension_unique]; the module names no author; IBM's
+    FormalML project); Durrett, *Probability: Theory and Examples*,
+    Theorem A.1.5, for the statement.
+    Changes: finite measures in place of probability measures, so the
+    agreement on the whole space is a hypothesis; the measures defined on
+    a σ-algebra containing the generated one rather than on the generated
+    one itself.
+
+    Contents:
+    1. The subsets on which two measures agree
+    2. Uniqueness
+
+    Layer: Measure.
+    Dependencies: SigmaTree, Dynkin, PiLambda, SigmaGenerated,
+    FiniteMeasure, SigmaAlgebra; Analysis Sequences; Reals Axioms, Ring;
+    Hierarchy Operations, Notations, HPropLattice, Subsets; HoTT Basics,
+    Types, Truncations, ExcludedMiddle, Projective.
+
+    License: Apache-2.0; adapted from FormalML, notice in
+    docs/sources/licenses/FormalML.md. *)
+
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
+From Quince.Reals Require Import Axioms Ring.
+From Quince.Analysis Require Import Sequences.
+From Quince.Measure Require Import SigmaAlgebra SigmaGenerated FiniteMeasure PiLambda Dynkin
+  SigmaTree.
+
+Local Open Scope hierarchy_scope.
+
+Section Unique.
+
+  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+    (mu nu : (X -> HProp) -> R) `{!IsFiniteMeasure mu} `{!IsFiniteMeasure nu}.
+
+  (** * 1. The subsets on which two measures agree *)
+
+  Definition measure_agree (U : X -> HProp) : Type := is_measurable U * (mu U = nu U).
+
+  Example measure_agree_at (U : X -> HProp)
+    : measure_agree U = (is_measurable U * (mu U = nu U))%type := idpath.
+
+  Lemma measure_agree_complement (U V : X -> HProp) (htop : mu ⊤ = nu ⊤)
+    (aU : measure_agree U) (c : forall x, V x <-> ~ U x)
+    : measure_agree V.
+  Proof.
+    destruct aU as [mU e].
+    pose proof (measurable_complement_of U V mU c) as mV.
+    assert (d : forall x, U x -> V x -> Empty) by (intros x u v; exact (fst (c x) v u)).
+    assert (t : U ⊔ V = ⊤).
+    { apply path_subset; [intros x _; exact tt |]. intros x _.
+      destruct (LEM (U x) _) as [u | nu'];
+        [exact (tr (inl u)) | exact (tr (inr (snd (c x) nu')))]. }
+    pose proof ((measure_join mu U V mU mV d)^ @ ap mu t) as jm.
+    pose proof ((measure_join nu U V mU mV d)^ @ ap nu t) as jn.
+    refine (mV, _). transitivity ((mu U + mu V) - mu U); [ring_paths |].
+    rewrite jm, htop, e, <- jn. ring_paths.
+  Qed.
+
+  Lemma measure_agree_disjoint_sup (U : nat -> X -> HProp) (aU : forall n, measure_agree (U n))
+    (d : Disjoint U)
+    : measure_agree (sup U).
+  Proof.
+    pose (mU := fun n => fst (aU n)).
+    pose proof (@measure_sigma_additive X _ mu _ U mU d) as cm.
+    pose proof (@measure_sigma_additive X _ nu _ U mU d) as cn.
+    assert (q : (fun n => mu (U n)) = (fun n => nu (U n))).
+    { apply path_forall. intros n. exact (snd (aU n)). }
+    rewrite q in cm. exact (measurable_sup U mU, UL_sequence _ _ _ cm cn).
+  Qed.
+
+  Definition islambdasystem_agree (htop : mu ⊤ = nu ⊤) : IsLambdaSystem measure_agree
+    := Build_IsLambdaSystem X measure_agree (fun _ => _) (measurable_top, htop)
+         (fun U V aU c => measure_agree_complement U V htop aU c) measure_agree_disjoint_sup.
+
+  (** * 2. Uniqueness *)
+
+  (** Finite measures that agree on the whole space and on a π-system of
+      measurable subsets agree on the σ-algebra it generates. *)
+  Theorem measure_unique_pi (C : (X -> HProp) -> Type) `{!IsPiSystem C}
+    (mC : forall V, C V -> is_measurable V) (hC : forall V, C V -> mu V = nu V)
+    (htop : mu ⊤ = nu ⊤) (U : X -> HProp) (g : measurable_generated C U)
+    : mu U = nu U.
+  Proof.
+    exact (snd (dynkin C measure_agree (IsLambdaSystem0 := islambdasystem_agree htop)
+                  (fun V c => (mC V c, hC V c)) U g)).
+  Qed.
+
+  (** The generated σ-algebra read at any universe, under countable
+      choice, so also when it is the σ-algebra of the measures. *)
+  Theorem measure_unique_choice `{HasTrChoice 0 nat} (C : (X -> HProp) -> Type) `{!IsPiSystem C}
+    (mC : forall V, C V -> is_measurable V) (hC : forall V, C V -> mu V = nu V)
+    (htop : mu ⊤ = nu ⊤) (U : X -> HProp) (g : measurable_generated C U)
+    : mu U = nu U.
+  Proof.
+    exact (snd (dynkin_choice C measure_agree (IsLambdaSystem0 := islambdasystem_agree htop)
+                  (fun V c => (mC V c, hC V c)) U g)).
+  Qed.
+
+  (** If the π-system generates the σ-algebra, the measures are equal on
+      every measurable subset. *)
+  Corollary measure_unique `{HasTrChoice 0 nat} (C : (X -> HProp) -> Type) `{!IsPiSystem C}
+    (mC : forall V, C V -> is_measurable V) (hC : forall V, C V -> mu V = nu V)
+    (htop : mu ⊤ = nu ⊤) (gen : forall U, is_measurable U -> measurable_generated C U)
+    (U : X -> HProp) (mU : is_measurable U)
+    : mu U = nu U.
+  Proof. exact (measure_unique_choice C mC hC htop U (gen U mU)). Qed.
+
+End Unique.
+
+Example islambdasystem_agree_top `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  (mu nu : (X -> HProp) -> R) `{!IsFiniteMeasure mu} `{!IsFiniteMeasure nu} (htop : mu ⊤ = nu ⊤)
+  : @lambda_top X _ (islambdasystem_agree mu nu htop) = (measurable_top, htop) := idpath.
