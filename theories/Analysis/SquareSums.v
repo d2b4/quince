@@ -3,7 +3,8 @@
     consecutive squares. A finite sum splits at any index; its absolute
     value is at most the sum of the absolute values; a sum of
     non-negative terms grows with its length; a sum of terms at most [B]
-    is at most [n B]. The finite Cauchy-Schwarz bound
+    is at most [n B]; a sum over [m < a] is a sum over any longer range of
+    the terms with [m < a]. The finite Cauchy-Schwarz bound
     [(Σ_{i < m} aᵢ)² ≤ m Σ_{i < m} aᵢ²] follows by induction from
     [2 b aᵢ ≤ aᵢ² + b²]. [INR] carries products and sums of naturals to
     products and sums of reals.
@@ -127,4 +128,21 @@ Lemma le_mul_inv (a p b : R) (pa : 0 < a) (h : a * p ≤ b) : p ≤ b * / a.
 Proof.
   assert (e : p = a * p * / a) by (field_paths; exact (Rlt_Req_neq' _ pa)).
   rewrite e. exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ pa)) h).
+Qed.
+
+(** A sum over [m < a] is the sum over [m < M] of the terms with [m < a]. *)
+Lemma sum_range_indicator (g : nat -> R) (a M : nat) (h : (a <= M)%nat)
+  : sum_range g a
+    = sum_range (fun m => match dec (m < a)%nat with inl _ => 1 | inr _ => 0 end * g m) M.
+Proof.
+  rewrite <- (nat_add_sub_r_cancel h). rewrite sum_range_split.
+  set (F := fun m => match dec (m < a)%nat with inl _ => 1 | inr _ => 0 end * g m).
+  assert (e1 : sum_range F a = sum_range g a).
+  { refine (fold_range_ext _ _ _ _ a _). intros i hi. unfold F.
+    destruct (dec (i < a)%nat) as [l | l]; [ring_paths | destruct (l hi)]. }
+  assert (e2 : sum_range (fun i => F (a + i)%nat) (M - a) = sum_range (fun _ => 0) (M - a)).
+  { refine (fold_range_ext _ _ _ _ _ _). intros i _. unfold F.
+    destruct (dec (a + i < a)%nat) as [l | l]; [| ring_paths].
+    destruct (lt_irrefl _ (leq_trans (leq_succ (leq_add_r a i)) l)). }
+  rewrite e1, e2, sum_range_const. ring_paths.
 Qed.

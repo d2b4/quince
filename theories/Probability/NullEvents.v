@@ -1,0 +1,95 @@
+(** Null events. The union of two null events, and of a sequence of null
+    events, is null. A sequence of measurable events whose probabilities
+    have bounded partial sums happens infinitely often only on a null
+    set (the first Borel-Cantelli lemma, through monotone convergence of
+    the partial sums), and off [limsup Uₖ] the events [Uₖ] stop
+    happening. Used by Etemadi's strong law of large numbers.
+
+    Original.
+
+    Layer: Probability.
+    Dependencies: UnionBound, BorelCantelli, ProbabilityMeasure; Measure
+    MeasureMonotone, FiniteMeasure, Measure, ExtendedReal, SigmaAlgebra;
+    Analysis MonotoneConvergence, Series, Sequences; Numbers Linarith;
+    Reals Axioms, Ring, Order, Inequalities, Sum; Hierarchy Operations,
+    Notations, Orders, Monoid, Ring, OrderedRing, HPropLattice, Subsets,
+    RangeSum; HoTT Basics, Types, Truncations.Core, ExcludedMiddle,
+    Spaces.Nat.Core.
+
+    License: MIT (this repository's LICENSE). Original. *)
+
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring OrderedRing
+  HPropLattice Subsets RangeSum.
+From Quince.Reals Require Import Axioms Ring Order Inequalities Sum.
+From Quince.Numbers Require Import Linarith.
+From Quince.Analysis Require Import Sequences Series MonotoneConvergence.
+From Quince.Measure Require Import SigmaAlgebra ExtendedReal Measure FiniteMeasure MeasureMonotone.
+From Quince.Probability Require Import ProbabilityMeasure BorelCantelli UnionBound.
+
+Local Open Scope hierarchy_scope.
+
+Lemma summable_bounded `{ExcludedMiddle} (p : nat -> R) (hp : forall k, 0 ≤ p k) (B : R)
+  (hB : forall N, sum_range p N ≤ B)
+  : {l : R & infinite_sum p l}.
+Proof.
+  refine (growing_cv _ _ _).
+  - intro n. change (sum_range p (S n) ≤ sum_range p (S n) + p (S n)).
+    pose proof (hp (S n)). linarith.
+  - refine (tr (B; _)). intros y w. strip_truncations. destruct w as [n e].
+    rewrite e. exact (hB (S n)).
+Qed.
+
+Section NullEvents.
+
+  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
+
+  Lemma limsup_null_bounded (U : nat -> X -> HProp) (mU : forall k, is_measurable (U k))
+    (B : R) (hB : forall N, sum_range (fun k => P (U k)) N ≤ B)
+    : P (limsup_event U) = 0.
+  Proof.
+    assert (hp : forall k, 0 ≤ P (U k)) by (intro k; apply measure_nonneg; exact (mU k)).
+    destruct (summable_bounded _ hp B hB) as [l hl].
+    exact (borel_cantelli_1 P U mU l hl).
+  Qed.
+
+  Lemma null_join (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
+    (pU : P U = 0) (pV : P V = 0)
+    : P (U ⊔ V) = 0.
+  Proof.
+    pose proof (measure_join_meet P U V mU mV) as e.
+    assert (z : 0 ≤ P (U ⊓ V)) by (apply measure_nonneg; exact (measurable_meet U V mU mV)).
+    assert (z' : 0 ≤ P (U ⊔ V)) by (apply measure_nonneg; exact (measurable_join U V mU mV)).
+    rewrite pU, pV in e. apply Rle_antisym; [| exact z'].
+    assert (w : P (U ⊔ V) ≤ P (U ⊔ V) + P (U ⊓ V)) by linarith.
+    rewrite e in w. refine (Rle_trans _ _ _ w (transport (fun t => t ≤ 0) _ (Rle_refl 0))).
+    ring_paths.
+  Qed.
+
+  Lemma null_sup (U : nat -> X -> HProp) (mU : forall n, is_measurable (U n))
+    (pU : forall n, P (U n) = 0)
+    : P (sup U) = 0.
+  Proof.
+    assert (zs : forall n, sum_f_R0 (fun k => P (U k)) n = 0).
+    { induction n as [| n IH].
+      - change (0 + P (U 0%nat) = 0). rewrite pU. ring_paths.
+      - change (sum_f_R0 (fun k => P (U k)) n + P (U (S n)) = 0). rewrite IH, pU. ring_paths. }
+    apply Rle_antisym.
+    - exact (prob_sup_le P _ mU 0 (Un_cv_ext _ _ _ (fun n => (zs n)^) (Un_cv_const 0))).
+    - apply measure_nonneg. exact (measurable_sup _ mU).
+  Qed.
+
+  Lemma eventually_not (U : nat -> X -> HProp) (x : X) (hx : ~ limsup_event U x)
+    : merely {m : nat & forall k, (m <= k)%nat -> ~ U k x}.
+  Proof.
+    destruct (LEM (merely {m : nat & ~ sup (fun k => U (m + k)%nat) x}) _) as [w | nw].
+    2:{ destruct hx. intro m.
+        destruct (LEM (sup (fun k => U (m + k)%nat) x) _) as [s | ns].
+        - exact s.
+        - destruct (nw (tr (m; ns))). }
+    strip_truncations. destruct w as [m hm']. apply tr. exists m. intros k hk u.
+    apply hm'. rewrite <- (nat_add_sub_r_cancel hk) in u. exact (tr (k - m; u)).
+  Qed.
+
+End NullEvents.
