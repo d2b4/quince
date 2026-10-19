@@ -1,0 +1,142 @@
+(** Measures valued in [[0, ∞]]. A measure on a type with a σ-algebra
+    is a function [mu] from subsets to [[0, ∞]], explicit because a
+    σ-algebra carries many, which is [0] on the empty subset and
+    countably additive: on a disjoint sequence of measurable subsets,
+    [mu] of the union is the supremum of the partial sums of [mu], so
+    under [ExcludedMiddle] it is their sum [esum]. The supremum is
+    stated directly, so the class needs no excluded middle. Under
+    Univalence [mu] is finitely additive, and under [ExcludedMiddle]
+    too it is monotone and subadditive. The zero function is a
+    measure, and a finite measure of section 13, real-valued, is a
+    measure through [of_real].
+
+    Original; Folland, *Real Analysis*, section 1.3, for the
+    statements, with FormalML's [is_measure] (ProbTheory/Measures,
+    commit 8ee433dc) read for the shape.
+
+    Contents:
+    1. Measures
+    2. Finite additivity
+    3. Monotonicity and subadditivity
+    4. Examples: zero, finite measures
+
+    Layer: Measure.
+    Dependencies: SigmaAlgebra, FiniteMeasure, ExtendedReal,
+    ExtendedSup, ExtendedSeries; Reals Axioms; Hierarchy Operations,
+    RangeSum,
+    Notations, Orders, HPropLattice, CompleteLattice, Subsets; HoTT
+    Basics, Types, Truncations, Universes.TruncType, ExcludedMiddle,
+    Spaces.Nat.
+
+    License: MIT (this repository's LICENSE). Original. *)
+
+From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
+  Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum HPropLattice CompleteLattice
+  Subsets.
+From Quince.Reals Require Import Axioms.
+From Quince.Measure Require Import SigmaAlgebra FiniteMeasure ExtendedReal ExtendedSup
+  ExtendedSeries.
+
+Local Open Scope hierarchy_scope.
+
+(** * 1. Measures *)
+
+Class IsMeasure {X : Type} `{Measurable X} (mu : (X -> HProp) -> ennreal) := {
+  emeasure_bot : mu ⊥ = 0 ;
+  emeasure_sigma_additive : forall U : nat -> X -> HProp,
+    (forall n, is_measurable (U n)) -> Disjoint U ->
+    is_sup (sum_range (fun n => mu (U n))) (mu (sup U)) }.
+
+Section Additivity.
+
+  Context {X : Type} `{IsSigmaAlgebra X} (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
+
+  Lemma emeasure_sigma_esum `{Funext} `{ExcludedMiddle} (U : nat -> X -> HProp)
+    (mU : forall n, is_measurable (U n)) (d : Disjoint U)
+    : mu (sup U) = esum (fun n => mu (U n)).
+  Proof. exact (sup_seq_of_is_sup _ _ (emeasure_sigma_additive U mU d))^. Qed.
+
+  (** * 2. Finite additivity *)
+
+  Lemma emeasure_ext `{Univalence} (U V : X -> HProp) (p : subset U V) (q : subset V U)
+    : mu U = mu V.
+  Proof. exact (ap mu (path_subset U V p q)). Qed.
+
+  Theorem emeasure_join `{Univalence} (U V : X -> HProp) (mU : is_measurable U)
+    (mV : is_measurable V) (d : forall x, U x -> V x -> Empty)
+    : mu (U ⊔ V) = mu U + mu V.
+  Proof.
+    pose proof (emeasure_sigma_additive (seq_two U V)
+                  (measurable_seq_two U V mU mV) (disjoint_seq_two U V d)) as c.
+    rewrite path_sup_seq_two in c.
+    refine (sup_unique _ _ _ c (is_sup_eventually_zero _ 2 _) @ _).
+    - intros [| [| n]] p; [exact (Empty_rec (not_lt_zero_r _ p))
+                           | exact (Empty_rec (not_lt_zero_r _ (leq_pred' p)))
+                           | exact emeasure_bot].
+    - exact (ap (fun w => w + mu V) (ennreal_plus_zero_l _)).
+  Qed.
+
+  (** * 3. Monotonicity and subadditivity *)
+
+  Context `{Univalence} `{ExcludedMiddle}.
+
+  Lemma emeasure_diff (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
+    (p : subset U V)
+    : mu V = mu U + mu (V ⊓ complement U).
+  Proof.
+    refine (emeasure_ext V _ _ _ @ emeasure_join _ _ mU (measurable_diff _ _ mV mU) _).
+    - intros x v. destruct (LEM (U x) _) as [u|nu].
+      + exact (tr (inl u)).
+      + exact (tr (inr (v, nu))).
+    - intros x w. strip_truncations. destruct w as [u|[v _]]; [exact (p x u) | exact v].
+    - intros x u [_ nu]. exact (nu u).
+  Qed.
+
+  Theorem emeasure_mono (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
+    (p : subset U V)
+    : mu U ≤ mu V.
+  Proof.
+    rewrite (emeasure_diff U V mU mV p). exact (ennreal_le_plus_r _ _).
+  Qed.
+
+  Theorem emeasure_join_le (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
+    : mu (U ⊔ V) ≤ mu U + mu V.
+  Proof.
+    rewrite (emeasure_diff U (U ⊔ V) mU (measurable_join _ _ mU mV) (fun x u => tr (inl u))).
+    refine (ennreal_plus_le_compat _ _ _ _ (reflexivity _) _).
+    refine (emeasure_mono _ _ (measurable_diff _ _ (measurable_join _ _ mU mV) mU) mV _).
+    intros x [w nu]. strip_truncations. destruct w as [u | v]; [destruct (nu u) | exact v].
+  Qed.
+
+End Additivity.
+
+(** * 4. Examples: zero, finite measures *)
+
+Global Instance ismeasure_zero {X : Type} `{Measurable X}
+  : IsMeasure (fun _ : X -> HProp => 0 : ennreal).
+Proof.
+  snapply Build_IsMeasure; [reflexivity |].
+  intros U _ _. refine (transport (is_sup _) _ (is_sup_eventually_zero _ 0 (fun _ _ => idpath))).
+  reflexivity.
+Qed.
+
+Example emeasure_zero_at {X : Type} (U : X -> HProp)
+  : (fun _ : X -> HProp => 0 : ennreal) U = 0 := idpath.
+
+(** A finite measure is a measure, its values read in [[0, ∞]]; off the
+    measurable subsets, where a finite measure may be negative, the
+    values are cut off at [0]. *)
+Global Instance ismeasure_of_finite {X : Type} `{IsSigmaAlgebra X} (mu : (X -> HProp) -> R)
+  `{!IsFiniteMeasure mu}
+  : IsMeasure (fun U => of_real (mu U)).
+Proof.
+  snapply Build_IsMeasure.
+  - exact (ap of_real measure_bot @ of_real_fin 0 (Rle_refl 0)).
+  - intros U mU dU.
+    exact (is_sup_of_real (fun n => mu (U n)) (fun n => measure_nonneg _ (mU n)) _
+             (measure_sigma_additive U mU dU)).
+Qed.
+
+Example of_finite_at {X : Type} (mu : (X -> HProp) -> R) (U : X -> HProp)
+  : (fun U => of_real (mu U)) U = of_real (mu U) := idpath.

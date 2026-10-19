@@ -10,8 +10,8 @@
 
     Original; Folland, *Real Analysis*, section 1.3, for the
     statements. Measures here take values in the reals, so they are
-    finite; measures valued in [0, ∞], which the Lebesgue measure on
-    the line needs, are not yet defined.
+    finite; measures valued in [0, ∞] are Measure.v, which makes a
+    finite measure one of them.
 
     Contents:
     1. Disjoint sequences and finite measures
