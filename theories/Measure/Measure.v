@@ -18,7 +18,7 @@
     1. Measures
     2. Finite additivity
     3. Monotonicity and subadditivity
-    4. Examples: zero, finite measures
+    4. Examples: zero, finite measures; restriction to a smaller σ-algebra
 
     Layer: Measure.
     Dependencies: SigmaAlgebra, FiniteMeasure, ExtendedReal,
@@ -111,7 +111,7 @@ Section Additivity.
 
 End Additivity.
 
-(** * 4. Examples: zero, finite measures *)
+(** * 4. Examples: zero, finite measures; restriction to a smaller σ-algebra *)
 
 Global Instance ismeasure_zero {X : Type} `{Measurable X}
   : IsMeasure (fun _ : X -> HProp => 0 : ennreal).
@@ -140,3 +140,14 @@ Qed.
 
 Example of_finite_at {X : Type} (mu : (X -> HProp) -> R) (U : X -> HProp)
   : (fun U => of_real (mu U)) U = of_real (mu U) := idpath.
+
+(** A measure on a σ-algebra is a measure on any smaller one. *)
+Definition ismeasure_sub {X : Type} (M M' : Measurable X) (mu : (X -> HProp) -> ennreal)
+  (h : forall U, M' U -> M U) (m : @IsMeasure X M mu)
+  : @IsMeasure X M' mu
+  := Build_IsMeasure X M' mu (@emeasure_bot X M mu m)
+       (fun U mU d => @emeasure_sigma_additive X M mu m U (fun n => h _ (mU n)) d).
+
+Example ismeasure_sub_bot {X : Type} (M M' : Measurable X) (mu : (X -> HProp) -> ennreal)
+  (h : forall U, M' U -> M U) (m : @IsMeasure X M mu)
+  : @emeasure_bot X M' mu (ismeasure_sub M M' mu h m) = @emeasure_bot X M mu m := idpath.

@@ -587,6 +587,8 @@ theories/Measure/Caratheodory.v
 theories/Measure/CaratheodoryMeasure.v
 theories/Measure/LebesgueOuter.v
 theories/Measure/LebesgueHalfLine.v
+theories/Measure/RealGrid.v
+theories/Measure/LebesgueBorel.v
 theories/Probability/ProbabilityMeasure.v
 theories/Probability/RandomVariable.v
 theories/Probability/DistributionFunction.v
