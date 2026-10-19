@@ -61,3 +61,12 @@ maintain status columns.
   `Measure/CondExpL2` (2026-10-19) inherit it too: the closedness of the
   sub-σ-algebra's classes picks representatives the same way, so a
   choice-free completeness would have to replace both uses.
+- 2026-10-19: `Probability/Filtration`'s `stop_le` and `stop_gt` are
+  universe polymorphic, and a lemma whose statement mentions them
+  without the filtration has its universes minimised to `Set`; using it
+  where the measure-theory universe is needed then fails with "no
+  subterm matching" or "Unable to unify" (and `~ (tau x <= n)` from `dec`
+  is `not@{Set}`, so it must be eta-expanded to `~ stop_le tau n x`).
+  `Probability/OptionalStopping` proves its complement identity inline
+  for this reason. Pinning the two families to the universe of the
+  filtration would let the identity live in `StoppedProcess`.
