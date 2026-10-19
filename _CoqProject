@@ -594,6 +594,13 @@ theories/Measure/MeasurableReal.v
 theories/Measure/MeasurableExtended.v
 theories/Measure/SimpleFunction.v
 theories/Measure/SimpleApproximation.v
+theories/Measure/ExtendedSupSet.v
+theories/Measure/ExtendedScaling.v
+theories/Measure/SimpleIntegral.v
+theories/Measure/SimpleRep.v
+theories/Measure/SimpleStandard.v
+theories/Measure/Integral.v
+theories/Measure/IntegralAdditive.v
 theories/Probability/ProbabilityMeasure.v
 theories/Probability/RandomVariable.v
 theories/Probability/DistributionFunction.v
