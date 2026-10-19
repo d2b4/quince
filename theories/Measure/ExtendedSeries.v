@@ -199,17 +199,22 @@ Proof.
   exact (of_real_fin _ (Rplus_le_0_compat _ _ hx hy)).
 Qed.
 
+Lemma sum_range_of_real (a : nat -> R) (ha : forall n, 0 ≤ a n) (n : nat)
+  : sum_range (fun k => of_real (a k)) n = of_real (sum_range a n).
+Proof.
+  induction n as [| n IH].
+  - exact (of_real_fin 0 (Rle_refl 0))^.
+  - refine (ap (fun w => w + _) IH @ _).
+    exact (of_real_plus _ _ (sum_range_nonneg a n (fun i _ => ha i)) (ha n))^.
+Qed.
+
 (** The partial sums of a convergent series of non-negative reals have
     its limit as supremum. *)
 Theorem is_sup_of_real (a : nat -> R) (ha : forall n, 0 ≤ a n) (l : R)
   (c : Un_cv (sum_f_R0 a) l)
   : is_sup (sum_range (fun n => of_real (a n))) (of_real l).
 Proof.
-  assert (part : forall n, sum_range (fun k => of_real (a k)) n = of_real (sum_range a n)).
-  { intro n. induction n as [| n IH].
-    - exact (of_real_fin 0 (Rle_refl 0))^.
-    - refine (ap (fun w => w + _) IH @ _).
-      exact (of_real_plus _ _ (sum_range_nonneg a n (fun i _ => ha i)) (ha n))^. }
+  pose proof (sum_range_of_real a ha) as part.
   assert (grow : forall N k, sum_f_R0 a N ≤ sum_f_R0 a (k + N)%nat).
   { intros N k. induction k as [| k IH]; [exact (Rle_refl _) |].
     refine (Rle_trans _ _ _ IH (transport (fun w => _ ≤ w) (tech5 a (k + N))^ _)).

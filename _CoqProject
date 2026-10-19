@@ -141,6 +141,7 @@ theories/Hierarchy/ConstructiveOrderedField.v
 theories/Hierarchy/DecidablePseudoOrder.v
 theories/Hierarchy/Power.v
 theories/Hierarchy/RangeSum.v
+theories/Hierarchy/DiagonalSum.v
 theories/Hierarchy/Orders.v
 theories/Hierarchy/Subsets.v
 theories/Hierarchy/Ring.v
@@ -584,6 +585,8 @@ theories/Measure/Measure.v
 theories/Measure/MeasureLimits.v
 theories/Measure/Caratheodory.v
 theories/Measure/CaratheodoryMeasure.v
+theories/Measure/LebesgueOuter.v
+theories/Measure/LebesgueHalfLine.v
 theories/Probability/ProbabilityMeasure.v
 theories/Probability/RandomVariable.v
 theories/Probability/DistributionFunction.v
