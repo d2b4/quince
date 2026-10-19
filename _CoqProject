@@ -577,6 +577,8 @@ theories/Measure/Pushforward.v
 theories/Measure/IntervalLength.v
 theories/Measure/OuterMeasure.v
 theories/Measure/LebesgueInterval.v
+theories/Measure/ExtendedReal.v
+theories/Measure/ExtendedSup.v
 theories/Probability/ProbabilityMeasure.v
 theories/Probability/RandomVariable.v
 theories/Probability/DistributionFunction.v
