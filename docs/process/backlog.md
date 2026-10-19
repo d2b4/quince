@@ -47,3 +47,11 @@ maintain status columns.
   (Rle_rewrite_r _ (Rplus_le_compat ...))` and the like) are still
   written by hand; replace them when a file is next touched. `Reals/`
   may not import `Numbers/`, so `Reals/Inequalities` keeps its proofs.
+- 2026-10-18: `Topology/NearestExists` takes countable choice for
+  families of sets (the kernel's `HasTrChoice 0 nat`) as a section
+  hypothesis, to choose a minimising sequence; `IsComplete` speaks of
+  sequences, so some choice is needed with it. Since the nearest point
+  is unique, a completeness notion for Cauchy filters or nested closed
+  sets of shrinking diameter would give it without choice; consider it
+  when section 6's conditional expectation, which inherits the
+  hypothesis through `Topology/OrthoProjection`, is built.

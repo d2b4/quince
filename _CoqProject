@@ -558,6 +558,10 @@ theories/Topology/Hausdorff.v
 theories/Topology/InnerProduct.v
 theories/Topology/InnerNorm.v
 theories/Topology/Hilbert.v
+theories/Topology/Parallelogram.v
+theories/Topology/NearestPoint.v
+theories/Topology/NearestExists.v
+theories/Topology/OrthoProjection.v
 theories/Measure/SigmaAlgebra.v
 theories/Measure/SigmaGenerated.v
 theories/Measure/MeasurableMap.v
