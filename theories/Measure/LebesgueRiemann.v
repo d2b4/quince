@@ -1,21 +1,23 @@
-(** The Lebesgue integral of a continuous function on an interval agrees
-    with section 5's integral. For [f] continuous on [R], [f] times the
-    indicator of [[a, c)] is integrable, being bounded there
-    (ExtremeValue), and these pieces add over adjacent intervals
-    (LebesgueIntervals). A lower Darboux sum of [f] on [[a, b]] is a sum
+(** The Lebesgue integral of a Riemann integrable function on an
+    interval agrees with section 5's integral. For [f] Borel measurable
+    on [R] and bounded on bounded intervals, as a Riemann integrable
+    function is on its interval by a lower and an upper sum, [f] times the
+    indicator of [[a, c)] is integrable, and these pieces add over
+    adjacent intervals (LebesgueIntervals). A lower Darboux sum of [f] on [[a, b]] is a sum
     of [m (c - a)] over adjacent pieces with [m ≤ f] on [[a, c]];
     [m (c - a)] is the integral of [m] times the indicator, so by
     monotonicity, induction on the sum and additivity it is at most the
     Lebesgue integral of [f] on [[a, b)], and dually for upper sums. The
     integral is therefore the one value between all lower and all upper
     sums, [RiemannInt f a b] (Integral). Over [[a, b]] the integral is
-    the same, the point [b] being null.
+    the same, the point [b] being null. LebesgueContinuous applies this
+    to continuous functions.
 
     Original; Folland, *Real Analysis*, section 2.4 (Theorem 2.28 a), for
     the statement.
 
     Contents:
-    1. Pieces of a continuous function
+    1. Pieces of a measurable function bounded on bounded intervals
     2. Darboux sums and the Lebesgue integral
     3. Closed intervals
 
@@ -24,8 +26,7 @@
     Integrable, IntegralScaling, LebesgueBorel, IntervalLength,
     MeasurableReal, Borel,
     Measure, SigmaAlgebra, MeasurableMap, ExtendedReal, ExtendedSeries;
-    Analysis Continuity, ExtremeValue, DarbouxSums, Integral,
-    IntegralContinuous; Topology RealMetric, CompactInterval; Numbers
+    Analysis DarbouxSums, Integral; Topology CompactInterval; Numbers
     Linarith; Reals Axioms, Ring, Order, Inequalities, Abs, MinMax;
     Hierarchy Operations, Notations, Orders, OrderedRing; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Projective.
@@ -36,16 +37,14 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Continuity ExtremeValue DarbouxSums Integral
-  IntegralContinuous.
-From Quince.Topology Require Import RealMetric CompactInterval.
+From Quince.Analysis Require Import DarbouxSums Integral.
+From Quince.Topology Require Import CompactInterval.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel IntervalLength ExtendedReal
   ExtendedSeries Measure LebesgueBorel MeasurableReal
   IntegralScaling Integrable IntegralLinear IndicatorReal LebesgueIntervals.
 
 Local Open Scope hierarchy_scope.
 
-#[local] Existing Instance open_R.
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
@@ -53,12 +52,34 @@ Section LebesgueRiemann.
 
   Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
 
-  (** * 1. Pieces of a continuous function *)
+  (** * 1. Pieces of a measurable function bounded on bounded intervals *)
 
-  Context (f : R -> R) (hf : forall x, continuity_pt f x).
+  Definition locally_bounded (f : R -> R) : Type
+    := forall a c, a ≤ c -> merely {B : R & forall x, a ≤ x -> x ≤ c -> Rabs (f x) ≤ B}.
 
-  #[local] Instance measurable_f : IsMeasurableMap f
-    := @borel_continuous_R _ f (iscontinuous_of_pt f hf).
+  Example locally_bounded_at (f : R -> R)
+    : locally_bounded f
+      = forall a c, a ≤ c -> merely {B : R & forall x, a ≤ x -> x ≤ c -> Rabs (f x) ≤ B}
+    := idpath.
+
+  (** A Riemann integrable function is bounded, by a lower and an upper
+      sum. *)
+  Lemma riemann_bounded (f : R -> R) (a b : R) (pr : Riemann_integrable f a b)
+    : merely {B : R & forall x, a ≤ x -> x ≤ b -> Rabs (f x) ≤ B}.
+  Proof.
+    pose proof (pr 1 Rlt_0_1) as w. strip_truncations. destruct w as [s [S [[hs hS] _]]].
+    destruct (lower_sum_bound f a b s hs) as [m hm], (upper_sum_bound f a b S hS) as [M hM].
+    refine (tr (Rmax (- m) M; _)). intros x p q. apply Rabs_le.
+    - pose proof (hm x p q). pose proof (Rmax_l (- m) M). linarith.
+    - pose proof (hM x p q). pose proof (Rmax_r (- m) M). linarith.
+  Qed.
+
+  Corollary locally_bounded_riemann (f : R -> R)
+    (h : forall a b, a ≤ b -> Riemann_integrable f a b)
+    : locally_bounded f.
+  Proof. intros a c p. exact (riemann_bounded f a c (h a c p)). Qed.
+
+  Context (f : R -> R) `{!IsMeasurableMap f} (hb : locally_bounded f).
 
   (** [f] on [[a, c)], and [0] elsewhere. *)
   Definition piece (a c : R) (x : R) : R := rind (ico a c) x * f x.
@@ -70,17 +91,11 @@ Section LebesgueRiemann.
     pose proof (measurable_rind (ico a c) (measurable_ico a c)).
     split; [unfold piece; exact _ |].
     destruct (Rle_lt_dec a c) as [l | l].
-    - pose proof (continuity_ab_bound f a c l (fun x _ _ => hf x)) as b1.
-      pose proof (continuity_ab_bound (fun y => - f y) a c l
-                    (fun x _ _ => continuity_pt_opp f x (hf x))) as b2.
-      strip_truncations. destruct b1 as [B1 b1], b2 as [B2 b2].
-      assert (hB : forall x, ico a c x -> Rabs (f x) ≤ Rmax B1 B2).
-      2: exact (@integrable_finite _ _ _ _ lebesgue (piece a c)
-                  (integrable_rind_mult lebesgue (ico a c) (measurable_ico a c)
-                     (lebesgue_ico_finite a c) f (Rmax B1 B2) hB)).
-      intros x [lx ux]. apply Rabs_le.
-      + pose proof (b2 x lx (Rlt_le_incl _ _ ux)). pose proof (Rmax_r B1 B2). linarith.
-      + pose proof (b1 x lx (Rlt_le_incl _ _ ux)). pose proof (Rmax_l B1 B2). linarith.
+    - pose proof (hb a c l) as b. strip_truncations. destruct b as [B hB].
+      exact (@integrable_finite _ _ _ _ lebesgue (piece a c)
+               (integrable_rind_mult lebesgue (ico a c) (measurable_ico a c)
+                  (lebesgue_ico_finite a c) f B
+                  (fun x r => hB x (fst r) (Rlt_le_incl _ _ (snd r))))).
     - assert (hB : forall x, ico a c x -> Rabs (f x) ≤ 0).
       2: exact (@integrable_finite _ _ _ _ lebesgue (piece a c)
                   (integrable_rind_mult lebesgue (ico a c) (measurable_ico a c)
@@ -171,11 +186,6 @@ Section LebesgueRiemann.
     - exact (lower_le_lebesgue a b).
     - exact (lebesgue_le_upper a b).
   Qed.
-
-  Corollary lebesgue_riemann_continuous (a b : R) (hab : a ≤ b)
-    : RiemannInt f a b (continuity_implies_RiemannInt f a b hab (fun x _ _ => hf x))
-      = integral lebesgue (piece a b).
-  Proof. exact (lebesgue_riemann a b _). Qed.
 
   (** * 3. Closed intervals *)
 

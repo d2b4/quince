@@ -12,7 +12,7 @@
 
     Contents:
     1. Lower and upper sums
-    2. Constants and degenerate intervals
+    2. Constants, bounds and degenerate intervals
     3. Splitting an upper sum
     4. Lower sums are below upper sums
 
@@ -62,7 +62,7 @@ Proof.
   exact (Rle_trans _ _ _ ac IH).
 Qed.
 
-(** * 2. Constants and degenerate intervals *)
+(** * 2. Constants, bounds and degenerate intervals *)
 
 (** One piece with constant [m]. *)
 Lemma lower_sum_one (f : R -> R) (a b m : R) : a ≤ b -> (forall y, a ≤ y -> y ≤ b -> m ≤ f y)
@@ -103,6 +103,34 @@ Proof.
   intro h. refine (Rle_rewrite_l (x := f a * (a - a)) _ (upper_sum_ge_const f a a S (f a) h _)).
   - ring_paths.
   - intros y h1 h2. rewrite (Rle_antisym _ _ h2 h1). exact (Rle_refl _).
+Qed.
+
+(** A lower sum bounds the function below on its interval, and an upper
+    sum bounds it above. *)
+Lemma lower_sum_bound (f : R -> R) (a b s : R) (hs : lower_sum f a b s)
+  : {m : R & forall y, a ≤ y -> y ≤ b -> m ≤ f y}.
+Proof.
+  induction hs as [a | a c b m s hac hm hs [m' IH]].
+  - exists (f a). intros y p q. rewrite (Rle_antisym _ _ q p). exact (Rle_refl _).
+  - destruct (Rle_lt_dec m m') as [l | l]; [exists m | exists m']; intros y p q;
+      destruct (Rle_lt_dec y c) as [yc | cy].
+    + exact (hm y p yc).
+    + exact (Rle_trans _ _ _ l (IH y (Rlt_le_incl _ _ cy) q)).
+    + exact (Rle_trans _ _ _ (Rlt_le_incl _ _ l) (hm y p yc)).
+    + exact (IH y (Rlt_le_incl _ _ cy) q).
+Qed.
+
+Lemma upper_sum_bound (f : R -> R) (a b S : R) (hS : upper_sum f a b S)
+  : {M : R & forall y, a ≤ y -> y ≤ b -> f y ≤ M}.
+Proof.
+  induction hS as [a | a c b M S hac hM hS [M' IH]].
+  - exists (f a). intros y p q. rewrite (Rle_antisym _ _ q p). exact (Rle_refl _).
+  - destruct (Rle_lt_dec M M') as [l | l]; [exists M' | exists M]; intros y p q;
+      destruct (Rle_lt_dec y c) as [yc | cy].
+    + exact (Rle_trans _ _ _ (hM y p yc) l).
+    + exact (IH y (Rlt_le_incl _ _ cy) q).
+    + exact (hM y p yc).
+    + exact (Rle_trans _ _ _ (IH y (Rlt_le_incl _ _ cy) q) (Rlt_le_incl _ _ l)).
 Qed.
 
 (** * 3. Splitting an upper sum *)

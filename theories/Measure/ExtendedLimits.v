@@ -5,7 +5,9 @@
     of [of_real (a n)] is at least [of_real L]: [m / (m + 1)] times
     [of_real L] lies below the infimum of a tail (ExtendedScaling).
     Conversely, when [of_real L] is at most the lower limit of the
-    non-negative [a], every [L - ε] is eventually below [a].
+    non-negative [a], every [L - ε] is eventually below [a]. An
+    increasing sequence of non-negative reals converges to [l] exactly
+    when [of_real l] is the supremum of its terms.
 
     Original; Folland, *Real Analysis*, section 2.2 (lower limits, as
     used in Fatou's lemma 2.18 and the dominated convergence theorem
@@ -14,11 +16,13 @@
     Contents:
     1. Suprema and terms
     2. Lower limits of real sequences
+    3. Increasing real sequences
 
     Layer: Measure.
     Dependencies: IntegralScaling, LebesgueHalfLine, SimpleRep,
     SimpleFunction, MeasurableExtended, ExtendedSupSet, ExtendedScaling,
-    ExtendedReal, ExtendedSup, ExtendedSeries; Analysis Sequences;
+    ExtendedReal, ExtendedSup, ExtendedSeries; Analysis Sequences,
+    LimitOrder;
     Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs, Dist;
     Hierarchy Operations, Notations, Orders, OrderedRing; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
@@ -28,7 +32,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
-From Quince.Analysis Require Import Sequences.
+From Quince.Analysis Require Import Sequences LimitOrder.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import ExtendedReal ExtendedSup ExtendedSeries ExtendedSupSet
   ExtendedScaling MeasurableExtended SimpleFunction SimpleRep LebesgueHalfLine IntegralScaling.
@@ -102,6 +106,60 @@ Section Limits.
     pose proof (lt_inf_e _ _ t k) as r.
     destruct (Rle_lt_dec (a (k + N)%nat) (L - eps)) as [q | q]; [| exact q].
     exact (Empty_rec (r (of_real_le _ _ q))).
+  Qed.
+
+  (** * 3. Increasing real sequences *)
+
+  Lemma increasing_le_add (a : nat -> R) (inc : forall n, a n ≤ a (S n)) (N k : nat)
+    : a N ≤ a (k + N)%nat.
+  Proof.
+    induction k as [| k IH]; [exact (Rle_refl _) |]. exact (Rle_trans _ _ _ IH (inc _)).
+  Qed.
+
+  Lemma increasing_le (a : nat -> R) (inc : forall n, a n ≤ a (S n)) (N n : nat)
+    (p : (N <= n)%nat)
+    : a N ≤ a n.
+  Proof.
+    destruct (equiv_leq_add N n p) as [k e]. destruct e. exact (increasing_le_add a inc N k).
+  Qed.
+
+  (** An increasing sequence of non-negative reals with limit [l] has
+      supremum [l] in [[0, ∞]], and conversely. *)
+  Theorem is_sup_of_real_cv (a : nat -> R) (ha : forall n, 0 ≤ a n)
+    (inc : forall n, a n ≤ a (S n)) (l : R) (c : Un_cv a l)
+    : is_sup (fun n => of_real (a n)) (of_real l).
+  Proof.
+    assert (below : forall N, a N ≤ l).
+    { intro N. exact (Un_cv_ge_const _ l _ (Un_cv_shift _ l N c) (increasing_le_add a inc N)). }
+    assert (hl : 0 ≤ l) by exact (Rle_trans _ _ _ (ha 0%nat) (below 0%nat)).
+    rewrite (of_real_fin l hl). split.
+    - intros n. rewrite (of_real_fin _ (ha n)). exact (below n).
+    - intros [[y hy] | []] ht; [| exact tt].
+      refine (Un_cv_le_const _ l y c (fun n => _)).
+      pose proof (ht n) as hn. rewrite (of_real_fin _ (ha n)) in hn. exact hn.
+  Qed.
+
+  Theorem cv_of_is_sup_of_real (a : nat -> R) (ha : forall n, 0 ≤ a n)
+    (inc : forall n, a n ≤ a (S n)) (l : R) (hl : 0 ≤ l)
+    (s : is_sup (fun n => of_real (a n)) (of_real l))
+    : Un_cv a l.
+  Proof.
+    destruct s as [ub least].
+    assert (below : forall n, a n ≤ l).
+    { intros n. pose proof (ub n) as q. rewrite (of_real_fin _ (ha n)), (of_real_fin l hl) in q.
+      exact q. }
+    intros eps pe.
+    destruct (LEM (merely {N : nat & l - eps < a N}) _) as [w | nw].
+    - strip_truncations. destruct w as [N hN]. refine (tr (N; fun n p => _)).
+      pose proof (increasing_le a inc N n p). pose proof (below n).
+      unfold Rdist. rewrite Rabs_minus_sym, (Rabs_pos_eq (l - a n)); linarith.
+    - assert (h : forall n, a n ≤ l - eps).
+      { intros n. destruct (Rle_lt_dec (a n) (l - eps)) as [q | q]; [exact q |].
+        exact (Empty_rec (nw (tr (n; q)))). }
+      pose proof (least (of_real (l - eps)) (fun n => of_real_le _ _ (h n))) as r.
+      assert (l' : 0 ≤ l - eps) by exact (Rle_trans _ _ _ (ha 0%nat) (h 0%nat)).
+      rewrite (of_real_fin _ l'), (of_real_fin l hl) in r. change (l ≤ l - eps) in r.
+      exact (Empty_rec (Rlt_not_le _ _ (ltac:(linarith) : l - eps < l) r)).
   Qed.
 
 End Limits.

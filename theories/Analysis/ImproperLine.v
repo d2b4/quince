@@ -3,7 +3,8 @@
     as [A] falls and [B] grows together; [is_improper_to f b l] is the
     half-line [(-∞, b]]. The whole-line integral is unique, and a
     function with improper integrals over [(-∞, a]] and [[a, ∞)] has
-    their sum over the line.
+    their sum over the line. Along [[-n, n]] the integrals tend to the
+    improper integral.
 
     Original; the joint limit is the textbook definition; nothing is
     copied.
@@ -14,7 +15,8 @@
     3. From the two half-lines
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, Dist, MinMax;
+    Dependencies: Reals Axioms, Ring, Order, Inequalities, Dist, MinMax,
+    Archimedean;
     Analysis Sequences, UniformContinuity, Integral, IntegralAdditive,
     Improper; Hierarchy Operations, Notations, OrderedRing; Numbers
     Linarith; HoTT Basics, Types, Truncations.
@@ -23,7 +25,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Dist MinMax.
+From Quince.Reals Require Import Axioms Ring Order Inequalities Dist MinMax Archimedean.
 From Quince.Analysis Require Import Sequences UniformContinuity Integral IntegralAdditive Improper.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
@@ -59,6 +61,17 @@ Proof.
     exact (Ropp_le_contravar _ _ (past_1 0 K1 K2)).
   - refine (Rlt_rewrite_l (Rdist_sym _ _) (h2 _ _ pr _ (past_2 0 K1 K2))).
     exact (Ropp_le_contravar _ _ (past_2 0 K1 K2)).
+Qed.
+
+(** Along the symmetric intervals [[-n, n]] the integrals tend to the
+    improper integral. *)
+Lemma improper_sym_cv (f : R -> R) (l : R) (h : is_improper f l)
+  (pr : forall n : nat, Riemann_integrable f (- INR n) (INR n))
+  : Un_cv (fun n => RiemannInt f (- INR n) (INR n) (pr n)) l.
+Proof.
+  intros eps pe. pose proof (snd h eps pe) as w. strip_truncations. destruct w as [K hK].
+  pose proof (archimedes K) as a. strip_truncations. destruct a as [N hN].
+  refine (tr (N; fun n p => hK _ _ (pr n) _ _)); pose proof (INR_le N n p); linarith.
 Qed.
 
 (** * 3. From the two half-lines *)
