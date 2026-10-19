@@ -57,4 +57,7 @@ maintain status columns.
   hypothesis through `Topology/OrthoProjection`, is built.
   `Measure/LpSpaceComplete` (2026-10-19) takes the same hypothesis to
   pick representatives of a Cauchy sequence in `Lp` and `Linf`, and
-  `Measure/L2Hilbert` inherits it for `L²` complete.
+  `Measure/L2Hilbert` inherits it for `L²` complete. `Measure/L2Sub` and
+  `Measure/CondExpL2` (2026-10-19) inherit it too: the closedness of the
+  sub-σ-algebra's classes picks representatives the same way, so a
+  choice-free completeness would have to replace both uses.

@@ -87,7 +87,51 @@ Section Closed.
     elim (h N (leq_refl N) (hu N)).
   Qed.
 
+  (** Conversely, under countable choice, a set holding the limits of its sequences is
+      closed: a point outside it with points of it in every ball [1/(n + 1)] is a limit. *)
+  (** Its proof's universes are made part of the lemma's universe instance rather than
+      global, so that it bounds no universe of [X]. *)
+  #[local] Unset Private Polymorphic Universes.
+  Lemma closed_of_lim `{HasTrChoice 0 nat} (K : X -> HProp)
+    (h : forall (u : nat -> X) (y : X), (forall n, K (u n)) -> is_lim u eventually y -> K y)
+    : closed K.
+  Proof.
+    apply (snd (open_metric_iff d _)). intros x nx.
+    destruct (LEM (merely {n : nat & subset (ball d x (/ INR (S n))) (complement K)}) _)
+      as [b | nb].
+    - strip_truncations. destruct b as [n s]. exact (tr (/ INR (S n); (Rinv_INR_S_pos n, s))).
+    - pose (B := fun n => {z : X & (ball d x (/ INR (S n)) z * K z)%type}).
+      pose proof (ishset_metric d).
+      assert (hB : forall n, IsHSet (B n)) by (intros n; exact _).
+      assert (pick : forall n, merely (B n)).
+      { intros n. destruct (LEM (merely (B n)) _) as [m | nm]; [exact m |].
+        elim nb. exact (tr (n; fun z bz kz => nm (tr (z; (bz, kz))))). }
+      refine (Trunc_rec (fun f : forall n, B n => _) (hasochoice B hB pick)).
+      refine (Empty_rec (nx (h (fun n => (f n).1) x (fun n => snd (f n).2) _))).
+      apply (snd (is_lim_sequence_metric_iff d _ x)). intros e he.
+      pose proof (archimedes_inv e he) as an. strip_truncations. destruct an as [N hN].
+      refine (tr (N; fun n hn => _)).
+      exact (Rlt_le_trans _ _ _ (fst (f n).2) (Rle_trans _ _ _ (Rinv_INR_S_le N n hn)
+                                                 (Rlt_le_incl _ _ hN))).
+  Qed.
+
 End Closed.
+
+(** Under excluded middle a proposition is equivalent to [Unit] or [Empty], so it has a
+    copy in the lowest universe; [dist_inf] uses it to apply the completeness axiom, whose
+    predicates live in one fixed universe, to sets of distances indexed by a large [V]. *)
+Definition resize_hprop `{ExcludedMiddle} (P : HProp) : HProp
+  := match LEM P _ with inl _ => Build_HProp Unit | inr _ => Build_HProp Empty end.
+
+Lemma resize_hprop_iff `{ExcludedMiddle} (P : HProp) : resize_hprop P <-> P.
+Proof.
+  unfold resize_hprop. destruct (LEM P _) as [p | n].
+  - exact (fun _ => p, fun _ => tt).
+  - exact (Empty_rec, fun p => n p).
+Qed.
+
+Example resize_hprop_unit `{ExcludedMiddle} : resize_hprop (Build_HProp Unit).
+Proof. exact (snd (resize_hprop_iff _) tt). Qed.
 
 (** * 3. Points near the infimum are near each other *)
 
@@ -131,25 +175,31 @@ Section Exists.
 
   #[local] Instance open_V : Open V := open_metric (inner_dist ip).
 
-  (** The distance from [x] to [C] is approached from above. *)
+  (** The distance from [x] to [C] is approached from above. The set of distances is
+      resized by [resize_hprop] before the completeness axiom is applied to it, so that
+      [V] may live in any universe, such as a quotient of function spaces. *)
   Lemma dist_inf (C : V -> HProp) (x : V) (ne : merely {z : V & C z})
     : {rho : R & prod (prod (0 ≤ rho) (forall z, C z -> rho ≤ inner_dist ip x z))
                  (forall e, 0 < e -> merely {z : V & prod (C z) (inner_dist ip x z < rho + e)})}.
   Proof.
-    pose (E := fun r : R => Build_HProp (merely {z : V & prod (C z) (r = - inner_dist ip x z)})).
+    pose (E0 := fun r : R => Build_HProp (merely {z : V & prod (C z) (r = - inner_dist ip x z)})).
+    pose (E := fun r : R => resize_hprop (E0 r)).
+    assert (inE : forall z, C z -> E (- inner_dist ip x z)).
+    { intros z cz. exact (snd (resize_hprop_iff _) (tr (z; (cz, idpath)))). }
     assert (ubE : is_upper_bound E 0).
-    { intros r hr. strip_truncations. destruct hr as [z [_ e]]. rewrite e.
+    { intros r hr. apply (fst (resize_hprop_iff _)) in hr.
+      strip_truncations. destruct hr as [z [_ e]]. rewrite e.
       pose proof (dist_nonneg (inner_dist ip) x z). linarith. }
     destruct (completeness E (tr (0; ubE))
-                (Trunc_functor (-1) (fun zc => (- inner_dist ip x zc.1; tr (zc.1; (zc.2, idpath))))
-                   ne))
+                (Trunc_functor (-1) (fun zc => (- inner_dist ip x zc.1; inE zc.1 zc.2)) ne))
       as [m [ub least]].
     refine (- m; ((_, _), _)).
     - pose proof (least 0 ubE). linarith.
-    - intros z cz. pose proof (ub _ (tr (z; (cz, idpath)))). linarith.
+    - intros z cz. pose proof (ub _ (inE z cz)). linarith.
     - intros e he. pose proof (lub_approx E m e (ub, least) he) as a.
-      strip_truncations. destruct a as [r [er lr]]. simpl in er. strip_truncations.
-      destruct er as [z [cz ez]]. refine (tr (z; (cz, _))). rewrite ez in lr. linarith.
+      strip_truncations. destruct a as [r [er lr]]. apply (fst (resize_hprop_iff _)) in er.
+      strip_truncations. destruct er as [z [cz ez]]. refine (tr (z; (cz, _))).
+      rewrite ez in lr. linarith.
   Qed.
 
   Theorem nearest_point (C : V -> HProp) (cC : IsConvex C) (kC : closed C)

@@ -1,0 +1,139 @@
+(** Integrals over a sub-σ-algebra. Let [G] be a σ-algebra on [X]
+    whose measurable sets are measurable for a second σ-algebra [F],
+    and [mu] a measure for [F]. Then [mu] is a measure for [G], every
+    [G]-measurable map is [F]-measurable, and for a [G]-measurable
+    function the integral over [G] is its integral over [F]: the simple
+    functions below it measurable for [G] are measurable for [F], and
+    conversely its standard approximations are [G]-simple, with the same
+    integral for both. So integrability, membership in [Lᵖ] and the
+    [Lᵖ] norm of a [G]-measurable function do not depend on which of the
+    two σ-algebras is used.
+
+    Re-proved from FormalML ProbTheory/OrthoProject
+    ([prob_space_sa_sub], [prob_space_sa_sub_LpRRV_lift]) and the
+    lemmas on [prob_space_sa_sub] its expectations rest on; the modules
+    name no author; IBM's FormalML project.
+    Changes: over any [[0, ∞]]-valued measure, which is a function on
+    all subsets, so restricting it to [G] changes nothing but the
+    σ-algebra; the integrals compared through section 13's standard
+    approximations.
+
+    Contents:
+    1. Measures and measurable maps
+    2. The integral
+    3. Integrability and [Lᵖ]
+
+    Layer: Measure.
+    Dependencies: LpIntegrable, Integrable, IntegralAdditive, Integral,
+    SimpleStandard, SimpleFunction, SimpleIntegral, MeasurableExtended,
+    MeasurableReal, Measure, Borel, MeasurableMap, SigmaAlgebra,
+    ExtendedReal, ExtendedSup, ExtendedSeries; Analysis RealPower;
+    Reals Axioms, Abs; Hierarchy Operations, Notations, Orders; HoTT
+    Basics, Types, Truncations, ExcludedMiddle.
+
+    License: Apache-2.0; adapted from FormalML, notice in
+    docs/sources/licenses/FormalML.md. *)
+
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import Operations Notations Orders.
+From Quince.Reals Require Import Axioms Abs.
+From Quince.Analysis Require Import RealPower.
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSup ExtendedSeries Measure
+  MeasurableReal MeasurableExtended SimpleFunction SimpleIntegral SimpleStandard Integral
+  IntegralAdditive Integrable LpIntegrable.
+
+Local Open Scope hierarchy_scope.
+
+#[local] Existing Instance measurable_R.
+#[local] Existing Instance measurable_ennreal.
+
+Section SubSigma.
+
+  (** [F] is given at the type [Measurable X] unfolds to, so that it is not an instance:
+      unannotated terms below are over [G], the section's instance. *)
+  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+    (F : (X -> HProp) -> Type) (sF : @IsSigmaAlgebra X F) (sub : forall U, is_measurable U -> F U)
+    (mu : (X -> HProp) -> ennreal) (mF : @IsMeasure X F mu).
+
+  (** * 1. Measures and measurable maps *)
+
+  Global Instance ismeasure_sub : IsMeasure mu.
+  Proof.
+    split.
+    - exact (@emeasure_bot X F mu mF).
+    - intros U hU dU. exact (@emeasure_sigma_additive X F mu mF U (fun n => sub _ (hU n)) dU).
+  Qed.
+
+  Definition measurable_sub {Y : Type} `{Measurable Y} (f : X -> Y) `{!IsMeasurableMap f}
+    : @IsMeasurableMap X Y F _ f
+    := fun V mV => sub _ (measurable_preimage V mV).
+
+  Lemma srep_measurable_sub (l : srep X) (ml : srep_measurable l) : @srep_measurable X F l.
+  Proof.
+    induction l as [| [c A] l IH]; [exact tt |].
+    exact (sub A (fst ml), IH (snd ml)).
+  Qed.
+
+  (** * 2. The integral *)
+
+  Theorem lintegral_sub (f : X -> ennreal) `{!IsMeasurableMap f}
+    : @lintegral _ _ X F mu f = lintegral mu f.
+  Proof.
+    pose proof (measurable_sub f) as mf.
+    apply (antisymmetry (≤)).
+    - rewrite (@lintegral_approx _ _ X F sF mu mF f mf).
+      apply sup_seq_le. intros n.
+      pose proof (simple_srep (fun x => approx (f x) n)) as r. strip_truncations.
+      destruct r as [l [ml el]].
+      rewrite <- (lintegral_ext (H1 := F) mu _ _ el).
+      rewrite (lintegral_srep (H1 := F) (IsSigmaAlgebra0 := sF) mu l (srep_measurable_sub l ml)).
+      refine (le_lintegral mu f l ml (fun x => _)).
+      rewrite el. exact (approx_le (f x) n).
+    - apply lintegral_le. intros l ml hl.
+      exact (le_lintegral (H1 := F) mu f l (srep_measurable_sub l ml) hl).
+  Qed.
+
+  Theorem integral_sub (f : X -> R) `{!IsMeasurableMap f}
+    : @integral _ _ X F mu f = integral mu f.
+  Proof.
+    unfold integral.
+    rewrite (lintegral_sub (fun x => of_real (f x))), (lintegral_sub (fun x => of_real (- f x))).
+    reflexivity.
+  Qed.
+
+  (** * 3. Integrability and [Lᵖ] *)
+
+  Lemma integrable_sub (f : X -> R) `{!IsIntegrable mu f} : @IsIntegrable _ _ X F mu f.
+  Proof.
+    split.
+    - exact (measurable_sub f).
+    - rewrite (lintegral_sub (fun x => of_real (Rabs (f x)))). apply integrable_finite. exact _.
+  Qed.
+
+  Lemma integrable_of_sub (f : X -> R) `{!IsMeasurableMap f} (i : @IsIntegrable _ _ X F mu f)
+    : IsIntegrable mu f.
+  Proof.
+    split; [exact _ |].
+    rewrite <- (lintegral_sub (fun x => of_real (Rabs (f x)))). apply (integrable_finite (H1 := F)). exact i.
+  Qed.
+
+  Lemma islp_sub (p : R) (f : X -> R) `{!IsLp mu p f} : @IsLp _ _ X F mu p f.
+  Proof. split; [exact (measurable_sub f) | exact (integrable_sub _)]. Qed.
+
+  Lemma islp_of_sub (p : R) (hp : 0 < p) (f : X -> R) `{!IsMeasurableMap f}
+    (i : @IsLp _ _ X F mu p f)
+    : IsLp mu p f.
+  Proof.
+    pose proof (measurable_power p hp f).
+    split; [exact _ | exact (integrable_of_sub _ (lp_integrable (H1 := F) mu (IsLp := i)))].
+  Qed.
+
+  Theorem lp_norm_sub (p : R) (hp : 0 < p) (f : X -> R) `{!IsMeasurableMap f}
+    : @lp_norm _ _ X F mu p f = lp_norm mu p f.
+  Proof.
+    pose proof (measurable_power p hp f).
+    unfold lp_norm, lp_integral. rewrite (integral_sub (fun x => power (Rabs (f x)) p)).
+    reflexivity.
+  Qed.
+
+End SubSigma.

@@ -104,6 +104,10 @@ Section L2Space.
 
   (** * 4. [L²] is a Hilbert space *)
 
+  (** The proof's universes are not made global, so that they bound no universe of
+      [Lp mu 2]: projections onto its closed subspaces (CondExpL2) need it large. *)
+  #[local] Unset Private Polymorphic Universes.
+
   Theorem ishilbert_l2 `{HasTrChoice 0 nat} : IsHilbert (Lp mu 2) l2_qinner.
   Proof.
     split; [exact _ |].
