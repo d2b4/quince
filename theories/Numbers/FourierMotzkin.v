@@ -3,7 +3,10 @@
     and adds, for each pair of a constraint with positive and one with
     negative coefficient, the positive combination that cancels it;
     the steps run over every variable, and [fm_refute] reports a
-    constraint left constant and false. Every constraint produced is a
+    constraint left constant and false. Each step reduces the
+    coefficients it produces (RationalsReduce.v), which leaves the
+    constraints unchanged as elements of [Q] but keeps their unary
+    numerators and denominators from multiplying at every step. Every constraint produced is a
     positive combination of the hypotheses, so a refutation is sound:
     the hypotheses hold together under no environment in any ordered
     field.
@@ -21,7 +24,7 @@
 
     Layer: Numbers.
     Dependencies: Int, Rationals, RationalsOrder,
-    RationalsOrderedField, LinearForm, LinearConstraint, Hierarchy
+    RationalsOrderedField, RationalsReduce, LinearForm, LinearConstraint, Hierarchy
     Operations, Notations, Orders, Ring, OrderedRing, OrderedField,
     HoTT Basics, Types, Spaces.Nat, Spaces.List.
 
@@ -30,7 +33,8 @@
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core Spaces.List.Theory.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring.
 From Quince.Hierarchy Require Import OrderedRing OrderedField.
-From Quince.Numbers Require Import Int Rationals RationalsOrder RationalsOrderedField.
+From Quince.Numbers Require Import Int Rationals RationalsOrder RationalsOrderedField
+  RationalsReduce.
 From Quince.Numbers Require Import LinearForm LinearConstraint.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
@@ -118,12 +122,34 @@ Definition fm_neg (k : nat) (c : Constraint) : Bool := Q_ltb (cst_coef k c) 0.
 Definition fm_zero (k : nat) (c : Constraint) : Bool
   := andb (negb (fm_pos k c)) (negb (fm_neg k c)).
 
+(** A constraint with every coefficient reduced (RationalsReduce.v); it
+    is the same constraint, and keeps the numbers of the elimination
+    small. *)
+Definition cst_reduce (c : Constraint) : Constraint
+  := Build_Constraint
+       (Build_LinForm (Q_reduce (lf_const (cst_form c))) (list_map Q_reduce (lf_coefs (cst_form c))))
+       (cst_strict c).
+
+Lemma list_map_Q_reduce (cs : list Q) : list_map Q_reduce cs = cs.
+Proof.
+  induction cs as [| q cs IH]; cbn.
+  - reflexivity.
+  - exact (ap011 cons (Q_reduce_id q) IH).
+Qed.
+
+Lemma cst_reduce_id (c : Constraint) : cst_reduce c = c.
+Proof.
+  destruct c as [[k cs] s]. unfold cst_reduce; cbn.
+  rewrite Q_reduce_id, list_map_Q_reduce. reflexivity.
+Qed.
+
 (** For [p] with coefficient [a > 0] and [n] with [b < 0], the
     combination [(- b) p + a n] has coefficient zero. *)
 Definition fm_step (k : nat) (cs : list Constraint) : list Constraint
-  := list_filterb (fm_zero k) cs
-     ++ pairs_map (fun p n => cst_combine (- cst_coef k n) (cst_coef k p) p n)
-          (list_filterb (fm_pos k) cs) (list_filterb (fm_neg k) cs).
+  := list_map cst_reduce
+       (list_filterb (fm_zero k) cs
+        ++ pairs_map (fun p n => cst_combine (- cst_coef k n) (cst_coef k p) p n)
+             (list_filterb (fm_pos k) cs) (list_filterb (fm_neg k) cs)).
 
 Section Soundness.
 
@@ -132,6 +158,8 @@ Section Soundness.
   Lemma fm_step_sound (env : nat -> F) (k : nat) (cs : list Constraint)
     (h : for_all (cst_holds env) cs) : for_all (cst_holds env) (fm_step k cs).
   Proof.
+    refine (for_all_list_map _ _ cst_reduce
+              (fun c hc => transport (cst_holds env) (cst_reduce_id c)^ hc) _ _).
     apply for_all_app.
     - exact (for_all_weaken _ _ (fun _ => snd) _ (for_all_filterb _ _ _ h)).
     - refine (for_all_pairs_map _ _ _ _ _ _ _

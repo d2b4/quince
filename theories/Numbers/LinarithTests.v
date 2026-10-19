@@ -112,6 +112,18 @@ Section Tests.
   Example linarith_thirds (e : F) : 0 < e -> e / 3 + e / 3 + e / 3 ≤ e.
   Proof. intros. linarith. Qed.
 
+  (** Quarters in several hypotheses. Before the elimination reduced
+      its coefficients (Numbers/RationalsReduce), each of these took
+      over 6 GB. *)
+  Example linarith_quarters (s a b e : F)
+    : s ≤ 2 * a + 2 * b -> a ≤ e / 4 -> b ≤ e / 4 -> s ≤ e.
+  Proof. intros. linarith. Qed.
+
+  Example linarith_quarters_slack (s a b p q u v e : F)
+    : s ≤ 2 * a + 2 * b -> a ≤ p -> b ≤ q -> 0 ≤ u -> 0 ≤ v
+      -> p + u ≤ e / 4 -> q + v ≤ e / 4 -> s ≤ e.
+  Proof. intros. linarith. Qed.
+
   (** The inverse of a variable is an atom. *)
   Example linarith_atom_inverse (x : F) : 0 < / x -> 0 < / x + / x.
   Proof. intros. linarith. Qed.

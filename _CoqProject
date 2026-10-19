@@ -6,6 +6,7 @@ theories/Analysis/CauchyComplete.v
 theories/Analysis/CauchyProduct.v
 theories/Analysis/ChainRule.v
 theories/Analysis/Continuity.v
+theories/Analysis/ContinuousPartials.v
 theories/Analysis/DarbouxAlgebra.v
 theories/Analysis/DarbouxPlus.v
 theories/Analysis/DarbouxSums.v
@@ -25,6 +26,7 @@ theories/Analysis/Gaussian.v
 theories/Analysis/GaussianDerivative.v
 theories/Analysis/GaussianTail.v
 theories/Analysis/GeometricSeries.v
+theories/Analysis/Gradient.v
 theories/Analysis/Improper.v
 theories/Analysis/ImproperAlgebra.v
 theories/Analysis/ImproperComparison.v
@@ -54,6 +56,7 @@ theories/Analysis/MonotoneInverse.v
 theories/Analysis/ParamContinuity.v
 theories/Analysis/ParamCover.v
 theories/Analysis/ParamDerivative.v
+theories/Analysis/PartialIncrement.v
 theories/Analysis/Pi.v
 theories/Analysis/PowLimit.v
 theories/Analysis/PowerSeries.v
@@ -71,6 +74,7 @@ theories/Analysis/TaylorPoly.v
 theories/Analysis/UniformContinuity.v
 theories/Analysis/UniformConvergence.v
 theories/Analysis/UniformDerivative.v
+theories/Analysis/VecChainRule.v
 theories/Analysis/VectorBounds.v
 theories/Probability/FiniteSpace.v
 theories/Probability/Conditional.v
@@ -165,6 +169,7 @@ theories/Numbers/RationalsField.v
 theories/Numbers/RationalsOrder.v
 theories/Numbers/RationalsOrderedField.v
 theories/Numbers/RationalsConstructive.v
+theories/Numbers/RationalsReduce.v
 theories/Numbers/RationalsRing.v
 theories/Numbers/RationalsTactic.v
 theories/Numbers/DecFieldTactic.v
