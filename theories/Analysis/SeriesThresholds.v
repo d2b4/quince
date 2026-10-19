@@ -1,0 +1,169 @@
+(** Thresholds for a convergent series. Let [pₙ ≥ 0] with [Σ pₙ = l],
+    and let [rₙ = l - Σ_{k<n} pₖ] be its rests. The thresholds
+    [αₙ = √(√rₙ + 1/(n + 1))] are positive and tend to zero, yet
+    [Σ pₙ / αₙ²] has partial sums at most [2 √l]: since
+    [pₙ = rₙ - rₙ₊₁ = (√rₙ - √rₙ₊₁)(√rₙ + √rₙ₊₁)] and [√rₙ ≤ αₙ²], each
+    term is at most [2 (√rₙ - √rₙ₊₁)], which telescopes. No series of
+    non-negative terms converges more slowly than every other. Used for
+    Dvoretzky's theorem in the almost-sure form, where Chebyshev's
+    inequality at the thresholds makes the noise eventually small.
+    Example: the thresholds of the zero series at zero.
+
+    Re-proved from FormalML utils/Sums ([no_worst_converge_div]; lines
+    2568-2600 read; Koundinya Vajjha, Avraham Shinnar, Barry Trager,
+    Vasily Pestun, Nathan Fulton; IBM's FormalML project).
+    Changes: the thresholds given explicitly from the rests, with a term
+    [1/(n + 1)] keeping them positive, in place of an existence proof;
+    the conclusion bounded partial sums, with the bound [2 √l].
+
+    Contents:
+    1. The square root, monotone and continuous at zero
+    2. Thresholds
+    3. Examples
+
+    Layer: Analysis.
+    Dependencies: Sqrt, Exp, Sequences, LimitAlgebra, LimitOrder,
+    Series, HarmonicSeries, ProductBounds; Numbers Linarith; Reals
+    Axioms, Ring, Order, Inequalities, Abs, Dist, MinMax, Sum,
+    Archimedean; Hierarchy Operations, Notations, Ring, RangeSum,
+    OrderedRing; HoTT Basics, Types, Truncations, Spaces.Nat.
+
+    License: Apache-2.0; adapted from FormalML, notice in
+    docs/sources/licenses/FormalML.md. *)
+
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Operations Notations Ring RangeSum OrderedRing.
+From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist MinMax Sum Archimedean.
+From Quince.Numbers Require Import Linarith.
+From Quince.Analysis Require Import Exp Sqrt Sequences LimitAlgebra LimitOrder Series HarmonicSeries ProductBounds.
+From Stdlib Require Import Setoid Morphisms Ring Field.
+Local Open Scope hierarchy_scope.
+
+(** * 1. The square root, monotone and continuous at zero *)
+
+Lemma sqrt_le_mono (x y : R) (hx : 0 ≤ x) (hxy : x ≤ y) : sqrt x ≤ sqrt y.
+Proof.
+  destruct (Rle_lt_dec (sqrt x) (sqrt y)) as [h | h]; [exact h |].
+  pose proof (sqrt_pos y) as sy. pose proof (sqrt_sqrt x hx) as ex.
+  pose proof (sqrt_sqrt y (Rle_trans _ _ _ hx hxy)) as ey.
+  assert (px : 0 < sqrt x) by linarith.
+  pose proof (Rmult_lt_compat_r _ _ _ px h) as a1.
+  pose proof (Rmult_le_compat_l _ _ _ sy (Rlt_le_incl _ _ h)) as a2.
+  rewrite ex in a1. rewrite ey in a2. assert (c : y < x) by linarith.
+  destruct (Rlt_not_le _ _ c hxy).
+Qed.
+
+Lemma sqrt_lim_0 (u : nat -> R) (hu0 : forall n, 0 ≤ u n) (hu : Un_cv u 0)
+  : Un_cv (fun n => sqrt (u n)) 0.
+Proof.
+  intros eps he. pose proof (hu (eps * eps) (Rmult_lt_0_compat _ _ he he)) as w.
+  strip_truncations. destruct w as [N hN]. apply tr. exists N. intros n hn.
+  specialize (hN n hn). unfold Rdist in *.
+  assert (e1 : u n - 0 = u n) by ring_paths. assert (e2 : sqrt (u n) - 0 = sqrt (u n)) by ring_paths.
+  rewrite e1, (Rabs_pos_eq _ (hu0 n)) in hN. rewrite e2, (Rabs_pos_eq _ (sqrt_pos _)).
+  destruct (Rle_lt_dec eps (sqrt (u n))) as [c | c]; [| exact c].
+  pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ he) c) as c1.
+  pose proof (Rmult_le_compat_r _ _ _ (sqrt_pos (u n)) c) as c2.
+  rewrite (sqrt_sqrt _ (hu0 n)) in c2. assert (c3 : u n < u n) by linarith. destruct (Rlt_irrefl _ c3).
+Qed.
+
+(** * 2. Thresholds *)
+
+Section Thresholds.
+  Context (p : nat -> R) (hp : forall n, 0 ≤ p n) (l : R) (hs : infinite_sum p l).
+
+  Definition series_rest (n : nat) : R := l - sum_range p n.
+
+  Lemma series_rest_step (n : nat) : series_rest n = p n + series_rest (S n).
+  Proof. unfold series_rest. change (sum_range p (S n)) with (sum_range p n + p n). ring_paths. Qed.
+
+  Lemma series_rest_nonneg (n : nat) : 0 ≤ series_rest n.
+  Proof. exact (infinite_sum_nonneg _ _ (fun k => hp _) (infinite_sum_tail p l hs n)). Qed.
+
+  Lemma series_rest_lim : Un_cv series_rest 0.
+  Proof.
+    assert (e : l - l = 0) by ring_paths. rewrite <- e.
+    exact (CV_minus _ _ _ _ (Un_cv_const l) (Un_cv_unshift_S _ _ hs)).
+  Qed.
+
+  Definition threshold_sq (n : nat) : R := sqrt (series_rest n) + / INR (S n).
+
+  Definition threshold (n : nat) : R := sqrt (threshold_sq n).
+
+  Lemma threshold_sq_pos (n : nat) : 0 < threshold_sq n.
+  Proof.
+    pose proof (sqrt_pos (series_rest n)). pose proof (Rinv_pos _ (INR_S_pos n)).
+    unfold threshold_sq. linarith.
+  Qed.
+
+  Lemma threshold_pos (n : nat) : 0 < threshold n.
+  Proof. exact (sqrt_lt_pos _ (threshold_sq_pos n)). Qed.
+
+  Lemma threshold_sqr (n : nat) : threshold n * threshold n = threshold_sq n.
+  Proof. exact (sqrt_sqrt _ (Rlt_le_incl _ _ (threshold_sq_pos n))). Qed.
+
+  Theorem threshold_lim : Un_cv threshold 0.
+  Proof.
+    refine (sqrt_lim_0 _ (fun n => Rlt_le_incl _ _ (threshold_sq_pos n)) _).
+    assert (e : 0 + 0 = 0) by ring_paths. rewrite <- e.
+    exact (CV_plus _ _ _ _ (sqrt_lim_0 _ series_rest_nonneg series_rest_lim) Un_cv_inv_INR).
+  Qed.
+
+  Lemma threshold_term (n : nat)
+    : p n / (threshold n * threshold n)
+      ≤ 2 * (sqrt (series_rest n) - sqrt (series_rest (S n))).
+  Proof.
+    unfold threshold. rewrite (sqrt_sqrt _ (Rlt_le_incl _ _ (threshold_sq_pos n))).
+    pose proof (threshold_sq_pos n) as q. pose proof (series_rest_step n) as st.
+    pose proof (series_rest_nonneg (S n)) as r1. pose proof (hp n) as p0.
+    assert (r : series_rest (S n) ≤ series_rest n) by (rewrite st; linarith).
+    pose proof (sqrt_le_mono _ _ r1 r) as m.
+    pose proof (sqrt_sqrt _ (series_rest_nonneg n)) as ea. pose proof (sqrt_sqrt _ r1) as eb.
+    pose proof (sqrt_pos (series_rest (S n))) as b0.
+    assert (hq : sqrt (series_rest n) ≤ threshold_sq n)
+      by (unfold threshold_sq; pose proof (Rinv_pos _ (INR_S_pos n)); linarith).
+    set (a := sqrt (series_rest n)) in *. set (b := sqrt (series_rest (S n))) in *.
+    (* [pₙ = a² - b² = (a - b) (a + b) ≤ 2 (a - b) qₙ] *)
+    assert (e : p n = (a - b) * (a + b)).
+    { rewrite st in ea. rewrite <- eb in ea.
+      assert (e' : p n = a * a - b * b) by (rewrite ea; ring_paths). rewrite e'. ring_paths. }
+    assert (d0 : 0 ≤ a - b) by linarith.
+    assert (k : p n ≤ (a - b) * (2 * threshold_sq n)).
+    { rewrite e. apply Rmult_le_compat_l; [exact d0 | linarith]. }
+    pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ q)) k) as k2.
+    refine (Rle_rewrite_r _ k2). field_paths. exact (Rlt_Req_neq' _ q).
+  Qed.
+
+  Theorem threshold_sum_bound (N : nat)
+    : sum_range (fun n => p n / (threshold n * threshold n)) N ≤ 2 * sqrt l.
+  Proof.
+    (* the terms telescope against [2 √rₙ] *)
+    assert (t : forall M, sum_range (fun n => p n / (threshold n * threshold n)) M
+                          ≤ 2 * (sqrt (series_rest 0) - sqrt (series_rest M))).
+    { induction M as [| M IH].
+      - change (0 ≤ 2 * (sqrt (series_rest 0) - sqrt (series_rest 0))).
+        assert (z : 2 * (sqrt (series_rest 0) - sqrt (series_rest 0)) = 0) by ring_paths.
+        rewrite z. exact (Rle_refl 0).
+      - change (sum_range (fun n => p n / (threshold n * threshold n)) M
+                + p M / (threshold M * threshold M)
+                ≤ 2 * (sqrt (series_rest 0) - sqrt (series_rest (S M)))).
+        pose proof (threshold_term M). linarith. }
+    assert (e : series_rest 0 = l) by (unfold series_rest; change (l - 0 = l); ring_paths).
+    pose proof (t N) as tN. rewrite e in tN. pose proof (sqrt_pos (series_rest N)). linarith.
+  Qed.
+End Thresholds.
+
+(** * 3. Examples *)
+
+Example series_rest_zero : series_rest (fun _ => 0) 0 2 = 0.
+Proof. unfold series_rest. change (0 - ((0 + 0) + 0) = 0). ring_paths. Qed.
+
+Example threshold_sq_zero : threshold_sq (fun _ => 0) 0 0 = 1.
+Proof.
+  unfold threshold_sq, series_rest. change (sqrt (0 - 0) + / INR 1 = 1).
+  assert (e : 0 - 0 = 0) by ring_paths. rewrite e, sqrt_0. change (0 + / (1 + 0) = 1).
+  field_paths. exact (Rlt_Req_neq' _ Rlt_0_1).
+Qed.
+
+Example threshold_zero : threshold (fun _ => 0) 0 0 = 1.
+Proof. unfold threshold. rewrite threshold_sq_zero. exact sqrt_1. Qed.
