@@ -554,6 +554,7 @@ theories/Topology/ContinuousMap.v
 theories/Topology/CategoryTop.v
 theories/Topology/TopAdjunction.v
 theories/Topology/TopUnivalent.v
+theories/Topology/Hausdorff.v
 theories/Measure/SigmaAlgebra.v
 theories/Measure/SigmaGenerated.v
 theories/Measure/MeasurableMap.v
