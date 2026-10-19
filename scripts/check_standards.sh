@@ -21,6 +21,8 @@ STDLIB_ALLOWED='Setoid|Morphisms|Ring_theory|Field_theory|Ring|Field|InitialRing
 
 status=0
 report() { echo "standards: $*" >&2; status=1; }
+# A warning is printed but does not fail the check.
+warn() { echo "standards: warning: $*" >&2; }
 
 mapfile -t VFILES < <(find theories -name '*.v' | sort)
 
@@ -33,9 +35,9 @@ for f in "${VFILES[@]}"; do
     # Top-level docstring on line 1 (standards: file-layout.md).
     head -1 "$f" | grep -q '^(\*\*' || report "$f does not start with a (** ... *) docstring"
 
-    # File size budget (standards: file-layout.md).
+    # File size guideline, a warning only (standards: file-layout.md).
     lines=$(wc -l < "$f")
-    [ "$lines" -le "$MAX_LINES" ] || report "$f has $lines lines (limit $MAX_LINES)"
+    [ "$lines" -le "$MAX_LINES" ] || warn "$f has $lines lines (guideline $MAX_LINES; split by subject, never compress)"
 
     # No Admitted on main; a deliberate stub must carry the marker (standards: proofs.md).
     if grep -q '^ *Admitted\.' "$f" && ! grep -q 'TODO: stuck' "$f"; then

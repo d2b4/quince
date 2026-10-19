@@ -1,9 +1,13 @@
 # File layout
 
-**One subject per file, 50 to 150 lines, never more than 250.** A file
-over 250 lines fails `scripts/check_standards.sh`. Split by concept, not
-by line count: definitions in one file, the lemmas about them in the
-next.
+**One subject per file, usually 50 to 150 lines and about 250 at
+most.** The 250 is a guideline: `scripts/check_standards.sh` warns about
+a longer file but does not fail. Split by concept, not by line count:
+definitions in one file, the lemmas about them in the next. A file over
+250 lines that is still one subject stays whole; never compress code,
+join lines or drop comments to get under the guideline. Dan Blick made
+the limit a guideline on 2026-10-18; until then the script failed on a
+longer file.
 
 **Line 1 is a docstring.** Every `.v` file starts with `(** ... *)`
 stating, in this order:
