@@ -15,7 +15,7 @@ AXIOM_FILES=(
     theories/Analysis/Ln.v
 )
 # License names a file header may declare (standards: licensing.md).
-LICENSE_ALLOWED='MIT|CC BY-SA 4\.0|UniMath license|BSD 2-clause'
+LICENSE_ALLOWED='MIT|CC BY-SA 4\.0|UniMath license|BSD 2-clause|Apache-2\.0'
 # Stdlib modules that may be imported under -noinit (standards: imports-and-layers.md).
 STDLIB_ALLOWED='Setoid|Morphisms|Ring_theory|Field_theory|Ring|Field|InitialRing'
 
@@ -67,6 +67,16 @@ for f in "${VFILES[@]}"; do
     hdr_end=$(grep -n -m1 '\*)' "$f" | cut -d: -f1)
     if ! head -n "$hdr_end" "$f" | grep -qE "^ *License: ($LICENSE_ALLOWED)"; then
         report "$f header has no 'License:' line naming one of: $LICENSE_ALLOWED"
+    fi
+
+    # Apache-2.0 files name an existing notice and say what changed (standards: licensing.md).
+    if head -n "$hdr_end" "$f" | grep -qE '^ *License: Apache-2\.0'; then
+        notice=$(head -n "$hdr_end" "$f" | grep -oE 'docs/sources/licenses/[A-Za-z0-9._-]+' | head -n 1 || true)
+        notice=${notice%.}
+        { [ -n "$notice" ] && [ -f "$notice" ]; } ||
+            report "$f is Apache-2.0 but its header names no existing notice in docs/sources/licenses/"
+        head -n "$hdr_end" "$f" | grep -qE '^ *Changes:' ||
+            report "$f is Apache-2.0 but its header has no 'Changes:' line"
     fi
 
     # Share-alike directories: every file carries that directory's license.

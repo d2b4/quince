@@ -8,9 +8,9 @@ keep every obligation visible in the tree and checked by the script.
 
 **Every file header ends with a `License:` line** naming one of the
 licenses in the allow-list in `scripts/check_standards.sh`: `MIT`,
-`CC BY-SA 4.0`, `UniMath license`, `BSD 2-clause`. The line also says
-where the notice lives when the license requires one to be kept. The
-script rejects a header without it.
+`CC BY-SA 4.0`, `UniMath license`, `BSD 2-clause`, `Apache-2.0`. The
+line also says where the notice lives when the license requires one to
+be kept. The script rejects a header without it.
 
 **Share-alike material lives in its own directory with its own
 `LICENSE`.** Today that is `theories/StatsBook/` (CC BY-SA 4.0, adapted
@@ -24,6 +24,30 @@ file per source, with the URL, commit, and date retrieved at the top.
 The root `NOTICE` lists them. Permissive licenses (UniMath, BSD) allow
 derived work under MIT as long as the notice travels with it; keeping
 the notice here is what satisfies that condition.
+
+**Apache-2.0 material stays Apache-2.0, and each file says so.** Dan
+Blick approved Apache-2.0 sources on 2026-10-18, on condition that their
+use is tracked as this rule says. A file adapted or re-proved from an
+Apache-2.0 source is derived work and stays under Apache-2.0, as the
+files re-proved from Coq-HoTT stay under BSD 2-clause. Its header
+carries three things, one for each condition of the license's section 4:
+
+- `License: Apache-2.0; adapted from <source>, notice in
+  docs/sources/licenses/<Source>.md`, so the license text reaches
+  every recipient (4(a)). The notice file holds the source's license
+  verbatim.
+- A `Changes:` line saying how the file differs from the upstream
+  module, as "prominent notices stating that You changed the files"
+  require (4(b)).
+- The upstream file's copyright line, copied unchanged, when the
+  upstream file has one (4(c)).
+
+When the source ships a `NOTICE` file, its notice file in
+`docs/sources/licenses/` keeps that `NOTICE` too, and the root `NOTICE`
+repeats its attribution lines (4(d)). The ledger section records the
+license, the commit, and whether a `NOTICE` exists. The script rejects
+an Apache-2.0 header that has no `Changes:` line or that names no
+existing notice file.
 
 **Attribution is per file, not per repository.** A ported file names
 the upstream module or page, its author, and, for CC-licensed
@@ -51,6 +75,7 @@ ledger before any file is written:
 | StatProofBook | CC BY-SA 4.0 | Formal proofs are treated as adaptations: `theories/StatsBook/` is CC BY-SA 4.0 with its own `LICENSE`, and each file attributes page, author, date, and URL. |
 | Rocq Stdlib | LGPL 2.1 | Only the ring/field tactic modules are imported. `Reals/Axioms.v` follows the shape of `Raxioms.v`, and the files whose ledger rows name a Stdlib module (`Reals/Inequalities`, `Sum`, `Pow`, `MinMax`, `Abs`, `AbsTriangle`, `Dist`, `Combinatorics/Permutation`) take its statement list as shape only; all are written fresh; nothing is copied. |
 | HoTT Book | CC BY-SA 3.0 | Not yet ported. Would need its own share-alike directory, as StatsBook does. |
+| FormalML | Apache-2.0 | Not yet ported. The first batch that reads it passes the gate; its files then follow the Apache-2.0 rule above. |
 
 ## Why
 
@@ -61,3 +86,11 @@ proofs as adaptations is the conservative reading; it costs one
 directory license and a header line, and it removes the need to argue
 the point later. Putting the gate before the first port, rather than
 at review, keeps a disallowed source from ever entering the tree.
+
+Apache-2.0 adds conditions that the MIT-style licenses do not: changed
+files must say they were changed, and a source's `NOTICE` must travel
+with derived work. Section 4 lets a derived work carry other terms only
+while those conditions are still met, so keeping the files under
+Apache-2.0, rather than relicensing them as MIT, is again the
+conservative reading. The script's checks keep the tracking from
+depending on a session remembering it.
