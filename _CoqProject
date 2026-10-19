@@ -582,6 +582,8 @@ theories/Measure/ExtendedSup.v
 theories/Measure/ExtendedSeries.v
 theories/Measure/Measure.v
 theories/Measure/MeasureLimits.v
+theories/Measure/Caratheodory.v
+theories/Measure/CaratheodoryMeasure.v
 theories/Probability/ProbabilityMeasure.v
 theories/Probability/RandomVariable.v
 theories/Probability/DistributionFunction.v

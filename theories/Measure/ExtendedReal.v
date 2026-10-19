@@ -90,6 +90,9 @@ Proof. destruct a; exact tt. Qed.
 Lemma zero_le (a : ennreal) : 0 ≤ a.
 Proof. destruct a as [[x hx] | []]; [exact hx | exact tt]. Qed.
 
+Lemma le_zero_eq (a : ennreal) (p : a ≤ 0) : a = 0.
+Proof. exact (antisymmetry (≤) _ _ p (zero_le a)). Qed.
+
 Lemma infty_le (a : ennreal) (h : infty ≤ a) : a = infty.
 Proof. destruct a as [x | []]; [destruct h | reflexivity]. Qed.
 
