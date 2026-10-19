@@ -1,4 +1,4 @@
-(** The product of two measures with every set finite is unique, and
+(** The product of two finite measures is unique, and
     the two iterated integrals of an indicator agree. With [μ] finite too
     the product measure of Measure/ProductMeasure is finite, bounded by
     [μ(X) ν(Y)]. Any measure on [X × Y] giving each rectangle [A × B]
@@ -50,11 +50,11 @@ Example swap_pair_at {X Y : Type} (x : X) (y : Y) : swap_pair (y, x) = (x, y) :=
 Section ProductUnique.
 
   Context `{Univalence} `{ExcludedMiddle} {X Y : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y}
-    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (hmu : forall U, mu U <> infty)
-    (nu : (Y -> HProp) -> ennreal) `{!IsMeasure nu} (hnu : forall V, nu V <> infty).
+    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (hmu : forall U, is_measurable U -> mu U <> infty)
+    (nu : (Y -> HProp) -> ennreal) `{!IsMeasure nu} (hnu : forall V, is_measurable V -> nu V <> infty).
 
   Local Instance ismeasure_prod : IsMeasure (prod_measure mu nu)
-    := ismeasure_prod_measure mu nu hnu.
+    := ismeasure_prod_measure mu nu (measurable_section_measure nu hnu).
 
   (** * 1. Finiteness *)
 
@@ -74,14 +74,14 @@ Section ProductUnique.
     : rho E <> infty.
   Proof.
     refine (finite_le _ _ (emeasure_mono rho E ⊤ mE measurable_top (fun _ _ => tt)) _).
-    rewrite htop. exact (mult_finite _ _ (hmu _) (hnu _)).
+    rewrite htop. exact (mult_finite _ _ (hmu _ measurable_top) (hnu _ measurable_top)).
   Qed.
 
   Lemma prod_measure_finite (E : X * Y -> HProp) (mE : measurable_prod E)
     : prod_measure mu nu E <> infty.
   Proof.
     refine (measure_finite_of_rect _ _ E mE).
-    rewrite <- rect_top. exact (prod_measure_rect mu nu hnu ⊤ ⊤ measurable_top).
+    rewrite <- rect_top. exact (prod_measure_rect mu nu ⊤ ⊤ measurable_top (hnu _ measurable_top)).
   Qed.
 
   (** * 2. Uniqueness *)
@@ -95,7 +95,7 @@ Section ProductUnique.
     { rewrite <- rect_top. exact (hrho ⊤ ⊤ measurable_top measurable_top). }
     assert (hprod : forall A B, is_measurable A -> is_measurable B
                     -> prod_measure mu nu (rect A B) = mu A * nu B).
-    { intros A B mA _. exact (prod_measure_rect mu nu hnu A B mA). }
+    { intros A B mA mB. exact (prod_measure_rect mu nu A B mA (hnu B mB)). }
     pose proof (isfinitemeasure_to_real_measurable rho (measure_finite_of_rect rho htop)).
     pose proof (isfinitemeasure_to_real_measurable (prod_measure mu nu) prod_measure_finite).
     refine ((of_real_to_real _ (measure_finite_of_rect rho htop E mE))^ @ _
@@ -129,10 +129,10 @@ Section ProductUnique.
   Theorem iterated_indicator `{HasTrChoice 0 nat} (E : X * Y -> HProp) (mE : measurable_prod E)
     : lintegral nu (fun y => mu (section_r E y)) = lintegral mu (fun x => nu (section_l E x)).
   Proof.
-    pose proof (ismeasure_prod_measure nu mu hmu).
+    pose proof (ismeasure_prod_measure nu mu (measurable_section_measure mu hmu)).
     refine (prod_measure_unique (epushforward swap_pair (prod_measure nu mu)) _ E mE).
     intros A B mA mB. unfold epushforward. rewrite rect_swap.
-    exact (prod_measure_rect nu mu hmu B A mB @ ennreal_mult_comm _ _).
+    exact (prod_measure_rect nu mu B A mB (hmu A mA) @ ennreal_mult_comm _ _).
   Qed.
 
 End ProductUnique.

@@ -2,11 +2,14 @@
     a measurable [E ⊆ X × Y] the map [x ↦ ν(E_x)] into [[0, ∞]] is
     measurable, read through the real-valued finite measure [to_real ∘ ν]
     of Measure/SectionMeasure, and the product measure gives [E] its
-    integral [∫ ν(E_x) dμ]. It is a measure: the sections of a disjoint
+    integral [∫ ν(E_x) dμ]. Whenever these maps are measurable, as they
+    are also for σ-finite [ν] (Measure/ProductSigmaFinite), it is a
+    measure: the sections of a disjoint
     union are the disjoint unions of the sections, so by countable
     additivity of [ν] and monotone convergence the integral of the union
     is the sum of the integrals. On a rectangle [A × B] the section is
-    [B] over [A] and empty elsewhere, so the value is [μ(A) ν(B)].
+    [B] over [A] and empty elsewhere, so for [ν(B)] finite the value is
+    [μ(A) ν(B)]. Finiteness is asked of [ν] on measurable subsets only.
 
     Original; Folland, *Real Analysis*, section 2.5 (Theorem 2.36), for
     the statements; FormalML ProbTheory/ProductSpace
@@ -57,20 +60,26 @@ Section ProductMeasure.
 
   Context `{Univalence} `{ExcludedMiddle} {X Y : Type} `{IsSigmaAlgebra X} `{IsSigmaAlgebra Y}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}
-    (nu : (Y -> HProp) -> ennreal) `{!IsMeasure nu} (hnu : forall V, nu V <> infty).
+    (nu : (Y -> HProp) -> ennreal) `{!IsMeasure nu}.
 
-  Lemma measurable_section_measure (E : X * Y -> HProp) (mE : measurable_prod E)
+  Lemma measurable_section_measure (hnu : forall V, is_measurable V -> nu V <> infty)
+    (E : X * Y -> HProp) (mE : measurable_prod E)
     : IsMeasurableMap (fun x => nu (section_l E x)).
   Proof.
-    pose proof (isfinitemeasure_to_real nu hnu).
+    pose proof (isfinitemeasure_to_real_measurable nu hnu).
     pose proof (measurable_measure_section_l (fun V => to_real (nu V)) E mE).
-    refine (transport IsMeasurableMap (path_forall _ _ (fun x => of_real_to_real _ (hnu _)))
+    refine (transport IsMeasurableMap
+              (path_forall _ _ (fun x => of_real_to_real _ (hnu _ (measurable_section_l E mE x))))
               (measurable_of_real (fun x => to_real (nu (section_l E x))))).
   Qed.
 
   (** * 2. The product measure *)
 
-  Global Instance ismeasure_prod_measure : IsMeasure (prod_measure mu nu).
+  (** A measure whenever the measures of sections are measurable. *)
+  Global Instance ismeasure_prod_measure
+    (hsec : forall E : X * Y -> HProp, measurable_prod E
+            -> IsMeasurableMap (fun x => nu (section_l E x)))
+    : IsMeasure (prod_measure mu nu).
   Proof.
     snapply Build_IsMeasure.
     - unfold prod_measure.
@@ -79,7 +88,7 @@ Section ProductMeasure.
     - intros E mE dE.
       pose (u := fun N x => sum_range (fun n => nu (section_l (E n) x)) N).
       assert (hm : forall n, IsMeasurableMap (fun x => nu (section_l (E n) x))).
-      { intros n. exact (measurable_section_measure (E n) (mE n)). }
+      { intros n. exact (hsec (E n) (mE n)). }
       assert (hu : forall N, IsMeasurableMap (u N)).
       { intros N. exact (measurable_sum_range _ hm N). }
       assert (e : prod_measure mu nu (sup E) = lintegral mu (fun x => sup_seq (fun N => u N x))).
@@ -95,10 +104,11 @@ Section ProductMeasure.
   (** * 3. Rectangles *)
 
   Theorem prod_measure_rect (A : X -> HProp) (B : Y -> HProp) (mA : is_measurable A)
+    (hB : nu B <> infty)
     : prod_measure mu nu (rect A B) = mu A * nu B.
   Proof.
     assert (k : {c : nonneg_real & nu B = inl c}).
-    { pose proof (hnu B) as hB. revert hB.
+    { revert hB.
       destruct (nu B) as [c | []]; intros hB; [exact (c; idpath) | destruct (hB idpath)]. }
     destruct k as [c eB]. rewrite eB.
     refine (_ @ lintegral_indicator mu c A mA @ ennreal_mult_comm _ _).
