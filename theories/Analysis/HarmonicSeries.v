@@ -1,0 +1,183 @@
+(** The harmonic series and its generalisation, the step sizes of
+    stochastic approximation. The partial sums of [Σ 1/(k + 1)] are at
+    least [ln (n + 1)], so they diverge to [+∞]; so do the partial sums
+    of [Σ 1/(b + c (k + 1))] for [b ≥ 0] and [c > 0], which are at least
+    [1/(b + c)] times the harmonic ones, and the sums of a sequence
+    started at any index once its own sums diverge. The series
+    [Σ 1/(b + c (k + 1))²] converges, by comparison with [Σ 1/(k + 1)²]
+    ([Analysis/InverseSquares]), and its terms [1/(b + c (k + 1))] tend
+    to zero. Example: the first two harmonic terms sum to [3/2].
+
+    Re-proved from FormalML QLearn/infprod (section
+    [Generalized_Harmonic_Series]: [inv_bound_gt], [inv_bound_ge],
+    [inv_bound_sq_ge], [genharmonic_series_sq0], [genharmonic_series_sq'],
+    [genharmonic_sq_lim'], [harmonic_increasing], [harmonic_series],
+    [harmonic_series2], [harmonic_series3], [genharmon],
+    [genharmonic_series2]; lines 1582-1911 read; Koundinya Vajjha,
+    Avraham Shinnar, Barry Trager, Vasily Pestun, Nathan Fulton; IBM's
+    FormalML project).
+    Changes: the harmonic sums bounded below by [ln (n + 1)], from
+    [ln x ≤ x - 1], rather than by Cauchy condensation over powers of
+    2; divergence as [cv_infty] rather than a limit in [Rbar]; one
+    statement for [b ≥ 0], upstream's [b > 0] forms and the scaled
+    harmonic series being instances; the shifted sums start at [j + n]
+    rather than [n + j]; the squared series over [InverseSquares]
+    rather than Stdlib's [sum_inv_sqr_bounded]; the terms tending to
+    zero by squeezing, not through the series.
+
+    Contents:
+    1. The harmonic series
+    2. Comparison, scaling and shifting
+    3. The generalised harmonic series
+    4. Its squares
+    5. Examples
+
+    Layer: Analysis.
+    Dependencies: InfiniteProduct, ProductDivergent, InverseSquares,
+    SquareSums, Ln, Exp,
+    Sequences, LimitAlgebra, LimitOrder, Series, AbsoluteSeries; Numbers
+    Linarith; Reals Axioms, Ring, Order, Inequalities, Abs, Archimedean,
+    Sum; Hierarchy Operations, Notations, Ring, RangeSum, OrderedRing; HoTT
+    Basics, Types, Truncations, Spaces.Nat.
+
+    License: Apache-2.0; adapted from FormalML, notice in
+    docs/sources/licenses/FormalML.md. *)
+
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Operations Notations Ring RangeSum OrderedRing.
+From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Archimedean Sum.
+From Quince.Numbers Require Import Linarith.
+From Quince.Analysis Require Import Exp Ln Sequences LimitAlgebra LimitOrder Series
+  AbsoluteSeries SquareSums InverseSquares InfiniteProduct ProductDivergent.
+From Stdlib Require Import Setoid Morphisms Ring Field.
+Local Open Scope hierarchy_scope.
+
+#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
+
+(** * 1. The harmonic series *)
+
+Lemma ln_succ_step (n : nat) : ln (INR (S (S n))) - ln (INR (S n)) ≤ / INR (S n).
+Proof.
+  pose proof (INR_S_pos n) as p. pose proof (INR_S_pos (S n)) as q.
+  rewrite <- (ln_div _ _ q p).
+  refine (Rle_rewrite_r _ (ln_le_sub1 _ (Rdiv_pos _ _ q p))).
+  change (INR (S (S n))) with (1 + INR (S n)).
+  field_paths. exact (Rlt_Req_neq' _ p).
+Qed.
+
+Lemma harmonic_ln (n : nat) : ln (INR (S n)) ≤ sum_range (fun k => / INR (S k)) n.
+Proof.
+  induction n as [| n IH].
+  - change (ln (1 + 0) ≤ 0). rewrite Rplus_0_r, ln_1. exact (Rle_refl _).
+  - change (ln (INR (S (S n))) ≤ sum_range (fun k => / INR (S k)) n + / INR (S n)).
+    pose proof (ln_succ_step n). linarith.
+Qed.
+
+Theorem harmonic_series : cv_infty (sum_range (fun k => / INR (S k))).
+Proof.
+  intros M. refine (Trunc_functor (-1) _ (archimedes (exp M))). intros [N hN]. exists N.
+  intros n hn. refine (Rlt_le_trans _ _ _ _ (harmonic_ln n)).
+  refine (transport (fun x => x < _) (ln_exp M) (ln_increasing _ _ (exp_pos M) _)).
+  pose proof (INR_le N n hn). change (exp M < 1 + INR n). linarith.
+Qed.
+
+(** * 2. Comparison, scaling and shifting *)
+
+Lemma cv_infty_le (u v : nat -> R) (h : forall n, u n ≤ v n) : cv_infty u -> cv_infty v.
+Proof.
+  intros hu M. refine (Trunc_functor (-1) _ (hu M)). intros [N hN]. exists N. intros n hn.
+  exact (Rlt_le_trans _ _ _ (hN n hn) (h n)).
+Qed.
+
+Lemma cv_infty_scal (c : R) (u : nat -> R) (hc : 0 < c) : cv_infty u -> cv_infty (fun n => c * u n).
+Proof.
+  intros hu M. refine (Trunc_functor (-1) _ (hu (M / c))). intros [N hN]. exists N. intros n hn.
+  refine (transport (fun x => x < _) _ (Rmult_lt_compat_l _ _ _ hc (hN n hn))).
+  field_paths. exact (Rlt_Req_neq' _ hc).
+Qed.
+
+(** The sums of [f] started at [j] diverge once those of [f] do. *)
+Lemma cv_infty_shift (f : nat -> R) (j : nat)
+  : cv_infty (sum_range f) -> cv_infty (sum_range (fun n => f (j + n)%nat)).
+Proof.
+  intros hu M. refine (Trunc_functor (-1) _ (hu (M + sum_range f j))). intros [N hN]. exists N.
+  intros n hn. pose proof (hN (j + n)%nat (leq_trans hn (leq_add_l n j))) as h.
+  rewrite sum_range_split in h. linarith.
+Qed.
+
+(** * 3. The generalised harmonic series *)
+
+Section General.
+  Context (b c : R) (hb : 0 ≤ b) (hc : 0 < c).
+
+  Lemma genharmonic_lower (k : nat) : / (b + c) * / INR (S k) ≤ / (b + c * INR (S k)).
+  Proof.
+    pose proof (INR_S_pos k) as p. pose proof (INR_nonneg k) as p0.
+    assert (q1 : 1 ≤ INR (S k)) by (change (1 ≤ 1 + INR k); linarith).
+    pose proof (Rmult_le_compat_l _ _ _ hb q1) as q. rewrite Rmult_1_r in q.
+    pose proof (Rmult_lt_0_compat _ _ hc p) as r.
+    assert (hbc : 0 < b + c) by linarith.
+    refine (Rle_rewrite_l _ (Rinv_le_contravar _ ((b + c) * INR (S k)) _ _)).
+    - field_paths. split; refine (Rlt_Req_neq' _ _); assumption.
+    - linarith.
+    - rewrite Rmult_plus_distr_r. linarith.
+  Qed.
+
+  Theorem genharmonic_series : cv_infty (sum_range (fun k => / (b + c * INR (S k)))).
+  Proof.
+    assert (hbc : 0 < b + c) by linarith.
+    refine (cv_infty_le _ _ (fun n => _) (cv_infty_scal _ _ (Rinv_pos _ hbc) harmonic_series)).
+    rewrite sum_range_mult_l. exact (sum_range_Rle _ _ n genharmonic_lower).
+  Qed.
+
+  (** * 4. Its squares *)
+
+  Lemma genharmonic_upper (k : nat) : / (b + c * INR (S k)) ≤ / c * / INR (S k).
+  Proof.
+    pose proof (INR_S_pos k) as p. pose proof (Rmult_lt_0_compat _ _ hc p) as r.
+    refine (Rle_rewrite_r _ (Rinv_le_contravar _ _ r (_ : c * INR (S k) ≤ _))).
+    - field_paths. split; refine (Rlt_Req_neq' _ _); assumption.
+    - linarith.
+  Qed.
+
+  Theorem genharmonic_sqr_series
+    : {l : R & infinite_sum (fun k => / ((b + c * INR (S k)) * (b + c * INR (S k)))) l}.
+  Proof.
+    destruct inverse_squares_summable as [s hs].
+    refine (sum_cv_compare _ (fun k => / (c * c) * / (INR (S k) * INR (S k))) (fun k => _) _
+              (infinite_sum_scal _ _ _ hs)).
+    pose proof (INR_S_pos k) as p. pose proof (Rmult_lt_0_compat _ _ hc p) as r.
+    assert (y0 : c * INR (S k) ≤ b + c * INR (S k)) by linarith.
+    pose proof (Rmult_lt_0_compat _ _ r r) as rr.
+    pose proof (Rlt_le_trans _ _ _ rr (Rmult_le_compat_nonneg _ _ _ _ (Rlt_le_incl _ _ r)
+                                         (Rlt_le_incl _ _ r) y0 y0)) as yy.
+    rewrite Rabs_pos_eq by exact (Rlt_le_incl _ _ (Rinv_pos _ yy)).
+    refine (Rle_rewrite_r _ (Rinv_le_contravar _ _ rr (Rmult_le_compat_nonneg _ _ _ _
+              (Rlt_le_incl _ _ r) (Rlt_le_incl _ _ r) y0 y0))).
+    field_paths. split; refine (Rlt_Req_neq' _ _); assumption.
+  Qed.
+
+  Theorem genharmonic_sqr_lim_0
+    : Un_cv (fun k => / ((b + c * INR (S k)) * (b + c * INR (S k)))) 0.
+  Proof. exact (infinite_sum_cv_0 _ _ genharmonic_sqr_series.2). Qed.
+
+  Theorem genharmonic_lim_0 : Un_cv (fun k => / (b + c * INR (S k))) 0.
+  Proof.
+    assert (e : / c * 0 = 0) by ring_paths.
+    refine (Un_cv_squeeze (fun _ => 0) _ _ 0 (Un_cv_const 0)
+              (transport (Un_cv _) e (CV_scal (/ c) _ _ Un_cv_inv_INR)) (fun k => _) genharmonic_upper).
+    pose proof (Rmult_lt_0_compat _ _ hc (INR_S_pos k)).
+    refine (Rlt_le_incl _ _ (Rinv_pos _ _)). linarith.
+  Qed.
+End General.
+
+(** * 5. Examples *)
+
+Example harmonic_two : sum_range (fun k => / INR (S k)) 2 = 1 + / 2.
+Proof.
+  change (0 + / (1 + 0) + / (1 + (1 + 0)) = 1 + / 2).
+  field_paths. split; [exact (Rlt_Req_neq' _ Rlt_0_2) | exact (Rlt_Req_neq' _ Rlt_0_1)].
+Qed.
+
+Example genharmonic_one (b c : R) : sum_range (fun k => / (b + c * INR (S k))) 1 = / (b + c * 1).
+Proof. change (0 + / (b + c * (1 + 0)) = / (b + c * 1)). rewrite Rplus_0_r. ring_paths. Qed.
