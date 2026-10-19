@@ -562,6 +562,10 @@ theories/Topology/Parallelogram.v
 theories/Topology/NearestPoint.v
 theories/Topology/NearestExists.v
 theories/Topology/OrthoProjection.v
+theories/Topology/LinearFunctional.v
+theories/Topology/Riesz.v
+theories/Topology/BilinearForm.v
+theories/Topology/LaxMilgram.v
 theories/Measure/SigmaAlgebra.v
 theories/Measure/SigmaGenerated.v
 theories/Measure/MeasurableMap.v
