@@ -1,6 +1,4 @@
-(** The order laws of the conditional expectation in [L²]. Two classes
-    of [L²] are equal only when their representatives agree almost
-    everywhere, since the norm of their difference vanishes. The
+(** The order laws of the conditional expectation in [L²]. The
     conditional expectation of a class with an almost everywhere
     non-negative representative has only almost everywhere non-negative
     representatives: for a [G]-measurable representative [g] of it, the
@@ -18,7 +16,7 @@
     every representative of the conditional expectation.
 
     Contents:
-    1. Classes and representatives
+    1. Negative parts
     2. Non-negativity and monotonicity
     3. Self-adjointness
 
@@ -59,20 +57,7 @@ Section CondExpOrder.
 
   Local Notation E := (cond_exp mu G sG sub).
 
-  (** * 1. Classes and representatives *)
-
-  Theorem ae_eq_of_lp_class (f g : LpFun mu 2) (e : lp_class mu 2 f = lp_class mu 2 g)
-    : ae_eq mu f g.
-  Proof.
-    pose (d := fun u => lp_qnorm mu 2 (lp_plus mu 2 one_le_two u (lp_neg mu 2 (lp_class mu 2 g)))).
-    assert (z : d (lp_class mu 2 f) = 0).
-    { rewrite e. exact (lp_norm_of_ae_zero mu 2 _ (ae_of_all mu _ (fun x => Rplus_opp_r (g x)))). }
-    pose proof (ae_zero_of_lp_norm mu 2 Rlt_0_2 (lpf_plus mu 2 one_le_two f (lpf_neg mu 2 g)) z) as a.
-    refine (ae_mono mu _ _ _ a). intros x q. cbn in q.
-    assert (r : f x - g x ≤ 0) by (rewrite q; exact (Rle_refl 0)).
-    assert (r' : 0 ≤ f x - g x) by (rewrite q; exact (Rle_refl 0)).
-    apply Rle_antisym; linarith.
-  Qed.
+  (** * 1. Negative parts *)
 
   Definition neg_part (f : X -> R) (x : X) : R := Rmax (- f x) 0.
 
@@ -106,7 +91,7 @@ Section CondExpOrder.
     refine (tr (lpf_neg_part k; (_, _))).
     - pose proof (measurable_real_opp (H1 := G) k). pose proof (measurable_real_const (H1 := G) 0).
       exact (measurable_real_max (H1 := G) (fun x => - k x) (fun _ => 0)).
-    - apply lp_class_eq. refine (ae_mono mu _ _ _ (ae_eq_of_lp_class _ _ ek)). intros x q.
+    - apply lp_class_eq. refine (ae_mono mu _ _ _ (ae_eq_of_lp_class mu 2 one_le_two _ _ ek)). intros x q.
       unfold lpf_neg_part, neg_part. cbn. rewrite q. reflexivity.
   Qed.
 

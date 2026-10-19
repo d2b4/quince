@@ -21,7 +21,7 @@
     1. [Lᵖ] functions as a type
     2. The quotient and its operations
     3. The norm
-    4. The metric
+    4. The metric, and the representatives of equal classes
 
     Layer: Measure.
     Dependencies: IntegralAE, AlmostEverywhere, Minkowski, LpIntegrable,
@@ -134,7 +134,7 @@ Section LpSpace.
     exact (@qglue _ lp_rel f lpf_zero (ae_zero_of_lp_norm mu p hp0 f z)).
   Qed.
 
-  (** * 4. The metric *)
+  (** * 4. The metric, and the representatives of equal classes *)
 
   Definition lp_dist : Lp -> Lp -> R
     := Quotient_rec2 lp_rel R (fun f g => lp_norm mu p (lpf_minus f g))
@@ -162,6 +162,16 @@ Section LpSpace.
       pose proof (minkowski mu p hp (lpf_minus f g) (lpf_minus g h)) as M. cbn in M.
       refine (Rle_rewrite_l _ M). refine (ap (lp_norm mu p) (path_forall _ _ _)).
       intros x. ring_paths.
+  Qed.
+
+  (** Two classes are equal only when their representatives agree almost everywhere: the
+      distance between them vanishes. *)
+  Theorem ae_eq_of_lp_class (f g : LpFun) (e : lp_class f = lp_class g) : ae_eq mu f g.
+  Proof.
+    assert (z : lp_dist (lp_class f) (lp_class g) = 0).
+    { rewrite e. refine (lp_norm_of_ae_zero mu p _ (ae_of_all mu _ _)). intros x. cbn. ring_paths. }
+    refine (ae_mono mu _ _ _ (ae_zero_of_lp_norm mu p hp0 (lpf_minus f g) z)).
+    intros x q. cbn in q. refine (_ @ ap (fun t => t + g x) q @ _); ring_paths.
   Qed.
 
 End LpSpace.
