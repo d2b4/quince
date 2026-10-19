@@ -589,6 +589,11 @@ theories/Measure/LebesgueOuter.v
 theories/Measure/LebesgueHalfLine.v
 theories/Measure/RealGrid.v
 theories/Measure/LebesgueBorel.v
+theories/Measure/RealDense.v
+theories/Measure/MeasurableReal.v
+theories/Measure/MeasurableExtended.v
+theories/Measure/SimpleFunction.v
+theories/Measure/SimpleApproximation.v
 theories/Probability/ProbabilityMeasure.v
 theories/Probability/RandomVariable.v
 theories/Probability/DistributionFunction.v
