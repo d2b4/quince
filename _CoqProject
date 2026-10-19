@@ -2,6 +2,8 @@
 -arg -noinit
 -arg -indices-matter
 theories/Analysis/AbsoluteSeries.v
+theories/Analysis/InverseSquares.v
+theories/Analysis/SquareSums.v
 theories/Analysis/CauchyComplete.v
 theories/Analysis/CauchyProduct.v
 theories/Analysis/ChainRule.v
@@ -629,6 +631,9 @@ theories/Probability/IndependentSimple.v
 theories/Probability/IndependentNonneg.v
 theories/Probability/IndependentProduct.v
 theories/Probability/VarianceSum.v
+theories/Probability/StrongLawBounds.v
+theories/Probability/StrongLaw.v
+theories/Probability/StrongLawIID.v
 theories/Optimization/ConvexSet.v
 theories/Optimization/ConvexFunction.v
 theories/Optimization/Jensen.v
