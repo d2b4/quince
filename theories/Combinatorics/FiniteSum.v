@@ -5,7 +5,8 @@
     [merely_rec_hset] turns the merely given enumeration into one sum
     [fsum f], with no choice. At any enumeration [X ≃ Fin n] the sum is
     the [sum_fin] along it; hence the sum of zeros is zero, sums add
-    termwise, and [fsum] is extensional.
+    termwise, [fsum] is extensional, and a family vanishing away from one
+    point sums to its value there.
 
     Original; the statement shapes are Mathlib's [Finset.sum_equiv] and
     [Finset.sum_add_distrib].
@@ -100,6 +101,31 @@ Section FiniteSum.
     pose proof (merely_equiv_fin X) as e. strip_truncations.
     refine (fsum_enum _ e _ @ sum_fin_plus _ _ _ @ _).
     exact (ap011 plus (fsum_enum _ e f)^ (fsum_enum _ e g)^).
+  Qed.
+
+  (** A family that vanishes away from one point sums to its value
+      there. *)
+  Lemma sum_fin_single (n : nat) (f : Fin n -> A) (j : Fin n)
+    (h : forall k, k <> j -> f k = 0)
+    : sum_fin n f = f j.
+  Proof.
+    induction n as [| n IH].
+    - destruct j.
+    - destruct j as [j | []].
+      + refine (ap011 plus (IH (fun k => f (inl k)) j _) (h (inr tt) (inr_ne_inl tt j))
+                @ monoid_unit_r _).
+        intros k nk. exact (h (inl k) (fun p => nk (path_sum_inl _ p))).
+      + refine (ap (fun w => w + _) (sum_fin_ext _ _ _ (fun k => h (inl k) (inl_ne_inr k tt))
+                                     @ sum_fin_zero n) @ monoid_unit_l _).
+  Qed.
+
+  Lemma fsum_single {X : Type} `{Finite X} (f : X -> A) (j : X)
+    (h : forall x, x <> j -> f x = 0)
+    : fsum f = f j.
+  Proof.
+    pose proof (merely_equiv_fin X) as e. strip_truncations.
+    refine (fsum_enum _ e f @ sum_fin_single _ _ (e j) _ @ ap f (eissect e j)).
+    intros k nk. apply h. intros p. apply nk. exact (ap e p^ @ eisretr e k)^.
   Qed.
 
 End FiniteSum.

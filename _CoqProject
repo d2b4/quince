@@ -609,6 +609,7 @@ theories/Measure/DominatedConvergence.v
 theories/Measure/IndicatorReal.v
 theories/Measure/LebesgueIntervals.v
 theories/Measure/LebesgueRiemann.v
+theories/Measure/ChangeOfVariables.v
 theories/Probability/ProbabilityMeasure.v
 theories/Probability/RandomVariable.v
 theories/Probability/DistributionFunction.v
@@ -617,6 +618,8 @@ theories/Probability/Independence.v
 theories/Probability/IndependentComplements.v
 theories/Probability/UnionBound.v
 theories/Probability/BorelCantelli.v
+theories/Probability/LebesgueExpectation.v
+theories/Probability/FiniteLebesgue.v
 theories/Optimization/ConvexSet.v
 theories/Optimization/ConvexFunction.v
 theories/Optimization/Jensen.v

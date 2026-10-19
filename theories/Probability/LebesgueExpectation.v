@@ -1,0 +1,162 @@
+(** The expectation of a random variable as a Lebesgue integral. A
+    probability measure [P] read in [[0, ∞]] is a measure, [pmeasure P],
+    and the expectation of [f] is its integral against it. On integrable
+    random variables the expectation is linear and monotone; the
+    expectation of a constant is that constant and of the indicator of an
+    event its probability. The law of a random variable [f], read in
+    [[0, ∞]], is the image of [pmeasure P] along [f], so by the change of
+    variables the expectation of [g ∘ f] is the expectation of [g] under
+    the law of [f]; in particular [E f] is the mean of its law.
+
+    Original; Folland, *Real Analysis*, section 10.1, and Durrett,
+    *Probability: Theory and Examples*, section 1.6 (Theorem 1.6.9, the
+    change of variables formula), for the statements.
+
+    Contents:
+    1. The expectation
+    2. Linearity and monotonicity
+    3. Constants and indicators
+    4. The expectation by the law
+
+    Layer: Probability.
+    Dependencies: RandomVariable, ProbabilityMeasure; Measure
+    ChangeOfVariables, IndicatorReal, IntegralLinear, Integrable,
+    IntegralScaling, Integral, MeasurableReal, Measure, ExtendedSeries,
+    ExtendedReal, Pushforward, FiniteMeasure, Borel, MeasurableMap,
+    SigmaAlgebra; Reals Axioms, Ring, Abs; Hierarchy Operations,
+    Notations, Orders, HPropLattice, Subsets; HoTT Basics, Types,
+    ExcludedMiddle.
+
+    License: MIT (this repository's LICENSE). Original. *)
+
+From HoTT Require Import Basics Types ExcludedMiddle.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
+From Quince.Reals Require Import Axioms Ring Abs.
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel FiniteMeasure Pushforward
+  ExtendedReal ExtendedSeries Measure MeasurableReal Integral IntegralScaling Integrable
+  IntegralLinear IndicatorReal ChangeOfVariables.
+From Quince.Probability Require Import ProbabilityMeasure RandomVariable.
+
+Local Open Scope hierarchy_scope.
+
+#[local] Existing Instance measurable_R.
+#[local] Existing Instance issigmaalgebra_R.
+
+(** * 1. The expectation *)
+
+Definition pmeasure {X : Type} (P : (X -> HProp) -> R) : (X -> HProp) -> ennreal
+  := fun U => of_real (P U).
+
+Example pmeasure_at {X : Type} (P : (X -> HProp) -> R) (U : X -> HProp)
+  : pmeasure P U = of_real (P U) := idpath.
+
+Lemma of_real_ne_infty (y : R) : of_real y <> infty.
+Proof. unfold of_real. destruct (Rle_lt_dec y 0); exact (inl_ne_inr _ _). Qed.
+
+Global Instance ismeasure_pmeasure {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R)
+  `{!IsProbabilityMeasure P}
+  : IsMeasure (pmeasure P)
+  := ismeasure_of_finite P.
+
+Definition expectation `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+  (P : (X -> HProp) -> R) (f : X -> R) : R
+  := integral (pmeasure P) f.
+
+Example expectation_at `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
+  (P : (X -> HProp) -> R) (f : X -> R)
+  : expectation P f = integral (fun U => of_real (P U)) f := idpath.
+
+Section Expectation.
+
+  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
+
+  (** * 2. Linearity and monotonicity *)
+
+  Theorem expectation_plus (f g : X -> R) `{!IsIntegrable (pmeasure P) f}
+    `{!IsIntegrable (pmeasure P) g}
+    : expectation P (fun x => f x + g x) = expectation P f + expectation P g.
+  Proof. exact (integral_plus (pmeasure P) f g). Qed.
+
+  Theorem expectation_scal (c : R) (f : X -> R) `{!IsMeasurableMap f}
+    : expectation P (fun x => c * f x) = c * expectation P f.
+  Proof. exact (integral_scal (pmeasure P) c f). Qed.
+
+  Theorem expectation_opp (f : X -> R)
+    : expectation P (fun x => - f x) = - expectation P f.
+  Proof. exact (integral_opp (pmeasure P) f). Qed.
+
+  Theorem expectation_mono (f g : X -> R) `{!IsIntegrable (pmeasure P) f}
+    `{!IsIntegrable (pmeasure P) g} (h : forall x, f x ≤ g x)
+    : expectation P f ≤ expectation P g.
+  Proof. exact (integral_mono (pmeasure P) f g h). Qed.
+
+  Theorem expectation_nonneg (f : X -> R) (h : forall x, 0 ≤ f x) : 0 ≤ expectation P f.
+  Proof. exact (integral_nonneg (pmeasure P) f h). Qed.
+
+  Theorem expectation_abs_le (f : X -> R) `{!IsIntegrable (pmeasure P) f}
+    : Rabs (expectation P f) ≤ expectation P (fun x => Rabs (f x)).
+  Proof. exact (integral_abs_le (pmeasure P) f). Qed.
+
+  (** * 3. Constants and indicators *)
+
+  Lemma integrable_prind (A : X -> HProp) (mA : is_measurable A)
+    : IsIntegrable (pmeasure P) (rind A).
+  Proof. exact (integrable_rind (pmeasure P) A mA (of_real_ne_infty _)). Qed.
+
+  Theorem expectation_rind (A : X -> HProp) (mA : is_measurable A)
+    : expectation P (rind A) = P A.
+  Proof.
+    unfold expectation. rewrite (integral_rind (pmeasure P) A mA).
+    exact (to_real_of_real _ (measure_nonneg A mA)).
+  Qed.
+
+  Lemma const_rind_top (c : R) : (fun x : X => c * rind ⊤ x) = (fun _ => c).
+  Proof.
+    apply path_forall. intros x. rewrite (rind_in ⊤ x tt). ring_paths.
+  Qed.
+
+  Global Instance integrable_const (c : R) : IsIntegrable (pmeasure P) (fun _ : X => c).
+  Proof.
+    pose proof (integrable_prind ⊤ measurable_top).
+    exact (transport (IsIntegrable (pmeasure P)) (const_rind_top c)
+             (integrable_scal _ c (rind ⊤))).
+  Qed.
+
+  Theorem expectation_const (c : R) : expectation P (fun _ : X => c) = c.
+  Proof.
+    pose proof (measurable_rind (X := X) ⊤ measurable_top).
+    rewrite <- (const_rind_top c), (expectation_scal c (rind ⊤)),
+      (expectation_rind ⊤ measurable_top), probability_top.
+    ring_paths.
+  Qed.
+
+End Expectation.
+
+(** * 4. The expectation by the law *)
+
+Section Law.
+
+  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (f : X -> R) `{!IsRandomVariable f}.
+
+  (** The law of [f], read in [[0, ∞]], is the image of [pmeasure P]. *)
+  Example pmeasure_law : pmeasure (law P f) = epushforward f (pmeasure P) := idpath.
+
+  Theorem expectation_law (g : R -> R) `{!IsMeasurableMap g}
+    : expectation (law P f) g = expectation P (fun x => g (f x)).
+  Proof. exact (integral_pushforward f (pmeasure P) g). Qed.
+
+  Corollary expectation_by_law : expectation P f = expectation (law P f) idmap.
+  Proof. exact (expectation_law idmap)^. Qed.
+
+  Lemma integrable_law (g : R -> R) `{!IsMeasurableMap g}
+    `{!IsIntegrable (pmeasure P) (fun x => g (f x))}
+    : IsIntegrable (pmeasure (law P f)) g.
+  Proof. exact (integrable_pushforward f (pmeasure P) g). Qed.
+
+  Lemma integrable_of_law (g : R -> R) `{!IsIntegrable (pmeasure (law P f)) g}
+    : IsIntegrable (pmeasure P) (fun x => g (f x)).
+  Proof. exact (integrable_of_pushforward f (pmeasure P) g). Qed.
+
+End Law.
