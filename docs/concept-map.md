@@ -316,6 +316,35 @@ commutative ring unless a row says otherwise.
 | Tensor calculus on `R`ⁿ: higher derivatives as symmetric multilinear maps; the Jacobian and Hessian as tensors; the chain rule as a contraction | absent | Original; needs the arrays row above and section 5's calculus on `R`ⁿ rows (a) to (c) |
 | Reverse-mode automatic differentiation over a small language of tensor expressions, proved to compute the derivative of section 5's calculus on `R`ⁿ rows; the bridge to gradient descent and neural-network layers | absent | Original; needs the tensor calculus row above; Selsam, Liang and Dill, "Developing bug-free machine learning systems with formal mathematics" (Certigrad), ICML 2017, as a reference for the statement |
 
+## 17. Rewriting and the metatheory of dependent type theory (`theories/TypeTheory/`)
+
+Future work. The metatheory of dependent type theory proves
+weakening, substitution, boundary lemmas, and the symmetry and
+transitivity of conversion by induction over the judgments, one case per
+rule, and restates the proofs for each variant of a system. Each node
+below replaces a family of such per-rule proofs by one general theorem.
+Each node is split into sub-nodes before work starts.
+
+| Node | State | Sources |
+| --- | --- | --- |
+| Abstract rewriting: reflexive-transitive and equivalence closures, joinability; the diamond property, local confluence and Newman's lemma; Hindley-Rosen commutation; weak and strong normalisation; Church-Rosser equivalent to confluence; normal forms unique, and convertibility decidable for a confluent normalising decidable relation | absent | Original, following Terese, *Term Rewriting Systems*, chapter 1, Baader and Nipkow, *Term Rewriting and All That*, chapter 2, and Huet, "Confluent reductions" (1980); needs section 3's well-founded relations and section 4's equivalence-relation closure |
+| Functor algebras and initial algebras: Lambek's lemma; the initial algebra of an ω-cocontinuous functor as the colimit of its initial chain (Adámek) | absent | UniMath `CategoryTheory.FunctorAlgebras`, `Chains.Chains`, `Chains.Adamek`, `Chains.OmegaCocontFunctors`; needs section 7's limits and colimits row |
+| Syntax with binding: binding signatures; the syntax of a signature as an initial algebra; substitution as a monoid in presheaves over contexts, or a relative monad on finite sets; renaming and substitution lemmas once per signature; extending a signature extends its syntax | absent | UniMath `SubstitutionSystems` (Ahrens, Matthes and Mörtberg, "From signatures to monads in UniMath", 2019); original, following Fiore, Plotkin and Turi, "Abstract syntax and variable binding" (1999), and Altenkirch, Chapman and Uustalu, "Monads need not be endofunctors" (2015), for the statements; needs the row above and section 7's monad, monoidal and presheaf rows |
+| Models of dependent type theory: categories with families; natural models as representable maps of presheaves; comprehension categories, equivalent to categories with families; Π, Σ, identity types and universes as structure; the presheaf model; morphisms of models; the statement of initiality | absent | Original, following Dybjer, "Internal type theory" (1996), Awodey, "Natural models of homotopy type theory" (2018), and Ahrens, Lumsdaine and Voevodsky, "Categorical structures for type theory in univalent foundations" (2018); UniMath `Bicategories.ComprehensionCat` for comprehension categories; needs section 7's presheaf, Yoneda and slice rows |
+| Gluing and normalisation by evaluation: Artin gluing as a comma category; the scone of a cartesian closed category; the free cartesian closed category on a set of base types; normalisation for the simply typed λ-calculus by gluing along the nerve into presheaves over renamings; then canonicity for a dependent type theory by gluing | absent | Original, following Altenkirch, Hofmann and Streicher, "Categorical reconstruction of a reduction free normalization proof" (1995), Fiore, "Semantic analysis of normalisation by evaluation" (2002), Coquand, "Canonicity and normalization for dependent type theory" (2019), and Kaposi, Huber and Sattler, "Gluing for type theory" (2019); simply typed case first; needs section 7's comma, cartesian closed and presheaf rows, the syntax row, and the models row for the dependent case |
+
+## 18. Computational complexity (`theories/Complexity/`)
+
+Future work. Each node is split into sub-nodes before work starts.
+
+| Node | State | Sources |
+| --- | --- | --- |
+| Asymptotic notation: `O`, `Ω`, `Θ` and `o` for functions `nat -> nat` and `nat -> R` as preorders and equivalences of eventual growth; closure under sums, products, maxima and composition with monotone maps; logarithms below polynomials below exponentials; polynomial bounds closed under composition | absent | Original, following Knuth, "Big Omicron and big Omega and big Theta" (1976), and Graham, Knuth and Patashnik, *Concrete Mathematics*, chapter 9; needs sections 2 and 5 |
+| Recurrences: divide-and-conquer recurrences and the master theorem, the Akra-Bazzi theorem if the analysis allows; linear recurrences by the characteristic polynomial | absent | Original, following Cormen, Leiserson, Rivest and Stein, *Introduction to Algorithms*, chapter 4, Leighton, "Notes on better master theorems for divide-and-conquer recurrences" (1996), and Eberl, "Proving divide and conquer complexities in Isabelle/HOL" (2017), for the statements; needs the row above and section 9's polynomials |
+| Cost semantics and amortisation: the cost monad, a writer monad over `(nat, +, 0)`, and its Kleisli category; costed programs and their bounds; the potential method, amortised cost bounding actual cost for a non-negative potential | absent | Original, following Danielsson, "Lightweight semiformal time complexity analysis for purely functional data structures" (2008), Tarjan, "Amortized computational complexity" (1985), and Niu, Sterling, Grodin and Harper, "A cost-aware logical framework" (2022); needs section 7's monad and Kleisli rows and the first row |
+| Lower bounds by counting: decision trees; comparison sorting needs `⌈log₂ n!⌉` comparisons in the worst case; `log₂ n!` in `Θ(n log n)` | absent | Original, following Knuth, *The Art of Computer Programming*, volume 3, section 5.3.1, and Cormen et al., section 8.1; needs section 4's finite types and permutations and the first row |
+| A reasonable machine model and complexity classes: the weak call-by-value λ-calculus with an invariant cost measure, or Turing machines; polynomial-time computability; polynomial-time reductions closed under composition; P and NP by verifiers; the Cook-Levin theorem as the far target | absent | Original, following Forster, Kunze and Roth, "The weak call-by-value λ-calculus is reasonable for both time and space" (2020), Gäher and Kunze, "Mechanising complexity theory: the Cook-Levin theorem in Coq" (2021), and Balbach, "The Cook-Levin theorem" (2023); needs section 17's abstract rewriting row and the first row |
+
 ## Open foundation gaps, taken after defects and before new nodes
 
 None is open. Closed on 2026-10-18: linarith's layer (open since
