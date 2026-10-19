@@ -464,6 +464,12 @@ Coq-HoTT's law classes. The line counts below are from after that change.
 | FormalML module | Quince file | Upstream lines | Quince lines | Port kind |
 | --- | --- | --- | --- | --- |
 | ProbTheory/RealVectorHilbert (`Rvector_PreHilbert`, `Rvector_lim_complete`, `Rvector_Hilbert`, lines 1-1086 read) | `theories/Topology/Hilbert.v` | 1724 | 138 | reproved (over section 9's `fvec` and section 11's `dot`; the limit coordinatewise from a Cauchy sequence rather than a Cauchy filter; the Hilbert space a class over `IsInnerProduct` and `IsComplete`) |
+| utils/RealAdd (section `power`, lines 1650-2010 read) | `theories/Analysis/RealPower.v` | 7114 | 233 | reproved (over Quince's `Rpower` on the `exp` and `ln` stubs; zero at a non-positive base; monotonicity in the exponent in place of `Rle_power`) |
+| utils/RealAdd (`derivable_pt_lim_power'`, lines 1978-2010 read) | `theories/Analysis/PowerContinuity.v` | 7114 | 66 | reproved (continuity from the ε-δ form through `exp` and `ln`, not derivatives; zero included) |
+| utils/RealAdd (`power_convex`, `power_ineq_convex`, `youngs_ineq`, section `power_minkowski`, lines 2078-2700 read) | `theories/Analysis/Young.v` | 7114 | 202 | reproved (convexity of `exp` and of `x ↦ xᵉ` from tangent lines, `1 + x ≤ exp x` and Bernoulli's inequality, not derivatives; Young through the weighted mean inequality; Minkowski's helper stated with the two norms) |
+| ProbTheory/RandomVariableLpR (`IsLp` and its closure instances, `IsL1_Finite`, lines 1-470 read) | `theories/Measure/LpIntegrable.v` | 4680 | 217 | reproved (over any `[0, ∞]`-valued measure and section 13's integral; `IsLp` a class over the integrability of `power (Rabs f) p`; the norm a real number; no quotient yet) |
+| ProbTheory/RandomVariableLpR (`Minkowski_rv` to `Minkowski`, lines 1060-1190 read) | `theories/Measure/Minkowski.v` | 4680 | 130 | reproved (the bound at `a`, `b` strictly above the norms, so upstream's three zero-norm cases become one limit) |
+| ProbTheory/RandomVariableLpR (`IsLp_down_le`, `IsLp_Finite`, lines 244-435 read) | `theories/Probability/LpRandom.v` | 4680 | 146 | reproved (the bound `1 + power (Rabs f) p`; the monotonicity of the norms in the exponent, by Hölder, is original) |
 
 ## Original
 
@@ -965,3 +971,5 @@ files are original, with Mathlib's statements as the list only.
 | `theories/Probability/EtemadiNonneg.v` | 222 | original over `Probability/EtemadiBounds`, `NullEvents`, `Analysis/Cesaro` and `GeometricInterpolation` (Etemadi's strong law for non-negative pairwise independent identically distributed integrable random variables; Durrett, section 2.4, and Etemadi 1981, for the argument) |
 | `theories/Probability/Etemadi.v` | 163 | original over `Probability/EtemadiNonneg` (Etemadi's strong law: pairwise independent identically distributed integrable random variables, through positive and negative parts; Etemadi 1981 and Durrett, Theorem 2.4.1, for the statement) |
 | `theories/Statistics/LinearRegression.v` | 204 | original over section 11's `LinearMap`, `LeastSquares` and `Symmetric` (the OLS estimate and hat matrix for a given inverse of the Gram matrix, over any commutative ring; textbook statements, shapes from Mathlib `Matrix.transpose_mul_mulVec_eq_iff`, `Matrix.transpose_nonsing_inv`); the definitions compute, checked over the two-element field |
+
+| `theories/Measure/Holder.v` | 150 | original over `Measure/LpIntegrable` and `Analysis/Young` (Hölder's inequality for conjugate exponents: the product integrable and `∫ Rabs (f g) ≤ ‖f‖ₚ ‖g‖_q`, through Young's inequality at every scaling, so a zero norm needs no almost-everywhere argument; under `ExcludedMiddle`; Folland, *Real Analysis*, Theorem 6.2, for the statement) |
