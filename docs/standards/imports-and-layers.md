@@ -49,7 +49,7 @@ except `StatsBook/`.
 | `NumberTheory/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/`, `NumberTheory/` |
 | `LinearAlgebra/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Algebra/`, `LinearAlgebra/` |
 | `Topology/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Categories/`, `Topology/` |
-| `Measure/` | HoTT, `Hierarchy/`, `Reals/`, `Analysis/`, `Topology/`, `Measure/` |
+| `Measure/` | HoTT, `Hierarchy/`, `Reals/`, `Analysis/`, `Algebra/`, `Topology/`, `Measure/` |
 | `Probability/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Measure/`, `Probability/` |
 | `Statistics/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Probability/`, `Statistics/` |
 | `Optimization/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Optimization/` |
@@ -72,6 +72,11 @@ vectors, finite sums and linear maps are section 9's `fvec`, section
 are section 9's modules, for `R`ⁿ as a Hilbert space over section 11's
 dot product, and for section 4's finite sums of vectors. None of the
 three imports `Topology/`, so this makes no cycle.
+
+`Measure/` may import `Algebra/` (since 2026-10-19) so that the space
+`Lᵖ`, which it builds over any measure, is one of section 9's modules
+and `L²` one of section 12's Hilbert spaces. `Algebra/` imports no
+measure theory, so this makes no cycle.
 
 `Analysis/`, and every layer that may import `Analysis/` (`Topology/`,
 `Measure/`, `Probability/`, `Statistics/`, `Optimization/`, `MDP/`,

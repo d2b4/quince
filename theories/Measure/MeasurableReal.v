@@ -139,34 +139,36 @@ Section Real.
       intros x le. exact (Rlt_not_le _ _ l le).
   Qed.
 
-  Definition measurable_real_continuous (f : X -> R) `{!IsMeasurableMap f} (g : R -> R)
-    `{!IsContinuous g} : IsMeasurableMap (fun x => g (f x))
-    := @measurable_compose X R R _ _ _ f g _ (borel_continuous_R g).
-
-  Example measurable_real_continuous_at (f : X -> R) `{!IsMeasurableMap f} (g : R -> R)
-    `{!IsContinuous g} (V : R -> HProp) (mV : is_measurable V)
-    : measurable_real_continuous f g V mV
-      = measurable_preimage (f := f) _ (borel_continuous_R g V mV) := idpath.
+  (** By closed preimages of rays: [borel_continuous_R] puts its target's Borel sets a
+      universe above its source's, so composites with it cannot share [f]'s universes.
+      The instances below keep the priority they had before this proof used LEM. *)
+  Lemma measurable_real_continuous (f : X -> R) `{!IsMeasurableMap f} (g : R -> R)
+    `{!IsContinuous g} : IsMeasurableMap (fun x => g (f x)).
+  Proof.
+    apply measurable_real_of_le. intros t.
+    exact (measurable_preimage (f := f) (preimage g (ray_le t))
+             (borel_closed _ (@continuous_preimage R R open_R open_R g _ _ (closed_ray_le t)))).
+  Defined.
 
   Lemma iscontinuous_of_pt (g : R -> R) (h : forall x, continuity_pt g x) : IsContinuous g.
   Proof. exact (fst (continuity_iff g) h). Qed.
 
   Global Instance measurable_real_scal (c : R) (f : X -> R) `{!IsMeasurableMap f}
-    : IsMeasurableMap (fun x => c * f x).
+    : IsMeasurableMap (fun x => c * f x) | 2.
   Proof.
     refine (@measurable_real_continuous f _ (fun y => c * y) _).
     exact (iscontinuous_of_pt _ (fun x0 => continuity_pt_scal c _ x0 (continuity_pt_id x0))).
   Defined.
 
   Global Instance measurable_real_opp (f : X -> R) `{!IsMeasurableMap f}
-    : IsMeasurableMap (fun x => - f x).
+    : IsMeasurableMap (fun x => - f x) | 2.
   Proof.
     refine (@measurable_real_continuous f _ (fun y => - y) _).
     exact (iscontinuous_of_pt _ (fun x0 => continuity_pt_opp _ x0 (continuity_pt_id x0))).
   Defined.
 
   Global Instance measurable_real_square (f : X -> R) `{!IsMeasurableMap f}
-    : IsMeasurableMap (fun x => f x * f x).
+    : IsMeasurableMap (fun x => f x * f x) | 2.
   Proof.
     refine (@measurable_real_continuous f _ (fun y => y * y) _).
     exact (iscontinuous_of_pt _ (fun x0 => continuity_pt_mult _ _ x0 (continuity_pt_id x0)

@@ -56,4 +56,5 @@ maintain status columns.
   when section 6's conditional expectation, which inherits the
   hypothesis through `Topology/OrthoProjection`, is built.
   `Measure/LpSpaceComplete` (2026-10-19) takes the same hypothesis to
-  pick representatives of a Cauchy sequence in `Lp` and `Linf`.
+  pick representatives of a Cauchy sequence in `Lp` and `Linf`, and
+  `Measure/L2Hilbert` inherits it for `L²` complete.
