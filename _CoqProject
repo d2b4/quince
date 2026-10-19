@@ -604,6 +604,8 @@ theories/Measure/IntegralAdditive.v
 theories/Measure/IntegralScaling.v
 theories/Measure/Integrable.v
 theories/Measure/IntegralLinear.v
+theories/Measure/ExtendedLimits.v
+theories/Measure/DominatedConvergence.v
 theories/Probability/ProbabilityMeasure.v
 theories/Probability/RandomVariable.v
 theories/Probability/DistributionFunction.v
