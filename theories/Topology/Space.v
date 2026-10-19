@@ -125,7 +125,7 @@ Section Laws.
       subset which is a neighbourhood of each of its points is open
       would need the union of the opens inside it, a family indexed by
       subsets and so one universe up; upstream's [neighborhood_isOpen]
-      has it by resizing. *)
+      has it by resizing, and Interior proves it under [PropResizing]. *)
 
   Theorem open_of_cover (U : X -> HProp) {I : Type} (V : I -> X -> HProp)
     (oV : forall i, is_open (V i)) (sV : forall i, subset (V i) U)

@@ -8,7 +8,7 @@
     map out of a metric space is continuous as soon as it is continuous
     at every point, the converse of FilterLimit's
     [continuous_at_of_continuous], which for a general topology needs
-    resizing.
+    resizing (Interior).
 
     Original over Metric and FilterLimit; textbook statements (Munkres,
     Topology, sections 18 and 21), with Mathlib's
