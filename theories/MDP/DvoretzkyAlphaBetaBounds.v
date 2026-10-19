@@ -1,0 +1,166 @@
+(** Dvoretzky's theorem with step sizes when the sums [Σ βₙ²] are
+    bounded almost surely, or their tails from some [N] on are. In
+    either case [Σ E βₙ²] converges and [MDP/DvoretzkyAlphaBeta]
+    applies: with the clamp [b] of [βₙ] to [[0, 1]], equal to it almost
+    surely, [Σ_{n<N} E βₙ² = E Σ_{n<N} bₙ²], at most the almost-sure
+    bound; a tail bound [ε] from [N] on gives the bound [N + ε], as
+    [βₙ² ≤ 1]. Examples: none; no definitions.
+
+    Re-proved from FormalML QLearn/Dvoretzky
+    ([Dvoretzky_converge_W_alpha_beta_uniform],
+    [Lim_seq_sum_nneg_bounded_ex_series],
+    [Dvoretzky_converge_W_alpha_beta]; lines 3750-4167 read; Koundinya
+    Vajjha, Avraham Shinnar, Barry Trager, Vasily Pestun, Nathan
+    Fulton; IBM's FormalML project).
+    Changes: the bounds on the partial sums of [Σ βₙ²] rather than on
+    its limit, the uniform one on the tails from one [N]; the
+    almost-sure bound derived from the uniform one rather than the
+    converse; the unused hypotheses [Σ βₙ = ∞] and [Σ βₙ² < ∞] almost
+    surely dropped; the convergence of [Σ E βₙ²] from bounded partial
+    sums ([Probability/NullEvents]).
+
+    Contents:
+    1. The sums of the expectations
+    2. Dvoretzky's theorem with bounded sums of squares
+
+    Layer: MDP.
+    Dependencies: DvoretzkyAlphaBeta, DvoretzkyL2; Probability NoiseMoment,
+    NullEvents, Filtration, LebesgueExpectation, ProbabilityMeasure;
+    Measure CondExpPos, CondExpL2, L2Hilbert, LpSpace, LpIntegrable,
+    LpSums, AELimit, ExtendedToReal, IntegralAE, IntegralAdditive,
+    IntegralLinear, IntegralScaling, Integrable, Integral, AlmostEverywhere,
+    MeasurableReal, ExtendedSeries, ExtendedReal, Measure, Borel,
+    MeasurableMap, SigmaAlgebra; Analysis SquareSums, InfiniteProduct,
+    ProductDivergent, Series, Sequences; Numbers Linarith; Reals Axioms,
+    Ring, Order, Inequalities, Abs, MinMax; Hierarchy Operations,
+    Notations, Orders, OrderedRing, HPropLattice, RangeSum; HoTT Basics,
+    Types, Truncations, ExcludedMiddle, Projective, Quotient,
+    Spaces.Nat.
+
+    License: Apache-2.0; adapted from FormalML, notice in
+    docs/sources/licenses/FormalML.md. *)
+
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Colimits.Quotient
+  Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPropLattice RangeSum.
+From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax.
+From Quince.Numbers Require Import Linarith.
+From Quince.Analysis Require Import Sequences Series InfiniteProduct ProductDivergent SquareSums.
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure
+  MeasurableReal AlmostEverywhere Integral Integrable IntegralScaling IntegralLinear IntegralAE IntegralAdditive
+  ExtendedToReal LpSums AELimit LpIntegrable LpSpace L2Hilbert CondExpL2 CondExpPos.
+From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Filtration NullEvents
+  NoiseMoment.
+From Quince.MDP Require Import DvoretzkyL2 DvoretzkyAlphaBeta.
+
+Local Open Scope hierarchy_scope.
+
+#[local] Existing Instance measurable_R.
+
+Section Bounds.
+  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
+    (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
+  Context (W w alpha beta : nat -> X -> R) `{hw : forall n, IsLp (pmeasure P) 2 (w n)}
+    (mW : IsAdapted F W) (ma : IsAdapted F alpha) (mb : IsAdapted F beta)
+    (ha0 : forall n, ae (pmeasure P) (fun x => 0 ≤ alpha n x))
+    (ha1 : forall n, ae (pmeasure P) (fun x => alpha n x ≤ 1))
+    (hb0 : forall n, ae (pmeasure P) (fun x => 0 ≤ beta n x))
+    (hb1 : forall n, ae (pmeasure P) (fun x => beta n x ≤ 1))
+    (hce : forall n, cond_exp (pmeasure P) (F n) (filtration_sigma n) (filtration_sub n)
+                       (l2_class (pmeasure P) (w n)) = zero_l2 (pmeasure P))
+    (c : nonneg_real)
+    (hv : forall n, {g : X -> ennreal
+                     & prod (is_cond_exp_pos (pmeasure P) (F n) (fun x => of_real (w n x * w n x)) g)
+                         (ae (pmeasure P) (fun x => g x ≤ inl c))})
+    (ha : ae (pmeasure P) (fun x => cv_infty (sum_range (fun n => alpha n x))))
+    (hrec : forall n x, W (S n) x = (1 - alpha n x) * W n x + w n x * beta n x).
+
+
+  Local Notation clamp_ae := (clamp_ae P beta hb0 hb1).
+  Local Notation measurable_clamp := (measurable_clamp F beta mb).
+
+  (** * 1. The sums of the expectations *)
+
+  Local Notation sq n x := (unit_clamp (beta n x) * unit_clamp (beta n x)).
+
+  Local Instance integrable_clamp_square (n : nat) : IsIntegrable (pmeasure P) (fun x => sq n x).
+  Proof.
+    pose proof (measurable_of_sub (F n) (filtration_sub n) _ (measurable_clamp n)).
+    exact (integrable_square_bounded P _ (fun x => unit_clamp_abs _)).
+  Qed.
+
+  Lemma clamp_square_sum (N : nat)
+    : {i : IsIntegrable (pmeasure P) (fun x => sum_range (fun n => sq n x) N)
+       & expectation P (fun x => sum_range (fun n => sq n x) N)
+         = sum_range (fun n => expectation P (fun x => beta n x * beta n x)) N}.
+  Proof.
+    induction N as [| N [i e]].
+    - exists (integrable_zero (pmeasure P)). exact (expectation_const P 0).
+    - exists (integrable_plus (pmeasure P) _ _).
+      change (integral (pmeasure P) (fun x => sum_range (fun n => sq n x) N + sq N x)
+              = sum_range (fun n => expectation P (fun x => beta n x * beta n x)) N
+                + expectation P (fun x => beta N x * beta N x)).
+      rewrite (integral_plus (pmeasure P) _ _). unfold expectation in e. rewrite e. apply ap.
+      exact (integral_ae_eq (pmeasure P) _ _
+               (ae_mono (pmeasure P) _ _ (fun x e => ap (fun t => t * t) e) (clamp_ae N))).
+  Qed.
+
+  Lemma expectation_square_nonneg (n : nat) : 0 ≤ expectation P (fun x => beta n x * beta n x).
+  Proof. exact (integral_nonneg (pmeasure P) _ (fun x => Rle_0_sqr _)). Qed.
+
+  (** * 2. Dvoretzky's theorem with bounded sums of squares *)
+
+  (** With [Σ βₙ²] bounded almost surely. *)
+  Theorem dvoretzky_alpha_beta (A : R)
+    (hA : ae (pmeasure P) (fun x => forall N, sum_range (fun n => beta n x * beta n x) N ≤ A))
+    : ae (pmeasure P) (fun x => Un_cv (fun n => W n x) 0).
+  Proof.
+    set (A' := Rmax A 0). pose proof (Rmax_r A 0 : 0 ≤ A') as hA'.
+    assert (hb : forall N, sum_range (fun n => expectation P (fun x => beta n x * beta n x)) N ≤ A').
+    { intros N. destruct (clamp_square_sum N) as [i e]. rewrite <- e.
+      assert (h0 : forall x, 0 ≤ sum_range (fun n => sq n x) N)
+        by exact (fun x => sum_range_nonneg _ N (fun n _ => Rle_0_sqr _)).
+      unfold expectation. rewrite (integral_nonneg_eq _ _ h0).
+      pose proof (@integrable_finite _ _ X _ (pmeasure P) _ (integrable_const P A')) as fin.
+      rewrite (lintegral_ext _ _ (fun _ => of_real A') (fun x => ap of_real (Rabs_pos_eq _ hA'))) in fin.
+      refine (Rle_trans _ _ _ (to_real_mono _ _ (lintegral_ae_le (pmeasure P) _ _ _) fin) _).
+      - refine (ae_mono (pmeasure P) _ _ (fun x v => of_real_mono _ _ hA' _)
+                  (ae_and (pmeasure P) _ _ hA (ae_countable (pmeasure P) _ clamp_ae))).
+        cbn in v. destruct v as [w1 w2].
+        rewrite (path_forall _ _ (fun n => ap (fun t => t * t) (w2 n))).
+        exact (Rle_trans _ _ _ (w1 N) (Rmax_l A 0)).
+      - rewrite <- (integral_nonneg_eq (pmeasure P) (fun _ => A') (fun _ => hA')).
+        exact (Rle_rewrite_l (expectation_const P A')^ (Rle_refl _)). }
+    destruct (summable_bounded _ expectation_square_nonneg A' hb) as [lb hsb].
+    exact (dvoretzky_alpha_beta_sum P F W w alpha beta mW ma mb ha0 ha1 hb0 hb1 hce c hv ha hrec lb hsb).
+  Qed.
+
+  (** With the tails of [Σ βₙ²] from [N] on bounded almost surely. *)
+  Theorem dvoretzky_alpha_beta_uniform (eps : R) (N : nat)
+    (hT : ae (pmeasure P) (fun x => forall M, sum_range (fun k => beta (N + k)%nat x * beta (N + k)%nat x) M
+                                              ≤ eps))
+    : ae (pmeasure P) (fun x => Un_cv (fun n => W n x) 0).
+  Proof.
+    refine (dvoretzky_alpha_beta (sum_range (fun _ => 1) N + eps) _).
+    refine (ae_mono (pmeasure P) _ _ (fun x v => _)
+              (ae_and (pmeasure P) _ _ hT (ae_and (pmeasure P) _ _ (ae_countable (pmeasure P) _ hb0)
+                                              (ae_countable (pmeasure P) _ hb1)))).
+    cbn in v. destruct v as [t [b0 b1]]. intros K.
+    set (g := fun n => beta n x * beta n x).
+    assert (g0 : forall n, 0 ≤ g n) by exact (fun n => Rle_0_sqr _).
+    assert (g1 : forall n, g n ≤ 1).
+    { intros n. unfold g. pose proof (b0 n). pose proof (b1 n).
+      refine (Rle_trans _ _ _ (Rmult_le_compat_nonneg _ _ _ _ (b0 n) (b0 n) (b1 n) (b1 n)) _).
+      rewrite Rmult_1_l. exact (Rle_refl _). }
+    pose proof (sum_range_split g K N) as e1. pose proof (sum_range_split g N K) as e2.
+    rewrite (nat_add_comm K N) in e1.
+    pose proof (sum_range_nonneg (fun i => g (K + i)%nat) N (fun i _ => g0 _)).
+    pose proof (sum_range_le g (fun _ => 1) N (fun i _ => g1 i)).
+    assert (tK : sum_range (fun i => g (N + i)%nat) K ≤ eps) by exact (t K).
+    change (sum_range g K ≤ sum_range (fun _ => 1) N + eps).
+    refine (Rle_trans _ (sum_range g N + sum_range (fun i => g (N + i)%nat) K) _ _ _).
+    - rewrite <- e2, e1. linarith.
+    - linarith.
+  Qed.
+End Bounds.
