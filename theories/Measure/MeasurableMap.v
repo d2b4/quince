@@ -4,7 +4,8 @@
     map out of a discrete σ-algebra. The subsets of [Y] whose preimage
     under [f : X -> Y] is measurable form a σ-algebra, the image of the
     σ-algebra of [X]; so a map into a generated σ-algebra is measurable
-    as soon as the preimage of each generator is measurable.
+    as soon as the preimage of each generator is measurable. Over a
+    σ-algebra on [X], being a measurable map is a proposition.
 
     Original; Folland, *Real Analysis*, section 2.1 (measurable maps and
     proposition 2.1), for the statements.
@@ -42,6 +43,11 @@ Section Maps.
     `{!IsMeasurableMap g}
     : IsMeasurableMap (g o f)
     := fun W mW => measurable_preimage (f := f) _ (measurable_preimage (f := g) W mW).
+
+  (** Over a σ-algebra on [X], being measurable is a proposition. *)
+  Global Instance ishprop_ismeasurablemap `{Funext} `{!IsSigmaAlgebra X} (f : X -> Y)
+    : IsHProp (IsMeasurableMap f).
+  Proof. unfold IsMeasurableMap. exact _. Defined.
 
 End Maps.
 

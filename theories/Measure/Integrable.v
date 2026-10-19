@@ -6,6 +6,7 @@
     two, so both are finite exactly when [f] is integrable. Sums,
     multiples, negatives and absolute values of integrable functions are
     integrable, and so is a measurable function dominated by one.
+    Being integrable is a proposition.
     Linearity and monotonicity are in IntegralLinear.
 
     Original; Folland, *Real Analysis*, section 2.3 (the definition of
@@ -84,6 +85,9 @@ Section Integrable.
   Class IsIntegrable (f : X -> R) := {
     integrable_measurable :: IsMeasurableMap f ;
     integrable_finite : lintegral mu (fun x => of_real (Rabs (f x))) <> infty }.
+
+  Global Instance ishprop_isintegrable (f : X -> R) : IsHProp (IsIntegrable f).
+  Proof. exact (istrunc_equiv_istrunc _ (ltac:(issig) : _ <~> IsIntegrable f)). Defined.
 
   Lemma integrable_pos (f : X -> R) `{!IsIntegrable f}
     : lintegral mu (fun x => of_real (f x)) <> infty.

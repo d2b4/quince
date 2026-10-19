@@ -55,18 +55,5 @@ maintain status columns.
   sets of shrinking diameter would give it without choice; consider it
   when section 6's conditional expectation, which inherits the
   hypothesis through `Topology/OrthoProjection`, is built.
-- 2026-10-19: `IsComplete (lp_dist mu p hp)` and `IsComplete linf_dist`
-  for the quotients of `Measure/LpSpace` and `LinfSpace` are not proved.
-  `Measure/LpComplete` and `LinfComplete` give the limit of a Cauchy
-  sequence of functions, and countable choice (`HasTrChoice 0 nat`)
-  lifts a Cauchy sequence of classes to representatives, but the limit
-  of the representatives cannot be put in the sequence's own `Lp` type:
-  `islp_abs`, `islp_plus` and the lemmas built on them return `IsLp` at
-  a higher universe than their arguments (a recursion `LpFun -> LpFun`
-  through `lpf_plus` fails the same way), and rebuilding the `IsLp`
-  record from its fields does not lower it. `IsMeasurableMap` and
-  `IsIntegrable` alone do not raise (checked by closing
-  `{f & IsMeasurableMap f}` and `{f & IsIntegrable mu f}` under sums),
-  so the raise is in how `LpIntegrable`'s instances build the record.
-  Fix it there, then state the two quotients complete; `Lᵖ` (b), `L²` a
-  Hilbert space, waits on it.
+  `Measure/LpSpaceComplete` (2026-10-19) takes the same hypothesis to
+  pick representatives of a Cauchy sequence in `Lp` and `Linf`.

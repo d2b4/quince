@@ -2,7 +2,7 @@
     [t], [above f t] is the measurable set where [t < |f|]; [t] is an
     essential bound ([ess_bound f t]) when [0 ≤ t] and that set is null,
     that is, when [|f| ≤ t] almost everywhere. [f] is in [L∞]
-    ([IsLinf]) when it has an essential bound, and [linf_norm f], its
+    ([IsLinf], a proposition) when it has an essential bound, and [linf_norm f], its
     essential supremum, is the greatest lower bound of its essential
     bounds, taken from the completeness axiom. The infimum is itself an
     essential bound: the set where [|f|] exceeds it is the union of the
@@ -100,6 +100,9 @@ Section EssentialSup.
   Class IsLinf (f : X -> R) := {
     linf_measurable :: IsMeasurableMap f ;
     linf_bounded : merely {t : R & ess_bound f t} }.
+
+  Global Instance ishprop_islinf (f : X -> R) : IsHProp (IsLinf f).
+  Proof. exact (istrunc_equiv_istrunc _ (ltac:(issig) : _ <~> IsLinf f)). Defined.
 
   (** * 2. The essential supremum *)
 

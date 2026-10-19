@@ -1,6 +1,6 @@
 (** [Lᵖ] functions and their norms. For a measure [mu] and an
     exponent [p], a measurable [f : X -> R] is in [Lᵖ] ([IsLp]) when
-    [|f|ᵖ] is integrable; [lp_integral p f] is [∫ |f|ᵖ] and
+    [|f|ᵖ] is integrable, a proposition; [lp_integral p f] is [∫ |f|ᵖ] and
     [lp_norm p f] its [p]-th root. [Lᵖ] contains [0] and is closed under
     negation, absolute value and scaling, and for [1 ≤ p] under sums,
     since [|f + g|ᵖ ≤ 2ᵖ (|f|ᵖ + |g|ᵖ)]. The norm is absolutely
@@ -74,6 +74,9 @@ Section Lp.
   Class IsLp (p : R) (f : X -> R) := {
     lp_measurable :: IsMeasurableMap f ;
     lp_integrable :: IsIntegrable mu (fun x => power (Rabs (f x)) p) }.
+
+  Global Instance ishprop_islp (p : R) (f : X -> R) : IsHProp (IsLp p f).
+  Proof. exact (istrunc_equiv_istrunc _ (ltac:(issig) : _ <~> IsLp p f)). Defined.
 
   Global Instance islp_zero (p : R) : IsLp p (fun _ => 0).
   Proof.
