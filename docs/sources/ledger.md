@@ -559,7 +559,11 @@ statements. `Analysis/ImproperAlgebra.v` and `Probability/DiffEntropy.v`
 Information Theory*, chapter 8, as a statement list only. `Analysis/ImproperSubstitution.v`, `GaussianTail.v` and
 `Probability/NormalDensity.v`, `NormalEntropy.v` (2026-10-18) are
 original, with the same statement list for the normal entropy. `Probability/DensityKL.v` (2026-10-18) is original, with the same
-statement list. `Analysis/` (2026-10-17) stubs the exponential and the
+statement list. `Probability/FiniteSelection.v`, `Independence.v`,
+`IndependentComplements.v`, `UnionBound.v` and `BorelCantelli.v`
+(2026-10-18) are original, with Durrett, *Probability: Theory and
+Examples*, sections 1.1, 2.1 and 2.3, as a statement list only;
+FormalML was not read. `Analysis/` (2026-10-17) stubs the exponential and the
 logarithm with six axioms, the textbook properties from which Rocq
 Stdlib's Exp_prop.v, Rpower.v and R_sqrt.v derive the identities the
 statistics line uses; the lemma names follow Stdlib's, nothing is
@@ -865,4 +869,9 @@ files are original, with Mathlib's statements as the list only.
 | `theories/Probability/ProbabilityMeasure.v` | 172 | original over `Measure/FiniteMeasure` and `MeasureMonotone` (`IsProbabilityMeasure` refining `IsFiniteMeasure`, the record `ProbabilitySpace`; bound by one, complement, union bound under Univalence and `ExcludedMiddle`; normalisation of a finite measure; the Dirac measure under Funext and `ExcludedMiddle`; Folland, sections 1.3 and 10.1) |
 | `theories/Probability/RandomVariable.v` | 89 | original over `Measure/Borel` and `Pushforward` (`IsRandomVariable` as a measurable map into the Borel reals, the events `f ≤ t` measurable under `ExcludedMiddle`, the law a probability measure, constants and Borel functions of random variables; Folland, sections 2.1 and 10.1) |
 | `theories/Probability/DistributionFunction.v` | 124 | original over `Measure/MeasureContinuity` (the distribution function of a Borel probability measure on `R`: in `[0, 1]`, monotone, right-continuous along `t + 1 / (n + 1)`, limits `0` and `1` along `-n` and `n`, under Univalence and `ExcludedMiddle`; Folland, sections 1.5 and 10.1) |
+| `theories/Probability/FiniteSelection.v` | 184 | original over `Hierarchy/HPropLattice` and `Subsets` (finite selections of a sequence of events by a Boolean mask below `N`: their meet and the product of their weights, dropping one index, empty selections, measurability under `ExcludedMiddle`) |
+| `theories/Probability/Independence.v` | 162 | original over `Probability/FiniteSelection` and `RandomVariable` (independent events, mutual independence of a sequence as every finite selection multiplying, independent random variables and sequences of them; symmetry, the complement of one of two independent events, mutual gives pairwise, rays of independent random variables, under Univalence and `ExcludedMiddle`; Durrett, *Probability: Theory and Examples*, section 2.1) |
+| `theories/Probability/IndependentComplements.v` | 207 | original over `Probability/Independence` (mutual independence survives shifting the sequence and replacing any one event, so all events, by its complement; the meet of a block of complements has probability `∏ (1 - P Uₖ)`, under Univalence and `ExcludedMiddle`; Durrett, section 2.1) |
+| `theories/Probability/UnionBound.v` | 114 | original over `Measure/MeasureContinuity` (tails of finite sums; finite unions `U 0 ⊔ ... ⊔ U n` bounded by the partial sums; countable subadditivity `P (⋃ Uₙ) ≤ Σ P Uₙ` for a convergent series, by continuity from below, under Univalence and `ExcludedMiddle`; Durrett, section 1.1) |
+| `theories/Probability/BorelCantelli.v` | 196 | original over `Probability/UnionBound` and `IndependentComplements` (the event `limsup Uₙ`; the first Borel-Cantelli lemma, `Σ P Uₙ` convergent gives `P (limsup Uₙ) = 0`; the second, mutually independent with unbounded partial sums gives `P (limsup Uₙ) = 1`, through `∏ (1 - pₖ) (1 + Σ pₖ) ≤ 1` in place of the exponential bound; under Univalence and `ExcludedMiddle`; Durrett, section 2.3) |
 | `theories/Statistics/LinearRegression.v` | 204 | original over section 11's `LinearMap`, `LeastSquares` and `Symmetric` (the OLS estimate and hat matrix for a given inverse of the Gram matrix, over any commutative ring; textbook statements, shapes from Mathlib `Matrix.transpose_mul_mulVec_eq_iff`, `Matrix.transpose_nonsing_inv`); the definitions compute, checked over the two-element field |
