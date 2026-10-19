@@ -444,6 +444,27 @@ each gaining a `Local Open Scope hierarchy_scope` line; `Reals/Axioms`
 states its eight ring laws as plain universal statements instead of
 Coq-HoTT's law classes. The line counts below are from after that change.
 
+## FormalML
+
+- Upstream: <https://github.com/IBM/FormalML>
+- License: Apache-2.0, stated in the README and `LICENSE.txt`, read
+  2026-10-18; the text is kept verbatim in
+  `docs/sources/licenses/FormalML.md`. FormalML ships no `NOTICE` file.
+  Derived files stay under Apache-2.0, each header naming the notice and
+  carrying a `Changes:` line (licensing.md).
+- Excluded: the files under `rocq/CertRL/LM/` (`hilbert`,
+  `linear_map`, `continuous_linear_map`, `fixed_point`, `lax_milgram`
+  and their helpers) carry the Elfic library's LGPL-3 headers (Boldo,
+  Clément, Faissole, Martin, Mayero). LGPL-3 is not on the allow-list,
+  so they are not ported; the concept-map rows that named them are
+  original, from textbook statement lists.
+- Commit the first port read from: `8ee433dc802fca35f6bceb6dacb69d3c1315e886`
+  (2026-09-29).
+
+| FormalML module | Quince file | Upstream lines | Quince lines | Port kind |
+| --- | --- | --- | --- | --- |
+| ProbTheory/RealVectorHilbert (`Rvector_PreHilbert`, `Rvector_lim_complete`, `Rvector_Hilbert`, lines 1-1086 read) | `theories/Topology/Hilbert.v` | 1724 | 138 | reproved (over section 9's `fvec` and section 11's `dot`; the limit coordinatewise from a Cauchy sequence rather than a Cauchy filter; the Hilbert space a class over `IsInnerProduct` and `IsComplete`) |
+
 ## Original
 
 No upstream proof. `Reals/Axioms.v` follows the shape of Rocq Stdlib's
@@ -852,6 +873,8 @@ files are original, with Mathlib's statements as the list only.
 | `theories/Topology/TopUnivalent.v` | 112 | original over `Topology/CategoryTop` and Categories/Univalent (under Univalence a homeomorphism gives a path of spaces on sets along which transport is the homeomorphism, so isomorphisms out of a space are a retract of based paths and `top_precategory` is univalent; paths are homeomorphisms; the structure identity principle of the HoTT Book, section 9.8) |
 | `theories/Topology/Interior.v` | 206 | original over `Topology/Space` and `FilterLimit`, with Coq-HoTT's `PropResizing` as a hypothesis (subsets resized into a lower universe, so the opens inside a subset form a family in its own universe; the interior open and greatest, a neighbourhood of each of its points open, continuity from continuity at every point, the metric cases recovered; UniMath `Topology.Topology` `neighborhood_isOpen` at commit `5ed6c6b7` and Munkres, *Topology*, sections 13, 17 and 18, for the statements) |
 | `theories/Topology/Hausdorff.v` | 205 | original over `Topology/Interior`, `Compact` and `ContinuousMap`, with Coq-HoTT's `PropResizing` as a hypothesis (opens with a property indexed by resized subsets; compact subsets and points of a Hausdorff space closed, `MetricCompact` `compact_closed` recovered; under `ExcludedMiddle` a continuous bijection from a compact space onto a Hausdorff space a homeomorphism; Munkres, *Topology*, sections 17 and 26, for the statements) |
+| `theories/Topology/InnerProduct.v` | 142 | original over section 9's `Algebra/Module` (the property class `IsInnerProduct` over an explicit real inner product, a refinement of `IsLeftModule`; linearity on the right, Cauchy-Schwarz in squared form, the reals by multiplication; Kreyszig, *Introductory Functional Analysis with Applications*, sections 3.1 and 3.2, for the statements; FormalML `CertRL/LM/hilbert` not used, being LGPL-3) |
+| `theories/Topology/InnerNorm.v` | 179 | original over `Topology/InnerProduct`, `Metric` and section 5's `sqrt` (the norm, its homogeneity, `|ip u v| ≤ ‖u‖ ‖v‖`, the triangle inequality and finite sums, the induced metric `IsMetric`, `Rdist` on the reals; Kreyszig, section 3.1, for the statements) |
 | `theories/Measure/SigmaAlgebra.v` | 173 | original over `Hierarchy/Subsets` (the operation class `Measurable` and the property class `IsSigmaAlgebra`, the empty subset, complements given as any subset with the complement's members so that the class needs no Funext, and unions of sequences; the record `MeasurableSpace`; the whole space, complements, binary unions as unions of `seq_two`; countable and binary intersections and differences under `ExcludedMiddle`; the discrete σ-algebra; Folland, *Real Analysis*, section 1.2) |
 | `theories/Measure/SigmaGenerated.v` | 84 | original over `Measure/SigmaAlgebra` (the generated σ-algebra as membership in every σ-algebra of the universe below that contains the family, so one universe up and without resizing; a σ-algebra under Funext, containing the family, least, monotone; Folland, section 1.2) |
 | `theories/Measure/MeasurableMap.v` | 88 | original over `Measure/SigmaGenerated` (`IsMeasurableMap` by preimages; identities, composites, maps out of a discrete σ-algebra; the image σ-algebra; a map into a generated σ-algebra measurable when the generators' preimages are; Folland, section 2.1, proposition 2.1) |

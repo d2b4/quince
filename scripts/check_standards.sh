@@ -94,7 +94,7 @@ done
 [ -f theories/StatsBook/LICENSE ] || report "theories/StatsBook/LICENSE is missing"
 
 # Every upstream license notice referenced from headers exists.
-for n in UniMath Coq-HoTT StatProofBook CC-BY-SA-4.0; do
+for n in UniMath Coq-HoTT StatProofBook CC-BY-SA-4.0 FormalML; do
     ls docs/sources/licenses/"$n".* >/dev/null 2>&1 || report "docs/sources/licenses/$n.* is missing"
 done
 
@@ -113,7 +113,7 @@ declare -A LAYER_IMPORTS=(
     [Algebra]="Combinatorics Numbers"
     [NumberTheory]="Combinatorics Numbers Algebra"
     [LinearAlgebra]="Combinatorics Reals Algebra"
-    [Topology]="Reals Analysis Categories"
+    [Topology]="Combinatorics Reals Analysis Algebra LinearAlgebra Categories"
     [Measure]="Reals Analysis Topology"
     [Probability]="Combinatorics Reals Analysis Measure"
     [Statistics]="Combinatorics Reals Analysis Algebra LinearAlgebra Probability"

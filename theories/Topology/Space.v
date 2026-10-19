@@ -80,6 +80,16 @@ Fixpoint meet_fin {X : Type} (n : nat) : (Fin n -> X -> HProp) -> X -> HProp
 Example meet_fin_two {X : Type} (U : Fin 2 -> X -> HProp)
   : meet_fin 2 U = (⊤ ⊓ U (inl (inr tt))) ⊓ U (inr tt) := idpath.
 
+Lemma meet_fin_proj {X : Type} (n : nat) (U : Fin n -> X -> HProp) (x : X) (m : meet_fin n U x)
+  (i : Fin n)
+  : U i x.
+Proof.
+  induction n as [| n IH]; [destruct i |].
+  destruct i as [i | []].
+  - exact (IH (fun j => U (inl j)) (fst m) i).
+  - exact (snd m).
+Qed.
+
 Section Laws.
 
   Context {X : Type} `{IsTopology X}.

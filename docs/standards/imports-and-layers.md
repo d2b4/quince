@@ -48,7 +48,7 @@ except `StatsBook/`.
 | `Algebra/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/` |
 | `NumberTheory/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/`, `NumberTheory/` |
 | `LinearAlgebra/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Algebra/`, `LinearAlgebra/` |
-| `Topology/` | HoTT, `Hierarchy/`, `Reals/`, `Analysis/`, `Categories/`, `Topology/` |
+| `Topology/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Categories/`, `Topology/` |
 | `Measure/` | HoTT, `Hierarchy/`, `Reals/`, `Analysis/`, `Topology/`, `Measure/` |
 | `Probability/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Measure/`, `Probability/` |
 | `Statistics/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Probability/`, `Statistics/` |
@@ -66,6 +66,12 @@ except `StatsBook/`.
 vectors, finite sums and linear maps are section 9's `fvec`, section
 4's `sum_fin` and section 11's dot product. None of the three imports
 `Analysis/`, so this makes no cycle.
+
+`Topology/` may import `Combinatorics/`, `Algebra/` and
+`LinearAlgebra/` (since 2026-10-18) for inner product spaces, which
+are section 9's modules, for `R`ⁿ as a Hilbert space over section 11's
+dot product, and for section 4's finite sums of vectors. None of the
+three imports `Topology/`, so this makes no cycle.
 
 `Analysis/`, and every layer that may import `Analysis/` (`Topology/`,
 `Measure/`, `Probability/`, `Statistics/`, `Optimization/`, `MDP/`,

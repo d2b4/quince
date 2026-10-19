@@ -75,7 +75,7 @@ ledger before any file is written:
 | StatProofBook | CC BY-SA 4.0 | Formal proofs are treated as adaptations: `theories/StatsBook/` is CC BY-SA 4.0 with its own `LICENSE`, and each file attributes page, author, date, and URL. |
 | Rocq Stdlib | LGPL 2.1 | Only the ring/field tactic modules are imported. `Reals/Axioms.v` follows the shape of `Raxioms.v`, and the files whose ledger rows name a Stdlib module (`Reals/Inequalities`, `Sum`, `Pow`, `MinMax`, `Abs`, `AbsTriangle`, `Dist`, `Combinatorics/Permutation`) take its statement list as shape only; all are written fresh; nothing is copied. |
 | HoTT Book | CC BY-SA 3.0 | Not yet ported. Would need its own share-alike directory, as StatsBook does. |
-| FormalML | Apache-2.0 | Not yet ported. The first batch that reads it passes the gate; its files then follow the Apache-2.0 rule above. |
+| FormalML | Apache-2.0 | Gate passed 2026-10-18 at commit `8ee433dc`; no `NOTICE`. Re-proved files are Apache-2.0 under the rule above, notice in `docs/sources/licenses/FormalML.md`. Its `rocq/CertRL/LM/` files carry LGPL-3 headers (the Elfic library) and are not ported. |
 
 ## Why
 

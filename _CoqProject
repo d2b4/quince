@@ -555,6 +555,9 @@ theories/Topology/CategoryTop.v
 theories/Topology/TopAdjunction.v
 theories/Topology/TopUnivalent.v
 theories/Topology/Hausdorff.v
+theories/Topology/InnerProduct.v
+theories/Topology/InnerNorm.v
+theories/Topology/Hilbert.v
 theories/Measure/SigmaAlgebra.v
 theories/Measure/SigmaGenerated.v
 theories/Measure/MeasurableMap.v

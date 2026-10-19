@@ -13,3 +13,7 @@ per-file attribution is in each file header and in docs/sources/ledger.md.
 - Coq-HoTT (https://github.com/HoTT/Coq-HoTT), BSD 2-clause, build
   dependency and the source of the operation classes re-proved in
   theories/Hierarchy/: docs/sources/licenses/Coq-HoTT.md
+- FormalML (https://github.com/IBM/FormalML), Apache-2.0, the source of
+  the files whose headers say "License: Apache-2.0; adapted from
+  FormalML": docs/sources/licenses/FormalML.md. Those files stay under
+  Apache-2.0. FormalML ships no NOTICE file.
