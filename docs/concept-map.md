@@ -302,7 +302,7 @@ Long-run. Each node is split into sub-nodes before work starts.
 | --- | --- | --- |
 | Convex sets and convex functions on the reals; Jensen's inequality for finite convex combinations | present | Quince `Optimization/ConvexSet`, `ConvexFunction`, `Jensen`; convexity on a subset of `R`, combinations over `Reals/Sum`; no `ExcludedMiddle`; original, Boyd and Vandenberghe, *Convex Optimization*, chapters 2 and 3, for the statements |
 | Convexity from derivatives: a non-negative second derivative gives convexity; at a stationary point a convex function has its minimum | present | Quince `Optimization/ConvexTangent` (no `ExcludedMiddle`), `SecondDerivative` (the second-order condition under `ExcludedMiddle`, by the mean value theorem); `exp` convex; original, Boyd and Vandenberghe, *Convex Optimization*, sections 3.1.3, 3.1.4 and 4.2.3, for the statements |
-| Convex functions on `R`ⁿ and their gradients; least squares is convex | absent | Original; needs section 5's calculus on `R`ⁿ rows (a) and (b) and section 11's least-squares row |
+| Convex functions on `R`ⁿ and their gradients; least squares is convex | present | Quince `Optimization/ConvexVec`, `LeastSquaresConvex`; convexity on a convex subset of `fvec n`; with gradients, convex exactly when supported by them, by restriction to a segment; minimum at a stationary point; `‖A x - b‖²` supported by its gradient `2 Aᵀ (A x - b)`, so convex and minimised by the normal equations, over `R` without decidable equality; no `ExcludedMiddle`; original, Boyd and Vandenberghe, *Convex Optimization*, sections 3.1.3 and 4.2.3, for the statements |
 
 ## 15. Markov decision processes and reinforcement learning (`theories/MDP/`)
 
