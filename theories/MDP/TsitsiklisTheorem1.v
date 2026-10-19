@@ -25,7 +25,7 @@
     2. Theorem 1
 
     Layer: MDP.
-    Dependencies: TsitsiklisRuns, TsitsiklisLemma3, TsitsiklisConstants,
+    Dependencies: TsitsiklisRuns, TsitsiklisNorm, TsitsiklisLemma3, TsitsiklisConstants,
     TsitsiklisScale, DvoretzkyL2; Probability Filtration,
     LebesgueExpectation, ProbabilityMeasure; Measure CondExpPos,
     CondExpL2, L2Hilbert, LpSpace, LpIntegrable, AlmostEverywhere,
@@ -49,7 +49,7 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
   MeasurableReal AlmostEverywhere LpIntegrable LpSpace L2Hilbert CondExpL2 CondExpPos.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Filtration.
 From Quince.MDP Require Import DvoretzkyL2 TsitsiklisScale TsitsiklisConstants TsitsiklisLemma3
-  TsitsiklisRuns.
+  TsitsiklisNorm TsitsiklisRuns.
 
 Local Open Scope hierarchy_scope.
 
@@ -168,10 +168,12 @@ Section Theorem1.
   Theorem tsitsiklis_theorem1
     : ae (pmeasure P) (fun z => merely {c : R & forall t i, Rabs (x t i z) ≤ c}).
   Proof.
-    pose proof (ts_runs_cv P F alpha w G mw ma G_adapted hG1 ha0 ha1 hce
+    pose proof (ts_runs_cv P F alpha alpha w G mw ma ma G_adapted hG1
+                  (fun t i => ae_of_all _ _ (ha0 t i)) (fun t i => ae_of_all _ _ (ha1 t i))
+                  (fun t i => ae_of_all _ _ (ha0 t i)) (fun t i => ae_of_all _ _ (ha1 t i)) hce
                   (fun t z => A + B * (M t z * M t z)) hv K hK ha C hC) as hc.
     pose proof (running_max_not_diverge_ae (pmeasure P) x alpha alpha (ts_ww w G) Fd M G
-                  (ts_runs alpha w G) eps (ts_eps_pos beta D hb0 hb1 hD)) as h.
+                  (ts_runs alpha alpha w G) eps (ts_eps_pos beta D hb0 hb1 hD)) as h.
     refine (ae_mono _ _ _ _ (h _ _ ha0 (fun t i z => Rle_refl _) ha0 ha1 (fun i t0 z => idpath)
                                (fun i t0 t z => idpath) _ _ _ _ _ _ hc)).
     - intros z nd. pose proof (bounded_of_not_diverge (fun t => M t z)
