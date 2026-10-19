@@ -624,6 +624,11 @@ theories/Probability/BorelCantelli.v
 theories/Probability/LebesgueExpectation.v
 theories/Probability/FiniteLebesgue.v
 theories/Probability/DensityMeasure.v
+theories/Probability/MarkovIntegral.v
+theories/Probability/IndependentSimple.v
+theories/Probability/IndependentNonneg.v
+theories/Probability/IndependentProduct.v
+theories/Probability/VarianceSum.v
 theories/Optimization/ConvexSet.v
 theories/Optimization/ConvexFunction.v
 theories/Optimization/Jensen.v
