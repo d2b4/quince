@@ -70,3 +70,15 @@ maintain status columns.
   `Probability/OptionalStopping` proves its complement identity inline
   for this reason. Pinning the two families to the universe of the
   filtration would let the identity live in `StoppedProcess`.
+- 2026-10-19: the product σ-algebra is generated, so its measurable
+  subsets quantify over the universe below, and `swap_pair` measurable
+  from `Y × X` to `X × Y` puts the source's σ-algebra a universe above
+  the target's. A proof that swaps and swaps back (a pushforward along
+  the swap and `f ∘ swap`) states `∫ f d(μ × ν)` at a universe instance
+  that does not unify with the unswapped one, so its results cannot be
+  chained with the unswapped ones. `Measure/Tonelli` therefore takes
+  both orders from `Measure/IteratedIntegral` along a pairing
+  `g : X -> Y -> Z`, with no swap; Fubini (f4) should do the same.
+  Separately, a section-level `Let` whose body mentions `lintegral`
+  (about forty universe parameters) made each lemma using it take tens
+  of seconds to check; a `Local Notation` costs nothing.
