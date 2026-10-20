@@ -25,13 +25,13 @@
     Dependencies: Algebra GroupHom, IntPower, KernelImage, Subgroup,
     Module, ModuleHom, Submodule, FreeModule, FreeModuleRec, Matrix,
     MatrixRing, CRingTactic; Combinatorics ListSum; Hierarchy
-    Operations, Notations, Monoid, Ring, Field; HoTT Basics, Types,
+    Operations, Notations, Monoid, Ring, Field, DecField; HoTT Basics, Types,
     Truncations, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field DecField.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import GroupHom IntPower KernelImage Subgroup Module ModuleHom
   Submodule FreeModule FreeModuleRec Matrix MatrixRing CRingTactic.
@@ -111,7 +111,7 @@ Section DecField.
   Lemma scalar_cancel (r : F) (m : M) (nr : r <> 0) (p : scalar r m = 0) : m = 0.
   Proof.
     refine ((scalar_one m)^ @ _).
-    refine (ap (fun s => scalar s m) (cring_mult_comm (/ r) r @ decfield_mult_inv r nr)^ @ _).
+    refine (ap (fun s => scalar s m) (decfield_inv_l r nr)^ @ _).
     exact (scalar_mult (/ r) r m @ ap (scalar (/ r)) p @ scalar_zero_r (/ r)).
   Qed.
 

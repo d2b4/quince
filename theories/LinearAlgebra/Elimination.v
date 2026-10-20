@@ -25,13 +25,13 @@
     Dependencies: VectorSpace, LinearMap, RowSwitch, Echelon,
     ClearColumn; Algebra PairSums, Module, FreeModule, Matrix,
     MatrixRing, CRingTactic; Hierarchy Operations, Notations, Monoid,
-    Ring, Field; HoTT Basics, Types, Spaces.Nat, Spaces.Finite.
+    Ring, Field, DecField; HoTT Basics, Types, Spaces.Nat, Spaces.Finite.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin Spaces.Finite.FinNat.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field DecField.
 From Quince.Algebra Require Import PairSums Module FreeModule Matrix MatrixRing CRingTactic.
 From Quince.LinearAlgebra Require Import VectorSpace LinearMap RowSwitch Echelon ClearColumn.
 
@@ -150,7 +150,7 @@ Section Elimination.
         assert (r : D k (inr tt) <> 0) by exact (fun e => r0 ((D_pivot _)^ @ e)).
         refine (_ @ group_inv_r (op := plus) (D i (inr tt))). apply ap, ap.
         refine ((sg_assoc (op := mult) _ _ _)^ @ _).
-        refine (ap (mult (D i (inr tt))) (cring_mult_comm _ _ @ decfield_mult_inv _ r) @ _).
+        refine (ap (mult (D i (inr tt))) (decfield_inv_l _ r) @ _).
         exact (monoid_unit_r (op := mult) _).
     Qed.
 

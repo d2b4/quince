@@ -24,13 +24,13 @@
     Layer: LinearAlgebra.
     Dependencies: Echelon, Elimination, BackSubstitution, Solutions;
     Algebra PairSums, FreeModule, Matrix, MatrixRing, CRingTactic;
-    Hierarchy Operations, Notations, Monoid, Ring, Field; HoTT Basics,
+    Hierarchy Operations, Notations, Monoid, Ring, Field, DecField; HoTT Basics,
     Types, Spaces.Nat, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin Spaces.Finite.FinNat.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field DecField.
 From Quince.Algebra Require Import PairSums FreeModule Matrix MatrixRing CRingTactic.
 From Quince.LinearAlgebra Require Import Echelon Elimination BackSubstitution Solutions.
 
@@ -150,7 +150,7 @@ Section LinearSystem.
             rewrite (below_last_zero U p r lr i s (inr tt)), (below_last_rhs U p r lr c z i s).
             cring_paths.
           - destruct (fin_to_nat_inj r i s). change (c r - U r (inr tt) * (c r / U r (inr tt)) = 0).
-            rewrite (field_div_cancel _ _ (fst lr)). exact (group_inv_r (op := plus) _). }
+            rewrite (decfield_div_cancel _ _ (fst lr)). exact (group_inv_r (op := plus) _). }
         destruct (IH (matrix_init U) (fin_to_nat r) (pivoted_init_last U p r lr) c' z') as [v e].
         exists (fun j => match j with inl j => v j | inr _ => x end).
         apply path_forall; intro i.

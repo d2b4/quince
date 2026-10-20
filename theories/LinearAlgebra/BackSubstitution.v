@@ -22,14 +22,14 @@
 
     Layer: LinearAlgebra.
     Dependencies: LinearMap; Algebra FreeModule, Matrix, MatrixRing,
-    CRingTactic; Hierarchy Operations, Notations, Monoid, Ring, Field;
+    CRingTactic; Hierarchy Operations, Notations, Monoid, Ring, Field, DecField;
     HoTT Basics, Types, Spaces.Nat, Spaces.Finite.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin Spaces.Finite.FinNat.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field DecField.
 From Quince.Algebra Require Import FreeModule Matrix MatrixRing CRingTactic.
 From Quince.LinearAlgebra Require Import LinearMap.
 
@@ -90,18 +90,6 @@ Section BackSubstitution.
   Example back_sub_last {n : nat} (U : matrix (R := F) (S n) (S n)) (b : Fin (S n) -> F)
     : back_sub U b (inr tt) = b (inr tt) / U (inr tt) (inr tt) := idpath.
 
-  Lemma field_div_cancel (u b : F) (h : u <> 0) : u * (b / u) = b.
-  Proof.
-    refine (_ @ ap (mult b) (decfield_mult_inv u h) @ monoid_unit_r (op := mult) b).
-    cring_paths.
-  Qed.
-
-  Lemma field_div_unique (u b x : F) (h : u <> 0) (e : u * x = b) : x = b / u.
-  Proof.
-    refine ((monoid_unit_r (op := mult) x)^ @ ap (mult x) (decfield_mult_inv u h)^ @ _).
-    refine (_ @ ap (fun w => w / u) e). cring_paths.
-  Qed.
-
   Context `{Funext}.
 
   Theorem back_sub_spec {n : nat} (U : matrix (R := F) n n) (u : is_upper_triangular U)
@@ -119,7 +107,7 @@ Section BackSubstitution.
         refine (ap (fun w => w + _) (ap10 IHb i) @ _). clearbody x.
         change ((b (inl i) - U (inl i) (inr tt) * x) + U (inl i) (inr tt) * x = b (inl i)).
         cring_paths.
-      + exact (upper_triangular_last U u _ @ field_div_cancel _ _ (d (inr tt))).
+      + exact (upper_triangular_last U u _ @ decfield_div_cancel _ _ (d (inr tt))).
   Qed.
 
   Theorem back_sub_unique {n : nat} (U : matrix (R := F) n n) (u : is_upper_triangular U)
@@ -128,7 +116,7 @@ Section BackSubstitution.
     revert x b e; induction n as [| n IH]; intros x b e.
     - apply path_forall. intros [].
     - assert (el : x (inr tt) = b (inr tt) / U (inr tt) (inr tt)).
-      { apply field_div_unique; [exact (d (inr tt)) |].
+      { apply decfield_div_unique; [exact (d (inr tt)) |].
         exact ((upper_triangular_last U u x)^ @ ap10 e (inr tt)). }
       apply path_forall. intros [i | []]; [| exact el].
       refine (ap10 (IH (matrix_top U) (is_upper_triangular_top U u) (diagonal_nonzero_top U d)

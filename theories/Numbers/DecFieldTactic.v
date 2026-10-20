@@ -19,13 +19,13 @@
 
     Layer: Numbers.
     Dependencies: Int (for the example), Hierarchy Operations,
-    Notations, Monoid, Ring, Field, HoTT Basics, Types, Spaces.Int;
+    Notations, Monoid, Ring, Field, DecField, HoTT Basics, Types, Spaces.Int;
     Stdlib Setoid, Morphisms, Ring_theory, Field_theory, Ring, Field.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Int.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field DecField.
 From Quince.Numbers Require Import Int.
 From Stdlib Require Import Setoid Morphisms.
 From Stdlib Require Import Ring_theory Field_theory Ring Field.
@@ -113,7 +113,7 @@ Proof.
   - intro e. exact (Empty_rec (decfield_nontrivial (deq_paths e))).
   - intros; apply deq_refl.
   - intros x ne. apply paths_deq.
-    refine (cring_mult_comm _ _ @ decfield_mult_inv x _).
+    refine (decfield_inv_l x _).
     exact (fun e => match ne (paths_deq e) with end).
 Defined.
 

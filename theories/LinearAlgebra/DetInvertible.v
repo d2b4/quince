@@ -27,12 +27,12 @@
     BackSubstitution, Invertible, PermSum, Determinant, DetMult;
     Algebra SymmetricGroup, Matrix, MatrixRing; Combinatorics
     FiniteSum, FinInjective; Hierarchy Operations, Notations, Monoid,
-    Ring, Field; HoTT Basics, Types, Spaces.Nat, Spaces.Finite.
+    Ring, Field, DecField; HoTT Basics, Types, Spaces.Nat, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field DecField.
 From Quince.Combinatorics Require Import FiniteSum FinInjective.
 From Quince.Algebra Require Import SymmetricGroup Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import LinearMap Echelon ClearColumn Elimination
@@ -132,7 +132,7 @@ Section Invertibility.
   Theorem det_matrix_inverse {n : nat} (A B : matrix (R := F) n n) (b : matrix_inverse A B)
     : det B = 1 / det A.
   Proof.
-    exact (field_div_unique _ _ _ (det_right_inverse_nonzero A B (fst b))
+    exact (decfield_div_unique _ _ _ (det_right_inverse_nonzero A B (fst b))
              (det_right_inverse A B (fst b))).
   Qed.
 

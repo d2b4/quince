@@ -1,7 +1,8 @@
 (** Inverses in a decidable field. The inverse of a nonzero [y] is a
     two-sided inverse, the only one: any [z] with [z y = 1] is [/ y].
     So the inverse of a nonzero element is nonzero and inverting twice
-    gives it back. With decidable paths, a product is zero only if a
+    gives it back, and [u (b / u) = b] with [b / u] the only solution
+    of [u x = b]. With decidable paths, a product is zero only if a
     factor is, and the elements equal to their own inverse, those with
     [y y = 1], are [1] and [-1], since [(y + 1)(y - 1) = 0]. None of
     this needs [Funext], which the passage to [IsField] through the
@@ -35,6 +36,20 @@ Section DecFieldInverse.
 
   Lemma decfield_inv_l (y : A) (ny : y <> 0) : / y * y = 1.
   Proof. exact (cring_mult_comm _ _ @ decfield_mult_inv y ny). Qed.
+
+  (** Dividing by a nonzero [u] undoes multiplying by it, and is the
+      only way to. *)
+  Lemma decfield_div_cancel (u b : A) (h : u <> 0) : u * (b / u) = b.
+  Proof.
+    refine (ap (mult u) (cring_mult_comm b (/ u)) @ sg_assoc (op := mult) _ _ _ @ _).
+    exact (ap (fun w => w * b) (decfield_mult_inv u h) @ monoid_unit_l (op := mult) b).
+  Qed.
+
+  Lemma decfield_div_unique (u b x : A) (h : u <> 0) (e : u * x = b) : x = b / u.
+  Proof.
+    refine ((monoid_unit_l (op := mult) x)^ @ ap (fun w => w * x) (decfield_inv_l u h)^ @ _).
+    exact ((sg_assoc (op := mult) _ _ _)^ @ ap (mult (/ u)) e @ cring_mult_comm _ _).
+  Qed.
 
   Lemma decfield_mult_one_nonzero (y z : A) (e : z * y = 1) : y <> 0.
   Proof.
