@@ -32,7 +32,7 @@
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Projective.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing
-  HPropLattice CompleteLattice Subsets.
+  HPropLattice CompleteLattice Subsets OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space RealMetric CompactInterval.
@@ -117,7 +117,7 @@ Section Borel.
   Theorem lebesgue_closed_interval (a b : R) (p : a ≤ b)
     : lebesgue (closed_interval a b) = of_real (b - a).
   Proof.
-    rewrite (of_real_fin _ (Rle_minus_nonneg _ _ p)).
+    rewrite (of_real_fin _ (sub_nonneg_of_le _ _ p)).
     exact (fst (lebesgue_outer_iff _ _ _) (outer_measure_interval a b p)).
   Qed.
 

@@ -21,7 +21,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Universes.TruncType.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedRing OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Inequalities Abs AbsTriangle.
 From Quince.Optimization Require Import ConvexSet.
 
@@ -76,7 +76,7 @@ Lemma convex_square : IsConvexOn ⊤ (fun x => x * x).
 Proof.
   intros x y t _ _ p q.
   refine (Rle_rewrite_r _ (Rle_plus_nonneg _ ((t * (1 - t)) * ((x - y) * (x - y)))
-            (Rmult_le_pos _ _ (Rmult_le_pos _ _ p (Rle_sub_nonneg _ _ q)) (Rle_0_sqr _)))).
+            (Rmult_le_pos _ _ (Rmult_le_pos _ _ p (sub_nonneg_of_le _ _ q)) (Rle_0_sqr _)))).
   ring_paths.
 Qed.
 
@@ -84,6 +84,6 @@ Lemma convex_abs : IsConvexOn ⊤ Rabs.
 Proof.
   intros x y t _ _ p q.
   refine (Rle_trans _ _ _ (Rabs_triang _ _) (Rle_rewrite_r _ (Rle_refl _))).
-  rewrite Rabs_mult, Rabs_mult, (Rabs_pos_eq t p), (Rabs_pos_eq (1 - t) (Rle_sub_nonneg _ _ q)).
+  rewrite Rabs_mult, Rabs_mult, (Rabs_pos_eq t p), (Rabs_pos_eq (1 - t) (sub_nonneg_of_le _ _ q)).
   reflexivity.
 Qed.

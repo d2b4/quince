@@ -35,7 +35,7 @@
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Projective Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing Monoid RangeSum
-  DiagonalSum HPropLattice CompleteLattice Subsets.
+  DiagonalSum HPropLattice CompleteLattice Subsets OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Sum.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
@@ -155,7 +155,7 @@ Section Subadditive.
       exact oj.
     - intro N.
       assert (lenJ : forall m, 0 ≤ interval_length J m).
-      { intro m. exact (Rle_minus_nonneg _ _ (ok m)). }
+      { intro m. exact (sub_nonneg_of_le _ _ (ok m)). }
       refine (Rle_trans _ _ _ (sum_range_le_of_leq _ lenJ (S N) (tri (S N))
                                  (leq_add_r (S N) (tri N))) _).
       refine (transport (fun w => w ≤ _)

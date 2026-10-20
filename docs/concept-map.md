@@ -720,12 +720,11 @@ ending proofs of propositions in `Defined`. The 58 such proofs, in 52
 files, end in `Qed`, as the proof standard asks; nothing computed with
 them.
 
-Open from the review of section 6 (2026-10-20), in the order the
-process takes them:
+Fixed on 2026-10-20, from the review of section 6: `a ≤ b -> 0 ≤ b - a`
+proved twice. `Measure/IntervalLength`'s `Rle_minus_nonneg` and
+`Optimization/ConvexSet`'s `Rle_sub_nonneg` are deleted; the six files
+of `Measure/` and five of `Optimization/` that used them use
+`Hierarchy/OrderedSquares`' `sub_nonneg_of_le` at `R`, with statements
+unchanged.
 
-10. Found on 2026-10-20 while fixing item 6: `Measure/IntervalLength`'s
-    `Rle_minus_nonneg` and `Optimization/ConvexSet`'s `Rle_sub_nonneg`
-    both state `a ≤ b -> 0 ≤ b - a`, which is `Hierarchy/OrderedSquares`'
-    `sub_nonneg_of_le` at `R`. Six files of `Measure/` and five of
-    `Optimization/` use them. Fix: delete both and use
-    `sub_nonneg_of_le` at their uses.
+None is open from the review of section 6.

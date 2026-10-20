@@ -30,7 +30,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Subsets.
+From Quince.Hierarchy Require Import Operations Notations Subsets OrderedRing OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Inequalities Sum Completeness.
 From Quince.Analysis Require Import Sequences.
 From Quince.Measure Require Import IntervalLength.
@@ -67,7 +67,7 @@ Lemma outer_bound_nonneg (A : R -> HProp) (s : R) (b : outer_bound A s) : 0 ≤ 
 Proof.
   strip_truncations. destruct b as [I [[le _] bs]].
   refine (Rle_trans _ _ _ (cond_pos_sum _ 0 _) (bs 0%nat)).
-  intro n. exact (Rle_minus_nonneg _ _ (le n)).
+  intro n. exact (sub_nonneg_of_le _ _ (le n)).
 Qed.
 
 Lemma outer_bound_le (A : R -> HProp) (s s' : R) (p : s ≤ s') (b : outer_bound A s)

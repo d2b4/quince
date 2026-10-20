@@ -32,7 +32,7 @@
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Projective.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum
-  HPropLattice CompleteLattice Subsets.
+  HPropLattice CompleteLattice Subsets OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Sum.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
@@ -82,7 +82,7 @@ Section HalfLine.
   Lemma lebesgue_outer_interval (c d : R) (p : c ≤ d)
     : lebesgue_outer (open_interval c d) ≤ of_real (d - c).
   Proof.
-    rewrite (of_real_fin _ (Rle_minus_nonneg _ _ p)).
+    rewrite (of_real_fin _ (sub_nonneg_of_le _ _ p)).
     apply lebesgue_outer_le_fin. intros eps pe.
     pose (I := fun n : nat => match n with O => (c, d) | S _ => (c, c) end).
     assert (sI : forall N, sum_f_R0 (interval_length I) N = d - c).
@@ -129,8 +129,8 @@ Section HalfLine.
     : of_real (interval_length (cut_below t I) n) + of_real (interval_length (cut_above t I) n)
       = of_real (interval_length I n).
   Proof.
-    refine ((of_real_plus _ _ (Rle_minus_nonneg _ _ (Rmin_le_compat_r _ _ t (le n)))
-               (Rle_minus_nonneg _ _ (Rmax_le_compat_r _ _ t (le n))))^ @ ap of_real _).
+    refine ((of_real_plus _ _ (sub_nonneg_of_le _ _ (Rmin_le_compat_r _ _ t (le n)))
+               (sub_nonneg_of_le _ _ (Rmax_le_compat_r _ _ t (le n))))^ @ ap of_real _).
     unfold interval_length, cut_below, cut_above. cbn.
     pose proof (Rmin_plus_Rmax (fst (I n)) t) as e1.
     pose proof (Rmin_plus_Rmax (snd (I n)) t) as e2.
@@ -180,7 +180,7 @@ Section HalfLine.
     assert (bI : esum (fun n => of_real (interval_length I n)) ≤ of_real (a + eps)).
     { apply esum_le. intros [| n].
       - exact (zero_le _).
-      - assert (nn : forall k, 0 ≤ interval_length I k) by (intro k; exact (Rle_minus_nonneg _ _ (le k))).
+      - assert (nn : forall k, 0 ≤ interval_length I k) by (intro k; exact (sub_nonneg_of_le _ _ (le k))).
         rewrite (sum_range_of_real _ nn). exact (of_real_le _ _ (bs n)). }
     refine (transitivity (ennreal_plus_le_compat _ _ _ _ bA bB) _).
     rewrite ennreal_plus_comm, <- ennreal_plus_assoc, <- esum_plus.

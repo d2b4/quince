@@ -31,7 +31,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedRing OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist MinMax.
 From Quince.Analysis Require Import Sequences FunctionLimits Derivatives ChainRule.
 From Quince.Optimization Require Import ConvexSet ConvexFunction.
@@ -55,7 +55,7 @@ Proof.
   pose proof (hC x y t cx cy p q) as cz.
   refine (Rle_rewrite_l _ (Rplus_le_compat _ _ _ _
             (Rmult_le_compat_l _ _ _ p (hs _ x cz cx))
-            (Rmult_le_compat_l _ _ _ (Rle_sub_nonneg _ _ q) (hs _ y cz cy)))).
+            (Rmult_le_compat_l _ _ _ (sub_nonneg_of_le _ _ q) (hs _ y cz cy)))).
   ring_paths.
 Qed.
 

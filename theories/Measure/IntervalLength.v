@@ -25,7 +25,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Spaces.Nat.Core
   Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Inequalities.
 
 Local Open Scope hierarchy_scope.
@@ -52,19 +52,12 @@ Proof.
     rewrite IH. ring_paths.
 Qed.
 
-Lemma Rle_minus_nonneg (c d : R) (p : c ≤ d) : 0 ≤ d - c.
-Proof.
-  destruct p as [lt | e].
-  - exact (Rlt_le_incl _ _ (Rlt_minus_pos _ _ lt)).
-  - destruct e. right. ring_paths.
-Qed.
-
 Lemma length_sum_nonneg (l : list (R * R)) (h : forall p, InList p l -> fst p ≤ snd p)
   : 0 ≤ length_sum l.
 Proof.
   induction l as [| p l IH].
   - exact (Rle_refl 0).
-  - exact (Rplus_le_0_compat _ _ (Rle_minus_nonneg _ _ (h p (inl idpath)))
+  - exact (Rplus_le_0_compat _ _ (sub_nonneg_of_le _ _ (h p (inl idpath)))
              (IH (fun q i => h q (inr i)))).
 Qed.
 

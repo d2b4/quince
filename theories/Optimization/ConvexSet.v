@@ -23,7 +23,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Universes.TruncType Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedRing OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Sum.
 
 Local Open Scope hierarchy_scope.
@@ -37,11 +37,6 @@ Example isconvexset_at (C : R -> HProp)
   : IsConvexSet C = forall x y t, C x -> C y -> 0 ≤ t -> t ≤ 1 -> C (t * x + (1 - t) * y)
   := idpath.
 
-Lemma Rle_sub_nonneg (a b : R) (p : a ≤ b) : 0 ≤ b - a.
-Proof.
-  refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rplus_le_compat_r _ _ (- a) p))); ring_paths.
-Qed.
-
 Definition convex_top : IsConvexSet ⊤ := fun _ _ _ _ _ _ _ => tt.
 
 Definition convex_meet (C D : R -> HProp) (hC : IsConvexSet C) (hD : IsConvexSet D)
@@ -54,7 +49,7 @@ Lemma combination_le (x y t b : R) (p : 0 ≤ t) (q : t ≤ 1) (hx : x ≤ b) (h
   : t * x + (1 - t) * y ≤ b.
 Proof.
   refine (Rle_rewrite_r _ (Rplus_le_compat _ _ _ _ (Rmult_le_compat_l _ _ _ p hx)
-            (Rmult_le_compat_l _ _ _ (Rle_sub_nonneg _ _ q) hy))).
+            (Rmult_le_compat_l _ _ _ (sub_nonneg_of_le _ _ q) hy))).
   ring_paths.
 Qed.
 
@@ -62,7 +57,7 @@ Lemma le_combination (x y t a : R) (p : 0 ≤ t) (q : t ≤ 1) (hx : a ≤ x) (h
   : a ≤ t * x + (1 - t) * y.
 Proof.
   refine (Rle_rewrite_l _ (Rplus_le_compat _ _ _ _ (Rmult_le_compat_l _ _ _ p hx)
-            (Rmult_le_compat_l _ _ _ (Rle_sub_nonneg _ _ q) hy))).
+            (Rmult_le_compat_l _ _ _ (sub_nonneg_of_le _ _ q) hy))).
   ring_paths.
 Qed.
 

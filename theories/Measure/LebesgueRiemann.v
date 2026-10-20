@@ -34,7 +34,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import DarbouxSums Integral.
@@ -132,7 +132,7 @@ Section LebesgueRiemann.
     pose proof (measurable_rind (ico a c) (measurable_ico a c)).
     rewrite (integral_scal lebesgue m (rind (ico a c))),
       (integral_rind lebesgue (ico a c) (measurable_ico a c)), (lebesgue_ico a c p).
-    rewrite (to_real_of_real _ (Rle_minus_nonneg _ _ p)). reflexivity.
+    rewrite (to_real_of_real _ (sub_nonneg_of_le _ _ p)). reflexivity.
   Qed.
 
   (** * 2. Darboux sums and the Lebesgue integral *)

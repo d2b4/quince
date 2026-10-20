@@ -37,7 +37,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedRing OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Analysis Require Import FunctionLimits Continuity Derivatives ExtremeValue MeanValue
   Exp ExpDerivative.
@@ -56,7 +56,7 @@ Proof.
     pose proof (Rlt_le_incl _ _ (Rinv_pos _ pyx)) as pinv.
     refine (transport C _ (hC x y ((y - c) / (y - x)) cx cy _ _)).
     + field_paths. exact (Rlt_Req_neq' _ pyx).
-    + exact (Rmult_le_pos _ _ (Rle_sub_nonneg _ _ cy') pinv).
+    + exact (Rmult_le_pos _ _ (sub_nonneg_of_le _ _ cy') pinv).
     + refine (Rmult_le_reg_r _ _ (y - x) pyx (Rle_rewrite_l _ (Rle_rewrite_r _
                 (Rplus_le_compat_l y _ _ (Ropp_le_contravar _ _ xc))))).
       * field_paths. exact (Rlt_Req_neq' _ pyx).
@@ -157,7 +157,7 @@ Proof.
   refine (Rle_rewrite_l Ropp_0 (Rle_rewrite_r (Ropp_involutive l)
             (Ropp_le_contravar _ _ (limit_le_right _ _ 0 (limit_opp _ _ _ hd) _)))).
   intros t pt t1.
-  refine (Ropp_le_0 _ (Rmult_le_pos _ _ (Rle_sub_nonneg _ _ _) (Rlt_le_incl _ _ (Rinv_pos _ pt)))).
+  refine (Ropp_le_0 _ (Rmult_le_pos _ _ (sub_nonneg_of_le _ _ _) (Rlt_le_incl _ _ (Rinv_pos _ pt)))).
   exact (hm x (x + t) cx (hr t pt t1) (Rlt_le_incl _ _ (Rlt_plus_pos x t pt))).
 Qed.
 

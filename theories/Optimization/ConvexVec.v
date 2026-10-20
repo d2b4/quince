@@ -31,7 +31,7 @@
 
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
-  HPropLattice Subsets.
+  HPropLattice Subsets OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -103,7 +103,7 @@ Section ConvexVec.
       exact (dot_zero_r _). }
     refine (Rle_rewrite_l _ (Rplus_le_compat _ _ _ _
               (Rmult_le_compat_l _ _ _ p (hs z x cz cx))
-              (Rmult_le_compat_l _ _ _ (Rle_sub_nonneg _ _ q) (hs z y cz cy)))).
+              (Rmult_le_compat_l _ _ _ (sub_nonneg_of_le _ _ q) (hs z y cz cy)))).
     refine (_ @ ap (fun s => f z + s) e @ _); unfold z; ring_paths.
   Qed.
 
