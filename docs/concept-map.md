@@ -526,4 +526,43 @@ them. The non-strict bounds, commutativity and the comparisons of
 statements unchanged; `Rmax_assoc` moved there from `Analysis/FiniteMax`
 and is a lattice law, as is the new `Rmin_assoc`.
 
-None is open.
+Open, from the review of section 2 on 2026-10-20:
+
+1. **`Numbers/RationalsMinMax` re-proves ordered-field lemmas at `Q`
+   that `Hierarchy/` proves for every ordered field.** It imports
+   `RationalsOrderedField`, whose `isorderedfield_Q` and
+   `isstrictorderedring_Q` are instances, yet proves by hand, through
+   `Q_trichotomy` and `q_ring`, `Q_lt_le_trans`, `Q_le_lt_trans`,
+   `Q_lt_sub_pos`, `Q_le_sub_nonneg`, `Q_plus_le_r`,
+   `Q_plus_le_compat`, `Q_mult_le_l`, `Q_mult_le_r` and `Q_inv_pos`,
+   which are `Hierarchy/OrderedRing`'s `lt_le_trans`, `le_lt_trans`,
+   `sub_pos_of_lt`, `ordered_ring_plus_le_r`, `ordered_ring_plus_le`
+   and `inv_pos` and `OrderedSquares`' `sub_nonneg_of_le`, `mult_le_l`
+   and `mult_le_r` at `Q` (`Q_lt_le` already is
+   `strict_ordered_ring_lt_le`). This is section 1's first defect again,
+   for the rationals. Fixing it leaves one proof per fact. Eleven other
+   files use these names, the cuts of section 2 among them; none needs to
+   change if names and statements are kept. Fix in one batch: define
+   each as the generic lemma at `Q`, keep the lemmas the hierarchy lacks
+   (the rewriting lemmas, `Q_neg_lt`, `Q_plus_lt_compat`, the products
+   by a non-positive factor), and compare declaration lines and `Print
+   Assumptions` before and after.
+2. **`Q_min` and `Q_max` are defined beside `dec_min` and `dec_max`.**
+   `Numbers/RationalsMinMax` defines them by `Q_le_lt_dec`, with eight
+   lemmas of their own, while `Numbers/RationalsConstructive` already
+   takes `dec_min` and `dec_max` at `Q` as the meet and join of the
+   constructive ordered field. So `Q` has two minima, and the lattice
+   order `Hierarchy/DecidablePseudoOrder` proves for `dec_min` and
+   `dec_max` does not reach the five files that use `Q_min` and `Q_max`
+   (`Numbers/CutsBox`, `CutsBoxDecide`, `CutsSep`, `CutsOrderAlg`,
+   `CutsInvLaw`). Fix in one batch, as for
+   `Rmin` and `Rmax` on 2026-10-19: define `Q_min` and `Q_max` as
+   `dec_min` and `dec_max` at `Q`, register the lattice order, and make
+   the eight lemmas the lattice laws with statements unchanged.
+3. **`for_all_app` is proved twice.** `Numbers/FourierMotzkin` (inside
+   a section) and `MDP/Pmf` each prove that the kernel's `for_all`
+   holds on `l ++ l'` when it holds on both lists; the kernel's
+   `Spaces.List.Theory` has no such lemma. A third list file would add a
+   third copy. Fix in one batch: prove it once in `Combinatorics/`
+   (which both `Numbers/` and `MDP/` may import), next to the other list
+   lemmas, and use that copy in both files.
