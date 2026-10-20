@@ -52,6 +52,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/MDP/StochasticPolicy.v` | 192 | original over `MDP/Mdp`, `BellmanPolicy` and `BellmanOptimal` [44] |
 | `theories/MDP/PolicyGradient.v` | 191 | original over `MDP/StochasticPolicy`, `BellmanResidual` and `PerformanceDifference` [45] |
 | `theories/MDP/SoftmaxPolicy.v` | 201 | original over `MDP/PolicyGradient` and `Analysis/ExpDerivative`, `LnDerivative` [46] |
+| `theories/MDP/SoftmaxPartial.v` | 201 | original over `MDP/SoftmaxPolicy` and `BellmanResidual` [47] |
+| `theories/MDP/SoftmaxDomination.v` | 174 | original over `MDP/SoftmaxPartial` and `BellmanResidual` [48] |
 
 Notes:
 
@@ -101,3 +103,5 @@ Notes:
 44. (policies as weights on a listed support of actions, a mass function on them; the policy's one-action MDP paid its expected reward; `V(x) = Σ_a π(a | x) Q(x, a)`; 2026-10-20; following Sutton, McAllester, Singh and Mansour (2000), nothing copied)
 45. (for weights differentiable in `u`, `d/du V_u(s) = Σ γⁿ E_{Pⁿ_u(s)} Σ_a π'(a | x) Q_u(x, a)`, by BellmanResidual's identity and the simulation lemma for continuity; 2026-10-20; following Sutton, McAllester, Singh and Mansour (2000), theorem 1, nothing copied)
 46. (softmax weights on a nonempty support, their derivative along `θ + v d` through `1 / Z = exp (- ln Z)`, and the policy gradient in advantage form; 2026-10-20; following Agarwal, Kakade, Lee and Mahajan (2021) and Mei et al. (2020), nothing copied)
+47. (the derivative of `V_θ(μ)` in the single score `θ(x, σ x)` by the softmax policy gradient, factored as the weight of `σ x`, the advantage and the discounted visits to `x` from `μ`; a listed term at most the sum; a discounted expectation at least its start; 2026-10-20; following Mei, Xiao, Szepesvári and Schuurmans (2020), lemma 8; nothing copied)
+48. (gradient domination, the non-uniform Łojasiewicz inequality in ℓ1 form: `V^σ(μ) - V_θ(μ) ≤ Σ_x |g_x| / ((1 - γ) μ(x) π_θ(σ x | x))` for any deterministic `σ` on listed actions and `μ > 0`, and its uniform corollary; 2026-10-20; following Mei et al. (2020), lemma 8, and Agarwal, Kakade, Lee and Mahajan (2021), lemma 4.1; nothing copied)
