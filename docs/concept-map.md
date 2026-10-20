@@ -494,4 +494,42 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 ## Known defects, in the order the process takes them
 
-None is open.
+Open from the review of section 12 (2026-10-20), in the order the
+process takes them:
+
+1. Convexity of a set is defined three times: `Topology/Parallelogram`'s
+   `IsConvex` over any real module, `Optimization/ConvexSet`'s
+   `IsConvexSet` over `R` and `Optimization/ConvexVec`'s
+   `IsConvexSetVec` over `fvec n`, each "closed under
+   `t x + (1 - t) y` for `0 ≤ t ≤ 1`" with the arguments in a different
+   order. Builds on it: `NearestPoint`, `NearestExists`, `ConvexTangent`,
+   `Jensen`, `SecondDerivative`. Fix: define convexity once, over a
+   module over an ordered ring, in a layer both `Topology/` and
+   `Optimization/` import (`Algebra/` or `LinearAlgebra/`), and make the
+   other two its instances at `R` and `fvec n`.
+2. Cauchy-Schwarz is proved twice by one argument (the self-product of
+   `⟨v,v⟩u - ⟨u,v⟩v` is non-negative): `LinearAlgebra/EuclideanNorm`'s
+   `cauchy_schwarz` for `dot` over any ordered field, and
+   `Topology/InnerProduct`'s `inner_cauchy_schwarz` for any inner
+   product over `R`. `IsInnerProduct` is fixed to `R`, though its
+   algebra (sections 1 to 3 of `InnerProduct`) needs only an ordered
+   field. Builds on it: the eleven files naming `IsInnerProduct`
+   (`Topology/` Hilbert line, `Measure/L2Hilbert`). Fix: state the
+   class and its algebra over an ordered field in `LinearAlgebra/`,
+   keep the real instances in `Topology/InnerProduct`, and derive
+   `cauchy_schwarz` from `inner_cauchy_schwarz` at the dot product.
+3. Three metric corollaries restate theorems already proved directly,
+   under more hypotheses (`PropResizing`, `Univalence`), and nothing
+   uses them: `Interior`'s `metric_open_of_locally` and
+   `metric_continuous_of_continuous_at` (`Metric`'s `open_of_locally`,
+   `MetricLimit`'s `continuous_of_continuous_at`) and `Hausdorff`'s
+   `metric_compact_closed` (`MetricCompact`'s `compact_closed`). Fix:
+   delete them and their sections, say in the two headers that the
+   metric cases are proved directly, and drop "as corollaries" from
+   the map rows of general topology (a) and (b).
+4. Six of section 12's map rows exceed 500 characters (general topology
+   (a) and (b), Hilbert spaces (a), (b) and (c), Stone-Weierstrass
+   (b)), and `Topology/SupMetric`, the complete sup metric on functions
+   over a finite type, is in no section 12 row (only section 15 names
+   it). Fix: move the detail to the ledger notes, and add `SupMetric`
+   to the complete metric spaces row.
