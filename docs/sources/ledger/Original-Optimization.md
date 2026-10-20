@@ -74,6 +74,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/MDP/BanditEventually.v` | 116 | original over `MDP/BanditStall` [66] |
 | `theories/MDP/BanditShare.v` | 245 | original over `MDP/BanditEventually` [67] |
 | `theories/MDP/BanditLower.v` | 166 | original over `MDP/BanditShare` and `BanditAscent` [68] |
+| `theories/MDP/SoftmaxImprove.v` | 200 | original over `MDP/SoftmaxStep`, `SoftmaxDirection` and `BanditLipschitz` [69] |
+| `theories/MDP/SoftmaxLimits.v` | 157 | original over `MDP/SoftmaxImprove` and `SoftmaxRate` [70] |
 
 Notes:
 
@@ -145,3 +147,5 @@ Notes:
 66. (restated: the value eventually exceeds every sub-optimal reward, from any start, for any `0 < η < 2`, under `ExcludedMiddle`, by the least reward never passed; Mei et al. take `π_t(a⋆) → 1` from Agarwal et al.; 2026-10-20)
 67. (restated: lemma 5 for the summed weight `π_t(A⋆)` of the optimal arms, as in Mei et al.'s remark on non-unique optimal actions (page 5), from any start and any `0 < η < 2`, as a mere existence; their proof for a unique optimal arm and `η = 2/5`; 2026-10-20)
 68. (restated: theorem 2 from any start as `δ_T (1 + η (1 - η/2) c² T / |l|) ≤ 1`, with the Łojasiewicz inequality for the optimal set `(π(A⋆) δ)² ≤ |l| G`; theirs `5/(c² t)` at `η = 2/5` for a unique optimal arm; 2026-10-20)
+69. (restated: Agarwal, Kakade, Lee and Mahajan, arXiv 1908.00261v5, lemma C.2 (page 60), the value at every state and every Q-value rising under one step, for `0 ≤ η ≤ 2 (1 - γ)²` where theirs is `η ≤ (1 - γ)² / 5`, by the bandit ascent inequality at each state and contraction coinduction in place of the performance difference lemma; under `ExcludedMiddle`; 2026-10-20)
+70. (restated: the same, lemmas C.3 (page 61) and C.4 (page 62), the limits of the values and Q-values along the iterates at SoftmaxStep's step, and the eventual sign of an advantage with nonzero limit, pair by pair rather than with one time and their `Δ` for all pairs; under `ExcludedMiddle`; 2026-10-20)
