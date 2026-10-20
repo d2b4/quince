@@ -2,7 +2,9 @@
     rewards in [[0, 1]], start weights [μ > 0] summing to 1, and a
     deterministic rule [σ] on listed actions that is optimal: no listed
     action improves on its value, [Q^σ(x, a) ≤ V^σ(x)]. Then every
-    softmax policy's value is at most [V^σ], so the gap
+    softmax policy's value is at most [V^σ], as any function that no
+    listed action improves on bounds the value of every policy on the
+    listed actions; so the gap
     [δ(θ) = Σ_s μ(s) (V^σ(s) - V_θ(s))] lies in [[0, 1/(1 - γ)]].
     Example: the gap and the objective add up to the rule's weighted
     value.
@@ -61,34 +63,41 @@ Section Optimal.
     rewrite disc_expect_const in h. refine (Rle_rewrite_r _ h). ring_paths.
   Qed.
 
-  Context (hopt : forall x a, InList a (acts x) -> act_value t reward γ Vσ x a ≤ Vσ x).
-
-  Theorem softmax_le_optimal (θ : forall s, A s -> R) (s : X)
-    : pol_value t reward acts (softmax acts ne θ) γ hγ0 hγ1 s ≤ Vσ s.
+  (** A function [W] that no listed action improves on bounds the value
+      of every policy on the listed actions. *)
+  Theorem pol_value_le_super (pol : ListPolicy acts) (W : X -> R)
+    (hW : forall x a, InList a (acts x) -> act_value t reward γ W x a ≤ W x) (s : X)
+    : pol_value t reward acts pol γ hγ0 hγ1 s ≤ W s.
   Proof.
-    set (pol := softmax acts ne θ).
     pose proof (bellman_residual (pol_kernel t acts pol) (fun s _ _ => pol_reward t reward acts pol s)
-                  γ hγ0 hγ1 pol_rule s Vσ) as e.
-    assert (k : forall x, pol_bellman t reward acts pol γ Vσ x - Vσ x ≤ 0).
+                  γ hγ0 hγ1 pol_rule s W) as e.
+    assert (k : forall x, pol_bellman t reward acts pol γ W x - W x ≤ 0).
     { intros x. rewrite pol_bellman_expand.
-      assert (hs : list_sum (list_map (fun a => lp_weight acts pol x a * Vσ x) (acts x)) = Vσ x).
-      { transitivity (Vσ x * list_sum (list_map (lp_weight acts pol x) (acts x))).
+      assert (hs : list_sum (list_map (fun a => lp_weight acts pol x a * W x) (acts x)) = W x).
+      { transitivity (W x * list_sum (list_map (lp_weight acts pol x) (acts x))).
         - rewrite <- list_sum_map_mult_l. apply list_sum_map_ext'. intros a. ring_paths.
         - rewrite (lp_sum acts pol x). ring_paths. }
       pose proof (list_sum_map_le_inlist (acts x)
-                    (fun a => lp_weight acts pol x a * act_value t reward γ Vσ x a)
-                    (fun a => lp_weight acts pol x a * Vσ x)
-                    (fun a i => Rmult_le_compat_l _ _ _ (lp_nonneg acts pol x a) (hopt x a i))) as h.
+                    (fun a => lp_weight acts pol x a * act_value t reward γ W x a)
+                    (fun a => lp_weight acts pol x a * W x)
+                    (fun a i => Rmult_le_compat_l _ _ _ (lp_nonneg acts pol x a) (hW x a i))) as h.
       rewrite hs in h. linarith. }
     pose proof (disc_expect_le (pol_kernel t acts pol) γ hγ0 hγ1 pol_rule s _ (fun _ => 0) k) as h.
     rewrite disc_expect_const in h.
     change (bellman_op (pol_kernel t acts pol) (fun s _ _ => pol_reward t reward acts pol s) γ
-              pol_rule Vσ) with (pol_bellman t reward acts pol γ Vσ) in e.
+              pol_rule W) with (pol_bellman t reward acts pol γ W) in e.
     rewrite <- e in h. assert (z : 0 * / (1 - γ) = 0) by ring_paths. rewrite z in h.
-    change (pol_value t reward acts pol γ hγ0 hγ1 s - Vσ s ≤ 0) in h.
-    set (a1 := pol_value t reward acts pol γ hγ0 hγ1 s) in *. set (a2 := Vσ s) in *.
+    change (pol_value t reward acts pol γ hγ0 hγ1 s - W s ≤ 0) in h.
+    set (a1 := pol_value t reward acts pol γ hγ0 hγ1 s) in *. set (a2 := W s) in *.
     clearbody a1 a2. clear e. linarith.
   Qed.
+
+
+  Context (hopt : forall x a, InList a (acts x) -> act_value t reward γ Vσ x a ≤ Vσ x).
+
+  Theorem softmax_le_optimal (θ : forall s, A s -> R) (s : X)
+    : pol_value t reward acts (softmax acts ne θ) γ hγ0 hγ1 s ≤ Vσ s.
+  Proof. exact (pol_value_le_super (softmax acts ne θ) Vσ hopt s). Qed.
 
 End Optimal.
 

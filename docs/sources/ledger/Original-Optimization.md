@@ -63,7 +63,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/MDP/SoftmaxSmooth.v` | 189 | original over `MDP/SoftmaxDirection`, `PolicyGradient` and `BellmanResidual` [55] |
 | `theories/MDP/SoftmaxGradient.v` | 238 | original over `MDP/SoftmaxDirection` and `SoftmaxPolicy` [56] |
 | `theories/MDP/SoftmaxStep.v` | 163 | original over `MDP/SoftmaxGradient` and `SoftmaxSmooth` [57] |
-| `theories/MDP/SoftmaxGap.v` | 165 | original over `MDP/SoftmaxGradient` and `BellmanOptimal` [58] |
+| `theories/MDP/SoftmaxGap.v` | 174 | original over `MDP/SoftmaxGradient` and `BellmanOptimal` [58] |
 | `theories/MDP/SoftmaxLojasiewicz.v` | 209 | original over `MDP/SoftmaxGap` and `SoftmaxDomination` [59] |
 | `theories/MDP/SoftmaxRate.v` | 218 | original over `MDP/SoftmaxStep`, `SoftmaxLojasiewicz` and `BanditAscent` [60] |
 | `theories/MDP/BanditLists.v` | 227 | original over `MDP/BanditSoftmax` and `Combinatorics/ListSumMap` [61] |
@@ -81,6 +81,11 @@ Their history is in `Original.md`; the conventions are in
 | `theories/MDP/SoftmaxUnbounded.v` | 219 | original over `MDP/SoftmaxScores`, `SoftmaxVanish` and `BanditLists` [73] |
 | `theories/MDP/SoftmaxTrail.v` | 245 | original over `MDP/SoftmaxUnbounded` and `SoftmaxScores` [74] |
 | `theories/MDP/SoftmaxDiverge.v` | 117 | original over `MDP/SoftmaxTrail` and `SoftmaxUnbounded` [75] |
+| `theories/MDP/SoftmaxOrder.v` | 177 | original over `MDP/SoftmaxTrail` and `SoftmaxLimits` [76] |
+| `theories/MDP/SoftmaxLead.v` | 189 | original over `MDP/SoftmaxOrder` and `SoftmaxUnbounded` [77] |
+| `theories/MDP/SoftmaxRestTerms.v` | 233 | original over `MDP/SoftmaxLead` and `SoftmaxDiverge` [78] |
+| `theories/MDP/SoftmaxNoGain.v` | 146 | original over `MDP/SoftmaxRestTerms` and `SoftmaxLead` [79] |
+| `theories/MDP/SoftmaxOptimal.v` | 155 | original over `MDP/SoftmaxNoGain` and `SoftmaxGap` [80] |
 
 Notes:
 
@@ -141,7 +146,7 @@ Notes:
 55. (restated: the ascent half of lemma 7 along any direction, `V_{θ+u}(s) ≥ V_θ(s) + D_θ(s)(Gd) - 2 B / (1 - γ)³` for `|u| ≤ m`, `Σ_a u² ≤ B` and `m² ≤ B`, by the value difference, the per-state ascent and the simulation identity, with no second derivative; 2026-10-20; Mei et al., lemma 7, page 6)
 56. (the gradient `g(x, a) = N(x) π_θ(a | x) A_θ(x, a)` with discounted visits `N` from `μ`, and its pairing with a direction as the derivative of the objective; 2026-10-20; Mei et al., lemma 1, page 6; nothing copied)
 57. (one step `θ + η g` gaining `η G - 2 η² G / (1 - γ)³`, so `η G / 2` at `η = (1 - γ)³ / 4`; 2026-10-20; Mei et al., algorithm 1 and theorem 4's step size `(1 - γ)³ / 8`, page 6; nothing copied)
-58. (an optimal deterministic rule `σ`, one no listed action improves on, bounds every softmax value; the gap `δ(θ) = Σ_s μ(s) (V^σ(s) - V_θ(s))` in `[0, 1/(1 - γ)]`; 2026-10-20; Mei et al., lemma 8 and theorem 4, page 6; nothing copied)
+58. (an optimal deterministic rule `σ`, one no listed action improves on, bounds every softmax value, as any function no listed action improves on bounds every policy on the listed actions (2026-10-20); the gap `δ(θ) = Σ_s μ(s) (V^σ(s) - V_θ(s))` in `[0, 1/(1 - γ)]`; 2026-10-20; Mei et al., lemma 8 and theorem 4, page 6; nothing copied)
 59. (restated: lemma 8 in the gradient's coordinates, weighted by `1 / μ(x)`, as `δ(θ) ≤ Σ_x |g(x, σ x)| / ((1 - γ) m c)` for `μ ≥ m` and `π_θ(σ x | x) ≥ c`, and squared, `δ² ≤ n G / ((1 - γ) m c)²`; 2026-10-20)
 60. (restated: theorem 4's `O(1/t)` rate as `δ_T (1 + a T) ≤ 1 / (1 - γ)` with `a = η (m c)² (1 - γ) / (2 n)`, a lower bound `c` on `π_{θ_t}(σ x | x)` for `t < T` assumed in place of lemma 9; theirs `16 S / (c² (1 - γ)⁶ t)` times distribution-mismatch factors; 2026-10-20)
 61. (finite lists over the reals: `(Σ f)² ≤ |l| Σ f²`, a listed term of a sum non-negative on the list at most the sum, a least element of a decidable property, positive lower bounds over a list and over `0, ..., n`, a common time for properties that persist; 2026-10-20; nothing copied; a lower bound of any function on a list, a listed element exceeding `c` or none, and sums at most the length times `c`, 2026-10-20)
@@ -159,3 +164,8 @@ Notes:
 73. (restated: Agarwal, Kakade, Lee and Mahajan, arXiv 1908.00261v5, lemma C.7 (pages 63 and 64), at a state with `μ(x) > 0` and a listed action of positive limit advantage: the normaliser exceeds every bound from some time on, so do some scores of any listed actions whose weight tends to 1, the actions of limit advantage 0 among them, and some score falls below every bound; as eventual bounds, not limits of the largest and least scores; under `ExcludedMiddle`; 2026-10-20)
 74. (the proof of lemma C.11 (pages 65 and 66) recast: with the advantage of `a` below `-c` from `T` on, each listed score stays above `min(L, θ_T(x, b)) - η/(1 - γ)² - (θ_T(x, a) - θ_k(x, a))/((1 - γ)² μ(x) c)` while `a`'s stays at or above `L`, by induction, in place of their sums over the times another score decreases; 2026-10-20)
 75. (restated: the same, lemma C.11, second claim: an action with negative limit advantage has score eventually below every bound, at a state with `μ(x) > 0` and a listed action of positive limit advantage; the first claim is SoftmaxScores' `score_up_from`; under `ExcludedMiddle`; 2026-10-20)
+76. (restated: Agarwal, Kakade, Lee and Mahajan, arXiv 1908.00261v5, lemma C.8 (page 64), for every action of limit advantage at most 0 rather than 0, after a lead time from which the improving action's advantage is positive and its Q-value above theirs; lemma C.10 (page 65) one action at a time, under `ExcludedMiddle`; 2026-10-20)
+77. (restated: the same, lemmas C.9 (pages 64 and 65) and C.12 (page 67), the set `B₀(a₊)` as an indicator defined by `ExcludedMiddle` over all actions, not only those of limit advantage 0; C.12's divergence as a bound exceeded from some time on; 2026-10-20)
+78. (restated: the same, equations (46) and (47) of the proof of theorem 5.1 (pages 67 and 68): each unmarked action's term at least `-π_k(a₊) A_∞(x, a₊)/(2n)` from some time on, the sum non-negative; the ratio of weights through `Analysis/Exp`'s `exp_lower` instead of `ln`; 2026-10-20)
+79. (the proof of theorem 5.1 (pages 67 and 68) recast: the marked gradient sum at most 0, so the marked summed score does not rise, against its unboundedness, instead of a strictly negative sum against divergence; every listed action's limit advantage at most 0 where `μ(x) > 0`; 2026-10-20)
+80. (restated: the same, theorem 5.1 (page 18): with `μ > 0`, the limit value at least that of every policy and every rule on the listed actions, and `V_k → V^σ` for a rule `σ` optimal among them; `ltv σ ≤ W` for `W` no listed action improves on, by the Bellman residual; 2026-10-20)

@@ -1,7 +1,7 @@
 (** The exponential function as an axiomatic stub: a function R -> R
     with exp 0 = 1, exp (x + y) = exp x * exp y and 1 + x ≤ exp x.
-    Positivity, monotonicity, injectivity, exp (- x) = / exp x and the
-    tangent line below exp are derived.
+    Positivity, monotonicity, injectivity, exp (- x) = / exp x, the
+    tangent line below exp and exp (- / x) ≤ x for x > 0 are derived.
 
     Original. The axioms are the three textbook properties from which
     the rest follows; the lemma names follow Rocq Stdlib's Exp_prop.v
@@ -9,14 +9,14 @@
     [exp] is an axiom, so the examples are instances of the laws.
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, Hierarchy
-    Operations and Notations, HoTT Basics, Types.
+    Dependencies: Reals Axioms, Ring, Order, Inequalities, Archimedean,
+    Hierarchy Operations and Notations, HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
@@ -130,3 +130,21 @@ Proof.
   - exact (Rlt_le_incl _ _ (exp_pos m)).
   - exact (exp_ineq1_le _).
 Qed.
+
+(** * Small values *)
+
+Lemma exp_upper (x : R) : x ≤ exp x.
+Proof. exact (Rle_trans _ _ _ (Rlt_le_incl _ _ (Rlt_plus_pos x 1 Rlt_0_1))
+                (Rle_rewrite_l (Rplus_comm 1 x) (exp_ineq1_le x))). Qed.
+
+(** [exp] takes values below any [x > 0]: [exp (- / x) = / exp (/ x)
+    ≤ / (/ x)]. *)
+Lemma exp_lower (x : R) (hx : 0 < x) : exp (- / x) ≤ x.
+Proof.
+  pose proof (Rinv_pos x hx) as i0.
+  rewrite exp_Ropp.
+  refine (Rle_rewrite_r _ (Rinv_le_contravar _ _ i0 (exp_upper (/ x)))).
+  pose proof Rlt_0_1 as one. field_paths; repeat split; apply Rlt_Req_neq'; assumption.
+Qed.
+
+Example exp_lower_1 : exp (- / 1) ≤ 1 := exp_lower 1 Rlt_0_1.

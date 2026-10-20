@@ -6,7 +6,7 @@ Their history is in `Original.md`; the conventions are in
 
 | Quince file | Lines | Note |
 | --- | --- | --- |
-| `theories/Analysis/Exp.v` | 132 | original (stub: four axioms; the rest derived) |
+| `theories/Analysis/Exp.v` | 150 | original (stub: four axioms; the rest derived) |
 | `theories/Analysis/Ln.v` | 121 | original (stub: two axioms; the rest derived) |
 | `theories/Analysis/Rpower.v` | 53 | original (defined as exp (y * ln x)) |
 | `theories/Analysis/Sqrt.v` | 89 | original (defined by cases on trichotomy; `sqrt_exp_ln`, `ln_sqrt`, `sqrt_mult` added 2026-10-18) |

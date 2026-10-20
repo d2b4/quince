@@ -1,0 +1,155 @@
+(** Exact softmax policy gradient on an MDP converges to the optimal
+    value (Agarwal et al.'s theorem 5.1). Take rewards in [[0, 1]],
+    start weights [μ > 0] at every state summing to 1, any start
+    [θ₁] and SoftmaxRate's step size. The values [V_k] rise to the
+    limit [V_∞] (SoftmaxLimits), and [Q_∞(x, a)] is the action value of
+    [V_∞], the limit passing through the expectation. By SoftmaxNoGain
+    no listed action has a positive limit advantage, so no listed action
+    improves on [V_∞]. Hence [V_∞] is at least the value of every policy
+    on the listed actions (SoftmaxGap) and of every deterministic rule
+    choosing listed actions, by the Bellman residual. For a rule [σ]
+    optimal among the listed actions, as in SoftmaxGap, [V_∞] is its
+    value: [V_k] tends to [V^σ] at every state. Example: the start
+    policy's value is at most that of an optimal rule.
+
+    Original, following Agarwal, Kakade, Lee and Mahajan, "On the theory
+    of policy gradient methods: optimality, approximation, and
+    distribution shift", arXiv 1908.00261v5, theorem 5.1 (page 18,
+    proved on pages 67 and 68); nothing copied.
+
+    Contents:
+    1. Rules below a function no listed action improves on
+    2. The limit is the optimal value (theorem 5.1)
+    3. Examples
+
+    Layer: MDP.
+    Dependencies: SoftmaxNoGain, SoftmaxGap, SoftmaxLimits, SoftmaxRate,
+    SoftmaxPolicy, StochasticPolicy, BellmanResidual, BellmanPolicy,
+    BellmanOptimal, PmfSeries, Mdp, Pmf; Analysis Sequences,
+    LimitAlgebra, LimitOrder; Combinatorics FiniteSum, FiniteSumRing;
+    Reals Axioms, Ring, Order, Inequalities; Numbers Linarith; Hierarchy
+    Operations, Notations, Orders, Ring, OrderedRing, OrderedField; HoTT
+    Basics, Types, Spaces.List, Spaces.Finite, ExcludedMiddle.
+
+    License: MIT (this repository's LICENSE). Original. *)
+
+From HoTT Require Import Basics Types Spaces.List.Core Spaces.Finite.Fin Spaces.Finite.Finite
+  ExcludedMiddle.
+From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
+From Quince.Combinatorics Require Import FiniteSum FiniteSumRing.
+From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Numbers Require Import Linarith.
+From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder.
+From Quince.MDP Require Import Pmf PmfSeries Mdp BellmanPolicy BellmanOptimal BellmanResidual
+  StochasticPolicy SoftmaxPolicy SoftmaxRate SoftmaxLimits SoftmaxGap SoftmaxNoGain.
+Local Open Scope hierarchy_scope.
+
+#[local] Existing Instance iscommutativemonoid_plus_finitesumring.
+
+(** An order fact, proved apart from the sections, whose terms carry
+    proofs that [linarith] cannot read as atoms. *)
+Lemma le_of_sub_nonpos (u v : R) (h : u - v ≤ 0) : u ≤ v.
+Proof. linarith. Qed.
+
+(** * 1. Rules below a function no listed action improves on *)
+
+Section Rules.
+
+  Context {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
+    (reward : forall s, A s -> X -> R) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1).
+
+  (** [V^σ - W] is the discounted sum of the residual [T^σ W - W]. *)
+  Theorem rule_value_le_super (σ : DecRule (A := A)) (W : X -> R)
+    (hW : forall x, act_value t reward γ W x (σ x) ≤ W x) (s : X)
+    : ltv t reward σ γ hγ0 hγ1 s ≤ W s.
+  Proof.
+    assert (hr : forall x, bellman_op t reward γ σ W x - W x ≤ 0).
+    { intros x. pose proof (hW x). change (bellman_op t reward γ σ W x) with
+        (act_value t reward γ W x (σ x)). linarith. }
+    pose proof (disc_expect_le t γ hγ0 hγ1 σ s _ (fun _ => 0) hr) as h.
+    rewrite disc_expect_const, <- (bellman_residual t reward γ hγ0 hγ1 σ s W) in h.
+    assert (z : 0 / (1 - γ) = 0) by ring_paths. rewrite z in h.
+    set (a1 := ltv t reward σ γ hγ0 hγ1 s) in *. set (a2 := W s) in *. clearbody a1 a2. linarith.
+  Qed.
+
+End Rules.
+
+(** * 2. The limit is the optimal value (theorem 5.1) *)
+
+Section Optimal.
+
+  Context `{Funext} `{ExcludedMiddle} {X : Type} `{Finite X} {A : X -> Type}
+    (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
+    (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
+    (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
+    (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
+    (hμ1 : fsum μ = 1) (hμ : forall s, 0 < μ s) (θ1 : forall s, A s -> R).
+
+  Local Notation th k := (softmax_iter t reward acts ne γ hγ0 hγ1 μ θ1 k).
+  Local Notation V k := (pol_value t reward acts (softmax acts ne (th k)) γ hγ0 hγ1).
+  Local Notation Vl := (value_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1).
+  Local Notation Ql := (q_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1).
+
+  Lemma q_lim_act (x : X) (a : A x) : Ql x a = act_value t reward γ Vl x a.
+  Proof.
+    refine (UL_sequence _ _ _ (q_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x a) _).
+    exact (CV_plus _ _ _ _ (Un_cv_const _)
+             (CV_mult _ _ _ _ (Un_cv_const γ)
+                (pmf_expect_limit (t x a) (fun k => V k) Vl
+                   (value_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1)))).
+  Qed.
+
+  (** No listed action improves on the limit value. *)
+  Theorem lim_act_le (x : X) (a : A x) (i : InList a (acts x))
+    : act_value t reward γ Vl x a ≤ Vl x.
+  Proof.
+    rewrite <- q_lim_act.
+    pose proof (adv_lim_nonpos t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x (hμ x) a i) as h.
+    exact (le_of_sub_nonpos _ _ h).
+  Qed.
+
+  Theorem lim_ge_policy (pol : ListPolicy acts) (x : X)
+    : pol_value t reward acts pol γ hγ0 hγ1 x ≤ Vl x.
+  Proof. exact (pol_value_le_super t reward acts γ hγ0 hγ1 pol Vl lim_act_le x). Qed.
+
+  Theorem lim_ge_rule (σ : DecRule (A := A)) (hσ : forall s, InList (σ s) (acts s)) (x : X)
+    : ltv t reward σ γ hγ0 hγ1 x ≤ Vl x.
+  Proof. exact (rule_value_le_super t reward γ hγ0 hγ1 σ Vl (fun s => lim_act_le s _ (hσ s)) x). Qed.
+
+  (** Theorem 5.1: for a rule [σ] on the listed actions that no listed
+      action improves on, [V_k(x) → V^σ(x)]. *)
+  Theorem softmax_pg_optimal (σ : DecRule (A := A)) (hσ : forall s, InList (σ s) (acts s))
+    (hopt : forall x a, InList a (acts x)
+                        -> act_value t reward γ (ltv t reward σ γ hγ0 hγ1) x a
+                           ≤ ltv t reward σ γ hγ0 hγ1 x) (x : X)
+    : Un_cv (fun k => V k x) (ltv t reward σ γ hγ0 hγ1 x).
+  Proof.
+    assert (e : Vl x = ltv t reward σ γ hγ0 hγ1 x).
+    { apply Rle_antisym; [| exact (lim_ge_rule σ hσ x)].
+      exact (Un_cv_le_const _ _ _ (value_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x)
+               (fun k => softmax_le_optimal t reward acts ne γ hγ0 hγ1 σ hopt (th k) x)). }
+    rewrite <- e. exact (value_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x).
+  Qed.
+
+End Optimal.
+
+(** * 3. Examples *)
+
+Section Examples.
+
+  Context `{Funext} `{ExcludedMiddle} {X : Type} `{Finite X} {A : X -> Type}
+    (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
+    (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
+    (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
+    (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
+    (hμ1 : fsum μ = 1) (hμ : forall s, 0 < μ s) (θ1 : forall s, A s -> R).
+
+  (** The start policy's value is at most the limit value. *)
+  Example start_le_lim (x : X)
+    : pol_value t reward acts (softmax acts ne θ1) γ hγ0 hγ1 x
+      ≤ value_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x.
+  Proof.
+    exact (lim_ge_policy t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 hμ θ1 (softmax acts ne θ1) x).
+  Qed.
+
+End Examples.
