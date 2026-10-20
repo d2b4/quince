@@ -17,14 +17,14 @@
 
     Layer: Algebra.
     Dependencies: GroupHom, IntPower, PairSums, Module, ModuleHom,
-    FreeModule; Combinatorics ListSum; Hierarchy Operations, Notations,
+    FreeModule; Combinatorics ListSum, FiniteSum; Hierarchy Operations, Notations,
     Monoid, Ring; HoTT Basics, Types, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Algebra Require Import GroupHom IntPower PairSums Module ModuleHom FreeModule.
 
 Local Open Scope hierarchy_scope.
@@ -54,7 +54,7 @@ Section FreeModuleRec.
 
   Theorem fvec_rec_basis (m : Fin n -> M) (j : Fin n) : fvec_rec m (fbasis n j) = m j.
   Proof.
-    unfold fvec_rec. refine (sum_fin_single n j _ _ @ _).
+    unfold fvec_rec. refine (sum_fin_single n _ j _ @ _).
     - intros i q. change (scalar (kronecker n i j) (m i) = 0).
       rewrite (kronecker_neq n i j q). exact (scalar_zero_l _).
     - change (scalar (kronecker n j j) (m j) = m j). rewrite kronecker_refl. exact (scalar_one _).

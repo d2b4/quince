@@ -23,7 +23,7 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Monoid.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum FiniteSum.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Comparing places *)
@@ -105,26 +105,6 @@ Qed.
 Section Sums.
 
   Context {A : Type} `{Plus A, Zero A} `{!IsCommutativeMonoid (A := A) plus zero}.
-
-  Lemma sum_fin_zero (n : nat) : sum_fin n (fun _ => 0) = 0.
-  Proof.
-    induction n as [| n IH]; [reflexivity |].
-    exact (ap (fun w => w + 0) IH @ monoid_unit_l 0).
-  Qed.
-
-  Lemma sum_fin_plus (n : nat) (f g : Fin n -> A)
-    : sum_fin n (fun k => f k + g k) = sum_fin n f + sum_fin n g.
-  Proof.
-    induction n as [| n IH].
-    - exact (monoid_unit_l 0)^.
-    - change (sum_fin n (fun k => f (inl k) + g (inl k)) + (f (inr tt) + g (inr tt))
-              = (sum_fin n (fun k => f (inl k)) + f (inr tt))
-                + (sum_fin n (fun k => g (inl k)) + g (inr tt))).
-      rewrite IH. set (a := sum_fin n _). set (b := sum_fin n _).
-      refine ((sg_assoc _ _ _)^ @ _ @ sg_assoc _ _ _). apply ap.
-      refine (sg_assoc _ _ _ @ _ @ (sg_assoc _ _ _)^).
-      exact (ap (fun w => w + _) (commonoid_comm _ _)).
-  Qed.
 
   Lemma sum_fin_swap (n m : nat) (F : Fin n -> Fin m -> A)
     : sum_fin n (fun i => sum_fin m (fun j => F i j)) = sum_fin m (fun j => sum_fin n (fun i => F i j)).

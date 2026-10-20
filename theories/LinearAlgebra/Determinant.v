@@ -67,7 +67,7 @@ Section Determinant.
 
   Theorem det_identity (n : nat) : det (identity_matrix (R := R) n) = 1.
   Proof.
-    unfold det. refine (fsum_single perm_id _ _ @ _).
+    unfold det. refine (fsum_single _ perm_id _ @ _).
     - intros s ne. unfold leibniz_term.
       destruct (fin_forall_dec (fun i => s i = i) (fun i => dec_paths _ _)) as [a | [i q]].
       + elim (ne (path_perm (g := perm_id) a)).

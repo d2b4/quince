@@ -30,7 +30,7 @@
 
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Algebra Require Import GroupHom IntPower PairSums Module.
 
 Local Open Scope hierarchy_scope.
@@ -43,18 +43,6 @@ Section SumSingle.
 
   Lemma sum_fin_vanish (n : nat) (g : Fin n -> M) (h : forall i, g i = 0) : sum_fin n g = 0.
   Proof. exact (sum_fin_ext n g _ h @ sum_fin_zero n). Qed.
-
-  Lemma sum_fin_single (n : nat) (j : Fin n) (g : Fin n -> M) (h : forall i, i <> j -> g i = 0)
-    : sum_fin n g = g j.
-  Proof.
-    induction n as [| n IH]; [destruct j |]. destruct j as [j | []].
-    - change (sum_fin n (fun k => g (inl k)) + g (inr tt) = g (inl j)).
-      rewrite (h (inr tt) (inr_ne_inl tt j)).
-      refine (monoid_unit_r _ @ IH j (fun k => g (inl k)) _).
-      intros i q. apply h. intro p. exact (q (path_sum_inl _ p)).
-    - change (sum_fin n (fun k => g (inl k)) + g (inr tt) = g (inr tt)).
-      rewrite (sum_fin_vanish n _ (fun i => h (inl i) (inl_ne_inr i tt))). exact (monoid_unit_l _).
-  Qed.
 
 End SumSingle.
 
@@ -110,7 +98,7 @@ Section FreeModule.
 
   Lemma sum_kronecker (v : Fin n -> R) (k : Fin n) : sum_fin n (fun i => v i * kronecker k i) = v k.
   Proof.
-    refine (sum_fin_single n k _ _ @ _).
+    refine (sum_fin_single n _ k _ @ _).
     - intros i q. rewrite (kronecker_neq k i (fun p => q p^)). exact (ring_mult_0_r _).
     - rewrite kronecker_refl. exact (monoid_unit_r (op := mult) _).
   Qed.

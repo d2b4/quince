@@ -22,7 +22,7 @@
 
     Layer: Algebra.
     Dependencies: GroupHom, IntPower, PairSums, CRingNormal,
-    CRingTactic, Module, ModuleHom, FreeModule, FreeModuleRec, Matrix; Combinatorics ListSum;
+    CRingTactic, Module, ModuleHom, FreeModule, FreeModuleRec, Matrix; Combinatorics ListSum, FiniteSum;
     Hierarchy Operations, Notations, Monoid, Ring, AlgebraStructures;
     HoTT Basics, Types, Spaces.Finite.
 
@@ -31,7 +31,7 @@
 
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring AlgebraStructures.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Algebra Require Import GroupHom IntPower PairSums CRingNormal CRingTactic Module
   ModuleHom FreeModule FreeModuleRec Matrix.
 
@@ -93,7 +93,7 @@ Section MatrixRing.
   Theorem matrix_apply_identity {n : nat} (v : fvec n) : matrix_apply (identity_matrix n) v = v.
   Proof.
     apply path_forall; intro i. unfold matrix_apply, identity_matrix.
-    refine (sum_fin_single n i _ _ @ _).
+    refine (sum_fin_single n _ i _ @ _).
     - intros l q. rewrite (kronecker_neq n i l (fun p => q p^)). exact (ring_mult_0_l _).
     - rewrite kronecker_refl. exact (monoid_unit_l (op := mult) _).
   Qed.
@@ -138,7 +138,7 @@ Section Homomorphisms.
     : matrix_of_hom (matrix_apply A) = A.
   Proof.
     apply path_forall; intro i; apply path_forall; intro j.
-    unfold matrix_of_hom, matrix_apply, fbasis. refine (sum_fin_single n j _ _ @ _).
+    unfold matrix_of_hom, matrix_apply, fbasis. refine (sum_fin_single n _ j _ @ _).
     - intros l q. rewrite (kronecker_neq n l j q). exact (ring_mult_0_r _).
     - rewrite kronecker_refl. exact (monoid_unit_r (op := mult) _).
   Qed.

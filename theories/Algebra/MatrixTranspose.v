@@ -27,7 +27,7 @@
 
     Layer: Algebra.
     Dependencies: GroupHom, IntPower, PairSums, Module, FreeModule,
-    Matrix; Combinatorics ListSum; Hierarchy Operations, Notations,
+    Matrix; Combinatorics ListSum, FiniteSum; Hierarchy Operations, Notations,
     Monoid, Ring; HoTT Basics, Types, Spaces.Finite.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
@@ -35,7 +35,7 @@
 
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Algebra Require Import GroupHom IntPower PairSums Module FreeModule Matrix.
 
 Local Open Scope hierarchy_scope.
@@ -120,7 +120,7 @@ Section Transpose.
     : matrix_mult (matrix_diag v) (matrix_diag w) = matrix_diag (fun i => v i * w i).
   Proof.
     apply path_forall; intro i; apply path_forall; intro j. unfold matrix_mult, matrix_diag.
-    refine (sum_fin_single n i _ _ @ _).
+    refine (sum_fin_single n _ i _ @ _).
     - intros l q. rewrite (kronecker_neq n i l (fun p => q p^)), ring_mult_0_r.
       exact (ring_mult_0_l _).
     - rewrite kronecker_refl, (monoid_unit_r (op := mult) (v i)).

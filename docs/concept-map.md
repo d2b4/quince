@@ -566,20 +566,17 @@ lattice is a DCPO (`OrderTheory/CompleteLatticeDCPO`). `HPropDCPO`'s `hprop_exis
 `HProp`; its least-upper-bound proof stays, as its order is
 implication, not the lattice order.
 
+Fixed on 2026-10-20, from the review of section 4: monoid laws of
+finite sums proved twice. `Algebra/PairSums`' `sum_fin_zero` and
+`sum_fin_plus`, `Algebra/FreeModule`'s `sum_fin_single` and
+`LinearAlgebra/PermSum`'s `fsum_single` are deleted; their callers use
+`Combinatorics/FiniteSum`'s lemmas of the same names, whose statements
+are the same but whose explicit arguments come in the order function,
+then point, so fourteen call sites swap two arguments.
+
 Open, from the review of section 4 on 2026-10-20:
 
-1. **Monoid laws of finite sums proved twice.** `Algebra/PairSums`
-   proves `sum_fin_zero` and `sum_fin_plus` for a commutative monoid,
-   the statements and context of `Combinatorics/FiniteSum`'s;
-   `Algebra/FreeModule` proves `sum_fin_single` for an abelian group,
-   an instance of `FiniteSum`'s for a commutative monoid; and
-   `LinearAlgebra/PermSum` proves `fsum_single` for a commutative ring
-   with an extra `DecidablePaths X`, which `FiniteSum`'s needs neither.
-   Sixteen files import `PairSums` and four `PermSum`; a file importing
-   both copies gets whichever it imports last. Fixing it leaves one
-   proof of each: delete the copies and import `Combinatorics/FiniteSum`,
-   with the statements unchanged. One batch.
-2. **Ring laws of finite sums restated at each layer.**
+1. **Ring laws of finite sums restated at each layer.**
    `Combinatorics/FiniteSum` stops at commutative monoids, so every layer
    that needs a constant factor or a difference out of a finite sum
    proves it again: `Algebra/Matrix`'s `sum_fin_mult_l` and
@@ -594,7 +591,7 @@ Open, from the review of section 4 on 2026-10-20:
    `Hierarchy/Ring`'s classes (which `Combinatorics/` may import), and
    makes the others those at their rings, names and statements
    unchanged. One batch.
-3. **Order laws of finite sums restated at each layer.**
+2. **Order laws of finite sums restated at each layer.**
    `Analysis/VectorBounds`' `sum_fin_le` (at `R`),
    `LinearAlgebra/EuclideanNorm`'s `sum_fin_nonneg` (for an ordered
    field) and `MDP/FiniteSelect`'s `fsum_le` and `fsum_term_le` (at `R`)
@@ -602,4 +599,4 @@ Open, from the review of section 4 on 2026-10-20:
    `Combinatorics/` states. Ten files name them. Fixing it states them
    once in `Combinatorics/` over `Hierarchy/OrderedRing`'s ordered
    semirings and makes the four those at their rings, names and
-   statements unchanged. One batch, after (2), whose file it extends.
+   statements unchanged. One batch, after (1), whose file it extends.

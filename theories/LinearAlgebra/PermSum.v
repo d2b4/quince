@@ -116,15 +116,6 @@ Section PermSum.
     unfold sum_along. apply sum_fin_ext. intro k. exact (ap f (eisretr e _)).
   Qed.
 
-  Lemma fsum_single {X : Type} `{Finite X} `{DecidablePaths X} (x0 : X) (f : X -> R)
-    (h : forall x, x <> x0 -> f x = 0) : fsum f = f x0.
-  Proof.
-    pose proof (merely_equiv_fin X) as en. strip_truncations.
-    refine (fsum_enum _ en f @ _ @ ap f (eissect en x0)).
-    unfold sum_along. apply (sum_fin_single _ (en x0)). intros k q. apply h.
-    intro e. apply q. exact ((eisretr en k)^ @ ap en e).
-  Qed.
-
   Lemma fsum_neg {X : Type} `{Finite X} (f : X -> R) : fsum (fun x => - f x) = - fsum f.
   Proof.
     refine ((monoid_unit_r (op := plus) _)^ @ ap (plus _) (group_inv_r (op := plus) (fsum f))^ @ _).

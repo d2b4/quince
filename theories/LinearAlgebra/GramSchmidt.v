@@ -23,14 +23,14 @@
 
     Layer: LinearAlgebra.
     Dependencies: DotProduct, EuclideanNorm; Algebra Module,
-    FreeModule; Combinatorics ListSum; Hierarchy Operations, Notations,
+    FreeModule; Combinatorics ListSum, FiniteSum; Hierarchy Operations, Notations,
     Monoid, Ring, Field, OrderedRing; HoTT Basics, Types, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field OrderedRing.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 
@@ -89,7 +89,7 @@ Section Orthogonal.
     (x : fvec n) (i : Fin k) : dot (proj_family ws x) (ws i) = dot x (ws i).
   Proof.
     unfold proj_family. refine (dot_sum_fin_l k _ (ws i) @ _).
-    refine (sum_fin_single k i _ (fun j q => dot_scalar_l _ _ _ @ ap (mult _) (hw j i q)
+    refine (sum_fin_single k _ i (fun j q => dot_scalar_l _ _ _ @ ap (mult _) (hw j i q)
                                                @ ring_mult_0_r _) @ _).
     exact (dot_scalar_l _ _ _ @ proj_coef_dot (ws i) x).
   Qed.

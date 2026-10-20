@@ -21,14 +21,14 @@
 
     Layer: Algebra.
     Dependencies: GroupHom, SymmetricGroup, PairSums; Combinatorics
-    ListSum, FinSumPermute; Hierarchy Operations, Notations, Monoid;
+    ListSum, FinSumPermute, FiniteSum; Hierarchy Operations, Notations, Monoid;
     HoTT Basics, Types, Spaces.Nat, Spaces.Finite.Fin.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Monoid.
-From Quince.Combinatorics Require Import ListSum FinSumPermute.
+From Quince.Combinatorics Require Import ListSum FinSumPermute FiniteSum.
 From Quince.Algebra Require Import GroupHom SymmetricGroup PairSums.
 Local Open Scope hierarchy_scope.
 

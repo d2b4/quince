@@ -20,7 +20,7 @@
 
     Layer: LinearAlgebra.
     Dependencies: Algebra PairSums, Module, FreeModule, FreeModuleRec, Matrix,
-    MatrixRing, MatrixTranspose, CRingTactic; Combinatorics ListSum;
+    MatrixRing, MatrixTranspose, CRingTactic; Combinatorics ListSum, FiniteSum;
     Hierarchy Operations, Notations, Monoid, Ring, Field; HoTT Basics,
     Types, Spaces.Finite.
 
@@ -28,7 +28,7 @@
 
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Algebra Require Import PairSums Module FreeModule FreeModuleRec Matrix MatrixRing
   MatrixTranspose CRingTactic.
 
@@ -101,7 +101,7 @@ Section Dot.
 
   Lemma dot_fbasis_r {n : nat} (u : fvec n) (j : Fin n) : dot u (fbasis n j) = u j.
   Proof.
-    refine (sum_fin_single n j _ _ @ _).
+    refine (sum_fin_single n _ j _ @ _).
     - intros i q. unfold fbasis, kronecker. destruct (dec_paths i j) as [p | _].
       + elim (q p).
       + exact (ring_mult_0_r _).

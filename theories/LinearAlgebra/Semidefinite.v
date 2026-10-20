@@ -25,7 +25,7 @@
     Layer: LinearAlgebra.
     Dependencies: Symmetric, DotProduct, EuclideanNorm, LinearMap; Algebra
     Module, FreeModule, PairSums, Matrix, MatrixRing, MatrixTranspose,
-    CRingTactic; Combinatorics ListSum; Hierarchy
+    CRingTactic; Combinatorics ListSum, FiniteSum; Hierarchy
     Operations, Notations, Orders, Monoid, Ring, Field, OrderedRing,
     OrderedField, OrderedSquares; HoTT Basics, Types, Spaces.Finite.
 
@@ -34,7 +34,7 @@
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
   OrderedField OrderedSquares.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Algebra Require Import Module FreeModule PairSums Matrix MatrixRing MatrixTranspose
   CRingTactic.
 From Quince.LinearAlgebra Require Import LinearMap Symmetric DotProduct EuclideanNorm.
@@ -76,7 +76,7 @@ Section CovarianceDef.
     : matrix_mult (matrix_diag w) B = fun k j => w k * B k j.
   Proof.
     apply path_forall; intro k; apply path_forall; intro j. unfold matrix_mult, matrix_diag.
-    refine (sum_fin_single m k _ _ @ _).
+    refine (sum_fin_single m _ k _ @ _).
     - intros l q. rewrite (kronecker_neq m k l (fun p => q p^)), ring_mult_0_r.
       exact (ring_mult_0_l _).
     - rewrite kronecker_refl, (monoid_unit_r (op := mult) (w k)). reflexivity.
@@ -120,7 +120,7 @@ Section Semidefinite.
     : matrix_apply (matrix_diag w) v = fun i => w i * v i.
   Proof.
     apply path_forall; intro i. unfold matrix_apply, matrix_diag.
-    refine (sum_fin_single n i _ _ @ _).
+    refine (sum_fin_single n _ i _ @ _).
     - intros l q. rewrite (kronecker_neq n i l (fun p => q p^)), ring_mult_0_r.
       exact (ring_mult_0_l _).
     - rewrite kronecker_refl, (monoid_unit_r (op := mult) (w i)). reflexivity.

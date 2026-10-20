@@ -69,7 +69,7 @@ Section Triangular.
     (u : forall i j : Fin n, (fin_to_nat j < fin_to_nat i)%nat -> U i j = 0)
     : det U = prod_fin n (fun i => U i i).
   Proof.
-    unfold det. refine (fsum_single perm_id _ _ @ _).
+    unfold det. refine (fsum_single _ perm_id _ @ _).
     - intros s ne. unfold leibniz_term. destruct (perm_moves_down s ne) as [i q].
       exact (ap (mult _) (prod_fin_zero n _ i (u i (s i) q)) @ ring_mult_0_r _).
     - unfold leibniz_term, sign_ring. rewrite sign_id. exact (monoid_unit_l (op := mult) _).

@@ -22,7 +22,7 @@
 
     Layer: LinearAlgebra.
     Dependencies: VectorSpace, LinearMap; Algebra PairSums, Module, Matrix, MatrixRing,
-    FreeModule, CRingTactic; Combinatorics ListSum; Hierarchy
+    FreeModule, CRingTactic; Combinatorics ListSum, FiniteSum; Hierarchy
     Operations, Notations, Monoid, Ring, Field; HoTT Basics, Types,
     Spaces.Finite.
 
@@ -31,7 +31,7 @@
 
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Algebra Require Import PairSums Module FreeModule Matrix MatrixRing CRingTactic.
 From Quince.LinearAlgebra Require Import VectorSpace LinearMap.
 
@@ -46,7 +46,7 @@ Section RowOps.
   Lemma sum_fin_identity_l {m n : nat} (A : matrix (R := R) m n) (i : Fin m) (j : Fin n)
     : sum_fin m (fun l => identity_matrix m i l * A l j) = A i j.
   Proof.
-    unfold identity_matrix. refine (sum_fin_single m i _ _ @ _).
+    unfold identity_matrix. refine (sum_fin_single m _ i _ @ _).
     - intros l q. rewrite (kronecker_neq m i l (fun p => q p^)). exact (ring_mult_0_l _).
     - rewrite kronecker_refl. exact (monoid_unit_l (op := mult) _).
   Qed.
