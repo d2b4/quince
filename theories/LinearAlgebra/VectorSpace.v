@@ -55,7 +55,7 @@ Section Span.
     := issubmodule_image (fvec_rec k vs).
 
   Lemma span_in {k : nat} (vs : Fin k -> M) (j : Fin k) : span vs (vs j).
-  Proof. exact (tr (fbasis k j; fvec_rec_basis k vs j)). Defined.
+  Proof. exact (tr (fbasis k j; fvec_rec_basis k vs j)). Qed.
 
   Lemma submodule_sum_fin (P : M -> Type) `{!IsSubmodule (R := R) P} (k : nat) (u : Fin k -> M)
     (h : forall j, P (u j)) : P (sum_fin k u).
@@ -63,7 +63,7 @@ Section Span.
     induction k as [| k IH].
     - exact (subgroup_unit P).
     - exact (subgroup_op P _ _ (IH (fun j => u (inl j)) (fun j => h (inl j))) (h (inr tt))).
-  Defined.
+  Qed.
 
   (** The span is the least submodule containing the family. *)
   Theorem span_least (P : M -> Type) `{!IsSubmodule (R := R) P} {k : nat} (vs : Fin k -> M)
@@ -71,7 +71,7 @@ Section Span.
   Proof.
     unfold span, image. refine (Trunc_rec _). intros [c p]. destruct p.
     exact (submodule_sum_fin P k _ (fun j => submodule_scalar P (c j) (vs j) (h j))).
-  Defined.
+  Qed.
 
   (** * 2. Linear independence *)
 
@@ -94,7 +94,7 @@ Section StandardBasis.
   Proof. unfold fvec_rec. symmetry. exact (fvec_decompose n c). Qed.
 
   Theorem span_fbasis (v : fvec n) : span (M := fvec (R := R) n) (R := R) (fbasis n) v.
-  Proof. exact (tr (v; fvec_rec_fbasis v)). Defined.
+  Proof. exact (tr (v; fvec_rec_fbasis v)). Qed.
 
   Theorem lin_indep_fbasis : lin_indep (M := fvec (R := R) n) (R := R) (fbasis n).
   Proof. intros c p. exact ((fvec_rec_fbasis c)^ @ p). Qed.

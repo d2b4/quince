@@ -497,12 +497,7 @@ inequality lemmas of `Analysis/` are now one call of it.
 Open from the review of section 11 (2026-10-20), in the order the
 process takes them:
 
-1. Four proofs of propositions end in `Defined`, against
-   `docs/standards/proofs.md`: `span_in`, `submodule_sum_fin`,
-   `span_least` and `span_fbasis` (`VectorSpace`; the span is an image
-   and a submodule's predicate is an `hProp`). The whole tree builds
-   with all four `Qed`. Fix: change them.
-2. Two searches over `Fin m` repeat one induction:
+1. Two searches over `Fin m` repeat one induction:
    `LinearSystem`'s `search_fin` decides a decidable predicate, and
    `Elimination`'s earlier `search_nonzero` is the same search at
    "index at least `p` and entry non-zero". Builds on it:
