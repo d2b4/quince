@@ -4,7 +4,9 @@
     expectation under a mass function the sum of its values weighted by
     the masses. For the dot
     product [vdot] of [MDP/LinearTDMean]: [0 ≤ |u|²],
-    [|u · v| ≤ |u|² + |v|²], and the squared norm after a step [w + a G].
+    [|u · v| ≤ |u|² + |v|²], the squared norm after a step [w + a G],
+    [|u + v|² ≤ 3 |u|² + 3 |v|²], and [|A v|² ≤ ‖A‖² |v|²] for a square
+    matrix [A] with [‖A‖²] its squared Frobenius norm.
 
     Original.
 
@@ -90,3 +92,27 @@ Lemma vdot_step {n : nat} (w G : Fin n -> R) (a : R)
 Proof.
   unfold vdot. rewrite <- !sum_fin_scal, <- !sum_fin_plus. apply sum_fin_ext. intro i. ring_paths.
 Qed.
+
+Lemma vdot_minus_r {n : nat} (u v w : Fin n -> R)
+  : vdot u (fun j => v j - w j) = vdot u v - vdot u w.
+Proof. unfold vdot. rewrite sum_fin_minus. apply sum_fin_ext. intro j. ring_paths. Qed.
+
+Lemma vdot_plus_sq_le `{Funext} {n : nat} (u v : Fin n -> R)
+  : vdot (fun j => u j + v j) (fun j => u j + v j) ≤ 3 * vdot u u + 3 * vdot v v.
+Proof.
+  pose proof (vdot_step u v 1) as e.
+  assert (e' : (fun i => u i + 1 * v i) = (fun j => u j + v j)).
+  { apply path_forall. intro i. ring_paths. }
+  rewrite e' in e. rewrite e.
+  pose proof (vdot_abs_le u v) as h. pose proof (Rle_abs (vdot u v)).
+  pose proof (vdot_self_nonneg u). pose proof (vdot_self_nonneg v).
+  assert (e2 : (1 + 1) * vdot u v + 1 * 1 * vdot v v = vdot u v + vdot u v + vdot v v)
+    by ring_paths.
+  rewrite <- (Rplus_assoc (vdot u u)), e2. linarith.
+Qed.
+
+(** [|A v|² ≤ ‖A‖² |v|²], by Cauchy-Schwarz in each row. *)
+Lemma vdot_matrix_le `{Funext} {n : nat} (A : Fin n -> Fin n -> R) (v : Fin n -> R)
+  : vdot (fun j => sum_fin n (fun i => A j i * v i)) (fun j => sum_fin n (fun i => A j i * v i))
+    ≤ matrix_bound A * vdot v v.
+Proof. exact (matrix_apply_bound A v). Qed.

@@ -111,6 +111,15 @@ maintain status columns.
   (`Optimization/StochasticGradient` has two, `StochasticStep` two
   more). Distributing products over sums before reifying atoms, a
   monomial normal form for the atoms, would remove these rewrites.
+- 2026-10-20: three more `linarith` limits, met in `MDP/ChainPoissonBounds`,
+  `ChainPoissonFinite` and `LinearTDChainBound`: it ignores equality
+  hypotheses, so `D - G = E` must be rewritten into an inequality first;
+  it compares atoms syntactically, so `fsum` elaborated with two
+  different (convertible) instance paths, or a beta-redex `(fun i => _) j`
+  beside its reduct, are two atoms (`set ... in *` or `cbv beta` first);
+  and it fails with "No matching clauses for match" on atoms applied to
+  proofs such as `td_KA t hd hm ...` until they are generalized. All
+  three fail with an unhelpful message rather than "no certificate".
 
 - 2026-10-20: importing `Measure/FiniteMeasure` into what is now `MDP/LinearTDNoise`
   (beside `Measure/MeasurableReal`, `Integrable` and `CondExpRealFactor`)
