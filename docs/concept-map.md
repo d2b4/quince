@@ -507,3 +507,41 @@ the eight rows that wrote an absolute value with pipes, and 24 rows of
 the ledger, now write the pipe as `\|`, and one ledger row lacking its
 closing pipe has it. `scripts/check_standards.sh` now fails on a table
 row of `docs/` whose unescaped pipes differ in number from its header's.
+
+Open, from the review of section 1 on 2026-10-19:
+
+1. **`Reals/` re-proves sixteen ordered-field and power lemmas that
+   `Hierarchy/` proves for every ordered field.** `Reals/Axioms`
+   (`Rle_lt_trans`, `Rlt_le_trans`, `Rplus_le_compat_r`,
+   `Rplus_le_0_compat`), `Reals/Inequalities` (`Rplus_lt_compat_r`,
+   `Rlt_minus_pos`, `Ropp_lt_0`, `Rmult_lt_0_compat`,
+   `Rmult_le_compat_l`, `Rmult_le_compat_r`, `Rinv_pos`, `INR_nonneg`,
+   `INR_S_pos`, `Rle_0_sqr`, `Rplus_le_compat`) and `Reals/Pow`
+   (`pow_mult_distrib`) each have their own proof of a statement that
+   `Hierarchy/OrderedRing`, `OrderedField`, `OrderedSquares` or `Power`
+   proves generically (`le_lt_trans`, `lt_le_trans`,
+   `ordered_ring_plus_le_r`, `ordered_ring_plus_nonneg`,
+   `strict_ordered_ring_plus_lt_r`, `sub_pos_of_lt`, `neg_pos_of_neg`,
+   `strict_ordered_ring_mult_pos`, `mult_le_l`, `mult_le_r`,
+   `inv_pos`, `of_nat_nonneg`, `of_nat_pos`, `square_nonneg`,
+   `ordered_ring_plus_le`, `npow_mult_distrib`); several of the generic
+   ones, such as `mult_le_r` and `npow_mult_distrib`, are used nowhere.
+   Fixing it leaves one proof per fact, so that a lemma added for
+   ordered fields serves `R` and the rationals at once. About 220 files
+   use these names, but none needs to change: the fix keeps every name
+   and statement. Fix in one batch: define each of the sixteen as the
+   generic lemma at `R`, and compare the declaration lines and `Print
+   Assumptions` before and after.
+2. **`Rmax` and `Rmin` are defined beside `dec_max` and `dec_min`.**
+   `Reals/MinMax` defines the maximum and minimum of two reals by
+   `Rle_lt_dec`, with sixteen lemmas of its own;
+   `Hierarchy/DecidablePseudoOrder` defines them for every ordered
+   field with decidable paths by trichotomy, and proves them a lattice
+   order (`islatticeorder_decidable`), which `Hierarchy/LatticeOfOrder`
+   turns into an `IsLattice`. Nothing connects the two, so section 1's
+   lattice lemmas never apply to `R`'s maxima, and
+   `islattice_latticeorder` is used by no file. 78 files use `Rmax` or
+   `Rmin`. Fix in one batch: prove `Rmax x y = dec_max x y` and
+   `Rmin x y = dec_min x y`, register `R`'s lattice order and lattice
+   for `Rmin` and `Rmax` as instances, and derive the lemmas of
+   `Reals/MinMax` that the lattice laws give.
