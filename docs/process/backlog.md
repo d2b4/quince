@@ -140,3 +140,14 @@ maintain status columns.
   for the variance of the discounted return. A concentration row for
   Bernstein's inequality, through the sub-exponential moment bound,
   would unblock it.
+- 2026-10-20, owner request: a file that cites a theorem, definition
+  or proof from a book or paper names the work's edition or version
+  and the locator read (section, theorem or page): a book as
+  `<Author>, <Title>, <edition> (<year>), Theorem <n>`, an arXiv paper
+  by the version read (`arXiv 1808.00915v1, §6.2, p. 27`); an edition
+  or locator not read from the work itself is marked as from memory.
+  Plan: item 2 of "Line 1 is a docstring" in
+  `docs/standards/file-layout.md`, and its example if it cites a work.
+  One docs-only commit before the next node; no sweep of existing
+  headers, which get the edition when a session next edits the file
+  or a review reaches it.
