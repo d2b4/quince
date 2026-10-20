@@ -5,8 +5,9 @@
     measurable subsets the partial sums of [mu] tend to [mu] of the
     union. Under Univalence [mu] agrees on subsets with the same
     members and is finitely additive. The zero function is a finite
-    measure, and finite measures are closed under sums and under
-    scaling by a non-negative real.
+    measure, and finite measures are closed under sums, under
+    scaling by a non-negative real and under restriction to a
+    measurable subset.
 
     Original; Folland, *Real Analysis*, section 1.3, for the
     statements. Measures here take values in the reals, so they are
@@ -16,17 +17,17 @@
     Contents:
     1. Disjoint sequences and finite measures
     2. Finite additivity
-    3. Examples: zero, sums, scaling
+    3. Examples: zero, sums, scaling, restriction
 
     Layer: Measure.
     Dependencies: SigmaAlgebra; Reals Axioms, Ring, Inequalities, Sum;
     Analysis Sequences, LimitAlgebra; Hierarchy Operations, Notations,
     HPropLattice, CompleteLattice, Subsets; HoTT Basics, Types,
-    Truncations, Universes.TruncType.
+    Truncations, Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.TruncType.
+From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice CompleteLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Inequalities Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra.
@@ -92,7 +93,7 @@ Section Additivity.
 
 End Additivity.
 
-(** * 3. Examples: zero, sums, scaling *)
+(** * 3. Examples: zero, sums, scaling, restriction *)
 
 Section Examples.
 
@@ -127,6 +128,24 @@ Section Examples.
     - refine (ap (mult c) measure_bot @ _). ring_paths.
     - intros U mU dU. refine (Un_cv_ext _ _ _ (fun n => (sum_f_R0_scal _ n c)^) _).
       exact (CV_scal c _ _ (measure_sigma_additive U mU dU)).
+  Qed.
+
+  (** Restriction to a measurable subset [W]: [U ↦ mu (U ⊓ W)]. *)
+  Global Instance isfinitemeasure_restrict `{Univalence} `{ExcludedMiddle} `{!IsSigmaAlgebra X}
+    (W : X -> HProp) (mW : is_measurable W) (mu : (X -> HProp) -> R) `{!IsFiniteMeasure mu}
+    : IsFiniteMeasure (fun U => mu (U ⊓ W)).
+  Proof.
+    snapply Build_IsFiniteMeasure.
+    - intros U mU. exact (measure_nonneg _ (measurable_meet U W mU mW)).
+    - refine (_ @ measure_bot). apply ap. apply path_subset; intros x u; [exact (fst u) | destruct u].
+    - intros U mU dU.
+      assert (e : sup U ⊓ W = sup (fun n => U n ⊓ W)).
+      { apply path_subset; intros x u.
+        - destruct u as [s w]. strip_truncations. destruct s as [n v]. exact (tr (n; (v, w))).
+        - strip_truncations. destruct u as [n [v w]]. exact (tr (n; v), w). }
+      cbv beta. rewrite e.
+      refine (measure_sigma_additive (fun n => U n ⊓ W) (fun n => measurable_meet _ _ (mU n) mW) _).
+      intros m n x u v. exact (dU m n x (fst u) (fst v)).
   Qed.
 
 End Examples.
