@@ -50,7 +50,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Operation classes and notations: `Le`, `Lt`, `Meet`, `Join`, `Top`, `Bot`, `Plus`, `Mult`, `Zero`, `One`, `Neg`, `Inv`, `Apart` | present | Quince `Hierarchy/Operations`, `Notations`; re-proved from Coq-HoTT `Classes.interfaces.canonical_names`, with Mathlib's `Order` and `Algebra` names where they differ |
 | Order predicates: `IsPreOrder`, `IsPartialOrder`, `IsTotalOrder`, `IsStrictOrder`, apartness | present | Quince `Hierarchy/Orders`, `Apartness`; re-proved from Coq-HoTT `Classes.interfaces.orders`, `abstract_algebra`. `OrderTheory/PartialOrder` refounded on `IsPartialOrder` since 2026-10-17 |
 | Semilattice and lattice predicates through Boolean and Heyting | present | Quince `Hierarchy/Lattice`, `LatticeOrder`, `BoundedLattice`, `Complement`, `DistributiveLattice`, `BooleanAlgebra`, `Exponential`, `Heyting`, with `HPropLattice` as the second instance; from UniMath `OrderTheory.Lattice.*` in the shape of Coq-HoTT `Classes.interfaces.abstract_algebra` |
-| Algebra predicates: semigroup, monoid, group, abelian group, semiring, ring, commutative ring, integral domain, field, decidable field | present | Quince `Hierarchy/Monoid` (over explicit operations), `Ring`, `Field`; re-proved from Coq-HoTT `Classes.interfaces.abstract_algebra`, with Mathlib's noncommutative semiring and ring and its zero-product law; `Classes.theory.*` and UniMath `Algebra.*` remain sources for the theory of each |
+| Algebra predicates: semigroup, monoid, group, abelian group, semiring, ring, commutative ring, integral domain, field, decidable field | present | Quince `Hierarchy/Monoid` (over explicit operations), `Ring`, `Field`, `DecField`; re-proved from Coq-HoTT `Classes.interfaces.abstract_algebra`, with Mathlib's noncommutative semiring and ring and its zero-product law; `Classes.theory.*` and UniMath `Algebra.*` remain sources for the theory of each |
 | Ordered algebra: ordered ring, ordered field, Archimedean field | present | Quince `Hierarchy/OrderedRing` (the ordered field with decidable trichotomy), with `Reals/Axioms` as the instance; re-proved from Coq-HoTT `Classes.interfaces.orders` in Mathlib's shape. The constructive ordered field of HoTT Book chapter 11 is `Hierarchy/ConstructiveOrderedField` since 2026-10-18, with these ordered fields as instances (`DecidablePseudoOrder`) |
 | Structure records derived from the predicates, one per structure | present | Quince `Hierarchy/OrderStructures`, `AlgebraStructures`; mechanical from the rows above |
 
@@ -497,28 +497,14 @@ inequality lemmas of `Analysis/` are now one call of it.
 Open from the review of section 10 (2026-10-20), in the order the
 process takes them:
 
-1. Decidable-field lemmas proved for `zmod p` only. Section 1 of
-   `NumberTheory/Wilson` (`zmod_one_ne_zero`, `zmod_inv_unique`,
-   `zmod_inv_nonzero`, `zmod_inv_inv`, `zmod_neg_one_ne_zero`) uses only
-   `IsDecField`, and `zmod_square_one` (`y * y = 1` gives `y = 1` or
-   `y = -1`) holds in any decidable field with decidable paths, by
-   `(y - 1)(y + 1) = 0`, where Wilson goes through representatives and
-   Euclid's lemma. `Hierarchy/ConstructiveField` has the apartness
-   versions, but reaching them needs `Funext` through
-   `isfield_isdecfield`. Fixing it lets `wilson_zmod` (40 lines, twice
-   its neighbours) be stated for any finite decidable field. Builds on
-   it: `Wilson`. Fix: the six lemmas in `Hierarchy/Field` for any
-   `IsDecField` (the square-root one under `DecidablePaths`), without
-   `Funext`; Wilson's section 1 and `zmod_square_one` become
-   instances.
-2. Seven proofs of propositions end in `Defined`, against
+1. Seven proofs of propositions end in `Defined`, against
    `docs/standards/proofs.md`: `multiples_of_abs_l` and
    `multiples_of_iff_nat` (`IntDivides`), `multiples_of_gcd`
    (`IntGcd`), `int_bezout_unsign` (`IntBezout`), `int_residue_lt`
    (`IntResidue`), `fold_prime_list_prod` and `for_all_prime_list`
    (`PrimeFactorization`). The whole tree builds with all seven `Qed`.
    Fix: change them.
-3. The integer Chinese remainder theorem re-derives section 9's
+2. The integer Chinese remainder theorem re-derives section 9's
    combination lemma. `NumberTheory/IntCRT`'s `int_crt_solution_l` and
    `_r`, with the helper `int_crt_vanish`, prove on representatives
    what `Algebra/ChineseRemainder`'s `crt_map_combine` gives at the

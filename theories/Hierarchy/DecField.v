@@ -1,0 +1,108 @@
+(** Inverses in a decidable field. The inverse of a nonzero [y] is a
+    two-sided inverse, the only one: any [z] with [z y = 1] is [/ y].
+    So the inverse of a nonzero element is nonzero and inverting twice
+    gives it back. With decidable paths, a product is zero only if a
+    factor is, and the elements equal to their own inverse, those with
+    [y y = 1], are [1] and [-1], since [(y + 1)(y - 1) = 0]. None of
+    this needs [Funext], which the passage to [IsField] through the
+    apartness [x <> y] in Field.v does.
+
+    Original, with Coq-HoTT Classes.theory.dec_fields
+    ([dec_recip_ne_0_iff]) and Mathlib [inv_inv],
+    [eq_inv_of_mul_eq_one_left] and [mul_self_eq_one_iff] as the
+    statement list only.
+
+    Contents:
+    1. Inverses
+    2. Zero products and the square roots of one
+    3. Examples
+
+    Layer: Hierarchy.
+    Dependencies: Operations, Notations, Monoid, Ring, Field; HoTT
+    Basics, Types.
+
+    License: MIT (this repository's LICENSE). Original. *)
+
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field.
+Local Open Scope hierarchy_scope.
+
+Section DecFieldInverse.
+
+  Context {A : Type} `{Plus A, Mult A, Zero A, One A, Neg A, Inv A} `{!IsDecField A}.
+
+  (** * 1. Inverses *)
+
+  Lemma decfield_inv_l (y : A) (ny : y <> 0) : / y * y = 1.
+  Proof. exact (cring_mult_comm _ _ @ decfield_mult_inv y ny). Qed.
+
+  Lemma decfield_mult_one_nonzero (y z : A) (e : z * y = 1) : y <> 0.
+  Proof.
+    intro w. apply decfield_nontrivial. exact (e^ @ ap (mult z) w @ ring_mult_0_r z).
+  Qed.
+
+  Lemma decfield_inv_unique (y z : A) (e : z * y = 1) : / y = z.
+  Proof.
+    pose proof (decfield_mult_one_nonzero y z e) as ny.
+    refine ((monoid_unit_l (op := mult) (/ y))^ @ ap (fun w => w * / y) e^ @ _).
+    refine ((sg_assoc (op := mult) _ _ _)^ @ ap (mult z) (decfield_mult_inv y ny) @ _).
+    exact (monoid_unit_r (op := mult) z).
+  Qed.
+
+  Lemma decfield_inv_nonzero (y : A) (ny : y <> 0) : / y <> 0.
+  Proof. exact (decfield_mult_one_nonzero (/ y) y (decfield_mult_inv y ny)). Qed.
+
+  Lemma decfield_inv_inv (y : A) (ny : y <> 0) : / / y = y.
+  Proof. exact (decfield_inv_unique (/ y) y (decfield_mult_inv y ny)). Qed.
+
+  Lemma decfield_inv_one : / (1 : A) = 1.
+  Proof. exact (decfield_inv_unique one one (monoid_unit_l (op := mult) one)). Qed.
+
+  Lemma decfield_neg_one_nonzero : (- one : A) <> 0.
+  Proof.
+    intro z. apply decfield_nontrivial.
+    exact ((ring_neg_neg one)^ @ ap neg z @ group_inv_unit (op := plus)).
+  Qed.
+
+  (** * 2. Zero products and the square roots of one *)
+
+  Context `{DecidablePaths A}.
+
+  Lemma decfield_zero_product_dec (x y : A) (p : x * y = 0) : (x = 0) + (y = 0).
+  Proof.
+    destruct (dec (x = 0)) as [a | nx]; [exact (inl a) | right].
+    refine ((monoid_unit_l (op := mult) y)^ @ ap (fun w => w * y) (decfield_inv_l x nx)^ @ _).
+    exact ((sg_assoc (op := mult) _ _ _)^ @ ap (mult (/ x)) p @ ring_mult_0_r _).
+  Defined.
+
+  Lemma decfield_square_one (y : A) (e : y * y = 1) : (y = 1) + (y = - one).
+  Proof.
+    assert (p : (y + - one) * (y + one) = 0).
+    { rewrite ring_distr_l, !ring_distr_r, e, ring_neg_mult_l, ring_neg_mult_l.
+      rewrite (monoid_unit_l (op := mult)), (monoid_unit_r (op := mult)),
+        (monoid_unit_r (op := mult)).
+      refine ((sg_assoc (op := plus) _ _ _)^ @ ap (plus one) _ @ group_inv_r (op := plus) one).
+      refine (sg_assoc (op := plus) _ _ _ @ ap (fun w => w + - one) (group_inv_l (op := plus) y)
+              @ _).
+      exact (monoid_unit_l (op := plus) (- one)). }
+    destruct (decfield_zero_product_dec _ _ p) as [a | a].
+    - left.
+      refine ((monoid_unit_r (op := plus) y)^ @ ap (plus y) (group_inv_l (op := plus) one)^ @ _).
+      refine (sg_assoc (op := plus) _ _ _ @ ap (fun w => w + one) a @ _).
+      exact (monoid_unit_l (op := plus) one).
+    - right. exact (group_inv_unique (op := plus) one y (abgroup_comm _ _ @ a)).
+  Defined.
+
+End DecFieldInverse.
+
+(** * 3. Examples *)
+
+(** In the two-element field one is its own inverse, and the only
+    square root of one is one, which is also [-1]. *)
+Example decfield_inv_one_bool : @inv _ inv_bool true = true
+  := @decfield_inv_one Bool _ _ _ _ _ _ isdecfield_bool.
+
+Example decfield_square_one_bool
+  : (if @decfield_square_one Bool _ _ _ _ _ _ isdecfield_bool _ true idpath
+     then true else false) = true
+  := idpath.

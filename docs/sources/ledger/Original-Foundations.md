@@ -96,11 +96,12 @@ Their history is in `Original.md`; the conventions are in
 | `theories/NumberTheory/Euler.v` | 80 | original [61] |
 | `theories/Combinatorics/ListNoDup.v` | 72 | original (lists without repetition; statement list from Stdlib `NoDup`, `Permutation_NoDup`) |
 | `theories/NumberTheory/WilsonResidues.v` | 124 | original [62] |
-| `theories/NumberTheory/Wilson.v` | 173 | original [63] |
+| `theories/NumberTheory/Wilson.v` | 123 | original [63] |
 | `theories/NumberTheory/IntCRT.v` | 94 | original, section 9's `ChineseRemainder` specialised [64] |
 | `theories/NumberTheory/IntModCRT.v` | 105 | original [65] |
 | `theories/Combinatorics/FinInjective.v` | 147 | original over the kernel's `fin_transpose_last_with` and `unfunctor_sum_l`; statement shape from [66] |
 | `theories/Hierarchy/Subsets.v` | 130 | original over `HPropLattice` and `CompleteLattice` [67] |
+| `theories/Hierarchy/DecField.v` | 108 | original over `Hierarchy/Field` [68] |
 
 Notes:
 
@@ -166,8 +167,9 @@ Notes:
 60. (the totient by counting, computing, and the count of units; statement list from Mathlib `Nat.totient`, `ZMod.card_units_eq_totient`, `Nat.totient_prime`)
 61. (powers of classes; through `Algebra/RingUnits`' group of units, Euler's and Fermat's theorems; statement list from Mathlib `ZMod.pow_totient`, `ZMod.pow_card_sub_one_eq_one`)
 62. (the classes of `m, ..., 1` as a list without repetition of the nonzero classes, with product the class of `m!`; the product computes)
-63. (Wilson's theorem through the inverse pairs, the square roots of one by Euclid's lemma; statement from Mathlib `ZMod.wilsons_lemma`)
+63. (Wilson's theorem through the inverse pairs, the square roots of one from `Hierarchy/DecField`; statement from Mathlib `ZMod.wilsons_lemma`)
 64. (the solution the Bézout combination, unique, computing; statement list from Stdlib `ZArith.Znumtheory`, Mathlib `Int.chineseRemainder`)
 65. (the ring equivalence of `zmod (m n)` with the product by least residues; no Univalence; the inverse computes; statement from Mathlib `ZMod.chineseRemainder`)
 66. Mathlib `Finite.injective_iff_bijective`; a map moving no index down is the identity, added 2026-10-18 for triangular determinants
 67. (subsets `X -> HProp` with the pointwise meet, join, top, bottom and type-indexed suprema, inclusion, the complement under Funext (moved from `Topology/Compact` on 2026-10-18), preimages, extensionality under Univalence; statement list from UniMath `Topology.Prelim`)
+68. (inverses in a decidable field without `Funext`: two-sided and unique, nonzero, involutive, `/ 1 = 1`, `-1 <> 0`; with decidable paths, an untruncated zero-product law and `y * y = 1` gives `y = 1` or `y = -1`; shapes from Coq-HoTT `Classes.theory.dec_fields` and Mathlib `inv_inv`, `mul_self_eq_one_iff`. Replaces Wilson's `zmod p`-only lemmas, known defect 1 of the section 10 review)
