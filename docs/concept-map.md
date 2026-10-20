@@ -494,17 +494,4 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 ## Known defects, in the order the process takes them
 
-Open from the review of section 10 (2026-10-20), in the order the
-process takes them:
-
-1. The integer Chinese remainder theorem re-derives section 9's
-   combination lemma. `NumberTheory/IntCRT`'s `int_crt_solution_l` and
-   `_r`, with the helper `int_crt_vanish`, prove on representatives
-   what `Algebra/ChineseRemainder`'s `crt_map_combine` gives at the
-   ideals of multiples of `m` and `n` together with `IntMod`'s
-   `zmod_path_iff`; the file's one bridge, `int_ideal_coprime`, is used
-   by nothing, so the map row's "section 9's Chinese remainder row
-   specialised" holds for `IntModCRT` but not for `IntCRT`. Builds on
-   it: `IntModCRT`. Fix: prove the two congruences from
-   `crt_map_combine` and drop `int_crt_vanish`.
-
+None is open.
