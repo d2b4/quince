@@ -33,7 +33,7 @@
     Layer: Topology.
     Dependencies: Space, Metric, Compact, CompleteMetric, InnerProduct,
     InnerNorm, Hilbert, Parallelogram, NearestPoint, NearestExists;
-    Algebra Module;
+    Algebra Subgroup, Module, Submodule;
     Numbers Linarith; Reals Axioms, Ring, Order, Inequalities; Hierarchy
     Operations, Notations, Orders, Monoid, Ring, Field, OrderedRing,
     OrderedField, OrderedSquares, HPropLattice, Subsets; HoTT Basics,
@@ -45,7 +45,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
   OrderedField OrderedSquares HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
-From Quince.Algebra Require Import Module.
+From Quince.Algebra Require Import Subgroup Module Submodule.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space Metric Compact CompleteMetric InnerProduct InnerNorm
   Hilbert Parallelogram NearestPoint NearestExists.
@@ -66,16 +66,16 @@ Section Complement.
     : orthogonal_complement M v = Build_HProp (forall z : V, M z -> ip v z = 0)
     := idpath.
 
-  Global Instance issubspace_orthogonal_complement (M : V -> HProp)
-    : IsSubspace (orthogonal_complement M).
+  Global Instance issubmodule_orthogonal_complement (M : V -> HProp)
+    : IsSubmodule (R := R) (orthogonal_complement M).
   Proof.
-    split.
+    refine (issubmodule_criterion (R := R) _ _ _ _).
     - intros z _. exact (inner_zero_l ip z).
     - intros u v hu hv z mz. rewrite (inner_plus_l ip), (hu z mz), (hv z mz). ring_paths.
     - intros r v hv z mz. rewrite (inner_scalar_l ip), (hv z mz). ring_paths.
   Qed.
 
-  Context (M : V -> HProp) `{!IsSubspace M}.
+  Context (M : V -> HProp) `{!IsSubmodule (R := R) M}.
 
   (** * 2. Nearest points of a subspace
 
@@ -88,15 +88,15 @@ Section Complement.
     split.
     - intros h. refine (fst h, fun w hw => _).
       pose proof (inner_of_nearest ip M (subspace_convex M) x y h (y + w)
-                    (subspace_plus _ _ (fst h) hw)) as h1.
+                    (subgroup_op M _ _ (fst h) hw)) as h1.
       pose proof (inner_of_nearest ip M (subspace_convex M) x y h (y - w)
-                    (subspace_minus M _ _ (fst h) hw)) as h2.
+                    (subgroup_op_inv M _ _ (fst h) hw)) as h2.
       assert (e1 : ip (x - y) ((y + w) - y) = ip (x - y) w) by (inner_expand ip; ring_paths).
       assert (e2 : ip (x - y) ((y - w) - y) = - ip (x - y) w) by (inner_expand ip; ring_paths).
       rewrite e1 in h1. rewrite e2 in h2.
       apply Rle_antisym; [exact h1 | linarith].
     - intros [my p]. refine (nearest_of_inner ip M x y my (fun z mz => _)).
-      rewrite (p (z - y) (subspace_minus M z y mz my)). exact (Rle_refl 0).
+      rewrite (p (z - y) (subgroup_op_inv M z y mz my)). exact (Rle_refl 0).
   Qed.
 
   (** * 3. Orthogonal decompositions are unique *)
@@ -106,7 +106,7 @@ Section Complement.
     : prod (a = a') (b = b').
   Proof.
     assert (ea : a = a').
-    { pose proof (subspace_minus M a a' ma ma') as mw.
+    { pose proof (subgroup_op_inv M a a' ma ma') as mw.
       apply (minus_cancel ip). apply (inner_self_zero ip).
       pose proof (ap (fun v => ip v (a - a')) e) as e'. simpl in e'.
       rewrite !(inner_plus_l ip), (pb _ mw), (pb' _ mw) in e'.
@@ -128,13 +128,13 @@ Section Projection.
 
   #[local] Instance open_V' : Open V := open_metric (inner_dist ip).
 
-  Context (M : V -> HProp) `{!IsSubspace M} (kM : closed M).
+  Context (M : V -> HProp) `{!IsSubmodule (R := R) M} (kM : closed M).
 
   Definition ortho_proj (x : V) : V
-    := (nearest_point ip M (subspace_convex M) kM (tr ((0 : V); subspace_zero (M := M))) x).1.
+    := (nearest_point ip M (subspace_convex M) kM (tr ((0 : V); subgroup_unit M)) x).1.
 
   Lemma ortho_proj_nearest (x : V) : IsNearest ip M x (ortho_proj x).
-  Proof. exact (nearest_point ip M (subspace_convex M) kM (tr ((0 : V); subspace_zero (M := M))) x).2. Qed.
+  Proof. exact (nearest_point ip M (subspace_convex M) kM (tr ((0 : V); subgroup_unit M)) x).2. Qed.
 
   Lemma ortho_proj_mem (x : V) : M (ortho_proj x).
   Proof. exact (fst (ortho_proj_nearest x)). Qed.
@@ -167,7 +167,7 @@ Section Projection.
     rewrite (group_inv_r (op := plus) x). exact (inner_zero_l ip z).
   Qed.
 
-  Example ortho_proj_zero : ortho_proj 0 = 0 := ortho_proj_of_mem 0 subspace_zero.
+  Example ortho_proj_zero : ortho_proj 0 = 0 := ortho_proj_of_mem 0 (subgroup_unit M).
 
   Lemma ortho_proj_idem (x : V) : ortho_proj (ortho_proj x) = ortho_proj x.
   Proof. exact (ortho_proj_of_mem _ (ortho_proj_mem x)). Qed.
@@ -176,7 +176,7 @@ Section Projection.
 
   Theorem ortho_proj_plus (x x' : V) : ortho_proj (x + x') = ortho_proj x + ortho_proj x'.
   Proof.
-    refine (ortho_proj_unique _ _ (subspace_plus _ _ (ortho_proj_mem x) (ortho_proj_mem x'))
+    refine (ortho_proj_unique _ _ (subgroup_op M _ _ (ortho_proj_mem x) (ortho_proj_mem x'))
               (fun z mz => _)).
     pose proof (ortho_proj_perp x z mz) as e. pose proof (ortho_proj_perp x' z mz) as e'.
     inner_expand ip. inner_expand ip.
@@ -188,7 +188,7 @@ Section Projection.
 
   Theorem ortho_proj_scalar (c : R) (x : V) : ortho_proj (scalar c x) = scalar c (ortho_proj x).
   Proof.
-    refine (ortho_proj_unique _ _ (subspace_scalar c _ (ortho_proj_mem x)) (fun z mz => _)).
+    refine (ortho_proj_unique _ _ (submodule_scalar (R := R) M c _ (ortho_proj_mem x)) (fun z mz => _)).
     pose proof (ortho_proj_perp x z mz) as e.
     inner_expand ip. rewrite (inner_plus_l ip), (inner_neg_l ip) in e.
     refine ((_ : _ = c * (ip x z - ip (ortho_proj x) z)) @ _).

@@ -44,9 +44,6 @@ Section Bilinear.
 
   Context (a : V -> V -> R) `{!IsBilinear (R := R) a}.
 
-  Global Instance islinearfunctional_form_r (u : V) : IsLinearFunctional (a u).
-  Proof. split; [exact (bilinear_plus_r a u) | exact (fun r w => bilinear_scalar_r a r u w)]. Qed.
-
   Lemma bilinear_minus_l (u v w : V) : a (u - v) w = a u w - a v w.
   Proof.
     rewrite (bilinear_plus_l a).

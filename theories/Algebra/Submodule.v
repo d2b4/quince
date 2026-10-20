@@ -1,6 +1,7 @@
 (** Submodules. A submodule of a left module is an additive subgroup
     closed under scalars. Its elements form a module under the
-    restricted operations. The zero submodule, the whole module,
+    restricted operations. A proposition holding at zero and closed
+    under sums and scalars is a submodule. The zero submodule, the whole module,
     intersections and sums [N + N' = {n + n'}] are submodules. For a
     module homomorphism the kernel and the image are submodules, and
     so is the preimage of a submodule.
@@ -13,7 +14,7 @@
 
     Contents:
     1. Submodules and their modules
-    2. Zero, whole, intersections and sums
+    2. The criterion; zero, whole, intersections and sums
     3. Kernels, images and preimages
 
     Layer: Algebra.
@@ -77,6 +78,20 @@ Section Examples.
 
   Context {R : Type} `{IsRing R} {M : Type} `{Plus M, Zero M, Neg M, Scalar R M}
     `{!IsLeftModule R M}.
+
+  (** A proposition holding at zero and closed under sums and scalars is
+      a submodule: negation is scaling by [-1]. *)
+  Definition issubmodule_criterion (P : M -> Type) `{forall m, IsHProp (P m)} (p0 : P 0)
+    (pplus : forall m m' : M, P m -> P m' -> P (m + m'))
+    (pscalar : forall (r : R) (m : M), P m -> P (scalar r m)) : IsSubmodule (R := R) P.
+  Proof.
+    refine (Build_IsSubmodule _ _ _ _ _ _ _ (Build_IsSubgroup _ _ _ _ P _ p0 pplus _) pscalar).
+    intros m pm.
+    exact (transport P (scalar_neg_l (R := R) one m @ ap neg (scalar_one m)) (pscalar (- one) m pm)).
+  Defined.
+
+  Example issubmodule_whole_criterion : IsSubmodule (R := R) (fun _ : M => Unit)
+    := issubmodule_criterion _ tt (fun _ _ _ _ => tt) (fun _ _ _ => tt).
 
   Global Instance issubmodule_zero : IsSubmodule (R := R) (fun m : M => m = 0)
     := Build_IsSubmodule _ _ _ _ _ _ _ issubgroup_trivial

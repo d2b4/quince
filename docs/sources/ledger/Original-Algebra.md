@@ -59,13 +59,13 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Topology/Hausdorff.v` | 205 | original over `Topology/Interior`, `Compact` and `ContinuousMap`, with Coq-HoTT's `PropResizing` as a hypothesis [48] |
 | `theories/Topology/InnerProduct.v` | 142 | original over section 9's `Algebra/Module` [49] |
 | `theories/Topology/InnerNorm.v` | 179 | original over `Topology/InnerProduct`, `Metric` and section 5's `sqrt` [50] |
-| `theories/Topology/Parallelogram.v` | 134 | original over `Topology/InnerProduct` and section 9's `Algebra/Module` [51] |
+| `theories/Topology/Parallelogram.v` | 122 | original over `Topology/InnerProduct` and section 9's `Algebra/Module` and `Submodule` [51] |
 | `theories/Topology/NearestPoint.v` | 156 | original over `Topology/InnerNorm` and `Parallelogram` [52] |
 | `theories/Topology/NearestExists.v` | 253 | original over `Topology/Hilbert`, `NearestPoint` and `Compact` [53] |
 | `theories/Topology/OrthoProjection.v` | 220 | original over `Topology/NearestPoint` [54] |
-| `theories/Topology/LinearFunctional.v` | 206 | original over `Topology/InnerNorm`, `MetricLimit` and `Parallelogram` [55] |
+| `theories/Topology/LinearFunctional.v` | 184 | original over `Topology/InnerNorm`, `MetricLimit` and `Parallelogram` and section 9's `ModuleHom` and `KernelImage` [55] |
 | `theories/Topology/Riesz.v` | 124 | original over `Topology/OrthoProjection` and `LinearFunctional` [56] |
-| `theories/Topology/BilinearForm.v` | 112 | original over `Topology/LinearFunctional` and `Algebra/Bilinear` [57] |
+| `theories/Topology/BilinearForm.v` | 109 | original over `Topology/LinearFunctional` and `Algebra/Bilinear` [57] |
 | `theories/Topology/LaxMilgram.v` | 183 | original over `Topology/Riesz`, `BilinearForm` and `Contraction` [58] |
 | `theories/Topology/SupMetric.v` | 110 | original over `Analysis/FiniteMax` and `Topology/CompleteMetric` [59] |
 | `theories/Algebra/Bilinear.v` | 126 | original over `Algebra/ModuleHom` [60] |

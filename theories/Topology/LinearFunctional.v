@@ -1,13 +1,14 @@
 (** Continuous linear functionals on a real inner product space. A
-    linear functional ([IsLinearFunctional f]) is additive and
-    homogeneous; it is bounded ([IsBounded f]) when
-    [|f v| ≤ c ‖v‖] for some [c ≥ 0]. A bounded linear functional is
-    continuous, and a continuous one is bounded: continuity at [0]
-    gives an [r] with [|f y| < 1] for [‖y‖ < r], and scaling [v] to
-    norm [r / 2] gives [|f v| ≤ (2 / r) ‖v‖]. The kernel of a bounded
-    linear functional is a closed subspace. Each [ip z] is a bounded
-    linear functional, by Cauchy-Schwarz, and a vector is determined by
-    its inner products ([inner_ext]).
+    linear functional is a module homomorphism into the reals
+    ([IsModuleHom] of Algebra/ModuleHom); it is bounded
+    ([IsBounded f]) when [|f v| ≤ c ‖v‖] for some [c ≥ 0]. A bounded
+    linear functional is continuous, and a continuous one is bounded:
+    continuity at [0] gives an [r] with [|f y| < 1] for [‖y‖ < r], and
+    scaling [v] to norm [r / 2] gives [|f v| ≤ (2 / r) ‖v‖]. The
+    kernel of a bounded linear functional, Algebra/KernelImage's as a
+    proposition, is a closed submodule. Each [ip z] is a bounded linear
+    functional, by Cauchy-Schwarz, and a vector is determined by its
+    inner products ([inner_ext]).
 
     Original; the statements are the textbook ones (Kreyszig,
     Introductory Functional Analysis with Applications, sections 2.7
@@ -16,7 +17,7 @@
     the shapes.
 
     Contents:
-    1. Linear functionals
+    1. The kernel
     2. Bounded functionals are continuous
     3. Continuous functionals are bounded
     4. The kernel is closed
@@ -24,7 +25,8 @@
 
     Layer: Topology.
     Dependencies: Space, FilterLimit, Metric, MetricLimit, RealMetric,
-    Compact, InnerProduct, InnerNorm, Parallelogram; Algebra Module;
+    Compact, InnerProduct, InnerNorm, Parallelogram; Algebra Subgroup,
+    KernelImage, Module, ModuleHom, Submodule;
     Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs,
     AbsTriangle, Dist; Hierarchy Operations, Notations, Orders, Monoid,
     Ring, Field, OrderedRing, OrderedField, OrderedSquares,
@@ -36,7 +38,7 @@ From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
   OrderedField OrderedSquares HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist.
-From Quince.Algebra Require Import Module.
+From Quince.Algebra Require Import Subgroup KernelImage Module ModuleHom Submodule.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space FilterLimit Metric MetricLimit RealMetric Compact
   InnerProduct InnerNorm Parallelogram.
@@ -59,46 +61,22 @@ Proof.
   rewrite e in h. linarith.
 Qed.
 
-(** * 1. Linear functionals *)
+(** * 1. The kernel *)
 
 Section Linear.
 
   Context {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} `{!IsLeftModule R V}.
 
-  Class IsLinearFunctional (f : V -> R) := {
-    functional_plus : forall u v : V, f (u + v) = f u + f v ;
-    functional_scalar : forall (r : R) (v : V), f (scalar r v) = r * f v }.
+  Context (f : V -> R) `{!IsModuleHom (R := R) f}.
 
-  Context (f : V -> R) `{!IsLinearFunctional f}.
+  (** The kernel, [KernelImage]'s as a proposition. *)
 
-  Lemma functional_zero : f 0 = 0.
-  Proof.
-    refine (ap f (scalar_zero_l (R := R) 0)^ @ functional_scalar 0 0 @ _). ring_paths.
-  Qed.
+  Definition kernel_hprop : V -> HProp := fun v => Build_HProp (kernel (eB := 0) f v).
 
-  Lemma functional_neg (v : V) : f (- v) = - f v.
-  Proof.
-    refine (ap f (ap neg (scalar_one v)^ @ (scalar_neg_l (R := R) one v)^)
-              @ functional_scalar _ _ @ _).
-    ring_paths.
-  Qed.
+  Example kernel_hprop_at (v : V) : kernel_hprop v = Build_HProp (f v = 0) := idpath.
 
-  Lemma functional_minus (u v : V) : f (u - v) = f u - f v.
-  Proof. rewrite functional_plus, functional_neg. reflexivity. Qed.
-
-  (** The kernel. *)
-
-  Definition kernel : V -> HProp := fun v => Build_HProp (f v = 0).
-
-  Example kernel_at (v : V) : kernel v = Build_HProp (f v = 0) := idpath.
-
-  Global Instance issubspace_kernel : IsSubspace kernel.
-  Proof.
-    split.
-    - exact functional_zero.
-    - intros u v hu hv. change (f (u + v) = 0). rewrite functional_plus, hu, hv. ring_paths.
-    - intros r v hv. change (f (scalar r v) = 0). rewrite functional_scalar, hv. ring_paths.
-  Qed.
+  Global Instance issubmodule_kernel_hprop : IsSubmodule (R := R) kernel_hprop
+    := issubmodule_kernel f.
 
 End Linear.
 
@@ -110,12 +88,12 @@ Section Functional.
   Definition IsBounded (f : V -> R) : Type
     := merely {c : R & prod (0 ≤ c) (forall v : V, Rabs (f v) ≤ c * inner_norm ip v)}.
 
-  Context (f : V -> R) `{!IsLinearFunctional f}.
+  Context (f : V -> R) `{!IsModuleHom (R := R) f}.
 
   Lemma functional_dist (c : R) (hb : forall v : V, Rabs (f v) ≤ c * inner_norm ip v)
     (x y : V)
     : Rdist (f x) (f y) ≤ c * inner_dist ip x y.
-  Proof. unfold Rdist, inner_dist. rewrite <- (functional_minus f). exact (hb _). Qed.
+  Proof. unfold Rdist, inner_dist. rewrite <- (modulehom_minus f). exact (hb _). Qed.
 
   (** * 2. Bounded functionals are continuous *)
 
@@ -153,7 +131,7 @@ Section Functional.
         rewrite e0.
         pose proof (Rdiv_pos _ _ hr Rlt_0_2). linarith. }
       pose proof (h (scalar t v) hy) as hv.
-      unfold Rdist in hv. rewrite (functional_zero f), functional_scalar in hv.
+      unfold Rdist in hv. rewrite (modulehom_zero f), (modulehom_scalar f) in hv. unfold scalar, scalar_self in hv.
       assert (e1 : 0 - t * f v = - (t * f v)) by ring_paths. rewrite e1 in hv.
       rewrite Rabs_Ropp, Rabs_mult, (Rabs_pos_eq t (Rlt_le_incl _ _ ht)) in hv.
       refine (Rle_rewrite_l (_ : 2 * inner_norm ip v / r * (t * Rabs (f v)) = _)
@@ -162,14 +140,14 @@ Section Functional.
       + unfold t. field_paths. nonzero.
       + field_paths. nonzero.
       + exact (Rlt_le_incl _ _ (Rdiv_pos _ _ (Rmult_lt_0_compat _ _ Rlt_0_2 l) hr)).
-    - rewrite (inner_norm_zero_eq ip v e^), (functional_zero f), Rabs_R0.
+    - rewrite (inner_norm_zero_eq ip v e^), (modulehom_zero f), Rabs_R0.
       refine (Rle_rewrite_r (_ : 0 = _) (Rle_refl 0)). rewrite (inner_norm_zero ip). ring_paths.
     - elim (Rlt_not_le _ _ g (inner_norm_nonneg ip v)).
   Qed.
 
   (** * 4. The kernel is closed *)
 
-  Theorem closed_kernel (b : IsBounded f) : closed (kernel f).
+  Theorem closed_kernel (b : IsBounded f) : closed (kernel_hprop f).
   Proof.
     apply (snd (open_metric_iff (inner_dist ip) _)). intros x nx.
     pose proof (Rabs_pos_lt (f x) nx) as ha.
@@ -191,7 +169,7 @@ Section Inner.
   Context {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R)
     `{!IsInnerProduct V ip}.
 
-  Global Instance islinearfunctional_inner (z : V) : IsLinearFunctional (ip z).
+  Global Instance ismodulehom_inner (z : V) : IsModuleHom (R := R) (ip z).
   Proof. split; [exact (inner_plus_r ip z) | exact (fun r v => inner_scalar_r ip r z v)]. Qed.
 
   Lemma isbounded_inner (z : V) : IsBounded ip (ip z).

@@ -28,7 +28,7 @@
     Layer: Topology.
     Dependencies: Metric, CompleteMetric, Contraction, InnerProduct,
     InnerNorm, Hilbert, Parallelogram, NearestPoint, LinearFunctional,
-    Riesz, BilinearForm; Analysis Sqrt; Algebra Bilinear, Module; Numbers Linarith; Reals
+    Riesz, BilinearForm; Analysis Sqrt; Algebra Bilinear, Module, ModuleHom; Numbers Linarith; Reals
     Axioms, Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy
     Operations, Notations, Orders, Monoid, Ring, Field, OrderedRing,
     OrderedField, OrderedSquares; HoTT Basics, Types, Truncations,
@@ -40,7 +40,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
   OrderedField OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
-From Quince.Algebra Require Import Module Bilinear.
+From Quince.Algebra Require Import Module ModuleHom Bilinear.
 From Quince.Analysis Require Import Sqrt.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Metric CompleteMetric Contraction InnerProduct InnerNorm
@@ -119,7 +119,7 @@ Section LaxMilgram.
     unfold A in *. linarith.
   Qed.
 
-  Theorem lax_milgram (f : V -> R) `{!IsLinearFunctional f} (bf : IsBounded ip f)
+  Theorem lax_milgram (f : V -> R) `{!IsModuleHom (R := R) f} (bf : IsBounded ip f)
     : {u : V & forall v : V, a u v = f v}.
   Proof.
     pose (z := (riesz ip f bf).1).

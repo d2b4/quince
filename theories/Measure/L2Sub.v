@@ -25,7 +25,8 @@
     LpSpace, LpIntegrable, MeasurableReal, Measure, Borel,
     MeasurableMap, SigmaAlgebra, ExtendedReal; Topology Space, Filter,
     FilterConstructions, FilterLimit, Compact, Metric, MetricLimit, CompleteMetric, InnerProduct, InnerNorm,
-    Parallelogram, NearestExists; Numbers Linarith; Reals Axioms, Order,
+    Parallelogram, NearestExists; Algebra Submodule; Numbers Linarith;
+    Reals Axioms, Order,
     Inequalities; Hierarchy Operations, Notations, Orders, OrderedRing;
     HoTT Basics, Types, Truncations, ExcludedMiddle, Projective,
     Colimits.Quotient.
@@ -40,6 +41,7 @@ From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Compact Metric
   MetricLimit CompleteMetric InnerProduct InnerNorm Parallelogram NearestExists.
+From Quince.Algebra Require Import Submodule.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal LpIntegrable LpSpace LpComplete LpSpaceComplete L2Hilbert SubSigma.
 
@@ -70,9 +72,9 @@ Section L2Sub.
   Example l2_sub_class (f : LpFun mu 2) (m : @IsMeasurableMap X R G _ f)
     : l2_sub (lp_class mu 2 f) := snd (l2_sub_iff _) (tr (f; (m, idpath))).
 
-  Global Instance issubspace_l2_sub : IsSubspace l2_sub.
+  Global Instance issubmodule_l2_sub : IsSubmodule (R := R) l2_sub.
   Proof.
-    split.
+    refine (issubmodule_criterion (R := R) _ _ _ _).
     - exact (l2_sub_class (lpf_zero mu 2) (measurable_real_const (H1 := G) 0)).
     - intros u v a b. apply (snd (l2_sub_iff _)).
       apply (fst (l2_sub_iff _)) in a. apply (fst (l2_sub_iff _)) in b. strip_truncations. destruct a as [f [mf ef]], b as [g [mg eg]].

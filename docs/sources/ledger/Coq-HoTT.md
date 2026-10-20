@@ -77,8 +77,8 @@
 | HoTT.Algebra.Rings.Localization (with `rng_localization_ind`) | `theories/Algebra/LocalizationRing.v` | 548 | 99 | reproved (every ring law by `cring_paths` on representatives; invertibility as an explicit inverse `1 / s`) |
 | HoTT.Algebra.Rings.Localization | `theories/Algebra/LocalizationRec.v` | 548 | 118 | reproved [54] |
 | HoTT.Algebra.Rings.Module | `theories/Algebra/Module.v` | 718 | 105 | reproved [55] |
-| HoTT.Algebra.Rings.Module | `theories/Algebra/ModuleHom.v` | 718 | 92 | reproved [56] |
-| HoTT.Algebra.Rings.Module | `theories/Algebra/Submodule.v` | 718 | 141 | reproved (predicates with instances; the zero and whole submodules, intersections, sums and preimages added) |
+| HoTT.Algebra.Rings.Module | `theories/Algebra/ModuleHom.v` | 718 | 96 | reproved [56] |
+| HoTT.Algebra.Rings.Module | `theories/Algebra/Submodule.v` | 718 | 156 | reproved (predicates with instances; the zero and whole submodules, intersections, sums and preimages added) |
 | HoTT.Algebra.Rings.Module | `theories/Algebra/QuotientModule.v` | 718 | 151 | reproved [57] |
 | HoTT.Algebra.Rings.Vector, Algebra.Rings.KroneckerDelta | `theories/Algebra/FreeModule.v` | 365 | 113 | reproved [58] |
 | HoTT.Algebra.Rings.Matrix | `theories/Algebra/Matrix.v` | 1049 | 139 | reproved [59] |

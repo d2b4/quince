@@ -1,7 +1,7 @@
 (** Homomorphisms of left modules. A map of modules over the same ring
     is a homomorphism when it preserves sums and scalars. It is then a
-    homomorphism of the additive groups, so it preserves zero and
-    negatives. Identities and composites of homomorphisms are
+    homomorphism of the additive groups, so it preserves zero,
+    negatives and differences. Identities and composites of homomorphisms are
     homomorphisms, and so is the inverse of one that is an
     equivalence. Scalar multiplication by a fixed element of a
     commutative ring is a homomorphism of any module over it.
@@ -51,6 +51,10 @@ Section ModuleHom.
 
   Lemma modulehom_neg (f : M -> N) `{!IsModuleHom (R := R) f} (m : M) : f (- m) = - f m.
   Proof. exact (grouphom_inv (eA := 0) (eB := 0) f m). Qed.
+
+  Lemma modulehom_minus (f : M -> N) `{!IsModuleHom (R := R) f} (m m' : M)
+    : f (m - m') = f m - f m'.
+  Proof. exact (modulehom_plus f m (- m') @ ap (plus (f m)) (modulehom_neg f m')). Qed.
 
   (** * 2. Identities, composites and inverses *)
 

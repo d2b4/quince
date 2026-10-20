@@ -496,23 +496,7 @@ inequality lemmas of `Analysis/` are now one call of it.
 Open from the review of section 9 (2026-10-20), in the order the
 process takes them:
 
-1. Linear functionals and subspaces beside modules. Section 12 restates
-   three notions of section 9 over the reals:
-   `Topology/LinearFunctional`'s `IsLinearFunctional` has the two
-   fields of `Algebra/ModuleHom`'s `IsModuleHom` into `R` (with
-   `scalar_self`, `scalar r (f v)` is `r * f v` by definition), and
-   its `functional_zero` and `functional_neg` are `modulehom_zero` and
-   `modulehom_neg`; its `kernel` is `Algebra/KernelImage`'s `kernel`
-   as an `HProp`; `Topology/Parallelogram`'s `IsSubspace` is
-   `Algebra/Submodule`'s `IsSubmodule` (closure under negation follows
-   from scalar `-1`). So section 9's lemmas (kernels and images are
-   submodules, composition, quotient modules) do not reach the Hilbert
-   spaces. Built on them: `Riesz`, `LaxMilgram`, `BilinearForm`,
-   `OrthoProjection` and `Measure/L2Sub`. Fix: replace the two classes
-   by `IsModuleHom` and `IsSubmodule` (or make each a name for the
-   other with its instance both ways), and drop the duplicated lemmas
-   and `kernel`.
-2. Two fraction constructions with no agreement. `Numbers/Rationals`
+1. Two fraction constructions with no agreement. `Numbers/Rationals`
    builds `Q` as fractions of integers with positive denominator, and
    `Algebra/Localization` builds the localisation of a commutative ring
    at a multiplicative subset; `Q` is the localisation of `Int` at the
@@ -524,14 +508,14 @@ process takes them:
    (which may import `Numbers/`) giving the ring equivalence between
    `Q` and the localisation and the uniqueness of `of_Q` from
    `loc_rec_unique`.
-3. Bilinear and two-argument multilinear maps not related.
+2. Bilinear and two-argument multilinear maps not related.
    `Algebra/Bilinear`'s `IsBilinear` and `Tensor/Multilinear`'s
    `IsMultilinear` at `n = 2` are one notion in two encodings, and no
    lemma converts between them; `Tensor/TensorProduct` states its
    universal property with the first, the tensor power files with the
    second. Fix: `IsBilinear f <-> IsMultilinear (fun v => f (v 0) (v
    1))` over `Fin 2` in `Tensor/Multilinear`.
-4. Propositions ending in `Defined`. Twenty-two proofs of `hProp`s
+3. Propositions ending in `Defined`. Twenty-two proofs of `hProp`s
    that nothing reduces through end in `Defined`, against
    `docs/standards/proofs.md`: seven `multiples_of_*` lemmas of
    `Divisibility` (a truncated predicate), `lagrange` and
@@ -542,7 +526,7 @@ process takes them:
    `term_rec_restrict`, `term_restrict_rec`, `term_rec_unique`
    (`UATermRec`). With all twenty-two switched to `Qed` the whole tree
    builds (checked by the review, then reverted). Fix: switch them.
-5. Map rows. The two constructive-algebra rows of this section are
+4. Map rows. The two constructive-algebra rows of this section are
    over 500 characters (510 and 566) and carry refounding dates that
    belong to commit messages. Fix: shorten both; it fits any batch
    of this review.

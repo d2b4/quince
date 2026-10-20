@@ -37,7 +37,7 @@
 | ProbTheory/RandomVariableL2 [19] | `theories/Measure/L2Inner.v` | 890 | 133 | reproved [20] |
 | ProbTheory/RandomVariableL2 [21] | `theories/Measure/L2Hilbert.v` | 890 | 123 | reproved [22] |
 | ProbTheory/OrthoProject (`prob_space_sa_sub`, `prob_space_sa_sub_LpRRV_lift`, lines 1-250 read) | `theories/Measure/SubSigma.v` | 669 | 139 | reproved [23] |
-| ProbTheory/OrthoProject [24] | `theories/Measure/L2Sub.v` | 669 | 138 | reproved [25] |
+| ProbTheory/OrthoProject [24] | `theories/Measure/L2Sub.v` | 669 | 140 | reproved [25] |
 | ProbTheory/ConditionalExpectation (`conditional_expectation_L2q`, `conditional_expectation_L2`, lines 4200-4300 read) | `theories/Measure/CondExpL2.v` | 9121 | 106 | reproved [26] |
 | ProbTheory/ConditionalExpectation [27] | `theories/Measure/CondExpOrder.v` | 9121 | 170 | reproved [28] |
 | ProbTheory/ConditionalExpectation [29] | `theories/Measure/CondExpTower.v` | 9121 | 144 | reproved [30] |

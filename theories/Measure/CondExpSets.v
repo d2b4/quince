@@ -28,7 +28,7 @@
     LpIntegrable, Integrable, AlmostEverywhere, MeasurableReal, Measure,
     Borel, MeasurableMap, SigmaAlgebra, ExtendedReal; Topology
     InnerProduct, InnerNorm, Parallelogram; Numbers Linarith; Reals Axioms, Ring, Order,
-    Inequalities, Abs; Algebra Module; Hierarchy Operations, Notations, HPropLattice, Subsets,
+    Inequalities, Abs; Algebra Subgroup, Module, Submodule; Hierarchy Operations, Notations, HPropLattice, Subsets,
     Orders, OrderedRing; HoTT Basics, Types, Truncations, ExcludedMiddle,
     Projective, Colimits.Quotient.
 
@@ -40,7 +40,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import Module.
+From Quince.Algebra Require Import Subgroup Module Submodule.
 From Quince.Topology Require Import InnerProduct InnerNorm Parallelogram.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal AlmostEverywhere Integrable IntegralLinear IntegralAE HolderLinf IndicatorReal
@@ -155,7 +155,7 @@ Section CondExpSets.
     : E u = v.
   Proof.
     refine (minus_cancel (l2_qinner mu) (E u) v _). apply l2_zero_of_sets.
-    - exact (subspace_minus (l2_sub mu G) _ _ (cond_exp_mem mu G sG sub u) hv).
+    - exact (subgroup_op_inv (l2_sub mu G) _ _ (cond_exp_mem mu G sG sub u) hv).
     - intros A gA. rewrite (inner_plus_l (l2_qinner mu)), (inner_neg_l (l2_qinner mu)), p.
       rewrite <- (cond_exp_inner mu G sG sub u _ (l2_sub_rind A gA)). exact (Rplus_opp_r _).
   Qed.

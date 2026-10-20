@@ -28,7 +28,7 @@
     Layer: Topology.
     Dependencies: Metric, Compact, CompleteMetric, InnerProduct,
     InnerNorm, Hilbert, Parallelogram, NearestPoint, NearestExists,
-    OrthoProjection, LinearFunctional; Algebra Module; Numbers
+    OrthoProjection, LinearFunctional; Algebra Module, ModuleHom; Numbers
     Linarith; Reals Axioms, Ring, Order, Inequalities, Abs; Hierarchy
     Operations, Notations, Orders, Monoid, Ring, Field, OrderedRing,
     OrderedField, OrderedSquares, HPropLattice, Subsets; HoTT Basics,
@@ -40,7 +40,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
   OrderedField OrderedSquares HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
-From Quince.Algebra Require Import Module.
+From Quince.Algebra Require Import Module ModuleHom.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Metric Compact CompleteMetric InnerProduct InnerNorm Hilbert
   Parallelogram NearestPoint NearestExists OrthoProjection LinearFunctional.
@@ -71,7 +71,7 @@ Section Riesz.
   Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {V : Type}
     `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R) `{!IsHilbert V ip}.
 
-  Theorem riesz (f : V -> R) `{!IsLinearFunctional f} (bf : IsBounded ip f)
+  Theorem riesz (f : V -> R) `{!IsModuleHom (R := R) f} (bf : IsBounded ip f)
     : {z : V & forall x : V, f x = ip z x}.
   Proof.
     pose (kK := closed_kernel ip f bf).
@@ -81,21 +81,21 @@ Section Riesz.
          - elim (n (tr (x; fun e => Rlt_irrefl 0 (transport (fun t => t < 0) e l)))).
          - elim (n (tr (x; fun e => Rlt_irrefl 0 (transport (fun t => 0 < t) e g)))). }
     strip_truncations. destruct n as [x0 n0].
-    pose (w := x0 - ortho_proj ip (kernel f) kK x0).
+    pose (w := x0 - ortho_proj ip (kernel_hprop f) kK x0).
     assert (fw : f w = f x0).
-    { unfold w. rewrite (functional_minus f).
-      rewrite (ortho_proj_mem ip (kernel f) kK x0 : f _ = 0). ring_paths. }
-    pose proof (ortho_proj_perp ip (kernel f) kK x0 : orthogonal_complement ip (kernel f) w)
+    { unfold w. rewrite (modulehom_minus f).
+      rewrite (ortho_proj_mem ip (kernel_hprop f) kK x0 : f _ = 0). ring_paths. }
+    pose proof (ortho_proj_perp ip (kernel_hprop f) kK x0 : orthogonal_complement ip (kernel_hprop f) w)
       as pw.
     assert (nw : f w <> 0) by (rewrite fw; exact n0).
     assert (hq : 0 < ip w w).
     { destruct (inner_self_nonneg ip w) as [l | e]; [exact l |].
-      elim (nw (ap f (inner_self_zero ip w e^) @ functional_zero f)). }
+      elim (nw (ap f (inner_self_zero ip w e^) @ modulehom_zero f)). }
     refine (scalar (f w / ip w w) w; fun x => _).
     rewrite (inner_scalar_l ip).
     pose (t := f x / f w).
     assert (kv : f (x - scalar t w) = 0).
-    { rewrite (functional_minus f), functional_scalar. unfold t. field_paths.
+    { rewrite (modulehom_minus f), (modulehom_scalar f). unfold t, scalar, scalar_self. field_paths.
       exact (fun r => match nw (Req_paths _ _ r) with end). }
     pose proof (pw _ kv) as e.
     rewrite (inner_plus_r ip), (inner_neg_r ip), (inner_scalar_r ip) in e.
@@ -113,7 +113,7 @@ Section Riesz.
 
   (** * 3. The norm of the representing vector *)
 
-  Context (f : V -> R) `{!IsLinearFunctional f} (bf : IsBounded ip f).
+  Context (f : V -> R) `{!IsModuleHom (R := R) f} (bf : IsBounded ip f).
 
   Lemma riesz_self : f (riesz f bf).1 = ip (riesz f bf).1 (riesz f bf).1.
   Proof. exact ((riesz f bf).2 _). Qed.
