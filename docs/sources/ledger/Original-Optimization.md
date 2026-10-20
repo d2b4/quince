@@ -45,6 +45,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/MDP/LinearTDChainSets.v` | 246 | original over `MDP/LinearTDChainNoise`, `LinearTDChainStep` and `LinearTDSample` [37] |
 | `theories/MDP/LinearTDChainShift.v` | 224 | original over `MDP/LinearTDChainSets` and `LinearTDChainBound` [38] |
 | `theories/MDP/LinearTDChainConverge.v` | 163 | original over `MDP/LinearTDChainShift` and `Probability/RobbinsSiegmund` [39] |
+| `theories/MDP/BellmanResidual.v` | 219 | original over `MDP/Mdp` and `BellmanPolicy` [40] |
+| `theories/MDP/PerformanceDifference.v` | 180 | original over `MDP/BellmanResidual` and `QValues` [41] |
 
 Notes:
 
@@ -87,3 +89,5 @@ Notes:
 37. (with `Wₖ = |θₖ - θs|² + 2αₖ H(θₖ, sₖ)` and `0 ≤ αₖ₊₁ ≤ αₖ ≤ 1`, pointwise `Wₖ₊₁ ≤ Wₖ - 2αₖ (1 - γ) c Vₖ + βₖ (1 + Vₖ) + 2αₖ Nₖ`, and on every set of `Fₖ` `∫ Wₖ₊₁ ≤ ∫ (Wₖ - 2αₖ (1 - γ) c Vₖ + βₖ (1 + Vₖ))`; `Σ βₖ ≤ (K₀ + K₁ + 2 KR) S2 + 2 KH α₀` when `Σ αₖ² ≤ S2`; 2026-10-20; following Tsitsiklis and Van Roy (1997), section VI, and Benveniste, Métivier and Priouret, part II, chapter 2, nothing copied)
 38. (`Uₖ = Wₖ + 2 KH αₖ` between `Vₖ / 2` and `2 Vₖ + 4 KH αₖ` for `4 KH αₖ ≤ 1`; on every set of `Fₖ` `∫ Uₖ₊₁ ≤ ∫ (Uₖ - αₖ (1 - γ) c Vₖ + βₖ)` for `βₖ ≤ αₖ (1 - γ) c`; 2026-10-20; following Tsitsiklis and Van Roy (1997), section VI, nothing copied)
 39. (`|θₖ - θs|² → 0` almost surely along the chain for `Σ αₖ²` bounded and `Σ αₖ` divergent; 2026-10-20; following Tsitsiklis and Van Roy (1997), theorem 1, nothing copied)
+40. (`Σ γⁿ E_{Pⁿ(s)} f` along a rule, and `(1 - γ)` times it as the occupancy expectation; `V(s) - W(s)` the discounted sum of the residual `T W - W`; 2026-10-20; following Kakade and Langford (2002), section 6, and Agarwal, Jiang, Kakade and Sun, chapter 1, nothing copied)
+41. (the performance difference lemma and the simulation lemma with the bound `ε ρ / (1 - γ)²`, the reward depending on the next state; 2026-10-20; following Kakade and Langford (2002), lemma 6.1, and Agarwal, Jiang, Kakade and Sun, chapters 1 and 2, nothing copied)
