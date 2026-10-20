@@ -173,6 +173,8 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Martingales (a): filtrations, adapted processes, martingales, sub- and supermartingales; stopping times and stopped processes; optional stopping | present | Quince `Probability/Filtration`, `Martingale`, `StoppedProcess`, `OptionalStopping` (re-proved from FormalML `ProbTheory/Martingale`, `MartingaleStopped`); martingales by integrals over the sets of the filtration, agreeing with `cond_exp1` on a finite measure; transforms by predictable sets; `nat`-valued stopping times; optional stopping for bounded times; under `ExcludedMiddle` |
 | Martingales (b1): upcrossings of an interval by a real sequence, counted by a two-state automaton; for a submartingale the upcrossing states are predictable, `(Y - a)⁺` is a submartingale, and Doob's upcrossing inequality `(b - a) E U_n ≤ E (Y_n - a)⁺ - E (Y_0 - a)⁺` | present | Quince `Probability/Upcrossings`, `UpcrossingStates`, `UpcrossingInequality` (re-proved from FormalML `ProbTheory/MartingaleConvergence`); the automaton of Durrett, Theorem 4.2.10, for the upcrossing times; on a measure with every set of finite measure; under `ExcludedMiddle` |
 | Martingales (b2): the martingale convergence theorem: an `L¹`-bounded submartingale converges almost everywhere to an integrable limit | present | Quince `Probability/Oscillation`, `UpcrossingCount`, `MartingaleConvergence` (re-proved from FormalML `ProbTheory/MartingaleConvergence`); no extended limits: a sequence infinitely often bounded crossing no grid interval often converges to its lower limit; counts finite almost everywhere by monotone convergence, `lim inf \|Y_n\|` by Fatou; the limit `ae_lim`, absolute integral at most the bound; every set of finite measure; under `ExcludedMiddle` |
+| Concentration (a): sub-Gaussian random variables; Hoeffding's lemma; Hoeffding's inequality for sums of independent bounded variables; the union bound | absent | Original, following Boucheron, Lugosi and Massart, *Concentration Inequalities* (2013), chapter 2, and Vershynin, *High-Dimensional Probability* (2018), chapter 2 |
+| Concentration (b): the Azuma-Hoeffding inequality for martingales with bounded differences; McDiarmid's bounded-differences inequality | absent | Original, following the same; needs (a) and Martingales (a) |
 
 ## 7. Category theory (`theories/Categories/`)
 
@@ -269,6 +271,7 @@ The theory of the structures whose predicates section 1 defines.
 | Hilbert spaces (a): real inner product spaces over section 9's modules, the norm, Cauchy-Schwarz and the induced metric; Hilbert spaces as complete inner product spaces; `R`ⁿ one | present | Quince `Topology/InnerProduct`, `InnerNorm` (original, Kreyszig, *Introductory Functional Analysis*, sections 3.1 and 3.2, for the statements), `Hilbert` (re-proved from FormalML `ProbTheory/RealVectorHilbert`, Apache-2.0); no `ExcludedMiddle`; `Topology/` imports `Combinatorics/`, `Algebra/` and `LinearAlgebra/` since 2026-10-18; FormalML `CertRL/LM/hilbert` is LGPL-3 and not used |
 | Hilbert spaces (b): the nearest point of a closed convex subset; the orthogonal projection onto a closed subspace and the orthogonal decomposition | present | Quince `Topology/Parallelogram`, `NearestPoint`, `NearestExists`, `OrthoProjection`; uniqueness constructive; existence and the projection under `ExcludedMiddle` and the kernel's countable choice for sets, `HasTrChoice 0 nat`; the projection linear, with Pythagoras; original, Kreyszig, sections 3.3 and 3.4; FormalML `ProbTheory/OrthoProject` read for the shape, the LGPL-3 `CertRL/LM/hilbert` not used |
 | Hilbert spaces (c): continuous linear functionals; the Riesz representation theorem; the Lax-Milgram theorem for a bounded coercive bilinear form | present | Quince `Topology/LinearFunctional`, `Riesz`, `BilinearForm`, `LaxMilgram`; bounded and continuous functionals agree; Riesz by projecting onto the kernel, Lax-Milgram by Riesz and the Banach fixed-point theorem, both under (b)'s hypotheses; original, Kreyszig, sections 2.7, 2.8 and 3.8, and Evans, section 6.2, for the statements; FormalML `CertRL/LM` LGPL-3, not used |
+| The Stone-Weierstrass theorem: a subalgebra of the continuous real functions on a compact space that separates points and contains the constants is uniformly dense; the Weierstrass approximation theorem on an interval first | absent | Original, following Bourbaki, *General Topology*, X.4, and Rudin, *Principles of Mathematical Analysis*, 7.26 and 7.32; needs the compactness row, under `ExcludedMiddle` where it needs it |
 
 ## 13. Measure theory (`theories/Measure/`)
 
@@ -303,6 +306,10 @@ Long-run. Each node is split into sub-nodes before work starts.
 | Convex sets and convex functions on the reals; Jensen's inequality for finite convex combinations | present | Quince `Optimization/ConvexSet`, `ConvexFunction`, `Jensen`; convexity on a subset of `R`, combinations over `Reals/Sum`; no `ExcludedMiddle`; original, Boyd and Vandenberghe, *Convex Optimization*, chapters 2 and 3, for the statements |
 | Convexity from derivatives: a non-negative second derivative gives convexity; at a stationary point a convex function has its minimum | present | Quince `Optimization/ConvexTangent` (no `ExcludedMiddle`), `SecondDerivative` (the second-order condition under `ExcludedMiddle`, by the mean value theorem); `exp` convex; original, Boyd and Vandenberghe, *Convex Optimization*, sections 3.1.3, 3.1.4 and 4.2.3, for the statements |
 | Convex functions on `R`ⁿ and their gradients; least squares is convex | present | Quince `Optimization/ConvexVec`, `LeastSquaresConvex`; convexity on a convex subset of `fvec n`; with gradients, convex exactly when supported by them, by restriction to a segment; minimum at a stationary point; `‖A x - b‖²` supported by its gradient `2 Aᵀ (A x - b)`, so convex and minimised by the normal equations, over `R` without decidable equality; no `ExcludedMiddle`; original, Boyd and Vandenberghe, *Convex Optimization*, sections 3.1.3 and 4.2.3, for the statements |
+| Gradient descent (a): `L`-smooth functions on `R`ⁿ and the descent lemma; gradient descent with step `1/L` decreasing the objective; the `O(1/t)` rate for smooth convex functions | absent | Original, following Garrigos and Gower, arXiv 2301.11235, and Nesterov, *Lectures on Convex Optimization* (2018); needs section 5's calculus on `R`ⁿ |
+| Gradient descent (b): linear rates for strongly convex functions and under the Polyak-Łojasiewicz inequality | absent | Original, following the same; needs (a) |
+| Stochastic gradient descent (a): unbiased stochastic gradients of bounded variance; rates in expectation for smooth convex and strongly convex objectives | absent | Original, following Garrigos and Gower; needs gradient descent (a) and section 6's conditional expectation |
+| Stochastic gradient descent (b): almost-sure convergence of SGD, through section 15's Robbins-Monro rows | absent | Original, following Garrigos and Gower; needs (a) and section 15's stochastic approximation (a) rows |
 
 ## 15. Markov decision processes and reinforcement learning (`theories/MDP/`)
 
@@ -347,6 +354,14 @@ Long-run. Each node is split into sub-nodes before work starts.
 | Q-learning (a): the iterates: `Qₜ₊₁(s, a) = (1 - αₜ) Qₜ(s, a) + αₜ (r(s, a, s') + γ max_b Qₜ(s', b))` at a sampled next state `s'`; bounded by any `B` with `\|Q₀\| ≤ B` and `R + γB ≤ B` when `0 ≤ αₜ ≤ 1`; adapted when the samples are measurable one step on; a function of a finitely valued sample measurable | present | Quince `MDP/QLearnIterates`, `Measure/MeasurableSelect` (re-proved from FormalML `QLearn/Tsitsiklis` `qlearn_Q`, `qlearn_Q_rv`, `rv_qmin1`, lines 9207-9300 and 9440-10010) on section 15's MDPs, with the reward a function of the next state, so the sampled next state is the only randomness; needs Markov decision processes (b3) and stochastic approximation (c7) |
 | Q-learning (b): the conditional expectation of the sampled target given the past is the Bellman operator on Q-functions applied to `Qₜ`, when each event `{s' = x}` is independent of the past with probability `t(s, a)(x)`; the noise has mean zero | present | Quince `MDP/QLearnNoise`, `MDP/PmfSelect`, `Probability/CondExpIndependent` (re-proved from FormalML `QLearn/jaakkola_vector` lines 6861-7094, the freezing lemma and identical distributions replaced); the sampled target a finite sum over next states of indicators times past-measurable bounded factors, so a factor comes out of the conditional expectation and no product space is needed; needs (a) |
 | Q-learning (c): convergence of Q-learning to the fixed point of the Bellman operator on Q-functions, and so to the optimal Q-values, almost surely, when `Σ αₜ(s, a)` diverges and `Σ αₜ(s, a)²` is bounded, has bounded tails or converges uniformly; the conditional second moment of the noise | present | Quince `MDP/QLearnMoment`, `QLearnConverge`, `QLearnOptimal` (re-proved from FormalML `QLearn/jaakkola_vector` lines 6320-6556 and 6606-7582), `Measure/CondExpPosL2` (original); the iterates bounded by (a), so (c5b)'s bounded form with `β = α`, drift factor `(1 + γ)/2`; the noise's second moment exact, by (b)'s sum over next states; the pairs merely equivalent to `Fin n`, so the theorem holds merely; under `ExcludedMiddle`, `Univalence` and `HasTrChoice 0 nat`; needs (b) |
+| Temporal differences (a): tabular TD(0) policy evaluation converges almost surely to the policy's value, as a corollary of Jaakkola, Jordan and Singh | absent | Original, following Agarwal, Jiang, Kakade and Sun, *Reinforcement Learning: Theory and Algorithms*; needs stochastic approximation (c7) and Q-learning (b) |
+| Temporal differences (b): linear TD with i.i.d. sampling converges to the projected Bellman fixed point | absent | Original, following Tsitsiklis and Van Roy (1997); Zhang, arXiv 2511.03618 (Lean), for statement shapes only; needs (a) |
+| Temporal differences (c): linear TD along a Markov chain | absent | Original, following the same; needs (b) |
+| Performance difference and simulation lemmas: the value gap of two policies as the expected advantage under the occupancy measure; value error from model error | absent | Original, following Kakade and Langford (2002) and Agarwal, Jiang, Kakade and Sun |
+| Sample complexity (a): with a generative model, the plug-in model's values `ε`-accurate with high probability, by Hoeffding and the union bound | absent | Original, following Agarwal, Jiang, Kakade and Sun; needs section 6's concentration (a) and the simulation lemma |
+| Sample complexity (b): the minimax bound of Azar, Munos and Kappen (2013); a far target | absent | Original, following Azar, Munos and Kappen; needs (a) |
+| Policy gradient (a): softmax policies; the policy gradient theorem | absent | Original, following Sutton, McAllester, Singh and Mansour (2000); needs section 5's calculus on `R`ⁿ |
+| Policy gradient (b): global convergence of exact softmax policy gradient, with rates | absent | Original, following Agarwal, Kakade, Lee and Mahajan (2021) and Mei et al. (2020); needs (a), section 14's gradient descent (a) and the performance difference lemma |
 
 ## 16. Multilinear algebra and tensors (`theories/Tensor/`)
 
@@ -410,6 +425,45 @@ Intuitionistic logic comes first; a classical result takes
 | Hyperdoctrines: Heyting algebras indexed over a category with products, quantifiers adjoint to substitution, the Beck-Chevalley condition; intuitionistic first-order logic with equality sound for them; the hyperdoctrine of subobjects of a Heyting category and of a complete Heyting algebra; triposes and the tripos-to-topos construction as the far target | absent | UniMath `CategoryTheory.Hyperdoctrines` (`Hyperdoctrine`, `FirstOrderHyperdoctrine`, `HValuedSets`, `Tripos`, `TriposToTopos`); Lawvere, "Adjointness in foundations" (1969), and Pitts, "Tripos theory in retrospect" (2002), for the statements; needs the row above and section 7's adjunction row |
 | Elementary toposes: subobject classifiers, power objects, the internal Heyting algebra of truth values; sets a topos, with propositional resizing as a hypothesis, as `Topology/Hausdorff` takes it | absent | UniMath `CategoryTheory.SubobjectClassifier`, `ElementaryTopos`; Mac Lane and Moerdijk, *Sheaves in Geometry and Logic* (1992), for the statements; needs section 7's cartesian closed row and the subobjects row |
 | Incompleteness and ordinal analysis: Robinson arithmetic essentially incomplete and undecidable, through synthetic computability with Church's thesis as a hypothesis; ordinal notations below ε₀, well-founded; Gentzen's consistency proof for Peano arithmetic as the far target | absent | Original, following Kirst and Peters, "Gödel's theorem without tears: essential incompleteness in synthetic computability" (CSL 2023), and O'Connor, "Essential incompleteness of arithmetic verified by Coq" (2005); Castéran et al., *Hydra Battles in Coq* (`coq-hydra-battles`), for the ordinal notations; needs the first two rows and section 18's machine-model row |
+
+## 20. Statistical learning theory (`theories/Learning/`)
+
+Future work. Each node is split into sub-nodes before work starts.
+General reference: Shalev-Shwartz and Ben-David, *Understanding Machine
+Learning* (2014). Lean and Isabelle developments named here are for
+statement shapes only, unless a batch passes them through the license
+gate.
+
+| Node | State | Sources |
+| --- | --- | --- |
+| PAC learning (a): finite hypothesis classes; empirical risk minimisation learns in the realizable case | absent | Original, following Shalev-Shwartz and Ben-David, chapter 2; Tassarotti et al., CPP 2021, for the measurability side; needs section 6's concentration (a) |
+| PAC learning (b): the agnostic case, by Hoeffding and the union bound | absent | Original, following Shalev-Shwartz and Ben-David, chapter 4; needs (a) |
+| VC dimension (a): shattering, the growth function and the VC dimension; the Sauer-Shelah lemma | absent | Original, following Shalev-Shwartz and Ben-David, chapter 6; needs section 4's finite types |
+| VC dimension (b): uniform convergence, and so agnostic PAC learnability, for classes of finite VC dimension | absent | Original, following the same, chapters 6 and 28; needs (a) and section 6's concentration (b) |
+| Rademacher complexity (a): empirical and expected Rademacher complexity; symmetrisation; the generalisation bound through McDiarmid's inequality | absent | Original, following Shalev-Shwartz and Ben-David, chapter 26; needs section 6's concentration (b) |
+| Rademacher complexity (b): Massart's finite-class lemma; bounded-norm linear predictors | absent | Original, following the same; Sonoda et al., arXiv 2503.19605, for statement shapes; needs (a) |
+| Online learning and bandits (a): prediction with expert advice; the regret of Hedge | absent | Original, following Lattimore and Szepesvári, *Bandit Algorithms* (2020) |
+| Online learning and bandits (b): stochastic bandits; the regret of explore-then-commit and of UCB | absent | Original, following Lattimore and Szepesvári; LeanBandits for statement shapes; needs section 6's concentration (a) |
+| PAC-Bayes bounds: McAllester's bound over a prior and posterior on hypotheses | absent | Original, following McAllester (1999); needs section 6's Kullback-Leibler rows and concentration (a) |
+
+## 21. Theory of deep networks (`theories/DeepLearning/`)
+
+Future work. Each node is split into sub-nodes before work starts.
+General references: Telgarsky's deep learning theory lecture notes;
+Bach, *Learning Theory from First Principles* (2024). Searches on
+2026-10-19 found Lean and Isabelle developments for some rows and none
+in Rocq.
+
+| Node | State | Sources |
+| --- | --- | --- |
+| Feedforward networks: layers, activations and networks as composites of affine maps, over section 16's tensor rows | absent | Original, following Telgarsky's notes; needs section 16's tensors as arrays |
+| ReLU networks in one dimension: exactly the continuous piecewise-linear functions; dense in the continuous functions on an interval | absent | Original, following Telgarsky's notes; needs the row above |
+| Universal approximation (a): sigmoidal networks on an interval, constructively | absent | Original, following Costarelli and Spigler; the AFP entry Sigmoid_Universal_Approximation (BSD), arXiv 2512.03635, for statement shapes |
+| Universal approximation (b): several variables, through the Stone-Weierstrass theorem | absent | Original, following Bach, chapter 9; needs (a) and section 12's Stone-Weierstrass row |
+| Depth separation: a function computed by a deep ReLU network that shallow networks of subexponential width cannot approximate | absent | Original, following Telgarsky, COLT 2016; needs the ReLU row |
+| Generalisation of norm-bounded networks by Rademacher complexity | absent | Original, following Bartlett and Mendelson (2002) and Golowich, Rakhlin and Shamir (2018); needs section 20's Rademacher complexity (b) |
+| Implicit bias: gradient descent on separable logistic regression converges in direction to the maximum-margin separator | absent | Original, following Soudry et al., JMLR 2018; needs section 14's gradient descent (a) |
+| Far targets: convergence of gradient descent for over-parametrised networks; the neural tangent kernel | absent | Original, following Du et al., ICLR 2019, and Jacot, Gabriel and Hongler (2018) |
 
 ## Open foundation gaps, taken after defects and before new nodes
 
