@@ -3,31 +3,28 @@
     multiplicative monoid of a commutative ring, so it is unchanged by
     reindexing along a permutation; it vanishes with one factor, and it
     is one factor times the product with that factor replaced by [1].
-    A sum over a finite type, the library's [fsum], is unchanged by an
-    automorphism of the type, equals its one term when all others
-    vanish, and takes out a constant factor. The sign of a permutation, read in a ring as [1] or [-1],
-    is multiplicative.
+    The sign of a permutation, read in a ring as [1] or [-1], is
+    multiplicative.
 
-    Original over section 9's Sign and section 4's FiniteSum; the
-    statement shapes are Mathlib's [Finset.prod_equiv],
-    [Finset.sum_eq_single] and [Equiv.Perm.sign_mul].
+    Original over section 9's Sign and section 4's FiniteSumTypes; the
+    statement shapes are Mathlib's [Finset.prod_equiv] and
+    [Equiv.Perm.sign_mul].
 
     Contents:
     1. Products over [Fin n]
-    2. Sums over a finite type
-    3. The sign in a ring
+    2. The sign in a ring
 
     Layer: LinearAlgebra.
     Dependencies: Algebra GroupHom, SymmetricGroup, Sign, FreeModule,
     Matrix, CRingTactic; Combinatorics ListSum, FinSumPermute,
-    FiniteSum, FiniteSumRing; Hierarchy Operations, Notations, Monoid, Ring; HoTT
-    Basics, Types, Truncations, Spaces.Finite.
+    FiniteSumTypes; Hierarchy Operations, Notations, Monoid, Ring; HoTT
+    Basics, Types, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Finite.Fin Spaces.Finite.Finite.
+From HoTT Require Import Basics Types Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
-From Quince.Combinatorics Require Import ListSum FinSumPermute FiniteSum FiniteSumRing.
+From Quince.Combinatorics Require Import ListSum FinSumPermute FiniteSumTypes.
 From Quince.Algebra Require Import GroupHom SymmetricGroup Sign FreeModule Matrix CRingTactic.
 
 Local Open Scope hierarchy_scope.
@@ -37,9 +34,6 @@ Section PermSum.
   Context {R : Type} `{IsCommutativeRing R}.
 
   (** * 1. Products over [Fin n] *)
-
-  #[local] Instance iscommutativemonoid_plus_permsum : IsCommutativeMonoid (A := R) plus zero
-    := iscommutativemonoid_isabgroup.
 
   Definition prod_fin (n : nat) (f : Fin n -> R) : R := @sum_fin R mult one n f.
 
@@ -62,65 +56,23 @@ Section PermSum.
     - exact (ap (mult _) z @ ring_mult_0_r _).
   Qed.
 
-  (** The product with the factor at [r] replaced by [1]. *)
+  (** The product with the factor at [r] replaced by [1], and the
+      product as that factor times it: Combinatorics' [sum_fin_rest] and
+      [sum_fin_pick] in the multiplicative monoid. *)
   Definition prod_fin_rest (n : nat) (f : Fin n -> R) (r : Fin n) : R
-    := prod_fin n (fun i => match dec_paths i r with inl _ => 1 | inr _ => f i end).
+    := @sum_fin_rest R mult one n f r.
 
   Lemma prod_fin_pick (n : nat) (f : Fin n -> R) (r : Fin n)
     : prod_fin n f = f r * prod_fin_rest n f r.
-  Proof.
-    unfold prod_fin_rest.
-    induction n as [| n IH]; [destruct r |]. destruct r as [r | []].
-    - change (prod_fin n (fun k => f (inl k)) * f (inr tt)
-              = f (inl r) * (prod_fin n (fun k => match dec_paths (inl k : Fin n.+1) (inl r) with
-                                                    inl _ => 1 | inr _ => f (inl k) end)
-                             * match dec_paths (inr tt : Fin n.+1) (inl r) with
-                               inl _ => 1 | inr _ => f (inr tt) end)).
-      destruct (dec_paths (inr tt : Fin n.+1) (inl r)) as [e | _]; [elim (inr_ne_inl _ _ e) |].
-      rewrite (IH (fun k => f (inl k)) r).
-      refine ((sg_assoc (op := mult) _ _ _)^ @ ap (fun w => f (inl r) * (w * f (inr tt))) _).
-      apply prod_fin_ext. intro k.
-      destruct (dec_paths (inl k : Fin n.+1) (inl r)) as [e | e];
-        destruct (dec_paths k r) as [e' | e']; try reflexivity.
-      + elim (e' (path_sum_inl _ e)).
-      + elim (e (ap inl e')).
-    - change (prod_fin n (fun k => f (inl k)) * f (inr tt)
-              = f (inr tt) * (prod_fin n (fun k => match dec_paths (inl k : Fin n.+1) (inr tt) with
-                                                     inl _ => 1 | inr _ => f (inl k) end)
-                              * match dec_paths (inr tt : Fin n.+1) (inr tt) with
-                                inl _ => 1 | inr _ => f (inr tt) end)).
-      destruct (dec_paths (inr tt : Fin n.+1) (inr tt)) as [_ | ne]; [| elim (ne idpath)].
-      rewrite (prod_fin_ext n (fun k => match dec_paths (inl k : Fin n.+1) (inr tt) with
-                                         inl _ => 1 | inr _ => f (inl k) end)
-                 (fun k => f (inl k))).
-      + exact (cring_mult_comm _ _ @ ap (mult _) (monoid_unit_r (op := mult) _)^).
-      + intro k. destruct (dec_paths (inl k : Fin n.+1) (inr tt)) as [e | _]; [elim (inl_ne_inr _ _ e) |].
-        reflexivity.
-  Qed.
+  Proof. exact (@sum_fin_pick R mult one iscommutativemonoid_mult_iscommutativering n f r). Qed.
 
   Lemma prod_fin_rest_ext (n : nat) (f g : Fin n -> R) (r : Fin n)
     (h : forall i, i <> r -> f i = g i) : prod_fin_rest n f r = prod_fin_rest n g r.
-  Proof.
-    apply prod_fin_ext. intro i. destruct (dec_paths i r) as [_ | ne]; [reflexivity | exact (h i ne)].
-  Qed.
-
-  (** * 2. Sums over a finite type *)
+  Proof. exact (@sum_fin_rest_ext R mult one n f g r h). Qed.
 
   Context `{Funext}.
 
-  Lemma fsum_equiv {X : Type} `{Finite X} (e : X <~> X) (f : X -> R)
-    : fsum (fun x => f (e x)) = fsum f.
-  Proof.
-    pose proof (merely_equiv_fin X) as en. strip_truncations.
-    refine (fsum_enum _ (en oE e) _ @ _ @ (fsum_enum _ en f)^).
-    unfold sum_along. apply sum_fin_ext. intro k. exact (ap f (eisretr e _)).
-  Qed.
-
-  Lemma fsum_scale {X : Type} `{Finite X} (c : R) (f : X -> R)
-    : fsum (fun x => c * f x) = c * fsum f.
-  Proof. exact (fsum_mult_l c f)^. Qed.
-
-  (** * 3. The sign in a ring *)
+  (** * 2. The sign in a ring *)
 
   Definition sign_ring {n : nat} (s : perm (Fin n)) : R
     := if sign s then - (1 : R) else 1.

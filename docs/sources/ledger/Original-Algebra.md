@@ -31,9 +31,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/LinearAlgebra/ClearColumn.v` | 127 | original over section 11's `LinearMap` [21] |
 | `theories/LinearAlgebra/Solutions.v` | 91 | original over section 11's `LinearMap` and `RowSwitch` [22] |
 | `theories/LinearAlgebra/LinearSystem.v` | 223 | original over section 11's `Echelon` and `Elimination` [23] |
-| `theories/LinearAlgebra/PermSum.v` | 156 | original over section 9's `Sign` and section 4's `FiniteSum`; statement shapes from Mathlib [24] |
+| `theories/LinearAlgebra/PermSum.v` | 108 | original over section 9's `Sign` and section 4's `FiniteSumTypes`; statement shapes from Mathlib [24] |
 | `theories/LinearAlgebra/Determinant.v` | 222 | original, the Leibniz formula as an `fsum` over the kernel's `finite_aut`; statement shapes from [25] |
-| `theories/LinearAlgebra/FunSum.v` | 183 | original over section 4's `FiniteSum`; statement shapes from Mathlib `Fintype.sum_sum_type`, [26] |
+| `theories/LinearAlgebra/FunSum.v` | 109 | original over section 4's `FiniteSumTypes`; statement shape from Mathlib [26] |
 | `theories/LinearAlgebra/DetMult.v` | 121 | original; statement shapes from Mathlib `Matrix.det_permute`, `Matrix.det_mul`; over any commutative ring |
 | `theories/LinearAlgebra/DetInvertible.v` | 166 | original over section 11's `Determinant`, `DetMult` and `Invertible`; statement shapes from Mathlib [27] |
 | `theories/LinearAlgebra/DotProduct.v` | 134 | original over section 9's `FreeModule`, `MatrixRing` and `MatrixTranspose`; statement shapes from [28] |
@@ -112,9 +112,9 @@ Notes:
 21. (clearing a column by one matrix, invertible when the pivot row's own multiple is zero; the clearing step of UniMath `gauss_clear_column`)
 22. (solutions as a translate of the kernel, unique when the matrix is invertible, unchanged by an invertible left factor; statement shapes from Mathlib `Matrix.mulVec`, `LinearMap.ker`)
 23. (solvability decided from the pivoted form by induction on columns peeling the last, computing, checked over the two-element field)
-24. `Finset.prod_equiv`, `Finset.sum_eq_single`, `Equiv.Perm.sign_mul`
+24. `Finset.prod_equiv`, `Equiv.Perm.sign_mul`; the sums over a finite type moved to `Combinatorics/FiniteSumTypes` on 2026-10-20
 25. Mathlib `Matrix.det_apply`, `det_one`, `det_transpose`, `det_updateRow_add`, `det_zero_of_row_eq`, `det_permute`
-26. `Fintype.sum_prod_type`, `Finset.sum_comm`, `Finset.prod_univ_sum`
+26. `Finset.prod_univ_sum`; the sums over sums and products moved to `Combinatorics/FiniteSumTypes` on 2026-10-20
 27. `Matrix.det_of_upperTriangular`, `Matrix.det_of_lowerTriangular`, `Matrix.isUnit_iff_isUnit_det`, `Matrix.det_nonsing_inv`; the decision computes
 28. Mathlib `Matrix.dotProduct`, `Matrix.dotProduct_mulVec`; over any commutative ring
 29. `real_inner_mul_inner_self_le`, `real_inner_le_norm`, `norm_add_le`; over any ordered field, the square root a section hypothesis

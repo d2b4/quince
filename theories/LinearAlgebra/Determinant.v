@@ -26,15 +26,15 @@
 
     Layer: LinearAlgebra.
     Dependencies: PermSum; Algebra SymmetricGroup, Sign, FreeModule,
-    Matrix, CRingTactic; Combinatorics ListSum, FiniteSum, FiniteSumRing,
-    FinInjective; Hierarchy Operations, Notations, Monoid, Ring; HoTT
+    Matrix, CRingTactic; Combinatorics ListSum, FiniteSum, FiniteSumTypes,
+    FiniteSumRing, FinInjective; Hierarchy Operations, Notations, Monoid, Ring; HoTT
     Basics, Types, Truncations, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Finite.Fin Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
-From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing FinInjective.
+From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumTypes FiniteSumRing FinInjective.
 From Quince.Algebra Require Import SymmetricGroup Sign FreeModule Matrix CRingTactic.
 From Quince.LinearAlgebra Require Import PermSum.
 
@@ -126,7 +126,7 @@ Section Determinant.
     (hr : forall j, A r j = c * B r j) (hB : forall i, i <> r -> A i = B i)
     : det A = c * det B.
   Proof.
-    refine (_ @ fsum_scale c _). apply fsum_ext. intro s.
+    refine (_ @ (fsum_mult_l c _)^). apply fsum_ext. intro s.
     rewrite (leibniz_term_pick A r s), (leibniz_term_pick B r s).
     rewrite (prod_fin_rest_ext n (fun i => B i (s i)) (fun i => A i (s i)) r
                (fun i q => ap10 (hB i q)^ _)).

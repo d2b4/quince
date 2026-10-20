@@ -20,14 +20,14 @@
     Layer: LinearAlgebra.
     Dependencies: PermSum, Determinant, FunSum; Algebra SymmetricGroup,
     Matrix, CRingTactic; Combinatorics ListSum, FiniteSum,
-    FinInjective; Hierarchy Operations, Notations, Monoid, Ring; HoTT
+    FiniteSumTypes, FiniteSumRing, FinInjective; Hierarchy Operations, Notations, Monoid, Ring; HoTT
     Basics, Types, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Finite.Fin Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
-From Quince.Combinatorics Require Import ListSum FiniteSum FinInjective.
+From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumTypes FiniteSumRing FinInjective.
 From Quince.Algebra Require Import SymmetricGroup Matrix CRingTactic.
 From Quince.LinearAlgebra Require Import PermSum Determinant FunSum.
 
@@ -57,7 +57,7 @@ Section DetMult.
   Theorem det_permute_rows {n : nat} (A : matrix (R := R) n n) (t : perm (Fin n))
     : det (fun i => A (t i)) = sign_ring t * det A.
   Proof.
-    unfold det. refine (_ @ fsum_scale _ _).
+    unfold det. refine (_ @ (fsum_mult_l _ _)^).
     refine ((fsum_equiv (equiv_perm_mult_r t) _)^ @ _).
     apply fsum_ext. intro s. unfold leibniz_term.
     change (sign_ring (perm_op s t) * prod_fin n (fun i => A (t i) (s (t i)))
@@ -84,15 +84,15 @@ Section DetMult.
       rewrite (prod_fin_ext n _ (fun i => fsum (fun l => A i l * B l (s i)))
                  (fun i => (fsum_fin n (fun l => A i l * B l (s i)))^)).
       rewrite prod_fsum.
-      refine ((fsum_scale _ _)^ @ fsum_ext _ _ _). intro f.
+      refine (fsum_mult_l _ _ @ fsum_ext _ _ _). intro f.
       rewrite prod_fin_mult. cring_paths. }
     rewrite fsum_swap.
     transitivity (fsum (fun f : Fin n -> Fin n =>
                           prod_fin n (fun i => A i (f i)) * det (fun i => B (f i)))).
-    { apply fsum_ext. intro f. exact (fsum_scale _ _). }
+    { apply fsum_ext. intro f. exact (fsum_mult_l _ _)^. }
     rewrite fsum_injective.
     - refine (fsum_ext _ (fun t => (sign_ring t * prod_fin n (fun i => A i (t i))) * det B) _
-                @ fsum_scale_r _ _).
+                @ (fsum_mult_r _ _)^).
       intro t. rewrite (det_permute_rows B t). cring_paths.
     - intros f ni. destruct (fin_injective_dec f) as [inj | [x [y [p q]]]]; [elim (ni inj) |].
       rewrite (det_repeated_row x y q (fun i => B (f i)) (fun j => ap (fun k => B k j) p)).
