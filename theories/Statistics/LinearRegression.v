@@ -1,7 +1,7 @@
 (** Multiple linear regression in matrix form. A design matrix [X]
-    with [m] observations of [p] regressors and a response [y] give the
-    residual sum of squares [rss X y β = |y - X β|²] of a coefficient
-    vector [β]. When the Gram matrix [Xᵀ X] has an inverse [M], the
+    with [m] observations of [p] regressors and a response [y] give
+    section 11's residual sum of squares [rss X y β = |y - X β|²] of a
+    coefficient vector [β]. When the Gram matrix [Xᵀ X] has an inverse [M], the
     ordinary least-squares estimate is [β̂ = M Xᵀ y] and the hat matrix
     is [H = X M Xᵀ]. Then [β̂] solves the normal equations
     [Xᵀ X β̂ = Xᵀ y], so it minimises the residual sum of squares, and it
@@ -22,7 +22,7 @@
     and [Matrix.IsHermitian] as the statement shapes only.
 
     Contents:
-    1. The residual sum of squares, the estimate and the hat matrix
+    1. The estimate and the hat matrix
     2. The hat matrix
     3. The estimate minimises the residual sum of squares
     4. Over the two-element field
@@ -48,10 +48,9 @@ Section Regression.
 
   Context {R : Type} `{IsCommutativeRing R}.
 
-  (** * 1. The residual sum of squares, the estimate and the hat matrix *)
+  (** * 1. The estimate and the hat matrix
 
-  Definition rss {m p : nat} (X : matrix (R := R) m p) (y : fvec m) (β : fvec p) : R
-    := dot (y - matrix_apply X β) (y - matrix_apply X β).
+      The residual sum of squares is section 11's [rss X y β]. *)
 
   (** The estimate and the hat matrix for a given inverse [M] of the
       Gram matrix. *)

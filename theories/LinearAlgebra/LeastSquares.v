@@ -4,7 +4,8 @@
     [b - y = (b - p) + (p - y)] with the two terms orthogonal, so
     [|b - p|² ≤ |b - y|²], with equality only at [y = p]. For a matrix
     [A], a vector [x] solves the least-squares problem for [b] when
-    [|b - A x|²] is least among all [|b - A y|²]. Since the image of [A]
+    the residual sum of squares [rss A b x = |b - A x|²] is least among
+    all [|b - A y|²]. Since the image of [A]
     is the span of its columns, the following are equivalent: [x] solves
     the least-squares problem; [A x] is the projection of [b] onto the
     columns; the residual [b - A x] is orthogonal to every column; the
@@ -43,6 +44,18 @@ From Quince.LinearAlgebra Require Import VectorSpace Solutions LinearSystem DotP
   EuclideanNorm GramSchmidt OrthogonalProjection.
 
 Local Open Scope hierarchy_scope.
+
+(** The residual sum of squares [|b - A x|²], over any commutative
+    ring. *)
+
+Section Residual.
+
+  Context {R : Type} `{IsCommutativeRing R}.
+
+  Definition rss {m n : nat} (A : matrix (R := R) m n) (b : fvec m) (x : fvec n) : R
+    := dot (b - matrix_apply A x) (b - matrix_apply A x).
+
+End Residual.
 
 Section LeastSquares.
 
@@ -127,9 +140,7 @@ Section LeastSquares.
 
   Definition least_squares {m n : nat} (A : matrix (R := F) m n) (b : fvec m) (x : fvec n)
     : Type
-    := forall y : fvec n,
-         dot (b - matrix_apply A x) (b - matrix_apply A x)
-         ≤ dot (b - matrix_apply A y) (b - matrix_apply A y).
+    := forall y : fvec n, rss A b x ≤ rss A b y.
 
   Lemma span_matrix_apply {m n : nat} (A : matrix (R := F) m n) (y : fvec n)
     : span (matrix_col A) (matrix_apply A y).
@@ -144,7 +155,7 @@ Section LeastSquares.
       strip_truncations. destruct s as [y e].
       apply (orth_proj_nearest_unique _ b _ (span_matrix_apply A x)).
       exact (transport (fun w => _ ≤ dot (b - w) (b - w)) e (h y)).
-    - intros e y. rewrite e. exact (orth_proj_nearest _ b _ (span_matrix_apply A y)).
+    - intros e y. unfold rss. rewrite e. exact (orth_proj_nearest _ b _ (span_matrix_apply A y)).
   Qed.
 
   Theorem least_squares_iff_normal {m n : nat} (A : matrix (R := F) m n) (b : fvec m)
@@ -186,12 +197,18 @@ Proof.
 Defined.
 
 (** Over the two-element field: for the single column [e₁] and
-    [b = e₁ + e₂], the computed solution is [x = 1]. *)
+    [b = e₁ + e₂], the residual of [x = 0] is [|b|² = 1 + 1 = 0], and
+    the computed solution is [x = 1]. *)
 
 Section Bool.
 
   Local Existing Instances plus_bool_xor mult_bool_and' zero_bool one_bool neg_bool inv_bool
     isdecfield_bool.
+
+  Example rss_bool
+    : rss (fun (i : Fin 2) (_ : Fin 1) => fbasis 2 (inl (inr tt)) i) (fun _ => true) (fun _ => false)
+      = false
+    := idpath.
 
   Example least_squares_solve_bool `{Funext}
     : (least_squares_solve (fun (i : Fin 2) (_ : Fin 1) => fbasis 2 (inl (inr tt)) i)

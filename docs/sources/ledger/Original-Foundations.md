@@ -70,7 +70,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Numbers/LinarithTests.v` | 131 | original [46] |
 | `theories/Experiments/SpecEquiv.v` | 188 | original |
 | `theories/Reals/Axioms.v` | 239 | original [47] |
-| `theories/Reals/Order.v` | 68 | original |
+| `theories/Reals/Order.v` | 82 | original (since 2026-10-20 also decidable paths by trichotomy, a definition, not an instance) |
 | `theories/Reals/Inequalities.v` | 207 | original [48] |
 | `theories/Reals/Pow.v` | 98 | original [49] |
 | `theories/Reals/MinMax.v` | 159 | original [50] |

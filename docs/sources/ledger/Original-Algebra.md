@@ -40,7 +40,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/LinearAlgebra/EuclideanNorm.v` | 166 | original over section 11's `DotProduct`; statement shapes from Mathlib [29] |
 | `theories/LinearAlgebra/GramSchmidt.v` | 140 | original over section 11's `DotProduct` and `EuclideanNorm`; statement shapes from Mathlib [30] |
 | `theories/LinearAlgebra/OrthogonalProjection.v` | 165 | original over section 11's `VectorSpace` and `GramSchmidt`; statement shapes from Mathlib [31] |
-| `theories/LinearAlgebra/LeastSquares.v` | 201 | original over section 11's `OrthogonalProjection` and `LinearSystem`; textbook statements, shapes [32] |
+| `theories/LinearAlgebra/LeastSquares.v` | 218 | original over section 11's `OrthogonalProjection` and `LinearSystem`; textbook statements, shapes [32] |
 | `theories/LinearAlgebra/Symmetric.v` | 109 | original over section 9's `MatrixTranspose` and section 11's `LinearMap` [33] |
 | `theories/LinearAlgebra/Semidefinite.v` | 212 | original over section 11's `Symmetric` and `DotProduct` [34] |
 | `theories/Topology/Base.v` | 154 | original over `Topology/Space` [35] |

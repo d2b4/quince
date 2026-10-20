@@ -43,7 +43,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Probability/EtemadiBounds.v` | 245 | original over `Probability/Truncation`, `VarianceSum`, `MarkovIntegral` and `Analysis/GeometricIndices` [23] |
 | `theories/Probability/EtemadiNonneg.v` | 222 | original over `Probability/EtemadiBounds`, `NullEvents`, `Analysis/Cesaro` and `GeometricInterpolation` [24] |
 | `theories/Probability/Etemadi.v` | 163 | original over `Probability/EtemadiNonneg` [25] |
-| `theories/Statistics/LinearRegression.v` | 204 | original over section 11's `LinearMap`, `LeastSquares` and `Symmetric` [26] |
+| `theories/Statistics/LinearRegression.v` | 203 | original over section 11's `LinearMap`, `LeastSquares` and `Symmetric` [26] |
 | `theories/Probability/SquareMartingale.v` | 167 | original over `Probability/MartingaleConvergence` [27] |
 | `theories/Probability/CondExpIndependent.v` | 174 | original over `Measure/CondExpTower`, `CondExpSets` and `Probability/Independence` [28] |
 | `theories/Probability/SubGaussian.v` | 192 | original over `Analysis/HoeffdingBound` and `Probability/MarkovIntegral` [29] |

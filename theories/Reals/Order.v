@@ -6,6 +6,7 @@
 
     This file provides:
     - Non-zero from strict inequality (field side conditions)
+    - Decidable paths, by trichotomy (since 2026-10-20)
     - Convenience tactics (lra_ring, solve_nonzero, field_lra)
 
     License: MIT (this repository's LICENSE). Original. *)
@@ -32,6 +33,19 @@ Lemma Rlt_neq_neg : forall x : R, x < 0 -> x <> 0.
 Proof.
   intros x Hlt Heq. destruct Heq. exact (Rlt_irrefl 0 Hlt).
 Defined.
+
+(** Paths in [R] are decidable, by trichotomy. Not an instance, so
+    that no proof over [R] picks up a decision it does not ask for. *)
+Definition R_decpaths : DecidablePaths R.
+Proof.
+  intros x y. destruct (Rlt_trichotomy x y) as [[Hlt | Heq] | Hgt].
+  - right. intro p. destruct p. exact (Rlt_irrefl x Hlt).
+  - left. exact Heq.
+  - right. intro p. destruct p. exact (Rlt_irrefl x Hgt).
+Defined.
+
+Example R_decpaths_refl : match R_decpaths R0 R0 with inl _ => Unit | inr _ => Empty end.
+Proof. destruct (R_decpaths R0 R0) as [_ | n]; [exact tt | exact (n idpath)]. Defined.
 
 (** Rle-based non-equality: if x ≤ y and y < z, then x ≠ z is sometimes
     useful but the primary use case is 0 < x -> x ≠ 0 (above). *)
