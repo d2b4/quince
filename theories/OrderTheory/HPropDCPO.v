@@ -1,6 +1,9 @@
 (** HProp as a DCPO, ordered by implication: the Sierpinski space.
     Directed joins are mere existence over the index; the bottom is
-    the empty proposition.
+    the empty proposition. Mere existence is the supremum of
+    [Hierarchy/CompleteLattice]; the order here is implication, not the
+    lattice order [P ⊓ Q = P] under which [DCPOs]' [complete_lattice_dcpo]
+    makes [HProp] a DCPO, so the least-upper-bound proof is kept.
 
     Translated from UniMath.OrderTheory.DCPOs.Examples.Propositions
     (Niels van der Weide) into the Coq-HoTT foundation.  Antisymmetry
@@ -14,13 +17,15 @@
     4. The pointed DCPO [hprop_pdcpo]
 
     Layer: OrderTheory.
-    Dependencies: DirectedSets, DCPOs, HoTT Basics, Types,
+    Dependencies: DirectedSets, DCPOs, Hierarchy Operations,
+    CompleteLattice, HoTT Basics, Types,
     Truncations, Universes.TruncType.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType.
+From Quince.Hierarchy Require Import Operations CompleteLattice.
 From Quince.OrderTheory Require Import DirectedSets DCPOs.
 
 Section HPropDCPO.
@@ -51,8 +56,8 @@ Section HPropDCPO.
 
   (** * 2. Least upper bounds of families *)
 
-  Definition hprop_exists {I : Type} (D : I -> HProp) : HProp :=
-    Build_HProp (merely { i : I & D i }).
+  (** Mere existence is [CompleteLattice]'s supremum [sup_hprop]. *)
+  Definition hprop_exists {I : Type} (D : I -> HProp) : HProp := sup D.
 
   (** Every family, directed or not, has a least upper bound. *)
   Lemma is_least_upperbound_hprop_exists {I : Type} (D : I -> HProp)

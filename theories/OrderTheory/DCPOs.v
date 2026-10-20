@@ -4,8 +4,8 @@
     (Tom de Jong) into the Coq-HoTT foundation.
 
     A DCPO is a partial order where every directed family has a least
-    upper bound.  We define upper bounds, least upper bounds, the
-    DCPO property, and pointed DCPOs (with a least element).
+    upper bound.  We define least upper bounds, over [CompleteLattice]'s
+    upper bounds, the DCPO property, and pointed DCPOs.
 
     Contents:
     1. Upper bounds and least upper bounds; the record [Lub]
@@ -22,13 +22,13 @@
 
     Layer: OrderTheory.
     Dependencies: DirectedSets, PartialOrder, Hierarchy Operations,
-    Orders, HoTT Basics/Types/Truncations, Universes.HSet.
+    Orders, CompleteLattice, HoTT Basics/Types/Truncations, Universes.HSet.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.HSet.
-From Quince.Hierarchy Require Import Operations Orders.
+From Quince.Hierarchy Require Import Operations Orders CompleteLattice.
 From Quince.OrderTheory Require Import DirectedSets PartialOrder.
 
 (** * 1. Upper bounds and least upper bounds *)
@@ -41,7 +41,7 @@ Section UpperBounds.
   Context {I : Type} (D : I -> X).
 
   Definition is_upperbound (x : X) : Type :=
-    forall (i : I), R (D i) x.
+    @is_upper_bound X R I D x.
 
   Definition is_least_upperbound (x : X) : Type :=
     is_upperbound x * (forall y, is_upperbound y -> R x y).

@@ -85,7 +85,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Fixpoint theorems: least fixpoint, Pataraia | present | UniMath `OrderTheory.DCPOs.FixpointTheorems.*` |
 | Sharp and maximal elements, Hausdorff separation, intrinsic apartness | present | UniMath `OrderTheory.DCPOs.Elements.*` |
 | Galois connections, closure operators | present | Quince `OrderTheory/GaloisConnection`, `ClosureOperator`; original, shapes from Mathlib `Order.GaloisConnection`, `Order.Closure`; UniMath `OrderTheory.Posets` has neither |
-| Complete lattices, Knaster-Tarski | present | Quince `Hierarchy/CompleteLattice` (an `HProp` under Univalence), `OrderTheory/KnasterTarski`; re-proved from UniMath `OrderTheory.Lattice.CompleteHeyting`, fixpoints original with Mathlib `Order.FixedPoints` shapes |
+| Complete lattices, Knaster-Tarski | present | Quince `Hierarchy/CompleteLattice` (an `HProp` under Univalence), `OrderTheory/KnasterTarski`, `CompleteLatticeDCPO`; re-proved from UniMath `OrderTheory.Lattice.CompleteHeyting`, fixpoints original with Mathlib `Order.FixedPoints` shapes |
 | Well-founded relations; ordinals as a set: extensionality, order isomorphisms, simulations | present | Quince `OrderTheory/WellFounded`, `Ordinal` (paths under Univalence), `Simulation`; re-proved from Coq-HoTT `Sets.Ordinals`; HoTT Book section 10.3 |
 | The ordinal of ordinals: initial segments, `<` on `Ordinal`, successor, limit | present | Quince `OrderTheory/InitialSegment`, `OrdinalOfOrdinals` (under Univalence), `OrdinalSuccessor`, `OrdinalLimit` (the limit as the kernel's set quotient); re-proved from Coq-HoTT `Sets.Ordinals` without its `PropResizing`, the relation of an ordinal constrained to its carrier's universe; HoTT Book section 10.3 |
 
@@ -556,22 +556,13 @@ constructor and projections kept by name; `Pataraia`'s copies of
 injections of sums of DCPOs (`inl_is_monotone`, `sigma_in_is_monotone`)
 have no partial-order counterpart and stay.
 
-Open, from the review of section 3 on 2026-10-20:
+Fixed on 2026-10-20, from the review of section 3: upper bounds of a
+family. `OrderTheory/DCPOs`' `is_upperbound R D` is
+`Hierarchy/CompleteLattice`'s `is_upper_bound` at `Le := R`, with
+`is_least_upperbound` and its statements unchanged; the `sup` of a
+complete lattice is a least upper bound in its order, so every complete
+lattice is a DCPO (`OrderTheory/CompleteLatticeDCPO`). `HPropDCPO`'s `hprop_exists` is `sup` at
+`HProp`; its least-upper-bound proof stays, as its order is
+implication, not the lattice order.
 
-1. **Upper bounds of a family are defined in both `OrderTheory/DCPOs`
-   and `Hierarchy/CompleteLattice`.** `DCPOs`' `is_upperbound R D x`,
-   `forall i, R (D i) x`, is `CompleteLattice`'s `is_upper_bound D x`
-   at `Le := R`, by definition; `is_least_upperbound` pairs it with
-   leastness, as `sup_upper_bound` and `sup_least` do for a complete
-   lattice's `sup`. `OrderTheory/HPropDCPO` then defines
-   `hprop_exists D`, `merely {i & D i}`, beside `sup_hprop`, which is
-   the same proposition, and proves it a least upper bound again. No
-   file says that the `sup` of a complete lattice is a least upper bound
-   in `DCPOs`' sense, so a complete lattice does not yet give a DCPO.
-   Fourteen files use `is_least_upperbound`, one `is_upperbound`.
-   Fixing it leaves one notion of upper bound and makes every complete
-   lattice, `HProp` first, a DCPO without a second proof. Fix in one
-   batch: define `is_upperbound` as `is_upper_bound` at `Le := R`, keep
-   `is_least_upperbound` and its statements, prove that `sup` of a
-   complete lattice is a least upper bound for its order, and define
-   `hprop_exists` as `sup` at `HProp`.
+None is open.
