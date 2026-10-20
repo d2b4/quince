@@ -73,7 +73,7 @@ Proof.
   - exact measurable_top.
   - exact measurable_complement_of.
   - intros U mU _. exact (measurable_sup U mU).
-Defined.
+Qed.
 
 Global Instance ispisystem_sigma `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
   : IsPiSystem (@is_measurable X _)

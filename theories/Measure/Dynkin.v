@@ -67,7 +67,7 @@ Section Generated.
     - intros L s hC. exact lambda_top.
     - intros U V gU c L s hC. exact (lambda_complement_of U V (gU L s hC) c).
     - intros U gU d L s hC. exact (lambda_disjoint_sup U (fun n => gU n L s hC) d).
-  Defined.
+  Qed.
 
 End Generated.
 

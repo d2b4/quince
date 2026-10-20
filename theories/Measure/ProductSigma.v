@@ -70,7 +70,7 @@ Section Rectangles.
     intros E F [A [B [mA [mB p]]]] [A' [B' [mA' [mB' q]]]]. destruct p, q.
     refine (A ⊓ A'; (B ⊓ B'; (measurable_meet _ _ mA mA'; (measurable_meet _ _ mB mB'; _)))).
     apply path_subset; intros [x y] [[a a'] [b b']]; exact ((a, b), (a', b')).
-  Defined.
+  Qed.
 
   (** * 2. The product σ-algebra and the projections *)
 

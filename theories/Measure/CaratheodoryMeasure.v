@@ -143,7 +143,7 @@ Section CaratheodoryTheorem.
     - exact (caratheodory_bot nu).
     - exact (caratheodory_complement_of nu).
     - exact caratheodory_sup.
-  Defined.
+  Qed.
 
   Theorem ismeasure_caratheodory : @IsMeasure X (caratheodory nu) nu.
   Proof.

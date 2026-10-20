@@ -172,7 +172,7 @@ Section Representations.
     : srep_measurable (srep_scale a l).
   Proof.
     induction l as [| [c A] l IH]; [exact tt | exact (fst ml, IH (snd ml))].
-  Defined.
+  Qed.
 
   Lemma srep_value_scale (a : nonneg_real) (l : srep X) (x : X)
     : srep_value (srep_scale a l) x = inl a * srep_value l x.
@@ -196,7 +196,7 @@ Section Representations.
   Proof.
     induction l as [| [c A] l IH]; [exact tt |].
     exact (measurable_meet _ _ (fst ml) mE, IH (snd ml)).
-  Defined.
+  Qed.
 
   Lemma srep_value_restrict_in (E : X -> HProp) (l : srep X) (x : X) (e : E x)
     : srep_value (srep_restrict E l) x = srep_value l x.
@@ -222,7 +222,7 @@ Section Representations.
     (ml' : srep_measurable l') : srep_measurable (l ++ l').
   Proof.
     induction l as [| [c A] l IH]; [exact ml' |]. exact (fst ml, IH (snd ml)).
-  Defined.
+  Qed.
 
   Lemma srep_value_app (l l' : srep X) (x : X)
     : srep_value (l ++ l') x = srep_value l x + srep_value l' x.

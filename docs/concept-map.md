@@ -499,21 +499,7 @@ inequality lemmas of `Analysis/` are now one call of it.
 Open from the review of section 13 (2026-10-20), in the order the
 process takes them:
 
-1. About twenty proofs of propositions end in `Defined`, against
-   `docs/standards/proofs.md`: the `IsMeasurableMap` instances of
-   `Measure/MeasurableReal` (four), `srep_measurable` lemmas of
-   `SimpleRep` (three), `SimpleStandard`'s `simple_srep` (a mere
-   proposition), `ExtendedSup`'s `ishprop_sup` and `ExtendedSupSet`'s
-   `ishprop_sup_set`, `FiniteMeasure`'s `disjoint_seq_two`, and the
-   σ-algebra, π-system and λ-system instances of `SigmaGenerated`,
-   `SigmaTree`, `MeasurableMap`, `CaratheodoryMeasure`, `ProductSigma`
-   (three), `PiLambda` (two), `Dynkin` and `SectionMeasure`, all
-   records of propositions. Fixing it lets later files rely on these
-   being opaque, as the standard intends; every measure-theory file
-   builds on some of them. Fix: end them in `Qed`, keeping any a later
-   proof computes with (the build shows which); the data, such as
-   `sup_exists`, `inlist_split` and `nat_floor`, stay `Defined`.
-2. Thirteen of section 13's nineteen map rows exceed 500 characters:
+1. Thirteen of section 13's nineteen map rows exceed 500 characters:
    the Lebesgue integral (a) to (d), (e3) and (f1) to (f4), outer
    measures and Carathéodory's theorem, Lebesgue measure on `R` (b),
    and Dynkin's π-λ theorem. Fix: move the detail to the ledger notes,

@@ -54,7 +54,7 @@ Global Instance ishprop_sup `{Funext} (u : nat -> ennreal) : IsHProp {s : ennrea
 Proof.
   apply hprop_allpath. intros [s h] [s' h'].
   refine (path_sigma_hprop (s; h) (s'; h') (sup_unique u s s' h h')).
-Defined.
+Qed.
 
 (** A finite value below a real bound. *)
 Definition below (a : ennreal) (b : R) : Type

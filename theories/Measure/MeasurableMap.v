@@ -47,7 +47,7 @@ Section Maps.
   (** Over a σ-algebra on [X], being measurable is a proposition. *)
   Global Instance ishprop_ismeasurablemap `{Funext} `{!IsSigmaAlgebra X} (f : X -> Y)
     : IsHProp (IsMeasurableMap f).
-  Proof. unfold IsMeasurableMap. exact _. Defined.
+  Proof. unfold IsMeasurableMap. exact _. Qed.
 
 End Maps.
 
@@ -71,7 +71,7 @@ Section Image.
     - exact measurable_bot.
     - intros U V mU c. exact (measurable_complement_of _ _ mU (fun x => c (f x))).
     - intros U mU. exact (measurable_sup (fun n => preimage f (U n)) mU).
-  Defined.
+  Qed.
 
   Definition measurable_to_image `{Measurable X}
     : @IsMeasurableMap X Y _ measurable_image f

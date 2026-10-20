@@ -48,7 +48,7 @@ Global Instance ishprop_sup_set `{Funext} (P : ennreal -> Type)
 Proof.
   apply hprop_allpath. intros [s h] [s' h'].
   refine (path_sigma_hprop (s; h) (s'; h') (sup_set_unique P s s' h h')).
-Defined.
+Qed.
 
 (** * 2. Suprema exist, under excluded middle *)
 

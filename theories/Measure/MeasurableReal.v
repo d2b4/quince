@@ -148,7 +148,7 @@ Section Real.
     apply measurable_real_of_le. intros t.
     exact (measurable_preimage (f := f) (preimage g (ray_le t))
              (borel_closed _ (@continuous_preimage R R open_R open_R g _ _ (closed_ray_le t)))).
-  Defined.
+  Qed.
 
   Lemma iscontinuous_of_pt (g : R -> R) (h : forall x, continuity_pt g x) : IsContinuous g.
   Proof. exact (fst (continuity_iff g) h). Qed.
@@ -158,14 +158,14 @@ Section Real.
   Proof.
     refine (@measurable_real_continuous f _ (fun y => c * y) _).
     exact (iscontinuous_of_pt _ (fun x0 => continuity_pt_scal c _ x0 (continuity_pt_id x0))).
-  Defined.
+  Qed.
 
   Global Instance measurable_real_opp (f : X -> R) `{!IsMeasurableMap f}
     : IsMeasurableMap (fun x => - f x) | 2.
   Proof.
     refine (@measurable_real_continuous f _ (fun y => - y) _).
     exact (iscontinuous_of_pt _ (fun x0 => continuity_pt_opp _ x0 (continuity_pt_id x0))).
-  Defined.
+  Qed.
 
   Global Instance measurable_real_square (f : X -> R) `{!IsMeasurableMap f}
     : IsMeasurableMap (fun x => f x * f x) | 2.
@@ -173,7 +173,7 @@ Section Real.
     refine (@measurable_real_continuous f _ (fun y => y * y) _).
     exact (iscontinuous_of_pt _ (fun x0 => continuity_pt_mult _ _ x0 (continuity_pt_id x0)
                                               (continuity_pt_id x0))).
-  Defined.
+  Qed.
 
   Global Instance measurable_real_max (f g : X -> R) `{!IsMeasurableMap f} `{!IsMeasurableMap g}
     : IsMeasurableMap (fun x => Rmax (f x) (g x)).

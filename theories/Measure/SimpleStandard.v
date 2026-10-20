@@ -137,6 +137,6 @@ Section Standard.
     refine (tr (first_rep g c n; (_, fun x => fst (first_rep_value g c simple_nonneg n x) (hc x)))).
     clear hc. induction n as [| n IH]; [exact tt |].
     exact (measurable_first_set g c n, IH).
-  Defined.
+  Qed.
 
 End Standard.

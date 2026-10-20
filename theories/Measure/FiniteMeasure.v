@@ -56,7 +56,7 @@ Definition disjoint_seq_two {X : Type} (U V : X -> HProp)
 Proof.
   intros [|[|m]] [|[|n]] x u v; cbn in u, v;
     solve [reflexivity | destruct (d x u v) | destruct (d x v u) | destruct u | destruct v].
-Defined.
+Qed.
 
 Example disjoint_at {X : Type} (U : nat -> X -> HProp)
   : Disjoint U = forall (m n : nat) (x : X), U m x -> U n x -> m = n := idpath.
