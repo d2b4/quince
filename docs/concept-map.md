@@ -508,31 +508,17 @@ the ledger, now write the pipe as `\|`, and one ledger row lacking its
 closing pipe has it. `scripts/check_standards.sh` now fails on a table
 row of `docs/` whose unescaped pipes differ in number from its header's.
 
+Fixed on 2026-10-19, from the review of section 1: sixteen lemmas of
+`Reals/Axioms`, `Reals/Inequalities` and `Reals/Pow` that re-proved
+what `Hierarchy/OrderedRing`, `OrderedField`, `OrderedSquares` and
+`Power` prove for every ordered field or commutative monoid
+(`Rle_lt_trans`, `Rmult_le_compat_l`, `Rinv_pos`, `pow_mult_distrib`
+and twelve more) are now those lemmas at `R`, with names and statements
+unchanged.
+
 Open, from the review of section 1 on 2026-10-19:
 
-1. **`Reals/` re-proves sixteen ordered-field and power lemmas that
-   `Hierarchy/` proves for every ordered field.** `Reals/Axioms`
-   (`Rle_lt_trans`, `Rlt_le_trans`, `Rplus_le_compat_r`,
-   `Rplus_le_0_compat`), `Reals/Inequalities` (`Rplus_lt_compat_r`,
-   `Rlt_minus_pos`, `Ropp_lt_0`, `Rmult_lt_0_compat`,
-   `Rmult_le_compat_l`, `Rmult_le_compat_r`, `Rinv_pos`, `INR_nonneg`,
-   `INR_S_pos`, `Rle_0_sqr`, `Rplus_le_compat`) and `Reals/Pow`
-   (`pow_mult_distrib`) each have their own proof of a statement that
-   `Hierarchy/OrderedRing`, `OrderedField`, `OrderedSquares` or `Power`
-   proves generically (`le_lt_trans`, `lt_le_trans`,
-   `ordered_ring_plus_le_r`, `ordered_ring_plus_nonneg`,
-   `strict_ordered_ring_plus_lt_r`, `sub_pos_of_lt`, `neg_pos_of_neg`,
-   `strict_ordered_ring_mult_pos`, `mult_le_l`, `mult_le_r`,
-   `inv_pos`, `of_nat_nonneg`, `of_nat_pos`, `square_nonneg`,
-   `ordered_ring_plus_le`, `npow_mult_distrib`); several of the generic
-   ones, such as `mult_le_r` and `npow_mult_distrib`, are used nowhere.
-   Fixing it leaves one proof per fact, so that a lemma added for
-   ordered fields serves `R` and the rationals at once. About 220 files
-   use these names, but none needs to change: the fix keeps every name
-   and statement. Fix in one batch: define each of the sixteen as the
-   generic lemma at `R`, and compare the declaration lines and `Print
-   Assumptions` before and after.
-2. **`Rmax` and `Rmin` are defined beside `dec_max` and `dec_min`.**
+1. **`Rmax` and `Rmin` are defined beside `dec_max` and `dec_min`.**
    `Reals/MinMax` defines the maximum and minimum of two reals by
    `Rle_lt_dec`, with sixteen lemmas of its own;
    `Hierarchy/DecidablePseudoOrder` defines them for every ordered

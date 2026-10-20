@@ -16,8 +16,8 @@
 
     Layer: Reals.
     Dependencies: Hierarchy Operations, Notations, Orders, Monoid,
-    Ring, Field, OrderedRing, HoTT Basics, Types, Truncations,
-    Spaces.Nat.
+    Ring, Field, OrderedRing, OrderedField, HoTT Basics, Types,
+    Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original: the axiom list
     follows the shape of Rocq Stdlib's Raxioms.v but is written fresh
@@ -26,7 +26,7 @@
 From HoTT Require Import Basics Types Truncations.Core.
 From HoTT Require Import Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field
-  OrderedRing.
+  OrderedRing OrderedField.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The type, its operations, and their registration *)
@@ -199,18 +199,10 @@ Proof.
 Defined.
 
 Lemma Rle_lt_trans : forall x y z : R, x ≤ y -> y < z -> x < z.
-Proof.
-  intros x y z [Hxy | Exy] Hyz.
-  - exact (Rlt_trans x y z Hxy Hyz).
-  - destruct Exy. exact Hyz.
-Defined.
+Proof. exact le_lt_trans. Defined.
 
 Lemma Rlt_le_trans : forall x y z : R, x < y -> y ≤ z -> x < z.
-Proof.
-  intros x y z Hxy [Hyz | Eyz].
-  - exact (Rlt_trans x y z Hxy Hyz).
-  - destruct Eyz. exact Hxy.
-Defined.
+Proof. exact lt_le_trans. Defined.
 
 Lemma Rplus_le_compat_l : forall x y z : R, y ≤ z -> x + y ≤ x + z.
 Proof.
@@ -220,12 +212,7 @@ Proof.
 Defined.
 
 Lemma Rplus_le_compat_r : forall x y z : R, x ≤ y -> x + z ≤ y + z.
-Proof.
-  intros x y z Hle.
-  refine (transport (fun w => w ≤ _) (Rplus_comm z x) _).
-  refine (transport (fun w => _ ≤ w) (Rplus_comm z y) _).
-  exact (Rplus_le_compat_l z x y Hle).
-Defined.
+Proof. exact ordered_ring_plus_le_r. Defined.
 
 Lemma Rle_plus_nonneg : forall x y : R, 0 ≤ y -> x ≤ x + y.
 Proof.
@@ -235,10 +222,7 @@ Proof.
 Defined.
 
 Lemma Rplus_le_0_compat : forall x y : R, 0 ≤ x -> 0 ≤ y -> 0 ≤ x + y.
-Proof.
-  intros x y Hx Hy.
-  exact (Rle_trans 0 x (x + y) Hx (Rle_plus_nonneg x y Hy)).
-Defined.
+Proof. exact ordered_ring_plus_nonneg. Defined.
 
 (** * Convenience definitions *)
 

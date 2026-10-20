@@ -15,14 +15,14 @@
 
     Layer: Reals.
     Dependencies: Axioms, Ring, Order, Inequalities, Abs, AbsTriangle,
-    Hierarchy Operations, Notations, Monoid, Ring, OrderedRing, Power,
+    Hierarchy Operations, Notations, Monoid, Ring, Field, OrderedRing, Power,
     HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
 From HoTT Require Import Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring OrderedRing Power.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field OrderedRing Power.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
@@ -60,12 +60,7 @@ Proof. exact (npow_nonneg x n). Defined.
 (** * 2. Products, absolute values, order *)
 
 Lemma pow_mult_distrib (x y : R) (n : nat) : pow (x * y) n = pow x n * pow y n.
-Proof.
-  induction n as [| n IH].
-  - exact (Rmult_1_l one)^.
-  - change (pow x (S n) * pow y (S n)) with ((x * pow x n) * (y * pow y n)).
-    refine (ap (mult (x * y)) IH @ _). ring_paths.
-Qed.
+Proof. exact (@npow_mult_distrib R _ _ iscommutativemonoid_mult_iscommutativering x y n). Qed.
 
 Lemma pow_abs (x : R) (n : nat) : Rabs (pow x n) = pow (Rabs x) n.
 Proof.

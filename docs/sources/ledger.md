@@ -827,10 +827,10 @@ files are original, with Mathlib's statements as the list only.
 | `theories/Numbers/Linarith.v` | 190 | original (the tactic `linarith` over any `IsOrderedField`: Ltac reification whose denotation is the goal up to conversion, atoms for products of two non-constant factors and inverses of non-constant terms, the check by `vm_compute`; the user interface of Rocq Stdlib `Lra`, the name of Mathlib's `linarith`; no plugin) |
 | `theories/Numbers/LinarithTests.v` | 131 | original (eighteen lemmas of `Reals/Order` and `Reals/Inequalities` restated over any ordered field and each proved by one `linarith`, with examples of scalars and atoms, halves and thirds as inverses of constants, and quarters in several hypotheses) |
 | `theories/Experiments/SpecEquiv.v` | 171 | original |
-| `theories/Reals/Axioms.v` | 248 | original (since 2026-10-17 one structure axiom, `IsArchimedeanField R`, and eight for the type and operations; the laws of Stdlib's `Raxioms.v` are projections under Stdlib's names) |
+| `theories/Reals/Axioms.v` | 232 | original (since 2026-10-17 one structure axiom, `IsArchimedeanField R`, and eight for the type and operations; the laws of Stdlib's `Raxioms.v` are projections under Stdlib's names) |
 | `theories/Reals/Order.v` | 68 | original |
-| `theories/Reals/Inequalities.v` | 247 | original (positivity and cancellation lemmas, opposites, two-sided addition and right multiplication, the non-negative square, after Stdlib's RIneq names) |
-| `theories/Reals/Pow.v` | 103 | original (since 2026-10-17 a facade: `pow` is `Hierarchy/Power`'s `npow` at `R`, the Rocq Stdlib `Rfunctions` names projections; Bernoulli's inequality) |
+| `theories/Reals/Inequalities.v` | 204 | original (positivity and cancellation lemmas, opposites, two-sided addition and right multiplication, the non-negative square, after Stdlib's RIneq names; since 2026-10-19 the statements that `Hierarchy/OrderedRing`, `OrderedField` and `OrderedSquares` prove generically are those lemmas at `R`) |
+| `theories/Reals/Pow.v` | 98 | original (since 2026-10-17 a facade: `pow` is `Hierarchy/Power`'s `npow` at `R`, the Rocq Stdlib `Rfunctions` names projections; Bernoulli's inequality) |
 | `theories/Reals/MinMax.v` | 172 | original (`Rmax`, `Rmin` by `Rle_lt_dec`; Stdlib `Rbasic_fun` names) |
 | `theories/Reals/Abs.v` | 139 | original (`Rabs` by the sign; Stdlib `Rbasic_fun` names) |
 | `theories/Reals/AbsTriangle.v` | 74 | original (the triangle inequalities; Stdlib `Rbasic_fun` names) |
