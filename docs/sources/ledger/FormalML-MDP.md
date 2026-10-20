@@ -35,12 +35,12 @@ source's URL, licence, exclusions and pinned commit are in
 | QLearn/Tsitsiklis (`lemma3_pre0`, `lemma3_pre1`, `lemma3_pre1_beta`, lines 2604-2824 read) | `theories/MDP/TsitsiklisStarts.v` | 11973 | 113 | reproved [47] |
 | QLearn/Tsitsiklis [48] | `theories/MDP/TsitsiklisLemma3.v` | 11973 | 203 | reproved [49] |
 | QLearn/Tsitsiklis (the sequences `M` and `G` and the assertions on them inside `Tsitsiklis1`, lines 3239-3560 read) | `theories/MDP/TsitsiklisScale.v` | 11973 | 214 | reproved [50] |
-| QLearn/Tsitsiklis [51] | `theories/MDP/TsitsiklisConstants.v` | 11973 | 152 | reproved [52] |
+| QLearn/Tsitsiklis [51] | `theories/MDP/TsitsiklisConstants.v` | 11973 | 158 | reproved [52] |
 | QLearn/Tsitsiklis [53] | `theories/MDP/TsitsiklisNoise.v` | 11973 | 103 | reproved [54] |
 | utils/RealVectorHilbert [55] | `theories/MDP/TsitsiklisNorm.v` | 11973 | 119 | reproved [56] |
 | QLearn/Tsitsiklis [57] | `theories/MDP/TsitsiklisRuns.v` | 11973 | 181 | reproved [58] |
-| QLearn/Tsitsiklis (`Tsitsiklis1`, lines 3239-4217 read) | `theories/MDP/TsitsiklisTheorem1.v` | 11973 | 198 | reproved [59] |
-| QLearn/Tsitsiklis (`Tsitsiklis1_Jaakkola_beta`, `Tsitsiklis1_Jaakkola_beta_uniform`, lines 4218-6254 read) | `theories/MDP/TsitsiklisBeta.v` | 11973 | 207 | reproved [60] |
+| QLearn/Tsitsiklis (`Tsitsiklis1`, lines 3239-4217 read) | `theories/MDP/TsitsiklisTheorem1.v` | 11973 | 220 | reproved [59] |
+| QLearn/Tsitsiklis (`Tsitsiklis1_Jaakkola_beta`, `Tsitsiklis1_Jaakkola_beta_uniform`, lines 4218-6254 read) | `theories/MDP/TsitsiklisBeta.v` | 11973 | 182 | reproved [60] |
 | QLearn/Tsitsiklis [61] | `theories/MDP/TsitsiklisContract.v` | 11973 | 172 | reproved [62] |
 | QLearn/Tsitsiklis (`Tsitsiklis3_beta_pos`, `Tsitsiklis3_beta_pos_Jaakkola_alpha_beta`, lines 6255-7463 read) | `theories/MDP/TsitsiklisTheorem3.v` | 11973 | 188 | reproved [63] |
 | QLearn/Tsitsiklis (the bound `BB` and its bound by `D0'` inside `Tsitsiklis3_beta_pos`, lines 6440-6545 read) | `theories/MDP/TsitsiklisMomentBound.v` | 11973 | 116 | reproved [64] |

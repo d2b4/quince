@@ -21,7 +21,7 @@
     variable chosen over the sample space.
 
     Contents:
-    1. The scale and the constants
+    1. The iterates adapted
     2. Bounded from converging runs
     3. Theorem 1 with step sizes [α] and [β]
 
@@ -87,18 +87,13 @@ Section Beta.
   Local Notation G := (fun t z => scale (fun s => m s z) (ts_G0 rho D) (ts_eps rho) t).
   Local Notation eps := (ts_eps rho).
 
-  (** * 1. The scale and the constants *)
+  Local Notation heps := (ts_eps_nonneg rho D hr0 hr1 hD).
+  Local Notation hG0 := (ts_G0_nonneg rho D hr0 hr1 hD).
+  Local Notation hG1 := (ts_scale_ge_one x rho D hr0 hr1 hD).
+  Local Notation K := (ts_K rho D A B hr0 hr1 hD hA hB).
+  Local Notation hK := (ts_moment_K x rho D A B hr0 hr1 hD hA hB).
 
-  Local Lemma heps : 0 ≤ eps.
-  Proof. exact (Rlt_le_incl _ _ (ts_eps_pos rho D hr0 hr1 hD)). Qed.
-
-  Local Lemma hG0 : 0 ≤ ts_G0 rho D.
-  Proof. pose proof (ts_G0_ge_one rho D hr0 hr1 hD). linarith. Qed.
-
-  Local Lemma hG1 (t : nat) (z : X) : 1 ≤ G t z.
-  Proof.
-    exact (Rle_trans _ _ _ (ts_G0_ge_one rho D hr0 hr1 hD) (scale_ge (fun s => m s z) _ _ hG0 heps t)).
-  Qed.
+  (** * 1. The iterates adapted *)
 
   (** The iterates are adapted. *)
   Lemma x_adapted_beta (i : Fin n) : IsAdapted F (fun t => x t i).
@@ -118,27 +113,7 @@ Section Beta.
                 (IsMeasurableMap1 := measurable_real_plus (H1 := F (S t)) _ _))).
   Qed.
 
-  Lemma G_adapted_beta : IsAdapted F G.
-  Proof.
-    refine (scale_adapted F m _ _ _ hG0 heps).
-    intros t. exact (measurable_vmax_abs (H1 := F t) n (fun j z => x t j z) (fun j => x_adapted_beta j t)).
-  Qed.
-
-  Local Lemma K_nonneg : 0 ≤ A + B * ((1 + eps) * (1 + eps)).
-  Proof.
-    pose proof (Rmult_le_pos _ _ hB (Rmult_le_pos _ _ (ltac:(pose proof heps; linarith) : 0 ≤ 1 + eps)
-                                       (ltac:(pose proof heps; linarith) : 0 ≤ 1 + eps))).
-    linarith.
-  Qed.
-
-  Local Definition K : nonneg_real := (A + B * ((1 + eps) * (1 + eps)); K_nonneg).
-
-  Local Lemma hK (t : nat) (z : X) : / G t z * / G t z * (A + B * (M t z * M t z)) ≤ K.1.
-  Proof.
-    pose proof (moment_below_scale (fun s => m s z) _ _ (ts_G0_ge_one rho D hr0 hr1 hD) heps
-                  (fun s => vmax_abs_nonneg n _) A B hA hB t) as h.
-    refine (Rle_rewrite_l _ h). ring_paths.
-  Qed.
+  Local Notation G_adapted_beta := (ts_scale_adapted F x rho D hr0 hr1 hD x_adapted_beta).
 
   (** * 2. Bounded from converging runs *)
 

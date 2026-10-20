@@ -58,6 +58,12 @@ Section Constants.
     assert (0 ≤ (D + 1) / ts_eps beta) by (apply Rmult_le_pos; linarith). linarith.
   Qed.
 
+  Lemma ts_eps_nonneg : 0 ≤ ts_eps beta.
+  Proof. exact (Rlt_le_incl _ _ ts_eps_pos). Qed.
+
+  Lemma ts_G0_nonneg : 0 ≤ ts_G0 beta D.
+  Proof. pose proof ts_G0_ge_one. linarith. Qed.
+
   Lemma ts_eps_G0 : ts_eps beta * ts_G0 beta D = D + 1 + ts_eps beta.
   Proof.
     unfold ts_G0. pose proof (Rinv_l _ (Rlt_neq _ ts_eps_pos)) as e.

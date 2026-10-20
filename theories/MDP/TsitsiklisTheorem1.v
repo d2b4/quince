@@ -8,7 +8,9 @@
     scale [Gₜ] of [MDP/TsitsiklisScale], are the process of lemma 3
     ([MDP/TsitsiklisLemma3]) with the noise [wₜ/Gₜ], whose runs converge
     ([MDP/TsitsiklisRuns]); so [M] does not diverge, and being
-    nondecreasing it is bounded.
+    nondecreasing it is bounded. The scale's facts and the constant
+    [A + B (1 + ε)²] bounding the scaled second moment are stated once
+    for any iterates, for this theorem and [MDP/TsitsiklisBeta].
 
     Re-proved from FormalML QLearn/Tsitsiklis ([Tsitsiklis1]; lines
     3239-4217 read; the module names no author; IBM's FormalML project).
@@ -22,7 +24,8 @@
 
     Contents:
     1. A nondecreasing sequence that does not diverge is bounded
-    2. Theorem 1
+    2. The scale and the constants
+    3. Theorem 1
 
     Layer: MDP.
     Dependencies: TsitsiklisRuns, TsitsiklisNorm, TsitsiklisLemma3, TsitsiklisConstants,
@@ -84,7 +87,52 @@ Proof.
   exact (Rlt_irrefl c (hN N (leq_refl N))).
 Qed.
 
-(** * 2. Theorem 1 *)
+(** * 2. The scale and the constants *)
+
+Section Scale.
+  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+    (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}
+    {n : nat} (x : nat -> Fin n -> X -> R) (beta D A B : R)
+    (hb0 : 0 ≤ beta) (hb1 : beta < 1) (hD : 0 ≤ D) (hA : 0 ≤ A) (hB : 0 ≤ B).
+
+  Local Notation m := (fun t z => vmax_abs n (fun j => x t j z)).
+  Local Notation M := (fun t z => runmax (fun s => m s z) t).
+  Local Notation G := (fun t z => scale (fun s => m s z) (ts_G0 beta D) (ts_eps beta) t).
+  Local Notation eps := (ts_eps beta).
+  Local Notation heps := (ts_eps_nonneg beta D hb0 hb1 hD).
+  Local Notation hG0 := (ts_G0_nonneg beta D hb0 hb1 hD).
+
+  Lemma ts_scale_ge_one (t : nat) (z : X) : 1 ≤ G t z.
+  Proof.
+    exact (Rle_trans _ _ _ (ts_G0_ge_one beta D hb0 hb1 hD) (scale_ge (fun s => m s z) _ _ hG0 heps t)).
+  Qed.
+
+  (** The scale is adapted when the iterates are. *)
+  Lemma ts_scale_adapted (mx : forall i, IsAdapted F (fun t => x t i)) : IsAdapted F G.
+  Proof.
+    refine (scale_adapted F m _ _ _ hG0 heps).
+    intros t. exact (measurable_vmax_abs (H1 := F t) n (fun j z => x t j z) (fun j => mx j t)).
+  Qed.
+
+  Lemma ts_K_nonneg : 0 ≤ A + B * ((1 + eps) * (1 + eps)).
+  Proof.
+    pose proof (Rmult_le_pos _ _ hB (Rmult_le_pos _ _ (ltac:(pose proof heps; linarith) : 0 ≤ 1 + eps)
+                                       (ltac:(pose proof heps; linarith) : 0 ≤ 1 + eps))).
+    linarith.
+  Qed.
+
+  (** The bound on the conditional second moment of the noise divided by the scale. *)
+  Definition ts_K : nonneg_real := (A + B * ((1 + eps) * (1 + eps)); ts_K_nonneg).
+
+  Lemma ts_moment_K (t : nat) (z : X) : / G t z * / G t z * (A + B * (M t z * M t z)) ≤ ts_K.1.
+  Proof.
+    pose proof (moment_below_scale (fun s => m s z) _ _ (ts_G0_ge_one beta D hb0 hb1 hD) heps
+                  (fun s => vmax_abs_nonneg n _) A B hA hB t) as h.
+    refine (Rle_rewrite_l _ h). ring_paths.
+  Qed.
+End Scale.
+
+(** * 3. Theorem 1 *)
 
 Section Theorem1.
   Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
@@ -115,16 +163,11 @@ Section Theorem1.
   Local Notation G := (fun t z => scale (fun s => m s z) (ts_G0 beta D) (ts_eps beta) t).
   Local Notation eps := (ts_eps beta).
 
-  Local Lemma heps : 0 ≤ eps.
-  Proof. exact (Rlt_le_incl _ _ (ts_eps_pos beta D hb0 hb1 hD)). Qed.
-
-  Local Lemma hG0 : 0 ≤ ts_G0 beta D.
-  Proof. pose proof (ts_G0_ge_one beta D hb0 hb1 hD). linarith. Qed.
-
-  Local Lemma hG1 (t : nat) (z : X) : 1 ≤ G t z.
-  Proof.
-    exact (Rle_trans _ _ _ (ts_G0_ge_one beta D hb0 hb1 hD) (scale_ge (fun s => m s z) _ _ hG0 heps t)).
-  Qed.
+  Local Notation heps := (ts_eps_nonneg beta D hb0 hb1 hD).
+  Local Notation hG0 := (ts_G0_nonneg beta D hb0 hb1 hD).
+  Local Notation hG1 := (ts_scale_ge_one x beta D hb0 hb1 hD).
+  Local Notation K := (ts_K beta D A B hb0 hb1 hD hA hB).
+  Local Notation hK := (ts_moment_K x beta D A B hb0 hb1 hD hA hB).
 
   (** The iterates are adapted. *)
   Lemma x_adapted (i : Fin n) : IsAdapted F (fun t => x t i).
@@ -142,33 +185,12 @@ Section Theorem1.
                       (IsMeasurableMap1 := measurable_real_opp (H1 := F (S t)) _))))).
   Qed.
 
-  Lemma G_adapted : IsAdapted F G.
-  Proof.
-    refine (scale_adapted F m _ _ _ hG0 heps).
-    intros t. exact (measurable_vmax_abs (H1 := F t) n (fun j z => x t j z) (fun j => x_adapted j t)).
-  Qed.
-
-  Local Lemma K_nonneg : 0 ≤ A + B * ((1 + eps) * (1 + eps)).
-  Proof.
-    pose proof (Rmult_le_pos _ _ hB (Rmult_le_pos _ _ (ltac:(pose proof heps; linarith) : 0 ≤ 1 + eps)
-                                       (ltac:(pose proof heps; linarith) : 0 ≤ 1 + eps))).
-    linarith.
-  Qed.
-
-  Local Definition K : nonneg_real := (A + B * ((1 + eps) * (1 + eps)); K_nonneg).
-
-  Local Lemma hK (t : nat) (z : X) : / G t z * / G t z * (A + B * (M t z * M t z)) ≤ K.1.
-  Proof.
-    pose proof (moment_below_scale (fun s => m s z) _ _ (ts_G0_ge_one beta D hb0 hb1 hD) heps
-                  (fun s => vmax_abs_nonneg n _) A B hA hB t) as h.
-    refine (Rle_rewrite_l _ h). ring_paths.
-  Qed.
-
   (** Tsitsiklis's theorem 1: the iterates are bounded almost surely. *)
   Theorem tsitsiklis_theorem1
     : ae (pmeasure P) (fun z => merely {c : R & forall t i, Rabs (x t i z) ≤ c}).
   Proof.
-    pose proof (ts_runs_cv P F alpha alpha w G mw ma ma G_adapted hG1
+    pose proof (ts_runs_cv P F alpha alpha w G mw ma ma
+                  (ts_scale_adapted F x beta D hb0 hb1 hD x_adapted) hG1
                   (fun t i => ae_of_all _ _ (ha0 t i)) (fun t i => ae_of_all _ _ (ha1 t i))
                   (fun t i => ae_of_all _ _ (ha0 t i)) (fun t i => ae_of_all _ _ (ha1 t i)) hce
                   (fun t z => A + B * (M t z * M t z)) hv K hK ha C hC) as hc.

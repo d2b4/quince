@@ -504,15 +504,7 @@ inequality lemmas of `Analysis/` are now one call of it.
 Open from the review of section 15 (2026-10-20), in the order the
 process takes them:
 
-1. `MDP/TsitsiklisTheorem1` and `MDP/TsitsiklisBeta` each carry the
-   same scale-and-constants block (`K_nonneg`, `K`, `hK` and the
-   adaptedness of the scale, about 35 lines), and theorem 1 is the
-   case `β = α` of `TsitsiklisBeta`'s theorem, which imports it.
-   One copy keeps the two proofs from drifting apart; sections (b4d)
-   to (b4f) and Jaakkola's (c6) build on both. Fix: move the block to
-   `TsitsiklisConstants` (or a section both files use), leaving both
-   theorems' statements unchanged.
-2. `IsSemiRing R` is a local instance, `issemiring_R :=
+1. `IsSemiRing R` is a local instance, `issemiring_R :=
    issemiring_isring`, in 39 files across `Reals/`, `Analysis/`,
    `Probability/`, `StatsBook/`, `Optimization/` and `MDP/`, none
    global, and `MDP/StochasticPolicy` proves `list_sum_map_add`,
@@ -526,11 +518,11 @@ process takes them:
    instance once in `Reals/`, check that no file's typeclass search
    slows, and delete the local copies; the `StochasticPolicy` lemmas
    become the `ListSumMap` ones in a later batch if the first is large.
-3. 44 of section 15's rows run past about 500 characters (506 to 903).
+2. 44 of section 15's rows run past about 500 characters (506 to 903).
    Each repeats statements that the files' headers already give.
    Shortening them keeps the table readable; nothing builds on the
    wording. Fix: cut each row to its files, hypotheses and source, as
    for sections 12 to 14.
-4. Three ledger rows give stale line counts: `MDP/ChainPoisson` (217 for
+3. Three ledger rows give stale line counts: `MDP/ChainPoisson` (217 for
    215), `JaakkolaLemma3` (210 for 209) and `QLearnIterates` (188 for
    192). Fix: correct the three counts.
