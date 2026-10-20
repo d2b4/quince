@@ -1,7 +1,7 @@
 (** Bounds on squared Euclidean norms in [R]ⁿ. Vectors are section 9's
     [fvec n] over the axiomatic reals and the squared norm of [v] is
-    section 11's [dot v v], so no square root is needed. A finite sum is
-    monotone in its terms; [|u + v|² ≤ 2 |u|² + 2 |v|²], from
+    section 11's [dot v v], so no square root is needed.
+    [|u + v|² ≤ 2 |u|² + 2 |v|²], from
     [|u + v|² + |u - v|² = 2 |u|² + 2 |v|²]; a coordinate is bounded by
     the norm, [(v j)² ≤ |v|²], by Cauchy-Schwarz against the basis
     vector [e j], and Cauchy-Schwarz is restated for coordinatewise
@@ -16,7 +16,7 @@
     [Matrix.frobenius_norm_mulVec] for the shape.
 
     Contents:
-    1. Sums and the parallelogram bound
+    1. The parallelogram bound
     2. Coordinates
     3. Matrices and linear maps
 
@@ -41,18 +41,7 @@ From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
-(** * 1. Sums and the parallelogram bound *)
-
-Lemma sum_fin_le (n : nat) (a b : Fin n -> R) (h : forall i, a i ≤ b i)
-  : sum_fin n a ≤ sum_fin n b.
-Proof.
-  induction n as [| n IH].
-  - exact (Rle_refl _).
-  - change (sum_fin n (fun k => a (inl k)) + a (inr tt)
-            ≤ sum_fin n (fun k => b (inl k)) + b (inr tt)).
-    pose proof (IH (fun k => a (inl k)) (fun k => b (inl k)) (fun k => h (inl k))).
-    pose proof (h (inr tt)). linarith.
-Qed.
+(** * 1. The parallelogram bound *)
 
 Lemma dot_neg_r {n : nat} (u v : fvec (R := R) n) : dot u (- v) = - dot u v.
 Proof. rewrite (dot_comm u), dot_neg_l, dot_comm. reflexivity. Qed.

@@ -587,15 +587,15 @@ deleted, their callers importing the new file; `Probability/FiniteSpace`'s
 `fsum_scale_r`, which state a law in the other direction, are now one
 line from it, with names and statements unchanged.
 
-Open, from the review of section 4 on 2026-10-20:
+Fixed on 2026-10-20, from the review of section 4: order laws of
+finite sums restated at each layer. `Combinatorics/FiniteSumRing`
+states once, over `Hierarchy/OrderedRing`'s `IsOrderedRing`, that
+`sum_fin` and `fsum` are monotone (`sum_fin_le`, `fsum_le`), non-negative
+on non-negative terms (`sum_fin_nonneg`, `fsum_nonneg`) and bound each
+such term (`sum_fin_term_le`, `fsum_term_le`). The copies of the same
+names and statements in `Analysis/VectorBounds`,
+`LinearAlgebra/EuclideanNorm`, `Probability/FiniteSpace` and
+`MDP/FiniteSelect` are deleted; two pairs of them, `sum_fin_le` and
+`fsum_le`, had clashed in the files importing both.
 
-1. **Order laws of finite sums restated at each layer.**
-   `Analysis/VectorBounds`' `sum_fin_le` (at `R`),
-   `LinearAlgebra/EuclideanNorm`'s `sum_fin_nonneg` (for an ordered
-   field) and `MDP/FiniteSelect`'s `fsum_le` and `fsum_term_le` (at `R`)
-   are monotonicity and positivity of finite sums, which no file of
-   `Combinatorics/` states. Ten files name them. Fixing it states them
-   once in `Combinatorics/` over `Hierarchy/OrderedRing`'s ordered
-   semirings and makes the four those at their rings, names and
-   statements unchanged. One batch; it extends
-   `Combinatorics/FiniteSumRing`.
+None is open from the review of section 4.

@@ -1,33 +1,39 @@
-(** The ring laws of finite sums. In a ring a constant factor comes out
-    of a sum on either side, a sum of negatives is the negative of the
-    sum, and a difference of sums is the sum of the differences; each
-    holds for [sum_fin] by induction on the length, and for [fsum] at an
-    enumeration.
+(** The ring and order laws of finite sums. In a ring a constant factor
+    comes out of a sum on either side, a sum of negatives is the negative
+    of the sum, and a difference of sums is the sum of the differences.
+    In an ordered ring sums are monotone, a sum of non-negative terms is
+    non-negative, and bounds each of its terms. Each holds for [sum_fin]
+    by induction on the length, and for [fsum] at an enumeration.
 
     Original; the statement shapes are Mathlib's [Finset.mul_sum],
-    [Finset.sum_mul], [Finset.sum_neg_distrib] and [Finset.sum_sub_distrib].
+    [Finset.sum_mul], [Finset.sum_neg_distrib], [Finset.sum_sub_distrib],
+    [Finset.sum_le_sum], [Finset.sum_nonneg] and
+    [Finset.single_le_sum].
 
     Contents:
     1. Sums over [Fin n]
     2. Sums over a finite type
+    3. Order laws
 
     Layer: Combinatorics.
     Dependencies: ListSum, FiniteSum; Hierarchy Operations, Notations,
-    Monoid, Ring; HoTT Basics, Types, Truncations, Spaces.Finite.
+    Orders, Monoid, Ring, OrderedRing; HoTT Basics, Types, Truncations,
+    Spaces.Finite.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Finite.Fin Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring OrderedRing.
 From Quince.Combinatorics Require Import ListSum FiniteSum.
 Local Open Scope hierarchy_scope.
+
+#[local] Instance iscommutativemonoid_plus_finitesumring {A : Type} `{IsRing A}
+  : IsCommutativeMonoid (A := A) plus zero
+  := iscommutativemonoid_isabgroup.
 
 Section FiniteSumRing.
 
   Context {A : Type} `{IsRing A}.
-
-  #[local] Instance iscommutativemonoid_plus_finitesumring : IsCommutativeMonoid (A := A) plus zero
-    := iscommutativemonoid_isabgroup.
 
   (** * 1. Sums over [Fin n] *)
 
@@ -83,3 +89,60 @@ Section FiniteSumRing.
   Qed.
 
 End FiniteSumRing.
+
+(** * 3. Order laws *)
+
+Section FiniteSumOrder.
+
+  Context {A : Type} `{IsOrderedRing A}.
+
+  Lemma sum_fin_le (n : nat) (f g : Fin n -> A) (h : forall k, f k ≤ g k)
+    : sum_fin n f ≤ sum_fin n g.
+  Proof.
+    induction n as [| n IH].
+    - exact (reflexivity 0).
+    - exact (ordered_ring_plus_le _ _ _ _ (IH _ _ (fun k => h (inl k))) (h (inr tt))).
+  Qed.
+
+  Lemma sum_fin_nonneg (n : nat) (f : Fin n -> A) (h : forall i, 0 ≤ f i) : 0 ≤ sum_fin n f.
+  Proof.
+    induction n as [| n IH].
+    - exact (reflexivity 0).
+    - exact (ordered_ring_plus_nonneg _ _ (IH _ (fun i => h (inl i))) (h (inr tt))).
+  Qed.
+
+  Lemma sum_fin_term_le (n : nat) (f : Fin n -> A) (h : forall i, 0 ≤ f i) (j : Fin n)
+    : f j ≤ sum_fin n f.
+  Proof.
+    induction n as [| n IH]; [destruct j |].
+    destruct j as [j | []].
+    - refine (transport (fun w => w ≤ _) (monoid_unit_r (op := plus) _) _).
+      exact (ordered_ring_plus_le _ _ _ _ (IH _ (fun i => h (inl i)) j) (h (inr tt))).
+    - refine (transport (fun w => w ≤ _) (monoid_unit_l (op := plus) _) _).
+      exact (ordered_ring_plus_le _ _ _ _ (sum_fin_nonneg n _ (fun i => h (inl i)))
+               (reflexivity _)).
+  Qed.
+
+  Lemma fsum_le {X : Type} `{Finite X} (f g : X -> A) (h : forall x, f x ≤ g x)
+    : fsum f ≤ fsum g.
+  Proof.
+    pose proof (merely_equiv_fin X) as e. strip_truncations.
+    rewrite (fsum_enum _ e f), (fsum_enum _ e g). exact (sum_fin_le _ _ _ (fun k => h _)).
+  Qed.
+
+  Lemma fsum_nonneg {X : Type} `{Finite X} (f : X -> A) (h : forall x, 0 ≤ f x) : 0 ≤ fsum f.
+  Proof.
+    pose proof (merely_equiv_fin X) as e. strip_truncations.
+    rewrite (fsum_enum _ e f). exact (sum_fin_nonneg _ _ (fun k => h _)).
+  Qed.
+
+  Lemma fsum_term_le {X : Type} `{Finite X} (f : X -> A) (h : forall x, 0 ≤ f x) (y : X)
+    : f y ≤ fsum f.
+  Proof.
+    pose proof (merely_equiv_fin X) as e. strip_truncations.
+    rewrite (fsum_enum _ e f). unfold sum_along.
+    refine (transport (fun w => f w ≤ _) (eissect e y) _).
+    exact (sum_fin_term_le _ (fun k => f (e^-1 k)) (fun k => h _) (e y)).
+  Qed.
+
+End FiniteSumOrder.

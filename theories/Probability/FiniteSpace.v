@@ -41,14 +41,6 @@ Lemma sum_fin_scal (n : nat) (c : R) (f : Fin n -> R)
   : sum_fin n (fun k => c * f k) = c * sum_fin n f.
 Proof. exact (sum_fin_mult_l c n f)^. Qed.
 
-Lemma sum_fin_le (n : nat) (f g : Fin n -> R) (h : forall k, f k ≤ g k)
-  : sum_fin n f ≤ sum_fin n g.
-Proof.
-  induction n as [| n IH].
-  - exact (Rle_refl 0).
-  - exact (Rplus_le_compat _ _ _ _ (IH _ _ (fun k => h (inl k))) (h (inr tt))).
-Qed.
-
 Lemma sum_fin_const (n : nat) (c : R) : sum_fin n (fun _ => c) = INR n * c.
 Proof.
   induction n as [| n IH].
@@ -62,16 +54,6 @@ Section RealSums.
 
   Lemma fsum_scal (c : R) (f : X -> R) : fsum (fun x => c * f x) = c * fsum f.
   Proof. exact (fsum_mult_l c f)^. Qed.
-
-  Lemma fsum_le (f g : X -> R) (h : forall x, f x ≤ g x) : fsum f ≤ fsum g.
-  Proof.
-    pose proof (merely_equiv_fin X) as e. strip_truncations.
-    rewrite (fsum_enum _ e f), (fsum_enum _ e g). exact (sum_fin_le _ _ _ (fun k => h _)).
-  Qed.
-
-  Lemma fsum_nonneg (f : X -> R) (h : forall x, 0 ≤ f x) : 0 ≤ fsum f.
-  Proof. exact (Rle_rewrite_l fsum_zero (fsum_le _ f h)). Qed.
-
 End RealSums.
 
 (** * 2. Finite probability spaces *)

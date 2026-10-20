@@ -1,6 +1,6 @@
 (** Cauchy-Schwarz and the Euclidean norm over an ordered field. A sum
-    of non-negative elements is non-negative and vanishes only when
-    every term does, so [dot v v] is non-negative and vanishes only at
+    of non-negative elements, non-negative by Combinatorics/FiniteSumRing,
+    vanishes only when every term does, so [dot v v] is non-negative and vanishes only at
     [v = 0]. Cauchy-Schwarz in squared form,
     [dot u v · dot u v ≤ dot u u · dot v v], follows from the
     non-negativity of [dot w w] at [w = (dot v v) u - (dot u v) v],
@@ -26,7 +26,7 @@
 
     Layer: LinearAlgebra.
     Dependencies: DotProduct; Algebra Module, FreeModule, CRingTactic;
-    Combinatorics ListSum; Hierarchy Operations, Notations, Orders,
+    Combinatorics ListSum, FiniteSumRing; Hierarchy Operations, Notations, Orders,
     Monoid, Ring, Field, OrderedRing, OrderedField, OrderedSquares;
     HoTT Basics, Types, Spaces.Finite.
 
@@ -35,7 +35,7 @@
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
   OrderedField OrderedSquares.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule CRingTactic.
 From Quince.LinearAlgebra Require Import DotProduct.
 
@@ -46,13 +46,6 @@ Section Positivity.
   Context {F : Type} `{IsOrderedField F}.
 
   (** * 1. Sums of non-negative elements *)
-
-  Lemma sum_fin_nonneg (n : nat) (f : Fin n -> F) (h : forall i, 0 ≤ f i) : 0 ≤ sum_fin n f.
-  Proof.
-    induction n as [| n IH].
-    - exact (reflexivity 0).
-    - exact (ordered_ring_plus_nonneg _ _ (IH _ (fun i => h (inl i))) (h (inr tt))).
-  Qed.
 
   Lemma sum_fin_nonneg_zero (n : nat) (f : Fin n -> F) (h : forall i, 0 ≤ f i)
     (e : sum_fin n f = 0) (i : Fin n) : f i = 0.

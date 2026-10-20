@@ -2,8 +2,7 @@
     vectors. A function of a point [y] of a finite type is the sum of
     its values weighted by the point indicators of [y], and its
     expectation under a mass function the sum of its values weighted by
-    the masses; a finite sum is monotone in its terms and bounds each of
-    its non-negative terms, and a constant factor comes out. For the dot
+    the masses. For the dot
     product [vdot] of [MDP/LinearTDMean]: [0 ≤ |u|²],
     [|u · v| ≤ |u|² + |v|²], and the squared norm after a step [w + a G].
 
@@ -16,7 +15,7 @@
     Layer: MDP.
     Dependencies: LinearTDMean, PmfSelect, PmfExpectation, Pmf;
     Probability FiniteSpace; Analysis VectorBounds; Combinatorics
-    ListSum, FiniteSum; Numbers Linarith; Reals Axioms, Ring, Order,
+    ListSum, FiniteSum, FiniteSumRing; Numbers Linarith; Reals Axioms, Ring, Order,
     Inequalities, Abs; Hierarchy Operations, Notations, Orders,
     OrderedRing; HoTT Basics, Types, Truncations, Spaces.Finite.
 
@@ -25,7 +24,7 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.Finite.Fin Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
-From Quince.Combinatorics Require Import ListSum FiniteSum.
+From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import VectorBounds.
 From Quince.Probability Require Import FiniteSpace.
@@ -55,20 +54,6 @@ Section FiniteSelect.
   Proof.
     pose proof (merely_equiv_fin Y) as e. strip_truncations.
     rewrite (fsum_enum _ e). exact (pmf_expect_select e p f).
-  Qed.
-
-  Lemma fsum_le (f g : Y -> R) (h : forall x, f x ≤ g x) : fsum f ≤ fsum g.
-  Proof.
-    pose proof (merely_equiv_fin Y) as e. strip_truncations.
-    rewrite (fsum_enum _ e f), (fsum_enum _ e g). apply sum_fin_le. intros i. apply h.
-  Qed.
-
-  Lemma fsum_term_le (f : Y -> R) (h : forall x, 0 ≤ f x) (y : Y) : f y ≤ fsum f.
-  Proof.
-    rewrite (fsum_select f y). apply fsum_le. intros x. unfold point_ind.
-    destruct (dec (y = x)).
-    - assert (e : f x * 1 = f x) by ring_paths. rewrite e. exact (Rle_refl _).
-    - assert (e : f x * 0 = 0) by ring_paths. rewrite e. exact (h x).
   Qed.
 
 End FiniteSelect.

@@ -29,7 +29,7 @@
     Dependencies: Space, Filter, FilterConstructions, FilterLimit,
     Metric, MetricLimit, RealMetric, CompleteMetric, InnerProduct,
     InnerNorm; Analysis Sqrt, VectorBounds; LinearAlgebra DotProduct,
-    EuclideanNorm; Algebra Module, FreeModule; Combinatorics ListSum;
+    EuclideanNorm; Algebra Module, FreeModule; Combinatorics ListSum, FiniteSumRing;
     Reals Axioms, Ring, Order, Inequalities, Abs, Dist; Hierarchy
     Operations, Notations, Orders, HPropLattice, Subsets; HoTT Basics,
     Types, Truncations, Spaces.Finite.
@@ -41,7 +41,7 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
   OrderedField OrderedSquares HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Analysis Require Import Sqrt VectorBounds.
