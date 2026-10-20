@@ -494,4 +494,50 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 ## Known defects, in the order the process takes them
 
-None is open.
+Open from the review of section 11 (2026-10-20), in the order the
+process takes them:
+
+1. Finite-sum lemmas of any commutative monoid are proved over a
+   commutative ring in `LinearAlgebra/`. `FunSum`'s section 1
+   (`fsum_equiv'`, `fsum_unit`, `fsum_fin_zero`, `fsum_sum_fin`,
+   `fsum_sum`, `fsum_prod_fin`, `fsum_prod`, `fsum_contr`) and
+   `PermSum`'s `fsum_equiv` use only the additive monoid, and
+   `fsum_equiv` is `fsum_equiv'` with `Y = X`; `fsum_scale` and
+   `fsum_scale_r` are section 4's `fsum_mult_l` and `fsum_mult_r`
+   reversed; `prod_fin_pick` (28 lines) is the multiplicative case of
+   the same statement for `sum_fin` in a commutative monoid. Fixing
+   gives sections 6, 13 and 15 these sums without the determinant
+   files. Builds on it: `Determinant`, `DetMult`, `DetInvertible`.
+   Fix: move them to `Combinatorics/` over a commutative monoid, keep
+   one `fsum_equiv`, drop the two aliases, and prove `prod_fin_pick`
+   as an instance.
+2. The residual sum of squares is defined three times:
+   `LinearAlgebra/LeastSquares`' `least_squares` spells out
+   `dot (b - A x) (b - A x)`, `Statistics/LinearRegression` defines
+   `rss` over a commutative ring, and `Optimization/LeastSquaresConvex`
+   defines another `rss` over `R` as `dot (A x - b) (A x - b)`, whose
+   `rss_min_of_normal` re-proves the backward half of section 11's
+   `least_squares_iff_normal` at `R`. Builds on it: `LinearRegression`,
+   `LeastSquaresConvex`. Fix: one `rss` in `LeastSquares`, with
+   `least_squares` stated through it; the other two files use it, and
+   `rss_min_of_normal` comes from `least_squares_iff_normal`.
+3. Decidable-field lemmas live in `LinearAlgebra/`.
+   `BackSubstitution`'s `field_div_cancel` and `field_div_unique` are
+   facts of any decidable field, which `Hierarchy/DecField` now
+   gathers, and `VectorSpace`, `RowOps`, `Elimination` and
+   `GramSchmidt` re-derive its `decfield_inv_l` inline as
+   `cring_mult_comm _ _ @ decfield_mult_inv`. Builds on it:
+   `Invertible`, `DetInvertible`, `LinearSystem`. Fix: move the two
+   lemmas to `Hierarchy/DecField` and use `decfield_inv_l` at the four
+   sites.
+4. Four proofs of propositions end in `Defined`, against
+   `docs/standards/proofs.md`: `span_in`, `submodule_sum_fin`,
+   `span_least` and `span_fbasis` (`VectorSpace`; the span is an image
+   and a submodule's predicate is an `hProp`). The whole tree builds
+   with all four `Qed`. Fix: change them.
+5. Two searches over `Fin m` repeat one induction:
+   `LinearSystem`'s `search_fin` decides a decidable predicate, and
+   `Elimination`'s earlier `search_nonzero` is the same search at
+   "index at least `p` and entry non-zero". Builds on it:
+   `LinearSystem`. Fix: put `search_fin` in `Combinatorics/` beside
+   `BoundedSearch` and derive `search_nonzero` from it.
