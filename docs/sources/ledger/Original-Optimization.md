@@ -85,7 +85,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/MDP/SoftmaxLead.v` | 189 | original over `MDP/SoftmaxOrder` and `SoftmaxUnbounded` [77] |
 | `theories/MDP/SoftmaxRestTerms.v` | 233 | original over `MDP/SoftmaxLead` and `SoftmaxDiverge` [78] |
 | `theories/MDP/SoftmaxNoGain.v` | 146 | original over `MDP/SoftmaxRestTerms` and `SoftmaxLead` [79] |
-| `theories/MDP/SoftmaxOptimal.v` | 155 | original over `MDP/SoftmaxNoGain` and `SoftmaxGap` [80] |
+| `theories/MDP/SoftmaxOptimal.v` | 164 | original over `MDP/SoftmaxNoGain` and `SoftmaxGap` [80] |
+| `theories/MDP/SoftmaxRuleWeight.v` | 186 | original over `MDP/SoftmaxOptimal`, `SoftmaxVanish` and `SoftmaxRate` [81] |
 
 Notes:
 
@@ -168,4 +169,5 @@ Notes:
 77. (restated: the same, lemmas C.9 (pages 64 and 65) and C.12 (page 67), the set `B₀(a₊)` as an indicator defined by `ExcludedMiddle` over all actions, not only those of limit advantage 0; C.12's divergence as a bound exceeded from some time on; 2026-10-20)
 78. (restated: the same, equations (46) and (47) of the proof of theorem 5.1 (pages 67 and 68): each unmarked action's term at least `-π_k(a₊) A_∞(x, a₊)/(2n)` from some time on, the sum non-negative; the ratio of weights through `Analysis/Exp`'s `exp_lower` instead of `ln`; 2026-10-20)
 79. (the proof of theorem 5.1 (pages 67 and 68) recast: the marked gradient sum at most 0, so the marked summed score does not rise, against its unboundedness, instead of a strictly negative sum against divergence; every listed action's limit advantage at most 0 where `μ(x) > 0`; 2026-10-20)
-80. (restated: the same, theorem 5.1 (page 18): with `μ > 0`, the limit value at least that of every policy and every rule on the listed actions, and `V_k → V^σ` for a rule `σ` optimal among them; `ltv σ ≤ W` for `W` no listed action improves on, by the Bellman residual; 2026-10-20)
+80. (restated: the same, theorem 5.1 (page 18): with `μ > 0`, the limit value at least that of every policy and every rule on the listed actions, and `V_∞ = V^σ`, so `V_k → V^σ`, for a rule `σ` optimal among them; `ltv σ ≤ W` for `W` no listed action improves on, by the Bellman residual; 2026-10-20)
+81. (restated: Mei, Xiao, Szepesvári and Schuurmans, arXiv 2005.06392v3, lemma 9 and theorem 4 (page 6), for a rule `σ` that is the only listed action attaining its value, as the gap `Δ*(s) > 0` of lemma 9's proof (pages 30 to 33) assumes; lemma 9 proved from Agarwal et al.'s theorem 5.1 (SoftmaxOptimal) and SoftmaxVanish's share of the actions of limit advantage 0, in place of Mei et al.'s invariant regions; the bound over states as `1/(1 + Σ_x 1/c_x)`; theorem 4 as SoftmaxRate's pseudo-rate at every `T` with that bound; 2026-10-20)

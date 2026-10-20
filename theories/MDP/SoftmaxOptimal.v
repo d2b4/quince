@@ -116,19 +116,28 @@ Section Optimal.
     : ltv t reward σ γ hγ0 hγ1 x ≤ Vl x.
   Proof. exact (rule_value_le_super t reward γ hγ0 hγ1 σ Vl (fun s => lim_act_le s _ (hσ s)) x). Qed.
 
-  (** Theorem 5.1: for a rule [σ] on the listed actions that no listed
-      action improves on, [V_k(x) → V^σ(x)]. *)
+  (** For a rule [σ] on the listed actions that no listed action
+      improves on, the limit value is [V^σ]. *)
+  Theorem value_lim_rule (σ : DecRule (A := A)) (hσ : forall s, InList (σ s) (acts s))
+    (hopt : forall x a, InList a (acts x)
+                        -> act_value t reward γ (ltv t reward σ γ hγ0 hγ1) x a
+                           ≤ ltv t reward σ γ hγ0 hγ1 x) (x : X)
+    : Vl x = ltv t reward σ γ hγ0 hγ1 x.
+  Proof.
+    apply Rle_antisym; [| exact (lim_ge_rule σ hσ x)].
+    exact (Un_cv_le_const _ _ _ (value_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x)
+             (fun k => softmax_le_optimal t reward acts ne γ hγ0 hγ1 σ hopt (th k) x)).
+  Qed.
+
+  (** Theorem 5.1: for such a rule, [V_k(x) → V^σ(x)]. *)
   Theorem softmax_pg_optimal (σ : DecRule (A := A)) (hσ : forall s, InList (σ s) (acts s))
     (hopt : forall x a, InList a (acts x)
                         -> act_value t reward γ (ltv t reward σ γ hγ0 hγ1) x a
                            ≤ ltv t reward σ γ hγ0 hγ1 x) (x : X)
     : Un_cv (fun k => V k x) (ltv t reward σ γ hγ0 hγ1 x).
   Proof.
-    assert (e : Vl x = ltv t reward σ γ hγ0 hγ1 x).
-    { apply Rle_antisym; [| exact (lim_ge_rule σ hσ x)].
-      exact (Un_cv_le_const _ _ _ (value_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x)
-               (fun k => softmax_le_optimal t reward acts ne γ hγ0 hγ1 σ hopt (th k) x)). }
-    rewrite <- e. exact (value_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x).
+    rewrite <- (value_lim_rule σ hσ hopt x).
+    exact (value_lim_spec t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x).
   Qed.
 
 End Optimal.

@@ -151,3 +151,11 @@ maintain status columns.
   `scripts/check_standards.sh` comparing each row's Quince lines with
   `wc -l` of its files (summed for a row naming several) would catch it
   at `make verify`.
+- 2026-10-20: Policy gradient (b2c2c) (`MDP/SoftmaxRuleWeight`) bounds
+  the optimal action's weight below only when it is the one listed
+  action attaining the optimal value, as Mei et al.'s lemma 9 assumes.
+  With ties the actions of limit advantage 0 still carry weight tending
+  to 1, but SoftmaxRate's pseudo-rate is stated for one rule's action;
+  restating it for the summed weight of the optimal actions, as Mei et
+  al. remark for bandits (arXiv 2005.06392v3, page 5), would drop the
+  uniqueness hypothesis.
