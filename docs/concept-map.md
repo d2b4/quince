@@ -660,18 +660,21 @@ and `ProbabilityMeasure`'s; `measurable_sum_range` is proved once, in
 (below which `ExtendedReal` lies), and `MartingaleConvergence`'s
 `of_real_finite` is deleted, its uses renamed.
 
+Fixed on 2026-10-20, from the review of section 6: real inequalities
+proved in several layers. `Rabs (a * b) ≤ a * a + b * b`
+(`abs_mult_le_squares`) and `0 ≤ a ≤ Rabs d -> a * a ≤ d * d`
+(`sqr_le_of_abs`) are proved once, in `Reals/AbsTriangle` beside
+`Rabs_mult`, and `INR (n + m) = INR n + INR m` (`INR_add`) once, in
+`Reals/Axioms` beside `INR_of_nat`. The copies in `Measure/L2Inner`,
+`Probability/VarianceSum`, `Probability/Markov`, `StrongLawBounds`,
+`Optimization/StochasticUnbiased`, `StatsBook/StatsLibBin`,
+`Analysis/ExpBinomial` and `Analysis/SquareSums` are deleted, and the
+names `Rabs_mult_le_squares`, `square_ge`, `INR_plus` and `INR_add_nat`
+renamed at their uses.
+
 Open from the review of section 6 (2026-10-20), in the order the
 process takes them:
 
-4. Real inequalities proved in several layers. `Rabs (a * b) ≤ a * a +
-   b * b` is `Measure/L2Inner`'s and `Probability/VarianceSum`'s
-   `abs_mult_le_squares` and `Optimization/StochasticUnbiased`'s
-   `Rabs_mult_le_squares`; `Probability/Markov`'s `sqr_le_of_abs` is
-   `StrongLawBounds`' `square_ge`; `INR (n + m) = INR n + INR m` is
-   `StatsBook/StatsLibBin`'s `INR_plus`, `Analysis/ExpBinomial`'s
-   `INR_add` and `Analysis/SquareSums`' `INR_add_nat`. Fix: state each
-   once in `Reals/` (`Inequalities` and `Axioms`' neighbourhood of
-   `INR_of_nat`) and delete the copies; about ten files change.
 5. `Probability/MartingaleDifference`'s `orthogonal_of_sets` (for `D` in
    `L²` and a bounded `W`) is a special case of
    `Measure/CondExpRealFactor`'s `integral_factor_of_sets` (any integrable

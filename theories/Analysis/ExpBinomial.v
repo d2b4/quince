@@ -28,13 +28,6 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. The embedding of the naturals adds *)
 
-Lemma INR_add (n m : nat) : INR (n + m) = INR n + INR m.
-Proof.
-  induction n as [| n IH].
-  - exact (Rplus_0_l _)^.
-  - change (1 + INR (n + m) = (1 + INR n) + INR m). rewrite IH. ring_paths.
-Qed.
-
 Lemma INR_split (n k : nat) (p : (k <= n)%nat) : INR n = INR k + INR (n - k).
 Proof. rewrite <- INR_add. exact (ap INR (nat_add_sub_r_cancel p))^. Qed.
 

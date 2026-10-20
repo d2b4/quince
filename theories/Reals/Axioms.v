@@ -131,6 +131,13 @@ Proof.
   - exact (ap (plus 1) IH).
 Defined.
 
+Lemma INR_add (n m : nat) : INR (n + m) = INR n + INR m.
+Proof.
+  induction n as [| n IH].
+  - exact (Rplus_0_l _)^.
+  - change (1 + INR (n + m) = (1 + INR n) + INR m). rewrite IH. exact (Rplus_assoc _ _ _).
+Qed.
+
 Lemma archimedes : forall x : R, merely (sig (fun n : nat => x < INR n)).
 Proof.
   intro x.

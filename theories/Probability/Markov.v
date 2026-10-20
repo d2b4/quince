@@ -74,13 +74,6 @@ Section Markov.
 
   (** * 4. Chebyshev's inequality *)
 
-  Lemma sqr_le_of_abs (a d : R) (ha : 0 ≤ a) (h : a ≤ Rabs d) : a * a ≤ d * d.
-  Proof.
-    refine (Rle_rewrite_r ((Rabs_mult d d)^ @ Rabs_pos_eq _ (Rle_0_sqr d)) _).
-    exact (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ ha h)
-             (Rmult_le_compat_l _ _ _ (Rabs_pos d) h)).
-  Qed.
-
   Theorem chebyshev (X : random_variable P) (a : R) (ha : 0 < a)
     : prob P (ev_ge (fun w => Rabs (X w - expect P X)) a) ≤ variance X / (a * a).
   Proof.

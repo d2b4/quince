@@ -59,24 +59,6 @@ Qed.
 Lemma power_abs_two (y : R) : power (Rabs y) 2 = y * y.
 Proof. rewrite (power_two _ (Rabs_pos y)). exact (Rabs_square y). Qed.
 
-Lemma abs_mult_le_squares (a b : R) : Rabs (a * b) ≤ a * a + b * b.
-Proof.
-  rewrite Rabs_mult, <- (Rabs_square a), <- (Rabs_square b).
-  pose proof (Rabs_pos a). pose proof (Rabs_pos b).
-  pose proof (Rmult_le_pos _ _ (Rabs_pos a) (Rabs_pos b)).
-  assert (q : 0 ≤ (Rabs a - Rabs b) * (Rabs a - Rabs b)).
-  { destruct (Rle_lt_dec 0 (Rabs a - Rabs b)) as [l | l].
-    - exact (Rmult_le_pos _ _ l l).
-    - assert (l' : 0 ≤ - (Rabs a - Rabs b)) by linarith.
-      pose proof (Rmult_le_pos _ _ l' l') as r.
-      assert (e : - (Rabs a - Rabs b) * - (Rabs a - Rabs b)
-                  = (Rabs a - Rabs b) * (Rabs a - Rabs b)) by ring_paths.
-      rewrite e in r. exact r. }
-  assert (e : (Rabs a - Rabs b) * (Rabs a - Rabs b)
-              = Rabs a * Rabs a + Rabs b * Rabs b - 2 * (Rabs a * Rabs b)) by ring_paths.
-  rewrite e in q. linarith.
-Qed.
-
 Section L2.
 
   Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}

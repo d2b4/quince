@@ -19,9 +19,8 @@
     statements.
 
     Contents:
-    1. Products bounded by squares
-    2. Conditional unbiasedness
-    3. Unbiasedness
+    1. Conditional unbiasedness
+    2. Unbiasedness
 
     Layer: Optimization.
     Dependencies: StochasticGradient; Probability ProbabilityMeasure,
@@ -54,30 +53,7 @@ Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance measurable_R.
 
-(** * 1. Products bounded by squares *)
-
-Lemma Rabs_mult_le_squares (a b : R) : Rabs (a * b) ≤ a * a + b * b.
-Proof.
-  rewrite Rabs_mult.
-  assert (ea : Rabs a * Rabs a = a * a).
-  { destruct (Rle_lt_dec 0 a) as [h | h].
-    - rewrite (Rabs_pos_eq a h). reflexivity.
-    - rewrite (Rabs_left a h). exact (neg_mult_neg a). }
-  assert (eb : Rabs b * Rabs b = b * b).
-  { destruct (Rle_lt_dec 0 b) as [h | h].
-    - rewrite (Rabs_pos_eq b h). reflexivity.
-    - rewrite (Rabs_left b h). exact (neg_mult_neg b). }
-  rewrite <- ea, <- eb.
-  pose proof (square_nonneg (Rabs a - Rabs b)) as s.
-  pose proof (Rmult_le_pos _ _ (Rabs_pos a) (Rabs_pos b)) as p.
-  assert (e : (Rabs a - Rabs b) * (Rabs a - Rabs b)
-              = Rabs a * Rabs a + Rabs b * Rabs b - 2 * (Rabs a * Rabs b)) by ring_paths.
-  rewrite e in s. linarith.
-Qed.
-
-Example Rabs_mult_le_squares_one : Rabs (1 * 1) ≤ 1 * 1 + 1 * 1 := Rabs_mult_le_squares 1 1.
-
-(** * 2. Conditional unbiasedness *)
+(** * 1. Conditional unbiasedness *)
 
 Section Conditional.
 
@@ -113,7 +89,7 @@ Section Conditional.
     : IsIntegrable mu (fun w => V w i).
   Proof.
     refine (integrable_dominated mu _ (fun w => dot (V w) (V w) + 1) _). intros w.
-    pose proof (coord_sq_le (V w) i) as c. pose proof (Rabs_mult_le_squares (V w i) 1) as q.
+    pose proof (coord_sq_le (V w) i) as c. pose proof (abs_mult_le_squares (V w i) 1) as q.
     pose proof (square_nonneg (V w i)) as s.
     rewrite (Rabs_pos_eq (dot (V w) (V w) + 1)) by linarith.
     assert (e : V w i * 1 = V w i) by ring_paths. rewrite e in q. linarith.
@@ -128,7 +104,7 @@ Section Conditional.
   Proof.
     refine (integrable_dominated mu _ (fun w => dot (U w) (U w) + dot (V w) (V w)) _). intros w.
     pose proof (coord_sq_le (U w) i). pose proof (coord_sq_le (V w) i).
-    pose proof (Rabs_mult_le_squares (U w i) (V w i)).
+    pose proof (abs_mult_le_squares (U w i) (V w i)).
     pose proof (square_nonneg (U w i)). pose proof (square_nonneg (V w i)).
     rewrite (Rabs_pos_eq (dot (U w) (U w) + dot (V w) (V w))) by linarith. linarith.
   Qed.
@@ -164,7 +140,7 @@ Section Conditional.
     ring_paths.
   Qed.
 
-  (** * 3. Unbiasedness *)
+  (** * 2. Unbiasedness *)
 
   (** The noise is orthogonal in expectation to every map whose
       coordinates are [F t]-measurable and whose squared norm is

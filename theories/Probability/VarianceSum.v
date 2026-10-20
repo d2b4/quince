@@ -70,21 +70,6 @@ Section VarianceSum.
 
   (** * 2. Products of square-integrable functions *)
 
-  Lemma abs_mult_le_squares (y z : R) : Rabs (y * z) ≤ y * y + z * z.
-  Proof.
-    rewrite Rabs_mult.
-    assert (sy : Rabs y * Rabs y = y * y).
-    { rewrite <- Rabs_mult. exact (Rabs_pos_eq _ (Rle_0_sqr y)). }
-    assert (sz : Rabs z * Rabs z = z * z).
-    { rewrite <- Rabs_mult. exact (Rabs_pos_eq _ (Rle_0_sqr z)). }
-    pose proof (Rle_0_sqr (Rabs y - Rabs z)) as q.
-    assert (e : (Rabs y - Rabs z) * (Rabs y - Rabs z)
-                = Rabs y * Rabs y - (Rabs y * Rabs z + Rabs y * Rabs z) + Rabs z * Rabs z)
-      by ring_paths.
-    rewrite e, sy, sz in q.
-    pose proof (Rmult_le_pos _ _ (Rabs_pos y) (Rabs_pos z)). linarith.
-  Qed.
-
   Lemma integrable_product_squares (u v : X -> R) `{!IsMeasurableMap u} `{!IsMeasurableMap v}
     `{!IsIntegrable (pmeasure P) (fun x => u x * u x)}
     `{!IsIntegrable (pmeasure P) (fun x => v x * v x)}

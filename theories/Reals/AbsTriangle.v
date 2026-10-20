@@ -1,5 +1,6 @@
 (** The absolute value of a product is the product of the absolute
-    values; the triangle inequality and its two inverse forms.
+    values; the triangle inequality and its two inverse forms; a square
+    bounded below through the absolute value, and [|a b| ≤ a² + b²].
 
     Original. The statements follow Rocq Stdlib's Rbasic_fun.v in name;
     nothing is copied, the proofs are written against Axioms.v and
@@ -8,6 +9,7 @@
     Contents:
     1. Products
     2. The triangle inequalities
+    3. Squares
 
     Layer: Reals.
     Dependencies: Abs, Axioms, Ring, Order, Inequalities, Hierarchy
@@ -71,4 +73,22 @@ Proof.
               (Rle_rewrite_r _ (Ropp_le_contravar _ _ (Rabs_triang_inv b a)))).
     ring_paths.
   - exact (Rabs_triang_inv a b).
+Qed.
+
+(** * 3. Squares *)
+
+Lemma sqr_le_of_abs (a d : R) (ha : 0 ≤ a) (h : a ≤ Rabs d) : a * a ≤ d * d.
+Proof.
+  refine (Rle_rewrite_r ((Rabs_mult d d)^ @ Rabs_pos_eq _ (Rle_0_sqr d)) _).
+  exact (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ ha h)
+           (Rmult_le_compat_l _ _ _ (Rabs_pos d) h)).
+Qed.
+
+Lemma abs_mult_le_squares (a b : R) : Rabs (a * b) ≤ a * a + b * b.
+Proof.
+  rewrite Rabs_mult, <- ((Rabs_mult a a)^ @ Rabs_pos_eq _ (Rle_0_sqr a)),
+    <- ((Rabs_mult b b)^ @ Rabs_pos_eq _ (Rle_0_sqr b)).
+  refine (Rle_trans _ _ _ (Rle_plus_nonneg _ _ (Rmult_le_pos _ _ (Rabs_pos a) (Rabs_pos b))) _).
+  refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rplus_le_compat_r _ _ (Rabs a * Rabs b + Rabs a * Rabs b)
+                                              (Rle_0_sqr (Rabs a - Rabs b))))); ring_paths.
 Qed.

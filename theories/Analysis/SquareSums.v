@@ -30,9 +30,6 @@ Local Open Scope hierarchy_scope.
 Lemma INR_mul_nat (n m : nat) : INR (n * m) = INR n * INR m.
 Proof. rewrite !INR_of_nat. exact (of_nat_mul n m). Qed.
 
-Lemma INR_add_nat (n m : nat) : INR (n + m) = INR n + INR m.
-Proof. rewrite !INR_of_nat. exact (of_nat_add n m). Qed.
-
 Lemma square_decomposition (n : nat)
   : {K : nat & {d : nat & prod (n = K * K + d)%nat (d <= K + K)%nat}}.
 Proof.

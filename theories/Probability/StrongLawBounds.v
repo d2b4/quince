@@ -89,15 +89,6 @@ Section Bounds.
     intro x. apply Rle_0_sqr.
   Qed.
 
-  Lemma square_ge (t y : R) (pt : 0 ≤ t) (h : t ≤ Rabs y) : t * t ≤ y * y.
-  Proof.
-    assert (sq : Rabs y * Rabs y = y * y).
-    { rewrite <- Rabs_mult. exact (Rabs_pos_eq _ (Rle_0_sqr y)). }
-    rewrite <- sq.
-    exact (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ pt h)
-             (Rmult_le_compat_r _ _ _ (Rabs_pos _) h)).
-  Qed.
-
   Theorem square_tail_bound (B : R) (hB : forall k, variance P (f k) ≤ B) (k : nat) (eps : R) (pe : 0 < eps)
     : P (ge_event (fun x => Rabs (partial (S k * S k) x)) (INR (S k) * INR (S k) * eps))
       ≤ B / (eps * eps) * / (INR (S k) * INR (S k)).
@@ -116,7 +107,7 @@ Section Bounds.
     assert (m : t * t * P (ge_event (fun x => Rabs (partial n x)) t)
                 ≤ expectation P (fun x => partial n x * partial n x)).
     { refine (markov P _ (fun x => Rle_0_sqr _) _ (measurable_ge_event _ t) (t * t) _).
-      intros x e. exact (square_ge _ _ (Rlt_le_incl _ _ pt) e). }
+      intros x e. exact (sqr_le_of_abs _ _ (Rlt_le_incl _ _ pt) e). }
     assert (e : c * c * B * / (t * t) = B / (eps * eps) * / (c * c)).
     { unfold t. field_paths. split; refine (Rlt_Req_neq' _ _); assumption. }
     rewrite <- e. exact (le_mul_inv _ _ _ (Rmult_lt_0_compat _ _ pt pt) (Rle_trans _ _ _ m ev)).
@@ -149,7 +140,7 @@ Section Bounds.
     { refine (markov P _ _ _ (measurable_ge_event _ t) (t * t) _).
       - intro x. refine (Rmult_le_pos _ _ (INR_nonneg q) _).
         exact (sum_range_le_leq _ (fun i => Rle_0_sqr _) 0 q (leq_zero_l _)).
-      - intros x e. refine (Rle_trans _ _ _ (square_ge _ _ (Rlt_le_incl _ _ pt) _) _).
+      - intros x e. refine (Rle_trans _ _ _ (sqr_le_of_abs _ _ (Rlt_le_incl _ _ pt) _) _).
         { exact (Rle_trans _ _ _ e (Rle_abs _)). }
         assert (ee : sum_range (fun i => Rabs (y i x) * Rabs (y i x)) q
                      = sum_range (fun i => y i x * y i x) q).
@@ -159,7 +150,7 @@ Section Bounds.
     (* [q = 2K + 1 ≤ 3K] *)
     pose proof (B_nonneg B hB) as pB.
     assert (eq : INR q = 1 + (c + c)).
-    { change (1 + INR (K + K)%nat = 1 + (c + c)). rewrite INR_add_nat. reflexivity. }
+    { change (1 + INR (K + K)%nat = 1 + (c + c)). rewrite INR_add. reflexivity. }
     assert (c1 : 1 ≤ c).
     { unfold c, K. change (1 ≤ 1 + INR k). pose proof (INR_nonneg k). linarith. }
     assert (Mle : INR q ≤ 3 * c) by (rewrite eq; linarith).
@@ -189,8 +180,8 @@ Section Bounds.
     (* [n + 1 = K² + d] with [d ≤ 2K] *)
     destruct (square_decomposition n.+1) as [K [d [en hd]]].
     assert (rn : INR n.+1 = INR K * INR K + INR d)
-      by (rewrite en, INR_add_nat, INR_mul_nat; reflexivity).
-    assert (rd : INR d ≤ INR K + INR K) by (rewrite <- INR_add_nat; exact (INR_le _ _ hd)).
+      by (rewrite en, INR_add, INR_mul_nat; reflexivity).
+    assert (rd : INR d ≤ INR K + INR K) by (rewrite <- INR_add; exact (INR_le _ _ hd)).
     assert (rm : INR m.+1 * INR m.+1 ≤ INR n) by (rewrite <- INR_mul_nat; exact (INR_le _ _ hn)).
     (* [K > m], as [K ≤ m] gives [n + 1 ≤ K² + 2K < (m + 1)² ≤ n] *)
     assert (noK : forall K0, K0 = K -> (K0 <= m)%nat -> Empty).

@@ -92,11 +92,11 @@ Proof.
   set (q := nat_div k (S j)) in *. set (r := nat_mod k (S j)) in *.
   (* [k = (j + 1) q + r] *)
   assert (ek : INR k = INR (S j) * INR q + INR r).
-  { refine (ap INR sp @ _). rewrite INR_add_nat, INR_mul_nat. reflexivity. }
+  { refine (ap INR sp @ _). rewrite INR_add, INR_mul_nat. reflexivity. }
   pose proof (nat_mod_lt_r k (S j) _) as lt.
   assert (rr : INR (S r) ≤ INR (S j)) by exact (INR_le _ _ lt).
   change (INR (S r)) with (1 + INR r) in rr.
-  change (INR (S (k + q))) with (1 + INR (k + q)). rewrite INR_add_nat.
+  change (INR (S (k + q))) with (1 + INR (k + q)). rewrite INR_add.
   unfold ratio. pose proof (INR_S_pos j) as ps. set (s := INR (S j)) in *.
   pose proof (INR_nonneg r) as r0.
   assert (eqn : (1 + / s) * INR k = INR k + INR q + INR r * / s).
@@ -115,8 +115,8 @@ Proof.
   set (q := nat_div k (S j)) in *. set (r := nat_mod k (S j)) in *.
   (* [k = (j + 1) q + r] *)
   assert (ek : INR k = INR (S j) * INR q + INR r).
-  { refine (ap INR sp @ _). rewrite INR_add_nat, INR_mul_nat. reflexivity. }
-  change (INR (S (k + q))) with (1 + INR (k + q)). rewrite INR_add_nat.
+  { refine (ap INR sp @ _). rewrite INR_add, INR_mul_nat. reflexivity. }
+  change (INR (S (k + q))) with (1 + INR (k + q)). rewrite INR_add.
   unfold ratio. pose proof (INR_S_pos j) as ps. set (s := INR (S j)) in *.
   assert (eqn : (1 + / s) * INR k = INR k + INR q + INR r * / s).
   { rewrite ek. field_paths. exact (Rlt_Req_neq' _ ps). }

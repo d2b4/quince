@@ -62,7 +62,7 @@ Proof.
   set (d := (S n - N)%nat).
   assert (ed : S n = (N + d)%nat) by exact (nat_add_sub_r_cancel hNn)^.
   assert (rd : INR d ≤ INR (S n))
-    by (rewrite ed, INR_add_nat; pose proof (INR_nonneg N); linarith).
+    by (rewrite ed, INR_add; pose proof (INR_nonneg N); linarith).
   set (q := / INR (S n)). rewrite ed. rewrite sum_range_split.
   set (e' := eps * / 2) in *.
   (* the terms past [N] contribute at most [d e'] *)

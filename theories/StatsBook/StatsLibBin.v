@@ -36,12 +36,6 @@ Definition C (n k : nat) : R := INR (nat_choose n k).
 
 Example C_4_2 : C 4 2 = INR 6 := idpath.
 
-Lemma INR_plus (a b : nat) : INR (a + b) = INR a + INR b.
-Proof.
-  induction a as [| a IH]; [change (INR b = 0 + INR b); ring_paths |].
-  change (1 + INR (a + b) = (1 + INR a) + INR b). rewrite IH. ring_paths.
-Qed.
-
 Lemma C_zero_r (n : nat) : C n 0 = 1.
 Proof. change (1 + 0 = (1 : R)). ring_paths. Qed.
 
@@ -53,7 +47,7 @@ Proof. exact (ap INR (nat_choose_one_r n)). Qed.
 
 (** Pascal's rule. *)
 Lemma C_succ (n k : nat) : C (S n) (S k) = C n k + C n (S k).
-Proof. exact (INR_plus (nat_choose n k) (nat_choose n (S k))). Qed.
+Proof. exact (INR_add (nat_choose n k) (nat_choose n (S k))). Qed.
 
 (** The absorption identity. *)
 Lemma absorption (m j : nat) : INR (S j) * C (S m) (S j) = INR (S m) * C m j.
