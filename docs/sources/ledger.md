@@ -53,7 +53,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P22 (bern-mean) | `theories/StatsBook/BernMean.v` | 13 | 19 | mechanical |
 | P96 (bern-pmf) | `theories/StatsBook/BernPmf.v` | 13 | 20 | mechanical |
 | P301 (bern-var) | `theories/StatsBook/BernVar.v` | 13 | 20 | mechanical |
-| P303 (bern-varrange) | `theories/StatsBook/BernVarrange.v` | 31 | 113 | adapted |
+| P303 (bern-varrange) | `theories/StatsBook/BernVarrange.v` | 31 | 35 | adapted |
 | P28 (beta-mome) | `theories/StatsBook/BetaMome.v` | 59 | 58 | adapted (positivity facts as section lets; two theorems for the pair) |
 | P23 (bin-mean) | `theories/StatsBook/BinMean.v` | 13 | 20 | mechanical |
 | P97 (bin-pmf) | `theories/StatsBook/BinPmf.v` | 18 | 24 | adapted (the two bounds on p as separate hypotheses) |
@@ -63,7 +63,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P143 (bma-der) | `theories/StatsBook/BmaDer.v` | 15 | 32 | adapted |
 | P67 (bma-lme) | `theories/StatsBook/BmaLme.v` | 18 | 30 | mechanical |
 | P484 (bonf-ineq) | `theories/StatsBook/BonfIneq.v` | 16 | 30 | adapted |
-| P483 (bool-ineq) | `theories/StatsBook/BoolIneq.v` | 16 | 52 | adapted |
+| P483 (bool-ineq) | `theories/StatsBook/BoolIneq.v` | 16 | 24 | adapted |
 | P60 (cmi-jcde) | `theories/StatsBook/CmiJcde.v` | 17 | 32 | adapted |
 | P58 (cmi-mcde) | `theories/StatsBook/CmiMcde.v` | 17 | 28 | mechanical |
 | P59 (cmi-mjde) | `theories/StatsBook/CmiMjde.v` | 16 | 25 | mechanical |
@@ -74,7 +74,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P293 (cov-tot) | `theories/StatsBook/CovTot.v` | 23 | 31 | mechanical |
 | P352 (cov-var) | `theories/StatsBook/CovVar.v` | 14 | 23 | mechanical |
 | P472 (corr-ind) | `theories/StatsBook/CorrInd.v` | 18 | 28 | mechanical |
-| P300 (corr-range) | `theories/StatsBook/CorrRange.v` | 16 | 66 | adapted |
+| P300 (corr-range) | `theories/StatsBook/CorrRange.v` | 16 | 49 | adapted |
 | P299 (corrsamp-z) | `theories/StatsBook/CorrZ.v` | 26 | 35 | mechanical |
 | P140 (duni-pmf) | `theories/StatsBook/DuniPmf.v` | 15 | 54 | adapted (the shared `duni_mean` and the sum of the first naturals moved here from the Stdlib `StatsLibDUni.v`; `Rlt_0_2` before `field_lra`) |
 | P410 (duni-ent) | `theories/StatsBook/DuniEnt.v` | 24 | 33 | adapted (`ln_duni_pmf` by `ln_div`; the sum by `sum_cte`) |
@@ -141,7 +141,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P126 (var-inv) | `theories/StatsBook/VarInv.v` | 14 | 23 | mechanical |
 | P129 (var-lincomb) | `theories/StatsBook/VarLincomb.v` | 15 | 24 | mechanical |
 | P104 (var-mean) | `theories/StatsBook/VarMean.v` | 20 | 31 | mechanical |
-| P123 (var-nonneg) | `theories/StatsBook/VarNonneg.v` | 17 | 32 | adapted |
+| P123 (var-nonneg) | `theories/StatsBook/VarNonneg.v` | 17 | 23 | adapted |
 | P127 (var-scal) | `theories/StatsBook/VarScal.v` | 14 | 22 | mechanical |
 | P128 (var-sum) | `theories/StatsBook/VarSum.v` | 15 | 24 | mechanical |
 | P292 (var-tot) | `theories/StatsBook/VarTot.v` | 19 | 27 | mechanical |
@@ -831,7 +831,7 @@ files are original, with Mathlib's statements as the list only.
 | `theories/Experiments/SpecEquiv.v` | 171 | original |
 | `theories/Reals/Axioms.v` | 239 | original (since 2026-10-17 one structure axiom, `IsArchimedeanField R`, and eight for the type and operations; the laws of Stdlib's `Raxioms.v` are projections under Stdlib's names) |
 | `theories/Reals/Order.v` | 68 | original |
-| `theories/Reals/Inequalities.v` | 204 | original (positivity and cancellation lemmas, opposites, two-sided addition and right multiplication, the non-negative square, after Stdlib's RIneq names; since 2026-10-19 the statements that `Hierarchy/OrderedRing`, `OrderedField` and `OrderedSquares` prove generically are those lemmas at `R`) |
+| `theories/Reals/Inequalities.v` | 207 | original (positivity and cancellation lemmas, opposites, two-sided addition and right multiplication, the non-negative square, after Stdlib's RIneq names; since 2026-10-19 the statements that `Hierarchy/OrderedRing`, `OrderedField` and `OrderedSquares` prove generically are those lemmas at `R`) |
 | `theories/Reals/Pow.v` | 98 | original (since 2026-10-17 a facade: `pow` is `Hierarchy/Power`'s `npow` at `R`, the Rocq Stdlib `Rfunctions` names projections; Bernoulli's inequality) |
 | `theories/Reals/MinMax.v` | 159 | original (`Rmax`, `Rmin` as `Hierarchy/DecidablePseudoOrder`'s `dec_max`, `dec_min` at `R`, with `R`'s lattice order and lattice as instances; Stdlib `Rbasic_fun` names) |
 | `theories/Reals/Abs.v` | 139 | original (`Rabs` by the sign; Stdlib `Rbasic_fun` names) |

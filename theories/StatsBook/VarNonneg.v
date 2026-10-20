@@ -8,19 +8,10 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order.
 From Quince.StatsBook Require Import StatsLibCov.
 Local Open Scope hierarchy_scope.
-
-(** * Helper lemma *)
-
-Lemma Rle_minus_nonneg (x y : R) : x ≤ y -> 0 ≤ y - x.
-Proof.
-  intro Hxy.
-  pose proof (Rplus_le_compat_r x y (-x) Hxy) as H.
-  exact (transport (fun w => w ≤ (y - x)) (Rplus_opp_r x) H).
-Defined.
 
 Theorem var_nonneg : forall E_X2 E_X : R,
   E_X * E_X ≤ E_X2 ->
@@ -28,5 +19,5 @@ Theorem var_nonneg : forall E_X2 E_X : R,
 Proof.
   intros E_X2 E_X H.
   unfold variance.
-  exact (Rle_minus_nonneg (E_X * E_X) E_X2 H).
+  exact (sub_nonneg_of_le (E_X * E_X) E_X2 H).
 Defined.

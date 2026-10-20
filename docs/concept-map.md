@@ -681,18 +681,18 @@ of a proof through the `L²` conditional expectation; its local
 unchanged, and `Print Assumptions orthogonal_of_sets` lost `exp_0` and
 `exp_ineq1_le`.
 
+Fixed on 2026-10-20, from the review of section 6: `StatsBook/`'s
+copies of order lemmas. `BernVarrange`, `BoolIneq`, `CorrRange` and
+`VarNonneg` import `Reals/Inequalities` and `Hierarchy/OrderedSquares`
+and use their `Ropp_lt_0`, `Rlt_0_2`, `Rlt_not_le`, `Rle_0_sqr`,
+`Rmult_lt_0_compat` and `sub_nonneg_of_le`; the fourteen helpers are
+deleted. `0 ≤ y -> a - y ≤ a`, which two of them called
+`Rle_sub_nonneg`, is `Reals/Inequalities`' `Rminus_le_self`. The
+theorems' statements are unchanged.
+
 Open from the review of section 6 (2026-10-20), in the order the
 process takes them:
 
-6. `StatsBook/` re-proves order lemmas of `Reals/Inequalities` and
-   `Hierarchy/OrderedSquares` because it does not import them: eight
-   helpers in `BernVarrange`, three in `BoolIneq`, two in `CorrRange`,
-   one in `VarNonneg` (`Ropp_0_lt`, `Ropp_lt_0`, `Ropp_le_0`, `Rlt_0_2`,
-   `Rlt_not_le` by the same names; `Rsqr_nonneg` is `Rle_0_sqr`,
-   `Rle_minus_nonneg` is `sub_nonneg_of_le`). `StatsBook`'s
-   `Rle_sub_nonneg` (`0 ≤ y -> a - y ≤ a`) has the name
-   `Optimization/ConvexSet` gives to `a ≤ b -> 0 ≤ b - a`. Fix: import
-   the two files, delete the helpers and rename `Rle_sub_nonneg`.
 7. `StatsBook/` states one thing twice. Definitions: `variance` in
    `VarMean` and `StatsLibCov`, `bayes_factor` in `BfTrans` and `LbfDer`,
    `cond_prob` (`BayesRule`) and `cond_prob_ind` (`ProbInd`), `rsq`
@@ -713,7 +713,13 @@ process takes them:
    `Hierarchy/RangeSum`'s `fold_range_swap`. `Anova2Pss` and
    `Anova2Means` use them. Fix: define the range forms through
    `Combinatorics/ListSum`'s `fold_range_list` and derive the four lemmas.
-9. `StatsBook/` ends 79 proofs in `Defined`, most of them proofs of
-   propositions, against the proof standard's `Qed` for propositions
-   (`BernVarrange` has nine). Fix: change them to `Qed` where nothing
+9. `StatsBook/` ends 65 proofs in `Defined` (79 before item 6 deleted
+   helpers), most of them proofs of propositions, against the proof
+   standard's `Qed` for propositions. Fix: change them to `Qed` where nothing
    computes with the proof.
+10. Found on 2026-10-20 while fixing item 6: `Measure/IntervalLength`'s
+    `Rle_minus_nonneg` and `Optimization/ConvexSet`'s `Rle_sub_nonneg`
+    both state `a ≤ b -> 0 ≤ b - a`, which is `Hierarchy/OrderedSquares`'
+    `sub_nonneg_of_le` at `R`. Six files of `Measure/` and five of
+    `Optimization/` use them. Fix: delete both and use
+    `sub_nonneg_of_le` at their uses.

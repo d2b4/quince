@@ -11,25 +11,8 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Reals Require Import Axioms Ring Order Inequalities.
 Local Open Scope hierarchy_scope.
-
-(** * Helper lemmas *)
-
-Lemma Rlt_0_2 : 0 < 2.
-Proof.
-  pose proof (Rplus_lt_compat_l 1 0 1 strict_ordered_ring_zero_lt_one) as H.
-  assert (H12 : 1 < 2).
-  { exact (transport (fun w => w < 2) (Rplus_0_r 1) H). }
-  exact (Rlt_trans 0 1 2 strict_ordered_ring_zero_lt_one H12).
-Defined.
-
-Lemma Rlt_not_le (x y : R) : x < y -> y ≤ x -> Empty.
-Proof.
-  intros H [H' | p].
-  - exact (Rlt_irrefl x (Rlt_trans x y x H H')).
-  - exact (Rlt_irrefl x (transport (fun w => x < w) p H)).
-Defined.
 
 Theorem corr_range : forall rho : R,
   0 ≤ 2 + 2 * rho ->

@@ -175,6 +175,9 @@ Proof. intro H. exact (Rle_rewrite_r Ropp_0 (Ropp_le_contravar 0 x H)). Qed.
 Lemma Ropp_0_le (x : R) : x ≤ 0 -> 0 ≤ - x.
 Proof. intro H. exact (Rle_rewrite_l Ropp_0 (Ropp_le_contravar x 0 H)). Qed.
 
+Lemma Rminus_le_self (a y : R) : 0 ≤ y -> a - y ≤ a.
+Proof. intro H. exact (Rle_rewrite_r (Rplus_0_r a) (Rplus_le_compat_l a (- y) 0 (Ropp_le_0 y H))). Qed.
+
 (** * Two-sided addition, right multiplication *)
 
 Lemma Rplus_le_compat (x y z w : R) (H1 : x ≤ y) (H2 : z ≤ w) : x + z ≤ y + w.
