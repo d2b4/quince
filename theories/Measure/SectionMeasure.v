@@ -19,7 +19,8 @@
 
     Layer: Measure.
     Dependencies: ProductSigma, Dynkin, PiLambda, MeasurableReal,
-    FiniteMeasure, Borel, MeasurableMap, SigmaAlgebra; Analysis Sequences; Reals Axioms, Ring, Sum; Hierarchy Operations,
+    FiniteMeasure, MeasureMonotone, Borel, MeasurableMap, SigmaAlgebra;
+    Analysis Sequences; Reals Axioms, Ring, Sum; Hierarchy Operations,
     Notations, HPropLattice, Subsets, RangeSum; HoTT Basics, Types,
     Truncations, ExcludedMiddle.
 
@@ -30,7 +31,7 @@ From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets R
 From Quince.Reals Require Import Axioms Ring Sum.
 From Quince.Analysis Require Import Sequences.
 From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Borel FiniteMeasure
-  MeasurableReal PiLambda Dynkin ProductSigma.
+  MeasureMonotone MeasurableReal PiLambda Dynkin ProductSigma.
 
 Local Open Scope hierarchy_scope.
 

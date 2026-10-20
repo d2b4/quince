@@ -17,7 +17,7 @@
     3. Countable subadditivity
 
     Layer: Measure.
-    Dependencies: Measure, MeasureContinuity, SigmaAlgebra,
+    Dependencies: Measure, DisjointDifferences, SigmaAlgebra,
     FiniteMeasure, ExtendedReal, ExtendedSup, ExtendedSeries; Hierarchy
     Operations, Notations, Orders, RangeSum, HPropLattice,
     CompleteLattice, Subsets; HoTT Basics, Types, Truncations,
@@ -28,7 +28,7 @@
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum HPropLattice
   CompleteLattice Subsets.
-From Quince.Measure Require Import SigmaAlgebra FiniteMeasure MeasureContinuity ExtendedReal
+From Quince.Measure Require Import SigmaAlgebra FiniteMeasure DisjointDifferences ExtendedReal
   ExtendedSup ExtendedSeries Measure.
 
 Local Open Scope hierarchy_scope.

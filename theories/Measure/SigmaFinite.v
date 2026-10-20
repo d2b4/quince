@@ -19,7 +19,7 @@
     3. Exhaustions and σ-finite measures
 
     Layer: Measure.
-    Dependencies: SigmaAlgebra, FiniteMeasure, MeasureContinuity,
+    Dependencies: SigmaAlgebra, FiniteMeasure, DisjointDifferences,
     ExtendedReal, ExtendedSup, ExtendedScaling, Measure, MeasureLimits,
     IntegralScaling;
     Reals Axioms, Order; Hierarchy Operations, Notations, Orders,
@@ -31,7 +31,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Order.
-From Quince.Measure Require Import SigmaAlgebra FiniteMeasure MeasureContinuity ExtendedReal
+From Quince.Measure Require Import SigmaAlgebra FiniteMeasure DisjointDifferences ExtendedReal
   ExtendedSup ExtendedScaling Measure MeasureLimits IntegralScaling.
 
 Local Open Scope hierarchy_scope.

@@ -22,7 +22,7 @@
     Layer: Probability.
     Dependencies: LebesgueExpectation, Density, ProbabilityMeasure;
     Measure WithDensity, ExtendedToReal, LebesgueRiemann,
-    LebesgueIntervals, LebesgueHalfLine, IndicatorReal, ExtendedLimits,
+    LebesgueIntervals, LebesgueHalfLine, IndicatorReal, ExtendedIncreasing,
     DominatedConvergence, IntegralLinear, Integrable, IntegralScaling,
     IntegralAdditive, Integral, MeasurableExtended, MeasurableReal,
     LebesgueBorel, Measure, ExtendedSeries, ExtendedSup, ExtendedReal,
@@ -43,7 +43,7 @@ From Quince.Analysis Require Import Sequences Integral ImproperLine.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel FiniteMeasure ExtendedReal
   ExtendedSup ExtendedSeries Measure LebesgueBorel MeasurableReal MeasurableExtended Integral
   IntegralAdditive
-  IntegralScaling Integrable IntegralLinear DominatedConvergence ExtendedLimits IndicatorReal
+  IntegralScaling Integrable IntegralLinear DominatedConvergence ExtendedIncreasing IndicatorReal
   LebesgueIntervals LebesgueRiemann WithDensity LebesgueHalfLine ExtendedToReal.
 From Quince.Probability Require Import ProbabilityMeasure Density LebesgueExpectation.
 

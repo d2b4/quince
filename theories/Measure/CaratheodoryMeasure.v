@@ -23,7 +23,7 @@
 
     Layer: Measure.
     Dependencies: Caratheodory, MeasureLimits, Measure,
-    MeasureContinuity, FiniteMeasure, SigmaAlgebra, ExtendedReal,
+    DisjointDifferences, FiniteMeasure, SigmaAlgebra, ExtendedReal,
     ExtendedSup, ExtendedSeries; Hierarchy Operations, Notations,
     Orders, RangeSum, HPropLattice, CompleteLattice, Subsets; HoTT
     Basics, Types, Truncations, Universes.TruncType, ExcludedMiddle,
@@ -35,7 +35,7 @@ From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Exclu
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum HPropLattice
   CompleteLattice Subsets.
-From Quince.Measure Require Import SigmaAlgebra FiniteMeasure MeasureContinuity ExtendedReal
+From Quince.Measure Require Import SigmaAlgebra FiniteMeasure DisjointDifferences ExtendedReal
   ExtendedSup ExtendedSeries Measure MeasureLimits Caratheodory.
 
 Local Open Scope hierarchy_scope.

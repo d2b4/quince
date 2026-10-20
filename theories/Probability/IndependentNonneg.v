@@ -20,7 +20,7 @@
     DominatedConvergence, IndicatorReal, IntegralLinear, Integrable,
     IntegralScaling, IntegralAdditive, Integral, SimpleStandard,
     SimpleIntegral, SimpleFunction, SimpleApproximation, MeasurableExtended,
-    MeasurableReal, ExtendedLimits, LebesgueHalfLine, Measure,
+    MeasurableReal, ExtendedIncreasing, LebesgueHalfLine, Measure,
     ExtendedSeries, ExtendedSup, ExtendedReal, Borel, MeasurableMap,
     SigmaAlgebra;
     Analysis Sequences, LimitAlgebra; Numbers Linarith; Reals Axioms, Ring, Order,
@@ -39,7 +39,7 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
   ExtendedSeries Measure LebesgueHalfLine MeasurableReal MeasurableExtended SimpleFunction
   SimpleApproximation
   SimpleIntegral SimpleStandard Integral IntegralAdditive IntegralScaling Integrable
-  IntegralLinear IndicatorReal DominatedConvergence ExtendedLimits ExtendedToReal.
+  IntegralLinear IndicatorReal DominatedConvergence ExtendedIncreasing ExtendedToReal.
 From Quince.Probability Require Import ProbabilityMeasure RandomVariable Independence
   LebesgueExpectation MarkovIntegral IndependentSimple.
 

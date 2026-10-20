@@ -18,7 +18,7 @@
     membership a proposition as a law; the complement law asks for any
     subset with the complement's members, as [IsSigmaAlgebra]'s does,
     in place of a law that membership respects equivalence of subsets;
-    the disjoint sequence by [MeasureContinuity]'s differences of the
+    the disjoint sequence by [DisjointDifferences]'s differences of the
     finite unions.
 
     Contents:
@@ -27,7 +27,7 @@
     3. A λ-system and π-system is a σ-algebra
 
     Layer: Measure.
-    Dependencies: MeasureLimits, MeasureContinuity, FiniteMeasure,
+    Dependencies: MeasureLimits, DisjointDifferences, FiniteMeasure,
     SigmaAlgebra; Hierarchy Operations, Notations, HPropLattice,
     CompleteLattice, Subsets; HoTT Basics, Types, Truncations,
     Universes.TruncType, ExcludedMiddle.
@@ -37,7 +37,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice CompleteLattice Subsets.
-From Quince.Measure Require Import SigmaAlgebra FiniteMeasure MeasureContinuity MeasureLimits.
+From Quince.Measure Require Import SigmaAlgebra FiniteMeasure DisjointDifferences MeasureLimits.
 
 Local Open Scope hierarchy_scope.
 

@@ -5,7 +5,7 @@
     representation is. A measure whose values are finite, read through
     [to_real], is a finite measure: the partial sums of its values on a
     disjoint sequence are increasing reals whose readings have the value
-    on the union as supremum, so they converge to it (ExtendedLimits).
+    on the union as supremum, so they converge to it (ExtendedIncreasing).
 
     Original; Folland, *Real Analysis*, sections 1.3 and 2.1, for the
     statements.
@@ -15,7 +15,7 @@
     2. Finite measures from measures with finite values
 
     Layer: Measure.
-    Dependencies: ExtendedLimits, IndicatorReal, IntegralScaling,
+    Dependencies: ExtendedIncreasing, IndicatorReal, IntegralScaling,
     SimpleIntegral, MeasurableReal, Measure, FiniteMeasure, Borel,
     SigmaAlgebra, MeasurableMap, ExtendedReal, ExtendedSup,
     ExtendedSeries; Analysis Sequences; Numbers Linarith; Reals Axioms,
@@ -32,7 +32,7 @@ From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel FiniteMeasure ExtendedReal
   ExtendedSup ExtendedSeries Measure MeasurableReal SimpleIntegral IntegralScaling
-  ExtendedLimits IndicatorReal.
+  ExtendedIncreasing IndicatorReal.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

@@ -26,7 +26,8 @@
 
     Layer: Measure.
     Dependencies: SigmaTree, Dynkin, PiLambda, SigmaGenerated,
-    FiniteMeasure, SigmaAlgebra; Analysis Sequences; Reals Axioms, Ring;
+    FiniteMeasure, MeasureMonotone, SigmaAlgebra; Analysis Sequences;
+    Reals Axioms, Ring;
     Hierarchy Operations, Notations, HPropLattice, Subsets; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Projective.
 
@@ -37,8 +38,8 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Analysis Require Import Sequences.
-From Quince.Measure Require Import SigmaAlgebra SigmaGenerated FiniteMeasure PiLambda Dynkin
-  SigmaTree.
+From Quince.Measure Require Import SigmaAlgebra SigmaGenerated FiniteMeasure MeasureMonotone
+  PiLambda Dynkin SigmaTree.
 
 Local Open Scope hierarchy_scope.
 

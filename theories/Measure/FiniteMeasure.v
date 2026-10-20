@@ -4,7 +4,7 @@
     the empty subset, and countably additive: on a disjoint sequence of
     measurable subsets the partial sums of [mu] tend to [mu] of the
     union. Under Univalence [mu] agrees on subsets with the same
-    members and is finitely additive. The zero function is a finite
+    members. The zero function is a finite
     measure, and finite measures are closed under sums, under
     scaling by a non-negative real and under restriction to a
     measurable subset.
@@ -12,11 +12,12 @@
     Original; Folland, *Real Analysis*, section 1.3, for the
     statements. Measures here take values in the reals, so they are
     finite; measures valued in [0, ∞] are Measure.v, which makes a
-    finite measure one of them.
+    finite measure one of them, and MeasureMonotone reads their laws,
+    finite additivity first, back to finite measures.
 
     Contents:
     1. Disjoint sequences and finite measures
-    2. Finite additivity
+    2. Extensionality
     3. Examples: zero, sums, scaling, restriction
 
     Layer: Measure.
@@ -64,32 +65,11 @@ Section Additivity.
 
   Context {X : Type} `{IsSigmaAlgebra X} (mu : (X -> HProp) -> R) `{!IsFiniteMeasure mu}.
 
-  (** * 2. Finite additivity *)
+  (** * 2. Extensionality *)
 
   Lemma measure_ext `{Univalence} (U V : X -> HProp) (p : subset U V) (q : subset V U)
     : mu U = mu V.
   Proof. exact (ap mu (path_subset U V p q)). Qed.
-
-  Lemma sum_seq_two (U V : X -> HProp) (N : nat)
-    : sum_f_R0 (fun n => mu (seq_two U V n)) (S N) = mu U + mu V.
-  Proof.
-    induction N as [| N IH].
-    - change ((0 + mu U) + mu V = mu U + mu V). ring_paths.
-    - refine (tech5 _ (S N) @ _). cbn [seq_two].
-      refine (ap011 plus IH measure_bot @ _). ring_paths.
-  Qed.
-
-  Theorem measure_join `{Univalence} (U V : X -> HProp) (mU : is_measurable U)
-    (mV : is_measurable V) (d : forall x, U x -> V x -> Empty)
-    : mu (U ⊔ V) = mu U + mu V.
-  Proof.
-    pose proof (measure_sigma_additive (seq_two U V)
-                  (measurable_seq_two U V mU mV) (disjoint_seq_two U V d)) as c.
-    rewrite path_sup_seq_two in c.
-    refine (UL_sequence _ _ _ (Un_cv_shift_S _ _ c) _).
-    refine (Un_cv_ext (fun _ => mu U + mu V) _ _ (fun n => (sum_seq_two U V n)^) _).
-    exact (Un_cv_const _).
-  Qed.
 
 End Additivity.
 
