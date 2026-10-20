@@ -21,7 +21,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/Derivatives.v` | 197 | original [2] |
 | `theories/Analysis/ChainRule.v` | 116 | original (the chain rule through the Caratheodory slope, by `R_decidable_paths`) |
 | `theories/Analysis/CauchyComplete.v` | 82 | original [3] |
-| `theories/Analysis/MonotoneConvergence.v` | 64 | original (`growing_cv` under `ExcludedMiddle` as a section hypothesis, the statement implying LPO) |
+| `theories/Analysis/MonotoneConvergence.v` | 83 | original (`growing_cv` under `ExcludedMiddle` as a section hypothesis, the statement implying LPO; sequences growing or shrinking from an index on, 2026-10-20) |
 | `theories/Analysis/IntervalCover.v` | 102 | original [4] |
 | `theories/Analysis/ExtremeValue.v` | 100 | original (bounds and extreme values on [a, b] under `ExcludedMiddle`) |
 | `theories/Analysis/Rolle.v` | 158 | original (`Rolle` under `ExcludedMiddle` through the extreme value theorem) |

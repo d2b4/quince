@@ -5,7 +5,10 @@
     at most the sum; a decidable property either fails on every listed
     element or holds at a listed element least in a given real order; a
     function positive on a list has a positive lower bound on it, and a
-    function positive on [nat] one on [0, ..., n]; and properties of
+    function positive on [nat] one on [0, ..., n]; any function has a
+    lower bound on a list, is at most [c] on it or exceeds [c] at a
+    listed element, and, at most [c] on it, sums to at most the length
+    times [c]; and properties of
     times that persist once true and each eventually hold at a listed
     element hold together at one time. The files from BanditPotential
     to BanditLower use them for the softmax bandit from any start. Example: on a list
@@ -144,6 +147,39 @@ Section Lists.
       intros b [e | i].
       + destruct e. exact (Rmin_r _ _).
       + exact (Rle_trans _ _ _ (Rmin_l _ _) (hb b i)).
+  Qed.
+
+  (** A function on a list has a lower bound on it. *)
+  Lemma list_lower (l : list B) (g : B -> R) : {m : R & forall b, InList b l -> m ≤ g b}.
+  Proof.
+    induction l as [| x l IH].
+    - exists 0. intros b [].
+    - destruct IH as [m hm]. exists (Rmin m (g x)). intros b [e | i].
+      + destruct e. exact (Rmin_r _ _).
+      + exact (Rle_trans _ _ _ (Rmin_l _ _) (hm b i)).
+  Qed.
+
+  (** A function on a list is at most [c] on it, or exceeds [c] at a
+      listed element. *)
+  Lemma list_find_gt (l : list B) (f : B -> R) (c : R)
+    : (forall b, InList b l -> f b ≤ c) + {b : B & (InList b l * (c < f b))%type}.
+  Proof.
+    induction l as [| x l IH].
+    - left. intros b [].
+    - destruct (Rle_lt_dec (f x) c) as [hx | hx].
+      + destruct IH as [hl | [b [i hb]]].
+        * left. intros b [e | i]; [destruct e; exact hx | exact (hl b i)].
+        * right. exact (b; (inr i, hb)).
+      + right. exact (x; (inl idpath, hx)).
+  Qed.
+
+  Lemma list_sum_map_le_const (l : list B) (f : B -> R) (c : R)
+    (h : forall b, InList b l -> f b ≤ c)
+    : list_sum (list_map f l) ≤ INR (length l) * c.
+  Proof.
+    rewrite <- list_sum_map_const_R.
+    induction l as [| x l IH]; [exact (Rle_refl _) |].
+    exact (Rplus_le_compat _ _ _ _ (h x (inl idpath)) (IH (fun b i => h b (inr i)))).
   Qed.
 
   (** * 3. A common time *)

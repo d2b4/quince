@@ -66,7 +66,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/MDP/SoftmaxGap.v` | 165 | original over `MDP/SoftmaxGradient` and `BellmanOptimal` [58] |
 | `theories/MDP/SoftmaxLojasiewicz.v` | 225 | original over `MDP/SoftmaxGap` and `SoftmaxDomination` [59] |
 | `theories/MDP/SoftmaxRate.v` | 218 | original over `MDP/SoftmaxStep`, `SoftmaxLojasiewicz` and `BanditAscent` [60] |
-| `theories/MDP/BanditLists.v` | 192 | original over `MDP/BanditSoftmax` and `Combinatorics/ListSumMap` [61] |
+| `theories/MDP/BanditLists.v` | 228 | original over `MDP/BanditSoftmax` and `Combinatorics/ListSumMap` [61] |
 | `theories/MDP/BanditMonotone.v` | 174 | original over `MDP/BanditAscent` [62] |
 | `theories/MDP/BanditPotential.v` | 218 | original over `MDP/BanditMonotone` and `BanditLists` [63] |
 | `theories/MDP/BanditTrail.v` | 201 | original over `MDP/BanditPotential` [64] |
@@ -77,7 +77,10 @@ Their history is in `Original.md`; the conventions are in
 | `theories/MDP/SoftmaxImprove.v` | 200 | original over `MDP/SoftmaxStep`, `SoftmaxDirection` and `BanditLipschitz` [69] |
 | `theories/MDP/SoftmaxLimits.v` | 157 | original over `MDP/SoftmaxImprove` and `SoftmaxRate` [70] |
 | `theories/MDP/SoftmaxVanish.v` | 237 | original over `MDP/SoftmaxLimits`, `SoftmaxStep` and `Analysis/LimitFiniteSum`, `LimitOrder` [71] |
-| `theories/MDP/SoftmaxScores.v` | 201 | original over `MDP/SoftmaxVanish` and `SoftmaxLimits` [72] |
+| `theories/MDP/SoftmaxScores.v` | 200 | original over `MDP/SoftmaxVanish` and `SoftmaxLimits` [72] |
+| `theories/MDP/SoftmaxUnbounded.v` | 219 | original over `MDP/SoftmaxScores`, `SoftmaxVanish` and `BanditLists` [73] |
+| `theories/MDP/SoftmaxTrail.v` | 250 | original over `MDP/SoftmaxUnbounded` and `SoftmaxScores` [74] |
+| `theories/MDP/SoftmaxDiverge.v` | 117 | original over `MDP/SoftmaxTrail` and `SoftmaxUnbounded` [75] |
 
 Notes:
 
@@ -141,7 +144,7 @@ Notes:
 58. (an optimal deterministic rule `σ`, one no listed action improves on, bounds every softmax value; the gap `δ(θ) = Σ_s μ(s) (V^σ(s) - V_θ(s))` in `[0, 1/(1 - γ)]`; 2026-10-20; Mei et al., lemma 8 and theorem 4, page 6; nothing copied)
 59. (restated: lemma 8 in the gradient's coordinates, weighted by `1 / μ(x)`, as `δ(θ) ≤ Σ_x |g(x, σ x)| / ((1 - γ) m c)` for `μ ≥ m` and `π_θ(σ x | x) ≥ c`, and squared, `δ² ≤ n G / ((1 - γ) m c)²`; 2026-10-20)
 60. (restated: theorem 4's `O(1/t)` rate as `δ_T (1 + a T) ≤ 1 / (1 - γ)` with `a = η (m c)² (1 - γ) / (2 n)`, a lower bound `c` on `π_{θ_t}(σ x | x)` for `t < T` assumed in place of lemma 9; theirs `16 S / (c² (1 - γ)⁶ t)` times distribution-mismatch factors; 2026-10-20)
-61. (finite lists over the reals: `(Σ f)² ≤ |l| Σ f²`, a listed term of a sum non-negative on the list at most the sum, a least element of a decidable property, positive lower bounds over a list and over `0, ..., n`, a common time for properties that persist; 2026-10-20; nothing copied)
+61. (finite lists over the reals: `(Σ f)² ≤ |l| Σ f²`, a listed term of a sum non-negative on the list at most the sum, a least element of a decidable property, positive lower bounds over a list and over `0, ..., n`, a common time for properties that persist; 2026-10-20; nothing copied; a lower bound of any function on a list, a listed element exceeding `c` or none, and sums at most the length times `c`, 2026-10-20)
 62. (the value of exact softmax policy gradient on a bandit increases by at least `η (1 - η/2) G_t` for `0 < η < 2`, so the squared gradients are summable; `π(a) = e^{θ(a) - θ(b)} π(b)`; `e^{-x} ≤ 1 - x/3` on `[0, 2]`; 2026-10-20; Mei, Xiao, Szepesvári and Schuurmans, arXiv 2005.06392v3, lemma 5, page 4; nothing copied)
 63. (if the value stays at or below `ρ < r(a⋆)` and has passed the rewards below `ρ` by `ε` at `t₀`, the ratio `π_t(L)/π_t(a⋆)` of the arms below `ρ` to `a⋆` falls by `κ π_t(L)/|l|` after `t₀`; 2026-10-20; replaces the asymptotic convergence of Agarwal, Kakade, Lee and Mahajan (2021) that Mei et al. cite for lemma 5)
 64. (in the same setting, `Σ_{t ≥ t₀} π_t(L)` is bounded, and an arm with reward `ρ` trails `a⋆` by a bounded amount after `t₀`; 2026-10-20)
@@ -153,3 +156,6 @@ Notes:
 70. (restated: the same, lemmas C.3 (page 61) and C.4 (page 62), the limits of the values and Q-values along the iterates at SoftmaxStep's step, and the eventual sign of an advantage with nonzero limit, pair by pair rather than with one time and their `Δ` for all pairs; under `ExcludedMiddle`; 2026-10-20)
 71. (restated: Agarwal, Kakade, Lee and Mahajan, arXiv 1908.00261v5, lemma C.5 (pages 62 and 63): the squared gradient summable through the ascent of SoftmaxStep, so every listed coordinate tends to 0; with `μ(x) > 0` at the one state, not everywhere, the weight of an action with nonzero limit advantage tends to 0 and the actions with limit advantage 0, by an indicator, carry weight tending to 1; under `ExcludedMiddle`; 2026-10-20)
 72. (restated: the same, lemma C.6 (page 63), the score moving strictly with the sign of its limit advantage from some time on, at a state with `μ(x) > 0`, and so bounded below or above; the gradient summing to 0 over the listed actions and the summed score constant, from the proof of lemma C.7 (page 64); under `ExcludedMiddle`; 2026-10-20)
+73. (restated: Agarwal, Kakade, Lee and Mahajan, arXiv 1908.00261v5, lemma C.7 (pages 63 and 64), at a state with `μ(x) > 0` and a listed action of positive limit advantage: the normaliser exceeds every bound from some time on, so do some scores of any listed actions whose weight tends to 1, the actions of limit advantage 0 among them, and some score falls below every bound; as eventual bounds, not limits of the largest and least scores; under `ExcludedMiddle`; 2026-10-20)
+74. (the proof of lemma C.11 (pages 65 and 66) recast: with the advantage of `a` below `-c` from `T` on, each listed score stays above `min(L, θ_T(x, b)) - η/(1 - γ)² - (θ_T(x, a) - θ_k(x, a))/((1 - γ)² μ(x) c)` while `a`'s stays at or above `L`, by induction, in place of their sums over the times another score decreases; 2026-10-20)
+75. (restated: the same, lemma C.11, second claim: an action with negative limit advantage has score eventually below every bound, at a state with `μ(x) > 0` and a listed action of positive limit advantage; the first claim is SoftmaxScores' `score_up_from`; under `ExcludedMiddle`; 2026-10-20)

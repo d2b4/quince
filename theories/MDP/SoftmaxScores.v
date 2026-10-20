@@ -27,8 +27,9 @@
     Layer: MDP.
     Dependencies: SoftmaxVanish, SoftmaxLimits, SoftmaxImprove,
     SoftmaxRate, SoftmaxStep, SoftmaxGradient, SoftmaxPolicy,
-    StochasticPolicy, Mdp, Pmf; Analysis Sequences, Exp; Combinatorics ListSum,
-    FiniteSum, FiniteSumRing; Reals Axioms, Ring, Order, Inequalities;
+    StochasticPolicy, Mdp, Pmf; Analysis Sequences,
+    MonotoneConvergence, Exp; Combinatorics ListSum, FiniteSum,
+    FiniteSumRing; Reals Axioms, Ring, Order, Inequalities;
     Numbers Linarith; Hierarchy Operations, Notations, Orders, Ring,
     OrderedRing, OrderedField; HoTT Basics, Types, Truncations,
     Spaces.List, Spaces.Nat, Spaces.Finite, ExcludedMiddle.
@@ -41,7 +42,7 @@ From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRin
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Sequences Exp.
+From Quince.Analysis Require Import Sequences MonotoneConvergence Exp.
 From Quince.MDP Require Import Pmf Mdp StochasticPolicy SoftmaxPolicy SoftmaxGradient
   SoftmaxStep SoftmaxRate SoftmaxImprove SoftmaxLimits SoftmaxVanish.
 Local Open Scope hierarchy_scope.
@@ -162,20 +163,18 @@ Section Scores.
 
   (** Increasing from [T] on, so bounded below by the score at [T]. *)
   Corollary score_up_from (h : 0 < Al x a)
-    : merely {T : nat & forall n, th T x a ≤ th (n + T) x a}.
+    : merely {T : nat & forall k, (T <= k)%nat -> th T x a ≤ th k x a}.
   Proof.
-    refine (Trunc_functor (-1) _ (score_up h)). intros [T hT]. exists T. intros n.
-    induction n as [| n IH]; [exact (Rle_refl _) |].
-    exact (Rle_trans _ _ _ IH (Rlt_le_incl _ _ (hT (n + T)%nat (leq_add_l T n)))).
+    refine (Trunc_functor (-1) _ (score_up h)). intros [T hT]. exists T.
+    exact (growing_from (fun k => th k x a) T (fun k hk => Rlt_le_incl _ _ (hT k hk))).
   Qed.
 
   (** Decreasing from [T] on, so bounded above by the score at [T]. *)
   Corollary score_down_from (h : Al x a < 0)
-    : merely {T : nat & forall n, th (n + T) x a ≤ th T x a}.
+    : merely {T : nat & forall k, (T <= k)%nat -> th k x a ≤ th T x a}.
   Proof.
-    refine (Trunc_functor (-1) _ (score_down h)). intros [T hT]. exists T. intros n.
-    induction n as [| n IH]; [exact (Rle_refl _) |].
-    exact (Rle_trans _ _ _ (Rlt_le_incl _ _ (hT (n + T)%nat (leq_add_l T n))) IH).
+    refine (Trunc_functor (-1) _ (score_down h)). intros [T hT]. exists T.
+    exact (shrinking_from (fun k => th k x a) T (fun k hk => Rlt_le_incl _ _ (hT k hk))).
   Qed.
 
 End Scores.

@@ -3,7 +3,8 @@
     principle of omniscience, so it is proved under [ExcludedMiddle]
     as a section hypothesis: excluded middle decides whether some term
     comes within [eps] of the bound, and if none does the bound was not
-    least.
+    least. A sequence growing from some index on stays above its term
+    there, and one shrinking stays below.
 
     Original. The statements follow Rocq Stdlib's Rseries.v and
     SeqProp.v in name ([Un_growing], [EUn], [growing_cv]) with the
@@ -40,6 +41,24 @@ Proof.
   intro h. induction h as [| m h IH].
   - exact (Rle_refl _).
   - exact (Rle_trans _ _ _ IH (g m)).
+Qed.
+
+(** Growing, or shrinking, from [T] on: every later term is beyond the
+    term at [T]. *)
+Lemma growing_from (u : nat -> R) (T : nat) (g : forall k, (T <= k)%nat -> u k ≤ u (S k))
+  (k : nat) : (T <= k)%nat -> u T ≤ u k.
+Proof.
+  intro h. induction h as [| m h IH].
+  - exact (Rle_refl _).
+  - exact (Rle_trans _ _ _ IH (g m h)).
+Qed.
+
+Lemma shrinking_from (u : nat -> R) (T : nat) (g : forall k, (T <= k)%nat -> u (S k) ≤ u k)
+  (k : nat) : (T <= k)%nat -> u k ≤ u T.
+Proof.
+  intro h. induction h as [| m h IH].
+  - exact (Rle_refl _).
+  - exact (Rle_trans _ _ _ (g m h) IH).
 Qed.
 
 (** * 2. Monotone convergence *)
