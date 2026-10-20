@@ -30,7 +30,7 @@
     Dependencies: ConvexSet, ConvexFunction, ConvexTangent; Reals
     Axioms, Ring, Order, Inequalities; Analysis FunctionLimits,
     Continuity, Derivatives, ExtremeValue, MeanValue, Exp,
-    ExpDerivative; Hierarchy Operations, Notations, HPropLattice,
+    ExpDerivative; Algebra Module, Convex; Hierarchy Operations, Notations, HPropLattice,
     Subsets; HoTT Basics, Types, Truncations, Universes.TruncType,
     ExcludedMiddle.
 
@@ -39,6 +39,7 @@
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedRing OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import FunctionLimits Continuity Derivatives ExtremeValue MeanValue
   Exp ExpDerivative.
 From Quince.Optimization Require Import ConvexSet ConvexFunction ConvexTangent.
@@ -47,14 +48,14 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. Points between points of a convex subset *)
 
-Lemma convex_between (C : R -> HProp) (hC : IsConvexSet C) (x y c : R)
+Lemma convex_between (C : R -> HProp) (hC : IsConvex R C) (x y c : R)
   (cx : C x) (cy : C y) (xc : x ≤ c) (cy' : c ≤ y)
   : C c.
 Proof.
   destruct (Rle_trans _ _ _ xc cy') as [lt | e].
   - pose proof (Rlt_minus_pos _ _ lt) as pyx.
     pose proof (Rlt_le_incl _ _ (Rinv_pos _ pyx)) as pinv.
-    refine (transport C _ (hC x y ((y - c) / (y - x)) cx cy _ _)).
+    refine (transport C _ (convex_real hC x y ((y - c) / (y - x)) cx cy _ _)).
     + field_paths. exact (Rlt_Req_neq' _ pyx).
     + exact (Rmult_le_pos _ _ (sub_nonneg_of_le _ _ cy') pinv).
     + refine (Rmult_le_reg_r _ _ (y - x) pyx (Rle_rewrite_l _ (Rle_rewrite_r _
@@ -79,7 +80,7 @@ Section Conditions.
 
   (** The mean value theorem between two points of [C], with the
       derivative given by [g]. *)
-  Lemma mvt_on (C : R -> HProp) (hC : IsConvexSet C) (f g : R -> R)
+  Lemma mvt_on (C : R -> HProp) (hC : IsConvex R C) (f g : R -> R)
     (hd : forall x, C x -> derivable_pt_lim f x (g x))
     (x y : R) (cx : C x) (cy : C y) (lt : x < y)
     : merely {c : R & prod (prod (x < c) (c < y)) (g c * (y - x) = f y - f x)}.
@@ -94,7 +95,7 @@ Section Conditions.
     rewrite e. field_paths. exact (Rlt_Req_neq' _ (Rlt_minus_pos _ _ lt)).
   Qed.
 
-  Theorem supported_of_deriv_monotone (C : R -> HProp) (hC : IsConvexSet C) (f g : R -> R)
+  Theorem supported_of_deriv_monotone (C : R -> HProp) (hC : IsConvex R C) (f g : R -> R)
     (hd : forall x, C x -> derivable_pt_lim f x (g x)) (hm : IsMonotoneOn C g)
     : IsSupportedOn C f g.
   Proof.
@@ -114,14 +115,14 @@ Section Conditions.
                 (Rle_rewrite_l e h)))); ring_paths.
   Qed.
 
-  Corollary convex_of_deriv_monotone (C : R -> HProp) (hC : IsConvexSet C) (f g : R -> R)
+  Corollary convex_of_deriv_monotone (C : R -> HProp) (hC : IsConvex R C) (f g : R -> R)
     (hd : forall x, C x -> derivable_pt_lim f x (g x)) (hm : IsMonotoneOn C g)
     : IsConvexOn C f.
   Proof. exact (convex_of_supported C hC f g (supported_of_deriv_monotone C hC f g hd hm)). Qed.
 
   (** * 3. A non-negative second derivative gives convexity *)
 
-  Theorem deriv_monotone_of_second_nonneg (C : R -> HProp) (hC : IsConvexSet C) (g g2 : R -> R)
+  Theorem deriv_monotone_of_second_nonneg (C : R -> HProp) (hC : IsConvex R C) (g g2 : R -> R)
     (hd2 : forall x, C x -> derivable_pt_lim g x (g2 x)) (hn : forall x, C x -> 0 ≤ g2 x)
     : IsMonotoneOn C g.
   Proof.
@@ -134,7 +135,7 @@ Section Conditions.
              x y (Rle_refl _) (Rle_refl _) xy).
   Qed.
 
-  Theorem convex_of_second_nonneg (C : R -> HProp) (hC : IsConvexSet C) (f g g2 : R -> R)
+  Theorem convex_of_second_nonneg (C : R -> HProp) (hC : IsConvex R C) (f g g2 : R -> R)
     (hd : forall x, C x -> derivable_pt_lim f x (g x))
     (hd2 : forall x, C x -> derivable_pt_lim g x (g2 x)) (hn : forall x, C x -> 0 ≤ g2 x)
     : IsConvexOn C f.
@@ -181,7 +182,7 @@ Proof.
     exact (second_nonneg_of_convex ⊤ f g hf (fun x _ => hd x) x (g2 x) tt (fun _ _ _ => tt)
              (hd2 x)).
   - intro hn.
-    exact (convex_of_second_nonneg ⊤ convex_top f g g2 (fun x _ => hd x) (fun x _ => hd2 x)
+    exact (convex_of_second_nonneg ⊤ (convex_top R) f g g2 (fun x _ => hd x) (fun x _ => hd2 x)
              (fun x _ => hn x)).
 Qed.
 
@@ -191,12 +192,12 @@ Qed.
     [ExcludedMiddle]. *)
 Theorem convex_exp : IsConvexOn ⊤ exp.
 Proof.
-  refine (convex_of_supported ⊤ convex_top exp exp (fun x y _ _ => Rle_rewrite_l _ (exp_tangent x y))).
+  refine (convex_of_supported ⊤ (convex_top R) exp exp (fun x y _ _ => Rle_rewrite_l _ (exp_tangent x y))).
   ring_paths.
 Qed.
 
 (** The second-order condition gives the same, from [exp' = exp > 0]. *)
 Example convex_exp_second `{ExcludedMiddle} : IsConvexOn ⊤ exp
-  := convex_of_second_nonneg ⊤ convex_top exp exp exp
+  := convex_of_second_nonneg ⊤ (convex_top R) exp exp exp
        (fun x _ => derivable_pt_lim_exp x) (fun x _ => derivable_pt_lim_exp x)
        (fun x _ => Rlt_le_incl _ _ (exp_pos x)).

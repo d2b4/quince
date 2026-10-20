@@ -59,10 +59,10 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Topology/Hausdorff.v` | 205 | original over `Topology/Interior`, `Compact` and `ContinuousMap`, with Coq-HoTT's `PropResizing` as a hypothesis [48] |
 | `theories/Topology/InnerProduct.v` | 142 | original over section 9's `Algebra/Module` [49] |
 | `theories/Topology/InnerNorm.v` | 179 | original over `Topology/InnerProduct`, `Metric` and section 5's `sqrt` [50] |
-| `theories/Topology/Parallelogram.v` | 122 | original over `Topology/InnerProduct` and section 9's `Algebra/Module` and `Submodule` [51] |
+| `theories/Topology/Parallelogram.v` | 99 | original over `Topology/InnerProduct` and section 9's `Algebra/Convex` [51] |
 | `theories/Topology/NearestPoint.v` | 156 | original over `Topology/InnerNorm` and `Parallelogram` [52] |
 | `theories/Topology/NearestExists.v` | 253 | original over `Topology/Hilbert`, `NearestPoint` and `Compact` [53] |
-| `theories/Topology/OrthoProjection.v` | 220 | original over `Topology/NearestPoint` [54] |
+| `theories/Topology/OrthoProjection.v` | 221 | original over `Topology/NearestPoint` [54] |
 | `theories/Topology/LinearFunctional.v` | 184 | original over `Topology/InnerNorm`, `MetricLimit` and `Parallelogram` and section 9's `ModuleHom` and `KernelImage` [55] |
 | `theories/Topology/Riesz.v` | 124 | original over `Topology/OrthoProjection` and `LinearFunctional` [56] |
 | `theories/Topology/BilinearForm.v` | 109 | original over `Topology/LinearFunctional` and `Algebra/Bilinear` [57] |
@@ -86,6 +86,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Topology/FunctionAlgebra.v` | 187 | original over `Analysis/PolyFun` [75] |
 | `theories/Algebra/RationalsLocalization.v` | 149 | original over `Algebra/LocalizationRec` and `Numbers/OfQ` [76] |
 | `theories/Algebra/RingUnits.v` | 104 | original [77] |
+| `theories/Algebra/Convex.v` | 83 | original over `Algebra/Submodule` [78] |
 
 Notes:
 
@@ -139,7 +140,7 @@ Notes:
 48. (opens with a property indexed by resized subsets; compact subsets and points of a Hausdorff space closed, `MetricCompact` `compact_closed` recovered; under `ExcludedMiddle` a continuous bijection from a compact space onto a Hausdorff space a homeomorphism; Munkres, *Topology*, sections 17 and 26, for the statements)
 49. (the property class `IsInnerProduct` over an explicit real inner product, a refinement of `IsLeftModule`; linearity on the right, Cauchy-Schwarz in squared form, the reals by multiplication; Kreyszig, *Introductory Functional Analysis with Applications*, sections 3.1 and 3.2, for the statements; FormalML `CertRL/LM/hilbert` not used, being LGPL-3)
 50. (the norm, its homogeneity, `|ip u v| ≤ ‖u‖ ‖v‖`, the triangle inequality and finite sums, the induced metric `IsMetric`, `Rdist` on the reals; Kreyszig, section 3.1, for the statements)
-51. (`IsConvex` and the property class `IsSubspace` over a module, midpoints, subspaces convex and closed under differences; the parallelogram law and its midpoint form; the tactic `inner_expand`; Kreyszig, *Introductory Functional Analysis with Applications*, sections 3.1 and 3.3, for the statements)
+51. (midpoints, in a convex subset since 2026-10-20, when `IsConvex` and `subspace_convex` (now `submodule_convex`) moved to `Algebra/Convex`; the parallelogram law and its midpoint form; the tactic `inner_expand`; Kreyszig, *Introductory Functional Analysis with Applications*, sections 3.1 and 3.3, for the statements)
 52. (`IsNearest`; nearest points of a convex subset unique, by the midpoint identity, and characterised by `ip (x - y) (z - y) ≤ 0`; Kreyszig, section 3.3, theorem 3.3-1 and lemma 3.3-2; Mathlib `norm_eq_iInf_iff_real_inner_le_zero` for the shape)
 53. (closed subsets of a metric space contain their limits under `ExcludedMiddle`, and conversely under `HasTrChoice 0 nat`; propositions resized to the lowest universe under `ExcludedMiddle`; points of a convex subset near the infimum of the distances near each other; the nearest point of a closed convex inhabited subset of a Hilbert space under `ExcludedMiddle` and the kernel's `HasTrChoice 0 nat`, the limit of a minimising sequence; Kreyszig, section 3.3, theorem 3.3-1; FormalML `ProbTheory/OrthoProject` `ortho_projection_hilbert` read for the shape at commit `8ee433dc802fca35f6bceb6dacb69d3c1315e886`, its proof being in the LGPL-3 `CertRL/LM/hilbert`, not used)
 54. (the orthogonal complement, a subspace; nearest points of a subspace as orthogonal residues; orthogonal decompositions unique; the projection onto a closed subspace of a Hilbert space, its uniqueness, the decomposition, idempotence, linearity, Pythagoras and `‖P x‖ ≤ ‖x‖`; Kreyszig, sections 3.3 and 3.4, theorem 3.3-4; Mathlib `orthogonalProjection` for the shapes)
@@ -166,3 +167,4 @@ Notes:
 75. (`IsFunctionAlgebra`, predicates on `X -> R` with the constants, closed under pointwise sums and products; closed under polynomial functions; the pointwise uniform closure, closed under sums and multiples and closed; separating points, and under `ExcludedMiddle` two-point interpolation; the polynomial functions an example; Rudin, 7.28 to 7.31)
 76. (the positive integers are multiplicative; `of_int` is the only ring map out of `Int`; `Q` and the localisation of `Int` at the positive integers are ring-equivalent, mutually inverse on classes by definition; any two ring maps out of `Q` agree, by `loc_rec_unique`, so `of_Q` is the only ring map to an ordered field; statement shapes from Coq-HoTT `Classes.interfaces.rationals` at `fd312335d7949eb2b29aa33ad8552d5f49018a32` and Mathlib `eq_intCast`, `RingHom.ext_rat`; known defect 1 of the section 9 review)
 77. (the units of a commutative ring: `ring_unit`, uniqueness of inverses, a proposition; closed under one and products; the abelian group of units, its powers computed in the ring; shapes from Mathlib `IsUnit`, `Units` and `Units.instCommGroup`. Replaces the `zmod n`-only units of `NumberTheory/IntModFinite` and `Euler`, known defect 1 of the section 10 review)
+78. (`IsConvex K C` over a module over `K`, defined once on 2026-10-20 in place of `Topology/Parallelogram`'s `IsConvex`, `Optimization/ConvexSet`'s `IsConvexSet` and `Optimization/ConvexVec`'s `IsConvexSetVec`; the whole module, intersections and submodules convex; Boyd and Vandenberghe, *Convex Optimization*, section 2.1, for the definition; Mathlib `Convex` for the shape)

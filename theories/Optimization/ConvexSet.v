@@ -1,7 +1,8 @@
 (** Convex subsets of the reals. A subset [C] of the reals is convex
     when it contains [t * x + (1 - t) * y] for [x] and [y] in [C] and
-    [t] in [[0, 1]]. The whole line, closed intervals and intersections
-    of convex subsets are convex. A convex subset contains every finite
+    [t] in [[0, 1]]: Algebra/Convex's [IsConvex] at [K := R], where the
+    whole line and intersections are convex. Closed intervals are
+    convex. A convex subset contains every finite
     convex combination [Σ w i * x i] of its points, with non-negative
     weights [w 0, ..., w n] summing to [1]; the proof splits off the
     last weight and rescales the others by their sum, the step that
@@ -16,8 +17,8 @@
     3. Finite convex combinations
 
     Layer: Optimization.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, Sum;
-    Hierarchy Operations, Notations, HPropLattice, Subsets; HoTT Basics,
+    Dependencies: Algebra Module, Convex; Reals Axioms, Ring, Order,
+    Inequalities, Sum; Hierarchy Operations, Notations, HPropLattice, Subsets; HoTT Basics,
     Types, Universes.TruncType, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
@@ -25,23 +26,24 @@
 From HoTT Require Import Basics Types Universes.TruncType Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedRing OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Sum.
+From Quince.Algebra Require Import Module Convex.
 
 Local Open Scope hierarchy_scope.
 
-(** * 1. Convex subsets *)
+(** * 1. Convex subsets
 
-Definition IsConvexSet (C : R -> HProp) : Type
-  := forall x y t, C x -> C y -> 0 ≤ t -> t ≤ 1 -> C (t * x + (1 - t) * y).
+    Convexity is Algebra/Convex's [IsConvex], at the reals as a module
+    over themselves, where [scalar t x] is [t * x]. *)
 
-Example isconvexset_at (C : R -> HProp)
-  : IsConvexSet C = forall x y t, C x -> C y -> 0 ≤ t -> t ≤ 1 -> C (t * x + (1 - t) * y)
+Example isconvex_real (C : R -> HProp)
+  : IsConvex R C = forall x y t, C x -> C y -> 0 ≤ t -> t ≤ 1 -> C (t * x + (1 - t) * y)
   := idpath.
 
-Definition convex_top : IsConvexSet ⊤ := fun _ _ _ _ _ _ _ => tt.
-
-Definition convex_meet (C D : R -> HProp) (hC : IsConvexSet C) (hD : IsConvexSet D)
-  : IsConvexSet (C ⊓ D)
-  := fun x y t cx cy p q => (hC x y t (fst cx) (fst cy) p q, hD x y t (snd cx) (snd cy) p q).
+(** A convex subset of the reals at a combination, stated with the
+    reals' product, so that [ring_paths] and [field_paths] read it. *)
+Definition convex_real {C : R -> HProp} (hC : IsConvex R C) (x y t : R)
+  : C x -> C y -> 0 ≤ t -> t ≤ 1 -> C (t * x + (1 - t) * y)
+  := hC x y t.
 
 (** A combination [t * x + (1 - t) * y] with [t] in [[0, 1]] lies
     between any common bounds of [x] and [y]. *)
@@ -65,7 +67,7 @@ Qed.
     Topology/CompactInterval's [closed_interval], is in a layer this
     one does not import. *)
 Definition convex_interval_closed (a b : R)
-  : IsConvexSet (fun x => Build_HProp ((a ≤ x) * (x ≤ b)))
+  : IsConvex R (fun x => Build_HProp ((a ≤ x) * (x ≤ b)))
   := fun x y t cx cy p q =>
        (le_combination x y t a p q (fst cx) (fst cy), combination_le x y t b p q (snd cx) (snd cy)).
 
@@ -113,7 +115,7 @@ Proof. exact (sum_f_R0_scal w n _ @ Rinv_l_left _ (Rlt_neq _ ps)). Qed.
 
 (** * 3. Finite convex combinations *)
 
-Theorem convex_combination (C : R -> HProp) (hC : IsConvexSet C) (n : nat) (w x : nat -> R)
+Theorem convex_combination (C : R -> HProp) (hC : IsConvex R C) (n : nat) (w x : nat -> R)
   (hw : forall i, 0 ≤ w i) (s1 : sum_f_R0 w n = 1) (hx : forall i, (i <= n)%nat -> C (x i))
   : C (sum_f_R0 (fun i => w i * x i) n).
 Proof.
@@ -129,7 +131,7 @@ Proof.
       { refine (IH v (fun i => Rmult_le_pos _ _ (Rlt_le_incl _ _ (Rinv_pos _ pos)) (hw i))
                   (sum_rescale_one w n pos) (fun i p => hx i (leq_succ_r p))). }
       rewrite (sum_rescale w x n s (Rlt_neq _ pos)).
-      refine (hC _ _ s y (hx (S n) (leq_refl _)) (Rlt_le_incl _ _ pos) _).
+      refine (convex_real hC _ _ s y (hx (S n) (leq_refl _)) (Rlt_le_incl _ _ pos) _).
       exact (Rle_rewrite_r s1 (Rle_plus_nonneg _ _ (hw (S n)))).
     + rewrite (sum_zero_weights w x hw n z^). change (C (0 + (1 - s) * x (S n))).
       assert (e1 : 1 - s = 1) by (unfold s; rewrite <- z; ring_paths). rewrite e1.

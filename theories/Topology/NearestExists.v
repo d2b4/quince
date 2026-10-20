@@ -31,7 +31,7 @@
     Dependencies: Space, Filter, FilterConstructions, FilterLimit,
     Metric, MetricLimit, Compact, CompleteMetric, InnerProduct,
     InnerNorm, Hilbert, Parallelogram, NearestPoint; Analysis
-    Sequences, IntervalCover; Algebra Module; Numbers Linarith; Reals
+    Sequences, IntervalCover; Algebra Module, Convex; Numbers Linarith; Reals
     Axioms, Ring, Order, Inequalities, Archimedean, Completeness;
     Hierarchy Operations, Notations, Orders, Monoid, Ring, Field,
     OrderedRing, OrderedField, OrderedSquares, HPropLattice, Subsets;
@@ -45,7 +45,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
   OrderedField OrderedSquares HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean Completeness.
-From Quince.Algebra Require Import Module.
+From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Sequences IntervalCover.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Metric
@@ -141,7 +141,7 @@ Section Approx.
     `{!IsInnerProduct V ip}.
 
   (** Two points of [C] close to the infimum are close to each other. *)
-  Lemma approx_close (C : V -> HProp) (cC : IsConvex C) (x : V) (rho : R) (hr : 0 ≤ rho)
+  Lemma approx_close (C : V -> HProp) (cC : IsConvex R C) (x : V) (rho : R) (hr : 0 ≤ rho)
     (lb : forall z, C z -> rho ≤ inner_dist ip x z) (z z' : V) (cz : C z) (cz' : C z')
     (a b : R) (ha : 0 ≤ a) (ha1 : a ≤ 1) (hb : 0 ≤ b) (hb1 : b ≤ 1)
     (dz : inner_dist ip x z < rho + a) (dz' : inner_dist ip x z' < rho + b)
@@ -202,7 +202,7 @@ Section Exists.
       rewrite ez in lr. linarith.
   Qed.
 
-  Theorem nearest_point (C : V -> HProp) (cC : IsConvex C) (kC : closed C)
+  Theorem nearest_point (C : V -> HProp) (cC : IsConvex R C) (kC : closed C)
     (ne : merely {z : V & C z}) (x : V)
     : {y : V & IsNearest ip C x y}.
   Proof.

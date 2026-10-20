@@ -33,7 +33,8 @@
     Layer: Topology.
     Dependencies: Space, Metric, Compact, CompleteMetric, InnerProduct,
     InnerNorm, Hilbert, Parallelogram, NearestPoint, NearestExists;
-    Algebra Subgroup, Module, Submodule;
+    Algebra Subgroup, Module, Submodule,
+    Convex;
     Numbers Linarith; Reals Axioms, Ring, Order, Inequalities; Hierarchy
     Operations, Notations, Orders, Monoid, Ring, Field, OrderedRing,
     OrderedField, OrderedSquares, HPropLattice, Subsets; HoTT Basics,
@@ -45,7 +46,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
   OrderedField OrderedSquares HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
-From Quince.Algebra Require Import Subgroup Module Submodule.
+From Quince.Algebra Require Import Subgroup Module Submodule Convex.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space Metric Compact CompleteMetric InnerProduct InnerNorm
   Hilbert Parallelogram NearestPoint NearestExists.
@@ -87,9 +88,9 @@ Section Complement.
   Proof.
     split.
     - intros h. refine (fst h, fun w hw => _).
-      pose proof (inner_of_nearest ip M (subspace_convex M) x y h (y + w)
+      pose proof (inner_of_nearest ip M (submodule_convex R M) x y h (y + w)
                     (subgroup_op M _ _ (fst h) hw)) as h1.
-      pose proof (inner_of_nearest ip M (subspace_convex M) x y h (y - w)
+      pose proof (inner_of_nearest ip M (submodule_convex R M) x y h (y - w)
                     (subgroup_op_inv M _ _ (fst h) hw)) as h2.
       assert (e1 : ip (x - y) ((y + w) - y) = ip (x - y) w) by (inner_expand ip; ring_paths).
       assert (e2 : ip (x - y) ((y - w) - y) = - ip (x - y) w) by (inner_expand ip; ring_paths).
@@ -131,10 +132,10 @@ Section Projection.
   Context (M : V -> HProp) `{!IsSubmodule (R := R) M} (kM : closed M).
 
   Definition ortho_proj (x : V) : V
-    := (nearest_point ip M (subspace_convex M) kM (tr ((0 : V); subgroup_unit M)) x).1.
+    := (nearest_point ip M (submodule_convex R M) kM (tr ((0 : V); subgroup_unit M)) x).1.
 
   Lemma ortho_proj_nearest (x : V) : IsNearest ip M x (ortho_proj x).
-  Proof. exact (nearest_point ip M (subspace_convex M) kM (tr ((0 : V); subgroup_unit M)) x).2. Qed.
+  Proof. exact (nearest_point ip M (submodule_convex R M) kM (tr ((0 : V); subgroup_unit M)) x).2. Qed.
 
   Lemma ortho_proj_mem (x : V) : M (ortho_proj x).
   Proof. exact (fst (ortho_proj_nearest x)). Qed.
@@ -146,7 +147,7 @@ Section Projection.
   Lemma ortho_proj_unique (x y : V) (my : M y) (p : orthogonal_complement ip M (x - y))
     : ortho_proj x = y.
   Proof.
-    exact (nearest_unique ip M (subspace_convex M) x _ _ (ortho_proj_nearest x)
+    exact (nearest_unique ip M (submodule_convex R M) x _ _ (ortho_proj_nearest x)
              (snd (nearest_subspace_iff ip M x y) (my, p))).
   Qed.
 

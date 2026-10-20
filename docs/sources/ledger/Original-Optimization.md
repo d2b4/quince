@@ -6,13 +6,13 @@ Their history is in `Original.md`; the conventions are in
 
 | Quince file | Lines | Note |
 | --- | --- | --- |
-| `theories/Optimization/ConvexSet.v` | 137 | original over section 2's axiomatic reals and `Reals/Sum` [1] |
+| `theories/Optimization/ConvexSet.v` | 139 | original over section 2's axiomatic reals and `Reals/Sum` [1] |
 | `theories/Optimization/ConvexFunction.v` | 89 | original over `Optimization/ConvexSet` [2] |
-| `theories/Optimization/Jensen.v` | 77 | original over `Optimization/ConvexFunction` [3] |
-| `theories/Optimization/ConvexTangent.v` | 147 | original over `Optimization/ConvexFunction` and section 5's `Derivatives`, `ChainRule` [4] |
-| `theories/Optimization/SecondDerivative.v` | 202 | original over `Optimization/ConvexTangent` and section 5's `MeanValue` [5] |
-| `theories/Optimization/ConvexVec.v` | 187 | original over `Optimization/ConvexTangent` and `Analysis/LineDerivative` [6] |
-| `theories/Optimization/LeastSquaresConvex.v` | 129 | original over section 11's `LeastSquares`, `Optimization/ConvexVec`, `Analysis/Gradient` and `VecChainRule` [7] |
+| `theories/Optimization/Jensen.v` | 78 | original over `Optimization/ConvexFunction` [3] |
+| `theories/Optimization/ConvexTangent.v` | 149 | original over `Optimization/ConvexFunction` and section 5's `Derivatives`, `ChainRule` [4] |
+| `theories/Optimization/SecondDerivative.v` | 203 | original over `Optimization/ConvexTangent` and section 5's `MeanValue` [5] |
+| `theories/Optimization/ConvexVec.v` | 183 | original over `Optimization/ConvexTangent` and `Analysis/LineDerivative` [6] |
+| `theories/Optimization/LeastSquaresConvex.v` | 130 | original over section 11's `LeastSquares`, `Optimization/ConvexVec`, `Analysis/Gradient` and `VecChainRule` [7] |
 | `theories/Optimization/Smooth.v` | 159 | original over `Optimization/ConvexVec` and section 5's `LineDerivative`, `FTC` [8] |
 | `theories/Optimization/GradientDescent.v` | 185 | original over `Optimization/Smooth` and `ConvexVec` [9] |
 | `theories/Optimization/GradientDescentLinear.v` | 216 | original over `Optimization/GradientDescent` [10] |
@@ -57,12 +57,12 @@ Their history is in `Original.md`; the conventions are in
 
 Notes:
 
-1. (convex subsets of `R`; the line, closed intervals and intersections; zero-sum weights and rescaling; finite convex combinations stay inside; Boyd and Vandenberghe, *Convex Optimization*, section 2.1)
+1. (convex subsets of `R`, `Algebra/Convex`'s `IsConvex R` since 2026-10-20; closed intervals; zero-sum weights and rescaling; finite convex combinations stay inside; Boyd and Vandenberghe, *Convex Optimization*, section 2.1)
 2. (`IsConvexOn`; smaller subsets, sums, non-negative multiples; affine maps, the square and the absolute value convex; Boyd and Vandenberghe, sections 3.1 and 3.2)
 3. (Jensen's inequality for finite convex combinations, by induction splitting off the last weight; the square and absolute-value corollaries; Boyd and Vandenberghe, section 3.1.8)
 4. (`IsSupportedOn`: supporting lines give convexity; a convex function lies above its tangent where derivable, by a one-sided bound on the limit of the difference quotients along the chord; stationary points are minima; supported functions have monotone slopes; no `ExcludedMiddle`; Boyd and Vandenberghe, *Convex Optimization*, sections 3.1.3 and 4.2.3)
 5. (convex subsets contain the points between their points; `IsMonotoneOn`; a monotone derivative supports, so a non-negative second derivative gives convexity, under `ExcludedMiddle`; the converse at points with a right neighbourhood in the subset; on the whole line the two agree; `exp` convex from its stub axioms; Boyd and Vandenberghe, section 3.1.4)
-6. (convex sets and functions on `fvec n`; supported by a gradient field implies convex; a convex function with gradients supported by them, through its restriction to a segment and the one-variable tangent theorem; minimum at a stationary point; Boyd and Vandenberghe, sections 2.1.4, 3.1.1, 3.1.3, 4.2.3)
+6. (convex functions on `fvec n`, with `Algebra/Convex`'s `IsConvex R` for sets since 2026-10-20; supported by a gradient field implies convex; a convex function with gradients supported by them, through its restriction to a segment and the one-variable tangent theorem; minimum at a stationary point; Boyd and Vandenberghe, sections 2.1.4, 3.1.1, 3.1.3, 4.2.3)
 7. (`‖A x - b‖²` supported by `2 Aᵀ (A x - b)`, so convex, with that gradient by the chain rule; a zero of `Aᵀ (A x - b)` a minimiser, since 2026-10-20 by section 11's normal equations; Boyd and Vandenberghe, sections 3.1.3, 4.2.3)
 8. (`IsLipschitzVec` and `IsSmoothVec` on squared norms; Young's inequality for the dot product, so `⟨u, d⟩ ≤ k |d|²` from `|u|² ≤ k² |d|²` without Cauchy-Schwarz; the descent lemma, by a non-positive derivative along the segment; under `ExcludedMiddle`; Garrigos and Gower, arXiv 2301.11235, Lemma 2.25, and Nesterov (2018), Lemma 1.2.3, for the statements)
 9. (the step `x - (1/L) g x` and its iterates; sufficient decrease by `|g x|² / 2L`; for `f` supported by its gradient, or convex, `f x_{t+1} - f xs ≤ L |x_0 - xs|² / 2 (t + 1)` by induction on a potential; under `ExcludedMiddle`; Garrigos and Gower, Theorem 3.4, and Nesterov, Theorem 2.1.14, for the statements)

@@ -21,7 +21,7 @@
     Dependencies: ConvexVec; Analysis FrechetDerivative, Gradient,
     VecChainRule; LinearAlgebra DotProduct, EuclideanNorm,
     LeastSquares; Algebra
-    Module, ModuleHom, FreeModule, Matrix, MatrixRing, MatrixTranspose;
+    Module, ModuleHom, FreeModule, Matrix, MatrixRing, MatrixTranspose, Convex;
     Numbers Linarith; Reals Axioms, Ring, Order, Inequalities;
     Hierarchy Operations, Notations, Orders, Monoid, Ring, Field,
     OrderedRing, HPropLattice, Subsets; HoTT Basics, Types,
@@ -34,7 +34,8 @@ From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Fie
   HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing MatrixTranspose.
+From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing MatrixTranspose
+  Convex.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm LeastSquares.
 From Quince.Analysis Require Import FrechetDerivative Gradient VecChainRule.
 From Quince.Optimization Require Import ConvexVec.
@@ -94,7 +95,7 @@ Section LeastSquaresConvex.
   (** * 2. Convexity, gradient and minimisers *)
 
   Theorem rss_convex : IsConvexOnVec ⊤ (rss A b).
-  Proof. exact (convex_of_supported_vec ⊤ convex_vec_top _ _ rss_supported). Qed.
+  Proof. exact (convex_of_supported_vec ⊤ (convex_top R) _ _ rss_supported). Qed.
 
   Theorem rss_gradient (x : fvec n) : HasGradientAt (rss A b) x (rss_grad A b x).
   Proof.

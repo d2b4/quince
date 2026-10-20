@@ -230,7 +230,7 @@ The theory of the structures whose predicates section 1 defines.
 | Free monoids and free groups; presentations | present | Quince `Algebra/FreeMonoid`, `FreeGroupWords`, `FreeGroup`, `NormalClosure`, `Presentation`; UniMath `Algebra.Free_Monoids_and_Groups`; Coq-HoTT `Algebra.Groups.FreeGroup`, `Presentation` |
 | Ring homomorphisms, ideals, quotient rings | present | Quince `Algebra/RingHom`, `Ideal`, `IdealGenerated`, `QuotientRing`, `RingFirstIsomorphism`; Coq-HoTT `Algebra.Rings.Ring`, `CRing`, `Ideal`, `QuotientRing`; UniMath `Algebra.RigsAndRings` |
 | The Chinese remainder theorem for commutative rings; localisation | present | Quince `Algebra/CRingNormal`, `CRingTactic`, `ProductRing`, `ChineseRemainder`, `Localization`, `LocalizationRing`, `LocalizationRec`, `RationalsLocalization` (`Q` as the localisation of `Int`); Coq-HoTT `Algebra.Rings.Ring`, `ChineseRemainder`, `Localization`; the ring-identity tactic original |
-| Modules over a ring: submodules, quotient modules, homomorphisms, free modules of finite rank | present | Quince `Algebra/Module`, `ModuleHom`, `Submodule`, `QuotientModule`, `FreeModule`, `FreeModuleRec`; Coq-HoTT `Algebra.Rings.Module`, `Vector`, `KroneckerDelta`; the universal property of the free module original |
+| Modules over a ring: submodules, quotient modules, homomorphisms, free modules of finite rank; convex subsets | present | Quince `Algebra/Module`, `ModuleHom`, `Submodule`, `QuotientModule`, `FreeModule`, `FreeModuleRec`, `Convex`; Coq-HoTT `Algebra.Rings.Module`, `Vector`, `KroneckerDelta`; the universal property of the free module original |
 | Matrices over a ring: the matrix ring, transpose, the Kronecker delta | present | Quince `Algebra/Matrix`, `MatrixRing`, `MatrixTranspose`; the Kronecker delta in `FreeModule`; Coq-HoTT `Algebra.Rings.Matrix`, `KroneckerDelta`, `Vector` |
 | Polynomials over a commutative ring: the polynomial ring, evaluation, degree, division by a monic polynomial | present | Quince `Algebra/PolyList`, `PolyCongruence`, `Polynomial`, `PolyRing`, `PolyEval`, `PolyDegree`, `PolyDivision`; original, Mathlib `Polynomial` for the statement shapes |
 | Universal algebra: signatures with finite arities, algebras, homomorphisms, term algebras and their universal property | present | Quince `Algebra/UAlgebra`, `UAHom`, `UATerm`, `UATermSet`, `UATermRec`; Coq-HoTT `Algebra.Universal.Algebra`, `Homomorphism`, `TermAlgebra`, restated to finite arities; UniMath `Algebra.Universal.*` |
@@ -313,7 +313,7 @@ Long-run. Each node is split into sub-nodes before work starts.
 
 | Node | State | Sources |
 | --- | --- | --- |
-| Convex sets and convex functions on the reals; Jensen's inequality for finite convex combinations | present | Quince `Optimization/ConvexSet`, `ConvexFunction`, `Jensen`; convexity on a subset of `R`, combinations over `Reals/Sum`; no `ExcludedMiddle`; original, Boyd and Vandenberghe, *Convex Optimization*, chapters 2 and 3, for the statements |
+| Convex sets and convex functions on the reals; Jensen's inequality for finite convex combinations | present | Quince `Optimization/ConvexSet`, `ConvexFunction`, `Jensen`; `Algebra/Convex`'s convexity at `R`, combinations over `Reals/Sum`; no `ExcludedMiddle`; original, Boyd and Vandenberghe, *Convex Optimization*, chapters 2 and 3, for the statements |
 | Convexity from derivatives: a non-negative second derivative gives convexity; at a stationary point a convex function has its minimum | present | Quince `Optimization/ConvexTangent` (no `ExcludedMiddle`), `SecondDerivative` (the second-order condition under `ExcludedMiddle`, by the mean value theorem); `exp` convex; original, Boyd and Vandenberghe, *Convex Optimization*, sections 3.1.3, 3.1.4 and 4.2.3, for the statements |
 | Convex functions on `R`ⁿ and their gradients; least squares is convex | present | Quince `Optimization/ConvexVec`, `LeastSquaresConvex`; convexity on a convex subset of `fvec n`; with gradients, convex exactly when supported by them, by restriction to a segment; minimum at a stationary point; `‖A x - b‖²` supported by its gradient `2 Aᵀ (A x - b)`, so convex and minimised by the normal equations, over `R` without decidable equality; no `ExcludedMiddle`; original, Boyd and Vandenberghe, *Convex Optimization*, sections 3.1.3 and 4.2.3, for the statements |
 | Gradient descent (a): `L`-smooth functions on `R`ⁿ and the descent lemma; gradient descent with step `1/L` decreasing the objective; the `O(1/t)` rate for smooth convex functions | present | Quince `Optimization/Smooth`, `GradientDescent`; smoothness as a Lipschitz gradient on squared norms, so no square root; the descent lemma by a non-positive derivative along the segment; the rate by induction on `t (f x_t - f xs) + L/2 \|x_t - xs\|²`; under `ExcludedMiddle`; original, following Garrigos and Gower, arXiv 2301.11235, and Nesterov, *Lectures on Convex Optimization* (2018) |
@@ -497,17 +497,7 @@ inequality lemmas of `Analysis/` are now one call of it.
 Open from the review of section 12 (2026-10-20), in the order the
 process takes them:
 
-1. Convexity of a set is defined three times: `Topology/Parallelogram`'s
-   `IsConvex` over any real module, `Optimization/ConvexSet`'s
-   `IsConvexSet` over `R` and `Optimization/ConvexVec`'s
-   `IsConvexSetVec` over `fvec n`, each "closed under
-   `t x + (1 - t) y` for `0 ≤ t ≤ 1`" with the arguments in a different
-   order. Builds on it: `NearestPoint`, `NearestExists`, `ConvexTangent`,
-   `Jensen`, `SecondDerivative`. Fix: define convexity once, over a
-   module over an ordered ring, in a layer both `Topology/` and
-   `Optimization/` import (`Algebra/` or `LinearAlgebra/`), and make the
-   other two its instances at `R` and `fvec n`.
-2. Cauchy-Schwarz is proved twice by one argument (the self-product of
+1. Cauchy-Schwarz is proved twice by one argument (the self-product of
    `⟨v,v⟩u - ⟨u,v⟩v` is non-negative): `LinearAlgebra/EuclideanNorm`'s
    `cauchy_schwarz` for `dot` over any ordered field, and
    `Topology/InnerProduct`'s `inner_cauchy_schwarz` for any inner
@@ -518,7 +508,7 @@ process takes them:
    class and its algebra over an ordered field in `LinearAlgebra/`,
    keep the real instances in `Topology/InnerProduct`, and derive
    `cauchy_schwarz` from `inner_cauchy_schwarz` at the dot product.
-3. Three metric corollaries restate theorems already proved directly,
+2. Three metric corollaries restate theorems already proved directly,
    under more hypotheses (`PropResizing`, `Univalence`), and nothing
    uses them: `Interior`'s `metric_open_of_locally` and
    `metric_continuous_of_continuous_at` (`Metric`'s `open_of_locally`,
@@ -527,7 +517,7 @@ process takes them:
    delete them and their sections, say in the two headers that the
    metric cases are proved directly, and drop "as corollaries" from
    the map rows of general topology (a) and (b).
-4. Six of section 12's map rows exceed 500 characters (general topology
+3. Six of section 12's map rows exceed 500 characters (general topology
    (a) and (b), Hilbert spaces (a), (b) and (c), Stone-Weierstrass
    (b)), and `Topology/SupMetric`, the complete sup metric on functions
    over a finite type, is in no section 12 row (only section 15 names

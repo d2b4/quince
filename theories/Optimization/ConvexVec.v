@@ -22,7 +22,7 @@
     Dependencies: ConvexSet, ConvexFunction, ConvexTangent; Analysis
     Derivatives, FrechetDerivative, DirectionalDerivative, Gradient,
     LineDerivative; LinearAlgebra DotProduct; Algebra Module,
-    FreeModule; Reals Axioms, Ring, Order, Inequalities; Hierarchy
+    FreeModule, Convex; Reals Axioms, Ring, Order, Inequalities; Hierarchy
     Operations, Notations, Orders, Monoid, Ring, Field, OrderedRing,
     HPropLattice, Subsets; HoTT Basics, Types,
     Spaces.Finite.Fin.
@@ -33,7 +33,7 @@ From HoTT Require Import Basics Types Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
   HPropLattice Subsets OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
-From Quince.Algebra Require Import Module FreeModule.
+From Quince.Algebra Require Import Module FreeModule Convex.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import Derivatives FrechetDerivative DirectionalDerivative Gradient
   LineDerivative.
@@ -43,11 +43,9 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. Convex sets and convex functions *)
 
-Definition IsConvexSetVec {n : nat} (C : fvec (R := R) n -> HProp) : Type
-  := forall x y t, C x -> C y -> 0 ≤ t -> t ≤ 1 -> C (scalar t x + scalar (1 - t) y).
-
-Example isconvexsetvec_at {n : nat} (C : fvec (R := R) n -> HProp)
-  : IsConvexSetVec C
+(** Convexity of a set is Algebra/Convex's [IsConvex] at [K := R]. *)
+Example isconvex_vec {n : nat} (C : fvec (R := R) n -> HProp)
+  : IsConvex R C
     = forall x y t, C x -> C y -> 0 ≤ t -> t ≤ 1 -> C (scalar t x + scalar (1 - t) y)
   := idpath.
 
@@ -71,8 +69,6 @@ Example issupportedonvec_at {n : nat} (C : fvec (R := R) n -> HProp) (f : fvec n
   : IsSupportedOnVec C f g = forall x y, C x -> C y -> f x + dot (g x) (y - x) ≤ f y
   := idpath.
 
-Definition convex_vec_top {n : nat} : IsConvexSetVec (n := n) ⊤ := fun _ _ _ _ _ _ _ => tt.
-
 Section ConvexVec.
 
   Context `{Funext}.
@@ -90,7 +86,7 @@ Section ConvexVec.
   Qed.
 
   Theorem convex_of_supported_vec {n : nat} (C : fvec (R := R) n -> HProp)
-    (hC : IsConvexSetVec C) (f : fvec n -> R) (g : fvec n -> fvec n)
+    (hC : IsConvex R C) (f : fvec n -> R) (g : fvec n -> fvec n)
     (hs : IsSupportedOnVec C f g)
     : IsConvexOnVec C f.
   Proof.
@@ -137,7 +133,7 @@ Section ConvexVec.
   Example unit_interval_at (s : R) : unit_interval s = Build_HProp ((0 ≤ s) * (s ≤ 1))
     := idpath.
 
-  Lemma convex_on_segment {n : nat} (C : fvec (R := R) n -> HProp) (hC : IsConvexSetVec C)
+  Lemma convex_on_segment {n : nat} (C : fvec (R := R) n -> HProp) (hC : IsConvex R C)
     (f : fvec n -> R) (hf : IsConvexOnVec C f) (x y : fvec n) (cx : C x) (cy : C y)
     : IsConvexOn unit_interval (fun s => f (line_point x (y - x) s)).
   Proof.
@@ -149,7 +145,7 @@ Section ConvexVec.
   Qed.
 
   Theorem tangent_of_convex_vec {n : nat} (C : fvec (R := R) n -> HProp)
-    (hC : IsConvexSetVec C) (f : fvec n -> R) (hf : IsConvexOnVec C f) (x y g : fvec n)
+    (hC : IsConvex R C) (f : fvec n -> R) (hf : IsConvexOnVec C f) (x y g : fvec n)
     (cx : C x) (cy : C y) (hg : HasGradientAt f x g)
     : f x + dot g (y - x) ≤ f y.
   Proof.
@@ -166,7 +162,7 @@ Section ConvexVec.
   Qed.
 
   Corollary supported_of_convex_vec {n : nat} (C : fvec (R := R) n -> HProp)
-    (hC : IsConvexSetVec C) (f : fvec n -> R) (hf : IsConvexOnVec C f) (g : fvec n -> fvec n)
+    (hC : IsConvex R C) (f : fvec n -> R) (hf : IsConvexOnVec C f) (g : fvec n -> fvec n)
     (hg : forall x, C x -> HasGradientAt f x (g x))
     : IsSupportedOnVec C f g.
   Proof.
@@ -176,7 +172,7 @@ Section ConvexVec.
   (** * 4. Stationary points *)
 
   Corollary convex_stationary_min_vec {n : nat} (C : fvec (R := R) n -> HProp)
-    (hC : IsConvexSetVec C) (f : fvec n -> R) (hf : IsConvexOnVec C f) (x : fvec n)
+    (hC : IsConvex R C) (f : fvec n -> R) (hf : IsConvexOnVec C f) (x : fvec n)
     (cx : C x) (hg : HasGradientAt f x 0)
     : forall y, C y -> f x ≤ f y.
   Proof.

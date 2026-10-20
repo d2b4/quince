@@ -23,7 +23,7 @@
 
     Layer: Topology.
     Dependencies: Metric, InnerProduct, InnerNorm, Parallelogram;
-    Analysis Sequences; Algebra Module; Numbers Linarith; Reals Axioms,
+    Analysis Sequences; Algebra Module, Convex; Numbers Linarith; Reals Axioms,
     Ring, Order, Inequalities; Hierarchy Operations, Notations, Orders,
     Monoid, Ring, Field, OrderedRing, OrderedField, OrderedSquares; HoTT
     Basics, Types.
@@ -34,7 +34,7 @@ From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
   OrderedField OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
-From Quince.Algebra Require Import Module.
+From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Metric InnerProduct InnerNorm Parallelogram.
@@ -68,7 +68,7 @@ Section Nearest.
     exact (dist_nonneg (inner_dist ip) x z).
   Qed.
 
-  Lemma nearest_unique (C : V -> HProp) (cC : IsConvex C) (x y y' : V)
+  Lemma nearest_unique (C : V -> HProp) (cC : IsConvex R C) (x y y' : V)
     (h : IsNearest C x y) (h' : IsNearest C x y')
     : y = y'.
   Proof.
@@ -90,7 +90,7 @@ Section Nearest.
     clear -ma mb hm. linarith.
   Qed.
 
-  Global Instance ishprop_nearest (C : V -> HProp) (cC : IsConvex C) (x : V)
+  Global Instance ishprop_nearest (C : V -> HProp) (cC : IsConvex R C) (x : V)
     : IsHProp {y : V & IsNearest C x y}.
   Proof.
     apply hprop_allpath. intros [y h] [y' h'].
@@ -113,7 +113,7 @@ Section Nearest.
     pose proof (Rle_of_eq _ _ e^). clear -hz q X. linarith.
   Qed.
 
-  Lemma inner_of_nearest (C : V -> HProp) (cC : IsConvex C) (x y : V) (h : IsNearest C x y)
+  Lemma inner_of_nearest (C : V -> HProp) (cC : IsConvex R C) (x y : V) (h : IsNearest C x y)
     (z : V) (cz : C z)
     : ip (x - y) (z - y) ≤ 0.
   Proof.
@@ -123,7 +123,7 @@ Section Nearest.
                   -> 2 * ip (x - y) (z - y) ≤ t * ip (z - y) (z - y)).
     { intros t ht ht1.
       pose proof (square_le _ _ (inner_norm_nonneg ip _)
-                    (ly _ (cC t z y (Rlt_le_incl _ _ ht) ht1 cz cy))) as hs.
+                    (ly _ (cC z y t cz cy (Rlt_le_incl _ _ ht) ht1))) as hs.
       unfold inner_dist in hs. rewrite !(inner_norm_square ip) in hs.
       assert (e : ip (x - (scalar t z + scalar (1 - t) y)) (x - (scalar t z + scalar (1 - t) y))
                   = ip (x - y) (x - y) - t * (2 * ip (x - y) (z - y))

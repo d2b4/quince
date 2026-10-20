@@ -24,7 +24,8 @@
     Layer: Optimization.
     Dependencies: ConvexSet, ConvexFunction; Reals Axioms, Ring, Order,
     Inequalities, Abs, Dist, MinMax; Analysis Sequences,
-    FunctionLimits, Derivatives, ChainRule; Hierarchy Operations, Notations,
+    FunctionLimits, Derivatives, ChainRule; Algebra Module, Convex;
+    Hierarchy Operations, Notations,
     HPropLattice, Subsets; HoTT Basics, Types, Truncations,
     Universes.TruncType.
 
@@ -33,6 +34,7 @@
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedRing OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist MinMax.
+From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Sequences FunctionLimits Derivatives ChainRule.
 From Quince.Optimization Require Import ConvexSet ConvexFunction.
 
@@ -47,12 +49,12 @@ Example issupportedon_at (C : R -> HProp) (f g : R -> R)
   : IsSupportedOn C f g = forall x y, C x -> C y -> f x + g x * (y - x) ≤ f y
   := idpath.
 
-Theorem convex_of_supported (C : R -> HProp) (hC : IsConvexSet C) (f g : R -> R)
+Theorem convex_of_supported (C : R -> HProp) (hC : IsConvex R C) (f g : R -> R)
   (hs : IsSupportedOn C f g)
   : IsConvexOn C f.
 Proof.
   intros x y t cx cy p q.
-  pose proof (hC x y t cx cy p q) as cz.
+  pose proof (convex_real hC x y t cx cy p q) as cz.
   refine (Rle_rewrite_l _ (Rplus_le_compat _ _ _ _
             (Rmult_le_compat_l _ _ _ p (hs _ x cz cx))
             (Rmult_le_compat_l _ _ _ (sub_nonneg_of_le _ _ q) (hs _ y cz cy)))).

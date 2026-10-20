@@ -21,7 +21,7 @@
     Layer: Optimization.
     Dependencies: ConvexVec, Smooth; Analysis Derivatives,
     FrechetDerivative, Gradient; LinearAlgebra DotProduct,
-    EuclideanNorm; Algebra Module, FreeModule; Numbers Linarith; Reals
+    EuclideanNorm; Algebra Module, FreeModule, Convex; Numbers Linarith; Reals
     Axioms, Ring, Order, Inequalities; Hierarchy Operations, Notations,
     Orders, Monoid, Ring, Field, OrderedRing, HPropLattice, Subsets;
     HoTT Basics, Types, ExcludedMiddle, Spaces.Finite.Fin.
@@ -33,7 +33,7 @@ From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Fie
   HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import Module FreeModule.
+From Quince.Algebra Require Import Module FreeModule Convex.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Analysis Require Import Derivatives FrechetDerivative Gradient.
 From Quince.Optimization Require Import ConvexVec Smooth.
@@ -168,7 +168,7 @@ Section GradientDescent.
     : f (gd_iter L g x0 t.+1) - f xs ≤ L / 2 * dot (x0 - xs) (x0 - xs) / INR t.+1.
   Proof.
     exact (gd_rate L hL f g hf
-             (supported_of_convex_vec ⊤ convex_vec_top f hconv g (fun x _ => fst hf x)) x0 xs t).
+             (supported_of_convex_vec ⊤ (convex_top R) f hconv g (fun x _ => fst hf x)) x0 xs t).
   Qed.
 
 End GradientDescent.

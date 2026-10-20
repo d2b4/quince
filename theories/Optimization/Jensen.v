@@ -17,7 +17,7 @@
 
     Layer: Optimization.
     Dependencies: ConvexSet, ConvexFunction; Reals Axioms, Ring, Order,
-    Inequalities, Abs, Sum; Hierarchy Operations, Notations,
+    Inequalities, Abs, Sum; Algebra Module, Convex; Hierarchy Operations, Notations,
     HPropLattice, Subsets; HoTT Basics, Types, Universes.TruncType,
     Spaces.Nat.
 
@@ -26,13 +26,14 @@
 From HoTT Require Import Basics Types Universes.TruncType Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Sum.
+From Quince.Algebra Require Import Module Convex.
 From Quince.Optimization Require Import ConvexSet ConvexFunction.
 
 Local Open Scope hierarchy_scope.
 
 (** * 1. Jensen's inequality *)
 
-Theorem jensen (C : R -> HProp) (hC : IsConvexSet C) (f : R -> R) (hf : IsConvexOn C f)
+Theorem jensen (C : R -> HProp) (hC : IsConvex R C) (f : R -> R) (hf : IsConvexOn C f)
   (n : nat) (w x : nat -> R) (hw : forall i, 0 ≤ w i) (s1 : sum_f_R0 w n = 1)
   (hx : forall i, (i <= n)%nat -> C (x i))
   : f (sum_f_R0 (fun i => w i * x i) n) ≤ sum_f_R0 (fun i => w i * f (x i)) n.
@@ -69,9 +70,9 @@ Corollary jensen_square (n : nat) (w x : nat -> R) (hw : forall i, 0 ≤ w i)
   (s1 : sum_f_R0 w n = 1)
   : (sum_f_R0 (fun i => w i * x i) n) * (sum_f_R0 (fun i => w i * x i) n)
     ≤ sum_f_R0 (fun i => w i * (x i * x i)) n.
-Proof. exact (jensen ⊤ convex_top _ convex_square n w x hw s1 (fun _ _ => tt)). Qed.
+Proof. exact (jensen ⊤ (convex_top R) _ convex_square n w x hw s1 (fun _ _ => tt)). Qed.
 
 Corollary jensen_abs (n : nat) (w x : nat -> R) (hw : forall i, 0 ≤ w i)
   (s1 : sum_f_R0 w n = 1)
   : Rabs (sum_f_R0 (fun i => w i * x i) n) ≤ sum_f_R0 (fun i => w i * Rabs (x i)) n.
-Proof. exact (jensen ⊤ convex_top _ convex_abs n w x hw s1 (fun _ _ => tt)). Qed.
+Proof. exact (jensen ⊤ (convex_top R) _ convex_abs n w x hw s1 (fun _ _ => tt)). Qed.
