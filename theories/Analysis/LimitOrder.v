@@ -1,6 +1,8 @@
 (** Limits and the order: a limit respects a pointwise inequality
     between two sequences, hence against a constant; the squeeze
-    theorem; and the Archimedean limit [/ INR (S n)] tends to zero.
+    theorem, and a sequence whose squares are bounded by one tending to
+    zero tends to zero; and the Archimedean limit [/ INR (S n)] tends to
+    zero.
 
     Original. The statements follow Rocq Stdlib's SeqProp.v and
     Rlimit.v in shape; nothing is copied, the proofs are written
@@ -13,14 +15,14 @@
 
     Layer: Analysis.
     Dependencies: Sequences, Reals Axioms, Ring, Order, Inequalities,
-    Abs, Dist, Archimedean, Hierarchy Operations and Notations, HoTT
+    Abs, AbsTriangle, Dist, Archimedean, Hierarchy Operations and Notations, HoTT
     Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist Archimedean.
+From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist Archimedean.
 From Quince.Analysis Require Import Sequences.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
@@ -62,6 +64,22 @@ Proof.
              (Huv n)).
   - exact (Rle_lt_trans _ _ _ (Hvw n)
              (snd (Rdist_lt_bounds _ _ _ (HN2 n (leq_trans (leq_nat_max_r N1 N2) Hn))))).
+Qed.
+
+(** A sequence whose squares are bounded by one tending to 0 tends to 0. *)
+Lemma sq_le_cv_zero (u v : nat -> R) (h : forall k, u k * u k ≤ v k) (hv : Un_cv v 0)
+  : Un_cv u 0.
+Proof.
+  intros eps heps. refine (Trunc_functor (-1) _ (hv (eps * eps) (Rmult_lt_0_compat _ _ heps heps))).
+  intros [N hN]. exists N. intros k hk. rewrite Rdist_0_r.
+  pose proof (hN k hk) as b. rewrite Rdist_0_r in b.
+  pose proof (Rle_lt_trans _ _ _ (Rle_trans _ _ _ (h k) (Rle_abs (v k))) b) as b'.
+  destruct (Rle_lt_dec eps (Rabs (u k))) as [c | c]; [| exact c].
+  assert (e : Rabs (u k) * Rabs (u k) = u k * u k).
+  { rewrite <- Rabs_mult. exact (Rabs_pos_eq _ (Rle_0_sqr (u k))). }
+  pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ heps) c) as c1.
+  pose proof (Rmult_le_compat_l _ _ _ (Rabs_pos (u k)) c) as c2.
+  rewrite e in c2. destruct (Rlt_not_le _ _ b' (Rle_trans _ _ _ c1 c2)).
 Qed.
 
 (** * 3. The Archimedean limit *)

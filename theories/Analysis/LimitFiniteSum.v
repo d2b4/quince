@@ -4,7 +4,8 @@
     sum over [Fin n], and over any finite type, through an enumeration,
     which exists merely, as a limit is a proposition. A function bounded
     in absolute value by one tending to 0 tends to 0, and so does its
-    absolute value. Example: the sum of
+    absolute value. A sum over a list of converging sequences converges
+    to the sum of the limits. Example: the sum of
     the identity over a two-element list tends to [2 x0].
 
     Original; nothing copied.
@@ -16,7 +17,7 @@
     4. Examples
 
     Layer: Analysis.
-    Dependencies: FunctionLimits, Derivatives; Combinatorics ListSum,
+    Dependencies: Sequences, LimitAlgebra, FunctionLimits, Derivatives; Combinatorics ListSum,
     FiniteSum; Reals Axioms, Ring, Order, Abs, Dist; Hierarchy
     Operations, Notations, Monoid; HoTT Basics, Types, Truncations, Spaces.List,
     Spaces.Finite.
@@ -28,7 +29,7 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Spaces.F
 From Quince.Hierarchy Require Import Operations Notations Monoid.
 From Quince.Reals Require Import Axioms Ring Order Abs Dist.
 From Quince.Combinatorics Require Import ListSum FiniteSum.
-From Quince.Analysis Require Import FunctionLimits Derivatives.
+From Quince.Analysis Require Import Sequences LimitAlgebra FunctionLimits Derivatives.
 Local Open Scope hierarchy_scope.
 
 (** * 1. A squeeze to zero *)
@@ -69,6 +70,17 @@ Proof.
   induction l as [| b l IH].
   - exact (derivable_pt_lim_const 0 x).
   - exact (derivable_pt_lim_plus _ _ x _ _ (h b) IH).
+Qed.
+
+(** For sequences: a sum over a list of sequences each converging on
+    the list converges to the sum of the limits. *)
+Lemma CV_list_sum {B : Type} (l : list B) (u : B -> nat -> R) (L : B -> R)
+  (h : forall b, InList b l -> Un_cv (u b) (L b))
+  : Un_cv (fun n => list_sum (list_map (fun b => u b n) l)) (list_sum (list_map L l)).
+Proof.
+  induction l as [| b l IH].
+  - exact (Un_cv_const 0).
+  - exact (CV_plus _ _ _ _ (h b (inl idpath)) (IH (fun c i => h c (inr i)))).
 Qed.
 
 (** * 3. Sums over [Fin n] and over a finite type *)

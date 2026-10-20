@@ -76,6 +76,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/MDP/BanditLower.v` | 166 | original over `MDP/BanditShare` and `BanditAscent` [68] |
 | `theories/MDP/SoftmaxImprove.v` | 200 | original over `MDP/SoftmaxStep`, `SoftmaxDirection` and `BanditLipschitz` [69] |
 | `theories/MDP/SoftmaxLimits.v` | 157 | original over `MDP/SoftmaxImprove` and `SoftmaxRate` [70] |
+| `theories/MDP/SoftmaxVanish.v` | 237 | original over `MDP/SoftmaxLimits`, `SoftmaxStep` and `Analysis/LimitFiniteSum`, `LimitOrder` [71] |
+| `theories/MDP/SoftmaxScores.v` | 201 | original over `MDP/SoftmaxVanish` and `SoftmaxLimits` [72] |
 
 Notes:
 
@@ -149,3 +151,5 @@ Notes:
 68. (restated: theorem 2 from any start as `δ_T (1 + η (1 - η/2) c² T / |l|) ≤ 1`, with the Łojasiewicz inequality for the optimal set `(π(A⋆) δ)² ≤ |l| G`; theirs `5/(c² t)` at `η = 2/5` for a unique optimal arm; 2026-10-20)
 69. (restated: Agarwal, Kakade, Lee and Mahajan, arXiv 1908.00261v5, lemma C.2 (page 60), the value at every state and every Q-value rising under one step, for `0 ≤ η ≤ 2 (1 - γ)²` where theirs is `η ≤ (1 - γ)² / 5`, by the bandit ascent inequality at each state and contraction coinduction in place of the performance difference lemma; under `ExcludedMiddle`; 2026-10-20)
 70. (restated: the same, lemmas C.3 (page 61) and C.4 (page 62), the limits of the values and Q-values along the iterates at SoftmaxStep's step, and the eventual sign of an advantage with nonzero limit, pair by pair rather than with one time and their `Δ` for all pairs; under `ExcludedMiddle`; 2026-10-20)
+71. (restated: Agarwal, Kakade, Lee and Mahajan, arXiv 1908.00261v5, lemma C.5 (pages 62 and 63): the squared gradient summable through the ascent of SoftmaxStep, so every listed coordinate tends to 0; with `μ(x) > 0` at the one state, not everywhere, the weight of an action with nonzero limit advantage tends to 0 and the actions with limit advantage 0, by an indicator, carry weight tending to 1; under `ExcludedMiddle`; 2026-10-20)
+72. (restated: the same, lemma C.6 (page 63), the score moving strictly with the sign of its limit advantage from some time on, at a state with `μ(x) > 0`, and so bounded below or above; the gradient summing to 0 over the listed actions and the summed score constant, from the proof of lemma C.7 (page 64); under `ExcludedMiddle`; 2026-10-20)
