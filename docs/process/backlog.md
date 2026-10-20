@@ -140,3 +140,17 @@ maintain status columns.
   for the variance of the discounted return. A concentration row for
   Bernstein's inequality, through the sub-exponential moment bound,
   would unblock it.
+- 2026-10-20: `MDP/StochasticPolicy` proves `list_sum_map_add`,
+  `list_sum_map_scal` and `list_sum_map_minus` over `R`, beside
+  `Combinatorics/ListSumMap`'s `list_sum_map_plus` and
+  `list_sum_map_mult_l` for any semiring; and `IsSemiRing R` is a
+  local instance in at least five files (`Sum`, `SquareSums`, `Pmf`,
+  `PmfExpectation`, `AbelSummation`), none global, so
+  `MDP/BanditRanked` passes `Pmf.issemiring_R` by hand to use
+  `list_sum_map_const`. One global instance in `Reals/` and the
+  `ListSumMap` lemmas would remove both. For the review of section 15.
+- 2026-10-20: Policy gradient (b2a) proves the first bound of Mei et
+  al.'s theorem 3 (arXiv 2005.06392v3), not its bound on the sum of
+  the gaps, `min {K √(5T), 5K² log T + 1}`; the logarithmic half needs
+  a harmonic-sum bound by `ln`. The hierarchy's numerals stop at 4, so
+  its statement writes 5 as `4 + 1`.

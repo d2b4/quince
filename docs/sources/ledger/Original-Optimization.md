@@ -54,6 +54,10 @@ Their history is in `Original.md`; the conventions are in
 | `theories/MDP/SoftmaxPolicy.v` | 201 | original over `MDP/PolicyGradient` and `Analysis/ExpDerivative`, `LnDerivative` [46] |
 | `theories/MDP/SoftmaxPartial.v` | 201 | original over `MDP/SoftmaxPolicy` and `BellmanResidual` [47] |
 | `theories/MDP/SoftmaxDomination.v` | 174 | original over `MDP/SoftmaxPartial` and `BellmanResidual` [48] |
+| `theories/MDP/BanditSoftmax.v` | 249 | original over `MDP/SoftmaxPolicy` [49] |
+| `theories/MDP/BanditSmooth.v` | 165 | original over `MDP/BanditSoftmax` and `Optimization/SecondDerivative`, `ConvexTangent` [50] |
+| `theories/MDP/BanditAscent.v` | 223 | original over `MDP/BanditSmooth` [51] |
+| `theories/MDP/BanditRanked.v` | 187 | original over `MDP/BanditAscent` [52] |
 
 Notes:
 
@@ -105,3 +109,7 @@ Notes:
 46. (softmax weights on a nonempty support, their derivative along `θ + v d` through `1 / Z = exp (- ln Z)`, and the policy gradient in advantage form; 2026-10-20; following Agarwal, Kakade, Lee and Mahajan (2021) and Mei et al. (2020), nothing copied)
 47. (the derivative of `V_θ(μ)` in the single score `θ(x, σ x)` by the softmax policy gradient, factored as the weight of `σ x`, the advantage and the discounted visits to `x` from `μ`; a listed term at most the sum; a discounted expectation at least its start; 2026-10-20; following Mei, Xiao, Szepesvári and Schuurmans (2020), lemma 8; nothing copied)
 48. (gradient domination, the non-uniform Łojasiewicz inequality in ℓ1 form: `V^σ(μ) - V_θ(μ) ≤ Σ_x |g_x| / ((1 - γ) μ(x) π_θ(σ x | x))` for any deterministic `σ` on listed actions and `μ > 0`, and its uniform corollary; 2026-10-20; following Mei et al. (2020), lemma 8, and Agarwal, Kakade, Lee and Mahajan (2021), lemma 4.1; nothing copied)
+49. (the softmax bandit as `SoftmaxPolicy` with one state, `Unit`, and discount 0; means and covariances against the weights; the expected reward's first and second derivatives along `θ + v d`, `Cov(d, r)` and `E((d - E d)² (r - V))`; 2026-10-20; following Mei, Xiao, Szepesvári and Schuurmans, arXiv 2005.06392v3, section 3.2.1, equation (10))
+50. (restated: the ascent half of Mei et al.'s lemma 2 only, with the constant 1 for their 5/2, from the second derivative at least `- Σ d²` for rewards in `[0, 1]` and the tangent of a convex function, under `ExcludedMiddle` and `Funext`; their proof bounds the Hessian's spectral norm; 2026-10-20)
+51. (update 1, its one-step ascent `c Σ g²` with `c = η (1 - η/2)` for `0 ≤ η ≤ 2`, the non-uniform Łojasiewicz inequality squared and without a unique optimal arm, a rate for `δ_{s+1} ≤ δ_s - a δ_s²`, and the pseudo-rate of lemma 4 (first bound) for a lower bound `m` on `π_s(a⋆)`; 2026-10-20; Mei et al., update 1 and lemmas 3 and 4)
+52. (restated: theorem 3 for start scores ranking an optimal arm first, uniform scores included, by an invariant in place of their proposition 2, for any `0 ≤ η ≤ 2` as `δ_T (K² + c T) ≤ K²`, and at `η = 2/5` as `δ_T (T + 1) ≤ 5 K²`; the sum bound of theorem 3 not proved; 2026-10-20)

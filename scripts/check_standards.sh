@@ -113,7 +113,7 @@ declare -A LAYER_IMPORTS=(
     [Probability]="Combinatorics Reals Analysis Topology Measure"
     [Statistics]="Combinatorics Reals Analysis Algebra LinearAlgebra Probability"
     [Optimization]="Reals Analysis Algebra LinearAlgebra Topology Measure Probability"
-    [MDP]="Combinatorics Reals Analysis LinearAlgebra Topology Measure Probability"
+    [MDP]="Combinatorics Reals Analysis LinearAlgebra Topology Measure Probability Optimization"
     [Tensor]="Combinatorics Reals Analysis Algebra LinearAlgebra"
 )
 # A layer that may import Analysis may also import Numbers/Linarith, and

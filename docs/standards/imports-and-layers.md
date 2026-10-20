@@ -53,7 +53,7 @@ except `StatsBook/`.
 | `Probability/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Topology/`, `Measure/`, `Probability/` |
 | `Statistics/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Probability/`, `Statistics/` |
 | `Optimization/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Optimization/` |
-| `MDP/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `MDP/` |
+| `MDP/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Optimization/`, `MDP/` |
 | `Tensor/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Tensor/` |
 | `Experiments/` | anything; nothing imports `Experiments/` |
 
@@ -95,6 +95,13 @@ polynomials, can state compactness and continuity on a metric space.
 2026-10-20), and so `Topology/`, which both import, so that stochastic
 gradient descent can take expectations of its random iterates over a
 probability space. None of the three imports `Optimization/`, so this
+makes no cycle.
+
+`MDP/` may import `Optimization/` (since 2026-10-20) so that policy
+gradient methods use section 14's convexity and second-derivative
+tests and its gradient descent rates. Everything `Optimization/`
+imports was already below `MDP/` (`Algebra/` through
+`LinearAlgebra/`), and `Optimization/` imports no `MDP/`, so this
 makes no cycle.
 
 `Analysis/`, and every layer that may import `Analysis/` (`Topology/`,
