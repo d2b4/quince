@@ -728,3 +728,47 @@ of `Measure/` and five of `Optimization/` that used them use
 unchanged.
 
 None is open from the review of section 6.
+
+Open from the review of section 7 (2026-10-20), in the order the
+process takes them:
+
+1. Equalizers and pullbacks that need not commute.
+   `Categories/Equalizer`'s `IsEqualizer f g e` asks only that every `h`
+   with `h · f = h · g` factor uniquely through `e`, not that
+   `e · f = e · g`, and `IsPullback f g p1 p2` likewise omits
+   `p1 · f = p2 · g`; UniMath's `isEqualizer` and `isPullback` take the
+   commuting square as an argument. So in sets the identity of the
+   one-point set is an "equalizer" of the two distinct points of `Bool`
+   (only the empty set maps into where they agree), and nothing about
+   an equalizer can be proved from the definition. The header promises
+   `e f = e g`. The only use outside the file is
+   `AbelianPullback`'s `ispullback_pb`, which has `pb_comm` at hand.
+   Fix: make each a pair of the commuting equation and the universal
+   property, as `Kernel`'s `IsKernel` is, and give the two `hset`
+   lemmas and `ispullback_pb` their first components.
+2. Duals proved twice where the opposite gives them by definition.
+   `IsInitial i` is `IsTerminal (C := opposite C) i`, `IsEpi f` is
+   `IsMonic (C := opposite C) f` (`MonicEpi`'s `ismonic_opposite` states
+   the converse by `idpath`), and `Cokernel`'s `IsCokernel Z f` is
+   `Kernel`'s `IsKernel` in the opposite at `Additive`'s `opposite_zero Z`,
+   as `Abelian`'s `opposite_kernel` builds by `coker_is` alone. Yet
+   `Terminal` proves `ishprop_isinitial` and `iso_initial`, `MonicEpi`
+   proves `isepi_id`, `isepi_comp`, `isepi_cancel` and `isepi_iso`, and
+   `Cokernel` proves `coker_beta`, `coker_unique`, `coker_vanish`,
+   `isepi_coker_arrow`, `coker_out_arrow`, `coker_out_comp` and
+   `iso_cokernel`, each by repeating its dual's proof. `Abelian`,
+   `AbelianKernel`, `Exact` and the four and five lemmas build on them.
+   Fix: an isomorphism of the opposite is one of `C` read backwards (a
+   definition in `Iso`); move `opposite_zero` to `ZeroObject` and
+   `opposite_kernel` and `opposite_cokernel` to `Cokernel`; prove each
+   dual lemma in one line from the other at the opposite, with names and
+   statements unchanged.
+3. `Categories/Coreflection` repeating `Reflection`. `IsCoreflection F
+   eps` is `IsReflection (functor_opp F) eps` by definition, since
+   `Functor`'s `functor_opp` keeps `fmor`. `coref_beta`,
+   `coref_unique`, `coref_map_arrow`, `coref_map_natural` and
+   `iso_coreflection` repeat the proofs of `refl_beta`, `refl_unique`,
+   `refl_map_arrow`, `refl_map_natural` and `iso_reflection`. Fix: derive
+   the five from `Reflection`'s at `functor_opp F`, using finding 2's
+   isomorphisms of the opposite; the adjunction half of the file, which
+   would need adjunctions of the opposite, stays.
