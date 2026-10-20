@@ -100,8 +100,7 @@ Section Ranked.
               (fun _ => bandit_pi l (bandit_iter l r η θ1 t) astar)
               (fun b i => bandit_pi_le _ b (bandit_iter_ranks t b i)))).
     refine (list_sum_map_const (A := R) _ l @ _).
-    - exact Pmf.issemiring_R.
-    - unfold K. rewrite INR_of_nat. reflexivity.
+    unfold K. rewrite INR_of_nat. reflexivity.
   Qed.
 
   Lemma bandit_arms_ge_one : 1 ≤ K.

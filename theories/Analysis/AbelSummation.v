@@ -33,8 +33,6 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences CauchyComplete AbsoluteSeries ProductBounds.
 Local Open Scope hierarchy_scope.
 
-#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
-
 (** * 1. Summation by parts *)
 
 Lemma sum_by_parts (d w : nat -> R) (n : nat)

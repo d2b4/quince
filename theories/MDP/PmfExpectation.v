@@ -46,8 +46,6 @@ From Quince.MDP Require Import Pmf PmfFunctor.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
-
 (** * 1. Expectation over outcome lists *)
 
 Definition outcome_expect {A : Type} (l : list (R * A)) (f : A -> R) : R

@@ -36,8 +36,6 @@ From Quince.MDP Require Import Pmf PmfExpectation.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
-
 (** * 1. Positions of a list *)
 
 Fixpoint list_at {X : Type} (l : list X) : Fin (length l) -> X

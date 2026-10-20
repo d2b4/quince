@@ -27,8 +27,6 @@ From Quince.Analysis Require Import Sequences SquareSums GeometricIndices.
 
 Local Open Scope hierarchy_scope.
 
-#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
-
 (** Past [n = j], consecutive indices differ by a factor at most [γ]. *)
 Lemma index_step_le (j n : nat) (hn : (j <= n)%nat)
   : INR (index j (S n)) ≤ (1 + 2 * / INR (S j)) * INR (index j n).

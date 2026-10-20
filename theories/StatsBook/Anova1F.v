@@ -21,8 +21,6 @@ From Quince.StatsBook Require Import StatsLibList.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
-
 (** Each group's sum of squares about a constant decomposes about its
     mean. *)
 Lemma list_sum_sse_shift (groups : list (list R)) (c : R)

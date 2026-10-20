@@ -26,7 +26,6 @@ From Quince.Reals Require Import Axioms Ring Order Inequalities Sum Pow.
 From Quince.StatsBook Require Import StatsLibPMF.
 Local Open Scope hierarchy_scope.
 
-#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
 #[local] Instance iscommutativemonoid_mult_R : IsCommutativeMonoid (A := R) mult one
   := iscommutativemonoid_mult_iscommutativering.
 

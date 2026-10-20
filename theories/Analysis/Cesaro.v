@@ -24,8 +24,6 @@ From Quince.Analysis Require Import Sequences SquareSums AbsoluteSeries.
 
 Local Open Scope hierarchy_scope.
 
-#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
-
 (** The average of the first [n + 1] terms. *)
 Definition average (u : nat -> R) (n : nat) : R := sum_range u (S n) * / INR (S n).
 

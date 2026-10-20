@@ -41,8 +41,6 @@ Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
-#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
-
 Section VarianceSum.
 
   Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}

@@ -51,8 +51,6 @@ From Quince.Optimization Require Import ConvexVec Smooth GradientDescentLinear S
 Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance measurable_R.
-#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
-
 (** * 1. Almost-sure convergence *)
 
 Section AlmostSure.

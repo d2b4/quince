@@ -42,8 +42,6 @@ From Quince.MDP Require Import Pmf PmfExpectation PmfSelect StationaryNorm Finit
 Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance measurable_R.
-#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
-
 Section StepNoise.
 
   Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Finite X} (t : X -> Pmf X).

@@ -45,8 +45,6 @@ Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
-#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
-
 (** The centred sum [Σ_{k < n} (f k - E f k)]. *)
 Definition centred_sum `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
   (P : (X -> HProp) -> R) (f : nat -> X -> R) (n : nat) (x : X) : R

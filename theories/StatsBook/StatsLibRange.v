@@ -21,8 +21,6 @@ From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean.
 From Quince.StatsBook Require Import StatsLibList.
 Local Open Scope hierarchy_scope.
 
-#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
-
 (** * 1. The mean and the sum of squared errors of a range *)
 
 (** The first [n] values of [f], as a list; the statistics of a range

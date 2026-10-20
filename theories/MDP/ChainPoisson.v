@@ -44,8 +44,6 @@ From Quince.MDP Require Import Pmf PmfExpectation PmfSeries StationaryNorm Chain
 
 Local Open Scope hierarchy_scope.
 
-#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
-
 (** * 1. The solution and the Poisson equation *)
 
 Section Solution.

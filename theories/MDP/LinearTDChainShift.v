@@ -52,8 +52,6 @@ From Quince.MDP Require Import Pmf StationaryNorm ChainMixing LinearTDMean Finit
 Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance measurable_R.
-#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
-
 Section ChainShift.
 
   Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Finite X} (t : X -> Pmf X) {m : nat} {δ : R}

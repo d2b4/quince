@@ -504,20 +504,16 @@ inequality lemmas of `Analysis/` are now one call of it.
 Open from the review of section 15 (2026-10-20), in the order the
 process takes them:
 
-1. `IsSemiRing R` is a local instance, `issemiring_R :=
-   issemiring_isring`, in 39 files across `Reals/`, `Analysis/`,
-   `Probability/`, `StatsBook/`, `Optimization/` and `MDP/`, none
-   global, and `MDP/StochasticPolicy` proves `list_sum_map_add`,
+1. `MDP/StochasticPolicy` proves `list_sum_map_add`,
    `list_sum_map_scal` and `list_sum_map_minus` over `R` beside
    `Combinatorics/ListSumMap`'s `list_sum_map_plus` and
-   `list_sum_map_mult_l` for any semiring, so `MDP/BanditLists` and
-   `BanditRanked` pass the instance by hand (recorded in the backlog on
-   2026-10-20 for this review). One global instance in `Reals/` would
-   remove the copies and let the `R` lemmas be the semiring ones; every
-   later file that sums over a list builds on them. Fix: declare the
-   instance once in `Reals/`, check that no file's typeclass search
-   slows, and delete the local copies; the `StochasticPolicy` lemmas
-   become the `ListSumMap` ones in a later batch if the first is large.
+   `list_sum_map_mult_l` for any semiring, which apply to `R` now that
+   `Reals/Axioms` declares `IsSemiRing R` once; `MDP/BanditLists` and
+   `BanditRanked` still pass that instance by hand. One name per fact;
+   every later file that sums over a list builds on them. Fix: use the
+   `ListSumMap` lemmas at the call sites (about 60 uses in 25 files,
+   with the arguments in another order), delete the three, and let
+   search find the instance in the two bandit files.
 2. 44 of section 15's rows run past about 500 characters (506 to 903).
    Each repeats statements that the files' headers already give.
    Shortening them keeps the table readable; nothing builds on the

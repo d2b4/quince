@@ -43,8 +43,6 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp ExpDerivative Sequences Series InfiniteProduct.
 Local Open Scope hierarchy_scope.
 
-#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
-
 (** * 1. Divergence to infinity *)
 
 Definition cv_infty (u : nat -> R) : Type

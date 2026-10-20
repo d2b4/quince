@@ -28,8 +28,6 @@ From Quince.Analysis Require Import SquareSums.
 
 Local Open Scope hierarchy_scope.
 
-#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
-
 (** * 1. Telescoping over an up-closed set *)
 
 Lemma upset_telescope (Q : nat -> Type) (dQ : forall n, Decidable (Q n))

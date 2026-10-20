@@ -52,8 +52,6 @@ From Quince.Analysis Require Import Exp Ln Sequences LimitAlgebra LimitOrder Ser
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
-#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
-
 (** * 1. The harmonic series *)
 
 Lemma ln_succ_step (n : nat) : ln (INR (S (S n))) - ln (INR (S n)) ≤ / INR (S n).

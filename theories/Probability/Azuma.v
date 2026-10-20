@@ -46,8 +46,6 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Ma
 Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance measurable_R.
-#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
-
 Section Azuma.
 
   Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}

@@ -22,8 +22,6 @@ From Quince.StatsBook Require Import StatsLibList.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
-
 (** The variance of a linear combination of independent observations of
     variance sigma^2. *)
 Definition variance_of_linear_comb (weights : list R) (sigma2 : R) : R

@@ -43,8 +43,6 @@ From Quince.Analysis Require Import Exp Sequences LimitAlgebra LimitOrder Series
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
-#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
-
 (** * 1. Dividing by the products *)
 
 Section Divide.

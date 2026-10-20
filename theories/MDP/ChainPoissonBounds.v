@@ -42,8 +42,6 @@ From Quince.MDP Require Import Pmf PmfExpectation StationaryNorm ChainMixing.
 
 Local Open Scope hierarchy_scope.
 
-#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
-
 (** * 1. Partial sums and their bound *)
 
 (** [Σ_{n<N} (Pⁿ g) s]. *)

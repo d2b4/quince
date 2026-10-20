@@ -55,8 +55,6 @@ From Quince.MDP Require Import Pmf PmfExpectation PmfSelect StationaryNorm Linea
 Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance measurable_R.
-#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
-
 Section Converge.
 
   Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Finite X} (r : X -> R) (γ : R) {n : nat}

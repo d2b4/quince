@@ -19,8 +19,6 @@ From Quince.Reals Require Import Axioms Ring Order.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
-
 (** The joint probabilities P(B|A_j) P(A_j); unequal lengths truncate. *)
 Definition joints (likelihoods priors : list R) : list R
   := list_map2 mult (fun _ => nil) (fun _ => nil) likelihoods priors.

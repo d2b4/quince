@@ -61,8 +61,6 @@ Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
-#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
-
 Section SampleComplexity.
 
   Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {Ω : Type} `{IsSigmaAlgebra Ω}

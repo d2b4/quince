@@ -23,8 +23,6 @@ From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean.
 From Quince.StatsBook Require Import StatsLibRange Anova2Means.
 Local Open Scope hierarchy_scope.
 
-#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
-
 (** * 1. Deviations and sums of squares *)
 
 Section TwoWaySS.

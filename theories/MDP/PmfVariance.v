@@ -37,8 +37,6 @@ From Quince.MDP Require Import Pmf PmfExpectation PmfSeries.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
-
 (** * 1. Variance *)
 
 Definition pmf_variance {A : Type} (p : Pmf A) (f : A -> R) : R

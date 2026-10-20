@@ -51,8 +51,6 @@ From Quince.MDP Require Import Pmf PmfExpectation Mdp.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
-
 Section FiniteHorizon.
 
   Context {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)

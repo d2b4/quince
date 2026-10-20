@@ -38,8 +38,6 @@ From Quince.Reals Require Import Axioms Ring Order Inequalities.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
-
 (** * 1. Weighted outcome lists *)
 
 Definition weight_sum {A : Type} (l : list (R * A)) : R := list_sum (list_map fst l).

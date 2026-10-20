@@ -51,8 +51,7 @@ Section Lists.
     : list_sum (list_map (fun _ => c) l) = INR (length l) * c.
   Proof.
     refine (list_sum_map_const (A := R) _ l @ _).
-    - exact Pmf.issemiring_R.
-    - rewrite INR_of_nat. reflexivity.
+    rewrite INR_of_nat. reflexivity.
   Qed.
 
   (** A listed term of a sum non-negative on the list is at most the

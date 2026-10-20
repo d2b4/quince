@@ -26,8 +26,6 @@ From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Ord
 From Quince.Reals Require Import Axioms.
 Local Open Scope hierarchy_scope.
 
-#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
-
 (** * 1. The sum and its recursion *)
 
 Definition sum_f_R0 (f : nat -> R) (N : nat) : R := sum_range f (S N).
