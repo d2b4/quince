@@ -630,3 +630,90 @@ Fixed on 2026-10-20, from the review of section 5:
 `derive_increasing_interv`; the file has 234 lines.
 
 None is open from the review of section 5.
+
+Open from the review of section 6 (2026-10-20), in the order the
+process takes them:
+
+1. Section 6's rows lag its files. Row "Conditional expectation (b3)"
+   says scaling and the bounded pull-out law are not yet proved;
+   `Measure/CondExpPosFactor` proves both (`cond_exp_pos_factor`, for any
+   `G`-measurable factor, and `cond_exp_pos_scale`). No row of section 6
+   names `CondExpPosFactor`, `CondExpRealFactor`, `CondExpPosL2` or
+   `Probability/CondExpIndependent`, which sections 14 and 15 build on.
+   The backlog's `HasTrChoice 0 nat` line waits for "section 6's
+   conditional expectation", which has landed, and lists four of the
+   nine files taking the hypothesis. Fix: reword (b3), add a row (b5) for
+   the four files, and restate the backlog line with its full file list.
+2. Indicator algebra proved in several files. `rind A x * rind B x =
+   rind (A ⊓ B) x` is `Probability/IndependentSimple`'s and
+   `CondExpIndependent`'s `rind_meet` and `MDP/LinearTDNoise`'s
+   `rind_meet_mult`; `rind A x * rind A x = rind A x` is
+   `Probability/BelowLevel`'s and `Measure/CondExpSets`' `rind_square` and
+   `Optimization/StochasticSets`' `rind_mult_self`; `Rabs (rind A x) ≤ 1`
+   is `BelowLevel`'s `rind_abs` and `MDP/ChainStepNoise`'s `rind_abs_le`,
+   beside `IndependentSimple`'s `rind_le_one`. `StoppedProcess`,
+   `UpcrossingStates` and `Truncation` import `IndependentSimple` only for
+   these. Fix: state the four once in `Measure/IndicatorReal`, which has
+   `rind_in`, `rind_out` and `rind_nonneg`, delete the copies, and drop
+   the three imports, so the martingale files stop depending on an
+   independence file.
+3. Lemmas of `Probability/` proved twice. `MarkovIntegral`'s
+   `integrable_bounded` is `LebesgueExpectation`'s, which it imports (17
+   uses in 11 files); `StrongLaw`'s `prob_join_le` is
+   `ProbabilityMeasure`'s; `measurable_sum_range` is proved in both
+   `Hoeffding` and `StrongLawBounds`; `MartingaleConvergence`'s
+   `of_real_finite` is `LebesgueExpectation`'s `of_real_ne_infty`, a fact
+   about the extended reals that five `MDP/` files import from
+   `Probability/`. Fix: delete the first three copies, keep one
+   `measurable_sum_range` in `Probability/` (`Measure/MeasurableReal` is
+   over the line guideline), and move `of_real_ne_infty` to
+   `Measure/ExtendedReal`, with `of_real_finite` its uses renamed.
+4. Real inequalities proved in several layers. `Rabs (a * b) ≤ a * a +
+   b * b` is `Measure/L2Inner`'s and `Probability/VarianceSum`'s
+   `abs_mult_le_squares` and `Optimization/StochasticUnbiased`'s
+   `Rabs_mult_le_squares`; `Probability/Markov`'s `sqr_le_of_abs` is
+   `StrongLawBounds`' `square_ge`; `INR (n + m) = INR n + INR m` is
+   `StatsBook/StatsLibBin`'s `INR_plus`, `Analysis/ExpBinomial`'s
+   `INR_add` and `Analysis/SquareSums`' `INR_add_nat`. Fix: state each
+   once in `Reals/` (`Inequalities` and `Axioms`' neighbourhood of
+   `INR_of_nat`) and delete the copies; about ten files change.
+5. `Probability/MartingaleDifference`'s `orthogonal_of_sets` (for `D` in
+   `L²` and a bounded `W`) is a special case of
+   `Measure/CondExpRealFactor`'s `integral_factor_of_sets` (any integrable
+   `D`, any `G`-measurable `W`), and its `measurable_of_sub` is
+   `Measure/CondExpPos`' at `R`. `Probability/Azuma` builds on it. Fix:
+   prove `orthogonal_of_sets` from `integral_factor_of_sets` and delete
+   the local `measurable_of_sub`.
+6. `StatsBook/` re-proves order lemmas of `Reals/Inequalities` and
+   `Hierarchy/OrderedSquares` because it does not import them: eight
+   helpers in `BernVarrange`, three in `BoolIneq`, two in `CorrRange`,
+   one in `VarNonneg` (`Ropp_0_lt`, `Ropp_lt_0`, `Ropp_le_0`, `Rlt_0_2`,
+   `Rlt_not_le` by the same names; `Rsqr_nonneg` is `Rle_0_sqr`,
+   `Rle_minus_nonneg` is `sub_nonneg_of_le`). `StatsBook`'s
+   `Rle_sub_nonneg` (`0 ≤ y -> a - y ≤ a`) has the name
+   `Optimization/ConvexSet` gives to `a ≤ b -> 0 ≤ b - a`. Fix: import
+   the two files, delete the helpers and rename `Rle_sub_nonneg`.
+7. `StatsBook/` states one thing twice. Definitions: `variance` in
+   `VarMean` and `StatsLibCov`, `bayes_factor` in `BfTrans` and `LbfDer`,
+   `cond_prob` (`BayesRule`) and `cond_prob_ind` (`ProbInd`), `rsq`
+   (`FstatRsq`) and `rsq_rss` (`RsqResvar`), and `BernVarrange`'s
+   definition `bern_var` beside `BernVar`'s theorem of that name.
+   Theorems: `ProbExh`'s `prob_exh_2` and `ProbExh2`'s `prob_exh2`, the
+   pairs `CmiJcde`/`DmiJce`, `CmiMcde`/`DmiMce`, `CmiMjde`/`DmiMje`,
+   `MomcentSecond`'s `momcent2` and `VarMean`'s `var_centered`, and
+   `BinMean`'s `bin_mean_np` and `BinVar`'s `bin_var_np1p` beside
+   `StatsLibBin`'s `bin_mean` and `bin_var`. Fix: one shared definition
+   each in a `StatsLib` file, and the second file of each pair (one
+   StatProofBook page each, kept) proving its statement in one line from
+   the first, as its ledger row then says.
+8. `StatsBook/StatsLibRange` restates `StatsLibList` over index ranges:
+   `range_mean` and `range_sse` mirror `mean` and `sse`, and four lemmas
+   pair up with the same proofs (`range_sse_decomp_mean` and
+   `sse_decomp_mean` among them); `sum_range2_swap` is
+   `Hierarchy/RangeSum`'s `fold_range_swap`. `Anova2Pss` and
+   `Anova2Means` use them. Fix: define the range forms through
+   `Combinatorics/ListSum`'s `fold_range_list` and derive the four lemmas.
+9. `StatsBook/` ends 79 proofs in `Defined`, most of them proofs of
+   propositions, against the proof standard's `Qed` for propositions
+   (`BernVarrange` has nine). Fix: change them to `Qed` where nothing
+   computes with the proof.
