@@ -48,29 +48,28 @@ Section HPropLattice.
 
   Context `{Univalence}.
 
-  (** A biimplication between propositions is a path. *)
-  Local Definition path_iff {P Q : HProp} (f : P -> Q) (g : Q -> P)
-    : P = Q := path_hprop (equiv_iff_hprop f g).
-
   (** * 2. The lattice laws *)
+
+  (** Each law is a biimplication, so a path by the kernel's
+      [path_iff_hprop]. *)
 
   Lemma hprop_and_assoc (P Q R : HProp)
     : hprop_and P (hprop_and Q R) = hprop_and (hprop_and P Q) R.
   Proof.
-    apply path_iff.
+    apply path_iff_hprop.
     - intros [p [q r]]. exact ((p, q), r).
     - intros [[p q] r]. exact (p, (q, r)).
   Qed.
 
   Lemma hprop_and_comm (P Q : HProp) : hprop_and P Q = hprop_and Q P.
   Proof.
-    apply path_iff; intros [p q]; exact (q, p).
+    apply path_iff_hprop; intros [p q]; exact (q, p).
   Qed.
 
   Lemma hprop_or_assoc (P Q R : HProp)
     : hprop_or P (hprop_or Q R) = hprop_or (hprop_or P Q) R.
   Proof.
-    apply path_iff.
+    apply path_iff_hprop.
     - intro x. strip_truncations. destruct x as [p | x].
       + exact (tr (inl (tr (inl p)))).
       + strip_truncations. destruct x as [q | r].
@@ -85,7 +84,7 @@ Section HPropLattice.
 
   Lemma hprop_or_comm (P Q : HProp) : hprop_or P Q = hprop_or Q P.
   Proof.
-    apply path_iff; intro x; strip_truncations; destruct x as [p | q].
+    apply path_iff_hprop; intro x; strip_truncations; destruct x as [p | q].
     - exact (tr (inr p)).
     - exact (tr (inl q)).
     - exact (tr (inr p)).
@@ -94,14 +93,14 @@ Section HPropLattice.
 
   Lemma hprop_and_absorb (P Q : HProp) : hprop_and P (hprop_or P Q) = P.
   Proof.
-    apply path_iff.
+    apply path_iff_hprop.
     - exact fst.
     - intro p. exact (p, tr (inl p)).
   Qed.
 
   Lemma hprop_or_absorb (P Q : HProp) : hprop_or P (hprop_and P Q) = P.
   Proof.
-    apply path_iff.
+    apply path_iff_hprop.
     - intro x. strip_truncations. destruct x as [p | [p q]]; exact p.
     - intro p. exact (tr (inl p)).
   Qed.
@@ -115,7 +114,7 @@ Section HPropLattice.
 
   Lemma hprop_or_empty (P : HProp) : hprop_or (Build_HProp Empty) P = P.
   Proof.
-    apply path_iff.
+    apply path_iff_hprop.
     - intro x. strip_truncations. destruct x as [e | p].
       + elim e.
       + exact p.
@@ -124,7 +123,7 @@ Section HPropLattice.
 
   Lemma hprop_and_unit (P : HProp) : hprop_and (Build_HProp Unit) P = P.
   Proof.
-    apply path_iff.
+    apply path_iff_hprop.
     - exact snd.
     - intro p. exact (tt, p).
   Qed.

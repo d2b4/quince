@@ -116,17 +116,14 @@ Section HPropCompleteLattice.
 
   Context `{Univalence}.
 
-  Local Definition path_iff {P Q : HProp} (f : P -> Q) (g : Q -> P)
-    : P = Q := path_hprop (equiv_iff_hprop f g).
-
   Global Instance iscompletelattice_hprop : IsCompleteLattice HProp.
   Proof.
     constructor.
     - exact _.
-    - intros I f i. apply path_iff.
+    - intros I f i. apply path_iff_hprop.
       + exact fst.
       + intro p. exact (p, tr (i; p)).
-    - intros I f y h. apply path_iff.
+    - intros I f y h. apply path_iff_hprop.
       + exact fst.
       + intro s. refine (s, _). strip_truncations. destruct s as [i p].
         exact (snd (transport (fun P : HProp => P) (h i)^ p)).

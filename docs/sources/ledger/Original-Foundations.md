@@ -66,7 +66,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Numbers/LinearConstraint.v` | 117 | original [41] |
 | `theories/Numbers/FourierMotzkin.v` | 218 | original [42] |
 | `theories/Numbers/RationalsReduce.v` | 89 | original [43] |
-| `theories/Numbers/LinarithSound.v` | 139 | original [44] |
+| `theories/Numbers/LinarithSound.v` | 133 | original [44] |
 | `theories/Numbers/Linarith.v` | 190 | original [45] |
 | `theories/Numbers/LinarithTests.v` | 131 | original [46] |
 | `theories/Experiments/SpecEquiv.v` | 188 | original |
@@ -103,7 +103,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/NumberTheory/IntModCRT.v` | 105 | original [65] |
 | `theories/Combinatorics/FinInjective.v` | 147 | original over the kernel's `fin_transpose_last_with` and `unfunctor_sum_l`; statement shape from [66] |
 | `theories/Hierarchy/Subsets.v` | 130 | original over `HPropLattice` and `CompleteLattice` [67] |
-| `theories/Hierarchy/DecField.v` | 123 | original over `Hierarchy/Field` [68] |
+| `theories/Hierarchy/DecField.v` | 117 | original over `Hierarchy/Field` [68] |
 
 Notes:
 

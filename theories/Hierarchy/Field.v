@@ -77,19 +77,18 @@ Section DecidableField.
     `{!IsDecField A} `{DecidablePaths A}.
 
   (** A product is zero only if a factor is: multiply by the inverse
-      of a nonzero factor. *)
-  Lemma decfield_zero_product (x y : A) (p : x * y = 0) : merely ((x = 0) + (y = 0)).
+      of a nonzero factor. The sum says which; Field.v's integral
+      domain needs only its truncation. *)
+  Lemma decfield_zero_product_dec (x y : A) (p : x * y = 0) : (x = 0) + (y = 0).
   Proof.
-    destruct (dec (x = 0)) as [e | ne].
-    - exact (tr (inl e)).
-    - apply tr. right.
-      refine ((monoid_unit_l (op := mult) (unit := one) y)^ @ _).
-      refine (ap (fun w => w * y) (decfield_mult_inv x ne)^ @ _).
-      refine (ap (fun w => w * y) (cring_mult_comm x (/ x)) @ _).
-      refine ((sg_assoc _ _ _)^ @ _).
-      refine (ap (mult (/ x)) p @ _).
-      exact (ring_mult_0_r (/ x)).
-  Qed.
+    destruct (dec (x = 0)) as [e | ne]; [exact (inl e) | right].
+    refine ((monoid_unit_l (op := mult) (unit := one) y)^ @ _).
+    refine (ap (fun w => w * y) (cring_mult_comm (/ x) x @ decfield_mult_inv x ne)^ @ _).
+    exact ((sg_assoc (op := mult) _ _ _)^ @ ap (mult (/ x)) p @ ring_mult_0_r (/ x)).
+  Defined.
+
+  Lemma decfield_zero_product (x y : A) (p : x * y = 0) : merely ((x = 0) + (y = 0)).
+  Proof. exact (tr (decfield_zero_product_dec x y p)). Qed.
 
   Definition isintegraldomain_isdecfield : IsIntegralDomain A
     := Build_IsIntegralDomain A _ _ _ _ _ _ decfield_nontrivial decfield_zero_product.

@@ -2,9 +2,10 @@
     two-sided inverse, the only one: any [z] with [z y = 1] is [/ y].
     So the inverse of a nonzero element is nonzero and inverting twice
     gives it back, and [u (b / u) = b] with [b / u] the only solution
-    of [u x = b]. With decidable paths, a product is zero only if a
-    factor is, and the elements equal to their own inverse, those with
-    [y y = 1], are [1] and [-1], since [(y + 1)(y - 1) = 0]. None of
+    of [u x = b]. With decidable paths, the elements equal to their own
+    inverse, those with [y y = 1], are [1] and [-1], since
+    [(y + 1)(y - 1) = 0] and a product is zero only if a factor is
+    (Field.v's [decfield_zero_product_dec]). None of
     this needs [Funext], which the passage to [IsField] through the
     apartness [x <> y] in Field.v does.
 
@@ -15,7 +16,7 @@
 
     Contents:
     1. Inverses
-    2. Zero products and the square roots of one
+    2. The square roots of one
     3. Examples
 
     Layer: Hierarchy.
@@ -79,16 +80,9 @@ Section DecFieldInverse.
     exact ((ring_neg_neg one)^ @ ap neg z @ group_inv_unit (op := plus)).
   Qed.
 
-  (** * 2. Zero products and the square roots of one *)
+  (** * 2. The square roots of one *)
 
   Context `{DecidablePaths A}.
-
-  Lemma decfield_zero_product_dec (x y : A) (p : x * y = 0) : (x = 0) + (y = 0).
-  Proof.
-    destruct (dec (x = 0)) as [a | nx]; [exact (inl a) | right].
-    refine ((monoid_unit_l (op := mult) y)^ @ ap (fun w => w * y) (decfield_inv_l x nx)^ @ _).
-    exact ((sg_assoc (op := mult) _ _ _)^ @ ap (mult (/ x)) p @ ring_mult_0_r _).
-  Defined.
 
   Lemma decfield_square_one (y : A) (e : y * y = 1) : (y = 1) + (y = - one).
   Proof.

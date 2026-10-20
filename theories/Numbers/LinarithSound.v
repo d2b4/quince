@@ -18,14 +18,14 @@
     Layer: Numbers.
     Dependencies: Rationals, OfQ, LinearForm, LinearTerm,
     LinearConstraint, FourierMotzkin, Hierarchy Operations, Notations,
-    Orders, Monoid, Ring, Field, OrderedRing, OrderedField, HoTT
-    Basics, Types, Spaces.List.
+    Orders, Monoid, Ring, Field, OrderedRing, OrderedField,
+    OrderedSquares, HoTT Basics, Types, Spaces.List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.List.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field.
-From Quince.Hierarchy Require Import OrderedRing OrderedField.
+From Quince.Hierarchy Require Import OrderedRing OrderedField OrderedSquares.
 From Quince.Numbers Require Import Rationals OfQ LinearForm LinearTerm LinearConstraint.
 From Quince.Numbers Require Import FourierMotzkin.
 Local Open Scope hierarchy_scope.
@@ -68,12 +68,6 @@ Section Soundness.
   Definition hyp_holds (env : nat -> F) (h : LinHyp) : Type
     := if hyp_strict h then lin_den env (hyp_lhs h) < lin_den env (hyp_rhs h)
        else lin_den env (hyp_lhs h) ≤ lin_den env (hyp_rhs h).
-
-  Local Lemma sub_nonneg_of_le (x y : F) (p : x ≤ y) : 0 ≤ y - x.
-  Proof.
-    refine (transport (fun w => w ≤ _) (group_inv_r (op := plus) (unit := zero) x) _).
-    exact (ordered_ring_plus_le_r x y (- x) p).
-  Qed.
 
   Lemma hyp_to_cst_sound (env : nat -> F) (h : LinHyp)
     (l : hyp_linearb h = true) (k : hyp_holds env h) : cst_holds env (hyp_to_cst h).

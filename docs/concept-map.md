@@ -501,25 +501,9 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 ## Known defects, in the order the process takes them
 
-Open from the second review of section 1 (2026-10-20), in the order
-the process takes them:
+Open from the second review of section 1 (2026-10-20):
 
-1. Three statements of section 1 are proved twice. `Numbers/LinarithSound`
-   keeps a local `sub_nonneg_of_le`, word for word
-   `Hierarchy/OrderedSquares`'s lemma of that name over any ordered
-   ring; `Hierarchy/Field`'s `decfield_zero_product` repeats the
-   argument of `Hierarchy/DecField`'s `decfield_zero_product_dec`, of
-   which it is the truncation; and `Hierarchy/HPropLattice` and
-   `CompleteLattice` each define a local `path_iff` that is the
-   kernel's `path_iff_hprop`, which `Hierarchy/Subsets` already uses.
-   One copy of each keeps one proof to maintain; linarith's soundness
-   proof and every lattice of propositions build on these. Fix:
-   LinarithSound imports `OrderedSquares` and drops its copy; the
-   decidable zero-product law moves into `Field`, where
-   `decfield_zero_product` becomes its truncation and `DecField` keeps
-   its name as the moved lemma; the two `path_iff` become
-   `path_iff_hprop`.
-2. About 39 proofs of propositions in `Hierarchy/` end in `Defined`,
+1. About 39 proofs of propositions in `Hierarchy/` end in `Defined`,
    against `docs/standards/proofs.md`: `LatticeOrder`'s order instances
    and its meet and join bounds (15), the instances and Unit examples
    of `Orders`, `Apartness`, `PseudoOrder`, `DecidablePseudoOrder`,

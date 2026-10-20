@@ -21,7 +21,7 @@
 | HoTT.Classes.interfaces.abstract_algebra | `theories/Hierarchy/Apartness.v` | 463 | 128 | reproved [4] |
 | HoTT.Classes.interfaces.abstract_algebra (`IsSemiGroup` through `IsAbGroup`) | `theories/Hierarchy/Monoid.v` | 463 | 239 | reproved [5] |
 | HoTT.Classes.interfaces.abstract_algebra | `theories/Hierarchy/Ring.v` | 463 | 231 | reproved [6] |
-| HoTT.Classes.interfaces.abstract_algebra | `theories/Hierarchy/Field.v` | 463 | 129 | reproved [7] |
+| HoTT.Classes.interfaces.abstract_algebra | `theories/Hierarchy/Field.v` | 463 | 128 | reproved [7] |
 | HoTT.Classes.theory.apartness, Classes.theory.fields; also UniMath Algebra.Apartness, Algebra.ConstructiveStructures | `theories/Hierarchy/ApartRing.v` | 548 | 184 | reproved [8] |
 | HoTT.Classes.theory.fields; also UniMath Algebra.ConstructiveStructures | `theories/Hierarchy/ConstructiveField.v` | 318 | 144 | reproved [9] |
 | HoTT.Classes.interfaces.orders, Classes.orders.orders | `theories/Hierarchy/PseudoOrder.v` | 762 | 192 | reproved [10] |
