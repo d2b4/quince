@@ -9,9 +9,8 @@
     inside [U], and contains every open inside [U]. Hence a subset that
     is a neighbourhood of each of its points is open, and a map
     continuous at every point is continuous. For a metric topology both
-    hold without resizing (Metric [open_of_locally], MetricLimit
-    [continuous_of_continuous_at]); here they are recovered as cases of
-    the general statements.
+    are proved directly, without resizing (Metric [open_of_locally],
+    MetricLimit [continuous_of_continuous_at]).
 
     Original over Space and FilterLimit; UniMath Topology.Topology
     ([neighborhood_isOpen], which has the union by resizing built into
@@ -23,19 +22,16 @@
     2. The interior
     3. Opens are the neighbourhoods of their points
     4. Continuity from continuity at every point
-    5. The metric cases
 
     Layer: Topology.
-    Dependencies: Space, Filter, FilterLimit, Metric, MetricLimit; Reals
-    Axioms; Hierarchy Operations, Notations, HPropLattice, Subsets; HoTT
+    Dependencies: Space, Filter, FilterLimit; Hierarchy Operations, Notations, HPropLattice, Subsets; HoTT
     Basics, Types, Truncations, Universes.TruncType, Universes.Smallness.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Universes.Smallness.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
-From Quince.Reals Require Import Axioms.
-From Quince.Topology Require Import Space Filter FilterLimit Metric MetricLimit.
+From Quince.Topology Require Import Space Filter FilterLimit.
 
 Local Open Scope hierarchy_scope.
 
@@ -180,27 +176,3 @@ Section Continuous.
   Qed.
 
 End Continuous.
-
-(** * 5. The metric cases *)
-
-(** Metric's [open_of_locally] and MetricLimit's
-    [continuous_of_continuous_at], which need no resizing, as cases of
-    the statements above. *)
-
-Section Metric.
-
-  Context `{PropResizing} `{Univalence} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
-
-  #[local] Instance open_X : Open X := open_metric d.
-  #[local] Instance istopology_X : IsTopology X := istopology_metric d.
-
-  Definition metric_open_of_locally (P : X -> HProp) (h : forall x, P x -> locally x P)
-    : is_open P
-    := open_of_neighborhood P h.
-
-  Definition metric_continuous_of_continuous_at {Y : Type} `{Open Y} (f : X -> Y)
-    (c : forall x, continuous_at f x)
-    : IsContinuous f
-    := continuous_of_continuous_everywhere f c.
-
-End Metric.

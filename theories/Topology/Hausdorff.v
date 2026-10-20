@@ -8,8 +8,9 @@
     ([separated]); finitely many of them cover [K], and the meet of the
     opens on the other side is a neighbourhood of the point missing [K].
     So, under Univalence, compact subsets of a Hausdorff space are
-    closed (Interior's [open_of_neighborhood]), points in particular,
-    and MetricCompact's [compact_closed] is a case. Under
+    closed (Interior's [open_of_neighborhood]), points in particular;
+    for a metric topology this is proved directly, without resizing
+    (MetricCompact's [compact_closed]). Under
     [ExcludedMiddle] as well, a continuous map from a compact space into
     a Hausdorff space sends closed subsets to closed subsets, so a
     continuous bijection from a compact space onto a Hausdorff space has
@@ -23,11 +24,10 @@
     1. Families of opens with a property
     2. Compact subsets of Hausdorff spaces are closed
     3. Continuous bijections onto Hausdorff spaces
-    4. The metric case
 
     Layer: Topology.
-    Dependencies: Space, FilterLimit, Compact, ContinuousMap, Interior,
-    Metric, MetricCompact; Reals Axioms; Hierarchy Operations,
+    Dependencies: Space, FilterLimit, Compact, ContinuousMap, Interior;
+    Hierarchy Operations,
     Notations, HPropLattice, Subsets; HoTT Basics, Types, Truncations,
     Universes.TruncType, Universes.Smallness, ExcludedMiddle,
     Spaces.List.
@@ -37,9 +37,7 @@
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Universes.Smallness
   ExcludedMiddle Spaces.List.Core.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
-From Quince.Reals Require Import Axioms.
-From Quince.Topology Require Import Space FilterLimit Compact ContinuousMap Interior Metric
-  MetricCompact.
+From Quince.Topology Require Import Space FilterLimit Compact ContinuousMap Interior.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
@@ -186,20 +184,3 @@ Section Homeomorphism.
          (eissect f) (eisretr f).
 
 End Homeomorphism.
-
-(** * 4. The metric case
-
-    MetricCompact's [compact_closed], which needs no resizing, as a case
-    of [compact_closed_hausdorff]. *)
-
-Section Metric.
-
-  Context `{PropResizing} `{Univalence} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
-
-  #[local] Instance open_X : Open X := open_metric d.
-  #[local] Instance istopology_X : IsTopology X := istopology_metric d.
-
-  Definition metric_compact_closed (K : X -> HProp) (cK : IsCompact K) : closed K
-    := compact_closed_hausdorff K cK.
-
-End Metric.

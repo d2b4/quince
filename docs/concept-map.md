@@ -275,7 +275,7 @@ The theory of the structures whose predicates section 1 defines.
 | Compactness by open covers; closed bounded intervals compact under `ExcludedMiddle`, from `Analysis/IntervalCover` | present | Quince `Topology/Compact`, `MetricCompact`, `CompactInterval`; finite subcovers as lists of indices of type-indexed covers; original, textbook statements, Mathlib `IsCompact`, `isCompact_Icc` for the shapes |
 | Complete metric spaces and the Banach fixed-point theorem | present | Quince `Topology/CompleteMetric`, `Contraction`; `R` complete from section 5's `R_complete`; original, textbook statements, Mathlib `ContractingWith.fixedPoint` for the shape |
 | The category of topological spaces | present | Quince `Topology/ContinuousMap`, `CategoryTop`, `TopAdjunction`, `TopUnivalent`; spaces on sets, the forgetful functor faithful with discrete and indiscrete adjoints, isomorphisms homeomorphisms, univalent under Univalence; UniMath `Topology.CategoryTop`, reproved without displayed categories |
-| General topology under propositional resizing (a): with Coq-HoTT's `PropResizing` (in the kernel's `Axioms`) as a section hypothesis, a subset that is a neighbourhood of each of its points is open, and a map continuous at every point is continuous; the metric cases (`Topology/Metric` `open_of_locally`, `MetricLimit` `continuous_of_continuous_at`) as corollaries | present | Quince `Topology/Interior`; the interior as the union of the opens inside a subset, indexed by subsets resized into a lower universe, so the propositions' universe lies above `Set`; Univalence for the extensionality of opens; original, UniMath `Topology.Topology` (`neighborhood_isOpen`) and Munkres, *Topology*, sections 13 and 18, for the statements |
+| General topology under propositional resizing (a): with Coq-HoTT's `PropResizing` (in the kernel's `Axioms`) as a section hypothesis, a subset that is a neighbourhood of each of its points is open, and a map continuous at every point is continuous; the metric cases proved directly (`Topology/Metric` `open_of_locally`, `MetricLimit` `continuous_of_continuous_at`) | present | Quince `Topology/Interior`; the interior as the union of the opens inside a subset, indexed by subsets resized into a lower universe, so the propositions' universe lies above `Set`; Univalence for the extensionality of opens; original, UniMath `Topology.Topology` (`neighborhood_isOpen`) and Munkres, *Topology*, sections 13 and 18, for the statements |
 | General topology under propositional resizing (b): Hausdorff spaces over `Topology/FilterLimit`'s `IsHausdorff`: compact subsets of a Hausdorff space are closed (shown for metric spaces in `MetricCompact` `compact_closed`), and a continuous bijection from a compact space onto a Hausdorff space is a homeomorphism | present | Quince `Topology/Hausdorff`; the cover of a compact subset by opens separated from a point indexed by resized subsets, as for (a); the homeomorphism also under `ExcludedMiddle`; original, Munkres, sections 17 and 26, for the statements |
 | Hilbert spaces (a): real inner product spaces over section 9's modules, the norm, Cauchy-Schwarz and the induced metric; Hilbert spaces as complete inner product spaces; `R`ⁿ one | present | Quince section 11's `LinearAlgebra/InnerProduct`, `Topology/InnerNorm` (original, Kreyszig, *Introductory Functional Analysis*, sections 3.1 and 3.2, for the statements), `Hilbert` (re-proved from FormalML `ProbTheory/RealVectorHilbert`, Apache-2.0); no `ExcludedMiddle`; `Topology/` imports `Combinatorics/`, `Algebra/` and `LinearAlgebra/` since 2026-10-18; FormalML `CertRL/LM/hilbert` is LGPL-3 and not used |
 | Hilbert spaces (b): the nearest point of a closed convex subset; the orthogonal projection onto a closed subspace and the orthogonal decomposition | present | Quince `Topology/Parallelogram`, `NearestPoint`, `NearestExists`, `OrthoProjection`; uniqueness constructive; existence and the projection under `ExcludedMiddle` and the kernel's countable choice for sets, `HasTrChoice 0 nat`; the projection linear, with Pythagoras; original, Kreyszig, sections 3.3 and 3.4; FormalML `ProbTheory/OrthoProject` read for the shape, the LGPL-3 `CertRL/LM/hilbert` not used |
@@ -497,16 +497,7 @@ inequality lemmas of `Analysis/` are now one call of it.
 Open from the review of section 12 (2026-10-20), in the order the
 process takes them:
 
-1. Three metric corollaries restate theorems already proved directly,
-   under more hypotheses (`PropResizing`, `Univalence`), and nothing
-   uses them: `Interior`'s `metric_open_of_locally` and
-   `metric_continuous_of_continuous_at` (`Metric`'s `open_of_locally`,
-   `MetricLimit`'s `continuous_of_continuous_at`) and `Hausdorff`'s
-   `metric_compact_closed` (`MetricCompact`'s `compact_closed`). Fix:
-   delete them and their sections, say in the two headers that the
-   metric cases are proved directly, and drop "as corollaries" from
-   the map rows of general topology (a) and (b).
-2. Six of section 12's map rows exceed 500 characters (general topology
+1. Six of section 12's map rows exceed 500 characters (general topology
    (a) and (b), Hilbert spaces (a), (b) and (c), Stone-Weierstrass
    (b)), and `Topology/SupMetric`, the complete sup metric on functions
    over a finite type, is in no section 12 row (only section 15 names
