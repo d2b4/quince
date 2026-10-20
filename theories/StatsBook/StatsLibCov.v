@@ -19,6 +19,11 @@ Definition cov (E_XY E_X E_Y : R) : R :=
 Definition variance (E_X2 E_X : R) : R :=
   E_X2 - E_X * E_X.
 
+(** The centred form of the variance, after expanding (X - mu)^2 and
+    applying linearity with mu = E[X]: E[X^2] - 2*E[X]*E[X] + E[X]*E[X]. *)
+Definition var_centered (E_X2 E_X : R) : R :=
+  E_X2 - 2 * E_X * E_X + E_X * E_X.
+
 (** Correlation coefficient: rho(X,Y) = Cov(X,Y) / (sigma_X * sigma_Y). *)
 Definition correlation (Cov_XY sigma_X sigma_Y : R) : R :=
   Cov_XY / (sigma_X * sigma_Y).

@@ -13,11 +13,11 @@
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order.
+From Quince.StatsBook Require Import ProbExh.
 Local Open Scope hierarchy_scope.
 
+(** The statement is [ProbExh]'s, for the two sets of a partition. *)
 Theorem prob_exh2 : forall P_B1 P_B2 : R,
   P_B1 + P_B2 = 1 ->
   P_B1 + P_B2 = 1.
-Proof.
-  intros ? ? H. exact H.
-Defined.
+Proof. exact prob_exh_2. Qed.

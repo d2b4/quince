@@ -46,20 +46,20 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P372 (anova2-fme) | `theories/StatsBook/Anova2Fme.v` | 38 | 57 | reproved (data indexed by `nat -> nat -> nat -> R`; the mean squares and F-statistics defined, the factor sums of squares in their form) |
 | P379 (anova2-pss) | `theories/StatsBook/Anova2Pss.v` | 606 | 173 | reproved (data indexed by `nat -> nat -> nat -> R`, the page's y_ijk; the partition through the deviations and the double-sum laws, no nested lists or default elements) |
 | P316 (aicc-aic) | `theories/StatsBook/AiccAic.v` | 141 | 54 | reproved (stated as `Un_cv`; the limit from `Un_cv_inv_INR`, the shift and the limit algebra, no epsilon argument) |
-| P12 (bayes-rule) | `theories/StatsBook/BayesRule.v` | 22 | 28 | mechanical |
+| P12 (bayes-rule) | `theories/StatsBook/BayesRule.v` | 22 | 25 | adapted (`cond_prob` is `StatsLibRatios`') |
 | P4 (bayes-th) | `theories/StatsBook/BayesTh.v` | 63 | 61 | adapted (`joints` and `evidence` over the kernel's `list_map2`; `nth'` with bounds for `nth` with a default) |
 | P334 (bern-ent) | `theories/StatsBook/BernEnt.v` | 13 | 21 | mechanical |
 | P419 (bern-kl) | `theories/StatsBook/BernKl.v` | 18 | 31 | mechanical |
 | P22 (bern-mean) | `theories/StatsBook/BernMean.v` | 13 | 19 | mechanical |
 | P96 (bern-pmf) | `theories/StatsBook/BernPmf.v` | 13 | 20 | mechanical |
 | P301 (bern-var) | `theories/StatsBook/BernVar.v` | 13 | 20 | mechanical |
-| P303 (bern-varrange) | `theories/StatsBook/BernVarrange.v` | 31 | 35 | adapted |
+| P303 (bern-varrange) | `theories/StatsBook/BernVarrange.v` | 31 | 34 | adapted (stated of `StatsLibBern`'s `Var_bern` through `BernVar`'s `bern_var`, not a separate definition) |
 | P28 (beta-mome) | `theories/StatsBook/BetaMome.v` | 59 | 58 | adapted (positivity facts as section lets; two theorems for the pair) |
 | P23 (bin-mean) | `theories/StatsBook/BinMean.v` | 13 | 20 | mechanical |
 | P97 (bin-pmf) | `theories/StatsBook/BinPmf.v` | 18 | 24 | adapted (the two bounds on p as separate hypotheses) |
 | P302 (bin-var) | `theories/StatsBook/BinVar.v` | 13 | 20 | mechanical |
 | P304 (bin-varrange) | `theories/StatsBook/BinVarrange.v` | 36 | 31 | adapted (stated of `Var_disc` through `bin_var` rather than a separate definition) |
-| P163 (bf-trans) | `theories/StatsBook/BfTrans.v` | 21 | 27 | mechanical |
+| P163 (bf-trans) | `theories/StatsBook/BfTrans.v` | 21 | 25 | adapted (`bayes_factor` is `StatsLibRatios`') |
 | P143 (bma-der) | `theories/StatsBook/BmaDer.v` | 15 | 32 | adapted |
 | P67 (bma-lme) | `theories/StatsBook/BmaLme.v` | 18 | 30 | mechanical |
 | P484 (bonf-ineq) | `theories/StatsBook/BonfIneq.v` | 16 | 30 | adapted |
@@ -80,16 +80,16 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P410 (duni-ent) | `theories/StatsBook/DuniEnt.v` | 24 | 33 | adapted (`ln_duni_pmf` by `ln_div`; the sum by `sum_cte`) |
 | P411 (duni-maxent) | `theories/StatsBook/DuniMaxent.v` | 14 | 43 | adapted (the upstream library's `duni_maxent` moved here over `DuniPmf`, the cross-entropy against the uniform as `H_cross_duni`) |
 | P57 (ent-nonneg) | `theories/StatsBook/EntNonneg.v` | 14 | 22 | mechanical |
-| P21 (dmi-jce) | `theories/StatsBook/DmiJce.v` | 17 | 31 | adapted |
-| P19 (dmi-mce) | `theories/StatsBook/DmiMce.v` | 17 | 27 | mechanical |
-| P20 (dmi-mje) | `theories/StatsBook/DmiMje.v` | 16 | 24 | mechanical |
+| P21 (dmi-jce) | `theories/StatsBook/DmiJce.v` | 17 | 24 | adapted (the algebra is `CmiJcde`'s, proved in one line from it) |
+| P19 (dmi-mce) | `theories/StatsBook/DmiMce.v` | 17 | 24 | adapted (the algebra is `CmiMcde`'s, proved in one line from it) |
+| P20 (dmi-mje) | `theories/StatsBook/DmiMje.v` | 16 | 23 | adapted (the algebra is `CmiMjde`'s, proved in one line from it) |
 | P443 (fstat-mll) | `theories/StatsBook/FstatMll.v` | 17 | 27 | mechanical |
-| P442 (fstat-rsq) | `theories/StatsBook/FstatRsq.v` | 23 | 41 | adapted |
+| P442 (fstat-rsq) | `theories/StatsBook/FstatRsq.v` | 23 | 40 | adapted (`rsq` is `StatsLibRatios`') |
 | (original, no page) | `theories/StatsBook/GammaMome.v` | 45 | 50 | adapted (the Gamma companion of P28; positivity facts as section lets; two theorems for the pair) |
 | P470 (ind-self) | `theories/StatsBook/IndSelf.v` | 23 | 32 | adapted |
 | P113 (kl-ent) | `theories/StatsBook/KlEnt.v` | 24 | 23 | reproved (stated of `KL_disc`, `H_cross_disc` and `H_disc` over mass functions, where upstream relates three opaque reals) |
 | P117 (kl-nonneg) | `theories/StatsBook/KlNonneg.v` | 17 | 23 | mechanical |
-| P137 (lbf-der) | `theories/StatsBook/LbfDer.v` | 23 | 34 | adapted (`ln_div` in place of `ln_mult`, `ln_Rinv` and `ring`) |
+| P137 (lbf-der) | `theories/StatsBook/LbfDer.v` | 23 | 32 | adapted (`ln_div` in place of `ln_mult`, `ln_Rinv` and `ring`; `bayes_factor` is `StatsLibRatios`') |
 | P64 (lbf-lme) | `theories/StatsBook/LbfLme.v` | 22 | 33 | adapted (`ln_div`) |
 | P65 (lfe-lme) | `theories/StatsBook/LfeLme.v` | 15 | 28 | mechanical (`ap011` for `subst`) |
 | P72 (logreg-lonp) | `theories/StatsBook/LogregLonp.v` | 25 | 36 | adapted (two order hypotheses for the conjunction; positivity lemmas before `field_lra`) |
@@ -102,7 +102,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P52 (mean-nonneg) | `theories/StatsBook/MeanNonneg.v` | 15 | 24 | mechanical |
 | P291 (mean-tot) | `theories/StatsBook/MeanTot.v` | 15 | 24 | mechanical |
 | P167 (momcent-1st) | `theories/StatsBook/MomcentFirst.v` | 13 | 22 | mechanical |
-| P173 (momcent-2nd) | `theories/StatsBook/MomcentSecond.v` | 19 | 28 | mechanical |
+| P173 (momcent-2nd) | `theories/StatsBook/MomcentSecond.v` | 19 | 25 | adapted (the centred form is `StatsLibCov`'s `var_centered`, also used by `VarMean`) |
 | P171 (momraw-1st) | `theories/StatsBook/MomrawFirst.v` | 17 | 26 | mechanical |
 | P172 (momraw-2nd) | `theories/StatsBook/MomrawSecond.v` | 14 | 24 | mechanical |
 | P5 (mse-bnv) | `theories/StatsBook/MseBnv.v` | 21 | 30 | mechanical |
@@ -115,20 +115,21 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P244 (prob-emp) | `theories/StatsBook/ProbEmp.v` | 15 | 34 | mechanical |
 | P242 (prob-exc) | `theories/StatsBook/ProbExc.v` | 15 | 34 | mechanical |
 | P249 (prob-exh) | `theories/StatsBook/ProbExh.v` | 21 | 30 | mechanical |
-| P319 (prob-exh2) | `theories/StatsBook/ProbExh2.v` | 14 | 23 | mechanical |
-| P241 (prob-ind) | `theories/StatsBook/ProbInd.v` | 25 | 36 | adapted |
+| P319 (prob-exh2) | `theories/StatsBook/ProbExh2.v` | 14 | 23 | adapted (the statement is `ProbExh`'s, proved in one line from it) |
+| P241 (prob-ind) | `theories/StatsBook/ProbInd.v` | 25 | 35 | adapted (`cond_prob` is `StatsLibRatios`', in place of a local `cond_prob_ind`) |
 | P243 (prob-mon) | `theories/StatsBook/ProbMon.v` | 16 | 24 | adapted |
 | P246 (prob-range) | `theories/StatsBook/ProbRange.v` | 16 | 30 | adapted |
 | P248 (prob-tot) | `theories/StatsBook/ProbTot.v` | 14 | 22 | mechanical |
 | P14 (rsq-mll) | `theories/StatsBook/RsqMll.v` | 16 | 25 | mechanical |
-| P440 (rsq-resvar) | `theories/StatsBook/RsqResvar.v` | 25 | 31 | mechanical |
+| P440 (rsq-resvar) | `theories/StatsBook/RsqResvar.v` | 25 | 29 | adapted (`rsq` is `StatsLibRatios`', in place of a local `rsq_rss`) |
 | P407 (skew-mean) | `theories/StatsBook/SkewMean.v` | 23 | 33 | mechanical |
 | P275 (slr-comp) | `theories/StatsBook/SlrComp.v` | 14 | 23 | mechanical |
 | P279 (slr-corr) | `theories/StatsBook/SlrCorr.v` | 16 | 25 | mechanical |
 | P273 (slr-olsvar) | `theories/StatsBook/SlrOlsvar.v` | 190 | 111 | adapted (a section of positivity facts; the weight sums as lemmas; `list_map2_snd` for `map2_snd_only`) |
 | P444 (snr-mll) | `theories/StatsBook/SnrMll.v` | 17 | 27 | mechanical |
 | P63 (snr-rsq) | `theories/StatsBook/SnrRsq.v` | 23 | 47 | adapted |
-| (shared library) | `theories/StatsBook/StatsLibCov.v` | 16 | 24 | mechanical |
+| (shared library) | `theories/StatsBook/StatsLibCov.v` | 16 | 29 | adapted (`var_centered`, defined in `VarMean` and `MomcentSecond` upstream, moved here) |
+| (shared library) | `theories/StatsBook/StatsLibRatios.v` | 0 | 33 | adapted (`cond_prob`, `bayes_factor` and `rsq`, each defined in two page files upstream, defined once) |
 | (shared library) | `theories/StatsBook/StatsLibList.v` | 163 | 104 | adapted (`mean`, `sse`, the centred sum, the shift and mean decompositions, the one-way ANOVA sums of squares; sums are `Combinatorics/ListSum`'s `list_sum`) |
 | (shared library) | `theories/StatsBook/StatsLibRange.v` | 71 | 125 | adapted (`range_mean`, `range_sse`, the centred sum, the shift and mean decompositions, the double range-sum laws; for the Stdlib `StatsLibSum.v` and the list lemmas of `StatsLib.v`) |
 | (shared library) | `theories/StatsBook/Anova2Means.v` | 65 | 94 | reproved (the cell, row, column and grand means of indexed data and the four mean identities; for the Stdlib `StatsLibANOVA.v`) |
@@ -140,7 +141,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | P124 (var-const) | `theories/StatsBook/VarConst.v` | 14 | 23 | mechanical |
 | P126 (var-inv) | `theories/StatsBook/VarInv.v` | 14 | 23 | mechanical |
 | P129 (var-lincomb) | `theories/StatsBook/VarLincomb.v` | 15 | 24 | mechanical |
-| P104 (var-mean) | `theories/StatsBook/VarMean.v` | 20 | 31 | mechanical |
+| P104 (var-mean) | `theories/StatsBook/VarMean.v` | 20 | 23 | adapted (`var_centered` is `StatsLibCov`'s; the statement is `MomcentSecond`'s, proved in one line from it) |
 | P123 (var-nonneg) | `theories/StatsBook/VarNonneg.v` | 17 | 23 | adapted |
 | P127 (var-scal) | `theories/StatsBook/VarScal.v` | 14 | 22 | mechanical |
 | P128 (var-sum) | `theories/StatsBook/VarSum.v` | 15 | 24 | mechanical |

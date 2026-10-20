@@ -690,22 +690,23 @@ deleted. `0 ≤ y -> a - y ≤ a`, which two of them called
 `Rle_sub_nonneg`, is `Reals/Inequalities`' `Rminus_le_self`. The
 theorems' statements are unchanged.
 
+Fixed on 2026-10-20, from the review of section 6: `StatsBook/`
+stating one thing twice. `cond_prob`, `bayes_factor` and `rsq` are
+defined once, in the new `StatsBook/StatsLibRatios`, for `BayesRule` and
+`ProbInd` (whose `cond_prob_ind` is gone), `BfTrans` and `LbfDer`, and
+`FstatRsq` and `RsqResvar` (whose `rsq_rss` is gone); `variance` is
+`StatsLibCov`'s in `VarMean`, and the centred form is `StatsLibCov`'s
+`var_centered`, `MomcentSecond`'s `momcent2` being gone. `VarMean`'s
+`var_mean`, `ProbExh2`'s `prob_exh2` and the `Dmi*` theorems are one
+line from `MomcentSecond`, `ProbExh` and the `Cmi*` files, as `BinMean`
+and `BinVar` already were from `StatsLibBin`. `BernVarrange`'s
+definition `bern_var` is gone: `bern_var_range` is stated of
+`StatsLibBern`'s `Var_bern` and rewrites by `BernVar`'s `bern_var`, and
+`BinVarrange` follows. Statements changed only by these names.
+
 Open from the review of section 6 (2026-10-20), in the order the
 process takes them:
 
-7. `StatsBook/` states one thing twice. Definitions: `variance` in
-   `VarMean` and `StatsLibCov`, `bayes_factor` in `BfTrans` and `LbfDer`,
-   `cond_prob` (`BayesRule`) and `cond_prob_ind` (`ProbInd`), `rsq`
-   (`FstatRsq`) and `rsq_rss` (`RsqResvar`), and `BernVarrange`'s
-   definition `bern_var` beside `BernVar`'s theorem of that name.
-   Theorems: `ProbExh`'s `prob_exh_2` and `ProbExh2`'s `prob_exh2`, the
-   pairs `CmiJcde`/`DmiJce`, `CmiMcde`/`DmiMce`, `CmiMjde`/`DmiMje`,
-   `MomcentSecond`'s `momcent2` and `VarMean`'s `var_centered`, and
-   `BinMean`'s `bin_mean_np` and `BinVar`'s `bin_var_np1p` beside
-   `StatsLibBin`'s `bin_mean` and `bin_var`. Fix: one shared definition
-   each in a `StatsLib` file, and the second file of each pair (one
-   StatProofBook page each, kept) proving its statement in one line from
-   the first, as its ledger row then says.
 8. `StatsBook/StatsLibRange` restates `StatsLibList` over index ranges:
    `range_mean` and `range_sse` mirror `mean` and `sse`, and four lemmas
    pair up with the same proofs (`range_sse_decomp_mean` and
@@ -713,8 +714,7 @@ process takes them:
    `Hierarchy/RangeSum`'s `fold_range_swap`. `Anova2Pss` and
    `Anova2Means` use them. Fix: define the range forms through
    `Combinatorics/ListSum`'s `fold_range_list` and derive the four lemmas.
-9. `StatsBook/` ends 65 proofs in `Defined` (79 before item 6 deleted
-   helpers), most of them proofs of propositions, against the proof
+9. `StatsBook/` ends 58 proofs in `Defined` (79 before items 6 and 7), most of them proofs of propositions, against the proof
    standard's `Qed` for propositions. Fix: change them to `Qed` where nothing
    computes with the proof.
 10. Found on 2026-10-20 while fixing item 6: `Measure/IntervalLength`'s

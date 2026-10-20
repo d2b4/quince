@@ -12,10 +12,8 @@
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order.
+From Quince.StatsBook Require Import StatsLibRatios.
 Local Open Scope hierarchy_scope.
-
-Definition bayes_factor (py_m1 py_m2 : R) : R :=
-  py_m1 / py_m2.
 
 Theorem bf_trans : forall (py_m1 py_m2 py_m3 : R),
   0 < py_m2 -> 0 < py_m3 ->

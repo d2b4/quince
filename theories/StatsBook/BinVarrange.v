@@ -15,7 +15,7 @@
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
-From Quince.StatsBook Require Import StatsLibPMF StatsLibBin BernVarrange.
+From Quince.StatsBook Require Import StatsLibPMF StatsLibBin StatsLibBern BernVar BernVarrange.
 Local Open Scope hierarchy_scope.
 
 Theorem bin_var_range (n : nat) (p : R)
@@ -23,8 +23,8 @@ Theorem bin_var_range (n : nat) (p : R)
     -> ((0 ≤ Var_disc (bin_pmf n p) n) * (Var_disc (bin_pmf n p) n ≤ (INR n * (1 / 4))%hierarchy))%type.
 Proof.
   intro Hp. destruct (bern_var_range p Hp) as [Hlo Hhi].
-  assert (H : Var_disc (bin_pmf n p) n = INR n * bern_var p).
-  { rewrite bin_var. unfold bern_var. ring_paths. }
+  assert (H : Var_disc (bin_pmf n p) n = INR n * Var_bern p).
+  { rewrite bin_var, (bern_var p). ring_paths. }
   rewrite H. split.
   - exact (Rmult_le_pos _ _ (INR_nonneg n) Hlo).
   - exact (Rmult_le_compat_l _ _ _ (INR_nonneg n) Hhi).

@@ -12,20 +12,13 @@
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order.
+From Quince.StatsBook Require Import CmiJcde.
 Local Open Scope hierarchy_scope.
 
+(** The algebra is that of [CmiJcde], the continuous case. *)
 Theorem dmi_jce : forall MI H_X H_Y H_XgY H_YgX H_XY : R,
   MI = H_X + H_Y - H_XY ->
   H_XY = H_X + H_YgX ->
   H_XY = H_Y + H_XgY ->
   MI = H_XY - H_XgY - H_YgX.
-Proof.
-  intros MI H_X H_Y H_XgY H_YgX H_XY H1 H2 H3.
-  rewrite H1.
-  assert (HX : H_X = H_XY - H_YgX).
-  { rewrite H2. ring_paths. }
-  assert (HY : H_Y = H_XY - H_XgY).
-  { rewrite H3. ring_paths. }
-  rewrite HX, HY.
-  ring_paths.
-Defined.
+Proof. exact cmi_jcde. Qed.

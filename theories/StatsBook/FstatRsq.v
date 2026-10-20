@@ -12,9 +12,8 @@
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order.
+From Quince.StatsBook Require Import StatsLibRatios.
 Local Open Scope hierarchy_scope.
-
-Definition rsq (TSS RSS : R) : R := 1 - RSS / TSS.
 
 Definition fstat (TSS RSS n p : R) : R :=
   ((TSS - RSS) / (p - 1)) / (RSS / (n - p)).

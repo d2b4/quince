@@ -12,10 +12,8 @@
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order.
+From Quince.StatsBook Require Import StatsLibRatios.
 Local Open Scope hierarchy_scope.
-
-(** R² from RSS/TSS *)
-Definition rsq_rss (TSS RSS : R) : R := 1 - RSS / TSS.
 
 (** R² from unbiased variance estimates *)
 Definition rsq_resvar (n p sigma2_hat s2 : R) : R :=
@@ -25,7 +23,7 @@ Theorem rsq_resvar_eq : forall TSS RSS n p sigma2_hat s2 : R,
   0 < TSS -> 0 < n - p -> 0 < n - 1 -> 0 < s2 ->
   sigma2_hat = RSS / (n - p) ->
   s2 = TSS / (n - 1) ->
-  rsq_resvar n p sigma2_hat s2 = rsq_rss TSS RSS.
+  rsq_resvar n p sigma2_hat s2 = rsq TSS RSS.
 Proof.
-  intros. unfold rsq_resvar, rsq_rss. rewrite X3, X4. field_lra.
+  intros. unfold rsq_resvar, rsq. rewrite X3, X4. field_lra.
 Defined.

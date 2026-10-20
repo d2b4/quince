@@ -16,16 +16,14 @@
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.StatsBook Require Import StatsLibRatios.
 From Quince.Analysis Require Import Exp Ln.
 Local Open Scope hierarchy_scope.
 
 (** With equal priors p(m1) = p(m2), the posterior odds
     p(m1|y) / p(m2|y) = BF * (p(m1) / p(m2)) reduce to
-    BF = p(y|m1) / p(y|m2), and LBF = ln BF. *)
-Definition bayes_factor (py_m1 py_m2 : R) : R := py_m1 / py_m2.
-
-Example bayes_factor_unfold (a b : R) : bayes_factor a b = a / b := idpath.
-
+    BF = p(y|m1) / p(y|m2) ([StatsLibRatios]' [bayes_factor]), and
+    LBF = ln BF. *)
 Theorem lbf_der : forall py_m1 py_m2 : R,
   0 < py_m1 -> 0 < py_m2 ->
   ln (bayes_factor py_m1 py_m2) = ln py_m1 - ln py_m2.

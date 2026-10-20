@@ -16,13 +16,10 @@ From Quince.Reals Require Import Axioms Ring Order.
 From Quince.StatsBook Require Import StatsLibCov.
 Local Open Scope hierarchy_scope.
 
-(** Second central moment after expanding (X-mu)^2 and applying linearity:
-    E[X^2 - 2*mu*X + mu^2] = E[X^2] - 2*E[X]*E[X] + E[X]*E[X]. *)
-Definition momcent2 (E_X2 E_X : R) : R :=
-  E_X2 - 2 * E_X * E_X + E_X * E_X.
-
+(** The second central moment, after expanding (X-mu)^2 and applying
+    linearity, is [StatsLibCov]'s [var_centered]. *)
 Theorem momcent_2nd : forall E_X2 E_X : R,
-  momcent2 E_X2 E_X = variance E_X2 E_X.
+  var_centered E_X2 E_X = variance E_X2 E_X.
 Proof.
-  intros. unfold momcent2, variance. ring_paths.
-Defined.
+  intros. unfold var_centered, variance. ring_paths.
+Qed.
