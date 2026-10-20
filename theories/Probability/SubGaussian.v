@@ -167,16 +167,7 @@ Section SubGaussian.
     assert (ie : IsIntegrable (pmeasure P) (fun x => exp (lam * f x))).
     { refine (integrable_bounded P _ (exp (lam * a) + exp (lam * b)) _).
       intros x. destruct (hf x) as [l u].
-      rewrite (Rabs_pos_eq _ (Rlt_le_incl _ _ (exp_pos _))).
-      pose proof (exp_pos (lam * a)) as pa. pose proof (exp_pos (lam * b)) as pb.
-      destruct (Rle_lt_dec 0 lam) as [s | s].
-      - pose proof (exp_le _ _ (Rmult_le_compat_l _ _ _ s u)). linarith.
-      - assert (nl : 0 ≤ - lam) by linarith.
-        assert (m : - lam * a ≤ - lam * f x) by exact (Rmult_le_compat_l _ _ _ nl l).
-        assert (z1 : - lam * a = - (lam * a)) by ring_paths.
-        assert (z2 : - lam * f x = - (lam * f x)) by ring_paths.
-        rewrite z1, z2 in m. assert (m' : lam * f x ≤ lam * a) by linarith.
-        pose proof (exp_le _ _ m'). linarith. }
+      rewrite (Rabs_pos_eq _ (Rlt_le_incl _ _ (exp_pos _))). exact (exp_between lam a b _ l u). }
     split; [exact ie |].
     set (c0 := (b * exp (lam * a) - a * exp (lam * b)) / (b - a)).
     set (c1 := (exp (lam * b) - exp (lam * a)) / (b - a)).

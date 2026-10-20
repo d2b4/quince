@@ -207,6 +207,21 @@ Section Inequality.
     rewrite z. exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ ba)) key).
   Qed.
 
+  (** Between [a] and [b], [exp (λ y)] is at most [exp (λ a) + exp (λ b)]. *)
+  Lemma exp_between (lam a b y : R) (ay : a ≤ y) (yb : y ≤ b)
+    : exp (lam * y) ≤ exp (lam * a) + exp (lam * b).
+  Proof.
+    pose proof (exp_pos (lam * a)) as pa. pose proof (exp_pos (lam * b)) as pb.
+    destruct (Rle_lt_dec 0 lam) as [s | s].
+    - pose proof (exp_le _ _ (Rmult_le_compat_l _ _ _ s yb)). linarith.
+    - assert (nl : 0 ≤ - lam) by linarith.
+      assert (m : - lam * a ≤ - lam * y) by exact (Rmult_le_compat_l _ _ _ nl ay).
+      assert (z1 : - lam * a = - (lam * a)) by ring_paths.
+      assert (z2 : - lam * y = - (lam * y)) by ring_paths.
+      rewrite z1, z2 in m. assert (m' : lam * y ≤ lam * a) by linarith.
+      pose proof (exp_le _ _ m'). linarith.
+  Qed.
+
   Theorem hoeffding_chord (lam a b : R) (hab : a < b) (a0 : a ≤ 0) (b0 : 0 ≤ b)
     : (b * exp (lam * a) - a * exp (lam * b)) / (b - a)
       ≤ exp (lam * lam * ((b - a) * (b - a)) / (2 * 4)).

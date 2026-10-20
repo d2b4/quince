@@ -90,6 +90,10 @@ Section L2Space.
       rewrite <- l2_inner_self, z. exact (power_nonpos_base 0 _ (Rle_refl 0)).
   Qed.
 
+  (** Stated here for the layers that may not import [Topology/InnerProduct]. *)
+  Lemma l2_qinner_zero_l (v : Lp mu 2) : l2_qinner 0 v = 0.
+  Proof. exact (inner_zero_l (IsInnerProduct0 := isinnerproduct_l2) _ v). Qed.
+
   (** * 3. Its distance is the [L²] distance *)
 
   Theorem l2_inner_dist (u v : Lp mu 2) : inner_dist l2_qinner u v = lp_dist mu 2 one_le_two u v.
