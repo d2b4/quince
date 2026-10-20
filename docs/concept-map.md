@@ -234,9 +234,9 @@ The theory of the structures whose predicates section 1 defines.
 | Matrices over a ring: the matrix ring, transpose, the Kronecker delta | present | Quince `Algebra/Matrix`, `MatrixRing`, `MatrixTranspose`; the Kronecker delta in `FreeModule`; Coq-HoTT `Algebra.Rings.Matrix`, `KroneckerDelta`, `Vector` |
 | Polynomials over a commutative ring: the polynomial ring, evaluation, degree, division by a monic polynomial | present | Quince `Algebra/PolyList`, `PolyCongruence`, `Polynomial`, `PolyRing`, `PolyEval`, `PolyDegree`, `PolyDivision`; original, Mathlib `Polynomial` for the statement shapes |
 | Universal algebra: signatures with finite arities, algebras, homomorphisms, term algebras and their universal property | present | Quince `Algebra/UAlgebra`, `UAHom`, `UATerm`, `UATermSet`, `UATermRec`; Coq-HoTT `Algebra.Universal.Algebra`, `Homomorphism`, `TermAlgebra`, restated to finite arities; UniMath `Algebra.Universal.*` |
-| Universal algebra: congruences, quotient algebras, subalgebras, the first, second and third isomorphism theorems | present | Quince `Algebra/FinQuotient`, `UACongruence`, `UAQuotient`, `UASubalgebra`, `UAFirstIso`, `UASecondIso`, `UAThirdIso`; Coq-HoTT `Algebra.Universal.Congruence`, `Classes.theory.ua_quotient_algebra`, `ua_subalgebra`, `ua_first_isomorphism`, `ua_second_isomorphism`, `ua_third_isomorphism`, restated to finite arities; finite choice for classes original; UniMath `Algebra.Universal.*` |
-| Constructive algebra: apartness rings, constructive fields and the arithmetic of apartness and inverses in them | present | Quince `Hierarchy/ApartRing`, `Field` (`IsField` over `IsApartRing` since 2026-10-18), `ConstructiveField`; UniMath `Algebra.Apartness`, `ConstructiveStructures`; Coq-HoTT `Classes.theory.apartness`, `Classes.theory.fields` |
-| Constructive algebra: pseudo-orders, pseudo-ordered rings, and the ordered field over an apartness of HoTT Book chapter 11, the refinement named in section 1; ordered fields with decidable trichotomy, and the rationals, as instances | present | Quince `Hierarchy/PseudoOrder`, `PseudoOrderedRing`, `LatticeOfOrder`, `ConstructiveOrderedField`, `DecidablePseudoOrder`, `Numbers/RationalsConstructive`; Coq-HoTT `Classes.interfaces.orders`, `Classes.orders.orders`, `Classes.orders.rings`, `Classes.orders.lattices`, `Classes.orders.fields`; HoTT Book section 11.2 |
+| Universal algebra: congruences, quotient algebras, subalgebras, the three isomorphism theorems | present | Quince `Algebra/FinQuotient`, `UACongruence`, `UAQuotient`, `UASubalgebra`, `UAFirstIso`, `UASecondIso`, `UAThirdIso`; Coq-HoTT `Algebra.Universal.Congruence`, `Classes.theory.ua_quotient_algebra`, `ua_subalgebra`, `ua_{first,second,third}_isomorphism`, restated to finite arities; finite choice original; UniMath `Algebra.Universal.*` |
+| Constructive algebra: apartness rings, constructive fields and the arithmetic of apartness and inverses in them | present | Quince `Hierarchy/ApartRing`, `Field`, `ConstructiveField`; UniMath `Algebra.Apartness`, `ConstructiveStructures`; Coq-HoTT `Classes.theory.apartness`, `Classes.theory.fields` |
+| Constructive algebra: pseudo-orders, pseudo-ordered rings and the ordered field over an apartness, the refinement named in section 1; fields with decidable trichotomy and the rationals as instances | present | Quince `Hierarchy/PseudoOrder`, `PseudoOrderedRing`, `LatticeOfOrder`, `ConstructiveOrderedField`, `DecidablePseudoOrder`, `Numbers/RationalsConstructive`; Coq-HoTT `Classes.interfaces.orders`, `Classes.orders.{orders,rings,lattices,fields}`; HoTT Book section 11.2 |
 
 ## 10. Number theory (`theories/NumberTheory/`)
 
@@ -493,21 +493,5 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 ## Known defects, in the order the process takes them
 
-Open from the review of section 9 (2026-10-20), in the order the
-process takes them:
+None is open.
 
-1. Propositions ending in `Defined`. Twenty-two proofs of `hProp`s
-   that nothing reduces through end in `Defined`, against
-   `docs/standards/proofs.md`: seven `multiples_of_*` lemmas of
-   `Divisibility` (a truncated predicate), `lagrange` and
-   `fcard_quotient_group` (`Lagrange`), `orbit_stabiliser_card`,
-   `lcoset_path` and `lcoset_op` (`LeftCoset`), `normal_closure_in`,
-   `path_uahom` and the three `uahom_compose_*` laws (`UAHom`),
-   `qa_rec_unique` (`UAQuotient`), and `uahom_term_ext`,
-   `term_rec_restrict`, `term_restrict_rec`, `term_rec_unique`
-   (`UATermRec`). With all twenty-two switched to `Qed` the whole tree
-   builds (checked by the review, then reverted). Fix: switch them.
-2. Map rows. The two constructive-algebra rows of this section are
-   over 500 characters (510 and 566) and carry refounding dates that
-   belong to commit messages. Fix: shorten both; it fits any batch
-   of this review.

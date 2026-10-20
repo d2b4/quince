@@ -43,13 +43,13 @@ Section LeftCoset.
   Definition lcoset (x : A) : left_cosets := class_of R x.
 
   Lemma lcoset_path (x y : A) : H (op (inv x) y) -> lcoset x = lcoset y.
-  Proof. exact (qglue (R := R)). Defined.
+  Proof. exact (qglue (R := R)). Qed.
 
   Lemma lcoset_op (x h : A) : H h -> lcoset (op x h) = lcoset x.
   Proof.
     intro ph. apply lcoset_path. apply (subgroup_inv H) in ph.
     refine (transport H _ ph). group_paths op e inv.
-  Defined.
+  Qed.
 
   (** * 2. Each class is equivalent to the subgroup *)
 

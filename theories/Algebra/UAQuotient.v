@@ -109,7 +109,7 @@ Section QuotientAlgebra.
     Proof.
       apply path_uahom. funext s. funext q. revert q.
       refine (Quotient_ind_hprop (Φ s) _ _). exact (e s).
-    Defined.
+    Qed.
 
   End QuotientRec.
 

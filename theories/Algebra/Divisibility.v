@@ -45,7 +45,7 @@ Section Divisibility.
   Proof.
     intros p q. strip_truncations. destruct p as [r p], q as [s q].
     refine (tr (s * r; _)). rewrite <- q, <- p. cring_paths.
-  Defined.
+  Qed.
 
   Definition multiples_of_zero_r (a : A) : multiples_of a 0
     := tr (0; ring_mult_0_l a).
@@ -65,14 +65,14 @@ Section Divisibility.
     := tr (r; idpath).
 
   Lemma multiples_of_mult_self_r (a r : A) : multiples_of a (a * r).
-  Proof. exact (tr (r; cring_mult_comm r a)). Defined.
+  Proof. exact (tr (r; cring_mult_comm r a)). Qed.
 
   Lemma multiples_of_mult_both (a x r : A)
     : multiples_of a x -> multiples_of (a * r) (x * r).
   Proof.
     intro p. strip_truncations. destruct p as [s p].
     refine (tr (s; _)). rewrite <- p. cring_paths.
-  Defined.
+  Qed.
 
   Definition multiples_of_plus (a x y : A)
     : multiples_of a x -> multiples_of a y -> multiples_of a (x + y)
@@ -89,7 +89,7 @@ Section Divisibility.
   Proof.
     split; [| exact (multiples_of_neg a x)].
     intro p. exact (transport (multiples_of a) (ring_neg_neg x) (multiples_of_neg a _ p)).
-  Defined.
+  Qed.
 
   (** A divisor of [x] and of [x + y] divides [y]. *)
   Lemma multiples_of_plus_cancel_l (a x y : A)
@@ -97,13 +97,13 @@ Section Divisibility.
   Proof.
     intros p q. refine (transport (multiples_of a) _ (multiples_of_minus a _ x q p)).
     cring_paths.
-  Defined.
+  Qed.
 
   Lemma multiples_of_neg_l (a x : A) : multiples_of (- a) x <-> multiples_of a x.
   Proof.
     split; intro p; strip_truncations; destruct p as [r p];
       refine (tr (- r; _)); rewrite <- p; cring_paths.
-  Defined.
+  Qed.
 
   (** * 3. Homomorphisms and the zero divisor *)
 
@@ -120,7 +120,7 @@ Lemma multiples_of_ringhom {A B : Type} `{IsCommutativeRing A} `{IsCommutativeRi
 Proof.
   intro p. strip_truncations. destruct p as [r p].
   exact (tr (f r; (ringhom_mult f r a)^ @ ap f p)).
-Defined.
+Qed.
 
 Example multiples_of_int_3_12 : multiples_of 3%int 12%int := tr (4%int; idpath).
 

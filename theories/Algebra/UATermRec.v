@@ -65,7 +65,7 @@ Section TermRec.
     - exact (e s x).
     - refine (oppreserving_hom g u c @ _ @ (oppreserving_hom h u c)^).
       apply (ap (ops A u)). funext i. apply IH.
-  Defined.
+  Qed.
 
   (** * 2. The universal property *)
 
@@ -76,10 +76,10 @@ Section TermRec.
   Proof.
     apply path_uahom. funext s T.
     exact (uahom_term_ext (term_rec (term_restrict g)) g (fun _ _ => idpath) s T).
-  Defined.
+  Qed.
 
   Lemma term_restrict_rec (f : forall s, C s -> A s) : term_restrict (term_rec f) = f.
-  Proof. by funext s x. Defined.
+  Proof. by funext s x. Qed.
 
   Global Instance isequiv_term_restrict : IsEquiv term_restrict.
   Proof.
@@ -97,6 +97,6 @@ Section TermRec.
     : g = term_rec f.
   Proof.
     refine ((term_rec_restrict g)^ @ ap term_rec _). funext s x. exact (e s x).
-  Defined.
+  Qed.
 
 End TermRec.

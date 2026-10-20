@@ -90,7 +90,7 @@ Proof.
   unfold issig_uahom; cbn.
   apply path_sigma_hprop.
   exact p.
-Defined.
+Qed.
 
 (** * 3. Identities, composites and inverses *)
 
@@ -116,15 +116,15 @@ Section UAHomCompose.
   Lemma uahom_compose_assoc `{Funext} {A B C D : UAlgebra σ} (h : UAHom C D) (g : UAHom B C)
     (f : UAHom A B)
     : uahom_compose (uahom_compose h g) f = uahom_compose h (uahom_compose g f).
-  Proof. by apply path_uahom. Defined.
+  Proof. by apply path_uahom. Qed.
 
   Lemma uahom_compose_id_l `{Funext} {A B : UAlgebra σ} (f : UAHom A B)
     : uahom_compose (uahom_id B) f = f.
-  Proof. by apply path_uahom. Defined.
+  Proof. by apply path_uahom. Qed.
 
   Lemma uahom_compose_id_r `{Funext} {A B : UAlgebra σ} (f : UAHom A B)
     : uahom_compose f (uahom_id A) = f.
-  Proof. by apply path_uahom. Defined.
+  Proof. by apply path_uahom. Qed.
 
   Global Instance isuahom_inverse `{Funext} {A B : UAlgebra σ} (f : forall s, A s -> B s) `{!IsUAHom f}
     `{!forall s, IsEquiv (f s)}

@@ -43,7 +43,7 @@ Section Lagrange.
   Proof.
     refine (fcard_quotient (coset (op := op) (inv := inv) P) @ _ @ finadd_const _ _).
     apply ap, path_forall. srapply Quotient_ind_hprop. exact (fcard_class P).
-  Defined.
+  Qed.
 
   Corollary divides_fcard_subgroup : (fcard (subgroup_carrier P) | fcard A).
   Proof. exact (index (op := op) (e := e) (inv := inv) P; lagrange^). Defined.
@@ -65,6 +65,6 @@ Section QuotientOrder.
 
   Corollary fcard_quotient_group
     : fcard (quotient (op := op) (inv := inv) N) * fcard (subgroup_carrier N) = fcard A.
-  Proof. exact (lagrange N)^. Defined.
+  Proof. exact (lagrange N)^. Qed.
 
 End QuotientOrder.

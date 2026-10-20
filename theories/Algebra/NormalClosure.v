@@ -57,7 +57,7 @@ Section NormalClosure.
   Proof.
     intro px. refine (transport normal_closure _ (generated_in conjugate _ (conj_in e x px))).
     group_paths op e inv.
-  Defined.
+  Qed.
 
   Global Instance isnormal_normal_closure : IsNormalSubgroup op e inv normal_closure.
   Proof.

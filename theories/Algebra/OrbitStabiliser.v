@@ -118,6 +118,6 @@ Section OrbitStabiliser.
   Proof.
     refine (lagrange S @ _). apply (ap (fun n => n * _)).
     exact (fcard_equiv' orbit_stabiliser_equiv).
-  Defined.
+  Qed.
 
 End OrbitStabiliser.
