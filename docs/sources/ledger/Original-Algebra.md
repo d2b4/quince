@@ -1,0 +1,164 @@
+# Original: algebra, linear algebra, tensors and topology
+
+Rows for the original files (no upstream proof) under `theories/Algebra/`, `theories/LinearAlgebra/`, `theories/Tensor/`, `theories/Topology/`.
+Their history is in `Original.md`; the conventions are in
+`docs/sources/ledger.md`.
+
+| Quince file | Lines | Note |
+| --- | --- | --- |
+| `theories/Algebra/OrbitStabiliser.v` | 123 | original [1] |
+| `theories/Algebra/SymmetricGroup.v` | 172 | original [2] |
+| `theories/Algebra/Transpositions.v` | 110 | original (transpositions generate, by the kernel's `fin_equiv_hfiber`; shape from Mathlib `Equiv.Perm.closure_isSwap`) |
+| `theories/Algebra/PairSums.v` | 135 | original (Boolean order on `nat`, `Fin` bounds, sums in the two-element group) |
+| `theories/Algebra/Sign.v` | 212 | original [3] |
+| `theories/Algebra/NormalClosure.v` | 89 | original [4] |
+| `theories/Algebra/CRingNormal.v` | 126 | original [5] |
+| `theories/Algebra/CRingTactic.v` | 249 | original [6] |
+| `theories/Algebra/FreeModuleRec.v` | 85 | original [7] |
+| `theories/Algebra/PolyList.v` | 111 | original [8] |
+| `theories/Algebra/PolyCongruence.v` | 96 | original [9] |
+| `theories/Algebra/Polynomial.v` | 175 | original [10] |
+| `theories/Algebra/PolyRing.v` | 157 | original [11] |
+| `theories/Algebra/PolyEval.v` | 126 | original [12] |
+| `theories/Algebra/PolyDegree.v` | 131 | original [13] |
+| `theories/Algebra/PolyDivision.v` | 143 | original [14] |
+| `theories/Algebra/FinQuotient.v` | 145 | original [15] |
+| `theories/Algebra/Divisibility.v` | 128 | original [16] |
+| `theories/Algebra/FiniteAbelianPower.v` | 76 | original [17] |
+| `theories/Algebra/InversePairs.v` | 92 | original [18] |
+| `theories/LinearAlgebra/VectorSpace.v` | 170 | original over section 9's `FreeModuleRec` [19] |
+| `theories/LinearAlgebra/LinearMap.v` | 153 | original over section 9's `MatrixRing` [20] |
+| `theories/LinearAlgebra/ClearColumn.v` | 127 | original over section 11's `LinearMap` [21] |
+| `theories/LinearAlgebra/Solutions.v` | 91 | original over section 11's `LinearMap` and `RowSwitch` [22] |
+| `theories/LinearAlgebra/LinearSystem.v` | 223 | original over section 11's `Echelon` and `Elimination` [23] |
+| `theories/LinearAlgebra/PermSum.v` | 156 | original over section 9's `Sign` and section 4's `FiniteSum`; statement shapes from Mathlib [24] |
+| `theories/LinearAlgebra/Determinant.v` | 222 | original, the Leibniz formula as an `fsum` over the kernel's `finite_aut`; statement shapes from [25] |
+| `theories/LinearAlgebra/FunSum.v` | 183 | original over section 4's `FiniteSum`; statement shapes from Mathlib `Fintype.sum_sum_type`, [26] |
+| `theories/LinearAlgebra/DetMult.v` | 121 | original; statement shapes from Mathlib `Matrix.det_permute`, `Matrix.det_mul`; over any commutative ring |
+| `theories/LinearAlgebra/DetInvertible.v` | 166 | original over section 11's `Determinant`, `DetMult` and `Invertible`; statement shapes from Mathlib [27] |
+| `theories/LinearAlgebra/DotProduct.v` | 134 | original over section 9's `FreeModule`, `MatrixRing` and `MatrixTranspose`; statement shapes from [28] |
+| `theories/LinearAlgebra/EuclideanNorm.v` | 166 | original over section 11's `DotProduct`; statement shapes from Mathlib [29] |
+| `theories/LinearAlgebra/GramSchmidt.v` | 140 | original over section 11's `DotProduct` and `EuclideanNorm`; statement shapes from Mathlib [30] |
+| `theories/LinearAlgebra/OrthogonalProjection.v` | 165 | original over section 11's `VectorSpace` and `GramSchmidt`; statement shapes from Mathlib [31] |
+| `theories/LinearAlgebra/LeastSquares.v` | 201 | original over section 11's `OrthogonalProjection` and `LinearSystem`; textbook statements, shapes [32] |
+| `theories/LinearAlgebra/Symmetric.v` | 109 | original over section 9's `MatrixTranspose` and section 11's `LinearMap` [33] |
+| `theories/LinearAlgebra/Semidefinite.v` | 212 | original over section 11's `Symmetric` and `DotProduct` [34] |
+| `theories/Topology/Base.v` | 154 | original over `Topology/Space` [35] |
+| `theories/Topology/OrderTopology.v` | 203 | original over `Topology/Base` [36] |
+| `theories/Topology/Metric.v` | 186 | original over `Topology/Base` and `FilterLimit` [37] |
+| `theories/Topology/MetricLimit.v` | 107 | original over `Topology/Metric` [38] |
+| `theories/Topology/RealMetric.v` | 104 | original over `Topology/MetricLimit` and section 5's `Sequences` and `Continuity` [39] |
+| `theories/Topology/Compact.v` | 206 | original over `Topology/Space` [40] |
+| `theories/Topology/MetricCompact.v` | 136 | original over `Topology/Metric` and `Compact` [41] |
+| `theories/Topology/CompactInterval.v` | 122 | original over `Topology/Compact`, `MetricCompact`, `RealMetric` and `Analysis/IntervalCover` [42] |
+| `theories/Topology/CompleteMetric.v` | 131 | original over `Topology/Metric`, `MetricLimit` and `RealMetric` [43] |
+| `theories/Topology/Contraction.v` | 224 | original over `Topology/CompleteMetric` [44] |
+| `theories/Topology/TopAdjunction.v` | 130 | original over `Topology/CategoryTop` and Categories/Adjunction [45] |
+| `theories/Topology/TopUnivalent.v` | 112 | original over `Topology/CategoryTop` and Categories/Univalent [46] |
+| `theories/Topology/Interior.v` | 206 | original over `Topology/Space` and `FilterLimit`, with Coq-HoTT's `PropResizing` as a hypothesis [47] |
+| `theories/Topology/Hausdorff.v` | 205 | original over `Topology/Interior`, `Compact` and `ContinuousMap`, with Coq-HoTT's `PropResizing` as a hypothesis [48] |
+| `theories/Topology/InnerProduct.v` | 142 | original over section 9's `Algebra/Module` [49] |
+| `theories/Topology/InnerNorm.v` | 179 | original over `Topology/InnerProduct`, `Metric` and section 5's `sqrt` [50] |
+| `theories/Topology/Parallelogram.v` | 134 | original over `Topology/InnerProduct` and section 9's `Algebra/Module` [51] |
+| `theories/Topology/NearestPoint.v` | 156 | original over `Topology/InnerNorm` and `Parallelogram` [52] |
+| `theories/Topology/NearestExists.v` | 253 | original over `Topology/Hilbert`, `NearestPoint` and `Compact` [53] |
+| `theories/Topology/OrthoProjection.v` | 220 | original over `Topology/NearestPoint` [54] |
+| `theories/Topology/LinearFunctional.v` | 206 | original over `Topology/InnerNorm`, `MetricLimit` and `Parallelogram` [55] |
+| `theories/Topology/Riesz.v` | 124 | original over `Topology/OrthoProjection` and `LinearFunctional` [56] |
+| `theories/Topology/BilinearForm.v` | 112 | original over `Topology/LinearFunctional` and `Algebra/Bilinear` [57] |
+| `theories/Topology/LaxMilgram.v` | 183 | original over `Topology/Riesz`, `BilinearForm` and `Contraction` [58] |
+| `theories/Topology/SupMetric.v` | 110 | original over `Analysis/FiniteMax` and `Topology/CompleteMetric` [59] |
+| `theories/Algebra/Bilinear.v` | 126 | original over `Algebra/ModuleHom` [60] |
+| `theories/Algebra/AlgebraOver.v` | 109 | original over `Algebra/Module`, `RingHom` and `Ideal` [61] |
+| `theories/Tensor/FormalSum.v` | 98 | original [62] |
+| `theories/Tensor/FreeModuleOn.v` | 160 | original over `Tensor/FormalSum` and `Algebra/Module` [63] |
+| `theories/Tensor/FreeModuleOnRec.v` | 164 | original over `Tensor/FreeModuleOn` and `Algebra/FreeModuleRec` [64] |
+| `theories/Tensor/Multilinear.v` | 129 | original over `Algebra/ModuleHom` [65] |
+| `theories/Tensor/TensorFree.v` | 176 | original over `Tensor/TensorRec`, `Algebra/FreeModuleRec` and `Combinatorics/FinArith` [66] |
+| `theories/Tensor/KroneckerProduct.v` | 141 | original over `Tensor/TensorFree`, `TensorFunctor` and `Algebra/MatrixRing` [67] |
+| `theories/Tensor/Shape.v` | 115 | original over `Combinatorics/FinArith` [68] |
+| `theories/Tensor/TensorArray.v` | 193 | original over `Tensor/Shape` and `Algebra/Matrix` [69] |
+| `theories/Tensor/Contraction.v` | 152 | original over `Tensor/TensorArray`, `TensorFree` and `KroneckerProduct` [70] |
+| `theories/Tensor/FreeAlgebra.v` | 207 | original over `Tensor/FreeModuleOnRec` and `Algebra/AlgebraOver` [71] |
+| `theories/Tensor/TensorAlgebra.v` | 152 | original over `Tensor/FreeAlgebra`, `Algebra/QuotientRing`, `QuotientModule` and `IdealGenerated` [72] |
+| `theories/Tensor/TensorAlgebraRec.v` | 130 | original over `Tensor/TensorAlgebra` and `FreeAlgebra` [73] |
+| `theories/Topology/RealContinuous.v` | 215 | original over `Topology/MetricLimit`, `RealMetric` and `MetricCompact` [74] |
+| `theories/Topology/FunctionAlgebra.v` | 187 | original over `Analysis/PolyFun` [75] |
+
+Notes:
+
+1. (orbits an equivalence relation, the stabiliser a subgroup, the orbit-stabiliser equivalence and its count by Lagrange; shapes from Mathlib `MulAction.orbitEquivQuotientStabilizer`, `MulAction.card_orbit_mul_card_stabilizer_eq_card_group`)
+2. (the symmetric group under Funext; transpositions on a type with decidable paths; shapes from Mathlib `Equiv.Perm`, `Equiv.swap`)
+3. (the sign as the parity of inversions, a group homomorphism; shapes from Mathlib `Equiv.Perm.sign`, `sign_mul`, `sign_swap`)
+4. (the normal closure as the subgroup generated by an inductive family of conjugates, with its universal property; shapes from Mathlib `Subgroup.normalClosure`, `Subgroup.normalClosure_normal`, `Subgroup.normalClosure_le_normal`)
+5. (commutative ring expressions normalised by sorting signed monomials and cancelling opposite neighbours; the shape of Rocq Stdlib `ring`'s Ring_polynom, nothing copied)
+6. (the reflective `cring_paths` tactic proving ring identities without a decidable or Prop-valued equality; the method of Rocq Stdlib `ring`, nothing copied)
+7. (the homomorphism from the free module of rank `n` given by `n` elements, unique; shapes from Mathlib `Basis.constr`, `Basis.constr_basis`, `Basis.ext`)
+8. (operations on coefficient lists with the Horner product, and their coefficients; shapes from Mathlib `Polynomial.coeff_add`, `coeff_neg`, `coeff_smul`)
+9. (`peq` equality of coefficients, a congruence for sums, negatives, scalars, shifts and Horner products in each argument; shape from Mathlib `Polynomial.ext_iff`)
+10. (polynomials as the set quotient of coefficient lists, a module with the Horner identity; shapes from Mathlib `Polynomial`, `Polynomial.C`, `Polynomial.X`)
+11. (the commutative ring by induction on lists through the Horner identity; shapes from Mathlib `Polynomial.commRing`, `Polynomial.C_mul'`, `Polynomial.X_mul`)
+12. (evaluation by Horner's rule along a ring homomorphism, unique; shapes from Mathlib `Polynomial.eval₂`, `Polynomial.eval₂RingHom`, `Polynomial.ringHom_ext`)
+13. (degree bounds as vanishing coefficients, and the top coefficient of a product by a monic; shapes from Mathlib `Polynomial.degree_lt_iff_coeff_zero`, `Polynomial.Monic`, `Polynomial.coeff_mul_degree_add_degree`)
+14. (division by a monic polynomial, unique; shapes from Mathlib `Polynomial.divByMonic`, `Polynomial.modByMonic`, `Polynomial.div_modByMonic_unique`)
+15. (families of classes on `Fin n` by induction on `n`, without choice or Univalence, with `fin_quotient_rec` and `fin_merely_choice`; the shape of Coq-HoTT `Classes.theory.ua_quotient_algebra` `quotient_ind_prop_family_prod` and `Spaces.Finite.Finite` `finite_choice`)
+16. (divisibility as the principal-ideal predicate `multiples_of` of `IdealGenerated`, no second definition; statement list from Stdlib `Znumtheory`, generalised to a commutative ring)
+17. (in a finite abelian group `x ^ |G| = e`, by comparing the product of an enumeration with the product of its translates; statement from Mathlib `pow_card_eq_one`)
+18. (a list without repetition closed under a fixed-point-free involutive inverse has product one; Gauss, Disquisitiones art. 77)
+19. (span, linear independence, the standard basis, the columns of a matrix; statement list from Mathlib `Submodule.span`, `LinearIndependent`, `Pi.basisFun`, `Matrix.mulVec`)
+20. (matrices equivalent to module maps, the inverse matrix, invertible iff the action is an equivalence; statement list from Mathlib `LinearMap.toMatrix'`, `Matrix.toLin'_mul`, `LinearMap.ker_eq_bot`)
+21. (clearing a column by one matrix, invertible when the pivot row's own multiple is zero; the clearing step of UniMath `gauss_clear_column`)
+22. (solutions as a translate of the kernel, unique when the matrix is invertible, unchanged by an invertible left factor; statement shapes from Mathlib `Matrix.mulVec`, `LinearMap.ker`)
+23. (solvability decided from the pivoted form by induction on columns peeling the last, computing, checked over the two-element field)
+24. `Finset.prod_equiv`, `Finset.sum_eq_single`, `Equiv.Perm.sign_mul`
+25. Mathlib `Matrix.det_apply`, `det_one`, `det_transpose`, `det_updateRow_add`, `det_zero_of_row_eq`, `det_permute`
+26. `Fintype.sum_prod_type`, `Finset.sum_comm`, `Finset.prod_univ_sum`
+27. `Matrix.det_of_upperTriangular`, `Matrix.det_of_lowerTriangular`, `Matrix.isUnit_iff_isUnit_det`, `Matrix.det_nonsing_inv`; the decision computes
+28. Mathlib `Matrix.dotProduct`, `Matrix.dotProduct_mulVec`; over any commutative ring
+29. `real_inner_mul_inner_self_le`, `real_inner_le_norm`, `norm_add_le`; over any ordered field, the square root a section hypothesis
+30. `InnerProductSpace.gramSchmidt`, `gramSchmidt_orthogonal`; the definitions compute, checked over the two-element field
+31. `orthogonalProjection`, `eq_orthogonalProjection_of_mem_of_inner_eq_zero`, `span_gramSchmidt`
+32. from Mathlib `orthogonalProjection_minimal`, `norm_sub_sq_eq_norm_sq_add_norm_sq`; the solution computes, checked over the two-element field
+33. (symmetric matrices, the Gram matrix, the inverse of a symmetric matrix; shapes from Mathlib `Matrix.IsSymm`, `Matrix.isSymm_transpose_mul_self`); `gram` and `matrix_inverse_symmetric` moved here from `Statistics/LinearRegression` the same day
+34. (positive semidefinite matrices, the Gram matrix and `Bᵀ W B`, the covariance matrix `Dᵀ diag(w) D` of weighted points; textbook statements, shapes from Mathlib `Matrix.PosSemidef`, `Matrix.posSemidef_conjTranspose_mul_self`); the covariance computes, checked over the two-element field
+35. (bases, the generated topology, its leastness, continuity into it; Munkres, *Topology*, section 13; UniMath `TopologyGenerated` read for the shapes)
+36. (the order topology generated by the boxes of finitely many ray bounds, over any mere relation; rays and intervals open, continuity into it; Munkres, *Topology*, section 14)
+37. (the property class `IsMetric` over an explicit distance into `R`; the metric topology generated by the balls, open sets and neighbourhoods by centred balls, a neighbourhood of each of its points open without resizing, metric spaces Hausdorff; Munkres, *Topology*, section 20; Mathlib `Topology.MetricSpace.Pseudo.Defs` for the shapes)
+38. (limits along filters and continuity at a point by epsilons, continuity from continuity at every point; Munkres, sections 18 and 21; Mathlib `Metric.tendsto_nhds`, `Metric.continuousAt_iff`, `continuous_iff_continuousAt` for the shapes)
+39. (`Rdist` a metric; `Un_cv`, `continuity_pt` and continuity everywhere agree with the topological notions; Munkres, section 21)
+40. (`IsCompact` by finite subcovers given as lists of indices of type-indexed open covers; the empty subset, points, binary joins, continuous images, closed subsets as open complements, closed parts of compact subsets under `ExcludedMiddle`; Munkres, *Topology*, section 26; Mathlib `Topology.Compactness.Compact` for the shapes)
+41. (compact subsets of a metric space lie in a ball around any point and are closed, by covers indexed by small types; Munkres, sections 26 and 27; Mathlib `IsCompact.isBounded`, `IsCompact.isClosed` for the shapes)
+42. (Heine-Borel for `[a, b]` under `ExcludedMiddle` by the supremum argument; closed intervals closed; continuous functions bounded on `[a, b]` again, from compactness; Munkres, section 27; Mathlib `isCompact_Icc` for the shape)
+43. (the carrier of a metric a set; `IsCauchy`, convergent sequences Cauchy, limits unique; `IsComplete`; `R` complete from section 5's `R_complete`, whose `Cauchy_crit` is `IsCauchy Rdist` by definition; Munkres, *Topology*, section 43; Mathlib `Metric.cauchySeq_iff`, `CompleteSpace` for the shapes)
+44. (`IsContraction`; the iterates Cauchy by the tail bound `(1 - k) d(xₘ, xₚ₊ₘ) ≤ kᵐ (1 - kᵖ) d(x, f x)`; fixed points unique; the Banach fixed-point theorem for a merely inhabited complete space, the iterates from any point tending to the fixed point; `x / 2 + 1` on `R` fixes `2`; Munkres, section 43 and exercise 7 of section 45; Mathlib `Topology.MetricSpace.Contracting` for the shapes)
+45. (the discrete and indiscrete functors from sets; discrete ⊣ forgetful, and forgetful ⊣ indiscrete under Univalence, units and counits identities; Munkres, *Topology*, section 13; Mac Lane, *Categories for the Working Mathematician*, section IV.1)
+46. (under Univalence a homeomorphism gives a path of spaces on sets along which transport is the homeomorphism, so isomorphisms out of a space are a retract of based paths and `top_precategory` is univalent; paths are homeomorphisms; the structure identity principle of the HoTT Book, section 9.8)
+47. (subsets resized into a lower universe, so the opens inside a subset form a family in its own universe; the interior open and greatest, a neighbourhood of each of its points open, continuity from continuity at every point, the metric cases recovered; UniMath `Topology.Topology` `neighborhood_isOpen` at commit `5ed6c6b7` and Munkres, *Topology*, sections 13, 17 and 18, for the statements)
+48. (opens with a property indexed by resized subsets; compact subsets and points of a Hausdorff space closed, `MetricCompact` `compact_closed` recovered; under `ExcludedMiddle` a continuous bijection from a compact space onto a Hausdorff space a homeomorphism; Munkres, *Topology*, sections 17 and 26, for the statements)
+49. (the property class `IsInnerProduct` over an explicit real inner product, a refinement of `IsLeftModule`; linearity on the right, Cauchy-Schwarz in squared form, the reals by multiplication; Kreyszig, *Introductory Functional Analysis with Applications*, sections 3.1 and 3.2, for the statements; FormalML `CertRL/LM/hilbert` not used, being LGPL-3)
+50. (the norm, its homogeneity, `|ip u v| ≤ ‖u‖ ‖v‖`, the triangle inequality and finite sums, the induced metric `IsMetric`, `Rdist` on the reals; Kreyszig, section 3.1, for the statements)
+51. (`IsConvex` and the property class `IsSubspace` over a module, midpoints, subspaces convex and closed under differences; the parallelogram law and its midpoint form; the tactic `inner_expand`; Kreyszig, *Introductory Functional Analysis with Applications*, sections 3.1 and 3.3, for the statements)
+52. (`IsNearest`; nearest points of a convex subset unique, by the midpoint identity, and characterised by `ip (x - y) (z - y) ≤ 0`; Kreyszig, section 3.3, theorem 3.3-1 and lemma 3.3-2; Mathlib `norm_eq_iInf_iff_real_inner_le_zero` for the shape)
+53. (closed subsets of a metric space contain their limits under `ExcludedMiddle`, and conversely under `HasTrChoice 0 nat`; propositions resized to the lowest universe under `ExcludedMiddle`; points of a convex subset near the infimum of the distances near each other; the nearest point of a closed convex inhabited subset of a Hilbert space under `ExcludedMiddle` and the kernel's `HasTrChoice 0 nat`, the limit of a minimising sequence; Kreyszig, section 3.3, theorem 3.3-1; FormalML `ProbTheory/OrthoProject` `ortho_projection_hilbert` read for the shape at commit `8ee433dc802fca35f6bceb6dacb69d3c1315e886`, its proof being in the LGPL-3 `CertRL/LM/hilbert`, not used)
+54. (the orthogonal complement, a subspace; nearest points of a subspace as orthogonal residues; orthogonal decompositions unique; the projection onto a closed subspace of a Hilbert space, its uniqueness, the decomposition, idempotence, linearity, Pythagoras and `‖P x‖ ≤ ‖x‖`; Kreyszig, sections 3.3 and 3.4, theorem 3.3-4; Mathlib `orthogonalProjection` for the shapes)
+55. (`IsLinearFunctional` over a module, its kernel a subspace; `IsBounded`; bounded functionals continuous and continuous ones bounded; the kernel of a bounded functional closed; `ip z` bounded; `inner_ext`; Kreyszig, *Introductory Functional Analysis with Applications*, sections 2.7 and 2.8, for the statements)
+56. (representing vectors unique; the Riesz representation theorem under `ExcludedMiddle` and `HasTrChoice 0 nat`, by projecting onto the kernel; the representing vector attains the bound; Kreyszig, section 3.8, theorem 3.8-1; FormalML `CertRL/LM/continuous_linear_map` LGPL-3, not used)
+57. (`IsBilinear` of `Algebra/Bilinear` since 2026-10-19, in place of its own class, `IsBoundedForm`, `IsCoercive`; the inner product bounded and coercive; solutions of `a u = f` unique for a coercive form; Evans, *Partial Differential Equations*, section 6.2.1, for the definitions)
+58. (the operator `form_op` of a bounded form by Riesz, respecting differences and bounded by `m`; the Lax-Milgram theorem under `ExcludedMiddle` and `HasTrChoice 0 nat`, as the fixed point of the contraction `u - ρ (A u - z)`; Evans, section 6.2.1, theorem 1; Brezis, corollary 5.8, for the proof; FormalML `CertRL/LM/lax_milgram` LGPL-3, not used)
+59. (the sup distance on `X -> R` for finite `X`; a metric under `Funext`, complete through coordinate limits; FormalML CertRL/mdp's `Rmax_norm` and `Rfct_CompleteSpace` build the same space, none of their proofs used)
+60. (`IsBilinear` for maps `M -> N -> P` of left modules; homomorphisms in each argument, zero and negatives; composites with homomorphisms; multiplication and the scalar action over a commutative ring; Mathlib `LinearMap.BilinMap` for the statement shapes)
+61. (`IsAlgebra R A`, a ring and a left module with the action commuting with multiplication on both sides; the structure map `r ↦ r 1` a ring homomorphism; multiplication by a fixed element linear on either side; two-sided ideals submodules; a commutative ring over itself; Mathlib `Algebra`, `Algebra.ofModule` for the statement shapes)
+62. (formal sums, lists of coefficient-generator pairs on any type; scaling; the steps that swap, merge and drop terms, compatible with concatenation; Mathlib `LinearAlgebra.Finsupp` for the statement shapes)
+63. (the free module on a type as the set quotient of formal sums by the steps; terms moving past sums; the left module laws; the generators)
+64. (evaluation of formal sums; the induced homomorphism, sending each generator to its image, and its uniqueness; the free module on `Fin n` isomorphic to `fvec n`; Mathlib `Finsupp.linearCombination` for the statement shapes)
+65. (updating one coordinate of a dependent function on `Fin n`; `IsMultilinear` for a family of modules; a homomorphism in each coordinate, zero when a coordinate is, composites with homomorphisms; Mathlib `LinearAlgebra.Multilinear.Basic` for the statement shapes)
+66. (homomorphisms out of `Rᵐ ⊗ Rⁿ` determined on pure tensors of basis vectors; the Kronecker delta on pairs; `Rᵐ ⊗ Rⁿ ≃ Rᵐⁿ` as modules through `equiv_fin_mul`, basis to basis, the coordinates of `u ⊗ w` the products `u i * w j`; Mathlib `Basis.tensorProduct` for the statement shapes)
+67. (the Kronecker product of matrices, its entries at pairs of indices; it represents `f_A ⊗ f_B` through `Tensor/TensorFree`'s isomorphisms; the mixed product law from functoriality and the faithfulness of the matrix action, with no sum reindexed; the Kronecker product of identities the identity; transposition distributing over it by computation; Mathlib `Matrix.kroneckerMap`, `Matrix.mul_kronecker_mul` for the statement shapes)
+68. (shapes as lists of dimensions; index tuples; the size of a shape; `idx (s ++ t) ≃ idx s × idx t`; `idx s ≃ Fin (size s)`, lexicographic through `equiv_fin_mul`; exchanging two adjacent coordinates at a position, an involution; inserting a repeated coordinate at a position; numpy's `ndarray.shape` and `ravel_multi_index` for the statement shapes)
+69. (arrays of a shape as a left module; pulling back along a map of indices, linear; reshaping between shapes of equal size, its identity and composition laws, an equivalence; transposing adjacent indices at a position, an involution, the matrix transpose on `[m; n]` by computation; vectors and matrices as arrays; the outer product, bilinear; numpy's `reshape`, `transpose`, `outer` for the statement shapes)
+70. (contracting adjacent indices at a position, linear; the matrix product, the action on vectors and the trace as contractions of outer products, Einstein summation, all by computation; `Rᵐ ⊗ Rⁿ ≃` arrays of shape `[m; n]` as modules, `u ⊗ w` to the outer product; Kronecker entries as outer-product entries; numpy's `einsum`, `tensordot` for the statement shapes)
+71. (the free module on words with concatenation extended bilinearly: linear on each side, associative and unital by reduction to words, an `R`-algebra; the homomorphism to an algebra sending a word to the product of its letters' images, a ring and module homomorphism, and its uniqueness; Mathlib `FreeAlgebra`, `FreeAlgebra.lift` for the statement shapes)
+72. (the multilinearity relations in each letter of a word; the two-sided ideal they generate; `T(M)` the quotient ring and quotient module, an `R`-algebra; classes of words multilinear, multiplicative under concatenation; `ι : M -> T(M)` linear; Mathlib `TensorAlgebra` for the statement shapes)
+73. (the relations vanish under the free algebra's homomorphism, so the generated ideal lies in its kernel; the induced algebra homomorphism `T(M) -> A` extending a linear `f`, a ring and module homomorphism with `talg_rec ∘ ι = f`; its uniqueness and the extensionality of algebra homomorphisms out of `T(M)`; Mathlib `TensorAlgebra.lift`, `lift_unique` for the statement shapes)
+74. (real functions on a metric space continuous exactly in the epsilon-delta sense; constants, sums, negations, differences, constant multiples, absolute values, maxima and minima continuous; the set where one lies below another open; bounded on a compact space; Rudin, *Principles of Mathematical Analysis*, 4.9 and 4.15, for the statements)
+75. (`IsFunctionAlgebra`, predicates on `X -> R` with the constants, closed under pointwise sums and products; closed under polynomial functions; the pointwise uniform closure, closed under sums and multiples and closed; separating points, and under `ExcludedMiddle` two-point interpolation; the polynomial functions an example; Rudin, 7.28 to 7.31)

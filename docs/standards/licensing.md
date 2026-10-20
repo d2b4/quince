@@ -44,7 +44,7 @@ carries three things, one for each condition of the license's section 4:
 
 When the source ships a `NOTICE` file, its notice file in
 `docs/sources/licenses/` keeps that `NOTICE` too, and the root `NOTICE`
-repeats its attribution lines (4(d)). The ledger section records the
+repeats its attribution lines (4(d)). The source's ledger file records the
 license, the commit, and whether a `NOTICE` exists. The script rejects
 an Apache-2.0 header that has no `Changes:` line or that names no
 existing notice file.

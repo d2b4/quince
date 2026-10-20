@@ -7,7 +7,7 @@ evidence each step leaves behind.
 
 | Step | Document | Leaves behind |
 | --- | --- | --- |
-| Choose the next gap in the [concept map](../concept-map.md) | [selecting-sources.md](selecting-sources.md) | A node changing state in the map; for a new source, a section in `docs/sources/ledger.md` |
+| Choose the next gap in the [concept map](../concept-map.md) | [selecting-sources.md](selecting-sources.md) | A node changing state in the map; for a new source, a file under `docs/sources/ledger/`, listed in `docs/sources/ledger.md` |
 | Port one file | [porting-workflow.md](porting-workflow.md) | The `.v` file, its header, a ledger row |
 | Record where it came from | [source-attribution.md](source-attribution.md) | Header fields and ledger columns |
 | Review a landed section, when due | [reviewing.md](reviewing.md) | Findings under "Known defects" in the concept map; a `Review:` commit |

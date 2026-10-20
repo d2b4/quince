@@ -41,7 +41,8 @@ For one file from an already-selected source.
    needs a fact not in Quince, add it as a helper lemma in the lowest
    layer that can state it, not inline.
 
-7. **Record the metrics** in the ledger row: upstream line count, Quince
+7. **Record the metrics** in the ledger row, in the file under
+   `docs/sources/ledger/` that the index `docs/sources/ledger.md` names: upstream line count, Quince
    line count, and one of `mechanical` (import and tactic renames
    only), `adapted` (new helper lemmas, same proof shape), or
    `reproved` (different proof). These numbers show how much

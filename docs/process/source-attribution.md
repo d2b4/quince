@@ -1,7 +1,8 @@
 # Source attribution
 
 Every ported file says where it came from in two places that must agree:
-the file's docstring and its row in `docs/sources/ledger.md`.
+the file's docstring and its row in the ledger, in the file under `docs/sources/ledger/` that
+the index `docs/sources/ledger.md` names.
 
 ## In the file header
 
@@ -14,10 +15,12 @@ the file's docstring and its row in `docs/sources/ledger.md`.
 
 ## In the ledger
 
-One section per source with: upstream URL, license (name, the URL where
+One file per source under `docs/sources/ledger/` with: upstream URL, license (name, the URL where
 it was read, and the date), and the pinned commit. Then one row per
 file with the upstream path or identifier, the Quince path, the line
-counts, and the port kind.
+counts, and the port kind. Original files have no source and are
+split by top-level directory; `docs/sources/ledger.md` says where a
+new row goes and how a long cell is noted.
 
 ## License obligations
 

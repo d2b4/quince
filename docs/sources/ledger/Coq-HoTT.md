@@ -1,0 +1,178 @@
+# Coq-HoTT
+
+- Upstream: <https://github.com/HoTT/Coq-HoTT>
+- License: BSD 2-clause, `LICENSE.txt` in the repository, read 2026-10-16;
+  kept verbatim in `docs/sources/licenses/Coq-HoTT.md`. The kernel
+  directories of `docs/standards/kernel.md` are a build dependency,
+  imported and not copied. Files re-proved from the directories above
+  the kernel line are derived work: they stay under BSD 2-clause, carry
+  the notice, and name the module in their header.
+- Commit the ports read from: `fd312335d7949eb2b29aa33ad8552d5f49018a32`
+  (the `coq-hott` 9.1 pin in `quince.opam`).
+- Route: translated onto the Quince tower per `docs/standards/hierarchy.md`;
+  `reproved` when the shape changed, `adapted` when only names and scope
+  handling changed.
+
+| Coq-HoTT module | Quince file | Upstream lines | Quince lines | Port kind |
+| --- | --- | --- | --- | --- |
+| HoTT.Classes.interfaces.canonical_names (operation classes) | `theories/Hierarchy/Operations.v` | 513 | 95 | reproved [1] |
+| HoTT.Classes.interfaces.canonical_names (`mc_scope` notations) | `theories/Hierarchy/Notations.v` | 513 | 90 | adapted [2] |
+| HoTT.Classes.interfaces.orders and canonical_names | `theories/Hierarchy/Orders.v` | 199 | 222 | reproved [3] |
+| HoTT.Classes.interfaces.abstract_algebra | `theories/Hierarchy/Apartness.v` | 463 | 128 | reproved [4] |
+| HoTT.Classes.interfaces.abstract_algebra (`IsSemiGroup` through `IsAbGroup`) | `theories/Hierarchy/Monoid.v` | 463 | 239 | reproved [5] |
+| HoTT.Classes.interfaces.abstract_algebra | `theories/Hierarchy/Ring.v` | 463 | 231 | reproved [6] |
+| HoTT.Classes.interfaces.abstract_algebra | `theories/Hierarchy/Field.v` | 463 | 129 | reproved [7] |
+| HoTT.Classes.theory.apartness, Classes.theory.fields; also UniMath Algebra.Apartness, Algebra.ConstructiveStructures | `theories/Hierarchy/ApartRing.v` | 548 | 183 | reproved [8] |
+| HoTT.Classes.theory.fields; also UniMath Algebra.ConstructiveStructures | `theories/Hierarchy/ConstructiveField.v` | 318 | 143 | reproved [9] |
+| HoTT.Classes.interfaces.orders, Classes.orders.orders | `theories/Hierarchy/PseudoOrder.v` | 762 | 192 | reproved [10] |
+| HoTT.Classes.interfaces.orders, Classes.orders.rings, Classes.orders.semirings | `theories/Hierarchy/PseudoOrderedRing.v` | 1540 | 179 | reproved [11] |
+| HoTT.Classes.interfaces.orders, Classes.orders.lattices | `theories/Hierarchy/LatticeOfOrder.v` | 855 | 152 | reproved [12] |
+| HoTT.Classes.interfaces.orders, Classes.orders.fields; HoTT Book section 11.2 | `theories/Hierarchy/ConstructiveOrderedField.v` | 295 | 114 | reproved [13] |
+| HoTT.Classes.orders.orders, Classes.orders.lattices | `theories/Hierarchy/DecidablePseudoOrder.v` | 1219 | 129 | reproved [14] |
+| HoTT.Classes.interfaces.orders | `theories/Hierarchy/OrderedRing.v` | 199 | 239 | reproved [15] |
+| HoTT.Classes.implementations.peano_naturals (semiring, order, distance) and Classes.theory.naturals (initiality) | `theories/Numbers/Nat.v` | 960 | 195 | reproved [16] |
+| HoTT.Classes.implementations.natpair_integers (ring, integral domain) | `theories/Numbers/Int.v` | 1116 | 154 | reproved (on the kernel's `Spaces.Int`, not a quotient of pairs; the zero-product law by signs) |
+| HoTT.Classes.implementations.natpair_integers (the semiring orders) | `theories/Numbers/IntOrder.v` | 1116 | 226 | reproved [17] |
+| HoTT.Classes.implementations.field_of_fractions [18] | `theories/Numbers/Rationals.v` | 560 | 166 | reproved [19] |
+| HoTT.Classes.implementations.field_of_fractions (module Frac ring laws, FracField `F_ring`) | `theories/Numbers/RationalsRing.v` | 560 | 118 | reproved (each law one `int_ring` call after quotient induction into an hProp; no Funext) |
+| HoTT.Classes.implementations.field_of_fractions (FracField) | `theories/Numbers/RationalsField.v` | 560 | 216 | reproved [20] |
+| HoTT.Sets.Ordinals (Accessible, WellFounded, irreflexive_ordinal_relation) | `theories/OrderTheory/WellFounded.v` | 840 | 219 | reproved [21] |
+| HoTT.Sets.Ordinals [22] | `theories/OrderTheory/Ordinal.v` | 840 | 231 | reproved [23] |
+| HoTT.Sets.Ordinals [24] | `theories/OrderTheory/Simulation.v` | 840 | 219 | reproved [25] |
+| HoTT.Sets.Ordinals [26] | `theories/OrderTheory/InitialSegment.v` | 840 | 168 | reproved [27] |
+| HoTT.Sets.Ordinals [28] | `theories/OrderTheory/OrdinalOfOrdinals.v` | 840 | 155 | reproved [29] |
+| HoTT.Sets.Ordinals (successor, lt_successor) | `theories/OrderTheory/OrdinalSuccessor.v` | 840 | 112 | adapted (the order on `A + Unit` an instance; `PropResizing` dropped) |
+| HoTT.Sets.Ordinals (Section Image, limit, le_on_Ordinal, limit_is_upper_bound) | `theories/OrderTheory/OrdinalLimit.v` | 840 | 154 | reproved [30] |
+| HoTT.Algebra.Groups.Group | `theories/Algebra/GroupHom.v` | 1311 | 94 | reproved [31] |
+| HoTT.Algebra.Groups.Subgroup | `theories/Algebra/Subgroup.v` | 1382 | 139 | reproved (a class over a predicate with explicit operations; the group of a subgroup as Hierarchy's `Group` record) |
+| HoTT.Algebra.Groups.Subgroup | `theories/Algebra/KernelImage.v` | 1382 | 87 | reproved [32] |
+| HoTT.Algebra.Groups.Subgroup | `theories/Algebra/SubgroupGenerated.v` | 1382 | 85 | adapted (the words over explicit operations; the subgroup through the one-step criterion) |
+| HoTT.Algebra.Groups.Subgroup | `theories/Algebra/NormalSubgroup.v` | 1382 | 174 | reproved [33] |
+| HoTT.Algebra.Groups.QuotientGroup | `theories/Algebra/QuotientGroup.v` | 414 | 139 | reproved [34] |
+| HoTT.Algebra.Groups.QuotientGroup, Classes.theory.ua_first_isomorphism | `theories/Algebra/FirstIsomorphism.v` | 687 | 106 | reproved (injectivity by gluing classes, Funext only; equivalences by surjective embedding) |
+| HoTT.Classes.theory.ua_second_isomorphism, Algebra.Groups.Subgroup | `theories/Algebra/SecondIsomorphism.v` | 1610 | 126 | reproved [35] |
+| HoTT.Classes.theory.ua_third_isomorphism | `theories/Algebra/ThirdIsomorphism.v` | 195 | 106 | reproved (the group form (G/N)/(M/N) ≃ G/M; M/N as the image predicate of a homomorphism into G/N) |
+| HoTT.Algebra.AbGroups.TensorProduct | `theories/Tensor/TensorProduct.v` | 857 | 157 | reproved [36] |
+| HoTT.Algebra.AbGroups.TensorProduct | `theories/Tensor/TensorRec.v` | 857 | 134 | reproved [37] |
+| HoTT.Algebra.AbGroups.TensorProduct | `theories/Tensor/TensorFunctor.v` | 857 | 168 | reproved [38] |
+| HoTT.Algebra.AbGroups.TensorProduct | `theories/Tensor/TensorUnit.v` | 857 | 108 | reproved [39] |
+| HoTT.Algebra.AbGroups.TensorProduct | `theories/Tensor/TensorAssoc.v` | 857 | 193 | reproved [40] |
+| HoTT.Algebra.Groups.QuotientGroup, Algebra.Groups.Subgroup | `theories/Algebra/LeftCoset.v` | 1796 | 96 | reproved [41] |
+| HoTT.Algebra.Groups.Finite | `theories/Algebra/Lagrange.v` | 64 | 70 | reproved [42] |
+| HoTT.Algebra.AbGroups.AbHom (the functoriality of `ab_hom`) | `theories/Algebra/AbHom.v` | 143 | 136 | reproved (homomorphisms as maps with an `IsGroupHom` instance; pointwise operations directly, not through biproducts) |
+| HoTT.Algebra.AbGroups.Biproduct (injections, projections, its beta and eta laws) | `theories/Algebra/Biproduct.v` | 338 | 172 | reproved (a product of carriers with componentwise explicit operations; the bifunctor and twist lemmas left out) |
+| HoTT.Algebra.Groups.Group, Algebra.AbGroups.Z, Algebra.AbGroups.FiniteSum | `theories/Algebra/IntPower.v` | 1440 | 129 | reproved [43] |
+| HoTT.Algebra.AbGroups.Cyclic, Algebra.AbGroups.Z | `theories/Algebra/Cyclic.v` | 69 | 118 | reproved [44] |
+| HoTT.Algebra.Groups.FreeGroup | `theories/Algebra/FreeGroupWords.v` | 582 | 132 | reproved [45] |
+| HoTT.Algebra.Groups.FreeGroup | `theories/Algebra/FreeGroup.v` | 582 | 147 | reproved [46] |
+| HoTT.Algebra.Groups.Presentation, UniMath Algebra.Free_Monoids_and_Groups | `theories/Algebra/Presentation.v` | 165 | 120 | reproved [47] |
+| HoTT.Algebra.Rings.Ring | `theories/Algebra/RingHom.v` | 913 | 97 | reproved [48] |
+| HoTT.Algebra.Rings.Ideal | `theories/Algebra/Ideal.v` | 1253 | 161 | reproved [49] |
+| HoTT.Algebra.Rings.Ideal | `theories/Algebra/IdealGenerated.v` | 1253 | 133 | reproved (over the words of `SubgroupGenerated`; principal ideals of a commutative ring as multiples added) |
+| HoTT.Algebra.Rings.QuotientRing | `theories/Algebra/QuotientRing.v` | 184 | 130 | reproved [50] |
+| HoTT.Algebra.Rings.QuotientRing | `theories/Algebra/RingFirstIsomorphism.v` | 184 | 81 | reproved (injectivity of the induced map and the surjective case, not the isomorphism onto the image subring) |
+| HoTT.Algebra.Rings.Ring | `theories/Algebra/ProductRing.v` | 913 | 93 | reproved [51] |
+| HoTT.Algebra.Rings.ChineseRemainder | `theories/Algebra/ChineseRemainder.v` | 153 | 145 | reproved [52] |
+| HoTT.Algebra.Rings.Localization (the operation instances) | `theories/Algebra/Localization.v` | 548 | 155 | reproved [53] |
+| HoTT.Algebra.Rings.Localization (with `rng_localization_ind`) | `theories/Algebra/LocalizationRing.v` | 548 | 99 | reproved (every ring law by `cring_paths` on representatives; invertibility as an explicit inverse `1 / s`) |
+| HoTT.Algebra.Rings.Localization | `theories/Algebra/LocalizationRec.v` | 548 | 118 | reproved [54] |
+| HoTT.Algebra.Rings.Module | `theories/Algebra/Module.v` | 718 | 105 | reproved [55] |
+| HoTT.Algebra.Rings.Module | `theories/Algebra/ModuleHom.v` | 718 | 92 | reproved [56] |
+| HoTT.Algebra.Rings.Module | `theories/Algebra/Submodule.v` | 718 | 141 | reproved (predicates with instances; the zero and whole submodules, intersections, sums and preimages added) |
+| HoTT.Algebra.Rings.Module | `theories/Algebra/QuotientModule.v` | 718 | 151 | reproved [57] |
+| HoTT.Algebra.Rings.Vector, Algebra.Rings.KroneckerDelta | `theories/Algebra/FreeModule.v` | 365 | 113 | reproved [58] |
+| HoTT.Algebra.Rings.Matrix | `theories/Algebra/Matrix.v` | 1049 | 139 | reproved [59] |
+| HoTT.Algebra.Rings.Matrix | `theories/Algebra/MatrixRing.v` | 1049 | 147 | reproved [60] |
+| HoTT.Algebra.Rings.Matrix | `theories/Algebra/MatrixTranspose.v` | 1049 | 159 | reproved [61] |
+| HoTT.Algebra.Universal.Algebra | `theories/Algebra/UAlgebra.v` | 153 | 130 | adapted [62] |
+| HoTT.Algebra.Universal.Homomorphism, Classes.theory.ua_homomorphism | `theories/Algebra/UAHom.v` | 560 | 138 | adapted [63] |
+| HoTT.Algebra.Universal.TermAlgebra | `theories/Algebra/UATerm.v` | 392 | 149 | adapted [64] |
+| HoTT.Algebra.Universal.TermAlgebra | `theories/Algebra/UATermSet.v` | 392 | 112 | adapted (restated: finite arities) |
+| HoTT.Algebra.Universal.TermAlgebra | `theories/Algebra/UATermRec.v` | 392 | 102 | adapted [65] |
+| HoTT.Algebra.Universal.Congruence, Classes.theory.ua_first_isomorphism, Algebra.Universal.TermAlgebra | `theories/Algebra/UACongruence.v` | 748 | 124 | adapted [66] |
+| HoTT.Classes.theory.ua_quotient_algebra | `theories/Algebra/UAQuotient.v` | 359 | 133 | reproved [67] |
+| HoTT.Classes.theory.ua_subalgebra, ua_first_isomorphism, ua_homomorphism | `theories/Algebra/UASubalgebra.v` | 834 | 150 | reproved [68] |
+| HoTT.Classes.theory.ua_first_isomorphism | `theories/Algebra/UAFirstIso.v` | 273 | 121 | reproved [69] |
+| HoTT.Classes.theory.ua_second_isomorphism | `theories/Algebra/UASecondIso.v` | 228 | 132 | reproved [70] |
+| HoTT.Classes.theory.ua_third_isomorphism | `theories/Algebra/UAThirdIso.v` | 195 | 98 | reproved [71] |
+
+Notes:
+
+1. (the thirteen classes the map names and, since 2026-10-17, `Sup` for indexed suprema, of the module's operation, law and comparison classes; `Bot`, `Neg`, `Inv` after Mathlib; no coercions between operation kinds)
+2. (`hierarchy_scope`, never opened globally; chained inequalities, operator sections, numerals above 4 and the order hints dropped)
+3. (`IsEquivRel`, `IsPreOrder`, `IsPartialOrder`, `IsTotalOrder`, `IsStrictOrder` as propositions over `Le`/`Lt`; totality merely, where upstream's `TotalRelation` is a sum; set-ness of a partial order derived, not assumed; asymmetry of a strict order derived)
+4. (`IsApart` and `IsTightApart` as propositions over `Apart`; set-ness derived under Funext; the tight apartness of decidable paths original)
+5. (the operation, unit and inverse are explicit arguments, not the `SgOp`, `MonUnit`, `Inverse` classes; laws stated directly; cancellation and inverse lemmas from `Classes.theory.groups` in the form Ring.v needs)
+6. (semiring and ring noncommutative with both distributive laws, after Mathlib; commutative ring a refinement of ring; zero-product law in Mathlib's positive form; left cancellation in an integral domain, from `Classes.theory.integral_domains`, added 2026-10-17 for the rationals; the two-element ring as example)
+7. (inverse is the total `Inv`, constrained on elements apart from zero, not `Recip` on a subtype; strong extensionality through the parent `IsApartRing` since 2026-10-18, stated directly before; a decidable field with decidable paths is a field and an integral domain, original; the two-element field as example)
+8. (a property class `IsApartRing` over `IsRing` and `IsApart`, taking the two extensionality fields out of `IsField`; translation, negation and differences for any apartness ring rather than a field; the decidable case moved from `Field.v`)
+9. (restated: the total `Inv` with apartness hypotheses rather than `Recip` on the subtype of elements apart from zero; cancellation by an element apart from zero added)
+10. (property classes over Quince's `IsTightApart`, `IsStrictOrder` and `IsPartialOrder`; mixed transitivity stated for pseudo-orders; an example on `Unit` added)
+11. (restated: for rings over `IsApartRing`, so the partial subtraction field is dropped and strong extensionality of multiplication comes from the apartness ring)
+12. (one class `IsLatticeOrder` on `IsPartialOrder`; the algebraic `IsLattice` through `islattice_of_absorb`, as a definition)
+13. (restated: the total `Inv` with apartness hypotheses rather than `Recip` on the subtype; over `IsField`, `IsPseudoOrderedRing` and `IsLatticeOrder`)
+14. (restated: from Quince's `IsOrderedField` with decidable trichotomy rather than a decidable strict order; minimum and maximum by cases on the trichotomy)
+15. (`IsOrderedRing`, `IsStrictOrderedRing`, `IsOrderedField`, `IsArchimedeanField` in the shape of Mathlib's `IsOrderedRing`, `IsStrictOrderedRing`, `LinearOrderedField`: a partial order and a strict order coupled by x < y iff x ≤ y and not y ≤ x, decidable trichotomy; the Archimedean property through `of_nat` original; the laws of `of_nat` into a semiring moved here from `Numbers/Nat` on 2026-10-17)
+16. (instances on the kernel's `nat` proved by its `Spaces.Nat.Core` lemmas; initiality as preservation and uniqueness for `of_nat`, not a `NaturalsToSemiRing` class; distance as the sum of truncated differences with upstream's specification as a lemma)
+17. (order by the sign of the difference, decidable by computation; `IsStrictOrderedRing`, `IsTotalOrder`, trichotomy, tight apartness)
+18. (module Frac: the fraction record, its equivalence, the operations and their respect proofs)
+19. (over `Numbers/Int` with a positive denominator, not an arbitrary integral domain with a nonzero one; `Q` the kernel's `Colimits.Quotient`, operations by `Quotient_rec2`; respect proofs one cancellation and `int_ring`)
+20. (decidable paths by a Boolean test descended to the quotient, no univalence; the inverse by the sign of the numerator keeps the denominator positive; `IsDecField` with no axiom, `IsField` and `IsIntegralDomain` under Funext by Hierarchy/Field)
+21. (`IsWellFounded R` over a relation like `IsEquivRel`; well-founded induction and recursion with its computation rule, asymmetry, pullback along a map, subrelations and the well-foundedness of `<` on `nat` original, with the statements of HoTT Book 10.3 and UniMath Combinatorics.WellFoundedRelations)
+22. (Extensional, IsOrdinal, Ordinal, Isomorphism and its groupoid laws, equiv_path_Ordinal, path_Ordinal)
+23. (`IsOrdinal A` over the operation class `Lt`, a strict order by Hierarchy/Orders; `OrderIso` over `Lt` instead of a sigma of types with relations; paths characterised first for variable carriers, then transported to the record; `Empty`, `Unit`, `nat` as examples)
+24. (IsSimulation, isinjective_simulation, simulation_is_minimal, path_simulation, is_simulation_isomorphism, ishprop_Isomorphism, ishset_Ordinal, isordinal_simulation, resize_ordinal)
+25. (identity and composition added; well-foundedness along a simulation by the pullback and subrelation lemmas of WellFounded.v, not a fresh induction; `isordinal_equiv` transports along an equivalence without resizing, the relation staying in its universe)
+26. (initial_segment, in_, out, initial_segment_property, is_simulation_out, isinjective_initial_segment, equiv_initial_segment_simulation, path_initial_segment_simulation)
+27. (no `PropResizing`: the segment's carrier lives in the join of the carrier's and the relation's universes; injectivity by transporting a simulation along a path of ordinals; the isomorphism stated from the segment at `a` to the one at `f a`)
+28. (lt_Ordinal, is_mere_relation_lt_on_Ordinal, bound, bound_property, isembedding_initial_segment, Ordinal_is_ordinal, isomorphism_to_initial_segment, ordinal_initial)
+29. (no `PropResizing`: the definition of `<` makes Rocq infer that an ordinal's relation shares its carrier's universe, `lt_Ordinal@{u u0} : Lt@{u u} Ordinal@{u0 u0}` with `u0 < u`; otherwise the upstream proofs)
+30. (no `PropResizing`: the carrier is the kernel's `Colimits.Quotient` of the index type by "the two initial segments are order isomorphic", small and equal to the path relation under Univalence, in place of the resized image; the order stated with `OrderIso` for the same reason; `le_Ordinal` an instance, a proposition under Funext)
+31. (a class over a map between carriers with explicit operations, after Hierarchy/Monoid, not a wild-category morphism of bundled groups)
+32. (kernel and image as predicates with subgroup instances; injectivity iff trivial kernel as one equivalence of statements)
+33. (normality a class over a subgroup predicate; the coset relation with relation instances; a normalising tactic for group words, original)
+34. (the kernel's set quotient by the coset relation with explicit operations; the universal property as a map, a homomorphism instance and uniqueness; effectiveness under Univalence)
+35. (the group form H/(H∩N) ≃ HN/N of the universal-algebra statement; products described explicitly; injectivity by effectiveness under Univalence)
+36. (modules over a commutative ring in place of abelian groups, so two more relations move scalars across the tensor; the relations as the image of a homomorphism from the free module of `Tensor/FreeModuleOn` on them, rather than the subgroup a family generates; bilinearity from the relations)
+37. (the induced homomorphism through `qm_rec` and `fm_rec`, vanishing on the relations by `fm_hom_ext`; induction over sums of pure tensors by induction on formal sums; uniqueness and extension of homomorphisms agreeing on pure tensors)
+38. (`f ⊗ g` for module homomorphisms, identities and composites by uniqueness; the swap, its own inverse, as an equivalence; naturality of the swap as an example; `tensor_map_ext`, pointwise equal homomorphisms inducing equal maps, original, added 2026-10-19 for `Tensor/KroneckerProduct`)
+39. (the ring and its scalar action in place of the integers: `R ⊗ M ≃ M` by `r ⊗ m ↦ r m` with inverse `m ↦ 1 ⊗ m`, and `M ⊗ R ≃ M` through the swap)
+40. (the twist `A ⊗ (B ⊗ C) → B ⊗ (A ⊗ C)` from a family of induced homomorphisms, bilinear in the family by induction over pure tensors and its own inverse by uniqueness twice; the associator as swap, twist, swap)
+41. (the coset space of a subgroup predicate over explicit operations; each class equivalent to the subgroup by left translation; finite under Univalence by the kernel's `finite_quotient`)
+42. (`fcard_quotient` and `finadd_const` over the coset space; the order of a quotient group as the index, with the product form instead of division)
+43. (powers by the kernel's `int_iter` of left multiplication; uniqueness of the homomorphism from the integers added; finite sums as `sum_fin`)
+44. (the quotient by the image of multiplication by `n`, not a cokernel; generation by the class of 1 and the maps out added)
+45. (the kernel's `Quotient` of an inductive one-step reduction instead of a truncated coequalizer; the inverse of a word by recursion)
+46. (the extension to words as the free-monoid fold; the free group on any type; generation, functoriality and `IsFreeGroup` left out)
+47. (the quotient of the free group by the normal closure of the relators, not a coequalizer of groups; finite presentations left out)
+48. (a class over the operation classes rather than a record of bundled rings; isomorphisms as equivalences with the class)
+49. (ideals as predicates with instances; preimages, the commutative case and the multiples of an integer added; products, quotients of ideals and annihilators left out)
+50. (over the quotient group with operation-class instances; the kernel of the projection under Univalence and the commutative case added)
+51. (operation-class instances on the product type over the biproduct of the additive groups; the commutative case and uniqueness of the pairing added)
+52. (coprime as one in the sum of the ideals; injectivity on the quotient by the intersection directly under Univalence, not through the first isomorphism theorem; `chinese_remainder_prod` left out)
+53. (a class over the operation classes; well-definedness in both arguments at once by `cring_paths`; powers left out)
+54. (inverses given as a function, made multiplicative by uniqueness of inverses; uniqueness of the induced map against any homomorphism agreeing on the ring)
+55. (a class over the operation classes with a `Scalar` action class, not a record over bundled abelian groups; scalars over finite sums added; right modules left out)
+56. (a class on maps; scalar multiplication over a commutative ring as a homomorphism added; the wild category of modules left out)
+57. (over the quotient group with operation-class instances; the kernel of the projection under Univalence and the universal property added; the first isomorphism theorem as injectivity and the surjective case)
+58. (vectors as functions on `Fin n` under Funext rather than lists of length `n`; sums with one nonzero term over `sum_fin`; the decomposition in the basis added)
+59. (matrices as functions on `Fin m` and `Fin n` under Funext rather than vectors of vectors; sums as `sum_fin`, associativity by `sum_fin_swap`)
+60. (the ring of square matrices as an instance; the action on vectors, its laws, and the correspondence with homomorphisms of free modules over a commutative ring original, after Mathlib `Matrix.toLin'`, `LinearMap.toMatrix'`)
+61. (most laws hold by `idpath` on functions; the trace of a product of rectangular matrices; triangular matrices and minors left out)
+62. (restated: a symbol has a finite arity `n` with arguments indexed by `Fin n`, as in Coq-HoTT's `Classes.interfaces.ua_algebra`, rather than an arbitrary type of positions, so that quotient algebras exist without choice; the signature of pointed magmas and the algebra of natural numbers added as examples)
+63. (restated: finite arities; the wild-category instances left out; the inverse of a homomorphism whose maps are equivalences proved by `equiv_inj`)
+64. (restated: finite arities; the equivalence relation as Hierarchy's `IsEquivRel`, which includes being a family of propositions)
+65. (restated: finite arities; agreement of homomorphisms on variables as a lemma and uniqueness of the extension added)
+66. (restated: finite arities, uncurried; equivalence relations as Hierarchy's `IsEquivRel`; compatibility of the kernel by function extensionality rather than induction on curried arguments; equality as a congruence added)
+67. (operations by `fin_quotient_rec` rather than recursion on a list of sorts; the isomorphism when related elements are equal by an explicit inverse, without Univalence; uniqueness of the descended homomorphism added)
+68. (restated: finite arities, uncurried; closure of the image by `fin_merely_choice`; isomorphisms as a class bundling the homomorphism property; paths of subalgebras under Univalence left out)
+69. (restated: isomorphisms as `IsUAIso` under Funext, the paths of algebras under Univalence left out; the homomorphism property on classes of representatives by `fin_quotient_ind_hprop`, so no step needs Univalence)
+70. (restated: the classes meeting the subalgebra as the image of the homomorphism from the subalgebra to the quotient rather than through `in_class`; Univalence only for injectivity; stated as `IsUAIso`)
+71. (restated: the congruence on the finer quotient as the kernel of the surjection, shown under Univalence to relate classes of related elements, so the theorem is the surjective first isomorphism theorem without transport along a path of algebras; stated as `IsUAIso`)
+
+On 2026-10-17 the thirty-one files that imported `canonical_names` only
+for its classes and notations (the `StatsBook/` directory, `Reals/Axioms`,
+`Ring`, `Order`, `Experiments/SpecEquiv`) switched to these two files,
+each gaining a `Local Open Scope hierarchy_scope` line; `Reals/Axioms`
+states its eight ring laws as plain universal statements instead of
+Coq-HoTT's law classes. The line counts below are from after that change.

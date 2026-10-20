@@ -1,0 +1,252 @@
+# UniMath
+
+- Upstream: <https://github.com/UniMath/UniMath>
+- License: the UniMath license (MIT-style: free use and redistribution
+  with the notice kept), `LICENSE.md` in the repository, read 2026-10-16;
+  kept verbatim in `docs/sources/licenses/UniMath.md`.
+- Commit the ports read from: `5ed6c6b707c5e5841f62a77c2d46d6103e1f1d94`
+  (the commit the earlier experiment pinned).
+- Route: translated by hand from UniMath's Coq into Coq-HoTT vocabulary;
+  the header of each file names the UniMath module and author.
+
+| UniMath module | Quince file | Upstream lines | Quince lines | Port kind |
+| --- | --- | --- | --- | --- |
+| UniMath.Combinatorics.Equivalence_Relations | `theories/Combinatorics/EquivRelClosure.v` | 35 | 72 | reproved (the closure is an `IsEquivRel` of `Hierarchy/Orders`) |
+| UniMath.Combinatorics.GraphPaths | `theories/Combinatorics/GraphPaths.v` | 79 | 112 | reproved |
+| UniMath.Combinatorics.Graph | `theories/Combinatorics/Graph.v` | 143 | 118 | adapted [1] |
+| UniMath.Combinatorics.MetricTree (Tree, tree_deceq, tree_isaset, tree_induction) | `theories/Combinatorics/MetricTree.v` | 102 | 121 | adapted [2] |
+| UniMath.Combinatorics.MetricTree (nat_tree) | `theories/Numbers/NatTree.v` | 102 | 133 | reproved [3] |
+| UniMath.Combinatorics.KFiniteTypes (kfinstruct, iskfinite and their closure) | `theories/Combinatorics/KFiniteTypes.v` | 331 | 196 | adapted [4] |
+| UniMath.Combinatorics.KFiniteTypes (kfinstruct_dec_finstruct, iskfinite_dec_to_isfinite) | `theories/Combinatorics/KFiniteDecidable.v` | 331 | 158 | reproved [5] |
+| UniMath.Combinatorics.KFiniteSubtypes | `theories/Combinatorics/KFiniteSubtypes.v` | 206 | 196 | adapted [6] |
+| UniMath.Topology.Topology (sections Open, Topology_pty, Neighborhood) | `theories/Topology/Space.v` | 1317 | 215 | reproved [7] |
+| UniMath.Topology.Filters (sections Filter_def to filterim and the filter version of limits) | `theories/Topology/Filter.v` | 1540 | 217 | adapted [8] |
+| UniMath.Topology.Filters (sections filterdirprod, filternat, filtertop, filterintersection) | `theories/Topology/FilterConstructions.v` | 1540 | 230 | adapted [9] |
+| UniMath.Topology.Topology (`locally`, `is_filter_lim`, `is_lim`, `continuous_at`, `continuous_comp`) | `theories/Topology/FilterLimit.v` | 1317 | 228 | reproved [10] |
+| UniMath.Topology.CategoryTop (the morphisms of `top_disp_cat_ob_mor`, `continuous_funcomp`, `isaprop_continuous`) | `theories/Topology/ContinuousMap.v` | 40 | 148 | reproved [11] |
+| UniMath.Topology.CategoryTop (`top_disp_cat_data`, `top_disp_cat_axioms`, `disp_top`) | `theories/Topology/CategoryTop.v` | 40 | 126 | reproved [12] |
+| UniMath.Combinatorics.Maybe | `theories/Combinatorics/Maybe.v` | 43 | 73 | mechanical |
+| UniMath.Combinatorics.DecSet | `theories/Combinatorics/DecSet.v` | 18 | 41 | adapted (record over DecidablePaths; Bool instance added) |
+| UniMath.Combinatorics.BoundedSearch | `theories/Combinatorics/BoundedSearch.v` | 124 | 108 | adapted (minimality truncated, no Funext; Coq-HoTT has its own port, HoTT.Misc.BoundedSearch) |
+| UniMath.OrderTheory.DCPOs.Core.Basics | `theories/OrderTheory/DCPOs.v` | 413 | 250 | reproved [13] |
+| UniMath.OrderTheory.DCPOs.Core.DirectedSets | `theories/OrderTheory/DirectedSets.v` | 310 | 200 | reproved (directed sets are a record, not a sigma type) |
+| UniMath.OrderTheory.DCPOs.Core.WayBelow | `theories/OrderTheory/WayBelow.v` | 194 | 129 | mechanical |
+| UniMath.OrderTheory.Lattice.CompleteHeyting (the derived top, bottom and lub) | `theories/Hierarchy/CompleteLattice.v` | 756 | 140 | reproved [14] |
+| UniMath.OrderTheory.Lattice.Lattice (lattice axioms) | `theories/Hierarchy/Lattice.v` | 1612 | 157 | reproved [15] |
+| UniMath.OrderTheory.Lattice.Lattice (the `Lle` sections) | `theories/Hierarchy/LatticeOrder.v` | 1612 | 170 | reproved (the order is a low-priority `Le` instance and an `IsPartialOrder`) |
+| UniMath.OrderTheory.Lattice.Bounded | `theories/Hierarchy/BoundedLattice.v` | 55 | 109 | reproved (`IsBoundedLattice` class; Bool instance added) |
+| UniMath.OrderTheory.Lattice.Lattice and Lattice.Bounded | `theories/Hierarchy/HPropLattice.v` | 55 | 139 | reproved (under Univalence; instances of the lattice classes) |
+| UniMath.OrderTheory.Lattice.Complement | `theories/Hierarchy/Complement.v` | 35 | 72 | adapted (over `IsBoundedLattice`; the choice of complements moved into `IsBooleanAlgebra`) |
+| UniMath.OrderTheory.Lattice.Distributive | `theories/Hierarchy/DistributiveLattice.v` | 109 | 131 | reproved (`IsDistributiveLattice` class; dual laws proved directly; duality as a named instance) |
+| UniMath.OrderTheory.Lattice.Boolean | `theories/Hierarchy/BooleanAlgebra.v` | 83 | 85 | reproved [16] |
+| UniMath.OrderTheory.Preorders | `theories/OrderTheory/Preorders.v` | 132 | 136 | reproved (downward closed subtypes are a record, not a sigma type) |
+| UniMath.OrderTheory.DCPOs.Core.ScottContinuous (sections 1-3) | `theories/OrderTheory/ScottContinuous.v` | 619 | 194 | adapted (is_monotone defined here; structure-identity, Scott-topology and apartness sections not ported) |
+| UniMath.OrderTheory.DCPOs.Core.ScottContinuous (sections 5-7) | `theories/OrderTheory/ScottContinuousMaps.v` | 619 | 172 | adapted (record instead of sigma) |
+| UniMath.OrderTheory.DCPOs.Examples.Unit | `theories/OrderTheory/UnitDCPO.v` | 149 | 127 | mechanical |
+| UniMath.OrderTheory.DCPOs.Examples.Propositions | `theories/OrderTheory/HPropDCPO.v` | 82 | 97 | mechanical (under Univalence) |
+| UniMath.OrderTheory.DCPOs.Examples.SubDCPO | `theories/OrderTheory/SubDCPO.v` | 132 | 159 | adapted (reuses sub_rel from Preorders; section 3, the DCPO transported along an equivalence of carriers, is original) |
+| UniMath.OrderTheory.DCPOs.Examples.Fixpoints | `theories/OrderTheory/FixpointDCPO.v` | 60 | 55 | mechanical |
+| UniMath.OrderTheory.DCPOs.FixpointTheorems.LeastFixpoint (sections 1-2) | `theories/OrderTheory/LeastFixpoint.v` | 251 | 88 | mechanical (section 3 needs the unported exponentials of DCPOs) |
+| UniMath.OrderTheory.Lattice.Heyting (the exponential structure) | `theories/Hierarchy/Exponential.v` | 30 | 92 | adapted (`Exponential` record over `IsLattice`; uniqueness added) |
+| UniMath.OrderTheory.Lattice.Heyting (as a class) | `theories/Hierarchy/Heyting.v` | 30 | 135 | reproved (`IsHeytingAlgebra` class with derived `himp`; Bool and Boolean-algebra instances original) |
+| UniMath.OrderTheory.DCPOs.Examples.Discrete | `theories/OrderTheory/DiscreteDCPO.v` | 323 | 153 | adapted |
+| UniMath.OrderTheory.DCPOs.Examples.Equalizers | `theories/OrderTheory/EqualizerDCPO.v` | 216 | 114 | reproved (as a sub-DCPO) |
+| UniMath.OrderTheory.DCPOs.Examples.BinaryProducts (sections 1-7) | `theories/OrderTheory/ProductDCPO.v` | 939 | 220 | adapted (sections 8, 9, 10 are in ProductDCPOBasis.v, ProductScottOpen.v, ProductMaximal.v) |
+| UniMath.OrderTheory.DCPOs.Examples.Products | `theories/OrderTheory/DepProductDCPO.v` | 252 | 212 | adapted [17] |
+| UniMath.OrderTheory.DCPOs.Core.FubiniTheorem | `theories/OrderTheory/Fubini.v` | 240 | 155 | reproved (swap for a pair of directed sets proved directly) |
+| UniMath.OrderTheory.DCPOs.Core.CoordinateContinuity | `theories/OrderTheory/CoordinateContinuity.v` | 93 | 79 | reproved (by antisymmetry, not through Fubini) |
+| UniMath.OrderTheory.DCPOs.Core.ScottTopology (sections 1-8) and ScottContinuous (section 8) | `theories/OrderTheory/ScottTopology.v` | 491 | 227 | adapted |
+| UniMath.OrderTheory.DCPOs.Core.ScottTopology (section 9) | `theories/OrderTheory/ScottOpenSets.v` | 491 | 113 | mechanical |
+| UniMath.OrderTheory.DCPOs.Examples.Exponentials | `theories/OrderTheory/ExponentialDCPO.v` | 356 | 208 | adapted (constant-directed-set lemmas replaced by the cofinality lemma) |
+| UniMath.OrderTheory.DCPOs.Core.IntrinsicApartness and ScottContinuous (section 9) | `theories/OrderTheory/IntrinsicApartness.v` | 254 | 172 | mechanical |
+| UniMath.OrderTheory.DCPOs.FixpointTheorems.LeastFixpoint (section 3) | `theories/OrderTheory/LeastFixpointMap.v` | 251 | 104 | adapted (cofinality lemma instead of pointwise rewriting) |
+| UniMath.OrderTheory.DCPOs.Basis.Continuous (sections 1-4, 8) | `theories/OrderTheory/ContinuousDCPO.v` | 541 | 187 | adapted (structure from the property keeps the way-below family one universe up instead of taking its supremum) |
+| UniMath.OrderTheory.DCPOs.Basis.Continuous (sections 5-7) | `theories/OrderTheory/ContinuousInterpolation.v` | 541 | 112 | mechanical |
+| UniMath.OrderTheory.DCPOs.Basis.Basis (sections 1-5) | `theories/OrderTheory/DCPOBasis.v` | 620 | 232 | adapted [18] |
+| UniMath.OrderTheory.DCPOs.Basis.Basis (sections 6-8) | `theories/OrderTheory/DCPOBasisMaps.v` | 620 | 153 | adapted (transitivity chains replace rewriting along suprema) |
+| UniMath.OrderTheory.DCPOs.Basis.Algebraic | `theories/OrderTheory/AlgebraicDCPO.v` | 250 | 165 | adapted (as ContinuousDCPO: the compact family one universe up) |
+| UniMath.OrderTheory.DCPOs.Basis.CompactBasis | `theories/OrderTheory/CompactBasis.v` | 420 | 205 | adapted (restated: the order is the small copy of way-below; record) |
+| UniMath.OrderTheory.DCPOs.Examples.BinaryProducts (section 8) | `theories/OrderTheory/ProductDCPOBasis.v` | 939 | 181 | reproved [19] |
+| UniMath.OrderTheory.DCPOs.Elements.Sharp | `theories/OrderTheory/SharpElements.v` | 227 | 115 | mechanical |
+| UniMath.OrderTheory.DCPOs.Elements.Maximal (sections 2-4) | `theories/OrderTheory/HausdorffSeparated.v` | 467 | 131 | adapted (bundled Scott opens; transport replaces rewriting with the basis supremum) |
+| UniMath.OrderTheory.DCPOs.Elements.Maximal (sections 1, 5-10) | `theories/OrderTheory/MaximalElements.v` | 467 | 162 | mechanical |
+| UniMath.OrderTheory.DCPOs.Examples.BinaryProducts (section 9) | `theories/OrderTheory/ProductScottOpen.v` | 939 | 108 | adapted (upward closure replaces rewriting with the constant supremum) |
+| UniMath.OrderTheory.DCPOs.Examples.BinaryProducts (section 10) | `theories/OrderTheory/ProductMaximal.v` | 939 | 101 | adapted (componentwise way-below needs no bases) |
+| UniMath.OrderTheory.Posets.PosetSum | `theories/OrderTheory/SumPreorder.v` | 225 | 149 | adapted (relations on preorders with antisymmetry separate, as DCPOs.v expects) |
+| UniMath.OrderTheory.DCPOs.Examples.BinarySums (section 1) | `theories/OrderTheory/BinarySumDirected.v` | 755 | 221 | reproved (summand located through [is_inl]/[un_inl], the decision is a proposition) |
+| UniMath.OrderTheory.DCPOs.Examples.BinarySums (sections 2-4) | `theories/OrderTheory/BinarySumDCPO.v` | 755 | 133 | reproved (cofinality lemma replaces rewriting along suprema) |
+| UniMath.OrderTheory.DCPOs.Examples.Sums | `theories/OrderTheory/SumDCPO.v` | 442 | 205 | reproved (the common index is a proposition; fibres by transport; one transport lemma replaces the rewriting) |
+| UniMath.OrderTheory.DCPOs.FixpointTheorems.Pataraia | `theories/OrderTheory/Pataraia.v` | 295 | 176 | mechanical (progressive maps are a record, not a sigma type) |
+| UniMath.CategoryTheory.Core.Categories, opp_precat, Categories.HSET.Core, Core.PosetCat | `theories/Categories/Category.v` | 1319 | 173 | reproved [20] |
+| UniMath.CategoryTheory.Core.Functors (identity, composite), opp_precat | `theories/Categories/Functor.v` | 2000 | 83 | reproved (partial: a record with named projections) |
+| UniMath.CategoryTheory.Core.NaturalTransformations, whiskering | `theories/Categories/NaturalTransformation.v` | 1016 | 116 | reproved [21] |
+| UniMath.CategoryTheory.FunctorCategory | `theories/Categories/FunctorCategory.v` | 626 | 53 | reproved (partial: local named instances, the record the interface) |
+| UniMath.CategoryTheory.Core.Isos (identity, composite, inverse), Core.Univalence | `theories/Categories/Iso.v` | 977 | 135 | reproved (partial: records `IsIso` and `Iso` with named projections; `IsIso` a proposition by uniqueness of inverses) |
+| UniMath.CategoryTheory.Core.Univalence, Core.PosetCat, Categories.HSET.Univalence | `theories/Categories/Univalent.v` | 680 | 127 | reproved [22] |
+| UniMath.CategoryTheory.yoneda | `theories/Categories/Yoneda.v` | 411 | 85 | reproved [23] |
+| UniMath.CategoryTheory.Adjunctions.Core (unit, counit, triangle identities) | `theories/Categories/Adjunction.v` | 1008 | 97 | reproved (partial: a record of unit, counit and triangle identities; the hom-set equivalence; the identity adjunction) |
+| UniMath.CategoryTheory.Limits.Terminal, Initial | `theories/Categories/Terminal.v` | 540 | 75 | reproved [24] |
+| UniMath.CategoryTheory.Limits.BinProducts, BinCoproducts, Categories.HSET.Limits, Colimits (products and sums of sets) | `theories/Categories/BinProduct.v` | 4324 | 154 | reproved [25] |
+| UniMath.CategoryTheory.Limits.Graphs.Diagrams, Graphs.Limits, Graphs.Colimits | `theories/Categories/Diagram.v` | 2260 | 143 | reproved (partial: records for graphs, diagrams, cones, cocones, limits, colimits; limits unique up to isomorphism) |
+| UniMath.CategoryTheory.Limits.Equalizers, Limits.Pullbacks | `theories/Categories/Equalizer.v` | 2716 | 92 | reproved (partial: the commuting equation and the universal property as `Contr`; the subset and fibre product of sets) |
+| UniMath.CategoryTheory.Core.Functors | `theories/Categories/FullyFaithful.v` | 2000 | 125 | reproved [26] |
+| UniMath.CategoryTheory.Equivalences.Core, Equivalences.FullyFaithful | `theories/Categories/Equivalence.v` | 1025 | 138 | reproved [27] |
+| UniMath.CategoryTheory.Equivalences.Core | `theories/Categories/EquivalenceFromFF.v` | 832 | 152 | reproved [28] |
+| UniMath.CategoryTheory.catiso, Equivalences.Core | `theories/Categories/CategoryIso.v` | 1540 | 94 | reproved [29] |
+| UniMath.CategoryTheory.CategoryEquality, catiso | `theories/Categories/CategoryEquality.v` | 966 | 178 | reproved [30] |
+| UniMath.CategoryTheory.slicecat | `theories/Categories/Slice.v` | 1012 | 131 | reproved [31] |
+| UniMath.CategoryTheory.coslicecat | `theories/Categories/Coslice.v` | 225 | 66 | reproved (partial: the precategory and its forgetful functor) |
+| UniMath.CategoryTheory.CommaCategories | `theories/Categories/Comma.v` | 647 | 99 | reproved [32] |
+| UniMath.CategoryTheory.Monads.Monads | `theories/Categories/Monad.v` | 664 | 133 | reproved [33] |
+| UniMath.CategoryTheory.Monads.MonadAlgebras | `theories/Categories/MonadAlgebra.v` | 416 | 125 | reproved (partial: algebras as a record, morphisms as a sigma; the adjunction by unit and counit) |
+| UniMath.CategoryTheory.Monads.KleisliCategory | `theories/Categories/Kleisli.v` | 441 | 142 | reproved (partial: the adjunction by unit and counit; the comparison of monads componentwise) |
+| UniMath.CategoryTheory.Exponentials | `theories/Categories/Exponential.v`, `theories/Categories/CartesianClosed.v` | 1207 | 324 | reproved [34] |
+| UniMath.CategoryTheory.Categories.HSET.Structures | `theories/Categories/CartesianClosed.v` | 636 | 154 | reproved [35] |
+| UniMath.CategoryTheory.Presheaf, with UniMath.CategoryTheory.FunctorCategory | `theories/Categories/Presheaf.v` | 429 | 139 | reproved [36] |
+| UniMath.CategoryTheory.Elements | `theories/Categories/Elements.v` | 706 | 102 | reproved [37] |
+| UniMath.CategoryTheory.RepresentableFunctors.Representation | `theories/Categories/Representable.v` | 1064 | 128 | reproved [38] |
+| UniMath.CategoryTheory.Adjunctions.Reflections | `theories/Categories/Reflection.v` | 689 | 166 | reproved [39] |
+| UniMath.CategoryTheory.Adjunctions.Coreflections | `theories/Categories/Coreflection.v` | 689 | 175 | reproved (partial: as for Reflections, dually; sections 1 and 2 from Reflection at the opposite functor) |
+| UniMath.CategoryTheory.LeftKanExtension | `theories/Categories/KanExtension.v`, `theories/Categories/LanSets.v` | 668 | 285 | reproved [40] |
+| UniMath.CategoryTheory.RightKanExtension | `theories/Categories/KanExtension.v`, `theories/Categories/RanSets.v` | 226 | 274 | reproved [41] |
+| UniMath.CategoryTheory.Monoidal.Categories, with Monoidal.WhiskeredBifunctors | `theories/Categories/Monoidal.v` | 2796 | 192 | reproved [42] |
+| UniMath.CategoryTheory.Monoidal.Examples.CartesianMonoidal, Monoidal.Examples.SetCartesianMonoidal | `theories/Categories/CartesianMonoidal.v` | 705 | 106 | reproved [43] |
+| UniMath.CategoryTheory.Monoidal.Functors | `theories/Categories/MonoidalFunctor.v`, `theories/Categories/MonoidalNat.v` | 1959 | 274 | reproved [44] |
+| UniMath.CategoryTheory.Monoidal.Categories, sections 3, 4 and 6 | `theories/Categories/MonoidalCoherence.v` | 2048 | 196 | reproved [45] |
+| UniMath.Algebra.GroupAction | `theories/Algebra/GroupAction.v` | 750 | 129 | reproved [46] |
+| UniMath.Algebra.Free_Monoids_and_Groups (Floris van Doorn) | `theories/Algebra/FreeMonoid.v` | 773 | 139 | reproved [47] |
+| UniMath.CategoryTheory.Limits.Zero | `theories/Categories/ZeroObject.v` | 200 | 115 | reproved [48] |
+| UniMath.CategoryTheory.Monics, Epis, Categories.HSET.MonoEpiIso | `theories/Categories/MonicEpi.v` | 694 | 121 | reproved (predicates on morphisms; the subcategory of monics and the functor-category monics left out) |
+| UniMath.CategoryTheory.Limits.Kernels | `theories/Categories/Kernel.v` | 579 | 122 | reproved [49] |
+| UniMath.CategoryTheory.Limits.Cokernels | `theories/Categories/Cokernel.v` | 555 | 151 | reproved (the dual of Kernel.v) |
+| UniMath.CategoryTheory.PrecategoriesWithAbgrops, PreAdditive | `theories/Categories/Preadditive.v` | 1355 | 134 | reproved [50] |
+| UniMath.CategoryTheory.PreAdditive (the monics and epis section) | `theories/Categories/PreadditiveKernel.v` | 1100 | 113 | reproved (monics and epis characterised by vanishing composites in both directions) |
+| UniMath.CategoryTheory.Limits.BinDirectSums | `theories/Categories/DirectSum.v` | 902 | 184 | reproved (over the Preadditive class; maps into and out of a direct sum by the sum formulas from the start) |
+| UniMath.CategoryTheory.Additive, Limits.BinDirectSums | `theories/Categories/Additive.v` | 1518 | 121 | reproved (chosen zero object and direct sums; quotients and the kernel-equalizer correspondence left out) |
+| UniMath.CategoryTheory.Abelian | `theories/Categories/Abelian.v` | 1492 | 140 | reproved [51] |
+| UniMath.CategoryTheory.Abelian | `theories/Categories/AbelianKernel.v` | 1492 | 150 | reproved (zero kernels detect monics through the groups of morphisms rather than coequalizers) |
+| UniMath.CategoryTheory.AbelianPushoutPullback, PseudoElements | `theories/Categories/AbelianPullback.v` | 373 | 168 | reproved [52] |
+| UniMath.CategoryTheory.ShortExactSequences, PseudoElements | `theories/Categories/Exact.v` | 1056 | 124 | reproved [53] |
+| UniMath.CategoryTheory.ShortExactSequences | `theories/Categories/ShortExact.v` | 1056 | 128 | reproved (over the exactness of `Exact`; the opposite and the pullback and pushout correspondences left out) |
+| UniMath.CategoryTheory.FiveLemma | `theories/Categories/FourLemma.v` | 639 | 138 | reproved (diagram chases with explicit covers rather than pseudo-elements) |
+| UniMath.CategoryTheory.FiveLemma | `theories/Categories/FiveLemma.v` | 639 | 95 | reproved (over the four lemmas; rows as explicit morphisms rather than a record of five-row data) |
+| UniMath.OrderTheory.Posets.Basics | `theories/OrderTheory/PartialOrder.v` | 203 | 176 | adapted (record on any type over `Hierarchy/Orders`'s `IsPartialOrder`, the laws one field; set-ness derived) |
+| UniMath.OrderTheory.Posets.MonotoneFunctions (sections 1-3) | `theories/OrderTheory/MonotoneMaps.v` | 355 | 183 | adapted (record; preorder structures shown to be propositions for the equality of orders) |
+| UniMath.OrderTheory.Posets.MonotoneFunctions (section 4) | `theories/OrderTheory/MonotoneMapOrder.v` | 355 | 80 | mechanical |
+| UniMath.OrderTheory.Posets.PointedPosets (sections 1-5) | `theories/OrderTheory/PointedPartialOrder.v` | 529 | 192 | adapted (records) |
+| UniMath.OrderTheory.Posets.PointedPosets (sections 6-8) | `theories/OrderTheory/PointedPartialOrderMaps.v` | 529 | 99 | mechanical |
+| UniMath.OrderTheory.Posets.LiftPoset | `theories/OrderTheory/LiftPartialOrder.v` | 169 | 103 | mechanical |
+| UniMath.OrderTheory.Posets.QuotientPoset (sections 1, 2, 4) | `theories/OrderTheory/QuotientPartialOrder.v` | 534 | 190 | reproved [54] |
+| UniMath.OrderTheory.Posets.QuotientPoset (section 3) | `theories/OrderTheory/SmashLowerSet.v` | 534 | 58 | adapted (the smash product named as the quotient) |
+| UniMath.Algebra.GaussianElimination.RowOps (Add_Row, Mult_Row) | `theories/LinearAlgebra/RowOps.v` | 465 | 205 | adapted [55] |
+| UniMath.Algebra.GaussianElimination.RowOps (Switch_Row) | `theories/LinearAlgebra/RowSwitch.v` | 465 | 122 | adapted (as `RowOps.v`; `matrix_inverse_solutions` added) |
+| UniMath.Algebra.GaussianElimination.Elimination (Echelon_Form) | `theories/LinearAlgebra/Echelon.v` | 1383 | 165 | adapted [56] |
+| UniMath.Algebra.GaussianElimination.Elimination | `theories/LinearAlgebra/Elimination.v` | 1383 | 248 | reproved [57] |
+| UniMath.Algebra.GaussianElimination.Corollaries (BackSub) | `theories/LinearAlgebra/BackSubstitution.v` | 744 | 159 | reproved [58] |
+| UniMath.Algebra.GaussianElimination.Corollaries (Inverse, Misc) | `theories/LinearAlgebra/Invertible.v` | 744 | 213 | reproved [59] |
+
+Notes:
+
+1. (restated: pregraphs and morphisms as records with named projections, set-ness as the class `IsGraph` over an explicit edge family; the unit and associativity laws are `idpath` by eta, where upstream uses function extensionality; examples on `Bool`)
+2. (restated: the distance and the step are explicit arguments of the property class `IsMetricTree`, the step's existence field split into an operation and two laws, the record `MetricTree` bundles them; the class a proposition under Funext; the one-point tree as example)
+3. (over `Numbers/Nat`'s `nat_distance` instead of `MoreFoundations.Nat`'s `nat_dist`; the triangle inequality through `n ≤ m + d n m`, the step by the kernel's `leq_dichotomy`; in `Numbers/` because `Combinatorics/` may not import it)
+4. (restated: the structure as the record `KFinStruct` with named projections, surjections as the kernel's `IsSurjection` with composition, sums, products and sigmas proved here; the counting equivalences from `FinArith.v`; from the kernel's `Finite`; Unit, Bool and Fin examples)
+5. (the complement of a point cut out by a Boolean so that its paths are decidable without Funext; the search over `Fin n` by `decidable_sigma_fin`; the result is the kernel's `Finite`, whose cardinality computes)
+6. (restated: subtypes as predicates `X -> HProp` with the sigma as carrier, since Combinatorics may not import OrderTheory's `hsubtype`; unions are `sup` and `⊔` of `Hierarchy/Subsets` since 2026-10-18; finite choice over `Fin n` proved here; the bundled subtype as the record `KFiniteSubtype`)
+7. (the operation class `Open` and the property class `IsTopology` over the pointwise operations of `Hierarchy/Subsets`; unions over type-indexed families instead of a predicate on subsets, so no resizing, and upstream's `neighborhood_isOpen` replaced by `open_of_cover`; continuity by preimages, not by filters; the discrete and indiscrete topologies added; `IsTopology` a proposition under Funext)
+8. (prefilters and filters as the property classes `IsPreFilter`, `IsFilter` over an explicit predicate on subsets; the binary meet a field and finite meets over `Fin n` derived, where upstream takes sequences; the order is `subset` of `Hierarchy/Subsets` reversed and the image is `preimage (preimage f)`; `filter_const` concludes the proposition, not its double negation)
+9. (`filtertop` as the principal filter of `⊤`; the intersection binary, as the meet of `Hierarchy/Subsets`, since a family indexed by filters is one universe up; principal and point filters added)
+10. (the neighbourhood filter over `Topology/Space`'s `neighborhood`; continuity at a point from continuity by preimages, the converse needing resizing; the characterisation by opens, sequences along `eventually` and the uniqueness of limits in Hausdorff spaces original, Bourbaki, *General Topology*, I.7 and I.8)
+11. (continuous maps as the record `ContinuousMap` over `Topology/Space`'s `IsContinuous`, equal when their functions are under Funext; homeomorphisms as a record of continuous maps both ways, original, Munkres, *Topology*, section 18)
+12. (no displayed categories: the precategory of the record `SetSpace`, topological spaces on sets, built directly onto Categories/Category's classes, with the faithful forgetful functor to `hset_precategory` stated on its own; isomorphisms are homeomorphisms, original)
+13. (the type of lubs is a record, not a sigma type; the DCPO record carries `Hierarchy/Orders`'s `IsPartialOrder`, its laws one field)
+14. (`IsCompleteLattice` over `Meet`, `Join` and the operation class `Sup`, refining `IsLattice`; `inf` derived as the supremum of the lower bounds; `HProp` the example under Univalence)
+15. (partial: `IsMeetSemiLattice`, `IsJoinSemiLattice`, `IsLattice` classes in the shape of Coq-HoTT abstract_algebra; idempotence from absorption kept as a constructor; duality as a named instance)
+16. (`IsBooleanAlgebra` class, a proposition carrying the choice of complement; `compl` derived; double complement added; the aborted Heyting lemma is proved in Heyting.v)
+17. (cofinality lemma replaces pointwise lub rewriting; monotone maps are a record carrying the sub-DCPO structure through [equiv_dcpo])
+18. (restated: the basis data carries a small copy of way-below, after de Jong, because upstream's statement needs unchecked universes)
+19. (way-below characterisation without bases via constant directed sets; continuity structure from the product of approximating families)
+20. (partial: operation classes `Hom`, `CatId`, `CatComp`, the property class `IsPreCategory` with hom-sets a field, the record `PreCategory`; the opposite, preorders, sets and the unit as examples)
+21. (partial: a record, `issig_nattrans` to the sigma type, `path_nattrans` under Funext, identity, vertical composition, whiskering)
+22. (partial: posets univalent by `isequiv_iff_hprop`; sets univalent under Univalence through the kernel's `equiv_path_trunctype` and isomorphisms as equivalences)
+23. (partial: presheaves as functors from the opposite into `hset_precategory`; the lemma as an equivalence by `equiv_adjointify`; full faithfulness from it)
+24. (partial: universal properties as the kernel's `Contr` on hom-types; uniqueness up to isomorphism; the unit and empty sets)
+25. (partial: universal properties as `Contr` of the factorisations; pairing, uniqueness, products unique up to isomorphism; sets through the kernel's `isequiv_prod_coind` and `isequiv_sum_ind`)
+26. (partial: the hom action an `IsEquiv`; the inverse's laws by rewriting through `fmor`, not injectivity; reflection as an `Iso`)
+27. (partial: a record `AdjEquivalence` of a right adjoint with unit and counit isomorphisms; the two inverse laws by the triangle identity and naturality)
+28. (partial: preimages a proposition by `path_sigma` along `isotoid` and a transport lemma; the inverse functor, unit and counit as records)
+29. (partial: a record `Catiso`; an isomorphism an adjoint equivalence through `rad`; the equivalence on objects of an adjoint equivalence by `isotoid` of unit and counit, not univalence of functor categories)
+30. (contractibility of the total space of isomorphisms as a nested sigma type, then the kernel's `equiv_path_from_contr`; UniMath's chain of path equivalences not followed)
+31. (partial: instances on the sigma type of objects; univalence by contracting the total space of isomorphisms, not UniMath's chain of equivalences)
+32. (partial: directly on the operation classes, not as a displayed category's total category; the arrow category as an example)
+33. (partial: a record with the laws as fields, not a displayed category; the monad of an adjunction and the identity monad)
+34. (partial: the exponential by its universal property, the adjunction with the product functor built from it and back; preservation, transport along equivalences and exponents not ported)
+35. (partial: function sets as exponentials; natural numbers object, kernel pairs, epis and the topos structure not ported)
+36. (partial: the terminal object and binary products directly, not from pointwise limits; general limits and colimits, exponentials, sieves and the subobject classifier not ported)
+37. (partial: instances on the sigma type of objects, not a displayed category; pointed sets, univalence and opfibration structure not ported)
+38. (partial: universality as initiality in the category of elements and uniqueness of representations through it; the represented-functor categories and the limit and adjoint representations not ported)
+39. (partial: the universal property as `Contr`; the equivalence of the two data and transport along isomorphisms not ported)
+40. (partial: Kan extensions as reflections along precomposition; the pointwise formula for set-valued functors as a set quotient, not from colimits in a general target)
+41. (partial: right Kan extensions as coreflections along precomposition; the pointwise formula for set-valued functors as compatible families, not from limits in a general target)
+42. (partial: one record in place of the displayed sigma types; the opposite structure and the derived laws of sections 2 to 6 left to node (c))
+43. (partial: the laws by splitting into projections; the properties and closed structure of sections 2 and 3 not ported)
+44. (partial: records in place of sigma types; strict and symmetric functors, whiskering of monoidal transformations and the bundled versions not ported)
+45. (partial: by cancelling isomorphisms; the second triangle directly, not through the swapped structure; the opposite structure and the bundled accessors not ported)
+46. (a class over an explicit action map on a set, not a record of a set with a structure; the action on left cosets after Coq-HoTT `Algebra.Groups.QuotientGroup`)
+47. (lists of the kernel's `Spaces.List` with `IsMonoidHom` over explicit operations; abelian free monoids and groups and presented monoids left out)
+48. (a zero object as initial and terminal over Terminal's predicates; the record named `ZeroObject`, apart from Hierarchy's `Zero`)
+49. (the universal property as `Contr` of the factorisations; equalizer correspondence and transport lemmas left out; the kernel of the identity added)
+50. (a class over explicit hom-set operation families with Hierarchy's `IsAbGroup`; the quotient of a preadditive category left out)
+51. (an additive precategory with chosen kernels and cokernels, not UniMath's zero object with products and coproducts; pullbacks, equalizers and the image factorisation left out)
+52. (pullbacks as kernels of a difference out of the direct sum, not from equalizers; covers in place of pseudo-elements up to equivalence)
+53. (exactness as an epi factorisation through the kernel rather than the image a kernel; one direction of `PEq_isExact` as covers)
+54. (one general quotient through Coq-HoTT's set quotient, the canonical one as an instance; univalence for the order)
+55. (over section 9's `matrix` and section 11's `matrix_inverse`; the operations entrywise by the kernel's `dec_paths` on `Fin m`, the elementary matrices as the operations on the identity rather than from basis vectors; scaling over `IsDecField`)
+56. (the order on `Fin` through the kernel's `fin_to_nat`; the invariant `IsPivoted` and its extension lemmas original)
+57. (by induction on columns peeling the last one, each step interchanging and clearing a column by one matrix, the multiplier computed; upstream clears column by column with partial echelon predicates)
+58. (back substitution by recursion on the size peeling the last row and column; the inverse two-sided at once through `matrix_inverse_of_equiv`)
+59. (full pivots give an upper triangular matrix by comparing pivot columns with row indices from both ends; the decision computes, checked over the two-element field; one-sided inverses are two-sided)
+
+Upstream line counts are `wc -l` of the module at the pinned commit;
+the hProp row counts the Bounded module it completes, and a row naming
+sections counts the whole module. The 2026-10-16
+batch (BoundedSearch, WayBelow, Bounded, Complement, Distributive,
+Boolean) ported without any stuck proof; Complement and WayBelow were
+mechanical, the rest needed small helper lemmas or a record in place
+of an upstream sigma type. The second 2026-10-16 batch (ScottContinuous
+split in two, Unit, Propositions, SubDCPO, Fixpoints, LeastFixpoint,
+Heyting) also had no stuck proof; it added `nat_directed_set` to
+DirectedSets.v and the set-ness lemma, the `⊑` notation, and lub
+accessors to DCPOs.v, which WayBelow.v now uses. The third 2026-10-16
+batch (Discrete, Equalizers, BinaryProducts, Products, Fubini,
+CoordinateContinuity, ScottTopology split in two) had no stuck proof;
+it added the product order and `prod_directed_set` to DirectedSets.v
+and the lub-is-a-proposition and cofinality lemmas to DCPOs.v. The
+fourth 2026-10-16 batch (Exponentials, IntrinsicApartness, LeastFixpoint
+section 3, Maybe, DecSet) had no stuck proof and no helper changes. The
+fifth 2026-10-16 batch (Continuous split in two, Basis split in two,
+Algebraic, CompactBasis, BinaryProducts section 8, and the basis or
+continuity sections of ScottTopology, IntrinsicApartness, Unit, Discrete)
+had no stuck proof and no helper changes; its universe handling follows
+de Jong's thesis rather than upstream's unchecked universes. The sixth
+2026-10-16 batch (Sharp, Maximal split in two, BinaryProducts sections 9
+and 10, PosetSum, BinarySums split in two, Sums, Pataraia) had no stuck
+proof and no helper changes; the two sum modules were reproved around
+propositions ([is_inl], the common index) in place of upstream's
+rewriting, which roughly halved their length. The seventh 2026-10-16
+batch (the Posets directory: Basics, MonotoneFunctions and
+PointedPosets each split in two, LiftPoset, QuotientPoset split in two)
+had no stuck proof and no helper changes; Subposets was left out
+because its one theorem is aborted upstream.
+On 2026-10-16 the sigma types that the OrderTheory files exposed as
+interfaces (directed sets, lubs, downward closed subtypes, the
+monotone-map DCPO's carrier, progressive maps) were replaced by records
+with named projections, per the hierarchy standard; the line counts
+above are from after that change. The subtype carriers `carrier P`,
+`{x : X & is_strongly_maximal x}`, `complement x`,
+`way_below_principal x` and the sigma carrier of the sum DCPO remain
+sigma types, which the standard allows for a subobject formed once.
+On 2026-10-17 the seven lattice files were refounded as `IsX` classes
+over the `Hierarchy` operation classes and moved to `theories/Hierarchy/`
+(concept-map defect 1), Lattice and Heyting each split in two; the Bool
+instances live in the file of each class.

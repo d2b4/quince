@@ -1,0 +1,147 @@
+# Original: measure theory
+
+Rows for the original files (no upstream proof) under `theories/Measure/`.
+Their history is in `Original.md`; the conventions are in
+`docs/sources/ledger.md`.
+
+| Quince file | Lines | Note |
+| --- | --- | --- |
+| `theories/Measure/SigmaAlgebra.v` | 173 | original over `Hierarchy/Subsets` [1] |
+| `theories/Measure/SigmaGenerated.v` | 84 | original over `Measure/SigmaAlgebra` [2] |
+| `theories/Measure/MeasurableMap.v` | 94 | original over `Measure/SigmaGenerated` [3] |
+| `theories/Measure/Borel.v` | 99 | original over `Measure/MeasurableMap` and section 12's `Topology/Space`, `Compact`, `CompactInterval` [4] |
+| `theories/Measure/FiniteMeasure.v` | 154 | original over `Measure/SigmaAlgebra` and section 5's `Sequences`, `LimitAlgebra` [5] |
+| `theories/Measure/MeasureMonotone.v` | 106 | original over `Measure/FiniteMeasure` [6] |
+| `theories/Measure/MeasureContinuity.v` | 147 | original over `Measure/MeasureMonotone` [7] |
+| `theories/Measure/Pushforward.v` | 67 | original over `Measure/MeasurableMap` and `FiniteMeasure` [8] |
+| `theories/Measure/IntervalLength.v` | 160 | original over section 2's axiomatic reals and the kernel's lists [9] |
+| `theories/Measure/OuterMeasure.v` | 196 | original over `Measure/IntervalLength` and `Reals/Completeness` [10] |
+| `theories/Measure/LebesgueInterval.v` | 145 | original over `Measure/OuterMeasure` and section 12's `CompactInterval` [11] |
+| `theories/Measure/ExtendedReal.v` | 205 | original over the kernel's sum type [12] |
+| `theories/Measure/ExtendedSup.v` | 184 | original over `Measure/ExtendedReal` and `OuterMeasure` [13] |
+| `theories/Measure/ExtendedSeries.v` | 242 | original over `Measure/ExtendedSup` and section 1's `RangeSum` [14] |
+| `theories/Measure/Measure.v` | 153 | original over `Measure/ExtendedSeries` and `FiniteMeasure` [15] |
+| `theories/Measure/MeasureLimits.v` | 111 | original over `Measure/Measure` and `MeasureContinuity` [16] |
+| `theories/Measure/Caratheodory.v` | 161 | original over `Measure/ExtendedSeries` [17] |
+| `theories/Measure/CaratheodoryMeasure.v` | 173 | original over `Measure/Caratheodory`, `MeasureLimits` and `MeasureContinuity` [18] |
+| `theories/Measure/LebesgueOuter.v` | 181 | original over `Measure/Caratheodory`, `ExtendedSeries`, `ExtendedSup` and `Hierarchy/DiagonalSum` [19] |
+| `theories/Measure/LebesgueHalfLine.v` | 206 | original over `Measure/LebesgueOuter` and section 2's `MinMax` [20] |
+| `theories/Measure/RealGrid.v` | 143 | original over `Hierarchy/DiagonalSum`, `Reals/Archimedean` and `Topology/RealMetric` [21] |
+| `theories/Measure/LebesgueBorel.v` | 150 | original over `Measure/LebesgueHalfLine`, `RealGrid`, `CaratheodoryMeasure` and `Borel` [22] |
+| `theories/Measure/RealDense.v` | 72 | original over `Measure/RealGrid` [23] |
+| `theories/Measure/MeasurableReal.v` | 255 | original over `Measure/Borel`, `MeasurableMap`, `RealGrid`, `RealDense` and section 5's `Continuity` [24] |
+| `theories/Measure/MeasurableSelect.v` | 94 | original over `Measure/MeasurableReal` and section 5's `FiniteArgmax` [25] |
+| `theories/Measure/MeasurableExtended.v` | 107 | original over `Measure/SigmaGenerated`, `MeasurableMap` and `ExtendedSup` [26] |
+| `theories/Measure/SimpleFunction.v` | 239 | original over `Measure/MeasurableExtended`, `MeasurableReal` and `RealDense` [27] |
+| `theories/Measure/SimpleApproximation.v` | 86 | original over `Measure/SimpleFunction`, `RealDense` and `ExtendedSeries` [28] |
+| `theories/Measure/ExtendedSupSet.v` | 124 | original over `Measure/ExtendedSup` and `Reals/Completeness` [29] |
+| `theories/Measure/ExtendedScaling.v` | 121 | original over `Measure/ExtendedSup` [30] |
+| `theories/Measure/SimpleIntegral.v` | 246 | original over `Measure/Measure` and `ExtendedSeries` [31] |
+| `theories/Measure/SimpleRep.v` | 242 | original over `Measure/SimpleIntegral`, `SimpleApproximation` and `RealDense` [32] |
+| `theories/Measure/SimpleStandard.v` | 142 | original over `Measure/SimpleRep` and `SimpleFunction` [33] |
+| `theories/Measure/Integral.v` | 204 | original over `Measure/SimpleRep`, `ExtendedSupSet`, `ExtendedScaling` and `MeasureLimits` [34] |
+| `theories/Measure/IntegralAdditive.v` | 157 | original over `Measure/Integral`, `SimpleStandard` and `SimpleApproximation` [35] |
+| `theories/Measure/IntegralScaling.v` | 156 | original over `Measure/IntegralAdditive` and `SimpleRep` [36] |
+| `theories/Measure/Integrable.v` | 194 | original over `Measure/IntegralScaling` [37] |
+| `theories/Measure/IntegralLinear.v` | 177 | original over `Measure/Integrable` [38] |
+| `theories/Measure/ExtendedLimits.v` | 165 | original over `Measure/ExtendedScaling` and section 5's `Sequences` [39] |
+| `theories/Measure/DominatedConvergence.v` | 191 | original over `Measure/IntegralLinear`, `ExtendedLimits` and Fatou's lemma in `IntegralAdditive` [40] |
+| `theories/Measure/IndicatorReal.v` | 157 | original over `Measure/Integrable` and `SimpleIntegral` [41] |
+| `theories/Measure/LebesgueIntervals.v` | 111 | original over `Measure/LebesgueBorel` and `IndicatorReal` [42] |
+| `theories/Measure/LebesgueRiemann.v` | 227 | original over `Measure/LebesgueIntervals` and section 5's `DarbouxSums`, `Integral`, `ExtremeValue` [43] |
+| `theories/Measure/LebesgueContinuous.v` | 66 | original over `Measure/LebesgueRiemann` and section 5's `ExtremeValue`, `IntegralContinuous` [44] |
+| `theories/Measure/ChangeOfVariables.v` | 163 | original over `Measure/IntegralAdditive`, `Integrable` and `Pushforward` [45] |
+| `theories/Measure/ExtendedToReal.v` | 111 | original over `Measure/ExtendedLimits`, `IndicatorReal` and `IntegralScaling` [46] |
+| `theories/Measure/WithDensity.v` | 235 | original over `Measure/ExtendedToReal`, `IntegralAdditive` and `IntegralScaling` [47] |
+| `theories/Measure/Holder.v` | 150 | original over `Measure/LpIntegrable` and `Analysis/Young` [48] |
+| `theories/Measure/AlmostEverywhere.v` | 161 | original over `Measure/Integral`, `SimpleRep` and `SimpleIntegral` [49] |
+| `theories/Measure/IntegralAE.v` | 213 | original over `Measure/AlmostEverywhere` and `LpIntegrable` [50] |
+| `theories/Measure/HolderLinf.v` | 107 | original over `Measure/EssentialSup`, `LinfIntegrable` and `AlmostEverywhere` [51] |
+| `theories/Measure/AELimit.v` | 168 | original over `Measure/AlmostEverywhere`, `IntegralAE` and `MeasurableReal` [52] |
+| `theories/Measure/SigmaTree.v` | 142 | original over `Measure/Dynkin` and HoTT's W-types [53] |
+| `theories/Measure/ProductSigma.v` | 174 | original over `Measure/SigmaGenerated` and `PiLambda` [54] |
+| `theories/Measure/SequenceSigma.v` | 80 | original over `Measure/ProductSigma` and `SigmaGenerated` [55] |
+| `theories/Measure/SectionMeasure.v` | 187 | original over `Measure/ProductSigma` and `Dynkin` [56] |
+| `theories/Measure/ProductMeasure.v` | 125 | original over `Measure/SectionMeasure`, `ExtendedToReal` and `WithDensity` [57] |
+| `theories/Measure/ProductUnique.v` | 138 | original over `Measure/ProductMeasure`, `MeasureUnique` and `ChangeOfVariables` [58] |
+| `theories/Measure/SigmaFinite.v` | 158 | original over `Measure/MeasureLimits` and `ExtendedScaling` [59] |
+| `theories/Measure/ProductSigmaFinite.v` | 89 | original over `Measure/ProductMeasure` and `SigmaFinite` [60] |
+| `theories/Measure/ProductSigmaUnique.v` | 123 | original over `Measure/ProductUnique` and `ProductSigmaFinite` [61] |
+| `theories/Measure/IteratedIntegral.v` | 230 | original over `Measure/Integral`, `IntegralAdditive` and `IntegralScaling` [62] |
+| `theories/Measure/Tonelli.v` | 97 | original over `Measure/IteratedIntegral`, `ProductSigmaFinite` and `ProductSigmaUnique` [63] |
+| `theories/Measure/IntegrableFinite.v` | 122 | original over `Measure/IntegralAE`, `AELimit` and `Integrable` [64] |
+| `theories/Measure/IteratedIntegrable.v` | 114 | original over `Measure/IteratedIntegral` and `IntegrableFinite` [65] |
+| `theories/Measure/Fubini.v` | 103 | original over `Measure/IteratedIntegrable` and `Tonelli` [66] |
+| `theories/Measure/CondExpPosL2.v` | 80 | original over `Measure/CondExpSets` and `CondExpPosExists` [67] |
+| `theories/Measure/CondExpRealFactor.v` | 130 | original over `Measure/CondExpPosFactor` [68] |
+
+Notes:
+
+1. (the operation class `Measurable` and the property class `IsSigmaAlgebra`, the empty subset, complements given as any subset with the complement's members so that the class needs no Funext, and unions of sequences; the record `MeasurableSpace`; the whole space, complements, binary unions as unions of `seq_two`; countable and binary intersections and differences under `ExcludedMiddle`; the discrete σ-algebra; Folland, *Real Analysis*, section 1.2)
+2. (the generated σ-algebra as membership in every σ-algebra of the universe below that contains the family, so one universe up and without resizing; a σ-algebra under Funext, containing the family, least, monotone; Folland, section 1.2)
+3. (`IsMeasurableMap` by preimages; identities, composites, maps out of a discrete σ-algebra; the image σ-algebra; a map into a generated σ-algebra measurable when the generators' preimages are; Folland, section 2.1, proposition 2.1)
+4. (the Borel σ-algebra generated by the opens; opens Borel, closed subsets Borel under `ExcludedMiddle`; continuous maps Borel measurable; closed intervals and closed rays of `R` Borel, the Borel σ-algebra `measurable_R` of `R`; Folland, sections 1.2 and 2.1, corollary 2.2)
+5. (the property class `IsFiniteMeasure` over an explicit real-valued `mu`: non-negative, zero on the empty subset, countably additive on disjoint sequences as `Un_cv` of partial sums; extensional and finitely additive under Univalence; the zero measure, sums, non-negative scalings and, since 2026-10-19, restriction `U ↦ mu (U ⊓ W)` to a measurable subset; Folland, *Real Analysis*, section 1.3)
+6. (under Univalence and `ExcludedMiddle`: splitting along a measurable subset, differences, monotonicity, `mu (U ⊔ V) + mu (U ⊓ V) = mu U + mu V`, subadditivity; Folland, theorem 1.8)
+7. (continuity from below by the disjoint differences of consecutive terms, and from above by differences from the first term, under Univalence and `ExcludedMiddle`; Folland, theorem 1.8 (c) and (d))
+8. (the image of a finite measure under a measurable map, a finite measure with the same total mass; identities and composites by `idpath`; Folland, section 2.1)
+9. (open intervals, total lengths of lists of intervals, splitting a list at a member; a finite cover of `[a, b]` by open intervals has total length at least `b - a`, by induction on the list; Royden, *Real Analysis*, chapter 2, proposition 1, for the argument)
+10. (interval covers and outer bounds; the Lebesgue outer measure as the relation `is_outer_measure`, unique, non-negative, monotone, existing under `ExcludedMiddle` for a subset with an outer bound; points of outer measure `0`; Folland, *Real Analysis*, section 1.5)
+11. (open intervals open in the metric topology; initial segments of a cover as the kernel's `list_restrict`; the outer measure of `[a, b]` is `b - a` under `ExcludedMiddle`, by Heine-Borel; Folland, section 1.5, and Royden, chapter 2)
+12. (`ennreal` as the non-negative reals plus `Unit`; the order a partial order, `0` least and `∞` greatest; addition and multiplication with `0 · ∞ = 0` as operation-class instances, commutative, associative, unital, distributive and monotone; the tactic `ennreal_solve`; Folland, *Real Analysis*, chapter 0 and section 2.1, for the statements; Mathlib `ENNReal` for the encoding)
+13. (`is_sup`, unique; suprema of sequences under `ExcludedMiddle` from `Reals/Completeness`, `sup_seq` monotone; `lebesgue_outer` as a `[0, ∞]`-valued function agreeing with `is_outer_measure`, `∞` exactly without an outer bound, monotone, `0` at a point; Folland, chapter 0 and section 1.5)
+14. (`[0, ∞]` a commutative monoid under `+`; partial sums by `sum_range`; `esum` as the supremum of partial sums under `ExcludedMiddle`, additive and monotone, eventually-zero sequences; the supremum of a sum of increasing sequences; `of_real`, and a convergent non-negative real series summing to `of_real` of its limit; Folland, chapter 0)
+15. (the property class `IsMeasure` over an explicit `[0, ∞]`-valued `mu`, countable additivity stated as a supremum; finite additivity under Univalence, monotonicity and subadditivity under `ExcludedMiddle`; the zero measure; finite measures as measures through `of_real`; a measure restricted to a smaller σ-algebra; Folland, section 1.3; FormalML `ProbTheory/Measures` `is_measure` read for the shape, nothing copied)
+16. (continuity from below by the disjoint differences; finite unions `union_upto`; countable subadditivity; Folland, theorem 1.8)
+17. (the property class `IsOuterMeasure` over an explicit `[0, ∞]`-valued `nu` on all subsets, countable subadditivity stated by bounds of partial sums; finite subadditivity; Carathéodory measurability `caratheodory` as a `Measurable` instance, its `≥` criterion, null subsets, complements, binary unions and meets, under Univalence and `ExcludedMiddle`; Folland, section 1.4; FormalML `ProbTheory/Measures` `is_outer_measure_alt`, `μ_measurable` read for the shape, nothing copied)
+18. (partial sums over the finite unions of a disjoint sequence; countable unions measurable; the Carathéodory subsets a σ-algebra and the outer measure a measure on them, complete; Folland, theorem 1.11)
+19. (tolerances `eps / 2^(k+1)`; `lebesgue_outer` bounded through outer bounds; countable subadditivity under `ExcludedMiddle` and `HasTrChoice 0 nat`, covers of the terms listed along `diag_pair`; `lebesgue_outer` an `IsOuterMeasure`; Folland, section 1.5, and Royden, chapter 2)
+20. (`of_real` monotone; the outer measure of an open interval at most its length; covers cut at a point, the two pieces summing to the length; the half-lines `t < x` and `x ≤ t` Carathéodory measurable for `lebesgue_outer`; Folland, section 1.5, and Royden, chapter 2)
+21. (a floor in `nat` by search over the decidable order; grid intervals with endpoints `(k - N ± 1) / (n + 1)` listed along `diag_pair`; every open subset of `R` the union of the grid intervals inside it; Folland, section 1.5, and Royden, chapter 1)
+22. (open rays unions of closed rays; open intervals, opens and so Borel subsets Carathéodory measurable for `lebesgue_outer`; `lebesgue` a measure on `measurable_R`; the measure of `[a, b]` and of `(a, b)` is `b - a`; Folland, section 1.5)
+23. (grid points `(k - N) / (n + 1)` listed along `diag_pair`; a grid point between any two reals and above any real; Folland, section 2.1)
+24. (the ray criterion for Borel measurability of `f : X -> R`; constants, continuous images, maxima, sums through grid points, products through squares, pointwise limits; Folland, section 2.1; FormalML not read)
+25. (finite unions over `Fin m`; a function `g (h z) z` of a map `h` into a finite type with measurable level sets; the maximum over a finite type of measurable maps; FormalML's `rv_qmin1`, QLearn/Tsitsiklis, for the statement)
+26. (the σ-algebra on `[0, ∞]` generated by the rays `a ≤ t`; the ray criterion; `of_real` of a measurable function; suprema of sequences; Folland, section 2.1)
+27. (steps at the grid levels; `IsSimple`; the increasing approximants, the largest step at a grid level below the function, simple and below it; Folland, section 2.1, Theorem 2.10, over grid levels instead of dyadic ones)
+28. (the supremum of the approximants is the function; sums of `[0, ∞]`-valued measurable functions; Folland, section 2.1, Theorem 2.10 and Proposition 2.6)
+29. (suprema of predicates on `[0, ∞]` under excluded middle, by the proof of `sup_exists`; infima as suprema of lower bounds; lower limits of sequences; Folland, section 0.5)
+30. (multiplication by a finite constant commutes with suprema of sequences; a value below `s` when all its products with `m / (m + 1)` are; Folland, section 0.5)
+31. (indicators; lists of coefficients and subsets, their values and integrals; splitting along a subset; the integral monotone in the value, by induction on both lists with constants added to both sides; Folland, section 2.2, Proposition 2.13, without passing to atoms)
+32. (values of measurable lists measurable; the set where one measurable `[0, ∞]`-valued function lies below another measurable, through grid points; scaling, restriction, concatenation; Folland, sections 2.1 and 2.2)
+33. (every simple function the value of a measurable list, over the subsets where it first takes each listed value; Folland, section 2.1)
+34. (`lintegral` as the supremum over lists below the function; monotone; the integral of a list; the monotone convergence theorem by the sets where `m / (m + 1)` times a list lies below the sequence; Folland, section 2.2, Theorem 2.14; FormalML not read)
+35. (additivity on simple functions by concatenation, in general by monotone convergence; infima of measurable functions measurable; Fatou's lemma; Folland, section 2.2, Proposition 2.15 and Lemma 2.18)
+36. (`of_real (c y) = c of_real y`; the integral of `c f` by scaled representations and monotone convergence; `to_real` with `0` at `∞`, additive, homogeneous and monotone on finite elements; Folland, section 2.2, Proposition 2.14)
+37. (the absolute value the sum of the parts; `IsIntegrable` as measurable with the integral of the absolute value finite; both parts finite; dominated functions, sums, multiples, negatives and absolute values integrable; `integral` the difference of the parts' integrals; Folland, section 2.3)
+38. (the parts of a sum; the integral additive, homogeneous and monotone; the absolute value of the integral at most the integral of the absolute value; Folland, section 2.3, Propositions 2.21 and 2.22)
+39. (a value below a supremum below a term, under excluded middle; the lower limit of `of_real (a n)` at least `of_real L` when `a` tends to `L`, by the fractions `m / (m + 1)`; the converse eventual bound for non-negative `a`); since 2026-10-19 an increasing non-negative sequence converges to `l` exactly when `of_real l` is the supremum of its terms
+40. (the integral of a non-negative integrable function read back in `[0, ∞]`; the limit of a dominated sequence dominated and integrable; the dominated convergence theorem by Fatou's lemma for `2 g` less the distance to the limit; Folland, section 2.3, Theorem 2.24)
+41. (the real indicator `rind` by excluded middle, `of_real` of it the `[0, ∞]`-valued indicator; measurable by the ray criterion; its integral the measure; products with functions bounded on the subset integrable; Folland, sections 2.1 and 2.2)
+42. (half-open intervals `ico a c` Borel, of measure `c - a` between the open and closed intervals; their indicators add over adjacent intervals; points Borel; Folland, section 1.5)
+43. (pieces of a continuous function integrable; lower Darboux sums below and upper sums above the Lebesgue integral on `[a, b)`, by induction on the sums; `RiemannInt` equal to it; the same on `[a, b]`; Folland, section 2.4, Theorem 2.28 a); since 2026-10-19 for `f` Borel measurable and bounded on bounded intervals, as a Riemann integrable function is, the continuous case moved to `LebesgueContinuous`
+44. (a continuous function Borel measurable and bounded on bounded intervals, so `RiemannInt f a b` its Lebesgue integral on `[a, b)`; split from `LebesgueRiemann` on 2026-10-19; Folland, section 2.4, Theorem 2.28 a)
+45. (`epushforward`, the image of a `[0, ∞]`-valued measure, a measure; representations pulled back along `f`; `∫ g d(f_* mu) = ∫ g ∘ f dmu` by the simple approximants and monotone convergence; integrability and the integral transferred; under `ExcludedMiddle`; Folland, sections 2.1 and 10.1)
+46. (products of readings; the value of a representation the reading of a real sum; a measure with finite values on the measurable subsets read through `to_real` a finite measure; Folland, sections 1.3 and 2.1)
+47. (`with_density mu d`, `U ↦ ∫ d 1_U dmu`, a measure by monotone convergence; `∫ g d(d mu) = ∫ d g dmu` for `g` into `[0, ∞]` and for integrable real `g`; under `ExcludedMiddle`; Folland, section 2.2, Exercise 2.14)
+48. (Hölder's inequality for conjugate exponents: the product integrable and `∫ Rabs (f g) ≤ ‖f‖ₚ ‖g‖_q`, through Young's inequality at every scaling, so a zero norm needs no almost-everywhere argument; under `ExcludedMiddle`; Folland, *Real Analysis*, Theorem 6.2, for the statement)
+49. (`ae mu P`, a record carrying the measurable null set; closure under consequence and pairs; almost-everywhere equality an equivalence; the integral in `[0, ∞]` monotone along almost-everywhere inequalities, with no measurability, by restricting simple functions off the null set; Folland, *Real Analysis*, section 2.2, for the statements)
+50. (Markov's inequality in `[0, ∞]`; a measurable function with zero integral vanishes almost everywhere, by the null sets where it exceeds `1/(n + 1)`; the real integral, integrability and the `Lᵖ` integral and norm respect almost-everywhere equality; a zero `Lᵖ` norm; Folland, Proposition 2.16 and section 6.1, for the statements)
+51. (the real integral monotone along almost-everywhere inequalities; domination almost everywhere; Hölder's inequality for `1` and `∞`; Folland, *Real Analysis*, Theorem 6.8, for the statement)
+52. (countable conjunctions of almost-everywhere statements; a measurable function into `[0, ∞]` with finite integral finite almost everywhere; the measurable limit of a sequence Cauchy almost everywhere; Folland, *Real Analysis*, sections 2.1 and 2.2, for the statements)
+53. (the σ-algebra generated by a family as the subsets named by well-founded trees; each in the generated λ-system at any universe, by induction; a σ-algebra under `HasTrChoice 0 nat`, the trees a set; Dynkin's theorem with the generated σ-algebra read at any universe; Durrett, *Probability: Theory and Examples*, appendix A, for the statement)
+54. (measurable rectangles a π-system; the product σ-algebra they generate; the projections measurable; sections of members measurable, the subsets with measurable sections being a σ-algebra; Folland, sections 1.2 and 2.5, Proposition 2.34; FormalML `ProbTheory/ProductSpace` `is_measurable_rectangle` read for the shape at commit `8ee433dc802fca35f6bceb6dacb69d3c1315e886`)
+55. (the σ-algebra on sequences generated by the cylinders `{h | h k ∈ U}`; coordinates measurable, and maps into sequences measurable when each coordinate is; pairs of measurable maps measurable into the product σ-algebra; Folland, *Real Analysis*, Propositions 1.4 and 2.4, for the statements; for the history-dependent forms of Dvoretzky's theorem)
+56. (slices along a map `g : X -> Y -> Z`; the subsets with measurable slices of measurable measure a λ-system for a finite measure; `x ↦ ν(E_x)` and `y ↦ μ(E^y)` measurable by Dynkin's theorem over the rectangles, whose sections have two values; Folland, section 2.5, Theorem 2.36, the finite case; FormalML `ProbTheory/ProductSpace` `product_ps_section_measurable_fst` read for the shape)
+57. (`x ↦ ν(E_x)` measurable into `[0, ∞]` for `ν` finite on measurable subsets; `E ↦ ∫ ν(E_x) dμ` a measure by monotone convergence whenever these maps are measurable, `μ(A) ν(B)` on rectangles with `ν(B)` finite; Folland, section 2.5, Theorem 2.36; FormalML `ProbTheory/ProductSpace` `explicit_product_measure_fst`, `product_measure_product`, lines 339-342 and 1326-1332, read for the shape)
+58. (for `μ` and `ν` finite on measurable subsets, the product measure finite and the only measure with `μ(A) ν(B)` on rectangles, under countable choice; the image under the swap of the product of `ν` and `μ` such a measure, so `∫ μ(E^y) dν = ∫ ν(E_x) dμ`; Folland, section 2.5, Theorem 2.36; FormalML `ProbTheory/ProductSpace` `product_ps_unique`, lines 721-726, read for the shape)
+59. (`sup (u k · c) = (sup u) · c` in `[0, ∞]`; the restriction `U ↦ μ(U ∩ S)` a measure, finite on measurable subsets when `μ(S)` is; along an increasing measurable cover a measure the supremum of its restrictions; σ-finite measures by an `Exhaustion` record, finite measures by the constant one; Folland, sections 1.2 and 1.3)
+60. (for σ-finite `ν`, `ν(E_x)` the supremum of the finite restrictions' values, so measurable in `x`; the product measure a measure, `μ(A) ν(B)` on every measurable rectangle; Folland, section 2.5, Theorem 2.36)
+61. (for σ-finite `μ` and `ν`, the rectangles of the two exhaustions exhaust `X × Y`; a measure with `μ(A) ν(B)` on rectangles restricted to them the product of the finite restrictions, so the product measure, under countable choice; `∫ μ(E^y) dν = ∫ ν(E_x) dμ`; Folland, section 2.5, Theorem 2.36)
+62. (for a pairing `g : X -> Y -> Z` with measurable slices and a measure `ρ` on `Z` with `ρ(E) = ∫ ν(y ↦ E (g x y)) dμ`, `x ↦ ∫ f(g x y) dν` measurable with integral `∫ f dρ`, through indicators, multiples, sums, simple representations and monotone convergence; finite multiples of measurable maps into `[0, ∞]` measurable; Folland, section 2.5, Theorem 2.37 a)
+63. (Tonelli's theorem for σ-finite `μ` and `ν`: both iterated integrals measurable and equal to `∫ f d(μ × ν)`, the order over `X` first under countable choice; Folland, section 2.5, Theorem 2.37 a)
+64. (`to_real ∘ h` measurable for measurable `h` into `[0, ∞]`, by the set where `h` exceeds every natural number; for `∫ h` finite, `to_real ∘ h` with the same integral as `h`, integrable, with real integral `to_real (∫ h)`; Folland, sections 2.2 and 2.3)
+65. (along a pairing `g` as there, for `f` integrable against `ρ`: almost every slice integrable, the slice integrals integrable with integral `∫ f dρ`, through the slices of the positive and negative parts; Folland, section 2.5, Theorem 2.37 b)
+66. (Fubini's theorem for σ-finite `μ` and `ν` and `f` integrable against `μ × ν`: in both orders almost every slice integrable and the iterated integral `∫ f d(μ × ν)`, the order over `X` first under countable choice; Folland, section 2.5, Theorem 2.37 b)
+67. (a measurable class equal to the `L²` conditional expectation of a non-negative function is its conditional expectation in `[0, ∞]`; Williams, *Probability with Martingales*, section 9.5, for the statement)
+68. (for integrable `D` with integral zero over every set of `G`, `∫ D W = 0` for every `G`-measurable `W`, with no bound or integrability of `W` or `D W`: the parts of `D` agree over the sets of `G`, so against `W⁺` and `W⁻`, and the parts of `D W` are `D⁺ W⁺ + D⁻ W⁻` and `D⁺ W⁻ + D⁻ W⁺`)

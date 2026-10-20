@@ -42,7 +42,7 @@ the file use `(** * Title *)` so coqdoc and readers see the same outline.
 
 **One directory per subject.** `theories/<Subject>/` holds the files for
 one mathematical area. A new subject gets a new directory, a line in the
-layer table in [imports-and-layers.md](imports-and-layers.md), and a
-section in `docs/sources/ledger.md`.
+layer table in [imports-and-layers.md](imports-and-layers.md), and its
+rows in the ledger file that `docs/sources/ledger.md` names for it.
 
 **No trailing whitespace, no tabs.** Checked by the script.

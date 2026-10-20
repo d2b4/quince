@@ -29,4 +29,4 @@ sources by opam; no prebuilt `.vo` files are committed.
 **Scalability follows from the same rules.** One qualified theory with
 subject directories, an acyclic layer table, and dune's
 dependency graph let the build scale with core count, and let a new
-subject land as one directory, one table row, and one ledger section.
+subject land as one directory, one table row, and its ledger rows.

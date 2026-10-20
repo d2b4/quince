@@ -1,0 +1,173 @@
+# Original: hierarchy, numbers, reals, order theory, combinatorics, number theory and experiments
+
+Rows for the original files (no upstream proof) under `theories/Smoke.v`, `theories/Hierarchy/`, `theories/Numbers/`, `theories/Reals/`, `theories/OrderTheory/`, `theories/Combinatorics/`, `theories/NumberTheory/`, `theories/Experiments/`.
+Their history is in `Original.md`; the conventions are in
+`docs/sources/ledger.md`.
+
+| Quince file | Lines | Note |
+| --- | --- | --- |
+| `theories/Smoke.v` | 18 | original |
+| `theories/Hierarchy/OrderStructures.v` | 133 | original (structure records for the order and lattice predicates; mechanical) |
+| `theories/Hierarchy/AlgebraStructures.v` | 195 | original (structure records for the algebra and ordered-algebra predicates; mechanical) |
+| `theories/Hierarchy/RangeSum.v` | 213 | original [1] |
+| `theories/Hierarchy/DiagonalSum.v` | 99 | original over `Hierarchy/RangeSum` [2] |
+| `theories/Combinatorics/ListSum.v` | 113 | original [3] |
+| `theories/Combinatorics/ListSumMap.v` | 72 | original [4] |
+| `theories/Combinatorics/ListConcat.v` | 72 | original [5] |
+| `theories/Combinatorics/ListMap2.v` | 32 | original [6] |
+| `theories/Combinatorics/Permutation.v` | 247 | original [7] |
+| `theories/Hierarchy/Power.v` | 151 | original [8] |
+| `theories/Combinatorics/Binomial.v` | 170 | original [9] |
+| `theories/Combinatorics/Counting.v` | 95 | original [10] |
+| `theories/Combinatorics/FinArith.v` | 88 | original [11] |
+| `theories/Combinatorics/FinSumPermute.v` | 94 | original (`sum_fin` invariant under permutations, over the kernel's `fin_equiv_hfiber`) |
+| `theories/Combinatorics/FiniteSum.v` | 170 | original [12] |
+| `theories/Combinatorics/FiniteSumRing.v` | 148 | original [13] |
+| `theories/Reals/Sum.v` | 85 | original [14] |
+| `theories/OrderTheory/KnasterTarski.v` | 104 | original [15] |
+| `theories/OrderTheory/GaloisConnection.v` | 150 | original [16] |
+| `theories/OrderTheory/ClosureOperator.v` | 156 | original [17] |
+| `theories/OrderTheory/CompleteLatticeDCPO.v` | 49 | original [18] |
+| `theories/Numbers/IntRing.v` | 114 | original (Stdlib `ring` for `Int` through a decidable Prop-valued equality; axiom-free) |
+| `theories/Numbers/IntSign.v` | 102 | original (Boolean sign tests on `Int`, invariant under a positive factor; cancellation, antisymmetry) |
+| `theories/Numbers/RationalsOrder.v` | 232 | original [19] |
+| `theories/Numbers/RationalsOrderedField.v` | 191 | original (strict order, strictly ordered ring, decidable trichotomy, `isorderedfield_Q`, apartness) |
+| `theories/Numbers/RationalsConstructive.v` | 38 | original [20] |
+| `theories/Numbers/RationalsTactic.v` | 157 | original [21] |
+| `theories/Numbers/Cuts.v` | 139 | original [22] |
+| `theories/Numbers/RationalsArchimedean.v` | 103 | original (a bound for a fraction by integer cases written through `of_nat`, `Q_archimedean`, `Q_archimedean_scaled`) |
+| `theories/Numbers/CutsApprox.v` | 74 | original [23] |
+| `theories/Numbers/CutsAdd.v` | 138 | original (addition with locatedness by approximation, negation and zero; HoTT Book 11.2 definitions, statements only) |
+| `theories/Numbers/CutsAddLaws.v` | 136 | original [24] |
+| `theories/Numbers/RationalsMinMax.v` | 192 | original [25] |
+| `theories/Numbers/QIntervals.v` | 122 | original [26] |
+| `theories/Numbers/CutsBox.v` | 142 | original (boxes of witnesses, corners above and below, `min4`, `max4`, `corners_disjoint` through a common point) |
+| `theories/Numbers/CutsBoxDecide.v` | 120 | original (`box_close`, `box_decide`: a coarse box bounds the sides, a narrow box inside it decides) |
+| `theories/Numbers/CutsMult.v` | 118 | original (`cut_mult` through corner products after the HoTT Book 11.2, statement only; `cut_mult_comm`, `cut_one`) |
+| `theories/Numbers/CutsSep.v` | 105 | original [27] |
+| `theories/Numbers/CutsMultLaws.v` | 190 | original (the multiplication laws through `triple_point`, each a separation at one common point) |
+| `theories/Numbers/CutsOrder.v` | 110 | original [28] |
+| `theories/Numbers/CutsOrderAlg.v` | 114 | original (monotone addition, `0 < 1`, positive and non-negative products, `cut_archimedean`) |
+| `theories/Numbers/CutsInv.v` | 148 | original [29] |
+| `theories/Numbers/CutsInvLaw.v` | 70 | original (`cut_mult_inv_pos` by separation at witness points) |
+| `theories/Numbers/CutsRing.v` | 100 | original [30] |
+| `theories/Numbers/CutsField.v` | 189 | original [31] |
+| `theories/Numbers/CutsComplete.v` | 123 | original [32] |
+| `theories/Hierarchy/OrderedField.v` | 145 | original [33] |
+| `theories/Hierarchy/OrderedSquares.v` | 147 | original [34] |
+| `theories/Numbers/DecFieldTactic.v` | 144 | original [35] |
+| `theories/Numbers/OfInt.v` | 177 | original [36] |
+| `theories/Numbers/OfQ.v` | 200 | original [37] |
+| `theories/Numbers/OfQOrder.v` | 131 | original [38] |
+| `theories/Numbers/LinearForm.v` | 232 | original [39] |
+| `theories/Numbers/LinearTerm.v` | 152 | original [40] |
+| `theories/Numbers/LinearConstraint.v` | 117 | original [41] |
+| `theories/Numbers/FourierMotzkin.v` | 218 | original [42] |
+| `theories/Numbers/RationalsReduce.v` | 89 | original [43] |
+| `theories/Numbers/LinarithSound.v` | 139 | original [44] |
+| `theories/Numbers/Linarith.v` | 190 | original [45] |
+| `theories/Numbers/LinarithTests.v` | 131 | original [46] |
+| `theories/Experiments/SpecEquiv.v` | 188 | original |
+| `theories/Reals/Axioms.v` | 239 | original [47] |
+| `theories/Reals/Order.v` | 68 | original |
+| `theories/Reals/Inequalities.v` | 207 | original [48] |
+| `theories/Reals/Pow.v` | 98 | original [49] |
+| `theories/Reals/MinMax.v` | 159 | original [50] |
+| `theories/Reals/Abs.v` | 139 | original (`Rabs` by the sign; Stdlib `Rbasic_fun` names) |
+| `theories/Reals/AbsTriangle.v` | 94 | original (the triangle inequalities; Stdlib `Rbasic_fun` names) |
+| `theories/Reals/Dist.v` | 97 | original (`Rdist x y := Rabs (x - y)`; Stdlib `Rfunctions` names) |
+| `theories/Reals/Completeness.v` | 65 | original [51] |
+| `theories/Reals/Archimedean.v` | 96 | original (the terms `/ INR (S n)` eventually below any positive `eps`; Stdlib `RIneq`, `Rlimit` names) |
+| `theories/Reals/Ring.v` | 180 | original (axiom-free since 2026-10-17: `Req` by decidable cases) |
+| `theories/NumberTheory/IntAbs.v` | 108 | original (`int_abs : Int -> nat` and its laws; statement list from Stdlib `Z.abs_nat`, `Zabs2Nat`) |
+| `theories/NumberTheory/IntDivides.v` | 102 | original [52] |
+| `theories/NumberTheory/IntGcd.v` | 108 | original (the gcd as the kernel's `nat_gcd` of absolute values; statement list from Stdlib `Zis_gcd`, `Z.gcd_*`) |
+| `theories/NumberTheory/IntBezout.v` | 127 | original [53] |
+| `theories/Combinatorics/PermutationCons.v` | 59 | original [54] |
+| `theories/NumberTheory/PrimeDivides.v` | 89 | original [55] |
+| `theories/NumberTheory/InfinitePrimes.v` | 47 | original [56] |
+| `theories/NumberTheory/PrimeFactorization.v` | 81 | original (the kernel's existence of factorisations over `list_prod`, uniqueness up to `Permutation`, axiom-free) |
+| `theories/NumberTheory/IntMod.v` | 165 | original [57] |
+| `theories/NumberTheory/IntModUnits.v` | 73 | original (units of `zmod n` are the classes coprime to `n`; shape from Mathlib `ZMod.isUnit_iff_coprime`) |
+| `theories/NumberTheory/IntModField.v` | 101 | original [58] |
+| `theories/NumberTheory/IntResidue.v` | 110 | original (least residues, computing; statement list from Stdlib `Z.mod_pos_bound`, `Z.mod_unique`) |
+| `theories/NumberTheory/IntModFinite.v` | 107 | original [59] |
+| `theories/NumberTheory/Totient.v` | 102 | original [60] |
+| `theories/NumberTheory/Euler.v` | 116 | original [61] |
+| `theories/Combinatorics/ListNoDup.v` | 72 | original (lists without repetition; statement list from Stdlib `NoDup`, `Permutation_NoDup`) |
+| `theories/NumberTheory/WilsonResidues.v` | 124 | original [62] |
+| `theories/NumberTheory/Wilson.v` | 172 | original [63] |
+| `theories/NumberTheory/IntCRT.v` | 94 | original, section 9's `ChineseRemainder` specialised [64] |
+| `theories/NumberTheory/IntModCRT.v` | 105 | original [65] |
+| `theories/Combinatorics/FinInjective.v` | 147 | original over the kernel's `fin_transpose_last_with` and `unfunctor_sum_l`; statement shape from [66] |
+| `theories/Hierarchy/Subsets.v` | 130 | original over `HPropLattice` and `CompleteLattice` [67] |
+
+Notes:
+
+1. (folds, sums and products over the naturals below n under the monoid, semiring, ring and ordered-ring classes, with the exchange of two range folds; shapes from Mathlib `Finset.sum_range_*`)
+2. (the enumeration `diag_pair` of `nat * nat` by diagonals, the inverse of Cantor's pairing, surjective; `tri`; a range fold split into blocks; the fold over the first `tri D` pairs equal to the fold of row folds, over a commutative monoid)
+3. (folds, sums and products on the kernel's lists; range folds as list folds over `seq`; `sum_fin` over the kernel's `Fin`)
+4. (sums of mapped lists: extensionality under `InList`; under a semiring the pointwise sum, left and right scalar multiples and the constant map, after Mathlib's `List.sum_map_add`, `List.sum_const`)
+5. (`list_concat` on the kernel's lists, its `app` and `list_map` laws, the sum of a flattened list under a monoid; `for_all_app`, once for `Numbers/FourierMotzkin` and `MDP/Pmf`)
+6. (two laws of the kernel's `list_map2` with truncating defaults: a second-argument map is a `list_map`, a post-composed function factors out)
+7. (the inductive `Permutation` relation on the kernel's lists and the invariance of length, membership, maps, concatenation, reversal and commutative folds; proofs structural so they compute; statement list of Rocq Stdlib `Lists.Permutation`, nothing copied)
+8. (`npow` under `Mult`, `One` and its laws under the monoid, semiring and ordered-ring classes; shapes from Mathlib `Monoid.npow` and its `pow_*` lemmas)
+9. (the binomial theorem under `IsSemiRing` and a commutative multiplication, by Pascal's rule, which the kernel's `nat_choose` satisfies by computation; the row sum of Pascal's triangle; shape of Mathlib `add_pow`)
+10. (the kernel's `finadd` is `sum_fin`; cardinalities of decidable subsets of `Fin n` as sums of indicators; shapes from Mathlib `Fintype.card_sigma`, `Finset.card_eq_sum_ones`)
+11. (sums, products and sigmas of `Fin` types as `Fin` of the sum, product and `sum_fin`, by induction from the kernel's rearrangements; the statements are UniMath's `weqfromcoprodofstn`, `weqfromprodofstn`, `weqstnsum1`)
+12. (`fsum` over a finite type by `merely_rec_hset` through any enumeration, with its extension, zero and sum laws; since 2026-10-19 a family vanishing away from one point sums to its value there; since 2026-10-20 a double sum may be taken in either order, `sum_fin_swap` and `fsum_swap` moved from `Algebra/PairSums` and `LinearAlgebra/FunSum`; since 2026-10-20 a double sum may be taken in either order, `sum_fin_swap` and `fsum_swap` moved from `Algebra/PairSums` and `LinearAlgebra/FunSum`; since 2026-10-20 a double sum may be taken in either order, `sum_fin_swap` and `fsum_swap` moved from `Algebra/PairSums` and `LinearAlgebra/FunSum`; since 2026-10-20 a double sum may be taken in either order, `sum_fin_swap` and `fsum_swap` moved from `Algebra/PairSums` and `LinearAlgebra/FunSum`; since 2026-10-20 a double sum may be taken in either order, `sum_fin_swap` and `fsum_swap` moved from `Algebra/PairSums` and `LinearAlgebra/FunSum`)
+13. (in a ring a constant factor comes out of `sum_fin` and `fsum` on either side, and sums commute with negation and difference; in an ordered ring sums are monotone, non-negative on non-negative terms and bound each such term; 2026-10-20, from the copies in `Algebra/Matrix`, `LinearAlgebra/PermSum`, `Analysis/Taylor2`, `Analysis/VectorBounds`, `LinearAlgebra/EuclideanNorm`, `Probability/FiniteSpace` and `MDP/FiniteSelect`; shapes from Mathlib `Finset.mul_sum`, `Finset.sum_mul`, `Finset.sum_neg_distrib`, `Finset.sum_sub_distrib`, `Finset.sum_le_sum`, `Finset.sum_nonneg`, `Finset.single_le_sum`)
+14. (`sum_f_R0` and the Stdlib `PartSum` names the StatProofBook route uses, each one application of RangeSum; nothing copied)
+15. (least and greatest fixpoints of a monotone endomap of a complete lattice; shapes from Mathlib `Order.FixedPoints`)
+16. (adjunctions between `IsPartialOrder` carriers; monotonicity, unit and counit, triple identities, uniqueness of each adjoint, identity, composition, the opposite order; shapes from Mathlib `Order.GaloisConnection`)
+17. (closure and kernel operators, closed elements, both from a Galois connection, the connection of a closure operator onto its closed elements; shapes from Mathlib `Order.Closure`)
+18. (the `sup` of a complete lattice is a least upper bound in `DCPOs`' sense, so a complete lattice is a DCPO; 2026-10-20)
+19. (comparison tests on fractions descended to `Q` by `Quotient_rec2`; the orders decidable by computation; total order, ordered ring)
+20. (the rationals as a constructive ordered field of HoTT Book section 11.2, through `isconstructiveorderedfield_decidable`, with the meet and join of `RationalsMinMax`)
+21. (Stdlib `ring` and `field` for `Q` through a decidable Prop equality, after `Numbers/IntRing` and `Reals/Ring`; the midpoint and density)
+22. (two-sided Dedekind cuts after the HoTT Book's definition 11.2.1, statements only; paths of cuts under Univalence, the cuts a set, the rational cuts)
+23. (the HoTT Book's approximation lemma for cuts, statement only: locatedness stepped by induction and the Archimedean property)
+24. (commutativity and associativity through sums of predicates, unit by roundedness, inverses by approximation, each a `path_cut`)
+25. (mixed strict and non-strict order lemmas on Q for sums, negation, products by a factor of known sign, inverses, min and max; the strict-order helpers moved here from `CutsApprox` and `CutsAdd`; since 2026-10-20 the nine that `Hierarchy/OrderedRing`, `OrderedField` and `OrderedSquares` prove generically are those lemmas at Q, and `Q_min` and `Q_max` are `dec_min` and `dec_max` at Q, a lattice order)
+26. (a product of interval points lies above and below corner products, by sign cases; `prod_bound`; `diff_bound` over a box)
+27. (`cut_eq_sep`: equality of cuts from separation by roundedness and locatedness; `below_point`, `above_point`; common points of witness intervals)
+28. (`cut_lt` by a rational between, `cut_le` by inclusion of lower predicates, after the HoTT Book 11.2, statements only; irreflexive, transitive, cotransitive, partial order, rational cuts)
+29. (reciprocal lemmas on Q; `cut_inv_pos` for a cut above zero, after the HoTT Book 11.2, statement only; locatedness at the reciprocals)
+30. (operation and order instances on `Cut`; the abelian group, multiplicative monoid and commutative ring under Univalence; `Q_cut_plus`, `of_nat_cut`)
+31. (under the section hypotheses `ExcludedMiddle` and `Univalence`: trichotomy, the inverse by cases, a decidable field and an Archimedean strictly ordered ring; `Print Assumptions` shows only the kernel's gated axioms)
+32. (under `ExcludedMiddle`: completeness in the shape of `Reals/Completeness`; the bound's predicates decided to `Unit` or `Empty` to stay in the cuts' universe without resizing)
+33. (mixed transitivity, the sign of a difference, sums of positive elements, decidable paths from trichotomy, positivity of inverses; Mathlib's `lt_of_lt_of_le`, `sub_pos`, `inv_pos` for the statement list)
+34. (differences, monotone multiplication, squares in an ordered field; Mathlib's `sub_nonneg`, `mul_self_nonneg`, `mul_self_eq_zero`, `abs_le_of_sq_le_sq` for the statement list), added 2026-10-18 for section 11's inner products
+35. (Stdlib `ring` and `field` for any commutative ring or decidable field with decidable paths, generic in the carrier after `Numbers/IntRing` and `Reals/Ring`; a registering section unsets universe polymorphism)
+36. (`of_int` into any ring by the sign, the ring-map laws by the kernel's `Int_ind`, monotone and injective into a strictly ordered ring; statement list of Coq-HoTT `Classes.interfaces.integers` and Mathlib's `Int.cast`)
+37. (fraction identities by `dec_field` in one monomorphic section; `of_Q` into any ordered field by `Quotient_rec` with the ring-map laws and inverses, the latter by uniqueness of inverses; statement list of Coq-HoTT `Classes.interfaces.rationals` and Mathlib's `Rat.cast`)
+38. (`of_Q` strictly monotone, reflecting both orders and injective; statement list of Coq-HoTT `Classes.orders.fields`, `Classes.theory.rationals` and Mathlib's `Rat.cast_strictMono`)
+39. (linear forms over `Q` as a constant and a coefficient list, their operations and denotation in an ordered field through `of_Q`, the ring identities by `dec_ring` in one monomorphic section; shape of Rocq Stdlib `micromega/RingMicromega`, `EnvRing` only)
+40. (the syntax of linear terms, its denotation and normalisation to a linear form with soundness, inverses of atom-free terms as constants; shape of Stdlib `EnvRing`'s `PExpr`, `norm_aux_spec` only)
+41. (strict and non-strict constraints over linear forms, positive combinations and the contradiction test, with soundness; the certificate idea of Rocq Stdlib `micromega/Fourier`, `RingMicromega`'s `checker` only)
+42. (Fourier-Motzkin elimination over `Q`, the refutation sound in any ordered field; coefficients reduced by `Numbers/RationalsReduce` after every step; examples computed by conversion; soundness only)
+43. (a fraction divided by the gcd of numerator and denominator, the candidate kept only when a cross-multiplied test passes; `Q_reduce` the identity on `Q`, so the unary integers of a long computation stay small)
+44. (hypotheses as pairs of linear terms, the reflective soundness theorem, negation of the goal by trichotomy; Rocq Stdlib `Lra`'s design in outline only)
+45. (the tactic `linarith` over any `IsOrderedField`: Ltac reification whose denotation is the goal up to conversion, atoms for products of two non-constant factors and inverses of non-constant terms, the check by `vm_compute`; the user interface of Rocq Stdlib `Lra`, the name of Mathlib's `linarith`; no plugin)
+46. (eighteen lemmas of `Reals/Order` and `Reals/Inequalities` restated over any ordered field and each proved by one `linarith`, with examples of scalars and atoms, halves and thirds as inverses of constants, and quarters in several hypotheses)
+47. (since 2026-10-17 one structure axiom, `IsArchimedeanField R`, and eight for the type and operations; the laws of Stdlib's `Raxioms.v` are projections under Stdlib's names)
+48. (positivity and cancellation lemmas, opposites, two-sided addition and right multiplication, the non-negative square, after Stdlib's RIneq names; since 2026-10-19 the statements that `Hierarchy/OrderedRing`, `OrderedField` and `OrderedSquares` prove generically are those lemmas at `R`)
+49. (since 2026-10-17 a facade: `pow` is `Hierarchy/Power`'s `npow` at `R`, the Rocq Stdlib `Rfunctions` names projections; Bernoulli's inequality)
+50. (`Rmax`, `Rmin` as `Hierarchy/DecidablePseudoOrder`'s `dec_max`, `dec_min` at `R`, with `R`'s lattice order and lattice as instances; Stdlib `Rbasic_fun` names)
+51. (stub: one axiom, `completeness`, Stdlib `Raxioms` shape over `R -> HProp` with truncated boundedness and inhabitation)
+52. (integer divisibility is the kernel's `NatDivides` on absolute values, decidable by computation; statement list from Stdlib `Zdivide_dec`, `Zdivide_antisym`, `Zdivide_bounds`)
+53. (Bézout from the kernel's `nat_bezout`, computing; Gauss's lemma; statement list from Stdlib `Zis_gcd_bezout`, `rel_prime_bezout`, `Gauss`, `rel_prime_mult`)
+54. (a member's other elements and the permutation onto them, computing; statement from Stdlib `Permutation_cons_app` with `in_split`)
+55. (Euclid's lemma for list products; statement list from Stdlib `prime_mult`, `prime_rel_prime`, `rel_prime_prime`, `prime_div_prime`)
+56. (`prime_gt` a prime above every natural by a prime divisor of `n! + 1`, computing; `primes_unbounded`; Euclid, Elements IX.20)
+57. (`zmod n` the quotient ring by `multiples_of n`, its operations named for inference; paths decided by a Boolean test descended by `Quotient_rec2`, without Univalence; shapes from Mathlib `ZMod.intCast_eq_intCast_iff_dvd_sub`)
+58. (inverses by Bézout, well defined on classes; a decidable field for a prime modulus, a field under Funext for the apartness `x <> y`; inverses compute)
+59. (`zmod n` equivalent to `Fin n` by residues, its cardinality by computation, its units finite; statement list from Mathlib `ZMod.card`)
+60. (the totient by counting, computing, and the count of units; statement list from Mathlib `Nat.totient`, `ZMod.card_units_eq_totient`, `Nat.totient_prime`)
+61. (the group of units of `zmod n`; Euler's and Fermat's theorems; statement list from Mathlib `ZMod.pow_totient`, `ZMod.pow_card_sub_one_eq_one`)
+62. (the classes of `m, ..., 1` as a list without repetition of the nonzero classes, with product the class of `m!`; the product computes)
+63. (Wilson's theorem through the inverse pairs, the square roots of one by Euclid's lemma; statement from Mathlib `ZMod.wilsons_lemma`)
+64. (the solution the Bézout combination, unique, computing; statement list from Stdlib `ZArith.Znumtheory`, Mathlib `Int.chineseRemainder`)
+65. (the ring equivalence of `zmod (m n)` with the product by least residues; no Univalence; the inverse computes; statement from Mathlib `ZMod.chineseRemainder`)
+66. Mathlib `Finite.injective_iff_bijective`; a map moving no index down is the identity, added 2026-10-18 for triangular determinants
+67. (subsets `X -> HProp` with the pointwise meet, join, top, bottom and type-indexed suprema, inclusion, the complement under Funext (moved from `Topology/Compact` on 2026-10-18), preimages, extensionality under Univalence; statement list from UniMath `Topology.Prelim`)

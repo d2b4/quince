@@ -39,7 +39,9 @@ Before porting from a source for the first time:
    the license, save its text under `docs/sources/licenses/`, confirm
    it permits derivative work, list its obligations, and give a
    share-alike source its own directory and `LICENSE`. Record all of
-   it in `docs/sources/ledger.md` with the date and the URL checked.
+   it in the source's own file under `docs/sources/ledger/`, with the
+   date and the URL checked, and list the file in the index
+   `docs/sources/ledger.md`.
    A source that fails the gate is not ported.
 2. Pin the upstream commit the port reads from. Record it in the ledger.
    Later ports from the same source may use a newer commit; each file's
