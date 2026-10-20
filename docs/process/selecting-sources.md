@@ -10,17 +10,21 @@ it does not decide which gap comes next.
 
 Take the highest item in this order that is not blocked:
 
-1. **A coherence defect.** A structure defined twice, a bundled
+1. **A review, when one is due** ([reviewing.md](reviewing.md)). It
+   reads one landed section of the map and records its findings as
+   known defects; it edits no `.v` file.
+2. **A coherence defect.** A structure defined twice, a bundled
    definition where the [hierarchy standard](../standards/hierarchy.md)
    wants an unbundled one, a file naming a declaration from above the
-   [kernel line](../standards/kernel.md). These come first because every
-   file added on top of a defect makes it costlier to fix. The concept
-   map marks them.
-2. **A foundation gap that blocks several map nodes.** The concept
+   [kernel line](../standards/kernel.md), or any other finding a review
+   recorded. These come first because every file added on top of a
+   defect makes it costlier to fix. The concept map lists them under
+   "Known defects".
+3. **A foundation gap that blocks several map nodes.** The concept
    map lists the open ones under "Open foundation gaps". The operation
    classes, the rationals' order, finite sums and the transcendental
    stubs all landed on 2026-10-17.
-3. **The next unfilled node of the map in its listed order**, where
+4. **The next unfilled node of the map in its listed order**, where
    the node's prerequisites are present.
 
 A node is blocked when a prerequisite node is absent or when the backlog
@@ -56,10 +60,10 @@ trusted.
 
 ## Sizing a batch
 
-A batch is one map node or one coherence defect, whichever the order
-above selects. It is not a count of files. A node that needs more than
-about ten files is split into sub-nodes in the map before work starts,
-so each session lands a whole node.
+A batch is one map node, one coherence defect or one review,
+whichever the order above selects. It is not a count of files. A node
+that needs more than about ten files is split into sub-nodes in the map
+before work starts, so each session lands a whole node.
 
 ## Why
 

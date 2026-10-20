@@ -19,6 +19,11 @@ Before a commit to `main`:
 - The concept map node the change fills has its state updated.
 - The commit touches the `.v` file, its ledger row, and the concept map
   together.
+- A `Review:` commit ([reviewing.md](reviewing.md)) changes no `.v`
+  file, and each finding in its message has an entry under "Known
+  defects" in the concept map.
+- A commit that fixes a finding removes or closes its "Known defects"
+  entry and names in its message the statements that changed.
 
 If a reviewer cannot run the build, the reviewer asks for the
 `make verify` output in the handoff rather than relying on a summary.
