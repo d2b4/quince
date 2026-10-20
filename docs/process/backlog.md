@@ -52,15 +52,19 @@ maintain status columns.
   hypothesis, to choose a minimising sequence; `IsComplete` speaks of
   sequences, so some choice is needed with it. Since the nearest point
   is unique, a completeness notion for Cauchy filters or nested closed
-  sets of shrinking diameter would give it without choice; consider it
-  when section 6's conditional expectation, which inherits the
-  hypothesis through `Topology/OrthoProjection`, is built.
+  sets of shrinking diameter would give it without choice.
   `Measure/LpSpaceComplete` (2026-10-19) takes the same hypothesis to
   pick representatives of a Cauchy sequence in `Lp` and `Linf`, and
-  `Measure/L2Hilbert` inherits it for `L²` complete. `Measure/L2Sub` and
-  `Measure/CondExpL2` (2026-10-19) inherit it too: the closedness of the
-  sub-σ-algebra's classes picks representatives the same way, so a
-  choice-free completeness would have to replace both uses.
+  `Measure/L2Hilbert` inherits it for `L²` complete; `Measure/L2Sub` and
+  `Measure/CondExpL2` (2026-10-19) pick representatives the same way for
+  the closedness of the sub-σ-algebra's classes, so a choice-free
+  completeness would have to replace both uses. Since conditional
+  expectation landed, every file built on `CondExpL2` inherits the
+  hypothesis (2026-10-20 count): the `CondExp*` files of `Measure/` but
+  `CondExpPosFactor` and `CondExpRealFactor`; `Probability/Martingale`,
+  `MartingaleDifference`, `Azuma` and `CondExpIndependent`; and 29 files
+  of `MDP/` (stochastic approximation, Q-learning, TD). The Lebesgue and
+  product-measure files of `Measure/` take it on their own account.
 - 2026-10-19: `Probability/Filtration`'s `stop_le` and `stop_gt` are
   universe polymorphic, and a lemma whose statement mentions them
   without the filtration has its universes minimised to `Set`; using it
