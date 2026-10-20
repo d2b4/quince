@@ -16,14 +16,14 @@
 | StatProofBook ID | Quince file | Upstream lines | Quince lines | Port kind |
 | --- | --- | --- | --- | --- |
 | P315 (aicc-mll) | `theories/StatsBook/AiccMll.v` | 24 | 34 | adapted |
-| P370 (anova1-f) | `theories/StatsBook/Anova1F.v` | 58 | 46 | reproved (restated: the non-empty-groups hypothesis dropped; the per-group decomposition through `list_sum_map_ext`) |
+| P370 (anova1-f) | `theories/StatsBook/Anova1F.v` | 58 | 44 | reproved (restated: the non-empty-groups hypothesis dropped; the per-group decomposition through `list_sum_map_ext`) |
 | P377 (anova1-fols) | `theories/StatsBook/Anova1Fols.v` | 79 | 58 | adapted |
 | P369 (anova1-ols) | `theories/StatsBook/Anova1Ols.v` | 56 | 46 | adapted (`rss` over the kernel's `list_map2`; the group step is `MeanMinimizesSse`) |
 | P372 (anova2-fme) | `theories/StatsBook/Anova2Fme.v` | 38 | 57 | reproved [1] |
-| P379 (anova2-pss) | `theories/StatsBook/Anova2Pss.v` | 606 | 173 | reproved [2] |
+| P379 (anova2-pss) | `theories/StatsBook/Anova2Pss.v` | 606 | 171 | reproved [2] |
 | P316 (aicc-aic) | `theories/StatsBook/AiccAic.v` | 141 | 54 | reproved (stated as `Un_cv`; the limit from `Un_cv_inv_INR`, the shift and the limit algebra, no epsilon argument) |
 | P12 (bayes-rule) | `theories/StatsBook/BayesRule.v` | 22 | 25 | adapted (`cond_prob` is `StatsLibRatios`') |
-| P4 (bayes-th) | `theories/StatsBook/BayesTh.v` | 63 | 61 | adapted (`joints` and `evidence` over the kernel's `list_map2`; `nth'` with bounds for `nth` with a default) |
+| P4 (bayes-th) | `theories/StatsBook/BayesTh.v` | 63 | 59 | adapted (`joints` and `evidence` over the kernel's `list_map2`; `nth'` with bounds for `nth` with a default) |
 | P334 (bern-ent) | `theories/StatsBook/BernEnt.v` | 13 | 21 | mechanical |
 | P419 (bern-kl) | `theories/StatsBook/BernKl.v` | 18 | 31 | mechanical |
 | P22 (bern-mean) | `theories/StatsBook/BernMean.v` | 13 | 19 | mechanical |
@@ -101,17 +101,17 @@
 | P407 (skew-mean) | `theories/StatsBook/SkewMean.v` | 23 | 33 | mechanical |
 | P275 (slr-comp) | `theories/StatsBook/SlrComp.v` | 14 | 23 | mechanical |
 | P279 (slr-corr) | `theories/StatsBook/SlrCorr.v` | 16 | 25 | mechanical |
-| P273 (slr-olsvar) | `theories/StatsBook/SlrOlsvar.v` | 190 | 111 | adapted (a section of positivity facts; the weight sums as lemmas; `list_map2_snd` for `map2_snd_only`) |
+| P273 (slr-olsvar) | `theories/StatsBook/SlrOlsvar.v` | 190 | 109 | adapted (a section of positivity facts; the weight sums as lemmas; `list_map2_snd` for `map2_snd_only`) |
 | P444 (snr-mll) | `theories/StatsBook/SnrMll.v` | 17 | 27 | mechanical |
 | P63 (snr-rsq) | `theories/StatsBook/SnrRsq.v` | 23 | 47 | adapted |
 | (shared library) | `theories/StatsBook/StatsLibCov.v` | 16 | 29 | adapted (`var_centered`, defined in `VarMean` and `MomcentSecond` upstream, moved here) |
 | (shared library) | `theories/StatsBook/StatsLibRatios.v` | 0 | 33 | adapted (`cond_prob`, `bayes_factor` and `rsq`, each defined in two page files upstream, defined once) |
 | (shared library) | `theories/StatsBook/StatsLibList.v` | 163 | 104 | adapted [6] |
-| (shared library) | `theories/StatsBook/StatsLibRange.v` | 71 | 144 | adapted [7] |
-| (shared library) | `theories/StatsBook/Anova2Means.v` | 65 | 98 | reproved [8] |
+| (shared library) | `theories/StatsBook/StatsLibRange.v` | 71 | 142 | adapted [7] |
+| (shared library) | `theories/StatsBook/Anova2Means.v` | 65 | 96 | reproved [8] |
 | (shared library) | `theories/StatsBook/StatsLibPMF.v` | 115 | 114 | adapted (`E_disc`, `Var_disc` over `Reals/Sum`'s `sum_f_R0`; the variance centred by linearity) |
 | (shared library) | `theories/StatsBook/StatsLibBern.v` | 32 | 46 | adapted (`bern_pmf` over `Reals/Pow`, `H_bern` over `Analysis/Ln`, computing examples) |
-| (shared library) | `theories/StatsBook/StatsLibBin.v` | 147 | 148 | reproved [9] |
+| (shared library) | `theories/StatsBook/StatsLibBin.v` | 147 | 147 | reproved [9] |
 | (shared library) | `theories/StatsBook/StatsLibEntropy.v` | 131 | 89 | adapted [10] |
 | P130 (var-add) | `theories/StatsBook/VarAdd.v` | 17 | 26 | adapted |
 | P124 (var-const) | `theories/StatsBook/VarConst.v` | 14 | 23 | mechanical |

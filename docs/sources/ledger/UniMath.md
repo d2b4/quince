@@ -19,10 +19,10 @@
 | UniMath.Combinatorics.KFiniteTypes (kfinstruct, iskfinite and their closure) | `theories/Combinatorics/KFiniteTypes.v` | 331 | 196 | adapted [4] |
 | UniMath.Combinatorics.KFiniteTypes (kfinstruct_dec_finstruct, iskfinite_dec_to_isfinite) | `theories/Combinatorics/KFiniteDecidable.v` | 331 | 158 | reproved [5] |
 | UniMath.Combinatorics.KFiniteSubtypes | `theories/Combinatorics/KFiniteSubtypes.v` | 206 | 196 | adapted [6] |
-| UniMath.Topology.Topology (sections Open, Topology_pty, Neighborhood) | `theories/Topology/Space.v` | 1317 | 215 | reproved [7] |
+| UniMath.Topology.Topology (sections Open, Topology_pty, Neighborhood) | `theories/Topology/Space.v` | 1317 | 225 | reproved [7] |
 | UniMath.Topology.Filters (sections Filter_def to filterim and the filter version of limits) | `theories/Topology/Filter.v` | 1540 | 217 | adapted [8] |
 | UniMath.Topology.Filters (sections filterdirprod, filternat, filtertop, filterintersection) | `theories/Topology/FilterConstructions.v` | 1540 | 230 | adapted [9] |
-| UniMath.Topology.Topology (`locally`, `is_filter_lim`, `is_lim`, `continuous_at`, `continuous_comp`) | `theories/Topology/FilterLimit.v` | 1317 | 228 | reproved [10] |
+| UniMath.Topology.Topology (`locally`, `is_filter_lim`, `is_lim`, `continuous_at`, `continuous_comp`) | `theories/Topology/FilterLimit.v` | 1317 | 229 | reproved [10] |
 | UniMath.Topology.CategoryTop (the morphisms of `top_disp_cat_ob_mor`, `continuous_funcomp`, `isaprop_continuous`) | `theories/Topology/ContinuousMap.v` | 40 | 148 | reproved [11] |
 | UniMath.Topology.CategoryTop (`top_disp_cat_data`, `top_disp_cat_axioms`, `disp_top`) | `theories/Topology/CategoryTop.v` | 40 | 126 | reproved [12] |
 | UniMath.Combinatorics.Maybe | `theories/Combinatorics/Maybe.v` | 43 | 73 | mechanical |

@@ -25,7 +25,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Combinatorics/FiniteSumRing.v` | 148 | original [13] |
 | `theories/Combinatorics/FiniteSumTypes.v` | 161 | original [69] |
 | `theories/Combinatorics/FinSearch.v` | 32 | original [70] |
-| `theories/Reals/Sum.v` | 85 | original [14] |
+| `theories/Reals/Sum.v` | 83 | original [14] |
 | `theories/OrderTheory/KnasterTarski.v` | 104 | original [15] |
 | `theories/OrderTheory/GaloisConnection.v` | 150 | original [16] |
 | `theories/OrderTheory/ClosureOperator.v` | 156 | original [17] |
@@ -60,7 +60,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Numbers/DecFieldTactic.v` | 144 | original [35] |
 | `theories/Numbers/OfInt.v` | 177 | original [36] |
 | `theories/Numbers/OfQ.v` | 200 | original [37] |
-| `theories/Numbers/OfQOrder.v` | 131 | original [38] |
+| `theories/Numbers/OfQOrder.v` | 132 | original [38] |
 | `theories/Numbers/LinearForm.v` | 232 | original [39] |
 | `theories/Numbers/LinearTerm.v` | 152 | original [40] |
 | `theories/Numbers/LinearConstraint.v` | 117 | original [41] |
@@ -70,7 +70,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Numbers/Linarith.v` | 190 | original [45] |
 | `theories/Numbers/LinarithTests.v` | 131 | original [46] |
 | `theories/Experiments/SpecEquiv.v` | 188 | original |
-| `theories/Reals/Axioms.v` | 239 | original [47] |
+| `theories/Reals/Axioms.v` | 249 | original [47] |
 | `theories/Reals/Order.v` | 82 | original (since 2026-10-20 also decidable paths by trichotomy, a definition, not an instance) |
 | `theories/Reals/Inequalities.v` | 207 | original [48] |
 | `theories/Reals/Pow.v` | 98 | original [49] |
@@ -99,7 +99,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Combinatorics/ListNoDup.v` | 72 | original (lists without repetition; statement list from Stdlib `NoDup`, `Permutation_NoDup`) |
 | `theories/NumberTheory/WilsonResidues.v` | 124 | original [62] |
 | `theories/NumberTheory/Wilson.v` | 123 | original [63] |
-| `theories/NumberTheory/IntCRT.v` | 94 | original, section 9's `ChineseRemainder` specialised [64] |
+| `theories/NumberTheory/IntCRT.v` | 95 | original, section 9's `ChineseRemainder` specialised [64] |
 | `theories/NumberTheory/IntModCRT.v` | 105 | original [65] |
 | `theories/Combinatorics/FinInjective.v` | 147 | original over the kernel's `fin_transpose_last_with` and `unfunctor_sum_l`; statement shape from [66] |
 | `theories/Hierarchy/Subsets.v` | 130 | original over `HPropLattice` and `CompleteLattice` [67] |

@@ -501,9 +501,5 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 ## Known defects, in the order the process takes them
 
-Open from the review of section 15 (2026-10-20), in the order the
-process takes them:
-
-1. Three ledger rows give stale line counts: `MDP/ChainPoisson` (217 for
-   215), `JaakkolaLemma3` (210 for 209) and `QLearnIterates` (188 for
-   192). Fix: correct the three counts.
+None is open. The last of the section 15 review's findings were fixed
+on 2026-10-20.

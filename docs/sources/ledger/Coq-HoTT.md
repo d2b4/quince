@@ -22,15 +22,15 @@
 | HoTT.Classes.interfaces.abstract_algebra (`IsSemiGroup` through `IsAbGroup`) | `theories/Hierarchy/Monoid.v` | 463 | 239 | reproved [5] |
 | HoTT.Classes.interfaces.abstract_algebra | `theories/Hierarchy/Ring.v` | 463 | 231 | reproved [6] |
 | HoTT.Classes.interfaces.abstract_algebra | `theories/Hierarchy/Field.v` | 463 | 129 | reproved [7] |
-| HoTT.Classes.theory.apartness, Classes.theory.fields; also UniMath Algebra.Apartness, Algebra.ConstructiveStructures | `theories/Hierarchy/ApartRing.v` | 548 | 183 | reproved [8] |
-| HoTT.Classes.theory.fields; also UniMath Algebra.ConstructiveStructures | `theories/Hierarchy/ConstructiveField.v` | 318 | 143 | reproved [9] |
+| HoTT.Classes.theory.apartness, Classes.theory.fields; also UniMath Algebra.Apartness, Algebra.ConstructiveStructures | `theories/Hierarchy/ApartRing.v` | 548 | 184 | reproved [8] |
+| HoTT.Classes.theory.fields; also UniMath Algebra.ConstructiveStructures | `theories/Hierarchy/ConstructiveField.v` | 318 | 144 | reproved [9] |
 | HoTT.Classes.interfaces.orders, Classes.orders.orders | `theories/Hierarchy/PseudoOrder.v` | 762 | 192 | reproved [10] |
 | HoTT.Classes.interfaces.orders, Classes.orders.rings, Classes.orders.semirings | `theories/Hierarchy/PseudoOrderedRing.v` | 1540 | 179 | reproved [11] |
 | HoTT.Classes.interfaces.orders, Classes.orders.lattices | `theories/Hierarchy/LatticeOfOrder.v` | 855 | 152 | reproved [12] |
 | HoTT.Classes.interfaces.orders, Classes.orders.fields; HoTT Book section 11.2 | `theories/Hierarchy/ConstructiveOrderedField.v` | 295 | 114 | reproved [13] |
 | HoTT.Classes.orders.orders, Classes.orders.lattices | `theories/Hierarchy/DecidablePseudoOrder.v` | 1219 | 129 | reproved [14] |
-| HoTT.Classes.interfaces.orders | `theories/Hierarchy/OrderedRing.v` | 199 | 239 | reproved [15] |
-| HoTT.Classes.implementations.peano_naturals (semiring, order, distance) and Classes.theory.naturals (initiality) | `theories/Numbers/Nat.v` | 960 | 195 | reproved [16] |
+| HoTT.Classes.interfaces.orders | `theories/Hierarchy/OrderedRing.v` | 199 | 240 | reproved [15] |
+| HoTT.Classes.implementations.peano_naturals (semiring, order, distance) and Classes.theory.naturals (initiality) | `theories/Numbers/Nat.v` | 960 | 196 | reproved [16] |
 | HoTT.Classes.implementations.natpair_integers (ring, integral domain) | `theories/Numbers/Int.v` | 1116 | 154 | reproved (on the kernel's `Spaces.Int`, not a quotient of pairs; the zero-product law by signs) |
 | HoTT.Classes.implementations.natpair_integers (the semiring orders) | `theories/Numbers/IntOrder.v` | 1116 | 226 | reproved [17] |
 | HoTT.Classes.implementations.field_of_fractions [18] | `theories/Numbers/Rationals.v` | 560 | 166 | reproved [19] |

@@ -145,3 +145,9 @@ maintain status columns.
   the gaps, `min {K √(5T), 5K² log T + 1}`; the logarithmic half needs
   a harmonic-sum bound by `ln`. The hierarchy's numerals stop at 4, so
   its statement writes 5 as `4 + 1`.
+- 2026-10-20: Ledger line counts drift whenever a refactor touches many
+  files: on 2026-10-20 55 rows in ten ledger files were stale, most
+  from the `IsSemiRing R` and list-sum refactors. A check in
+  `scripts/check_standards.sh` comparing each row's Quince lines with
+  `wc -l` of its files (summed for a row naming several) would catch it
+  at `make verify`.

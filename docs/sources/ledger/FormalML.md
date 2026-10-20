@@ -17,7 +17,7 @@
 
 | FormalML module | Quince file | Upstream lines | Quince lines | Port kind |
 | --- | --- | --- | --- | --- |
-| ProbTheory/RealVectorHilbert (`Rvector_PreHilbert`, `Rvector_lim_complete`, `Rvector_Hilbert`, lines 1-1086 read) | `theories/Topology/Hilbert.v` | 1724 | 134 | reproved [1] |
+| ProbTheory/RealVectorHilbert (`Rvector_PreHilbert`, `Rvector_lim_complete`, `Rvector_Hilbert`, lines 1-1086 read) | `theories/Topology/Hilbert.v` | 1724 | 135 | reproved [1] |
 | utils/RealAdd (section `power`, lines 1650-2010 read) | `theories/Analysis/RealPower.v` | 7114 | 233 | reproved [2] |
 | utils/RealAdd (`derivable_pt_lim_power'`, lines 1978-2010 read) | `theories/Analysis/PowerContinuity.v` | 7114 | 66 | reproved (continuity from the ε-δ form through `exp` and `ln`, not derivatives; zero included) |
 | utils/RealAdd (`power_convex`, `power_ineq_convex`, `youngs_ineq`, section `power_minkowski`, lines 2078-2700 read) | `theories/Analysis/Young.v` | 7114 | 193 | reproved [3] |
@@ -66,15 +66,15 @@
 | ProbTheory/Dynkin (`Pi_system`, `Lambda_system`, `lambda_complement_alt`, `Pi_Lambda_sa`, lines 1-353 read) | `theories/Measure/PiLambda.v` | 697 | 194 | reproved [70] |
 | ProbTheory/Dynkin [71] | `theories/Measure/Dynkin.v` | 697 | 147 | reproved [72] |
 | ProbTheory/Dynkin (`pi_prob_extension_unique`, lines 544-648 read) | `theories/Measure/MeasureUnique.v` | 697 | 128 | reproved [73] |
-| QLearn/infprod [74] | `theories/Analysis/InfiniteProduct.v` | 2035 | 160 | reproved [75] |
+| QLearn/infprod [74] | `theories/Analysis/InfiniteProduct.v` | 2035 | 159 | reproved [75] |
 | QLearn/infprod [76] | `theories/Analysis/ProductLogSum.v` | 2035 | 93 | reproved [77] |
-| QLearn/infprod [78] | `theories/Analysis/ProductDivergent.v` | 2035 | 139 | reproved [79] |
+| QLearn/infprod [78] | `theories/Analysis/ProductDivergent.v` | 2035 | 138 | reproved [79] |
 | QLearn/infprod [80] | `theories/Analysis/RecursionBound.v` | 2035 | 228 | reproved [81] |
-| QLearn/infprod (section `Generalized_Harmonic_Series`, lines 1582-1911 read) | `theories/Analysis/HarmonicSeries.v` | 2035 | 183 | reproved [82] |
+| QLearn/infprod (section `Generalized_Harmonic_Series`, lines 1582-1911 read) | `theories/Analysis/HarmonicSeries.v` | 2035 | 181 | reproved [82] |
 | QLearn/infprod (`Robbins_Monro_0` to `Robbins_Monro_2d`, `is_derive_Rsqr`, lines 1913-2035 read) | `theories/Analysis/RobbinsMonro.v` | 2035 | 126 | reproved [83] |
 | QLearn/Dvoretzky [84] | `theories/Analysis/ProductBounds.v` | 4167 | 129 | reproved [85] |
 | QLearn/Dvoretzky (`DS_1_helper`, `DS_1_part1`, `DS_1_part2`, lines 745-1282 read) | `theories/Analysis/DermanSacksCore.v` | 4167 | 145 | reproved [86] |
-| QLearn/Dvoretzky (`DS_lemma1`, lines 1283-1521 read) | `theories/Analysis/DermanSacks.v` | 4167 | 160 | reproved [87] |
+| QLearn/Dvoretzky (`DS_lemma1`, lines 1283-1521 read) | `theories/Analysis/DermanSacks.v` | 4167 | 158 | reproved [87] |
 | utils/Sums (`no_worst_converge_div`, lines 2568-2600 read) | `theories/Analysis/SeriesThresholds.v` | 2603 | 169 | reproved [88] |
 | QLearn/Dvoretzky (`DS_Dvor_11_12_Y_fun`, `DS_Dvor_11_12_Y`, lines 1522-1615 read) | `theories/Probability/SmallNoise.v` | 4167 | 104 | reproved [89] |
 | QLearn/Dvoretzky (the bound `Haux` and the pathwise part of `Dvoretzky_DS`, lines 1835-1904 read) | `theories/Analysis/SignClamp.v` | 4167 | 137 | reproved [90] |

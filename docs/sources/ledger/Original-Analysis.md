@@ -87,13 +87,13 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/Taylor2.v` | 193 | original over `Analysis/LineDerivative`, `PartialIncrement` and `ContinuousPartials`, under `ExcludedMiddle` [33] |
 | `theories/Analysis/SecondOrder.v` | 229 | original over `Analysis/Taylor2`, `SecondPartials` and section 5's `Rolle`, under `ExcludedMiddle` [34] |
 | `theories/Analysis/InverseSquares.v` | 71 | original over `Analysis/Series` and `AbsoluteSeries` [35] |
-| `theories/Analysis/SquareSums.v` | 135 | original over `Hierarchy/RangeSum` [36] |
-| `theories/Analysis/Cesaro.v` | 100 | original over `Analysis/Sequences` and `SquareSums` [37] |
-| `theories/Analysis/GeometricIndices.v` | 221 | original over `Analysis/SquareSums` [38] |
-| `theories/Analysis/GeometricInterpolation.v` | 158 | original over `Analysis/GeometricIndices` [39] |
+| `theories/Analysis/SquareSums.v` | 133 | original over `Hierarchy/RangeSum` [36] |
+| `theories/Analysis/Cesaro.v` | 98 | original over `Analysis/Sequences` and `SquareSums` [37] |
+| `theories/Analysis/GeometricIndices.v` | 219 | original over `Analysis/SquareSums` [38] |
+| `theories/Analysis/GeometricInterpolation.v` | 156 | original over `Analysis/GeometricIndices` [39] |
 | `theories/Analysis/FiniteMax.v` | 145 | original over `Combinatorics/FiniteSum` [40] |
 | `theories/Analysis/FiniteArgmax.v` | 144 | original over the kernel's `Finite` and `merely_rec_hset` [41] |
-| `theories/Analysis/AbelSummation.v` | 128 | original [42] |
+| `theories/Analysis/AbelSummation.v` | 126 | original [42] |
 | `theories/Analysis/HoeffdingBound.v` | 234 | original [43] |
 | `theories/Analysis/PolyFun.v` | 101 | original [44] |
 | `theories/Analysis/RobbinsSiegmundPath.v` | 120 | original over `Analysis/MonotoneConvergence` and `LimitOrder` [45] |

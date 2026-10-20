@@ -34,23 +34,23 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Probability/IndependentSimple.v` | 210 | original over `Probability/Independence`, `LebesgueExpectation` and `Measure/ExtendedToReal` [14] |
 | `theories/Probability/IndependentNonneg.v` | 200 | original over `Probability/IndependentSimple` and `Measure/SimpleApproximation`, `DominatedConvergence` [15] |
 | `theories/Probability/IndependentProduct.v` | 161 | original over `Probability/IndependentNonneg` [16] |
-| `theories/Probability/VarianceSum.v` | 210 | original over `Probability/IndependentProduct` and `MarkovIntegral` [17] |
-| `theories/Probability/StrongLawBounds.v` | 219 | original over `Probability/VarianceSum`, `MarkovIntegral` and `Analysis/SquareSums` [18] |
+| `theories/Probability/VarianceSum.v` | 208 | original over `Probability/IndependentProduct` and `MarkovIntegral` [17] |
+| `theories/Probability/StrongLawBounds.v` | 217 | original over `Probability/VarianceSum`, `MarkovIntegral` and `Analysis/SquareSums` [18] |
 | `theories/Probability/StrongLaw.v` | 204 | original over `Probability/StrongLawBounds`, `BorelCantelli` and `Analysis/InverseSquares` [19] |
 | `theories/Probability/StrongLawIID.v` | 124 | original over `Probability/StrongLaw` and `LebesgueExpectation` [20] |
 | `theories/Probability/NullEvents.v` | 95 | original over `Probability/BorelCantelli` and `Analysis/MonotoneConvergence` [21] |
-| `theories/Probability/Truncation.v` | 246 | original over `Probability/MarkovIntegral`, `Measure/DominatedConvergence` and `Analysis/GeometricIndices` [22] |
-| `theories/Probability/EtemadiBounds.v` | 245 | original over `Probability/Truncation`, `VarianceSum`, `MarkovIntegral` and `Analysis/GeometricIndices` [23] |
-| `theories/Probability/EtemadiNonneg.v` | 222 | original over `Probability/EtemadiBounds`, `NullEvents`, `Analysis/Cesaro` and `GeometricInterpolation` [24] |
-| `theories/Probability/Etemadi.v` | 163 | original over `Probability/EtemadiNonneg` [25] |
+| `theories/Probability/Truncation.v` | 244 | original over `Probability/MarkovIntegral`, `Measure/DominatedConvergence` and `Analysis/GeometricIndices` [22] |
+| `theories/Probability/EtemadiBounds.v` | 243 | original over `Probability/Truncation`, `VarianceSum`, `MarkovIntegral` and `Analysis/GeometricIndices` [23] |
+| `theories/Probability/EtemadiNonneg.v` | 220 | original over `Probability/EtemadiBounds`, `NullEvents`, `Analysis/Cesaro` and `GeometricInterpolation` [24] |
+| `theories/Probability/Etemadi.v` | 161 | original over `Probability/EtemadiNonneg` [25] |
 | `theories/Statistics/LinearRegression.v` | 203 | original over section 11's `LinearMap`, `LeastSquares` and `Symmetric` [26] |
 | `theories/Probability/SquareMartingale.v` | 167 | original over `Probability/MartingaleConvergence` [27] |
 | `theories/Probability/CondExpIndependent.v` | 174 | original over `Measure/CondExpTower`, `CondExpSets` and `Probability/Independence` [28] |
 | `theories/Probability/SubGaussian.v` | 192 | original over `Analysis/HoeffdingBound` and `Probability/MarkovIntegral` [29] |
 | `theories/Probability/IndependentBlock.v` | 191 | original over `Measure/MeasureUnique`, `Probability/Independence` and `IndependentProduct` [30] |
-| `theories/Probability/Hoeffding.v` | 181 | original over `Probability/IndependentBlock`, `SubGaussian` and `UnionBound` [31] |
+| `theories/Probability/Hoeffding.v` | 179 | original over `Probability/IndependentBlock`, `SubGaussian` and `UnionBound` [31] |
 | `theories/Probability/MartingaleDifference.v` | 139 | original over `Measure/CondExpRealFactor` and `Analysis/HoeffdingBound` [32] |
-| `theories/Probability/Azuma.v` | 232 | original over `Probability/MartingaleDifference`, `Martingale` and `SubGaussian` [33] |
+| `theories/Probability/Azuma.v` | 230 | original over `Probability/MartingaleDifference`, `Martingale` and `SubGaussian` [33] |
 | `theories/Probability/Bernstein.v` | 181 | original over `Probability/BinomialMoments`, `Analysis/PolyFun` and `UniformContinuity` [34] |
 | `theories/Probability/Weierstrass.v` | 116 | original over `Probability/Bernstein` [35] |
 | `theories/Probability/ClosureLattice.v` | 133 | original over `Probability/Weierstrass`, `Topology/RealContinuous` and `FunctionAlgebra` [36] |

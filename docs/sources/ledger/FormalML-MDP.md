@@ -6,12 +6,12 @@ source's URL, licence, exclusions and pinned commit are in
 
 | FormalML module | Quince file | Upstream lines | Quince lines | Port kind |
 | --- | --- | --- | --- | --- |
-| CertRL/pmf_monad [1] | `theories/MDP/Pmf.v` | 909 | 191 | reproved [2] |
+| CertRL/pmf_monad [1] | `theories/MDP/Pmf.v` | 909 | 189 | reproved [2] |
 | CertRL/pmf_monad [3] | `theories/MDP/PmfFunctor.v` | 909 | 180 | reproved [4] |
-| CertRL/pmf_monad [5] | `theories/MDP/PmfExpectation.v` | 909 | 242 | reproved [6] |
+| CertRL/pmf_monad [5] | `theories/MDP/PmfExpectation.v` | 909 | 240 | reproved [6] |
 | CertRL/pmf_monad [7] | `theories/MDP/PmfSeries.v` | 909 | 103 | reproved [8] |
-| CertRL/pmf_monad [9] | `theories/MDP/PmfVariance.v` | 909 | 135 | reproved [10] |
-| CertRL/pmf_prob (`pmf_PMF_fun`, `pmf_infinite_sum_finite`, `pmf_PMF`, lines 1-347 read) | `theories/MDP/PmfFinite.v` | 664 | 111 | reproved [11] |
+| CertRL/pmf_monad [9] | `theories/MDP/PmfVariance.v` | 909 | 133 | reproved [10] |
+| CertRL/pmf_prob (`pmf_PMF_fun`, `pmf_infinite_sum_finite`, `pmf_PMF`, lines 1-347 read) | `theories/MDP/PmfFinite.v` | 664 | 109 | reproved [11] |
 | CertRL/pmf_prob [12] | `theories/MDP/PmfMeasure.v` | 664 | 118 | reproved [13] |
 | CertRL/mdp [14] | `theories/MDP/Mdp.v` | 1737 | 198 | reproved [15] |
 | CertRL/mdp [16] | `theories/MDP/BellmanPolicy.v` | 1737 | 138 | reproved [17] |
@@ -19,7 +19,7 @@ source's URL, licence, exclusions and pinned commit are in
 | CertRL/mdp [20] | `theories/MDP/OptimalPolicy.v` | 1737 | 171 | reproved [21] |
 | CertRL/mdp [22] | `theories/MDP/PolicyImprovement.v` | 1737 | 113 | reproved [23] |
 | CertRL/qvalues [24] | `theories/MDP/QValues.v` | 905 | 211 | reproved [25] |
-| CertRL/finite_time [26] | `theories/MDP/FiniteHorizon.v` | 406 | 172 | reproved [27] |
+| CertRL/finite_time [26] | `theories/MDP/FiniteHorizon.v` | 406 | 170 | reproved [27] |
 | CertRL/finite_time [28] | `theories/MDP/BackwardInduction.v` | 406 | 180 | reproved [29] |
 | QLearn/Dvoretzky [30] | `theories/MDP/DvoretzkyL2.v` | 4167 | 163 | reproved [31] |
 | QLearn/Dvoretzky (`IsFiniteExpectation_mult_sign`, `DS_Dvor_ash_6_2_1`, `Dvoretzky_DS`, lines 1616-1904 read) | `theories/MDP/DvoretzkyAS.v` | 4167 | 211 | reproved [32] |
@@ -51,7 +51,7 @@ source's URL, licence, exclusions and pinned commit are in
 | QLearn/jaakkola_vector [73] | `theories/MDP/JaakkolaLemma2.v` | 7583 | 141 | reproved [74] |
 | QLearn/jaakkola_vector [75] | `theories/MDP/JaakkolaCompare.v` | 7583 | 121 | reproved [76] |
 | QLearn/jaakkola_vector [77] | `theories/MDP/JaakkolaTailProb.v` | 7583 | 194 | reproved [78] |
-| QLearn/jaakkola_vector (`lemma3_almost`, lines 1832-2235 read) | `theories/MDP/JaakkolaLemma3.v` | 7583 | 210 | reproved [79] |
+| QLearn/jaakkola_vector (`lemma3_almost`, lines 1832-2235 read) | `theories/MDP/JaakkolaLemma3.v` | 7583 | 209 | reproved [79] |
 | QLearn/jaakkola_vector (`lemma3_full_almost`, lines 2364-2465 read; the counterexamples of lines 2519-2839 off the path) | `theories/MDP/JaakkolaLemma3Full.v` | 7583 | 115 | reproved (the update a definition with its homogeneity one lemma; the clipped run's measurability by `measurable_clip`) |
 | QLearn/jaakkola_vector [80] | `theories/MDP/JaakkolaSplit.v` | 7583 | 131 | reproved [81] |
 | QLearn/jaakkola_vector [82] | `theories/MDP/JaakkolaAbsorb.v` | 7583 | 211 | reproved [83] |
@@ -60,7 +60,7 @@ source's URL, licence, exclusions and pinned commit are in
 | QLearn/jaakkola_vector [88] | `theories/MDP/JaakkolaEventually.v` | 7583 | 176 | reproved [89] |
 | QLearn/jaakkola_vector [90] | `theories/MDP/JaakkolaWeighted.v` | 7583 | 211 | reproved [91] |
 | QLearn/jaakkola_vector (`Jaakkola_alpha_unbounded_N`, `Jaakkola_alpha_unbounded_uniformly_N`, lines 5807-5921 read) | `theories/MDP/JaakkolaWeightedAlpha.v` | 7583 | 93 | reproved [92] |
-| QLearn/Tsitsiklis (`qlearn_Q`, `qlearn_Q_rv`, `qlearn_Qmin`, `rv_qmin1`, lines 9207-9300 and 9440-10010 read) | `theories/MDP/QLearnIterates.v` | 11973 | 188 | reproved [93] |
+| QLearn/Tsitsiklis (`qlearn_Q`, `qlearn_Q_rv`, `qlearn_Qmin`, `rv_qmin1`, lines 9207-9300 and 9440-10010 read) | `theories/MDP/QLearnIterates.v` | 11973 | 192 | reproved [93] |
 | QLearn/jaakkola_vector (`qlearn_jaakkola`, the conditional expectation of the sampled target, lines 6861-7094 read) | `theories/MDP/QLearnNoise.v` | 7583 | 209 | reproved [94] |
 | QLearn/jaakkola_vector [95] | `theories/MDP/QLearnConverge.v` | 7583 | 247 | reproved [96] |
 | QLearn/jaakkola_vector (`qlearn_jaakkola`, the variance bound of the noise, lines 6606-7582 read) | `theories/MDP/QLearnMoment.v` | 7583 | 187 | reproved [97] |
