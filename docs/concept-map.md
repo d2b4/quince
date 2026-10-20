@@ -496,5 +496,43 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 ## Known defects, in the order the process takes them
 
-None is open. The review of section 12 (2026-10-20) found four; all
-are fixed.
+Open from the review of section 13 (2026-10-20), in the order the
+process takes them:
+
+1. The laws of a measure are proved twice by the same arguments: for
+   real-valued finite measures in `Measure/FiniteMeasure`
+   (`measure_ext`, `measure_join`), `MeasureMonotone` (`measure_mono`,
+   `measure_join_le`) and `MeasureContinuity`
+   (`measure_continuous_below`), and for `[0, ∞]`-valued measures in
+   `Measure/Measure` (`emeasure_ext`, `emeasure_join`, `emeasure_mono`,
+   `emeasure_join_le`) and `MeasureLimits` (`emeasure_continuous_below`),
+   though `Measure`'s instance `ismeasure_of_finite` already makes every
+   finite measure a `[0, ∞]` one through `of_real`. Fixing it proves
+   each law once; `Measure/SectionMeasure` and `MeasureUnique`,
+   `Probability/` (`BorelCantelli`, `SubGaussian`,
+   `UnionBound`, `DistributionFunction`, `ProbabilityMeasure`) and
+   `MDP/` (`JaakkolaLemma3`, `JaakkolaTailProb`) use the finite
+   versions. Fix: derive those five finite laws from the `[0, ∞]` ones
+   through `ismeasure_of_finite` and the order reflection of `of_real`
+   on non-negative reals, keeping their statements; the laws that need
+   finiteness (differences by subtraction, inclusion-exclusion,
+   continuity from above) stay.
+2. About twenty proofs of propositions end in `Defined`, against
+   `docs/standards/proofs.md`: the `IsMeasurableMap` instances of
+   `Measure/MeasurableReal` (four), `srep_measurable` lemmas of
+   `SimpleRep` (three), `SimpleStandard`'s `simple_srep` (a mere
+   proposition), `ExtendedSup`'s `ishprop_sup` and `ExtendedSupSet`'s
+   `ishprop_sup_set`, `FiniteMeasure`'s `disjoint_seq_two`, and the
+   σ-algebra, π-system and λ-system instances of `SigmaGenerated`,
+   `SigmaTree`, `MeasurableMap`, `CaratheodoryMeasure`, `ProductSigma`
+   (three), `PiLambda` (two), `Dynkin` and `SectionMeasure`, all
+   records of propositions. Fixing it lets later files rely on these
+   being opaque, as the standard intends; every measure-theory file
+   builds on some of them. Fix: end them in `Qed`, keeping any a later
+   proof computes with (the build shows which); the data, such as
+   `sup_exists`, `inlist_split` and `nat_floor`, stay `Defined`.
+3. Thirteen of section 13's nineteen map rows exceed 500 characters:
+   the Lebesgue integral (a) to (d), (e3) and (f1) to (f4), outer
+   measures and Carathéodory's theorem, Lebesgue measure on `R` (b),
+   and Dynkin's π-λ theorem. Fix: move the detail to the ledger notes,
+   as for section 12.
