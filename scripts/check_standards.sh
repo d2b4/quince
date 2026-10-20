@@ -186,6 +186,23 @@ awk -v max="$MAX_SOURCES_CELL" '
             printf "standards: warning: docs/concept-map.md:%d Sources cell has %d characters (limit %d)\n", NR, length(last), max > "/dev/stderr"
     }' docs/concept-map.md
 
+# Every row of a Markdown table has its header's cell count. GitHub
+# splits a row at every unescaped |, even inside a code span, so a pipe
+# in a cell is written \| (docs/concept-map.md, 2026-10-19 defect).
+while IFS= read -r msg; do
+    report "$msg"
+done < <(git ls-files 'docs/*.md' | xargs awk '
+    FNR == 1 { cols = -1 }
+    /^\|/ {
+        line = $0; gsub(/\\\|/, "", line)
+        n = gsub(/\|/, "", line)
+        if (cols < 0) cols = n
+        else if (n != cols)
+            printf "%s:%d table row has %d unescaped pipes, header has %d (write a pipe in a cell as \\|)\n", FILENAME, FNR, n, cols
+        next
+    }
+    { cols = -1 }')
+
 if [ "$status" = 0 ]; then
     echo "standards: ${#VFILES[@]} files checked, no violations"
 fi
