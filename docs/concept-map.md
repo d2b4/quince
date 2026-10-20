@@ -494,5 +494,54 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 ## Known defects, in the order the process takes them
 
-None is open.
+Open from the review of section 10 (2026-10-20), in the order the
+process takes them:
+
+1. Units of a commutative ring built for `zmod n` only. The predicate
+   `zmod_unit` and its `IsHProp` instance (`NumberTheory/IntModFinite`),
+   the group `unit_mult`, `unit_one`, `unit_inv` with
+   `isabgroup_units` (`NumberTheory/Euler`) and `cring_inverse_unique`
+   (`NumberTheory/IntModUnits`) use nothing of `zmod n` beyond its
+   commutative ring. Section 9 has the same notion twice more:
+   `Algebra/Localization`'s `ismultiplicative_units` writes
+   `{u & x * u = 1}`, and `Algebra/LocalizationRec`'s `inverse_unique`
+   is `cring_inverse_unique` at `f s`. Fixing it gives every
+   commutative ring its unit group, which a later primitive-root or
+   cyclotomic node needs. Builds on it: `IntModFinite`, `IntModUnits`,
+   `Totient`, `Euler`, `Wilson`, `Localization`, `LocalizationRec`. Fix:
+   a new `Algebra/RingUnits.v` with the unit predicate, its
+   uniqueness and `IsHProp`, and the abelian group of units of any
+   commutative ring; `zmod_unit`, `zmod_units` and Euler's group
+   become its instances and the two localisation files use it.
+2. Decidable-field lemmas proved for `zmod p` only. Section 1 of
+   `NumberTheory/Wilson` (`zmod_one_ne_zero`, `zmod_inv_unique`,
+   `zmod_inv_nonzero`, `zmod_inv_inv`, `zmod_neg_one_ne_zero`) uses only
+   `IsDecField`, and `zmod_square_one` (`y * y = 1` gives `y = 1` or
+   `y = -1`) holds in any decidable field with decidable paths, by
+   `(y - 1)(y + 1) = 0`, where Wilson goes through representatives and
+   Euclid's lemma. `Hierarchy/ConstructiveField` has the apartness
+   versions, but reaching them needs `Funext` through
+   `isfield_isdecfield`. Fixing it lets `wilson_zmod` (40 lines, twice
+   its neighbours) be stated for any finite decidable field. Builds on
+   it: `Wilson`. Fix: the six lemmas in `Hierarchy/Field` for any
+   `IsDecField` (the square-root one under `DecidablePaths`), without
+   `Funext`; Wilson's section 1 and `zmod_square_one` become
+   instances.
+3. Seven proofs of propositions end in `Defined`, against
+   `docs/standards/proofs.md`: `multiples_of_abs_l` and
+   `multiples_of_iff_nat` (`IntDivides`), `multiples_of_gcd`
+   (`IntGcd`), `int_bezout_unsign` (`IntBezout`), `int_residue_lt`
+   (`IntResidue`), `fold_prime_list_prod` and `for_all_prime_list`
+   (`PrimeFactorization`). The whole tree builds with all seven `Qed`.
+   Fix: change them.
+4. The integer Chinese remainder theorem re-derives section 9's
+   combination lemma. `NumberTheory/IntCRT`'s `int_crt_solution_l` and
+   `_r`, with the helper `int_crt_vanish`, prove on representatives
+   what `Algebra/ChineseRemainder`'s `crt_map_combine` gives at the
+   ideals of multiples of `m` and `n` together with `IntMod`'s
+   `zmod_path_iff`; the file's one bridge, `int_ideal_coprime`, is used
+   by nothing, so the map row's "section 9's Chinese remainder row
+   specialised" holds for `IntModCRT` but not for `IntCRT`. Builds on
+   it: `IntModCRT`. Fix: prove the two congruences from
+   `crt_map_combine` and drop `int_crt_vanish`.
 
