@@ -497,5 +497,23 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 ## Known defects, in the order the process takes them
 
-None is open. The review of section 13 (2026-10-20) found three; all
-are fixed.
+Open from the review of section 14 (2026-10-20), in the order the
+process takes them:
+
+1. Two proofs of propositions end in `Defined`, against
+   `docs/standards/proofs.md`: `Optimization/StochasticAlmostSure`'s
+   `isprocess_dist` (an `IsProcess`, whose fields are an `IsAdapted`
+   and `IsIntegrable`s, both propositions) and `StochasticUnbiased`'s
+   instance `measurable_noise_coord` (an `IsMeasurableMap`, a
+   proposition by `ishprop_ismeasurablemap`). The review of section 13
+   fixed the same in `Measure/`. Fixing it keeps the bodies opaque, as
+   for every other proof of a proposition; the two theorems of
+   `StochasticAlmostSure` and the later results of `StochasticUnbiased`'s
+   section build on them. Fix: end both in `Qed`,
+   unless something reduces through them.
+2. Five of section 14's rows run past about 500 characters (562 to 591):
+   convex functions on `R`ⁿ, gradient descent (a), and stochastic
+   gradient descent (a1), (a2) and (b). Each row repeats statements
+   that the files' headers already give. Shortening them keeps the
+   table readable; nothing builds on the wording. Fix: cut each row
+   to its files, hypotheses and source, as for sections 12 and 13.
