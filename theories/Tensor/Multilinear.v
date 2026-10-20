@@ -90,7 +90,7 @@ Section Multilinear.
     : IsModuleHom (R := R) (fun x : M i => f (fupdate v i x)).
   Proof.
     constructor; [exact (multilinear_plus v i) | exact (fun r x => multilinear_scalar v i r x)].
-  Defined.
+  Qed.
 
   Theorem multilinear_zero `{Funext} (v : forall i, M i) (i : Fin n) (h : v i = 0) : f v = 0.
   Proof.
@@ -104,7 +104,7 @@ Section Multilinear.
     constructor; intros.
     - rewrite multilinear_plus. exact (modulehom_plus g _ _).
     - rewrite multilinear_scalar. exact (modulehom_scalar g _ _).
-  Defined.
+  Qed.
 End Multilinear.
 
 (** * 3. Two coordinates: bilinear maps *)
@@ -180,7 +180,7 @@ Section Examples.
     constructor; intros v [[] | []]; intros; rewrite !fupdate_same.
     - exact (modulehom_plus g _ _).
     - exact (modulehom_scalar g _ _).
-  Defined.
+  Qed.
 
   Example fupdate_at (v : forall i, M i) (i j : Fin 1) (x : M i)
     : fupdate v i x j = match dec_paths i j with inl p => transport M p x | inr _ => v j end

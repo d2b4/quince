@@ -121,7 +121,7 @@ Section TensorProduct.
     - exact (tensor_class_eq _ _ (trel_scalar_l r u w) idpath @ modulehom_scalar tensor_class _ _).
     - exact (tensor_class_eq _ _ (trel_plus_r u v w) idpath @ modulehom_plus tensor_class _ _).
     - exact (tensor_class_eq _ _ (trel_scalar_r r u w) idpath @ modulehom_scalar tensor_class _ _).
-  Defined.
+  Qed.
 
   Lemma tmul_zero_l (w : N) : tmul 0 w = 0.
   Proof. exact (bilinear_zero_l (R := R) tmul w). Qed.

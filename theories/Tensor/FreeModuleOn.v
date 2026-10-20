@@ -46,7 +46,7 @@ Section FreeModuleOn.
   Definition fm_class (w : fs) : fm_carrier := class_of _ w.
 
   Lemma fm_step_eq {w w' : fs} (r : fs_step w w') : fm_class w = fm_class w'.
-  Proof. exact (qglue r). Defined.
+  Proof. exact (qglue r). Qed.
 
   Global Instance plus_fm : Plus fm_carrier
     := Quotient_rec2 _ fm_carrier (fun w w' => fm_class (w ++ w'))
@@ -60,7 +60,7 @@ Section FreeModuleOn.
     - destruct x as [b s], y as [c t]. exact (fm_step_eq (fs_swap _ _ _ _)).
     - refine (fm_step_eq (fs_merge _ _ _ _ _) @ _). rewrite ring_distr_l. reflexivity.
     - rewrite ring_mult_0_r. exact (fm_step_eq (fs_drop _ _ _)).
-  Defined.
+  Qed.
 
   Global Instance scalar_fm : Scalar R fm_carrier
     := fun a => Quotient_rec _ fm_carrier (fun w => fm_class (fs_scale a w)) (fun w w' r => fm_scale_step a r).
@@ -77,14 +77,14 @@ Section FreeModuleOn.
   (** * 2. Moving terms *)
 
   Lemma fm_class_app_l (z : fs) {w w' : fs} (p : fm_class w = fm_class w') : fm_class (z ++ w) = fm_class (z ++ w').
-  Proof. exact (ap (plus (fm_class z)) p). Defined.
+  Proof. exact (ap (plus (fm_class z)) p). Qed.
 
   (** A term moves past any sum. *)
   Lemma fm_move (x : R * S) (v : fs) : fm_class (x :: v) = fm_class (v ++ [x]).
   Proof.
     induction v as [| y v IH]; [reflexivity |].
     exact (fm_step_eq (fs_swap nil x y v) @ fm_class_app_l [y] IH).
-  Defined.
+  Qed.
 
   Lemma fm_class_comm (u v : fs) : fm_class (u ++ v) = fm_class (v ++ u).
   Proof.
@@ -93,14 +93,14 @@ Section FreeModuleOn.
     - refine (fm_class_app_l [x] (IH v) @ fm_move x (v ++ u) @ _).
       refine (ap fm_class (app_assoc v u [x])^ @ fm_class_app_l v _).
       exact (fm_move x u)^.
-  Defined.
+  Qed.
 
   (** A term inside a sum moves to its front. *)
   Lemma fm_move_front (u : fs) (x : R * S) (w : fs) : fm_class (u ++ x :: w) = fm_class (x :: u ++ w).
   Proof.
     change (x :: w) with ([x] ++ w). rewrite (app_assoc u [x] w).
     exact (ap (fun c => c + fm_class w) (fm_class_comm u [x])).
-  Defined.
+  Qed.
 
   (** * 3. The module laws *)
 
@@ -122,8 +122,10 @@ Section FreeModuleOn.
     - intros x; revert x; srapply Quotient_ind_hprop; intro u. exact (inv_r u).
     - intros x y. revert x; srapply Quotient_ind_hprop; intro u. revert y; srapply Quotient_ind_hprop; intro v.
       exact (fm_class_comm u v).
-  Defined.
+  Qed.
 
+  (** [Defined]: [Tensor/TensorAlgebra] reduces through it, as through
+      [FreeAlgebra]'s [isring_fa]. *)
   Global Instance isleftmodule_fm : IsLeftModule R fm_carrier.
   Proof.
     split; [exact _ | | | |].

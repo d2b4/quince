@@ -53,7 +53,7 @@ Section Twist.
     - exact (bilinear_scalar_l tmul _ _ _).
     - rewrite (bilinear_plus_r tmul a). exact (bilinear_plus_r tmul _ _ _).
     - rewrite (bilinear_scalar_r tmul _ a). exact (bilinear_scalar_r tmul _ _ _).
-  Defined.
+  Qed.
 
   (** The twist with [a] held fixed. *)
   Definition twist_at (a : A) : tensor_carrier (R := R) B C -> tensor_carrier (R := R) B (tensor_carrier (R := R) A C)
@@ -77,7 +77,7 @@ Section Twist.
         exact (scalar_plus_r _ _ _)^.
     - intros a. exact (modulehom_plus (twist_at a)).
     - intros r a. exact (modulehom_scalar (twist_at a) r).
-  Defined.
+  Qed.
 
   Definition tensor_twist
     : tensor_carrier (R := R) A (tensor_carrier (R := R) B C) -> tensor_carrier (R := R) B (tensor_carrier (R := R) A C)

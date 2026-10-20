@@ -86,7 +86,7 @@ Section Rec.
     - intros x y. revert x; srapply Quotient_ind_hprop; intro u. revert y; srapply Quotient_ind_hprop; intro v.
       exact (fs_eval_app u v).
     - intros a x. revert x; srapply Quotient_ind_hprop; intro w. exact (fs_eval_scale a w).
-  Defined.
+  Qed.
 
   Theorem fm_rec_gen (s : S) : fm_rec (fm_gen (R := R) S s) = m s.
   Proof. change (scalar 1 (m s) + 0 = m s). rewrite scalar_one. exact (monoid_unit_r _). Qed.

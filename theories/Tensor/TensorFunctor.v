@@ -105,7 +105,7 @@ Section Swap.
     - exact (bilinear_scalar_r tmul _ _ _).
     - exact (bilinear_plus_l tmul _ _ _).
     - exact (bilinear_scalar_l tmul _ _ _).
-  Defined.
+  Qed.
 
   Definition tensor_swap : tensor_carrier (R := R) M N -> tensor_carrier (R := R) N M
     := tensor_rec (fun u w => tmul w u).

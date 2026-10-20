@@ -51,10 +51,10 @@ Section Bilinear.
     (f : M -> N -> P) `{!IsBilinear (R := R) f}.
 
   Global Instance ismodulehom_bilinear_r (u : M) : IsModuleHom (R := R) (f u).
-  Proof. constructor; [exact (bilinear_plus_r f u) | exact (fun r w => bilinear_scalar_r f r u w)]. Defined.
+  Proof. constructor; [exact (bilinear_plus_r f u) | exact (fun r w => bilinear_scalar_r f r u w)]. Qed.
 
   Global Instance ismodulehom_bilinear_l (w : N) : IsModuleHom (R := R) (fun u => f u w).
-  Proof. constructor; [exact (fun u v => bilinear_plus_l f u v w) | exact (fun r u => bilinear_scalar_l f r u w)]. Defined.
+  Proof. constructor; [exact (fun u v => bilinear_plus_l f u v w) | exact (fun r u => bilinear_scalar_l f r u w)]. Qed.
 
   Lemma bilinear_zero_l (w : N) : f 0 w = 0.
   Proof. exact (modulehom_zero (R := R) (fun u => f u w)). Qed.
@@ -80,7 +80,7 @@ Section Bilinear.
     - rewrite (bilinear_scalar_l f). exact (modulehom_scalar g _ _).
     - rewrite (bilinear_plus_r f). exact (modulehom_plus g _ _).
     - rewrite (bilinear_scalar_r f). exact (modulehom_scalar g _ _).
-  Defined.
+  Qed.
 
   Global Instance isbilinear_compose_r {M' N' : Type} `{Plus M', Scalar R M'} `{Plus N', Scalar R N'}
     (h : M' -> M) (k : N' -> N) `{!IsModuleHom (R := R) h} `{!IsModuleHom (R := R) k}
@@ -91,7 +91,7 @@ Section Bilinear.
     - rewrite (modulehom_scalar h). exact (bilinear_scalar_l f _ _ _).
     - rewrite (modulehom_plus k). exact (bilinear_plus_r f _ _ _).
     - rewrite (modulehom_scalar k). exact (bilinear_scalar_r f _ _ _).
-  Defined.
+  Qed.
 End Bilinear.
 
 (** * 3. Examples *)
@@ -108,7 +108,7 @@ Section Examples.
     - exact (sg_assoc _ _ _)^.
     - exact (ring_distr_l _ _ _).
     - rewrite !(sg_assoc (op := mult)), (cring_mult_comm u r). reflexivity.
-  Defined.
+  Qed.
 
   (** The scalar action on a module over a commutative ring. *)
   Global Instance isbilinear_scalar {M : Type} `{Plus M, Zero M, Neg M, Scalar R M} `{!IsLeftModule R M}
@@ -119,7 +119,7 @@ Section Examples.
     - exact (scalar_mult _ _ _).
     - exact (scalar_plus_r _ _ _).
     - rewrite <- !scalar_mult, (cring_mult_comm u r). reflexivity.
-  Defined.
+  Qed.
 
   Example bilinear_mult_zero (u : R) : u * 0 = 0
     := bilinear_zero_r (R := R) (M := R) (N := R) (P := R) mult u.

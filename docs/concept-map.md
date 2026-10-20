@@ -504,16 +504,6 @@ inequality lemmas of `Analysis/` are now one call of it.
 Open from the review of section 16 (2026-10-20), in the order the
 process takes them:
 
-1. About 37 proofs of propositions in the section's files end in
-   `Defined`, against `docs/standards/proofs.md`: `Tensor/FreeModuleOn`'s
-   path lemmas and its group and module instances, `FormalSum`'s
-   `fs_scale_app`, and the `IsModuleHom`, `IsBilinear`,
-   `IsMultilinear`, `IsRing`, `IsRingHom`, `IsAlgebra`, `IsSubmodule`
-   and `IsLeftModule` instances of `Tensor/` and of `Algebra/Bilinear`
-   and `AlgebraOver`. Qed keeps unfolding from reaching proofs nothing
-   computes with; the tensor algebra (b) row builds on these files.
-   Fix: end them in `Qed`, keeping `Defined` where an Example or a
-   later proof reduces through one, as the measure fix did.
-2. Three of section 16's rows exceed about 500 characters (tensor
+1. Three of section 16's rows exceed about 500 characters (tensor
    products (a) 596, tensors as arrays 552, the tensor algebra (a)
    514). Fix: move the how-it-goes clauses into the files' headers.

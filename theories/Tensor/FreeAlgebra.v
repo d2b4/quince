@@ -83,7 +83,7 @@ Section FreeAlgebra.
       + rewrite IH, (modulehom_scalar (fa_lmul_word w)), scalar_plus_r, <- !scalar_mult,
           (cring_mult_comm a r).
         reflexivity.
-  Defined.
+  Qed.
 
   (** * 2. The algebra laws *)
 
@@ -110,6 +110,9 @@ Section FreeAlgebra.
     exact (fa_word_mult_word w nil @ ap fa_word (app_nil w)).
   Qed.
 
+  (** [Defined]: [TensorAlgebra]'s quotient ring and quotient module of
+      [F] by one ideal are one type only when the ring's abelian group
+      reduces to the module's. *)
   Global Instance isring_fa : IsRing F.
   Proof.
     constructor.
@@ -124,7 +127,7 @@ Section FreeAlgebra.
     constructor; [exact _ | exact _ | |]; intros r x y.
     - exact (modulehom_scalar (fun x => x * y) r x)^.
     - exact (modulehom_scalar (fun y => x * y) r y)^.
-  Defined.
+  Qed.
 
 End FreeAlgebra.
 
@@ -171,7 +174,7 @@ Section Rec.
                           (fun y => word_prod w * fa_rec y) (fun w' => _)).
       rewrite fa_word_mult_word, !fa_rec_word. exact (word_prod_app w w').
     - exact (fa_rec_word nil).
-  Defined.
+  Qed.
 
   Theorem fa_rec_letter (s : S) : fa_rec (fa_word S (s :: nil)) = f s.
   Proof. rewrite fa_rec_word. exact (monoid_unit_r (f s)). Qed.

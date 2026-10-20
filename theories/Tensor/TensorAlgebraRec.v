@@ -78,7 +78,7 @@ Section TensorAlgebraRec.
     constructor.
     - exact (ringhom_plus talg_rec).
     - intro r. srapply Quotient_ind_hprop. intro x. exact (modulehom_scalar (fa_rec M f) r x).
-  Defined.
+  Qed.
 
   Theorem talg_rec_class (x : F) : talg_rec (talg_class M x) = fa_rec M f x.
   Proof. reflexivity. Qed.

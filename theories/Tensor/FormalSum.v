@@ -47,7 +47,7 @@ Section FormalSum.
   Lemma fs_scale_app (r : R) (u v : formal_sum) : fs_scale r (u ++ v) = fs_scale r u ++ fs_scale r v.
   Proof.
     induction u as [| [a s] u IH]; [reflexivity |]. cbn. exact (ap (cons _) IH).
-  Defined.
+  Qed.
 
   (** * 2. Steps *)
 

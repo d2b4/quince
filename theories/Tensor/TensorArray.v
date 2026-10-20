@@ -69,7 +69,7 @@ Section Reindex.
 
   Global Instance ismodulehom_array_reindex `{Funext} {s t : shape} (f : idx t -> idx s)
     : IsModuleHom (R := R) (array_reindex f).
-  Proof. constructor; intros; reflexivity. Defined.
+  Proof. constructor; intros; reflexivity. Qed.
 
   Example array_reindex_compose {s t u : shape} (f : idx t -> idx s) (g : idx u -> idx t)
     (a : tensor_array (R := R) s)

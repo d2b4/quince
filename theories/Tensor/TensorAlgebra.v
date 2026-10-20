@@ -90,7 +90,7 @@ Section TensorAlgebra.
     constructor; [exact _ | exact _ | |]; intro r; srapply Quotient_ind2_hprop; intros x y.
     - exact (ap talg_class (algebra_scalar_mult_l r x y)).
     - exact (ap talg_class (algebra_scalar_mult_r r x y)).
-  Defined.
+  Qed.
 
   (** * 3. Words and the inclusion of the module *)
 
@@ -129,7 +129,7 @@ Section TensorAlgebra.
     constructor.
     - intros u v. exact (talg_word_plus nil u v nil).
     - intros r u. exact (talg_word_scalar nil r u nil).
-  Defined.
+  Qed.
 
 End TensorAlgebra.
 

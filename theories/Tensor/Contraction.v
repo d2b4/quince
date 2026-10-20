@@ -54,7 +54,7 @@ Section Contraction.
     constructor; intros; apply path_forall; intro x; unfold array_contract_at.
     - exact (sum_fin_plus n _ _).
     - exact (sum_fin_mult_l _ n _)^.
-  Defined.
+  Qed.
 
   (** * 2. Einstein summation *)
 
@@ -93,7 +93,7 @@ Section Contraction.
     constructor; intros; apply path_forall; intro y; unfold array_of_tensor.
     - exact (ap10 (modulehom_plus (tensor_fvec_equiv m n) _ _) (idx_pair m n y)).
     - exact (ap10 (modulehom_scalar (tensor_fvec_equiv m n) _ _) (idx_pair m n y)).
-  Defined.
+  Qed.
 
   Definition tensor_of_array (m n : nat) (a : tensor_array (R := R) (m :: n :: nil))
     : tensor_carrier (R := R) (fvec (R := R) m) (fvec (R := R) n)

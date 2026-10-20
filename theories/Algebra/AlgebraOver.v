@@ -77,15 +77,18 @@ Section StructureMap.
     constructor.
     - exact (ring_distr_l x).
     - intros r y. exact (algebra_scalar_mult_r r x y)^.
-  Defined.
+  Qed.
 
   Global Instance ismodulehom_algebra_mult_r (y : A) : IsModuleHom (R := R) (fun x : A => x * y).
   Proof.
     constructor.
     - intros x x'. exact (ring_distr_r x x' y).
     - intros r x. exact (algebra_scalar_mult_l r x y)^.
-  Defined.
+  Qed.
 
+  (** [Defined]: the quotient module by an ideal is the quotient ring
+      only when this reduces to the ideal's subgroup, as
+      [Tensor/TensorAlgebra] uses. *)
   Global Instance issubmodule_ideal (I : A -> Type) `{!IsIdeal I} : IsSubmodule (R := R) I.
   Proof.
     constructor; [exact _ |]. intros r m pm.

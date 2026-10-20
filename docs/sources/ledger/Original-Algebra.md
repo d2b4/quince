@@ -69,9 +69,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Topology/LaxMilgram.v` | 184 | original over `Topology/Riesz`, `BilinearForm` and `Contraction` [58] |
 | `theories/Topology/SupMetric.v` | 110 | original over `Analysis/FiniteMax` and `Topology/CompleteMetric` [59] |
 | `theories/Algebra/Bilinear.v` | 126 | original over `Algebra/ModuleHom` [60] |
-| `theories/Algebra/AlgebraOver.v` | 109 | original over `Algebra/Module`, `RingHom` and `Ideal` [61] |
+| `theories/Algebra/AlgebraOver.v` | 112 | original over `Algebra/Module`, `RingHom` and `Ideal` [61] |
 | `theories/Tensor/FormalSum.v` | 98 | original [62] |
-| `theories/Tensor/FreeModuleOn.v` | 160 | original over `Tensor/FormalSum` and `Algebra/Module` [63] |
+| `theories/Tensor/FreeModuleOn.v` | 162 | original over `Tensor/FormalSum` and `Algebra/Module` [63] |
 | `theories/Tensor/FreeModuleOnRec.v` | 164 | original over `Tensor/FreeModuleOn` and `Algebra/FreeModuleRec` [64] |
 | `theories/Tensor/Multilinear.v` | 191 | original over `Algebra/ModuleHom` [65] |
 | `theories/Tensor/TensorFree.v` | 176 | original over `Tensor/TensorRec`, `Algebra/FreeModuleRec` and `Combinatorics/FinArith` [66] |
@@ -79,7 +79,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Tensor/Shape.v` | 115 | original over `Combinatorics/FinArith` [68] |
 | `theories/Tensor/TensorArray.v` | 178 | original over `Tensor/Shape` and `Algebra/Matrix` [69] |
 | `theories/Tensor/Contraction.v` | 152 | original over `Tensor/TensorArray`, `TensorFree` and `KroneckerProduct` [70] |
-| `theories/Tensor/FreeAlgebra.v` | 207 | original over `Tensor/FreeModuleOnRec` and `Algebra/AlgebraOver` [71] |
+| `theories/Tensor/FreeAlgebra.v` | 210 | original over `Tensor/FreeModuleOnRec` and `Algebra/AlgebraOver` [71] |
 | `theories/Tensor/TensorAlgebra.v` | 152 | original over `Tensor/FreeAlgebra`, `Algebra/QuotientRing`, `QuotientModule` and `IdealGenerated` [72] |
 | `theories/Tensor/TensorAlgebraRec.v` | 130 | original over `Tensor/TensorAlgebra` and `FreeAlgebra` [73] |
 | `theories/Topology/RealContinuous.v` | 215 | original over `Topology/MetricLimit`, `RealMetric` and `MetricCompact` [74] |
