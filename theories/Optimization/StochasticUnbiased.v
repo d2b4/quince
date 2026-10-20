@@ -115,7 +115,7 @@ Section Conditional.
 
   Local Instance measurable_noise_coord (t : nat) (i : Fin n)
     : IsMeasurableMap (fun w => N t w i).
-  Proof. pose proof (sgd_measurable_sample t i). exact (measurable_real_plus _ _). Defined.
+  Proof. pose proof (sgd_measurable_sample t i). exact (measurable_real_plus _ _). Qed.
 
   (** Each coordinate of the noise has integral zero over the sets of [F t]. *)
   Lemma noise_coord_sets (t : nat) (hn : IsIntegrable mu (fun w => dot (N t w) (N t w)))

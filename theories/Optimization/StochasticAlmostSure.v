@@ -82,7 +82,7 @@ Section AlmostSure.
   Qed.
 
   Lemma isprocess_dist (hd : forall t, IsIntegrable pm (D t)) : IsProcess pm F (fun t => D t).
-  Proof. exact {| process_adapted := measurable_dist P g xs X G F ; process_integrable := hd |}. Defined.
+  Proof. exact {| process_adapted := measurable_dist P g xs X G F ; process_integrable := hd |}. Qed.
 
   (** For [f] [L]-smooth and convex with minimiser [xs], [f (X t)] known
       at time [t], [2 γ t L ≤ 1] and [Σ γ t²] finite, almost surely
