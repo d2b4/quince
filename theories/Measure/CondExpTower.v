@@ -22,8 +22,8 @@
     Layer: Measure.
     Dependencies: CondExpL2, L2Sub, L2Hilbert, L2Inner, LpSpace,
     LpIntegrable, Integrable, AlmostEverywhere, MeasurableReal, Measure,
-    Borel, MeasurableMap, SigmaAlgebra, ExtendedReal; Topology
-    InnerProduct; Numbers Linarith; Reals Axioms, Ring, Order,
+    Borel, MeasurableMap, SigmaAlgebra, ExtendedReal; LinearAlgebra InnerProduct;
+    Numbers Linarith; Reals Axioms, Ring, Order,
     Inequalities, Abs, AbsTriangle; Algebra Module; Hierarchy
     Operations, Notations, Orders, OrderedRing; HoTT Basics, Types,
     Truncations, ExcludedMiddle, Projective, Colimits.Quotient.
@@ -37,7 +37,7 @@ From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module.
-From Quince.Topology Require Import InnerProduct.
+From Quince.LinearAlgebra Require Import InnerProduct.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal AlmostEverywhere Integrable LpIntegrable LpSpace L2Inner L2Hilbert L2Sub
   CondExpL2.

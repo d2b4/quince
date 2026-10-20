@@ -23,8 +23,8 @@
     Layer: Measure.
     Dependencies: SubSigma, L2Hilbert, LpSpaceComplete, LpComplete,
     LpSpace, LpIntegrable, MeasurableReal, Measure, Borel,
-    MeasurableMap, SigmaAlgebra, ExtendedReal; Topology Space, Filter,
-    FilterConstructions, FilterLimit, Compact, Metric, MetricLimit, CompleteMetric, InnerProduct, InnerNorm,
+    MeasurableMap, SigmaAlgebra, ExtendedReal; LinearAlgebra InnerProduct; Topology Space, Filter,
+    FilterConstructions, FilterLimit, Compact, Metric, MetricLimit, CompleteMetric, InnerNorm,
     Parallelogram, NearestExists; Algebra Submodule; Numbers Linarith;
     Reals Axioms, Order,
     Inequalities; Hierarchy Operations, Notations, Orders, OrderedRing;
@@ -39,8 +39,9 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
 From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Numbers Require Import Linarith.
+From Quince.LinearAlgebra Require Import InnerProduct.
 From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Compact Metric
-  MetricLimit CompleteMetric InnerProduct InnerNorm Parallelogram NearestExists.
+  MetricLimit CompleteMetric InnerNorm Parallelogram NearestExists.
 From Quince.Algebra Require Import Submodule.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal LpIntegrable LpSpace LpComplete LpSpaceComplete L2Hilbert SubSigma.

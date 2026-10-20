@@ -27,7 +27,7 @@
     Layer: Measure.
     Dependencies: LpSpaceComplete, LpModule, L2Inner, LpSpace,
     LpIntegrable, AlmostEverywhere, Measure, Borel, MeasurableMap,
-    SigmaAlgebra, ExtendedReal; Topology InnerProduct, InnerNorm,
+    SigmaAlgebra, ExtendedReal; LinearAlgebra InnerProduct; Topology InnerNorm,
     Hilbert, CompleteMetric; Algebra Module; Analysis RealPower; Numbers
     Linarith; Reals Axioms, Order, Inequalities; Hierarchy Operations,
     Notations, Orders, OrderedRing; HoTT Basics, Types, ExcludedMiddle,
@@ -42,7 +42,8 @@ From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import RealPower.
 From Quince.Algebra Require Import Module.
-From Quince.Topology Require Import CompleteMetric InnerProduct InnerNorm Hilbert.
+From Quince.LinearAlgebra Require Import InnerProduct.
+From Quince.Topology Require Import CompleteMetric InnerNorm Hilbert.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   AlmostEverywhere LpIntegrable LpSpace L2Inner LpModule LpSpaceComplete.
 

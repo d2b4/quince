@@ -261,7 +261,7 @@ The theory of the structures whose predicates section 1 defines.
 | Determinants (a): the Leibniz formula, a sum over the permutations of `Fin n`; the identity and the transpose; linear in each row; a zero row or a repeated row gives zero, and exchanging two rows changes the sign | present | Quince `LinearAlgebra/PermSum`, `Determinant`; original, Mathlib `LinearAlgebra.Matrix.Determinant` for the statement shapes |
 | Determinants (b): multiplicativity, `det (A B) = det A * det B` | present | Quince `Combinatorics/FinInjective`, `LinearAlgebra/FunSum`, `DetMult`; over any commutative ring; original, Mathlib `Matrix.det_mul` for the shape |
 | Determinants (c): the determinant of an upper triangular matrix is the product of its diagonal; over a field with decidable paths a matrix is invertible exactly when its determinant is non-zero | present | Quince `Combinatorics/FinInjective`, `LinearAlgebra/DetInvertible`; the triangular case over any commutative ring; original, Mathlib `Matrix.det_of_upperTriangular`, `Matrix.isUnit_iff_isUnit_det` for the shapes |
-| Inner products on `R`ⁿ: the dot product, Cauchy-Schwarz, the Euclidean norm, orthogonal projection onto the span of finitely many vectors | present | Quince `Hierarchy/OrderedSquares`, `LinearAlgebra/DotProduct`, `EuclideanNorm`, `GramSchmidt`, `OrthogonalProjection`; over any ordered field, the norm over a square root given as a section hypothesis; original, Mathlib `Matrix.dotProduct`, `InnerProductSpace.gramSchmidt`, `orthogonalProjection` for the shapes |
+| Inner products on `R`ⁿ: inner product spaces over an ordered field, the dot product, Cauchy-Schwarz, the Euclidean norm, orthogonal projection onto the span of finitely many vectors | present | Quince `Hierarchy/OrderedSquares`, `LinearAlgebra/DotProduct`, `InnerProduct`, `EuclideanNorm`, `GramSchmidt`, `OrthogonalProjection`; over any ordered field, the norm over a square root given as a section hypothesis; original, Mathlib `Matrix.dotProduct`, `InnerProductSpace.gramSchmidt`, `orthogonalProjection` for the shapes |
 | Least squares: the normal equations, the projection characterisation of the minimiser | present | Quince `LinearAlgebra/LeastSquares`; over any ordered field, the solution computed by elimination; original, textbook statements, Mathlib `orthogonalProjection_minimal` for the shape |
 | Symmetric and positive semidefinite matrices; a covariance matrix is positive semidefinite | present | Quince `LinearAlgebra/Symmetric`, `Semidefinite`; over any ordered field, the covariance of weighted points as `Dᵀ diag(w) D`; original, textbook statements, Mathlib `Matrix.PosSemidef` for the shape |
 
@@ -277,7 +277,7 @@ The theory of the structures whose predicates section 1 defines.
 | The category of topological spaces | present | Quince `Topology/ContinuousMap`, `CategoryTop`, `TopAdjunction`, `TopUnivalent`; spaces on sets, the forgetful functor faithful with discrete and indiscrete adjoints, isomorphisms homeomorphisms, univalent under Univalence; UniMath `Topology.CategoryTop`, reproved without displayed categories |
 | General topology under propositional resizing (a): with Coq-HoTT's `PropResizing` (in the kernel's `Axioms`) as a section hypothesis, a subset that is a neighbourhood of each of its points is open, and a map continuous at every point is continuous; the metric cases (`Topology/Metric` `open_of_locally`, `MetricLimit` `continuous_of_continuous_at`) as corollaries | present | Quince `Topology/Interior`; the interior as the union of the opens inside a subset, indexed by subsets resized into a lower universe, so the propositions' universe lies above `Set`; Univalence for the extensionality of opens; original, UniMath `Topology.Topology` (`neighborhood_isOpen`) and Munkres, *Topology*, sections 13 and 18, for the statements |
 | General topology under propositional resizing (b): Hausdorff spaces over `Topology/FilterLimit`'s `IsHausdorff`: compact subsets of a Hausdorff space are closed (shown for metric spaces in `MetricCompact` `compact_closed`), and a continuous bijection from a compact space onto a Hausdorff space is a homeomorphism | present | Quince `Topology/Hausdorff`; the cover of a compact subset by opens separated from a point indexed by resized subsets, as for (a); the homeomorphism also under `ExcludedMiddle`; original, Munkres, sections 17 and 26, for the statements |
-| Hilbert spaces (a): real inner product spaces over section 9's modules, the norm, Cauchy-Schwarz and the induced metric; Hilbert spaces as complete inner product spaces; `R`ⁿ one | present | Quince `Topology/InnerProduct`, `InnerNorm` (original, Kreyszig, *Introductory Functional Analysis*, sections 3.1 and 3.2, for the statements), `Hilbert` (re-proved from FormalML `ProbTheory/RealVectorHilbert`, Apache-2.0); no `ExcludedMiddle`; `Topology/` imports `Combinatorics/`, `Algebra/` and `LinearAlgebra/` since 2026-10-18; FormalML `CertRL/LM/hilbert` is LGPL-3 and not used |
+| Hilbert spaces (a): real inner product spaces over section 9's modules, the norm, Cauchy-Schwarz and the induced metric; Hilbert spaces as complete inner product spaces; `R`ⁿ one | present | Quince section 11's `LinearAlgebra/InnerProduct`, `Topology/InnerNorm` (original, Kreyszig, *Introductory Functional Analysis*, sections 3.1 and 3.2, for the statements), `Hilbert` (re-proved from FormalML `ProbTheory/RealVectorHilbert`, Apache-2.0); no `ExcludedMiddle`; `Topology/` imports `Combinatorics/`, `Algebra/` and `LinearAlgebra/` since 2026-10-18; FormalML `CertRL/LM/hilbert` is LGPL-3 and not used |
 | Hilbert spaces (b): the nearest point of a closed convex subset; the orthogonal projection onto a closed subspace and the orthogonal decomposition | present | Quince `Topology/Parallelogram`, `NearestPoint`, `NearestExists`, `OrthoProjection`; uniqueness constructive; existence and the projection under `ExcludedMiddle` and the kernel's countable choice for sets, `HasTrChoice 0 nat`; the projection linear, with Pythagoras; original, Kreyszig, sections 3.3 and 3.4; FormalML `ProbTheory/OrthoProject` read for the shape, the LGPL-3 `CertRL/LM/hilbert` not used |
 | Hilbert spaces (c): continuous linear functionals; the Riesz representation theorem; the Lax-Milgram theorem for a bounded coercive bilinear form | present | Quince `Topology/LinearFunctional`, `Riesz`, `BilinearForm`, `LaxMilgram`; bounded and continuous functionals agree; Riesz by projecting onto the kernel, Lax-Milgram by Riesz and the Banach fixed-point theorem, both under (b)'s hypotheses; original, Kreyszig, sections 2.7, 2.8 and 3.8, and Evans, section 6.2, for the statements; FormalML `CertRL/LM` LGPL-3, not used |
 | The Stone-Weierstrass theorem (a): the Weierstrass approximation theorem, a continuous function on a closed interval a uniform limit of polynomial functions, through Bernstein polynomials | present | `Analysis/PolyFun` (polynomial functions), `Probability/Bernstein` (Bernstein polynomials and their error bound), `Probability/Weierstrass`; original, following Bernstein (1912) as in Feller, vol. II, VII.2, and Rudin, 7.26 |
@@ -497,18 +497,7 @@ inequality lemmas of `Analysis/` are now one call of it.
 Open from the review of section 12 (2026-10-20), in the order the
 process takes them:
 
-1. Cauchy-Schwarz is proved twice by one argument (the self-product of
-   `⟨v,v⟩u - ⟨u,v⟩v` is non-negative): `LinearAlgebra/EuclideanNorm`'s
-   `cauchy_schwarz` for `dot` over any ordered field, and
-   `Topology/InnerProduct`'s `inner_cauchy_schwarz` for any inner
-   product over `R`. `IsInnerProduct` is fixed to `R`, though its
-   algebra (sections 1 to 3 of `InnerProduct`) needs only an ordered
-   field. Builds on it: the eleven files naming `IsInnerProduct`
-   (`Topology/` Hilbert line, `Measure/L2Hilbert`). Fix: state the
-   class and its algebra over an ordered field in `LinearAlgebra/`,
-   keep the real instances in `Topology/InnerProduct`, and derive
-   `cauchy_schwarz` from `inner_cauchy_schwarz` at the dot product.
-2. Three metric corollaries restate theorems already proved directly,
+1. Three metric corollaries restate theorems already proved directly,
    under more hypotheses (`PropResizing`, `Univalence`), and nothing
    uses them: `Interior`'s `metric_open_of_locally` and
    `metric_continuous_of_continuous_at` (`Metric`'s `open_of_locally`,
@@ -517,7 +506,7 @@ process takes them:
    delete them and their sections, say in the two headers that the
    metric cases are proved directly, and drop "as corollaries" from
    the map rows of general topology (a) and (b).
-3. Six of section 12's map rows exceed 500 characters (general topology
+2. Six of section 12's map rows exceed 500 characters (general topology
    (a) and (b), Hilbert spaces (a), (b) and (c), Stone-Weierstrass
    (b)), and `Topology/SupMetric`, the complete sup metric on functions
    over a finite type, is in no section 12 row (only section 15 names

@@ -22,7 +22,7 @@
     3. The angle at a nearest point
 
     Layer: Topology.
-    Dependencies: Metric, InnerProduct, InnerNorm, Parallelogram;
+    Dependencies: Metric, InnerNorm, Parallelogram; LinearAlgebra InnerProduct;
     Analysis Sequences; Algebra Module, Convex; Numbers Linarith; Reals Axioms,
     Ring, Order, Inequalities; Hierarchy Operations, Notations, Orders,
     Monoid, Ring, Field, OrderedRing, OrderedField, OrderedSquares; HoTT
@@ -37,7 +37,8 @@ From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
-From Quince.Topology Require Import Metric InnerProduct InnerNorm Parallelogram.
+From Quince.LinearAlgebra Require Import InnerProduct.
+From Quince.Topology Require Import Metric InnerNorm Parallelogram.
 
 Local Open Scope hierarchy_scope.
 

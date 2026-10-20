@@ -29,8 +29,8 @@
 
     Layer: Topology.
     Dependencies: Space, Filter, FilterConstructions, FilterLimit,
-    Metric, MetricLimit, Compact, CompleteMetric, InnerProduct,
-    InnerNorm, Hilbert, Parallelogram, NearestPoint; Analysis
+    Metric, MetricLimit, Compact, CompleteMetric,
+    InnerNorm, Hilbert, Parallelogram, NearestPoint; LinearAlgebra InnerProduct; Analysis
     Sequences, IntervalCover; Algebra Module, Convex; Numbers Linarith; Reals
     Axioms, Ring, Order, Inequalities, Archimedean, Completeness;
     Hierarchy Operations, Notations, Orders, Monoid, Ring, Field,
@@ -48,8 +48,9 @@ From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean Comp
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Sequences IntervalCover.
 From Quince.Numbers Require Import Linarith.
+From Quince.LinearAlgebra Require Import InnerProduct.
 From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Metric
-  MetricLimit Compact CompleteMetric InnerProduct InnerNorm Hilbert Parallelogram NearestPoint.
+  MetricLimit Compact CompleteMetric InnerNorm Hilbert Parallelogram NearestPoint.
 
 Local Open Scope hierarchy_scope.
 

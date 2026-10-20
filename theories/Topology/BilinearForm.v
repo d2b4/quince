@@ -18,8 +18,8 @@
     2. Bounded and coercive forms; solutions are unique
 
     Layer: Topology.
-    Dependencies: InnerProduct, InnerNorm, Parallelogram,
-    LinearFunctional; Algebra Bilinear, Module; Numbers Linarith; Reals Axioms,
+    Dependencies: InnerNorm, Parallelogram,
+    LinearFunctional; LinearAlgebra InnerProduct; Algebra Bilinear, Module; Numbers Linarith; Reals Axioms,
     Ring, Order, Inequalities, Abs; Hierarchy Operations, Notations,
     Orders, Monoid, Ring, Field, OrderedRing, OrderedField,
     OrderedSquares; HoTT Basics, Types, Truncations.
@@ -32,7 +32,8 @@ From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Fie
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
 From Quince.Algebra Require Import Module Bilinear.
 From Quince.Numbers Require Import Linarith.
-From Quince.Topology Require Import InnerProduct InnerNorm Parallelogram LinearFunctional.
+From Quince.LinearAlgebra Require Import InnerProduct.
+From Quince.Topology Require Import InnerNorm Parallelogram LinearFunctional.
 
 Local Open Scope hierarchy_scope.
 

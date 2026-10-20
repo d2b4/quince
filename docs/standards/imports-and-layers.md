@@ -49,11 +49,11 @@ except `StatsBook/`.
 | `NumberTheory/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/`, `NumberTheory/` |
 | `LinearAlgebra/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Algebra/`, `LinearAlgebra/` |
 | `Topology/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Categories/`, `Topology/` |
-| `Measure/` | HoTT, `Hierarchy/`, `Reals/`, `Analysis/`, `Algebra/`, `Topology/`, `Measure/` |
+| `Measure/` | HoTT, `Hierarchy/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/` |
 | `Probability/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Topology/`, `Measure/`, `Probability/` |
 | `Statistics/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Probability/`, `Statistics/` |
 | `Optimization/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Optimization/` |
-| `MDP/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Topology/`, `Measure/`, `Probability/`, `MDP/` |
+| `MDP/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `MDP/` |
 | `Tensor/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Tensor/` |
 | `Experiments/` | anything; nothing imports `Experiments/` |
 
@@ -77,6 +77,12 @@ three imports `Topology/`, so this makes no cycle.
 `Lᵖ`, which it builds over any measure, is one of section 9's modules
 and `L²` one of section 12's Hilbert spaces. `Algebra/` imports no
 measure theory, so this makes no cycle.
+
+`Measure/` and `MDP/` may import `LinearAlgebra/` (since 2026-10-20)
+because inner product spaces, which `L²` and its users name, are
+defined there over any ordered field. Both already depended on
+`LinearAlgebra/` through `Topology/`, and `LinearAlgebra/` imports
+neither, so this makes no cycle.
 
 `Probability/` may import `Topology/` (since 2026-10-19) so that the
 Stone-Weierstrass theorem, whose first step uses the Weierstrass

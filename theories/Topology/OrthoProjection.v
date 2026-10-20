@@ -31,8 +31,8 @@
     6. Pythagoras
 
     Layer: Topology.
-    Dependencies: Space, Metric, Compact, CompleteMetric, InnerProduct,
-    InnerNorm, Hilbert, Parallelogram, NearestPoint, NearestExists;
+    Dependencies: Space, Metric, Compact, CompleteMetric,
+    InnerNorm, Hilbert, Parallelogram, NearestPoint, NearestExists; LinearAlgebra InnerProduct;
     Algebra Subgroup, Module, Submodule,
     Convex;
     Numbers Linarith; Reals Axioms, Ring, Order, Inequalities; Hierarchy
@@ -48,7 +48,8 @@ From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Fie
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Algebra Require Import Subgroup Module Submodule Convex.
 From Quince.Numbers Require Import Linarith.
-From Quince.Topology Require Import Space Metric Compact CompleteMetric InnerProduct InnerNorm
+From Quince.LinearAlgebra Require Import InnerProduct.
+From Quince.Topology Require Import Space Metric Compact CompleteMetric InnerNorm
   Hilbert Parallelogram NearestPoint NearestExists.
 
 Local Open Scope hierarchy_scope.

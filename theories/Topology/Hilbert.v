@@ -2,7 +2,8 @@
     product space ([IsInnerProduct]) whose induced metric is complete
     ([IsComplete]). Section 9's vectors [fvec n] over the reals, with
     section 11's dot product, form one: the dot product is an inner
-    product whose norm is section 11's Euclidean norm; a coordinate is
+    product (section 11's [isinnerproduct_dot]) whose norm is section
+    11's Euclidean norm; a coordinate is
     bounded by the norm, [|v i| ≤ ‖v‖], and the norm by the sum of the
     coordinates' absolute values; so the coordinates of a Cauchy
     sequence are Cauchy in [R], their limits form a vector, and the
@@ -27,9 +28,9 @@
 
     Layer: Topology.
     Dependencies: Space, Filter, FilterConstructions, FilterLimit,
-    Metric, MetricLimit, RealMetric, CompleteMetric, InnerProduct,
+    Metric, MetricLimit, RealMetric, CompleteMetric,
     InnerNorm; Analysis Sqrt, VectorBounds; LinearAlgebra DotProduct,
-    EuclideanNorm; Algebra Module, FreeModule; Combinatorics ListSum, FiniteSumRing;
+    EuclideanNorm, InnerProduct; Algebra Module, FreeModule; Combinatorics ListSum, FiniteSumRing;
     Reals Axioms, Ring, Order, Inequalities, Abs, Dist; Hierarchy
     Operations, Notations, Orders, HPropLattice, Subsets; HoTT Basics,
     Types, Truncations, Spaces.Finite.
@@ -43,10 +44,10 @@ From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Fie
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule.
-From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
+From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm InnerProduct.
 From Quince.Analysis Require Import Sqrt VectorBounds.
 From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Metric
-  MetricLimit RealMetric CompleteMetric InnerProduct InnerNorm.
+  MetricLimit RealMetric CompleteMetric InnerNorm.
 
 Local Open Scope hierarchy_scope.
 
@@ -61,10 +62,6 @@ Section Rn.
   Context `{Funext} {n : nat}.
 
   (** * 2. The dot product *)
-
-  Definition isinnerproduct_dot : IsInnerProduct (fvec (R := R) n) dot
-    := Build_IsInnerProduct _ _ _ _ _ _ (isleftmodule_fvec n) dot_comm dot_plus_l dot_scalar_l
-         dot_self_nonneg dot_self_zero.
 
   #[local] Existing Instance isinnerproduct_dot.
 

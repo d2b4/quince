@@ -29,10 +29,10 @@
 
     Layer: MDP.
     Dependencies: Analysis RecursionBound, InfiniteProduct, Sequences,
-    Series; Measure CondExpL2, L2Sub, L2Hilbert, L2Inner, LpSpace,
+    Series; LinearAlgebra InnerProduct; Measure CondExpL2, L2Sub, L2Hilbert, L2Inner, LpSpace,
     LpIntegrable, IntegralLinear, Integrable, MeasurableReal, Measure,
     ExtendedReal, Borel, MeasurableMap, SigmaAlgebra; Topology
-    InnerProduct, InnerNorm; Numbers Linarith; Reals Axioms, Ring,
+    InnerNorm; Numbers Linarith; Reals Axioms, Ring,
     Order, Inequalities, Abs; Hierarchy Operations, Notations, Orders,
     OrderedRing, HPropLattice, Subsets, RangeSum; HoTT Basics, Types,
     Truncations, ExcludedMiddle, Projective, Quotient.
@@ -46,7 +46,8 @@ From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPr
   RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
-From Quince.Topology Require Import InnerProduct InnerNorm.
+From Quince.LinearAlgebra Require Import InnerProduct.
+From Quince.Topology Require Import InnerNorm.
 From Quince.Analysis Require Import Sequences Series InfiniteProduct RecursionBound.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal Integrable IntegralLinear LpIntegrable LpSpace L2Inner L2Hilbert L2Sub CondExpL2.

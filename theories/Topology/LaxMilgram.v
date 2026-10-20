@@ -26,9 +26,9 @@
     2. The Lax-Milgram theorem
 
     Layer: Topology.
-    Dependencies: Metric, CompleteMetric, Contraction, InnerProduct,
+    Dependencies: Metric, CompleteMetric, Contraction,
     InnerNorm, Hilbert, Parallelogram, NearestPoint, LinearFunctional,
-    Riesz, BilinearForm; Analysis Sqrt; Algebra Bilinear, Module, ModuleHom; Numbers Linarith; Reals
+    Riesz, BilinearForm; LinearAlgebra InnerProduct; Analysis Sqrt; Algebra Bilinear, Module, ModuleHom; Numbers Linarith; Reals
     Axioms, Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy
     Operations, Notations, Orders, Monoid, Ring, Field, OrderedRing,
     OrderedField, OrderedSquares; HoTT Basics, Types, Truncations,
@@ -43,7 +43,8 @@ From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Algebra Require Import Module ModuleHom Bilinear.
 From Quince.Analysis Require Import Sqrt.
 From Quince.Numbers Require Import Linarith.
-From Quince.Topology Require Import Metric CompleteMetric Contraction InnerProduct InnerNorm
+From Quince.LinearAlgebra Require Import InnerProduct.
+From Quince.Topology Require Import Metric CompleteMetric Contraction InnerNorm
   Hilbert Parallelogram NearestPoint LinearFunctional Riesz BilinearForm.
 
 Local Open Scope hierarchy_scope.

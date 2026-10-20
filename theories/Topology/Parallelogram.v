@@ -19,7 +19,7 @@
     3. Examples
 
     Layer: Topology.
-    Dependencies: InnerProduct; Analysis Sequences; Algebra Module,
+    Dependencies: Analysis Sequences; LinearAlgebra InnerProduct; Algebra Module,
     Convex;
     Numbers Linarith; Reals Axioms, Ring, Order, Inequalities;
     Hierarchy Operations, Notations, Orders, Monoid, Ring, Field,
@@ -34,7 +34,7 @@ From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
-From Quince.Topology Require Import InnerProduct.
+From Quince.LinearAlgebra Require Import InnerProduct.
 
 Local Open Scope hierarchy_scope.
 

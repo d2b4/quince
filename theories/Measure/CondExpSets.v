@@ -26,8 +26,8 @@
     Dependencies: CondExpOrder, CondExpL2, L2Sub, L2Hilbert, L2Inner,
     IndicatorReal, IntegralAE, HolderLinf, IntegralLinear, LpSpace,
     LpIntegrable, Integrable, AlmostEverywhere, MeasurableReal, Measure,
-    Borel, MeasurableMap, SigmaAlgebra, ExtendedReal; Topology
-    InnerProduct, InnerNorm, Parallelogram; Numbers Linarith; Reals Axioms, Ring, Order,
+    Borel, MeasurableMap, SigmaAlgebra, ExtendedReal; LinearAlgebra InnerProduct; Topology
+    InnerNorm, Parallelogram; Numbers Linarith; Reals Axioms, Ring, Order,
     Inequalities, Abs; Algebra Subgroup, Module, Submodule; Hierarchy Operations, Notations, HPropLattice, Subsets,
     Orders, OrderedRing; HoTT Basics, Types, Truncations, ExcludedMiddle,
     Projective, Colimits.Quotient.
@@ -41,7 +41,8 @@ From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPr
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Subgroup Module Submodule.
-From Quince.Topology Require Import InnerProduct InnerNorm Parallelogram.
+From Quince.LinearAlgebra Require Import InnerProduct.
+From Quince.Topology Require Import InnerNorm Parallelogram.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal AlmostEverywhere Integrable IntegralLinear IntegralAE HolderLinf IndicatorReal
   LpIntegrable LpSpace L2Inner L2Hilbert L2Sub CondExpL2 CondExpOrder.

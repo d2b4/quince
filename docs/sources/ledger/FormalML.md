@@ -17,7 +17,7 @@
 
 | FormalML module | Quince file | Upstream lines | Quince lines | Port kind |
 | --- | --- | --- | --- | --- |
-| ProbTheory/RealVectorHilbert (`Rvector_PreHilbert`, `Rvector_lim_complete`, `Rvector_Hilbert`, lines 1-1086 read) | `theories/Topology/Hilbert.v` | 1724 | 138 | reproved [1] |
+| ProbTheory/RealVectorHilbert (`Rvector_PreHilbert`, `Rvector_lim_complete`, `Rvector_Hilbert`, lines 1-1086 read) | `theories/Topology/Hilbert.v` | 1724 | 134 | reproved [1] |
 | utils/RealAdd (section `power`, lines 1650-2010 read) | `theories/Analysis/RealPower.v` | 7114 | 233 | reproved [2] |
 | utils/RealAdd (`derivable_pt_lim_power'`, lines 1978-2010 read) | `theories/Analysis/PowerContinuity.v` | 7114 | 66 | reproved (continuity from the ε-δ form through `exp` and `ln`, not derivatives; zero included) |
 | utils/RealAdd (`power_convex`, `power_ineq_convex`, `youngs_ineq`, section `power_minkowski`, lines 2078-2700 read) | `theories/Analysis/Young.v` | 7114 | 193 | reproved [3] |
@@ -35,13 +35,13 @@
 | ProbTheory/RandomVariableLpR [16] | `theories/Measure/LpSpaceComplete.v` | 4680 and 2634 | 116 | reproved [17] |
 | ProbTheory/RandomVariableLpR (`LpRRVq_AbelianGroup`, `LpRRVq_ModuleSpace`, lines 860-950 read) | `theories/Measure/LpModule.v` | 4680 | 84 | reproved [18] |
 | ProbTheory/RandomVariableL2 [19] | `theories/Measure/L2Inner.v` | 890 | 133 | reproved [20] |
-| ProbTheory/RandomVariableL2 [21] | `theories/Measure/L2Hilbert.v` | 890 | 123 | reproved [22] |
+| ProbTheory/RandomVariableL2 [21] | `theories/Measure/L2Hilbert.v` | 890 | 124 | reproved [22] |
 | ProbTheory/OrthoProject (`prob_space_sa_sub`, `prob_space_sa_sub_LpRRV_lift`, lines 1-250 read) | `theories/Measure/SubSigma.v` | 669 | 139 | reproved [23] |
-| ProbTheory/OrthoProject [24] | `theories/Measure/L2Sub.v` | 669 | 140 | reproved [25] |
+| ProbTheory/OrthoProject [24] | `theories/Measure/L2Sub.v` | 669 | 141 | reproved [25] |
 | ProbTheory/ConditionalExpectation (`conditional_expectation_L2q`, `conditional_expectation_L2`, lines 4200-4300 read) | `theories/Measure/CondExpL2.v` | 9121 | 106 | reproved [26] |
 | ProbTheory/ConditionalExpectation [27] | `theories/Measure/CondExpOrder.v` | 9121 | 170 | reproved [28] |
 | ProbTheory/ConditionalExpectation [29] | `theories/Measure/CondExpTower.v` | 9121 | 144 | reproved [30] |
-| ProbTheory/ConditionalExpectation [31] | `theories/Measure/CondExpSets.v` | 9121 | 194 | reproved [32] |
+| ProbTheory/ConditionalExpectation [31] | `theories/Measure/CondExpSets.v` | 9121 | 195 | reproved [32] |
 | ProbTheory/ConditionalExpectation [33] | `theories/Measure/IntegrableSets.v` | 9121 | 148 | reproved [34] |
 | ProbTheory/ConditionalExpectation (`IsLp_min_const_nat`, lines 4607-4626 read) | `theories/Measure/IntegrableTruncation.v` | 9121 | 143 | reproved [35] |
 | ProbTheory/ConditionalExpectation [36] | `theories/Measure/CondExpL1Exists.v` | 9121 | 149 | reproved [37] |

@@ -23,7 +23,7 @@
     5. The reals
 
     Layer: Topology.
-    Dependencies: Metric, InnerProduct; Analysis Sqrt; Algebra Module;
+    Dependencies: Metric; LinearAlgebra InnerProduct; Analysis Sqrt; Algebra Module;
     Combinatorics ListSum; Reals Axioms, Ring, Order, Inequalities, Abs,
     AbsTriangle, Dist; Hierarchy Operations, Notations, Orders, Monoid,
     Ring, Field, OrderedRing, OrderedField, OrderedSquares; HoTT Basics,
@@ -38,7 +38,8 @@ From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle 
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module.
 From Quince.Analysis Require Import Sqrt.
-From Quince.Topology Require Import Metric InnerProduct.
+From Quince.LinearAlgebra Require Import InnerProduct.
+From Quince.Topology Require Import Metric.
 
 Local Open Scope hierarchy_scope.
 
@@ -171,7 +172,8 @@ End Norm.
 
 Lemma inner_norm_R (x : R) : inner_norm (V := R) mult x = Rabs x.
 Proof.
-  apply (@inner_norm_unique R _ _ _ _ mult isinnerproduct_R x); [exact (Rabs_pos x) |].
+  pose proof (isinnerproduct_self (F := R)).
+  apply (inner_norm_unique (V := R) mult x); [exact (Rabs_pos x) |].
   exact (Rabs_square x).
 Qed.
 

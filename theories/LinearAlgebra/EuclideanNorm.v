@@ -1,10 +1,10 @@
 (** Cauchy-Schwarz and the Euclidean norm over an ordered field. A sum
     of non-negative elements, non-negative by Combinatorics/FiniteSumRing,
     vanishes only when every term does, so [dot v v] is non-negative and vanishes only at
-    [v = 0]. Cauchy-Schwarz in squared form,
-    [dot u v · dot u v ≤ dot u u · dot v v], follows from the
-    non-negativity of [dot w w] at [w = (dot v v) u - (dot u v) v],
-    which is [dot v v] times the difference of the two sides. Given a
+    [v = 0], and the dot product is an inner product (InnerProduct's
+    [IsInnerProduct]). Cauchy-Schwarz in squared form,
+    [dot u v · dot u v ≤ dot u u · dot v v], is InnerProduct's
+    [inner_cauchy_schwarz] at the dot product. Given a
     square root on the non-negative elements, the Euclidean norm is
     [norm v = sqrt (dot v v)]: it is non-negative, vanishes only at
     zero, is homogeneous for non-negative scalars, bounds the dot
@@ -21,11 +21,11 @@
     Contents:
     1. Sums of non-negative elements
     2. Positivity of the dot product
-    3. Cauchy-Schwarz
+    3. The dot product as an inner product; Cauchy-Schwarz
     4. The Euclidean norm
 
     Layer: LinearAlgebra.
-    Dependencies: DotProduct; Algebra Module, FreeModule, CRingTactic;
+    Dependencies: DotProduct, InnerProduct; Algebra Module, FreeModule, CRingTactic;
     Combinatorics ListSum, FiniteSumRing; Hierarchy Operations, Notations, Orders,
     Monoid, Ring, Field, OrderedRing, OrderedField, OrderedSquares;
     HoTT Basics, Types, Spaces.Finite.
@@ -37,7 +37,7 @@ From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Fie
   OrderedField OrderedSquares.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule CRingTactic.
-From Quince.LinearAlgebra Require Import DotProduct.
+From Quince.LinearAlgebra Require Import DotProduct InnerProduct.
 
 Local Open Scope hierarchy_scope.
 
@@ -68,30 +68,20 @@ Section Positivity.
     exact (square_zero _ (sum_fin_nonneg_zero n _ (fun i => square_nonneg (v i)) e i)).
   Qed.
 
-  (** * 3. Cauchy-Schwarz *)
+  (** * 3. The dot product as an inner product; Cauchy-Schwarz *)
 
-  Lemma dot_combination_self {n : nat} (a c : F) (u v : fvec (R := F) n)
+  Definition isinnerproduct_dot `{Funext} {n : nat} : IsInnerProduct (fvec (R := F) n) dot
+    := Build_IsInnerProduct _ _ _ _ _ _ _ _ _ _ _ dot (isleftmodule_fvec n) dot_comm dot_plus_l
+         dot_scalar_l dot_self_nonneg dot_self_zero.
+
+  Lemma dot_combination_self `{Funext} {n : nat} (a c : F) (u v : fvec (R := F) n)
     : dot (scalar a u + scalar c v) (scalar a u + scalar c v)
       = a * a * dot u u + (a * c + a * c) * dot u v + c * c * dot v v.
-  Proof.
-    rewrite !dot_plus_l, !dot_plus_r, !dot_scalar_l, !dot_scalar_r, (dot_comm v u).
-    cring_paths.
-  Qed.
+  Proof. pose proof (isinnerproduct_dot (n := n)). exact (inner_combination_self dot a c u v). Qed.
 
   Theorem cauchy_schwarz `{Funext} {n : nat} (u v : fvec (R := F) n)
     : dot u v * dot u v ≤ dot u u * dot v v.
-  Proof.
-    pose proof (dot_self_nonneg (scalar (dot v v) u + scalar (- dot u v) v)) as h.
-    rewrite dot_combination_self in h.
-    destruct (ordered_field_trichotomy 0 (dot v v)) as [[l | e] | g].
-    - refine (transport (fun w => _ ≤ w) (cring_mult_comm _ _) (le_of_sub_nonneg _ _ _)).
-      refine (nonneg_of_mult_pos_l (dot v v) _ l (transport (fun w => 0 ≤ w) _ h)).
-      cring_paths.
-    - rewrite (dot_self_zero v e^), (dot_zero_r u), (dot_zero_r (0 : fvec n)).
-      rewrite (ring_mult_0_r (A := F) 0), (ring_mult_0_r (A := F) (dot u u)).
-      exact (reflexivity 0).
-    - elim (strict_ordered_ring_lt_not_le _ _ g (dot_self_nonneg v)).
-  Qed.
+  Proof. pose proof (isinnerproduct_dot (n := n)). exact (inner_cauchy_schwarz dot u v). Qed.
 
 End Positivity.
 

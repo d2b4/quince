@@ -37,7 +37,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/LinearAlgebra/DetMult.v` | 121 | original; statement shapes from Mathlib `Matrix.det_permute`, `Matrix.det_mul`; over any commutative ring |
 | `theories/LinearAlgebra/DetInvertible.v` | 166 | original over section 11's `Determinant`, `DetMult` and `Invertible`; statement shapes from Mathlib [27] |
 | `theories/LinearAlgebra/DotProduct.v` | 134 | original over section 9's `FreeModule`, `MatrixRing` and `MatrixTranspose`; statement shapes from [28] |
-| `theories/LinearAlgebra/EuclideanNorm.v` | 166 | original over section 11's `DotProduct`; statement shapes from Mathlib [29] |
+| `theories/LinearAlgebra/EuclideanNorm.v` | 156 | original over section 11's `DotProduct` and `InnerProduct`; statement shapes from Mathlib [29] |
 | `theories/LinearAlgebra/GramSchmidt.v` | 140 | original over section 11's `DotProduct` and `EuclideanNorm`; statement shapes from Mathlib [30] |
 | `theories/LinearAlgebra/OrthogonalProjection.v` | 165 | original over section 11's `VectorSpace` and `GramSchmidt`; statement shapes from Mathlib [31] |
 | `theories/LinearAlgebra/LeastSquares.v` | 218 | original over section 11's `OrthogonalProjection` and `LinearSystem`; textbook statements, shapes [32] |
@@ -57,16 +57,16 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Topology/TopUnivalent.v` | 112 | original over `Topology/CategoryTop` and Categories/Univalent [46] |
 | `theories/Topology/Interior.v` | 206 | original over `Topology/Space` and `FilterLimit`, with Coq-HoTT's `PropResizing` as a hypothesis [47] |
 | `theories/Topology/Hausdorff.v` | 205 | original over `Topology/Interior`, `Compact` and `ContinuousMap`, with Coq-HoTT's `PropResizing` as a hypothesis [48] |
-| `theories/Topology/InnerProduct.v` | 142 | original over section 9's `Algebra/Module` [49] |
-| `theories/Topology/InnerNorm.v` | 179 | original over `Topology/InnerProduct`, `Metric` and section 5's `sqrt` [50] |
-| `theories/Topology/Parallelogram.v` | 99 | original over `Topology/InnerProduct` and section 9's `Algebra/Convex` [51] |
-| `theories/Topology/NearestPoint.v` | 156 | original over `Topology/InnerNorm` and `Parallelogram` [52] |
-| `theories/Topology/NearestExists.v` | 253 | original over `Topology/Hilbert`, `NearestPoint` and `Compact` [53] |
-| `theories/Topology/OrthoProjection.v` | 221 | original over `Topology/NearestPoint` [54] |
+| `theories/LinearAlgebra/InnerProduct.v` | 146 | original over section 9's `Algebra/Module` [49] |
+| `theories/Topology/InnerNorm.v` | 181 | original over section 11's `LinearAlgebra/InnerProduct`, `Metric` and section 5's `sqrt` [50] |
+| `theories/Topology/Parallelogram.v` | 99 | original over section 11's `LinearAlgebra/InnerProduct` and section 9's `Algebra/Convex` [51] |
+| `theories/Topology/NearestPoint.v` | 157 | original over `Topology/InnerNorm` and `Parallelogram` [52] |
+| `theories/Topology/NearestExists.v` | 254 | original over `Topology/Hilbert`, `NearestPoint` and `Compact` [53] |
+| `theories/Topology/OrthoProjection.v` | 222 | original over `Topology/NearestPoint` [54] |
 | `theories/Topology/LinearFunctional.v` | 184 | original over `Topology/InnerNorm`, `MetricLimit` and `Parallelogram` and section 9's `ModuleHom` and `KernelImage` [55] |
-| `theories/Topology/Riesz.v` | 124 | original over `Topology/OrthoProjection` and `LinearFunctional` [56] |
-| `theories/Topology/BilinearForm.v` | 109 | original over `Topology/LinearFunctional` and `Algebra/Bilinear` [57] |
-| `theories/Topology/LaxMilgram.v` | 183 | original over `Topology/Riesz`, `BilinearForm` and `Contraction` [58] |
+| `theories/Topology/Riesz.v` | 125 | original over `Topology/OrthoProjection` and `LinearFunctional` [56] |
+| `theories/Topology/BilinearForm.v` | 110 | original over `Topology/LinearFunctional` and `Algebra/Bilinear` [57] |
+| `theories/Topology/LaxMilgram.v` | 184 | original over `Topology/Riesz`, `BilinearForm` and `Contraction` [58] |
 | `theories/Topology/SupMetric.v` | 110 | original over `Analysis/FiniteMax` and `Topology/CompleteMetric` [59] |
 | `theories/Algebra/Bilinear.v` | 126 | original over `Algebra/ModuleHom` [60] |
 | `theories/Algebra/AlgebraOver.v` | 109 | original over `Algebra/Module`, `RingHom` and `Ideal` [61] |
@@ -138,7 +138,7 @@ Notes:
 46. (under Univalence a homeomorphism gives a path of spaces on sets along which transport is the homeomorphism, so isomorphisms out of a space are a retract of based paths and `top_precategory` is univalent; paths are homeomorphisms; the structure identity principle of the HoTT Book, section 9.8)
 47. (subsets resized into a lower universe, so the opens inside a subset form a family in its own universe; the interior open and greatest, a neighbourhood of each of its points open, continuity from continuity at every point, the metric cases recovered; UniMath `Topology.Topology` `neighborhood_isOpen` at commit `5ed6c6b7` and Munkres, *Topology*, sections 13, 17 and 18, for the statements)
 48. (opens with a property indexed by resized subsets; compact subsets and points of a Hausdorff space closed, `MetricCompact` `compact_closed` recovered; under `ExcludedMiddle` a continuous bijection from a compact space onto a Hausdorff space a homeomorphism; Munkres, *Topology*, sections 17 and 26, for the statements)
-49. (the property class `IsInnerProduct` over an explicit real inner product, a refinement of `IsLeftModule`; linearity on the right, Cauchy-Schwarz in squared form, the reals by multiplication; Kreyszig, *Introductory Functional Analysis with Applications*, sections 3.1 and 3.2, for the statements; FormalML `CertRL/LM/hilbert` not used, being LGPL-3)
+49. (the property class `IsInnerProduct` over an explicit inner product with values in an ordered field, a refinement of `IsLeftModule`; linearity on the right, Cauchy-Schwarz in squared form, any ordered field over itself by multiplication; until 2026-10-20 `Topology/InnerProduct`, over the reals only, when it moved to section 11 and `EuclideanNorm`'s `cauchy_schwarz` became its instance at the dot product; Kreyszig, *Introductory Functional Analysis with Applications*, sections 3.1 and 3.2, for the statements; FormalML `CertRL/LM/hilbert` not used, being LGPL-3)
 50. (the norm, its homogeneity, `|ip u v| ≤ ‖u‖ ‖v‖`, the triangle inequality and finite sums, the induced metric `IsMetric`, `Rdist` on the reals; Kreyszig, section 3.1, for the statements)
 51. (midpoints, in a convex subset since 2026-10-20, when `IsConvex` and `subspace_convex` (now `submodule_convex`) moved to `Algebra/Convex`; the parallelogram law and its midpoint form; the tactic `inner_expand`; Kreyszig, *Introductory Functional Analysis with Applications*, sections 3.1 and 3.3, for the statements)
 52. (`IsNearest`; nearest points of a convex subset unique, by the midpoint identity, and characterised by `ip (x - y) (z - y) ≤ 0`; Kreyszig, section 3.3, theorem 3.3-1 and lemma 3.3-2; Mathlib `norm_eq_iInf_iff_real_inner_le_zero` for the shape)

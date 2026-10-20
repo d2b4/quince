@@ -25,7 +25,7 @@
 
     Layer: Topology.
     Dependencies: Space, FilterLimit, Metric, MetricLimit, RealMetric,
-    Compact, InnerProduct, InnerNorm, Parallelogram; Algebra Subgroup,
+    Compact, InnerNorm, Parallelogram; LinearAlgebra InnerProduct; Algebra Subgroup,
     KernelImage, Module, ModuleHom, Submodule;
     Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs,
     AbsTriangle, Dist; Hierarchy Operations, Notations, Orders, Monoid,
@@ -40,8 +40,8 @@ From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Fie
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist.
 From Quince.Algebra Require Import Subgroup KernelImage Module ModuleHom Submodule.
 From Quince.Numbers Require Import Linarith.
-From Quince.Topology Require Import Space FilterLimit Metric MetricLimit RealMetric Compact
-  InnerProduct InnerNorm Parallelogram.
+From Quince.LinearAlgebra Require Import InnerProduct.
+From Quince.Topology Require Import Space FilterLimit Metric MetricLimit RealMetric Compact InnerNorm Parallelogram.
 
 Local Open Scope hierarchy_scope.
 

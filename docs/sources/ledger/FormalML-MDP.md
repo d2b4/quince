@@ -21,7 +21,7 @@ source's URL, licence, exclusions and pinned commit are in
 | CertRL/qvalues [24] | `theories/MDP/QValues.v` | 905 | 211 | reproved [25] |
 | CertRL/finite_time [26] | `theories/MDP/FiniteHorizon.v` | 406 | 172 | reproved [27] |
 | CertRL/finite_time [28] | `theories/MDP/BackwardInduction.v` | 406 | 180 | reproved [29] |
-| QLearn/Dvoretzky [30] | `theories/MDP/DvoretzkyL2.v` | 4167 | 162 | reproved [31] |
+| QLearn/Dvoretzky [30] | `theories/MDP/DvoretzkyL2.v` | 4167 | 163 | reproved [31] |
 | QLearn/Dvoretzky (`IsFiniteExpectation_mult_sign`, `DS_Dvor_ash_6_2_1`, `Dvoretzky_DS`, lines 1616-1904 read) | `theories/MDP/DvoretzkyAS.v` | 4167 | 215 | reproved [32] |
 | QLearn/Dvoretzky [33] | `theories/MDP/DvoretzkyExtended.v` | 4167 | 223 | reproved [34] |
 | QLearn/Dvoretzky [35] | `theories/MDP/DvoretzkySimple.v` | 4167 | 236 | reproved [36] |
