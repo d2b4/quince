@@ -15,15 +15,15 @@
     elimination leaves no row [0 = c] with [c] non-zero).
 
     Contents:
-    1. Searching a finite type
-    2. The last column of a pivoted matrix
-    3. Pivoted systems
-    4. Deciding a linear system
-    5. Over the two-element field
+    1. The last column of a pivoted matrix
+    2. Pivoted systems
+    3. Deciding a linear system
+    4. Over the two-element field
 
     Layer: LinearAlgebra.
     Dependencies: Echelon, Elimination, BackSubstitution, Solutions;
-    Algebra PairSums, FreeModule, Matrix, MatrixRing, CRingTactic;
+    Combinatorics FinSearch; Algebra PairSums, FreeModule, Matrix,
+    MatrixRing, CRingTactic;
     Hierarchy Operations, Notations, Monoid, Ring, Field, DecField; HoTT Basics,
     Types, Spaces.Nat, Spaces.Finite.
 
@@ -31,35 +31,17 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin Spaces.Finite.FinNat.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field DecField.
+From Quince.Combinatorics Require Import FinSearch.
 From Quince.Algebra Require Import PairSums FreeModule Matrix MatrixRing CRingTactic.
 From Quince.LinearAlgebra Require Import Echelon Elimination BackSubstitution Solutions.
 
 Local Open Scope hierarchy_scope.
 
-(** * 1. Searching a finite type *)
-
-Definition search_fin {m : nat} (P : Fin m -> Type) (d : forall i, Decidable (P i))
-  : {i : Fin m & P i} + (forall i, ~ P i).
-Proof.
-  induction m as [| m IH].
-  - right. intros [].
-  - destruct (IH (fun i => P (inl i)) (fun i => d (inl i))) as [[i r] | z].
-    + left. exact (inl i; r).
-    + destruct (d (inr tt)) as [r | r].
-      * left. exact (inr tt; r).
-      * right. intros [i | []]; [exact (z i) | exact r].
-Defined.
-
-Example search_fin_two
-  : match search_fin (m := 3) (fun i => fin_to_nat i = 2%nat) (fun _ => _) with
-    | inl s => fin_to_nat s.1 | inr _ => 0%nat end = 2%nat
-  := idpath.
-
 Section LinearSystem.
 
   Context `{Funext} {F : Type} `{IsDecField F} `{!DecidablePaths F}.
 
-  (** * 2. The last column of a pivoted matrix *)
+  (** * 1. The last column of a pivoted matrix *)
 
   Lemma is_leading_init_inv {m n : nat} (U : matrix (R := F) m (S n)) (i : Fin m) (j : Fin n)
     (l : is_leading (U i) (inl j)) : is_leading (matrix_init U i) j.
@@ -130,7 +112,7 @@ Section LinearSystem.
 
   End LastColumn.
 
-  (** * 3. Pivoted systems *)
+  (** * 2. Pivoted systems *)
 
   Definition pivoted_solvable {m n : nat} (U : matrix (R := F) m n) (p : nat)
     `{!IsPivoted U p} (c : fvec (R := F) m) (z : forall i, (p <= fin_to_nat i)%nat -> c i = 0)
@@ -180,7 +162,7 @@ Section LinearSystem.
     - left. exact (pivoted_solvable U p c z).
   Defined.
 
-  (** * 4. Deciding a linear system *)
+  (** * 3. Deciding a linear system *)
 
   Definition solutions_dec {m n : nat} (A : matrix (R := F) m n) (b : fvec (R := F) m)
     : solutions A b + ~ solutions A b.
@@ -193,7 +175,7 @@ Section LinearSystem.
 
 End LinearSystem.
 
-(** * 5. Over the two-element field
+(** * 4. Over the two-element field
 
     The decision computes: [[1, 1], [0, 0]] v = (1, 0) is solved by
     [v = (1, 0)], the free unknown set to zero, and

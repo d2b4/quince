@@ -23,15 +23,17 @@
 
     Layer: LinearAlgebra.
     Dependencies: VectorSpace, LinearMap, RowSwitch, Echelon,
-    ClearColumn; Algebra PairSums, Module, FreeModule, Matrix,
-    MatrixRing, CRingTactic; Hierarchy Operations, Notations, Monoid,
-    Ring, Field, DecField; HoTT Basics, Types, Spaces.Nat, Spaces.Finite.
+    ClearColumn; Combinatorics FinSearch; Algebra PairSums, Module,
+    FreeModule, Matrix, MatrixRing, CRingTactic; Hierarchy Operations,
+    Notations, Monoid, Ring, Field, DecField; HoTT Basics, Types,
+    Spaces.Nat, Spaces.Finite.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin Spaces.Finite.FinNat.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field DecField.
+From Quince.Combinatorics Require Import FinSearch.
 From Quince.Algebra Require Import PairSums Module FreeModule Matrix MatrixRing CRingTactic.
 From Quince.LinearAlgebra Require Import VectorSpace LinearMap RowSwitch Echelon ClearColumn.
 
@@ -45,15 +47,10 @@ Definition search_nonzero {R : Type} `{Zero R} `{DecidablePaths R} {m : nat}
   : {i : Fin m & ((p <= fin_to_nat i)%nat * (v i <> 0))%type}
     + (forall i : Fin m, (p <= fin_to_nat i)%nat -> v i = 0).
 Proof.
-  revert v; induction m as [| m IH]; intro v.
-  - right. intros [].
-  - destruct (IH (fun i => v (inl i))) as [[i [q r]] | z].
-    + left. exact (inl i; (q, r)).
-    + destruct (dec (p <= m)%nat) as [q | q].
-      * destruct (dec_paths (v (inr tt)) 0) as [r | r].
-        -- right. intros [i | []] s; [exact (z i s) | exact r].
-        -- left. exact (inr tt; (q, r)).
-      * right. intros [i | []] s; [exact (z i s) | elim (q s)].
+  destruct (search_fin (fun i => ((p <= fin_to_nat i)%nat * (v i <> 0))%type) (fun _ => _))
+    as [s | z].
+  - left. exact s.
+  - right. intros i q. destruct (dec_paths (v i) 0) as [r | r]; [exact r | elim (z i (q, r))].
 Defined.
 
 Example search_nonzero_nat

@@ -30,7 +30,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/LinearAlgebra/LinearMap.v` | 153 | original over section 9's `MatrixRing` [20] |
 | `theories/LinearAlgebra/ClearColumn.v` | 127 | original over section 11's `LinearMap` [21] |
 | `theories/LinearAlgebra/Solutions.v` | 91 | original over section 11's `LinearMap` and `RowSwitch` [22] |
-| `theories/LinearAlgebra/LinearSystem.v` | 223 | original over section 11's `Echelon` and `Elimination` [23] |
+| `theories/LinearAlgebra/LinearSystem.v` | 205 | original over section 11's `Echelon` and `Elimination` [23] |
 | `theories/LinearAlgebra/PermSum.v` | 108 | original over section 9's `Sign` and section 4's `FiniteSumTypes`; statement shapes from Mathlib [24] |
 | `theories/LinearAlgebra/Determinant.v` | 222 | original, the Leibniz formula as an `fsum` over the kernel's `finite_aut`; statement shapes from [25] |
 | `theories/LinearAlgebra/FunSum.v` | 109 | original over section 4's `FiniteSumTypes`; statement shape from Mathlib [26] |
@@ -111,7 +111,7 @@ Notes:
 20. (matrices equivalent to module maps, the inverse matrix, invertible iff the action is an equivalence; statement list from Mathlib `LinearMap.toMatrix'`, `Matrix.toLin'_mul`, `LinearMap.ker_eq_bot`)
 21. (clearing a column by one matrix, invertible when the pivot row's own multiple is zero; the clearing step of UniMath `gauss_clear_column`)
 22. (solutions as a translate of the kernel, unique when the matrix is invertible, unchanged by an invertible left factor; statement shapes from Mathlib `Matrix.mulVec`, `LinearMap.ker`)
-23. (solvability decided from the pivoted form by induction on columns peeling the last, computing, checked over the two-element field)
+23. (solvability decided from the pivoted form by induction on columns peeling the last, computing, checked over the two-element field; the search over `Fin m` moved to `Combinatorics/FinSearch` on 2026-10-20)
 24. `Finset.prod_equiv`, `Equiv.Perm.sign_mul`; the sums over a finite type moved to `Combinatorics/FiniteSumTypes` on 2026-10-20
 25. Mathlib `Matrix.det_apply`, `det_one`, `det_transpose`, `det_updateRow_add`, `det_zero_of_row_eq`, `det_permute`
 26. `Finset.prod_univ_sum`; the sums over sums and products moved to `Combinatorics/FiniteSumTypes` on 2026-10-20

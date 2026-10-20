@@ -98,7 +98,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Node | State | Sources |
 | --- | --- | --- |
 | Graph paths, equivalence-relation closure | present | UniMath `Combinatorics.GraphPaths`, `Equivalence_Relations` |
-| Option type, decidable sets, bounded search | present | UniMath `Combinatorics.Maybe`, `DecSet`, `BoundedSearch` |
+| Option type, decidable sets, bounded search | present | UniMath `Combinatorics.Maybe`, `DecSet`, `BoundedSearch`; Quince `FinSearch` (original, search over `Fin m`) |
 | Lists: induction, maps, folds, membership, permutations | present | Kernel `Spaces.List` (imported, not re-proved), Quince `Combinatorics/Permutation`; original, statement list of Rocq Stdlib `Lists.Permutation`; UniMath `Combinatorics.Lists` is vector-encoded and has no permutations, not followed |
 | Finite sums and products over lists and finite types | present | Quince `Hierarchy/RangeSum`, `Combinatorics/ListSum`, `FiniteSum`, `FiniteSumTypes`, `FiniteSumRing`, `Reals/Sum` (Stdlib `PartSum` names for the StatProofBook route); shapes from Mathlib `Algebra.BigOperators`; UniMath `Combinatorics.FiniteSequences` builds on `stn` and was not followed |
 | Finite types, cardinality, counting | present | Kernel `Spaces.Finite`, `Spaces.Nat.Factorial`, `Spaces.Nat.Binomial` (imported, not re-proved); Quince `Hierarchy/Power` (`Reals/Pow` its facade at `R`), `Combinatorics/Binomial`, `Counting`; original, shapes from Mathlib; UniMath `Combinatorics.StandardFiniteSets` is covered by the kernel's `Fin` and not followed |
@@ -494,12 +494,4 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 ## Known defects, in the order the process takes them
 
-Open from the review of section 11 (2026-10-20), in the order the
-process takes them:
-
-1. Two searches over `Fin m` repeat one induction:
-   `LinearSystem`'s `search_fin` decides a decidable predicate, and
-   `Elimination`'s earlier `search_nonzero` is the same search at
-   "index at least `p` and entry non-zero". Builds on it:
-   `LinearSystem`. Fix: put `search_fin` in `Combinatorics/` beside
-   `BoundedSearch` and derive `search_nonzero` from it.
+None is open.

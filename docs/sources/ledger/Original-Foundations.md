@@ -24,6 +24,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Combinatorics/FiniteSum.v` | 170 | original [12] |
 | `theories/Combinatorics/FiniteSumRing.v` | 148 | original [13] |
 | `theories/Combinatorics/FiniteSumTypes.v` | 161 | original [69] |
+| `theories/Combinatorics/FinSearch.v` | 32 | original [70] |
 | `theories/Reals/Sum.v` | 85 | original [14] |
 | `theories/OrderTheory/KnasterTarski.v` | 104 | original [15] |
 | `theories/OrderTheory/GaloisConnection.v` | 150 | original [16] |
@@ -175,3 +176,4 @@ Notes:
 67. (subsets `X -> HProp` with the pointwise meet, join, top, bottom and type-indexed suprema, inclusion, the complement under Funext (moved from `Topology/Compact` on 2026-10-18), preimages, extensionality under Univalence; statement list from UniMath `Topology.Prelim`)
 68. (inverses in a decidable field without `Funext`: two-sided and unique, division by a nonzero element cancels and is the unique solution (moved from `LinearAlgebra/BackSubstitution` on 2026-10-20), nonzero, involutive, `/ 1 = 1`, `-1 <> 0`; with decidable paths, an untruncated zero-product law and `y * y = 1` gives `y = 1` or `y = -1`; shapes from Coq-HoTT `Classes.theory.dec_fields` and Mathlib `inv_inv`, `mul_self_eq_one_iff`. Replaces Wilson's `zmod p`-only lemmas, known defect 1 of the section 10 review)
 69. (`fsum` along an equivalence `Y <~> X`, over `X + Y`, over `X * Y` and over a contractible type, and one term of `sum_fin` picked out, in any commutative monoid; moved on 2026-10-20 from `LinearAlgebra/FunSum` and `PermSum`, where they were proved over a commutative ring; shapes from Mathlib `Fintype.sum_equiv`, `Fintype.sum_sum_type`, `Fintype.sum_prod_type`, `Finset.add_sum_erase`)
+70. (a decidable predicate on `Fin m` holds at a least index found by search or fails everywhere; moved on 2026-10-20 from `LinearAlgebra/LinearSystem`, and `LinearAlgebra/Elimination`'s `search_nonzero` is now an instance)
