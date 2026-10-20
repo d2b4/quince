@@ -32,7 +32,8 @@ Start from cheap signals, then read only what they point at:
 - proofs much longer than their neighbours;
 - section hypotheses (`ExcludedMiddle`, choice, `Funext`,
   `Univalence`) that a later file might make unnecessary;
-- backlog lines that name the section.
+- backlog lines that name the section;
+- a map row over about 500 characters.
 
 List a module's statements instead of reading it, as for any batch.
 
@@ -67,7 +68,9 @@ section's review.
 ## Fixing a finding
 
 Findings are coherence defects, so the selection order takes them
-first, one per batch. A refactor keeps every statement it does not mean
+first, one per batch. "Known defects" lists open defects only: the
+commit that fixes one deletes its entry and records the fix in its
+message. A refactor keeps every statement it does not mean
 to change: compare the declaration lines of the changed files before
 and after, keep `Print Assumptions` of the main theorems the same or
 smaller, and name in the commit message the statements that changed and

@@ -133,18 +133,6 @@ maintain status columns.
   it without importing and names `FiniteMeasure.measure_nonneg`. A
   `0 ≤ P U` lemma in `Probability/ProbabilityMeasure` would remove the
   qualified name.
-- 2026-10-20, owner request: "Known defects" in `docs/concept-map.md`
-  holds open defects only. Its 31 entries all begin "Fixed on", and
-  every planning step reads them. Plan: (1) find each entry's fixing
-  commit on main (`git log --grep`), keep any entry with none and say
-  so in the commit message, delete the rest, and write "(none)" when
-  empty; (2) in `review-checklist.md`, "removes or closes" its entry
-  becomes "removes", and `reviewing.md` and the map's intro each say the
-  section lists open defects only and a fix is recorded in its commit
-  message; (3) the map's intro adds "a Sources cell does not explain how
-  a proof goes; the file header does", and `reviewing.md`'s cheap
-  signals add "a row over about 500 characters". One docs-only batch;
-  taken before the ledger split.
 - 2026-10-20, owner request: split `docs/sources/ledger.md` (1,190
   lines, 187 rows over 400 characters) into one file per source. Plan:
   (1) `docs/sources/ledger/` with `StatProofBook.md`, `UniMath.md`,
