@@ -602,3 +602,38 @@ names and statements in `Analysis/VectorBounds`,
 `fsum_le`, had clashed in the files importing both.
 
 None is open from the review of section 4.
+
+Open, from the review of section 5 on 2026-10-20:
+
+1. **Series and limit lemmas proved twice.** `Analysis/AbsoluteSeries`
+   and `Analysis/SquareSums` both prove `Rabs_sum_range_le`, with the
+   same statement; `Analysis/PowLimit` and `Analysis/SignClamp` both
+   prove `Un_cv_abs_0`; `Analysis/UniformConvergence`'s `sum_le_limit`
+   (`sum_f_R0 g n ≤ s`) is `Analysis/ProductBounds`' `sum_range_le_lim`
+   at `S n`, since `sum_f_R0 g n` is `sum_range g (S n)`; and
+   `MDP/Mdp`'s `infinite_sum_tail` (the tail from 1) is `ProductBounds`'
+   `infinite_sum_tail` (the tail from any `N`) at `N = 1`. Seven files
+   name them; a file importing both `AbsoluteSeries` and `SquareSums`
+   gets whichever it imports last. Fixing it keeps the copies in
+   `AbsoluteSeries`, `PowLimit` and `ProductBounds`, deletes the others
+   and makes `sum_le_limit` and `Mdp`'s tail one line from the kept
+   lemmas, with names and statements unchanged. One batch.
+2. **The tangent line of `exp` proved twice.** `Analysis/Young`'s
+   `exp_tangent` (`exp m * (1 + (x - m)) ≤ exp x`) and
+   `Optimization/SecondDerivative`'s `exp_tangent`
+   (`exp x + exp x * (y - x) ≤ exp y`) are the same inequality up to
+   `ring`, proved separately and under one name, so a file importing
+   both gets whichever it imports last. Fixing it proves the second
+   from the first, with its name and statement unchanged. One batch,
+   which may be the batch of (1).
+3. **`Analysis/HoeffdingBound` over the line guideline.** The file has
+   253 lines (guideline 250). Its section 1, `increasing_of_deriv` (a
+   function with a derivative everywhere, non-negative on `[a, b]`,
+   increases there), is monotonicity from the sign of the derivative,
+   the subject of `Analysis/MeanValue`'s `derive_increasing_interv`, of
+   which it is the case of a derivative everywhere. Moving it to
+   `MeanValue` puts it where the Rolle row says monotonicity lives,
+   brings the file under the guideline, and lets
+   `Optimization/SecondDerivative`, which calls
+   `derive_increasing_interv` directly, use it. One file builds on it.
+   One batch, which may be the batch of (1).
