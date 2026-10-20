@@ -32,15 +32,6 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. The monoid of non-negative reals under the maximum *)
 
-Lemma Rmax_assoc (x y z : R) : Rmax x (Rmax y z) = Rmax (Rmax x y) z.
-Proof.
-  apply Rle_antisym.
-  - refine (Rmax_lub _ _ _ (Rle_trans _ _ _ (Rmax_l x y) (Rmax_l _ z)) _).
-    exact (Rmax_lub _ _ _ (Rle_trans _ _ _ (Rmax_r x y) (Rmax_l _ z)) (Rmax_r _ z)).
-  - refine (Rmax_lub _ _ _ _ (Rle_trans _ _ _ (Rmax_r y z) (Rmax_r x _))).
-    exact (Rmax_lub _ _ _ (Rmax_l x _) (Rle_trans _ _ _ (Rmax_l y z) (Rmax_r x _))).
-Qed.
-
 (** The carrier of the monoid, formed once. *)
 Definition NonNegR : Type := {x : R & 0 ≤ x}.
 

@@ -1,137 +1,122 @@
-(** Maximum and minimum of two reals, by the decidable order: each is a
-    bound, is one of its arguments, is commutative, and is the least
-    upper bound or greatest lower bound in the non-strict and strict
-    senses; the opposite of a maximum is the minimum of the opposites.
+(** Maximum and minimum of two reals: [Hierarchy/DecidablePseudoOrder]'s
+    [dec_max] and [dec_min] at [R], which make [R] a lattice order and
+    so a lattice. Each is a bound, is one of its arguments, is
+    commutative and associative, and is the least upper bound or
+    greatest lower bound in the non-strict and strict senses; the
+    opposite of a maximum is the minimum of the opposites.
 
     Original. The statements follow Rocq Stdlib's Rbasic_fun.v in name
-    where a name exists there; nothing is copied, the proofs are
-    written against Axioms.v.
+    where a name exists there; nothing is copied. The non-strict bounds,
+    commutativity, associativity and the comparisons are the laws of
+    [Hierarchy/LatticeOfOrder] at [R]; the strict bounds and the case
+    analysis are proved by cases on the trichotomy.
 
     Contents:
-    1. [Rmax]
-    2. [Rmin]
-    3. Opposites
-    4. The maximum of finitely many terms
-    5. Examples
+    1. The lattice order of [R]
+    2. [Rmax]
+    3. [Rmin]
+    4. Opposites
+    5. The maximum of finitely many terms
+    6. Examples
 
     Layer: Reals.
     Dependencies: Axioms, Ring, Order, Inequalities, Hierarchy
-    Operations, Notations and RangeSum, HoTT Basics, Types, Spaces.Nat.
+    Operations, Notations, RangeSum, OrderedRing, Lattice,
+    LatticeOfOrder and DecidablePseudoOrder, HoTT Basics, Types,
+    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
+From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedRing Lattice
+  LatticeOfOrder DecidablePseudoOrder.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
-(** * 1. [Rmax] *)
+(** * 1. The lattice order of [R] *)
 
-Definition Rmax (x y : R) : R :=
-  match Rle_lt_dec x y with
-  | inl _ => y
-  | inr _ => x
-  end.
+Definition Rmax (x y : R) : R := dec_max x y.
+
+Definition Rmin (x y : R) : R := dec_min x y.
+
+#[export] Instance R_meet : Meet R := Rmin.
+#[export] Instance R_join : Join R := Rmax.
+
+#[export] Instance R_islatticeorder : IsLatticeOrder R := islatticeorder_decidable.
+
+#[export] Instance R_islattice : IsLattice R := islattice_latticeorder.
+
+(** * 2. [Rmax] *)
 
 Lemma Rmax_l (x y : R) : x ≤ Rmax x y.
-Proof.
-  unfold Rmax. destruct (Rle_lt_dec x y) as [p | p].
-  - exact p.
-  - exact (Rle_refl x).
-Qed.
+Proof. exact (join_ub_l x y). Qed.
 
 Lemma Rmax_r (x y : R) : y ≤ Rmax x y.
-Proof.
-  unfold Rmax. destruct (Rle_lt_dec x y) as [p | p].
-  - exact (Rle_refl y).
-  - exact (Rlt_le_incl y x p).
-Qed.
+Proof. exact (join_ub_r x y). Qed.
 
 Lemma Rmax_lub (x y z : R) : x ≤ z -> y ≤ z -> Rmax x y ≤ z.
-Proof. intros Hx Hy. unfold Rmax. destruct (Rle_lt_dec x y); assumption. Qed.
+Proof. exact (join_lub x y z). Qed.
 
 Lemma Rmax_lub_lt (x y z : R) : x < z -> y < z -> Rmax x y < z.
-Proof. intros Hx Hy. unfold Rmax. destruct (Rle_lt_dec x y); assumption. Qed.
+Proof.
+  intros Hx Hy. unfold Rmax, dec_max. destruct (ordered_field_trichotomy x y); assumption.
+Qed.
 
 Lemma Rmax_right (x y : R) : x ≤ y -> Rmax x y = y.
-Proof.
-  intro H. unfold Rmax. destruct (Rle_lt_dec x y) as [p | p].
-  - reflexivity.
-  - exact (Empty_rec (Rlt_not_le y x p H)).
-Qed.
-
-Lemma Rmax_left (x y : R) : y ≤ x -> Rmax x y = x.
-Proof.
-  intro H. unfold Rmax. destruct (Rle_lt_dec x y) as [p | p].
-  - exact (Rle_antisym y x H p).
-  - reflexivity.
-Qed.
+Proof. exact (fst (lo_le_iff_join x y)). Qed.
 
 Lemma Rmax_comm (x y : R) : Rmax x y = Rmax y x.
-Proof.
-  exact (Rle_antisym _ _ (Rmax_lub x y _ (Rmax_r y x) (Rmax_l y x))
-                         (Rmax_lub y x _ (Rmax_r x y) (Rmax_l x y))).
-Qed.
+Proof. exact (lo_join_comm x y). Qed.
+
+Lemma Rmax_left (x y : R) : y ≤ x -> Rmax x y = x.
+Proof. intro H. exact (Rmax_comm x y @ Rmax_right y x H). Qed.
+
+Lemma Rmax_assoc (x y z : R) : Rmax x (Rmax y z) = Rmax (Rmax x y) z.
+Proof. exact (lo_join_assoc x y z). Qed.
 
 Lemma Rmax_case (P : R -> Type) (x y : R) : P x -> P y -> P (Rmax x y).
-Proof. intros Hx Hy. unfold Rmax. destruct (Rle_lt_dec x y); assumption. Defined.
+Proof.
+  intros Hx Hy. unfold Rmax, dec_max. destruct (ordered_field_trichotomy x y); assumption.
+Defined.
 
-(** * 2. [Rmin] *)
-
-Definition Rmin (x y : R) : R :=
-  match Rle_lt_dec x y with
-  | inl _ => x
-  | inr _ => y
-  end.
+(** * 3. [Rmin] *)
 
 Lemma Rmin_l (x y : R) : Rmin x y ≤ x.
-Proof.
-  unfold Rmin. destruct (Rle_lt_dec x y) as [p | p].
-  - exact (Rle_refl x).
-  - exact (Rlt_le_incl y x p).
-Qed.
+Proof. exact (meet_lb_l x y). Qed.
 
 Lemma Rmin_r (x y : R) : Rmin x y ≤ y.
-Proof.
-  unfold Rmin. destruct (Rle_lt_dec x y) as [p | p].
-  - exact p.
-  - exact (Rle_refl y).
-Qed.
+Proof. exact (meet_lb_r x y). Qed.
 
 Lemma Rmin_glb (x y z : R) : z ≤ x -> z ≤ y -> z ≤ Rmin x y.
-Proof. intros Hx Hy. unfold Rmin. destruct (Rle_lt_dec x y); assumption. Qed.
+Proof. exact (meet_glb x y z). Qed.
 
 Lemma Rmin_glb_lt (x y z : R) : z < x -> z < y -> z < Rmin x y.
-Proof. intros Hx Hy. unfold Rmin. destruct (Rle_lt_dec x y); assumption. Qed.
+Proof.
+  intros Hx Hy. unfold Rmin, dec_min. destruct (ordered_field_trichotomy x y); assumption.
+Qed.
 
 Lemma Rmin_pos (x y : R) : 0 < x -> 0 < y -> 0 < Rmin x y.
 Proof. exact (Rmin_glb_lt x y 0). Qed.
 
 Lemma Rmin_left (x y : R) : x ≤ y -> Rmin x y = x.
-Proof.
-  intro H. unfold Rmin. destruct (Rle_lt_dec x y) as [p | p].
-  - reflexivity.
-  - exact (Empty_rec (Rlt_not_le y x p H)).
-Qed.
-
-Lemma Rmin_right (x y : R) : y ≤ x -> Rmin x y = y.
-Proof.
-  intro H. unfold Rmin. destruct (Rle_lt_dec x y) as [p | p].
-  - exact (Rle_antisym x y p H).
-  - reflexivity.
-Qed.
+Proof. exact (fst (lo_le_iff_meet x y)). Qed.
 
 Lemma Rmin_comm (x y : R) : Rmin x y = Rmin y x.
-Proof.
-  exact (Rle_antisym _ _ (Rmin_glb y x _ (Rmin_r x y) (Rmin_l x y))
-                         (Rmin_glb x y _ (Rmin_r y x) (Rmin_l y x))).
-Qed.
+Proof. exact (lo_meet_comm x y). Qed.
+
+Lemma Rmin_right (x y : R) : y ≤ x -> Rmin x y = y.
+Proof. intro H. exact (Rmin_comm x y @ Rmin_left y x H). Qed.
+
+Lemma Rmin_assoc (x y z : R) : Rmin x (Rmin y z) = Rmin (Rmin x y) z.
+Proof. exact (lo_meet_assoc x y z). Qed.
 
 Lemma Rmin_case (P : R -> Type) (x y : R) : P x -> P y -> P (Rmin x y).
-Proof. intros Hx Hy. unfold Rmin. destruct (Rle_lt_dec x y); assumption. Defined.
+Proof.
+  intros Hx Hy. unfold Rmin, dec_min. destruct (ordered_field_trichotomy x y); assumption.
+Defined.
 
-(** * 3. Opposites *)
+(** * 4. Opposites *)
 
 Lemma Ropp_Rmax (x y : R) : - Rmax x y = Rmin (- x) (- y).
 Proof.
@@ -153,7 +138,7 @@ Proof.
                           (Ropp_le_contravar _ _ (Rmin_r x y))).
 Qed.
 
-(** * 4. The maximum of finitely many terms *)
+(** * 5. The maximum of finitely many terms *)
 
 (** Each term below [N] is bounded by the fold of [Rmax] over the
     range; the limits of Analysis/ bound a convergent sequence by it. *)
@@ -165,8 +150,10 @@ Proof.
   - exact (Rle_trans _ _ _ IH (Rmax_l _ _)).
 Qed.
 
-(** * 5. Examples *)
+(** * 6. Examples *)
 
 Example Rmax_example : Rmax 0 1 = 1 := Rmax_right 0 1 (Rlt_le_incl 0 1 Rlt_0_1).
 
 Example Rmin_example : Rmin 0 1 = 0 := Rmin_left 0 1 (Rlt_le_incl 0 1 Rlt_0_1).
+
+Example Rmax_Rmin_absorb : Rmax 1 (Rmin 1 0) = 1 := lo_join_absorb 1 0.

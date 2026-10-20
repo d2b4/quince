@@ -516,18 +516,13 @@ what `Hierarchy/OrderedRing`, `OrderedField`, `OrderedSquares` and
 and twelve more) are now those lemmas at `R`, with names and statements
 unchanged.
 
-Open, from the review of section 1 on 2026-10-19:
+Fixed on 2026-10-19, from the review of section 1: `Rmax` and `Rmin`,
+defined in `Reals/MinMax` by `Rle_lt_dec` beside
+`Hierarchy/DecidablePseudoOrder`'s `dec_max` and `dec_min`, are now
+those at `R`, and `R`'s lattice order and lattice are instances for
+them. The non-strict bounds, commutativity and the comparisons of
+`Reals/MinMax` are the lattice-order laws at `R`, with names and
+statements unchanged; `Rmax_assoc` moved there from `Analysis/FiniteMax`
+and is a lattice law, as is the new `Rmin_assoc`.
 
-1. **`Rmax` and `Rmin` are defined beside `dec_max` and `dec_min`.**
-   `Reals/MinMax` defines the maximum and minimum of two reals by
-   `Rle_lt_dec`, with sixteen lemmas of its own;
-   `Hierarchy/DecidablePseudoOrder` defines them for every ordered
-   field with decidable paths by trichotomy, and proves them a lattice
-   order (`islatticeorder_decidable`), which `Hierarchy/LatticeOfOrder`
-   turns into an `IsLattice`. Nothing connects the two, so section 1's
-   lattice lemmas never apply to `R`'s maxima, and
-   `islattice_latticeorder` is used by no file. 78 files use `Rmax` or
-   `Rmin`. Fix in one batch: prove `Rmax x y = dec_max x y` and
-   `Rmin x y = dec_min x y`, register `R`'s lattice order and lattice
-   for `Rmin` and `Rmax` as instances, and derive the lemmas of
-   `Reals/MinMax` that the lattice laws give.
+None is open.
