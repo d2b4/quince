@@ -61,14 +61,6 @@ Definition is_td_fixed {X : Type} (d : Pmf X) (t : X -> Pmf X) (r : X -> R) (γ 
   (φ : X -> Fin n -> R) (θ : Fin n -> R) : Type
   := forall j, td_mean d t r γ φ θ j = 0.
 
-Lemma pmf_expect_sum_fin {X : Type} (p : Pmf X) (n : nat) (f : Fin n -> X -> R)
-  : pmf_expect p (fun s => sum_fin n (fun j => f j s)) = sum_fin n (fun j => pmf_expect p (f j)).
-Proof.
-  induction n as [| n IH].
-  - exact (pmf_expect_zero p).
-  - cbn. rewrite pmf_expect_plus. exact (ap (fun x => x + _) (IH (fun j => f (inl j)))).
-Qed.
-
 Section TDMean.
 
   Context {X : Type} (d : Pmf X) (t : X -> Pmf X) (r : X -> R) (γ : R) {n : nat}

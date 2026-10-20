@@ -504,21 +504,7 @@ inequality lemmas of `Analysis/` are now one call of it.
 Open from the review of section 15 (2026-10-20), in the order the
 process takes them:
 
-1. Four statements are proved twice. `MDP/SoftmaxVanish`'s
-   `visits_ge_start` is the iterates' case of `SoftmaxLojasiewicz`'s
-   for any scores; `pmf_expect_sum_fin` is proved in both
-   `MDP/LinearTDMean` and `MDP/PmfSelect`; `measurable_of_filtration`
-   in both `MDP/DvoretzkyAS` and `Optimization/StochasticUnbiased`; and
-   `MDP/SoftmaxTrail`'s `le_of_sub_nonneg` and `sub_nonneg_of_le`
-   restate `Hierarchy/OrderedSquares`' lemmas for `R`. One copy each
-   keeps one name per fact; the policy gradient (b2c2b3) and (b2c2c)
-   rows will build on the softmax ones, and linear TD's files on
-   `pmf_expect_sum_fin`. Fix: keep `visits_ge_start` in
-   `SoftmaxLojasiewicz` (or lower, beside `SoftmaxImprove`'s
-   `visits_bounds`), `pmf_expect_sum_fin` in `MDP/PmfExpectation`,
-   `measurable_of_filtration` in `Probability/Filtration`, and use
-   `OrderedSquares` in `SoftmaxTrail`.
-2. `MDP/TsitsiklisTheorem1` and `MDP/TsitsiklisBeta` each carry the
+1. `MDP/TsitsiklisTheorem1` and `MDP/TsitsiklisBeta` each carry the
    same scale-and-constants block (`K_nonneg`, `K`, `hK` and the
    adaptedness of the scale, about 35 lines), and theorem 1 is the
    case `β = α` of `TsitsiklisBeta`'s theorem, which imports it.
@@ -526,7 +512,7 @@ process takes them:
    to (b4f) and Jaakkola's (c6) build on both. Fix: move the block to
    `TsitsiklisConstants` (or a section both files use), leaving both
    theorems' statements unchanged.
-3. `IsSemiRing R` is a local instance, `issemiring_R :=
+2. `IsSemiRing R` is a local instance, `issemiring_R :=
    issemiring_isring`, in 39 files across `Reals/`, `Analysis/`,
    `Probability/`, `StatsBook/`, `Optimization/` and `MDP/`, none
    global, and `MDP/StochasticPolicy` proves `list_sum_map_add`,
@@ -540,11 +526,11 @@ process takes them:
    instance once in `Reals/`, check that no file's typeclass search
    slows, and delete the local copies; the `StochasticPolicy` lemmas
    become the `ListSumMap` ones in a later batch if the first is large.
-4. 44 of section 15's rows run past about 500 characters (506 to 903).
+3. 44 of section 15's rows run past about 500 characters (506 to 903).
    Each repeats statements that the files' headers already give.
    Shortening them keeps the table readable; nothing builds on the
    wording. Fix: cut each row to its files, hypotheses and source, as
    for sections 12 to 14.
-5. Three ledger rows give stale line counts: `MDP/ChainPoisson` (217 for
+4. Three ledger rows give stale line counts: `MDP/ChainPoisson` (217 for
    215), `JaakkolaLemma3` (210 for 209) and `QLearnIterates` (188 for
    192). Fix: correct the three counts.

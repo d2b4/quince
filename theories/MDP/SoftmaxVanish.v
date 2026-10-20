@@ -21,10 +21,9 @@
 
     Contents:
     1. The objective converges and the gradient vanishes
-    2. The visits are at least the start weight
-    3. The weights of actions with nonzero limit advantage vanish
-    4. The rest carry weight tending to 1
-    5. Examples
+    2. The weights of actions with nonzero limit advantage vanish
+    3. The rest carry weight tending to 1
+    4. Examples
 
     Layer: MDP.
     Dependencies: SoftmaxLimits, SoftmaxImprove, SoftmaxRate,
@@ -117,25 +116,7 @@ Section Vanish.
              grad_sq_vanish).
   Qed.
 
-  (** * 2. The visits are at least the start weight *)
-
-  Lemma visits_ge_start (k : nat) (x : X) : μ x ≤ d k x.
-  Proof.
-    unfold softmax_visits.
-    set (f := fun y => if dec_paths x y then 1 else 0).
-    assert (hf : forall y, 0 ≤ f y).
-    { intros y. unfold f. destruct (dec_paths x y); linarith. }
-    assert (hD : forall s, f s ≤ disc_expect (pol_kernel t acts (softmax acts ne (th k)))
-                                  γ hγ0 hγ1 pol_rule s f).
-    { intros s. exact (disc_expect_ge_start _ γ hγ0 hγ1 _ s f hf). }
-    refine (Rle_trans _ _ _ _ (fsum_term_le _ (fun s => Rmult_le_pos _ _ (hμ0 s)
-                                                 (Rle_trans _ _ _ (hf s) (hD s))) x)).
-    refine (Rle_trans _ _ _ _ (Rmult_le_compat_l _ _ _ (hμ0 x) (hD x))).
-    unfold f. destruct (dec_paths x x) as [_ | n]; [| destruct (n idpath)].
-    refine (Rle_rewrite_r _ (Rle_refl _)). ring_paths.
-  Qed.
-
-  (** * 3. The weights of actions with nonzero limit advantage vanish *)
+  (** * 2. The weights of actions with nonzero limit advantage vanish *)
 
   (** A nonzero limit advantage: eventually the advantage is more than
       half of it in absolute value. *)
@@ -178,13 +159,13 @@ Section Vanish.
     assert (k1 : μ x * c * p k x a ≤ d k x * (p k x a * Rabs (Q k x a - V k x))).
     { refine (Rle_trans _ (d k x * (p k x a * c)) _ _ _).
       - refine (Rle_rewrite_l _ (Rmult_le_compat_r _ _ _ (Rmult_le_pos _ _ hp (Rlt_le_incl _ _ hc))
-                                   (visits_ge_start k x))). ring_paths.
+                                   (visits_ge_start t acts ne γ hγ0 hγ1 μ (th k) hμ0 x))). ring_paths.
       - exact (Rmult_le_compat_l _ _ _ hd (Rmult_le_compat_l _ _ _ hp (Rlt_le_incl _ _ b2))). }
     refine (Rmult_lt_reg_l _ _ _ hmc _).
     refine (Rle_lt_trans _ _ _ k1 (Rlt_rewrite_r _ b)). ring_paths.
   Qed.
 
-  (** * 4. The rest carry weight tending to 1 *)
+  (** * 3. The rest carry weight tending to 1 *)
 
   (** The indicator of a limit advantage 0. *)
   Definition adv_zero_ind (x : X) (a : A x) : R
@@ -224,7 +205,7 @@ Section Vanish.
     rewrite <- list_sum_map_minus. apply list_sum_map_ext'. intros a. ring_paths.
   Qed.
 
-  (** * 5. Examples *)
+  (** * 4. Examples *)
 
   Example adv_zero_ind_at_zero (x : X) (a : A x) (e : Al x a = 0) : adv_zero_ind x a = 1.
   Proof.

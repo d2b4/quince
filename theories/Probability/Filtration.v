@@ -1,7 +1,8 @@
 (** Filtrations, adapted processes and stopping times. A filtration on a
     measurable space is an increasing sequence of σ-algebras [F n], each
     inside the ambient one; a real process [Y : nat -> X -> R] is
-    adapted when each [Y n] is [F n]-measurable. A stopping time is a
+    adapted when each [Y n] is [F n]-measurable, and an [F n]-measurable
+    map is measurable. A stopping time is a
     function [τ : X -> nat] whose events [{τ ≤ n}] lie in [F n]; then
     so do [{n < τ}] and [{τ = n}]. Constant times and the minimum of
     two stopping times are stopping times.
@@ -61,6 +62,11 @@ Section Filtration.
   Lemma measurable_filtration_le (m n : nat) (h : (m <= n)%nat) (f : X -> R)
     (mf : @IsMeasurableMap X R (F m) _ f) : @IsMeasurableMap X R (F n) _ f.
   Proof. intros V mV. exact (filtration_le m n h _ (mf V mV)). Qed.
+
+  (** An [F n]-measurable map is measurable. *)
+  Lemma measurable_of_filtration (n : nat) (f : X -> R) (mf : @IsMeasurableMap X R (F n) _ f)
+    : IsMeasurableMap f.
+  Proof. intros V mV. exact (filtration_sub n _ (mf V mV)). Qed.
 
   (** * 2. Stopping times *)
 

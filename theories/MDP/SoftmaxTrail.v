@@ -28,14 +28,15 @@
     MonotoneConvergence, Exp; Combinatorics ListSum, FiniteSum,
     FiniteSumRing; Reals Axioms, Ring, Order, Inequalities, MinMax;
     Numbers Linarith; Hierarchy Operations, Notations, Orders, Ring,
-    OrderedRing, OrderedField; HoTT Basics, Types, Truncations,
+    OrderedRing, OrderedField, OrderedSquares; HoTT Basics, Types, Truncations,
     Spaces.List, Spaces.Nat, Spaces.Finite, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Spaces.Nat.Core
   Spaces.Finite.Fin Spaces.Finite.Finite ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
+From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField
+  OrderedSquares.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
@@ -70,9 +71,6 @@ Proof. linarith. Qed.
 Lemma lt_neg_of_lt_opp (u c : R) (h : u < - c) : c < - u.
 Proof. linarith. Qed.
 
-Lemma le_of_sub_nonneg (u v : R) (h : 0 ≤ v - u) : u ≤ v.
-Proof. linarith. Qed.
-
 Lemma trail_base (r tb f K z : R) (h1 : r ≤ tb) (h2 : 0 ≤ f) : r - f - K * (z - z) ≤ tb.
 Proof. assert (e : K * (z - z) = 0) by ring_paths. rewrite e. linarith. Qed.
 
@@ -80,9 +78,6 @@ Lemma sub_le_sub (u v w : R) (h : u ≤ v) : u - w ≤ v - w.
 Proof. linarith. Qed.
 
 Lemma sub_le_sub_l (u v w : R) (h : u ≤ v) : w - v ≤ w - u.
-Proof. linarith. Qed.
-
-Lemma sub_nonneg_of_le (u v : R) (h : u ≤ v) : 0 ≤ v - u.
 Proof. linarith. Qed.
 
 Lemma trail_combine (r r' f P P' : R) (h1 : r ≤ r') (h2 : P' ≤ P) : r - f - P ≤ r' - f - P'.
@@ -181,7 +176,7 @@ Section Trail.
     pose proof (Rlt_le_incl _ _ (step_size_pos γ hγ0 hγ1)) as he.
     apply (Rmult_le_compat_l _ _ _ he).
     refine (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ (Rmult_le_pos _ _ hp (Rlt_le_incl _ _ hc))
-                               (visits_ge_start t reward acts ne γ hγ0 hγ1 μ hμ0 θ1 k x)) _).
+                               (visits_ge_start t acts ne γ hγ0 hγ1 μ (th k) hμ0 x)) _).
     apply (Rmult_le_compat_l _ _ _ hd0), (Rmult_le_compat_l _ _ _ hp).
     exact (Rlt_le_incl _ _ (lt_neg_of_lt_opp _ _ (hA k hk))).
   Qed.

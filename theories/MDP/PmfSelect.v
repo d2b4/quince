@@ -55,14 +55,6 @@ Section Select.
       + destruct (np idpath).
   Qed.
 
-  Lemma pmf_expect_sum_fin (p : Pmf X) (n : nat) (u : Fin n -> X -> R)
-    : pmf_expect p (fun y => sum_fin n (fun j => u j y)) = sum_fin n (fun j => pmf_expect p (u j)).
-  Proof.
-    induction n as [| n IH].
-    - exact (pmf_expect_zero p).
-    - cbn. rewrite (pmf_expect_plus p), (IH (fun j => u (inl j))). reflexivity.
-  Qed.
-
   Lemma pmf_expect_select (p : Pmf X) (f : X -> R)
     : pmf_expect p f = sum_fin m (fun j => f (e^-1 j) * pmf_expect p (fun y => point_ind y (e^-1 j))).
   Proof.

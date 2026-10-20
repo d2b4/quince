@@ -8,7 +8,7 @@ source's URL, licence, exclusions and pinned commit are in
 | --- | --- | --- | --- | --- |
 | CertRL/pmf_monad [1] | `theories/MDP/Pmf.v` | 909 | 191 | reproved [2] |
 | CertRL/pmf_monad [3] | `theories/MDP/PmfFunctor.v` | 909 | 180 | reproved [4] |
-| CertRL/pmf_monad [5] | `theories/MDP/PmfExpectation.v` | 909 | 231 | reproved [6] |
+| CertRL/pmf_monad [5] | `theories/MDP/PmfExpectation.v` | 909 | 242 | reproved [6] |
 | CertRL/pmf_monad [7] | `theories/MDP/PmfSeries.v` | 909 | 103 | reproved [8] |
 | CertRL/pmf_monad [9] | `theories/MDP/PmfVariance.v` | 909 | 135 | reproved [10] |
 | CertRL/pmf_prob (`pmf_PMF_fun`, `pmf_infinite_sum_finite`, `pmf_PMF`, lines 1-347 read) | `theories/MDP/PmfFinite.v` | 664 | 111 | reproved [11] |
@@ -22,7 +22,7 @@ source's URL, licence, exclusions and pinned commit are in
 | CertRL/finite_time [26] | `theories/MDP/FiniteHorizon.v` | 406 | 172 | reproved [27] |
 | CertRL/finite_time [28] | `theories/MDP/BackwardInduction.v` | 406 | 180 | reproved [29] |
 | QLearn/Dvoretzky [30] | `theories/MDP/DvoretzkyL2.v` | 4167 | 163 | reproved [31] |
-| QLearn/Dvoretzky (`IsFiniteExpectation_mult_sign`, `DS_Dvor_ash_6_2_1`, `Dvoretzky_DS`, lines 1616-1904 read) | `theories/MDP/DvoretzkyAS.v` | 4167 | 215 | reproved [32] |
+| QLearn/Dvoretzky (`IsFiniteExpectation_mult_sign`, `DS_Dvor_ash_6_2_1`, `Dvoretzky_DS`, lines 1616-1904 read) | `theories/MDP/DvoretzkyAS.v` | 4167 | 211 | reproved [32] |
 | QLearn/Dvoretzky [33] | `theories/MDP/DvoretzkyExtended.v` | 4167 | 223 | reproved [34] |
 | QLearn/Dvoretzky [35] | `theories/MDP/DvoretzkySimple.v` | 4167 | 236 | reproved [36] |
 | QLearn/Dvoretzky (`Dvoretzky_converge_W_alpha_beta_isf_seq_sum`, lines 3500-3750 read) | `theories/MDP/DvoretzkyAlphaBeta.v` | 4167 | 189 | reproved [37] |

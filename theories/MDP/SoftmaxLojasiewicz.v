@@ -115,22 +115,6 @@ Section Lojasiewicz.
 
   Local Notation p := (softmax_weight acts θ).
 
-  Lemma visits_ge_start (x : X) : μ x ≤ softmax_visits t acts ne γ hγ0 hγ1 μ θ x.
-  Proof.
-    set (Dθ := disc_expect (pol_kernel t acts (softmax acts ne θ)) γ hγ0 hγ1 pol_rule).
-    assert (nn : forall s, 0 ≤ μ s * Dθ s (fun y => if dec_paths x y then 1 else 0)).
-    { intros s. apply Rmult_le_pos; [exact (hμ0 s) |].
-      refine (Rle_trans _ _ _ _ (disc_expect_ge_start _ γ hγ0 hγ1 _ s _ _)).
-      - destruct (dec_paths x s); linarith.
-      - intros y. destruct (dec_paths x y); linarith. }
-    refine (Rle_trans _ _ _ _ (fsum_term_le _ nn x)).
-    pose proof (disc_expect_ge_start (pol_kernel t acts (softmax acts ne θ)) γ hγ0 hγ1 pol_rule x
-                  (fun y => if dec_paths x y then 1 else 0)) as d.
-    cbn beta in d. destruct (dec_paths x x) as [q | q]; [| destruct (q idpath)].
-    pose proof (d (fun y => ltac:(destruct (dec_paths x y); linarith))) as d1.
-    refine (transport (fun z => z ≤ _) (Rmult_1_r (μ x)) (Rmult_le_compat_l _ _ _ (hμ0 x) d1)).
-  Qed.
-
   Lemma advantage_le_grad (x : X)
     : Rabs (Q θ x (σ x) - V θ x) ≤ Rabs (g θ x (σ x)) * / (μ x * p x (σ x)).
   Proof.
@@ -138,7 +122,7 @@ Section Lojasiewicz.
     { unfold softmax_weight.
       exact (Rmult_lt_0_compat _ _ (exp_pos _) (Rinv_pos _ (softmax_Z_pos acts ne θ x))). }
     assert (hmp : 0 < μ x * p x (σ x)) by exact (Rmult_lt_0_compat _ _ (hμ x) hp).
-    pose proof (visits_ge_start x) as hv.
+    pose proof (visits_ge_start t acts ne γ hγ0 hγ1 μ θ (fun s => hμ0 s) x) as hv.
     unfold softmax_grad.
     set (Vis := softmax_visits t acts ne γ hγ0 hγ1 μ θ x) in *.
     set (a := Rabs (Q θ x (σ x) - V θ x)).

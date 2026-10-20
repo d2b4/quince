@@ -2,7 +2,8 @@
     function: the weighted sum [∑ f a * w] over its outcomes [(w, a)].
     The expectation is linear, monotone and fixes constants; it lies
     between the bounds of the function, and its absolute value is at most
-    the expectation of the absolute value. It is [f a] under [return a],
+    the expectation of the absolute value, and a sum over [Fin n] passes
+    through it. It is [f a] under [return a],
     the iterated expectation under a bind, and under a product the
     iterated expectation in either order (Fubini), since permuting the
     outcomes does not change it.
@@ -30,12 +31,13 @@
     Dependencies: Pmf, PmfFunctor; Combinatorics ListSum, ListSumMap,
     Permutation; Numbers Linarith; Reals Axioms, Ring, Order,
     Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations,
-    Orders, Ring, OrderedRing; HoTT Basics, Types, Spaces.List.
+    Orders, Ring, OrderedRing; HoTT Basics, Types, Spaces.List,
+    Spaces.Finite.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import Basics Types Spaces.List.Core Spaces.List.Theory.
+From HoTT Require Import Basics Types Spaces.List.Core Spaces.List.Theory Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing.
 From Quince.Combinatorics Require Import ListSum ListSumMap Permutation.
 From Quince.Numbers Require Import Linarith.
@@ -131,6 +133,15 @@ Section Laws.
 
   Lemma pmf_expect_zero : pmf_expect p (fun _ => 0) = 0.
   Proof. refine (pmf_expect_ext p _ _ (fun a => _) @ pmf_expect_scal 0 (fun _ => 0) @ _); ring_paths. Qed.
+
+  (** The expectation of a sum over [Fin n] is the sum of the expectations. *)
+  Lemma pmf_expect_sum_fin (n : nat) (f : Fin n -> A -> R)
+    : pmf_expect p (fun a => sum_fin n (fun j => f j a)) = sum_fin n (fun j => pmf_expect p (f j)).
+  Proof.
+    induction n as [| n IH].
+    - exact pmf_expect_zero.
+    - cbn. rewrite pmf_expect_plus, (IH (fun j => f (inl j))). reflexivity.
+  Qed.
 
   Lemma pmf_expect_opp (f : A -> R) : pmf_expect p (fun a => - f a) = - pmf_expect p f.
   Proof.

@@ -131,8 +131,8 @@ Section Scores.
   Lemma grad_sign (k : nat)
     : ((0 < Q k x a - V k x) -> 0 < g k x a) * ((Q k x a - V k x < 0) -> g k x a < 0).
   Proof.
-    pose proof (Rlt_le_trans _ _ _ hμ (visits_ge_start t reward acts ne γ hγ0 hγ1 μ hμ0
-                                         θ1 k x)) as hd.
+    pose proof (Rlt_le_trans _ _ _ hμ (visits_ge_start t acts ne γ hγ0 hγ1 μ (th k) hμ0
+                                         x)) as hd.
     pose proof (weight_pos k x a) as hp. unfold softmax_grad. split; intros h.
     - exact (Rmult_lt_0_compat _ _ hd (Rmult_lt_0_compat _ _ hp h)).
     - exact (mult_pos_neg _ _ _ hd hp h).

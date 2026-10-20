@@ -139,10 +139,6 @@ Section AlmostSure.
                                     (measurable_step_sign n))).
   Qed.
 
-  Lemma measurable_of_filtration (n : nat) (f : X -> R) (mf : @IsMeasurableMap X R (F n) _ f)
-    : IsMeasurableMap f.
-  Proof. intros V mV. exact (filtration_sub n _ (mf V mV)). Qed.
-
   Lemma abs_sign_mult (n : nat) (x : X) (y : R) : Rabs (y * step_sign n x) ≤ Rabs y.
   Proof.
     rewrite Rabs_mult. pose proof (clamp_abs (/ thr n * T n x)) as c.
@@ -152,7 +148,7 @@ Section AlmostSure.
   Global Instance islp_signed_noise (n : nat) : IsLp (pmeasure P) 2 (signed_noise n).
   Proof.
     exact (islp_two_dominated (pmeasure P) (signed_noise n) (Ys n)
-             (IsMeasurableMap0 := measurable_of_filtration (S n) _ (measurable_signed_noise n))
+             (IsMeasurableMap0 := measurable_of_filtration F (S n) _ (measurable_signed_noise n))
              (fun x => abs_sign_mult n x (Ys n x))).
   Qed.
 
@@ -164,7 +160,7 @@ Section AlmostSure.
     pose proof (measurable_real_mult (H1 := F n) _ _ (IsMeasurableMap0 := measurable_step_sign n)
                   (IsMeasurableMap1 := mg)) as mz.
     pose proof (islp_two_dominated (pmeasure P) (fun x => step_sign n x * g x) g
-                  (IsMeasurableMap0 := measurable_of_filtration n _ mz)
+                  (IsMeasurableMap0 := measurable_of_filtration F n _ mz)
                   (fun x => Rle_rewrite_l (ap Rabs (Rmult_comm _ _)) (abs_sign_mult n x (g x)))) as lz.
     refine (_ @ l2_inner_cond_exp_zero (pmeasure P) (F n) (filtration_sigma n) (filtration_sub n)
                   (Ys n) (fun x => step_sign n x * g x) mz (hce n)).

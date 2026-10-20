@@ -7,7 +7,8 @@
     derivative of [V_θ(μ)] along [u] ([grad_pairing]), as a discounted
     expectation is a sum over the states of the visits. With repeated
     listings an action's coordinate is counted once per listing, as in
-    the bandit of BanditAscent.
+    the bandit of BanditAscent. The visits to [x] are at least [μ(x)]
+    ([visits_ge_start]).
     Examples: with
     a single listed action at every state the gradient is 0; from the
     start weights [0] the objective, the visits and the gradient are 0.
@@ -122,6 +123,22 @@ Section Gradient.
   (** The discounted visits to [x] from [μ]. *)
   Definition softmax_visits (x : X) : R
     := fsum (fun s => μ s * Dθ s (fun y => if dec_paths x y then 1 else 0)).
+
+  (** The visits to [x] are at least its start weight. *)
+  Lemma visits_ge_start (hμ0 : forall s, 0 ≤ μ s) (x : X) : μ x ≤ softmax_visits x.
+  Proof.
+    unfold softmax_visits.
+    set (f := fun y => if dec_paths x y then 1 else 0).
+    assert (hf : forall y, 0 ≤ f y).
+    { intros y. unfold f. destruct (dec_paths x y); linarith. }
+    assert (hD : forall s, f s ≤ Dθ s f).
+    { intros s. exact (disc_expect_ge_start _ γ hγ0 hγ1 _ s f hf). }
+    refine (Rle_trans _ _ _ _ (fsum_term_le _ (fun s => Rmult_le_pos _ _ (hμ0 s)
+                                                 (Rle_trans _ _ _ (hf s) (hD s))) x)).
+    refine (Rle_trans _ _ _ _ (Rmult_le_compat_l _ _ _ (hμ0 x) (hD x))).
+    unfold f. destruct (dec_paths x x) as [_ | n]; [| destruct (n idpath)].
+    refine (Rle_rewrite_r _ (Rle_refl _)). ring_paths.
+  Qed.
 
   Definition softmax_grad (x : X) (a : A x) : R := softmax_visits x * (p x a * (Q x a - V x)).
 

@@ -53,7 +53,7 @@
 | ProbTheory/ConditionalExpectation (`NonNegCondexp_factor_out`, lines 6032-6075 read) | `theories/Measure/CondExpPosFactor.v` | 9121 | 216 | reproved [48] |
 | ProbTheory/VectorConditionalExpectation [49] | `theories/Measure/CondExpVector.v` | 739 | 183 | reproved [50] |
 | ProbTheory/VectorConditionalExpectation [51] | `theories/Measure/CondExpVectorLaws.v` | 739 | 230 | reproved [52] |
-| ProbTheory/Martingale [53] | `theories/Probability/Filtration.v` | 2185 | 136 | reproved (stopping times with values in `nat`, not `option nat`; the filtration a class over families of subsets) |
+| ProbTheory/Martingale [53] | `theories/Probability/Filtration.v` | 2185 | 142 | reproved (stopping times with values in `nat`, not `option nat`; the filtration a class over families of subsets) |
 | ProbTheory/Martingale [54] | `theories/Probability/Martingale.v` | 2185 | 223 | reproved [55] |
 | ProbTheory/Martingale [56] | `theories/Probability/StoppedProcess.v` | 3708 | 207 | reproved (transforms by the indicators of predictable sets only; the stopped process the transform by `{n < τ}`) |
 | ProbTheory/MartingaleStopped [57] | `theories/Probability/OptionalStopping.v` | 1523 | 133 | reproved [58] |

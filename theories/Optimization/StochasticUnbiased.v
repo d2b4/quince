@@ -79,10 +79,6 @@ Section Conditional.
 
   Context `{!IsConditionallyUnbiased}.
 
-  Lemma measurable_of_filtration (t : nat) (f : Om -> R) (mf : @IsMeasurableMap Om R (F t) _ f)
-    : IsMeasurableMap f.
-  Proof. intros V mV. exact (filtration_sub t _ (mf V mV)). Qed.
-
   (** A coordinate of a vector-valued map whose squared norm is integrable. *)
   Lemma integrable_coord (V : Om -> fvec (R := R) n) (i : Fin n) `{!IsMeasurableMap (fun w => V w i)}
     (hV : IsIntegrable mu (fun w => dot (V w) (V w)))
@@ -111,7 +107,7 @@ Section Conditional.
 
   Local Instance measurable_grad_coord (t : nat) (i : Fin n)
     : IsMeasurableMap (fun w => g (X t w) i)
-    := measurable_of_filtration t _ (sgd_adapted_grad t i).
+    := measurable_of_filtration F t _ (sgd_adapted_grad t i).
 
   Local Instance measurable_noise_coord (t : nat) (i : Fin n)
     : IsMeasurableMap (fun w => N t w i).
@@ -151,7 +147,7 @@ Section Conditional.
     (hV : IsIntegrable mu (fun w => dot (V w) (V w)))
     : expectation P (fun w => dot (N t w) (V w)) = 0.
   Proof.
-    pose proof (fun i => measurable_of_filtration t _ (mV i)) as mV'.
+    pose proof (fun i => measurable_of_filtration F t _ (mV i)) as mV'.
     unfold expectation, dot.
     rewrite (integral_sum_fin mu n (fun i w => N t w i * V w i)
                (fun i => integrable_coord_mult _ _ i hn hV (IsMeasurableMap1 := mV' i))).
