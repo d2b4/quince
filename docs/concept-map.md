@@ -501,5 +501,29 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 ## Known defects, in the order the process takes them
 
-None is open. The last of the section 15 review's findings were fixed
-on 2026-10-20.
+Open from the review of section 16 (2026-10-20), in the order the
+process takes them:
+
+1. The pointwise left module on functions into a ring is built three
+   times, with the same ten-line proof: `Algebra/FreeModule`'s `fvec`,
+   `Algebra/Matrix`'s `matrix` and `Tensor/TensorArray`'s
+   `tensor_array`, each with its own `plus`, `zero`, `neg`, `scalar`
+   and `IsLeftModule` instance. One construction keeps one proof of
+   the module laws; section 16's tensor calculus and automatic
+   differentiation rows will add more function spaces (Jacobians,
+   Hessians) beside these. Fix: the pointwise module on `X -> M` for
+   any type `X` and left module `M`, in `Algebra/` beside `Module`;
+   the three instances become it, keeping their names and statements.
+2. About 37 proofs of propositions in the section's files end in
+   `Defined`, against `docs/standards/proofs.md`: `Tensor/FreeModuleOn`'s
+   path lemmas and its group and module instances, `FormalSum`'s
+   `fs_scale_app`, and the `IsModuleHom`, `IsBilinear`,
+   `IsMultilinear`, `IsRing`, `IsRingHom`, `IsAlgebra`, `IsSubmodule`
+   and `IsLeftModule` instances of `Tensor/` and of `Algebra/Bilinear`
+   and `AlgebraOver`. Qed keeps unfolding from reaching proofs nothing
+   computes with; the tensor algebra (b) row builds on these files.
+   Fix: end them in `Qed`, keeping `Defined` where an Example or a
+   later proof reduces through one, as the measure fix did.
+3. Three of section 16's rows exceed about 500 characters (tensor
+   products (a) 596, tensors as arrays 552, the tensor algebra (a)
+   514). Fix: move the how-it-goes clauses into the files' headers.
