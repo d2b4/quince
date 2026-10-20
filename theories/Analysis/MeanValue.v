@@ -2,8 +2,9 @@
     function continuous on [a, b] and derivable inside, some point
     inside has derivative (f b - f a) / (b - a): Rolle's theorem applied
     to [f] minus the chord. A function whose derivative is non-negative
-    inside an interval increases on it, and one whose derivative is zero
-    is constant.
+    inside an interval increases on it, in particular one with a
+    derivative everywhere, and one whose derivative is zero is
+    constant.
 
     Original. The statements follow Rocq Stdlib's MVT.v
     ([MVT_cor1], [derive_increasing_interv], [null_derivative_loc]) with
@@ -83,6 +84,16 @@ Section MeanValue.
     { field_paths. exact (Rlt_Req_neq' _ pyx). }
     refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rplus_le_compat_r _ _ (f x) (Rle_rewrite_r e' h))));
       ring_paths.
+  Qed.
+
+  (** A function with a derivative everywhere, non-negative on [[a, b]],
+      increases on [[a, b]]. *)
+  Lemma increasing_of_deriv (f f' : R -> R) (hd : forall x, derivable_pt_lim f x (f' x))
+    (a b : R) (hn : forall x, a < x -> x < b -> 0 ≤ f' x) (hab : a ≤ b)
+    : f a ≤ f b.
+  Proof.
+    exact (derive_increasing_interv f a b (fun x _ _ => derivable_continuous_pt f x _ (hd x))
+             (fun x p q => (f' x; (hd x, hn x p q))) a b (Rle_refl a) (Rle_refl b) hab).
   Qed.
 
   Theorem null_derivative_loc (f : R -> R) (a b : R) (hc : continuous_on f a b)

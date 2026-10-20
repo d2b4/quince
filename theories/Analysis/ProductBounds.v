@@ -4,9 +4,8 @@
     [exp] of the sum when it converges. With [0 ≤ aₙ < 1] and [Σ aₙ]
     convergent, the products [∏ (1 - aₙ)] converge to a positive limit:
     from the index where [aₙ ≤ 1/2] the logarithms of the factors are
-    summable, and the products are the exponentials of their sums. The
-    tail of a convergent series converges. Example: a sum split after
-    two terms.
+    summable, and the products are the exponentials of their sums.
+    Example: the first bound at [0].
 
     Re-proved from FormalML QLearn/Dvoretzky ([xm1_exp],
     [part_prod_n_le_h], [part_prod_n_le], [Rmult_le_mult_1],
@@ -26,10 +25,9 @@
 
     Contents:
     1. The exponential below [1 - y]
-    2. Tails of series
-    3. Products of [1 + aₙ]
-    4. Products of [1 - aₙ]
-    5. Examples
+    2. Products of [1 + aₙ]
+    3. Products of [1 - aₙ]
+    4. Examples
 
     Layer: Analysis.
     Dependencies: InfiniteProduct, ProductLogSum, AbsoluteSeries,
@@ -73,38 +71,7 @@ Proof.
   pose proof (exp_le_inv _ _ v). apply Rabs_le; linarith.
 Qed.
 
-(** * 2. Tails of series *)
-
-(** The first [k + m] terms: the first [m], then [k] more from [m]. *)
-Lemma sum_range_split_tail (a : nat -> R) (k m : nat)
-  : sum_range a (k + m) = sum_range a m + sum_range (fun i => a (i + m)%nat) k.
-Proof.
-  induction k as [| k IH].
-  - change (sum_range a m = sum_range a m + 0). ring_paths.
-  - change (sum_range a (k + m) + a (k + m)%nat
-            = sum_range a m + (sum_range (fun i => a (i + m)%nat) k + a (k + m)%nat)).
-    rewrite IH. ring_paths.
-Qed.
-
-Lemma infinite_sum_tail (a : nat -> R) (l : R) (hs : infinite_sum a l) (N : nat)
-  : infinite_sum (fun k => a (k + N)%nat) (l - sum_range a N).
-Proof.
-  refine (Un_cv_ext (fun m => sum_f_R0 a (m + N) - sum_range a N) _ _ (fun m => _)
-            (CV_minus _ _ _ _ (Un_cv_shift _ _ N hs) (Un_cv_const _))).
-  change (sum_range a (S m + N) - sum_range a N = sum_range (fun k => a (k + N)%nat) (S m)).
-  rewrite sum_range_split_tail. ring_paths.
-Qed.
-
-(** Partial sums of non-negative terms are at most the sum. *)
-Lemma sum_range_le_lim (a : nat -> R) (h0 : forall k, 0 ≤ a k) (l : R) (hs : infinite_sum a l)
-  (n : nat)
-  : sum_range a n ≤ l.
-Proof.
-  refine (Un_cv_le (fun _ => sum_range a n) _ _ _ (Un_cv_const _) (Un_cv_shift _ _ n hs) (fun m => _)).
-  exact (sum_range_le_leq a h0 n (S (m + n)) (leq_succ_r (leq_add_l n m))).
-Qed.
-
-(** * 3. Products of [1 + aₙ] *)
+(** * 2. Products of [1 + aₙ] *)
 
 Lemma one_plus_le_exp (x : R) : 1 + x ≤ exp x.
 Proof. pose proof (exp_sub_lin_nonneg x). linarith. Qed.
@@ -122,7 +89,7 @@ Theorem prod_one_plus_bounded (a : nat -> R) (h0 : forall k, 0 ≤ a k) (l : R)
   : prod_range (fun k => 1 + a k) n ≤ exp l.
 Proof. exact (Rle_trans _ _ _ (prod_one_plus_le_exp a h0 n) (exp_le _ _ (sum_range_le_lim a h0 l hs n))). Qed.
 
-(** * 4. Products of [1 - aₙ] *)
+(** * 3. Products of [1 - aₙ] *)
 
 Section OneMinus.
   Context (a : nat -> R) (h0 : forall k, 0 ≤ a k) (h1 : forall k, a k < 1) (l : R)
@@ -156,8 +123,7 @@ Section OneMinus.
   Qed.
 End OneMinus.
 
-(** * 5. Examples *)
+(** * 4. Examples *)
 
-Example sum_range_split_tail_two (a : nat -> R)
-  : sum_range a (2 + 1) = sum_range a 1 + (a 1%nat + a 2%nat).
-Proof. rewrite sum_range_split_tail. cbn. ring_paths. Qed.
+(** [1 + x ≤ exp x] at [x = 0]. *)
+Example one_plus_le_exp_zero : 1 + 0 ≤ exp 0 := one_plus_le_exp 0.

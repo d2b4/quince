@@ -25,7 +25,7 @@
     3. Examples
 
     Layer: Analysis.
-    Dependencies: DermanSacks, ProductDivergent, Series, LimitOrder,
+    Dependencies: DermanSacks, ProductDivergent, PowLimit, Series, LimitOrder,
     LimitAlgebra, Sequences; Numbers Linarith; Reals Axioms, Ring,
     Order, Inequalities, Abs, AbsTriangle, Dist, MinMax; Hierarchy
     Operations, Notations, OrderedRing, RangeSum; HoTT Basics,
@@ -39,7 +39,7 @@ From Quince.Hierarchy Require Import Operations Notations OrderedRing RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Series ProductDivergent
-  DermanSacks.
+  DermanSacks PowLimit.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
@@ -101,14 +101,6 @@ Section Step.
 End Step.
 
 (** * 2. Along a path *)
-
-Lemma Un_cv_abs_0 (u : nat -> R) (h : Un_cv (fun n => Rabs (u n)) 0) : Un_cv u 0.
-Proof.
-  intros eps he. pose proof (h eps he) as w. strip_truncations. destruct w as [N hN].
-  apply tr. exists N. intros n hn. specialize (hN n hn). unfold Rdist in *.
-  assert (e1 : Rabs (u n) - 0 = Rabs (u n)) by ring_paths. assert (e2 : u n - 0 = u n) by ring_paths.
-  rewrite e1, Rabs_Rabsolu in hN. rewrite e2. exact hN.
-Qed.
 
 (** The recursion [xₙ₊₁ = tₙ + yₙ] along one path: with the noise [yₙ] eventually below
     thresholds [aₙ → 0] and the signed noise summable, [xₙ → 0]. *)

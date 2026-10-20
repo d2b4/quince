@@ -8,7 +8,7 @@
     Original.
 
     Layer: Analysis.
-    Dependencies: Analysis SquareSums, Sequences; Numbers Linarith; Reals
+    Dependencies: Analysis SquareSums, AbsoluteSeries, Sequences; Numbers Linarith; Reals
     Axioms, Ring, Order, Inequalities, Abs, AbsTriangle, Archimedean,
     Dist; Hierarchy Operations, Notations, Orders, Monoid, Ring,
     OrderedRing, RangeSum; HoTT Basics, Types, Truncations.Core,
@@ -20,7 +20,7 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring OrderedRing RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Archimedean Dist.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Sequences SquareSums.
+From Quince.Analysis Require Import Sequences SquareSums AbsoluteSeries.
 
 Local Open Scope hierarchy_scope.
 

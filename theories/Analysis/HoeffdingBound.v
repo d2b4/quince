@@ -12,10 +12,9 @@
     sign of [g''] is the textbook one.
 
     Contents:
-    1. Monotonicity on the whole line
-    2. The logarithm of the two-point moment generating function
-    3. Hoeffding's real inequality
-    4. The chord bound
+    1. The logarithm of the two-point moment generating function
+    2. Hoeffding's real inequality
+    3. The chord bound
 
     Layer: Analysis.
     Dependencies: Reals Axioms, Ring, Order, Inequalities; Numbers
@@ -39,25 +38,7 @@ Local Open Scope hierarchy_scope.
 Ltac hb_nonzero :=
   repeat split; apply Rlt_Req_neq'; repeat apply Rmult_lt_0_compat; exact Rlt_0_2.
 
-(** * 1. Monotonicity on the whole line *)
-
-Section Monotone.
-
-  Context `{ExcludedMiddle}.
-
-  (** A function with a derivative everywhere, non-negative on [[a, b]],
-      increases on [[a, b]]. *)
-  Lemma increasing_of_deriv (f f' : R -> R) (hd : forall x, derivable_pt_lim f x (f' x))
-    (a b : R) (hn : forall x, a < x -> x < b -> 0 ≤ f' x) (hab : a ≤ b)
-    : f a ≤ f b.
-  Proof.
-    exact (derive_increasing_interv f a b (fun x _ _ => derivable_continuous_pt f x _ (hd x))
-             (fun x p q => (f' x; (hd x, hn x p q))) a b (Rle_refl a) (Rle_refl b) hab).
-  Qed.
-
-End Monotone.
-
-(** * 2. The logarithm of the two-point moment generating function *)
+(** * 1. The logarithm of the two-point moment generating function *)
 
 Section TwoPoint.
 
@@ -146,7 +127,7 @@ Section TwoPoint.
 
 End TwoPoint.
 
-(** * 3. Hoeffding's real inequality *)
+(** * 2. Hoeffding's real inequality *)
 
 Section Inequality.
 
@@ -184,7 +165,7 @@ Section Inequality.
     rewrite eq1, eq2. exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (exp_pos _)) e).
   Qed.
 
-  (** * 4. The chord bound *)
+  (** * 3. The chord bound *)
 
   (** On [[a, b]], [exp (λ x)] lies below its chord. *)
   Lemma exp_chord (lam a b x : R) (hab : a < b) (ax : a ≤ x) (xb : x ≤ b)

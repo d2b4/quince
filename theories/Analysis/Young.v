@@ -43,15 +43,6 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. The exponential is convex *)
 
-Lemma exp_tangent (m x : R) : exp m * (1 + (x - m)) ≤ exp x.
-Proof.
-  assert (e : exp x = exp m * exp (x - m)).
-  { rewrite <- exp_plus. refine (ap exp _). ring_paths. }
-  rewrite e. apply Rmult_le_compat_l.
-  - exact (Rlt_le_incl _ _ (exp_pos m)).
-  - exact (exp_ineq1_le _).
-Qed.
-
 Lemma exp_convex (t u v : R) (h0 : 0 ≤ t) (h1 : t ≤ 1)
   : exp (t * u + (1 - t) * v) ≤ t * exp u + (1 - t) * exp v.
 Proof.

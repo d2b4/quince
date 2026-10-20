@@ -150,19 +150,14 @@ Section MDP.
       : ltv init = v.
     Proof. exact (infinite_sum_unique _ _ _ (ltv_spec init) h). Qed.
 
-    (** The tail of a convergent series, from its second term. *)
-    Lemma infinite_sum_tail (f : nat -> R) (l : R)
-      : infinite_sum f l -> infinite_sum (fun n => f (S n)) (l - f O).
-    Proof.
-      intros hf. pose proof (CV_minus _ _ _ _ (Un_cv_shift_S _ _ hf) (Un_cv_const (f O))) as h.
-      refine (Un_cv_ext _ _ _ _ h). intros n. cbn beta.
-      rewrite (decomp_sum f (S n) (leq_succ (leq_zero_l n))). cbn [nat_pred]. ring_paths.
-    Qed.
-
     Theorem ltv_corec (init : X)
       : ltv init = step_reward init + γ * pmf_expect (t init (σ init)) ltv.
     Proof.
-      pose proof (infinite_sum_tail _ _ (ltv_spec init)) as tail.
+      pose proof (infinite_sum_tail _ _ (ltv_spec init) 1) as tail1.
+      assert (tail : infinite_sum (fun n => pow γ (S n) * expt_reward init (S n))
+                       (ltv init - RangeSum.sum_range (fun n => pow γ n * expt_reward init n) 1)).
+      { refine (Un_cv_ext _ _ _ _ tail1). intros N. apply sum_eq. intros n _. cbn beta.
+        rewrite nat_add_1. reflexivity. }
       assert (shifted : infinite_sum (fun n => pow γ (S n) * expt_reward init (S n))
                           (γ * pmf_expect (t init (σ init)) ltv)).
       { refine (Un_cv_ext _ _ _ _ (infinite_sum_scal γ _ _
@@ -171,7 +166,8 @@ Section MDP.
         intros N. apply sum_eq. intros n _. cbn beta.
         rewrite expt_reward_succ, pmf_expect_scal, pow_S. ring_paths. }
       pose proof (infinite_sum_unique _ _ _ tail shifted) as e.
-      cbn beta in e. rewrite pow_0, expt_reward_0 in e.
+      change (ltv init - (0 + pow γ 0 * expt_reward init 0) = γ * pmf_expect (t init (σ init)) ltv) in e.
+      rewrite pow_0, expt_reward_0 in e.
       refine (_ @ ap (fun w => step_reward init + w) e). ring_paths.
     Qed.
 

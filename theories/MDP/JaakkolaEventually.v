@@ -32,7 +32,7 @@
     CondExpVector, CondExpPos, CondExpL2, L2Hilbert, LpSpace,
     LpIntegrable, AELimit, AlmostEverywhere, MeasurableReal, Measure,
     ExtendedSeries, ExtendedReal, Borel, MeasurableMap, SigmaAlgebra;
-    Analysis Sequences, ProductBounds, ProductDivergent; Numbers
+    Analysis Sequences, AbsoluteSeries, ProductDivergent; Numbers
     Linarith; Reals Axioms, Ring, Order, Inequalities, Abs, Dist;
     Hierarchy Operations, Notations, Orders, OrderedRing, RangeSum; HoTT
     Basics, Types, Truncations, ExcludedMiddle, Projective, Quotient,
@@ -46,7 +46,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Sequences ProductBounds ProductDivergent.
+From Quince.Analysis Require Import Sequences AbsoluteSeries ProductDivergent.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure
   MeasurableReal AlmostEverywhere AELimit LpIntegrable LpSpace L2Hilbert CondExpL2 CondExpPos CondExpVector
   UniformAE.

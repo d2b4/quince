@@ -1,7 +1,7 @@
 (** The exponential function as an axiomatic stub: a function R -> R
     with exp 0 = 1, exp (x + y) = exp x * exp y and 1 + x ≤ exp x.
-    Positivity, monotonicity, injectivity and exp (- x) = / exp x are
-    derived.
+    Positivity, monotonicity, injectivity, exp (- x) = / exp x and the
+    tangent line below exp are derived.
 
     Original. The axioms are the three textbook properties from which
     the rest follows; the lemma names follow Rocq Stdlib's Exp_prop.v
@@ -117,3 +117,16 @@ Proof.
   - exact (exp_le_inv x y (inr H)).
   - exact (exp_le_inv y x (inr H^)).
 Defined.
+
+(** * The tangent line *)
+
+(** The tangent of [exp] at [m] lies below it:
+    [exp x = exp m * exp (x - m)] and [1 + (x - m) ≤ exp (x - m)]. *)
+Lemma exp_tangent (m x : R) : exp m * (1 + (x - m)) ≤ exp x.
+Proof.
+  assert (e : exp x = exp m * exp (x - m)).
+  { rewrite <- exp_plus. refine (ap exp _). ring_paths. }
+  rewrite e. apply Rmult_le_compat_l.
+  - exact (Rlt_le_incl _ _ (exp_pos m)).
+  - exact (exp_ineq1_le _).
+Qed.

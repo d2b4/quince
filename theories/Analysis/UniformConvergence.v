@@ -80,11 +80,7 @@ Qed.
 
 Lemma sum_le_limit (g : nat -> R) (s : R) (hg0 : forall k, 0 ≤ g k) (hg : infinite_sum g s)
   (n : nat) : sum_f_R0 g n ≤ s.
-Proof.
-  refine (Un_cv_ge_const _ _ _ (Un_cv_shift _ _ n hg) (fun m => _)).
-  rewrite nat_add_comm, sum_f_R0_block.
-  exact (Rle_plus_nonneg _ _ (sum_range_Rnonneg _ m (fun i => hg0 _))).
-Qed.
+Proof. exact (sum_range_le_lim g hg0 s hg (S n)). Qed.
 
 (** Every tail of [sum f_k x] is bounded by the tail of [sum M]. *)
 Lemma tail_bound (fk : nat -> R -> R) (M : nat -> R) (Ms x fx : R) (hM : infinite_sum M Ms)

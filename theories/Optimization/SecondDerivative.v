@@ -187,19 +187,13 @@ Qed.
 
 (** * 5. The exponential *)
 
-(** The tangent of [exp] at [x] lies below it, from the stub axioms:
-    [exp y = exp x * exp (y - x)] and [1 + (y - x) ≤ exp (y - x)]. *)
-Lemma exp_tangent (x y : R) : exp x + exp x * (y - x) ≤ exp y.
-Proof.
-  refine (Rle_rewrite_l _ (Rle_rewrite_r _
-            (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (exp_pos x)) (exp_ineq1_le (y - x))))).
-  - ring_paths.
-  - refine ((exp_plus _ _)^ @ ap exp _). ring_paths.
-Qed.
-
-(** So [exp] is convex, without [ExcludedMiddle]. *)
+(** [exp] is convex, from its tangent lines ([Analysis/Exp]), without
+    [ExcludedMiddle]. *)
 Theorem convex_exp : IsConvexOn ⊤ exp.
-Proof. exact (convex_of_supported ⊤ convex_top exp exp (fun x y _ _ => exp_tangent x y)). Qed.
+Proof.
+  refine (convex_of_supported ⊤ convex_top exp exp (fun x y _ _ => Rle_rewrite_l _ (exp_tangent x y))).
+  ring_paths.
+Qed.
 
 (** The second-order condition gives the same, from [exp' = exp > 0]. *)
 Example convex_exp_second `{ExcludedMiddle} : IsConvexOn ⊤ exp

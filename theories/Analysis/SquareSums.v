@@ -1,7 +1,6 @@
 (** Squares and finite sums of reals, for the strong law of large
     numbers. Every [n] is [K² + d] with [d ≤ 2K], so lies between
-    consecutive squares. A finite sum splits at any index; its absolute
-    value is at most the sum of the absolute values; a sum of
+    consecutive squares. A finite sum splits at any index; a sum of
     non-negative terms grows with its length; a sum of terms at most [B]
     is at most [n B]; a sum over [m < a] is a sum over any longer range of
     the terms with [m < a]. The finite Cauchy-Schwarz bound
@@ -58,15 +57,6 @@ Proof.
     change (sum_range g (a + d) + g (a + d)%nat
             = sum_range g a + (sum_range (fun i => g (a + i)%nat) d + g (a + d)%nat)).
     rewrite IH. ring_paths.
-Qed.
-
-Lemma Rabs_sum_range_le (g : nat -> R) (n : nat)
-  : Rabs (sum_range g n) ≤ sum_range (fun i => Rabs (g i)) n.
-Proof.
-  induction n as [| n IH].
-  - change (Rabs 0 ≤ 0). rewrite Rabs_R0. exact (Rle_refl 0).
-  - change (Rabs (sum_range g n + g n) ≤ sum_range (fun i => Rabs (g i)) n + Rabs (g n)).
-    pose proof (Rabs_triang (sum_range g n) (g n)). linarith.
 Qed.
 
 Lemma sum_range_le_leq (g : nat -> R) (hg : forall i, 0 ≤ g i) (d n : nat) (hd : (d <= n)%nat)
