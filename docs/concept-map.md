@@ -546,4 +546,43 @@ Fixed on 2026-10-20, from the review of section 2: `for_all_app`,
 proved in both `Numbers/FourierMotzkin` and `MDP/Pmf`, is proved once
 in `Combinatorics/ListConcat` and used by both.
 
-None is open.
+Open, from the review of section 3 on 2026-10-20:
+
+1. **Monotonicity of maps between DCPOs restates monotonicity of maps
+   between partial orders.** `OrderTheory/ScottContinuous` defines
+   `is_monotone X Y f` as `forall x y, x ⊑ y -> f x ⊑ f y`, and
+   `OrderTheory/DepProductDCPO` the record `MonotoneMapDCPO` of a map
+   and that proof, beside `OrderTheory/MonotoneMaps`' `is_monotone_po`
+   and `MonotoneMap`. A DCPO's order is `dcpo_partial_order X`
+   (`OrderTheory/DCPOs`), and `is_monotone X Y f` is
+   `is_monotone_po (dcpo_partial_order X) (dcpo_partial_order Y) f`
+   by definition, so the identity, composition, pairing and injection
+   lemmas exist twice: `MonotoneMaps` proves them for partial orders,
+   and `BinarySumDCPO`, `SumDCPO`, `Pataraia` and `DepProductDCPO`
+   again for DCPOs (`inl_is_monotone`, `id_monotone_map`,
+   `comp_monotone_map`). Nine files use `is_monotone`, one
+   `MonotoneMapDCPO`. Fixing it leaves one notion and one proof of each
+   closure property, and lets a monotone map of DCPOs be used where
+   `MonotoneMapOrder` expects one of partial orders. Fix in one batch:
+   define `is_monotone` as `is_monotone_po` at `dcpo_partial_order` and
+   `MonotoneMapDCPO` as `MonotoneMap` there, keeping both names and
+   every statement, and replace the DCPO copies of the closure lemmas
+   by the `MonotoneMaps` ones at `dcpo_partial_order`.
+
+2. **Upper bounds of a family are defined in both `OrderTheory/DCPOs`
+   and `Hierarchy/CompleteLattice`.** `DCPOs`' `is_upperbound R D x`,
+   `forall i, R (D i) x`, is `CompleteLattice`'s `is_upper_bound D x`
+   at `Le := R`, by definition; `is_least_upperbound` pairs it with
+   leastness, as `sup_upper_bound` and `sup_least` do for a complete
+   lattice's `sup`. `OrderTheory/HPropDCPO` then defines
+   `hprop_exists D`, `merely {i & D i}`, beside `sup_hprop`, which is
+   the same proposition, and proves it a least upper bound again. No
+   file says that the `sup` of a complete lattice is a least upper bound
+   in `DCPOs`' sense, so a complete lattice does not yet give a DCPO.
+   Fourteen files use `is_least_upperbound`, one `is_upperbound`.
+   Fixing it leaves one notion of upper bound and makes every complete
+   lattice, `HProp` first, a DCPO without a second proof. Fix in one
+   batch: define `is_upperbound` as `is_upper_bound` at `Le := R`, keep
+   `is_least_upperbound` and its statements, prove that `sup` of a
+   complete lattice is a least upper bound for its order, and define
+   `hprop_exists` as `sup` at `HProp`.
