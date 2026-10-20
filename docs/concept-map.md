@@ -546,30 +546,19 @@ Fixed on 2026-10-20, from the review of section 2: `for_all_app`,
 proved in both `Numbers/FourierMotzkin` and `MDP/Pmf`, is proved once
 in `Combinatorics/ListConcat` and used by both.
 
+Fixed on 2026-10-20, from the review of section 3: monotonicity of
+maps between DCPOs. `OrderTheory/ScottContinuous`'s `is_monotone` is
+`MonotoneMaps`' `is_monotone_po` at `dcpo_partial_order`, and
+`DepProductDCPO`'s `MonotoneMapDCPO` is `MonotoneMap` there, with its
+constructor and projections kept by name; `Pataraia`'s copies of
+`id_monotone_map` and `comp_monotone_map` are `MonotoneMaps`' at
+`dcpo_partial_order X`. Every other statement is unchanged. The
+injections of sums of DCPOs (`inl_is_monotone`, `sigma_in_is_monotone`)
+have no partial-order counterpart and stay.
+
 Open, from the review of section 3 on 2026-10-20:
 
-1. **Monotonicity of maps between DCPOs restates monotonicity of maps
-   between partial orders.** `OrderTheory/ScottContinuous` defines
-   `is_monotone X Y f` as `forall x y, x ⊑ y -> f x ⊑ f y`, and
-   `OrderTheory/DepProductDCPO` the record `MonotoneMapDCPO` of a map
-   and that proof, beside `OrderTheory/MonotoneMaps`' `is_monotone_po`
-   and `MonotoneMap`. A DCPO's order is `dcpo_partial_order X`
-   (`OrderTheory/DCPOs`), and `is_monotone X Y f` is
-   `is_monotone_po (dcpo_partial_order X) (dcpo_partial_order Y) f`
-   by definition, so the identity, composition, pairing and injection
-   lemmas exist twice: `MonotoneMaps` proves them for partial orders,
-   and `BinarySumDCPO`, `SumDCPO`, `Pataraia` and `DepProductDCPO`
-   again for DCPOs (`inl_is_monotone`, `id_monotone_map`,
-   `comp_monotone_map`). Nine files use `is_monotone`, one
-   `MonotoneMapDCPO`. Fixing it leaves one notion and one proof of each
-   closure property, and lets a monotone map of DCPOs be used where
-   `MonotoneMapOrder` expects one of partial orders. Fix in one batch:
-   define `is_monotone` as `is_monotone_po` at `dcpo_partial_order` and
-   `MonotoneMapDCPO` as `MonotoneMap` there, keeping both names and
-   every statement, and replace the DCPO copies of the closure lemmas
-   by the `MonotoneMaps` ones at `dcpo_partial_order`.
-
-2. **Upper bounds of a family are defined in both `OrderTheory/DCPOs`
+1. **Upper bounds of a family are defined in both `OrderTheory/DCPOs`
    and `Hierarchy/CompleteLattice`.** `DCPOs`' `is_upperbound R D x`,
    `forall i, R (D i) x`, is `CompleteLattice`'s `is_upper_bound D x`
    at `Le := R`, by definition; `is_least_upperbound` pairs it with

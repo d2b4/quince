@@ -10,28 +10,34 @@
     Scott topology and apartness, which are not ported.
 
     Contents:
-    1. Monotone maps [is_monotone]
+    1. Monotone maps [is_monotone], the monotone maps of
+       [MonotoneMaps] between the underlying partial orders
     2. Scott continuity [is_scott_continuous], strict variant for
        pointed DCPOs
     3. Accessors
     4. Identity, composition, and constant maps
 
     Layer: OrderTheory.
-    Dependencies: DirectedSets, DCPOs, HoTT Basics, Types,
+    Dependencies: DirectedSets, DCPOs, MonotoneMaps, HoTT Basics, Types,
     Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.OrderTheory Require Import DirectedSets DCPOs.
+From Quince.OrderTheory Require Import DirectedSets DCPOs MonotoneMaps.
 
 Local Open Scope dcpo_scope.
 
 (** * 1. Monotone maps *)
 
+(** A map between DCPOs is monotone when it is monotone between their
+    partial orders: [forall x y, x ⊑ y -> f x ⊑ f y]. *)
 Definition is_monotone `{Funext} {X Y : DCPO} (f : X -> Y) : Type :=
-  forall x y : X, x ⊑ y -> f x ⊑ f y.
+  is_monotone_po (dcpo_partial_order X) (dcpo_partial_order Y) f.
+
+Example is_monotone_unfold `{Funext} {X Y : DCPO} (f : X -> Y)
+  : is_monotone f = (forall x y : X, x ⊑ y -> f x ⊑ f y) := idpath.
 
 Global Instance ishprop_is_monotone `{Funext} {X Y : DCPO} (f : X -> Y)
   : IsHProp (is_monotone f).

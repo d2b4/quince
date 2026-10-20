@@ -7,7 +7,9 @@
     Translated from UniMath.OrderTheory.DCPOs.FixpointTheorems.Pataraia
     (Niels van der Weide) into the Coq-HoTT foundation.  Monotone maps
     are elements of the DCPO [monotone_map_dcpo] of DepProductDCPO.v,
-    accessed through [mm_fun] and [mm_monotone].
+    accessed through [mm_fun] and [mm_monotone]; the identity and
+    composites are [MonotoneMaps]' [id_monotone_map] and
+    [comp_monotone_map] at the underlying partial orders.
 
     Contents:
     1. Progressive maps [is_progressive], [ProgressiveMap]
@@ -17,15 +19,16 @@
     5. Pataraia's theorem [is_fixpoint_pataraia_fixpoint]
 
     Layer: OrderTheory.
-    Dependencies: Preorders, DirectedSets, DCPOs, ScottContinuous,
-    SubDCPO, DepProductDCPO, HoTT Basics, Types, Truncations.
+    Dependencies: Preorders, DirectedSets, DCPOs, MonotoneMaps,
+    ScottContinuous, SubDCPO, DepProductDCPO, HoTT Basics, Types,
+    Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.OrderTheory Require Import
-  Preorders DirectedSets DCPOs ScottContinuous SubDCPO DepProductDCPO.
+  Preorders DirectedSets DCPOs MonotoneMaps ScottContinuous SubDCPO DepProductDCPO.
 
 Local Open Scope dcpo_scope.
 
@@ -57,18 +60,11 @@ Section Progressive.
 
   (** * 2. Examples of progressive maps *)
 
-  Definition id_monotone_map : monotone_map_dcpo X X :=
-    Build_MonotoneMapDCPO idmap (fun x y p => p).
-
   Definition id_progressive_map : ProgressiveMap X :=
-    Build_ProgressiveMap id_monotone_map (fun x => reflexivity x).
+    Build_ProgressiveMap (id_monotone_map (dcpo_partial_order X)) (fun x => reflexivity x).
 
   Example id_progressive_map_fun (x : X) : mm_fun (pm_map id_progressive_map) x = x
     := idpath.
-
-  Definition comp_monotone_map (f g : monotone_map_dcpo X X) : monotone_map_dcpo X X :=
-    Build_MonotoneMapDCPO (fun x => mm_fun g (mm_fun f x))
-      (fun x y p => mm_monotone g _ _ (mm_monotone f _ _ p)).
 
   Definition comp_progressive_map (f g : ProgressiveMap X) : ProgressiveMap X :=
     Build_ProgressiveMap (comp_monotone_map (pm_map f) (pm_map g))

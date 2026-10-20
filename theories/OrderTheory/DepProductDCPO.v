@@ -12,19 +12,20 @@
     2. The product DCPO [depfun_dcpo] and its universal property
     3. The pointed version [depfun_pdcpo]
     4. Function DCPOs [funset_dcpo] and the subtype DCPO
-    5. Monotone maps [MonotoneMapDCPO] and their DCPO [monotone_map_dcpo]
+    5. Monotone maps [MonotoneMapDCPO], the [MonotoneMap]s of the
+       underlying partial orders, and their DCPO [monotone_map_dcpo]
 
     Layer: OrderTheory.
-    Dependencies: Preorders, DirectedSets, DCPOs, ScottContinuous,
-    ScottContinuousMaps, SubDCPO, HPropDCPO, HoTT Basics, Types,
-    Truncations.
+    Dependencies: Preorders, DirectedSets, DCPOs, MonotoneMaps,
+    ScottContinuous, ScottContinuousMaps, SubDCPO, HPropDCPO, HoTT Basics,
+    Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.OrderTheory Require Import
-  Preorders DirectedSets DCPOs ScottContinuous ScottContinuousMaps SubDCPO
+  Preorders DirectedSets DCPOs MonotoneMaps ScottContinuous ScottContinuousMaps SubDCPO
   HPropDCPO.
 
 Local Open Scope dcpo_scope.
@@ -158,18 +159,20 @@ Definition subtype_pdcpo `{Univalence} (A : Type) : PointedDCPO :=
 
 (** * 5. The DCPO of monotone maps *)
 
-(** A monotone map between DCPOs as a record with named projections;
-    the DCPO structure on it is the sub-DCPO of the function space,
-    transported along the equivalence with the record (standards:
+(** A monotone map between DCPOs is a monotone map between their
+    partial orders, a [MonotoneMap] of [MonotoneMaps]; [MonotoneMapDCPO],
+    its constructor and its projections [mm_fun] and [mm_monotone] name
+    it at DCPOs. The DCPO structure on it is the sub-DCPO of the function
+    space, transported along the equivalence with the record (standards:
     hierarchy.md, "Sigma types are not packaging"). *)
-Record MonotoneMapDCPO `{Funext} (X Y : DCPO) := {
-  mm_fun :> X -> Y ;
-  mm_monotone : is_monotone mm_fun
-}.
+Notation MonotoneMapDCPO X Y := (MonotoneMap (dcpo_partial_order X) (dcpo_partial_order Y)).
 
-Arguments Build_MonotoneMapDCPO {_ X Y} _ _.
-Arguments mm_fun {_ X Y} _ _.
-Arguments mm_monotone {_ X Y} _.
+Definition Build_MonotoneMapDCPO `{Funext} {X Y : DCPO} (f : X -> Y) (Hf : is_monotone f)
+  : MonotoneMapDCPO X Y
+  := Build_MonotoneMap f Hf.
+
+Notation mm_fun := monotone_map_fun (only parsing).
+Notation mm_monotone := monotone_map_monotone (only parsing).
 
 Example mm_fun_build `{Funext} {X Y : DCPO} (f : X -> Y) (Hf : is_monotone f) (x : X)
   : mm_fun (Build_MonotoneMapDCPO f Hf) x = f x
