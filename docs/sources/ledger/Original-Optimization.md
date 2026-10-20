@@ -49,6 +49,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/MDP/PerformanceDifference.v` | 180 | original over `MDP/BellmanResidual` and `QValues` [41] |
 | `theories/MDP/EmpiricalPmf.v` | 75 | original over `MDP/Pmf` and `PmfExpectation` [42] |
 | `theories/MDP/SampleComplexity.v` | 240 | original over `MDP/PerformanceDifference`, `Probability/Hoeffding` and `FiniteUnion` [43] |
+| `theories/MDP/StochasticPolicy.v` | 192 | original over `MDP/Mdp`, `BellmanPolicy` and `BellmanOptimal` [44] |
+| `theories/MDP/PolicyGradient.v` | 191 | original over `MDP/StochasticPolicy`, `BellmanResidual` and `PerformanceDifference` [45] |
+| `theories/MDP/SoftmaxPolicy.v` | 201 | original over `MDP/PolicyGradient` and `Analysis/ExpDerivative`, `LnDerivative` [46] |
 
 Notes:
 
@@ -95,3 +98,6 @@ Notes:
 41. (the performance difference lemma and the simulation lemma with the bound `ε ρ / (1 - γ)²`, the reward depending on the next state; 2026-10-20; following Kakade and Langford (2002), lemma 6.1, and Agarwal, Jiang, Kakade and Sun, chapters 1 and 2, nothing copied)
 42. (the empirical mass function of `n + 1` samples, its expectation the sample mean; 2026-10-20; nothing copied)
 43. (the plug-in model of a generative model for one decision rule: a bad event of probability at most `|X| · 2 exp(-N τ² / (2 B²))`, off which the plug-in value is `τ / (1 - γ)`-accurate; 2026-10-20; following Agarwal, Jiang, Kakade and Sun, chapter 2, nothing copied)
+44. (policies as weights on a listed support of actions, a mass function on them; the policy's one-action MDP paid its expected reward; `V(x) = Σ_a π(a | x) Q(x, a)`; 2026-10-20; following Sutton, McAllester, Singh and Mansour (2000), nothing copied)
+45. (for weights differentiable in `u`, `d/du V_u(s) = Σ γⁿ E_{Pⁿ_u(s)} Σ_a π'(a | x) Q_u(x, a)`, by BellmanResidual's identity and the simulation lemma for continuity; 2026-10-20; following Sutton, McAllester, Singh and Mansour (2000), theorem 1, nothing copied)
+46. (softmax weights on a nonempty support, their derivative along `θ + v d` through `1 / Z = exp (- ln Z)`, and the policy gradient in advantage form; 2026-10-20; following Agarwal, Kakade, Lee and Mahajan (2021) and Mei et al. (2020), nothing copied)

@@ -133,3 +133,10 @@ maintain status columns.
   it without importing and names `FiniteMeasure.measure_nonneg`. A
   `0 ≤ P U` lemma in `Probability/ProbabilityMeasure` would remove the
   qualified name.
+- 2026-10-20: Sample complexity (b), the minimax bound of Azar, Munos
+  and Kappen, is blocked on Bernstein's inequality, which section 6's
+  concentration rows do not have (Hoeffding gives only the
+  `1 / (1 - γ)²`-worse bound of (a)), and on the total-variance lemma
+  for the variance of the discounted return. A concentration row for
+  Bernstein's inequality, through the sub-exponential moment bound,
+  would unblock it.
