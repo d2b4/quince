@@ -87,6 +87,7 @@ Section AbelianPullback.
 
   Theorem ispullback_pb : IsPullback f g pb_pr1 pb_pr2.
   Proof.
+    split; [exact pb_comm |].
     intros d h k p.
     assert (v : cat_comp (ds_pair (S a b) h k) pb_diff = zero_arrow Z d c).
     { unfold pb_diff. rewrite ds_pair_copair, comp_neg_l, p, zero_arrow_unit. exact (group_inv_r _). }

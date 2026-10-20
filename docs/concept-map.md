@@ -729,23 +729,16 @@ unchanged.
 
 None is open from the review of section 6.
 
+Fixed on 2026-10-20, from the review of section 7: equalizers and
+pullbacks that need not commute. `Categories/Equalizer`'s
+`IsEqualizer f g e` is the pair of `e · f = e · g` and the universal
+property, and `IsPullback f g p1 p2` the pair of `p1 · f = p2 · g` and
+its universal property, as `Kernel`'s `IsKernel` is; the two `hset`
+lemmas and `AbelianPullback`'s `ispullback_pb` prove the equation.
+
 Open from the review of section 7 (2026-10-20), in the order the
 process takes them:
 
-1. Equalizers and pullbacks that need not commute.
-   `Categories/Equalizer`'s `IsEqualizer f g e` asks only that every `h`
-   with `h · f = h · g` factor uniquely through `e`, not that
-   `e · f = e · g`, and `IsPullback f g p1 p2` likewise omits
-   `p1 · f = p2 · g`; UniMath's `isEqualizer` and `isPullback` take the
-   commuting square as an argument. So in sets the identity of the
-   one-point set is an "equalizer" of the two distinct points of `Bool`
-   (only the empty set maps into where they agree), and nothing about
-   an equalizer can be proved from the definition. The header promises
-   `e f = e g`. The only use outside the file is
-   `AbelianPullback`'s `ispullback_pb`, which has `pb_comm` at hand.
-   Fix: make each a pair of the commuting equation and the universal
-   property, as `Kernel`'s `IsKernel` is, and give the two `hset`
-   lemmas and `ispullback_pb` their first components.
 2. Duals proved twice where the opposite gives them by definition.
    `IsInitial i` is `IsTerminal (C := opposite C) i`, `IsEpi f` is
    `IsMonic (C := opposite C) f` (`MonicEpi`'s `ismonic_opposite` states

@@ -32,8 +32,9 @@ From Quince.Categories Require Import Category.
 (** * 1. Equalizers *)
 
 Definition IsEqualizer {C : PreCategory} {a b E : C} (f g : hom a b) (e : hom E a) : Type
-  := forall (c : C) (h : hom c a), cat_comp h f = cat_comp h g
-     -> Contr {k : hom c E & cat_comp k e = h}.
+  := (cat_comp e f = cat_comp e g)
+     * (forall (c : C) (h : hom c a), cat_comp h f = cat_comp h g
+          -> Contr {k : hom c E & cat_comp k e = h}).
 
 Global Instance ishprop_isequalizer `{Funext} {C : PreCategory} {a b E : C}
   (f g : hom a b) (e : hom E a) : IsHProp (IsEqualizer f g e).
@@ -43,8 +44,9 @@ Proof. unfold IsEqualizer. exact _. Defined.
 
 Definition IsPullback {C : PreCategory} {a b c P : C} (f : hom a c) (g : hom b c)
   (p1 : hom P a) (p2 : hom P b) : Type
-  := forall (d : C) (h : hom d a) (k : hom d b), cat_comp h f = cat_comp k g
-     -> Contr {u : hom d P & prod (cat_comp u p1 = h) (cat_comp u p2 = k)}.
+  := (cat_comp p1 f = cat_comp p2 g)
+     * (forall (d : C) (h : hom d a) (k : hom d b), cat_comp h f = cat_comp k g
+          -> Contr {u : hom d P & prod (cat_comp u p1 = h) (cat_comp u p2 = k)}).
 
 Global Instance ishprop_ispullback `{Funext} {C : PreCategory} {a b c P : C}
   (f : hom a c) (g : hom b c) (p1 : hom P a) (p2 : hom P b) : IsHProp (IsPullback f g p1 p2).
@@ -61,6 +63,7 @@ Section Sets.
   Lemma isequalizer_hset {A B : HSet} (f g : A -> B)
     : IsEqualizer (C := hset_precategory) (E := equalizer_hset f g) f g pr1.
   Proof.
+    split; [apply path_forall; intros [x q]; exact q |].
     intros c h p. change (f o h = g o h) in p.
     snapply Build_Contr.
     - exists (fun y => (h y; ap10 p y)). reflexivity.
@@ -75,6 +78,7 @@ Section Sets.
     : IsPullback (C := hset_precategory) (P := pullback_hset f g) f g
         (fun xy => fst xy.1) (fun xy => snd xy.1).
   Proof.
+    split; [apply path_forall; intros [xy q]; exact q |].
     intros d h k p. change (f o h = g o k) in p.
     snapply Build_Contr.
     - exists (fun y => ((h y, k y); ap10 p y)). exact (idpath, idpath).
