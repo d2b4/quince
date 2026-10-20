@@ -14,8 +14,8 @@
     Layer: NumberTheory.
     Dependencies: IntAbs, IntDivides, IntGcd, IntBezout, PrimeDivides,
     IntMod, IntModUnits, IntModFinite; Combinatorics ListSum, Counting;
-    Algebra IdealGenerated; Numbers Nat, Int; Hierarchy Operations,
-    Notations; HoTT Basics, Types, Spaces.Nat, Spaces.Int,
+    Algebra IdealGenerated, RingUnits; Numbers Nat, Int; Hierarchy
+    Operations, Notations; HoTT Basics, Types, Spaces.Nat, Spaces.Int,
     Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
@@ -25,7 +25,7 @@ From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Nat.Division Spaces
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Combinatorics Require Import ListSum Counting.
 From Quince.Numbers Require Import Nat Int.
-From Quince.Algebra Require Import IdealGenerated.
+From Quince.Algebra Require Import IdealGenerated RingUnits.
 From Quince.NumberTheory Require Import IntAbs IntDivides IntGcd IntBezout PrimeDivides IntMod
   IntModUnits IntModFinite.
 

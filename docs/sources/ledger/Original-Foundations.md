@@ -88,15 +88,15 @@ Their history is in `Original.md`; the conventions are in
 | `theories/NumberTheory/InfinitePrimes.v` | 47 | original [56] |
 | `theories/NumberTheory/PrimeFactorization.v` | 81 | original (the kernel's existence of factorisations over `list_prod`, uniqueness up to `Permutation`, axiom-free) |
 | `theories/NumberTheory/IntMod.v` | 165 | original [57] |
-| `theories/NumberTheory/IntModUnits.v` | 73 | original (units of `zmod n` are the classes coprime to `n`; shape from Mathlib `ZMod.isUnit_iff_coprime`) |
+| `theories/NumberTheory/IntModUnits.v` | 62 | original (units of `zmod n` are the classes coprime to `n`; shape from Mathlib `ZMod.isUnit_iff_coprime`) |
 | `theories/NumberTheory/IntModField.v` | 101 | original [58] |
 | `theories/NumberTheory/IntResidue.v` | 110 | original (least residues, computing; statement list from Stdlib `Z.mod_pos_bound`, `Z.mod_unique`) |
-| `theories/NumberTheory/IntModFinite.v` | 107 | original [59] |
+| `theories/NumberTheory/IntModFinite.v` | 99 | original [59] |
 | `theories/NumberTheory/Totient.v` | 102 | original [60] |
-| `theories/NumberTheory/Euler.v` | 116 | original [61] |
+| `theories/NumberTheory/Euler.v` | 80 | original [61] |
 | `theories/Combinatorics/ListNoDup.v` | 72 | original (lists without repetition; statement list from Stdlib `NoDup`, `Permutation_NoDup`) |
 | `theories/NumberTheory/WilsonResidues.v` | 124 | original [62] |
-| `theories/NumberTheory/Wilson.v` | 172 | original [63] |
+| `theories/NumberTheory/Wilson.v` | 173 | original [63] |
 | `theories/NumberTheory/IntCRT.v` | 94 | original, section 9's `ChineseRemainder` specialised [64] |
 | `theories/NumberTheory/IntModCRT.v` | 105 | original [65] |
 | `theories/Combinatorics/FinInjective.v` | 147 | original over the kernel's `fin_transpose_last_with` and `unfunctor_sum_l`; statement shape from [66] |
@@ -164,7 +164,7 @@ Notes:
 58. (inverses by Bézout, well defined on classes; a decidable field for a prime modulus, a field under Funext for the apartness `x <> y`; inverses compute)
 59. (`zmod n` equivalent to `Fin n` by residues, its cardinality by computation, its units finite; statement list from Mathlib `ZMod.card`)
 60. (the totient by counting, computing, and the count of units; statement list from Mathlib `Nat.totient`, `ZMod.card_units_eq_totient`, `Nat.totient_prime`)
-61. (the group of units of `zmod n`; Euler's and Fermat's theorems; statement list from Mathlib `ZMod.pow_totient`, `ZMod.pow_card_sub_one_eq_one`)
+61. (powers of classes; through `Algebra/RingUnits`' group of units, Euler's and Fermat's theorems; statement list from Mathlib `ZMod.pow_totient`, `ZMod.pow_card_sub_one_eq_one`)
 62. (the classes of `m, ..., 1` as a list without repetition of the nonzero classes, with product the class of `m!`; the product computes)
 63. (Wilson's theorem through the inverse pairs, the square roots of one by Euclid's lemma; statement from Mathlib `ZMod.wilsons_lemma`)
 64. (the solution the Bézout combination, unique, computing; statement list from Stdlib `ZArith.Znumtheory`, Mathlib `Int.chineseRemainder`)

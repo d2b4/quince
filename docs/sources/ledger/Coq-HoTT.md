@@ -73,7 +73,7 @@
 | HoTT.Algebra.Rings.QuotientRing | `theories/Algebra/RingFirstIsomorphism.v` | 184 | 81 | reproved (injectivity of the induced map and the surjective case, not the isomorphism onto the image subring) |
 | HoTT.Algebra.Rings.Ring | `theories/Algebra/ProductRing.v` | 913 | 93 | reproved [51] |
 | HoTT.Algebra.Rings.ChineseRemainder | `theories/Algebra/ChineseRemainder.v` | 153 | 145 | reproved [52] |
-| HoTT.Algebra.Rings.Localization (the operation instances) | `theories/Algebra/Localization.v` | 548 | 155 | reproved [53] |
+| HoTT.Algebra.Rings.Localization (the operation instances) | `theories/Algebra/Localization.v` | 548 | 150 | reproved [53] |
 | HoTT.Algebra.Rings.Localization (with `rng_localization_ind`) | `theories/Algebra/LocalizationRing.v` | 548 | 99 | reproved (every ring law by `cring_paths` on representatives; invertibility as an explicit inverse `1 / s`) |
 | HoTT.Algebra.Rings.Localization | `theories/Algebra/LocalizationRec.v` | 548 | 118 | reproved [54] |
 | HoTT.Algebra.Rings.Module | `theories/Algebra/Module.v` | 718 | 105 | reproved [55] |

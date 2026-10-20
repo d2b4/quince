@@ -1,7 +1,7 @@
 (** For a positive natural [n], the integers modulo [n] are finite with
     [n] elements: the residues [0, ..., n - 1] represent the classes, so
     [zmod n] is equivalent to the kernel's [FinNat n] and to [Fin n]. Being
-    a unit is a proposition, decidable through the representative, so
+    a unit (RingUnits.v) is decidable through the representative, so
     the units of [zmod n] form a finite type.
 
     Original, with Mathlib [ZMod.card] and [ZMod.fintype] as the
@@ -15,10 +15,10 @@
 
     Layer: NumberTheory.
     Dependencies: IntResidue, IntMod, IntModUnits; Algebra QuotientGroup,
-    IdealGenerated, QuotientRing, Divisibility, CRingTactic; Numbers Int;
-    Hierarchy Operations, Notations, Monoid, Ring; HoTT Basics, Types,
-    Truncations, Colimits.Quotient, Spaces.Nat, Spaces.Int,
-    Spaces.Finite.
+    IdealGenerated, QuotientRing, Divisibility, CRingTactic, RingUnits;
+    Numbers Int; Hierarchy Operations, Notations, Monoid, Ring; HoTT
+    Basics, Types, Truncations, Colimits.Quotient, Spaces.Nat,
+    Spaces.Int, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -27,7 +27,7 @@ From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
 From Quince.Numbers Require Import Int.
 From Quince.Algebra Require Import QuotientGroup IdealGenerated QuotientRing Divisibility
-  CRingTactic.
+  CRingTactic RingUnits.
 From Quince.NumberTheory Require Import IntResidue IntMod IntModUnits.
 
 Local Open Scope hierarchy_scope.
@@ -84,21 +84,13 @@ Section Finite.
 
   (** * 3. Units *)
 
-  Definition zmod_unit (q : zmod N) : Type := {u : zmod N & u * q = 1}.
-
-  Global Instance ishprop_zmod_unit (q : zmod N) : IsHProp (zmod_unit q).
+  Definition decidable_zmod_unit (q : zmod N) : Decidable (ring_unit q).
   Proof.
-    apply hprop_allpath. intros [u p] [v p']. apply path_sigma_hprop.
-    exact (cring_inverse_unique q u v p p').
-  Qed.
-
-  Definition decidable_zmod_unit (q : zmod N) : Decidable (zmod_unit q).
-  Proof.
-    refine (transport (fun r => Decidable (zmod_unit r)) (zmod_of_residue q) _).
+    refine (transport (fun r => Decidable (ring_unit r)) (zmod_of_residue q) _).
     exact (decidable_iff (snd (zmod_unit_iff_coprime N _), fst (zmod_unit_iff_coprime N _)) _).
   Defined.
 
-  Definition zmod_units : Type := {q : zmod N & zmod_unit q}.
+  Definition zmod_units : Type := ring_units (A := zmod N).
 
   Definition finite_zmod_units : Finite zmod_units
     := @finite_sigma _ _ finite_zmod

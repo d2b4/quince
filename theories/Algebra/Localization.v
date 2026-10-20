@@ -1,7 +1,7 @@
 (** Fractions over a multiplicative subset. A multiplicative subset of
     a commutative ring contains one and is closed under products; the
-    units are an example. A fraction is a numerator with a denominator
-    in the subset, and two fractions [a / s] and [b / t] are identified
+    units of RingUnits.v are an example. A fraction is a numerator with
+    a denominator in the subset, and two fractions [a / s] and [b / t] are identified
     when [x a t = x b s] for some [x] in the subset, the factor [x]
     making the relation work without cancellation. Sums, products and
     negatives of fractions are given by the usual formulas, and each
@@ -23,15 +23,15 @@
     3. The operations on fractions
 
     Layer: Algebra.
-    Dependencies: CRingNormal, CRingTactic; Hierarchy Operations,
-    Notations, Monoid, Ring; HoTT Basics, Types, Colimits.Quotient.
+    Dependencies: CRingNormal, CRingTactic, RingUnits; Hierarchy
+    Operations, Notations, Monoid, Ring; HoTT Basics, Types, Colimits.Quotient.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Colimits.Quotient.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
-From Quince.Algebra Require Import CRingNormal CRingTactic.
+From Quince.Algebra Require Import CRingNormal CRingTactic RingUnits.
 
 Local Open Scope hierarchy_scope.
 
@@ -45,13 +45,8 @@ Arguments multiplicative_one {A _ _} S {_}.
 Arguments multiplicative_mult {A _ _} S {_} x y _ _.
 
 Global Instance ismultiplicative_units {A : Type} `{IsCommutativeRing A}
-  : IsMultiplicative (fun x : A => {u : A & x * u = 1}).
-Proof.
-  constructor.
-  - exact (1; monoid_unit_l (op := mult) _).
-  - intros x y [u p] [v q]. refine (u * v; _).
-    refine (_ @ ap011 mult p q @ monoid_unit_l (op := mult) _). cring_paths.
-Defined.
+  : IsMultiplicative (fun x : A => ring_unit x).
+Proof. constructor; [exact ring_unit_one | exact ring_unit_mult]. Qed.
 
 Section Fractions.
 

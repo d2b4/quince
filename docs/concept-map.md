@@ -244,7 +244,7 @@ The theory of the structures whose predicates section 1 defines.
 | --- | --- | --- |
 | Divisibility, gcd and Bézout on the integers, from the kernel's natural-number versions | present | Quince `Algebra/Divisibility`, `NumberTheory/IntAbs`, `IntDivides`, `IntGcd`, `IntBezout`; kernel `Spaces.Nat.Division` (imported, not re-proved); Rocq Stdlib `ZArith.Znumtheory` for the statement list only |
 | Primes: Euclid's lemma, infinitely many primes, uniqueness of prime factorisation (the kernel proves existence) | present | Quince `NumberTheory/PrimeDivides`, `InfinitePrimes`, `PrimeFactorization`, `Combinatorics/PermutationCons`; kernel `Spaces.Nat.Division` (existence of the factorisation); Rocq Stdlib `Znumtheory` for the statement list only |
-| The integers modulo `n` as a quotient ring; its units are the residues coprime to `n`; modulo a prime it is a field | present | Quince `NumberTheory/IntMod`, `IntModUnits`, `IntModField`; original; needs section 9's quotient rings |
+| The integers modulo `n` as a quotient ring; its units are the residues coprime to `n`; modulo a prime it is a field | present | Quince `NumberTheory/IntMod`, `IntModUnits`, `IntModField`, `Algebra/RingUnits`; original; needs section 9's quotient rings |
 | Fermat's little theorem, Euler's theorem and the totient (a): residues below `n` represent the classes, so `zmod n` is finite; the totient counts its units; in a finite abelian group every element to the order of the group is one; Euler's and Fermat's theorems | present | Quince `NumberTheory/IntResidue`, `IntModFinite`, `Totient`, `Euler`, `Algebra/FiniteAbelianPower`; original, through section 9's group rows, by the product of a finite abelian group rather than Lagrange |
 | Fermat's little theorem, Euler's theorem and the totient (b): Wilson's theorem | present | Quince `NumberTheory/WilsonResidues`, `Wilson`, `Algebra/InversePairs`, `Combinatorics/ListNoDup`; original, Gauss's pairing proof |
 | The Chinese remainder theorem for the integers | present | Quince `NumberTheory/IntCRT`, `IntModCRT`; original; section 9's Chinese remainder row specialised, without Univalence |
@@ -497,23 +497,7 @@ inequality lemmas of `Analysis/` are now one call of it.
 Open from the review of section 10 (2026-10-20), in the order the
 process takes them:
 
-1. Units of a commutative ring built for `zmod n` only. The predicate
-   `zmod_unit` and its `IsHProp` instance (`NumberTheory/IntModFinite`),
-   the group `unit_mult`, `unit_one`, `unit_inv` with
-   `isabgroup_units` (`NumberTheory/Euler`) and `cring_inverse_unique`
-   (`NumberTheory/IntModUnits`) use nothing of `zmod n` beyond its
-   commutative ring. Section 9 has the same notion twice more:
-   `Algebra/Localization`'s `ismultiplicative_units` writes
-   `{u & x * u = 1}`, and `Algebra/LocalizationRec`'s `inverse_unique`
-   is `cring_inverse_unique` at `f s`. Fixing it gives every
-   commutative ring its unit group, which a later primitive-root or
-   cyclotomic node needs. Builds on it: `IntModFinite`, `IntModUnits`,
-   `Totient`, `Euler`, `Wilson`, `Localization`, `LocalizationRec`. Fix:
-   a new `Algebra/RingUnits.v` with the unit predicate, its
-   uniqueness and `IsHProp`, and the abelian group of units of any
-   commutative ring; `zmod_unit`, `zmod_units` and Euler's group
-   become its instances and the two localisation files use it.
-2. Decidable-field lemmas proved for `zmod p` only. Section 1 of
+1. Decidable-field lemmas proved for `zmod p` only. Section 1 of
    `NumberTheory/Wilson` (`zmod_one_ne_zero`, `zmod_inv_unique`,
    `zmod_inv_nonzero`, `zmod_inv_inv`, `zmod_neg_one_ne_zero`) uses only
    `IsDecField`, and `zmod_square_one` (`y * y = 1` gives `y = 1` or
@@ -527,14 +511,14 @@ process takes them:
    `IsDecField` (the square-root one under `DecidablePaths`), without
    `Funext`; Wilson's section 1 and `zmod_square_one` become
    instances.
-3. Seven proofs of propositions end in `Defined`, against
+2. Seven proofs of propositions end in `Defined`, against
    `docs/standards/proofs.md`: `multiples_of_abs_l` and
    `multiples_of_iff_nat` (`IntDivides`), `multiples_of_gcd`
    (`IntGcd`), `int_bezout_unsign` (`IntBezout`), `int_residue_lt`
    (`IntResidue`), `fold_prime_list_prod` and `for_all_prime_list`
    (`PrimeFactorization`). The whole tree builds with all seven `Qed`.
    Fix: change them.
-4. The integer Chinese remainder theorem re-derives section 9's
+3. The integer Chinese remainder theorem re-derives section 9's
    combination lemma. `NumberTheory/IntCRT`'s `int_crt_solution_l` and
    `_r`, with the helper `int_crt_vanish`, prove on representatives
    what `Algebra/ChineseRemainder`'s `crt_map_combine` gives at the

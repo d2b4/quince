@@ -20,9 +20,10 @@
     Dependencies: IntDivides, PrimeDivides, IntMod, IntModUnits,
     IntModField, WilsonResidues; Combinatorics ListSum, Permutation,
     PermutationCons, ListNoDup; Algebra QuotientGroup, IdealGenerated,
-    QuotientRing, Divisibility, CRingTactic, InversePairs; Numbers Int;
-    Hierarchy Operations, Notations, Monoid, Ring, Field; HoTT Basics,
-    Types, Truncations, Spaces.Nat, Spaces.Int, Spaces.List.
+    QuotientRing, Divisibility, CRingTactic, InversePairs, RingUnits;
+    Numbers Int; Hierarchy Operations, Notations, Monoid, Ring, Field;
+    HoTT Basics, Types, Truncations, Spaces.Nat, Spaces.Int,
+    Spaces.List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -32,7 +33,7 @@ From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field.
 From Quince.Combinatorics Require Import ListSum Permutation PermutationCons ListNoDup.
 From Quince.Numbers Require Import Int.
 From Quince.Algebra Require Import QuotientGroup IdealGenerated QuotientRing Divisibility
-  CRingTactic InversePairs.
+  CRingTactic InversePairs RingUnits.
 From Quince.NumberTheory Require Import IntDivides PrimeDivides IntMod IntModUnits IntModField
   WilsonResidues.
 

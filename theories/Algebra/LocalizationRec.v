@@ -22,16 +22,17 @@
     3. Uniqueness
 
     Layer: Algebra.
-    Dependencies: CRingNormal, CRingTactic, RingHom, Localization,
-    LocalizationRing; Hierarchy Operations, Notations, Monoid, Ring;
-    HoTT Basics, Types, Colimits.Quotient.
+    Dependencies: CRingNormal, CRingTactic, RingHom, RingUnits,
+    Localization, LocalizationRing; Hierarchy Operations, Notations,
+    Monoid, Ring; HoTT Basics, Types, Colimits.Quotient.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Colimits.Quotient.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
-From Quince.Algebra Require Import CRingNormal CRingTactic RingHom Localization LocalizationRing.
+From Quince.Algebra Require Import CRingNormal CRingTactic RingHom RingUnits Localization
+  LocalizationRing.
 
 Local Open Scope hierarchy_scope.
 
@@ -45,9 +46,8 @@ Section LocalizationRec.
 
   Lemma inverse_unique (s : A) (ss : S s) (w : B) (h : f s * w = 1) : w = u s ss.
   Proof.
-    refine ((monoid_unit_r (op := mult) w)^ @ ap (mult w) (hu s ss)^ @ _
-              @ ap (fun z => z * u s ss) h @ monoid_unit_l (op := mult) _).
-    cring_paths.
+    exact (cring_inverse_unique (f s) w (u s ss) (cring_mult_comm _ _ @ h)
+             (cring_mult_comm _ _ @ hu s ss)).
   Qed.
 
   Lemma inverse_mult (s t : A) (ss : S s) (st : S t)

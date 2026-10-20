@@ -16,9 +16,9 @@
     Layer: NumberTheory.
     Dependencies: IntDivides, IntGcd, IntBezout, PrimeDivides, IntMod,
     IntModUnits; Algebra QuotientGroup, IdealGenerated, QuotientRing,
-    Divisibility, CRingTactic; Numbers Int; Hierarchy Operations,
-    Notations, Monoid, Ring, Apartness, Field; HoTT Basics, Types,
-    Truncations, Colimits.Quotient, Spaces.Nat, Spaces.Int.
+    Divisibility, CRingTactic, RingUnits; Numbers Int; Hierarchy
+    Operations, Notations, Monoid, Ring, Apartness, Field; HoTT Basics,
+    Types, Truncations, Colimits.Quotient, Spaces.Nat, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -27,7 +27,7 @@ From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring Apartness Field.
 From Quince.Numbers Require Import Int.
 From Quince.Algebra Require Import QuotientGroup IdealGenerated QuotientRing Divisibility
-  CRingTactic.
+  CRingTactic RingUnits.
 From Quince.NumberTheory Require Import IntDivides IntGcd IntBezout PrimeDivides IntMod
   IntModUnits.
 
