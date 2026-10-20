@@ -534,21 +534,17 @@ every ordered field (`Q_lt_le_trans`, `Q_le_lt_trans`, `Q_lt_sub_pos`,
 `Q_mult_le_r`, `Q_inv_pos`) are now those lemmas at `Q`, with names,
 statements and `Print Assumptions` unchanged.
 
+Fixed on 2026-10-20, from the review of section 2: `Q_min` and
+`Q_max`, defined in `Numbers/RationalsMinMax` by `Q_le_lt_dec` beside
+the `dec_min` and `dec_max` that `Numbers/RationalsConstructive` took
+as the meet and join of `Q`, are now `dec_min` and `dec_max` at `Q`,
+and `Q`'s lattice order and lattice are instances for them;
+`RationalsConstructive` uses them. The four non-strict bounds are the
+lattice-order laws at `Q`, with names and statements unchanged.
+
 Open, from the review of section 2 on 2026-10-20:
 
-1. **`Q_min` and `Q_max` are defined beside `dec_min` and `dec_max`.**
-   `Numbers/RationalsMinMax` defines them by `Q_le_lt_dec`, with eight
-   lemmas of their own, while `Numbers/RationalsConstructive` already
-   takes `dec_min` and `dec_max` at `Q` as the meet and join of the
-   constructive ordered field. So `Q` has two minima, and the lattice
-   order `Hierarchy/DecidablePseudoOrder` proves for `dec_min` and
-   `dec_max` does not reach the five files that use `Q_min` and `Q_max`
-   (`Numbers/CutsBox`, `CutsBoxDecide`, `CutsSep`, `CutsOrderAlg`,
-   `CutsInvLaw`). Fix in one batch, as for
-   `Rmin` and `Rmax` on 2026-10-19: define `Q_min` and `Q_max` as
-   `dec_min` and `dec_max` at `Q`, register the lattice order, and make
-   the eight lemmas the lattice laws with statements unchanged.
-2. **`for_all_app` is proved twice.** `Numbers/FourierMotzkin` (inside
+1. **`for_all_app` is proved twice.** `Numbers/FourierMotzkin` (inside
    a section) and `MDP/Pmf` each prove that the kernel's `for_all`
    holds on `l ++ l'` when it holds on both lists; the kernel's
    `Spaces.List.Theory` has no such lemma. A third list file would add a

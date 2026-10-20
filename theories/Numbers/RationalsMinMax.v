@@ -1,10 +1,13 @@
-(** Minimum and maximum of rationals, by the decidable order, and the
-    mixed strict and non-strict order lemmas that interval arithmetic
-    on the rationals uses: decision of [≤] against [<], transitivity
-    through either, rewriting, sums, differences, negation, and
+(** Minimum and maximum of rationals, which are [dec_min] and
+    [dec_max] of [Hierarchy/DecidablePseudoOrder] at [Q] and make [Q] a
+    lattice order and so a lattice, and the mixed strict and non-strict
+    order lemmas that interval arithmetic on the rationals uses:
+    decision of [≤] against [<], transitivity through either, rewriting, sums, differences, negation, and
     multiplication by a factor of known sign. Those that
     [Hierarchy/OrderedRing], [OrderedField] and [OrderedSquares] prove
-    for every ordered field are those lemmas at [Q].
+    for every ordered field are those lemmas at [Q], and the
+    non-strict bounds of the minimum and maximum are the lattice-order
+    laws of [Hierarchy/LatticeOfOrder] at [Q].
 
     Original; the statement names follow Rocq Stdlib's QArith and
     RIneq where a name exists there; nothing is copied.
@@ -19,14 +22,15 @@
     Dependencies: Rationals, RationalsRing, RationalsField,
     RationalsOrder, RationalsOrderedField, RationalsTactic, Hierarchy
     Operations, Notations, Orders, OrderedRing, OrderedField,
-    OrderedSquares; HoTT Basics, Types;
+    OrderedSquares, Lattice, LatticeOfOrder, DecidablePseudoOrder; HoTT
+    Basics, Types;
     Stdlib Setoid, Morphisms, Ring.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing OrderedField
-  OrderedSquares.
+  OrderedSquares Lattice LatticeOfOrder DecidablePseudoOrder.
 From Quince.Numbers Require Import Rationals RationalsRing RationalsField RationalsOrder
   RationalsOrderedField RationalsTactic.
 From Stdlib Require Import Setoid Morphisms Ring.
@@ -143,26 +147,40 @@ Proof. exact (inv_pos x). Qed.
 
 (** * 4. [Q_min] and [Q_max] *)
 
-Definition Q_min (a b : Q) : Q := match Q_le_lt_dec a b with inl _ => a | inr _ => b end.
-Definition Q_max (a b : Q) : Q := match Q_le_lt_dec a b with inl _ => b | inr _ => a end.
+(** [Hierarchy/DecidablePseudoOrder]'s [dec_min] and [dec_max] at [Q],
+    which make [Q] a lattice order and so a lattice. *)
+
+Definition Q_min (a b : Q) : Q := dec_min a b.
+Definition Q_max (a b : Q) : Q := dec_max a b.
+
+#[export] Instance Q_meet : Meet Q := Q_min.
+#[export] Instance Q_join : Join Q := Q_max.
+
+#[export] Instance Q_islatticeorder : IsLatticeOrder Q := islatticeorder_decidable.
+
+#[export] Instance Q_islattice : IsLattice Q := islattice_latticeorder.
 
 Lemma Q_min_case (P : Q -> Type) (a b : Q) : P a -> P b -> P (Q_min a b).
-Proof. intros pa pb. unfold Q_min. destruct (Q_le_lt_dec a b); assumption. Qed.
+Proof.
+  intros pa pb. unfold Q_min, dec_min. destruct (ordered_field_trichotomy a b); assumption.
+Qed.
 
 Lemma Q_max_case (P : Q -> Type) (a b : Q) : P a -> P b -> P (Q_max a b).
-Proof. intros pa pb. unfold Q_max. destruct (Q_le_lt_dec a b); assumption. Qed.
+Proof.
+  intros pa pb. unfold Q_max, dec_max. destruct (ordered_field_trichotomy a b); assumption.
+Qed.
 
 Lemma Q_min_le_l (a b : Q) : Q_min a b ≤ a.
-Proof. unfold Q_min. destruct (Q_le_lt_dec a b) as [p | p]; [exact (Q_le_refl a) | exact (Q_lt_le _ _ p)]. Qed.
+Proof. exact (meet_lb_l a b). Qed.
 
 Lemma Q_min_le_r (a b : Q) : Q_min a b ≤ b.
-Proof. unfold Q_min. destruct (Q_le_lt_dec a b) as [p | p]; [exact p | exact (Q_le_refl b)]. Qed.
+Proof. exact (meet_lb_r a b). Qed.
 
 Lemma Q_le_max_l (a b : Q) : a ≤ Q_max a b.
-Proof. unfold Q_max. destruct (Q_le_lt_dec a b) as [p | p]; [exact p | exact (Q_le_refl a)]. Qed.
+Proof. exact (join_ub_l a b). Qed.
 
 Lemma Q_le_max_r (a b : Q) : b ≤ Q_max a b.
-Proof. unfold Q_max. destruct (Q_le_lt_dec a b) as [p | p]; [exact (Q_le_refl b) | exact (Q_lt_le _ _ p)]. Qed.
+Proof. exact (join_ub_r a b). Qed.
 
 Lemma Q_lt_min (q a b : Q) : q < a -> q < b -> q < Q_min a b.
 Proof. exact (Q_min_case (fun w => q < w) a b). Qed.
@@ -170,5 +188,5 @@ Proof. exact (Q_min_case (fun w => q < w) a b). Qed.
 Lemma Q_max_lt (q a b : Q) : a < q -> b < q -> Q_max a b < q.
 Proof. exact (Q_max_case (fun w => w < q) a b). Qed.
 
-Example Q_min_example : Q_min 0 1 = 0 := idpath.
-Example Q_max_example : Q_max 0 1 = 1 := idpath.
+Example Q_min_example : Q_min 0 1 = 0 := dec_min_lt 0 1 strict_ordered_ring_zero_lt_one.
+Example Q_max_example : Q_max 0 1 = 1 := dec_max_lt 0 1 strict_ordered_ring_zero_lt_one.
