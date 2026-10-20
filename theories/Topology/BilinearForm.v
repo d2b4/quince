@@ -1,5 +1,6 @@
 (** Bilinear forms on a real inner product space. A bilinear form [a]
-    ([IsBilinear a]) is additive and homogeneous in each argument, so
+    ([IsBilinear a], the bilinear maps of [Algebra/Bilinear] from
+    [V × V] to [R]) is additive and homogeneous in each argument, so
     each [a u] is a linear functional; it is bounded by [m]
     ([IsBoundedForm a m]) when [|a u v| ≤ m ‖u‖ ‖v‖], and then each
     [a u] is bounded; it is coercive with constant [α > 0]
@@ -18,7 +19,7 @@
 
     Layer: Topology.
     Dependencies: InnerProduct, InnerNorm, Parallelogram,
-    LinearFunctional; Algebra Module; Numbers Linarith; Reals Axioms,
+    LinearFunctional; Algebra Bilinear, Module; Numbers Linarith; Reals Axioms,
     Ring, Order, Inequalities, Abs; Hierarchy Operations, Notations,
     Orders, Monoid, Ring, Field, OrderedRing, OrderedField,
     OrderedSquares; HoTT Basics, Types, Truncations.
@@ -29,7 +30,7 @@ From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
   OrderedField OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
-From Quince.Algebra Require Import Module.
+From Quince.Algebra Require Import Module Bilinear.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import InnerProduct InnerNorm Parallelogram LinearFunctional.
 
@@ -41,22 +42,16 @@ Section Bilinear.
 
   Context {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} `{!IsLeftModule R V}.
 
-  Class IsBilinear (a : V -> V -> R) := {
-    bilinear_plus_l : forall u v w : V, a (u + v) w = a u w + a v w ;
-    bilinear_scalar_l : forall (r : R) (u w : V), a (scalar r u) w = r * a u w ;
-    bilinear_plus_r : forall u v w : V, a u (v + w) = a u v + a u w ;
-    bilinear_scalar_r : forall (r : R) (u w : V), a u (scalar r w) = r * a u w }.
-
-  Context (a : V -> V -> R) `{!IsBilinear a}.
+  Context (a : V -> V -> R) `{!IsBilinear (R := R) a}.
 
   Global Instance islinearfunctional_form_r (u : V) : IsLinearFunctional (a u).
-  Proof. split; [exact (bilinear_plus_r u) | exact (fun r w => bilinear_scalar_r r u w)]. Qed.
+  Proof. split; [exact (bilinear_plus_r a u) | exact (fun r w => bilinear_scalar_r a r u w)]. Qed.
 
   Lemma bilinear_minus_l (u v w : V) : a (u - v) w = a u w - a v w.
   Proof.
-    rewrite bilinear_plus_l.
+    rewrite (bilinear_plus_l a).
     rewrite <- (scalar_neg_l (R := R) one v @ ap neg (scalar_one v)).
-    rewrite bilinear_scalar_l. ring_paths.
+    rewrite (bilinear_scalar_l a). unfold scalar, scalar_self. ring_paths.
   Qed.
 
 End Bilinear.
@@ -74,7 +69,7 @@ Section Forms.
   Definition IsCoercive (a : V -> V -> R) (al : R) : Type
     := prod (0 < al) (forall v : V, al * ip v v ≤ a v v).
 
-  Global Instance isbilinear_inner : IsBilinear ip.
+  Global Instance isbilinear_inner : IsBilinear (R := R) ip.
   Proof.
     split; [exact (inner_plus_l ip) | exact (inner_scalar_l ip) | exact (inner_plus_r ip)
             | exact (inner_scalar_r ip)].
@@ -92,7 +87,7 @@ Section Forms.
     refine (Rlt_0_1, fun v => Rle_rewrite_l (_ : ip v v = _) (Rle_refl _)). ring_paths.
   Qed.
 
-  Context (a : V -> V -> R) `{!IsBilinear a}.
+  Context (a : V -> V -> R) `{!IsBilinear (R := R) a}.
 
   Lemma isbounded_form_r (m : R) (bm : IsBoundedForm a m) (u : V) : IsBounded ip (a u).
   Proof.

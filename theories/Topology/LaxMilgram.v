@@ -28,7 +28,7 @@
     Layer: Topology.
     Dependencies: Metric, CompleteMetric, Contraction, InnerProduct,
     InnerNorm, Hilbert, Parallelogram, NearestPoint, LinearFunctional,
-    Riesz, BilinearForm; Analysis Sqrt; Algebra Module; Numbers Linarith; Reals
+    Riesz, BilinearForm; Analysis Sqrt; Algebra Bilinear, Module; Numbers Linarith; Reals
     Axioms, Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy
     Operations, Notations, Orders, Monoid, Ring, Field, OrderedRing,
     OrderedField, OrderedSquares; HoTT Basics, Types, Truncations,
@@ -40,7 +40,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
   OrderedField OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
-From Quince.Algebra Require Import Module.
+From Quince.Algebra Require Import Module Bilinear.
 From Quince.Analysis Require Import Sqrt.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Metric CompleteMetric Contraction InnerProduct InnerNorm
@@ -54,7 +54,7 @@ Section Operator.
 
   Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {V : Type}
     `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R) `{!IsHilbert V ip}
-    (a : V -> V -> R) `{!IsBilinear a} (m : R) (bm : IsBoundedForm ip a m).
+    (a : V -> V -> R) `{!IsBilinear (R := R) a} (m : R) (bm : IsBoundedForm ip a m).
 
   Definition form_op (u : V) : V := (riesz ip (a u) (isbounded_form_r ip a m bm u)).1.
 
@@ -95,7 +95,7 @@ Section LaxMilgram.
 
   Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {V : Type}
     `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R) `{!IsHilbert V ip}
-    (a : V -> V -> R) `{!IsBilinear a} (m : R) (bm : IsBoundedForm ip a m)
+    (a : V -> V -> R) `{!IsBilinear (R := R) a} (m : R) (bm : IsBoundedForm ip a m)
     (al : R) (ca : IsCoercive ip a al).
 
   Let A := form_op ip a m bm.
