@@ -542,12 +542,8 @@ and `Q`'s lattice order and lattice are instances for them;
 `RationalsConstructive` uses them. The four non-strict bounds are the
 lattice-order laws at `Q`, with names and statements unchanged.
 
-Open, from the review of section 2 on 2026-10-20:
+Fixed on 2026-10-20, from the review of section 2: `for_all_app`,
+proved in both `Numbers/FourierMotzkin` and `MDP/Pmf`, is proved once
+in `Combinatorics/ListConcat` and used by both.
 
-1. **`for_all_app` is proved twice.** `Numbers/FourierMotzkin` (inside
-   a section) and `MDP/Pmf` each prove that the kernel's `for_all`
-   holds on `l ++ l'` when it holds on both lists; the kernel's
-   `Spaces.List.Theory` has no such lemma. A third list file would add a
-   third copy. Fix in one batch: prove it once in `Combinatorics/`
-   (which both `Numbers/` and `MDP/` may import), next to the other list
-   lemmas, and use that copy in both files.
+None is open.

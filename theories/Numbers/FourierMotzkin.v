@@ -24,7 +24,8 @@
 
     Layer: Numbers.
     Dependencies: Int, Rationals, RationalsOrder,
-    RationalsOrderedField, RationalsReduce, LinearForm, LinearConstraint, Hierarchy
+    RationalsOrderedField, RationalsReduce, LinearForm, LinearConstraint,
+    Combinatorics ListConcat, Hierarchy
     Operations, Notations, Orders, Ring, OrderedRing, OrderedField,
     HoTT Basics, Types, Spaces.Nat, Spaces.List.
 
@@ -33,6 +34,7 @@
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core Spaces.List.Theory.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring.
 From Quince.Hierarchy Require Import OrderedRing OrderedField.
+From Quince.Combinatorics Require Import ListConcat.
 From Quince.Numbers Require Import Int Rationals RationalsOrder RationalsOrderedField
   RationalsReduce.
 From Quince.Numbers Require Import LinearForm LinearConstraint.
@@ -80,14 +82,6 @@ Section ListLemmas.
     induction l as [| x l IH]; cbn in *.
     - exact tt.
     - exact (k x (fst h), IH (snd h)).
-  Qed.
-
-  Lemma for_all_app {A : Type} (P : A -> Type) (l l' : list A) (h : for_all P l) (h' : for_all P l')
-    : for_all P (l ++ l').
-  Proof.
-    induction l as [| x l IH]; cbn in *.
-    - exact h'.
-    - exact (fst h, IH (snd h)).
   Qed.
 
   Lemma for_all_pairs_map {A B C : Type} (P : A -> Type) (Q : B -> Type) (R : C -> Type)

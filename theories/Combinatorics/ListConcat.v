@@ -1,5 +1,6 @@
 (** Flattening a list of lists: [list_concat], its laws for [app],
-    [list_map] and [length], and the sum of a flattened list.
+    [list_map] and [length], and the sum of a flattened list; and the
+    kernel's [for_all] on an append.
 
     Original. The kernel's Spaces.List has no [concat]; the statement
     shapes are Stdlib's [List.concat] lemmas and Mathlib's [List.join].
@@ -7,6 +8,7 @@
     Contents:
     1. [list_concat] and its laws
     2. The sum of a flattened list
+    3. [for_all] on an append
 
     Layer: Combinatorics.
     Dependencies: Combinatorics ListSum; Hierarchy Operations,
@@ -58,4 +60,13 @@ Lemma list_sum_concat {A : Type} `{Plus A, Zero A} `{!IsMonoid (A := A) plus zer
 Proof.
   induction ls as [| l ls IH]; [reflexivity |].
   exact (fold_list_app l _ @ ap (plus (list_sum l)) IH).
+Qed.
+
+(** * 3. [for_all] on an append *)
+
+Lemma for_all_app {A : Type} (P : A -> Type) (l l' : list A)
+  : for_all P l -> for_all P l' -> for_all P (l ++ l').
+Proof.
+  induction l as [| x l IH]; [intros _ h; exact h |].
+  intros [hx hl] h. exact (hx, IH hl h).
 Qed.

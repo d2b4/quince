@@ -24,17 +24,16 @@
     4. Return, bind and the monad laws
 
     Layer: MDP.
-    Dependencies: Combinatorics ListSum, ListSumMap; Reals Axioms, Ring,
-    Order, Inequalities; Hierarchy Operations, Notations, Orders, Ring,
-    OrderedRing; HoTT Basics,
-    Types, Spaces.List.
+    Dependencies: Combinatorics ListSum, ListSumMap, ListConcat; Reals
+    Axioms, Ring, Order, Inequalities; Hierarchy Operations, Notations,
+    Orders, Ring, OrderedRing; HoTT Basics, Types, Spaces.List.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Spaces.List.Core Spaces.List.Theory.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing.
-From Quince.Combinatorics Require Import ListSum ListSumMap.
+From Quince.Combinatorics Require Import ListSum ListSumMap ListConcat.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
@@ -61,13 +60,6 @@ Lemma weight_sum_scale {A : Type} (c : R) (l : list (R * A))
   : weight_sum (list_map (scale_outcome c) l) = c * weight_sum l.
 Proof.
   unfold weight_sum. rewrite <- list_map_compose. exact (list_sum_map_mult_l c fst l).
-Qed.
-
-Lemma for_all_app {A : Type} (P : A -> Type) (l l' : list A)
-  : for_all P l -> for_all P l' -> for_all P (l ++ l').
-Proof.
-  induction l as [| x l IH]; [intros _ h; exact h |].
-  intros [hx hl] h. exact (hx, IH hl h).
 Qed.
 
 Definition nonneg_weight {A : Type} (y : R * A) : Type := 0 ≤ fst y.
