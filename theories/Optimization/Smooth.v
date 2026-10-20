@@ -1,0 +1,159 @@
+(** Smooth functions on [R]ⁿ and the descent lemma. A map [g] on
+    vectors is [L]-Lipschitz when [|g x - g y|² ≤ L² |x - y|²], on
+    squared norms so that no square root is taken; [f] is [L]-smooth
+    with gradient [g] when [g x] is its gradient at every [x] and [g] is
+    [L]-Lipschitz. Young's inequality
+    [2 c ⟨u, v⟩ ≤ |u|² + c² |v|²], from [|u - c v|² ≥ 0], bounds
+    [⟨u, d⟩ ≤ k |d|²] whenever [|u|² ≤ k² |d|²] and [k ≥ 0], with no
+    Cauchy-Schwarz. The descent lemma
+    [f y ≤ f x + ⟨g x, y - x⟩ + L/2 |y - x|²] follows: along the
+    segment from [x] to [y] the gap between [f] and the quadratic has a
+    non-positive derivative, so it does not increase.
+
+    Original; Garrigos and Gower, *Handbook of Convergence Theorems for
+    (Stochastic) Gradient Methods*, arXiv 2301.11235, Lemma 2.25, and
+    Nesterov, *Lectures on Convex Optimization* (2018), Lemma 1.2.3,
+    for the statements.
+
+    Contents:
+    1. Lipschitz gradients and smooth functions
+    2. Young's inequality for the dot product
+    3. The descent lemma
+    4. Examples
+
+    Layer: Optimization.
+    Dependencies: ConvexVec; Analysis Derivatives, FrechetDerivative,
+    DirectionalDerivative, Gradient, LineDerivative, FTC; LinearAlgebra
+    DotProduct, EuclideanNorm; Algebra Module, FreeModule; Numbers
+    Linarith; Reals Axioms, Ring, Order, Inequalities; Hierarchy
+    Operations, Notations, Orders, Monoid, Ring, Field, OrderedRing;
+    HoTT Basics, Types, ExcludedMiddle, Spaces.Finite.Fin.
+
+    License: MIT (this repository's LICENSE). Original. *)
+
+From HoTT Require Import Basics Types ExcludedMiddle Spaces.Finite.Fin.
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing.
+From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Numbers Require Import Linarith.
+From Quince.Algebra Require Import Module FreeModule.
+From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
+From Quince.Analysis Require Import Derivatives FrechetDerivative DirectionalDerivative Gradient
+  LineDerivative FTC.
+From Quince.Optimization Require Import ConvexVec.
+
+Local Open Scope hierarchy_scope.
+
+(** * 1. Lipschitz gradients and smooth functions *)
+
+(** [|g x - g y|² ≤ L² |x - y|²]. *)
+Definition IsLipschitzVec {n : nat} (L : R) (g : fvec (R := R) n -> fvec n) : Type
+  := forall x y, dot (g x - g y) (g x - g y) ≤ L * L * dot (x - y) (x - y).
+
+Example islipschitzvec_at {n : nat} (L : R) (g : fvec (R := R) n -> fvec n)
+  : IsLipschitzVec L g
+    = forall x y, dot (g x - g y) (g x - g y) ≤ L * L * dot (x - y) (x - y)
+  := idpath.
+
+(** [f] has gradient [g x] at every [x], and [g] is [L]-Lipschitz. *)
+Definition IsSmoothVec {n : nat} (L : R) (f : fvec (R := R) n -> R) (g : fvec n -> fvec n)
+  : Type
+  := (forall x, HasGradientAt f x (g x)) * IsLipschitzVec L g.
+
+Example issmoothvec_at {n : nat} (L : R) (f : fvec (R := R) n -> R) (g : fvec n -> fvec n)
+  : IsSmoothVec L f g = ((forall x, HasGradientAt f x (g x)) * IsLipschitzVec L g)
+  := idpath.
+
+Section Smooth.
+
+  Context `{Funext}.
+
+  (** * 2. Young's inequality for the dot product *)
+
+  Lemma dot_young {n : nat} (c : R) (u v : fvec (R := R) n)
+    : (c + c) * dot u v ≤ dot u u + c * c * dot v v.
+  Proof.
+    pose proof (dot_self_nonneg (scalar 1 u + scalar (- c) v)) as h.
+    rewrite dot_combination_self in h.
+    assert (e : 1 * 1 * dot u u + (1 * - c + 1 * - c) * dot u v + - c * - c * dot v v
+                = dot u u + c * c * dot v v - (c + c) * dot u v) by ring_paths.
+    rewrite e in h. linarith.
+  Qed.
+
+  (** If [|u|² ≤ k² |d|²] with [k ≥ 0], then [⟨u, d⟩ ≤ k |d|²]: Young's
+      inequality at [c = k] when [k > 0], and [u = 0] when [k = 0]. *)
+  Lemma dot_le_of_sq {n : nat} (k : R) (hk : 0 ≤ k) (u d : fvec (R := R) n)
+    (h : dot u u ≤ k * k * dot d d)
+    : dot u d ≤ k * dot d d.
+  Proof.
+    destruct hk as [p | e].
+    - pose proof (dot_young k u d) as y. change (0 < k) in p.
+      apply (Rmult_le_reg_r _ _ (k + k)). { linarith. }
+      assert (e : k * dot d d * (k + k) = k * k * dot d d + k * k * dot d d) by ring_paths.
+      rewrite e, (Rmult_comm (dot u d)). linarith.
+    - destruct e. rewrite (dot_self_zero u).
+      + rewrite dot_zero_l. exact (Rle_rewrite_r (ltac:(ring_paths) : 0 = 0 * dot d d) (Rle_refl 0)).
+      + apply Rle_antisym.
+        * refine (Rle_rewrite_r _ h). ring_paths.
+        * exact (dot_self_nonneg u).
+  Qed.
+
+  (** * 3. The descent lemma *)
+
+  Lemma line_point_sub {n : nat} (x d : fvec (R := R) n) (t : R)
+    : line_point x d t - x = scalar t d.
+  Proof. apply path_forall; intro i. change (x i + t * d i + - x i = t * d i). ring_paths. Qed.
+
+  (** Along [x + t d], the gradient's change in the direction [d] is at
+      most [L t |d|²]. *)
+  Lemma gradient_increment {n : nat} (L : R) (hL : 0 ≤ L) (g : fvec (R := R) n -> fvec n)
+    (hg : IsLipschitzVec L g) (x d : fvec n) (t : R) (ht : 0 ≤ t)
+    : dot (g (line_point x d t)) d - dot (g x) d ≤ L * t * dot d d.
+  Proof.
+    assert (e : dot (g (line_point x d t)) d - dot (g x) d
+                = dot (g (line_point x d t) - g x) d).
+    { rewrite dot_plus_l, dot_neg_l. reflexivity. }
+    rewrite e. apply dot_le_of_sq.
+    - exact (Rmult_le_pos _ _ hL ht).
+    - pose proof (hg (line_point x d t) x) as h.
+      rewrite line_point_sub, dot_scalar_l, dot_scalar_r in h.
+      refine (Rle_rewrite_r _ h). ring_paths.
+  Qed.
+
+  Context `{ExcludedMiddle}.
+
+  Theorem descent_lemma {n : nat} (L : R) (hL : 0 ≤ L) (f : fvec (R := R) n -> R)
+    (g : fvec n -> fvec n) (hf : IsSmoothVec L f g) (x y : fvec n)
+    : f y ≤ f x + dot (g x) (y - x) + L / 2 * dot (y - x) (y - x).
+  Proof.
+    set (d := y - x). set (c1 := dot (g x) d). set (c2 := L / 2 * dot d d).
+    pose proof (increment_le_const
+      (fun t => f (line_point x d t) - (c1 * t + c2 * (t * t)))
+      (fun t => dot (g (line_point x d t)) d - (c1 * 1 + c2 * (1 * t + t * 1))) 0 1 0
+      (Rlt_le_incl _ _ Rlt_0_1)
+      (fun t _ _ => derivable_pt_lim_minus _ _ t _ _ (line_deriv f x d _ t (fst hf _))
+         (derivable_pt_lim_plus _ _ t _ _
+            (derivable_pt_lim_scal c1 _ t _ (derivable_pt_lim_id t))
+            (derivable_pt_lim_scal c2 _ t _
+               (derivable_pt_lim_mult _ _ t _ _ (derivable_pt_lim_id t)
+                  (derivable_pt_lim_id t)))))) as h.
+    assert (hb : forall t, 0 ≤ t -> t ≤ 1
+                 -> dot (g (line_point x d t)) d - (c1 * 1 + c2 * (1 * t + t * 1)) ≤ 0).
+    { clear h. intros t h0 h1. pose proof (gradient_increment L hL g (snd hf) x d t h0) as hi.
+      assert (e : c2 * (1 * t + t * 1) = L * t * dot d d).
+      { unfold c2. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
+      rewrite e. unfold c1. linarith. }
+    specialize (h hb). cbn beta in h.
+    change (line_point x d 0) with (x + scalar 0 d) in h. rewrite add_scalar_zero in h.
+    unfold d in h. rewrite line_point_one in h. fold d in h. clear hb. linarith.
+  Qed.
+
+End Smooth.
+
+(** * 4. Examples *)
+
+(** The identity is [1]-Lipschitz. *)
+Example islipschitzvec_id {n : nat} : IsLipschitzVec (n := n) 1 (fun x => x).
+Proof.
+  intros x y. exact (Rle_rewrite_r (ltac:(ring_paths) : dot (x - y) (x - y) = 1 * 1 * _)
+                       (Rle_refl _)).
+Qed.
