@@ -15,7 +15,15 @@ stating, in this order:
 1. What the file defines or proves, in one sentence.
 2. The source: the upstream library, module, and author when known,
    or the word `Original`. For StatProofBook, the proof ID and slug
-   (for example `P104 (var-mean)`).
+   (for example `P104 (var-mean)`). A theorem, definition or proof
+   taken from a book or paper names the work's edition or version and
+   the locator that was read (section, theorem or page), since a
+   theorem number means nothing without its edition: a book as
+   `<Author>, <Title>, <edition> (<year>), Theorem <n>`, an arXiv
+   paper by the version read, as `arXiv 1808.00915v1, §6.2, p. 27`.
+   An edition or locator not read from the work itself is marked as
+   from memory. Existing headers are not swept: a header gets the
+   edition when a session next edits its file or a review reaches it.
 3. The layer (the `theories/` subdirectory) and the project files it
    depends on.
 4. A `License:` line naming the file's license and where its notice is
