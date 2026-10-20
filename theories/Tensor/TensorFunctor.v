@@ -2,7 +2,8 @@
     [f : M -> M'] and [g : N -> N'] induce [f ⊗ g : M ⊗ N -> M' ⊗ N'],
     sending [u ⊗ w] to [f u ⊗ g w], since [(u, w) ↦ f u ⊗ g w] is
     bilinear. The identities induce the identity and composites induce
-    composites, each by uniqueness on pure tensors. The swap
+    composites, each by uniqueness on pure tensors, and pointwise equal
+    homomorphisms induce equal maps. The swap
     [M ⊗ N -> N ⊗ M], [u ⊗ w ↦ w ⊗ u], is its own inverse, so the two
     tensor products are isomorphic modules.
 
@@ -77,6 +78,15 @@ Section TensorMapLaws.
   Proof.
     refine (tensor_hom_ext _ (fun x => tensor_map f' g' (tensor_map f g x)) (fun u w => _) x).
     rewrite !tensor_map_tmul. reflexivity.
+  Qed.
+
+  Theorem tensor_map_ext (f f' : M -> M') (g g' : N -> N') `{!IsModuleHom (R := R) f}
+    `{!IsModuleHom (R := R) f'} `{!IsModuleHom (R := R) g} `{!IsModuleHom (R := R) g'}
+    (hf : forall u, f u = f' u) (hg : forall w, g w = g' w) (x : tensor_carrier (R := R) M N)
+    : tensor_map f g x = tensor_map f' g' x.
+  Proof.
+    refine (tensor_hom_ext (tensor_map f g) (tensor_map f' g') (fun u w => _) x).
+    rewrite !tensor_map_tmul, hf, hg. reflexivity.
   Qed.
 End TensorMapLaws.
 
