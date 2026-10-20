@@ -30,7 +30,7 @@
 
     Layer: MDP.
     Dependencies: BanditSmooth, BanditSoftmax, StochasticPolicy,
-    SoftmaxPartial; Combinatorics ListSum; Reals Axioms, Ring, Order,
+    SoftmaxPartial; Combinatorics ListSum, ListSumMap; Reals Axioms, Ring, Order,
     Inequalities; Numbers Linarith; Hierarchy Operations, Notations,
     Orders, Ring, OrderedRing, OrderedField; HoTT Basics, Types,
     Spaces.List, Spaces.Nat, ExcludedMiddle.
@@ -39,7 +39,7 @@
 
 From HoTT Require Import Basics Types Spaces.List.Core Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.MDP Require Import StochasticPolicy SoftmaxPartial BanditSoftmax BanditSmooth.
@@ -112,11 +112,11 @@ Section Update.
     cbv beta.
     assert (e1 : list_sum (list_map (fun b => bandit_grad l r θ b * (η * bandit_grad l r θ b)) l)
                  = η * G θ).
-    { refine (_ @ (list_sum_map_scal l η _)). apply list_sum_map_ext'. intros b. ring_paths. }
+    { refine (_ @ (list_sum_map_mult_l η _ l)). apply list_sum_map_ext'. intros b. ring_paths. }
     assert (e2 : list_sum (list_map (fun b => η * bandit_grad l r θ b * (η * bandit_grad l r θ b))
                              l)
                  = (η * η) * G θ).
-    { refine (_ @ (list_sum_map_scal l (η * η) _)). apply list_sum_map_ext'. intros b.
+    { refine (_ @ (list_sum_map_mult_l (η * η) _ l)). apply list_sum_map_ext'. intros b.
       ring_paths. }
     rewrite e1, e2. unfold ascent_coef. generalize (G θ). intros S.
     generalize (bandit_value l r θ). intros v. clearbody G.

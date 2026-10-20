@@ -504,21 +504,11 @@ inequality lemmas of `Analysis/` are now one call of it.
 Open from the review of section 15 (2026-10-20), in the order the
 process takes them:
 
-1. `MDP/StochasticPolicy` proves `list_sum_map_add`,
-   `list_sum_map_scal` and `list_sum_map_minus` over `R` beside
-   `Combinatorics/ListSumMap`'s `list_sum_map_plus` and
-   `list_sum_map_mult_l` for any semiring, which apply to `R` now that
-   `Reals/Axioms` declares `IsSemiRing R` once; `MDP/BanditLists` and
-   `BanditRanked` still pass that instance by hand. One name per fact;
-   every later file that sums over a list builds on them. Fix: use the
-   `ListSumMap` lemmas at the call sites (about 60 uses in 25 files,
-   with the arguments in another order), delete the three, and let
-   search find the instance in the two bandit files.
-2. 44 of section 15's rows run past about 500 characters (506 to 903).
+1. 44 of section 15's rows run past about 500 characters (506 to 903).
    Each repeats statements that the files' headers already give.
    Shortening them keeps the table readable; nothing builds on the
    wording. Fix: cut each row to its files, hypotheses and source, as
    for sections 12 to 14.
-3. Three ledger rows give stale line counts: `MDP/ChainPoisson` (217 for
+2. Three ledger rows give stale line counts: `MDP/ChainPoisson` (217 for
    215), `JaakkolaLemma3` (210 for 209) and `QLearnIterates` (188 for
    192). Fix: correct the three counts.

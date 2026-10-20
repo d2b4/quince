@@ -30,7 +30,7 @@
     SoftmaxStep, SoftmaxGradient, SoftmaxPartial, SoftmaxDirection,
     SoftmaxPolicy, StochasticPolicy, BellmanResidual, Mdp, Pmf; Analysis Sequences,
     LimitAlgebra, LimitOrder, LimitFiniteSum, MonotoneConvergence;
-    Combinatorics ListSum, FiniteSum, FiniteSumRing; Reals Axioms,
+    Combinatorics ListSum, ListSumMap, FiniteSum, FiniteSumRing; Reals Axioms,
     Ring, Order, Inequalities, Abs, AbsTriangle, Dist; Numbers Linarith; Hierarchy
     Operations, Notations, Orders, Ring, OrderedRing, OrderedField;
     HoTT Basics, Types, Truncations, Spaces.List, Spaces.Nat,
@@ -41,7 +41,7 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Spaces.Nat.Core
   Spaces.Finite.Fin Spaces.Finite.Finite ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
-From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
+From Quince.Combinatorics Require Import ListSum ListSumMap FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder LimitFiniteSum
@@ -195,7 +195,7 @@ Section Vanish.
     assert (e0 : forall l : list (A x), list_sum (list_map (fun _ => 0) l) = 0).
     { intros l. transitivity (list_sum (list_map (fun b => 0 * (fun _ => 0) b) l)).
       - apply list_sum_map_ext'. intros b. ring_paths.
-      - rewrite list_sum_map_scal. ring_paths. }
+      - rewrite list_sum_map_mult_l. ring_paths. }
     rewrite e0 in hs. pose proof (CV_minus _ _ _ _ (Un_cv_const 1) hs) as hm.
     assert (e1 : 1 - 0 = 1) by ring_paths. rewrite e1 in hm.
     refine (Un_cv_ext _ _ _ _ hm). intros k. cbn beta.

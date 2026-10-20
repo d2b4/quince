@@ -23,7 +23,7 @@
 
     Layer: MDP.
     Dependencies: BanditSoftmax, BanditSmooth, StochasticPolicy; Analysis
-    Derivatives, FTC; Combinatorics ListSum; Reals Axioms, Ring, Order,
+    Derivatives, FTC; Combinatorics ListSum, ListSumMap; Reals Axioms, Ring, Order,
     Inequalities, Abs, AbsTriangle; Numbers Linarith; Hierarchy
     Operations, Notations, Orders, Ring, OrderedRing, OrderedField; HoTT
     Basics, Types, Spaces.List, ExcludedMiddle.
@@ -32,7 +32,7 @@
 
 From HoTT Require Import Basics Types Spaces.List.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Derivatives FTC.
@@ -132,7 +132,7 @@ Section Lipschitz.
       by (intros θ'; exact (bandit_mean_scal l θ' (/ ρ) r)).
     assert (eg : list_sum (list_map (fun b => bandit_grad l r' θ b * u b) l)
                  = / ρ * list_sum (list_map (fun b => bandit_grad l r θ b * u b) l)).
-    { rewrite <- list_sum_map_scal. apply list_sum_map_ext'. intros b.
+    { rewrite <- list_sum_map_mult_l. apply list_sum_map_ext'. intros b.
       unfold bandit_grad. rewrite ev. unfold r'. ring_paths. }
     rewrite !ev, eg in h.
     set (S := list_sum (list_map (fun b => u b * u b) l)) in *.

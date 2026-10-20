@@ -28,7 +28,7 @@
     Dependencies: SoftmaxPolicy, PolicyGradient, StochasticPolicy,
     BellmanResidual, BellmanPolicy, BellmanOptimal, Mdp, Pmf,
     PmfExpectation; Analysis Series, AbsoluteSeries, FunctionLimits,
-    Derivatives, LimitFiniteSum; Combinatorics ListSum, FiniteSum,
+    Derivatives, LimitFiniteSum; Combinatorics ListSum, ListSumMap, FiniteSum,
     FiniteSumRing; Reals Axioms, Ring, Order, Inequalities; Numbers
     Linarith; Hierarchy Operations, Notations, Orders, Ring, OrderedRing,
     OrderedField, RangeSum; HoTT Basics, Types, Spaces.List,
@@ -39,7 +39,7 @@
 From HoTT Require Import Basics Types Spaces.List.Core Spaces.Finite.Fin Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField
   RangeSum.
-From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
+From Quince.Combinatorics Require Import ListSum ListSumMap FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Series AbsoluteSeries FunctionLimits Derivatives
@@ -157,10 +157,10 @@ Section Partials.
                         * (p x a * (if dec_paths (σ x) a then 1 else 0))) (acts x))).
         + apply list_sum_map_ext'. intros a.
           destruct (dec_paths (σ x) a) as [r | r]; [destruct r |]; ring_paths.
-        + rewrite list_sum_map_scal. unfold c. ring_paths.
+        + rewrite list_sum_map_mult_l. unfold c. ring_paths.
       - transitivity (list_sum (list_map (fun a => 0 * p y a) (acts y))).
         + apply list_sum_map_ext'. intros a. ring_paths.
-        + rewrite list_sum_map_scal. ring_paths. }
+        + rewrite list_sum_map_mult_l. ring_paths. }
     rewrite e, disc_expect_scal. ring_paths.
   Qed.
 

@@ -23,7 +23,7 @@
     Layer: MDP.
     Dependencies: BanditTrail, BanditPotential, BanditMonotone, BanditLists, BanditAscent, BanditSmooth,
     BanditSoftmax, SoftmaxPolicy, SoftmaxPartial, SoftmaxGradient,
-    StochasticPolicy; Analysis Exp; Combinatorics ListSum; Reals Axioms,
+    StochasticPolicy; Analysis Exp; Combinatorics ListSum, ListSumMap; Reals Axioms,
     Ring, Order, Inequalities, Abs, AbsTriangle, MinMax; Numbers
     Linarith; Hierarchy Operations, Notations, Orders, Ring, OrderedRing,
     OrderedField, RangeSum; HoTT Basics, Types, Truncations, Spaces.List,
@@ -35,7 +35,7 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Spaces.N
   ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField
   RangeSum.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp.
@@ -174,7 +174,7 @@ Section Absurd.
       pose proof (list_sum_sq_le l (p (k + t0))) as cs.
       rewrite (bandit_pi_sum l ne) in cs. rewrite Rmult_1_l in cs.
       pose proof (list_sum_map_le_inlist l _ _ (sq_bound k)) as sb.
-      rewrite list_sum_map_add, list_sum_map_const_R in sb.
+      rewrite list_sum_map_plus, list_sum_map_const_R in sb.
       pose proof (Rmult_le_compat_l _ _ _ (INR_nonneg (length l)) sb) as k1.
       assert (e : K * (pL (k + t0) + K * (C * G (k + t0)))
                   = K * pL (k + t0) + K * K * C * G (k + t0)) by ring_paths.

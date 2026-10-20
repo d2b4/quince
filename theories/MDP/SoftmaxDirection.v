@@ -25,7 +25,7 @@
     Dependencies: BanditLipschitz, BanditSoftmax, SoftmaxPolicy,
     PolicyGradient, PerformanceDifference, BellmanResidual,
     StochasticPolicy, BellmanOptimal, Mdp, Pmf, PmfExpectation; Analysis
-    Derivatives; Combinatorics ListSum; Reals Axioms, Ring, Order,
+    Derivatives; Combinatorics ListSum, ListSumMap; Reals Axioms, Ring, Order,
     Inequalities, Abs, AbsTriangle; Numbers Linarith; Hierarchy
     Operations, Notations, Orders, Ring, OrderedRing, OrderedField; HoTT
     Basics, Types, Spaces.List, Spaces.Finite, ExcludedMiddle.
@@ -34,7 +34,7 @@
 
 From HoTT Require Import Basics Types Spaces.List.Core Spaces.Finite.Finite ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Derivatives.
@@ -156,7 +156,7 @@ Section Direction.
     { unfold bandit_cov. rewrite softmax_value_mean. unfold softmax_dir, bandit_mean.
       transitivity (list_sum (list_map (fun b => p x b * (u x b * Q x b)) (acts x))
                     - V x * list_sum (list_map (fun b => p x b * u x b) (acts x))).
-      - rewrite <- list_sum_map_scal, <- list_sum_map_minus. apply list_sum_map_ext'. intros a.
+      - rewrite <- list_sum_map_mult_l, <- list_sum_map_minus. apply list_sum_map_ext'. intros a.
         ring_paths.
       - change (bandit_pi (acts x) (θ x)) with (p x). ring_paths. }
     rewrite e.
@@ -230,7 +230,7 @@ Section ExamplesDir.
     transitivity (0 * list_sum (list_map (fun a => softmax_weight acts θ x a
       * (pol_q t reward acts (softmax acts ne θ) γ hγ0 hγ1 x a
          - pol_value t reward acts (softmax acts ne θ) γ hγ0 hγ1 x)) (acts x))).
-    - rewrite <- list_sum_map_scal. apply list_sum_map_ext'. intros a. ring_paths.
+    - rewrite <- list_sum_map_mult_l. apply list_sum_map_ext'. intros a. ring_paths.
     - ring_paths.
   Qed.
 

@@ -25,7 +25,7 @@
     Layer: MDP.
     Dependencies: SoftmaxDirection, SoftmaxPolicy, SoftmaxPartial,
     BanditSoftmax, StochasticPolicy, BellmanResidual, Mdp, Pmf;
-    Combinatorics ListSum, FiniteSum, FiniteSumRing; Reals Axioms, Ring,
+    Combinatorics ListSum, ListSumMap, FiniteSum, FiniteSumRing; Reals Axioms, Ring,
     Order, Inequalities, Abs, AbsTriangle; Numbers Linarith; Hierarchy
     Operations, Notations, Orders, Ring, OrderedRing, OrderedField; HoTT Basics, Types, Truncations, Spaces.List,
     Spaces.Finite, ExcludedMiddle.
@@ -35,7 +35,7 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Spaces.Finite.Fin
   Spaces.Finite.Finite ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
-From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
+From Quince.Combinatorics Require Import ListSum ListSumMap FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.MDP Require Import Pmf Mdp BellmanResidual StochasticPolicy SoftmaxPolicy
@@ -161,7 +161,7 @@ Section Gradient.
     unfold dir, softmax_dir, softmax_grad.
     transitivity (softmax_visits x * list_sum (list_map (fun a => p x a * u x a * (Q x a - V x))
                                                  (acts x))); [ring_paths |].
-    rewrite <- list_sum_map_scal. apply list_sum_map_ext'. intros a. ring_paths.
+    rewrite <- list_sum_map_mult_l. apply list_sum_map_ext'. intros a. ring_paths.
   Qed.
 
   Lemma grad_sq_nonneg : 0 ≤ grad_sq.
@@ -230,7 +230,7 @@ Section Examples.
     unfold grad_sq, softmax_grad.
     refine (fsum_ext _ _ (fun x => _) @ fsum_zero).
     transitivity (0 * list_sum (list_map (fun _ => 0) (acts x))).
-    - rewrite <- list_sum_map_scal. apply list_sum_map_ext'. intros a.
+    - rewrite <- list_sum_map_mult_l. apply list_sum_map_ext'. intros a.
       rewrite softmax_visits_zero_weight. ring_paths.
     - ring_paths.
   Qed.

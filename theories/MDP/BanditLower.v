@@ -20,7 +20,7 @@
     Layer: MDP.
     Dependencies: BanditShare, BanditMonotone, BanditLists,
     BanditAscent, BanditSoftmax, SoftmaxPolicy, SoftmaxPartial,
-    SoftmaxGradient, StochasticPolicy; Analysis Exp; Combinatorics ListSum; Reals Axioms,
+    SoftmaxGradient, StochasticPolicy; Analysis Exp; Combinatorics ListSum, ListSumMap; Reals Axioms,
     Ring, Order, Inequalities, Abs, AbsTriangle; Numbers Linarith;
     Hierarchy Operations, Notations, Orders, Ring, OrderedRing,
     OrderedField; HoTT Basics, Types, Truncations, Spaces.List,
@@ -31,7 +31,7 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Spaces.Nat.Core
   ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp.
@@ -80,7 +80,7 @@ Section Lower.
     set (d := bandit_gap l r astar (th t)) in *.
     assert (h1 : pO t * d ≤ list_sum (list_map (fun a => opt a * g t a) l)).
     { assert (e : pO t * d = list_sum (list_map (fun a => d * (opt a * p t a)) l)).
-      { rewrite list_sum_map_scal. unfold opt_share. ring_paths. }
+      { rewrite list_sum_map_mult_l. unfold opt_share. ring_paths. }
       rewrite e. apply list_sum_map_le_inlist. intros a _.
       unfold d, bandit_gap, bandit_grad. pose proof (bandit_pi_nonneg l ne (th t) a) as pa.
       destruct (opt_cases r astar a) as [[e1 q] | [e1 q]]; rewrite e1.

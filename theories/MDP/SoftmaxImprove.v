@@ -30,7 +30,7 @@
     Dependencies: SoftmaxStep, SoftmaxGradient, SoftmaxDirection,
     BanditLipschitz, BanditSoftmax, SoftmaxPolicy, StochasticPolicy,
     OptimalPolicy, QValues, BellmanResidual, BellmanPolicy, BellmanOptimal, Mdp,
-    Pmf; Combinatorics ListSum, FiniteSum, FiniteSumRing; Reals Axioms,
+    Pmf; Combinatorics ListSum, ListSumMap, FiniteSum, FiniteSumRing; Reals Axioms,
     Ring, Order, Inequalities; Numbers Linarith; Hierarchy Operations,
     Notations, Orders, Ring, OrderedRing, OrderedField; HoTT Basics,
     Types, Spaces.List, Spaces.Finite, ExcludedMiddle.
@@ -40,7 +40,7 @@
 From HoTT Require Import Basics Types Spaces.List.Core Spaces.Finite.Fin Spaces.Finite.Finite
   ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
-From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
+From Quince.Combinatorics Require Import ListSum ListSumMap FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.MDP Require Import Pmf Mdp BellmanOptimal BellmanPolicy BellmanResidual OptimalPolicy
@@ -130,14 +130,14 @@ Section Improve.
                                               * (η * g x b))
                              (acts x))
                  = k * S).
-    { unfold S. rewrite <- list_sum_map_scal. apply list_sum_map_ext'. intros a.
+    { unfold S. rewrite <- list_sum_map_mult_l. apply list_sum_map_ext'. intros a.
       unfold bandit_grad, bandit_value. rewrite softmax_value_mean.
       change (bandit_pi (acts x) (θ x) a) with (p x a). unfold softmax_grad, k. ring_paths. }
     assert (e2 : list_sum (list_map (fun b => η * g x b
                                               * (η * g x b))
                              (acts x))
                  = (k * k) * S).
-    { unfold S. rewrite <- list_sum_map_scal. apply list_sum_map_ext'. intros a.
+    { unfold S. rewrite <- list_sum_map_mult_l. apply list_sum_map_ext'. intros a.
       unfold softmax_grad, k. ring_paths. }
     rewrite e1, e2 in h.
     assert (hS : 0 ≤ S).

@@ -23,7 +23,7 @@
     Layer: MDP.
     Dependencies: BanditEventually, BanditMonotone, BanditLists,
     BanditAscent, BanditSoftmax, SoftmaxPolicy, SoftmaxPartial, SoftmaxGradient,
-    StochasticPolicy; Analysis Exp; Combinatorics ListSum; Reals Axioms,
+    StochasticPolicy; Analysis Exp; Combinatorics ListSum, ListSumMap; Reals Axioms,
     Ring, Order, Inequalities, Abs, AbsTriangle; Numbers Linarith;
     Hierarchy Operations, Notations, Orders, Ring, OrderedRing,
     OrderedField; HoTT Basics, Types, Truncations, Spaces.List,
@@ -34,7 +34,7 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Spaces.Nat.Core
   ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp.
@@ -119,10 +119,10 @@ Section Lower.
     Lemma share_split (t : nat) : pO t * (SO t + SS t) = SO t.
     Proof.
       assert (eZ : SO t + SS t = softmax_Z (fun _ : Unit => l) (fun _ => th t) tt).
-      { rewrite <- list_sum_map_add. unfold softmax_Z. apply list_sum_map_ext'. intros a.
+      { rewrite <- list_sum_map_plus. unfold softmax_Z. apply list_sum_map_ext'. intros a.
         ring_paths. }
       assert (eP : pO t = / softmax_Z (fun _ : Unit => l) (fun _ => th t) tt * SO t).
-      { rewrite <- list_sum_map_scal. unfold opt_share. apply list_sum_map_ext'. intros a.
+      { rewrite <- list_sum_map_mult_l. unfold opt_share. apply list_sum_map_ext'. intros a.
         unfold bandit_pi, softmax_weight. ring_paths. }
       rewrite eZ, eP.
       pose proof (softmax_Z_pos _ (fun _ : Unit => ne) (fun _ => th t) tt) as hz.

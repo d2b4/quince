@@ -12,7 +12,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Hierarchy/RangeSum.v` | 213 | original [1] |
 | `theories/Hierarchy/DiagonalSum.v` | 99 | original over `Hierarchy/RangeSum` [2] |
 | `theories/Combinatorics/ListSum.v` | 113 | original [3] |
-| `theories/Combinatorics/ListSumMap.v` | 72 | original [4] |
+| `theories/Combinatorics/ListSumMap.v` | 99 | original [4] |
 | `theories/Combinatorics/ListConcat.v` | 72 | original [5] |
 | `theories/Combinatorics/ListMap2.v` | 32 | original [6] |
 | `theories/Combinatorics/Permutation.v` | 247 | original [7] |

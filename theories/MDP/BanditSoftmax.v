@@ -25,7 +25,7 @@
 
     Layer: MDP.
     Dependencies: SoftmaxPolicy, StochasticPolicy, SoftmaxPartial;
-    Analysis Derivatives, LimitFiniteSum, Exp; Combinatorics ListSum;
+    Analysis Derivatives, LimitFiniteSum, Exp; Combinatorics ListSum, ListSumMap;
     Reals Axioms, Ring, Order, Inequalities; Numbers Linarith; Hierarchy
     Operations, Notations, Orders, Ring, OrderedRing, OrderedField; HoTT
     Basics, Types, Spaces.List.
@@ -34,7 +34,7 @@
 
 From HoTT Require Import Basics Types Spaces.List.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Derivatives LimitFiniteSum.
@@ -90,14 +90,14 @@ Section Means.
   Lemma bandit_mean_plus (θ f g : B -> R)
     : bandit_mean θ (fun b => f b + g b) = bandit_mean θ f + bandit_mean θ g.
   Proof.
-    unfold bandit_mean. rewrite <- list_sum_map_add.
+    unfold bandit_mean. rewrite <- list_sum_map_plus.
     apply list_sum_map_ext'. intros b. ring_paths.
   Qed.
 
   Lemma bandit_mean_scal (θ : B -> R) (c : R) (f : B -> R)
     : bandit_mean θ (fun b => c * f b) = c * bandit_mean θ f.
   Proof.
-    unfold bandit_mean. rewrite <- list_sum_map_scal.
+    unfold bandit_mean. rewrite <- list_sum_map_mult_l.
     apply list_sum_map_ext'. intros b. ring_paths.
   Qed.
 
@@ -105,7 +105,7 @@ Section Means.
   Proof.
     unfold bandit_mean.
     transitivity (c * list_sum (list_map (bandit_pi θ) l)).
-    - rewrite <- list_sum_map_scal. apply list_sum_map_ext'. intros b. ring_paths.
+    - rewrite <- list_sum_map_mult_l. apply list_sum_map_ext'. intros b. ring_paths.
     - rewrite bandit_pi_sum. ring_paths.
   Qed.
 
@@ -172,7 +172,7 @@ Section Value.
                  (fun b => d b * r b + (- bandit_mean l θ d) * r b) (fun b => ltac:(ring_paths))).
       rewrite (bandit_mean_plus l), (bandit_mean_scal l). unfold bandit_value. ring_paths.
     - unfold bandit_grad, bandit_mean.
-      rewrite <- list_sum_map_scal, <- list_sum_map_minus.
+      rewrite <- list_sum_map_mult_l, <- list_sum_map_minus.
       apply list_sum_map_ext'. intros b. ring_paths.
   Qed.
 

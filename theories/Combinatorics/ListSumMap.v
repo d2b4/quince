@@ -1,13 +1,16 @@
 (** Sums of mapped lists: extensionality under membership, and under a
     semiring the sum of a pointwise sum, of a scalar multiple and of a
-    constant map.
+    constant map, and under a ring the sum of a negation and of a
+    pointwise difference.
 
     Original. The statement shapes are Mathlib's [List.sum_map_add],
-    [List.sum_map_mul_left] and [List.sum_const].
+    [List.sum_map_mul_left] and [List.sum_const]; the ring
+    statements are their analogues for negation and difference.
 
     Contents:
     1. Extensionality
     2. Sums under a semiring
+    3. Sums under a ring
 
     Layer: Combinatorics.
     Dependencies: Combinatorics ListSum; Hierarchy Operations,
@@ -69,4 +72,28 @@ Section SemiRing.
   Qed.
 
 End SemiRing.
+
+(** * 3. Sums under a ring *)
+
+Section Ring.
+
+  Context {A : Type} `{IsRing A} {X : Type}.
+
+  Lemma list_sum_map_neg (g : X -> A) (l : list X)
+    : list_sum (list_map (fun x => - g x) l) = - list_sum (list_map g l).
+  Proof.
+    induction l as [| x l IH]; [exact group_inv_unit^ |].
+    refine (ap (plus (- g x)) IH @ (group_inv_op _ _)^ @ ap neg _).
+    exact (abgroup_comm _ _).
+  Qed.
+
+  Lemma list_sum_map_minus (f g : X -> A) (l : list X)
+    : list_sum (list_map (fun x => f x - g x) l)
+      = list_sum (list_map f l) - list_sum (list_map g l).
+  Proof.
+    refine (@list_sum_map_plus A _ _ _ _ issemiring_isring X f (fun x => - g x) l @ _).
+    exact (ap (plus _) (list_sum_map_neg g l)).
+  Qed.
+
+End Ring.
 

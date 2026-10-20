@@ -28,7 +28,7 @@
 
     Layer: MDP.
     Dependencies: Mdp, BellmanPolicy, BellmanOptimal, Pmf,
-    PmfExpectation; Combinatorics ListSum; Reals Axioms, Ring, Order,
+    PmfExpectation; Combinatorics ListSum, ListSumMap; Reals Axioms, Ring, Order,
     Inequalities;
     Hierarchy Operations, Notations; HoTT Basics, Types, Spaces.List,
     Spaces.Finite.
@@ -37,7 +37,7 @@
 
 From HoTT Require Import Basics Types Spaces.List.Core Spaces.Finite.Fin Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy BellmanOptimal.
 Local Open Scope hierarchy_scope.
@@ -80,35 +80,6 @@ Theorem list_pmf_expect {B : Type} (l : list B) (w : B -> R) (hw : forall b, 0 â
   (hs : list_sum (list_map w l) = 1) (f : B -> R)
   : pmf_expect (list_pmf l w hw hs) f = list_sum (list_map (fun b => w b * f b) l).
 Proof. exact (list_outcomes_expect l w f). Qed.
-
-Lemma list_sum_map_minus {B : Type} (l : list B) (f g : B -> R)
-  : list_sum (list_map (fun b => f b - g b) l)
-    = list_sum (list_map f l) - list_sum (list_map g l).
-Proof.
-  induction l as [| b l IH]; [change (0 = 0 - 0); ring_paths |].
-  change (f b - g b + list_sum (list_map (fun b => f b - g b) l)
-          = f b + list_sum (list_map f l) - (g b + list_sum (list_map g l))).
-  rewrite IH. ring_paths.
-Qed.
-
-Lemma list_sum_map_scal {B : Type} (l : list B) (c : R) (f : B -> R)
-  : list_sum (list_map (fun b => c * f b) l) = c * list_sum (list_map f l).
-Proof.
-  induction l as [| b l IH]; [change (0 = c * 0); ring_paths |].
-  change (c * f b + list_sum (list_map (fun b => c * f b) l)
-          = c * (f b + list_sum (list_map f l))).
-  rewrite IH. ring_paths.
-Qed.
-
-Lemma list_sum_map_add {B : Type} (l : list B) (f g : B -> R)
-  : list_sum (list_map (fun b => f b + g b) l)
-    = list_sum (list_map f l) + list_sum (list_map g l).
-Proof.
-  induction l as [| b l IH]; [change (0 = 0 + 0); ring_paths |].
-  change (f b + g b + list_sum (list_map (fun b => f b + g b) l)
-          = f b + list_sum (list_map f l) + (g b + list_sum (list_map g l))).
-  rewrite IH. ring_paths.
-Qed.
 
 Lemma list_sum_map_ext' {B : Type} (l : list B) (f g : B -> R) (h : forall b, f b = g b)
   : list_sum (list_map f l) = list_sum (list_map g l).
@@ -170,7 +141,7 @@ Section Policy.
       = list_sum (list_map (fun a => lp_weight pol x a * act_value t reward Î³ W x a) (acts x)).
   Proof.
     unfold pol_bellman, bellman_op. rewrite pol_step_reward, pol_kernel_expect.
-    unfold pol_reward. rewrite pol_pmf_expect, <- list_sum_map_scal, <- list_sum_map_add.
+    unfold pol_reward. rewrite pol_pmf_expect, <- list_sum_map_mult_l, <- list_sum_map_plus.
     apply list_sum_map_ext'. intros a. unfold act_value. ring_paths.
   Qed.
 

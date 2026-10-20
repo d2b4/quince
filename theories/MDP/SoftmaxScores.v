@@ -28,7 +28,7 @@
     Dependencies: SoftmaxVanish, SoftmaxLimits, SoftmaxImprove,
     SoftmaxRate, SoftmaxStep, SoftmaxGradient, SoftmaxPolicy,
     StochasticPolicy, Mdp, Pmf; Analysis Sequences,
-    MonotoneConvergence, Exp; Combinatorics ListSum, FiniteSum,
+    MonotoneConvergence, Exp; Combinatorics ListSum, ListSumMap, FiniteSum,
     FiniteSumRing; Reals Axioms, Ring, Order, Inequalities;
     Numbers Linarith; Hierarchy Operations, Notations, Orders, Ring,
     OrderedRing, OrderedField; HoTT Basics, Types, Truncations,
@@ -39,7 +39,7 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Spaces.Nat.Core
   Spaces.Finite.Fin Spaces.Finite.Finite ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
-From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
+From Quince.Combinatorics Require Import ListSum ListSumMap FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences MonotoneConvergence Exp.
@@ -102,11 +102,11 @@ Section Scores.
   Theorem grad_sum_zero (k : nat) (x : X) : list_sum (list_map (g k x) (acts x)) = 0.
   Proof.
     unfold softmax_grad.
-    rewrite (list_sum_map_scal (acts x) (d k x) (fun a => p k x a * (Q k x a - V k x))).
+    rewrite (list_sum_map_mult_l (d k x) (fun a => p k x a * (Q k x a - V k x)) (acts x)).
     assert (e : list_sum (list_map (fun a => p k x a * (Q k x a - V k x)) (acts x)) = 0).
     { transitivity (list_sum (list_map (fun a => p k x a * Q k x a) (acts x))
                     - V k x * list_sum (list_map (p k x) (acts x))).
-      - rewrite <- list_sum_map_scal, <- list_sum_map_minus.
+      - rewrite <- list_sum_map_mult_l, <- list_sum_map_minus.
         apply list_sum_map_ext'. intros a. ring_paths.
       - rewrite (softmax_sum acts ne (th k) x).
         rewrite <- (pol_value_bellman t reward acts (softmax acts ne (th k)) γ hγ0 hγ1 x).
@@ -120,7 +120,7 @@ Section Scores.
     induction k as [| k IH]; [reflexivity |].
     transitivity (list_sum (list_map (th k x) (acts x))
                   + η * list_sum (list_map (g k x) (acts x))).
-    - rewrite <- list_sum_map_scal, <- list_sum_map_add. reflexivity.
+    - rewrite <- list_sum_map_mult_l, <- list_sum_map_plus. reflexivity.
     - rewrite grad_sum_zero, IH. ring_paths.
   Qed.
 

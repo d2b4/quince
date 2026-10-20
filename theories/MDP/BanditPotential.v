@@ -22,7 +22,7 @@
     Layer: MDP.
     Dependencies: BanditMonotone, BanditLists, BanditAscent, BanditSmooth,
     BanditSoftmax, SoftmaxPolicy, SoftmaxPartial, SoftmaxGradient,
-    StochasticPolicy; Analysis Exp; Combinatorics ListSum; Reals Axioms,
+    StochasticPolicy; Analysis Exp; Combinatorics ListSum, ListSumMap; Reals Axioms,
     Ring, Order, Inequalities, Abs, AbsTriangle, MinMax; Numbers
     Linarith; Hierarchy Operations, Notations, Orders, Ring, OrderedRing,
     OrderedField, RangeSum; HoTT Basics, Types, Truncations, Spaces.List,
@@ -34,7 +34,7 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Spaces.N
   ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField
   RangeSum.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp.
@@ -119,7 +119,7 @@ Section Potential.
         { transitivity (list_sum (list_map (fun a => ρ * bandit_pi l (th t) a
                                                     - bandit_pi l (th t) a * r a) l)).
           { apply list_sum_map_ext'. intros a. ring_paths. }
-          rewrite list_sum_map_minus, list_sum_map_scal, (bandit_pi_sum l ne).
+          rewrite list_sum_map_minus, list_sum_map_mult_l, (bandit_pi_sum l ne).
           unfold bandit_value, bandit_mean. ring_paths. }
         rewrite e1. reflexivity. }
       rewrite ea, es in k.
@@ -192,7 +192,7 @@ Section Potential.
     Lemma Ψ_step (k : nat) : Ψ (S (k + t0)) ≤ Ψ (k + t0) - η * ε / 3 * X (k + t0).
     Proof.
       refine (Rle_trans _ _ _ (list_sum_map_le_inlist l _ _ (step_lo k)) (Rle_rewrite_l _ (Rle_refl _))).
-      rewrite list_sum_map_minus, list_sum_map_scal. reflexivity.
+      rewrite list_sum_map_minus, list_sum_map_mult_l. reflexivity.
     Qed.
 
     Lemma X_lower (t : nat) : Δ * pL t ≤ K * X t.
@@ -200,7 +200,7 @@ Section Potential.
       pose proof (bandit_pi_pos l ne (th t) astar) as ps.
       apply (Rmult_le_reg_pos (p t astar)); [exact ps |].
       assert (e : p t astar * X t = list_sum (list_map (fun a => (lo a * p t a) * (lo a * p t a)) l)).
-      { rewrite <- list_sum_map_scal. apply list_sum_map_ext'. intros a.
+      { rewrite <- list_sum_map_mult_l. apply list_sum_map_ext'. intros a.
         rewrite (bandit_pi_ratio l (th t) a astar).
         transitivity ((lo a * lo a) * (exp (th t a - th t astar) * p t astar)
                       * (exp (th t a - th t astar) * p t astar)); [| ring_paths].

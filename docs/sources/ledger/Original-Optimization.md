@@ -49,7 +49,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/MDP/PerformanceDifference.v` | 180 | original over `MDP/BellmanResidual` and `QValues` [41] |
 | `theories/MDP/EmpiricalPmf.v` | 75 | original over `MDP/Pmf` and `PmfExpectation` [42] |
 | `theories/MDP/SampleComplexity.v` | 240 | original over `MDP/PerformanceDifference`, `Probability/Hoeffding` and `FiniteUnion` [43] |
-| `theories/MDP/StochasticPolicy.v` | 192 | original over `MDP/Mdp`, `BellmanPolicy` and `BellmanOptimal` [44] |
+| `theories/MDP/StochasticPolicy.v` | 163 | original over `MDP/Mdp`, `BellmanPolicy` and `BellmanOptimal` [44] |
 | `theories/MDP/PolicyGradient.v` | 191 | original over `MDP/StochasticPolicy`, `BellmanResidual` and `PerformanceDifference` [45] |
 | `theories/MDP/SoftmaxPolicy.v` | 201 | original over `MDP/PolicyGradient` and `Analysis/ExpDerivative`, `LnDerivative` [46] |
 | `theories/MDP/SoftmaxPartial.v` | 201 | original over `MDP/SoftmaxPolicy` and `BellmanResidual` [47] |

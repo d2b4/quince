@@ -39,7 +39,7 @@
     Dependencies: SoftmaxDirection, BanditLipschitz, BanditSoftmax, SoftmaxPolicy,
     PolicyGradient, PerformanceDifference, BellmanResidual,
     StochasticPolicy, BellmanOptimal, Mdp, Pmf, PmfExpectation; Analysis
-    Derivatives; Combinatorics ListSum; Reals Axioms, Ring, Order,
+    Derivatives; Combinatorics ListSum, ListSumMap; Reals Axioms, Ring, Order,
     Inequalities, Abs, AbsTriangle; Numbers Linarith; Hierarchy
     Operations, Notations, Orders, Ring, OrderedRing, OrderedField; HoTT
     Basics, Types, Spaces.List, Spaces.Finite, ExcludedMiddle.
@@ -48,7 +48,7 @@
 
 From HoTT Require Import Basics Types Spaces.List.Core Spaces.Finite.Finite ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Derivatives.

@@ -30,7 +30,7 @@
     Dependencies: StochasticPolicy, BellmanResidual,
     PerformanceDifference, BellmanOptimal, BellmanPolicy, Mdp, Pmf,
     PmfExpectation; Analysis FunctionLimits, Derivatives,
-    LimitFiniteSum; Combinatorics ListSum, FiniteSum, FiniteSumRing;
+    LimitFiniteSum; Combinatorics ListSum, ListSumMap, FiniteSum, FiniteSumRing;
     Reals Axioms, Ring, Order, Inequalities, Abs, Dist; Hierarchy
     Operations, Notations, Orders, Ring, OrderedRing, OrderedField; HoTT Basics, Types, Spaces.List,
     Spaces.Finite.
@@ -39,7 +39,7 @@
 
 From HoTT Require Import Basics Types Spaces.List.Core Spaces.Finite.Fin Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
-From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
+From Quince.Combinatorics Require Import ListSum ListSumMap FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
 From Quince.Analysis Require Import FunctionLimits Derivatives LimitFiniteSum.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy BellmanOptimal
@@ -145,7 +145,7 @@ Section PolicyGradient.
     match goal with |- disc_expect ?k ?g ?a ?b ?r ?s ?f / ?h = _ =>
       transitivity (/ h * disc_expect k g a b r s f); [ring_paths | rewrite <- disc_expect_scal] end.
     apply disc_expect_ext. intros x. unfold quotient_integrand.
-    rewrite <- list_sum_map_scal. apply list_sum_map_ext'. intros a. ring_paths.
+    rewrite <- list_sum_map_mult_l. apply list_sum_map_ext'. intros a. ring_paths.
   Qed.
 
   Lemma quotient_limit (x : X)
@@ -186,6 +186,6 @@ Proof.
                 (fun _ _ => derivable_pt_lim_const _ u) s) as g.
   refine (transport (derivable_pt_lim _ u) _ g).
   transitivity (disc_expect (pol_kernel t acts q) γ hγ0 hγ1 pol_rule s (fun _ => 0)).
-  - apply disc_expect_ext. intros x. unfold pg_integrand. rewrite list_sum_map_scal. ring_paths.
+  - apply disc_expect_ext. intros x. unfold pg_integrand. rewrite list_sum_map_mult_l. ring_paths.
   - rewrite disc_expect_const. ring_paths.
 Qed.

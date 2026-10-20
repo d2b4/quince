@@ -39,7 +39,7 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Spaces.Nat.Core
   Spaces.Finite.Fin Spaces.Finite.Finite ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
-From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
+From Quince.Combinatorics Require Import ListSum ListSumMap FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Exp.
@@ -140,7 +140,7 @@ Section Unbounded.
     set (S := list_sum (list_map (fun b => w b * p k x b) (acts x))) in hS.
     (** The sum [Σ_b w(b) exp θ_k(x, b)] is [Z_k(x)] times the weight. *)
     assert (eS : list_sum (list_map (fun b => w b * exp (th k x b)) (acts x)) = Z k * S).
-    { unfold S. rewrite <- list_sum_map_scal. apply list_sum_map_ext'. intros b.
+    { unfold S. rewrite <- list_sum_map_mult_l. apply list_sum_map_ext'. intros b.
       rewrite exp_weight. ring_paths. }
     assert (hlt : n * exp M < list_sum (list_map (fun b => w b * exp (th k x b)) (acts x))).
     { rewrite eS. refine (Rle_lt_trans _ (2 * (n * exp M) * S) _ _ _).

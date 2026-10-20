@@ -50,7 +50,7 @@ Section Lists.
   Lemma list_sum_map_const_R (l : list B) (c : R)
     : list_sum (list_map (fun _ => c) l) = INR (length l) * c.
   Proof.
-    refine (list_sum_map_const (A := R) _ l @ _).
+    refine (list_sum_map_const _ l @ _).
     rewrite INR_of_nat. reflexivity.
   Qed.
 
@@ -83,16 +83,16 @@ Section Lists.
       transitivity (list_sum (list_map (fun b => f a * f a
                                                   + ((0 - 2 * f a) * f b + f b * f b)) l)).
       { apply list_sum_map_ext'. intros b. ring_paths. }
-      rewrite list_sum_map_add, list_sum_map_add, list_sum_map_const_R,
-        (list_sum_map_scal l (0 - 2 * f a) f).
+      rewrite list_sum_map_plus, list_sum_map_plus, list_sum_map_const_R,
+        (list_sum_map_mult_l (0 - 2 * f a) f l).
       unfold S, Q, n. ring_paths. }
     assert (h : 0 ≤ list_sum (list_map (fun a => list_sum (list_map
                                           (fun b => (f a - f b) * (f a - f b)) l)) l)).
     { apply list_sum_map_nonneg. intros a. apply list_sum_map_nonneg. intros b.
       exact (Rle_0_sqr _). }
     rewrite (list_sum_map_ext' l _ _ e) in h.
-    rewrite list_sum_map_add, list_sum_map_add, (list_sum_map_scal l n),
-      (list_sum_map_scal l (0 - 2 * S) f), list_sum_map_const_R in h.
+    rewrite list_sum_map_plus, list_sum_map_plus, (list_sum_map_mult_l n _ l),
+      (list_sum_map_mult_l (0 - 2 * S) f l), list_sum_map_const_R in h.
     change (list_sum (list_map (fun b => f b * f b) l)) with Q in h.
     change (list_sum (list_map f l)) with S in h. fold n in h.
     assert (e2 : n * Q + ((0 - 2 * S) * S + n * Q) = 2 * (n * Q - S * S)) by ring_paths.

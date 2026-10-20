@@ -26,7 +26,7 @@
     Layer: MDP.
     Dependencies: PolicyGradient, StochasticPolicy, BellmanResidual,
     BellmanOptimal, Pmf; Analysis Exp, Ln, ExpDerivative, LnDerivative,
-    Derivatives, ChainRule, LimitFiniteSum; Combinatorics ListSum;
+    Derivatives, ChainRule, LimitFiniteSum; Combinatorics ListSum, ListSumMap;
     Reals Axioms, Ring, Order, Inequalities; Numbers Linarith; Hierarchy
     Operations, Notations, Orders, Ring, OrderedRing, OrderedField; HoTT
     Basics, Types, Spaces.List, Spaces.Finite.
@@ -35,7 +35,7 @@
 
 From HoTT Require Import Basics Types Spaces.List.Core Spaces.Finite.Fin Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Derivatives ChainRule ExpDerivative LnDerivative
@@ -83,7 +83,7 @@ Section Softmax.
     unfold softmax_weight.
     transitivity (list_sum (list_map (fun b => / softmax_Z θ s * exp (θ s b)) (acts s))).
     - apply list_sum_map_ext'. intros b. ring_paths.
-    - rewrite list_sum_map_scal.
+    - rewrite list_sum_map_mult_l.
       exact (Rinv_l_left (softmax_Z θ s) (Rlt_neq _ (softmax_Z_pos θ s))).
   Qed.
 
@@ -138,7 +138,7 @@ Section Softmax.
                             (acts s))
                 = / softmax_Z (line u) s
                   * list_sum (list_map (fun b => exp (line u s b) * d s b) (acts s))).
-    { rewrite <- list_sum_map_scal. apply list_sum_map_ext'. intros b. ring_paths. }
+    { rewrite <- list_sum_map_mult_l. apply list_sum_map_ext'. intros b. ring_paths. }
     rewrite e. ring_paths.
   Qed.
 
@@ -176,7 +176,7 @@ Section SoftmaxGradient.
     transitivity (list_sum (list_map (fun a => p x a * d x a * Q x a - V u x * (p x a * d x a))
                               (acts x)));
       [| apply list_sum_map_ext'; intros a; ring_paths].
-    rewrite !list_sum_map_minus, !list_sum_map_scal.
+    rewrite !list_sum_map_minus, !list_sum_map_mult_l.
     rewrite (pol_value_bellman t reward acts (pol u) γ hγ0 hγ1 x).
     change (lp_weight acts (pol u)) with p.
     change (list_sum (list_map (fun b : A x => p x b * d x b) (acts x))) with db. ring_paths.
