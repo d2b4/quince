@@ -6,19 +6,22 @@
     homomorphism of [M], and for fixed [m], acting on [m] is one from
     [R]; so zero and negatives act as expected, and a scalar passes
     through a finite sum. A ring is a module over itself by
-    multiplication.
+    multiplication, and under Funext the functions from any type into a
+    module form a module pointwise.
 
     Re-proved from Coq-HoTT Algebra.Rings.Module ([IsLeftModule],
     [lm_zero_l], [lm_zero_r], [lm_minus_one], [lm_neg],
     [isleftmodule_ring]; the module names no author) onto the Quince
     tower: a class over the operation classes with the action as an
     operation class, rather than a record over bundled abelian groups;
-    right modules are left out.
+    right modules are left out. The pointwise module is original here,
+    generalising Coq-HoTT Algebra.Rings.Vector's module of vectors.
 
     Contents:
     1. Scalar actions and left modules
     2. Zero, negatives and finite sums
     3. The ring as a module over itself
+    4. The pointwise module of functions
 
     Layer: Algebra.
     Dependencies: GroupHom, IntPower; Combinatorics ListSum; Hierarchy
@@ -103,3 +106,43 @@ Proof.
   - intros r s m. exact (sg_assoc (op := mult) r s m)^.
   - exact (monoid_unit_l (op := mult)).
 Defined.
+
+(** * 4. The pointwise module of functions *)
+
+(** The operations are definitions, not instances, so that instance
+    search never unifies with an arbitrary function type; a type of
+    functions, such as vectors or matrices, declares its instances from
+    them. *)
+
+Section Pointwise.
+
+  Context {R M : Type} (X : Type) `{Plus M, Zero M, Neg M, Scalar R M}.
+
+  Definition plus_pointwise : Plus (X -> M) := fun f g x => f x + g x.
+  Definition zero_pointwise : Zero (X -> M) := fun _ => 0.
+  Definition neg_pointwise : Neg (X -> M) := fun f x => - f x.
+  Definition scalar_pointwise : Scalar R (X -> M) := fun r f x => scalar r (f x).
+
+  Definition isleftmodule_pointwise `{Funext} `{Plus R, Mult R, One R} `{!IsLeftModule R M}
+    : @IsLeftModule R (X -> M) _ _ _ plus_pointwise zero_pointwise neg_pointwise scalar_pointwise.
+  Proof.
+    snrefine (Build_IsLeftModule _ _ _ _ _ _ _ _ _ (Build_IsAbGroup _ _ _ _
+      (Build_IsGroup _ _ _ _ (Build_IsMonoid _ _ _ (Build_IsSemiGroup _ _ _ _) _ _) _ _) _) _ _ _ _).
+    1: exact _.
+    all: intros; apply path_forall; intros ?.
+    - exact (sg_assoc (op := plus) _ _ _).
+    - exact (monoid_unit_l (op := plus) _).
+    - exact (monoid_unit_r (op := plus) _).
+    - exact (group_inv_l (op := plus) _).
+    - exact (group_inv_r (op := plus) _).
+    - exact (abgroup_comm (op := plus) _ _).
+    - exact (scalar_plus_l _ _ _).
+    - exact (scalar_plus_r _ _ _).
+    - exact (scalar_mult _ _ _).
+    - exact (scalar_one _).
+  Qed.
+
+End Pointwise.
+
+Example plus_pointwise_at {M : Type} `{Plus M} (X : Type) (f g : X -> M) (x : X)
+  : plus_pointwise (M := M) X f g x = f x + g x := idpath.

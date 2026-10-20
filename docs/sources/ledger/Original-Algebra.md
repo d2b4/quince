@@ -77,7 +77,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Tensor/TensorFree.v` | 176 | original over `Tensor/TensorRec`, `Algebra/FreeModuleRec` and `Combinatorics/FinArith` [66] |
 | `theories/Tensor/KroneckerProduct.v` | 141 | original over `Tensor/TensorFree`, `TensorFunctor` and `Algebra/MatrixRing` [67] |
 | `theories/Tensor/Shape.v` | 115 | original over `Combinatorics/FinArith` [68] |
-| `theories/Tensor/TensorArray.v` | 193 | original over `Tensor/Shape` and `Algebra/Matrix` [69] |
+| `theories/Tensor/TensorArray.v` | 178 | original over `Tensor/Shape` and `Algebra/Matrix` [69] |
 | `theories/Tensor/Contraction.v` | 152 | original over `Tensor/TensorArray`, `TensorFree` and `KroneckerProduct` [70] |
 | `theories/Tensor/FreeAlgebra.v` | 207 | original over `Tensor/FreeModuleOnRec` and `Algebra/AlgebraOver` [71] |
 | `theories/Tensor/TensorAlgebra.v` | 152 | original over `Tensor/FreeAlgebra`, `Algebra/QuotientRing`, `QuotientModule` and `IdealGenerated` [72] |

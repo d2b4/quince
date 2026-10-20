@@ -1,9 +1,10 @@
 (** Tensors as arrays. An array of shape [s] over a ring [R] is a
-    function from the indices of [s] to [R]; arrays of one shape form a
-    left module pointwise. Every map of indices [idx t -> idx s] pulls
-    arrays of shape [s] back to arrays of shape [t], linearly, and three
-    operations are such pullbacks: reshaping between shapes of equal
-    size, through the lexicographic numbering of the indices of each;
+    function from the indices of [s] to [R]; arrays of one shape form
+    a left module pointwise, as [Algebra/Module]'s functions do. Every
+    map of indices [idx t -> idx s] pulls arrays of shape [s] back to
+    arrays of shape [t], linearly, and three operations are such
+    pullbacks: reshaping between shapes of equal size, through the
+    lexicographic numbering of the indices of each;
     transposing two adjacent indices at a position; and reading a vector
     or a matrix as an array of shape [[n]] or [[m; n]]. The outer product
     of arrays of shapes [s] and [t] has shape [s ++ t] and is bilinear.
@@ -43,30 +44,14 @@ Section TensorArray.
 
   Definition tensor_array : Type := idx s -> R.
 
-  Global Instance plus_array : Plus tensor_array := fun a b x => a x + b x.
-  Global Instance zero_array : Zero tensor_array := fun _ => 0.
-  Global Instance neg_array : Neg tensor_array := fun a x => - a x.
-  Global Instance scalar_array : Scalar R tensor_array := fun r a x => r * a x.
+  Global Instance plus_array : Plus tensor_array := plus_pointwise (idx s).
+  Global Instance zero_array : Zero tensor_array := zero_pointwise (idx s).
+  Global Instance neg_array : Neg tensor_array := neg_pointwise (idx s).
+  Global Instance scalar_array : Scalar R tensor_array := scalar_pointwise (idx s).
 
   Example plus_array_at (a b : tensor_array) (x : idx s) : (a + b) x = a x + b x := idpath.
 
-  Global Instance isleftmodule_array `{Funext} : IsLeftModule R tensor_array.
-  Proof.
-    snrefine (Build_IsLeftModule _ _ _ _ _ _ _ _ _ (Build_IsAbGroup _ _ _ _
-      (Build_IsGroup _ _ _ _ (Build_IsMonoid _ _ _ (Build_IsSemiGroup _ _ _ _) _ _) _ _) _) _ _ _ _).
-    1: exact _.
-    all: intros; apply path_forall; intro i.
-    - exact (sg_assoc (op := plus) _ _ _).
-    - exact (monoid_unit_l (op := plus) _).
-    - exact (monoid_unit_r (op := plus) _).
-    - exact (group_inv_l (op := plus) _).
-    - exact (group_inv_r (op := plus) _).
-    - exact (abgroup_comm (op := plus) _ _).
-    - exact (ring_distr_r _ _ _).
-    - exact (ring_distr_l _ _ _).
-    - exact (sg_assoc (op := mult) _ _ _)^.
-    - exact (monoid_unit_l (op := mult) _).
-  Defined.
+  Global Instance isleftmodule_array `{Funext} : IsLeftModule R tensor_array := isleftmodule_pointwise (idx s).
 
 End TensorArray.
 

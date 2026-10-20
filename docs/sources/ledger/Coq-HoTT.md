@@ -76,12 +76,12 @@
 | HoTT.Algebra.Rings.Localization (the operation instances) | `theories/Algebra/Localization.v` | 548 | 150 | reproved [53] |
 | HoTT.Algebra.Rings.Localization (with `rng_localization_ind`) | `theories/Algebra/LocalizationRing.v` | 548 | 99 | reproved (every ring law by `cring_paths` on representatives; invertibility as an explicit inverse `1 / s`) |
 | HoTT.Algebra.Rings.Localization | `theories/Algebra/LocalizationRec.v` | 548 | 118 | reproved [54] |
-| HoTT.Algebra.Rings.Module | `theories/Algebra/Module.v` | 718 | 105 | reproved [55] |
+| HoTT.Algebra.Rings.Module | `theories/Algebra/Module.v` | 718 | 148 | reproved [55] |
 | HoTT.Algebra.Rings.Module | `theories/Algebra/ModuleHom.v` | 718 | 96 | reproved [56] |
 | HoTT.Algebra.Rings.Module | `theories/Algebra/Submodule.v` | 718 | 156 | reproved (predicates with instances; the zero and whole submodules, intersections, sums and preimages added) |
 | HoTT.Algebra.Rings.Module | `theories/Algebra/QuotientModule.v` | 718 | 151 | reproved [57] |
-| HoTT.Algebra.Rings.Vector, Algebra.Rings.KroneckerDelta | `theories/Algebra/FreeModule.v` | 365 | 113 | reproved [58] |
-| HoTT.Algebra.Rings.Matrix | `theories/Algebra/Matrix.v` | 1049 | 139 | reproved [59] |
+| HoTT.Algebra.Rings.Vector, Algebra.Rings.KroneckerDelta | `theories/Algebra/FreeModule.v` | 365 | 97 | reproved [58] |
+| HoTT.Algebra.Rings.Matrix | `theories/Algebra/Matrix.v` | 1049 | 127 | reproved [59] |
 | HoTT.Algebra.Rings.Matrix | `theories/Algebra/MatrixRing.v` | 1049 | 147 | reproved [60] |
 | HoTT.Algebra.Rings.Matrix | `theories/Algebra/MatrixTranspose.v` | 1049 | 159 | reproved [61] |
 | HoTT.Algebra.Universal.Algebra | `theories/Algebra/UAlgebra.v` | 153 | 130 | adapted [62] |
@@ -152,7 +152,7 @@ Notes:
 52. (coprime as one in the sum of the ideals; injectivity on the quotient by the intersection directly under Univalence, not through the first isomorphism theorem; `chinese_remainder_prod` left out)
 53. (a class over the operation classes; well-definedness in both arguments at once by `cring_paths`; powers left out)
 54. (inverses given as a function, made multiplicative by uniqueness of inverses; uniqueness of the induced map against any homomorphism agreeing on the ring)
-55. (a class over the operation classes with a `Scalar` action class, not a record over bundled abelian groups; scalars over finite sums added; right modules left out)
+55. (a class over the operation classes with a `Scalar` action class, not a record over bundled abelian groups; scalars over finite sums added; the pointwise module of functions from any type added, which `FreeModule`, `Matrix` and `Tensor/TensorArray` instantiate; right modules left out)
 56. (a class on maps; scalar multiplication over a commutative ring as a homomorphism added; the wild category of modules left out)
 57. (over the quotient group with operation-class instances; the kernel of the projection under Univalence and the universal property added; the first isomorphism theorem as injectivity and the surjective case)
 58. (vectors as functions on `Fin n` under Funext rather than lists of length `n`; sums with one nonzero term over `sum_fin`; the decomposition in the basis added)

@@ -1,6 +1,8 @@
 (** Matrices over a ring. An [m × n] matrix is a function of a row in
     [Fin m] and a column in [Fin n]; under Funext the matrices of a
-    given size form a left module under entrywise operations. The
+    given size form a left module under entrywise operations, as
+    [Module]'s pointwise module of functions into [FreeModule]'s
+    vectors. The
     product of an [m × n] and an [n × k] matrix has as entry [(i, j)]
     the sum over [l] of [A i l · B l j], and the identity matrix has
     the Kronecker delta of [FreeModule] as entries. The product is
@@ -46,31 +48,17 @@ Section Matrix.
 
   Definition matrix (m n : nat) : Type := Fin m -> Fin n -> R.
 
-  Global Instance plus_matrix (m n : nat) : Plus (matrix m n) := fun A B i j => A i j + B i j.
-  Global Instance zero_matrix (m n : nat) : Zero (matrix m n) := fun _ _ => 0.
-  Global Instance neg_matrix (m n : nat) : Neg (matrix m n) := fun A i j => - A i j.
-  Global Instance scalar_matrix (m n : nat) : Scalar R (matrix m n) := fun r A i j => r * A i j.
+  Global Instance plus_matrix (m n : nat) : Plus (matrix m n) := plus_pointwise (M := fvec n) (Fin m).
+  Global Instance zero_matrix (m n : nat) : Zero (matrix m n) := zero_pointwise (M := fvec n) (Fin m).
+  Global Instance neg_matrix (m n : nat) : Neg (matrix m n) := neg_pointwise (M := fvec n) (Fin m).
+  Global Instance scalar_matrix (m n : nat) : Scalar R (matrix m n)
+    := scalar_pointwise (M := fvec n) (Fin m).
 
   Example plus_matrix_at (m n : nat) (A B : matrix m n) (i : Fin m) (j : Fin n)
     : (A + B) i j = A i j + B i j := idpath.
 
-  Global Instance isleftmodule_matrix `{Funext} (m n : nat) : IsLeftModule R (matrix m n).
-  Proof.
-    snrefine (Build_IsLeftModule _ _ _ _ _ _ _ _ _ (Build_IsAbGroup _ _ _ _
-      (Build_IsGroup _ _ _ _ (Build_IsMonoid _ _ _ (Build_IsSemiGroup _ _ _ _) _ _) _ _) _) _ _ _ _).
-    1: exact _.
-    all: intros; apply path_forall; intro i; apply path_forall; intro j.
-    - exact (sg_assoc (op := plus) _ _ _).
-    - exact (monoid_unit_l (op := plus) _).
-    - exact (monoid_unit_r (op := plus) _).
-    - exact (group_inv_l (op := plus) _).
-    - exact (group_inv_r (op := plus) _).
-    - exact (abgroup_comm (op := plus) _ _).
-    - exact (ring_distr_r _ _ _).
-    - exact (ring_distr_l _ _ _).
-    - exact (sg_assoc (op := mult) _ _ _)^.
-    - exact (monoid_unit_l (op := mult) _).
-  Defined.
+  Global Instance isleftmodule_matrix `{Funext} (m n : nat) : IsLeftModule R (matrix m n)
+    := isleftmodule_pointwise (M := fvec n) (Fin m).
 
   (** * 2. Products and the identity matrix *)
 

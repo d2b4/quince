@@ -1,6 +1,6 @@
 (** The free module of rank [n]. Under Funext, the functions from
     [Fin n] into a ring form a left module under pointwise sums and
-    left multiplication. The Kronecker delta [δ i j] is one when
+    left multiplication, as [Module]'s pointwise module. The Kronecker delta [δ i j] is one when
     [i = j] and zero otherwise, using decidable paths on [Fin n]; the
     basis vector [e j] is [i ↦ δ i j]. A finite sum all of whose terms
     but the [j]-th vanish is that term; so evaluating a sum of vectors
@@ -54,30 +54,14 @@ Section FreeModule.
 
   Definition fvec : Type := Fin n -> R.
 
-  Global Instance plus_fvec : Plus fvec := fun v w i => v i + w i.
-  Global Instance zero_fvec : Zero fvec := fun _ => 0.
-  Global Instance neg_fvec : Neg fvec := fun v i => - v i.
-  Global Instance scalar_fvec : Scalar R fvec := fun r v i => r * v i.
+  Global Instance plus_fvec : Plus fvec := plus_pointwise (Fin n).
+  Global Instance zero_fvec : Zero fvec := zero_pointwise (Fin n).
+  Global Instance neg_fvec : Neg fvec := neg_pointwise (Fin n).
+  Global Instance scalar_fvec : Scalar R fvec := scalar_pointwise (Fin n).
 
   Example scalar_fvec_at (r : R) (v : fvec) (i : Fin n) : scalar r v i = r * v i := idpath.
 
-  Global Instance isleftmodule_fvec `{Funext} : IsLeftModule R fvec.
-  Proof.
-    snrefine (Build_IsLeftModule _ _ _ _ _ _ _ _ _ (Build_IsAbGroup _ _ _ _
-      (Build_IsGroup _ _ _ _ (Build_IsMonoid _ _ _ (Build_IsSemiGroup _ _ _ _) _ _) _ _) _) _ _ _ _).
-    1: exact _.
-    all: intros; apply path_forall; intro i.
-    - exact (sg_assoc (op := plus) _ _ _).
-    - exact (monoid_unit_l (op := plus) _).
-    - exact (monoid_unit_r (op := plus) _).
-    - exact (group_inv_l (op := plus) _).
-    - exact (group_inv_r (op := plus) _).
-    - exact (abgroup_comm (op := plus) _ _).
-    - exact (ring_distr_r _ _ _).
-    - exact (ring_distr_l _ _ _).
-    - exact (sg_assoc (op := mult) _ _ _)^.
-    - exact (monoid_unit_l (op := mult) _).
-  Defined.
+  Global Instance isleftmodule_fvec `{Funext} : IsLeftModule R fvec := isleftmodule_pointwise (Fin n).
 
   Global Instance isgrouphom_fvec_eval (i : Fin n) : IsGroupHom (A := fvec) plus plus (fun v => v i)
     := Build_IsGroupHom fvec R plus plus (fun v => v i) (fun _ _ => idpath).
