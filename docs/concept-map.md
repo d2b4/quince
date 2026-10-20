@@ -496,14 +496,7 @@ inequality lemmas of `Analysis/` are now one call of it.
 Open from the review of section 9 (2026-10-20), in the order the
 process takes them:
 
-1. Bilinear and two-argument multilinear maps not related.
-   `Algebra/Bilinear`'s `IsBilinear` and `Tensor/Multilinear`'s
-   `IsMultilinear` at `n = 2` are one notion in two encodings, and no
-   lemma converts between them; `Tensor/TensorProduct` states its
-   universal property with the first, the tensor power files with the
-   second. Fix: `IsBilinear f <-> IsMultilinear (fun v => f (v 0) (v
-   1))` over `Fin 2` in `Tensor/Multilinear`.
-2. Propositions ending in `Defined`. Twenty-two proofs of `hProp`s
+1. Propositions ending in `Defined`. Twenty-two proofs of `hProp`s
    that nothing reduces through end in `Defined`, against
    `docs/standards/proofs.md`: seven `multiples_of_*` lemmas of
    `Divisibility` (a truncated predicate), `lagrange` and
@@ -514,7 +507,7 @@ process takes them:
    `term_rec_restrict`, `term_restrict_rec`, `term_rec_unique`
    (`UATermRec`). With all twenty-two switched to `Qed` the whole tree
    builds (checked by the review, then reverted). Fix: switch them.
-3. Map rows. The two constructive-algebra rows of this section are
+2. Map rows. The two constructive-algebra rows of this section are
    over 500 characters (510 and 566) and carry refounding dates that
    belong to commit messages. Fix: shorten both; it fits any batch
    of this review.

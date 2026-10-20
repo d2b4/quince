@@ -73,7 +73,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Tensor/FormalSum.v` | 98 | original [62] |
 | `theories/Tensor/FreeModuleOn.v` | 160 | original over `Tensor/FormalSum` and `Algebra/Module` [63] |
 | `theories/Tensor/FreeModuleOnRec.v` | 164 | original over `Tensor/FreeModuleOn` and `Algebra/FreeModuleRec` [64] |
-| `theories/Tensor/Multilinear.v` | 129 | original over `Algebra/ModuleHom` [65] |
+| `theories/Tensor/Multilinear.v` | 191 | original over `Algebra/ModuleHom` [65] |
 | `theories/Tensor/TensorFree.v` | 176 | original over `Tensor/TensorRec`, `Algebra/FreeModuleRec` and `Combinatorics/FinArith` [66] |
 | `theories/Tensor/KroneckerProduct.v` | 141 | original over `Tensor/TensorFree`, `TensorFunctor` and `Algebra/MatrixRing` [67] |
 | `theories/Tensor/Shape.v` | 115 | original over `Combinatorics/FinArith` [68] |
@@ -152,7 +152,7 @@ Notes:
 62. (formal sums, lists of coefficient-generator pairs on any type; scaling; the steps that swap, merge and drop terms, compatible with concatenation; Mathlib `LinearAlgebra.Finsupp` for the statement shapes)
 63. (the free module on a type as the set quotient of formal sums by the steps; terms moving past sums; the left module laws; the generators)
 64. (evaluation of formal sums; the induced homomorphism, sending each generator to its image, and its uniqueness; the free module on `Fin n` isomorphic to `fvec n`; Mathlib `Finsupp.linearCombination` for the statement shapes)
-65. (updating one coordinate of a dependent function on `Fin n`; `IsMultilinear` for a family of modules; a homomorphism in each coordinate, zero when a coordinate is, composites with homomorphisms; Mathlib `LinearAlgebra.Multilinear.Basic` for the statement shapes)
+65. (updating one coordinate of a dependent function on `Fin n`; `IsMultilinear` for a family of modules; a homomorphism in each coordinate, zero when a coordinate is, composites with homomorphisms; on `Fin 2`, `IsBilinear f` iff the uncurried map is multilinear; Mathlib `LinearAlgebra.Multilinear.Basic` for the statement shapes)
 66. (homomorphisms out of `Rᵐ ⊗ Rⁿ` determined on pure tensors of basis vectors; the Kronecker delta on pairs; `Rᵐ ⊗ Rⁿ ≃ Rᵐⁿ` as modules through `equiv_fin_mul`, basis to basis, the coordinates of `u ⊗ w` the products `u i * w j`; Mathlib `Basis.tensorProduct` for the statement shapes)
 67. (the Kronecker product of matrices, its entries at pairs of indices; it represents `f_A ⊗ f_B` through `Tensor/TensorFree`'s isomorphisms; the mixed product law from functoriality and the faithfulness of the matrix action, with no sum reindexed; the Kronecker product of identities the identity; transposition distributing over it by computation; Mathlib `Matrix.kroneckerMap`, `Matrix.mul_kronecker_mul` for the statement shapes)
 68. (shapes as lists of dimensions; index tuples; the size of a shape; `idx (s ++ t) ≃ idx s × idx t`; `idx s ≃ Fin (size s)`, lexicographic through `equiv_fin_mul`; exchanging two adjacent coordinates at a position, an involution; inserting a repeated coordinate at a position; numpy's `ndarray.shape` and `ravel_multi_index` for the statement shapes)
