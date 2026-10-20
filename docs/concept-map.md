@@ -566,4 +566,40 @@ lattice is a DCPO (`OrderTheory/CompleteLatticeDCPO`). `HPropDCPO`'s `hprop_exis
 `HProp`; its least-upper-bound proof stays, as its order is
 implication, not the lattice order.
 
-None is open.
+Open, from the review of section 4 on 2026-10-20:
+
+1. **Monoid laws of finite sums proved twice.** `Algebra/PairSums`
+   proves `sum_fin_zero` and `sum_fin_plus` for a commutative monoid,
+   the statements and context of `Combinatorics/FiniteSum`'s;
+   `Algebra/FreeModule` proves `sum_fin_single` for an abelian group,
+   an instance of `FiniteSum`'s for a commutative monoid; and
+   `LinearAlgebra/PermSum` proves `fsum_single` for a commutative ring
+   with an extra `DecidablePaths X`, which `FiniteSum`'s needs neither.
+   Sixteen files import `PairSums` and four `PermSum`; a file importing
+   both copies gets whichever it imports last. Fixing it leaves one
+   proof of each: delete the copies and import `Combinatorics/FiniteSum`,
+   with the statements unchanged. One batch.
+2. **Ring laws of finite sums restated at each layer.**
+   `Combinatorics/FiniteSum` stops at commutative monoids, so every layer
+   that needs a constant factor or a difference out of a finite sum
+   proves it again: `Algebra/Matrix`'s `sum_fin_mult_l` and
+   `sum_fin_mult_r` for a ring, `LinearAlgebra/FunSum`'s `fsum_scale_r`
+   for a commutative ring, `Probability/FiniteSpace`'s `sum_fin_scal`,
+   `Analysis/Taylor2`'s `sum_fin_minus` and `MDP/FiniteSelect`'s
+   `fsum_mult_r` at `R`, the last three because their layers may not
+   import `Algebra/` or `LinearAlgebra/`. Likewise `PairSums`'
+   `sum_fin_swap` and `FunSum`'s `fsum_swap` are monoid laws outside
+   `Combinatorics/`. Nineteen files name them. Fixing it states the
+   factor, difference and swap laws once in `Combinatorics/`, over
+   `Hierarchy/Ring`'s classes (which `Combinatorics/` may import), and
+   makes the others those at their rings, names and statements
+   unchanged. One batch.
+3. **Order laws of finite sums restated at each layer.**
+   `Analysis/VectorBounds`' `sum_fin_le` (at `R`),
+   `LinearAlgebra/EuclideanNorm`'s `sum_fin_nonneg` (for an ordered
+   field) and `MDP/FiniteSelect`'s `fsum_le` and `fsum_term_le` (at `R`)
+   are monotonicity and positivity of finite sums, which no file of
+   `Combinatorics/` states. Ten files name them. Fixing it states them
+   once in `Combinatorics/` over `Hierarchy/OrderedRing`'s ordered
+   semirings and makes the four those at their rings, names and
+   statements unchanged. One batch, after (2), whose file it extends.

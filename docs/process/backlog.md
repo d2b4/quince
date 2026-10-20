@@ -10,12 +10,12 @@ maintain status columns.
 - 2026-10-16: Next UniMath batch candidates, by what they unlock:
   `OrderTheory.DCPOs.Examples.IdealCompletion` (745), the last DCPO
   module apart from AlternativeDefinitions, which needs a treatment of
-  the universe of ideals (upstream uses propositional resizing);
-  `Combinatorics.Lists` (411), `Vectors` (358) and `MoreLists` (441),
-  which need a port of `StandardFiniteSets` or a restatement over
-  Coq-HoTT's `Fin`; `Combinatorics.CGraph` (287), now over the ported
-  `Combinatorics/Graph`; `Combinatorics.WellFoundedRelations` (277),
-  heavy on function-extensionality path algebra.
+  the universe of ideals (upstream uses propositional resizing). The
+  `Combinatorics.Lists`, `Vectors`, `MoreLists`, `CGraph` and
+  `WellFoundedRelations` candidates this line once listed were dropped
+  by the review of section 4 (2026-10-20): work is chosen by the map,
+  whose lists row follows the kernel's lists and records that UniMath's
+  vector-encoded lists are not followed.
 - 2026-10-17: The `PartialOrder` and `DCPO` records of `OrderTheory/`
   were refounded on `Hierarchy/Orders` the same day; the remaining
   restatements of hierarchy laws in `OrderTheory/` are the explicit
