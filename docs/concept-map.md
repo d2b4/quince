@@ -748,15 +748,13 @@ from `Additive` to `ZeroObject`, and `opposite_kernel` and
 `iso_cokernel` and `cokernel_id` are their duals at the opposite, each
 in one line, with names and statements unchanged.
 
-Open from the review of section 7 (2026-10-20), in the order the
-process takes them:
+Fixed on 2026-10-20, from the review of section 7: `Categories/Coreflection`
+repeating `Reflection`. A coreflection along `F` is a reflection along
+`functor_opp F` (`iscoreflection_opposite`, by `idpath`), and
+`coreflection_opposite` reads it as one; `coref_beta`, `coref_unique`,
+`coref_map_arrow`, `coref_map_natural` and `iso_coreflection` are their
+duals there, each in one line, with names and statements unchanged. The
+adjunction half of the file stays, since it would need adjunctions of
+the opposite.
 
-3. `Categories/Coreflection` repeating `Reflection`. `IsCoreflection F
-   eps` is `IsReflection (functor_opp F) eps` by definition, since
-   `Functor`'s `functor_opp` keeps `fmor`. `coref_beta`,
-   `coref_unique`, `coref_map_arrow`, `coref_map_natural` and
-   `iso_coreflection` repeat the proofs of `refl_beta`, `refl_unique`,
-   `refl_map_arrow`, `refl_map_natural` and `iso_reflection`. Fix: derive
-   the five from `Reflection`'s at `functor_opp F`, using finding 2's
-   isomorphisms of the opposite; the adjunction half of the file, which
-   would need adjunctions of the opposite, stays.
+No known defect is open.
