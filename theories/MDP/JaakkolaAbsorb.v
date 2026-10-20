@@ -14,7 +14,8 @@
     [γ (C + 1)/C < 1], the bound [‖|δ| + ε‖ ≤ (C + 1)/C ‖δ‖] and the
     case analysis inside [Jaakkola_alpha_beta_bounded], lines 3306-3355
     and 3681-3944 read; the module names no author; IBM's FormalML
-    project).
+    project). The margin [C = 2γ/(1 - γ)] gives
+    [γ (C + 1)/C = (1 + γ)/2 < 1].
     Changes: pointwise, for one outcome, with the probability left to
     [MDP/JaakkolaBounded]; coordinates [Fin n]; one invariant (at most
     [C e], or dominated) carried by induction, with a case on the
@@ -26,8 +27,9 @@
     Contents:
     1. Lemma 3's recursion
     2. Absorption below [C e] and domination above it
-    3. The drift run tends to 0
-    4. Examples
+    3. The margin
+    4. The drift run tends to 0
+    5. Examples
 
     Layer: MDP.
     Dependencies: MDP JaakkolaSplit, TsitsiklisNorm; Analysis Sequences;
@@ -131,7 +133,38 @@ Section Absorb.
   Qed.
 End Absorb.
 
-(** * 3. The drift run tends to 0 *)
+(** * 3. The margin *)
+
+(** [C = 2γ/(1 - γ)], so that [γ (C + 1)/C = (1 + γ)/2 < 1]. *)
+Definition jaakkola_margin (g : R) : R := 2 * g / (1 - g).
+
+Example jaakkola_margin_half : jaakkola_margin (/ 2) = 2.
+Proof. unfold jaakkola_margin. field_paths. exact (Logic.conj (Rlt_Req_neq' _ Rlt_0_2) (Rlt_Req_neq' _ Rlt_0_1)). Qed.
+
+Section Margin.
+  Context (g : R) (hg0 : 0 < g) (hg1 : g < 1).
+
+  Lemma margin_pos : 0 < jaakkola_margin g.
+  Proof. exact (Rdiv_pos (2 * g) (1 - g) (ltac:(linarith)) (ltac:(linarith))). Qed.
+
+  Lemma margin_factor : g * ((jaakkola_margin g + 1) / jaakkola_margin g) = (1 + g) / 2.
+  Proof.
+    unfold jaakkola_margin. field_paths.
+    exact (Logic.conj (Rlt_Req_neq' _ Rlt_0_2) (Logic.conj (Rlt_Req_neq' (1 - g) (ltac:(linarith))) (Rlt_Req_neq' _ hg0))).
+  Qed.
+
+  Lemma margin_le : g * (jaakkola_margin g + 1) ≤ jaakkola_margin g.
+  Proof.
+    pose proof margin_pos as hC.
+    assert (q : g * (jaakkola_margin g + 1) = jaakkola_margin g * (g * ((jaakkola_margin g + 1) / jaakkola_margin g)))
+      by (field_paths; exact (Rlt_Req_neq' _ hC)).
+    rewrite q, margin_factor.
+    pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hC) (ltac:(linarith) : (1 + g) / 2 ≤ 1)).
+    rewrite Rmult_1_r in X. exact X.
+  Qed.
+End Margin.
+
+(** * 4. The drift run tends to 0 *)
 
 Section Pointwise.
   Context (n : nat) (g C : R) (hg : 0 ≤ g) (hC : 0 < C) (hgC : g * (C + 1) ≤ C)
@@ -167,7 +200,7 @@ Section Pointwise.
   Qed.
 End Pointwise.
 
-(** * 4. Examples *)
+(** * 5. Examples *)
 
 Example lemma3_run_zero (n : nat) (g : R) (a b : nat -> Fin n -> R) (v : Fin n -> R)
   : lemma3_run n g a b v 0 = v := idpath.
