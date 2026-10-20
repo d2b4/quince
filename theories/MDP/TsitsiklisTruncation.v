@@ -20,8 +20,8 @@
     of [wₙ²] below [Bₙ]; in the form with one bound [b]
     ([lemma1_alpha_beta_alt]) [Bₙ] is the real part of that conditional
     expectation; [lemma1_alpha_beta_alt_uniform] and
-    [lemma1_alpha_alpha] are instances not stated here; the unused
-    hypothesis [Σ βₙ = ∞] dropped; bounds on partial sums of [Σ βₙ²].
+    [lemma1_alpha_alpha] are instances not stated here; [Σ βₙ = ∞]
+    dropped; partial sums of [Σ βₙ²] bounded; the bound on [B] merely exists.
 
     Contents:
     1. The truncated noise
@@ -82,7 +82,7 @@ Section Truncation.
     (hv : forall n, {g : X -> ennreal
                      & prod (is_cond_exp_pos (pmeasure P) (F n) (fun x => of_real (w n x * w n x)) g)
                          (ae (pmeasure P) (fun x => g x ≤ of_real (B n x)))})
-    (hB : ae (pmeasure P) (fun x => {b : R & forall n, B n x ≤ b}))
+    (hB : ae (pmeasure P) (fun x => merely {b : R & forall n, B n x ≤ b}))
     (ha : ae (pmeasure P) (fun x => cv_infty (sum_range (fun n => alpha n x))))
     (hrec : forall n x, W (S n) x = (1 - alpha n x) * W n x + w n x * beta n x).
 
@@ -175,7 +175,7 @@ Section Truncation.
     : ae (pmeasure P) (fun x => Un_cv (fun n => W n x) 0).
   Proof.
     refine (ae_mono (pmeasure P) _ _ (fun x v => _) (ae_and (pmeasure P) _ _ (ae_countable (pmeasure P) _ lim) hB)).
-    cbn in v. destruct v as [l [b hb]].
+    cbn in v. destruct v as [l hb]. strip_truncations. destruct hb as [b hb].
     pose proof (archimedes b) as q. strip_truncations. destruct q as [k hk].
     exact (transport (fun u => Un_cv u 0)
              (path_forall _ _ (trunc_agree k x (fun n => Rle_trans _ _ _ (hb n) (Rlt_le_incl _ _ hk))))
@@ -243,7 +243,7 @@ Proof.
             hrec A hA).
   - exists (hv n).1. refine (fst (hv n).2, ae_mono (pmeasure P) _ _ (fun x h => _) (snd (hv n).2)).
     unfold B. rewrite (of_real_to_real _ (finite_le _ _ h (of_real_ne_infty _))). exact (reflexivity _).
-  - refine (ae_mono (pmeasure P) _ _ (fun x h => (Rmax (b x) 0; fun n => _))
+  - refine (ae_mono (pmeasure P) _ _ (fun x h => tr (Rmax (b x) 0; fun n => _))
               (ae_countable (pmeasure P) _ (fun n => snd (hv n).2))).
     refine (Rle_trans _ _ _ (to_real_mono _ _ (h n) (of_real_ne_infty _)) _).
     rewrite (of_real_max (b x)), (to_real_of_real _ (Rmax_r _ _)). exact (Rle_refl _).

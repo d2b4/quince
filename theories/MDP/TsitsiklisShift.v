@@ -105,7 +105,7 @@ Section Shift.
     (hv : forall n, {g : X -> ennreal
                      & prod (is_cond_exp_pos (pmeasure P) (F n) (fun x => of_real (w n x * w n x)) g)
                          (ae (pmeasure P) (fun x => g x ≤ of_real (B n x)))})
-    (hB : ae (pmeasure P) (fun x => {b : R & forall n, B n x ≤ b}))
+    (hB : ae (pmeasure P) (fun x => merely {b : R & forall n, B n x ≤ b}))
     (ha : ae (pmeasure P) (fun x => cv_infty (sum_range (fun n => alpha n x))))
     (hrec : forall n x, W (S n) x = (1 - alpha n x) * W n x + w n x * beta n x).
 
@@ -129,7 +129,8 @@ Section Shift.
               (fun n => hb0 (n + N)%nat)
               (fun n => hNb (n + N)%nat (leq_trans (leq_add_l Nb Na) (leq_add_l N n)))
               (fun n => hce (n + N)%nat) (fun n => hv (n + N)%nat) _ _ (fun n => hrec (n + N)%nat) A _).
-    - exact (ae_mono (pmeasure P) _ _ (fun x (v : {b : R & forall n, B n x ≤ b}) => (v.1; fun n => v.2 (n + N)%nat)) hB).
+    - exact (ae_mono (pmeasure P) _ _ (fun x => Trunc_functor (-1) (fun (v : {b : R & forall n, B n x ≤ b}) =>
+                                                              (v.1; fun n => v.2 (n + N)%nat))) hB).
     - exact (ae_mono (pmeasure P) _ _ (fun x v => cv_infty_shift_r _ N v) ha).
     - refine (ae_mono (pmeasure P) _ _ (fun x v M => _) hA).
       exact (Rle_trans _ _ _ (sum_range_tail_le (fun k => beta k x * beta k x) (fun k => Rle_0_sqr _) N M)
