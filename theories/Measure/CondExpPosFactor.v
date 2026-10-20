@@ -6,7 +6,8 @@
     of them by additivity and scaling of the integral, and to [h] by the
     simple approximants and monotone convergence. Hence a conditional
     expectation bounded by [c] almost everywhere gives
-    [∫ f h ≤ c ∫ h]. The same approximants make the product of two
+    [∫ f h ≤ c ∫ h], and [c g] is a conditional expectation of [c f]
+    for a constant [c]. The same approximants make the product of two
     measurable maps to [[0, ∞]] measurable.
 
     Re-proved from FormalML ProbTheory/ConditionalExpectation
@@ -162,6 +163,19 @@ Section Factor.
     rewrite <- (cond_exp_pos_factor h mh), <- (lintegral_scale mu c h).
     exact (lintegral_ae_le mu _ _
              (ae_mono mu _ _ (fun x w => ennreal_mult_le_compat_r _ _ _ w) hc)).
+  Qed.
+
+  (** A constant comes out: [c g] is a conditional expectation of [c f]. *)
+  Corollary cond_exp_pos_scale (c : nonneg_real)
+    : is_cond_exp_pos mu G (fun x => inl c * f x) (fun x => inl c * g x).
+  Proof.
+    refine (@measurable_ennreal_scale _ _ X G sG c g (fst hg), fun A gA => _).
+    pose proof (sub A gA) as mA.
+    pose proof (measurable_mult_indicator g A mA). pose proof (measurable_mult_indicator f A mA).
+    rewrite <- !(lintegral_ext mu _ _ (fun x => ennreal_mult_assoc (inl c) _ (indicator A x))).
+    rewrite (lintegral_scale mu c (fun x => g x * indicator A x)),
+      (lintegral_scale mu c (fun x => f x * indicator A x)).
+    exact (ap (mult (inl c)) (snd hg A gA)).
   Qed.
 
 End Factor.
