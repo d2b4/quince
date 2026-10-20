@@ -66,6 +66,14 @@ Their history is in `Original.md`; the conventions are in
 | `theories/MDP/SoftmaxGap.v` | 165 | original over `MDP/SoftmaxGradient` and `BellmanOptimal` [58] |
 | `theories/MDP/SoftmaxLojasiewicz.v` | 225 | original over `MDP/SoftmaxGap` and `SoftmaxDomination` [59] |
 | `theories/MDP/SoftmaxRate.v` | 218 | original over `MDP/SoftmaxStep`, `SoftmaxLojasiewicz` and `BanditAscent` [60] |
+| `theories/MDP/BanditLists.v` | 192 | original over `MDP/BanditSoftmax` and `Combinatorics/ListSumMap` [61] |
+| `theories/MDP/BanditMonotone.v` | 174 | original over `MDP/BanditAscent` [62] |
+| `theories/MDP/BanditPotential.v` | 218 | original over `MDP/BanditMonotone` and `BanditLists` [63] |
+| `theories/MDP/BanditTrail.v` | 201 | original over `MDP/BanditPotential` [64] |
+| `theories/MDP/BanditStall.v` | 246 | original over `MDP/BanditTrail` [65] |
+| `theories/MDP/BanditEventually.v` | 116 | original over `MDP/BanditStall` [66] |
+| `theories/MDP/BanditShare.v` | 245 | original over `MDP/BanditEventually` [67] |
+| `theories/MDP/BanditLower.v` | 166 | original over `MDP/BanditShare` and `BanditAscent` [68] |
 
 Notes:
 
@@ -129,3 +137,11 @@ Notes:
 58. (an optimal deterministic rule `σ`, one no listed action improves on, bounds every softmax value; the gap `δ(θ) = Σ_s μ(s) (V^σ(s) - V_θ(s))` in `[0, 1/(1 - γ)]`; 2026-10-20; Mei et al., lemma 8 and theorem 4, page 6; nothing copied)
 59. (restated: lemma 8 in the gradient's coordinates, weighted by `1 / μ(x)`, as `δ(θ) ≤ Σ_x |g(x, σ x)| / ((1 - γ) m c)` for `μ ≥ m` and `π_θ(σ x | x) ≥ c`, and squared, `δ² ≤ n G / ((1 - γ) m c)²`; 2026-10-20)
 60. (restated: theorem 4's `O(1/t)` rate as `δ_T (1 + a T) ≤ 1 / (1 - γ)` with `a = η (m c)² (1 - γ) / (2 n)`, a lower bound `c` on `π_{θ_t}(σ x | x)` for `t < T` assumed in place of lemma 9; theirs `16 S / (c² (1 - γ)⁶ t)` times distribution-mismatch factors; 2026-10-20)
+61. (finite lists over the reals: `(Σ f)² ≤ |l| Σ f²`, a listed term of a sum non-negative on the list at most the sum, a least element of a decidable property, positive lower bounds over a list and over `0, ..., n`, a common time for properties that persist; 2026-10-20; nothing copied)
+62. (the value of exact softmax policy gradient on a bandit increases by at least `η (1 - η/2) G_t` for `0 < η < 2`, so the squared gradients are summable; `π(a) = e^{θ(a) - θ(b)} π(b)`; `e^{-x} ≤ 1 - x/3` on `[0, 2]`; 2026-10-20; Mei, Xiao, Szepesvári and Schuurmans, arXiv 2005.06392v3, lemma 5, page 4; nothing copied)
+63. (if the value stays at or below `ρ < r(a⋆)` and has passed the rewards below `ρ` by `ε` at `t₀`, the ratio `π_t(L)/π_t(a⋆)` of the arms below `ρ` to `a⋆` falls by `κ π_t(L)/|l|` after `t₀`; 2026-10-20; replaces the asymptotic convergence of Agarwal, Kakade, Lee and Mahajan (2021) that Mei et al. cite for lemma 5)
+64. (in the same setting, `Σ_{t ≥ t₀} π_t(L)` is bounded, and an arm with reward `ρ` trails `a⋆` by a bounded amount after `t₀`; 2026-10-20)
+65. (in the same setting, `1 ≤ |l| π_t(L) + |l|² C G_t` after `t₀`, whose sum over `t` is bounded: the stall is absurd; 2026-10-20)
+66. (restated: the value eventually exceeds every sub-optimal reward, from any start, for any `0 < η < 2`, under `ExcludedMiddle`, by the least reward never passed; Mei et al. take `π_t(a⋆) → 1` from Agarwal et al.; 2026-10-20)
+67. (restated: lemma 5 for the summed weight `π_t(A⋆)` of the optimal arms, as in Mei et al.'s remark on non-unique optimal actions (page 5), from any start and any `0 < η < 2`, as a mere existence; their proof for a unique optimal arm and `η = 2/5`; 2026-10-20)
+68. (restated: theorem 2 from any start as `δ_T (1 + η (1 - η/2) c² T / |l|) ≤ 1`, with the Łojasiewicz inequality for the optimal set `(π(A⋆) δ)² ≤ |l| G`; theirs `5/(c² t)` at `η = 2/5` for a unique optimal arm; 2026-10-20)
