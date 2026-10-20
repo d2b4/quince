@@ -30,7 +30,7 @@
     LebesgueExpectation, ProbabilityMeasure; Measure MeasurableSelect,
     CondExpPos, CondExpPosExists, CondExpL2, L2Sub, L2Hilbert, LpSpace,
     LpIntegrable, IndicatorReal, AlmostEverywhere, MeasurableReal,
-    Measure, ExtendedReal, Borel, MeasurableMap, SigmaAlgebra;
+    Measure, ExtendedSeries, ExtendedReal, Borel, MeasurableMap, SigmaAlgebra;
     Combinatorics ListSum, FiniteSum; Analysis FiniteArgmax; Numbers
     Linarith; Reals Axioms, Ring, Order, Inequalities, Abs; Hierarchy
     Operations, Notations, Orders, OrderedRing, HPropLattice, Subsets;
@@ -48,7 +48,7 @@ From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Analysis Require Import FiniteArgmax.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure MeasurableReal
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure MeasurableReal
   AlmostEverywhere IndicatorReal LpIntegrable LpSpace L2Hilbert L2Sub CondExpL2 CondExpPos CondExpPosExists
   MeasurableSelect.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Filtration FiniteSpace

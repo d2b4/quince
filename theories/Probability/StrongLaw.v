@@ -59,14 +59,6 @@ Section StrongLaw.
 
   (** * 1. The tail events and the exceptional set *)
 
-  Lemma prob_join_le (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
-    : P (U ⊔ V) ≤ P U + P V.
-  Proof.
-    pose proof (measure_join_meet P U V mU mV) as e.
-    assert (z : 0 ≤ P (U ⊓ V)) by (apply measure_nonneg; exact (measurable_meet U V mU mV)).
-    rewrite <- e. exact (Rle_plus_nonneg _ _ z).
-  Qed.
-
   Definition tail_event (e : R) (k : nat) : X -> HProp
     := ge_event (fun x => Rabs (partial P f (S k * S k) x)) (INR (S k) * INR (S k) * e)
        ⊔ ge_event (gap P f (S k)) (INR (S k) * INR (S k) * e).
@@ -102,7 +94,7 @@ Section StrongLaw.
     : P (tail_event e k) ≤ (1 + 3 * 3) * B / (e * e) * / (INR (S k) * INR (S k)).
   Proof.
     refine (Rle_trans _ _ _
-              (prob_join_le _ _
+              (prob_join_le P _ _
                  (@measurable_ge_event _ _ _ _ _ _ (measurable_partial_abs (S k * S k)) _)
                  (@measurable_ge_event _ _ _ _ _ _ (measurable_gap (S k)) _)) _).
     pose proof (square_tail_bound P f hm hs hind B hB k e pe) as a.

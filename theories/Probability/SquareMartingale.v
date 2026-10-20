@@ -25,7 +25,7 @@
     LpRandom, MarkovIntegral, LebesgueExpectation, ProbabilityMeasure;
     Measure L2Inner, LpIntegrable, AlmostEverywhere, IndicatorReal,
     IntegralLinear, Integrable, Integral, MeasurableReal, Measure,
-    ExtendedReal, Borel, MeasurableMap, SigmaAlgebra; Analysis Series,
+    ExtendedSeries, ExtendedReal, Borel, MeasurableMap, SigmaAlgebra; Analysis Series,
     Sequences; Numbers Linarith; Reals Axioms, Ring, Order,
     Inequalities, Abs; Hierarchy Operations, Notations, Orders,
     OrderedRing, HPropLattice, Subsets, RangeSum; HoTT Basics, Types,
@@ -39,7 +39,7 @@ From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPr
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
 From Quince.Analysis Require Import Sequences Series.
 From Quince.Numbers Require Import Linarith.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure MeasurableReal
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure MeasurableReal
   Integral Integrable IntegralLinear IndicatorReal AlmostEverywhere LpIntegrable L2Inner.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation MarkovIntegral LpRandom
   Filtration Martingale MartingaleConvergence.

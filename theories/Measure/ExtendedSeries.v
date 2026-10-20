@@ -187,6 +187,9 @@ Proof.
   - reflexivity.
 Qed.
 
+Lemma of_real_ne_infty (y : R) : of_real y <> infty.
+Proof. unfold of_real. destruct (Rle_lt_dec y 0); exact (inl_ne_inr _ _). Qed.
+
 Example of_real_neg : of_real (- (1 : R)) = 0.
 Proof.
   unfold of_real. destruct (Rle_lt_dec (- (1 : R)) 0) as [l | l]; [reflexivity |].

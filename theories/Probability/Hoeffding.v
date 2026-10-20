@@ -70,12 +70,6 @@ Section Hoeffding.
     intros A mA. exact (hi (fun k => preimage (h k) (A k)) (fun k => hh k _ (mA k))).
   Qed.
 
-  Lemma measurable_sum_range (g : nat -> X -> R) (hg : forall k, IsMeasurableMap (g k)) (n : nat)
-    : IsMeasurableMap (fun x => sum_range (fun k => g k x) n).
-  Proof.
-    induction n as [| n IH]; [exact (measurable_real_const 0) | exact (measurable_real_plus _ _)].
-  Qed.
-
   Theorem subgaussian_sum (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
     (hi : IndependentRVSeq P f) (s2 : nat -> R) (hs : forall k, SubGaussian P (f k) (s2 k))
     (n : nat)

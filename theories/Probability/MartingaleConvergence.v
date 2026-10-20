@@ -69,9 +69,6 @@ Section MartingaleConvergence.
 
   (** * 1. Integrals of non-negative functions *)
 
-  Lemma of_real_finite (y : R) : of_real y <> infty.
-  Proof. unfold of_real. destruct (Rle_lt_dec y 0); intros q; exact (inl_ne_inr _ _ q). Qed.
-
   Lemma lintegral_of_integral (f : X -> R) `{!IsIntegrable mu f} (h : forall x, 0 ≤ f x)
     : lintegral mu (fun x => of_real (f x)) = of_real (integral mu f).
   Proof. rewrite (integral_nonneg_eq mu f h). exact (of_real_to_real _ (integrable_pos mu f))^. Qed.
@@ -114,7 +111,7 @@ Section MartingaleConvergence.
     Proof.
       pose (C := (K + integral mu (fun _ => Rabs a)) * / (b - a)).
       assert (pba : 0 < b - a) by linarith.
-      refine (finite_le _ (of_real C) _ (of_real_finite C)).
+      refine (finite_le _ (of_real C) _ (of_real_ne_infty C)).
       unfold upc_sup. rewrite (lintegral_sup_seq mu _ (fun n => _)
                                  (fun n x => of_real_le _ _ (upc_count_succ a b _ n))).
       apply sup_seq_le. intros n.
@@ -181,7 +178,7 @@ Section MartingaleConvergence.
   Lemma ae_often_bounded : ae mu (fun x => merely {M : R & often (fun n => Rabs (Y n x) ≤ M)}).
   Proof.
     refine (ae_mono mu _ _ _ (ae_finite_of_lintegral mu abs_liminf
-                                (finite_le _ _ lintegral_abs_liminf (of_real_finite K)))).
+                                (finite_le _ _ lintegral_abs_liminf (of_real_ne_infty K)))).
     intros x h. revert h. pose proof (fun N => le_sup_seq
       (fun N => inf_e (fun k => of_real (Rabs (Y (k + N)%nat x)))) N) as l.
     change (forall N, inf_e (fun k => of_real (Rabs (Y (k + N)%nat x))) ≤ abs_liminf x) in l.
@@ -226,7 +223,7 @@ Section MartingaleConvergence.
 
   Global Instance integrable_mart_lim : IsIntegrable mu mart_lim.
   Proof.
-    split; [exact _ |]. exact (finite_le _ _ lintegral_mart_lim_le (of_real_finite K)).
+    split; [exact _ |]. exact (finite_le _ _ lintegral_mart_lim_le (of_real_ne_infty K)).
   Qed.
 
   Theorem integral_abs_mart_lim_le : integral mu (fun x => Rabs (mart_lim x)) ≤ K.
@@ -234,7 +231,7 @@ Section MartingaleConvergence.
     pose proof (hK O). pose proof (integral_nonneg mu _ (fun x => Rabs_pos (Y O x))).
     rewrite (integral_nonneg_eq mu _ (fun x => Rabs_pos _)).
     rewrite <- (to_real_of_real K ltac:(linarith)).
-    exact (to_real_mono _ _ lintegral_mart_lim_le (of_real_finite K)).
+    exact (to_real_mono _ _ lintegral_mart_lim_le (of_real_ne_infty K)).
   Qed.
 
   Theorem martingale_convergence

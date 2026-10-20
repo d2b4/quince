@@ -1,6 +1,5 @@
-(** Markov's and Chebyshev's inequalities for the expectation. On a
-    probability space a measurable function bounded in absolute value is
-    integrable. For non-negative integrable [f] and an event [E] on which
+(** Markov's and Chebyshev's inequalities for the expectation. For
+    non-negative integrable [f] and an event [E] on which
     [t ≤ f], [t P(E) ≤ E f], since [t 1_E ≤ f]. The variance of [f] is the
     expectation of [(f - E f)²]; when [f²] is integrable so is [f], and
     the variance is [E f² - (E f)²]. Markov's inequality for
@@ -12,9 +11,8 @@
     versions are Markov.
 
     Contents:
-    1. Bounded functions
-    2. Markov's inequality
-    3. Variance and Chebyshev's inequality
+    1. Markov's inequality
+    2. Variance and Chebyshev's inequality
 
     Layer: Probability.
     Dependencies: LebesgueExpectation, ProbabilityMeasure; Measure
@@ -53,17 +51,7 @@ Section Markov.
   Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
-  (** * 1. Bounded functions *)
-
-  Lemma integrable_bounded (f : X -> R) `{!IsMeasurableMap f} (B : R)
-    (hB : forall x, Rabs (f x) ≤ B)
-    : IsIntegrable (pmeasure P) f.
-  Proof.
-    refine (integrable_dominated (pmeasure P) f (fun _ => B) _). intros x.
-    exact (Rle_trans _ _ _ (hB x) (Rle_abs B)).
-  Qed.
-
-  (** * 2. Markov's inequality *)
+  (** * 1. Markov's inequality *)
 
   Definition ge_event (f : X -> R) (t : R) : X -> HProp := fun x => Build_HProp (t ≤ f x).
 
@@ -91,7 +79,7 @@ Section Markov.
       rewrite z. exact (hf x).
   Qed.
 
-  (** * 3. Variance and Chebyshev's inequality *)
+  (** * 2. Variance and Chebyshev's inequality *)
 
   Lemma abs_le_one_plus_square (y : R) : Rabs y ≤ 1 + y * y.
   Proof.

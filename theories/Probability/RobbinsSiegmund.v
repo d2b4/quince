@@ -29,7 +29,7 @@
     Layer: Probability.
     Dependencies: Filtration, Martingale, MartingaleConvergence,
     ProbabilityMeasure, LebesgueExpectation, VarianceSum; Measure
-    SigmaAlgebra, MeasurableMap, Borel, ExtendedReal, Measure,
+    SigmaAlgebra, MeasurableMap, Borel, ExtendedSeries, ExtendedReal, Measure,
     MeasurableReal, Integral, Integrable, IntegralLinear,
     DominatedConvergence, IndicatorReal, IntegrableSets, AlmostEverywhere;
     Analysis Sequences, Series, LimitAlgebra, ProductDivergent,
@@ -46,7 +46,7 @@ From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPr
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Sum.
 From Quince.Analysis Require Import Sequences Series LimitAlgebra ProductDivergent RobbinsSiegmundPath.
 From Quince.Numbers Require Import Linarith.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure MeasurableReal
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure MeasurableReal
   Integral Integrable IntegralLinear DominatedConvergence IndicatorReal IntegrableSets
   AlmostEverywhere.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation VarianceSum

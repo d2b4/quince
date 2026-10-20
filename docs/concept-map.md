@@ -651,20 +651,18 @@ and `ChainStepNoise` are deleted, the last three's `rind_mult_self`,
 `StoppedProcess`, `UpcrossingStates` and `Truncation` no longer import
 `IndependentSimple`.
 
+Fixed on 2026-10-20, from the review of section 6: lemmas of
+`Probability/` proved twice. `MarkovIntegral`'s `integrable_bounded`
+and `StrongLaw`'s `prob_join_le` are deleted for `LebesgueExpectation`'s
+and `ProbabilityMeasure`'s; `measurable_sum_range` is proved once, in
+`LebesgueExpectation`, which `Hoeffding` and `StrongLawBounds` import;
+`of_real_ne_infty` moved to `Measure/ExtendedSeries`, beside `of_real`
+(below which `ExtendedReal` lies), and `MartingaleConvergence`'s
+`of_real_finite` is deleted, its uses renamed.
+
 Open from the review of section 6 (2026-10-20), in the order the
 process takes them:
 
-3. Lemmas of `Probability/` proved twice. `MarkovIntegral`'s
-   `integrable_bounded` is `LebesgueExpectation`'s, which it imports (17
-   uses in 11 files); `StrongLaw`'s `prob_join_le` is
-   `ProbabilityMeasure`'s; `measurable_sum_range` is proved in both
-   `Hoeffding` and `StrongLawBounds`; `MartingaleConvergence`'s
-   `of_real_finite` is `LebesgueExpectation`'s `of_real_ne_infty`, a fact
-   about the extended reals that five `MDP/` files import from
-   `Probability/`. Fix: delete the first three copies, keep one
-   `measurable_sum_range` in `Probability/` (`Measure/MeasurableReal` is
-   over the line guideline), and move `of_real_ne_infty` to
-   `Measure/ExtendedReal`, with `of_real_finite` its uses renamed.
 4. Real inequalities proved in several layers. `Rabs (a * b) ≤ a * a +
    b * b` is `Measure/L2Inner`'s and `Probability/VarianceSum`'s
    `abs_mult_le_squares` and `Optimization/StochasticUnbiased`'s

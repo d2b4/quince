@@ -24,7 +24,7 @@
     LebesgueExpectation, ProbabilityMeasure, FiniteSpace; Measure
     CondExpSets, CondExpPosExists, CondExpPos, CondExpL2, L2Sub,
     L2Hilbert, LpSpace, LpIntegrable, MeasurableSelect, IndicatorReal, MeasurableReal,
-    Measure, ExtendedReal, Borel, MeasurableMap, SigmaAlgebra;
+    Measure, ExtendedSeries, ExtendedReal, Borel, MeasurableMap, SigmaAlgebra;
     Combinatorics FiniteSum, FiniteSumRing; Reals Axioms, Order, Abs;
     Hierarchy Operations, Notations, Orders, HPropLattice, Subsets; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Projective, Quotient,
@@ -37,7 +37,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Order Abs.
 From Quince.Combinatorics Require Import FiniteSum FiniteSumRing.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure MeasurableReal
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure MeasurableReal
   IndicatorReal MeasurableSelect LpIntegrable LpSpace L2Hilbert L2Sub CondExpL2 CondExpPos CondExpPosExists
   CondExpSets.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Filtration FiniteSpace.

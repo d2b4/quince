@@ -22,7 +22,7 @@
     Dependencies: SubGaussian, MarkovIntegral, LebesgueExpectation,
     ProbabilityMeasure; Measure CondExpSets, CondExpL2, CondExpPosExists,
     L2Sub, L2Hilbert, L2Inner, LpSpace, LpIntegrable, IndicatorReal,
-    Integrable, IntegralLinear, MeasurableReal, Measure, Borel,
+    Integrable, IntegralLinear, MeasurableReal, Measure, ExtendedSeries, Borel,
     MeasurableMap, SigmaAlgebra; Analysis Exp, HoeffdingBound; Numbers
     Linarith; Reals Axioms, Ring, Order, Inequalities, Abs, AbsTriangle;
     Hierarchy
@@ -36,7 +36,7 @@ From Quince.Hierarchy Require Import Operations Notations OrderedRing HPropLatti
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp HoeffdingBound.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal Integrable
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedSeries Measure MeasurableReal Integrable
   IndicatorReal IntegralLinear LpIntegrable LpSpace L2Inner L2Hilbert L2Sub CondExpL2 CondExpSets
   CondExpPosExists.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation MarkovIntegral

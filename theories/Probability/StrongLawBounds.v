@@ -22,9 +22,8 @@
     the method.
 
     Contents:
-    1. Measurable sums
-    2. The two tail bounds
-    3. Averages between squares
+    1. The two tail bounds
+    2. Averages between squares
 
     Layer: Probability.
     Dependencies: VarianceSum, MarkovIntegral, LebesgueExpectation,
@@ -53,23 +52,7 @@ Local Open Scope hierarchy_scope.
 #[local] Existing Instance issigmaalgebra_R.
 #[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
 
-(** * 1. Measurable sums *)
-
-Section Measurable.
-
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}.
-
-  Lemma measurable_sum_range (h : nat -> X -> R) (hm : forall k, IsMeasurableMap (h k))
-    (n : nat)
-    : IsMeasurableMap (fun x => sum_range (fun k => h k x) n).
-  Proof.
-    induction n as [| n IH]; [exact (measurable_real_const 0) |].
-    pose proof (hm n). exact (measurable_real_plus _ (h n)).
-  Qed.
-
-End Measurable.
-
-(** * 2. The two tail bounds *)
+(** * 1. The two tail bounds *)
 
 Section Bounds.
 
@@ -192,7 +175,7 @@ Section Bounds.
              (Rle_trans _ _ _ m (Rle_trans _ _ _ ev MM))).
   Qed.
 
-  (** * 3. Averages between squares *)
+  (** * 2. Averages between squares *)
 
   (** Once both bounds hold from the square [(m + 1)²] on, the average
       [Sₙ₊₁ / (n + 1)] is below [2 e]. *)
