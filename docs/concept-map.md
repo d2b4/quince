@@ -736,26 +736,21 @@ property, and `IsPullback f g p1 p2` the pair of `p1 · f = p2 · g` and
 its universal property, as `Kernel`'s `IsKernel` is; the two `hset`
 lemmas and `AbelianPullback`'s `ispullback_pb` prove the equation.
 
+Fixed on 2026-10-20, from the review of section 7: duals proved
+twice. `Categories/Iso` reads an isomorphism of the opposite as one of
+`C` backwards (`iso_opposite`, `iso_of_opposite`); `opposite_zero` moved
+from `Additive` to `ZeroObject`, and `opposite_kernel` and
+`opposite_cokernel` from `Abelian` to `Cokernel`. `Terminal`'s
+`ishprop_isinitial` and `iso_initial`, `MonicEpi`'s `ishprop_isepi`,
+`isepi_id`, `isepi_comp`, `isepi_cancel` and `isepi_iso`, and
+`Cokernel`'s `coker_beta`, `coker_unique`, `coker_vanish`,
+`isepi_coker_arrow`, `coker_out_arrow`, `coker_out_comp`,
+`iso_cokernel` and `cokernel_id` are their duals at the opposite, each
+in one line, with names and statements unchanged.
+
 Open from the review of section 7 (2026-10-20), in the order the
 process takes them:
 
-2. Duals proved twice where the opposite gives them by definition.
-   `IsInitial i` is `IsTerminal (C := opposite C) i`, `IsEpi f` is
-   `IsMonic (C := opposite C) f` (`MonicEpi`'s `ismonic_opposite` states
-   the converse by `idpath`), and `Cokernel`'s `IsCokernel Z f` is
-   `Kernel`'s `IsKernel` in the opposite at `Additive`'s `opposite_zero Z`,
-   as `Abelian`'s `opposite_kernel` builds by `coker_is` alone. Yet
-   `Terminal` proves `ishprop_isinitial` and `iso_initial`, `MonicEpi`
-   proves `isepi_id`, `isepi_comp`, `isepi_cancel` and `isepi_iso`, and
-   `Cokernel` proves `coker_beta`, `coker_unique`, `coker_vanish`,
-   `isepi_coker_arrow`, `coker_out_arrow`, `coker_out_comp` and
-   `iso_cokernel`, each by repeating its dual's proof. `Abelian`,
-   `AbelianKernel`, `Exact` and the four and five lemmas build on them.
-   Fix: an isomorphism of the opposite is one of `C` read backwards (a
-   definition in `Iso`); move `opposite_zero` to `ZeroObject` and
-   `opposite_kernel` and `opposite_cokernel` to `Cokernel`; prove each
-   dual lemma in one line from the other at the opposite, with names and
-   statements unchanged.
 3. `Categories/Coreflection` repeating `Reflection`. `IsCoreflection F
    eps` is `IsReflection (functor_opp F) eps` by definition, since
    `Functor`'s `functor_opp` keeps `fmor`. `coref_beta`,

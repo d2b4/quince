@@ -3,7 +3,8 @@
     both are propositions under Funext. Identities are monic and epi,
     composites of monics are monic and of epis epi, and if [f · g] is
     monic so is [f], and if it is epi so is [g]. Isomorphisms are both.
-    A monic of [C] is an epi of the opposite precategory. Under Funext a
+    An epi of [C] is a monic of the opposite precategory, and the
+    lemmas on epis are those on monics there. Under Funext a
     map of sets is monic exactly when it is injective.
 
     Translated from UniMath CategoryTheory.Monics ([isMonic],
@@ -17,8 +18,9 @@
     Contents:
     1. Monics and epis
     2. Identities, composites, cancellation
-    3. Isomorphisms and the opposite precategory
-    4. Monics of sets
+    3. Isomorphisms
+    4. Epis, the monics of the opposite
+    5. Monics of sets
 
     Layer: Categories.
     Dependencies: Category, Iso; Hierarchy Operations, Notations; HoTT
@@ -46,29 +48,16 @@ Section MonicEpi.
   Global Instance ishprop_ismonic `{Funext} {a b : C} (f : hom a b) : IsHProp (IsMonic f).
   Proof. unfold IsMonic. exact _. Defined.
 
-  Global Instance ishprop_isepi `{Funext} {a b : C} (f : hom a b) : IsHProp (IsEpi f).
-  Proof. unfold IsEpi. exact _. Defined.
-
   (** * 2. Identities, composites, cancellation *)
 
   Lemma ismonic_id (a : C) : IsMonic (cat_id a).
   Proof. intros z g h p. exact ((id_right g)^ @ p @ id_right h). Qed.
-
-  Lemma isepi_id (a : C) : IsEpi (cat_id a).
-  Proof. intros z g h p. exact ((id_left g)^ @ p @ id_left h). Qed.
 
   Lemma ismonic_comp {a b c : C} (f : hom a b) (g : hom b c)
     : IsMonic f -> IsMonic g -> IsMonic (cat_comp f g).
   Proof.
     intros mf mg z h k p. apply mf, mg.
     exact ((assoc h f g)^ @ p @ assoc k f g).
-  Qed.
-
-  Lemma isepi_comp {a b c : C} (f : hom a b) (g : hom b c)
-    : IsEpi f -> IsEpi g -> IsEpi (cat_comp f g).
-  Proof.
-    intros ef eg z h k p. apply eg, ef.
-    exact (assoc f g h @ p @ (assoc f g k)^).
   Qed.
 
   Lemma ismonic_cancel {a b c : C} (f : hom a b) (g : hom b c)
@@ -78,14 +67,7 @@ Section MonicEpi.
     exact (assoc h f g @ ap (fun w => cat_comp w g) p @ (assoc k f g)^).
   Qed.
 
-  Lemma isepi_cancel {a b c : C} (f : hom a b) (g : hom b c)
-    : IsEpi (cat_comp f g) -> IsEpi g.
-  Proof.
-    intros ep z h k p. apply ep.
-    exact ((assoc f g h)^ @ ap (cat_comp f) p @ assoc f g k).
-  Qed.
-
-  (** * 3. Isomorphisms and the opposite precategory *)
+  (** * 3. Isomorphisms *)
 
   Lemma ismonic_iso {a b : C} (f : Iso a b) : IsMonic f.
   Proof.
@@ -93,18 +75,34 @@ Section MonicEpi.
     rewrite (iso_sect (iso_is_iso f)). exact (ismonic_id a).
   Qed.
 
-  Lemma isepi_iso {a b : C} (f : Iso a b) : IsEpi f.
-  Proof.
-    apply (isepi_cancel (iso_inv (iso_is_iso f)) f).
-    rewrite (iso_retr (iso_is_iso f)). exact (isepi_id b).
-  Qed.
-
 End MonicEpi.
+
+(** * 4. Epis, the monics of the opposite *)
 
 Example ismonic_opposite {C : PreCategory} {a b : C} (f : hom a b)
   : IsMonic f = @IsEpi (opposite C) b a f := idpath.
 
-(** * 4. Monics of sets *)
+Example isepi_opposite {C : PreCategory} {a b : C} (f : hom a b)
+  : IsEpi f = @IsMonic (opposite C) b a f := idpath.
+
+Global Instance ishprop_isepi {C : PreCategory} `{Funext} {a b : C} (f : hom a b) : IsHProp (IsEpi f)
+  := ishprop_ismonic (C := opposite C) (a := b) (b := a) f.
+
+Lemma isepi_id {C : PreCategory} (a : C) : IsEpi (cat_id a).
+Proof. exact (ismonic_id (C := opposite C) a). Qed.
+
+Lemma isepi_comp {C : PreCategory} {a b c : C} (f : hom a b) (g : hom b c)
+  : IsEpi f -> IsEpi g -> IsEpi (cat_comp f g).
+Proof. intros ef eg. exact (ismonic_comp (C := opposite C) g f eg ef). Qed.
+
+Lemma isepi_cancel {C : PreCategory} {a b c : C} (f : hom a b) (g : hom b c)
+  : IsEpi (cat_comp f g) -> IsEpi g.
+Proof. exact (ismonic_cancel (C := opposite C) g f). Qed.
+
+Lemma isepi_iso {C : PreCategory} {a b : C} (f : Iso a b) : IsEpi f.
+Proof. exact (ismonic_iso (C := opposite C) (iso_opposite f)). Qed.
+
+(** * 5. Monics of sets *)
 
 Section Sets.
 

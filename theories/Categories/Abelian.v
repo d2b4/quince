@@ -108,27 +108,6 @@ End Abelian.
 
 (** * 4. The opposite; the one-object precategory *)
 
-Section Opposite.
-
-  Context {C : PreCategory} (Z : ZeroObject C) {a b : C} {f : hom a b}.
-
-  (** A cokernel of [f] is a kernel of [f] in the opposite. *)
-  Definition opposite_kernel (K : Cokernel Z f)
-    : Kernel (C := opposite C) (opposite_zero Z) (a := b) (b := a) f
-    := @Build_Kernel (opposite C) (opposite_zero Z) b a f (coker_ob K) (coker_arrow K) (coker_is K).
-
-  Example opposite_kernel_ob (K : Cokernel Z f) : ker_ob (opposite_kernel K) = coker_ob K
-    := idpath.
-
-  Definition opposite_cokernel (K : Kernel Z f)
-    : Cokernel (C := opposite C) (opposite_zero Z) (a := b) (b := a) f
-    := @Build_Cokernel (opposite C) (opposite_zero Z) b a f (ker_ob K) (ker_arrow K) (ker_is K).
-
-  Example opposite_cokernel_ob (K : Kernel Z f) : coker_ob (opposite_cokernel K) = ker_ob K
-    := idpath.
-
-End Opposite.
-
 Definition opposite_abelian (A : Abelian) : Abelian
   := {| ab_add := opposite_additive A ;
         ab_ker := fun a b f => opposite_kernel (ad_zero A) (ab_coker A (a := b) (b := a) f) ;

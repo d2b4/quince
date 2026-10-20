@@ -4,8 +4,9 @@
     composed with anything on either side is again zero, and the only
     endomorphism of [Z] is its identity. The zero morphisms do not
     depend on the zero object chosen, and any two zero objects are
-    isomorphic. In the one-object precategory the object is a zero
-    object.
+    isomorphic. A zero object is one of the opposite precategory, with
+    the same zero morphisms read backwards. In the one-object
+    precategory the object is a zero object.
 
     Translated from UniMath CategoryTheory.Limits.Zero ([isZero],
     [Zero], [ZeroArrowFrom], [ZeroArrowTo], [ArrowsToZero],
@@ -17,7 +18,8 @@
     Contents:
     1. Zero objects and zero morphisms
     2. Independence of the zero object
-    3. Example: the one-object precategory
+    3. The opposite
+    4. Example: the one-object precategory
 
     Layer: Categories.
     Dependencies: Category, Iso, Terminal; Hierarchy Operations,
@@ -94,7 +96,18 @@ Definition iso_zero {C : PreCategory} (Z Z' : ZeroObject C) : Iso (zero_ob Z) (z
 Example iso_zero_mor {C : PreCategory} (Z Z' : ZeroObject C) : iso_mor (iso_zero Z Z') = zero_from Z (zero_ob Z')
   := idpath.
 
-(** * 3. Example: the one-object precategory *)
+(** * 3. The opposite *)
+
+Definition opposite_zero {C : PreCategory} (Z : ZeroObject C) : ZeroObject (opposite C)
+  := Build_ZeroObject (opposite C) (zero_ob Z) (snd (zero_is Z), fst (zero_is Z)).
+
+Example opposite_zero_ob {C : PreCategory} (Z : ZeroObject C) : zero_ob (opposite_zero Z) = zero_ob Z
+  := idpath.
+
+Example opposite_zero_arrow {C : PreCategory} (Z : ZeroObject C) (a b : C)
+  : zero_arrow (opposite_zero Z) b a = zero_arrow Z a b := idpath.
+
+(** * 4. Example: the one-object precategory *)
 
 Definition unit_zero : ZeroObject unit_precategory
   := Build_ZeroObject unit_precategory (tt : unit_precategory) (fun _ => contr_unit, fun _ => contr_unit).

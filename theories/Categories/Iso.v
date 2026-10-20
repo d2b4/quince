@@ -3,7 +3,8 @@
     it is a proposition, so an isomorphism [Iso a b] is determined by
     its morphism ([path_iso]). Identities, composites and inverses of
     isomorphisms, and [idtoiso], the isomorphism of a path between
-    objects.
+    objects. An isomorphism of the opposite precategory is one of the
+    precategory read backwards, with the same morphism.
 
     Translated from UniMath CategoryTheory.Core.Isos ([is_iso],
     [isaprop_is_iso], [iso], [eq_iso], [isaset_iso], [identity_iso],
@@ -18,6 +19,7 @@
     2. The record [Iso]
     3. Identity, composition, inverse
     4. [idtoiso]
+    5. Isomorphisms of the opposite
 
     Layer: Categories.
     Dependencies: Category; Hierarchy Operations, Notations; HoTT
@@ -118,3 +120,16 @@ Lemma idtoiso_mor {C : PreCategory} {a b : C} (p : a = b) : iso_mor (idtoiso p) 
 Proof. destruct p. reflexivity. Qed.
 
 Example idtoiso_idpath {C : PreCategory} (a : C) : idtoiso (idpath a) = iso_id a := idpath.
+
+(** * 5. Isomorphisms of the opposite *)
+
+Definition iso_opposite {C : PreCategory} {a b : C} (s : Iso a b) : @Iso (opposite C) b a
+  := Build_Iso (opposite C) b a (iso_mor s)
+       (Build_IsIso (opposite C) b a _ (iso_inv (iso_is_iso s)) (iso_retr (iso_is_iso s)) (iso_sect (iso_is_iso s))).
+
+Definition iso_of_opposite {C : PreCategory} {a b : C} (s : @Iso (opposite C) a b) : Iso b a
+  := Build_Iso C b a (iso_mor s)
+       (Build_IsIso C b a _ (iso_inv (iso_is_iso s)) (iso_retr (iso_is_iso s)) (iso_sect (iso_is_iso s))).
+
+Example iso_of_opposite_mor {C : PreCategory} {a b : C} (s : Iso a b)
+  : iso_mor (iso_of_opposite (iso_opposite s)) = iso_mor s := idpath.

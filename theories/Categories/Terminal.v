@@ -1,8 +1,10 @@
 (** Terminal and initial objects. An object is terminal when every hom
     into it is contractible and initial when every hom out of it is;
     both are propositions under Funext. Any two terminal objects are
-    isomorphic, and any two initial objects are. In the precategory of
-    sets the unit type is terminal and the empty type initial.
+    isomorphic, and any two initial objects are. An initial object is a
+    terminal object of the opposite precategory, and its two facts are
+    the terminal ones there. In the precategory of sets the unit type is
+    terminal and the empty type initial.
 
     Translated from UniMath CategoryTheory.Limits.Terminal ([isTerminal],
     [isaprop_isTerminal]) and CategoryTheory.Limits.Initial ([isInitial],
@@ -34,8 +36,12 @@ Definition IsInitial {C : PreCategory} (i : C) : Type := forall a : C, Contr (ho
 Global Instance ishprop_isterminal `{Funext} {C : PreCategory} (t : C) : IsHProp (IsTerminal t).
 Proof. unfold IsTerminal. exact _. Defined.
 
-Global Instance ishprop_isinitial `{Funext} {C : PreCategory} (i : C) : IsHProp (IsInitial i).
-Proof. unfold IsInitial. exact _. Defined.
+(** An initial object is a terminal object of the opposite. *)
+Example isinitial_opposite {C : PreCategory} (i : C) : IsInitial i = IsTerminal (C := opposite C) i
+  := idpath.
+
+Global Instance ishprop_isinitial `{Funext} {C : PreCategory} (i : C) : IsHProp (IsInitial i)
+  := ishprop_isterminal (C := opposite C) i.
 
 (** * 2. Uniqueness up to isomorphism *)
 
@@ -46,8 +52,7 @@ Definition iso_terminal {C : PreCategory} {t t' : C} (h : IsTerminal t) (h' : Is
 
 Definition iso_initial {C : PreCategory} {i i' : C} (h : IsInitial i) (h' : IsInitial i')
   : Iso i i'
-  := Build_Iso C i i' (@center _ (h i'))
-       (Build_IsIso C i i' _ (@center _ (h' i)) (@path_contr _ (h i) _ _) (@path_contr _ (h' i') _ _)).
+  := iso_of_opposite (iso_terminal (C := opposite C) h' h).
 
 (** * 3. Sets *)
 

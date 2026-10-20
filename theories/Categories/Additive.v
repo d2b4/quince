@@ -89,12 +89,6 @@ End Additive.
 
 (** * 3. The opposite; the one-object precategory *)
 
-Definition opposite_zero {C : PreCategory} (Z : ZeroObject C) : ZeroObject (opposite C)
-  := Build_ZeroObject (opposite C) (zero_ob Z) (snd (zero_is Z), fst (zero_is Z)).
-
-Example opposite_zero_ob {C : PreCategory} (Z : ZeroObject C) : zero_ob (opposite_zero Z) = zero_ob Z
-  := idpath.
-
 Definition opposite_direct_sum (P : Preadditive) {a b : P}
   (D : DirectSum (padd := pa_add P) (pzero := pa_zero P) a b)
   : DirectSum (C := opposite P) (padd := fun x y => pa_add P y x) (pzero := fun x y => pa_zero P y x) a b.
