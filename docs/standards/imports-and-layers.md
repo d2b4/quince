@@ -52,7 +52,7 @@ except `StatsBook/`.
 | `Measure/` | HoTT, `Hierarchy/`, `Reals/`, `Analysis/`, `Algebra/`, `Topology/`, `Measure/` |
 | `Probability/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Topology/`, `Measure/`, `Probability/` |
 | `Statistics/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Probability/`, `Statistics/` |
-| `Optimization/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Optimization/` |
+| `Optimization/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Optimization/` |
 | `MDP/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Topology/`, `Measure/`, `Probability/`, `MDP/` |
 | `Tensor/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Tensor/` |
 | `Experiments/` | anything; nothing imports `Experiments/` |
@@ -84,6 +84,12 @@ approximation theorem proved in `Probability/` through Bernstein
 polynomials, can state compactness and continuity on a metric space.
 `Probability/` already depended on `Topology/` through `Measure/`, and
 `Topology/` imports no probability, so this makes no cycle.
+
+`Optimization/` may import `Measure/` and `Probability/` (since
+2026-10-20), and so `Topology/`, which both import, so that stochastic
+gradient descent can take expectations of its random iterates over a
+probability space. None of the three imports `Optimization/`, so this
+makes no cycle.
 
 `Analysis/`, and every layer that may import `Analysis/` (`Topology/`,
 `Measure/`, `Probability/`, `Statistics/`, `Optimization/`, `MDP/`,

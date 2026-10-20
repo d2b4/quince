@@ -112,7 +112,7 @@ declare -A LAYER_IMPORTS=(
     [Measure]="Reals Analysis Algebra Topology"
     [Probability]="Combinatorics Reals Analysis Topology Measure"
     [Statistics]="Combinatorics Reals Analysis Algebra LinearAlgebra Probability"
-    [Optimization]="Reals Analysis Algebra LinearAlgebra"
+    [Optimization]="Reals Analysis Algebra LinearAlgebra Topology Measure Probability"
     [MDP]="Combinatorics Reals Analysis Topology Measure Probability"
     [Tensor]="Combinatorics Reals Analysis Algebra LinearAlgebra"
 )

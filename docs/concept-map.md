@@ -29,7 +29,7 @@ files it landed in. It does not list declarations: the files hold them,
 and the ledger records each file's origin. Planning reads this map
 often, so a row stays short enough to compare with its neighbours.
 
-Last revised 2026-10-19. Revise the map when a node changes state, not
+Last revised 2026-10-20. Revise the map when a node changes state, not
 on a schedule: update this date and the node's row. The batch's commit
 message records what changed.
 
@@ -310,7 +310,8 @@ Long-run. Each node is split into sub-nodes before work starts.
 | Convex functions on `R`ⁿ and their gradients; least squares is convex | present | Quince `Optimization/ConvexVec`, `LeastSquaresConvex`; convexity on a convex subset of `fvec n`; with gradients, convex exactly when supported by them, by restriction to a segment; minimum at a stationary point; `‖A x - b‖²` supported by its gradient `2 Aᵀ (A x - b)`, so convex and minimised by the normal equations, over `R` without decidable equality; no `ExcludedMiddle`; original, Boyd and Vandenberghe, *Convex Optimization*, sections 3.1.3 and 4.2.3, for the statements |
 | Gradient descent (a): `L`-smooth functions on `R`ⁿ and the descent lemma; gradient descent with step `1/L` decreasing the objective; the `O(1/t)` rate for smooth convex functions | present | Quince `Optimization/Smooth`, `GradientDescent`; smoothness as a Lipschitz gradient on squared norms, so no square root; the descent lemma by a non-positive derivative along the segment; the rate by induction on `t (f x_t - f xs) + L/2 \|x_t - xs\|²`; under `ExcludedMiddle`; original, following Garrigos and Gower, arXiv 2301.11235, and Nesterov, *Lectures on Convex Optimization* (2018) |
 | Gradient descent (b): linear rates for strongly convex functions and under the Polyak-Łojasiewicz inequality | present | Quince `Optimization/GradientDescentLinear`; strong convexity and PL in gradient form, strong convexity giving PL; the values contract by `1 - μ/L` under PL, and the squared distance to a minimiser for strongly convex functions; under `ExcludedMiddle`; original, following the same and Karimi, Nutini and Schmidt (2016) |
-| Stochastic gradient descent (a): unbiased stochastic gradients of bounded variance; rates in expectation for smooth convex and strongly convex objectives | absent | Original, following Garrigos and Gower; needs gradient descent (a) and section 6's conditional expectation |
+| Stochastic gradient descent (a1): unbiased stochastic gradients of bounded variance; rates in expectation for smooth convex and strongly convex objectives | present | Quince `Optimization/StochasticStep`, `StochasticGradient`; random iterates on a probability space, the noise `G t - g (X t)` unbiased as orthogonal in expectation to the iterate and its gradient; the average gap `O(1/γT) + O(γσ²)` for smooth convex `f`, and `E \|X t - xs\|² ≤ (1 - γμ)^t E \|X 0 - xs\|² + γσ²/μ` for strongly convex `f`; under `ExcludedMiddle`; original, following Garrigos and Gower |
+| Stochastic gradient descent (a2): (a1)'s unbiasedness from `E (G t \| F t) = g (X t)` for an iterate adapted to a filtration | absent | Original, following the same; needs (a1), section 6's martingales (a), and a factor of `F t`-measurable integrable functions pulled out of the conditional expectation of an integrable product |
 | Stochastic gradient descent (b): almost-sure convergence of SGD, through section 15's Robbins-Monro rows | absent | Original, following Garrigos and Gower; needs (a) and section 15's stochastic approximation (a) rows |
 
 ## 15. Markov decision processes and reinforcement learning (`theories/MDP/`)
