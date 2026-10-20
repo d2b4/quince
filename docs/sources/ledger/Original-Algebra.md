@@ -84,6 +84,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Tensor/TensorAlgebraRec.v` | 130 | original over `Tensor/TensorAlgebra` and `FreeAlgebra` [73] |
 | `theories/Topology/RealContinuous.v` | 215 | original over `Topology/MetricLimit`, `RealMetric` and `MetricCompact` [74] |
 | `theories/Topology/FunctionAlgebra.v` | 187 | original over `Analysis/PolyFun` [75] |
+| `theories/Algebra/RationalsLocalization.v` | 149 | original over `Algebra/LocalizationRec` and `Numbers/OfQ` [76] |
 
 Notes:
 
@@ -162,3 +163,4 @@ Notes:
 73. (the relations vanish under the free algebra's homomorphism, so the generated ideal lies in its kernel; the induced algebra homomorphism `T(M) -> A` extending a linear `f`, a ring and module homomorphism with `talg_rec ∘ ι = f`; its uniqueness and the extensionality of algebra homomorphisms out of `T(M)`; Mathlib `TensorAlgebra.lift`, `lift_unique` for the statement shapes)
 74. (real functions on a metric space continuous exactly in the epsilon-delta sense; constants, sums, negations, differences, constant multiples, absolute values, maxima and minima continuous; the set where one lies below another open; bounded on a compact space; Rudin, *Principles of Mathematical Analysis*, 4.9 and 4.15, for the statements)
 75. (`IsFunctionAlgebra`, predicates on `X -> R` with the constants, closed under pointwise sums and products; closed under polynomial functions; the pointwise uniform closure, closed under sums and multiples and closed; separating points, and under `ExcludedMiddle` two-point interpolation; the polynomial functions an example; Rudin, 7.28 to 7.31)
+76. (the positive integers are multiplicative; `of_int` is the only ring map out of `Int`; `Q` and the localisation of `Int` at the positive integers are ring-equivalent, mutually inverse on classes by definition; any two ring maps out of `Q` agree, by `loc_rec_unique`, so `of_Q` is the only ring map to an ordered field; statement shapes from Coq-HoTT `Classes.interfaces.rationals` at `fd312335d7949eb2b29aa33ad8552d5f49018a32` and Mathlib `eq_intCast`, `RingHom.ext_rat`; known defect 1 of the section 9 review)

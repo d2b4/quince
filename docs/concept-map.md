@@ -229,7 +229,7 @@ The theory of the structures whose predicates section 1 defines.
 | Abelian groups: groups of homomorphisms, biproducts, finite sums, cyclic groups and the integers | present | Quince `Algebra/AbHom`, `Biproduct`, `IntPower`, `Cyclic`; Coq-HoTT `Algebra.AbGroups.AbHom`, `Biproduct`, `FiniteSum`, `Cyclic`, `Z`, reproved over Hierarchy's `IsAbGroup`; the integers of `Numbers/Int` |
 | Free monoids and free groups; presentations | present | Quince `Algebra/FreeMonoid`, `FreeGroupWords`, `FreeGroup`, `NormalClosure`, `Presentation`; UniMath `Algebra.Free_Monoids_and_Groups`; Coq-HoTT `Algebra.Groups.FreeGroup`, `Presentation` |
 | Ring homomorphisms, ideals, quotient rings | present | Quince `Algebra/RingHom`, `Ideal`, `IdealGenerated`, `QuotientRing`, `RingFirstIsomorphism`; Coq-HoTT `Algebra.Rings.Ring`, `CRing`, `Ideal`, `QuotientRing`; UniMath `Algebra.RigsAndRings` |
-| The Chinese remainder theorem for commutative rings; localisation | present | Quince `Algebra/CRingNormal`, `CRingTactic`, `ProductRing`, `ChineseRemainder`, `Localization`, `LocalizationRing`, `LocalizationRec`; Coq-HoTT `Algebra.Rings.Ring`, `ChineseRemainder`, `Localization`; the ring-identity tactic original |
+| The Chinese remainder theorem for commutative rings; localisation | present | Quince `Algebra/CRingNormal`, `CRingTactic`, `ProductRing`, `ChineseRemainder`, `Localization`, `LocalizationRing`, `LocalizationRec`, `RationalsLocalization` (`Q` as the localisation of `Int`); Coq-HoTT `Algebra.Rings.Ring`, `ChineseRemainder`, `Localization`; the ring-identity tactic original |
 | Modules over a ring: submodules, quotient modules, homomorphisms, free modules of finite rank | present | Quince `Algebra/Module`, `ModuleHom`, `Submodule`, `QuotientModule`, `FreeModule`, `FreeModuleRec`; Coq-HoTT `Algebra.Rings.Module`, `Vector`, `KroneckerDelta`; the universal property of the free module original |
 | Matrices over a ring: the matrix ring, transpose, the Kronecker delta | present | Quince `Algebra/Matrix`, `MatrixRing`, `MatrixTranspose`; the Kronecker delta in `FreeModule`; Coq-HoTT `Algebra.Rings.Matrix`, `KroneckerDelta`, `Vector` |
 | Polynomials over a commutative ring: the polynomial ring, evaluation, degree, division by a monic polynomial | present | Quince `Algebra/PolyList`, `PolyCongruence`, `Polynomial`, `PolyRing`, `PolyEval`, `PolyDegree`, `PolyDivision`; original, Mathlib `Polynomial` for the statement shapes |
@@ -496,26 +496,14 @@ inequality lemmas of `Analysis/` are now one call of it.
 Open from the review of section 9 (2026-10-20), in the order the
 process takes them:
 
-1. Two fraction constructions with no agreement. `Numbers/Rationals`
-   builds `Q` as fractions of integers with positive denominator, and
-   `Algebra/Localization` builds the localisation of a commutative ring
-   at a multiplicative subset; `Q` is the localisation of `Int` at the
-   positive integers, but no file says so, and both define `frac_plus`,
-   `frac_mult` and `frac_neg`. Gains: `LocalizationRec`'s universal
-   property gives what `Numbers/OfQ` lacks, that `of_Q` is the only
-   ring map out of `Q` (Coq-HoTT's `RationalsToField` initiality).
-   Nothing builds on the agreement yet. Fix: a file in `Algebra/`
-   (which may import `Numbers/`) giving the ring equivalence between
-   `Q` and the localisation and the uniqueness of `of_Q` from
-   `loc_rec_unique`.
-2. Bilinear and two-argument multilinear maps not related.
+1. Bilinear and two-argument multilinear maps not related.
    `Algebra/Bilinear`'s `IsBilinear` and `Tensor/Multilinear`'s
    `IsMultilinear` at `n = 2` are one notion in two encodings, and no
    lemma converts between them; `Tensor/TensorProduct` states its
    universal property with the first, the tensor power files with the
    second. Fix: `IsBilinear f <-> IsMultilinear (fun v => f (v 0) (v
    1))` over `Fin 2` in `Tensor/Multilinear`.
-3. Propositions ending in `Defined`. Twenty-two proofs of `hProp`s
+2. Propositions ending in `Defined`. Twenty-two proofs of `hProp`s
    that nothing reduces through end in `Defined`, against
    `docs/standards/proofs.md`: seven `multiples_of_*` lemmas of
    `Divisibility` (a truncated predicate), `lagrange` and
@@ -526,7 +514,7 @@ process takes them:
    `term_rec_restrict`, `term_restrict_rec`, `term_rec_unique`
    (`UATermRec`). With all twenty-two switched to `Qed` the whole tree
    builds (checked by the review, then reverted). Fix: switch them.
-4. Map rows. The two constructive-algebra rows of this section are
+3. Map rows. The two constructive-algebra rows of this section are
    over 500 characters (510 and 566) and carry refounding dates that
    belong to commit messages. Fix: shorten both; it fits any batch
    of this review.
