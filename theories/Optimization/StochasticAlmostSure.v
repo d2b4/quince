@@ -17,8 +17,7 @@
     statements; Robbins and Siegmund (1971) for the method.
 
     Contents:
-    1. Divergent sums
-    2. Almost-sure convergence
+    1. Almost-sure convergence
 
     Layer: Optimization.
     Dependencies: StochasticSets, StochasticGradient, StochasticUnbiased,
@@ -54,20 +53,7 @@ Local Open Scope hierarchy_scope.
 #[local] Existing Instance measurable_R.
 #[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
 
-(** * 1. Divergent sums *)
-
-(** Scaling by a positive constant keeps a divergent sum divergent. *)
-Lemma cv_infty_sum_scal (u : nat -> R) (m : R) (hm : 0 < m) (h : cv_infty (sum_range u))
-  : cv_infty (sum_range (fun t => u t * m)).
-Proof.
-  intros M. pose proof (h (M / m)) as hN. strip_truncations. destruct hN as [N hN].
-  refine (tr (N; fun k hk => _)). rewrite <- (sum_range_mult_r m u k).
-  pose proof (Rmult_lt_compat_r _ _ _ hm (hN k hk)) as b.
-  assert (e : M / m * m = M) by (field_paths; exact (Rlt_Req_neq' _ hm)).
-  rewrite e in b. exact b.
-Qed.
-
-(** * 2. Almost-sure convergence *)
+(** * 1. Almost-sure convergence *)
 
 Section AlmostSure.
 

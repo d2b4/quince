@@ -4,7 +4,8 @@
     monotone in its terms; [|u + v|² ≤ 2 |u|² + 2 |v|²], from
     [|u + v|² + |u - v|² = 2 |u|² + 2 |v|²]; a coordinate is bounded by
     the norm, [(v j)² ≤ |v|²], by Cauchy-Schwarz against the basis
-    vector [e j]; and a matrix [A] satisfies [|A h|² ≤ K |h|²] with [K]
+    vector [e j], and Cauchy-Schwarz is restated for coordinatewise
+    sums; and a matrix [A] satisfies [|A h|² ≤ K |h|²] with [K]
     the sum of the squares of its entries, by Cauchy-Schwarz row by row.
     Through [matrix_of_hom], every linear map [Rⁿ → Rᵐ] has such a
     bound. Analysis/FrechetDerivative uses these for the remainder of a
@@ -73,6 +74,13 @@ Proof.
   rewrite !dot_fbasis_r in h. unfold fbasis in h. rewrite kronecker_refl in h.
   exact (Rle_rewrite_r (Rmult_1_r _) h).
 Qed.
+
+(** Cauchy-Schwarz for the coordinatewise sums, for the layers that do
+    not import section 11. *)
+Lemma sum_fin_cauchy_schwarz `{Funext} (n : nat) (a b : Fin n -> R)
+  : sum_fin n (fun j => a j * b j) * sum_fin n (fun j => a j * b j)
+    ≤ sum_fin n (fun j => a j * a j) * sum_fin n (fun j => b j * b j).
+Proof. exact (cauchy_schwarz (n := n) a b). Qed.
 
 (** * 3. Matrices and linear maps *)
 

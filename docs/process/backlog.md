@@ -112,3 +112,11 @@ maintain status columns.
   more). Distributing products over sums before reifying atoms, a
   monomial normal form for the atoms, would remove these rewrites.
 
+- 2026-10-20: importing `Measure/FiniteMeasure` into what is now `MDP/LinearTDNoise`
+  (beside `Measure/MeasurableReal`, `Integrable` and `CondExpRealFactor`)
+  made the file's first sections, which compiled in three seconds without
+  it, run past two minutes, presumably in typeclass search for
+  `IsMeasurableMap` or `IsIntegrable` through `exact _`. The file requires
+  it without importing and names `FiniteMeasure.measure_nonneg`. A
+  `0 ≤ P U` lemma in `Probability/ProbabilityMeasure` would remove the
+  qualified name.

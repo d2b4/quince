@@ -1,5 +1,6 @@
 (** Products of [1 - aₙ] for a divergent sum. A real sequence diverges
-    to [+∞] ([cv_infty]) when it is eventually above every real. If
+    to [+∞] ([cv_infty]) when it is eventually above every real, and a
+    divergent sum scaled by a positive constant diverges (original). If
     [0 ≤ aₙ ≤ 1] and the partial sums of [aₙ] diverge to [+∞], then the
     products of the [1 - aₙ] tend to zero: each factor is at most
     [exp (- aₙ)], so the product is at most [exp] of minus the partial
@@ -29,23 +30,36 @@
     Dependencies: InfiniteProduct, Exp, ExpDerivative, Sequences, Series;
     Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs,
     AbsTriangle, Dist, Archimedean; Hierarchy Operations, Notations,
-    RangeSum, OrderedRing; HoTT Basics, Types, Truncations, Spaces.Nat.
+    Ring, RangeSum, OrderedRing; HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Ring RangeSum OrderedRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist
   Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp ExpDerivative Sequences Series InfiniteProduct.
 Local Open Scope hierarchy_scope.
 
+#[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
+
 (** * 1. Divergence to infinity *)
 
 Definition cv_infty (u : nat -> R) : Type
   := forall M : R, merely {N : nat & forall n, (N <= n)%nat -> M < u n}.
+
+(** Scaling by a positive constant keeps a divergent sum divergent. *)
+Lemma cv_infty_sum_scal (u : nat -> R) (m : R) (hm : 0 < m) (h : cv_infty (sum_range u))
+  : cv_infty (sum_range (fun t => u t * m)).
+Proof.
+  intros M. pose proof (h (M / m)) as hN. strip_truncations. destruct hN as [N hN].
+  refine (tr (N; fun k hk => _)). rewrite <- (sum_range_mult_r m u k).
+  pose proof (Rmult_lt_compat_r _ _ _ hm (hN k hk)) as b.
+  assert (e : M / m * m = M) by (field_paths; exact (Rlt_Req_neq' _ hm)).
+  rewrite e in b. exact b.
+Qed.
 
 (** * 2. Products tending to zero *)
 

@@ -123,6 +123,14 @@ Section Expectation.
              (integrable_scal _ c (rind ⊤))).
   Qed.
 
+  (** A bounded measurable function is integrable. *)
+  Lemma integrable_bounded (f : X -> R) `{!IsMeasurableMap f} (c : R) (h : forall x, Rabs (f x) ≤ c)
+    : IsIntegrable (pmeasure P) f.
+  Proof.
+    refine (integrable_dominated (pmeasure P) f (fun _ => c) _). intros x.
+    exact (Rle_trans _ _ _ (h x) (Rle_abs c)).
+  Qed.
+
   Theorem expectation_const (c : R) : expectation P (fun _ : X => c) = c.
   Proof.
     pose proof (measurable_rind (X := X) ⊤ measurable_top).
