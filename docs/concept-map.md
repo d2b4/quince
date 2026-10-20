@@ -497,14 +497,7 @@ inequality lemmas of `Analysis/` are now one call of it.
 Open from the review of section 10 (2026-10-20), in the order the
 process takes them:
 
-1. Seven proofs of propositions end in `Defined`, against
-   `docs/standards/proofs.md`: `multiples_of_abs_l` and
-   `multiples_of_iff_nat` (`IntDivides`), `multiples_of_gcd`
-   (`IntGcd`), `int_bezout_unsign` (`IntBezout`), `int_residue_lt`
-   (`IntResidue`), `fold_prime_list_prod` and `for_all_prime_list`
-   (`PrimeFactorization`). The whole tree builds with all seven `Qed`.
-   Fix: change them.
-2. The integer Chinese remainder theorem re-derives section 9's
+1. The integer Chinese remainder theorem re-derives section 9's
    combination lemma. `NumberTheory/IntCRT`'s `int_crt_solution_l` and
    `_r`, with the helper `int_crt_vanish`, prove on representatives
    what `Algebra/ChineseRemainder`'s `crt_map_combine` gives at the

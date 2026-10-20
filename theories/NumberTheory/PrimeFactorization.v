@@ -32,12 +32,12 @@ Local Open Scope list_scope.
 
 (** * 1. Existence over [list_prod] *)
 
-Definition fold_prime_list_prod (l : list Prime)
+Lemma fold_prime_list_prod (l : list Prime)
   : fold_right (fun (p : Prime) n => nat_mul p n) 1%nat l = list_prod (list_map nat_of_prime l).
-Proof. induction l as [| p l IH]; [reflexivity | exact (ap (nat_mul p) IH)]. Defined.
+Proof. induction l as [| p l IH]; [reflexivity | exact (ap (nat_mul p) IH)]. Qed.
 
-Definition for_all_prime_list (l : list Prime) : for_all IsPrime (list_map nat_of_prime l).
-Proof. induction l as [| p l IH]; [exact tt | exact (isprime_prime p, IH)]. Defined.
+Lemma for_all_prime_list (l : list Prime) : for_all IsPrime (list_map nat_of_prime l).
+Proof. induction l as [| p l IH]; [exact tt | exact (isprime_prime p, IH)]. Qed.
 
 Definition prime_factorization_list (n : nat) (h : (0 < n)%nat)
   : {l : list nat & for_all IsPrime l * (n = list_prod l)}.

@@ -54,16 +54,16 @@ Lemma multiples_of_abs_l (x : Int) : multiples_of (int_of_nat (int_abs x)) x.
 Proof.
   refine (tr (int_abs_unit x; _)). rewrite <- int_abs_unit_mul.
   rewrite (sg_assoc (op := mult)), int_abs_unit_square. exact (monoid_unit_l x).
-Defined.
+Qed.
 
-Definition multiples_of_iff_nat (x y : Int)
+Lemma multiples_of_iff_nat (x y : Int)
   : multiples_of x y <-> NatDivides (int_abs x) (int_abs y).
 Proof.
   split; [exact (nat_divides_of_multiples x y) |].
   intro d.
   refine (multiples_of_trans _ _ _ (multiples_of_abs_r x) _).
   refine (multiples_of_trans _ _ _ (multiples_of_nat _ _ d) (multiples_of_abs_l y)).
-Defined.
+Qed.
 
 (** A natural divisor, as an integer. *)
 Definition multiples_of_nat_iff (n : nat) (y : Int)

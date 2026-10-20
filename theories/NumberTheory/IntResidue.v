@@ -78,8 +78,8 @@ Section Residue.
 
   Context (n : nat) (hn : (0 < n)%nat).
 
-  Definition int_residue_lt (x : Int) : (int_residue n x < n)%nat.
-  Proof. destruct x; exact (nat_mod_lt_r _ _ hn). Defined.
+  Lemma int_residue_lt (x : Int) : (int_residue n x < n)%nat.
+  Proof. destruct x; exact (nat_mod_lt_r _ _ hn). Qed.
 
   Lemma int_residue_spec (x : Int)
     : multiples_of (int_of_nat n) (x - int_of_nat (int_residue n x)).

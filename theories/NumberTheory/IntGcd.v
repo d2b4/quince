@@ -55,12 +55,12 @@ Definition int_gcd_divides_l (x y : Int) : multiples_of (int_gcd x y) x
 Definition int_gcd_divides_r (x y : Int) : multiples_of (int_gcd x y) y
   := snd (multiples_of_nat_iff _ y) (divides_l_nat_gcd_r _ _).
 
-Definition multiples_of_gcd (d x y : Int)
+Lemma multiples_of_gcd (d x y : Int)
   (p : multiples_of d x) (q : multiples_of d y) : multiples_of d (int_gcd x y).
 Proof.
   apply (snd (multiples_of_iff_nat _ _)). rewrite int_abs_gcd.
   exact (nat_divides_r_gcd _ _ _ (nat_divides_of_multiples d x p) (nat_divides_of_multiples d y q)).
-Defined.
+Qed.
 
 (** * 3. Laws *)
 

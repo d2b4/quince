@@ -54,14 +54,14 @@ Proof.
 Defined.
 
 (** Coefficients of [|x|] become coefficients of [x]. *)
-Definition int_bezout_unsign (x y : Int) (a b g : Int)
+Lemma int_bezout_unsign (x y : Int) (a b g : Int)
   (p : a * int_of_nat (int_abs x) + b * int_of_nat (int_abs y) = g)
   : (a * int_abs_unit x) * x + (b * int_abs_unit y) * y = g.
 Proof.
   refine (_ @ p). apply ap011.
   - exact ((int_mul_assoc a _ x)^ @ ap (int_mul a) (int_abs_unit_mul x)).
   - exact ((int_mul_assoc b _ y)^ @ ap (int_mul b) (int_abs_unit_mul y)).
-Defined.
+Qed.
 
 Definition int_bezout (x y : Int) : {a : Int & {b : Int & a * x + b * y = int_gcd x y}}.
 Proof.
