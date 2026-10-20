@@ -56,6 +56,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Probability/ClosureLattice.v` | 133 | original over `Probability/Weierstrass`, `Topology/RealContinuous` and `FunctionAlgebra` [36] |
 | `theories/Probability/StoneWeierstrass.v` | 196 | original over `Probability/ClosureLattice` and `Topology/Compact` [37] |
 | `theories/Probability/RobbinsSiegmund.v` | 194 | original over `Probability/MartingaleConvergence` and `Analysis/RobbinsSiegmundPath` [38] |
+| `theories/Probability/FiniteUnion.v` | 117 | original over `Probability/ProbabilityMeasure` and `Combinatorics/FiniteSum` [39] |
 
 Notes:
 
@@ -97,3 +98,4 @@ Notes:
 36. (the absolute value a uniform limit of polynomial functions on `[-M, M]`; the uniform closure of a function algebra of continuous functions on a compact metric space closed under absolute values, maxima and minima; under `ExcludedMiddle`; Rudin, 7.32)
 37. (finite maxima and minima of families of functions; the lower envelope at a point by a finite subcover; the Stone-Weierstrass theorem: a point-separating function algebra of continuous functions on a compact metric space has every continuous function in its uniform closure; under `ExcludedMiddle`; Rudin, 7.32, and Bourbaki, *General Topology*, X.4.2)
 38. (the Robbins-Siegmund lemma with deterministic perturbations in integral form: non-negative adapted `V`, `Z` with `∫_A V (t+1) ≤ ∫_A (V t - Z t + c t)` on the sets of `F t` and `Σ c` bounded give `V t` convergent and `Σ Z t` finite almost surely, through the submartingale `Σ_{k<t} c k - V t - Σ_{k<t} Z k`, bounded in `L¹`; with `Z t ≥ a t V t` and `Σ a` divergent, `V t → 0`; Robbins and Siegmund (1971) for the statement)
+39. (the union bound `P (sup U) ≤ Σ_i P (U i)` over a finite index type, by induction over `Fin n` and an enumeration; 2026-10-20; nothing copied)

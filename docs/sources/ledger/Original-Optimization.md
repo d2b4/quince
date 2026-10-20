@@ -47,6 +47,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/MDP/LinearTDChainConverge.v` | 163 | original over `MDP/LinearTDChainShift` and `Probability/RobbinsSiegmund` [39] |
 | `theories/MDP/BellmanResidual.v` | 219 | original over `MDP/Mdp` and `BellmanPolicy` [40] |
 | `theories/MDP/PerformanceDifference.v` | 180 | original over `MDP/BellmanResidual` and `QValues` [41] |
+| `theories/MDP/EmpiricalPmf.v` | 75 | original over `MDP/Pmf` and `PmfExpectation` [42] |
+| `theories/MDP/SampleComplexity.v` | 240 | original over `MDP/PerformanceDifference`, `Probability/Hoeffding` and `FiniteUnion` [43] |
 
 Notes:
 
@@ -91,3 +93,5 @@ Notes:
 39. (`|θₖ - θs|² → 0` almost surely along the chain for `Σ αₖ²` bounded and `Σ αₖ` divergent; 2026-10-20; following Tsitsiklis and Van Roy (1997), theorem 1, nothing copied)
 40. (`Σ γⁿ E_{Pⁿ(s)} f` along a rule, and `(1 - γ)` times it as the occupancy expectation; `V(s) - W(s)` the discounted sum of the residual `T W - W`; 2026-10-20; following Kakade and Langford (2002), section 6, and Agarwal, Jiang, Kakade and Sun, chapter 1, nothing copied)
 41. (the performance difference lemma and the simulation lemma with the bound `ε ρ / (1 - γ)²`, the reward depending on the next state; 2026-10-20; following Kakade and Langford (2002), lemma 6.1, and Agarwal, Jiang, Kakade and Sun, chapters 1 and 2, nothing copied)
+42. (the empirical mass function of `n + 1` samples, its expectation the sample mean; 2026-10-20; nothing copied)
+43. (the plug-in model of a generative model for one decision rule: a bad event of probability at most `|X| · 2 exp(-N τ² / (2 B²))`, off which the plug-in value is `τ / (1 - γ)`-accurate; 2026-10-20; following Agarwal, Jiang, Kakade and Sun, chapter 2, nothing copied)
