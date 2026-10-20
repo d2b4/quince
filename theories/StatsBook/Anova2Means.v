@@ -61,14 +61,18 @@ Section TwoWayMeanIdentities.
   Lemma sum_cell_means_row (i : nat)
     : sum_range (fun j => cell_mean n y i j) b = INR b * row_mean b n y i.
   Proof.
-    unfold cell_mean, range_mean, row_mean, row_total, cell_total.
+    refine (fold_range_ext _ _ _ (fun j => cell_total n y i j / INR n) b
+              (fun _ _ => range_mean_sum _ _) @ _).
+    unfold row_mean, row_total, cell_total.
     refine ((sum_range_mult_r (/ INR n) (fun j => sum_range (y i j) n) b)^ @ _). field_lra.
   Qed.
 
   Lemma sum_cell_means_col (j : nat)
     : sum_range (fun i => cell_mean n y i j) a = INR a * col_mean a n y j.
   Proof.
-    unfold cell_mean, range_mean, col_mean, col_total, cell_total.
+    refine (fold_range_ext _ _ _ (fun i => cell_total n y i j / INR n) a
+              (fun _ _ => range_mean_sum _ _) @ _).
+    unfold col_mean, col_total, cell_total.
     refine ((sum_range_mult_r (/ INR n) (fun i => sum_range (y i j) n) a)^ @ _). field_lra.
   Qed.
 
@@ -87,8 +91,8 @@ Section TwoWayMeanIdentities.
     refine ((sum_range_mult_r (/ (INR a * INR n))
                (fun j => sum_range (fun i => cell_total n y i j) a) b)^ @ _).
     refine (ap (fun w => w * / (INR a * INR n))
-              (sum_range2_swap (fun i j => cell_total n y i j) a b)^ @ _).
-    field_lra.
+              (fold_range_swap (fun i j => cell_total n y i j) a b)^ @ _).
+    unfold sum_range. field_lra.
   Qed.
 
 End TwoWayMeanIdentities.

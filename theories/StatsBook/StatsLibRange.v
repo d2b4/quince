@@ -1,39 +1,63 @@
 (** Sample statistics over ranges of reals: the mean and the sum of
     squared errors of the first n values of a sequence, the centred sum,
-    the shift and mean decompositions of the sum of squared errors, and
-    the laws of double range sums.
+    the shift and mean decompositions of the sum of squared errors, each
+    the list statistic of [StatsLibList] at the list of the first n
+    values, and the laws of double range sums.
 
     Source: StatProofBook, definitions shared by the two-way ANOVA
     proofs in this directory (P372, P379); no single page.
     Layer: StatsBook.
-    Dependencies: Hierarchy/RangeSum; Reals/Axioms, Ring, Order,
+    Dependencies: Hierarchy/RangeSum; Combinatorics/ListSum;
+    StatsBook/StatsLibList; Reals/Axioms, Ring, Order,
     Inequalities, Archimedean.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
+From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core Spaces.List.Theory.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring OrderedRing RangeSum.
+From Quince.Combinatorics Require Import ListSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean.
+From Quince.StatsBook Require Import StatsLibList.
 Local Open Scope hierarchy_scope.
 
 #[local] Instance issemiring_R : IsSemiRing R := issemiring_isring.
 
 (** * 1. The mean and the sum of squared errors of a range *)
 
-Definition range_mean (f : nat -> R) (n : nat) : R := sum_range f n / INR n.
+(** The first [n] values of [f], as a list; the statistics of a range
+    are those of this list. *)
+Definition range_list (f : nat -> R) (n : nat) : list R := list_map f (seq n).
 
-Definition range_sse (c : R) (f : nat -> R) (n : nat) : R
-  := sum_range (fun k => (f k - c) * (f k - c)) n.
+Definition range_mean (f : nat -> R) (n : nat) : R := mean (range_list f n).
 
+Definition range_sse (c : R) (f : nat -> R) (n : nat) : R := sse c (range_list f n).
+
+Example range_list_2 (f : nat -> R) : range_list f 2 = (f O :: f 1%nat :: nil)%list
+  := idpath.
 Example range_mean_O (f : nat -> R) : range_mean f O = 0 / 0 := idpath.
 Example range_sse_O (c : R) (f : nat -> R) : range_sse c f O = 0 := idpath.
 
-Definition sum_range_S (f : nat -> R) (n : nat) : sum_range f (S n) = sum_range f n + f n
-  := idpath.
-Definition range_sse_S (c : R) (f : nat -> R) (n : nat)
-  : range_sse c f (S n) = range_sse c f n + (f n - c) * (f n - c)
-  := idpath.
+Definition length_range_list (f : nat -> R) (n : nat) : length (range_list f n) = n
+  := length_list_map f (seq n) @ length_seq n.
+
+Lemma sum_range_list (f : nat -> R) (n : nat) : sum_range f n = list_sum (range_list f n).
+Proof. exact (fold_range_list f n). Qed.
+
+(** A sum over the range of a function of the values is a sum over the
+    range list. *)
+Lemma sum_range_list_map (g : R -> R) (f : nat -> R) (n : nat)
+  : sum_range (fun k => g (f k)) n = list_sum (list_map g (range_list f n)).
+Proof. exact (sum_range_list _ n @ ap list_sum (list_map_compose f g (seq n))). Qed.
+
+Lemma range_mean_sum (f : nat -> R) (n : nat) : range_mean f n = sum_range f n / INR n.
+Proof.
+  exact (ap011 (fun s k => s / INR k) (sum_range_list f n)^ (length_range_list f n)).
+Qed.
+
+Lemma range_sse_sum (c : R) (f : nat -> R) (n : nat)
+  : range_sse c f n = sum_range (fun k => (f k - c) * (f k - c)) n.
+Proof. exact (sum_range_list_map (fun x => (x - c) * (x - c)) f n)^. Qed.
 
 Lemma INR_pos (n : nat) : (0 < n)%nat -> 0 < INR n.
 Proof. exact (INR_lt O n). Qed.
@@ -43,15 +67,15 @@ Proof. exact (INR_lt O n). Qed.
 Lemma sum_range_sub_const (f : nat -> R) (m : R) (n : nat)
   : sum_range (fun k => f k - m) n = sum_range f n - INR n * m.
 Proof.
-  refine (sum_range_minus f (fun _ => m) n @ ap (fun w => sum_range f n - w) _).
-  exact (sum_range_const m n @ ap (fun w => w * m) (INR_of_nat n)^).
+  refine (sum_range_list_map (fun x => x - m) f n @ list_sum_map_sub_const _ m @ _).
+  exact (ap011 (fun s k => s - INR k * m) (sum_range_list f n)^ (length_range_list f n)).
 Qed.
 
 Lemma range_centered_zero (f : nat -> R) (n : nat)
   : (0 < n)%nat -> sum_range (fun k => f k - range_mean f n) n = 0.
 Proof.
-  intro H. pose proof (INR_pos n H) as Hn.
-  rewrite sum_range_sub_const. unfold range_mean. field_lra.
+  intro H. refine (sum_range_list_map (fun x => x - range_mean f n) f n @ _).
+  exact (list_sum_centered_zero _ ((length_range_list f n)^ # H)).
 Qed.
 
 (** * 3. Sums of squared errors *)
@@ -60,9 +84,9 @@ Lemma range_sse_shift (f : nat -> R) (n : nat) (c m : R)
   : range_sse c f n = range_sse m f n + INR n * (c - m) * (c - m)
                       - 2 * (c - m) * sum_range (fun k => f k - m) n.
 Proof.
-  induction n as [| n IH];
-    [change (0 = 0 + 0 * (c - m) * (c - m) - 2 * (c - m) * 0); ring_paths |].
-  rewrite !range_sse_S, sum_range_S, IH. change (INR (S n)) with (1 + INR n). ring_paths.
+  refine (sse_shift (range_list f n) c m @ _).
+  exact (ap011 (fun k s => range_sse m f n + INR k * (c - m) * (c - m) - 2 * (c - m) * s)
+           (length_range_list f n) (sum_range_list_map (fun x => x - m) f n)^).
 Qed.
 
 Lemma range_sse_decomp_mean (f : nat -> R) (n : nat) (c : R)
@@ -70,8 +94,8 @@ Lemma range_sse_decomp_mean (f : nat -> R) (n : nat) (c : R)
     -> range_sse c f n
        = range_sse (range_mean f n) f n + INR n * (c - range_mean f n) * (c - range_mean f n).
 Proof.
-  intro H.
-  rewrite (range_sse_shift f n c (range_mean f n)), range_centered_zero; [ring_paths | exact H].
+  intro H. refine (sse_decomp_mean (range_list f n) c ((length_range_list f n)^ # H) @ _).
+  exact (ap (fun k => _ + INR k * _ * _) (length_range_list f n)).
 Qed.
 
 (** * 4. Double range sums *)
@@ -101,11 +125,6 @@ Proof.
   refine (_ @ (sum_range_mult_l c _ a)^). apply fold_range_ext. intros i _.
   exact (sum_range_mult_l c _ b)^.
 Qed.
-
-Lemma sum_range2_swap (f : nat -> nat -> R) (a b : nat)
-  : sum_range (fun i => sum_range (fun j => f i j) b) a
-    = sum_range (fun j => sum_range (fun i => f i j) a) b.
-Proof. exact (fold_range_swap f a b). Qed.
 
 (** The inner sum of a function of the outer index alone. *)
 Lemma sum_range2_const_inner (p : nat -> R) (a b : nat)

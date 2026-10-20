@@ -704,16 +704,20 @@ definition `bern_var` is gone: `bern_var_range` is stated of
 `StatsLibBern`'s `Var_bern` and rewrites by `BernVar`'s `bern_var`, and
 `BinVarrange` follows. Statements changed only by these names.
 
+Fixed on 2026-10-20, from the review of section 6: `StatsBook/StatsLibRange`
+restating `StatsLibList` over index ranges. `range_mean f n` and
+`range_sse c f n` are `StatsLibList`'s `mean` and `sse` of
+`range_list f n`, the list `list_map f (seq n)`, read as a range sum
+through `Combinatorics/ListSum`'s `fold_range_list`
+(`range_mean_sum`, `range_sse_sum`); `sum_range_sub_const`,
+`range_centered_zero`, `range_sse_shift` and `range_sse_decomp_mean`
+are derived from the list lemmas, with statements unchanged.
+`sum_range2_swap` is deleted for `Hierarchy/RangeSum`'s
+`fold_range_swap`, which `Anova2Pss` and `Anova2Means` use.
+
 Open from the review of section 6 (2026-10-20), in the order the
 process takes them:
 
-8. `StatsBook/StatsLibRange` restates `StatsLibList` over index ranges:
-   `range_mean` and `range_sse` mirror `mean` and `sse`, and four lemmas
-   pair up with the same proofs (`range_sse_decomp_mean` and
-   `sse_decomp_mean` among them); `sum_range2_swap` is
-   `Hierarchy/RangeSum`'s `fold_range_swap`. `Anova2Pss` and
-   `Anova2Means` use them. Fix: define the range forms through
-   `Combinatorics/ListSum`'s `fold_range_list` and derive the four lemmas.
 9. `StatsBook/` ends 58 proofs in `Defined` (79 before items 6 and 7), most of them proofs of propositions, against the proof
    standard's `Qed` for propositions. Fix: change them to `Qed` where nothing
    computes with the proof.

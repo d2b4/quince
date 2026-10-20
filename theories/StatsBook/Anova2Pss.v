@@ -130,7 +130,7 @@ Section TwoWayPartition.
   Lemma sum_QQ : sum_range (fun i => sum_range (fun j => Q j * Q j) b) a
                  = INR a * sum_range (fun j => Q j * Q j) b.
   Proof.
-    exact (sum_range2_swap _ a b @ sum_range2_const_inner (fun j => Q j * Q j) b a).
+    exact (fold_range_swap _ a b @ sum_range2_const_inner (fun j => Q j * Q j) b a).
   Qed.
 
   Lemma sum_PQ : sum_range (fun i => sum_range (fun j => P i * Q j) b) a = 0.
@@ -146,7 +146,7 @@ Section TwoWayPartition.
 
   Lemma sum_QS : sum_range (fun i => sum_range (fun j => Q j * S i j) b) a = 0.
   Proof.
-    refine (sum_range2_swap _ a b @ fold_range_ext _ _ _ (fun _ => 0) b (fun j _ => _) @ _).
+    refine (fold_range_swap _ a b @ fold_range_ext _ _ _ (fun _ => 0) b (fun j _ => _) @ _).
     - refine ((sum_range_mult_l (Q j) (fun i => S i j) a)^ @ _).
       rewrite sum_dev_ab_col. ring_paths.
     - refine (sum_range_const 0 b @ _). ring_paths.
