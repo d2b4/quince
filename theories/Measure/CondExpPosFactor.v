@@ -4,10 +4,14 @@
     [h : X → [0, ∞]], [∫ g h = ∫ f h]: on the indicators of the sets of
     [G] this is the defining property, it passes to finite combinations
     of them by additivity and scaling of the integral, and to [h] by the
-    simple approximants and monotone convergence. Hence a conditional
-    expectation bounded by [c] almost everywhere gives
-    [∫ f h ≤ c ∫ h], and [c g] is a conditional expectation of [c f]
-    for a constant [c]. The same approximants make the product of two
+    simple approximants and monotone convergence. Only the equality of
+    the integrals of [f] and [g] over the sets of [G] is used, not that
+    [g] is [G]-measurable, so the factor law is stated first for any two
+    measurable maps with that equality ([lintegral_factor_of_sets]), as
+    [Measure/CondExpRealFactor] needs for the parts of a real function.
+    Hence a conditional expectation bounded by [c] almost everywhere
+    gives [∫ f h ≤ c ∫ h], and [c g] is a conditional expectation of
+    [c f] for a constant [c]. The same approximants make the product of two
     measurable maps to [[0, ∞]] measurable.
 
     Re-proved from FormalML ProbTheory/ConditionalExpectation
@@ -20,7 +24,8 @@
 
     Contents:
     1. Products with representations, and products of measurable maps
-    2. The factor
+    2. Equal integrals over the sets of [G]
+    3. The factor
 
     Layer: Measure.
     Dependencies: CondExpPos, IteratedIntegral, AlmostEverywhere,
@@ -97,13 +102,19 @@ Section Factor.
     exact (sub A (fst ml), IH (snd ml)).
   Qed.
 
-  Context (f g : X -> ennreal) `{!IsMeasurableMap f} (hg : is_cond_exp_pos mu G f g).
+  (** * 2. Equal integrals over the sets of [G] *)
 
-  Local Instance measurable_cond_exp_pos : IsMeasurableMap g
-    := measurable_of_sub G sub g (fst hg).
+  (** Two measurable maps to [[0, ∞]] with the same integral over every
+      set of [G] have the same integral against every [G]-measurable
+      factor; neither need be [G]-measurable. *)
+  Section Sets.
 
-  (** The defining property, for finite combinations of indicators of sets of [G]. *)
-  Lemma cond_exp_pos_srep (l : srep X) (ml : @srep_measurable X G l)
+  Context (f g : X -> ennreal) `{!IsMeasurableMap f} `{!IsMeasurableMap g}
+    (hs : forall A, G A -> lintegral mu (fun x => g x * indicator A x)
+                         = lintegral mu (fun x => f x * indicator A x)).
+
+  (** Finite combinations of indicators of sets of [G]. *)
+  Lemma lintegral_srep_of_sets (l : srep X) (ml : @srep_measurable X G l)
     : lintegral mu (fun x => g x * srep_value l x) = lintegral mu (fun x => f x * srep_value l x).
   Proof.
     induction l as [| [c A] l IH].
@@ -120,12 +131,10 @@ Section Factor.
       2-5: assumption.
       rewrite (lintegral_scale mu c (fun x => g x * indicator A x)),
         (lintegral_scale mu c (fun x => f x * indicator A x)).
-      rewrite ((snd hg) A (fst ml)), (IH (snd ml)). reflexivity.
+      rewrite (hs A (fst ml)), (IH (snd ml)). reflexivity.
   Qed.
 
-  (** * 2. The factor *)
-
-  Theorem cond_exp_pos_factor (h : X -> ennreal) (mh : @IsMeasurableMap X ennreal G _ h)
+  Theorem lintegral_factor_of_sets (h : X -> ennreal) (mh : @IsMeasurableMap X ennreal G _ h)
     : lintegral mu (fun x => g x * h x) = lintegral mu (fun x => f x * h x).
   Proof.
     assert (e : forall (k : X -> ennreal) x,
@@ -151,8 +160,26 @@ Section Factor.
     destruct r as [l [ml el]].
     rewrite <- (lintegral_ext mu _ _ (fun x => ap (mult (g x)) (el x))),
       <- (lintegral_ext mu _ _ (fun x => ap (mult (f x)) (el x))).
-    exact (cond_exp_pos_srep l ml).
+    exact (lintegral_srep_of_sets l ml).
   Qed.
+
+  End Sets.
+
+  (** * 3. The factor *)
+
+  Context (f g : X -> ennreal) `{!IsMeasurableMap f} (hg : is_cond_exp_pos mu G f g).
+
+  Local Instance measurable_cond_exp_pos : IsMeasurableMap g
+    := measurable_of_sub G sub g (fst hg).
+
+  (** The defining property, for finite combinations of indicators of sets of [G]. *)
+  Lemma cond_exp_pos_srep (l : srep X) (ml : @srep_measurable X G l)
+    : lintegral mu (fun x => g x * srep_value l x) = lintegral mu (fun x => f x * srep_value l x).
+  Proof. exact (lintegral_srep_of_sets f g (snd hg) l ml). Qed.
+
+  Theorem cond_exp_pos_factor (h : X -> ennreal) (mh : @IsMeasurableMap X ennreal G _ h)
+    : lintegral mu (fun x => g x * h x) = lintegral mu (fun x => f x * h x).
+  Proof. exact (lintegral_factor_of_sets f g (snd hg) h mh). Qed.
 
   (** A conditional expectation below [c] almost everywhere. *)
   Corollary cond_exp_pos_factor_le (h : X -> ennreal) (mh : @IsMeasurableMap X ennreal G _ h)
