@@ -58,6 +58,14 @@ Their history is in `Original.md`; the conventions are in
 | `theories/MDP/BanditSmooth.v` | 165 | original over `MDP/BanditSoftmax` and `Optimization/SecondDerivative`, `ConvexTangent` [50] |
 | `theories/MDP/BanditAscent.v` | 223 | original over `MDP/BanditSmooth` [51] |
 | `theories/MDP/BanditRanked.v` | 187 | original over `MDP/BanditAscent` [52] |
+| `theories/MDP/BanditLipschitz.v` | 165 | original over `MDP/BanditSmooth` and `Analysis/FTC` [53] |
+| `theories/MDP/SoftmaxDirection.v` | 237 | original over `MDP/BanditLipschitz` and `SoftmaxPolicy` [54] |
+| `theories/MDP/SoftmaxSmooth.v` | 189 | original over `MDP/SoftmaxDirection`, `PolicyGradient` and `BellmanResidual` [55] |
+| `theories/MDP/SoftmaxGradient.v` | 221 | original over `MDP/SoftmaxDirection` and `SoftmaxPolicy` [56] |
+| `theories/MDP/SoftmaxStep.v` | 163 | original over `MDP/SoftmaxGradient` and `SoftmaxSmooth` [57] |
+| `theories/MDP/SoftmaxGap.v` | 165 | original over `MDP/SoftmaxGradient` and `BellmanOptimal` [58] |
+| `theories/MDP/SoftmaxLojasiewicz.v` | 225 | original over `MDP/SoftmaxGap` and `SoftmaxDomination` [59] |
+| `theories/MDP/SoftmaxRate.v` | 218 | original over `MDP/SoftmaxStep`, `SoftmaxLojasiewicz` and `BanditAscent` [60] |
 
 Notes:
 
@@ -113,3 +121,11 @@ Notes:
 50. (restated: the ascent half of Mei et al.'s lemma 2 only, with the constant 1 for their 5/2, from the second derivative at least `- Σ d²` for rewards in `[0, 1]` and the tangent of a convex function, under `ExcludedMiddle` and `Funext`; their proof bounds the Hessian's spectral norm; 2026-10-20)
 51. (update 1, its one-step ascent `c Σ g²` with `c = η (1 - η/2)` for `0 ≤ η ≤ 2`, the non-uniform Łojasiewicz inequality squared and without a unique optimal arm, a rate for `δ_{s+1} ≤ δ_s - a δ_s²`, and the pseudo-rate of lemma 4 (first bound) for a lower bound `m` on `π_s(a⋆)`; 2026-10-20; Mei et al., update 1 and lemmas 3 and 4)
 52. (restated: theorem 3 for start scores ranking an optimal arm first, uniform scores included, by an invariant in place of their proposition 2, for any `0 ≤ η ≤ 2` as `δ_T (K² + c T) ≤ K²`, and at `η = 2/5` as `δ_T (T + 1) ≤ 5 K²`; the sum bound of theorem 3 not proved; 2026-10-20)
+53. (first-order bounds for the softmax bandit: means of functions bounded by `M`, covariances at most `2 m M`, the mean Lipschitz in the scores with constant `2 m M` by the increment bounds of the fundamental theorem, and the ascent inequality for rewards in `[0, ρ]`; 2026-10-20; following Mei, Xiao, Szepesvári and Schuurmans, arXiv 2005.06392v3, section 3.2.1; nothing copied)
+54. (values and Q-values of policies on listed actions in `[0, 1/(1 - γ)]` for rewards in `[0, 1]`; the integrand `Gd` of the derivative of the softmax value along a direction, `|Gd| ≤ m/(1 - γ)`, and the per-state ascent `Σ_a (π_{θ+u} - π_θ) Q_θ ≥ Gd - B/(2(1 - γ))`; 2026-10-20; Mei et al., lemma 7, page 6; nothing copied)
+55. (restated: the ascent half of lemma 7 along any direction, `V_{θ+u}(s) ≥ V_θ(s) + D_θ(s)(Gd) - 2 B / (1 - γ)³` for `|u| ≤ m`, `Σ_a u² ≤ B` and `m² ≤ B`, by the value difference, the per-state ascent and the simulation identity, with no second derivative; 2026-10-20; Mei et al., lemma 7, page 6)
+56. (the gradient `g(x, a) = N(x) π_θ(a | x) A_θ(x, a)` with discounted visits `N` from `μ`, and its pairing with a direction as the derivative of the objective; 2026-10-20; Mei et al., lemma 1, page 6; nothing copied)
+57. (one step `θ + η g` gaining `η G - 2 η² G / (1 - γ)³`, so `η G / 2` at `η = (1 - γ)³ / 4`; 2026-10-20; Mei et al., algorithm 1 and theorem 4's step size `(1 - γ)³ / 8`, page 6; nothing copied)
+58. (an optimal deterministic rule `σ`, one no listed action improves on, bounds every softmax value; the gap `δ(θ) = Σ_s μ(s) (V^σ(s) - V_θ(s))` in `[0, 1/(1 - γ)]`; 2026-10-20; Mei et al., lemma 8 and theorem 4, page 6; nothing copied)
+59. (restated: lemma 8 in the gradient's coordinates, weighted by `1 / μ(x)`, as `δ(θ) ≤ Σ_x |g(x, σ x)| / ((1 - γ) m c)` for `μ ≥ m` and `π_θ(σ x | x) ≥ c`, and squared, `δ² ≤ n G / ((1 - γ) m c)²`; 2026-10-20)
+60. (restated: theorem 4's `O(1/t)` rate as `δ_T (1 + a T) ≤ 1 / (1 - γ)` with `a = η (m c)² (1 - γ) / (2 n)`, a lower bound `c` on `π_{θ_t}(σ x | x)` for `t < T` assumed in place of lemma 9; theirs `16 S / (c² (1 - γ)⁶ t)` times distribution-mismatch factors; 2026-10-20)

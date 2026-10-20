@@ -1,0 +1,163 @@
+(** One step of exact softmax policy gradient on an MDP. Take rewards
+    in [[0, 1]], start weights [μ ≥ 0] summing to 1, and the gradient
+    [g] of SoftmaxGradient with [G = Σ_x Σ_a g(x, a)²]. The update
+    [θ + η g] satisfies
+    [V_{θ+ηg}(μ) ≥ V_θ(μ) + η G - 2 η² G / (1 - γ)³], by the ascent
+    inequality of SoftmaxSmooth with [B = η² G] and [m = η √G], since
+    the pairing of [g] with itself is [G]; at [η = (1 - γ)³ / 4] the
+    step gains at least [η G / 2]. Examples: a step of size 0 does not
+    move the scores; [η = 1/4] at [γ = 0].
+
+    Original, following Mei, Xiao, Szepesvári and Schuurmans, "On the
+    global convergence rates of softmax policy gradient methods", arXiv
+    2005.06392v3, algorithm 1 and the step size of theorem 4 (page 6),
+    [(1 - γ)³ / 8] there for the constant here; nothing copied.
+
+    Contents:
+    1. One step of policy gradient
+    2. Examples
+
+    Layer: MDP.
+    Dependencies: SoftmaxGradient, SoftmaxSmooth, SoftmaxDirection, SoftmaxPolicy,
+    StochasticPolicy, BellmanResidual, Mdp, Pmf; Analysis Sqrt;
+    Combinatorics ListSum, FiniteSum, FiniteSumRing; Reals Axioms, Ring,
+    Order, Inequalities, Abs, AbsTriangle; Numbers Linarith; Hierarchy
+    Operations, Notations, Orders, Ring, OrderedRing, OrderedField; HoTT
+    Basics, Types, Spaces.List, Spaces.Finite, ExcludedMiddle.
+
+    License: MIT (this repository's LICENSE). Original. *)
+
+From HoTT Require Import Basics Types Spaces.List.Core Spaces.Finite.Fin Spaces.Finite.Finite
+  ExcludedMiddle.
+From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
+From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
+From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
+From Quince.Numbers Require Import Linarith.
+From Quince.Analysis Require Import Sqrt.
+From Quince.MDP Require Import Pmf Mdp BellmanResidual StochasticPolicy SoftmaxPolicy
+  SoftmaxDirection SoftmaxSmooth SoftmaxGradient.
+Local Open Scope hierarchy_scope.
+Local Open Scope list_scope.
+
+#[local] Existing Instance iscommutativemonoid_plus_finitesumring.
+
+(** * 1. One step of policy gradient *)
+
+Lemma abs_le_sqrt (a b : R) (h : a * a ≤ b) : Rabs a ≤ sqrt b.
+Proof.
+  destruct (Rle_lt_dec (Rabs a) (sqrt b)) as [k | k]; [exact k |].
+  assert (hb : 0 ≤ b) by (pose proof (Rle_0_sqr a); linarith).
+  pose proof (sqrt_pos b) as s0.
+  pose proof (Rmult_le_compat_l _ _ _ s0 (Rlt_le_incl _ _ k)) as k1.
+  pose proof (Rmult_lt_compat_r _ _ _ (Rle_lt_trans _ _ _ s0 k) k) as k2.
+  rewrite (sqrt_sqrt b hb) in k1.
+  assert (e : Rabs a * Rabs a = a * a).
+  { rewrite <- Rabs_mult. exact (Rabs_pos_eq _ (Rle_0_sqr a)). }
+  rewrite e in k2. destruct (Rlt_not_le _ _ (Rle_lt_trans _ _ _ k1 k2) h).
+Qed.
+
+Section Step.
+
+  Context `{Funext} `{ExcludedMiddle} {X : Type} `{Finite X} {A : X -> Type}
+    (t : forall s, A s -> Pmf X) (reward : forall s, A s -> X -> R)
+    (hr0 : forall s a y, 0 ≤ reward s a y) (hr1 : forall s a y, reward s a y ≤ 1)
+    (acts : forall s, list (A s)) (ne : forall s, acts s <> nil)
+    (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (μ : X -> R) (hμ0 : forall s, 0 ≤ μ s)
+    (hμ1 : fsum μ = 1).
+
+  Local Notation ι := (/ (1 - γ)).
+  Local Notation J := (softmax_objective t reward acts ne γ hγ0 hγ1 μ).
+  Local Notation g θ := (softmax_grad t reward acts ne γ hγ0 hγ1 μ θ).
+  Local Notation G θ := (grad_sq t reward acts ne γ hγ0 hγ1 μ θ).
+
+  Definition softmax_update (η : R) (θ : forall s, A s -> R) : forall s, A s -> R
+    := fun s a => θ s a + η * g θ s a.
+
+  Theorem softmax_update_ascent (η : R) (hη : 0 ≤ η) (θ : forall s, A s -> R)
+    : J θ + η * G θ - 2 * (η * η * G θ) * (ι * ι * ι) ≤ J (softmax_update η θ).
+  Proof.
+    set (u := fun s a => η * g θ s a).
+    pose proof (grad_sq_nonneg t reward acts ne γ hγ0 hγ1 μ θ) as hG.
+    assert (hu : forall x a, InList a (acts x) -> Rabs (u x a) ≤ η * sqrt (G θ)).
+    { intros x a i. unfold u. rewrite Rabs_mult, (Rabs_pos_eq η hη).
+      exact (Rmult_le_compat_l _ _ _ hη
+               (abs_le_sqrt _ _ (grad_coord_sq t reward acts ne γ hγ0 hγ1 μ θ x a i))). }
+    assert (hB : forall x, list_sum (list_map (fun a => u x a * u x a) (acts x)) ≤ η * η * G θ).
+    { intros x. unfold u.
+      transitivity (η * η * list_sum (list_map (fun a => g θ x a * g θ x a) (acts x))).
+      - rewrite <- list_sum_map_scal. refine (Rle_rewrite_r _ (Rle_refl _)).
+        apply list_sum_map_ext'. intros a. ring_paths.
+      - apply Rmult_le_compat_l; [exact (Rmult_le_pos _ _ hη hη) |].
+        exact (fsum_term_le (fun y => list_sum (list_map (fun a => g θ y a * g θ y a) (acts y)))
+                 (fun y => list_sum_map_nonneg _ _ (fun b => Rle_0_sqr _)) x). }
+    assert (hmB : η * sqrt (G θ) * (η * sqrt (G θ)) ≤ η * η * G θ).
+    { refine (Rle_rewrite_r _ (Rle_refl _)).
+      transitivity (η * η * (sqrt (G θ) * sqrt (G θ))); [ring_paths |].
+      rewrite (sqrt_sqrt _ hG). reflexivity. }
+    pose proof (fun s => softmax_ascent t reward hr0 hr1 acts ne γ hγ0 hγ1 θ u
+                  (η * sqrt (G θ)) (η * η * G θ) hu hB hmB s) as h.
+    pose proof (fsum_le _ _ (fun s => Rmult_le_compat_l _ _ _ (hμ0 s) (h s))) as k.
+    unfold softmax_objective.
+    change (fun s a => θ s a + u s a) with (softmax_update η θ) in k.
+    refine (Rle_trans _ _ _ _ k).
+    set (c := 2 * (η * η * G θ) * (ι * ι * ι)).
+    set (Vf := fun s => pol_value t reward acts (softmax acts ne θ) γ hγ0 hγ1 s).
+    set (Df := fun s => disc_expect (pol_kernel t acts (softmax acts ne θ)) γ hγ0 hγ1 pol_rule s
+                           (softmax_dir t reward acts ne γ hγ0 hγ1 θ u)).
+    assert (e : fsum (fun s => μ s * (Vf s + Df s - c))
+                = fsum (fun s => μ s * Vf s) + fsum (fun s => μ s * Df s) + (- c) * fsum μ).
+    { rewrite fsum_mult_l, <- !fsum_plus. apply fsum_ext. intros s. ring_paths. }
+    assert (eD : fsum (fun s => μ s * Df s) = η * G θ).
+    { unfold Df. rewrite (grad_pairing t reward acts ne γ hγ0 hγ1 μ θ u).
+      unfold grad_sq. rewrite fsum_mult_l. apply fsum_ext. intros x.
+      rewrite <- list_sum_map_scal. apply list_sum_map_ext'. intros a. unfold u. ring_paths. }
+    change (fsum (fun s => μ s * Vf s) + η * G θ - c ≤ fsum (fun s => μ s * (Vf s + Df s - c))).
+    rewrite e, eD, hμ1. refine (Rle_rewrite_r _ (Rle_refl _)). ring_paths.
+  Qed.
+
+  (** The step size [(1 - γ)³ / 4]. *)
+  Definition step_size : R := (1 - γ) * (1 - γ) * (1 - γ) / 4.
+
+  Lemma step_size_pos : 0 < step_size.
+  Proof.
+    pose proof (Rlt_minus_pos _ _ hγ1) as hg.
+    unfold step_size. apply Rmult_lt_0_compat.
+    - exact (Rmult_lt_0_compat _ _ (Rmult_lt_0_compat _ _ hg hg) hg).
+    - apply Rinv_pos. pose proof Rlt_0_2. linarith.
+  Qed.
+
+  (** At [η = (1 - γ)³ / 4] one step gains at least [η G / 2]. *)
+  Corollary softmax_step_improves (θ : forall s, A s -> R)
+    : J θ + step_size / 2 * G θ ≤ J (softmax_update step_size θ).
+  Proof.
+    pose proof (Rlt_minus_pos _ _ hγ1) as hg.
+    refine (Rle_trans _ _ _ _ (softmax_update_ascent _ (Rlt_le_incl _ _ step_size_pos) θ)).
+    refine (Rle_rewrite_r _ (Rle_refl _)). unfold step_size. field_paths.
+    pose proof Rlt_0_2 as h2.
+    split; [exact (Rlt_Req_neq' _ hg) | split; [| exact (Rlt_Req_neq' _ h2)]].
+    exact (Rlt_Req_neq' _ (Rmult_lt_0_compat _ _ h2 h2)).
+  Qed.
+
+End Step.
+
+(** * 2. Examples *)
+
+Section Examples.
+
+  Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
+    (reward : forall s, A s -> X -> R) (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1)
+    (acts : forall s, list (A s)) (ne : forall s, acts s <> nil) (φ : forall s, A s -> R).
+
+  (** A step of size 0 does not move the scores; at [γ = 0] the step is
+      [1/4]. *)
+  Example softmax_update_zero
+    : softmax_update t reward acts ne γ hγ0 hγ1 (fun _ => 0) 0 φ = φ.
+  Proof.
+    apply path_forall. intros s. apply path_forall. intros a.
+    unfold softmax_update. ring_paths.
+  Qed.
+
+  Example step_size_zero : step_size 0 = / 4.
+  Proof. unfold step_size. ring_paths. Qed.
+
+End Examples.
