@@ -22,7 +22,7 @@ Definition fstat_from_rsq (R2 n p : R) : R :=
   (R2 / (p - 1)) / ((1 - R2) / (n - p)).
 
 Lemma sub_sub : forall a b : R, a - (a - b) = b.
-Proof. intros. ring_paths. Defined.
+Proof. intros. ring_paths. Qed.
 
 Theorem fstat_rsq : forall TSS RSS n p : R,
   0 < TSS -> 0 < RSS -> 0 < n - p -> 0 < p - 1 ->
@@ -37,4 +37,4 @@ Proof.
   - apply Rlt_Req_neq'.
     exact (transport (fun w => 0 < w) (sub_sub TSS RSS)^ HR).
   - apply Rlt_Req_neq'; exact Hp.
-Defined.
+Qed.

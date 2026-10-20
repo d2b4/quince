@@ -20,4 +20,4 @@ Theorem var_inv : forall E_X2 E_X a : R,
   variance (E_X2 + 2 * a * E_X + a * a) (E_X + a) = variance E_X2 E_X.
 Proof.
   intros ? ? ?. unfold variance. ring_paths.
-Defined.
+Qed.

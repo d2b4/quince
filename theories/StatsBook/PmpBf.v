@@ -24,4 +24,4 @@ Theorem pmp_bf : forall py_1 py_2 pm_1 pm_2 py_0 pm_0 : R,
     ((py_1 / py_0) * (pm_1 / pm_0) + (py_2 / py_0) * (pm_2 / pm_0)).
 Proof.
   intros. field_lra.
-Defined.
+Qed.

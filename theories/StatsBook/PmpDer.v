@@ -22,4 +22,4 @@ Theorem pmp_der : forall py_1 py_2 pm_1 pm_2 py : R,
 Proof.
   intros py_1 py_2 pm_1 pm_2 py H Hpos.
   rewrite H. reflexivity.
-Defined.
+Qed.

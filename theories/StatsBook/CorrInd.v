@@ -25,4 +25,4 @@ Proof.
   unfold correlation, cov.
   rewrite H.
   field_lra.
-Defined.
+Qed.

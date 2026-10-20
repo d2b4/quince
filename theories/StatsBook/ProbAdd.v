@@ -38,4 +38,4 @@ Proof.
     transitivity (P_A + (P_B - P_AnB)).
     + exact (ap (fun w => P_A + w) H3).
     + ring_paths.
-Defined.
+Qed.

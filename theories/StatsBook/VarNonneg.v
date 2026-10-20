@@ -20,4 +20,4 @@ Proof.
   intros E_X2 E_X H.
   unfold variance.
   exact (sub_nonneg_of_le (E_X * E_X) E_X2 H).
-Defined.
+Qed.

@@ -21,4 +21,4 @@ Theorem cov_corr : forall Cov_XY sigma_X sigma_Y : R,
 Proof.
   intros Cov_XY sigma_X sigma_Y Hx Hy.
   unfold correlation. field_lra.
-Defined.
+Qed.

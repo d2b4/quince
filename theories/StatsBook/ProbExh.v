@@ -27,4 +27,4 @@ Theorem prob_exh_2 : forall P_B1 P_B2 : R,
   P_B1 + P_B2 = 1.
 Proof.
   intros ? ? H. exact H.
-Defined.
+Qed.

@@ -27,4 +27,4 @@ Theorem cov_mean : forall E_XY E_X E_Y : R,
   cov_centered E_XY E_X E_Y = cov E_XY E_X E_Y.
 Proof.
   intros ? ? ?. unfold cov_centered, cov. ring_paths.
-Defined.
+Qed.

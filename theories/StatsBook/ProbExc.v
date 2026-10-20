@@ -31,4 +31,4 @@ Proof.
   - transitivity (P_A + P_B - 0).
     + exact (ap (fun w => P_A + P_B - w) H2).
     + ring_paths.
-Defined.
+Qed.

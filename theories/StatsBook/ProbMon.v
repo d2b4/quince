@@ -21,4 +21,4 @@ Proof.
   intros P_A P_B P_BminusA Hsum Hnonneg.
   refine (transport (fun w => P_A ≤ w) Hsum^ _).
   exact (Rle_plus_nonneg P_A P_BminusA Hnonneg).
-Defined.
+Qed.

@@ -26,4 +26,4 @@ Theorem rsq_resvar_eq : forall TSS RSS n p sigma2_hat s2 : R,
   rsq_resvar n p sigma2_hat s2 = rsq TSS RSS.
 Proof.
   intros. unfold rsq_resvar, rsq. rewrite X3, X4. field_lra.
-Defined.
+Qed.

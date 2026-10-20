@@ -29,4 +29,4 @@ Proof.
   { rewrite H3. ring_paths. }
   rewrite HX, HY.
   ring_paths.
-Defined.
+Qed.

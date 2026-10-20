@@ -30,4 +30,4 @@ Theorem skew_mean : forall E_X3 E_X sigma : R,
 Proof.
   intros. unfold skew_centered, skew_partition.
   apply (ap (fun x => x / (sigma * sigma * sigma))). ring_paths.
-Defined.
+Qed.

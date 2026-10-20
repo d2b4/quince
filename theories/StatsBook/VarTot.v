@@ -24,4 +24,4 @@ Theorem var_tot : forall E_Y2 E_Y E_VarYX E_EYX2 E_EYX : R,
   variance E_Y2 E_Y = E_VarYX + variance E_EYX2 E_EYX.
 Proof.
   intros. unfold variance. rewrite X, X0. ring_paths.
-Defined.
+Qed.

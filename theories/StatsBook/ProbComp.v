@@ -38,4 +38,4 @@ Proof.
   assert (Hlhs : Req (P_Ac - (1 - P_A) + (1 - P_A)) P_Ac) by ring.
   assert (Hrhs : Req (0 + (1 - P_A)) (1 - P_A)) by ring.
   rewrite Hlhs in Hfinal. rewrite Hrhs in Hfinal. exact Hfinal.
-Defined.
+Qed.

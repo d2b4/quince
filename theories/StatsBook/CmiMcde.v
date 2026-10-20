@@ -25,4 +25,4 @@ Proof.
   split.
   - rewrite H1, H2. ring_paths.
   - rewrite H1, H3. ring_paths.
-Defined.
+Qed.

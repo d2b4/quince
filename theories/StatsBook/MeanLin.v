@@ -19,7 +19,7 @@ Theorem mean_add : forall E_XplusY E_X E_Y : R,
   E_XplusY = E_X + E_Y.
 Proof.
   intros ? ? ? H. exact H.
-Defined.
+Qed.
 
 (** Scaling: E[aX] = a * E[X]. *)
 Theorem mean_scal : forall E_aX a E_X : R,
@@ -27,4 +27,4 @@ Theorem mean_scal : forall E_aX a E_X : R,
   E_aX = a * E_X.
 Proof.
   intros ? ? ? H. exact H.
-Defined.
+Qed.

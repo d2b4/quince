@@ -19,4 +19,4 @@ Theorem cov_symm : forall E_XY E_X E_Y : R,
   cov E_XY E_X E_Y = cov E_XY E_Y E_X.
 Proof.
   intros ? ? ?. unfold cov. ring_paths.
-Defined.
+Qed.

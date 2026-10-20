@@ -23,4 +23,4 @@ Theorem momraw_1st : forall E_X : R,
   momraw1 E_X = E_X.
 Proof.
   intros ?. unfold momraw1. ring_paths.
-Defined.
+Qed.

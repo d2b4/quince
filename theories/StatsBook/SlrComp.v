@@ -20,4 +20,4 @@ Theorem slr_comp : forall y_bar x_bar beta0_hat beta1_hat : R,
 Proof.
   intros y_bar x_bar beta0_hat beta1_hat H.
   rewrite H. ring_paths.
-Defined.
+Qed.

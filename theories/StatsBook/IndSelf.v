@@ -29,4 +29,4 @@ Proof.
     refine ((Rmult_assoc (/ P_E) P_E P_E)^ @ _).
     refine (ap (mult (/ P_E)) Hself @ _).
     exact Hinv.
-Defined.
+Qed.

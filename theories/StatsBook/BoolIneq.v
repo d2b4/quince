@@ -21,4 +21,4 @@ Proof.
   intros P_A P_B P_AB P_AuB H_eq H_AB.
   refine (transport (fun w => w ≤ P_A + P_B) H_eq^ _).
   apply (Rminus_le_self (P_A + P_B) P_AB H_AB).
-Defined.
+Qed.

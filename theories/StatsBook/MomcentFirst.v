@@ -19,4 +19,4 @@ Theorem momcent_1st : forall E_X : R,
   E_X - E_X = 0.
 Proof.
   intros ?. ring_paths.
-Defined.
+Qed.

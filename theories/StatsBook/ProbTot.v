@@ -19,4 +19,4 @@ Theorem prob_tot : forall P_A P_AB P_ABc : R,
   P_A = P_AB + P_ABc.
 Proof.
   intros ? ? ? H. exact H.
-Defined.
+Qed.

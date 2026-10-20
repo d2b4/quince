@@ -21,4 +21,4 @@ Theorem mean_tot : forall E_X E_XgY1 E_XgY2 P_Y1 P_Y2 : R,
 Proof.
   intros E_X E_XgY1 E_XgY2 P_Y1 P_Y2 H H0.
   exact H0.
-Defined.
+Qed.

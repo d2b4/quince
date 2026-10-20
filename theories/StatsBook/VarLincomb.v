@@ -21,4 +21,4 @@ Theorem var_lincomb : forall E_X2 E_X E_Y2 E_Y E_XY a b : R,
   a * a * variance E_X2 E_X + b * b * variance E_Y2 E_Y + 2 * a * b * cov E_XY E_X E_Y.
 Proof.
   intros. unfold variance, cov. ring_paths.
-Defined.
+Qed.

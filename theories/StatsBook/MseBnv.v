@@ -27,4 +27,4 @@ Theorem mse_bnv : forall E_th2 E_th theta : R,
   mse E_th2 E_th theta = variance E_th2 E_th + bias E_th theta * bias E_th theta.
 Proof.
   intros. unfold mse, variance, bias. ring_paths.
-Defined.
+Qed.

@@ -23,4 +23,4 @@ Theorem var_add : forall E_X2 E_X E_Y2 E_Y E_XY : R,
   variance E_X2 E_X + variance E_Y2 E_Y.
 Proof.
   intros ? ? ? ? ? H. unfold variance. rewrite H. ring_paths.
-Defined.
+Qed.

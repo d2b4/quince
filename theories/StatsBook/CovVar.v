@@ -20,4 +20,4 @@ Theorem cov_var : forall E_X2 E_X : R,
   cov E_X2 E_X E_X = variance E_X2 E_X.
 Proof.
   intros ? ?. unfold cov, variance. ring_paths.
-Defined.
+Qed.

@@ -22,4 +22,4 @@ Theorem slr_corr : forall (r_xy s_x s_y s_xy beta1_hat : R),
 Proof.
   intros r_xy s_x s_y s_xy beta1_hat Hsx Hsy Hbeta Hsxy.
   rewrite Hbeta, Hsxy. field_lra.
-Defined.
+Qed.

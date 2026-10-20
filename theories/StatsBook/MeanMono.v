@@ -25,4 +25,4 @@ Proof.
   refine (transport (fun w => w ≤ _) (Rplus_0_r E_X) _).
   refine (transport (fun w => _ ≤ w) _ H1).
   ring_paths.
-Defined.
+Qed.

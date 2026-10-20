@@ -29,4 +29,4 @@ Proof.
       + exact (ap (fun w => - P_m1 + w) H2).
       + ring_paths. }
   exact (H1 @ ap (fun w => p_theta_ym1 * P_m1 + p_theta_ym2 * w) Hm2).
-Defined.
+Qed.

@@ -31,4 +31,4 @@ Proof.
   - transitivity (- P_A + P_A).
     + exact H1.
     + ring_paths.
-Defined.
+Qed.

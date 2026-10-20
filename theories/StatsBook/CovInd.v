@@ -25,4 +25,4 @@ Proof.
   transitivity (E_X * E_Y - E_X * E_Y).
   - exact (ap (fun w => w - E_X * E_Y) H).
   - ring_paths.
-Defined.
+Qed.

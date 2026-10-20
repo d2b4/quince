@@ -46,4 +46,4 @@ Proof.
         assert (pB : neg (2 * rho) + 2 * rho = 0) by ring_paths.
         rewrite <- pA. rewrite <- pB. exact Ha. }
       exact (Empty_rec (Rlt_not_le (2 - 2 * rho) 0 Ha' H2)).
-Defined.
+Qed.

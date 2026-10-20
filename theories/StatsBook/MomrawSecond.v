@@ -21,4 +21,4 @@ Theorem momraw_2nd : forall E_X2 E_X : R,
   E_X2 = variance E_X2 E_X + E_X * E_X.
 Proof.
   intros. unfold variance. ring_paths.
-Defined.
+Qed.

@@ -21,4 +21,4 @@ Theorem mean_nonneg : forall E_X : R,
   0 ≤ E_X.
 Proof.
   intros ? H. exact H.
-Defined.
+Qed.

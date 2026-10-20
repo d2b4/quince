@@ -23,7 +23,7 @@ Theorem prob_ind_A : forall P_A P_B P_AB : R,
 Proof.
   intros ? ? ? H H0. unfold cond_prob. rewrite H. field_paths.
   intro Heq. apply (Empty_False). apply H0. exact (Req_paths _ _ Heq).
-Defined.
+Qed.
 
 Theorem prob_ind_B : forall P_A P_B P_AB : R,
   P_AB = P_A * P_B ->
@@ -32,4 +32,4 @@ Theorem prob_ind_B : forall P_A P_B P_AB : R,
 Proof.
   intros ? ? ? H H0. unfold cond_prob. rewrite H. field_paths.
   intro Heq. apply (Empty_False). apply H0. exact (Req_paths _ _ Heq).
-Defined.
+Qed.

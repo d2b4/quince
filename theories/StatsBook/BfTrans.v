@@ -22,4 +22,4 @@ Theorem bf_trans : forall (py_m1 py_m2 py_m3 : R),
 Proof.
   intros py_m1 py_m2 py_m3 H2 H3.
   unfold bayes_factor. field_lra.
-Defined.
+Qed.

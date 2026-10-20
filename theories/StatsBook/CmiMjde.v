@@ -22,4 +22,4 @@ Theorem cmi_mjde : forall MI h_X h_Y h_XgY h_XY : R,
 Proof.
   intros MI h_X h_Y h_XgY h_XY H1 H2.
   rewrite H1, H2. lra_ring.
-Defined.
+Qed.

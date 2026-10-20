@@ -27,4 +27,4 @@ Proof.
   assert (Hr : 1 + (P_AB - 1) = P_AB) by ring_paths.
   exact (transport (fun y => P_A + P_B - 1 ≤ y) Hr
            (transport (fun x => x ≤ 1 + (P_AB - 1)) Hl H3)).
-Defined.
+Qed.

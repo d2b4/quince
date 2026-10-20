@@ -22,4 +22,4 @@ Theorem bayes_rule : forall (P_AB P_A P_B : R),
 Proof.
   intros P_AB P_A P_B HA HB.
   unfold cond_prob. field_lra.
-Defined.
+Qed.

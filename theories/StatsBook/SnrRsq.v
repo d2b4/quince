@@ -16,7 +16,7 @@ From Quince.Reals Require Import Axioms Ring Order.
 Local Open Scope hierarchy_scope.
 
 Lemma add_sub : forall a b : R, a + b - a = b.
-Proof. intros. ring_paths. Defined.
+Proof. intros. ring_paths. Qed.
 
 Theorem snr_from_rsq : forall ESS RSS TSS : R,
   TSS = ESS + RSS ->
@@ -30,7 +30,7 @@ Proof.
   - apply Rlt_Req_neq'; exact Hpos.
   - apply Rlt_Req_neq'.
     exact (transport (fun w => 0 < w) (add_sub ESS RSS)^ Hrss).
-Defined.
+Qed.
 
 Theorem rsq_from_snr : forall ESS RSS TSS : R,
   TSS = ESS + RSS ->
@@ -44,4 +44,4 @@ Proof.
   - apply Rlt_Req_neq'; exact Hrss.
   - apply Rlt_Req_neq'.
     exact (transport (fun w => 0 < w) (Rplus_comm ESS RSS) Hpos).
-Defined.
+Qed.

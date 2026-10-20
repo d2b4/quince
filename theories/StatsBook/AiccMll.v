@@ -31,4 +31,4 @@ Proof.
   field_paths.
   intro Hreq.
   exact (Empty_False (Hdenom (Req_paths _ _ Hreq))).
-Defined.
+Qed.

@@ -27,4 +27,4 @@ Proof.
     destruct (Rle_plus_nonneg P_E P_Ec H_nonneg_c) as [Hlt | Heq].
     + left. destruct H_sum. exact Hlt.
     + right. exact (Heq @ H_sum).
-Defined.
+Qed.

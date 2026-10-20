@@ -20,4 +20,4 @@ Theorem var_const : forall a : R,
   variance (a * a) a = 0.
 Proof.
   intros ?. unfold variance. ring_paths.
-Defined.
+Qed.

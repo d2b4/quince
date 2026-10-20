@@ -23,7 +23,7 @@ Theorem mean_mult : forall E_XY E_X E_Y : R,
   E_XY = E_X * E_Y.
 Proof.
   intros ? ? ? H. exact H.
-Defined.
+Qed.
 
 (** Part 2: Counterexample with dependent Bernoulli RVs.
     Joint: P(0,0)=1/2, P(0,1)=0, P(1,0)=0, P(1,1)=1/2.
@@ -74,4 +74,4 @@ Proof.
   - transitivity (1 + neg (1 : R)).
     + exact (ap (fun w => w + neg (1 : R)) H2eq1).
     + ring_paths.
-Defined.
+Qed.

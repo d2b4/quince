@@ -715,12 +715,14 @@ are derived from the list lemmas, with statements unchanged.
 `sum_range2_swap` is deleted for `Hierarchy/RangeSum`'s
 `fold_range_swap`, which `Anova2Pss` and `Anova2Means` use.
 
+Fixed on 2026-10-20, from the review of section 6: `StatsBook/`
+ending proofs of propositions in `Defined`. The 58 such proofs, in 52
+files, end in `Qed`, as the proof standard asks; nothing computed with
+them.
+
 Open from the review of section 6 (2026-10-20), in the order the
 process takes them:
 
-9. `StatsBook/` ends 58 proofs in `Defined` (79 before items 6 and 7), most of them proofs of propositions, against the proof
-   standard's `Qed` for propositions. Fix: change them to `Qed` where nothing
-   computes with the proof.
 10. Found on 2026-10-20 while fixing item 6: `Measure/IntervalLength`'s
     `Rle_minus_nonneg` and `Optimization/ConvexSet`'s `Rle_sub_nonneg`
     both state `a ≤ b -> 0 ≤ b - a`, which is `Hierarchy/OrderedSquares`'

@@ -28,4 +28,4 @@ Theorem cov_tot : forall E_XY E_X E_Y E_CovXYZ E_EXYZ_EYZZ E_EXZ E_EYZ : R,
   cov E_XY E_X E_Y = E_CovXYZ + cov E_EXYZ_EYZZ E_EXZ E_EYZ.
 Proof.
   intros. unfold cov. rewrite X, X0, X1. ring_paths.
-Defined.
+Qed.
