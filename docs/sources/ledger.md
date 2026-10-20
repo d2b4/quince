@@ -798,7 +798,7 @@ files are original, with Mathlib's statements as the list only.
 | `theories/Numbers/CutsApprox.v` | 74 | original (the HoTT Book's approximation lemma for cuts, statement only: locatedness stepped by induction and the Archimedean property) |
 | `theories/Numbers/CutsAdd.v` | 138 | original (addition with locatedness by approximation, negation and zero; HoTT Book 11.2 definitions, statements only) |
 | `theories/Numbers/CutsAddLaws.v` | 136 | original (commutativity and associativity through sums of predicates, unit by roundedness, inverses by approximation, each a `path_cut`) |
-| `theories/Numbers/RationalsMinMax.v` | 205 | original (mixed strict and non-strict order lemmas on Q for sums, negation, products by a factor of known sign, inverses, min and max; the strict-order helpers moved here from `CutsApprox` and `CutsAdd`) |
+| `theories/Numbers/RationalsMinMax.v` | 174 | original (mixed strict and non-strict order lemmas on Q for sums, negation, products by a factor of known sign, inverses, min and max; the strict-order helpers moved here from `CutsApprox` and `CutsAdd`; since 2026-10-20 the nine that `Hierarchy/OrderedRing`, `OrderedField` and `OrderedSquares` prove generically are those lemmas at Q) |
 | `theories/Numbers/QIntervals.v` | 122 | original (a product of interval points lies above and below corner products, by sign cases; `prod_bound`; `diff_bound` over a box) |
 | `theories/Numbers/CutsBox.v` | 142 | original (boxes of witnesses, corners above and below, `min4`, `max4`, `corners_disjoint` through a common point) |
 | `theories/Numbers/CutsBoxDecide.v` | 120 | original (`box_close`, `box_decide`: a coarse box bounds the sides, a narrow box inside it decides) |

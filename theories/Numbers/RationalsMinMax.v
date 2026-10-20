@@ -2,7 +2,9 @@
     mixed strict and non-strict order lemmas that interval arithmetic
     on the rationals uses: decision of [≤] against [<], transitivity
     through either, rewriting, sums, differences, negation, and
-    multiplication by a factor of known sign.
+    multiplication by a factor of known sign. Those that
+    [Hierarchy/OrderedRing], [OrderedField] and [OrderedSquares] prove
+    for every ordered field are those lemmas at [Q].
 
     Original; the statement names follow Rocq Stdlib's QArith and
     RIneq where a name exists there; nothing is copied.
@@ -16,13 +18,15 @@
     Layer: Numbers.
     Dependencies: Rationals, RationalsRing, RationalsField,
     RationalsOrder, RationalsOrderedField, RationalsTactic, Hierarchy
-    Operations, Notations, Orders, OrderedRing; HoTT Basics, Types;
+    Operations, Notations, Orders, OrderedRing, OrderedField,
+    OrderedSquares; HoTT Basics, Types;
     Stdlib Setoid, Morphisms, Ring.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing OrderedField
+  OrderedSquares.
 From Quince.Numbers Require Import Rationals RationalsRing RationalsField RationalsOrder
   RationalsOrderedField RationalsTactic.
 From Stdlib Require Import Setoid Morphisms Ring.
@@ -45,20 +49,10 @@ Proof.
 Defined.
 
 Lemma Q_lt_le_trans (x y z : Q) : x < y -> y ≤ z -> x < z.
-Proof.
-  intros p q. destruct (Q_trichotomy x z) as [[r | e] | r].
-  - exact r.
-  - destruct e. exact (Empty_rec (Q_lt_not_le x y p q)).
-  - exact (Empty_rec (Q_lt_not_le z y (Q_lt_trans _ _ _ r p) q)).
-Qed.
+Proof. exact (lt_le_trans x y z). Qed.
 
 Lemma Q_le_lt_trans (x y z : Q) : x ≤ y -> y < z -> x < z.
-Proof.
-  intros p q. destruct (Q_trichotomy x z) as [[r | e] | r].
-  - exact r.
-  - destruct e. exact (Empty_rec (Q_lt_not_le y x q p)).
-  - exact (Empty_rec (Q_lt_not_le y x (Q_lt_trans _ _ _ q r) p)).
-Qed.
+Proof. exact (le_lt_trans x y z). Qed.
 
 Lemma Q_le_rewrite_l {x x' y : Q} : x = x' -> x ≤ y -> x' ≤ y.
 Proof. intros []. exact idmap. Qed.
@@ -85,10 +79,7 @@ Proof.
 Qed.
 
 Lemma Q_lt_sub_pos (q q' : Q) : q < q' -> 0 < q' - q.
-Proof.
-  intro p. refine (Q_lt_rewrite_l (_ : q - q = 0) (strict_ordered_ring_plus_lt_r q q' (- q) p)).
-  q_ring.
-Qed.
+Proof. exact (sub_pos_of_lt q q'). Qed.
 
 Lemma Q_plus_lt_compat (a b c d : Q) : a < b -> c < d -> a + c < b + d.
 Proof.
@@ -106,13 +97,10 @@ Qed.
 
 
 Lemma Q_plus_le_r (x y z : Q) : x ≤ y -> x + z ≤ y + z.
-Proof.
-  intro p. refine (Q_le_rewrite_l (Q_plus_comm z x) (Q_le_rewrite_r (Q_plus_comm z y) _)).
-  exact (Q_plus_le_l z x y p).
-Qed.
+Proof. exact (ordered_ring_plus_le_r x y z). Qed.
 
 Lemma Q_plus_le_compat (a b c d : Q) : a ≤ b -> c ≤ d -> a + c ≤ b + d.
-Proof. intros p q. exact (Q_le_trans _ _ _ (Q_plus_le_r a b c p) (Q_plus_le_l b c d q)). Qed.
+Proof. exact (ordered_ring_plus_le a b c d). Qed.
 
 Lemma Q_neg_le (a b : Q) : a ≤ b -> - b ≤ - a.
 Proof.
@@ -121,26 +109,15 @@ Proof.
 Qed.
 
 Lemma Q_le_sub_nonneg (y z : Q) : y ≤ z -> 0 ≤ z - y.
-Proof.
-  intro p. exact (Q_le_rewrite_l (Q_plus_neg_r y) (Q_plus_le_r y z (- y) p)).
-Qed.
+Proof. exact (sub_nonneg_of_le y z). Qed.
 
 (** * 3. Products by a factor of known sign *)
 
 Lemma Q_mult_le_l (x y z : Q) : 0 ≤ x -> y ≤ z -> x * y ≤ x * z.
-Proof.
-  intros px p.
-  pose proof (ordered_ring_mult_nonneg x (z - y) px (Q_le_sub_nonneg y z p)) as h.
-  refine (Q_le_rewrite_l (_ : 0 + x * y = x * y)
-            (Q_le_rewrite_r (_ : x * (z - y) + x * y = x * z) (Q_plus_le_r _ _ (x * y) h)));
-    q_ring.
-Qed.
+Proof. exact (mult_le_l x y z). Qed.
 
 Lemma Q_mult_le_r (x y z : Q) : 0 ≤ x -> y ≤ z -> y * x ≤ z * x.
-Proof.
-  intros px p. exact (Q_le_rewrite_l (Q_mult_comm x y)
-                        (Q_le_rewrite_r (Q_mult_comm x z) (Q_mult_le_l x y z px p))).
-Qed.
+Proof. exact (mult_le_r x y z). Qed.
 
 Lemma Q_mult_le_l_nonpos (x y z : Q) : x ≤ 0 -> y ≤ z -> x * z ≤ x * y.
 Proof.
@@ -162,15 +139,7 @@ Lemma Q_pos_ne_zero (x : Q) : 0 < x -> x <> 0.
 Proof. intros p e. destruct e^. exact (Q_lt_irrefl 0 p). Qed.
 
 Lemma Q_inv_pos (x : Q) : 0 < x -> 0 < / x.
-Proof.
-  intro p. pose proof (Q_mult_inv x (Q_pos_ne_zero x p)) as h.
-  destruct (Q_trichotomy 0 (/ x)) as [[l | e] | g]; [exact l | |].
-  - destruct e. refine (Empty_rec (Q_one_ne_zero (h^ @ _))). q_ring.
-  - pose proof (Q_mult_lt_l x (/ x) 0 p g) as h'.
-    refine (Empty_rec (Q_lt_irrefl 0 (Q_lt_trans _ _ _ (_ : (0 : Q) < 1) _))); [reflexivity |].
-    assert (z : x * 0 = 0) by q_ring.
-    exact (Q_lt_rewrite_l h (Q_lt_rewrite_r z h')).
-Qed.
+Proof. exact (inv_pos x). Qed.
 
 (** * 4. [Q_min] and [Q_max] *)
 
