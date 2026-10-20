@@ -50,7 +50,7 @@ except `StatsBook/`.
 | `LinearAlgebra/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Algebra/`, `LinearAlgebra/` |
 | `Topology/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Categories/`, `Topology/` |
 | `Measure/` | HoTT, `Hierarchy/`, `Reals/`, `Analysis/`, `Algebra/`, `Topology/`, `Measure/` |
-| `Probability/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Measure/`, `Probability/` |
+| `Probability/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Topology/`, `Measure/`, `Probability/` |
 | `Statistics/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Probability/`, `Statistics/` |
 | `Optimization/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Optimization/` |
 | `MDP/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Topology/`, `Measure/`, `Probability/`, `MDP/` |
@@ -77,6 +77,13 @@ three imports `Topology/`, so this makes no cycle.
 `Lᵖ`, which it builds over any measure, is one of section 9's modules
 and `L²` one of section 12's Hilbert spaces. `Algebra/` imports no
 measure theory, so this makes no cycle.
+
+`Probability/` may import `Topology/` (since 2026-10-19) so that the
+Stone-Weierstrass theorem, whose first step uses the Weierstrass
+approximation theorem proved in `Probability/` through Bernstein
+polynomials, can state compactness and continuity on a metric space.
+`Probability/` already depended on `Topology/` through `Measure/`, and
+`Topology/` imports no probability, so this makes no cycle.
 
 `Analysis/`, and every layer that may import `Analysis/` (`Topology/`,
 `Measure/`, `Probability/`, `Statistics/`, `Optimization/`, `MDP/`,
