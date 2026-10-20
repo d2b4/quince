@@ -26,7 +26,7 @@
 
     Layer: LinearAlgebra.
     Dependencies: PermSum; Algebra SymmetricGroup, Sign, FreeModule,
-    Matrix, CRingTactic; Combinatorics ListSum, FiniteSum,
+    Matrix, CRingTactic; Combinatorics ListSum, FiniteSum, FiniteSumRing,
     FinInjective; Hierarchy Operations, Notations, Monoid, Ring; HoTT
     Basics, Types, Truncations, Spaces.Finite.
 
@@ -34,7 +34,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Finite.Fin Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
-From Quince.Combinatorics Require Import ListSum FiniteSum FinInjective.
+From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing FinInjective.
 From Quince.Algebra Require Import SymmetricGroup Sign FreeModule Matrix CRingTactic.
 From Quince.LinearAlgebra Require Import PermSum.
 

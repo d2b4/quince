@@ -20,7 +20,7 @@
 
     Layer: LinearAlgebra.
     Dependencies: Algebra PairSums, Module, FreeModule, FreeModuleRec, Matrix,
-    MatrixRing, MatrixTranspose, CRingTactic; Combinatorics ListSum, FiniteSum;
+    MatrixRing, MatrixTranspose, CRingTactic; Combinatorics ListSum, FiniteSum, FiniteSumRing;
     Hierarchy Operations, Notations, Monoid, Ring, Field; HoTT Basics,
     Types, Spaces.Finite.
 
@@ -28,7 +28,7 @@
 
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field.
-From Quince.Combinatorics Require Import ListSum FiniteSum.
+From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import PairSums Module FreeModule FreeModuleRec Matrix MatrixRing
   MatrixTranspose CRingTactic.
 

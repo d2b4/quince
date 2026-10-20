@@ -22,7 +22,8 @@
 
     Layer: Algebra.
     Dependencies: GroupHom, IntPower, PairSums, CRingNormal,
-    CRingTactic, Module, ModuleHom, FreeModule, FreeModuleRec, Matrix; Combinatorics ListSum, FiniteSum;
+    CRingTactic, Module, ModuleHom, FreeModule, FreeModuleRec, Matrix;
+    Combinatorics ListSum, FiniteSum, FiniteSumRing;
     Hierarchy Operations, Notations, Monoid, Ring, AlgebraStructures;
     HoTT Basics, Types, Spaces.Finite.
 
@@ -31,7 +32,7 @@
 
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring AlgebraStructures.
-From Quince.Combinatorics Require Import ListSum FiniteSum.
+From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import GroupHom IntPower PairSums CRingNormal CRingTactic Module
   ModuleHom FreeModule FreeModuleRec Matrix.
 

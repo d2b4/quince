@@ -27,7 +27,7 @@
 
     Layer: Algebra.
     Dependencies: GroupHom, IntPower, PairSums, Module, FreeModule,
-    Matrix; Combinatorics ListSum, FiniteSum; Hierarchy Operations, Notations,
+    Matrix; Combinatorics ListSum, FiniteSum, FiniteSumRing; Hierarchy Operations, Notations,
     Monoid, Ring; HoTT Basics, Types, Spaces.Finite.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
@@ -35,7 +35,7 @@
 
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
-From Quince.Combinatorics Require Import ListSum FiniteSum.
+From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import GroupHom IntPower PairSums Module FreeModule Matrix.
 
 Local Open Scope hierarchy_scope.

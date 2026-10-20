@@ -5,11 +5,12 @@
     [merely_rec_hset] turns the merely given enumeration into one sum
     [fsum f], with no choice. At any enumeration [X ≃ Fin n] the sum is
     the [sum_fin] along it; hence the sum of zeros is zero, sums add
-    termwise, [fsum] is extensional, and a family vanishing away from one
-    point sums to its value there.
+    termwise, [fsum] is extensional, a family vanishing away from one
+    point sums to its value there, and a double sum may be taken in
+    either order.
 
-    Original; the statement shapes are Mathlib's [Finset.sum_equiv] and
-    [Finset.sum_add_distrib].
+    Original; the statement shapes are Mathlib's [Finset.sum_equiv],
+    [Finset.sum_add_distrib] and [Finset.sum_comm].
 
     Contents:
     1. The sum over a finite type
@@ -126,6 +127,27 @@ Section FiniteSum.
     pose proof (merely_equiv_fin X) as e. strip_truncations.
     refine (fsum_enum _ e f @ sum_fin_single _ _ (e j) _ @ ap f (eissect e j)).
     intros k nk. apply h. intros p. apply nk. exact (ap e p^ @ eisretr e k)^.
+  Qed.
+
+  (** A double sum may be summed in either order. *)
+  Lemma sum_fin_swap (n m : nat) (F : Fin n -> Fin m -> A)
+    : sum_fin n (fun i => sum_fin m (fun j => F i j)) = sum_fin m (fun j => sum_fin n (fun i => F i j)).
+  Proof.
+    induction n as [| n IH].
+    - exact (sum_fin_zero m)^.
+    - change (sum_fin n (fun i => sum_fin m (fun j => F (inl i) j)) + sum_fin m (fun j => F (inr tt) j)
+              = sum_fin m (fun j => sum_fin n (fun i => F (inl i) j) + F (inr tt) j)).
+      rewrite (IH (fun i => F (inl i))). exact (sum_fin_plus m _ _)^.
+  Qed.
+
+  Lemma fsum_swap {X Y : Type} {fX : Finite X} {fY : Finite Y} (f : X -> Y -> A)
+    : fsum (fun x => fsum (fun y => f x y)) = fsum (fun y => fsum (fun x => f x y)).
+  Proof.
+    pose proof (merely_equiv_fin X) as ex. pose proof (merely_equiv_fin Y) as ey.
+    strip_truncations.
+    refine (fsum_ext _ _ (fun x => fsum_enum _ ey _) @ fsum_enum _ ex _ @ _).
+    refine (_ @ (fsum_ext _ _ (fun y => fsum_enum _ ex _) @ fsum_enum _ ey _)^).
+    exact (sum_fin_swap _ _ _).
   Qed.
 
 End FiniteSum.

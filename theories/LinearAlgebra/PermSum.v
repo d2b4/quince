@@ -20,14 +20,14 @@
     Layer: LinearAlgebra.
     Dependencies: Algebra GroupHom, SymmetricGroup, Sign, FreeModule,
     Matrix, CRingTactic; Combinatorics ListSum, FinSumPermute,
-    FiniteSum; Hierarchy Operations, Notations, Monoid, Ring; HoTT
+    FiniteSum, FiniteSumRing; Hierarchy Operations, Notations, Monoid, Ring; HoTT
     Basics, Types, Truncations, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Finite.Fin Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
-From Quince.Combinatorics Require Import ListSum FinSumPermute FiniteSum.
+From Quince.Combinatorics Require Import ListSum FinSumPermute FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import GroupHom SymmetricGroup Sign FreeModule Matrix CRingTactic.
 
 Local Open Scope hierarchy_scope.
@@ -116,21 +116,9 @@ Section PermSum.
     unfold sum_along. apply sum_fin_ext. intro k. exact (ap f (eisretr e _)).
   Qed.
 
-  Lemma fsum_neg {X : Type} `{Finite X} (f : X -> R) : fsum (fun x => - f x) = - fsum f.
-  Proof.
-    refine ((monoid_unit_r (op := plus) _)^ @ ap (plus _) (group_inv_r (op := plus) (fsum f))^ @ _).
-    refine (sg_assoc (op := plus) _ _ _ @ _ @ monoid_unit_l (op := plus) _).
-    apply (ap (fun w => w + _)).
-    refine ((fsum_plus _ _)^ @ _ @ fsum_zero).
-    apply fsum_ext. intro x. exact (group_inv_l (op := plus) _).
-  Qed.
-
   Lemma fsum_scale {X : Type} `{Finite X} (c : R) (f : X -> R)
     : fsum (fun x => c * f x) = c * fsum f.
-  Proof.
-    pose proof (merely_equiv_fin X) as en. strip_truncations.
-    exact (fsum_enum _ en _ @ (sum_fin_mult_l c _ _)^ @ ap (mult c) (fsum_enum _ en f)^).
-  Qed.
+  Proof. exact (fsum_mult_l c f)^. Qed.
 
   (** * 3. The sign in a ring *)
 

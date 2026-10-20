@@ -20,14 +20,14 @@
 
     Layer: LinearAlgebra.
     Dependencies: PermSum; Algebra PairSums, Matrix; Combinatorics
-    ListSum, FiniteSum, FinInjective; Hierarchy Operations, Notations,
+    ListSum, FiniteSum, FiniteSumRing, FinInjective; Hierarchy Operations, Notations,
     Monoid, Ring; HoTT Basics, Types, Truncations, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Finite.Fin Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
-From Quince.Combinatorics Require Import ListSum FiniteSum FinInjective.
+From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing FinInjective.
 From Quince.Algebra Require Import PairSums Matrix.
 From Quince.LinearAlgebra Require Import PermSum.
 
@@ -101,23 +101,11 @@ Section FunSum.
     exact (fsum_equiv' en^-1 (fun x => fsum (fun y => f (x, y)))).
   Qed.
 
-  Lemma fsum_swap {X Y : Type} {fX : Finite X} {fY : Finite Y} (f : X -> Y -> R)
-    : fsum (fun x => fsum (fun y => f x y)) = fsum (fun y => fsum (fun x => f x y)).
-  Proof.
-    pose proof (merely_equiv_fin X) as ex. pose proof (merely_equiv_fin Y) as ey.
-    strip_truncations.
-    refine (fsum_ext _ _ (fun x => fsum_enum _ ey _) @ fsum_enum _ ex _ @ _).
-    refine (_ @ (fsum_ext _ _ (fun y => fsum_enum _ ex _) @ fsum_enum _ ey _)^).
-    exact (sum_fin_swap _ _ _).
-  Qed.
-
   (** * 2. A product of sums *)
 
   Lemma fsum_scale_r {X : Type} `{Finite X} (c : R) (f : X -> R)
     : fsum (fun x => f x * c) = fsum f * c.
-  Proof.
-    refine (fsum_ext _ _ (fun x => cring_mult_comm _ _) @ fsum_scale c f @ cring_mult_comm _ _).
-  Qed.
+  Proof. exact (fsum_mult_r f c)^. Qed.
 
   Definition equiv_fun_succ (n : nat) (Y : Type) : (Fin n -> Y) * Y <~> (Fin (S n) -> Y).
   Proof.

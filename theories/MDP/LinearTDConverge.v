@@ -31,7 +31,7 @@
     ProbabilityMeasure; Measure AlmostEverywhere, IntegrableSets, IndicatorReal,
     IntegralLinear, Integrable, MeasurableReal, Measure, Borel,
     MeasurableMap, SigmaAlgebra; Analysis ProductDivergent, Sequences;
-    Combinatorics ListSum, FiniteSum; Numbers Linarith; Reals Axioms,
+    Combinatorics ListSum, FiniteSum, FiniteSumRing; Numbers Linarith; Reals Axioms,
     Ring, Order, Inequalities; Hierarchy Operations, Notations, Orders,
     Ring, OrderedRing, HPropLattice, Subsets, RangeSum; HoTT Basics, Types, ExcludedMiddle,
     Spaces.Finite.
@@ -43,7 +43,7 @@ From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRin
   RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
-From Quince.Combinatorics Require Import ListSum FiniteSum.
+From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Analysis Require Import Sequences ProductDivergent.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal Integrable
   IntegralLinear IndicatorReal IntegrableSets AlmostEverywhere.

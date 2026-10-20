@@ -71,14 +71,6 @@ Section FiniteSelect.
     - assert (e : f x * 0 = 0) by ring_paths. rewrite e. exact (h x).
   Qed.
 
-  Lemma fsum_mult_r (f : Y -> R) (c : R) : fsum f * c = fsum (fun x => f x * c).
-  Proof.
-    pose proof (merely_equiv_fin Y) as e. strip_truncations.
-    rewrite (fsum_enum _ e f), (fsum_enum _ e (fun x => f x * c)). unfold sum_along.
-    assert (q : forall k, f (e^-1 k) * c = c * f (e^-1 k)) by (intro; ring_paths).
-    rewrite (sum_fin_ext _ _ _ q), sum_fin_scal. ring_paths.
-  Qed.
-
 End FiniteSelect.
 
 (** * 2. Dot products *)

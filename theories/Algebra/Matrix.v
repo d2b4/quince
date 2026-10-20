@@ -25,7 +25,7 @@
 
     Layer: Algebra.
     Dependencies: GroupHom, IntPower, PairSums, Module, FreeModule;
-    Combinatorics ListSum, FiniteSum; Hierarchy Operations, Notations, Monoid,
+    Combinatorics ListSum, FiniteSum, FiniteSumRing; Hierarchy Operations, Notations, Monoid,
     Ring; HoTT Basics, Types, Spaces.Finite.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
@@ -33,7 +33,7 @@
 
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
-From Quince.Combinatorics Require Import ListSum FiniteSum.
+From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import GroupHom IntPower PairSums Module FreeModule.
 
 Local Open Scope hierarchy_scope.
@@ -81,17 +81,6 @@ Section Matrix.
 
   Example identity_matrix_at (n : nat) (i j : Fin n) : identity_matrix n i j = kronecker n i j
     := idpath.
-
-  Lemma sum_fin_mult_l (r : R) (n : nat) (u : Fin n -> R)
-    : r * sum_fin n u = sum_fin n (fun l => r * u l).
-  Proof. exact (scalar_sum_fin (M := R) r n u). Qed.
-
-  Lemma sum_fin_mult_r (r : R) (n : nat) (u : Fin n -> R)
-    : sum_fin n u * r = sum_fin n (fun l => u l * r).
-  Proof.
-    pose proof (Build_IsGroupHom R R plus plus (fun x => x * r) (fun x y => ring_distr_r x y r)).
-    exact (grouphom_sum_fin (e := 0) (inv := neg) (eB := 0) (invB := neg) (fun x => x * r) n u).
-  Qed.
 
   (** * 3. The laws of the product *)
 

@@ -26,7 +26,7 @@
     Layer: MDP.
     Dependencies: StationaryNorm, Pmf, PmfExpectation; Analysis Taylor2,
     VectorBounds; Probability FiniteSpace; Combinatorics ListSum,
-    FiniteSum; Numbers Linarith; Reals
+    FiniteSum, FiniteSumRing; Numbers Linarith; Reals
     Axioms, Ring, Order, Inequalities; Hierarchy Operations, Notations,
     Orders, Ring, OrderedRing, OrderedSquares; HoTT Basics, Types,
     Spaces.Finite.Fin.
@@ -36,7 +36,7 @@
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
-From Quince.Combinatorics Require Import ListSum FiniteSum.
+From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Taylor2 VectorBounds.
 From Quince.Probability Require Import FiniteSpace.

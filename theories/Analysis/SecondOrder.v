@@ -26,7 +26,7 @@
     Dependencies: Taylor2, SecondPartials, LineDerivative,
     ContinuousPartials, Gradient, DirectionalDerivative,
     FrechetDerivative, Rolle, Derivatives; Reals Axioms, Ring, Order,
-    Inequalities, Abs, Dist, MinMax; Combinatorics ListSum; Algebra Module, FreeModule,
+    Inequalities, Abs, Dist, MinMax; Combinatorics ListSum, FiniteSumRing; Algebra Module, FreeModule,
     Matrix, MatrixRing; LinearAlgebra DotProduct, EuclideanNorm, Symmetric,
     Semidefinite; Numbers Linarith; Hierarchy Operations, Notations,
     Orders, Monoid, Ring, Field, OrderedRing, OrderedField,
@@ -39,7 +39,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Fin
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
   OrderedField OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist MinMax.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm Symmetric Semidefinite.
 From Quince.Analysis Require Import Derivatives Rolle FrechetDerivative DirectionalDerivative

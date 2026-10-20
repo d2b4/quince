@@ -25,7 +25,7 @@
     Dependencies: LineDerivative, ContinuousPartials, PartialIncrement,
     Gradient, DirectionalDerivative, VectorBounds, FrechetDerivative,
     Derivatives; Reals Axioms, Ring, Order, Inequalities, Abs, MinMax;
-    Combinatorics ListSum; Algebra Module, FreeModule, Matrix,
+    Combinatorics ListSum, FiniteSumRing; Algebra Module, FreeModule, Matrix,
     MatrixRing; LinearAlgebra DotProduct, EuclideanNorm, Semidefinite;
     Hierarchy Operations, Notations, Orders, Monoid, Ring, Field,
     OrderedRing, OrderedField, OrderedSquares; HoTT Basics,
@@ -37,7 +37,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Fin
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
   OrderedField OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm Semidefinite.
 From Quince.Analysis Require Import Derivatives VectorBounds FrechetDerivative
@@ -56,16 +56,6 @@ Example taylor2_remainder_at `{Funext} {n : nat} (f : fvec (R := R) n -> R) (x g
   := idpath.
 
 (** * 1. Quadratic forms of small matrices *)
-
-Lemma sum_fin_minus (n : nat) (a b : Fin n -> R)
-  : sum_fin n a - sum_fin n b = sum_fin n (fun i => a i - b i).
-Proof.
-  induction n as [| n IH].
-  - change (0 - 0 = (0 : R)). ring_paths.
-  - change (sum_fin n (fun k => a (inl k)) + a (inr tt) - (sum_fin n (fun k => b (inl k)) + b (inr tt))
-            = sum_fin n (fun k => a (inl k) - b (inl k)) + (a (inr tt) - b (inr tt))).
-    rewrite <- IH. ring_paths.
-Qed.
 
 Section Taylor2.
 

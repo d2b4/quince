@@ -18,7 +18,7 @@
     4. The uniform space
 
     Layer: Probability.
-    Dependencies: Combinatorics ListSum, FinSumPermute, FiniteSum;
+    Dependencies: Combinatorics ListSum, FinSumPermute, FiniteSum, FiniteSumRing;
     Reals Axioms, Ring, Order, Inequalities; Hierarchy Operations,
     Notations, Orders, Monoid, Ring, OrderedRing; HoTT Basics, Types,
     Truncations, Spaces.Nat, Spaces.Finite.
@@ -28,7 +28,7 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Spaces.Finite.Fin
   Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring OrderedRing.
-From Quince.Combinatorics Require Import ListSum FinSumPermute FiniteSum.
+From Quince.Combinatorics Require Import ListSum FinSumPermute FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 Local Open Scope hierarchy_scope.
 
@@ -39,12 +39,7 @@ Local Open Scope hierarchy_scope.
 
 Lemma sum_fin_scal (n : nat) (c : R) (f : Fin n -> R)
   : sum_fin n (fun k => c * f k) = c * sum_fin n f.
-Proof.
-  induction n as [| n IH].
-  - change (0 = c * 0 :> R). ring_paths.
-  - refine (ap (fun w => w + _) (IH _) @ _). change (c * sum_fin n (fun k => f (inl k)) + c * f (inr tt)
-      = c * (sum_fin n (fun k => f (inl k)) + f (inr tt))). ring_paths.
-Qed.
+Proof. exact (sum_fin_mult_l c n f)^. Qed.
 
 Lemma sum_fin_le (n : nat) (f g : Fin n -> R) (h : forall k, f k ≤ g k)
   : sum_fin n f ≤ sum_fin n g.
@@ -66,10 +61,7 @@ Section RealSums.
   Context {X : Type} `{Finite X}.
 
   Lemma fsum_scal (c : R) (f : X -> R) : fsum (fun x => c * f x) = c * fsum f.
-  Proof.
-    pose proof (merely_equiv_fin X) as e. strip_truncations.
-    rewrite (fsum_enum _ e f). refine (fsum_enum _ e _ @ _). exact (sum_fin_scal _ c _).
-  Qed.
+  Proof. exact (fsum_mult_l c f)^. Qed.
 
   Lemma fsum_le (f g : X -> R) (h : forall x, f x ≤ g x) : fsum f ≤ fsum g.
   Proof.

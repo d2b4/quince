@@ -96,7 +96,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Graph paths, equivalence-relation closure | present | UniMath `Combinatorics.GraphPaths`, `Equivalence_Relations` |
 | Option type, decidable sets, bounded search | present | UniMath `Combinatorics.Maybe`, `DecSet`, `BoundedSearch` |
 | Lists: induction, maps, folds, membership, permutations | present | Kernel `Spaces.List` (imported, not re-proved), Quince `Combinatorics/Permutation`; original, statement list of Rocq Stdlib `Lists.Permutation`; UniMath `Combinatorics.Lists` is vector-encoded and has no permutations, not followed |
-| Finite sums and products over lists and finite types | present | Quince `Hierarchy/RangeSum`, `Combinatorics/ListSum`, `Reals/Sum` (Stdlib `PartSum` names for the StatProofBook route); shapes from Mathlib `Algebra.BigOperators`; UniMath `Combinatorics.FiniteSequences` builds on `stn` and was not followed |
+| Finite sums and products over lists and finite types | present | Quince `Hierarchy/RangeSum`, `Combinatorics/ListSum`, `FiniteSum`, `FiniteSumRing`, `Reals/Sum` (Stdlib `PartSum` names for the StatProofBook route); shapes from Mathlib `Algebra.BigOperators`; UniMath `Combinatorics.FiniteSequences` builds on `stn` and was not followed |
 | Finite types, cardinality, counting | present | Kernel `Spaces.Finite`, `Spaces.Nat.Factorial`, `Spaces.Nat.Binomial` (imported, not re-proved); Quince `Hierarchy/Power` (`Reals/Pow` its facade at `R`), `Combinatorics/Binomial`, `Counting`; original, shapes from Mathlib; UniMath `Combinatorics.StandardFiniteSets` is covered by the kernel's `Fin` and not followed |
 | Graphs: graphs as types of vertices and edges, morphisms of graphs, metric trees | present | Quince `Combinatorics/Graph`, `MetricTree`, `Numbers/NatTree`; UniMath `Combinatorics.Graph`, `MetricTree` (the latter over `Numbers/Nat`'s distance) |
 | Kuratowski-finite types and subtypes, and their closure properties | present | Quince `Combinatorics/FinArith`, `KFiniteTypes`, `KFiniteDecidable`, `KFiniteSubtypes`; UniMath `Combinatorics.KFiniteTypes`, `KFiniteSubtypes` |
@@ -574,24 +574,22 @@ finite sums proved twice. `Algebra/PairSums`' `sum_fin_zero` and
 are the same but whose explicit arguments come in the order function,
 then point, so fourteen call sites swap two arguments.
 
+Fixed on 2026-10-20, from the review of section 4: ring laws of
+finite sums restated at each layer. `Combinatorics/FiniteSumRing`
+states once, over `Hierarchy/Ring`'s `IsRing`, that a constant factor
+comes out of `sum_fin` and `fsum` on either side and that sums commute
+with negation and difference, and `Combinatorics/FiniteSum` now has the
+swap laws `sum_fin_swap` and `fsum_swap`. The copies of the same names
+in `Algebra/Matrix`, `Algebra/PairSums`, `LinearAlgebra/FunSum`,
+`LinearAlgebra/PermSum`, `Analysis/Taylor2` and `MDP/FiniteSelect` are
+deleted, their callers importing the new file; `Probability/FiniteSpace`'s
+`sum_fin_scal` and `fsum_scal`, `PermSum`'s `fsum_scale` and `FunSum`'s
+`fsum_scale_r`, which state a law in the other direction, are now one
+line from it, with names and statements unchanged.
+
 Open, from the review of section 4 on 2026-10-20:
 
-1. **Ring laws of finite sums restated at each layer.**
-   `Combinatorics/FiniteSum` stops at commutative monoids, so every layer
-   that needs a constant factor or a difference out of a finite sum
-   proves it again: `Algebra/Matrix`'s `sum_fin_mult_l` and
-   `sum_fin_mult_r` for a ring, `LinearAlgebra/FunSum`'s `fsum_scale_r`
-   for a commutative ring, `Probability/FiniteSpace`'s `sum_fin_scal`,
-   `Analysis/Taylor2`'s `sum_fin_minus` and `MDP/FiniteSelect`'s
-   `fsum_mult_r` at `R`, the last three because their layers may not
-   import `Algebra/` or `LinearAlgebra/`. Likewise `PairSums`'
-   `sum_fin_swap` and `FunSum`'s `fsum_swap` are monoid laws outside
-   `Combinatorics/`. Nineteen files name them. Fixing it states the
-   factor, difference and swap laws once in `Combinatorics/`, over
-   `Hierarchy/Ring`'s classes (which `Combinatorics/` may import), and
-   makes the others those at their rings, names and statements
-   unchanged. One batch.
-2. **Order laws of finite sums restated at each layer.**
+1. **Order laws of finite sums restated at each layer.**
    `Analysis/VectorBounds`' `sum_fin_le` (at `R`),
    `LinearAlgebra/EuclideanNorm`'s `sum_fin_nonneg` (for an ordered
    field) and `MDP/FiniteSelect`'s `fsum_le` and `fsum_term_le` (at `R`)
@@ -599,4 +597,5 @@ Open, from the review of section 4 on 2026-10-20:
    `Combinatorics/` states. Ten files name them. Fixing it states them
    once in `Combinatorics/` over `Hierarchy/OrderedRing`'s ordered
    semirings and makes the four those at their rings, names and
-   statements unchanged. One batch, after (1), whose file it extends.
+   statements unchanged. One batch; it extends
+   `Combinatorics/FiniteSumRing`.

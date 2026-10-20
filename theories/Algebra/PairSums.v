@@ -1,9 +1,7 @@
 (** Sums over pairs of places, for the sign of a permutation. The
     places of [Fin n] are compared through [fin_to_nat] by a Boolean
     test [a <? b] on the naturals, irreflexive, asymmetric and total on
-    distinct numbers; [fin_to_nat] is injective and bounded by [n]. In a
-    commutative monoid the sum over [Fin n] of a pointwise sum is the
-    sum of the sums, and a double sum may be taken in either order. In
+    distinct numbers; [fin_to_nat] is injective and bounded by [n]. In
     the two-element group, a double sum of [P i j] with [P i i] false
     folds onto the pairs [i < j]: it is the double sum of
     [[i < j] ∧ (P i j ⊕ P j i)].
@@ -12,11 +10,10 @@
 
     Contents:
     1. Comparing places
-    2. Sums in a commutative monoid
-    3. Folding a double sum in the two-element group
+    2. Folding a double sum in the two-element group
 
     Layer: Algebra.
-    Dependencies: Combinatorics ListSum; Hierarchy Operations,
+    Dependencies: Combinatorics ListSum, FiniteSum; Hierarchy Operations,
     Notations, Monoid; HoTT Basics, Types, Spaces.Nat, Spaces.Finite.Fin.
 
     License: MIT (this repository's LICENSE). Original. *)
@@ -100,25 +97,7 @@ Proof.
     + reflexivity.
 Qed.
 
-(** * 2. Sums in a commutative monoid *)
-
-Section Sums.
-
-  Context {A : Type} `{Plus A, Zero A} `{!IsCommutativeMonoid (A := A) plus zero}.
-
-  Lemma sum_fin_swap (n m : nat) (F : Fin n -> Fin m -> A)
-    : sum_fin n (fun i => sum_fin m (fun j => F i j)) = sum_fin m (fun j => sum_fin n (fun i => F i j)).
-  Proof.
-    induction n as [| n IH].
-    - exact (sum_fin_zero m)^.
-    - change (sum_fin n (fun i => sum_fin m (fun j => F (inl i) j)) + sum_fin m (fun j => F (inr tt) j)
-              = sum_fin m (fun j => sum_fin n (fun i => F (inl i) j) + F (inr tt) j)).
-      rewrite (IH (fun i => F (inl i))). exact (sum_fin_plus m _ _)^.
-  Qed.
-
-End Sums.
-
-(** * 3. Folding a double sum in the two-element group *)
+(** * 2. Folding a double sum in the two-element group *)
 
 #[local] Instance plus_bool_pairs : Plus Bool := xorb.
 #[local] Instance zero_bool_pairs : Zero Bool := false.
