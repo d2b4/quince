@@ -829,7 +829,7 @@ files are original, with Mathlib's statements as the list only.
 | `theories/Numbers/LinarithSound.v` | 139 | original (hypotheses as pairs of linear terms, the reflective soundness theorem, negation of the goal by trichotomy; Rocq Stdlib `Lra`'s design in outline only) |
 | `theories/Numbers/Linarith.v` | 190 | original (the tactic `linarith` over any `IsOrderedField`: Ltac reification whose denotation is the goal up to conversion, atoms for products of two non-constant factors and inverses of non-constant terms, the check by `vm_compute`; the user interface of Rocq Stdlib `Lra`, the name of Mathlib's `linarith`; no plugin) |
 | `theories/Numbers/LinarithTests.v` | 131 | original (eighteen lemmas of `Reals/Order` and `Reals/Inequalities` restated over any ordered field and each proved by one `linarith`, with examples of scalars and atoms, halves and thirds as inverses of constants, and quarters in several hypotheses) |
-| `theories/Experiments/SpecEquiv.v` | 171 | original |
+| `theories/Experiments/SpecEquiv.v` | 188 | original |
 | `theories/Reals/Axioms.v` | 239 | original (since 2026-10-17 one structure axiom, `IsArchimedeanField R`, and eight for the type and operations; the laws of Stdlib's `Raxioms.v` are projections under Stdlib's names) |
 | `theories/Reals/Order.v` | 68 | original |
 | `theories/Reals/Inequalities.v` | 207 | original (positivity and cancellation lemmas, opposites, two-sided addition and right multiplication, the non-negative square, after Stdlib's RIneq names; since 2026-10-19 the statements that `Hierarchy/OrderedRing`, `OrderedField` and `OrderedSquares` prove generically are those lemmas at `R`) |

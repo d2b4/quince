@@ -210,8 +210,11 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 
 ## 8. Experiments (`theories/Experiments/`)
 
-Theorem transport between equivalent specifications: present. A leaf;
-nothing imports it.
+A leaf; nothing imports it.
+
+| Node | State | Sources |
+| --- | --- | --- |
+| Theorem transport between equivalent specifications: an equivalence of parameter records commuting with the forward maps; a path of layer structures from univalence, along which every property of a layer transfers | present | Quince `Experiments/SpecEquiv` (original); univalent parametricity and Trocq, `docs/literature.md` section 8, are the design to read if transport becomes a library feature |
 
 ## 9. Algebra (`theories/Algebra/`)
 
@@ -490,42 +493,4 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 ## Known defects, in the order the process takes them
 
-Open from the review of section 8 (2026-10-20), in the order the
-process takes them:
-
-1. Theorem transport claimed, not shown. `Experiments/SpecEquiv`'s
-   header says theorems about `SpecA` "automatically transfer" to
-   `SpecB` "via transport — no re-proving required", but
-   `identity_is_id_B` and `composeB_correct` unfold both records and
-   close by `ring_paths` again; neither names `specAB_equiv`,
-   `specAB_path`, `identity_is_id` or `composeA_correct`. The only use
-   of `specAB_path` is `transport_any_property`, transport of a bare
-   `P SpecA`, which says nothing about `forwardA`, since the path is
-   between the carriers and not the layers. So the file's one claim,
-   the reason the section exists, is unproved. Nothing imports it, so
-   waiting costs nothing but the claim. Fix: state that the
-   equivalence carries `forwardA` to `forwardB`
-   (`forwardB (A_to_B s) x = forwardA s x`), derive the two B theorems
-   from the A theorems through it with no `ring_paths`, and transport
-   along a path of structured types, `(SpecA; forwardA) = (SpecB;
-   forwardB)` in `{T : Type & T -> R -> R}` from `path_universe` and
-   the commuting triangle, so that any property of a layer type
-   transfers, with `identity_is_id_B` as its instance.
-2. Header and comments describe another file. The header's Spec B is
-   an augmented weight `[W|b]` acting on `[x|1]`, but `SpecB` is a
-   second scalar pair with the same formula as `SpecA`; the comment
-   "standalone, no lib/ dependency" names a directory Quince does not
-   have; and the closing "O(N+M) vs O(N*M)" comment asserts a cost in
-   Stdlib that the file does not measure and its own two B theorems
-   do not meet. Section 8 is also the one section without a table row,
-   so it has no Sources cell to name the file and the literature
-   (`docs/literature.md` names Trocq as the design to read). Fix, in
-   the batch of finding 1: rewrite the header and comments to what the
-   file proves, and give section 8 one row.
-3. Propositions ending in `Defined`, and an unused import.
-   `identity_is_id`, `composeA_correct`, `identity_is_id_B` and
-   `composeB_correct` are paths in the set `R` and end in `Defined`,
-   which `docs/standards/proofs.md` reserves for data; nothing reduces
-   through them. `Spaces.Nat.Core` is imported and unused (the file
-   compiles without it). Fix: `Qed` and drop the import; it fits the
-   batch of finding 1.
+(none)

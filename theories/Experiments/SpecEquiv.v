@@ -1,48 +1,41 @@
-(** Equivalence-based specification refactoring via HoTT transport.
+(** Theorem transport between equivalent specifications.
 
-    Demonstrate the HoTT "killer feature": when two specifications
-    are equivalent, theorems about one automatically transfer to
-    the other via transport — no re-proving required.
-
-    Scenario: Two formulations of a simple neural network layer.
-    - Spec A: weight matrix W, bias vector b, forward(x) = Wx + b
-    - Spec B: augmented weight [W|b], augmented input [x|1],
-              forward(x) = W'x' (no separate bias)
-
-    We prove the specs are equivalent (as types), then show that
-    a property proved about Spec A automatically holds for Spec B.
+    Two records specify the same affine layer x ↦ w x + b: [SpecA]
+    stores a weight and a bias, [SpecB] a scale and an offset, and each
+    has its forward map. The records are equivalent, and the
+    equivalence carries [forwardA] to [forwardB]. Univalence turns that
+    into a path between the layer structures
+    [(SpecA; forwardA) = (SpecB; forwardB)] in [Layer], the type of
+    carriers with a forward map, so any property of a layer proved for
+    A holds for B by transport, with no second proof:
+    [fixes_zero_one_B] is [fixes_zero_one_A] moved along the path.
+    Without univalence the equivalence still moves single theorems, as
+    [identity_is_id_B] and [composeB_correct] show, each derived from
+    its A counterpart through the commuting triangle; transport is what
+    makes the move uniform in the property.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
+From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order.
 Local Open Scope hierarchy_scope.
 
-Section SpecEquiv.
-Context `{Univalence}.
+(** * The two specifications *)
 
-(** * Simplified layer specifications (standalone, no lib/ dependency) *)
-
-(** We abstract away the tensor details and focus on the structural
-    point: two record types representing the same layer differently. *)
-
-(** * Spec A: Weight + Bias (standard linear layer) *)
-
-(** A linear layer with separate weight and bias parameters. *)
+(** A layer with a weight and a bias. *)
 Record SpecA := mkSpecA {
-  specA_weight : R;  (* simplified: scalar "weight" *)
-  specA_bias : R;    (* simplified: scalar "bias" *)
+  specA_weight : R;
+  specA_bias : R;
 }.
 
 Definition forwardA (s : SpecA) (x : R) : R :=
   specA_weight s * x + specA_bias s.
 
-(** * Spec B: Single combined parameter *)
+Example forwardA_example : forwardA (mkSpecA 1 0) 0 = 1 * 0 + 0.
+Proof. reflexivity. Defined.
 
-(** An alternative representation: store (weight, bias) as a pair
-    but in a different record structure. In practice this models
-    e.g., folding bias into an augmented weight matrix. *)
+(** The same layer stored as a scale and an offset. *)
 Record SpecB := mkSpecB {
   specB_scale : R;
   specB_offset : R;
@@ -51,13 +44,22 @@ Record SpecB := mkSpecB {
 Definition forwardB (s : SpecB) (x : R) : R :=
   specB_scale s * x + specB_offset s.
 
-(** * The equivalence *)
+Example forwardB_example : forwardB (mkSpecB 1 0) 0 = 1 * 0 + 0.
+Proof. reflexivity. Defined.
+
+(** * The equivalence, and the forward maps along it *)
 
 Definition A_to_B (s : SpecA) : SpecB :=
   mkSpecB (specA_weight s) (specA_bias s).
 
 Definition B_to_A (s : SpecB) : SpecA :=
   mkSpecA (specB_scale s) (specB_offset s).
+
+Example A_to_B_example : A_to_B (mkSpecA 1 0) = mkSpecB 1 0.
+Proof. reflexivity. Defined.
+
+Example B_to_A_example : B_to_A (mkSpecB 1 0) = mkSpecA 1 0.
+Proof. reflexivity. Defined.
 
 Lemma A_to_B_to_A : forall s, B_to_A (A_to_B s) = s.
 Proof. intros [w b]. reflexivity. Defined.
@@ -74,69 +76,54 @@ Proof.
   - exact A_to_B_to_A.
 Defined.
 
-(** * The transport demonstration *)
+(** The commuting triangles: the equivalence carries one forward map
+    to the other. *)
+Lemma forwardB_A_to_B (s : SpecA) (x : R) :
+  forwardB (A_to_B s) x = forwardA s x.
+Proof. reflexivity. Qed.
 
-(** * Properties of SpecA *)
+Lemma forwardA_B_to_A (s : SpecB) (x : R) :
+  forwardA (B_to_A s) x = forwardB s x.
+Proof. destruct s. reflexivity. Qed.
 
-(** A "scale-only" layer has zero bias. *)
-Definition is_scale_only (s : SpecA) : Type :=
-  specA_bias s = 0.
+(** * Theorems about A *)
 
-(** An "identity" layer has weight 1 and bias 0. *)
+(** An identity layer has weight 1 and bias 0. *)
 Definition is_identity (s : SpecA) : Type :=
   (specA_weight s = 1) * (specA_bias s = 0).
 
-(** Identity layers act as identity on inputs. *)
 Lemma identity_is_id : forall s : SpecA, is_identity s ->
   forall x, forwardA s x = x.
 Proof.
   intros s [Hw Hb] x. unfold forwardA.
   rewrite Hw, Hb. ring_paths.
-Defined.
+Qed.
 
-(** Composing two SpecA layers. *)
+(** Composing two layers, the first applied first. *)
 Definition composeA (s1 s2 : SpecA) : SpecA :=
   mkSpecA (specA_weight s2 * specA_weight s1)
           (specA_weight s2 * specA_bias s1 + specA_bias s2).
+
+Example composeA_example :
+  composeA (mkSpecA 1 0) (mkSpecA 1 0) = mkSpecA (1 * 1) (1 * 0 + 0).
+Proof. reflexivity. Defined.
 
 Lemma composeA_correct : forall s1 s2 x,
   forwardA (composeA s1 s2) x = forwardA s2 (forwardA s1 x).
 Proof.
   intros. unfold forwardA, composeA. simpl. ring_paths.
-Defined.
+Qed.
 
-(** * Transport: properties transfer from SpecA to SpecB *)
+(** * Single theorems moved along the equivalence *)
 
-(** Via univalence, the equivalence gives a PATH between the types: *)
-Definition specAB_path : SpecA = SpecB :=
-  path_universe_uncurried specAB_equiv.
-
-(** ANY property P : Type -> Type transports automatically: *)
-Lemma transport_any_property
-  (P : Type -> Type)
-  (evidence : P SpecA) :
-  P SpecB.
-Proof.
-  exact (transport P specAB_path evidence).
-Defined.
-
-(** * Concrete demonstrations *)
-
-(** The practical pattern: transfer via the equivalence inverse. *)
-
-(** Any SpecA theorem gives a SpecB theorem via the equivalence: *)
 Lemma identity_is_id_B : forall s : SpecB,
   is_identity (B_to_A s) ->
   forall x, forwardB s x = x.
 Proof.
   intros s Hid x.
-  unfold forwardB, is_identity in *.
-  destruct Hid as [Hw Hb]. destruct s as [sc so]. simpl in *.
-  unfold forwardA. simpl.
-  rewrite Hw, Hb. ring_paths.
-Defined.
-
-(** 3. Composition transfers: *)
+  rewrite <- forwardA_B_to_A.
+  exact (identity_is_id _ Hid x).
+Qed.
 
 Definition composeB (s1 s2 : SpecB) : SpecB :=
   A_to_B (composeA (B_to_A s1) (B_to_A s2)).
@@ -144,28 +131,58 @@ Definition composeB (s1 s2 : SpecB) : SpecB :=
 Lemma composeB_correct : forall s1 s2 x,
   forwardB (composeB s1 s2) x = forwardB s2 (forwardB s1 x).
 Proof.
-  intros [sc1 so1] [sc2 so2] x.
-  unfold forwardB, composeB, composeA, A_to_B, B_to_A. simpl.
-  ring_paths.
+  intros s1 s2 x. unfold composeB.
+  rewrite forwardB_A_to_B, composeA_correct, !forwardA_B_to_A.
+  reflexivity.
+Qed.
+
+(** * Every property moved along a path of layers *)
+
+Section Transport.
+Context `{Univalence}.
+
+(** A layer: a carrier of parameters with a forward map. *)
+Definition Layer : Type := { T : Type & T -> R -> R }.
+
+Definition layerA : Layer := (SpecA; forwardA).
+
+Definition layerB : Layer := (SpecB; forwardB).
+
+(** The path of carriers, from univalence. *)
+Definition specAB_path : SpecA = SpecB :=
+  path_universe_uncurried specAB_equiv.
+
+(** The equivalence and the commuting triangle give a path of layers:
+    transporting [forwardA] along [path_universe] precomposes it with
+    [B_to_A]. *)
+Definition layerAB_path : layerA = layerB.
+Proof.
+  snapply path_sigma.
+  - exact specAB_path.
+  - funext s x.
+    rewrite transport_arrow_toconst, transport_path_universe_V_uncurried.
+    exact (forwardA_B_to_A s x).
 Defined.
 
-(** * The O(N+M) vs O(N*M) argument
+Definition transfer (P : Layer -> Type) : P layerA -> P layerB :=
+  transport P layerAB_path.
 
-    In Stdlib, transferring N theorems across M equivalent representations
-    requires N*M manual transfer lemmas.
+(** A property stated for every layer: a forward map fixing 0 and 1
+    is the identity. *)
+Definition FixesZeroOne (L : Layer) : Type :=
+  forall t : L.1, L.2 t 0 = 0 -> L.2 t 1 = 1 -> forall x, L.2 t x = x.
 
-    With univalence + transport:
-    - Prove each equivalence once: M equivalences
-    - Each theorem proved for one representation automatically holds
-      for all others via transport: N theorems
-    - Total work: O(N + M) instead of O(N * M)
+Lemma fixes_zero_one_A : FixesZeroOne layerA.
+Proof.
+  intros [w b] H0 H1 x. cbn in *. unfold forwardA in *; cbn in *.
+  assert (Hb : b = 0). { rewrite <- H0. ring_paths. }
+  assert (Hw : w = 1). { rewrite <- H1, Hb. ring_paths. }
+  rewrite Hw, Hb. ring_paths.
+Qed.
 
-    The examples above (identity_is_id_B, composeB_correct) demonstrate
-    the pattern: once we have the equivalence, transferring theorems
-    is mechanical — unfold, apply the inverse, use the original theorem.
+(** The same theorem for B, by transport alone. *)
+Lemma fixes_zero_one_B : forall s : SpecB,
+  forwardB s 0 = 0 -> forwardB s 1 = 1 -> forall x, forwardB s x = x.
+Proof. exact (transfer FixesZeroOne fixes_zero_one_A). Qed.
 
-    For more complex specs (multi-parameter layers, dependent types),
-    the transport becomes even more valuable because the manual
-    transfer lemmas become non-trivial in Stdlib. *)
-
-End SpecEquiv.
+End Transport.
