@@ -61,13 +61,6 @@ Section CondExpSets.
 
   (** * 1. Indicators and constants in [L²] *)
 
-  Lemma rind_square (A : X -> HProp) (x : X) : rind A x * rind A x = rind A x.
-  Proof.
-    destruct (LEM (A x) _) as [a | n].
-    - rewrite (rind_in A x a). ring_paths.
-    - rewrite (rind_out A x n). ring_paths.
-  Qed.
-
   Lemma islp_rind (A : X -> HProp) (mA : is_measurable A) : IsLp mu 2 (rind A).
   Proof.
     pose proof (measurable_rind A mA). pose proof (integrable_rind mu A mA (hfin A)).

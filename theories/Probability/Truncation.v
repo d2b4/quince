@@ -18,7 +18,7 @@
 
     Layer: Probability.
     Dependencies: VarianceSum, MarkovIntegral, LebesgueExpectation,
-    IndependentSimple, Independence, ProbabilityMeasure;
+    Independence, ProbabilityMeasure;
     Measure DominatedConvergence, IndicatorReal, IntegralLinear,
     Integrable, MeasurableReal, Measure, ExtendedReal, Borel,
     MeasurableMap, SigmaAlgebra; Analysis GeometricIndices, SquareSums,
@@ -36,7 +36,7 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences SquareSums GeometricIndices.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal Integrable IntegralLinear IndicatorReal DominatedConvergence.
-From Quince.Probability Require Import ProbabilityMeasure Independence IndependentSimple
+From Quince.Probability Require Import ProbabilityMeasure Independence
   LebesgueExpectation MarkovIntegral VarianceSum.
 
 Local Open Scope hierarchy_scope.

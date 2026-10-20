@@ -639,22 +639,21 @@ are unproved, and row (b5) names `Measure/CondExpPosFactor`,
 the backlog's `HasTrChoice 0 nat` line names the files that take the
 hypothesis now that conditional expectation has landed.
 
+Fixed on 2026-10-20, from the review of section 6: indicator algebra
+proved in several files. `rind A x * rind B x = rind (A ⊓ B) x`
+(`rind_meet`), `rind A x * rind A x = rind A x` (`rind_square`),
+`Rabs (rind A x) ≤ 1` (`rind_abs`) and `rind A x ≤ 1` (`rind_le_one`)
+are proved once, in `Measure/IndicatorReal`; the copies in
+`Probability/IndependentSimple`, `CondExpIndependent`, `BelowLevel`,
+`Measure/CondExpSets`, `Optimization/StochasticSets`, `MDP/LinearTDNoise`
+and `ChainStepNoise` are deleted, the last three's `rind_mult_self`,
+`rind_meet_mult` and `rind_abs_le` renamed at their uses, and
+`StoppedProcess`, `UpcrossingStates` and `Truncation` no longer import
+`IndependentSimple`.
+
 Open from the review of section 6 (2026-10-20), in the order the
 process takes them:
 
-2. Indicator algebra proved in several files. `rind A x * rind B x =
-   rind (A ⊓ B) x` is `Probability/IndependentSimple`'s and
-   `CondExpIndependent`'s `rind_meet` and `MDP/LinearTDNoise`'s
-   `rind_meet_mult`; `rind A x * rind A x = rind A x` is
-   `Probability/BelowLevel`'s and `Measure/CondExpSets`' `rind_square` and
-   `Optimization/StochasticSets`' `rind_mult_self`; `Rabs (rind A x) ≤ 1`
-   is `BelowLevel`'s `rind_abs` and `MDP/ChainStepNoise`'s `rind_abs_le`,
-   beside `IndependentSimple`'s `rind_le_one`. `StoppedProcess`,
-   `UpcrossingStates` and `Truncation` import `IndependentSimple` only for
-   these. Fix: state the four once in `Measure/IndicatorReal`, which has
-   `rind_in`, `rind_out` and `rind_nonneg`, delete the copies, and drop
-   the three imports, so the martingale files stop depending on an
-   independence file.
 3. Lemmas of `Probability/` proved twice. `MarkovIntegral`'s
    `integrable_bounded` is `LebesgueExpectation`'s, which it imports (17
    uses in 11 files); `StrongLaw`'s `prob_join_le` is

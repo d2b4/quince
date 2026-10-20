@@ -73,19 +73,6 @@ Section Product.
              (measurable_preimage (f := k) B mB)).
   Qed.
 
-  Lemma rind_meet (A B : X -> HProp) (x : X) : rind A x * rind B x = rind (A ⊓ B) x.
-  Proof.
-    unfold rind.
-    destruct (LEM (A x) _) as [a | na], (LEM (B x) _) as [b | nb],
-      (LEM ((A ⊓ B) x) _) as [[a' b'] | nab];
-      solve [ring_paths | destruct (nab (a, b)) | destruct (na a') | destruct (nb b')].
-  Qed.
-
-  Lemma rind_le_one {Y : Type} (A : Y -> HProp) (y : Y) : rind A y ≤ 1.
-  Proof.
-    unfold rind. destruct (LEM (A y) _); [exact (Rle_refl _) | exact (Rlt_le_incl _ _ Rlt_0_1)].
-  Qed.
-
   (** * 2. Simple functions of independent random variables *)
 
   Lemma srep_rvalue_le_bound (l : srep R) (y : R) : srep_rvalue l y ≤ srep_bound l.

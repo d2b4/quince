@@ -104,13 +104,6 @@ Section StochasticSets.
              (measurable_iter_sub t)).
   Qed.
 
-  Lemma rind_mult_self (A : Om -> HProp) (w : Om) : rind A w * rind A w = rind A w.
-  Proof.
-    destruct (LEM (A w) _) as [a | na].
-    - rewrite (rind_in A w a). ring_paths.
-    - rewrite (rind_out A w na). ring_paths.
-  Qed.
-
   (** The noise is orthogonal on every set of [F t] to every map whose
       coordinates are [F t]-measurable and whose squared norm is
       integrable. *)
@@ -130,7 +123,7 @@ Section StochasticSets.
     - pose proof (integrable_mult_rind pm _ A mA (IsIntegrable0 := hY)).
       refine (integrable_ext pm (fun w => dot (Y w) (Y w) * rind A w) _ _). intros w.
       rewrite (dot_scalar_l (R := R)), (dot_scalar_r (R := R)).
-      refine (ap (fun s => dot (Y w) (Y w) * s) (rind_mult_self A w)^ @ _). ring_paths.
+      refine (ap (fun s => dot (Y w) (Y w) * s) (rind_square A w)^ @ _). ring_paths.
   Qed.
 
   Context (gam : nat -> R) (hstep : forall t w, X (S t) w = X t w - scalar (gam t) (G t w)).

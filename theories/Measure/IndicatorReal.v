@@ -1,5 +1,6 @@
 (** The real indicator of a subset. [rind A x] is [1] on [A] and [0] off
-    it, decided by excluded middle; [of_real] of it is the
+    it, decided by excluded middle, so it lies in [[0, 1]], equals its
+    square, and multiplies as the meet of sets; [of_real] of it is the
     [[0, ∞]]-valued indicator of SimpleIntegral. For measurable [A] it is
     measurable, by the ray criterion: the set where it is at most [t] is
     empty, the complement of [A], or everything. Its integral is the
@@ -60,6 +61,30 @@ Section Indicator.
   Lemma rind_nonneg (A : X -> HProp) (x : X) : 0 ≤ rind A x.
   Proof.
     unfold rind. destruct (LEM (A x) _); [exact (Rlt_le_incl _ _ Rlt_0_1) | exact (Rle_refl 0)].
+  Qed.
+
+  Lemma rind_le_one (A : X -> HProp) (x : X) : rind A x ≤ 1.
+  Proof.
+    unfold rind. destruct (LEM (A x) _); [exact (Rle_refl _) | exact (Rlt_le_incl _ _ Rlt_0_1)].
+  Qed.
+
+  Lemma rind_abs (A : X -> HProp) (x : X) : Rabs (rind A x) ≤ 1.
+  Proof. rewrite (Rabs_pos_eq _ (rind_nonneg A x)). exact (rind_le_one A x). Qed.
+
+  Lemma rind_square (A : X -> HProp) (x : X) : rind A x * rind A x = rind A x.
+  Proof.
+    destruct (LEM (A x) _) as [a | na].
+    - rewrite (rind_in A x a). ring_paths.
+    - rewrite (rind_out A x na). ring_paths.
+  Qed.
+
+  Lemma rind_meet (A B : X -> HProp) (x : X) : rind A x * rind B x = rind (A ⊓ B) x.
+  Proof.
+    destruct (LEM (A x) _) as [a | na].
+    - destruct (LEM (B x) _) as [b | nb].
+      + rewrite (rind_in A x a), (rind_in B x b), (rind_in (A ⊓ B) x (a, b)). ring_paths.
+      + rewrite (rind_in A x a), (rind_out B x nb), (rind_out (A ⊓ B) x (fun ab => nb (snd ab))). ring_paths.
+    - rewrite (rind_out A x na), (rind_out (A ⊓ B) x (fun ab => na (fst ab))). ring_paths.
   Qed.
 
   Lemma of_real_rind (A : X -> HProp) (x : X) : of_real (rind A x) = indicator A x.

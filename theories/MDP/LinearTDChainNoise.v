@@ -175,7 +175,7 @@ Section ChainNoise.
       exact (@measurable_real_mult _ _ Ω (F k) (filtration_sigma k) _ _ (td_chain_q_measurable k x y) mU). }
     assert (hW : forall x y z, Rabs (W x y z) ≤ td_chain_q_bound k).
     { intros x y z. unfold W. rewrite Rabs_mult.
-      pose proof (Rmult_le_compat_l _ _ _ (Rabs_pos (td_chain_q (θ k z) x y)) (rind_abs_le U z)) as h.
+      pose proof (Rmult_le_compat_l _ _ _ (Rabs_pos (td_chain_q (θ k z) x y)) (rind_abs U z)) as h.
       rewrite Rmult_1_r in h. exact (Rle_trans _ _ _ h (td_chain_q_abs k x y z)). }
     pose proof (fun x y => integrable_step_factor k x y _ (mW x y) _ (hW x y)) as iW.
     assert (e : (fun z => td_chain_noise k z * rind U z)

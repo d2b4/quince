@@ -112,15 +112,6 @@ Section Noise.
 
   Context (hind : forall k xy U, F k U -> P (U ⊓ td_event k xy) = P U * P (td_event k xy)).
 
-  Lemma rind_meet_mult (U W : Ω -> HProp) (z : Ω) : rind U z * rind W z = rind (U ⊓ W) z.
-  Proof.
-    destruct (LEM (U z) _) as [u | u]; destruct (LEM (W z) _) as [w | w].
-    - rewrite (rind_in U z u), (rind_in W z w), (rind_in (U ⊓ W) z (u, w)). ring_paths.
-    - rewrite (rind_in U z u), (rind_out W z w), (rind_out (U ⊓ W) z (fun p => w (snd p))). ring_paths.
-    - rewrite (rind_out U z u), (rind_out (U ⊓ W) z (fun p => u (fst p))). ring_paths.
-    - rewrite (rind_out U z u), (rind_out (U ⊓ W) z (fun p => u (fst p))). ring_paths.
-  Qed.
-
   (** The noise has integral zero over every set of [F k]. *)
   Lemma td_noise_sets (k : nat) (xy : X * X) (U : Ω -> HProp) (u : F k U)
     : sint mu U (td_noise k xy) = 0.
@@ -140,7 +131,7 @@ Section Noise.
       pose proof (integrable_prind P A mA). pose proof (integrable_prind P (A ⊓ E) mAE).
       pose proof (measurable_rind A mA).
       assert (ef : (fun z => (rind E z - P E) * rind A z) = (fun z => rind (A ⊓ E) z + (- P E) * rind A z)).
-      { apply path_forall. intro z. rewrite <- (rind_meet_mult A E z). ring_paths. }
+      { apply path_forall. intro z. rewrite <- (rind_meet A E z). ring_paths. }
       rewrite ef.
       change (expectation P (fun z => rind (A ⊓ E) z + (- P E) * rind A z) = 0).
       rewrite expectation_plus, expectation_scal, (expectation_rind P A mA),

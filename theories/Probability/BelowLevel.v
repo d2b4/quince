@@ -80,20 +80,6 @@ Section Events.
     - rewrite (indicator_out A x na), ennreal_mult_zero_l.
       exact (indicator_out (A ⊓ C) x (fun w => na (fst w)))^.
   Qed.
-
-  Lemma rind_abs (A : X -> HProp) (x : X) : Rabs (rind A x) ≤ 1.
-  Proof.
-    destruct (LEM (A x) _) as [a | na].
-    - rewrite (rind_in A x a), (Rabs_pos_eq (1 : R) ltac:(linarith)). exact (Rle_refl _).
-    - rewrite (rind_out A x na), (Rabs_pos_eq (0 : R) (Rle_refl _)). linarith.
-  Qed.
-
-  Lemma rind_square (A : X -> HProp) (x : X) : rind A x * rind A x = rind A x.
-  Proof.
-    destruct (LEM (A x) _) as [a | na].
-    - rewrite (rind_in A x a). ring_paths.
-    - rewrite (rind_out A x na). ring_paths.
-  Qed.
 End Events.
 
 (** * 3. Examples *)

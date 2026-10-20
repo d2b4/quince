@@ -83,13 +83,6 @@ Section StepNoise.
   Definition chain_step_ind (k : nat) (x y : X) (z : Ω) : R
     := point_ind (s k z) x * (point_ind (s (S k) z) y - chain_prob t x y).
 
-  Lemma rind_abs_le (A : Ω -> HProp) (z : Ω) : Rabs (rind A z) ≤ 1.
-  Proof.
-    destruct (LEM (A z) _) as [a | na].
-    - rewrite (rind_in A z a), Rabs_R1. exact (Rle_refl _).
-    - rewrite (rind_out A z na), Rabs_R0. linarith.
-  Qed.
-
   Lemma chain_step_ind_rind (k : nat) (x y : X)
     : chain_step_ind k x y = fun z => rind (ev k x) z * (rind (ev (S k) y) z - chain_prob t x y).
   Proof.

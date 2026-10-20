@@ -101,15 +101,6 @@ Section Independent.
 
   (** * 2. An independent event *)
 
-  Lemma rind_meet (A B : X -> HProp) (x : X) : rind A x * rind B x = rind (A ⊓ B) x.
-  Proof.
-    destruct (LEM (A x) _) as [a | na].
-    - destruct (LEM (B x) _) as [b | nb].
-      + rewrite (rind_in A x a), (rind_in B x b), (rind_in (A ⊓ B) x (a, b)). ring_paths.
-      + rewrite (rind_in A x a), (rind_out B x nb), (rind_out (A ⊓ B) x (fun ab => nb (snd ab))). ring_paths.
-    - rewrite (rind_out A x na), (rind_out (A ⊓ B) x (fun ab => na (fst ab))). ring_paths.
-  Qed.
-
   Theorem cond_exp_indep_rind (B : X -> HProp) (mB : is_measurable B)
     (hB : forall A, G A -> P (A ⊓ B) = P A * P B)
     : E (class (rind B) (islp_rind mu hfin B mB)) = class (fun _ => P B) (islp_const mu hfin (P B)).

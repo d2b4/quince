@@ -19,7 +19,7 @@
     2. The positive part above [a]
 
     Layer: Probability.
-    Dependencies: Upcrossings, Martingale, Filtration, IndependentSimple; Measure IntegrableSets, CondExpSets,
+    Dependencies: Upcrossings, Martingale, Filtration; Measure IntegrableSets, CondExpSets,
     DominatedConvergence, IndicatorReal, IntegralLinear, Integrable,
     MeasurableReal, Measure, Borel, MeasurableMap, SigmaAlgebra,
     ExtendedReal; Numbers Linarith; Reals Axioms, Ring, Order, MinMax,
@@ -37,7 +37,7 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal Integrable IntegralLinear IndicatorReal DominatedConvergence IntegrableSets
   CondExpSets.
-From Quince.Probability Require Import IndependentSimple Filtration Martingale Upcrossings.
+From Quince.Probability Require Import Filtration Martingale Upcrossings.
 
 Local Open Scope hierarchy_scope.
 
