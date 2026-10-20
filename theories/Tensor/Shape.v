@@ -1,0 +1,115 @@
+(** Shapes and index tuples. A shape is the list [[n₁; ...; nₖ]] of the
+    dimensions of an array, and an index into it is a tuple
+    [(i₁, (..., (iₖ, tt)))] with [iⱼ : Fin nⱼ]. The size of a shape is
+    the product of its dimensions. Indices into [s ++ t] are pairs of
+    indices into [s] and into [t]; indices into [s] are numbered by
+    [Fin (size s)], lexicographically, through [equiv_fin_mul]. Two
+    operations on indices act at a position [s] in a shape [s ++ t]:
+    exchanging the next two coordinates, and inserting a repeated
+    coordinate, the index pattern of a contraction.
+
+    Original; numpy's [ndarray.shape] and [ravel_multi_index] for the
+    shapes of the statements.
+
+    Contents:
+    1. Shapes, indices and sizes
+    2. Indices into a concatenation
+    3. Numbering the indices
+    4. Operations at a position
+    5. Examples
+
+    Layer: Tensor.
+    Dependencies: Combinatorics FinArith; HoTT Basics, Types, Spaces.Nat.Core,
+    Spaces.List.Core, Spaces.Finite.Fin.
+
+    License: MIT (this repository's LICENSE). Original. *)
+
+From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core Spaces.Finite.Fin.
+From Quince.Combinatorics Require Import FinArith.
+
+Local Open Scope nat_scope.
+Local Open Scope list_scope.
+
+(** * 1. Shapes, indices and sizes *)
+
+Definition shape : Type := list nat.
+
+Fixpoint idx (s : shape) : Type :=
+  match s with
+  | nil => Unit
+  | n :: s => Fin n * idx s
+  end.
+
+Fixpoint shape_size (s : shape) : nat :=
+  match s with
+  | nil => 1
+  | n :: s => n * shape_size s
+  end.
+
+(** * 2. Indices into a concatenation *)
+
+Fixpoint equiv_idx_app (s t : shape) : idx (s ++ t) <~> idx s * idx t :=
+  match s with
+  | nil => (prod_unit_l (idx t))^-1
+  | n :: s => equiv_prod_assoc (Fin n) (idx s) (idx t) oE equiv_functor_prod_l (equiv_idx_app s t)
+  end.
+
+(** * 3. Numbering the indices *)
+
+Fixpoint equiv_idx_fin (s : shape) : idx s <~> Fin (shape_size s) :=
+  match s with
+  | nil => (sum_empty_l Unit)^-1
+  | n :: s => equiv_fin_mul n (shape_size s) oE equiv_functor_prod_l (equiv_idx_fin s)
+  end.
+
+(** * 4. Operations at a position *)
+
+Section AtPosition.
+
+  Context (n m : nat) (t : shape).
+
+  Fixpoint idx_swap (s : shape) : idx (s ++ n :: m :: t) -> idx (s ++ m :: n :: t) :=
+    match s with
+    | nil => fun x => (fst (snd x), (fst x, snd (snd x)))
+    | k :: s => fun x => (fst x, idx_swap s (snd x))
+    end.
+
+End AtPosition.
+
+Theorem idx_swap_swap (n m : nat) (t s : shape) (x : idx (s ++ n :: m :: t))
+  : idx_swap m n t s (idx_swap n m t s x) = x.
+Proof.
+  induction s as [| k s IH]; cbn.
+  - reflexivity.
+  - exact (ap (fun y => (fst x, y)) (IH (snd x))).
+Qed.
+
+Definition equiv_idx_swap (n m : nat) (t s : shape) : idx (s ++ n :: m :: t) <~> idx (s ++ m :: n :: t)
+  := equiv_adjointify (idx_swap n m t s) (idx_swap m n t s) (idx_swap_swap m n t s) (idx_swap_swap n m t s).
+
+Section Repeat.
+
+  Context (n : nat) (t : shape).
+
+  Fixpoint idx_repeat (s : shape) : idx (s ++ t) -> Fin n -> idx (s ++ n :: n :: t) :=
+    match s with
+    | nil => fun x k => (k, (k, x))
+    | j :: s => fun x k => (fst x, idx_repeat s (snd x) k)
+    end.
+
+End Repeat.
+
+(** * 5. Examples *)
+
+Example idx_two (i : Fin 2) (j : Fin 3) : idx (2 :: 3 :: nil) := (i, (j, tt)).
+
+Example shape_size_two_three : shape_size (2 :: 3 :: nil) = 6 := idpath.
+
+Example equiv_idx_app_pair (i : Fin 2) (j : Fin 3)
+  : equiv_idx_app (2 :: nil) (3 :: nil) (i, (j, tt)) = ((i, tt), (j, tt)) := idpath.
+
+Example idx_swap_head (i : Fin 2) (j : Fin 3) (x : idx nil)
+  : idx_swap 2 3 nil nil (i, (j, x)) = (j, (i, x)) := idpath.
+
+Example idx_repeat_at (k : Fin 2) (i : Fin 4) (j : Fin 5)
+  : idx_repeat 2 (5 :: nil) (4 :: nil) (i, (j, tt)) k = (i, (k, (k, (j, tt)))) := idpath.
