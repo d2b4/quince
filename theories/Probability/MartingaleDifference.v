@@ -1,10 +1,10 @@
 (** Martingale differences and the conditional form of Hoeffding's
     lemma. Let [G] be a sub-σ-algebra and [D] a square-integrable random
     variable whose integral over every set of [G] is zero, as the
-    increment of a martingale is over the sets of the past. Its
-    conditional expectation given [G] is zero ([Measure/CondExpSets]), so
-    it is orthogonal to every bounded [G]-measurable [W]:
-    [E (W D) = 0]. If moreover [D] takes values in [[a, b]], then for
+    increment of a martingale is over the sets of the past. It is
+    orthogonal to every bounded [G]-measurable [W], [E (W D) = 0]: the
+    case of [Measure/CondExpRealFactor]'s [integral_factor_of_sets] that
+    [cond_hoeffding] uses. If moreover [D] takes values in [[a, b]], then for
     every bounded non-negative [G]-measurable [W],
     [E (W e^{λ D}) ≤ e^{λ² (b - a)² / 8} E W]: [e^{λ D}] lies below the
     chord of [e^{λ x}] on [[a, b]], an affine function of [D], whose
@@ -20,8 +20,8 @@
 
     Layer: Probability.
     Dependencies: SubGaussian, MarkovIntegral, LebesgueExpectation,
-    ProbabilityMeasure; Measure CondExpSets, CondExpL2, CondExpPosExists,
-    L2Sub, L2Hilbert, L2Inner, LpSpace, LpIntegrable, IndicatorReal,
+    ProbabilityMeasure; Measure CondExpRealFactor, CondExpSets,
+    CondExpPosExists, CondExpPos, LpIntegrable, IndicatorReal,
     Integrable, IntegralLinear, MeasurableReal, Measure, ExtendedSeries, Borel,
     MeasurableMap, SigmaAlgebra; Analysis Exp, HoeffdingBound; Numbers
     Linarith; Reals Axioms, Ring, Order, Inequalities, Abs, AbsTriangle;
@@ -37,8 +37,8 @@ From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp HoeffdingBound.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedSeries Measure MeasurableReal Integrable
-  IndicatorReal IntegralLinear LpIntegrable LpSpace L2Inner L2Hilbert L2Sub CondExpL2 CondExpSets
-  CondExpPosExists.
+  IndicatorReal IntegralLinear LpIntegrable CondExpSets
+  CondExpPos CondExpPosExists CondExpRealFactor.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation MarkovIntegral
   SubGaussian.
 
@@ -58,13 +58,8 @@ Section Difference.
   #[local] Instance ismeasure_mu : IsMeasure mu := @ismeasure_pmeasure X _ _ P _.
 
   Local Notation hfin := (fun U => of_real_ne_infty (P U)).
-  Local Notation E := (cond_exp mu G sG sub).
-  Local Notation class f l := (lp_class mu 2 (Build_LpFun mu 2 f l)).
 
   (** * 1. Orthogonality to bounded measurable functions *)
-
-  Lemma measurable_of_sub (W : X -> R) (mW : @IsMeasurableMap X R G _ W) : IsMeasurableMap W.
-  Proof. intros V mV. exact (sub _ (mW V mV)). Qed.
 
   Theorem orthogonal_of_sets (D : X -> R) `{!IsLp mu 2 D}
     (hD : forall A, G A -> expectation P (fun x => D x * rind A x) = 0)
@@ -72,22 +67,8 @@ Section Difference.
     (hW : forall x, Rabs (W x) ≤ c)
     : expectation P (fun x => D x * W x) = 0.
   Proof.
-    pose proof (measurable_of_sub W mW) as mW'.
-    pose proof (islp_bounded mu hfin W c c0 hW) as lW.
-    assert (hw : l2_sub mu G (class W lW))
-      by exact (snd (l2_sub_iff mu G _) (tr (Build_LpFun mu 2 W lW; (mW, idpath)))).
-    assert (e0 : E (class D IsLp0) = @zero _ (zero_l2 mu)).
-    { apply (cond_exp_unique_sets mu hfin G sG sub).
-      - exact (snd (l2_sub_iff mu G _)
-                 (tr (lpf_zero mu 2; (measurable_real_const (H1 := G) 0, idpath)))).
-      - intros A gA. pose proof (sub A gA) as mA.
-        change (integral mu (fun x => 0 * rind A x) = integral mu (fun x => D x * rind A x)).
-        pose proof (@measurable_rind _ _ X H1 H2 A mA) as mrA.
-        rewrite (@integral_scal _ _ X H1 H2 mu _ 0 (rind A) mrA).
-        refine (_ @ (hD A gA)^). ring_paths. }
-    change (l2_qinner mu (class D IsLp0) (class W lW) = 0).
-    rewrite (cond_exp_inner mu G sG sub _ _ hw), e0.
-    exact (l2_qinner_zero_l mu _).
+    pose proof (integrable_l2 mu hfin D).
+    exact (integral_factor_of_sets mu G sG sub D hD W mW).
   Qed.
 
   (** * 2. The conditional form of Hoeffding's lemma *)
@@ -100,7 +81,7 @@ Section Difference.
     : expectation P (fun x => W x * exp (lam * D x))
       ≤ exp (lam * lam * ((b - a) * (b - a)) / (2 * 4)) * expectation P W.
   Proof.
-    pose proof (measurable_of_sub W mW) as mW'.
+    pose proof (measurable_of_sub G sub W mW) as mW'.
     set (B := Rabs a + Rabs b).
     assert (bD : forall x, Rabs (D x) ≤ B).
     { intros x. destruct (hD x) as [l u]. unfold B.

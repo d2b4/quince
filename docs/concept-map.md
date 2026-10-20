@@ -672,16 +672,18 @@ proved in several layers. `Rabs (a * b) ≤ a * a + b * b`
 names `Rabs_mult_le_squares`, `square_ge`, `INR_plus` and `INR_add_nat`
 renamed at their uses.
 
+Fixed on 2026-10-20, from the review of section 6:
+`Probability/MartingaleDifference`'s `orthogonal_of_sets` is
+`Measure/CondExpRealFactor`'s `integral_factor_of_sets` at the
+probability measure, `D` being integrable since it is in `L²`, in place
+of a proof through the `L²` conditional expectation; its local
+`measurable_of_sub` is deleted for `Measure/CondExpPos`'. Statements are
+unchanged, and `Print Assumptions orthogonal_of_sets` lost `exp_0` and
+`exp_ineq1_le`.
+
 Open from the review of section 6 (2026-10-20), in the order the
 process takes them:
 
-5. `Probability/MartingaleDifference`'s `orthogonal_of_sets` (for `D` in
-   `L²` and a bounded `W`) is a special case of
-   `Measure/CondExpRealFactor`'s `integral_factor_of_sets` (any integrable
-   `D`, any `G`-measurable `W`), and its `measurable_of_sub` is
-   `Measure/CondExpPos`' at `R`. `Probability/Azuma` builds on it. Fix:
-   prove `orthogonal_of_sets` from `integral_factor_of_sets` and delete
-   the local `measurable_of_sub`.
 6. `StatsBook/` re-proves order lemmas of `Reals/Inequalities` and
    `Hierarchy/OrderedSquares` because it does not import them: eight
    helpers in `BernVarrange`, three in `BoolIneq`, two in `CorrRange`,
