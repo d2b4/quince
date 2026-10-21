@@ -131,6 +131,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/NaturalModelRoundTrip.v` | original over `NaturalModelCwF` and `Categories/Presheaf` [92] |
 | `theories/TypeTheory/NaturalModelUniverse.v` | original over `NaturalModel` and `Categories/Yoneda` [93] |
 | `theories/TypeTheory/NaturalModelPullback.v` | original over `NaturalModel`, `Categories/Yoneda` and `Equalizer` [94] |
+| `theories/TypeTheory/TypeCategory.v` | original over `CwF` and `Categories/Equalizer` [95] |
+| `theories/TypeTheory/TypeCategoryOfModel.v` | original over `TypeCategory` and `NaturalModel` [96] |
 
 Notes:
 
@@ -228,3 +230,5 @@ Notes:
 92. (the same, Proposition 2, page 5, stated there without proof: a natural model with a terminal object gives a cwf in the form of `TypeTheory/CwF`, terms of `A` the fibre of the typing over `A`, and a cwf gives a natural model, terms the total presheaf; both round trips keep types and comprehension and are naturally isomorphic on terms, not equal, which would need univalence; 2026-10-21)
 93. (the same, page 3: the Yoneda image of `Ũ -> U` for a universe of sets `(U, El)` in sets; 2026-10-21)
 94. (the same, Definition 1 and square (1), page 2: the pointwise condition is the pullback in presheaves of the Yoneda square, elements read as maps from representables; 2026-10-21)
+95. (Ahrens, Lumsdaine and Voevodsky, "Categorical structures for type theory in univalent foundations", arXiv 1705.04310v2, Definitions 3.2, 3.3, 3.4 and 3.8, pages 6-8; restated: a split type-category in the regrouped form of Construction 3.10, an object extension structure with a q-morphism structure; the map `Δ` between extensions by equal types by path induction; 2026-10-21)
+96. (the same, Definition 3.11 and Construction 3.13, pages 8-9, and the uniqueness half of Construction 3.17, which needs no univalence: the q-morphisms of a natural model by pairing, their pullback squares and split laws, and the compatible q-morphism structures contractible; 2026-10-21)

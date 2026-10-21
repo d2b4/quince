@@ -198,6 +198,16 @@ Section Model.
     : u = nm_pair σ a e.
   Proof. exact (fibre_pair_unique _ _ _ _ u σ a e h1 h2). Qed.
 
+  (** Maps into [Γ.A] are equal when their projections are. *)
+  Lemma nm_hom_ext {Γ Δ : C} {A : Ty Γ} (u v : hom Δ (nm_ext Γ A))
+    (h1 : cat_comp u (nm_p Γ A) = cat_comp v (nm_p Γ A))
+    (h2 : ty_subst Tm u (nm_q Γ A) = ty_subst Tm v (nm_q Γ A))
+    : u = v.
+  Proof.
+    refine (@equiv_inj _ _ _ (repn_equiv (nm_repn M) Γ A Δ) u v _).
+    exact (path_repn_fiber (nm_typing M) (nm_ext_map u) (nm_ext_map v) h1 h2).
+  Qed.
+
   Lemma nm_pair_eta (Γ : C) (A : Ty Γ) : cat_id (nm_ext Γ A) = nm_pair (nm_p Γ A) (nm_q Γ A) (nm_q_type Γ A).
   Proof. exact (fibre_pair_eta _ _ _ _). Qed.
 
