@@ -16,9 +16,8 @@
     theorem in the almost-sure form.
 
     Contents:
-    1. Indicators are square integrable
-    2. The partial sums, a martingale bounded in [L²]
-    3. Convergence
+    1. The partial sums, a martingale bounded in [L²]
+    2. Convergence
 
     Layer: Probability.
     Dependencies: MartingaleConvergence, Martingale, Filtration,
@@ -48,25 +47,7 @@ Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance measurable_R.
 
-(** * 1. Indicators are square integrable *)
-
-Section Indicator.
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
-
-  Lemma islp_rind (A : X -> HProp) (mA : is_measurable A) : IsLp (pmeasure P) 2 (rind A).
-  Proof.
-    pose proof (measurable_rind A mA).
-    refine (islp_two_of_square (pmeasure P) (rind A) (IsIntegrable0 := integrable_bounded P _ 1 _)).
-    intros x. destruct (LEM (A x) _) as [a | na].
-    - rewrite (rind_in A x a). assert (e : (1:R) * 1 = 1) by ring_paths. rewrite e, Rabs_R1.
-      exact (Rle_refl 1).
-    - rewrite (rind_out A x na). assert (e : (0:R) * 0 = 0) by ring_paths. rewrite e, Rabs_R0.
-      linarith.
-  Qed.
-End Indicator.
-
-(** * 2. The partial sums, a martingale bounded in [L²] *)
+(** * 1. The partial sums, a martingale bounded in [L²] *)
 
 Section SquareMartingale.
 
@@ -132,8 +113,8 @@ Section SquareMartingale.
     - constructor; [exact measurable_psum |]. intros n.
       exact (integrable_of_islp P 2 ltac:(linarith) (psum n)).
     - intros n A a. pose proof (filtration_sub n A a) as mA.
-      pose proof (horth n (rind A) (islp_rind P A mA) (measurable_rind (H1 := F n) A a)) as e0.
-      pose proof (islp_rind P A mA). clear horth mZ.
+      pose proof (islp_rind (pmeasure P) A mA (of_real_ne_infty (P A))) as lA.
+      pose proof (horth n (rind A) lA (measurable_rind (H1 := F n) A a)) as e0. clear horth mZ.
       unfold sint. unfold l2_inner in e0.
       refine (_ @ ap (fun t => integral (pmeasure P) (fun x => psum n x * rind A x) + t) e0 @ _).
       + refine (_ @ integral_plus (pmeasure P) (fun x => psum n x * rind A x)
@@ -155,7 +136,7 @@ Section SquareMartingale.
     rewrite (expectation_const P), e. linarith.
   Qed.
 
-  (** * 3. Convergence *)
+  (** * 2. Convergence *)
 
   Theorem square_martingale_series
     : {S : X -> R & ae (pmeasure P) (fun x => infinite_sum (fun n => Z n x) (S x))}.

@@ -62,15 +62,8 @@ Section CondExpSets.
 
   (** * 1. Indicators and constants in [L²] *)
 
-  Lemma islp_rind (A : X -> HProp) (mA : is_measurable A) : IsLp mu 2 (rind A).
-  Proof.
-    pose proof (measurable_rind A mA). pose proof (integrable_rind mu A mA (hfin A)).
-    apply islp_two_of_square; [exact _ |].
-    exact (integrable_ext mu (rind A) _ (fun x => (rind_square A x)^)).
-  Qed.
-
   Definition lpf_rind (A : X -> HProp) (mA : is_measurable A) : LpFun mu 2
-    := Build_LpFun mu 2 (rind A) (islp_rind A mA).
+    := Build_LpFun mu 2 (rind A) (islp_rind mu A mA (hfin A)).
 
   Example lpf_rind_at (A : X -> HProp) (mA : is_measurable A) (x : X)
     : lpf_rind A mA x = rind A x := idpath.
@@ -82,13 +75,13 @@ Section CondExpSets.
 
   Global Instance integrable_l2 (f : X -> R) `{!IsLp mu 2 f} : IsIntegrable mu f.
   Proof.
-    pose proof (islp_rind ⊤ measurable_top).
+    pose proof (islp_rind mu ⊤ measurable_top (hfin ⊤)).
     refine (integrable_ext mu (fun x => f x * rind ⊤ x) f _). intros x. rewrite rind_top. ring_paths.
   Qed.
 
   Global Instance islp_const (c : R) : IsLp mu 2 (fun _ : X => c).
   Proof.
-    pose proof (islp_rind ⊤ measurable_top).
+    pose proof (islp_rind mu ⊤ measurable_top (hfin ⊤)).
     apply islp_two_of_square; [exact _ |].
     refine (integrable_ext mu (fun x => c * c * rind ⊤ x) _ _). intros x. rewrite rind_top. ring_paths.
   Qed.
@@ -118,7 +111,7 @@ Section CondExpSets.
   Proof.
     pose (A := level_gt h 0). pose (gA := @measurable_real_gt _ _ X G sG h mh 0 : G A).
     pose proof (p A gA) as q. change (integral mu (fun x => h x * rind A x) = 0) in q.
-    pose proof (islp_rind A (sub A gA)).
+    pose proof (islp_rind mu A (sub A gA) (hfin A)).
     assert (nn : forall x, 0 ≤ h x * rind A x).
     { intros x. destruct (LEM (A x) _) as [a | n].
       - rewrite (rind_in A x a). assert (e : h x * 1 = h x) by ring_paths. rewrite e.

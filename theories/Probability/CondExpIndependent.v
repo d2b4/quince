@@ -103,7 +103,7 @@ Section Independent.
 
   Theorem cond_exp_indep_rind (B : X -> HProp) (mB : is_measurable B)
     (hB : forall A, G A -> P (A ⊓ B) = P A * P B)
-    : E (class (rind B) (islp_rind mu hfin B mB)) = class (fun _ => P B) (islp_const mu hfin (P B)).
+    : E (class (rind B) (islp_rind mu B mB (hfin B))) = class (fun _ => P B) (islp_const mu hfin (P B)).
   Proof.
     apply (cond_exp_unique_sets mu hfin G sG sub).
     - exact (snd (l2_sub_iff mu G _) (tr (lpf_const mu hfin (P B); (measurable_real_const (H1 := G) (P B), idpath)))).
@@ -127,7 +127,7 @@ Section Independent.
     (l : IsLp mu 2 (fun x => g x * rind B x)) (l' : IsLp mu 2 (fun x => g x * P B))
     : E (class (fun x => g x * rind B x) l) = class (fun x => g x * P B) l'.
   Proof.
-    pose proof (cond_exp_factor mu G sG sub g mg c hg (class (rind B) (islp_rind mu hfin B mB))) as e.
+    pose proof (cond_exp_factor mu G sG sub g mg c hg (class (rind B) (islp_rind mu B mB (hfin B)))) as e.
     rewrite (cond_exp_indep_rind B mB hB) in e.
     exact (ap E (lp_class_irr _ l _) @ e @ lp_class_irr _ _ l').
   Qed.
@@ -140,7 +140,7 @@ Section Independent.
     : IsLp mu 2 (fun x => sum_fin m (fun j => g j x * rind (B j) x)).
   Proof.
     exact (islp_sum_fin m _ (fun j => islp_factor mu G sub (g j) (mg j) c (hg j) (rind (B j))
-                                         (IsLp0 := islp_rind mu hfin (B j) (mB j)))).
+                                         (IsLp0 := islp_rind mu (B j) (mB j) (hfin (B j))))).
   Qed.
 
   Lemma islp_sum_prob (m : nat) (B : Fin m -> X -> HProp)
@@ -162,7 +162,7 @@ Section Independent.
       = class (fun x => sum_fin m (fun j => g j x * P (B j))) l'.
   Proof.
     pose (l1 := fun j => islp_factor mu G sub (g j) (mg j) c (hg j) (rind (B j))
-                           (IsLp0 := islp_rind mu hfin (B j) (mB j))).
+                           (IsLp0 := islp_rind mu (B j) (mB j) (hfin (B j)))).
     pose (l2 := fun j => islp_factor mu G sub (g j) (mg j) c (hg j) (fun _ => P (B j))
                            (IsLp0 := islp_const mu hfin (P (B j)))).
     rewrite (lp_class_sum_fin m (fun j x => g j x * rind (B j) x) l1 l),

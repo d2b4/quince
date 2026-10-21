@@ -50,7 +50,6 @@ index the index of a subgroup (Algebra/LeftCoset) and an index sequence (Analysi
 indicator a nat-valued count (Combinatorics), an ennreal-valued simple function (Measure) and a random variable on a finite space (Probability/Expectation)
 integral_zero the integral of zero for the Lebesgue integral (Measure/Integrable) and for a finite space (Probability/FiniteLebesgue)
 is_upper_bound an upper bound of a family in an order (Hierarchy/CompleteLattice) and of a predicate on R (Reals/Completeness)
-islp_rind an indicator is square integrable for a finite measure (Measure/CondExpSets) and for a probability measure (Probability/SquareMartingale), the second a special case of the first. Known defect S6-11
 ismeasure_sub a measure restricted to a sub-σ-algebra, as a definition (Measure/Measure) and as an instance (Measure/SubSigma)
 iter_succ the update rules of two different iterations (MDP/BanditMonotone, SoftmaxScores)
 kernel the kernel of a group map (Algebra) and the solutions of a linear system (LinearAlgebra)

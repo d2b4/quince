@@ -106,7 +106,7 @@ Notes:
 17. (completeness for sequences, not Cauchy filters; `IsLp` and `IsLinf` propositions, so the function types are sets and `HasTrChoice 0 nat`, a section hypothesis, picks representatives; the limit from `LpComplete` and `LinfComplete`)
 18. (section 9's `IsLeftModule` on the quotient; the operations named for a given `1 ≤ p`, since that proof is not a class; each law pointwise on representatives)
 19. (`isfe_sqr_islp2`, `islp2_isfe_sqr`, `is_L2_mult_finite`, `L2RRVinner` and its laws, lines 1-310 and 560-600 read)
-20. (over any `[0, ∞]`-valued measure and section 13's integral; the product dominated by `f² + g²` rather than bounded by Hölder)
+20. (over any `[0, ∞]`-valued measure and section 13's integral; the product dominated by `f² + g²` rather than bounded by Hölder; the indicator of a set of finite measure in `L²`, `islp_rind`, added as original, moved from `CondExpSets` on 2026-10-20 to serve `Probability/SquareMartingale` too)
 21. (`L2RRVq_inner` and its laws, `L2RRVq_PreHilbert_mixin`, `L2RRVq_norm_norm`, `L2RRVq_Hilbert_mixin`, lines 700-890 read)
 22. (section 12's `IsInnerProduct` and `IsHilbert`; the induced distance shown equal to `lp_dist`, completeness from `LpSpaceComplete` under `HasTrChoice 0 nat`)
 23. (over any `[0, ∞]`-valued measure, a function on all subsets, so only the σ-algebra changes; the integral over a sub-σ-algebra equal to the ambient one through the standard approximations)

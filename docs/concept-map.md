@@ -516,18 +516,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 Found by the second section 6 review (2026-10-20).
 
-- **S6-11. `islp_rind` is proved twice.**
-  `Probability/SquareMartingale`'s `islp_rind` (an indicator is in `L²`
-  for a probability measure) is `Measure/CondExpSets`' `islp_rind` (for
-  any finite measure) at `fun U => of_real_ne_infty (P U)`, as
-  `Probability/CondExpIndependent` already calls it; the copy re-proves
-  it by excluded middle. `scripts/duplicate_names.txt` allows the pair.
-  Builds on it: twelve references in three files. Fix: the finite-measure
-  form moved below `CondExpSets`, to a file without `HasTrChoice 0 nat`
-  in its context (its ingredients `integrable_rind`, `rind_square` and
-  `islp_two_of_square` need none), so `SquareMartingale` gains no
-  hypothesis; the copy and its allowlist line deleted; `Print
-  Assumptions` of `SquareMartingale`'s theorems unchanged.
 - **S6-12. `IsRandomVariable` restates `IsMeasurableMap`.**
   `Probability/RandomVariable`'s class has the one field
   `IsMeasurableMap f`; only that file and one context of

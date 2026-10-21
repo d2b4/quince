@@ -4,7 +4,9 @@
     functions is integrable, being dominated by [f² + g²]; its integral
     [l2_inner f g = ∫ f g] is symmetric, additive and homogeneous in the
     first argument, non-negative on the diagonal, where it is
-    [lp_integral 2 f], and it respects almost-everywhere equality.
+    [lp_integral 2 f], and it respects almost-everywhere equality. The
+    indicator of a set of finite measure is in [L²], being its own
+    square.
 
     Re-proved from FormalML ProbTheory/RandomVariableL2
     ([isfe_sqr_islp2], [islp2_isfe_sqr], [is_L2_mult_finite],
@@ -13,7 +15,8 @@
     module names no author; IBM's FormalML project).
     Changes: over any [[0, ∞]]-valued measure, with section 13's
     integral in place of FormalML's expectation; the product dominated
-    by [f² + g²] rather than bounded through Hölder's inequality.
+    by [f² + g²] rather than bounded through Hölder's inequality; the
+    indicators in [L²] are original.
 
     Contents:
     1. Squares
@@ -21,7 +24,7 @@
     3. The inner product
 
     Layer: Measure.
-    Dependencies: IntegralAE, IntegralLinear, Integrable, LpIntegrable,
+    Dependencies: IndicatorReal, IntegralAE, IntegralLinear, Integrable, LpIntegrable,
     AlmostEverywhere, MeasurableReal, Measure, Borel, MeasurableMap,
     SigmaAlgebra, ExtendedReal; Topology InnerNorm; Analysis RealPower;
     Numbers Linarith;
@@ -39,7 +42,7 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import RealPower.
 From Quince.Topology Require Import InnerNorm.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure MeasurableReal
-  AlmostEverywhere Integrable IntegralLinear IntegralAE LpIntegrable.
+  AlmostEverywhere Integrable IntegralLinear IntegralAE LpIntegrable IndicatorReal.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.
@@ -79,6 +82,14 @@ Section L2.
   Qed.
 
   Example islp_two_zero : IsLp mu 2 (fun _ : X => 0) := _.
+
+  Lemma islp_rind (A : X -> HProp) (mA : is_measurable A) (h : mu A <> infty)
+    : IsLp mu 2 (rind A).
+  Proof.
+    pose proof (measurable_rind A mA). pose proof (integrable_rind mu A mA h).
+    apply islp_two_of_square; [exact _ |].
+    exact (integrable_ext mu (rind A) _ (fun x => (rind_square A x)^)).
+  Qed.
 
   (** * 2. Products of [L²] functions *)
 
