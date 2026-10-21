@@ -230,3 +230,9 @@ maintain status columns.
   types. The concrete codes of `CwFFamiliesUniverse` cannot carry Π
   without induction-recursion; a universe closed under Π there would be
   given as hypotheses, as `CwFFamiliesPi` takes its codes.
+- 2026-10-21: Pitfalls met in `TypeTheory/PresheafTerms` and `PresheafCwF`:
+  `o` is the composition notation, so `fun o => ...` does not parse; and
+  `refine (lemma _ _ a idpath)` for a transport lemma whose path is a large
+  term (from `path_codepsh` or `path_nattrans`) fails to unify, while
+  `match goal with |- (transport _ ?p ?N).1 a = _ => exact (lemma p N a idpath) end`
+  succeeds. A tactic packaging that match would shorten such proofs.

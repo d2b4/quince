@@ -155,6 +155,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/PresheafTypes.v` | original over `Categories/Presheaf` and `Elements` [116] |
 | `theories/TypeTheory/PresheafTerms.v` | original over `PresheafTypes` [117] |
 | `theories/TypeTheory/PresheafCwF.v` | original over `CwF` and `PresheafTerms` [118] |
+| `theories/TypeTheory/CwFMorphism.v` | original over `CwF` [119] |
+| `theories/TypeTheory/CwFFamiliesMorphism.v` | original over `CwFMorphism` and `CwFFamiliesUniverse` [120] |
 
 Notes:
 
@@ -276,3 +278,5 @@ Notes:
 116. (Hofmann, "Syntax and semantics of dependent types" (1997), preprint of 54 pages, section 4.1, page 45: Ty(Γ) the presheaves over the category of elements of Γ and σ{f} the composite with the functor of elements of f; restated: the presheaves take values in the codes of a universe of sets, so that the types in a context form a set; 2026-10-21)
 117. (the same, section 4.1, page 45: terms as compatible families M_I(γ), substituted by composition; 2026-10-21)
 118. (the same, section 4.1, page 45: the presheaf Γ.σ, p(σ), the variable v_σ and ⟨f, M⟩_σ; the verifications the source leaves as "straightforward expansions of the definitions" carried out; 2026-10-21)
+119. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Definition 4, pages 9-10: the Fam-valued natural transformation stated as maps of types and terms with F(A[γ]) = (F A)[F γ] and F(a[γ]) = (F a)[F γ]; the equalities of objects F 1 = 1 and F(Γ·A) = FΓ·FA stated as paths, along which (F p, F q) is (p, q); identity and composition defined, the category laws not proved; 2026-10-21)
+120. (the same, Definition 4, for the families model of section 2.2 over a universe of sets, along a map of codes; 2026-10-21)
