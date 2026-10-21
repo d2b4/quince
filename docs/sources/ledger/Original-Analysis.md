@@ -118,6 +118,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/GammaConvex.v` | original over `Analysis/GammaReal`, `Young` and `ImproperLeft`, under `ExcludedMiddle` [57] |
 | `theories/Analysis/LogConvexUnique.v` | original over `Analysis/Ln` [58] |
 | `theories/Analysis/BohrMollerup.v` | original over `Analysis/GammaConvex`, `GammaRecurrence` and `LogConvexUnique`, under `ExcludedMiddle` [59] |
+| `theories/Analysis/LnBounds.v` | original over `Analysis/LnDerivative` and `MeanValue`, the bounds under `ExcludedMiddle` [60] |
+| `theories/Analysis/StirlingSequence.v` | original over `Analysis/LnBounds`, `MonotoneConvergence` and `TaylorPoly`, under `ExcludedMiddle` [60] |
 
 Notes:
 
@@ -180,3 +182,4 @@ Notes:
 57. (`e_s t = exp ((s - 1) ln t - t)`, at least `exp (- |s - 1| - 2)` on `[1, 2]`, so `Γ s > 0`; with `C = Γ x ^ λ Γ y ^ (1 - λ)`, `Young.exp_convex` gives `e_z ≤ C (λ e_x / Γ x + (1 - λ) e_y / Γ y)` for `z = λ x + (1 - λ) y`, and comparing the halves (`improper_left_le`, `improper_from_le`) gives `Γ z ≤ C`, so `ln Γ` is convex; the integral Hölder inequality done by hand; statement from memory of E. Artin, *The Gamma Function* (1964), chapter 1, to be checked; the Gamma function (c1), 2026-10-21)
 58. (a convex `H` on `(0, ∞)` with `H (x + 1) = ln x + H x` lies at `N + x`, `0 < x ≤ 1`, between `H N + ln N - (1 - x) ln (N + x)` and `H N + x ln N`, an interval of width at most `1 / N`; two such functions equal at `1` agree on `(0, ∞)`; the usual Bohr–Mollerup squeeze, from memory; 2026-10-21)
 59. (`gamma_ext`, `Γ` extended by `1` off `(0, ∞)`; the logarithm of a positive log-convex `f` is convex; the Bohr–Mollerup theorem, `f x = Γ x` for positive log-convex `f` with `f 1 = 1` and `f (x + 1) = x f x`; statement from memory; 2026-10-21)
+60. (`2t / (2 + t) ≤ ln (1 + t) ≤ t - t²/2 + t³/3` for `t ≥ 0` by the sign of the derivative from `0`; the Stirling sequence `a n = ln m! - (m + 1/2) ln m + m` at `m = n + 1`, its step `(m + 1/2) ln (1 + 1/m) - 1` between `0` and `(1/m - 1/(m + 1)) / 2`, the gap `(5m + 2)(m - 1) / (12 m³ (m + 1))`; `a` decreasing and at least `1 / 2`, so `m! / (mᵐ e⁻ᵐ √m)` converges to `exp l ≥ exp (1 / 2)`; the usual elementary proof, written fresh; Flajolet and Sedgewick, *Analytic Combinatorics* (2009; the book site's PDF dated 2008/10/3), p. 4, read for the statement of Stirling's formula; the Gamma function (e1), 2026-10-21)

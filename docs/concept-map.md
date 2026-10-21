@@ -33,7 +33,7 @@ Sources cell does not explain how a proof goes; the file header does.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21, when section 5's Gamma function (c2) landed. Revise
+Last revised 2026-10-21, when section 5's Gamma function (e1) landed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -153,7 +153,8 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | The Gamma function (c1): `Γ > 0` and `log Γ` convex, by the convexity of `exp` under the integral | present | Quince `Analysis/GammaConvex`, under `ExcludedMiddle`; original; Artin, *The Gamma Function*, chapter 1, from memory; split 2026-10-21 |
 | The Gamma function (c2): the Bohr–Mollerup theorem, `Γ` the only positive log-convex `f` on `(0, ∞)` with `f 1 = 1` and `f (x + 1) = x f x` | present | Quince `Analysis/LogConvexUnique` (no `ExcludedMiddle`), `BohrMollerup` (under `ExcludedMiddle`); original, statement from memory (backlog 2026-10-21); split 2026-10-21 |
 | The Gamma function (d): the Beta function, `B (x, y) = Γ x Γ y / Γ (x + y)` | absent | Original; needs (b) and section 13's integration on `R`ⁿ (a) |
-| The Gamma function (e): Stirling's formula by Laplace's method | absent | Original, following Flajolet and Sedgewick, appendix B.3; Eberl's AFP entry `Stirling_Formula` (2016) for shapes; needs (b) and the parametric row |
+| The Gamma function (e1): the Stirling constant exists: `ln n! - (n + 1/2) ln n + n` decreases and stays at least `1 / 2`, so `n! / (nⁿ e⁻ⁿ √n)` converges to a limit at least `exp (1 / 2)` | present | Quince `Analysis/LnBounds`, `StirlingSequence`, under `ExcludedMiddle`; original, Flajolet and Sedgewick, p. 4, for the statement; split 2026-10-21 |
+| The Gamma function (e2): Stirling's formula, the limit of (e1) is `√(2π)`: Wendel's limit `Γ (x + 1/2) / (√x Γ x) → 1` from (c1), and `Γ (n + 1/2)` from (b2) and (b3) | absent | Original, following Flajolet and Sedgewick, p. 4, for the statement; Eberl's AFP entry `Stirling_Formula` (2016) for shapes; Laplace's method (p. 760) set aside for want of dominated convergence on the line; needs (e1) |
 | Complex numbers (a): `C` as `R × R`, a field with conjugation and modulus; Cauchy sequences converge, coordinatewise | absent | Original, following Ahlfors, *Complex Analysis*, chapter 1; section 27 makes `C` a normed field |
 | Complex numbers (b): complex power series and their radius of convergence; `exp` on `C`; Euler's formula; `exp (i π) = -1` | absent | Original; needs (a), power series (a)–(b) and the trigonometric row |
 
