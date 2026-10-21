@@ -107,6 +107,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Hierarchy/DecField.v` | original over `Hierarchy/Field` [68] |
 | `theories/TypeTheory/Rewriting.v` | original over `Combinatorics/GraphPaths` [72] |
 | `theories/TypeTheory/RewritingDiamond.v` | original over `TypeTheory/Rewriting` [73] |
+| `theories/TypeTheory/NormalForm.v` | original over `TypeTheory/Rewriting` and `OrderTheory/WellFounded` [74] |
+| `theories/TypeTheory/Newman.v` | original over `TypeTheory/NormalForm` [75] |
 
 Notes:
 
@@ -183,3 +185,5 @@ Notes:
 71. (`pos_part y := Rmax y 0` and `neg_part y := pos_part (- y)`, non-negative, `y` their difference, bounded by `|y|`, `neg_part y = (|y| - y) / 2`; Folland, section 2.1. Added on 2026-10-20 for S6-13: `Probability/Etemadi` had defined the parts by an indicator and `Measure/CondExpOrder` the negative part of a map by `Rmax`; `Measure/IntegralLinear`'s `Rmax_parts` became `pos_part_minus_neg_part` here)
 72. (reduction and conversion as `gpaths` of a relation and of its symmetric closure, with steps kept; joinability carrying its common reduct; confluence, semi-confluence and Church-Rosser equivalent, semi-confluence to Church-Rosser by `gpaths_ind` along the conversion; 2026-10-20; Klop, "Term rewriting systems: a tutorial", CWI Note CS-N8701 (1987), Definition 1.1 and Proposition 1.2, pages 2 and 3 of the note)
 73. (the diamond property, subcommutativity and Huet's strong confluence, each giving the next; strong confluence to semi-confluence by a strip along the reduction keeping a reduct reached in at most one step; Rosen's invariance of confluence under equal reductions; Hindley-Rosen for two confluent commuting relations, through the diamond property of `↠_R ∪ ↠_S`; 2026-10-20; Klop, CS-N8701, Definition 1.1 (iii), (v), Exercise 1.7 (1), (2), (10), pages 2, 6 and 7)
+74. (normal forms carried with their reductions; strong normalisation as accessibility of the converse; CR gives NF gives UN, and UN with WN gives CR; SN with decidable reducibility gives WN by `wf_ind`, the normal form computing; under CR and WN conversion is equality of normal forms, decidable over decidable paths; 2026-10-20; Klop, CS-N8701, Definition 1.3 (i)-(v) and Theorem 1.6 (i), (iii), pages 3 and 5)
+75. (local confluence; Newman's lemma by Huet's well-founded induction on the source of the peak; Hindley's system `a ← b ⇄ c → d` locally confluent and not confluent; complete systems with decidable reducibility decide conversion, parity under subtracting two as the computing Example; 2026-10-20; Klop, CS-N8701, Definition 1.1 (iv), Theorem 1.6 (ii) and Figure 3, pages 2, 5 and 6; Huet, J. ACM 27 (1980), for the proof)
