@@ -27,42 +27,6 @@ maintain status columns.
   records, and a generated `Print Assumptions` table for the
   audited-assumptions measure. (Its kernel-line check, added as a
   warning on 2026-10-17, became an error the same day.)
-- 2026-10-21: the record `RealsModel` (`Hierarchy/CompleteField`)
-  states the ten axioms of `R` as one structure, and `Reals/Model`
-  inhabits it by the axioms, but `Numbers/CutsModel` cannot yet build
-  it for the cuts: `isarchimedeanfield_cut` and `cut_completeness` live
-  on two instances of the universe-polymorphic `Cut` that do not unify
-  at the universes of the predicates `lower` and `upper`: the bound's
-  are `Set`, the field's a universe fixed by a ring or field
-  registration that `linarith` reaches. `OfQ.FractionIdentities.u0`
-  and `LinearForm.RingIdentities.u0` are gone (2026-10-21, proved by
-  hand in polymorphic sections). Open, failing with "Cannot enforce
-  Set = Quince.Numbers.RationalsTactic.1285": `Add Ring Q_ring` and
-  `Add Field Q_field` in `Numbers/RationalsTactic` fix one instance of
-  the polymorphic `Q`. The owner's scope (a) puts the tower at `Set`:
-  (a1) `Int` landed 2026-10-21 with one line, `Local Set Universe
-  Minimization ToSet.`, in `Int`, `IntRing`, `IntOrder` and `IntSign`
-  (Coq-HoTT's `Basics/Settings` unsets it globally): every declaration
-  there is now `@{}` at `Set`, `Int_ring_theory@{}` included, and the
-  library built unchanged. (a2) `Q` the same day: the line in the six
-  `Rationals` files, `Type0` written for `int_pos`, `int_nonneg`,
-  `Frac`, `frac_eq` and `Q` (minimization does not lower a `Type`
-  written in a declared type), and `Q_ring_theory@{Set Set Set}`,
-  `Q_field_theory@{Set Set Set}` registered (`Q_eqb`, `Q_cmp` and so
-  `Qeq`, `lt_Q` keep three body universes from `transitivity` and
-  `Quotient_rec2`, with `Set` a valid instance). With them
-  `IsCompleteField Cut` builds from `isarchimedeanfield_cut` and
-  `cut_completeness` with `Cut` unchanged. Next (a3): `Build_RealsModel`
-  in `Numbers/CutsModel`. An earlier attempt at (a)
-  by explicit instances (`Q@{} : Set`, `Int_ring_theory@{Set Set}`)
-  was reverted: `isorderedfield_Q` failed (`lt_Q` at `Set` against
-  `IntRing.186`), then `CutsInv`'s section `Positive` (`Cut` has 38
-  universe parameters; "Cannot enforce Set = CutsInv.903"); `Record
-  Cut@{}` with `HProp@{Set}` predicates needs every universe in the
-  record written. Tried earlier, without effect: making `decide_prop`
-  polymorphic in its result universe, `Local Unset Universe
-  Minimization ToSet` in `CutsComplete`, replacing `lub_cut`'s
-  `linarith` by `Q_lt_plus_one`.
 - 2026-10-18: `Analysis/ExpModel.v` proves that the exponential series
   `exps` satisfies the four axioms of `Analysis/Exp` (`exp_series_model`).
   Retiring those axioms, by defining `exp` as `exps` and the stated

@@ -4,8 +4,8 @@
     Reals/Axioms.v and Reals/Completeness.v: the carrier, the seven
     operations and [Lt], and the structure axiom with completeness as
     one class [IsCompleteField]. Reals/Model.v shows that the axioms
-    inhabit it; Numbers/CutsModel.v gives the Dedekind cuts' field and
-    completeness in its terms, not yet on one instance of [Cut].
+    inhabit it; Numbers/CutsModel.v that the Dedekind cuts do, under
+    [ExcludedMiddle] and [Univalence].
 
     An ordered field's [≤] agrees with "[<] or [=]", by trichotomy, so
     any complete field gives a [RealsModel]

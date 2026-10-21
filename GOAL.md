@@ -21,17 +21,4 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-Owner request (Dan Blick, 2026-10-21, relayed), scope (a) of the number
-tower's universe tidy-up: no fixed universe in `Numbers/` but `Set`, so
-that `Numbers/CutsModel` builds `RealsModel` for the cuts (now failing
-with "Cannot enforce Set = Quince.Numbers.RationalsTactic.1285"). Scope
-(b) landed in 181402c; (a1), `Int` at `Set` by `Local Set Universe
-Minimization ToSet.` in `Numbers/Int`, `IntRing`, `IntOrder` and
-`IntSign`, landed 2026-10-21; (a2), `Q` at `Set` the same way with
-`Type0` written where a declared type said `Type` and the `Q`
-registrations at `Set`, landed 2026-10-21. State: partial. Plan: (a3)
-`Build_RealsModel` for the cuts in `Numbers/CutsModel` (it builds now
-with `Cut` unchanged), its header and the concept map's row (f). Sources:
-original. Why: the owner's chosen scope; it unblocks section 2's
-"Reals, constructed (f)" and precedes "Reals, constructive" (b) and
-(c).
+(none)

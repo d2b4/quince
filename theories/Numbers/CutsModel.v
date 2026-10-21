@@ -1,21 +1,19 @@
-(** The Dedekind cuts toward a [RealsModel] of Hierarchy/CompleteField.v,
+(** The Dedekind cuts as a [RealsModel] of Hierarchy/CompleteField.v,
     under [ExcludedMiddle] and [Univalence]. The cuts are an Archimedean
-    field over their own order [cut_le] (CutsField), and
-    [isarchimedeanfield_lt_or_eq] moves the structure to "[<] or [=]",
-    the order the record asks for, as [Rle] is defined; completeness
-    (CutsComplete) is restated in the record's terms. The record itself
-    is not yet built for the cuts: the field and the least upper bound
-    live on two instances of the universe-polymorphic [Cut] that do not
-    unify: where the bound's instance has [Set], the field's has the
-    universe that [Numbers/RationalsTactic]'s registration of [Q]
-    fixes, which [linarith] reaches. Reals/Model.v gives the axioms as
-    an inhabitant.
+    field over their own order [cut_le] (CutsField) with least upper
+    bounds (CutsComplete), so a complete field; [iscompletefield_lt_or_eq]
+    moves the structure to "[<] or [=]", the order the record asks for,
+    as [Rle] is defined. The field and the bound meet on one instance of
+    [Cut] because [Int] and [Q] fix no universe but [Set] (their files
+    minimize to [Set]). Reals/Model.v gives the axioms as the other
+    inhabitant.
 
     Original. The statement is the HoTT Book's (section 11.2), cited for
     its statement only.
 
     Contents:
     1. The cuts' field over "[<] or [=]"; completeness restated
+    2. The record [cuts_model]
 
     Layer: Numbers.
     Dependencies: Cuts, CutsRing, CutsField, CutsComplete; Hierarchy
@@ -45,14 +43,26 @@ Section Model.
 
   Example cut_lt_or_eq_refl : lt_or_eq (0 : Cut) 0 := inr idpath.
 
-  (** Completeness in the terms of Hierarchy/CompleteField.v, at the
-      instance of [Cut] that [cut_completeness] fixes. Open:
-      [Build_RealsModel] for the cuts needs this and the field above on
-      one instance of [Cut], and they do not meet (the header; backlog,
-      2026-10-21). *)
+  (** Completeness in the terms of Hierarchy/CompleteField.v. *)
   Definition cut_complete_pred (E : Cut -> HProp)
     : merely {m : Cut & is_upper_bound_pred E m} -> merely {x : Cut & E x}
       -> {m : Cut & is_lub_pred E m}
     := cut_completeness E.
+
+  (** * 2. The record *)
+
+  (** The cuts are a complete field over their own order. *)
+  Definition iscompletefield_cut : IsCompleteField Cut
+    := {| complete_field_archimedean := _ ;
+          complete_field_lub := cut_completeness |}.
+
+  (** The cuts as a model of the axioms of R, over "[<] or [=]". *)
+  Definition cuts_model : RealsModel
+    := Build_RealsModel Cut _ _ _ _ _ _ _
+         (@iscompletefield_lt_or_eq Cut _ _ _ _ _ _ _ _ iscompletefield_cut).
+
+  Example cuts_model_carrier : reals_carrier cuts_model = Cut := idpath.
+
+  Example cuts_model_zero : (0 : cuts_model) = (0 : Cut) := idpath.
 
 End Model.
