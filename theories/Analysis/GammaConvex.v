@@ -61,7 +61,7 @@ Proof.
   assert (E1 : (Rabs (s - 1) + (s - 1)) * ln t = Rabs (s - 1) * ln t + (s - 1) * ln t) by ring_paths.
   assert (E2 : Rabs (s - 1) * (1 - ln t) = Rabs (s - 1) - Rabs (s - 1) * ln t) by ring_paths.
   rewrite E1 in m1. rewrite E2 in m2. clear E1 E2.
-  revert m1 m2. generalize (Rabs (s - 1) * ln t) ((s - 1) * ln t). intros p q m1 m2. linarith.
+  linarith.
 Qed.
 
 Section GammaConvex.
@@ -83,9 +83,7 @@ Section GammaConvex.
                   (fun x _ _ => continuity_pt_const _ x)).
     pose proof (RiemannInt_le _ _ 1 2 pk p12 (fun t h h' => euler_integrand_lower s t h h')) as h2.
     rewrite RiemannInt_const in h2.
-    revert k0 h0 h1 h2. generalize (RiemannInt (euler_integrand s) 1 2 p12) (euler_head s hs).1
-      (euler_tail s).1 (exp (- Rabs (s - 1) - 2)).
-    intros I l m k k0 h0 h1 h2. linarith.
+    linarith.
   Qed.
 
   (** * 2. The pointwise bound *)
@@ -150,7 +148,6 @@ Section GammaConvex.
     assert (e' : C * (a * A + b * B) = C).
     { unfold a, b. field_paths. split; apply Rlt_Req_neq'; assumption. }
     unfold gamma at 1. rewrite <- e', <- e. clearbody A B C a b z. clear e e'.
-    revert il it. generalize (euler_head z hz).1 (euler_tail z).1. intros l m il it.
     linarith.
   Qed.
 

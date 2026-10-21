@@ -115,15 +115,13 @@ maintain status columns.
   (`Optimization/StochasticGradient` has two, `StochasticStep` two
   more). Distributing products over sums before reifying atoms, a
   monomial normal form for the atoms, would remove these rewrites.
-- 2026-10-20: three more `linarith` limits, met in `MDP/ChainPoissonBounds`,
-  `ChainPoissonFinite` and `LinearTDChainBound`: it ignores equality
+- 2026-10-20: two more `linarith` limits, met in `MDP/ChainPoissonBounds`
+  and `ChainPoissonFinite`: it ignores equality
   hypotheses, so `D - G = E` must be rewritten into an inequality first;
-  it compares atoms syntactically, so `fsum` elaborated with two
+  and it compares atoms syntactically, so `fsum` elaborated with two
   different (convertible) instance paths, or a beta-redex `(fun i => _) j`
-  beside its reduct, are two atoms (`set ... in *` or `cbv beta` first);
-  and it fails with "No matching clauses for match" on atoms applied to
-  proofs such as `td_KA t hd hm ...` until they are generalized. All
-  three fail with an unhelpful message rather than "no certificate".
+  beside its reduct, are two atoms (`set ... in *` or `cbv beta` first).
+  Both fail with an unhelpful message rather than "no certificate".
 - 2026-10-20: two more `linarith` pitfalls, met fixing `S2-5` in the cut
   files. Over `Q` it needs `RationalsRing` and `RationalsField` imported
   beside `RationalsOrderedField`, or it fails with "No matching clauses
@@ -291,23 +289,11 @@ maintain status columns.
   made without fixed universes; if not, keep `linarith` out of proofs
   about types that need large universes. Signal: the count of
   `Unset Private Polymorphic Universes` lines growing.
-- 2026-10-21: one more `linarith` pitfall, met fixing `S13-6` in
-  `Measure/Integral`: an equality hypothesis with a product of two
-  non-constant terms, such as `(1 - / INR (S m)) * v = v - / INR (S m) * v`,
-  left in context makes it fail with "No matching clauses for match",
-  although it ignores equalities otherwise; clear it first. In the same
-  batch `rocq_start` by theorem and by position returned no goals in
+- 2026-10-21: fixing `S13-6`, `rocq_start` by theorem and by position
+  returned no goals in
   `Measure/Integral` (a section-local definition, `frac`, reported as
   not found), so its proofs were developed by building the file.
 - 2026-10-21: the Gamma function (c1) and (c2) cite E. Artin, *The
   Gamma Function* (1964), chapter 1, from memory: no copy was in reach.
   Check the statement and the chapter against the book, or cite another
   text that is, before (c2)'s file header cites it.
-- 2026-10-21: `linarith` fails with "No matching clauses for match"
-  when a hypothesis or the goal holds an atom built from a proof term
-  or a projection, such as `RiemannInt f c b (pf c hc cb)` or
-  `(euler_head s hs).1`, even if that hypothesis is not needed. Revert
-  the facts, `generalize` the atoms to variables, and call it then
-  (`ImproperLeft.improper_left_le`, `GammaConvex.gamma_pos`). It also
-  leaves a product of atoms such as `(a + b) * c` unexpanded: rewrite
-  it with `ring_paths` into a sum of monomials and generalize each.

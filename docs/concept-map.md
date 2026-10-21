@@ -33,7 +33,7 @@ Sources cell does not explain how a proof goes; the file header does.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21, when the third review of section 2 recorded S2-7 and S2-8. Revise
+Last revised 2026-10-21, when S2-7 was fixed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -597,26 +597,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 Found by the third section 2 review (2026-10-21).
 
-- **S2-7. `linarith` reverts a hypothesis that another depends on,
-  and then cannot read the goal.** `Numbers/Linarith`'s
-  `linarith_revert` reverts every order hypothesis it can, in any
-  order; when a later one mentions an earlier one's proof, as
-  `0 ≤ (euler_head s hs).1` mentions `hs : 0 < s` or
-  `l < RiemannInt f c b (pf c hc cb)` mentions `hc : a < c`, the
-  goal becomes a dependent product `forall hs : 0 < s, ...`, which
-  `linarith_reify_hyps` matches only as a plain arrow, so the tactic
-  fails with "No matching clauses for match" even when the dependent
-  fact is not needed. Callers revert the facts and `generalize` the
-  atoms by hand (`ImproperLeft.improper_left_le`,
-  `GammaConvex.gamma_pos`), and the backlog's three `linarith`
-  pitfall lines of 2026-10-21 grew from it. Fix: add each order
-  hypothesis to the goal as a plain arrow (`generalize H` keeps `H` in
-  the context, so nothing depending on it is touched), tracking which
-  were added, instead of `revert`; test it in `LinarithTests` on a
-  hypothesis whose proof another mentions; remove the hand workarounds
-  and the backlog line, and re-test the Measure/Integral pitfall line,
-  which may share the cause. Builds on it: the 259 files that call
-  `linarith`.
 - **S2-8. `Reals/Axioms` carries four unused definitions and a stale
   contents list, and is over the line guideline.** Its "Convenience
   definitions" `Rminus`, `Rdiv`, `Rge` and `Rgt` are used nowhere

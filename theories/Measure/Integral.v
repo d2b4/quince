@@ -158,7 +158,7 @@ Section Integral.
   Proof.
     rewrite frac_eq in vv. pose proof (Rmult_lt_0_compat _ _ (Rinv_pos _ (INR_S_pos m)) vp) as pwv.
     assert (d : (1 - / INR (S m)) * v = v - / INR (S m) * v) by ring_paths.
-    rewrite d in vv. clear d. generalize dependent (/ INR m.+1 * v). intros p vv pwv. linarith.
+    rewrite d in vv. linarith.
   Qed.
 
   (** A simple function below the supremum of a sequence, scaled by

@@ -13,6 +13,7 @@
     2. Opposites
     3. Mixed and non-strict sums; constants and scalars
     4. Inverses of constants
+    5. Hypotheses that others depend on
 
     Layer: Numbers.
     Dependencies: Linarith, Hierarchy Operations, Notations, Orders,
@@ -126,6 +127,19 @@ Section Tests.
 
   (** The inverse of a variable is an atom. *)
   Example linarith_atom_inverse (x : F) : 0 < / x -> 0 < / x + / x.
+  Proof. intros. linarith. Qed.
+
+  (** * 5. Hypotheses that others depend on *)
+
+  (** An atom built from a proof: [hx] is mentioned by the hypothesis
+      on [f x hx] and by the goal. *)
+  Example linarith_dependent (f : forall x : F, 0 < x -> F) (x : F)
+    (hx : 0 < x) : 0 ≤ f x hx -> 0 < f x hx + x.
+  Proof. intros. linarith. Qed.
+
+  (** The same, where the fact about the proof is not needed. *)
+  Example linarith_dependent_unused (f : forall x : F, 0 < x -> F)
+    (x y : F) (hx : 0 < x) : 0 ≤ f x hx -> y < 1 -> y < 2.
   Proof. intros. linarith. Qed.
 
 End Tests.

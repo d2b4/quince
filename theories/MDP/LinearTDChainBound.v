@@ -239,6 +239,5 @@ Example td_KH_ge_1 `{Funext} {X : Type} `{Finite X} (t : X -> Pmf X) {m : nat} {
 Proof.
   unfold td_KH. pose proof (td_KA_nonneg t hd hm hδ hδ1 d hst γ φ) as a.
   pose proof (td_KG_nonneg t hd hm hδ hδ1 d hst r γ φ θs) as b.
-  revert a b. generalize (td_KA t hd hm hδ hδ1 d hst γ φ), (td_KG t hd hm hδ hδ1 d hst r γ φ θs).
-  intros A B a b. linarith.
+  linarith.
 Qed.

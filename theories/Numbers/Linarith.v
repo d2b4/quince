@@ -1,11 +1,11 @@
 (** The tactic [linarith]: linear arithmetic over any ordered field. A
     goal [a < b] or [a ≤ b] is negated by trichotomy, the order
-    hypotheses over the same field are reverted, and the resulting
-    chain of implications into [Empty] is reified by Ltac into linear
-    terms over an environment of atoms, so that its denotation is the
-    goal itself up to conversion. LinarithSound.v's [linarith_sound]
-    then reduces the goal to a Boolean check, which [vm_compute]
-    decides.
+    hypotheses over the same field are added to it as premises, and
+    the resulting chain of implications into [Empty] is reified by Ltac
+    into linear terms over an environment of atoms, so that its
+    denotation is the goal itself up to conversion. LinarithSound.v's
+    [linarith_sound] then reduces the goal to a Boolean check, which
+    [vm_compute] decides.
 
     Original. The user interface follows Rocq Stdlib's Lra
     (rocq-stdlib 9.1.0) and the name Mathlib's [linarith]; there is no
@@ -157,14 +157,28 @@ Ltac linarith_reify_hyps g l :=
 
 (** * 3. The tactic *)
 
-Ltac linarith_revert F :=
+(** A hypothesis already added to the goal: [linarith_gen] changes its
+    type to this, so that it is not matched again. *)
+Definition linarith_used (T : Type) : Type := T.
+
+(** Add each order hypothesis to the goal as a plain arrow, keeping it
+    in the context. Reverting it instead would turn the goal into a
+    dependent product when another hypothesis or an atom mentions its
+    proof, as [0 ≤ f x hx] mentions [hx]. *)
+Ltac linarith_gen F :=
   repeat match goal with
-         | H : @lt F _ _ _ |- _ => revert H
-         | H : @le F _ _ _ |- _ => revert H
+         | H : @lt F _ _ _ |- ?g =>
+             let T := type of H in
+             refine ((fun k : T -> g => k H) _);
+             change (linarith_used T) in H
+         | H : @le F _ _ _ |- ?g =>
+             let T := type of H in
+             refine ((fun k : T -> g => k H) _);
+             change (linarith_used T) in H
          end.
 
 Ltac linarith_close F :=
-  linarith_revert F;
+  linarith_gen F;
   lazymatch goal with
   | |- ?g =>
       let r := linarith_reify_hyps g (@nil F) in

@@ -100,9 +100,7 @@ Proof.
   pose proof (Rdist_lt_bounds _ _ _ (h2 c (pg c hc cb) hc c2)) as [v1 v2].
   pose proof (RiemannInt_le f g c b (pf c hc cb) (pg c hc cb)
                 (fun y h h' => hfg y (Rlt_le_trans _ _ _ hc h) h')) as fg.
-  revert u1 u2 v1 v2 fg.
-  generalize (RiemannInt f c b (pf c hc cb)) (RiemannInt g c b (pg c hc cb)).
-  intros I J u1 u2 v1 v2 fg. linarith.
+  linarith.
 Qed.
 
 (** * 3. Sums and scalars *)
