@@ -25,16 +25,19 @@
     Dependencies: Space, Base, Metric, MetricLimit, RealMetric, Compact,
     MetricCompact, RealContinuous; Reals Axioms, Ring, Order, Inequalities, MinMax, Abs,
     Dist, Completeness; Analysis Sequences, Continuity, IntervalCover;
-    Hierarchy Operations, Notations, Subsets; HoTT Basics, Types,
+    Numbers Linarith; Hierarchy Operations, Notations, Orders, Monoid,
+    Ring, Field, OrderedRing, OrderedField, HPropLattice, Subsets; HoTT Basics, Types,
     Truncations, Universes.TruncType, ExcludedMiddle, Spaces.List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
+  OrderedField HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Abs Dist Completeness.
 From Quince.Analysis Require Import Sequences Continuity IntervalCover.
+From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space Base Metric MetricLimit RealMetric Compact
   MetricCompact RealContinuous.
 
@@ -56,6 +59,40 @@ Section HeineBorel.
 
   Context `{ExcludedMiddle}.
 
+  (** The start: one open holding [a] covers [[a, a]]. *)
+  Lemma cover_point {I : Type} (U : I -> R -> HProp) (a : R) (i : I) (u : U i a)
+    : covers_list U [i] (closed_interval a a).
+  Proof.
+    intros y k. refine (tr (i; (inl idpath, _))).
+    exact (transport (fun w => U i w) (Rle_antisym _ _ (snd k) (fst k))^ u).
+  Qed.
+
+  (** The step: a cover of [[a, x]], with [x] within [r] below [c], and an open holding
+      the ball of radius [r] around [c], cover [[a, t]] for [t] up to [c + r / 2]. *)
+  Lemma cover_extend {I : Type} (U : I -> R -> HProp) (a c r x t : R) (i : I) (l : list I)
+    (pr : 0 < r) (sr : subset (ball Rdist c r) (U i)) (cx : c - r < x)
+    (hl : covers_list U l (closed_interval a x)) (tc : t ≤ c + r / 2)
+    : covers_list U (i :: l) (closed_interval a t).
+  Proof.
+    intros y k. destruct k as [ay yt].
+    destruct (Rle_lt_dec y x) as [yx | xy].
+    - refine (Trunc_functor (-1) _ (hl y (ay, yx))). intros [j [h v]].
+      exact (j; (inr h, v)).
+    - refine (tr (i; (inl idpath, sr y _))).
+      refine (Rlt_rewrite_l (Rdist_sym y c)
+                (Rdist_lt_of_bounds _ _ _ (Rlt_trans _ _ _ cx xy) _)).
+      linarith.
+  Qed.
+
+  (** The end: a point [min b (c + s)] of the set below its supremum [c] is [b]. *)
+  Lemma Rmin_shift_left (b c s : R) (hs : 0 < s) (h : Rmin b (c + s) ≤ c)
+    : Rmin b (c + s) = b.
+  Proof.
+    destruct (Rle_lt_dec b (c + s)) as [h' | h']; [exact (Rmin_left _ _ h') |].
+    rewrite (Rmin_right b _ (Rlt_le_incl _ _ h')) in h.
+    apply Empty_rec. refine (Rlt_irrefl c _). linarith.
+  Qed.
+
   Theorem compact_interval (a b : R) : IsCompact (closed_interval a b).
   Proof.
     intros I U oU cov.
@@ -65,38 +102,21 @@ Section HeineBorel.
     set (S := fun x => Build_HProp ((a ≤ x) * (x ≤ b)
                                     * merely {l : list I & covers_list U l (closed_interval a x)})).
     assert (Sa : S a).
-    { refine ((Rle_refl a, hab), _).
-      refine (Trunc_functor (-1) _ (cov a (Rle_refl a, hab))). intros [i u].
-      refine ([i]; fun y k => tr (i; (inl idpath, _))).
-      exact (transport (fun w => U i w) (Rle_antisym _ _ (snd k) (fst k))^ u). }
+    { refine ((Rle_refl a, hab), Trunc_functor (-1) (fun iu => ([iu.1]; _))
+                                   (cov a (Rle_refl a, hab))).
+      exact (cover_point U a iu.1 iu.2). }
     assert (hb : bound S) by exact (tr (b; fun x sx => snd (fst sx))).
     destruct (completeness S hb (tr (a; Sa))) as [c [ub least]].
     pose proof (ub a Sa) as ac.
-    pose proof (least b (fun x sx => snd (fst sx))) as cb.
-    refine (Trunc_rec _ (cov c (ac, cb))). intros [i u].
+    refine (Trunc_rec _ (cov c (ac, least b (fun x sx => snd (fst sx))))). intros [i u].
     refine (Trunc_rec _ (fst (open_metric_iff Rdist (U i)) (oU i) c u)). intros [r [pr sr]].
-    pose proof (Rhalf_pos r pr) as pr2.
     refine (Trunc_rec _ (lub_approx S c r (ub, least) pr)). intros [x [[[ax xb] Sx] cx]].
     refine (Trunc_rec _ Sx). intros [l hl].
-    set (t := Rmin b (c + r / 2)).
-    assert (ct : c < c + r / 2) by exact (Rlt_plus_pos c _ pr2).
-    assert (St : S t).
-    { refine ((Rmin_glb _ _ _ hab (Rle_trans _ _ _ ac (Rlt_le_incl _ _ ct)), Rmin_l _ _), _).
-      refine (tr (i :: l; fun y k => _)). destruct k as [ay yt].
-      destruct (Rle_lt_dec y x) as [yx | xy].
-      - refine (Trunc_functor (-1) _ (hl y (ay, yx))). intros [j [h v]].
-        exact (j; (inr h, v)).
-      - refine (tr (i; (inl idpath, sr y _))).
-        refine (Rlt_rewrite_l (Rdist_sym y c) (Rdist_lt_of_bounds _ _ _ _ _)).
-        + exact (Rlt_trans _ _ _ cx xy).
-        + refine (Rle_lt_trans _ _ _ (Rle_trans _ _ _ yt (Rmin_r _ _)) _).
-          refine (Rlt_rewrite_r _ (Rplus_lt_compat_l c _ _ (Rlt_rewrite_r (Rhalf_sum r)
-                    (Rlt_plus_pos (r / 2) _ pr2)))). ring_paths. }
-    pose proof (ub t St) as tc.
-    destruct (Rle_lt_dec b (c + r / 2)) as [h | h].
-    - exact (snd (transport S (Rmin_left b _ h) St)).
-    - refine (Empty_rec (Rlt_not_le _ _ ct (transport (fun w => w ≤ c) _ tc))).
-      exact (Rmin_right b _ (Rlt_le_incl _ _ h)).
+    assert (St : S (Rmin b (c + r / 2))).
+    { refine ((Rmin_glb _ _ _ hab _, Rmin_l _ _), tr (i :: l; _)).
+      - linarith.
+      - exact (cover_extend U a c r x _ i l pr sr cx hl (Rmin_r _ _)). }
+    exact (snd (transport S (Rmin_shift_left b c (r / 2) (Rhalf_pos r pr) (ub _ St)) St)).
   Qed.
 
   (** * 3. Consequences *)

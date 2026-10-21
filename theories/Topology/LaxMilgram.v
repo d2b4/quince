@@ -23,7 +23,8 @@
 
     Contents:
     1. The operator of a bounded form
-    2. The Lax-Milgram theorem
+    2. The constants of the contraction
+    3. The Lax-Milgram theorem
 
     Layer: Topology.
     Dependencies: Metric, CompleteMetric, Contraction,
@@ -90,7 +91,59 @@ Section Operator.
 
 End Operator.
 
-(** * 2. The Lax-Milgram theorem *)
+(** * 2. The constants of the contraction *)
+
+Lemma sqrt_lt_1 (x : R) (h0 : 0 ≤ x) (h1 : x < 1) : sqrt x < 1.
+Proof.
+  destruct (Rle_lt_dec 1 (sqrt x)) as [l | l]; [| exact l].
+  pose proof (square_le 1 (sqrt x) (Rlt_le_incl _ _ Rlt_0_1) l) as h.
+  rewrite (sqrt_sqrt x h0) in h. assert (e : (1 : R) * 1 = 1) by ring_paths. rewrite e in h.
+  apply Empty_rec. refine (Rlt_irrefl x _). linarith.
+Qed.
+
+(** With [ρ = α / M²] and [m ≤ M], the coefficient of [contraction_estimate] is at most
+    [1 - α² / M²]. *)
+Lemma lax_milgram_coef (m al M : R) (hm : 0 ≤ m) (hal : 0 < al) (hM : 0 < M) (hmM : m ≤ M)
+  : 1 - 2 * (al / (M * M)) * al + al / (M * M) * (al / (M * M)) * (m * m)
+    ≤ 1 - al * al / (M * M).
+Proof.
+  set (rho := al / (M * M)).
+  assert (hrho : 0 < rho) by exact (Rdiv_pos _ _ hal (Rmult_lt_0_compat _ _ hM hM)).
+  pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ hrho hrho))
+                (square_le m M hm hmM)) as h.
+  assert (e : 1 - 2 * rho * al + rho * rho * (M * M) = 1 - al * al / (M * M)).
+  { unfold rho. field_paths. exact (Rlt_Req_neq' _ hM). }
+  pose proof (Rle_of_eq _ _ e). linarith.
+Qed.
+
+Lemma lax_milgram_k2_nonneg (al M : R) (hal : 0 < al) (hM : 0 < M) (haM : al ≤ M)
+  : 0 ≤ 1 - al * al / (M * M).
+Proof.
+  apply le_of_sub_nonneg. refine (nonneg_of_mult_pos_l (M * M) _ (Rmult_lt_0_compat _ _ hM hM) _).
+  pose proof (square_le al M (Rlt_le_incl _ _ hal) haM) as sq.
+  refine (Rle_rewrite_r (_ : M * M - al * al = _) _).
+  - field_paths. exact (Rlt_Req_neq' _ hM).
+  - linarith.
+Qed.
+
+(** A step [ρ > 0] and a constant [k < 1] whose square bounds the coefficient: with
+    [M = m + α], [ρ = α / M²] and [k = √(1 - α² / M²)]. *)
+Lemma lax_milgram_constants (m al : R) (hm : 0 ≤ m) (hal : 0 < al)
+  : {rho : R & {k : R & prod (prod (prod (0 < rho) (0 ≤ k)) (k < 1))
+                              (1 - 2 * rho * al + rho * rho * (m * m) ≤ k * k)}}.
+Proof.
+  set (M := m + al). assert (hM : 0 < M) by (unfold M; linarith).
+  assert (hMM : 0 < M * M) by exact (Rmult_lt_0_compat _ _ hM hM).
+  assert (hq : 0 < al * al / (M * M))
+    by exact (Rdiv_pos _ _ (Rmult_lt_0_compat _ _ hal hal) hMM).
+  pose proof (lax_milgram_k2_nonneg al M hal hM ltac:(unfold M; linarith)) as hk2.
+  refine (al / (M * M); (sqrt (1 - al * al / (M * M)); (((_, sqrt_pos _), _), _))).
+  - exact (Rdiv_pos _ _ hal hMM).
+  - refine (sqrt_lt_1 _ hk2 _). linarith.
+  - rewrite (sqrt_sqrt _ hk2). exact (lax_milgram_coef m al M hm hal hM ltac:(unfold M; linarith)).
+Qed.
+
+(** * 3. The Lax-Milgram theorem *)
 
 Section LaxMilgram.
 
@@ -120,56 +173,30 @@ Section LaxMilgram.
     unfold A in *. linarith.
   Qed.
 
-  Theorem lax_milgram (f : V -> R) `{!IsModuleHom (R := R) f} (bf : IsBounded ip f)
-    : {u : V & forall v : V, a u v = f v}.
+  (** [T u = u - ρ (A u - z)] is a contraction with constant [k]. *)
+  Lemma iteration_contraction (rho k : R) (hrho : 0 < rho) (hk : 0 ≤ k) (hk1 : k < 1)
+    (hc : 1 - 2 * rho * al + rho * rho * (m * m) ≤ k * k) (z : V)
+    : IsContraction (inner_dist ip) k (fun u => u - scalar rho (A u - z)).
   Proof.
-    pose (z := (riesz ip f bf).1).
-    pose proof (fst ca) as hal. pose proof (fst bm) as hm.
-    pose (M := m + al).
-    assert (hM : 0 < M) by (unfold M; linarith).
-    pose (rho := al / (M * M)).
-    assert (hMM : 0 < M * M) by exact (Rmult_lt_0_compat _ _ hM hM).
-    assert (hrho : 0 < rho) by exact (Rdiv_pos _ _ hal hMM).
-    pose (k2 := 1 - al * al / (M * M)).
-    assert (hq : 0 < al * al / (M * M)) by exact (Rdiv_pos _ _ (Rmult_lt_0_compat _ _ hal hal) hMM).
-    assert (hk2 : 0 ≤ k2).
-    { apply le_of_sub_nonneg. refine (nonneg_of_mult_pos_l (M * M) _ hMM _).
-      pose proof (square_le al M (Rlt_le_incl _ _ hal) ltac:(unfold M; linarith)) as sq.
-      refine (Rle_rewrite_r (_ : M * M - al * al = _) _).
-      - unfold k2. field_paths. exact (Rlt_Req_neq' _ hM).
-      - linarith. }
-    assert (hcoef : 1 - 2 * rho * al + rho * rho * (m * m) ≤ k2).
-    { pose proof (square_le m M hm ltac:(unfold M; linarith)) as sq.
-      pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ hrho hrho)) sq)
-        as h.
-      assert (e : 1 - 2 * rho * al + rho * rho * (M * M) = k2).
-      { unfold k2, rho. field_paths. exact (Rlt_Req_neq' _ hM). }
-      pose proof (Rle_of_eq _ _ e). linarith. }
-    pose (k := sqrt k2).
-    assert (kk : k * k = k2) by exact (sqrt_sqrt k2 hk2).
-    assert (hk : 0 ≤ k) by exact (sqrt_pos k2).
-    assert (hk1 : k < 1).
-    { destruct (Rle_lt_dec 1 k) as [l | l]; [| exact l].
-      pose proof (square_le 1 k (Rlt_le_incl _ _ Rlt_0_1) l) as h.
-      rewrite kk in h. assert (e : (1 : R) * 1 = 1) by ring_paths. rewrite e in h.
-      unfold k2 in h. elim (Rlt_irrefl 0 ltac:(linarith)). }
-    pose (T := fun u => u - scalar rho (A u - z)).
-    assert (eT : forall u v, T u - T v = (u - v) - scalar rho (A (u - v))).
+    assert (eT : forall u v, (u - scalar rho (A u - z)) - (v - scalar rho (A v - z))
+                             = (u - v) - scalar rho (A (u - v))).
     { intros u v. apply (inner_ext ip). intro y. unfold A. rewrite (form_op_minus ip a m bm).
-      unfold T. inner_expand ip. inner_expand ip. unfold A in *. inner_expand ip. ring_paths. }
-    assert (cT : IsContraction (inner_dist ip) k T).
-    { refine (Build_IsContraction _ _ _ _ hk hk1 (fun u v => _)).
-      apply le_of_square_le; [exact (Rmult_le_pos _ _ hk (dist_nonneg _ u v)) |].
-      unfold inner_dist. rewrite eT, !(inner_norm_square ip).
-      refine (Rle_rewrite_r (_ : k2 * ip (u - v) (u - v) = _) _).
-      { rewrite <- (inner_norm_square ip (u - v)), <- kk. ring_paths. }
-      refine (Rle_trans _ _ _ (contraction_estimate rho (Rlt_le_incl _ _ hrho) (u - v)) _).
-      exact (Rmult_le_compat_r _ _ _ (inner_self_nonneg ip _) hcoef). }
-    destruct (banach_fixed_point (inner_dist ip) k T (tr 0)) as [u fu].
-    refine (u; fun v => _).
-    rewrite (form_op_spec ip a m bm u v), ((riesz ip f bf).2 v). fold z.
-    pose proof (ap (fun x => ip x v) fu) as e. simpl in e. unfold T in e.
-    inner_expand ip. inner_expand ip.
+      inner_expand ip. inner_expand ip. unfold A in *. inner_expand ip. ring_paths. }
+    refine (Build_IsContraction _ _ _ _ hk hk1 (fun u v => _)).
+    apply le_of_square_le; [exact (Rmult_le_pos _ _ hk (dist_nonneg _ u v)) |].
+    unfold inner_dist. cbv beta. rewrite eT, !(inner_norm_square ip).
+    refine (Rle_rewrite_r (_ : k * k * ip (u - v) (u - v) = _) _).
+    { rewrite <- (inner_norm_square ip (u - v)). ring_paths. }
+    refine (Rle_trans _ _ _ (contraction_estimate rho (Rlt_le_incl _ _ hrho) (u - v)) _).
+    exact (Rmult_le_compat_r _ _ _ (inner_self_nonneg ip _) hc).
+  Qed.
+
+  (** At a fixed point of [T], [A u = z]. *)
+  Lemma iteration_fixed (rho : R) (hrho : 0 < rho) (z u : V)
+    (fu : u - scalar rho (A u - z) = u) (v : V)
+    : ip (A u) v = ip z v.
+  Proof.
+    pose proof (ap (fun x => ip x v) fu) as e. simpl in e.
     rewrite (inner_plus_l ip), (inner_neg_l ip), (inner_scalar_l ip), (inner_plus_l ip),
       (inner_neg_l ip) in e.
     assert (e3 : rho * (ip (A u) v + - ip z v) = 0).
@@ -177,7 +204,18 @@ Section LaxMilgram.
       apply Rle_antisym; linarith. }
     assert (e4 : ip (A u) v = ip z v + / rho * (rho * (ip (A u) v + - ip z v))).
     { field_paths. exact (Rlt_Req_neq' _ hrho). }
-    rewrite e3 in e4. unfold A in e4. refine (e4 @ _). unfold z. ring_paths.
+    rewrite e3 in e4. refine (e4 @ _). ring_paths.
+  Qed.
+
+  Theorem lax_milgram (f : V -> R) `{!IsModuleHom (R := R) f} (bf : IsBounded ip f)
+    : {u : V & forall v : V, a u v = f v}.
+  Proof.
+    destruct (lax_milgram_constants m al (fst bm) (fst ca)) as [rho [k [[[hrho hk] hk1] hc]]].
+    pose proof (iteration_contraction rho k hrho hk hk1 hc (riesz ip f bf).1).
+    destruct (banach_fixed_point (inner_dist ip) k _ (tr 0)) as [u fu].
+    refine (u; fun v => _).
+    rewrite (form_op_spec ip a m bm u v), ((riesz ip f bf).2 v).
+    exact (iteration_fixed rho hrho _ u fu v).
   Qed.
 
 End LaxMilgram.

@@ -24,8 +24,8 @@
     Dependencies: SubSigma, L2Hilbert, LpSpaceComplete, LpComplete,
     LpSpace, LpIntegrable, MeasurableReal, Measure, Borel,
     MeasurableMap, SigmaAlgebra, ExtendedReal; LinearAlgebra InnerProduct; Topology Space, Filter,
-    FilterConstructions, FilterLimit, Compact, Metric, MetricLimit, CompleteMetric, InnerNorm,
-    Parallelogram, NearestExists; Algebra Submodule; Numbers Linarith;
+    FilterConstructions, FilterLimit, Compact, Metric, MetricLimit, CompleteMetric,
+    ClosedLimit, InnerNorm, Parallelogram, NearestExists; Algebra Submodule; Numbers Linarith;
     Reals Axioms, Order,
     Inequalities; Hierarchy Operations, Notations, Orders, OrderedRing;
     HoTT Basics, Types, Truncations, ExcludedMiddle, Projective,
@@ -41,7 +41,7 @@ From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.LinearAlgebra Require Import InnerProduct.
 From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Compact Metric
-  MetricLimit CompleteMetric InnerNorm Parallelogram NearestExists.
+  MetricLimit CompleteMetric ClosedLimit InnerNorm Parallelogram NearestExists.
 From Quince.Algebra Require Import Submodule.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal LpIntegrable LpSpace LpComplete LpSpaceComplete L2Hilbert SubSigma.

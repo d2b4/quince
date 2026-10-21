@@ -6,7 +6,8 @@
     midpoint identity [‖z m - z n‖² ≤ (4ρ + 2)(1/(m+1) + 1/(n+1))]
     ([approx_close]); its limit lies in [C] because closed subsets of
     a metric space contain the limits of their sequences
-    ([closed_lim]), and is within [ρ] of [x].
+    ([ClosedLimit.closed_lim]), and is within [ρ] of [x]
+    ([ClosedLimit.lim_dist_le]).
 
     The proof chooses the sequence from the mere existence of each
     term, so it takes countable choice for families of sets, the
@@ -22,14 +23,12 @@
     and was not used.
 
     Contents:
-    1. Reciprocals of successors
-    2. Closed subsets contain their limits
-    3. Points near the infimum are near each other
-    4. Nearest points exist
+    1. Points near the infimum are near each other
+    2. Nearest points exist
 
     Layer: Topology.
     Dependencies: Space, Filter, FilterConstructions, FilterLimit,
-    Metric, MetricLimit, Compact, CompleteMetric,
+    Metric, MetricLimit, Compact, CompleteMetric, ClosedLimit,
     InnerNorm, Hilbert, Parallelogram, NearestPoint; LinearAlgebra InnerProduct; Analysis
     Sequences, IntervalCover; Algebra Module, Convex; Numbers Linarith; Reals
     Axioms, Ring, Order, Inequalities, Archimedean, Completeness;
@@ -50,73 +49,9 @@ From Quince.Analysis Require Import Sequences IntervalCover.
 From Quince.Numbers Require Import Linarith.
 From Quince.LinearAlgebra Require Import InnerProduct.
 From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Metric
-  MetricLimit Compact CompleteMetric InnerNorm Hilbert Parallelogram NearestPoint.
+  MetricLimit Compact CompleteMetric ClosedLimit InnerNorm Hilbert Parallelogram NearestPoint.
 
 Local Open Scope hierarchy_scope.
-
-(** * 1. Reciprocals of successors *)
-
-Lemma Rinv_INR_S_pos (n : nat) : 0 < / INR (S n).
-Proof. exact (Rinv_pos _ (INR_S_pos n)). Qed.
-
-Lemma Rinv_INR_S_le_1 (n : nat) : / INR (S n) ≤ 1.
-Proof.
-  pose proof (INR_le 0 n (leq_zero_l n)) as h. change (0 ≤ INR n) in h.
-  refine (Rle_rewrite_r (_ : / 1 = 1) (Rinv_le_contravar 1 (INR (S n)) Rlt_0_1 _)).
-  - field_paths. exact (Rlt_Req_neq' _ Rlt_0_1).
-  - change (1 ≤ 1 + INR n). linarith.
-Qed.
-
-Lemma Rinv_INR_S_le (m n : nat) (p : (m <= n)%nat) : / INR (S n) ≤ / INR (S m).
-Proof. exact (Rinv_le_contravar _ _ (INR_S_pos m) (INR_le (S m) (S n) (leq_succ p))). Qed.
-
-(** * 2. Closed subsets contain their limits *)
-
-Section Closed.
-
-  Context `{ExcludedMiddle} `{Funext} {X : Type} (d : X -> X -> R) `{!IsMetric d}.
-
-  #[local] Instance open_X : Open X := open_metric d.
-
-  Lemma closed_lim (K : X -> HProp) (kK : closed K) (u : nat -> X) (hu : forall n, K (u n))
-    (y : X) (l : is_lim u eventually y)
-    : K y.
-  Proof.
-    destruct (LEM (K y) _) as [k | n]; [exact k |].
-    pose proof (is_lim_open u eventually y l (complement K) kK n) as h.
-    strip_truncations. destruct h as [N h].
-    elim (h N (leq_refl N) (hu N)).
-  Qed.
-
-  (** Conversely, under countable choice, a set holding the limits of its sequences is
-      closed: a point outside it with points of it in every ball [1/(n + 1)] is a limit. *)
-  (** Its proof's universes are made part of the lemma's universe instance rather than
-      global, so that it bounds no universe of [X]. *)
-  #[local] Unset Private Polymorphic Universes.
-  Lemma closed_of_lim `{HasTrChoice 0 nat} (K : X -> HProp)
-    (h : forall (u : nat -> X) (y : X), (forall n, K (u n)) -> is_lim u eventually y -> K y)
-    : closed K.
-  Proof.
-    apply (snd (open_metric_iff d _)). intros x nx.
-    destruct (LEM (merely {n : nat & subset (ball d x (/ INR (S n))) (complement K)}) _)
-      as [b | nb].
-    - strip_truncations. destruct b as [n s]. exact (tr (/ INR (S n); (Rinv_INR_S_pos n, s))).
-    - pose (B := fun n => {z : X & (ball d x (/ INR (S n)) z * K z)%type}).
-      pose proof (ishset_metric d).
-      assert (hB : forall n, IsHSet (B n)) by (intros n; exact _).
-      assert (pick : forall n, merely (B n)).
-      { intros n. destruct (LEM (merely (B n)) _) as [m | nm]; [exact m |].
-        elim nb. exact (tr (n; fun z bz kz => nm (tr (z; (bz, kz))))). }
-      refine (Trunc_rec (fun f : forall n, B n => _) (hasochoice B hB pick)).
-      refine (Empty_rec (nx (h (fun n => (f n).1) x (fun n => snd (f n).2) _))).
-      apply (snd (is_lim_sequence_metric_iff d _ x)). intros e he.
-      pose proof (archimedes_inv e he) as an. strip_truncations. destruct an as [N hN].
-      refine (tr (N; fun n hn => _)).
-      exact (Rlt_le_trans _ _ _ (fst (f n).2) (Rle_trans _ _ _ (Rinv_INR_S_le N n hn)
-                                                 (Rlt_le_incl _ _ hN))).
-  Qed.
-
-End Closed.
 
 (** Under excluded middle a proposition is equivalent to [Unit] or [Empty], so it has a
     copy in the lowest universe; [dist_inf] uses it to apply the completeness axiom, whose
@@ -134,7 +69,7 @@ Qed.
 Example resize_hprop_unit `{ExcludedMiddle} : resize_hprop (Build_HProp Unit).
 Proof. exact (snd (resize_hprop_iff _) tt). Qed.
 
-(** * 3. Points near the infimum are near each other *)
+(** * 1. Points near the infimum are near each other *)
 
 Section Approx.
 
@@ -165,9 +100,45 @@ Section Approx.
     - clear -ma mb hm hz hz' ha2 hb2 ea eb. linarith.
   Qed.
 
+  (** The bound of [approx_close] at [a = 1 / (m + 1)] and [b = 1 / (n + 1)] falls below
+      any [e * e] for [m] and [n] large. *)
+  Lemma approx_bound (rho : R) (hr : 0 ≤ rho) (e : R) (he : 0 < e)
+    : merely {N : nat & forall m n, (N <= m)%nat -> (N <= n)%nat
+                        -> (2 * 2 * rho + 2) * (/ INR (S m) + / INR (S n)) < e * e}.
+  Proof.
+    assert (hK : 0 < 2 * 2 * rho + 2) by linarith.
+    pose proof (Rinv_INR_lt (e * e / (2 * (2 * 2 * rho + 2)))
+                  (Rdiv_pos _ _ (Rmult_lt_0_compat _ _ he he)
+                     (Rmult_lt_0_compat _ _ Rlt_0_2 hK))) as hN.
+    strip_truncations. destruct hN as [N hN]. refine (tr (N; fun m n hm hn => _)).
+    refine (Rlt_rewrite_r (_ : (2 * 2 * rho + 2) * (2 * (e * e / (2 * (2 * 2 * rho + 2))))
+                                 = e * e)
+              (Rmult_lt_compat_l _ _ _ hK _)).
+    - field_paths. split; [exact (Rlt_Req_neq' _ hK) | exact (Rlt_Req_neq' _ Rlt_0_2)].
+    - pose proof (hN m hm). pose proof (hN n hn). linarith.
+  Qed.
+
+  (** Points [u n] of [C] within [ρ + 1 / (n + 1)] of [x] form a Cauchy sequence. *)
+  Lemma approx_cauchy (C : V -> HProp) (cC : IsConvex R C) (x : V) (rho : R) (hr : 0 ≤ rho)
+    (lb : forall z, C z -> rho ≤ inner_dist ip x z) (u : nat -> V) (cu : forall n, C (u n))
+    (du : forall n, inner_dist ip x (u n) < rho + / INR (S n))
+    : IsCauchy (inner_dist ip) u.
+  Proof.
+    intros e he. pose proof (approx_bound rho hr e he) as hN.
+    strip_truncations. destruct hN as [N hN]. refine (tr (N; fun m n hm hn => _)).
+    pose proof (approx_close C cC x rho hr lb (u m) (u n) (cu m) (cu n) _ _
+                  (Rlt_le_incl _ _ (Rinv_INR_S_pos m)) (Rinv_INR_S_le_1 m)
+                  (Rlt_le_incl _ _ (Rinv_INR_S_pos n)) (Rinv_INR_S_le_1 n)
+                  (du m) (du n)) as hc.
+    destruct (Rle_lt_dec e (inner_dist ip (u m) (u n))) as [le | lt]; [| exact lt].
+    pose proof (square_le _ _ (Rlt_le_incl _ _ he) le) as h2.
+    unfold inner_dist in h2. rewrite (inner_norm_square ip) in h2.
+    elim (Rlt_irrefl (e * e) (Rle_lt_trans _ _ _ (Rle_trans _ _ _ h2 hc) (hN m n hm hn))).
+  Qed.
+
 End Approx.
 
-(** * 4. Nearest points exist *)
+(** * 2. Nearest points exist *)
 
 Section Exists.
 
@@ -215,40 +186,12 @@ Section Exists.
     refine (Trunc_rec (fun f : forall n, B n => _)
               (hasochoice B hB (fun n => near _ (Rinv_INR_S_pos n)))).
     pose (u := fun n => (f n).1).
-    assert (cu : IsCauchy (inner_dist ip) u).
-    { intros e he.
-      assert (hK : 0 < 2 * 2 * rho + 2) by linarith.
-      pose proof (Rinv_INR_lt (e * e / (2 * (2 * 2 * rho + 2)))
-                    (Rdiv_pos _ _ (Rmult_lt_0_compat _ _ he he)
-                       (Rmult_lt_0_compat _ _ Rlt_0_2 hK))) as hN.
-      strip_truncations. destruct hN as [N hN]. refine (tr (N; fun m n hm hn => _)).
-      pose proof (approx_close ip C cC x rho hr lb (u m) (u n) (fst (f m).2) (fst (f n).2) _ _
-                    (Rlt_le_incl _ _ (Rinv_INR_S_pos m)) (Rinv_INR_S_le_1 m)
-                    (Rlt_le_incl _ _ (Rinv_INR_S_pos n)) (Rinv_INR_S_le_1 n)
-                    (snd (f m).2) (snd (f n).2)) as hc.
-      assert (hs : (2 * 2 * rho + 2) * (/ INR (S m) + / INR (S n)) < e * e).
-      { refine (Rlt_rewrite_r (_ : (2 * 2 * rho + 2) * (2 * (e * e / (2 * (2 * 2 * rho + 2))))
-                                   = e * e)
-                  (Rmult_lt_compat_l _ _ _ hK _)).
-        - field_paths. split; [exact (Rlt_Req_neq' _ hK) | exact (Rlt_Req_neq' _ Rlt_0_2)].
-        - pose proof (hN m hm). pose proof (hN n hn). linarith. }
-      destruct (Rle_lt_dec e (inner_dist ip (u m) (u n))) as [le | lt]; [| exact lt].
-      pose proof (square_le _ _ (Rlt_le_incl _ _ he) le) as h2.
-      unfold inner_dist in h2. rewrite (inner_norm_square ip) in h2.
-      elim (Rlt_irrefl (e * e) (Rle_lt_trans _ _ _ (Rle_trans _ _ _ h2 hc) hs)). }
-    destruct (lim_complete (inner_dist ip) u cu) as [y ly].
-    refine (y; (closed_lim (inner_dist ip) C kC u (fun n => (fst (f n).2)) y ly, _)).
+    destruct (lim_complete (inner_dist ip) u
+                (approx_cauchy ip C cC x rho hr lb u (fun n => fst (f n).2) (fun n => snd (f n).2)))
+      as [y ly].
+    refine (y; (closed_lim (inner_dist ip) C kC u (fun n => fst (f n).2) y ly, _)).
     intros z cz. refine (Rle_trans _ _ _ _ (lb z cz)).
-    destruct (Rle_lt_dec (inner_dist ip x y) rho) as [le | lt]; [exact le |].
-    assert (he : 0 < inner_dist ip x y - rho) by linarith.
-    pose proof (fst (is_lim_sequence_metric_iff (inner_dist ip) u y) ly _ (Rhalf_pos _ he)) as h1.
-    pose proof (Rinv_INR_lt _ (Rhalf_pos _ he)) as h2.
-    strip_truncations. destruct h1 as [N1 h1], h2 as [N2 h2].
-    pose (n := nat_max N1 N2).
-    pose proof (h1 n (leq_nat_max_l N1 N2)). pose proof (h2 n (leq_nat_max_r N1 N2)).
-    pose proof ((snd (f n).2)). pose proof (dist_tri x (u n) y).
-    pose proof (Rle_of_eq _ _ (dist_sym (u n) y)).
-    apply Empty_rec. refine (Rlt_irrefl (inner_dist ip x y) _). unfold u in *. linarith.
+    exact (lim_dist_le (inner_dist ip) x rho u (fun n => snd (f n).2) y ly).
   Qed.
 
 End Exists.

@@ -33,7 +33,7 @@ Sources cell does not explain how a proof goes; the file header does.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21, when trigonometric functions (b) landed. Revise
+Last revised 2026-10-21, when known defect S12-6 was fixed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -294,7 +294,7 @@ The theory of the structures whose predicates section 1 defines.
 | General topology under propositional resizing (a): with Coq-HoTT's `PropResizing` as a section hypothesis, the interior of a subset; a subset that is a neighbourhood of each of its points is open, and a map continuous at every point is continuous | present | Quince `Topology/Interior`; original, UniMath `Topology.Topology` (`neighborhood_isOpen`) and Munkres, *Topology*, sections 13 and 18, for the statements |
 | General topology under propositional resizing (b): Hausdorff spaces; compact subsets of a Hausdorff space are closed, and a continuous bijection from a compact space onto a Hausdorff space is a homeomorphism | present | Quince `Topology/Hausdorff`; under (a)'s hypothesis, the homeomorphism also under `ExcludedMiddle`; original, Munkres, sections 17 and 26, for the statements |
 | Hilbert spaces (a): inner product spaces over section 9's modules, the norm, Cauchy-Schwarz and the induced metric; Hilbert spaces as complete real inner product spaces; `R`ⁿ one | present | Quince section 11's `LinearAlgebra/InnerProduct`, `Topology/InnerNorm` (original, Kreyszig, *Introductory Functional Analysis*, sections 3.1 and 3.2), `Hilbert` (re-proved from FormalML `ProbTheory/RealVectorHilbert`) |
-| Hilbert spaces (b): the nearest point of a closed convex subset; the orthogonal projection onto a closed subspace and the orthogonal decomposition | present | Quince `Topology/Parallelogram`, `NearestPoint`, `NearestExists`, `OrthoProjection`; existence under `ExcludedMiddle` and `HasTrChoice 0 nat`; original, Kreyszig, sections 3.3 and 3.4 |
+| Hilbert spaces (b): the nearest point of a closed convex subset; the orthogonal projection onto a closed subspace and the orthogonal decomposition | present | Quince `Topology/Parallelogram`, `NearestPoint`, `ClosedLimit`, `NearestExists`, `OrthoProjection`; existence under `ExcludedMiddle` and `HasTrChoice 0 nat`; original, Kreyszig, sections 3.3 and 3.4 |
 | Hilbert spaces (c): continuous linear functionals; the Riesz representation theorem; the Lax-Milgram theorem for a bounded coercive bilinear form | present | Quince `Topology/LinearFunctional`, `Riesz`, `BilinearForm`, `LaxMilgram`; under (b)'s hypotheses; original, Kreyszig, sections 2.7, 2.8 and 3.8, and Evans, section 6.2 |
 | The Stone-Weierstrass theorem (a): the Weierstrass approximation theorem, a continuous function on a closed interval a uniform limit of polynomial functions, through Bernstein polynomials | present | `Analysis/PolyFun` (polynomial functions), `Probability/Bernstein` (Bernstein polynomials and their error bound), `Probability/Weierstrass`; original, following Bernstein (1912) as in Feller, vol. II, VII.2, and Rudin, 7.26 |
 | The Stone-Weierstrass theorem (b): a subalgebra of the continuous real functions on a compact metric space that separates points and contains the constants is uniformly dense | present | Quince `Topology/RealContinuous`, `FunctionAlgebra`, `Probability/ClosureLattice`, `StoneWeierstrass`; under `ExcludedMiddle`; original, following Rudin, 7.32, and Bourbaki, *General Topology*, X.4 |
@@ -584,15 +584,4 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-Found by the second section 12 review (2026-10-21).
-
-- **S12-6. Three proofs are far over the fifteen-tactic guideline.**
-  `Topology/LaxMilgram`'s `lax_milgram` (about fifty tactics in three
-  steps: choosing the constants with `k < 1`, the contraction estimate
-  for `T`, reading `a u v = f v` off the fixed point),
-  `NearestExists`'s `nearest_point` (46 lines; the file is at 254 lines,
-  over the line guideline) and `CompactInterval`'s `compact_interval`
-  (41 lines). Fix: split each into helper lemmas named for their steps,
-  which brings `NearestExists` under the guideline. Builds on it:
-  `Topology/Riesz`, `OrthoProjection` and `Measure/L2Sub`, which import
-  `NearestExists`.
+None is open.
