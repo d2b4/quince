@@ -23,7 +23,7 @@
     ExtendedSeries, ExtendedSup, ExtendedReal, Borel, MeasurableMap,
     SigmaAlgebra;
     Analysis Sequences, LimitAlgebra; Numbers Linarith; Reals Axioms, Ring, Order,
-    Inequalities, Abs, MinMax; Hierarchy Operations, Notations, Orders,
+    Inequalities, Abs, MinMax, Parts; Hierarchy Operations, Notations, Orders,
     OrderedRing, HPropLattice, Subsets; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Spaces.List.Core.
 
@@ -31,7 +31,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.List.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax.
+From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax Parts.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSup
@@ -79,7 +79,7 @@ Section General.
   Proof.
     pose proof (integrable_part_pos h). pose proof (integrable_part_neg h).
     rewrite (expectation_ext P h (fun x => Rmax (h x) 0 + - Rmax (- h x) 0)
-               (fun x => (Rmax_parts (h x))^)).
+               (fun x => (pos_part_minus_neg_part (h x))^)).
     rewrite (expectation_plus P (fun x => Rmax (h x) 0) (fun x => - Rmax (- h x) 0)),
       (expectation_opp P (fun x => Rmax (- h x) 0)).
     reflexivity.
@@ -90,7 +90,7 @@ Section General.
               + (- (Rmax (- y) 0 * Rmax z 0) + Rmax (- y) 0 * Rmax (- z) 0).
   Proof.
     transitivity ((Rmax y 0 - Rmax (- y) 0) * (Rmax z 0 - Rmax (- z) 0)).
-    - rewrite !Rmax_parts. reflexivity.
+    - rewrite !pos_part_minus_neg_part. reflexivity.
     - ring_paths.
   Qed.
 

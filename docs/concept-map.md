@@ -110,7 +110,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Node | State | Sources |
 | --- | --- | --- |
 | Transcendental functions as axiomatic stubs: `exp`, `ln`, `sqrt`, `pow`, with the identities the statistics line needs | present | Quince `Analysis/Exp` (four axioms), `Ln` (two), `Rpower` and `Sqrt` (defined from them), `Reals/Pow` and `Reals/Inequalities`; Rocq Stdlib `Exp_prop`, `Rpower`, `R_sqrt` gave the statement list |
-| Absolute value, maximum and minimum on the reals; the distance | present | Quince `Reals/MinMax`, `Abs`, `AbsTriangle`, `Dist`; original over `Reals/Axioms`, Rocq Stdlib `Rbasic_fun`, `Rfunctions` for the statement list only |
+| Absolute value, maximum and minimum on the reals; the distance; positive and negative parts | present | Quince `Reals/MinMax`, `Parts`, `Abs`, `AbsTriangle`, `Dist`; original over `Reals/Axioms`, Rocq Stdlib `Rbasic_fun`, `Rfunctions` for the statement list only |
 | Sequences and limits: convergence, uniqueness, the algebra of limits, order and squeeze, the Archimedean limit of 1/n | present | Quince `Analysis/Sequences` (limits with a truncated existential), `LimitAlgebra`, `LimitOrder`, `Reals/Archimedean`; original, Rocq Stdlib `Rseries`, `SeqProp`, `Rlimit` for the statement list only |
 | Series: convergence of partial sums over `Reals/Sum`, linearity, the geometric series, comparison | present | Quince `Analysis/Series`, `PowLimit`, `GeometricSeries`; original, Rocq Stdlib `Rfunctions`, `PartSum`, `Rseries` for the statement list only. The comparison test for convergence belongs to the completeness row below |
 | Completeness: least upper bounds, monotone and Cauchy convergence | present | Quince `Reals/Completeness` (the tenth axiom of `R`, Stdlib `Raxioms.completeness` in shape), `Analysis/CauchyComplete` (constructive), `MonotoneConvergence` (under `ExcludedMiddle`) |
@@ -516,17 +516,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 Found by the second section 6 review (2026-10-20).
 
-- **S6-13. The positive and negative parts of a real map are defined
-  twice.** `Probability/Etemadi` defines `pos_part y` as
-  `y * rind (level_gt idmap 0) y` and `neg_part y` as `pos_part (- y)`;
-  `Measure/CondExpOrder` defines `neg_part f x` as `Rmax (- f x) 0`.
-  `scripts/duplicate_names.txt` allows `neg_part` and `neg_part_at`
-  as one notion defined twice. Builds on it: about forty-four
-  references in two files. Fix: one definition, by `Rmax`, in
-  `Reals/MinMax` or `Measure/`, with the pointwise laws `Etemadi`
-  needs (`y = pos_part y - neg_part y`, both nonnegative, the indicator
-  form where it is used); both files cite it, and the allowlist lines
-  go.
 - **S6-14. Section 6's rows misstate their files and hypotheses.** The
   first two rows count "27 files" and "60 files" of `StatsBook/`, counts
   from the map's first version: `StatsBook/` has 109 files, of which 55

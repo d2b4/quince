@@ -190,3 +190,12 @@ maintain status columns.
   have equal partials; on an open set it needs maps equal near a point
   to have equal derivatives there, a congruence `Analysis/Derivatives`
   lacks (it has `derivable_pt_lim_ext` for maps equal everywhere).
+- 2026-10-20: `Probability/IndependentProduct` keeps `Rabs_Rmax_pos_le`
+  and `Rabs_Rmax_neg_le`, which are `Reals/Parts`' `pos_part_abs` and
+  `neg_part_abs` read through `pos_part y = Rmax y 0`. Citing the
+  `Parts` lemmas there (against the file's `Rmax` terms, by conversion)
+  built the file but made `independent_product`'s universe constraints
+  stricter, so `VarianceSum` and `IndependentBlock` failed with a
+  universe inconsistency at their calls of it. Removing the copies
+  needs the file's parts written as `pos_part`/`neg_part` throughout,
+  or the cause of the constraint found.

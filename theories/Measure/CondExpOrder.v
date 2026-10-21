@@ -16,7 +16,7 @@
     every representative of the conditional expectation.
 
     Contents:
-    1. Negative parts
+    1. Negative parts in [L²]
     2. Non-negativity and monotonicity
     3. Self-adjointness
 
@@ -25,7 +25,7 @@
     HolderLinf, LpSpace, LpIntegrable, IntegralLinear, Integrable, AlmostEverywhere,
     MeasurableReal, Measure, Borel, MeasurableMap, SigmaAlgebra,
     ExtendedReal; LinearAlgebra InnerProduct; Numbers Linarith; Reals Axioms, Ring,
-    Order, Inequalities, Abs, MinMax; Analysis RealPower; Algebra
+    Order, Inequalities, Abs, MinMax, Parts; Analysis RealPower; Algebra
     Module; Hierarchy Operations, Notations, Orders, OrderedRing; HoTT
     Basics, Types, Truncations, ExcludedMiddle, Projective,
     Colimits.Quotient.
@@ -36,7 +36,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
   Colimits.Quotient.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax.
+From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax Parts.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import RealPower.
 From Quince.Algebra Require Import Module.
@@ -57,31 +57,20 @@ Section CondExpOrder.
 
   Local Notation E := (cond_exp mu G sG sub).
 
-  (** * 1. Negative parts *)
+  (** * 1. Negative parts in [L²] *)
 
-  Definition neg_part (f : X -> R) (x : X) : R := Rmax (- f x) 0.
-
-  Example neg_part_at (f : X -> R) (x : X) : neg_part f x = Rmax (- f x) 0 := idpath.
-
-  Lemma neg_part_nonneg (f : X -> R) (x : X) : 0 ≤ neg_part f x.
-  Proof. exact (Rmax_r _ _). Qed.
-
-  Lemma neg_part_half (f : X -> R) (x : X) : neg_part f x = / 2 * (Rabs (f x) + - f x).
+  Global Instance islp_neg_part (f : X -> R) `{!IsLp mu 2 f}
+    : IsLp mu 2 (fun x => neg_part (f x)).
   Proof.
-    unfold neg_part. destruct (Rle_lt_dec 0 (f x)) as [l | l].
-    - assert (l' : - f x ≤ 0) by linarith. rewrite (Rabs_pos_eq _ l), (Rmax_right _ _ l'). ring_paths.
-    - assert (l' : 0 ≤ - f x) by linarith. rewrite (Rabs_left _ l), (Rmax_left _ _ l').
-      field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
-  Qed.
-
-  Global Instance islp_neg_part (f : X -> R) `{!IsLp mu 2 f} : IsLp mu 2 (neg_part f).
-  Proof.
-    assert (e : neg_part f = fun x => / 2 * (Rabs (f x) - f x))
-      by (apply path_forall; intros x; exact (neg_part_half f x)).
+    assert (e : (fun x => neg_part (f x)) = fun x => / 2 * (Rabs (f x) - f x))
+      by (apply path_forall; intros x; exact (neg_part_half (f x))).
     rewrite e. pose proof (islp_minus mu 2 one_le_two (fun x => Rabs (f x)) f). exact _.
   Qed.
 
-  Definition lpf_neg_part (f : LpFun mu 2) : LpFun mu 2 := Build_LpFun mu 2 (neg_part f) _.
+  Definition lpf_neg_part (f : LpFun mu 2) : LpFun mu 2
+    := Build_LpFun mu 2 (fun x => neg_part (f x)) _.
+
+  Example lpf_neg_part_at (f : LpFun mu 2) (x : X) : lpf_neg_part f x = neg_part (f x) := idpath.
 
   Lemma l2_sub_neg_part (f : LpFun mu 2) (h : l2_sub mu G (lp_class mu 2 f))
     : l2_sub mu G (lp_class mu 2 (lpf_neg_part f)).
@@ -92,7 +81,7 @@ Section CondExpOrder.
     - pose proof (measurable_real_opp (H1 := G) k). pose proof (measurable_real_const (H1 := G) 0).
       exact (measurable_real_max (H1 := G) (fun x => - k x) (fun _ => 0)).
     - apply lp_class_eq. refine (ae_mono mu _ _ _ (ae_eq_of_lp_class mu 2 one_le_two _ _ ek)). intros x q.
-      unfold lpf_neg_part, neg_part. cbn. rewrite q. reflexivity.
+      unfold lpf_neg_part. cbn. rewrite q. reflexivity.
   Qed.
 
   (** * 2. Non-negativity and monotonicity *)
@@ -103,23 +92,24 @@ Section CondExpOrder.
   Proof.
     assert (hm : l2_sub mu G (lp_class mu 2 g)) by (rewrite hg; exact (cond_exp_mem mu G sG sub _)).
     pose proof (cond_exp_inner mu G sG sub (lp_class mu 2 f) _ (l2_sub_neg_part g hm)) as ci.
-    rewrite <- hg in ci. change (l2_inner mu f (neg_part g) = l2_inner mu g (neg_part g)) in ci.
-    assert (L : 0 ≤ l2_inner mu f (neg_part g)).
+    rewrite <- hg in ci.
+    change (l2_inner mu f (fun x => neg_part (g x)) = l2_inner mu g (fun x => neg_part (g x))) in ci.
+    assert (L : 0 ≤ l2_inner mu f (fun x => neg_part (g x))).
     { rewrite <- (integral_zero mu). unfold l2_inner.
       refine (integral_mono_ae mu _ _ (ae_mono mu _ _ _ hf)). intros x q.
-      exact (Rmult_le_pos _ _ q (neg_part_nonneg g x)). }
-    assert (e : (fun x => g x * neg_part g x) = fun x => - (neg_part g x * neg_part g x)).
-    { apply path_forall. intros x. unfold neg_part. destruct (Rle_lt_dec 0 (g x)) as [l | l].
+      exact (Rmult_le_pos _ _ q (neg_part_nonneg (g x))). }
+    assert (e : (fun x => g x * neg_part (g x)) = fun x => - (neg_part (g x) * neg_part (g x))).
+    { apply path_forall. intros x. unfold neg_part, pos_part. destruct (Rle_lt_dec 0 (g x)) as [l | l].
       - assert (l' : - g x ≤ 0) by linarith. rewrite (Rmax_right _ _ l'). ring_paths.
       - assert (l' : 0 ≤ - g x) by linarith. rewrite (Rmax_left _ _ l'). ring_paths. }
     unfold l2_inner in ci, L. rewrite ci, e, integral_opp in L.
-    assert (z : lp_integral mu 2 (neg_part g) = 0).
-    { unfold lp_integral. rewrite (path_forall _ _ (fun x => power_abs_two (neg_part g x))).
+    assert (z : lp_integral mu 2 (fun x => neg_part (g x)) = 0).
+    { unfold lp_integral. rewrite (path_forall _ _ (fun x => power_abs_two (neg_part (g x)))).
       pose proof (integral_nonneg mu _
-                    (fun x => Rmult_le_pos _ _ (neg_part_nonneg g x) (neg_part_nonneg g x))).
+                    (fun x => Rmult_le_pos _ _ (neg_part_nonneg (g x)) (neg_part_nonneg (g x)))).
       apply Rle_antisym; linarith. }
-    refine (ae_mono mu _ _ _ (ae_zero_of_lp_integral mu 2 Rlt_0_2 (neg_part g) z)). intros x q.
-    unfold neg_part in q. destruct (Rle_lt_dec 0 (g x)) as [l | l]; [exact l |].
+    refine (ae_mono mu _ _ _ (ae_zero_of_lp_integral mu 2 Rlt_0_2 (fun x => neg_part (g x)) z)). intros x q.
+    unfold neg_part, pos_part in q. destruct (Rle_lt_dec 0 (g x)) as [l | l]; [exact l |].
     assert (l' : 0 ≤ - g x) by linarith. rewrite (Rmax_left _ _ l') in q.
     assert (r : - g x ≤ 0) by (rewrite q; exact (Rle_refl 0)). linarith.
   Qed.

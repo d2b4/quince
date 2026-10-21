@@ -75,6 +75,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Reals/Inequalities.v` | original [48] |
 | `theories/Reals/Pow.v` | original [49] |
 | `theories/Reals/MinMax.v` | original [50] |
+| `theories/Reals/Parts.v` | original [71] |
 | `theories/Reals/Abs.v` | original (`Rabs` by the sign; Stdlib `Rbasic_fun` names) |
 | `theories/Reals/AbsTriangle.v` | original (the triangle inequalities; Stdlib `Rbasic_fun` names) |
 | `theories/Reals/Dist.v` | original (`Rdist x y := Rabs (x - y)`; Stdlib `Rfunctions` names; two half steps, `Rdist_halves`, since S5-7) |
@@ -177,3 +178,4 @@ Notes:
 68. (inverses in a decidable field without `Funext`: two-sided and unique, division by a nonzero element cancels and is the unique solution (moved from `LinearAlgebra/BackSubstitution` on 2026-10-20), nonzero, involutive, `/ 1 = 1`, `-1 <> 0`; with decidable paths, an untruncated zero-product law and `y * y = 1` gives `y = 1` or `y = -1`; shapes from Coq-HoTT `Classes.theory.dec_fields` and Mathlib `inv_inv`, `mul_self_eq_one_iff`. Replaces Wilson's `zmod p`-only lemmas, known defect 1 of the section 10 review)
 69. (`fsum` along an equivalence `Y <~> X`, over `X + Y`, over `X * Y` and over a contractible type, and one term of `sum_fin` picked out, in any commutative monoid; moved on 2026-10-20 from `LinearAlgebra/FunSum` and `PermSum`, where they were proved over a commutative ring; shapes from Mathlib `Fintype.sum_equiv`, `Fintype.sum_sum_type`, `Fintype.sum_prod_type`, `Finset.add_sum_erase`)
 70. (a decidable predicate on `Fin m` holds at a least index found by search or fails everywhere; moved on 2026-10-20 from `LinearAlgebra/LinearSystem`, and `LinearAlgebra/Elimination`'s `search_nonzero` is now an instance)
+71. (`pos_part y := Rmax y 0` and `neg_part y := pos_part (- y)`, non-negative, `y` their difference, bounded by `|y|`, `neg_part y = (|y| - y) / 2`; Folland, section 2.1. Added on 2026-10-20 for S6-13: `Probability/Etemadi` had defined the parts by an indicator and `Measure/CondExpOrder` the negative part of a map by `Rmax`; `Measure/IntegralLinear`'s `Rmax_parts` became `pos_part_minus_neg_part` here)

@@ -20,14 +20,14 @@
     SimpleRep, SimpleApproximation, SimpleFunction, MeasurableReal,
     MeasurableExtended, LebesgueHalfLine, Borel, Measure, SigmaAlgebra,
     MeasurableMap, ExtendedReal, ExtendedSeries; Numbers Linarith; Reals
-    Axioms, Ring, Order, Inequalities, Abs, MinMax; Hierarchy Operations,
+    Axioms, Ring, Order, Inequalities, Abs, MinMax, Parts; Hierarchy Operations,
     Notations, Orders, OrderedRing; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax.
+From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax Parts.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries
   Measure LebesgueHalfLine MeasurableReal MeasurableExtended SimpleFunction SimpleApproximation
@@ -48,15 +48,6 @@ Proof.
   - rewrite (Rmax_left _ _ (Rlt_le_incl _ _ l)). reflexivity.
 Qed.
 
-Lemma Rmax_parts (t : R) : Rmax t 0 - Rmax (- t) 0 = t.
-Proof.
-  destruct (Rle_lt_dec t 0) as [l | l].
-  - assert (l' : 0 ≤ - t) by linarith.
-    rewrite (Rmax_right _ _ l), (Rmax_left _ _ l'). ring_paths.
-  - assert (l' : - t ≤ 0) by linarith.
-    rewrite (Rmax_left _ _ (Rlt_le_incl _ _ l)), (Rmax_right _ _ l'). ring_paths.
-Qed.
-
 Lemma of_real_plus3 (x y z : R) (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z)
   : of_real (x + (y + z)) = of_real x + (of_real y + of_real z).
 Proof.
@@ -74,7 +65,7 @@ Proof.
           @ (ap011 plus (of_real_max (- a)) (ap011 plus (of_real_max b) (of_real_max c)))^).
   apply ap.
   assert (q : Rmax a 0 - Rmax (- a) 0 = Rmax b 0 - Rmax (- b) 0 + (Rmax c 0 - Rmax (- c) 0))
-    by (rewrite !Rmax_parts; exact e).
+    by (rewrite !pos_part_minus_neg_part; exact e).
   refine (_ @ ap (fun t => t + (Rmax (- a) 0 + (Rmax (- b) 0 + Rmax (- c) 0))) q @ _);
     ring_paths.
 Qed.

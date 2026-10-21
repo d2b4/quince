@@ -16,9 +16,9 @@
     Layer: Probability.
     Dependencies: EtemadiNonneg, LebesgueExpectation, IndependentSimple,
     Independence, RandomVariable, ProbabilityMeasure; Measure
-    IndicatorReal, Integrable, MeasurableReal, Measure, Borel,
+    Integrable, MeasurableReal, Measure, Borel,
     MeasurableMap, SigmaAlgebra; Analysis LimitAlgebra, Sequences;
-    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs;
+    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs, MinMax, Parts;
     Hierarchy Operations, Notations, Orders, Monoid, Ring, OrderedRing,
     HPropLattice, Subsets, RangeSum; HoTT Basics, Types,
     Truncations.Core, ExcludedMiddle, Spaces.Nat.Core.
@@ -28,11 +28,11 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring OrderedRing
   HPropLattice Subsets RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax Parts.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal
-  Integrable IndicatorReal.
+  Integrable.
 From Quince.Probability Require Import ProbabilityMeasure RandomVariable Independence
   IndependentSimple LebesgueExpectation NullEvents EtemadiNonneg.
 
@@ -46,55 +46,14 @@ Section Parts.
 
   (** * 1. Positive and negative parts *)
 
-  Definition pos_part (y : R) : R := y * rind (level_gt idmap 0) y.
-
-  Example pos_part_at (y : R) : pos_part y = y * rind (level_gt idmap 0) y := idpath.
-
-  Definition neg_part (y : R) : R := pos_part (- y).
-
-  Example neg_part_at (y : R) : neg_part y = - y * rind (level_gt idmap 0) (- y) := idpath.
-
-  Lemma pos_part_gt (y : R) (h : 0 < y) : pos_part y = y.
-  Proof. unfold pos_part. rewrite (rind_in _ y h). ring_paths. Qed.
-
-  Lemma pos_part_le (y : R) (h : y ≤ 0) : pos_part y = 0.
-  Proof. unfold pos_part. rewrite (rind_out _ y (fun l => Rlt_not_le _ _ l h)). ring_paths. Qed.
+  (** [Reals/Parts]' parts are measurable maps of the reals. *)
 
   #[export] Instance measurable_pos_part : IsMeasurableMap pos_part
-    := @measurable_real_mult _ _ R _ _ idmap (rind (level_gt idmap 0)) _
-         (measurable_rind _ (measurable_real_gt idmap 0)).
+    := measurable_real_max (X := R) idmap (fun _ => 0).
 
   #[export] Instance measurable_neg_part : IsMeasurableMap neg_part
     := @measurable_compose _ _ _ _ _ _ (fun y => - y) pos_part
          (measurable_real_opp (X := R) idmap) measurable_pos_part.
-
-  Lemma pos_part_nonneg (y : R) : 0 ≤ pos_part y.
-  Proof.
-    destruct (Rle_lt_dec y 0) as [l | l].
-    - rewrite (pos_part_le y l). exact (Rle_refl 0).
-    - rewrite (pos_part_gt y l). exact (Rlt_le_incl _ _ l).
-  Qed.
-
-  Lemma pos_part_abs (y : R) : Rabs (pos_part y) ≤ Rabs y.
-  Proof.
-    destruct (Rle_lt_dec y 0) as [l | l].
-    - rewrite (pos_part_le y l), Rabs_R0. exact (Rabs_pos y).
-    - rewrite (pos_part_gt y l). exact (Rle_refl _).
-  Qed.
-
-  Lemma neg_part_abs (y : R) : Rabs (neg_part y) ≤ Rabs y.
-  Proof. unfold neg_part. rewrite <- (Rabs_Ropp y). exact (pos_part_abs (- y)). Qed.
-
-  Lemma parts (y : R) : pos_part y = y + neg_part y.
-  Proof.
-    unfold neg_part. destruct (Rle_lt_dec y 0) as [l | l].
-    - rewrite (pos_part_le y l). destruct (Rle_lt_dec (- y) 0) as [l' | l'].
-      + rewrite (pos_part_le _ l'). assert (z : y = 0) by (apply Rle_antisym; [exact l | linarith]).
-        rewrite z. ring_paths.
-      + rewrite (pos_part_gt _ l'). ring_paths.
-    - rewrite (pos_part_gt y l). assert (l' : - y ≤ 0) by linarith.
-      rewrite (pos_part_le _ l'). ring_paths.
-  Qed.
 
 End Parts.
 
@@ -146,14 +105,14 @@ Section Etemadi.
       assert (e : sum_range (fun k => pos_part (f k x)) (S n)
                   = sum_range (fun k => f k x) (S n) + sum_range (fun k => neg_part (f k x)) (S n))
         by exact (fold_range_ext _ _ _ (fun k => f k x + neg_part (f k x)) _
-                    (fun k _ => parts (f k x)) @ fold_range_op _ _ _).
+                    (fun k _ => pos_part_neg_part (f k x)) @ fold_range_op _ _ _).
       rewrite e.
       ring_paths.
     - pose proof (fun k => @measurable_compose _ _ _ _ _ _ (f k) neg_part (hm k) _) as mh.
       pose proof (mh 0%nat).
       pose proof (integrable_dominated (pmeasure P) (fun x => neg_part (f 0%nat x)) (f 0%nat)
                     (fun x => neg_part_abs (f 0%nat x))).
-      rewrite (expectation_ext P _ _ (fun x => parts (f 0%nat x))).
+      rewrite (expectation_ext P _ _ (fun x => pos_part_neg_part (f 0%nat x))).
       rewrite (expectation_plus P (f 0%nat) (fun x => neg_part (f 0%nat x))).
       ring_paths.
   Qed.
