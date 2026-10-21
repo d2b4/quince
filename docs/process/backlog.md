@@ -180,3 +180,14 @@ maintain status columns.
   also destructs elements of a free module or a quotient (both are
   truncations), so revert them, or the quotient induction after it,
   before stripping a `merely` hypothesis.
+- 2026-10-20: two planning notes for section 17's universe row ("Glue
+  types and a univalent universe"), kept until it is split into
+  sub-nodes (owner request). Licata, Orton, Pitts and Spitters show
+  that a universe of fibrations cannot be built in the internal
+  language of the presheaf topos alone; it needs a step about global
+  elements. So the universe row builds the universe on presheaves
+  directly, as Hofmann and Streicher's lifting does, rather than from
+  Orton and Pitts's axioms. And in the Coq-HoTT foundation the type of
+  small sets is a groupoid, not a set, so the lifted universe is not
+  directly a presheaf of sets; the universe row's first sub-node
+  decides how to handle this, and records the choice.
