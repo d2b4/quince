@@ -529,3 +529,18 @@ in `29db512`. IDs are stable ([reviewing.md](process/reviewing.md)).
    Fix: cut the two rows to their sources and files, moving any fact
    not already in a file header there. (Linear arithmetic (d), the
    third row found, was cut by the library-wide row cleanup `bf371e3`.)
+
+Found by the second section 3 review (2026-10-20).
+
+- **S3-3. Section 3's first six rows name none of their files.** The
+   rows from preorders to sharp and maximal elements cite only UniMath
+   modules, and 42 of the 58 files of `theories/OrderTheory/` (for
+   example `DirectedSets`, `DCPOs`' constructions `ProductDCPO`,
+   `SumDCPO`, `ExponentialDCPO`, `WayBelow`, `ScottTopology`,
+   `LeastFixpoint`, `MaximalElements`) appear in no row, against this
+   map's rule that a Sources cell names the Quince files a node landed
+   in. Fixing it lets planning and reviews find a subject's files from
+   the map, and lets a check compare rows with `theories/`. Builds on
+   it: nothing in `theories/`; every later section 3 review. Fix: name
+   each file in the row of its node, splitting a row into lettered
+   sub-rows where the 500-character limit needs it.
