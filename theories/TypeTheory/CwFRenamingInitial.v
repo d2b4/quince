@@ -20,11 +20,10 @@
 
     Contents:
     1. The morphism from the renamings
-    2. Transport of terms and substitutions along paths of contexts
-    3. Uniqueness
+    2. Uniqueness
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFMorphism, CwFRenaming, UnitypedTuples,
+    Dependencies: CwF, CwFMorphism, CwFTransport, CwFRenaming, UnitypedTuples,
     CwFWeaken, NaturalModelCwF, SyntaxMonad; Categories Category,
     Functor, Elements; HoTT Basics, Types, Spaces.Finite.Fin.
 
@@ -33,7 +32,7 @@
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Categories Require Import Category Functor Elements.
-From Quince.TypeTheory Require Import CwF CwFMorphism CwFRenaming UnitypedTuples CwFWeaken
+From Quince.TypeTheory Require Import CwF CwFMorphism CwFTransport CwFRenaming UnitypedTuples CwFWeaken
   NaturalModelCwF SyntaxMonad.
 
 Section Initial.
@@ -78,80 +77,21 @@ Section Initial.
     exact (utuple_uvar M n _ i)^.
   Qed.
 
-  Lemma total_transport_fwd {Δ : C} {B B' : Ty Δ} (e : B = B') (b : Tm (Δ; B))
-    : ((B'; transport (fun B'' => Tm (Δ; B'')) e b) : TT Δ) = (B; b).
-  Proof. destruct e. reflexivity. Qed.
-
-  (** Two elements of [cwf_ext_data] are equal when their substitutions
-      are and their terms are, with their types. *)
-  Lemma path_cwf_ext_data {Γ X : C} {A : Ty Γ} (x y : cwf_ext_data M Γ A X) (e : x.1 = y.1)
-    (f : ((ty_subst Ty x.1 A; x.2) : TT X) = (ty_subst Ty y.1 A; y.2))
-    : x = y.
-  Proof.
-    destruct x as [s a], y as [s' a']; cbn in *. destruct e. apply ap.
-    exact (total_path_transport M idpath a a' f).
-  Qed.
-
   Definition renaming_mor : CwFMor renaming_cwf M.
   Proof.
     snapply (@Build_CwFMor _ _ _ renaming_cwf M renaming_functor (fun n A => uty M (uctx M n))
                (fun n m s A => path_contr _ _) renaming_mor_tm renaming_mor_tm_subst idpath
                (fun n A => idpath)).
-    intros n A. cbn. apply path_cwf_ext_data; cbn.
+    intros n A. cbn. apply (path_cwf_ext_data M); cbn.
     - exact (up_utuple M n)^.
-    - exact (total_transport_fwd _ _ @ ucast_total M _ _).
+    - exact (total_transport_fwd M _ _ @ ucast_total M _ _).
   Defined. (* data: the morphism's maps are computed with *)
 
   Example renaming_mor_ext (n : nat)
     : cm_fun renaming_mor (cwf_ext renaming_cwf n tt) = cwf_ext M (uctx M n) (uty M _)
     := idpath.
 
-  (** * 2. Transport of terms and substitutions along paths of contexts *)
-
-  (** A substitution carried along paths of its source and target. *)
-  Definition hom_transport {X X' Y Y' : C} (e : X = X') (f : Y = Y') (h : hom X Y) : hom X' Y'
-    := transport (fun Y'' => hom X' Y'') f (transport (fun X'' => hom X'' Y) e h).
-
-  Example hom_transport_idpath {X Y : C} (h : hom X Y) : hom_transport idpath idpath h = h
-    := idpath.
-
-  Lemma sub_transport {X X' Y Y' : C} (e : X = X') (f : Y = Y') (h : hom X Y) (z : TT Y)
-    : transport TT e (sub h z) = sub (hom_transport e f h) (transport TT f z).
-  Proof. destruct e, f. reflexivity. Qed.
-
-  (** [Γ.A = Γ'.A'] along [Γ = Γ'], the types being unique. *)
-  Definition ext_path {Γ Γ' : C} (e : Γ = Γ') (A : Ty Γ) (A' : Ty Γ')
-    : cwf_ext M Γ A = cwf_ext M Γ' A'.
-  Proof.
-    destruct e. exact (ap (cwf_ext M Γ) (path_contr A A')).
-  Defined. (* computes: [ext_path_p] and [ext_path_q] reduce it at [idpath] *)
-
-  Lemma ext_path_p {Γ Γ' X : C} (e : Γ = Γ') (A : Ty Γ) (A' : Ty Γ') (f : X = cwf_ext M Γ A)
-    (h : hom X Γ) (hp : transport (fun X' => hom X' Γ) f h = cwf_p M Γ A)
-    : hom_transport (f @ ext_path e A A') e h = cwf_p M Γ' A'.
-  Proof.
-    destruct e. revert X f h hp. snapply paths_ind_r. cbn. intros h hp.
-    unfold hom_transport. rewrite concat_1p. destruct hp^.
-    generalize (path_contr A A'). intros []. reflexivity.
-  Qed.
-
-  Lemma ext_path_q {Γ Γ' X : C} (e : Γ = Γ') (A : Ty Γ) (A' : Ty Γ') (f : X = cwf_ext M Γ A)
-    (z : TT X) (hq : transport TT f z = cwf_total_el M Γ A)
-    : transport TT (f @ ext_path e A A') z = cwf_total_el M Γ' A'.
-  Proof.
-    refine (transport_pp TT _ _ z @ ap (transport TT _) hq @ _).
-    destruct e. cbn. generalize (path_contr A A'). intros []. reflexivity.
-  Qed.
-
-  (** The two components of an element of [cwf_ext_data] carried along a path. *)
-  Lemma transport_cwf_ext_data {Γ X X' : C} {A : Ty Γ} (e : X = X') (x : cwf_ext_data M Γ A X)
-    : (transport (cwf_ext_data M Γ A) e x).1 = transport (fun Y => hom Y Γ) e x.1
-      /\ ((ty_subst Ty (transport (cwf_ext_data M Γ A) e x).1 A;
-           (transport (cwf_ext_data M Γ A) e x).2) : TT X')
-         = transport TT e (ty_subst Ty x.1 A; x.2).
-  Proof. destruct e. split; reflexivity. Qed.
-
-  (** * 3. Uniqueness *)
+  (** * 2. Uniqueness *)
 
   Section Unique.
 
@@ -164,14 +104,14 @@ Section Initial.
       : sub (fmor (cm_fun G) s) (cm_var n i) = cm_var m (s i).
     Proof.
       refine (ap (fun t => (_; t) : TT _) (cm_tm_subst G s tt i)^ @ _).
-      exact (total_transport_fwd _ _).
+      exact (total_transport_fwd M _ _).
     Qed.
 
     (** [G n = sⁿ(1)]. *)
     Fixpoint cm_ctx_path (n : nat) : cm_fun G n = uctx M n
       := match n with
          | O => cm_empty G
-         | S n => cm_ext G n tt @ ext_path (cm_ctx_path n) (cm_ty G tt) (uty M _)
+         | S n => cm_ext G n tt @ ext_path M (cm_ctx_path n) (cm_ty G tt) (uty M _) (path_contr _ _)
          end.
 
     (** [(G p, G q)], the pair [cm_ext_pq] carries to [(p, q)]. *)
@@ -186,17 +126,17 @@ Section Initial.
       : hom_transport (cm_ctx_path (S n)) (cm_ctx_path n) (fmor (cm_fun G) (cwf_p renaming_cwf n tt))
         = up M n.
     Proof.
-      apply ext_path_p.
-      exact ((fst (transport_cwf_ext_data (cm_ext G n tt) (cm_pq n)))^ @ ap pr1 (cm_ext_pq G n tt)).
+      apply (ext_path_p M).
+      exact ((fst (transport_cwf_ext_data M (cm_ext G n tt) (cm_pq n)))^ @ ap pr1 (cm_ext_pq G n tt)).
     Qed.
 
     Lemma cm_q_path (n : nat)
       : transport TT (cm_ctx_path (S n)) (cm_var (S n) fin_last) = uvar M (S n) fin_last.
     Proof.
-      apply ext_path_q.
-      refine (ap (transport TT _) (total_transport_fwd (cm_ty_subst G (cwf_p renaming_cwf n tt) tt) _)^
+      apply (ext_path_q M).
+      refine (ap (transport TT _) (total_transport_fwd M (cm_ty_subst G (cwf_p renaming_cwf n tt) tt) _)^
                 @ _).
-      refine ((snd (transport_cwf_ext_data (cm_ext G n tt) (cm_pq n)))^ @ _).
+      refine ((snd (transport_cwf_ext_data M (cm_ext G n tt) (cm_pq n)))^ @ _).
       exact (ap (fun x : cwf_ext_data M (cm_fun G n) (cm_ty G tt) _ =>
                    (ty_subst Ty x.1 (cm_ty G tt); x.2) : TT _) (cm_ext_pq G n tt)).
     Qed.
@@ -209,7 +149,7 @@ Section Initial.
       - destruct i.
       - destruct i as [i | []].
         + refine (ap (transport TT _) (cm_var_subst (cwf_p renaming_cwf n tt) i)^ @ _).
-          refine (sub_transport _ (cm_ctx_path n) _ _ @ _).
+          refine (sub_transport M _ (cm_ctx_path n) _ _ @ _).
           exact (ap011 sub (cm_p_path n) (IH i)).
         + exact (cm_q_path n).
     Qed.
@@ -219,7 +159,7 @@ Section Initial.
       : hom_transport (cm_ctx_path n) (cm_ctx_path m) (fmor (cm_fun G) ρ) = renaming_tuple ρ.
     Proof.
       apply utuple_unique. intro i.
-      refine (ap (sub _) (cm_var_unique m i)^ @ (sub_transport _ _ _ _)^ @ _).
+      refine (ap (sub _) (cm_var_unique m i)^ @ (sub_transport M _ _ _ _)^ @ _).
       exact (ap (transport TT _) (cm_var_subst ρ i) @ cm_var_unique n (ρ i)).
     Qed.
 

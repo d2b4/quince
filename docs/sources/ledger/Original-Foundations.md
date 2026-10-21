@@ -159,7 +159,12 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFFamiliesMorphism.v` | original over `CwFMorphism` and `CwFFamiliesUniverse` [120] |
 | `theories/TypeTheory/CwFRenaming.v` | original over `CwF` and `SyntaxMonad` [121] |
 | `theories/TypeTheory/UnitypedTuples.v` | original over `CwFRenaming` and `CwFWeaken` [122] |
-| `theories/TypeTheory/CwFRenamingInitial.v` | original over `CwFMorphism` and `UnitypedTuples` [123] |
+| `theories/TypeTheory/CwFRenamingInitial.v` | original over `CwFMorphism`, `CwFTransport` and `UnitypedTuples` [123] |
+| `theories/TypeTheory/CwFTransport.v` | original over `CwFMorphism` and `CwFWeaken` [124] |
+| `theories/TypeTheory/SimplyTyped.v` | original over `CwF` and `CwFRenaming` [125] |
+| `theories/TypeTheory/FreeSCwF.v` | original over `SimplyTyped` [126] |
+| `theories/TypeTheory/SimplyTypedTuples.v` | original over `FreeSCwF` and `CwFTransport` [127] |
+| `theories/TypeTheory/FreeSCwFInitial.v` | original over `CwFMorphism` and `SimplyTypedTuples` [128] |
 
 Notes:
 
@@ -286,3 +291,8 @@ Notes:
 121. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Definition 5, pages 10-11: a ucwf stated as a cwf whose types are contractible; Construction 2 of Proposition 1, page 12: the renamings the opposite of `SyntaxMonad`'s scopes, terms the variables; 2026-10-21)
 122. (the same, section 3.1, pages 11-12: the contexts sⁿ(0), the tuples ⟨a_1, ..., a_n⟩, the projections π^m_i and π^m_i[⟨a_1, ..., a_m⟩] = a_i; terms read with their types; 2026-10-21)
 123. (the same, Proposition 1, page 12: existence of the strict morphism, and uniqueness on contexts, terms and substitutions along paths of contexts in place of the contractibility of the type of morphisms; 2026-10-21)
+124. (no statement from a source: carrying types, terms and substitutions along paths of contexts, for the uniqueness halves of [123] and [128]; moved out of `CwFRenamingInitial` 2026-10-21)
+125. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, section 4.1 and Definition 9, page 17: a simply typed cwf one whose presheaf of types is constant, stated as the substitution of closed types along the empty substitution being an equivalence; 2026-10-21)
+126. (the same, the second construction in the proof of Proposition 4, page 18: contexts lists of base types, substitutions tuples of typed variables, var(i)[(a_1, ..., a_n)] = a_i; lists grow at the head; 2026-10-21)
+127. (the same, section 4.1, pages 17-18, with the tuples and projections of section 3.1, pages 11-12, at closed types interpreting the base types; 2026-10-21)
+128. (the same, Proposition 4, page 18: the strict morphism from the free one preserving the interpretation, and uniqueness on types, contexts, terms and substitutions along paths of contexts; the target need not be simply typed; 2026-10-21)
