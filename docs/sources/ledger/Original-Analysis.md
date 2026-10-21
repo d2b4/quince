@@ -99,6 +99,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/RobbinsSiegmundPath.v` | original over `Analysis/MonotoneConvergence` and `LimitOrder` [45] |
 | `theories/Analysis/LimitFiniteSum.v` | original over `Analysis/FunctionLimits`, `Derivatives` and `LimitAlgebra` [46] |
 | `theories/Analysis/GradientProduct.v` | original over `Analysis/Gradient` and section 5's `Derivatives` [47] |
+| `theories/Analysis/MonotoneSubsequence.v` | original over `Analysis/MonotoneConvergence` and `Combinatorics/BoundedSearch`, under `ExcludedMiddle` [48] |
+| `theories/Analysis/BolzanoWeierstrass.v` | original over `Analysis/MonotoneSubsequence`, `MonotoneConvergence` and `LimitAlgebra`, under `ExcludedMiddle` [49] |
 
 Notes:
 
@@ -149,3 +151,5 @@ Notes:
 45. (an increasing bounded sequence converges; for non-negative `v`, `z`, `c` with `Σ c` bounded, `Σ_{k<t} c k - v t - Σ_{k<t} z k` convergent gives `v` convergent and `Σ z` finite; a non-negative convergent `y` with bounded `Σ a y` for `Σ a` divergent tends to 0; Robbins and Siegmund (1971) for the argument)
 46. (limits and derivatives of sums over a list, over `Fin n` and over a finite type, any instance of `(R, +, 0)`; a squeeze to zero; 2026-10-20; the limit of a sum over a list of converging sequences, 2026-10-20; nothing copied)
 47. (pointwise equal maps and equal gradients transported; the coordinate map's gradient the basis vector, from `grad_dot`; the square's gradient `2 f(x) ∇f(x)` from `grad_compose` with `derivable_pt_lim_mult`; Leibniz's rule by polarisation, `f g = ((f + g)² - f² - g²) / 2`; the gradient of a finite sum by induction with `grad_plus`; 2026-10-20; Spivak, *Calculus on Manifolds*, chapter 2, for the statements)
+48. (strictly increasing indices and their composition; peaks; every real sequence has a monotone subsequence, following Lebl, *Basic Analysis I*, version 6.3, Exercise 2.3.10 (a), page 81; 2026-10-21; nothing copied)
+49. (a subsequence of a convergent sequence converges to its limit; Bolzano–Weierstrass, Lebl, Theorem 2.3.8, page 78, proved through monotone subsequences rather than Lebl's bisection; coordinatewise on `fvec n`; 2026-10-21; nothing copied)
