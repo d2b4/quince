@@ -5,7 +5,8 @@
     is a homomorphism from the integers; it is the only one sending [1]
     to [g], the integers being free on one generator. In an abelian
     group [(g h) ^ z = g ^ z h ^ z]; a sum of [n] copies of [a] is
-    [a ^ n], and homomorphisms preserve finite sums.
+    [a ^ n], by [FiniteSum]'s [sum_fin_const_npow] since at a natural
+    number the power is [npow], and homomorphisms preserve finite sums.
 
     Re-proved from Coq-HoTT Algebra.AbGroups.Z ([grp_pow_homo]),
     Algebra.Groups.Group ([grp_pow], [grp_pow_add]) and
@@ -18,17 +19,17 @@
     3. Powers in an abelian group; finite sums
 
     Layer: Algebra.
-    Dependencies: GroupHom, AbHom; Numbers Int; Combinatorics ListSum;
-    Hierarchy Operations, Notations, Monoid; HoTT Basics, Types,
+    Dependencies: GroupHom, AbHom; Numbers Int; Combinatorics ListSum,
+    FiniteSum; Hierarchy Operations, Notations, Monoid, Power; HoTT Basics, Types,
     Spaces.Nat, Spaces.Int, Spaces.Finite.Fin.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Int Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Monoid.
+From Quince.Hierarchy Require Import Operations Notations Monoid Power.
 From Quince.Numbers Require Import Int.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Algebra Require Import GroupHom AbHom.
 
 (** * 1. Powers and their addition law *)
@@ -71,6 +72,14 @@ Section Power.
   Lemma pow_pred (g : A) (z : Int) : pow g (int_pred z) = op (inv g) (pow g z).
   Proof. exact (int_iter_pred_l (op g) z e). Qed.
 
+  (** At a natural number the power is [Hierarchy/Power]'s [npow]. *)
+  Lemma pow_nat (g : A) (n : nat) : pow g n = @npow A op e g n.
+  Proof.
+    induction n as [| n IH].
+    - reflexivity.
+    - rewrite <- int_nat_succ, pow_succ, IH. reflexivity.
+  Qed.
+
   (** * 2. The universal property of the integers *)
 
   Theorem pow_unique (g : A) (h : Int -> A) `{!IsGroupHom (A := Int) plus op h} (h1 : h 1%int = g)
@@ -105,13 +114,11 @@ Section Abelian.
   #[local] Instance plus_ab_power : Plus A := op.
   #[local] Instance zero_ab_power : Zero A := e.
 
-  Lemma sum_fin_const (n : nat) (a : A) : sum_fin n (fun _ => a) = pow a n.
-  Proof.
-    induction n as [| n IH].
-    - reflexivity.
-    - change (op (sum_fin n (fun _ => a)) a = pow a n.+1%nat). rewrite IH, <- int_nat_succ, pow_succ.
-      exact (abgroup_comm _ _).
-  Qed.
+  #[local] Instance iscommutativemonoid_ab_power : IsCommutativeMonoid (A := A) plus zero
+    := iscommutativemonoid_isabgroup.
+
+  Lemma sum_fin_const_pow (n : nat) (a : A) : sum_fin n (fun _ => a) = pow a n.
+  Proof. exact (sum_fin_const_npow n a @ (pow_nat a n)^). Qed.
 
   Context {B : Type} {opB : B -> B -> B} {eB : B} {invB : B -> B} `{!IsAbGroup opB eB invB}.
 

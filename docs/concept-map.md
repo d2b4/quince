@@ -507,21 +507,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 Found by the second section 4 review (2026-10-20).
 
-- **S4-4. The sum of a constant over `Fin n` is proved five times.**
-  `Probability/FiniteSpace`'s `sum_fin_const` and `Topology/Hilbert`'s
-  `sum_fin_const_R` are the same statement over `R` (`INR n * c`);
-  `Combinatorics/Counting`'s `sum_fin_const_nat` (over `nat`),
-  `Algebra/IntPower`'s `sum_fin_const` (a group, the integer power) and
-  `Algebra/FiniteAbelianPower`'s `sum_fin_const_npow` (an abelian
-  group, `npow`) are carrier-specific cases. `Combinatorics/FiniteSum`
-  and `FiniteSumRing` state no constant law, though
-  `Hierarchy/RangeSum` has `sum_range_const` for semirings. Fixing it
-  gives every later finite-sum file one lemma to cite. Builds on it:
-  three call sites (`FiniteAbelianPower`, `FiniteSpace`'s uniform
-  space, `Hilbert`). Fix: one monoid law (`npow` of the constant) in
-  `Combinatorics/ListSum` or `FiniteSum`, and one ring law
-  (`of_nat n * c`, with `fsum_const` over `fcard`) in `FiniteSumRing`;
-  the five become instances or are deleted.
 - **S4-5. `Probability/FiniteSpace` restates two ring laws reversed.**
   Its `sum_fin_scal` and `fsum_scal` are `FiniteSumRing`'s
   `sum_fin_mult_l` and `fsum_mult_l` read right to left, left as

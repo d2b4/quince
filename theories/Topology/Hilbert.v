@@ -90,13 +90,6 @@ Section Rn.
 
   (** * 4. [R]ⁿ is complete *)
 
-  Lemma sum_fin_const_R (k : nat) (c : R) : sum_fin k (fun _ => c) = INR k * c.
-  Proof.
-    induction k as [| k IH].
-    - change (0 = 0 * c :> R). ring_paths.
-    - refine (ap (fun w => w + c) IH @ _). change (INR k * c + c = (1 + INR k) * c). ring_paths.
-  Qed.
-
   Lemma iscauchy_coord (u : nat -> fvec n) (c : IsCauchy (inner_dist dot) u) (i : Fin n)
     : IsCauchy Rdist (fun m => u m i).
   Proof.
@@ -119,7 +112,7 @@ Section Rn.
     refine (Rle_lt_trans _ _ _ (norm_le_sum_coord _) _).
     refine (Rle_lt_trans _ _ _ (sum_fin_le n _ (fun _ => e')
                                   (fun i => Rlt_le_incl _ _ (meet_fin_proj n _ m (h m hm) i))) _).
-    refine (Rlt_rewrite_l (sum_fin_const_R n e')^ _).
+    refine (Rlt_rewrite_l (sum_fin_const e' n @ ap (fun w => w * e') (INR_of_nat n)^)^ _).
     assert (q : INR n * e' = e - e').
     { unfold e'. pose proof (INR_S_pos n) as s. change (INR (S n)) with (1 + INR n) in *.
       field_lra. }

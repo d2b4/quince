@@ -2,7 +2,7 @@
     group is the unit. Enumerate the group as [Fin n]; translation by [x]
     is a permutation, so the product of all elements equals the product
     of their translates, which is [x ^ n] times the product of all
-    elements; cancel. This is the argument behind Euler's theorem; it
+    elements ([FiniteSum]'s [sum_fin_const_npow]); cancel. This is the argument behind Euler's theorem; it
     needs neither Lagrange's theorem nor Univalence.
 
     Original; the statement is Mathlib's [pow_card_eq_one] restricted to
@@ -10,7 +10,7 @@
     theorem (Ivory, 1806).
 
     Contents:
-    1. Products of constants
+    1. Translations
     2. The power of the order
 
     Layer: Algebra.
@@ -39,13 +39,7 @@ Section FiniteAbelian.
   Local Instance iscommutativemonoid_op : IsCommutativeMonoid (A := G) plus zero
     := iscommutativemonoid_isabgroup.
 
-  (** * 1. Products of constants *)
-
-  Lemma sum_fin_const_npow (n : nat) (x : G) : sum_fin n (fun _ => x) = npow x n.
-  Proof.
-    induction n as [| n IH]; [reflexivity |].
-    exact (ap (fun w => op w x) IH @ abgroup_comm (op := op) _ _).
-  Qed.
+  (** * 1. Translations *)
 
   (** Translation by [x], as a permutation with inverse translation by [x]. *)
   Definition translate_equiv (x : G) : G <~> G.

@@ -1,12 +1,15 @@
 (** The ring and order laws of finite sums. In a ring a constant factor
     comes out of a sum on either side, a sum of negatives is the negative
-    of the sum, and a difference of sums is the sum of the differences.
-    In an ordered ring sums are monotone, a sum of non-negative terms is
+    of the sum, a difference of sums is the sum of the differences, and
+    a sum of a constant is the constant times the number of terms
+    ([of_nat]; the commutative-monoid form, with [npow], is
+    [FiniteSum]'s [sum_fin_const_npow]). In an ordered ring sums are monotone, a sum of non-negative terms is
     non-negative, and bounds each of its terms. Each holds for [sum_fin]
     by induction on the length, and for [fsum] at an enumeration.
 
     Original; the statement shapes are Mathlib's [Finset.mul_sum],
     [Finset.sum_mul], [Finset.sum_neg_distrib], [Finset.sum_sub_distrib],
+    [Finset.sum_const],
     [Finset.sum_le_sum], [Finset.sum_nonneg] and
     [Finset.single_le_sum].
 
@@ -66,6 +69,14 @@ Section FiniteSumRing.
     : sum_fin n a - sum_fin n b = sum_fin n (fun i => a i - b i).
   Proof. exact (ap (plus _) (sum_fin_neg n b)^ @ (sum_fin_plus n a _)^). Qed.
 
+  Lemma sum_fin_const (c : A) (n : nat) : sum_fin n (fun _ => c) = of_nat n * c.
+  Proof.
+    induction n as [| n IH].
+    - exact (ring_mult_0_l c)^.
+    - refine (ap (fun w => w + c) IH @ _ @ (ring_distr_r _ _ _)^).
+      exact (abgroup_comm (op := plus) _ _ @ ap (fun w => w + _) (monoid_unit_l (op := mult) c)^).
+  Qed.
+
   (** * 2. Sums over a finite type *)
 
   Lemma fsum_mult_l {X : Type} `{Finite X} (c : A) (f : X -> A)
@@ -86,6 +97,12 @@ Section FiniteSumRing.
   Proof.
     pose proof (merely_equiv_fin X) as e. strip_truncations.
     exact (fsum_enum _ e _ @ sum_fin_neg _ _ @ ap neg (fsum_enum _ e f)^).
+  Qed.
+
+  Lemma fsum_const {X : Type} `{Finite X} (c : A) : fsum (fun _ : X => c) = of_nat (fcard X) * c.
+  Proof.
+    pose proof (merely_equiv_fin X) as e. strip_truncations.
+    exact (fsum_enum _ e _ @ sum_fin_const c _).
   Qed.
 
 End FiniteSumRing.

@@ -83,7 +83,6 @@ second_isomorphism the isomorphism theorems for groups (Algebra/*Isomorphism) an
 slice a slice category (Categories) and a section of a set in a product (Measure)
 step a backward-induction step (MDP) and a step function (Measure)
 step_bound steps of unrelated proofs (Analysis, Measure, MDP)
-sum_fin_const a constant finite sum as a power in a monoid (Algebra) and as a multiple of a real (Probability)
 tail_bound steps of unrelated proofs (Analysis, Measure, MDP)
 td_converges convergence of linear TD (MDP/LinearTDConverge) and of tabular TD (MDP/TemporalDifference)
 third_iso_map the isomorphism theorems for groups (Algebra/*Isomorphism) and for universal algebras (Algebra/UA*Iso)

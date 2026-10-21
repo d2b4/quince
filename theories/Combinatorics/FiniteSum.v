@@ -4,13 +4,15 @@
     the same value for any two, by FinSumPermute, so the kernel's
     [merely_rec_hset] turns the merely given enumeration into one sum
     [fsum f], with no choice. At any enumeration [X ≃ Fin n] the sum is
-    the [sum_fin] along it; hence the sum of zeros is zero, sums add
+    the [sum_fin] along it; hence the sum of zeros is zero, a sum of
+    [n] copies of [x] is [Hierarchy/Power]'s [npow x n] taken in the
+    monoid's operation, sums add
     termwise, [fsum] is extensional, a family vanishing away from one
     point sums to its value there, and a double sum may be taken in
     either order.
 
     Original; the statement shapes are Mathlib's [Finset.sum_equiv],
-    [Finset.sum_add_distrib] and [Finset.sum_comm].
+    [Finset.sum_const], [Finset.sum_add_distrib] and [Finset.sum_comm].
 
     Contents:
     1. The sum over a finite type
@@ -19,14 +21,14 @@
 
     Layer: Combinatorics.
     Dependencies: FinSumPermute, ListSum; Hierarchy Operations,
-    Notations, Monoid, RangeSum; HoTT Basics, Types, Truncations,
+    Notations, Monoid, Power, RangeSum; HoTT Basics, Types, Truncations,
     Spaces.Nat, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Truncations.Constant Spaces.Nat.Core
   Spaces.Finite.Fin Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations Monoid RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Monoid Power RangeSum.
 From Quince.Combinatorics Require Import ListSum FinSumPermute.
 Local Open Scope hierarchy_scope.
 
@@ -80,6 +82,13 @@ Section FiniteSum.
     induction n as [| n IH].
     - reflexivity.
     - exact (ap (fun w => w + 0) IH @ monoid_unit_l 0).
+  Qed.
+
+  Lemma sum_fin_const_npow (n : nat) (x : A) : sum_fin n (fun _ => x) = @npow A plus zero x n.
+  Proof.
+    induction n as [| n IH].
+    - reflexivity.
+    - exact (ap (fun w => w + x) IH @ commonoid_comm _ _).
   Qed.
 
   Lemma sum_fin_plus (n : nat) (f g : Fin n -> A)

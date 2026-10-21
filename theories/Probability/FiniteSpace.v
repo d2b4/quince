@@ -41,13 +41,6 @@ Lemma sum_fin_scal (n : nat) (c : R) (f : Fin n -> R)
   : sum_fin n (fun k => c * f k) = c * sum_fin n f.
 Proof. exact (sum_fin_mult_l c n f)^. Qed.
 
-Lemma sum_fin_const (n : nat) (c : R) : sum_fin n (fun _ => c) = INR n * c.
-Proof.
-  induction n as [| n IH].
-  - change (0 = 0 * c :> R). ring_paths.
-  - refine (ap (fun w => w + c) IH @ _). change (INR n * c + c = (1 + INR n) * c). ring_paths.
-Qed.
-
 Section RealSums.
 
   Context {X : Type} `{Finite X}.
@@ -138,8 +131,9 @@ Definition uniform_space (n : nat) : FinProbSpace.
 Proof.
   refine (Build_FinProbSpace (Fin (S n)) _ (fun _ => / INR (S n))
             (fun _ => Rlt_le_incl _ _ (Rinv_pos _ (INR_S_pos n))) _).
-  refine (fsum_fin _ _ @ sum_fin_const _ _ @ _).
-  pose proof (INR_S_pos n) as p. field_paths. exact (Rlt_Req_neq' _ p).
+  refine (fsum_const _ @ ap (fun w => w * _) (INR_of_nat _)^ @ _).
+  change (INR n.+1 / INR n.+1 = 1). pose proof (INR_S_pos n) as p. field_paths.
+  exact (Rlt_Req_neq' _ p).
 Defined. (* data: its value is computed with *)
 
 Example uniform_space_mass (n : nat) (k : Fin (S n)) : fp_mass (uniform_space n) k = / INR (S n)
