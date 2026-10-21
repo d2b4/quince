@@ -6,7 +6,12 @@ Coq-HoTT. The compiler flags are `-noinit -indices-matter`, set in
 nowhere else. Coq-HoTT's global settings (universe
 polymorphism, primitive projections, and the rest set by
 `HoTT.Basics.Settings`) apply to every file through `From HoTT Require
-Import Basics`; a file must not reset them.
+Import Basics`; a file must not reset them, with one exception: the
+files of a concrete number type and its ring or field registration set
+`Local Set Universe Minimization ToSet.` (Coq-HoTT unsets it), so that
+each declaration there is universe-free at `Set` (`Numbers/Int`,
+`IntRing`, `IntOrder`, `IntSign`) instead of fixing a universe of its
+own when the tactic registers it.
 
 **One namespace.** The logical root is `Quince`: the `rocq.theory`
 named `Quince` in `theories/dune`, with `(include_subdirs qualified)`.

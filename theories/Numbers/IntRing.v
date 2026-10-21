@@ -26,6 +26,7 @@ From Quince.Numbers Require Import Int.
 From Stdlib Require Import Setoid Morphisms.
 From Stdlib Require Import Ring_theory Ring InitialRing.
 Local Open Scope hierarchy_scope.
+Local Set Universe Minimization ToSet.
 
 (** * 1. The Prop-valued equality *)
 

@@ -21,6 +21,7 @@ From HoTT Require Import Basics Types Spaces.Int.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Numbers Require Import Int IntOrder.
 Local Open Scope hierarchy_scope.
+Local Set Universe Minimization ToSet.
 
 (** * 1. The tests *)
 

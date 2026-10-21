@@ -28,6 +28,7 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Spaces.In
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring OrderedRing.
 From Quince.Numbers Require Import Nat.
 Local Open Scope hierarchy_scope.
+Local Set Universe Minimization ToSet.
 
 (** * 1. Instances of the operation classes *)
 

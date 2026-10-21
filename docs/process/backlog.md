@@ -34,41 +34,26 @@ maintain status columns.
   on two instances of the universe-polymorphic `Cut` that do not unify
   at the universes of the predicates `lower` and `upper`: the bound's
   are `Set`, the field's a universe fixed by a ring or field
-  registration that `linarith` reaches. Three such universes pinned it
-  in turn (found by the owner's investigation, 2026-10-21):
-  `OfQ.FractionIdentities.u0`, `LinearForm.RingIdentities.u0` and
-  `RationalsTactic.1285`. The first two are gone (2026-10-21, the
-  identities proved by hand in polymorphic sections). Open, now failing
-  with "Cannot enforce Set = Quince.Numbers.RationalsTactic.1285":
-  `Add Ring Q_ring` and `Add Field Q_field` in `Numbers/RationalsTactic`
-  fix one instance of the polymorphic `Q`. Next (the owner's scope (a)):
-  `Q`, and probably `Frac` and `Int`, at `Set` with explicit universe
-  instances (`Definition Q@{} : Set := Quotient@{Set Set Set}
-  frac_eq@{Set Set Set Set Set Set}` compiles; the bare form fails, as
-  Coq-HoTT unsets minimisation to `Set`), working through the knock-on
-  errors from `RationalsOrderedField.v`'s `isorderedfield_Q`. Do it
-  before the constructive-reals rows (b) and (c), whose proofs use ring
-  and `linarith` over `Q` too. Tried for (a) on 2026-10-21, reverted
-  (no build): `Q@{} : Set` with explicit instances and the `Int` and
-  `Q` registrations at all-`Set` instances (`Int_ring_theory@{Set
-  Set}`; the instance lengths of `Q_ring_theory` and `Q_field_theory`
-  change with `Q`'s, 9 and 13 then) build through `RationalsTactic`;
-  then `isorderedfield_Q` fails (`lt_Q` at `Set` against `IntRing.186`)
-  and, past it, `CutsInv`'s section `Positive`: `Cut` has 38 universe
-  parameters, two of them `lt_Q`'s inside `cut_lower_rounded`, and
-  lemmas such as `lower_lt_upper` now fix those at `Set`, which a
-  section variable `x : Cut` cannot meet ("Cannot enforce Set =
-  CutsInv.903"). `Monomorphic` on `Q_leb`, `Q_ltb`, `le_Q`, `lt_Q`,
-  `Qeq` and the two theories moved the failure to `Q_field_theory`'s
-  proof, where `mult_Q`, `inv_Q` and `one_Q` meet at different
-  instances. `Record Cut@{}` with `HProp@{Set}` predicates needs every
-  universe in the record written (`iff`, `sig`, `prod`, `sum`,
-  `lt_Q`). So (a) is the whole tower: plan it as `Int`, then `Frac`
-  and `Q` with all their operations and order (`@{}` or `Monomorphic`,
-  as `R` is), then the registrations, then `Cut`, one batch each.
-  Tried earlier, without effect: making
-  `decide_prop` polymorphic in its result universe, `Local Unset
-  Universe Minimization ToSet` in `CutsComplete`, replacing `lub_cut`'s
+  registration that `linarith` reaches. `OfQ.FractionIdentities.u0`
+  and `LinearForm.RingIdentities.u0` are gone (2026-10-21, proved by
+  hand in polymorphic sections). Open, failing with "Cannot enforce
+  Set = Quince.Numbers.RationalsTactic.1285": `Add Ring Q_ring` and
+  `Add Field Q_field` in `Numbers/RationalsTactic` fix one instance of
+  the polymorphic `Q`. The owner's scope (a) puts the tower at `Set`:
+  (a1) `Int` landed 2026-10-21 with one line, `Local Set Universe
+  Minimization ToSet.`, in `Int`, `IntRing`, `IntOrder` and `IntSign`
+  (Coq-HoTT's `Basics/Settings` unsets it globally): every declaration
+  there is now `@{}` at `Set`, `Int_ring_theory@{}` included, and the
+  library built unchanged. Next (a2) the same line through `Frac`, `Q`
+  and the `Q` registrations, then (a3) `Cut`. An earlier attempt at (a)
+  by explicit instances (`Q@{} : Set`, `Int_ring_theory@{Set Set}`)
+  was reverted: `isorderedfield_Q` failed (`lt_Q` at `Set` against
+  `IntRing.186`), then `CutsInv`'s section `Positive` (`Cut` has 38
+  universe parameters; "Cannot enforce Set = CutsInv.903"); `Record
+  Cut@{}` with `HProp@{Set}` predicates needs every universe in the
+  record written. Tried earlier, without effect: making `decide_prop`
+  polymorphic in its result universe, `Local Unset Universe
+  Minimization ToSet` in `CutsComplete`, replacing `lub_cut`'s
   `linarith` by `Q_lt_plus_one`.
 - 2026-10-18: `Analysis/ExpModel.v` proves that the exponential series
   `exps` satisfies the four axioms of `Analysis/Exp` (`exp_series_model`).
@@ -325,9 +310,9 @@ maintain status columns.
   `Monomorphic Axiom`: polymorphic, each instance `R@{u}` was a
   different type, and only the fixed universe had kept them one (with
   it gone, `Analysis/PowerSeries` failed to unify `R@{PowerSeries.33}`
-  with `R_complete`'s `R@{Ring.1949}`). Still fixed: the registrations
-  for `Q` (`Numbers/RationalsTactic`) and `Int` (`IntRing`), and the
-  example section of `DecFieldTactic`, which nothing uses. Write no new
+  with `R_complete`'s `R@{Ring.1949}`). Still fixed: the registration
+  for `Q` (`Numbers/RationalsTactic`; `Int`'s is at `Set` since
+  2026-10-21), and the example section of `DecFieldTactic`, which nothing uses. Write no new
   generic `Add Ring` section; prove a generic identity by hand.
 - 2026-10-21: fixing `S13-6`, `rocq_start` by theorem and by position
   returned no goals in

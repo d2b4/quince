@@ -29,6 +29,7 @@ From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoi
   OrderedRing.
 From Quince.Numbers Require Import Nat Int.
 Local Open Scope hierarchy_scope.
+Local Set Universe Minimization ToSet.
 
 (** * 1. Non-negative integers and the orders *)
 
