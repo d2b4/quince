@@ -46,7 +46,7 @@ Section Subst.
   Definition ty_subst {Γ Δ : C} (s : hom Δ Γ) (A : Ty Γ) : Ty Δ := @fmor _ _ Ty Γ Δ s A.
 
   Lemma ty_subst_id {Γ : C} (A : Ty Γ) : ty_subst (cat_id Γ) A = A.
-  Proof. exact (ap10 (fmor_id Ty Γ) A). Qed.
+  Proof. exact (ap10 (fmor_id Ty Γ) A). Defined. (* computes: CwFWeaken's [⟨id, a⟩] transports along it *)
 
   Definition ty_subst_comp {Γ Δ Θ : C} (u : hom Θ Δ) (s : hom Δ Γ) (A : Ty Γ)
     : ty_subst (cat_comp u s) A = ty_subst u (ty_subst s A)
