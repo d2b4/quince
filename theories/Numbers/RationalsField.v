@@ -31,6 +31,7 @@ From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.
 From Quince.Hierarchy Require Import Operations Notations Orders Apartness Ring Field.
 From Quince.Numbers Require Import Int IntRing Rationals RationalsRing.
 Local Open Scope hierarchy_scope.
+Local Set Universe Minimization ToSet.
 
 (** * 1. Decidable paths *)
 

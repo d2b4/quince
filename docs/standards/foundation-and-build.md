@@ -10,8 +10,14 @@ Import Basics`; a file must not reset them, with one exception: the
 files of a concrete number type and its ring or field registration set
 `Local Set Universe Minimization ToSet.` (Coq-HoTT unsets it), so that
 each declaration there is universe-free at `Set` (`Numbers/Int`,
-`IntRing`, `IntOrder`, `IntSign`) instead of fixing a universe of its
-own when the tactic registers it.
+`IntRing`, `IntOrder`, `IntSign`, and `Rationals`, `RationalsRing`,
+`RationalsField`, `RationalsOrder`, `RationalsOrderedField`,
+`RationalsTactic` for `Q`) instead of fixing a universe of its own when
+the tactic registers it. Minimization does not lower a `Type` written
+in a declared type, so such a file writes `Type0` there (`int_pos`,
+`Frac`, `Q`), and registers its theory at `Set` explicitly where a
+universe survives in a body (`Add Ring Q_ring :
+Q_ring_theory@{Set Set Set}`).
 
 **One namespace.** The logical root is `Quince`: the `rocq.theory`
 named `Quince` in `theories/dune`, with `(include_subdirs qualified)`.

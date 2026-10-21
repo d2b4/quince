@@ -29,6 +29,7 @@ From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoi
 From Quince.Numbers Require Import Int IntOrder IntRing IntSign Rationals RationalsRing
   RationalsField RationalsOrder.
 Local Open Scope hierarchy_scope.
+Local Set Universe Minimization ToSet.
 
 (** * 1. The strict order *)
 

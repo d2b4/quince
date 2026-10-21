@@ -32,10 +32,11 @@ From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring.
 From Quince.Numbers Require Import Int IntRing.
 Local Open Scope hierarchy_scope.
+Local Set Universe Minimization ToSet.
 
 (** * 1. Fractions *)
 
-Record Frac := Build_Frac {
+Record Frac : Type0 := Build_Frac {
   frac_num : Int ;
   frac_den : Int ;
   frac_den_pos : int_pos frac_den }.
@@ -49,7 +50,7 @@ Definition frac_den_ne_zero (q : Frac) : frac_den q <> 0
 
 (** * 2. The equivalence *)
 
-Definition frac_eq (q r : Frac) : Type
+Definition frac_eq (q r : Frac) : Type0
   := frac_num q * frac_den r = frac_num r * frac_den q.
 
 (** Two integers are equal when their difference is a multiple of a
@@ -127,7 +128,7 @@ Qed.
 
 (** * 4. The rationals *)
 
-Definition Q : Type := Quotient frac_eq.
+Definition Q : Type0 := Quotient frac_eq.
 
 Global Instance ishset_Q : IsHSet Q := ishset_quotient frac_eq.
 

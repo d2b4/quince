@@ -44,8 +44,16 @@ maintain status columns.
   Minimization ToSet.`, in `Int`, `IntRing`, `IntOrder` and `IntSign`
   (Coq-HoTT's `Basics/Settings` unsets it globally): every declaration
   there is now `@{}` at `Set`, `Int_ring_theory@{}` included, and the
-  library built unchanged. Next (a2) the same line through `Frac`, `Q`
-  and the `Q` registrations, then (a3) `Cut`. An earlier attempt at (a)
+  library built unchanged. (a2) `Q` the same day: the line in the six
+  `Rationals` files, `Type0` written for `int_pos`, `int_nonneg`,
+  `Frac`, `frac_eq` and `Q` (minimization does not lower a `Type`
+  written in a declared type), and `Q_ring_theory@{Set Set Set}`,
+  `Q_field_theory@{Set Set Set}` registered (`Q_eqb`, `Q_cmp` and so
+  `Qeq`, `lt_Q` keep three body universes from `transitivity` and
+  `Quotient_rec2`, with `Set` a valid instance). With them
+  `IsCompleteField Cut` builds from `isarchimedeanfield_cut` and
+  `cut_completeness` with `Cut` unchanged. Next (a3): `Build_RealsModel`
+  in `Numbers/CutsModel`. An earlier attempt at (a)
   by explicit instances (`Q@{} : Set`, `Int_ring_theory@{Set Set}`)
   was reverted: `isorderedfield_Q` failed (`lt_Q` at `Set` against
   `IntRing.186`), then `CutsInv`'s section `Positive` (`Cut` has 38
@@ -310,9 +318,7 @@ maintain status columns.
   `Monomorphic Axiom`: polymorphic, each instance `R@{u}` was a
   different type, and only the fixed universe had kept them one (with
   it gone, `Analysis/PowerSeries` failed to unify `R@{PowerSeries.33}`
-  with `R_complete`'s `R@{Ring.1949}`). Still fixed: the registration
-  for `Q` (`Numbers/RationalsTactic`; `Int`'s is at `Set` since
-  2026-10-21), and the example section of `DecFieldTactic`, which nothing uses. Write no new
+  with `R_complete`'s `R@{Ring.1949}`). Still fixed: the example section of `DecFieldTactic`, which nothing uses. Write no new
   generic `Add Ring` section; prove a generic identity by hand.
 - 2026-10-21: fixing `S13-6`, `rocq_start` by theorem and by position
   returned no goals in

@@ -27,6 +27,7 @@ From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
 From Quince.Numbers Require Import Int IntRing Rationals.
 Local Open Scope hierarchy_scope.
+Local Set Universe Minimization ToSet.
 
 (** A law on classes is a path between classes, which [qglue] turns
     into a cross-multiplication identity over the integers. *)

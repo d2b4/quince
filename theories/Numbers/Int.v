@@ -92,7 +92,7 @@ Qed.
 
 (** * 4. Signs, products, and the integral domain *)
 
-Definition int_pos (x : Int) : Type := match x with posS _ => Unit | _ => Empty end.
+Definition int_pos (x : Int) : Type0 := match x with posS _ => Unit | _ => Empty end.
 
 Global Instance ishprop_int_pos (x : Int) : IsHProp (int_pos x).
 Proof. destruct x; exact _. Qed.

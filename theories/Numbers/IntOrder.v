@@ -33,7 +33,7 @@ Local Set Universe Minimization ToSet.
 
 (** * 1. Non-negative integers and the orders *)
 
-Definition int_nonneg (x : Int) : Type := match x with negS _ => Empty | _ => Unit end.
+Definition int_nonneg (x : Int) : Type0 := match x with negS _ => Empty | _ => Unit end.
 
 Global Instance ishprop_int_nonneg (x : Int) : IsHProp (int_nonneg x).
 Proof. destruct x; exact _. Qed.

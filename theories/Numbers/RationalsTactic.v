@@ -30,6 +30,7 @@ From Quince.Numbers Require Import Rationals RationalsRing RationalsField Ration
 From Stdlib Require Import Setoid Morphisms.
 From Stdlib Require Import Ring_theory Field_theory Ring Field.
 Local Open Scope hierarchy_scope.
+Local Set Universe Minimization ToSet.
 
 (** * 1. The Prop-valued equality and its bridges *)
 
@@ -101,7 +102,7 @@ Proof.
   - exact (Q_plus_neg_r _).
 Qed.
 
-Add Ring Q_ring : Q_ring_theory.
+Add Ring Q_ring : Q_ring_theory@{Set Set Set}.
 
 Lemma Q_field_theory
   : field_theory 0 1 plus mult (fun x y => plus x (neg y)) neg (fun x y => mult x (inv y)) inv Qeq.
@@ -114,7 +115,7 @@ Proof.
     intro p. exact (match H (paths_Qeq _ _ p) with end).
 Qed.
 
-Add Field Q_field : Q_field_theory.
+Add Field Q_field : Q_field_theory@{Set Set Set}.
 
 Ltac q_ring := apply Qeq_paths; ring.
 Ltac q_field := apply Qeq_paths; field.

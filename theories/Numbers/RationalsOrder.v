@@ -31,6 +31,7 @@ From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Ord
 From Quince.Numbers Require Import Int IntOrder IntRing IntSign Rationals RationalsRing
   RationalsField.
 Local Open Scope hierarchy_scope.
+Local Set Universe Minimization ToSet.
 
 (** * 1. Comparison tests on fractions *)
 
