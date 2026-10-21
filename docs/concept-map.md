@@ -586,18 +586,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 Found by the second section 12 review (2026-10-21).
 
-- **S12-5. The bound of a continuous real function on a compact set is
-  proved twice.** `Topology/RealContinuous`'s `continuous_bounded` (on
-  a compact metric space) and `CompactInterval`'s
-  `continuous_bounded_interval` (on `[a, b]`) are each
-  `MetricCompact.compact_bounded` applied to `Compact.compact_image`.
-  The interval one also restates section 5's
-  `ExtremeValue.continuity_ab_bound` with stronger hypotheses
-  (continuity everywhere, `Funext`), and nothing uses it. Fix: state
-  once in `MetricCompact` that a real function continuous on a metric
-  space is bounded on each compact subset, derive `continuous_bounded`
-  from it, and derive or drop the interval corollary. Builds on it:
-  `Probability/StoneWeierstrass`, which uses `continuous_bounded`.
 - **S12-6. Three proofs are far over the fifteen-tactic guideline.**
   `Topology/LaxMilgram`'s `lax_milgram` (about fifty tactics in three
   steps: choosing the constants with `k < 1`, the contraction estimate

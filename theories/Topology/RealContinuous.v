@@ -7,7 +7,8 @@
     negations, differences, constant multiples, absolute values, maxima
     and minima of continuous functions. The set where one continuous
     function lies strictly below another is open ([open_lt]), and a
-    continuous function on a compact space is bounded
+    continuous function is bounded on each compact subset
+    ([continuous_bounded_on]), so on a compact space
     ([continuous_bounded]).
 
     Original; the statements are the textbook ones (Rudin, Principles of
@@ -194,14 +195,23 @@ Section RealContinuous.
 
   (** * 5. Boundedness on a compact space *)
 
-  Theorem continuous_bounded (f : X -> R) (cf : IsContinuous f)
+  (** The image of [K] is compact, so it lies in a ball around [0]. *)
+  Theorem continuous_bounded_on (f : X -> R) (cf : IsContinuous f) (K : X -> HProp)
+    (cK : IsCompact K)
+    : merely {M : R & forall x, K x -> Rabs (f x) ≤ M}.
+  Proof.
+    pose proof (compact_bounded Rdist _ (compact_image f _ cK) 0) as e.
+    strip_truncations. destruct e as [M s]. refine (tr (M; fun x k => _)).
+    pose proof (s (f x) (tr (x; (k, idpath)))) as b. cbn in b.
+    rewrite Rdist_sym, Rdist_0_r in b. exact (Rlt_le_incl _ _ b).
+  Qed.
+
+  Corollary continuous_bounded (f : X -> R) (cf : IsContinuous f)
     (cK : IsCompact (⊤ : X -> HProp))
     : merely {M : R & forall x, Rabs (f x) ≤ M}.
   Proof.
-    pose proof (compact_bounded Rdist _ (compact_image f _ cK) 0) as e.
-    strip_truncations. destruct e as [M s]. refine (tr (M; fun x => _)).
-    pose proof (s (f x) (tr (x; (tt, idpath)))) as b. cbn in b.
-    rewrite Rdist_sym, Rdist_0_r in b. exact (Rlt_le_incl _ _ b).
+    pose proof (continuous_bounded_on f cf ⊤ cK) as e. strip_truncations.
+    exact (tr (e.1; fun x => e.2 x tt)).
   Qed.
 
   (** * 6. Examples *)

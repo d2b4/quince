@@ -6,9 +6,9 @@
     bound [c]; an open of the cover holds a ball around [c], so the
     finite subcover of a point of that set close to [c], with that open
     added, covers a little beyond [c] unless [c] is [b]. Consequences:
-    closed bounded intervals are closed, and, with Compact and
-    MetricCompact, a function continuous at every point in section 5's
-    sense is bounded on [a, b].
+    closed bounded intervals are closed, and, by RealContinuous, a
+    function continuous at every point in section 5's sense is bounded
+    on [a, b].
 
     Original over Compact, MetricCompact and RealMetric, using
     IntervalCover's [lub_approx]; textbook statements (Munkres,
@@ -23,7 +23,7 @@
 
     Layer: Topology.
     Dependencies: Space, Base, Metric, MetricLimit, RealMetric, Compact,
-    MetricCompact; Reals Axioms, Ring, Order, Inequalities, MinMax, Abs,
+    MetricCompact, RealContinuous; Reals Axioms, Ring, Order, Inequalities, MinMax, Abs,
     Dist, Completeness; Analysis Sequences, Continuity, IntervalCover;
     Hierarchy Operations, Notations, Subsets; HoTT Basics, Types,
     Truncations, Universes.TruncType, ExcludedMiddle, Spaces.List.
@@ -36,7 +36,7 @@ From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Abs Dist Completeness.
 From Quince.Analysis Require Import Sequences Continuity IntervalCover.
 From Quince.Topology Require Import Space Base Metric MetricLimit RealMetric Compact
-  MetricCompact.
+  MetricCompact RealContinuous.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
@@ -104,19 +104,18 @@ Section HeineBorel.
   Corollary closed_closed_interval `{Funext} (a b : R) : closed (closed_interval a b).
   Proof. exact (compact_closed Rdist _ (compact_interval a b)). Qed.
 
-  (** The boundedness theorem again, now from compactness: the image
-      of [a, b] is compact, so it lies in a ball around [0]. *)
+  (** The boundedness theorem again, now from compactness, by
+      [RealContinuous.continuous_bounded_on] at [[a, b]]. *)
 
   Theorem continuous_bounded_interval `{Funext} (f : R -> R)
     (cf : forall x, continuity_pt f x) (a b : R)
     : merely {M : R & forall x, a ≤ x -> x ≤ b -> Rabs (f x) < M}.
   Proof.
-    pose proof (fst (continuity_iff f) cf) as c.
-    pose proof (compact_bounded Rdist _ (compact_image f _ (compact_interval a b)) 0) as e.
-    strip_truncations. destruct e as [M s].
-    refine (tr (M; fun x ax xb => _)).
-    refine (Rlt_rewrite_l (Rdist_sym 0 (f x) @ Rdist_0_r (f x)) _).
-    exact (s (f x) (tr (x; ((ax, xb), idpath)))).
+    pose proof (continuous_bounded_on Rdist f (fst (continuity_iff f) cf) _
+                  (compact_interval a b)) as e.
+    strip_truncations.
+    exact (tr (e.1 + 1; fun x ax xb => Rle_lt_trans _ _ _ (e.2 x (ax, xb))
+                                         (Rlt_plus_pos _ _ Rlt_0_1))).
   Qed.
 
 End HeineBorel.
