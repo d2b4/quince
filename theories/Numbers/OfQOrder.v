@@ -130,3 +130,13 @@ Proof.
   - intro. exact (true_ne_false (Q_eqb_paths e)^).
   - exact n.
 Qed.
+
+(** Trichotomy decides [≤] against [<], with the same opacity. *)
+Example le_lt_dec_Q : frac 1 3 tt ≤ frac 1 2 tt.
+Proof.
+  match goal with
+  | |- ?x ≤ ?y => destruct (le_lt_dec (A := Q) x y) as [l | g]
+  end.
+  - exact l.
+  - exact (Empty_rec (false_ne_true g)).
+Qed.

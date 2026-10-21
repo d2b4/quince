@@ -188,6 +188,13 @@ Proof. intro x. right. reflexivity. Defined.
 Lemma Rlt_le_incl : forall x y : R, x < y -> x ≤ y.
 Proof. intros x y H. left. exact H. Defined.
 
+(** The [le_lt_dec] of [Hierarchy/OrderedField] at [R], proved again
+    so that its [≤] branch is [inl] of the strict inequality or of the
+    path, as [Rle] is defined, rather than the generic
+    [strict_ordered_ring_lt_le], which does not reduce. With the generic
+    proof, instance search fails in [Measure/AELimit] and
+    [Probability/SmallNoise], [Hoeffding] and [Etemadi] (checked
+    2026-10-20). *)
 Lemma Rle_lt_dec : forall x y : R, (x ≤ y) + (y < x).
 Proof.
   intros x y.

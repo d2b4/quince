@@ -41,7 +41,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Numbers/CutsApprox.v` | 74 | original [23] |
 | `theories/Numbers/CutsAdd.v` | 138 | original (addition with locatedness by approximation, negation and zero; HoTT Book 11.2 definitions, statements only) |
 | `theories/Numbers/CutsAddLaws.v` | 136 | original [24] |
-| `theories/Numbers/RationalsMinMax.v` | 192 | original [25] |
+| `theories/Numbers/RationalsMinMax.v` | 185 | original [25] |
 | `theories/Numbers/QIntervals.v` | 122 | original [26] |
 | `theories/Numbers/CutsBox.v` | 142 | original (boxes of witnesses, corners above and below, `min4`, `max4`, `corners_disjoint` through a common point) |
 | `theories/Numbers/CutsBoxDecide.v` | 120 | original (`box_close`, `box_decide`: a coarse box bounds the sides, a narrow box inside it decides) |
@@ -55,12 +55,12 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Numbers/CutsRing.v` | 100 | original [30] |
 | `theories/Numbers/CutsField.v` | 189 | original [31] |
 | `theories/Numbers/CutsComplete.v` | 123 | original [32] |
-| `theories/Hierarchy/OrderedField.v` | 145 | original [33] |
+| `theories/Hierarchy/OrderedField.v` | 155 | original [33] |
 | `theories/Hierarchy/OrderedSquares.v` | 147 | original [34] |
 | `theories/Numbers/DecFieldTactic.v` | 144 | original [35] |
 | `theories/Numbers/OfInt.v` | 177 | original [36] |
 | `theories/Numbers/OfQ.v` | 200 | original [37] |
-| `theories/Numbers/OfQOrder.v` | 132 | original [38] |
+| `theories/Numbers/OfQOrder.v` | 142 | original [38] |
 | `theories/Numbers/LinearForm.v` | 232 | original [39] |
 | `theories/Numbers/LinearTerm.v` | 152 | original [40] |
 | `theories/Numbers/LinearConstraint.v` | 117 | original [41] |
@@ -70,8 +70,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Numbers/Linarith.v` | 190 | original [45] |
 | `theories/Numbers/LinarithTests.v` | 131 | original [46] |
 | `theories/Experiments/SpecEquiv.v` | 188 | original |
-| `theories/Reals/Axioms.v` | 249 | original [47] |
-| `theories/Reals/Order.v` | 82 | original (since 2026-10-20 also decidable paths by trichotomy, a definition, not an instance) |
+| `theories/Reals/Axioms.v` | 256 | original [47] |
+| `theories/Reals/Order.v` | 73 | original (decidable paths and non-zero from order are the ordered-field lemmas at `R`) |
 | `theories/Reals/Inequalities.v` | 207 | original [48] |
 | `theories/Reals/Pow.v` | 98 | original [49] |
 | `theories/Reals/MinMax.v` | 159 | original [50] |

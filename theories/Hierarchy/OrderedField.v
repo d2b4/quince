@@ -2,21 +2,22 @@
     of the integers and the rationals into them use: mixed strict and
     non-strict transitivity, the positivity of [of_nat (S n)], the sign
     of a difference, sums of positive and non-negative elements, the
-    inverse of a positive element, and the decidable paths that
-    trichotomy gives.
+    inverse of a positive element, and the decisions of paths and of
+    [≤] against [<] that trichotomy gives.
 
     Original. The statement list is Mathlib's Order.Basic
     ([lt_of_lt_of_le], [lt_of_le_of_lt]), Algebra.Order.Ring.Lemmas
     ([Nat.cast_nonneg], [Nat.cast_add_one_pos], [sub_pos]) and
     Algebra.Order.Field.Basic ([inv_pos]); the proofs use only the
     fields of Hierarchy/OrderedRing. No type in this layer carries an
-    ordered field, so the example of [ordered_field_decidable_paths]
-    is in Numbers/OfQOrder.v, at [Q].
+    ordered field, so the examples of [ordered_field_decidable_paths]
+    and [le_lt_dec] are in Numbers/OfQOrder.v, at [Q].
 
     Contents:
     1. Strictly ordered rings: mixed transitivity, [of_nat], differences,
        negation and sums of positive and non-negative elements
-    2. Ordered fields: decidable paths, the inverse of a positive element
+    2. Ordered fields: decidable paths, [≤] against [<], the inverse of
+       a positive element
 
     Layer: Hierarchy.
     Dependencies: Operations, Notations, Orders, Monoid, Ring, Field,
@@ -127,6 +128,15 @@ Section OrderedFieldLemmas.
     - right. exact (ne_of_lt x y l).
     - left. exact e.
     - right. intro e. exact (ne_of_lt y x g e^).
+  Defined.
+
+  (** Trichotomy decides [x ≤ y] against [y < x]. *)
+  Definition le_lt_dec (x y : A) : (x ≤ y) + (y < x).
+  Proof.
+    destruct (ordered_field_trichotomy x y) as [[l | e] | g].
+    - exact (inl (strict_ordered_ring_lt_le x y l)).
+    - exact (inl (transport (fun w => x ≤ w) e (reflexivity x))).
+    - exact (inr g).
   Defined.
 
   Lemma inv_pos (x : A) (p : 0 < x) : 0 < / x.

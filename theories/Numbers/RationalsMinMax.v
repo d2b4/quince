@@ -44,13 +44,7 @@ Proof. exact (strict_ordered_ring_lt_le x y). Qed.
 Lemma Q_lt_not_le (x y : Q) : x < y -> y ≤ x -> Empty.
 Proof. intros p q. exact (snd (fst (Q_lt_iff x y) p) q). Qed.
 
-Lemma Q_le_lt_dec (x y : Q) : (x ≤ y) + (y < x).
-Proof.
-  destruct (Q_trichotomy x y) as [[p | e] | p].
-  - exact (inl (Q_lt_le x y p)).
-  - destruct e. exact (inl (Q_le_refl x)).
-  - exact (inr p).
-Defined.
+Definition Q_le_lt_dec (x y : Q) : (x ≤ y) + (y < x) := le_lt_dec x y.
 
 Lemma Q_lt_le_trans (x y z : Q) : x < y -> y ≤ z -> x < z.
 Proof. exact (lt_le_trans x y z). Qed.
@@ -139,8 +133,7 @@ Proof.
                         (Q_le_rewrite_r (Q_mult_comm x y) (Q_mult_le_l_nonpos x y z px p))).
 Qed.
 
-Lemma Q_pos_ne_zero (x : Q) : 0 < x -> x <> 0.
-Proof. intros p e. destruct e^. exact (Q_lt_irrefl 0 p). Qed.
+Definition Q_pos_ne_zero (x : Q) (p : 0 < x) : x <> 0 := fun e => ne_of_lt 0 x p e^.
 
 Lemma Q_inv_pos (x : Q) : 0 < x -> 0 < / x.
 Proof. exact (inv_pos x). Qed.

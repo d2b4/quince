@@ -505,22 +505,7 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 Found by the second section 2 review (2026-10-20).
 
-1. **Statements of any ordered field proved again at `R` and `Q`.**
-   `Reals/Order` proves `R_decpaths` by trichotomy, the
-   `ordered_field_decidable_paths` of `Hierarchy/OrderedField` at `R`
-   (added 2026-10-20, three days after the generic one); `Rlt_neq`,
-   `Rlt_neq_neg` (`Reals/Order`) and `Q_pos_ne_zero`
-   (`Numbers/RationalsMinMax`) are `ne_of_lt` at `R` and `Q`; and
-   `Rle_lt_dec` (`Reals/Axioms`) and `Q_le_lt_dec` prove the same
-   decision `(x ≤ y) + (y < x)` from trichotomy, which the hierarchy
-   lacks generically. Fixing it gives each statement one proof. Builds
-   on it: `Rlt_neq` in 32 files, `Rle_lt_dec` in 131, `Q_le_lt_dec` in 7;
-   names stay, so callers do not change. Fix: add `le_lt_dec` to
-   `Hierarchy/OrderedField`, and make the six names its instances or
-   those of `ne_of_lt` and `ordered_field_decidable_paths`, keeping a
-   computing proof of `Rle_lt_dec` only if the build needs its
-   reduction, and saying so in the commit.
-2. **Linear facts over `Q` proved by hand in the cut files.**
+1. **Linear facts over `Q` proved by hand in the cut files.**
    `Numbers/RationalsMinMax`, `QIntervals`, `CutsApprox` and eleven
    `Cuts*` files predate `linarith` and prove linear inequalities over
    `Q` by chains of `Q_lt_rewrite_l`, `Q_le_rewrite_r`,
@@ -535,7 +520,7 @@ Found by the second section 2 review (2026-10-20).
    `CutsMultLaws`, `CutsBoxDecide`, `CutsInv`) import `Numbers/Linarith`
    and their linear steps become calls of it; a backlog line names the
    files left for when they are next touched.
-3. **Section 2's rows explain proofs and history.** The rows of
+2. **Section 2's rows explain proofs and history.** The rows of
    linear arithmetic (d) (738 characters), reals constructed (a) (490)
    and (d2) (485) carry dates, decisions and memory figures that belong
    in file headers and commit messages, against this map's rule that a
