@@ -27,11 +27,24 @@ maintain status columns.
   records, and a generated `Print Assumptions` table for the
   audited-assumptions measure. (Its kernel-line check, added as a
   warning on 2026-10-17, became an error the same day.)
-- 2026-10-17: `R` rests on ten axioms; the Dedekind cuts of section 2
-  satisfy all ten under `ExcludedMiddle` and `Univalence`
-  (`Numbers/CutsField`, `CutsComplete`), but nothing yet states the
-  model as one record matching `Reals/Axioms` and `Reals/Completeness`
-  field by field. Add that statement when a consumer needs it.
+- 2026-10-21: the record `RealsModel` (`Hierarchy/CompleteField`)
+  states the ten axioms of `R` as one structure, and `Reals/Model`
+  inhabits it by the axioms, but `Numbers/CutsModel` cannot yet build
+  it for the cuts: `isarchimedeanfield_cut` and `cut_completeness` live
+  on two instances of the universe-polymorphic `Cut` (34 universe
+  parameters, not cumulative) that do not unify, failing with "Cannot
+  enforce Set = OfQ.FractionIdentities.u0". The two positions that
+  differ are the universes of the predicates `lower` and `upper`: the
+  bound's are `Set`, the field's the monomorphic universe of `OfQ`'s
+  `Add Field` section (the fixed-universe pitfall of the `linarith`
+  lines above). Tried: making `decide_prop` polymorphic in its result
+  universe, `Local Unset Universe Minimization ToSet` in
+  `CutsComplete`, and replacing `lub_cut`'s `linarith` by
+  `Q_lt_plus_one`; none moved the `Set`. Next: find which declaration
+  of `CutsComplete` fixes the bound's predicate universe, or state
+  `lub_cut` with explicit universe annotations; or remove the
+  monomorphic universe from `OfQ` so `isarchimedeanfield_cut` stays
+  polymorphic.
 - 2026-10-18: `Analysis/ExpModel.v` proves that the exponential series
   `exps` satisfies the four axioms of `Analysis/Exp` (`exp_series_model`).
   Retiring those axioms, by defining `exp` as `exps` and the stated

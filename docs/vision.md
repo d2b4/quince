@@ -67,6 +67,12 @@ Quince commits to four properties. The
      path constructor `gqglue` under `Colimits.Quotient`, which
      `Print Assumptions` lists for every theorem that uses quotients.
 
+   `R`'s structure axiom includes decidable trichotomy, which for the
+   reals implies LPO, a weak form of excluded middle. A file over `R`
+   that takes no `ExcludedMiddle` is constructive relative to that
+   axiom, not outright; the same trichotomy is why the Dedekind cuts
+   model `R` only under `ExcludedMiddle` (`Numbers/CutsField`).
+
    The table records which assumptions a theorem uses, not whether
    they are consistent together. Consistency comes from a model of the
    type theory, so the table also names, for each combination, the

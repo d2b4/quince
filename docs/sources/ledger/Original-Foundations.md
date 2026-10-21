@@ -177,6 +177,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/LambdaCwFMor.v` | original over `LambdaInterp`, `LambdaCwF` and `CwFMorphism` [138] |
 | `theories/TypeTheory/FreeLambdaMor.v` | original over `FreeSCwF`, `LambdaCwF` and `CwFMorphism` [139] |
 | `theories/TypeTheory/LambdaCwFInitial.v` | original over `LambdaCwFMor`, `FreeLambdaMor` and `FreeSCwFInitial` [140] |
+| `theories/Hierarchy/CompleteField.v` | original [141] |
+| `theories/Reals/Model.v` | original [142] |
+| `theories/Numbers/CutsModel.v` | original [143] |
 
 Notes:
 
@@ -320,3 +323,6 @@ Notes:
 138. (the same, Definition 22 and Proposition 7, pages 27-28: the strict morphism preserving ⇒-structure, F(A ⇒ B) = F A ⇒ F B and F(ap(c, a)) = ap(F c, F a), and the interpretation; 2026-10-21)
 139. (the same, Proposition 4 and Construction 2, pages 18 and 28: the strict morphism from the free scwf over the simple types to the λ-terms, a variable to its class; 2026-10-21)
 140. (the same, Definition 22 and Proposition 7, page 27: any strict morphism from the λ-terms preserving ⇒, application and the base types agrees with the interpretation, along the paths of contexts of `FreeSCwFInitial`; abstraction by η; 2026-10-21)
+141. (complete ordered fields `IsCompleteField`, completeness as in `Reals/Completeness`; the order `lt_or_eq` that `Reals/Axioms` defines as `Rle`, and the transfer of an Archimedean or complete field to it by trichotomy; the record `RealsModel`, one field per axiom of `Reals/Axioms` and `Reals/Completeness`; statement of completeness from the HoTT Book, section 11.2)
+142. (the axioms of `R` as a `RealsModel`, each field the axiom itself; `Rle` is `lt_or_eq` by conversion)
+143. (the cuts' Archimedean field moved to `lt_or_eq`, and `cut_completeness` restated over `Hierarchy/CompleteField`'s bounds; the record for the cuts is open, on a universe obstruction recorded in the backlog on 2026-10-21; HoTT Book section 11.2, statements only)
