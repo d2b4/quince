@@ -106,6 +106,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Tensor/ArrayForm.v` | original over `Tensor/MultilinearExpand` and `Tensor/Shape` [93] |
 | `theories/Tensor/HigherDerivative.v` | original over `Tensor/ArrayForm` and `Tensor/IteratedPartials` [94] |
 | `theories/Tensor/IteratedDirectional.v` | original over `Tensor/HigherDerivative` and `Analysis/ContinuousPartials` [95] |
+| `theories/Tensor/Backprop.v` | original over `Analysis/GradientProduct` and `Gradient` [96] |
 
 Notes:
 
@@ -204,3 +205,4 @@ Notes:
 93. (the `k`-linear form of an array of shape `[n, ..., n]`, by recursion peeling the first index against the last vector, as `fjoin` adds vectors; multilinear, each case reduced to a join `fjoin w z` by `fjoin_eta`; its value at the basis vectors of an index the entry, by `sum_fin_single`, so the form determines the array; for an array read off words, unchanged by exchanging the vectors at positions `p` and `p + 1` when the words are unchanged by exchanging those letters; Mathlib `MultilinearMap` for the shapes)
 94. (the derivative form of order `k` as the form of the array of partials; multilinear; at basis vectors the partial they name; of order one the directional derivative `g · v`, the gradient's entries the first partials by uniqueness of derivatives; symmetric under adjacent exchanges by `partials_swap`; Spivak, *Calculus on Manifolds*, chapter 2, for the statements)
 95. (the derivative form of order `k + 1` as the directional derivative of the form of order `k`, for continuous partials: each partial of order below `K` has its next partials as gradient by `continuous_partials_gradient`, and the form is linear in its array; along a line `t ↦ y + t v`, the derivative of the form of order `k` on `v, ..., v` is the form of order `k + 1`; Spivak, *Calculus on Manifolds*, chapter 2, for the statements)
+96. (scalar expressions over `Rⁿ` from coordinates, constants, sums, products and primitives carrying their derivatives; evaluation; the backward pass propagating the adjoint of the value to the inputs, linear in its seed by induction; at seed `1` the gradient, by induction with `grad_coord`, `grad_plus`, `grad_mult` and `grad_compose`; the forward tangent, with `⟨backward e x a, v⟩ = a · tangent e x v`; 2026-10-20; Certigrad (Selsam, Liang and Dill, ICML 2017, PMLR 70), section 4.2, equation (3), page 5, for the statement's shape)
