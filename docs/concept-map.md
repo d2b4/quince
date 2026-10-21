@@ -524,18 +524,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 Found by the second section 7 review (2026-10-21).
 
-- **S7-5. Monad algebras repeat functor algebras.**
-  `Categories/MonadAlgebra`'s `Algebra` is a carrier with a map
-  `T X -> X`, its morphisms the commuting square in a sigma, with
-  `path_alg_mor` and the precategory instances: `FunctorAlgebra`'s
-  `FunctorAlg`, `AlgebraMor`, `path_algebramor` and
-  `functoralg_precategory` for the monad's functor, plus the unit and
-  multiplication laws. `MonadAlgebra` landed first (2026-10-18), so it
-  could not use them. Builds on it: nothing outside the file yet; the
-  Eilenberg-Moore side of section 17's relative monads would. Fix: a
-  monad algebra as a `FunctorAlg (monad_functor T)` with the two laws,
-  morphisms its `AlgebraMor`, the precategory the full subcategory, and
-  the free-forgetful adjunction over them; the Examples kept.
 - **S7-6. The Kleisli category of a monad repeats that of a relative
   monad.** `Categories/Kleisli`'s `KlOb`, its homs `a -> T b`, identity
   `η`, composition `f · bind g`, and `kleisli_left` and `kleisli_right`

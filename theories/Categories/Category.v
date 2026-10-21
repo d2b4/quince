@@ -4,16 +4,19 @@
     are sets with the unit and associativity laws, a proposition under
     Funext; the structure record [PreCategory]. Composition is written
     in diagrammatic order, [cat_comp f g] for f then g, as UniMath's
-    [f · g]. The opposite precategory, the precategory of a preorder
-    and the precategory of sets are the examples.
+    [f · g]. The precategory induced along a map into the objects, a
+    full subcategory when the map is an embedding. The opposite
+    precategory, the precategory of a preorder and the precategory of
+    sets are the examples.
 
     Translated from UniMath CategoryTheory.Core.Categories (precategory
     data, [is_precategory], [has_homsets], [id_left], [id_right],
     [assoc]; Benedikt Ahrens, Chris Kapulkin, Mike Shulman),
     CategoryTheory.opp_precat (the opposite; the same authors),
     CategoryTheory.Categories.HSET.Core ([HSET]; the same authors and
-    Anders Mörtberg) and CategoryTheory.Core.PosetCat (a preorder as a
-    category) into the Coq-HoTT foundation; reproved onto operation and
+    Anders Mörtberg), CategoryTheory.Core.TransportMorphisms
+    ([induced_precategory]) and CategoryTheory.Core.PosetCat (a
+    preorder as a category) into the Coq-HoTT foundation; reproved onto operation and
     property classes in place of iterated sigma types, hom-sets a field
     of the class as in the HoTT Book's definition 9.1.1.
 
@@ -22,7 +25,8 @@
     2. [IsPreCategory] and the record [PreCategory]
     3. Laws derived from the class
     4. The opposite precategory
-    5. Examples: preorders, sets, the unit
+    5. Induced precategories
+    6. Examples: preorders, sets, the unit
 
     Layer: Categories.
     Dependencies: Hierarchy Operations, Notations, Orders, OrderStructures;
@@ -123,7 +127,29 @@ Example opposite_comp (C : PreCategory) (a b c : C) (f : hom b a) (g : hom c b)
 Lemma opposite_opposite_ob (C : PreCategory) : cat_ob (opposite (opposite C)) = cat_ob C.
 Proof. reflexivity. Qed.
 
-(** * 5. Examples: preorders, sets, the unit *)
+(** * 5. Induced precategories *)
+
+(** The precategory induced along a map [j] into the objects of [C]:
+    its objects are those of [X], its morphisms from [a] to [b] those
+    of [C] from [j a] to [j b]. For an embedding [j] this is the full
+    subcategory on the image. *)
+Definition induced_precategory (C : PreCategory) {X : Type} (j : X -> C) : PreCategory.
+Proof.
+  refine {| cat_ob := X ; cat_hom := fun a b => @hom C _ (j a) (j b) ;
+            cat_idm := fun a => @cat_id C _ _ (j a) ;
+            cat_compm := fun a b c => @cat_comp C _ _ (j a) (j b) (j c) |}.
+  snapply Build_IsPreCategory; cbn.
+  - intros a b. exact (cat_homsets (j a) (j b)).
+  - intros a b f. exact (@id_left C _ _ _ _ (j a) (j b) f).
+  - intros a b f. exact (@id_right C _ _ _ _ (j a) (j b) f).
+  - intros a b c d f g h. exact (@assoc C _ _ _ _ (j a) (j b) (j c) (j d) f g h).
+Defined. (* data: its value is computed with *)
+
+Example induced_precategory_comp (C : PreCategory) {X : Type} (j : X -> C) (a b c : X)
+  (f : @hom C _ (j a) (j b)) (g : @hom C _ (j b) (j c))
+  : @cat_comp (induced_precategory C j) _ _ a b c f g = cat_comp f g := idpath.
+
+(** * 6. Examples: preorders, sets, the unit *)
 
 (** A preorder is a precategory with at most one morphism between two
     objects. *)

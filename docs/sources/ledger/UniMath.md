@@ -77,7 +77,7 @@
 | UniMath.OrderTheory.DCPOs.Examples.BinarySums (sections 2-4) | `theories/OrderTheory/BinarySumDCPO.v` | 755 | reproved (cofinality lemma replaces rewriting along suprema) |
 | UniMath.OrderTheory.DCPOs.Examples.Sums | `theories/OrderTheory/SumDCPO.v` | 442 | reproved (the common index is a proposition; fibres by transport; one transport lemma replaces the rewriting) |
 | UniMath.OrderTheory.DCPOs.FixpointTheorems.Pataraia | `theories/OrderTheory/Pataraia.v` | 295 | mechanical (progressive maps are a record, not a sigma type) |
-| UniMath.CategoryTheory.Core.Categories, opp_precat, Categories.HSET.Core, Core.PosetCat | `theories/Categories/Category.v` | 1319 | reproved [20] |
+| UniMath.CategoryTheory.Core.Categories, opp_precat, Categories.HSET.Core, Core.PosetCat, Core.TransportMorphisms (induced_precategory, added 2026-10-21) | `theories/Categories/Category.v` | 1319 | reproved [20] |
 | UniMath.CategoryTheory.Core.Functors (identity, composite), opp_precat | `theories/Categories/Functor.v` | 2000 | reproved (partial: a record with named projections) |
 | UniMath.CategoryTheory.Core.NaturalTransformations, whiskering | `theories/Categories/NaturalTransformation.v` | 1016 | reproved [21] |
 | UniMath.CategoryTheory.FunctorCategory | `theories/Categories/FunctorCategory.v` | 626 | reproved (partial: local named instances, the record the interface) |
@@ -98,7 +98,7 @@
 | UniMath.CategoryTheory.coslicecat | `theories/Categories/Coslice.v` | 225 | reproved (partial: the precategory and its forgetful functor) |
 | UniMath.CategoryTheory.CommaCategories | `theories/Categories/Comma.v` | 647 | reproved [32] |
 | UniMath.CategoryTheory.Monads.Monads | `theories/Categories/Monad.v` | 664 | reproved [33] |
-| UniMath.CategoryTheory.Monads.MonadAlgebras | `theories/Categories/MonadAlgebra.v` | 416 | reproved (partial: algebras as a record, morphisms as a sigma; the adjunction by unit and counit) |
+| UniMath.CategoryTheory.Monads.MonadAlgebras | `theories/Categories/MonadAlgebra.v` | 416 | reproved (partial: since 2026-10-21 an algebra is a `FunctorAlgebra` algebra of the functor with the property class `IsMonadAlg`, its morphisms `AlgebraMor`, the precategory induced along the inclusion; the adjunction by unit and counit) |
 | UniMath.CategoryTheory.Monads.KleisliCategory | `theories/Categories/Kleisli.v` | 441 | reproved (partial: the adjunction by unit and counit; the comparison of monads componentwise) |
 | UniMath.CategoryTheory.Exponentials | `theories/Categories/Exponential.v`, `theories/Categories/CartesianClosed.v` | 1207 | reproved [34] |
 | UniMath.CategoryTheory.Categories.HSET.Structures | `theories/Categories/CartesianClosed.v` | 636 | reproved [35] |
