@@ -511,4 +511,57 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None is open.
+Found by the second section 5 review (2026-10-20).
+
+- **S5-4. Splitting a range sum and its growth with the length are
+  proved in six files.** `Analysis/AbsoluteSeries`'s
+  `sum_range_split_tail` and `Analysis/SquareSums`' `sum_range_split`
+  both split `sum_range g (a + d)` (the tail shifted by `a`);
+  `SquareSums`' `sum_range_le_leq`, `Measure/LebesgueOuter`'s
+  `sum_range_le_of_leq`, `Probability/UnionBound`'s `sum_range_le_add`
+  and `Analysis/RobbinsSiegmundPath`'s `sum_range_succ_le` all say a
+  sum of nonnegative terms grows with its length, and
+  `MDP/TsitsiklisShift`'s `sum_range_tail_le` follows from the two.
+  `Hierarchy/RangeSum` has neither law. Fixing it gives later series
+  and stochastic-approximation files one lemma each to cite. Builds on
+  it: about thirty references in eighteen files. Fix: `sum_range_add`
+  over a semiring and `sum_range_le_length` over an ordered semiring in
+  `Hierarchy/RangeSum`; the copies are deleted and callers cite them.
+- **S5-5. Range-sum laws `Hierarchy/RangeSum` already has are restated
+  for `R`.** `Analysis/AbsoluteSeries`'s `sum_range_Rle` and
+  `sum_range_Rnonneg` are `RangeSum`'s `sum_range_le` and
+  `sum_range_nonneg` with a stronger hypothesis (every index, not those
+  below the length); `Analysis/Cesaro`'s `sum_range_minus_const` and
+  `StatsBook/StatsLibRange`'s `sum_range_sub_const` are one statement,
+  `sum_range_minus` with `sum_range_const`; `Analysis/ProductDivergent`'s
+  `sum_range_ones` is `sum_range_const` at `1`. Fixing it leaves one
+  copy of each law. Builds on it: about twenty references in fifteen
+  files.
+  Fix: callers cite `RangeSum` (through `INR` as `of_nat` where needed),
+  one constant-shift law kept if it has several callers; the rest
+  deleted.
+- **S5-6. Clamping to an interval is defined twice.**
+  `Analysis/MonotoneInverse`'s `clamp` is `Rmax (f a) (Rmin (f b) y)`
+  and `Analysis/SignClamp`'s `clamp` is the same map for `[-1, 1]`,
+  written `Rmax (-1) (- Rmax (-1) (- u))`; each proves its own bounds
+  and its value inside the interval. These are the duplicate-name
+  check's `clamp` pair, which the backlog asks this review to read.
+  Fixing it gives one clamp with its laws. Builds on it: `SignClamp`'s
+  callers in `Probability/NoiseMoment` and three `MDP/Dvoretzky*`
+  files. Fix: `clamp lo hi y` with its bounds, its fixed points and
+  its monotonicity in `Reals/MinMax`; both files use it; the pair
+  leaves `scripts/duplicate_names.txt`.
+- **S5-7. Three small inequalities are proved twice in `Analysis/`.**
+  `x ≤ y -> z < w -> x + z < y + w` is a section lemma in
+  `CauchyProduct` (`Rplus_le_lt_compat`) and in `UniformDerivative`
+  (`Rplus_le_lt`), each one call of `linarith`; the product of two
+  nonnegative increasing pairs, `a * c ≤ b * d`, is `InfiniteProduct`'s
+  `Rmult_le_compat_nonneg` and `Pi`'s `Rmult_le_both`; and two
+  distances below `e / 2` giving one below `e` is `UniformContinuity`'s
+  `dist_halves` and `ParamContinuity`'s `Rdist_half_tri`.
+  `Hierarchy/OrderedSquares` has only the one-sided `mult_le_l` and
+  `mult_le_r`, and `Reals/Dist` no halves lemma. Fixing it puts each
+  law where later files look for it. Builds on it: the four files'
+  callers. Fix: `mult_le_both` in `Hierarchy/OrderedSquares` and
+  `Rdist_halves` in `Reals/Dist`; the copies are deleted, and the two
+  `linarith` lemmas inlined.
