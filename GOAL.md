@@ -21,4 +21,18 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-(none)
+Owner request (Dan Blick, 2026-10-21, relayed), scope (a) of the number
+tower's universe tidy-up: no fixed universe in `Numbers/` but `Set`, so
+that `Numbers/CutsModel` builds `RealsModel` for the cuts (now failing
+with "Cannot enforce Set = Quince.Numbers.RationalsTactic.1285"). Scope
+(b) landed in 181402c. State: partial; an attempt on 2026-10-21 was
+reverted, its findings in the backlog line of 2026-10-21 on
+`RealsModel`. Plan, one batch each: (a1) `Int`'s operations and its
+registration (`Numbers/IntRing`) universe-free; (a2) `Frac`, `Q`, its
+operations and order (`Numbers/Rationals`, `RationalsRing`,
+`RationalsField`, `RationalsOrder`) at `Set`, universe-free, and the
+`Q` registrations (`Numbers/RationalsTactic`); (a3) `Cut`
+(`Numbers/Cuts`) with its predicates at `Set`, the cut files repaired,
+`Build_RealsModel` in `Numbers/CutsModel`. Sources: original. Why: the
+owner's chosen scope; it unblocks section 2's "Reals, constructed (f)"
+and precedes "Reals, constructive" (b) and (c).

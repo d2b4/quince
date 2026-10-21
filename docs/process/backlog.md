@@ -48,7 +48,25 @@ maintain status columns.
   Coq-HoTT unsets minimisation to `Set`), working through the knock-on
   errors from `RationalsOrderedField.v`'s `isorderedfield_Q`. Do it
   before the constructive-reals rows (b) and (c), whose proofs use ring
-  and `linarith` over `Q` too. Tried earlier, without effect: making
+  and `linarith` over `Q` too. Tried for (a) on 2026-10-21, reverted
+  (no build): `Q@{} : Set` with explicit instances and the `Int` and
+  `Q` registrations at all-`Set` instances (`Int_ring_theory@{Set
+  Set}`; the instance lengths of `Q_ring_theory` and `Q_field_theory`
+  change with `Q`'s, 9 and 13 then) build through `RationalsTactic`;
+  then `isorderedfield_Q` fails (`lt_Q` at `Set` against `IntRing.186`)
+  and, past it, `CutsInv`'s section `Positive`: `Cut` has 38 universe
+  parameters, two of them `lt_Q`'s inside `cut_lower_rounded`, and
+  lemmas such as `lower_lt_upper` now fix those at `Set`, which a
+  section variable `x : Cut` cannot meet ("Cannot enforce Set =
+  CutsInv.903"). `Monomorphic` on `Q_leb`, `Q_ltb`, `le_Q`, `lt_Q`,
+  `Qeq` and the two theories moved the failure to `Q_field_theory`'s
+  proof, where `mult_Q`, `inv_Q` and `one_Q` meet at different
+  instances. `Record Cut@{}` with `HProp@{Set}` predicates needs every
+  universe in the record written (`iff`, `sig`, `prod`, `sum`,
+  `lt_Q`). So (a) is the whole tower: plan it as `Int`, then `Frac`
+  and `Q` with all their operations and order (`@{}` or `Monomorphic`,
+  as `R` is), then the registrations, then `Cut`, one batch each.
+  Tried earlier, without effect: making
   `decide_prop` polymorphic in its result universe, `Local Unset
   Universe Minimization ToSet` in `CutsComplete`, replacing `lub_cut`'s
   `linarith` by `Q_lt_plus_one`.
