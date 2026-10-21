@@ -247,7 +247,7 @@ The theory of the structures whose predicates section 1 defines.
 | Primes: Euclid's lemma, infinitely many primes, uniqueness of prime factorisation (the kernel proves existence) | present | Quince `NumberTheory/PrimeDivides`, `InfinitePrimes`, `PrimeFactorization`, `Combinatorics/PermutationCons`; kernel `Spaces.Nat.Division` (existence of the factorisation); Rocq Stdlib `Znumtheory` for the statement list only |
 | The integers modulo `n` as a quotient ring; its units are the residues coprime to `n`; modulo a prime it is a field | present | Quince `NumberTheory/IntMod`, `IntModUnits`, `IntModField`, `Algebra/RingUnits`; original; needs section 9's quotient rings |
 | Fermat's little theorem, Euler's theorem and the totient (a): residues below `n` represent the classes, so `zmod n` is finite; the totient counts its units; in a finite abelian group every element to the order of the group is one; Euler's and Fermat's theorems | present | Quince `NumberTheory/IntResidue`, `IntModFinite`, `Totient`, `Euler`, `Algebra/FiniteAbelianPower`; original, through section 9's group rows, by the product of a finite abelian group rather than Lagrange |
-| Fermat's little theorem, Euler's theorem and the totient (b): Wilson's theorem | present | Quince `NumberTheory/WilsonResidues`, `Wilson`, `Algebra/InversePairs`, `Combinatorics/ListNoDup`; original, Gauss's pairing proof |
+| Fermat's little theorem, Euler's theorem and the totient (b): Wilson's theorem | present | Quince `NumberTheory/WilsonResidues`, `Wilson`, `Algebra/InversePairs`, `WilsonField`, `Combinatorics/ListNoDup`; original, Gauss's pairing proof |
 | The Chinese remainder theorem for the integers | present | Quince `NumberTheory/IntCRT`, `IntModCRT`; original; section 9's Chinese remainder row specialised, without Univalence |
 
 ## 11. Linear algebra (`theories/LinearAlgebra/`)
@@ -535,16 +535,4 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-Found by the second section 10 review (2026-10-21).
-
-- **S10-6. Wilson's pairing argument is a decidable-field theorem
-  proved at `zmod p` only.** `NumberTheory/Wilson`'s `zmod_pairs_rest`
-  and the body of `wilson_zmod` use only that `zmod p` is a decidable
-  field and that `WilsonResidues`' list holds each nonzero class once;
-  the first section 10 review moved the inverse and square-root lemmas
-  to `Hierarchy/DecField` but left the argument itself at `zmod p`.
-  Fixing it gives Wilson's theorem for any finite decidable field: a
-  duplicate-free list of exactly the nonzero elements has product `-1`.
-  Builds on it: `Wilson`'s `wilson`. Fix: state that theorem beside
-  `Algebra/InversePairs`, and prove `wilson_zmod` from it and
-  `WilsonResidues`.
+None is open.

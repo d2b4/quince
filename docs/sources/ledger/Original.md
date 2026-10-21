@@ -151,7 +151,7 @@ list only; `IntResidue`, `IntModFinite`, `Totient`, `Euler` and
 `Algebra/FiniteAbelianPower` give Euler's and Fermat's theorems by the
 product of a finite abelian group, not through Lagrange's theorem, so
 no Univalence is assumed. Wilson's theorem (`Combinatorics/ListNoDup`,
-`Algebra/InversePairs`, `WilsonResidues`, `Wilson`) is Gauss's pairing
+`Algebra/InversePairs`, `Algebra/WilsonField`, `WilsonResidues`, `Wilson`) is Gauss's pairing
 proof over lists, with Mathlib's `ZMod.wilsons_lemma` as the statement
 only. The Chinese remainder theorem for the integers (`IntCRT`,
 `IntModCRT`) specialises section 9's `ChineseRemainder`; its round

@@ -222,7 +222,7 @@ Notes:
 60. (the totient by counting, computing, and the count of units; statement list from Mathlib `Nat.totient`, `ZMod.card_units_eq_totient`, `Nat.totient_prime`)
 61. (powers of classes; through `Algebra/RingUnits`' group of units, Euler's and Fermat's theorems; statement list from Mathlib `ZMod.pow_totient`, `ZMod.pow_card_sub_one_eq_one`)
 62. (the classes of `m, ..., 1` as a list without repetition of the nonzero classes, with product the class of `m!`; the product computes)
-63. (Wilson's theorem through the inverse pairs, the square roots of one from `Hierarchy/DecField`; statement from Mathlib `ZMod.wilsons_lemma`)
+63. (Wilson's theorem at `zmod p`, the list of nonzero residues given to `Algebra/WilsonField`'s theorem for any decidable field; statement from Mathlib `ZMod.wilsons_lemma`)
 64. (the solution the Bézout combination, unique, computing; statement list from Stdlib `ZArith.Znumtheory`, Mathlib `Int.chineseRemainder`)
 65. (the ring equivalence of `zmod (m n)` with the product by least residues; no Univalence; the inverse computes; statement from Mathlib `ZMod.chineseRemainder`)
 66. Mathlib `Finite.injective_iff_bijective`; a map moving no index down is the identity, added 2026-10-18 for triangular determinants
