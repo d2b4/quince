@@ -111,6 +111,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/Newman.v` | original over `TypeTheory/NormalForm` [75] |
 | `theories/TypeTheory/Binding.v` | original [76] |
 | `theories/TypeTheory/Substitution.v` | original over `TypeTheory/Binding` [77] |
+| `theories/TypeTheory/TermSet.v` | original over `TypeTheory/Binding` and the kernel's `Types.IWType` [78] |
+| `theories/TypeTheory/TermAlgebra.v` | original over `TermSet`, `Categories/FunctorAlgebra` and `ProductCategory` [79] |
 
 Notes:
 
@@ -191,3 +193,5 @@ Notes:
 75. (local confluence; Newman's lemma by Huet's well-founded induction on the source of the peak; Hindley's system `a ← b ⇄ c → d` locally confluent and not confluent; complete systems with decidable reducibility decide conversion, parity under subtracting two as the computing Example; 2026-10-20; Klop, CS-N8701, Definition 1.1 (iv), Theorem 1.6 (ii) and Figure 3, pages 2, 5 and 6; Huet, J. ACM 27 (1980), for the proof)
 76. (binding signatures as a type of operations with arities and binding depths; terms an inductive family over `Fin` scopes, arguments a function of their position; renaming with its lifting under binders, extensional and functorial; the λ-calculus an instance read back as de Bruijn trees, since function-valued arguments do not compare by conversion; 2026-10-21; Altenkirch, Chapman and Uustalu, "Monads need not be endofunctors", LMCS 11 (2015), arXiv 1412.7148v2, Example 2.4, page 5)
 77. (simultaneous substitution lifted under binders by weakening; the three relative monad laws, renaming as substitution by variables, the four renaming and substitution fusion lemmas each lifted by induction on the number of binders; instantiation commuting with substitution; 2026-10-21; Altenkirch, Chapman and Uustalu, Definition 2.1, page 4, and Example 2.4, page 5)
+78. (terms coded as trees of the kernel's indexed W-type, labelled by a scope with a variable or an operation; the index map a first projection with set fibres, so `istrunc_iwtype` makes the trees sets, and the terms a retract of them; 2026-10-21)
+79. (the signature functor and `V + Σ` on `nat`-indexed families of sets; the terms the initial algebra, the fold by structural recursion; scopes discrete, renaming not the presheaf action; 2026-10-21; Fiore, Plotkin and Turi, LICS 1999, section 2, equation (10) and Theorem 2.1, page 5 of the authors' PDF)

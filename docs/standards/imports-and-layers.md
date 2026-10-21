@@ -55,7 +55,7 @@ except `StatsBook/`.
 | `Optimization/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Optimization/` |
 | `MDP/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Optimization/`, `MDP/` |
 | `Tensor/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Tensor/` |
-| `TypeTheory/` | HoTT, `Hierarchy/`, `Combinatorics/`, `OrderTheory/`, `TypeTheory/` |
+| `TypeTheory/` | HoTT, `Hierarchy/`, `Combinatorics/`, `OrderTheory/`, `Categories/`, `TypeTheory/` |
 | `Experiments/` | anything; nothing imports `Experiments/` |
 
 `Statistics/` and `Optimization/` may import `Algebra/` (since
@@ -116,7 +116,10 @@ makes no cycle.
 `TypeTheory/` (since 2026-10-20) imports `Combinatorics/` for the
 paths of `GraphPaths`, which are its reduction and conversion, and
 `OrderTheory/` for well-founded relations, which are termination. Neither
-imports `TypeTheory/`, so this makes no cycle.
+imports `TypeTheory/`, so this makes no cycle. It imports `Categories/`
+(since 2026-10-21) for functor algebras, so that syntax is an initial
+algebra; `Categories/` imports only `Hierarchy/`, so this makes no
+cycle either.
 
 `Analysis/`, and every layer that may import `Analysis/` (`Topology/`,
 `Measure/`, `Probability/`, `Statistics/`, `Optimization/`, `MDP/`,

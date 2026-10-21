@@ -147,6 +147,7 @@
 | UniMath.CategoryTheory.FunctorAlgebras (Algebra_Definition, Lambeks_lemma; section Nats in sets) | `theories/Categories/FunctorAlgebra.v` | 813 | adapted [60] |
 | UniMath.CategoryTheory.Chains.Chains (nat_graph, initChain, is_omega_cocont); Limits.Graphs.Colimits (mapdiagram, mapcocone) | `theories/Categories/Chain.v` | 150 | adapted (chains built from objects and neighbouring morphisms, cocones from legs commuting with them; `chain_mor` and connectedness not ported) |
 | UniMath.CategoryTheory.Chains.Adamek | `theories/Categories/Adamek.v` | 212 | reproved [61] |
+| UniMath.CategoryTheory.ProductCategory (product_precategory, power_category, family_functor, pr_functor) | `theories/Categories/ProductCategory.v` | 207 | adapted [62] |
 
 Notes:
 
@@ -254,3 +255,4 @@ over the `Hierarchy` operation classes and moved to `theories/Hierarchy/`
 instances live in the file of each class.
 60. (records with named projections for algebras, morphisms a sigma with the commuting square; the precategory directly rather than through displayed categories; univalence of the algebra category not ported; the natural numbers the initial algebra of `1 + X` in sets with the fold by recursion, upstream's section Nats being over a category with coproducts; Lambek's inverse computes the predecessor)
 61. (the structure map is the colimit arrow out of `F L` itself, and the algebra law and uniqueness are proved on the legs `F ιₙ` without its inverse; upstream builds the inverse from a second colimit cocone and an isomorphism of colimits; that the map is an isomorphism follows by Lambek's lemma)
+62. (the operation classes of `Category` in place of `precategory_data`, the laws componentwise by `path_forall`; the delta and tuple functors and `functor_into_product_weq` not ported; 2026-10-21)
