@@ -47,7 +47,7 @@ Qed.
 Lemma apart_ne {A : Type} `{IsApart A} (x y : A) : x ≶ y -> x <> y.
 Proof.
   intros a p. destruct p. exact (irreflexivity x a).
-Defined.
+Qed.
 
 (** * 2. Tight apartness *)
 
@@ -92,7 +92,7 @@ Section DecidablePaths.
       destruct (dec (x = z)) as [e | ne].
       + apply tr. right. intro q. exact (p (e @ q)).
       + exact (tr (inl ne)).
-  Defined.
+  Qed.
 
   Definition istightapart_decidable : @IsTightApart A apart_decidable.
   Proof.
@@ -101,7 +101,7 @@ Section DecidablePaths.
     - intros x y nn. destruct (dec (x = y)) as [e | ne].
       + exact e.
       + elim (nn ne).
-  Defined.
+  Qed.
 
 End DecidablePaths.
 
@@ -123,6 +123,6 @@ Section Examples.
       + intros x y e. exact e.
       + intros x y e. elim e.
     - intros [] [] _. reflexivity.
-  Defined.
+  Qed.
 
 End Examples.

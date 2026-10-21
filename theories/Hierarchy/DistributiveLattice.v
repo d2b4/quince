@@ -120,6 +120,7 @@ End ComplementsUnique.
 
 (** * 4. Bool is distributive *)
 
+(** [Defined]: [isdistributivelattice_bool_computes] reduces through it. *)
 Global Instance isdistributivelattice_bool : IsDistributiveLattice Bool.
 Proof.
   constructor.

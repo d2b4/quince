@@ -47,13 +47,13 @@ Section LatticeOrder.
   Global Instance reflexive_lattice_le : Reflexive (A := A) le.
   Proof.
     intro x. exact (meet_idem x).
-  Defined.
+  Qed.
 
   Lemma antisymm_lattice_le (x y : A) : x ≤ y -> y ≤ x -> x = y.
   Proof.
     intros Hxy Hyx. unfold le, le_lattice, lattice_le in *.
     exact (Hxy^ @ meet_comm x y @ Hyx).
-  Defined.
+  Qed.
 
   Global Instance transitive_lattice_le : Transitive (A := A) le.
   Proof.
@@ -62,19 +62,19 @@ Section LatticeOrder.
            @ (meet_assoc x y z)^
            @ ap (meet x) Hyz
            @ Hxy).
-  Defined.
+  Qed.
 
   Global Instance preorder_lattice_le : PreOrder (A := A) le.
   Proof.
     constructor; exact _.
-  Defined.
+  Qed.
 
   Global Instance ispartialorder_lattice : IsPartialOrder A.
   Proof.
     constructor.
     - constructor; exact _.
     - exact antisymm_lattice_le.
-  Defined.
+  Qed.
 
 End LatticeOrder.
 
@@ -90,7 +90,7 @@ Section LatticeOrderProperties.
     exact (meet_comm (x ⊓ y) x
            @ meet_assoc x x y
            @ ap (fun w => w ⊓ y) (meet_idem x)).
-  Defined.
+  Qed.
 
   Lemma meet_le_r (x y : A) : x ⊓ y ≤ y.
   Proof.
@@ -101,7 +101,7 @@ Section LatticeOrderProperties.
            @ meet_assoc y y x
            @ ap (fun w => w ⊓ x) (meet_idem y)
            @ meet_comm y x).
-  Defined.
+  Qed.
 
   Lemma meet_le_case (x y z : A) : z ≤ x -> z ≤ y -> z ≤ x ⊓ y.
   Proof.
@@ -109,18 +109,18 @@ Section LatticeOrderProperties.
     exact (meet_assoc z x y
            @ ap (fun w => w ⊓ y) Hzx
            @ Hzy).
-  Defined.
+  Qed.
 
   Lemma join_le_l (x y : A) : x ≤ x ⊔ y.
   Proof.
     exact (meet_absorb x y).
-  Defined.
+  Qed.
 
   Lemma join_le_r (x y : A) : y ≤ x ⊔ y.
   Proof.
     unfold le, le_lattice, lattice_le.
     exact (ap (meet y) (join_comm x y) @ meet_absorb y x).
-  Defined.
+  Qed.
 
   Lemma join_le_case (x y z : A) : x ≤ z -> y ≤ z -> x ⊔ y ≤ z.
   Proof.
@@ -140,19 +140,19 @@ Section LatticeOrderProperties.
     exact (ap (meet (x ⊔ y))
               ((join_assoc x y z)^ @ ap (join x) Hyz' @ Hxz')^
            @ meet_absorb (x ⊔ y) z).
-  Defined.
+  Qed.
 
   (** * 4. Equivalent characterisations of the order *)
 
   Lemma meet_le_eq_l (x y : A) : x ≤ y -> x ⊓ y = x.
   Proof.
     intro H'. exact H'.
-  Defined.
+  Qed.
 
   Lemma meet_le_eq_r (x y : A) : y ≤ x -> x ⊓ y = y.
   Proof.
     intro H'. exact (meet_comm x y @ H').
-  Defined.
+  Qed.
 
   Lemma join_le_eq_l (x y : A) : y ≤ x -> x ⊔ y = x.
   Proof.
@@ -160,11 +160,11 @@ Section LatticeOrderProperties.
     exact (ap (join x) H'^
            @ ap (join x) (meet_comm y x)
            @ join_absorb x y).
-  Defined.
+  Qed.
 
   Lemma join_le_eq_r (x y : A) : x ≤ y -> x ⊔ y = y.
   Proof.
     intro H'. exact (join_comm x y @ join_le_eq_l y x H').
-  Defined.
+  Qed.
 
 End LatticeOrderProperties.

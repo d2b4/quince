@@ -32,12 +32,12 @@
 | UniMath.OrderTheory.DCPOs.Core.DirectedSets | `theories/OrderTheory/DirectedSets.v` | 310 | 200 | reproved (directed sets are a record, not a sigma type) |
 | UniMath.OrderTheory.DCPOs.Core.WayBelow | `theories/OrderTheory/WayBelow.v` | 194 | 129 | mechanical |
 | UniMath.OrderTheory.Lattice.CompleteHeyting (the derived top, bottom and lub) | `theories/Hierarchy/CompleteLattice.v` | 756 | 137 | reproved [14] |
-| UniMath.OrderTheory.Lattice.Lattice (lattice axioms) | `theories/Hierarchy/Lattice.v` | 1612 | 157 | reproved [15] |
+| UniMath.OrderTheory.Lattice.Lattice (lattice axioms) | `theories/Hierarchy/Lattice.v` | 1612 | 159 | reproved [15] |
 | UniMath.OrderTheory.Lattice.Lattice (the `Lle` sections) | `theories/Hierarchy/LatticeOrder.v` | 1612 | 170 | reproved (the order is a low-priority `Le` instance and an `IsPartialOrder`) |
 | UniMath.OrderTheory.Lattice.Bounded | `theories/Hierarchy/BoundedLattice.v` | 55 | 109 | reproved (`IsBoundedLattice` class; Bool instance added) |
 | UniMath.OrderTheory.Lattice.Lattice and Lattice.Bounded | `theories/Hierarchy/HPropLattice.v` | 55 | 138 | reproved (under Univalence; instances of the lattice classes) |
 | UniMath.OrderTheory.Lattice.Complement | `theories/Hierarchy/Complement.v` | 35 | 72 | adapted (over `IsBoundedLattice`; the choice of complements moved into `IsBooleanAlgebra`) |
-| UniMath.OrderTheory.Lattice.Distributive | `theories/Hierarchy/DistributiveLattice.v` | 109 | 131 | reproved (`IsDistributiveLattice` class; dual laws proved directly; duality as a named instance) |
+| UniMath.OrderTheory.Lattice.Distributive | `theories/Hierarchy/DistributiveLattice.v` | 109 | 132 | reproved (`IsDistributiveLattice` class; dual laws proved directly; duality as a named instance) |
 | UniMath.OrderTheory.Lattice.Boolean | `theories/Hierarchy/BooleanAlgebra.v` | 83 | 85 | reproved [16] |
 | UniMath.OrderTheory.Preorders | `theories/OrderTheory/Preorders.v` | 132 | 136 | reproved (downward closed subtypes are a record, not a sigma type) |
 | UniMath.OrderTheory.DCPOs.Core.ScottContinuous (sections 1-3) | `theories/OrderTheory/ScottContinuous.v` | 619 | 194 | adapted (is_monotone defined here; structure-identity, Scott-topology and apartness sections not ported) |

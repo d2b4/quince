@@ -175,7 +175,7 @@ Section DecidableApartRing.
     - exact isapart_decidable.
     - exact (decidable_ext plus).
     - exact (decidable_ext mult).
-  Defined.
+  Qed.
 
 End DecidableApartRing.
 

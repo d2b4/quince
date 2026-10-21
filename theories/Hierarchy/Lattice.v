@@ -60,6 +60,8 @@ Section AbsorbConstructor.
     (mabsorb : forall x y : A, x ⊓ (x ⊔ y) = x)
     (jabsorb : forall x y : A, x ⊔ (x ⊓ y) = x).
 
+  (** [Defined], with the two below: [islattice_bool_computes]
+      reduces the idempotence of Bool's lattice through them. *)
   Lemma meet_idem_of_absorb (x : A) : x ⊓ x = x.
   Proof.
     exact (ap (meet x) (jabsorb x x)^ @ mabsorb x (x ⊓ x)).

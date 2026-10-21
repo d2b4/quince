@@ -61,7 +61,7 @@ Section DecidablePseudoOrder.
     - intros x y. split.
       + intro n. destruct (tri x y) as [[l | e] | g]; [exact (inl l) | elim (n e) | exact (inr g)].
       + intros [p | p]; [exact (lt_ne x y p) | exact (fun e => lt_ne y x p e^)].
-  Defined.
+  Qed.
 
   Definition isfullpseudoorder_decidable : @IsFullPseudoOrder A apart_decidable _ _.
   Proof.
@@ -74,7 +74,7 @@ Section DecidablePseudoOrder.
         * exact (strict_ordered_ring_lt_le x y l).
         * destruct e. exact (reflexivity x).
         * elim (n g).
-  Defined.
+  Qed.
 
   (** * 2. The pseudo-ordered ring *)
 
@@ -85,7 +85,7 @@ Section DecidablePseudoOrder.
     - exact isfullpseudoorder_decidable.
     - exact strict_ordered_ring_plus_lt_l.
     - exact strict_ordered_ring_mult_pos.
-  Defined.
+  Qed.
 
   (** * 3. Minimum and maximum *)
 
@@ -116,7 +116,7 @@ Section DecidablePseudoOrder.
     all: try exact (strict_ordered_ring_lt_le _ _ g).
     all: try (destruct e; exact (reflexivity _)).
     all: assumption.
-  Defined.
+  Qed.
 
   (** * 4. The constructive ordered field *)
 

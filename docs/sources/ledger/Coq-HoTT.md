@@ -17,7 +17,7 @@
 | --- | --- | --- | --- | --- |
 | HoTT.Classes.interfaces.canonical_names (operation classes) | `theories/Hierarchy/Operations.v` | 513 | 95 | reproved [1] |
 | HoTT.Classes.interfaces.canonical_names (`mc_scope` notations) | `theories/Hierarchy/Notations.v` | 513 | 90 | adapted [2] |
-| HoTT.Classes.interfaces.orders and canonical_names | `theories/Hierarchy/Orders.v` | 199 | 222 | reproved [3] |
+| HoTT.Classes.interfaces.orders and canonical_names | `theories/Hierarchy/Orders.v` | 199 | 230 | reproved [3] |
 | HoTT.Classes.interfaces.abstract_algebra | `theories/Hierarchy/Apartness.v` | 463 | 128 | reproved [4] |
 | HoTT.Classes.interfaces.abstract_algebra (`IsSemiGroup` through `IsAbGroup`) | `theories/Hierarchy/Monoid.v` | 463 | 239 | reproved [5] |
 | HoTT.Classes.interfaces.abstract_algebra | `theories/Hierarchy/Ring.v` | 463 | 231 | reproved [6] |

@@ -85,7 +85,7 @@ Section PseudoOrderLemmas.
     - intros x p. exact (pseudo_order_antisym x x (p, p)).
     - intros x y z p q. refine (Trunc_rec _ (pseudo_order_cotrans x y p z)).
       intros [r | r]; [exact r | elim (pseudo_order_antisym y z (q, r))].
-  Defined.
+  Qed.
 
   Lemma nlt_trans (x y z : A) (p : ~ (x < y)) (q : ~ (y < z)) : ~ (x < z).
   Proof.
@@ -132,7 +132,7 @@ Section FullPseudoOrderLemmas.
     - intros x y z p q. apply not_lt_le_flip.
       exact (nlt_trans z y x (le_not_lt_flip y z q) (le_not_lt_flip x y p)).
     - intros x y p q. exact (nlt_antisym x y (le_not_lt_flip y x q) (le_not_lt_flip x y p)).
-  Defined.
+  Qed.
 
   Lemma lt_le (x y : A) (p : x < y) : x ≤ y.
   Proof. apply not_lt_le_flip. intro q. exact (pseudo_order_antisym x y (p, q)). Qed.
@@ -187,6 +187,6 @@ Section Examples.
     - intros x y p. elim p.
     - intros x y. split; [intro e; elim e | intros [e | e]; exact e].
     - intros x y. split; [intros _ e; exact e | intros _; exact tt].
-  Defined.
+  Qed.
 
 End Examples.

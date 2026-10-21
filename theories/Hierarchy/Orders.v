@@ -72,7 +72,10 @@ Proof.
   reflexivity.
 Qed.
 
-(** Paths on a set form an equivalence relation. *)
+(** Paths on a set form an equivalence relation. [Defined]: instance
+    search may reach [IsHProp (x = y)] through it, and two such proofs
+    agree, as [Measure/ExtendedSup]'s and [Topology/LinearFunctional]'s
+    examples need, only when it reduces to the kernel's. *)
 Global Instance isequivrel_paths (A : Type) `{IsHSet A} : IsEquivRel (@paths A).
 Proof. constructor; exact _. Defined.
 
@@ -91,7 +94,9 @@ Proof.
   reflexivity.
 Qed.
 
-(** The kernel's bundled form, for files that quantify over it. *)
+(** The kernel's bundled form, for files that quantify over it.
+    [Defined]: [OrderTheory/DCPOs] types a DCPO's completeness through
+    it, so [make_dcpo] needs it to reduce to the preorder it is given. *)
 Global Instance preorder_le {A : Type} `{IsPreOrder A} : PreOrder (A := A) le.
 Proof. constructor; exact _. Defined.
 
@@ -122,6 +127,9 @@ Qed.
 (** A partial order from the kernel's [PreOrder] over an explicit
     relation, antisymmetry and mereness: the form the bundled records of
     [OrderTheory] are built in. *)
+(** [Defined]: [OrderTheory/DCPOs]' [make_dcpo] builds a DCPO through
+    it, and needs it, with [preorder_le], to reduce to the preorder it
+    is given. *)
 Definition ispartialorder_of_laws {A : Type} (R : Relation A)
     (pre : PreOrder R) (mere : forall x y : A, IsHProp (R x y))
     (anti : forall x y : A, R x y -> R y x -> x = y)
@@ -168,7 +176,7 @@ Global Instance asymmetric_isstrictorder {A : Type} `{IsStrictOrder A}
   : Asymmetric (A := A) lt.
 Proof.
   intros x y p q. exact (irreflexivity x (transitivity p q)).
-Defined.
+Qed.
 
 (** * 7. Examples on [Unit] *)
 
@@ -184,7 +192,7 @@ Section Examples.
     - intro x. exact tt.
     - intros x y _. exact tt.
     - intros x y z _ _. exact tt.
-  Defined.
+  Qed.
 
   Example ispreorder_unit : IsPreOrder Unit.
   Proof.
@@ -192,21 +200,21 @@ Section Examples.
     - exact _.
     - intro x. exact tt.
     - intros x y z _ _. exact tt.
-  Defined.
+  Qed.
 
   Example ispartialorder_unit : IsPartialOrder Unit.
   Proof.
     constructor.
     - exact ispreorder_unit.
     - intros [] [] _ _. reflexivity.
-  Defined.
+  Qed.
 
   Example istotalorder_unit : IsTotalOrder Unit.
   Proof.
     constructor.
     - exact ispartialorder_unit.
     - intros x y. exact (tr (inl tt)).
-  Defined.
+  Qed.
 
   Example isstrictorder_unit : IsStrictOrder Unit.
   Proof.
@@ -214,7 +222,7 @@ Section Examples.
     - exact _.
     - intros x e. exact e.
     - intros x y z e. elim e.
-  Defined.
+  Qed.
 
   Example ishset_unit_of_order : IsHSet Unit
     := @ishset_ispartialorder Unit le_unit ispartialorder_unit.

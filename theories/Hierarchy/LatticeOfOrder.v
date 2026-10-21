@@ -147,6 +147,6 @@ Section Examples.
     - intro x. exact tt.
     - intros x y z _ _. exact tt.
     - intros [] [] _ _. reflexivity.
-  Defined.
+  Qed.
 
 End Examples.

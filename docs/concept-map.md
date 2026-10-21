@@ -501,16 +501,5 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 ## Known defects, in the order the process takes them
 
-Open from the second review of section 1 (2026-10-20):
-
-1. About 39 proofs of propositions in `Hierarchy/` end in `Defined`,
-   against `docs/standards/proofs.md`: `LatticeOrder`'s order instances
-   and its meet and join bounds (15), the instances and Unit examples
-   of `Orders`, `Apartness`, `PseudoOrder`, `DecidablePseudoOrder`,
-   `LatticeOfOrder` and `ApartRing`, `Lattice`'s idempotence lemmas,
-   and the Bool lattice instances. Qed keeps unfolding from reaching
-   proofs nothing computes with, and every layer resolves these
-   instances. Fix: end them in `Qed`, keeping `Defined` where an
-   Example or a later proof reduces through one, as the tensor fix
-   did; the data (`DecField`'s two sums, `bool_complement`,
-   `ordered_field_decidable_paths`) keep `Defined`.
+None is open. The last of the second section 1 review's findings were
+fixed on 2026-10-20.
