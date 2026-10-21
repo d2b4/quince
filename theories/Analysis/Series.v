@@ -46,6 +46,10 @@ Lemma infinite_sum_unique (f : nat -> R) (l1 l2 : R)
   : infinite_sum f l1 -> infinite_sum f l2 -> l1 = l2.
 Proof. exact (UL_sequence _ l1 l2). Qed.
 
+Lemma infinite_sum_ext (f g : nat -> R) (l : R) (h : forall i, f i = g i)
+  : infinite_sum f l -> infinite_sum g l.
+Proof. exact (Un_cv_ext _ _ l (fun n => sum_eq f g n (fun i _ => h i))). Qed.
+
 Lemma infinite_sum_plus (f g : nat -> R) (l m : R)
   : infinite_sum f l -> infinite_sum g m -> infinite_sum (fun i => f i + g i) (l + m).
 Proof.

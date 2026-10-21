@@ -95,13 +95,6 @@ Proof.
   refine (Rle_rewrite_l (Rplus_opp_r 1) (Rplus_le_compat _ _ _ _ N1 hx)).
 Qed.
 
-Lemma Un_cv_subseq (u : nat -> R) (l : R) (phi : nat -> nat) (hphi : forall m, (m <= phi m)%nat)
-  : Un_cv u l -> Un_cv (fun m => u (phi m)) l.
-Proof.
-  intros hu eps he. refine (Trunc_functor (-1) _ (hu eps he)). intros [N hN].
-  exists N. intros m hm. exact (hN _ (leq_trans hm (hphi m))).
-Qed.
-
 Theorem exps_ineq1_le (x : R) : 1 + x ≤ exps x.
 Proof.
   destruct (Rle_lt_dec (neg 1) x) as [hx | hx].

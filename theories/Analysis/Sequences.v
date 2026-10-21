@@ -12,7 +12,8 @@
 
     Contents:
     1. Halves
-    2. [Un_cv]; constants, extensionality, shifts (by [k] and by one)
+    2. [Un_cv]; constants, extensionality, shifts (by [k] and by one),
+       subsequences
     3. Uniqueness of the limit
 
     Layer: Analysis.
@@ -99,6 +100,14 @@ Qed.
 Lemma Un_cv_unshift_S (u : nat -> R) (l : R) : Un_cv (fun n => u (S n)) l -> Un_cv u l.
 Proof.
   intro Hu. exact (Un_cv_unshift u l 1 (Un_cv_ext _ _ _ (fun n => ap u (nat_add_1 n)^) Hu)).
+Qed.
+
+(** A subsequence along indices with [m ≤ φ m] has the same limit. *)
+Lemma Un_cv_subseq (u : nat -> R) (l : R) (φ : nat -> nat) (hφ : forall m, (m <= φ m)%nat)
+  : Un_cv u l -> Un_cv (fun m => u (φ m)) l.
+Proof.
+  intros hu eps he. refine (Trunc_functor (-1) _ (hu eps he)). intros [N hN].
+  exists N. intros m hm. exact (hN _ (leq_trans hm (hφ m))).
 Qed.
 
 (** * 3. Uniqueness of the limit *)

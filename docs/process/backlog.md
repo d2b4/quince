@@ -243,3 +243,10 @@ maintain status columns.
   rows appended to sections 5, 6, 7, 11, 12 and 13. Their chapter and
   section numbers not marked † in `docs/literature/` are from memory:
   check each against the work before a file header cites it.
+- 2026-10-21: section 5's Heine–Borel row in `R`ⁿ (compactness by open
+  covers, `Topology/Compact`) is blocked on section 12: closed bounded
+  boxes are compact once either finite products of compact spaces are
+  (Tychonoff (a)) or sequentially compact metric spaces are compact
+  (the compact metric spaces row), and the box's Euclidean metric is
+  compared with the product. Both are absent; take one, then this row,
+  which may then land in `Topology/`.

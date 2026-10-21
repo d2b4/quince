@@ -1,6 +1,5 @@
 (** The Bolzano–Weierstrass theorem: a bounded real sequence has a
-    convergent subsequence. A subsequence of a convergent sequence
-    converges to the same limit. By [MonotoneSubsequence] a bounded
+    convergent subsequence. By [MonotoneSubsequence] a bounded
     sequence has a monotone subsequence, which converges by
     [MonotoneConvergence] (a decreasing one through its negation). In
     [R]ⁿ, as section 11's [fvec n] over [R], a bounded sequence has a
@@ -15,7 +14,7 @@
     omniscience.
 
     Contents:
-    1. Subsequences of convergent sequences
+    1. Bounds
     2. Bolzano–Weierstrass on the line
     3. In [R]ⁿ, coordinatewise
 
@@ -39,14 +38,7 @@ From Quince.Analysis Require Import Sequences LimitAlgebra MonotoneConvergence
 Local Open Scope hierarchy_scope.
 Local Open Scope type_scope.
 
-(** * 1. Subsequences of convergent sequences *)
-
-Lemma Un_cv_subsequence (u : nat -> R) (l : R) (φ : nat -> nat) (hφ : increasing_index φ)
-  : Un_cv u l -> Un_cv (fun k => u (φ k)) l.
-Proof.
-  intros h eps heps. refine (Trunc_functor (-1) _ (h eps heps)). intros [N hN].
-  exists N. intros k hk. exact (hN (φ k) (leq_trans hk (increasing_index_ge φ hφ k))).
-Qed.
+(** * 1. Bounds *)
 
 (** A sequence bounded in absolute value has its terms bounded above. *)
 Lemma bound_EUn_abs (v : nat -> R) (M : R) (hb : forall n, Rabs (v n) ≤ M) : bound (EUn v).
@@ -67,7 +59,9 @@ Section Line.
     destruct (monotone_subsequence u) as [φ [hφ [g | d]]]; exists φ; split; try exact hφ.
     - exact (growing_cv _ g (bound_EUn_abs _ M (fun k => hb (φ k)))).
     - destruct (growing_cv (fun k => - u (φ k)) (fun k => Ropp_le_contravar _ _ (d k))
-                  (bound_EUn_abs _ M (fun k => transport (fun x => x ≤ M) (Rabs_Ropp _)^ (hb (φ k))))) as [l hl].
+                  (bound_EUn_abs _ M
+                     (fun k => transport (fun x => x ≤ M) (Rabs_Ropp _)^ (hb (φ k)))))
+        as [l hl].
       exists (- l). refine (Un_cv_ext _ _ _ _ _). 2: exact (CV_opp _ _ hl).
       intro k. exact (Ropp_involutive _).
   Qed.
@@ -88,6 +82,6 @@ Proof.
       as [ψ [hψ [a ha]]].
     exists (fun k => φ (ψ k)). split; [exact (increasing_index_compose φ ψ hφ hψ) |].
     exists (fun i => match i with inl i => l i | inr _ => a end). intros [i | []].
-    + exact (Un_cv_subsequence _ _ ψ hψ (hl i)).
+    + exact (Un_cv_subseq _ _ ψ (increasing_index_ge ψ hψ) (hl i)).
     + exact ha.
 Qed.
