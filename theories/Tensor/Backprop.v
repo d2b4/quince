@@ -17,7 +17,8 @@
     statement that reverse mode transposes forward mode. Expressions
     here are trees, so a subexpression used twice is evaluated and
     differentiated twice; the shared intermediates of a tape are the
-    next node.
+    next node, which inlines a tape into an expression by substituting
+    expressions for variables.
 
     Original; Selsam, Liang and Dill, "Developing bug-free machine
     learning systems with formal mathematics" (Certigrad), ICML 2017,
@@ -30,6 +31,7 @@
     3. The backward pass is linear in its seed
     4. The backward pass computes the gradient
     5. Reverse mode transposes forward mode
+    6. Substitution
 
     Layer: Tensor.
     Dependencies: Analysis GradientProduct, Gradient, FrechetDerivative,
@@ -203,3 +205,31 @@ Section Gradient.
   Qed.
 
 End Gradient.
+
+(** * 6. Substitution *)
+
+(** Substituting expressions over [k] slots for the [m] variables. *)
+Fixpoint sexpr_subst {m k : nat} (e : sexpr m) (sigma : Fin m -> sexpr k) : sexpr k :=
+  match e with
+  | sx_var i => sigma i
+  | sx_const c => sx_const c
+  | sx_add u v => sx_add (sexpr_subst u sigma) (sexpr_subst v sigma)
+  | sx_mul u v => sx_mul (sexpr_subst u sigma) (sexpr_subst v sigma)
+  | sx_prim p u => sx_prim p (sexpr_subst u sigma)
+  end.
+
+Example sexpr_subst_at {m k : nat} (i j : Fin m) (sigma : Fin m -> sexpr k)
+  : sexpr_subst (sx_mul (sx_var i) (sx_var j)) sigma = sx_mul (sigma i) (sigma j)
+  := idpath.
+
+Theorem sexpr_eval_subst {m k : nat} (e : sexpr m) (sigma : Fin m -> sexpr k)
+  (x : fvec (R := R) k)
+  : sexpr_eval (sexpr_subst e sigma) x = sexpr_eval e (fun i => sexpr_eval (sigma i) x).
+Proof.
+  induction e as [i | c | u IHu v IHv | u IHu v IHv | p u IHu]; cbn.
+  - reflexivity.
+  - reflexivity.
+  - rewrite IHu, IHv. reflexivity.
+  - rewrite IHu, IHv. reflexivity.
+  - rewrite IHu. reflexivity.
+Qed.
