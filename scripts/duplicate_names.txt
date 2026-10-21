@@ -51,7 +51,6 @@ integral_zero the integral of zero for the Lebesgue integral (Measure/Integrable
 is_upper_bound an upper bound of a family in an order (Hierarchy/CompleteLattice) and of a predicate on R (Reals/Completeness)
 ismeasure_sub a measure restricted to a sub-σ-algebra, as a definition (Measure/Measure) and as an instance (Measure/SubSigma)
 iter_succ the update rules of two different iterations (MDP/BanditMonotone, SoftmaxScores)
-kernel the kernel of a group map (Algebra) and the solutions of a linear system (LinearAlgebra)
 kl_nonneg the StatsBook track, stated over its own primitives as StatProofBook states them, beside the measure-theoretic statements of Probability/, MDP/ and LinearAlgebra/
 lim_unique uniqueness of a categorical limit (Categories) and of a metric limit (Topology)
 lt_plus_pos a linarith test over any ordered field (Numbers/LinarithTests) and a lemma at R (MDP/SoftmaxScores)

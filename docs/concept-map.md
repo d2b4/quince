@@ -533,12 +533,4 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-Found by the second section 9 review (2026-10-21).
-
-- **S9-3. `LinearAlgebra/Solutions`' `kernel` restates `KernelImage`'s.**
-  `kernel A := solutions A 0` is the total space of `Algebra/KernelImage`'s
-  `kernel (matrix_apply A)`, which `Submodule` already makes a submodule;
-  `scripts/duplicate_names.txt` lists `kernel` as two notions. Builds on
-  it: nothing outside `Solutions`. Fix: the matrix
-  kernel is defined from `KernelImage`'s under its own name, and the
-  `duplicate_names.txt` line goes.
+None is open.

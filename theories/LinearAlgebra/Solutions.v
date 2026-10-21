@@ -1,8 +1,10 @@
 (** The solutions of a linear system [A v = b]. Given one solution
     [v0], subtracting it is an equivalence from the solutions onto the
     kernel, the solutions of [A v = 0]: the solutions are [v0] plus the
-    kernel. The solutions are the fibre of [v ↦ A v] over [b], so when
-    [A] is invertible there is exactly one. An invertible left factor
+    kernel. The matrix kernel is the total space of Algebra/KernelImage's
+    [kernel] of [v ↦ A v], which Algebra/Submodule makes a submodule.
+    The solutions are the fibre of [v ↦ A v] over [b], so when [A] is
+    invertible there is exactly one. An invertible left factor
     keeps the solutions.
 
     Original over section 11's LinearMap and RowSwitch; the statements
@@ -16,15 +18,16 @@
     3. Exactly one solution
 
     Layer: LinearAlgebra.
-    Dependencies: LinearMap, RowSwitch; Algebra Module, ModuleHom,
-    FreeModule, Matrix, MatrixRing, CRingTactic; Hierarchy Operations, Notations, Monoid, Ring; HoTT
-    Basics, Types, Spaces.Finite.
+    Dependencies: LinearMap, RowSwitch; Algebra KernelImage, Module,
+    ModuleHom, Submodule, FreeModule, Matrix, MatrixRing, CRingTactic;
+    Hierarchy Operations, Notations, Monoid, Ring; HoTT Basics, Types,
+    Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
-From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing CRingTactic.
+From Quince.Algebra Require Import KernelImage Module ModuleHom Submodule FreeModule Matrix MatrixRing CRingTactic.
 From Quince.LinearAlgebra Require Import LinearMap RowSwitch.
 
 Local Open Scope hierarchy_scope.
@@ -38,13 +41,22 @@ Section Solutions.
   Definition solutions {m n : nat} (A : matrix (R := R) m n) (b : fvec (R := R) m) : Type
     := {v : fvec n & matrix_apply A v = b}.
 
-  Definition kernel {m n : nat} (A : matrix (R := R) m n) : Type := solutions A 0.
+  (** [KernelImage]'s kernel of [v ↦ A v], as a type. *)
+
+  Definition matrix_kernel {m n : nat} (A : matrix (R := R) m n) : Type
+    := {v : fvec n & kernel (eB := 0) (matrix_apply A) v}.
+
+  Example matrix_kernel_solutions {m n : nat} (A : matrix (R := R) m n)
+    : matrix_kernel A = solutions A 0 := idpath.
+
+  Example issubmodule_matrix_kernel {m n : nat} (A : matrix (R := R) m n)
+    : IsSubmodule (R := R) (kernel (eB := 0) (matrix_apply A)) := _.
 
   Lemma matrix_apply_zero {m n : nat} (A : matrix (R := R) m n)
     : matrix_apply A (0 : fvec n) = 0.
   Proof. exact (modulehom_zero (R := R) (matrix_apply A)). Qed.
 
-  Example kernel_zero {m n : nat} (A : matrix (R := R) m n) : kernel A
+  Example matrix_kernel_zero {m n : nat} (A : matrix (R := R) m n) : matrix_kernel A
     := (0; matrix_apply_zero A).
 
   (** * 2. One solution plus the kernel *)
@@ -56,7 +68,7 @@ Section Solutions.
   Qed.
 
   Definition equiv_solutions_kernel {m n : nat} (A : matrix (R := R) m n) (b : fvec m)
-    (v0 : solutions A b) : solutions A b <~> kernel A.
+    (v0 : solutions A b) : solutions A b <~> matrix_kernel A.
   Proof.
     snapply equiv_adjointify.
     - intros [v e]. refine (v - v0.1; _).
