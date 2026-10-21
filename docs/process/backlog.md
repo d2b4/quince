@@ -162,3 +162,14 @@ maintain status columns.
   `markov`, `chebyshev`, `variance` (finite-space files of
   `Probability/` beside the measure-theoretic ones). The next review of
   sections 5, 6 and 13 reads them.
+- 2026-10-20: Owner request (Dan): the kernel-line check of
+  `scripts/check_standards.sh` resolves every import itself, running
+  `find` over the whole HoTT install per module per import line (about
+  21 of the script's 38 s with nothing to rebuild), though the library
+  imports only 28 distinct HoTT files. Read instead the dependencies
+  dune has resolved, in `_build/default/theories/.Quince.theory.d`,
+  classify each HoTT dependency by its top-level directory under
+  `user-contrib/HoTT/` against `KERNEL_MODULES` in one awk pass,
+  matching the path suffix only; fail when the file is missing, empty,
+  or lacks an entry for a file under `theories/`; and fix or record any
+  violation the wider dependencies reveal.
