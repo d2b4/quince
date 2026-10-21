@@ -61,7 +61,7 @@ Section Complete.
     Context (p : R) (hp : 1 ≤ p).
 
     Global Instance ishset_lpfun : IsHSet (LpFun mu p).
-    Proof. exact (istrunc_equiv_istrunc _ (ltac:(issig) : _ <~> LpFun mu p)). Defined.
+    Proof. exact (istrunc_equiv_istrunc _ (ltac:(issig) : _ <~> LpFun mu p)). Qed.
 
     Theorem lp_complete : IsComplete (lp_dist mu p hp).
     Proof.
@@ -90,7 +90,7 @@ Section Complete.
   (** * 2. [L∞] is complete *)
 
   Global Instance ishset_linffun : IsHSet (LinfFun mu).
-  Proof. exact (istrunc_equiv_istrunc _ (ltac:(issig) : _ <~> LinfFun mu)). Defined.
+  Proof. exact (istrunc_equiv_istrunc _ (ltac:(issig) : _ <~> LinfFun mu)). Qed.
 
   Theorem linf_complete : IsComplete (linf_dist mu).
   Proof.

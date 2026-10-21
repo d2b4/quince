@@ -101,7 +101,7 @@ Section FromSplitting.
       exact (ff_inv_id FF _).
     - intros b b' b'' g h. unfold rad_mor. rewrite <- ff_inv_comp. apply ap.
       rewrite !assoc'. rewrite (cancel_inv_l (rad_eps b')). reflexivity.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example rad_fobj (b : D) : rad b = (HS b).1 := idpath.
 
@@ -113,7 +113,7 @@ Section FromSplitting.
                (fun b => iso_mor (rad_eps b))).
     intros b b' g. cbn. unfold rad_mor. rewrite (fmor_ff_inv FF).
     exact (assoc' _ _ _ @ ap (cat_comp _) (iso_retr (iso_is_iso (rad_eps b'))) @ id_right _).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition rad_unit : NatTrans (functor_identity C) (functor_compose F rad).
   Proof.
@@ -123,7 +123,7 @@ Section FromSplitting.
     refine (@equiv_inj _ _ (@fmor C D F a (rad_ob (F a'))) (FF _ _) _ _ _).
     rewrite !fmor_comp. unfold rad_mor. rewrite !(fmor_ff_inv FF).
     rewrite (assoc' (iso_mor (rad_eps (F a)))), (cancel_inv_l (rad_eps (F a))). reflexivity.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition rad_adjunction : Adjunction F rad.
   Proof.
@@ -132,21 +132,21 @@ Section FromSplitting.
     - intro d. cbn. unfold rad_mor. rewrite <- ff_inv_comp, (cancel_inv_r (rad_eps d)).
       refine (ap (ff_inv FF) (iso_retr (iso_is_iso (rad_eps (F (rad_ob d))))) @ _).
       exact (ff_inv_id FF _).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Theorem rad_adj_equivalence : AdjEquivalence F.
   Proof.
     snapply (Build_AdjEquivalence C D F rad rad_adjunction).
     - intro c. exact (iso_is_iso (ff_reflect_iso FF (iso_inverse (rad_eps (F c))))).
     - intro d. exact (iso_is_iso (rad_eps d)).
-  Defined.
+  Defined. (* data: the adjoint equivalence, whose inverse catiso_id_adj_equivalence_ob (CategoryIso) reduces *)
 
 End FromSplitting.
 
 Corollary ff_essentially_surjective_adj_equivalence {C D : PreCategory} (U : IsUnivalent C)
   {F : Functor C D} (FF : fully_faithful F) (HE : essentially_surjective F)
   : AdjEquivalence F.
-Proof. exact (rad_adj_equivalence FF (ff_split_essentially_surjective U FF HE)). Defined.
+Proof. exact (rad_adj_equivalence FF (ff_split_essentially_surjective U FF HE)). Defined. (* data: an adjoint equivalence, as rad_adj_equivalence *)
 
 Example rad_identity_ob (C : PreCategory) (b : C)
   : rad_ob (identity_split_essentially_surjective C) b = b := idpath.

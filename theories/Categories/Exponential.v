@@ -55,11 +55,11 @@ Section Exponentials.
 
   Lemma bp_map_pr1 {a a' b b' : C} (f : hom a a') (g : hom b b')
     : cat_comp (bp_map f g) (bp_pr1 (P a' b')) = cat_comp (bp_pr1 (P a b)) f.
-  Proof. exact (bp_pair_pr1 _ _ _). Defined.
+  Proof. exact (bp_pair_pr1 _ _ _). Qed.
 
   Lemma bp_map_pr2 {a a' b b' : C} (f : hom a a') (g : hom b b')
     : cat_comp (bp_map f g) (bp_pr2 (P a' b')) = cat_comp (bp_pr2 (P a b)) g.
-  Proof. exact (bp_pair_pr2 _ _ _). Defined.
+  Proof. exact (bp_pair_pr2 _ _ _). Qed.
 
   Lemma bp_map_id (a b : C) : bp_map (cat_id a) (cat_id b) = cat_id (prod_ob a b).
   Proof.
@@ -97,7 +97,7 @@ Section Exponentials.
 
   Global Instance ishprop_isexponential `{Funext} {a b e : C} (ev : hom (prod_ob e a) b)
     : IsHProp (IsExponential ev).
-  Proof. unfold IsExponential. exact _. Defined.
+  Proof. unfold IsExponential. exact _. Qed.
 
   Record Exponential (a b : C) := {
     exp_ob : C ;
@@ -116,7 +116,7 @@ Section Exponentials.
 
     Lemma exp_beta {c : C} (f : hom (prod_ob c a) b)
       : cat_comp (bp_map (exp_lam f) (cat_id a)) (exp_eval _ _ E) = f.
-    Proof. exact (@center _ (exp_is _ _ E c f)).2. Defined.
+    Proof. exact (@center _ (exp_is _ _ E c f)).2. Qed.
 
     Lemma exp_unique {c : C} (h : hom c (exp_ob _ _ E)) (f : hom (prod_ob c a) b)
       : cat_comp (bp_map h (cat_id a)) (exp_eval _ _ E) = f -> h = exp_lam f.
@@ -152,7 +152,7 @@ Section Exponentials.
               (Build_IsIso C _ _ _ (exp_lam E (exp_eval _ _ F)) _ _)).
     - exact (exp_lam_natural E _ _ @ ap (exp_lam E) (exp_beta F _) @ exp_lam_eval E).
     - exact (exp_lam_natural F _ _ @ ap (exp_lam F) (exp_beta E _) @ exp_lam_eval F).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example iso_exponential_mor {a b : C} (E F : Exponential a b)
     : iso_mor (iso_exponential E F) = exp_lam F (exp_eval _ _ E) := idpath.

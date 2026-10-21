@@ -49,7 +49,7 @@ Proof.
     as [a | [i q]].
   - elim (ne (path_perm (g := perm_id) (fin_injective_ge_id s (fun x y p => equiv_inj s p) a))).
   - exact (i; fst lt_iff_not_geq q).
-Defined.
+Defined. (* data: its value is computed with *)
 
 (** The transposition of the two places of [Fin 2] moves the second down. *)
 Example perm_moves_down_swap `{Funext} (ne : swap (fin_zero : Fin 2) fin_last <> perm_id)
@@ -119,7 +119,7 @@ Section Invertibility.
       refine (ap (fun w => w * det A) (det_right_inverse E' E (snd e))^ @ _).
       refine ((sg_assoc (op := mult) _ _ _)^ @ _).
       exact (ap (mult _) ((det_mult E A)^ @ z) @ ring_mult_0_r _).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Theorem invertible_iff_det_nonzero {n : nat} (A : matrix (R := F) n n)
     : {B : matrix n n & matrix_inverse A B} <-> det A <> 0.

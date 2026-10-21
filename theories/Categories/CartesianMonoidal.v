@@ -90,7 +90,7 @@ Section Cartesian.
                 cart_associator cart_associator_inv
                 _ _ _ _ _ _ _ _ _ _ _ _ _).
     all: intros; unfold cart_associator, cart_associator_inv; cart.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example cartesian_monoidal_tensor (x y : C)
     : tensor cartesian_monoidal x y = prod_ob P x y := idpath.

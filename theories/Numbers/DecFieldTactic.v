@@ -48,7 +48,7 @@ Section DecEq.
     unfold deq. destruct (dec (x = x)) as [_ | n].
     - exact Logic.I.
     - exact (Empty_rec (n idpath)).
-  Defined.
+  Qed.
 
   Definition paths_deq {x y : A} (p : x = y) : deq x y
     := match p with idpath => deq_refl x end.
@@ -58,7 +58,7 @@ Section DecEq.
     unfold deq. destruct (dec (x = y)) as [p | n].
     - exact (fun _ => p).
     - exact (fun f => match f with end).
-  Defined.
+  Qed.
 
   (** * 2. Setoid and morphism instances *)
 
@@ -68,23 +68,23 @@ Section DecEq.
     - exact deq_refl.
     - intros x y e. exact (paths_deq (deq_paths e)^).
     - intros x y z e e'. exact (paths_deq (deq_paths e @ deq_paths e')).
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   #[export] Instance deq_plus_Proper `{Plus A} : Proper (deq ==> deq ==> deq) (plus (A := A)).
   Proof.
     intros ? ? e ? ? e'. apply paths_deq. exact (ap011 plus (deq_paths e) (deq_paths e')).
-  Defined.
+  Qed.
 
   #[export] Instance deq_mult_Proper `{Mult A} : Proper (deq ==> deq ==> deq) (mult (A := A)).
   Proof.
     intros ? ? e ? ? e'. apply paths_deq. exact (ap011 mult (deq_paths e) (deq_paths e')).
-  Defined.
+  Qed.
 
   #[export] Instance deq_neg_Proper `{Neg A} : Proper (deq ==> deq) (neg (A := A)).
-  Proof. intros ? ? e. apply paths_deq. exact (ap neg (deq_paths e)). Defined.
+  Proof. intros ? ? e. apply paths_deq. exact (ap neg (deq_paths e)). Qed.
 
   #[export] Instance deq_inv_Proper `{Inv A} : Proper (deq ==> deq) (inv (A := A)).
-  Proof. intros ? ? e. apply paths_deq. exact (ap inv (deq_paths e)). Defined.
+  Proof. intros ? ? e. apply paths_deq. exact (ap inv (deq_paths e)). Qed.
 
 End DecEq.
 
@@ -103,7 +103,7 @@ Proof.
   - exact (ring_distr_r _ _ _).
   - reflexivity.
   - exact (group_inv_r _).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Definition decfield_theory (A : Type) `{IsDecField A} `{DecidablePaths A}
   : field_theory 0 1 plus mult (fun x y => x - y) neg (fun x y => x / y) inv (@deq A _).
@@ -115,7 +115,7 @@ Proof.
   - intros x ne. apply paths_deq.
     refine (decfield_inv_l x _).
     exact (fun e => match ne (paths_deq e) with end).
-Defined.
+Defined. (* data: its value is computed with *)
 
 (** Close a path between ring or field expressions over a carrier whose
     theory the current section registered. *)

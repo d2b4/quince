@@ -84,7 +84,7 @@ Section Univalent.
   Proof.
     exact (isequiv_adjointify (fobj F) (fobj (ae_inv E))
              (fun d => isotoid UD (ae_counit E d)) (fun c => (isotoid UC (ae_unit E c))^)).
-  Defined.
+  Defined. (* data: the inverse, which the examples of catiso_id reduce *)
 
   Definition adj_equivalence_catiso : Catiso C D
     := Build_Catiso C D F (ae_fully_faithful E) isequiv_fobj_adj_equivalence.

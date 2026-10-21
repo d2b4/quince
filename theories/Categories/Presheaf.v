@@ -59,7 +59,7 @@ Section Presheaves.
                               (fun _ _ => tt) (fun _ _ _ => idpath)) _).
     intro s. apply path_nattrans. intro x. apply path_forall. intro u.
     destruct (s x u). reflexivity.
-  Defined.
+  Qed.
 
   (** * 2. Binary products of presheaves *)
 
@@ -72,7 +72,7 @@ Section Presheaves.
       exact (path_prod' (ap10 (fmor_id F x) u) (ap10 (fmor_id G x) v)).
     - intros x y z f g. apply path_forall. intros [u v].
       exact (path_prod' (ap10 (fmor_comp F f g) u) (ap10 (fmor_comp G f g) v)).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example prod_presheaf_ob (F G : Functor (opposite C) hset_precategory) (x : C)
     : prod_presheaf F G x = prod_hset (F x) (G x) := idpath.
@@ -91,7 +91,7 @@ Section Presheaves.
     snapply (Build_NatTrans _ _ K (prod_presheaf F G) (fun x k => (s x k, t x k))).
     intros x y f. apply path_forall. intro k.
     exact (path_prod' (ap10 (nt_natural s f) k) (ap10 (nt_natural t f) k)).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example presheaf_pair_component {F G K : Functor (opposite C) hset_precategory}
     (s : NatTrans K F) (t : NatTrans K G) (x : C) (k : K x)
@@ -110,7 +110,7 @@ Section Presheaves.
       exact (path_prod (s x k, t x k) (h x k)
                (ap10 (ap (fun n : NatTrans K F => nt_component n x) e1) k)^
                (ap10 (ap (fun n : NatTrans K G => nt_component n x) e2) k)^).
-  Defined.
+  Qed.
 
   Definition binproduct_presheaf (F G : presheaf_precategory) : BinProduct F G
     := Build_BinProduct presheaf_precategory F G (prod_presheaf F G)
@@ -132,7 +132,7 @@ Proof.
     exact (eissect (s y) _).
   - apply path_nattrans. intro x. apply path_forall. intro u. exact (eissect (s x) u).
   - apply path_nattrans. intro x. apply path_forall. intro u. exact (eisretr (s x) u).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example iso_functor_hset_pointwise_mor `{Funext} {D : PreCategory}
   {F G : Functor D hset_precategory} (s : NatTrans F G) (e : forall x, IsEquiv (s x))

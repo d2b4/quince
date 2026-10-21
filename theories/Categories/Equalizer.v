@@ -38,7 +38,7 @@ Definition IsEqualizer {C : PreCategory} {a b E : C} (f g : hom a b) (e : hom E 
 
 Global Instance ishprop_isequalizer `{Funext} {C : PreCategory} {a b E : C}
   (f g : hom a b) (e : hom E a) : IsHProp (IsEqualizer f g e).
-Proof. unfold IsEqualizer. exact _. Defined.
+Proof. unfold IsEqualizer. exact _. Qed.
 
 (** * 2. Pullbacks *)
 
@@ -50,7 +50,7 @@ Definition IsPullback {C : PreCategory} {a b c P : C} (f : hom a c) (g : hom b c
 
 Global Instance ishprop_ispullback `{Funext} {C : PreCategory} {a b c P : C}
   (f : hom a c) (g : hom b c) (p1 : hom P a) (p2 : hom P b) : IsHProp (IsPullback f g p1 p2).
-Proof. unfold IsPullback. exact _. Defined.
+Proof. unfold IsPullback. exact _. Qed.
 
 (** * 3. Sets *)
 
@@ -69,7 +69,7 @@ Section Sets.
     - exists (fun y => (h y; ap10 p y)). reflexivity.
     - intros [k q]. srapply path_sigma_hprop. cbn. apply path_forall. intro y.
       srapply path_sigma_hprop. exact (ap10 q y)^.
-  Defined.
+  Qed.
 
   Definition pullback_hset {A B Z : HSet} (f : A -> Z) (g : B -> Z) : HSet
     := Build_HSet {xy : A * B & f (fst xy) = g (snd xy)}.
@@ -84,7 +84,7 @@ Section Sets.
     - exists (fun y => ((h y, k y); ap10 p y)). exact (idpath, idpath).
     - intros [u [q1 q2]]. srapply path_sigma_hprop. cbn. apply path_forall. intro y.
       srapply path_sigma_hprop. exact (path_prod' (ap10 q1 y) (ap10 q2 y))^.
-  Defined.
+  Qed.
 
   Example equalizer_hset_point {A B : HSet} (f g : A -> B) (x : A) (e : f x = g x)
     : equalizer_hset f g := (x; e).

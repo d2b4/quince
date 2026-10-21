@@ -67,7 +67,7 @@ Section Generated.
       pose proof (base_meet j k x bj bk) as m. strip_truncations. destruct m as [l [bl sl]].
       refine (tr (l; (bl, fun y w => _))).
       exact (sj y (fst (sl y w)), sk y (snd (sl y w))).
-  Defined.
+  Qed.
 
   Definition open_base_member (j : J) : @is_open X (open_base B) (B j)
     := fun x b => tr (j; (b, subset_refl _)).

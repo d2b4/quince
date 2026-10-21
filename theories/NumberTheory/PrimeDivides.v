@@ -58,7 +58,7 @@ Proof.
   - destruct (nat_divides_prime_l p x (list_prod l) d) as [dx | dl].
     + exact (x; (inl idpath, dx)).
     + destruct (IH dl) as [y [i dy]]. exact (y; (inr i, dy)).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example prime_divides_list_prod_example
   : (prime_divides_list_prod (3%nat; isprime_3) (4 :: 9 :: 5 :: nil)%nat (60%nat; idpath)).1
@@ -76,7 +76,7 @@ Proof.
   destruct (nat_divides_prime_l p _ _ d') as [dx | dy].
   - exact (inl (snd (multiples_of_nat_iff _ _) dx)).
   - exact (inr (snd (multiples_of_nat_iff _ _) dy)).
-Defined.
+Qed.
 
 Lemma int_coprime_prime (p : Prime) (x : Int)
   : int_coprime (int_of_nat p) x <-> ~ multiples_of (int_of_nat p) x.

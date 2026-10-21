@@ -106,7 +106,7 @@ Qed.
 Definition bool_discrete : PreGraph := Build_PreGraph Bool (fun x y => x = y).
 
 Global Instance isgraph_bool_discrete : IsGraph (edge bool_discrete).
-Proof. constructor; exact _. Defined.
+Proof. constructor; exact _. Defined. (* data: an instance whose fields are computed with *)
 
 (** Negation is a graph morphism of it, and an involution. *)
 Definition negb_graph_mor : GraphMor bool_discrete bool_discrete

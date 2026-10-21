@@ -48,7 +48,7 @@ Section Generated.
     - intros M s hF. exact measurable_bot.
     - intros U V mU c M s hF. exact (measurable_complement_of U V (mU M s hF) c).
     - intros U mU M s hF. exact (measurable_sup U (fun n => mU n M s hF)).
-  Defined.
+  Defined. (* computes: its measurability proofs are compared by conversion, as in the measurable_bot examples *)
 
   (** * 2. Leastness and monotonicity *)
 

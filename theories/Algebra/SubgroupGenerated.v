@@ -58,7 +58,7 @@ Section Generated.
     - exact (tr word_unit).
     - intros x y px py. unfold generated in *. strip_truncations.
       exact (tr (word_op_inv px py)).
-  Defined.
+  Qed.
 
   Definition generated_in (X : A -> Type) (x : A) (px : X x) : generated X x := tr (word_gen px).
 
@@ -69,7 +69,7 @@ Section Generated.
     - exact (i x px).
     - exact (subgroup_unit P).
     - exact (subgroup_op_inv P x y IHx IHy).
-  Defined.
+  Qed.
 
 End Generated.
 
@@ -82,4 +82,4 @@ Corollary generated_functor {A B : Type} {opA : A -> A -> A} {eA : A} {invA : A 
 Proof.
   exact (generated_rec X (fun x => generated Y (f x))
            (fun z pz => generated_in Y (f z) (h z pz)) x).
-Defined.
+Qed.

@@ -61,7 +61,7 @@ Section Determinant.
   Proof.
     refine (equiv_involution (fun s => perm_op s t) _).
     intro s. apply path_perm. intro x. exact (ap s (h x)).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   (** * 2. The identity *)
 

@@ -57,7 +57,7 @@ Section UniformAE.
   Proof.
     intros eps he. exists 0%nat. intros n _.
     exact (ae_of_all mu _ (fun x => transport (fun r => r < eps) (Rdist_eq _)^ he)).
-  Defined.
+  Defined. (* data: the index, which uniform_ae_cv_const_index reduces *)
 
   (** Off the null sets for [ε = 1/(k+1)] and every [n], the sequence converges. *)
   Lemma uniform_ae_cv_ae (u : nat -> X -> R) (l : X -> R) (h : uniform_ae_cv u l)

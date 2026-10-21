@@ -24,7 +24,7 @@ Proof.
     + destruct (d (inr tt)) as [r | r].
       * left. exact (inr tt; r).
       * right. intros [i | []]; [exact (z i) | exact r].
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example search_fin_two
   : match search_fin (m := 3) (fun i => fin_to_nat i = 2%nat) (fun _ => _) with

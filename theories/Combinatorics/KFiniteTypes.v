@@ -45,11 +45,11 @@ Proof.
   pose proof (surj_hfiber g c) as h. strip_truncations. destruct h as [b p].
   pose proof (surj_hfiber f b) as h. strip_truncations. destruct h as [a q].
   exact (tr (a; ap g q @ p)).
-Defined.
+Qed.
 
 Global Instance issurj_isequiv {A B : Type} (f : A -> B) `{IsEquiv A B f}
   : IsSurjection f.
-Proof. apply BuildIsSurjection. intro b. exact (tr (f^-1 b; eisretr f b)). Defined.
+Proof. apply BuildIsSurjection. intro b. exact (tr (f^-1 b; eisretr f b)). Qed.
 
 Definition issurj_functor_sum {A A' B B' : Type} (f : A -> A') (g : B -> B')
   `{IsSurjection f} `{IsSurjection g} : IsSurjection (functor_sum f g).
@@ -57,7 +57,7 @@ Proof.
   apply BuildIsSurjection. intros [a | b].
   - exact (Trunc_functor (-1) (fun h => (inl h.1; ap inl h.2)) (surj_hfiber f a)).
   - exact (Trunc_functor (-1) (fun h => (inr h.1; ap inr h.2)) (surj_hfiber g b)).
-Defined.
+Qed.
 
 Definition issurj_functor_prod {A A' B B' : Type} (f : A -> A') (g : B -> B')
   `{IsSurjection f} `{IsSurjection g} : IsSurjection (functor_prod f g).
@@ -66,7 +66,7 @@ Proof.
   pose proof (surj_hfiber f a) as ha. pose proof (surj_hfiber g b) as hb.
   strip_truncations. apply tr.
   exact ((ha.1, hb.1); path_prod' ha.2 hb.2).
-Defined.
+Qed.
 
 Definition issurj_functor_sigma_id {A : Type} {P Q : A -> Type}
   (g : forall a, P a -> Q a) `{forall a, IsSurjection (g a)}
@@ -74,7 +74,7 @@ Definition issurj_functor_sigma_id {A : Type} {P Q : A -> Type}
 Proof.
   apply BuildIsSurjection. intros [a q].
   exact (Trunc_functor (-1) (fun h => ((a; h.1); ap (exist Q a) h.2)) (surj_hfiber (g a) q)).
-Defined.
+Qed.
 
 (** * 2. Kuratowski structures *)
 
@@ -133,7 +133,7 @@ Proof.
                 (fun k => kfin_map (index k))).
   exact (kfin_from_surjection (functor_sigma idmap (fun k => kfin_map (index k)))
            (kfin_equiv_inv (equiv_fin_sigma n J) (kfin_fin _))).
-Defined.
+Defined. (* data: its value is computed with *)
 
 (** * 4. K-finite types *)
 
@@ -153,11 +153,11 @@ Definition iskfinite_contr (X : Type) `{Contr X} : IsKFinite X := tr kfin_contr.
 
 Definition iskfinite_sum {X Y : Type} (hX : IsKFinite X) (hY : IsKFinite Y)
   : IsKFinite (X + Y).
-Proof. strip_truncations. exact (tr (kfin_sum hX hY)). Defined.
+Proof. strip_truncations. exact (tr (kfin_sum hX hY)). Defined. (* data: its value is computed with *)
 
 Definition iskfinite_prod {X Y : Type} (hX : IsKFinite X) (hY : IsKFinite Y)
   : IsKFinite (X * Y).
-Proof. strip_truncations. exact (tr (kfin_prod hX hY)). Defined.
+Proof. strip_truncations. exact (tr (kfin_prod hX hY)). Defined. (* data: its value is computed with *)
 
 (** A finite type is K-finite. *)
 Definition iskfinite_finite (X : Type) `{Finite X} : IsKFinite X
@@ -175,7 +175,7 @@ Proof.
   apply BuildIsSurjection. intros [|].
   - exact (tr (inr tt; idpath)).
   - exact (tr (inl (inr tt); idpath)).
-Defined.
+Qed.
 
 Definition kfin_bool : KFinStruct Bool
   := Build_KFinStruct 2 bool_of_fin2 (kfin_surj := issurj_bool_of_fin2).

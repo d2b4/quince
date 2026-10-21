@@ -98,7 +98,7 @@ Section Abelian.
   Qed.
 
   Theorem monic_epi_isiso : IsIso f.
-  Proof. exact (Build_IsIso _ _ _ f monic_epi_inv monic_epi_sect monic_epi_retr). Defined.
+  Proof. exact (Build_IsIso _ _ _ f monic_epi_inv monic_epi_sect monic_epi_retr). Qed.
 
   Definition monic_epi_iso : Iso a b := Build_Iso _ _ _ f monic_epi_isiso.
 
@@ -120,11 +120,11 @@ Example opposite_abelian_ker (A : Abelian) (a b : A) (f : hom a b)
   := idpath.
 
 Lemma unit_iskernel {a b k : unit_precategory} (f : hom a b) (i : hom k a) : IsKernel unit_zero f i.
-Proof. split; [reflexivity | intros; exact _]. Defined.
+Proof. split; [reflexivity | intros; exact _]. Qed.
 
 Lemma unit_iscokernel {a b q : unit_precategory} (f : hom a b) (c : hom b q)
   : IsCokernel unit_zero f c.
-Proof. split; [reflexivity | intros; exact _]. Defined.
+Proof. split; [reflexivity | intros; exact _]. Qed.
 
 Definition unit_abelian : Abelian
   := {| ab_add := unit_additive ;

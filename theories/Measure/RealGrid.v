@@ -47,7 +47,7 @@ Proof.
   - destruct (Rle_lt_dec (INR M) y) as [le | lt].
     + exact (M; (le, hM)).
     + exact (IH y hy lt).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example nat_floor_le (M : nat) (y : R) (hy : 0 ≤ y) (hM : y < INR M)
   : INR (nat_floor M y hy hM).1 ≤ y := fst (nat_floor M y hy hM).2.

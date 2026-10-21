@@ -105,7 +105,7 @@ Section Matrices.
     - intros [g hg]. apply path_sigma_hprop. apply path_forall; intro v.
       exact (matrix_of_hom_apply g v)^.
     - exact matrix_apply_of_hom.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example equiv_matrix_hom_apply (m n : nat) (A : matrix (R := R) m n)
     : (equiv_matrix_hom m n A).1 = matrix_apply A := idpath.
@@ -128,7 +128,7 @@ Section Matrices.
       exact (ap (fun C => matrix_apply C v) (fst p) @ matrix_apply_identity v).
     - intro v. refine ((matrix_apply_mult B A v)^ @ _).
       exact (ap (fun C => matrix_apply C v) (snd p) @ matrix_apply_identity v).
-  Defined.
+  Qed.
 
   Theorem matrix_inverse_of_equiv {n : nat} (A : matrix (R := R) n n)
     `{!IsEquiv (matrix_apply A)} : matrix_inverse A (matrix_of_hom (matrix_apply A)^-1).

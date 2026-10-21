@@ -41,7 +41,7 @@ Section Coslice.
     := fun f g k s t => (cat_comp s.1 t.1; assoc _ _ _ @ ap (fun w => cat_comp w t.1) s.2 @ t.2).
 
   Lemma path_coslice_mor {f g : coslice_ob} (s t : hom f g) : s.1 = t.1 -> s = t.
-  Proof. intro e. exact (path_sigma_hprop s t e). Defined.
+  Proof. intro e. exact (path_sigma_hprop s t e). Qed.
 
   #[local] Instance isprecategory_coslice : IsPreCategory coslice_ob.
   Proof.
@@ -50,7 +50,7 @@ Section Coslice.
     - intros f g s. apply path_coslice_mor. exact (id_left s.1).
     - intros f g s. apply path_coslice_mor. exact (id_right s.1).
     - intros f g k l s t u. apply path_coslice_mor. exact (assoc s.1 t.1 u.1).
-  Defined.
+  Qed.
 
   Definition coslice : PreCategory := Build_PreCategory coslice_ob _ _ _ _.
 

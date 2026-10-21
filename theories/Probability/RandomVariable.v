@@ -68,7 +68,7 @@ Proof.
   snapply Build_IsProbabilityMeasure.
   - exact (isfinitemeasure_pushforward f P).
   - exact (probability_top (P := P)).
-Defined.
+Qed.
 
 (** * 3. Constant maps and Borel functions of random variables *)
 

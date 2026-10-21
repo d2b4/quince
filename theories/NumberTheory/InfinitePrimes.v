@@ -37,7 +37,7 @@ Proof.
   apply Empty_rec, (prime_not_divides_one p).
   refine (nat_divides_add_r _ (factorial n) 1 _ d).
   exact (nat_divides_factorial_factor p n _ (fst leq_iff_not_gt nl)).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example prime_gt_3 : nat_of_prime (prime_gt 3).1 = 7 := idpath.
 

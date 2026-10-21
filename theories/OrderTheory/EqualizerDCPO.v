@@ -109,6 +109,6 @@ Section PointedEqualizer.
               (equalizer_map_scm f g h p : W -> equalizer_pdcpo)
               (scm_is_scott_continuous (equalizer_map_scm f g h p), _)).
     apply path_sigma_hprop. exact (sscm_on_bot h).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
 End PointedEqualizer.

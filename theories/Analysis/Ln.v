@@ -34,12 +34,12 @@ Example exp_ln_1 : exp (ln 1) = 1 := exp_ln 1 Rlt_0_1.
 Lemma ln_exp (x : R) : ln (exp x) = x.
 Proof.
   exact (exp_inv _ _ (exp_ln (exp x) (exp_pos x))).
-Defined.
+Qed.
 
 Lemma ln_1 : ln 1 = 0.
 Proof.
   exact (ap ln exp_0^ @ ln_exp 0).
-Defined.
+Qed.
 
 (** * Products, quotients, reciprocals *)
 
@@ -49,7 +49,7 @@ Proof.
   exact (exp_ln _ (Rmult_lt_0_compat x y Hx Hy)
          @ (ap011 mult (exp_ln x Hx) (exp_ln y Hy))^
          @ (exp_plus _ _)^).
-Defined.
+Qed.
 
 Lemma ln_Rinv (x : R) : 0 < x -> ln (/ x) = - ln x.
 Proof.
@@ -57,14 +57,14 @@ Proof.
   exact (exp_ln _ (Rinv_pos x Hx)
          @ ap inv (exp_ln x Hx)^
          @ (exp_Ropp (ln x))^).
-Defined.
+Qed.
 
 Lemma ln_div (x y : R) : 0 < x -> 0 < y -> ln (x / y) = ln x - ln y.
 Proof.
   intros Hx Hy.
   exact (ln_mult x (/ y) Hx (Rinv_pos y Hy)
          @ ap (plus (ln x)) (ln_Rinv y Hy)).
-Defined.
+Qed.
 
 Lemma ln_pow (x : R) (n : nat) : 0 < x -> ln (pow x n) = INR n * ln x.
 Proof.
@@ -72,7 +72,7 @@ Proof.
   - refine (ln_1 @ _). cbn. ring_paths.
   - refine (ln_mult x _ Hx (pow_lt x n Hx) @ ap (plus (ln x)) IH @ _).
     cbn. ring_paths.
-Defined.
+Qed.
 
 (** * Monotonicity and injectivity *)
 
@@ -81,27 +81,27 @@ Proof.
   intros Hx H. apply exp_lt_inv.
   exact (Rlt_rewrite_l (exp_ln x Hx)^
            (Rlt_rewrite_r (exp_ln y (Rlt_trans 0 x y Hx H))^ H)).
-Defined.
+Qed.
 
 Lemma ln_le (x y : R) : 0 < x -> x ≤ y -> ln x ≤ ln y.
 Proof.
   intros Hx [H | H].
   - left. exact (ln_increasing x y Hx H).
   - right. exact (ap ln H).
-Defined.
+Qed.
 
 Lemma ln_lt_inv (x y : R) : 0 < x -> 0 < y -> ln x < ln y -> x < y.
 Proof.
   intros Hx Hy H.
   exact (Rlt_rewrite_l (exp_ln x Hx)
            (Rlt_rewrite_r (exp_ln y Hy) (exp_increasing _ _ H))).
-Defined.
+Qed.
 
 Lemma ln_inv (x y : R) : 0 < x -> 0 < y -> ln x = ln y -> x = y.
 Proof.
   intros Hx Hy H.
   exact ((exp_ln x Hx)^ @ ap exp H @ exp_ln y Hy).
-Defined.
+Qed.
 
 (** * Bounds *)
 
@@ -112,10 +112,10 @@ Proof.
   assert (p : 1 + (x - 1) = exp (ln x)).
   { refine (_ @ (exp_ln x Hx)^). ring_paths. }
   exact (transport (fun w => w ≤ exp (x - 1)) p H).
-Defined.
+Qed.
 
 Lemma ln_le_0 (x : R) : 0 < x -> x ≤ 1 -> ln x ≤ 0.
 Proof.
   intros Hx H.
   exact (transport (fun w => ln x ≤ w) ln_1 (ln_le x 1 Hx H)).
-Defined.
+Qed.

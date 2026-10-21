@@ -66,7 +66,7 @@ Section OptionalStopping.
 
   Global Instance integrable_stopped_value (Y : nat -> X -> R) `{!IsProcess mu F Y}
     : IsIntegrable mu (stopped_value Y).
-  Proof. rewrite <- stopped_bound. exact _. Defined.
+  Proof. rewrite <- stopped_bound. exact _. Qed.
 
   (** * 2. Optional stopping *)
 

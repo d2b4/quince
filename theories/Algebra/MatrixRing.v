@@ -57,7 +57,7 @@ Section MatrixRing.
     - exact matrix_mult_identity_r.
     - exact matrix_mult_plus_l.
     - exact matrix_mult_plus_r.
-  Defined.
+  Qed.
 
   Definition matrix_ring `{Funext} (n : nat) : Ring := Build_Ring (matrix n n) _ _ _ _ _ _.
 
@@ -115,7 +115,7 @@ Section Homomorphisms.
     - intros r v. apply path_forall; intro i. unfold matrix_apply.
       refine (_ @ (sum_fin_mult_l r n _)^). apply sum_fin_ext; intro l.
       change (A i l * (r * v l) = r * (A i l * v l)). cring_paths.
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   Definition matrix_of_hom {m n : nat} (g : fvec (R := R) n -> fvec (R := R) m)
     : matrix (R := R) m n

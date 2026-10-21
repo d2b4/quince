@@ -47,7 +47,7 @@ Section Second.
     constructor.
     - exact (issubgroup_preimage pr1 N).
     - intros g n p. exact (normal_conj N g.1 n.1 p).
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   (** * 2. The subgroup of products *)
 
@@ -68,7 +68,7 @@ Section Second.
       refine (tr (inv h; (op h (op (inv n) (inv h)); _))).
       refine (subgroup_inv H _ ph, normal_conj N h _ (subgroup_inv N _ pn), _).
       rewrite px. group_paths op e inv.
-  Defined.
+  Qed.
 
   Definition products_in (h : A) (ph : H h) : products h
     := tr (h; (e; (ph, subgroup_unit N, (monoid_unit_r h)^))).
@@ -118,7 +118,7 @@ Section Second.
       rewrite p. refine (transport N _ pn). group_paths op e inv.
     - apply isembedding_isinj_hset. hnf. srapply Quotient_ind2_hprop.
       intros u v p. apply qglue. exact (qclass_path_coset NHN _ _ p).
-  Defined.
+  Qed.
 
   Definition second_isomorphism_equiv : QH <~> QHN
     := Build_Equiv _ _ second_iso_map second_isomorphism.

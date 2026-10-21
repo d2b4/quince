@@ -35,7 +35,7 @@ Section MonotoneMapOrder.
       + intros f x. exact (po_refl RY _).
       + intros f g h p q x. exact (po_trans RY (p x) (q x)).
     - intros f g p q. apply path_monotone_map. intro x. exact (po_antisymm RY (p x) (q x)).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   (** * 2. Evaluation *)
 

@@ -64,7 +64,7 @@ Section QuotientAlgebra.
     constructor; [exact _ | exact _ | |]; intro r; srapply Quotient_ind2_hprop; intros x y.
     - exact (ap (qr_class I) (algebra_scalar_mult_l r x y)).
     - exact (ap (qr_class I) (algebra_scalar_mult_r r x y)).
-  Defined.
+  Defined. (* data: its value is computed with *)
   #[local] Existing Instance isalgebra_qa.
 
   Definition ismodulehom_qr_class : IsModuleHom (R := R) (qr_class I)

@@ -79,7 +79,7 @@ Section Basics.
         apply (pn z ne), IH.
         exact (path_nat_succ _ _ (mt_step_dist x z ne @ e)). }
     exact (fun z => k (d x z) z idpath).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
 End Basics.
 
@@ -112,7 +112,7 @@ Proof.
   - intros. exact (leq_refl 0).
   - intros [] [] ne. elim (ne idpath).
   - intros [] [] ne. elim (ne idpath).
-Defined.
+Defined. (* data: an instance whose fields are computed with *)
 
 Definition unit_tree : MetricTree := Build_MetricTree Unit unit_dist unit_step _.
 

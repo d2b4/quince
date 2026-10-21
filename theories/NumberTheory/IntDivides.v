@@ -44,7 +44,7 @@ Proof.
   intro p. destruct (dec (NatDivides (int_abs x) (int_abs y))) as [d | nd]; [exact d |].
   apply Empty_rec. strip_truncations. destruct p as [r p].
   exact (nd (int_abs r; (int_abs_mul r x)^ @ ap int_abs p)).
-Defined.
+Defined. (* data: its value is computed with *)
 
 (** [x] divides [|x|] and [|x|] divides [x]. *)
 Definition multiples_of_abs_r (x : Int) : multiples_of x (int_of_nat (int_abs x))

@@ -115,7 +115,7 @@ Section Metric.
       intros z w. split.
       + exact (ball_inside a x e z (ball_sub x _ _ (Rmin_l _ _) z w)).
       + exact (ball_inside b x e' z (ball_sub x _ _ (Rmin_r _ _) z w)).
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   Definition open_metric : Open X := open_base balls.
 

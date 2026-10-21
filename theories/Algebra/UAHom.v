@@ -65,19 +65,19 @@ Coercion uahom_map : UAHom >-> Funclass.
     numbers under addition and zero. *)
 Example uahom_zero_nat : UAHom nat_pointed_magma nat_pointed_magma.
 Proof.
-  refine (@Build_UAHom _ nat_pointed_magma nat_pointed_magma (fun _ _ => O) _). intros [|] a; reflexivity. Defined.
+  refine (@Build_UAHom _ nat_pointed_magma nat_pointed_magma (fun _ _ => O) _). intros [|] a; reflexivity. Qed.
 
 (** * 2. Paths of homomorphisms *)
 
 Lemma apD10_uahom {σ : Signature} {A B : UAlgebra σ} {f g : UAHom A B}
   : f = g -> forall s, f s == g s.
-Proof. intro p. by destruct p. Defined.
+Proof. intro p. by destruct p. Qed.
 
 Definition SigUAHom {σ : Signature} (A B : UAlgebra σ) : Type
   := {h : forall s, A s -> B s & IsUAHom h}.
 
 Lemma issig_uahom {σ : Signature} (A B : UAlgebra σ) : SigUAHom A B <~> UAHom A B.
-Proof. issig. Defined.
+Proof. issig. Defined. (* data: an equivalence, which the paths of homomorphisms unfold *)
 
 Global Instance ishset_uahom `{Funext} {σ : Signature} (A B : UAlgebra σ) : IsHSet (UAHom A B).
 Proof. exact (istrunc_equiv_istrunc _ (issig_uahom A B)). Qed.
@@ -99,7 +99,7 @@ Section UAHomCompose.
   Context {σ : Signature}.
 
   Global Instance isuahom_id (A : UAlgebra σ) : IsUAHom (fun s (x : A s) => x).
-  Proof. intros u a. reflexivity. Defined.
+  Proof. intros u a. reflexivity. Defined. (* data: an instance whose fields are computed with *)
 
   Definition uahom_id (A : UAlgebra σ) : UAHom A A := Build_UAHom (fun s (x : A s) => x).
 
@@ -133,6 +133,6 @@ Section UAHomCompose.
     intros u b. apply (equiv_inj (f (ua_cod u))).
     refine (eisretr _ _ @ _ @ (oppreserving_hom f u _)^).
     apply ap. funext i. exact (eisretr _ _)^.
-  Defined.
+  Qed.
 
 End UAHomCompose.

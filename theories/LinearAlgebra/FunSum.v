@@ -48,7 +48,7 @@ Section FunSum.
     - intro f. exact (fun i => f (inl i), f (inr tt)).
     - intro f. apply path_forall. intros [i | []]; reflexivity.
     - intros [g y]. reflexivity.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Theorem prod_fsum {n : nat} {Y : Type} {fY : Finite Y} {fF : Finite (Fin n -> Y)}
     (g : Fin n -> Y -> R)
@@ -77,7 +77,7 @@ Section FunSum.
     destruct (fin_injective_dec f) as [inj | [x [y [p q]]]].
     - right. exact (fun ni => ni inj).
     - left. exact (fun inj => q (inj x y p)).
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   Definition equiv_perm_split (n : nat)
     : (Fin n <~> Fin n) + NotInjective n <~> (Fin n -> Fin n).
@@ -95,7 +95,7 @@ Section FunSum.
       + destruct (fin_injective_dec f) as [inj | [x [y [p q]]]].
         * elim (ni inj).
         * apply ap. apply path_sigma_hprop. reflexivity.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   (** Over any commutative monoid, not only [R]. *)
   Theorem fsum_injective {A : Type} `{Plus A, Zero A} `{!IsCommutativeMonoid (A := A) plus zero}

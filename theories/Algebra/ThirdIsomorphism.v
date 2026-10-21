@@ -66,7 +66,7 @@ Section Third.
     - srapply Quotient_ind_hprop. intros x q p. unfold quotient_sub, image in p.
       strip_truncations. destruct p as [u p]. destruct p.
       exact (tr ((op x (op u.1 (inv x)); normal_conj M x u.1 u.2); idpath)).
-  Defined.
+  Qed.
 
   (** * 2. The induced map *)
 
@@ -99,7 +99,7 @@ Section Third.
       srapply Quotient_ind2_hprop. srapply Quotient_ind2_hprop.
       intros x y p. apply qglue.
       exact (tr ((op (inv x) y; qclass_path_coset M x y p); idpath)).
-  Defined.
+  Qed.
 
   Definition third_isomorphism_equiv : QQ <~> QM := Build_Equiv _ _ third_iso_map third_isomorphism.
 

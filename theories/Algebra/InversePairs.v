@@ -65,7 +65,7 @@ Section InversePairs.
         exact (fst h (transport (fun w => InList w rest)
                         ((iv_iv x (inl idpath))^ @ ap iv e @ iv_iv y (inr jr))^ jr)).
     - intros y j. exact (nf y (inr (inr' y j))).
-  Defined.
+  Qed.
 
   Theorem inverse_pairs_prod (l : list A) (io : IsInverseOn l) (h : list_nodup l)
     (cl : IsInverseClosed l) (nf : IsFixedPointFree l) : list_prod l = 1.
@@ -87,6 +87,6 @@ Section InversePairs.
     intros y [p | [p | []]]; destruct p.
     - exact (inr (inl idpath)).
     - exact (inl e^).
-  Defined.
+  Qed.
 
 End InversePairs.

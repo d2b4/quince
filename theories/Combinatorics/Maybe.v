@@ -49,13 +49,13 @@ Lemma flatmap_just {A B : Type} (f : A -> maybe B) (a : A)
   : flatmap f (just a) = f a.
 Proof.
   reflexivity.
-Defined.
+Qed.
 
 Lemma flatmap_nothing {A B : Type} (f : A -> maybe B)
   : flatmap f nothing = nothing.
 Proof.
   reflexivity.
-Defined.
+Qed.
 
 (** * 4. The eliminator *)
 
@@ -66,7 +66,7 @@ Proof.
   intros [a | u].
   - exact (Pjust a).
   - destruct u. exact Pnothing.
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example maybe_ind_just {A : Type} (P : maybe A -> Type)
     (Pnothing : P nothing) (Pjust : forall a, P (just a)) (a : A)

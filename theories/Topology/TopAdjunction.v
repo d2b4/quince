@@ -37,7 +37,7 @@ Section Discrete.
     - intros X Y f. exact (cmap_from_discrete X (f : X -> Y)).
     - intro X. apply path_continuous_map; reflexivity.
     - intros X Y Z f g. apply path_continuous_map; reflexivity.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example discrete_functor_fmor (X Y : HSet) (f : X -> Y) (x : X)
     : cmap (@fmor _ _ discrete_functor X Y f) x = f x := idpath.
@@ -48,7 +48,7 @@ Section Discrete.
     snapply Build_NatTrans.
     - intro X. exact (idmap : X -> X).
     - intros X Y f. reflexivity.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition discrete_counit
     : NatTrans (functor_compose forget_top discrete_functor) (functor_identity top_precategory).
@@ -56,14 +56,14 @@ Section Discrete.
     snapply Build_NatTrans.
     - intro Y. exact (cmap_from_discrete Y (idmap : Y -> Y)).
     - intros X Y f. apply path_continuous_map; reflexivity.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Theorem discrete_forget_adjunction : Adjunction discrete_functor forget_top.
   Proof.
     snapply (Build_Adjunction _ _ _ _ discrete_unit discrete_counit).
     - intro X. apply path_continuous_map; reflexivity.
     - intro Y. reflexivity.
-  Defined.
+  Defined. (* data: the adjunction, whose components the examples reduce *)
 
   Example discrete_adj_right (X : HSet) (Y : SetSpace)
     (f : ContinuousMap (discrete_setspace X) Y) (x : X)
@@ -89,7 +89,7 @@ Section Discrete.
     - intros X Y f. exact (cmap_indiscrete (f : X -> Y)).
     - intro X. apply path_continuous_map; reflexivity.
     - intros X Y Z f g. apply path_continuous_map; reflexivity.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example indiscrete_functor_fmor (X Y : HSet) (f : X -> Y) (x : X)
     : cmap (@fmor _ _ indiscrete_functor X Y f) x = f x := idpath.
@@ -106,7 +106,7 @@ Section Discrete.
     snapply Build_NatTrans.
     - exact cmap_to_indiscrete.
     - intros X Y f. apply path_continuous_map; reflexivity.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition indiscrete_counit
     : NatTrans (functor_compose indiscrete_functor forget_top) (functor_identity hset_precategory).
@@ -114,14 +114,14 @@ Section Discrete.
     snapply Build_NatTrans.
     - intro Y. exact (idmap : Y -> Y).
     - intros X Y f. reflexivity.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Theorem forget_indiscrete_adjunction : Adjunction forget_top indiscrete_functor.
   Proof.
     snapply (Build_Adjunction _ _ _ _ indiscrete_unit indiscrete_counit).
     - intro X. reflexivity.
     - intro Y. apply path_continuous_map; reflexivity.
-  Defined.
+  Defined. (* data: the adjunction, whose components the examples reduce *)
 
   Example indiscrete_adj_left (X : SetSpace) (Y : HSet)
     (g : ContinuousMap X (indiscrete_setspace Y)) (x : X)

@@ -70,7 +70,7 @@ Section Field.
     destruct (LEM (cut_lt x y) _) as [l | nl]; [exact (inl (inl l)) |].
     destruct (LEM (cut_lt y x) _) as [g | ng]; [exact (inr g) |].
     exact (inl (inr (cut_le_antisym _ _ (cut_not_lt_le _ _ ng) (cut_not_lt_le _ _ nl)))).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition cut_inv (x : Cut) : Cut
     := match LEM (cut_lt cut_zero x) _ with
@@ -116,7 +116,7 @@ Section Field.
     - intro e. exact (cut_lt_irrefl cut_zero (transport (cut_lt cut_zero) e cut_zero_lt_one)).
     - exact cut_inv_zero.
     - exact cut_mult_inv.
-  Defined.
+  Qed.
 
   (** * 4. The strictly ordered ring *)
 
@@ -146,7 +146,7 @@ Section Field.
     - intros x y. exact _.
     - exact cut_lt_irrefl.
     - exact cut_lt_trans.
-  Defined.
+  Qed.
 
   Global Instance isstrictorderedring_cut : IsStrictOrderedRing Cut.
   Proof.
@@ -171,7 +171,7 @@ Section Field.
     - intros x y z px h.
       exact (transport (fun w => cut_lt w _) (cut_mult_comm x y)
                (transport (fun w => cut_lt _ w) (cut_mult_comm x z) (cut_mult_lt_l x y z px h))).
-  Defined.
+  Qed.
 
   (** * 5. The Archimedean ordered field *)
 
@@ -184,6 +184,6 @@ Section Field.
       + exact cut_trichotomy.
     - intro x. refine (Trunc_functor (-1) _ (cut_archimedean x)). intros [n h].
       exists n. exact (transport (cut_lt x) (of_nat_cut n)^ h).
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
 End Field.

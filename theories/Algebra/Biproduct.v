@@ -62,7 +62,7 @@ Section Biproduct.
     - intros [a b]. exact (path_prod' (group_inv_l a) (group_inv_l b)).
     - intros [a b]. exact (path_prod' (group_inv_r a) (group_inv_r b)).
     - intros [a b] [c d]. exact (path_prod' (abgroup_comm a c) (abgroup_comm b d)).
-  Defined.
+  Qed.
 
   Definition ab_biprod : AbGroup
     := Build_AbGroup (A * B) biprod_op biprod_unit biprod_inv isabgroup_biprod.
@@ -136,7 +136,7 @@ Section Biproduct.
     - intros [f g]. apply path_prod'; apply path_hom; intro x.
       + exact (@biprod_rec_beta_inl f.1 g.1 g.2 x).
       + exact (@biprod_rec_beta_inr f.1 g.1 f.2 x).
-  Defined.
+  Qed.
 
   (** * 4. Maps into the biproduct; diagonal and codiagonal *)
 

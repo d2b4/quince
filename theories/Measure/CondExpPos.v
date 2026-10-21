@@ -71,7 +71,7 @@ Section CondExpPos.
     (f g : X -> ennreal) : IsHProp (is_cond_exp_pos G f g).
   Proof.
     pose proof (ishprop_ismeasurablemap (H := G) (IsSigmaAlgebra0 := sG) (Y := ennreal)). unfold is_cond_exp_pos. exact _.
-  Defined.
+  Qed.
 
   Context (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
 

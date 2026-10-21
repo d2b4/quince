@@ -58,7 +58,7 @@ Section ExpFunctor.
       refine (_ @ (exp_lam_natural _ _ _)^). apply ap.
       refine (assoc _ _ _ @ _ @ assoc' _ _ _).
       exact (ap (fun w => cat_comp w g') (exp_beta (X a b') (cat_comp (exp_eval (X a b)) g))^).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition exp_unit
     : NatTrans (functor_identity C) (functor_compose (prod_functor P a) exp_functor).
@@ -71,7 +71,7 @@ Section ExpFunctor.
     refine (exp_lam_natural _ _ _ @ _ @ (exp_lam_natural _ _ _)^). apply ap.
     refine (id_right _ @ (id_left _)^ @ _ @ assoc' _ _ _).
     exact (ap (fun w => cat_comp w _) (exp_beta (X a (prod_ob P c a)) (cat_id _))^).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition exp_counit
     : NatTrans (functor_compose exp_functor (prod_functor P a)) (functor_identity C)
@@ -86,7 +86,7 @@ Section ExpFunctor.
                          (exp_fmor (exp_eval (X a b))) = cat_id _).
       refine (exp_lam_natural _ _ _ @ _ @ exp_lam_eval (X a b)). apply ap.
       exact (assoc _ _ _ @ ap (fun w => cat_comp w _) (exp_beta _ _) @ id_left _).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example exp_adjunction_counit (b : C) : adj_counit exp_adjunction b = exp_eval (X a b)
     := idpath.
@@ -140,7 +140,7 @@ Section Sets.
     refine (equiv_functor_sigma_id (fun h => equiv_concat_l _ f)).
     exact (ap (fun w => @cat_comp hset_precategory _ _ _ _ _ w (eval_hset A B))
               (bp_map_hset (B := A) h (cat_id A))).
-  Defined.
+  Defined. (* data: the exponential, whose transpose exp_lam_hset reduces *)
 
   Definition exponential_hset (A B : HSet) : Exponential hset_prods A B
     := Build_Exponential hset_prods A B (fun_hset A B) (eval_hset A B) (isexponential_hset A B).

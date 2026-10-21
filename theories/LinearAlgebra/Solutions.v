@@ -68,7 +68,7 @@ Section Solutions.
       apply path_forall; intro i. change (w i + v0.1 i - v0.1 i = w i). cring_paths.
     - intros [v e]. apply path_sigma_hprop.
       apply path_forall; intro i. change (v i - v0.1 i + v0.1 i = v i). cring_paths.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example equiv_solutions_kernel_at {m n : nat} (A : matrix (R := R) m n) (b : fvec m)
     (v0 : solutions A b) (v : solutions A b) : (equiv_solutions_kernel A b v0 v).1 = v.1 - v0.1
@@ -86,6 +86,6 @@ Section Solutions.
   Proof.
     apply equiv_functor_sigma_id; intro v.
     exact (equiv_iff_hprop_uncurried (matrix_inverse_solutions E E' p A v b)).
-  Defined.
+  Defined. (* data: an equivalence, whose inverse the decision of LinearSystem applies and its examples reduce *)
 
 End Solutions.

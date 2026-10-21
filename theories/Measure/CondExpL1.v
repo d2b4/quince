@@ -75,7 +75,7 @@ Section CondExpL1.
     := l1_sub v * forall A, G A -> set_int A v = set_int A u.
 
   Global Instance ishprop_is_cond_exp1 (u v : Lp mu 1) : IsHProp (is_cond_exp1 u v).
-  Proof. unfold is_cond_exp1. exact _. Defined.
+  Proof. unfold is_cond_exp1. exact _. Qed.
 
   (** * 2. The conditional expectation *)
 
@@ -101,7 +101,7 @@ Section CondExpL1.
   Proof.
     apply hprop_allpath. intros [v hv] [w hw]. apply path_sigma_hprop.
     exact (is_cond_exp1_unique u v w hv hw).
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   Definition cond_exp1_sig (u : Lp mu 1) : {v : Lp mu 1 & is_cond_exp1 u v}
     := Trunc_rec idmap (is_cond_exp1_exists u).

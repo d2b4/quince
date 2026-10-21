@@ -46,7 +46,7 @@ Section SumRel.
     - intros [x | y]; cbn; exact (reflexivity _).
     - intros [x1 | y1] [x2 | y2] [x3 | y3] p q; cbn in *;
         try destruct p; try destruct q; exact (transitivity p q).
-  Defined.
+  Qed.
 
   Global Instance ishprop_sum_rel
       `{forall x y, IsHProp (RX x y)} `{forall x y, IsHProp (RY x y)}
@@ -104,7 +104,7 @@ Section SigmaRel.
     : R a' (transport Y p y) (transport Y p y').
   Proof.
     destruct p. exact q.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Global Instance preorder_sigma_rel : PreOrder (sigma_rel R).
   Proof.
@@ -114,7 +114,7 @@ Section SigmaRel.
       exists (p @ p').
       refine (transport (fun z => R a'' z y'') (transport_pp Y p p' y)^ _).
       exact (transitivity (transport_rel p' q) q').
-  Defined.
+  Qed.
 
   Global Instance ishprop_sigma_rel `{IsHSet A} `{forall a y y', IsHProp (R a y y')}
       (u v : { a : A & Y a }) : IsHProp (sigma_rel R u v).

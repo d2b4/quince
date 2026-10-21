@@ -45,7 +45,7 @@ Section Representable.
     := forall x : C, IsEquiv (fun f : @hom C _ x a => @fmor _ _ X a x f u).
 
   Global Instance ishprop_isuniversal {a : C} (u : X a) : IsHProp (IsUniversal u).
-  Proof. unfold IsUniversal. exact _. Defined.
+  Proof. unfold IsUniversal. exact _. Qed.
 
   Record Representation := {
     rep_ob : C ;
@@ -61,7 +61,7 @@ Section Representable.
     : rep_map v = @equiv_inv _ _ _ (rep_universal r x) v := idpath.
 
   Lemma rep_map_el {x : C} (v : X x) : @fmor _ _ X _ x (rep_map v) (rep_el r) = v.
-  Proof. exact (@eisretr _ _ _ (rep_universal r x) v). Defined.
+  Proof. exact (@eisretr _ _ _ (rep_universal r x) v). Qed.
 
   Lemma rep_map_unique {x : C} (v : X x) (f : hom x (rep_ob r))
     : @fmor _ _ X _ x f (rep_el r) = v -> f = rep_map v.
@@ -87,7 +87,7 @@ Proof.
   apply equiv_iff_hprop.
   - intros U [x v]. exact (@contr_map_isequiv _ _ _ (U x) v).
   - intros I x. apply isequiv_contr_map. intro v. exact (I (x; v)).
-Defined.
+Qed.
 
 (** * 3. Representations as isomorphisms and their uniqueness *)
 

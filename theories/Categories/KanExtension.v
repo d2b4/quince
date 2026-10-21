@@ -48,7 +48,7 @@ Section Kan.
                (fun G => functor_compose P G) (fun G G' (s : NatTrans G G') => pre_whisker P s)).
     - intro G. apply path_nattrans. intro a. reflexivity.
     - intros G G' G'' s t. apply path_nattrans. intro a. reflexivity.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example precompose_fmor (G G' : Functor C2 D) (s : NatTrans G G')
     : @fmor _ _ precompose G G' s = pre_whisker P s := idpath.

@@ -58,7 +58,7 @@ Section Kleisli.
       change (cat_comp f (bind T (cat_comp g (bind T h)))
               = cat_comp (cat_comp f (bind T g)) (bind T h)).
       exact (ap (cat_comp f) (bind_bind T g h)^ @ assoc _ _ _).
-  Defined.
+  Qed.
 
   Definition kleisli : PreCategory := Build_PreCategory KlOb _ _ _ _.
 
@@ -84,14 +84,14 @@ Section Kleisli.
                                     (bind T (cat_comp g (monad_unit T c)))).
       rewrite bind_comp_unit. refine (assoc' _ _ _ @ _ @ assoc _ _ _).
       exact (ap (cat_comp f) (nt_natural (monad_unit T) g)).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition kleisli_right : Functor kleisli C.
   Proof.
     snapply (Build_Functor kleisli C (fun a => T (kl_ob a)) (fun a b f => bind T f)).
     - intro a. exact (bind_unit T _).
     - intros a b c f g. exact (bind_bind T f g)^.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example kleisli_right_fmor (a b : kleisli) (f : hom a b) : fmor kleisli_right f = bind T f
     := idpath.
@@ -103,7 +103,7 @@ Section Kleisli.
     snapply (Build_NatTrans C C (functor_identity C) (functor_compose kleisli_left kleisli_right)
                (monad_unit T)).
     intros a b f. cbn. rewrite bind_comp_unit. exact (nt_natural (monad_unit T) f).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Lemma bind_id (a : C) : bind T (cat_id (T a)) = monad_mult T a.
   Proof. unfold bind. rewrite (fmor_id T). exact (id_left _). Qed.
@@ -118,7 +118,7 @@ Section Kleisli.
                           = cat_comp (cat_id (T (kl_ob a))) (bind T f)).
     rewrite bind_id, id_left.
     exact (assoc' _ _ _ @ ap (cat_comp _) (monad_law1 T _) @ id_right _).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition kleisli_adjunction : Adjunction kleisli_left kleisli_right.
   Proof.
@@ -130,7 +130,7 @@ Section Kleisli.
     - intro b. change (cat_comp (monad_unit T (T (kl_ob b))) (bind T (cat_id (T (kl_ob b))))
                        = cat_id (T (kl_ob b))).
       rewrite bind_id. exact (monad_law1 T _).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example kleisli_monad_functor (a : C)
     : monad_functor (adjunction_monad kleisli_adjunction) a = T a := idpath.

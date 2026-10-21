@@ -84,7 +84,7 @@ Section Normal.
   Proof.
     srefine (Build_IsNormalSubgroup _ _ _).
     intros g n p. rewrite p. group_paths op e inv.
-  Defined.
+  Qed.
 
   Global Instance isnormal_whole : IsNormalSubgroup (fun _ => Unit)
     := Build_IsNormalSubgroup _ _ (fun _ _ _ => tt).
@@ -95,7 +95,7 @@ Section Normal.
     srefine (Build_IsNormalSubgroup _ _ _).
     intros g n p. refine (transport N _ p).
     rewrite (abgroup_comm n (inv g)). group_paths op e inv.
-  Defined.
+  Qed.
 
 End Normal.
 
@@ -111,7 +111,7 @@ Proof.
   - exact _.
   - intros g n p. unfold kernel in *.
     rewrite (grouphom_op f), (grouphom_op f), (grouphom_inv f), p. group_paths opB eB invB.
-Defined.
+Qed.
 
 (** * 3. The coset relation *)
 

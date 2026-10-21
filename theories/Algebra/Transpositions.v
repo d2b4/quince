@@ -62,7 +62,7 @@ Section Fin.
 
   Global Instance isgrouphom_perm_extend (n : nat)
     : IsGroupHom (perm_op (X := Fin n)) perm_op perm_extend.
-  Proof. constructor. intros f g. apply path_perm. intros [x | []]; reflexivity. Defined.
+  Proof. constructor. intros f g. apply path_perm. intros [x | []]; reflexivity. Qed.
 
   Lemma perm_extend_swap {n : nat} (a b : Fin n) : perm_extend (swap a b) = swap (inl a) (inl b).
   Proof.

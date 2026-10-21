@@ -70,7 +70,7 @@ Section Upcrossings.
   Example upc_gain_zero (y : nat -> R) : upc_gain y O = 0 := idpath.
 
   Example upc_in_zero (y : nat -> R) (h : y O ≤ a) : upc_in y O = true.
-  Proof. cbn. destruct (Rle_lt_dec (y O) a) as [_ | l]; [reflexivity |]. apply Empty_rec. linarith. Defined.
+  Proof. cbn. destruct (Rle_lt_dec (y O) a) as [_ | l]; [reflexivity |]. apply Empty_rec. linarith. Qed.
 
   (** * 2. The bound *)
 

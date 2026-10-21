@@ -100,14 +100,14 @@ Proof.
   unfold frac_eqb. destruct (dec (frac_eq q r)) as [e | ne].
   - exact (inl (qglue e)).
   - exact (inr idpath).
-Defined.
+Qed.
 
 Global Instance decidablepaths_Q : DecidablePaths Q.
 Proof.
   intros x y. destruct (Q_eq_or_eqb_false x y) as [p | h].
   - exact (inl p).
   - exact (inr (fun p => true_ne_false ((Q_eqb_paths p)^ @ h))).
-Defined.
+Defined. (* data: an instance whose fields are computed with *)
 
 Lemma Q_paths_of_eqb (x y : Q) (e : Q_eqb x y = true) : x = y.
 Proof.

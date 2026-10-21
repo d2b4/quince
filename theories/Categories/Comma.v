@@ -45,7 +45,7 @@ Section Comma.
   Proof.
     intro s. refine ((cat_id s.1, cat_id s.2.1); _). cbn.
     rewrite (fmor_id F), (fmor_id G). exact (id_left _ @ (id_right _)^).
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   #[local] Instance catcomp_comma : CatComp comma_ob.
   Proof.
@@ -53,10 +53,10 @@ Section Comma.
     rewrite (fmor_comp F), (fmor_comp G).
     refine (assoc' _ _ _ @ ap (cat_comp _) n.2 @ assoc _ _ _ @ _).
     refine (ap (fun w => cat_comp w _) m.2 @ assoc' _ _ _).
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   Lemma path_comma_mor {s t : comma_ob} (m n : hom s t) : m.1 = n.1 -> m = n.
-  Proof. intro e. exact (path_sigma_hprop m n e). Defined.
+  Proof. intro e. exact (path_sigma_hprop m n e). Qed.
 
   #[local] Instance isprecategory_comma : IsPreCategory comma_ob.
   Proof.
@@ -65,7 +65,7 @@ Section Comma.
     - intros s t m. apply path_comma_mor. exact (path_prod' (id_left _) (id_left _)).
     - intros s t m. apply path_comma_mor. exact (path_prod' (id_right _) (id_right _)).
     - intros s t r q m n k. apply path_comma_mor. exact (path_prod' (assoc _ _ _) (assoc _ _ _)).
-  Defined.
+  Qed.
 
   Definition comma : PreCategory := Build_PreCategory comma_ob _ _ _ _.
 

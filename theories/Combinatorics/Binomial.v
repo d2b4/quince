@@ -167,4 +167,4 @@ Example binom_upper_bool
 Example sum_choose_row_bool
   : @sum_range Bool plus_bool_xor zero_bool
       (fun k => @of_nat Bool plus_bool_xor zero_bool one_bool (nat_choose 3 k)) 4 = false.
-Proof. cbv. reflexivity. Defined.
+Proof. cbv. reflexivity. Qed.

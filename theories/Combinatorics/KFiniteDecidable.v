@@ -44,7 +44,7 @@ Proof.
     + destruct (dP (inr tt)) as [p | np].
       * left. exact (inr tt; p).
       * right. intros [[k | []] p]; [exact (ns (k; p)) | exact (np p)].
-Defined.
+Defined. (* data: its value is computed with *)
 
 (** * 2. The complement of a point *)
 
@@ -55,12 +55,12 @@ Section Complement.
   Definition neqb (x : X) : Bool := if dec (x = y) then false else true.
 
   Definition neqb_true (x : X) (ne : x <> y) : neqb x = true.
-  Proof. unfold neqb. destruct (dec (x = y)) as [p | _]; [elim (ne p) | reflexivity]. Defined.
+  Proof. unfold neqb. destruct (dec (x = y)) as [p | _]; [elim (ne p) | reflexivity]. Qed.
 
   Definition neqb_ne (x : X) (b : neqb x = true) : x <> y.
   Proof.
     unfold neqb in b. destruct (dec (x = y)) as [p | ne]; [elim (false_ne_true b) | exact ne].
-  Defined.
+  Qed.
 
   Definition complement : Type := { x : X & neqb x = true }.
 
@@ -73,7 +73,7 @@ Section Complement.
     destruct (dec (x = x')) as [p | np].
     - left. exact (path_complement (x; b) (x'; b') p).
     - right. exact (fun q => np (ap pr1 q)).
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   Definition complement_unit_to (z : complement + Unit) : X
     := match z with inl x => x.1 | inr _ => y end.
@@ -95,7 +95,7 @@ Section Complement.
         * elim (neqb_ne x b p).
         * exact (ap inl (path_complement (x; neqb_true x ne) (x; b) idpath)).
       + destruct (dec (y = y)) as [_ | ne]; [reflexivity | elim (ne idpath)].
-  Defined.
+  Defined. (* data: its value is computed with *)
 
 End Complement.
 
@@ -123,14 +123,14 @@ Proof.
         - elim (neqb_ne y x b p^). }
       pose proof (IH (complement y) _ g sg).
       exact (finite_equiv' _ (equiv_complement_unit y) _).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Definition finite_kfin_dec {X : Type} `{DecidablePaths X} (f : KFinStruct X) : Finite X
   := finite_kfin_dec_fin (kfin_card f) X (kfin_map f).
 
 Definition finite_iskfinite_dec {X : Type} `{DecidablePaths X} (h : IsKFinite X)
   : Finite X.
-Proof. strip_truncations. exact (finite_kfin_dec h). Defined.
+Proof. strip_truncations. exact (finite_kfin_dec h). Defined. (* data: its value is computed with *)
 
 (** * 4. Examples *)
 
@@ -150,7 +150,7 @@ Proof.
   apply BuildIsSurjection. intros [|].
   - exact (tr (inr tt; idpath)).
   - exact (tr (inl (inl (inr tt)); idpath)).
-Defined.
+Qed.
 
 Example fcard_bool_of_fin3
   : @fcard Bool (finite_kfin_dec_fin 3 Bool bool_of_fin3 (IsSurjection0 := issurj_bool_of_fin3))

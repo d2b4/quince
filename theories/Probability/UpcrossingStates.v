@@ -120,7 +120,7 @@ Section UpcrossingStates.
       intros x. unfold zpart, upc_z. destruct (Rle_lt_dec (Y n x - a) 0) as [l | l].
       + rewrite (Rmax_right _ _ l), Rabs_R0. exact (Rabs_pos _).
       + rewrite (Rmax_left _ _ (Rlt_le_incl _ _ l)). exact (Rle_refl _).
-  Defined.
+  Qed.
 
   Global Instance issubmartingale_zpart `{!IsSubMartingale mu F Y} : IsSubMartingale mu F zpart.
   Proof.
@@ -164,6 +164,6 @@ Section UpcrossingStates.
     rewrite (integral_minus mu (fun x => Y (S n) x * rind (A ⊓ B) x) (fun x => a * rind (A ⊓ B) x))
       in l1.
     linarith.
-  Defined.
+  Qed.
 
 End UpcrossingStates.

@@ -88,7 +88,7 @@ Definition OrderIso (A B : Type) `{Lt A} `{Lt B} : Type
 Definition orderiso_id (A : Type) `{Lt A} : OrderIso A A.
 Proof.
   exists equiv_idmap. intros a a'. reflexivity.
-Defined.
+Defined. (* data: its value is computed with *)
 
 Definition orderiso_inverse {A B : Type} `{Lt A} `{Lt B}
   : OrderIso A B -> OrderIso B A.
@@ -97,7 +97,7 @@ Proof.
   split.
   - intros r. apply h. rewrite !eisretr. exact r.
   - intros r. apply h in r. rewrite !eisretr in r. exact r.
-Defined.
+Defined. (* data: its value is computed with *)
 
 Definition orderiso_compose {A B C : Type} `{Lt A} `{Lt B} `{Lt C}
   : OrderIso B C -> OrderIso A B -> OrderIso A C.
@@ -106,7 +106,7 @@ Proof.
   split.
   - intros r. apply hg, hf. exact r.
   - intros r. apply hf, hg. exact r.
-Defined.
+Defined. (* data: its value is computed with *)
 
 Global Instance ishprop_orderiso_iff `{Funext} {A B : Type} `{Lt A} `{Lt B}
   (mB : forall b b' : B, IsHProp (b < b')) (mA : forall a a' : A, IsHProp (a < a'))
@@ -138,7 +138,7 @@ Section Paths.
     - intros q a a'. destruct q. split; exact idmap.
     - intros h. apply path_forall; intros a. apply path_forall; intros a'.
       apply path_universe_uncurried. apply equiv_iff_hprop; apply h.
-  Defined.
+  Qed.
 
   Definition ordinal_to_sig (A : Ordinal)
     : {X : {A : Type & Lt A} & @IsOrdinal X.1 X.2}
@@ -151,7 +151,7 @@ Section Paths.
     - intros [X ord]. exact (Build_Ordinal X.1 X.2 ord).
     - intros [X ord]. destruct X as [A R]. reflexivity.
     - intros [A R ord]. reflexivity.
-  Defined.
+  Qed.
 
   (** Paths between ordinals are order isomorphisms. *)
   Definition equiv_path_ordinal (A B : Ordinal) : (A = B) <~> OrderIso A B.
@@ -159,7 +159,7 @@ Section Paths.
     refine (equiv_path_typewithrel _ _ _ _ oE _).
     refine ((equiv_path_sigma_hprop (ordinal_to_sig A) (ordinal_to_sig B))^-1%equiv oE _).
     exact (equiv_ap' (Build_Equiv _ _ ordinal_to_sig isequiv_ordinal_to_sig) A B).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition path_ordinal {A B : Ordinal} (f : A <~> B)
     (h : forall a a' : A, a < a' <-> f a < f a') : A = B
@@ -180,7 +180,7 @@ Section Examples.
     - intros [].
     - intros [].
     - intros [].
-  Defined.
+  Qed.
 
   Definition ordinal_empty : Ordinal := Build_Ordinal Empty _ _.
 
@@ -195,7 +195,7 @@ Section Examples.
     - intros [] [] _. reflexivity.
     - intros u. constructor. intros v [].
     - intros u v w [].
-  Defined.
+  Qed.
 
   Definition ordinal_unit : Ordinal := Build_Ordinal Unit _ _.
 
@@ -209,7 +209,7 @@ Section Examples.
     - destruct (lt_irrefl a (snd (h a) l)).
     - exact e.
     - destruct (lt_irrefl b (fst (h b) l)).
-  Defined.
+  Qed.
 
   Global Instance isordinal_nat : IsOrdinal nat.
   Proof.
@@ -219,7 +219,7 @@ Section Examples.
     - exact isextensional_lt_nat.
     - exact iswellfounded_lt_nat.
     - exact _.
-  Defined.
+  Qed.
 
   Definition ordinal_nat : Ordinal := Build_Ordinal nat _ _.
 

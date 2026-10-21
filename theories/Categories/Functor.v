@@ -48,7 +48,7 @@ Proof.
   snapply (Build_Functor C C idmap (fun a b f => f)).
   - intro a. reflexivity.
   - intros a b c f g. reflexivity.
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example functor_identity_fmor (C : PreCategory) (a b : C) (f : hom a b)
   : fmor (functor_identity C) f = f := idpath.
@@ -59,7 +59,7 @@ Proof.
   snapply (Build_Functor C E (fun a => G (F a)) (fun a b f => fmor G (fmor F f))).
   - intro a. exact (ap (fmor G) (fmor_id F a) @ fmor_id G (F a)).
   - intros a b c f g. exact (ap (fmor G) (fmor_comp F f g) @ fmor_comp G _ _).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example functor_compose_fobj {C D E : PreCategory} (F : Functor C D) (G : Functor D E) (a : C)
   : functor_compose F G a = G (F a) := idpath.
@@ -77,7 +77,7 @@ Proof.
              (fun a b (f : @hom C _ b a) => @fmor C D F b a f)).
   - intro a. exact (fmor_id F a).
   - intros a b c f g. exact (@fmor_comp C D F c b a g f).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example functor_opp_fobj {C D : PreCategory} (F : Functor C D) (a : C)
   : functor_opp F a = F a := idpath.

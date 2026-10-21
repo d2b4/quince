@@ -37,7 +37,7 @@ Proof.
     refine (lower_cons a c b m s ac (fun y h1 h2 => Rle_trans _ _ _ (hm y h1 h2) _) _).
     + exact (hfg y h1 (Rle_trans _ _ _ h2 cb)).
     + exact (IH (fun y h1 h2 => hfg y (Rle_trans _ _ _ ac h1) h2)).
-Defined.
+Qed.
 
 Lemma upper_sum_mono (f g : R -> R) (a b S : R) : (forall y, a ≤ y -> y ≤ b -> f y ≤ g y)
   -> upper_sum g a b S -> upper_sum f a b S.
@@ -48,15 +48,15 @@ Proof.
     refine (upper_cons a c b M S ac (fun y h1 h2 => Rle_trans _ _ _ _ (hM y h1 h2)) _).
     + exact (hfg y h1 (Rle_trans _ _ _ h2 cb)).
     + exact (IH (fun y h1 h2 => hfg y (Rle_trans _ _ _ ac h1) h2)).
-Defined.
+Qed.
 
 Lemma lower_sum_ext (f g : R -> R) (a b s : R) : (forall y, f y = g y)
   -> lower_sum f a b s -> lower_sum g a b s.
-Proof. intro p. exact (lower_sum_mono f g a b s (fun y _ _ => inr (p y))). Defined.
+Proof. intro p. exact (lower_sum_mono f g a b s (fun y _ _ => inr (p y))). Qed.
 
 Lemma upper_sum_ext (f g : R -> R) (a b S : R) : (forall y, f y = g y)
   -> upper_sum f a b S -> upper_sum g a b S.
-Proof. intro p. exact (upper_sum_mono g f a b S (fun y _ _ => inr (p y)^)). Defined.
+Proof. intro p. exact (upper_sum_mono g f a b S (fun y _ _ => inr (p y)^)). Qed.
 
 (** * 2. Negation and non-negative scalars *)
 
@@ -68,7 +68,7 @@ Proof.
   - refine (upper_sum_eq _ _ _ _ _ _ (upper_cons a c b (- m) (- s) ac
               (fun y h1 h2 => Ropp_le_contravar _ _ (hm y h1 h2)) IH)).
     ring_paths.
-Defined.
+Qed.
 
 Lemma upper_sum_opp (f : R -> R) (a b S : R)
   : upper_sum f a b S -> lower_sum (fun y => - f y) a b (- S).
@@ -78,7 +78,7 @@ Proof.
   - refine (lower_sum_eq _ _ _ _ _ _ (lower_cons a c b (- M) (- S) ac
               (fun y h1 h2 => Ropp_le_contravar _ _ (hM y h1 h2)) IH)).
     ring_paths.
-Defined.
+Qed.
 
 Lemma lower_sum_scal (k : R) (f : R -> R) (a b s : R) : 0 ≤ k
   -> lower_sum f a b s -> lower_sum (fun y => k * f y) a b (k * s).
@@ -88,7 +88,7 @@ Proof.
   - refine (lower_sum_eq _ _ _ _ _ _ (lower_cons a c b (k * m) (k * s) ac
               (fun y h1 h2 => Rmult_le_compat_l _ _ _ hk (hm y h1 h2)) IH)).
     ring_paths.
-Defined.
+Qed.
 
 Lemma upper_sum_scal (k : R) (f : R -> R) (a b S : R) : 0 ≤ k
   -> upper_sum f a b S -> upper_sum (fun y => k * f y) a b (k * S).
@@ -98,7 +98,7 @@ Proof.
   - refine (upper_sum_eq _ _ _ _ _ _ (upper_cons a c b (k * M) (k * S) ac
               (fun y h1 h2 => Rmult_le_compat_l _ _ _ hk (hM y h1 h2)) IH)).
     ring_paths.
-Defined.
+Qed.
 
 (** * 3. Concatenation and splitting *)
 
@@ -108,7 +108,7 @@ Proof.
   intros h1 h2. revert h2. induction h1 as [a | a v c m s av hm h IH]; intro h2.
   - exact (lower_sum_eq _ _ _ _ _ (Rplus_0_l t)^ h2).
   - refine (lower_sum_eq _ _ _ _ _ _ (lower_cons a v b m (s + t) av hm (IH h2))). ring_paths.
-Defined.
+Qed.
 
 Lemma upper_sum_concat (f : R -> R) (a c b S T : R)
   : upper_sum f a c S -> upper_sum f c b T -> upper_sum f a b (S + T).
@@ -116,7 +116,7 @@ Proof.
   intros h1 h2. revert h2. induction h1 as [a | a v c M S av hM h IH]; intro h2.
   - exact (upper_sum_eq _ _ _ _ _ (Rplus_0_l T)^ h2).
   - refine (upper_sum_eq _ _ _ _ _ _ (upper_cons a v b M (S + T) av hM (IH h2))). ring_paths.
-Defined.
+Qed.
 
 Lemma lower_sum_split (f : R -> R) (a b s c : R) : lower_sum f a b s -> a ≤ c -> c ≤ b
   -> {s1 : R & {s2 : R & prod (prod (lower_sum f a c s1) (lower_sum f c b s2)) (s = s1 + s2)}}.
@@ -133,7 +133,7 @@ Proof.
       exists (m * (v - a) + s1), s2.
       refine (lower_cons a v c m s1 av hm h1, h2, _).
       rewrite p. ring_paths.
-Defined.
+Qed.
 
 Example lower_sum_concat_const (c : R)
   : lower_sum (fun _ => c) 0 2 (c * (1 - 0) + c * (2 - 1)).
@@ -141,4 +141,4 @@ Proof.
   pose proof (Rlt_le_incl _ _ Rlt_0_1) as h01.
   refine (lower_sum_concat _ 0 1 2 _ _ (lower_sum_const c 0 1 h01) (lower_sum_const c 1 2 _)).
   exact (Rle_plus_nonneg 1 1 h01).
-Defined.
+Qed.

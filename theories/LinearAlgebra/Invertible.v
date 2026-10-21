@@ -161,7 +161,7 @@ Section Invertible.
       refine ((matrix_mult_assoc _ _ _)^ @ _ @ fst e). apply ap.
       refine (matrix_mult_assoc _ _ _ @ _ @ matrix_mult_identity_l E').
       exact (ap (fun X => matrix_mult X E') b).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   (** * 4. One-sided inverses *)
 

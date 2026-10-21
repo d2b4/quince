@@ -45,10 +45,10 @@ Arguments upper_nil {f} a.
 Arguments upper_cons {f} a c b M S _ _ _.
 
 Lemma lower_sum_eq (f : R -> R) (a b s s' : R) : s = s' -> lower_sum f a b s -> lower_sum f a b s'.
-Proof. intro p. exact (transport (lower_sum f a b) p). Defined.
+Proof. intro p. exact (transport (lower_sum f a b) p). Qed.
 
 Lemma upper_sum_eq (f : R -> R) (a b S S' : R) : S = S' -> upper_sum f a b S -> upper_sum f a b S'.
-Proof. intro p. exact (transport (upper_sum f a b) p). Defined.
+Proof. intro p. exact (transport (upper_sum f a b) p). Qed.
 
 Lemma lower_sum_le (f : R -> R) (a b s : R) : lower_sum f a b s -> a ≤ b.
 Proof.
@@ -70,14 +70,14 @@ Lemma lower_sum_one (f : R -> R) (a b m : R) : a ≤ b -> (forall y, a ≤ y -> 
 Proof.
   intros hab hm. refine (lower_sum_eq _ _ _ _ _ _ (lower_cons a b b m 0 hab hm (lower_nil b))).
   ring_paths.
-Defined.
+Qed.
 
 Lemma upper_sum_one (f : R -> R) (a b M : R) : a ≤ b -> (forall y, a ≤ y -> y ≤ b -> f y ≤ M)
   -> upper_sum f a b (M * (b - a)).
 Proof.
   intros hab hM. refine (upper_sum_eq _ _ _ _ _ _ (upper_cons a b b M 0 hab hM (upper_nil b))).
   ring_paths.
-Defined.
+Qed.
 
 Example lower_sum_const (c a b : R) (hab : a ≤ b) : lower_sum (fun _ => c) a b (c * (b - a))
   := lower_sum_one _ a b c hab (fun _ _ _ => Rle_refl c).
@@ -150,7 +150,7 @@ Proof.
       exists (M * (v - a) + S1), S2.
       refine (upper_cons a v c M S1 av hM h1, h2, _).
       rewrite p. ring_paths.
-Defined.
+Qed.
 
 (** * 4. Lower sums are below upper sums *)
 

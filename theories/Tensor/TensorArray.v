@@ -104,7 +104,7 @@ Section Reindex.
     refine (equiv_adjointify (array_reshape p) (array_reshape p^) (fun b => _) (fun a => _)).
     - rewrite array_reshape_reshape, concat_Vp. apply array_reshape_idpath.
     - rewrite array_reshape_reshape, concat_pV. apply array_reshape_idpath.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition array_transpose_at (n m : nat) (t s : shape)
     : tensor_array (R := R) (s ++ m :: n :: t) -> tensor_array (R := R) (s ++ n :: m :: t)

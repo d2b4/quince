@@ -45,7 +45,7 @@ Section NormalClosure.
   Example conj_by_unfold (g x : A) : conj_by g x = op g (op x (inv g)) := idpath.
 
   Global Instance isgrouphom_conj_by (g : A) : IsGroupHom op op (conj_by g).
-  Proof. constructor. intros x y. unfold conj_by. group_paths op e inv. Defined.
+  Proof. constructor. intros x y. unfold conj_by. group_paths op e inv. Qed.
 
   (** * 2. The normal closure *)
 
@@ -66,7 +66,7 @@ Section NormalClosure.
     intros y c. destruct c as [h x px].
     refine (transport normal_closure _ (generated_in conjugate _ (conj_in (op g h) x px))).
     unfold conj_by. group_paths op e inv.
-  Defined.
+  Qed.
 
   (** * 3. Its universal property *)
 
@@ -75,12 +75,12 @@ Section NormalClosure.
   Proof.
     refine (generated_rec conjugate N _ x). intros y c.
     destruct c as [g z pz]. exact (normal_conj N g z (i z pz)).
-  Defined.
+  Qed.
 
   Corollary normal_closure_vanish {B : Type} {opB : B -> B -> B} {eB : B} {invB : B -> B}
     `{!IsGroup opB eB invB} (f : A -> B) `{!IsGroupHom op opB f} (v : forall x, X x -> f x = eB)
     (x : A) : normal_closure x -> f x = eB.
-  Proof. exact (normal_closure_rec (kernel (eB := eB) f) v x). Defined.
+  Proof. exact (normal_closure_rec (kernel (eB := eB) f) v x). Qed.
 
 End NormalClosure.
 

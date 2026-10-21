@@ -169,7 +169,7 @@ Proof.
   destruct (Q_ltb y x); intros _ h.
   - exact (inr idpath).
   - elim (false_ne_true h).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example Q_trichotomy_computes : Q_trichotomy (frac 1 2 tt) (frac 2 3 tt) = inl (inl idpath)
   := idpath.

@@ -128,7 +128,7 @@ Section OrderedFieldLemmas.
     - right. exact (ne_of_lt x y l).
     - left. exact e.
     - right. intro e. exact (ne_of_lt y x g e^).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   (** Trichotomy decides [x ≤ y] against [y < x]. *)
   Definition le_lt_dec (x y : A) : (x ≤ y) + (y < x).
@@ -137,7 +137,7 @@ Section OrderedFieldLemmas.
     - exact (inl (strict_ordered_ring_lt_le x y l)).
     - exact (inl (transport (fun w => x ≤ w) e (reflexivity x))).
     - exact (inr g).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Lemma inv_pos (x : A) (p : 0 < x) : 0 < / x.
   Proof.

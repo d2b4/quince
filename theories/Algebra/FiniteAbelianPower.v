@@ -55,7 +55,7 @@ Section FiniteAbelian.
              @ monoid_unit_l (op := op) y).
     - exact (sg_assoc (op := op) _ _ _ @ ap (fun w => op w y) (group_inv_r (op := op) x)
              @ monoid_unit_l (op := op) y).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   (** * 2. The power of the order *)
 

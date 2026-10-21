@@ -65,7 +65,7 @@ Section Principal.
     - intros P Q s p. exact (subset_trans A P Q p s).
     - intros x _. exact tt.
     - intros P Q p q. exact (subset_meet P Q A p q).
-  Defined.
+  Qed.
 
   Definition isfilter_principal (A : X -> HProp) (a : merely {x : X & A x})
     : IsFilter (filter_principal A).
@@ -73,7 +73,7 @@ Section Principal.
     snapply Build_IsFilter.
     - exact _.
     - intros P p. strip_truncations. exact (tr (a.1; p a.1 a.2)).
-  Defined.
+  Qed.
 
   Definition filter_principal_le (A B : X -> HProp) (s : subset A B)
     : filter_le (filter_principal A) (filter_principal B)
@@ -97,7 +97,7 @@ Section Point.
       + exact tt.
       + intros P Q p q. exact (p, q).
     - intros P p. exact (tr (x; p)).
-  Defined.
+  Qed.
 
   Definition filterlim_point {Y : Type} (f : X -> Y) (x : X)
     : filterlim f (filter_point x) (filter_point (f x))
@@ -131,7 +131,7 @@ Proof.
       * exact (leq_trans (leq_nat_max_l M N) h).
       * exact (leq_trans (leq_nat_max_r M N) h).
   - intros P e. strip_truncations. exact (tr (e.1; e.2 e.1 (leq_refl _))).
-Defined.
+Qed.
 
 (** A sequence tends to [G] along [eventually] when every member of
     [G] holds of all of its terms from some index on. *)
@@ -156,14 +156,14 @@ Section Meet.
     - intros P Q s [p q]. exact (filter_imply P Q s p, filter_imply P Q s q).
     - exact (filter_top (F := F), filter_top (F := G)).
     - intros P Q [p p'] [q q']. exact (filter_meet P Q p q, filter_meet P Q p' q').
-  Defined.
+  Qed.
 
   Definition isfilter_meet_l `{!IsFilter F, !IsPreFilter G} : IsFilter (F ⊓ G).
   Proof.
     snapply Build_IsFilter.
     - exact _.
     - intros P [p _]. exact (filter_inhabited P p).
-  Defined.
+  Qed.
 
   Definition filter_le_meet_l : filter_le F (F ⊓ G) := subset_meet_l F G.
 
@@ -202,7 +202,7 @@ Section Product.
       destruct p as [A [B [[a b] h]]], q as [A' [B' [[a' b'] h']]].
       refine (tr (A ⊓ A'; (B ⊓ B'; (filter_meet A A' a a', filter_meet B B' b b', _)))).
       intros x y [u u'] [v v']. exact (h x y u v, h' x y u' v').
-  Defined.
+  Qed.
 
   Global Instance isfilter_prod `{!IsFilter F, !IsFilter G} : IsFilter (filter_prod F G).
   Proof.
@@ -211,7 +211,7 @@ Section Product.
     - intros P e. strip_truncations. destruct e as [A [B [[a b] h]]].
       pose proof (filter_inhabited A a) as ex. pose proof (filter_inhabited B b) as ey.
       strip_truncations. exact (tr ((ex.1, ey.1); h _ _ ex.2 ey.2)).
-  Defined.
+  Qed.
 
   Definition filterlim_fst `{!IsPreFilter G} : filterlim fst (filter_prod F G) F
     := fun A a => tr (A; (⊤; (a, filter_top (F := G), fun x _ u _ => u))).

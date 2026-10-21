@@ -215,7 +215,7 @@ Section BinarySum.
       destruct all_inl_or_all_inr as [HD | HD].
       - exact (Build_Lub (inl (dcpo_lub (left_directed_set HD))) (is_lub_left HD)).
       - exact (Build_Lub (inr (dcpo_lub (right_directed_set HD))) (is_lub_right HD)).
-    Defined.
+    Defined. (* data: its value is computed with *)
 
   End DirectedSetInSum.
 End BinarySum.

@@ -141,7 +141,7 @@ Section Positive.
         * refine (Trunc_functor (-1) _ (fst (cut_upper_rounded x (/ q)) u)). intros [b [bq ub]].
           left. refine (tr (inr (b; (ub, Q_lt_rewrite_r _ (Q_mult_lt_l q b (/ q) pq bq))))).
           apply Qeq_paths. field. exact (Q_Qneq_of_pos q pq).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example cut_inv_pos_lower_zero : lower cut_inv_pos 0 := tr (inl (Q_le_refl 0)).
 

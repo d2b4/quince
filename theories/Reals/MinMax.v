@@ -78,7 +78,7 @@ Proof. exact (lo_join_assoc x y z). Qed.
 Lemma Rmax_case (P : R -> Type) (x y : R) : P x -> P y -> P (Rmax x y).
 Proof.
   intros Hx Hy. unfold Rmax, dec_max. destruct (ordered_field_trichotomy x y); assumption.
-Defined.
+Qed.
 
 (** * 3. [Rmin] *)
 
@@ -114,7 +114,7 @@ Proof. exact (lo_meet_assoc x y z). Qed.
 Lemma Rmin_case (P : R -> Type) (x y : R) : P x -> P y -> P (Rmin x y).
 Proof.
   intros Hx Hy. unfold Rmin, dec_min. destruct (ordered_field_trichotomy x y); assumption.
-Defined.
+Qed.
 
 (** * 4. Opposites *)
 

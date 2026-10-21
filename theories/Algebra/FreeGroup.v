@@ -66,7 +66,7 @@ Section FreeGroup.
     - srapply Quotient_ind_hprop. intro x. exact (ap fg_class (app_nil x)).
     - srapply Quotient_ind_hprop. exact fg_cancel_l.
     - srapply Quotient_ind_hprop. exact fg_cancel_r.
-  Defined.
+  Qed.
 
   (** * 2. The free group and its generators *)
 
@@ -103,14 +103,14 @@ Section FreeGroup.
   Definition fg_rec : fg_carrier X -> B.
   Proof.
     srapply (Quotient_rec reduce B word_rec). intros w w' [u a v]. exact (word_rec_cancel u a v).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example fg_rec_class (w : word X) : fg_rec (fg_class w) = word_rec w := idpath.
 
   Global Instance isgrouphom_fg_rec : IsGroupHom fg_mul opB fg_rec.
   Proof.
     constructor. srapply Quotient_ind2_hprop. intros w w'. exact (monoidhom_op word_rec w w').
-  Defined.
+  Qed.
 
   Lemma fg_rec_gen (x : X) : fg_rec (fg_gen x) = f x.
   Proof. exact (monoid_unit_r (f x)). Qed.
@@ -139,7 +139,7 @@ Proof.
   - intros [h hh]. apply path_sigma_hprop. apply path_forall. intro q.
     exact (fg_rec_unique (eB := eB) (invB := invB) _ h (fun _ => idpath) q)^.
   - intro f. apply path_forall. intro x. exact (fg_rec_gen (eB := eB) (invB := invB) f x).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example equiv_fg_rec_apply `{Funext} {X B : Type} {opB : B -> B -> B} {eB : B} {invB : B -> B}
   `{!IsGroup opB eB invB} (f : X -> B)

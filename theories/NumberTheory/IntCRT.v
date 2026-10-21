@@ -76,7 +76,7 @@ Section CRT.
 
   Theorem int_chinese_remainder (a b : Int)
     : {x : Int & (multiples_of m (x - a) * multiples_of n (x - b))%type}.
-  Proof. exact (int_crt_solution a b; (int_crt_solution_l a b, int_crt_solution_r a b)). Defined.
+  Proof. exact (int_crt_solution a b; (int_crt_solution_l a b, int_crt_solution_r a b)). Qed.
 
   (** * 3. Uniqueness modulo the product *)
 

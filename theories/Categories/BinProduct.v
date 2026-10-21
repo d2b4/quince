@@ -41,7 +41,7 @@ Definition IsBinProduct {C : PreCategory} {a b p : C} (p1 : hom p a) (p2 : hom p
 
 Global Instance ishprop_isbinproduct `{Funext} {C : PreCategory} {a b p : C}
   (p1 : hom p a) (p2 : hom p b) : IsHProp (IsBinProduct p1 p2).
-Proof. unfold IsBinProduct. exact _. Defined.
+Proof. unfold IsBinProduct. exact _. Qed.
 
 Record BinProduct {C : PreCategory} (a b : C) := {
   bp_ob : C ;
@@ -62,10 +62,10 @@ Section Pairing.
     := (@center _ (bp_is P c f g)).1.
 
   Lemma bp_pair_pr1 {c : C} (f : hom c a) (g : hom c b) : cat_comp (bp_pair f g) (bp_pr1 P) = f.
-  Proof. exact (fst (@center _ (bp_is P c f g)).2). Defined.
+  Proof. exact (fst (@center _ (bp_is P c f g)).2). Qed.
 
   Lemma bp_pair_pr2 {c : C} (f : hom c a) (g : hom c b) : cat_comp (bp_pair f g) (bp_pr2 P) = g.
-  Proof. exact (snd (@center _ (bp_is P c f g)).2). Defined.
+  Proof. exact (snd (@center _ (bp_is P c f g)).2). Qed.
 
   (** Morphisms into a product agreeing after both projections agree. *)
   Lemma bp_unique {c : C} (h h' : hom c (bp_ob P))
@@ -95,7 +95,7 @@ Proof.
       exact (id_left _)^.
     + refine (assoc' _ _ _ @ ap (cat_comp _) (bp_pair_pr2 Q _ _) @ bp_pair_pr2 P _ _ @ _).
       exact (id_left _)^.
-Defined.
+Defined. (* data: its value is computed with *)
 
 (** * 3. Binary coproducts *)
 
@@ -105,7 +105,7 @@ Definition IsBinCoproduct {C : PreCategory} {a b q : C} (i1 : hom a q) (i2 : hom
 
 Global Instance ishprop_isbincoproduct `{Funext} {C : PreCategory} {a b q : C}
   (i1 : hom a q) (i2 : hom b q) : IsHProp (IsBinCoproduct i1 i2).
-Proof. unfold IsBinCoproduct. exact _. Defined.
+Proof. unfold IsBinCoproduct. exact _. Qed.
 
 Record BinCoproduct {C : PreCategory} (a b : C) := {
   bc_ob : C ;
@@ -131,7 +131,7 @@ Section Sets.
              (equiv_functor_sigma_id (fun h => equiv_inverse (equiv_path_prod _ _)))
              (@contr_map_isequiv _ _ _ (@isequiv_inverse _ _ _
                                           (isequiv_prod_coind (fun _ : c => A) (fun _ => B))) (f, g))).
-  Defined.
+  Qed.
 
   Lemma isbincoproduct_hset (A B : HSet)
     : IsBinCoproduct (C := hset_precategory) (q := sum_hset A B) (inl : A -> A + B) inr.
@@ -142,13 +142,13 @@ Section Sets.
              (equiv_functor_sigma_id (fun h => equiv_inverse (equiv_path_prod _ _)))
              (@contr_map_isequiv _ _ _ (@isequiv_inverse _ _ _ (isequiv_sum_ind (fun _ : A + B => c)))
                 (f, g))).
-  Defined.
+  Qed.
 
   Definition binproduct_hset (A B : HSet) : BinProduct (C := hset_precategory) A B
     := Build_BinProduct hset_precategory A B (prod_hset A B) fst snd (isbinproduct_hset A B).
 
   Example bp_pair_hset (A B c : HSet) (f : c -> A) (g : c -> B) (x : c)
     : fst (bp_pair (binproduct_hset A B) (c := c) f g x) = f x.
-  Proof. exact (ap10 (bp_pair_pr1 (binproduct_hset A B) (c := c) f g) x). Defined.
+  Proof. exact (ap10 (bp_pair_pr1 (binproduct_hset A B) (c := c) f g) x). Qed.
 
 End Sets.

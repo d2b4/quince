@@ -96,7 +96,7 @@ Proof.
   - intro c. exact (id_left _).
   - intro c. exact (id_left _).
   - intro c. reflexivity.
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example identity_monad_bind (C : PreCategory) (a b : C) (f : hom a b)
   : bind (identity_monad C) f = cat_comp f (cat_id b) := idpath.
@@ -115,7 +115,7 @@ Section FromAdjunction.
     intros a b f. cbn.
     refine ((fmor_comp G _ _)^ @ _ @ fmor_comp G _ _). apply ap.
     exact (nt_natural (adj_counit A) (fmor F f)).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition adjunction_monad : Monad C.
   Proof.
@@ -125,7 +125,7 @@ Section FromAdjunction.
       apply ap. exact (adj_triangle_l A c).
     - intro c. cbn. refine ((fmor_comp G _ _)^ @ _ @ fmor_comp G _ _). apply ap.
       exact (nt_natural (adj_counit A) (adj_counit A (F c))).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example adjunction_monad_mult (c : C)
     : monad_mult adjunction_monad c = fmor G (adj_counit A (F c)) := idpath.

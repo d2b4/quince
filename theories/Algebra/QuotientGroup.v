@@ -69,7 +69,7 @@ Section QuotientGroup.
     - srapply Quotient_ind_hprop. intro x. exact (ap qclass (monoid_unit_r x)).
     - srapply Quotient_ind_hprop. intro x. exact (ap qclass (group_inv_l x)).
     - srapply Quotient_ind_hprop. intro x. exact (ap qclass (group_inv_r x)).
-  Defined.
+  Qed.
 
   Definition quotient_group : Group := Build_Group quotient qmul qone qinv isgroup_quotient.
 
@@ -83,7 +83,7 @@ Section QuotientGroup.
   Global Instance issurj_qclass : IsSurjection qclass.
   Proof.
     apply BuildIsSurjection. srapply Quotient_ind_hprop. intro x. exact (tr (x; idpath)).
-  Defined.
+  Qed.
 
   Lemma qclass_normal (x : A) : N x -> qclass x = qone.
   Proof.
@@ -102,14 +102,14 @@ Section QuotientGroup.
     refine (_ @ ap f (group_cancel_inv_r (op := op) (e := e) a b)).
     refine ((monoid_unit_r (f a))^ @ _ @ (grouphom_op f a _)^).
     exact (ap (opB (f a)) (vanish _ r)^).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example quotient_rec_class (x : A) : quotient_rec (qclass x) = f x := idpath.
 
   Global Instance isgrouphom_quotient_rec : IsGroupHom qmul opB quotient_rec.
   Proof.
     constructor. srapply Quotient_ind2_hprop. intros x y. exact (grouphom_op f x y).
-  Defined.
+  Qed.
 
   Lemma quotient_rec_unique (g : quotient -> B) (h : forall x, g (qclass x) = f x)
     : forall q, g q = quotient_rec q.

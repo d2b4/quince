@@ -76,7 +76,7 @@ Section Lp.
     lp_integrable :: IsIntegrable mu (fun x => power (Rabs (f x)) p) }.
 
   Global Instance ishprop_islp (p : R) (f : X -> R) : IsHProp (IsLp p f).
-  Proof. exact (istrunc_equiv_istrunc _ (ltac:(issig) : _ <~> IsLp p f)). Defined.
+  Proof. exact (istrunc_equiv_istrunc _ (ltac:(issig) : _ <~> IsLp p f)). Qed.
 
   Global Instance islp_zero (p : R) : IsLp p (fun _ => 0).
   Proof.

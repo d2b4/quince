@@ -54,7 +54,7 @@ Section LanSets.
                (fun a => lan_class a.1 (cat_comp (fst a.2) h) (snd a.2))).
     intros a b [g [e1 e2]]. apply qglue. refine (g; (_, e2)).
     exact (ap (fun w => cat_comp w h) e1 @ assoc' _ _ _).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example lan_fmor_class {x x' : C2} (h : hom x x') (c : C1) (f : hom (P c) x) (u : F c)
     : lan_fmor h (lan_class c f u) = lan_class c (cat_comp f h) u := idpath.
@@ -68,7 +68,7 @@ Section LanSets.
     - intros x x' x'' h h'. apply path_forall.
       srapply (Quotient_ind_hprop (lan_rel x)). intros [c [f u]].
       exact (ap (fun w => lan_class c w u) (assoc f h h')).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   (** * 2. The unit *)
 
@@ -81,7 +81,7 @@ Section LanSets.
             = lan_class c (cat_comp (cat_id (P c)) (fmor P g)) u).
     exact (qglue (R := lan_rel (P c')) (a := (c; (cat_comp (cat_id (P c)) (fmor P g), u)))
              (b := (c'; (cat_id (P c'), fmor F g u))) (g; (id_left _ @ (id_right _)^, idpath)))^.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example lan_sets_unit_component (c : C1) (u : F c)
     : lan_sets_unit c u = lan_class c (cat_id (P c)) u := idpath.
@@ -98,7 +98,7 @@ Section LanSets.
       intros [c [f u]] [c' [f' u']] [g [e1 e2]]. cbn in e1, e2 |- *.
       refine (ap (fun w => fmor G w (s c u)) e1 @ ap10 (fmor_comp G _ _) _ @ _).
       exact (ap (fmor G f') ((ap10 (nt_natural s g) u)^ @ ap (s c') e2)).
-    Defined.
+    Defined. (* data: its value is computed with *)
 
     Definition lan_sets_factor : NatTrans lan_sets_functor G.
     Proof.
@@ -106,7 +106,7 @@ Section LanSets.
       intros x x' h. apply path_forall.
       srapply (Quotient_ind_hprop (lan_rel x)). intros [c [f u]].
       exact (ap10 (fmor_comp G f h) _).
-    Defined.
+    Defined. (* data: its value is computed with *)
 
     Lemma lan_sets_factor_beta
       : cat_comp (A := functor_precategory C1 hset_precategory)
@@ -135,7 +135,7 @@ Section LanSets.
     snrefine (Build_Reflection (precompose P hset_precategory) F lan_sets_functor lan_sets_unit _).
     intros G s. snrefine (Build_Contr _ (lan_sets_factor s; lan_sets_factor_beta s) _).
     intros [t e]. apply path_sigma_hprop. exact (lan_sets_factor_unique s t e)^.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example lan_sets_functor_ob (x : C2)
     : lan_functor P hset_precategory lan_sets x = lan_ob x := idpath.

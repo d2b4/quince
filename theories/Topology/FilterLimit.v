@@ -81,7 +81,7 @@ Proof.
         (subset_trans _ U P (subset_meet_l U V) sU)
         (subset_trans _ V Q (subset_meet_r U V) sV)))).
   - intros P n. exact (tr (x; locally_point x P n)).
-Defined.
+Qed.
 
 (** * 2. Limits of filters and of maps *)
 

@@ -45,7 +45,7 @@ Section FunspaceDCPO.
     constructor.
     - intros f x. reflexivity.
     - intros f g h p q x. exact (transitivity (p x) (q x)).
-  Defined.
+  Qed.
 
   Global Instance ishprop_scm_rel (f g : ScottContinuousMap X Y)
     : IsHProp (scm_rel f g).
@@ -114,7 +114,7 @@ Section FunspaceDCPO.
     intros I E HE.
     exists (lub_scm (Build_DirectedSet I E HE)).
     exact (is_lub_lub_scm (Build_DirectedSet I E HE)).
-  Defined.
+  Defined. (* data: the least upper bounds, which later proofs reduce *)
 
   Definition funspace_dcpo : DCPO :=
     make_dcpo (ScottContinuousMap X Y) scm_rel _ antisymm_scm_rel _ is_dcpo_scm.

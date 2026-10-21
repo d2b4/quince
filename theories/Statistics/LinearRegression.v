@@ -135,7 +135,7 @@ Section Minimise.
 
   Corollary rss_minimum_exists {m p : nat} (X : matrix (R := F) m p) (y : fvec m)
     : {β : fvec p & forall β', rss X y β ≤ rss X y β'}.
-  Proof. exact (least_squares_exists X y). Defined.
+  Proof. exact (least_squares_exists X y). Qed.
 
   Section Inverse.
 

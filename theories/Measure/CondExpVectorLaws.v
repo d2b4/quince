@@ -74,7 +74,7 @@ Section CondExpVectorLaws.
     constructor.
     - exact (cond_exp1_plus mu hfin G sG sub).
     - exact (cond_exp1_scal mu hfin G sG sub).
-  Defined.
+  Qed.
 
   Definition lvec_apply {m n : nat} (A : matrix (R := R) m n) (u : Fin n -> Lp mu 1)
     : Fin m -> Lp mu 1
@@ -104,7 +104,7 @@ Section CondExpVectorLaws.
                                        + c (inr tt) * f x (inr tt))).
       pose proof (IH (fun x j => f x (inl j)) (fun j => hf (inl j)) (fun j => c (inl j))).
       pose proof (hf (inr tt)). exact _.
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   Theorem vl1_class_fvec_rec {n : nat} (f : X -> fvec (R := R) n) (hf : vec_integrable mu n f)
     (c : fvec (R := R) n)

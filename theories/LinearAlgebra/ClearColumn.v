@@ -79,7 +79,7 @@ Section ClearColumn.
     - change ((m0 i + m' i) - c i * (m0 k + m' k) = (m0 i - c i * m0 k) + (m' i - c i * m' k)).
       cring_paths.
     - change (r * m0 i - c i * (r * m0 k) = r * (m0 i - c i * m0 k)). cring_paths.
-  Defined.
+  Qed.
 
   Global Instance ismodulehom_unclear_map {m : nat} (c : Fin m -> R) (k : Fin m)
     : IsModuleHom (R := R) (unclear_map c k).
@@ -88,7 +88,7 @@ Section ClearColumn.
     - change ((m0 i + m' i) + c i * (m0 k + m' k) = (m0 i + c i * m0 k) + (m' i + c i * m' k)).
       cring_paths.
     - change (r * m0 i + c i * (r * m0 k) = r * (m0 i + c i * m0 k)). cring_paths.
-  Defined.
+  Qed.
 
   Lemma clear_unclear {m : nat} (c : Fin m -> R) (k : Fin m) (h : c k = 0) (v : fvec m)
     : clear_map c k (unclear_map c k v) = v.

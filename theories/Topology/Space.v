@@ -183,7 +183,7 @@ Section Examples.
   Definition open_discrete : Open X := fun _ => Unit.
 
   Definition istopology_discrete : @IsTopology X open_discrete.
-  Proof. snapply Build_IsTopology; intros; exact _ || exact tt. Defined.
+  Proof. snapply Build_IsTopology; intros; exact _ || exact tt. Qed.
 
   Definition discrete_space : TopologicalSpace
     := Build_TopologicalSpace X open_discrete istopology_discrete.
@@ -197,7 +197,7 @@ Section Examples.
     - intros I U h x y s. strip_truncations. destruct s as [i u]. exact (tr (i; h i x y u)).
     - intros x y _. exact tt.
     - intros U V oU oV x y [u v]. exact (oU x y u, oV x y v).
-  Defined.
+  Qed.
 
   (** Every map out of a discrete space is continuous, and under
       Univalence so is every map from a space into an indiscrete one:

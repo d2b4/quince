@@ -33,7 +33,7 @@ Proof.
   - left. exact (exp_pos _).
   - right. reflexivity.
   - right. reflexivity.
-Defined.
+Qed.
 
 Lemma sqrt_lt_pos (x : R) : 0 < x -> 0 < sqrt x.
 Proof.
@@ -41,7 +41,7 @@ Proof.
   - exact (exp_pos _).
   - destruct H. exact (Empty_rec (Rlt_irrefl _ Hx)).
   - exact (Empty_rec (Rlt_asym _ _ Hx H)).
-Defined.
+Qed.
 
 Lemma sqrt_sqrt (x : R) : 0 ≤ x -> sqrt x * sqrt x = x.
 Proof.
@@ -50,7 +50,7 @@ Proof.
     pose proof Rlt_0_2. field_lra.
   - destruct H. ring_paths.
   - exact (Empty_rec (Rlt_not_le x 0 H Hx)).
-Defined.
+Qed.
 
 Lemma sqrt_0 : sqrt 0 = 0.
 Proof.
@@ -58,7 +58,7 @@ Proof.
   - exact (Empty_rec (Rlt_irrefl _ H)).
   - reflexivity.
   - reflexivity.
-Defined.
+Qed.
 
 Lemma sqrt_1 : sqrt 1 = 1.
 Proof.
@@ -66,7 +66,7 @@ Proof.
   - refine (ap exp _ @ exp_0). rewrite ln_1. ring_paths.
   - exact (Empty_rec (R1_neq_R0 H^)).
   - exact (Empty_rec (Rlt_asym _ _ H Rlt_0_1)).
-Defined.
+Qed.
 
 Lemma sqrt_exp_ln (x : R) : 0 < x -> sqrt x = exp (ln x / 2).
 Proof.

@@ -40,7 +40,7 @@ Section UnitDCPO.
     constructor.
     - intro x. exact tt.
     - intros x y z _ _. exact tt.
-  Defined.
+  Qed.
 
   Global Instance ishprop_unit_rel (x y : Unit) : IsHProp (unit_rel x y).
   Proof.
@@ -53,7 +53,7 @@ Section UnitDCPO.
     exists tt. split.
     - intro i. exact tt.
     - intros y _. exact tt.
-  Defined.
+  Defined. (* data: the least upper bounds, which the lub examples reduce *)
 
   Definition unit_dcpo : DCPO :=
     make_dcpo Unit unit_rel _

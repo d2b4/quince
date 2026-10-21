@@ -82,7 +82,7 @@ Proof.
     + intro x. exact tt.
     + intros x y z _ _. exact tt.
   - intros x y _ _. apply path_unit.
-Defined.
+Defined. (* data: its value is computed with *)
 
 (** * 3. Products *)
 
@@ -101,7 +101,7 @@ Section Product.
       + intros a b c [p1 p2] [q1 q2]. exact (po_trans RX p1 q1, po_trans RY p2 q2).
     - intros a b [p1 p2] [q1 q2].
       exact (path_prod a b (po_antisymm RX p1 q1) (po_antisymm RY p2 q2)).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example prod_partial_order_rel (a b : X * Y)
     : prod_partial_order a b = (RX (fst a) (fst b) * RY (snd a) (snd b))%type := idpath.
@@ -124,7 +124,7 @@ Section DepProduct.
       + intros f i. exact (po_refl (RY i) _).
       + intros f g h p q i. exact (po_trans (RY i) (p i) (q i)).
     - intros f g p q. apply path_forall. intro i. exact (po_antisymm (RY i) (p i) (q i)).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
 End DepProduct.
 
@@ -141,7 +141,7 @@ Section Equalizer.
       + intro a. exact (po_refl RX _).
       + intros a b c p q. exact (po_trans RX p q).
     - intros a b p q. apply path_sigma_hprop. exact (po_antisymm RX p q).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
 End Equalizer.
 
@@ -160,7 +160,7 @@ Proof.
     + intros [|]; exact tt.
     + intros [|] [|] [|] p q; cbn in *; try exact tt; try destruct p; destruct q.
   - intros [|] [|] p q; cbn in *; try reflexivity; try destruct p; destruct q.
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example bool_false_le_true : bool_partial_order false true := tt.
 
@@ -173,4 +173,4 @@ Proof.
     + intro x. exact idpath.
     + intros x y z p q. exact (p @ q).
   - intros x y p _. exact p.
-Defined.
+Defined. (* data: its value is computed with *)

@@ -38,7 +38,7 @@ Global Instance ishprop_isgrouphom `{Funext} {A B : Type} (opA : A -> A -> A)
 Proof.
   apply hprop_allpath. intros [p] [q].
   apply ap. apply path_ishprop.
-Defined.
+Qed.
 
 Section Hom.
 
@@ -78,7 +78,7 @@ Proof.
   constructor. intros x y. apply (equiv_inj f).
   refine (eisretr f _ @ _ @ (grouphom_op f _ _)^).
   exact (ap011 opB (eisretr f x)^ (eisretr f y)^).
-Defined.
+Qed.
 
 (** * 3. Examples *)
 

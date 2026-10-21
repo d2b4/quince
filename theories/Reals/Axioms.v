@@ -139,7 +139,7 @@ Proof.
   intro n. induction n as [| n IH].
   - reflexivity.
   - exact (ap (plus 1) IH).
-Defined.
+Qed.
 
 Lemma INR_add (n m : nat) : INR (n + m) = INR n + INR m.
 Proof.
@@ -154,18 +154,18 @@ Proof.
   refine (Trunc_rec _ (archimedean_field_archimedean x)). intros [n p].
   apply tr. exists n.
   exact (transport (fun w => x < w) (INR_of_nat n)^ p).
-Defined.
+Qed.
 
 (** * 4. Derived ring and order properties *)
 
 Lemma Rplus_0_r : forall x : R, x + 0 = x.
-Proof. intro x. exact (Rplus_comm x 0 @ Rplus_0_l x). Defined.
+Proof. intro x. exact (Rplus_comm x 0 @ Rplus_0_l x). Qed.
 
 Lemma Rplus_opp_r : forall x : R, x + - x = 0.
-Proof. intro x. exact (Rplus_comm x (-x) @ Rplus_opp_l x). Defined.
+Proof. intro x. exact (Rplus_comm x (-x) @ Rplus_opp_l x). Qed.
 
 Lemma Rmult_1_r : forall x : R, x * 1 = x.
-Proof. intro x. exact (Rmult_comm x one @ Rmult_1_l x). Defined.
+Proof. intro x. exact (Rmult_comm x one @ Rmult_1_l x). Qed.
 
 (** * Non-strict order *)
 
@@ -178,15 +178,15 @@ Proof.
   - destruct e2. exact (Empty_rec (Rlt_irrefl x p1)).
   - destruct e1. exact (Empty_rec (Rlt_irrefl x p2)).
   - apply ap. apply path_ishprop.
-Defined.
+Defined. (* data: an instance whose fields are computed with *)
 
 (** * Derived order properties *)
 
 Lemma Rle_refl : Reflexive (A:=R) (≤).
-Proof. intro x. right. reflexivity. Defined.
+Proof. intro x. right. reflexivity. Defined. (* computes: the zero of ennreal is fin 0 (Rle_refl 0), compared with others by conversion *)
 
 Lemma Rlt_le_incl : forall x y : R, x < y -> x ≤ y.
-Proof. intros x y H. left. exact H. Defined.
+Proof. intros x y H. left. exact H. Qed.
 
 (** The [le_lt_dec] of [Hierarchy/OrderedField] at [R], proved again
     so that its [≤] branch is [inl] of the strict inequality or of the
@@ -202,7 +202,7 @@ Proof.
   - left. left. exact Hlt.
   - left. right. exact Heq.
   - right. exact Hgt.
-Defined.
+Defined. (* computes: see the comment above *)
 
 Lemma Rle_antisym : AntiSymmetric (A:=R) (≤).
 Proof.
@@ -211,7 +211,7 @@ Proof.
   - exact Eyx^.
   - exact Exy.
   - exact Exy.
-Defined.
+Qed.
 
 Lemma Rle_trans : Transitive (A:=R) (≤).
 Proof.
@@ -220,33 +220,33 @@ Proof.
   - left. destruct Eyz. exact Hxy.
   - left. destruct Exy. exact Hyz.
   - right. exact (Exy @ Eyz).
-Defined.
+Qed.
 
 Lemma Rle_lt_trans : forall x y z : R, x ≤ y -> y < z -> x < z.
-Proof. exact le_lt_trans. Defined.
+Proof. exact le_lt_trans. Qed.
 
 Lemma Rlt_le_trans : forall x y z : R, x < y -> y ≤ z -> x < z.
-Proof. exact lt_le_trans. Defined.
+Proof. exact lt_le_trans. Qed.
 
 Lemma Rplus_le_compat_l : forall x y z : R, y ≤ z -> x + y ≤ x + z.
 Proof.
   intros x y z [Hlt | Heq].
   - left. exact (Rplus_lt_compat_l x y z Hlt).
   - right. exact (ap (fun w => x + w) Heq).
-Defined.
+Qed.
 
 Lemma Rplus_le_compat_r : forall x y z : R, x ≤ y -> x + z ≤ y + z.
-Proof. exact ordered_ring_plus_le_r. Defined.
+Proof. exact ordered_ring_plus_le_r. Qed.
 
 Lemma Rle_plus_nonneg : forall x y : R, 0 ≤ y -> x ≤ x + y.
 Proof.
   intros x y Hy.
   pose proof (Rplus_le_compat_l x 0 y Hy) as H.
   refine (transport (fun w => w ≤ _) (Rplus_0_r x) H).
-Defined.
+Qed.
 
 Lemma Rplus_le_0_compat : forall x y : R, 0 ≤ x -> 0 ≤ y -> 0 ≤ x + y.
-Proof. exact ordered_ring_plus_nonneg. Defined.
+Proof. exact ordered_ring_plus_nonneg. Qed.
 
 (** * Convenience definitions *)
 

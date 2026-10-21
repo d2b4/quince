@@ -159,7 +159,7 @@ Section Contraction.
   Proof.
     pose proof (ishset_metric d). apply hprop_allpath. intros [x fx] [y fy].
     apply path_sigma_hprop. exact (fixed_point_unique x y fx fy).
-  Defined.
+  Qed.
 
   (** The limit of the iterates from any point is a fixed point. *)
 

@@ -192,7 +192,7 @@ Section Bool.
   Local Instance lt_bool_order : Lt Bool := fun a b => ((a = false) * (b = true))%type.
 
   Local Instance ismere_lt_bool : is_mere_relation Bool lt.
-  Proof. intros a b. unfold lt, lt_bool_order. exact _. Defined.
+  Proof. intros a b. unfold lt, lt_bool_order. exact _. Defined. (* data: an instance whose fields are computed with *)
 
   Example ray_up_bool : (ray_up false true : Type) = ((false = false) * (true = true))%type
     := idpath.

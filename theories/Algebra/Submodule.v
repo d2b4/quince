@@ -64,7 +64,7 @@ Section Submodule.
     - intros r u v. apply path_sigma_hprop. exact (scalar_plus_r r u.1 v.1).
     - intros r s u. apply path_sigma_hprop. exact (scalar_mult r s u.1).
     - intro u. apply path_sigma_hprop. exact (scalar_one u.1).
-  Defined.
+  Qed.
 
   Global Instance ismodulehom_submodule_incl
     : IsModuleHom (R := R) (pr1 : submodule_carrier -> M)
@@ -88,7 +88,7 @@ Section Examples.
     refine (Build_IsSubmodule _ _ _ _ _ _ _ (Build_IsSubgroup _ _ _ _ P _ p0 pplus _) pscalar).
     intros m pm.
     exact (transport P (scalar_neg_l (R := R) one m @ ap neg (scalar_one m)) (pscalar (- one) m pm)).
-  Defined.
+  Qed.
 
   Example issubmodule_whole_criterion : IsSubmodule (R := R) (fun _ : M => Unit)
     := issubmodule_criterion _ tt (fun _ _ _ _ => tt) (fun _ _ _ => tt).
@@ -123,7 +123,7 @@ Section Examples.
     - intros r m pm. strip_truncations. destruct pm as [p [q [[pp pq] e]]].
       exact (tr (scalar r p; scalar r q; (submodule_scalar P r p pp, submodule_scalar Q r q pq,
                                           (scalar_plus_r r p q)^ @ ap (scalar r) e))).
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   (** * 3. Kernels, images and preimages *)
 
@@ -135,7 +135,7 @@ Section Examples.
     refine (Build_IsSubmodule _ _ _ _ _ _ _
               (issubgroup_kernel (eA := 0) (invA := neg) (invB := neg) f) _).
     intros r m p. unfold kernel in *. exact (modulehom_scalar f r m @ ap (scalar r) p @ scalar_zero_r r).
-  Defined.
+  Qed.
 
   Global Instance issubmodule_image : IsSubmodule (R := R) (image f).
   Proof.
@@ -143,7 +143,7 @@ Section Examples.
               (issubgroup_image (eA := 0) (invA := neg) (invB := neg) f) _).
     intros r n p. unfold image in *. strip_truncations. destruct p as [m p].
     exact (tr (scalar r m; modulehom_scalar f r m @ ap (scalar r) p)).
-  Defined.
+  Qed.
 
   Global Instance issubmodule_preimage (Q : N -> Type) `{!IsSubmodule (R := R) Q}
     : IsSubmodule (R := R) (fun m => Q (f m)).
@@ -151,6 +151,6 @@ Section Examples.
     refine (Build_IsSubmodule _ _ _ _ _ _ _
               (issubgroup_preimage (e := 0) (inv := neg) (eB := 0) (invB := neg) f Q) _).
     intros r m p. exact (transport Q (modulehom_scalar f r m)^ (submodule_scalar Q r _ p)).
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
 End Examples.

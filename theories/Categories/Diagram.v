@@ -64,7 +64,7 @@ Definition cone_pre {G : Graph} {C : PreCategory} {D : Diagram G C} {c c' : C}
 Proof.
   srapply (Build_Cone G C D c' (fun v => cat_comp h (cone_mor K v))).
   intros u v e. exact (assoc' _ _ _ @ ap (cat_comp h) (cone_comm K e)).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example cone_pre_mor {G : Graph} {C : PreCategory} {D : Diagram G C} {c c' : C}
   (h : hom c' c) (K : Cone D c) (v : vertex G)
@@ -79,7 +79,7 @@ Definition IsLimCone {G : Graph} {C : PreCategory} {D : Diagram G C} {L : C} (K 
 
 Global Instance ishprop_islimcone `{Funext} {G : Graph} {C : PreCategory} {D : Diagram G C}
   {L : C} (K : Cone D L) : IsHProp (IsLimCone K).
-Proof. unfold IsLimCone. exact _. Defined.
+Proof. unfold IsLimCone. exact _. Qed.
 
 Record Limit {G : Graph} {C : PreCategory} (D : Diagram G C) := {
   lim_ob : C ;
@@ -99,7 +99,7 @@ Section LimitArrow.
 
   Lemma lim_arrow_comm {c : C} (K : Cone D c) (v : vertex G)
     : cat_comp (lim_arrow K) (cone_mor (lim_cone L) v) = cone_mor K v.
-  Proof. exact ((@center _ (lim_is L c K)).2 v). Defined.
+  Proof. exact ((@center _ (lim_is L c K)).2 v). Qed.
 
   Lemma lim_unique {c : C} (h h' : hom c (lim_ob L))
     : (forall v, cat_comp h (cone_mor (lim_cone L) v) = cat_comp h' (cone_mor (lim_cone L) v))
@@ -124,7 +124,7 @@ Proof.
   - apply (lim_unique M). intro v.
     refine (assoc' _ _ _ @ ap (cat_comp _) (lim_arrow_comm M _ v) @ lim_arrow_comm L _ v @ _).
     exact (id_left _)^.
-Defined.
+Defined. (* data: its value is computed with *)
 
 (** * 4. Colimits *)
 
@@ -135,7 +135,7 @@ Definition IsColimCocone {G : Graph} {C : PreCategory} {D : Diagram G C} {L : C}
 
 Global Instance ishprop_iscolimcocone `{Funext} {G : Graph} {C : PreCategory} {D : Diagram G C}
   {L : C} (K : Cocone D L) : IsHProp (IsColimCocone K).
-Proof. unfold IsColimCocone. exact _. Defined.
+Proof. unfold IsColimCocone. exact _. Qed.
 
 Record Colimit {G : Graph} {C : PreCategory} (D : Diagram G C) := {
   colim_ob : C ;

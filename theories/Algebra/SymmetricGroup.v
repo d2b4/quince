@@ -53,7 +53,7 @@ Section Permutations.
     - intro f. apply path_perm. reflexivity.
     - intro f. apply path_perm. exact (eissect f).
     - intro f. apply path_perm. exact (eisretr f).
-  Defined.
+  Qed.
 
   Definition symmetric_group : Group := Build_Group perm perm_op perm_id perm_inv isgroup_perm.
 

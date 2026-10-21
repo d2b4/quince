@@ -148,7 +148,7 @@ Section QuotientOrder.
     constructor.
     - exact qrel_refl.
     - exact qrel_trans.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   (** * 3. The class map is monotone; the quotient is pointed *)
 
@@ -159,7 +159,7 @@ Section QuotientOrder.
   Proof.
     exists (class_of E b.1).
     srapply Quotient_ind_hprop. intro y. exact (tr (inr (b.2 y))).
-  Defined.
+  Defined. (* data: the bottom element, which lower_set_quotient_collapses reduces *)
 
   Definition quotient_ppo (b : bottom_element R) : PointedPartialOrder (X / E) :=
     pointed_from_bottom_element quotient_partial_order (quotient_bottom b).

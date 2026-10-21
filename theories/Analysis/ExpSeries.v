@@ -79,7 +79,7 @@ Lemma exp_radius (x : R) : (0 < Rabs x + 1) * (Rabs x < Rabs x + 1).
 Proof.
   pose proof (Rlt_plus_pos (Rabs x) 1 Rlt_0_1) as h.
   exact (Rle_lt_trans _ _ _ (Rabs_pos x) h, h).
-Defined.
+Qed.
 
 Definition exps_spec (x : R) : {s : R & infinite_sum (exp_term x) s}
   := abel_cv exp_coef (Rabs x + 1) x (exp_bounded _ (fst (exp_radius x))) (snd (exp_radius x)).

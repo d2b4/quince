@@ -95,7 +95,7 @@ Section CondExpVector.
     := forall i, is_cond_exp1 mu G (u i) (v i).
 
   Global Instance ishprop_is_vcond_exp1 (u v : Fin n -> Lp mu 1) : IsHProp (is_vcond_exp1 u v).
-  Proof. unfold is_vcond_exp1. exact _. Defined.
+  Proof. unfold is_vcond_exp1. exact _. Qed.
 
   Theorem is_vcond_exp1_iff (u v : Fin n -> Lp mu 1)
     : is_vcond_exp1 u v <-> vl1_sub v * forall A, G A -> vset_int A v = vset_int A u.

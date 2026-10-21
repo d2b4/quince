@@ -50,7 +50,7 @@ Section FreeModuleRec.
       exact (sum_fin_plus n _ _).
     - intros r v. unfold fvec_rec. refine (_ @ (scalar_sum_fin r n _)^).
       exact (sum_fin_ext n _ _ (fun i => scalar_mult r (v i) (m i))).
-  Defined.
+  Qed.
 
   Theorem fvec_rec_basis (m : Fin n -> M) (j : Fin n) : fvec_rec m (fbasis n j) = m j.
   Proof.

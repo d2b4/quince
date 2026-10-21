@@ -78,7 +78,7 @@ Section Exists.
     - refine (infty; (fun a _ => le_infty _, fun t ht => _)).
       destruct t as [[y hy] | []]; [| exact tt].
       elim (nb (tr (y; fun a pa => below_le a y hy (ht a pa)))).
-  Defined.
+  Qed.
 
   Definition sup_set (P : ennreal -> Type) : ennreal := (sup_set_exists P).1.
 

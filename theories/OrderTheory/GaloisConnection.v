@@ -108,7 +108,7 @@ Proof.
     + intro x. exact (@reflexivity A LeA _ x).
     + intros x y z p q. exact (@transitivity A LeA _ z y x q p).
   - intros x y p q. exact (@antisymmetry A LeA _ x y q p).
-Defined.
+Qed.
 
 (** An adjunction read backwards is an adjunction between the opposite
     orders. *)

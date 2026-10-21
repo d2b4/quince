@@ -42,7 +42,7 @@ Section Power.
     srapply (isequiv_adjointify (op g) (op (inv g))).
     - intro x. exact (sg_assoc _ _ _ @ ap (fun w => op w x) (group_inv_r g) @ monoid_unit_l x).
     - intro x. exact (sg_assoc _ _ _ @ ap (fun w => op w x) (group_inv_l g) @ monoid_unit_l x).
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   Definition pow (g : A) (z : Int) : A := int_iter (op g) z e.
 

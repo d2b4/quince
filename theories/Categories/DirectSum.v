@@ -143,14 +143,14 @@ Section DirectSum.
     intros c f g. apply (Build_Contr _ (ds_pair f g; (ds_pair_pr1 f g, ds_pair_pr2 f g))).
     intros [h [q1 q2]]. apply path_sigma_hprop. cbn.
     apply ds_ext_to; [rewrite ds_pair_pr1 | rewrite ds_pair_pr2]; symmetry; assumption.
-  Defined.
+  Qed.
 
   Theorem isbincoproduct_ds : IsBinCoproduct i1 i2.
   Proof.
     intros c f g. apply (Build_Contr _ (ds_copair f g; (in1_ds_copair f g, in2_ds_copair f g))).
     intros [h [q1 q2]]. apply path_sigma_hprop. cbn.
     apply ds_ext_from; [rewrite in1_ds_copair | rewrite in2_ds_copair]; symmetry; assumption.
-  Defined.
+  Qed.
 
   Definition ds_binproduct : BinProduct a b := Build_BinProduct C a b s p1 p2 isbinproduct_ds.
 

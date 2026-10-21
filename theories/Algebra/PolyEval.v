@@ -95,7 +95,7 @@ Section PolyEval.
     - srapply Quotient_ind2_hprop. exact leval_padd.
     - srapply Quotient_ind2_hprop. exact leval_pmul.
     - change (f 1 + b * 0 = 1). rewrite (ringhom_one f). cring_paths.
-  Defined.
+  Qed.
 
   Theorem peval_const (a : R) : peval (const a) = f a.
   Proof. change (f a + b * 0 = f a). cring_paths. Qed.

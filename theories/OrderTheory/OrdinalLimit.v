@@ -80,7 +80,7 @@ Section Limit.
   Proof.
     srapply equiv_functor_sigma_id. intros b.
     exact (equiv_path_ordinal (limit_map u) (initial_segment b))^-1%equiv.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Global Instance ishprop_lt_limit (u v : limit_carrier) : IsHProp (u < v).
   Proof.

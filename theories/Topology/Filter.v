@@ -163,7 +163,7 @@ Section Image.
     - intros P Q s. exact (filter_imply (preimage f P) (preimage f Q) (fun x => s (f x))).
     - exact (filter_top (F := F)).
     - intros P Q. exact (filter_meet (preimage f P) (preimage f Q)).
-  Defined.
+  Qed.
 
   Global Instance isfilter_image `{!IsFilter F} : IsFilter (filter_image f F).
   Proof.
@@ -171,7 +171,7 @@ Section Image.
     - exact _.
     - intros P h. pose proof (filter_inhabited (F := F) _ h) as e. strip_truncations.
       exact (tr (f e.1; e.2)).
-  Defined.
+  Qed.
 
   Definition filter_image_le (G : (X -> HProp) -> HProp) (p : filter_le F G)
     : filter_le (filter_image f F) (filter_image f G)

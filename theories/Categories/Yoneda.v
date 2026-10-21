@@ -41,7 +41,7 @@ Section Yoneda.
                (fun x y (f : @hom C _ y x) (g : @hom C _ x a) => @cat_comp C (cat_hom C) (cat_compm C) y x a f g)).
     - intro x. apply path_forall. intro g. exact (id_left g).
     - intros x y z f g. apply path_forall. intro h. exact (@assoc' C _ _ _ _ z y x a g f h).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example yoneda_obj_fmor (a x y : C) (f : @hom C _ y x) (g : @hom C _ x a)
     : @fmor _ _ (yoneda_obj a) x y f g = cat_comp f g := idpath.
@@ -59,7 +59,7 @@ Section Yoneda.
                (fun x (g : @hom C _ x a) => @fmor _ _ F a x g u)).
     intros x y f. apply path_forall. intro g.
     exact (ap10 (@fmor_comp _ _ F a x y g f) u).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Theorem yoneda_lemma (F : Functor (opposite C) hset_precategory) (a : C)
     : NatTrans (yoneda_obj a) F <~> F a.
@@ -69,7 +69,7 @@ Section Yoneda.
     - intro s. apply path_nattrans. intro x. apply path_forall. intro g.
       refine ((ap10 (nt_natural s (a := a) (b := x) g) (cat_id a))^ @ _).
       exact (ap (s x) (id_right g)).
-  Defined.
+  Defined. (* data: an equivalence, whose inverse yoneda_fully_faithful unfolds *)
 
   (** * 3. The Yoneda functor is fully faithful *)
 
@@ -80,6 +80,6 @@ Section Yoneda.
     : yoneda_mor f x g = cat_comp g f := idpath.
 
   Theorem yoneda_fully_faithful (a b : C) : IsEquiv (@yoneda_mor a b).
-  Proof. exact (equiv_isequiv (yoneda_lemma (yoneda_obj b) a)^-1). Defined.
+  Proof. exact (equiv_isequiv (yoneda_lemma (yoneda_obj b) a)^-1). Qed.
 
 End Yoneda.

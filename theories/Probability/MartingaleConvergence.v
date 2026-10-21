@@ -236,6 +236,6 @@ Section MartingaleConvergence.
 
   Theorem martingale_convergence
     : {L : X -> R & (IsIntegrable mu L * ae mu (fun x => Un_cv (fun n => Y n x) (L x)))%type}.
-  Proof. exact (mart_lim; (_, mart_lim_cv)). Defined.
+  Proof. exact (mart_lim; (_, mart_lim_cv)). Qed.
 
 End MartingaleConvergence.

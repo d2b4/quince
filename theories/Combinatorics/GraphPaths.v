@@ -56,7 +56,7 @@ Proof.
   - intros u p. destruct p. exact Hnil.
   - intros u p. destruct p as [v [e p]].
     apply (Hcons _ _ e (n; p)). apply IH.
-Defined.
+Qed.
 
 (** * Right fold *)
 
@@ -67,7 +67,7 @@ Proof.
   revert u p. apply (@gpaths_ind V E w (fun u _ => B u)).
   - exact b.
   - intros u' v' e _ b'. exact (f u' v' e b').
-Defined.
+Defined. (* data: its value is computed with *)
 
 (** * Concatenation *)
 
@@ -90,7 +90,7 @@ Proof.
   revert u p. apply gpaths_ind.
   - exact (gnil _).
   - intros u u' e _ q. exact (gappend q (H u u' e)).
-Defined.
+Defined. (* data: its value is computed with *)
 
 (** * Symmetric closure *)
 
@@ -103,7 +103,7 @@ Definition issymmetric_symmetric_closure {V : Type}
   : IsSymmetric (symmetric_closure E).
 Proof.
   intros u v. apply equiv_sum_symm.
-Defined.
+Defined. (* data: its value is computed with *)
 
 (** Reverse a path in the symmetric closure. *)
 Definition greverse_in_closure {V : Type} {E : V -> V -> Type}

@@ -51,7 +51,7 @@ Section FiveLemma.
                (ismonic_iso (Build_Iso _ _ _ f2 i2)) (ismonic_iso (Build_Iso _ _ _ f4 i4))).
     - exact (four_lemma_epi A sq2 sq3 sq4 exA4 exB3 exB4
                (isepi_iso (Build_Iso _ _ _ f2 i2)) (isepi_iso (Build_Iso _ _ _ f4 i4)) m5).
-  Defined.
+  Qed.
 
   Definition five_lemma_iso (e1 : IsEpi f1) (i2 : IsIso f2) (i4 : IsIso f4) (m5 : IsMonic f5)
     : Iso a3 b3 := Build_Iso _ _ _ f3 (five_lemma_isiso e1 i2 i4 m5).
@@ -84,7 +84,7 @@ Section ShortFiveLemma.
              (fst (ismonic_exact A f') (se_monic S')) (se_exact S')
              (fst (isepi_exact A g') (se_epi S'))
              (isepi_id _) i1 i3 (ismonic_id _)).
-  Defined.
+  Qed.
 
   Definition short_five_iso (i1 : IsIso h1) (i3 : IsIso h3) : Iso x2 y2
     := Build_Iso _ _ _ h2 (short_five_lemma i1 i3).

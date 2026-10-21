@@ -34,7 +34,7 @@ Definition IsTerminal {C : PreCategory} (t : C) : Type := forall a : C, Contr (h
 Definition IsInitial {C : PreCategory} (i : C) : Type := forall a : C, Contr (hom i a).
 
 Global Instance ishprop_isterminal `{Funext} {C : PreCategory} (t : C) : IsHProp (IsTerminal t).
-Proof. unfold IsTerminal. exact _. Defined.
+Proof. unfold IsTerminal. exact _. Qed.
 
 (** An initial object is a terminal object of the opposite. *)
 Example isinitial_opposite {C : PreCategory} (i : C) : IsInitial i = IsTerminal (C := opposite C) i
@@ -64,10 +64,10 @@ Section Sets.
   Definition empty_hset : HSet := Build_HSet Empty.
 
   Lemma isterminal_unit : IsTerminal (C := hset_precategory) unit_hset.
-  Proof. intro a. change (Contr (a -> Unit)). exact _. Defined.
+  Proof. intro a. change (Contr (a -> Unit)). exact _. Defined. (* data: the centre, which unit_terminal_center reduces *)
 
   Lemma isinitial_empty : IsInitial (C := hset_precategory) empty_hset.
-  Proof. intro a. change (Contr (Empty -> a)). exact _. Defined.
+  Proof. intro a. change (Contr (Empty -> a)). exact _. Defined. (* data: as isterminal_unit, the centre *)
 
   Example unit_terminal_center (a : HSet) : @center _ (isterminal_unit a) = fun _ => tt
     := idpath.

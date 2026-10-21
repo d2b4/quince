@@ -229,7 +229,7 @@ Section Approximation.
       refine {| simple_measurable := measurable_approx f n ;
                 simple_nonneg := fun x => approx_nonneg (f x) n |}.
       exact (tr (S (S n); (approx_value; fun x => tr (approx_range (f x) n)))).
-    Defined.
+    Defined. (* data: an instance whose fields are computed with *)
 
     Example simple_nonneg_approx (f : X -> ennreal) `{!IsMeasurableMap f} (n : nat) (x : X)
       : simple_nonneg (g := fun x => approx (f x) n) x = approx_nonneg (f x) n := idpath.

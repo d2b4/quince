@@ -185,7 +185,7 @@ Section Solve.
   Proof.
     destruct (solutions_dec A (orth_proj (matrix_col A) b)) as [s | ns]; [exact s |].
     elim (Trunc_rec ns (snd (image_matrix_apply A _) (orth_proj_span (matrix_col A) b))).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
 End Solve.
 
@@ -194,7 +194,7 @@ Corollary least_squares_exists `{Funext} {F : Type} `{IsOrderedField F} `{!Decid
 Proof.
   exact ((least_squares_solve A b).1;
          snd (least_squares_iff_proj A b _) (least_squares_solve A b).2).
-Defined.
+Qed.
 
 (** Over the two-element field: for the single column [e₁] and
     [b = e₁ + e₂], the residual of [x = 0] is [|b|² = 1 + 1 = 0], and

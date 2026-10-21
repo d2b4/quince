@@ -53,7 +53,7 @@ Section Criterion.
     { intros x px. exact (transport P (monoid_unit_l (inv x)) (pd e x pe px)). }
     refine (Build_IsSubgroup A op e inv P _ pe _ pi).
     intros x y px py. exact (transport P (ap (op x) (group_inv_inv y)) (pd x (inv y) px (pi y py))).
-  Defined.
+  Qed.
 
   Lemma subgroup_op_inv (P : A -> Type) `{!IsSubgroup op e inv P} (x y : A)
     : P x -> P y -> P (op x (inv y)).
@@ -84,7 +84,7 @@ Section Criterion.
     - intro u. apply path_sigma_hprop. exact (monoid_unit_r u.1).
     - intro u. apply path_sigma_hprop. exact (group_inv_l u.1).
     - intro u. apply path_sigma_hprop. exact (group_inv_r u.1).
-  Defined.
+  Qed.
 
   Definition subgroup_group : Group
     := Build_Group subgroup_carrier subgroup_mul subgroup_one subgroup_neg isgroup_subgroup.
@@ -105,7 +105,7 @@ Section Examples.
     srefine (Build_IsSubgroup A op e inv _ _ idpath _ _).
     - intros x y px py. exact (ap011 op px py @ monoid_unit_l e).
     - intros x px. exact (ap inv px @ group_inv_unit).
-  Defined.
+  Qed.
 
   Global Instance issubgroup_whole : IsSubgroup op e inv (fun _ => Unit)
     := Build_IsSubgroup A op e inv _ _ tt (fun _ _ _ _ => tt) (fun _ _ => tt).
@@ -117,7 +117,7 @@ Section Examples.
     srefine (Build_IsSubgroup A op e inv _ _ (subgroup_unit P, subgroup_unit Q) _ _).
     - intros x y [px qx] [py qy]. exact (subgroup_op P x y px py, subgroup_op Q x y qx qy).
     - intros x [px qx]. exact (subgroup_inv P x px, subgroup_inv Q x qx).
-  Defined.
+  Qed.
 
   Context {B : Type} {opB : B -> B -> B} {eB : B} {invB : B -> B} `{!IsGroup opB eB invB}.
 
@@ -129,7 +129,7 @@ Section Examples.
     - exact (transport Q (grouphom_unit f)^ (subgroup_unit Q)).
     - intros x y qx qy. exact (transport Q (grouphom_op f x y)^ (subgroup_op Q _ _ qx qy)).
     - intros x qx. exact (transport Q (grouphom_inv f x)^ (subgroup_inv Q _ qx)).
-  Defined.
+  Qed.
 
 End Examples.
 

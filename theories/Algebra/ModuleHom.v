@@ -69,7 +69,7 @@ Section ModuleHom.
       rewrite (modulehom_plus f), !eisretr. reflexivity.
     - intros r n. apply (equiv_inj f).
       rewrite (modulehom_scalar f), !eisretr. reflexivity.
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   Context {L : Type} `{Plus L, Zero L, Neg L, Scalar R L} `{!IsLeftModule R L}.
 
@@ -79,7 +79,7 @@ Section ModuleHom.
     constructor.
     - intros m m'. exact (ap g (modulehom_plus f m m') @ modulehom_plus g _ _).
     - intros r m. exact (ap g (modulehom_scalar f r m) @ modulehom_scalar g _ _).
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
 End ModuleHom.
 
@@ -90,7 +90,7 @@ Proof.
   constructor.
   - exact (scalar_plus_r r).
   - intros s m. rewrite <- !scalar_mult. exact (ap (fun t => scalar t m) (cring_mult_comm r s)).
-Defined.
+Qed.
 
 Example ismodulehom_self {R : Type} `{IsCommutativeRing R} (r : R)
   : IsModuleHom (R := R) (fun s : R => r * s) := ismodulehom_scalar r.

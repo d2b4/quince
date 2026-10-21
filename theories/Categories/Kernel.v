@@ -116,7 +116,7 @@ Proof.
   - exact (id_right _ @ (id_left _)^ @ zero_arrow_eq Z _ _).
   - intros w h p. apply (Build_Contr _ (zero_to Z w; (zero_arrow_eq Z _ _ @ p^ @ id_right h))).
     intros [h' q]. apply path_sigma_hprop. exact (zero_to_unique Z _ _).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example kernel_id_ob {C : PreCategory} (Z : ZeroObject C) (a : C)
   : ker_ob (kernel_id Z a) = zero_ob Z := idpath.

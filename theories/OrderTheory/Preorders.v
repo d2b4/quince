@@ -43,17 +43,17 @@ Section SubPreorder.
   Global Instance reflexive_sub_rel : Reflexive sub_rel.
   Proof.
     intro a. unfold sub_rel. apply reflexivity.
-  Defined.
+  Qed.
 
   Global Instance transitive_sub_rel : Transitive sub_rel.
   Proof.
     intros a b c. unfold sub_rel. apply transitivity.
-  Defined.
+  Qed.
 
   Global Instance preorder_sub_rel : PreOrder sub_rel.
   Proof.
     constructor; exact _.
-  Defined.
+  Qed.
 
 End SubPreorder.
 
@@ -126,7 +126,7 @@ Section DownwardClosure.
     apply tr.
     exists Hx'.1.
     exact (transitivity Hyx Hx'.2).
-  Defined.
+  Qed.
 
   Definition downward_closure : DownwardClosedSubtype R :=
     Build_DownwardClosedSubtype

@@ -111,7 +111,7 @@ Section Exists.
     - refine (infty; (fun n => le_infty _, fun t ht => _)).
       destruct t as [[y hy] | []]; [| exact tt].
       elim (nb (tr (y; fun n => below_le (u n) y hy (ht n)))).
-  Defined.
+  Qed.
 
   Definition sup_seq (u : nat -> ennreal) : ennreal := (sup_exists u).1.
 

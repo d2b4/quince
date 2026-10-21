@@ -118,4 +118,4 @@ Example increments_integral_const (c x : R)
 Proof.
   intros u v _ uv _. exists (Riemann_integrable_const c u v uv).
   refine (_ @ (RiemannInt_const c u v _)^). ring_paths.
-Defined.
+Qed.

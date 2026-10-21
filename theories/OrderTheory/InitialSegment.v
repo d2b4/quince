@@ -54,7 +54,7 @@ Section Segment.
   Global Instance isinjective_seg_out (a : A) : IsInjective (seg_out (a := a)).
   Proof.
     intros x y e. apply path_sigma_hprop. exact e.
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   Global Instance issimulation_seg_out (a : A) : IsSimulation (seg_out (a := a)).
   Proof.
@@ -63,7 +63,7 @@ Section Segment.
     - intros x b r. apply tr.
       exists (seg_in b (transitivity r (seg_property x))).
       exact (r, idpath).
-  Defined.
+  Qed.
 
   Global Instance isordinal_segment (a : A) : IsOrdinal (segment a)
     := @isordinal_simulation (segment a) A _ _ _ _
@@ -85,7 +85,7 @@ Section Injective.
     : IsSimulation (transport (fun C : Ordinal => C -> A) p g).
   Proof.
     destruct p. exact _.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Lemma seg_out_lt_of_path {A : Ordinal} (a1 a2 : A)
     (p : initial_segment a1 = initial_segment a2) (b : initial_segment a1)
@@ -133,7 +133,7 @@ Section AlongSimulation.
       apply (injective f).
       exact (snd (simulation_minimal_sig f
                     (simulation_hom f (seg_property x))).2).
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   (** The initial segment at [a] is isomorphic to the one at [f a]. *)
   Definition orderiso_initial_segment_simulation
@@ -145,7 +145,7 @@ Section AlongSimulation.
     - intros r. cbn in r.
       destruct (simulation_minimal_sig f r) as [c [cy e]].
       exact (transport (fun z => z < seg_out y) (injective f _ _ e) cy).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition path_initial_segment_simulation `{Univalence}
     : initial_segment (f a) = initial_segment a

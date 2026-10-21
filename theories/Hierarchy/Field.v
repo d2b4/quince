@@ -85,7 +85,7 @@ Section DecidableField.
     refine ((monoid_unit_l (op := mult) (unit := one) y)^ @ _).
     refine (ap (fun w => w * y) (cring_mult_comm (/ x) x @ decfield_mult_inv x ne)^ @ _).
     exact ((sg_assoc (op := mult) _ _ _)^ @ ap (mult (/ x)) p @ ring_mult_0_r (/ x)).
-  Defined.
+  Defined. (* computes: decfield_square_one_bool (DecField) reduces through the decision *)
 
   Lemma decfield_zero_product (x y : A) (p : x * y = 0) : merely ((x = 0) + (y = 0)).
   Proof. exact (tr (decfield_zero_product_dec x y p)). Qed.

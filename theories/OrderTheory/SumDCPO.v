@@ -73,7 +73,7 @@ Section SigmaSum.
     Proof.
       refine (Trunc_rec _ (ds_inhabited D)). intro i.
       exact ((ds_map D i).1; fun j => same_index j i).
-    Defined.
+    Defined. (* data: its value is computed with *)
 
     Section Fibre.
 
@@ -125,7 +125,7 @@ Section SigmaSum.
   Lemma is_dcpo_sigma : is_dcpo R.
   Proof.
     intros I D HD. exact (sigma_lub (Build_DirectedSet I D HD)).
-  Defined.
+  Defined. (* data: the least upper bounds, which the lub examples reduce *)
 
   Definition sigma_dcpo : DCPO :=
     make_dcpo { a : A & Yc a } R _ antisymm_sigma_dcpo_rel _ is_dcpo_sigma.

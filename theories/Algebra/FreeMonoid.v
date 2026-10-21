@@ -73,7 +73,7 @@ Proof.
   - exact app_assoc.
   - intro l. reflexivity.
   - exact app_nil.
-Defined.
+Qed.
 
 Definition free_monoid (X : Type) `{IsHSet X} : Monoid := Build_Monoid (list X) app nil _.
 
@@ -99,7 +99,7 @@ Section FreeMonoidRec.
     constructor; [| reflexivity]. intros l l'. induction l as [| x l IH].
     - exact (monoid_unit_l _)^.
     - exact (ap (opB (f x)) IH @ sg_assoc _ _ _).
-  Defined.
+  Qed.
 
   Theorem free_monoid_rec_unique (f : X -> B) (h : list X -> B) `{!IsMonoidHom app nil opB eB h}
     (p : forall x, h [x] = f x) (l : list X) : h l = free_monoid_rec f l.
@@ -117,7 +117,7 @@ Section FreeMonoidRec.
     - intros [h hh]. apply path_sigma_hprop. apply path_forall. intro l.
       exact (free_monoid_rec_unique _ h (fun _ => idpath) l)^.
     - intro f. apply path_forall. intro x. exact (free_monoid_rec_single f x).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example equiv_free_monoid_rec_apply `{Funext} (f : X -> B)
     : (equiv_free_monoid_rec f).1 = free_monoid_rec f := idpath.

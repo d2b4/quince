@@ -105,7 +105,7 @@ Proof.
   refine (Build_IsLeftModule R R _ _ _ _ _ _ _ _ ring_distr_r ring_distr_l _ _).
   - intros r s m. exact (sg_assoc (op := mult) r s m)^.
   - exact (monoid_unit_l (op := mult)).
-Defined.
+Qed.
 
 (** * 4. The pointwise module of functions *)
 

@@ -59,12 +59,12 @@ Section Trace.
     - intro x. reflexivity.
     - intros x y r. by symmetry.
     - intros x y z r t. by transitivity y.1.
-  Defined.
+  Qed.
 
   Global Instance iscongruence_cong_trace : IsCongruence (subalgebra A P) cong_trace.
   Proof.
     constructor; [exact _ |]. intros u a b r. exact (@ops_compatible σ A Φ _ u _ _ r).
-  Defined.
+  Qed.
 
 End Trace.
 
@@ -85,7 +85,7 @@ Section SecondIsomorphism.
     := qa_class Φ s o sub_inc P s.
 
   Global Instance isuahom_sub_to_quotient : IsUAHom sub_to_quotient.
-  Proof. exact (isuahom_compose (qa_class Φ) (sub_inc P)). Defined.
+  Proof. exact (isuahom_compose (qa_class Φ) (sub_inc P)). Qed.
 
   Definition meets_sub (s : ua_sort σ) : quotient_algebra A Φ s -> Type
     := in_image sub_to_quotient s.
@@ -107,7 +107,7 @@ Section SecondIsomorphism.
     intro u. refine (fin_quotient_ind_hprop _ (fun i => Ψ (ua_dom u i)) _ _). intro a.
     refine (ap (second_iso_map _) (qa_op_beta (subalgebra A P) Ψ u a) @ _).
     apply path_sigma_hprop. exact (qa_op_beta A Φ u (fun i => (a i).1))^.
-  Defined.
+  Qed.
 
   Lemma isinj_second_iso_map (s : ua_sort σ) (x y : quotient_algebra (subalgebra A P) Ψ s)
     : second_iso_map s x = second_iso_map s y -> x = y.
@@ -115,18 +115,18 @@ Section SecondIsomorphism.
     revert x. refine (Quotient_ind_hprop _ _ _). intro x.
     revert y. refine (Quotient_ind_hprop _ _ _). intros y p.
     apply qglue. exact (related_quotient_paths (Φ s) _ _ (ap pr1 p)).
-  Defined.
+  Qed.
 
   Global Instance issurj_second_iso_map (s : ua_sort σ) : IsSurjection (second_iso_map s).
   Proof.
     apply BuildIsSurjection. intros [q m]. refine (Trunc_rec _ m). intros [x p].
     apply tr. exists (qa_class Ψ s x). by apply path_sigma_hprop.
-  Defined.
+  Qed.
 
   Theorem second_isomorphism : IsUAIso second_iso_map.
   Proof.
     constructor; [exact _ |]. intro s. apply isequiv_surj_emb; [exact _ |].
     apply isembedding_isinj_hset. intros x y. exact (isinj_second_iso_map s x y).
-  Defined.
+  Qed.
 
 End SecondIsomorphism.

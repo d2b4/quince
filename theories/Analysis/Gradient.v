@@ -87,7 +87,7 @@ Section Gradient.
     constructor.
     - intros u v. apply path_forall; intro i. exact (dot_plus_r g u v).
     - intros r v. apply path_forall; intro i. exact (dot_scalar_r r g v).
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   (** * 2. The gradient is the vector of partials *)
 
@@ -180,7 +180,7 @@ Section Gradient.
       change (l * (u i + v i) = l * u i + l * v i). ring_paths.
     - intros r v. apply path_forall; intro i.
       change (l * (r * v i) = r * (l * v i)). ring_paths.
-  Defined.
+  Qed.
 
   Theorem deriv_lift1 (phi : R -> R) (a l : R) (hp : derivable_pt_lim phi a l)
     : HasDerivativeAt (lift1 phi) (fun _ => a) (fun v => scalar l v).

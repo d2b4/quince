@@ -87,7 +87,7 @@ Section Integrable.
     integrable_finite : lintegral mu (fun x => of_real (Rabs (f x))) <> infty }.
 
   Global Instance ishprop_isintegrable (f : X -> R) : IsHProp (IsIntegrable f).
-  Proof. exact (istrunc_equiv_istrunc _ (ltac:(issig) : _ <~> IsIntegrable f)). Defined.
+  Proof. exact (istrunc_equiv_istrunc _ (ltac:(issig) : _ <~> IsIntegrable f)). Qed.
 
   Lemma integrable_pos (f : X -> R) `{!IsIntegrable f}
     : lintegral mu (fun x => of_real (f x)) <> infty.

@@ -65,7 +65,7 @@ Section FirstIsomorphism.
     intro u. refine (fin_quotient_ind_hprop _ (fun i => cong_ker f (ua_dom u i)) _ _). intro a.
     refine (ap (first_iso_map _) (qa_op_beta A (cong_ker f) u a) @ _).
     apply path_sigma_hprop. exact (oppreserving_hom f u a).
-  Defined.
+  Qed.
 
   Definition first_iso_hom : UAHom Q I := Build_UAHom first_iso_map.
 
@@ -75,13 +75,13 @@ Section FirstIsomorphism.
     revert x. refine (Quotient_ind_hprop _ _ _). intro x.
     revert y. refine (Quotient_ind_hprop _ _ _). intros y p.
     apply qglue. exact (ap pr1 p).
-  Defined.
+  Qed.
 
   Global Instance issurj_first_iso_map (s : ua_sort σ) : IsSurjection (first_iso_map s).
   Proof.
     apply BuildIsSurjection. intros [y m]. refine (Trunc_rec _ m). intros [x p].
     apply tr. exists (qa_class (cong_ker f) s x). by apply path_sigma_hprop.
-  Defined.
+  Qed.
 
   (** * 2. The first isomorphism theorem *)
 
@@ -89,7 +89,7 @@ Section FirstIsomorphism.
   Proof.
     constructor; [exact _ |]. intro s. apply isequiv_surj_emb; [exact _ |].
     apply isembedding_isinj_hset. intros x y. exact (isinj_first_iso_map s x y).
-  Defined.
+  Qed.
 
   (** * 3. Surjective and injective homomorphisms *)
 
@@ -101,7 +101,7 @@ Section FirstIsomorphism.
     pose proof first_isomorphism.
     pose proof (isuaiso_sub_inc B (in_image f) (fun s y => center _ (S s y))).
     exact (isuaiso_compose (fun s => sub_inc (in_image f) s) first_iso_map).
-  Defined.
+  Qed.
 
   Definition first_iso_inj_map (s : ua_sort σ) : A s -> I s
     := first_iso_map s o qa_class (cong_ker f) s.
@@ -116,6 +116,6 @@ Section FirstIsomorphism.
     assert (IsUAIso (qa_class (A := A) (cong_ker f))).
     { constructor; [exact _ |]. exact (isequiv_qa_class A (cong_ker f) inj). }
     exact (isuaiso_compose first_iso_map (qa_class (cong_ker f))).
-  Defined.
+  Qed.
 
 End FirstIsomorphism.

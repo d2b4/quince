@@ -50,7 +50,7 @@ Section Lift.
       + exact (ap inl (po_antisymm R p q)).
       + reflexivity.
     - intros [x | []] [y | []]; exact _.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition lift_ppo : PointedPartialOrder (X + Unit) :=
     Build_PointedPartialOrder lift_partial_order (inr tt) (fun _ => tt).

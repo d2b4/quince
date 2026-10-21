@@ -140,7 +140,7 @@ Proof.
             (fun _ => Rlt_le_incl _ _ (Rinv_pos _ (INR_S_pos n))) _).
   refine (fsum_fin _ _ @ sum_fin_const _ _ @ _).
   pose proof (INR_S_pos n) as p. field_paths. exact (Rlt_Req_neq' _ p).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example uniform_space_mass (n : nat) (k : Fin (S n)) : fp_mass (uniform_space n) k = / INR (S n)
   := idpath.

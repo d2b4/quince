@@ -59,21 +59,21 @@ Section QuotientAlgebra.
   Lemma qa_op_beta (u : ua_symbol σ) (a : DomOperation A u)
     : ops quotient_algebra u (fin_class (fun i => Φ (ua_dom u i)) a)
       = class_of (Φ (ua_cod u)) (ops A u a).
-  Proof. exact (fin_quotient_rec_beta _ _ _ a). Defined.
+  Proof. exact (fin_quotient_rec_beta _ _ _ a). Qed.
 
   (** * 2. The quotient homomorphism *)
 
   Definition qa_class (s : ua_sort σ) : A s -> quotient_algebra s := class_of (Φ s).
 
   Global Instance isuahom_qa_class : IsUAHom qa_class.
-  Proof. intros u a. exact (qa_op_beta u a)^. Defined.
+  Proof. intros u a. exact (qa_op_beta u a)^. Qed.
 
   Definition qa_hom : UAHom A quotient_algebra := Build_UAHom qa_class.
 
   Global Instance issurj_qa_class (s : ua_sort σ) : IsSurjection (qa_class s).
   Proof.
     apply BuildIsSurjection. refine (Quotient_ind_hprop (Φ s) _ _). intro x. exact (tr (x; idpath)).
-  Defined.
+  Qed.
 
   Lemma isequiv_qa_class (h : forall s x y, Φ s x y -> x = y) (s : ua_sort σ)
     : IsEquiv (qa_class s).
@@ -82,7 +82,7 @@ Section QuotientAlgebra.
     - exact (Quotient_rec (Φ s) (A s) idmap (h s)).
     - refine (Quotient_ind_hprop (Φ s) _ _). intro x. reflexivity.
     - intro x. reflexivity.
-  Defined.
+  Qed.
 
   (** * 3. The universal property *)
 
@@ -97,7 +97,7 @@ Section QuotientAlgebra.
     Proof.
       intro u. refine (fin_quotient_ind_hprop _ (fun i => Φ (ua_dom u i)) _ _). intro a.
       exact (ap (qa_rec_map (ua_cod u)) (qa_op_beta u a) @ oppreserving_hom f u a).
-    Defined.
+    Qed.
 
     Definition qa_rec : UAHom quotient_algebra B := Build_UAHom qa_rec_map.
 
@@ -121,7 +121,7 @@ Section QuotientAlgebra.
     - intro g. exists (uahom_compose g qa_hom). intros s x y r. exact (ap (g s) (qglue r)).
     - intro g. symmetry. apply qa_rec_unique. intros s x. reflexivity.
     - intros [f R]. apply path_sigma_hprop. by apply path_uahom.
-  Defined.
+  Qed.
 
 End QuotientAlgebra.
 

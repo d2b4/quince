@@ -52,7 +52,7 @@ Section TermRec.
 
   Global Instance isuahom_term_map (f : forall s, C s -> A s)
     : @IsUAHom σ (term_algebra C) A (term_map A f).
-  Proof. intros u a. reflexivity. Defined.
+  Proof. intros u a. reflexivity. Qed.
 
   Definition term_rec (f : forall s, C s -> A s) : UAHom (term_algebra C) A
     := @Build_UAHom σ (term_algebra C) A (term_map A f) _.
@@ -87,10 +87,10 @@ Section TermRec.
     - exact term_rec.
     - exact term_restrict_rec.
     - exact term_rec_restrict.
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   Theorem term_algebra_ump : UAHom (term_algebra C) A <~> (forall s, C s -> A s).
-  Proof. exact (Build_Equiv _ _ term_restrict _). Defined.
+  Proof. exact (Build_Equiv _ _ term_restrict _). Qed.
 
   Corollary term_rec_unique (f : forall s, C s -> A s) (g : UAHom (term_algebra C) A)
     (e : forall s x, g s (tvar s x) = f s x)

@@ -154,7 +154,7 @@ Section IntMod.
     intros q r. destruct (zmod_eqb_spec q r) as [t f]. destruct (zmod_eqb q r).
     - exact (inl (t idpath)).
     - exact (inr (f idpath)).
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
 End IntMod.
 

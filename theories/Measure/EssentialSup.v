@@ -102,7 +102,7 @@ Section EssentialSup.
     linf_bounded : merely {t : R & ess_bound f t} }.
 
   Global Instance ishprop_islinf (f : X -> R) : IsHProp (IsLinf f).
-  Proof. exact (istrunc_equiv_istrunc _ (ltac:(issig) : _ <~> IsLinf f)). Defined.
+  Proof. exact (istrunc_equiv_istrunc _ (ltac:(issig) : _ <~> IsLinf f)). Qed.
 
   (** * 2. The essential supremum *)
 
@@ -115,7 +115,7 @@ Section EssentialSup.
   Proof.
     refine (Trunc_functor _ _ linf_bounded). intros [t b]. exists (- t).
     exact (transport (ess_bound f) (Ropp_involutive t)^ b).
-  Defined.
+  Qed.
 
   Definition linf_lub (f : X -> R) `{!IsLinf f} : {m : R & is_lub (neg_bounds f) m}
     := completeness (neg_bounds f) (neg_bounds_bound f) (neg_bounds_inhabited f).

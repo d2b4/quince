@@ -49,7 +49,7 @@ Definition issig_ismonoidalnat {C D : PreCategory} {M : Monoidal C} {N : Monoida
 Global Instance ishprop_ismonoidalnat `{Funext} {C D : PreCategory} {M : Monoidal C}
   {N : Monoidal D} {F G : Functor C D} (LF : LaxMonoidal M N F) (LG : LaxMonoidal M N G)
   (s : NatTrans F G) : IsHProp (IsMonoidalNat LF LG s).
-Proof. exact (istrunc_equiv_istrunc _ (issig_ismonoidalnat LF LG s)). Defined.
+Proof. exact (istrunc_equiv_istrunc _ (issig_ismonoidalnat LF LG s)). Qed.
 
 (** * 2. Identities and composites *)
 
@@ -59,7 +59,7 @@ Proof.
   snrefine (Build_IsMonoidalNat C D M N F F LF LF (nattrans_id F) _ _).
   - intros x y. cbn. rewrite (tensor_mor_id N). exact (id_right _ @ (id_left _)^).
   - exact (id_right _).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Definition ismonoidalnat_comp {C D : PreCategory} {M : Monoidal C} {N : Monoidal D}
   {F G K : Functor C D} {LF : LaxMonoidal M N F} {LG : LaxMonoidal M N G}
@@ -72,7 +72,7 @@ Proof.
     refine (assoc _ _ _ @ ap (fun w => cat_comp w _) (monnat_tensor ms x y) @ _).
     refine (assoc' _ _ _ @ ap (cat_comp _) (monnat_tensor mt x y) @ assoc _ _ _).
   - cbn. exact (assoc _ _ _ @ ap (fun w => cat_comp w _) (monnat_unit ms) @ monnat_unit mt).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example ismonoidalnat_id_unit {C D : PreCategory} {M : Monoidal C} {N : Monoidal D}
   {F : Functor C D} (LF : LaxMonoidal M N F)

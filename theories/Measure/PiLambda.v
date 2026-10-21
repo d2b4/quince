@@ -134,7 +134,7 @@ Section Lambda.
                                  => dU m n x (snd um) (snd un))) _ _).
       + intros x w. strip_truncations. destruct w as [n [a u]]. exact (a, tr (n; u)).
       + intros x [a w]. strip_truncations. destruct w as [n u]. exact (tr (n; (a, u))).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
 End Lambda.
 

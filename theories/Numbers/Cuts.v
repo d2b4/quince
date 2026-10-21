@@ -129,7 +129,7 @@ Proof.
     + exact (inl l).
     + destruct e. exact (inr p).
     + exact (inr (Q_lt_trans _ _ _ g p)).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example Q_cut_lower_zero : lower (Q_cut 1) 0 := idpath.
 

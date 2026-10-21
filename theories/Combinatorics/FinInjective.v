@@ -41,7 +41,7 @@ Proof.
       * left. intros [i | []]; [exact (a i) | exact r].
       * right. exact (inr tt; r).
     + right. exact (inl i; r).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example fin_forall_dec_one
   : match fin_forall_dec (n := 3) (fun i => fin_to_nat i = 0) (fun i => dec_paths _ _) with
@@ -72,7 +72,7 @@ Proof.
     + destruct (dec_paths x y) as [q | q]; [elim (s (fun _ => q)) |].
       exact (x; (y; (p, q))).
     + elim (s (fun p' => Empty_rec (p p'))).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example fin_injective_dec_const
   : match fin_injective_dec (n := 2) (m := 2) (fun _ => inr tt) with
@@ -107,7 +107,7 @@ Proof.
     assert (ge : IsEquiv g) by exact (isequiv_homotopic _ gh).
     refine (isequiv_homotopic (t^-1 o g) _).
     intro x. exact (eissect t (f x)).
-Defined.
+Qed.
 
 Definition equiv_fin_injective {n : nat} (f : Fin n -> Fin n) (inj : IsFinInjective f)
   : Fin n <~> Fin n

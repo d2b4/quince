@@ -67,12 +67,12 @@ Section SubDCPO.
     - intro i. exact (lub_is_ub (dcpo_lub_is_least_ub (sub_directed_set D)) i).
     - intros y Hy.
       exact (lub_is_least (dcpo_lub_is_least_ub (sub_directed_set D)) Hy).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Lemma is_dcpo_sub : is_dcpo R.
   Proof.
     intros I D HD. exact (sub_dcpo_lub (Build_DirectedSet I D HD)).
-  Defined.
+  Defined. (* data: the least upper bounds, which later proofs reduce *)
 
   Definition sub_dcpo : DCPO :=
     make_dcpo (carrier P) R _ antisymm_sub_rel _ is_dcpo_sub.
@@ -112,7 +112,7 @@ Section EquivDCPO.
     constructor.
     - intro a. exact (reflexivity (e a)).
     - intros a b c p q. exact (transitivity (x := e a) p q).
-  Defined.
+  Qed.
 
   Local Instance ishprop_equiv_rel (a b : Y) : IsHProp (equiv_rel a b).
   Proof.
@@ -140,12 +140,12 @@ Section EquivDCPO.
     - intros y Hy. unfold equiv_rel.
       refine (transport (fun z => z ⊑ _) (eisretr e _)^ _).
       exact (dcpo_lub_le (equiv_directed_set D) Hy).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Lemma is_dcpo_equiv : is_dcpo equiv_rel.
   Proof.
     intros I D HD. exact (equiv_dcpo_lub (Build_DirectedSet I D HD)).
-  Defined.
+  Defined. (* data: the least upper bounds, which later proofs reduce *)
 
   Definition equiv_dcpo : DCPO :=
     make_dcpo Y equiv_rel _ antisymm_equiv_rel _ is_dcpo_equiv.

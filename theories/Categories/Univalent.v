@@ -37,14 +37,14 @@ Local Open Scope hierarchy_scope.
 Definition IsUnivalent (C : PreCategory) : Type := forall a b : C, IsEquiv (@idtoiso C a b).
 
 Global Instance ishprop_isunivalent `{Funext} (C : PreCategory) : IsHProp (IsUnivalent C).
-Proof. unfold IsUnivalent. exact _. Defined.
+Proof. unfold IsUnivalent. exact _. Qed.
 
 Definition isotoid {C : PreCategory} (U : IsUnivalent C) {a b : C} : Iso a b -> a = b
   := @equiv_inv _ _ (@idtoiso C a b) (U a b).
 
 Lemma idtoiso_isotoid {C : PreCategory} (U : IsUnivalent C) {a b : C} (s : Iso a b)
   : idtoiso (isotoid U s) = s.
-Proof. exact (@eisretr _ _ _ (U a b) s). Defined.
+Proof. exact (@eisretr _ _ _ (U a b) s). Qed.
 
 Record UnivalentCategory := {
   uc_precategory :> PreCategory ;
@@ -72,7 +72,7 @@ Proof.
   refine (isequiv_iff_hprop _ _).
   intro s. exact (partial_order_antisymmetric (IsPartialOrder := poset_is_partial_order P)
                     a b (iso_mor s) (iso_inv (iso_is_iso s))).
-Defined.
+Qed.
 
 Definition poset_univalent_category (P : Poset) : UnivalentCategory
   := Build_UnivalentCategory _ (isunivalent_poset P).
@@ -89,21 +89,21 @@ Section Sets.
               (Build_IsIso hset_precategory A B _ (e^-1 : B -> A) _ _)).
     - exact (path_forall _ _ (eissect e)).
     - exact (path_forall _ _ (eisretr e)).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition equiv_of_iso {A B : HSet} (s : @Iso hset_precategory A B) : A <~> B.
   Proof.
     refine (equiv_adjointify (iso_mor s : A -> B) (iso_inv (iso_is_iso s) : B -> A) _ _).
     - exact (apD10 (iso_retr (iso_is_iso s))).
     - exact (apD10 (iso_sect (iso_is_iso s))).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition equiv_iso_equiv (A B : HSet) : @Iso hset_precategory A B <~> (A <~> B).
   Proof.
     refine (equiv_adjointify equiv_of_iso iso_of_equiv _ _).
     - intro e. apply path_equiv. reflexivity.
     - intro s. apply path_iso. reflexivity.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Lemma idtoiso_hset (A B : HSet) (p : A = B)
     : idtoiso (C := hset_precategory) p = iso_of_equiv ((equiv_path_trunctype A B)^-1 p).
@@ -114,7 +114,7 @@ Section Sets.
     intros A B.
     refine (isequiv_homotopic ((equiv_iso_equiv A B)^-1 o (equiv_path_trunctype A B)^-1) _).
     intro p. exact (idtoiso_hset A B p)^.
-  Defined.
+  Qed.
 
   Definition hset_univalent_category : UnivalentCategory
     := Build_UnivalentCategory hset_precategory isunivalent_hset.

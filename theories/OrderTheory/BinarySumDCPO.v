@@ -43,7 +43,7 @@ Section BinarySum.
   Lemma is_dcpo_sum : is_dcpo R.
   Proof.
     intros I D HD. exact (sum_lub X Y (Build_DirectedSet I D HD)).
-  Defined.
+  Defined. (* data: the least upper bounds, which the lub examples reduce *)
 
   Definition sum_dcpo : DCPO :=
     make_dcpo (X + Y) R _ antisymm_sum_dcpo_rel _ is_dcpo_sum.

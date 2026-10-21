@@ -79,7 +79,7 @@ Global Instance iscongruence_paths `{Funext} {σ : Signature} (A : UAlgebra σ)
   : IsCongruence A (fun s => paths).
 Proof.
   constructor; [exact _ |]. intros u a b r. apply ap. funext i. exact (r i).
-Defined.
+Qed.
 
 Example homcompatible_paths {σ : Signature} {A B : UAlgebra σ} (f : forall s, A s -> B s)
   : HomCompatible (fun s => paths) f
@@ -99,14 +99,14 @@ Section Kernel.
     - intro x. reflexivity.
     - intros x y. exact inverse.
     - intros x y z. exact concat.
-  Defined.
+  Qed.
 
   Global Instance opscompatible_cong_ker : OpsCompatible A cong_ker.
   Proof.
     intros u a b r. unfold cong_ker.
     refine (oppreserving_hom f u a @ _ @ (oppreserving_hom f u b)^).
     apply ap. funext i. exact (r i).
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   Global Instance iscongruence_cong_ker : IsCongruence A cong_ker := {}.
 
@@ -121,4 +121,4 @@ Global Instance iscongruence_extend_rel `{Funext} {σ : Signature} (C : Carriers
   : IsCongruence (term_algebra C) (fun s => @extend_rel σ C R s).
 Proof.
   constructor; [exact _ |]. intros u a b c. exists idpath. intro i. apply c.
-Defined.
+Qed.

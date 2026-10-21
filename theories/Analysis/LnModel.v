@@ -115,7 +115,7 @@ Definition lns (x : R) : R :=
 
 Example lns_nonpos (x : R) (h : x ≤ 0) : lns x = 0.
 Proof. unfold lns. destruct (Rle_lt_dec x 0) as [_ | hx]; [reflexivity |].
-       exact (Empty_rec (Rlt_not_le _ _ hx h)). Defined.
+       exact (Empty_rec (Rlt_not_le _ _ hx h)). Qed.
 
 Theorem exps_lns (x : R) (hx : 0 < x) : exps (lns x) = x.
 Proof.

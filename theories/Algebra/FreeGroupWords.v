@@ -86,21 +86,21 @@ Section Words.
   Proof.
     intros [u a v].
     exact (reduce_transport (app_assoc z u _)^ (app_assoc z u v)^ (reduce_step (z ++ u) a v)).
-  Defined.
+  Qed.
 
   Lemma reduce_app_r (z : word) {w w' : word} : reduce w w' -> reduce (w ++ z) (w' ++ z).
   Proof.
     intros [u a v].
     exact (reduce_transport (app_assoc u (a :: flip a :: v) z) (app_assoc u v z)
              (reduce_step u a (v ++ z))).
-  Defined.
+  Qed.
 
   Lemma reduce_inv {w w' : word} : reduce w w' -> reduce (word_inv w) (word_inv w').
   Proof.
     intros [u a v]. refine (reduce_transport _ _ (reduce_step (word_inv v) a (word_inv u))).
     - rewrite word_inv_app. cbn [word_inv]. rewrite flip_flip, <- !app_assoc. reflexivity.
     - exact (word_inv_app u v)^.
-  Defined.
+  Qed.
 
   (** * 4. The quotient and its operations *)
 

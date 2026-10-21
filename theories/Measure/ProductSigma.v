@@ -139,7 +139,7 @@ Section Rectangles.
     - intros x. exact measurable_bot.
     - intros U V mU c x. exact (measurable_complement_of _ _ (mU x) (fun y => c (x, y))).
     - intros U mU x. exact (measurable_sup _ (fun n => mU n x)).
-  Defined.
+  Defined. (* computes: its measurability proofs are compared by conversion, as in the measurable_bot examples *)
 
   Definition issigmaalgebra_sections_r
     : @IsSigmaAlgebra (X * Y) (fun E => forall y, is_measurable (section_r E y)).
@@ -149,7 +149,7 @@ Section Rectangles.
     - intros y. exact measurable_bot.
     - intros U V mU c y. exact (measurable_complement_of _ _ (mU y) (fun x => c (x, y))).
     - intros U mU y. exact (measurable_sup _ (fun n => mU n y)).
-  Defined.
+  Defined. (* computes: its measurability proofs are compared by conversion, as in the measurable_bot examples *)
 
   Example issigmaalgebra_sections_l_bot
     : @measurable_bot _ _ issigmaalgebra_sections_l = fun x => measurable_bot := idpath.

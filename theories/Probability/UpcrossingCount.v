@@ -95,7 +95,7 @@ Section UpcrossingCount.
   Proof.
     induction h as [| n' h IH]; [exact (O; idpath) |].
     destruct IH as [m e]. exact (S m; ap S e).
-  Defined.
+  Qed.
 
   Theorem upc_count_unbounded `{ExcludedMiddle} (c : crosses_often y a b) (k : nat)
     : merely {n : nat & INR k ≤ upc_count a b y n}.

@@ -46,7 +46,7 @@ Section KernelImage.
       exact (grouphom_op f x y @ ap011 opB px py @ monoid_unit_l eB).
     - intros x px. unfold kernel in *.
       exact (grouphom_inv f x @ ap invB px @ group_inv_unit).
-  Defined.
+  Qed.
 
   Example kernel_unit : kernel eA := grouphom_unit f.
 
@@ -62,7 +62,7 @@ Section KernelImage.
       exact (tr (opA x x'; grouphom_op f x x' @ ap011 opB px px')).
     - intros y py. unfold image in *. strip_truncations. destruct py as [x px].
       exact (tr (invA x; grouphom_inv f x @ ap invB px)).
-  Defined.
+  Qed.
 
   Definition image_in (x : A) : image (f x) := tr (x; idpath).
 

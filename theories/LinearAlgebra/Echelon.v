@@ -111,7 +111,7 @@ Section Echelon.
     - intros i q. elim (not_lt_zero_r _ q).
     - intros i _ j. elim j.
     - intros i1 i2 j1. elim j1.
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   (** * 4. Adding a column *)
 

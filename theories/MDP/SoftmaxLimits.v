@@ -83,7 +83,7 @@ Section Limits.
   Proof.
     refine (growing_cv u g (tr (c; _))). intros y hy. strip_truncations.
     destruct hy as [k e]. rewrite e. exact (hc k).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   (** * 2. Their limits *)
 

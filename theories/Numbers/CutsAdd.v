@@ -100,7 +100,7 @@ Proof.
         exact (strict_ordered_ring_plus_lt_r _ _ (e - d) g). }
       refine (transport (sumset (upper x) (upper y)) (_ : r - (d + e) + (d + e) = r)
                 (sumset_in _ _ _ _ (upper_up x (c + e) _ gt uc) ud)). q_ring.
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example cut_plus_lower (x y : Cut) (q : Q)
   : lower (cut_plus x y) q = sumset (lower x) (lower y) q := idpath.
@@ -129,7 +129,7 @@ Proof.
   - intros q u l. exact (cut_disjoint x (- q) l u).
   - intros q r p. refine (Trunc_functor (-1) _ (cut_located x (- r) (- q) (Q_neg_lt _ _ p))).
     intros [l | u]; [right; exact l | left; exact u].
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example cut_neg_lower (x : Cut) (q : Q) : lower (cut_neg x) q = upper x (- q) := idpath.
 

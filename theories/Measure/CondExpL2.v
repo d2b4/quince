@@ -56,7 +56,7 @@ Section CondExp.
   (** Given by [refine], which resolves the instances of [ortho_proj] before its
       closedness argument: elaborated as one term, [zero_l2] is sought over [G]. *)
   Definition cond_exp (u : Lp mu 2) : Lp mu 2.
-  Proof. refine (ortho_proj (l2_qinner mu) (l2_sub mu G) _ u). exact (closed_l2_sub mu G sG sub). Defined.
+  Proof. refine (ortho_proj (l2_qinner mu) (l2_sub mu G) _ u). exact (closed_l2_sub mu G sG sub). Defined. (* data: its value is computed with *)
 
   Example cond_exp_at (u : Lp mu 2) : cond_exp u = ortho_proj (l2_qinner mu) (l2_sub mu G) (closed_l2_sub mu G sG sub) u := idpath.
 

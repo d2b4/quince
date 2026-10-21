@@ -66,7 +66,7 @@ Section FirstIsomorphism.
     - apply BuildIsSurjection. intro b. pose proof (@center _ (surj b)) as c.
       strip_truncations. destruct c as [a p]. exact (tr (qr_class K a; p)).
     - apply isembedding_isinj_hset. exact _.
-  Defined.
+  Qed.
 
   Definition ring_first_iso_equiv `{Funext} (surj : IsSurjection f) : qr_carrier K <~> B
     := Build_Equiv _ _ ring_first_iso_map (ring_first_isomorphism surj).

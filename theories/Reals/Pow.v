@@ -34,28 +34,28 @@ Definition pow : R -> nat -> R := npow.
 Example pow_two (x : R) : pow x 2 = x * (x * 1) := idpath.
 
 Lemma pow_0 (x : R) : pow x 0 = 1.
-Proof. reflexivity. Defined.
+Proof. reflexivity. Qed.
 
 Lemma pow_S (x : R) (n : nat) : pow x (S n) = x * pow x n.
-Proof. reflexivity. Defined.
+Proof. reflexivity. Qed.
 
 Lemma pow_1 (x : R) : pow x 1 = x.
-Proof. exact (npow_one_r x). Defined.
+Proof. exact (npow_one_r x). Qed.
 
 Lemma pow_1_l (n : nat) : pow 1 n = 1.
-Proof. exact (npow_one_l n). Defined.
+Proof. exact (npow_one_l n). Qed.
 
 Lemma pow_plus (x : R) (n m : nat) : pow x (n + m)%nat = pow x n * pow x m.
-Proof. exact (npow_add x n m). Defined.
+Proof. exact (npow_add x n m). Qed.
 
 Lemma pow_mult (x : R) (n m : nat) : pow x (n * m)%nat = pow (pow x m) n.
-Proof. exact (npow_mul x n m). Defined.
+Proof. exact (npow_mul x n m). Qed.
 
 Lemma pow_lt (x : R) (n : nat) : 0 < x -> 0 < pow x n.
-Proof. exact (npow_pos x n). Defined.
+Proof. exact (npow_pos x n). Qed.
 
 Lemma pow_le (x : R) (n : nat) : 0 ≤ x -> 0 ≤ pow x n.
-Proof. exact (npow_nonneg x n). Defined.
+Proof. exact (npow_nonneg x n). Qed.
 
 (** * 2. Products, absolute values, order *)
 

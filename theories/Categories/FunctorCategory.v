@@ -43,7 +43,7 @@ Section FunctorCategory.
     - intros F G s. apply path_nattrans. intro a. exact (id_left (s a)).
     - intros F G s. apply path_nattrans. intro a. exact (id_right (s a)).
     - intros F G K L s t u. apply path_nattrans. intro a. exact (assoc (s a) (t a) (u a)).
-  Defined.
+  Qed.
 
   Definition functor_precategory : PreCategory := Build_PreCategory (Functor C D) _ _ _ _.
 

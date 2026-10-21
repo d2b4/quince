@@ -59,13 +59,13 @@ Section FinQuotient.
 
   Lemma fin_join_eta {m : nat} {P : Fin (S m) -> Type} (q : forall i, P i)
     : fin_join (fun j => q (inl j)) (q (inr tt)) = q.
-  Proof. funext [j | []]; reflexivity. Defined.
+  Proof. funext [j | []]; reflexivity. Qed.
 
   Lemma fin_class_join {m : nat} {B : Fin (S m) -> Type} (R : forall i, Relation (B i))
     (a : forall j : Fin m, B (inl j)) (x : B (inr tt))
     : fin_class R (fin_join a x)
       = fin_join (fin_class (fun j => R (inl j)) a) (class_of (R (inr tt)) x).
-  Proof. funext [j | []]; reflexivity. Defined.
+  Proof. funext [j | []]; reflexivity. Qed.
 
   (** * 2. Induction into propositions *)
 
@@ -82,7 +82,7 @@ Section FinQuotient.
       refine (IH (fun j => B (inl j)) (fun j => R (inl j))
                 (fun q0 => P (fin_join q0 (class_of _ x))) _ _).
       intro a. exact (transport P (fin_class_join R a x) (h (fin_join a x))).
-  Defined.
+  Qed.
 
   (** * 3. Maps out of families of classes *)
 
@@ -115,7 +115,7 @@ Section FinQuotient.
       pose (G := Quotient_rec (R (inr tt)) _ (fun x => (step x).1) wd).
       exists (fun q : forall i, Quotient (R i) => G (q (inr tt)) (fun j => q (inl j))).
       intro a. exact ((step (a (inr tt))).2 (fun j => a (inl j)) @ ap f (fin_join_eta a)).
-  Defined.
+  Qed.
 
   Definition fin_quotient_rec {n : nat} {B : Fin n -> Type} (R : forall i, Relation (B i))
     `{!forall i, Reflexive (R i)} {Y : Type} `{IsHSet Y} (f : (forall i, B i) -> Y)
@@ -142,4 +142,4 @@ Proof.
     refine (Trunc_rec _ IH). intro a.
     refine (Trunc_rec _ (h (inr tt))). intro x.
     exact (tr (fin_join a x)).
-Defined.
+Qed.

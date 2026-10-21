@@ -48,11 +48,11 @@ Proof.
     + exists (inl k). intros [j | []].
       * exact (hk j).
       * exact (Rlt_le_incl _ _ l).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Definition fin_argmax_at (n : nat) (k0 : Fin n) (g : Fin n -> R)
   : {k : Fin n & forall j, g j ≤ g k}.
-Proof. destruct n as [| n]; [destruct k0 | exact (fin_argmax n g)]. Defined.
+Proof. destruct n as [| n]; [destruct k0 | exact (fin_argmax n g)]. Defined. (* data: its value is computed with *)
 
 (** * 2. Argmax and maximum over a finite type *)
 

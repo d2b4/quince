@@ -40,7 +40,7 @@ Section DiscreteDCPO.
     constructor.
     - intro x. exact idpath.
     - intros x y z p q. exact (p @ q).
-  Defined.
+  Qed.
 
   Global Instance ishprop_discrete_rel (x y : A) : IsHProp (discrete_rel x y).
   Proof.
@@ -59,7 +59,7 @@ Section DiscreteDCPO.
       refine (Trunc_rec _ (snd HD i j)). intros [k [p q]].
       exact (q @ p^).
     - intros a Ha. exact (Ha i).
-  Defined.
+  Defined. (* data: the least upper bounds, which the lub examples reduce *)
 
   Definition discrete_dcpo : DCPO :=
     make_dcpo A discrete_rel _ (fun x y p _ => p) _ is_dcpo_discrete.

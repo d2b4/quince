@@ -62,4 +62,4 @@ Proof.
   split.
   - intros x p. exact (transport (fun w => w ≤ 0) p^ (Rle_refl 0)).
   - intros b Hb. exact (Hb 0 idpath).
-Defined.
+Qed.

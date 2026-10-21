@@ -100,7 +100,7 @@ Section Complete.
   Proof.
     apply hprop_allpath. intros [x lx] [y ly].
     apply path_sigma_hprop. exact (lim_unique u x y lx ly).
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   (** * 4. Complete metrics *)
 

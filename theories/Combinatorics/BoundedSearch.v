@@ -58,7 +58,7 @@ Section BoundedSearch.
   Proof.
     intros [l [[p m] z]].
     exact (l; (p, m, leq_succ_r z)).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition bounded_search (n : nat)
     : smaller n + (forall l : nat, l <= n -> ~ P l).
@@ -80,7 +80,7 @@ Section BoundedSearch.
           destruct (leq_succ_dichotomy Hl) as [e | Hle].
           -- apply nh. exact (transport P e pl).
           -- exact (none l Hle pl).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   (** * 3. From mere existence to a witness *)
 
@@ -89,7 +89,7 @@ Section BoundedSearch.
     destruct (bounded_search n) as [[l [[pl ml] _]] | none].
     - exact (l; (pl, tr ml)).
     - destruct (none n (leq_refl n) p).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition prop_n_to_min_n (P_inhab : hexists P) : min_n :=
     Trunc_rec (fun np => n_to_min_n np.1 np.2) P_inhab.

@@ -38,7 +38,7 @@ Proof.
               (fun y h1 h2 => Rplus_le_compat _ _ _ _ (hm y h1 (Rle_trans _ _ _ h2 vc)) (hm' y h1 h2))
               (IH (fun y h1 h2 => hm y (Rle_trans _ _ _ av h1) h2)))).
     ring_paths.
-Defined.
+Qed.
 
 (** * 2. Sums of lower and of upper sums *)
 
@@ -53,7 +53,7 @@ Proof.
     refine (lower_sum_eq _ _ _ _ _ _
               (lower_sum_concat _ a c b _ _ (lower_sum_shift f g a c t1 m h1 hm) (IH t2 h2))).
     rewrite p. ring_paths.
-Defined.
+Qed.
 
 Lemma upper_sum_plus (f g : R -> R) (a b S T : R)
   : upper_sum f a b S -> upper_sum g a b T -> upper_sum (fun y => f y + g y) a b (S + T).
@@ -62,7 +62,7 @@ Proof.
   pose proof (lower_sum_opp _ a b _ (lower_sum_plus _ _ a b _ _ (upper_sum_opp f a b S hS)
                                         (upper_sum_opp g a b T hT))) as h.
   refine (upper_sum_eq _ _ _ _ _ _ (upper_sum_ext _ _ a b _ (fun y => _) h)); ring_paths.
-Defined.
+Qed.
 
 Example lower_sum_plus_const (c d : R)
   : lower_sum (fun y => (fun _ => c) y + (fun _ => d) y) 0 1 (c * (1 - 0) + d * (1 - 0))

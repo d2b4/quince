@@ -91,7 +91,7 @@ Proof.
   - exact (nattrans_id (functor_identity C)).
   - intro c. exact (id_left _).
   - intro d. exact (id_left _).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example adjunction_identity_unit (C : PreCategory) (c : C)
   : adj_unit (adjunction_identity C) c = cat_id c := idpath.

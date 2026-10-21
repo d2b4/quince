@@ -143,7 +143,7 @@ Section FreeModuleOn.
     - intros x; revert x; srapply Quotient_ind_hprop; intro w.
       change (fm_class (fs_scale 1 w) = fm_class w). apply ap.
       induction w as [| [c s] w IH]; [reflexivity |]. cbn. rewrite IH, (monoid_unit_l (op := mult)). reflexivity.
-  Defined.
+  Qed.
 End FreeModuleOn.
 
 

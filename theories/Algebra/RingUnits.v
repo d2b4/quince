@@ -53,7 +53,7 @@ Section RingUnit.
   Proof.
     refine (a.1 * b.1; _).
     refine (_ @ ap011 mult a.2 b.2 @ monoid_unit_l (op := mult) one). cring_paths.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   (** * 2. The group of units *)
 
@@ -93,7 +93,7 @@ End RingUnit.
 (** Among the integers [-1] is its own inverse; in the group of units
     its square is one, with inverse one. *)
 Example ring_unit_neg_one : ring_unit (A := Int) (- 1%int).
-Proof. exists (- 1%int). reflexivity. Defined.
+Proof. exists (- 1%int). reflexivity. Defined. (* computes: units_square_neg_one and its inverse reduce through it *)
 
 Example units_square_neg_one
   : (units_mult (A := Int) (- 1%int; ring_unit_neg_one) (- 1%int; ring_unit_neg_one)).1 = 1

@@ -55,7 +55,7 @@ Section Ring.
     - exact cut_plus_neg_l.
     - exact cut_plus_neg_r.
     - exact cut_plus_comm.
-  Defined.
+  Qed.
 
   Global Instance iscommutativemonoid_mult_cut : IsCommutativeMonoid (A := Cut) mult one.
   Proof.
@@ -65,7 +65,7 @@ Section Ring.
     - exact cut_mult_one_l.
     - exact cut_mult_one_r.
     - exact cut_mult_comm.
-  Defined.
+  Qed.
 
   Global Instance iscommutativering_cut : IsCommutativeRing Cut.
   Proof.
@@ -75,7 +75,7 @@ Section Ring.
     - exact cut_mult_plus_distr_l.
     - exact cut_mult_plus_distr_r.
     - exact cut_mult_comm.
-  Defined.
+  Qed.
 
 End Ring.
 

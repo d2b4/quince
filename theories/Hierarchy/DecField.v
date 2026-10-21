@@ -100,7 +100,7 @@ Section DecFieldInverse.
       refine (sg_assoc (op := plus) _ _ _ @ ap (fun w => w + one) a @ _).
       exact (monoid_unit_l (op := plus) one).
     - right. exact (group_inv_unique (op := plus) one y (abgroup_comm _ _ @ a)).
-  Defined.
+  Defined. (* computes: the example below reduces through it *)
 
 End DecFieldInverse.
 

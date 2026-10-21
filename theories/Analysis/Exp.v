@@ -35,27 +35,27 @@ Lemma exp_mult_opp (x : R) : exp x * exp (- x) = 1.
 Proof.
   assert (p : x + - x = 0) by ring_paths.
   exact ((exp_plus x (- x))^ @ ap exp p @ exp_0).
-Defined.
+Qed.
 
 Lemma exp_ne_0 (x : R) : exp x <> 0.
 Proof.
   intro H.
   assert (p : exp x * exp (- x) = 0) by (rewrite H; ring_paths).
   exact (R1_neq_R0 ((exp_mult_opp x)^ @ p)).
-Defined.
+Qed.
 
 Lemma exp_half (x : R) : exp x = exp (x / 2) * exp (x / 2).
 Proof.
   assert (p : x = x / 2 + x / 2).
   { pose proof Rlt_0_2. field_lra. }
   exact (ap exp p @ exp_plus _ _).
-Defined.
+Qed.
 
 Lemma exp_pos (x : R) : 0 < exp x.
 Proof.
   refine (Rlt_rewrite_r (exp_half x)^ _).
   exact (Rsqr_pos _ (exp_ne_0 (x / 2))).
-Defined.
+Qed.
 
 Example exp_0_pos : 0 < exp 0 := exp_pos 0.
 
@@ -66,7 +66,7 @@ Proof.
   pose proof (exp_pos x) as H.
   assert (p : exp (- x) = / exp x * (exp x * exp (- x))) by field_lra.
   exact (p @ ap (mult (/ exp x)) (exp_mult_opp x) @ Rmult_1_r _).
-Defined.
+Qed.
 
 (** * Monotonicity and injectivity *)
 
@@ -82,14 +82,14 @@ Proof.
   exact (Rlt_le_trans 1 (1 + (y - x)) (exp (y - x))
            (Rlt_plus_pos 1 (y - x) (Rlt_minus_pos x y H))
            (exp_ineq1_le (y - x))).
-Defined.
+Qed.
 
 Lemma exp_le (x y : R) : x ≤ y -> exp x ≤ exp y.
 Proof.
   intros [H | H].
   - left. exact (exp_increasing x y H).
   - right. exact (ap exp H).
-Defined.
+Qed.
 
 Lemma exp_lt_inv (x y : R) : exp x < exp y -> x < y.
 Proof.
@@ -98,7 +98,7 @@ Proof.
   - exact Hlt.
   - destruct Heq. exact (Empty_rec (Rlt_irrefl _ H)).
   - exact (Empty_rec (Rlt_asym _ _ H (exp_increasing y x Hgt))).
-Defined.
+Qed.
 
 Lemma exp_le_inv (x y : R) : exp x ≤ exp y -> x ≤ y.
 Proof.
@@ -109,14 +109,14 @@ Proof.
     + right. exact Heq.
     + exact (Empty_rec (Rlt_irrefl _
                (Rlt_rewrite_r H (exp_increasing y x Hgt)))).
-Defined.
+Qed.
 
 Lemma exp_inv (x y : R) : exp x = exp y -> x = y.
 Proof.
   intro H. apply Rle_antisym.
   - exact (exp_le_inv x y (inr H)).
   - exact (exp_le_inv y x (inr H^)).
-Defined.
+Qed.
 
 (** * The tangent line *)
 

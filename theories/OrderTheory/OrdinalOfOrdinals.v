@@ -135,7 +135,7 @@ Section SelfSegment.
         exact (path_initial_segment_bound (seg_property x)).
       + intros b. reflexivity.
     - intros b b'. cbn. apply isembedding_initial_segment.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   (** No ordinal is isomorphic to an initial segment of itself. *)
   Lemma ordinal_initial (O : Ordinal) (a : O)

@@ -115,7 +115,7 @@ Proof.
   - intros a b f. exact (@id_right C _ _ _ _ b a f).
   - intros a b f. exact (@id_left C _ _ _ _ b a f).
   - intros a b c d f g h. exact (@assoc' C _ _ _ _ d c b a h g f).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example opposite_comp (C : PreCategory) (a b c : C) (f : hom b a) (g : hom c b)
   : @cat_comp (opposite C) _ _ a b c f g = @cat_comp C _ _ c b a g f := idpath.
@@ -134,7 +134,7 @@ Proof.
             cat_compm := @preorder_transitive P _ (preorder_is_preorder P) |}.
   snapply Build_IsPreCategory; intros; [exact _ |..];
     exact (@path_ishprop _ (@preorder_mere _ _ (preorder_is_preorder P) _ _) _ _).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Section Sets.
 
@@ -151,7 +151,7 @@ Section Sets.
     - reflexivity.
     - reflexivity.
     - reflexivity.
-  Defined.
+  Qed.
 
   (** The precategory of sets and functions. *)
   Definition hset_precategory : PreCategory := Build_PreCategory HSet _ _ _ _.
@@ -167,7 +167,7 @@ Proof.
   refine {| cat_ob := Unit ; cat_hom := fun _ _ => Unit ;
             cat_idm := fun _ => tt ; cat_compm := fun _ _ _ _ _ => tt |}.
   snapply Build_IsPreCategory; intros; [exact _ | by destruct f ..].
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example unit_precategory_comp
   : @cat_comp unit_precategory _ _ tt tt tt tt tt = tt := idpath.

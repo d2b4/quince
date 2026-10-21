@@ -26,25 +26,25 @@ Local Open Scope hierarchy_scope.
 (** * Rewriting with the order *)
 
 Lemma Rlt_rewrite_l {x x' y : R} (p : x = x') : x < y -> x' < y.
-Proof. intro H. exact (transport (fun w => w < y) p H). Defined.
+Proof. intro H. exact (transport (fun w => w < y) p H). Qed.
 
 Lemma Rlt_rewrite_r {x y y' : R} (p : y = y') : x < y -> x < y'.
-Proof. intro H. exact (transport (fun w => x < w) p H). Defined.
+Proof. intro H. exact (transport (fun w => x < w) p H). Qed.
 
 Lemma Rlt_asym (x y : R) : x < y -> y < x -> Empty.
-Proof. intros H1 H2. exact (Rlt_irrefl x (Rlt_trans x y x H1 H2)). Defined.
+Proof. intros H1 H2. exact (Rlt_irrefl x (Rlt_trans x y x H1 H2)). Qed.
 
 Lemma Rlt_not_le (x y : R) : x < y -> y ≤ x -> Empty.
 Proof.
   intros H [H' | p].
   - exact (Rlt_asym x y H H').
   - destruct p. exact (Rlt_irrefl _ H).
-Defined.
+Qed.
 
 (** * Addition *)
 
 Lemma Rplus_lt_compat_r (x y z : R) : x < y -> x + z < y + z.
-Proof. exact (strict_ordered_ring_plus_lt_r x y z). Defined.
+Proof. exact (strict_ordered_ring_plus_lt_r x y z). Qed.
 
 Lemma Rplus_lt_reg_l (x y z : R) : x + y < x + z -> y < z.
 Proof.
@@ -52,23 +52,23 @@ Proof.
   assert (p : - x + (x + y) = y) by ring_paths.
   assert (q : - x + (x + z) = z) by ring_paths.
   exact (Rlt_rewrite_l p (Rlt_rewrite_r q H')).
-Defined.
+Qed.
 
 Lemma Rlt_plus_pos (x d : R) : 0 < d -> x < x + d.
 Proof.
   intro H. exact (Rlt_rewrite_l (Rplus_0_r x) (Rplus_lt_compat_l x 0 d H)).
-Defined.
+Qed.
 
 Lemma Rplus_lt_0_compat (x y : R) : 0 < x -> 0 < y -> 0 < x + y.
 Proof.
   intros Hx Hy. exact (Rlt_trans 0 x (x + y) Hx (Rlt_plus_pos x y Hy)).
-Defined.
+Qed.
 
 Lemma Rlt_minus_pos (x y : R) : x < y -> 0 < y - x.
-Proof. exact (sub_pos_of_lt x y). Defined.
+Proof. exact (sub_pos_of_lt x y). Qed.
 
 Lemma Ropp_lt_0 (x : R) : x < 0 -> 0 < - x.
-Proof. exact (neg_pos_of_neg x). Defined.
+Proof. exact (neg_pos_of_neg x). Qed.
 
 Lemma Ropp_0_lt (x : R) : 0 < x -> - x < 0.
 Proof.
@@ -76,12 +76,12 @@ Proof.
   assert (p : - x + 0 = - x) by ring_paths.
   assert (q : - x + x = 0) by ring_paths.
   exact (Rlt_rewrite_l p (Rlt_rewrite_r q H')).
-Defined.
+Qed.
 
 (** * Multiplication *)
 
 Lemma Rmult_lt_0_compat (x y : R) : 0 < x -> 0 < y -> 0 < x * y.
-Proof. exact (strict_ordered_ring_mult_pos x y). Defined.
+Proof. exact (strict_ordered_ring_mult_pos x y). Qed.
 
 Lemma Rmult_lt_reg_l (x y z : R) : 0 < x -> x * y < x * z -> y < z.
 Proof.
@@ -90,10 +90,10 @@ Proof.
   - exact Hlt.
   - destruct Heq. exact (Empty_rec (Rlt_irrefl _ H)).
   - exact (Empty_rec (Rlt_asym _ _ H (Rmult_lt_compat_l x z y Hx Hgt))).
-Defined.
+Qed.
 
 Lemma Rmult_le_compat_l (x y z : R) : 0 ≤ x -> y ≤ z -> x * y ≤ x * z.
-Proof. exact (mult_le_l x y z). Defined.
+Proof. exact (mult_le_l x y z). Qed.
 
 Lemma Rlt_0_1 : 0 < (1 : R).
 Proof.
@@ -104,10 +104,10 @@ Proof.
     pose proof (Rmult_lt_0_compat _ _ H1 H1) as H2.
     assert (p : - (1 : R) * - (1 : R) = 1) by ring_paths.
     exact (Rlt_rewrite_r p H2).
-Defined.
+Qed.
 
 Lemma Rlt_0_2 : 0 < (2 : R).
-Proof. exact (Rplus_lt_0_compat 1 1 Rlt_0_1 Rlt_0_1). Defined.
+Proof. exact (Rplus_lt_0_compat 1 1 Rlt_0_1 Rlt_0_1). Qed.
 
 Lemma Rsqr_pos (x : R) : x <> 0 -> 0 < x * x.
 Proof.
@@ -119,31 +119,31 @@ Proof.
     pose proof (Rmult_lt_0_compat _ _ H1 H1) as H2.
     assert (p : - x * - x = x * x) by ring_paths.
     exact (Rlt_rewrite_r p H2).
-Defined.
+Qed.
 
 Lemma Rinv_pos (x : R) : 0 < x -> 0 < / x.
-Proof. exact (inv_pos x). Defined.
+Proof. exact (inv_pos x). Qed.
 
 Lemma Rdiv_pos (x y : R) : 0 < x -> 0 < y -> 0 < x / y.
 Proof.
   intros Hx Hy. exact (Rmult_lt_0_compat x (/ y) Hx (Rinv_pos y Hy)).
-Defined.
+Qed.
 
 (** * The naturals *)
 
 Lemma INR_nonneg (n : nat) : 0 ≤ INR n.
-Proof. exact (transport (fun r => 0 ≤ r) (INR_of_nat n)^ (of_nat_nonneg n)). Defined.
+Proof. exact (transport (fun r => 0 ≤ r) (INR_of_nat n)^ (of_nat_nonneg n)). Qed.
 
 Lemma INR_S_pos (n : nat) : 0 < INR (S n).
-Proof. exact (transport (fun r => 0 < r) (INR_of_nat (S n))^ (of_nat_pos n)). Defined.
+Proof. exact (transport (fun r => 0 < r) (INR_of_nat (S n))^ (of_nat_pos n)). Qed.
 
 (** * Rewriting along paths in a non-strict inequality *)
 
 Lemma Rle_rewrite_l {x x' y : R} (p : x = x') : x ≤ y -> x' ≤ y.
-Proof. intro H. exact (transport (fun w => w ≤ y) p H). Defined.
+Proof. intro H. exact (transport (fun w => w ≤ y) p H). Qed.
 
 Lemma Rle_rewrite_r {x y y' : R} (p : y = y') : x ≤ y -> x ≤ y'.
-Proof. intro H. exact (transport (fun w => x ≤ w) p H). Defined.
+Proof. intro H. exact (transport (fun w => x ≤ w) p H). Qed.
 
 (** * Opposites *)
 

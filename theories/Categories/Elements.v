@@ -43,7 +43,7 @@ Section Elements.
     := fun a b => {f : hom a.1 b.1 & fmor X f a.2 = b.2}.
 
   Lemma path_elem_mor {a b : Element} (f g : hom a b) : f.1 = g.1 -> f = g.
-  Proof. intro e. exact (path_sigma_hprop f g e). Defined.
+  Proof. intro e. exact (path_sigma_hprop f g e). Qed.
 
   #[local] Instance catid_elements : CatId Element
     := fun a => (cat_id a.1; ap10 (fmor_id X a.1) a.2).
@@ -58,7 +58,7 @@ Section Elements.
     - intros a b f. apply path_elem_mor. exact (id_left f.1).
     - intros a b f. apply path_elem_mor. exact (id_right f.1).
     - intros a b c d f g h. apply path_elem_mor. exact (assoc f.1 g.1 h.1).
-  Defined.
+  Qed.
 
   Definition elements : PreCategory := Build_PreCategory Element _ _ _ _.
 
@@ -82,7 +82,7 @@ Section Elements.
       exact (ap (fun m => fmor X m a.2) (iso_sect i) @ ap10 (fmor_id X a.1) a.2).
     - apply path_elem_mor. exact (iso_sect i).
     - apply path_elem_mor. exact (iso_retr i).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
 End Elements.
 
@@ -95,7 +95,7 @@ Proof.
              (fun a b f => (f.1; (ap10 (nt_natural s f.1) a.2)^ @ ap (s b.1) f.2))).
   - intro a. apply path_elem_mor. reflexivity.
   - intros a b c f g. apply path_elem_mor. reflexivity.
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example elements_on_nattrans_ob `{Funext} {C : PreCategory} {X Y : Functor C hset_precategory}
   (s : NatTrans X Y) (c : C) (x : X c)

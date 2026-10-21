@@ -68,7 +68,7 @@ Section Fractions.
   Proof.
     refine (1; (multiplicative_one S, _)).
     refine (_ @ ap (mult one) p @ _); cring_paths.
-  Defined.
+  Qed.
 
   Definition fraction_eq_refl (f : Fraction) : fraction_eq f f := fraction_eq_simple f f idpath.
 
@@ -104,7 +104,7 @@ Section Fractions.
       p as [x [sx p]], q as [y [sy q]].
     refine (x * y; (multiplicative_mult S x y sx sy, _)). cbn in *.
     refine (_ @ ap011 (fun u v => u * (y * t * t') + v * (x * s * s')) p q @ _); cring_paths.
-  Defined.
+  Qed.
 
   Lemma frac_mult_wd (f f' g g' : Fraction) (p : fraction_eq f f') (q : fraction_eq g g')
     : fraction_eq (frac_mult f g) (frac_mult f' g').
@@ -113,13 +113,13 @@ Section Fractions.
       p as [x [sx p]], q as [y [sy q]].
     refine (x * y; (multiplicative_mult S x y sx sy, _)). cbn in *.
     refine (_ @ ap011 mult p q @ _); cring_paths.
-  Defined.
+  Qed.
 
   Lemma frac_neg_wd (f g : Fraction) (p : fraction_eq f g) : fraction_eq (frac_neg f) (frac_neg g).
   Proof.
     destruct f as [a s ss], g as [b t st], p as [x [sx p]].
     refine (x; (sx, _)). cbn in *. refine (_ @ ap neg p @ _); cring_paths.
-  Defined.
+  Qed.
 
   Global Instance plus_loc : Plus loc_carrier
     := Quotient_rec2 fraction_eq loc_carrier (fun f g => loc_class (frac_plus f g))

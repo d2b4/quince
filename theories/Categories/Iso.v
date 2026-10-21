@@ -63,7 +63,7 @@ Proof.
   apply hprop_allpath. intros s t.
   apply ((equiv_ap' (issig_isiso f)^-1 s t)^-1).
   srapply path_sigma_hprop. exact (iso_inv_unique f s t).
-Defined.
+Qed.
 
 (** * 2. The record [Iso] *)
 
@@ -81,10 +81,10 @@ Lemma path_iso {C : PreCategory} {a b : C} (s t : Iso a b) : iso_mor s = iso_mor
 Proof.
   intro e. apply ((equiv_ap' (issig_iso a b)^-1 s t)^-1).
   srapply path_sigma_hprop. exact e.
-Defined.
+Qed.
 
 Global Instance ishset_iso {C : PreCategory} (a b : C) : IsHSet (Iso a b).
-Proof. exact (istrunc_equiv_istrunc _ (issig_iso a b)). Defined.
+Proof. exact (istrunc_equiv_istrunc _ (issig_iso a b)). Qed.
 
 (** * 3. Identity, composition, inverse *)
 
@@ -106,7 +106,7 @@ Proof.
               (iso_retr (iso_is_iso s)) @ _).
     refine (ap (cat_comp (iso_inv (iso_is_iso t))) (id_left _) @ _).
     exact (iso_retr (iso_is_iso t)).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Definition iso_inverse {C : PreCategory} {a b : C} (s : Iso a b) : Iso b a
   := Build_Iso C b a (iso_inv (iso_is_iso s)) (Build_IsIso C b a _ (iso_mor s) (iso_retr (iso_is_iso s)) (iso_sect (iso_is_iso s))).

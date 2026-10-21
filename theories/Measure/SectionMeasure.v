@@ -95,7 +95,7 @@ Section Slices.
       intros x.
       exact (measure_sigma_additive (fun n => slice (U n) x) (fun n => fst (gU n) x)
                (fun m n y => d m n (g x y))).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example islambdasystem_slice_good_top
     : @lambda_top _ _ islambdasystem_slice_good

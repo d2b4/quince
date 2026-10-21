@@ -56,7 +56,7 @@ Section Reflections.
     : refl_map f = (@center _ (refl_is R c' f)).1 := idpath.
 
   Lemma refl_beta {c' : C} (f : hom d (G c')) : cat_comp (refl_arrow R) (fmor G (refl_map f)) = f.
-  Proof. exact (@center _ (refl_is R c' f)).2. Defined.
+  Proof. exact (@center _ (refl_is R c' f)).2. Qed.
 
   Lemma refl_unique {c' : C} (g : hom (refl_ob R) c') (f : hom d (G c'))
     : cat_comp (refl_arrow R) (fmor G g) = f -> g = refl_map f.
@@ -95,7 +95,7 @@ Proof.
             (Build_IsIso C _ _ _ (refl_map R' (refl_arrow R)) _ _)).
   - exact (refl_map_natural R _ _ @ ap (refl_map R) (refl_beta R' _) @ refl_map_arrow R).
   - exact (refl_map_natural R' _ _ @ ap (refl_map R') (refl_beta R _) @ refl_map_arrow R').
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example iso_reflection_mor {C D : PreCategory} {G : Functor C D} {d : D} (R R' : Reflection G d)
   : iso_mor (iso_reflection R R') = refl_map R (refl_arrow R') := idpath.
@@ -129,7 +129,7 @@ Section FromReflections.
               = cat_comp (refl_fmor h) (refl_map (R d') (cat_comp h' (refl_arrow (R d''))))).
       refine (_ @ (refl_map_natural _ _ _)^). apply ap.
       exact (assoc' _ _ _ @ ap (cat_comp h) (refl_beta _ _)^ @ assoc _ _ _).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition reflections_unit
     : NatTrans (functor_identity D) (functor_compose reflections_functor G)
@@ -147,7 +147,7 @@ Section FromReflections.
     refine (refl_map_natural _ _ _ @ _ @ (refl_map_natural _ _ _)^). apply ap.
     refine (assoc' _ _ _ @ ap (cat_comp _) (refl_beta _ _) @ _).
     exact (id_right _ @ (id_left _)^).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition reflections_adjunction : Adjunction reflections_functor G.
   Proof.
@@ -158,7 +158,7 @@ Section FromReflections.
       refine (refl_map_natural _ _ _ @ _ @ refl_map_arrow (R d)). apply ap.
       exact (assoc' _ _ _ @ ap (cat_comp _) (refl_beta _ _) @ id_right _).
     - intro c. exact (refl_beta (R (G c)) _).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example reflections_adjunction_unit (d : D)
     : adj_unit reflections_adjunction d = refl_arrow (R d) := idpath.

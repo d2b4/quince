@@ -71,7 +71,7 @@ Section Field.
       refine (cring_inverse_unique (zmod_class P x) _ _ (zmod_inv_rep_spec x nd) _).
       exact (ap (fun q => _ * q) (@qglue _ (qrel (op := plus) (inv := neg) (multiples_of P)) x x' r)
              @ zmod_inv_rep_spec x' nd').
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   Example zmod_inv_class (x : Int) : / zmod_class P x = zmod_class P (zmod_inv_rep x) := idpath.
 

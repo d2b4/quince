@@ -25,7 +25,7 @@ Definition Rlt_neq (x : R) (Hlt : 0 < x) : x <> 0 := fun e => OrderedField.ne_of
 Lemma Rlt_Req_neq' : forall x : R, 0 < x -> Logic.not (Req x 0).
 Proof.
   intros x Hlt Heq. exact (Empty_False (Rlt_neq x Hlt (Req_paths _ _ Heq))).
-Defined.
+Qed.
 
 Definition Rlt_neq_neg (x : R) : x < 0 -> x <> 0 := OrderedField.ne_of_lt (H6 := R_strict_ordered_ring) x 0.
 
@@ -36,7 +36,7 @@ Definition R_decpaths : DecidablePaths R
   := OrderedField.ordered_field_decidable_paths (H7 := R_ordered_field).
 
 Example R_decpaths_refl : match R_decpaths R0 R0 with inl _ => Unit | inr _ => Empty end.
-Proof. destruct (R_decpaths R0 R0) as [_ | n]; [exact tt | exact (n idpath)]. Defined.
+Proof. destruct (R_decpaths R0 R0) as [_ | n]; [exact tt | exact (n idpath)]. Qed.
 
 (** Rle-based non-equality: if x ≤ y and y < z, then x ≠ z is sometimes
     useful but the primary use case is 0 < x -> x ≠ 0 (above). *)

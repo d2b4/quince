@@ -51,7 +51,7 @@ Proof.
     as [s | z].
   - left. exact s.
   - right. intros i q. destruct (dec_paths (v i) 0) as [r | r]; [exact r | elim (z i (q, r))].
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example search_nonzero_nat
   : match @search_nonzero nat O _ 3%nat (fun i => fin_to_nat i) 0%nat with
@@ -203,7 +203,7 @@ Section Elimination.
       2: refine (transport (fun X => IsPivoted X (S p)) _ ispivoted_step).
       all: try exact _.
       exact (ap (matrix_mult _) (switch_row_as_matrix k i0 C)^ @ matrix_mult_assoc _ _ _).
-    Defined.
+    Defined. (* data: its value is computed with *)
 
     Example elimination_found_def
       : (elimination_found).1
@@ -228,7 +228,7 @@ Section Elimination.
         refine (matrix_mult G E; ((matrix_mult E' G'; matrix_inverse_mult _ _ _ _ e g), (S p; _))).
         exact (transport (fun X => IsPivoted X (S p)) (matrix_mult_assoc G E A) hG).
       + exact (E; ((E'; e), (p; pivoted_extend (matrix_mult E A) p (IsPivoted0 := hp) z))).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Theorem gaussian_elimination {m n : nat} (A : matrix (R := F) m n)
     : {E : matrix (R := F) m m & ({E' : matrix m m & matrix_inverse E E'}
@@ -236,7 +236,7 @@ Section Elimination.
   Proof.
     destruct (elimination_pivoted A) as [E [e [p hp]]].
     exact (E; (e, pivoted_echelon _ p)).
-  Defined.
+  Defined. (* data: the elimination's matrices, which gaussian_elimination_width_zero reduces *)
 
   (** With no columns, nothing is done. *)
   Example gaussian_elimination_width_zero {m : nat} (A : matrix (R := F) m 0)

@@ -102,7 +102,7 @@ Section ShortExact.
   Proof.
     refine {| exact_zero := fst hk ; exact_epi := _ |}.
     exact (isepi_iso (iso_kernel {| ker_ob := x ; ker_arrow := f ; ker_is := hk |} K)).
-  Defined.
+  Qed.
 
   Definition short_exact_kernel (hk : IsKernel Z g f) (ge : IsEpi g) : ShortExact
     := {| se_monic := ismonic_ker_arrow Z g {| ker_ob := x ; ker_arrow := f ; ker_is := hk |} ;

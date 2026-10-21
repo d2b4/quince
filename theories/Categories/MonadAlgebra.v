@@ -47,7 +47,7 @@ Section Algebras.
                    & cat_comp (alg_map X) f = cat_comp (fmor T f) (alg_map Y)}.
 
   Lemma path_alg_mor {X Y : Algebra} (f g : hom X Y) : f.1 = g.1 -> f = g.
-  Proof. intro e. exact (path_sigma_hprop f g e). Defined.
+  Proof. intro e. exact (path_sigma_hprop f g e). Qed.
 
   (** * 2. The precategory of algebras *)
 
@@ -55,7 +55,7 @@ Section Algebras.
   Proof.
     intro X. refine (cat_id _; _).
     rewrite (fmor_id T). exact (id_right _ @ (id_left _)^).
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   #[local] Instance catcomp_algebra : CatComp Algebra.
   Proof.
@@ -63,7 +63,7 @@ Section Algebras.
     rewrite (fmor_comp T).
     refine (assoc _ _ _ @ ap (fun w => cat_comp w g.1) f.2 @ assoc' _ _ _ @ _).
     exact (ap (cat_comp _) g.2 @ assoc _ _ _).
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   #[local] Instance isprecategory_algebra : IsPreCategory Algebra.
   Proof.
@@ -72,7 +72,7 @@ Section Algebras.
     - intros X Y f. apply path_alg_mor. exact (id_left f.1).
     - intros X Y f. apply path_alg_mor. exact (id_right f.1).
     - intros X Y Z W f g h. apply path_alg_mor. exact (assoc f.1 g.1 h.1).
-  Defined.
+  Qed.
 
   Definition algebra_precategory : PreCategory := Build_PreCategory Algebra _ _ _ _.
 
@@ -94,7 +94,7 @@ Section Algebras.
                (fun X Y f => (fmor T f; (nt_natural (monad_mult T) f)^))).
     - intro X. apply path_alg_mor. exact (fmor_id T X).
     - intros X Y Z f g. apply path_alg_mor. exact (fmor_comp T f g).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition free_forget_unit
     : NatTrans (functor_identity C) (functor_compose free_algebra_functor forget_algebra)
@@ -110,14 +110,14 @@ Section Algebras.
                (functor_identity algebra_precategory)
                (fun X => (alg_map X; alg_mult_law X))).
     intros X Y f. apply path_alg_mor. exact f.2^.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition free_forget_adjunction : Adjunction free_algebra_functor forget_algebra.
   Proof.
     snapply (Build_Adjunction C algebra_precategory _ _ free_forget_unit free_forget_counit).
     - intro X. apply path_alg_mor. exact (monad_law2 T X).
     - intro X. exact (alg_unit_law X).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example free_forget_monad_functor (X : C)
     : monad_functor (adjunction_monad free_forget_adjunction) X = T X := idpath.

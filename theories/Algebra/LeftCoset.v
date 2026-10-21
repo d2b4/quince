@@ -59,14 +59,14 @@ Section LeftCoset.
   Definition subgroup_to_coset (x : A) (h : subgroup_carrier H) : {y : A & R x y}.
   Proof.
     refine (op x h.1; transport H _ h.2). unfold coset. group_paths op e inv.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition equiv_coset_subgroup (x : A) : {y : A & R x y} <~> subgroup_carrier H.
   Proof.
     srapply (equiv_adjointify (coset_to_subgroup x) (subgroup_to_coset x)).
     - intro h. apply path_sigma_hprop. cbn. group_paths op e inv.
     - intro u. apply path_sigma_hprop. cbn. group_paths op e inv.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example equiv_coset_subgroup_unit
     : (equiv_coset_subgroup e (e; coset_refl (op := op) H e)).1 = op (inv e) e := idpath.
@@ -79,14 +79,14 @@ Section LeftCoset.
     := detachable_finite_subset H x.
 
   Global Instance finite_left_cosets : Finite left_cosets.
-  Proof. rapply finite_quotient. Defined.
+  Proof. rapply finite_quotient. Defined. (* data: an instance whose fields are computed with *)
 
   Definition index : nat := fcard left_cosets.
 
   Example index_unfold : index = fcard left_cosets := idpath.
 
   Lemma fcard_class (x : A) : fcard {y : A & in_class R (lcoset x) y} = fcard (subgroup_carrier H).
-  Proof. exact (fcard_equiv' (equiv_coset_subgroup x)). Defined.
+  Proof. exact (fcard_equiv' (equiv_coset_subgroup x)). Qed.
 
 End LeftCoset.
 

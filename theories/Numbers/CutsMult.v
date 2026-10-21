@@ -82,7 +82,7 @@ Proof.
     exact (corners_disjoint x y q B B' g l).
   - intros q r p. refine (Trunc_functor (-1) _ (box_decide x y q r p)).
     intros [h | h]; [left | right]; exact (tr h).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example cut_mult_lower (x y : Cut) (q : Q) : lower (cut_mult x y) q = mult_lower x y q := idpath.
 

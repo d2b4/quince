@@ -31,7 +31,7 @@ Fixpoint list_nodup {A : Type} (l : list A) : Type
      end.
 
 Example list_nodup_example : list_nodup (1 :: 2 :: nil)%nat.
-Proof. refine (_, (Empty_rec, tt)). intros [e | []]. discriminate e. Defined.
+Proof. refine (_, (Empty_rec, tt)). intros [e | []]. discriminate e. Qed.
 
 (** * 2. Invariance under permutation *)
 
@@ -63,7 +63,7 @@ Section Permute.
     (ne : x <> y) : InList y (list_select x l i).
   Proof.
     destruct (perm_inlist (perm_select x l i) y j) as [e | k]; [elim (ne e) | exact k].
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition length_select (x : A) (l : list A) (i : InList x l)
     : length l = S (length (list_select x l i))

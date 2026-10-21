@@ -41,7 +41,7 @@ Section HPropDCPO.
     constructor.
     - intros P p. exact p.
     - intros P Q R f g p. exact (g (f p)).
-  Defined.
+  Qed.
 
   Global Instance ishprop_hprop_le (P Q : HProp) : IsHProp (hprop_le P Q).
   Proof.
@@ -77,7 +77,7 @@ Section HPropDCPO.
   Lemma is_dcpo_hprop : is_dcpo hprop_le.
   Proof.
     intros I D _. exact (hprop_lub D).
-  Defined.
+  Defined. (* data: the least upper bounds, which later proofs reduce *)
 
   Definition hprop_dcpo : DCPO :=
     make_dcpo HProp hprop_le _ antisymm_hprop_le _ is_dcpo_hprop.

@@ -77,7 +77,7 @@ Qed.
     agree, as [Measure/ExtendedSup]'s and [Topology/LinearFunctional]'s
     examples need, only when it reduces to the kernel's. *)
 Global Instance isequivrel_paths (A : Type) `{IsHSet A} : IsEquivRel (@paths A).
-Proof. constructor; exact _. Defined.
+Proof. constructor; exact _. Defined. (* computes: an HProp of paths built through it is compared by conversion, as in kernel_hprop_at (Topology/LinearFunctional) *)
 
 (** * 3. Preorders *)
 
@@ -98,7 +98,7 @@ Qed.
     [Defined]: [OrderTheory/DCPOs] types a DCPO's completeness through
     it, so [make_dcpo] needs it to reduce to the preorder it is given. *)
 Global Instance preorder_le {A : Type} `{IsPreOrder A} : PreOrder (A := A) le.
-Proof. constructor; exact _. Defined.
+Proof. constructor; exact _. Defined. (* computes: see the comment above *)
 
 (** * 4. Partial orders *)
 
@@ -141,7 +141,7 @@ Proof.
     + exact (@PreOrder_Reflexive A R pre).
     + exact (@PreOrder_Transitive A R pre).
   - exact anti.
-Defined.
+Defined. (* computes: make_dcpo (OrderTheory/DCPOs) types its completeness through the preorder and mereness projected from it *)
 
 (** * 5. Total orders *)
 

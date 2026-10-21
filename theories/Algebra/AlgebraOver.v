@@ -93,7 +93,7 @@ Section StructureMap.
   Proof.
     constructor; [exact _ |]. intros r m pm.
     exact (transport I (algebra_map_mult_l r m) (ideal_mult_l I (algebra_map r) m pm)).
-  Defined.
+  Qed.
 
 End StructureMap.
 

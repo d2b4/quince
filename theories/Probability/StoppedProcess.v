@@ -102,7 +102,7 @@ Section StoppedProcess.
                     (filtration_sub n _ (hB n))).
       change (IsIntegrable mu (fun x => transform Y B n x + (Y (S n) x - Y n x) * rind (B n) x)).
       exact _.
-  Defined.
+  Qed.
 
   Lemma sint_transform_succ `{!IsProcess mu F Y} (n : nat) (A : X -> HProp) (mA : is_measurable A)
     : sint mu A (transform Y B (S n))
@@ -126,7 +126,7 @@ Section StoppedProcess.
     rewrite (sint_transform_succ n A (filtration_sub n A a)).
     pose proof (submartingale_step mu F (Y := Y) n (A ⊓ B n) (measurable_meet (H := F n) _ _ a (hB n))).
     linarith.
-  Defined.
+  Qed.
 
   Global Instance issupermartingale_transform `{!IsSuperMartingale mu F Y}
     : IsSuperMartingale mu F (transform Y B).
@@ -135,7 +135,7 @@ Section StoppedProcess.
     rewrite (sint_transform_succ n A (filtration_sub n A a)).
     pose proof (supermartingale_step mu F (Y := Y) n (A ⊓ B n) (measurable_meet (H := F n) _ _ a (hB n))).
     linarith.
-  Defined.
+  Qed.
 
   Global Instance ismartingale_transform `{!IsMartingale mu F Y}
     : IsMartingale mu F (transform Y B).
@@ -144,7 +144,7 @@ Section StoppedProcess.
     rewrite (sint_transform_succ n A (filtration_sub n A a)).
     rewrite (martingale_step mu F (Y := Y) n (A ⊓ B n) (measurable_meet (H := F n) _ _ a (hB n))).
     ring_paths.
-  Defined.
+  Qed.
 
 End StoppedProcess.
 
@@ -184,24 +184,24 @@ Section Stopped.
     : IsProcess mu F (stopped Y).
   Proof.
     rewrite path_stopped_transform. exact (isprocess_transform mu F Y _ (stopping_gt F tau)).
-  Defined.
+  Qed.
 
   Global Instance issubmartingale_stopped (Y : nat -> X -> R) `{!IsSubMartingale mu F Y}
     : IsSubMartingale mu F (stopped Y).
   Proof.
     rewrite path_stopped_transform. exact (issubmartingale_transform mu F Y _ (stopping_gt F tau)).
-  Defined.
+  Qed.
 
   Global Instance issupermartingale_stopped (Y : nat -> X -> R) `{!IsSuperMartingale mu F Y}
     : IsSuperMartingale mu F (stopped Y).
   Proof.
     rewrite path_stopped_transform. exact (issupermartingale_transform mu F Y _ (stopping_gt F tau)).
-  Defined.
+  Qed.
 
   Global Instance ismartingale_stopped (Y : nat -> X -> R) `{!IsMartingale mu F Y}
     : IsMartingale mu F (stopped Y).
   Proof.
     rewrite path_stopped_transform. exact (ismartingale_transform mu F Y _ (stopping_gt F tau)).
-  Defined.
+  Qed.
 
 End Stopped.

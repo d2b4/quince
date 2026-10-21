@@ -92,7 +92,7 @@ Proof.
   snapply Build_IsProbabilityMeasure.
   - exact (isfinitemeasure_scal (/ mu ⊤) (Rlt_le_incl _ _ (Rinv_pos _ p)) mu).
   - exact (Rinv_l_left _ (Rlt_neq _ p)).
-Defined.
+Qed.
 
 (** * 4. The Dirac measure *)
 

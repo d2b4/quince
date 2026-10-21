@@ -73,7 +73,7 @@ Example iscompact_at {X : Type} `{Open X} (K : X -> HProp)
 
 Global Instance ishprop_iscompact `{Funext} {X : Type} `{Open X} (K : X -> HProp)
   : IsHProp (IsCompact K).
-Proof. unfold IsCompact. exact _. Defined.
+Proof. unfold IsCompact. exact _. Qed.
 
 (** A list of indices covering a subset covers each smaller one. *)
 

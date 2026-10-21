@@ -83,7 +83,7 @@ Definition SigUAlgebra (σ : Signature) : Type
   := {c : Carriers σ & {_ : forall u, Operation c u & forall s, IsHSet (c s)}}.
 
 Lemma issig_ualgebra (σ : Signature) : SigUAlgebra σ <~> UAlgebra σ.
-Proof. issig. Defined.
+Proof. issig. Defined. (* data: an equivalence, which path_ualgebra applies *)
 
 (** * 3. Paths of algebras *)
 
@@ -96,7 +96,7 @@ Proof.
   refine (transport_sigma p _ @ _).
   apply path_sigma_hprop.
   exact q.
-Defined.
+Defined. (* computes: path_ap_carriers_path_ualgebra unfolds it *)
 
 Lemma path_ap_carriers_path_ualgebra `{Funext} {σ : Signature} (A B : UAlgebra σ)
   (p : carriers A = carriers B)
@@ -108,7 +108,7 @@ Proof.
   unfold path_ualgebra, path_sigma_hprop, path_sigma_uncurried.
   cbn -[center].
   by destruct (center (ha = hb)).
-Defined.
+Qed.
 
 Lemma path_path_ualgebra_issig {σ : Signature} {A B : UAlgebra σ} (p q : A = B)
   (r : ap (issig_ualgebra σ)^-1 p = ap (issig_ualgebra σ)^-1 q)
@@ -116,7 +116,7 @@ Lemma path_path_ualgebra_issig {σ : Signature} {A B : UAlgebra σ} (p q : A = B
 Proof.
   set (e := equiv_ap (issig_ualgebra σ)^-1 A B).
   by apply (@equiv_inv _ _ (ap e) (isequiv_ap _ _)).
-Defined.
+Qed.
 
 Lemma path_path_ualgebra `{Funext} {σ : Signature} {A B : UAlgebra σ} (p q : A = B)
   (r : ap carriers p = ap carriers q)
@@ -127,4 +127,4 @@ Proof.
   - transitivity (ap carriers p); [by destruct p |].
     transitivity (ap carriers q); [exact r | by destruct q].
   - apply path_ishprop.
-Defined.
+Qed.

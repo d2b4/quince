@@ -116,7 +116,7 @@ Proof.
     refine (Trunc_functor (-1) _ (hasochoice (fun n => {w : sigma_tree C & tree_subset C w = U n})
                                     (fun n => _) t)).
     intros f. exact (tree_sup C (fun n => (f n).1); ap sup (path_forall _ _ (fun n => (f n).2))).
-Defined.
+Defined. (* computes: its measurability proofs are compared by conversion, as in the measurable_bot examples *)
 
 Example measurable_tree_bot `{Univalence} `{HasTrChoice 0 nat} {X : Type}
   (C : (X -> HProp) -> Type)

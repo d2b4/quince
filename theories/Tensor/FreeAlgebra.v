@@ -120,7 +120,7 @@ Section FreeAlgebra.
     - exact (Build_IsMonoid _ _ _ (Build_IsSemiGroup _ _ _ fa_mult_assoc) fa_mult_one_l fa_mult_one_r).
     - intros x y z. exact (modulehom_plus (fun y => x * y) y z).
     - intros x y z. exact (modulehom_plus (fun x => x * z) x y).
-  Defined.
+  Qed.
 
   (** [Defined], for the same reason: its ring is [isring_fa] only if
       it reduces. *)
@@ -129,7 +129,7 @@ Section FreeAlgebra.
     constructor; [exact _ | exact _ | |]; intros r x y.
     - exact (modulehom_scalar (fun x => x * y) r x)^.
     - exact (modulehom_scalar (fun y => x * y) r y)^.
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
 End FreeAlgebra.
 

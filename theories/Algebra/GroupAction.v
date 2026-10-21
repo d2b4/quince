@@ -76,12 +76,12 @@ Section Examples.
     - exact _.
     - exact monoid_unit_l.
     - intros g h x. exact (sg_assoc g h x)^.
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   (** Not an instance: with [action_set] it would send the search for
       [IsHSet X] round a loop. *)
   Definition isaction_trivial {X : Type} `{IsHSet X} : IsAction op e (fun (_ : A) (x : X) => x).
-  Proof. constructor; [exact _ | intro x; reflexivity | intros g h x; reflexivity]. Defined.
+  Proof. constructor; [exact _ | intro x; reflexivity | intros g h x; reflexivity]. Defined. (* data: its value is computed with *)
 
   Example action_equiv_trivial {X : Type} `{IsHSet X} (g : A) (x : X)
     : action_equiv (IsAction0 := isaction_trivial) (fun _ y => y) g x = x := idpath.
@@ -96,7 +96,7 @@ Section Examples.
     srapply Quotient_rec.
     - intro x. exact (cls (op g x)).
     - intros x y r. apply lcoset_path. refine (transport H _ r). group_paths op e inv.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example coset_act_class (g x : A) : coset_act g (cls x) = cls (op g x) := idpath.
 
@@ -106,7 +106,7 @@ Section Examples.
     - exact _.
     - srapply Quotient_ind_hprop. intro x. exact (ap cls (monoid_unit_l x)).
     - intros g h. srapply Quotient_ind_hprop. intro x. exact (ap cls (sg_assoc g h x)^).
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
 End Examples.
 
@@ -121,7 +121,7 @@ Example isequivariant_id {A X : Type} (act : A -> X -> X) : IsEquivariant act ac
 Lemma isequivariant_compose {A X Y Z : Type} {actX : A -> X -> X} {actY : A -> Y -> Y}
   {actZ : A -> Z -> Z} (f : X -> Y) (k : Y -> Z)
   : IsEquivariant actX actY f -> IsEquivariant actY actZ k -> IsEquivariant actX actZ (k o f).
-Proof. intros pf pk g x. exact (ap k (pf g x) @ pk g (f x)). Defined.
+Proof. intros pf pk g x. exact (ap k (pf g x) @ pk g (f x)). Qed.
 
 Example isequivariant_lcoset {A : Type} {op : A -> A -> A} {e : A} {inv : A -> A}
   `{!IsGroup op e inv} (H : A -> Type) `{!IsSubgroup op e inv H}

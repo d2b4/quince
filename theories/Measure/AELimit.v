@@ -62,7 +62,7 @@ Section AELimit.
     - apply le_zero_eq. refine (transitivity (emeasure_countable_subadditive mu U mU) _).
       rewrite (esum_eventually_zero _ 0 (fun n _ => ae_zero (a n))). exact (reflexivity _).
     - intros x nx n. exact (ae_holds (a n) x (fun u => nx (subset_sup_in U n x u))).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example ae_countable_null (P : nat -> X -> Type) (a : forall n, ae mu (P n))
     : ae_null (ae_countable P a) = sup (fun n => ae_null (a n)) := idpath.

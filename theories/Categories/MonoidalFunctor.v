@@ -108,7 +108,7 @@ Section Identity.
       reflexivity.
     - intro x. cbn. rewrite (rwhisker_id M), !id_left. reflexivity.
     - intro x. cbn. rewrite (lwhisker_id M), !id_left. reflexivity.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition identity_strong_monoidal : StrongMonoidal M M (functor_identity C)
     := Build_StrongMonoidal C C M M (functor_identity C) identity_lax_monoidal
@@ -176,7 +176,7 @@ Section Composite.
                   = fmor G (runitor N (F x))).
       { rewrite <- !(fmor_comp G). exact (ap (fmor G) (lax_runit LF x)). }
       rewrite e. exact (lax_runit LG (F x)).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example comp_lax_monoidal_tensor (x y : C)
     : lax_tensor comp_lax_monoidal x y

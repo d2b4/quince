@@ -42,7 +42,7 @@ Proof.
             (Build_IsIso D (F a) (F b) _ (fmor F (iso_inv (iso_is_iso s))) _ _)).
   - exact ((fmor_comp F _ _)^ @ ap (fmor F) (iso_sect (iso_is_iso s)) @ fmor_id F a).
   - exact ((fmor_comp F _ _)^ @ ap (fmor F) (iso_retr (iso_is_iso s)) @ fmor_id F b).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example functor_on_iso_mor {C D : PreCategory} (F : Functor C D) {a b : C} (s : Iso a b)
   : iso_mor (functor_on_iso F s) = fmor F s := idpath.
@@ -58,10 +58,10 @@ Definition fully_faithful {C D : PreCategory} (F : Functor C D) : Type
 
 Global Instance ishprop_fully_faithful `{Funext} {C D : PreCategory} (F : Functor C D)
   : IsHProp (fully_faithful F).
-Proof. unfold fully_faithful. exact _. Defined.
+Proof. unfold fully_faithful. exact _. Qed.
 
 Lemma identity_fully_faithful (C : PreCategory) : fully_faithful (functor_identity C).
-Proof. intros a b. exact (isequiv_idmap _). Defined.
+Proof. intros a b. exact (isequiv_idmap _). Defined. (* data: the inverse on morphisms, which catiso_id_adj_equivalence_ob (CategoryIso) reduces *)
 
 Section Inverse.
 
@@ -71,10 +71,10 @@ Section Inverse.
     := @equiv_inv _ _ (@fmor C D F a b) (FF a b) f.
 
   Lemma fmor_ff_inv {a b : C} (f : hom (F a) (F b)) : fmor F (ff_inv f) = f.
-  Proof. exact (@eisretr _ _ _ (FF a b) f). Defined.
+  Proof. exact (@eisretr _ _ _ (FF a b) f). Qed.
 
   Lemma ff_inv_fmor {a b : C} (f : hom a b) : ff_inv (fmor F f) = f.
-  Proof. exact (@eissect _ _ _ (FF a b) f). Defined.
+  Proof. exact (@eissect _ _ _ (FF a b) f). Qed.
 
   Lemma ff_inv_id (a : C) : ff_inv (cat_id (F a)) = cat_id a.
   Proof. exact (ap ff_inv (fmor_id F a)^ @ ff_inv_fmor _). Qed.
@@ -93,7 +93,7 @@ Section Inverse.
     refine (Build_Iso C a b (ff_inv s) (Build_IsIso C a b _ (ff_inv (iso_inv (iso_is_iso s))) _ _)).
     - exact ((ff_inv_comp _ _)^ @ ap ff_inv (iso_sect (iso_is_iso s)) @ ff_inv_id a).
     - exact ((ff_inv_comp _ _)^ @ ap ff_inv (iso_retr (iso_is_iso s)) @ ff_inv_id b).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example ff_reflect_iso_mor {a b : C} (s : Iso (F a) (F b))
     : iso_mor (ff_reflect_iso s) = ff_inv s := idpath.
@@ -114,7 +114,7 @@ Definition split_essentially_surjective {C D : PreCategory} (F : Functor C D) : 
 
 Lemma split_essentially_surjective_merely {C D : PreCategory} (F : Functor C D)
   : split_essentially_surjective F -> essentially_surjective F.
-Proof. intros h b. exact (tr (h b)). Defined.
+Proof. intros h b. exact (tr (h b)). Qed.
 
 Example identity_split_essentially_surjective (C : PreCategory)
   : split_essentially_surjective (functor_identity C)

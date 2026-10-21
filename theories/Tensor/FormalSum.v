@@ -67,7 +67,7 @@ Section FormalSum.
     - exact (fs_step_transport (app_assoc z u _)^ (app_assoc z u _)^ (fs_swap (z ++ u) x y v)).
     - exact (fs_step_transport (app_assoc z u _)^ (app_assoc z u _)^ (fs_merge (z ++ u) a b s v)).
     - exact (fs_step_transport (app_assoc z u _)^ (app_assoc z u v)^ (fs_drop (z ++ u) s v)).
-  Defined.
+  Qed.
 
   Lemma fs_step_app_r (z : formal_sum) {w w' : formal_sum} : fs_step w w' -> fs_step (w ++ z) (w' ++ z).
   Proof.
@@ -77,7 +77,7 @@ Section FormalSum.
     - exact (fs_step_transport (app_assoc u ((a, s) :: (b, s) :: v) z) (app_assoc u ((a + b, s) :: v) z)
                (fs_merge u a b s (v ++ z))).
     - exact (fs_step_transport (app_assoc u ((0, s) :: v) z) (app_assoc u v z) (fs_drop u s (v ++ z))).
-  Defined.
+  Qed.
 End FormalSum.
 
 Arguments formal_sum R S : clear implicits.

@@ -72,7 +72,7 @@ Proof.
               (fun y h1 h2 => Rlt_le_incl _ _ (snd (Rdist_lt_bounds _ _ _ (near y h1 h2)))) hT, _).
     change (INR (S n)) with (1 + INR n).
     transitivity (2 * e * h + (T - s)); [ring_paths |]. rewrite d. ring_paths.
-Defined.
+Qed.
 
 (** * 2. Continuous functions are integrable *)
 
@@ -135,4 +135,4 @@ Proof.
             0 0 0 (Rle_refl 0) (Rle_refl 0) _).
   - exact (Rlt_rewrite_l (Rdist_eq c)^ Rlt_0_1).
   - change (INR 0) with (0 : R). ring_paths.
-Defined.
+Qed.

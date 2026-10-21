@@ -113,7 +113,7 @@ Section Polynomial.
       rewrite !coeff_pscale. exact (sg_assoc (op := mult) _ _ _)^.
     - srapply Quotient_ind_hprop. intro p. apply pclass_path. intro n.
       rewrite coeff_pscale. exact (monoid_unit_l (op := mult) _).
-  Defined.
+  Qed.
 
   Lemma pcoeff_plus (P Q : poly) (n : nat) : pcoeff (P + Q) n = pcoeff P n + pcoeff Q n.
   Proof. revert P Q. srapply Quotient_ind2_hprop. intros p q. exact (coeff_padd p q n). Qed.

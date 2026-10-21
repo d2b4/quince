@@ -67,7 +67,7 @@ Section Paths.
   Context `{Funext} {X Y : Type} `{IsTopology X, IsTopology Y}.
 
   Global Instance ishprop_iscontinuous (f : X -> Y) : IsHProp (IsContinuous f).
-  Proof. unfold IsContinuous. exact _. Defined.
+  Proof. unfold IsContinuous. exact _. Qed.
 
   Definition issig_continuous_map
     : {f : X -> Y & IsContinuous f} <~> ContinuousMap X Y := ltac:(issig).
@@ -76,14 +76,14 @@ Section Paths.
   Proof.
     destruct f as [f cf], g as [g cg]; cbn. intro p. destruct p.
     apply ap. apply path_ishprop.
-  Defined.
+  Qed.
 
   Lemma path_continuous_map_pointwise (f g : ContinuousMap X Y)
     : (forall x, f x = g x) -> f = g.
-  Proof. intro h. exact (path_continuous_map f g (path_forall _ _ h)). Defined.
+  Proof. intro h. exact (path_continuous_map f g (path_forall _ _ h)). Qed.
 
   Global Instance ishset_continuous_map `{!IsHSet Y} : IsHSet (ContinuousMap X Y).
-  Proof. exact (istrunc_equiv_istrunc _ issig_continuous_map). Defined.
+  Proof. exact (istrunc_equiv_istrunc _ issig_continuous_map). Qed.
 
 End Paths.
 
@@ -116,7 +116,7 @@ Section Homeomorphisms.
     snapply (Build_Homeomorphism X Z _ _ (cmap_compose h k) (cmap_compose (homeo_inv k) (homeo_inv h))).
     - intro x. cbn. exact (ap (homeo_inv h) (homeo_inv_map k (h x)) @ homeo_inv_map h x).
     - intro z. cbn. exact (ap k (homeo_map_inv h (homeo_inv k z)) @ homeo_map_inv k z).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   (** A subset of [Y] whose preimage under [h] is open is open: it is
       the preimage of that preimage under the inverse. *)

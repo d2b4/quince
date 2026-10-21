@@ -160,7 +160,7 @@ Section Append.
     induction l1 as [|x l1 IH].
     - cbn. rewrite app_nil. exact (perm_refl l2).
     - exact (perm_trans (perm_skip x IH) (perm_cons_app x l2 l1)).
-  Defined.
+  Qed.
 
   Lemma perm_reverse (l : list A) : Permutation (reverse l) l.
   Proof.
@@ -168,7 +168,7 @@ Section Append.
     - exact perm_nil.
     - rewrite reverse_cons.
       exact (perm_trans (perm_app_comm (reverse l) [x]) (perm_skip x IH)).
-  Defined.
+  Qed.
 End Append.
 
 (** * 4. Folds by a commutative monoid; [list_sum], [list_prod] *)
@@ -221,21 +221,21 @@ Section Examples.
     constructor.
     - exact _.
     - intros x y z. exact (nat_add_assoc x y z).
-  Defined.
+  Defined. (* computes: the example below reduces through it by cbv *)
   #[local] Instance ismonoid_plus_nat_example : IsMonoid (A := nat) plus zero.
   Proof.
     constructor.
     - exact _.
     - exact nat_add_zero_l.
     - exact nat_add_zero_r.
-  Defined.
+  Defined. (* computes: the example below reduces through it by cbv *)
   #[local] Instance iscommutativemonoid_plus_nat_example
     : IsCommutativeMonoid (A := nat) plus zero.
   Proof.
     constructor.
     - exact _.
     - exact nat_add_comm.
-  Defined.
+  Defined. (* computes: the example below reduces through it by cbv *)
 
   (** The sum path computes to reflexivity (the instances are passed
       by hand so the two sums are convertible at elaboration time, and
@@ -243,5 +243,5 @@ Section Examples.
   Example perm_example_sum
     : @perm_list_sum nat plus_nat_example zero_nat_example _ _ _ perm_example
       = idpath.
-  Proof. cbv. reflexivity. Defined.
+  Proof. cbv. reflexivity. Qed.
 End Examples.

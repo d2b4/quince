@@ -50,7 +50,7 @@ Section Slice.
     := fun f g k s t => (cat_comp s.1 t.1; s.2 @ ap (cat_comp s.1) t.2 @ assoc _ _ _).
 
   Lemma path_slice_mor {f g : slice_ob} (s t : hom f g) : s.1 = t.1 -> s = t.
-  Proof. intro e. exact (path_sigma_hprop s t e). Defined.
+  Proof. intro e. exact (path_sigma_hprop s t e). Qed.
 
   #[local] Instance isprecategory_slice : IsPreCategory slice_ob.
   Proof.
@@ -59,7 +59,7 @@ Section Slice.
     - intros f g s. apply path_slice_mor. exact (id_left s.1).
     - intros f g s. apply path_slice_mor. exact (id_right s.1).
     - intros f g k l s t u. apply path_slice_mor. exact (assoc s.1 t.1 u.1).
-  Defined.
+  Qed.
 
   Definition slice : PreCategory := Build_PreCategory slice_ob _ _ _ _.
 
@@ -90,7 +90,7 @@ Section Slice.
     refine (Build_Iso slice f g (iso_mor h; p) (Build_IsIso slice f g _ (hi; q) _ _)).
     - apply path_slice_mor. exact (iso_sect (iso_is_iso h)).
     - apply path_slice_mor. exact (iso_retr (iso_is_iso h)).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition equiv_iso_slice (f g : slice)
     : Iso f g <~> {h : Iso f.1 g.1 & f.2 = cat_comp (iso_mor h) g.2}.
@@ -99,7 +99,7 @@ Section Slice.
               (fun hp => slice_iso_lift hp.1 hp.2) _ _).
     - intros [h p]. apply path_sigma_hprop. apply path_iso. reflexivity.
     - intro s. apply path_iso. reflexivity.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   (** * 4. Univalence *)
 
@@ -107,7 +107,7 @@ Section Slice.
   Proof.
     exact (contr_equiv' {b : C & a = b}
              (equiv_functor_sigma_id (fun b => Build_Equiv _ _ idtoiso (U a b)))).
-  Defined.
+  Qed.
 
   Lemma contr_slice_iso (U : IsUnivalent C) (f : slice) : Contr {g : slice & Iso f g}.
   Proof.
@@ -119,13 +119,13 @@ Section Slice.
     refine (contr_equiv' _ (equiv_contr_front f.1 (iso_id f.1) (contr_based_iso U f.1))^-1).
     exact (contr_equiv' {k : hom f.1 x & f.2 = k}
              (equiv_functor_sigma_id (fun k => equiv_concat_r (id_left k)^ f.2))).
-  Defined.
+  Qed.
 
   Theorem isunivalent_slice (U : IsUnivalent C) : IsUnivalent slice.
   Proof.
     intros f g. pose proof (contr_slice_iso U f).
     exact (isequiv_from_functor_sigma (fun g => f = g) (fun g => Iso f g) (fun g => idtoiso)
              (IsEquiv0 := isequiv_contr_contr _) g).
-  Defined.
+  Qed.
 
 End Slice.

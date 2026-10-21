@@ -71,7 +71,7 @@ Proof.
   - destruct i as [e | i].
     + destruct e. exact (nil; (l; idpath)).
     + destruct (IH i) as [l1 [l2 e]]. exact (y :: l1; (l2; ap (cons y) e)).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example inlist_split_head (x : nat) (l : list nat)
   : inlist_split x (x :: l) (inl idpath) = (nil; (l; idpath)) := idpath.
@@ -91,7 +91,7 @@ Section Middle.
     - exact (inr (equiv_inlist_app l1 l2 q (inl j))).
     - exact (inl e).
     - exact (inr (equiv_inlist_app l1 l2 q (inr j))).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Lemma length_mid : length (l1 ++ m :: l2) = S (length (l1 ++ l2)).
   Proof.

@@ -51,7 +51,7 @@ Proof.
   refine ((int_add_assoc _ _ _)^ @ _).
   refine (ap (fun u => _ + u) (ap (fun v => v + _) (int_nat_mul b m)^ @ int_add_neg_r _) @ _).
   exact (int_add_0_r _).
-Defined.
+Defined. (* data: its value is computed with *)
 
 (** Coefficients of [|x|] become coefficients of [x]. *)
 Lemma int_bezout_unsign (x y : Int) (a b g : Int)
@@ -70,7 +70,7 @@ Proof.
     exact (_; _; int_bezout_unsign x y a b _ p).
   - destruct (int_of_nat_bezout _ _ _ h) as [a [b p]].
     exact (_; _; int_bezout_unsign x y b a _ (int_add_comm _ _ @ p)).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example int_bezout_check : let w := int_bezout 12%int (- 18%int) in
   (w.1, w.2.1) = (35%int, 23%int) := idpath.
@@ -106,7 +106,7 @@ Definition int_coprime_expand (x y z : Int) (c : int_coprime x y)
 Proof.
   destruct (int_bezout x y) as [a [b e]].
   exact (a; b; (int_dist_r _ _ z)^ @ ap (fun g => g * z) (e @ c) @ int_mul_1_l z).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Theorem int_gauss (x y z : Int) (c : int_coprime x y) (p : multiples_of x (y * z))
   : multiples_of x z.

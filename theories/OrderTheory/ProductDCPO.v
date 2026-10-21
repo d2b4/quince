@@ -69,7 +69,7 @@ Section ProductDCPO.
     apply is_least_upperbound_pair.
     - exact (dcpo_lub_is_least_ub Dx).
     - exact (dcpo_lub_is_least_ub Dy).
-  Defined.
+  Defined. (* data: the least upper bounds, which the lub examples reduce *)
 
   Definition prod_dcpo : DCPO :=
     make_dcpo (X * Y) R _ antisymm_prod_rel _ is_dcpo_prod.

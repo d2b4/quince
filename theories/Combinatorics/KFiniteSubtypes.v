@@ -62,7 +62,7 @@ Proof.
   - pose proof (IH (fun k => P (inl k)) (fun k => h (inl k))) as g.
     pose proof (h (inr tt)) as p. strip_truncations.
     exact (tr (fun k => match k with inl k => g k | inr tt => p end)).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Definition finite_choice_merely {I : Type} `{Finite I} (P : I -> Type)
   (h : forall i, merely (P i)) : merely (forall i, P i).
@@ -71,7 +71,7 @@ Proof.
   pose proof (fin_choice _ (fun k => P (e^-1 k)) (fun k => h (e^-1 k))) as g.
   strip_truncations.
   exact (tr (fun i => eissect e i # g (e i))).
-Defined.
+Defined. (* data: its value is computed with *)
 
 (** * 3. Singletons and unions are K-finite *)
 
@@ -80,7 +80,7 @@ Proof.
   refine (Build_KFinStruct 1 (fun _ => (x; tr idpath)) (kfin_surj := _)).
   apply BuildIsSurjection. intros [y h].
   strip_truncations. exact (tr (inr tt; path_sub_carrier (A := sub_singleton x) (x; tr idpath) (y; tr h) h)).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Definition iskfinite_singleton {X : Type} (x : X)
   : IsKFinite (sub_carrier (sub_singleton x))
@@ -95,7 +95,7 @@ Global Instance issurj_indexed_carrier_to_union {X I : Type} (index : I -> X -> 
 Proof.
   apply BuildIsSurjection. intros [x h]. strip_truncations. destruct h as [i hi].
   refine (tr ((i; (x; hi)); _)). apply path_sub_carrier. reflexivity.
-Defined.
+Qed.
 
 Definition reindex_carrier_union {X I J : Type} (index : I -> X -> HProp) (g : J -> I)
   (s : sub_carrier (sup (fun j => index (g j)))) : sub_carrier (sup index)
@@ -110,7 +110,7 @@ Proof.
   pose proof (surj_hfiber g i) as t. strip_truncations. destruct t as [j p].
   refine (tr ((x; tr (j; transport (fun i => index i x) p^ hi)); _)).
   apply path_sub_carrier. reflexivity.
-Defined.
+Qed.
 
 (** The union of a family indexed by a K-structure. *)
 Definition kfin_union {X I : Type} (index : I -> X -> HProp) (g : KFinStruct I)
@@ -128,7 +128,7 @@ Proof.
   pose proof (finite_choice_merely _ index_finite) as h.
   pose proof (iskfinite_finite I) as g. strip_truncations.
   exact (tr (kfin_union index g h)).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Definition sum_carrier_to_binary_union {X : Type} (A B : X -> HProp)
   (s : sub_carrier A + sub_carrier B) : sub_carrier (join A B)
@@ -143,7 +143,7 @@ Proof.
   apply BuildIsSurjection. intros [x h]. strip_truncations. destruct h as [a | b].
   - refine (tr (inl (x; a); _)). apply path_sub_carrier. reflexivity.
   - refine (tr (inr (x; b); _)). apply path_sub_carrier. reflexivity.
-Defined.
+Qed.
 
 Definition kfin_binary_union {X : Type} (A B : X -> HProp)
   (fA : KFinStruct (sub_carrier A)) (fB : KFinStruct (sub_carrier B))

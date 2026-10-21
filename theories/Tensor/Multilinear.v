@@ -126,10 +126,10 @@ Section FinTwo.
   Context {R M N : Type} `{Plus M, Scalar R M} `{Plus N, Scalar R N}.
 
   Global Instance plus_fin2_family : forall i, Plus (fin2_family M N i).
-  Proof. intros [i | i]; exact _. Defined.
+  Proof. intros [i | i]; exact _. Defined. (* data: an instance whose fields are computed with *)
 
   Global Instance scalar_fin2_family : forall i, Scalar R (fin2_family M N i).
-  Proof. intros [i | i]; exact _. Defined.
+  Proof. intros [i | i]; exact _. Defined. (* data: an instance whose fields are computed with *)
 
   Context {P : Type} `{Plus P, Scalar R P} (f : M -> N -> P).
 

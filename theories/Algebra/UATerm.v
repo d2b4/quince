@@ -67,7 +67,7 @@ Proof.
   refine (tops (σ := pointed_magma_signature) true _). intros [i | i].
   - exact (tvar (σ := pointed_magma_signature) (C := fun _ => Unit) tt tt).
   - exact (tops (σ := pointed_magma_signature) false (Empty_ind _)).
-Defined.
+Qed.
 
 (** * 2. Extending relations to terms *)
 
@@ -120,7 +120,7 @@ Section ExtendRel.
 
   Global Instance symmetric_extend_rel `{!forall s, Symmetric (R s)} {s : ua_sort σ}
     : Symmetric (@extend_rel σ C R s).
-  Proof. intros S T. apply symmetric_extend_drel. Defined.
+  Proof. intros S T. apply symmetric_extend_drel. Qed.
 
   Lemma transitive_extend_drel `{!forall s, Transitive (R s)} {s1 s2 s3 : ua_sort σ}
     (S : Term C s1) (T : Term C s2) (U : Term C s3)
@@ -138,12 +138,12 @@ Section ExtendRel.
 
   Global Instance transitive_extend_rel `{!forall s, Transitive (R s)} {s : ua_sort σ}
     : Transitive (@extend_rel σ C R s).
-  Proof. intros S T U. apply transitive_extend_drel. Defined.
+  Proof. intros S T U. apply transitive_extend_drel. Qed.
 
   (** * 3. The extension of an equivalence relation *)
 
   Global Instance isequivrel_extend_rel `{Funext} `{!forall s, IsEquivRel (R s)} (s : ua_sort σ)
     : IsEquivRel (@extend_rel σ C R s).
-  Proof. constructor; exact _. Defined.
+  Proof. constructor; exact _. Qed.
 
 End ExtendRel.

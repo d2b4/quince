@@ -102,7 +102,7 @@ Section Complete.
         refine (Q_mid_lt_r _ _ p, fun x ex => _).
         refine (Trunc_rec _ (cut_located x q (Q_mid q r) (Q_mid_lt_l _ _ p))).
         intros [l | u]; [exact (Empty_rec (n (tr (x; (ex, l))))) | exact u].
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Theorem lub_cut_is_lub (E : Cut -> HProp) (hb : merely {m : Cut & is_upper_bound_cut E m})
     (hi : merely {x : Cut & E x}) : is_lub_cut E (lub_cut E hb hi).

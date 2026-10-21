@@ -105,7 +105,7 @@ Section UpcrossingInequality.
     assert (e : upc_U (S n) = fun x => upc_U n x + rind (upc_D n) x)
       by exact (path_forall _ _ (upc_U_succ n)).
     rewrite e. pose proof (integrable_rind mu (upc_D n) (upc_D_measurable mY n) (hfin _)). exact _.
-  Defined.
+  Qed.
 
   (** * 2. The upcrossing inequality *)
 

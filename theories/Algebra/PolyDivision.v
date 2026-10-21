@@ -115,13 +115,13 @@ Section PolyDivision.
       refine (Q + const (pcoeff F (d + n)) * npow var n; r; (_, h)).
       refine (_ @ ap (fun w => w + const (pcoeff F (d + n)) * (npow var n * G)) e @ _);
         unfold div_step; cring_paths.
-  Defined.
+  Qed.
 
   Theorem division (F : P) : Division F.
   Proof.
     refine (Trunc_rec _ (deg_bound F)). intros [n hn]. refine (division_bounded n F _).
     exact (transport (deg_lt F) (nat_add_comm n d) (deg_lt_mono F n d hn)).
-  Defined.
+  Qed.
 
   Definition pdiv (F : P) : P := (division F).1.
 
@@ -140,4 +140,4 @@ Example division_by_one `{Funext} {R : Type} `{IsCommutativeRing R} (F : poly (R
 Proof.
   refine (F; (0 : poly); (_, _)); [| intro k; reflexivity].
   exact ((monoid_unit_r (op := mult) F)^ @ (monoid_unit_r (op := plus) _)^).
-Defined.
+Qed.

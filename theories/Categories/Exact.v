@@ -59,7 +59,7 @@ Section Exact.
               cover_isepi := cover_isepi C ; cover_comm := _ |}.
     refine (ap (cat_comp _) (ker_beta K f (exact_zero E))^ @ assoc _ _ _ @ _).
     exact (ap (fun w => cat_comp w _) (cover_comm C) @ assoc' _ _ _ @ ap (cat_comp _) (ker_beta K b p)).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example exact_cover_epi (E : IsExact) {d : A} (b : hom d y) (p : cat_comp b g = zero_arrow Z d z)
     : cover_epi (exact_cover E b p) = pb_pr2 A (ker_in K f (exact_zero E)) (ker_in K b p) := idpath.
@@ -74,7 +74,7 @@ Section Exact.
     apply (ismonic_ker_arrow _ _ K).
     refine (assoc' _ _ _ @ ap (cat_comp _) (ker_beta K f p) @ cover_comm C @ _).
     exact (ap (fun w => cat_comp w _) (id_right _))^.
-  Defined.
+  Qed.
 
 End Exact.
 
@@ -116,7 +116,7 @@ Section Ends.
   Proof.
     refine {| exact_zero := ker_comp _ ; exact_epi := _ |}.
     rewrite ker_in_arrow. exact (isepi_id _).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example exact_kernel_zero {z : A} (g : hom y z) : exact_zero (exact_kernel g) = ker_comp _
     := idpath.

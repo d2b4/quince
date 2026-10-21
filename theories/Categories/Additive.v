@@ -101,7 +101,7 @@ Proof.
   - exact h21.
   - exact h12.
   - exact hs.
-Defined.
+Defined. (* data: its value is computed with *)
 
 Definition opposite_additive (A : Additive) : Additive
   := {| ad_pre := opposite_preadditive A ; ad_zero := opposite_zero (ad_zero A) ;
@@ -116,6 +116,6 @@ Proof.
             ad_sum := fun a b => @Build_DirectSum unit_preadditive (pa_add unit_preadditive)
                                    (pa_zero unit_preadditive) a b (tt : unit_precategory) tt tt tt tt _ |}.
   constructor; reflexivity.
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example unit_additive_sum : ds_ob (ad_sum unit_additive tt tt) = (tt : unit_precategory) := idpath.

@@ -57,7 +57,7 @@ Section LinearSystem.
       + left. refine (ne, _). intros [j | []] q.
         * exact (z j (leq_zero_l _)).
         * elim (lt_irrefl _ q).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Section LastColumn.
 
@@ -144,7 +144,7 @@ Section LinearSystem.
         apply path_forall; intro i.
         change (matrix_apply (matrix_init U) v i + U i (inr tt) * 0 = c i).
         rewrite (ap10 e i), ring_mult_0_r. exact (monoid_unit_r (op := plus) _).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Lemma pivoted_unsolvable {m n : nat} (U : matrix (R := F) m n) (p : nat) `{!IsPivoted U p}
     (c : fvec (R := F) m) (i : Fin m) (q : (p <= fin_to_nat i)%nat) (r : c i <> 0)
@@ -160,7 +160,7 @@ Section LinearSystem.
     destruct (search_nonzero c p) as [[i [q r]] | z].
     - right. exact (pivoted_unsolvable U p c i q r).
     - left. exact (pivoted_solvable U p c z).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   (** * 3. Deciding a linear system *)
 
@@ -171,7 +171,7 @@ Section LinearSystem.
     destruct (pivoted_solutions_dec (matrix_mult E A) p (matrix_apply E b)) as [s | ns].
     - left. exact ((equiv_solutions_mult E E' e A b)^-1 s).
     - right. intro s. exact (ns (equiv_solutions_mult E E' e A b s)).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
 End LinearSystem.
 

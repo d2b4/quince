@@ -64,7 +64,7 @@ Section ZeroKernel.
     - intros w h p. pose (q := m w h _ (p @ (zero_arrow_comp_l Z f)^)).
       apply (Build_Contr _ (zero_to Z w; q^)). intros [h' r].
       apply path_sigma_hprop. exact (zero_to_unique Z _ _).
-  Defined.
+  Qed.
 
   Definition zero_kernel (m : IsMonic f) : Kernel Z f
     := {| ker_ob := zero_ob Z ; ker_arrow := zero_from Z a ; ker_is := iskernel_zero_monic m |}.
@@ -78,7 +78,7 @@ Section ZeroKernel.
     - intros w h p. pose (q := e w h _ (p @ (zero_arrow_comp_r Z f)^)).
       apply (Build_Contr _ (zero_from Z w; q^)). intros [h' r].
       apply path_sigma_hprop. exact (zero_from_unique Z _ _).
-  Defined.
+  Qed.
 
   Definition zero_cokernel (e : IsEpi f) : Cokernel Z f
     := {| coker_ob := zero_ob Z ; coker_arrow := zero_to Z b ; coker_is := iscokernel_zero_epi e |}.

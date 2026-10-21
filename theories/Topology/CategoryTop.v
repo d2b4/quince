@@ -58,7 +58,7 @@ Section Top.
     - intros X Y f. exact (path_continuous_map _ f idpath).
     - intros X Y f. exact (path_continuous_map _ f idpath).
     - intros X Y Z W f g h. exact (path_continuous_map _ _ idpath).
-  Defined.
+  Qed.
 
   Definition top_precategory : PreCategory := Build_PreCategory SetSpace _ _ _ _.
 
@@ -76,14 +76,14 @@ Section Top.
     - intros X Y f. exact (cmap f).
     - intro X. reflexivity.
     - intros X Y Z f g. reflexivity.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example forget_top_fmor (X Y : SetSpace) (f : ContinuousMap X Y) (x : X)
     : @fmor _ _ forget_top X Y f x = f x := idpath.
 
   Lemma forget_top_faithful {X Y : top_precategory} (f g : hom X Y)
     : fmor forget_top f = fmor forget_top g -> f = g.
-  Proof. exact (path_continuous_map f g). Defined.
+  Proof. exact (path_continuous_map f g). Qed.
 
   (** * 4. Isomorphisms are homeomorphisms *)
 
@@ -98,7 +98,7 @@ Section Top.
               (Build_IsIso top_precategory X Y _ (homeo_inv h) _ _)).
     - exact (path_continuous_map_pointwise (cmap_compose h (homeo_inv h)) (cmap_id X) (homeo_inv_map h)).
     - exact (path_continuous_map_pointwise (cmap_compose (homeo_inv h) h) (cmap_id Y) (homeo_map_inv h)).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Lemma path_homeomorphism {X Y : top_precategory} (h k : Homeomorphism X Y)
     : homeo_map h = homeo_map k -> h = k.
@@ -108,14 +108,14 @@ Section Top.
     { apply path_continuous_map_pointwise. intro y.
       exact ((ap g (r' y))^ @ s (g' y)). }
     destruct q. apply ap011; apply path_ishprop.
-  Defined.
+  Qed.
 
   Theorem equiv_iso_homeo (X Y : top_precategory) : Iso X Y <~> Homeomorphism X Y.
   Proof.
     refine (equiv_adjointify homeo_of_iso iso_of_homeo _ _).
     - intro h. apply path_homeomorphism. reflexivity.
     - intro s. apply path_iso. reflexivity.
-  Defined.
+  Defined. (* data: an equivalence, which equiv_path_homeo_idpath (TopUnivalent) reduces *)
 
   Example homeo_of_iso_id (X : top_precategory) (x : X)
     : homeo_of_iso (iso_id X) x = x := idpath.

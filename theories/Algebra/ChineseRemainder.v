@@ -130,7 +130,7 @@ Section Isomorphism.
     - apply BuildIsSurjection. intro b. pose proof (@center _ (issurj_crt_map c b)) as d.
       strip_truncations. destruct d as [a r]. exact (tr (qr_class IJ a; r)).
     - apply isembedding_isinj_hset. exact _.
-  Defined.
+  Qed.
 
   Definition crt_equiv `{Univalence} (c : ideal_coprime I J)
     : qr_carrier IJ <~> prod (qr_carrier I) (qr_carrier J)

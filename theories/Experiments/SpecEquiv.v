@@ -33,7 +33,7 @@ Definition forwardA (s : SpecA) (x : R) : R :=
   specA_weight s * x + specA_bias s.
 
 Example forwardA_example : forwardA (mkSpecA 1 0) 0 = 1 * 0 + 0.
-Proof. reflexivity. Defined.
+Proof. reflexivity. Qed.
 
 (** The same layer stored as a scale and an offset. *)
 Record SpecB := mkSpecB {
@@ -45,7 +45,7 @@ Definition forwardB (s : SpecB) (x : R) : R :=
   specB_scale s * x + specB_offset s.
 
 Example forwardB_example : forwardB (mkSpecB 1 0) 0 = 1 * 0 + 0.
-Proof. reflexivity. Defined.
+Proof. reflexivity. Qed.
 
 (** * The equivalence, and the forward maps along it *)
 
@@ -56,16 +56,16 @@ Definition B_to_A (s : SpecB) : SpecA :=
   mkSpecA (specB_scale s) (specB_offset s).
 
 Example A_to_B_example : A_to_B (mkSpecA 1 0) = mkSpecB 1 0.
-Proof. reflexivity. Defined.
+Proof. reflexivity. Qed.
 
 Example B_to_A_example : B_to_A (mkSpecB 1 0) = mkSpecA 1 0.
-Proof. reflexivity. Defined.
+Proof. reflexivity. Qed.
 
 Lemma A_to_B_to_A : forall s, B_to_A (A_to_B s) = s.
-Proof. intros [w b]. reflexivity. Defined.
+Proof. intros [w b]. reflexivity. Qed.
 
 Lemma B_to_A_to_B : forall s, A_to_B (B_to_A s) = s.
-Proof. intros [sc so]. reflexivity. Defined.
+Proof. intros [sc so]. reflexivity. Qed.
 
 Definition specAB_equiv : SpecA <~> SpecB.
 Proof.
@@ -74,7 +74,7 @@ Proof.
   - exact B_to_A.
   - exact B_to_A_to_B.
   - exact A_to_B_to_A.
-Defined.
+Defined. (* data: its value is computed with *)
 
 (** The commuting triangles: the equivalence carries one forward map
     to the other. *)
@@ -106,7 +106,7 @@ Definition composeA (s1 s2 : SpecA) : SpecA :=
 
 Example composeA_example :
   composeA (mkSpecA 1 0) (mkSpecA 1 0) = mkSpecA (1 * 1) (1 * 0 + 0).
-Proof. reflexivity. Defined.
+Proof. reflexivity. Qed.
 
 Lemma composeA_correct : forall s1 s2 x,
   forwardA (composeA s1 s2) x = forwardA s2 (forwardA s1 x).
@@ -162,7 +162,7 @@ Proof.
   - funext s x.
     rewrite transport_arrow_toconst, transport_path_universe_V_uncurried.
     exact (forwardA_B_to_A s x).
-Defined.
+Qed.
 
 Definition transfer (P : Layer -> Type) : P layerA -> P layerB :=
   transport P layerAB_path.

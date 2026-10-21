@@ -98,7 +98,7 @@ Section Derivative.
     constructor.
     - intros u v. apply path_forall; intro i. change (0 = 0 + 0 :> R). ring_paths.
     - intros r v. apply path_forall; intro i. change (0 = r * 0 :> R). ring_paths.
-  Defined.
+  Qed.
 
   Theorem deriv_const {n m : nat} (c : fvec (R := R) m) (x : fvec (R := R) n)
     : HasDerivativeAt (fun _ => c) x (fun _ => 0).
@@ -130,7 +130,7 @@ Section Derivative.
     - intros r v. rewrite (modulehom_scalar L), (modulehom_scalar L').
       apply path_forall; intro i.
       change (r * L v i + r * L' v i = r * (L v i + L' v i) :> R). ring_paths.
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   Global Instance ismodulehom_scalar_map {n m : nat} (c : R)
     (L : fvec (R := R) n -> fvec (R := R) m) `{!IsModuleHom (R := R) L}
@@ -143,7 +143,7 @@ Section Derivative.
     - intros r v. rewrite (modulehom_scalar L).
       apply path_forall; intro i.
       change (c * (r * L v i) = r * (c * L v i) :> R). ring_paths.
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   Theorem deriv_plus {n m : nat} (f g : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
     (L L' : fvec n -> fvec m) (hf : HasDerivativeAt f x L) (hg : HasDerivativeAt g x L')

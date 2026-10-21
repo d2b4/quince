@@ -90,7 +90,7 @@ Section Martingale.
   Proof.
     constructor; [| exact _].
     intros n. exact (measurable_real_opp (H1 := F n) (IsMeasurableMap0 := process_adapted n) (Y n)).
-  Defined.
+  Qed.
 
   Class IsSubMartingale (Y : nat -> X -> R) := {
     submartingale_process :: IsProcess Y ;
@@ -112,34 +112,34 @@ Section Martingale.
     : IsSubMartingale Y.
   Proof.
     constructor; [exact _ |]. intros n A a. rewrite (martingale_step n A a). exact (Rle_refl _).
-  Defined.
+  Qed.
 
   Global Instance issupermartingale_martingale (Y : nat -> X -> R) `{!IsMartingale Y}
     : IsSuperMartingale Y.
   Proof.
     constructor; [exact _ |]. intros n A a. rewrite (martingale_step n A a). exact (Rle_refl _).
-  Defined.
+  Qed.
 
   Theorem ismartingale_sub_super (Y : nat -> X -> R) `{!IsSubMartingale Y}
     `{!IsSuperMartingale Y} : IsMartingale Y.
   Proof.
     constructor; [exact _ |]. intros n A a.
     exact (Rle_antisym _ _ (supermartingale_step n A a) (submartingale_step n A a)).
-  Defined.
+  Qed.
 
   Global Instance issupermartingale_neg (Y : nat -> X -> R) `{!IsSubMartingale Y}
     : IsSuperMartingale (fun n x => - Y n x).
   Proof.
     constructor; [exact _ |]. intros n A a. rewrite !sint_neg.
     pose proof (submartingale_step n A a). linarith.
-  Defined.
+  Qed.
 
   Global Instance issubmartingale_neg (Y : nat -> X -> R) `{!IsSuperMartingale Y}
     : IsSubMartingale (fun n x => - Y n x).
   Proof.
     constructor; [exact _ |]. intros n A a. rewrite !sint_neg.
     pose proof (supermartingale_step n A a). linarith.
-  Defined.
+  Qed.
 
   (** * 2. Several steps, and the expectations *)
 

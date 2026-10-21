@@ -30,13 +30,13 @@ Global Instance reflexive_eqrel_closure {V : Type} (R : Relation V)
   : Reflexive (eqrel_closure R).
 Proof.
   intro x. exact (tr (gnil x)).
-Defined.
+Qed.
 
 Global Instance symmetric_eqrel_closure {V : Type} (R : Relation V)
   : Symmetric (eqrel_closure R).
 Proof.
   intros x y. apply Trunc_functor. apply greverse_in_closure.
-Defined.
+Qed.
 
 Global Instance transitive_eqrel_closure {V : Type} (R : Relation V)
   : Transitive (eqrel_closure R).
@@ -44,13 +44,13 @@ Proof.
   intros x y z p q.
   strip_truncations.
   exact (tr (gconcat p q)).
-Defined.
+Qed.
 
 Global Instance isequivrel_eqrel_closure {V : Type} (R : Relation V)
   : IsEquivRel (eqrel_closure R).
 Proof.
   constructor; exact _.
-Defined.
+Qed.
 
 (** * Universal property: minimality *)
 
@@ -69,4 +69,4 @@ Proof.
     destruct r as [r|r].
     + exact (Hsub u v r).
     + exact (symmetry _ _ (Hsub v u r)).
-Defined.
+Qed.

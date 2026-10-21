@@ -67,7 +67,7 @@ Definition isideal_comm {A : Type} `{IsCommutativeRing A} (I : A -> Type) `{!IsL
 Proof.
   refine (Build_IsIdeal _ _ _ _ _ I _ (leftideal_mult I) _).
   intros x r p. exact (transport I (cring_mult_comm r x) (leftideal_mult I r x p)).
-Defined.
+Qed.
 
 Section Ideals.
 
@@ -83,7 +83,7 @@ Section Ideals.
     refine (Build_IsIdeal _ _ _ _ _ _ issubgroup_trivial _ _).
     - intros r x p. exact (ap (mult r) p @ ring_mult_0_r r).
     - intros x r p. exact (ap (fun w => w * r) p @ ring_mult_0_l r).
-  Defined.
+  Qed.
 
   Global Instance isideal_whole : IsIdeal (fun _ : A => Unit)
     := Build_IsIdeal _ _ _ _ _ _ issubgroup_whole (fun _ _ _ => tt) (fun _ _ _ => tt).
@@ -94,7 +94,7 @@ Section Ideals.
     refine (Build_IsIdeal _ _ _ _ _ _ (issubgroup_intersection I J) _ _).
     - intros r x [p q]. exact (ideal_mult_l I r x p, ideal_mult_l J r x q).
     - intros x r [p q]. exact (ideal_mult_r I x r p, ideal_mult_r J x r q).
-  Defined.
+  Qed.
 
   Definition ideal_sum (I J : A -> Type) (x : A) : Type
     := merely {i : A & {j : A & prod (prod (I i) (J j)) (i + j = x)}}.
@@ -118,7 +118,7 @@ Section Ideals.
     - intros x r px. strip_truncations. destruct px as [i [j [[pi pj] p]]].
       exact (tr (i * r; j * r; (ideal_mult_r I i r pi, ideal_mult_r J j r pj,
                                  (ring_distr_r i j r)^ @ ap (fun w => w * r) p))).
-  Defined.
+  Qed.
 
   (** * 3. Kernels and preimages *)
 
@@ -132,7 +132,7 @@ Section Ideals.
       exact (ringhom_mult f r x @ ap (mult (f r)) p @ ring_mult_0_r _).
     - intros x r p. unfold kernel in *.
       exact (ringhom_mult f x r @ ap (fun w => w * f r) p @ ring_mult_0_l _).
-  Defined.
+  Qed.
 
   Global Instance isideal_preimage (J : B -> Type) `{!IsIdeal J} : IsIdeal (fun x => J (f x)).
   Proof.
@@ -140,7 +140,7 @@ Section Ideals.
               (issubgroup_preimage (e := 0) (inv := neg) (eB := 0) (invB := neg) f J) _ _).
     - intros r x p. exact (transport J (ringhom_mult f r x)^ (ideal_mult_l J _ _ p)).
     - intros x r p. exact (transport J (ringhom_mult f x r)^ (ideal_mult_r J _ _ p)).
-  Defined.
+  Qed.
 
 End Ideals.
 
@@ -153,7 +153,7 @@ Proof.
   refine (tr (r * k; _ @ ap (mult r) p)). change (n * (r * k) = r * (n * k)).
   refine (sg_assoc (op := mult) _ _ _ @ _ @ (sg_assoc (op := mult) _ _ _)^).
   exact (ap (fun w => w * k) (cring_mult_comm n r)).
-Defined.
+Defined. (* data: an instance whose fields are computed with *)
 
 Global Instance isideal_multiples (n : Int) : IsIdeal (A := Int) (multiples n)
   := isideal_comm (multiples n).

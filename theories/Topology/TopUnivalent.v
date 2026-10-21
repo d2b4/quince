@@ -43,7 +43,7 @@ Section Univalent.
     destruct p; cbn in q; destruct q.
     destruct (path_ishprop t t'), (path_ishprop s s').
     exists idpath. intro x. reflexivity.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Lemma transport_open_path_universe {A B : Type} (e : A <~> B) (O : Open A)
     : transport Open (path_universe e) O = fun V => O (fun a => V (e a)).
@@ -63,7 +63,7 @@ Section Univalent.
       + intro oV. exact (homeo_open_preimage h V oV).
       + exact (cmap_continuous h V).
     - intro x. exact (w.2 x @ transport_path_universe _ x).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Lemma idtoiso_top_apply {X Y : top_precategory} (r : X = Y) (x : X)
     : cmap (iso_mor (idtoiso (C := top_precategory) r)) x = transport (fun Z : SetSpace => space_carrier Z) r x.
@@ -91,7 +91,7 @@ Section Univalent.
       intros [Y s]. apply (path_sigma' _ idpath).
       exact (idtoiso_path_of_homeo (homeo_of_iso s)
                @ path_iso (iso_of_homeo (homeo_of_iso s)) s idpath).
-  Defined.
+  Defined. (* data: the equivalence of paths and homeomorphisms, which the examples reduce *)
 
   (** Paths between topological spaces on sets are homeomorphisms. *)
   Definition equiv_path_homeo (X Y : top_precategory) : (X = Y) <~> Homeomorphism X Y

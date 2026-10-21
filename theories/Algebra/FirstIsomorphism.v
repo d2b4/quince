@@ -70,7 +70,7 @@ Section FirstIsomorphism.
       pose proof (@center (merely (hfiber f b)) (surj b)) as h. strip_truncations.
       exact (tr (cls h.1; h.2)).
     - apply isembedding_isinj_hset. exact _.
-  Defined.
+  Qed.
 
   (** * 3. The theorem onto the image *)
 
@@ -99,7 +99,7 @@ Section FirstIsomorphism.
     - apply isembedding_isinj_hset. intros q q' p.
       apply (injective first_iso_map).
       exact ((first_iso_image_pr1 q)^ @ ap pr1 p @ first_iso_image_pr1 q').
-  Defined.
+  Qed.
 
   Definition first_isomorphism_equiv : Q <~> I := Build_Equiv _ _ first_iso_image first_isomorphism.
 

@@ -63,7 +63,7 @@ Section QuotientModule.
     intros m m' p. apply qglue. unfold qrel, coset in *.
     refine (transport P _ (submodule_scalar P r _ p)).
     exact (scalar_plus_r r _ _ @ ap (fun w => w + _) (scalar_neg_r r m)).
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   Example qm_scalar_class (r : R) (m : M) : scalar r (qm_class m) = qm_class (scalar r m) := idpath.
 
@@ -76,7 +76,7 @@ Section QuotientModule.
     - intro r. srapply Quotient_ind2_hprop. intros m n. exact (ap qm_class (scalar_plus_r r m n)).
     - intros r s. srapply Quotient_ind_hprop. intro m. exact (ap qm_class (scalar_mult r s m)).
     - srapply Quotient_ind_hprop. intro m. exact (ap qm_class (scalar_one m)).
-  Defined.
+  Qed.
 
   (** * 2. The projection and the universal property *)
 
@@ -102,7 +102,7 @@ Section QuotientModule.
     constructor.
     - srapply Quotient_ind2_hprop. exact (modulehom_plus f).
     - intro r. srapply Quotient_ind_hprop. exact (modulehom_scalar f r).
-  Defined.
+  Qed.
 
   Theorem qm_rec_unique (g : qm_carrier -> N) (h : forall m, g (qm_class m) = f m)
     : forall q, g q = qm_rec q.
@@ -139,7 +139,7 @@ Section FirstIsomorphism.
     - apply BuildIsSurjection. intro n. pose proof (@center _ (surj n)) as c.
       strip_truncations. destruct c as [m p]. exact (tr (qm_class K m; p)).
     - apply isembedding_isinj_hset. exact _.
-  Defined.
+  Qed.
 
   Definition module_first_iso_equiv `{Funext} (surj : IsSurjection f) : qm_carrier K <~> N
     := Build_Equiv _ _ module_first_iso_map (module_first_isomorphism surj).

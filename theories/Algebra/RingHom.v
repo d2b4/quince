@@ -79,7 +79,7 @@ Proof.
   - intros x y. exact (ap g (ringhom_plus f x y) @ ringhom_plus g _ _).
   - intros x y. exact (ap g (ringhom_mult f x y) @ ringhom_mult g _ _).
   - exact (ap g (ringhom_one f) @ ringhom_one g).
-Defined.
+Qed.
 
 Definition isringhom_inverse {A B : Type} `{Plus A, Mult A, One A} `{Plus B, Mult B, One B}
   (f : A -> B) `{!IsRingHom f} `{!IsEquiv f} : IsRingHom f^-1.
@@ -90,7 +90,7 @@ Proof.
   - intros x y. apply (equiv_inj f).
     refine (eisretr f _ @ _ @ (ringhom_mult f _ _)^). exact (ap011 mult (eisretr f x)^ (eisretr f y)^).
   - apply (equiv_inj f). exact (eisretr f _ @ (ringhom_one f)^).
-Defined.
+Qed.
 
 Example isringhom_id_int : IsRingHom (A := Int) idmap := _.
 

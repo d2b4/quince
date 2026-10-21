@@ -58,13 +58,13 @@ Section ThirdIsomorphism.
     intro u. refine (fin_quotient_ind_hprop _ (fun i => Ψ (ua_dom u i)) _ _). intro a.
     refine (ap (third_map _) (qa_op_beta A Ψ u a) @ _).
     exact (qa_op_beta A Φ u a)^.
-  Defined.
+  Qed.
 
   Global Instance issurj_third_map (s : ua_sort σ) : IsSurjection (third_map s).
   Proof.
     apply BuildIsSurjection. refine (Quotient_ind_hprop (Φ s) _ _). intro x.
     exact (tr (qa_class Ψ s x; idpath)).
-  Defined.
+  Qed.
 
   (** * 2. The congruence on the finer quotient *)
 
@@ -81,7 +81,7 @@ Section ThirdIsomorphism.
     split.
     - exact (related_quotient_paths (Φ s) x y).
     - exact qglue.
-  Defined.
+  Qed.
 
   (** * 3. The third isomorphism theorem *)
 
@@ -93,6 +93,6 @@ Section ThirdIsomorphism.
     : third_iso_map s (qa_class cong_quotient s (qa_class Ψ s x)) = qa_class Φ s x := idpath.
 
   Theorem third_isomorphism : IsUAIso third_iso_map.
-  Proof. exact (first_isomorphism_surj third_map _). Defined.
+  Proof. exact (first_isomorphism_surj third_map _). Qed.
 
 End ThirdIsomorphism.

@@ -161,7 +161,7 @@ End Laws.
 Definition measurable_discrete (X : Type) : Measurable X := fun _ => Unit.
 
 Definition issigmaalgebra_discrete (X : Type) : @IsSigmaAlgebra X (measurable_discrete X).
-Proof. snapply Build_IsSigmaAlgebra; intros; exact _ || exact tt. Defined.
+Proof. snapply Build_IsSigmaAlgebra; intros; exact _ || exact tt. Defined. (* computes: its measurability proofs are compared by conversion, as in the measurable_bot examples *)
 
 Definition discrete_mspace (X : Type) : MeasurableSpace
   := Build_MeasurableSpace X (measurable_discrete X) (issigmaalgebra_discrete X).

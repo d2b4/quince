@@ -181,7 +181,7 @@ Proof.
   - intros c. exact (tr (polyfun_const c)).
   - intros f g hf hg. strip_truncations. exact (tr (polyfun_plus _ _ hf hg)).
   - intros f g hf hg. strip_truncations. exact (tr (polyfun_mult _ _ hf hg)).
-Defined.
+Defined. (* data: an instance whose fields are computed with *)
 
 Example separates_points_polyfun : separates_points (fun f => Build_HProp (merely (IsPolyFun f)))
   := fun x y ne => tr (idmap; (tr polyfun_id, ne)).

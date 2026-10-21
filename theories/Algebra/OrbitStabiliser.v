@@ -50,13 +50,13 @@ Section OrbitStabiliser.
   Proof.
     intros x y r. strip_truncations. destruct r as [g p].
     exact (tr (inv g; ap (act (inv g)) p^ @ action_inv_l act g x)).
-  Defined.
+  Qed.
 
   Global Instance transitive_orbit : Transitive orbit.
   Proof.
     intros x y z r r'. strip_truncations. destruct r as [g p], r' as [h q].
     exact (tr (op h g; action_op act h g x @ ap (act h) p @ q)).
-  Defined.
+  Qed.
 
   Example orbit_act (g : A) (x : X) : orbit x (act g x) := tr (g; idpath).
 
@@ -69,7 +69,7 @@ Section OrbitStabiliser.
     srefine (Build_IsSubgroup A op e inv (stabiliser x) _ (action_unit act x) _ _).
     - intros g h pg ph. exact (action_op act g h x @ ap (act g) ph @ pg).
     - intros g pg. exact (ap (act (inv g)) pg^ @ action_inv_l act g x).
-  Defined.
+  Qed.
 
   Example stabiliser_unit (x : X) : stabiliser x e := action_unit act x.
 
@@ -90,7 +90,7 @@ Section OrbitStabiliser.
     - intros g h r. apply path_sigma_hprop. cbn. change (act (op (inv g) h) x = x) in r.
       refine (ap (act g) r^ @ (action_op act _ _ x)^ @ _). apply (ap (fun w => act w x)).
       group_paths op e inv.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example orbit_map_class (g : A) : (orbit_map (cls g)).1 = act g x := idpath.
 
@@ -102,7 +102,7 @@ Section OrbitStabiliser.
     - apply isembedding_isinj_hset. hnf. srapply Quotient_ind2_hprop.
       intros g h p. apply lcoset_path. change (act (op (inv g) h) x = x).
       exact (action_op act _ _ x @ ap (act (inv g)) (ap pr1 p)^ @ action_inv_l act g x).
-  Defined.
+  Qed.
 
   Definition orbit_stabiliser_equiv `{Funext} : C <~> orbit_carrier
     := Build_Equiv _ _ orbit_map orbit_stabiliser.

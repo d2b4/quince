@@ -121,7 +121,7 @@ Section StoppingTimes.
       + intros x _. exact tt.
     - refine (measurable_complement_of (H := F n) ⊤ _ (measurable_top (H := F n)) _).
       intros x. split; [intros l' _; exact (l l') | intros nt; destruct (nt tt)].
-  Defined.
+  Qed.
 
   Global Instance isstoppingtime_min (sigma tau : X -> nat) `{!IsStoppingTime F sigma}
     `{!IsStoppingTime F tau} : IsStoppingTime F (fun x => nat_min (sigma x) (tau x)).
@@ -137,6 +137,6 @@ Section StoppingTimes.
         exact (tr (inl l)).
       + apply gt_iff_not_leq in st. change (nat_min (sigma x) (tau x) <= n)%nat in l.
         rewrite (nat_min_r (leq_succ_l st)) in l. exact (tr (inr l)).
-  Defined.
+  Qed.
 
 End StoppingTimes.

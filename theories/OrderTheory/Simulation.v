@@ -50,7 +50,7 @@ Proof.
   constructor.
   - intros a a' r. exact r.
   - intros a b r. apply tr. exists b. exact (r, idpath).
-Defined.
+Defined. (* data: a simulation carries its witnesses, which simulation_hom reduces *)
 
 Global Instance issimulation_compose {A B C : Type} `{Lt A} `{Lt B} `{Lt C}
   (g : B -> C) (f : A -> B) `{!IsSimulation g} `{!IsSimulation f}
@@ -64,7 +64,7 @@ Proof.
     apply tr. exists a'. split.
     + exact ra.
     + exact (ap g ea @ eb).
-Defined.
+Defined. (* data: a simulation carries its witnesses, which simulation_hom reduces *)
 
 Global Instance ishprop_issimulation `{Funext} {A B : Type} `{IsOrdinal A}
   `{IsOrdinal B} (f : A -> B) : IsHProp (IsSimulation f).
@@ -98,7 +98,7 @@ Section Ordinals.
         - intros a' r. apply IHa. exact (transitivity r c'a).
         - exact ec. }
       destruct e'. exact c'a.
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   (** Between ordinals the minimality witness is unique, so it exists
       without truncation. *)
@@ -110,7 +110,7 @@ Section Ordinals.
       apply path_sigma_hprop; cbn.
       apply (injective f). exact (e1 @ e2^). }
     exact (Trunc_rec idmap (simulation_minimal f r)).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   (** Any two simulations agree. *)
   Lemma path_simulation `{Funext} (f g : A -> B)
@@ -138,7 +138,7 @@ Proof.
   - intros a b r. apply tr. exists (f.1^-1 b). split.
     + apply (f.2 _ _). rewrite eisretr. exact r.
     + apply eisretr.
-Defined.
+Defined. (* data: a simulation carries its witnesses, which simulation_hom reduces *)
 
 Global Instance ishprop_orderiso `{Funext} {A B : Type} `{IsOrdinal A}
   `{IsOrdinal B} : IsHProp (OrderIso A B).
@@ -182,7 +182,7 @@ Proof.
       by exact (transitivity (simulation_hom f ab) (simulation_hom f bc)).
     refine (Trunc_rec _ (simulation_minimal f ac)). intros [a' [a'c e]].
     destruct (injective f _ _ e). exact a'c.
-Defined.
+Qed.
 
 (** Any type equivalent to an ordinal is an ordinal, with the relation
     transported along the equivalence; no resizing, the relation lands
@@ -203,7 +203,7 @@ Proof.
       + apply eisretr. }
   exact (@isordinal_simulation A B (lt_equiv g) _ _ hs
            (fun a a' => ordinal_mere (g a) (g a')) g inj sim).
-Defined.
+Qed.
 
 (** The identity simulation computes on the ordinal [nat]. *)
 Section Examples.

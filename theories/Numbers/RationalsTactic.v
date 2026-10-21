@@ -44,23 +44,23 @@ Proof.
   unfold Qeq. destruct (dec (x = x)) as [_ | n].
   - exact Logic.I.
   - exact (Empty_rec (n idpath)).
-Defined.
+Qed.
 
 Lemma paths_Qeq (x y : Q) : x = y -> Qeq x y.
-Proof. intros []. apply Qeq_refl. Defined.
+Proof. intros []. apply Qeq_refl. Qed.
 
 Definition Qeq_paths (x y : Q) : Qeq x y -> x = y.
 Proof.
   unfold Qeq. destruct (dec (x = y)) as [p | n].
   - exact (fun _ => p).
   - exact (fun f => match f with end).
-Defined.
+Qed.
 
 Lemma Qeq_sym (x y : Q) : Qeq x y -> Qeq y x.
-Proof. intro H. apply paths_Qeq. exact (Qeq_paths _ _ H)^. Defined.
+Proof. intro H. apply paths_Qeq. exact (Qeq_paths _ _ H)^. Qed.
 
 Lemma Qeq_trans (x y z : Q) : Qeq x y -> Qeq y z -> Qeq x z.
-Proof. intros H1 H2. apply paths_Qeq. exact (Qeq_paths _ _ H1 @ Qeq_paths _ _ H2). Defined.
+Proof. intros H1 H2. apply paths_Qeq. exact (Qeq_paths _ _ H1 @ Qeq_paths _ _ H2). Qed.
 
 (** * 2. Setoid and morphism instances *)
 
@@ -71,19 +71,19 @@ Proof. intros H1 H2. apply paths_Qeq. exact (Qeq_paths _ _ H1 @ Qeq_paths _ _ H2
 Proof.
   intros ?? Hx ?? Hy. apply paths_Qeq.
   exact (ap011 plus (Qeq_paths _ _ Hx) (Qeq_paths _ _ Hy)).
-Defined.
+Qed.
 
 #[export] Instance Qmult_Proper : Proper (Qeq ==> Qeq ==> Qeq) mult.
 Proof.
   intros ?? Hx ?? Hy. apply paths_Qeq.
   exact (ap011 mult (Qeq_paths _ _ Hx) (Qeq_paths _ _ Hy)).
-Defined.
+Qed.
 
 #[export] Instance Qneg_Proper : Proper (Qeq ==> Qeq) neg.
-Proof. intros ?? H. apply paths_Qeq. exact (ap neg (Qeq_paths _ _ H)). Defined.
+Proof. intros ?? H. apply paths_Qeq. exact (ap neg (Qeq_paths _ _ H)). Qed.
 
 #[export] Instance Qinv_Proper : Proper (Qeq ==> Qeq) inv.
-Proof. intros ?? H. apply paths_Qeq. exact (ap inv (Qeq_paths _ _ H)). Defined.
+Proof. intros ?? H. apply paths_Qeq. exact (ap inv (Qeq_paths _ _ H)). Qed.
 
 (** * 3. Ring and field registration; [q_ring], [q_field] *)
 
@@ -99,7 +99,7 @@ Proof.
   - exact (Q_distr_r _ _ _).
   - reflexivity.
   - exact (Q_plus_neg_r _).
-Defined.
+Qed.
 
 Add Ring Q_ring : Q_ring_theory.
 
@@ -112,7 +112,7 @@ Proof.
   - intros x y. apply Qeq_refl.
   - intros x H. apply paths_Qeq. refine (Q_mult_comm _ _ @ Q_mult_inv x _).
     intro p. exact (match H (paths_Qeq _ _ p) with end).
-Defined.
+Qed.
 
 Add Field Q_field : Q_field_theory.
 

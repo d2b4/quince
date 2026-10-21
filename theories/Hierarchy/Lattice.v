@@ -65,12 +65,12 @@ Section AbsorbConstructor.
   Lemma meet_idem_of_absorb (x : A) : x ⊓ x = x.
   Proof.
     exact (ap (meet x) (jabsorb x x)^ @ mabsorb x (x ⊓ x)).
-  Defined.
+  Defined. (* computes: islattice_bool_computes reduces through it *)
 
   Lemma join_idem_of_absorb (x : A) : x ⊔ x = x.
   Proof.
     exact (ap (join x) (mabsorb x x)^ @ jabsorb x (x ⊔ x)).
-  Defined.
+  Defined. (* computes: as meet_idem_of_absorb, for join *)
 
   Definition islattice_of_absorb : IsLattice A :=
     {| lattice_meet_semilattice :=
@@ -149,7 +149,7 @@ Global Instance islattice_bool : IsLattice Bool.
 Proof.
   apply islattice_of_absorb;
     repeat (let b := fresh "b" in intro b; destruct b); reflexivity.
-Defined.
+Defined. (* computes: islattice_bool_computes reduces through it *)
 
 Example islattice_bool_computes : meet_idem (A := Bool) true = idpath
   := idpath.

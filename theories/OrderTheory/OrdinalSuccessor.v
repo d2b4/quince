@@ -47,7 +47,7 @@ Section Successor.
     constructor. intros [b|[]] r.
     - exact (IH b r).
     - destruct r.
-  Defined.
+  Qed.
 
   Global Instance isordinal_succ : IsOrdinal (A + Unit).
   Proof.
@@ -73,7 +73,7 @@ Section Successor.
       + destruct r.
       + destruct r.
       + destruct r.
-  Defined.
+  Qed.
 End Successor.
 
 Definition successor (A : Ordinal) : Ordinal

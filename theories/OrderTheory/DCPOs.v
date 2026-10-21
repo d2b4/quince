@@ -104,7 +104,7 @@ Section LubUnique.
     apply antisymm.
     - exact (lub_is_least Hx (lub_is_ub Hy)).
     - exact (lub_is_least Hy (lub_is_ub Hx)).
-  Defined.
+  Qed.
 
   (** In a partial order, the type of least upper bounds is a mere
       proposition. *)

@@ -51,7 +51,7 @@ Section Specialization.
     constructor.
     - intros x P HP Px. exact Px.
     - intros x y z p q P HP Px. exact (q P HP (p P HP Px)).
-  Defined.
+  Qed.
 
   Lemma le_specializes {x y : X} (p : x ⊑ y) : specializes x y.
   Proof.

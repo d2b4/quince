@@ -69,7 +69,7 @@ Proof.
   destruct (upper_sum_split f a b S c hS ac cb) as [S1 [S2 [[u1 u2] q]]].
   exists s1, S1, s2, S2. refine (((l1, u1), (l2, u2)), _).
   rewrite p, q. ring_paths.
-Defined.
+Qed.
 
 Lemma gap_part_l (x y z eps : R) : 0 ≤ y -> z = x + y -> z < eps -> x < eps.
 Proof. intros hy p hz. rewrite p in hz. linarith. Qed.

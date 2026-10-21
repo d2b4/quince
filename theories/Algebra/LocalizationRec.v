@@ -95,7 +95,7 @@ Section LocalizationRec.
       change (f (a * b) * u (s * t) (multiplicative_mult S s t ss st) = f a * u s ss * (f b * u t st)).
       rewrite inverse_mult, (ringhom_mult f). cring_paths.
     - exact (loc_rec_in one @ ringhom_one f).
-  Defined.
+  Qed.
 
   Example loc_rec_recip (s : A) (ss : S s) : loc_rec (loc_recip S s ss) = f 1 * u s ss := idpath.
 

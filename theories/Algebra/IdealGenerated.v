@@ -76,13 +76,13 @@ Section Generated.
       intros z c. destruct c as [a x s px].
       refine (transport (ideal_generated X) _ (generated_in _ _ (sandwich_in a x (s * r) px))).
       exact (sg_assoc (op := mult) _ _ _).
-  Defined.
+  Qed.
 
   Lemma ideal_generated_in (X : A -> Type) (x : A) : X x -> ideal_generated X x.
   Proof.
     intro px. refine (transport (ideal_generated X) _ (generated_in _ _ (sandwich_in 1 x 1 px))).
     exact (monoid_unit_r _ @ monoid_unit_l x).
-  Defined.
+  Qed.
 
   (** * 2. Its universal property *)
 
@@ -91,7 +91,7 @@ Section Generated.
   Proof.
     refine (generated_rec (sandwich X) I _ x). intros z c. destruct c as [r y s py].
     exact (ideal_mult_r I _ s (ideal_mult_l I r y (i y py))).
-  Defined.
+  Qed.
 
   (** * 3. Principal ideals *)
 
@@ -117,7 +117,7 @@ Section Principal.
       refine (tr (r - s; _)). rewrite <- p, <- q, ring_distr_r, ring_neg_mult_l. reflexivity.
     - intros r x px. strip_truncations. destruct px as [s p].
       exact (tr (r * s; (sg_assoc (op := mult) _ _ _)^ @ ap (mult r) p)).
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   Global Instance isideal_multiples_of (a : A) : IsIdeal (multiples_of a)
     := isideal_comm (multiples_of a).

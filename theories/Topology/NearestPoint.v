@@ -96,7 +96,7 @@ Section Nearest.
   Proof.
     apply hprop_allpath. intros [y h] [y' h'].
     refine (path_sigma_hprop (y; h) (y'; h') (nearest_unique C cC x y y' h h')).
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   (** * 3. The angle at a nearest point *)
   Lemma nearest_of_inner (C : V -> HProp) (x y : V) (cy : C y)

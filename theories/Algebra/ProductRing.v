@@ -51,7 +51,7 @@ Section ProductRing.
     - intros [a b]. exact (path_prod' (monoid_unit_r a) (monoid_unit_r b)).
     - intros [a b] [c d] [e f]. exact (path_prod' (ring_distr_l a c e) (ring_distr_l b d f)).
     - intros [a b] [c d] [e f]. exact (path_prod' (ring_distr_r a c e) (ring_distr_r b d f)).
-  Defined.
+  Qed.
 
   Definition product_ring : Ring := Build_Ring (prod A B) _ _ _ _ _ isring_prod.
 
@@ -77,7 +77,7 @@ Section ProductRing.
     - intros x y. exact (path_prod' (ringhom_plus f x y) (ringhom_plus g x y)).
     - intros x y. exact (path_prod' (ringhom_mult f x y) (ringhom_mult g x y)).
     - exact (path_prod' (ringhom_one f) (ringhom_one g)).
-  Defined.
+  Qed.
 
   Theorem ring_pair_unique (h : C -> prod A B) (p : forall x, fst (h x) = f x)
     (q : forall x, snd (h x) = g x) (x : C) : h x = ring_pair x.
@@ -90,4 +90,4 @@ Global Instance iscommutativering_prod {A B : Type} `{IsCommutativeRing A} `{IsC
 Proof.
   refine (Build_IsCommutativeRing _ _ _ _ _ _ isring_prod _).
   intros [a b] [c d]. exact (path_prod' (cring_mult_comm a c) (cring_mult_comm b d)).
-Defined.
+Qed.

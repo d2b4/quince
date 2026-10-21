@@ -85,7 +85,7 @@ Section Subalgebra.
   Definition sub_inc (s : ua_sort σ) : subalgebra s -> A s := pr1.
 
   Global Instance isuahom_sub_inc : IsUAHom sub_inc.
-  Proof. intros u a. reflexivity. Defined.
+  Proof. intros u a. reflexivity. Qed.
 
   Definition sub_inc_hom : UAHom subalgebra A := Build_UAHom sub_inc.
 
@@ -95,7 +95,7 @@ Section Subalgebra.
     - exact (fun x => (x; h s x)).
     - intro x. reflexivity.
     - intro x. by apply path_sigma_hprop.
-  Defined.
+  Qed.
 
 End Subalgebra.
 
@@ -116,7 +116,7 @@ Section Image.
     intros u b p. refine (Trunc_rec _ (fin_merely_choice _ _ p)). intro a.
     refine (tr (ops A u (fun i => (a i).1); oppreserving_hom f u _ @ _)).
     apply ap. funext i. exact (a i).2.
-  Defined.
+  Qed.
 
   Global Instance issubalgebrapredicate_in_image : IsSubalgebraPredicate B in_image
     := {| subalgebra_closed := closed_in_image |}.

@@ -62,7 +62,7 @@ Section QuotientRing.
     - intros x y y' r. apply qglue. unfold qrel, coset in *.
       refine (transport I _ (ideal_mult_l I x _ r)).
       exact (ring_distr_l x _ _ @ ap (fun w => w + _) (ring_neg_mult_r x y)).
-  Defined.
+  Defined. (* data: an instance whose fields are computed with *)
 
   Example qr_plus_class (x y : A) : qr_class x + qr_class y = qr_class (x + y) := idpath.
 
@@ -80,7 +80,7 @@ Section QuotientRing.
     - srapply Quotient_ind_hprop. intro x. exact (ap qr_class (monoid_unit_r (op := mult) x)).
     - srapply Quotient_ind3_hprop. intros x y z. exact (ap qr_class (ring_distr_l x y z)).
     - srapply Quotient_ind3_hprop. intros x y z. exact (ap qr_class (ring_distr_r x y z)).
-  Defined.
+  Qed.
 
   Definition quotient_ring : Ring := Build_Ring qr_carrier _ _ _ _ _ isring_qr.
 
@@ -112,7 +112,7 @@ Section QuotientRing.
     - srapply Quotient_ind2_hprop. exact (ringhom_plus f).
     - srapply Quotient_ind2_hprop. exact (ringhom_mult f).
     - exact (ringhom_one f).
-  Defined.
+  Qed.
 
   Theorem qr_rec_unique (g : qr_carrier -> B) (h : forall x, g (qr_class x) = f x)
     : forall q, g q = qr_rec q.
@@ -127,4 +127,4 @@ Global Instance iscommutativering_qr {A : Type} `{IsCommutativeRing A} (I : A ->
 Proof.
   refine (Build_IsCommutativeRing _ _ _ _ _ _ (isring_qr I) _).
   srapply Quotient_ind2_hprop. intros x y. exact (ap (qr_class I) (cring_mult_comm x y)).
-Defined.
+Qed.

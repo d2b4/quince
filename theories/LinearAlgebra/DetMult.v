@@ -49,7 +49,7 @@ Section DetMult.
     - exact (fun s => perm_op s (perm_inv t)).
     - intro s. apply path_perm. intro x. exact (ap s (eissect t x)).
     - intro s. apply path_perm. intro x. exact (ap s (eisretr t x)).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example equiv_perm_mult_r_apply {n : nat} (t s : perm (Fin n)) (x : Fin n)
     : equiv_perm_mult_r t s x = s (t x) := idpath.

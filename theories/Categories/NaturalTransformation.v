@@ -57,10 +57,10 @@ Section Paths.
     intro h.
     apply ((equiv_ap' (issig_nattrans F G)^-1 s t)^-1).
     apply path_sigma_hprop. exact (path_forall _ _ h).
-  Defined.
+  Qed.
 
   Global Instance ishset_nattrans : IsHSet (NatTrans F G).
-  Proof. exact (istrunc_equiv_istrunc _ (issig_nattrans F G)). Defined.
+  Proof. exact (istrunc_equiv_istrunc _ (issig_nattrans F G)). Qed.
 
 End Paths.
 
@@ -70,7 +70,7 @@ Definition nattrans_id {C D : PreCategory} (F : Functor C D) : NatTrans F F.
 Proof.
   srapply (Build_NatTrans C D F F (fun a => cat_id (F a))).
   intros a b f. exact (id_right _ @ (id_left _)^).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example nattrans_id_component {C D : PreCategory} (F : Functor C D) (a : C)
   : nattrans_id F a = cat_id (F a) := idpath.
@@ -85,7 +85,7 @@ Proof.
   refine (assoc' _ _ _ @ _).
   refine (ap (cat_comp (s a)) (nt_natural t f) @ _).
   exact (assoc _ _ _).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example nattrans_comp_component {C D : PreCategory} {F G H : Functor C D}
   (s : NatTrans F G) (t : NatTrans G H) (a : C)
@@ -99,7 +99,7 @@ Definition pre_whisker {B C D : PreCategory} (F : Functor B C) {G H : Functor C 
 Proof.
   srapply (Build_NatTrans B D (functor_compose F G) (functor_compose F H) (fun a => s (F a))).
   intros a b f. exact (nt_natural s (fmor F f)).
-Defined.
+Defined. (* data: its value is computed with *)
 
 (** [s] : F => G followed by [H]. *)
 Definition post_whisker {B C D : PreCategory} {F G : Functor B C}
@@ -109,7 +109,7 @@ Proof.
              (fun a => fmor H (s a))).
   intros a b f. cbn.
   exact ((fmor_comp H _ _)^ @ ap (fmor H) (nt_natural s f) @ fmor_comp H _ _).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example pre_whisker_component {B C D : PreCategory} (F : Functor B C) {G H : Functor C D}
   (s : NatTrans G H) (a : B)

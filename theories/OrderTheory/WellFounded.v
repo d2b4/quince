@@ -79,7 +79,7 @@ Section Induction.
   Proof.
     intros a. induction (well_founded a) as [a _ IH].
     exact (step a IH).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   (** The same, with the step told only about [R] and not about the
       accessibility proofs: well-founded recursion. *)
@@ -110,14 +110,14 @@ Section Irreflexive.
   Lemma accessible_irreflexive (a : A) (h : Accessible R a) : ~ R a a.
   Proof.
     induction h as [a _ IH]. intros r. exact (IH a r r).
-  Defined.
+  Qed.
 
   (** Two accessible elements are not below each other. *)
   Lemma accessible_asymmetric (a b : A) (h : Accessible R a)
     : R a b -> ~ R b a.
   Proof.
     revert b. induction h as [a _ IH]. intros b r s. exact (IH b s a s r).
-  Defined.
+  Qed.
 
   Global Instance irreflexive_iswellfounded `{!IsWellFounded R}
     : Irreflexive R
@@ -138,7 +138,7 @@ Proof.
   - exact mere.
   - exact _.
   - exact _.
-Defined.
+Defined. (* data: an instance whose fields are computed with *)
 
 (** * 4. Pullback and subrelations *)
 
@@ -156,7 +156,7 @@ Section Pullback.
     intros a' r. apply (IH (f a')).
     - destruct e. exact r.
     - reflexivity.
-  Defined.
+  Defined. (* computes: well-founded recursion, as triangle_four, reduces through accessibility *)
 
   Global Instance iswellfounded_pullback `{IsWellFounded B R}
     : IsWellFounded pullback_rel
@@ -170,7 +170,7 @@ Section Subrelation.
     : Accessible S a.
   Proof.
     induction h as [a _ IH]. constructor. intros b s. exact (IH b (incl b a s)).
-  Defined.
+  Defined. (* computes: well-founded recursion, as triangle_four, reduces through accessibility *)
 
   Definition iswellfounded_subrelation `{IsWellFounded A R}
     : IsWellFounded S
@@ -190,14 +190,14 @@ Section NatExample.
     induction l as [|k l IH].
     - exact idmap.
     - intros h. exact (IH (accessible_below h k (leq_refl (S k)))).
-  Defined.
+  Defined. (* computes: well-founded recursion, as triangle_four, reduces through accessibility *)
 
   Lemma accessible_nat (n : nat) : Accessible (A := nat) lt n.
   Proof.
     induction n as [|n IH].
     - constructor. intros m r. destruct (not_lt_zero_r m r).
     - constructor. intros m r. exact (accessible_leq (leq_pred' r) IH).
-  Defined.
+  Defined. (* computes: well-founded recursion, as triangle_four, reduces through accessibility *)
 
   Global Instance iswellfounded_lt_nat : IsWellFounded (A := nat) lt
     := accessible_nat.

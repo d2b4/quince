@@ -48,7 +48,7 @@ Section RanSets.
   Lemma path_ran_ob {x : C2} (s t : ran_ob x) : (forall c f, s.1 c f = t.1 c f) -> s = t.
   Proof.
     intro e. apply path_sigma_hprop. apply path_forall. intro c. apply path_forall. exact (e c).
-  Defined.
+  Qed.
 
   Definition ran_fmor {x x' : C2} (h : hom x x') (s : ran_ob x) : ran_ob x'
     := (fun c f => s.1 c (cat_comp h f);
@@ -64,7 +64,7 @@ Section RanSets.
       exact (ap (s.1 c) (id_left f)).
     - intros x x' x'' h h'. apply path_forall. intro s. apply path_ran_ob. intros c f.
       exact (ap (s.1 c) (assoc' h h' f)).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   (** * 2. The counit *)
 
@@ -74,7 +74,7 @@ Section RanSets.
                (fun c (s : ran_ob (P c)) => s.1 c (@cat_id C2 _ (cat_idm C2) (P c)))).
     intros c c' g. apply path_forall. intro s.
     exact (ap (s.1 c') (id_right _ @ (id_left _)^) @ (s.2 c c' g (cat_id _))^).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example ran_sets_counit_component (c : C1) (s : ran_ob (P c))
     : ran_sets_counit c s = s.1 c (cat_id (P c)) := idpath.
@@ -95,7 +95,7 @@ Section RanSets.
       snapply (Build_NatTrans C2 hset_precategory G ran_sets_functor ran_sets_factor_ob).
       intros x x' h. apply path_forall. intro y. apply path_ran_ob. intros c f.
       exact (ap (s c) (ap10 (fmor_comp G h f) y)^).
-    Defined.
+    Defined. (* data: its value is computed with *)
 
     Lemma ran_sets_factor_beta
       : cat_comp (A := functor_precategory C1 hset_precategory)
@@ -124,7 +124,7 @@ Section RanSets.
     snrefine (Build_Coreflection (precompose P hset_precategory) F ran_sets_functor ran_sets_counit _).
     intros G s. snrefine (Build_Contr _ (ran_sets_factor s; ran_sets_factor_beta s) _).
     intros [t e]. apply path_sigma_hprop. exact (ran_sets_factor_unique s t e)^.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example ran_sets_functor_ob (x : C2)
     : ran_functor P hset_precategory ran_sets x = ran_ob x := idpath.

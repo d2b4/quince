@@ -50,7 +50,7 @@ Proof.
     intros [i | []].
     + exact (leq_trans (h i) (leq_add_r N _)).
     + exact (leq_add_l _ N).
-Defined.
+Defined. (* data: the bound, which fin_nat_bound_two reduces *)
 
 Example fin_nat_bound_two : (fin_nat_bound 2 (fun i => match i with inl _ => 3%nat | inr _ => 5%nat end)).1
                             = 8%nat
@@ -93,7 +93,7 @@ Proof.
   - rewrite nat_add_succ_r in h. destruct (Rle_lt_dec (G (t + m)%nat) (G t)) as [l | l].
     + exists (t + m)%nat. split; [exact (leq_add_r t m) |]. exact (Rle_lt_trans _ _ _ l h).
     + exact (IH l).
-Defined.
+Qed.
 
 (** When [M] diverges and stays below [(1 + ε) G], and [G] rises only to a value above the next
     [M], there are arbitrarily late times with [M ≤ G]. *)

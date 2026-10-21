@@ -96,7 +96,7 @@ Proof.
     intros [k [Hi Hj]].
     apply tr.
     exact (k; (Hf _ _ Hi, Hf _ _ Hj)).
-Defined.
+Defined. (* data: its value is computed with *)
 
 (** * 4. Constant directed sets *)
 
@@ -108,7 +108,7 @@ Proof.
   split.
   - exact (tr tt).
   - intros _ _. apply tr. exact (tt; (reflexivity x, reflexivity x)).
-Defined.
+Defined. (* data: its value is computed with *)
 
 (** * 5. Chains indexed by the natural numbers *)
 
@@ -160,7 +160,7 @@ Section ProdRel.
     - intro a. exact (reflexivity _, reflexivity _).
     - intros a b c [p1 p2] [q1 q2].
       exact (transitivity p1 q1, transitivity p2 q2).
-  Defined.
+  Qed.
 
   Global Instance ishprop_prod_rel
       `{forall x y, IsHProp (RX x y)} `{forall x y, IsHProp (RY x y)}

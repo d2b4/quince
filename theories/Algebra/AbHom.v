@@ -57,7 +57,7 @@ Section Hom.
     refine (fun x => opB (f.1 x) (g.1 x); _). constructor. intros x y.
     rewrite (@grouphom_op _ _ _ _ f.1 f.2), (@grouphom_op _ _ _ _ g.1 g.2).
     exact (ab_interchange _ _ _ _).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition hom_zero : hom_carrier
     := (fun _ => eB; Build_IsGroupHom _ _ _ _ _ (fun _ _ => (monoid_unit_l eB)^)).
@@ -66,7 +66,7 @@ Section Hom.
   Proof.
     refine (fun x => invB (f.1 x); _). constructor. intros x y.
     rewrite (@grouphom_op _ _ _ _ f.1 f.2). exact (ab_inv_op _ _).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example hom_add_apply (f g : hom_carrier) (x : A) : (hom_add f g).1 x = opB (f.1 x) (g.1 x)
     := idpath.
@@ -93,7 +93,7 @@ Section Hom.
     - intro f. apply path_hom. intro x. exact (group_inv_l _).
     - intro f. apply path_hom. intro x. exact (group_inv_r _).
     - intros f g. apply path_hom. intro x. exact (abgroup_comm _ _).
-  Defined.
+  Qed.
 
   Definition ab_hom : AbGroup := Build_AbGroup hom_carrier hom_add hom_zero hom_neg isabgroup_hom.
 

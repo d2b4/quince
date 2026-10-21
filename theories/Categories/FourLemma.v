@@ -126,7 +126,7 @@ Section FourLemmaEpi.
       rewrite comp_add_r, comp_neg_r, s. fold X.
       rewrite group_inv_op, group_inv_inv, (abgroup_comm (cat_comp E y)), sg_assoc, group_inv_r.
       exact (monoid_unit_l _).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example four_lemma_cover_comm {d : A} (y : hom d b3)
     : cat_comp (cover_lift (four_lemma_cover y)) f3 = cat_comp (cover_epi (four_lemma_cover y)) y

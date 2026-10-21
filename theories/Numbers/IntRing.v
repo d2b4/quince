@@ -40,7 +40,7 @@ Proof.
   unfold Ieq. destruct (dec (x = x)) as [_ | n].
   - exact Logic.I.
   - exact (Empty_rec (n idpath)).
-Defined.
+Qed.
 
 Definition paths_Ieq {x y : Int} (p : x = y) : Ieq x y
   := match p with idpath => Ieq_refl x end.
@@ -50,7 +50,7 @@ Proof.
   unfold Ieq. destruct (dec (x = y)) as [p | n].
   - exact (fun _ => p).
   - exact (fun f => match f with end).
-Defined.
+Qed.
 
 (** * 2. Setoid and morphism instances *)
 
@@ -67,18 +67,18 @@ Definition Ieq_trans {x y z : Int} (e : Ieq x y) (e' : Ieq y z) : Ieq x z
 Proof.
   intros ? ? ex ? ? ey. apply paths_Ieq.
   exact (ap011 plus (Ieq_paths ex) (Ieq_paths ey)).
-Defined.
+Qed.
 
 #[export] Instance int_mult_Proper : Proper (Ieq ==> Ieq ==> Ieq) (mult (A := Int)).
 Proof.
   intros ? ? ex ? ? ey. apply paths_Ieq.
   exact (ap011 mult (Ieq_paths ex) (Ieq_paths ey)).
-Defined.
+Qed.
 
 #[export] Instance int_neg_Proper : Proper (Ieq ==> Ieq) (neg (A := Int)).
 Proof.
   intros ? ? e. apply paths_Ieq. exact (ap neg (Ieq_paths e)).
-Defined.
+Qed.
 
 (** * 3. Ring registration *)
 
@@ -95,7 +95,7 @@ Proof.
   - intros x y z. apply paths_Ieq. exact (int_dist_r x y z).
   - intros x y. apply Ieq_refl.
   - intro x. apply paths_Ieq. exact (int_add_neg_r x).
-Defined.
+Qed.
 
 Add Ring Int_ring : Int_ring_theory.
 

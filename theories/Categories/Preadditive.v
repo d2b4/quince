@@ -106,7 +106,7 @@ Proof.
   - intros a b. exact (@preadditive_abgroup C padd pzero pneg _ b a).
   - intros a b c f g h. exact (@comp_add_r C padd pzero pneg _ c b a g h f).
   - intros a b c f g h. exact (@comp_add_l C padd pzero pneg _ c b a h f g).
-Defined.
+Defined. (* data: an instance whose fields are computed with *)
 
 Definition opposite_preadditive (P : Preadditive) : Preadditive
   := {| pa_cat := opposite P ; pa_add := fun a b => pa_add P b a ;
@@ -119,7 +119,7 @@ Definition isabgroup_unit : IsAbGroup (fun _ _ : Unit => tt) tt (fun _ => tt).
 Proof.
   repeat constructor; try exact _; intros; repeat match goal with x : Unit |- _ => destruct x end;
     reflexivity.
-Defined.
+Defined. (* data: its value is computed with *)
 
 Definition unit_preadditive : Preadditive.
 Proof.
@@ -129,6 +129,6 @@ Proof.
   - intros a b. exact isabgroup_unit.
   - intros. reflexivity.
   - intros. reflexivity.
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example unit_preadditive_zero : pa_zero unit_preadditive tt tt = tt := idpath.

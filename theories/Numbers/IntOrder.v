@@ -219,7 +219,7 @@ Proof.
   - exact (inl (inl p)).
   - exact (inl (inr (int_eq_of_sub_zero x y e))).
   - right. exact (transport int_pos (int_sub_neg x y)^ n).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example int_trichotomy_computes : int_trichotomy 2 3 = inl (inl tt) := idpath.
 

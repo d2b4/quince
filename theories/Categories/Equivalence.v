@@ -121,7 +121,7 @@ Section FromEquivalence.
   Theorem ae_fully_faithful : fully_faithful F.
   Proof.
     intros a b. exact (isequiv_adjointify _ ae_fmor_inv fmor_ae_fmor_inv ae_fmor_inv_fmor).
-  Defined.
+  Defined. (* data: the inverse on morphisms, as identity_fully_faithful *)
 
   (** * 3. The functor of an equivalence is essentially surjective *)
 
@@ -129,7 +129,7 @@ Section FromEquivalence.
     := fun d => (G d; eps d).
 
   Corollary ae_essentially_surjective : essentially_surjective F.
-  Proof. exact (split_essentially_surjective_merely F ae_split_essentially_surjective). Defined.
+  Proof. exact (split_essentially_surjective_merely F ae_split_essentially_surjective). Qed.
 
 End FromEquivalence.
 

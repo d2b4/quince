@@ -44,7 +44,7 @@ Definition prime_factorization_list (n : nat) (h : (0 < n)%nat)
 Proof.
   destruct (prime_factorization n h) as [l e].
   exact (list_map nat_of_prime l; (for_all_prime_list l, e @ fold_prime_list_prod l)).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example prime_factorization_12
   : (prime_factorization_list 12 _).1 = (2 :: 2 :: 3 :: nil)%nat := idpath.

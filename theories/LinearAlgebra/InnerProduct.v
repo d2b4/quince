@@ -139,7 +139,7 @@ Proof.
   - intros r u v. exact (sg_assoc (op := mult) r u v)^.
   - exact square_nonneg.
   - exact square_zero.
-Defined.
+Qed.
 
 Example inner_cauchy_schwarz_self {F : Type} `{IsOrderedField F} (x y : F)
   : x * y * (x * y) ≤ x * x * (y * y)

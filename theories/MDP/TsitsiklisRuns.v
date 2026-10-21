@@ -142,7 +142,7 @@ Section Converge.
     - exact (cond_exp_pos_factor_sq (pmeasure P) (F t) (filtration_sigma t) (filtration_sub t)
                (fun z => / G t z) (inv_G_measurable t) (w t i) g hg (IsMeasurableMap0 := mw')).
     - exact (cond_exp_pos_factor_sq_le (pmeasure P) (fun z => / G t z) g (b t) hb K (hK t)).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Local Lemma hrec_runs (i : Fin n) (t : nat) (z : X)
     : ts_runs alpha beta w G i (S t) 0 z

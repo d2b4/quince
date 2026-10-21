@@ -48,7 +48,7 @@ Section Finite.
     refine (int_residue_unique n hn y _ (int_residue_lt n hn x) _)^.
     refine (transport (multiples_of N) _ (multiples_of_plus _ _ _ (int_residue_spec n hn x) r)).
     cring_paths.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition zmod_of_finnat (k : FinNat n) : zmod N := zmod_class N (int_of_nat k.1).
 
@@ -88,7 +88,7 @@ Section Finite.
   Proof.
     refine (transport (fun r => Decidable (ring_unit r)) (zmod_of_residue q) _).
     exact (decidable_iff (snd (zmod_unit_iff_coprime N _), fst (zmod_unit_iff_coprime N _)) _).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition zmod_units : Type := ring_units (A := zmod N).
 

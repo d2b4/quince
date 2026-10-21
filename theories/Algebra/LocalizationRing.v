@@ -56,7 +56,7 @@ Section LocalizationRing.
         (Build_IsMonoid _ _ _ (Build_IsSemiGroup _ _ _ _) _ _) _ _) _).
     1, 8: exact _.
     all: loc_law.
-  Defined.
+  Qed.
 
   Definition localization : Ring := Build_Ring L _ _ _ _ _ cring_ring.
 
@@ -74,7 +74,7 @@ Section LocalizationRing.
     - intros a b. refine (loc_path S _ _ _). cbn. cring_paths.
     - intros a b. refine (loc_path S _ _ _). cbn. cring_paths.
     - reflexivity.
-  Defined.
+  Qed.
 
   (** * 3. Inverting the subset *)
 

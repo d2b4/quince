@@ -44,14 +44,14 @@ Section TermPaths.
     := (idpath; idpath).
 
   Global Instance reflexive_term_path_rel (s : ua_sort σ) : Reflexive (@term_path_rel s).
-  Proof. by apply reflexive_extend_rel. Defined.
+  Proof. by apply reflexive_extend_rel. Qed.
 
   Lemma term_path_rel_path {s : ua_sort σ} {S T : Term C s} (p : S = T) : term_path_rel S T.
-  Proof. induction p. apply reflexive_term_path_rel. Defined.
+  Proof. induction p. apply reflexive_term_path_rel. Qed.
 
   Global Instance ishprop_term_path_rel (s : ua_sort σ) (S T : Term C s)
     : IsHProp (term_path_rel S T).
-  Proof. exact _. Defined.
+  Proof. exact _. Qed.
 
   Lemma dependent_path_extend_drel {s1 s2 : ua_sort σ} (S : Term C s1) (T : Term C s2)
     (e : extend_drel (fun s => paths) S T)
@@ -63,13 +63,13 @@ Section TermPaths.
     - induction p. exists idpath. cbn. apply ap. funext a.
       destruct (h a _ (d a) (e a)) as [p q].
       by induction (hset_path2 idpath p).
-  Defined.
+  Qed.
 
   Lemma path_term_path_rel {s : ua_sort σ} (S T : Term C s) (e : term_path_rel S T) : S = T.
   Proof.
     destruct (dependent_path_extend_drel S T e) as [p q].
     by induction (hset_path2 idpath p).
-  Defined.
+  Qed.
 
   Global Instance ishset_term (s : ua_sort σ) : IsHSet (Term C s).
   Proof.
@@ -77,7 +77,7 @@ Section TermPaths.
     - apply reflexive_term_path_rel.
     - exact _.
     - exact path_term_path_rel.
-  Defined.
+  Qed.
 
   Definition equiv_term_path_rel {s : ua_sort σ} (S T : Term C s) : term_path_rel S T <~> (S = T)
     := equiv_iff_hprop (path_term_path_rel S T) term_path_rel_path.

@@ -46,7 +46,7 @@ Section MonicEpi.
     := forall (z : C) (g h : hom b z), cat_comp f g = cat_comp f h -> g = h.
 
   Global Instance ishprop_ismonic `{Funext} {a b : C} (f : hom a b) : IsHProp (IsMonic f).
-  Proof. unfold IsMonic. exact _. Defined.
+  Proof. unfold IsMonic. exact _. Qed.
 
   (** * 2. Identities, composites, cancellation *)
 

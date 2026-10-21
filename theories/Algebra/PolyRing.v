@@ -121,7 +121,7 @@ Section PolyRing.
       rewrite !(poly_mult_comm p). exact (poly_mult_plus_r q r p).
     - srapply Quotient_ind3_hprop. exact poly_mult_plus_r.
     - srapply Quotient_ind2_hprop. exact poly_mult_comm.
-  Defined.
+  Qed.
 
   Definition poly_ring : Ring := Build_Ring P _ _ _ _ _ cring_ring.
 
@@ -135,7 +135,7 @@ Section PolyRing.
     - reflexivity.
     - intros a b. apply pclass_path. intros [| n]; [exact (monoid_unit_r _)^ | reflexivity].
     - reflexivity.
-  Defined.
+  Qed.
 
   Lemma const_mult (a : R) (Q : P) : const a * Q = scalar a Q.
   Proof.

@@ -87,7 +87,7 @@ Section FunctionOrder.
       + intros f g h p q x. exact (po_trans RY (p x) (q x)).
     - intros f g p q. apply path_strict_monotone_map. intro x.
       exact (po_antisymm RY (p x) (q x)).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition const_bottom_smm : StrictMonotoneMap RX RY :=
     Build_StrictMonotoneMap _ (const_bottom_is_strict_monotone RX RY).

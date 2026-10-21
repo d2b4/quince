@@ -49,7 +49,7 @@ Proof.
            (fun b => equiv_equiv_path (P a b) (K a b)))
          oE equiv_functor_forall_id (fun a => equiv_apD10 _ (P a) (K a))
          oE equiv_apD10 _ P K).
-Defined.
+Qed.
 
 Lemma contr_based_comp `{Funext} {O : Type} {K : O -> O -> Type}
   (c0 : forall x y z, K x y -> K y z -> K x z)
@@ -67,7 +67,7 @@ Proof.
               equiv_apD10 _ (c0 x y) (c x y)))
          oE equiv_functor_forall_id (fun x => equiv_apD10 _ (c0 x) (c x))
          oE equiv_apD10 _ c0 c).
-Defined.
+Qed.
 
 (** Contracting a based pair at the front of a nested sigma type. *)
 Definition equiv_contr_front {A : Type} {P : A -> Type} {Q : forall a, P a -> Type}
@@ -76,7 +76,7 @@ Definition equiv_contr_front {A : Type} {P : A -> Type} {Q : forall a, P a -> Ty
 Proof.
   refine (_ oE equiv_sigma_assoc' P Q).
   exact (@equiv_contr_sigma _ (fun ap => Q ap.1 ap.2) (Build_Contr _ (a0; p0) (fun x => path_contr _ x))).
-Defined.
+Defined. (* data: its value is computed with *)
 
 Section Total.
 
@@ -120,7 +120,7 @@ Section Total.
     refine (contr_equiv' _ (equiv_contr_front (@cat_compm C) (fun _ _ _ _ _ => idpath)
                               (contr_based_comp (@cat_compm C)))^-1).
     exact (contr_inhabited_hprop _ (cat_is_precategory C)).
-  Defined.
+  Qed.
 
 End Total.
 
@@ -150,7 +150,7 @@ Section Paths.
        oE equiv_ap' issig_univalent_category^-1 C D.
 
   Theorem equiv_univalent_path_catiso (C D : UnivalentCategory) : (C = D) <~> Catiso C D.
-  Proof. exact (equiv_path_catiso C D oE equiv_path_univalent C D). Defined.
+  Proof. exact (equiv_path_catiso C D oE equiv_path_univalent C D). Defined. (* data: an equivalence, which equiv_univalent_path_catiso_idpath reduces *)
 
   Example equiv_univalent_path_catiso_idpath (C : UnivalentCategory)
     : catiso_functor (equiv_univalent_path_catiso C C idpath) = functor_identity C := idpath.
@@ -160,12 +160,12 @@ Section Paths.
   Proof.
     exact ((equiv_univalent_path_catiso C D)^-1
              (adj_equivalence_catiso (uc_univalent C) (uc_univalent D) E)).
-  Defined.
+  Defined. (* computes: adj_equivalence_path_functor unfolds it to the inverse of an equivalence *)
 
   Lemma adj_equivalence_path_functor (C D : UnivalentCategory) {F : Functor C D}
     (E : AdjEquivalence F)
     : catiso_functor (equiv_univalent_path_catiso C D (adj_equivalence_path C D E)) = F.
-  Proof. exact (ap catiso_functor (eisretr (equiv_univalent_path_catiso C D) _)). Defined.
+  Proof. exact (ap catiso_functor (eisretr (equiv_univalent_path_catiso C D) _)). Qed.
 
   Definition path_adj_equivalence (C D : UnivalentCategory) (p : C = D)
     : {F : Functor C D & AdjEquivalence F}

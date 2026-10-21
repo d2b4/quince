@@ -46,7 +46,7 @@ Section Lagrange.
   Qed.
 
   Corollary divides_fcard_subgroup : (fcard (subgroup_carrier P) | fcard A).
-  Proof. exact (index (op := op) (e := e) (inv := inv) P; lagrange^). Defined.
+  Proof. exact (index (op := op) (e := e) (inv := inv) P; lagrange^). Qed.
 
 End Lagrange.
 

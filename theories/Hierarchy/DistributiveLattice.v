@@ -126,7 +126,7 @@ Proof.
   constructor.
   - exact _.
   - intros x y z; destruct x, y, z; reflexivity.
-Defined.
+Defined. (* data: an instance whose fields are computed with *)
 
 Example isdistributivelattice_bool_computes
   : meet_join_distr_l (A := Bool) true false true = idpath := idpath.

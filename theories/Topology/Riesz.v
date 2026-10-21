@@ -61,7 +61,7 @@ Section Unique.
     apply hprop_allpath. intros [z h] [z' h'].
     pose proof (ishset_metric (inner_dist ip)).
     refine (path_sigma_hprop (z; h) (z'; h') (inner_ext ip z z' (fun y => (h y)^ @ h' y))).
-  Defined.
+  Qed.
 
 End Unique.
 

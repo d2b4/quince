@@ -34,7 +34,7 @@ Proof.
   - right. intro e. exact (Rlt_irrefl x (transport (fun w => x < w) e^ l)).
   - left. exact e.
   - right. intro e. exact (Rlt_irrefl y (transport (fun w => y < w) e g)).
-Defined.
+Defined. (* data: its value is computed with *)
 
 (** [Req x y] is [True] or [False] by cases, so it is a proposition in
     Stdlib's sense that eliminates into paths without an axiom. Until
@@ -51,28 +51,28 @@ Proof.
   unfold Req. destruct (R_decidable_paths x x) as [_ | n].
   - exact Logic.I.
   - exact (Empty_rec (n idpath)).
-Defined.
+Qed.
 
 Lemma paths_Req (x y : R) : x = y -> Req x y.
-Proof. intros []. apply Req_refl. Defined.
+Proof. intros []. apply Req_refl. Qed.
 
 Definition Req_paths (x y : R) : Req x y -> x = y.
 Proof.
   unfold Req. destruct (R_decidable_paths x y) as [p | n].
   - exact (fun _ => p).
   - exact (fun f => match f with end).
-Defined.
+Qed.
 
 Lemma Req_sym : forall x y, Req x y -> Req y x.
 Proof.
   intros x y H. apply paths_Req. symmetry. exact (Req_paths _ _ H).
-Defined.
+Qed.
 
 Lemma Req_trans : forall x y z, Req x y -> Req y z -> Req x z.
 Proof.
   intros x y z H1 H2. apply paths_Req.
   exact (Req_paths _ _ H1 @ Req_paths _ _ H2).
-Defined.
+Qed.
 
 #[export] Instance Req_Equivalence : Equivalence Req :=
   Build_Equivalence _ Req_refl Req_sym Req_trans.
@@ -84,24 +84,24 @@ Proof.
   intros ?? Hx ?? Hy. apply paths_Req.
   exact (ap (fun w => w + _) (Req_paths _ _ Hx) @
          ap (fun w => _ + w) (Req_paths _ _ Hy)).
-Defined.
+Qed.
 
 #[export] Instance Rmult_Proper : Proper (Req ==> Req ==> Req) mult.
 Proof.
   intros ?? Hx ?? Hy. apply paths_Req.
   exact (ap (fun w => w * _) (Req_paths _ _ Hx) @
          ap (fun w => _ * w) (Req_paths _ _ Hy)).
-Defined.
+Qed.
 
 #[export] Instance Ropp_Proper : Proper (Req ==> Req) neg.
 Proof.
   intros ?? H. apply paths_Req. exact (ap neg (Req_paths _ _ H)).
-Defined.
+Qed.
 
 #[export] Instance Rinv_Proper : Proper (Req ==> Req) inv.
 Proof.
   intros ?? H. apply paths_Req. exact (ap inv (Req_paths _ _ H)).
-Defined.
+Qed.
 
 (** *** Derived lemmas *)
 
@@ -110,10 +110,10 @@ Proof.
   intros. exact (Rmult_comm _ z @ Rmult_plus_distr_l z x y @
                  ap (fun w => w + _) (Rmult_comm z x) @
                  ap (fun w => _ + w) (Rmult_comm z y)).
-Defined.
+Qed.
 
 Lemma Rinv_l_left : forall x : R, x <> 0 -> (/ x) * x = 1.
-Proof. intros x H. exact (Rmult_comm (/ x) x @ Rinv_l x H). Defined.
+Proof. intros x H. exact (Rmult_comm (/ x) x @ Rinv_l x H). Qed.
 
 (** *** Bridge HoTT Empty <-> Stdlib False *)
 
@@ -137,14 +137,14 @@ Proof.
   - intros x y z. apply paths_Req. exact (Rmult_plus_distr_r x y z).
   - intros x y. apply Req_refl.
   - intro x. apply paths_Req. exact (Rplus_opp_r x).
-Defined.
+Qed.
 
 Add Ring R_ring : R_ring_theory.
 
 (** *** Field registration *)
 
 Lemma Req_1_neq_0 : Logic.not (Req 1 0).
-Proof. intro H. exact (Empty_False (R1_neq_R0 (Req_paths _ _ H))). Defined.
+Proof. intro H. exact (Empty_False (R1_neq_R0 (Req_paths _ _ H))). Qed.
 
 Lemma R_field_theory :
   field_theory 0 1 plus mult (fun x y => plus x (neg y)) neg
@@ -156,7 +156,7 @@ Proof.
   - intros x y. apply Req_refl.
   - intros x H. apply paths_Req. apply Rinv_l_left.
     intro Hp. exact (False_Empty (H (paths_Req _ _ Hp))).
-Defined.
+Qed.
 
 Add Field R_field : R_field_theory.
 
@@ -177,4 +177,4 @@ Proof.
   intros x y Hlt Heq.
   pose proof (Req_paths _ _ Heq) as Hp.
   exact (Empty_False (Rlt_irrefl x (transport (Rlt x) Hp Hlt))).
-Defined.
+Qed.

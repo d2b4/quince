@@ -137,7 +137,7 @@ Section BackSubstitution.
     - exact (back_sub U).
     - exact (back_sub_spec U u d).
     - intro x. exact (back_sub_unique U u d x _ idpath)^.
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Theorem upper_triangular_inverse {n : nat} (U : matrix (R := F) n n)
     (u : is_upper_triangular U) (d : diagonal_nonzero U)

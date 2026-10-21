@@ -66,7 +66,7 @@ End Complement.
 Definition bool_complement (b : Bool) : complement b.
 Proof.
   exists (negb b). destruct b; split; reflexivity.
-Defined.
+Defined. (* data: its value is computed with *)
 
 Example bool_complement_true
   : complement_element (bool_complement true) = false := idpath.

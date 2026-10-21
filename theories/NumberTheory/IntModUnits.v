@@ -40,7 +40,7 @@ Section Units.
     apply (snd (zmod_path_iff n _ _)).
     refine (transport (multiples_of n) _ (multiples_of_neg n _ (multiples_of_mult_self_l n b))).
     rewrite <- e. cring_paths.
-  Defined.
+  Qed.
 
   Theorem zmod_unit_iff_coprime (x : Int)
     : ring_unit (zmod_class n x) <-> int_coprime x n.

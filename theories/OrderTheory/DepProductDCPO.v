@@ -44,7 +44,7 @@ Section DepProduct.
     constructor.
     - intros f i. reflexivity.
     - intros f g h p q i. exact (transitivity (p i) (q i)).
-  Defined.
+  Qed.
 
   Global Instance ishprop_depfun_rel (f g : forall i, D i)
     : IsHProp (depfun_rel f g).
@@ -83,7 +83,7 @@ Section DepProduct.
     intros J E HE.
     exists (pointwise_lub (Build_DirectedSet J E HE)).
     exact (is_lub_pointwise_lub (Build_DirectedSet J E HE)).
-  Defined.
+  Defined. (* data: the least upper bounds, which later proofs reduce *)
 
   Definition depfun_dcpo : DCPO :=
     make_dcpo (forall i, D i) depfun_rel _ antisymm_depfun_rel _ is_dcpo_depfun.

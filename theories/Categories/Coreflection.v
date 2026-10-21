@@ -72,7 +72,7 @@ Section Coreflections.
 
   Lemma coref_beta {c' : C} (f : hom (F c') d)
     : cat_comp (fmor F (coref_map f)) (coref_arrow R) = f.
-  Proof. exact (refl_beta coreflection_opposite f). Defined.
+  Proof. exact (refl_beta coreflection_opposite f). Qed.
 
   Lemma coref_unique {c' : C} (g : hom c' (coref_ob R)) (f : hom (F c') d)
     : cat_comp (fmor F g) (coref_arrow R) = f -> g = coref_map f.
@@ -138,7 +138,7 @@ Section FromCoreflections.
       refine (_ @ (coref_map_natural _ _ _)^). apply ap.
       refine (assoc _ _ _ @ _ @ assoc' _ _ _).
       exact (ap (fun w => cat_comp w h') (coref_beta (R d') (cat_comp (coref_arrow (R d)) h))^).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition coreflections_counit
     : NatTrans (functor_compose coreflections_functor F) (functor_identity D)
@@ -156,7 +156,7 @@ Section FromCoreflections.
     refine (coref_map_natural _ _ _ @ _ @ (coref_map_natural _ _ _)^). apply ap.
     refine (id_right _ @ (id_left _)^ @ _ @ assoc' _ _ _).
     exact (ap (fun w => cat_comp w _) (coref_beta (R (F c)) (cat_id (F c)))^).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Definition coreflections_adjunction : Adjunction F coreflections_functor.
   Proof.
@@ -167,7 +167,7 @@ Section FromCoreflections.
               = cat_id (coref_ob (R d))).
       refine (coref_map_natural _ _ _ @ _ @ coref_map_arrow (R d)). apply ap.
       exact (assoc _ _ _ @ ap (fun w => cat_comp w _) (coref_beta _ _) @ id_left _).
-  Defined.
+  Defined. (* data: its value is computed with *)
 
   Example coreflections_adjunction_counit (d : D)
     : adj_counit coreflections_adjunction d = coref_arrow (R d) := idpath.
