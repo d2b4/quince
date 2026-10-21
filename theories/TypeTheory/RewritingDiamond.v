@@ -102,7 +102,7 @@ Section Diamond.
       destruct e. exact (c; (inl idpath, reduces_trans pb q)).
     - destruct (IH d1 r1) as [d [s pd]].
       exact (d; (s, reduces_trans pb pd)).
-  Qed.
+  Defined. (* computes: the Example confluent_of_stronglyconfluent_step reduces through it *)
 
   Theorem semiconfluent_of_stronglyconfluent {R : Relation A} (h : IsStronglyConfluent R)
     : IsSemiConfluent R.
@@ -110,23 +110,34 @@ Section Diamond.
     intros a b c r p.
     destruct (strip_strongly_confluent h c a p b r) as [d [s pd]].
     exact (d; (pd, reduces_of_refl_step s)).
-  Qed.
+  Defined. (* computes: the Example confluent_of_stronglyconfluent_step reduces through it *)
 
   Corollary confluent_of_stronglyconfluent {R : Relation A} (h : IsStronglyConfluent R)
     : IsConfluent R.
-  Proof. exact (confluent_of_semiconfluent (semiconfluent_of_stronglyconfluent h)). Qed.
+  Proof. exact (confluent_of_semiconfluent (semiconfluent_of_stronglyconfluent h)).
+  Defined. (* computes: the Example confluent_of_stronglyconfluent_step reduces through it *)
 
   Corollary confluent_of_subcommutative {R : Relation A} (h : IsSubcommutative R)
     : IsConfluent R.
-  Proof. exact (confluent_of_stronglyconfluent (stronglyconfluent_of_subcommutative h)). Qed.
+  Proof. exact (confluent_of_stronglyconfluent (stronglyconfluent_of_subcommutative h)).
+  Defined. (* data: returns a common reduct *)
 
   Corollary confluent_of_diamond {R : Relation A} (h : IsDiamond R) : IsConfluent R.
-  Proof. exact (confluent_of_subcommutative (subcommutative_of_diamond h)). Qed.
+  Proof. exact (confluent_of_subcommutative (subcommutative_of_diamond h)).
+  Defined. (* data: returns a common reduct *)
+
+  (** The common reduct computes: against [a → b] and the empty
+      reduction of [a], strong confluence joins at [b]. *)
+  Example confluent_of_stronglyconfluent_step {R : Relation A} (h : IsStronglyConfluent R)
+    (a b : A) (r : R a b)
+    : confluent_of_stronglyconfluent h a b a (reduces_step r) (reduces_refl R a)
+      = (b; (reduces_refl R b, reduces_step r))
+    := idpath.
 
   (** Confluence is the diamond property of the reduction. *)
   Theorem confluent_iff_diamond_reduces (R : Relation A)
     : IsConfluent R <-> IsDiamond (reduces R).
-  Proof. split; exact idmap. Qed.
+  Proof. split; exact idmap. Defined. (* data: both directions are the identity *)
 
   (** * 3. Confluence depends only on the reduction *)
 
@@ -138,7 +149,7 @@ Section Diamond.
     intros a b c p q.
     destruct (h a b c (g _ _ p) (g _ _ q)) as [d [pb pc]].
     exact (d; (f _ _ pb, f _ _ pc)).
-  Qed.
+  Defined. (* data: returns a common reduct *)
 
   (** Rosen: if [R] is subcommutative and [S] has the same reductions,
       [S] is confluent. *)
@@ -146,7 +157,8 @@ Section Diamond.
     (f : forall a b, reduces R a b -> reduces S a b)
     (g : forall a b, reduces S a b -> reduces R a b) (h : IsSubcommutative R)
     : IsConfluent S.
-  Proof. exact (confluent_of_same_reduces f g (confluent_of_subcommutative h)). Qed.
+  Proof. exact (confluent_of_same_reduces f g (confluent_of_subcommutative h)).
+  Defined. (* data: returns a common reduct *)
 
   (** * 4. The Hindley-Rosen lemma *)
 
@@ -172,7 +184,7 @@ Section Diamond.
     - destruct (hRS a b c p q) as [d [pb pc]]. exact (d; (inr pb, inl pc)).
     - destruct (hRS a c b q p) as [d [pc pb]]. exact (d; (inl pb, inr pc)).
     - destruct (hS a b c p q) as [d [pb pc]]. exact (d; (inr pb, inr pc)).
-  Qed.
+  Defined. (* data: returns a common reduct *)
 
   Theorem hindley_rosen {R S : Relation A} (hR : IsConfluent R) (hS : IsConfluent S)
     (hRS : Commute R S)
@@ -188,6 +200,6 @@ Section Diamond.
       destruct s as [r | r].
       + exact (inl (reduces_step r)).
       + exact (inr (reduces_step r)).
-  Qed.
+  Defined. (* data: returns a common reduct *)
 
 End Diamond.

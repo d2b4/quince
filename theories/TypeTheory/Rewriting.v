@@ -136,7 +136,7 @@ Section Rewriting.
     - (* [v → u]: semi-confluence at [v] joins [u] with [d] *)
       destruct (h v u d r pv) as [d' [pu pd]].
       exact (d'; (pu, reduces_trans pb pd)).
-  Qed.
+  Defined. (* computes: the Example churchrosser_of_semiconfluent_step reduces through it *)
 
   (** Church-Rosser gives confluence: two reducts of [a] are
       convertible through [a]. *)
@@ -145,19 +145,29 @@ Section Rewriting.
     intros a b c p q.
     exact (h b c (convertible_trans (convertible_sym (convertible_of_reduces p))
                     (convertible_of_reduces q))).
-  Qed.
+  Defined. (* computes: an Example of RewritingDiamond reduces through it *)
 
   Corollary confluent_of_semiconfluent {R : Relation A} (h : IsSemiConfluent R)
     : IsConfluent R.
-  Proof. exact (confluent_of_churchrosser (churchrosser_of_semiconfluent h)). Qed.
+  Proof. exact (confluent_of_churchrosser (churchrosser_of_semiconfluent h)).
+  Defined. (* computes: an Example of RewritingDiamond reduces through it *)
 
   Corollary churchrosser_of_confluent {R : Relation A} (h : IsConfluent R)
     : IsChurchRosser R.
-  Proof. exact (churchrosser_of_semiconfluent (semiconfluent_of_confluent h)). Qed.
+  Proof. exact (churchrosser_of_semiconfluent (semiconfluent_of_confluent h)).
+  Defined. (* data: returns a common reduct *)
+
+  (** The common reduct computes: a one-step conversion [a → b] is
+      joined at [b]. *)
+  Example churchrosser_of_semiconfluent_step {R : Relation A} (h : IsSemiConfluent R)
+    (a b : A) (r : R a b)
+    : churchrosser_of_semiconfluent h a b (convertible_of_reduces (reduces_step r))
+      = (b; (reduces_step r, reduces_refl R b))
+    := idpath.
 
   (** Under Church-Rosser, conversion is joinability. *)
   Corollary convertible_iff_joinable {R : Relation A} (h : IsChurchRosser R) (a b : A)
     : convertible R a b <-> Joinable R a b.
-  Proof. exact (h a b, convertible_of_joinable). Qed.
+  Proof. exact (h a b, convertible_of_joinable). Defined. (* data: both directions *)
 
 End Rewriting.
