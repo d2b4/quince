@@ -2,7 +2,11 @@
     exp (ln x / 2) on the positive reals and 0 elsewhere. It is
     non-negative, squares to its argument on the non-negative reals,
     and fixes 0 and 1; on the positive reals it halves the logarithm
-    and is multiplicative.
+    and is multiplicative. It is monotone, bounds [Rabs a] when
+    [a * a ≤ b], and is the only non-negative root, so it is
+    multiplicative on the non-negative reals ([sqrt_le_mono] moved here
+    from SeriesThresholds and [abs_le_sqrt] from MDP/SoftmaxStep on
+    2026-10-21, for the complex modulus).
 
     Original. The lemma names follow Rocq Stdlib's R_sqrt.v; the
     definition does not: Stdlib builds sqrt from a completeness
@@ -10,13 +14,15 @@
 
     Layer: Analysis.
     Dependencies: Exp, Ln, Reals Axioms, Ring, Order, Inequalities,
+    Abs, AbsTriangle; Numbers Linarith; Hierarchy OrderedRing,
     Hierarchy Operations and Notations, HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing.
+From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
+From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
@@ -84,6 +90,59 @@ Proof.
   intros Hx Hy. rewrite (sqrt_exp_ln _ (Rmult_lt_0_compat _ _ Hx Hy)), (sqrt_exp_ln x Hx),
     (sqrt_exp_ln y Hy), <- exp_plus, (ln_mult x y Hx Hy).
   apply ap. pose proof Rlt_0_2. field_lra.
+Qed.
+
+(** * The order: monotone, the only non-negative root *)
+
+Lemma sqrt_le_mono (x y : R) (hx : 0 ≤ x) (hxy : x ≤ y) : sqrt x ≤ sqrt y.
+Proof.
+  destruct (Rle_lt_dec (sqrt x) (sqrt y)) as [h | h]; [exact h |].
+  pose proof (sqrt_pos y) as sy. pose proof (sqrt_sqrt x hx) as ex.
+  pose proof (sqrt_sqrt y (Rle_trans _ _ _ hx hxy)) as ey.
+  assert (px : 0 < sqrt x) by linarith.
+  pose proof (Rmult_lt_compat_r _ _ _ px h) as a1.
+  pose proof (Rmult_le_compat_l _ _ _ sy (Rlt_le_incl _ _ h)) as a2.
+  rewrite ex in a1. rewrite ey in a2. assert (c : y < x) by linarith.
+  destruct (Rlt_not_le _ _ c hxy).
+Qed.
+
+Lemma abs_le_sqrt (a b : R) (h : a * a ≤ b) : Rabs a ≤ sqrt b.
+Proof.
+  destruct (Rle_lt_dec (Rabs a) (sqrt b)) as [k | k]; [exact k |].
+  assert (hb : 0 ≤ b) by (pose proof (Rle_0_sqr a); linarith).
+  pose proof (sqrt_pos b) as s0.
+  pose proof (Rmult_le_compat_l _ _ _ s0 (Rlt_le_incl _ _ k)) as k1.
+  pose proof (Rmult_lt_compat_r _ _ _ (Rle_lt_trans _ _ _ s0 k) k) as k2.
+  rewrite (sqrt_sqrt b hb) in k1.
+  assert (e : Rabs a * Rabs a = a * a).
+  { rewrite <- Rabs_mult. exact (Rabs_pos_eq _ (Rle_0_sqr a)). }
+  rewrite e in k2. destruct (Rlt_not_le _ _ (Rle_lt_trans _ _ _ k1 k2) h).
+Qed.
+
+(** A non-negative [r] with [r * r = x] is [sqrt x]. *)
+Lemma sqrt_unique (x r : R) (hr : 0 ≤ r) (e : r * r = x) : sqrt x = r.
+Proof.
+  destruct e. pose proof (sqrt_sqrt (r * r) (Rle_0_sqr r)) as ss.
+  pose proof (sqrt_pos (r * r)) as s0. set (s := sqrt (r * r)) in *.
+  destruct (Rlt_trichotomy s r) as [[l | q] | g]; [| exact q |].
+  - assert (pr : 0 < r) by linarith.
+    pose proof (Rmult_le_compat_l _ _ _ s0 (Rlt_le_incl _ _ l)) as k1.
+    pose proof (Rmult_lt_compat_r _ _ _ pr l) as k2.
+    assert (k : s * s < r * r) by linarith. rewrite ss in k. destruct (Rlt_irrefl _ k).
+  - assert (ps : 0 < s) by linarith.
+    pose proof (Rmult_le_compat_l _ _ _ hr (Rlt_le_incl _ _ g)) as k1.
+    pose proof (Rmult_lt_compat_r _ _ _ ps g) as k2.
+    assert (k : r * r < s * s) by linarith. rewrite ss in k. destruct (Rlt_irrefl _ k).
+Qed.
+
+Lemma sqrt_square (x : R) (hx : 0 ≤ x) : sqrt (x * x) = x.
+Proof. exact (sqrt_unique _ x hx idpath). Qed.
+
+Lemma sqrt_mult_nonneg (x y : R) (hx : 0 ≤ x) (hy : 0 ≤ y) : sqrt (x * y) = sqrt x * sqrt y.
+Proof.
+  apply sqrt_unique.
+  - exact (Rmult_le_pos _ _ (sqrt_pos x) (sqrt_pos y)).
+  - refine (_ @ ap011 mult (sqrt_sqrt x hx) (sqrt_sqrt y hy)). ring_paths.
 Qed.
 
 Example sqrt_one : sqrt 1 = 1 := sqrt_1.

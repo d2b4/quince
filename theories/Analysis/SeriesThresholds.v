@@ -17,7 +17,7 @@
     the conclusion bounded partial sums, with the bound [2 √l].
 
     Contents:
-    1. The square root, monotone and continuous at zero
+    1. The square root, continuous at zero
     2. Thresholds
     3. Examples
 
@@ -39,19 +39,7 @@ From Quince.Analysis Require Import Exp Sqrt Sequences LimitAlgebra LimitOrder S
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
-(** * 1. The square root, monotone and continuous at zero *)
-
-Lemma sqrt_le_mono (x y : R) (hx : 0 ≤ x) (hxy : x ≤ y) : sqrt x ≤ sqrt y.
-Proof.
-  destruct (Rle_lt_dec (sqrt x) (sqrt y)) as [h | h]; [exact h |].
-  pose proof (sqrt_pos y) as sy. pose proof (sqrt_sqrt x hx) as ex.
-  pose proof (sqrt_sqrt y (Rle_trans _ _ _ hx hxy)) as ey.
-  assert (px : 0 < sqrt x) by linarith.
-  pose proof (Rmult_lt_compat_r _ _ _ px h) as a1.
-  pose proof (Rmult_le_compat_l _ _ _ sy (Rlt_le_incl _ _ h)) as a2.
-  rewrite ex in a1. rewrite ey in a2. assert (c : y < x) by linarith.
-  destruct (Rlt_not_le _ _ c hxy).
-Qed.
+(** * 1. The square root, continuous at zero *)
 
 Lemma sqrt_lim_0 (u : nat -> R) (hu0 : forall n, 0 ≤ u n) (hu : Un_cv u 0)
   : Un_cv (fun n => sqrt (u n)) 0.

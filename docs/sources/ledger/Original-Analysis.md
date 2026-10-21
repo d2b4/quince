@@ -9,7 +9,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/Exp.v` | original (stub: four axioms; the rest derived) |
 | `theories/Analysis/Ln.v` | original (stub: two axioms; the rest derived) |
 | `theories/Analysis/Rpower.v` | original (defined as exp (y * ln x)) |
-| `theories/Analysis/Sqrt.v` | original (defined by cases on trichotomy; `sqrt_exp_ln`, `ln_sqrt`, `sqrt_mult` added 2026-10-18) |
+| `theories/Analysis/Sqrt.v` | original (defined by cases on trichotomy; `sqrt_exp_ln`, `ln_sqrt`, `sqrt_mult` added 2026-10-18; `sqrt_unique`, `sqrt_square`, `sqrt_mult_nonneg` added and `sqrt_le_mono`, `abs_le_sqrt` moved in from `SeriesThresholds` and `MDP/SoftmaxStep` 2026-10-21) |
 | `theories/Analysis/Sequences.v` | original (`Un_cv` with the truncated existential, a proposition under Funext; Stdlib `Rseries`, `SeqProp` names) |
 | `theories/Analysis/LimitAlgebra.v` | original (the algebra of limits; Stdlib `SeqProp` names) |
 | `theories/Analysis/LimitOrder.v` | original (limits and order, the squeeze, squares bounded by a null sequence (2026-10-20); Stdlib `SeqProp`, `Rlimit` shapes) |
@@ -125,6 +125,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/ConvexSet.v` | original over section 2's axiomatic reals and `Reals/Sum` [62] |
 | `theories/Analysis/ConvexFunction.v` | original over `Analysis/ConvexSet` [63] |
 | `theories/Analysis/ConvexTangent.v` | original over `Analysis/ConvexFunction` and `Derivatives`, `ChainRule` [64] |
+| `theories/Analysis/Complex.v` | original over section 2's axiomatic reals [65] |
+| `theories/Analysis/ComplexModulus.v` | original over `Analysis/Complex` and `Sqrt` [66] |
+| `theories/Analysis/ComplexCauchy.v` | original over `Analysis/ComplexModulus`, `Sequences` and `CauchyComplete` [67] |
 
 Notes:
 
@@ -192,3 +195,6 @@ Notes:
 62. (convex subsets of `R`, `Algebra/Convex`'s `IsConvex R` since 2026-10-20; closed intervals and the half-lines `[0, ∞)`, `(0, ∞)`; zero-sum weights and rescaling; finite convex combinations stay inside; Boyd and Vandenberghe, *Convex Optimization*, section 2.1; moved from `Optimization/` on 2026-10-21, fixing S14-3)
 63. (`IsConvexOn`; smaller subsets, sums, non-negative multiples; affine maps, the square and the absolute value convex; Boyd and Vandenberghe, sections 3.1 and 3.2; moved from `Optimization/` on 2026-10-21)
 64. (`IsSupportedOn`: supporting lines give convexity; a convex function lies above its tangent where derivable, by a one-sided bound on the limit of the difference quotients along the chord; stationary points are minima; supported functions have monotone slopes; no `ExcludedMiddle`; Boyd and Vandenberghe, *Convex Optimization*, sections 3.1.3 and 4.2.3; moved from `Optimization/` on 2026-10-21)
+65. (`C` a record of two reals, `Re` and `Im`; a commutative ring and a decidable field with `/ 0 = 0`, each law two `ring_paths` on the parts; decidable paths; `C_of_R` a ring map, `Ci² = -1`; no `ExcludedMiddle`; Beck, Marchesi, Pixton and Sabalka, *A First Course in Complex Analysis*, edition 1.6 (2025), Definition 1.1.1 and Proposition 1.1.2 (p. 2), for the statements)
+66. (`Cconj` an involutive field automorphism, `z Cconj z` real; `Cmod` as `sqrt (Re z² + Im z²)`, multiplicative, `Rabs` on the reals; the triangle inequality by Beck et al.'s proof, the cross term `Re (z Cconj w)` at most `Cmod z Cmod w`; no `ExcludedMiddle`; Beck et al., edition 1.6, Definitions 1.2.2 (p. 5) and 1.3.1, Propositions 1.3.3 (p. 10) and 1.3.4 (p. 11))
+67. (`C_cv` and `C_Cauchy_crit` by the modulus, the shapes of `Un_cv` and `Cauchy_crit`; both hold exactly when they hold for the parts; `C_complete` from `R_complete` on the parts, constructively; Beck et al., edition 1.6, Definition 7.1.1 (p. 101), for convergence)

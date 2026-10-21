@@ -1,0 +1,155 @@
+(** Conjugation and the modulus on the complex numbers. The conjugate
+    [Cconj (a, b) = (a, - b)] is an involutive automorphism of the
+    field, and [z Cconj z] is the real [Re z² + Im z²]. The modulus
+    [Cmod z = sqrt (Re z² + Im z²)] is non-negative, vanishes only at
+    [0], is multiplicative, agrees with [Rabs] on the reals, bounds the
+    real and imaginary parts and is bounded by their sum, and satisfies
+    the triangle inequality [Cmod (z + w) ≤ Cmod z + Cmod w].
+
+    Original. Statements from M. Beck, G. Marchesi, D. Pixton and
+    L. Sabalka, A First Course in Complex Analysis, edition 1.6 (2025):
+    Definition 1.2.2 (p. 5), Definition 1.3.1 and Proposition 1.3.3
+    (p. 10), and Proposition 1.3.4 (p. 11), whose proof, expanding
+    [Cmod (z + w)²] and bounding [Re (z Cconj w)] by [Cmod z Cmod w], is
+    the one followed here.
+
+    Contents:
+    1. Conjugation
+    2. The modulus
+    3. The parts and the triangle inequality
+
+    Layer: Analysis.
+    Dependencies: Complex, Sqrt; Reals Axioms, Ring, Order,
+    Inequalities, Abs, AbsTriangle; Numbers Linarith; Hierarchy
+    Operations, Notations, OrderedRing; HoTT Basics, Types.
+
+    License: MIT (this repository's LICENSE). *)
+
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing.
+From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
+From Quince.Numbers Require Import Linarith.
+From Quince.Analysis Require Import Sqrt Complex.
+From Stdlib Require Import Setoid Morphisms Ring Field.
+Local Open Scope hierarchy_scope.
+
+(** * 1. Conjugation *)
+
+Definition Cconj (z : C) : C := Build_C (Re z) (- Im z).
+
+Example Cconj_Ci : Cconj Ci = - Ci.
+Proof. apply path_C; cbn; ring_paths. Qed.
+
+Lemma Cconj_plus (z w : C) : Cconj (z + w) = Cconj z + Cconj w.
+Proof. apply path_C; cbn; ring_paths. Qed.
+
+Lemma Cconj_mult (z w : C) : Cconj (z * w) = Cconj z * Cconj w.
+Proof. apply path_C; cbn; ring_paths. Qed.
+
+Lemma Cconj_neg (z : C) : Cconj (- z) = - Cconj z.
+Proof. apply path_C; cbn; ring_paths. Qed.
+
+Lemma Cconj_involutive (z : C) : Cconj (Cconj z) = z.
+Proof. apply path_C; cbn; ring_paths. Qed.
+
+Lemma C_norm_sq_conj (z : C) : C_norm_sq (Cconj z) = C_norm_sq z.
+Proof. unfold C_norm_sq; cbn; ring_paths. Qed.
+
+Lemma Cconj_inv (z : C) : Cconj (/ z) = / Cconj z.
+Proof.
+  apply path_C; cbn; rewrite C_norm_sq_conj; cbn; ring_paths.
+Qed.
+
+Lemma Cmult_conj (z : C) : z * Cconj z = C_of_R (C_norm_sq z).
+Proof. apply path_C; unfold C_norm_sq; cbn; ring_paths. Qed.
+
+Lemma Cplus_conj (z : C) : z + Cconj z = C_of_R (2 * Re z).
+Proof. apply path_C; cbn; ring_paths. Qed.
+
+Lemma Cminus_conj (z : C) : z - Cconj z = Ci * C_of_R (2 * Im z).
+Proof. apply path_C; cbn; ring_paths. Qed.
+
+(** * 2. The modulus *)
+
+Definition Cmod (z : C) : R := sqrt (C_norm_sq z).
+
+Lemma Cmod_nonneg (z : C) : 0 ≤ Cmod z.
+Proof. exact (sqrt_pos _). Qed.
+
+Lemma Cmod_sq (z : C) : Cmod z * Cmod z = C_norm_sq z.
+Proof. exact (sqrt_sqrt _ (C_norm_sq_nonneg z)). Qed.
+
+Lemma Cmod_zero_eq (z : C) (e : Cmod z = 0) : z = 0.
+Proof.
+  apply C_norm_sq_zero. refine ((Cmod_sq z)^ @ _). rewrite e. ring_paths.
+Qed.
+
+Lemma Cmod_C_of_R (x : R) : Cmod (C_of_R x) = Rabs x.
+Proof.
+  apply sqrt_unique; [exact (Rabs_pos x) |].
+  unfold C_norm_sq; cbn. rewrite <- Rabs_mult, (Rabs_pos_eq _ (Rle_0_sqr x)). ring_paths.
+Qed.
+
+Example Cmod_0 : Cmod 0 = 0.
+Proof. refine (Cmod_C_of_R 0 @ _). exact (Rabs_pos_eq _ (Rle_refl 0)). Qed.
+
+Example Cmod_Ci : Cmod Ci = 1.
+Proof. apply sqrt_unique; [exact (Rlt_le_incl _ _ Rlt_0_1) |]. unfold C_norm_sq; cbn; ring_paths. Qed.
+
+Lemma Cmod_conj (z : C) : Cmod (Cconj z) = Cmod z.
+Proof. unfold Cmod. exact (ap sqrt (C_norm_sq_conj z)). Qed.
+
+Lemma Cmod_neg (z : C) : Cmod (- z) = Cmod z.
+Proof. unfold Cmod, C_norm_sq. cbn. apply ap. ring_paths. Qed.
+
+Lemma C_norm_sq_mult (z w : C) : C_norm_sq (z * w) = C_norm_sq z * C_norm_sq w.
+Proof. unfold C_norm_sq; cbn; ring_paths. Qed.
+
+Theorem Cmod_mult (z w : C) : Cmod (z * w) = Cmod z * Cmod w.
+Proof.
+  unfold Cmod. rewrite C_norm_sq_mult.
+  exact (sqrt_mult_nonneg _ _ (C_norm_sq_nonneg z) (C_norm_sq_nonneg w)).
+Qed.
+
+(** * 3. The parts and the triangle inequality *)
+
+Lemma Rabs_Re_le (z : C) : Rabs (Re z) ≤ Cmod z.
+Proof.
+  apply abs_le_sqrt. unfold C_norm_sq. pose proof (Rle_0_sqr (Im z)). linarith.
+Qed.
+
+Lemma Rabs_Im_le (z : C) : Rabs (Im z) ≤ Cmod z.
+Proof.
+  apply abs_le_sqrt. unfold C_norm_sq. pose proof (Rle_0_sqr (Re z)). linarith.
+Qed.
+
+(** [Cmod z ≤ |Re z| + |Im z|]: the right side squared exceeds
+    [Re z² + Im z²] by [2 |Re z| |Im z|]. *)
+Lemma Cmod_le_parts (z : C) : Cmod z ≤ Rabs (Re z) + Rabs (Im z).
+Proof.
+  pose proof (Rabs_pos (Re z)) as a. pose proof (Rabs_pos (Im z)) as b.
+  rewrite <- (sqrt_square (Rabs (Re z) + Rabs (Im z))) by linarith.
+  apply sqrt_le_mono; [exact (C_norm_sq_nonneg z) |].
+  assert (sq : forall x : R, Rabs x * Rabs x = x * x).
+  { intro x. rewrite <- Rabs_mult. exact (Rabs_pos_eq _ (Rle_0_sqr x)). }
+  assert (e : (Rabs (Re z) + Rabs (Im z)) * (Rabs (Re z) + Rabs (Im z))
+              = C_norm_sq z + 2 * (Rabs (Re z) * Rabs (Im z))).
+  { unfold C_norm_sq. rewrite <- (sq (Re z)), <- (sq (Im z)). ring_paths. }
+  rewrite e. pose proof (Rmult_le_pos _ _ a b). linarith.
+Qed.
+
+Theorem Cmod_triangle (z w : C) : Cmod (z + w) ≤ Cmod z + Cmod w.
+Proof.
+  pose proof (Cmod_nonneg z) as a. pose proof (Cmod_nonneg w) as b.
+  rewrite <- (sqrt_square (Cmod z + Cmod w)) by linarith.
+  apply sqrt_le_mono; [exact (C_norm_sq_nonneg _) |].
+  (** [Re (z Cconj w)] is the cross term, at most [Cmod z Cmod w]. *)
+  pose proof (Rle_trans _ _ _ (Rle_abs (Re (z * Cconj w))) (Rabs_Re_le (z * Cconj w))) as k.
+  rewrite Cmod_mult, Cmod_conj in k.
+  assert (e1 : C_norm_sq (z + w) = C_norm_sq z + C_norm_sq w + 2 * Re (z * Cconj w)).
+  { unfold C_norm_sq; cbn; ring_paths. }
+  assert (e2 : (Cmod z + Cmod w) * (Cmod z + Cmod w)
+               = C_norm_sq z + C_norm_sq w + 2 * (Cmod z * Cmod w)).
+  { rewrite <- (Cmod_sq z), <- (Cmod_sq w). ring_paths. }
+  rewrite e1, e2. linarith.
+Qed.

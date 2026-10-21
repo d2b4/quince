@@ -43,19 +43,6 @@ Local Open Scope list_scope.
 
 (** * 1. One step of policy gradient *)
 
-Lemma abs_le_sqrt (a b : R) (h : a * a ≤ b) : Rabs a ≤ sqrt b.
-Proof.
-  destruct (Rle_lt_dec (Rabs a) (sqrt b)) as [k | k]; [exact k |].
-  assert (hb : 0 ≤ b) by (pose proof (Rle_0_sqr a); linarith).
-  pose proof (sqrt_pos b) as s0.
-  pose proof (Rmult_le_compat_l _ _ _ s0 (Rlt_le_incl _ _ k)) as k1.
-  pose proof (Rmult_lt_compat_r _ _ _ (Rle_lt_trans _ _ _ s0 k) k) as k2.
-  rewrite (sqrt_sqrt b hb) in k1.
-  assert (e : Rabs a * Rabs a = a * a).
-  { rewrite <- Rabs_mult. exact (Rabs_pos_eq _ (Rle_0_sqr a)). }
-  rewrite e in k2. destruct (Rlt_not_le _ _ (Rle_lt_trans _ _ _ k1 k2) h).
-Qed.
-
 Section Step.
 
   Context `{Funext} `{ExcludedMiddle} {X : Type} `{Finite X} {A : X -> Type}
