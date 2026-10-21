@@ -27,6 +27,16 @@ never Stdlib's `eq`. Where a Stdlib tactic needs a `Prop`-valued
 relation, the bridge is `Req` in `theories/Reals/Ring.v`, and the result
 is carried back to a path with `Req_paths`.
 
+**No fixed universe in a generic section.** `Add Ring` and `Add Field`
+register a theory only in a monomorphic section, and that section's
+universe then bounds every type its lemmas are used at. A ring or field
+identity over a generic carrier is proved by hand from the hierarchy's
+laws in a polymorphic section (`Numbers/OfQ`'s `FractionIdentities`);
+the tactics are registered only for one concrete type (`R`, `Q`,
+`Int`). A concrete type the library means to be one type, such as the
+axiom `R`, is declared `Monomorphic`: a polymorphic axiom is a
+different type at each universe.
+
 **Why:** two foundations in one tree (the experiment that preceded
 Quince kept one tree on Stdlib and one on HoTT) doubled the build rules,
 the import rules, and the tooling configuration, and the two halves could

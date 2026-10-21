@@ -76,9 +76,6 @@ Section Closed.
 
   (** Conversely, under countable choice, a set holding the limits of its sequences is
       closed: a point outside it with points of it in every ball [1/(n + 1)] is a limit. *)
-  (** Its proof's universes are made part of the lemma's universe instance rather than
-      global, so that it bounds no universe of [X]. *)
-  #[local] Unset Private Polymorphic Universes.
   Lemma closed_of_lim `{HasTrChoice 0 nat} (K : X -> HProp)
     (h : forall (u : nat -> X) (y : X), (forall n, K (u n)) -> is_lim u eventually y -> K y)
     : closed K.
@@ -101,7 +98,6 @@ Section Closed.
       exact (Rlt_le_trans _ _ _ (fst (f n).2) (Rle_trans _ _ _ (Rinv_INR_S_le N n hn)
                                                  (Rlt_le_incl _ _ hN))).
   Qed.
-  #[local] Set Private Polymorphic Universes.
 
   (** * 3. Limits of points near a distance *)
 

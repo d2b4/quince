@@ -31,20 +31,27 @@ maintain status columns.
   states the ten axioms of `R` as one structure, and `Reals/Model`
   inhabits it by the axioms, but `Numbers/CutsModel` cannot yet build
   it for the cuts: `isarchimedeanfield_cut` and `cut_completeness` live
-  on two instances of the universe-polymorphic `Cut` (34 universe
-  parameters, not cumulative) that do not unify, failing with "Cannot
-  enforce Set = OfQ.FractionIdentities.u0". The two positions that
-  differ are the universes of the predicates `lower` and `upper`: the
-  bound's are `Set`, the field's the monomorphic universe of `OfQ`'s
-  `Add Field` section (the fixed-universe pitfall of the `linarith`
-  lines above). Tried: making `decide_prop` polymorphic in its result
-  universe, `Local Unset Universe Minimization ToSet` in
-  `CutsComplete`, and replacing `lub_cut`'s `linarith` by
-  `Q_lt_plus_one`; none moved the `Set`. Next: find which declaration
-  of `CutsComplete` fixes the bound's predicate universe, or state
-  `lub_cut` with explicit universe annotations; or remove the
-  monomorphic universe from `OfQ` so `isarchimedeanfield_cut` stays
-  polymorphic.
+  on two instances of the universe-polymorphic `Cut` that do not unify
+  at the universes of the predicates `lower` and `upper`: the bound's
+  are `Set`, the field's a universe fixed by a ring or field
+  registration that `linarith` reaches. Three such universes pinned it
+  in turn (found by the owner's investigation, 2026-10-21):
+  `OfQ.FractionIdentities.u0`, `LinearForm.RingIdentities.u0` and
+  `RationalsTactic.1285`. The first two are gone (2026-10-21, the
+  identities proved by hand in polymorphic sections). Open, now failing
+  with "Cannot enforce Set = Quince.Numbers.RationalsTactic.1285":
+  `Add Ring Q_ring` and `Add Field Q_field` in `Numbers/RationalsTactic`
+  fix one instance of the polymorphic `Q`. Next (the owner's scope (a)):
+  `Q`, and probably `Frac` and `Int`, at `Set` with explicit universe
+  instances (`Definition Q@{} : Set := Quotient@{Set Set Set}
+  frac_eq@{Set Set Set Set Set Set}` compiles; the bare form fails, as
+  Coq-HoTT unsets minimisation to `Set`), working through the knock-on
+  errors from `RationalsOrderedField.v`'s `isorderedfield_Q`. Do it
+  before the constructive-reals rows (b) and (c), whose proofs use ring
+  and `linarith` over `Q` too. Tried earlier, without effect: making
+  `decide_prop` polymorphic in its result universe, `Local Unset
+  Universe Minimization ToSet` in `CutsComplete`, replacing `lub_cut`'s
+  `linarith` by `Q_lt_plus_one`.
 - 2026-10-18: `Analysis/ExpModel.v` proves that the exponential series
   `exps` satisfies the four axioms of `Analysis/Exp` (`exp_series_model`).
   Retiring those axioms, by defining `exp` as `exps` and the stated
@@ -286,22 +293,24 @@ maintain status columns.
   the real equation with `assert` and `rewrite` it, as
   `ImproperPower.Rpower_pred` does.
 - 2026-10-21: universes fixed by the tactic layer reach lemma statements.
-  The sections `FractionIdentities` of `Numbers/OfQ`, the one in
-  `Numbers/DecFieldTactic` and `RingIdentities` of `Numbers/LinearForm`
-  are monomorphic (`Local Unset Universe Polymorphism`), since they
-  register a field or ring theory. A proof using `linarith`, `ring_paths`
-  or `field_paths` can pick up a constraint against one of their fixed
-  universes, and with private polymorphic universes on, minimisation at
-  `Qed` moves it onto the lemma's statement, bounding it ("universe
-  inconsistency: Cannot enforce OfQ.FractionIdentities.u0 = ..."). The
-  fix so far is a per-lemma `#[local] Unset Private Polymorphic
-  Universes` (`closed_of_lim`, now in `Topology/ClosedLimit`,
-  `closed_l2_sub`, `ishilbert_l2`; febb137) and a direct lemma in place
-  of `linarith` where one exists (`Rlt_0_2` in `Measure/L2Sub`); each
-  new case cost a long bisect. Open: whether those registrations can be
-  made without fixed universes; if not, keep `linarith` out of proofs
-  about types that need large universes. Signal: the count of
-  `Unset Private Polymorphic Universes` lines growing.
+  A section that registers a ring or field theory (`Add Ring`, `Add
+  Field`) must be monomorphic: Rocq 9.1 refuses the registration in a
+  polymorphic section ("Cannot add monomorphic constraints which refer
+  to section polymorphic universes"), and Coq-HoTT's reflective `ring`
+  ran out of memory on `1 * e + 0 = e`. Its fixed universe then reaches
+  every type the section's lemmas are used at. Fixed 2026-10-21 for
+  `OfQ`'s `FractionIdentities` and `LinearForm`'s `RingIdentities`,
+  whose identities are now chains of the hierarchy's laws in
+  polymorphic sections; the three per-lemma `#[local] Unset Private
+  Polymorphic Universes` workarounds (`closed_of_lim`, `closed_l2_sub`,
+  `ishilbert_l2`) went with them. The same day `R` became a
+  `Monomorphic Axiom`: polymorphic, each instance `R@{u}` was a
+  different type, and only the fixed universe had kept them one (with
+  it gone, `Analysis/PowerSeries` failed to unify `R@{PowerSeries.33}`
+  with `R_complete`'s `R@{Ring.1949}`). Still fixed: the registrations
+  for `Q` (`Numbers/RationalsTactic`) and `Int` (`IntRing`), and the
+  example section of `DecFieldTactic`, which nothing uses. Write no new
+  generic `Add Ring` section; prove a generic identity by hand.
 - 2026-10-21: fixing `S13-6`, `rocq_start` by theorem and by position
   returned no goals in
   `Measure/Integral` (a section-local definition, `frac`, reported as

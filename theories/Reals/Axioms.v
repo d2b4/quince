@@ -33,7 +33,7 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. The type, its operations, and their registration *)
 
-Axiom R : Type.
+Monomorphic Axiom R : Type. (** One type, not one per universe instance. *)
 
 Axiom R0 : R.
 Axiom R1 : R.

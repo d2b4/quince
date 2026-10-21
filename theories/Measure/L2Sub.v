@@ -91,9 +91,6 @@ Section L2Sub.
 
   #[local] Instance open_l2 : Open (Lp mu 2) := open_metric (inner_dist (l2_qinner mu)).
 
-  (** As for [closed_of_lim], the proof's universes are not made global, so that the
-      universe of [Lp mu 2] is not bounded. *)
-  #[local] Unset Private Polymorphic Universes.
 
   Theorem closed_l2_sub `{HasTrChoice 0 nat} : closed l2_sub.
   Proof.

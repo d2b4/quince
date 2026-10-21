@@ -7,8 +7,8 @@
     is not yet built for the cuts: the field and the least upper bound
     live on two instances of the universe-polymorphic [Cut] that do not
     unify: where the bound's instance has [Set], the field's has the
-    monomorphic universe [OfQ.FractionIdentities.u0] of the field
-    registration behind [linarith]. Reals/Model.v gives the axioms as
+    universe that [Numbers/RationalsTactic]'s registration of [Q]
+    fixes, which [linarith] reaches. Reals/Model.v gives the axioms as
     an inhabitant.
 
     Original. The statement is the HoTT Book's (section 11.2), cited for

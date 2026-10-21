@@ -7,10 +7,9 @@
     Original. The statement list is Coq-HoTT
     Classes.interfaces.rationals (RationalsToField and its
     SemiRingPreserving instance) and Mathlib's Rat.cast with
-    [Rat.cast_add], [Rat.cast_mul], [Rat.cast_intCast]; every identity
-    in the field is one call of [dec_field], in a section of fraction
-    identities that is monomorphic because it registers the field's
-    theory; [of_Q] and its laws stay universe polymorphic.
+    [Rat.cast_add], [Rat.cast_mul], [Rat.cast_intCast]. The identities
+    in the field are chains of its laws, not a registered field theory,
+    so the whole file is universe polymorphic.
 
     Contents:
     1. Fraction identities in a decidable field
@@ -20,72 +19,92 @@
 
     Layer: Numbers.
     Dependencies: Int, IntOrder, IntRing, Rationals, RationalsRing,
-    RationalsField, OfInt, DecFieldTactic, Hierarchy Operations,
-    Notations, Orders, Monoid, Ring, Field, OrderedRing, OrderedField,
-    HoTT Basics, Types, Truncations, Colimits.Quotient, Spaces.Int;
-    Stdlib Setoid, Field.
+    RationalsField, OfInt, Hierarchy Operations, Notations, Orders,
+    Monoid, Ring, Field, DecField, OrderedRing, OrderedField, HoTT
+    Basics, Types, Truncations, Colimits.Quotient, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Int.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field.
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field DecField.
 From Quince.Hierarchy Require Import OrderedRing OrderedField.
 From Quince.Numbers Require Import Int IntOrder IntRing Rationals RationalsRing.
-From Quince.Numbers Require Import RationalsField OfInt DecFieldTactic.
-From Stdlib Require Import Setoid Field.
+From Quince.Numbers Require Import RationalsField OfInt.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Fraction identities in a decidable field *)
 
-(** The identities [of_Q] needs, over any decidable field with
-    decidable paths. The section registers the field's theory, so it is
-    monomorphic; the rest of the file is not. *)
+(** The identities [of_Q] needs, over any decidable field, each a
+    chain of the field's laws. They were [dec_field] calls until
+    2026-10-21; registering the field's theory needs a monomorphic
+    section, whose fixed universe reached every field [of_Q] was used
+    at. *)
 Section FractionIdentities.
 
-  Local Unset Universe Polymorphism.
+  Context {F : Type} `{IsDecField F}.
 
-  Context {F : Type} `{IsDecField F} `{DecidablePaths F}.
+  Lemma frac_interchange (x y z w : F) : (x * y) * (z * w) = (x * z) * (y * w).
+  Proof.
+    refine ((sg_assoc (op := mult) _ _ _)^ @ ap (mult x) _ @ sg_assoc (op := mult) _ _ _).
+    exact (sg_assoc (op := mult) _ _ _ @ ap (fun u => u * w) (cring_mult_comm y z)
+           @ (sg_assoc (op := mult) _ _ _)^).
+  Qed.
 
-  Add Field F_field : (decfield_theory F).
+  Lemma frac_cancel (a b d : F) (hd : d <> 0) : (a * d) * (/ b * / d) = a / b.
+  Proof.
+    exact (frac_interchange _ _ _ _ @ ap (mult (a / b)) (decfield_mult_inv d hd)
+           @ monoid_unit_r (op := mult) _).
+  Qed.
 
-  Local Lemma nz {x : F} (h : x <> 0) : Logic.not (deq x 0).
-  Proof. intro e. exact (match h (deq_paths e) with end). Qed.
-
-  Local Ltac side := repeat split; apply nz; assumption.
+  Lemma frac_inv_mult (b d : F) (hb : b <> 0) (hd : d <> 0) : / (b * d) = / b * / d.
+  Proof.
+    refine (decfield_inv_unique _ _ _).
+    exact (frac_interchange _ _ _ _ @ ap011 mult (decfield_inv_l b hb) (decfield_inv_l d hd)
+           @ monoid_unit_r (op := mult) _).
+  Qed.
 
   Lemma div_cross (a b c d : F) (hb : b <> 0) (hd : d <> 0) (e : a * d = c * b)
     : a / b = c / d.
-  Proof. refine (_ @ ap (fun w => w / (b * d)) e @ _); dec_field; side. Qed.
+  Proof.
+    refine (decfield_div_unique d c (a / b) hd _).
+    exact (sg_assoc (op := mult) d a (/ b) @ ap (fun w => w * / b) (cring_mult_comm d a @ e)
+           @ (sg_assoc (op := mult) c b (/ b))^ @ ap (mult c) (decfield_mult_inv b hb)
+           @ monoid_unit_r (op := mult) c).
+  Qed.
 
   Lemma div_one (a : F) : a / 1 = a.
-  Proof. dec_field. exact (nz decfield_nontrivial). Qed.
+  Proof. exact (ap (mult a) decfield_inv_one @ monoid_unit_r (op := mult) a). Qed.
 
   Lemma zero_div (b : F) : 0 / b = 0.
-  Proof. dec_ring. Qed.
+  Proof. exact (ring_mult_0_l _). Qed.
 
   Lemma div_plus_div (a b c d : F) (hb : b <> 0) (hd : d <> 0)
     : (a * d + c * b) / (b * d) = a / b + c / d.
-  Proof. dec_field; side. Qed.
+  Proof.
+    refine (ap (mult _) (frac_inv_mult b d hb hd) @ ring_distr_r _ _ _ @ _).
+    refine (ap011 plus (frac_cancel a b d hd) _).
+    exact (ap (mult (c * b)) (cring_mult_comm _ _) @ frac_cancel c d b hb).
+  Qed.
 
   Lemma div_mult_div (a b c d : F) (hb : b <> 0) (hd : d <> 0)
     : (a * c) / (b * d) = (a / b) * (c / d).
-  Proof. dec_field; side. Qed.
+  Proof. exact (ap (mult (a * c)) (frac_inv_mult b d hb hd) @ frac_interchange _ _ _ _). Qed.
 
   Lemma neg_div (a b : F) : (- a) / b = - (a / b).
-  Proof. dec_ring. Qed.
+  Proof. exact (ring_neg_mult_l _ _). Qed.
 
   Lemma div_sub_div (a b c d : F) (hb : b <> 0) (hd : d <> 0)
     : c / d - a / b = (c * b - a * d) * (/ b * / d).
-  Proof. dec_field; side. Qed.
-
-  (** An element with a right inverse is non-zero, and the inverse is
-      its [/]. *)
-  Lemma inv_of_mult_one (a b : F) (e : a * b = 1) : b = / a.
   Proof.
-    destruct (dec_paths a 0) as [z | na].
-    - elim decfield_nontrivial. refine (e^ @ _). rewrite z. dec_ring.
-    - refine (_ @ ap (fun w => w / a) e @ _); dec_field; side.
+    refine (_ @ (ring_distr_r _ _ _)^).
+    refine (ap011 plus _ _).
+    - exact ((frac_cancel c d b hb)^ @ ap (mult (c * b)) (cring_mult_comm _ _)).
+    - exact (ap neg (frac_cancel a b d hd)^ @ (ring_neg_mult_l _ _)^).
   Qed.
+
+  (** The right inverse of an element is its [/]. *)
+  Lemma inv_of_mult_one (a b : F) (e : a * b = 1) : b = / a.
+  Proof. exact (decfield_inv_unique a b (cring_mult_comm _ _ @ e))^. Qed.
 
 End FractionIdentities.
 

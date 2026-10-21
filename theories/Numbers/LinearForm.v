@@ -12,16 +12,15 @@
 
     Contents:
     1. Coefficient lists and linear forms; constant forms and products
-    2. Ring identities in a commutative ring with decidable paths
+    2. Ring identities in a commutative ring
     3. The denotation and its laws
     4. Examples
 
     Layer: Numbers.
     Dependencies: Int, Rationals, RationalsRing, RationalsField, OfQ,
-    DecFieldTactic, RationalsOrder and RationalsOrderedField (for the
-    examples), Hierarchy Operations, Notations, Orders, Monoid,
-    Ring, Field, OrderedRing, OrderedField, HoTT Basics, Types,
-    Spaces.List; Stdlib Setoid, Ring.
+    RationalsOrder and RationalsOrderedField (for the examples),
+    Hierarchy Operations, Notations, Orders, Monoid, Ring, Field,
+    OrderedRing, OrderedField, HoTT Basics, Types, Spaces.List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -29,8 +28,7 @@ From HoTT Require Import Basics Types Spaces.List.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field.
 From Quince.Hierarchy Require Import OrderedRing OrderedField.
 From Quince.Numbers Require Import Int Rationals RationalsRing RationalsField OfQ.
-From Quince.Numbers Require Import RationalsOrder RationalsOrderedField DecFieldTactic.
-From Stdlib Require Import Setoid Ring.
+From Quince.Numbers Require Import RationalsOrder RationalsOrderedField.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
@@ -90,31 +88,35 @@ Qed.
 
 (** * 2. Ring identities *)
 
-(** The identities the laws below need. The section registers the
-    ring's theory, so it is monomorphic; the rest of the file is not. *)
+(** The identities the laws below need, each a chain of the ring's
+    laws. They were [dec_ring] calls until 2026-10-21; registering the
+    ring's theory needs a monomorphic section, whose fixed universe
+    reached every field [linarith] was used over. *)
 Section RingIdentities.
 
-  Local Unset Universe Polymorphism.
+  Context {F : Type} `{IsCommutativeRing F}.
 
-  Context {F : Type} `{IsCommutativeRing F} `{DecidablePaths F}.
-
-  Add Ring F_ring : (decring_theory F).
+  Lemma lf_pair_identity (a b c d : F) : (a + b) + (c + d) = (a + c) + (b + d).
+  Proof.
+    refine ((sg_assoc (op := plus) _ _ _)^ @ ap (plus a) _ @ sg_assoc (op := plus) _ _ _).
+    exact (sg_assoc (op := plus) _ _ _ @ ap (fun u => u + d) (abgroup_comm (op := plus) b c)
+           @ (sg_assoc (op := plus) _ _ _)^).
+  Qed.
 
   Lemma lf_add_identity (a b e c d : F)
     : (a + b) * e + (c + d) = (a * e + c) + (b * e + d).
-  Proof. dec_ring. Qed.
+  Proof. exact (ap (fun u => u + (c + d)) (ring_distr_r _ _ _) @ lf_pair_identity _ _ _ _). Qed.
 
   Lemma lf_scale_identity (a b e d : F) : (a * b) * e + a * d = a * (b * e + d).
-  Proof. dec_ring. Qed.
+  Proof.
+    exact (ap (fun u => u + a * d) (sg_assoc (op := mult) _ _ _)^ @ (ring_distr_l _ _ _)^).
+  Qed.
 
   Lemma lf_one_identity (e : F) : 1 * e + 0 = e.
-  Proof. dec_ring. Qed.
+  Proof. exact (monoid_unit_r (op := plus) _ @ monoid_unit_l (op := mult) _). Qed.
 
   Lemma lf_zero_identity (e d : F) : 0 * e + d = d.
-  Proof. dec_ring. Qed.
-
-  Lemma lf_pair_identity (a b c d : F) : (a + b) + (c + d) = (a + c) + (b + d).
-  Proof. dec_ring. Qed.
+  Proof. exact (ap (fun u => u + d) (ring_mult_0_l e) @ monoid_unit_l (op := plus) _). Qed.
 
 End RingIdentities.
 
