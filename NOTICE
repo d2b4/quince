@@ -1,5 +1,8 @@
-This repository is MIT licensed (see LICENSE) except for the directory
-theories/StatsBook/, which is CC BY-SA 4.0 (see theories/StatsBook/LICENSE).
+Each file states its license in its header. Files written for Quince are
+MIT licensed (see LICENSE). A file adapted from one of the projects
+listed below keeps that project's license. The Book of Statistical
+Proofs adaptations in theories/StatsBook/ also have their own LICENSE
+(theories/StatsBook/LICENSE).
 
 It contains work derived from, or depending on, the following projects.
 The notices are kept verbatim under docs/sources/licenses/ and the

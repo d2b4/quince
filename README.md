@@ -1,64 +1,61 @@
 # Quince
 
-Quince is a library of formal proofs ported from several sources into one
-foundation: homotopy type theory, as implemented by
-[Coq-HoTT](https://github.com/HoTT/Coq-HoTT) on the
-[Rocq](https://rocq-prover.org/) prover. Every file compiles with
-`-noinit -indices-matter` and imports from `HoTT`, never from the Rocq
-standard library except for the ring and field tactic support modules.
+Quince is a Rocq library of mathematics in homotopy type theory, built on
+the [Coq-HoTT](https://github.com/HoTT/Coq-HoTT) library. Its subjects
+include order theory, algebra, analysis, topology, measure theory,
+probability and statistics, category theory and Markov decision
+processes. [`docs/concept-map.md`](docs/concept-map.md) lists each
+subject the library covers or plans to cover, and its state.
 
-[`docs/vision.md`](docs/vision.md) explains why Quince re-proves its
-sources instead of importing them and what it commits to.
-[`docs/concept-map.md`](docs/concept-map.md) lists the subjects it
-intends to cover and the state of each.
-[`docs/literature.md`](docs/literature.md) reviews the field's
-literature and what each part means for the library.
+Some files are translated from Coq-HoTT, UniMath, FormalML or the Book of
+Statistical Proofs, and the others were written for Quince. Each file's
+header says which, and names the work it follows. The source ledger
+lists every file with its source, and the upstream commit each library
+was read at; [`docs/sources/ledger.md`](docs/sources/ledger.md) is its
+index. [`docs/vision.md`](docs/vision.md) explains why Quince translates
+its sources instead of importing them.
 
 ## Build
 
 ```bash
-make setup     # one-time: create ./_opam and install the pinned toolchain
-make           # compile theories/ (parallel: make -j)
-make verify    # toolchain pins + full build + standards checks
+make setup     # once: create ./_opam and build the pinned toolchain
+make           # compile theories/ with dune
+make verify    # check the toolchain pins, build, and run the standards checks
 ```
 
-`make setup` needs `opam`, `git`, and `make` on the PATH and takes tens of
-minutes the first time because it builds OCaml, Rocq, and Coq-HoTT from
-source. The exact versions live in `quince.opam` and `quince.opam.locked`.
+`make setup` needs `opam`, `git` and `make`. The first run takes tens of
+minutes, because it builds OCaml, Rocq and Coq-HoTT from source. The
+versions are pinned in `quince.opam` and `quince.opam.locked`.
 
-## Layout
+## Rules
 
-| Path | What it holds |
-| --- | --- |
-| `theories/` | The library, namespace `Quince`, one subject per directory |
-| `docs/standards/` | Coding standards the library must satisfy |
-| `docs/process/` | How proofs are selected, ported, reviewed, and recorded |
-| `docs/sources/` | Where each ported proof came from and under what license |
-| `scripts/` | Setup, toolchain verification, and standards checks |
-| `AGENTS.md` | Routing for coding agents |
+The rules every file follows are in [`docs/standards/`](docs/standards/),
+and `make verify` checks them. Among them:
 
-## Contents
+- Files compile with `-noinit -indices-matter` and import from `HoTT`.
+  From the Rocq standard library they may import only the modules that
+  `scripts/check_standards.sh` lists, which support the `ring` and
+  `field` tactics and setoid rewriting.
+- Each structure, such as a lattice, a ring or a DCPO, is defined once and
+  extends the structures it refines (`docs/standards/hierarchy.md`).
+- A theorem that needs univalence, function extensionality or excluded
+  middle takes it as a hypothesis. Only four files declare axioms: the
+  axiomatic reals in `theories/Reals/`, and the exponential and logarithm
+  in `theories/Analysis/`.
 
-| Directory | Subject | Source |
-| --- | --- | --- |
-| `theories/Hierarchy/` | Operation classes (`Le`, `Meet`, `Plus`, ...) and their notations; order, lattice, algebra, and ordered-algebra predicates; structure records; finite sums, powers, complete lattices | Coq-HoTT `Classes` (re-proved), UniMath, Mathlib names |
-| `theories/Numbers/` | Naturals, integers, and rationals with their ring and order; reals constructed as Dedekind cuts | Coq-HoTT `Classes` implementations (re-proved), HoTT Book section 11.2 |
-| `theories/Reals/` | Axiomatic Archimedean ordered field, ring/field tactic bridge, order lemmas, absolute value and distance, completeness | Original, following Rocq Stdlib's axiomatization |
-| `theories/Analysis/` | Exponential and logarithm as axiomatic stubs; sequences, series, continuity, derivatives, extreme values, the mean value theorem | Original, statement lists from Rocq Stdlib |
-| `theories/StatsBook/` | Probability and statistics theorems: expectation, variance, distributions, entropy, ANOVA, model evidence | StatProofBook |
-| `theories/Combinatorics/` | Graph paths, equivalence-relation closure, bounded search, permutations, finite sums, binomial theorem, counting | UniMath, original |
-| `theories/OrderTheory/` | Preorders, DCPOs, Scott topology, fixpoint theorems, Galois connections, Knaster-Tarski, well-founded relations, ordinals | UniMath, Coq-HoTT `Sets.Ordinals` (re-proved), original |
-| `theories/Categories/` | Precategories, functors, natural transformations, univalent categories, Yoneda, adjunctions, limits | UniMath `CategoryTheory` (re-proved) |
-| `theories/Experiments/` | Theorem transport between equivalent specifications | Original |
+## How the library is developed
 
-[`docs/concept-map.md`](docs/concept-map.md) has the state of each
-subject; `docs/sources/ledger.md` has exact upstream commits and
-licenses.
+Most commits are made by unattended coding-agent sessions. Each session
+reads [`GOAL.md`](GOAL.md), plans a batch of work, builds it, and commits
+it once `make verify` passes. [`docs/process/`](docs/process/) describes
+how a session chooses, ports, reviews and records its work.
 
 ## License
 
-MIT, see `LICENSE`, with one exception: `theories/StatsBook/` is
-CC BY-SA 4.0 because its proofs adapt StatProofBook, and carries its own
-`LICENSE`. Every file states its license in its header; upstream
-notices are kept verbatim in `docs/sources/licenses/` and listed in
-`NOTICE`. The rules are in `docs/standards/licensing.md`.
+Each file states its license in its header. Files written for Quince are
+under the MIT license in [`LICENSE`](LICENSE). A translated file keeps
+its source's license: the UniMath license, BSD 2-clause for Coq-HoTT,
+Apache-2.0 for FormalML, or CC BY-SA 4.0 for the Book of Statistical
+Proofs. [`NOTICE`](NOTICE) lists the sources, and their license texts
+are in `docs/sources/licenses/`. The licensing rules are in
+`docs/standards/licensing.md`.
