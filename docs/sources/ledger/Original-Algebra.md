@@ -86,6 +86,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Tensor/TensorAlgebraRec.v` | original over `Tensor/TensorAlgebra` and `FreeAlgebra` [73] |
 | `theories/Topology/RealContinuous.v` | original over `Topology/MetricLimit`, `RealMetric` and `MetricCompact` [74] |
 | `theories/Topology/FunctionAlgebra.v` | original over `Analysis/PolyFun` [75] |
+| `theories/Topology/CompactProduct.v` | original over `Topology/Metric`, `Compact` and `MetricCompact` [102] |
+| `theories/Topology/CompactBox.v` | original over `Topology/CompactProduct`, `CompactInterval` and `SupMetric` [103] |
+| `theories/Topology/EuclideanCompact.v` | original over `Topology/CompactBox` and `Hilbert` [103] |
 | `theories/Algebra/RationalsLocalization.v` | original over `Algebra/LocalizationRec` and `Numbers/OfQ` [76] |
 | `theories/Algebra/RingUnits.v` | original [77] |
 | `theories/Algebra/Convex.v` | original over `Algebra/Submodule` [78] |
@@ -219,3 +222,5 @@ Notes:
 99. (an array flattened by `equiv_idx_fin` and unflattened, the two inverse; the gradient with respect to an array as the gradient of the unflattened map at the flattened point, unique, read entrywise from any gradient of the flattened map; a descent step on the flattened parameters taken entrywise; the gradient of `θ ↦ ℓ (M θ + c)` with entries `δ · M eₖ` by `grad_compose_vjp`; for the affine layer, `Wᵀ δ` by `dot_matrix_apply`, `δ` by `dot_fbasis_r`, and `δ xᵀ` as only the term of the entry survives the double sum, by `sum_fin_single` twice and the injectivity of the numbering; `δ` the backward pass of a vector expression at seed `1` by `vexpr_gradient_correct`; 2026-10-20; Certigrad (Selsam, Liang and Dill, ICML 2017, PMLR 70), section 4.2, for the statement's shape)
 100. (Wilson's theorem in any decidable field: a list without repetition of exactly the nonzero elements has product `-1`, by `InversePairs` and `Hierarchy/DecField`'s square roots of one; Gauss, Disquisitiones art. 77)
 101. (reciprocals of successors bounded; closed subsets of a metric space contain the limits of their sequences under `ExcludedMiddle`, and conversely under `HasTrChoice 0 nat`; a limit of points within `ρ + 1 / (n + 1)` of `x` within `ρ` of it; moved from `NearestExists` on 2026-10-21 (S12-6))
+102. (the max metric on a product of metric spaces; the product of two compact subsets compact by the tube lemma, without `ExcludedMiddle`)
+103. (Heine-Borel in `R`ⁿ, a subset compact exactly when closed and bounded, under `ExcludedMiddle`; boxes compact by induction on `n` through `CompactProduct`, in the sup metric, which has the Euclidean metric's open sets; Lebl, *Basic Analysis I*, version 6.3, Theorem 7.4.14, p. 284, for the statement, proved there through sequential compactness)
