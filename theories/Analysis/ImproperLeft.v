@@ -3,7 +3,8 @@
     integrals tend to [l] as [c] decreases to [a]. It is the left-end
     counterpart of Improper's [is_improper_from], for integrands
     unbounded near [a], such as [tˢ⁻¹] near [0] for [0 < s < 1]. The
-    limit is unique when [a < b]; it respects sums and scalar
+    limit is unique when [a < b] and keeps the order of the integrands
+    ([improper_left_le]); it respects sums and scalar
     multiples; and, under [ExcludedMiddle], a non-negative function
     below one with an improper integral has one
     ([improper_left_comparison]), the least upper bound of its
@@ -13,7 +14,7 @@
 
     Contents:
     1. The improper integral over [(a, b]]
-    2. Uniqueness
+    2. Uniqueness and order
     3. Sums and scalars
     4. Comparison
 
@@ -67,7 +68,7 @@ Proof.
   unfold head. refine ((_, _), _); linarith.
 Qed.
 
-(** * 2. Uniqueness *)
+(** * 2. Uniqueness and order *)
 
 Lemma improper_left_unique (f : R -> R) (a b l m : R) (ab : a < b)
   : is_improper_left f a b l -> is_improper_left f a b m -> l = m.
@@ -81,6 +82,27 @@ Proof.
   refine (Rdist_halves l (RiemannInt f c b pr) m eps _ _).
   - refine (Rlt_rewrite_l (Rdist_sym _ _) (h1 c pr hc _)). linarith.
   - refine (h2 c pr hc _). linarith.
+Qed.
+
+(** Integrals over [(a, b]] keep the order of their integrands. *)
+Lemma improper_left_le (f g : R -> R) (a b l m : R) (ab : a < b)
+  (hfg : forall y, a < y -> y ≤ b -> f y ≤ g y)
+  : is_improper_left f a b l -> is_improper_left g a b m -> l ≤ m.
+Proof.
+  intros [pf hl] [pg hm]. apply Rle_of_lt_plus. intros eps he.
+  refine (Trunc_rec _ (hl _ (Rhalf_pos eps he))). intros [d1 [p1 h1]].
+  refine (Trunc_rec _ (hm _ (Rhalf_pos eps he))). intros [d2 [p2 h2]].
+  destruct (head_bounds a b (Rmin d1 d2) ab (Rmin_pos _ _ p1 p2)) as [[hc cd] cb].
+  pose proof (Rmin_l d1 d2). pose proof (Rmin_r d1 d2).
+  set (c := head a b (Rmin d1 d2)) in *.
+  assert (c1 : c < a + d1) by linarith. assert (c2 : c < a + d2) by linarith.
+  pose proof (Rdist_lt_bounds _ _ _ (h1 c (pf c hc cb) hc c1)) as [u1 u2].
+  pose proof (Rdist_lt_bounds _ _ _ (h2 c (pg c hc cb) hc c2)) as [v1 v2].
+  pose proof (RiemannInt_le f g c b (pf c hc cb) (pg c hc cb)
+                (fun y h h' => hfg y (Rlt_le_trans _ _ _ hc h) h')) as fg.
+  revert u1 u2 v1 v2 fg.
+  generalize (RiemannInt f c b (pf c hc cb)) (RiemannInt g c b (pg c hc cb)).
+  intros I J u1 u2 v1 v2 fg. linarith.
 Qed.
 
 (** * 3. Sums and scalars *)
