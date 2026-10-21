@@ -46,7 +46,7 @@ Proof.
   pose proof (h _ e2) as w. strip_truncations. destruct w as [N hN].
   (* [A] is the sum of the first [N] terms [|uₖ - l|] *)
   set (A := sum_range (fun k => Rabs (u k - l)) N).
-  assert (pA : 0 ≤ A) by exact (sum_range_le_leq _ (fun i => Rabs_pos _) 0 N (leq_zero_l _)).
+  assert (pA : 0 ≤ A) by exact (sum_range_le_length _ (fun i => Rabs_pos _) 0 N (leq_zero_l _)).
   assert (pA1 : 0 < A + 1) by (pose proof Rlt_0_1; linarith).
   pose proof (archimedes_inv _ (Rmult_lt_0_compat _ _ e2 (Rinv_pos _ pA1))) as w.
   strip_truncations. destruct w as [M hM].
@@ -61,7 +61,7 @@ Proof.
   assert (ed : S n = (N + d)%nat) by exact (nat_add_sub_r_cancel hNn)^.
   assert (rd : INR d ≤ INR (S n))
     by (rewrite ed, INR_add; pose proof (INR_nonneg N); linarith).
-  set (q := / INR (S n)). rewrite ed. rewrite sum_range_split.
+  set (q := / INR (S n)). rewrite ed. rewrite sum_range_add.
   set (e' := eps * / 2) in *.
   (* the terms past [N] contribute at most [d e'] *)
   assert (b2 : Rabs (sum_range (fun i => u (N + i)%nat - l) d) ≤ INR d * e').

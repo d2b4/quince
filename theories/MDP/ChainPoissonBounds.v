@@ -55,14 +55,14 @@ Proof.
   induction L as [| L IH].
   - reflexivity.
   - change (S L * m)%nat with (m + L * m)%nat.
-    rewrite sum_range_split_tail, IH. reflexivity.
+    rewrite sum_range_add_tail, IH. reflexivity.
 Qed.
 
 Lemma poisson_partial_split {X : Type} (t : X -> Pmf X) (g : X -> R) (N L : nat) (s : X)
   : poisson_partial t g (L + N) s
     = poisson_partial t g N s + poisson_partial t (chain_iter t N g) L s.
 Proof.
-  unfold poisson_partial. rewrite sum_range_split_tail.
+  unfold poisson_partial. rewrite sum_range_add_tail.
   apply ap. apply fold_range_ext. intros i _. exact (chain_iter_add t i N g s).
 Qed.
 
@@ -92,7 +92,7 @@ Section Bounds.
     assert (hab : 0 ≤ b - a) by (pose proof (ha s); pose proof (hb s); linarith).
     assert (h1 : sum_range f L ≤ sum_range f (L * m)).
     { destruct m as [| m']; [destruct (not_lt_zero_r _ hm) |].
-      rewrite nat_mul_succ_r, sum_range_split_tail.
+      rewrite nat_mul_succ_r, sum_range_add_tail.
       pose proof (sum_range_Rnonneg (fun i => f (i + L)%nat) (L * m') (fun i => Rabs_pos _)).
       linarith. }
     assert (h2 : sum_range f (L * m)

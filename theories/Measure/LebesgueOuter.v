@@ -76,14 +76,6 @@ Proof.
   exact (Rle_plus_nonneg _ _ (Rlt_le_incl _ _ (Rplus_lt_0_compat _ _ hp hp))).
 Qed.
 
-Lemma sum_range_le_of_leq (g : nat -> R) (hg : forall n, 0 ≤ g n) (n m : nat)
-  (p : (n <= m)%nat)
-  : sum_range g n ≤ sum_range g m.
-Proof.
-  induction p as [| m p IH]; [exact (Rle_refl _) |].
-  exact (Rle_trans _ _ _ IH (Rle_plus_nonneg _ _ (hg m))).
-Qed.
-
 (** * 2. Finite values and outer bounds *)
 
 Definition ennreal_finite (a : ennreal) (y : R) (hy : 0 ≤ y) (p : a ≤ fin y hy)
@@ -156,7 +148,7 @@ Section Subadditive.
     - intro N.
       assert (lenJ : forall m, 0 ≤ interval_length J m).
       { intro m. exact (sub_nonneg_of_le _ _ (ok m)). }
-      refine (Rle_trans _ _ _ (sum_range_le_of_leq _ lenJ (S N) (tri (S N))
+      refine (Rle_trans _ _ _ (sum_range_le_length _ lenJ (S N) (tri (S N))
                                  (leq_add_r (S N) (tri N))) _).
       refine (transport (fun w => w ≤ _)
                 (fold_range_diag (fun k j => interval_length (C k).1 j) (S N))^ _).

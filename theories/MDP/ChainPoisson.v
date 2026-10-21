@@ -95,7 +95,7 @@ Section Solution.
     { refine (Un_cv_ext (fun N => poisson_partial t g (S N) s - g s) _ _ (fun N => _)
                 (CV_minus _ _ _ _ (Un_cv_shift_S _ _ (poisson_cv s)) (Un_cv_const _))).
       unfold poisson_partial. rewrite pmf_expect_sum_range.
-      rewrite <- (nat_add_1 N), sum_range_split_tail.
+      rewrite <- (nat_add_1 N), sum_range_add_tail.
       change (sum_range (fun n => chain_iter t n g s) 1) with (0 + g s).
       transitivity (sum_range (fun i => chain_iter t (i + 1) g s) N); [ring_paths |].
       apply fold_range_ext. intros i _. rewrite nat_add_1. reflexivity. }

@@ -74,10 +74,10 @@ Section Bounds.
   Lemma gap_control (K d : nat) (hd : (d <= K + K)%nat) (x : X)
     : Rabs (partial (K * K + d) x) ≤ Rabs (partial (K * K) x) + gap K x.
   Proof.
-    unfold partial. rewrite (sum_range_split (fun k => centered P f k x) (K * K) d).
+    unfold partial. rewrite (sum_range_add (fun k => centered P f k x) (K * K) d).
     refine (Rle_trans _ _ _ (Rabs_triang _ _) (Rplus_le_compat_l _ _ _ _)).
     refine (Rle_trans _ _ _ (Rabs_sum_range_le _ d) _).
-    exact (sum_range_le_leq _ (fun i => Rabs_pos _) d _ (leq_succ_r hd)).
+    exact (sum_range_le_length _ (fun i => Rabs_pos _) d _ (leq_succ_r hd)).
   Qed.
 
   Lemma B_nonneg (B : R) (hB : forall k, variance P (f k) ≤ B) : 0 ≤ B.
@@ -137,7 +137,7 @@ Section Bounds.
                 ≤ expectation P (fun x => INR q * sum_range (fun i => y i x * y i x) q)).
     { refine (markov P _ _ _ (measurable_ge_event _ t) (t * t) _).
       - intro x. refine (Rmult_le_pos _ _ (INR_nonneg q) _).
-        exact (sum_range_le_leq _ (fun i => Rle_0_sqr _) 0 q (leq_zero_l _)).
+        exact (sum_range_le_length _ (fun i => Rle_0_sqr _) 0 q (leq_zero_l _)).
       - intros x e. refine (Rle_trans _ _ _ (sqr_le_of_abs _ _ (Rlt_le_incl _ _ pt) _) _).
         { exact (Rle_trans _ _ _ e (Rle_abs _)). }
         assert (ee : sum_range (fun i => Rabs (y i x) * Rabs (y i x)) q

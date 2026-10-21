@@ -1,8 +1,6 @@
 (** Squares and finite sums of reals, for the strong law of large
     numbers. Every [n] is [K² + d] with [d ≤ 2K], so lies between
-    consecutive squares. A finite sum splits at any index; a sum of
-    non-negative terms grows with its length; a sum of terms at most [B]
-    is at most [n B]; a sum over [m < a] is a sum over any longer range of
+    consecutive squares. A sum of terms at most [B] is at most [n B]; a sum over [m < a] is a sum over any longer range of
     the terms with [m < a]. The finite Cauchy-Schwarz bound
     [(Σ_{i < m} aᵢ)² ≤ m Σ_{i < m} aᵢ²] follows by induction from
     [2 b aᵢ ≤ aᵢ² + b²]. [INR] carries products and sums of naturals to
@@ -41,25 +39,6 @@ Proof.
       change ((K * K + (K + K)).+1 = (K + K * K.+1).+1)%nat. apply ap.
       rewrite nat_mul_succ_r, (nat_add_comm (K * K) K), nat_add_assoc.
       rewrite (nat_add_comm (K * K + K) K), (nat_add_comm (K * K) K). reflexivity.
-Qed.
-
-Lemma sum_range_split (g : nat -> R) (a d : nat)
-  : sum_range g (a + d) = sum_range g a + sum_range (fun i => g (a + i)%nat) d.
-Proof.
-  induction d as [| d IH].
-  - rewrite nat_add_zero_r. change (sum_range g a = sum_range g a + 0). ring_paths.
-  - rewrite nat_add_succ_r.
-    change (sum_range g (a + d) + g (a + d)%nat
-            = sum_range g a + (sum_range (fun i => g (a + i)%nat) d + g (a + d)%nat)).
-    rewrite IH. ring_paths.
-Qed.
-
-Lemma sum_range_le_leq (g : nat -> R) (hg : forall i, 0 ≤ g i) (d n : nat) (hd : (d <= n)%nat)
-  : sum_range g d ≤ sum_range g n.
-Proof.
-  induction hd as [| n hd IH].
-  - exact (Rle_refl _).
-  - change (sum_range g d ≤ sum_range g n + g n). pose proof (hg n). linarith.
 Qed.
 
 Lemma cross_le (a : nat -> R) (b : R) (m : nat)
@@ -120,7 +99,7 @@ Lemma sum_range_indicator (g : nat -> R) (a M : nat) (h : (a <= M)%nat)
   : sum_range g a
     = sum_range (fun m => match dec (m < a)%nat with inl _ => 1 | inr _ => 0 end * g m) M.
 Proof.
-  rewrite <- (nat_add_sub_r_cancel h). rewrite sum_range_split.
+  rewrite <- (nat_add_sub_r_cancel h). rewrite sum_range_add.
   set (F := fun m => match dec (m < a)%nat with inl _ => 1 | inr _ => 0 end * g m).
   assert (e1 : sum_range F a = sum_range g a).
   { refine (fold_range_ext _ _ _ _ a _). intros i hi. unfold F.

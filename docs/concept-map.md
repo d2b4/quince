@@ -513,20 +513,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 Found by the second section 5 review (2026-10-20).
 
-- **S5-4. Splitting a range sum and its growth with the length are
-  proved in six files.** `Analysis/AbsoluteSeries`'s
-  `sum_range_split_tail` and `Analysis/SquareSums`' `sum_range_split`
-  both split `sum_range g (a + d)` (the tail shifted by `a`);
-  `SquareSums`' `sum_range_le_leq`, `Measure/LebesgueOuter`'s
-  `sum_range_le_of_leq`, `Probability/UnionBound`'s `sum_range_le_add`
-  and `Analysis/RobbinsSiegmundPath`'s `sum_range_succ_le` all say a
-  sum of nonnegative terms grows with its length, and
-  `MDP/TsitsiklisShift`'s `sum_range_tail_le` follows from the two.
-  `Hierarchy/RangeSum` has neither law. Fixing it gives later series
-  and stochastic-approximation files one lemma each to cite. Builds on
-  it: about thirty references in eighteen files. Fix: `sum_range_add`
-  over a semiring and `sum_range_le_length` over an ordered semiring in
-  `Hierarchy/RangeSum`; the copies are deleted and callers cite them.
 - **S5-5. Range-sum laws `Hierarchy/RangeSum` already has are restated
   for `R`.** `Analysis/AbsoluteSeries`'s `sum_range_Rle` and
   `sum_range_Rnonneg` are `RangeSum`'s `sum_range_le` and

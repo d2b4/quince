@@ -134,7 +134,7 @@ Lemma cv_infty_tail (c : nat -> R) (N : nat)
 Proof.
   intros hc M. refine (Trunc_functor (-1) _ (hc (M + sum_range c N))). intros [K hK]. exists K.
   intros n hn. pose proof (hK (n + N)%nat (leq_trans hn (leq_add_r n N))) as h.
-  rewrite sum_range_split_tail in h. linarith.
+  rewrite sum_range_add_tail in h. linarith.
 Qed.
 
 (** The lemma of Derman and Sacks. *)

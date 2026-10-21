@@ -50,16 +50,6 @@ Proof.
     rewrite <- IH. ring_paths.
 Qed.
 
-Lemma sum_range_le_add (f : nat -> R) (hf : forall k, 0 ≤ f k) (a d : nat)
-  : sum_range f a ≤ sum_range f (d + a).
-Proof.
-  induction d as [| d IH].
-  - exact (Rle_refl _).
-  - change (sum_range f a ≤ sum_range f (d + a) + f (d + a)%nat).
-    exact (Rle_trans _ _ _ IH
-             (Rle_rewrite_l (Rplus_0_r _) (Rplus_le_compat _ _ _ _ (Rle_refl _) (hf _)))).
-Qed.
-
 (** * 2. Finite unions *)
 
 (** The events [U 0, ..., U n], joined. *)

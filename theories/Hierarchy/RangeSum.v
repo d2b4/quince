@@ -4,8 +4,9 @@
     [zero] and [mult], [one]. The laws are those of Mathlib's
     [Finset.sum_range_*]: extension, the unit, shifting the index,
     pointwise operations under a commutative monoid; distributivity,
-    the constant sum and negation under the semiring and ring classes;
-    non-negativity and monotonicity under an ordered ring. Sums over
+    splitting after the first terms, the constant sum and negation under
+    the semiring and ring classes; non-negativity, monotonicity and
+    growth with the length under an ordered ring. Sums over
     lists and finite types are Combinatorics/ListSum.v.
 
     Original. Statement shapes from Mathlib Algebra.BigOperators (the
@@ -79,6 +80,17 @@ Section FoldMonoid.
     - exact (ap (fun w => op w (f (S n))) IH @ (sg_assoc (f O) _ _)^).
   Qed.
 
+  (** Splitting a range after its first [n] terms. *)
+  Lemma fold_range_add (f : nat -> A) (n d : nat)
+    : fold_range op unit f (n + d)%nat
+      = op (fold_range op unit f n) (fold_range op unit (fun i => f (n + i)%nat) d).
+  Proof.
+    induction d as [| d IH].
+    - exact (ap (fold_range op unit f) (nat_add_zero_r n) @ (monoid_unit_r _)^).
+    - refine (ap (fold_range op unit f) (nat_add_succ_r n d) @ _).
+      exact (ap (fun w => op w (f (n + d)%nat)) IH @ (sg_assoc _ _ _)^).
+  Qed.
+
 End FoldMonoid.
 
 Section FoldCommutativeMonoid.
@@ -143,6 +155,18 @@ Section SumSemiRing.
                @ ap (fun w => w + of_nat n * c) (monoid_unit_l (op := mult) (unit := one) c)^).
   Qed.
 
+  Lemma sum_range_add (f : nat -> A) (n d : nat)
+    : sum_range f (n + d)%nat = sum_range f n + sum_range (fun i => f (n + i)%nat) d.
+  Proof. exact (fold_range_add f n d). Qed.
+
+  (** The same with the first [n] terms written last in the length. *)
+  Lemma sum_range_add_tail (f : nat -> A) (d n : nat)
+    : sum_range f (d + n)%nat = sum_range f n + sum_range (fun i => f (i + n)%nat) d.
+  Proof.
+    refine (ap (sum_range f) (nat_add_comm d n) @ sum_range_add f n d @ ap (plus _) _).
+    exact (fold_range_ext _ _ _ _ d (fun i _ => ap f (nat_add_comm n i))).
+  Qed.
+
 End SumSemiRing.
 
 Section SumRing.
@@ -191,6 +215,16 @@ Section SumOrderedRing.
     - exact (reflexivity 0).
     - exact (ordered_ring_plus_le _ _ _ _ (IH (fun i p => h i (leq_succ_r p)))
                (h n (leq_refl _))).
+  Qed.
+
+  (** A sum of nonnegative terms grows with its length. *)
+  Lemma sum_range_le_length (f : nat -> A) (h : forall i, 0 ≤ f i) (n m : nat) (p : (n <= m)%nat)
+    : sum_range f n ≤ sum_range f m.
+  Proof.
+    induction p as [| m p IH]; [exact (reflexivity _) |].
+    refine (transitivity IH _).
+    refine (transport (fun w => w ≤ sum_range f m + f m) (monoid_unit_r (sum_range f m)) _).
+    exact (ordered_ring_plus_le _ _ _ _ (reflexivity _) (h m)).
   Qed.
 
 End SumOrderedRing.

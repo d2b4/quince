@@ -100,7 +100,7 @@ Lemma cv_infty_shift (f : nat -> R) (j : nat)
 Proof.
   intros hu M. refine (Trunc_functor (-1) _ (hu (M + sum_range f j))). intros [N hN]. exists N.
   intros n hn. pose proof (hN (j + n)%nat (leq_trans hn (leq_add_l n j))) as h.
-  rewrite sum_range_split in h. linarith.
+  rewrite sum_range_add in h. linarith.
 Qed.
 
 (** * 3. The generalised harmonic series *)

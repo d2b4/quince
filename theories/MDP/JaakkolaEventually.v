@@ -74,7 +74,7 @@ Section UniformTails.
     refine (ae_mono mu _ _ (fun x v => _)
               (ae_and mu _ _ (hN N hN0) (hN (M + N)%nat (leq_trans hN0 (leq_add_l N M))))).
     destruct v as [v1 v2]. cbn beta in v1, v2. unfold Rdist in v1, v2.
-    pose proof (sum_range_split_tail (fun k => a k x * a k x) M N) as e. cbn beta in e.
+    pose proof (sum_range_add_tail (fun k => a k x * a k x) M N) as e. cbn beta in e.
     pose proof (Rle_abs (sum_range (fun k => a k x * a k x) (M + N) - L x)).
     pose proof (Rle_abs (- (sum_range (fun k => a k x * a k x) N - L x))) as k. rewrite Rabs_Ropp in k.
     set (s1 := sum_range (fun k => a k x * a k x) N) in *.

@@ -87,14 +87,14 @@ Section Weighted.
     (h : forall i, Rabs (sum_range d (i + m) - sum_range d m) ≤ eta) (i : nat)
     : Rdist (sum_range (fun j => d j * w j) (i + m)) (sum_range (fun j => d j * w j) m) ≤ eta.
   Proof.
-    unfold Rdist. rewrite sum_range_split_tail.
+    unfold Rdist. rewrite sum_range_add_tail.
     assert (e : sum_range (fun j => d j * w j) m + sum_range (fun j => d (j + m)%nat * w (j + m)%nat) i
                 - sum_range (fun j => d j * w j) m
                 = sum_range (fun j => d (j + m)%nat * w (j + m)%nat) i) by ring_paths.
     rewrite e.
     refine (Rle_trans _ _ _ (abel_ineq (fun j => d (j + m)%nat) (fun j => w (j + m)%nat) eta
                                (fun j => hw0 _) (fun j => hw _) (fun i' => _) i) _).
-    - pose proof (h i') as k. rewrite sum_range_split_tail in k.
+    - pose proof (h i') as k. rewrite sum_range_add_tail in k.
       assert (e' : sum_range d m + sum_range (fun j => d (j + m)%nat) i' - sum_range d m
                    = sum_range (fun j => d (j + m)%nat) i') by ring_paths.
       rewrite e' in k. exact k.

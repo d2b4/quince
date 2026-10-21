@@ -177,7 +177,7 @@ Section EtemadiNonneg.
     : sum_range (fun k => f k x) N
       = total f N x + (sum_range (fun k => f k x) m0 - total f m0 x).
   Proof.
-    rewrite <- (nat_add_sub_r_cancel hN). unfold total. rewrite !sum_range_split.
+    rewrite <- (nat_add_sub_r_cancel hN). unfold total. rewrite !sum_range_add.
     assert (e : sum_range (fun i => cut f (m0 + i) x) (N - m0)
                 = sum_range (fun i => f (m0 + i)%nat x) (N - m0)).
     { refine (fold_range_ext _ _ _ _ _ _). intros i _. unfold cut.
@@ -201,7 +201,7 @@ Section EtemadiNonneg.
       exact (tr (exist (fun j => sup (fun i => limsup_event (deviation P f j (/ INR (S i)))) x)
                    j (tr (exist (fun i => limsup_event (deviation P f j (/ INR (S i))) x) i d)))). }
     pose proof (geometric_interpolation (fun n => total f n x)
-                  (fun n m h => sum_range_le_leq _ (fun i => cut_nonneg f h0 i x) n m h)
+                  (fun n m h => sum_range_le_length _ (fun i => cut_nonneg f h0 i x) n m h)
                   (fun n => total_nonneg f h0 n x) _
                   (expectation_nonneg P _ (h0 0%nat))
                   (fun j => index_cv hlaw j x (nd j))) as tc.

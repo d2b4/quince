@@ -73,7 +73,7 @@ End ShiftFiltration.
 Lemma sum_range_tail_le (g : nat -> R) (hg : forall k, 0 ≤ g k) (N M : nat)
   : sum_range (fun k => g (k + N)%nat) M ≤ sum_range g (N + M).
 Proof.
-  rewrite sum_range_split.
+  rewrite sum_range_add.
   pose proof (sum_range_nonneg g N (fun i _ => hg i)) as p.
   pose proof (fold_range_ext plus zero (fun k => g (k + N)%nat) (fun i => g (N + i)%nat) M
                 (fun i _ => ap g (nat_add_comm i N))) as e.

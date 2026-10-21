@@ -151,7 +151,7 @@ Section Bounds.
     { intros n. unfold g. pose proof (b0 n). pose proof (b1 n).
       refine (Rle_trans _ _ _ (Rmult_le_compat_nonneg _ _ _ _ (b0 n) (b0 n) (b1 n) (b1 n)) _).
       rewrite Rmult_1_l. exact (Rle_refl _). }
-    pose proof (sum_range_split g K N) as e1. pose proof (sum_range_split g N K) as e2.
+    pose proof (sum_range_add g K N) as e1. pose proof (sum_range_add g N K) as e2.
     rewrite (nat_add_comm K N) in e1.
     pose proof (sum_range_nonneg (fun i => g (K + i)%nat) N (fun i _ => g0 _)).
     pose proof (sum_range_le g (fun _ => 1) N (fun i _ => g1 i)).

@@ -50,10 +50,6 @@ Section Path.
     destruct hx as [t e]. rewrite e. exact (hC t).
   Qed.
 
-  Lemma sum_range_succ_le (u : nat -> R) (h : forall t, 0 ≤ u t) (t : nat)
-    : sum_range u t ≤ sum_range u (S t).
-  Proof. change (sum_range u t ≤ sum_range u t + u t). pose proof (h t). linarith. Qed.
-
   (** * 2. The path of the Robbins-Siegmund lemma *)
 
   Context (v z c : nat -> R) (hv : forall t, 0 ≤ v t) (hz : forall t, 0 ≤ z t)
@@ -65,14 +61,14 @@ Section Path.
     (hw : Un_cv (fun t => sum_range c t - v t - sum_range z t) w)
     : ({l : R & Un_cv v l} * {s : R & infinite_sum z s})%type.
   Proof.
-    destruct (growing_bounded_cv (sum_range c) (sum_range_succ_le c hc) C hC) as [lc hlc].
+    destruct (growing_bounded_cv (sum_range c) (fun t => sum_range_le_length c hc t (S t) (leq_succ_r (leq_refl t))) C hC) as [lc hlc].
     assert (hp : Un_cv (fun t => v t + sum_range z t) (lc - w)).
     { refine (Un_cv_ext _ _ _ _ (CV_minus _ _ _ _ hlc hw)). intros t. ring_paths. }
     assert (hbz : bound (EUn (sum_range z))).
     { pose proof (Un_cv_bounded _ _ hp) as hb. strip_truncations. destruct hb as [M [_ hM]].
       refine (tr (M; _)). intros x hx. strip_truncations. destruct hx as [t e]. rewrite e.
       pose proof (hM t). pose proof (hv t). pose proof (Rle_abs (v t + sum_range z t)). linarith. }
-    destruct (growing_cv (sum_range z) (sum_range_succ_le z hz) hbz) as [lz hlz].
+    destruct (growing_cv (sum_range z) (fun t => sum_range_le_length z hz t (S t) (leq_succ_r (leq_refl t))) hbz) as [lz hlz].
     split.
     - exists (lc - w - lz). refine (Un_cv_ext _ _ _ _ (CV_minus _ _ _ _ hp hlz)). intros t.
       ring_paths.

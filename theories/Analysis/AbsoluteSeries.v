@@ -154,24 +154,13 @@ Qed.
 
 (** * 4. Tails of series *)
 
-(** The first [k + m] terms: the first [m], then [k] more from [m]. *)
-Lemma sum_range_split_tail (a : nat -> R) (k m : nat)
-  : sum_range a (k + m) = sum_range a m + sum_range (fun i => a (i + m)%nat) k.
-Proof.
-  induction k as [| k IH].
-  - change (sum_range a m = sum_range a m + 0). ring_paths.
-  - change (sum_range a (k + m) + a (k + m)%nat
-            = sum_range a m + (sum_range (fun i => a (i + m)%nat) k + a (k + m)%nat)).
-    rewrite IH. ring_paths.
-Qed.
-
 Lemma infinite_sum_tail (a : nat -> R) (l : R) (hs : infinite_sum a l) (N : nat)
   : infinite_sum (fun k => a (k + N)%nat) (l - sum_range a N).
 Proof.
   refine (Un_cv_ext (fun m => sum_f_R0 a (m + N) - sum_range a N) _ _ (fun m => _)
             (CV_minus _ _ _ _ (Un_cv_shift _ _ N hs) (Un_cv_const _))).
   change (sum_range a (S m + N) - sum_range a N = sum_range (fun k => a (k + N)%nat) (S m)).
-  rewrite sum_range_split_tail. ring_paths.
+  rewrite sum_range_add_tail. ring_paths.
 Qed.
 
 (** Partial sums of non-negative terms are at most the sum. *)
@@ -180,10 +169,10 @@ Lemma sum_range_le_lim (a : nat -> R) (h0 : forall k, 0 ≤ a k) (l : R) (hs : i
   : sum_range a n ≤ l.
 Proof.
   refine (Un_cv_le (fun _ => sum_range a n) _ _ _ (Un_cv_const _) (Un_cv_shift _ _ n hs) (fun m => _)).
-  exact (Rle_rewrite_r (sum_range_split_tail a (S m) n)^
+  exact (Rle_rewrite_r (sum_range_add_tail a (S m) n)^
            (Rle_plus_nonneg _ _ (sum_range_Rnonneg _ (S m) (fun i => h0 _)))).
 Qed.
 
-Example sum_range_split_tail_two (a : nat -> R)
+Example sum_range_add_tail_two (a : nat -> R)
   : sum_range a (2 + 1) = sum_range a 1 + (a 1%nat + a 2%nat).
-Proof. rewrite sum_range_split_tail. cbn. ring_paths. Qed.
+Proof. rewrite sum_range_add_tail. cbn. ring_paths. Qed.

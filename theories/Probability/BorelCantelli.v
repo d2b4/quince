@@ -160,7 +160,7 @@ Section BorelCantelli.
     rewrite (block_compl P U mU h m n) in le.
     (* the block's sum is at least [Σ_{k ≤ n} p k - Σ_{k < m} p k ≥ 2 / ε] *)
     assert (hS : / (eps / 2) ≤ sum_f_R0 (fun k => p (m + k)%nat) n).
-    { pose proof (sum_tail p m n) as t. pose proof (sum_range_le_add p hp (S n) m) as a.
+    { pose proof (sum_tail p m n) as t. pose proof (sum_range_le_length p hp (S n) (m + S n)%nat (leq_add_l _ _)) as a.
       change (sum_range p (S n)) with (sum_f_R0 p n) in a.
       rewrite <- t in a. clearbody p. clear t. linarith. }
     pose proof (small_of_prod _ _ _ A0 pe2 A1 hS) as sm.
