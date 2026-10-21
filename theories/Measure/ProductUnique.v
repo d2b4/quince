@@ -1,15 +1,15 @@
-(** The product of two finite measures is unique, and
-    the two iterated integrals of an indicator agree. With [μ] finite too
+(** The product of two finite measures is unique. With [μ] finite too
     the product measure of Measure/ProductMeasure is finite, bounded by
     [μ(X) ν(Y)]. Any measure on [X × Y] giving each rectangle [A × B]
     the value [μ(A) ν(B)] is then finite and agrees with it on the
     π-system of rectangles and on the whole space, so by Dynkin's
-    theorem (Measure/MeasureUnique) on every measurable subset. The image
-    under the swap [Y × X → X × Y] of the product of [ν] and [μ] is such
-    a measure, so [∫ μ(E^y) dν = ∫ ν(E_x) dμ] for measurable [E]. Both
-    results take countable choice ([HasTrChoice 0 nat]), through which
+    theorem (Measure/MeasureUnique) on every measurable subset. This
+    takes countable choice ([HasTrChoice 0 nat]), through which
     Measure/MeasureUnique reads the generated σ-algebra at the universe
-    of the measures.
+    of the measures. The swap [Y × X → X × Y] is measurable and takes
+    rectangles to rectangles; Measure/ProductSigmaUnique uses it to show
+    [∫ μ(E^y) dν = ∫ ν(E_x) dμ] for measurable [E] and σ-finite
+    measures, finite ones among them (SigmaFinite's [exhaustion_finite]).
 
     Original; Folland, *Real Analysis*, section 2.5 (Theorem 2.36), for
     the statements; FormalML ProbTheory/ProductSpace ([product_ps_unique],
@@ -18,12 +18,12 @@
     Contents:
     1. Finiteness
     2. Uniqueness
-    3. The two iterated integrals of an indicator
+    3. The swap of the factors
 
     Layer: Measure.
     Dependencies: SigmaAlgebra, SigmaGenerated, MeasurableMap, Borel,
-    FiniteMeasure, ExtendedReal, ExtendedSeries, Measure, Integral, IntegralScaling,
-    ExtendedToReal, MeasureUnique, ChangeOfVariables, ProductSigma,
+    FiniteMeasure, ExtendedReal, ExtendedSeries, Measure, IntegralScaling,
+    ExtendedToReal, MeasureUnique, ProductSigma,
     ProductMeasure; Reals Axioms; Hierarchy Operations, Notations,
     HPropLattice, Subsets; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Projective.
@@ -34,8 +34,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
 From Quince.Reals Require Import Axioms.
 From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Borel FiniteMeasure
-  ExtendedReal ExtendedSeries Measure Integral IntegralScaling ExtendedToReal MeasureUnique
-  ChangeOfVariables
+  ExtendedReal ExtendedSeries Measure IntegralScaling ExtendedToReal MeasureUnique
   ProductSigma ProductMeasure.
 
 Local Open Scope hierarchy_scope.
@@ -113,7 +112,7 @@ Section ProductUnique.
                          (fun U => to_real (prod_measure mu nu U)) is_rectangle mC hC ht E mE)).
   Qed.
 
-  (** * 3. The two iterated integrals of an indicator *)
+  (** * 3. The swap of the factors *)
 
   Lemma rect_swap (A : X -> HProp) (B : Y -> HProp)
     : preimage swap_pair (rect A B) = rect B A.
@@ -124,15 +123,6 @@ Section ProductUnique.
   Proof.
     refine (measurable_into_generated swap_pair is_rectangle _).
     intros V [A [B [mA [mB p]]]]. destruct p. rewrite rect_swap. exact (measurable_rect B A mB mA).
-  Qed.
-
-  Theorem iterated_indicator `{HasTrChoice 0 nat} (E : X * Y -> HProp) (mE : measurable_prod E)
-    : lintegral nu (fun y => mu (section_r E y)) = lintegral mu (fun x => nu (section_l E x)).
-  Proof.
-    pose proof (ismeasure_prod_measure nu mu (measurable_section_measure mu hmu)).
-    refine (prod_measure_unique (epushforward swap_pair (prod_measure nu mu)) _ E mE).
-    intros A B mA mB. unfold epushforward. rewrite rect_swap.
-    exact (prod_measure_rect nu mu B A mB (hmu A mA) @ ennreal_mult_comm _ _).
   Qed.
 
 End ProductUnique.
