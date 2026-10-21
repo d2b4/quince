@@ -175,9 +175,3 @@ maintain status columns.
   on 2026-10-20. The session that made the change did not edit
   `AGENTS.md`, the agents' instruction file, on a relayed request; the
   owner should change both references.
-- 2026-10-20: Owner request (Dan): `daaede1` checked in a binary,
-  `scripts/__pycache__/test_check_standards.cpython-312.pyc`, which
-  Python writes whenever `make verify`'s test runner imports the
-  checker. Untrack it with `git rm --cached` (no history rewrite),
-  ignore Python bytecode (`__pycache__/`, `*.pyc`) in `.gitignore`, and
-  check that a fresh `make verify` leaves `git status` clean.

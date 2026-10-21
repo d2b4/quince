@@ -20,6 +20,10 @@
 .*.aux
 .coqdeps.d
 
+# Python bytecode
+__pycache__/
+*.pyc
+
 # Editor and tool state
 .claude/settings.local.json
 .vscode/
