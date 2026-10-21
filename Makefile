@@ -1,6 +1,8 @@
 # Quince build entry points. dune builds the Rocq theory (dune-project,
 # theories/dune); this file only wraps it and the toolchain scripts.
-# Keep -j4: more parallel jobs have run out of memory under the 6G cap.
+# -j8 (raised from -j4 at Dan Blick's request, 2026-10-21): eight workers of
+# 300–440 MB fit the 6G cap; the out-of-memory kills of 2026-10-19 and 20 were
+# 20-job builds and hung proofs.
 
 ROOT_DIR := $(abspath .)
 OPAM_SWITCH ?= $(ROOT_DIR)
@@ -16,7 +18,7 @@ endif
 all: build
 
 build:
-	$(OPAM_EXEC) dune build -j4
+	$(OPAM_EXEC) dune build -j8
 
 setup:
 	./scripts/setup.sh

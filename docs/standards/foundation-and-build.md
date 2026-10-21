@@ -15,7 +15,7 @@ root onto dune's output with its single `-R _build/default/theories
 Quince` line; no other `-Q` or `-R` lines.
 
 **One build.** dune builds the theory (`dune-project`, `theories/dune`);
-the top-level `Makefile` wraps it (`dune build -j4`) and the scripts.
+the top-level `Makefile` wraps it (`dune build -j8`) and the scripts.
 dune takes every `.v` file under `theories/`, so adding a file needs no
 list entry. It removes a deleted module's output, rebuilds by content
 hash and stops early when an interface does not change, so `make verify`
