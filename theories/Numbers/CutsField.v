@@ -18,8 +18,9 @@
     5. The Archimedean ordered field
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsRing, RationalsOrder,
-    RationalsOrderedField, RationalsTactic, RationalsMinMax, Cuts, CutsAdd, CutsAddLaws,
+    Dependencies: Rationals, RationalsRing, RationalsField,
+    RationalsOrder, RationalsOrderedField, RationalsTactic,
+    RationalsMinMax, Linarith, Cuts, CutsAdd, CutsAddLaws,
     CutsMult, CutsMultLaws, CutsOrder, CutsOrderAlg, CutsInv,
     CutsInvLaw, CutsRing, Hierarchy Operations, Notations, Orders,
     Monoid, Ring, Field, OrderedRing; HoTT Basics, Types,
@@ -29,9 +30,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing.
-From Quince.Numbers Require Import Rationals RationalsRing RationalsOrder RationalsOrderedField
-  RationalsTactic RationalsMinMax Cuts CutsAdd CutsAddLaws CutsMult CutsMultLaws CutsOrder CutsOrderAlg CutsInv
-  CutsInvLaw CutsRing.
+From Quince.Numbers Require Import Rationals RationalsRing RationalsField RationalsOrder
+  RationalsOrderedField RationalsTactic RationalsMinMax Linarith Cuts CutsAdd CutsAddLaws
+  CutsMult CutsMultLaws CutsOrder CutsOrderAlg CutsInv CutsInvLaw CutsRing.
 From Stdlib Require Import Setoid Morphisms Ring.
 Local Open Scope hierarchy_scope.
 
@@ -48,9 +49,8 @@ Qed.
 Lemma cut_neg_pos (x : Cut) : cut_lt x cut_zero -> cut_lt cut_zero (cut_neg x).
 Proof.
   intro h. refine (Trunc_functor (-1) _ h). intros [q [u l]]. change (q < 0) in l.
-  assert (n0 : - (0 : Q) = 0) by q_ring.
   exists (- q). split.
-  - exact (Q_lt_rewrite_l n0 (Q_neg_lt q 0 l)).
+  - change (0 < - q). linarith.
   - change (upper x (- - q)). refine (transport (upper x) _ u). q_ring.
 Qed.
 

@@ -17,7 +17,7 @@
     Layer: Numbers.
     Dependencies: Rationals, RationalsRing, RationalsField,
     RationalsOrder, RationalsOrderedField, RationalsTactic,
-    RationalsMinMax, Cuts, CutsAdd, CutsOrder, Hierarchy Operations, Notations,
+    RationalsMinMax, Linarith, Cuts, CutsAdd, CutsOrder, Hierarchy Operations, Notations,
     OrderedRing; HoTT Basics, Types, Truncations; Stdlib Setoid,
     Morphisms, Ring, Field.
 
@@ -26,7 +26,7 @@
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing.
 From Quince.Numbers Require Import Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsTactic RationalsMinMax Cuts CutsAdd CutsOrder.
+  RationalsOrderedField RationalsTactic RationalsMinMax Linarith Cuts CutsAdd CutsOrder.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
@@ -95,17 +95,17 @@ Section Positive.
     - exact (tr (0; tr (inl (Q_le_refl 0)))).
     - refine (Trunc_functor (-1) _ pos_lower). intros [a [la pa]].
       pose proof (Q_inv_pos a pa) as ia.
-      exists (/ a + 1). refine (tr (Q_lt_trans _ _ _ ia (Q_lt_add_pos _ 1 idpath), (a; ((la, pa), _)))).
-      exact (Q_gt_one_of_inv _ a pa (Q_lt_add_pos _ 1 idpath)).
+      assert (ia1 : / a < / a + 1) by linarith. assert (ia0 : 0 < / a + 1) by linarith.
+      exists (/ a + 1). exact (tr (ia0, (a; ((la, pa), Q_gt_one_of_inv _ a pa ia1)))).
     - intro q. split.
       + intro h. refine (Trunc_rec _ h). intros [n | [b [ub m]]].
         * refine (Trunc_functor (-1) _ (cut_upper_inhabited x)). intros [b ub].
           pose proof (pos_upper b ub) as pb.
-          pose proof (Q_lt_trans _ _ _ pb (Q_lt_add_pos b 1 idpath)) as pb1.
+          assert (b1 : b < b + 1) by linarith. assert (pb1 : 0 < b + 1) by linarith.
           exists (/ (b + 1)). split.
           { exact (Q_le_lt_trans _ _ _ n (Q_inv_pos _ pb1)). }
           { exact (tr (inr (b; (ub, Q_mult_lt_one_of_inv _ b pb
-                       (Q_inv_lt_inv _ _ pb (Q_lt_add_pos b 1 idpath)))))). }
+                       (Q_inv_lt_inv _ _ pb b1))))). }
         * pose proof (pos_upper b ub) as pb.
           pose proof (Q_lt_inv_of_mult q b pb m) as qi.
           apply tr. exists (Q_mid q (/ b)). split.

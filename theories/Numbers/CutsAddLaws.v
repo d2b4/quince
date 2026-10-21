@@ -18,7 +18,7 @@
     Layer: Numbers.
     Dependencies: Rationals, RationalsRing, RationalsField,
     RationalsOrder, RationalsOrderedField, RationalsMinMax,
-    RationalsTactic, Cuts, CutsApprox, CutsAdd, Hierarchy Operations,
+    RationalsTactic, Linarith, Cuts, CutsApprox, CutsAdd, Hierarchy Operations,
     Notations, OrderedRing; HoTT Basics, Types, Truncations; Stdlib
     Setoid, Morphisms, Ring, Field.
 
@@ -27,7 +27,7 @@
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing.
 From Quince.Numbers Require Import Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsTactic RationalsMinMax Cuts CutsApprox CutsAdd.
+  RationalsOrderedField RationalsTactic RationalsMinMax Linarith Cuts CutsApprox CutsAdd.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
@@ -84,18 +84,18 @@ Section Laws.
     apply path_cut; intro q; split.
     - intro h. refine (Trunc_rec _ h). intros [r [s [[l p] e]]].
       change (s < 0) in p. refine (lower_down x q r _ l).
-      refine (Q_lt_rewrite_l e^ (Q_lt_rewrite_r (Q_plus_0_r r)
-                (strict_ordered_ring_plus_lt_l r s 0 p))).
+      rewrite e. linarith.
     - intro l. refine (Trunc_rec _ (fst (cut_lower_rounded x q) l)). intros [r [p l']].
       refine (transport (sumset (lower x) (lower cut_zero)) (_ : r + (q - r) = q)
                 (sumset_in _ _ _ _ l' _)); [q_ring |].
-      exact (Q_lt_rewrite_r (Q_plus_neg_r r) (strict_ordered_ring_plus_lt_r q r (- r) p)).
+      change (q - r < 0). linarith.
     - intro h. refine (Trunc_rec _ h). intros [a [s [[u p] e]]].
       change (0 < s) in p. refine (upper_up x a q _ u).
-      exact (Q_lt_rewrite_r e^ (Q_lt_add_pos a s p)).
+      rewrite e. linarith.
     - intro u. refine (Trunc_rec _ (fst (cut_upper_rounded x q) u)). intros [a [p u']].
+      assert (d : 0 < q - a) by linarith.
       refine (transport (sumset (upper x) (upper cut_zero)) (_ : a + (q - a) = q)
-                (sumset_in _ _ _ _ u' (Q_lt_sub_pos a q p))). q_ring.
+                (sumset_in _ _ _ _ u' d)). q_ring.
   Qed.
 
   (** * 4. Inverses *)
@@ -105,21 +105,16 @@ Section Laws.
     apply path_cut; intro q; split.
     - intro h. refine (Trunc_rec _ h). intros [r [s [[l u] e]]].
       change (q < 0).
-      refine (Q_lt_rewrite_l e^ (Q_lt_rewrite_r (_ : - s + s = 0)
-                (strict_ordered_ring_plus_lt_r r (- s) s (lower_lt_upper x _ _ l u)))).
-      q_ring.
+      pose proof (lower_lt_upper x _ _ l u). rewrite e. linarith.
     - intro p. change (q < 0) in p.
-      assert (n0 : - (0 : Q) = 0) by q_ring.
-      pose proof (Q_lt_rewrite_l n0 (Q_neg_lt q 0 p)) as pe.
+      assert (pe : 0 < - q) by linarith.
       refine (Trunc_rec _ (cut_approx x (- q) pe)). intros [c [l u]].
       refine (transport (sumset (lower x) (lower (cut_neg x))) (_ : c + - (c + - q) = q)
                 (sumset_in (lower x) (lower (cut_neg x)) c (- (c + - q)) l
                    (transport (upper x) (_ : c + - q = - - (c + - q)) u))); q_ring.
     - intro h. refine (Trunc_rec _ h). intros [a [b [[u l] e]]].
       change (0 < q).
-      refine (Q_lt_rewrite_r e^ (Q_lt_rewrite_l (_ : - b + b = 0)
-                (strict_ordered_ring_plus_lt_r (- b) a b (lower_lt_upper x _ _ l u)))).
-      q_ring.
+      pose proof (lower_lt_upper x _ _ l u). rewrite e. linarith.
     - intro p. change (0 < q) in p.
       refine (Trunc_rec _ (cut_approx x q p)). intros [c [l u]].
       refine (transport (sumset (upper x) (upper (cut_neg x))) (_ : c + q + - c = q)

@@ -124,6 +124,14 @@ maintain status columns.
   and it fails with "No matching clauses for match" on atoms applied to
   proofs such as `td_KA t hd hm ...` until they are generalized. All
   three fail with an unhelpful message rather than "no certificate".
+- 2026-10-20: two more `linarith` pitfalls, met fixing `S2-5` in the cut
+  files. Over `Q` it needs `RationalsRing` and `RationalsField` imported
+  beside `RationalsOrderedField`, or it fails with "No matching clauses
+  for match" or unresolved `Plus Q` ... `IsOrderedField Q` instances. A
+  goal that is an order fact only up to unfolding, such as `lower
+  cut_zero q` or `upper cut_zero q`, needs `change (q < 0)` first; and a
+  hypothesis destructed after `set (t := ...)` still names the unfolded
+  term, so `t` and it are two atoms: `set` after the `destruct`, `in *`.
 
 - 2026-10-20: importing `Measure/FiniteMeasure` into what is now `MDP/LinearTDNoise`
   (beside `Measure/MeasurableReal`, `Integrable` and `CondExpRealFactor`)

@@ -20,7 +20,7 @@
     Layer: Numbers.
     Dependencies: Rationals, RationalsRing, RationalsField,
     RationalsOrder, RationalsOrderedField, RationalsTactic,
-    RationalsMinMax, QIntervals, Cuts, CutsApprox, Hierarchy
+    RationalsMinMax, Linarith, QIntervals, Cuts, CutsApprox, Hierarchy
     Operations, Notations, OrderedRing; HoTT Basics, Types,
     Truncations; Stdlib Setoid, Morphisms, Ring, Field.
 
@@ -29,7 +29,7 @@
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing.
 From Quince.Numbers Require Import Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsTactic RationalsMinMax QIntervals Cuts CutsApprox.
+  RationalsOrderedField RationalsTactic RationalsMinMax Linarith QIntervals Cuts CutsApprox.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
@@ -124,10 +124,8 @@ Qed.
 
 Lemma Q_bound_pos (a : Q) : 0 < Q_max (- a) (a + 1).
 Proof.
-  destruct (Q_le_lt_dec 0 a) as [h | h].
-  - exact (Q_lt_le_trans _ _ _ (Q_le_lt_trans _ _ _ h (Q_lt_add_pos a 1 idpath)) (Q_le_max_r _ _)).
-  - assert (n0 : - (0 : Q) = 0) by q_ring.
-    exact (Q_lt_le_trans _ _ _ (Q_lt_rewrite_l n0 (Q_neg_lt _ _ h)) (Q_le_max_l _ _)).
+  pose proof (Q_le_max_l (- a) (a + 1)). pose proof (Q_le_max_r (- a) (a + 1)).
+  destruct (Q_le_lt_dec 0 a); linarith.
 Qed.
 
 (** From a coarse box at [a0], [a0 + 1]: every point of [a0, a0 + 1]
@@ -135,8 +133,6 @@ Qed.
 Lemma Q_bound_interval (a0 s : Q) : a0 ≤ s -> s ≤ a0 + 1
   -> prod (- Q_max (- a0) (a0 + 1) ≤ s) (s ≤ Q_max (- a0) (a0 + 1)).
 Proof.
-  intros p q. split.
-  - assert (e : - - a0 = a0) by q_ring.
-    exact (Q_le_trans _ _ _ (Q_le_rewrite_r e (Q_neg_le _ _ (Q_le_max_l (- a0) (a0 + 1)))) p).
-  - exact (Q_le_trans _ _ _ q (Q_le_max_r _ _)).
+  intros p q. pose proof (Q_le_max_l (- a0) (a0 + 1)). pose proof (Q_le_max_r (- a0) (a0 + 1)).
+  split; linarith.
 Qed.

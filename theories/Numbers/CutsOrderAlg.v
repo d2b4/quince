@@ -16,7 +16,7 @@
     Layer: Numbers.
     Dependencies: Rationals, RationalsRing, RationalsField,
     RationalsOrder, RationalsOrderedField, RationalsTactic,
-    RationalsMinMax, RationalsArchimedean, Cuts, CutsApprox, CutsAdd,
+    RationalsMinMax, RationalsArchimedean, Linarith, Cuts, CutsApprox, CutsAdd,
     CutsBox, CutsMult, CutsSep, CutsOrder, Hierarchy Operations,
     Notations, OrderedRing; HoTT Basics, Types, Truncations; Stdlib
     Setoid, Morphisms, Ring.
@@ -26,8 +26,8 @@
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing.
 From Quince.Numbers Require Import Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsTactic RationalsMinMax RationalsArchimedean Cuts CutsApprox
-  CutsAdd CutsBox CutsMult CutsSep CutsOrder.
+  RationalsOrderedField RationalsTactic RationalsMinMax RationalsArchimedean Linarith Cuts
+  CutsApprox CutsAdd CutsBox CutsMult CutsSep CutsOrder.
 From Stdlib Require Import Setoid Morphisms Ring.
 Local Open Scope hierarchy_scope.
 
@@ -43,7 +43,8 @@ Lemma cut_plus_lt_r (x y z : Cut) : cut_lt x y -> cut_lt (cut_plus x z) (cut_plu
 Proof.
   intro h. refine (Trunc_rec _ h). intros [a [ua la]].
   refine (Trunc_rec _ (fst (cut_lower_rounded y a) la)). intros [b [p lb]].
-  refine (Trunc_functor (-1) _ (cut_approx z (b - a) (Q_lt_sub_pos a b p))). intros [c [lc uc]].
+  assert (d : 0 < b - a) by linarith.
+  refine (Trunc_functor (-1) _ (cut_approx z (b - a) d)). intros [c [lc uc]].
   exists (b + c). split.
   - refine (transport (sumset (upper x) (upper z)) (_ : a + (c + (b - a)) = b + c)
               (sumset_in _ _ _ _ ua uc)). q_ring.

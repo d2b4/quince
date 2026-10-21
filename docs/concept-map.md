@@ -504,22 +504,9 @@ inequality lemmas of `Analysis/` are now one call of it.
 ## Known defects, in the order the process takes them
 
 Found by the second section 2 review (2026-10-20); `S2-4` was fixed
-in `29db512`. IDs are stable ([reviewing.md](process/reviewing.md)).
+in `29db512`, and `S2-5` by the commit that removed its entry. IDs
+are stable ([reviewing.md](process/reviewing.md)).
 
-- **S2-5. Linear facts over `Q` proved by hand in the cut files.**
-   `Numbers/RationalsMinMax`, `QIntervals`, `CutsApprox` and eleven
-   `Cuts*` files predate `linarith` and prove linear inequalities over
-   `Q` by chains of `Q_lt_rewrite_l`, `Q_le_rewrite_r`,
-   `Q_plus_lt_compat` and `Q_neg_lt` (about 120 uses), the workaround
-   `linarith` replaced in `Analysis/` on 2026-10-18. `Numbers/Linarith`
-   imports none of these files, and it proves `Q_neg_lt`,
-   `Q_plus_lt_compat`, `Q_sub_pos_lt` and `Q_bound_nonneg` in one call
-   each (checked 2026-10-20). Fixing it shortens the cut proofs and
-   leaves one way to prove a linear fact in section 2. Builds on it:
-   every cut file, which later work on the constructive reals extends.
-   Fix, library-wide as fixes now are: every file of the class (the
-   fourteen above) imports `Numbers/Linarith` and its linear steps over
-   `Q` become calls of it.
 - **S2-6. Section 2's rows explain proofs and history.** The rows of
    reals constructed (a) (490 characters) and (d2) (485) carry dates
    and decisions that belong

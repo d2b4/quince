@@ -16,7 +16,7 @@
     Layer: Numbers.
     Dependencies: Rationals, RationalsRing, RationalsField,
     RationalsOrder, RationalsOrderedField, RationalsTactic,
-    RationalsMinMax, Cuts, CutsApprox, Hierarchy Operations, Notations,
+    RationalsMinMax, Linarith, Cuts, CutsApprox, Hierarchy Operations, Notations,
     OrderedRing; HoTT
     Basics, Types, Truncations; Stdlib Setoid, Morphisms, Ring, Field.
 
@@ -25,7 +25,7 @@
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing.
 From Quince.Numbers Require Import Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsTactic RationalsMinMax Cuts CutsApprox.
+  RationalsOrderedField RationalsTactic RationalsMinMax Linarith Cuts CutsApprox.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
@@ -52,52 +52,45 @@ Proof.
     + intro h. refine (Trunc_rec _ h). intros [r [s [[lr ls] e]]].
       refine (Trunc_rec _ (fst (cut_lower_rounded x r) lr)). intros [r' [p lr']].
       apply tr. exists (r' + s). refine (_, sumset_in _ _ _ _ lr' ls).
-      exact (Q_lt_rewrite_l e^ (strict_ordered_ring_plus_lt_r r r' s p)).
+      rewrite e. linarith.
     + intro h. refine (Trunc_rec _ h). intros [q' [p h']].
       refine (Trunc_rec _ h'). intros [r [s [[lr ls] e]]].
-      pose proof (Q_lt_sub_pos q q' p) as d.
+      assert (d : r - (q' - q) < r) by linarith.
       refine (transport (sumset (lower x) (lower y)) (_ : r - (q' - q) + s = q)
-                (sumset_in _ _ _ _ (lower_down x _ r (Q_sub_pos_lt r _ d) lr) ls)).
+                (sumset_in _ _ _ _ (lower_down x _ r d lr) ls)).
       rewrite e. q_ring.
   - intro r. split.
     + intro h. refine (Trunc_rec _ h). intros [a [b [[ua ub] e]]].
       refine (Trunc_rec _ (fst (cut_upper_rounded x a) ua)). intros [a' [p ua']].
       apply tr. exists (a' + b). refine (_, sumset_in _ _ _ _ ua' ub).
-      exact (Q_lt_rewrite_r e^ (strict_ordered_ring_plus_lt_r a' a b p)).
+      rewrite e. linarith.
     + intro h. refine (Trunc_rec _ h). intros [q [p h']].
       refine (Trunc_rec _ h'). intros [a [b [[ua ub] e]]].
-      pose proof (Q_lt_sub_pos q r p) as d.
+      assert (d : a < a + (r - q)) by linarith.
       refine (transport (sumset (upper x) (upper y)) (_ : a + (r - q) + b = r)
-                (sumset_in _ _ _ _ (upper_up x a _ (Q_lt_add_pos a _ d) ua) ub)).
+                (sumset_in _ _ _ _ (upper_up x a _ d ua) ub)).
       rewrite e. q_ring.
   - intros q hl hu. refine (Trunc_rec _ hl). intros [r [s [[lr ls] e]]].
     refine (Trunc_rec _ hu). intros [a [b [[ua ub] e']]].
-    refine (Q_lt_irrefl q (Q_lt_rewrite_l e^ (Q_lt_rewrite_r e'^ _))).
-    exact (Q_plus_lt_compat _ _ _ _ (lower_lt_upper x r a lr ua) (lower_lt_upper y s b ls ub)).
+    pose proof (lower_lt_upper x r a lr ua). pose proof (lower_lt_upper y s b ls ub).
+    destruct e^. refine (Q_lt_irrefl (a + b) (transport (fun t => t < a + b) e' _)). linarith.
   - intros q r p.
     set (e := (r - q) / Q_two).
-    pose proof (Q_half_of_pos _ (Q_lt_sub_pos q r p)) as pe.
+    assert (pe : 0 < e) by (unfold e, Q_two; linarith).
     assert (Hr : q + e + e = r).
     { transitivity (q + (e + e)); [q_ring |]. unfold e. rewrite Q_halves. q_ring. }
     refine (Trunc_rec _ (cut_approx x e pe)). intros [c [lc uc]].
     refine (Trunc_rec _ (cut_approx y e pe)). intros [d [ld ud]].
     apply tr. destruct (Q_trichotomy q (c + d)) as [[l | k] | g].
     + left.
-      assert (lt : q - d < c).
-      { refine (Q_lt_rewrite_r (_ : c + d - d = c) (strict_ordered_ring_plus_lt_r q _ (- d) l)).
-        q_ring. }
+      assert (lt : q - d < c) by linarith.
       refine (transport (sumset (lower x) (lower y)) (_ : q - d + d = q)
                 (sumset_in _ _ _ _ (lower_down x _ c lt lc) ld)). q_ring.
     + right. refine (transport (sumset (upper x) (upper y)) (_ : c + e + (d + e) = r)
                        (sumset_in _ _ _ _ uc ud)).
       rewrite <- Hr, k. q_ring.
     + right.
-      assert (gt : c + e < r - (d + e)).
-      { refine (Q_lt_rewrite_l (_ : c + d - d + e = c + e) _); [q_ring |].
-        refine (Q_lt_rewrite_r (_ : q + e + e - (d + e) = r - (d + e)) _); [rewrite Hr; q_ring |].
-        refine (Q_lt_rewrite_r (_ : q + (e - d) = q + e + e - (d + e)) _); [q_ring |].
-        refine (Q_lt_rewrite_l (_ : c + d + (e - d) = c + d - d + e) _); [q_ring |].
-        exact (strict_ordered_ring_plus_lt_r _ _ (e - d) g). }
+      assert (gt : c + e < r - (d + e)) by (rewrite <- Hr; linarith).
       refine (transport (sumset (upper x) (upper y)) (_ : r - (d + e) + (d + e) = r)
                 (sumset_in _ _ _ _ (upper_up x (c + e) _ gt uc) ud)). q_ring.
 Defined. (* data: its value is computed with *)
@@ -117,17 +110,18 @@ Proof.
   - intro q. split.
     + intro u. refine (Trunc_functor (-1) (fun h => _) (fst (cut_upper_rounded x (- q)) u)).
       destruct h as [a [p ua]]. exists (- a).
-      refine (Q_lt_rewrite_l (_ : - - q = q) (Q_neg_lt _ _ p), transport (upper x) _ ua); q_ring.
+      refine (_, transport (upper x) _ ua); [linarith | q_ring].
     + intro h. refine (Trunc_rec _ h). intros [r [p u]].
-      exact (upper_up x (- r) (- q) (Q_neg_lt _ _ p) u).
+      exact (upper_up x (- r) (- q) ltac:(linarith) u).
   - intro r. split.
     + intro l. refine (Trunc_functor (-1) (fun h => _) (fst (cut_lower_rounded x (- r)) l)).
       destruct h as [a [p la]]. exists (- a).
-      refine (Q_lt_rewrite_r (_ : - - r = r) (Q_neg_lt _ _ p), transport (lower x) _ la); q_ring.
+      refine (_, transport (lower x) _ la); [linarith | q_ring].
     + intro h. refine (Trunc_rec _ h). intros [q [p l]].
-      exact (lower_down x (- r) (- q) (Q_neg_lt _ _ p) l).
+      exact (lower_down x (- r) (- q) ltac:(linarith) l).
   - intros q u l. exact (cut_disjoint x (- q) l u).
-  - intros q r p. refine (Trunc_functor (-1) _ (cut_located x (- r) (- q) (Q_neg_lt _ _ p))).
+  - intros q r p. assert (p' : - r < - q) by linarith.
+    refine (Trunc_functor (-1) _ (cut_located x (- r) (- q) p')).
     intros [l | u]; [right; exact l | left; exact u].
 Defined. (* data: its value is computed with *)
 

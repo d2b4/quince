@@ -2,25 +2,26 @@
     [dec_max] of [Hierarchy/DecidablePseudoOrder] at [Q] and make [Q] a
     lattice order and so a lattice, and the mixed strict and non-strict
     order lemmas that interval arithmetic on the rationals uses:
-    decision of [≤] against [<], transitivity through either, rewriting, sums, differences, negation, and
-    multiplication by a factor of known sign. Those that
+    decision of [≤] against [<], transitivity through either,
+    rewriting, and multiplication by a factor of known sign. Those that
     [Hierarchy/OrderedRing], [OrderedField] and [OrderedSquares] prove
     for every ordered field are those lemmas at [Q], and the
     non-strict bounds of the minimum and maximum are the lattice-order
-    laws of [Hierarchy/LatticeOfOrder] at [Q].
+    laws of [Hierarchy/LatticeOfOrder] at [Q]. Linear facts about sums,
+    differences and negation have no lemma here: [linarith]
+    ([Numbers/Linarith]) proves each where it is used.
 
     Original; the statement names follow Rocq Stdlib's QArith and
     RIneq where a name exists there; nothing is copied.
 
     Contents:
-    1. Mixed transitivity and decision
-    2. Sums and negation
-    3. Products by a factor of known sign
-    4. [Q_min] and [Q_max]
+    1. Mixed transitivity, decision and rewriting
+    2. Products by a factor of known sign
+    3. [Q_min] and [Q_max]
 
     Layer: Numbers.
     Dependencies: Rationals, RationalsRing, RationalsField,
-    RationalsOrder, RationalsOrderedField, RationalsTactic, Hierarchy
+    RationalsOrder, RationalsOrderedField, RationalsTactic, Linarith, Hierarchy
     Operations, Notations, Orders, OrderedRing, OrderedField,
     OrderedSquares, Lattice, LatticeOfOrder, DecidablePseudoOrder; HoTT
     Basics, Types;
@@ -32,11 +33,11 @@ From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing OrderedField
   OrderedSquares Lattice LatticeOfOrder DecidablePseudoOrder.
 From Quince.Numbers Require Import Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsTactic.
+  RationalsOrderedField RationalsTactic Linarith.
 From Stdlib Require Import Setoid Morphisms Ring.
 Local Open Scope hierarchy_scope.
 
-(** * 1. Mixed transitivity and decision *)
+(** * 1. Mixed transitivity, decision and rewriting *)
 
 Lemma Q_lt_le (x y : Q) : x < y -> x ≤ y.
 Proof. exact (strict_ordered_ring_lt_le x y). Qed.
@@ -52,64 +53,13 @@ Proof. exact (lt_le_trans x y z). Qed.
 Lemma Q_le_lt_trans (x y z : Q) : x ≤ y -> y < z -> x < z.
 Proof. exact (le_lt_trans x y z). Qed.
 
-Lemma Q_le_rewrite_l {x x' y : Q} : x = x' -> x ≤ y -> x' ≤ y.
-Proof. intros []. exact idmap. Qed.
-
-Lemma Q_le_rewrite_r {x y y' : Q} : y = y' -> x ≤ y -> x ≤ y'.
-Proof. intros []. exact idmap. Qed.
-
-(** * 2. Sums and negation *)
-
 Lemma Q_lt_rewrite_l {x x' y : Q} : x = x' -> x < y -> x' < y.
 Proof. intros []. exact idmap. Qed.
 
 Lemma Q_lt_rewrite_r {x y y' : Q} : y = y' -> x < y -> x < y'.
 Proof. intros []. exact idmap. Qed.
 
-Lemma Q_lt_add_pos (r d : Q) : 0 < d -> r < r + d.
-Proof.
-  intro p. exact (Q_lt_rewrite_l (Q_plus_0_r r) (strict_ordered_ring_plus_lt_l r 0 d p)).
-Qed.
-
-Lemma Q_sub_pos_lt (r d : Q) : 0 < d -> r - d < r.
-Proof.
-  intro p. refine (Q_lt_rewrite_r (_ : r - d + d = r) (Q_lt_add_pos _ d p)). q_ring.
-Qed.
-
-Lemma Q_lt_sub_pos (q q' : Q) : q < q' -> 0 < q' - q.
-Proof. exact (sub_pos_of_lt q q'). Qed.
-
-Lemma Q_plus_lt_compat (a b c d : Q) : a < b -> c < d -> a + c < b + d.
-Proof.
-  intros p p'.
-  exact (Q_lt_trans _ _ _ (strict_ordered_ring_plus_lt_r a b c p)
-           (strict_ordered_ring_plus_lt_l b c d p')).
-Qed.
-
-Lemma Q_neg_lt (a b : Q) : a < b -> - b < - a.
-Proof.
-  intro p. refine (Q_lt_rewrite_l (_ : a + (- a - b) = - b)
-                     (Q_lt_rewrite_r (_ : b + (- a - b) = - a)
-                        (strict_ordered_ring_plus_lt_r a b _ p))); q_ring.
-Qed.
-
-
-Lemma Q_plus_le_r (x y z : Q) : x ≤ y -> x + z ≤ y + z.
-Proof. exact (ordered_ring_plus_le_r x y z). Qed.
-
-Lemma Q_plus_le_compat (a b c d : Q) : a ≤ b -> c ≤ d -> a + c ≤ b + d.
-Proof. exact (ordered_ring_plus_le a b c d). Qed.
-
-Lemma Q_neg_le (a b : Q) : a ≤ b -> - b ≤ - a.
-Proof.
-  intro p. refine (Q_le_rewrite_l (_ : a + (- a - b) = - b)
-                     (Q_le_rewrite_r (_ : b + (- a - b) = - a) (Q_plus_le_r a b _ p))); q_ring.
-Qed.
-
-Lemma Q_le_sub_nonneg (y z : Q) : y ≤ z -> 0 ≤ z - y.
-Proof. exact (sub_nonneg_of_le y z). Qed.
-
-(** * 3. Products by a factor of known sign *)
+(** * 2. Products by a factor of known sign *)
 
 Lemma Q_mult_le_l (x y z : Q) : 0 ≤ x -> y ≤ z -> x * y ≤ x * z.
 Proof. exact (mult_le_l x y z). Qed.
@@ -119,18 +69,14 @@ Proof. exact (mult_le_r x y z). Qed.
 
 Lemma Q_mult_le_l_nonpos (x y z : Q) : x ≤ 0 -> y ≤ z -> x * z ≤ x * y.
 Proof.
-  intros px p.
-  assert (n0 : - (0 : Q) = 0) by q_ring.
-  pose proof (Q_le_rewrite_l n0 (Q_neg_le x 0 px)) as nx.
-  pose proof (Q_neg_le _ _ (Q_mult_le_l (- x) y z nx p)) as h.
-  refine (Q_le_rewrite_l (_ : - (- x * z) = x * z) (Q_le_rewrite_r (_ : - (- x * y) = x * y) h));
-    q_ring.
+  intros px p. pose proof (Q_mult_le_l (- x) y z ltac:(linarith) p) as h.
+  assert (ey : - x * y = - (x * y)) by q_ring. assert (ez : - x * z = - (x * z)) by q_ring.
+  rewrite ey, ez in h. linarith.
 Qed.
 
 Lemma Q_mult_le_r_nonpos (x y z : Q) : x ≤ 0 -> y ≤ z -> z * x ≤ y * x.
 Proof.
-  intros px p. exact (Q_le_rewrite_l (Q_mult_comm x z)
-                        (Q_le_rewrite_r (Q_mult_comm x y) (Q_mult_le_l_nonpos x y z px p))).
+  intros px p. rewrite (Q_mult_comm z x), (Q_mult_comm y x). exact (Q_mult_le_l_nonpos x y z px p).
 Qed.
 
 Definition Q_pos_ne_zero (x : Q) (p : 0 < x) : x <> 0 := fun e => ne_of_lt 0 x p e^.
@@ -138,7 +84,7 @@ Definition Q_pos_ne_zero (x : Q) (p : 0 < x) : x <> 0 := fun e => ne_of_lt 0 x p
 Lemma Q_inv_pos (x : Q) : 0 < x -> 0 < / x.
 Proof. exact (inv_pos x). Qed.
 
-(** * 4. [Q_min] and [Q_max] *)
+(** * 3. [Q_min] and [Q_max] *)
 
 (** [Hierarchy/DecidablePseudoOrder]'s [dec_min] and [dec_max] at [Q],
     which make [Q] a lattice order and so a lattice. *)

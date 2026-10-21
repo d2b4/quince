@@ -14,7 +14,7 @@
     Layer: Numbers.
     Dependencies: Rationals, RationalsRing, RationalsField,
     RationalsOrder, RationalsOrderedField, RationalsTactic,
-    RationalsMinMax, Cuts, CutsAdd, CutsBox, CutsMult, CutsSep,
+    RationalsMinMax, Linarith, Cuts, CutsAdd, CutsBox, CutsMult, CutsSep,
     CutsOrder, CutsInv, Hierarchy Operations, Notations, OrderedRing;
     HoTT Basics, Types, Truncations.
 
@@ -23,8 +23,8 @@
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing.
 From Quince.Numbers Require Import Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsTactic RationalsMinMax Cuts CutsAdd CutsBox CutsMult CutsSep
-  CutsOrder CutsInv.
+  RationalsOrderedField RationalsTactic RationalsMinMax Linarith Cuts CutsAdd CutsBox CutsMult
+  CutsSep CutsOrder CutsInv.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The product with the reciprocal *)
@@ -46,14 +46,11 @@ Proof.
                   (Q_le_refl _) (Q_lt_le _ _ (lower_lt_upper y _ _ (box_lc B) (box_ud B)))) as p.
     assert (k : s * box_c B < q).
     { refine (Trunc_rec _ (box_lc B)). intros [n | [b' [ub' m]]].
-      - assert (z : s * 0 = 0) by q_ring.
-        exact (Q_le_lt_trans _ _ _ (Q_le_rewrite_r z (Q_mult_le_l s _ 0 (Q_lt_le _ _ ps) n)) q0).
+      - pose proof (Q_mult_le_l s _ 0 (Q_lt_le _ _ ps) n). linarith.
       - destruct (Q_le_lt_dec 0 (box_c B)) as [c0 | cn].
         + refine (Q_le_lt_trans _ _ _ (Q_mult_le_r _ s b' c0 (sb _ ub')) _).
           exact (Q_lt_trans _ _ _ (Q_lt_rewrite_l (Q_mult_comm _ _) m) u).
-        + assert (z : s * 0 = 0) by q_ring.
-          exact (Q_le_lt_trans _ _ _ (Q_le_rewrite_r z (Q_mult_le_l s _ 0 (Q_lt_le _ _ ps)
-                                                         (Q_lt_le _ _ cn))) q0). }
+        + pose proof (Q_mult_le_l s _ 0 (Q_lt_le _ _ ps) (Q_lt_le _ _ cn)). linarith. }
     exact (Q_lt_irrefl q (Q_lt_trans _ _ _ p k)).
   - intros q l h. change (q < 1) in l.
     refine (Trunc_rec _ h). intros [B g].

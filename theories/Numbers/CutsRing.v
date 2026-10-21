@@ -13,8 +13,8 @@
     3. Rational cuts and the naturals
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsRing, RationalsOrder,
-    RationalsOrderedField, RationalsMinMax, Cuts, CutsAdd, CutsAddLaws,
+    Dependencies: Rationals, RationalsRing, RationalsField, RationalsOrder,
+    RationalsOrderedField, RationalsMinMax, Linarith, Cuts, CutsAdd, CutsAddLaws,
     CutsMult, CutsMultLaws, CutsSep, CutsOrder, Hierarchy Operations,
     Notations, Monoid, Ring, OrderedRing; HoTT Basics, Types,
     Truncations.
@@ -23,8 +23,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring OrderedRing.
-From Quince.Numbers Require Import Rationals RationalsRing RationalsOrder RationalsOrderedField
-  RationalsMinMax Cuts CutsAdd CutsAddLaws CutsMult CutsMultLaws CutsSep CutsOrder.
+From Quince.Numbers Require Import Rationals RationalsRing RationalsField RationalsOrder
+  RationalsOrderedField RationalsMinMax Linarith Cuts CutsAdd CutsAddLaws CutsMult CutsMultLaws
+  CutsSep CutsOrder.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Operation and order instances *)
@@ -86,10 +87,10 @@ Proof.
   apply cut_eq_sep.
   - intros q l u. refine (Trunc_rec _ u). intros [r [s [[ur us] e]]].
     change (q < a + b) in l. change (a < r) in ur. change (b < s) in us.
-    exact (Q_lt_irrefl q (Q_lt_trans _ _ _ l (Q_lt_rewrite_r e^ (Q_plus_lt_compat _ _ _ _ ur us)))).
+    destruct e^. linarith.
   - intros q l u. refine (Trunc_rec _ l). intros [r [s [[lr ls] e]]].
     change (a + b < q) in u. change (r < a) in lr. change (s < b) in ls.
-    exact (Q_lt_irrefl q (Q_lt_trans _ _ _ (Q_lt_rewrite_l e^ (Q_plus_lt_compat _ _ _ _ lr ls)) u)).
+    destruct e^. linarith.
 Qed.
 
 Lemma of_nat_cut `{Univalence} (n : nat) : of_nat (A := Cut) n = Q_cut (of_nat n).

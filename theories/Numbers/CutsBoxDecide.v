@@ -15,7 +15,7 @@
     Layer: Numbers.
     Dependencies: Rationals, RationalsRing, RationalsField,
     RationalsOrder, RationalsOrderedField, RationalsTactic,
-    RationalsMinMax, QIntervals, Cuts, CutsApprox, CutsBox, Hierarchy
+    RationalsMinMax, Linarith, QIntervals, Cuts, CutsApprox, CutsBox, Hierarchy
     Operations, Notations, OrderedRing; HoTT Basics, Types,
     Truncations; Stdlib Setoid, Morphisms, Ring, Field.
 
@@ -24,7 +24,8 @@
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing.
 From Quince.Numbers Require Import Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsTactic RationalsMinMax QIntervals Cuts CutsApprox CutsBox.
+  RationalsOrderedField RationalsTactic RationalsMinMax Linarith QIntervals Cuts CutsApprox
+  CutsBox.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
@@ -42,12 +43,9 @@ Proof.
   pose proof (diff_bound a b c d Mx My s s' t t' hs hs' ht ht' hu hu' hv hv'
                 (Q_le_trans _ _ _ ma hu) (Q_le_trans _ _ _ hu' mb)
                 (Q_le_trans _ _ _ mc ht) (Q_le_trans _ _ _ ht' md)) as h.
-  pose proof (Q_plus_le_compat _ _ _ _ (Q_mult_le_r My _ _ (Q_lt_le _ _ pMy) wab)
-                (Q_mult_le_l Mx _ _ (Q_lt_le _ _ pMx) wcd)) as h'.
-  pose proof (Q_le_lt_trans _ _ _ (Q_le_trans _ _ _ h h') he) as h''.
-  refine (Q_lt_rewrite_l (_ : s * t - s' * t' + s' * t' = s * t)
-            (Q_lt_rewrite_r (_ : δ + s' * t' = s' * t' + δ)
-               (strict_ordered_ring_plus_lt_r _ _ (s' * t') h''))); q_ring.
+  pose proof (Q_mult_le_r My _ _ (Q_lt_le _ _ pMy) wab).
+  pose proof (Q_mult_le_l Mx _ _ (Q_lt_le _ _ pMx) wcd).
+  linarith.
 Qed.
 
 (** * 2. The decision *)
@@ -56,23 +54,22 @@ Theorem box_decide (x y : Cut) (q r : Q) : q < r
   -> merely ({B : Box x y & corners_gt q (box_a B) (box_b B) (box_c B) (box_d B)}
              + {B : Box x y & corners_lt r (box_a B) (box_b B) (box_c B) (box_d B)}).
 Proof.
-  intro p. pose proof (Q_lt_sub_pos q r p) as pδ. set (δ := r - q) in *.
+  intro p. assert (pδ : 0 < r - q) by linarith. set (δ := r - q) in *.
   refine (Trunc_rec _ (cut_approx x 1 idpath)). intros [a0 [la0 ua0]].
   refine (Trunc_rec _ (cut_approx y 1 idpath)). intros [c0 [lc0 uc0]].
   set (Mx := Q_max (- a0) (a0 + 1)). set (My := Q_max (- c0) (c0 + 1)).
-  pose proof (Q_bound_pos a0) as pMx. pose proof (Q_bound_pos c0) as pMy.
+  assert (pMx : 0 < Mx) by exact (Q_bound_pos a0).
+  assert (pMy : 0 < My) by exact (Q_bound_pos c0).
   set (K := Mx + My + 1).
-  assert (pK : 0 < K).
-  { refine (Q_lt_trans _ _ _ _ (Q_lt_add_pos (Mx + My) 1 idpath)).
-    assert (z : (0 : Q) + 0 = 0) by q_ring.
-    exact (Q_lt_rewrite_l z (Q_plus_lt_compat _ _ _ _ pMx pMy)). }
+  assert (pK : 0 < K) by (unfold K; linarith).
   set (e := δ / K).
   pose proof (strict_ordered_ring_mult_pos δ (/ K) pδ (Q_inv_pos K pK)) as pe.
   assert (he : e * My + Mx * e < δ).
-  { refine (Q_lt_rewrite_l (_ : e * (Mx + My) = e * My + Mx * e)
-              (Q_lt_rewrite_r (_ : e * K = δ) (Q_mult_lt_l e _ _ pe (Q_lt_add_pos _ 1 idpath))));
-      [q_ring |]. unfold e. apply Qeq_paths. field. intro h.
-    exact (match Q_pos_ne_zero K pK (Qeq_paths _ _ h) with end). }
+  { assert (eK : e * K = δ).
+    { unfold e. apply Qeq_paths. field. intro h.
+      exact (match Q_pos_ne_zero K pK (Qeq_paths _ _ h) with end). }
+    assert (eM : e * My + Mx * e = e * (Mx + My)) by q_ring.
+    rewrite eM, <- eK. apply (Q_mult_lt_l e _ _ pe). unfold K. linarith. }
   refine (Trunc_rec _ (cut_approx x e pe)). intros [a1 [la1 ua1]].
   refine (Trunc_rec _ (cut_approx y e pe)). intros [c1 [lc1 uc1]].
   set (a := Q_max a1 a0). set (b := Q_min (a1 + e) (a0 + 1)).
@@ -91,13 +88,11 @@ Proof.
   destruct (Q_bound_interval c0 d (Q_le_trans _ _ _ (Q_le_max_r c1 c0) hcd) (Q_min_le_r _ _))
     as [_ md].
   assert (wab : b - a ≤ e).
-  { refine (Q_le_rewrite_r (_ : a1 + e + - a1 = e)
-              (Q_plus_le_compat _ _ _ _ (Q_min_le_l _ _) (Q_neg_le _ _ (Q_le_max_l a1 a0))));
-      q_ring. }
+  { assert (h1 : b ≤ a1 + e) by exact (Q_min_le_l _ _).
+    assert (h2 : a1 ≤ a) by exact (Q_le_max_l _ _). linarith. }
   assert (wcd : d - c ≤ e).
-  { refine (Q_le_rewrite_r (_ : c1 + e + - c1 = e)
-              (Q_plus_le_compat _ _ _ _ (Q_min_le_l _ _) (Q_neg_le _ _ (Q_le_max_l c1 c0))));
-      q_ring. }
+  { assert (h1 : d ≤ c1 + e) by exact (Q_min_le_l _ _).
+    assert (h2 : c1 ≤ c) by exact (Q_le_max_l _ _). linarith. }
   pose proof (box_close a b c d Mx My e δ hab hcd ma mb mc md pMx pMy wab wcd he) as close.
   pose proof (Q_le_refl a) as ra. pose proof (Q_le_refl b) as rb.
   pose proof (Q_le_refl c) as rc. pose proof (Q_le_refl d) as rd.
@@ -107,8 +102,7 @@ Proof.
     assert (qr : q + δ = r) by (unfold δ; q_ring).
     assert (step : forall s t, a ≤ s -> s ≤ b -> c ≤ t -> t ≤ d -> s * t < r).
     { intros s t g1 g2 g3 g4.
-      exact (Q_lt_rewrite_r qr (Q_lt_le_trans _ _ _ (close s s' t t' g1 g2 h1 h2 g3 g4 h3 h4)
-                                  (Q_plus_le_r _ _ δ k))). }
+      pose proof (close s s' t t' g1 g2 h1 h2 g3 g4 h3 h4). rewrite <- qr. linarith. }
     exact ((step a c ra hab rc hcd, step a d ra hab hcd rd),
            (step b c hab rb rc hcd, step b d hab rb hcd rd)). }
   apply tr.

@@ -16,7 +16,7 @@
     Layer: Numbers.
     Dependencies: Rationals, RationalsRing, RationalsField,
     RationalsOrder, RationalsOrderedField, RationalsTactic,
-    RationalsMinMax, Cuts, CutsAdd, CutsAddLaws, CutsBox, CutsMult,
+    RationalsMinMax, Linarith, Cuts, CutsAdd, CutsAddLaws, CutsBox, CutsMult,
     CutsSep, Hierarchy Operations, Notations, OrderedRing; HoTT Basics,
     Types, Truncations.
 
@@ -25,8 +25,8 @@
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing.
 From Quince.Numbers Require Import Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsTactic RationalsMinMax Cuts CutsAdd CutsAddLaws CutsBox
-  CutsMult CutsSep.
+  RationalsOrderedField RationalsTactic RationalsMinMax Linarith Cuts CutsAdd CutsAddLaws
+  CutsBox CutsMult CutsSep.
 Local Open Scope hierarchy_scope.
 
 (** Two products of the same three points, bracketed both ways, from
@@ -75,16 +75,14 @@ Section Laws.
       pose proof (below_point _ _ _ _ _ (box_a B) 1 g (Q_le_refl _)
                     (Q_lt_le _ _ (lower_lt_upper x _ _ (box_la B) (box_ub B)))
                     (Q_lt_le _ _ c1) (Q_lt_le _ _ d1)) as p.
-      exact (Q_lt_irrefl q (Q_lt_trans _ _ _ (Q_lt_rewrite_r (Q_mult_1_r _) p)
-                              (lower_lt_upper x _ _ (box_la B) u))).
+      pose proof (lower_lt_upper x _ _ (box_la B) u). linarith.
     - intros q l h. refine (Trunc_rec _ h). intros [B g].
       pose proof (box_lc B) as c1. pose proof (box_ud B) as d1. change (box_c B < 1) in c1.
       change (1 < box_d B) in d1.
       pose proof (above_point _ _ _ _ _ (box_b B) 1 g
                     (Q_lt_le _ _ (lower_lt_upper x _ _ (box_la B) (box_ub B))) (Q_le_refl _)
                     (Q_lt_le _ _ c1) (Q_lt_le _ _ d1)) as p.
-      exact (Q_lt_irrefl q (Q_lt_trans _ _ _ (lower_lt_upper x _ _ l (box_ub B))
-                              (Q_lt_rewrite_l (Q_mult_1_r _) p))).
+      pose proof (lower_lt_upper x _ _ l (box_ub B)). linarith.
   Qed.
 
   (** * 2. Associativity *)
@@ -130,49 +128,45 @@ Section Laws.
       refine (Trunc_rec _ (box_ud B0)). intros [d1 [d2 [[ud1 ud2] eV]]].
       refine (Trunc_rec _ h'). intros [r1 [r2 [[h1 h2] eq]]].
       refine (Trunc_rec _ h1). intros [B1 l1]. refine (Trunc_rec _ h2). intros [B2 l2].
-      set (s := max4' (box_a B0) (box_a B1) (box_a B2) (box_a B0)).
-      set (t := max4' c1 (box_c B1) c1 c1). set (u := max4' c2 (box_c B2) c2 c2).
       destruct (le_max4' (box_a B0) (box_a B1) (box_a B2) (box_a B0)) as [[s0 s1] [s2 _]].
       destruct (le_max4' c1 (box_c B1) c1 c1) as [[t0 t1] _].
       destruct (le_max4' c2 (box_c B2) c2 c2) as [[u0 u1] _].
+      set (s := max4' (box_a B0) (box_a B1) (box_a B2) (box_a B0)) in *.
+      set (t := max4' c1 (box_c B1) c1 c1) in *. set (u := max4' c2 (box_c B2) c2 c2) in *.
       pose proof (box_la B0). pose proof (box_la B1). pose proof (box_la B2).
       pose proof (box_lc B1). pose proof (box_lc B2).
       assert (sb : forall b, upper x b -> s ≤ b) by (intros; apply (max4'_le x); assumption).
       assert (tb : forall b, upper y b -> t ≤ b) by (intros; apply (max4'_le y); assumption).
       assert (ub : forall b, upper z b -> u ≤ b) by (intros; apply (max4'_le z); assumption).
-      pose proof (below_point _ _ _ _ _ s (t + u) g0 s0 (sb _ (box_ub B0))
-                    (Q_le_rewrite_l ev^ (Q_plus_le_compat _ _ _ _ t0 u0))
-                    (Q_le_rewrite_r eV^ (Q_plus_le_compat _ _ _ _ (tb _ ud1) (ub _ ud2)))) as p.
-      pose proof (Q_plus_lt_compat _ _ _ _
-                    (above_point _ _ _ _ _ s t l1 s1 (sb _ (box_ub B1)) t1 (tb _ (box_ud B1)))
-                    (above_point _ _ _ _ _ s u l2 s2 (sb _ (box_ub B2)) u1 (ub _ (box_ud B2))))
-        as p'.
-      exact (Q_lt_irrefl q (Q_lt_trans _ _ _ (Q_lt_rewrite_r (Q_distr_l s t u) p)
-                              (Q_lt_rewrite_r eq^ p'))).
+      pose proof (tb _ ud1). pose proof (ub _ ud2).
+      assert (tu0 : box_c B0 ≤ t + u) by (rewrite ev; linarith).
+      assert (tu1 : t + u ≤ box_d B0) by (rewrite eV; linarith).
+      pose proof (below_point _ _ _ _ _ s (t + u) g0 s0 (sb _ (box_ub B0)) tu0 tu1) as p.
+      pose proof (above_point _ _ _ _ _ s t l1 s1 (sb _ (box_ub B1)) t1 (tb _ (box_ud B1))).
+      pose proof (above_point _ _ _ _ _ s u l2 s2 (sb _ (box_ub B2)) u1 (ub _ (box_ud B2))).
+      rewrite (Q_distr_l s t u) in p. destruct eq^. linarith.
     - intros q h h'. refine (Trunc_rec _ h'). intros [B0 l0].
       refine (Trunc_rec _ (box_lc B0)). intros [c1 [c2 [[lc1 lc2] ev]]].
       refine (Trunc_rec _ (box_ud B0)). intros [d1 [d2 [[ud1 ud2] eV]]].
       refine (Trunc_rec _ h). intros [r1 [r2 [[h1 h2] eq]]].
       refine (Trunc_rec _ h1). intros [B1 g1]. refine (Trunc_rec _ h2). intros [B2 g2].
-      set (s := max4' (box_a B0) (box_a B1) (box_a B2) (box_a B0)).
-      set (t := max4' c1 (box_c B1) c1 c1). set (u := max4' c2 (box_c B2) c2 c2).
       destruct (le_max4' (box_a B0) (box_a B1) (box_a B2) (box_a B0)) as [[s0 s1] [s2 _]].
       destruct (le_max4' c1 (box_c B1) c1 c1) as [[t0 t1] _].
       destruct (le_max4' c2 (box_c B2) c2 c2) as [[u0 u1] _].
+      set (s := max4' (box_a B0) (box_a B1) (box_a B2) (box_a B0)) in *.
+      set (t := max4' c1 (box_c B1) c1 c1) in *. set (u := max4' c2 (box_c B2) c2 c2) in *.
       pose proof (box_la B0). pose proof (box_la B1). pose proof (box_la B2).
       pose proof (box_lc B1). pose proof (box_lc B2).
       assert (sb : forall b, upper x b -> s ≤ b) by (intros; apply (max4'_le x); assumption).
       assert (tb : forall b, upper y b -> t ≤ b) by (intros; apply (max4'_le y); assumption).
       assert (ub : forall b, upper z b -> u ≤ b) by (intros; apply (max4'_le z); assumption).
-      pose proof (above_point _ _ _ _ _ s (t + u) l0 s0 (sb _ (box_ub B0))
-                    (Q_le_rewrite_l ev^ (Q_plus_le_compat _ _ _ _ t0 u0))
-                    (Q_le_rewrite_r eV^ (Q_plus_le_compat _ _ _ _ (tb _ ud1) (ub _ ud2)))) as p.
-      pose proof (Q_plus_lt_compat _ _ _ _
-                    (below_point _ _ _ _ _ s t g1 s1 (sb _ (box_ub B1)) t1 (tb _ (box_ud B1)))
-                    (below_point _ _ _ _ _ s u g2 s2 (sb _ (box_ub B2)) u1 (ub _ (box_ud B2))))
-        as p'.
-      exact (Q_lt_irrefl q (Q_lt_trans _ _ _ (Q_lt_rewrite_l eq^ p')
-                              (Q_lt_rewrite_l (Q_distr_l s t u) p))).
+      pose proof (tb _ ud1). pose proof (ub _ ud2).
+      assert (tu0 : box_c B0 ≤ t + u) by (rewrite ev; linarith).
+      assert (tu1 : t + u ≤ box_d B0) by (rewrite eV; linarith).
+      pose proof (above_point _ _ _ _ _ s (t + u) l0 s0 (sb _ (box_ub B0)) tu0 tu1) as p.
+      pose proof (below_point _ _ _ _ _ s t g1 s1 (sb _ (box_ub B1)) t1 (tb _ (box_ud B1))).
+      pose proof (below_point _ _ _ _ _ s u g2 s2 (sb _ (box_ub B2)) u1 (ub _ (box_ud B2))).
+      rewrite (Q_distr_l s t u) in p. destruct eq^. linarith.
   Qed.
 
   (** * 4. Mirrored forms *)

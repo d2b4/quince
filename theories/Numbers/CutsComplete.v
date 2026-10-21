@@ -19,17 +19,18 @@
     3. The least upper bound
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsOrder, RationalsOrderedField,
-    RationalsTactic, RationalsMinMax, Cuts, CutsOrder, Hierarchy
-    Operations, Notations; HoTT Basics, Types, Truncations,
+    Dependencies: Rationals, RationalsRing, RationalsField,
+    RationalsOrder, RationalsOrderedField, RationalsTactic,
+    RationalsMinMax, Linarith, Cuts, CutsOrder, Hierarchy Operations,
+    Notations; HoTT Basics, Types, Truncations,
     ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Numbers Require Import Rationals RationalsOrder RationalsOrderedField RationalsTactic
-  RationalsMinMax Cuts CutsOrder.
+From Quince.Numbers Require Import Rationals RationalsRing RationalsField RationalsOrder
+  RationalsOrderedField RationalsTactic RationalsMinMax Linarith Cuts CutsOrder.
 Local Open Scope hierarchy_scope.
 
 Section Complete.
@@ -75,7 +76,7 @@ Section Complete.
     - refine (Trunc_rec _ hb). intros [m hm].
       refine (Trunc_functor (-1) _ (cut_upper_inhabited m)). intros [s u].
       exists (s + 1). apply decide_prop_in. apply tr. exists s.
-      exact (Q_lt_add_pos s 1 idpath, fun x ex => cut_le_upper x m s (hm x ex) u).
+      refine (_, fun x ex => cut_le_upper x m s (hm x ex) u). linarith.
     - intro q. split.
       + intro h. refine (Trunc_rec _ (decide_prop_out _ h)). intros [x [ex l]].
         refine (Trunc_functor (-1) _ (fst (cut_lower_rounded x q) l)). intros [r [p l']].
