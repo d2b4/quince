@@ -148,6 +148,8 @@
 | UniMath.CategoryTheory.Chains.Chains (nat_graph, initChain, is_omega_cocont); Limits.Graphs.Colimits (mapdiagram, mapcocone) | `theories/Categories/Chain.v` | 150 | adapted (chains built from objects and neighbouring morphisms, cocones from legs commuting with them; `chain_mor` and connectedness not ported) |
 | UniMath.CategoryTheory.Chains.Adamek | `theories/Categories/Adamek.v` | 212 | reproved [61] |
 | UniMath.CategoryTheory.ProductCategory (product_precategory, power_category, family_functor, pr_functor) | `theories/Categories/ProductCategory.v` | 207 | adapted [62] |
+| UniMath.CategoryTheory.Monads.RelativeMonads (RelMonad, r_lift, R_functor, r_eta_nat_trans, r_lift_r_bind, r_bind_r_lift) | `theories/Categories/RelativeMonad.v` | 1178 | adapted [63] |
+| UniMath.CategoryTheory.Monads.RelativeMonads (Kleisli_precat; the functors of rKleisli_functors_are_relative_adjoints) | `theories/Categories/RelativeKleisli.v` | 1178 | adapted [64] |
 
 Notes:
 
@@ -256,3 +258,5 @@ instances live in the file of each class.
 60. (records with named projections for algebras, morphisms a sigma with the commuting square; the precategory directly rather than through displayed categories; univalence of the algebra category not ported; the natural numbers the initial algebra of `1 + X` in sets with the fold by recursion, upstream's section Nats being over a category with coproducts; Lambek's inverse computes the predecessor)
 61. (the structure map is the colimit arrow out of `F L` itself, and the algebra law and uniqueness are proved on the legs `F ιₙ` without its inverse; upstream builds the inverse from a second colimit cocone and an isomorphism of colimits; that the map is an isomorphism follows by Lambek's lemma)
 62. (the operation classes of `Category` in place of `precategory_data`, the laws componentwise by `path_forall`; the delta and tuple functors and `functor_into_product_weq` not ported; 2026-10-21)
+63. (a record with the three laws as fields; the restriction of a monad along a functor added from Altenkirch, Chapman and Uustalu, arXiv 1412.7148v2, Proposition 2.3 (1), page 5; morphisms of relative monads and univalence not ported; 2026-10-21)
+64. (objects wrapped in a record as in `Categories/Kleisli`; the relative adjunction between the two functors not ported; 2026-10-21)
