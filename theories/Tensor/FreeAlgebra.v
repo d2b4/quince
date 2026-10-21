@@ -122,12 +122,14 @@ Section FreeAlgebra.
     - intros x y z. exact (modulehom_plus (fun x => x * z) x y).
   Defined.
 
+  (** [Defined], for the same reason: its ring is [isring_fa] only if
+      it reduces. *)
   Global Instance isalgebra_fa : IsAlgebra R F.
   Proof.
     constructor; [exact _ | exact _ | |]; intros r x y.
     - exact (modulehom_scalar (fun x => x * y) r x)^.
     - exact (modulehom_scalar (fun y => x * y) r y)^.
-  Qed.
+  Defined.
 
 End FreeAlgebra.
 
