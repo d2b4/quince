@@ -507,14 +507,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 Found by the second section 4 review (2026-10-20).
 
-- **S4-5. `Probability/FiniteSpace` restates two ring laws reversed.**
-  Its `sum_fin_scal` and `fsum_scal` are `FiniteSumRing`'s
-  `sum_fin_mult_l` and `fsum_mult_l` read right to left, left as
-  wrappers when the ring laws moved to `FiniteSumRing` (`ba7a27e`).
-  Fixing it leaves one name per law. Builds on it: six call sites in
-  `MDP/FiniteSelect`, `MDP/LinearTDMean`, `MDP/LinearTDSample` and
-  `Probability/Expectation`. Fix: the callers cite the general lemmas
-  (with `^` or `<-`) and the wrappers are deleted.
 - **S4-6. Left commutativity of a commutative monoid is proved four
   times.** `Combinatorics/Binomial`'s local `mult_left_comm` and
   `plus_left_comm` and `Algebra/CRingTactic`'s `cplus_swap` and

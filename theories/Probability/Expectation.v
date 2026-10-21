@@ -50,12 +50,12 @@ Section Expectation.
 
   Lemma expect_scal (c : R) (X : random_variable) : expect (fun w => c * X w) = c * expect X.
   Proof.
-    unfold expect. refine (fsum_ext _ _ (fun w => _) @ fsum_scal c _). ring_paths.
+    unfold expect. refine (fsum_ext _ _ (fun w => _) @ (fsum_mult_l c _)^). ring_paths.
   Qed.
 
   Lemma expect_const (c : R) : expect (fun _ => c) = c.
   Proof.
-    unfold expect. refine (fsum_scal c (fp_mass P) @ _).
+    unfold expect. refine ((fsum_mult_l c (fp_mass P))^ @ _).
     rewrite (fp_mass_sum P). exact (Rmult_1_r c).
   Qed.
 

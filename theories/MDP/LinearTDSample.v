@@ -134,7 +134,7 @@ Section Sample.
     change (Φ w y * Φ w y ≤ vdot (φ y) (φ y) * vdot w w) in cy.
     assert (e1 : vdot (td_dir θ (x, y)) (td_dir θ (x, y))
                  = td_error θ (x, y) * td_error θ (x, y) * vdot (φ x) (φ x)).
-    { unfold vdot, td_dir. cbn. rewrite <- sum_fin_scal. apply sum_fin_ext. intro j. ring_paths. }
+    { unfold vdot, td_dir. cbn. rewrite sum_fin_mult_l. apply sum_fin_ext. intro j. ring_paths. }
     assert (e2 : td_error θ (x, y) = td_error θs (x, y) + (γ * Φ w y - Φ w x)).
     { unfold td_error. cbn. rewrite <- (feat_minus φ θ θs y), <- (feat_minus φ θ θs x). ring_paths. }
     rewrite e1, e2. clear e1 e2. unfold td_K0, td_K1.

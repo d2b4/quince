@@ -73,7 +73,7 @@ Proof.
     { unfold vdot. rewrite <- sum_fin_plus.
       assert (e2 : forall j, - (u j * u j + v j * v j) = (0 - 1) * (u j * u j + v j * v j))
         by (intro; ring_paths).
-      rewrite (sum_fin_ext n _ _ e2), sum_fin_scal. ring_paths. }
+      rewrite (sum_fin_ext n _ _ e2), <- sum_fin_mult_l. ring_paths. }
     rewrite e. apply sum_fin_le. intros j. pose proof (Rle_0_sqr (u j + v j)) as h.
     assert (x : (u j + v j) * (u j + v j) = u j * u j + v j * v j + (u j * v j + u j * v j))
       by ring_paths.
@@ -90,7 +90,7 @@ Lemma vdot_step {n : nat} (w G : Fin n -> R) (a : R)
   : vdot (fun i => w i + a * G i) (fun i => w i + a * G i)
     = vdot w w + (a + a) * vdot w G + a * a * vdot G G.
 Proof.
-  unfold vdot. rewrite <- !sum_fin_scal, <- !sum_fin_plus. apply sum_fin_ext. intro i. ring_paths.
+  unfold vdot. rewrite !sum_fin_mult_l, <- !sum_fin_plus. apply sum_fin_ext. intro i. ring_paths.
 Qed.
 
 Lemma vdot_minus_r {n : nat} (u v w : Fin n -> R)

@@ -104,7 +104,7 @@ Section TDMean.
     rewrite <- pmf_expect_scal, <- pmf_expect_minus. apply pmf_expect_ext. intro s.
     rewrite (sum_fin_ext n _ (fun j => G s * (φ s j * u j))).
     2:{ intro j. ring_paths. }
-    rewrite sum_fin_scal. unfold G. change (sum_fin n (fun k => φ s k * u k)) with (Φ u s). ring_paths.
+    rewrite <- sum_fin_mult_l. unfold G. change (sum_fin n (fun k => φ s k * u k)) with (Φ u s). ring_paths.
   Qed.
 
   (** * 3. Monotonicity; uniqueness of the fixed point *)

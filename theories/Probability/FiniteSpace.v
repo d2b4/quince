@@ -37,17 +37,8 @@ Local Open Scope hierarchy_scope.
 #[export] Instance R_plus_commonoid : IsCommutativeMonoid (A := R) plus zero
   := semiring_plus_monoid (IsSemiRing := issemiring_isring (A := R)).
 
-Lemma sum_fin_scal (n : nat) (c : R) (f : Fin n -> R)
-  : sum_fin n (fun k => c * f k) = c * sum_fin n f.
-Proof. exact (sum_fin_mult_l c n f)^. Qed.
-
-Section RealSums.
-
-  Context {X : Type} `{Finite X}.
-
-  Lemma fsum_scal (c : R) (f : X -> R) : fsum (fun x => c * f x) = c * fsum f.
-  Proof. exact (fsum_mult_l c f)^. Qed.
-End RealSums.
+(** The ring laws of these sums, such as a constant factor coming out,
+    are Combinatorics/FiniteSumRing's at [R]. *)
 
 (** * 2. Finite probability spaces *)
 
