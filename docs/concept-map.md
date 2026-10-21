@@ -82,12 +82,12 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 
 | Node | State | Sources |
 | --- | --- | --- |
-| Preorders, partial orders, monotone maps, lifts, quotients, sums | present | UniMath `OrderTheory.Preorders`, `OrderTheory.Posets.*`; the `PartialOrder` record carries section 1's `IsPartialOrder` |
-| Directed sets, DCPOs, pointed DCPOs, Scott-continuous maps | present | UniMath `OrderTheory.DCPOs.Core.*`; TypeTopology `DomainTheory` is the origin of this material; the `DCPO` record carries section 1's `IsPartialOrder` |
-| DCPO constructions: products, sums, exponentials, equalizers, sub-DCPOs, lifts | present | UniMath `OrderTheory.DCPOs.Examples.*` |
-| Scott topology, way-below, bases, continuous and algebraic DCPOs | present | UniMath `OrderTheory.DCPOs.Core.*`, `Basis.*` |
-| Fixpoint theorems: least fixpoint, Pataraia | present | UniMath `OrderTheory.DCPOs.FixpointTheorems.*` |
-| Sharp and maximal elements, Hausdorff separation, intrinsic apartness | present | UniMath `OrderTheory.DCPOs.Elements.*` |
+| Preorders, partial orders, monotone maps, lifts, quotients, sums | present | Quince `OrderTheory/Preorders`, `PartialOrder`, `MonotoneMaps`, `MonotoneMapOrder`, `PointedPartialOrder`, `PointedPartialOrderMaps`, `LiftPartialOrder`, `QuotientPartialOrder`, `SmashLowerSet`, `SumPreorder`; UniMath `OrderTheory.Preorders`, `OrderTheory.Posets.*` |
+| Directed sets, DCPOs, pointed DCPOs, Scott-continuous maps | present | Quince `OrderTheory/DirectedSets`, `DCPOs`, `ScottContinuous`, `ScottContinuousMaps`, `CoordinateContinuity`, `Fubini`; UniMath `OrderTheory.DCPOs.Core.*` |
+| DCPO constructions: products, sums, exponentials, equalizers, sub-DCPOs, lifts | present | Quince `OrderTheory/ProductDCPO`, `BinarySumDirected`, `BinarySumDCPO`, `SumDCPO`, `DepProductDCPO`, `ExponentialDCPO`, `EqualizerDCPO`, `SubDCPO`, `UnitDCPO`, `DiscreteDCPO`, `HPropDCPO`; UniMath `OrderTheory.DCPOs.Examples.*` |
+| Scott topology, way-below, bases, continuous and algebraic DCPOs | present | Quince `OrderTheory/ScottTopology`, `ScottOpenSets`, `ProductScottOpen`, `WayBelow`, `DCPOBasis`, `DCPOBasisMaps`, `CompactBasis`, `ProductDCPOBasis`, `ContinuousDCPO`, `ContinuousInterpolation`, `AlgebraicDCPO`; UniMath `OrderTheory.DCPOs.Core.*`, `Basis.*` |
+| Fixpoint theorems: least fixpoint, Pataraia | present | Quince `OrderTheory/LeastFixpoint`, `LeastFixpointMap`, `FixpointDCPO`, `Pataraia`; UniMath `OrderTheory.DCPOs.FixpointTheorems.*` |
+| Sharp and maximal elements, Hausdorff separation, intrinsic apartness | present | Quince `OrderTheory/SharpElements`, `MaximalElements`, `ProductMaximal`, `HausdorffSeparated`, `IntrinsicApartness`; UniMath `OrderTheory.DCPOs.Elements.*` |
 | Galois connections, closure operators | present | Quince `OrderTheory/GaloisConnection`, `ClosureOperator`; original, shapes from Mathlib `Order.GaloisConnection`, `Order.Closure`; UniMath `OrderTheory.Posets` has neither |
 | Complete lattices, Knaster-Tarski | present | Quince `Hierarchy/CompleteLattice` (an `HProp` under Univalence), `OrderTheory/KnasterTarski`, `CompleteLatticeDCPO`; re-proved from UniMath `OrderTheory.Lattice.CompleteHeyting`, fixpoints original with Mathlib `Order.FixedPoints` shapes |
 | Well-founded relations; ordinals as a set: extensionality, order isomorphisms, simulations | present | Quince `OrderTheory/WellFounded`, `Ordinal` (paths under Univalence), `Simulation`; re-proved from Coq-HoTT `Sets.Ordinals`; HoTT Book section 10.3 |
@@ -503,19 +503,7 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 ## Known defects, in the order the process takes them
 
-IDs are stable ([reviewing.md](process/reviewing.md)).
+None is open. The last, `S3-3` of the second section 3 review, was
+fixed on 2026-10-20. IDs are stable
+([reviewing.md](process/reviewing.md)).
 
-Found by the second section 3 review (2026-10-20).
-
-- **S3-3. Section 3's first six rows name none of their files.** The
-   rows from preorders to sharp and maximal elements cite only UniMath
-   modules, and 42 of the 58 files of `theories/OrderTheory/` (for
-   example `DirectedSets`, `DCPOs`' constructions `ProductDCPO`,
-   `SumDCPO`, `ExponentialDCPO`, `WayBelow`, `ScottTopology`,
-   `LeastFixpoint`, `MaximalElements`) appear in no row, against this
-   map's rule that a Sources cell names the Quince files a node landed
-   in. Fixing it lets planning and reviews find a subject's files from
-   the map, and lets a check compare rows with `theories/`. Builds on
-   it: nothing in `theories/`; every later section 3 review. Fix: name
-   each file in the row of its node, splitting a row into lettered
-   sub-rows where the 500-character limit needs it.

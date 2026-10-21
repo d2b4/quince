@@ -1,7 +1,8 @@
 (** Directed-complete partial orders (DCPOs).
 
     Translated from UniMath.OrderTheory.DCPOs.Core.Basics
-    (Tom de Jong) into the Coq-HoTT foundation.
+    (Tom de Jong) into the Coq-HoTT foundation. UniMath's DCPO modules
+    follow TypeTopology's DomainTheory, where this material originates.
 
     A DCPO is a partial order where every directed family has a least
     upper bound.  We define least upper bounds, over [CompleteLattice]'s
