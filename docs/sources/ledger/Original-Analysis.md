@@ -120,6 +120,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/BohrMollerup.v` | original over `Analysis/GammaConvex`, `GammaRecurrence` and `LogConvexUnique`, under `ExcludedMiddle` [59] |
 | `theories/Analysis/LnBounds.v` | original over `Analysis/LnDerivative` and `MeanValue`, the bounds under `ExcludedMiddle` [60] |
 | `theories/Analysis/StirlingSequence.v` | original over `Analysis/LnBounds`, `MonotoneConvergence` and `TaylorPoly`, under `ExcludedMiddle` [60] |
+| `theories/Analysis/GammaHalfInt.v` | original over `Analysis/GammaConvex`, `GammaRecurrence` and `GammaHalf`, under `ExcludedMiddle` [61] |
+| `theories/Analysis/Stirling.v` | original over `Analysis/StirlingSequence` and `GammaHalfInt`, under `ExcludedMiddle` [61] |
 
 Notes:
 
@@ -183,3 +185,4 @@ Notes:
 58. (a convex `H` on `(0, ∞)` with `H (x + 1) = ln x + H x` lies at `N + x`, `0 < x ≤ 1`, between `H N + ln N - (1 - x) ln (N + x)` and `H N + x ln N`, an interval of width at most `1 / N`; two such functions equal at `1` agree on `(0, ∞)`; the usual Bohr–Mollerup squeeze, from memory; 2026-10-21)
 59. (`gamma_ext`, `Γ` extended by `1` off `(0, ∞)`; the logarithm of a positive log-convex `f` is convex; the Bohr–Mollerup theorem, `f x = Γ x` for positive log-convex `f` with `f 1 = 1` and `f (x + 1) = x f x`; statement from memory; 2026-10-21)
 60. (`2t / (2 + t) ≤ ln (1 + t) ≤ t - t²/2 + t³/3` for `t ≥ 0` by the sign of the derivative from `0`; the Stirling sequence `a n = ln m! - (m + 1/2) ln m + m` at `m = n + 1`, its step `(m + 1/2) ln (1 + 1/m) - 1` between `0` and `(1/m - 1/(m + 1)) / 2`, the gap `(5m + 2)(m - 1) / (12 m³ (m + 1))`; `a` decreasing and at least `1 / 2`, so `m! / (mᵐ e⁻ᵐ √m)` converges to `exp l ≥ exp (1 / 2)`; the usual elementary proof, written fresh; Flajolet and Sedgewick, *Analytic Combinatorics* (2009; the book site's PDF dated 2008/10/3), p. 4, read for the statement of Stirling's formula; the Gamma function (e1), 2026-10-21)
+61. (`Γ (n + 1/2) 4ⁿ n! = (2n)! √π` by the recurrence from `Γ (1/2) = √π`; log-convexity at weight `1/2` squared, `Γ ((x + y)/2)² ≤ Γ x Γ y`, puts `m Γ (m + 1/2)²` between `(m!)² m / (m + 1/2)` and `(m!)²`; the Wallis ratio `W m = m Γ (m + 1/2)² / (m!)²` between `1 - 1/m` and `1`, and `W m s_m⁴ = 2π s_{2m}²` for the Stirling ratio `s`, so `s → √(2π)` and `m! / (mᵐ e⁻ᵐ √(2πm)) → 1`; Wendel's limit at the half-integers, the usual route, written fresh; Flajolet and Sedgewick (2009), p. 4, for the statement; 2026-10-21)

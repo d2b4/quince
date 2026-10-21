@@ -7,8 +7,7 @@
     decreases, [a n - 1 / (2 m)] increases from [a 0 - 1 / 2 = 1 / 2],
     and [a] converges to a limit [l ≥ 1 / 2]; the ratio
     [m! / (mᵐ e⁻ᵐ √m)] decreases to [exp l], a positive limit. That
-    the limit is [√(2π)], Stirling's formula, is the Gamma function
-    (e2).
+    the limit is [√(2π)], Stirling's formula, is Stirling.v.
 
     Original. The usual elementary proof that the Stirling constant
     exists, written fresh; Flajolet and Sedgewick, *Analytic
