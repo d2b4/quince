@@ -180,3 +180,9 @@ maintain status columns.
   also destructs elements of a free module or a quotient (both are
   truncations), so revert them, or the quotient induction after it,
   before stripping a `merely` hypothesis.
+- 2026-10-20: owner request: add three nodes at the end of section 17
+  of the concept map for a model of univalent type theory in cubical
+  sets (cube categories and cubical sets; Kan fibrations; Glue types
+  and a univalent universe), with a sentence in the section's
+  introduction, after checking the first row's description of the
+  Cartesian cube category against Buchholtz and Morehouse.
