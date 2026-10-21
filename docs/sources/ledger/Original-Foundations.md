@@ -126,6 +126,11 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwF.v` | original over `Categories/Elements` and `Terminal` [88] |
 | `theories/TypeTheory/CwFFamilies.v` | original over `CwF` [89] |
 | `theories/TypeTheory/CwFSimple.v` | original over `CwF`, `Categories/BinProduct` and `Presheaf` [90] |
+| `theories/TypeTheory/NaturalModel.v` | original over `CwF` and `Categories/NaturalTransformation` [91] |
+| `theories/TypeTheory/NaturalModelCwF.v` | original over `NaturalModel`, `CwF` and `Categories/Elements` [92] |
+| `theories/TypeTheory/NaturalModelRoundTrip.v` | original over `NaturalModelCwF` and `Categories/Presheaf` [92] |
+| `theories/TypeTheory/NaturalModelUniverse.v` | original over `NaturalModel` and `Categories/Yoneda` [93] |
+| `theories/TypeTheory/NaturalModelPullback.v` | original over `NaturalModel`, `Categories/Yoneda` and `Equalizer` [94] |
 
 Notes:
 
@@ -219,3 +224,7 @@ Notes:
 88. (Castellan, Clairambault and Dybjer, "Categories with families: unityped, simply typed, dependently typed", arXiv 1904.00827v2, Definition 1, pages 6-7; restated: the `Fam`-valued presheaf is a presheaf of types with terms a functor on its category of elements, and the unique existence of substitution extension an equivalence; UniMath `CategoryTheory.CategoriesWithFamilies.CatsWithFams` read for comparison; 2026-10-21)
 89. (the same, section 2.2, pages 6-7, the standard model; restated: relative to a universe `(U, El)` in sets, since the families `Γ -> Set` do not form a set; 2026-10-21)
 90. (the same, Definitions 9 and 15, pages 17 and 22: the simply typed cwf of a category with a terminal object and chosen binary products, its types a constant presheaf; 2026-10-21)
+91. (Awodey, "Natural models of homotopy type theory", arXiv 1406.3219v4, Definition 1 (page 2), Definition 3 (page 5) and the equations of page 4; restated: representability is a chosen structure, as Awodey assumes from page 5, and its pullback condition pointwise, an equivalence onto pairs of a substitution and an element over it; the pairing equations hold for any one fibre; 2026-10-21)
+92. (the same, Proposition 2, page 5, stated there without proof: a natural model with a terminal object gives a cwf in the form of `TypeTheory/CwF`, terms of `A` the fibre of the typing over `A`, and a cwf gives a natural model, terms the total presheaf; both round trips keep types and comprehension and are naturally isomorphic on terms, not equal, which would need univalence; 2026-10-21)
+93. (the same, page 3: the Yoneda image of `Ũ -> U` for a universe of sets `(U, El)` in sets; 2026-10-21)
+94. (the same, Definition 1 and square (1), page 2: the pointwise condition is the pullback in presheaves of the Yoneda square, elements read as maps from representables; 2026-10-21)
