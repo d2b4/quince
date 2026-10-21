@@ -62,12 +62,6 @@ Section Denote.
 
   (** * 2. Soundness *)
 
-  Lemma cplus_swap (a b c : A) : a + (b + c) = b + (a + c).
-  Proof. rewrite !(sg_assoc (op := plus)), (abgroup_comm a b). reflexivity. Qed.
-
-  Lemma cmult_swap (a b c : A) : a * (b * c) = b * (a * c).
-  Proof. rewrite !(sg_assoc (op := mult)), (cring_mult_comm a b). reflexivity. Qed.
-
   Lemma poly_denote_app (p q : list cterm) : poly_denote (p ++ q) = poly_denote p + poly_denote q.
   Proof.
     induction p as [| t p IH]; cbn [app poly_denote].
@@ -131,7 +125,8 @@ Section Denote.
     : mono_denote (cinsert_nat i m) = clookup env i * mono_denote m.
   Proof.
     induction m as [| j m IH]; cbn [cinsert_nat]; [reflexivity |].
-    destruct (cnat_leb i j); [reflexivity |]. cbn [mono_denote]. rewrite IH. exact (cmult_swap _ _ _).
+    destruct (cnat_leb i j); [reflexivity |]. cbn [mono_denote]. rewrite IH.
+    exact (@commonoid_left_comm _ _ _ iscommutativemonoid_mult_iscommutativering _ _ _).
   Qed.
 
   Lemma mono_denote_sort (m : list nat) : mono_denote (csort_nat m) = mono_denote m.
@@ -151,7 +146,8 @@ Section Denote.
     : poly_denote (insert_term t p) = term_denote t + poly_denote p.
   Proof.
     induction p as [| u p IH]; cbn [insert_term]; [reflexivity |].
-    destruct (term_leb t u); [reflexivity |]. cbn [poly_denote]. rewrite IH. exact (cplus_swap _ _ _).
+    destruct (term_leb t u); [reflexivity |]. cbn [poly_denote]. rewrite IH.
+    exact (@commonoid_left_comm _ _ _ iscommutativemonoid_isabgroup _ _ _).
   Qed.
 
   Lemma poly_denote_sort (p : list cterm) : poly_denote (sort_terms p) = poly_denote p.

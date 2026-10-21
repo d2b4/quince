@@ -35,7 +35,7 @@ Lemma ab_interchange {B : Type} {op : B -> B -> B} {e : B} {inv : B -> B} `{!IsA
   (a b c d : B) : op (op a b) (op c d) = op (op a c) (op b d).
 Proof.
   refine ((sg_assoc _ _ _)^ @ ap (op a) _ @ sg_assoc _ _ _).
-  exact (sg_assoc _ _ _ @ ap (fun w => op w d) (abgroup_comm b c) @ (sg_assoc _ _ _)^).
+  exact (@commonoid_left_comm _ _ _ iscommutativemonoid_isabgroup b c d).
 Qed.
 
 Lemma ab_inv_op {B : Type} {op : B -> B -> B} {e : B} {inv : B -> B} `{!IsAbGroup op e inv}

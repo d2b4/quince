@@ -104,8 +104,7 @@ Proof.
   constructor; [exact _ | exact _ | |].
   - intros r x y. exact (sg_assoc (op := mult) r x y).
   - intros r x y. change (r * (x * y) = x * (r * y)).
-    rewrite (sg_assoc (op := mult) r x y), (sg_assoc (op := mult) x r y).
-    exact (ap (fun z => z * y) (cring_mult_comm r x)).
+    exact (@commonoid_left_comm _ _ _ iscommutativemonoid_mult_iscommutativering r x y).
 Qed.
 
 Example algebra_map_self {R : Type} `{IsCommutativeRing R} (r : R) : algebra_map (A := R) r = r * 1

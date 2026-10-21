@@ -30,13 +30,6 @@ Section Binomial.
 
   Context {A : Type} `{IsSemiRing A} `{!IsCommutativeMonoid (A := A) mult one}.
 
-  (** Rearrangements used below. *)
-  Local Definition mult_left_comm (x y z : A) : x * (y * z) = y * (x * z)
-    := sg_assoc x y z @ ap (fun w => w * z) (commonoid_comm x y) @ (sg_assoc y x z)^.
-
-  Local Definition plus_left_comm (x y z : A) : x + (y + z) = y + (x + z)
-    := sg_assoc x y z @ ap (fun w => w + z) (commonoid_comm x y) @ (sg_assoc y x z)^.
-
   (** * 1. The terms of the expansion and Pascal's rule *)
 
   (** The k-th term of the expansion of [npow (a + b) n]. *)
@@ -74,7 +67,7 @@ Section Binomial.
     change (S n - S k)%nat with (n - k)%nat.
     rewrite of_nat_add, semiring_distr_r.
     apply (ap (fun w => w + _)).
-    exact (mult_left_comm a _ _ @ ap (mult _) (sg_assoc a _ _))^.
+    exact (commonoid_left_comm (op := mult) a _ _ @ ap (mult _) (sg_assoc a _ _))^.
   Qed.
 
   (** Multiplying a term by [b] raises the power of [b]; below the
@@ -83,7 +76,7 @@ Section Binomial.
     : b * binom_term a b n (S k) = binom_upper a b n k.
   Proof.
     unfold binom_term, binom_upper.
-    refine (mult_left_comm b _ _ @ ap (mult _) (mult_left_comm b _ _) @ _).
+    refine (commonoid_left_comm (op := mult) b _ _ @ ap (mult _) (commonoid_left_comm (op := mult) b _ _) @ _).
     exact (ap (fun m => _ * (_ * npow b m)) (nat_sub_succ_l n (S k) p))^.
   Qed.
 
@@ -130,7 +123,7 @@ Section Binomial.
     - change (npow (a + b) (S n)) with ((a + b) * npow (a + b) n).
       rewrite IH, semiring_distr_r, (sum_range_mult_l a), binom_sum_mult_b, binom_sum_succ,
         binom_sum_upper.
-      exact (plus_left_comm _ _ _).
+      exact (commonoid_left_comm (op := plus) _ _ _).
   Qed.
 
   (** * 3. The row sum of Pascal's triangle *)

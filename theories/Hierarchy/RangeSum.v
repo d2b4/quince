@@ -88,7 +88,7 @@ Section FoldCommutativeMonoid.
   Lemma monoid_interchange (a b c d : A) : op (op a b) (op c d) = op (op a c) (op b d).
   Proof.
     refine ((sg_assoc a b (op c d))^ @ ap (op a) _ @ sg_assoc a c (op b d)).
-    refine (sg_assoc b c d @ ap (fun w => op w d) (commonoid_comm b c) @ (sg_assoc c b d)^).
+    exact (commonoid_left_comm b c d).
   Qed.
 
   Lemma fold_range_op (f g : nat -> A) (n : nat)

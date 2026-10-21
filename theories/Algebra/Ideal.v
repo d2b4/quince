@@ -151,8 +151,7 @@ Proof.
   refine (Build_IsLeftIdeal _ _ _ _ _ _ (issubgroup_multiples n) _).
   intros r x p. unfold multiples, image in *. strip_truncations. destruct p as [k p].
   refine (tr (r * k; _ @ ap (mult r) p)). change (n * (r * k) = r * (n * k)).
-  refine (sg_assoc (op := mult) _ _ _ @ _ @ (sg_assoc (op := mult) _ _ _)^).
-  exact (ap (fun w => w * k) (cring_mult_comm n r)).
+  exact (@commonoid_left_comm _ _ _ iscommutativemonoid_mult_iscommutativering _ _ _).
 Defined. (* data: an instance whose fields are computed with *)
 
 Global Instance isideal_multiples (n : Int) : IsIdeal (A := Int) (multiples n)

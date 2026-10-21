@@ -507,16 +507,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 Found by the second section 4 review (2026-10-20).
 
-- **S4-6. Left commutativity of a commutative monoid is proved four
-  times.** `Combinatorics/Binomial`'s local `mult_left_comm` and
-  `plus_left_comm` and `Algebra/CRingTactic`'s `cplus_swap` and
-  `cmult_swap` all prove `x * (y * z) = y * (x * z)`, each for one
-  operation; `Hierarchy/Monoid` has no such lemma. Fixing it gives the
-  hierarchy one statement every later commutative calculation can
-  cite. Builds on it: five uses in those two files. Fix: one
-  `commonoid_left_comm` in `Hierarchy/Monoid`, the four become its
-  instances, and other files' inline copies found by a search on the
-  shape are replaced.
 - **S4-7. Eight of section 4's 26 files are named in no row.**
   `EquivRelClosure`, `FinInjective`, `FinSumPermute`, `ListConcat`,
   `ListMap2`, `ListNoDup`, `ListSumMap` and `PermutationCons` appear in

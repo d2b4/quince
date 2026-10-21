@@ -14,7 +14,8 @@
 
     Contents:
     1. Semigroups [IsSemiGroup], commutative semigroups
-    2. Monoids [IsMonoid], commutative monoids; the unit is unique
+    2. Monoids [IsMonoid], commutative monoids; the unit is unique;
+       left commutativity [commonoid_left_comm]
     3. Groups [IsGroup], abelian groups [IsAbGroup]; cancellation,
        uniqueness and involutivity of inverses
     4. Examples on [Bool]: disjunction, conjunction, exclusive or
@@ -102,6 +103,18 @@ Section MonoidLemmas.
   Qed.
 
 End MonoidLemmas.
+
+Section CommutativeMonoidLemmas.
+
+  Context {A : Type} {op : A -> A -> A} {unit : A} `{!IsCommutativeMonoid op unit}.
+
+  (** Left commutativity: the first two of three factors swap. *)
+  Lemma commonoid_left_comm (x y z : A) : op x (op y z) = op y (op x z).
+  Proof.
+    exact (sg_assoc x y z @ ap (fun w => op w z) (commonoid_comm x y) @ (sg_assoc y x z)^).
+  Qed.
+
+End CommutativeMonoidLemmas.
 
 (** * 3. Groups *)
 
