@@ -44,7 +44,7 @@ except `StatsBook/`.
 | `OrderTheory/` | HoTT, `Hierarchy/`, `OrderTheory/` |
 | `Analysis/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Algebra/`, `LinearAlgebra/`, `Analysis/` |
 | `StatsBook/` | HoTT, `Hierarchy/`, `Reals/`, `Combinatorics/`, `Analysis/`, `StatsBook/` |
-| `Categories/` | HoTT, `Hierarchy/`, `Categories/` |
+| `Categories/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Categories/` |
 | `Algebra/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/` |
 | `NumberTheory/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/`, `NumberTheory/` |
 | `LinearAlgebra/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Algebra/`, `LinearAlgebra/` |
@@ -118,8 +118,14 @@ paths of `GraphPaths`, which are its reduction and conversion, and
 `OrderTheory/` for well-founded relations, which are termination. Neither
 imports `TypeTheory/`, so this makes no cycle. It imports `Categories/`
 (since 2026-10-21) for functor algebras, so that syntax is an initial
-algebra; `Categories/` imports only `Hierarchy/`, so this makes no
-cycle either.
+algebra; `Categories/` imports only `Hierarchy/` and `Combinatorics/`,
+so this makes no cycle either.
+
+`Categories/` may import `Combinatorics/` (since 2026-10-21) so that a
+diagram's shape is `Combinatorics/Graph`'s `PreGraph`, the graphs that
+`GraphPaths` and section 17's reduction use, rather than a second graph
+record. `Combinatorics/` imports only `Hierarchy/`, so this makes no
+cycle.
 
 `Analysis/`, and every layer that may import `Analysis/` (`Topology/`,
 `Measure/`, `Probability/`, `Statistics/`, `Optimization/`, `MDP/`,

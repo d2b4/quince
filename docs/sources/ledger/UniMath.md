@@ -87,7 +87,7 @@
 | UniMath.CategoryTheory.Adjunctions.Core (unit, counit, triangle identities) | `theories/Categories/Adjunction.v` | 1008 | reproved (partial: a record of unit, counit and triangle identities; the hom-set equivalence; the identity adjunction) |
 | UniMath.CategoryTheory.Limits.Terminal, Initial | `theories/Categories/Terminal.v` | 540 | reproved [24] |
 | UniMath.CategoryTheory.Limits.BinProducts, BinCoproducts, Categories.HSET.Limits, Colimits (products and sums of sets) | `theories/Categories/BinProduct.v` | 4324 | reproved [25] |
-| UniMath.CategoryTheory.Limits.Graphs.Diagrams, Graphs.Limits, Graphs.Colimits | `theories/Categories/Diagram.v` | 2260 | reproved (partial: records for graphs, diagrams, cones, cocones, limits, colimits; limits unique up to isomorphism; the arrow out of a colimit cocone and its uniqueness, added 2026-10-20 for `Adamek.v`) |
+| UniMath.CategoryTheory.Limits.Graphs.Diagrams, Graphs.Limits, Graphs.Colimits | `theories/Categories/Diagram.v` | 2260 | reproved (partial: records for diagrams, cones, cocones, limits, colimits; limits unique up to isomorphism; the arrow out of a colimit cocone and its uniqueness, added 2026-10-20 for `Adamek.v`; since 2026-10-21 the shape is `Combinatorics/Graph`'s `PreGraph`, not a graph record of its own) |
 | UniMath.CategoryTheory.Limits.Equalizers, Limits.Pullbacks | `theories/Categories/Equalizer.v` | 2716 | reproved (partial: the commuting equation and the universal property as `Contr`; the subset and fibre product of sets) |
 | UniMath.CategoryTheory.Core.Functors | `theories/Categories/FullyFaithful.v` | 2000 | reproved [26] |
 | UniMath.CategoryTheory.Equivalences.Core, Equivalences.FullyFaithful | `theories/Categories/Equivalence.v` | 1025 | reproved [27] |

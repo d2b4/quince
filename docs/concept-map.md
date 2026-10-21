@@ -191,7 +191,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | The Yoneda lemma and the Yoneda embedding fully faithful | present | Quince `Categories/Yoneda` (under Funext); UniMath `CategoryTheory.yoneda` |
 | Adjunctions | present | Quince `Categories/Adjunction`; UniMath `CategoryTheory.Adjunctions.Core` |
 | Terminal and initial objects, binary products and coproducts | present | Quince `Categories/Terminal`, `BinProduct`; UniMath `CategoryTheory.Limits.Terminal`, `Initial`, `BinProducts`, `BinCoproducts` |
-| Limits and colimits of diagrams: graphs, diagrams, cones, limits and colimits, equalizers and pullbacks | present | Quince `Categories/Diagram`, `Equalizer`; UniMath `CategoryTheory.Limits.Graphs`, `Equalizers`, `Pullbacks` |
+| Limits and colimits of diagrams: diagrams over `Combinatorics/Graph`'s pregraphs, cones, limits and colimits, equalizers and pullbacks | present | Quince `Categories/Diagram`, `Equalizer`; UniMath `CategoryTheory.Limits.Graphs`, `Equalizers`, `Pullbacks` |
 | Equivalences of categories (a): fully faithful and essentially surjective functors, adjoint equivalences; a fully faithful, essentially surjective functor out of a univalent category is an adjoint equivalence | present | Quince `Categories/FullyFaithful`, `Equivalence`, `EquivalenceFromFF`; UniMath `CategoryTheory.Core.Functors`, `Equivalences.Core`, `Equivalences.FullyFaithful`, reproved onto records; split from the equivalences node 2026-10-18 |
 | Equivalences of categories (b): isomorphisms of precategories; under Univalence, paths between precategories are isomorphisms, and between univalent categories adjoint equivalences are paths | present | Quince `Categories/CategoryIso`, `CategoryEquality`; UniMath `CategoryTheory.catiso`, `CategoryEquality`, `Equivalences.Core`, reproved by contractibility of the total space |
 | Slice, coslice and comma categories | present | Quince `Categories/Slice`, `Coslice`, `Comma`; UniMath `CategoryTheory.slicecat`, `coslicecat`, `CommaCategories`, reproved onto the operation classes |
@@ -524,16 +524,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 Found by the second section 7 review (2026-10-21).
 
-- **S7-4. Graphs are defined twice.** `Categories/Diagram`'s `Graph`,
-  a type `vertex` with types `edge` between vertices, is
-  `Combinatorics/Graph`'s `PreGraph`, with the same field names; the
-  layer table keeps `Categories/` from importing `Combinatorics/`, so
-  diagrams cannot be indexed by the graphs that `GraphPaths` and section
-  17's reduction use. Builds on it: `Categories/Diagram`, `Chain` (the
-  graph of `nat`) and `Adamek`. Fix: `Categories/` may import
-  `Combinatorics/Graph` (which imports only the kernel, so no cycle;
-  layer table and script), `Diagram` indexed by `PreGraph` with its own
-  `Graph` deleted, and `Chain`'s graph built as a `PreGraph`.
 - **S7-5. Monad algebras repeat functor algebras.**
   `Categories/MonadAlgebra`'s `Algebra` is a carrier with a map
   `T X -> X`, its morphisms the commuting square in a sigma, with

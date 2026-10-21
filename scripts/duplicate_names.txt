@@ -43,7 +43,6 @@ gap a bound and a difference local to each proof (Measure/LpTelescope, Probabili
 gauss_0 two examples of different values at 0 of the Gaussian (Analysis/GaussianDerivative, GaussianTail)
 grad_sq squared gradient norms of different functions (Analysis/Gradient, MDP/SoftmaxGradient)
 gram_bool examples at different types (LinearAlgebra, Statistics)
-Graph a combinatorial graph (Combinatorics) and the shape of a diagram (Categories)
 increment_bound steps of unrelated proofs (Analysis, Measure, MDP)
 independent_sym symmetry of independence of events on a finite probability space (Probability/Conditional) and in the measure-theoretic one (Probability/Independence). Kept apart: the finite ones assume nothing, and deriving them from the measure-theoretic ones would add Univalence and ExcludedMiddle (section 6 review, 2026-10-20).
 index the index of a subgroup (Algebra/LeftCoset) and an index sequence (Analysis/GeometricIndices)

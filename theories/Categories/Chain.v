@@ -21,19 +21,20 @@
     3. The initial chain
 
     Layer: Categories.
-    Dependencies: Category, Functor, Terminal, Diagram; Hierarchy
-    Operations, Notations; HoTT Basics, Types.
+    Dependencies: Category, Functor, Terminal, Diagram; Combinatorics
+    Graph; Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Combinatorics Require Import Graph.
 From Quince.Categories Require Import Category Functor Terminal Diagram.
 
 (** * 1. Chains *)
 
-Definition nat_graph : Graph := Build_Graph nat (fun m n => S m = n).
+Definition nat_graph : PreGraph := Build_PreGraph nat (fun m n => S m = n).
 
 Definition Chain (C : PreCategory) : Type := Diagram nat_graph C.
 
@@ -64,18 +65,18 @@ Example build_chain_cocone_mor {C : PreCategory} {X : nat -> C}
 
 (** * 2. Diagrams and cocones mapped by a functor *)
 
-Definition map_diagram {G : Graph} {C D : PreCategory} (F : Functor C D) (d : Diagram G C)
+Definition map_diagram {G : PreGraph} {C D : PreCategory} (F : Functor C D) (d : Diagram G C)
   : Diagram G D
   := Build_Diagram G D (fun v => F (dob d v)) (fun u v e => fmor F (dmor d e)).
 
-Definition map_cocone {G : Graph} {C D : PreCategory} (F : Functor C D) {d : Diagram G C}
+Definition map_cocone {G : PreGraph} {C D : PreCategory} (F : Functor C D) {d : Diagram G C}
   {c : C} (K : Cocone d c) : Cocone (map_diagram F d) (F c).
 Proof.
   snapply (Build_Cocone G D (map_diagram F d) (F c) (fun v => fmor F (cocone_mor K v))).
   intros u v e. exact ((fmor_comp F _ _)^ @ ap (fmor F) (cocone_comm K e)).
 Defined. (* data: its legs are computed with *)
 
-Example map_cocone_mor {G : Graph} {C D : PreCategory} (F : Functor C D) {d : Diagram G C}
+Example map_cocone_mor {G : PreGraph} {C D : PreCategory} (F : Functor C D) {d : Diagram G C}
   {c : C} (K : Cocone d c) (v : vertex G)
   : cocone_mor (map_cocone F K) v = fmor F (cocone_mor K v)
   := idpath.

@@ -39,7 +39,7 @@ STDLIB_ALLOWED = "Setoid|Morphisms|Ring_theory|Field_theory|Ring|Field|InitialRi
 # not checked here. A layer that may import Analysis may also import
 # Numbers/Linarith, and no other file of Numbers (since 2026-10-18).
 LAYER_IMPORTS = {
-    "Hierarchy": "", "Reals": "", "Combinatorics": "", "OrderTheory": "", "Categories": "",
+    "Hierarchy": "", "Reals": "", "Combinatorics": "", "OrderTheory": "", "Categories": "Combinatorics",
     "Numbers": "Combinatorics",
     "Analysis": "Combinatorics Reals Algebra LinearAlgebra",
     "Algebra": "Combinatorics Numbers",
