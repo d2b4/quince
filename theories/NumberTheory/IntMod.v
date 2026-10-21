@@ -17,20 +17,22 @@
     2. The equality test
     3. Equality of classes, without Univalence
     4. Decidable paths
+    5. The additive group is the cyclic group
 
     Layer: NumberTheory.
-    Dependencies: IntDivides; Algebra Subgroup, NormalSubgroup,
-    QuotientGroup, Ideal, IdealGenerated, QuotientRing, Divisibility,
-    CRingTactic; Numbers Int; Hierarchy Operations, Notations, Monoid,
-    Ring; HoTT Basics, Types, Truncations, Colimits.Quotient, Spaces.Int.
+    Dependencies: IntDivides; Algebra GroupHom, Subgroup,
+    NormalSubgroup, QuotientGroup, Ideal, IdealGenerated, QuotientRing,
+    Cyclic, Divisibility, CRingTactic; Numbers Int; Hierarchy
+    Operations, Notations, Monoid, Ring, AlgebraStructures; HoTT Basics,
+    Types, Truncations, Colimits.Quotient, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Int.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring AlgebraStructures.
 From Quince.Numbers Require Import Int.
-From Quince.Algebra Require Import Subgroup NormalSubgroup QuotientGroup Ideal IdealGenerated
-  QuotientRing Divisibility CRingTactic.
+From Quince.Algebra Require Import GroupHom Subgroup NormalSubgroup QuotientGroup Ideal
+  IdealGenerated QuotientRing Cyclic Divisibility CRingTactic.
 From Quince.NumberTheory Require Import IntDivides.
 
 Local Open Scope hierarchy_scope.
@@ -163,3 +165,27 @@ Example zmod_eqb_17_2 : zmod_eqb 5%int (zmod_class 5%int 17%int) (zmod_class 5%i
 
 Example zmod_decide_17_3
   : decb (zmod_class 5%int 17%int = zmod_class 5%int 3%int) = false := idpath.
+
+(** * 5. The additive group is the cyclic group *)
+
+(** [zmod n] and [Algebra/Cyclic]'s [cyclic n] are one quotient of [Int]
+    by [multiples_of n], with the same classes and zero, and sums that
+    agree on classes: the identity is an isomorphism of groups. *)
+
+Section CyclicGroup.
+
+  Context (n : nat).
+
+  Definition zmod_cyclic : zmod n -> cyclic n := idmap.
+
+  Example zmod_cyclic_class (z : Int) : zmod_cyclic (zmod_class n z) = cyclic_in n z := idpath.
+
+  Example zmod_cyclic_zero : zmod_cyclic 0 = group_unit (cyclic n) := idpath.
+
+  Global Instance isgrouphom_zmod_cyclic
+    : IsGroupHom (A := zmod n) plus (group_op (cyclic n)) zmod_cyclic.
+  Proof. constructor. srapply Quotient_ind2_hprop. intros x y. reflexivity. Qed.
+
+  Global Instance isequiv_zmod_cyclic : IsEquiv zmod_cyclic := isequiv_idmap _.
+
+End CyclicGroup.

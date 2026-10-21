@@ -4,8 +4,9 @@
     commutative ring the notions agree. The zero ideal, the whole ring,
     intersections and sums [I + J = {i + j}] are ideals, and a left
     ideal containing one is the whole ring. The kernel of a ring
-    homomorphism is an ideal, and so is the preimage of an ideal. The
-    multiples of an integer form an ideal of the integers.
+    homomorphism is an ideal, and so is the preimage of an ideal.
+    [IdealGenerated] gives the principal ideals, the multiples of an
+    element of a commutative ring.
 
     Re-proved from Coq-HoTT Algebra.Rings.Ideal ([IsLeftIdeal],
     [IsRightIdeal], [IsIdeal], [ideal_zero], [ideal_unit],
@@ -18,20 +19,18 @@
     1. Left, right and two-sided ideals
     2. The zero and unit ideals, intersections and sums
     3. Kernels and preimages
-    4. The multiples of an integer
 
     Layer: Algebra.
-    Dependencies: GroupHom, Subgroup, KernelImage, AbHom, Cyclic,
-    RingHom; Numbers Int; Hierarchy Operations, Notations, Monoid, Ring;
-    HoTT Basics, Types, Truncations, Spaces.Int.
+    Dependencies: GroupHom, Subgroup, KernelImage, AbHom, RingHom;
+    Hierarchy Operations, Notations, Monoid, Ring; HoTT Basics, Types,
+    Truncations.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Int.
+From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
-From Quince.Numbers Require Import Int.
-From Quince.Algebra Require Import GroupHom Subgroup KernelImage AbHom Cyclic RingHom.
+From Quince.Algebra Require Import GroupHom Subgroup KernelImage AbHom RingHom.
 
 Local Open Scope hierarchy_scope.
 
@@ -143,18 +142,3 @@ Section Ideals.
   Qed.
 
 End Ideals.
-
-(** * 4. The multiples of an integer *)
-
-Global Instance isleftideal_multiples (n : Int) : IsLeftIdeal (A := Int) (multiples n).
-Proof.
-  refine (Build_IsLeftIdeal _ _ _ _ _ _ (issubgroup_multiples n) _).
-  intros r x p. unfold multiples, image in *. strip_truncations. destruct p as [k p].
-  refine (tr (r * k; _ @ ap (mult r) p)). change (n * (r * k) = r * (n * k)).
-  exact (@commonoid_left_comm _ _ _ iscommutativemonoid_mult_iscommutativering _ _ _).
-Defined. (* data: an instance whose fields are computed with *)
-
-Global Instance isideal_multiples (n : Int) : IsIdeal (A := Int) (multiples n)
-  := isideal_comm (multiples n).
-
-Example multiples_ideal_mult (n r : Int) : multiples n (r * n) := ideal_mult_l _ r n (multiples_self n).

@@ -203,7 +203,7 @@ Notes:
 54. (a member's other elements and the permutation onto them, computing; statement from Stdlib `Permutation_cons_app` with `in_split`)
 55. (Euclid's lemma for list products; statement list from Stdlib `prime_mult`, `prime_rel_prime`, `rel_prime_prime`, `prime_div_prime`)
 56. (`prime_gt` a prime above every natural by a prime divisor of `n! + 1`, computing; `primes_unbounded`; Euclid, Elements IX.20)
-57. (`zmod n` the quotient ring by `multiples_of n`, its operations named for inference; paths decided by a Boolean test descended by `Quotient_rec2`, without Univalence; shapes from Mathlib `ZMod.intCast_eq_intCast_iff_dvd_sub`)
+57. (`zmod n` the quotient ring by `multiples_of n`, its operations named for inference; paths decided by a Boolean test descended by `Quotient_rec2`, without Univalence; its additive group is `Algebra/Cyclic`'s `cyclic n`; shapes from Mathlib `ZMod.intCast_eq_intCast_iff_dvd_sub`)
 58. (inverses by Bézout, well defined on classes; a decidable field for a prime modulus, a field under Funext for the apartness `x <> y`; inverses compute)
 59. (`zmod n` equivalent to `Fin n` by residues, its cardinality by computation, its units finite; statement list from Mathlib `ZMod.card`)
 60. (the totient by counting, computing, and the count of units; statement list from Mathlib `Nat.totient`, `ZMod.card_units_eq_totient`, `Nat.totient_prime`)
