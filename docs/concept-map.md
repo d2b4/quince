@@ -33,7 +33,7 @@ Sources cell does not explain how a proof goes; the file header does.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21, when improper integrals at a finite end (Integration (e2)) landed. Revise
+Last revised 2026-10-21, when the second review of section 13 recorded S13-4 to S13-6. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -592,4 +592,36 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None is open.
+Found by the second section 13 review (2026-10-21).
+
+- **S13-4. The split law of a measure is proved twice, and once more
+  inside the difference law.** `μ T = μ (T ⊓ B) + μ (T ⊓ ¬B)` is
+  `Measure/SimpleIntegral`'s `emeasure_split` for `[0, ∞]`-valued
+  measures, away from the other laws in `Measure`, and
+  `MeasureMonotone`'s `measure_split` for finite ones, each by the same
+  case on `B x` and the join law; `Measure`'s `emeasure_diff` repeats
+  that case analysis instead of following from the split, as the finite
+  `measure_diff` does. Fix: move `emeasure_split` into `Measure` beside
+  `emeasure_join`, derive `emeasure_diff` from it, and read
+  `measure_split` from it through `ismeasure_of_finite` and
+  `of_real_inj`, as `measure_join` is. Builds on it: `SimpleIntegral`'s
+  three callers, `Probability/Independence` and
+  `IndependentComplements`.
+- **S13-5. Fubini's swap of iterated integrals of an indicator is
+  proved for finite measures beside the σ-finite case.**
+  `Measure/ProductUnique`'s `iterated_indicator`, which nothing uses,
+  is `ProductSigmaUnique`'s `iterated_indicator_sf` for finite measures
+  by the same argument (uniqueness of the product measure applied to
+  its pushforward along `swap_pair`); `SigmaFinite`'s
+  `exhaustion_finite` makes it an instance. Fix: drop it, or state it
+  as `iterated_indicator_sf` at `exhaustion_finite`.
+- **S13-6. Five proofs are far over the fifteen-tactic guideline.**
+  `Measure/LebesgueOuter`'s `lebesgue_outer_sigma_subadditive` (49
+  lines), `LebesgueHalfLine`'s `caratheodory_half_line` (47),
+  `Integral`'s `lintegral_sup_seq` (45), `IntervalLength`'s
+  `finite_cover_length` (43) and `IntegralAdditive`'s
+  `measurable_inf_e` (35), each sixty or more tactics. The first review
+  of section 13 judged the longest the subject's main arguments; the
+  standard in docs/standards/proofs.md asks for helper lemmas whatever
+  the subject, as S12-6 did for section 12. Fix: split each into helper
+  lemmas named for their steps, keeping the statements.
