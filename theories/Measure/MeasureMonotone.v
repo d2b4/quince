@@ -3,12 +3,12 @@
     measure valued in [[0, ∞]] through [of_real] (Measure), and
     [of_real] reflects the order and equality of non-negative reals, so
     finite additivity, monotonicity and subadditivity on binary unions
-    are those of measures valued in [[0, ∞]]. Under Univalence and
-    [ExcludedMiddle], a measurable
-    subset [V] splits along any measurable [U] into [V ⊓ U] and the
-    difference [V ⊓ complement U], so [mu V] is the sum of their
-    measures; from it, the measure of a difference is the difference
-    of the measures, and [mu (U ⊔ V) + mu (U ⊓ V)] is [mu U + mu V].
+    are those of measures valued in [[0, ∞]], and so, under Univalence
+    and [ExcludedMiddle], is the split of a measurable subset [V] along
+    any measurable [U] into [V ⊓ U] and the difference
+    [V ⊓ complement U]. From the split, the measure of a difference is
+    the difference of the measures, and [mu (U ⊔ V) + mu (U ⊓ V)] is
+    [mu U + mu V].
 
     Original; Folland, *Real Analysis*, section 1.3 and theorem 1.8 (a)
     to (c), for the statements.
@@ -58,13 +58,11 @@ Section Monotone.
   Lemma measure_split (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
     : mu V = mu (V ⊓ U) + mu (V ⊓ complement U).
   Proof.
-    refine (measure_ext mu V _ _ _ @ measure_join _ _ (measurable_meet _ _ mV mU)
-              (measurable_diff _ _ mV mU) _).
-    - intros x v. destruct (LEM (U x) _) as [u|nu].
-      + exact (tr (inl (v, u))).
-      + exact (tr (inr (v, nu))).
-    - intros x w. strip_truncations. destruct w as [[v _]|[v _]]; exact v.
-    - intros x [_ u] [_ nu]. exact (nu u).
+    pose proof (measurable_meet _ _ mV mU) as m1. pose proof (measurable_diff _ _ mV mU) as m2.
+    refine (of_real_inj _ _ (measure_nonneg _ mV)
+              (Rplus_le_0_compat _ _ (measure_nonneg _ m1) (measure_nonneg _ m2)) _).
+    refine (emeasure_split (fun W => of_real (mu W)) V U mV mU @ _).
+    exact (of_real_plus _ _ (measure_nonneg _ m1) (measure_nonneg _ m2))^.
   Qed.
 
   (** * 3. Monotonicity and differences *)

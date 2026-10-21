@@ -6,7 +6,8 @@
     under [ExcludedMiddle] it is their sum [esum]. The supremum is
     stated directly, so the class needs no excluded middle. Under
     Univalence [mu] is finitely additive, and under [ExcludedMiddle]
-    too it is monotone and subadditive. The zero function is a
+    too a measurable subset splits along any measurable one into the
+    meet and the difference, and [mu] is monotone and subadditive. The zero function is a
     measure, and a finite measure of section 13, real-valued, is a
     measure through [of_real].
 
@@ -17,7 +18,7 @@
     Contents:
     1. Measures
     2. Finite additivity
-    3. Monotonicity and subadditivity
+    3. Splitting, monotonicity and subadditivity
     4. Examples: zero, finite measures; restriction to a smaller σ-algebra
 
     Layer: Measure.
@@ -77,20 +78,28 @@ Section Additivity.
     - exact (ap (fun w => w + mu V) (ennreal_plus_zero_l _)).
   Qed.
 
-  (** * 3. Monotonicity and subadditivity *)
+  (** * 3. Splitting, monotonicity and subadditivity *)
 
   Context `{Univalence} `{ExcludedMiddle}.
+
+  Lemma emeasure_split (T B : X -> HProp) (mT : is_measurable T) (mB : is_measurable B)
+    : mu T = mu (T ⊓ B) + mu (T ⊓ complement B).
+  Proof.
+    refine (_ @ emeasure_join (T ⊓ B) _ (measurable_meet _ _ mT mB)
+                  (measurable_meet _ _ mT (measurable_compl _ mB)) (fun x u v => snd v (snd u))).
+    refine (emeasure_ext _ _ _ _).
+    - intros x t. destruct (LEM (B x) _) as [b | nb]; [exact (tr (inl (t, b))) | exact (tr (inr (t, nb)))].
+    - intros x w. strip_truncations. destruct w as [w | w]; exact (fst w).
+  Qed.
 
   Lemma emeasure_diff (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
     (p : subset U V)
     : mu V = mu U + mu (V ⊓ complement U).
   Proof.
-    refine (emeasure_ext V _ _ _ @ emeasure_join _ _ mU (measurable_diff _ _ mV mU) _).
-    - intros x v. destruct (LEM (U x) _) as [u|nu].
-      + exact (tr (inl u)).
-      + exact (tr (inr (v, nu))).
-    - intros x w. strip_truncations. destruct w as [u|[v _]]; [exact (p x u) | exact v].
-    - intros x u [_ nu]. exact (nu u).
+    refine (emeasure_split V U mV mU @ ap (fun w => w + _) _).
+    apply emeasure_ext.
+    - intros x [_ u]. exact u.
+    - intros x u. exact (p x u, u).
   Qed.
 
   Theorem emeasure_mono (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)

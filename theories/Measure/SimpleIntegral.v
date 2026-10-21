@@ -141,16 +141,6 @@ Section Integral.
 
   (** * 3. Splitting along a subset *)
 
-  Lemma emeasure_split (T B : X -> HProp) (mT : is_measurable T) (mB : is_measurable B)
-    : mu T = mu (T ⊓ B) + mu (T ⊓ complement B).
-  Proof.
-    refine (_ @ emeasure_join mu _ _ (measurable_meet _ _ mT mB)
-                  (measurable_meet _ _ mT (measurable_compl _ mB)) (fun x u v => snd v (snd u))).
-    refine (emeasure_ext mu _ _ _ _).
-    - intros x t. destruct (LEM (B x) _) as [b | nb]; [exact (tr (inl (t, b))) | exact (tr (inr (t, nb)))].
-    - intros x w. strip_truncations. destruct w as [w | w]; exact (fst w).
-  Qed.
-
   Lemma emeasure_meet_comm (A S : X -> HProp) : mu (A ⊓ S) = mu (S ⊓ A).
   Proof. exact (emeasure_ext mu _ _ (fun x w => (snd w, fst w)) (fun x w => (snd w, fst w))). Qed.
 
@@ -161,7 +151,7 @@ Section Integral.
   Proof.
     induction l as [| [c A] l IH]; [exact (ennreal_plus_zero_l 0)^ |].
     destruct ml as [mA ml]. cbn [srep_integral_on srep_value app]. rewrite (IH ml).
-    rewrite (emeasure_split (A ⊓ S) B (measurable_meet _ _ mA mS) mB).
+    rewrite (emeasure_split mu (A ⊓ S) B (measurable_meet _ _ mA mS) mB).
     assert (e1 : mu ((A ⊓ S) ⊓ B) = mu (A ⊓ (S ⊓ B))).
     { refine (emeasure_ext mu _ _ _ _).
       - intros x w. exact (fst (fst w), (snd (fst w), snd w)).
@@ -195,7 +185,7 @@ Section Integral.
         exact (ennreal_mult_le_compat_r _ _ _ hx).
       + rewrite (emeasure_empty S e), !ennreal_mult_zero_r. reflexivity.
     - destruct ml' as [mB ml']. cbn [srep_integral_on srep_value app].
-      rewrite (emeasure_split S B mS mB), (srep_integral_split l' ml' S B mS mB),
+      rewrite (emeasure_split mu S B mS mB), (srep_integral_split l' ml' S B mS mB),
         (emeasure_meet_comm B S).
       rewrite <- (ennreal_plus_zero_l 0), (ennreal_split_mult a _ _ 0 0),
         (ennreal_split_mult_plus b (inl d)).
@@ -217,7 +207,7 @@ Section Integral.
   Proof.
     induction l as [| [c A] l IH]; [exact (srep_le_on_nil l' ml') |].
     intros S mS a b h. destruct ml as [mA ml]. cbn [srep_integral_on srep_value app].
-    rewrite (emeasure_split S A mS mA), (srep_integral_split l ml S A mS mA),
+    rewrite (emeasure_split mu S A mS mA), (srep_integral_split l ml S A mS mA),
       (srep_integral_split l' ml' S A mS mA), (emeasure_meet_comm A S).
     rewrite (ennreal_split_mult_plus a (inl c)), (ennreal_split_mult b).
     apply ennreal_plus_le_compat.
