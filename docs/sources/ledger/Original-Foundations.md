@@ -1,6 +1,6 @@
-# Original: hierarchy, numbers, reals, order theory, combinatorics, number theory, type theory and experiments
+# Original: hierarchy, numbers, reals, order theory, combinatorics, number theory, category theory, type theory and experiments
 
-Rows for the original files (no upstream proof) under `theories/Smoke.v`, `theories/Hierarchy/`, `theories/Numbers/`, `theories/Reals/`, `theories/OrderTheory/`, `theories/Combinatorics/`, `theories/NumberTheory/`, `theories/TypeTheory/`, `theories/Experiments/`.
+Rows for the original files (no upstream proof) under `theories/Smoke.v`, `theories/Hierarchy/`, `theories/Numbers/`, `theories/Reals/`, `theories/OrderTheory/`, `theories/Combinatorics/`, `theories/NumberTheory/`, `theories/Categories/`, `theories/TypeTheory/`, `theories/Experiments/`.
 Their history is in `Original.md`; the conventions are in
 `docs/sources/ledger.md`.
 
@@ -114,6 +114,12 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/TermSet.v` | original over `TypeTheory/Binding` and the kernel's `Types.IWType` [78] |
 | `theories/TypeTheory/TermAlgebra.v` | original over `TermSet`, `Categories/FunctorAlgebra` and `ProductCategory` [79] |
 | `theories/TypeTheory/SyntaxMonad.v` | original over `Substitution`, `TermSet` and `Categories/RelativeKleisli` [80] |
+| `theories/Categories/PointwiseLan.v` | original over `Categories/KanExtension` [81] |
+| `theories/Categories/PointwiseLanSets.v` | original over `LanSets` and `PointwiseLan` [81] |
+| `theories/Categories/LanSkewMonoidal.v` | original over `PointwiseLan` and `SkewMonoidal` [82] |
+| `theories/Categories/RelativeSkewMonoid.v` | original over `RelativeMonad`, `SkewMonoid` and `LanSkewMonoidal` [83] |
+| `theories/Categories/RelativeSkewRoundTrip.v` | original over `RelativeSkewMonoid` [83] |
+| `theories/TypeTheory/SyntaxSkewMonoid.v` | original over `SyntaxMonad` and `Categories/RelativeSkewMonoid` [84] |
 
 Notes:
 
@@ -197,3 +203,7 @@ Notes:
 78. (terms coded as trees of the kernel's indexed W-type, labelled by a scope with a variable or an operation; the index map a first projection with set fibres, so `istrunc_iwtype` makes the trees sets, and the terms a retract of them; 2026-10-21)
 79. (the signature functor and `V + Σ` on `nat`-indexed families of sets; the terms the initial algebra, the fold by structural recursion; scopes discrete, renaming not the presheaf action; 2026-10-21; Fiore, Plotkin and Turi, LICS 1999, section 2, equation (10) and Theorem 2.1, page 5 of the authors' PDF)
 80. (scopes and renamings a precategory included into sets by `Fin`; the terms a relative monad on it, the laws `Substitution`'s, its functor renaming, its Kleisli category scopes and substitutions; 2026-10-21; Altenkirch, Chapman and Uustalu, arXiv 1412.7148v2, Example 2.4, page 5, and section 2.3, page 8)
+81. (Altenkirch, Chapman and Uustalu, arXiv 1412.7148v2, section 3.1, page 12: the coend form of the left Kan extension by injections and cocone maps, with uniqueness in place of the laws `[ι] = id` and `f ∘ [θ] = [f ∘ θ]`; that it gives a `LeftKan`, and the instance for sets from `LanSets`, added; 2026-10-21)
+82. (the same, section 3.2 and Theorem 3.1, pages 12-13: `[A, C]` skew-monoidal under the substitution tensor, for a pointwise extension of every functor; 2026-10-21)
+83. (the same, Theorem 3.4 (1)-(3), page 16, (3) in `RelativeSkewRoundTrip`; the bijection a path from relative monads and back, an isomorphism of skew-monoids with identity components the other way; Theorem 3.5 not ported, Quince's relative monads having no morphisms; 2026-10-21)
+84. (the same, Theorem 3.4 applied to Example 2.4, page 5, for any signature; the multiplication on a class is substitution by computation; 2026-10-21)

@@ -32,7 +32,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | `ledger/FormalML.md` | FormalML modules outside `theories/MDP/`; URL, licence, exclusions, pinned commit |
 | `ledger/FormalML-MDP.md` | FormalML modules ported into `theories/MDP/` |
 | `ledger/Original.md` | what "original" covers, and the history of the original files; no rows |
-| `ledger/Original-Foundations.md` | original files of `Hierarchy/`, `Numbers/`, `Reals/`, `OrderTheory/`, `Combinatorics/`, `NumberTheory/`, `TypeTheory/`, `Experiments/` and `Smoke.v` |
+| `ledger/Original-Foundations.md` | original files of `Hierarchy/`, `Numbers/`, `Reals/`, `OrderTheory/`, `Combinatorics/`, `NumberTheory/`, `Categories/`, `TypeTheory/`, `Experiments/` and `Smoke.v` |
 | `ledger/Original-Analysis.md` | original files of `Analysis/` |
 | `ledger/Original-Measure.md` | original files of `Measure/` |
 | `ledger/Original-Probability.md` | original files of `Probability/` and `Statistics/` |

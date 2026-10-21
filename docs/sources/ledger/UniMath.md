@@ -150,6 +150,8 @@
 | UniMath.CategoryTheory.ProductCategory (product_precategory, power_category, family_functor, pr_functor) | `theories/Categories/ProductCategory.v` | 207 | adapted [62] |
 | UniMath.CategoryTheory.Monads.RelativeMonads (RelMonad, r_lift, R_functor, r_eta_nat_trans, r_lift_r_bind, r_bind_r_lift) | `theories/Categories/RelativeMonad.v` | 1178 | adapted [63] |
 | UniMath.CategoryTheory.Monads.RelativeMonads (Kleisli_precat; the functors of rKleisli_functors_are_relative_adjoints) | `theories/Categories/RelativeKleisli.v` | 1178 | adapted [64] |
+| UniMath.CategoryTheory.SkewMonoidal.SkewMonoidalCategories | `theories/Categories/SkewMonoidal.v` | 147 | adapted [65] |
+| UniMath.CategoryTheory.SkewMonoidal.CategoriesOfMonoids | `theories/Categories/SkewMonoid.v` | 161 | adapted [66] |
 
 Notes:
 
@@ -260,3 +262,5 @@ instances live in the file of each class.
 62. (the operation classes of `Category` in place of `precategory_data`, the laws componentwise by `path_forall`; the delta and tuple functors and `functor_into_product_weq` not ported; 2026-10-21)
 63. (a record with the three laws as fields; the restriction of a monad along a functor added from Altenkirch, Chapman and Uustalu, arXiv 1412.7148v2, Proposition 2.3 (1), page 5; morphisms of relative monads and univalence not ported; 2026-10-21)
 64. (objects wrapped in a record as in `Categories/Kleisli`; the relative adjunction between the two functors not ported; 2026-10-21)
+65. (a record with the laws as fields, the tensor whiskered as in `Categories/Monoidal` rather than a functor out of the product precategory; every monoidal structure skew-monoidal, by `MonoidalCoherence`, added; `I_mult_laws` not ported; 2026-10-21)
+66. (skew-monoids a record, their morphisms a sigma with the two laws as in `Categories/FunctorAlgebra`; 2026-10-21)

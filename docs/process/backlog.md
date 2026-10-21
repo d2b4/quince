@@ -199,3 +199,10 @@ maintain status columns.
   universe inconsistency at their calls of it. Removing the copies
   needs the file's parts written as `pos_part`/`neg_part` throughout,
   or the cause of the constraint found.
+- 2026-10-21: `Categories/SkewMonoidal` is a record beside `Monoidal`,
+  tied to it by `monoidal_skew`, which sends a monoidal structure to the
+  skew-monoidal one with `ρ` the inverse right unitor. `Monoidal` could
+  instead be refounded as a skew-monoidal structure with inverses,
+  sharing the whiskered tensor fields; a review of section 7 should
+  judge whether that is worth the change to `MonoidalFunctor`,
+  `MonoidalCoherence` and `CartesianMonoidal`.
