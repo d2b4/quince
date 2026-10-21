@@ -113,7 +113,8 @@ Section Closed.
   (** Pairing along equal substitutions, with the term transported. *)
   Lemma cwf_pair_transport {Γ Δ : C} {A : Ty Γ} {t t' : hom Δ Γ} (e : t = t')
     (a : Tm (Δ; ty_subst Ty t A))
-    : cwf_pair M t a = cwf_pair M t' (transport (fun B => Tm (Δ; B)) (ap (fun r => ty_subst Ty r A) e) a).
+    : cwf_pair M t a
+      = cwf_pair M t' (transport (fun B => Tm (Δ; B)) (ap (fun r => ty_subst Ty r A) e) a).
   Proof. destruct e. reflexivity. Qed.
 
   Lemma closed_univ_el_subst {Γ Δ : C} (s : hom Δ Γ) (a : Tm (Γ; closed_univ_ty Γ))

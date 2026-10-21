@@ -152,6 +152,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFUniverse.v` | original over `CwFUnit` and `CwFWeaken` [113] |
 | `theories/TypeTheory/CwFUniverseHierarchy.v` | original over `CwFUniverse` [114] |
 | `theories/TypeTheory/CwFFamiliesUniverse.v` | original over `CwFFamiliesUnitId` and `CwFUniverseHierarchy` [115] |
+| `theories/TypeTheory/PresheafTypes.v` | original over `Categories/Presheaf` and `Elements` [116] |
+| `theories/TypeTheory/PresheafTerms.v` | original over `PresheafTypes` [117] |
+| `theories/TypeTheory/PresheafCwF.v` | original over `CwF` and `PresheafTerms` [118] |
 
 Notes:
 
@@ -270,3 +273,6 @@ Notes:
 113. (Hofmann, "Syntax and semantics of dependent types" (1997), preprint of 54 pages, section 2.1.6, pages 12-13, rules U-F and El-F, as a type in every context and a decoding of its terms, both stable under substitution; Definition 3.20, page 36, the closed type Prop with Prf over it, shown to give such a universe; 2026-10-21)
 114. (the same, section 2.1.6, page 13, a universe closed under another universe, and page 17, the sequence of universes of ECC, each containing a code for the one before; restated: lifts of codes to the next universe, keeping their decodings, added; 2026-10-21)
 115. (the same, Definition 3.20, for the families model of Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, section 2.2, over a universe of sets; the concrete codes for nat, the unit type and the universes, with levels, are this file's; 2026-10-21)
+116. (Hofmann, "Syntax and semantics of dependent types" (1997), preprint of 54 pages, section 4.1, page 45: Ty(Γ) the presheaves over the category of elements of Γ and σ{f} the composite with the functor of elements of f; restated: the presheaves take values in the codes of a universe of sets, so that the types in a context form a set; 2026-10-21)
+117. (the same, section 4.1, page 45: terms as compatible families M_I(γ), substituted by composition; 2026-10-21)
+118. (the same, section 4.1, page 45: the presheaf Γ.σ, p(σ), the variable v_σ and ⟨f, M⟩_σ; the verifications the source leaves as "straightforward expansions of the definitions" carried out; 2026-10-21)
