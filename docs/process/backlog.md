@@ -159,3 +159,36 @@ maintain status columns.
   restating it for the summed weight of the optimal actions, as Mei et
   al. remark for bandits (arXiv 2005.06392v3, page 5), would drop the
   uniqueness hypothesis.
+- 2026-10-20: Owner request (Dan), process change 1 of 4, from a
+  review of the commit history (since `b3ffdf2`: 18 reviews, 58
+  known-defect fixes, 35 other commits; four intervals between reviews
+  landed nothing new). In `docs/process/reviewing.md`: only commits that
+  are neither a `Review:` commit nor a known-defect fix count toward the
+  five that make a review due; a fix batch fixes every instance of one
+  defect class across the library, not one section's; after a review
+  with no findings the next waits ten qualifying commits; each defect
+  gets a stable ID never renumbered (`S15-3`, the third finding of a
+  section 15 review), cited in commit subjects.
+- 2026-10-20: Owner request (Dan), process change 2 of 4: a duplicate
+  check at landing. `scripts/check_standards.sh` fails when a
+  declaration name is defined in two files under `theories/`, with
+  intended exceptions listed explicitly; `docs/process/porting-workflow.md`
+  gains a step: before writing a helper lemma, search for its statement
+  with `Search`, `Hierarchy/` first, and use the generic lemma when one
+  exists. (49 of 64 defect fixes removed a duplicate; `3577d02` merged
+  `sub_nonneg_of_le` and `df0557c` re-proved it the same day.)
+- 2026-10-20: Owner request (Dan), process change 3 of 4: two written
+  rules become hard checks, each followed by one library-wide cleanup
+  commit. A `Defined.` with no comment after it on its line fails `make
+  verify`, for propositions and data alike; the comment says why the
+  proof stays transparent, e.g. `Defined. (* computes: the Example in
+  Foo reduces through it *)`, and is a rule in
+  `docs/standards/proofs.md`. The cleanup turns each `Defined.` into
+  `Qed.` or gives it its comment; every computing Example still passes.
+  A concept-map row or Sources cell over 500 characters fails rather
+  than warns. (`Defined` turned up in 9 of 18 reviews, long rows in 7.)
+- 2026-10-20: Owner request (Dan), process change 4 of 4: ledger rows
+  drop the Quince line count, keeping the upstream line count and the
+  port kind; remove it from `GOAL.md` step (2), from
+  `docs/process/porting-workflow.md` and from every ledger row, and
+  remove the line above on line-count drift when this lands.
