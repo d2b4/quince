@@ -27,7 +27,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist Pow Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder CauchyComplete Series
   GeometricSeries.
@@ -70,22 +70,6 @@ Proof.
   - exact (Rle_trans _ _ _ (Rabs_triang _ _) (Rplus_le_compat_r _ _ _ IH)).
 Qed.
 
-Lemma sum_range_Rle (f g : nat -> R) (k : nat) (h : forall i, f i ≤ g i)
-  : sum_range f k ≤ sum_range g k.
-Proof.
-  induction k as [| k IH].
-  - exact (Rle_refl 0).
-  - exact (Rplus_le_compat _ _ _ _ IH (h k)).
-Qed.
-
-Lemma sum_range_Rnonneg (g : nat -> R) (k : nat) (h : forall i, 0 ≤ g i)
-  : 0 ≤ sum_range g k.
-Proof.
-  induction k as [| k IH].
-  - exact (Rle_refl 0).
-  - exact (Rplus_le_0_compat _ _ IH (h k)).
-Qed.
-
 (** Partial sums of [f] are no further apart than those of [g] when
     [|f| ≤ g]. *)
 Lemma partial_sums_dist_le (f g : nat -> R) (h : forall i, Rabs (f i) ≤ g i) (n m : nat)
@@ -99,9 +83,9 @@ Proof.
                                        = block_sum F p k) by (intro F; ring_paths).
     rewrite !e.
     pose proof (fun i => Rle_trans _ _ _ (Rabs_pos _) (h i)) as g0.
-    rewrite (Rabs_pos_eq (block_sum g p k) (sum_range_Rnonneg _ k (fun i => g0 _))).
+    rewrite (Rabs_pos_eq (block_sum g p k) (sum_range_nonneg _ k (fun i _ => g0 _))).
     refine (Rle_trans _ _ _ (Rabs_sum_range_le _ k) _).
-    exact (sum_range_Rle _ _ k (fun i => h _)). }
+    exact (sum_range_le _ _ k (fun i _ => h _)). }
   destruct (leq_dichotomy n m) as [nm | mn].
   - pose proof (key n (m - n)%nat) as k. rewrite (nat_add_sub_r_cancel nm) in k. exact k.
   - pose proof (key m (n - m)%nat) as k.
@@ -170,7 +154,7 @@ Lemma sum_range_le_lim (a : nat -> R) (h0 : forall k, 0 ≤ a k) (l : R) (hs : i
 Proof.
   refine (Un_cv_le (fun _ => sum_range a n) _ _ _ (Un_cv_const _) (Un_cv_shift _ _ n hs) (fun m => _)).
   exact (Rle_rewrite_r (sum_range_add_tail a (S m) n)^
-           (Rle_plus_nonneg _ _ (sum_range_Rnonneg _ (S m) (fun i => h0 _)))).
+           (Rle_plus_nonneg _ _ (sum_range_nonneg _ (S m) (fun i _ => h0 _)))).
 Qed.
 
 Example sum_range_add_tail_two (a : nat -> R)

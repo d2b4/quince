@@ -88,14 +88,14 @@ Section TwoWayPartition.
   (** The deviations sum to zero along each index. *)
   Lemma sum_dev_a : sum_range (fun i => P i) a = 0.
   Proof.
-    unfold dev_a. refine (sum_range_sub_const (fun i => row_mean b n y i) gm a @ _).
-    rewrite (sum_row_means a b n y Ha Hb Hn). ring_paths.
+    unfold dev_a. refine (sum_range_minus_const (fun i => row_mean b n y i) gm a @ _).
+    rewrite (sum_row_means a b n y Ha Hb Hn), <- INR_of_nat. ring_paths.
   Qed.
 
   Lemma sum_dev_b : sum_range (fun j => Q j) b = 0.
   Proof.
-    unfold dev_b. refine (sum_range_sub_const (fun j => col_mean a n y j) gm b @ _).
-    rewrite (sum_col_means a b n y Ha Hb Hn). ring_paths.
+    unfold dev_b. refine (sum_range_minus_const (fun j => col_mean a n y j) gm b @ _).
+    rewrite (sum_col_means a b n y Ha Hb Hn), <- INR_of_nat. ring_paths.
   Qed.
 
   Lemma sum_dev_ab_row (i : nat) : sum_range (fun j => S i j) b = 0.

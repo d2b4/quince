@@ -111,7 +111,7 @@ Section Divide.
                 (fun n => Rinv_le_contravar _ _ (prod_pos _) (prod_incr _)) weight_le_1 _).
       exact (cv_cauchy _ _ (Un_cv_unshift_S _ _ hdl)).
     - refine (cv_infty_le _ _ (fun n => _) (cv_infty_scal _ _ (Rinv_pos _ (exp_pos lb)) hc)).
-      rewrite sum_range_mult_l. refine (sum_range_Rle _ _ n (fun i => _)).
+      rewrite sum_range_mult_l. refine (sum_range_le _ _ n (fun i _ => _)).
       rewrite (Rmult_comm (/ exp lb)). exact (Rmult_le_compat_l _ _ _ (hc0 i) (weight_ge i)).
   Qed.
 

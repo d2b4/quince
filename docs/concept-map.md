@@ -513,19 +513,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 Found by the second section 5 review (2026-10-20).
 
-- **S5-5. Range-sum laws `Hierarchy/RangeSum` already has are restated
-  for `R`.** `Analysis/AbsoluteSeries`'s `sum_range_Rle` and
-  `sum_range_Rnonneg` are `RangeSum`'s `sum_range_le` and
-  `sum_range_nonneg` with a stronger hypothesis (every index, not those
-  below the length); `Analysis/Cesaro`'s `sum_range_minus_const` and
-  `StatsBook/StatsLibRange`'s `sum_range_sub_const` are one statement,
-  `sum_range_minus` with `sum_range_const`; `Analysis/ProductDivergent`'s
-  `sum_range_ones` is `sum_range_const` at `1`. Fixing it leaves one
-  copy of each law. Builds on it: about twenty references in fifteen
-  files.
-  Fix: callers cite `RangeSum` (through `INR` as `of_nat` where needed),
-  one constant-shift law kept if it has several callers; the rest
-  deleted.
 - **S5-6. Clamping to an interval is defined twice.**
   `Analysis/MonotoneInverse`'s `clamp` is `Rmax (f a) (Rmin (f b) y)`
   and `Analysis/SignClamp`'s `clamp` is the same map for `[-1, 1]`,

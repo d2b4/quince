@@ -93,12 +93,12 @@ Section Bounds.
     assert (h1 : sum_range f L ≤ sum_range f (L * m)).
     { destruct m as [| m']; [destruct (not_lt_zero_r _ hm) |].
       rewrite nat_mul_succ_r, sum_range_add_tail.
-      pose proof (sum_range_Rnonneg (fun i => f (i + L)%nat) (L * m') (fun i => Rabs_pos _)).
+      pose proof (sum_range_nonneg (fun i => f (i + L)%nat) (L * m') (fun i _ => Rabs_pos _)).
       linarith. }
     assert (h2 : sum_range f (L * m)
                  ≤ sum_range (fun k => of_nat m * (pow (1 - δ) k * (b - a))) L).
-    { rewrite sum_range_blocks. apply sum_range_Rle. intro k.
-      rewrite <- sum_range_const. apply sum_range_Rle. intro r.
+    { rewrite sum_range_blocks. apply sum_range_le. intros k _.
+      rewrite <- sum_range_const. apply sum_range_le. intros r _.
       exact (mixing_centred g a b ha hb hg0 k r s). }
     assert (e : sum_range (fun k => of_nat m * (pow (1 - δ) k * (b - a))) L
                 = of_nat m * (b - a) * sum_range (fun k => pow (1 - δ) k) L).

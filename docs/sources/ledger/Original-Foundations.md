@@ -107,7 +107,7 @@ Their history is in `Original.md`; the conventions are in
 
 Notes:
 
-1. (folds, sums and products over the naturals below n under the monoid, semiring, ring and ordered-ring classes, with the exchange of two range folds, splitting after the first terms and growth with the length (since S5-4); shapes from Mathlib `Finset.sum_range_*`)
+1. (folds, sums and products over the naturals below n under the monoid, semiring, ring and ordered-ring classes, with the exchange of two range folds, splitting after the first terms and growth with the length (since S5-4), subtracting a constant from each term (since S5-5); shapes from Mathlib `Finset.sum_range_*`)
 2. (the enumeration `diag_pair` of `nat * nat` by diagonals, the inverse of Cantor's pairing, surjective; `tri`; a range fold split into blocks; the fold over the first `tri D` pairs equal to the fold of row folds, over a commutative monoid)
 3. (folds, sums and products on the kernel's lists; range folds as list folds over `seq`; `sum_fin` over the kernel's `Fin`)
 4. (sums of mapped lists: extensionality under `InList`; under a semiring the pointwise sum, left and right scalar multiples and the constant map, after Mathlib's `List.sum_map_add`, `List.sum_const`)

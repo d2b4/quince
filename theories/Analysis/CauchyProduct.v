@@ -126,8 +126,8 @@ Section Product.
                                    (Rle_trans _ _ _ (Rle_abs _) (hP M)))).
         unfold e2. field_paths. split; [exact (Rlt_Req_neq' _ Rlt_0_2) | exact (Rlt_Req_neq' _ P0)].
     - refine (Rle_lt_trans _ _ _ (Rabs_sum_range_le _ (n - M)%nat) _).
-      refine (Rle_lt_trans _ _ _ (sum_range_Rle _ (fun i => Rabs (a (S (M + i))) * (2 * K))
-                                    (n - M)%nat (fun i => _)) _).
+      refine (Rle_lt_trans _ _ _ (sum_range_le _ (fun i => Rabs (a (S (M + i))) * (2 * K))
+                                    (n - M)%nat (fun i _ => _)) _).
       + rewrite Rabs_mult. refine (Rmult_le_compat_l _ _ _ (Rabs_pos _) _).
         refine (Rle_trans _ _ _ (Rabs_minus_le _ _) _).
         refine (Rle_rewrite_r _ (Rplus_le_compat _ _ _ _ (hK n) (hK _))). ring_paths.

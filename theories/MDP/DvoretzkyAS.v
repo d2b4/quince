@@ -177,7 +177,7 @@ Section AlmostSure.
       rewrite <- (Rabs_square (signed_noise n x)), <- (Rabs_square (Ys n x)).
       pose proof (abs_sign_mult n x (Ys n x)) as b.
       exact (Rmult_le_compat_nonneg _ _ _ _ (Rabs_pos _) (Rabs_pos _) b b). }
-    refine (Rle_trans _ _ _ (sum_range_Rle _ _ N le) _).
+    refine (Rle_trans _ _ _ (sum_range_le _ _ N (fun n _ => le n)) _).
     set (q := fun n => l2_inner (pmeasure P) (Ys n) (Ys n)) in *.
     pose proof (series_rest_nonneg q q0 l hs N) as r. unfold series_rest in r. linarith.
   Qed.

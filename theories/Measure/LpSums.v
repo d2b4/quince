@@ -103,7 +103,7 @@ Section AbsSum.
     : abs_sum d (S K) x = abs_sum d K x + Rabs (d K x) := idpath.
 
   Lemma abs_sum_nonneg (d : nat -> X -> R) (K : nat) (x : X) : 0 ≤ abs_sum d K x.
-  Proof. exact (sum_range_Rnonneg _ K (fun j => Rabs_pos _)). Qed.
+  Proof. exact (sum_range_nonneg _ K (fun j _ => Rabs_pos _)). Qed.
 
   Lemma abs_sum_le_succ (d : nat -> X -> R) (K : nat) (x : X) : abs_sum d K x ≤ abs_sum d (S K) x.
   Proof.
@@ -134,7 +134,7 @@ Section LpSums.
       { apply path_forall. intros x. change (of_real (power (Rabs 0) p) = 0).
         rewrite Rabs_R0, (power_nonpos_base 0 p (Rle_refl 0)). exact (of_real_fin 0 (Rle_refl 0)). }
       rewrite e, (lintegral_zero mu). exact (zero_le _).
-    - pose proof (sum_range_Rnonneg _ K (fun j => lp_norm_nonneg mu p (d j))) as s0.
+    - pose proof (sum_range_nonneg _ K (fun j _ => lp_norm_nonneg mu p (d j))) as s0.
       destruct (lp_norm_le_of_lintegral mu p hp (abs_sum d K) _ s0 l) as [i mn].
       pose proof (hd K).
       pose proof (islp_plus mu p hp (abs_sum d K) (fun x => Rabs (d K x))) as iS.

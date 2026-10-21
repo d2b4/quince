@@ -5,7 +5,8 @@
     [Finset.sum_range_*]: extension, the unit, shifting the index,
     pointwise operations under a commutative monoid; distributivity,
     splitting after the first terms, the constant sum and negation under
-    the semiring and ring classes; non-negativity, monotonicity and
+    the semiring and ring classes, and subtracting a constant from each
+    term; non-negativity, monotonicity and
     growth with the length under an ordered ring. Sums over
     lists and finite types are Combinatorics/ListSum.v.
 
@@ -189,6 +190,14 @@ Section SumRing.
     : sum_range (fun i => f i - g i) n = sum_range f n - sum_range g n.
   Proof.
     exact (fold_range_op f (fun i => - g i) n @ ap (plus _) (sum_range_neg g n)).
+  Qed.
+
+  (** Subtracting a constant from each term. *)
+  Lemma sum_range_minus_const (f : nat -> A) (c : A) (n : nat)
+    : sum_range (fun i => f i - c) n = sum_range f n - of_nat n * c.
+  Proof.
+    exact (sum_range_minus f (fun _ => c) n
+             @ ap (fun w => sum_range f n - w) (@sum_range_const A _ _ _ _ issemiring_isring c n)).
   Qed.
 
 End SumRing.

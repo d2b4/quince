@@ -125,14 +125,8 @@ Qed.
 
 (** * 4. Examples *)
 
-Lemma sum_range_ones (n : nat) : sum_range (fun _ => 1) n = INR n.
-Proof.
-  induction n as [| n IH]; [reflexivity |].
-  change (sum_range (fun _ => 1) n + 1 = 1 + INR n). rewrite IH. ring_paths.
-Qed.
-
 Example cv_infty_sum_ones : cv_infty (sum_range (fun _ => 1)).
 Proof.
   intros M. refine (Trunc_functor (-1) _ (archimedes M)). intros [N hN]. exists N.
-  intros n hn. rewrite sum_range_ones. exact (Rlt_le_trans _ _ _ hN (INR_le N n hn)).
+  intros n hn. rewrite sum_range_const, Rmult_1_r, <- INR_of_nat. exact (Rlt_le_trans _ _ _ hN (INR_le N n hn)).
 Qed.

@@ -131,7 +131,7 @@ Section LpTelescope.
       destruct (abs_sum_lintegral mu p hp (fun j => gap F (j + k)) (fun j => hgap (j + k)) K) as [m l].
       split; [exact m |]. refine (transitivity l _).
       apply of_real_mono; [exact (power_nonneg _ _) |]. apply power_le_base; [linarith |].
-      exact (Rle_trans _ _ _ (sum_range_Rle _ _ K (fun j => he (j + k)%nat)) (hB k K)).
+      exact (Rle_trans _ _ _ (sum_range_le _ _ K (fun j _ => he (j + k)%nat)) (hB k K)).
     Qed.
 
     Definition tail_pow (k K : nat) (x : X) : ennreal

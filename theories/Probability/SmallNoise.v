@@ -86,7 +86,7 @@ Section Noise.
   Proof.
     pose proof (fun n => l2_inner_self_nonneg (pmeasure P) (Y n)) as q0.
     assert (hB : forall N, sum_range (fun k => P (noise_event k)) N ≤ 2 * sqrt l).
-    { intros N. refine (Rle_trans _ _ _ (sum_range_Rle _ _ N noise_event_le) _).
+    { intros N. refine (Rle_trans _ _ _ (sum_range_le _ _ N (fun i _ => noise_event_le i)) _).
       set (q := fun n => l2_inner (pmeasure P) (Y n) (Y n)) in *.
       exact (threshold_sum_bound q q0 l hs N). }
     pose proof (limsup_null_bounded P noise_event measurable_noise_event _ hB) as z.

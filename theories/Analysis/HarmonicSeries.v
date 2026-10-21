@@ -125,7 +125,7 @@ Section General.
   Proof.
     assert (hbc : 0 < b + c) by linarith.
     refine (cv_infty_le _ _ (fun n => _) (cv_infty_scal _ _ (Rinv_pos _ hbc) harmonic_series)).
-    rewrite sum_range_mult_l. exact (sum_range_Rle _ _ n genharmonic_lower).
+    rewrite sum_range_mult_l. exact (sum_range_le _ _ n (fun k _ => genharmonic_lower k)).
   Qed.
 
   (** * 4. Its squares *)

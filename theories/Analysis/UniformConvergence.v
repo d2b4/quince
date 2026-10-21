@@ -25,7 +25,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Abs Dist Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Series FunctionLimits
   Continuity Rolle AbsoluteSeries.
@@ -94,7 +94,7 @@ Proof.
   rewrite (nat_add_comm m n), (Rdist_sym (sum_f_R0 M n)). unfold Rdist.
   rewrite sum_f_R0_block.
   assert (e : sum_f_R0 M n + block_sum M n m - sum_f_R0 M n = block_sum M n m) by ring_paths.
-  rewrite e, (Rabs_pos_eq _ (sum_range_Rnonneg _ m (fun i => hM0 _))).
+  rewrite e, (Rabs_pos_eq _ (sum_range_nonneg _ m (fun i _ => hM0 _))).
   refine (Rle_rewrite_l (x' := block_sum M n m) _
             (Rplus_le_compat_r _ _ (- sum_f_R0 M n)
                (Rle_rewrite_l (sum_f_R0_block M n m) (sum_le_limit M Ms hM0 hM (n + m)%nat)))).

@@ -29,15 +29,6 @@ Definition average (u : nat -> R) (n : nat) : R := sum_range u (S n) * / INR (S 
 
 Example average_const (c : R) : average (fun _ => c) 0 = (0 + c) * / INR 1 := idpath.
 
-Lemma sum_range_minus_const (u : nat -> R) (l : R) (n : nat)
-  : sum_range (fun k => u k - l) n = sum_range u n - INR n * l.
-Proof.
-  induction n as [| n IH].
-  - change (@paths R 0 (0 - 0 * l)). ring_paths.
-  - change (sum_range (fun k => u k - l) n + (u n - l) = sum_range u n + u n - (1 + INR n) * l).
-    rewrite IH. ring_paths.
-Qed.
-
 Theorem cesaro (u : nat -> R) (l : R) (h : Un_cv u l) : Un_cv (average u) l.
 Proof.
   intros eps pe.
@@ -53,7 +44,7 @@ Proof.
   apply tr. exists (N + M)%nat. intros n hn.
   pose proof (INR_S_pos n) as pn.
   assert (eq : average u n - l = sum_range (fun k => u k - l) (S n) * / INR (S n)).
-  { unfold average. rewrite sum_range_minus_const. field_paths. exact (Rlt_Req_neq' _ pn). }
+  { unfold average. rewrite sum_range_minus_const, <- INR_of_nat. field_paths. exact (Rlt_Req_neq' _ pn). }
   unfold Rdist. rewrite eq, Rabs_mult, (Rabs_pos_eq _ (Rlt_le_incl _ _ (Rinv_pos _ pn))).
   assert (hNn : (N <= S n)%nat)
     by exact (leq_trans (leq_add_r N M) (leq_trans hn (leq_succ_r (leq_refl n)))).

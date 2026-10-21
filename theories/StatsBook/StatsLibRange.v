@@ -62,13 +62,6 @@ Proof. exact (INR_lt O n). Qed.
 
 (** * 2. Centred sums *)
 
-Lemma sum_range_sub_const (f : nat -> R) (m : R) (n : nat)
-  : sum_range (fun k => f k - m) n = sum_range f n - INR n * m.
-Proof.
-  refine (sum_range_list_map (fun x => x - m) f n @ list_sum_map_sub_const _ m @ _).
-  exact (ap011 (fun s k => s - INR k * m) (sum_range_list f n)^ (length_range_list f n)).
-Qed.
-
 Lemma range_centered_zero (f : nat -> R) (n : nat)
   : (0 < n)%nat -> sum_range (fun k => f k - range_mean f n) n = 0.
 Proof.

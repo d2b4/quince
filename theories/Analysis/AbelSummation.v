@@ -68,7 +68,7 @@ Proof.
   assert (h2 : Rabs (sum_range (fun j => sum_range d (S j) * (w j - w (S j))) n)
                ≤ eta * (w 0%nat - w n)).
   { refine (Rle_trans _ _ _ (Rabs_sum_range_le _ n) _).
-    rewrite <- sum_range_telescope, sum_range_mult_l. refine (sum_range_Rle _ _ n (fun j => _)).
+    rewrite <- sum_range_telescope, sum_range_mult_l. refine (sum_range_le _ _ n (fun j _ => _)).
     assert (q : 0 ≤ w j - w (S j)) by (pose proof (hw j); linarith).
     rewrite Rabs_mult, (Rabs_pos_eq _ q). exact (Rmult_le_compat_r _ _ _ q (hS (S j))). }
   assert (e : eta * w n + eta * (w 0%nat - w n) = eta * w 0%nat) by ring_paths.
