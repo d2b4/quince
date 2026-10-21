@@ -157,7 +157,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Differential entropy (b): the normal density, its integral, mean and variance, and its entropy `ln (2 π e σ²) / 2` | present | Quince `Analysis/Sqrt`, `ImproperSubstitution`, `GaussianTail`, `Probability/NormalDensity`, `NormalEntropy`; under `ExcludedMiddle`; original, Cover and Thomas, chapter 8, for the statements |
 | Kullback-Leibler divergence between densities and its non-negativity | present | Quince `Analysis/ImproperAlgebra`, `Probability/DensityKL` (the exponential case under `ExcludedMiddle`); original, Cover and Thomas, chapter 8, for the statements |
 | Multiple linear regression in matrix form: the normal equations, the least-squares estimate minimises the residual sum of squares, the hat matrix symmetric and idempotent | present | Quince `LinearAlgebra/Symmetric`, `Statistics/LinearRegression`; the estimate and hat matrix over any commutative ring given an inverse of `Xᵀ X`, the minimisation over any ordered field; original, textbook statements |
-| Measure-theoretic probability: probability spaces as measure spaces, random variables as measurable maps | present | Quince `Measure/Borel`, `Pushforward`, `Probability/ProbabilityMeasure`, `RandomVariable`, `DistributionFunction`; the closed rays Borel under `ExcludedMiddle`; original, Folland, *Real Analysis*, sections 1.5, 2.1 and 10.1, for the statements |
+| Measure-theoretic probability: probability spaces as measure spaces, random variables as measurable maps | present | Quince `Measure/Borel`, `Pushforward`, `Probability/ProbabilityMeasure`, `RandomVariable`, `DistributionFunction`; a random variable is an `IsMeasurableMap` into the Borel reals; the closed rays Borel under `ExcludedMiddle`; original, Folland, *Real Analysis*, sections 1.5, 2.1 and 10.1, for the statements |
 | Independence of events and of random variables in a probability space; the Borel-Cantelli lemmas | present | Quince `Probability/FiniteSelection`, `Independence`, `IndependentComplements`, `UnionBound`, `BorelCantelli`; mutual independence as every finite selection multiplying; complements, countable subadditivity and both lemmas under Univalence and `ExcludedMiddle`; original, Durrett, *Probability: Theory and Examples*, sections 2.1 and 2.3, for the statements |
 | Expectation as a Lebesgue integral (a): the expectation of an integrable random variable, linear and monotone, given by the law; agreeing with the finite-space expectation above | present | Quince `Measure/ChangeOfVariables`, `Probability/LebesgueExpectation`, `FiniteLebesgue`; under `ExcludedMiddle`; original, Folland, *Real Analysis*, section 10.1, and Durrett, section 1.6, for the statements; FormalML `ProbTheory/Expectation` not read |
 | Expectation as a Lebesgue integral (b): a density on the line as a probability measure on the Borel sets; the expectation under it agreeing with the density expectation above | present | Quince `Measure/ExtendedToReal`, `WithDensity`, `Probability/DensityMeasure`; the density's measurability a hypothesis; under `ExcludedMiddle` and `HasTrChoice 0 nat`; original, Folland, sections 2.4 and 10.1, for the statements |
@@ -516,19 +516,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 Found by the second section 6 review (2026-10-20).
 
-- **S6-12. `IsRandomVariable` restates `IsMeasurableMap`.**
-  `Probability/RandomVariable`'s class has the one field
-  `IsMeasurableMap f`; only that file and one context of
-  `Probability/LebesgueExpectation` use it, and the rest of
-  `Probability/` takes `IsMeasurableMap` directly. Its
-  `measurable_event_le` re-proves `Measure/MeasurableReal`'s
-  `measurable_real_le` and is unused; its `israndomvariable_const`
-  re-proves `measurable_real_const` by excluded middle and is unused
-  (`RandomVariable` predates `MeasurableReal`). Fixing it leaves one
-  notion of a measurable real map. Builds on it: seven references in
-  two files. Fix: `law`'s instance and the two contexts over
-  `IsMeasurableMap`; the class, its instance and `measurable_event_le`
-  deleted.
 - **S6-13. The positive and negative parts of a real map are defined
   twice.** `Probability/Etemadi` defines `pos_part y` as
   `y * rind (level_gt idmap 0) y` and `neg_part y` as `pos_part (- y)`;

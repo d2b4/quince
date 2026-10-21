@@ -62,7 +62,7 @@ Notes:
 
 1. (`normal_entropy_integrand`, `normal_entropy_value`, `normal_entropy`)
 2. (`IsProbabilityMeasure` refining `IsFiniteMeasure`, the record `ProbabilitySpace`; bound by one, complement, union bound under Univalence and `ExcludedMiddle`; normalisation of a finite measure; the Dirac measure under Funext and `ExcludedMiddle`; Folland, sections 1.3 and 10.1)
-3. (`IsRandomVariable` as a measurable map into the Borel reals, the events `f ≤ t` measurable under `ExcludedMiddle`, the law a probability measure, constants and Borel functions of random variables; Folland, sections 2.1 and 10.1)
+3. (the law of a measurable map into the Borel reals a probability measure; Folland, section 10.1. Until 2026-10-20 the file also had a class `IsRandomVariable` restating `IsMeasurableMap`, with its events `f ≤ t`, constants and Borel composites, which `Measure/MeasurableReal` and `MeasurableMap` prove; fixing S6-12 deleted them)
 4. (the distribution function of a Borel probability measure on `R`: in `[0, 1]`, monotone, right-continuous along `t + 1 / (n + 1)`, limits `0` and `1` along `-n` and `n`, under Univalence and `ExcludedMiddle`; Folland, sections 1.5 and 10.1)
 5. (finite selections of a sequence of events by a Boolean mask below `N`: their meet and the product of their weights, dropping one index, empty selections, measurability under `ExcludedMiddle`)
 6. (independent events, mutual independence of a sequence as every finite selection multiplying, independent random variables and sequences of them; symmetry, the complement of one of two independent events, mutual gives pairwise, rays of independent random variables, under Univalence and `ExcludedMiddle`; Durrett, *Probability: Theory and Examples*, section 2.1)

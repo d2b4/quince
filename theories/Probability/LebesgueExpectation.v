@@ -143,7 +143,7 @@ End Expectation.
 Section Law.
 
   Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
-    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (f : X -> R) `{!IsRandomVariable f}.
+    (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (f : X -> R) `{!IsMeasurableMap f}.
 
   (** The law of [f], read in [[0, ∞]], is the image of [pmeasure P]. *)
   Example pmeasure_law : pmeasure (law P f) = epushforward f (pmeasure P) := idpath.
