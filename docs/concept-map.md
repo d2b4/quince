@@ -33,7 +33,7 @@ Sources cell does not explain how a proof goes; the file header does.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21, when section 2's constructive reals (d) landed and (b) was found blocked. Revise
+Last revised 2026-10-21, when section 5's Gamma function (c2) landed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -151,7 +151,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | The Gamma function (b2): `Γ (s + 1) = s Γ s`, by parts on `[c, 1]` and `[1, b]` | present | Quince `Analysis/GammaRecurrence`, under `ExcludedMiddle`; original, Flajolet and Sedgewick, appendix B.3, p. 744; split 2026-10-21 |
 | The Gamma function (b3): `Γ (1 / 2) = √π`, substituting `t = x²` | present | Quince `Analysis/GammaHalf`, under `ExcludedMiddle`; original, Flajolet and Sedgewick, appendix B.3, p. 744; split 2026-10-21 |
 | The Gamma function (c1): `Γ > 0` and `log Γ` convex, by the convexity of `exp` under the integral | present | Quince `Analysis/GammaConvex`, under `ExcludedMiddle`; original; Artin, *The Gamma Function*, chapter 1, from memory; split 2026-10-21 |
-| The Gamma function (c2): the Bohr–Mollerup theorem, `Γ` the only positive log-convex `f` on `(0, ∞)` with `f 1 = 1` and `f (x + 1) = x f x` | absent | Original; Artin, chapter 1, from memory; needs (b2) and (c1); split 2026-10-21 |
+| The Gamma function (c2): the Bohr–Mollerup theorem, `Γ` the only positive log-convex `f` on `(0, ∞)` with `f 1 = 1` and `f (x + 1) = x f x` | present | Quince `Analysis/LogConvexUnique` (no `ExcludedMiddle`), `BohrMollerup` (under `ExcludedMiddle`); original, statement from memory (backlog 2026-10-21); split 2026-10-21 |
 | The Gamma function (d): the Beta function, `B (x, y) = Γ x Γ y / Γ (x + y)` | absent | Original; needs (b) and section 13's integration on `R`ⁿ (a) |
 | The Gamma function (e): Stirling's formula by Laplace's method | absent | Original, following Flajolet and Sedgewick, appendix B.3; Eberl's AFP entry `Stirling_Formula` (2016) for shapes; needs (b) and the parametric row |
 | Complex numbers (a): `C` as `R × R`, a field with conjugation and modulus; Cauchy sequences converge, coordinatewise | absent | Original, following Ahlfors, *Complex Analysis*, chapter 1; section 27 makes `C` a normed field |

@@ -306,10 +306,12 @@ maintain status columns.
   returned no goals in
   `Measure/Integral` (a section-local definition, `frac`, reported as
   not found), so its proofs were developed by building the file.
-- 2026-10-21: the Gamma function (c1) and (c2) cite E. Artin, *The
-  Gamma Function* (1964), chapter 1, from memory: no copy was in reach.
-  Check the statement and the chapter against the book, or cite another
-  text that is, before (c2)'s file header cites it.
+- 2026-10-21: the Gamma function (c1) cites E. Artin, *The Gamma
+  Function* (1964), chapter 1, from memory: no copy was in reach. Check
+  the statement and the chapter against the book, or cite another text
+  that is. (c2)'s files, `Analysis/LogConvexUnique` and `BohrMollerup`,
+  cite no text for the same reason; add the citation when one is
+  checked.
 - 2026-10-21: pitfalls met writing `Numbers/ConstructiveReals`. A
   hypothesis whose type mentions `Q` (there `IsCofArchimedean F`) put
   in a section `Context` fixes the universes of that `Q` rigidly, and a

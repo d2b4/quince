@@ -116,6 +116,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/GammaRecurrence.v` | original over `Analysis/GammaReal`, `IntegrationRules` and `ExpPolyDecay`, under `ExcludedMiddle` [55] |
 | `theories/Analysis/GammaHalf.v` | original over `Analysis/GammaReal`, `Gaussian` and `IntegrationRules`, under `ExcludedMiddle` [56] |
 | `theories/Analysis/GammaConvex.v` | original over `Analysis/GammaReal`, `Young` and `ImproperLeft`, under `ExcludedMiddle` [57] |
+| `theories/Analysis/LogConvexUnique.v` | original over `Analysis/Ln` [58] |
+| `theories/Analysis/BohrMollerup.v` | original over `Analysis/GammaConvex`, `GammaRecurrence` and `LogConvexUnique`, under `ExcludedMiddle` [59] |
 
 Notes:
 
@@ -176,3 +178,5 @@ Notes:
 55. (`∫_c^b tˢ e⁻ᵗ = cˢ e⁻ᶜ - bˢ e⁻ᵇ + s ∫_c^b tˢ⁻¹ e⁻ᵗ` for `0 < c` by parts; the boundary term vanishing at `0` by `Rpower_small` and at infinity below `bⁿ e⁻ᵇ` by `poly_exp_decay`; `Γ (s + 1) = s Γ s` from `gamma_eq`; Flajolet and Sedgewick, *Analytic Combinatorics* (2009; the book site's PDF dated 2008/10/3), appendix B.3, p. 744, equation (11), read for the statement; the Gamma function (b2), 2026-10-21)
 56. (`∫_c^b t^(-1/2) e⁻ᵗ = 2 (G √b - G √c)` for `0 < c`, `G` the Gaussian primitive, by substituting `t = x²` through `Rpower t (/ 2)`; the halves `2 G 1` and `2 (√π / 2 - G 1)` by `Rpower_small` with the continuity of `G` and by `gauss_G_limit`; `Γ (1 / 2) = √π` from `gamma_eq`; Flajolet and Sedgewick, *Analytic Combinatorics* (2009; the book site's PDF dated 2008/10/3), appendix B.3, p. 744, equation (12), read for the statement; the Gamma function (b3), 2026-10-21)
 57. (`e_s t = exp ((s - 1) ln t - t)`, at least `exp (- |s - 1| - 2)` on `[1, 2]`, so `Γ s > 0`; with `C = Γ x ^ λ Γ y ^ (1 - λ)`, `Young.exp_convex` gives `e_z ≤ C (λ e_x / Γ x + (1 - λ) e_y / Γ y)` for `z = λ x + (1 - λ) y`, and comparing the halves (`improper_left_le`, `improper_from_le`) gives `Γ z ≤ C`, so `ln Γ` is convex; the integral Hölder inequality done by hand; statement from memory of E. Artin, *The Gamma Function* (1964), chapter 1, to be checked; the Gamma function (c1), 2026-10-21)
+58. (a convex `H` on `(0, ∞)` with `H (x + 1) = ln x + H x` lies at `N + x`, `0 < x ≤ 1`, between `H N + ln N - (1 - x) ln (N + x)` and `H N + x ln N`, an interval of width at most `1 / N`; two such functions equal at `1` agree on `(0, ∞)`; the usual Bohr–Mollerup squeeze, from memory; 2026-10-21)
+59. (`gamma_ext`, `Γ` extended by `1` off `(0, ∞)`; the logarithm of a positive log-convex `f` is convex; the Bohr–Mollerup theorem, `f x = Γ x` for positive log-convex `f` with `f 1 = 1` and `f (x + 1) = x f x`; statement from memory; 2026-10-21)
