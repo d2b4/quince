@@ -97,7 +97,9 @@ Section FunSum.
         * apply ap. apply path_sigma_hprop. reflexivity.
   Defined.
 
-  Theorem fsum_injective {n : nat} {fF : Finite (Fin n -> Fin n)} (h : (Fin n -> Fin n) -> R)
+  (** Over any commutative monoid, not only [R]. *)
+  Theorem fsum_injective {A : Type} `{Plus A, Zero A} `{!IsCommutativeMonoid (A := A) plus zero}
+    {n : nat} {fF : Finite (Fin n -> Fin n)} (h : (Fin n -> Fin n) -> A)
     (z : forall f, ~ IsFinInjective f -> h f = 0)
     : fsum h = fsum (fun s : Fin n <~> Fin n => h s).
   Proof.
