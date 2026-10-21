@@ -250,3 +250,16 @@ maintain status columns.
   (the compact metric spaces row), and the box's Euclidean metric is
   compared with the product. Both are absent; take one, then this row,
   which may then land in `Topology/`.
+- 2026-10-21: pitfalls met writing `Analysis/Reciprocal`, `CosZero`, `Tan`
+  and `Arctan`. Over `R`, `linarith` needs `Hierarchy/OrderedRing`
+  imported, or it fails with unresolved `Plus R` ... `IsOrderedField R`
+  instances. A `ltac:(linarith)` inside a `refine` term did not see the
+  hypotheses of the surrounding goal; `assert` the fact first. The
+  hierarchy notations have numerals up to `4` only, so `6` and `24` are
+  written `2 * 3` and `2 * 3 * 4`. `field_paths` leaves its side
+  conditions as `Logic.not (Req x 0)` in its own normal form (`2` as
+  `Rplus R1 R1`, `2 * 3 * 4` as `2 * (2 * (2 * 3))`, in any order inside
+  the `Logic.and`), so give `Rlt_Req_neq'` a positivity fact stated in
+  that shape; a path `x <> 0` converts by `Reciprocal.neq_not_Req`, and
+  ParamDerivative's `Rh_neq` proves the same inside its section. A
+  lemma `neq_not_Req` in `Reals/Order` would serve every caller.
