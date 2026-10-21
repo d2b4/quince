@@ -182,6 +182,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Numbers/CutsModel.v` | original [143] |
 | `theories/Numbers/OfQConstructive.v` | original over `Numbers/OfQ` [144] |
 | `theories/Numbers/ConstructiveReals.v` | original over `Numbers/OfQConstructive` [145] |
+| `theories/Numbers/ApproxIVTSteps.v` | original [146] |
+| `theories/Numbers/ApproxIVT.v` | original over `Numbers/ConstructiveReals` and `ApproxIVTSteps` [147] |
 
 Notes:
 
@@ -330,3 +332,5 @@ Notes:
 143. (the cuts' Archimedean field moved to `lt_or_eq`, and `cut_completeness` restated over `Hierarchy/CompleteField`'s bounds; the record for the cuts is open, on a universe obstruction recorded in the backlog on 2026-10-21; HoTT Book section 11.2, statements only)
 144. (`cof_of_Q`, the rationals in any constructive ordered field, a fraction to `of_int n / of_int d` as in `Numbers/OfQ`; zero, one, sums, negatives, differences, products, positivity both ways and strict monotonicity; agreement with `of_Q` on a decidable ordered field; HoTT Book (first edition) section 11.2, the paragraph before Theorem 11.2.8, statement only; 2026-10-21)
 145. (closeness, Cauchy approximations and limits without an absolute value, the Archimedean property by rationals, the class `IsConstructiveReals`; limits unique in an Archimedean field, so the class is a proposition; the constant approximation; `Q` Archimedean; HoTT Book (first edition) Definitions 11.2.7 and 11.2.10, the paragraph before Theorem 11.2.8 and section 11.3.4, statements only; 2026-10-21)
+146. (values starting below `η`, ending above `0` and rising by less than `η` at each step merely have one within `η` of `0`, by cotransitivity along a finite walk; a meet moves by at most `c` under translation by `c ≥ 0`; HoTT Book (first edition) Exercise 11.13, page 424, its hint; 2026-10-21)
+147. (the approximate intermediate value theorem on `[a, b]` in any Archimedean constructive ordered field, uniform continuity with rational moduli, the partition `(a + i δ) ⊓ b`; HoTT Book (first edition) Exercise 11.13, page 424, statement only, there on `[0, 1]`; 2026-10-21)

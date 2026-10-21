@@ -319,4 +319,24 @@ maintain status columns.
   proof goes through. `From Stdlib Require Import Setoid` shadows
   HoTT's `transitivity` and `irreflexivity`; write
   `HoTT.Basics.Overture.transitivity p q`, or use
-  `pseudo_order_antisym _ _ (r, r)` for irreflexivity.
+  `pseudo_order_antisym _ _ (r, r)` for irreflexivity. In
+  `Numbers/ApproxIVT` a standalone lemma `d / Q_two < d` and a direct
+  `transport` of `Q_mid_lt_r` both failed on two instances of `Q_two`;
+  `pose proof (Q_mid_lt_r 0 d p)` then `unfold Q_mid` inside the
+  proof worked, as did leaving a `Qpos` a variable rather than writing
+  `(1; idpath)`.
+- 2026-10-21: section 2's "Reals, constructive (b)" and (c) are
+  blocked. `IsField` has a total `Inv` constrained on elements apart
+  from zero, and no total inverse on the Dedekind cuts can be defined
+  without `ExcludedMiddle`: in sheaf models of the reals every map from
+  the reals to the reals is continuous, and none agrees with `1 / x`
+  away from zero (the value at zero cannot be chosen, the cut being
+  inhabited only when its sign is known). So the cuts are not an
+  `IsConstructiveOrderedField` constructively, and (c), stated over
+  (b)'s instance, waits too. What is constructive: apartness, the
+  pseudo-order, the pseudo-ordered ring (its multiplicative strong
+  extensionality is the hard step) and the inverse of a positive cut
+  (`Numbers/CutsInv`). Unblocking needs a decision: an inverse on the
+  elements apart from zero (Coq-HoTT's `Recip` on a subtype) in
+  `Hierarchy/Field` and `ConstructiveField`, or (b) restated as the
+  pseudo-ordered ring alone.

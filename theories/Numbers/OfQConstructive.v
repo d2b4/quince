@@ -5,7 +5,8 @@
     so to one apart from zero, and the quotients of cross-equal
     fractions agree by [field_equal_quotients]. The map preserves zero,
     one, addition, negation, subtraction and multiplication, sends
-    positive rationals to positive elements and is strictly monotone.
+    positive rationals to positive elements, and only those, and
+    preserves and reflects [<] and preserves [≤].
     On an ordered field with decidable trichotomy, made constructive by
     [isconstructiveorderedfield_decidable], it is [of_Q].
 
@@ -186,6 +187,19 @@ Section CofOfQ.
       exact (Empty_rec (pseudo_order_antisym _ _ (n, n))).
     - pose proof (transport (fun w => _ < w) cof_of_Q_zero (cof_of_Q_lt _ _ g)) as n.
       exact (Empty_rec (pseudo_order_antisym _ _ (p, n))).
+  Qed.
+
+  Lemma cof_of_Q_lt_reflect (x y : Q) (p : cof_of_Q x < cof_of_Q y) : x < y.
+  Proof.
+    apply lt_of_sub_pos, cof_of_Q_pos_reflect.
+    refine (transport (fun w => 0 < w) (cof_of_Q_sub y x)^ _).
+    exact (fst (pseudo_lt_minus_pos _ _) p).
+  Qed.
+
+  Lemma cof_of_Q_le (x y : Q) (p : x ≤ y) : cof_of_Q x ≤ cof_of_Q y.
+  Proof.
+    apply not_lt_le_flip. intro q.
+    exact (Q_lt_not_le _ _ (cof_of_Q_lt_reflect _ _ q) p).
   Qed.
 
 End CofOfQ.

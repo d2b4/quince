@@ -123,7 +123,7 @@ Section Uniqueness.
 
   Context `{Funext} {F : Type} `{IsConstructiveOrderedField F}.
 
-  Local Lemma plus_sub_cancel (a b : F) : a + (b - a) = b.
+  Lemma plus_sub_cancel (a b : F) : a + (b - a) = b.
   Proof.
     refine (ap (plus a) (abgroup_comm _ _) @ sg_assoc (op := plus) _ _ _ @ _).
     refine (ap (fun w => w + b) (group_inv_r (op := plus) (unit := zero) a) @ _).
