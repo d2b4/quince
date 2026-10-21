@@ -133,6 +133,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/NaturalModelPullback.v` | original over `NaturalModel`, `Categories/Yoneda` and `Equalizer` [94] |
 | `theories/TypeTheory/TypeCategory.v` | original over `CwF` and `Categories/Equalizer` [95] |
 | `theories/TypeTheory/TypeCategoryOfModel.v` | original over `TypeCategory` and `NaturalModel` [96] |
+| `theories/TypeTheory/TypeCategoryLift.v` | original over `TypeCategory` and `Categories/Equalizer` [97] |
+| `theories/TypeTheory/SectionTerms.v` | original over `TypeCategoryLift` and `Categories/NaturalTransformation` [98] |
+| `theories/TypeTheory/ModelOfTypeCategory.v` | original over `SectionTerms`, `NaturalModel` and `TypeCategoryOfModel` [99] |
 
 Notes:
 
@@ -232,3 +235,6 @@ Notes:
 94. (the same, Definition 1 and square (1), page 2: the pointwise condition is the pullback in presheaves of the Yoneda square, elements read as maps from representables; 2026-10-21)
 95. (Ahrens, Lumsdaine and Voevodsky, "Categorical structures for type theory in univalent foundations", arXiv 1705.04310v2, Definitions 3.2, 3.3, 3.4 and 3.8, pages 6-8; restated: a split type-category in the regrouped form of Construction 3.10, an object extension structure with a q-morphism structure; the map `Δ` between extensions by equal types by path induction; 2026-10-21)
 96. (the same, Definition 3.11 and Construction 3.13, pages 8-9, and the uniqueness half of Construction 3.17, which needs no univalence: the q-morphisms of a natural model by pairing, their pullback squares and split laws, and the compatible q-morphism structures contractible; 2026-10-21)
+97. (Ahrens, Lumsdaine and Voevodsky, arXiv 1705.04310v2, Definitions 3.2 and 3.8, pages 6-8, read for the lemmas Construction 3.15, page 9, leaves to the formalization: the lift through a q-morphism square and maps into `Γ'.f*A` determined by their two composites; `Δ` composing by concatenation; 2026-10-21)
+98. (the same, Construction 3.15, page 9: terms the pairs of a type and a section of its projection, substitution by lifting through the q-morphism squares; the functor laws from the split laws, which the paper leaves to the formalization; 2026-10-21)
+99. (the same, Construction 3.15, page 9: the generic term the pair of `π_A*A` and the diagonal; representability, compatibility with the q-morphisms, and by `compatible_qmor_unique` the round trip on split type-categories, the observation the paper credits to Hofmann (1997, §§3.1, 3.2); no univalence; 2026-10-21)
