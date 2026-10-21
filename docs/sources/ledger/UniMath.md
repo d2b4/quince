@@ -157,6 +157,8 @@
 | UniMath.CategoryTheory.DisplayedCats.StreetFibration (is_cartesian_sfib, cartesian_factorization_sfib, z_iso_is_cartesian_sfib, comp_is_cartesian_sfib, lift_unique_sfib) | `theories/Categories/CartesianMorphism.v` | 840 | reproved [69] |
 | UniMath.CategoryTheory.DisplayedCats.Fibrations (cartesian_lift, cleaving, is_fibration), StreetFibration (street_fib, fibration_is_street_fib) | `theories/Categories/Fibration.v` | 3053 | reproved [70] |
 | UniMath.CategoryTheory.DisplayedCats.Codomain (cartesian_iff_isPullback, cod_disp_cleaving) | `theories/Categories/CodomainFibration.v` | 561 | reproved [71] |
+| UniMath.CategoryTheory.DisplayedCats.Fibrations (is_discrete_fibration, fibration_from_discrete_fibration, disc_fib_from_preshv) | `theories/Categories/ElementsFibration.v` | 3053 | reproved [72] |
+| UniMath.CategoryTheory.DisplayedCats.ComprehensionC (comprehension_cat_structure, comprehension) | `theories/TypeTheory/ComprehensionCat.v` | 239 | reproved [73] |
 
 Notes:
 
@@ -274,3 +276,5 @@ instances live in the file of each class.
 69. (restated: cartesian for a functor rather than a displayed category, in UniMath's Street form; every proof through one lemma building a cartesian morphism from existence and uniqueness of factorisations; the cancellation lemma, and that a cartesian morphism over an isomorphism is one (from `Fibrations`), added; 2026-10-21)
 70. (restated: the lift's object over its base by a path, the strict form, where UniMath's displayed lift lies over the base by definition; the Street lift a sigma with an isomorphism of the base; the identity functor's cleaving added; 2026-10-21)
 71. (restated: the codomain functor the second projection of `Categories/Comma`'s arrow category rather than a displayed category; the cleaving takes chosen pullbacks as a function; both directions from the universal properties; 2026-10-21)
+72. (restated: the opposite of `Categories/Elements` over a presheaf and its projection, rather than a displayed category; every morphism cartesian, by one factorisation; 2026-10-21)
+73. (restated: over a functor rather than a displayed category, the functor into the arrow category unpacked into extension, projection and maps so that it lies over the fibration by definition, and its cartesian squares asked to be pullbacks; fullness and the codomain example, after Jacobs (1999), Definition 10.4.2, from memory, added; 2026-10-21)

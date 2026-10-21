@@ -140,6 +140,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/TermStructurePath.v` | original over `TermStructure` [101] |
 | `theories/TypeTheory/TermStructureIso.v` | original over `TermStructurePath` and `ModelOfTypeCategory` [102] |
 | `theories/TypeTheory/TypeCategoryEquiv.v` | original over `TermStructureIso` [103] |
+| `theories/TypeTheory/ComprehensionTypeCat.v` | original over `ComprehensionCat`, `TypeCategoryLift` and `Categories/ElementsFibration` [104] |
 
 Notes:
 
@@ -246,3 +247,4 @@ Notes:
 101. (the same, Construction 3.17, page 9, the step that relies on univalence: isomorphic term-structures are equal, by induction on the contractible type of families of sets with equivalences; 2026-10-21)
 102. (the same, Construction 3.17, page 9: a term-structure compatible with a q-morphism structure is isomorphic to its section terms, so the compatible term-structures are contractible under Univalence; 2026-10-21)
 103. (the same, Problems 3.16 and 3.18 and Constructions 3.17 and 3.19, page 9: term-structures and q-morphism structures over an object extension equivalent, the functions those of Constructions 3.13 and 3.15; natural models and split type-categories equivalent, ending at natural models rather than categories with families; 2026-10-21)
+104. (Jacobs, "Categorical Logic and Type Theory" (1999), section 10.4, from memory, for the remark that split type-categories are comprehension categories over discrete fibrations; the statement here, q-morphism structures equivalent to comprehension maps over the elements fibration with the extension and projection fixed, and its proof are original; 2026-10-21)

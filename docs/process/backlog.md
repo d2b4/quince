@@ -211,3 +211,8 @@ maintain status columns.
   `Experiments/SpecEquiv` (S8-1), 63 files lack one: 60 in `StatsBook/`,
   `Reals/Order`, `Reals/Ring` and `Smoke.v`. Their sections' next reviews
   find them; a check in the script would stop new ones.
+- 2026-10-21: `TypeTheory/ComprehensionCat` and `ComprehensionTypeCat`
+  cite Jacobs, "Categorical Logic and Type Theory" (1999), Definition
+  10.4.2 and section 10.4, from memory; no copy was at hand. Check the
+  definition number and the remark on split type-categories against the
+  book, and correct the two headers and the ledger notes.
