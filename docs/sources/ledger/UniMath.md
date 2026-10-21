@@ -154,6 +154,9 @@
 | UniMath.CategoryTheory.SkewMonoidal.CategoriesOfMonoids | `theories/Categories/SkewMonoid.v` | 161 | adapted [66] |
 | UniMath.CategoryTheory.Monads.RelativeMonads (RelMonadMor, is_nat_trans_RelMonadMor, RelMonad_identity, RelMonad_composition, the precategory) | `theories/Categories/RelativeMonadMor.v` | 1178 | adapted [67] |
 | UniMath.CategoryTheory.Monads.RelativeModules | `theories/Categories/RelativeModule.v` | 370 | adapted [68] |
+| UniMath.CategoryTheory.DisplayedCats.StreetFibration (is_cartesian_sfib, cartesian_factorization_sfib, z_iso_is_cartesian_sfib, comp_is_cartesian_sfib, lift_unique_sfib) | `theories/Categories/CartesianMorphism.v` | 840 | reproved [69] |
+| UniMath.CategoryTheory.DisplayedCats.Fibrations (cartesian_lift, cleaving, is_fibration), StreetFibration (street_fib, fibration_is_street_fib) | `theories/Categories/Fibration.v` | 3053 | reproved [70] |
+| UniMath.CategoryTheory.DisplayedCats.Codomain (cartesian_iff_isPullback, cod_disp_cleaving) | `theories/Categories/CodomainFibration.v` | 561 | reproved [71] |
 
 Notes:
 
@@ -268,3 +271,6 @@ instances live in the file of each class.
 66. (skew-monoids a record, their morphisms a sigma with the two laws as in `Categories/FunctorAlgebra`; 2026-10-21)
 67. (morphisms a sigma with the two laws, as in `Categories/FunctorAlgebra`; 2026-10-21)
 68. (a record with the laws as fields, the codomain any precategory as in Ahrens, arXiv 1107.5252v3, Definition 9, page 8, where UniMath takes the monad's codomain; 2026-10-21)
+69. (restated: cartesian for a functor rather than a displayed category, in UniMath's Street form; every proof through one lemma building a cartesian morphism from existence and uniqueness of factorisations; the cancellation lemma, and that a cartesian morphism over an isomorphism is one (from `Fibrations`), added; 2026-10-21)
+70. (restated: the lift's object over its base by a path, the strict form, where UniMath's displayed lift lies over the base by definition; the Street lift a sigma with an isomorphism of the base; the identity functor's cleaving added; 2026-10-21)
+71. (restated: the codomain functor the second projection of `Categories/Comma`'s arrow category rather than a displayed category; the cleaving takes chosen pullbacks as a function; both directions from the universal properties; 2026-10-21)
