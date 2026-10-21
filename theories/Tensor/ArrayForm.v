@@ -5,6 +5,7 @@
     the last vector, as [fjoin] of Tensor/MultilinearExpand adds vectors
     at the end. The form is multilinear, and its value at basis vectors
     is the entry of [A] they index, so the form determines the array.
+    It is linear in the array as well as in each vector.
     When the entries are read off words, [A_a = Q (word a)], and [Q] is
     unchanged by exchanging the letters at positions [p] and [p + 1],
     the form is unchanged by exchanging the two vectors paired with
@@ -19,6 +20,7 @@
     2. Multilinearity
     3. Values at basis vectors
     4. Exchanging two adjacent vectors
+    5. Linearity in the array
 
     Layer: Tensor.
     Dependencies: MultilinearExpand, Multilinear, TensorArray, Shape;
@@ -188,6 +190,28 @@ Section ArrayForm.
     - apply sum_fin_ext; intro i. apply ap.
       exact (IH (fun u => Q (i :: u)) (fun u i' j' w hu hw => hQ (i :: u) i' j' w (ap S hu) hw)
                (fun l => v (inl l))).
+  Qed.
+
+  (** * 5. Linearity in the array *)
+
+  (** The form of a combination of arrays is the combination of their
+      forms. *)
+  Theorem array_form_combination (k : nat) {m : nat} (c : Fin m -> R)
+    (A : Fin m -> tensor_array (R := R) (shape_repeat k n)) (v : Fin k -> V)
+    : array_form k (fun a => sum_fin m (fun i => c i * A i a)) v
+      = sum_fin m (fun i => c i * array_form k (A i) v).
+  Proof.
+    revert A v; induction k as [| k IH]; intros A v.
+    - reflexivity.
+    - change (sum_fin n (fun j => v (inr tt) j
+                * array_form k (fun a => sum_fin m (fun i => c i * A i (j, a))) (fun l => v (inl l)))
+              = sum_fin m (fun i => c i * sum_fin n (fun j => v (inr tt) j
+                * array_form k (fun a => A i (j, a)) (fun l => v (inl l))))).
+      refine (sum_fin_ext n _ _ (fun j => ap (mult (v (inr tt) j)) (IH _ _)
+                                         @ sum_fin_mult_l _ m _) @ _).
+      refine (sum_fin_swap n m _ @ _).
+      refine (sum_fin_ext m _ _ (fun i => _ @ (sum_fin_mult_l _ n _)^)).
+      apply sum_fin_ext; intro j. cring_paths.
   Qed.
 
 End ArrayForm.

@@ -105,6 +105,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Tensor/IteratedPartials.v` | original over `Analysis/SecondPartials` and `Tensor/Shape` [92] |
 | `theories/Tensor/ArrayForm.v` | original over `Tensor/MultilinearExpand` and `Tensor/Shape` [93] |
 | `theories/Tensor/HigherDerivative.v` | original over `Tensor/ArrayForm` and `Tensor/IteratedPartials` [94] |
+| `theories/Tensor/IteratedDirectional.v` | original over `Tensor/HigherDerivative` and `Analysis/ContinuousPartials` [95] |
 
 Notes:
 
@@ -202,3 +203,4 @@ Notes:
 92. (iterated partials named by words of coordinates, the last letter taken first, over all of `Rⁿ`; with continuous partials, exchanging two adjacent letters keeps the partial: at the front by `hessian_symmetric`, under a prefix by uniqueness of the derivative of two equal maps; the partials of order `k` as an array of shape `[n, ..., n]`, fixed by the transposition of any two adjacent indices through `equiv_idx_app_swap`; Spivak, *Calculus on Manifolds*, chapter 2, for the statements)
 93. (the `k`-linear form of an array of shape `[n, ..., n]`, by recursion peeling the first index against the last vector, as `fjoin` adds vectors; multilinear, each case reduced to a join `fjoin w z` by `fjoin_eta`; its value at the basis vectors of an index the entry, by `sum_fin_single`, so the form determines the array; for an array read off words, unchanged by exchanging the vectors at positions `p` and `p + 1` when the words are unchanged by exchanging those letters; Mathlib `MultilinearMap` for the shapes)
 94. (the derivative form of order `k` as the form of the array of partials; multilinear; at basis vectors the partial they name; of order one the directional derivative `g · v`, the gradient's entries the first partials by uniqueness of derivatives; symmetric under adjacent exchanges by `partials_swap`; Spivak, *Calculus on Manifolds*, chapter 2, for the statements)
+95. (the derivative form of order `k + 1` as the directional derivative of the form of order `k`, for continuous partials: each partial of order below `K` has its next partials as gradient by `continuous_partials_gradient`, and the form is linear in its array; along a line `t ↦ y + t v`, the derivative of the form of order `k` on `v, ..., v` is the form of order `k + 1`; Spivak, *Calculus on Manifolds*, chapter 2, for the statements)
