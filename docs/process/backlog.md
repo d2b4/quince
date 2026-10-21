@@ -170,3 +170,16 @@ maintain status columns.
   `markov`, `chebyshev`, `variance` (finite-space files of
   `Probability/` beside the measure-theoretic ones). The next review of
   sections 5, 6 and 13 reads them.
+- 2026-10-20: Owner request (Dan): replace `README.md` with the text the
+  owner approved on 2026-10-20, and correct the first sentence of
+  `NOTICE`. The README's license section said the repository is MIT
+  apart from `theories/StatsBook/`, though 126 file headers are
+  Apache-2.0 (FormalML), 80 BSD 2-clause (Coq-HoTT), 135 carry the
+  UniMath license and 108 CC BY-SA 4.0; its Contents table listed 9 of
+  the 19 directories under `theories/`; and it recommended `make -j`,
+  though the Makefile already runs dune with `-j4` and says why. Check
+  each factual claim of the new text against the repository before
+  landing. `NOTICE` states the per-file rule instead: each file's header
+  gives its license, files written for Quince are MIT, an adapted file
+  keeps its project's license, and `theories/StatsBook/` also has its
+  own `LICENSE`.
