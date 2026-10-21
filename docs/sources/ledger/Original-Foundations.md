@@ -157,6 +157,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/PresheafCwF.v` | original over `CwF` and `PresheafTerms` [118] |
 | `theories/TypeTheory/CwFMorphism.v` | original over `CwF` [119] |
 | `theories/TypeTheory/CwFFamiliesMorphism.v` | original over `CwFMorphism` and `CwFFamiliesUniverse` [120] |
+| `theories/TypeTheory/CwFRenaming.v` | original over `CwF` and `SyntaxMonad` [121] |
+| `theories/TypeTheory/UnitypedTuples.v` | original over `CwFRenaming` and `CwFWeaken` [122] |
+| `theories/TypeTheory/CwFRenamingInitial.v` | original over `CwFMorphism` and `UnitypedTuples` [123] |
 
 Notes:
 
@@ -280,3 +283,6 @@ Notes:
 118. (the same, section 4.1, page 45: the presheaf Γ.σ, p(σ), the variable v_σ and ⟨f, M⟩_σ; the verifications the source leaves as "straightforward expansions of the definitions" carried out; 2026-10-21)
 119. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Definition 4, pages 9-10: the Fam-valued natural transformation stated as maps of types and terms with F(A[γ]) = (F A)[F γ] and F(a[γ]) = (F a)[F γ]; the equalities of objects F 1 = 1 and F(Γ·A) = FΓ·FA stated as paths, along which (F p, F q) is (p, q); identity and composition defined, the category laws not proved; 2026-10-21)
 120. (the same, Definition 4, for the families model of section 2.2 over a universe of sets, along a map of codes; 2026-10-21)
+121. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Definition 5, pages 10-11: a ucwf stated as a cwf whose types are contractible; Construction 2 of Proposition 1, page 12: the renamings the opposite of `SyntaxMonad`'s scopes, terms the variables; 2026-10-21)
+122. (the same, section 3.1, pages 11-12: the contexts sⁿ(0), the tuples ⟨a_1, ..., a_n⟩, the projections π^m_i and π^m_i[⟨a_1, ..., a_m⟩] = a_i; terms read with their types; 2026-10-21)
+123. (the same, Proposition 1, page 12: existence of the strict morphism, and uniqueness on contexts, terms and substitutions along paths of contexts in place of the contractibility of the type of morphisms; 2026-10-21)
