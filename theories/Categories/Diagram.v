@@ -9,7 +9,8 @@
     Translated from UniMath CategoryTheory.Limits.Graphs.Diagrams
     ([graph], [diagram], [cone]), Graphs.Limits ([isLimCone],
     [LimCone], [limArrow]) and Graphs.Colimits ([cocone],
-    [isColimCocone]); Benedikt Ahrens and Anders Mörtberg; into the
+    [isColimCocone], [colimArrow], [colimArrowCommutes],
+    [colimArrowUnique]); Benedikt Ahrens and Anders Mörtberg; into the
     Coq-HoTT foundation; records with named projections in place of
     sigma types.
 
@@ -141,3 +142,43 @@ Record Colimit {G : Graph} {C : PreCategory} (D : Diagram G C) := {
   colim_ob : C ;
   colim_cocone : Cocone D colim_ob ;
   colim_is : IsColimCocone colim_cocone }.
+
+Arguments colim_ob {G C D} _.
+Arguments colim_cocone {G C D} _.
+Arguments colim_is {G C D} _.
+Arguments cocone_comm {G C D c} _ {u v} _.
+
+(** Postcomposing a cocone with a morphism out of its apex. *)
+Definition cocone_post {G : Graph} {C : PreCategory} {D : Diagram G C} {c c' : C}
+  (K : Cocone D c) (h : hom c c') : Cocone D c'.
+Proof.
+  srapply (Build_Cocone G C D c' (fun v => cat_comp (cocone_mor K v) h)).
+  intros u v e. exact (assoc _ _ _ @ ap (fun w => cat_comp w h) (cocone_comm K e)).
+Defined. (* data: its value is computed with *)
+
+Example cocone_post_mor {G : Graph} {C : PreCategory} {D : Diagram G C} {c c' : C}
+  (K : Cocone D c) (h : hom c c') (v : vertex G)
+  : cocone_mor (cocone_post K h) v = cat_comp (cocone_mor K v) h := idpath.
+
+Section ColimitArrow.
+
+  Context {G : Graph} {C : PreCategory} {D : Diagram G C} {L : C} {K : Cocone D L}
+    (h : IsColimCocone K).
+
+  (** The arrow out of a colimit to the apex of another cocone. *)
+  Definition colim_arrow {c : C} (K' : Cocone D c) : hom L c
+    := (@center _ (h c K')).1.
+
+  Lemma colim_arrow_comm {c : C} (K' : Cocone D c) (v : vertex G)
+    : cat_comp (cocone_mor K v) (colim_arrow K') = cocone_mor K' v.
+  Proof. exact ((@center _ (h c K')).2 v). Qed.
+
+  (** Two arrows out of a colimit agreeing on every leg are equal. *)
+  Lemma colim_unique {c : C} (f f' : hom L c)
+    : (forall v, cat_comp (cocone_mor K v) f = cat_comp (cocone_mor K v) f') -> f = f'.
+  Proof.
+    intro e.
+    exact (ap pr1 (@path_contr _ (h c (cocone_post K f')) (f; e) (f'; fun _ => idpath))).
+  Qed.
+
+End ColimitArrow.
