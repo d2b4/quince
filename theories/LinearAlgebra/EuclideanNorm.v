@@ -1,6 +1,6 @@
 (** Cauchy-Schwarz and the Euclidean norm over an ordered field. A sum
-    of non-negative elements, non-negative by Combinatorics/FiniteSumRing,
-    vanishes only when every term does, so [dot v v] is non-negative and vanishes only at
+    of non-negative elements is non-negative and vanishes only when
+    every term does (Combinatorics/FiniteSumRing), so [dot v v] is non-negative and vanishes only at
     [v = 0], and the dot product is an inner product (InnerProduct's
     [IsInnerProduct]). Cauchy-Schwarz in squared form,
     [dot u v · dot u v ≤ dot u u · dot v v], is InnerProduct's
@@ -19,10 +19,9 @@
     statement list only.
 
     Contents:
-    1. Sums of non-negative elements
-    2. Positivity of the dot product
-    3. The dot product as an inner product; Cauchy-Schwarz
-    4. The Euclidean norm
+    1. Positivity of the dot product
+    2. The dot product as an inner product; Cauchy-Schwarz
+    3. The Euclidean norm
 
     Layer: LinearAlgebra.
     Dependencies: DotProduct, InnerProduct; Algebra Module, FreeModule, CRingTactic;
@@ -45,19 +44,7 @@ Section Positivity.
 
   Context {F : Type} `{IsOrderedField F}.
 
-  (** * 1. Sums of non-negative elements *)
-
-  Lemma sum_fin_nonneg_zero (n : nat) (f : Fin n -> F) (h : forall i, 0 ≤ f i)
-    (e : sum_fin n f = 0) (i : Fin n) : f i = 0.
-  Proof.
-    induction n as [| n IH]; [destruct i |].
-    pose proof (sum_fin_nonneg n _ (fun j => h (inl j))) as hs.
-    destruct i as [j | []].
-    - exact (IH _ (fun j => h (inl j)) (nonneg_plus_zero_l _ _ hs (h (inr tt)) e) j).
-    - exact (nonneg_plus_zero_r _ _ hs (h (inr tt)) e).
-  Qed.
-
-  (** * 2. Positivity of the dot product *)
+  (** * 1. Positivity of the dot product *)
 
   Lemma dot_self_nonneg {n : nat} (v : fvec (R := F) n) : 0 ≤ dot v v.
   Proof. exact (sum_fin_nonneg n _ (fun i => square_nonneg (v i))). Qed.
@@ -68,7 +55,7 @@ Section Positivity.
     exact (square_zero _ (sum_fin_nonneg_zero n _ (fun i => square_nonneg (v i)) e i)).
   Qed.
 
-  (** * 3. The dot product as an inner product; Cauchy-Schwarz *)
+  (** * 2. The dot product as an inner product; Cauchy-Schwarz *)
 
   Definition isinnerproduct_dot `{Funext} {n : nat} : IsInnerProduct (fvec (R := F) n) dot
     := Build_IsInnerProduct _ _ _ _ _ _ _ _ _ _ _ dot (isleftmodule_fvec n) dot_comm dot_plus_l
@@ -85,7 +72,7 @@ Section Positivity.
 
 End Positivity.
 
-(** * 4. The Euclidean norm *)
+(** * 3. The Euclidean norm *)
 
 Section Norm.
 

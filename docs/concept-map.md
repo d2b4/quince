@@ -541,11 +541,4 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-Found by the second section 11 review (2026-10-21).
-
-- **S11-7. A finite-sum lemma over ordered rings is proved in
-  `EuclideanNorm`.** `sum_fin_nonneg_zero` (a sum of non-negative terms
-  that is zero has every term zero) is proved over an ordered field in
-  `LinearAlgebra/EuclideanNorm`, beside `Combinatorics/FiniteSumRing`'s
-  `sum_fin_nonneg` over any ordered ring, which it extends. Fix: move it
-  to `FiniteSumRing` over ordered rings, with the `fsum` form.
+None is open.
