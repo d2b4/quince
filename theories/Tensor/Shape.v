@@ -7,7 +7,8 @@
     operations on indices act at a position [s] in a shape [s ++ t]:
     exchanging the next two coordinates, which commutes with splitting
     the index after [s], and inserting a repeated coordinate, the index
-    pattern of a contraction.
+    pattern of a contraction. An index into the shape [[n; ...; n]] of
+    [k] equal dimensions is read as a word of [k] letters in [Fin n].
 
     Original; numpy's [ndarray.shape] and [ravel_multi_index] for the
     shapes of the statements.
@@ -17,7 +18,8 @@
     2. Indices into a concatenation
     3. Numbering the indices
     4. Operations at a position
-    5. Examples
+    5. Repeated dimensions and words
+    6. Examples
 
     Layer: Tensor.
     Dependencies: Combinatorics FinArith; HoTT Basics, Types, Spaces.Nat.Core,
@@ -111,7 +113,31 @@ Section Repeat.
 
 End Repeat.
 
-(** * 5. Examples *)
+(** * 5. Repeated dimensions and words *)
+
+(** The shape [[n; ...; n]] with [k] entries. *)
+Fixpoint shape_repeat (k n : nat) : shape :=
+  match k with
+  | O => nil
+  | S k => n :: shape_repeat k n
+  end.
+
+(** The word read off an index of [shape_repeat k n]. *)
+Fixpoint word_of_idx {n : nat} (k : nat) : idx (shape_repeat k n) -> list (Fin n) :=
+  match k with
+  | O => fun _ => nil
+  | S k => fun a => fst a :: word_of_idx k (snd a)
+  end.
+
+Lemma length_word_of_idx {n : nat} (k : nat) (a : idx (shape_repeat k n))
+  : length (word_of_idx k a) = k.
+Proof.
+  induction k as [| k IH].
+  - reflexivity.
+  - exact (ap S (IH (snd a))).
+Qed.
+
+(** * 6. Examples *)
 
 Example idx_two (i : Fin 2) (j : Fin 3) : idx (2 :: 3 :: nil) := (i, (j, tt)).
 
@@ -125,3 +151,7 @@ Example idx_swap_head (i : Fin 2) (j : Fin 3) (x : idx nil)
 
 Example idx_repeat_at (k : Fin 2) (i : Fin 4) (j : Fin 5)
   : idx_repeat 2 (5 :: nil) (4 :: nil) (i, (j, tt)) k = (i, (k, (k, (j, tt)))) := idpath.
+
+Example shape_repeat_three : shape_repeat 3 2 = 2 :: 2 :: 2 :: nil := idpath.
+
+Example word_of_idx_two (i j : Fin 4) : word_of_idx 2 (i, (j, tt)) = i :: j :: nil := idpath.

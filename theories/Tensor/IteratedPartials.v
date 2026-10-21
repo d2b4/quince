@@ -109,28 +109,6 @@ End Swap.
 
 (** * 3. The array of partials of order [k] *)
 
-(** The shape [[n; ...; n]] with [k] entries. *)
-Fixpoint shape_repeat (k n : nat) : shape :=
-  match k with
-  | O => nil
-  | S k => n :: shape_repeat k n
-  end.
-
-(** The word read off an index of [shape_repeat k n]. *)
-Fixpoint word_of_idx {n : nat} (k : nat) : idx (shape_repeat k n) -> list (Fin n) :=
-  match k with
-  | O => fun _ => nil
-  | S k => fun a => fst a :: word_of_idx k (snd a)
-  end.
-
-Lemma length_word_of_idx {n : nat} (k : nat) (a : idx (shape_repeat k n))
-  : length (word_of_idx k a) = k.
-Proof.
-  induction k as [| k IH].
-  - reflexivity.
-  - exact (ap S (IH (snd a))).
-Qed.
-
 (** The partials of order [k] at [y] as an array. *)
 Definition partials_array {n : nat} (P : list (Fin n) -> fvec (R := R) n -> R) (k : nat)
   (y : fvec n) : tensor_array (R := R) (shape_repeat k n)
@@ -142,8 +120,6 @@ Definition partials_array_at {n : nat} (P : list (Fin n) -> fvec (R := R) n -> R
   (y : fvec n) : tensor_array (R := R) (shape_repeat p n ++ n :: n :: shape_repeat k n)
   := fun a => P (word_of_idx p (fst (equiv_idx_app _ _ a))
                  ++ word_of_idx (S (S k)) (snd (equiv_idx_app _ _ a))) y.
-
-Example shape_repeat_three : shape_repeat 3 2 = (2 :: 2 :: 2 :: nil)%nat := idpath.
 
 Example partials_array_entry {n : nat} (P : list (Fin n) -> fvec (R := R) n -> R) (y : fvec n)
   (i j : Fin n)
