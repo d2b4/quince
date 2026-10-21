@@ -14,11 +14,15 @@
     its A counterpart through the commuting triangle; transport is what
     makes the move uniform in the property.
 
+    Layer: Experiments.
+    Dependencies: Reals Axioms, Ring; Hierarchy Operations, Notations;
+    HoTT Basics, Types.
+
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Reals Require Import Axioms Ring.
 Local Open Scope hierarchy_scope.
 
 (** * The two specifications *)

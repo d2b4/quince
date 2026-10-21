@@ -528,13 +528,5 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-Found by the second section 8 review (2026-10-21).
-
-- **S8-1. `Experiments/SpecEquiv`'s header misses its layer.** The
-  header has no `Layer:` or `Dependencies:` line, which item 3 of
-  `docs/standards/file-layout.md` requires, and the file imports
-  `Reals/Order`, which nothing in it uses (a copy without the import
-  compiles). Builds on it: nothing; the section is a leaf. Fix: the
-  header names the layer `Experiments` and its dependencies (`Reals`
-  `Axioms`, `Ring`; `Hierarchy` `Operations`, `Notations`; HoTT
-  `Basics`, `Types`), and the `Order` import is dropped.
+None is open. The last, S8-1 (found by the second section 8 review,
+2026-10-21), was fixed on 2026-10-21.
