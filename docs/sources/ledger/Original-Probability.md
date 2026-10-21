@@ -57,6 +57,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Probability/StoneWeierstrass.v` | original over `Probability/ClosureLattice` and `Topology/Compact` [37] |
 | `theories/Probability/RobbinsSiegmund.v` | original over `Probability/MartingaleConvergence` and `Analysis/RobbinsSiegmundPath` [38] |
 | `theories/Probability/FiniteUnion.v` | original over `Probability/ProbabilityMeasure` and `Combinatorics/FiniteSum` [39] |
+| `theories/Probability/Ramp.v` | original over `Measure/IndicatorReal` and `Analysis/Continuity` [40] |
+| `theories/Probability/WeakConvergence.v` | original over `Probability/LebesgueExpectation` and `Measure/DominatedConvergence` [41] |
+| `theories/Probability/WeakDistribution.v` | original over `Probability/WeakConvergence`, `Ramp` and `DistributionFunction` [41] |
 
 Notes:
 
@@ -99,3 +102,5 @@ Notes:
 37. (finite maxima and minima of families of functions; the lower envelope at a point by a finite subcover; the Stone-Weierstrass theorem: a point-separating function algebra of continuous functions on a compact metric space has every continuous function in its uniform closure; under `ExcludedMiddle`; Rudin, 7.32, and Bourbaki, *General Topology*, X.4.2)
 38. (the Robbins-Siegmund lemma with deterministic perturbations in integral form: non-negative adapted `V`, `Z` with `∫_A V (t+1) ≤ ∫_A (V t - Z t + c t)` on the sets of `F t` and `Σ c` bounded give `V t` convergent and `Σ Z t` finite almost surely, through the submartingale `Σ_{k<t} c k - V t - Σ_{k<t} Z k`, bounded in `L¹`; with `Z t ≥ a t V t` and `Σ a` divergent, `V t → 0`; Robbins and Siegmund (1971) for the statement)
 39. (the union bound `P (sup U) ≤ Σ_i P (U i)` over a finite index type, by induction over `Fin n` and an enumeration; 2026-10-20; nothing copied)
+40. (`clamp` 1-Lipschitz, so continuous; the continuous ramp from `1` up to `a` to `0` from `b` on, between the indicators of `(-∞, a]` and `(-∞, b]`; 2026-10-21)
+41. (weak convergence of laws on `R` by bounded continuous test functions, convergence in distribution as weak convergence of laws, the continuous mapping theorem, pointwise convergence giving convergence in distribution by dominated convergence, and distribution functions converging at continuity points of the limit through ramps; Avigad, Hölzl and Serafin, arXiv 1405.7012v3, section 4.1, p. 25 (the Portmanteau theorem, condition 3 to condition 1), for the statements; 2026-10-21)
