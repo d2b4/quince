@@ -56,7 +56,7 @@ Proof.
   - intros u p. destruct p. exact Hnil.
   - intros u p. destruct p as [v [e p]].
     apply (Hcons _ _ e (n; p)). apply IH.
-Qed.
+Defined. (* computes: gfoldr, gconcat and greverse reduce through it *)
 
 (** * Right fold *)
 
@@ -110,3 +110,16 @@ Definition greverse_in_closure {V : Type} {E : V -> V -> Type}
     {u v : V} (p : gpaths (symmetric_closure E) u v)
   : gpaths (symmetric_closure E) v u :=
   greverse (issymmetric_symmetric_closure E) p.
+
+(** Concatenation and reversal compute: two one-edge paths concatenate
+    to the two-edge path, and reversing an edge of the symmetric closure
+    takes it the other way. *)
+Example gconcat_two_edges {V : Type} {E : V -> V -> Type} {u v w : V}
+    (e : E u v) (e' : E v w)
+  : gconcat (gcons e (gnil v)) (gcons e' (gnil w)) = gcons e (gcons e' (gnil w))
+  := idpath.
+
+Example greverse_in_closure_edge {V : Type} {E : V -> V -> Type} {u v : V} (e : E u v)
+  : greverse_in_closure (gcons (inl e : symmetric_closure E u v) (gnil v))
+    = gcons (inr e : symmetric_closure E v u) (gnil u)
+  := idpath.
