@@ -223,3 +223,10 @@ maintain status columns.
   `R`, such as `eval (pclass p)`, fails with unresolved `Plus R` and the
   other operations. `Analysis/PolyFun` imports them; an exported instance
   in `Reals/Axioms` would remove the need.
+- 2026-10-21: Models of dependent type theory (d4) (`TypeTheory/CwFUniverse`)
+  gives universes codes for the unit type and for the universes below,
+  not for Π- or Σ-types: Hofmann's rule U-Π (section 2.1.6) needs a code
+  over `Γ.El a` and its stability along `cwf_weaken`, as `CwFPi` has for
+  types. The concrete codes of `CwFFamiliesUniverse` cannot carry Π
+  without induction-recursion; a universe closed under Π there would be
+  given as hypotheses, as `CwFFamiliesPi` takes its codes.

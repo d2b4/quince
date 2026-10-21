@@ -149,6 +149,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFFamiliesSigma.v` | original over `CwFFamilies` and `CwFSigma` [110] |
 | `theories/TypeTheory/CwFPi.v` | original over `CwFWeaken` and `NaturalModelCwF` [111] |
 | `theories/TypeTheory/CwFFamiliesPi.v` | original over `CwFFamilies` and `CwFPi` [112] |
+| `theories/TypeTheory/CwFUniverse.v` | original over `CwFUnit` and `CwFWeaken` [113] |
+| `theories/TypeTheory/CwFUniverseHierarchy.v` | original over `CwFUniverse` [114] |
+| `theories/TypeTheory/CwFFamiliesUniverse.v` | original over `CwFFamiliesUnitId` and `CwFUniverseHierarchy` [115] |
 
 Notes:
 
@@ -264,3 +267,6 @@ Notes:
 110. (the same, Definition 26, for the families model of section 2.2 over a universe given codes for dependent sums as hypotheses; 2026-10-21)
 111. (the same, Definition 28, page 40, with the equations of Definition 22: abstraction stated as an equivalence, the isomorphism of the paragraph after the definition, and application defined as λ⁻¹(c)[⟨id, a⟩]; β, η and the stability of application proved; 2026-10-21)
 112. (the same, Definition 28, for the families model of section 2.2 over a universe given codes for dependent function types as hypotheses; 2026-10-21)
+113. (Hofmann, "Syntax and semantics of dependent types" (1997), preprint of 54 pages, section 2.1.6, pages 12-13, rules U-F and El-F, as a type in every context and a decoding of its terms, both stable under substitution; Definition 3.20, page 36, the closed type Prop with Prf over it, shown to give such a universe; 2026-10-21)
+114. (the same, section 2.1.6, page 13, a universe closed under another universe, and page 17, the sequence of universes of ECC, each containing a code for the one before; restated: lifts of codes to the next universe, keeping their decodings, added; 2026-10-21)
+115. (the same, Definition 3.20, for the families model of Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, section 2.2, over a universe of sets; the concrete codes for nat, the unit type and the universes, with levels, are this file's; 2026-10-21)
