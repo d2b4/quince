@@ -170,8 +170,3 @@ maintain status columns.
   `markov`, `chebyshev`, `variance` (finite-space files of
   `Probability/` beside the measure-theoretic ones). The next review of
   sections 5, 6 and 13 reads them.
-- 2026-10-20: `AGENTS.md` (lines 38 and 46) still names
-  `scripts/check_standards.sh`, which became `scripts/check_standards.py`
-  on 2026-10-20. The session that made the change did not edit
-  `AGENTS.md`, the agents' instruction file, on a relayed request; the
-  owner should change both references.

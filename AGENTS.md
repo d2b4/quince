@@ -35,7 +35,7 @@ is `theories/` (namespace `Quince`). The rules it must satisfy are in
   `-noinit`; Stdlib's `Init` is not loaded.
 - Never commit `Admitted` to `main` without the `TODO: stuck` marker, and
   never add an `Axiom` outside the files listed in
-  `scripts/check_standards.sh`.
+  `scripts/check_standards.py`.
 - Every new `.v` file needs a `(** ... *)` header with the source,
   layer, and a `License:` line, and a row in its
   source's file under `docs/sources/ledger/` (the index
@@ -43,7 +43,8 @@ is `theories/` (namespace `Quince`). The rules it must satisfy are in
   `_CoqProject` lists no files. A new source passes the license gate in
   `docs/standards/licensing.md` before its first file is written.
 - Run `make verify` before handoff. It runs the toolchain pin check, the
-  full build, and `scripts/check_standards.sh`.
+  full build, the tests in `scripts/test_check_standards.py`, and
+  `scripts/check_standards.py`.
 - Do not edit `_opam/`, `_build/`, or the lock file by hand. Change
   `quince.opam`, then run `make setup` and `make lock`.
 
