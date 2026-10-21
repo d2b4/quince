@@ -416,6 +416,8 @@ weakening, substitution, boundary lemmas, and the symmetry and
 transitivity of conversion by induction over the judgments, one case per
 rule, and restates the proofs for each variant of a system. Each node
 below replaces a family of such per-rule proofs by one general theorem.
+The last three nodes build a model of univalent type theory in cubical
+sets, from the presheaf model of the models row.
 Each node is split into sub-nodes before work starts.
 
 | Node | State | Sources |
@@ -425,6 +427,9 @@ Each node is split into sub-nodes before work starts.
 | Syntax with binding: signatures, initial-algebra syntax, substitution as presheaf monoid or relative monad, renaming and substitution lemmas, signature extension | absent | UniMath `SubstitutionSystems` (Ahrens et al., "From signatures to monads in UniMath", 2019); original, following Fiore, Plotkin and Turi, "Abstract syntax and variable binding" (1999), and Altenkirch et al., "Monads need not be endofunctors" (2015); needs the row above, section 7's monad, monoidal and presheaf rows |
 | Models of dependent type theory: categories with families, natural models, comprehension categories, compared; Π, Σ, identity types, universes; presheaf model; morphisms; initiality | absent | Original, following Dybjer, "Internal type theory" (1996), Awodey, "Natural models of homotopy type theory" (2018), Ahrens et al., "Categorical structures for type theory in univalent foundations" (2018); UniMath `Bicategories.ComprehensionCat`; needs section 7's presheaf, Yoneda and slice rows |
 | Gluing and normalisation by evaluation: Artin gluing, scones, free cartesian closed categories; simply typed normalisation, dependent canonicity | absent | Original, following Altenkirch et al., "Categorical reconstruction of a reduction free normalization proof" (1995), Fiore, "Semantic analysis of normalisation by evaluation" (2002), Coquand (2019), Kaposi et al., "Gluing for type theory" (2019); needs section 7's comma, cartesian closed and presheaf rows, the syntax and models rows |
+| Cube categories and cubical sets: the Cartesian cube category, the free category with finite products on a bipointed object, and its variants with connections or reversals; cubical sets as presheaves on them; the interval as the representable on one dimension; faces, degeneracies and diagonals | absent | Original, following Buchholtz and Morehouse (RAMiCS 2017), and Angiuli, Brunerie, Coquand, Harper, Hou and Licata (MSCS 2021); needs section 7's presheaf and Yoneda rows |
+| Kan fibrations of cubical sets: cofibrations and their classifier; uniform composition and filling; fibrations closed under Π, Σ and path types; the fibrant types as a model of dependent type theory; Orton and Pitts's axioms checked for cubical sets | absent | Original, following Bezem, Coquand and Huber (TYPES 2013), Cohen, Coquand, Huber and Mörtberg (TYPES 2015), Orton and Pitts (LMCS 2018), and Angiuli et al. (2021); needs the cube categories row and the models row |
+| Glue types and a univalent universe: Glue along partial equivalences; a universe of fibrant types, from Hofmann and Streicher's lifting of a universe to presheaves; univalence of that universe | absent | Original, following Cohen et al. (TYPES 2015), Licata, Orton, Pitts and Spitters, "Internal universes in models of homotopy type theory" (FSCD 2018), and Hofmann and Streicher, "Lifting Grothendieck universes" (1997, unpublished note); needs the Kan fibrations row |
 
 ## 18. Computational complexity (`theories/Complexity/`)
 
