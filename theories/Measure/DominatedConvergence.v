@@ -18,7 +18,7 @@
     Layer: Measure.
     Dependencies: ExtendedLimits, IntegralLinear, Integrable,
     IntegralScaling, IntegralAdditive, Integral, LebesgueHalfLine,
-    MeasurableReal, MeasurableExtended, ExtendedSupSet, Borel, Measure,
+    MeasurableReal, MeasurableLimit, MeasurableExtended, ExtendedSupSet, Borel, Measure,
     SigmaAlgebra, MeasurableMap, ExtendedReal, ExtendedSeries; Analysis
     Sequences; Numbers Linarith; Reals Axioms, Ring, Order, Inequalities,
     Abs, AbsTriangle, Dist; Hierarchy Operations, Notations, Orders,
@@ -33,8 +33,8 @@ From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle 
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries
-  ExtendedSupSet Measure LebesgueHalfLine MeasurableReal MeasurableExtended Integral
-  IntegralAdditive IntegralScaling Integrable IntegralLinear ExtendedLimits.
+  ExtendedSupSet Measure LebesgueHalfLine MeasurableReal MeasurableLimit MeasurableExtended
+  Integral IntegralAdditive IntegralScaling Integrable IntegralLinear ExtendedLimits.
 
 Local Open Scope hierarchy_scope.
 
@@ -47,12 +47,6 @@ Section Dominated.
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
   (** * 1. Non-negative integrable functions *)
-
-  Lemma lintegral_integral (h : X -> R) `{!IsIntegrable mu h} (hh : forall x, 0 ≤ h x)
-    : lintegral mu (fun x => of_real (h x)) = of_real (integral mu h).
-  Proof.
-    rewrite (integral_nonneg_eq mu h hh). exact (of_real_to_real _ (integrable_pos mu h))^.
-  Qed.
 
   Lemma integral_minus (f g : X -> R) `{!IsIntegrable mu f} `{!IsIntegrable mu g}
     : integral mu (fun x => f x - g x) = integral mu f - integral mu g.
@@ -156,12 +150,12 @@ Section Dominated.
     { assert (eG : of_real G = lintegral mu (fun x => of_real (g x + g x))).
       { unfold G. rewrite <- (integral_plus mu g g).
         assert (gn : forall x, 0 ≤ g x + g x) by (intros x; pose proof (g_nonneg x); linarith).
-        exact (lintegral_integral (fun x => g x + g x) gn)^. }
+        exact (lintegral_integral mu (fun x => g x + g x) gn)^. }
       rewrite eG.
       assert (eL : (fun n => of_real (integral mu (below_double n)))
                    = (fun n => lintegral mu (fun x => of_real (below_double n x)))).
       { apply path_forall. intros n.
-        exact (lintegral_integral (below_double n) (below_double_nonneg n))^. }
+        exact (lintegral_integral mu (below_double n) (below_double_nonneg n))^. }
       rewrite eL.
       refine (transitivity _ (fatou mu (fun n x => of_real (below_double n x)) (fun n => _))).
       apply lintegral_mono. intros x. exact (of_real_le_liminf_cv _ _ (below_double_cv x)). }

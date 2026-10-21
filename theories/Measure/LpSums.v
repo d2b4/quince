@@ -42,8 +42,6 @@ Local Open Scope hierarchy_scope.
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
-Lemma of_real_mono (x y : R) (hy : 0 ≤ y) (l : x ≤ y) : of_real x ≤ of_real y.
-Proof. rewrite (of_real_fin y hy). exact (snd (of_real_le_iff x (y; hy)) l). Qed.
 
 (** [Lᵖ] membership read off from an integral in [[0, ∞]]. These sit in
     their own section: [islp_plus] returns [IsLp] at a higher universe
@@ -143,7 +141,7 @@ Section LpSums.
               ≤ of_real (power (sum_range (fun j => lp_norm mu p (d j)) K + lp_norm mu p (d K)) p)).
       rewrite (lintegral_integral mu (fun x => power (Rabs (abs_sum d K x + Rabs (d K x))) p)
                  (fun x => power_nonneg _ _)).
-      apply of_real_mono; [exact (power_nonneg _ _) |].
+      apply of_real_le.
       change (lp_integral mu p (fun x => abs_sum d K x + Rabs (d K x))
               ≤ power (sum_range (fun j => lp_norm mu p (d j)) K + lp_norm mu p (d K)) p).
       rewrite <- (lp_norm_power mu p hp0). apply power_le_base; [linarith |].

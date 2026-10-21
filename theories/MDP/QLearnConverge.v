@@ -150,10 +150,9 @@ Section Converge.
                 ae_of_all _ _ (fun z => _))).
     pose proof (vmax_abs_nonneg n (fun j => xq k j z)) as hv.
     pose proof (qmoment_le inh t reward γ ns alpha Q0 Rm B hγ hR hQ0 hB ha k (e^-1 i) z) as h1.
-    pose proof (qmoment_nonneg inh t reward γ ns alpha Q0 k (e^-1 i) z) as h0.
     pose proof (Rmult_le_compat_l _ _ _ (Rle_0_sqr (B + B)) (one_le_square _ hv)) as h2.
     rewrite Rmult_1_r in h2.
-    exact (of_real_mono _ _ (Rle_trans _ _ _ h0 (Rle_trans _ _ _ h1 h2)) (Rle_trans _ _ _ h1 h2)).
+    exact (of_real_le _ _ (Rle_trans _ _ _ h1 h2)).
   Qed.
 
   (** * 3. Convergence *)

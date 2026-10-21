@@ -124,7 +124,7 @@ Section Bounds.
       pose proof (@integrable_finite _ _ X _ (pmeasure P) _ (integrable_const P A')) as fin.
       rewrite (lintegral_ext _ _ (fun _ => of_real A') (fun x => ap of_real (Rabs_pos_eq _ hA'))) in fin.
       refine (Rle_trans _ _ _ (to_real_mono _ _ (lintegral_ae_le (pmeasure P) _ _ _) fin) _).
-      - refine (ae_mono (pmeasure P) _ _ (fun x v => of_real_mono _ _ hA' _)
+      - refine (ae_mono (pmeasure P) _ _ (fun x v => of_real_le _ _ _)
                   (ae_and (pmeasure P) _ _ hA (ae_countable (pmeasure P) _ clamp_ae))).
         cbn in v. destruct v as [w1 w2].
         rewrite (path_forall _ _ (fun n => ap (fun t => t * t) (w2 n))).

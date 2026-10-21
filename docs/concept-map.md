@@ -297,7 +297,7 @@ Long-run. Each node is split into sub-nodes before work starts.
 | Outer measures and Carathéodory's theorem: `[0, ∞]`-valued outer measures on a type; the Carathéodory measurable subsets a σ-algebra, on which the outer measure is a complete measure | present | Quince `Measure/Caratheodory`, `CaratheodoryMeasure`; the theorem under Univalence and `ExcludedMiddle`; original, Folland, section 1.4, for the statements; FormalML `ProbTheory/Measures` read for the shape |
 | Lebesgue measure on `R` (a): the Lebesgue outer measure an outer measure, countably subadditive; half-lines Carathéodory measurable | present | Quince `Hierarchy/DiagonalSum`, `Measure/LebesgueOuter`, `LebesgueHalfLine`; countable subadditivity under `ExcludedMiddle` and countable choice (`HasTrChoice 0 nat`), which it cannot do without; covers interleaved along an enumeration of `nat * nat` by diagonals; original, Folland, section 1.5, and Royden, chapter 2, for the statements |
 | Lebesgue measure on `R` (b): open subsets of `R` countable unions of intervals with rational endpoints, so the Borel subsets Carathéodory measurable; Lebesgue measure on them, the length on intervals | present | Quince `Measure/RealGrid`, `LebesgueBorel`; under `ExcludedMiddle` and `HasTrChoice 0 nat`; original, Folland, section 1.5, for the statements |
-| The Lebesgue integral (c): measurable functions into `R` and `[0, ∞]`, closed under sums, products and limits of sequences; simple functions, and the increasing simple approximation of non-negative ones | present | Quince `Measure/RealDense`, `MeasurableReal`, `MeasurableExtended`, `SimpleFunction`, `SimpleApproximation`; under `ExcludedMiddle`; original, Folland, section 2.1, for the statements; FormalML `ProbTheory/RealRandomVariable`, `FunctionsToReal`, `SimpleExpectation` not read |
+| The Lebesgue integral (c): measurable functions into `R` and `[0, ∞]`, closed under sums, products and limits of sequences; simple functions, and the increasing simple approximation of non-negative maps | present | Quince `Measure/RealDense`, `MeasurableReal`, `MeasurableLimit`, `MeasurableExtended`, `SimpleFunction`, `SimpleApproximation`; under `ExcludedMiddle`; original, Folland, section 2.1; FormalML `ProbTheory/RealRandomVariable`, `FunctionsToReal`, `SimpleExpectation` not read |
 | The Lebesgue integral (d): the integral of non-negative simple and measurable functions; the monotone convergence theorem; additivity, Fatou's lemma | present | Quince `Measure/ExtendedSupSet`, `ExtendedScaling`, `SimpleIntegral`, `SimpleRep`, `SimpleStandard`, `Integral`, `IntegralAdditive`; the theorems under `ExcludedMiddle`; original, Folland, section 2.2, for the statements; FormalML `ProbTheory/RbarExpectation` not read |
 | The Lebesgue integral (e1): integrable functions and their integral into `R`, linear and monotone | present | Quince `Measure/IntegralScaling`, `Integrable`, `IntegralLinear`; the integral of `c f` by monotone convergence; `IsIntegrable` with the integral of the absolute value finite; `integral` the difference of the parts' integrals, read as reals by `to_real`; under `ExcludedMiddle`; original, Folland, section 2.3, for the statements; FormalML `ProbTheory/Expectation` not read |
 | The Lebesgue integral (e2): the dominated convergence theorem | present | Quince `Measure/ExtendedLimits`, `DominatedConvergence`; the limit integrable, and the integrals converging, by Fatou's lemma for `2 g` less the distance to the limit; under `ExcludedMiddle`; original, Folland, section 2.3 (Theorem 2.24), for the statement; FormalML `ProbTheory/Expectation` not read |
@@ -516,22 +516,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 Found by the second section 6 review (2026-10-20).
 
-- **S6-10. Four measure lemmas are proved twice, or as a special case
-  of another.** `Measure/SectionMeasure`'s `measurable_partial_sums`
-  and `Probability/LebesgueExpectation`'s real `measurable_sum_range`
-  state that real partial sums of measurable maps are measurable, by
-  the same induction; `Probability/MartingaleConvergence`'s
-  `lintegral_of_integral` is `Measure/DominatedConvergence`'s
-  `lintegral_integral`; `Measure/LpSums`' `of_real_mono` is
-  `Measure/LebesgueHalfLine`'s `of_real_le` with an extra hypothesis
-  `0 ≤ y`; `Probability/EtemadiBounds`' `integrable_sq_bounded` is
-  `Probability/IndependentSimple`'s `integrable_bounded_product g g B
-  B`. Fixing it leaves one copy of each. Builds on it: about fifty
-  references in twenty files, most of them `of_real_le` and
-  `of_real_mono`. Fix: the real partial-sums law proved once in
-  `Measure/` (not in `MeasurableReal`, over the line guideline);
-  `of_real_le` beside `of_real_fin` in `Measure/ExtendedSeries`; the
-  copies deleted and callers cite the survivors.
 - **S6-11. `islp_rind` is proved twice.**
   `Probability/SquareMartingale`'s `islp_rind` (an indicator is in `L²`
   for a probability measure) is `Measure/CondExpSets`' `islp_rind` (for

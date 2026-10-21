@@ -18,7 +18,7 @@
     2. Sections of product-measurable subsets
 
     Layer: Measure.
-    Dependencies: ProductSigma, Dynkin, PiLambda, MeasurableReal,
+    Dependencies: ProductSigma, Dynkin, PiLambda, MeasurableReal, MeasurableLimit,
     FiniteMeasure, MeasureMonotone, Borel, MeasurableMap, SigmaAlgebra;
     Analysis Sequences; Reals Axioms, Ring, Sum; Hierarchy Operations,
     Notations, HPropLattice, Subsets, RangeSum; HoTT Basics, Types,
@@ -31,7 +31,7 @@ From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets R
 From Quince.Reals Require Import Axioms Ring Sum.
 From Quince.Analysis Require Import Sequences.
 From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Borel FiniteMeasure
-  MeasureMonotone MeasurableReal PiLambda Dynkin ProductSigma.
+  MeasureMonotone MeasurableReal MeasurableLimit PiLambda Dynkin ProductSigma.
 
 Local Open Scope hierarchy_scope.
 
@@ -71,13 +71,6 @@ Section Slices.
       = ((forall x, is_measurable (slice E x)) * IsMeasurableMap (fun x => nu (slice E x)))%type
     := idpath.
 
-  Lemma measurable_partial_sums (u : nat -> X -> R) (hu : forall n, IsMeasurableMap (u n)) (N : nat)
-    : IsMeasurableMap (fun x => sum_range (fun n => u n x) N).
-  Proof.
-    induction N as [| N IH]; [exact (measurable_real_const (X := X) 0) |].
-    exact (measurable_real_plus _ _).
-  Qed.
-
   Definition islambdasystem_slice_good : IsLambdaSystem slice_good.
   Proof.
     snapply Build_IsLambdaSystem.
@@ -91,7 +84,7 @@ Section Slices.
     - intros U gU d.
       refine (fun x => measurable_sup _ (fun n => fst (gU n) x), _).
       refine (measurable_real_lim (fun N x => sum_f_R0 (fun n => nu (slice (U n) x)) N)
-                (fun N => measurable_partial_sums _ (fun n => snd (gU n)) (S N)) _ _).
+                (fun N => measurable_sum_range _ (fun n => snd (gU n)) (S N)) _ _).
       intros x.
       exact (measure_sigma_additive (fun n => slice (U n) x) (fun n => fst (gU n) x)
                (fun m n y => d m n (g x y))).

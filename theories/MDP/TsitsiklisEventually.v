@@ -71,7 +71,7 @@ Qed.
 Section MomentShift.
   Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P} (F : nat -> (X -> HProp) -> Type).
-  Context {n : nat} (x w : nat -> Fin n -> X -> R) (A B : R) (N : nat) (hA : 0 ≤ A) (hB : 0 ≤ B)
+  Context {n : nat} (x w : nat -> Fin n -> X -> R) (A B : R) (N : nat) (hB : 0 ≤ B)
     (hv : forall t i, {g : X -> ennreal
                        & prod (is_cond_exp_pos (pmeasure P) (F t) (fun z => of_real (w t i z * w t i z)) g)
                            (ae (pmeasure P) (fun z => g z ≤ of_real
@@ -88,12 +88,7 @@ Section MomentShift.
     destruct (hv (t + N)%nat i) as [g [hg hle]]. exists g. refine (hg, _).
     refine (ae_mono _ _ _ _ hle). intros z h.
     pose proof (sq_le_runmax_sq n N x A B hB t z) as l.
-    pose proof (vmax_abs_nonneg n (fun j => x (t + N)%nat j z)) as h0.
-    pose proof (Rmult_le_pos B _ hB (Rmult_le_pos _ _ h0 h0)).
-    assert (hy : 0 ≤ A + B * (runmax (fun s => vmax_abs n (fun j => x (s + N)%nat j z)) t
-                              * runmax (fun s => vmax_abs n (fun j => x (s + N)%nat j z)) t))
-      by linarith.
-    exact (transitivity h (of_real_mono _ _ hy l)).
+    exact (transitivity h (of_real_le _ _ l)).
   Qed.
 End MomentShift.
 
@@ -151,7 +146,7 @@ Section Eventually.
                   (ae_mono _ _ _ (fun z h t i => h (t + N)%nat i) hba)
                   (ae_mono _ _ _ (fun z h i => cv_infty_shift_r _ N (h i)) ha)
                   (fun i => ae_mono _ _ _ (sum_sq_shift (fun z t => beta t i z) C N) (hC i))
-                  (fun t => hce (t + N)%nat) (moment_bound_shift P F x w A B N hA hB hv)
+                  (fun t => hce (t + N)%nat) (moment_bound_shift P F x w A B N hB hv)
                   (ae_mono _ _ _ (fun z h t i => h (t + N)%nat i) hF) (fun t => hrec (t + N)%nat)) as h.
     refine (ae_mono _ _ _ _ h). intros z hz i. exact (Un_cv_unshift (fun t => x t i z) 0 N (hz i)).
   Qed.
@@ -201,7 +196,7 @@ Section FixedEventually.
                   (fun t => mF (t + N)%nat) (fun t => mw (t + N)%nat) ha01
                   (ae_mono _ _ _ (fun z h i => cv_infty_shift_r _ N (h i)) ha)
                   (fun i => ae_mono _ _ _ (sum_sq_shift (fun z t => alpha t i z) C N) (hC i))
-                  (fun t => hce (t + N)%nat) (moment_bound_shift P F x w A B N hA hB hv)
+                  (fun t => hce (t + N)%nat) (moment_bound_shift P F x w A B N hB hv)
                   (ae_mono _ _ _ (fun z h t i => h (t + N)%nat i) hF) (fun t => hrec (t + N)%nat)) as h.
     refine (ae_mono _ _ _ _ h). intros z hz i. exact (Un_cv_unshift (fun t => x t i z) (xs i) N (hz i)).
   Qed.

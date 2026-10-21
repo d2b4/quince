@@ -69,13 +69,9 @@ Section MartingaleConvergence.
 
   (** * 1. Integrals of non-negative functions *)
 
-  Lemma lintegral_of_integral (f : X -> R) `{!IsIntegrable mu f} (h : forall x, 0 ≤ f x)
-    : lintegral mu (fun x => of_real (f x)) = of_real (integral mu f).
-  Proof. rewrite (integral_nonneg_eq mu f h). exact (of_real_to_real _ (integrable_pos mu f))^. Qed.
-
   Lemma lintegral_abs_le (n : nat) : lintegral mu (fun x => of_real (Rabs (Y n x))) ≤ of_real K.
   Proof.
-    rewrite (lintegral_of_integral _ (fun x => Rabs_pos _)). exact (of_real_le _ _ (hK n)).
+    rewrite (lintegral_integral mu _ (fun x => Rabs_pos _)). exact (of_real_le _ _ (hK n)).
   Qed.
 
   (** * 2. Finitely many upcrossings *)
@@ -115,7 +111,7 @@ Section MartingaleConvergence.
       unfold upc_sup. rewrite (lintegral_sup_seq mu _ (fun n => _)
                                  (fun n x => of_real_le _ _ (upc_count_succ a b _ n))).
       apply sup_seq_le. intros n.
-      rewrite (lintegral_of_integral (U n) (fun x => upc_count_nonneg a b _ n)).
+      rewrite (lintegral_integral mu (U n) (fun x => upc_count_nonneg a b _ n)).
       apply of_real_le. pose proof (upc_U_bound n) as l. unfold C.
       refine (Rle_trans _ _ _ _ (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ pba)) l)).
       refine (Rle_rewrite_l _ (Rle_refl _)).

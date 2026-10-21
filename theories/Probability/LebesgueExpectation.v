@@ -6,8 +6,7 @@
     event its probability. The law of a random variable [f], read in
     [[0, ∞]], is the image of [pmeasure P] along [f], so by the change of
     variables the expectation of [g ∘ f] is the expectation of [g] under
-    the law of [f]; in particular [E f] is the mean of its law. A finite
-    sum of measurable random variables is measurable.
+    the law of [f]; in particular [E f] is the mean of its law.
 
     Original; Folland, *Real Analysis*, section 10.1, and Durrett,
     *Probability: Theory and Examples*, section 1.6 (Theorem 1.6.9, the
@@ -18,7 +17,6 @@
     2. Linearity and monotonicity
     3. Constants and indicators
     4. The expectation by the law
-    5. Measurable sums
 
     Layer: Probability.
     Dependencies: RandomVariable, ProbabilityMeasure; Measure
@@ -26,13 +24,13 @@
     IntegralScaling, Integral, MeasurableReal, Measure, ExtendedSeries,
     ExtendedReal, Pushforward, FiniteMeasure, Borel, MeasurableMap,
     SigmaAlgebra; Reals Axioms, Ring, Abs; Hierarchy Operations,
-    Notations, Orders, HPropLattice, Subsets, RangeSum; HoTT Basics, Types,
+    Notations, Orders, HPropLattice, Subsets; HoTT Basics, Types,
     ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Abs.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel FiniteMeasure Pushforward
   ExtendedReal ExtendedSeries Measure MeasurableReal Integral IntegralScaling Integrable
@@ -167,19 +165,3 @@ Section Law.
   Proof. exact (integrable_of_pushforward f (pmeasure P) g). Qed.
 
 End Law.
-
-(** * 5. Measurable sums *)
-
-Section Sums.
-
-  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}.
-
-  Lemma measurable_sum_range (h : nat -> X -> R) (hm : forall k, IsMeasurableMap (h k))
-    (n : nat)
-    : IsMeasurableMap (fun x => sum_range (fun k => h k x) n).
-  Proof.
-    induction n as [| n IH]; [exact (measurable_real_const 0) |].
-    pose proof (hm n). exact (measurable_real_plus _ (h n)).
-  Qed.
-
-End Sums.

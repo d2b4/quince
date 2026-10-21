@@ -187,6 +187,13 @@ Proof.
   - reflexivity.
 Qed.
 
+Lemma of_real_le (x y : R) (p : x ≤ y) : of_real x ≤ of_real y.
+Proof.
+  unfold of_real. destruct (Rle_lt_dec x 0) as [lx | lx]; [exact (zero_le _) |].
+  destruct (Rle_lt_dec y 0) as [ly | ly]; [| exact p].
+  apply Empty_rec. exact (Rlt_irrefl 0 (Rlt_le_trans _ _ _ lx (Rle_trans _ _ _ p ly))).
+Qed.
+
 Lemma of_real_ne_infty (y : R) : of_real y <> infty.
 Proof. unfold of_real. destruct (Rle_lt_dec y 0); exact (inl_ne_inr _ _). Qed.
 

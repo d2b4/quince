@@ -191,4 +191,10 @@ Section Integrable.
   Lemma integral_nonneg (f : X -> R) (h : forall x, 0 ≤ f x) : 0 ≤ integral f.
   Proof. rewrite (integral_nonneg_eq f h). exact (to_real_nonneg _). Qed.
 
+  (** An integrable non-negative function's integral in [[0, ∞]] is its
+      integral. *)
+  Lemma lintegral_integral (f : X -> R) `{!IsIntegrable f} (h : forall x, 0 ≤ f x)
+    : lintegral mu (fun x => of_real (f x)) = of_real (integral f).
+  Proof. rewrite (integral_nonneg_eq f h). exact (of_real_to_real _ (integrable_pos f))^. Qed.
+
 End Integrable.

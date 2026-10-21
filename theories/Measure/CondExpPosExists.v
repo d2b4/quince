@@ -74,7 +74,7 @@ Section CondExpPosExists.
     assert (e : forall a : R, a - 0 = a) by (intros a; ring_paths). rewrite e.
     refine (of_real_to_real _ _)^. intros q.
     pose proof (lintegral_mono mu (fun x => of_real (f x)) (fun x => of_real (Rabs (f x)))
-                  (fun x => of_real_mono _ _ (Rabs_pos _) (Rle_abs _))) as l.
+                  (fun x => of_real_le _ _ (Rle_abs _))) as l.
     rewrite q in l. apply (integrable_finite mu).
     exact (antisymmetry (≤) _ _ (le_infty _) l).
   Qed.

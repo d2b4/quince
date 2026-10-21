@@ -155,7 +155,7 @@ Section Truncation.
       destruct (LEM (E k t x) _) as [a | na].
       + rewrite (indicator_in _ x a), ennreal_mult_one_r.
         change (g x ≤ fin (INR k) (INR_nonneg k)). rewrite <- (of_real_fin _ (INR_nonneg k)).
-        exact (transitivity h (of_real_mono _ _ (INR_nonneg k) (below_le B (INR k) t x a))).
+        exact (transitivity h (of_real_le _ _ (below_le B (INR k) t x a))).
       + rewrite (indicator_out _ x na), ennreal_mult_zero_r. exact (zero_le _).
   Qed.
 

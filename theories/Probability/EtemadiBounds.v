@@ -62,17 +62,6 @@ Section EtemadiBounds.
     rewrite (variance_formula P g). pose proof (Rle_0_sqr (expectation P g)). linarith.
   Qed.
 
-  Lemma integrable_sq_bounded (g : X -> R) `{!IsMeasurableMap g} (B : R)
-    (g0 : forall x, 0 ≤ g x) (gB : forall x, g x ≤ B)
-    : IsIntegrable (pmeasure P) (fun x => g x * g x).
-  Proof.
-    refine (integrable_bounded P _ (B * B) _). intro x.
-    pose proof (g0 x). pose proof (gB x).
-    rewrite (Rabs_pos_eq _ (Rmult_le_pos _ _ (g0 x) (g0 x))).
-    refine (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ (g0 x) (gB x)) _).
-    refine (Rmult_le_compat_l _ _ _ _ (gB x)). linarith.
-  Qed.
-
   Context (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
     (h0 : forall k x, 0 ≤ f k x).
 
@@ -100,7 +89,8 @@ Section EtemadiBounds.
   #[local] Instance integrable_cut_sq (k : nat)
     : IsIntegrable (pmeasure P) (fun x => cut k x * cut k x).
   Proof.
-    exact (integrable_sq_bounded (cut k) (INR (S k)) (cut_nonneg k) (cut_le k)).
+    exact (integrable_bounded_product P (cut k) (cut k) (INR (S k)) (INR (S k)) (cut_nonneg k)
+             (cut_nonneg k) (cut_le k) (cut_le k)).
   Qed.
 
   Lemma independent_cut (hind : forall i j, i <> j -> IndependentRV P (f i) (f j))
@@ -138,7 +128,8 @@ Section EtemadiBounds.
 
   #[local] Instance integrable_total_sq (n : nat)
     : IsIntegrable (pmeasure P) (fun x => total n x * total n x)
-    := integrable_sq_bounded (total n) _ (total_nonneg n) (total_le n).
+    := integrable_bounded_product P (total n) (total n) _ _ (total_nonneg n) (total_nonneg n)
+         (total_le n) (total_le n).
 
   Definition deviation (j : nat) (e : R) (n : nat) : X -> HProp
     := ge_event (fun x => Rabs (total (index j n) x - expectation P (total (index j n))))

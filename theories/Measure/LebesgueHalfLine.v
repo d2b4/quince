@@ -51,13 +51,6 @@ Proof.
     rewrite (Rmin_right _ _ q), (Rmax_left _ _ q). ring_paths.
 Qed.
 
-Lemma of_real_le (x y : R) (p : x ≤ y) : of_real x ≤ of_real y.
-Proof.
-  unfold of_real. destruct (Rle_lt_dec x 0) as [lx | lx]; [exact (zero_le _) |].
-  destruct (Rle_lt_dec y 0) as [ly | ly]; [| exact p].
-  apply Empty_rec. exact (Rlt_irrefl 0 (Rlt_le_trans _ _ _ lx (Rle_trans _ _ _ p ly))).
-Qed.
-
 (** What is below [a] plus every positive real is below [a]. *)
 Lemma ennreal_le_of_le_plus (x : ennreal) (a : R) (ha : 0 ≤ a)
   (h : forall eps, 0 < eps -> x ≤ of_real (a + eps + eps))

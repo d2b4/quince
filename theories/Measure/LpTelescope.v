@@ -130,7 +130,7 @@ Section LpTelescope.
     Proof.
       destruct (abs_sum_lintegral mu p hp (fun j => gap F (j + k)) (fun j => hgap (j + k)) K) as [m l].
       split; [exact m |]. refine (transitivity l _).
-      apply of_real_mono; [exact (power_nonneg _ _) |]. apply power_le_base; [linarith |].
+      apply of_real_le. apply power_le_base; [linarith |].
       exact (Rle_trans _ _ _ (sum_range_le _ _ K (fun j _ => he (j + k)%nat)) (hB k K)).
     Qed.
 
@@ -150,7 +150,7 @@ Section LpTelescope.
 
     Lemma tail_pow_mono (k K : nat) (x : X) : tail_pow k K x ≤ tail_pow k (S K) x.
     Proof.
-      apply of_real_mono; [exact (power_nonneg _ _) |]. apply power_le_base; [linarith |].
+      apply of_real_le. apply power_le_base; [linarith |].
       rewrite !(Rabs_pos_eq _ (abs_sum_nonneg _ _ _)). exact (abs_sum_le_succ _ K x).
     Qed.
 

@@ -148,7 +148,7 @@ Section Weighted.
                                           * (1 + wmax_abs n W (fun j => x t j z))))).
       { exact (ennreal_mult_le_compat_l _ _ _ hz). }
       rewrite <- (of_real_scale c _).
-      refine (of_real_mono _ _ (Rmult_le_pos _ _ weighted_A_nonneg (Rle_0_sqr _)) _). cbn.
+      refine (of_real_le _ _ _). cbn.
       refine (Rle_rewrite_r _ (Rmult_le_compat_r _ _ _ (Rmult_le_pos _ _ hA (Rle_0_sqr _)) hWi)).
       unfold wmax_abs. ring_paths.
   Qed.

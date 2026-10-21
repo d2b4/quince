@@ -109,10 +109,7 @@ Section Unbounded.
     pose proof (vmax_abs_nonneg n (fun j => x t j z)) as h0.
     pose proof (runmax_ge (fun s => vmax_abs n (fun j => x s j z)) t) as h1. cbn beta in h1.
     pose proof (moment_one_plus_le A _ _ hA h0 h1) as l.
-    pose proof (Rmult_le_pos _ _ hA (Rmult_le_pos _ _ (ltac:(linarith) : 0 ≤ 1 + vmax_abs n (fun j => x t j z))
-                                       (ltac:(linarith) : 0 ≤ 1 + vmax_abs n (fun j => x t j z)))).
-    assert (hy : 0 ≤ 2 * A + 2 * A * (M t z * M t z)) by linarith.
-    exact (transitivity k (of_real_mono _ _ hy l)).
+    exact (transitivity k (of_real_le _ _ l)).
   Qed.
 
   Local Lemma hF0 : ae (pmeasure P) (fun z => forall t i, Rabs (Fd t i z) ≤ g * vmax_abs n (fun j => x t j z) + 0).
