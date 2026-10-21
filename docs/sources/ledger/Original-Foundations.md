@@ -123,6 +123,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Categories/RelativeModuleConstructions.v` | original over `RelativeModule` and `RelativeMonadMor` [85] |
 | `theories/TypeTheory/SyntaxModule.v` | original over `SyntaxMonad` and `Categories/RelativeModuleConstructions` [86] |
 | `theories/TypeTheory/SignatureMorphism.v` | original over `Substitution` and `Categories/RelativeMonadMor` [87] |
+| `theories/TypeTheory/CwF.v` | original over `Categories/Elements` and `Terminal` [88] |
+| `theories/TypeTheory/CwFFamilies.v` | original over `CwF` [89] |
+| `theories/TypeTheory/CwFSimple.v` | original over `CwF`, `Categories/BinProduct` and `Presheaf` [90] |
 
 Notes:
 
@@ -213,3 +216,6 @@ Notes:
 85. (Ahrens, "Modules over relative monads for syntax and semantics", arXiv 1107.5252v3, Definitions 19, 21 and 23, page 10; the product over any index type in sets, not binary; 2026-10-21)
 86. (the same, Definitions 25, 27, 32, 34 and 35, pages 11-13, for the relative monad on `Fin` in sets in place of `Δ : Set -> Pre`; the representation is the operations as module morphisms, with no record of representations; 2026-10-21)
 87. (the same, Definitions 6 and 39, pages 7 and 14; signature morphisms, maps of operations and positions with matching binders, and the sum of signatures, added; 2026-10-21)
+88. (Castellan, Clairambault and Dybjer, "Categories with families: unityped, simply typed, dependently typed", arXiv 1904.00827v2, Definition 1, pages 6-7; restated: the `Fam`-valued presheaf is a presheaf of types with terms a functor on its category of elements, and the unique existence of substitution extension an equivalence; UniMath `CategoryTheory.CategoriesWithFamilies.CatsWithFams` read for comparison; 2026-10-21)
+89. (the same, section 2.2, pages 6-7, the standard model; restated: relative to a universe `(U, El)` in sets, since the families `Γ -> Set` do not form a set; 2026-10-21)
+90. (the same, Definitions 9 and 15, pages 17 and 22: the simply typed cwf of a category with a terminal object and chosen binary products, its types a constant presheaf; 2026-10-21)
