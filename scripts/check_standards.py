@@ -52,6 +52,7 @@ LAYER_IMPORTS = {
     "Optimization": "Reals Analysis Algebra LinearAlgebra Topology Measure Probability",
     "MDP": "Combinatorics Reals Analysis LinearAlgebra Topology Measure Probability Optimization",
     "Tensor": "Combinatorics Reals Analysis Algebra LinearAlgebra",
+    "TypeTheory": "Combinatorics OrderTheory",
 }
 
 # Kernel line (standards: kernel.md): the top-level directories, or root

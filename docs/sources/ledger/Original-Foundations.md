@@ -1,6 +1,6 @@
-# Original: hierarchy, numbers, reals, order theory, combinatorics, number theory and experiments
+# Original: hierarchy, numbers, reals, order theory, combinatorics, number theory, type theory and experiments
 
-Rows for the original files (no upstream proof) under `theories/Smoke.v`, `theories/Hierarchy/`, `theories/Numbers/`, `theories/Reals/`, `theories/OrderTheory/`, `theories/Combinatorics/`, `theories/NumberTheory/`, `theories/Experiments/`.
+Rows for the original files (no upstream proof) under `theories/Smoke.v`, `theories/Hierarchy/`, `theories/Numbers/`, `theories/Reals/`, `theories/OrderTheory/`, `theories/Combinatorics/`, `theories/NumberTheory/`, `theories/TypeTheory/`, `theories/Experiments/`.
 Their history is in `Original.md`; the conventions are in
 `docs/sources/ledger.md`.
 
@@ -105,6 +105,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Combinatorics/FinInjective.v` | original over the kernel's `fin_transpose_last_with` and `unfunctor_sum_l`; statement shape from [66] |
 | `theories/Hierarchy/Subsets.v` | original over `HPropLattice` and `CompleteLattice` [67] |
 | `theories/Hierarchy/DecField.v` | original over `Hierarchy/Field` [68] |
+| `theories/TypeTheory/Rewriting.v` | original over `Combinatorics/GraphPaths` [72] |
+| `theories/TypeTheory/RewritingDiamond.v` | original over `TypeTheory/Rewriting` [73] |
 
 Notes:
 
@@ -179,3 +181,5 @@ Notes:
 69. (`fsum` along an equivalence `Y <~> X`, over `X + Y`, over `X * Y` and over a contractible type, and one term of `sum_fin` picked out, in any commutative monoid; moved on 2026-10-20 from `LinearAlgebra/FunSum` and `PermSum`, where they were proved over a commutative ring; shapes from Mathlib `Fintype.sum_equiv`, `Fintype.sum_sum_type`, `Fintype.sum_prod_type`, `Finset.add_sum_erase`)
 70. (a decidable predicate on `Fin m` holds at a least index found by search or fails everywhere; moved on 2026-10-20 from `LinearAlgebra/LinearSystem`, and `LinearAlgebra/Elimination`'s `search_nonzero` is now an instance)
 71. (`pos_part y := Rmax y 0` and `neg_part y := pos_part (- y)`, non-negative, `y` their difference, bounded by `|y|`, `neg_part y = (|y| - y) / 2`; Folland, section 2.1. Added on 2026-10-20 for S6-13: `Probability/Etemadi` had defined the parts by an indicator and `Measure/CondExpOrder` the negative part of a map by `Rmax`; `Measure/IntegralLinear`'s `Rmax_parts` became `pos_part_minus_neg_part` here)
+72. (reduction and conversion as `gpaths` of a relation and of its symmetric closure, with steps kept; joinability carrying its common reduct; confluence, semi-confluence and Church-Rosser equivalent, semi-confluence to Church-Rosser by `gpaths_ind` along the conversion; 2026-10-20; Klop, "Term rewriting systems: a tutorial", CWI Note CS-N8701 (1987), Definition 1.1 and Proposition 1.2, pages 2 and 3 of the note)
+73. (the diamond property, subcommutativity and Huet's strong confluence, each giving the next; strong confluence to semi-confluence by a strip along the reduction keeping a reduct reached in at most one step; Rosen's invariance of confluence under equal reductions; Hindley-Rosen for two confluent commuting relations, through the diamond property of `↠_R ∪ ↠_S`; 2026-10-20; Klop, CS-N8701, Definition 1.1 (iii), (v), Exercise 1.7 (1), (2), (10), pages 2, 6 and 7)

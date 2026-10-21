@@ -55,6 +55,7 @@ except `StatsBook/`.
 | `Optimization/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Optimization/` |
 | `MDP/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Optimization/`, `MDP/` |
 | `Tensor/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Tensor/` |
+| `TypeTheory/` | HoTT, `Hierarchy/`, `Combinatorics/`, `OrderTheory/`, `TypeTheory/` |
 | `Experiments/` | anything; nothing imports `Experiments/` |
 
 `Statistics/` and `Optimization/` may import `Algebra/` (since
@@ -111,6 +112,11 @@ tests and its gradient descent rates. Everything `Optimization/`
 imports was already below `MDP/` (`Algebra/` through
 `LinearAlgebra/`), and `Optimization/` imports no `MDP/`, so this
 makes no cycle.
+
+`TypeTheory/` (since 2026-10-20) imports `Combinatorics/` for the
+paths of `GraphPaths`, which are its reduction and conversion, and
+`OrderTheory/` for well-founded relations, which are termination. Neither
+imports `TypeTheory/`, so this makes no cycle.
 
 `Analysis/`, and every layer that may import `Analysis/` (`Topology/`,
 `Measure/`, `Probability/`, `Statistics/`, `Optimization/`, `MDP/`,
