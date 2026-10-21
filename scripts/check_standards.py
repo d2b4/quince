@@ -48,11 +48,18 @@ LAYER_IMPORTS = {
     "Topology": "Combinatorics Reals Analysis Algebra LinearAlgebra Categories",
     "Measure": "Combinatorics Reals Analysis Algebra LinearAlgebra Topology",
     "Probability": "Combinatorics Reals Analysis Topology Measure",
-    "Statistics": "Combinatorics Reals Analysis Algebra LinearAlgebra Probability",
+    "Statistics": "Combinatorics Reals Analysis Algebra LinearAlgebra Topology Measure Probability Optimization Complex Fourier",
     "Optimization": "Reals Analysis Algebra LinearAlgebra Topology Measure Probability",
     "MDP": "Combinatorics Reals Analysis LinearAlgebra Topology Measure Probability Optimization",
     "Tensor": "Combinatorics Reals Analysis Algebra LinearAlgebra",
     "TypeTheory": "Combinatorics OrderTheory Categories",
+    "Complex": "Combinatorics Reals Analysis Algebra LinearAlgebra Topology",
+    "Functional": "Combinatorics Reals Analysis Algebra LinearAlgebra Topology Measure Probability Tensor Complex",
+    "Differential": "Combinatorics Reals Analysis Algebra LinearAlgebra Categories Topology Measure Tensor Functional",
+    "Fourier": "Combinatorics Reals Analysis Algebra LinearAlgebra Topology Measure Probability Complex Functional",
+    "PDE": "Combinatorics Reals Analysis Algebra LinearAlgebra Topology Measure Probability Complex Functional Differential Fourier",
+    "Synthetic": "Combinatorics Numbers Algebra Categories",
+    "AnalyticCombinatorics": "Combinatorics Numbers Algebra NumberTheory Reals Analysis LinearAlgebra Topology Probability Complex",
 }
 
 # Kernel line (standards: kernel.md): the top-level directories, or root
@@ -248,13 +255,20 @@ class Checker:
         # Concept-map rows stay short enough to compare with their
         # neighbours, and Sources cells name sources and files, not
         # declarations or proofs (docs/concept-map.md, preamble). A row or
-        # Sources cell over MAX_MAP_ROW characters fails.
-        lines, _ = self.read_lines("docs/concept-map.md")
+        # Sources cell over MAX_MAP_ROW characters fails, in the map and in
+        # its section files under docs/concept-map/ (since 2026-10-21).
+        out = subprocess.run(["git", "ls-files", "docs/concept-map/*.md"], cwd=self.root,
+                             capture_output=True, text=True, check=True).stdout
+        for md in ["docs/concept-map.md"] + out.split():
+            self.check_map_file(md)
+
+    def check_map_file(self, md):
+        lines, _ = self.read_lines(md)
         for nr, row in enumerate(lines, 1):
             if not row.startswith("| ") or row.startswith("| -"):
                 continue
             if len(row) > MAX_MAP_ROW:
-                self.report(f"docs/concept-map.md:{nr} row has {len(row)} characters (limit {MAX_MAP_ROW})")
+                self.report(f"{md}:{nr} row has {len(row)} characters (limit {MAX_MAP_ROW})")
             # The last cell, splitting on | outside backticks.
             cell, last, bt = "", "", False
             for c in row:
@@ -266,7 +280,7 @@ class Checker:
                     cell += c
             last = last.strip(" ")
             if len(last) > MAX_MAP_ROW:
-                self.report(f"docs/concept-map.md:{nr} Sources cell has {len(last)} characters (limit {MAX_MAP_ROW})")
+                self.report(f"{md}:{nr} Sources cell has {len(last)} characters (limit {MAX_MAP_ROW})")
 
     def check_tables(self):
         # Every row of a Markdown table has its header's cell count. GitHub

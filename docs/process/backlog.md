@@ -236,3 +236,10 @@ maintain status columns.
   term (from `path_codepsh` or `path_nattrans`) fails to unify, while
   `match goal with |- (transport _ ?p ?N).1 a = _ => exact (lemma p N a idpath) end`
   succeeds. A tactic packaging that match would shorten such proofs.
+- 2026-10-21: sections 22 to 30 of the concept map, their reading lists
+  under `docs/literature/` and seven layers (`Complex/`, `Functional/`,
+  `Differential/`, `Fourier/`, `PDE/`, `Synthetic/`,
+  `AnalyticCombinatorics/`) were added at the owner's request, with
+  rows appended to sections 5, 6, 7, 11, 12 and 13. Their chapter and
+  section numbers not marked † in `docs/literature/` are from memory:
+  check each against the work before a file header cites it.

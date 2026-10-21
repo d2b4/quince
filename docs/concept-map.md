@@ -33,9 +33,9 @@ Sources cell does not explain how a proof goes; the file header does.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21. Revise the map when a node changes state, not
-on a schedule: update this date and the node's row. The batch's commit
-message records what changed.
+Last revised 2026-10-21, when sections 22 to 30 were added. Revise
+the map when a node changes state, not on a schedule: update this date
+and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
 
@@ -136,6 +136,12 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Calculus on `R`ⁿ (a): vectors as section 11's `fvec` over `R`; partial and directional derivatives; the derivative as a linear map, with a remainder small against the Euclidean norm; a differentiable map has its partials and is continuous | present | Quince `Analysis/VectorBounds`, `FrechetDerivative`, `DirectionalDerivative`; no `ExcludedMiddle`; original, Spivak, *Calculus on Manifolds*, chapter 2, for the statements |
 | Calculus on `R`ⁿ (b): the gradient as the vector of partials, the multivariable chain rule, maps with continuous partials differentiable | present | Quince `Analysis/VecChainRule`, `Gradient`, `PartialIncrement`, `ContinuousPartials`; the continuous-partials theorem under `ExcludedMiddle`; original, Spivak, *Calculus on Manifolds*, chapter 2 (theorems 2-2 and 2-8), for the statements |
 | Calculus on `R`ⁿ (c): the Hessian, symmetric for continuous second partials; second-order Taylor; at a stationary point a positive definite Hessian gives a local minimum, a minimum a positive semidefinite one | present | Quince `Analysis/SecondDifference`, `SecondPartials`, `LineDerivative`, `Taylor2`, `SecondOrder`, all but `LineDerivative` under `ExcludedMiddle`; original, Spivak, *Calculus on Manifolds*, chapter 2, and Apostol, *Mathematical Analysis*, chapters 12 and 13 |
+| Bolzano–Weierstrass: a bounded real sequence has a convergent subsequence; in `R`ⁿ, coordinatewise | absent | Original, following Lebl, *Basic Analysis I*, chapter 2; under `ExcludedMiddle` (docs/literature/choice-principles.md); needs the completeness row |
+| Heine–Borel in `R`ⁿ: closed bounded boxes, and so closed bounded subsets, compact | absent | Original, following Lebl, *Basic Analysis II*; needs `Analysis/IntervalCover`; the compactness statement may need section 12, in which case the row lands there |
+| Trigonometric functions: `sin` and `cos` as power series; their derivatives, the addition formulas and `sin² + cos² = 1`; the least positive zero of `cos` is the map's `π / 2`; `arctan` and its integral | absent | Original; needs power series (a)–(b) and the π row |
+| The Gamma function: `Γ` as an improper integral, `Γ (n + 1) = n!`, the Bohr–Mollerup theorem, the Beta function; Stirling's formula by Laplace's method | absent | Original, following Flajolet and Sedgewick, appendix B; Eberl's AFP entry `Stirling_Formula` (2016) for shapes; needs the improper, parametric and Gaussian rows |
+| Complex numbers (a): `C` as `R × R`, a field with conjugation and modulus; Cauchy sequences converge, coordinatewise | absent | Original, following Ahlfors, *Complex Analysis*, chapter 1; section 27 makes `C` a normed field |
+| Complex numbers (b): complex power series and their radius of convergence; `exp` on `C`; Euler's formula; `exp (i π) = -1` | absent | Original; needs (a), power series (a)–(b) and the trigonometric row |
 
 ## 6. Probability and statistics (`theories/StatsBook/`)
 
@@ -181,6 +187,9 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Concentration (a): sub-Gaussian random variables; Hoeffding's lemma; Hoeffding's inequality for sums of independent bounded variables; the union bound | present | Quince `Analysis/HoeffdingBound`, `Probability/SubGaussian`, `IndependentBlock`, `Hoeffding`, `Probability/UnionBound`; under `ExcludedMiddle` and `HasTrChoice 0 nat`; original, Boucheron, Lugosi and Massart, *Concentration Inequalities* (2013), and Vershynin, *High-Dimensional Probability* (2018), chapter 2 |
 | Concentration (b1): the Azuma-Hoeffding inequality for martingales with bounded differences | present | `Probability/MartingaleDifference` (the conditional form of Hoeffding's lemma), `Probability/Azuma` (`Y n - Y 0` sub-Gaussian; the Azuma-Hoeffding and Azuma inequalities); under Univalence, `ExcludedMiddle` and `HasTrChoice 0 nat`; original, following Williams, exercise E14.2 |
 | Concentration (b2): McDiarmid's bounded-differences inequality, through the Doob martingale of a function of independent variables | absent | Original, following the same; needs (b1) and conditional expectation given the first variables of an independent sequence |
+| Convergence in distribution: weak convergence of laws on `R` against bounded continuous test functions; distribution functions at continuity points; Slutsky's lemma; the continuous mapping theorem | absent | Original, following Billingsley, *Probability and Measure*, section 25; Avigad, Hölzl and Serafin, JAR 59 (2017), for shapes; needs the laws and distribution-function rows |
+| The central limit theorem (a): by Lindeberg's replacement, for independent identically distributed variables with a finite third moment, against test functions with three bounded derivatives | absent | Original, following Chatterjee, Ann. Probab. 34 (2006), introduction; needs convergence in distribution, section 5's Taylor row and the normal density. No complex numbers |
+| The central limit theorem (b): finite variance only; the Lindeberg condition for independent non-identical summands | absent | Original, following Billingsley, section 27; needs (a) and the truncation rows |
 
 ## 7. Category theory (`theories/Categories/`)
 
@@ -208,6 +217,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Additive and abelian categories (c): additive categories, a zero object and binary biproducts; biproducts are products and coproducts | present | Quince `Categories/DirectSum`, `Additive`; UniMath `CategoryTheory.Additive`; split from the additive and abelian node 2026-10-18 |
 | Additive and abelian categories (d): abelian categories, kernels and cokernels of every morphism, monics kernels and epis cokernels; a monic epimorphism is an isomorphism | present | Quince `Categories/Abelian`, `AbelianKernel`; UniMath `CategoryTheory.Abelian`, the abelian precategory over the additive one; the image factorisation is not yet ported; split from the additive and abelian node 2026-10-18 |
 | Additive and abelian categories (e): exact sequences and the five lemma | present | Quince `Categories/AbelianPullback`, `Exact`, `ShortExact`, `FourLemma`, `FiveLemma`; UniMath `CategoryTheory.FiveLemma`, `ShortExactSequences`, `PseudoElements`, `AbelianPushoutPullback`; diagram chases by covers rather than pseudo-elements; split from the additive and abelian node 2026-10-18 |
+| Adjoint functor theorems: Freyd's general theorem with a solution set; the special theorem | absent | Original, following Riehl, *Category Theory in Context*, section 4.6, and Leinster, *Basic Category Theory*; needs the adjunction and limit rows |
 
 ## 8. Experiments (`theories/Experiments/`)
 
@@ -265,6 +275,10 @@ The theory of the structures whose predicates section 1 defines.
 | Inner products on `R`ⁿ: inner product spaces over an ordered field, the dot product, Cauchy-Schwarz, the Euclidean norm, orthogonal projection onto the span of finitely many vectors | present | Quince `Hierarchy/OrderedSquares`, `LinearAlgebra/DotProduct`, `InnerProduct`, `EuclideanNorm`, `GramSchmidt`, `OrthogonalProjection`; the square root a section hypothesis; original, Mathlib `Matrix.dotProduct`, `InnerProductSpace.gramSchmidt`, `orthogonalProjection` for the shapes |
 | Least squares: the normal equations, the projection characterisation of the minimiser | present | Quince `LinearAlgebra/LeastSquares`; over any ordered field, the solution computed by elimination; original, textbook statements, Mathlib `orthogonalProjection_minimal` for the shape |
 | Symmetric and positive semidefinite matrices; a covariance matrix is positive semidefinite | present | Quince `LinearAlgebra/Symmetric`, `Semidefinite`; over any ordered field, the covariance of weighted points as `Dᵀ diag(w) D`; original, textbook statements, Mathlib `Matrix.PosSemidef` for the shape |
+| Dimension and rank–nullity: bases of subspaces of `Fⁿ` by elimination; dimension well defined; `dim ker + rank = n` | absent | Original, following Axler, *Linear Algebra Done Right*, 4th ed. (2024), chapter 3; needs Gaussian elimination (b)–(d) |
+| Dual spaces: the dual basis; the double dual of `Fⁿ`; the transpose as the dual map; annihilators | absent | Original, following Axler, chapter 3; needs the row above |
+| The spectral theorem for real symmetric matrices: an orthonormal basis of eigenvectors; the largest eigenvalue the maximum of the Rayleigh quotient | absent | Original, following Axler, chapter 7; an eigenvalue exists by the unit sphere's compactness, so the row may land in `Topology/`; needs the inner product rows |
+| The singular value decomposition, from the spectral theorem for `Aᵀ A`; the Eckart–Young theorem a far target | absent | Original, following Axler, chapter 7; needs the row above |
 
 ## 12. Topology and metric spaces (`theories/Topology/`)
 
@@ -283,6 +297,12 @@ The theory of the structures whose predicates section 1 defines.
 | Hilbert spaces (c): continuous linear functionals; the Riesz representation theorem; the Lax-Milgram theorem for a bounded coercive bilinear form | present | Quince `Topology/LinearFunctional`, `Riesz`, `BilinearForm`, `LaxMilgram`; under (b)'s hypotheses; original, Kreyszig, sections 2.7, 2.8 and 3.8, and Evans, section 6.2 |
 | The Stone-Weierstrass theorem (a): the Weierstrass approximation theorem, a continuous function on a closed interval a uniform limit of polynomial functions, through Bernstein polynomials | present | `Analysis/PolyFun` (polynomial functions), `Probability/Bernstein` (Bernstein polynomials and their error bound), `Probability/Weierstrass`; original, following Bernstein (1912) as in Feller, vol. II, VII.2, and Rudin, 7.26 |
 | The Stone-Weierstrass theorem (b): a subalgebra of the continuous real functions on a compact metric space that separates points and contains the constants is uniformly dense | present | Quince `Topology/RealContinuous`, `FunctionAlgebra`, `Probability/ClosureLattice`, `StoneWeierstrass`; under `ExcludedMiddle`; original, following Rudin, 7.32, and Bourbaki, *General Topology*, X.4 |
+| Compact metric spaces: sequential compactness, total boundedness with completeness, and compactness agree; Heine–Cantor on a compact metric space | absent | Original, following Lebl, *Basic Analysis II*; needs section 5's Bolzano–Weierstrass and the compactness row |
+| The Baire category theorem for complete metric spaces, with dependent choice as a hypothesis | absent | Original, following Axler, *Measure, Integration & Real Analysis* (2020), chapter 6; over ZF it is equivalent to dependent choice (Blair, 1977) |
+| Tychonoff's theorem (a): finite products of compact spaces compact | absent | Original, following Munkres, *Topology*, section 26 |
+| Tychonoff's theorem (b): arbitrary products, with the axiom of choice as a hypothesis; Hausdorff products under the Boolean prime ideal theorem | absent | Original, following Munkres, section 37; over ZF it implies choice (Kelley, 1950); needs (a) and the filter rows |
+| Urysohn's lemma: for metric spaces by distance functions; for normal spaces by dyadic open sets; the Tietze extension theorem | absent | Original, following Munkres, sections 33 and 35; the normal case under propositional resizing, as general topology (a)–(b) |
+| Stone's representation theorem for Boolean algebras, with the Boolean prime ideal theorem as a hypothesis | absent | Original, following Johnstone, *Stone Spaces*, chapter II; needs section 1's Boolean algebras and the general topology rows |
 
 ## 13. Measure theory (`theories/Measure/`)
 
@@ -309,6 +329,9 @@ Long-run. Each node is split into sub-nodes before work starts.
 | The Lebesgue integral (f2b): the product measure extended to σ-finite measures | present | Quince `Measure/SigmaFinite`, `ProductSigmaFinite`, `ProductSigmaUnique`; for σ-finite `ν` a measure with `μ(A) ν(B)` on rectangles; for σ-finite `μ` too the only one, the iterated integrals of an indicator equal; under `ExcludedMiddle`, countable choice; original, Folland, sections 1.3 and 2.5 (Theorem 2.36), for the statements |
 | The Lebesgue integral (f3): Tonelli's theorem for non-negative measurable functions on a product of σ-finite measures | present | Quince `Measure/IteratedIntegral`, `Tonelli`; both orders along a pairing `g : X -> Y -> Z`, without swapping the factors; the order over `X` first under countable choice; under `ExcludedMiddle`; original, Folland, section 2.5 (Theorem 2.37 a), for the statement |
 | The Lebesgue integral (f4): Fubini's theorem for integrable functions on a product of σ-finite measures | present | Quince `Measure/IntegrableFinite`, `IteratedIntegrable`, `Fubini`; along a pairing as in (f3); the order over `X` first under countable choice; under `ExcludedMiddle`; original, Folland, section 2.5 (Theorem 2.37 b), for the statement; FormalML `ProbTheory/ProductSpaceDep` not read |
+| The Carathéodory extension theorem: a premeasure on a semiring of sets extends to a measure on the σ-algebra it generates, uniquely if σ-finite | absent | Original, following Tao, *An Introduction to Measure Theory* (2011), section 1.7; needs the outer-measure row and Dynkin's π-λ theorem |
+| Integration on `R`ⁿ (a): Lebesgue measure on `R`ⁿ as the iterated product; the integral of a continuous function on a box the iterated one; linear change of variables scaling by `\|det A\|` | absent | Original, following Spivak, *Calculus on Manifolds*, chapter 3; needs product measure (f2b), Fubini (f4), (e3) and section 11's determinants |
+| The Radon–Nikodym theorem and the Lebesgue decomposition, by von Neumann's proof | absent | Original, following Rudin, *Real and Complex Analysis*, chapter 6, and Axler, *Measure, Integration & Real Analysis*; needs section 6's `L²` and section 12's Riesz representation |
 
 ## 14. Optimisation (`theories/Optimization/`)
 
@@ -528,6 +551,25 @@ in Rocq.
 | Generalisation of norm-bounded networks by Rademacher complexity | absent | Original, following Bartlett and Mendelson (2002) and Golowich, Rakhlin and Shamir (2018); needs section 20's Rademacher complexity (b) |
 | Implicit bias: gradient descent on separable logistic regression converges in direction to the maximum-margin separator | absent | Original, following Soudry et al., JMLR 2018; needs section 14's gradient descent (a) |
 | Far targets: convergence of gradient descent for over-parametrised networks; the neural tangent kernel | absent | Original, following Du et al., ICLR 2019, and Jacot, Gabriel and Hongler (2018) |
+
+## 22–30. Sections in their own files
+
+Each of these sections is one file under [concept-map/](concept-map/), so
+that the map grows by small files. They follow the same states, order and
+row rules as the sections above. Their reading lists, with proof ideas,
+are under [literature/](literature/README.md).
+
+| Section | Directory | File |
+| --- | --- | --- |
+| 22. Mathematical statistics | `theories/Statistics/` | [22-statistics.md](concept-map/22-statistics.md) |
+| 23. Differential calculus in normed spaces | `theories/Differential/` | [23-differential-calculus.md](concept-map/23-differential-calculus.md) |
+| 24. Calculus on manifolds | `theories/Differential/` | [24-manifolds.md](concept-map/24-manifolds.md) |
+| 25. Complex analysis | `theories/Complex/` | [25-complex-analysis.md](concept-map/25-complex-analysis.md) |
+| 26. Fourier and harmonic analysis | `theories/Fourier/` | [26-fourier.md](concept-map/26-fourier.md) |
+| 27. Functional analysis and operator theory | `theories/Functional/` | [27-functional-analysis.md](concept-map/27-functional-analysis.md) |
+| 28. Partial differential equations | `theories/PDE/` | [28-pde.md](concept-map/28-pde.md) |
+| 29. Synthetic and categorical differential geometry | `theories/Synthetic/` | [29-synthetic-differential-geometry.md](concept-map/29-synthetic-differential-geometry.md) |
+| 30. Analytic combinatorics | `theories/AnalyticCombinatorics/` | [30-analytic-combinatorics.md](concept-map/30-analytic-combinatorics.md) |
 
 ## Open foundation gaps, taken after defects and before new nodes
 

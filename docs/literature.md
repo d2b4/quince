@@ -4,7 +4,9 @@ A reading map for the field Quince builds in, written for someone who
 will decide what the library should contain and how it should be built.
 Each section says what the literature established, then what it means
 for Quince. The bibliography at the end gives full entries, keyed as
-`[Surname Year]`.
+`[Surname Year]`. The reading lists for the analysis, statistics and
+combinatorics sections of the map (22 to 30), with proof ideas, are in
+[literature/README.md](literature/README.md).
 
 **Method.** Compiled on 2026-10-16 from working knowledge of the field.
 Entries marked † had their title, authors, venue, and year checked that

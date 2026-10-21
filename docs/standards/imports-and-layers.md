@@ -51,11 +51,18 @@ except `StatsBook/`.
 | `Topology/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Categories/`, `Topology/` |
 | `Measure/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/` |
 | `Probability/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Topology/`, `Measure/`, `Probability/` |
-| `Statistics/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Probability/`, `Statistics/` |
+| `Statistics/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Optimization/`, `Complex/`, `Fourier/`, `Statistics/` |
 | `Optimization/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Optimization/` |
 | `MDP/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Optimization/`, `MDP/` |
 | `Tensor/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Tensor/` |
 | `TypeTheory/` | HoTT, `Hierarchy/`, `Combinatorics/`, `OrderTheory/`, `Categories/`, `TypeTheory/` |
+| `Complex/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Complex/` |
+| `Functional/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Tensor/`, `Complex/`, `Functional/` |
+| `Differential/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Categories/`, `Topology/`, `Measure/`, `Tensor/`, `Functional/`, `Differential/` |
+| `Fourier/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Complex/`, `Functional/`, `Fourier/` |
+| `PDE/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Complex/`, `Functional/`, `Differential/`, `Fourier/`, `PDE/` |
+| `Synthetic/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/`, `Categories/`, `Synthetic/` |
+| `AnalyticCombinatorics/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/`, `NumberTheory/`, `Reals/`, `Analysis/`, `LinearAlgebra/`, `Topology/`, `Probability/`, `Complex/`, `AnalyticCombinatorics/` |
 | `Experiments/` | anything; nothing imports `Experiments/` |
 
 `Statistics/` and `Optimization/` may import `Algebra/` (since
@@ -127,9 +134,27 @@ diagram's shape is `Combinatorics/Graph`'s `PreGraph`, the graphs that
 record. `Combinatorics/` imports only `Hierarchy/`, so this makes no
 cycle.
 
+Seven layers were added on 2026-10-21 with sections 22 to 30 of the
+concept map, each importing only layers below it, so none makes a
+cycle. `Complex/` sits above `Topology/` and below `Functional/`, so
+that `C` is a normed field. `Functional/` imports `Probability/` for
+the Weierstrass approximation theorem, which its continuous functional
+calculus uses, and `Tensor/` for multilinear maps. `Fourier/` imports
+`Probability/` for the Weierstrass and Stone-Weierstrass rows, which
+live there; so characteristic functions are section 22's row, in
+`Statistics/`, not `Probability/`. `Statistics/` gains `Topology/` and
+`Measure/` (compactness, Radon-Nikodym), `Optimization/` (convex
+functions, for large deviations), and `Complex/` and `Fourier/`
+(characteristic functions); none of them imports `Statistics/`.
+`Synthetic/` imports neither `Reals/` nor `Analysis/`, so no file there
+can reach the axiomatic reals; it imports `Numbers/` whole, for
+section 2's constructed reals, which section 29's row (0) shows are not
+a Kock-Lawvere line.
+
 `Analysis/`, and every layer that may import `Analysis/` (`Topology/`,
 `Measure/`, `Probability/`, `Statistics/`, `Optimization/`, `MDP/`,
-`Tensor/`), may also
+`Tensor/`, `Complex/`, `Functional/`, `Differential/`, `Fourier/`,
+`PDE/`, `AnalyticCombinatorics/`), may also
 import `Numbers/Linarith` and no other file of `Numbers/` (since
 2026-10-18), so that the tactic `linarith` proves the linear
 inequalities over `R`. `Linarith` depends only on `Hierarchy/`, the
