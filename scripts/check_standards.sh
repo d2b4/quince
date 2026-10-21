@@ -26,83 +26,24 @@ warn() { echo "standards: warning: $*" >&2; }
 
 mapfile -t VFILES < <(find theories -name '*.v' | sort)
 
-for f in "${VFILES[@]}"; do
-    # Top-level docstring on line 1 (standards: file-layout.md).
-    head -1 "$f" | grep -q '^(\*\*' || report "$f does not start with a (** ... *) docstring"
-
-    # File size guideline, a warning only (standards: file-layout.md).
-    lines=$(wc -l < "$f")
-    [ "$lines" -le "$MAX_LINES" ] || warn "$f has $lines lines (guideline $MAX_LINES; split by subject, never compress)"
-
-    # Every Defined. says why it stays transparent, in a comment on its
-    # line (standards: proofs.md, since 2026-10-20).
-    while IFS= read -r hit; do
-        report "$f:${hit%%:*} ends a proof in Defined. with no comment saying why it stays transparent (use Qed., or add (* computes: ... *) or (* data: ... *))"
-    done < <(grep -nE '\bDefined\.' "$f" | grep -vE 'Defined\.[[:space:]]*\(\*')
-
-    # No Admitted on main; a deliberate stub must carry the marker (standards: proofs.md).
-    if grep -q '^ *Admitted\.' "$f" && ! grep -q 'TODO: stuck' "$f"; then
-        report "$f uses Admitted without a 'TODO: stuck' marker"
-    fi
-
-    # No pre-Quince locations in headers or imports (stale provenance).
-    grep -qE 'theory_hott|stats_book/|y20[0-9][0-9]/m[0-9]' "$f" && report "$f names a pre-Quince location"
-
-    # Stdlib imports restricted to tactic-support modules.
-    while IFS= read -r line; do
-        mods=$(sed -E 's/^From Stdlib Require (Import|Export) //; s/\.$//' <<<"$line")
-        for m in $mods; do
-            grep -qE "^($STDLIB_ALLOWED)$" <<<"$m" || report "$f imports Stdlib module $m (not in allow-list)"
-        done
-    done < <(grep -E '^From Stdlib Require' "$f" || true)
-
-    # Axioms only in allow-listed files.
-    if grep -qE '^ *Axiom ' "$f"; then
-        allowed=0
-        for a in "${AXIOM_FILES[@]}"; do [ "$a" = "$f" ] && allowed=1; done
-        [ "$allowed" = 1 ] || report "$f declares an Axiom but is not in the axiom allow-list"
-    fi
-
-    # No trailing whitespace.
-    grep -nE '[[:space:]]+$' "$f" >/dev/null && report "$f has trailing whitespace"
-
-    # License line in the header, from the allow-list (standards: licensing.md).
-    hdr_end=$(grep -n -m1 '\*)' "$f" | cut -d: -f1)
-    if ! head -n "$hdr_end" "$f" | grep -qE "^ *License: ($LICENSE_ALLOWED)"; then
-        report "$f header has no 'License:' line naming one of: $LICENSE_ALLOWED"
-    fi
-
-    # Apache-2.0 files name an existing notice and say what changed (standards: licensing.md).
-    if head -n "$hdr_end" "$f" | grep -qE '^ *License: Apache-2\.0'; then
-        notice=$(head -n "$hdr_end" "$f" | grep -oE 'docs/sources/licenses/[A-Za-z0-9._-]+' | head -n 1 || true)
-        notice=${notice%.}
-        { [ -n "$notice" ] && [ -f "$notice" ]; } ||
-            report "$f is Apache-2.0 but its header names no existing notice in docs/sources/licenses/"
-        head -n "$hdr_end" "$f" | grep -qE '^ *Changes:' ||
-            report "$f is Apache-2.0 but its header has no 'Changes:' line"
-    fi
-
-    # Share-alike directories: every file carries that directory's license.
-    case "$f" in
-        theories/StatsBook/*)
-            head -n "$hdr_end" "$f" | grep -q 'License: CC BY-SA 4.0' ||
-                report "$f is in theories/StatsBook (CC BY-SA 4.0) but its header says otherwise"
-            ;;
-    esac
-done
-
-# Share-alike directories carry their own LICENSE file (standards: licensing.md).
-[ -f theories/StatsBook/LICENSE ] || report "theories/StatsBook/LICENSE is missing"
-
-# Every upstream license notice referenced from headers exists.
-for n in UniMath Coq-HoTT StatProofBook CC-BY-SA-4.0 FormalML; do
-    ls docs/sources/licenses/"$n".* >/dev/null 2>&1 || report "docs/sources/licenses/$n.* is missing"
-done
-
-# Layer rule: nothing imports Quince.Experiments (standards: imports-and-layers.md).
-if grep -lE '^From Quince\.Experiments' "${VFILES[@]}" 2>/dev/null; then
-    report "a file imports from Quince.Experiments; Experiments is a leaf layer"
-fi
+# Per-file checks, all in one pass of scripts/check_files.awk (since
+# 2026-10-20; the shell loops it replaced started a process per file and
+# per line). It prints its findings in this order, with these rules:
+# - line 1 opens a (** ... *) docstring (standards: file-layout.md);
+# - over MAX_LINES lines is a warning only (file-layout.md);
+# - every Defined. says why it stays transparent, in a comment on its
+#   line (proofs.md, since 2026-10-20);
+# - no Admitted without a 'TODO: stuck' marker (proofs.md);
+# - no pre-Quince locations in headers or imports (stale provenance);
+# - Stdlib imports only from STDLIB_ALLOWED;
+# - Axiom only in AXIOM_FILES;
+# - no trailing whitespace;
+# - the header (to the first line with "*)") has a License: line from
+#   LICENSE_ALLOWED (licensing.md); an Apache-2.0 header names an
+#   existing notice in docs/sources/licenses/ and has a Changes: line;
+# - every file of the share-alike theories/StatsBook/ says CC BY-SA 4.0.
+# Then, after the checks below on LICENSE files, the files that import
+# Quince.Experiments, and the layer-import findings.
 
 # Layer rule: every layer may import HoTT, Hierarchy and its own directory;
 # LAYER_IMPORTS lists the other Quince directories each one may import.
@@ -122,26 +63,41 @@ declare -A LAYER_IMPORTS=(
     [MDP]="Combinatorics Reals Analysis LinearAlgebra Topology Measure Probability Optimization"
     [Tensor]="Combinatorics Reals Analysis Algebra LinearAlgebra"
 )
-# A layer that may import Analysis may also import Numbers/Linarith, and
-# no other file of Numbers (imports-and-layers.md, since 2026-10-18).
-for f in "${VFILES[@]}"; do
-    own=$(sed -E 's|^theories/([A-Za-z]+)/.*|\1|' <<<"$f")
-    [ -n "${LAYER_IMPORTS[$own]+set}" ] || continue
-    while IFS= read -r line; do
-        dir=$(sed -E 's/^From Quince\.([A-Za-z]+).*/\1/' <<<"$line")
-        if [ "$dir" = Numbers ] && [ "$own" != Numbers ] &&
-            { [ "$own" = Analysis ] || [[ " ${LAYER_IMPORTS[$own]} " == *" Analysis "* ]]; } &&
-            ! [[ " ${LAYER_IMPORTS[$own]} " == *" Numbers "* ]]; then
-            mods=$(sed -E 's/^From Quince\.Numbers Require (Import |Export )?//; s/\.$//' <<<"$line")
-            [ "$mods" = Linarith ] ||
-                report "$f (layer $own) imports Quince.Numbers modules other than Linarith"
-            continue
-        fi
-        [ "$dir" = "$own" ] || [ "$dir" = Hierarchy ] ||
-            [[ " ${LAYER_IMPORTS[$own]} " == *" $dir "* ]] ||
-            report "$f (layer $own) imports from Quince.$dir"
-    done < <(grep -E '^From Quince\.' "$f" || true)
+command -v gawk >/dev/null || { echo "standards: gawk is required" >&2; exit 1; }
+file_out=$(MAX_LINES="$MAX_LINES" AXIOM_FILES="${AXIOM_FILES[*]}" \
+    LICENSE_ALLOWED="$LICENSE_ALLOWED" STDLIB_ALLOWED="$STDLIB_ALLOWED" \
+    LAYER_IMPORTS="$(for k in "${!LAYER_IMPORTS[@]}"; do printf '%s=%s;' "$k" "${LAYER_IMPORTS[$k]}"; done)" \
+    gawk -f scripts/check_files.awk "${VFILES[@]}")
+# Findings of one phase of check_files.awk (1, 2 or 3), as the loops did.
+file_findings() {
+    local tag a b experiments=0
+    while IFS=$'\037' read -r tag a b; do
+        case "$tag" in
+            R1|R3) [ "${tag#?}" = "$1" ] && report "$a" ;;
+            W1) [ "$1" = 1 ] && warn "$a" ;;
+            N1) [ "$1" = 1 ] && { { [ -n "$a" ] && [ -f "$a" ]; } || report "$b"; } ;;
+            X2) [ "$1" = 2 ] && { echo "$a"; experiments=1; } ;;
+        esac
+    done <<< "$file_out"
+    if [ "$experiments" = 1 ]; then
+        report "a file imports from Quince.Experiments; Experiments is a leaf layer"
+    fi
+    return 0
+}
+file_findings 1
+
+# Share-alike directories carry their own LICENSE file (standards: licensing.md).
+[ -f theories/StatsBook/LICENSE ] || report "theories/StatsBook/LICENSE is missing"
+
+# Every upstream license notice referenced from headers exists.
+for n in UniMath Coq-HoTT StatProofBook CC-BY-SA-4.0 FormalML; do
+    ls docs/sources/licenses/"$n".* >/dev/null 2>&1 || report "docs/sources/licenses/$n.* is missing"
 done
+
+# Layer rule: nothing imports Quince.Experiments (standards:
+# imports-and-layers.md), and the layer imports of LAYER_IMPORTS above.
+file_findings 2
+file_findings 3
 
 # Kernel line (standards: kernel.md): a Quince file imports only kernel
 # modules of Coq-HoTT. The imports are read as dune resolved them, from
