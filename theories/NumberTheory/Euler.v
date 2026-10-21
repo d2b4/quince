@@ -18,7 +18,7 @@
     Layer: NumberTheory.
     Dependencies: IntDivides, IntBezout, PrimeDivides, IntMod, IntModUnits,
     IntModFinite, Totient; Algebra QuotientGroup, IdealGenerated,
-    QuotientRing, Divisibility, CRingTactic, FiniteAbelianPower, RingUnits;
+    QuotientRing, Divisibility, CRingTactic, FiniteAbelianPower, RingUnits, RingHom;
     Numbers Int; Hierarchy Operations, Notations, Monoid, Ring, Power;
     HoTT Basics, Types, Spaces.Nat, Spaces.Int, Spaces.Finite.
 
@@ -29,7 +29,7 @@ From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Nat.Division Spaces
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring Power.
 From Quince.Numbers Require Import Int.
 From Quince.Algebra Require Import QuotientGroup IdealGenerated QuotientRing Divisibility
-  CRingTactic FiniteAbelianPower RingUnits.
+  CRingTactic FiniteAbelianPower RingUnits RingHom.
 From Quince.NumberTheory Require Import IntDivides IntBezout PrimeDivides IntMod IntModUnits
   IntModFinite Totient.
 
@@ -38,7 +38,7 @@ Local Open Scope hierarchy_scope.
 (** * 1. Powers of classes *)
 
 Lemma zmod_class_npow (n x : Int) (k : nat) : zmod_class n (npow x k) = npow (zmod_class n x) k.
-Proof. induction k as [| k IH]; [reflexivity | exact (ap (mult (zmod_class n x)) IH)]. Qed.
+Proof. exact (ringhom_npow (zmod_class n) x k). Qed.
 
 (** * 2. Euler's theorem *)
 

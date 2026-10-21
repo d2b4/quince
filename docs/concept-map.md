@@ -537,17 +537,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 Found by the second section 10 review (2026-10-21).
 
-- **S10-5. Powers under a map that preserves products and one are
-  proved once per map.** `NumberTheory/Euler`'s `zmod_class_npow` and
-  `Algebra/RingUnits`' `ring_units_npow_pr1` are the same induction,
-  for the class map `Int -> zmod n` and for the projection from the
-  group of units; `Hierarchy/Power` has no lemma for a map `f` with
-  `f (x * y) = f x * f y` and `f 1 = 1`. Fixing it gains the general
-  statement for every later homomorphism (polynomial evaluation, the
-  reals' embeddings, ring maps of section 9). Builds on it: `Euler`'s
-  `euler` and `fermat_little`, `RingUnits`' group of units. Fix: state
-  `npow` under such a map in `Hierarchy/Power` (with an `IsRingHom`
-  corollary in `Algebra/RingHom`), and derive both lemmas from it.
 - **S10-6. Wilson's pairing argument is a decidable-field theorem
   proved at `zmod p` only.** `NumberTheory/Wilson`'s `zmod_pairs_rest`
   and the body of `wilson_zmod` use only that `zmod p` is a decidable

@@ -145,7 +145,7 @@ Notes:
 45. (the kernel's `Quotient` of an inductive one-step reduction instead of a truncated coequalizer; the inverse of a word by recursion)
 46. (the extension to words as the free-monoid fold; the free group on any type; generation, functoriality and `IsFreeGroup` left out)
 47. (the quotient of the free group by the normal closure of the relators, not a coequalizer of groups; finite presentations left out)
-48. (a class over the operation classes rather than a record of bundled rings; isomorphisms as equivalences with the class)
+48. (a class over the operation classes rather than a record of bundled rings; isomorphisms as equivalences with the class; `ringhom_npow` is original, from `Hierarchy/Power`'s `npow_map`)
 49. (ideals as predicates with instances; preimages and the commutative case added; products, quotients of ideals and annihilators left out)
 50. (over the quotient group with operation-class instances; the kernel of the projection under Univalence and the commutative case added)
 51. (operation-class instances on the product type over the biproduct of the additive groups; the commutative case and uniqueness of the pairing added)

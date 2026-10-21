@@ -167,7 +167,7 @@ Notes:
 5. (`list_concat` on the kernel's lists, its `app` and `list_map` laws, the sum of a flattened list under a monoid; `for_all_app`, once for `Numbers/FourierMotzkin` and `MDP/Pmf`)
 6. (two laws of the kernel's `list_map2` with truncating defaults: a second-argument map is a `list_map`, a post-composed function factors out)
 7. (the inductive `Permutation` relation on the kernel's lists and the invariance of length, membership, maps, concatenation, reversal and commutative folds; proofs structural so they compute; statement list of Rocq Stdlib `Lists.Permutation`, nothing copied)
-8. (`npow` under `Mult`, `One` and its laws under the monoid, semiring and ordered-ring classes; shapes from Mathlib `Monoid.npow` and its `pow_*` lemmas)
+8. (`npow` under `Mult`, `One`, preserved by any map preserving products and one, and its laws under the monoid, semiring and ordered-ring classes; shapes from Mathlib `Monoid.npow` and its `pow_*` lemmas)
 9. (the binomial theorem under `IsSemiRing` and a commutative multiplication, by Pascal's rule, which the kernel's `nat_choose` satisfies by computation; the row sum of Pascal's triangle; shape of Mathlib `add_pow`)
 10. (the kernel's `finadd` is `sum_fin`; cardinalities of decidable subsets of `Fin n` as sums of indicators; shapes from Mathlib `Fintype.card_sigma`, `Finset.card_eq_sum_ones`)
 11. (sums, products and sigmas of `Fin` types as `Fin` of the sum, product and `sum_fin`, by induction from the kernel's rearrangements; the statements are UniMath's `weqfromcoprodofstn`, `weqfromprodofstn`, `weqstnsum1`)

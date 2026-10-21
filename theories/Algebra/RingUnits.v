@@ -84,7 +84,7 @@ Section RingUnit.
 
   Lemma ring_units_npow_pr1 (a : ring_units) (k : nat)
     : (@npow ring_units units_mult units_one a k).1 = npow a.1 k.
-  Proof. induction k as [| k IH]; [reflexivity | exact (ap (mult a.1) IH)]. Qed.
+  Proof. exact (npow_map pr1 (fun _ _ => idpath) idpath a k). Qed.
 
 End RingUnit.
 

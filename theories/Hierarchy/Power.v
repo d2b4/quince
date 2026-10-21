@@ -1,5 +1,6 @@
 (** Natural-number powers in a type with a multiplication and a one:
     [npow x n] is x multiplied n times, by recursion on the exponent.
+    A map preserving products and one preserves powers.
     The laws: zero and successor exponents, the unit, addition and
     multiplication of exponents under a monoid; the power of a product
     under a commutative monoid; [0 ^ (S n) = 0] under a semiring;
@@ -36,6 +37,13 @@ Fixpoint npow {A : Type} `{Mult A, One A} (x : A) (n : nat) : A :=
   | O => 1
   | S n => x * npow x n
   end.
+
+(** A map that preserves products and one preserves powers; no law of
+    either side is needed. *)
+Lemma npow_map {A B : Type} `{Mult A, One A} `{Mult B, One B} (f : A -> B)
+  (hm : forall x y : A, f (x * y) = f x * f y) (h1 : f 1 = 1) (x : A) (n : nat)
+  : f (npow x n) = npow (f x) n.
+Proof. induction n as [| n IH]; [exact h1 | exact (hm x _ @ ap (mult (f x)) IH)]. Qed.
 
 (** * 2. Laws under a monoid *)
 
@@ -149,3 +157,10 @@ Example npow_bool_true : @npow Bool mult_bool_and' one_bool true 3 = true := idp
 Example npow_bool_false : @npow Bool mult_bool_and' one_bool false 2 = false := idpath.
 
 Example npow_bool_zero : @npow Bool mult_bool_and' one_bool false 0 = true := idpath.
+
+(** De Morgan: negation takes conjunction and [true] to disjunction and
+    [false], so it takes powers under [andb] to powers under [orb]. *)
+Example npow_map_negb (x : Bool) (n : nat)
+  : negb (@npow Bool mult_bool_and' one_bool x n) = @npow Bool orb false (negb x) n
+  := @npow_map Bool Bool mult_bool_and' one_bool orb false negb
+       (fun a b => match a with true => idpath | false => idpath end) idpath x n.

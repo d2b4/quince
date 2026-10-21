@@ -63,11 +63,7 @@ Lemma pow_mult_distrib (x y : R) (n : nat) : pow (x * y) n = pow x n * pow y n.
 Proof. exact (@npow_mult_distrib R _ _ iscommutativemonoid_mult_iscommutativering x y n). Qed.
 
 Lemma pow_abs (x : R) (n : nat) : Rabs (pow x n) = pow (Rabs x) n.
-Proof.
-  induction n as [| n IH].
-  - exact Rabs_R1.
-  - exact (Rabs_mult x (pow x n) @ ap (mult (Rabs x)) IH).
-Qed.
+Proof. exact (npow_map Rabs Rabs_mult Rabs_R1 x n). Qed.
 
 Lemma pow_incr (x y : R) (n : nat) : 0 ≤ x -> x ≤ y -> pow x n ≤ pow y n.
 Proof.
