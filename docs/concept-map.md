@@ -514,4 +514,71 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None is open.
+Found by the second section 6 review (2026-10-20).
+
+- **S6-10. Four measure lemmas are proved twice, or as a special case
+  of another.** `Measure/SectionMeasure`'s `measurable_partial_sums`
+  and `Probability/LebesgueExpectation`'s real `measurable_sum_range`
+  state that real partial sums of measurable maps are measurable, by
+  the same induction; `Probability/MartingaleConvergence`'s
+  `lintegral_of_integral` is `Measure/DominatedConvergence`'s
+  `lintegral_integral`; `Measure/LpSums`' `of_real_mono` is
+  `Measure/LebesgueHalfLine`'s `of_real_le` with an extra hypothesis
+  `0 ≤ y`; `Probability/EtemadiBounds`' `integrable_sq_bounded` is
+  `Probability/IndependentSimple`'s `integrable_bounded_product g g B
+  B`. Fixing it leaves one copy of each. Builds on it: about fifty
+  references in twenty files, most of them `of_real_le` and
+  `of_real_mono`. Fix: the real partial-sums law proved once in
+  `Measure/` (not in `MeasurableReal`, over the line guideline);
+  `of_real_le` beside `of_real_fin` in `Measure/ExtendedSeries`; the
+  copies deleted and callers cite the survivors.
+- **S6-11. `islp_rind` is proved twice.**
+  `Probability/SquareMartingale`'s `islp_rind` (an indicator is in `L²`
+  for a probability measure) is `Measure/CondExpSets`' `islp_rind` (for
+  any finite measure) at `fun U => of_real_ne_infty (P U)`, as
+  `Probability/CondExpIndependent` already calls it; the copy re-proves
+  it by excluded middle. `scripts/duplicate_names.txt` allows the pair.
+  Builds on it: twelve references in three files. Fix: the finite-measure
+  form moved below `CondExpSets`, to a file without `HasTrChoice 0 nat`
+  in its context (its ingredients `integrable_rind`, `rind_square` and
+  `islp_two_of_square` need none), so `SquareMartingale` gains no
+  hypothesis; the copy and its allowlist line deleted; `Print
+  Assumptions` of `SquareMartingale`'s theorems unchanged.
+- **S6-12. `IsRandomVariable` restates `IsMeasurableMap`.**
+  `Probability/RandomVariable`'s class has the one field
+  `IsMeasurableMap f`; only that file and one context of
+  `Probability/LebesgueExpectation` use it, and the rest of
+  `Probability/` takes `IsMeasurableMap` directly. Its
+  `measurable_event_le` re-proves `Measure/MeasurableReal`'s
+  `measurable_real_le` and is unused; its `israndomvariable_const`
+  re-proves `measurable_real_const` by excluded middle and is unused
+  (`RandomVariable` predates `MeasurableReal`). Fixing it leaves one
+  notion of a measurable real map. Builds on it: seven references in
+  two files. Fix: `law`'s instance and the two contexts over
+  `IsMeasurableMap`; the class, its instance and `measurable_event_le`
+  deleted.
+- **S6-13. The positive and negative parts of a real map are defined
+  twice.** `Probability/Etemadi` defines `pos_part y` as
+  `y * rind (level_gt idmap 0) y` and `neg_part y` as `pos_part (- y)`;
+  `Measure/CondExpOrder` defines `neg_part f x` as `Rmax (- f x) 0`.
+  `scripts/duplicate_names.txt` allows `neg_part` and `neg_part_at`
+  as one notion defined twice. Builds on it: about forty-four
+  references in two files. Fix: one definition, by `Rmax`, in
+  `Reals/MinMax` or `Measure/`, with the pointwise laws `Etemadi`
+  needs (`y = pos_part y - neg_part y`, both nonnegative, the indicator
+  form where it is used); both files cite it, and the allowlist lines
+  go.
+- **S6-14. Section 6's rows misstate their files and hypotheses.** The
+  first two rows count "27 files" and "60 files" of `StatsBook/`, counts
+  from the map's first version: `StatsBook/` has 109 files, of which 55
+  are named in no row (fourteen probability files such as the `Prob*`
+  family, `BayesRule`, `BonfIneq`, `BoolIneq`, `IndSelf`, and 41
+  others); the Bernoulli row omits `BernVarrange`. "Martingales (a)"
+  says "under `ExcludedMiddle`" but `Probability/Martingale`'s third
+  section takes `HasTrChoice 0 nat`, and "Concentration (b1)" names no
+  hypothesis though `Probability/Azuma` takes `Univalence`,
+  `ExcludedMiddle` and `HasTrChoice 0 nat`. Fixing it makes the rows
+  plan from. Builds on it: nothing in `theories/`. Fix: the counts
+  corrected against `git ls-files theories/StatsBook` with each row
+  saying where its files are listed, `BernVarrange` named, the two
+  hypotheses added.

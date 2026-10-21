@@ -16,7 +16,7 @@ below_le different predicates of different files (Analysis/GeometricIndices, Mea
 bin_mean the StatsBook track, stated over its own primitives as StatProofBook states them, beside the measure-theoretic statements of Probability/, MDP/ and LinearAlgebra/
 bound a bound of an ordinal family (OrderTheory) and of a set of reals (Reals/Completeness)
 box_close a decision on rational boxes (Numbers/CutsBoxDecide) and a predicate of joint continuity (Analysis/ParamContinuity)
-chebyshev Probability/Markov states them for random variables on a finite probability space, Probability/MarkovIntegral for integrable maps on a measure space; StatsBook's variance is a formula in moments. Candidate for the next section 6 review
+chebyshev Probability/Markov states them for random variables on a finite probability space, Probability/MarkovIntegral for integrable maps on a measure space; StatsBook's variance is a formula in moments. Kept apart: the finite ones assume nothing, and deriving them from the measure-theoretic ones would add Univalence and ExcludedMiddle (section 6 review, 2026-10-20).
 complement a complement of an element of a finite type (Combinatorics), of a lattice element (Hierarchy/Complement) and of a subset (Hierarchy/Subsets)
 cond_prob the StatsBook track, stated over its own primitives as StatProofBook states them, beside the measure-theoretic statements of Probability/, MDP/ and LinearAlgebra/
 cut_le the order on Dedekind cuts (Numbers) and a truncation step (Probability/EtemadiBounds)
@@ -45,27 +45,27 @@ grad_sq squared gradient norms of different functions (Analysis/Gradient, MDP/So
 gram_bool examples at different types (LinearAlgebra, Statistics)
 Graph a combinatorial graph (Combinatorics) and the shape of a diagram (Categories)
 increment_bound steps of unrelated proofs (Analysis, Measure, MDP)
-independent_sym symmetry of independence of events on a finite probability space (Probability/Conditional) and in the measure-theoretic one (Probability/Independence). Candidate for the next section 6 review
+independent_sym symmetry of independence of events on a finite probability space (Probability/Conditional) and in the measure-theoretic one (Probability/Independence). Kept apart: the finite ones assume nothing, and deriving them from the measure-theoretic ones would add Univalence and ExcludedMiddle (section 6 review, 2026-10-20).
 index the index of a subgroup (Algebra/LeftCoset) and an index sequence (Analysis/GeometricIndices)
 indicator a nat-valued count (Combinatorics), an ennreal-valued simple function (Measure) and a random variable on a finite space (Probability/Expectation)
 integral_zero the integral of zero for the Lebesgue integral (Measure/Integrable) and for a finite space (Probability/FiniteLebesgue)
 is_upper_bound an upper bound of a family in an order (Hierarchy/CompleteLattice) and of a predicate on R (Reals/Completeness)
-islp_rind an indicator is square integrable for a finite measure (Measure/CondExpSets) and for a probability measure (Probability/SquareMartingale), the second a special case of the first. Candidate for the next section 6 review
+islp_rind an indicator is square integrable for a finite measure (Measure/CondExpSets) and for a probability measure (Probability/SquareMartingale), the second a special case of the first. Known defect S6-11
 ismeasure_sub a measure restricted to a sub-σ-algebra, as a definition (Measure/Measure) and as an instance (Measure/SubSigma)
 iter_succ the update rules of two different iterations (MDP/BanditMonotone, SoftmaxScores)
 kernel the kernel of a group map (Algebra) and the solutions of a linear system (LinearAlgebra)
 kl_nonneg the StatsBook track, stated over its own primitives as StatProofBook states them, beside the measure-theoretic statements of Probability/, MDP/ and LinearAlgebra/
 lim_unique uniqueness of a categorical limit (Categories) and of a metric limit (Topology)
 lt_plus_pos a linarith test over any ordered field (Numbers/LinarithTests) and a lemma at R (MDP/SoftmaxScores)
-markov Probability/Markov states them for random variables on a finite probability space, Probability/MarkovIntegral for integrable maps on a measure space; StatsBook's variance is a formula in moments. Candidate for the next section 6 review
+markov Probability/Markov states them for random variables on a finite probability space, Probability/MarkovIntegral for integrable maps on a measure space; StatsBook's variance is a formula in moments. Kept apart: the finite ones assume nothing, and deriving them from the measure-theoretic ones would add Univalence and ExcludedMiddle (section 6 review, 2026-10-20).
 measurable_diff the difference of measurable sets (Measure/SigmaAlgebra) and of two process values (Probability/Azuma)
 measurable_exceptional the exceptional sets of two different strong laws (Probability/EtemadiNonneg, StrongLaw), with their examples and null-set theorems
 measurable_increment the increments of two different processes (Probability/Azuma, StoppedProcess)
 measurable_sum_range partial sums of ennreal-valued maps (Measure/WithDensity) and of real-valued maps (Probability/LebesgueExpectation)
 meet_swap an inclusion (Measure/Dynkin) and an equality (Probability/Independence) of meets of subsets
 mse the StatsBook track, stated over its own primitives as StatProofBook states them, beside the measure-theoretic statements of Probability/, MDP/ and LinearAlgebra/
-neg_part the negative part of a real map, defined by Rmax (Measure/CondExpOrder) and by an indicator (Probability/Etemadi): one notion defined twice. Candidate for the next section 13 review
-neg_part_at the negative part of a real map, defined by Rmax (Measure/CondExpOrder) and by an indicator (Probability/Etemadi): one notion defined twice. Candidate for the next section 13 review
+neg_part the negative part of a real map, defined by Rmax (Measure/CondExpOrder) and by an indicator (Probability/Etemadi): one notion defined twice. Known defect S6-13
+neg_part_at the negative part of a real map, defined by Rmax (Measure/CondExpOrder) and by an indicator (Probability/Etemadi): one notion defined twice. Known defect S6-13
 null_join a join of null sets for an ennreal-valued measure (Measure/AlmostEverywhere) and for a real-valued probability (Probability/NullEvents)
 open_interval an interval as a measurable set (Measure) and as an open set of an order topology (Topology)
 partial a partial derivative (Analysis) and a partial sum (Probability/StrongLawBounds)
@@ -87,5 +87,5 @@ td_converges convergence of linear TD (MDP/LinearTDConverge) and of tabular TD (
 third_iso_map the isomorphism theorems for groups (Algebra/*Isomorphism) and for universal algebras (Algebra/UA*Iso)
 third_iso_map_class the isomorphism theorems for groups (Algebra/*Isomorphism) and for universal algebras (Algebra/UA*Iso)
 third_isomorphism the isomorphism theorems for groups (Algebra/*Isomorphism) and for universal algebras (Algebra/UA*Iso)
-variance Probability/Markov states them for random variables on a finite probability space, Probability/MarkovIntegral for integrable maps on a measure space; StatsBook's variance is a formula in moments. Candidate for the next section 6 review
+variance Probability/Markov states them for random variables on a finite probability space, Probability/MarkovIntegral for integrable maps on a measure space; StatsBook's variance is a formula in moments. Kept apart: the finite ones assume nothing, and deriving them from the measure-theoretic ones would add Univalence and ExcludedMiddle (section 6 review, 2026-10-20).
 word words of a free group (Algebra/FreeGroupWords) and of generated subgroups (Algebra/SubgroupGenerated)

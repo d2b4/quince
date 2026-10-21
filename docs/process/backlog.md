@@ -161,14 +161,6 @@ maintain status columns.
   restating it for the summed weight of the optimal actions, as Mei et
   al. remark for bandits (arXiv 2005.06392v3, page 5), would drop the
   uniqueness hypothesis.
-- 2026-10-20: The duplicate-name check's exception list
-  (`scripts/duplicate_names.txt`) marks six pairs as candidates for a
-  review, since each may be one notion stated twice: `neg_part`
-  (`Measure/CondExpOrder`, `Probability/Etemadi`), `islp_rind`
-  (`Measure/CondExpSets`, `Probability/SquareMartingale`),
-  `independent_sym` and `markov`, `chebyshev`, `variance` (finite-space
-  files of `Probability/` beside the measure-theoretic ones). The next
-  review of sections 6 and 13 reads them.
 - 2026-10-20: the rocq MCP server's `rocq_start` and `rocq_query` on
   `Tensor/ExteriorLift` (and so presumably on any file over the tensor
   and exterior algebras) ran its proof server past its 4 GB cap and
