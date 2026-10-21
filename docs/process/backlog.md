@@ -216,3 +216,10 @@ maintain status columns.
   10.4.2 and section 10.4, from memory; no copy was at hand. Check the
   definition number and the remark on split type-categories against the
   book, and correct the two headers and the ledger notes.
+- 2026-10-21: instance search finds `IsCommutativeRing R` for the reals
+  only when the file imports Hierarchy `Field`, `OrderedRing` and
+  `OrderedField` (`Reals/Axioms` names it `R_cring` but declares no
+  instance); without them a statement over `Algebra/` ring structures at
+  `R`, such as `eval (pclass p)`, fails with unresolved `Plus R` and the
+  other operations. `Analysis/PolyFun` imports them; an exported instance
+  in `Reals/Axioms` would remove the need.

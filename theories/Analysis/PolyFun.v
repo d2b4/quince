@@ -5,7 +5,11 @@
     sums and composition, and every polynomial function is continuous.
     Written over the functions themselves, not over a ring of formal
     polynomials, as the Weierstrass and Stone-Weierstrass theorems need;
-    `Algebra/PolyEval` evaluates formal polynomials.
+    the two agree: the evaluation of a formal polynomial of
+    [Algebra/PolyEval] is a polynomial function (merely, for a
+    polynomial not given by its coefficient list), and every polynomial
+    function is the evaluation of the polynomial its derivation builds,
+    so the evaluation of a coefficient list is continuous.
 
     Original.
 
@@ -13,16 +17,22 @@
     1. The class of polynomial functions
     2. Closure properties
     3. Continuity
+    4. Formal polynomials
 
     Layer: Analysis.
-    Dependencies: Continuity; Reals Axioms, Ring, Pow, Sum; Hierarchy
-    Operations, Notations; HoTT Basics, Types.
+    Dependencies: Continuity; Reals Axioms, Ring, Pow, Sum; Algebra
+    RingHom, Polynomial, PolyRing, PolyEval; Hierarchy Operations,
+    Notations, Monoid, Ring, Field, OrderedRing, OrderedField (which
+    make [R] a commutative ring to instance search); HoTT Basics, Types, Truncations, Spaces.List,
+    Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations.
+From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Colimits.Quotient.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field OrderedRing
+  OrderedField.
 From Quince.Reals Require Import Axioms Ring Pow Sum.
+From Quince.Algebra Require Import RingHom Polynomial PolyRing PolyEval.
 From Quince.Analysis Require Import Continuity.
 
 Local Open Scope hierarchy_scope.
@@ -99,3 +109,46 @@ Proof.
   - exact (continuity_pt_plus _ _ x IH1 IH2).
   - exact (continuity_pt_mult _ _ x IH1 IH2).
 Qed.
+
+(** * 4. Formal polynomials *)
+
+(** [IsPolyFun] is not a proposition, so the evaluation of a polynomial
+    is shown to be a polynomial function on the class of each
+    coefficient list, by Horner's rule, and merely for any polynomial. *)
+
+Lemma polyfun_eval_class (p : list R) : IsPolyFun (eval (pclass p)).
+Proof.
+  induction p as [| a p IH].
+  - exact (polyfun_const 0).
+  - exact (polyfun_plus _ _ (polyfun_const a) (polyfun_mult _ _ polyfun_id IH)).
+Qed.
+
+Lemma polyfun_eval (P : poly (R := R)) : merely (IsPolyFun (eval P)).
+Proof. revert P. srapply Quotient_ind_hprop. intros p. exact (tr (polyfun_eval_class p)). Qed.
+
+(** The polynomial a derivation builds: sums and products of functions
+    become those of polynomials. *)
+
+Fixpoint poly_of_polyfun {f : R -> R} (hf : IsPolyFun f) : poly (R := R) :=
+  match hf with
+  | polyfun_const c => const c
+  | polyfun_id => var
+  | polyfun_plus _ _ hf hg => poly_of_polyfun hf + poly_of_polyfun hg
+  | polyfun_mult _ _ hf hg => poly_of_polyfun hf * poly_of_polyfun hg
+  end.
+
+Example poly_of_polyfun_square_plus_one
+  : poly_of_polyfun polyfun_square_plus_one = var * var + const 1 := idpath.
+
+Theorem eval_poly_of_polyfun {f : R -> R} (hf : IsPolyFun f) (x : R)
+  : eval (poly_of_polyfun hf) x = f x.
+Proof.
+  induction hf as [c | | g1 g2 h1 IH1 h2 IH2 | g1 g2 h1 IH1 h2 IH2].
+  - exact (peval_const idmap x c).
+  - exact (peval_var idmap x).
+  - exact (ringhom_plus (peval idmap x) _ _ @ ap011 plus IH1 IH2).
+  - exact (ringhom_mult (peval idmap x) _ _ @ ap011 mult IH1 IH2).
+Qed.
+
+Corollary eval_class_continuous (p : list R) (x : R) : continuity_pt (eval (pclass p)) x.
+Proof. exact (polyfun_continuous _ (polyfun_eval_class p) x). Qed.
