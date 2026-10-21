@@ -165,6 +165,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/FreeSCwF.v` | original over `SimplyTyped` [126] |
 | `theories/TypeTheory/SimplyTypedTuples.v` | original over `FreeSCwF` and `CwFTransport` [127] |
 | `theories/TypeTheory/FreeSCwFInitial.v` | original over `CwFMorphism` and `SimplyTypedTuples` [128] |
+| `theories/TypeTheory/SimpleTypes.v` | original [129] |
+| `theories/TypeTheory/SimpleLambda.v` | original over `SimpleTypes` and `FreeSCwF` [130] |
+| `theories/TypeTheory/SimpleLambdaSubst.v` | original over `SimpleLambda` [131] |
 
 Notes:
 
@@ -296,3 +299,6 @@ Notes:
 126. (the same, the second construction in the proof of Proposition 4, page 18: contexts lists of base types, substitutions tuples of typed variables, var(i)[(a_1, ..., a_n)] = a_i; lists grow at the head; 2026-10-21)
 127. (the same, section 4.1, pages 17-18, with the tuples and projections of section 3.1, pages 11-12, at closed types interpreting the base types; 2026-10-21)
 128. (the same, Proposition 4, page 18: the strict morphism from the free one preserving the interpretation, and uniqueness on types, contexts, terms and substitutions along paths of contexts; the target need not be simply typed; 2026-10-21)
+129. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Proposition 7, page 27: the types over a set B with A ⇒ B; a set by HoTT's `ishset_hrel_subpaths` on the codes of paths, after the HoTT Book, section 2.12 and Theorem 7.2.2; 2026-10-21)
+130. (the same, Construction 2 of Proposition 7, page 28: the terms var, λ, ap over lists of types, variables `FreeSCwF.fvar`; renaming with the law shapes of `Binding`; 2026-10-21)
+131. (the same, page 28: substitution with λ(b)[γ] = λ(b[⟨γ ∘ p, q⟩]) and ap(c, a)[γ] = ap(c[γ], a[γ]), and b[⟨id, a⟩]; the law shapes of `Substitution`; 2026-10-21)
