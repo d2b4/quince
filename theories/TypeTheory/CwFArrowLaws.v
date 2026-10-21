@@ -4,7 +4,9 @@
     substitution, [s · ⟨id, a⟩ = ⟨id, a[s]⟩ · s⁺], and
     [⟨id, q⟩ · p⁺ = id]. Hence application is stable under substitution,
     [ap(c, a)[s] = ap(c[s], a[s])], the inverse of abstraction is
-    [λ⁻¹(c) = ap(c[p], q)], and η holds: [λ(ap(c[p], q)) = c].
+    [λ⁻¹(c) = ap(c[p], q)], and η holds: [λ(ap(c[p], q)) = c]. Last,
+    terms of closed types carried along paths of contexts and of closed
+    types commute with application.
 
     Original, following Castellan, Clairambault and Dybjer, "Categories
     with families: unityped, simply typed, dependently typed", arXiv
@@ -17,6 +19,7 @@
     1. Closed weakening and instantiation
     2. Application stable under substitution
     3. The inverse of abstraction and η
+    4. Terms of closed types along paths
 
     Layer: TypeTheory.
     Dependencies: CwF, SimplyTyped, CwFWeaken, CwFTransport,
@@ -131,6 +134,32 @@ Section Laws.
   Proof.
     exact (ap (arr_lam P) (arr_unlam_app c)^ @ @eisretr _ _ _ (arr_lam_equiv M P Γ A A') c).
   Qed.
+
+  (** * 4. Terms of closed types along paths *)
+
+  (** A term of a closed type carried along a path of contexts and one
+      of closed types. *)
+  Definition ctm_move {Z Z' : C} (e : Z = Z') {X Y : Ty1} (h : X = Y) (x : Tm (Z; cty Z X))
+    : Tm (Z'; cty Z' Y)
+    := transport (fun W => Tm (Z'; cty Z' W)) h (transport (fun V => Tm (V; cty V X)) e x).
+
+  Example ctm_move_idpath {Z : C} {X : Ty1} (x : Tm (Z; cty Z X)) : ctm_move idpath idpath x = x
+    := idpath.
+
+  Lemma ctm_move_ctot {Z Z' : C} (e : Z = Z') {X Y : Ty1} (h : X = Y) (x : Tm (Z; cty Z X))
+    : ctot (ctm_move e h x) = transport TT e (ctot x).
+  Proof. destruct e, h. reflexivity. Qed.
+
+  Lemma ctm_move_pp {Z Z' : C} (e : Z = Z') {X Y W : Ty1} (h : X = Y) (h' : Y = W)
+    (x : Tm (Z; cty Z X))
+    : ctm_move e h' (transport (fun V => Tm (Z; cty Z V)) h x) = ctm_move e (h @ h') x.
+  Proof. destruct e, h, h'. reflexivity. Qed.
+
+  Lemma ctm_move_app {Z Z' : C} (e : Z = Z') {X X' Y Y' : Ty1} (h : X = Y) (h' : X' = Y')
+    (c : Tm (Z; cty Z (arr_ty P X X'))) (a : Tm (Z; cty Z X))
+    : ctm_move e h' (arr_app P c a)
+      = arr_app P (ctm_move e (ap011 (arr_ty P) h h') c) (ctm_move e h a).
+  Proof. destruct e, h, h'. reflexivity. Qed.
 
 End Laws.
 

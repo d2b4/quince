@@ -17,7 +17,7 @@
     strict cwf-morphism preserving ⇒-structure, [F(A ⇒ B) = F A ⇒ F B]
     and [F(ap(c, a)) = ap(F c, F a)], and commuting with the
     interpretation of the base types; its uniqueness, which makes the
-    syntax initial, is not proved here.
+    syntax initial, is [LambdaCwFInitial].
 
     Contents:
     1. The interpretation of classes
