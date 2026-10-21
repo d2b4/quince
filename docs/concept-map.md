@@ -503,7 +503,49 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 ## Known defects, in the order the process takes them
 
-None is open. The last, `S3-3` of the second section 3 review, was
-fixed on 2026-10-20. IDs are stable
-([reviewing.md](process/reviewing.md)).
+IDs are stable ([reviewing.md](process/reviewing.md)).
+
+Found by the second section 4 review (2026-10-20).
+
+- **S4-4. The sum of a constant over `Fin n` is proved five times.**
+  `Probability/FiniteSpace`'s `sum_fin_const` and `Topology/Hilbert`'s
+  `sum_fin_const_R` are the same statement over `R` (`INR n * c`);
+  `Combinatorics/Counting`'s `sum_fin_const_nat` (over `nat`),
+  `Algebra/IntPower`'s `sum_fin_const` (a group, the integer power) and
+  `Algebra/FiniteAbelianPower`'s `sum_fin_const_npow` (an abelian
+  group, `npow`) are carrier-specific cases. `Combinatorics/FiniteSum`
+  and `FiniteSumRing` state no constant law, though
+  `Hierarchy/RangeSum` has `sum_range_const` for semirings. Fixing it
+  gives every later finite-sum file one lemma to cite. Builds on it:
+  three call sites (`FiniteAbelianPower`, `FiniteSpace`'s uniform
+  space, `Hilbert`). Fix: one monoid law (`npow` of the constant) in
+  `Combinatorics/ListSum` or `FiniteSum`, and one ring law
+  (`of_nat n * c`, with `fsum_const` over `fcard`) in `FiniteSumRing`;
+  the five become instances or are deleted.
+- **S4-5. `Probability/FiniteSpace` restates two ring laws reversed.**
+  Its `sum_fin_scal` and `fsum_scal` are `FiniteSumRing`'s
+  `sum_fin_mult_l` and `fsum_mult_l` read right to left, left as
+  wrappers when the ring laws moved to `FiniteSumRing` (`ba7a27e`).
+  Fixing it leaves one name per law. Builds on it: six call sites in
+  `MDP/FiniteSelect`, `MDP/LinearTDMean`, `MDP/LinearTDSample` and
+  `Probability/Expectation`. Fix: the callers cite the general lemmas
+  (with `^` or `<-`) and the wrappers are deleted.
+- **S4-6. Left commutativity of a commutative monoid is proved four
+  times.** `Combinatorics/Binomial`'s local `mult_left_comm` and
+  `plus_left_comm` and `Algebra/CRingTactic`'s `cplus_swap` and
+  `cmult_swap` all prove `x * (y * z) = y * (x * z)`, each for one
+  operation; `Hierarchy/Monoid` has no such lemma. Fixing it gives the
+  hierarchy one statement every later commutative calculation can
+  cite. Builds on it: five uses in those two files. Fix: one
+  `commonoid_left_comm` in `Hierarchy/Monoid`, the four become its
+  instances, and other files' inline copies found by a search on the
+  shape are replaced.
+- **S4-7. Eight of section 4's 26 files are named in no row.**
+  `EquivRelClosure`, `FinInjective`, `FinSumPermute`, `ListConcat`,
+  `ListMap2`, `ListNoDup`, `ListSumMap` and `PermutationCons` appear in
+  no Sources cell, against this map's rule that a cell names the files
+  its node landed in (the class of `S3-3`). Fixing it lets planning and
+  reviews find a subject's files from the map. Builds on it: nothing
+  in `theories/`; every later section 4 review. Fix: name each file in
+  the row of its node, within the 500-character limit.
 
