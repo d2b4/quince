@@ -12,7 +12,8 @@
 
     Contents:
     1. Sums in a module
-    2. The last vector and the others
+    2. The last vector and the others: [fjoin], over any type of
+       entries
     3. The expansion
     4. Examples
 
@@ -60,11 +61,14 @@ Section Expand.
     rewrite !(fsum_enum n e). exact (sum_fin_scalar n _ y).
   Qed.
 
-  (** * 2. The last vector and the others *)
+End Expand.
 
-  Context {m : nat}.
+(** * 2. The last vector and the others *)
 
-  Local Notation V := (fvec (R := R) m).
+(** [fjoin w x] extends [k] entries by one more; any type of entries. *)
+Section Join.
+
+  Context `{Funext} {V : Type}.
 
   Definition fjoin {k : nat} (w : Fin k -> V) (x : V) : Fin k.+1 -> V
     := equiv_fun_succ k V (w, x).
@@ -96,6 +100,15 @@ Section Expand.
     - exact (fupdate_other (fun _ => V) (fjoin w x) (inl i : Fin k.+1) fin_last y (inl_ne_inr _ _))^.
   Qed.
 
+End Join.
+
+Section LastVector.
+
+  Context `{Funext} {R : Type} `{IsCommutativeRing R}
+    {N : Type} `{Plus N, Zero N, Neg N, Scalar R N} `{!IsLeftModule R N} {m : nat}.
+
+  Local Notation V := (fvec (R := R) m).
+
   Context {k : nat} (f : (Fin k.+1 -> V) -> N) `{!IsMultilinear (R := R) (M := fun _ => V) f}.
 
   Global Instance ismodulehom_fjoin_last (w : Fin k -> V)
@@ -120,7 +133,7 @@ Section Expand.
       exact (multilinear_scalar (fjoin w x) (inl i) r y).
   Qed.
 
-End Expand.
+End LastVector.
 
 Section Expansion.
 
