@@ -541,4 +541,28 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None is open.
+Found by the second section 11 review (2026-10-21).
+
+- **S11-5. Right translation by a permutation is defined twice.**
+  `LinearAlgebra/Determinant`'s `equiv_perm_op_r` (right composition
+  with an involution, by `equiv_involution`) and `DetMult`'s
+  `equiv_perm_mult_r` (with any permutation) are the same equivalence
+  of `perm (Fin n)`; the first is the second at involutions. Both are
+  right translation in `Algebra/SymmetricGroup`'s `symmetric_group`,
+  which has none. Builds on it: `det_swap_rows`, `det_repeated_row`,
+  `det_permute_rows`. Fix: define right translation once in
+  `Algebra/SymmetricGroup` for any `X`, and use it in both files.
+- **S11-6. Facts about the sign are proved in `LinearAlgebra/`.**
+  `PermSum`'s `sign_id` (the identity is even), the parity of the
+  inverse inside `sign_ring_inv` (`sign (perm_inv s) = sign s`), and
+  `Determinant`'s `sign_swap_r` (`sign (s ∘ swap a b) = negb (sign
+  s)`) are statements about `Algebra/Sign`'s `sign` alone, which has
+  `sign_compose` and `sign_swap` but none of these; `Tensor/Alternating`
+  reaches `sign_id` through `PermSum`. Fix: state the three in
+  `Algebra/Sign` and derive the ring-valued forms from them.
+- **S11-7. A finite-sum lemma over ordered rings is proved in
+  `EuclideanNorm`.** `sum_fin_nonneg_zero` (a sum of non-negative terms
+  that is zero has every term zero) is proved over an ordered field in
+  `LinearAlgebra/EuclideanNorm`, beside `Combinatorics/FiniteSumRing`'s
+  `sum_fin_nonneg` over any ordered ring, which it extends. Fix: move it
+  to `FiniteSumRing` over ordered rings, with the `fsum` form.
