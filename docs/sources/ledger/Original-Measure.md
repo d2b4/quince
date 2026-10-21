@@ -4,78 +4,78 @@ Rows for the original files (no upstream proof) under `theories/Measure/`.
 Their history is in `Original.md`; the conventions are in
 `docs/sources/ledger.md`.
 
-| Quince file | Lines | Note |
-| --- | --- | --- |
-| `theories/Measure/SigmaAlgebra.v` | 173 | original over `Hierarchy/Subsets` [1] |
-| `theories/Measure/SigmaGenerated.v` | 84 | original over `Measure/SigmaAlgebra` [2] |
-| `theories/Measure/MeasurableMap.v` | 94 | original over `Measure/SigmaGenerated` [3] |
-| `theories/Measure/Borel.v` | 99 | original over `Measure/MeasurableMap` and section 12's `Topology/Space`, `Compact`, `CompactInterval` [4] |
-| `theories/Measure/FiniteMeasure.v` | 134 | original over `Measure/SigmaAlgebra` and section 5's `Sequences`, `LimitAlgebra` [5] |
-| `theories/Measure/MeasureMonotone.v` | 128 | original over `Measure/Measure` and `ExtendedIncreasing` [6] |
-| `theories/Measure/MeasureContinuity.v` | 87 | original over `Measure/MeasureMonotone` and `MeasureLimits` [7] |
-| `theories/Measure/Pushforward.v` | 67 | original over `Measure/MeasurableMap` and `FiniteMeasure` [8] |
-| `theories/Measure/IntervalLength.v` | 160 | original over section 2's axiomatic reals and the kernel's lists [9] |
-| `theories/Measure/OuterMeasure.v` | 196 | original over `Measure/IntervalLength` and `Reals/Completeness` [10] |
-| `theories/Measure/LebesgueInterval.v` | 145 | original over `Measure/OuterMeasure` and section 12's `CompactInterval` [11] |
-| `theories/Measure/ExtendedReal.v` | 205 | original over the kernel's sum type [12] |
-| `theories/Measure/ExtendedSup.v` | 184 | original over `Measure/ExtendedReal` and `OuterMeasure` [13] |
-| `theories/Measure/ExtendedSeries.v` | 242 | original over `Measure/ExtendedSup` and section 1's `RangeSum` [14] |
-| `theories/Measure/Measure.v` | 153 | original over `Measure/ExtendedSeries` and `FiniteMeasure` [15] |
-| `theories/Measure/MeasureLimits.v` | 111 | original over `Measure/Measure` and `DisjointDifferences` [16] |
-| `theories/Measure/Caratheodory.v` | 161 | original over `Measure/ExtendedSeries` [17] |
-| `theories/Measure/CaratheodoryMeasure.v` | 173 | original over `Measure/Caratheodory`, `MeasureLimits` and `MeasureContinuity` [18] |
-| `theories/Measure/LebesgueOuter.v` | 181 | original over `Measure/Caratheodory`, `ExtendedSeries`, `ExtendedSup` and `Hierarchy/DiagonalSum` [19] |
-| `theories/Measure/LebesgueHalfLine.v` | 206 | original over `Measure/LebesgueOuter` and section 2's `MinMax` [20] |
-| `theories/Measure/RealGrid.v` | 143 | original over `Hierarchy/DiagonalSum`, `Reals/Archimedean` and `Topology/RealMetric` [21] |
-| `theories/Measure/LebesgueBorel.v` | 150 | original over `Measure/LebesgueHalfLine`, `RealGrid`, `CaratheodoryMeasure` and `Borel` [22] |
-| `theories/Measure/RealDense.v` | 72 | original over `Measure/RealGrid` [23] |
-| `theories/Measure/MeasurableReal.v` | 255 | original over `Measure/Borel`, `MeasurableMap`, `RealGrid`, `RealDense` and section 5's `Continuity` [24] |
-| `theories/Measure/MeasurableSelect.v` | 94 | original over `Measure/MeasurableReal` and section 5's `FiniteArgmax` [25] |
-| `theories/Measure/MeasurableExtended.v` | 107 | original over `Measure/SigmaGenerated`, `MeasurableMap` and `ExtendedSup` [26] |
-| `theories/Measure/SimpleFunction.v` | 239 | original over `Measure/MeasurableExtended`, `MeasurableReal` and `RealDense` [27] |
-| `theories/Measure/SimpleApproximation.v` | 86 | original over `Measure/SimpleFunction`, `RealDense` and `ExtendedSeries` [28] |
-| `theories/Measure/ExtendedSupSet.v` | 124 | original over `Measure/ExtendedSup` and `Reals/Completeness` [29] |
-| `theories/Measure/ExtendedScaling.v` | 121 | original over `Measure/ExtendedSup` [30] |
-| `theories/Measure/SimpleIntegral.v` | 246 | original over `Measure/Measure` and `ExtendedSeries` [31] |
-| `theories/Measure/SimpleRep.v` | 242 | original over `Measure/SimpleIntegral`, `SimpleApproximation` and `RealDense` [32] |
-| `theories/Measure/SimpleStandard.v` | 142 | original over `Measure/SimpleRep` and `SimpleFunction` [33] |
-| `theories/Measure/Integral.v` | 204 | original over `Measure/SimpleRep`, `ExtendedSupSet`, `ExtendedScaling` and `MeasureLimits` [34] |
-| `theories/Measure/IntegralAdditive.v` | 157 | original over `Measure/Integral`, `SimpleStandard` and `SimpleApproximation` [35] |
-| `theories/Measure/IntegralScaling.v` | 156 | original over `Measure/IntegralAdditive` and `SimpleRep` [36] |
-| `theories/Measure/Integrable.v` | 194 | original over `Measure/IntegralScaling` [37] |
-| `theories/Measure/IntegralLinear.v` | 177 | original over `Measure/Integrable` [38] |
-| `theories/Measure/ExtendedLimits.v` | 109 | original over `Measure/ExtendedScaling` and section 5's `Sequences` [39] |
-| `theories/Measure/DominatedConvergence.v` | 191 | original over `Measure/IntegralLinear`, `ExtendedLimits` and Fatou's lemma in `IntegralAdditive` [40] |
-| `theories/Measure/IndicatorReal.v` | 157 | original over `Measure/Integrable` and `SimpleIntegral` [41] |
-| `theories/Measure/LebesgueIntervals.v` | 111 | original over `Measure/LebesgueBorel` and `IndicatorReal` [42] |
-| `theories/Measure/LebesgueRiemann.v` | 227 | original over `Measure/LebesgueIntervals` and section 5's `DarbouxSums`, `Integral`, `ExtremeValue` [43] |
-| `theories/Measure/LebesgueContinuous.v` | 66 | original over `Measure/LebesgueRiemann` and section 5's `ExtremeValue`, `IntegralContinuous` [44] |
-| `theories/Measure/ChangeOfVariables.v` | 163 | original over `Measure/IntegralAdditive`, `Integrable` and `Pushforward` [45] |
-| `theories/Measure/ExtendedToReal.v` | 111 | original over `Measure/ExtendedLimits`, `IndicatorReal` and `IntegralScaling` [46] |
-| `theories/Measure/WithDensity.v` | 235 | original over `Measure/ExtendedToReal`, `IntegralAdditive` and `IntegralScaling` [47] |
-| `theories/Measure/Holder.v` | 150 | original over `Measure/LpIntegrable` and `Analysis/Young` [48] |
-| `theories/Measure/AlmostEverywhere.v` | 161 | original over `Measure/Integral`, `SimpleRep` and `SimpleIntegral` [49] |
-| `theories/Measure/IntegralAE.v` | 213 | original over `Measure/AlmostEverywhere` and `LpIntegrable` [50] |
-| `theories/Measure/HolderLinf.v` | 107 | original over `Measure/EssentialSup`, `LinfIntegrable` and `AlmostEverywhere` [51] |
-| `theories/Measure/AELimit.v` | 168 | original over `Measure/AlmostEverywhere`, `IntegralAE` and `MeasurableReal` [52] |
-| `theories/Measure/SigmaTree.v` | 142 | original over `Measure/Dynkin` and HoTT's W-types [53] |
-| `theories/Measure/ProductSigma.v` | 174 | original over `Measure/SigmaGenerated` and `PiLambda` [54] |
-| `theories/Measure/SequenceSigma.v` | 80 | original over `Measure/ProductSigma` and `SigmaGenerated` [55] |
-| `theories/Measure/SectionMeasure.v` | 188 | original over `Measure/ProductSigma` and `Dynkin` [56] |
-| `theories/Measure/ProductMeasure.v` | 125 | original over `Measure/SectionMeasure`, `ExtendedToReal` and `WithDensity` [57] |
-| `theories/Measure/ProductUnique.v` | 138 | original over `Measure/ProductMeasure`, `MeasureUnique` and `ChangeOfVariables` [58] |
-| `theories/Measure/SigmaFinite.v` | 158 | original over `Measure/MeasureLimits` and `ExtendedScaling` [59] |
-| `theories/Measure/ProductSigmaFinite.v` | 89 | original over `Measure/ProductMeasure` and `SigmaFinite` [60] |
-| `theories/Measure/ProductSigmaUnique.v` | 123 | original over `Measure/ProductUnique` and `ProductSigmaFinite` [61] |
-| `theories/Measure/IteratedIntegral.v` | 230 | original over `Measure/Integral`, `IntegralAdditive` and `IntegralScaling` [62] |
-| `theories/Measure/Tonelli.v` | 98 | original over `Measure/IteratedIntegral`, `ProductSigmaFinite` and `ProductSigmaUnique` [63] |
-| `theories/Measure/IntegrableFinite.v` | 122 | original over `Measure/IntegralAE`, `AELimit` and `Integrable` [64] |
-| `theories/Measure/IteratedIntegrable.v` | 114 | original over `Measure/IteratedIntegral` and `IntegrableFinite` [65] |
-| `theories/Measure/Fubini.v` | 103 | original over `Measure/IteratedIntegrable` and `Tonelli` [66] |
-| `theories/Measure/CondExpPosL2.v` | 80 | original over `Measure/CondExpSets` and `CondExpPosExists` [67] |
-| `theories/Measure/CondExpRealFactor.v` | 130 | original over `Measure/CondExpPosFactor` [68] |
-| `theories/Measure/DisjointDifferences.v` | 86 | original over `Measure/FiniteMeasure` [69] |
-| `theories/Measure/ExtendedIncreasing.v` | 95 | original over `Measure/ExtendedSeries` and section 5's `MonotoneConvergence` [70] |
+| Quince file | Note |
+| --- | --- |
+| `theories/Measure/SigmaAlgebra.v` | original over `Hierarchy/Subsets` [1] |
+| `theories/Measure/SigmaGenerated.v` | original over `Measure/SigmaAlgebra` [2] |
+| `theories/Measure/MeasurableMap.v` | original over `Measure/SigmaGenerated` [3] |
+| `theories/Measure/Borel.v` | original over `Measure/MeasurableMap` and section 12's `Topology/Space`, `Compact`, `CompactInterval` [4] |
+| `theories/Measure/FiniteMeasure.v` | original over `Measure/SigmaAlgebra` and section 5's `Sequences`, `LimitAlgebra` [5] |
+| `theories/Measure/MeasureMonotone.v` | original over `Measure/Measure` and `ExtendedIncreasing` [6] |
+| `theories/Measure/MeasureContinuity.v` | original over `Measure/MeasureMonotone` and `MeasureLimits` [7] |
+| `theories/Measure/Pushforward.v` | original over `Measure/MeasurableMap` and `FiniteMeasure` [8] |
+| `theories/Measure/IntervalLength.v` | original over section 2's axiomatic reals and the kernel's lists [9] |
+| `theories/Measure/OuterMeasure.v` | original over `Measure/IntervalLength` and `Reals/Completeness` [10] |
+| `theories/Measure/LebesgueInterval.v` | original over `Measure/OuterMeasure` and section 12's `CompactInterval` [11] |
+| `theories/Measure/ExtendedReal.v` | original over the kernel's sum type [12] |
+| `theories/Measure/ExtendedSup.v` | original over `Measure/ExtendedReal` and `OuterMeasure` [13] |
+| `theories/Measure/ExtendedSeries.v` | original over `Measure/ExtendedSup` and section 1's `RangeSum` [14] |
+| `theories/Measure/Measure.v` | original over `Measure/ExtendedSeries` and `FiniteMeasure` [15] |
+| `theories/Measure/MeasureLimits.v` | original over `Measure/Measure` and `DisjointDifferences` [16] |
+| `theories/Measure/Caratheodory.v` | original over `Measure/ExtendedSeries` [17] |
+| `theories/Measure/CaratheodoryMeasure.v` | original over `Measure/Caratheodory`, `MeasureLimits` and `MeasureContinuity` [18] |
+| `theories/Measure/LebesgueOuter.v` | original over `Measure/Caratheodory`, `ExtendedSeries`, `ExtendedSup` and `Hierarchy/DiagonalSum` [19] |
+| `theories/Measure/LebesgueHalfLine.v` | original over `Measure/LebesgueOuter` and section 2's `MinMax` [20] |
+| `theories/Measure/RealGrid.v` | original over `Hierarchy/DiagonalSum`, `Reals/Archimedean` and `Topology/RealMetric` [21] |
+| `theories/Measure/LebesgueBorel.v` | original over `Measure/LebesgueHalfLine`, `RealGrid`, `CaratheodoryMeasure` and `Borel` [22] |
+| `theories/Measure/RealDense.v` | original over `Measure/RealGrid` [23] |
+| `theories/Measure/MeasurableReal.v` | original over `Measure/Borel`, `MeasurableMap`, `RealGrid`, `RealDense` and section 5's `Continuity` [24] |
+| `theories/Measure/MeasurableSelect.v` | original over `Measure/MeasurableReal` and section 5's `FiniteArgmax` [25] |
+| `theories/Measure/MeasurableExtended.v` | original over `Measure/SigmaGenerated`, `MeasurableMap` and `ExtendedSup` [26] |
+| `theories/Measure/SimpleFunction.v` | original over `Measure/MeasurableExtended`, `MeasurableReal` and `RealDense` [27] |
+| `theories/Measure/SimpleApproximation.v` | original over `Measure/SimpleFunction`, `RealDense` and `ExtendedSeries` [28] |
+| `theories/Measure/ExtendedSupSet.v` | original over `Measure/ExtendedSup` and `Reals/Completeness` [29] |
+| `theories/Measure/ExtendedScaling.v` | original over `Measure/ExtendedSup` [30] |
+| `theories/Measure/SimpleIntegral.v` | original over `Measure/Measure` and `ExtendedSeries` [31] |
+| `theories/Measure/SimpleRep.v` | original over `Measure/SimpleIntegral`, `SimpleApproximation` and `RealDense` [32] |
+| `theories/Measure/SimpleStandard.v` | original over `Measure/SimpleRep` and `SimpleFunction` [33] |
+| `theories/Measure/Integral.v` | original over `Measure/SimpleRep`, `ExtendedSupSet`, `ExtendedScaling` and `MeasureLimits` [34] |
+| `theories/Measure/IntegralAdditive.v` | original over `Measure/Integral`, `SimpleStandard` and `SimpleApproximation` [35] |
+| `theories/Measure/IntegralScaling.v` | original over `Measure/IntegralAdditive` and `SimpleRep` [36] |
+| `theories/Measure/Integrable.v` | original over `Measure/IntegralScaling` [37] |
+| `theories/Measure/IntegralLinear.v` | original over `Measure/Integrable` [38] |
+| `theories/Measure/ExtendedLimits.v` | original over `Measure/ExtendedScaling` and section 5's `Sequences` [39] |
+| `theories/Measure/DominatedConvergence.v` | original over `Measure/IntegralLinear`, `ExtendedLimits` and Fatou's lemma in `IntegralAdditive` [40] |
+| `theories/Measure/IndicatorReal.v` | original over `Measure/Integrable` and `SimpleIntegral` [41] |
+| `theories/Measure/LebesgueIntervals.v` | original over `Measure/LebesgueBorel` and `IndicatorReal` [42] |
+| `theories/Measure/LebesgueRiemann.v` | original over `Measure/LebesgueIntervals` and section 5's `DarbouxSums`, `Integral`, `ExtremeValue` [43] |
+| `theories/Measure/LebesgueContinuous.v` | original over `Measure/LebesgueRiemann` and section 5's `ExtremeValue`, `IntegralContinuous` [44] |
+| `theories/Measure/ChangeOfVariables.v` | original over `Measure/IntegralAdditive`, `Integrable` and `Pushforward` [45] |
+| `theories/Measure/ExtendedToReal.v` | original over `Measure/ExtendedLimits`, `IndicatorReal` and `IntegralScaling` [46] |
+| `theories/Measure/WithDensity.v` | original over `Measure/ExtendedToReal`, `IntegralAdditive` and `IntegralScaling` [47] |
+| `theories/Measure/Holder.v` | original over `Measure/LpIntegrable` and `Analysis/Young` [48] |
+| `theories/Measure/AlmostEverywhere.v` | original over `Measure/Integral`, `SimpleRep` and `SimpleIntegral` [49] |
+| `theories/Measure/IntegralAE.v` | original over `Measure/AlmostEverywhere` and `LpIntegrable` [50] |
+| `theories/Measure/HolderLinf.v` | original over `Measure/EssentialSup`, `LinfIntegrable` and `AlmostEverywhere` [51] |
+| `theories/Measure/AELimit.v` | original over `Measure/AlmostEverywhere`, `IntegralAE` and `MeasurableReal` [52] |
+| `theories/Measure/SigmaTree.v` | original over `Measure/Dynkin` and HoTT's W-types [53] |
+| `theories/Measure/ProductSigma.v` | original over `Measure/SigmaGenerated` and `PiLambda` [54] |
+| `theories/Measure/SequenceSigma.v` | original over `Measure/ProductSigma` and `SigmaGenerated` [55] |
+| `theories/Measure/SectionMeasure.v` | original over `Measure/ProductSigma` and `Dynkin` [56] |
+| `theories/Measure/ProductMeasure.v` | original over `Measure/SectionMeasure`, `ExtendedToReal` and `WithDensity` [57] |
+| `theories/Measure/ProductUnique.v` | original over `Measure/ProductMeasure`, `MeasureUnique` and `ChangeOfVariables` [58] |
+| `theories/Measure/SigmaFinite.v` | original over `Measure/MeasureLimits` and `ExtendedScaling` [59] |
+| `theories/Measure/ProductSigmaFinite.v` | original over `Measure/ProductMeasure` and `SigmaFinite` [60] |
+| `theories/Measure/ProductSigmaUnique.v` | original over `Measure/ProductUnique` and `ProductSigmaFinite` [61] |
+| `theories/Measure/IteratedIntegral.v` | original over `Measure/Integral`, `IntegralAdditive` and `IntegralScaling` [62] |
+| `theories/Measure/Tonelli.v` | original over `Measure/IteratedIntegral`, `ProductSigmaFinite` and `ProductSigmaUnique` [63] |
+| `theories/Measure/IntegrableFinite.v` | original over `Measure/IntegralAE`, `AELimit` and `Integrable` [64] |
+| `theories/Measure/IteratedIntegrable.v` | original over `Measure/IteratedIntegral` and `IntegrableFinite` [65] |
+| `theories/Measure/Fubini.v` | original over `Measure/IteratedIntegrable` and `Tonelli` [66] |
+| `theories/Measure/CondExpPosL2.v` | original over `Measure/CondExpSets` and `CondExpPosExists` [67] |
+| `theories/Measure/CondExpRealFactor.v` | original over `Measure/CondExpPosFactor` [68] |
+| `theories/Measure/DisjointDifferences.v` | original over `Measure/FiniteMeasure` [69] |
+| `theories/Measure/ExtendedIncreasing.v` | original over `Measure/ExtendedSeries` and section 5's `MonotoneConvergence` [70] |
 
 Notes:
 

@@ -48,11 +48,11 @@ For one file from an already-selected source.
    list (`docs/standards/naming.md`).
 
 7. **Record the metrics** in the ledger row, in the file under
-   `docs/sources/ledger/` that the index `docs/sources/ledger.md` names: upstream line count, Quince
-   line count, and one of `mechanical` (import and tactic renames
+   `docs/sources/ledger/` that the index `docs/sources/ledger.md` names: the upstream line count and one of `mechanical` (import and tactic renames
    only), `adapted` (new helper lemmas, same proof shape), or
-   `reproved` (different proof). These numbers show how much
-   adaptation each source needed.
+   `reproved` (different proof). These show how much adaptation
+   each source needed. A row records no Quince line count: since
+   2026-10-20 it is left out, because every refactor made it stale.
 
 8. **Run `make verify`**, then the review checklist, then commit the
    `.v` file, the ledger row, and the concept

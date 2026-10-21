@@ -145,12 +145,6 @@ maintain status columns.
   the gaps, `min {K √(5T), 5K² log T + 1}`; the logarithmic half needs
   a harmonic-sum bound by `ln`. The hierarchy's numerals stop at 4, so
   its statement writes 5 as `4 + 1`.
-- 2026-10-20: Ledger line counts drift whenever a refactor touches many
-  files: on 2026-10-20 55 rows in ten ledger files were stale, most
-  from the `IsSemiRing R` and list-sum refactors. A check in
-  `scripts/check_standards.sh` comparing each row's Quince lines with
-  `wc -l` of its files (summed for a row naming several) would catch it
-  at `make verify`.
 - 2026-10-20: Policy gradient (b2c2c) (`MDP/SoftmaxRuleWeight`) bounds
   the optimal action's weight below only when it is the one listed
   action attaining the optimal value, as Mei et al.'s lemma 9 assumes.
@@ -168,8 +162,3 @@ maintain status columns.
   `markov`, `chebyshev`, `variance` (finite-space files of
   `Probability/` beside the measure-theoretic ones). The next review of
   sections 5, 6 and 13 reads them.
-- 2026-10-20: Owner request (Dan), process change 4 of 4: ledger rows
-  drop the Quince line count, keeping the upstream line count and the
-  port kind; remove it from `GOAL.md` step (2), from
-  `docs/process/porting-workflow.md` and from every ledger row, and
-  remove the line above on line-count drift when this lands.

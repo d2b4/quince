@@ -1,8 +1,9 @@
 # Source ledger
 
 Where every file in `theories/` came from. One file per source under
-`docs/sources/ledger/`; one row per file. Line counts are `wc -l` on the day the row was added,
-2026-10-16 for the first rows. Port kind:
+`docs/sources/ledger/`; one row per file. Upstream line counts are `wc -l` of the upstream module at the
+row's pinned commit; rows record no Quince line count (dropped on
+2026-10-20, at Dan Blick's request, since every refactor made it stale). Port kind:
 `mechanical` (imports and tactic names changed only), `adapted` (same
 proof shape with new helper lemmas), `reproved` (different proof),
 `original` (no upstream proof). The port kind describes the proof, not

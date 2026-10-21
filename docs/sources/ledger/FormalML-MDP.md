@@ -4,67 +4,67 @@ Rows for the files under `theories/MDP/` ported from FormalML. The
 source's URL, licence, exclusions and pinned commit are in
 `FormalML.md`.
 
-| FormalML module | Quince file | Upstream lines | Quince lines | Port kind |
-| --- | --- | --- | --- | --- |
-| CertRL/pmf_monad [1] | `theories/MDP/Pmf.v` | 909 | 189 | reproved [2] |
-| CertRL/pmf_monad [3] | `theories/MDP/PmfFunctor.v` | 909 | 180 | reproved [4] |
-| CertRL/pmf_monad [5] | `theories/MDP/PmfExpectation.v` | 909 | 240 | reproved [6] |
-| CertRL/pmf_monad [7] | `theories/MDP/PmfSeries.v` | 909 | 103 | reproved [8] |
-| CertRL/pmf_monad [9] | `theories/MDP/PmfVariance.v` | 909 | 133 | reproved [10] |
-| CertRL/pmf_prob (`pmf_PMF_fun`, `pmf_infinite_sum_finite`, `pmf_PMF`, lines 1-347 read) | `theories/MDP/PmfFinite.v` | 664 | 109 | reproved [11] |
-| CertRL/pmf_prob [12] | `theories/MDP/PmfMeasure.v` | 664 | 118 | reproved [13] |
-| CertRL/mdp [14] | `theories/MDP/Mdp.v` | 1737 | 198 | reproved [15] |
-| CertRL/mdp [16] | `theories/MDP/BellmanPolicy.v` | 1737 | 138 | reproved [17] |
-| CertRL/mdp [18] | `theories/MDP/BellmanOptimal.v` | 1737 | 138 | reproved [19] |
-| CertRL/mdp [20] | `theories/MDP/OptimalPolicy.v` | 1737 | 171 | reproved [21] |
-| CertRL/mdp [22] | `theories/MDP/PolicyImprovement.v` | 1737 | 113 | reproved [23] |
-| CertRL/qvalues [24] | `theories/MDP/QValues.v` | 905 | 211 | reproved [25] |
-| CertRL/finite_time [26] | `theories/MDP/FiniteHorizon.v` | 406 | 170 | reproved [27] |
-| CertRL/finite_time [28] | `theories/MDP/BackwardInduction.v` | 406 | 180 | reproved [29] |
-| QLearn/Dvoretzky [30] | `theories/MDP/DvoretzkyL2.v` | 4167 | 163 | reproved [31] |
-| QLearn/Dvoretzky (`IsFiniteExpectation_mult_sign`, `DS_Dvor_ash_6_2_1`, `Dvoretzky_DS`, lines 1616-1904 read) | `theories/MDP/DvoretzkyAS.v` | 4167 | 211 | reproved [32] |
-| QLearn/Dvoretzky [33] | `theories/MDP/DvoretzkyExtended.v` | 4167 | 223 | reproved [34] |
-| QLearn/Dvoretzky [35] | `theories/MDP/DvoretzkySimple.v` | 4167 | 236 | reproved [36] |
-| QLearn/Dvoretzky (`Dvoretzky_converge_W_alpha_beta_isf_seq_sum`, lines 3500-3750 read) | `theories/MDP/DvoretzkyAlphaBeta.v` | 4167 | 189 | reproved [37] |
-| QLearn/Dvoretzky [38] | `theories/MDP/DvoretzkyAlphaBetaBounds.v` | 4167 | 182 | reproved [39] |
-| QLearn/Tsitsiklis (`lemma1_bounded_alpha_beta`, `lemma1_bounded_alpha_beta_uniform`, lines 1-161 read) | `theories/MDP/TsitsiklisLemma1.v` | 11973 | 141 | reproved [40] |
-| QLearn/Tsitsiklis (`lemma1_alpha_beta`, `lemma1_alpha_beta_uniform`, `lemma1_alpha_beta_alt`, lines 162-983 read) | `theories/MDP/TsitsiklisTruncation.v` | 11973 | 250 | reproved [41] |
-| QLearn/Tsitsiklis (`lemma1_alpha_beta_shift`, lines 984-1108 read) | `theories/MDP/TsitsiklisShift.v` | 11973 | 139 | reproved [42] |
-| QLearn/Tsitsiklis [43] | `theories/MDP/TsitsiklisLemma2.v` | 11973 | 176 | reproved [44] |
-| QLearn/Tsitsiklis [45] | `theories/MDP/TsitsiklisSandwich.v` | 11973 | 231 | reproved [46] |
-| QLearn/Tsitsiklis (`lemma3_pre0`, `lemma3_pre1`, `lemma3_pre1_beta`, lines 2604-2824 read) | `theories/MDP/TsitsiklisStarts.v` | 11973 | 113 | reproved [47] |
-| QLearn/Tsitsiklis [48] | `theories/MDP/TsitsiklisLemma3.v` | 11973 | 203 | reproved [49] |
-| QLearn/Tsitsiklis (the sequences `M` and `G` and the assertions on them inside `Tsitsiklis1`, lines 3239-3560 read) | `theories/MDP/TsitsiklisScale.v` | 11973 | 214 | reproved [50] |
-| QLearn/Tsitsiklis [51] | `theories/MDP/TsitsiklisConstants.v` | 11973 | 158 | reproved [52] |
-| QLearn/Tsitsiklis [53] | `theories/MDP/TsitsiklisNoise.v` | 11973 | 103 | reproved [54] |
-| utils/RealVectorHilbert [55] | `theories/MDP/TsitsiklisNorm.v` | 11973 | 119 | reproved [56] |
-| QLearn/Tsitsiklis [57] | `theories/MDP/TsitsiklisRuns.v` | 11973 | 181 | reproved [58] |
-| QLearn/Tsitsiklis (`Tsitsiklis1`, lines 3239-4217 read) | `theories/MDP/TsitsiklisTheorem1.v` | 11973 | 220 | reproved [59] |
-| QLearn/Tsitsiklis (`Tsitsiklis1_Jaakkola_beta`, `Tsitsiklis1_Jaakkola_beta_uniform`, lines 4218-6254 read) | `theories/MDP/TsitsiklisBeta.v` | 11973 | 182 | reproved [60] |
-| QLearn/Tsitsiklis [61] | `theories/MDP/TsitsiklisContract.v` | 11973 | 172 | reproved [62] |
-| QLearn/Tsitsiklis (`Tsitsiklis3_beta_pos`, `Tsitsiklis3_beta_pos_Jaakkola_alpha_beta`, lines 6255-7463 read) | `theories/MDP/TsitsiklisTheorem3.v` | 11973 | 188 | reproved [63] |
-| QLearn/Tsitsiklis (the bound `BB` and its bound by `D0'` inside `Tsitsiklis3_beta_pos`, lines 6440-6545 read) | `theories/MDP/TsitsiklisMomentBound.v` | 11973 | 116 | reproved [64] |
-| QLearn/Tsitsiklis [65] | `theories/MDP/TsitsiklisTheorem3Any.v` | 11973 | 196 | reproved [66] |
-| QLearn/Tsitsiklis [67] | `theories/MDP/TsitsiklisCombined.v` | 11973 | 200 | reproved [68] |
-| QLearn/Tsitsiklis [69] | `theories/MDP/TsitsiklisEventually.v` | 11973 | 207 | reproved [70] |
-| QLearn/jaakkola_vector [71] | `theories/MDP/JaakkolaClip.v` | 7583 | 165 | reproved [72] |
-| QLearn/jaakkola_vector [73] | `theories/MDP/JaakkolaLemma2.v` | 7583 | 141 | reproved [74] |
-| QLearn/jaakkola_vector [75] | `theories/MDP/JaakkolaCompare.v` | 7583 | 121 | reproved [76] |
-| QLearn/jaakkola_vector [77] | `theories/MDP/JaakkolaTailProb.v` | 7583 | 194 | reproved [78] |
-| QLearn/jaakkola_vector (`lemma3_almost`, lines 1832-2235 read) | `theories/MDP/JaakkolaLemma3.v` | 7583 | 209 | reproved [79] |
-| QLearn/jaakkola_vector (`lemma3_full_almost`, lines 2364-2465 read; the counterexamples of lines 2519-2839 off the path) | `theories/MDP/JaakkolaLemma3Full.v` | 7583 | 115 | reproved (the update a definition with its homogeneity one lemma; the clipped run's measurability by `measurable_clip`) |
-| QLearn/jaakkola_vector [80] | `theories/MDP/JaakkolaSplit.v` | 7583 | 131 | reproved [81] |
-| QLearn/jaakkola_vector [82] | `theories/MDP/JaakkolaAbsorb.v` | 7583 | 211 | reproved [83] |
-| QLearn/jaakkola_vector [84] | `theories/MDP/JaakkolaBounded.v` | 7583 | 237 | reproved [85] |
-| QLearn/jaakkola_vector [86] | `theories/MDP/JaakkolaUnbounded.v` | 7583 | 147 | reproved [87] |
-| QLearn/jaakkola_vector [88] | `theories/MDP/JaakkolaEventually.v` | 7583 | 176 | reproved [89] |
-| QLearn/jaakkola_vector [90] | `theories/MDP/JaakkolaWeighted.v` | 7583 | 211 | reproved [91] |
-| QLearn/jaakkola_vector (`Jaakkola_alpha_unbounded_N`, `Jaakkola_alpha_unbounded_uniformly_N`, lines 5807-5921 read) | `theories/MDP/JaakkolaWeightedAlpha.v` | 7583 | 93 | reproved [92] |
-| QLearn/Tsitsiklis (`qlearn_Q`, `qlearn_Q_rv`, `qlearn_Qmin`, `rv_qmin1`, lines 9207-9300 and 9440-10010 read) | `theories/MDP/QLearnIterates.v` | 11973 | 192 | reproved [93] |
-| QLearn/jaakkola_vector (`qlearn_jaakkola`, the conditional expectation of the sampled target, lines 6861-7094 read) | `theories/MDP/QLearnNoise.v` | 7583 | 209 | reproved [94] |
-| QLearn/jaakkola_vector [95] | `theories/MDP/QLearnConverge.v` | 7583 | 247 | reproved [96] |
-| QLearn/jaakkola_vector (`qlearn_jaakkola`, the variance bound of the noise, lines 6606-7582 read) | `theories/MDP/QLearnMoment.v` | 7583 | 187 | reproved [97] |
-| QLearn/jaakkola_vector (`qlearn_jaakkola`, lines 6606-7582 read) | `theories/MDP/QLearnOptimal.v` | 7583 | 99 | reproved [98] |
+| FormalML module | Quince file | Upstream lines | Port kind |
+| --- | --- | --- | --- |
+| CertRL/pmf_monad [1] | `theories/MDP/Pmf.v` | 909 | reproved [2] |
+| CertRL/pmf_monad [3] | `theories/MDP/PmfFunctor.v` | 909 | reproved [4] |
+| CertRL/pmf_monad [5] | `theories/MDP/PmfExpectation.v` | 909 | reproved [6] |
+| CertRL/pmf_monad [7] | `theories/MDP/PmfSeries.v` | 909 | reproved [8] |
+| CertRL/pmf_monad [9] | `theories/MDP/PmfVariance.v` | 909 | reproved [10] |
+| CertRL/pmf_prob (`pmf_PMF_fun`, `pmf_infinite_sum_finite`, `pmf_PMF`, lines 1-347 read) | `theories/MDP/PmfFinite.v` | 664 | reproved [11] |
+| CertRL/pmf_prob [12] | `theories/MDP/PmfMeasure.v` | 664 | reproved [13] |
+| CertRL/mdp [14] | `theories/MDP/Mdp.v` | 1737 | reproved [15] |
+| CertRL/mdp [16] | `theories/MDP/BellmanPolicy.v` | 1737 | reproved [17] |
+| CertRL/mdp [18] | `theories/MDP/BellmanOptimal.v` | 1737 | reproved [19] |
+| CertRL/mdp [20] | `theories/MDP/OptimalPolicy.v` | 1737 | reproved [21] |
+| CertRL/mdp [22] | `theories/MDP/PolicyImprovement.v` | 1737 | reproved [23] |
+| CertRL/qvalues [24] | `theories/MDP/QValues.v` | 905 | reproved [25] |
+| CertRL/finite_time [26] | `theories/MDP/FiniteHorizon.v` | 406 | reproved [27] |
+| CertRL/finite_time [28] | `theories/MDP/BackwardInduction.v` | 406 | reproved [29] |
+| QLearn/Dvoretzky [30] | `theories/MDP/DvoretzkyL2.v` | 4167 | reproved [31] |
+| QLearn/Dvoretzky (`IsFiniteExpectation_mult_sign`, `DS_Dvor_ash_6_2_1`, `Dvoretzky_DS`, lines 1616-1904 read) | `theories/MDP/DvoretzkyAS.v` | 4167 | reproved [32] |
+| QLearn/Dvoretzky [33] | `theories/MDP/DvoretzkyExtended.v` | 4167 | reproved [34] |
+| QLearn/Dvoretzky [35] | `theories/MDP/DvoretzkySimple.v` | 4167 | reproved [36] |
+| QLearn/Dvoretzky (`Dvoretzky_converge_W_alpha_beta_isf_seq_sum`, lines 3500-3750 read) | `theories/MDP/DvoretzkyAlphaBeta.v` | 4167 | reproved [37] |
+| QLearn/Dvoretzky [38] | `theories/MDP/DvoretzkyAlphaBetaBounds.v` | 4167 | reproved [39] |
+| QLearn/Tsitsiklis (`lemma1_bounded_alpha_beta`, `lemma1_bounded_alpha_beta_uniform`, lines 1-161 read) | `theories/MDP/TsitsiklisLemma1.v` | 11973 | reproved [40] |
+| QLearn/Tsitsiklis (`lemma1_alpha_beta`, `lemma1_alpha_beta_uniform`, `lemma1_alpha_beta_alt`, lines 162-983 read) | `theories/MDP/TsitsiklisTruncation.v` | 11973 | reproved [41] |
+| QLearn/Tsitsiklis (`lemma1_alpha_beta_shift`, lines 984-1108 read) | `theories/MDP/TsitsiklisShift.v` | 11973 | reproved [42] |
+| QLearn/Tsitsiklis [43] | `theories/MDP/TsitsiklisLemma2.v` | 11973 | reproved [44] |
+| QLearn/Tsitsiklis [45] | `theories/MDP/TsitsiklisSandwich.v` | 11973 | reproved [46] |
+| QLearn/Tsitsiklis (`lemma3_pre0`, `lemma3_pre1`, `lemma3_pre1_beta`, lines 2604-2824 read) | `theories/MDP/TsitsiklisStarts.v` | 11973 | reproved [47] |
+| QLearn/Tsitsiklis [48] | `theories/MDP/TsitsiklisLemma3.v` | 11973 | reproved [49] |
+| QLearn/Tsitsiklis (the sequences `M` and `G` and the assertions on them inside `Tsitsiklis1`, lines 3239-3560 read) | `theories/MDP/TsitsiklisScale.v` | 11973 | reproved [50] |
+| QLearn/Tsitsiklis [51] | `theories/MDP/TsitsiklisConstants.v` | 11973 | reproved [52] |
+| QLearn/Tsitsiklis [53] | `theories/MDP/TsitsiklisNoise.v` | 11973 | reproved [54] |
+| utils/RealVectorHilbert [55] | `theories/MDP/TsitsiklisNorm.v` | 11973 | reproved [56] |
+| QLearn/Tsitsiklis [57] | `theories/MDP/TsitsiklisRuns.v` | 11973 | reproved [58] |
+| QLearn/Tsitsiklis (`Tsitsiklis1`, lines 3239-4217 read) | `theories/MDP/TsitsiklisTheorem1.v` | 11973 | reproved [59] |
+| QLearn/Tsitsiklis (`Tsitsiklis1_Jaakkola_beta`, `Tsitsiklis1_Jaakkola_beta_uniform`, lines 4218-6254 read) | `theories/MDP/TsitsiklisBeta.v` | 11973 | reproved [60] |
+| QLearn/Tsitsiklis [61] | `theories/MDP/TsitsiklisContract.v` | 11973 | reproved [62] |
+| QLearn/Tsitsiklis (`Tsitsiklis3_beta_pos`, `Tsitsiklis3_beta_pos_Jaakkola_alpha_beta`, lines 6255-7463 read) | `theories/MDP/TsitsiklisTheorem3.v` | 11973 | reproved [63] |
+| QLearn/Tsitsiklis (the bound `BB` and its bound by `D0'` inside `Tsitsiklis3_beta_pos`, lines 6440-6545 read) | `theories/MDP/TsitsiklisMomentBound.v` | 11973 | reproved [64] |
+| QLearn/Tsitsiklis [65] | `theories/MDP/TsitsiklisTheorem3Any.v` | 11973 | reproved [66] |
+| QLearn/Tsitsiklis [67] | `theories/MDP/TsitsiklisCombined.v` | 11973 | reproved [68] |
+| QLearn/Tsitsiklis [69] | `theories/MDP/TsitsiklisEventually.v` | 11973 | reproved [70] |
+| QLearn/jaakkola_vector [71] | `theories/MDP/JaakkolaClip.v` | 7583 | reproved [72] |
+| QLearn/jaakkola_vector [73] | `theories/MDP/JaakkolaLemma2.v` | 7583 | reproved [74] |
+| QLearn/jaakkola_vector [75] | `theories/MDP/JaakkolaCompare.v` | 7583 | reproved [76] |
+| QLearn/jaakkola_vector [77] | `theories/MDP/JaakkolaTailProb.v` | 7583 | reproved [78] |
+| QLearn/jaakkola_vector (`lemma3_almost`, lines 1832-2235 read) | `theories/MDP/JaakkolaLemma3.v` | 7583 | reproved [79] |
+| QLearn/jaakkola_vector (`lemma3_full_almost`, lines 2364-2465 read; the counterexamples of lines 2519-2839 off the path) | `theories/MDP/JaakkolaLemma3Full.v` | 7583 | reproved (the update a definition with its homogeneity one lemma; the clipped run's measurability by `measurable_clip`) |
+| QLearn/jaakkola_vector [80] | `theories/MDP/JaakkolaSplit.v` | 7583 | reproved [81] |
+| QLearn/jaakkola_vector [82] | `theories/MDP/JaakkolaAbsorb.v` | 7583 | reproved [83] |
+| QLearn/jaakkola_vector [84] | `theories/MDP/JaakkolaBounded.v` | 7583 | reproved [85] |
+| QLearn/jaakkola_vector [86] | `theories/MDP/JaakkolaUnbounded.v` | 7583 | reproved [87] |
+| QLearn/jaakkola_vector [88] | `theories/MDP/JaakkolaEventually.v` | 7583 | reproved [89] |
+| QLearn/jaakkola_vector [90] | `theories/MDP/JaakkolaWeighted.v` | 7583 | reproved [91] |
+| QLearn/jaakkola_vector (`Jaakkola_alpha_unbounded_N`, `Jaakkola_alpha_unbounded_uniformly_N`, lines 5807-5921 read) | `theories/MDP/JaakkolaWeightedAlpha.v` | 7583 | reproved [92] |
+| QLearn/Tsitsiklis (`qlearn_Q`, `qlearn_Q_rv`, `qlearn_Qmin`, `rv_qmin1`, lines 9207-9300 and 9440-10010 read) | `theories/MDP/QLearnIterates.v` | 11973 | reproved [93] |
+| QLearn/jaakkola_vector (`qlearn_jaakkola`, the conditional expectation of the sampled target, lines 6861-7094 read) | `theories/MDP/QLearnNoise.v` | 7583 | reproved [94] |
+| QLearn/jaakkola_vector [95] | `theories/MDP/QLearnConverge.v` | 7583 | reproved [96] |
+| QLearn/jaakkola_vector (`qlearn_jaakkola`, the variance bound of the noise, lines 6606-7582 read) | `theories/MDP/QLearnMoment.v` | 7583 | reproved [97] |
+| QLearn/jaakkola_vector (`qlearn_jaakkola`, lines 6606-7582 read) | `theories/MDP/QLearnOptimal.v` | 7583 | reproved [98] |
 
 Notes:
 

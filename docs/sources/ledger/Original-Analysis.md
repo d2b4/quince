@@ -4,100 +4,100 @@ Rows for the original files (no upstream proof) under `theories/Analysis/`.
 Their history is in `Original.md`; the conventions are in
 `docs/sources/ledger.md`.
 
-| Quince file | Lines | Note |
-| --- | --- | --- |
-| `theories/Analysis/Exp.v` | 150 | original (stub: four axioms; the rest derived) |
-| `theories/Analysis/Ln.v` | 121 | original (stub: two axioms; the rest derived) |
-| `theories/Analysis/Rpower.v` | 53 | original (defined as exp (y * ln x)) |
-| `theories/Analysis/Sqrt.v` | 89 | original (defined by cases on trichotomy; `sqrt_exp_ln`, `ln_sqrt`, `sqrt_mult` added 2026-10-18) |
-| `theories/Analysis/Sequences.v` | 128 | original (`Un_cv` with the truncated existential, a proposition under Funext; Stdlib `Rseries`, `SeqProp` names) |
-| `theories/Analysis/LimitAlgebra.v` | 121 | original (the algebra of limits; Stdlib `SeqProp` names) |
-| `theories/Analysis/LimitOrder.v` | 94 | original (limits and order, the squeeze, squares bounded by a null sequence (2026-10-20); Stdlib `SeqProp`, `Rlimit` shapes) |
-| `theories/Analysis/Series.v` | 94 | original (`infinite_sum` as `Un_cv` of `sum_f_R0`; Stdlib `Rfunctions`, `PartSum` names) |
-| `theories/Analysis/PowLimit.v` | 89 | original (`pow_lt_1_zero` through Bernoulli's inequality and a squeeze; Stdlib `Rfunctions` name) |
-| `theories/Analysis/GeometricSeries.v` | 60 | original (the finite and infinite geometric series; Stdlib `Rfunctions`, `PartSum` (`tech3`), `Rseries` names) |
-| `theories/Analysis/FunctionLimits.v` | 175 | original (the punctured neighbourhood with a truncated existential; `limit_pt` for Stdlib's `limit1_in` off the point) |
-| `theories/Analysis/Continuity.v` | 105 | original [1] |
-| `theories/Analysis/Derivatives.v` | 197 | original [2] |
-| `theories/Analysis/ChainRule.v` | 116 | original (the chain rule through the Caratheodory slope, by `R_decidable_paths`) |
-| `theories/Analysis/CauchyComplete.v` | 82 | original [3] |
-| `theories/Analysis/MonotoneConvergence.v` | 83 | original (`growing_cv` under `ExcludedMiddle` as a section hypothesis, the statement implying LPO; sequences growing or shrinking from an index on, 2026-10-20) |
-| `theories/Analysis/IntervalCover.v` | 102 | original [4] |
-| `theories/Analysis/ExtremeValue.v` | 100 | original (bounds and extreme values on [a, b] under `ExcludedMiddle`) |
-| `theories/Analysis/Rolle.v` | 158 | original (`Rolle` under `ExcludedMiddle` through the extreme value theorem) |
-| `theories/Analysis/MeanValue.v` | 115 | original (under `ExcludedMiddle`: `MVT` through Rolle and the chord) |
-| `theories/Analysis/ExpDerivative.v` | 111 | original [5] |
-| `theories/Analysis/LnDerivative.v` | 127 | original [6] |
-| `theories/Analysis/UniformContinuity.v` | 148 | original [7] |
-| `theories/Analysis/DarbouxSums.v` | 169 | original [8] |
-| `theories/Analysis/Integral.v` | 154 | original [9] |
-| `theories/Analysis/IntegralContinuous.v` | 138 | original [10] |
-| `theories/Analysis/DarbouxAlgebra.v` | 144 | original (monotonicity, scaling and splitting of Darboux sums) |
-| `theories/Analysis/DarbouxPlus.v` | 70 | original [11] |
-| `theories/Analysis/IntegralLinear.v` | 197 | original (integrability by squeezing; Stdlib `RiemannInt_P10`, `P13`, `P19` statements, proof different) |
-| `theories/Analysis/IntegralAdditive.v` | 111 | original (Chasles' relation; Stdlib `RiemannInt_P22`, `P23`, `P24`, `P26` statements, proof different) |
-| `theories/Analysis/IntegralDerivative.v` | 121 | original (the derivative of an integral from bounds on its increments) |
-| `theories/Analysis/Primitive.v` | 116 | original [12] |
-| `theories/Analysis/FTC.v` | 122 | original [13] |
-| `theories/Analysis/Improper.v` | 125 | original (improper integrals over a half-line and their algebra) |
-| `theories/Analysis/ImproperComparison.v` | 109 | original (under `ExcludedMiddle`, the comparison test as the least upper bound of the integrals over [a, b]) |
-| `theories/Analysis/ImproperLine.v` | 119 | original [14] |
-| `theories/Analysis/ImproperExp.v` | 109 | original (under `ExcludedMiddle`, the improper integral of the exponential decay by `FTC_Riemann`) |
-| `theories/Analysis/IntermediateValue.v` | 136 | original (the intermediate value theorem by the least upper bound of the points where `f ≤ 0`; no `ExcludedMiddle`) |
-| `theories/Analysis/MonotoneInverse.v` | 173 | original (the inverse through the intermediate value theorem after clamping, continuous at interior points by a bracket) |
-| `theories/Analysis/IntegrationRules.v` | 123 | original [15] |
-| `theories/Analysis/TaylorPoly.v` | 132 | original [16] |
-| `theories/Analysis/Taylor.v` | 119 | original (under `ExcludedMiddle`: the Lagrange remainder by Rolle on an auxiliary function, for `a < x`) |
-| `theories/Analysis/AbsoluteSeries.v` | 189 | original [17] |
-| `theories/Analysis/RatioTest.v` | 141 | original (the ratio test, with the limit form at `k = (L + 1) / 2`) |
-| `theories/Analysis/Radius.v` | 118 | original (Abel's lemma; the radius by completeness, its inside under `ExcludedMiddle`) |
-| `theories/Analysis/CauchyProduct.v` | 159 | original (Mertens' theorem by a split at an index) |
-| `theories/Analysis/UniformConvergence.v` | 114 | original (uniform convergence on `[lo, hi]`, continuity of the limit at interior points, the Weierstrass M-test) |
-| `theories/Analysis/UniformDerivative.v` | 157 | original [18] |
-| `theories/Analysis/PowerSeriesTerms.v` | 133 | original (partial sums of a power series and their derivatives, bounded by the ratio test) |
-| `theories/Analysis/PowerSeries.v` | 122 | original (continuity by the M-test and Abel's lemma; the derivative under `ExcludedMiddle`) |
-| `theories/Analysis/ExpSeries.v` | 108 | original (the exponential series converges at every radius by the ratio test) |
-| `theories/Analysis/ExpBinomial.v` | 101 | original [19] |
-| `theories/Analysis/ExpModel.v` | 127 | original [20] |
-| `theories/Analysis/LnModel.v` | 139 | original [21] |
-| `theories/Analysis/ParamCover.v` | 93 | original (the tube lemma on [a, b] by the supremum argument of `IntervalCover`) |
-| `theories/Analysis/ParamContinuity.v` | 182 | original (joint continuity on a rectangle gives uniform continuity there and a continuous parametric integral) |
-| `theories/Analysis/ParamDerivative.v` | 126 | original (`slice_quotient`, `integral_quotient`, `param_derivative`: Leibniz's rule) |
-| `theories/Analysis/LipschitzIntegrable.v` | 74 | original (uniformly continuous and Lipschitz functions are integrable) |
-| `theories/Analysis/Pi.v` | 161 | original (`pi` as twice the integral of `1 / (1 + x^2)` over [0, 1], with bounds) |
-| `theories/Analysis/JointContinuity.v` | 130 | original (joint continuity at a point and its algebra) |
-| `theories/Analysis/GaussianDerivative.v` | 188 | original; outline from K. Conrad, "The Gaussian integral" (the parametric integral and its derivative) |
-| `theories/Analysis/Gaussian.v` | 205 | original; outline from K. Conrad, "The Gaussian integral" (the bounds and limit giving `gaussian_integral`) |
-| `theories/Analysis/IntegralPiecewise.v` | 175 | original (functions agreeing on an open interval have the same integral over its closure) |
-| `theories/Analysis/ExpPolyDecay.v` | 113 | original (polynomials times exponential decay vanish at infinity) |
-| `theories/Analysis/ImproperPiecewise.v` | 172 | original (improper integrals of functions that vanish, are shifted, agree, or have a primitive) |
-| `theories/Analysis/ImproperAlgebra.v` | 106 | original (the whole-line counterparts of `Analysis/Improper`'s lemmas) |
-| `theories/Analysis/ImproperSubstitution.v` | 150 | original [22] |
-| `theories/Analysis/GaussianTail.v` | 85 | original (bounds and vanishing of the Gaussian and its first moment) |
-| `theories/Analysis/VectorBounds.v` | 97 | original over section 11's `DotProduct` and `EuclideanNorm` [23] |
-| `theories/Analysis/FrechetDerivative.v` | 233 | original over `Analysis/VectorBounds` [24] |
-| `theories/Analysis/DirectionalDerivative.v` | 192 | original over `Analysis/FrechetDerivative` and section 5's `Derivatives` [25] |
-| `theories/Analysis/VecChainRule.v` | 165 | original over `Analysis/FrechetDerivative` [26] |
-| `theories/Analysis/Gradient.v` | 246 | original over `Analysis/FrechetDerivative`, `DirectionalDerivative` and `VecChainRule` [27] |
-| `theories/Analysis/PartialIncrement.v` | 247 | original over `Analysis/MeanValue` and `Gradient`, under `ExcludedMiddle` [28] |
-| `theories/Analysis/ContinuousPartials.v` | 237 | original over `Analysis/PartialIncrement`, under `ExcludedMiddle` [29] |
-| `theories/Analysis/SecondDifference.v` | 142 | original over `Analysis/PartialIncrement`, under `ExcludedMiddle` [30] |
-| `theories/Analysis/SecondPartials.v` | 170 | original over `Analysis/SecondDifference` and `ContinuousPartials`, under `ExcludedMiddle` [31] |
-| `theories/Analysis/LineDerivative.v` | 96 | original over `Analysis/Gradient` and `DirectionalDerivative` [32] |
-| `theories/Analysis/Taylor2.v` | 193 | original over `Analysis/LineDerivative`, `PartialIncrement` and `ContinuousPartials`, under `ExcludedMiddle` [33] |
-| `theories/Analysis/SecondOrder.v` | 229 | original over `Analysis/Taylor2`, `SecondPartials` and section 5's `Rolle`, under `ExcludedMiddle` [34] |
-| `theories/Analysis/InverseSquares.v` | 71 | original over `Analysis/Series` and `AbsoluteSeries` [35] |
-| `theories/Analysis/SquareSums.v` | 133 | original over `Hierarchy/RangeSum` [36] |
-| `theories/Analysis/Cesaro.v` | 98 | original over `Analysis/Sequences` and `SquareSums` [37] |
-| `theories/Analysis/GeometricIndices.v` | 219 | original over `Analysis/SquareSums` [38] |
-| `theories/Analysis/GeometricInterpolation.v` | 156 | original over `Analysis/GeometricIndices` [39] |
-| `theories/Analysis/FiniteMax.v` | 145 | original over `Combinatorics/FiniteSum` [40] |
-| `theories/Analysis/FiniteArgmax.v` | 144 | original over the kernel's `Finite` and `merely_rec_hset` [41] |
-| `theories/Analysis/AbelSummation.v` | 126 | original [42] |
-| `theories/Analysis/HoeffdingBound.v` | 234 | original [43] |
-| `theories/Analysis/PolyFun.v` | 101 | original [44] |
-| `theories/Analysis/RobbinsSiegmundPath.v` | 120 | original over `Analysis/MonotoneConvergence` and `LimitOrder` [45] |
-| `theories/Analysis/LimitFiniteSum.v` | 115 | original over `Analysis/FunctionLimits`, `Derivatives` and `LimitAlgebra` [46] |
+| Quince file | Note |
+| --- | --- |
+| `theories/Analysis/Exp.v` | original (stub: four axioms; the rest derived) |
+| `theories/Analysis/Ln.v` | original (stub: two axioms; the rest derived) |
+| `theories/Analysis/Rpower.v` | original (defined as exp (y * ln x)) |
+| `theories/Analysis/Sqrt.v` | original (defined by cases on trichotomy; `sqrt_exp_ln`, `ln_sqrt`, `sqrt_mult` added 2026-10-18) |
+| `theories/Analysis/Sequences.v` | original (`Un_cv` with the truncated existential, a proposition under Funext; Stdlib `Rseries`, `SeqProp` names) |
+| `theories/Analysis/LimitAlgebra.v` | original (the algebra of limits; Stdlib `SeqProp` names) |
+| `theories/Analysis/LimitOrder.v` | original (limits and order, the squeeze, squares bounded by a null sequence (2026-10-20); Stdlib `SeqProp`, `Rlimit` shapes) |
+| `theories/Analysis/Series.v` | original (`infinite_sum` as `Un_cv` of `sum_f_R0`; Stdlib `Rfunctions`, `PartSum` names) |
+| `theories/Analysis/PowLimit.v` | original (`pow_lt_1_zero` through Bernoulli's inequality and a squeeze; Stdlib `Rfunctions` name) |
+| `theories/Analysis/GeometricSeries.v` | original (the finite and infinite geometric series; Stdlib `Rfunctions`, `PartSum` (`tech3`), `Rseries` names) |
+| `theories/Analysis/FunctionLimits.v` | original (the punctured neighbourhood with a truncated existential; `limit_pt` for Stdlib's `limit1_in` off the point) |
+| `theories/Analysis/Continuity.v` | original [1] |
+| `theories/Analysis/Derivatives.v` | original [2] |
+| `theories/Analysis/ChainRule.v` | original (the chain rule through the Caratheodory slope, by `R_decidable_paths`) |
+| `theories/Analysis/CauchyComplete.v` | original [3] |
+| `theories/Analysis/MonotoneConvergence.v` | original (`growing_cv` under `ExcludedMiddle` as a section hypothesis, the statement implying LPO; sequences growing or shrinking from an index on, 2026-10-20) |
+| `theories/Analysis/IntervalCover.v` | original [4] |
+| `theories/Analysis/ExtremeValue.v` | original (bounds and extreme values on [a, b] under `ExcludedMiddle`) |
+| `theories/Analysis/Rolle.v` | original (`Rolle` under `ExcludedMiddle` through the extreme value theorem) |
+| `theories/Analysis/MeanValue.v` | original (under `ExcludedMiddle`: `MVT` through Rolle and the chord) |
+| `theories/Analysis/ExpDerivative.v` | original [5] |
+| `theories/Analysis/LnDerivative.v` | original [6] |
+| `theories/Analysis/UniformContinuity.v` | original [7] |
+| `theories/Analysis/DarbouxSums.v` | original [8] |
+| `theories/Analysis/Integral.v` | original [9] |
+| `theories/Analysis/IntegralContinuous.v` | original [10] |
+| `theories/Analysis/DarbouxAlgebra.v` | original (monotonicity, scaling and splitting of Darboux sums) |
+| `theories/Analysis/DarbouxPlus.v` | original [11] |
+| `theories/Analysis/IntegralLinear.v` | original (integrability by squeezing; Stdlib `RiemannInt_P10`, `P13`, `P19` statements, proof different) |
+| `theories/Analysis/IntegralAdditive.v` | original (Chasles' relation; Stdlib `RiemannInt_P22`, `P23`, `P24`, `P26` statements, proof different) |
+| `theories/Analysis/IntegralDerivative.v` | original (the derivative of an integral from bounds on its increments) |
+| `theories/Analysis/Primitive.v` | original [12] |
+| `theories/Analysis/FTC.v` | original [13] |
+| `theories/Analysis/Improper.v` | original (improper integrals over a half-line and their algebra) |
+| `theories/Analysis/ImproperComparison.v` | original (under `ExcludedMiddle`, the comparison test as the least upper bound of the integrals over [a, b]) |
+| `theories/Analysis/ImproperLine.v` | original [14] |
+| `theories/Analysis/ImproperExp.v` | original (under `ExcludedMiddle`, the improper integral of the exponential decay by `FTC_Riemann`) |
+| `theories/Analysis/IntermediateValue.v` | original (the intermediate value theorem by the least upper bound of the points where `f ≤ 0`; no `ExcludedMiddle`) |
+| `theories/Analysis/MonotoneInverse.v` | original (the inverse through the intermediate value theorem after clamping, continuous at interior points by a bracket) |
+| `theories/Analysis/IntegrationRules.v` | original [15] |
+| `theories/Analysis/TaylorPoly.v` | original [16] |
+| `theories/Analysis/Taylor.v` | original (under `ExcludedMiddle`: the Lagrange remainder by Rolle on an auxiliary function, for `a < x`) |
+| `theories/Analysis/AbsoluteSeries.v` | original [17] |
+| `theories/Analysis/RatioTest.v` | original (the ratio test, with the limit form at `k = (L + 1) / 2`) |
+| `theories/Analysis/Radius.v` | original (Abel's lemma; the radius by completeness, its inside under `ExcludedMiddle`) |
+| `theories/Analysis/CauchyProduct.v` | original (Mertens' theorem by a split at an index) |
+| `theories/Analysis/UniformConvergence.v` | original (uniform convergence on `[lo, hi]`, continuity of the limit at interior points, the Weierstrass M-test) |
+| `theories/Analysis/UniformDerivative.v` | original [18] |
+| `theories/Analysis/PowerSeriesTerms.v` | original (partial sums of a power series and their derivatives, bounded by the ratio test) |
+| `theories/Analysis/PowerSeries.v` | original (continuity by the M-test and Abel's lemma; the derivative under `ExcludedMiddle`) |
+| `theories/Analysis/ExpSeries.v` | original (the exponential series converges at every radius by the ratio test) |
+| `theories/Analysis/ExpBinomial.v` | original [19] |
+| `theories/Analysis/ExpModel.v` | original [20] |
+| `theories/Analysis/LnModel.v` | original [21] |
+| `theories/Analysis/ParamCover.v` | original (the tube lemma on [a, b] by the supremum argument of `IntervalCover`) |
+| `theories/Analysis/ParamContinuity.v` | original (joint continuity on a rectangle gives uniform continuity there and a continuous parametric integral) |
+| `theories/Analysis/ParamDerivative.v` | original (`slice_quotient`, `integral_quotient`, `param_derivative`: Leibniz's rule) |
+| `theories/Analysis/LipschitzIntegrable.v` | original (uniformly continuous and Lipschitz functions are integrable) |
+| `theories/Analysis/Pi.v` | original (`pi` as twice the integral of `1 / (1 + x^2)` over [0, 1], with bounds) |
+| `theories/Analysis/JointContinuity.v` | original (joint continuity at a point and its algebra) |
+| `theories/Analysis/GaussianDerivative.v` | original; outline from K. Conrad, "The Gaussian integral" (the parametric integral and its derivative) |
+| `theories/Analysis/Gaussian.v` | original; outline from K. Conrad, "The Gaussian integral" (the bounds and limit giving `gaussian_integral`) |
+| `theories/Analysis/IntegralPiecewise.v` | original (functions agreeing on an open interval have the same integral over its closure) |
+| `theories/Analysis/ExpPolyDecay.v` | original (polynomials times exponential decay vanish at infinity) |
+| `theories/Analysis/ImproperPiecewise.v` | original (improper integrals of functions that vanish, are shifted, agree, or have a primitive) |
+| `theories/Analysis/ImproperAlgebra.v` | original (the whole-line counterparts of `Analysis/Improper`'s lemmas) |
+| `theories/Analysis/ImproperSubstitution.v` | original [22] |
+| `theories/Analysis/GaussianTail.v` | original (bounds and vanishing of the Gaussian and its first moment) |
+| `theories/Analysis/VectorBounds.v` | original over section 11's `DotProduct` and `EuclideanNorm` [23] |
+| `theories/Analysis/FrechetDerivative.v` | original over `Analysis/VectorBounds` [24] |
+| `theories/Analysis/DirectionalDerivative.v` | original over `Analysis/FrechetDerivative` and section 5's `Derivatives` [25] |
+| `theories/Analysis/VecChainRule.v` | original over `Analysis/FrechetDerivative` [26] |
+| `theories/Analysis/Gradient.v` | original over `Analysis/FrechetDerivative`, `DirectionalDerivative` and `VecChainRule` [27] |
+| `theories/Analysis/PartialIncrement.v` | original over `Analysis/MeanValue` and `Gradient`, under `ExcludedMiddle` [28] |
+| `theories/Analysis/ContinuousPartials.v` | original over `Analysis/PartialIncrement`, under `ExcludedMiddle` [29] |
+| `theories/Analysis/SecondDifference.v` | original over `Analysis/PartialIncrement`, under `ExcludedMiddle` [30] |
+| `theories/Analysis/SecondPartials.v` | original over `Analysis/SecondDifference` and `ContinuousPartials`, under `ExcludedMiddle` [31] |
+| `theories/Analysis/LineDerivative.v` | original over `Analysis/Gradient` and `DirectionalDerivative` [32] |
+| `theories/Analysis/Taylor2.v` | original over `Analysis/LineDerivative`, `PartialIncrement` and `ContinuousPartials`, under `ExcludedMiddle` [33] |
+| `theories/Analysis/SecondOrder.v` | original over `Analysis/Taylor2`, `SecondPartials` and section 5's `Rolle`, under `ExcludedMiddle` [34] |
+| `theories/Analysis/InverseSquares.v` | original over `Analysis/Series` and `AbsoluteSeries` [35] |
+| `theories/Analysis/SquareSums.v` | original over `Hierarchy/RangeSum` [36] |
+| `theories/Analysis/Cesaro.v` | original over `Analysis/Sequences` and `SquareSums` [37] |
+| `theories/Analysis/GeometricIndices.v` | original over `Analysis/SquareSums` [38] |
+| `theories/Analysis/GeometricInterpolation.v` | original over `Analysis/GeometricIndices` [39] |
+| `theories/Analysis/FiniteMax.v` | original over `Combinatorics/FiniteSum` [40] |
+| `theories/Analysis/FiniteArgmax.v` | original over the kernel's `Finite` and `merely_rec_hset` [41] |
+| `theories/Analysis/AbelSummation.v` | original [42] |
+| `theories/Analysis/HoeffdingBound.v` | original [43] |
+| `theories/Analysis/PolyFun.v` | original [44] |
+| `theories/Analysis/RobbinsSiegmundPath.v` | original over `Analysis/MonotoneConvergence` and `LimitOrder` [45] |
+| `theories/Analysis/LimitFiniteSum.v` | original over `Analysis/FunctionLimits`, `Derivatives` and `LimitAlgebra` [46] |
 
 Notes:
 

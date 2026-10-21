@@ -521,10 +521,11 @@ in `29db512`. IDs are stable ([reviewing.md](process/reviewing.md)).
    fourteen above) imports `Numbers/Linarith` and its linear steps over
    `Q` become calls of it.
 - **S2-6. Section 2's rows explain proofs and history.** The rows of
-   linear arithmetic (d) (738 characters), reals constructed (a) (490)
-   and (d2) (485) carry dates, decisions and memory figures that belong
+   reals constructed (a) (490 characters) and (d2) (485) carry dates
+   and decisions that belong
    in file headers and commit messages, against this map's rule that a
    Sources cell names sources and files. Fixing it lets planning compare
    the rows with their neighbours. Builds on it: nothing in `theories/`.
-   Fix: cut the three rows to their sources and files, moving any fact
-   not already in a file header there.
+   Fix: cut the two rows to their sources and files, moving any fact
+   not already in a file header there. (Linear arithmetic (d), the
+   third row found, was cut by the library-wide row cleanup `bf371e3`.)

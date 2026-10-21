@@ -4,106 +4,106 @@ Rows for the original files (no upstream proof) under `theories/Smoke.v`, `theor
 Their history is in `Original.md`; the conventions are in
 `docs/sources/ledger.md`.
 
-| Quince file | Lines | Note |
-| --- | --- | --- |
-| `theories/Smoke.v` | 18 | original |
-| `theories/Hierarchy/OrderStructures.v` | 133 | original (structure records for the order and lattice predicates; mechanical) |
-| `theories/Hierarchy/AlgebraStructures.v` | 195 | original (structure records for the algebra and ordered-algebra predicates; mechanical) |
-| `theories/Hierarchy/RangeSum.v` | 213 | original [1] |
-| `theories/Hierarchy/DiagonalSum.v` | 99 | original over `Hierarchy/RangeSum` [2] |
-| `theories/Combinatorics/ListSum.v` | 113 | original [3] |
-| `theories/Combinatorics/ListSumMap.v` | 99 | original [4] |
-| `theories/Combinatorics/ListConcat.v` | 72 | original [5] |
-| `theories/Combinatorics/ListMap2.v` | 32 | original [6] |
-| `theories/Combinatorics/Permutation.v` | 247 | original [7] |
-| `theories/Hierarchy/Power.v` | 151 | original [8] |
-| `theories/Combinatorics/Binomial.v` | 170 | original [9] |
-| `theories/Combinatorics/Counting.v` | 95 | original [10] |
-| `theories/Combinatorics/FinArith.v` | 88 | original [11] |
-| `theories/Combinatorics/FinSumPermute.v` | 94 | original (`sum_fin` invariant under permutations, over the kernel's `fin_equiv_hfiber`) |
-| `theories/Combinatorics/FiniteSum.v` | 170 | original [12] |
-| `theories/Combinatorics/FiniteSumRing.v` | 148 | original [13] |
-| `theories/Combinatorics/FiniteSumTypes.v` | 161 | original [69] |
-| `theories/Combinatorics/FinSearch.v` | 32 | original [70] |
-| `theories/Reals/Sum.v` | 83 | original [14] |
-| `theories/OrderTheory/KnasterTarski.v` | 104 | original [15] |
-| `theories/OrderTheory/GaloisConnection.v` | 150 | original [16] |
-| `theories/OrderTheory/ClosureOperator.v` | 156 | original [17] |
-| `theories/OrderTheory/CompleteLatticeDCPO.v` | 49 | original [18] |
-| `theories/Numbers/IntRing.v` | 114 | original (Stdlib `ring` for `Int` through a decidable Prop-valued equality; axiom-free) |
-| `theories/Numbers/IntSign.v` | 102 | original (Boolean sign tests on `Int`, invariant under a positive factor; cancellation, antisymmetry) |
-| `theories/Numbers/RationalsOrder.v` | 232 | original [19] |
-| `theories/Numbers/RationalsOrderedField.v` | 191 | original (strict order, strictly ordered ring, decidable trichotomy, `isorderedfield_Q`, apartness) |
-| `theories/Numbers/RationalsConstructive.v` | 38 | original [20] |
-| `theories/Numbers/RationalsTactic.v` | 157 | original [21] |
-| `theories/Numbers/Cuts.v` | 139 | original [22] |
-| `theories/Numbers/RationalsArchimedean.v` | 103 | original (a bound for a fraction by integer cases written through `of_nat`, `Q_archimedean`, `Q_archimedean_scaled`) |
-| `theories/Numbers/CutsApprox.v` | 74 | original [23] |
-| `theories/Numbers/CutsAdd.v` | 138 | original (addition with locatedness by approximation, negation and zero; HoTT Book 11.2 definitions, statements only) |
-| `theories/Numbers/CutsAddLaws.v` | 136 | original [24] |
-| `theories/Numbers/RationalsMinMax.v` | 185 | original [25] |
-| `theories/Numbers/QIntervals.v` | 122 | original [26] |
-| `theories/Numbers/CutsBox.v` | 142 | original (boxes of witnesses, corners above and below, `min4`, `max4`, `corners_disjoint` through a common point) |
-| `theories/Numbers/CutsBoxDecide.v` | 120 | original (`box_close`, `box_decide`: a coarse box bounds the sides, a narrow box inside it decides) |
-| `theories/Numbers/CutsMult.v` | 118 | original (`cut_mult` through corner products after the HoTT Book 11.2, statement only; `cut_mult_comm`, `cut_one`) |
-| `theories/Numbers/CutsSep.v` | 105 | original [27] |
-| `theories/Numbers/CutsMultLaws.v` | 190 | original (the multiplication laws through `triple_point`, each a separation at one common point) |
-| `theories/Numbers/CutsOrder.v` | 110 | original [28] |
-| `theories/Numbers/CutsOrderAlg.v` | 114 | original (monotone addition, `0 < 1`, positive and non-negative products, `cut_archimedean`) |
-| `theories/Numbers/CutsInv.v` | 148 | original [29] |
-| `theories/Numbers/CutsInvLaw.v` | 70 | original (`cut_mult_inv_pos` by separation at witness points) |
-| `theories/Numbers/CutsRing.v` | 100 | original [30] |
-| `theories/Numbers/CutsField.v` | 189 | original [31] |
-| `theories/Numbers/CutsComplete.v` | 123 | original [32] |
-| `theories/Hierarchy/OrderedField.v` | 155 | original [33] |
-| `theories/Hierarchy/OrderedSquares.v` | 147 | original [34] |
-| `theories/Numbers/DecFieldTactic.v` | 144 | original [35] |
-| `theories/Numbers/OfInt.v` | 177 | original [36] |
-| `theories/Numbers/OfQ.v` | 200 | original [37] |
-| `theories/Numbers/OfQOrder.v` | 142 | original [38] |
-| `theories/Numbers/LinearForm.v` | 232 | original [39] |
-| `theories/Numbers/LinearTerm.v` | 152 | original [40] |
-| `theories/Numbers/LinearConstraint.v` | 117 | original [41] |
-| `theories/Numbers/FourierMotzkin.v` | 218 | original [42] |
-| `theories/Numbers/RationalsReduce.v` | 89 | original [43] |
-| `theories/Numbers/LinarithSound.v` | 133 | original [44] |
-| `theories/Numbers/Linarith.v` | 190 | original [45] |
-| `theories/Numbers/LinarithTests.v` | 131 | original [46] |
-| `theories/Experiments/SpecEquiv.v` | 188 | original |
-| `theories/Reals/Axioms.v` | 256 | original [47] |
-| `theories/Reals/Order.v` | 73 | original (decidable paths and non-zero from order are the ordered-field lemmas at `R`) |
-| `theories/Reals/Inequalities.v` | 207 | original [48] |
-| `theories/Reals/Pow.v` | 98 | original [49] |
-| `theories/Reals/MinMax.v` | 159 | original [50] |
-| `theories/Reals/Abs.v` | 139 | original (`Rabs` by the sign; Stdlib `Rbasic_fun` names) |
-| `theories/Reals/AbsTriangle.v` | 94 | original (the triangle inequalities; Stdlib `Rbasic_fun` names) |
-| `theories/Reals/Dist.v` | 97 | original (`Rdist x y := Rabs (x - y)`; Stdlib `Rfunctions` names) |
-| `theories/Reals/Completeness.v` | 65 | original [51] |
-| `theories/Reals/Archimedean.v` | 96 | original (the terms `/ INR (S n)` eventually below any positive `eps`; Stdlib `RIneq`, `Rlimit` names) |
-| `theories/Reals/Ring.v` | 180 | original (axiom-free since 2026-10-17: `Req` by decidable cases) |
-| `theories/NumberTheory/IntAbs.v` | 108 | original (`int_abs : Int -> nat` and its laws; statement list from Stdlib `Z.abs_nat`, `Zabs2Nat`) |
-| `theories/NumberTheory/IntDivides.v` | 102 | original [52] |
-| `theories/NumberTheory/IntGcd.v` | 108 | original (the gcd as the kernel's `nat_gcd` of absolute values; statement list from Stdlib `Zis_gcd`, `Z.gcd_*`) |
-| `theories/NumberTheory/IntBezout.v` | 127 | original [53] |
-| `theories/Combinatorics/PermutationCons.v` | 59 | original [54] |
-| `theories/NumberTheory/PrimeDivides.v` | 89 | original [55] |
-| `theories/NumberTheory/InfinitePrimes.v` | 47 | original [56] |
-| `theories/NumberTheory/PrimeFactorization.v` | 81 | original (the kernel's existence of factorisations over `list_prod`, uniqueness up to `Permutation`, axiom-free) |
-| `theories/NumberTheory/IntMod.v` | 165 | original [57] |
-| `theories/NumberTheory/IntModUnits.v` | 62 | original (units of `zmod n` are the classes coprime to `n`; shape from Mathlib `ZMod.isUnit_iff_coprime`) |
-| `theories/NumberTheory/IntModField.v` | 101 | original [58] |
-| `theories/NumberTheory/IntResidue.v` | 110 | original (least residues, computing; statement list from Stdlib `Z.mod_pos_bound`, `Z.mod_unique`) |
-| `theories/NumberTheory/IntModFinite.v` | 99 | original [59] |
-| `theories/NumberTheory/Totient.v` | 102 | original [60] |
-| `theories/NumberTheory/Euler.v` | 80 | original [61] |
-| `theories/Combinatorics/ListNoDup.v` | 72 | original (lists without repetition; statement list from Stdlib `NoDup`, `Permutation_NoDup`) |
-| `theories/NumberTheory/WilsonResidues.v` | 124 | original [62] |
-| `theories/NumberTheory/Wilson.v` | 123 | original [63] |
-| `theories/NumberTheory/IntCRT.v` | 95 | original, section 9's `ChineseRemainder` specialised [64] |
-| `theories/NumberTheory/IntModCRT.v` | 105 | original [65] |
-| `theories/Combinatorics/FinInjective.v` | 147 | original over the kernel's `fin_transpose_last_with` and `unfunctor_sum_l`; statement shape from [66] |
-| `theories/Hierarchy/Subsets.v` | 130 | original over `HPropLattice` and `CompleteLattice` [67] |
-| `theories/Hierarchy/DecField.v` | 117 | original over `Hierarchy/Field` [68] |
+| Quince file | Note |
+| --- | --- |
+| `theories/Smoke.v` | original |
+| `theories/Hierarchy/OrderStructures.v` | original (structure records for the order and lattice predicates; mechanical) |
+| `theories/Hierarchy/AlgebraStructures.v` | original (structure records for the algebra and ordered-algebra predicates; mechanical) |
+| `theories/Hierarchy/RangeSum.v` | original [1] |
+| `theories/Hierarchy/DiagonalSum.v` | original over `Hierarchy/RangeSum` [2] |
+| `theories/Combinatorics/ListSum.v` | original [3] |
+| `theories/Combinatorics/ListSumMap.v` | original [4] |
+| `theories/Combinatorics/ListConcat.v` | original [5] |
+| `theories/Combinatorics/ListMap2.v` | original [6] |
+| `theories/Combinatorics/Permutation.v` | original [7] |
+| `theories/Hierarchy/Power.v` | original [8] |
+| `theories/Combinatorics/Binomial.v` | original [9] |
+| `theories/Combinatorics/Counting.v` | original [10] |
+| `theories/Combinatorics/FinArith.v` | original [11] |
+| `theories/Combinatorics/FinSumPermute.v` | original (`sum_fin` invariant under permutations, over the kernel's `fin_equiv_hfiber`) |
+| `theories/Combinatorics/FiniteSum.v` | original [12] |
+| `theories/Combinatorics/FiniteSumRing.v` | original [13] |
+| `theories/Combinatorics/FiniteSumTypes.v` | original [69] |
+| `theories/Combinatorics/FinSearch.v` | original [70] |
+| `theories/Reals/Sum.v` | original [14] |
+| `theories/OrderTheory/KnasterTarski.v` | original [15] |
+| `theories/OrderTheory/GaloisConnection.v` | original [16] |
+| `theories/OrderTheory/ClosureOperator.v` | original [17] |
+| `theories/OrderTheory/CompleteLatticeDCPO.v` | original [18] |
+| `theories/Numbers/IntRing.v` | original (Stdlib `ring` for `Int` through a decidable Prop-valued equality; axiom-free) |
+| `theories/Numbers/IntSign.v` | original (Boolean sign tests on `Int`, invariant under a positive factor; cancellation, antisymmetry) |
+| `theories/Numbers/RationalsOrder.v` | original [19] |
+| `theories/Numbers/RationalsOrderedField.v` | original (strict order, strictly ordered ring, decidable trichotomy, `isorderedfield_Q`, apartness) |
+| `theories/Numbers/RationalsConstructive.v` | original [20] |
+| `theories/Numbers/RationalsTactic.v` | original [21] |
+| `theories/Numbers/Cuts.v` | original [22] |
+| `theories/Numbers/RationalsArchimedean.v` | original (a bound for a fraction by integer cases written through `of_nat`, `Q_archimedean`, `Q_archimedean_scaled`) |
+| `theories/Numbers/CutsApprox.v` | original [23] |
+| `theories/Numbers/CutsAdd.v` | original (addition with locatedness by approximation, negation and zero; HoTT Book 11.2 definitions, statements only) |
+| `theories/Numbers/CutsAddLaws.v` | original [24] |
+| `theories/Numbers/RationalsMinMax.v` | original [25] |
+| `theories/Numbers/QIntervals.v` | original [26] |
+| `theories/Numbers/CutsBox.v` | original (boxes of witnesses, corners above and below, `min4`, `max4`, `corners_disjoint` through a common point) |
+| `theories/Numbers/CutsBoxDecide.v` | original (`box_close`, `box_decide`: a coarse box bounds the sides, a narrow box inside it decides) |
+| `theories/Numbers/CutsMult.v` | original (`cut_mult` through corner products after the HoTT Book 11.2, statement only; `cut_mult_comm`, `cut_one`) |
+| `theories/Numbers/CutsSep.v` | original [27] |
+| `theories/Numbers/CutsMultLaws.v` | original (the multiplication laws through `triple_point`, each a separation at one common point) |
+| `theories/Numbers/CutsOrder.v` | original [28] |
+| `theories/Numbers/CutsOrderAlg.v` | original (monotone addition, `0 < 1`, positive and non-negative products, `cut_archimedean`) |
+| `theories/Numbers/CutsInv.v` | original [29] |
+| `theories/Numbers/CutsInvLaw.v` | original (`cut_mult_inv_pos` by separation at witness points) |
+| `theories/Numbers/CutsRing.v` | original [30] |
+| `theories/Numbers/CutsField.v` | original [31] |
+| `theories/Numbers/CutsComplete.v` | original [32] |
+| `theories/Hierarchy/OrderedField.v` | original [33] |
+| `theories/Hierarchy/OrderedSquares.v` | original [34] |
+| `theories/Numbers/DecFieldTactic.v` | original [35] |
+| `theories/Numbers/OfInt.v` | original [36] |
+| `theories/Numbers/OfQ.v` | original [37] |
+| `theories/Numbers/OfQOrder.v` | original [38] |
+| `theories/Numbers/LinearForm.v` | original [39] |
+| `theories/Numbers/LinearTerm.v` | original [40] |
+| `theories/Numbers/LinearConstraint.v` | original [41] |
+| `theories/Numbers/FourierMotzkin.v` | original [42] |
+| `theories/Numbers/RationalsReduce.v` | original [43] |
+| `theories/Numbers/LinarithSound.v` | original [44] |
+| `theories/Numbers/Linarith.v` | original [45] |
+| `theories/Numbers/LinarithTests.v` | original [46] |
+| `theories/Experiments/SpecEquiv.v` | original |
+| `theories/Reals/Axioms.v` | original [47] |
+| `theories/Reals/Order.v` | original (decidable paths and non-zero from order are the ordered-field lemmas at `R`) |
+| `theories/Reals/Inequalities.v` | original [48] |
+| `theories/Reals/Pow.v` | original [49] |
+| `theories/Reals/MinMax.v` | original [50] |
+| `theories/Reals/Abs.v` | original (`Rabs` by the sign; Stdlib `Rbasic_fun` names) |
+| `theories/Reals/AbsTriangle.v` | original (the triangle inequalities; Stdlib `Rbasic_fun` names) |
+| `theories/Reals/Dist.v` | original (`Rdist x y := Rabs (x - y)`; Stdlib `Rfunctions` names) |
+| `theories/Reals/Completeness.v` | original [51] |
+| `theories/Reals/Archimedean.v` | original (the terms `/ INR (S n)` eventually below any positive `eps`; Stdlib `RIneq`, `Rlimit` names) |
+| `theories/Reals/Ring.v` | original (axiom-free since 2026-10-17: `Req` by decidable cases) |
+| `theories/NumberTheory/IntAbs.v` | original (`int_abs : Int -> nat` and its laws; statement list from Stdlib `Z.abs_nat`, `Zabs2Nat`) |
+| `theories/NumberTheory/IntDivides.v` | original [52] |
+| `theories/NumberTheory/IntGcd.v` | original (the gcd as the kernel's `nat_gcd` of absolute values; statement list from Stdlib `Zis_gcd`, `Z.gcd_*`) |
+| `theories/NumberTheory/IntBezout.v` | original [53] |
+| `theories/Combinatorics/PermutationCons.v` | original [54] |
+| `theories/NumberTheory/PrimeDivides.v` | original [55] |
+| `theories/NumberTheory/InfinitePrimes.v` | original [56] |
+| `theories/NumberTheory/PrimeFactorization.v` | original (the kernel's existence of factorisations over `list_prod`, uniqueness up to `Permutation`, axiom-free) |
+| `theories/NumberTheory/IntMod.v` | original [57] |
+| `theories/NumberTheory/IntModUnits.v` | original (units of `zmod n` are the classes coprime to `n`; shape from Mathlib `ZMod.isUnit_iff_coprime`) |
+| `theories/NumberTheory/IntModField.v` | original [58] |
+| `theories/NumberTheory/IntResidue.v` | original (least residues, computing; statement list from Stdlib `Z.mod_pos_bound`, `Z.mod_unique`) |
+| `theories/NumberTheory/IntModFinite.v` | original [59] |
+| `theories/NumberTheory/Totient.v` | original [60] |
+| `theories/NumberTheory/Euler.v` | original [61] |
+| `theories/Combinatorics/ListNoDup.v` | original (lists without repetition; statement list from Stdlib `NoDup`, `Permutation_NoDup`) |
+| `theories/NumberTheory/WilsonResidues.v` | original [62] |
+| `theories/NumberTheory/Wilson.v` | original [63] |
+| `theories/NumberTheory/IntCRT.v` | original, section 9's `ChineseRemainder` specialised [64] |
+| `theories/NumberTheory/IntModCRT.v` | original [65] |
+| `theories/Combinatorics/FinInjective.v` | original over the kernel's `fin_transpose_last_with` and `unfunctor_sum_l`; statement shape from [66] |
+| `theories/Hierarchy/Subsets.v` | original over `HPropLattice` and `CompleteLattice` [67] |
+| `theories/Hierarchy/DecField.v` | original over `Hierarchy/Field` [68] |
 
 Notes:
 

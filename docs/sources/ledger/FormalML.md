@@ -15,75 +15,75 @@
 - Commit the first port read from: `8ee433dc802fca35f6bceb6dacb69d3c1315e886`
   (2026-09-29).
 
-| FormalML module | Quince file | Upstream lines | Quince lines | Port kind |
-| --- | --- | --- | --- | --- |
-| ProbTheory/RealVectorHilbert (`Rvector_PreHilbert`, `Rvector_lim_complete`, `Rvector_Hilbert`, lines 1-1086 read) | `theories/Topology/Hilbert.v` | 1724 | 135 | reproved [1] |
-| utils/RealAdd (section `power`, lines 1650-2010 read) | `theories/Analysis/RealPower.v` | 7114 | 233 | reproved [2] |
-| utils/RealAdd (`derivable_pt_lim_power'`, lines 1978-2010 read) | `theories/Analysis/PowerContinuity.v` | 7114 | 66 | reproved (continuity from the ε-δ form through `exp` and `ln`, not derivatives; zero included) |
-| utils/RealAdd (`power_convex`, `power_ineq_convex`, `youngs_ineq`, section `power_minkowski`, lines 2078-2700 read) | `theories/Analysis/Young.v` | 7114 | 193 | reproved [3] |
-| ProbTheory/RandomVariableLpR (`IsLp` and its closure instances, `IsL1_Finite`, lines 1-470 read) | `theories/Measure/LpIntegrable.v` | 4680 | 219 | reproved [4] |
-| ProbTheory/RandomVariableLpR (`Minkowski_rv` to `Minkowski`, lines 1060-1190 read) | `theories/Measure/Minkowski.v` | 4680 | 130 | reproved (the bound at `a`, `b` strictly above the norms, so upstream's three zero-norm cases become one limit) |
-| ProbTheory/RandomVariableLpR (`IsLp_down_le`, `IsLp_Finite`, lines 244-435 read) | `theories/Probability/LpRandom.v` | 4680 | 146 | reproved (the bound `1 + power (Rabs f) p`; the monotonicity of the norms in the exponent, by Hölder, is original) |
-| ProbTheory/RandomVariableLpR [5] | `theories/Measure/LpSpace.v` | 4680 | 177 | reproved [6] |
-| ProbTheory/RandomVariableLinf [7] | `theories/Measure/EssentialSup.v` | 2634 | 222 | reproved [8] |
-| ProbTheory/RandomVariableLinf [9] | `theories/Measure/LinfIntegrable.v` | 2634 | 165 | reproved (bounds carried by `ae`; the scaling law by dividing by `Rabs c`) |
-| ProbTheory/RandomVariableLinf (`LiRRV`, `LiRRV_eq`, `LiRRVq` and its operations and norm laws, lines 1000-1400 read) | `theories/Measure/LinfSpace.v` | 2634 | 153 | reproved (the kernel's `Colimits.Quotient`; the metric an `IsMetric` of section 12) |
-| ProbTheory/RandomVariableLpR (the finite sums inside `islp_Rbar_lim_telescope_abs`, lines 1860-1930 read) | `theories/Measure/LpSums.v` | 4680 | 154 | reproved [10] |
-| ProbTheory/RandomVariableLpR [11] | `theories/Measure/LpTelescope.v` | 4680 | 243 | reproved [12] |
-| ProbTheory/RandomVariableLpR [13] | `theories/Measure/LpComplete.v` | 4680 | 143 | reproved [14] |
-| ProbTheory/RandomVariableLinf (`uniformly_convergent_cauchy_almostR2`, `Linf_sequential_complete`, lines 1790-2110 read) | `theories/Measure/LinfComplete.v` | 2634 | 130 | reproved [15] |
-| ProbTheory/RandomVariableLpR [16] | `theories/Measure/LpSpaceComplete.v` | 4680 and 2634 | 116 | reproved [17] |
-| ProbTheory/RandomVariableLpR (`LpRRVq_AbelianGroup`, `LpRRVq_ModuleSpace`, lines 860-950 read) | `theories/Measure/LpModule.v` | 4680 | 84 | reproved [18] |
-| ProbTheory/RandomVariableL2 [19] | `theories/Measure/L2Inner.v` | 890 | 133 | reproved [20] |
-| ProbTheory/RandomVariableL2 [21] | `theories/Measure/L2Hilbert.v` | 890 | 124 | reproved [22] |
-| ProbTheory/OrthoProject (`prob_space_sa_sub`, `prob_space_sa_sub_LpRRV_lift`, lines 1-250 read) | `theories/Measure/SubSigma.v` | 669 | 139 | reproved [23] |
-| ProbTheory/OrthoProject [24] | `theories/Measure/L2Sub.v` | 669 | 141 | reproved [25] |
-| ProbTheory/ConditionalExpectation (`conditional_expectation_L2q`, `conditional_expectation_L2`, lines 4200-4300 read) | `theories/Measure/CondExpL2.v` | 9121 | 106 | reproved [26] |
-| ProbTheory/ConditionalExpectation [27] | `theories/Measure/CondExpOrder.v` | 9121 | 170 | reproved [28] |
-| ProbTheory/ConditionalExpectation [29] | `theories/Measure/CondExpTower.v` | 9121 | 144 | reproved [30] |
-| ProbTheory/ConditionalExpectation [31] | `theories/Measure/CondExpSets.v` | 9121 | 195 | reproved [32] |
-| ProbTheory/ConditionalExpectation [33] | `theories/Measure/IntegrableSets.v` | 9121 | 148 | reproved [34] |
-| ProbTheory/ConditionalExpectation (`IsLp_min_const_nat`, lines 4607-4626 read) | `theories/Measure/IntegrableTruncation.v` | 9121 | 143 | reproved [35] |
-| ProbTheory/ConditionalExpectation [36] | `theories/Measure/CondExpL1Exists.v` | 9121 | 149 | reproved [37] |
-| ProbTheory/ConditionalExpectation [38] | `theories/Measure/CondExpL1.v` | 9121 | 144 | reproved [39] |
-| ProbTheory/ConditionalExpectation [40] | `theories/Measure/CondExpL1Laws.v` | 9121 | 238 | reproved [41] |
-| ProbTheory/ConditionalExpectation [42] | `theories/Measure/ExtendedSets.v` | 9121 | 205 | reproved [43] |
-| ProbTheory/ConditionalExpectation [44] | `theories/Measure/CondExpPosExists.v` | 9121 | 241 | reproved [45] |
-| ProbTheory/ConditionalExpectation [46] | `theories/Measure/CondExpPos.v` | 9121 | 163 | reproved [47] |
-| ProbTheory/ConditionalExpectation (`NonNegCondexp_factor_out`, lines 6032-6075 read) | `theories/Measure/CondExpPosFactor.v` | 9121 | 216 | reproved [48] |
-| ProbTheory/VectorConditionalExpectation [49] | `theories/Measure/CondExpVector.v` | 739 | 183 | reproved [50] |
-| ProbTheory/VectorConditionalExpectation [51] | `theories/Measure/CondExpVectorLaws.v` | 739 | 230 | reproved [52] |
-| ProbTheory/Martingale [53] | `theories/Probability/Filtration.v` | 2185 | 142 | reproved (stopping times with values in `nat`, not `option nat`; the filtration a class over families of subsets) |
-| ProbTheory/Martingale [54] | `theories/Probability/Martingale.v` | 2185 | 223 | reproved [55] |
-| ProbTheory/Martingale [56] | `theories/Probability/StoppedProcess.v` | 3708 | 207 | reproved (transforms by the indicators of predictable sets only; the stopped process the transform by `{n < τ}`) |
-| ProbTheory/MartingaleStopped [57] | `theories/Probability/OptionalStopping.v` | 1523 | 133 | reproved [58] |
-| ProbTheory/MartingaleConvergence [59] | `theories/Probability/Upcrossings.v` | 3763 | 111 | reproved [60] |
-| ProbTheory/MartingaleConvergence [61] | `theories/Probability/UpcrossingStates.v` | 3763 | 169 | reproved [62] |
-| ProbTheory/MartingaleConvergence [63] | `theories/Probability/UpcrossingInequality.v` | 3763 | 150 | reproved [64] |
-| ProbTheory/MartingaleConvergence (the pointwise step of `martingale_convergence`, lines 2748-2756 and 2850-2880 read) | `theories/Probability/Oscillation.v` | 3763 | 179 | reproved [65] |
-| ProbTheory/MartingaleConvergence [66] | `theories/Probability/UpcrossingCount.v` | 3763 | 121 | reproved [67] |
-| ProbTheory/MartingaleConvergence [68] | `theories/Probability/MartingaleConvergence.v` | 3763 | 241 | reproved [69] |
-| ProbTheory/Dynkin (`Pi_system`, `Lambda_system`, `lambda_complement_alt`, `Pi_Lambda_sa`, lines 1-353 read) | `theories/Measure/PiLambda.v` | 697 | 194 | reproved [70] |
-| ProbTheory/Dynkin [71] | `theories/Measure/Dynkin.v` | 697 | 147 | reproved [72] |
-| ProbTheory/Dynkin (`pi_prob_extension_unique`, lines 544-648 read) | `theories/Measure/MeasureUnique.v` | 697 | 128 | reproved [73] |
-| QLearn/infprod [74] | `theories/Analysis/InfiniteProduct.v` | 2035 | 159 | reproved [75] |
-| QLearn/infprod [76] | `theories/Analysis/ProductLogSum.v` | 2035 | 93 | reproved [77] |
-| QLearn/infprod [78] | `theories/Analysis/ProductDivergent.v` | 2035 | 138 | reproved [79] |
-| QLearn/infprod [80] | `theories/Analysis/RecursionBound.v` | 2035 | 228 | reproved [81] |
-| QLearn/infprod (section `Generalized_Harmonic_Series`, lines 1582-1911 read) | `theories/Analysis/HarmonicSeries.v` | 2035 | 181 | reproved [82] |
-| QLearn/infprod (`Robbins_Monro_0` to `Robbins_Monro_2d`, `is_derive_Rsqr`, lines 1913-2035 read) | `theories/Analysis/RobbinsMonro.v` | 2035 | 126 | reproved [83] |
-| QLearn/Dvoretzky [84] | `theories/Analysis/ProductBounds.v` | 4167 | 129 | reproved [85] |
-| QLearn/Dvoretzky (`DS_1_helper`, `DS_1_part1`, `DS_1_part2`, lines 745-1282 read) | `theories/Analysis/DermanSacksCore.v` | 4167 | 145 | reproved [86] |
-| QLearn/Dvoretzky (`DS_lemma1`, lines 1283-1521 read) | `theories/Analysis/DermanSacks.v` | 4167 | 158 | reproved [87] |
-| utils/Sums (`no_worst_converge_div`, lines 2568-2600 read) | `theories/Analysis/SeriesThresholds.v` | 2603 | 169 | reproved [88] |
-| QLearn/Dvoretzky (`DS_Dvor_11_12_Y_fun`, `DS_Dvor_11_12_Y`, lines 1522-1615 read) | `theories/Probability/SmallNoise.v` | 4167 | 104 | reproved [89] |
-| QLearn/Dvoretzky (the bound `Haux` and the pathwise part of `Dvoretzky_DS`, lines 1835-1904 read) | `theories/Analysis/SignClamp.v` | 4167 | 137 | reproved [90] |
-| utils/Sums (`no_best_diverge`, lines 2495-2531 read), QLearn/Dvoretzky (`Dvoretzky_DS_scale_prop`, lines 2296-2361 read) | `theories/Analysis/DivergentScale.v` | 4167 | 206 | reproved [91] |
-| QLearn/Dvoretzky [92] | `theories/Probability/NoiseMoment.v` | 4167 | 147 | reproved [93] |
-| QLearn/Tsitsiklis [94] | `theories/Probability/BelowLevel.v` | 11973 | 91 | reproved [95] |
-| QLearn/uniform_converge [96] | `theories/Measure/UniformAE.v` | 424 | 117 | reproved [97] |
-| QLearn/jaakkola_vector [98] | `theories/Analysis/AveragingLimit.v` | 7583 | 124 | reproved [99] |
-| QLearn/jaakkola_vector [100] | `theories/Analysis/PowerProduct.v` | 7583 | 154 | reproved [101] |
+| FormalML module | Quince file | Upstream lines | Port kind |
+| --- | --- | --- | --- |
+| ProbTheory/RealVectorHilbert (`Rvector_PreHilbert`, `Rvector_lim_complete`, `Rvector_Hilbert`, lines 1-1086 read) | `theories/Topology/Hilbert.v` | 1724 | reproved [1] |
+| utils/RealAdd (section `power`, lines 1650-2010 read) | `theories/Analysis/RealPower.v` | 7114 | reproved [2] |
+| utils/RealAdd (`derivable_pt_lim_power'`, lines 1978-2010 read) | `theories/Analysis/PowerContinuity.v` | 7114 | reproved (continuity from the ε-δ form through `exp` and `ln`, not derivatives; zero included) |
+| utils/RealAdd (`power_convex`, `power_ineq_convex`, `youngs_ineq`, section `power_minkowski`, lines 2078-2700 read) | `theories/Analysis/Young.v` | 7114 | reproved [3] |
+| ProbTheory/RandomVariableLpR (`IsLp` and its closure instances, `IsL1_Finite`, lines 1-470 read) | `theories/Measure/LpIntegrable.v` | 4680 | reproved [4] |
+| ProbTheory/RandomVariableLpR (`Minkowski_rv` to `Minkowski`, lines 1060-1190 read) | `theories/Measure/Minkowski.v` | 4680 | reproved (the bound at `a`, `b` strictly above the norms, so upstream's three zero-norm cases become one limit) |
+| ProbTheory/RandomVariableLpR (`IsLp_down_le`, `IsLp_Finite`, lines 244-435 read) | `theories/Probability/LpRandom.v` | 4680 | reproved (the bound `1 + power (Rabs f) p`; the monotonicity of the norms in the exponent, by Hölder, is original) |
+| ProbTheory/RandomVariableLpR [5] | `theories/Measure/LpSpace.v` | 4680 | reproved [6] |
+| ProbTheory/RandomVariableLinf [7] | `theories/Measure/EssentialSup.v` | 2634 | reproved [8] |
+| ProbTheory/RandomVariableLinf [9] | `theories/Measure/LinfIntegrable.v` | 2634 | reproved (bounds carried by `ae`; the scaling law by dividing by `Rabs c`) |
+| ProbTheory/RandomVariableLinf (`LiRRV`, `LiRRV_eq`, `LiRRVq` and its operations and norm laws, lines 1000-1400 read) | `theories/Measure/LinfSpace.v` | 2634 | reproved (the kernel's `Colimits.Quotient`; the metric an `IsMetric` of section 12) |
+| ProbTheory/RandomVariableLpR (the finite sums inside `islp_Rbar_lim_telescope_abs`, lines 1860-1930 read) | `theories/Measure/LpSums.v` | 4680 | reproved [10] |
+| ProbTheory/RandomVariableLpR [11] | `theories/Measure/LpTelescope.v` | 4680 | reproved [12] |
+| ProbTheory/RandomVariableLpR [13] | `theories/Measure/LpComplete.v` | 4680 | reproved [14] |
+| ProbTheory/RandomVariableLinf (`uniformly_convergent_cauchy_almostR2`, `Linf_sequential_complete`, lines 1790-2110 read) | `theories/Measure/LinfComplete.v` | 2634 | reproved [15] |
+| ProbTheory/RandomVariableLpR [16] | `theories/Measure/LpSpaceComplete.v` | 4680 and 2634 | reproved [17] |
+| ProbTheory/RandomVariableLpR (`LpRRVq_AbelianGroup`, `LpRRVq_ModuleSpace`, lines 860-950 read) | `theories/Measure/LpModule.v` | 4680 | reproved [18] |
+| ProbTheory/RandomVariableL2 [19] | `theories/Measure/L2Inner.v` | 890 | reproved [20] |
+| ProbTheory/RandomVariableL2 [21] | `theories/Measure/L2Hilbert.v` | 890 | reproved [22] |
+| ProbTheory/OrthoProject (`prob_space_sa_sub`, `prob_space_sa_sub_LpRRV_lift`, lines 1-250 read) | `theories/Measure/SubSigma.v` | 669 | reproved [23] |
+| ProbTheory/OrthoProject [24] | `theories/Measure/L2Sub.v` | 669 | reproved [25] |
+| ProbTheory/ConditionalExpectation (`conditional_expectation_L2q`, `conditional_expectation_L2`, lines 4200-4300 read) | `theories/Measure/CondExpL2.v` | 9121 | reproved [26] |
+| ProbTheory/ConditionalExpectation [27] | `theories/Measure/CondExpOrder.v` | 9121 | reproved [28] |
+| ProbTheory/ConditionalExpectation [29] | `theories/Measure/CondExpTower.v` | 9121 | reproved [30] |
+| ProbTheory/ConditionalExpectation [31] | `theories/Measure/CondExpSets.v` | 9121 | reproved [32] |
+| ProbTheory/ConditionalExpectation [33] | `theories/Measure/IntegrableSets.v` | 9121 | reproved [34] |
+| ProbTheory/ConditionalExpectation (`IsLp_min_const_nat`, lines 4607-4626 read) | `theories/Measure/IntegrableTruncation.v` | 9121 | reproved [35] |
+| ProbTheory/ConditionalExpectation [36] | `theories/Measure/CondExpL1Exists.v` | 9121 | reproved [37] |
+| ProbTheory/ConditionalExpectation [38] | `theories/Measure/CondExpL1.v` | 9121 | reproved [39] |
+| ProbTheory/ConditionalExpectation [40] | `theories/Measure/CondExpL1Laws.v` | 9121 | reproved [41] |
+| ProbTheory/ConditionalExpectation [42] | `theories/Measure/ExtendedSets.v` | 9121 | reproved [43] |
+| ProbTheory/ConditionalExpectation [44] | `theories/Measure/CondExpPosExists.v` | 9121 | reproved [45] |
+| ProbTheory/ConditionalExpectation [46] | `theories/Measure/CondExpPos.v` | 9121 | reproved [47] |
+| ProbTheory/ConditionalExpectation (`NonNegCondexp_factor_out`, lines 6032-6075 read) | `theories/Measure/CondExpPosFactor.v` | 9121 | reproved [48] |
+| ProbTheory/VectorConditionalExpectation [49] | `theories/Measure/CondExpVector.v` | 739 | reproved [50] |
+| ProbTheory/VectorConditionalExpectation [51] | `theories/Measure/CondExpVectorLaws.v` | 739 | reproved [52] |
+| ProbTheory/Martingale [53] | `theories/Probability/Filtration.v` | 2185 | reproved (stopping times with values in `nat`, not `option nat`; the filtration a class over families of subsets) |
+| ProbTheory/Martingale [54] | `theories/Probability/Martingale.v` | 2185 | reproved [55] |
+| ProbTheory/Martingale [56] | `theories/Probability/StoppedProcess.v` | 3708 | reproved (transforms by the indicators of predictable sets only; the stopped process the transform by `{n < τ}`) |
+| ProbTheory/MartingaleStopped [57] | `theories/Probability/OptionalStopping.v` | 1523 | reproved [58] |
+| ProbTheory/MartingaleConvergence [59] | `theories/Probability/Upcrossings.v` | 3763 | reproved [60] |
+| ProbTheory/MartingaleConvergence [61] | `theories/Probability/UpcrossingStates.v` | 3763 | reproved [62] |
+| ProbTheory/MartingaleConvergence [63] | `theories/Probability/UpcrossingInequality.v` | 3763 | reproved [64] |
+| ProbTheory/MartingaleConvergence (the pointwise step of `martingale_convergence`, lines 2748-2756 and 2850-2880 read) | `theories/Probability/Oscillation.v` | 3763 | reproved [65] |
+| ProbTheory/MartingaleConvergence [66] | `theories/Probability/UpcrossingCount.v` | 3763 | reproved [67] |
+| ProbTheory/MartingaleConvergence [68] | `theories/Probability/MartingaleConvergence.v` | 3763 | reproved [69] |
+| ProbTheory/Dynkin (`Pi_system`, `Lambda_system`, `lambda_complement_alt`, `Pi_Lambda_sa`, lines 1-353 read) | `theories/Measure/PiLambda.v` | 697 | reproved [70] |
+| ProbTheory/Dynkin [71] | `theories/Measure/Dynkin.v` | 697 | reproved [72] |
+| ProbTheory/Dynkin (`pi_prob_extension_unique`, lines 544-648 read) | `theories/Measure/MeasureUnique.v` | 697 | reproved [73] |
+| QLearn/infprod [74] | `theories/Analysis/InfiniteProduct.v` | 2035 | reproved [75] |
+| QLearn/infprod [76] | `theories/Analysis/ProductLogSum.v` | 2035 | reproved [77] |
+| QLearn/infprod [78] | `theories/Analysis/ProductDivergent.v` | 2035 | reproved [79] |
+| QLearn/infprod [80] | `theories/Analysis/RecursionBound.v` | 2035 | reproved [81] |
+| QLearn/infprod (section `Generalized_Harmonic_Series`, lines 1582-1911 read) | `theories/Analysis/HarmonicSeries.v` | 2035 | reproved [82] |
+| QLearn/infprod (`Robbins_Monro_0` to `Robbins_Monro_2d`, `is_derive_Rsqr`, lines 1913-2035 read) | `theories/Analysis/RobbinsMonro.v` | 2035 | reproved [83] |
+| QLearn/Dvoretzky [84] | `theories/Analysis/ProductBounds.v` | 4167 | reproved [85] |
+| QLearn/Dvoretzky (`DS_1_helper`, `DS_1_part1`, `DS_1_part2`, lines 745-1282 read) | `theories/Analysis/DermanSacksCore.v` | 4167 | reproved [86] |
+| QLearn/Dvoretzky (`DS_lemma1`, lines 1283-1521 read) | `theories/Analysis/DermanSacks.v` | 4167 | reproved [87] |
+| utils/Sums (`no_worst_converge_div`, lines 2568-2600 read) | `theories/Analysis/SeriesThresholds.v` | 2603 | reproved [88] |
+| QLearn/Dvoretzky (`DS_Dvor_11_12_Y_fun`, `DS_Dvor_11_12_Y`, lines 1522-1615 read) | `theories/Probability/SmallNoise.v` | 4167 | reproved [89] |
+| QLearn/Dvoretzky (the bound `Haux` and the pathwise part of `Dvoretzky_DS`, lines 1835-1904 read) | `theories/Analysis/SignClamp.v` | 4167 | reproved [90] |
+| utils/Sums (`no_best_diverge`, lines 2495-2531 read), QLearn/Dvoretzky (`Dvoretzky_DS_scale_prop`, lines 2296-2361 read) | `theories/Analysis/DivergentScale.v` | 4167 | reproved [91] |
+| QLearn/Dvoretzky [92] | `theories/Probability/NoiseMoment.v` | 4167 | reproved [93] |
+| QLearn/Tsitsiklis [94] | `theories/Probability/BelowLevel.v` | 11973 | reproved [95] |
+| QLearn/uniform_converge [96] | `theories/Measure/UniformAE.v` | 424 | reproved [97] |
+| QLearn/jaakkola_vector [98] | `theories/Analysis/AveragingLimit.v` | 7583 | reproved [99] |
+| QLearn/jaakkola_vector [100] | `theories/Analysis/PowerProduct.v` | 7583 | reproved [101] |
 
 Notes:
 

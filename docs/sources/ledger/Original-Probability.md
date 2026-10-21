@@ -4,59 +4,59 @@ Rows for the original files (no upstream proof) under `theories/Probability/`, `
 Their history is in `Original.md`; the conventions are in
 `docs/sources/ledger.md`.
 
-| Quince file | Lines | Note |
-| --- | --- | --- |
-| `theories/Probability/FiniteSpace.v` | 146 | original (finite probability spaces, events and their laws, the uniform space) |
-| `theories/Probability/Conditional.v` | 107 | original (conditional probability, total probability, Bayes, independence) |
-| `theories/Probability/Expectation.v` | 99 | original (random variables and expectation; spaces from mass functions) |
-| `theories/Probability/Markov.v` | 89 | original (variance, Markov and Chebyshev) |
-| `theories/Probability/BinomialMoments.v` | 184 | original (the binomial distribution, its total mass, mean and variance by recursion) |
-| `theories/Probability/WeakLaw.v` | 76 | original (the weak law of large numbers for Bernoulli trials) |
-| `theories/Probability/Density.v` | 112 | original (densities, distribution functions, expectation and variance as relations with uniqueness) |
-| `theories/Probability/UniformDensity.v` | 205 | original (the uniform density, its distribution function, mean and variance) |
-| `theories/Probability/ExponentialDensity.v` | 183 | original (the exponential density, its distribution function, mean and variance) |
-| `theories/Probability/DiffEntropy.v` | 118 | original; Cover and Thomas, *Elements of Information Theory*, chapter 8, statements only |
-| `theories/Probability/NormalDensity.v` | 178 | original (the normal density, total mass from `gaussian_integral`, mean and variance) |
-| `theories/Probability/NormalEntropy.v` | 71 | original; Cover and Thomas, *Elements of Information Theory*, chapter 8, statement only [1] |
-| `theories/Probability/DensityKL.v` | 125 | original; Cover and Thomas, *Elements of Information Theory*, chapter 8, statements only |
-| `theories/Probability/ProbabilityMeasure.v` | 172 | original over `Measure/FiniteMeasure` and `MeasureMonotone` [2] |
-| `theories/Probability/RandomVariable.v` | 89 | original over `Measure/Borel` and `Pushforward` [3] |
-| `theories/Probability/DistributionFunction.v` | 124 | original over `Measure/MeasureContinuity` [4] |
-| `theories/Probability/FiniteSelection.v` | 184 | original over `Hierarchy/HPropLattice` and `Subsets` [5] |
-| `theories/Probability/Independence.v` | 162 | original over `Probability/FiniteSelection` and `RandomVariable` [6] |
-| `theories/Probability/IndependentComplements.v` | 207 | original over `Probability/Independence` [7] |
-| `theories/Probability/UnionBound.v` | 114 | original over `Measure/MeasureContinuity` [8] |
-| `theories/Probability/BorelCantelli.v` | 196 | original over `Probability/UnionBound` and `IndependentComplements` [9] |
-| `theories/Probability/LebesgueExpectation.v` | 185 | original over `Measure/ChangeOfVariables`, `IntegralLinear` and `IndicatorReal` [10] |
-| `theories/Probability/FiniteLebesgue.v` | 234 | original over `Probability/LebesgueExpectation`, `Expectation` and `Combinatorics/FiniteSum` [11] |
-| `theories/Probability/DensityMeasure.v` | 187 | original over `Measure/WithDensity`, `LebesgueRiemann`, `DominatedConvergence` and `Probability/Density` [12] |
-| `theories/Probability/MarkovIntegral.v` | 142 | original over `Probability/LebesgueExpectation` and `Measure/IntegralLinear` [13] |
-| `theories/Probability/IndependentSimple.v` | 210 | original over `Probability/Independence`, `LebesgueExpectation` and `Measure/ExtendedToReal` [14] |
-| `theories/Probability/IndependentNonneg.v` | 200 | original over `Probability/IndependentSimple` and `Measure/SimpleApproximation`, `DominatedConvergence` [15] |
-| `theories/Probability/IndependentProduct.v` | 161 | original over `Probability/IndependentNonneg` [16] |
-| `theories/Probability/VarianceSum.v` | 208 | original over `Probability/IndependentProduct` and `MarkovIntegral` [17] |
-| `theories/Probability/StrongLawBounds.v` | 217 | original over `Probability/VarianceSum`, `MarkovIntegral` and `Analysis/SquareSums` [18] |
-| `theories/Probability/StrongLaw.v` | 204 | original over `Probability/StrongLawBounds`, `BorelCantelli` and `Analysis/InverseSquares` [19] |
-| `theories/Probability/StrongLawIID.v` | 124 | original over `Probability/StrongLaw` and `LebesgueExpectation` [20] |
-| `theories/Probability/NullEvents.v` | 95 | original over `Probability/BorelCantelli` and `Analysis/MonotoneConvergence` [21] |
-| `theories/Probability/Truncation.v` | 244 | original over `Probability/MarkovIntegral`, `Measure/DominatedConvergence` and `Analysis/GeometricIndices` [22] |
-| `theories/Probability/EtemadiBounds.v` | 243 | original over `Probability/Truncation`, `VarianceSum`, `MarkovIntegral` and `Analysis/GeometricIndices` [23] |
-| `theories/Probability/EtemadiNonneg.v` | 220 | original over `Probability/EtemadiBounds`, `NullEvents`, `Analysis/Cesaro` and `GeometricInterpolation` [24] |
-| `theories/Probability/Etemadi.v` | 161 | original over `Probability/EtemadiNonneg` [25] |
-| `theories/Statistics/LinearRegression.v` | 203 | original over section 11's `LinearMap`, `LeastSquares` and `Symmetric` [26] |
-| `theories/Probability/SquareMartingale.v` | 167 | original over `Probability/MartingaleConvergence` [27] |
-| `theories/Probability/CondExpIndependent.v` | 174 | original over `Measure/CondExpTower`, `CondExpSets` and `Probability/Independence` [28] |
-| `theories/Probability/SubGaussian.v` | 192 | original over `Analysis/HoeffdingBound` and `Probability/MarkovIntegral` [29] |
-| `theories/Probability/IndependentBlock.v` | 191 | original over `Measure/MeasureUnique`, `Probability/Independence` and `IndependentProduct` [30] |
-| `theories/Probability/Hoeffding.v` | 179 | original over `Probability/IndependentBlock`, `SubGaussian` and `UnionBound` [31] |
-| `theories/Probability/MartingaleDifference.v` | 139 | original over `Measure/CondExpRealFactor` and `Analysis/HoeffdingBound` [32] |
-| `theories/Probability/Azuma.v` | 230 | original over `Probability/MartingaleDifference`, `Martingale` and `SubGaussian` [33] |
-| `theories/Probability/Bernstein.v` | 181 | original over `Probability/BinomialMoments`, `Analysis/PolyFun` and `UniformContinuity` [34] |
-| `theories/Probability/Weierstrass.v` | 116 | original over `Probability/Bernstein` [35] |
-| `theories/Probability/ClosureLattice.v` | 133 | original over `Probability/Weierstrass`, `Topology/RealContinuous` and `FunctionAlgebra` [36] |
-| `theories/Probability/StoneWeierstrass.v` | 196 | original over `Probability/ClosureLattice` and `Topology/Compact` [37] |
-| `theories/Probability/RobbinsSiegmund.v` | 194 | original over `Probability/MartingaleConvergence` and `Analysis/RobbinsSiegmundPath` [38] |
-| `theories/Probability/FiniteUnion.v` | 117 | original over `Probability/ProbabilityMeasure` and `Combinatorics/FiniteSum` [39] |
+| Quince file | Note |
+| --- | --- |
+| `theories/Probability/FiniteSpace.v` | original (finite probability spaces, events and their laws, the uniform space) |
+| `theories/Probability/Conditional.v` | original (conditional probability, total probability, Bayes, independence) |
+| `theories/Probability/Expectation.v` | original (random variables and expectation; spaces from mass functions) |
+| `theories/Probability/Markov.v` | original (variance, Markov and Chebyshev) |
+| `theories/Probability/BinomialMoments.v` | original (the binomial distribution, its total mass, mean and variance by recursion) |
+| `theories/Probability/WeakLaw.v` | original (the weak law of large numbers for Bernoulli trials) |
+| `theories/Probability/Density.v` | original (densities, distribution functions, expectation and variance as relations with uniqueness) |
+| `theories/Probability/UniformDensity.v` | original (the uniform density, its distribution function, mean and variance) |
+| `theories/Probability/ExponentialDensity.v` | original (the exponential density, its distribution function, mean and variance) |
+| `theories/Probability/DiffEntropy.v` | original; Cover and Thomas, *Elements of Information Theory*, chapter 8, statements only |
+| `theories/Probability/NormalDensity.v` | original (the normal density, total mass from `gaussian_integral`, mean and variance) |
+| `theories/Probability/NormalEntropy.v` | original; Cover and Thomas, *Elements of Information Theory*, chapter 8, statement only [1] |
+| `theories/Probability/DensityKL.v` | original; Cover and Thomas, *Elements of Information Theory*, chapter 8, statements only |
+| `theories/Probability/ProbabilityMeasure.v` | original over `Measure/FiniteMeasure` and `MeasureMonotone` [2] |
+| `theories/Probability/RandomVariable.v` | original over `Measure/Borel` and `Pushforward` [3] |
+| `theories/Probability/DistributionFunction.v` | original over `Measure/MeasureContinuity` [4] |
+| `theories/Probability/FiniteSelection.v` | original over `Hierarchy/HPropLattice` and `Subsets` [5] |
+| `theories/Probability/Independence.v` | original over `Probability/FiniteSelection` and `RandomVariable` [6] |
+| `theories/Probability/IndependentComplements.v` | original over `Probability/Independence` [7] |
+| `theories/Probability/UnionBound.v` | original over `Measure/MeasureContinuity` [8] |
+| `theories/Probability/BorelCantelli.v` | original over `Probability/UnionBound` and `IndependentComplements` [9] |
+| `theories/Probability/LebesgueExpectation.v` | original over `Measure/ChangeOfVariables`, `IntegralLinear` and `IndicatorReal` [10] |
+| `theories/Probability/FiniteLebesgue.v` | original over `Probability/LebesgueExpectation`, `Expectation` and `Combinatorics/FiniteSum` [11] |
+| `theories/Probability/DensityMeasure.v` | original over `Measure/WithDensity`, `LebesgueRiemann`, `DominatedConvergence` and `Probability/Density` [12] |
+| `theories/Probability/MarkovIntegral.v` | original over `Probability/LebesgueExpectation` and `Measure/IntegralLinear` [13] |
+| `theories/Probability/IndependentSimple.v` | original over `Probability/Independence`, `LebesgueExpectation` and `Measure/ExtendedToReal` [14] |
+| `theories/Probability/IndependentNonneg.v` | original over `Probability/IndependentSimple` and `Measure/SimpleApproximation`, `DominatedConvergence` [15] |
+| `theories/Probability/IndependentProduct.v` | original over `Probability/IndependentNonneg` [16] |
+| `theories/Probability/VarianceSum.v` | original over `Probability/IndependentProduct` and `MarkovIntegral` [17] |
+| `theories/Probability/StrongLawBounds.v` | original over `Probability/VarianceSum`, `MarkovIntegral` and `Analysis/SquareSums` [18] |
+| `theories/Probability/StrongLaw.v` | original over `Probability/StrongLawBounds`, `BorelCantelli` and `Analysis/InverseSquares` [19] |
+| `theories/Probability/StrongLawIID.v` | original over `Probability/StrongLaw` and `LebesgueExpectation` [20] |
+| `theories/Probability/NullEvents.v` | original over `Probability/BorelCantelli` and `Analysis/MonotoneConvergence` [21] |
+| `theories/Probability/Truncation.v` | original over `Probability/MarkovIntegral`, `Measure/DominatedConvergence` and `Analysis/GeometricIndices` [22] |
+| `theories/Probability/EtemadiBounds.v` | original over `Probability/Truncation`, `VarianceSum`, `MarkovIntegral` and `Analysis/GeometricIndices` [23] |
+| `theories/Probability/EtemadiNonneg.v` | original over `Probability/EtemadiBounds`, `NullEvents`, `Analysis/Cesaro` and `GeometricInterpolation` [24] |
+| `theories/Probability/Etemadi.v` | original over `Probability/EtemadiNonneg` [25] |
+| `theories/Statistics/LinearRegression.v` | original over section 11's `LinearMap`, `LeastSquares` and `Symmetric` [26] |
+| `theories/Probability/SquareMartingale.v` | original over `Probability/MartingaleConvergence` [27] |
+| `theories/Probability/CondExpIndependent.v` | original over `Measure/CondExpTower`, `CondExpSets` and `Probability/Independence` [28] |
+| `theories/Probability/SubGaussian.v` | original over `Analysis/HoeffdingBound` and `Probability/MarkovIntegral` [29] |
+| `theories/Probability/IndependentBlock.v` | original over `Measure/MeasureUnique`, `Probability/Independence` and `IndependentProduct` [30] |
+| `theories/Probability/Hoeffding.v` | original over `Probability/IndependentBlock`, `SubGaussian` and `UnionBound` [31] |
+| `theories/Probability/MartingaleDifference.v` | original over `Measure/CondExpRealFactor` and `Analysis/HoeffdingBound` [32] |
+| `theories/Probability/Azuma.v` | original over `Probability/MartingaleDifference`, `Martingale` and `SubGaussian` [33] |
+| `theories/Probability/Bernstein.v` | original over `Probability/BinomialMoments`, `Analysis/PolyFun` and `UniformContinuity` [34] |
+| `theories/Probability/Weierstrass.v` | original over `Probability/Bernstein` [35] |
+| `theories/Probability/ClosureLattice.v` | original over `Probability/Weierstrass`, `Topology/RealContinuous` and `FunctionAlgebra` [36] |
+| `theories/Probability/StoneWeierstrass.v` | original over `Probability/ClosureLattice` and `Topology/Compact` [37] |
+| `theories/Probability/RobbinsSiegmund.v` | original over `Probability/MartingaleConvergence` and `Analysis/RobbinsSiegmundPath` [38] |
+| `theories/Probability/FiniteUnion.v` | original over `Probability/ProbabilityMeasure` and `Combinatorics/FiniteSum` [39] |
 
 Notes:
 

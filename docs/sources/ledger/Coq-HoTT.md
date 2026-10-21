@@ -13,88 +13,88 @@
   `reproved` when the shape changed, `adapted` when only names and scope
   handling changed.
 
-| Coq-HoTT module | Quince file | Upstream lines | Quince lines | Port kind |
-| --- | --- | --- | --- | --- |
-| HoTT.Classes.interfaces.canonical_names (operation classes) | `theories/Hierarchy/Operations.v` | 513 | 95 | reproved [1] |
-| HoTT.Classes.interfaces.canonical_names (`mc_scope` notations) | `theories/Hierarchy/Notations.v` | 513 | 90 | adapted [2] |
-| HoTT.Classes.interfaces.orders and canonical_names | `theories/Hierarchy/Orders.v` | 199 | 230 | reproved [3] |
-| HoTT.Classes.interfaces.abstract_algebra | `theories/Hierarchy/Apartness.v` | 463 | 128 | reproved [4] |
-| HoTT.Classes.interfaces.abstract_algebra (`IsSemiGroup` through `IsAbGroup`) | `theories/Hierarchy/Monoid.v` | 463 | 239 | reproved [5] |
-| HoTT.Classes.interfaces.abstract_algebra | `theories/Hierarchy/Ring.v` | 463 | 231 | reproved [6] |
-| HoTT.Classes.interfaces.abstract_algebra | `theories/Hierarchy/Field.v` | 463 | 128 | reproved [7] |
-| HoTT.Classes.theory.apartness, Classes.theory.fields; also UniMath Algebra.Apartness, Algebra.ConstructiveStructures | `theories/Hierarchy/ApartRing.v` | 548 | 184 | reproved [8] |
-| HoTT.Classes.theory.fields; also UniMath Algebra.ConstructiveStructures | `theories/Hierarchy/ConstructiveField.v` | 318 | 144 | reproved [9] |
-| HoTT.Classes.interfaces.orders, Classes.orders.orders | `theories/Hierarchy/PseudoOrder.v` | 762 | 192 | reproved [10] |
-| HoTT.Classes.interfaces.orders, Classes.orders.rings, Classes.orders.semirings | `theories/Hierarchy/PseudoOrderedRing.v` | 1540 | 179 | reproved [11] |
-| HoTT.Classes.interfaces.orders, Classes.orders.lattices | `theories/Hierarchy/LatticeOfOrder.v` | 855 | 152 | reproved [12] |
-| HoTT.Classes.interfaces.orders, Classes.orders.fields; HoTT Book section 11.2 | `theories/Hierarchy/ConstructiveOrderedField.v` | 295 | 114 | reproved [13] |
-| HoTT.Classes.orders.orders, Classes.orders.lattices | `theories/Hierarchy/DecidablePseudoOrder.v` | 1219 | 129 | reproved [14] |
-| HoTT.Classes.interfaces.orders | `theories/Hierarchy/OrderedRing.v` | 199 | 240 | reproved [15] |
-| HoTT.Classes.implementations.peano_naturals (semiring, order, distance) and Classes.theory.naturals (initiality) | `theories/Numbers/Nat.v` | 960 | 196 | reproved [16] |
-| HoTT.Classes.implementations.natpair_integers (ring, integral domain) | `theories/Numbers/Int.v` | 1116 | 154 | reproved (on the kernel's `Spaces.Int`, not a quotient of pairs; the zero-product law by signs) |
-| HoTT.Classes.implementations.natpair_integers (the semiring orders) | `theories/Numbers/IntOrder.v` | 1116 | 226 | reproved [17] |
-| HoTT.Classes.implementations.field_of_fractions [18] | `theories/Numbers/Rationals.v` | 560 | 166 | reproved [19] |
-| HoTT.Classes.implementations.field_of_fractions (module Frac ring laws, FracField `F_ring`) | `theories/Numbers/RationalsRing.v` | 560 | 118 | reproved (each law one `int_ring` call after quotient induction into an hProp; no Funext) |
-| HoTT.Classes.implementations.field_of_fractions (FracField) | `theories/Numbers/RationalsField.v` | 560 | 216 | reproved [20] |
-| HoTT.Sets.Ordinals (Accessible, WellFounded, irreflexive_ordinal_relation) | `theories/OrderTheory/WellFounded.v` | 840 | 219 | reproved [21] |
-| HoTT.Sets.Ordinals [22] | `theories/OrderTheory/Ordinal.v` | 840 | 231 | reproved [23] |
-| HoTT.Sets.Ordinals [24] | `theories/OrderTheory/Simulation.v` | 840 | 219 | reproved [25] |
-| HoTT.Sets.Ordinals [26] | `theories/OrderTheory/InitialSegment.v` | 840 | 168 | reproved [27] |
-| HoTT.Sets.Ordinals [28] | `theories/OrderTheory/OrdinalOfOrdinals.v` | 840 | 155 | reproved [29] |
-| HoTT.Sets.Ordinals (successor, lt_successor) | `theories/OrderTheory/OrdinalSuccessor.v` | 840 | 112 | adapted (the order on `A + Unit` an instance; `PropResizing` dropped) |
-| HoTT.Sets.Ordinals (Section Image, limit, le_on_Ordinal, limit_is_upper_bound) | `theories/OrderTheory/OrdinalLimit.v` | 840 | 154 | reproved [30] |
-| HoTT.Algebra.Groups.Group | `theories/Algebra/GroupHom.v` | 1311 | 94 | reproved [31] |
-| HoTT.Algebra.Groups.Subgroup | `theories/Algebra/Subgroup.v` | 1382 | 139 | reproved (a class over a predicate with explicit operations; the group of a subgroup as Hierarchy's `Group` record) |
-| HoTT.Algebra.Groups.Subgroup | `theories/Algebra/KernelImage.v` | 1382 | 87 | reproved [32] |
-| HoTT.Algebra.Groups.Subgroup | `theories/Algebra/SubgroupGenerated.v` | 1382 | 85 | adapted (the words over explicit operations; the subgroup through the one-step criterion) |
-| HoTT.Algebra.Groups.Subgroup | `theories/Algebra/NormalSubgroup.v` | 1382 | 174 | reproved [33] |
-| HoTT.Algebra.Groups.QuotientGroup | `theories/Algebra/QuotientGroup.v` | 414 | 139 | reproved [34] |
-| HoTT.Algebra.Groups.QuotientGroup, Classes.theory.ua_first_isomorphism | `theories/Algebra/FirstIsomorphism.v` | 687 | 106 | reproved (injectivity by gluing classes, Funext only; equivalences by surjective embedding) |
-| HoTT.Classes.theory.ua_second_isomorphism, Algebra.Groups.Subgroup | `theories/Algebra/SecondIsomorphism.v` | 1610 | 126 | reproved [35] |
-| HoTT.Classes.theory.ua_third_isomorphism | `theories/Algebra/ThirdIsomorphism.v` | 195 | 106 | reproved (the group form (G/N)/(M/N) ≃ G/M; M/N as the image predicate of a homomorphism into G/N) |
-| HoTT.Algebra.AbGroups.TensorProduct | `theories/Tensor/TensorProduct.v` | 857 | 157 | reproved [36] |
-| HoTT.Algebra.AbGroups.TensorProduct | `theories/Tensor/TensorRec.v` | 857 | 134 | reproved [37] |
-| HoTT.Algebra.AbGroups.TensorProduct | `theories/Tensor/TensorFunctor.v` | 857 | 168 | reproved [38] |
-| HoTT.Algebra.AbGroups.TensorProduct | `theories/Tensor/TensorUnit.v` | 857 | 108 | reproved [39] |
-| HoTT.Algebra.AbGroups.TensorProduct | `theories/Tensor/TensorAssoc.v` | 857 | 193 | reproved [40] |
-| HoTT.Algebra.Groups.QuotientGroup, Algebra.Groups.Subgroup | `theories/Algebra/LeftCoset.v` | 1796 | 96 | reproved [41] |
-| HoTT.Algebra.Groups.Finite | `theories/Algebra/Lagrange.v` | 64 | 70 | reproved [42] |
-| HoTT.Algebra.AbGroups.AbHom (the functoriality of `ab_hom`) | `theories/Algebra/AbHom.v` | 143 | 136 | reproved (homomorphisms as maps with an `IsGroupHom` instance; pointwise operations directly, not through biproducts) |
-| HoTT.Algebra.AbGroups.Biproduct (injections, projections, its beta and eta laws) | `theories/Algebra/Biproduct.v` | 338 | 172 | reproved (a product of carriers with componentwise explicit operations; the bifunctor and twist lemmas left out) |
-| HoTT.Algebra.Groups.Group, Algebra.AbGroups.Z, Algebra.AbGroups.FiniteSum | `theories/Algebra/IntPower.v` | 1440 | 129 | reproved [43] |
-| HoTT.Algebra.AbGroups.Cyclic, Algebra.AbGroups.Z | `theories/Algebra/Cyclic.v` | 69 | 118 | reproved [44] |
-| HoTT.Algebra.Groups.FreeGroup | `theories/Algebra/FreeGroupWords.v` | 582 | 132 | reproved [45] |
-| HoTT.Algebra.Groups.FreeGroup | `theories/Algebra/FreeGroup.v` | 582 | 147 | reproved [46] |
-| HoTT.Algebra.Groups.Presentation, UniMath Algebra.Free_Monoids_and_Groups | `theories/Algebra/Presentation.v` | 165 | 120 | reproved [47] |
-| HoTT.Algebra.Rings.Ring | `theories/Algebra/RingHom.v` | 913 | 97 | reproved [48] |
-| HoTT.Algebra.Rings.Ideal | `theories/Algebra/Ideal.v` | 1253 | 161 | reproved [49] |
-| HoTT.Algebra.Rings.Ideal | `theories/Algebra/IdealGenerated.v` | 1253 | 133 | reproved (over the words of `SubgroupGenerated`; principal ideals of a commutative ring as multiples added) |
-| HoTT.Algebra.Rings.QuotientRing | `theories/Algebra/QuotientRing.v` | 184 | 130 | reproved [50] |
-| HoTT.Algebra.Rings.QuotientRing | `theories/Algebra/RingFirstIsomorphism.v` | 184 | 81 | reproved (injectivity of the induced map and the surjective case, not the isomorphism onto the image subring) |
-| HoTT.Algebra.Rings.Ring | `theories/Algebra/ProductRing.v` | 913 | 93 | reproved [51] |
-| HoTT.Algebra.Rings.ChineseRemainder | `theories/Algebra/ChineseRemainder.v` | 153 | 145 | reproved [52] |
-| HoTT.Algebra.Rings.Localization (the operation instances) | `theories/Algebra/Localization.v` | 548 | 150 | reproved [53] |
-| HoTT.Algebra.Rings.Localization (with `rng_localization_ind`) | `theories/Algebra/LocalizationRing.v` | 548 | 99 | reproved (every ring law by `cring_paths` on representatives; invertibility as an explicit inverse `1 / s`) |
-| HoTT.Algebra.Rings.Localization | `theories/Algebra/LocalizationRec.v` | 548 | 118 | reproved [54] |
-| HoTT.Algebra.Rings.Module | `theories/Algebra/Module.v` | 718 | 148 | reproved [55] |
-| HoTT.Algebra.Rings.Module | `theories/Algebra/ModuleHom.v` | 718 | 96 | reproved [56] |
-| HoTT.Algebra.Rings.Module | `theories/Algebra/Submodule.v` | 718 | 156 | reproved (predicates with instances; the zero and whole submodules, intersections, sums and preimages added) |
-| HoTT.Algebra.Rings.Module | `theories/Algebra/QuotientModule.v` | 718 | 151 | reproved [57] |
-| HoTT.Algebra.Rings.Vector, Algebra.Rings.KroneckerDelta | `theories/Algebra/FreeModule.v` | 365 | 97 | reproved [58] |
-| HoTT.Algebra.Rings.Matrix | `theories/Algebra/Matrix.v` | 1049 | 127 | reproved [59] |
-| HoTT.Algebra.Rings.Matrix | `theories/Algebra/MatrixRing.v` | 1049 | 147 | reproved [60] |
-| HoTT.Algebra.Rings.Matrix | `theories/Algebra/MatrixTranspose.v` | 1049 | 159 | reproved [61] |
-| HoTT.Algebra.Universal.Algebra | `theories/Algebra/UAlgebra.v` | 153 | 130 | adapted [62] |
-| HoTT.Algebra.Universal.Homomorphism, Classes.theory.ua_homomorphism | `theories/Algebra/UAHom.v` | 560 | 138 | adapted [63] |
-| HoTT.Algebra.Universal.TermAlgebra | `theories/Algebra/UATerm.v` | 392 | 149 | adapted [64] |
-| HoTT.Algebra.Universal.TermAlgebra | `theories/Algebra/UATermSet.v` | 392 | 112 | adapted (restated: finite arities) |
-| HoTT.Algebra.Universal.TermAlgebra | `theories/Algebra/UATermRec.v` | 392 | 102 | adapted [65] |
-| HoTT.Algebra.Universal.Congruence, Classes.theory.ua_first_isomorphism, Algebra.Universal.TermAlgebra | `theories/Algebra/UACongruence.v` | 748 | 124 | adapted [66] |
-| HoTT.Classes.theory.ua_quotient_algebra | `theories/Algebra/UAQuotient.v` | 359 | 133 | reproved [67] |
-| HoTT.Classes.theory.ua_subalgebra, ua_first_isomorphism, ua_homomorphism | `theories/Algebra/UASubalgebra.v` | 834 | 150 | reproved [68] |
-| HoTT.Classes.theory.ua_first_isomorphism | `theories/Algebra/UAFirstIso.v` | 273 | 121 | reproved [69] |
-| HoTT.Classes.theory.ua_second_isomorphism | `theories/Algebra/UASecondIso.v` | 228 | 132 | reproved [70] |
-| HoTT.Classes.theory.ua_third_isomorphism | `theories/Algebra/UAThirdIso.v` | 195 | 98 | reproved [71] |
+| Coq-HoTT module | Quince file | Upstream lines | Port kind |
+| --- | --- | --- | --- |
+| HoTT.Classes.interfaces.canonical_names (operation classes) | `theories/Hierarchy/Operations.v` | 513 | reproved [1] |
+| HoTT.Classes.interfaces.canonical_names (`mc_scope` notations) | `theories/Hierarchy/Notations.v` | 513 | adapted [2] |
+| HoTT.Classes.interfaces.orders and canonical_names | `theories/Hierarchy/Orders.v` | 199 | reproved [3] |
+| HoTT.Classes.interfaces.abstract_algebra | `theories/Hierarchy/Apartness.v` | 463 | reproved [4] |
+| HoTT.Classes.interfaces.abstract_algebra (`IsSemiGroup` through `IsAbGroup`) | `theories/Hierarchy/Monoid.v` | 463 | reproved [5] |
+| HoTT.Classes.interfaces.abstract_algebra | `theories/Hierarchy/Ring.v` | 463 | reproved [6] |
+| HoTT.Classes.interfaces.abstract_algebra | `theories/Hierarchy/Field.v` | 463 | reproved [7] |
+| HoTT.Classes.theory.apartness, Classes.theory.fields; also UniMath Algebra.Apartness, Algebra.ConstructiveStructures | `theories/Hierarchy/ApartRing.v` | 548 | reproved [8] |
+| HoTT.Classes.theory.fields; also UniMath Algebra.ConstructiveStructures | `theories/Hierarchy/ConstructiveField.v` | 318 | reproved [9] |
+| HoTT.Classes.interfaces.orders, Classes.orders.orders | `theories/Hierarchy/PseudoOrder.v` | 762 | reproved [10] |
+| HoTT.Classes.interfaces.orders, Classes.orders.rings, Classes.orders.semirings | `theories/Hierarchy/PseudoOrderedRing.v` | 1540 | reproved [11] |
+| HoTT.Classes.interfaces.orders, Classes.orders.lattices | `theories/Hierarchy/LatticeOfOrder.v` | 855 | reproved [12] |
+| HoTT.Classes.interfaces.orders, Classes.orders.fields; HoTT Book section 11.2 | `theories/Hierarchy/ConstructiveOrderedField.v` | 295 | reproved [13] |
+| HoTT.Classes.orders.orders, Classes.orders.lattices | `theories/Hierarchy/DecidablePseudoOrder.v` | 1219 | reproved [14] |
+| HoTT.Classes.interfaces.orders | `theories/Hierarchy/OrderedRing.v` | 199 | reproved [15] |
+| HoTT.Classes.implementations.peano_naturals (semiring, order, distance) and Classes.theory.naturals (initiality) | `theories/Numbers/Nat.v` | 960 | reproved [16] |
+| HoTT.Classes.implementations.natpair_integers (ring, integral domain) | `theories/Numbers/Int.v` | 1116 | reproved (on the kernel's `Spaces.Int`, not a quotient of pairs; the zero-product law by signs) |
+| HoTT.Classes.implementations.natpair_integers (the semiring orders) | `theories/Numbers/IntOrder.v` | 1116 | reproved [17] |
+| HoTT.Classes.implementations.field_of_fractions [18] | `theories/Numbers/Rationals.v` | 560 | reproved [19] |
+| HoTT.Classes.implementations.field_of_fractions (module Frac ring laws, FracField `F_ring`) | `theories/Numbers/RationalsRing.v` | 560 | reproved (each law one `int_ring` call after quotient induction into an hProp; no Funext) |
+| HoTT.Classes.implementations.field_of_fractions (FracField) | `theories/Numbers/RationalsField.v` | 560 | reproved [20] |
+| HoTT.Sets.Ordinals (Accessible, WellFounded, irreflexive_ordinal_relation) | `theories/OrderTheory/WellFounded.v` | 840 | reproved [21] |
+| HoTT.Sets.Ordinals [22] | `theories/OrderTheory/Ordinal.v` | 840 | reproved [23] |
+| HoTT.Sets.Ordinals [24] | `theories/OrderTheory/Simulation.v` | 840 | reproved [25] |
+| HoTT.Sets.Ordinals [26] | `theories/OrderTheory/InitialSegment.v` | 840 | reproved [27] |
+| HoTT.Sets.Ordinals [28] | `theories/OrderTheory/OrdinalOfOrdinals.v` | 840 | reproved [29] |
+| HoTT.Sets.Ordinals (successor, lt_successor) | `theories/OrderTheory/OrdinalSuccessor.v` | 840 | adapted (the order on `A + Unit` an instance; `PropResizing` dropped) |
+| HoTT.Sets.Ordinals (Section Image, limit, le_on_Ordinal, limit_is_upper_bound) | `theories/OrderTheory/OrdinalLimit.v` | 840 | reproved [30] |
+| HoTT.Algebra.Groups.Group | `theories/Algebra/GroupHom.v` | 1311 | reproved [31] |
+| HoTT.Algebra.Groups.Subgroup | `theories/Algebra/Subgroup.v` | 1382 | reproved (a class over a predicate with explicit operations; the group of a subgroup as Hierarchy's `Group` record) |
+| HoTT.Algebra.Groups.Subgroup | `theories/Algebra/KernelImage.v` | 1382 | reproved [32] |
+| HoTT.Algebra.Groups.Subgroup | `theories/Algebra/SubgroupGenerated.v` | 1382 | adapted (the words over explicit operations; the subgroup through the one-step criterion) |
+| HoTT.Algebra.Groups.Subgroup | `theories/Algebra/NormalSubgroup.v` | 1382 | reproved [33] |
+| HoTT.Algebra.Groups.QuotientGroup | `theories/Algebra/QuotientGroup.v` | 414 | reproved [34] |
+| HoTT.Algebra.Groups.QuotientGroup, Classes.theory.ua_first_isomorphism | `theories/Algebra/FirstIsomorphism.v` | 687 | reproved (injectivity by gluing classes, Funext only; equivalences by surjective embedding) |
+| HoTT.Classes.theory.ua_second_isomorphism, Algebra.Groups.Subgroup | `theories/Algebra/SecondIsomorphism.v` | 1610 | reproved [35] |
+| HoTT.Classes.theory.ua_third_isomorphism | `theories/Algebra/ThirdIsomorphism.v` | 195 | reproved (the group form (G/N)/(M/N) ≃ G/M; M/N as the image predicate of a homomorphism into G/N) |
+| HoTT.Algebra.AbGroups.TensorProduct | `theories/Tensor/TensorProduct.v` | 857 | reproved [36] |
+| HoTT.Algebra.AbGroups.TensorProduct | `theories/Tensor/TensorRec.v` | 857 | reproved [37] |
+| HoTT.Algebra.AbGroups.TensorProduct | `theories/Tensor/TensorFunctor.v` | 857 | reproved [38] |
+| HoTT.Algebra.AbGroups.TensorProduct | `theories/Tensor/TensorUnit.v` | 857 | reproved [39] |
+| HoTT.Algebra.AbGroups.TensorProduct | `theories/Tensor/TensorAssoc.v` | 857 | reproved [40] |
+| HoTT.Algebra.Groups.QuotientGroup, Algebra.Groups.Subgroup | `theories/Algebra/LeftCoset.v` | 1796 | reproved [41] |
+| HoTT.Algebra.Groups.Finite | `theories/Algebra/Lagrange.v` | 64 | reproved [42] |
+| HoTT.Algebra.AbGroups.AbHom (the functoriality of `ab_hom`) | `theories/Algebra/AbHom.v` | 143 | reproved (homomorphisms as maps with an `IsGroupHom` instance; pointwise operations directly, not through biproducts) |
+| HoTT.Algebra.AbGroups.Biproduct (injections, projections, its beta and eta laws) | `theories/Algebra/Biproduct.v` | 338 | reproved (a product of carriers with componentwise explicit operations; the bifunctor and twist lemmas left out) |
+| HoTT.Algebra.Groups.Group, Algebra.AbGroups.Z, Algebra.AbGroups.FiniteSum | `theories/Algebra/IntPower.v` | 1440 | reproved [43] |
+| HoTT.Algebra.AbGroups.Cyclic, Algebra.AbGroups.Z | `theories/Algebra/Cyclic.v` | 69 | reproved [44] |
+| HoTT.Algebra.Groups.FreeGroup | `theories/Algebra/FreeGroupWords.v` | 582 | reproved [45] |
+| HoTT.Algebra.Groups.FreeGroup | `theories/Algebra/FreeGroup.v` | 582 | reproved [46] |
+| HoTT.Algebra.Groups.Presentation, UniMath Algebra.Free_Monoids_and_Groups | `theories/Algebra/Presentation.v` | 165 | reproved [47] |
+| HoTT.Algebra.Rings.Ring | `theories/Algebra/RingHom.v` | 913 | reproved [48] |
+| HoTT.Algebra.Rings.Ideal | `theories/Algebra/Ideal.v` | 1253 | reproved [49] |
+| HoTT.Algebra.Rings.Ideal | `theories/Algebra/IdealGenerated.v` | 1253 | reproved (over the words of `SubgroupGenerated`; principal ideals of a commutative ring as multiples added) |
+| HoTT.Algebra.Rings.QuotientRing | `theories/Algebra/QuotientRing.v` | 184 | reproved [50] |
+| HoTT.Algebra.Rings.QuotientRing | `theories/Algebra/RingFirstIsomorphism.v` | 184 | reproved (injectivity of the induced map and the surjective case, not the isomorphism onto the image subring) |
+| HoTT.Algebra.Rings.Ring | `theories/Algebra/ProductRing.v` | 913 | reproved [51] |
+| HoTT.Algebra.Rings.ChineseRemainder | `theories/Algebra/ChineseRemainder.v` | 153 | reproved [52] |
+| HoTT.Algebra.Rings.Localization (the operation instances) | `theories/Algebra/Localization.v` | 548 | reproved [53] |
+| HoTT.Algebra.Rings.Localization (with `rng_localization_ind`) | `theories/Algebra/LocalizationRing.v` | 548 | reproved (every ring law by `cring_paths` on representatives; invertibility as an explicit inverse `1 / s`) |
+| HoTT.Algebra.Rings.Localization | `theories/Algebra/LocalizationRec.v` | 548 | reproved [54] |
+| HoTT.Algebra.Rings.Module | `theories/Algebra/Module.v` | 718 | reproved [55] |
+| HoTT.Algebra.Rings.Module | `theories/Algebra/ModuleHom.v` | 718 | reproved [56] |
+| HoTT.Algebra.Rings.Module | `theories/Algebra/Submodule.v` | 718 | reproved (predicates with instances; the zero and whole submodules, intersections, sums and preimages added) |
+| HoTT.Algebra.Rings.Module | `theories/Algebra/QuotientModule.v` | 718 | reproved [57] |
+| HoTT.Algebra.Rings.Vector, Algebra.Rings.KroneckerDelta | `theories/Algebra/FreeModule.v` | 365 | reproved [58] |
+| HoTT.Algebra.Rings.Matrix | `theories/Algebra/Matrix.v` | 1049 | reproved [59] |
+| HoTT.Algebra.Rings.Matrix | `theories/Algebra/MatrixRing.v` | 1049 | reproved [60] |
+| HoTT.Algebra.Rings.Matrix | `theories/Algebra/MatrixTranspose.v` | 1049 | reproved [61] |
+| HoTT.Algebra.Universal.Algebra | `theories/Algebra/UAlgebra.v` | 153 | adapted [62] |
+| HoTT.Algebra.Universal.Homomorphism, Classes.theory.ua_homomorphism | `theories/Algebra/UAHom.v` | 560 | adapted [63] |
+| HoTT.Algebra.Universal.TermAlgebra | `theories/Algebra/UATerm.v` | 392 | adapted [64] |
+| HoTT.Algebra.Universal.TermAlgebra | `theories/Algebra/UATermSet.v` | 392 | adapted (restated: finite arities) |
+| HoTT.Algebra.Universal.TermAlgebra | `theories/Algebra/UATermRec.v` | 392 | adapted [65] |
+| HoTT.Algebra.Universal.Congruence, Classes.theory.ua_first_isomorphism, Algebra.Universal.TermAlgebra | `theories/Algebra/UACongruence.v` | 748 | adapted [66] |
+| HoTT.Classes.theory.ua_quotient_algebra | `theories/Algebra/UAQuotient.v` | 359 | reproved [67] |
+| HoTT.Classes.theory.ua_subalgebra, ua_first_isomorphism, ua_homomorphism | `theories/Algebra/UASubalgebra.v` | 834 | reproved [68] |
+| HoTT.Classes.theory.ua_first_isomorphism | `theories/Algebra/UAFirstIso.v` | 273 | reproved [69] |
+| HoTT.Classes.theory.ua_second_isomorphism | `theories/Algebra/UASecondIso.v` | 228 | reproved [70] |
+| HoTT.Classes.theory.ua_third_isomorphism | `theories/Algebra/UAThirdIso.v` | 195 | reproved [71] |
 
 Notes:
 
@@ -175,4 +175,4 @@ for its classes and notations (the `StatsBook/` directory, `Reals/Axioms`,
 `Ring`, `Order`, `Experiments/SpecEquiv`) switched to these two files,
 each gaining a `Local Open Scope hierarchy_scope` line; `Reals/Axioms`
 states its eight ring laws as plain universal statements instead of
-Coq-HoTT's law classes. The line counts below are from after that change.
+Coq-HoTT's law classes.

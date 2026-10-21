@@ -4,97 +4,97 @@ Rows for the original files (no upstream proof) under `theories/Algebra/`, `theo
 Their history is in `Original.md`; the conventions are in
 `docs/sources/ledger.md`.
 
-| Quince file | Lines | Note |
-| --- | --- | --- |
-| `theories/Algebra/OrbitStabiliser.v` | 123 | original [1] |
-| `theories/Algebra/SymmetricGroup.v` | 172 | original [2] |
-| `theories/Algebra/Transpositions.v` | 110 | original (transpositions generate, by the kernel's `fin_equiv_hfiber`; shape from Mathlib `Equiv.Perm.closure_isSwap`) |
-| `theories/Algebra/PairSums.v` | 135 | original (Boolean order on `nat`, `Fin` bounds, sums in the two-element group) |
-| `theories/Algebra/Sign.v` | 212 | original [3] |
-| `theories/Algebra/NormalClosure.v` | 89 | original [4] |
-| `theories/Algebra/CRingNormal.v` | 126 | original [5] |
-| `theories/Algebra/CRingTactic.v` | 249 | original [6] |
-| `theories/Algebra/FreeModuleRec.v` | 85 | original [7] |
-| `theories/Algebra/PolyList.v` | 111 | original [8] |
-| `theories/Algebra/PolyCongruence.v` | 96 | original [9] |
-| `theories/Algebra/Polynomial.v` | 175 | original [10] |
-| `theories/Algebra/PolyRing.v` | 157 | original [11] |
-| `theories/Algebra/PolyEval.v` | 126 | original [12] |
-| `theories/Algebra/PolyDegree.v` | 131 | original [13] |
-| `theories/Algebra/PolyDivision.v` | 143 | original [14] |
-| `theories/Algebra/FinQuotient.v` | 145 | original [15] |
-| `theories/Algebra/Divisibility.v` | 128 | original [16] |
-| `theories/Algebra/FiniteAbelianPower.v` | 76 | original [17] |
-| `theories/Algebra/InversePairs.v` | 92 | original [18] |
-| `theories/LinearAlgebra/VectorSpace.v` | 170 | original over section 9's `FreeModuleRec` [19] |
-| `theories/LinearAlgebra/LinearMap.v` | 153 | original over section 9's `MatrixRing` [20] |
-| `theories/LinearAlgebra/ClearColumn.v` | 127 | original over section 11's `LinearMap` [21] |
-| `theories/LinearAlgebra/Solutions.v` | 91 | original over section 11's `LinearMap` and `RowSwitch` [22] |
-| `theories/LinearAlgebra/LinearSystem.v` | 205 | original over section 11's `Echelon` and `Elimination` [23] |
-| `theories/LinearAlgebra/PermSum.v` | 116 | original over section 9's `Sign` and section 4's `FiniteSumTypes`; statement shapes from Mathlib [24] |
-| `theories/LinearAlgebra/Determinant.v` | 222 | original, the Leibniz formula as an `fsum` over the kernel's `finite_aut`; statement shapes from [25] |
-| `theories/LinearAlgebra/FunSum.v` | 111 | original over section 4's `FiniteSumTypes`; statement shape from Mathlib [26] |
-| `theories/LinearAlgebra/DetMult.v` | 121 | original; statement shapes from Mathlib `Matrix.det_permute`, `Matrix.det_mul`; over any commutative ring |
-| `theories/LinearAlgebra/DetInvertible.v` | 166 | original over section 11's `Determinant`, `DetMult` and `Invertible`; statement shapes from Mathlib [27] |
-| `theories/LinearAlgebra/DotProduct.v` | 134 | original over section 9's `FreeModule`, `MatrixRing` and `MatrixTranspose`; statement shapes from [28] |
-| `theories/LinearAlgebra/EuclideanNorm.v` | 156 | original over section 11's `DotProduct` and `InnerProduct`; statement shapes from Mathlib [29] |
-| `theories/LinearAlgebra/GramSchmidt.v` | 140 | original over section 11's `DotProduct` and `EuclideanNorm`; statement shapes from Mathlib [30] |
-| `theories/LinearAlgebra/OrthogonalProjection.v` | 165 | original over section 11's `VectorSpace` and `GramSchmidt`; statement shapes from Mathlib [31] |
-| `theories/LinearAlgebra/LeastSquares.v` | 218 | original over section 11's `OrthogonalProjection` and `LinearSystem`; textbook statements, shapes [32] |
-| `theories/LinearAlgebra/Symmetric.v` | 109 | original over section 9's `MatrixTranspose` and section 11's `LinearMap` [33] |
-| `theories/LinearAlgebra/Semidefinite.v` | 212 | original over section 11's `Symmetric` and `DotProduct` [34] |
-| `theories/Topology/Base.v` | 154 | original over `Topology/Space` [35] |
-| `theories/Topology/OrderTopology.v` | 203 | original over `Topology/Base` [36] |
-| `theories/Topology/Metric.v` | 186 | original over `Topology/Base` and `FilterLimit` [37] |
-| `theories/Topology/MetricLimit.v` | 107 | original over `Topology/Metric` [38] |
-| `theories/Topology/RealMetric.v` | 104 | original over `Topology/MetricLimit` and section 5's `Sequences` and `Continuity` [39] |
-| `theories/Topology/Compact.v` | 206 | original over `Topology/Space` [40] |
-| `theories/Topology/MetricCompact.v` | 136 | original over `Topology/Metric` and `Compact` [41] |
-| `theories/Topology/CompactInterval.v` | 122 | original over `Topology/Compact`, `MetricCompact`, `RealMetric` and `Analysis/IntervalCover` [42] |
-| `theories/Topology/CompleteMetric.v` | 131 | original over `Topology/Metric`, `MetricLimit` and `RealMetric` [43] |
-| `theories/Topology/Contraction.v` | 224 | original over `Topology/CompleteMetric` [44] |
-| `theories/Topology/TopAdjunction.v` | 130 | original over `Topology/CategoryTop` and Categories/Adjunction [45] |
-| `theories/Topology/TopUnivalent.v` | 112 | original over `Topology/CategoryTop` and Categories/Univalent [46] |
-| `theories/Topology/Interior.v` | 178 | original over `Topology/Space` and `FilterLimit`, with Coq-HoTT's `PropResizing` as a hypothesis [47] |
-| `theories/Topology/Hausdorff.v` | 186 | original over `Topology/Interior`, `Compact` and `ContinuousMap`, with Coq-HoTT's `PropResizing` as a hypothesis [48] |
-| `theories/LinearAlgebra/InnerProduct.v` | 146 | original over section 9's `Algebra/Module` [49] |
-| `theories/Topology/InnerNorm.v` | 181 | original over section 11's `LinearAlgebra/InnerProduct`, `Metric` and section 5's `sqrt` [50] |
-| `theories/Topology/Parallelogram.v` | 99 | original over section 11's `LinearAlgebra/InnerProduct` and section 9's `Algebra/Convex` [51] |
-| `theories/Topology/NearestPoint.v` | 157 | original over `Topology/InnerNorm` and `Parallelogram` [52] |
-| `theories/Topology/NearestExists.v` | 254 | original over `Topology/Hilbert`, `NearestPoint` and `Compact` [53] |
-| `theories/Topology/OrthoProjection.v` | 222 | original over `Topology/NearestPoint` [54] |
-| `theories/Topology/LinearFunctional.v` | 184 | original over `Topology/InnerNorm`, `MetricLimit` and `Parallelogram` and section 9's `ModuleHom` and `KernelImage` [55] |
-| `theories/Topology/Riesz.v` | 125 | original over `Topology/OrthoProjection` and `LinearFunctional` [56] |
-| `theories/Topology/BilinearForm.v` | 110 | original over `Topology/LinearFunctional` and `Algebra/Bilinear` [57] |
-| `theories/Topology/LaxMilgram.v` | 184 | original over `Topology/Riesz`, `BilinearForm` and `Contraction` [58] |
-| `theories/Topology/SupMetric.v` | 110 | original over `Analysis/FiniteMax` and `Topology/CompleteMetric` [59] |
-| `theories/Algebra/Bilinear.v` | 126 | original over `Algebra/ModuleHom` [60] |
-| `theories/Algebra/AlgebraOver.v` | 112 | original over `Algebra/Module`, `RingHom` and `Ideal` [61] |
-| `theories/Tensor/FormalSum.v` | 98 | original [62] |
-| `theories/Tensor/FreeModuleOn.v` | 162 | original over `Tensor/FormalSum` and `Algebra/Module` [63] |
-| `theories/Tensor/FreeModuleOnRec.v` | 164 | original over `Tensor/FreeModuleOn` and `Algebra/FreeModuleRec` [64] |
-| `theories/Tensor/Multilinear.v` | 191 | original over `Algebra/ModuleHom` [65] |
-| `theories/Tensor/TensorFree.v` | 176 | original over `Tensor/TensorRec`, `Algebra/FreeModuleRec` and `Combinatorics/FinArith` [66] |
-| `theories/Tensor/KroneckerProduct.v` | 141 | original over `Tensor/TensorFree`, `TensorFunctor` and `Algebra/MatrixRing` [67] |
-| `theories/Tensor/Shape.v` | 115 | original over `Combinatorics/FinArith` [68] |
-| `theories/Tensor/TensorArray.v` | 178 | original over `Tensor/Shape` and `Algebra/Matrix` [69] |
-| `theories/Tensor/Contraction.v` | 152 | original over `Tensor/TensorArray`, `TensorFree` and `KroneckerProduct` [70] |
-| `theories/Tensor/FreeAlgebra.v` | 212 | original over `Tensor/FreeModuleOnRec` and `Algebra/AlgebraOver` [71] |
-| `theories/Tensor/TensorAlgebra.v` | 147 | original over `Tensor/FreeAlgebra`, `Algebra/QuotientRing`, `QuotientAlgebra` and `IdealGenerated` [72] |
-| `theories/Tensor/TensorAlgebraRec.v` | 130 | original over `Tensor/TensorAlgebra` and `FreeAlgebra` [73] |
-| `theories/Topology/RealContinuous.v` | 215 | original over `Topology/MetricLimit`, `RealMetric` and `MetricCompact` [74] |
-| `theories/Topology/FunctionAlgebra.v` | 187 | original over `Analysis/PolyFun` [75] |
-| `theories/Algebra/RationalsLocalization.v` | 149 | original over `Algebra/LocalizationRec` and `Numbers/OfQ` [76] |
-| `theories/Algebra/RingUnits.v` | 104 | original [77] |
-| `theories/Algebra/Convex.v` | 83 | original over `Algebra/Submodule` [78] |
-| `theories/Algebra/QuotientAlgebra.v` | 105 | original over `Algebra/QuotientRing`, `QuotientModule` and `AlgebraOver` [79] |
-| `theories/Tensor/SymmetricAlgebra.v` | 164 | original over `Tensor/TensorAlgebra`, `FreeModuleOnRec` and `Algebra/QuotientAlgebra` [80] |
-| `theories/Tensor/SymmetricAlgebraRec.v` | 125 | original over `Tensor/SymmetricAlgebra` and `TensorAlgebraRec` [81] |
-| `theories/Tensor/ExteriorAlgebra.v` | 126 | original over `Tensor/TensorAlgebra` and `Algebra/QuotientAlgebra` [82] |
-| `theories/Tensor/ExteriorAlgebraRec.v` | 128 | original over `Tensor/ExteriorAlgebra` and `TensorAlgebraRec` [83] |
-| `theories/Tensor/Alternating.v` | 195 | original over `Tensor/Multilinear`, `Algebra/Transpositions` and `LinearAlgebra/Determinant` [84] |
-| `theories/Tensor/MultilinearExpand.v` | 187 | original over `Tensor/Multilinear`, `Algebra/FreeModuleRec` and `LinearAlgebra/FunSum` [85] |
-| `theories/Tensor/AlternatingDet.v` | 96 | original over `Tensor/MultilinearExpand`, `Alternating` and `LinearAlgebra/FunSum` [86] |
+| Quince file | Note |
+| --- | --- |
+| `theories/Algebra/OrbitStabiliser.v` | original [1] |
+| `theories/Algebra/SymmetricGroup.v` | original [2] |
+| `theories/Algebra/Transpositions.v` | original (transpositions generate, by the kernel's `fin_equiv_hfiber`; shape from Mathlib `Equiv.Perm.closure_isSwap`) |
+| `theories/Algebra/PairSums.v` | original (Boolean order on `nat`, `Fin` bounds, sums in the two-element group) |
+| `theories/Algebra/Sign.v` | original [3] |
+| `theories/Algebra/NormalClosure.v` | original [4] |
+| `theories/Algebra/CRingNormal.v` | original [5] |
+| `theories/Algebra/CRingTactic.v` | original [6] |
+| `theories/Algebra/FreeModuleRec.v` | original [7] |
+| `theories/Algebra/PolyList.v` | original [8] |
+| `theories/Algebra/PolyCongruence.v` | original [9] |
+| `theories/Algebra/Polynomial.v` | original [10] |
+| `theories/Algebra/PolyRing.v` | original [11] |
+| `theories/Algebra/PolyEval.v` | original [12] |
+| `theories/Algebra/PolyDegree.v` | original [13] |
+| `theories/Algebra/PolyDivision.v` | original [14] |
+| `theories/Algebra/FinQuotient.v` | original [15] |
+| `theories/Algebra/Divisibility.v` | original [16] |
+| `theories/Algebra/FiniteAbelianPower.v` | original [17] |
+| `theories/Algebra/InversePairs.v` | original [18] |
+| `theories/LinearAlgebra/VectorSpace.v` | original over section 9's `FreeModuleRec` [19] |
+| `theories/LinearAlgebra/LinearMap.v` | original over section 9's `MatrixRing` [20] |
+| `theories/LinearAlgebra/ClearColumn.v` | original over section 11's `LinearMap` [21] |
+| `theories/LinearAlgebra/Solutions.v` | original over section 11's `LinearMap` and `RowSwitch` [22] |
+| `theories/LinearAlgebra/LinearSystem.v` | original over section 11's `Echelon` and `Elimination` [23] |
+| `theories/LinearAlgebra/PermSum.v` | original over section 9's `Sign` and section 4's `FiniteSumTypes`; statement shapes from Mathlib [24] |
+| `theories/LinearAlgebra/Determinant.v` | original, the Leibniz formula as an `fsum` over the kernel's `finite_aut`; statement shapes from [25] |
+| `theories/LinearAlgebra/FunSum.v` | original over section 4's `FiniteSumTypes`; statement shape from Mathlib [26] |
+| `theories/LinearAlgebra/DetMult.v` | original; statement shapes from Mathlib `Matrix.det_permute`, `Matrix.det_mul`; over any commutative ring |
+| `theories/LinearAlgebra/DetInvertible.v` | original over section 11's `Determinant`, `DetMult` and `Invertible`; statement shapes from Mathlib [27] |
+| `theories/LinearAlgebra/DotProduct.v` | original over section 9's `FreeModule`, `MatrixRing` and `MatrixTranspose`; statement shapes from [28] |
+| `theories/LinearAlgebra/EuclideanNorm.v` | original over section 11's `DotProduct` and `InnerProduct`; statement shapes from Mathlib [29] |
+| `theories/LinearAlgebra/GramSchmidt.v` | original over section 11's `DotProduct` and `EuclideanNorm`; statement shapes from Mathlib [30] |
+| `theories/LinearAlgebra/OrthogonalProjection.v` | original over section 11's `VectorSpace` and `GramSchmidt`; statement shapes from Mathlib [31] |
+| `theories/LinearAlgebra/LeastSquares.v` | original over section 11's `OrthogonalProjection` and `LinearSystem`; textbook statements, shapes [32] |
+| `theories/LinearAlgebra/Symmetric.v` | original over section 9's `MatrixTranspose` and section 11's `LinearMap` [33] |
+| `theories/LinearAlgebra/Semidefinite.v` | original over section 11's `Symmetric` and `DotProduct` [34] |
+| `theories/Topology/Base.v` | original over `Topology/Space` [35] |
+| `theories/Topology/OrderTopology.v` | original over `Topology/Base` [36] |
+| `theories/Topology/Metric.v` | original over `Topology/Base` and `FilterLimit` [37] |
+| `theories/Topology/MetricLimit.v` | original over `Topology/Metric` [38] |
+| `theories/Topology/RealMetric.v` | original over `Topology/MetricLimit` and section 5's `Sequences` and `Continuity` [39] |
+| `theories/Topology/Compact.v` | original over `Topology/Space` [40] |
+| `theories/Topology/MetricCompact.v` | original over `Topology/Metric` and `Compact` [41] |
+| `theories/Topology/CompactInterval.v` | original over `Topology/Compact`, `MetricCompact`, `RealMetric` and `Analysis/IntervalCover` [42] |
+| `theories/Topology/CompleteMetric.v` | original over `Topology/Metric`, `MetricLimit` and `RealMetric` [43] |
+| `theories/Topology/Contraction.v` | original over `Topology/CompleteMetric` [44] |
+| `theories/Topology/TopAdjunction.v` | original over `Topology/CategoryTop` and Categories/Adjunction [45] |
+| `theories/Topology/TopUnivalent.v` | original over `Topology/CategoryTop` and Categories/Univalent [46] |
+| `theories/Topology/Interior.v` | original over `Topology/Space` and `FilterLimit`, with Coq-HoTT's `PropResizing` as a hypothesis [47] |
+| `theories/Topology/Hausdorff.v` | original over `Topology/Interior`, `Compact` and `ContinuousMap`, with Coq-HoTT's `PropResizing` as a hypothesis [48] |
+| `theories/LinearAlgebra/InnerProduct.v` | original over section 9's `Algebra/Module` [49] |
+| `theories/Topology/InnerNorm.v` | original over section 11's `LinearAlgebra/InnerProduct`, `Metric` and section 5's `sqrt` [50] |
+| `theories/Topology/Parallelogram.v` | original over section 11's `LinearAlgebra/InnerProduct` and section 9's `Algebra/Convex` [51] |
+| `theories/Topology/NearestPoint.v` | original over `Topology/InnerNorm` and `Parallelogram` [52] |
+| `theories/Topology/NearestExists.v` | original over `Topology/Hilbert`, `NearestPoint` and `Compact` [53] |
+| `theories/Topology/OrthoProjection.v` | original over `Topology/NearestPoint` [54] |
+| `theories/Topology/LinearFunctional.v` | original over `Topology/InnerNorm`, `MetricLimit` and `Parallelogram` and section 9's `ModuleHom` and `KernelImage` [55] |
+| `theories/Topology/Riesz.v` | original over `Topology/OrthoProjection` and `LinearFunctional` [56] |
+| `theories/Topology/BilinearForm.v` | original over `Topology/LinearFunctional` and `Algebra/Bilinear` [57] |
+| `theories/Topology/LaxMilgram.v` | original over `Topology/Riesz`, `BilinearForm` and `Contraction` [58] |
+| `theories/Topology/SupMetric.v` | original over `Analysis/FiniteMax` and `Topology/CompleteMetric` [59] |
+| `theories/Algebra/Bilinear.v` | original over `Algebra/ModuleHom` [60] |
+| `theories/Algebra/AlgebraOver.v` | original over `Algebra/Module`, `RingHom` and `Ideal` [61] |
+| `theories/Tensor/FormalSum.v` | original [62] |
+| `theories/Tensor/FreeModuleOn.v` | original over `Tensor/FormalSum` and `Algebra/Module` [63] |
+| `theories/Tensor/FreeModuleOnRec.v` | original over `Tensor/FreeModuleOn` and `Algebra/FreeModuleRec` [64] |
+| `theories/Tensor/Multilinear.v` | original over `Algebra/ModuleHom` [65] |
+| `theories/Tensor/TensorFree.v` | original over `Tensor/TensorRec`, `Algebra/FreeModuleRec` and `Combinatorics/FinArith` [66] |
+| `theories/Tensor/KroneckerProduct.v` | original over `Tensor/TensorFree`, `TensorFunctor` and `Algebra/MatrixRing` [67] |
+| `theories/Tensor/Shape.v` | original over `Combinatorics/FinArith` [68] |
+| `theories/Tensor/TensorArray.v` | original over `Tensor/Shape` and `Algebra/Matrix` [69] |
+| `theories/Tensor/Contraction.v` | original over `Tensor/TensorArray`, `TensorFree` and `KroneckerProduct` [70] |
+| `theories/Tensor/FreeAlgebra.v` | original over `Tensor/FreeModuleOnRec` and `Algebra/AlgebraOver` [71] |
+| `theories/Tensor/TensorAlgebra.v` | original over `Tensor/FreeAlgebra`, `Algebra/QuotientRing`, `QuotientAlgebra` and `IdealGenerated` [72] |
+| `theories/Tensor/TensorAlgebraRec.v` | original over `Tensor/TensorAlgebra` and `FreeAlgebra` [73] |
+| `theories/Topology/RealContinuous.v` | original over `Topology/MetricLimit`, `RealMetric` and `MetricCompact` [74] |
+| `theories/Topology/FunctionAlgebra.v` | original over `Analysis/PolyFun` [75] |
+| `theories/Algebra/RationalsLocalization.v` | original over `Algebra/LocalizationRec` and `Numbers/OfQ` [76] |
+| `theories/Algebra/RingUnits.v` | original [77] |
+| `theories/Algebra/Convex.v` | original over `Algebra/Submodule` [78] |
+| `theories/Algebra/QuotientAlgebra.v` | original over `Algebra/QuotientRing`, `QuotientModule` and `AlgebraOver` [79] |
+| `theories/Tensor/SymmetricAlgebra.v` | original over `Tensor/TensorAlgebra`, `FreeModuleOnRec` and `Algebra/QuotientAlgebra` [80] |
+| `theories/Tensor/SymmetricAlgebraRec.v` | original over `Tensor/SymmetricAlgebra` and `TensorAlgebraRec` [81] |
+| `theories/Tensor/ExteriorAlgebra.v` | original over `Tensor/TensorAlgebra` and `Algebra/QuotientAlgebra` [82] |
+| `theories/Tensor/ExteriorAlgebraRec.v` | original over `Tensor/ExteriorAlgebra` and `TensorAlgebraRec` [83] |
+| `theories/Tensor/Alternating.v` | original over `Tensor/Multilinear`, `Algebra/Transpositions` and `LinearAlgebra/Determinant` [84] |
+| `theories/Tensor/MultilinearExpand.v` | original over `Tensor/Multilinear`, `Algebra/FreeModuleRec` and `LinearAlgebra/FunSum` [85] |
+| `theories/Tensor/AlternatingDet.v` | original over `Tensor/MultilinearExpand`, `Alternating` and `LinearAlgebra/FunSum` [86] |
 
 Notes:
 

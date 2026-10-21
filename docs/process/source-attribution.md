@@ -17,8 +17,8 @@ the index `docs/sources/ledger.md` names.
 
 One file per source under `docs/sources/ledger/` with: upstream URL, license (name, the URL where
 it was read, and the date), and the pinned commit. Then one row per
-file with the upstream path or identifier, the Quince path, the line
-counts, and the port kind. Original files have no source and are
+file with the upstream path or identifier, the Quince path, the
+upstream line count, and the port kind. Original files have no source and are
 split by top-level directory; `docs/sources/ledger.md` says where a
 new row goes and how a long cell is noted.
 

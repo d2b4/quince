@@ -4,89 +4,89 @@ Rows for the original files (no upstream proof) under `theories/Optimization/`, 
 Their history is in `Original.md`; the conventions are in
 `docs/sources/ledger.md`.
 
-| Quince file | Lines | Note |
-| --- | --- | --- |
-| `theories/Optimization/ConvexSet.v` | 139 | original over section 2's axiomatic reals and `Reals/Sum` [1] |
-| `theories/Optimization/ConvexFunction.v` | 89 | original over `Optimization/ConvexSet` [2] |
-| `theories/Optimization/Jensen.v` | 78 | original over `Optimization/ConvexFunction` [3] |
-| `theories/Optimization/ConvexTangent.v` | 149 | original over `Optimization/ConvexFunction` and section 5's `Derivatives`, `ChainRule` [4] |
-| `theories/Optimization/SecondDerivative.v` | 203 | original over `Optimization/ConvexTangent` and section 5's `MeanValue` [5] |
-| `theories/Optimization/ConvexVec.v` | 183 | original over `Optimization/ConvexTangent` and `Analysis/LineDerivative` [6] |
-| `theories/Optimization/LeastSquaresConvex.v` | 130 | original over section 11's `LeastSquares`, `Optimization/ConvexVec`, `Analysis/Gradient` and `VecChainRule` [7] |
-| `theories/Optimization/Smooth.v` | 159 | original over `Optimization/ConvexVec` and section 5's `LineDerivative`, `FTC` [8] |
-| `theories/Optimization/GradientDescent.v` | 185 | original over `Optimization/Smooth` and `ConvexVec` [9] |
-| `theories/Optimization/GradientDescentLinear.v` | 216 | original over `Optimization/GradientDescent` [10] |
-| `theories/Optimization/StochasticStep.v` | 181 | original over `Optimization/GradientDescentLinear` [11] |
-| `theories/Optimization/StochasticGradient.v` | 231 | original over `Optimization/StochasticStep` and `Probability/LebesgueExpectation` [12] |
-| `theories/Optimization/StochasticUnbiased.v` | 188 | original over `Optimization/StochasticGradient`, `Probability/Filtration` and `Measure/CondExpRealFactor` [13] |
-| `theories/Optimization/StochasticSets.v` | 236 | original over `Optimization/StochasticUnbiased`, `StochasticStep` and `Probability/FiniteLebesgue` [14] |
-| `theories/Optimization/StochasticAlmostSure.v` | 136 | original over `Optimization/StochasticSets` and `Probability/RobbinsSiegmund` [15] |
-| `theories/MDP/PmfSelect.v` | 96 | original over `MDP/PmfExpectation` and `Measure/IndicatorReal` [16] |
-| `theories/MDP/TemporalDifference.v` | 193 | original over `MDP/QLearnConverge` and `BellmanPolicy` [17] |
-| `theories/MDP/StationaryNorm.v` | 104 | original over `MDP/PmfVariance` [18] |
-| `theories/MDP/ChainMixing.v` | 221 | original over `MDP/StationaryNorm` [19] |
-| `theories/MDP/LinearTDMean.v` | 183 | original over `MDP/StationaryNorm` [20] |
-| `theories/MDP/FiniteSelect.v` | 118 | original over `MDP/PmfSelect` and `LinearTDMean` [21] |
-| `theories/MDP/LinearTDSample.v` | 232 | original over `MDP/LinearTDMean` and `FiniteSelect` [22] |
-| `theories/MDP/LinearTDIterates.v` | 201 | original over `MDP/LinearTDSample` and `Measure/MeasurableSelect` [23] |
-| `theories/MDP/LinearTDNoise.v` | 161 | original over `MDP/LinearTDIterates` and `Measure/CondExpRealFactor` [24] |
-| `theories/MDP/LinearTDConverge.v` | 206 | original over `MDP/LinearTDNoise` and `Probability/RobbinsSiegmund` [25] |
-| `theories/MDP/ChainProcess.v` | 197 | original over `MDP/ChainMixing` and `Probability/FiniteLebesgue` [26] |
-| `theories/MDP/ChainCondExp.v` | 125 | original over `MDP/ChainProcess` and `Measure/CondExpSets` [27] |
-| `theories/MDP/ChainPoissonBounds.v` | 187 | original over `MDP/ChainMixing` and `Analysis/GeometricSeries` [28] |
-| `theories/MDP/ChainPoisson.v` | 213 | original over `MDP/ChainPoissonBounds` and `PmfSeries` [29] |
-| `theories/MDP/ChainPoissonFinite.v` | 128 | original over `MDP/ChainPoisson` [30] |
-| `theories/MDP/LinearTDPoisson.v` | 194 | original over `MDP/ChainPoissonFinite` and `LinearTDMean` [31] |
-| `theories/MDP/LinearTDChainStep.v` | 157 | original over `MDP/LinearTDPoisson` and `LinearTDSample` [32] |
-| `theories/MDP/LinearTDChainBound.v` | 244 | original over `MDP/LinearTDChainStep` and `Analysis/VectorBounds` [33] |
-| `theories/MDP/ChainStepNoise.v` | 152 | original over `MDP/ChainProcess` and `FiniteSelect` [34] |
-| `theories/MDP/LinearTDChainIterates.v` | 148 | original over `MDP/LinearTDIterates` and `LinearTDChainBound` [35] |
-| `theories/MDP/LinearTDChainNoise.v` | 209 | original over `MDP/ChainStepNoise`, `LinearTDChainIterates` and `Measure/CondExpRealFactor` [36] |
-| `theories/MDP/LinearTDChainSets.v` | 244 | original over `MDP/LinearTDChainNoise`, `LinearTDChainStep` and `LinearTDSample` [37] |
-| `theories/MDP/LinearTDChainShift.v` | 222 | original over `MDP/LinearTDChainSets` and `LinearTDChainBound` [38] |
-| `theories/MDP/LinearTDChainConverge.v` | 161 | original over `MDP/LinearTDChainShift` and `Probability/RobbinsSiegmund` [39] |
-| `theories/MDP/BellmanResidual.v` | 219 | original over `MDP/Mdp` and `BellmanPolicy` [40] |
-| `theories/MDP/PerformanceDifference.v` | 180 | original over `MDP/BellmanResidual` and `QValues` [41] |
-| `theories/MDP/EmpiricalPmf.v` | 75 | original over `MDP/Pmf` and `PmfExpectation` [42] |
-| `theories/MDP/SampleComplexity.v` | 238 | original over `MDP/PerformanceDifference`, `Probability/Hoeffding` and `FiniteUnion` [43] |
-| `theories/MDP/StochasticPolicy.v` | 163 | original over `MDP/Mdp`, `BellmanPolicy` and `BellmanOptimal` [44] |
-| `theories/MDP/PolicyGradient.v` | 191 | original over `MDP/StochasticPolicy`, `BellmanResidual` and `PerformanceDifference` [45] |
-| `theories/MDP/SoftmaxPolicy.v` | 201 | original over `MDP/PolicyGradient` and `Analysis/ExpDerivative`, `LnDerivative` [46] |
-| `theories/MDP/SoftmaxPartial.v` | 201 | original over `MDP/SoftmaxPolicy` and `BellmanResidual` [47] |
-| `theories/MDP/SoftmaxDomination.v` | 174 | original over `MDP/SoftmaxPartial` and `BellmanResidual` [48] |
-| `theories/MDP/BanditSoftmax.v` | 249 | original over `MDP/SoftmaxPolicy` [49] |
-| `theories/MDP/BanditSmooth.v` | 165 | original over `MDP/BanditSoftmax` and `Optimization/SecondDerivative`, `ConvexTangent` [50] |
-| `theories/MDP/BanditAscent.v` | 223 | original over `MDP/BanditSmooth` [51] |
-| `theories/MDP/BanditRanked.v` | 186 | original over `MDP/BanditAscent` [52] |
-| `theories/MDP/BanditLipschitz.v` | 165 | original over `MDP/BanditSmooth` and `Analysis/FTC` [53] |
-| `theories/MDP/SoftmaxDirection.v` | 237 | original over `MDP/BanditLipschitz` and `SoftmaxPolicy` [54] |
-| `theories/MDP/SoftmaxSmooth.v` | 189 | original over `MDP/SoftmaxDirection`, `PolicyGradient` and `BellmanResidual` [55] |
-| `theories/MDP/SoftmaxGradient.v` | 238 | original over `MDP/SoftmaxDirection` and `SoftmaxPolicy` [56] |
-| `theories/MDP/SoftmaxStep.v` | 163 | original over `MDP/SoftmaxGradient` and `SoftmaxSmooth` [57] |
-| `theories/MDP/SoftmaxGap.v` | 174 | original over `MDP/SoftmaxGradient` and `BellmanOptimal` [58] |
-| `theories/MDP/SoftmaxLojasiewicz.v` | 209 | original over `MDP/SoftmaxGap` and `SoftmaxDomination` [59] |
-| `theories/MDP/SoftmaxRate.v` | 218 | original over `MDP/SoftmaxStep`, `SoftmaxLojasiewicz` and `BanditAscent` [60] |
-| `theories/MDP/BanditLists.v` | 227 | original over `MDP/BanditSoftmax` and `Combinatorics/ListSumMap` [61] |
-| `theories/MDP/BanditMonotone.v` | 174 | original over `MDP/BanditAscent` [62] |
-| `theories/MDP/BanditPotential.v` | 218 | original over `MDP/BanditMonotone` and `BanditLists` [63] |
-| `theories/MDP/BanditTrail.v` | 201 | original over `MDP/BanditPotential` [64] |
-| `theories/MDP/BanditStall.v` | 246 | original over `MDP/BanditTrail` [65] |
-| `theories/MDP/BanditEventually.v` | 116 | original over `MDP/BanditStall` [66] |
-| `theories/MDP/BanditShare.v` | 245 | original over `MDP/BanditEventually` [67] |
-| `theories/MDP/BanditLower.v` | 166 | original over `MDP/BanditShare` and `BanditAscent` [68] |
-| `theories/MDP/SoftmaxImprove.v` | 200 | original over `MDP/SoftmaxStep`, `SoftmaxDirection` and `BanditLipschitz` [69] |
-| `theories/MDP/SoftmaxLimits.v` | 157 | original over `MDP/SoftmaxImprove` and `SoftmaxRate` [70] |
-| `theories/MDP/SoftmaxVanish.v` | 218 | original over `MDP/SoftmaxLimits`, `SoftmaxStep` and `Analysis/LimitFiniteSum`, `LimitOrder` [71] |
-| `theories/MDP/SoftmaxScores.v` | 200 | original over `MDP/SoftmaxVanish` and `SoftmaxLimits` [72] |
-| `theories/MDP/SoftmaxUnbounded.v` | 219 | original over `MDP/SoftmaxScores`, `SoftmaxVanish` and `BanditLists` [73] |
-| `theories/MDP/SoftmaxTrail.v` | 245 | original over `MDP/SoftmaxUnbounded` and `SoftmaxScores` [74] |
-| `theories/MDP/SoftmaxDiverge.v` | 117 | original over `MDP/SoftmaxTrail` and `SoftmaxUnbounded` [75] |
-| `theories/MDP/SoftmaxOrder.v` | 177 | original over `MDP/SoftmaxTrail` and `SoftmaxLimits` [76] |
-| `theories/MDP/SoftmaxLead.v` | 189 | original over `MDP/SoftmaxOrder` and `SoftmaxUnbounded` [77] |
-| `theories/MDP/SoftmaxRestTerms.v` | 233 | original over `MDP/SoftmaxLead` and `SoftmaxDiverge` [78] |
-| `theories/MDP/SoftmaxNoGain.v` | 146 | original over `MDP/SoftmaxRestTerms` and `SoftmaxLead` [79] |
-| `theories/MDP/SoftmaxOptimal.v` | 164 | original over `MDP/SoftmaxNoGain` and `SoftmaxGap` [80] |
-| `theories/MDP/SoftmaxRuleWeight.v` | 186 | original over `MDP/SoftmaxOptimal`, `SoftmaxVanish` and `SoftmaxRate` [81] |
+| Quince file | Note |
+| --- | --- |
+| `theories/Optimization/ConvexSet.v` | original over section 2's axiomatic reals and `Reals/Sum` [1] |
+| `theories/Optimization/ConvexFunction.v` | original over `Optimization/ConvexSet` [2] |
+| `theories/Optimization/Jensen.v` | original over `Optimization/ConvexFunction` [3] |
+| `theories/Optimization/ConvexTangent.v` | original over `Optimization/ConvexFunction` and section 5's `Derivatives`, `ChainRule` [4] |
+| `theories/Optimization/SecondDerivative.v` | original over `Optimization/ConvexTangent` and section 5's `MeanValue` [5] |
+| `theories/Optimization/ConvexVec.v` | original over `Optimization/ConvexTangent` and `Analysis/LineDerivative` [6] |
+| `theories/Optimization/LeastSquaresConvex.v` | original over section 11's `LeastSquares`, `Optimization/ConvexVec`, `Analysis/Gradient` and `VecChainRule` [7] |
+| `theories/Optimization/Smooth.v` | original over `Optimization/ConvexVec` and section 5's `LineDerivative`, `FTC` [8] |
+| `theories/Optimization/GradientDescent.v` | original over `Optimization/Smooth` and `ConvexVec` [9] |
+| `theories/Optimization/GradientDescentLinear.v` | original over `Optimization/GradientDescent` [10] |
+| `theories/Optimization/StochasticStep.v` | original over `Optimization/GradientDescentLinear` [11] |
+| `theories/Optimization/StochasticGradient.v` | original over `Optimization/StochasticStep` and `Probability/LebesgueExpectation` [12] |
+| `theories/Optimization/StochasticUnbiased.v` | original over `Optimization/StochasticGradient`, `Probability/Filtration` and `Measure/CondExpRealFactor` [13] |
+| `theories/Optimization/StochasticSets.v` | original over `Optimization/StochasticUnbiased`, `StochasticStep` and `Probability/FiniteLebesgue` [14] |
+| `theories/Optimization/StochasticAlmostSure.v` | original over `Optimization/StochasticSets` and `Probability/RobbinsSiegmund` [15] |
+| `theories/MDP/PmfSelect.v` | original over `MDP/PmfExpectation` and `Measure/IndicatorReal` [16] |
+| `theories/MDP/TemporalDifference.v` | original over `MDP/QLearnConverge` and `BellmanPolicy` [17] |
+| `theories/MDP/StationaryNorm.v` | original over `MDP/PmfVariance` [18] |
+| `theories/MDP/ChainMixing.v` | original over `MDP/StationaryNorm` [19] |
+| `theories/MDP/LinearTDMean.v` | original over `MDP/StationaryNorm` [20] |
+| `theories/MDP/FiniteSelect.v` | original over `MDP/PmfSelect` and `LinearTDMean` [21] |
+| `theories/MDP/LinearTDSample.v` | original over `MDP/LinearTDMean` and `FiniteSelect` [22] |
+| `theories/MDP/LinearTDIterates.v` | original over `MDP/LinearTDSample` and `Measure/MeasurableSelect` [23] |
+| `theories/MDP/LinearTDNoise.v` | original over `MDP/LinearTDIterates` and `Measure/CondExpRealFactor` [24] |
+| `theories/MDP/LinearTDConverge.v` | original over `MDP/LinearTDNoise` and `Probability/RobbinsSiegmund` [25] |
+| `theories/MDP/ChainProcess.v` | original over `MDP/ChainMixing` and `Probability/FiniteLebesgue` [26] |
+| `theories/MDP/ChainCondExp.v` | original over `MDP/ChainProcess` and `Measure/CondExpSets` [27] |
+| `theories/MDP/ChainPoissonBounds.v` | original over `MDP/ChainMixing` and `Analysis/GeometricSeries` [28] |
+| `theories/MDP/ChainPoisson.v` | original over `MDP/ChainPoissonBounds` and `PmfSeries` [29] |
+| `theories/MDP/ChainPoissonFinite.v` | original over `MDP/ChainPoisson` [30] |
+| `theories/MDP/LinearTDPoisson.v` | original over `MDP/ChainPoissonFinite` and `LinearTDMean` [31] |
+| `theories/MDP/LinearTDChainStep.v` | original over `MDP/LinearTDPoisson` and `LinearTDSample` [32] |
+| `theories/MDP/LinearTDChainBound.v` | original over `MDP/LinearTDChainStep` and `Analysis/VectorBounds` [33] |
+| `theories/MDP/ChainStepNoise.v` | original over `MDP/ChainProcess` and `FiniteSelect` [34] |
+| `theories/MDP/LinearTDChainIterates.v` | original over `MDP/LinearTDIterates` and `LinearTDChainBound` [35] |
+| `theories/MDP/LinearTDChainNoise.v` | original over `MDP/ChainStepNoise`, `LinearTDChainIterates` and `Measure/CondExpRealFactor` [36] |
+| `theories/MDP/LinearTDChainSets.v` | original over `MDP/LinearTDChainNoise`, `LinearTDChainStep` and `LinearTDSample` [37] |
+| `theories/MDP/LinearTDChainShift.v` | original over `MDP/LinearTDChainSets` and `LinearTDChainBound` [38] |
+| `theories/MDP/LinearTDChainConverge.v` | original over `MDP/LinearTDChainShift` and `Probability/RobbinsSiegmund` [39] |
+| `theories/MDP/BellmanResidual.v` | original over `MDP/Mdp` and `BellmanPolicy` [40] |
+| `theories/MDP/PerformanceDifference.v` | original over `MDP/BellmanResidual` and `QValues` [41] |
+| `theories/MDP/EmpiricalPmf.v` | original over `MDP/Pmf` and `PmfExpectation` [42] |
+| `theories/MDP/SampleComplexity.v` | original over `MDP/PerformanceDifference`, `Probability/Hoeffding` and `FiniteUnion` [43] |
+| `theories/MDP/StochasticPolicy.v` | original over `MDP/Mdp`, `BellmanPolicy` and `BellmanOptimal` [44] |
+| `theories/MDP/PolicyGradient.v` | original over `MDP/StochasticPolicy`, `BellmanResidual` and `PerformanceDifference` [45] |
+| `theories/MDP/SoftmaxPolicy.v` | original over `MDP/PolicyGradient` and `Analysis/ExpDerivative`, `LnDerivative` [46] |
+| `theories/MDP/SoftmaxPartial.v` | original over `MDP/SoftmaxPolicy` and `BellmanResidual` [47] |
+| `theories/MDP/SoftmaxDomination.v` | original over `MDP/SoftmaxPartial` and `BellmanResidual` [48] |
+| `theories/MDP/BanditSoftmax.v` | original over `MDP/SoftmaxPolicy` [49] |
+| `theories/MDP/BanditSmooth.v` | original over `MDP/BanditSoftmax` and `Optimization/SecondDerivative`, `ConvexTangent` [50] |
+| `theories/MDP/BanditAscent.v` | original over `MDP/BanditSmooth` [51] |
+| `theories/MDP/BanditRanked.v` | original over `MDP/BanditAscent` [52] |
+| `theories/MDP/BanditLipschitz.v` | original over `MDP/BanditSmooth` and `Analysis/FTC` [53] |
+| `theories/MDP/SoftmaxDirection.v` | original over `MDP/BanditLipschitz` and `SoftmaxPolicy` [54] |
+| `theories/MDP/SoftmaxSmooth.v` | original over `MDP/SoftmaxDirection`, `PolicyGradient` and `BellmanResidual` [55] |
+| `theories/MDP/SoftmaxGradient.v` | original over `MDP/SoftmaxDirection` and `SoftmaxPolicy` [56] |
+| `theories/MDP/SoftmaxStep.v` | original over `MDP/SoftmaxGradient` and `SoftmaxSmooth` [57] |
+| `theories/MDP/SoftmaxGap.v` | original over `MDP/SoftmaxGradient` and `BellmanOptimal` [58] |
+| `theories/MDP/SoftmaxLojasiewicz.v` | original over `MDP/SoftmaxGap` and `SoftmaxDomination` [59] |
+| `theories/MDP/SoftmaxRate.v` | original over `MDP/SoftmaxStep`, `SoftmaxLojasiewicz` and `BanditAscent` [60] |
+| `theories/MDP/BanditLists.v` | original over `MDP/BanditSoftmax` and `Combinatorics/ListSumMap` [61] |
+| `theories/MDP/BanditMonotone.v` | original over `MDP/BanditAscent` [62] |
+| `theories/MDP/BanditPotential.v` | original over `MDP/BanditMonotone` and `BanditLists` [63] |
+| `theories/MDP/BanditTrail.v` | original over `MDP/BanditPotential` [64] |
+| `theories/MDP/BanditStall.v` | original over `MDP/BanditTrail` [65] |
+| `theories/MDP/BanditEventually.v` | original over `MDP/BanditStall` [66] |
+| `theories/MDP/BanditShare.v` | original over `MDP/BanditEventually` [67] |
+| `theories/MDP/BanditLower.v` | original over `MDP/BanditShare` and `BanditAscent` [68] |
+| `theories/MDP/SoftmaxImprove.v` | original over `MDP/SoftmaxStep`, `SoftmaxDirection` and `BanditLipschitz` [69] |
+| `theories/MDP/SoftmaxLimits.v` | original over `MDP/SoftmaxImprove` and `SoftmaxRate` [70] |
+| `theories/MDP/SoftmaxVanish.v` | original over `MDP/SoftmaxLimits`, `SoftmaxStep` and `Analysis/LimitFiniteSum`, `LimitOrder` [71] |
+| `theories/MDP/SoftmaxScores.v` | original over `MDP/SoftmaxVanish` and `SoftmaxLimits` [72] |
+| `theories/MDP/SoftmaxUnbounded.v` | original over `MDP/SoftmaxScores`, `SoftmaxVanish` and `BanditLists` [73] |
+| `theories/MDP/SoftmaxTrail.v` | original over `MDP/SoftmaxUnbounded` and `SoftmaxScores` [74] |
+| `theories/MDP/SoftmaxDiverge.v` | original over `MDP/SoftmaxTrail` and `SoftmaxUnbounded` [75] |
+| `theories/MDP/SoftmaxOrder.v` | original over `MDP/SoftmaxTrail` and `SoftmaxLimits` [76] |
+| `theories/MDP/SoftmaxLead.v` | original over `MDP/SoftmaxOrder` and `SoftmaxUnbounded` [77] |
+| `theories/MDP/SoftmaxRestTerms.v` | original over `MDP/SoftmaxLead` and `SoftmaxDiverge` [78] |
+| `theories/MDP/SoftmaxNoGain.v` | original over `MDP/SoftmaxRestTerms` and `SoftmaxLead` [79] |
+| `theories/MDP/SoftmaxOptimal.v` | original over `MDP/SoftmaxNoGain` and `SoftmaxGap` [80] |
+| `theories/MDP/SoftmaxRuleWeight.v` | original over `MDP/SoftmaxOptimal`, `SoftmaxVanish` and `SoftmaxRate` [81] |
 
 Notes:
 
