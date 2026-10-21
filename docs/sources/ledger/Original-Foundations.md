@@ -120,6 +120,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Categories/RelativeSkewMonoid.v` | original over `RelativeMonad`, `SkewMonoid` and `LanSkewMonoidal` [83] |
 | `theories/Categories/RelativeSkewRoundTrip.v` | original over `RelativeSkewMonoid` [83] |
 | `theories/TypeTheory/SyntaxSkewMonoid.v` | original over `SyntaxMonad` and `Categories/RelativeSkewMonoid` [84] |
+| `theories/Categories/RelativeModuleConstructions.v` | original over `RelativeModule` and `RelativeMonadMor` [85] |
+| `theories/TypeTheory/SyntaxModule.v` | original over `SyntaxMonad` and `Categories/RelativeModuleConstructions` [86] |
+| `theories/TypeTheory/SignatureMorphism.v` | original over `Substitution` and `Categories/RelativeMonadMor` [87] |
 
 Notes:
 
@@ -205,5 +208,8 @@ Notes:
 80. (scopes and renamings a precategory included into sets by `Fin`; the terms a relative monad on it, the laws `Substitution`'s, its functor renaming, its Kleisli category scopes and substitutions; 2026-10-21; Altenkirch, Chapman and Uustalu, arXiv 1412.7148v2, Example 2.4, page 5, and section 2.3, page 8)
 81. (Altenkirch, Chapman and Uustalu, arXiv 1412.7148v2, section 3.1, page 12: the coend form of the left Kan extension by injections and cocone maps, with uniqueness in place of the laws `[ι] = id` and `f ∘ [θ] = [f ∘ θ]`; that it gives a `LeftKan`, and the instance for sets from `LanSets`, added; 2026-10-21)
 82. (the same, section 3.2 and Theorem 3.1, pages 12-13: `[A, C]` skew-monoidal under the substitution tensor, for a pointwise extension of every functor; 2026-10-21)
-83. (the same, Theorem 3.4 (1)-(3), page 16, (3) in `RelativeSkewRoundTrip`; the bijection a path from relative monads and back, an isomorphism of skew-monoids with identity components the other way; Theorem 3.5 not ported, Quince's relative monads having no morphisms; 2026-10-21)
+83. (the same, Theorem 3.4 (1)-(3), page 16, (3) in `RelativeSkewRoundTrip`; the bijection a path from relative monads and back, an isomorphism of skew-monoids with identity components the other way; Theorem 3.5 not ported; 2026-10-21)
 84. (the same, Theorem 3.4 applied to Example 2.4, page 5, for any signature; the multiplication on a class is substitution by computation; 2026-10-21)
+85. (Ahrens, "Modules over relative monads for syntax and semantics", arXiv 1107.5252v3, Definitions 19, 21 and 23, page 10; the product over any index type in sets, not binary; 2026-10-21)
+86. (the same, Definitions 25, 27, 32, 34 and 35, pages 11-13, for the relative monad on `Fin` in sets in place of `Δ : Set -> Pre`; the representation is the operations as module morphisms, with no record of representations; 2026-10-21)
+87. (the same, Definitions 6 and 39, pages 7 and 14; signature morphisms, maps of operations and positions with matching binders, and the sum of signatures, added; 2026-10-21)

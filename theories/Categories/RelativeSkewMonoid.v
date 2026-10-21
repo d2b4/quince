@@ -10,11 +10,8 @@
 
     Original, following Altenkirch, Chapman and Uustalu, "Monads need
     not be endofunctors", LMCS 11 (2015), arXiv 1412.7148v2, Theorem
-    3.4 (1)-(3) (page 16); the bijection of (3) stated as a path one
-    way and an isomorphism of skew-monoids the other, since the round
-    trip changes the functor's action up to a path. Theorem 3.5, on
-    morphisms, is not ported: Quince's relative monads have no
-    morphisms yet.
+    3.4 (1) and (2) (page 16); (3) is [RelativeSkewRoundTrip]. Theorem
+    3.5, on morphisms, is not ported.
 
     Contents:
     1. A relative monad is a skew-monoid

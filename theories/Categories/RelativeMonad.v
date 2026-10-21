@@ -15,8 +15,8 @@
     restriction of a monad follows Altenkirch, Chapman and Uustalu,
     "Monads need not be endofunctors", LMCS 11 (2015), arXiv
     1412.7148v2, Definition 2.1 (page 4) and Proposition 2.3 (1)
-    (page 5). Morphisms of relative monads and univalence are not
-    ported.
+    (page 5). Morphisms of relative monads are [RelativeMonadMor];
+    univalence is not ported.
 
     Contents:
     1. The record [RelMonad]
