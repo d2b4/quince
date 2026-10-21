@@ -170,3 +170,15 @@ maintain status columns.
   `markov`, `chebyshev`, `variance` (finite-space files of
   `Probability/` beside the measure-theoretic ones). The next review of
   sections 5, 6 and 13 reads them.
+- 2026-10-20: Owner request (Dan): rewrite the standards checks in
+  Python, for readability. The gawk pass of `6cd297c` passes regexes
+  and the layer table through the environment, returns tagged findings
+  for the shell to decode in phases, and needs gawk-only features.
+  Replace `scripts/check_standards.sh` and `scripts/check_files.awk`
+  with one `scripts/check_standards.py` (standard library only), keeping
+  every rule and message; `make verify` calls it. Before removing the
+  old, show the same combined output and exit status on today's tree
+  and on planted violations covering every rule; commit those cases as
+  fixtures with a standard-library test runner that `make verify` runs;
+  and add to the README's Build section that `make verify` also needs
+  `python3`.
