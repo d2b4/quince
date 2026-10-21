@@ -291,3 +291,23 @@ maintain status columns.
   made without fixed universes; if not, keep `linarith` out of proofs
   about types that need large universes. Signal: the count of
   `Unset Private Polymorphic Universes` lines growing.
+- 2026-10-21: planning notes for the Gamma function (b), not yet
+  started. Define `Γ s` for `s > 0` as the sum of the improper integral
+  of `Rpower t (s - 1) * exp_decay 1 t` over `(0, 1]`
+  (`improper_left_comparison` against `ImproperPower.improper_left_Rpower`)
+  and over `[1, ∞)`. The second has no explicit comparison function:
+  `t^(s-1) ≤ tⁿ` needs `n` with `s ≤ INR n`, and `archimedes` gives it
+  only merely, while `improper_from_comparison` returns a sigma. Its
+  proof uses its comparison function only to show `bound E`, itself
+  merely, so a variant taking `merely {L & every integral ≤ L}` serves,
+  with `improper_from_comparison` as its corollary. `Γ (s + 1) = s Γ s`
+  is by parts (`IntegrationRules.RiemannInt_by_parts_continuous`) on
+  `[c, 1]` and `[1, b]` separately; `Γ 1 = 1` and induction give
+  `Γ (n + 1) = n!`. For `Γ (1 / 2)`, `RiemannInt_substitution_le` with
+  `f = gauss` (continuous everywhere) and `phi t = Rpower t (/ 2)`,
+  which `ImproperPower.derivable_pt_lim_Rpower` differentiates for
+  `t > 0`, turns `∫_c^b` into `2 ∫ gauss` between the square roots;
+  Sqrt has no derivative lemma. Shifting an improper integral from `0`
+  to `1` (`is_improper_from f a l` to `f a' (l - ∫_a^a' f)`) and a
+  bounded integrable function's integral as an improper one at the left
+  end are not in the library yet.
