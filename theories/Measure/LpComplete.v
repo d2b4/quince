@@ -29,14 +29,14 @@
     Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs,
     Dist, Pow; Hierarchy Operations, Notations, Orders, OrderedRing,
     RangeSum; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat, Misc.BoundedSearch.
+    Spaces.Nat; Combinatorics BoundedSearch.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core
-  Misc.BoundedSearch.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum.
+From Quince.Combinatorics Require Import BoundedSearch.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import RealPower Sequences PowLimit.

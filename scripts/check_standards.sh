@@ -115,7 +115,7 @@ declare -A LAYER_IMPORTS=(
     [NumberTheory]="Combinatorics Numbers Algebra"
     [LinearAlgebra]="Combinatorics Reals Algebra"
     [Topology]="Combinatorics Reals Analysis Algebra LinearAlgebra Categories"
-    [Measure]="Reals Analysis Algebra LinearAlgebra Topology"
+    [Measure]="Combinatorics Reals Analysis Algebra LinearAlgebra Topology"
     [Probability]="Combinatorics Reals Analysis Topology Measure"
     [Statistics]="Combinatorics Reals Analysis Algebra LinearAlgebra Probability"
     [Optimization]="Reals Analysis Algebra LinearAlgebra Topology Measure Probability"
@@ -144,34 +144,48 @@ for f in "${VFILES[@]}"; do
 done
 
 # Kernel line (standards: kernel.md): a Quince file imports only kernel
-# modules of Coq-HoTT. Each imported module is resolved to its file under
-# the installed library, as Rocq resolves a suffix, and classified by its
-# top-level directory or, for a module at the root, its own name. An
+# modules of Coq-HoTT. The imports are read as dune resolved them, from
+# the dependency file of the theory: each HoTT dependency, a .vo under
+# user-contrib/HoTT/, is classified by its top-level directory there or,
+# for a module at the root, its own name. Only that path suffix is
+# matched. The dependency file is internal to dune, so a missing or
+# empty file, or a source under theories/ with no entry, is a failure
+# rather than a silent pass; `make verify` builds before it checks. An
 # import from a re-prove directory is a failure since 2026-10-17, when
-# the last such importer (Reals/Construction/) was retired.
+# the last such importer (Reals/Construction/) was retired. (Until
+# 2026-10-20 the script resolved each import itself with find, which
+# took most of its running time.)
 KERNEL_MODULES='Basics|Types|Tactics|Axioms|Metatheory|Truncations|HIT|Colimits|Limits|Diagrams|Modalities|Cubical|Universes|Equiv|Pointed|Homotopy|Spectra|Spaces|Utf8|Utf8Minimal|HFiber|EquivGroupoids|ExcludedMiddle|Extensions|Factorization|Functorish|Idempotents|Projective'
-HOTT_ROOT="${OPAM_SWITCH:-$ROOT_DIR}/_opam/lib/coq/user-contrib/HoTT"
-if [ -d "$HOTT_ROOT" ]; then
-    for f in "${VFILES[@]}"; do
-        above=""
-        while IFS= read -r line; do
-            prefix=$(sed -E 's/^From HoTT\.?([A-Za-z.]*) Require.*/\1/' <<<"$line")
-            mods=$(sed -E 's/^From [A-Za-z.]+ Require (Import|Export) //; s/\.$//' <<<"$line")
-            for m in $mods; do
-                rel="$m"; [ -n "$prefix" ] && rel="$prefix.$m"
-                rel=$(tr . / <<<"$rel")
-                full=$(find "$HOTT_ROOT" -path "*/$rel.vo" | awk '{ print length, $0 }' | sort -n | head -1 | cut -d' ' -f2-)
-                [ -n "$full" ] || continue
-                top=${full#"$HOTT_ROOT"/}; top=${top%%/*}; top=${top%.vo}
-                grep -qE "^($KERNEL_MODULES)$" <<<"$top" || above="$above HoTT.$top"
-            done
-        done < <(grep -E '^From HoTT' "$f" || true)
-        if [ -n "$above" ]; then
-            report "$f imports above the kernel line:$(tr ' ' '\n' <<<"$above" | sort -u | tr '\n' ' ')"
-        fi
-    done
+DEPS_FILE=_build/default/theories/.Quince.theory.d
+if [ ! -s "$DEPS_FILE" ]; then
+    report "kernel-line check: $DEPS_FILE is missing or empty (run dune build first)"
 else
-    echo "standards: kernel-line check skipped ($HOTT_ROOT not found)" >&2
+    kernel_out=$(awk -v kernel="^($KERNEL_MODULES)\$" '
+        $1 ~ /\.vo$/ {
+            src = $1; sub(/\.vo$/, "", src); print "SEEN " src
+            for (i = 2; i <= NF; i++) {
+                if ($i !~ /\/user-contrib\/HoTT\/.*\.vo$/) continue
+                top = $i; sub(/.*\/user-contrib\/HoTT\//, "", top)
+                sub(/\/.*/, "", top); sub(/\.vo$/, "", top)
+                if (top !~ kernel) above[src] = above[src] " HoTT." top
+            }
+        }
+        END { for (s in above) print "ABOVE " s above[s] }' "$DEPS_FILE")
+    if ! grep -q '^SEEN ' <<<"$kernel_out"; then
+        report "kernel-line check: $DEPS_FILE has no dependency entries (run dune build first)"
+    else
+        while IFS= read -r rel; do
+            [ -n "$rel" ] || continue
+            report "kernel-line check: theories/$rel.v has no entry in $DEPS_FILE (run dune build first)"
+        done < <(comm -23 <(printf '%s\n' "${VFILES[@]}" | sed 's#^theories/##; s#\.v$##' | sort) \
+                          <(grep '^SEEN ' <<<"$kernel_out" | cut -d' ' -f2 | sort))
+        while IFS= read -r line; do
+            [ -n "$line" ] || continue
+            set -- $line
+            src=$2; shift 2
+            report "theories/$src.v imports above the kernel line: $(printf '%s\n' "$@" | sort -u | tr '\n' ' ')"
+        done < <(grep '^ABOVE ' <<<"$kernel_out" || true)
+    fi
 fi
 
 # Concept-map rows stay short enough to compare with their neighbours,

@@ -49,7 +49,7 @@ except `StatsBook/`.
 | `NumberTheory/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/`, `NumberTheory/` |
 | `LinearAlgebra/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Algebra/`, `LinearAlgebra/` |
 | `Topology/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Categories/`, `Topology/` |
-| `Measure/` | HoTT, `Hierarchy/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/` |
+| `Measure/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/` |
 | `Probability/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Topology/`, `Measure/`, `Probability/` |
 | `Statistics/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Probability/`, `Statistics/` |
 | `Optimization/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Optimization/` |
@@ -83,6 +83,14 @@ because inner product spaces, which `L²` and its users name, are
 defined there over any ordered field. Both already depended on
 `LinearAlgebra/` through `Topology/`, and `LinearAlgebra/` imports
 neither, so this makes no cycle.
+
+`Measure/` may import `Combinatorics/` (since 2026-10-20) so that
+`Measure/LpComplete` takes its least witness from Quince's
+`Combinatorics/BoundedSearch` rather than Coq-HoTT's `Misc`, a re-prove
+directory, which the kernel-line check found once it read dune's
+resolved dependencies. `Measure/` already depended on `Combinatorics/`
+through `Analysis/`, and `Combinatorics/` imports no measure theory, so
+this makes no cycle.
 
 `Probability/` may import `Topology/` (since 2026-10-19) so that the
 Stone-Weierstrass theorem, whose first step uses the Weierstrass
