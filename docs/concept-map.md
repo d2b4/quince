@@ -503,5 +503,43 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 ## Known defects, in the order the process takes them
 
-None is open. The last of the second section 1 review's findings were
-fixed on 2026-10-20.
+Found by the second section 2 review (2026-10-20).
+
+1. **Statements of any ordered field proved again at `R` and `Q`.**
+   `Reals/Order` proves `R_decpaths` by trichotomy, the
+   `ordered_field_decidable_paths` of `Hierarchy/OrderedField` at `R`
+   (added 2026-10-20, three days after the generic one); `Rlt_neq`,
+   `Rlt_neq_neg` (`Reals/Order`) and `Q_pos_ne_zero`
+   (`Numbers/RationalsMinMax`) are `ne_of_lt` at `R` and `Q`; and
+   `Rle_lt_dec` (`Reals/Axioms`) and `Q_le_lt_dec` prove the same
+   decision `(x ≤ y) + (y < x)` from trichotomy, which the hierarchy
+   lacks generically. Fixing it gives each statement one proof. Builds
+   on it: `Rlt_neq` in 32 files, `Rle_lt_dec` in 131, `Q_le_lt_dec` in 7;
+   names stay, so callers do not change. Fix: add `le_lt_dec` to
+   `Hierarchy/OrderedField`, and make the six names its instances or
+   those of `ne_of_lt` and `ordered_field_decidable_paths`, keeping a
+   computing proof of `Rle_lt_dec` only if the build needs its
+   reduction, and saying so in the commit.
+2. **Linear facts over `Q` proved by hand in the cut files.**
+   `Numbers/RationalsMinMax`, `QIntervals`, `CutsApprox` and eleven
+   `Cuts*` files predate `linarith` and prove linear inequalities over
+   `Q` by chains of `Q_lt_rewrite_l`, `Q_le_rewrite_r`,
+   `Q_plus_lt_compat` and `Q_neg_lt` (about 120 uses), the workaround
+   `linarith` replaced in `Analysis/` on 2026-10-18. `Numbers/Linarith`
+   imports none of these files, and it proves `Q_neg_lt`,
+   `Q_plus_lt_compat`, `Q_sub_pos_lt` and `Q_bound_nonneg` in one call
+   each (checked 2026-10-20). Fixing it shortens the cut proofs and
+   leaves one way to prove a linear fact in section 2. Builds on it:
+   every cut file, which later work on the constructive reals extends.
+   Fix: those three files and the four heaviest users (`CutsAdd`,
+   `CutsMultLaws`, `CutsBoxDecide`, `CutsInv`) import `Numbers/Linarith`
+   and their linear steps become calls of it; a backlog line names the
+   files left for when they are next touched.
+3. **Section 2's rows explain proofs and history.** The rows of
+   linear arithmetic (d) (738 characters), reals constructed (a) (490)
+   and (d2) (485) carry dates, decisions and memory figures that belong
+   in file headers and commit messages, against this map's rule that a
+   Sources cell names sources and files. Fixing it lets planning compare
+   the rows with their neighbours. Builds on it: nothing in `theories/`.
+   Fix: cut the three rows to their sources and files, moving any fact
+   not already in a file header there.
