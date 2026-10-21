@@ -170,3 +170,13 @@ maintain status columns.
   `markov`, `chebyshev`, `variance` (finite-space files of
   `Probability/` beside the measure-theoretic ones). The next review of
   sections 5, 6 and 13 reads them.
+- 2026-10-20: the rocq MCP server's `rocq_start` and `rocq_query` on
+  `Tensor/ExteriorLift` (and so presumably on any file over the tensor
+  and exterior algebras) ran its proof server past its 4 GB cap and
+  aborted; the file's proofs were developed by compiling truncated
+  copies with `Show` outside the repository. Two pitfalls met there:
+  `generated_rec` needs `(op := plus) (e := zero) (inv := neg)` given,
+  or the subgroup instance is left as a goal; and `strip_truncations`
+  also destructs elements of a free module or a quotient (both are
+  truncations), so revert them, or the quotient induction after it,
+  before stripping a `merely` hypothesis.

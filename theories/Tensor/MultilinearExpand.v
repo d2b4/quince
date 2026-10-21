@@ -13,7 +13,7 @@
     Contents:
     1. Sums in a module
     2. The last vector and the others: [fjoin], over any type of
-       entries
+       entries, and its instances over any module
     3. The expansion
     4. Examples
 
@@ -105,9 +105,8 @@ End Join.
 Section LastVector.
 
   Context `{Funext} {R : Type} `{IsCommutativeRing R}
-    {N : Type} `{Plus N, Zero N, Neg N, Scalar R N} `{!IsLeftModule R N} {m : nat}.
-
-  Local Notation V := (fvec (R := R) m).
+    {N : Type} `{Plus N, Zero N, Neg N, Scalar R N} `{!IsLeftModule R N}
+    {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} `{!IsLeftModule R V}.
 
   Context {k : nat} (f : (Fin k.+1 -> V) -> N) `{!IsMultilinear (R := R) (M := fun _ => V) f}.
 
