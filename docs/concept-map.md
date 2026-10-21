@@ -522,4 +522,40 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None is open. The last, S17-2, was fixed on 2026-10-20.
+Found by the second section 7 review (2026-10-21).
+
+- **S7-4. Graphs are defined twice.** `Categories/Diagram`'s `Graph`,
+  a type `vertex` with types `edge` between vertices, is
+  `Combinatorics/Graph`'s `PreGraph`, with the same field names; the
+  layer table keeps `Categories/` from importing `Combinatorics/`, so
+  diagrams cannot be indexed by the graphs that `GraphPaths` and section
+  17's reduction use. Builds on it: `Categories/Diagram`, `Chain` (the
+  graph of `nat`) and `Adamek`. Fix: `Categories/` may import
+  `Combinatorics/Graph` (which imports only the kernel, so no cycle;
+  layer table and script), `Diagram` indexed by `PreGraph` with its own
+  `Graph` deleted, and `Chain`'s graph built as a `PreGraph`.
+- **S7-5. Monad algebras repeat functor algebras.**
+  `Categories/MonadAlgebra`'s `Algebra` is a carrier with a map
+  `T X -> X`, its morphisms the commuting square in a sigma, with
+  `path_alg_mor` and the precategory instances: `FunctorAlgebra`'s
+  `FunctorAlg`, `AlgebraMor`, `path_algebramor` and
+  `functoralg_precategory` for the monad's functor, plus the unit and
+  multiplication laws. `MonadAlgebra` landed first (2026-10-18), so it
+  could not use them. Builds on it: nothing outside the file yet; the
+  Eilenberg-Moore side of section 17's relative monads would. Fix: a
+  monad algebra as a `FunctorAlg (monad_functor T)` with the two laws,
+  morphisms its `AlgebraMor`, the precategory the full subcategory, and
+  the free-forgetful adjunction over them; the Examples kept.
+- **S7-6. The Kleisli category of a monad repeats that of a relative
+  monad.** `Categories/Kleisli`'s `KlOb`, its homs `a -> T b`, identity
+  `η`, composition `f · bind g`, and `kleisli_left` and `kleisli_right`
+  are, by conversion, `RelativeKleisli`'s `rel_kleisli`,
+  `rel_kleisli_left` and `rel_kleisli_right` for
+  `monad_restrict (functor_identity C) T`; the precategory laws are
+  proved twice, once from `Monad`'s bind lemmas and once from the
+  relative laws. Added by the batch of 2026-10-21 that landed relative
+  monads. Builds on it: `Kleisli`'s adjunction and monad, nothing else.
+  Fix: `kleisli` and its two functors defined as the relative ones for
+  the restriction along the identity, the adjunction and
+  `kleisli_monad_mult` kept over them, with an Example that the
+  composition is `f · bind g` by `idpath`.
