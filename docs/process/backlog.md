@@ -206,3 +206,8 @@ maintain status columns.
   sharing the whiskered tensor fields; a review of section 7 should
   judge whether that is worth the change to `MonoidalFunctor`,
   `MonoidalCoherence` and `CartesianMonoidal`.
+- 2026-10-21: `scripts/check_standards.py` does not check a header's
+  `Layer:` line (item 3 of `docs/standards/file-layout.md`). Besides
+  `Experiments/SpecEquiv` (S8-1), 63 files lack one: 60 in `StatsBook/`,
+  `Reals/Order`, `Reals/Ring` and `Smoke.v`. Their sections' next reviews
+  find them; a check in the script would stop new ones.
