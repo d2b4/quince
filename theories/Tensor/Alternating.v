@@ -22,7 +22,7 @@
 
     Layer: Tensor.
     Dependencies: Multilinear; LinearAlgebra Determinant, PermSum;
-    Algebra Transpositions, SubgroupGenerated, Subgroup, SymmetricGroup,
+    Algebra Transpositions, SubgroupGenerated, Subgroup, SymmetricGroup, Sign,
     Matrix, FreeModule, Module; Hierarchy Operations, Notations, Monoid,
     Ring; HoTT Basics, Types, Spaces.Finite.Fin.
 
@@ -30,7 +30,7 @@
 
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
-From Quince.Algebra Require Import Module SymmetricGroup Subgroup SubgroupGenerated Transpositions
+From Quince.Algebra Require Import Module SymmetricGroup Sign Subgroup SubgroupGenerated Transpositions
   FreeModule Matrix.
 From Quince.LinearAlgebra Require Import PermSum Determinant.
 From Quince.Tensor Require Import Multilinear.

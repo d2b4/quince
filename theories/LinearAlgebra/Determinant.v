@@ -138,9 +138,6 @@ Section Determinant.
       rewrite sign_ring_compose, (sign_ring_swap a b q). cring_paths.
     Qed.
 
-    Lemma sign_swap_r (s : perm (Fin n)) : sign (perm_op s t) = negb (sign s).
-    Proof. rewrite sign_compose, (sign_swap a b q). destruct (sign s); reflexivity. Qed.
-
     Theorem det_swap_rows (A : matrix (R := R) n n) : det (fun i => A (t i)) = - det A.
     Proof.
       unfold det. refine (_ @ ap neg (fsum_equiv (equiv_perm_op_r t) _)).
@@ -185,7 +182,7 @@ Section Determinant.
       rewrite <- (fsum_equiv (equiv_perm_op_r t) odd).
       refine ((fsum_plus _ _)^ @ fsum_ext _ (fun _ => 0) _ @ fsum_zero). intro s.
       change (odd (perm_op s t) + even s = 0). unfold odd, even.
-      rewrite sign_swap_r, leibniz_term_swap_r.
+      rewrite (sign_swap_r a b q), leibniz_term_swap_r.
       destruct (sign s); cbn; cring_paths.
     Qed.
 

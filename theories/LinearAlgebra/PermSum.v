@@ -89,21 +89,8 @@ Section PermSum.
   Lemma sign_ring_swap {n : nat} (a b : Fin n) (q : a <> b) : sign_ring (swap a b) = - (1 : R).
   Proof. unfold sign_ring. rewrite (sign_swap a b q). reflexivity. Qed.
 
-  Lemma sign_id {n : nat} : sign (perm_id (X := Fin n)) = false.
-  Proof.
-    refine (ap sign (path_perm (f := perm_op perm_id perm_id) (g := perm_id) (fun _ => idpath))^
-              @ sign_compose _ _ @ _).
-    destruct (sign perm_id); reflexivity.
-  Qed.
-
   Lemma sign_ring_inv {n : nat} (s : perm (Fin n)) : sign_ring (perm_inv s) = sign_ring s.
-  Proof.
-    unfold sign_ring.
-    assert (e : xorb (sign s) (sign (perm_inv s)) = false).
-    { refine ((sign_compose _ _)^ @ _ @ sign_id).
-      apply ap. apply path_perm. intro x. exact (eisretr s x). }
-    destruct (sign s), (sign (perm_inv s)); try reflexivity; elim (true_ne_false e).
-  Qed.
+  Proof. unfold sign_ring. rewrite sign_inv. reflexivity. Qed.
 
   Lemma sign_ring_sq {n : nat} (s : perm (Fin n)) : sign_ring s * sign_ring s = 1.
   Proof.

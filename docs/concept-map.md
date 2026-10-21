@@ -543,14 +543,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 Found by the second section 11 review (2026-10-21).
 
-- **S11-6. Facts about the sign are proved in `LinearAlgebra/`.**
-  `PermSum`'s `sign_id` (the identity is even), the parity of the
-  inverse inside `sign_ring_inv` (`sign (perm_inv s) = sign s`), and
-  `Determinant`'s `sign_swap_r` (`sign (s ∘ swap a b) = negb (sign
-  s)`) are statements about `Algebra/Sign`'s `sign` alone, which has
-  `sign_compose` and `sign_swap` but none of these; `Tensor/Alternating`
-  reaches `sign_id` through `PermSum`. Fix: state the three in
-  `Algebra/Sign` and derive the ring-valued forms from them.
 - **S11-7. A finite-sum lemma over ordered rings is proved in
   `EuclideanNorm`.** `sum_fin_nonneg_zero` (a sum of non-negative terms
   that is zero has every term zero) is proved over an ordered field in

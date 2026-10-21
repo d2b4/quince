@@ -5,10 +5,12 @@
     else the pair [t i], [t j] is inverted by [s], in exactly one of
     its orders; folding the double sum onto the pairs [i < j] and
     reindexing by [t] gives [sign (s ∘ t) = sign s ⊕ sign t], so the
-    sign is a homomorphism. Exchanging the last two places has exactly
+    sign is a homomorphism; the identity is even, and the inverse has
+    the same sign. Exchanging the last two places has exactly
     one inversion, so its sign is true; conjugating one transposition
     by another, whose sign cancels, carries it to every transposition,
-    so every transposition has sign true.
+    so every transposition has sign true, and composing with one on
+    the right flips the sign.
 
     Original. The statement shapes are Mathlib's [Equiv.Perm.sign],
     [sign_mul] and [sign_swap]; inversions after [signAux]; nothing is
@@ -101,6 +103,27 @@ Global Instance isgrouphom_sign (n : nat) : IsGroupHom (perm_op (X := Fin n)) xo
 
 Lemma sign_conj {n : nat} (x y : perm (Fin n)) : sign (perm_op x (perm_op y x)) = sign y.
 Proof. rewrite !sign_compose. destruct (sign x), (sign y); reflexivity. Qed.
+
+(** The identity is even: its sign is its own double. *)
+Lemma sign_id {n : nat} : sign (perm_id (X := Fin n)) = false.
+Proof.
+  pose proof (e := sign_compose (perm_id (X := Fin n)) perm_id).
+  change (sign (perm_id (X := Fin n)) = xorb (sign (perm_id (X := Fin n))) (sign (perm_id (X := Fin n))))
+    in e.
+  destruct (sign perm_id); [exact e | reflexivity].
+Qed.
+
+(** A permutation and its inverse have the same sign, since [s ∘ s⁻¹]
+    has the inversions of the identity. *)
+Lemma sign_inv {n : nat} (s : perm (Fin n)) : sign (perm_inv s) = sign s.
+Proof.
+  pose proof (e := sign_compose s (perm_inv s)).
+  assert (i : sign (perm_op s (perm_inv s)) = false).
+  { refine (_ @ sign_id). unfold sign, inversion.
+    apply sum_fin_ext; intro i. apply sum_fin_ext; intro j.
+    cbn. rewrite !(eisretr s). reflexivity. }
+  destruct (sign s), (sign (perm_inv s)); try reflexivity; elim (true_ne_false (e^ @ i)).
+Qed.
 
 (** * 3. The sign of a transposition *)
 
@@ -208,5 +231,9 @@ Section Transposition.
         * refine (sign_swap_replace a fin_last b na nab (fun q => nb q^) @ _).
           exact (sign_swap_last a na).
   Qed.
+
+  Lemma sign_swap_r {n : nat} (a b : Fin n) (q : a <> b) (s : perm (Fin n))
+    : sign (perm_op s (swap a b)) = negb (sign s).
+  Proof. rewrite sign_compose, (sign_swap a b q). destruct (sign s); reflexivity. Qed.
 
 End Transposition.

@@ -25,7 +25,7 @@
     Layer: LinearAlgebra.
     Dependencies: LinearMap, Echelon, ClearColumn, Elimination,
     BackSubstitution, Invertible, PermSum, Determinant, DetMult;
-    Algebra SymmetricGroup, Matrix, MatrixRing; Combinatorics
+    Algebra SymmetricGroup, Sign, Matrix, MatrixRing; Combinatorics
     FiniteSum, FinInjective; Hierarchy Operations, Notations, Monoid,
     Ring, Field, DecField; HoTT Basics, Types, Spaces.Nat, Spaces.Finite.
 
@@ -34,7 +34,7 @@
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field DecField.
 From Quince.Combinatorics Require Import FiniteSum FinInjective.
-From Quince.Algebra Require Import SymmetricGroup Matrix MatrixRing.
+From Quince.Algebra Require Import SymmetricGroup Sign Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import LinearMap Echelon ClearColumn Elimination
   BackSubstitution Invertible PermSum Determinant DetMult.
 
