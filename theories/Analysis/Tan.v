@@ -1,0 +1,161 @@
+(** The tangent, and the first positive zero of [cos] as [π / 2]. Where
+    [cos x ≠ 0], [tan = sin / cos] has derivative [1 + tan²], so
+    substituting [x = tan t] in [∫ dx / (1 + x²)] turns the integrand
+    into [1]: over [[a, b]], where [cos] has no zero,
+    [b - a = ∫_{tan a}^{tan b} dx / (1 + x²)]. For [z] the zero of
+    [Analysis/CosZero], [cos (z / 2) = sin (z / 2)] since
+    [cos z = cos² (z / 2) - sin² (z / 2)] and both are positive, so
+    [tan (z / 2) = 1] and [z / 2 = ∫₀¹ dx / (1 + x²) = π / 4], [Pi]'s
+    definition of [π].
+
+    Original; textbook statements. Under [ExcludedMiddle], as the
+    derivatives of [TrigDerivative] and the substitution rule of
+    [IntegrationRules] are.
+
+    Contents:
+    1. The tangent and its derivative
+    2. Substitution by the tangent
+    3. The zero of [cos] is [π / 2]
+
+    Layer: Analysis.
+    Dependencies: Reals Axioms, Ring, Order, Inequalities; Analysis
+    Continuity, Derivatives, Integral, IntegralLinear, Primitive,
+    IntegrationRules, Pi, Reciprocal, TaylorPoly, TrigSeries,
+    TrigDerivative, TrigIdentities, CosZero; Numbers Linarith; Hierarchy
+    Operations, Notations, OrderedRing, OrderedSquares; HoTT Basics,
+    Types, ExcludedMiddle.
+
+    License: MIT (this repository's LICENSE). Original. *)
+
+From HoTT Require Import Basics Types ExcludedMiddle.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing OrderedSquares.
+From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Numbers Require Import Linarith.
+From Quince.Analysis Require Import Continuity Derivatives Integral IntegralLinear Primitive
+  IntegrationRules Pi Reciprocal TaylorPoly TrigSeries TrigDerivative TrigIdentities CosZero.
+Local Open Scope hierarchy_scope.
+
+(** * 1. The tangent and its derivative *)
+
+Definition tan (x : R) : R := sin x / cos x.
+
+Example tan_0 : tan 0 = 0.
+Proof. unfold tan. rewrite sin_0, cos_0. ring_paths. Qed.
+
+Section Tan.
+
+  Context `{ExcludedMiddle}.
+
+  Lemma derivable_pt_lim_tan (x : R) (hx : cos x <> 0)
+    : derivable_pt_lim tan x (1 + tan x * tan x).
+  Proof.
+    refine (derivable_pt_lim_value _ _ _ _ _ (derivable_pt_lim_div sin cos x _ _ hx
+                                                (derivable_pt_lim_sin x) (derivable_pt_lim_cos x))).
+    unfold tan. field_paths. exact (neq_not_Req _ _ hx).
+  Qed.
+
+  (** * 2. Substitution by the tangent *)
+
+  (** Over [[a, b]], where [cos] has no zero, the integral of
+      [1 / (1 + x²)] from [tan a] to [tan b] is [b - a]. *)
+  Lemma primitive_atan_density_tan (a b : R) (hab : a ≤ b)
+    (hc : forall t, a ≤ t -> t ≤ b -> cos t <> 0)
+    : primitive atan_density continuity_atan_density (tan a) (tan b) = b - a.
+  Proof.
+    assert (e1 : forall t, (fun _ => 1) t
+                           = (fun t => atan_density (tan t) * (1 + tan t * tan t)) t).
+    { intro t. cbn beta. unfold atan_density. field_paths.
+      exact (Rlt_Req_neq' _ (one_plus_sqr_pos (tan t))). }
+    pose proof (integrable_squeezed _ a b (Riemann_integrable_const 1 a b hab)) as sq.
+    rewrite RiemannInt_const in sq.
+    pose proof (squeezed_ext _ _ a b _ e1 sq) as sq'.
+    pose proof (squeeze_integrable _ a b _ sq') as p.
+    refine ((RiemannInt_substitution atan_density continuity_atan_density tan _ a b
+               (fun t h1 h2 => derivable_pt_lim_tan t (hc t h1 h2)) p)^ @ _).
+    refine (RiemannInt_squeeze _ a b _ p sq' @ _). ring_paths.
+  Qed.
+
+  (** * 3. The zero of [cos] is [π / 2] *)
+
+  (** A point where [cos] and [sin] are positive and [cos] of the
+      double is zero has tangent [1]. *)
+  Lemma tan_half_of_cos_double (h : R) (hc : 0 < cos h) (hs : 0 < sin h)
+    (e : cos (h + h) = 0) : tan h = 1.
+  Proof.
+    rewrite (snd (sin_cos_plus h h)) in e.
+    assert (e2 : cos h * cos h = sin h * sin h).
+    { refine (_ @ ap (fun w => w + sin h * sin h) e @ _); ring_paths. }
+    pose proof (square_inj_nonneg _ _ (Rlt_le_incl _ _ hc) (Rlt_le_incl _ _ hs) e2) as e3.
+    unfold tan. rewrite e3. field_paths. exact (Rlt_Req_neq' _ hs).
+  Qed.
+
+  Theorem pi_half_first_zero : pi / 2 = cos_first_zero.1.
+  Proof.
+    destruct cos_first_zero as [z [[[z0 z2] ez] hpos]]. cbn.
+    assert (h0 : 0 < z / 2) by linarith. assert (hz : z / 2 < z) by linarith.
+    assert (e : cos (z / 2 + z / 2) = 0).
+    { assert (e' : z / 2 + z / 2 = z) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+      rewrite e'. exact ez. }
+    pose proof (tan_half_of_cos_double (z / 2) (hpos _ (Rlt_le_incl _ _ h0) hz)
+                  (sin_pos_02 _ h0 ltac:(linarith)) e) as t1.
+    pose proof (primitive_atan_density_tan 0 (z / 2) (Rlt_le_incl _ _ h0)
+                  (fun t a b => Rlt_neq _ (hpos t a (Rle_lt_trans _ _ _ b hz)))) as k.
+    rewrite tan_0, t1, (primitive_le atan_density continuity_atan_density 0 1
+                          (Rlt_le_incl _ _ Rlt_0_1) atan_density_integrable),
+      RiemannInt_atan_density in k.
+    pose proof (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2) as p4.
+    transitivity (2 * (pi / 4)).
+    { field_paths. exact (Logic.conj (Rlt_Req_neq' _ p4) (Rlt_Req_neq' _ Rlt_0_2)). }
+    rewrite k. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+  Qed.
+
+  Theorem cos_pi_half : cos (pi / 2) = 0.
+  Proof. rewrite pi_half_first_zero. exact (snd (fst cos_first_zero.2)). Qed.
+
+  Lemma pi_half_bounds : (0 < pi / 2) * (pi / 2 < 2).
+  Proof.
+    rewrite pi_half_first_zero.
+    exact (fst (fst (fst cos_first_zero.2)), snd (fst (fst cos_first_zero.2))).
+  Qed.
+
+  Theorem cos_pos_pi_half (x : R) : - (pi / 2) < x -> x < pi / 2 -> 0 < cos x.
+  Proof.
+    rewrite pi_half_first_zero. destruct cos_first_zero as [z [[[z0 z2] ez] hpos]]. cbn.
+    intros a b. destruct (Rle_lt_dec 0 x) as [k | k]; [exact (hpos x k b) |].
+    rewrite <- (snd (sin_cos_neg x)). exact (hpos (- x) ltac:(linarith) ltac:(linarith)).
+  Qed.
+
+  (** [π / 2] is the least non-negative zero of [cos]. *)
+  Theorem cos_zero_ge_pi_half (x : R) : 0 ≤ x -> cos x = 0 -> pi / 2 ≤ x.
+  Proof.
+    rewrite pi_half_first_zero. destruct cos_first_zero as [z [[[z0 z2] ez] hpos]]. cbn.
+    intros a e. destruct (Rle_lt_dec z x) as [k | k]; [exact k |].
+    pose proof (hpos x a k) as c. rewrite e in c. exact (Empty_rec (Rlt_irrefl _ c)).
+  Qed.
+
+  Theorem sin_pi_half : sin (pi / 2) = 1.
+  Proof.
+    pose proof (sin2_cos2 (pi / 2)) as e. rewrite cos_pi_half in e.
+    destruct pi_half_bounds as [p q].
+    pose proof (sin_pos_02 _ p (Rlt_le_incl _ _ q)) as s.
+    refine (square_inj_nonneg _ _ (Rlt_le_incl _ _ s) (Rlt_le_incl _ _ Rlt_0_1) _).
+    refine (_ @ e @ _); ring_paths.
+  Qed.
+
+  Theorem tan_pi_quarter : tan (pi / 4) = 1.
+  Proof.
+    destruct pi_half_bounds as [p q].
+    assert (e : pi / 4 = pi / 2 / 2).
+    { pose proof (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2) as p4.
+      field_paths. exact (Logic.conj (Rlt_Req_neq' _ Rlt_0_2) (Rlt_Req_neq' _ p4)). }
+    assert (p' : 0 < pi / 4) by (rewrite e; linarith).
+    assert (q' : pi / 4 < pi / 2) by (rewrite e; linarith).
+    assert (a1 : - (pi / 2) < pi / 4) by linarith.
+    assert (a2 : pi / 4 ≤ 2) by linarith.
+    refine (tan_half_of_cos_double _ (cos_pos_pi_half _ a1 q') (sin_pos_02 _ p' a2) _).
+    assert (e2 : pi / 4 + pi / 4 = pi / 2)
+      by (rewrite e; field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
+    rewrite e2. exact cos_pi_half.
+  Qed.
+
+End Tan.

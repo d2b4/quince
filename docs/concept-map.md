@@ -33,7 +33,7 @@ Sources cell does not explain how a proof goes; the file header does.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21, when sections 22 to 30 were added. Revise
+Last revised 2026-10-21, when trigonometric functions (b) landed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -139,7 +139,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Bolzano–Weierstrass: a bounded real sequence has a convergent subsequence; in `R`ⁿ, coordinatewise | present | Quince `Analysis/MonotoneSubsequence`, `BolzanoWeierstrass`; through monotone subsequences; under `ExcludedMiddle` (docs/literature/choice-principles.md); original, following Lebl, *Basic Analysis I*, version 6.3, Theorem 2.3.8 and Exercise 2.3.10 |
 | Heine–Borel in `R`ⁿ: closed bounded boxes, and so closed bounded subsets, compact | absent | Original, following Lebl, *Basic Analysis II*; needs `Analysis/IntervalCover`; the compactness statement may need section 12, in which case the row lands there |
 | Trigonometric functions (a): `sin` and `cos` as power series; their derivatives; `sin² + cos² = 1`, parity and the addition formulas | present | Quince `Analysis/TrigSeries`, `TrigDerivative`, `TrigIdentities` (derivatives and identities under `ExcludedMiddle`); original, textbook statements; split 2026-10-21 |
-| Trigonometric functions (b): the least positive zero of `cos` is the map's `π / 2`; `tan` and `arctan`, and `arctan` as the integral of `1 / (1 + x²)` | absent | Original; needs (a) and the π row; split 2026-10-21 |
+| Trigonometric functions (b): the least positive zero of `cos` is the map's `π / 2`; `tan` and `arctan`, and `arctan` as the integral of `1 / (1 + x²)` | present | Quince `Analysis/Reciprocal` (quotient rule, no `ExcludedMiddle`), `CosZero`, `Tan`, `Arctan` (under `ExcludedMiddle`); original, textbook statements; split 2026-10-21 |
 | The Gamma function: `Γ` as an improper integral, `Γ (n + 1) = n!`, the Bohr–Mollerup theorem, the Beta function; Stirling's formula by Laplace's method | absent | Original, following Flajolet and Sedgewick, appendix B; Eberl's AFP entry `Stirling_Formula` (2016) for shapes; needs the improper, parametric and Gaussian rows |
 | Complex numbers (a): `C` as `R × R`, a field with conjugation and modulus; Cauchy sequences converge, coordinatewise | absent | Original, following Ahlfors, *Complex Analysis*, chapter 1; section 27 makes `C` a normed field |
 | Complex numbers (b): complex power series and their radius of convergence; `exp` on `C`; Euler's formula; `exp (i π) = -1` | absent | Original; needs (a), power series (a)–(b) and the trigonometric row |

@@ -104,6 +104,10 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/TrigSeries.v` | original over `Analysis/ExpSeries` and `Radius` [50] |
 | `theories/Analysis/TrigDerivative.v` | original over `Analysis/TrigSeries` and `PowerSeries`, the derivatives under `ExcludedMiddle` [50] |
 | `theories/Analysis/TrigIdentities.v` | original over `Analysis/TrigDerivative` and `MeanValue`, under `ExcludedMiddle` [50] |
+| `theories/Analysis/Reciprocal.v` | original over `Analysis/FunctionLimits` and `Derivatives` [51] |
+| `theories/Analysis/CosZero.v` | original over `Analysis/TrigIdentities`, `MeanValue` and `IntermediateValue`, under `ExcludedMiddle` [51] |
+| `theories/Analysis/Tan.v` | original over `Analysis/CosZero`, `Reciprocal`, `IntegrationRules` and `Pi`, under `ExcludedMiddle` [51] |
+| `theories/Analysis/Arctan.v` | original over `Analysis/Tan`, under `ExcludedMiddle` [51] |
 
 Notes:
 
@@ -157,3 +161,4 @@ Notes:
 48. (strictly increasing indices and their composition; peaks; every real sequence has a monotone subsequence, following Lebl, *Basic Analysis I*, version 6.3, Exercise 2.3.10 (a), page 81; 2026-10-21; nothing copied)
 49. (Bolzano–Weierstrass, Lebl, Theorem 2.3.8, page 78, proved through monotone subsequences rather than Lebl's bisection; coordinatewise on `fvec n`, through `Sequences.Un_cv_subseq`, moved there from `ExpModel` the same day; 2026-10-21; nothing copied)
 50. (`sin` and `cos` as power series with signs `(c, s)` defined together, `(c_{k+1}, s_{k+1}) = (- s_k, c_k)`; their derivatives termwise; `sin² + cos² = 1`, parity and the addition formulas from one lemma, `f' = h` and `h' = - f` giving `f² + h²` constant; textbook statements; 2026-10-21; nothing copied)
+51. (limits and derivatives of `1 / g` and `f / g` up to agreement near the point; `sin x ≤ x`, `1 - x² / 2 ≤ cos x`, `x - x³ / 6 ≤ sin x`, `cos x ≤ 1 - x² / 2 + x⁴ / 24` by comparing derivatives, so `cos 2 < 0` and the first zero of `cos` in `(0, 2)`; `π = 2 z` by substituting `x = tan t` in `Pi`'s `∫₀¹ dx / (1 + x²)`; `arctan` from the zero of `sin t - y cos t` on `[- π / 2, π / 2]`, a primitive of `1 / (1 + x²)` by the same substitution; textbook statements; 2026-10-21; nothing copied)
