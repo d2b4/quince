@@ -7,15 +7,16 @@
     [s⁺ = ⟨p · s, q⟩ : Δ.A[s] -> Γ.A] and for a term [a] of [A] the
     instantiation [⟨id, a⟩ : Γ -> Γ.A] satisfy
     [s · ⟨id, a⟩ = ⟨id, a[s]⟩ · s⁺], so a type [B] in [Γ.A] has
-    [B[⟨id, a⟩][s] = B[s⁺][⟨id, a[s]⟩]]. In the families model [s⁺]
-    is [(δ, x) ↦ (s δ, x)] and [⟨id, a⟩] is [γ ↦ (γ, a γ)].
+    [B[⟨id, a⟩][s] = B[s⁺][⟨id, a[s]⟩]]; and [⟨id, q⟩ · p⁺ = id]. In
+    the families model [s⁺] is [(δ, x) ↦ (s δ, x)] and [⟨id, a⟩] is
+    [γ ↦ (γ, a γ)].
 
     Original, following Castellan, Clairambault and Dybjer, "Categories
     with families: unityped, simply typed, dependently typed", arXiv
-    1904.00827v2, Definition 26 (page 36), whose [Σ(A, B)[γ] =
-    Σ(A[γ], B[⟨γ ∘ p, q⟩])] and [B[⟨id, a⟩]] use these substitutions;
-    the equation relating them is the one Definition 26's stability of
-    pairing needs.
+    1904.00827v2, Definitions 26 and 28 (pages 36 and 40), whose
+    [Σ(A, B)[γ] = Σ(A[γ], B[⟨γ ∘ p, q⟩])] and [B[⟨id, a⟩]] use these
+    substitutions; the equations relating them are the ones the
+    stability of pairing and application and the η law need.
 
     Contents:
     1. Substitutions into a comprehension, by their terms
@@ -54,6 +55,15 @@ Section Weaken.
     : ((B; transport (fun B'' => Tm (Δ; B'')) e^ b) : total_tm_ob M Δ) = (B'; b).
   Proof. destruct e. reflexivity. Qed.
 
+  (** Terms of two types equal with their types are equal along any path of the types. *)
+  Lemma total_path_transport {Δ : C} {B B' : Ty Δ} (e : B = B') (b : Tm (Δ; B))
+    (b' : Tm (Δ; B')) (f : ((B; b) : total_tm_ob M Δ) = (B'; b'))
+    : transport (fun B'' => Tm (Δ; B'')) e b = b'.
+  Proof.
+    refine (_ @ f..2).
+    exact (ap (fun r => transport (fun B'' => Tm (Δ; B'')) r b) (path_ishprop e f..1)).
+  Qed.
+
   (** [q[u]] is [q] substituted along [u]. *)
   Lemma cwf_ext_tm_subst {Γ Δ : C} {A : Ty Γ} (u : hom Δ (cwf_ext M Γ A))
     : cwf_ext_tm u = total_tm_fmor M u (cwf_total_el M Γ A).
@@ -75,8 +85,7 @@ Section Weaken.
     change (cwf_ext_mor M u = cwf_ext_mor M v).
     change ((cwf_ext_mor M u).1 = (cwf_ext_mor M v).1) in e. unfold cwf_ext_tm in f.
     destruct (cwf_ext_mor M u) as [s a], (cwf_ext_mor M v) as [s' a']; cbn in *.
-    destruct e. apply ap. refine (_ @ f..2).
-    exact (ap (fun r => transport (fun B => Tm (Δ; B)) r a) (path_ishprop idpath f..1)).
+    destruct e. apply ap. exact (total_path_transport idpath a a' f).
   Qed.
 
   Lemma cwf_ext_tm_comp {Γ Δ Θ : C} {A : Ty Γ} (v : hom Θ Δ) (u : hom Δ (cwf_ext M Γ A))
@@ -147,6 +156,23 @@ Section Weaken.
       = ty_subst Ty (cwf_inst (tm_subst Ty Tm s a)) (ty_subst Ty (cwf_weaken s A) B)
     := (ty_subst_comp Ty s (cwf_inst a) B)^ @ ap (fun u => ty_subst Ty u B) (cwf_inst_subst s a)
          @ ty_subst_comp Ty _ _ B.
+
+  (** [⟨id, q⟩ · p⁺ = id]. *)
+  Lemma cwf_inst_q_weaken {Γ : C} (A : Ty Γ)
+    : cat_comp (cwf_inst (cwf_q M Γ A)) (cwf_weaken (cwf_p M Γ A) A) = cat_id (cwf_ext M Γ A).
+  Proof.
+    apply path_cwf_ext.
+    - exact (assoc' _ _ _ @ ap (cat_comp _) (cwf_p_weaken _ A) @ assoc _ _ _
+               @ ap (fun x => cat_comp x _) (cwf_p_inst _)).
+    - refine (cwf_ext_tm_comp _ _ @ ap (total_tm_fmor M _) (cwf_ext_tm_weaken _ A) @ _).
+      exact ((cwf_ext_tm_subst _)^ @ cwf_ext_tm_inst _ @ (cwf_ext_tm_subst _ @ total_tm_fmor_id M _ _)^).
+  Qed.
+
+  (** [B[p⁺][⟨id, q⟩] = B]. *)
+  Definition cwf_inst_q_weaken_ty {Γ : C} (A : Ty Γ) (B : Ty (cwf_ext M Γ A))
+    : ty_subst Ty (cwf_inst (cwf_q M Γ A)) (ty_subst Ty (cwf_weaken (cwf_p M Γ A) A) B) = B
+    := (ty_subst_comp Ty _ _ B)^ @ ap (fun u => ty_subst Ty u B) (cwf_inst_q_weaken A)
+         @ ty_subst_id Ty B.
 
 End Weaken.
 

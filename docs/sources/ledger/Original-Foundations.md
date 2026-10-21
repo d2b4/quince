@@ -147,6 +147,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFWeaken.v` | original over `CwF`, `CwFFamilies` and `NaturalModelCwF` [108] |
 | `theories/TypeTheory/CwFSigma.v` | original over `CwFWeaken` [109] |
 | `theories/TypeTheory/CwFFamiliesSigma.v` | original over `CwFFamilies` and `CwFSigma` [110] |
+| `theories/TypeTheory/CwFPi.v` | original over `CwFWeaken` and `NaturalModelCwF` [111] |
+| `theories/TypeTheory/CwFFamiliesPi.v` | original over `CwFFamilies` and `CwFPi` [112] |
 
 Notes:
 
@@ -257,6 +259,8 @@ Notes:
 105. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Definition 25, page 36, and Definition 11, page 20: the isomorphism of the terms with the terminal presheaf stated as contractibility; 2026-10-21)
 106. (the same, Definition 24, page 35: "a = a' and c = r" stated as the contractibility of the pairs (a', c); the equivalence of terms with paths and the stability of r, the remark after the definition, proved; 2026-10-21)
 107. (the same, Definitions 24 and 25, for the families model of section 2.2 over a universe given codes for the unit and identity types as hypotheses; 2026-10-21)
-108. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Definition 26, page 36: the substitutions ⟨γ ∘ p, q⟩ and ⟨id, a⟩ it uses, and the equation s · ⟨id, a⟩ = ⟨id, a[s]⟩ · s⁺ that the stability of pairing needs, proved by comparing projections and terms; 2026-10-21)
+108. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Definition 26, page 36: the substitutions ⟨γ ∘ p, q⟩ and ⟨id, a⟩ it uses, and the equation s · ⟨id, a⟩ = ⟨id, a[s]⟩ · s⁺ that the stability of pairing needs, proved by comparing projections and terms; and Definition 28, page 40: ⟨id, q⟩ · p⁺ = id, which the η law needs; 2026-10-21)
 109. (the same, Definition 26, page 36, with the equations of Definition 12: the term formers and the β and η equations stated as pairing an equivalence, the isomorphism of the paragraph after the definition; fst stable under substitution proved; 2026-10-21)
 110. (the same, Definition 26, for the families model of section 2.2 over a universe given codes for dependent sums as hypotheses; 2026-10-21)
+111. (the same, Definition 28, page 40, with the equations of Definition 22: abstraction stated as an equivalence, the isomorphism of the paragraph after the definition, and application defined as λ⁻¹(c)[⟨id, a⟩]; β, η and the stability of application proved; 2026-10-21)
+112. (the same, Definition 28, for the families model of section 2.2 over a universe given codes for dependent function types as hypotheses; 2026-10-21)
