@@ -5,7 +5,8 @@
     (Leibniz's rule). The square [f f] has gradient [2 f(x) ∇f(x)] by
     the gradient of [φ ∘ f] for [φ(t) = t t], and the product follows
     from it by polarisation, [f g = ((f + g)² - f² - g²) / 2], with the
-    sum and scalar rules of Analysis/Gradient.
+    sum and scalar rules of Analysis/Gradient. The gradient of a finite
+    sum is the sum of the gradients.
 
     Original; Spivak, *Calculus on Manifolds*, chapter 2, for the
     statements.
@@ -13,10 +14,12 @@
     Contents:
     1. Pointwise equal maps and coordinates
     2. Squares and products
+    3. Finite sums
 
     Layer: Analysis.
     Dependencies: Gradient, FrechetDerivative, Derivatives; Reals
-    Axioms, Ring, Order, Inequalities; Algebra Module, FreeModule; LinearAlgebra DotProduct;
+    Axioms, Ring, Order, Inequalities; Combinatorics ListSum; Algebra
+    Module, FreeModule; LinearAlgebra DotProduct;
     Hierarchy Operations, Notations, Monoid, Ring, Field, OrderedRing,
     OrderedField; HoTT Basics, Types, Spaces.Finite.
 
@@ -25,6 +28,7 @@
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field OrderedRing OrderedField.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import Derivatives FrechetDerivative Gradient.
@@ -82,6 +86,18 @@ Section GradientProduct.
                      + (neg 1 * ((2 * f x) * g i) + neg 1 * ((2 * f' x) * g' i)))
               = f x * g' i + f' x * g i).
       field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
+  Qed.
+
+  (** * 3. Finite sums *)
+
+  (** [∇(Σᵢ fᵢ)(x) = Σᵢ ∇fᵢ(x)], by induction on the number of terms. *)
+  Theorem grad_sum_fin {n : nat} (k : nat) (f : Fin k -> fvec (R := R) n -> R) (x : fvec n)
+    (g : Fin k -> fvec n) (hf : forall i, HasGradientAt (f i) x (g i))
+    : HasGradientAt (fun y => sum_fin k (fun i => f i y)) x (fun j => sum_fin k (fun i => g i j)).
+  Proof.
+    induction k as [| k IH].
+    - exact (grad_const 0 x).
+    - exact (grad_plus _ _ x _ _ (IH _ _ (fun i => hf (inl i))) (hf (inr tt))).
   Qed.
 
 End GradientProduct.
