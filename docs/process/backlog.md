@@ -168,16 +168,6 @@ maintain status columns.
   `markov`, `chebyshev`, `variance` (finite-space files of
   `Probability/` beside the measure-theoretic ones). The next review of
   sections 5, 6 and 13 reads them.
-- 2026-10-20: Owner request (Dan), process change 3 of 4: two written
-  rules become hard checks, each followed by one library-wide cleanup
-  commit. A `Defined.` with no comment after it on its line fails `make
-  verify`, for propositions and data alike; the comment says why the
-  proof stays transparent, e.g. `Defined. (* computes: the Example in
-  Foo reduces through it *)`, and is a rule in
-  `docs/standards/proofs.md`. The cleanup turns each `Defined.` into
-  `Qed.` or gives it its comment; every computing Example still passes.
-  A concept-map row or Sources cell over 500 characters fails rather
-  than warns. (`Defined` turned up in 9 of 18 reviews, long rows in 7.)
 - 2026-10-20: Owner request (Dan), process change 4 of 4: ledger rows
   drop the Quince line count, keeping the upstream line count and the
   port kind; remove it from `GOAL.md` step (2), from

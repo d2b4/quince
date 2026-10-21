@@ -174,12 +174,20 @@ else
     echo "standards: kernel-line check skipped ($HOTT_ROOT not found)" >&2
 fi
 
-# Concept-map Sources cells name sources and files, not declarations
-# (docs/concept-map.md, preamble). A warning, not a failure: the longest
-# cell was 381 characters after the 2026-10-18 trim.
-MAX_SOURCES_CELL=500
-awk -v max="$MAX_SOURCES_CELL" '
+# Concept-map rows stay short enough to compare with their neighbours,
+# and Sources cells name sources and files, not declarations or proofs
+# (docs/concept-map.md, preamble). A row or Sources cell over 500
+# characters fails (a warning until 2026-10-20, when 44 rows of section
+# 15 and later 42 rows across the map had grown past it).
+MAX_MAP_ROW=500
+while IFS= read -r msg; do
+    report "$msg"
+done < <(LC_ALL=C awk -v max="$MAX_MAP_ROW" '
+    # Characters, not bytes: UTF-8 continuation bytes are not counted.
+    function ulen(t,   n) { n = gsub(/[\200-\277]/, "", t); return length(t) }
     /^\| / && !/^\| -/ {
+        if (ulen($0) > max)
+            printf "docs/concept-map.md:%d row has %d characters (limit %d)\n", NR, ulen($0), max
         # The last cell, splitting on | outside backticks.
         cell = ""; bt = 0
         for (i = 1; i <= length($0); i++) {
@@ -188,9 +196,9 @@ awk -v max="$MAX_SOURCES_CELL" '
             if (c == "|" && !bt) { last = cell; cell = "" } else cell = cell c
         }
         sub(/^ +/, "", last); sub(/ +$/, "", last)
-        if (length(last) > max)
-            printf "standards: warning: docs/concept-map.md:%d Sources cell has %d characters (limit %d)\n", NR, length(last), max > "/dev/stderr"
-    }' docs/concept-map.md
+        if (ulen(last) > max)
+            printf "docs/concept-map.md:%d Sources cell has %d characters (limit %d)\n", NR, ulen(last), max
+    }' docs/concept-map.md)
 
 # Every row of a Markdown table has its header's cell count. GitHub
 # splits a row at every unescaped |, even inside a code span, so a pipe
