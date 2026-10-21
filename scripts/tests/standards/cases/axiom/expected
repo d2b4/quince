@@ -1,0 +1,2 @@
+standards: theories/Numbers/Bad.v declares an Axiom but is not in the axiom allow-list
+exit 1

@@ -1,0 +1,3 @@
+# Names declared in two files, with why.
+twice  allowed
+not_declared  stale

@@ -1,0 +1,2 @@
+# Names declared in two files, with why.
+twice  the fixture's allowed duplicate

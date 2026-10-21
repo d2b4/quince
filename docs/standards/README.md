@@ -4,8 +4,9 @@ These rules serve the [vision](../vision.md): one hierarchy, audited
 assumptions, recorded provenance, computing definitions. They keep the library portable (it builds the same way on any
 machine from a clean checkout) and scalable (adding a thousand files
 should not make the existing ones harder to build, read, or trust).
-`scripts/check_standards.sh` enforces the mechanical ones; `make verify`
-runs it.
+`scripts/check_standards.py` enforces the mechanical ones; `make verify`
+runs it, after `scripts/test_check_standards.py` has run it on one
+fixture per rule in `scripts/tests/standards/`.
 
 | Rule set | Document | Checked by script |
 | --- | --- | --- |

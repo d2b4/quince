@@ -25,7 +25,7 @@ and is opened per file with `Local Open Scope`, never globally.
 file under `theories/`. A second file that needs the statement imports
 it or uses the generic lemma it instantiates; it does not prove a copy.
 Two distinct notions that share a name are listed, with why they
-differ, in `scripts/duplicate_names.txt`, and `scripts/check_standards.sh`
+differ, in `scripts/duplicate_names.txt`, and `scripts/check_standards.py`
 fails on any other name declared in two files. Declarations marked
 `Local` or `#[local]` are file-private and not checked. (Since
 2026-10-20: 49 of the first 64 known-defect fixes removed a duplicate,

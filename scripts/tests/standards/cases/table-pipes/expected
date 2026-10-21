@@ -1,0 +1,2 @@
+standards: docs/concept-map.md:5 table row has 5 unescaped pipes, header has 4 (write a pipe in a cell as \|)
+exit 1

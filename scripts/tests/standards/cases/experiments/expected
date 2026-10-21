@@ -1,0 +1,4 @@
+theories/Numbers/Bad.v
+standards: a file imports from Quince.Experiments; Experiments is a leaf layer
+standards: theories/Numbers/Bad.v (layer Numbers) imports from Quince.Experiments
+exit 1

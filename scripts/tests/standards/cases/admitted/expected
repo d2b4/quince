@@ -1,0 +1,2 @@
+standards: theories/Numbers/Bad.v uses Admitted without a 'TODO: stuck' marker
+exit 1

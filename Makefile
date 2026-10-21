@@ -28,7 +28,8 @@ lock:
 	opam lock --switch='$(OPAM_SWITCH)' ./quince.opam
 
 verify: toolchain-check build
-	./scripts/check_standards.sh
+	python3 scripts/test_check_standards.py
+	python3 scripts/check_standards.py
 
 clean:
 	-$(OPAM_EXEC) dune clean

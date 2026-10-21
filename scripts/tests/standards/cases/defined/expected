@@ -1,0 +1,2 @@
+standards: theories/Numbers/Bad.v:5 ends a proof in Defined. with no comment saying why it stays transparent (use Qed., or add (* computes: ... *) or (* data: ... *))
+exit 1

@@ -14,7 +14,7 @@ an `hProp` ends in `Qed` unless something must reduce through it.
 Every `Defined.` carries a comment on the same line saying why the
 proof stays transparent: `Defined. (* computes: the Example in Foo
 reduces through it *)` for a proof something reduces through, `Defined.
-(* data: ... *)` for a definition of data. `scripts/check_standards.sh`
+(* data: ... *)` for a definition of data. `scripts/check_standards.py`
 fails on a `Defined.` with no comment after it on its line, for
 propositions and data alike (since 2026-10-20, at Dan Blick's request:
 `Defined` on a proposition was a finding in 9 of the first 18 reviews).
@@ -25,7 +25,7 @@ from `theories/Reals/Ring.v`; inequalities use the lemmas in
 call Stdlib's `lra`; it cannot see the axiomatic `R`.
 
 **Axioms** are allowed only in files named in the allow-list in
-`scripts/check_standards.sh`, today `Reals/Axioms.v` (the type of
+`scripts/check_standards.py`, today `Reals/Axioms.v` (the type of
 reals, its seven operations and the one structure axiom
 `R_archimedean_field : IsArchimedeanField R`, nine axioms; the laws
 are projections), `Reals/Completeness.v` (the least-upper-bound

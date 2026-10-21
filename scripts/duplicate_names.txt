@@ -1,7 +1,7 @@
 # Declaration names defined in more than one file under theories/,
 # each a distinct notion or statement, so not merged
 # (docs/standards/naming.md, "One name, one statement"). One line per
-# name: the name, then why the copies differ. scripts/check_standards.sh
+# name: the name, then why the copies differ. scripts/check_standards.py
 # fails on a name in two files that is not listed here, and on a listed
 # name that is no longer in two files. Declarations marked Local or
 # #[local] are file-private and not checked. A line saying "Candidate

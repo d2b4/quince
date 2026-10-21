@@ -1,0 +1,2 @@
+standards: kernel-line check: theories/Numbers/Good.v has no entry in _build/default/theories/.Quince.theory.d (run dune build first)
+exit 1

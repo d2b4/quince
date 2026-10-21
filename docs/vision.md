@@ -61,7 +61,7 @@ Quince commits to four properties. The
    - hypotheses explicit at the statement: function extensionality,
      univalence, propositional resizing, excluded middle and choice;
    - global axioms in the files allow-listed by
-     `scripts/check_standards.sh`: the axiomatic reals of `Reals/` and
+     `scripts/check_standards.py`: the axiomatic reals of `Reals/` and
      the functions of `Analysis/`;
    - the axioms behind Coq-HoTT's higher inductive types, such as the
      path constructor `gqglue` under `Colimits.Quotient`, which
@@ -120,7 +120,7 @@ Coq-HoTT's private-inductive construction and the universe machinery
 needs its settings, so a fixed lower part of Coq-HoTT is imported and
 trusted. Everything above that line is Quince's to re-prove into its own
 hierarchy. The line is drawn in [standards/kernel.md](standards/kernel.md),
-and `scripts/check_standards.sh` rejects imports from above it.
+and `scripts/check_standards.py` rejects imports from above it.
 
 The standards call that imported part the kernel. It is a trusted
 library base, distinct from Rocq's kernel, which checks every proof.

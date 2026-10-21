@@ -1,0 +1,346 @@
+#!/usr/bin/env python3
+"""Mechanical checks for docs/standards/.
+
+Each check names the standard it enforces. A failure is printed to
+stderr as "standards: ..." and makes the exit status 1; a warning is
+printed but does not fail. With no failure the last line, on stdout,
+counts the files checked. Standard library only.
+
+Usage: check_standards.py [ROOT]   (ROOT defaults to the repository)
+
+Until 2026-10-20 this was scripts/check_standards.sh with a gawk pass;
+the rules and the text of every message are unchanged, and so is the
+order of the output. scripts/test_check_standards.py runs it on the
+fixtures in scripts/tests/standards/, one per rule.
+"""
+
+import glob
+import os
+import re
+import subprocess
+import sys
+
+MAX_LINES = 250
+# Files allowed to declare axioms (standards: proofs.md, "Axioms").
+AXIOM_FILES = [
+    "theories/Reals/Axioms.v",
+    "theories/Reals/Completeness.v",
+    "theories/Analysis/Exp.v",
+    "theories/Analysis/Ln.v",
+]
+# License names a file header may declare (standards: licensing.md).
+LICENSE_ALLOWED = r"MIT|CC BY-SA 4\.0|UniMath license|BSD 2-clause|Apache-2\.0"
+# Stdlib modules that may be imported under -noinit (standards: imports-and-layers.md).
+STDLIB_ALLOWED = "Setoid|Morphisms|Ring_theory|Field_theory|Ring|Field|InitialRing"
+
+# Layer rule (standards: imports-and-layers.md): every layer may import
+# HoTT, Hierarchy and its own directory; LAYER_IMPORTS lists the other
+# Quince directories each one may import. StatsBook and Experiments are
+# not checked here. A layer that may import Analysis may also import
+# Numbers/Linarith, and no other file of Numbers (since 2026-10-18).
+LAYER_IMPORTS = {
+    "Hierarchy": "", "Reals": "", "Combinatorics": "", "OrderTheory": "", "Categories": "",
+    "Numbers": "Combinatorics",
+    "Analysis": "Combinatorics Reals Algebra LinearAlgebra",
+    "Algebra": "Combinatorics Numbers",
+    "NumberTheory": "Combinatorics Numbers Algebra",
+    "LinearAlgebra": "Combinatorics Reals Algebra",
+    "Topology": "Combinatorics Reals Analysis Algebra LinearAlgebra Categories",
+    "Measure": "Combinatorics Reals Analysis Algebra LinearAlgebra Topology",
+    "Probability": "Combinatorics Reals Analysis Topology Measure",
+    "Statistics": "Combinatorics Reals Analysis Algebra LinearAlgebra Probability",
+    "Optimization": "Reals Analysis Algebra LinearAlgebra Topology Measure Probability",
+    "MDP": "Combinatorics Reals Analysis LinearAlgebra Topology Measure Probability Optimization",
+    "Tensor": "Combinatorics Reals Analysis Algebra LinearAlgebra",
+}
+
+# Kernel line (standards: kernel.md): the top-level directories, or root
+# modules, of Coq-HoTT that a Quince file may import.
+KERNEL_MODULES = (
+    "Basics|Types|Tactics|Axioms|Metatheory|Truncations|HIT|Colimits|Limits|Diagrams|"
+    "Modalities|Cubical|Universes|Equiv|Pointed|Homotopy|Spectra|Spaces|Utf8|Utf8Minimal|"
+    "HFiber|EquivGroupoids|ExcludedMiddle|Extensions|Factorization|Functorish|Idempotents|"
+    "Projective"
+)
+DEPS_FILE = "_build/default/theories/.Quince.theory.d"
+
+# Concept-map rows and Sources cells (docs/concept-map.md, preamble).
+MAX_MAP_ROW = 500
+
+# One name, one statement (standards: naming.md).
+DECL_KW = (
+    "Lemma|Theorem|Definition|Fixpoint|CoFixpoint|Corollary|Proposition|Fact|Remark|"
+    "Example|Instance|Class|Record|Structure|Inductive|CoInductive|Variant|Ltac|Axiom|"
+    "Parameter"
+)
+DUP_ALLOWED = "scripts/duplicate_names.txt"
+
+# What grep's [[:space:]] matches in a UTF-8 locale.
+SPACE = "[ \t\n\r\x0b\x0c  -  -    　]"
+
+DECL_PRE = SPACE + r"*(#\[[^\]]*\]" + SPACE + r"*)*((Global|Polymorphic|Monomorphic|Program)" + SPACE + "+)*"
+DECL_RE = re.compile(
+    r"^" + DECL_PRE + "(" + DECL_KW + ")" + SPACE + r"+(?P<name>[A-Za-z_][A-Za-z0-9_']*)")
+LOCAL_ATTR_RE = re.compile(r"^" + SPACE + r"*#\[[^\]]*local")
+
+DEFINED_RE = re.compile(r"\bDefined\.")
+DEFINED_COMMENT_RE = re.compile(r"Defined\." + SPACE + r"*\(\*")
+ADMITTED_RE = re.compile(r"^ *Admitted\.")
+PRE_QUINCE_RE = re.compile(r"theory_hott|stats_book/|y20[0-9][0-9]/m[0-9]")
+AXIOM_RE = re.compile(r"^ *Axiom ")
+TRAILING_RE = re.compile(SPACE + r"+$")
+LICENSE_RE = re.compile(r"^ *License: (" + LICENSE_ALLOWED + ")")
+APACHE_RE = re.compile(r"^ *License: Apache-2\.0")
+NOTICE_RE = re.compile(r"docs/sources/licenses/[A-Za-z0-9._-]+")
+CHANGES_RE = re.compile(r"^ *Changes:")
+CC_RE = re.compile(r"License: CC BY-SA 4.0")
+STDLIB_RE = re.compile(r"^(" + STDLIB_ALLOWED + r")$")
+FIELDS_RE = re.compile(r"[ \t\n]+")
+
+
+class Checker:
+    def __init__(self, root):
+        self.root = root
+        self.status = 0
+
+    def report(self, msg):
+        print("standards: " + msg, file=sys.stderr, flush=True)
+        self.status = 1
+
+    def warn(self, msg):
+        print("standards: warning: " + msg, file=sys.stderr, flush=True)
+
+    def path(self, rel):
+        return os.path.join(self.root, rel)
+
+    def read_lines(self, rel):
+        """The file's lines without their newlines, and its newline count."""
+        with open(self.path(rel), encoding="utf-8", errors="surrogateescape", newline="") as h:
+            text = h.read()
+        lines = text.split("\n")
+        if text.endswith("\n") or text == "":
+            lines.pop()
+        return lines, text.count("\n")
+
+    def vfiles(self):
+        found = []
+        for d, _, names in os.walk(self.path("theories")):
+            for n in names:
+                if n.endswith(".v"):
+                    found.append(os.path.relpath(os.path.join(d, n), self.root))
+        return sorted(found)
+
+    # Per-file checks, in the order their findings are printed.
+    def check_file(self, f, lines, count):
+        # Line 1 opens a (** ... *) docstring (standards: file-layout.md).
+        if not (lines and lines[0].startswith("(**")):
+            self.report(f"{f} does not start with a (** ... *) docstring")
+        # File size guideline, a warning only (standards: file-layout.md).
+        if count > MAX_LINES:
+            self.warn(f"{f} has {count} lines (guideline {MAX_LINES}; split by subject, never compress)")
+        # Every Defined. says why it stays transparent, in a comment on
+        # its line (standards: proofs.md, since 2026-10-20).
+        for i, line in enumerate(lines, 1):
+            if DEFINED_RE.search(line) and not DEFINED_COMMENT_RE.search(line):
+                self.report(f"{f}:{i} ends a proof in Defined. with no comment saying why it stays transparent (use Qed., or add (* computes: ... *) or (* data: ... *))")
+        # No Admitted on main; a deliberate stub carries the marker (standards: proofs.md).
+        if any(ADMITTED_RE.search(l) for l in lines) and not any("TODO: stuck" in l for l in lines):
+            self.report(f"{f} uses Admitted without a 'TODO: stuck' marker")
+        # No pre-Quince locations in headers or imports (stale provenance).
+        if any(PRE_QUINCE_RE.search(l) for l in lines):
+            self.report(f"{f} names a pre-Quince location")
+        # Stdlib imports restricted to tactic-support modules.
+        for line in lines:
+            if line.startswith("From Stdlib Require"):
+                mods = re.sub(r"^From Stdlib Require (Import|Export) ", "", line, count=1)
+                mods = re.sub(r"\.$", "", mods)
+                for m in FIELDS_RE.split(mods):
+                    if m and not STDLIB_RE.search(m):
+                        self.report(f"{f} imports Stdlib module {m} (not in allow-list)")
+        # Axioms only in allow-listed files.
+        if any(AXIOM_RE.search(l) for l in lines) and f not in AXIOM_FILES:
+            self.report(f"{f} declares an Axiom but is not in the axiom allow-list")
+        # No trailing whitespace.
+        if any(TRAILING_RE.search(l) for l in lines):
+            self.report(f"{f} has trailing whitespace")
+        # The header runs to the first line with "*)", that line included;
+        # a file with no "*)" has no header.
+        end = next((i for i, l in enumerate(lines) if "*)" in l), None)
+        header = lines[:end + 1] if end is not None else []
+        # License line in the header, from the allow-list (standards: licensing.md).
+        if not any(LICENSE_RE.search(l) for l in header):
+            self.report(f"{f} header has no 'License:' line naming one of: {LICENSE_ALLOWED}")
+        # Apache-2.0 files name an existing notice and say what changed (standards: licensing.md).
+        if any(APACHE_RE.search(l) for l in header):
+            notice = next((m.group(0) for l in header for m in [NOTICE_RE.search(l)] if m), "")
+            if notice.endswith("."):
+                notice = notice[:-1]
+            if not (notice and os.path.isfile(self.path(notice))):
+                self.report(f"{f} is Apache-2.0 but its header names no existing notice in docs/sources/licenses/")
+            if not any(CHANGES_RE.search(l) for l in header):
+                self.report(f"{f} is Apache-2.0 but its header has no 'Changes:' line")
+        # Share-alike directories: every file carries that directory's license.
+        if f.startswith("theories/StatsBook/") and not any(CC_RE.search(l) for l in header):
+            self.report(f"{f} is in theories/StatsBook (CC BY-SA 4.0) but its header says otherwise")
+
+    def layer_findings(self, f, lines):
+        m = re.match(r"^theories/([A-Za-z]+)/", f)
+        own = m.group(1) if m else f
+        if own not in LAYER_IMPORTS:
+            return
+        allowed = " " + LAYER_IMPORTS[own] + " "
+        for line in lines:
+            if not line.startswith("From Quince."):
+                continue
+            m = re.match(r"^From Quince\.([A-Za-z]+)", line)
+            d = m.group(1) if m else line
+            if (d == "Numbers" and own != "Numbers"
+                    and (own == "Analysis" or " Analysis " in allowed)
+                    and " Numbers " not in allowed):
+                mods = re.sub(r"^From Quince\.Numbers Require (Import |Export )?", "", line, count=1)
+                mods = re.sub(r"\.$", "", mods)
+                if mods != "Linarith":
+                    self.report(f"{f} (layer {own}) imports Quince.Numbers modules other than Linarith")
+                continue
+            if d != own and d != "Hierarchy" and " " + d + " " not in allowed:
+                self.report(f"{f} (layer {own}) imports from Quince.{d}")
+
+    def check_kernel(self, vfiles):
+        # The imports are read as dune resolved them, from the dependency
+        # file of the theory: each HoTT dependency, a .vo under
+        # user-contrib/HoTT/, is classified by its top-level directory
+        # there or, for a module at the root, its own name. Only that path
+        # suffix is matched. The dependency file is internal to dune, so a
+        # missing or empty file, or a source under theories/ with no entry,
+        # is a failure rather than a silent pass; `make verify` builds
+        # before it checks.
+        deps = self.path(DEPS_FILE)
+        if not (os.path.isfile(deps) and os.path.getsize(deps) > 0):
+            self.report(f"kernel-line check: {DEPS_FILE} is missing or empty (run dune build first)")
+            return
+        kernel = re.compile("^(" + KERNEL_MODULES + ")$")
+        seen, above = set(), {}
+        with open(deps, encoding="utf-8", errors="surrogateescape") as h:
+            for line in h:
+                fields = line.split()
+                if not fields or not fields[0].endswith(".vo"):
+                    continue
+                src = fields[0][:-3]
+                seen.add(src)
+                for dep in fields[1:]:
+                    if not re.search(r"/user-contrib/HoTT/.*\.vo$", dep):
+                        continue
+                    top = re.sub(r".*/user-contrib/HoTT/", "", dep)
+                    top = re.sub(r"\.vo$", "", re.sub(r"/.*", "", top))
+                    if not kernel.search(top):
+                        above.setdefault(src, []).append("HoTT." + top)
+        if not seen:
+            self.report(f"kernel-line check: {DEPS_FILE} has no dependency entries (run dune build first)")
+            return
+        for rel in sorted({v[len("theories/"):-2] for v in vfiles} - seen):
+            self.report(f"kernel-line check: theories/{rel}.v has no entry in {DEPS_FILE} (run dune build first)")
+        for src in sorted(above):
+            mods = "".join(m + " " for m in sorted(set(above[src])))
+            self.report(f"theories/{src}.v imports above the kernel line: {mods}")
+
+    def check_map_rows(self):
+        # Concept-map rows stay short enough to compare with their
+        # neighbours, and Sources cells name sources and files, not
+        # declarations or proofs (docs/concept-map.md, preamble). A row or
+        # Sources cell over MAX_MAP_ROW characters fails.
+        lines, _ = self.read_lines("docs/concept-map.md")
+        for nr, row in enumerate(lines, 1):
+            if not row.startswith("| ") or row.startswith("| -"):
+                continue
+            if len(row) > MAX_MAP_ROW:
+                self.report(f"docs/concept-map.md:{nr} row has {len(row)} characters (limit {MAX_MAP_ROW})")
+            # The last cell, splitting on | outside backticks.
+            cell, last, bt = "", "", False
+            for c in row:
+                if c == "`":
+                    bt = not bt
+                if c == "|" and not bt:
+                    last, cell = cell, ""
+                else:
+                    cell += c
+            last = last.strip(" ")
+            if len(last) > MAX_MAP_ROW:
+                self.report(f"docs/concept-map.md:{nr} Sources cell has {len(last)} characters (limit {MAX_MAP_ROW})")
+
+    def check_tables(self):
+        # Every row of a Markdown table has its header's cell count. GitHub
+        # splits a row at every unescaped |, even inside a code span, so a
+        # pipe in a cell is written \| (docs/concept-map.md, 2026-10-19 defect).
+        out = subprocess.run(["git", "ls-files", "docs/*.md"], cwd=self.root,
+                             capture_output=True, text=True, check=True).stdout
+        for md in out.split():
+            lines, _ = self.read_lines(md)
+            cols = -1
+            for nr, line in enumerate(lines, 1):
+                if line.startswith("|"):
+                    n = line.replace("\\|", "").count("|")
+                    if cols < 0:
+                        cols = n
+                    elif n != cols:
+                        self.report(f"{md}:{nr} table row has {n} unescaped pipes, header has {cols} (write a pipe in a cell as \\|)")
+                else:
+                    cols = -1
+
+    def check_duplicates(self, files):
+        # One name, one statement (standards: naming.md, since 2026-10-20):
+        # a declaration name defined in two files fails unless
+        # DUP_ALLOWED lists it, and a listed name no longer in two files
+        # fails too. Local and #[local] declarations are not checked.
+        where = {}
+        for f, lines in files:
+            for line in lines:
+                m = DECL_RE.search(line)
+                if m and not LOCAL_ATTR_RE.search(line):
+                    where.setdefault(m.group("name"), set()).add(f)
+        dups = {n: sorted(fs) for n, fs in where.items() if len(fs) > 1}
+        allowed_lines, _ = self.read_lines(DUP_ALLOWED)
+        allowed = sorted(l.split()[0] for l in allowed_lines
+                         if not l.startswith("#") and l.split())
+        for name in sorted(dups):
+            if name not in allowed:
+                self.report(f"{name} is declared in more than one file: {' '.join(dups[name])} (prove it once, or list it in {DUP_ALLOWED} with why the copies differ)")
+        for name in allowed:
+            if name not in dups:
+                self.report(f"{DUP_ALLOWED} lists {name}, which is no longer declared in two files")
+
+    def run(self):
+        vfiles = self.vfiles()
+        files = []
+        for f in vfiles:
+            lines, count = self.read_lines(f)
+            files.append((f, lines))
+            self.check_file(f, lines, count)
+        # Share-alike directories carry their own LICENSE file (standards: licensing.md).
+        if not os.path.isfile(self.path("theories/StatsBook/LICENSE")):
+            self.report("theories/StatsBook/LICENSE is missing")
+        # Every upstream license notice referenced from headers exists.
+        for n in ["UniMath", "Coq-HoTT", "StatProofBook", "CC-BY-SA-4.0", "FormalML"]:
+            if not glob.glob(self.path(f"docs/sources/licenses/{glob.escape(n)}.*")):
+                self.report(f"docs/sources/licenses/{n}.* is missing")
+        # Layer rule: nothing imports Quince.Experiments (standards:
+        # imports-and-layers.md); the importers are listed on stdout.
+        importers = [f for f, lines in files
+                     if any(l.startswith("From Quince.Experiments") for l in lines)]
+        for f in importers:
+            print(f, flush=True)
+        if importers:
+            self.report("a file imports from Quince.Experiments; Experiments is a leaf layer")
+        for f, lines in files:
+            self.layer_findings(f, lines)
+        self.check_kernel(vfiles)
+        self.check_map_rows()
+        self.check_tables()
+        self.check_duplicates(files)
+        if self.status == 0:
+            print(f"standards: {len(vfiles)} files checked, no violations", flush=True)
+        return self.status
+
+
+if __name__ == "__main__":
+    root = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    sys.exit(Checker(os.path.abspath(root)).run())

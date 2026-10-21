@@ -1,0 +1,3 @@
+standards: good is declared in more than one file: theories/Numbers/Bad.v theories/Numbers/Good.v (prove it once, or list it in scripts/duplicate_names.txt with why the copies differ)
+standards: other is declared in more than one file: theories/Hierarchy/Twice.v theories/Numbers/Bad.v (prove it once, or list it in scripts/duplicate_names.txt with why the copies differ)
+exit 1

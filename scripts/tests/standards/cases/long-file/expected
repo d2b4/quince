@@ -1,0 +1,3 @@
+standards: warning: theories/Numbers/Bad.v has 263 lines (guideline 250; split by subject, never compress)
+standards: 7 files checked, no violations
+exit 0

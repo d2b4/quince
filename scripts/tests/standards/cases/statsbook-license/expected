@@ -1,0 +1,2 @@
+standards: theories/StatsBook/Bayes.v is in theories/StatsBook (CC BY-SA 4.0) but its header says otherwise
+exit 1

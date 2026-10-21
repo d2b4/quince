@@ -1,0 +1,3 @@
+standards: theories/Numbers/Bad.v does not start with a (** ... *) docstring
+standards: theories/Numbers/Bad.v header has no 'License:' line naming one of: MIT|CC BY-SA 4\.0|UniMath license|BSD 2-clause|Apache-2\.0
+exit 1

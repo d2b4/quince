@@ -26,6 +26,7 @@ make verify    # check the toolchain pins, build, and run the standards checks
 `make setup` needs `opam`, `git` and `make`. The first run takes tens of
 minutes, because it builds OCaml, Rocq and Coq-HoTT from source. The
 versions are pinned in `quince.opam` and `quince.opam.locked`.
+`make verify` also needs `python3`.
 
 ## Rules
 
@@ -34,7 +35,7 @@ and `make verify` checks them. Among them:
 
 - Files compile with `-noinit -indices-matter` and import from `HoTT`.
   From the Rocq standard library they may import only the modules that
-  `scripts/check_standards.sh` lists, which support the `ring` and
+  `scripts/check_standards.py` lists, which support the `ring` and
   `field` tactics and setoid rewriting.
 - Each structure, such as a lattice, a ring or a DCPO, is defined once and
   extends the structures it refines (`docs/standards/hierarchy.md`).

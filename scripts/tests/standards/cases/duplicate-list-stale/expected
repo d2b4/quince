@@ -1,0 +1,2 @@
+standards: scripts/duplicate_names.txt lists not_declared, which is no longer declared in two files
+exit 1

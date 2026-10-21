@@ -1,7 +1,7 @@
 # File layout
 
 **One subject per file, usually 50 to 150 lines and about 250 at
-most.** The 250 is a guideline: `scripts/check_standards.sh` warns about
+most.** The 250 is a guideline: `scripts/check_standards.py` warns about
 a longer file but does not fail. Split by concept, not by line count:
 definitions in one file, the lemmas about them in the next. A file over
 250 lines that is still one subject stays whole; never compress code,

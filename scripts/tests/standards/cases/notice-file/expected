@@ -1,0 +1,2 @@
+standards: docs/sources/licenses/UniMath.* is missing
+exit 1

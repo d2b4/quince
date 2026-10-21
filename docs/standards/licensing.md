@@ -7,7 +7,7 @@ keep every obligation visible in the tree and checked by the script.
 ## Rules
 
 **Every file header ends with a `License:` line** naming one of the
-licenses in the allow-list in `scripts/check_standards.sh`: `MIT`,
+licenses in the allow-list in `scripts/check_standards.py`: `MIT`,
 `CC BY-SA 4.0`, `UniMath license`, `BSD 2-clause`, `Apache-2.0`. The
 line also says where the notice lives when the license requires one to
 be kept. The script rejects a header without it.

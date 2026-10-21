@@ -81,7 +81,7 @@ not mathematics a user library can own: private inductive types and the
 universe machinery are the prover's, and re-implementing them would
 mean forking Coq-HoTT rather than building a library on it.
 
-**Checked by:** the Stdlib allow-list in `scripts/check_standards.sh`
+**Checked by:** the Stdlib allow-list in `scripts/check_standards.py`
 limits Stdlib imports; the kernel-line check in the same script rejects
 every dependency on Coq-HoTT outside the kernel directories (an error
 since 2026-10-17, when `Reals/Construction/` was retired). Since

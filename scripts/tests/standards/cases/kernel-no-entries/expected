@@ -1,0 +1,2 @@
+standards: kernel-line check: _build/default/theories/.Quince.theory.d has no dependency entries (run dune build first)
+exit 1

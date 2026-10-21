@@ -1,0 +1,2 @@
+standards: theories/Numbers/Bad.v has trailing whitespace
+exit 1

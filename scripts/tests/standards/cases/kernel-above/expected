@@ -1,0 +1,2 @@
+standards: theories/Numbers/Good.v imports above the kernel line: HoTT.Algebra HoTT.WildCat 
+exit 1
