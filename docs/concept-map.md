@@ -33,7 +33,7 @@ Sources cell does not explain how a proof goes; the file header does.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21, when S2-7 was fixed. Revise
+Last revised 2026-10-21, when S2-8 was fixed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -595,16 +595,4 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-Found by the third section 2 review (2026-10-21).
-
-- **S2-8. `Reals/Axioms` carries four unused definitions and a stale
-  contents list, and is over the line guideline.** Its "Convenience
-  definitions" `Rminus`, `Rdiv`, `Rge` and `Rgt` are used nowhere
-  (the hierarchy notations write `x - y`, `x / y`, `≥` and `>`
-  directly), except two `unfold Rdiv` in `Analysis/PowerSeriesTerms`
-  and `Optimization/ConvexSet`, which unfold nothing that occurs; the
-  header lists four sections where the file has seven headings; the
-  file has 256 lines against the guideline's 250. Fix: delete the
-  four definitions and the two `unfold Rdiv`, and make the contents
-  list match the headings. Builds on it: every file of the library,
-  which imports `Reals/Axioms` directly or through another file.
+None is open.

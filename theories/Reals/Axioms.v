@@ -9,10 +9,12 @@
     the tenth axiom, in Completeness.v; Dedekind cuts are the model.
 
     Contents:
-    1. The type and its operations (eight axioms); registration
+    1. The type, its operations (eight axioms), and their registration
     2. The structure axiom [R_archimedean_field]
     3. The laws of Raxioms.v, projected
-    4. Derived ring and order properties
+    4. Derived ring properties
+    5. Non-strict order
+    6. Derived order properties
 
     Layer: Reals.
     Dependencies: Hierarchy Operations, Notations, Orders, Monoid,
@@ -50,7 +52,6 @@ Axiom Rlt : R -> R -> Type.
 #[export] Instance R_inv : Inv R := Rinv.
 #[export] Instance R_lt : Lt R := Rlt.
 
-(** The non-strict order is defined, not axiomatized. *)
 Definition Rle (x y : R) : Type := (Rlt x y) + (x = y).
 
 #[export] Instance R_le : Le R := Rle.
@@ -156,7 +157,7 @@ Proof.
   exact (transport (fun w => x < w) (INR_of_nat n)^ p).
 Qed.
 
-(** * 4. Derived ring and order properties *)
+(** * 4. Derived ring properties *)
 
 Lemma Rplus_0_r : forall x : R, x + 0 = x.
 Proof. intro x. exact (Rplus_comm x 0 @ Rplus_0_l x). Qed.
@@ -167,7 +168,7 @@ Proof. intro x. exact (Rplus_comm x (-x) @ Rplus_opp_l x). Qed.
 Lemma Rmult_1_r : forall x : R, x * 1 = x.
 Proof. intro x. exact (Rmult_comm x one @ Rmult_1_l x). Qed.
 
-(** * Non-strict order *)
+(** * 5. Non-strict order *)
 
 (** Rle is an hProp because Rlt x y and x = y are disjoint hProps. *)
 #[export] Instance Rle_ishprop : forall x y, IsHProp (Rle x y).
@@ -180,7 +181,7 @@ Proof.
   - apply ap. apply path_ishprop.
 Defined. (* data: an instance whose fields are computed with *)
 
-(** * Derived order properties *)
+(** * 6. Derived order properties *)
 
 Lemma Rle_refl : Reflexive (A:=R) (≤).
 Proof. intro x. right. reflexivity. Defined. (* computes: the zero of ennreal is fin 0 (Rle_refl 0), compared with others by conversion *)
@@ -247,10 +248,3 @@ Qed.
 
 Lemma Rplus_le_0_compat : forall x y : R, 0 ≤ x -> 0 ≤ y -> 0 ≤ x + y.
 Proof. exact ordered_ring_plus_nonneg. Qed.
-
-(** * Convenience definitions *)
-
-Definition Rminus (x y : R) : R := x + (- y).
-Definition Rdiv (x y : R) : R := x * (/ y).
-Definition Rge (x y : R) : Type := y ≤ x.
-Definition Rgt (x y : R) : Type := y < x.

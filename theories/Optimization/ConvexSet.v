@@ -106,7 +106,7 @@ Lemma sum_rescale (w g : nat -> R) (n : nat) (s : R) (ps : s <> 0)
   : sum_f_R0 (fun i => w i * g i) n = s * sum_f_R0 (fun i => (/ s * w i) * g i) n.
 Proof.
   refine (_ @ sum_f_R0_scal _ n s). apply sum_eq. intros i _.
-  refine (_ @ (ap (fun u => u * (w i * g i)) (Rinv_l s ps))^ @ _); unfold Rdiv; ring_paths.
+  refine (_ @ (ap (fun u => u * (w i * g i)) (Rinv_l s ps))^ @ _); ring_paths.
 Qed.
 
 Lemma sum_rescale_one (w : nat -> R) (n : nat) (ps : 0 < sum_f_R0 w n)

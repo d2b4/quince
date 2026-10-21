@@ -128,6 +128,6 @@ Proof.
   pose proof (Rle_trans _ _ _ (Rabs_pos y) hy) as rho0.
   refine (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ (pow_le rho k rho0)
             (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ p1) (coef_bound a r M r0 hM (S k)))) _).
-  right. unfold Rdiv. rewrite pow_mult_distrib, pow_inv, pow_S by exact r0.
+  right. rewrite pow_mult_distrib, pow_inv, pow_S by exact r0.
   field_paths; repeat split; apply Rlt_Req_neq'; assumption.
 Qed.
