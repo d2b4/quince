@@ -39,7 +39,13 @@ For one file from an already-selected source.
 
 6. **Prove interactively.** Step through with coq-lsp. When a step
    needs a fact not in Quince, add it as a helper lemma in the lowest
-   layer that can state it, not inline.
+   layer that can state it, not inline. Before writing any helper
+   lemma, search for its statement (`Search` through `rocq_query`, or
+   in the editor), in `Hierarchy/` first, then in the layers the file
+   may import; when a generic lemma exists, use it at the type in
+   hand instead of proving a copy. `make verify` fails on a name
+   declared in two files that `scripts/duplicate_names.txt` does not
+   list (`docs/standards/naming.md`).
 
 7. **Record the metrics** in the ledger row, in the file under
    `docs/sources/ledger/` that the index `docs/sources/ledger.md` names: upstream line count, Quince

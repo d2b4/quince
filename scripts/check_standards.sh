@@ -203,6 +203,28 @@ done < <(git ls-files 'docs/*.md' | xargs awk '
     }
     { cols = -1 }')
 
+# One name, one statement (standards: naming.md, since 2026-10-20): a
+# declaration name defined in two files fails unless
+# scripts/duplicate_names.txt lists it, and a listed name no longer in
+# two files fails too. Local and #[local] declarations are not checked.
+DECL_KW='Lemma|Theorem|Definition|Fixpoint|CoFixpoint|Corollary|Proposition|Fact|Remark|Example|Instance|Class|Record|Structure|Inductive|CoInductive|Variant|Ltac|Axiom|Parameter'
+DECL_PRE='[[:space:]]*(#\[[^]]*\][[:space:]]*)*((Global|Polymorphic|Monomorphic|Program)[[:space:]]+)*'
+DUP_ALLOWED=scripts/duplicate_names.txt
+dup_names=$(grep -HE "^${DECL_PRE}(${DECL_KW})[[:space:]]+[A-Za-z_]" "${VFILES[@]}" \
+    | grep -vE '^[^:]+:[[:space:]]*#\[[^]]*local' \
+    | sed -E "s/^([^:]+):${DECL_PRE}(${DECL_KW})[[:space:]]+([A-Za-z_][A-Za-z0-9_']*).*/\6 \1/" \
+    | sort -u | awk '{ c[$1]++; f[$1] = f[$1] " " $2 } END { for (n in c) if (c[n] > 1) print n f[n] }' | sort)
+allowed=$(grep -v '^#' "$DUP_ALLOWED" | awk 'NF { print $1 }' | sort)
+while IFS= read -r line; do
+    [ -n "$line" ] || continue
+    name=${line%% *}
+    grep -qxF "$name" <<< "$allowed" || report "$name is declared in more than one file:${line#"$name"} (prove it once, or list it in $DUP_ALLOWED with why the copies differ)"
+done <<< "$dup_names"
+while IFS= read -r name; do
+    [ -n "$name" ] || continue
+    awk '{ print $1 }' <<< "$dup_names" | grep -qxF "$name" || report "$DUP_ALLOWED lists $name, which is no longer declared in two files"
+done <<< "$allowed"
+
 if [ "$status" = 0 ]; then
     echo "standards: ${#VFILES[@]} files checked, no violations"
 fi

@@ -38,9 +38,6 @@ Section Scaling.
 
   Context `{Funext} `{ExcludedMiddle}.
 
-  Lemma sup_seq_const (a : ennreal) : sup_seq (fun _ => a) = a.
-  Proof. exact (sup_seq_of_is_sup _ a (fun _ => reflexivity _, fun t h => h 0%nat)). Qed.
-
   Lemma Rinv_mult_cancel (c y : R) (pc : 0 < c) : c * y * / c = y.
   Proof.
     pose proof (Rinv_l c (fun e => Rlt_irrefl 0 (transport (fun w => 0 < w) e pc))) as e.

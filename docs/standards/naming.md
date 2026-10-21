@@ -21,6 +21,16 @@ or `Univalence` only in the section that uses it, not at file level.
 operation classes, `dcpo_scope` in order theory)
 and is opened per file with `Local Open Scope`, never globally.
 
+**One name, one statement.** A declaration name is defined in one
+file under `theories/`. A second file that needs the statement imports
+it or uses the generic lemma it instantiates; it does not prove a copy.
+Two distinct notions that share a name are listed, with why they
+differ, in `scripts/duplicate_names.txt`, and `scripts/check_standards.sh`
+fails on any other name declared in two files. Declarations marked
+`Local` or `#[local]` are file-private and not checked. (Since
+2026-10-20: 49 of the first 64 known-defect fixes removed a duplicate,
+and one lemma was re-proved in a new file hours after it was merged.)
+
 **Why:** a reader should be able to guess the lemma name from the
 statement, and the file name from the source identifier, without a
 search. These are the conventions the ported files already follow; the

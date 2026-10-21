@@ -59,14 +59,6 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. The noise *)
 
-Lemma infinite_sum_zero `{Funext} : infinite_sum (fun _ => 0) 0.
-Proof.
-  assert (e : (fun n => sum_f_R0 (fun _ => 0) n) = (fun _ => 0)).
-  { apply path_forall. intros n. induction n as [| n IH]; cbn in *; [ring_paths |].
-    unfold sum_f_R0 in *. cbn in *. rewrite IH. ring_paths. }
-  unfold infinite_sum. rewrite e. exact (Un_cv_const 0).
-Qed.
-
 Section AlphaBeta.
   Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}

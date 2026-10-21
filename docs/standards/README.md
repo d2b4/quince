@@ -12,7 +12,7 @@ runs it.
 | One foundation, one namespace, one build | [foundation-and-build.md](foundation-and-build.md) | Partly (toolchain pins) |
 | What goes in a file and how it starts | [file-layout.md](file-layout.md) | Yes (header, size) |
 | What a file may import, and the layer order | [imports-and-layers.md](imports-and-layers.md) | Yes (Stdlib allow-list, layer order) |
-| How things are named | [naming.md](naming.md) | No |
+| How things are named | [naming.md](naming.md) | Partly (one name in one file) |
 | How proofs are written and what may be assumed | [proofs.md](proofs.md) | Yes (Admitted, Axiom) |
 | How structures are defined: one tower, unbundled classes | [hierarchy.md](hierarchy.md) | Not yet (checks on the backlog) |
 | What is imported from Coq-HoTT and what is re-proved | [kernel.md](kernel.md) | Yes (kernel-line check) |

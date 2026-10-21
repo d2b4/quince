@@ -159,14 +159,15 @@ maintain status columns.
   restating it for the summed weight of the optimal actions, as Mei et
   al. remark for bandits (arXiv 2005.06392v3, page 5), would drop the
   uniqueness hypothesis.
-- 2026-10-20: Owner request (Dan), process change 2 of 4: a duplicate
-  check at landing. `scripts/check_standards.sh` fails when a
-  declaration name is defined in two files under `theories/`, with
-  intended exceptions listed explicitly; `docs/process/porting-workflow.md`
-  gains a step: before writing a helper lemma, search for its statement
-  with `Search`, `Hierarchy/` first, and use the generic lemma when one
-  exists. (49 of 64 defect fixes removed a duplicate; `3577d02` merged
-  `sub_nonneg_of_le` and `df0557c` re-proved it the same day.)
+- 2026-10-20: The duplicate-name check's exception list
+  (`scripts/duplicate_names.txt`) marks seven pairs as candidates for a
+  review, since each may be one notion stated twice: `neg_part`
+  (`Measure/CondExpOrder`, `Probability/Etemadi`), `islp_rind`
+  (`Measure/CondExpSets`, `Probability/SquareMartingale`), `clamp`
+  (`Analysis/MonotoneInverse`, `SignClamp`), `independent_sym` and
+  `markov`, `chebyshev`, `variance` (finite-space files of
+  `Probability/` beside the measure-theoretic ones). The next review of
+  sections 5, 6 and 13 reads them.
 - 2026-10-20: Owner request (Dan), process change 3 of 4: two written
   rules become hard checks, each followed by one library-wide cleanup
   commit. A `Defined.` with no comment after it on its line fails `make
