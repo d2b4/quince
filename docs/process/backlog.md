@@ -170,3 +170,13 @@ maintain status columns.
   `markov`, `chebyshev`, `variance` (finite-space files of
   `Probability/` beside the measure-theoretic ones). The next review of
   sections 5, 6 and 13 reads them.
+- 2026-10-20: Owner request (Dan): `scripts/check_standards.sh` takes
+  about 17 s with nothing to rebuild, nearly all of it in the per-file
+  loop (header, license line, trailing whitespace, axiom and Stdlib
+  allow-lists) and the layer-import loop, which start a sed, grep or
+  head process per file and per line. Move those checks into one awk
+  program, in its own file under `scripts/`, run once over the files of
+  `theories/`, keeping every rule and message. Before landing, run the
+  old and new scripts on a scratch copy of the tree, as it is and with
+  one planted violation per rule, and require identical output and exit
+  status; give both timings in the commit message.
