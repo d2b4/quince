@@ -62,7 +62,8 @@ trusted.
 
 ## Sizing a batch
 
-A batch is one map node, one coherence defect or one review,
+A batch is one map node, one coherence defect class (fixed across
+the whole library, [reviewing.md](reviewing.md)) or one review,
 whichever the order above selects. It is not a count of files. A node
 that needs more than about ten files is split into sub-nodes in the map
 before work starts, so each session lands a whole node.

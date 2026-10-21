@@ -7,11 +7,15 @@ records what it finds as known defects, so the
 
 ## When a review is due
 
-A review is due when five commits have landed on `main` since the last
-commit whose subject begins `Review:`, counting from the commit that
-added this document. `git log --format=%s` answers it, so nothing
-records the count. A review is not due while the concept map's "Known
-defects" list has three or more open items: those are fixed first.
+A review is due when five qualifying commits have landed on `main`
+since the last commit whose subject begins `Review:`. A commit
+qualifies unless it is a `Review:` commit or a known-defect fix, whose
+subject cites a defect ID (or, before 2026-10-20, the words "known
+defect"). After a review that found nothing, the next one waits for ten
+qualifying commits instead of five. `git log --format=%s` answers it,
+so nothing records the count. A review is not due while the concept
+map's "Known defects" list has three or more open items: those are
+fixed first.
 
 At most one batch in six is a review.
 
@@ -58,19 +62,33 @@ A style preference that gains nothing is not a finding.
 ## What a review produces
 
 A review edits no `.v` file. Each finding becomes an entry under "Known
-defects" in the concept map, saying what is wrong, the files involved,
+defects" in the concept map, headed by its ID, saying what is wrong, the files involved,
 what fixing it gains, what builds on it (so the cost of waiting is
 visible), and a fix sized to one batch. The commit's subject is
 `Review: section N (<title>)`, and its body lists the findings, or says
 nothing was found. A review that finds nothing still counts as the
 section's review.
 
+## Defect IDs
+
+Each finding gets an ID when it is recorded and keeps it until it is
+fixed: `S` and the section number, a hyphen, and the next number in
+that section's sequence, which runs on across reviews and is never
+reused or renumbered. `S15-3` is the third finding recorded for section
+15. The first section 2 review's three findings were `S2-1` to `S2-3`
+and the second's `S2-4` to `S2-6`; the sequence of a section whose
+earlier findings carried no ID starts after the count its review
+commits give. A commit that fixes a defect cites the ID in its subject,
+as `(fixes S2-5)`.
+
 ## Fixing a finding
 
 Findings are coherence defects, so the selection order takes them
-first, one per batch. "Known defects" lists open defects only: the
-commit that fixes one deletes its entry and records the fix in its
-message. A refactor keeps every statement it does not mean
+first, one defect class per batch. A fix batch fixes every instance of
+its class across the whole library, not only the reviewed section's: a
+duplicated lemma found in one section is merged wherever a copy lives.
+"Known defects" lists open defects only: the commit that fixes one
+deletes its entry and records the fix in its message. A refactor keeps every statement it does not mean
 to change: compare the declaration lines of the changed files before
 and after, keep `Print Assumptions` of the main theorems the same or
 smaller, and name in the commit message the statements that changed and
@@ -83,3 +101,11 @@ Until 2026-10-19 defects entered the map only when a batch happened to
 trip over one, as the broken table rows did. Every file added on top of
 a defect makes it costlier to fix, so the process now looks for them on
 a schedule. Adopted on 2026-10-19 at Dan Blick's request.
+
+On 2026-10-20, again at Dan Blick's request, fix commits stopped
+counting toward the next review, fixes became library-wide and defects
+got stable IDs. Since the first review on 2026-10-19 there had been 18
+reviews, 58 known-defect fixes and only 35 other commits; in four of
+the intervals between reviews nothing new landed; and six commits were
+each titled "known defect 1 of the section 15 review", the list having
+been renumbered after each fix.

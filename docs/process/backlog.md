@@ -159,16 +159,6 @@ maintain status columns.
   restating it for the summed weight of the optimal actions, as Mei et
   al. remark for bandits (arXiv 2005.06392v3, page 5), would drop the
   uniqueness hypothesis.
-- 2026-10-20: Owner request (Dan), process change 1 of 4, from a
-  review of the commit history (since `b3ffdf2`: 18 reviews, 58
-  known-defect fixes, 35 other commits; four intervals between reviews
-  landed nothing new). In `docs/process/reviewing.md`: only commits that
-  are neither a `Review:` commit nor a known-defect fix count toward the
-  five that make a review due; a fix batch fixes every instance of one
-  defect class across the library, not one section's; after a review
-  with no findings the next waits ten qualifying commits; each defect
-  gets a stable ID never renumbered (`S15-3`, the third finding of a
-  section 15 review), cited in commit subjects.
 - 2026-10-20: Owner request (Dan), process change 2 of 4: a duplicate
   check at landing. `scripts/check_standards.sh` fails when a
   declaration name is defined in two files under `theories/`, with

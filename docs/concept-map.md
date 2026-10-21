@@ -503,9 +503,10 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 ## Known defects, in the order the process takes them
 
-Found by the second section 2 review (2026-10-20).
+Found by the second section 2 review (2026-10-20); `S2-4` was fixed
+in `29db512`. IDs are stable ([reviewing.md](process/reviewing.md)).
 
-1. **Linear facts over `Q` proved by hand in the cut files.**
+- **S2-5. Linear facts over `Q` proved by hand in the cut files.**
    `Numbers/RationalsMinMax`, `QIntervals`, `CutsApprox` and eleven
    `Cuts*` files predate `linarith` and prove linear inequalities over
    `Q` by chains of `Q_lt_rewrite_l`, `Q_le_rewrite_r`,
@@ -516,11 +517,10 @@ Found by the second section 2 review (2026-10-20).
    each (checked 2026-10-20). Fixing it shortens the cut proofs and
    leaves one way to prove a linear fact in section 2. Builds on it:
    every cut file, which later work on the constructive reals extends.
-   Fix: those three files and the four heaviest users (`CutsAdd`,
-   `CutsMultLaws`, `CutsBoxDecide`, `CutsInv`) import `Numbers/Linarith`
-   and their linear steps become calls of it; a backlog line names the
-   files left for when they are next touched.
-2. **Section 2's rows explain proofs and history.** The rows of
+   Fix, library-wide as fixes now are: every file of the class (the
+   fourteen above) imports `Numbers/Linarith` and its linear steps over
+   `Q` become calls of it.
+- **S2-6. Section 2's rows explain proofs and history.** The rows of
    linear arithmetic (d) (738 characters), reals constructed (a) (490)
    and (d2) (485) carry dates, decisions and memory figures that belong
    in file headers and commit messages, against this map's rule that a
