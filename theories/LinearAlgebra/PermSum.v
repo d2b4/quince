@@ -105,4 +105,12 @@ Section PermSum.
     destruct (sign s), (sign (perm_inv s)); try reflexivity; elim (true_ne_false e).
   Qed.
 
+  Lemma sign_ring_sq {n : nat} (s : perm (Fin n)) : sign_ring s * sign_ring s = 1.
+  Proof.
+    unfold sign_ring. destruct (sign s).
+    - rewrite ring_neg_mult_l, ring_neg_mult_r, (monoid_unit_l (op := mult)).
+      exact (group_inv_inv (op := plus) _).
+    - exact (monoid_unit_l (op := mult) _).
+  Qed.
+
 End PermSum.
