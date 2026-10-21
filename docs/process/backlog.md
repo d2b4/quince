@@ -274,3 +274,20 @@ maintain status columns.
   read as `idpath` and `s - 1` failed to typecheck ("- 1%path"). State
   the real equation with `assert` and `rewrite` it, as
   `ImproperPower.Rpower_pred` does.
+- 2026-10-21: universes fixed by the tactic layer reach lemma statements.
+  The sections `FractionIdentities` of `Numbers/OfQ`, the one in
+  `Numbers/DecFieldTactic` and `RingIdentities` of `Numbers/LinearForm`
+  are monomorphic (`Local Unset Universe Polymorphism`), since they
+  register a field or ring theory. A proof using `linarith`, `ring_paths`
+  or `field_paths` can pick up a constraint against one of their fixed
+  universes, and with private polymorphic universes on, minimisation at
+  `Qed` moves it onto the lemma's statement, bounding it ("universe
+  inconsistency: Cannot enforce OfQ.FractionIdentities.u0 = ..."). The
+  fix so far is a per-lemma `#[local] Unset Private Polymorphic
+  Universes` (`closed_of_lim`, now in `Topology/ClosedLimit`,
+  `closed_l2_sub`, `ishilbert_l2`; febb137) and a direct lemma in place
+  of `linarith` where one exists (`Rlt_0_2` in `Measure/L2Sub`); each
+  new case cost a long bisect. Open: whether those registrations can be
+  made without fixed universes; if not, keep `linarith` out of proofs
+  about types that need large universes. Signal: the count of
+  `Unset Private Polymorphic Universes` lines growing.
