@@ -6,7 +6,8 @@
     [Analysis/CosZero], [cos (z / 2) = sin (z / 2)] since
     [cos z = cos² (z / 2) - sin² (z / 2)] and both are positive, so
     [tan (z / 2) = 1] and [z / 2 = ∫₀¹ dx / (1 + x²) = π / 4], [Pi]'s
-    definition of [π].
+    definition of [π]. By the addition formulas, [cos π = -1] and
+    [sin π = 0] (added 2026-10-21, for [exp (i π) = -1]).
 
     Original; textbook statements. Under [ExcludedMiddle], as the
     derivatives of [TrigDerivative] and the substitution rule of
@@ -15,7 +16,7 @@
     Contents:
     1. The tangent and its derivative
     2. Substitution by the tangent
-    3. The zero of [cos] is [π / 2]
+    3. The zero of [cos] is [π / 2]; [cos π = -1], [sin π = 0]
 
     Layer: Analysis.
     Dependencies: Reals Axioms, Ring, Order, Inequalities; Analysis
@@ -140,6 +141,19 @@ Section Tan.
     pose proof (sin_pos_02 _ p (Rlt_le_incl _ _ q)) as s.
     refine (square_inj_nonneg _ _ (Rlt_le_incl _ _ s) (Rlt_le_incl _ _ Rlt_0_1) _).
     refine (_ @ e @ _); ring_paths.
+  Qed.
+
+  Lemma pi_half_double : pi / 2 + pi / 2 = pi.
+  Proof. field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). Qed.
+
+  Theorem cos_pi : cos pi = - (1 : R).
+  Proof.
+    rewrite <- pi_half_double, (snd (sin_cos_plus _ _)), cos_pi_half, sin_pi_half. ring_paths.
+  Qed.
+
+  Theorem sin_pi : sin pi = 0.
+  Proof.
+    rewrite <- pi_half_double, (fst (sin_cos_plus _ _)), cos_pi_half, sin_pi_half. ring_paths.
   Qed.
 
   Theorem tan_pi_quarter : tan (pi / 4) = 1.

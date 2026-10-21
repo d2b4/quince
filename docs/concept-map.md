@@ -33,7 +33,7 @@ Sources cell does not explain how a proof goes; the file header does.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21, when section 5's complex numbers (a) landed in `Analysis/`. Revise
+Last revised 2026-10-21, when section 5's complex numbers (b) landed in `Analysis/`. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -156,7 +156,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | The Gamma function (e1): the Stirling constant exists: `ln n! - (n + 1/2) ln n + n` decreases and stays at least `1 / 2`, so `n! / (nⁿ e⁻ⁿ √n)` converges to a limit at least `exp (1 / 2)` | present | Quince `Analysis/LnBounds`, `StirlingSequence`, under `ExcludedMiddle`; original, Flajolet and Sedgewick, p. 4, for the statement; split 2026-10-21 |
 | The Gamma function (e2): Stirling's formula, the limit of (e1) is `√(2π)`: Wendel's limit `Γ (x + 1/2) / (√x Γ x) → 1` from (c1), and `Γ (n + 1/2)` from (b2) and (b3) | present | Quince `Analysis/GammaHalfInt`, `Stirling` (`stirling_formula`, `stirling_formula_ratio`), under `ExcludedMiddle`; original, Wendel's limit squared at the half-integers; Flajolet and Sedgewick, p. 4, for the statement |
 | Complex numbers (a): `C` as `R × R`, a field with conjugation and modulus; Cauchy sequences converge, coordinatewise | present | Quince `Analysis/Complex`, `ComplexModulus`, `ComplexCauchy`; no `ExcludedMiddle`; original, following Beck, Marchesi, Pixton and Sabalka, *A First Course in Complex Analysis*, edition 1.6, chapters 1 and 7; section 27 makes `C` a normed field |
-| Complex numbers (b): complex power series and their radius of convergence; `exp` on `C`; Euler's formula; `exp (i π) = -1` | absent | Original; needs (a), power series (a)–(b) and the trigonometric row |
+| Complex numbers (b): complex power series and their radius of convergence; `exp` on `C`; Euler's formula; `exp (i π) = -1` | present | Quince `Analysis/ComplexSeries`, `ComplexPowerSeries` (the inside of the radius under `ExcludedMiddle`), `ComplexExp` (Euler's formula without it, `exp (i π) = -1` under it, through `Tan`); original, following Beck, Marchesi, Pixton and Sabalka, edition 1.6, sections 3.4, 7.2 and 7.4 |
 
 ## 6. Probability and statistics (`theories/StatsBook/`)
 

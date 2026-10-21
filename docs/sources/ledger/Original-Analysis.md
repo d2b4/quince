@@ -106,7 +106,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/TrigIdentities.v` | original over `Analysis/TrigDerivative` and `MeanValue`, under `ExcludedMiddle` [50] |
 | `theories/Analysis/Reciprocal.v` | original over `Analysis/FunctionLimits` and `Derivatives` [51] |
 | `theories/Analysis/CosZero.v` | original over `Analysis/TrigIdentities`, `MeanValue` and `IntermediateValue`, under `ExcludedMiddle` [51] |
-| `theories/Analysis/Tan.v` | original over `Analysis/CosZero`, `Reciprocal`, `IntegrationRules` and `Pi`, under `ExcludedMiddle` [51] |
+| `theories/Analysis/Tan.v` | original over `Analysis/CosZero`, `Reciprocal`, `IntegrationRules` and `Pi`, under `ExcludedMiddle` [51]; `cos_pi`, `sin_pi` added 2026-10-21 |
 | `theories/Analysis/Arctan.v` | original over `Analysis/Tan`, under `ExcludedMiddle` [51] |
 | `theories/Analysis/GammaNat.v` | original over `Analysis/ImproperExp`, `ExpPolyDecay` and `IntegrationRules`, under `ExcludedMiddle` [52] |
 | `theories/Analysis/ImproperLeft.v` | original over `Analysis/Improper` and `ImproperComparison`, the comparison under `ExcludedMiddle` [53] |
@@ -128,6 +128,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/Complex.v` | original over section 2's axiomatic reals [65] |
 | `theories/Analysis/ComplexModulus.v` | original over `Analysis/Complex` and `Sqrt` [66] |
 | `theories/Analysis/ComplexCauchy.v` | original over `Analysis/ComplexModulus`, `Sequences` and `CauchyComplete` [67] |
+| `theories/Analysis/ComplexSeries.v` | original over `Analysis/ComplexCauchy`, `Series` and `AbsoluteSeries` [68] |
+| `theories/Analysis/ComplexPowerSeries.v` | original over `Analysis/ComplexSeries` and `Radius`, the inside of the radius under `ExcludedMiddle` [69] |
+| `theories/Analysis/ComplexExp.v` | original over `Analysis/ComplexPowerSeries`, `ExpSeries`, `TrigSeries` and `Tan`, `exp (i π) = -1` under `ExcludedMiddle` [70] |
 
 Notes:
 
@@ -198,3 +201,6 @@ Notes:
 65. (`C` a record of two reals, `Re` and `Im`; a commutative ring and a decidable field with `/ 0 = 0`, each law two `ring_paths` on the parts; decidable paths; `C_of_R` a ring map, `Ci² = -1`; no `ExcludedMiddle`; Beck, Marchesi, Pixton and Sabalka, *A First Course in Complex Analysis*, edition 1.6 (2025), Definition 1.1.1 and Proposition 1.1.2 (p. 2), for the statements)
 66. (`Cconj` an involutive field automorphism, `z Cconj z` real; `Cmod` as `sqrt (Re z² + Im z²)`, multiplicative, `Rabs` on the reals; the triangle inequality by Beck et al.'s proof, the cross term `Re (z Cconj w)` at most `Cmod z Cmod w`; no `ExcludedMiddle`; Beck et al., edition 1.6, Definitions 1.2.2 (p. 5) and 1.3.1, Propositions 1.3.3 (p. 10) and 1.3.4 (p. 11))
 67. (`C_cv` and `C_Cauchy_crit` by the modulus, the shapes of `Un_cv` and `Cauchy_crit`; both hold exactly when they hold for the parts; `C_complete` from `R_complete` on the parts, constructively; Beck et al., edition 1.6, Definition 7.1.1 (p. 101), for convergence)
+68. (`Csum` as `sum_range` at `C`, its parts the real partial sums; `C_infinite_sum` as `C_cv` of `Csum`, equivalent to the sums of the parts; absolute convergence by `sum_cv_compare` on each part; `Cmod_npow` by `npow_map`; Beck et al., edition 1.6, Definition 7.2.1 (p. 103) and Theorem 7.2.16 (p. 106), for the statements)
+69. (`C_ps_term a z k = a k zᵏ`; Abel's lemma and bounded terms through the real series `Σ Cmod (a k) xᵏ` of `Radius`, so its radius is the complex radius; Beck et al., edition 1.6, Definition 7.4.1 and Theorem 7.4.3 (p. 111), for the statements)
+70. (`Cexp` the power series with coefficients `1 / k!`, convergent everywhere by `exp_bounded`; `Cexp (C_of_R x) = C_of_R (exps x)`; Euler's formula `Cexp_Ci` termwise, the parts of `Ciᵏ` being `TrigSeries`' `cos_sign` and `sin_sign`, without `ExcludedMiddle`; `Cexp_Ci_pi` from `Tan`'s `cos_pi`, `sin_pi`; Beck et al., edition 1.6, Definition 3.4.1 (p. 47), whose formula is proved here on the imaginary axis)

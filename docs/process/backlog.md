@@ -329,3 +329,8 @@ maintain status columns.
   half-line `fun x => Build_HProp (0 < x)` is applied and its subset
   hypotheses are left to `ltac:(linarith)`; `cbn; linarith` reads it
   (fixing S14-3 in `Analysis/LogConvexUnique`).
+- 2026-10-21: in a statement whose type is not fixed by its other side,
+  `- 1` reads as the truncation index `-1` (`Ci * Ci = - 1` in
+  `Analysis/Complex` failed with "-1 has type trunc_index"); write
+  `- (1 : C)`. Inside `@`, `(1 : R)` is still read as `idpath`; name the
+  constant (`R1`), as `ComplexSeries.Cmod_1` does.
