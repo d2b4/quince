@@ -5,8 +5,9 @@
     indices into [s] and into [t]; indices into [s] are numbered by
     [Fin (size s)], lexicographically, through [equiv_fin_mul]. Two
     operations on indices act at a position [s] in a shape [s ++ t]:
-    exchanging the next two coordinates, and inserting a repeated
-    coordinate, the index pattern of a contraction.
+    exchanging the next two coordinates, which commutes with splitting
+    the index after [s], and inserting a repeated coordinate, the index
+    pattern of a contraction.
 
     Original; numpy's [ndarray.shape] and [ravel_multi_index] for the
     shapes of the statements.
@@ -86,6 +87,17 @@ Qed.
 
 Definition equiv_idx_swap (n m : nat) (t s : shape) : idx (s ++ n :: m :: t) <~> idx (s ++ m :: n :: t)
   := equiv_adjointify (idx_swap n m t s) (idx_swap m n t s) (idx_swap_swap m n t s) (idx_swap_swap n m t s).
+
+(** Splitting an index after [s] commutes with transposing the two
+    indices after [s]. *)
+Theorem equiv_idx_app_swap (n m : nat) (t s : shape) (x : idx (s ++ n :: m :: t))
+  : equiv_idx_app s (m :: n :: t) (idx_swap n m t s x)
+    = (fst (equiv_idx_app s (n :: m :: t) x), idx_swap n m t nil (snd (equiv_idx_app s (n :: m :: t) x))).
+Proof.
+  induction s as [| k s IH]; cbn.
+  - reflexivity.
+  - rewrite (IH (snd x)). reflexivity.
+Qed.
 
 Section Repeat.
 

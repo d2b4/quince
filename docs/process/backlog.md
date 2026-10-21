@@ -173,7 +173,9 @@ maintain status columns.
   `Tensor/ExteriorLift` (and so presumably on any file over the tensor
   and exterior algebras) ran its proof server past its 4 GB cap and
   aborted; the file's proofs were developed by compiling truncated
-  copies with `Show` outside the repository. Two pitfalls met there:
+  copies with `Show` outside the repository. On 2026-10-20 the same
+  happened on `Tensor/JacobianArray`, which imports `Tensor/Contraction`
+  (and through it the tensor product of modules) beside `Analysis/`. Two pitfalls met there:
   `generated_rec` needs `(op := plus) (e := zero) (inv := neg)` given,
   or the subgroup instance is left as a goal; and `strip_truncations`
   also destructs elements of a free module or a quotient (both are
@@ -190,3 +192,9 @@ maintain status columns.
   small sets is a groupoid, not a set, so the lifted universe is not
   directly a presheaf of sets; the universe row's first sub-node
   decides how to handle this, and records the choice.
+- 2026-10-20: `Tensor/IteratedPartials` takes the iterated partials and
+  their continuity at every point of `Rⁿ`, not on an open set as Spivak
+  does. Under a prefix the proof uses that two maps equal everywhere
+  have equal partials; on an open set it needs maps equal near a point
+  to have equal derivatives there, a congruence `Analysis/Derivatives`
+  lacks (it has `derivable_pt_lim_ext` for maps equal everywhere).

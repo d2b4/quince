@@ -102,6 +102,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Tensor/ExteriorTop.v` | original over `Tensor/ExteriorLift`, `ExteriorPower` and `ExteriorWedge` [89] |
 | `theories/Tensor/JacobianArray.v` | original over `Tensor/Contraction` and `Analysis/VecChainRule` [90] |
 | `theories/Tensor/HessianArray.v` | original over `Tensor/JacobianArray`, `Analysis/SecondPartials` and `Taylor2` [91] |
+| `theories/Tensor/IteratedPartials.v` | original over `Analysis/SecondPartials` and `Tensor/Shape` [92] |
 
 Notes:
 
@@ -196,3 +197,4 @@ Notes:
 89. (`Λⁿ(M)` as the image of the free module on `n`-tuples, the span of the `n`-fold products; `Λ(f)` for a linear `f`, taking products of letters to products of images and `Λⁿ` into `Λⁿ`, a functor; for `M = Rⁿ` the lift of `det` a coordinate taking `ι e₀ ⋯ ι eₙ₋₁` to `1`, so the top power is spanned by and free on it, `R ≃ Λⁿ(Rⁿ)` as modules; `Λ(f)` multiplies it by `det (f e)`, so the determinant of a composite is the product; Mathlib `exteriorPower`, `ExteriorAlgebra.map` for the statement shapes)
 90. (the Jacobian array of a linear map, its entries the partial derivatives of a map it is the derivative of, and any array of partials equal to it; the Jacobian-vector product the derivative applied, the vector-Jacobian product the transpose applied, with `w · (J v) = (wᵀ J) · v`; the chain rule `J_{M ∘ L} = J_M J_L` as the contraction of the middle indices of `J_M ⊗ J_L`, from `matrix_of_hom_compose`; vector-Jacobian products composing in reverse order; the gradient of `h ∘ f` the vector-Jacobian product of `h`'s gradient with `f`'s Jacobian; Spivak, *Calculus on Manifolds*, chapter 2, for the statements)
 91. (the pairing of two arrays of shape `[n]` and the quadratic form `hᵢ Aᵢⱼ hⱼ` as contractions, by computation; the Hessian the Jacobian array of the gradient field's derivative; its array fixed by the transposition of its indices, from `hessian_symmetric`; `taylor2` restated with every product a contraction; Spivak, *Calculus on Manifolds*, chapter 2, for the statements)
+92. (iterated partials named by words of coordinates, the last letter taken first, over all of `Rⁿ`; with continuous partials, exchanging two adjacent letters keeps the partial: at the front by `hessian_symmetric`, under a prefix by uniqueness of the derivative of two equal maps; the partials of order `k` as an array of shape `[n, ..., n]`, fixed by the transposition of any two adjacent indices through `equiv_idx_app_swap`; Spivak, *Calculus on Manifolds*, chapter 2, for the statements)
