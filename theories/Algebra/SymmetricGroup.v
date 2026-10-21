@@ -1,6 +1,7 @@
 (** The symmetric group. Under Funext the self-equivalences of a set
     form a group under composition, [f · g = f ∘ g], with the identity
-    as unit and the inverse equivalence as inverse. On a type with
+    as unit and the inverse equivalence as inverse, and right
+    translation [s ↦ s ∘ t] is an equivalence. On a type with
     decidable paths the transposition [(a b)] exchanges [a] and [b] and
     fixes every other point; it is an involution, [(a b) = (b a)],
     [(a a)] is the identity, and for distinct [a], [b], [c]
@@ -59,12 +60,27 @@ Section Permutations.
 
   Example perm_inv_apply (f : perm) (x : X) : perm_inv f (f x) = x := eissect f x.
 
+  (** Right translation [s ↦ s ∘ t] by a permutation [t] is an
+      equivalence, with inverse right translation by [t⁻¹]. *)
+  Definition equiv_perm_op_r (t : perm) : perm <~> perm.
+  Proof.
+    snapply equiv_adjointify.
+    - exact (fun s => perm_op s t).
+    - exact (fun s => perm_op s (perm_inv t)).
+    - intro s. apply path_perm. intro x. exact (ap s (eissect t x)).
+    - intro s. apply path_perm. intro x. exact (ap s (eisretr t x)).
+  Defined. (* data: its value is computed with *)
+
+  Example equiv_perm_op_r_apply (t s : perm) (x : X) : equiv_perm_op_r t s x = s (t x)
+    := idpath.
+
 End Permutations.
 
 Arguments perm_op {X} f g.
 Arguments perm_id {X}.
 Arguments perm_inv {X} f.
 Arguments path_perm {_ X f g} h.
+Arguments equiv_perm_op_r {_ X} t.
 
 (** * 2. Transpositions *)
 

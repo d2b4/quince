@@ -55,14 +55,6 @@ Section Determinant.
   Definition det {n : nat} (A : matrix (R := R) n n) : R
     := fsum (fun s : Fin n <~> Fin n => leibniz_term A s).
 
-  (** Right multiplication by a permutation [t] with [t ∘ t = 1] is an involution. *)
-  Definition equiv_perm_op_r {n : nat} (t : perm (Fin n)) (h : forall x, t (t x) = x)
-    : perm (Fin n) <~> perm (Fin n).
-  Proof.
-    refine (equiv_involution (fun s => perm_op s t) _).
-    intro s. apply path_perm. intro x. exact (ap s (h x)).
-  Defined. (* data: its value is computed with *)
-
   (** * 2. The identity *)
 
   Theorem det_identity (n : nat) : det (identity_matrix (R := R) n) = 1.
@@ -151,7 +143,7 @@ Section Determinant.
 
     Theorem det_swap_rows (A : matrix (R := R) n n) : det (fun i => A (t i)) = - det A.
     Proof.
-      unfold det. refine (_ @ ap neg (fsum_equiv (equiv_perm_op_r t (swap_invol a b)) _)).
+      unfold det. refine (_ @ ap neg (fsum_equiv (equiv_perm_op_r t) _)).
       refine (_ @ fsum_neg _). apply fsum_ext. intro s. unfold leibniz_term.
       change (sign_ring s * prod_fin n (fun i => A (t i) (s i))
               = - (sign_ring (perm_op s t) * prod_fin n (fun i => A i (s (t i))))).
@@ -190,7 +182,7 @@ Section Determinant.
       pose (even := fun s : perm (Fin n) => if sign s then 0 else leibniz_term A s).
       refine (fsum_ext _ (fun s => odd s + even s) _ @ fsum_plus _ _ @ _).
       { intro s. unfold odd, even. destruct (sign s); cring_paths. }
-      rewrite <- (fsum_equiv (equiv_perm_op_r t (swap_invol a b)) odd).
+      rewrite <- (fsum_equiv (equiv_perm_op_r t) odd).
       refine ((fsum_plus _ _)^ @ fsum_ext _ (fun _ => 0) _ @ fsum_zero). intro s.
       change (odd (perm_op s t) + even s = 0). unfold odd, even.
       rewrite sign_swap_r, leibniz_term_swap_r.

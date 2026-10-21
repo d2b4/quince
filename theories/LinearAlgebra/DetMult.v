@@ -42,23 +42,11 @@ Section DetMult.
 
   (** * 1. Permuting rows *)
 
-  Definition equiv_perm_mult_r {n : nat} (t : perm (Fin n)) : perm (Fin n) <~> perm (Fin n).
-  Proof.
-    snapply equiv_adjointify.
-    - exact (fun s => perm_op s t).
-    - exact (fun s => perm_op s (perm_inv t)).
-    - intro s. apply path_perm. intro x. exact (ap s (eissect t x)).
-    - intro s. apply path_perm. intro x. exact (ap s (eisretr t x)).
-  Defined. (* data: its value is computed with *)
-
-  Example equiv_perm_mult_r_apply {n : nat} (t s : perm (Fin n)) (x : Fin n)
-    : equiv_perm_mult_r t s x = s (t x) := idpath.
-
   Theorem det_permute_rows {n : nat} (A : matrix (R := R) n n) (t : perm (Fin n))
     : det (fun i => A (t i)) = sign_ring t * det A.
   Proof.
     unfold det. refine (_ @ (fsum_mult_l _ _)^).
-    refine ((fsum_equiv (equiv_perm_mult_r t) _)^ @ _).
+    refine ((fsum_equiv (equiv_perm_op_r t) _)^ @ _).
     apply fsum_ext. intro s. unfold leibniz_term.
     change (sign_ring (perm_op s t) * prod_fin n (fun i => A (t i) (s (t i)))
             = sign_ring t * (sign_ring s * prod_fin n (fun i => A i (s i)))).
