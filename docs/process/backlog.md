@@ -269,3 +269,8 @@ maintain status columns.
   did not use `c * (l - e / 2 / c) < c * I` with `c * (e / 2 / c) =
   e / 2` beside it; rewrite the product to `c * l - e / 2` by
   `field_paths` first.
+- 2026-10-21: inside a term built with the path concatenation `@`
+  (as in `refine (_ @ ap (fun y => Rpower x (s - 1) * y) _)`), `1` was
+  read as `idpath` and `s - 1` failed to typecheck ("- 1%path"). State
+  the real equation with `assert` and `rewrite` it, as
+  `ImproperPower.Rpower_pred` does.

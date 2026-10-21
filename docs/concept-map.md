@@ -33,7 +33,7 @@ Sources cell does not explain how a proof goes; the file header does.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21, when the Gamma function row was split and its part (a) landed. Revise
+Last revised 2026-10-21, when improper integrals at a finite end (Integration (e2)) landed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -124,6 +124,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Integration (c): linearity, monotonicity, bounds by the minimum and maximum, additivity over adjacent intervals | present | Quince `Analysis/DarbouxAlgebra`, `DarbouxPlus`, `IntegralLinear`, `IntegralAdditive`; original, Rocq Stdlib `RiemannInt` for the statement list only |
 | Integration (d): the fundamental theorem of calculus in both forms: `fun x => integral a x f` has derivative `f x` for continuous `f`, and the integral of `f'` over [a, b] is `f b - f a` | present | Quince `Analysis/IntegralDerivative`, `Primitive`, `FTC` (the last two under `ExcludedMiddle`); original, Rocq Stdlib `RiemannInt` for the statement list only |
 | Integration (e): improper integrals over [a, ∞) and over the whole line as limits of integrals over [a, b]; comparison; the integral of `exp (- λ x)` over [0, ∞) | present | Quince `Analysis/Improper`, `ImproperComparison`, `ImproperLine`, `ImproperExp` (comparison and the exponential under `ExcludedMiddle`); original; Rocq Stdlib has no improper integral |
+| Integration (e2): improper integrals at a finite end, over `(a, b]` as the limit of integrals over `[c, b]` as `c → a⁺`; uniqueness, sums, comparison; `∫₀¹ tˢ⁻¹ dt = 1 / s` for `s > 0` | present | Quince `Analysis/ImproperLeft`, `ImproperPower` (comparison and integrals under `ExcludedMiddle`); original, mirroring Integration (e); a foundation gap 2026-10-21 |
 | The intermediate value theorem; a continuous strictly monotone function on an interval has a continuous inverse | present | Quince `Analysis/IntermediateValue`, `MonotoneInverse`; original, without `ExcludedMiddle` (completeness gives the point, the order is decidable); Rocq Stdlib `Rsqrt_def`, `Ranalysis5` for the statement list only |
 | Integration (f): integration by parts and substitution, for continuous integrands and continuously differentiable maps on [a, b] | present | Quince `Analysis/IntegrationRules` (under `ExcludedMiddle`); original, Rocq Stdlib `RiemannInt`, `NewtonInt` for the statement list only |
 | Higher derivatives and Taylor's theorem with the Lagrange remainder | present | Quince `Analysis/TaylorPoly`, `Taylor` (under `ExcludedMiddle`); original; Spivak, *Calculus*, the chapter on Taylor polynomials, for the statement list |
@@ -141,7 +142,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Trigonometric functions (a): `sin` and `cos` as power series; their derivatives; `sin² + cos² = 1`, parity and the addition formulas | present | Quince `Analysis/TrigSeries`, `TrigDerivative`, `TrigIdentities` (derivatives and identities under `ExcludedMiddle`); original, textbook statements; split 2026-10-21 |
 | Trigonometric functions (b): the least positive zero of `cos` is the map's `π / 2`; `tan` and `arctan`, and `arctan` as the integral of `1 / (1 + x²)` | present | Quince `Analysis/Reciprocal` (quotient rule, no `ExcludedMiddle`), `CosZero`, `Tan`, `Arctan` (under `ExcludedMiddle`); original, textbook statements; split 2026-10-21 |
 | The Gamma function (a): at the integers, `∫₀^∞ tⁿ e⁻ᵗ dt = n!`, by parts | present | Quince `Analysis/GammaNat`, under `ExcludedMiddle`; original, Flajolet and Sedgewick, appendix B.3, p. 744; split 2026-10-21 |
-| The Gamma function (b): `Γ s` for real `s > 0`, improper at both ends; `Γ (s + 1) = s Γ s`, agreeing with (a); `Γ (1 / 2) = √π` | absent | Original, following Flajolet and Sedgewick, appendix B.3; needs (a), an improper integral at a finite end, and the Gaussian row |
+| The Gamma function (b): `Γ s` for real `s > 0`, improper at both ends; `Γ (s + 1) = s Γ s`, agreeing with (a); `Γ (1 / 2) = √π` | absent | Original, following Flajolet and Sedgewick, appendix B.3; needs (a), Integration (e2) and the Gaussian row |
 | The Gamma function (c): the Bohr–Mollerup theorem, `log Γ` convex and `Γ` the only such extension of the factorial | absent | Original; needs (b) |
 | The Gamma function (d): the Beta function, `B (x, y) = Γ x Γ y / Γ (x + y)` | absent | Original; needs (b) and section 13's integration on `R`ⁿ (a) |
 | The Gamma function (e): Stirling's formula by Laplace's method | absent | Original, following Flajolet and Sedgewick, appendix B.3; Eberl's AFP entry `Stirling_Formula` (2016) for shapes; needs (b) and the parametric row |
@@ -578,7 +579,10 @@ are under [literature/](literature/README.md).
 
 ## Open foundation gaps, taken after defects and before new nodes
 
-None is open. Closed on 2026-10-18: linarith's layer (open since
+None is open. Closed on 2026-10-21: improper integrals at a finite end
+(section 5's Integration (e2), found and closed the same day), which
+the Gamma function's rows (b) to (e) needed, its integrand `tˢ⁻¹ e⁻ᵗ`
+being unbounded at `0` for `s < 1`. Closed on 2026-10-18: linarith's layer (open since
 2026-10-17). `Analysis/` and the layers that may import it may import
 `Numbers/Linarith` alone; the tactic reads the inverse of an atom-free
 term as a constant, so `x / 2` is half of `x`; nineteen hand-written

@@ -109,6 +109,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/Tan.v` | original over `Analysis/CosZero`, `Reciprocal`, `IntegrationRules` and `Pi`, under `ExcludedMiddle` [51] |
 | `theories/Analysis/Arctan.v` | original over `Analysis/Tan`, under `ExcludedMiddle` [51] |
 | `theories/Analysis/GammaNat.v` | original over `Analysis/ImproperExp`, `ExpPolyDecay` and `IntegrationRules`, under `ExcludedMiddle` [52] |
+| `theories/Analysis/ImproperLeft.v` | original over `Analysis/Improper` and `ImproperComparison`, the comparison under `ExcludedMiddle` [53] |
+| `theories/Analysis/ImproperPower.v` | original over `Analysis/ImproperLeft`, `Rpower` and `FTC`, the integrals under `ExcludedMiddle` [53] |
 
 Notes:
 
@@ -164,3 +166,4 @@ Notes:
 50. (`sin` and `cos` as power series with signs `(c, s)` defined together, `(c_{k+1}, s_{k+1}) = (- s_k, c_k)`; their derivatives termwise; `sin² + cos² = 1`, parity and the addition formulas from one lemma, `f' = h` and `h' = - f` giving `f² + h²` constant; textbook statements; 2026-10-21; nothing copied)
 51. (limits and derivatives of `1 / g` and `f / g` up to agreement near the point; `sin x ≤ x`, `1 - x² / 2 ≤ cos x`, `x - x³ / 6 ≤ sin x`, `cos x ≤ 1 - x² / 2 + x⁴ / 24` by comparing derivatives, so `cos 2 < 0` and the first zero of `cos` in `(0, 2)`; `π = 2 z` by substituting `x = tan t` in `Pi`'s `∫₀¹ dx / (1 + x²)`; `arctan` from the zero of `sin t - y cos t` on `[- π / 2, π / 2]`, a primitive of `1 / (1 + x²)` by the same substitution; textbook statements; 2026-10-21; nothing copied)
 52. (the integrand `tⁿ e⁻ᵗ`, continuous; `∫₀ᵇ tⁿ⁺¹ e⁻ᵗ = - bⁿ⁺¹ e⁻ᵇ + (n + 1) ∫₀ᵇ tⁿ e⁻ᵗ` by parts; `Γ (n + 2) = (n + 1) Γ (n + 1)` at infinity by `poly_exp_decay`; `∫₀^∞ tⁿ e⁻ᵗ = n!`; Flajolet and Sedgewick, *Analytic Combinatorics* (2009; the book site's PDF dated 2008/10/3), appendix B.3, p. 744, equations (10) and (11), read 2026-10-21; nothing copied)
+53. (improper integrals over `(a, b]` as limits of integrals over `[c, b]` as `c → a⁺`, mirroring `Improper` and `ImproperComparison`: uniqueness for `a < b`, sums, multiples, and comparison of non-negative functions by the least upper bound of their integrals; the derivative `s tˢ⁻¹` of `Rpower t s` for `t > 0`, `∫_c^b tˢ⁻¹ = (bˢ - cˢ) / s`, and `∫₀¹ tˢ⁻¹ = 1 / s` for `s > 0`; 2026-10-21; nothing copied)
