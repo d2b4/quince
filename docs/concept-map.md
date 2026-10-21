@@ -33,7 +33,7 @@ Sources cell does not explain how a proof goes; the file header does.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21, when S13-5 was fixed. Revise
+Last revised 2026-10-21, when S13-6 was fixed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -592,15 +592,4 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-Found by the second section 13 review (2026-10-21).
-
-- **S13-6. Five proofs are far over the fifteen-tactic guideline.**
-  `Measure/LebesgueOuter`'s `lebesgue_outer_sigma_subadditive` (49
-  lines), `LebesgueHalfLine`'s `caratheodory_half_line` (47),
-  `Integral`'s `lintegral_sup_seq` (45), `IntervalLength`'s
-  `finite_cover_length` (43) and `IntegralAdditive`'s
-  `measurable_inf_e` (35), each sixty or more tactics. The first review
-  of section 13 judged the longest the subject's main arguments; the
-  standard in docs/standards/proofs.md asks for helper lemmas whatever
-  the subject, as S12-6 did for section 12. Fix: split each into helper
-  lemmas named for their steps, keeping the statements.
+None is open.

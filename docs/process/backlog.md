@@ -311,3 +311,11 @@ maintain status columns.
   to `1` (`is_improper_from f a l` to `f a' (l - ∫_a^a' f)`) and a
   bounded integrable function's integral as an improper one at the left
   end are not in the library yet.
+- 2026-10-21: one more `linarith` pitfall, met fixing `S13-6` in
+  `Measure/Integral`: an equality hypothesis with a product of two
+  non-constant terms, such as `(1 - / INR (S m)) * v = v - / INR (S m) * v`,
+  left in context makes it fail with "No matching clauses for match",
+  although it ignores equalities otherwise; clear it first. In the same
+  batch `rocq_start` by theorem and by position returned no goals in
+  `Measure/Integral` (a section-local definition, `frac`, reported as
+  not found), so its proofs were developed by building the file.

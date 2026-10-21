@@ -154,6 +154,42 @@ Section Integral.
     - rewrite (indicator_out A x na). exact (_; idpath).
   Qed.
 
+  Lemma frac_mul_not_ge (m : nat) (v : R) (vp : 0 < v) (vv : v ≤ (frac m).1 * v) : Empty.
+  Proof.
+    rewrite frac_eq in vv. pose proof (Rmult_lt_0_compat _ _ (Rinv_pos _ (INR_S_pos m)) vp) as pwv.
+    assert (d : (1 - / INR (S m)) * v = v - / INR (S m) * v) by ring_paths.
+    rewrite d in vv. clear d. generalize dependent (/ INR m.+1 * v). intros p vv pwv. linarith.
+  Qed.
+
+  (** A simple function below the supremum of a sequence, scaled by
+      [frac m], lies below some term of the sequence. *)
+  Lemma frac_eventually_below (u : nat -> X -> ennreal) (l : srep X) (m : nat) (x : X)
+    (hl : srep_value l x ≤ sup_seq (fun n => u n x))
+    : merely {n : nat & srep_value (srep_scale (frac m) l) x ≤ u n x}.
+  Proof.
+    destruct (LEM (merely {n : nat & srep_value (srep_scale (frac m) l) x ≤ u n x}) _)
+      as [y | ny]; [exact y | apply Empty_rec].
+    destruct (srep_value_fin l x) as [v ev].
+    assert (all : forall n, u n x ≤ srep_value (srep_scale (frac m) l) x).
+    { intros n. exact (ennreal_not_le _ _ (fun e => ny (tr (n; e)))). }
+    pose proof (transitivity hl (sup_seq_le _ _ all)) as vv.
+    rewrite srep_value_scale, ev in vv. change (v.1 ≤ (frac m).1 * v.1) in vv.
+    destruct (Rle_lt_dec v.1 0) as [v0 | vp]; [| exact (frac_mul_not_ge m _ vp vv)].
+    apply ny. refine (tr (0%nat; _)). rewrite srep_value_scale, ev.
+    refine (transitivity _ (zero_le (u 0%nat x))). change ((frac m).1 * v.1 ≤ 0).
+    rewrite (Rle_antisym _ _ v0 v.2).
+    assert (z : (frac m).1 * 0 = 0) by ring_paths. rewrite z. exact (Rle_refl 0).
+  Qed.
+
+  Lemma srep_value_restrict_le (l : srep X) (f : X -> ennreal) (E : X -> HProp)
+    (hE : forall x, E x -> srep_value l x ≤ f x) (x : X)
+    : srep_value (srep_restrict E l) x ≤ f x.
+  Proof.
+    destruct (LEM (E x) _) as [e | ne].
+    - rewrite (srep_value_restrict_in _ _ x e). exact (hE x e).
+    - rewrite (srep_value_restrict_out _ _ x ne). exact (zero_le _).
+  Qed.
+
   Theorem lintegral_sup_seq (u : nat -> X -> ennreal) (hu : forall n, IsMeasurableMap (u n))
     (inc : forall n x, u n x ≤ u (S n) x)
     : lintegral (fun x => sup_seq (fun n => u n x)) = sup_seq (fun n => lintegral (u n)).
@@ -162,43 +198,18 @@ Section Integral.
     2:{ apply sup_seq_le. intros n. apply lintegral_mono. intros x.
         exact (le_sup_seq (fun n => u n x) n). }
     apply lintegral_le. intros l ml hl. apply le_of_frac. intros m.
-    pose (a := frac m).
-    pose (la := srep_scale a l).
-    pose proof (measurable_srep_value la (srep_measurable_scale a l ml)).
+    pose (la := srep_scale (frac m) l). pose proof (srep_measurable_scale (frac m) l ml) as mla.
+    pose proof (measurable_srep_value la mla).
     pose (E := fun n x => Build_HProp (srep_value la x ≤ u n x)).
     assert (mE : forall n, is_measurable (E n)).
     { intros n. pose proof (hu n). exact (measurable_le_fun (srep_value la) (u n)). }
-    assert (incE : forall n, subset (E n) (E (S n))).
-    { intros n x e. exact (transitivity e (inc n x)). }
-    assert (cov : forall x, merely {n : nat & E n x}).
-    { intros x. destruct (LEM (merely {n : nat & E n x}) _) as [y | ny]; [exact y |].
-      apply Empty_rec. destruct (srep_value_fin l x) as [v ev].
-      assert (all : forall n, u n x ≤ srep_value la x).
-      { intros n. exact (ennreal_not_le _ _ (fun e => ny (tr (n; e)))). }
-      pose proof (transitivity (hl x) (sup_seq_le _ _ all)) as vv.
-      unfold la in vv. rewrite srep_value_scale, ev in vv.
-      change (v.1 ≤ a.1 * v.1) in vv.
-      destruct (Rle_lt_dec v.1 0) as [v0 | vp].
-      - apply ny. refine (tr (0%nat; _)). change (srep_value la x ≤ u 0%nat x).
-        unfold la. rewrite srep_value_scale, ev.
-        refine (transitivity _ (zero_le (u 0%nat x))). change (a.1 * v.1 ≤ 0).
-        rewrite (Rle_antisym _ _ v0 v.2).
-        assert (z : a.1 * 0 = 0) by ring_paths. rewrite z. exact (Rle_refl 0).
-      - unfold a in vv. rewrite frac_eq in vv.
-        pose proof (Rinv_pos _ (INR_S_pos m)) as pw.
-        pose proof (Rmult_lt_0_compat _ _ pw vp) as pwv.
-        assert (d : (1 - / INR (S m)) * v.1 = v.1 - / INR (S m) * v.1) by ring_paths.
-        rewrite d in vv. clear d pw ev all ny hl.
-        generalize dependent (/ INR m.+1 * v.1). intros p vv pwv. linarith. }
-    change (inl a * srep_integral mu l ≤ sup_seq (fun n => lintegral (u n))).
-    rewrite <- (srep_integral_scale mu a l).
-    rewrite <- (srep_integral_restrict_sup la (srep_measurable_scale a l ml) E mE incE cov).
+    change (inl (frac m) * srep_integral mu l ≤ sup_seq (fun n => lintegral (u n))).
+    rewrite <- (srep_integral_scale mu (frac m) l).
+    rewrite <- (srep_integral_restrict_sup la mla E mE (fun n x e => transitivity e (inc n x))
+                 (fun x => frac_eventually_below u l m x (hl x))).
     apply sup_seq_mono. intros n.
-    refine (le_lintegral _ _ (srep_measurable_restrict _ (mE n) _ (srep_measurable_scale a l ml))
-              _).
-    intros x. destruct (LEM (E n x) _) as [e | ne].
-    - rewrite (srep_value_restrict_in _ _ x e). exact e.
-    - rewrite (srep_value_restrict_out _ _ x ne). exact (zero_le _).
+    exact (le_lintegral _ _ (srep_measurable_restrict _ (mE n) _ mla)
+             (srep_value_restrict_le la (u n) (E n) (fun x e => e))).
   Qed.
 
 End Integral.

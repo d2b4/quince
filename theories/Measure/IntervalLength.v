@@ -17,7 +17,7 @@
     3. The length of a finite cover
 
     Layer: Measure.
-    Dependencies: Reals Axioms, Ring, Inequalities; Hierarchy
+    Dependencies: Numbers Linarith; Reals Axioms, Ring, Inequalities; Hierarchy
     Operations, Notations; HoTT Basics, Types, Truncations,
     Universes.TruncType, Spaces.Nat, Spaces.List.
 
@@ -27,6 +27,7 @@ From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Space
   Spaces.List.Core Spaces.List.Theory.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Inequalities.
+From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
@@ -114,47 +115,53 @@ Example covers_interval_nil (a b : R)
     = forall x, a ≤ x -> x ≤ b -> merely {p : R * R & (Empty * open_interval (fst p) (snd p) x)%type}
   := idpath.
 
+(** Dropping the interval [(c, d)] that holds [b] from a cover of
+    [[a, b]] leaves a cover of [[a, c]]. *)
+Lemma covers_interval_drop (l1 l2 : list (R * R)) (a b c d : R)
+  (cv : covers_interval (l1 ++ (c, d) :: l2) a b) (cb : c < b)
+  : covers_interval (l1 ++ l2) a c.
+Proof.
+  intros x ax xc. pose proof (cv x ax (Rle_trans _ _ _ xc (Rlt_le_incl _ _ cb))) as w.
+  strip_truncations. destruct w as [q [j ox]].
+  destruct (inlist_mid_cases l1 l2 _ q j) as [f | j'].
+  - destruct f. destruct (Rlt_not_le _ _ (fst ox) xc).
+  - exact (tr (q; (j', ox))).
+Qed.
+
+(** The two cases at the interval [(c, d)] holding [b]: if [a ≤ c],
+    the rest covers [[a, c]]; if [c < a], [(c, d)] alone is longer. *)
+Lemma cover_length_cases (l1 l2 : list (R * R)) (a b c d : R)
+  (h : forall p, InList p (l1 ++ l2) -> fst p ≤ snd p) (bd : b < d)
+  (rest : a ≤ c -> c - a ≤ length_sum (l1 ++ l2))
+  : b - a ≤ length_sum l1 + ((d - c) + length_sum l2).
+Proof.
+  rewrite length_sum_app in rest.
+  destruct (Rle_lt_dec a c) as [ac | ca]; [pose proof (rest ac); linarith |].
+  pose proof (length_sum_nonneg l1 (fun p j => h p (equiv_inlist_app l1 l2 p (inl j)))).
+  pose proof (length_sum_nonneg l2 (fun p j => h p (equiv_inlist_app l1 l2 p (inr j)))).
+  linarith.
+Qed.
+
+(** The theorem for lists of length at most [n], by induction on [n]. *)
+Lemma finite_cover_length_le (n : nat) (l : list (R * R)) (len : (length l <= n)%nat)
+  (h : forall p, InList p l -> fst p ≤ snd p) (a b : R) (cv : covers_interval l a b)
+  : b - a ≤ length_sum l.
+Proof.
+  revert l len h a b cv. induction n as [| n IH]; intros l len h a b cv.
+  all: destruct (Rle_lt_dec a b) as [ab | ba];
+    [| exact (Rle_trans _ _ _ (Rlt_le_incl _ _ (Rminus_neg _ _ ba)) (length_sum_nonneg l h))].
+  - pose proof (cv a (Rle_refl a) ab) as w. strip_truncations. destruct w as [p [i _]].
+    destruct l as [| q l']; [destruct i | destruct (not_lt_zero_r _ len)].
+  - pose proof (cv b ab (Rle_refl b)) as w. strip_truncations.
+    destruct w as [[c d] [i [cb bd]]]. cbn in cb, bd.
+    destruct (inlist_split _ l i) as [l1 [l2 e]]. destruct e^.
+    rewrite length_sum_app. rewrite length_mid in len.
+    pose (h' := fun p j => h p (inlist_mid_skip l1 l2 (c, d) p j)).
+    refine (cover_length_cases l1 l2 a b c d h' bd _).
+    intros _. exact (IH _ (leq_pred' len) h' a c (covers_interval_drop l1 l2 a b c d cv cb)).
+Qed.
+
 Theorem finite_cover_length (l : list (R * R)) (h : forall p, InList p l -> fst p ≤ snd p)
   (a b : R) (c : covers_interval l a b)
   : b - a ≤ length_sum l.
-Proof.
-  assert (main : forall (n : nat) (l : list (R * R)), (length l <= n)%nat
-                 -> (forall p, InList p l -> fst p ≤ snd p)
-                 -> forall a b, covers_interval l a b -> b - a ≤ length_sum l).
-  2: exact (main _ l (leq_refl _) h a b c).
-  clear l h a b c. intro n. induction n as [| n IH]; intros l len h a b c.
-  all: destruct (Rle_lt_dec a b) as [ab | ba];
-    [| exact (Rle_trans _ _ _ (Rlt_le_incl _ _ (Rminus_neg _ _ ba)) (length_sum_nonneg l h))].
-  - pose proof (c a (Rle_refl a) ab) as w. strip_truncations. destruct w as [p [i _]].
-    destruct l as [| q l'].
-    + destruct i.
-    + destruct (not_lt_zero_r _ len).
-  - pose proof (c b ab (Rle_refl b)) as w. strip_truncations.
-    destruct w as [[c' d'] [i [cb bd]]]. cbn in cb, bd.
-    destruct (inlist_split _ l i) as [l1 [l2 e]].
-    assert (h' : forall p, InList p (l1 ++ l2) -> fst p ≤ snd p).
-    { intros p j. apply h. rewrite e. exact (inlist_mid_skip l1 l2 _ p j). }
-    assert (s : length_sum l = length_sum l1 + ((d' - c') + length_sum l2)).
-    { rewrite e. exact (length_sum_app _ _). }
-    assert (s' : length_sum (l1 ++ l2) = length_sum l1 + length_sum l2) by exact (length_sum_app _ _).
-    rewrite s.
-    destruct (Rle_lt_dec a c') as [ac | ca].
-    + assert (len' : (length (l1 ++ l2) <= n)%nat).
-      { apply leq_pred'. rewrite <- (length_mid l1 l2 (c', d')). rewrite <- e. exact len. }
-      assert (c'' : covers_interval (l1 ++ l2) a c').
-      { intros x ax xc. pose proof (c x ax (Rle_trans _ _ _ xc (Rlt_le_incl _ _ cb))) as w.
-        strip_truncations. destruct w as [q [j ox]]. rewrite e in j.
-        destruct (inlist_mid_cases l1 l2 _ q j) as [f | j'].
-        - destruct f. destruct (Rlt_not_le _ _ (fst ox) xc).
-        - exact (tr (q; (j', ox))). }
-      pose proof (IH _ len' h' a c' c'') as r. rewrite s' in r.
-      refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rplus_le_compat _ _ _ _
-                (Rlt_le_incl _ _ (Rplus_lt_compat_r _ _ (- c') bd)) r))); ring_paths.
-    + assert (lt : b - a < d' - c') by exact (Rplus_lt_compat _ _ _ _ bd (Ropp_lt_contravar _ _ ca)).
-      assert (n1 : 0 ≤ length_sum l1) by exact (length_sum_nonneg l1 (fun p j => h' p
-        (equiv_inlist_app l1 l2 p (inl j)))).
-      assert (n2 : 0 ≤ length_sum l2) by exact (length_sum_nonneg l2 (fun p j => h' p
-        (equiv_inlist_app l1 l2 p (inr j)))).
-      refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rplus_le_compat _ _ _ _ n1
-                (Rplus_le_compat _ _ _ _ (Rlt_le_incl _ _ lt) n2)))); ring_paths.
-Qed.
+Proof. exact (finite_cover_length_le _ l (leq_refl _) h a b c). Qed.

@@ -103,7 +103,52 @@ Section Subadditive.
     - elim (fst (lebesgue_outer_infty A) ea (tr (T + 1; h 1 Rlt_0_1))).
   Qed.
 
+  Lemma term_le_sum_range (a : nat -> ennreal) (k : nat) : a k ≤ sum_range a (S k).
+  Proof. exact (transport (fun w => _ ≤ w) (ennreal_plus_comm _ _) (ennreal_le_plus_r _ _)). Qed.
+
+  (** Partial sums of outer measures below [T] make each outer measure
+      a finite [r k], with the partial sums of the [r k] below [T]. *)
+  Lemma outer_terms_finite (U : nat -> R -> HProp) (T : R) (hT : 0 ≤ T)
+    (h : forall n, sum_range (fun k => lebesgue_outer (U k)) n ≤ fin T hT)
+    : {r : nat -> R & {hr : forall k, 0 ≤ r k &
+        prod (forall k, is_outer_measure (U k) (r k)) (forall n, sum_range r n ≤ T)}}.
+  Proof.
+    pose (v := fun k => ennreal_finite _ T hT (transitivity (term_le_sum_range _ k) (h (S k)))).
+    refine ((fun k => (v k).1); ((fun k => (v k).2.1);
+              (fun k => snd (lebesgue_outer_iff (U k) _ _) (v k).2.2, fun n => _))).
+    pose proof (h n) as hn.
+    assert (e : (fun k => lebesgue_outer (U k)) = (fun k => of_real ((v k).1))).
+    { apply path_forall. intro k. exact ((v k).2.2 @ (of_real_fin _ _)^). }
+    rewrite e, (sum_range_of_real _ (fun k => (v k).2.1) n),
+      (of_real_fin _ (sum_range_nonneg _ n (fun i _ => (v i).2.1))) in hn.
+    exact hn.
+  Qed.
+
   (** * 3. Countable subadditivity *)
+
+  (** Covers [I k] of the [U k], listed along [diag_pair], cover the
+      union; their first [tri (S N)] lengths sum to rows of the [I k]. *)
+  Lemma diag_cover (U : nat -> R -> HProp) (I : nat -> nat -> R * R)
+    (cI : forall k, IsIntervalCover (U k) (I k))
+    : IsIntervalCover (sup U) (fun m => I (fst (diag_pair m)) (snd (diag_pair m))).
+  Proof.
+    refine (fun m => fst (cI (fst (diag_pair m))) (snd (diag_pair m)), _).
+    intros x w. strip_truncations. destruct w as [k u].
+    pose proof (snd (cI k) x u) as c. strip_truncations. destruct c as [j oj].
+    refine (tr ((k + tri (k + j))%nat; _)). rewrite (diag_pair_surjective k j). exact oj.
+  Qed.
+
+  Lemma diag_cover_length (I : nat -> nat -> R * R) (le : forall k n, fst (I k n) ≤ snd (I k n))
+    (b : nat -> R) (row : forall k n, sum_range (interval_length (I k)) n ≤ b k) (N : nat)
+    : sum_f_R0 (interval_length (fun m => I (fst (diag_pair m)) (snd (diag_pair m)))) N
+      ≤ sum_range b (S N).
+  Proof.
+    refine (Rle_trans _ _ _ (sum_range_le_length _ (fun m => sub_nonneg_of_le _ _ (le _ _))
+                               (S N) (tri (S N)) (leq_add_r (S N) (tri N))) _).
+    refine (transport (fun w => w ≤ _)
+              (fold_range_diag (fun k j => interval_length (I k) j) (S N))^ _).
+    exact (sum_range_le _ _ (S N) (fun k _ => row k _)).
+  Qed.
 
   Context `{HasTrChoice 0 nat}.
 
@@ -112,50 +157,20 @@ Section Subadditive.
     : lebesgue_outer (sup U) ≤ t.
   Proof.
     destruct t as [[T hT] | []]; [| apply le_infty].
-    assert (term : forall k, lebesgue_outer (U k) ≤ fin T hT).
-    { intro k. refine (transitivity _ (h (S k))).
-      exact (transport (fun w => _ ≤ w) (ennreal_plus_comm _ _) (ennreal_le_plus_r _ _)). }
-    pose (v := fun k => ennreal_finite _ T hT (term k)).
-    pose (r := fun k => (v k).1).
-    pose (hr := fun k => (v k).2.1).
-    assert (om : forall k, is_outer_measure (U k) (r k)).
-    { intro k. exact (snd (lebesgue_outer_iff (U k) (r k) (hr k)) (v k).2.2). }
-    assert (sr : forall n, sum_range r n ≤ T).
-    { intro n. pose proof (h n) as hn.
-      assert (e : (fun k => lebesgue_outer (U k)) = (fun k => of_real (r k))).
-      { apply path_forall. intro k. exact ((v k).2.2 @ (of_real_fin (r k) (hr k))^). }
-      rewrite e, (sum_range_of_real r hr n),
-        (of_real_fin _ (sum_range_nonneg r n (fun i _ => hr i))) in hn.
-      exact hn. }
+    destruct (outer_terms_finite U T hT h) as [r [hr [om sr]]].
     apply lebesgue_outer_le_fin. intros eps pe.
     pose (B := fun k => {I : nat -> R * R & prod (IsIntervalCover (U k) I)
                   (forall N, sum_f_R0 (interval_length I) N ≤ r k + halves eps k)}).
     assert (hB : forall k, IsHSet (B k)) by (intro k; exact _).
     refine (Trunc_rec (fun C : forall k, B k => _)
               (hasochoice B hB (fun k => snd (om k) _ (halves_pos eps pe k)))).
-    pose (J := fun m => (C (fst (diag_pair m))).1 (snd (diag_pair m))).
-    assert (ok : forall m, fst (J m) ≤ snd (J m)).
-    { intro m. exact (fst (fst (C (fst (diag_pair m))).2) (snd (diag_pair m))). }
     assert (row : forall k n, sum_range (interval_length (C k).1) n ≤ r k + halves eps k).
-    { intros k [| n].
-      - exact (Rplus_le_0_compat _ _ (hr k) (Rlt_le_incl _ _ (halves_pos eps pe k))).
-      - exact (snd (C k).2 n). }
-    refine (tr (J; ((ok, _), _))).
-    - intros x w. strip_truncations. destruct w as [k u].
-      pose proof (snd (fst (C k).2) x u) as c. strip_truncations. destruct c as [j oj].
-      refine (tr ((k + tri (k + j))%nat; _)). unfold J. rewrite (diag_pair_surjective k j).
-      exact oj.
-    - intro N.
-      assert (lenJ : forall m, 0 ≤ interval_length J m).
-      { intro m. exact (sub_nonneg_of_le _ _ (ok m)). }
-      refine (Rle_trans _ _ _ (sum_range_le_length _ lenJ (S N) (tri (S N))
-                                 (leq_add_r (S N) (tri N))) _).
-      refine (transport (fun w => w ≤ _)
-                (fold_range_diag (fun k j => interval_length (C k).1 j) (S N))^ _).
-      refine (Rle_trans _ (sum_range (fun k => r k + halves eps k) (S N)) _
-                (sum_range_le _ _ (S N) (fun k _ => row k _)) _).
-      refine (transport (fun w => w ≤ _) (fold_range_op r (halves eps) (S N))^ _).
-      exact (Rplus_le_compat _ _ _ _ (sr (S N)) (sum_halves_le eps pe (S N))).
+    { intros k [| n]; [| exact (snd (C k).2 n)].
+      exact (Rplus_le_0_compat _ _ (hr k) (Rlt_le_incl _ _ (halves_pos eps pe k))). }
+    refine (tr (_; (diag_cover U (fun k => (C k).1) (fun k => fst (C k).2), fun N => _))).
+    refine (Rle_trans _ _ _ (diag_cover_length _ (fun k => fst (fst (C k).2)) _ row N) _).
+    refine (transport (fun w => w ≤ _) (fold_range_op r (halves eps) (S N))^ _).
+    exact (Rplus_le_compat _ _ _ _ (sr (S N)) (sum_halves_le eps pe (S N))).
   Qed.
 
   (** * 4. An outer measure *)

@@ -136,6 +136,50 @@ Section HalfLine.
 
   Example half_line_gt_at (t x : R) : half_line_gt t x = Build_HProp (t < x) := idpath.
 
+  (** A cover of [A] cut at [t]: the parts above [t] cover the part of
+      [A] above [t]; the parts below, with an interval of length [eps]
+      around [t], cover the rest. *)
+  Lemma outer_above_le (A : R -> HProp) (t : R) (I : nat -> R * R) (cI : IsIntervalCover A I)
+    : lebesgue_outer (A ⊓ half_line_gt t)
+      ≤ esum (fun n => of_real (interval_length (cut_above t I) n)).
+  Proof.
+    apply (lebesgue_outer_le_esum _ (cut_above t I) (fun n => Rmax_le_compat_r _ _ t (fst cI n))).
+    intros x [ax tx]. pose proof (snd cI x ax) as c. strip_truncations. destruct c as [n [l r]].
+    exact (tr (n; (Rmax_lub_lt _ _ _ l tx, Rlt_le_trans _ _ _ r (Rmax_l _ _)))).
+  Qed.
+
+  Lemma outer_below_le (A : R -> HProp) (t eps : R) (pe : 0 < eps) (I : nat -> R * R)
+    (cI : IsIntervalCover A I)
+    : lebesgue_outer (A ⊓ complement (half_line_gt t))
+      ≤ of_real eps + esum (fun n => of_real (interval_length (cut_below t I) n)).
+  Proof.
+    refine (transitivity (outer_le_join lebesgue_outer _ (open_interval (t - eps / 2) (t + eps / 2))
+                            (sup (fun n => open_interval (fst (cut_below t I n))
+                                                         (snd (cut_below t I n)))) _) _).
+    - intros x [ax nt]. destruct (Rle_lt_dec t x) as [p | p].
+      + destruct (Rle_lt_dec x t) as [q | q]; [| destruct (nt q)].
+        destruct (Rle_antisym _ _ p q). pose proof (Rhalf_pos _ pe).
+        refine (tr (inl (_, _))); linarith.
+      + pose proof (snd cI x ax) as c. strip_truncations. destruct c as [n [l r]].
+        exact (tr (inr (tr (n; (Rle_lt_trans _ _ _ (Rmin_l _ _) l, Rmin_glb_lt _ _ _ r p))))).
+    - refine (ennreal_plus_le_compat _ _ _ _ _ _).
+      + refine (transitivity (lebesgue_outer_interval _ _ _) (of_real_le _ _ _)).
+        * pose proof (Rhalf_pos _ pe). linarith.
+        * refine (Rle_rewrite_r _ (Rle_refl _)). refine (_ @ Rhalf_sum eps). ring_paths.
+      + exact (transitivity (lebesgue_outer_mono _ _ (fun x w => w))
+                 (lebesgue_outer_le_esum _ (cut_below t I) (fun n => Rmin_le_compat_r _ _ t (fst cI n))
+                    (fun x w => w))).
+  Qed.
+
+  Lemma esum_lengths_le (I : nat -> R * R) (le : forall n, fst (I n) ≤ snd (I n)) (c : R)
+    (bs : forall N, sum_f_R0 (interval_length I) N ≤ c)
+    : esum (fun n => of_real (interval_length I n)) ≤ of_real c.
+  Proof.
+    apply esum_le. intros [| n]; [exact (zero_le _) |].
+    rewrite (sum_range_of_real _ (fun k => sub_nonneg_of_le _ _ (le k))).
+    exact (of_real_le _ _ (bs n)).
+  Qed.
+
   Theorem caratheodory_half_line (t : R) : caratheodory lebesgue_outer (half_line_gt t).
   Proof.
     apply (caratheodory_of_ge lebesgue_outer). intro A.
@@ -143,45 +187,15 @@ Section HalfLine.
     clearbody a. rewrite ea. destruct a as [[a ha] | []]; [| apply le_infty].
     pose proof (snd (lebesgue_outer_iff A a ha) ea) as om.
     apply ennreal_le_of_le_plus. intros eps pe.
-    pose proof (snd om eps pe) as b. strip_truncations. destruct b as [I [[le cv] bs]].
-    pose proof (Rhalf_pos _ pe) as pe2.
-    assert (leB : forall n, fst (cut_below t I n) ≤ snd (cut_below t I n))
-      by (intro n; exact (Rmin_le_compat_r _ _ t (le n))).
-    assert (leA : forall n, fst (cut_above t I n) ≤ snd (cut_above t I n))
-      by (intro n; exact (Rmax_le_compat_r _ _ t (le n))).
-    assert (bA : lebesgue_outer (A ⊓ half_line_gt t)
-                 ≤ esum (fun n => of_real (interval_length (cut_above t I) n))).
-    { apply (lebesgue_outer_le_esum _ _ leA). intros x [ax tx].
-      pose proof (cv x ax) as c. strip_truncations. destruct c as [n [l r]].
-      exact (tr (n; (Rmax_lub_lt _ _ _ l tx, Rlt_le_trans _ _ _ r (Rmax_l _ _)))). }
-    assert (bB : lebesgue_outer (A ⊓ complement (half_line_gt t))
-                 ≤ of_real eps + esum (fun n => of_real (interval_length (cut_below t I) n))).
-    { refine (transitivity (outer_le_join lebesgue_outer _ (open_interval (t - eps / 2) (t + eps / 2))
-                              (sup (fun n => open_interval (fst (cut_below t I n))
-                                                           (snd (cut_below t I n)))) _) _).
-      - intros x [ax nt]. destruct (Rle_lt_dec t x) as [p | p].
-        + destruct (Rle_lt_dec x t) as [q | q]; [| destruct (nt q)].
-          destruct (Rle_antisym _ _ p q). refine (tr (inl (_, _))); linarith.
-        + pose proof (cv x ax) as c. strip_truncations. destruct c as [n [l r]].
-          exact (tr (inr (tr (n; (Rle_lt_trans _ _ _ (Rmin_l _ _) l, Rmin_glb_lt _ _ _ r p))))).
-      - refine (ennreal_plus_le_compat _ _ _ _ _ _).
-        + refine (transitivity (lebesgue_outer_interval _ _ _) (of_real_le _ _ _)).
-          * linarith.
-          * refine (Rle_rewrite_r _ (Rle_refl _)). refine (_ @ Rhalf_sum eps). ring_paths.
-        + exact (transitivity (lebesgue_outer_mono _ _ (fun x w => w))
-                   (lebesgue_outer_le_esum _ _ leB (fun x w => w))). }
-    assert (bI : esum (fun n => of_real (interval_length I n)) ≤ of_real (a + eps)).
-    { apply esum_le. intros [| n].
-      - exact (zero_le _).
-      - assert (nn : forall k, 0 ≤ interval_length I k) by (intro k; exact (sub_nonneg_of_le _ _ (le k))).
-        rewrite (sum_range_of_real _ nn). exact (of_real_le _ _ (bs n)). }
-    refine (transitivity (ennreal_plus_le_compat _ _ _ _ bA bB) _).
+    pose proof (snd om eps pe) as b. strip_truncations. destruct b as [I [cI bs]].
+    refine (transitivity (ennreal_plus_le_compat _ _ _ _ (outer_above_le A t I cI)
+                            (outer_below_le A t eps pe I cI)) _).
     rewrite ennreal_plus_comm, <- ennreal_plus_assoc, <- esum_plus.
-    rewrite (path_forall _ _ (cut_lengths t I le)).
-    assert (h2 : 0 ≤ eps) by exact (Rlt_le_incl _ _ pe).
-    pose proof (Rplus_le_0_compat _ _ ha h2) as h3.
-    refine (transitivity (ennreal_plus_le_compat _ _ _ _ (reflexivity _) bI) _).
-    rewrite <- (of_real_plus _ _ h2 h3). apply of_real_le.
+    rewrite (path_forall _ _ (cut_lengths t I (fst cI))).
+    refine (transitivity (ennreal_plus_le_compat _ _ _ _ (reflexivity _)
+                            (esum_lengths_le I (fst cI) _ bs)) _).
+    pose proof (Rlt_le_incl _ _ pe) as h2.
+    rewrite <- (of_real_plus _ _ h2 (Rplus_le_0_compat _ _ ha h2)). apply of_real_le.
     refine (Rle_rewrite_r _ (Rle_refl _)). ring_paths.
   Qed.
 

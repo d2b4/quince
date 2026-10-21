@@ -98,41 +98,49 @@ Section Additive.
 
   (** * 2. Infima of measurable functions *)
 
+  (** [inf_e s ≤ t], for [t] finite, holds exactly when some [s k] lies
+      below each [t + 1 / (m + 1)]. *)
+  Lemma inv_succ_nonneg (t : nonneg_real) (m : nat) : 0 ≤ t.1 + / INR (S m).
+  Proof. pose proof (Rinv_pos _ (INR_S_pos m)). pose proof (t.2 : 0 ≤ t.1). linarith. Qed.
+
+  Lemma inf_e_le_of_below (s : nat -> ennreal) (t : nonneg_real)
+    (a : forall m, merely {k : nat & ~ (of_real (t.1 + / INR (S m)) ≤ s k)})
+    : inf_e s ≤ inl t.
+  Proof.
+    assert (hb : forall m, inf_e s ≤ fin (t.1 + / INR (S m)) (inv_succ_nonneg t m)).
+    { intros m. pose proof (a m) as am. strip_truncations. destruct am as [k nk].
+      rewrite <- of_real_fin. exact (transitivity (inf_e_le _ k) (ennreal_not_le _ _ nk)). }
+    clear a. destruct (inf_e s) as [z | []]; [| exact (Empty_rec (hb 0%nat))].
+    change (z.1 ≤ t.1). destruct (Rle_lt_dec z.1 t.1) as [l | l]; [exact l |].
+    assert (pz : 0 < z.1 - t.1) by linarith.
+    pose proof (archimedes_inv _ pz) as an. strip_truncations. destruct an as [m hm].
+    pose proof (hb m) as hz. change (z.1 ≤ t.1 + / INR (S m)) in hz.
+    change (/ INR (S m) < z.1 - t.1) in hm. apply Empty_rec. linarith.
+  Qed.
+
+  Lemma below_of_inf_e_le (s : nat -> ennreal) (t : nonneg_real) (le : inf_e s ≤ inl t) (m : nat)
+    : merely {k : nat & ~ (of_real (t.1 + / INR (S m)) ≤ s k)}.
+  Proof.
+    destruct (LEM (merely {k : nat & ~ (of_real (t.1 + / INR (S m)) ≤ s k)}) _) as [y | ny];
+      [exact y | apply Empty_rec].
+    assert (all : forall k, of_real (t.1 + / INR (S m)) ≤ s k).
+    { intros k. destruct (LEM (of_real (t.1 + / INR (S m)) ≤ s k) _) as [p | np]; [exact p |].
+      elim (ny (tr (k; np))). }
+    pose proof (transitivity (le_inf_e _ _ all) le) as c.
+    rewrite (of_real_fin _ (inv_succ_nonneg t m)) in c. change (t.1 + / INR (S m) ≤ t.1) in c.
+    pose proof (Rinv_pos _ (INR_S_pos m)). linarith.
+  Qed.
+
   Theorem measurable_inf_e (u : nat -> X -> ennreal) (hu : forall n, IsMeasurableMap (u n))
     : IsMeasurableMap (fun x => inf_e (fun n => u n x)).
   Proof.
     apply measurable_ennreal_of_le. intros t.
-    pose (w := fun m : nat => / INR (S m)).
-    assert (pw : forall m, 0 < w m) by (intros m; exact (Rinv_pos _ (INR_S_pos m))).
-    assert (nn : forall m, 0 ≤ t.1 + w m).
-    { intros m. pose proof (pw m). pose proof (t.2 : 0 ≤ t.1). linarith. }
     refine (measurable_ext (inf_seq (fun m => sup (fun k x =>
-              Build_HProp (~ (of_real (t.1 + w m) ≤ u k x))))) _ _ _ _).
-    - intros x a. change (inf_e (fun n => u n x) ≤ inl t).
-      assert (hb : forall m, inf_e (fun n => u n x) ≤ fin (t.1 + w m) (nn m)).
-      { intros m. pose proof (a m) as am. strip_truncations. destruct am as [k nk].
-        rewrite <- (of_real_fin _ (nn m)).
-        exact (transitivity (inf_e_le _ k) (ennreal_not_le _ _ nk)). }
-      clear a. destruct (inf_e (fun n => u n x)) as [z | []].
-      + change (z.1 ≤ t.1). destruct (Rle_lt_dec z.1 t.1) as [l | l]; [exact l |].
-        assert (pz : 0 < z.1 - t.1) by linarith.
-        pose proof (archimedes_inv _ pz) as an. strip_truncations. destruct an as [m hm].
-        pose proof (hb m) as hz. change (z.1 ≤ t.1 + w m) in hz.
-        change (w m < z.1 - t.1) in hm.
-        apply Empty_rec. linarith.
-      + exact (Empty_rec (hb 0%nat)).
-    - intros x le m. change (inf_e (fun n => u n x) ≤ inl t) in le.
-      destruct (LEM (merely {k : nat & ~ (of_real (t.1 + w m) ≤ u k x)}) _) as [y | ny];
-        [exact y |].
-      apply Empty_rec.
-      assert (all : forall k, of_real (t.1 + w m) ≤ u k x).
-      { intros k. destruct (LEM (of_real (t.1 + w m) ≤ u k x) _) as [p | np]; [exact p |].
-        elim (ny (tr (k; np))). }
-      pose proof (transitivity (le_inf_e _ _ all) le) as c.
-      rewrite (of_real_fin _ (nn m)) in c. change (t.1 + w m ≤ t.1) in c.
-      pose proof (pw m). linarith.
-    - apply measurable_inf_seq. intros m. apply measurable_sup. intros k.
-      exact (measurable_below_real (u k) _).
+              Build_HProp (~ (of_real (t.1 + / INR (S m)) ≤ u k x))))) _
+              (fun x => inf_e_le_of_below (fun n => u n x) t)
+              (fun x le => below_of_inf_e_le (fun n => u n x) t le) _).
+    apply measurable_inf_seq. intros m. apply measurable_sup. intros k.
+    exact (measurable_below_real (u k) _).
   Qed.
 
   (** * 3. Fatou's lemma *)
