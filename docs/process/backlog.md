@@ -263,3 +263,9 @@ maintain status columns.
   that shape; a path `x <> 0` converts by `Reciprocal.neq_not_Req`, and
   ParamDerivative's `Rh_neq` proves the same inside its section. A
   lemma `neq_not_Req` in `Reals/Order` would serve every caller.
+- 2026-10-21: pitfalls met writing `Analysis/GammaNat`. `ring_paths`
+  fails with "not a valid ring equation" on a goal holding
+  `pow x (S n)` for a variable `n`; rewrite `pow_S` first. `linarith`
+  did not use `c * (l - e / 2 / c) < c * I` with `c * (e / 2 / c) =
+  e / 2` beside it; rewrite the product to `c * l - e / 2` by
+  `field_paths` first.

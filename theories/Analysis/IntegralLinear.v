@@ -73,6 +73,12 @@ Proof.
   exact (s; (S; (lower_sum_ext f g a b s p hs, upper_sum_ext f g a b S p hS, r))).
 Qed.
 
+(** Integrals of pointwise equal functions agree. *)
+Lemma RiemannInt_ext (f g : R -> R) (a b : R) (pf : Riemann_integrable f a b)
+  (pg : Riemann_integrable g a b) (e : forall y, f y = g y)
+  : RiemannInt f a b pf = RiemannInt g a b pg.
+Proof. exact (RiemannInt_squeeze g a b _ pg (squeezed_ext f g a b _ e (integrable_squeezed f a b pf)))^. Qed.
+
 Lemma approx_gap (f : R -> R) (a b s S : R) : lower_sum f a b s -> upper_sum f a b S -> 0 ≤ S - s.
 Proof.
   intros hs hS.

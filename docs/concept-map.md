@@ -33,7 +33,7 @@ Sources cell does not explain how a proof goes; the file header does.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21, when known defect S12-6 was fixed. Revise
+Last revised 2026-10-21, when the Gamma function row was split and its part (a) landed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -140,7 +140,11 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Heine–Borel in `R`ⁿ: closed bounded boxes, and so closed bounded subsets, compact | absent | Original, following Lebl, *Basic Analysis II*; needs `Analysis/IntervalCover`; the compactness statement may need section 12, in which case the row lands there |
 | Trigonometric functions (a): `sin` and `cos` as power series; their derivatives; `sin² + cos² = 1`, parity and the addition formulas | present | Quince `Analysis/TrigSeries`, `TrigDerivative`, `TrigIdentities` (derivatives and identities under `ExcludedMiddle`); original, textbook statements; split 2026-10-21 |
 | Trigonometric functions (b): the least positive zero of `cos` is the map's `π / 2`; `tan` and `arctan`, and `arctan` as the integral of `1 / (1 + x²)` | present | Quince `Analysis/Reciprocal` (quotient rule, no `ExcludedMiddle`), `CosZero`, `Tan`, `Arctan` (under `ExcludedMiddle`); original, textbook statements; split 2026-10-21 |
-| The Gamma function: `Γ` as an improper integral, `Γ (n + 1) = n!`, the Bohr–Mollerup theorem, the Beta function; Stirling's formula by Laplace's method | absent | Original, following Flajolet and Sedgewick, appendix B; Eberl's AFP entry `Stirling_Formula` (2016) for shapes; needs the improper, parametric and Gaussian rows |
+| The Gamma function (a): at the integers, `∫₀^∞ tⁿ e⁻ᵗ dt = n!`, by parts | present | Quince `Analysis/GammaNat`, under `ExcludedMiddle`; original, Flajolet and Sedgewick, appendix B.3, p. 744; split 2026-10-21 |
+| The Gamma function (b): `Γ s` for real `s > 0`, improper at both ends; `Γ (s + 1) = s Γ s`, agreeing with (a); `Γ (1 / 2) = √π` | absent | Original, following Flajolet and Sedgewick, appendix B.3; needs (a), an improper integral at a finite end, and the Gaussian row |
+| The Gamma function (c): the Bohr–Mollerup theorem, `log Γ` convex and `Γ` the only such extension of the factorial | absent | Original; needs (b) |
+| The Gamma function (d): the Beta function, `B (x, y) = Γ x Γ y / Γ (x + y)` | absent | Original; needs (b) and section 13's integration on `R`ⁿ (a) |
+| The Gamma function (e): Stirling's formula by Laplace's method | absent | Original, following Flajolet and Sedgewick, appendix B.3; Eberl's AFP entry `Stirling_Formula` (2016) for shapes; needs (b) and the parametric row |
 | Complex numbers (a): `C` as `R × R`, a field with conjugation and modulus; Cauchy sequences converge, coordinatewise | absent | Original, following Ahlfors, *Complex Analysis*, chapter 1; section 27 makes `C` a normed field |
 | Complex numbers (b): complex power series and their radius of convergence; `exp` on `C`; Euler's formula; `exp (i π) = -1` | absent | Original; needs (a), power series (a)–(b) and the trigonometric row |
 

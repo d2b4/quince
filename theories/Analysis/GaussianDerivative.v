@@ -114,11 +114,6 @@ Proof.
   rewrite e. ring_paths.
 Qed.
 
-Lemma RiemannInt_ext (f g : R -> R) (a b : R) (pf : Riemann_integrable f a b)
-  (pg : Riemann_integrable g a b) (e : forall y, f y = g y)
-  : RiemannInt f a b pf = RiemannInt g a b pg.
-Proof. exact (RiemannInt_squeeze g a b _ pg (squeezed_ext f g a b _ e (integrable_squeezed f a b pf)))^. Qed.
-
 (** * 3. The two functions *)
 
 Section Gaussian.

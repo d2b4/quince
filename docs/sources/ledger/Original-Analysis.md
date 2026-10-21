@@ -34,7 +34,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/IntegralContinuous.v` | original [10] |
 | `theories/Analysis/DarbouxAlgebra.v` | original (monotonicity, scaling and splitting of Darboux sums) |
 | `theories/Analysis/DarbouxPlus.v` | original [11] |
-| `theories/Analysis/IntegralLinear.v` | original (integrability by squeezing; Stdlib `RiemannInt_P10`, `P13`, `P19` statements, proof different) |
+| `theories/Analysis/IntegralLinear.v` | original (integrability by squeezing; Stdlib `RiemannInt_P10`, `P13`, `P19` statements, proof different; `RiemannInt_ext` moved here from `GaussianDerivative` on 2026-10-21) |
 | `theories/Analysis/IntegralAdditive.v` | original (Chasles' relation; Stdlib `RiemannInt_P22`, `P23`, `P24`, `P26` statements, proof different) |
 | `theories/Analysis/IntegralDerivative.v` | original (the derivative of an integral from bounds on its increments) |
 | `theories/Analysis/Primitive.v` | original [12] |
@@ -108,6 +108,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/CosZero.v` | original over `Analysis/TrigIdentities`, `MeanValue` and `IntermediateValue`, under `ExcludedMiddle` [51] |
 | `theories/Analysis/Tan.v` | original over `Analysis/CosZero`, `Reciprocal`, `IntegrationRules` and `Pi`, under `ExcludedMiddle` [51] |
 | `theories/Analysis/Arctan.v` | original over `Analysis/Tan`, under `ExcludedMiddle` [51] |
+| `theories/Analysis/GammaNat.v` | original over `Analysis/ImproperExp`, `ExpPolyDecay` and `IntegrationRules`, under `ExcludedMiddle` [52] |
 
 Notes:
 
@@ -162,3 +163,4 @@ Notes:
 49. (Bolzano–Weierstrass, Lebl, Theorem 2.3.8, page 78, proved through monotone subsequences rather than Lebl's bisection; coordinatewise on `fvec n`, through `Sequences.Un_cv_subseq`, moved there from `ExpModel` the same day; 2026-10-21; nothing copied)
 50. (`sin` and `cos` as power series with signs `(c, s)` defined together, `(c_{k+1}, s_{k+1}) = (- s_k, c_k)`; their derivatives termwise; `sin² + cos² = 1`, parity and the addition formulas from one lemma, `f' = h` and `h' = - f` giving `f² + h²` constant; textbook statements; 2026-10-21; nothing copied)
 51. (limits and derivatives of `1 / g` and `f / g` up to agreement near the point; `sin x ≤ x`, `1 - x² / 2 ≤ cos x`, `x - x³ / 6 ≤ sin x`, `cos x ≤ 1 - x² / 2 + x⁴ / 24` by comparing derivatives, so `cos 2 < 0` and the first zero of `cos` in `(0, 2)`; `π = 2 z` by substituting `x = tan t` in `Pi`'s `∫₀¹ dx / (1 + x²)`; `arctan` from the zero of `sin t - y cos t` on `[- π / 2, π / 2]`, a primitive of `1 / (1 + x²)` by the same substitution; textbook statements; 2026-10-21; nothing copied)
+52. (the integrand `tⁿ e⁻ᵗ`, continuous; `∫₀ᵇ tⁿ⁺¹ e⁻ᵗ = - bⁿ⁺¹ e⁻ᵇ + (n + 1) ∫₀ᵇ tⁿ e⁻ᵗ` by parts; `Γ (n + 2) = (n + 1) Γ (n + 1)` at infinity by `poly_exp_decay`; `∫₀^∞ tⁿ e⁻ᵗ = n!`; Flajolet and Sedgewick, *Analytic Combinatorics* (2009; the book site's PDF dated 2008/10/3), appendix B.3, p. 744, equations (10) and (11), read 2026-10-21; nothing copied)
