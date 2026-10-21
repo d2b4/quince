@@ -109,6 +109,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/RewritingDiamond.v` | original over `TypeTheory/Rewriting` [73] |
 | `theories/TypeTheory/NormalForm.v` | original over `TypeTheory/Rewriting` and `OrderTheory/WellFounded` [74] |
 | `theories/TypeTheory/Newman.v` | original over `TypeTheory/NormalForm` [75] |
+| `theories/TypeTheory/Binding.v` | original [76] |
+| `theories/TypeTheory/Substitution.v` | original over `TypeTheory/Binding` [77] |
 
 Notes:
 
@@ -187,3 +189,5 @@ Notes:
 73. (the diamond property, subcommutativity and Huet's strong confluence, each giving the next; strong confluence to semi-confluence by a strip along the reduction keeping a reduct reached in at most one step; Rosen's invariance of confluence under equal reductions; Hindley-Rosen for two confluent commuting relations, through the diamond property of `↠_R ∪ ↠_S`; 2026-10-20; Klop, CS-N8701, Definition 1.1 (iii), (v), Exercise 1.7 (1), (2), (10), pages 2, 6 and 7)
 74. (normal forms carried with their reductions; strong normalisation as accessibility of the converse; CR gives NF gives UN, and UN with WN gives CR; SN with decidable reducibility gives WN by `wf_ind`, the normal form computing; under CR and WN conversion is equality of normal forms, decidable over decidable paths; 2026-10-20; Klop, CS-N8701, Definition 1.3 (i)-(v) and Theorem 1.6 (i), (iii), pages 3 and 5)
 75. (local confluence; Newman's lemma by Huet's well-founded induction on the source of the peak; Hindley's system `a ← b ⇄ c → d` locally confluent and not confluent; complete systems with decidable reducibility decide conversion, parity under subtracting two as the computing Example; 2026-10-20; Klop, CS-N8701, Definition 1.1 (iv), Theorem 1.6 (ii) and Figure 3, pages 2, 5 and 6; Huet, J. ACM 27 (1980), for the proof)
+76. (binding signatures as a type of operations with arities and binding depths; terms an inductive family over `Fin` scopes, arguments a function of their position; renaming with its lifting under binders, extensional and functorial; the λ-calculus an instance read back as de Bruijn trees, since function-valued arguments do not compare by conversion; 2026-10-21; Altenkirch, Chapman and Uustalu, "Monads need not be endofunctors", LMCS 11 (2015), arXiv 1412.7148v2, Example 2.4, page 5)
+77. (simultaneous substitution lifted under binders by weakening; the three relative monad laws, renaming as substitution by variables, the four renaming and substitution fusion lemmas each lifted by induction on the number of binders; instantiation commuting with substitution; 2026-10-21; Altenkirch, Chapman and Uustalu, Definition 2.1, page 4, and Example 2.4, page 5)

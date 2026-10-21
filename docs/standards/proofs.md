@@ -46,6 +46,16 @@ takes the kernel's `ExcludedMiddle` as a section hypothesis. Every theorem's ass
 comment `(* TODO: stuck — <what was tried> *)`, which the script looks
 for. The marker makes the gap searchable and the handoff honest.
 
+**Numerals and the letter `o`.** Under the HoTT notations a bare
+numeral can elaborate as a `trunc_index` (and `1` as `idpath`), so a
+`nat` in an `Example`, a pattern or an argument is written `3%nat`, or
+`O` and `S O` in patterns. `o` is the composition notation, so a bound
+variable cannot be named `o`. An `Example` comparing terms whose
+constructors take function arguments compares those functions by
+conversion, which fails under a binder; read such terms back into a
+first-order type and compare that, as `TypeTheory/Binding`'s
+`lam_tree` does (noted 2026-10-21).
+
 **Test before proving.** For a new definition, add an `Example` or
 `Compute` that pins a concrete value before stating the general lemma.
 
