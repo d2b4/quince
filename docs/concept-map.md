@@ -601,4 +601,20 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None is open.
+- **S14-3** (review of section 14, 2026-10-21). Convexity of a real
+  function, `IsConvexOn`, and its tangent-line criterion
+  `convex_of_supported` live in `Optimization/ConvexFunction` and
+  `ConvexTangent`, above `Analysis/`, which now needs them. So
+  `Analysis/Young` proves `exp_convex` and `power_convex` by repeating
+  the tangent-line argument by hand, `exp_convex` is the statement of
+  `Optimization/SecondDerivative`'s `convex_exp` unfolded, and
+  `Analysis/GammaConvex`, `BohrMollerup` and `LogConvexUnique` write the
+  convexity of `ln Γ` out as an inequality. Fixing it gains one proof of
+  `exp`'s convexity, one tangent argument, and the Gamma function's
+  log-convexity stated as `IsConvexOn`. Builds on it: `Optimization/`'s
+  convexity files, `Jensen`, `MDP/BanditSmooth`, and section 5's Gamma
+  rows. Fix (one batch): move `ConvexSet`, `ConvexFunction` and the
+  derivative-free part of `ConvexTangent` into `Analysis/`, derive
+  `exp_convex` and `power_convex` from `convex_of_supported`, make
+  `convex_exp` the former, and state the Gamma files' convexity
+  hypotheses and conclusions as `IsConvexOn` on the positive half-line.
