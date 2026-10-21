@@ -310,3 +310,13 @@ maintain status columns.
   Gamma Function* (1964), chapter 1, from memory: no copy was in reach.
   Check the statement and the chapter against the book, or cite another
   text that is, before (c2)'s file header cites it.
+- 2026-10-21: pitfalls met writing `Numbers/ConstructiveReals`. A
+  hypothesis whose type mentions `Q` (there `IsCofArchimedean F`) put
+  in a section `Context` fixes the universes of that `Q` rigidly, and a
+  lemma of `Q`'s order (`Q_trichotomy`, `Q_ltb_iff`, any lemma proved
+  through `int_ring`) then fails with "Cannot enforce Set = …"; as a
+  lemma argument the same hypothesis's universes stay flexible and the
+  proof goes through. `From Stdlib Require Import Setoid` shadows
+  HoTT's `transitivity` and `irreflexivity`; write
+  `HoTT.Basics.Overture.transitivity p q`, or use
+  `pseudo_order_antisym _ _ (r, r)` for irreflexivity.

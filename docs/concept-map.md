@@ -33,7 +33,7 @@ Sources cell does not explain how a proof goes; the file header does.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21, when section 2 gained the model record (f) and the constructive-reals rows. Revise
+Last revised 2026-10-21, when section 2's constructive reals (a) landed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -73,7 +73,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Reals, constructed (d2): the field, and the cuts an `IsArchimedeanField` instance | present | Quince `Numbers/CutsRing`, `CutsField` (under `ExcludedMiddle`); HoTT Book section 11.2, statements only |
 | Reals, constructed (e): completeness of the cuts, discharging the axiom of `Reals/Completeness` in the model | present | Quince `Numbers/CutsComplete` (under `ExcludedMiddle`); HoTT Book section 11.2; needs (d) |
 | Reals, constructed (f): the model as one record: `RealsModel`, one field per axiom of `Reals/Axioms` and `Reals/Completeness`, inhabited by the axioms and by the cuts | partial | Quince `Hierarchy/CompleteField`, `Reals/Model`, `Numbers/CutsModel` (the cuts' field and completeness in the record's terms; the record for the cuts open on a universe obstruction, backlog 2026-10-21); original |
-| Reals, constructive (a): an interface without decidable trichotomy: an Archimedean `IsConstructiveOrderedField` (section 9) that is Cauchy complete | absent | Original; HoTT Book chapter 11, statements only |
+| Reals, constructive (a): an interface without decidable trichotomy: an Archimedean `IsConstructiveOrderedField` (section 9) that is Cauchy complete | present | Quince `Numbers/OfQConstructive` (the rationals in the field), `ConstructiveReals` (`IsConstructiveReals`, a proposition since limits are unique); original; HoTT Book Definitions 11.2.7, 11.2.10, section 11.3.4, statements only |
 | Reals, constructive (b): the cuts an instance of (a)'s field without `ExcludedMiddle`: apartness and pseudo-order on cuts, the field over the apartness | absent | Original over the cut files; HoTT Book section 11.2, statements only; needs (a) |
 | Reals, constructive (c): Cauchy completeness of the cuts without `ExcludedMiddle` | absent | Original; HoTT Book section 11.2, statements only; needs (b) |
 | Reals, constructive (d): a first consumer over (a): an approximate intermediate value theorem (for every `ε > 0` a point `x` with `abs (f x) < ε`) | absent | Original; needs (a) |
