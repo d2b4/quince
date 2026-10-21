@@ -21,7 +21,7 @@
     3. The tangent inequality
     4. Stationary points and monotone derivatives
 
-    Layer: Optimization.
+    Layer: Analysis.
     Dependencies: ConvexSet, ConvexFunction; Reals Axioms, Ring, Order,
     Inequalities, Abs, Dist, MinMax; Analysis Sequences,
     FunctionLimits, Derivatives, ChainRule; Algebra Module, Convex;
@@ -36,7 +36,7 @@ From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets O
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist MinMax.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Sequences FunctionLimits Derivatives ChainRule.
-From Quince.Optimization Require Import ConvexSet ConvexFunction.
+From Quince.Analysis Require Import ConvexSet ConvexFunction.
 
 Local Open Scope hierarchy_scope.
 

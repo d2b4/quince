@@ -6,12 +6,9 @@ Their history is in `Original.md`; the conventions are in
 
 | Quince file | Note |
 | --- | --- |
-| `theories/Optimization/ConvexSet.v` | original over section 2's axiomatic reals and `Reals/Sum` [1] |
-| `theories/Optimization/ConvexFunction.v` | original over `Optimization/ConvexSet` [2] |
-| `theories/Optimization/Jensen.v` | original over `Optimization/ConvexFunction` [3] |
-| `theories/Optimization/ConvexTangent.v` | original over `Optimization/ConvexFunction` and section 5's `Derivatives`, `ChainRule` [4] |
-| `theories/Optimization/SecondDerivative.v` | original over `Optimization/ConvexTangent` and section 5's `MeanValue` [5] |
-| `theories/Optimization/ConvexVec.v` | original over `Optimization/ConvexTangent` and `Analysis/LineDerivative` [6] |
+| `theories/Optimization/Jensen.v` | original over `Analysis/ConvexFunction` [3] |
+| `theories/Optimization/SecondDerivative.v` | original over section 5's `ConvexTangent` and `MeanValue` [5] |
+| `theories/Optimization/ConvexVec.v` | original over `Analysis/ConvexTangent` and `LineDerivative` [6] |
 | `theories/Optimization/LeastSquaresConvex.v` | original over section 11's `LeastSquares`, `Optimization/ConvexVec`, `Analysis/Gradient` and `VecChainRule` [7] |
 | `theories/Optimization/Smooth.v` | original over `Optimization/ConvexVec` and section 5's `LineDerivative`, `FTC` [8] |
 | `theories/Optimization/GradientDescent.v` | original over `Optimization/Smooth` and `ConvexVec` [9] |
@@ -55,7 +52,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/MDP/SoftmaxPartial.v` | original over `MDP/SoftmaxPolicy` and `BellmanResidual` [47] |
 | `theories/MDP/SoftmaxDomination.v` | original over `MDP/SoftmaxPartial` and `BellmanResidual` [48] |
 | `theories/MDP/BanditSoftmax.v` | original over `MDP/SoftmaxPolicy` [49] |
-| `theories/MDP/BanditSmooth.v` | original over `MDP/BanditSoftmax` and `Optimization/SecondDerivative`, `ConvexTangent` [50] |
+| `theories/MDP/BanditSmooth.v` | original over `MDP/BanditSoftmax` and `Optimization/SecondDerivative`, `Analysis/ConvexTangent` [50] |
 | `theories/MDP/BanditAscent.v` | original over `MDP/BanditSmooth` [51] |
 | `theories/MDP/BanditRanked.v` | original over `MDP/BanditAscent` [52] |
 | `theories/MDP/BanditLipschitz.v` | original over `MDP/BanditSmooth` and `Analysis/FTC` [53] |
@@ -90,11 +87,11 @@ Their history is in `Original.md`; the conventions are in
 
 Notes:
 
-1. (convex subsets of `R`, `Algebra/Convex`'s `IsConvex R` since 2026-10-20; closed intervals; zero-sum weights and rescaling; finite convex combinations stay inside; Boyd and Vandenberghe, *Convex Optimization*, section 2.1)
-2. (`IsConvexOn`; smaller subsets, sums, non-negative multiples; affine maps, the square and the absolute value convex; Boyd and Vandenberghe, sections 3.1 and 3.2)
+1. (moved with its file to `Original-Analysis.md` on 2026-10-21)
+2. (moved with its file to `Original-Analysis.md` on 2026-10-21)
 3. (Jensen's inequality for finite convex combinations, by induction splitting off the last weight; the square and absolute-value corollaries; Boyd and Vandenberghe, section 3.1.8)
-4. (`IsSupportedOn`: supporting lines give convexity; a convex function lies above its tangent where derivable, by a one-sided bound on the limit of the difference quotients along the chord; stationary points are minima; supported functions have monotone slopes; no `ExcludedMiddle`; Boyd and Vandenberghe, *Convex Optimization*, sections 3.1.3 and 4.2.3)
-5. (convex subsets contain the points between their points; `IsMonotoneOn`; a monotone derivative supports, so a non-negative second derivative gives convexity, under `ExcludedMiddle`; the converse at points with a right neighbourhood in the subset; on the whole line the two agree; `exp` convex from its stub axioms; Boyd and Vandenberghe, section 3.1.4)
+4. (moved with its file to `Original-Analysis.md` on 2026-10-21)
+5. (convex subsets contain the points between their points; `IsMonotoneOn`; a monotone derivative supports, so a non-negative second derivative gives convexity, under `ExcludedMiddle`; the converse at points with a right neighbourhood in the subset; on the whole line the two agree; `exp` convex again, `Analysis/Young`'s `convex_exp` by tangent lines since 2026-10-21; Boyd and Vandenberghe, section 3.1.4)
 6. (convex functions on `fvec n`, with `Algebra/Convex`'s `IsConvex R` for sets since 2026-10-20; supported by a gradient field implies convex; a convex function with gradients supported by them, through its restriction to a segment and the one-variable tangent theorem; minimum at a stationary point; Boyd and Vandenberghe, sections 2.1.4, 3.1.1, 3.1.3, 4.2.3)
 7. (`‖A x - b‖²` supported by `2 Aᵀ (A x - b)`, so convex, with that gradient by the chain rule; a zero of `Aᵀ (A x - b)` a minimiser, since 2026-10-20 by section 11's normal equations; Boyd and Vandenberghe, sections 3.1.3, 4.2.3)
 8. (`IsLipschitzVec` and `IsSmoothVec` on squared norms; Young's inequality for the dot product, so `⟨u, d⟩ ≤ k |d|²` from `|u|² ≤ k² |d|²` without Cauchy-Schwarz; the descent lemma, by a non-positive derivative along the segment; under `ExcludedMiddle`; Garrigos and Gower, arXiv 2301.11235, Lemma 2.25, and Nesterov (2018), Lemma 1.2.3, for the statements)

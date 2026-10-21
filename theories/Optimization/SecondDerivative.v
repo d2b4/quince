@@ -11,8 +11,9 @@
     convex function whose derivative is derivable at [x], with [C]
     containing [x + t] for [t] in [(0, 1]], has a non-negative second
     derivative there, so on the whole line convexity and a
-    non-negative second derivative agree. The exponential is convex,
-    directly from its stub axioms and again from [exp'' = exp > 0].
+    non-negative second derivative agree. The exponential, convex by
+    its tangent lines (Analysis/Young), is convex again from
+    [exp'' = exp > 0].
 
     Original; Boyd and Vandenberghe, *Convex Optimization*, section
     3.1.4 (second-order conditions), for the statements. The mean value
@@ -27,11 +28,11 @@
     5. The exponential
 
     Layer: Optimization.
-    Dependencies: ConvexSet, ConvexFunction, ConvexTangent; Reals
-    Axioms, Ring, Order, Inequalities; Analysis FunctionLimits,
-    Continuity, Derivatives, ExtremeValue, MeanValue, Exp,
-    ExpDerivative; Algebra Module, Convex; Hierarchy Operations, Notations, HPropLattice,
-    Subsets; HoTT Basics, Types, Truncations, Universes.TruncType,
+    Dependencies: Analysis ConvexSet, ConvexFunction, ConvexTangent,
+    FunctionLimits, Continuity, Derivatives, ExtremeValue, MeanValue,
+    Exp, ExpDerivative; Reals Axioms, Ring, Order, Inequalities;
+    Algebra Module, Convex; Hierarchy Operations, Notations,
+    HPropLattice, Subsets; HoTT Basics, Types, Truncations, Universes.TruncType,
     ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
@@ -42,7 +43,7 @@ From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import FunctionLimits Continuity Derivatives ExtremeValue MeanValue
   Exp ExpDerivative.
-From Quince.Optimization Require Import ConvexSet ConvexFunction ConvexTangent.
+From Quince.Analysis Require Import ConvexSet ConvexFunction ConvexTangent.
 
 Local Open Scope hierarchy_scope.
 
@@ -188,15 +189,9 @@ Qed.
 
 (** * 5. The exponential *)
 
-(** [exp] is convex, from its tangent lines ([Analysis/Exp]), without
-    [ExcludedMiddle]. *)
-Theorem convex_exp : IsConvexOn ⊤ exp.
-Proof.
-  refine (convex_of_supported ⊤ (convex_top R) exp exp (fun x y _ _ => Rle_rewrite_l _ (exp_tangent x y))).
-  ring_paths.
-Qed.
-
-(** The second-order condition gives the same, from [exp' = exp > 0]. *)
+(** [exp] is convex by its tangent lines, without [ExcludedMiddle]
+    (Analysis/Young's [convex_exp]); the second-order condition gives
+    it again, from [exp' = exp > 0]. *)
 Example convex_exp_second `{ExcludedMiddle} : IsConvexOn ⊤ exp
   := convex_of_second_nonneg ⊤ (convex_top R) exp exp exp
        (fun x _ => derivable_pt_lim_exp x) (fun x _ => derivable_pt_lim_exp x)

@@ -26,7 +26,7 @@
 
     Layer: MDP.
     Dependencies: BanditSoftmax, SoftmaxPartial; Optimization
-    ConvexFunction, ConvexTangent, SecondDerivative; Analysis
+    SecondDerivative; Analysis ConvexFunction, ConvexTangent,
     Derivatives; Combinatorics ListSum; Reals Axioms, Ring, Order,
     Inequalities; Numbers Linarith; Hierarchy Operations, Notations,
     Orders, Ring, OrderedRing, OrderedField, Subsets; HoTT
@@ -41,7 +41,8 @@ From Quince.Combinatorics Require Import ListSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Derivatives.
-From Quince.Optimization Require Import ConvexFunction ConvexTangent SecondDerivative.
+From Quince.Analysis Require Import ConvexFunction ConvexTangent.
+From Quince.Optimization Require Import SecondDerivative.
 From Quince.MDP Require Import SoftmaxPartial BanditSoftmax.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

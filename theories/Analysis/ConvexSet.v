@@ -1,8 +1,8 @@
 (** Convex subsets of the reals. A subset [C] of the reals is convex
     when it contains [t * x + (1 - t) * y] for [x] and [y] in [C] and
     [t] in [[0, 1]]: Algebra/Convex's [IsConvex] at [K := R], where the
-    whole line and intersections are convex. Closed intervals are
-    convex. A convex subset contains every finite
+    whole line and intersections are convex. Closed intervals and the
+    half-lines [[0, ∞)] and [(0, ∞)] are convex. A convex subset contains every finite
     convex combination [Σ w i * x i] of its points, with non-negative
     weights [w 0, ..., w n] summing to [1]; the proof splits off the
     last weight and rescales the others by their sum, the step that
@@ -16,8 +16,8 @@
     2. Weights
     3. Finite convex combinations
 
-    Layer: Optimization.
-    Dependencies: Algebra Module, Convex; Reals Axioms, Ring, Order,
+    Layer: Analysis.
+    Dependencies: Algebra Module, Convex; Numbers Linarith; Reals Axioms, Ring, Order,
     Inequalities, Sum; Hierarchy Operations, Notations, HPropLattice, Subsets; HoTT Basics,
     Types, Universes.TruncType, Spaces.Nat.
 
@@ -27,6 +27,7 @@ From HoTT Require Import Basics Types Universes.TruncType Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedRing OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Sum.
 From Quince.Algebra Require Import Module Convex.
+From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
@@ -70,6 +71,23 @@ Definition convex_interval_closed (a b : R)
   : IsConvex R (fun x => Build_HProp ((a ≤ x) * (x ≤ b)))
   := fun x y t cx cy p q =>
        (le_combination x y t a p q (fst cx) (fst cy), combination_le x y t b p q (snd cx) (snd cy)).
+
+(** The half-lines [[0, ∞)] and [(0, ∞)], where powers and the Gamma
+    function are convex. *)
+Definition convex_nonneg : IsConvex R (fun x => Build_HProp (0 ≤ x))
+  := fun x y t cx cy p q => le_combination x y t 0 p q cx cy.
+
+Lemma convex_pos : IsConvex R (fun x => Build_HProp (0 < x)).
+Proof.
+  intros x y t cx cy p q. cbn in cx, cy |- *.
+  destruct (Rle_lt_dec x y) as [l | g].
+  - pose proof (Rmult_le_pos (1 - t) (y - x) ltac:(linarith) ltac:(linarith)).
+    assert (e : t * x + (1 - t) * y = x + (1 - t) * (y - x)) by ring_paths.
+    rewrite e. linarith.
+  - pose proof (Rmult_le_pos t (x - y) p ltac:(linarith)).
+    assert (e : t * x + (1 - t) * y = y + t * (x - y)) by ring_paths.
+    rewrite e. linarith.
+Qed.
 
 (** * 2. Weights *)
 

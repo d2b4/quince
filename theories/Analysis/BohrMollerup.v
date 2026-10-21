@@ -20,7 +20,7 @@
     Layer: Analysis.
     Dependencies: Reals Axioms, Ring, Order, Inequalities; Analysis
     Exp, Ln, Rpower, TaylorPoly, GammaReal, GammaRecurrence, GammaConvex,
-    LogConvexUnique; Numbers Linarith; Hierarchy Operations, Notations,
+    LogConvexUnique, ConvexSet, ConvexFunction; Numbers Linarith; Hierarchy Operations, Notations,
     Orders, OrderedRing, Field; HoTT Basics, Types, Truncations,
     ExcludedMiddle.
 
@@ -30,25 +30,12 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing Field.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Analysis Require Import Exp Ln Rpower TaylorPoly GammaReal GammaRecurrence GammaConvex
-  LogConvexUnique.
+  LogConvexUnique ConvexSet ConvexFunction.
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
 
 (** * 1. The logarithm of a log-convex function *)
-
-(** A convex combination of positive numbers is positive. *)
-Lemma convex_comb_pos (x y lam : R) (hx : 0 < x) (hy : 0 < y) (h0 : 0 ≤ lam) (h1 : lam ≤ 1)
-  : 0 < lam * x + (1 - lam) * y.
-Proof.
-  destruct (Rle_lt_dec x y) as [l | g].
-  - pose proof (Rmult_le_pos (1 - lam) (y - x) ltac:(linarith) ltac:(linarith)).
-    assert (e : lam * x + (1 - lam) * y = x + (1 - lam) * (y - x)) by ring_paths.
-    rewrite e. linarith.
-  - pose proof (Rmult_le_pos lam (x - y) h0 ltac:(linarith)).
-    assert (e : lam * x + (1 - lam) * y = y + lam * (x - y)) by ring_paths.
-    rewrite e. linarith.
-Qed.
 
 Lemma ln_Rpower (a b : R) : ln (Rpower a b) = b * ln a.
 Proof. exact (ln_exp _). Qed.
@@ -56,10 +43,10 @@ Proof. exact (ln_exp _). Qed.
 Lemma ln_log_convex (f : R -> R) (fpos : forall x, 0 < x -> 0 < f x)
   (fconv : forall x y lam : R, 0 < x -> 0 < y -> 0 ≤ lam -> lam ≤ 1 ->
      f (lam * x + (1 - lam) * y) ≤ Rpower (f x) lam * Rpower (f y) (1 - lam))
-  (x y lam : R) (hx : 0 < x) (hy : 0 < y) (h0 : 0 ≤ lam) (h1 : lam ≤ 1)
-  : ln (f (lam * x + (1 - lam) * y)) ≤ lam * ln (f x) + (1 - lam) * ln (f y).
+  : IsConvexOn (fun x => Build_HProp (0 < x)) (fun x => ln (f x)).
 Proof.
-  pose proof (ln_le _ _ (fpos _ (convex_comb_pos x y lam hx hy h0 h1)) (fconv x y lam hx hy h0 h1))
+  intros x y lam hx hy h0 h1.
+  pose proof (ln_le _ _ (fpos _ (convex_pos x y lam hx hy h0 h1)) (fconv x y lam hx hy h0 h1))
     as l.
   rewrite (ln_mult _ _ (Rpower_pos _ _) (Rpower_pos _ _)), !ln_Rpower in l. exact l.
 Qed.
@@ -111,7 +98,7 @@ Section BohrMollerup.
     : gamma_ext (lam * x + (1 - lam) * y)
       ≤ Rpower (gamma_ext x) lam * Rpower (gamma_ext y) (1 - lam).
   Proof.
-    pose proof (convex_comb_pos x y lam hx hy h0 h1) as hz.
+    pose proof (convex_pos x y lam hx hy h0 h1 : 0 < _) as hz.
     rewrite (gamma_ext_eq _ hz), (gamma_ext_eq _ hx), (gamma_ext_eq _ hy).
     exact (gamma_log_convex x y lam hx hy h0 h1 hz).
   Qed.

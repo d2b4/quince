@@ -16,7 +16,7 @@
     2. Corollaries
 
     Layer: Optimization.
-    Dependencies: ConvexSet, ConvexFunction; Reals Axioms, Ring, Order,
+    Dependencies: Analysis ConvexSet, ConvexFunction; Reals Axioms, Ring, Order,
     Inequalities, Abs, Sum; Algebra Module, Convex; Hierarchy Operations, Notations,
     HPropLattice, Subsets; HoTT Basics, Types, Universes.TruncType,
     Spaces.Nat.
@@ -27,7 +27,7 @@ From HoTT Require Import Basics Types Universes.TruncType Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Sum.
 From Quince.Algebra Require Import Module Convex.
-From Quince.Optimization Require Import ConvexSet ConvexFunction.
+From Quince.Analysis Require Import ConvexSet ConvexFunction.
 
 Local Open Scope hierarchy_scope.
 

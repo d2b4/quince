@@ -21,7 +21,7 @@
 
     Layer: Analysis.
     Dependencies: Reals Axioms, Ring, Order, Inequalities, Archimedean;
-    Analysis Exp, Ln; Numbers Linarith; Hierarchy Operations,
+    Analysis Exp, Ln, ConvexFunction; Numbers Linarith; Hierarchy Operations,
     Notations, Orders, OrderedRing, Field; HoTT Basics, Types,
     Truncations.
 
@@ -30,7 +30,7 @@
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing Field.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean.
-From Quince.Analysis Require Import Exp Ln.
+From Quince.Analysis Require Import Exp Ln ConvexFunction.
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
@@ -38,8 +38,7 @@ Local Open Scope hierarchy_scope.
 Section Bounds.
 
   Context (H : R -> R)
-    (conv : forall x y lam : R, 0 < x -> 0 < y -> 0 ≤ lam -> lam ≤ 1 ->
-       H (lam * x + (1 - lam) * y) ≤ lam * H x + (1 - lam) * H y)
+    (conv : IsConvexOn (fun x => Build_HProp (0 < x)) H)
     (rec : forall x : R, 0 < x -> H (x + 1) = ln x + H x).
 
   (** * 1. The two bounds at [N + x] *)
@@ -47,7 +46,7 @@ Section Bounds.
   Lemma log_convex_upper (N x : R) (hN : 0 < N) (hx : 0 < x) (hx1 : x ≤ 1)
     : H (N + x) ≤ H N + x * ln N.
   Proof.
-    pose proof (conv N (N + 1) (1 - x) hN ltac:(linarith) ltac:(linarith) ltac:(linarith)) as c.
+    pose proof (conv N (N + 1) (1 - x) hN ltac:(cbn; linarith) ltac:(linarith) ltac:(linarith)) as c.
     rewrite (rec N hN) in c.
     assert (e1 : (1 - x) * N + (1 - (1 - x)) * (N + 1) = N + x) by ring_paths.
     assert (e2 : (1 - x) * H N + (1 - (1 - x)) * (ln N + H N) = H N + x * ln N) by ring_paths.
@@ -58,7 +57,7 @@ Section Bounds.
     : H N + ln N - (1 - x) * ln (N + x) ≤ H (N + x).
   Proof.
     assert (hNx : 0 < N + x) by linarith.
-    pose proof (conv (N + x) (N + x + 1) x hNx ltac:(linarith) ltac:(linarith) hx1) as c.
+    pose proof (conv (N + x) (N + x + 1) x hNx ltac:(cbn; linarith) ltac:(linarith) hx1) as c.
     rewrite (rec (N + x) hNx) in c.
     assert (e1 : x * (N + x) + (1 - x) * (N + x + 1) = N + 1) by ring_paths.
     assert (e2 : x * H (N + x) + (1 - x) * (ln (N + x) + H (N + x))
@@ -100,11 +99,9 @@ Qed.
 Section Unique.
 
   Context (F G : R -> R)
-    (convF : forall x y lam : R, 0 < x -> 0 < y -> 0 ≤ lam -> lam ≤ 1 ->
-       F (lam * x + (1 - lam) * y) ≤ lam * F x + (1 - lam) * F y)
+    (convF : IsConvexOn (fun x => Build_HProp (0 < x)) F)
     (recF : forall x : R, 0 < x -> F (x + 1) = ln x + F x)
-    (convG : forall x y lam : R, 0 < x -> 0 < y -> 0 ≤ lam -> lam ≤ 1 ->
-       G (lam * x + (1 - lam) * y) ≤ lam * G x + (1 - lam) * G y)
+    (convG : IsConvexOn (fun x => Build_HProp (0 < x)) G)
     (recG : forall x : R, 0 < x -> G (x + 1) = ln x + G x)
     (one : F 1 = G 1).
 

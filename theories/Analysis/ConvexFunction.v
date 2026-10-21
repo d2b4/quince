@@ -13,7 +13,7 @@
     2. Operations that preserve convexity
     3. Examples
 
-    Layer: Optimization.
+    Layer: Analysis.
     Dependencies: ConvexSet; Reals Axioms, Ring, Inequalities, Abs,
     AbsTriangle; Hierarchy Operations, Notations, HPropLattice,
     Subsets; HoTT Basics, Types, Universes.TruncType.
@@ -23,7 +23,7 @@
 From HoTT Require Import Basics Types Universes.TruncType.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedRing OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Inequalities Abs AbsTriangle.
-From Quince.Optimization Require Import ConvexSet.
+From Quince.Analysis Require Import ConvexSet.
 
 Local Open Scope hierarchy_scope.
 

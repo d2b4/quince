@@ -114,7 +114,7 @@ Section GammaConvex.
     rewrite e1.
     refine (Rmult_le_compat_l _ _ _ _ _).
     - exact (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ (Rpower_pos _ _) (Rpower_pos _ _))).
-    - refine (Rle_rewrite_r _ (exp_convex lam u v h0 h1)). rewrite eu, ev. ring_paths.
+    - refine (Rle_rewrite_r _ (convex_exp u v lam tt tt h0 h1)). rewrite eu, ev. ring_paths.
   Qed.
 
   (** * 3. [ln Γ] is convex *)

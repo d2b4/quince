@@ -324,3 +324,8 @@ maintain status columns.
   elements apart from zero (Coq-HoTT's `Recip` on a subtype) in
   `Hierarchy/Field` and `ConstructiveField`, or (b) restated as the
   pseudo-ordered ring alone.
+- 2026-10-21: `linarith` fails with "No matching clauses for match" on
+  a goal `Build_HProp (0 < x)`, as when an `IsConvexOn` over the
+  half-line `fun x => Build_HProp (0 < x)` is applied and its subset
+  hypotheses are left to `ltac:(linarith)`; `cbn; linarith` reads it
+  (fixing S14-3 in `Analysis/LogConvexUnique`).

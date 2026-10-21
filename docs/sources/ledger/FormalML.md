@@ -89,7 +89,7 @@ Notes:
 
 1. (over section 9's `fvec` and section 11's `dot`; the limit coordinatewise from a Cauchy sequence rather than a Cauchy filter; the Hilbert space a class over `IsInnerProduct` and `IsComplete`)
 2. (over Quince's `Rpower` on the `exp` and `ln` stubs; zero at a non-positive base; monotonicity in the exponent in place of `Rle_power`)
-3. (convexity of `exp` and of `x ↦ xᵉ` from tangent lines, `1 + x ≤ exp x` and Bernoulli's inequality, not derivatives; Young through the weighted mean inequality; Minkowski's helper stated with the two norms)
+3. (convexity of `exp` and of `x ↦ xᵉ` from tangent lines, `1 + x ≤ exp x` and Bernoulli's inequality, not derivatives, through `Analysis/ConvexTangent`'s `convex_of_supported` since 2026-10-21; Young through the weighted mean inequality; Minkowski's helper stated with the two norms)
 4. (over any `[0, ∞]`-valued measure and section 13's integral; `IsLp` a class over the integrability of `power (Rabs f) p`; the norm a real number; no quotient yet)
 5. (`LpRRV`, `LpRRV_eq`, `LpRRVq` and its operations, `LpRRVq_norm` and its laws, lines 465-1060 and 1190-1400 read)
 6. (over any `[0, ∞]`-valued measure; the kernel's `Colimits.Quotient` for `quot`; the metric an `IsMetric` of section 12, not a Coquelicot uniform space); classes equal only for almost everywhere equal representatives, added 2026-10-19 for the conditional expectation

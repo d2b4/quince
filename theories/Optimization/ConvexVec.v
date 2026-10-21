@@ -19,7 +19,7 @@
     4. Stationary points
 
     Layer: Optimization.
-    Dependencies: ConvexSet, ConvexFunction, ConvexTangent; Analysis
+    Dependencies: Analysis ConvexSet, ConvexFunction, ConvexTangent,
     Derivatives, FrechetDerivative, DirectionalDerivative, Gradient,
     LineDerivative; LinearAlgebra DotProduct; Algebra Module,
     FreeModule, Convex; Reals Axioms, Ring, Order, Inequalities; Hierarchy
@@ -37,7 +37,7 @@ From Quince.Algebra Require Import Module FreeModule Convex.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import Derivatives FrechetDerivative DirectionalDerivative Gradient
   LineDerivative.
-From Quince.Optimization Require Import ConvexSet ConvexFunction ConvexTangent.
+From Quince.Analysis Require Import ConvexSet ConvexFunction ConvexTangent.
 
 Local Open Scope hierarchy_scope.
 

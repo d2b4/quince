@@ -15,7 +15,8 @@
     project).
     Changes: convexity of [exp] and of [x ↦ xᵉ] from tangent lines
     ([1 + x ≤ exp x] and Bernoulli's inequality) rather than from
-    derivatives; Young's inequality through the weighted mean
+    derivatives, through Analysis/ConvexTangent's
+    [convex_of_supported]; Young's inequality through the weighted mean
     inequality; Minkowski's helper stated with the two norms [α] and
     [β] in place of the parameter [t = α / (α + β)].
 
@@ -26,30 +27,32 @@
     4. Powers of sums
 
     Layer: Analysis.
-    Dependencies: RealPower, Exp, Ln, Rpower; Numbers Linarith; Reals
-    Axioms, Ring, Order, Inequalities; Hierarchy Operations, Notations,
-    Orders, OrderedRing; HoTT Basics, Types.
+    Dependencies: RealPower, Exp, Ln, Rpower, ConvexSet,
+    ConvexFunction, ConvexTangent; Algebra Module, Convex; Numbers
+    Linarith; Reals Axioms, Ring, Order, Inequalities; Hierarchy
+    Operations, Notations, Orders, OrderedRing, HPropLattice, Subsets;
+    HoTT Basics, Types.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Exp Ln Rpower RealPower.
+From Quince.Algebra Require Import Module Convex.
+From Quince.Analysis Require Import Exp Ln Rpower RealPower ConvexSet ConvexFunction ConvexTangent.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The exponential is convex *)
 
-Lemma exp_convex (t u v : R) (h0 : 0 ≤ t) (h1 : t ≤ 1)
-  : exp (t * u + (1 - t) * v) ≤ t * exp u + (1 - t) * exp v.
+(** [exp] is supported by itself: [exp x + exp x * (y - x) ≤ exp y],
+    from [1 + x ≤ exp x]. *)
+Theorem convex_exp : IsConvexOn ⊤ exp.
 Proof.
-  assert (h1' : 0 ≤ 1 - t) by linarith.
-  pose proof (Rmult_le_compat_l t _ _ h0 (exp_tangent (t * u + (1 - t) * v) u)) as H1.
-  pose proof (Rmult_le_compat_l (1 - t) _ _ h1' (exp_tangent (t * u + (1 - t) * v) v)) as H2.
-  refine (Rle_rewrite_l _ (Rplus_le_compat _ _ _ _ H1 H2)). ring_paths.
+  refine (convex_of_supported ⊤ (convex_top R) exp exp (fun x y _ _ => Rle_rewrite_l _ (exp_tangent x y))).
+  ring_paths.
 Qed.
 
 (** * 2. Weighted means and Young's inequality *)
@@ -66,7 +69,7 @@ Proof.
     + rewrite (power_nonpos_base b _ lb).
       assert (z : power a t * 0 = 0) by ring_paths. rewrite z. linarith.
     + rewrite (power_pos_base a t la), (power_pos_base b _ lb). unfold Rpower.
-      refine (Rle_rewrite_l _ (Rle_rewrite_r _ (exp_convex t (ln a) (ln b) h0 h1))).
+      refine (Rle_rewrite_l _ (Rle_rewrite_r _ (convex_exp (ln a) (ln b) t tt tt h0 h1))).
       * exact (exp_plus _ _).
       * rewrite (exp_ln a la), (exp_ln b lb). reflexivity.
 Qed.
@@ -131,19 +134,24 @@ Proof.
   pose proof (power_pos m e hm). field_lra.
 Qed.
 
+(** On [[0, ∞)], [x ↦ xᵉ] is supported by the slope [e xᵉ / x], which
+    is [0] at [0], where [0ᵉ = 0]. *)
+Lemma power_supported (e : R) (he : 1 ≤ e)
+  : IsSupportedOn (fun x => Build_HProp (0 ≤ x)) (fun x => power x e) (fun m => e * power m e / m).
+Proof.
+  intros m x hm hx. cbn in hm, hx |- *.
+  destruct (Rle_lt_dec m 0) as [l | l].
+  - rewrite (power_nonpos_base m e l).
+    assert (z : 0 + e * 0 / m * (x - m) = 0) by ring_paths.
+    rewrite z. exact (power_nonneg x e).
+  - refine (Rle_rewrite_l _ (power_tangent m x e l hx he)).
+    pose proof (power_pos m e l). field_lra.
+Qed.
+
 Theorem power_convex (x y t e : R) (hx : 0 ≤ x) (hy : 0 ≤ y) (h0 : 0 ≤ t) (h1 : t ≤ 1)
   (he : 1 ≤ e)
   : power (t * x + (1 - t) * y) e ≤ t * power x e + (1 - t) * power y e.
-Proof.
-  assert (h1' : 0 ≤ 1 - t) by linarith.
-  pose proof (Rmult_le_pos t _ h0 (power_nonneg x e)).
-  pose proof (Rmult_le_pos (1 - t) _ h1' (power_nonneg y e)).
-  destruct (Rle_lt_dec (t * x + (1 - t) * y) 0) as [l | l].
-  - rewrite (power_nonpos_base _ e l). linarith.
-  - pose proof (Rmult_le_compat_l t _ _ h0 (power_tangent _ x e l hx he)) as H1.
-    pose proof (Rmult_le_compat_l (1 - t) _ _ h1' (power_tangent _ y e l hy he)) as H2.
-    refine (Rle_rewrite_l _ (Rplus_le_compat _ _ _ _ H1 H2)). field_lra.
-Qed.
+Proof. exact (convex_of_supported _ convex_nonneg _ _ (power_supported e he) x y t hx hy h0 h1). Qed.
 
 (** * 4. Powers of sums *)
 

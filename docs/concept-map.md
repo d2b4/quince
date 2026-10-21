@@ -33,7 +33,7 @@ Sources cell does not explain how a proof goes; the file header does.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21, when section 5's Gamma function (e1) landed. Revise
+Last revised 2026-10-21, when the fix of S14-3 moved real convexity into `Analysis/`. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -352,8 +352,8 @@ Long-run. Each node is split into sub-nodes before work starts.
 
 | Node | State | Sources |
 | --- | --- | --- |
-| Convex sets and convex functions on the reals; Jensen's inequality for finite convex combinations | present | Quince `Optimization/ConvexSet`, `ConvexFunction`, `Jensen`; `Algebra/Convex`'s convexity at `R`, combinations over `Reals/Sum`; no `ExcludedMiddle`; original, Boyd and Vandenberghe, *Convex Optimization*, chapters 2 and 3, for the statements |
-| Convexity from derivatives: a non-negative second derivative gives convexity; at a stationary point a convex function has its minimum | present | Quince `Optimization/ConvexTangent` (no `ExcludedMiddle`), `SecondDerivative` (the second-order condition under `ExcludedMiddle`, by the mean value theorem); `exp` convex; original, Boyd and Vandenberghe, *Convex Optimization*, sections 3.1.3, 3.1.4 and 4.2.3, for the statements |
+| Convex sets and convex functions on the reals; Jensen's inequality for finite convex combinations | present | Quince `Analysis/ConvexSet`, `ConvexFunction`, `Optimization/Jensen`; `Algebra/Convex`'s convexity at `R`, combinations over `Reals/Sum`; no `ExcludedMiddle`; original, Boyd and Vandenberghe, *Convex Optimization*, chapters 2 and 3, for the statements |
+| Convexity from derivatives: a non-negative second derivative gives convexity; at a stationary point a convex function has its minimum | present | Quince `Analysis/ConvexTangent` (no `ExcludedMiddle`), `Optimization/SecondDerivative` (the second-order condition under `ExcludedMiddle`, by the mean value theorem); `exp` convex in `Analysis/Young`; original, Boyd and Vandenberghe, *Convex Optimization*, sections 3.1.3, 3.1.4 and 4.2.3, for the statements |
 | Convex functions on `R`ⁿ and their gradients; least squares is convex | present | Quince `Optimization/ConvexVec`, `LeastSquaresConvex`; convexity by restriction to a segment; least squares over `R` without decidable equality; no `ExcludedMiddle`; original, Boyd and Vandenberghe, *Convex Optimization*, sections 3.1.3 and 4.2.3, for the statements |
 | Gradient descent (a): `L`-smooth functions on `R`ⁿ and the descent lemma; gradient descent with step `1/L` decreasing the objective; the `O(1/t)` rate for smooth convex functions | present | Quince `Optimization/Smooth`, `GradientDescent`; smoothness on squared norms, so no square root; under `ExcludedMiddle`; original, following Garrigos and Gower, arXiv 2301.11235, and Nesterov, *Lectures on Convex Optimization* (2018) |
 | Gradient descent (b): linear rates for strongly convex functions and under the Polyak-Łojasiewicz inequality | present | Quince `Optimization/GradientDescentLinear`; strong convexity and PL in gradient form, strong convexity giving PL; the values contract by `1 - μ/L` under PL, and the squared distance to a minimiser for strongly convex functions; under `ExcludedMiddle`; original, following the same and Karimi, Nutini and Schmidt (2016) |
@@ -601,20 +601,4 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S14-3** (review of section 14, 2026-10-21). Convexity of a real
-  function, `IsConvexOn`, and its tangent-line criterion
-  `convex_of_supported` live in `Optimization/ConvexFunction` and
-  `ConvexTangent`, above `Analysis/`, which now needs them. So
-  `Analysis/Young` proves `exp_convex` and `power_convex` by repeating
-  the tangent-line argument by hand, `exp_convex` is the statement of
-  `Optimization/SecondDerivative`'s `convex_exp` unfolded, and
-  `Analysis/GammaConvex`, `BohrMollerup` and `LogConvexUnique` write the
-  convexity of `ln Γ` out as an inequality. Fixing it gains one proof of
-  `exp`'s convexity, one tangent argument, and the Gamma function's
-  log-convexity stated as `IsConvexOn`. Builds on it: `Optimization/`'s
-  convexity files, `Jensen`, `MDP/BanditSmooth`, and section 5's Gamma
-  rows. Fix (one batch): move `ConvexSet`, `ConvexFunction` and the
-  derivative-free part of `ConvexTangent` into `Analysis/`, derive
-  `exp_convex` and `power_convex` from `convex_of_supported`, make
-  `convex_exp` the former, and state the Gamma files' convexity
-  hypotheses and conclusions as `IsConvexOn` on the positive half-line.
+None is open.
