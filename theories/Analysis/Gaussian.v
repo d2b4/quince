@@ -22,15 +22,14 @@
     Dependencies: GaussianDerivative, Pi, Improper, ImproperLine,
     ImproperExp, Sqrt, Primitive, IntegrationRules, IntegralContinuous,
     Integral, IntegralLinear, MeanValue, ExtremeValue, Exp, Derivatives,
-    Continuity;
-    Reals Axioms, Ring, Order, Inequalities, MinMax, Abs, AbsTriangle,
-    Dist; Hierarchy Operations, Notations; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
+    Continuity; Reals Axioms, Ring, Order, Inequalities, MinMax, Abs,
+    AbsTriangle, Dist; Hierarchy Operations, Notations, OrderedRing,
+    OrderedSquares; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Abs AbsTriangle Dist.
 From Quince.Analysis Require Import Continuity ExtremeValue Derivatives Exp Sqrt Integral IntegralLinear
   IntegralContinuous Primitive IntegrationRules MeanValue Improper ImproperLine ImproperExp Pi
@@ -72,7 +71,7 @@ Section Gaussian.
   Proof.
     pose proof (Rlt_le_incl _ _ (exp_pos (- (T * T * (1 + y * y))))) as e0.
     pose proof (Rlt_le_incl _ _ (atan_density_pos y)) as a0.
-    refine (Rmult_le_pos _ _ e0 a0, Rle_rewrite_r (Rmult_1_r _) (Rmult_le_both _ _ _ _ e0 a0 _
+    refine (Rmult_le_pos _ _ e0 a0, Rle_rewrite_r (Rmult_1_r _) (mult_le_both _ _ _ _ e0 a0 _
               (atan_density_le_1 y))).
     apply exp_le, Ropp_le_contravar.
     exact (Rle_rewrite_l (Rmult_1_r _) (Rmult_le_compat_l _ _ _ (Rle_0_sqr T) (one_plus_sqr_ge_1 y))).

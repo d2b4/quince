@@ -186,6 +186,9 @@ Proof. exact (ordered_ring_plus_le x y z w H1 H2). Qed.
 Lemma Rplus_lt_le_compat (x y z w : R) (H1 : x < y) (H2 : z ≤ w) : x + z < y + w.
 Proof. exact (Rlt_le_trans _ _ _ (Rplus_lt_compat_r x y z H1) (Rplus_le_compat_l y z w H2)). Qed.
 
+Lemma Rplus_le_lt_compat (x y z w : R) (H1 : x ≤ y) (H2 : z < w) : x + z < y + w.
+Proof. exact (Rle_lt_trans _ _ _ (Rplus_le_compat_r x y z H1) (Rplus_lt_compat_l y z w H2)). Qed.
+
 Lemma Rplus_lt_compat (x y z w : R) (H1 : x < y) (H2 : z < w) : x + z < y + w.
 Proof. exact (Rlt_trans _ _ _ (Rplus_lt_compat_r x y z H1) (Rplus_lt_compat_l y z w H2)). Qed.
 

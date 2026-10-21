@@ -25,25 +25,25 @@
     2. Dvoretzky's theorem with bounded sums of squares
 
     Layer: MDP.
-    Dependencies: DvoretzkyAlphaBeta, DvoretzkyL2; Probability NoiseMoment,
-    NullEvents, Filtration, LebesgueExpectation, ProbabilityMeasure;
-    Measure CondExpPos, CondExpL2, L2Hilbert, LpSpace, LpIntegrable,
-    LpSums, AELimit, ExtendedToReal, IntegralAE, IntegralAdditive,
-    IntegralLinear, IntegralScaling, Integrable, Integral, AlmostEverywhere,
-    MeasurableReal, ExtendedSeries, ExtendedReal, Measure, Borel,
-    MeasurableMap, SigmaAlgebra; Analysis SquareSums, InfiniteProduct,
-    ProductDivergent, Series, Sequences; Numbers Linarith; Reals Axioms,
-    Ring, Order, Inequalities, Abs, MinMax; Hierarchy Operations,
-    Notations, Orders, OrderedRing, HPropLattice, RangeSum; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Projective, Quotient,
-    Spaces.Nat.
+    Dependencies: DvoretzkyAlphaBeta, DvoretzkyL2; Probability
+    NoiseMoment, NullEvents, Filtration, LebesgueExpectation,
+    ProbabilityMeasure; Measure CondExpPos, CondExpL2, L2Hilbert,
+    LpSpace, LpIntegrable, LpSums, AELimit, ExtendedToReal, IntegralAE,
+    IntegralAdditive, IntegralLinear, IntegralScaling, Integrable,
+    Integral, AlmostEverywhere, MeasurableReal, ExtendedSeries,
+    ExtendedReal, Measure, Borel, MeasurableMap, SigmaAlgebra; Analysis
+    SquareSums, InfiniteProduct, ProductDivergent, Series, Sequences;
+    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs,
+    MinMax; Hierarchy Operations, Notations, Orders, OrderedRing,
+    HPropLattice, RangeSum, OrderedSquares; HoTT Basics, Types,
+    Truncations, ExcludedMiddle, Projective, Quotient, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Colimits.Quotient
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPropLattice RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPropLattice RangeSum OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series InfiniteProduct ProductDivergent SquareSums.
@@ -149,7 +149,7 @@ Section Bounds.
     assert (g0 : forall n, 0 ≤ g n) by exact (fun n => Rle_0_sqr _).
     assert (g1 : forall n, g n ≤ 1).
     { intros n. unfold g. pose proof (b0 n). pose proof (b1 n).
-      refine (Rle_trans _ _ _ (Rmult_le_compat_nonneg _ _ _ _ (b0 n) (b0 n) (b1 n) (b1 n)) _).
+      refine (Rle_trans _ _ _ (mult_le_both _ _ _ _ (b0 n) (b0 n) (b1 n) (b1 n)) _).
       rewrite Rmult_1_l. exact (Rle_refl _). }
     pose proof (sum_range_add g K N) as e1. pose proof (sum_range_add g N K) as e2.
     rewrite (nat_add_comm K N) in e1.

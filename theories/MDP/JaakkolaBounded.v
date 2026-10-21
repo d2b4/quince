@@ -43,18 +43,18 @@
     LpIntegrable, AELimit, AlmostEverywhere, Integrable, MeasurableReal,
     Measure, ExtendedSeries, ExtendedReal, Borel, MeasurableMap,
     SigmaAlgebra; Analysis Sequences, LimitAlgebra, InfiniteProduct,
-    ProductDivergent;
-    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs,
-    MinMax, Dist; Hierarchy Operations, Notations, Orders, OrderedRing,
-    RangeSum; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Projective, Quotient, Spaces.Nat, Spaces.Finite.
+    ProductDivergent; Numbers Linarith; Reals Axioms, Ring, Order,
+    Inequalities, Abs, MinMax, Dist; Hierarchy Operations, Notations,
+    Orders, OrderedRing, RangeSum, OrderedSquares; HoTT Basics, Types,
+    Truncations, ExcludedMiddle, Projective, Quotient, Spaces.Nat,
+    Spaces.Finite.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Colimits.Quotient
   Spaces.Nat.Core Spaces.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra InfiniteProduct ProductDivergent.
@@ -121,7 +121,7 @@ Section Bounded.
     assert (hm : vmax_abs n (fun j => x t j z) ≤ c')
       by exact (vmax_abs_le n _ c' (Rmax_r _ _) (fun j => Rle_trans _ _ _ (hc t j) (Rmax_l _ _))).
     pose proof (vmax_abs_nonneg n (fun j => x t j z)).
-    pose proof (Rmult_le_compat_nonneg _ _ _ _ (ltac:(linarith) : 0 ≤ 1 + vmax_abs n (fun j => x t j z))
+    pose proof (mult_le_both _ _ _ _ (ltac:(linarith) : 0 ≤ 1 + vmax_abs n (fun j => x t j z))
                   (ltac:(linarith) : 0 ≤ 1 + vmax_abs n (fun j => x t j z))
                   (ltac:(linarith) : 1 + vmax_abs n (fun j => x t j z) ≤ 1 + c')
                   (ltac:(linarith) : 1 + vmax_abs n (fun j => x t j z) ≤ 1 + c')) as k.

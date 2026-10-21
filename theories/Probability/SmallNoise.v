@@ -24,18 +24,19 @@
     LebesgueExpectation, ProbabilityMeasure; Measure L2Inner,
     LpIntegrable, AlmostEverywhere, SimpleFunction, MeasurableReal,
     Measure, ExtendedReal, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    SeriesThresholds, AbsoluteSeries, Series,
-    Sequences, InfiniteProduct, Sqrt; Numbers Linarith; Reals Axioms,
-    Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations,
-    Orders, OrderedRing, HPropLattice, Subsets, RangeSum; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Spaces.Nat.
+    SeriesThresholds, AbsoluteSeries, Series, Sequences,
+    InfiniteProduct, Sqrt; Numbers Linarith; Reals Axioms, Ring, Order,
+    Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations,
+    Orders, OrderedRing, HPropLattice, Subsets, RangeSum,
+    OrderedSquares; HoTT Basics, Types, Truncations, ExcludedMiddle,
+    Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPropLattice Subsets
-  RangeSum.
+  RangeSum OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import InfiniteProduct Sqrt Sequences Series AbsoluteSeries SeriesThresholds.
@@ -99,6 +100,6 @@ Section Noise.
       destruct hm. change (alpha k * alpha k ≤ Y k x * Y k x).
       rewrite <- ((Rabs_mult (Y k x) (Y k x))^ @ Rabs_pos_eq _ (Rle_0_sqr (Y k x))).
       pose proof (Rlt_le_incl _ _ (threshold_pos (fun n => l2_inner (pmeasure P) (Y n) (Y n)) l k)) as a0.
-      exact (Rmult_le_compat_nonneg _ _ _ _ a0 a0 (Rlt_le_incl _ _ c) (Rlt_le_incl _ _ c)).
+      exact (mult_le_both _ _ _ _ a0 a0 (Rlt_le_incl _ _ c) (Rlt_le_incl _ _ c)).
   Qed.
 End Noise.

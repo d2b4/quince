@@ -34,14 +34,14 @@
 
     Layer: Analysis.
     Dependencies: Exp, Ln, Sequences, LimitAlgebra; Reals Axioms, Ring,
-    Order, Inequalities; Hierarchy Operations, Notations, RangeSum; HoTT
-    Basics, Types, Spaces.Nat.
+    Order, Inequalities; Hierarchy Operations, Notations, RangeSum,
+    OrderedRing, OrderedSquares; HoTT Basics, Types, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
+From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedRing OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Analysis Require Import Exp Ln Sequences LimitAlgebra.
 Local Open Scope hierarchy_scope.
@@ -61,25 +61,18 @@ Proof.
   induction n as [| n IH]; [exact (Rlt_le_incl _ _ Rlt_0_1) |]. exact (Rmult_le_pos _ _ IH (h n)).
 Qed.
 
-Lemma Rmult_le_compat_nonneg (x y u v : R) (hx : 0 ≤ x) (hu : 0 ≤ u) (hxy : x ≤ y) (huv : u ≤ v)
-  : x * u ≤ y * v.
-Proof.
-  refine (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ hu hxy) _).
-  exact (Rmult_le_compat_l _ _ _ (Rle_trans _ _ _ hx hxy) huv).
-Qed.
-
 Lemma prod_range_le (a b : nat -> R) (h0 : forall k, 0 ≤ a k) (h : forall k, a k ≤ b k) (n : nat)
   : prod_range a n ≤ prod_range b n.
 Proof.
   induction n as [| n IH]; [exact (Rle_refl _) |].
-  exact (Rmult_le_compat_nonneg _ _ _ _ (prod_range_nonneg a h0 n) (h0 n) IH (h n)).
+  exact (mult_le_both _ _ _ _ (prod_range_nonneg a h0 n) (h0 n) IH (h n)).
 Qed.
 
 Lemma prod_range_le_1 (a : nat -> R) (h0 : forall k, 0 ≤ a k) (h1 : forall k, a k ≤ 1) (n : nat)
   : prod_range a n ≤ 1.
 Proof.
   induction n as [| n IH]; [exact (Rle_refl _) |].
-  refine (Rle_trans _ _ _ (Rmult_le_compat_nonneg _ _ _ _ (prod_range_nonneg a h0 n) (h0 n) IH
+  refine (Rle_trans _ _ _ (mult_le_both _ _ _ _ (prod_range_nonneg a h0 n) (h0 n) IH
                              (h1 n)) _).
   rewrite Rmult_1_l. exact (Rle_refl _).
 Qed.

@@ -29,13 +29,14 @@
 
     Layer: MDP.
     Dependencies: Analysis RecursionBound, InfiniteProduct, Sequences,
-    Series; LinearAlgebra InnerProduct; Measure CondExpL2, L2Sub, L2Hilbert, L2Inner, LpSpace,
-    LpIntegrable, IntegralLinear, Integrable, MeasurableReal, Measure,
-    ExtendedReal, Borel, MeasurableMap, SigmaAlgebra; Topology
-    InnerNorm; Numbers Linarith; Reals Axioms, Ring,
-    Order, Inequalities, Abs; Hierarchy Operations, Notations, Orders,
-    OrderedRing, HPropLattice, Subsets, RangeSum; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Projective, Quotient.
+    Series; LinearAlgebra InnerProduct; Measure CondExpL2, L2Sub,
+    L2Hilbert, L2Inner, LpSpace, LpIntegrable, IntegralLinear,
+    Integrable, MeasurableReal, Measure, ExtendedReal, Borel,
+    MeasurableMap, SigmaAlgebra; Topology InnerNorm; Numbers Linarith;
+    Reals Axioms, Ring, Order, Inequalities, Abs; Hierarchy Operations,
+    Notations, Orders, OrderedRing, HPropLattice, Subsets, RangeSum,
+    OrderedSquares; HoTT Basics, Types, Truncations, ExcludedMiddle,
+    Projective, Quotient.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
@@ -43,7 +44,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
   Colimits.Quotient.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPropLattice Subsets
-  RangeSum.
+  RangeSum OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.LinearAlgebra Require Import InnerProduct.
@@ -94,7 +95,7 @@ Section Step.
     { unfold l2_inner. rewrite <- (integral_scal mu (F * F) (fun w => x w * x w)).
       refine (integral_mono mu _ _ (fun w => _)).
       rewrite <- (Rabs_square (z w)), <- (Rabs_square (x w)).
-      refine (Rle_rewrite_r _ (Rmult_le_compat_nonneg _ _ _ _ (Rabs_pos _) (Rabs_pos _) (hz w) (hz w))).
+      refine (Rle_rewrite_r _ (mult_le_both _ _ _ _ (Rabs_pos _) (Rabs_pos _) (hz w) (hz w))).
       ring_paths. }
     rewrite e, e0. linarith.
   Qed.
@@ -140,7 +141,7 @@ Section MeanSquare.
               (fun n => Rmult_lt_0_compat _ _ (hF n) (hF n)) (fun n => _)
               (fun n => l2_inner_self_nonneg mu _) mse_nonneg dvoretzky_rel (prod_lim_sqr F hP) hs).
     pose proof (Rlt_le_incl _ _ (hF n)) as h0.
-    refine (Rle_rewrite_r _ (Rmult_le_compat_nonneg _ _ _ _ h0 h0 (hF1 n) (hF1 n))). ring_paths.
+    refine (Rle_rewrite_r _ (mult_le_both _ _ _ _ h0 h0 (hF1 n) (hF1 n))). ring_paths.
   Qed.
 End MeanSquare.
 

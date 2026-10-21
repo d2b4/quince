@@ -65,12 +65,6 @@ Proof.
            (Rlt_le_trans _ _ _ h3 h) (Rlt_le_trans _ _ _ h4 h)).
 Qed.
 
-Lemma Rdist_half_tri (x y c r : R) : Rdist x y < r / 2 -> Rdist y c < r / 2 -> Rdist x c < r.
-Proof.
-  intros h1 h2. refine (Rle_lt_trans _ _ _ (Rdist_tri x c y) _).
-  exact (Rlt_rewrite_r (Rhalf_sum r) (Rplus_lt_compat _ _ _ _ h1 h2)).
-Qed.
-
 Section Param.
 
   Context `{ExcludedMiddle}.
@@ -86,9 +80,10 @@ Section Param.
     refine (Trunc_functor (-1) _ (hc x1 h1 h2 (eps / 2) (Rhalf_pos _ he))). intros [r [pr hr]].
     pose proof (Rhalf_pos r pr) as pr2. pose proof (Rhalf_lt_self r pr) as rr.
     refine (r / 2; (pr2, (r / 2; (pr2, fun y hy t x t' x' k1 k2 k3 k4 => _)))).
-    exact (dist_halves _ _ (f t0 x1) eps
-             (hr t x (Rlt_trans _ _ _ k1 rr) (Rdist_half_tri x y x1 r k2 hy))
-             (hr t' x' (Rlt_trans _ _ _ k3 rr) (Rdist_half_tri x' y x1 r k4 hy))).
+    exact (Rdist_halves _ (f t0 x1) _ eps
+             (hr t x (Rlt_trans _ _ _ k1 rr) (Rdist_halves x y x1 r k2 hy))
+             (Rlt_rewrite_l (Rdist_sym _ _)
+                (hr t' x' (Rlt_trans _ _ _ k3 rr) (Rdist_halves x' y x1 r k4 hy)))).
   Qed.
 
   (** * 3. Uniform continuity on a rectangle *)
@@ -121,8 +116,8 @@ Section Param.
       intros [rho [prho hrho]].
       pose proof (Rhalf_pos _ prho) as p2. pose proof (Rhalf_lt_self _ prho) as rr.
       refine (rho / 2; (p2, (rho / 2; (p2, fun t1 ht1 x0 k1 k2 t x t' x' q1 q2 q3 q4 => _)))).
-      exact (hrho x0 k1 k2 t x t' x' (Rdist_half_tri t t1 t0 rho q1 ht1) (Rlt_trans _ _ _ q2 rr)
-               (Rdist_half_tri t' t1 t0 rho q3 ht1) (Rlt_trans _ _ _ q4 rr)). }
+      exact (hrho x0 k1 k2 t x t' x' (Rdist_halves t t1 t0 rho q1 ht1) (Rlt_trans _ _ _ q2 rr)
+               (Rdist_halves t' t1 t0 rho q3 ht1) (Rlt_trans _ _ _ q4 rr)). }
     refine (Trunc_functor (-1) _ (tube_cover G Gmono a b ab local)). intros [rho [prho h]].
     exists rho. refine (prho, fun t x t' x' h1 h2 h3 h4 _ _ _ _ k1 k2 => _).
     exact (h t h1 h2 x h3 h4 t x t' x' (Rlt_rewrite_l (Rdist_eq t)^ prho)

@@ -77,7 +77,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Reals/MinMax.v` | original [50] |
 | `theories/Reals/Abs.v` | original (`Rabs` by the sign; Stdlib `Rbasic_fun` names) |
 | `theories/Reals/AbsTriangle.v` | original (the triangle inequalities; Stdlib `Rbasic_fun` names) |
-| `theories/Reals/Dist.v` | original (`Rdist x y := Rabs (x - y)`; Stdlib `Rfunctions` names) |
+| `theories/Reals/Dist.v` | original (`Rdist x y := Rabs (x - y)`; Stdlib `Rfunctions` names; two half steps, `Rdist_halves`, since S5-7) |
 | `theories/Reals/Completeness.v` | original [51] |
 | `theories/Reals/Archimedean.v` | original (the terms `/ INR (S n)` eventually below any positive `eps`; Stdlib `RIneq`, `Rlimit` names) |
 | `theories/Reals/Ring.v` | original (axiom-free since 2026-10-17: `Req` by decidable cases) |
@@ -140,7 +140,7 @@ Notes:
 31. (under the section hypotheses `ExcludedMiddle` and `Univalence`: trichotomy, the inverse by cases, a decidable field and an Archimedean strictly ordered ring; `Print Assumptions` shows only the kernel's gated axioms)
 32. (under `ExcludedMiddle`: completeness in the shape of `Reals/Completeness`; the bound's predicates decided to `Unit` or `Empty` to stay in the cuts' universe without resizing)
 33. (mixed transitivity, the sign of a difference, sums of positive elements, decidable paths from trichotomy, positivity of inverses; Mathlib's `lt_of_lt_of_le`, `sub_pos`, `inv_pos` for the statement list)
-34. (differences, monotone multiplication, squares in an ordered field; Mathlib's `sub_nonneg`, `mul_self_nonneg`, `mul_self_eq_zero`, `abs_le_of_sq_le_sq` for the statement list), added 2026-10-18 for section 11's inner products
+34. (differences, monotone multiplication, the product of two non-negative increasing pairs (since S5-7), squares in an ordered field; Mathlib's `sub_nonneg`, `mul_self_nonneg`, `mul_self_eq_zero`, `abs_le_of_sq_le_sq`, `mul_le_mul` for the statement list), added 2026-10-18 for section 11's inner products
 35. (Stdlib `ring` and `field` for any commutative ring or decidable field with decidable paths, generic in the carrier after `Numbers/IntRing` and `Reals/Ring`; a registering section unsets universe polymorphism)
 36. (`of_int` into any ring by the sign, the ring-map laws by the kernel's `Int_ind`, monotone and injective into a strictly ordered ring; statement list of Coq-HoTT `Classes.interfaces.integers` and Mathlib's `Int.cast`)
 37. (fraction identities by `dec_field` in one monomorphic section; `of_Q` into any ordered field by `Quotient_rec` with the ring-map laws and inverses, the latter by uniqueness of inverses; statement list of Coq-HoTT `Classes.interfaces.rationals` and Mathlib's `Rat.cast`)
@@ -154,7 +154,7 @@ Notes:
 45. (the tactic `linarith` over any `IsOrderedField`: Ltac reification whose denotation is the goal up to conversion, atoms for products of two non-constant factors and inverses of non-constant terms, the check by `vm_compute`; the user interface of Rocq Stdlib `Lra`, the name of Mathlib's `linarith`; no plugin)
 46. (eighteen lemmas of `Reals/Order` and `Reals/Inequalities` restated over any ordered field and each proved by one `linarith`, with examples of scalars and atoms, halves and thirds as inverses of constants, and quarters in several hypotheses)
 47. (since 2026-10-17 one structure axiom, `IsArchimedeanField R`, and eight for the type and operations; the laws of Stdlib's `Raxioms.v` are projections under Stdlib's names)
-48. (positivity and cancellation lemmas, opposites, two-sided addition and right multiplication, the non-negative square, after Stdlib's RIneq names; since 2026-10-19 the statements that `Hierarchy/OrderedRing`, `OrderedField` and `OrderedSquares` prove generically are those lemmas at `R`)
+48. (positivity and cancellation lemmas, opposites, two-sided addition (with `Rplus_le_lt_compat` since S5-7) and right multiplication, the non-negative square, after Stdlib's RIneq names; since 2026-10-19 the statements that `Hierarchy/OrderedRing`, `OrderedField` and `OrderedSquares` prove generically are those lemmas at `R`)
 49. (since 2026-10-17 a facade: `pow` is `Hierarchy/Power`'s `npow` at `R`, the Rocq Stdlib `Rfunctions` names projections; Bernoulli's inequality)
 50. (`Rmax`, `Rmin` as `Hierarchy/DecidablePseudoOrder`'s `dec_max`, `dec_min` at `R`, with `R`'s lattice order and lattice as instances; Stdlib `Rbasic_fun` names; `clamp lo hi y` with its bounds, fixed points and monotonicity (since S5-6))
 51. (stub: one axiom, `completeness`, Stdlib `Raxioms` shape over `R -> HProp` with truncated boundedness and inhabitation)

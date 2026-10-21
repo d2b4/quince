@@ -60,9 +60,9 @@ Proof.
   refine (Trunc_rec _ (hl _ (Rhalf_pos eps he))). intros [B1 h1].
   refine (Trunc_rec _ (hm _ (Rhalf_pos eps he))). intros [B2 h2].
   set (b := past a B1 B2). pose proof (pf b (past_a a B1 B2)) as pr.
-  refine (dist_halves l m (RiemannInt f a b pr) eps _ _).
+  refine (Rdist_halves l (RiemannInt f a b pr) m eps _ _).
   - exact (Rlt_rewrite_l (Rdist_sym _ _) (h1 b pr (past_1 a B1 B2))).
-  - exact (Rlt_rewrite_l (Rdist_sym _ _) (h2 b pr (past_2 a B1 B2))).
+  - exact (h2 b pr (past_2 a B1 B2)).
 Qed.
 
 (** * 3. Sums and scalars *)

@@ -34,19 +34,18 @@
     3. Dvoretzky's theorem, almost surely
 
     Layer: MDP.
-    Dependencies: DvoretzkyL2; Probability SmallNoise,
-    SquareMartingale, Filtration, LebesgueExpectation,
-    ProbabilityMeasure; Measure CondExpL2, L2Sub, L2Hilbert, L2Inner,
-    LpSpace, LpIntegrable, AlmostEverywhere, IntegralLinear,
-    Integrable, Integral, MeasurableReal, Measure,
-    ExtendedReal, Borel, MeasurableMap, SigmaAlgebra; Topology
-    InnerNorm; Analysis DermanSacks, SignClamp, SeriesThresholds,
-    ProductDivergent, InfiniteProduct, AbsoluteSeries, Series,
-    LimitOrder, LimitAlgebra, Sequences; Numbers Linarith; Reals
+    Dependencies: DvoretzkyL2; Probability SmallNoise, SquareMartingale,
+    Filtration, LebesgueExpectation, ProbabilityMeasure; Measure
+    CondExpL2, L2Sub, L2Hilbert, L2Inner, LpSpace, LpIntegrable,
+    AlmostEverywhere, IntegralLinear, Integrable, Integral,
+    MeasurableReal, Measure, ExtendedReal, Borel, MeasurableMap,
+    SigmaAlgebra; Topology InnerNorm; Analysis DermanSacks, SignClamp,
+    SeriesThresholds, ProductDivergent, InfiniteProduct, AbsoluteSeries,
+    Series, LimitOrder, LimitAlgebra, Sequences; Numbers Linarith; Reals
     Axioms, Ring, Order, Inequalities, Abs, AbsTriangle, Dist, MinMax;
     Hierarchy Operations, Notations, Orders, OrderedRing, HPropLattice,
-    Subsets, RangeSum; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Projective, Quotient, Spaces.Nat.
+    Subsets, RangeSum, OrderedSquares; HoTT Basics, Types, Truncations,
+    ExcludedMiddle, Projective, Quotient, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
@@ -54,7 +53,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Colimits.Quotient
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPropLattice Subsets
-  RangeSum.
+  RangeSum OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import InnerNorm.
@@ -83,7 +82,7 @@ Section Dominated.
   Proof.
     refine (islp_two_of_square mu f
               (IsIntegrable0 := integrable_dominated mu _ (fun x => g x * g x) (fun x => _))).
-    rewrite !Rabs_mult. exact (Rmult_le_compat_nonneg _ _ _ _ (Rabs_pos _) (Rabs_pos _) (h x) (h x)).
+    rewrite !Rabs_mult. exact (mult_le_both _ _ _ _ (Rabs_pos _) (Rabs_pos _) (h x) (h x)).
   Qed.
 End Dominated.
 
@@ -174,7 +173,7 @@ Section AlmostSure.
     { intros n. unfold l2_inner. refine (integral_mono (pmeasure P) _ _ (fun x => _)).
       rewrite <- (Rabs_square (signed_noise n x)), <- (Rabs_square (Ys n x)).
       pose proof (abs_sign_mult n x (Ys n x)) as b.
-      exact (Rmult_le_compat_nonneg _ _ _ _ (Rabs_pos _) (Rabs_pos _) b b). }
+      exact (mult_le_both _ _ _ _ (Rabs_pos _) (Rabs_pos _) b b). }
     refine (Rle_trans _ _ _ (sum_range_le _ _ N (fun n _ => le n)) _).
     set (q := fun n => l2_inner (pmeasure P) (Ys n) (Ys n)) in *.
     pose proof (series_rest_nonneg q q0 l hs N) as r. unfold series_rest in r. linarith.

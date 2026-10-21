@@ -82,9 +82,6 @@ Section Product.
   Lemma Rabs_minus_le (x y : R) : Rabs (x - y) ≤ Rabs x + Rabs y.
   Proof. refine (Rle_rewrite_r _ (Rabs_triang x (- y))). rewrite Rabs_Ropp. reflexivity. Qed.
 
-  Lemma Rplus_le_lt_compat (x y z w : R) : x ≤ y -> z < w -> x + z < y + w.
-  Proof. intros. linarith. Qed.
-
   Lemma block_sum_scal (f : nat -> R) (c : R) (M k : nat)
     : block_sum (fun i => f i * c) M k = block_sum f M k * c.
   Proof.

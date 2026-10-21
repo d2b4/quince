@@ -511,19 +511,4 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-Found by the second section 5 review (2026-10-20).
-
-- **S5-7. Three small inequalities are proved twice in `Analysis/`.**
-  `x ≤ y -> z < w -> x + z < y + w` is a section lemma in
-  `CauchyProduct` (`Rplus_le_lt_compat`) and in `UniformDerivative`
-  (`Rplus_le_lt`), each one call of `linarith`; the product of two
-  nonnegative increasing pairs, `a * c ≤ b * d`, is `InfiniteProduct`'s
-  `Rmult_le_compat_nonneg` and `Pi`'s `Rmult_le_both`; and two
-  distances below `e / 2` giving one below `e` is `UniformContinuity`'s
-  `dist_halves` and `ParamContinuity`'s `Rdist_half_tri`.
-  `Hierarchy/OrderedSquares` has only the one-sided `mult_le_l` and
-  `mult_le_r`, and `Reals/Dist` no halves lemma. Fixing it puts each
-  law where later files look for it. Builds on it: the four files'
-  callers. Fix: `mult_le_both` in `Hierarchy/OrderedSquares` and
-  `Rdist_halves` in `Reals/Dist`; the copies are deleted, and the two
-  `linarith` lemmas inlined.
+None is open.

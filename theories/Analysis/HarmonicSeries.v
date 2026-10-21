@@ -34,17 +34,17 @@
 
     Layer: Analysis.
     Dependencies: InfiniteProduct, ProductDivergent, InverseSquares,
-    SquareSums, Ln, Exp,
-    Sequences, LimitAlgebra, LimitOrder, Series, AbsoluteSeries; Numbers
-    Linarith; Reals Axioms, Ring, Order, Inequalities, Abs, Archimedean,
-    Sum; Hierarchy Operations, Notations, Ring, RangeSum, OrderedRing; HoTT
-    Basics, Types, Truncations, Spaces.Nat.
+    SquareSums, Ln, Exp, Sequences, LimitAlgebra, LimitOrder, Series,
+    AbsoluteSeries; Numbers Linarith; Reals Axioms, Ring, Order,
+    Inequalities, Abs, Archimedean, Sum; Hierarchy Operations,
+    Notations, Ring, RangeSum, OrderedRing, OrderedSquares; HoTT Basics,
+    Types, Truncations, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Ring RangeSum OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Ring RangeSum OrderedRing OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Archimedean Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Sequences LimitAlgebra LimitOrder Series
@@ -147,10 +147,10 @@ Section General.
     pose proof (INR_S_pos k) as p. pose proof (Rmult_lt_0_compat _ _ hc p) as r.
     assert (y0 : c * INR (S k) ≤ b + c * INR (S k)) by linarith.
     pose proof (Rmult_lt_0_compat _ _ r r) as rr.
-    pose proof (Rlt_le_trans _ _ _ rr (Rmult_le_compat_nonneg _ _ _ _ (Rlt_le_incl _ _ r)
+    pose proof (Rlt_le_trans _ _ _ rr (mult_le_both _ _ _ _ (Rlt_le_incl _ _ r)
                                          (Rlt_le_incl _ _ r) y0 y0)) as yy.
     rewrite Rabs_pos_eq by exact (Rlt_le_incl _ _ (Rinv_pos _ yy)).
-    refine (Rle_rewrite_r _ (Rinv_le_contravar _ _ rr (Rmult_le_compat_nonneg _ _ _ _
+    refine (Rle_rewrite_r _ (Rinv_le_contravar _ _ rr (mult_le_both _ _ _ _
               (Rlt_le_incl _ _ r) (Rlt_le_incl _ _ r) y0 y0))).
     field_paths. split; refine (Rlt_Req_neq' _ _); assumption.
   Qed.

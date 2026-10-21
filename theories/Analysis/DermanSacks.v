@@ -28,13 +28,14 @@
     Exp, Sequences, LimitAlgebra, LimitOrder, Series; Numbers Linarith;
     Reals Axioms, Ring, Order, Inequalities, Abs, Dist, MinMax, Sum,
     Archimedean; Hierarchy Operations, Notations, Ring, RangeSum,
-    OrderedRing; HoTT Basics, Types, Truncations, Spaces.Nat.
+    OrderedRing, OrderedSquares; HoTT Basics, Types, Truncations,
+    Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Ring RangeSum OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Ring RangeSum OrderedRing OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist MinMax Sum Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Sequences LimitAlgebra LimitOrder Series CauchyComplete
@@ -59,7 +60,7 @@ Section Divide.
     induction n as [| n IH]; [exact (Rle_refl _) |].
     assert (q : 1 ≤ 1 + b n) by (pose proof (hb0 n); linarith).
     pose proof (Rlt_le_incl _ _ Rlt_0_1) as z.
-    refine (Rle_rewrite_l _ (Rmult_le_compat_nonneg _ _ _ _ z z IH q)). ring_paths.
+    refine (Rle_rewrite_l _ (mult_le_both _ _ _ _ z z IH q)). ring_paths.
   Qed.
 
   Lemma prod_pos (n : nat) : 0 < P n.

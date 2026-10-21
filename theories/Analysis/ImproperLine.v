@@ -56,10 +56,10 @@ Proof.
   assert (AB : - K ≤ K).
   { exact (Rle_trans _ _ _ (Ropp_le_0 _ (past_a 0 K1 K2)) (past_a 0 K1 K2)). }
   pose proof (pf (- K) K AB) as pr.
-  refine (dist_halves l m (RiemannInt f (- K) K pr) eps _ _).
+  refine (Rdist_halves l (RiemannInt f (- K) K pr) m eps _ _).
   - refine (Rlt_rewrite_l (Rdist_sym _ _) (h1 _ _ pr _ (past_1 0 K1 K2))).
     exact (Ropp_le_contravar _ _ (past_1 0 K1 K2)).
-  - refine (Rlt_rewrite_l (Rdist_sym _ _) (h2 _ _ pr _ (past_2 0 K1 K2))).
+  - refine (h2 _ _ pr _ (past_2 0 K1 K2)).
     exact (Ropp_le_contravar _ _ (past_2 0 K1 K2)).
 Qed.
 

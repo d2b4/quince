@@ -20,13 +20,14 @@
     Layer: Analysis.
     Dependencies: LipschitzIntegrable, Integral, IntegralLinear,
     FunctionLimits, Continuity; Reals Axioms, Ring, Order, Inequalities,
-    Archimedean, Abs, AbsTriangle, Dist; Hierarchy Operations, Notations,
-    OrderedRing; Numbers Linarith; HoTT Basics, Types, Truncations.
+    Archimedean, Abs, AbsTriangle, Dist; Hierarchy Operations,
+    Notations, OrderedRing, OrderedSquares; Numbers Linarith; HoTT
+    Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean Abs AbsTriangle Dist.
 From Quince.Analysis Require Import FunctionLimits Continuity Integral IntegralLinear
   LipschitzIntegrable.
@@ -54,13 +55,6 @@ Proof.
   field_paths. exact (Rlt_Req_neq' _ Rlt_0_1).
 Qed.
 
-Lemma Rmult_le_both (a b c d : R) (ha : 0 ≤ a) (hc : 0 ≤ c) (ab : a ≤ b) (cd : c ≤ d)
-  : a * c ≤ b * d.
-Proof.
-  exact (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ hc ab)
-           (Rmult_le_compat_l _ _ _ (Rle_trans _ _ _ ha ab) cd)).
-Qed.
-
 Lemma atan_density_diff (y z : R)
   : atan_density y - atan_density z = (z - y) * (z + y) * (atan_density y * atan_density z).
 Proof.
@@ -80,9 +74,9 @@ Proof.
   { refine (Rle_rewrite_r _ (Rplus_le_compat _ _ _ _ h4 h2)). ring_paths. }
   rewrite (Rabs_pos_eq (z + y) s0'), (Rabs_minus_sym z y).
   refine (Rle_rewrite_r (y := Rabs (y - z) * 2 * 1) _ _); [ring_paths |].
-  refine (Rmult_le_both _ _ _ _ (Rmult_le_pos _ _ (Rabs_pos _) s0') (Rlt_le_incl _ _ p) _ _).
+  refine (mult_le_both _ _ _ _ (Rmult_le_pos _ _ (Rabs_pos _) s0') (Rlt_le_incl _ _ p) _ _).
   - exact (Rmult_le_compat_l _ _ _ (Rabs_pos _) s2).
-  - exact (Rle_rewrite_r (Rmult_1_l 1) (Rmult_le_both _ _ _ _ (Rlt_le_incl _ _ (atan_density_pos y))
+  - exact (Rle_rewrite_r (Rmult_1_l 1) (mult_le_both _ _ _ _ (Rlt_le_incl _ _ (atan_density_pos y))
              (Rlt_le_incl _ _ (atan_density_pos z)) (atan_density_le_1 y) (atan_density_le_1 z))).
 Qed.
 
@@ -112,7 +106,7 @@ Qed.
 Lemma atan_density_ge_half (x : R) (h1 : 0 ≤ x) (h2 : x ≤ 1) : / 2 ≤ atan_density x.
 Proof.
   refine (Rinv_le_contravar _ _ (one_plus_sqr_pos x) _).
-  refine (Rle_rewrite_r _ (Rplus_le_compat_l 1 _ _ (Rmult_le_both _ _ _ _ h1 h1 h2 h2))).
+  refine (Rle_rewrite_r _ (Rplus_le_compat_l 1 _ _ (mult_le_both _ _ _ _ h1 h1 h2 h2))).
   ring_paths.
 Qed.
 
@@ -142,7 +136,7 @@ Proof.
   pose proof (Rmult_lt_0_compat _ _ (Rinv_pos _ pu) (Rinv_pos _ pv)) as p.
   unfold Rdist. rewrite e, Rabs_mult, (Rabs_pos_eq _ (Rlt_le_incl _ _ p)), (Rabs_minus_sym v u).
   refine (Rle_rewrite_r (Rmult_1_r _) (Rmult_le_compat_l _ _ _ (Rabs_pos _) _)).
-  refine (Rle_rewrite_r (Rmult_1_l 1) (Rmult_le_both _ _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ pu))
+  refine (Rle_rewrite_r (Rmult_1_l 1) (mult_le_both _ _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ pu))
             (Rlt_le_incl _ _ (Rinv_pos _ pv)) _ _)).
   - refine (Rle_rewrite_r _ (Rinv_le_contravar _ _ Rlt_0_1 hu)). field_paths.
     exact (Rlt_Req_neq' _ Rlt_0_1).

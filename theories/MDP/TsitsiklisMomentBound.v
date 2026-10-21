@@ -25,7 +25,7 @@
     MeasurableMap, SigmaAlgebra; Analysis Sequences, ProductDivergent,
     InfiniteProduct; Numbers Linarith; Reals Axioms, Ring, Order,
     Inequalities, Abs, MinMax; Hierarchy Operations, Notations, Orders,
-    OrderedRing, RangeSum; HoTT Basics, Types, Truncations,
+    OrderedRing, RangeSum, OrderedSquares; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Projective, Quotient, Spaces.Nat, Spaces.Finite.
 
     License: Apache-2.0; adapted from FormalML, notice in
@@ -33,7 +33,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Colimits.Quotient
   Spaces.Nat.Core Spaces.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences ProductDivergent InfiniteProduct.
@@ -88,7 +88,7 @@ Section Moment.
     { induction t as [| t IH]; [exact (hm 0%nat) | exact (runmax_step_le _ t c' IH (hm (S t)))]. }
     assert (hM0 : 0 ≤ M t z)
       by exact (Rle_trans _ _ _ (vmax_abs_nonneg n _) (runmax_ge (fun s => vmax_abs n (fun j => x s j z)) t)).
-    pose proof (Rmult_le_compat_l _ _ _ hB (Rmult_le_compat_nonneg _ _ _ _ hM0 hM0 hM hM)). linarith.
+    pose proof (Rmult_le_compat_l _ _ _ hB (mult_le_both _ _ _ _ hM0 hM0 hM hM)). linarith.
   Qed.
 
   (** * 2. Theorem 3 with the bound *)

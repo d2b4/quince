@@ -61,9 +61,9 @@ Proof.
   pose proof (Rle_trans _ _ _ (Rmin_r _ _) (Rmin_l K1 K2) : K ≤ K1) as k1.
   pose proof (Rle_trans _ _ _ (Rmin_r _ _) (Rmin_r K1 K2) : K ≤ K2) as k2.
   pose proof (pf K Kb) as pr.
-  refine (dist_halves l m (RiemannInt f K b pr) eps _ _).
+  refine (Rdist_halves l (RiemannInt f K b pr) m eps _ _).
   - exact (Rlt_rewrite_l (Rdist_sym _ _) (h1 _ pr k1)).
-  - exact (Rlt_rewrite_l (Rdist_sym _ _) (h2 _ pr k2)).
+  - exact (h2 _ pr k2).
 Qed.
 
 Lemma improper_to_zero (f : R -> R) (a : R) (h : forall x, x < a -> f x = 0)

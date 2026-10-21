@@ -27,18 +27,18 @@
     CondExpPos, CondExpL2, L2Hilbert, LpSpace, LpIntegrable,
     AlmostEverywhere, MeasurableReal, Measure, ExtendedSeries,
     ExtendedReal, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    Sequences, InfiniteProduct, ProductDivergent; Numbers Linarith; Reals
-    Axioms, Ring, Order, Inequalities, Abs; Hierarchy Operations,
-    Notations, Orders, OrderedRing, RangeSum; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Projective, Quotient, Spaces.Nat,
-    Spaces.Finite.
+    Sequences, InfiniteProduct, ProductDivergent; Numbers Linarith;
+    Reals Axioms, Ring, Order, Inequalities, Abs; Hierarchy Operations,
+    Notations, Orders, OrderedRing, RangeSum, OrderedSquares; HoTT
+    Basics, Types, Truncations, ExcludedMiddle, Projective, Quotient,
+    Spaces.Nat, Spaces.Finite.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Colimits.Quotient
   Spaces.Nat.Core Spaces.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences InfiniteProduct ProductDivergent.
@@ -58,7 +58,7 @@ Lemma moment_one_plus_le (A y M : R) (hA : 0 ≤ A) (hy : 0 ≤ y) (hyM : y ≤ 
   : A * ((1 + y) * (1 + y)) ≤ 2 * A + 2 * A * (M * M).
 Proof.
   pose proof (Rle_0_sqr (1 - y)) as s.
-  pose proof (Rmult_le_compat_nonneg _ _ _ _ hy hy hyM hyM) as m.
+  pose proof (mult_le_both _ _ _ _ hy hy hyM hyM) as m.
   assert (q : (1 + y) * (1 + y) = 2 + 2 * (y * y) - (1 - y) * (1 - y)) by ring_paths.
   assert (k : (1 + y) * (1 + y) ≤ 2 + 2 * (M * M)) by (rewrite q; linarith).
   pose proof (Rmult_le_compat_l _ _ _ hA k) as l.

@@ -29,17 +29,18 @@
     CondExpPos, CondExpL2, L2Hilbert, LpSpace, LpIntegrable,
     AlmostEverywhere, MeasurableReal, Measure, ExtendedSeries,
     ExtendedReal, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    Sequences, ProductDivergent, InfiniteProduct; Numbers Linarith; Reals Axioms, Ring,
-    Order, Inequalities, Abs; Hierarchy Operations, Notations, Orders,
-    OrderedRing, RangeSum; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Projective, Quotient, Spaces.Nat, Spaces.Finite.
+    Sequences, ProductDivergent, InfiniteProduct; Numbers Linarith;
+    Reals Axioms, Ring, Order, Inequalities, Abs; Hierarchy Operations,
+    Notations, Orders, OrderedRing, RangeSum, OrderedSquares; HoTT
+    Basics, Types, Truncations, ExcludedMiddle, Projective, Quotient,
+    Spaces.Nat, Spaces.Finite.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Colimits.Quotient
   Spaces.Nat.Core Spaces.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences ProductDivergent InfiniteProduct.
@@ -62,7 +63,7 @@ Lemma sq_le_runmax_sq {X : Type} (n N : nat) (x : nat -> Fin n -> X -> R) (A B :
 Proof.
   pose proof (vmax_abs_nonneg n (fun j => x (t + N)%nat j z)) as h0.
   pose proof (runmax_ge (fun s => vmax_abs n (fun j => x (s + N)%nat j z)) t) as h1. cbn beta in h1.
-  pose proof (Rmult_le_compat_l _ _ _ hB (Rmult_le_compat_nonneg _ _ _ _ h0 h0 h1 h1)). linarith.
+  pose proof (Rmult_le_compat_l _ _ _ hB (mult_le_both _ _ _ _ h0 h0 h1 h1)). linarith.
 Qed.
 
 (** The moment bound [A + B ‖xₜ‖²] at [t + N] gives the bound of [MDP/TsitsiklisCombined] for the

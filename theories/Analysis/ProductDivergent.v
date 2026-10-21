@@ -27,16 +27,17 @@
     4. Examples
 
     Layer: Analysis.
-    Dependencies: InfiniteProduct, Exp, ExpDerivative, Sequences, Series;
-    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs,
-    AbsTriangle, Dist, Archimedean; Hierarchy Operations, Notations,
-    Ring, RangeSum, OrderedRing; HoTT Basics, Types, Truncations, Spaces.Nat.
+    Dependencies: InfiniteProduct, Exp, ExpDerivative, Sequences,
+    Series; Numbers Linarith; Reals Axioms, Ring, Order, Inequalities,
+    Abs, AbsTriangle, Dist, Archimedean; Hierarchy Operations,
+    Notations, Ring, RangeSum, OrderedRing, OrderedSquares; HoTT Basics,
+    Types, Truncations, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Ring RangeSum OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Ring RangeSum OrderedRing OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist
   Archimedean.
 From Quince.Numbers Require Import Linarith.
@@ -73,7 +74,7 @@ Proof.
   - rewrite prod_range_S. change (sum_range a (S n)) with (sum_range a n + a n).
     assert (e : - (sum_range a n + a n) = - sum_range a n + - a n) by ring_paths.
     rewrite e, exp_plus.
-    refine (Rmult_le_compat_nonneg _ _ _ _ _ _ IH (one_minus_le_exp (a n))).
+    refine (mult_le_both _ _ _ _ _ _ IH (one_minus_le_exp (a n))).
     + apply prod_range_nonneg. intros k. pose proof (h1 k). linarith.
     + pose proof (h1 n). linarith.
 Qed.

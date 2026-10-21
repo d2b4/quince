@@ -39,9 +39,6 @@ Section UniformDerivative.
 
   (** * 1. A bounded derivative bounds the increments *)
 
-  Lemma Rplus_le_lt (x y z w : R) : x ≤ y -> z < w -> x + z < y + w.
-  Proof. intros. linarith. Qed.
-
   Lemma increment_bound_lt (p p' : R -> R) (u v c : R) (uv : u < v)
     (hd : forall y, u ≤ y -> y ≤ v -> derivable_pt_lim p y (p' y))
     (hb : forall y, u ≤ y -> y ≤ v -> Rabs (p' y) ≤ c)
@@ -144,7 +141,7 @@ Section UniformDerivative.
     assert (lim : Rdist (quotient f x h) (quotient (fn N) x h) ≤ eps / 2 / 2).
     { refine (Rle_rewrite_l (ap Rabs _) q3). unfold quotient. ring_paths. }
     refine (Rle_lt_trans _ _ _ (Rdist_tri _ _ (quotient (fn N) x h)) _).
-    refine (Rlt_rewrite_r (Rquarter_sum eps) (Rplus_le_lt _ _ _ _ lim _)).
+    refine (Rlt_rewrite_r (Rquarter_sum eps) (Rplus_le_lt_compat _ _ _ _ lim _)).
     refine (Rle_lt_trans _ _ _ (Rdist_tri _ _ (fn' N x)) (Rplus_lt_compat _ _ _ _ _ _)).
     - exact (hdN h hh (Rlt_le_trans _ _ _ hdist (Rmin_l _ _))).
     - refine (Rlt_trans _ _ _ (hN N x (leq_refl N) (Rlt_le_incl _ _ lx) (Rlt_le_incl _ _ xh))

@@ -36,14 +36,14 @@
     Measure, Borel, MeasurableMap, SigmaAlgebra; Analysis
     InfiniteProduct; Numbers Linarith; Reals Axioms, Ring, Order,
     Inequalities, Abs, AbsTriangle, MinMax; Hierarchy Operations,
-    Notations, Orders, OrderedRing, HPropLattice; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
+    Notations, Orders, OrderedRing, HPropLattice, OrderedSquares; HoTT
+    Basics, Types, Truncations, ExcludedMiddle.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPropLattice.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPropLattice OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import InfiniteProduct.
@@ -84,7 +84,7 @@ Section Moment.
   Proof.
     refine (integrable_dominated (pmeasure P) _ (fun _ => 1) (fun x => _)).
     rewrite Rabs_mult, (Rabs_pos_eq (1 : R) ltac:(linarith)).
-    refine (Rle_trans _ _ _ (Rmult_le_compat_nonneg _ _ _ _ (Rabs_pos _) (Rabs_pos _) (hb x) (hb x)) _).
+    refine (Rle_trans _ _ _ (mult_le_both _ _ _ _ (Rabs_pos _) (Rabs_pos _) (hb x) (hb x)) _).
     rewrite Rmult_1_l. exact (Rle_refl _).
   Qed.
 

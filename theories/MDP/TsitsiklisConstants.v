@@ -22,15 +22,15 @@
 
     Layer: MDP.
     Dependencies: TsitsiklisScale; Analysis InfiniteProduct; Numbers
-    Linarith; Reals Axioms, Ring, Order, Inequalities, MinMax;
-    Hierarchy Operations, Notations, Orders, OrderedRing; HoTT Basics,
-    Types.
+    Linarith; Reals Axioms, Ring, Order, Inequalities, MinMax; Hierarchy
+    Operations, Notations, Orders, OrderedRing, OrderedSquares; HoTT
+    Basics, Types.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import InfiniteProduct.
@@ -149,8 +149,8 @@ Proof.
     assert (e : (1 + eps) * S * u = (1 + eps) * (S * u)) by ring_paths. rewrite e, Su in h.
     assert (e1 : (1 + eps) * 1 = 1 + eps) by ring_paths. rewrite e1 in h. exact h. }
   assert (Mu0 : 0 ≤ M * u) by (apply Rmult_le_pos; linarith).
-  pose proof (Rmult_le_compat_nonneg _ _ _ _ Mu0 Mu0 Mu Mu) as hMu.
-  pose proof (Rmult_le_compat_nonneg _ _ _ _ (Rlt_le_incl _ _ pu) (Rlt_le_incl _ _ pu) u1 u1) as huu.
+  pose proof (mult_le_both _ _ _ _ Mu0 Mu0 Mu Mu) as hMu.
+  pose proof (mult_le_both _ _ _ _ (Rlt_le_incl _ _ pu) (Rlt_le_incl _ _ pu) u1 u1) as huu.
   pose proof (Rmult_le_compat_l _ _ _ hA huu) as h1.
   pose proof (Rmult_le_compat_l _ _ _ hB hMu) as h2.
   assert (e : (A + B * (M * M)) * (u * u) = A * (u * u) + B * (M * u * (M * u))) by ring_paths.

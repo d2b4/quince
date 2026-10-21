@@ -36,16 +36,16 @@
 
     Layer: Analysis.
     Dependencies: InfiniteProduct, ProductDivergent, Sequences,
-    LimitAlgebra, Series, AbsoluteSeries; Numbers Linarith; Reals Axioms,
-    Ring, Order, Inequalities, Abs, Dist; Hierarchy Operations,
-    Notations, RangeSum, OrderedRing; HoTT Basics, Types, Truncations,
-    Spaces.Nat.
+    LimitAlgebra, Series, AbsoluteSeries; Numbers Linarith; Reals
+    Axioms, Ring, Order, Inequalities, Abs, Dist; Hierarchy Operations,
+    Notations, RangeSum, OrderedRing, OrderedSquares; HoTT Basics,
+    Types, Truncations, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedRing OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra Series AbsoluteSeries
@@ -209,7 +209,7 @@ Section Squares.
     refine (recursion_lim_0_le_1 (fun n => F n * F n) _ _ l (fun n => Rmult_lt_0_compat _ _ (hF n) (hF n))
               (fun n => _) (fun n => Rle_0_sqr _) (fun n => Rle_0_sqr _) hV (prod_lim_sqr F hP) hsum).
     pose proof (Rlt_le_incl _ _ (hF n)) as h0.
-    refine (Rle_rewrite_r _ (Rmult_le_compat_nonneg _ _ _ _ h0 h0 (hF1 n) (hF1 n))). ring_paths.
+    refine (Rle_rewrite_r _ (mult_le_both _ _ _ _ h0 h0 (hF1 n) (hF1 n))). ring_paths.
   Qed.
 
   Theorem recursion_sqr_root_lim_0 : Un_cv V 0.

@@ -1,8 +1,9 @@
 (** The distance between two reals, [Rdist x y := Rabs (x - y)]:
     non-negative, symmetric, zero exactly on the diagonal, the triangle
-    inequality, its behaviour under addition, opposites and scaling,
-    the two-sided bounds a small distance gives and is given by, and
-    the bound on the distance of two products.
+    inequality and its form with two half steps, its behaviour under
+    addition, opposites and scaling, the two-sided bounds a small
+    distance gives and is given by, and the bound on the distance of two
+    products.
 
     Contents:
     1. [Rdist], a metric
@@ -63,6 +64,14 @@ Proof. unfold Rdist. refine (ap Rabs _ @ Rabs_Ropp (x - y)). ring_paths. Qed.
 
 Lemma Rdist_0_r (x : R) : Rdist x 0 = Rabs x.
 Proof. unfold Rdist. apply ap. ring_paths. Qed.
+
+(** Two steps each shorter than [e / 2] make one shorter than [e]. *)
+Lemma Rdist_halves (x y z e : R) : Rdist x y < e / 2 -> Rdist y z < e / 2 -> Rdist x z < e.
+Proof.
+  intros h1 h2. refine (Rle_lt_trans _ _ _ (Rdist_tri x z y) _).
+  refine (Rlt_rewrite_r _ (Rplus_lt_compat _ _ _ _ h1 h2)).
+  refine (_ @ ap (mult e) (Rinv_l 2 (Rlt_neq 2 Rlt_0_2)) @ Rmult_1_r e). ring_paths.
+Qed.
 
 (** * 2. Two-sided bounds and products *)
 

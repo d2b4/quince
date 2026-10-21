@@ -50,13 +50,6 @@ Qed.
 
 (** * 2. Extending a modulus past a point *)
 
-Lemma dist_halves (u v w e : R) : Rdist u w < e / 2 -> Rdist v w < e / 2 -> Rdist u v < e.
-Proof.
-  intros Hu Hv.
-  refine (Rle_lt_trans _ _ _ (Rdist_tri u v w) _).
-  exact (Rlt_rewrite_r (Rhalf_sum e) (Rplus_lt_compat _ _ _ _ Hu (Rlt_rewrite_l (Rdist_sym _ _) Hv))).
-Qed.
-
 Lemma dist_past (c d x w t : R) : c - d / 2 < x -> x < w -> w ≤ t -> t ≤ c + d / 2
   -> Rdist w c ≤ d / 2.
 Proof.
@@ -92,10 +85,10 @@ Proof.
     + exact (H0 y z ay yx az zx (Rlt_le_trans _ _ _ Hyz (Rmin_l _ _))).
     + pose proof (dist_near_center c d y z (dist_past c d x z t Hx xz zt Ht)
                     (Rlt_le_trans _ _ _ Hyz (Rmin_r _ _))) as [Hz Hy].
-      exact (dist_halves _ _ _ _ (Hc y Hy) (Hc z Hz)).
+      exact (Rdist_halves _ _ _ _ (Hc y Hy) (Rlt_rewrite_l (Rdist_sym _ _) (Hc z Hz))).
   - pose proof (dist_near_center c d z y (dist_past c d x y t Hx xy yt Ht)
                   (Rlt_rewrite_l (Rdist_sym y z) (Rlt_le_trans _ _ _ Hyz (Rmin_r _ _)))) as [Hy Hz].
-    exact (dist_halves _ _ _ _ (Hc y Hy) (Hc z Hz)).
+    exact (Rdist_halves _ _ _ _ (Hc y Hy) (Rlt_rewrite_l (Rdist_sym _ _) (Hc z Hz))).
 Qed.
 
 (** * 3. Heine-Cantor *)
