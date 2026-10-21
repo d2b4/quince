@@ -1,9 +1,11 @@
-(** The Kleisli precategory of a monad. Its objects are those of [C],
-    wrapped so that its hom-types do not clash with those of [C]; a
-    morphism from [a] to [b] is a morphism [a -> T b] of [C], the
-    identity is [η_a] and [f] then [g] is [f · bind g], the laws being
-    those of bind. The left Kleisli functor sends [f] to [f · η]; the
-    right one sends [a] to [T a] and [f] to [bind f]. They are adjoint,
+(** The Kleisli precategory of a monad, the Kleisli precategory of
+    Categories/RelativeKleisli for the monad as a relative monad along
+    the identity. Its objects are those of [C], wrapped so that its
+    hom-types do not clash with those of [C]; a morphism from [a] to
+    [b] is a morphism [a -> T b] of [C], the identity is [η_a] and [f]
+    then [g] is [f · bind g], all by conversion, the laws being the
+    relative monad laws. The left Kleisli functor sends [f] to [f · η];
+    the right one sends [a] to [T a] and [f] to [bind f]. They are adjoint,
     with unit [η] and counit the identities of [T b], and the monad of
     this adjunction has the functor and the multiplication of [T].
 
@@ -13,7 +15,9 @@
     [Kleisli_adjunction_monad_eq]; Brandon Doherty) into the Coq-HoTT
     foundation; reproved with the adjunction given by unit and counit
     rather than by a natural equivalence of hom-sets, and the
-    comparison of monads stated componentwise.
+    comparison of monads stated componentwise; the precategory and the
+    two functors are those of Categories/RelativeKleisli, where
+    upstream proves the precategory laws again.
 
     Contents:
     1. The Kleisli precategory
@@ -22,14 +26,16 @@
 
     Layer: Categories.
     Dependencies: Category, Functor, NaturalTransformation, Adjunction,
-    Monad; Hierarchy Operations, Notations; HoTT Basics, Types.
+    Monad, RelativeMonad, RelativeKleisli; Hierarchy Operations,
+    Notations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Categories Require Import Category Functor NaturalTransformation Adjunction Monad.
+From Quince.Categories Require Import Category Functor NaturalTransformation Adjunction Monad
+  RelativeMonad RelativeKleisli.
 
 Section Kleisli.
 
@@ -37,32 +43,18 @@ Section Kleisli.
 
   (** * 1. The Kleisli precategory *)
 
-  Record KlOb := kl { kl_ob : C }.
+  (** [T] as a relative monad along the identity: its unit is [η] and
+      its extension [bind]. *)
+  Definition monad_relmonad : RelMonad (functor_identity C)
+    := monad_restrict (functor_identity C) T.
 
-  #[local] Instance hom_kleisli : Hom KlOb := fun a b => hom (kl_ob a) (T (kl_ob b)).
-  #[local] Instance catid_kleisli : CatId KlOb := fun a => monad_unit T (kl_ob a).
-  #[local] Instance catcomp_kleisli : CatComp KlOb
-    := fun a b c (f : hom (kl_ob a) (T (kl_ob b))) (g : hom (kl_ob b) (T (kl_ob c)))
-       => cat_comp f (bind T g).
+  Definition kleisli : PreCategory := rel_kleisli monad_relmonad.
 
-  #[local] Instance isprecategory_kleisli : IsPreCategory KlOb.
-  Proof.
-    snapply Build_IsPreCategory.
-    - intros a b. unfold hom, hom_kleisli. exact _.
-    - intros [a] [b] f. exact (unit_bind T f).
-    - intros [a] [b] f. change (hom a (T b)) in f.
-      change (cat_comp f (bind T (monad_unit T b)) = f).
-      exact (ap (cat_comp f) (bind_unit T _) @ id_right f).
-    - intros [a] [b] [c] [d] f g h.
-      change (hom a (T b)) in f. change (hom b (T c)) in g. change (hom c (T d)) in h.
-      change (cat_comp f (bind T (cat_comp g (bind T h)))
-              = cat_comp (cat_comp f (bind T g)) (bind T h)).
-      exact (ap (cat_comp f) (bind_bind T g h)^ @ assoc _ _ _).
-  Qed.
+  Example kleisli_id (a : C) : @cat_id kleisli _ _ (rkl a) = monad_unit T a := idpath.
 
-  Definition kleisli : PreCategory := Build_PreCategory KlOb _ _ _ _.
-
-  Example kleisli_id (a : C) : @cat_id kleisli _ _ (kl a) = monad_unit T a := idpath.
+  Example kleisli_comp (a b c : C) (f : hom a (T b)) (g : hom b (T c))
+    : @cat_comp kleisli _ _ (rkl a) (rkl b) (rkl c) f g = cat_comp f (bind T g)
+    := idpath.
 
   (** * 2. The Kleisli functors *)
 
@@ -75,23 +67,11 @@ Section Kleisli.
 
   Definition kl_mor {a b : C} (f : hom a b) : hom a (T b) := cat_comp f (monad_unit T b).
 
-  Definition kleisli_left : Functor C kleisli.
-  Proof.
-    snapply (Build_Functor C kleisli kl (fun a b f => kl_mor f)).
-    - intro a. exact (id_left (monad_unit T a)).
-    - intros a b c f g. change (cat_comp (cat_comp f g) (monad_unit T c)
-                                = cat_comp (cat_comp f (monad_unit T b))
-                                    (bind T (cat_comp g (monad_unit T c)))).
-      rewrite bind_comp_unit. refine (assoc' _ _ _ @ _ @ assoc _ _ _).
-      exact (ap (cat_comp f) (nt_natural (monad_unit T) g)).
-  Defined. (* data: its value is computed with *)
+  Definition kleisli_left : Functor C kleisli := rel_kleisli_left monad_relmonad.
 
-  Definition kleisli_right : Functor kleisli C.
-  Proof.
-    snapply (Build_Functor kleisli C (fun a => T (kl_ob a)) (fun a b f => bind T f)).
-    - intro a. exact (bind_unit T _).
-    - intros a b c f g. exact (bind_bind T f g)^.
-  Defined. (* data: its value is computed with *)
+  Example kleisli_left_fmor {a b : C} (f : hom a b) : fmor kleisli_left f = kl_mor f := idpath.
+
+  Definition kleisli_right : Functor kleisli C := rel_kleisli_right monad_relmonad.
 
   Example kleisli_right_fmor (a b : kleisli) (f : hom a b) : fmor kleisli_right f = bind T f
     := idpath.
@@ -112,10 +92,10 @@ Section Kleisli.
     : NatTrans (functor_compose kleisli_right kleisli_left) (functor_identity kleisli).
   Proof.
     snapply (Build_NatTrans kleisli kleisli (functor_compose kleisli_right kleisli_left)
-               (functor_identity kleisli) (fun b => @cat_id C _ (cat_idm C) (T (kl_ob b)))).
-    intros a b f. change (cat_comp (cat_comp (bind T f) (monad_unit T (T (kl_ob b))))
-                            (bind T (cat_id (T (kl_ob b))))
-                          = cat_comp (cat_id (T (kl_ob a))) (bind T f)).
+               (functor_identity kleisli) (fun b => @cat_id C _ (cat_idm C) (T (rkl_ob b)))).
+    intros a b f. change (cat_comp (cat_comp (bind T f) (monad_unit T (T (rkl_ob b))))
+                            (bind T (cat_id (T (rkl_ob b))))
+                          = cat_comp (cat_id (T (rkl_ob a))) (bind T f)).
     rewrite bind_id, id_left.
     exact (assoc' _ _ _ @ ap (cat_comp _) (monad_law1 T _) @ id_right _).
   Defined. (* data: its value is computed with *)
@@ -127,8 +107,8 @@ Section Kleisli.
                          (bind T (cat_id (T a))) = monad_unit T a).
       rewrite bind_id.
       exact (assoc' _ _ _ @ ap (cat_comp _) (monad_law1 T a) @ id_right _).
-    - intro b. change (cat_comp (monad_unit T (T (kl_ob b))) (bind T (cat_id (T (kl_ob b))))
-                       = cat_id (T (kl_ob b))).
+    - intro b. change (cat_comp (monad_unit T (T (rkl_ob b))) (bind T (cat_id (T (rkl_ob b))))
+                       = cat_id (T (rkl_ob b))).
       rewrite bind_id. exact (monad_law1 T _).
   Defined. (* data: its value is computed with *)
 

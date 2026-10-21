@@ -99,7 +99,7 @@
 | UniMath.CategoryTheory.CommaCategories | `theories/Categories/Comma.v` | 647 | reproved [32] |
 | UniMath.CategoryTheory.Monads.Monads | `theories/Categories/Monad.v` | 664 | reproved [33] |
 | UniMath.CategoryTheory.Monads.MonadAlgebras | `theories/Categories/MonadAlgebra.v` | 416 | reproved (partial: since 2026-10-21 an algebra is a `FunctorAlgebra` algebra of the functor with the property class `IsMonadAlg`, its morphisms `AlgebraMor`, the precategory induced along the inclusion; the adjunction by unit and counit) |
-| UniMath.CategoryTheory.Monads.KleisliCategory | `theories/Categories/Kleisli.v` | 441 | reproved (partial: the adjunction by unit and counit; the comparison of monads componentwise) |
+| UniMath.CategoryTheory.Monads.KleisliCategory | `theories/Categories/Kleisli.v` | 441 | reproved (partial: since 2026-10-21 the precategory and the two functors are `RelativeKleisli`'s for the monad restricted along the identity; the adjunction by unit and counit; the comparison of monads componentwise) |
 | UniMath.CategoryTheory.Exponentials | `theories/Categories/Exponential.v`, `theories/Categories/CartesianClosed.v` | 1207 | reproved [34] |
 | UniMath.CategoryTheory.Categories.HSET.Structures | `theories/Categories/CartesianClosed.v` | 636 | reproved [35] |
 | UniMath.CategoryTheory.Presheaf, with UniMath.CategoryTheory.FunctorCategory | `theories/Categories/Presheaf.v` | 429 | reproved [36] |

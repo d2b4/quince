@@ -522,18 +522,5 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-Found by the second section 7 review (2026-10-21).
-
-- **S7-6. The Kleisli category of a monad repeats that of a relative
-  monad.** `Categories/Kleisli`'s `KlOb`, its homs `a -> T b`, identity
-  `η`, composition `f · bind g`, and `kleisli_left` and `kleisli_right`
-  are, by conversion, `RelativeKleisli`'s `rel_kleisli`,
-  `rel_kleisli_left` and `rel_kleisli_right` for
-  `monad_restrict (functor_identity C) T`; the precategory laws are
-  proved twice, once from `Monad`'s bind lemmas and once from the
-  relative laws. Added by the batch of 2026-10-21 that landed relative
-  monads. Builds on it: `Kleisli`'s adjunction and monad, nothing else.
-  Fix: `kleisli` and its two functors defined as the relative ones for
-  the restriction along the identity, the adjunction and
-  `kleisli_monad_mult` kept over them, with an Example that the
-  composition is `f · bind g` by `idpath`.
+None is open. The three found by the second section 7 review
+(2026-10-21), S7-4 to S7-6, were fixed the same day.
