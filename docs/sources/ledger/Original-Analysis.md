@@ -113,6 +113,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/ImproperPower.v` | original over `Analysis/ImproperLeft`, `Rpower` and `FTC`, the integrals under `ExcludedMiddle` [53] |
 | `theories/Analysis/ImproperShift.v` | original over `Analysis/Improper`, `ImproperLeft` and `IntegralAdditive` [54] |
 | `theories/Analysis/GammaReal.v` | original over `Analysis/GammaNat`, `ImproperPower`, `ImproperShift` and `ImproperComparison`, under `ExcludedMiddle` [54] |
+| `theories/Analysis/GammaRecurrence.v` | original over `Analysis/GammaReal`, `IntegrationRules` and `ExpPolyDecay`, under `ExcludedMiddle` [55] |
 
 Notes:
 
@@ -170,3 +171,4 @@ Notes:
 52. (the integrand `tⁿ e⁻ᵗ`, continuous; `∫₀ᵇ tⁿ⁺¹ e⁻ᵗ = - bⁿ⁺¹ e⁻ᵇ + (n + 1) ∫₀ᵇ tⁿ e⁻ᵗ` by parts; `Γ (n + 2) = (n + 1) Γ (n + 1)` at infinity by `poly_exp_decay`; `∫₀^∞ tⁿ e⁻ᵗ = n!`; Flajolet and Sedgewick, *Analytic Combinatorics* (2009; the book site's PDF dated 2008/10/3), appendix B.3, p. 744, equations (10) and (11), read 2026-10-21; nothing copied)
 53. (improper integrals over `(a, b]` as limits of integrals over `[c, b]` as `c → a⁺`, mirroring `Improper` and `ImproperComparison`: uniqueness for `a < b`, sums, multiples, and comparison of non-negative functions by the least upper bound of their integrals; the derivative `s tˢ⁻¹` of `Rpower t s` for `t > 0`, `∫_c^b tˢ⁻¹ = (bˢ - cˢ) / s`, and `∫₀¹ tˢ⁻¹ = 1 / s` for `s > 0`; 2026-10-21; nothing copied)
 54. (integrals of functions agreeing on `[a, b]` equal, and so improper integrals over `[a, ∞)` and `(a, b]`; moving the lower end of an improper integral over `[a, ∞)` by Chasles' relation; a bounded integrable function's integral as its improper integral over `(a, b]`; `Γ s` for real `s > 0` as the improper integrals of `tˢ⁻¹ e⁻ᵗ` over `(0, 1]`, by comparison with `tˢ⁻¹`, and over `[1, ∞)`, its integrals merely below `n!` for `s - 1 ≤ n`; `Γ (n + 1) = n!` from `GammaNat`; Flajolet and Sedgewick, *Analytic Combinatorics* (2009; the book site's PDF dated 2008/10/3), appendix B.3, p. 744, equation (10) and the remark after (11), read for the statements; the Gamma function (b1), 2026-10-21)
+55. (`∫_c^b tˢ e⁻ᵗ = cˢ e⁻ᶜ - bˢ e⁻ᵇ + s ∫_c^b tˢ⁻¹ e⁻ᵗ` for `0 < c` by parts; the boundary term vanishing at `0` by `Rpower_small` and at infinity below `bⁿ e⁻ᵇ` by `poly_exp_decay`; `Γ (s + 1) = s Γ s` from `gamma_eq`; Flajolet and Sedgewick, *Analytic Combinatorics* (2009; the book site's PDF dated 2008/10/3), appendix B.3, p. 744, equation (11), read for the statement; the Gamma function (b2), 2026-10-21)

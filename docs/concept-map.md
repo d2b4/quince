@@ -33,7 +33,7 @@ Sources cell does not explain how a proof goes; the file header does.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21, when the Gamma function (b1) landed. Revise
+Last revised 2026-10-21, when the Gamma function (b2) landed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -143,7 +143,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Trigonometric functions (b): the least positive zero of `cos` is the map's `π / 2`; `tan` and `arctan`, and `arctan` as the integral of `1 / (1 + x²)` | present | Quince `Analysis/Reciprocal` (quotient rule, no `ExcludedMiddle`), `CosZero`, `Tan`, `Arctan` (under `ExcludedMiddle`); original, textbook statements; split 2026-10-21 |
 | The Gamma function (a): at the integers, `∫₀^∞ tⁿ e⁻ᵗ dt = n!`, by parts | present | Quince `Analysis/GammaNat`, under `ExcludedMiddle`; original, Flajolet and Sedgewick, appendix B.3, p. 744; split 2026-10-21 |
 | The Gamma function (b1): `Γ s` for real `s > 0`, improper at both ends; agreeing with (a) at `s = n + 1` | present | Quince `Analysis/ImproperShift`, `GammaReal`, under `ExcludedMiddle`; original, Flajolet and Sedgewick, appendix B.3, p. 744; split 2026-10-21 |
-| The Gamma function (b2): `Γ (s + 1) = s Γ s`, by parts on `[c, 1]` and `[1, b]` | absent | Original, following Flajolet and Sedgewick, appendix B.3; needs (b1); split 2026-10-21 |
+| The Gamma function (b2): `Γ (s + 1) = s Γ s`, by parts on `[c, 1]` and `[1, b]` | present | Quince `Analysis/GammaRecurrence`, under `ExcludedMiddle`; original, Flajolet and Sedgewick, appendix B.3, p. 744; split 2026-10-21 |
 | The Gamma function (b3): `Γ (1 / 2) = √π`, substituting `t = x²` | absent | Original, following Flajolet and Sedgewick, appendix B.3; needs (b1) and the Gaussian row; split 2026-10-21 |
 | The Gamma function (c): the Bohr–Mollerup theorem, `log Γ` convex and `Γ` the only such extension of the factorial | absent | Original; needs (b) |
 | The Gamma function (d): the Beta function, `B (x, y) = Γ x Γ y / Γ (x + y)` | absent | Original; needs (b) and section 13's integration on `R`ⁿ (a) |

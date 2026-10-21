@@ -291,15 +291,13 @@ maintain status columns.
   made without fixed universes; if not, keep `linarith` out of proofs
   about types that need large universes. Signal: the count of
   `Unset Private Polymorphic Universes` lines growing.
-- 2026-10-21: planning notes for the Gamma function (b2) and (b3); (b1)
-  landed as `Analysis/GammaReal` (`gamma`, `gamma_eq`). `Γ (s + 1) = s Γ s`
-  is by parts (`IntegrationRules.RiemannInt_by_parts_continuous`) on
-  `[c, 1]` and `[1, b]` separately, then `gamma_eq`. For `Γ (1 / 2)`,
-  `RiemannInt_substitution_le` with `f = gauss` (continuous everywhere)
-  and `phi t = Rpower t (/ 2)`, which
-  `ImproperPower.derivable_pt_lim_Rpower` differentiates for `t > 0`,
-  turns `∫_c^b` into `2 ∫ gauss` between the square roots; Sqrt has no
-  derivative lemma.
+- 2026-10-21: planning notes for the Gamma function (b3); (b1) and (b2)
+  landed as `Analysis/GammaReal` (`gamma`, `gamma_eq`) and
+  `GammaRecurrence`. For `Γ (1 / 2)`, `RiemannInt_substitution_le` with
+  `f = gauss` (continuous everywhere) and `phi t = Rpower t (/ 2)`,
+  which `ImproperPower.derivable_pt_lim_Rpower` differentiates for
+  `t > 0`, turns `∫_c^b` into `2 ∫ gauss` between the square roots;
+  Sqrt has no derivative lemma.
 - 2026-10-21: one more `linarith` pitfall, met fixing `S13-6` in
   `Measure/Integral`: an equality hypothesis with a product of two
   non-constant terms, such as `(1 - / INR (S m)) * v = v - / INR (S m) * v`,
