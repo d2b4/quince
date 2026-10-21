@@ -1,5 +1,6 @@
 (** A clamp to [[0, 1]] and the second moment of a noise term scaled by
-    a bounded factor. The clamp [max 0 (min 1 y)] is [y] on [[0, 1]], so
+    a bounded factor. The clamp [max 0 (min 1 y)] of Reals/MinMax is [y]
+    on [[0, 1]], so
     a random variable in [[0, 1]] almost surely equals its clamp almost
     surely, which is in [[0, 1]] everywhere. For [b] in [[-1, 1]]
     measurable over a sub-σ-algebra [G] and a conditional expectation of
@@ -57,32 +58,18 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. The clamp to [[0, 1]] *)
 
-Definition unit_clamp (y : R) : R := Rmax 0 (- Rmax (- (1 : R)) (- y)).
-
-Lemma unit_clamp_nonneg (y : R) : 0 ≤ unit_clamp y.
-Proof. exact (Rmax_l _ _). Qed.
-
-Lemma unit_clamp_le_one (y : R) : unit_clamp y ≤ 1.
+(** [clamp 0 1] of Reals/MinMax is at most [1] in absolute value. *)
+Lemma unit_clamp_abs (y : R) : Rabs (clamp 0 1 y) ≤ 1.
 Proof.
-  apply Rmax_lub; [linarith |].
-  pose proof (Rmax_l (- (1 : R)) (- y)). linarith.
-Qed.
-
-Lemma unit_clamp_abs (y : R) : Rabs (unit_clamp y) ≤ 1.
-Proof. rewrite (Rabs_pos_eq _ (unit_clamp_nonneg y)). exact (unit_clamp_le_one y). Qed.
-
-Lemma unit_clamp_id (y : R) (h0 : 0 ≤ y) (h1 : y ≤ 1) : unit_clamp y = y.
-Proof.
-  unfold unit_clamp. rewrite (Rmax_right (- (1 : R)) (- y)); [| linarith].
-  rewrite (Rmax_right 0 (- - y)); [exact (Ropp_involutive y) | linarith].
+  rewrite (Rabs_pos_eq _ (clamp_lo 0 1 y)). exact (clamp_hi 0 1 y (Rlt_le_incl 0 1 Rlt_0_1)).
 Qed.
 
 Section Clamp.
   Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}.
 
   Lemma measurable_unit_clamp (f : X -> R) `{!IsMeasurableMap f}
-    : IsMeasurableMap (fun x => unit_clamp (f x)).
-  Proof. unfold unit_clamp. exact _. Qed.
+    : IsMeasurableMap (fun x => clamp 0 1 (f x)).
+  Proof. unfold clamp. exact _. Qed.
 End Clamp.
 
 (** * 2. The second moment of the noise *)
@@ -130,18 +117,12 @@ End Moment.
 
 (** * 3. Examples *)
 
-Example unit_clamp_at (y : R) : unit_clamp y = Rmax 0 (- Rmax (- (1 : R)) (- y)) := idpath.
+Example unit_clamp_at (y : R) : clamp 0 1 y = Rmax 0 (Rmin 1 y) := idpath.
 
 (** Above [1] the clamp is [1]. *)
-Example unit_clamp_two : unit_clamp (1 + 1) = 1.
-Proof.
-  unfold unit_clamp. rewrite (Rmax_left (- (1 : R)) (- (1 + 1))); [| linarith].
-  rewrite (Rmax_right 0 (- - (1 : R))); [exact (Ropp_involutive 1) | linarith].
-Qed.
+Example unit_clamp_two : clamp 0 1 (1 + 1) = 1.
+Proof. apply clamp_above; linarith. Qed.
 
 (** Below [0] the clamp is [0]. *)
-Example unit_clamp_neg_one : unit_clamp (- (1 : R)) = 0.
-Proof.
-  unfold unit_clamp. rewrite (Rmax_right (- (1 : R)) (- - (1 : R))); [| linarith].
-  apply Rmax_left. linarith.
-Qed.
+Example unit_clamp_neg_one : clamp 0 1 (- (1 : R)) = 0.
+Proof. apply clamp_below. linarith. Qed.

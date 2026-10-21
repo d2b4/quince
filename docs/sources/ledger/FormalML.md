@@ -176,7 +176,7 @@ Notes:
 87. (the recursion divided by the partial products of `1 + bₙ`; the divided `δ` Cauchy by Abel's inequality; the start index removed by shifting)
 88. (the thresholds explicit from the rests, `√(√rₙ + 1/(n + 1))`, rather than chosen; the terms over the squared thresholds telescope against `2 √rₙ`, so the conclusion is partial sums bounded by `2 √l`)
 89. (the bound `|Yₙ| ≤ αₙ` with the maximum taken where it is used; the probabilities' partial sums bounded rather than summed; Markov's inequality on `Yₙ²`)
-90. (the sign replaced by the clamp of `t / a` to `[-1, 1]` at the noise threshold `a`, a composite of maxima, agreeing with the sign where `|t| > max (a, al)`; the recursion along one path stated for real sequences)
+90. (the sign replaced by the clamp of `t / a` to `[-1, 1]` at the noise threshold `a`, `Reals/MinMax`'s `clamp` (since S5-6), agreeing with the sign where `|t| > max (a, al)`; the recursion along one path stated for real sequences)
 91. (the factor `1 / (1 + Σ_{k≤n} gₖ)` explicit rather than chosen, its scaled series divergent by blocks on which the partial sums double; divergence as `cv_infty`)
 92. (`isfe_almost_condexp_sqr_bounded` to `isfe_rvsqr_rvmult_almost_01`, the second-moment bound inside `Dvoretzky_converge_W_alpha_beta_isf_seq_sum`, lines 3293-3700 read)
 93. (the finiteness lemmas an integrability instance and `Rabs` bounds; `E (w b)² ≤ c E b²` for `b` in `[-1, 1]` measurable over `G` by `Measure/CondExpPosFactor`; the clamp to `[0, 1]` replacing a factor bounded almost surely)

@@ -17,7 +17,6 @@ bin_mean the StatsBook track, stated over its own primitives as StatProofBook st
 bound a bound of an ordinal family (OrderTheory) and of a set of reals (Reals/Completeness)
 box_close a decision on rational boxes (Numbers/CutsBoxDecide) and a predicate of joint continuity (Analysis/ParamContinuity)
 chebyshev Probability/Markov states them for random variables on a finite probability space, Probability/MarkovIntegral for integrable maps on a measure space; StatsBook's variance is a formula in moments. Candidate for the next section 6 review
-clamp a clamp to [f a, f b] (Analysis/MonotoneInverse) and to [-1, 1] (Analysis/SignClamp); the second is an instance of the first's shape. Candidate for the next section 5 review
 complement a complement of an element of a finite type (Combinatorics), of a lattice element (Hierarchy/Complement) and of a subset (Hierarchy/Subsets)
 cond_prob the StatsBook track, stated over its own primitives as StatProofBook states them, beside the measure-theoretic statements of Probability/, MDP/ and LinearAlgebra/
 cut_le the order on Dedekind cuts (Numbers) and a truncation step (Probability/EtemadiBounds)

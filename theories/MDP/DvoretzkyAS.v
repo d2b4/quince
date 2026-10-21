@@ -103,21 +103,19 @@ Section AlmostSure.
   Local Notation thr := (threshold (fun n => l2_inner (pmeasure P) (Ys n) (Ys n)) l).
 
   (** The sign of [Tₙ] where [|Tₙ| ≥ αₙ], measurable over [Fₙ]. *)
-  Definition step_sign (n : nat) (x : X) : R := clamp (/ thr n * T n x).
+  Definition step_sign (n : nat) (x : X) : R := clamp (- (1 : R)) 1 (/ thr n * T n x).
 
   (** The noise turned by the sign, a martingale difference. *)
   Definition signed_noise (n : nat) (x : X) : R := Ys n x * step_sign n x.
 
   Example signed_noise_at (n : nat) (x : X)
-    : signed_noise n x = Ys n x * clamp (/ thr n * T n x) := idpath.
+    : signed_noise n x = Ys n x * clamp (- (1 : R)) 1 (/ thr n * T n x) := idpath.
 
   Lemma measurable_step_sign (n : nat) : @IsMeasurableMap X R (F n) _ (step_sign n).
   Proof.
     pose proof (mT n) as m. unfold step_sign, clamp.
-    refine (measurable_real_max (H1 := F n) _ _ (IsMeasurableMap1 := measurable_real_opp (H1 := F n) _
-              (IsMeasurableMap0 := measurable_real_max (H1 := F n) _ _
-                 (IsMeasurableMap1 := measurable_real_opp (H1 := F n) _
-                    (IsMeasurableMap0 := measurable_real_scal (H1 := F n) _ _ (IsMeasurableMap0 := m)))))).
+    refine (measurable_real_max (H1 := F n) _ _ (IsMeasurableMap1 := measurable_real_min (H1 := F n) _ _
+              (IsMeasurableMap1 := measurable_real_scal (H1 := F n) _ _ (IsMeasurableMap0 := m)))).
     all: exact (measurable_real_const (H1 := F n) _).
   Qed.
 
@@ -141,7 +139,7 @@ Section AlmostSure.
 
   Lemma abs_sign_mult (n : nat) (x : X) (y : R) : Rabs (y * step_sign n x) ≤ Rabs y.
   Proof.
-    rewrite Rabs_mult. pose proof (clamp_abs (/ thr n * T n x)) as c.
+    rewrite Rabs_mult. pose proof (clamp_abs 1 (/ thr n * T n x) (Rlt_le_incl 0 1 Rlt_0_1)) as c.
     refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ (Rabs_pos y) c)). ring_paths.
   Qed.
 

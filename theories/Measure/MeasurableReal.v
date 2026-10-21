@@ -6,16 +6,16 @@
     and their complements. Constants are measurable, as are continuous
     functions of a measurable one; sums by the grid points between two
     reals (RealDense), so products, as
-    [f g = ((f + g)^2 - (f - g)^2) / 4]; maxima; and pointwise limits of
-    sequences, as [f x ≤ t] exactly when for every [m] the terms
-    [u n x] are eventually below [t + 1 / (m + 1)].
+    [f g = ((f + g)^2 - (f - g)^2) / 4]; maxima and minima; and
+    pointwise limits of sequences, as [f x ≤ t] exactly when for every
+    [m] the terms [u n x] are eventually below [t + 1 / (m + 1)].
 
     Original; Folland, *Real Analysis*, section 2.1 (Propositions 2.3,
     2.6 and 2.7 for real-valued functions), for the statements.
 
     Contents:
     1. The ray criterion
-    2. Constants, continuous images, maxima
+    2. Constants, continuous images, maxima and minima
     3. Sums and products
     4. Pointwise limits
 
@@ -129,7 +129,7 @@ Section Real.
     : IsMeasurableMap f.
   Proof. exact (measurable_real_of_le f (measurable_le_of_gt f h)). Qed.
 
-  (** * 2. Constants, continuous images, maxima *)
+  (** * 2. Constants, continuous images, maxima and minima *)
 
   Global Instance measurable_real_const (c : R) : IsMeasurableMap (fun _ : X => c).
   Proof.
@@ -184,6 +184,17 @@ Section Real.
     - intros x w. exact (Rmax_lub _ _ _ (fst w) (snd w)).
     - intros x m. change (Rmax (f x) (g x) ≤ t) in m.
       exact (Rle_trans _ _ _ (Rmax_l _ _) m, Rle_trans _ _ _ (Rmax_r _ _) m).
+  Qed.
+
+  Global Instance measurable_real_min (f g : X -> R) `{!IsMeasurableMap f} `{!IsMeasurableMap g}
+    : IsMeasurableMap (fun x => Rmin (f x) (g x)).
+  Proof.
+    apply measurable_real_of_gt. intros t.
+    refine (measurable_ext (level_gt f t ⊓ level_gt g t) _ _ _
+              (measurable_meet _ _ (measurable_real_gt f t) (measurable_real_gt g t))).
+    - intros x w. exact (Rmin_glb_lt _ _ _ (fst w) (snd w)).
+    - intros x m. change (t < Rmin (f x) (g x)) in m.
+      exact (Rlt_le_trans _ _ _ m (Rmin_l _ _), Rlt_le_trans _ _ _ m (Rmin_r _ _)).
   Qed.
 
   (** * 3. Sums and products *)

@@ -83,7 +83,7 @@ Section Bounds.
 
   (** * 1. The sums of the expectations *)
 
-  Local Notation sq n x := (unit_clamp (beta n x) * unit_clamp (beta n x)).
+  Local Notation sq n x := (clamp 0 1 (beta n x) * clamp 0 1 (beta n x)).
 
   Local Instance integrable_clamp_square (n : nat) : IsIntegrable (pmeasure P) (fun x => sq n x).
   Proof.

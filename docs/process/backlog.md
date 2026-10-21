@@ -168,8 +168,7 @@ maintain status columns.
   (`Measure/CondExpSets`, `Probability/SquareMartingale`),
   `independent_sym` and `markov`, `chebyshev`, `variance` (finite-space
   files of `Probability/` beside the measure-theoretic ones). The next
-  review of sections 6 and 13 reads them. (The `clamp` pair is known
-  defect S5-6.)
+  review of sections 6 and 13 reads them.
 - 2026-10-20: the rocq MCP server's `rocq_start` and `rocq_query` on
   `Tensor/ExteriorLift` (and so presumably on any file over the tensor
   and exterior algebras) ran its proof server past its 4 GB cap and

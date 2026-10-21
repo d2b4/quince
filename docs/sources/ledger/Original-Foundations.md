@@ -156,7 +156,7 @@ Notes:
 47. (since 2026-10-17 one structure axiom, `IsArchimedeanField R`, and eight for the type and operations; the laws of Stdlib's `Raxioms.v` are projections under Stdlib's names)
 48. (positivity and cancellation lemmas, opposites, two-sided addition and right multiplication, the non-negative square, after Stdlib's RIneq names; since 2026-10-19 the statements that `Hierarchy/OrderedRing`, `OrderedField` and `OrderedSquares` prove generically are those lemmas at `R`)
 49. (since 2026-10-17 a facade: `pow` is `Hierarchy/Power`'s `npow` at `R`, the Rocq Stdlib `Rfunctions` names projections; Bernoulli's inequality)
-50. (`Rmax`, `Rmin` as `Hierarchy/DecidablePseudoOrder`'s `dec_max`, `dec_min` at `R`, with `R`'s lattice order and lattice as instances; Stdlib `Rbasic_fun` names)
+50. (`Rmax`, `Rmin` as `Hierarchy/DecidablePseudoOrder`'s `dec_max`, `dec_min` at `R`, with `R`'s lattice order and lattice as instances; Stdlib `Rbasic_fun` names; `clamp lo hi y` with its bounds, fixed points and monotonicity (since S5-6))
 51. (stub: one axiom, `completeness`, Stdlib `Raxioms` shape over `R -> HProp` with truncated boundedness and inhabitation)
 52. (integer divisibility is the kernel's `NatDivides` on absolute values, decidable by computation; statement list from Stdlib `Zdivide_dec`, `Zdivide_antisym`, `Zdivide_bounds`)
 53. (Bézout from the kernel's `nat_bezout`, computing; Gauss's lemma; statement list from Stdlib `Zis_gcd_bezout`, `rel_prime_bezout`, `Gauss`, `rel_prime_mult`)

@@ -513,17 +513,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 Found by the second section 5 review (2026-10-20).
 
-- **S5-6. Clamping to an interval is defined twice.**
-  `Analysis/MonotoneInverse`'s `clamp` is `Rmax (f a) (Rmin (f b) y)`
-  and `Analysis/SignClamp`'s `clamp` is the same map for `[-1, 1]`,
-  written `Rmax (-1) (- Rmax (-1) (- u))`; each proves its own bounds
-  and its value inside the interval. These are the duplicate-name
-  check's `clamp` pair, which the backlog asks this review to read.
-  Fixing it gives one clamp with its laws. Builds on it: `SignClamp`'s
-  callers in `Probability/NoiseMoment` and three `MDP/Dvoretzky*`
-  files. Fix: `clamp lo hi y` with its bounds, its fixed points and
-  its monotonicity in `Reals/MinMax`; both files use it; the pair
-  leaves `scripts/duplicate_names.txt`.
 - **S5-7. Three small inequalities are proved twice in `Analysis/`.**
   `x ≤ y -> z < w -> x + z < y + w` is a section lemma in
   `CauchyProduct` (`Rplus_le_lt_compat`) and in `UniformDerivative`

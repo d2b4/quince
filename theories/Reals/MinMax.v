@@ -3,7 +3,9 @@
     so a lattice. Each is a bound, is one of its arguments, is
     commutative and associative, and is the least upper bound or
     greatest lower bound in the non-strict and strict senses; the
-    opposite of a maximum is the minimum of the opposites.
+    opposite of a maximum is the minimum of the opposites. [clamp lo hi y]
+    is [y] moved into [[lo, hi]]: it lies there, fixes its points, sends
+    what is below or above to the nearer end, and is monotone.
 
     Original. The statements follow Rocq Stdlib's Rbasic_fun.v in name
     where a name exists there; nothing is copied. The non-strict bounds,
@@ -17,10 +19,11 @@
     3. [Rmin]
     4. Opposites
     5. The maximum of finitely many terms
-    6. Examples
+    6. Clamping to an interval
+    7. Examples
 
     Layer: Reals.
-    Dependencies: Axioms, Ring, Order, Inequalities, Hierarchy
+    Dependencies: Axioms, Ring, Order, Inequalities, Abs, Hierarchy
     Operations, Notations, RangeSum, OrderedRing, Lattice,
     LatticeOfOrder and DecidablePseudoOrder, HoTT Basics, Types,
     Spaces.Nat.
@@ -30,7 +33,7 @@
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedRing Lattice
   LatticeOfOrder DecidablePseudoOrder.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
@@ -150,10 +153,46 @@ Proof.
   - exact (Rle_trans _ _ _ IH (Rmax_l _ _)).
 Qed.
 
-(** * 6. Examples *)
+(** * 6. Clamping to an interval *)
+
+(** [y] moved into [[lo, hi]]. *)
+Definition clamp (lo hi y : R) : R := Rmax lo (Rmin hi y).
+
+Lemma clamp_lo (lo hi y : R) : lo ≤ clamp lo hi y.
+Proof. exact (Rmax_l _ _). Qed.
+
+Lemma clamp_hi (lo hi y : R) (p : lo ≤ hi) : clamp lo hi y ≤ hi.
+Proof. exact (Rmax_lub _ _ _ p (Rmin_l _ _)). Qed.
+
+Lemma clamp_id (lo hi y : R) (p : lo ≤ y) (q : y ≤ hi) : clamp lo hi y = y.
+Proof. unfold clamp. rewrite (Rmin_right _ _ q). exact (Rmax_right _ _ p). Qed.
+
+Lemma clamp_below (lo hi y : R) (p : y ≤ lo) : clamp lo hi y = lo.
+Proof. exact (Rmax_left _ _ (Rle_trans _ _ _ (Rmin_r _ _) p)). Qed.
+
+Lemma clamp_above (lo hi y : R) (p : lo ≤ hi) (q : hi ≤ y) : clamp lo hi y = hi.
+Proof. unfold clamp. rewrite (Rmin_left _ _ q). exact (Rmax_right _ _ p). Qed.
+
+Lemma clamp_mono (lo hi y z : R) (p : y ≤ z) : clamp lo hi y ≤ clamp lo hi z.
+Proof.
+  unfold clamp. refine (Rmax_lub _ _ _ (Rmax_l _ _) (Rle_trans _ _ _ _ (Rmax_r _ _))).
+  exact (Rmin_glb _ _ _ (Rmin_l _ _) (Rle_trans _ _ _ (Rmin_r _ _) p)).
+Qed.
+
+(** Clamped to [[-c, c]], a real is at most [c] in absolute value. *)
+Lemma clamp_abs (c y : R) (p : 0 ≤ c) : Rabs (clamp (- c) c y) ≤ c.
+Proof.
+  assert (q : - c ≤ c)
+    by (refine (Rle_trans _ 0 _ _ p); rewrite <- Ropp_0; exact (Ropp_le_contravar _ _ p)).
+  apply Rabs_le; [exact (clamp_lo _ _ _) | exact (clamp_hi _ _ _ q)].
+Qed.
+
+(** * 7. Examples *)
 
 Example Rmax_example : Rmax 0 1 = 1 := Rmax_right 0 1 (Rlt_le_incl 0 1 Rlt_0_1).
 
 Example Rmin_example : Rmin 0 1 = 0 := Rmin_left 0 1 (Rlt_le_incl 0 1 Rlt_0_1).
 
 Example Rmax_Rmin_absorb : Rmax 1 (Rmin 1 0) = 1 := lo_join_absorb 1 0.
+
+Example clamp_inside : clamp 0 1 0 = 0 := clamp_id 0 1 0 (Rle_refl 0) (Rlt_le_incl 0 1 Rlt_0_1).

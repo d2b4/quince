@@ -79,21 +79,10 @@ Section Increasing.
 
   Definition fab : f a ≤ f b := incr_le a b (Rle_refl a) hab (Rle_refl b).
 
-  (** [y] clamped into [f a, f b]. *)
-  Definition clamp (y : R) : R := Rmax (f a) (Rmin (f b) y).
-
-  Lemma clamp_bounds (y : R) : (f a ≤ clamp y) * (clamp y ≤ f b).
-  Proof.
-    refine (Rmax_l _ _, Rmax_lub _ _ _ fab (Rmin_l _ _)).
-  Qed.
-
-  Lemma clamp_id (y : R) : f a ≤ y -> y ≤ f b -> clamp y = y.
-  Proof.
-    intros h1 h2. unfold clamp. rewrite (Rmin_right _ _ h2). exact (Rmax_right _ _ h1).
-  Qed.
-
-  Definition finv_spec (y : R) : {x : R & ((a ≤ x) * (x ≤ b) * (f x = clamp y))%type}
-    := ivt_value f a b (clamp y) hab hc (fst (clamp_bounds y)) (snd (clamp_bounds y)).
+  (** A point of [a, b] that [f] sends to [y] clamped into [f a, f b]. *)
+  Definition finv_spec (y : R)
+    : {x : R & ((a ≤ x) * (x ≤ b) * (f x = clamp (f a) (f b) y))%type}
+    := ivt_value f a b (clamp (f a) (f b) y) hab hc (clamp_lo _ _ y) (clamp_hi _ _ y fab).
 
   Definition finv (y : R) : R := (finv_spec y).1.
 
@@ -101,7 +90,7 @@ Section Increasing.
   Proof. exact (fst (finv_spec y).2). Qed.
 
   Lemma f_finv (y : R) : f a ≤ y -> y ≤ f b -> f (finv y) = y.
-  Proof. intros h1 h2. exact (snd (finv_spec y).2 @ clamp_id y h1 h2). Qed.
+  Proof. intros h1 h2. exact (snd (finv_spec y).2 @ clamp_id _ _ y h1 h2). Qed.
 
   Lemma finv_f (x : R) : a ≤ x -> x ≤ b -> finv (f x) = x.
   Proof.
@@ -168,6 +157,3 @@ End Increasing.
 Example finv_identity (a b : R) (hab : a ≤ b) (x : R) (ax : a ≤ x) (xb : x ≤ b)
   : finv (fun x => x) a b (strict_incr_on_id a b) hab (fun x _ _ => continuity_pt_id x) x = x
   := finv_f _ _ _ _ hab _ x ax xb.
-
-Example clamp_identity (a b y : R)
-  : clamp (fun x => x) a b y = Rmax a (Rmin b y) := idpath.

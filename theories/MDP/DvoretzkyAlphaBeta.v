@@ -80,19 +80,19 @@ Section AlphaBeta.
 
   Local Notation Ys := (fun n x => w n x * beta n x).
 
-  Lemma measurable_clamp (n : nat) : @IsMeasurableMap X R (F n) _ (fun x => unit_clamp (beta n x)).
+  Lemma measurable_clamp (n : nat) : @IsMeasurableMap X R (F n) _ (fun x => clamp 0 1 (beta n x)).
   Proof. exact (measurable_unit_clamp (H1 := F n) (beta n) (IsMeasurableMap0 := mb n)). Qed.
 
   Local Instance measurable_beta (n : nat) : IsMeasurableMap (beta n)
     := fun V mV => filtration_sub n _ (mb n V mV).
 
-  Lemma clamp_ae (n : nat) : ae (pmeasure P) (fun x => unit_clamp (beta n x) = beta n x).
+  Lemma clamp_ae (n : nat) : ae (pmeasure P) (fun x => clamp 0 1 (beta n x) = beta n x).
   Proof.
-    exact (ae_mono (pmeasure P) _ _ (fun x w => unit_clamp_id _ (fst w) (snd w))
+    exact (ae_mono (pmeasure P) _ _ (fun x w => clamp_id 0 1 _ (fst w) (snd w))
              (ae_and (pmeasure P) _ _ (hb0 n) (hb1 n))).
   Qed.
 
-  Lemma abs_mult_clamp (y u : R) : Rabs (y * unit_clamp u) ≤ Rabs y.
+  Lemma abs_mult_clamp (y u : R) : Rabs (y * clamp 0 1 u) ≤ Rabs y.
   Proof.
     rewrite Rabs_mult.
     exact (Rle_rewrite_r (Rmult_1_r _) (Rmult_le_compat_l _ _ _ (Rabs_pos _) (unit_clamp_abs u))).
@@ -101,9 +101,9 @@ Section AlphaBeta.
   Global Instance islp_noise (n : nat) : IsLp (pmeasure P) 2 (Ys n).
   Proof.
     pose proof (measurable_of_sub (F n) (filtration_sub n) _ (measurable_clamp n)).
-    pose proof (islp_two_dominated (pmeasure P) (fun x => w n x * unit_clamp (beta n x)) (w n)
+    pose proof (islp_two_dominated (pmeasure P) (fun x => w n x * clamp 0 1 (beta n x)) (w n)
                   (fun x => abs_mult_clamp _ _)).
-    refine (islp_ae_eq (pmeasure P) 2 ltac:(linarith) (fun x => w n x * unit_clamp (beta n x)) _ _).
+    refine (islp_ae_eq (pmeasure P) 2 ltac:(linarith) (fun x => w n x * clamp 0 1 (beta n x)) _ _).
     exact (ae_mono (pmeasure P) _ _ (fun x e => ap (mult (w n x)) e) (clamp_ae n)).
   Qed.
 
@@ -111,7 +111,7 @@ Section AlphaBeta.
     : cond_exp (pmeasure P) (F n) (filtration_sigma n) (filtration_sub n)
         (l2_class (pmeasure P) (Ys n)) = zero_l2 (pmeasure P).
   Proof.
-    pose (phi := fun x => unit_clamp (beta n x)).
+    pose (phi := fun x => clamp 0 1 (beta n x)).
     pose proof (cond_exp_factor (pmeasure P) (F n) (filtration_sigma n) (filtration_sub n) phi
                   (measurable_clamp n) 1 (fun x => unit_clamp_abs _) (l2_class (pmeasure P) (w n))) as q.
     assert (e : l2_class (pmeasure P) (Ys n)
@@ -128,13 +128,13 @@ Section AlphaBeta.
   Proof.
     destruct (hv n) as [g [hg hc]].
     pose proof (noise_moment_bound P (F n) (filtration_sigma n) (filtration_sub n) (w n)
-                  (fun x => unit_clamp (beta n x)) (measurable_clamp n) (fun x => unit_clamp_abs _) c g hg hc)
+                  (fun x => clamp 0 1 (beta n x)) (measurable_clamp n) (fun x => unit_clamp_abs _) c g hg hc)
       as q.
     unfold l2_inner, expectation.
     rewrite (integral_ae_eq (pmeasure P) (fun x => w n x * beta n x * (w n x * beta n x))
-               (fun x => w n x * unit_clamp (beta n x) * (w n x * unit_clamp (beta n x)))),
+               (fun x => w n x * clamp 0 1 (beta n x) * (w n x * clamp 0 1 (beta n x)))),
       (integral_ae_eq (pmeasure P) (fun x => beta n x * beta n x)
-         (fun x => unit_clamp (beta n x) * unit_clamp (beta n x))).
+         (fun x => clamp 0 1 (beta n x) * clamp 0 1 (beta n x))).
     - exact q.
     - exact (ae_mono (pmeasure P) _ _ (fun x e => ap (fun t => t * t) e^) (clamp_ae n)).
     - exact (ae_mono (pmeasure P) _ _ (fun x e => ap (fun t => w n x * t * (w n x * t)) e^) (clamp_ae n)).

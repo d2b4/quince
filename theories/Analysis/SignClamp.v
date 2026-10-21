@@ -1,6 +1,6 @@
 (** The clamped sign and Dvoretzky's recursion along one path. The
-    clamp of [u] to [[-1, 1]] is the sign of [u] where [|u| ≥ 1], and is
-    a composite of maxima. If [0 < a], [|y| ≤ a] and
+    clamp of [u] to [[-1, 1]] (Reals/MinMax) is the sign of [u] where
+    [|u| ≥ 1]. If [0 < a], [|y| ≤ a] and
     [|t| ≤ max (al, (1 + b) x - g)], then with [A = max (a, al)] and [s]
     the clamp of [t / a], [|t + y| ≤ max (2 A, (1 + b) x + y s - g)]:
     where [|t| ≤ A] the sum is at most [2 A], and elsewhere [t + y] has
@@ -20,7 +20,7 @@
     sequences, so that every form of the theorem shares it.
 
     Contents:
-    1. The clamp and the step
+    1. The step
     2. Along a path
     3. Examples
 
@@ -43,36 +43,14 @@ From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Series Pro
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
-(** * 1. The clamp and the step *)
+(** * 1. The step *)
 
 Section Step.
-  (** [u] clamped to [[-1, 1]]: the sign of [u] where [|u| ≥ 1]. *)
-  Definition clamp (u : R) : R := Rmax (- (1 : R)) (- Rmax (- (1 : R)) (- u)).
-
-  Lemma clamp_one (u : R) (h : 1 ≤ u) : clamp u = 1.
-  Proof.
-    unfold clamp. rewrite (Rmax_left (- (1 : R)) (- u) ltac:(linarith)).
-    assert (e : - - (1 : R) = 1) by ring_paths. rewrite e. apply Rmax_right. linarith.
-  Qed.
-
-  Lemma clamp_neg_one (u : R) (h : u ≤ - (1 : R)) : clamp u = - (1 : R).
-  Proof.
-    unfold clamp. rewrite (Rmax_right (- (1 : R)) (- u) ltac:(linarith)).
-    assert (e : - - u = u) by ring_paths. rewrite e. exact (Rmax_left _ _ h).
-  Qed.
-
-  Lemma clamp_abs (u : R) : Rabs (clamp u) ≤ 1.
-  Proof.
-    unfold clamp. apply Rabs_le.
-    - exact (Rmax_l _ _).
-    - apply Rmax_lub; [linarith |]. pose proof (Rmax_l (- (1 : R)) (- u)). linarith.
-  Qed.
-
   (** Where [|t| > max (a, al)] and [|y| ≤ a], [t + y] has the sign of [t], which the clamp
       of [t / a] is. *)
   Lemma step_bound (t y a al xa b g : R) (ha : 0 < a) (hy : Rabs y ≤ a)
     (ht : Rabs t ≤ Rmax al ((1 + b) * xa - g))
-    : Rabs (t + y) ≤ Rmax (2 * Rmax a al) ((1 + b) * xa + y * clamp (/ a * t) - g).
+    : Rabs (t + y) ≤ Rmax (2 * Rmax a al) ((1 + b) * xa + y * clamp (- (1 : R)) 1 (/ a * t) - g).
   Proof.
     pose proof (Rle_abs y) as y1. pose proof (Rle_abs (- y)) as y2. rewrite Rabs_Ropp in y2.
     pose proof (Rmax_l a al) as m1. pose proof (Rmax_r a al) as m2.
@@ -89,13 +67,14 @@ Section Step.
       + rewrite (Rabs_pos_eq _ s) in c, w.
         assert (k : 1 ≤ / a * t).
         { rewrite <- ia. apply (Rmult_le_compat_l _ _ _ ia0). linarith. }
-        rewrite (clamp_one _ k), (Rabs_pos_eq (t + y) ltac:(linarith)).
+        rewrite (clamp_above (- (1 : R)) 1 _ ltac:(linarith) k),
+          (Rabs_pos_eq (t + y) ltac:(linarith)).
         assert (e : y * 1 = y) by ring_paths. rewrite e. linarith.
       + rewrite (Rabs_left _ s) in c, w.
         assert (k : / a * t ≤ - (1 : R)).
         { assert (e : - (1 : R) = / a * - a) by (field_paths; exact (Rlt_Req_neq' _ ha)).
           rewrite e. apply (Rmult_le_compat_l _ _ _ ia0). linarith. }
-        rewrite (clamp_neg_one _ k), (Rabs_left (t + y) ltac:(linarith)).
+        rewrite (clamp_below _ _ _ k), (Rabs_left (t + y) ltac:(linarith)).
         assert (e : y * - (1 : R) = - y) by ring_paths. rewrite e. linarith.
   Qed.
 End Step.
@@ -110,7 +89,8 @@ Theorem dvoretzky_path (x t y a al b g : nat -> R) (ha : forall n, 0 < a n)
   (ht : forall n, (N <= n)%nat -> Rabs (t n) ≤ Rmax (al n) ((1 + b n) * Rabs (x n) - g n))
   (hy : forall n, (N <= n)%nat -> Rabs (y n) ≤ a n)
   (hacv : Un_cv a 0) (halcv : Un_cv al 0) (lb : R) (hb : infinite_sum b lb)
-  (hg : cv_infty (sum_range g)) (ls : R) (hs : infinite_sum (fun n => y n * clamp (/ a n * t n)) ls)
+  (hg : cv_infty (sum_range g)) (ls : R)
+  (hs : infinite_sum (fun n => y n * clamp (- (1 : R)) 1 (/ a n * t n)) ls)
   : Un_cv x 0.
 Proof.
   apply Un_cv_abs_0.
@@ -124,7 +104,8 @@ Proof.
     refine (Un_cv_squeeze (fun _ => 0) _ (fun n => a n + al n) _ (Un_cv_const _) pc m0 (fun n => _)).
     pose proof (ha n). pose proof (hal0 n). apply Rmax_lub; linarith. }
   (* [|xₙ|] follows the recursion of Derman and Sacks from [N] on *)
-  refine (derman_sacks (fun n => 2 * Rmax (a n) (al n)) b g (fun n => y n * clamp (/ a n * t n))
+  refine (derman_sacks (fun n => 2 * Rmax (a n) (al n)) b g
+            (fun n => y n * clamp (- (1 : R)) 1 (/ a n * t n))
             (fun n => Rabs (x n)) (fun n => _) hb0 hg0 (fun n => Rabs_pos _) mcv lb hb ls hs hg N
             (fun n hn => _)).
   - pose proof (m0 n). linarith.
@@ -133,5 +114,5 @@ Qed.
 
 (** * 3. Examples *)
 
-Example clamp_two : clamp 2 = 1.
-Proof. apply clamp_one. linarith. Qed.
+Example clamp_two : clamp (- (1 : R)) 1 2 = 1.
+Proof. apply clamp_above; linarith. Qed.
