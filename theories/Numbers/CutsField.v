@@ -5,7 +5,8 @@
     holds, [x = 0] follows constructively. The reciprocal is that of
     CutsInv on positive cuts, its negation on negative cuts, and zero at
     zero. Excluded middle is the kernel's, taken as a hypothesis here
-    and never as a global axiom.
+    and never as a global axiom. The constructive ordered field, over
+    an apartness rather than decidable trichotomy, is left for later.
 
     Original. The statement is the HoTT Book's (section 11.2), cited for
     its statement only; the proofs are written fresh.

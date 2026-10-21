@@ -64,13 +64,13 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Rationals (b): Q as a quotient of pairs of integers; ring and decidable field | present | Quince `Numbers/Rationals` (over the kernel's `Colimits.Quotient`), `RationalsRing`, `RationalsField` (decidable paths without univalence; a field and integral domain under Funext); re-proved from Coq-HoTT `Classes.implementations.field_of_fractions` |
 | Rationals (c): the order on Q, total and compatible with the field; retire `Reals/Construction/` | present | Quince `Numbers/RationalsOrder` (decidable by computation), `RationalsOrderedField`, `IntSign`; no axiom, no Funext. `Reals/Construction/` retired 2026-10-17; nothing in `theories/` imports above the kernel line |
 | Reals, axiomatic: Archimedean ordered field | present | Quince `Reals/Axioms` (one structure axiom `IsArchimedeanField R` over section 1, the laws of Rocq Stdlib's `Raxioms` projected from it), `Ring`, `Order` |
-| Reals, constructed (a): two-sided Dedekind cuts over `Numbers/Rationals` and their equality; the cuts live one universe above their predicates, with no resizing | present | Quince `Numbers/RationalsTactic`, `Numbers/Cuts`; HoTT Book section 11.2, statements only, proofs written fresh; decided 2026-10-17: a model of `Reals/Axioms`, not a replacement, so `R` stays an axiom and nothing downstream changes; no Cauchy higher inductive-inductive type, no private inductive, no UniMath port |
+| Reals, constructed (a): two-sided Dedekind cuts over `Numbers/Rationals` and their equality; the cuts live one universe above their predicates, with no resizing | present | Quince `Numbers/RationalsTactic`, `Numbers/Cuts`; HoTT Book section 11.2, statements only |
 | Reals, constructed (b1): the additive group of cuts: addition, negation, zero, commutativity, associativity, unit, inverses | present | Quince `Numbers/RationalsArchimedean`, `CutsApprox`, `CutsAdd`, `CutsAddLaws`; HoTT Book section 11.2, statements only |
 | Reals, constructed (b2a): multiplication of cuts is a cut and is commutative | present | Quince `Numbers/RationalsMinMax`, `QIntervals`, `CutsBox`, `CutsBoxDecide` (locatedness through narrow boxes), `CutsMult`; HoTT Book section 11.2, statements only |
 | Reals, constructed (b2b): the unit, associativity and distributivity of multiplication | present | Quince `Numbers/CutsSep`, `CutsMultLaws`; HoTT Book section 11.2, statements only |
 | Reals, constructed (c): the order on cuts and the Archimedean property | present | Quince `Numbers/CutsOrder`, `CutsOrderAlg`; HoTT Book section 11.2, statements only |
 | Reals, constructed (d1): the reciprocal of a positive cut, and the product with it is one | present | Quince `Numbers/CutsInv`, `CutsInvLaw` (constructive); HoTT Book section 11.2, statements only |
-| Reals, constructed (d2): the field, and the cuts an `IsArchimedeanField` instance under a section hypothesis `ExcludedMiddle` (`Reals/Axioms` is classical: `IsOrderedField` carries decidable trichotomy) | present | Quince `Numbers/CutsRing`, `CutsField` (under `ExcludedMiddle` and `Univalence` as section hypotheses); HoTT Book section 11.2; the kernel's `ExcludedMiddle`, never a global axiom; needs (d1). The constructive ordered field over an apartness stays a later refinement |
+| Reals, constructed (d2): the field, and the cuts an `IsArchimedeanField` instance | present | Quince `Numbers/CutsRing`, `CutsField` (under `ExcludedMiddle`); HoTT Book section 11.2, statements only |
 | Reals, constructed (e): completeness of the cuts, discharging the axiom of `Reals/Completeness` in the model | present | Quince `Numbers/CutsComplete` (under `ExcludedMiddle`); HoTT Book section 11.2; needs (d) |
 | Ring and field tactic bridge | present | Quince `Reals/Ring` (axiom-free since 2026-10-17: the Prop-valued equality has its carrier as a parameter, so it eliminates into paths); Stdlib `Ring`, `Field` through the allow-list |
 | Linear arithmetic (a): the rationals into any ordered field: `of_Q` an injective, order-preserving and order-reflecting ring map, agreeing with `of_nat` and `of_int` | present | Quince `Numbers/OfInt`, `OfQ`, `OfQOrder`, over `Hierarchy/OrderedField` and `Numbers/DecFieldTactic`; original, Coq-HoTT `Classes.theory.rationals`, `Classes.orders.fields` for the statement list only |
@@ -503,19 +503,7 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 ## Known defects, in the order the process takes them
 
-Found by the second section 2 review (2026-10-20); `S2-4` was fixed
-in `29db512`, and `S2-5` by the commit that removed its entry. IDs
-are stable ([reviewing.md](process/reviewing.md)).
-
-- **S2-6. Section 2's rows explain proofs and history.** The rows of
-   reals constructed (a) (490 characters) and (d2) (485) carry dates
-   and decisions that belong
-   in file headers and commit messages, against this map's rule that a
-   Sources cell names sources and files. Fixing it lets planning compare
-   the rows with their neighbours. Builds on it: nothing in `theories/`.
-   Fix: cut the two rows to their sources and files, moving any fact
-   not already in a file header there. (Linear arithmetic (d), the
-   third row found, was cut by the library-wide row cleanup `bf371e3`.)
+IDs are stable ([reviewing.md](process/reviewing.md)).
 
 Found by the second section 3 review (2026-10-20).
 

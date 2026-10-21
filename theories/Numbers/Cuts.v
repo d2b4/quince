@@ -10,7 +10,10 @@
 
     The cuts live one universe above their predicates; no resizing is
     used. They are a model of Reals/Axioms to be built in the rows of
-    concept-map section 2 that follow; R itself stays an axiom.
+    concept-map section 2 that follow, not a replacement for it: R
+    itself stays an axiom, so nothing downstream changes. Neither the
+    HoTT Book's Cauchy reals, a higher inductive-inductive type, nor a
+    private inductive is used, and nothing is ported from UniMath.
 
     Original. The definition is the HoTT Book's (section 11.2,
     definition 11.2.1), cited for its statements only; the proofs are
