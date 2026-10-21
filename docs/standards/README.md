@@ -13,7 +13,7 @@ runs it.
 | What goes in a file and how it starts | [file-layout.md](file-layout.md) | Yes (header, size) |
 | What a file may import, and the layer order | [imports-and-layers.md](imports-and-layers.md) | Yes (Stdlib allow-list, layer order) |
 | How things are named | [naming.md](naming.md) | Partly (one name in one file) |
-| How proofs are written and what may be assumed | [proofs.md](proofs.md) | Yes (Admitted, Axiom) |
+| How proofs are written and what may be assumed | [proofs.md](proofs.md) | Yes (Admitted, Axiom, a comment on every Defined) |
 | How structures are defined: one tower, unbundled classes | [hierarchy.md](hierarchy.md) | Not yet (checks on the backlog) |
 | What is imported from Coq-HoTT and what is re-proved | [kernel.md](kernel.md) | Yes (kernel-line check) |
 | What makes the repository portable | [portability.md](portability.md) | Partly (pins) |

@@ -34,6 +34,12 @@ for f in "${VFILES[@]}"; do
     lines=$(wc -l < "$f")
     [ "$lines" -le "$MAX_LINES" ] || warn "$f has $lines lines (guideline $MAX_LINES; split by subject, never compress)"
 
+    # Every Defined. says why it stays transparent, in a comment on its
+    # line (standards: proofs.md, since 2026-10-20).
+    while IFS= read -r hit; do
+        report "$f:${hit%%:*} ends a proof in Defined. with no comment saying why it stays transparent (use Qed., or add (* computes: ... *) or (* data: ... *))"
+    done < <(grep -nE '\bDefined\.' "$f" | grep -vE 'Defined\.[[:space:]]*\(\*')
+
     # No Admitted on main; a deliberate stub must carry the marker (standards: proofs.md).
     if grep -q '^ *Admitted\.' "$f" && ! grep -q 'TODO: stuck' "$f"; then
         report "$f uses Admitted without a 'TODO: stuck' marker"

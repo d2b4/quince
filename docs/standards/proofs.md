@@ -11,6 +11,13 @@ lemma. One step per lemma makes the next port of the same result cheap.
 **`Defined` for data, `Qed` for propositions.** A definition or
 equivalence that later code computes with ends in `Defined`. A proof of
 an `hProp` ends in `Qed` unless something must reduce through it.
+Every `Defined.` carries a comment on the same line saying why the
+proof stays transparent: `Defined. (* computes: the Example in Foo
+reduces through it *)` for a proof something reduces through, `Defined.
+(* data: ... *)` for a definition of data. `scripts/check_standards.sh`
+fails on a `Defined.` with no comment after it on its line, for
+propositions and data alike (since 2026-10-20, at Dan Blick's request:
+`Defined` on a proposition was a finding in 9 of the first 18 reviews).
 
 **Equality goals over the reals** use `ring_paths` and `field_paths`
 from `theories/Reals/Ring.v`; inequalities use the lemmas in
