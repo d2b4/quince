@@ -518,4 +518,32 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None is open. The last, S6-14, was fixed on 2026-10-20.
+Found by the first section 17 review (2026-10-20).
+
+- **S17-1. Graph paths' fold does not compute.**
+  `Combinatorics/GraphPaths`' `gpaths_ind` ends in `Qed`, and `gfoldr`,
+  and through it `gconcat`, `gappend` and `greverse`, are defined by it,
+  so each is stuck: `Eval compute` of the length of `reduces_map f
+  (reduces_step r)` stops at `gpaths_ind`. Their `Defined. (* data: its
+  value is computed with *)` comments are false, and no Example checks a
+  concatenation or a reversal. Builds on it: `Combinatorics/EquivRelClosure`
+  and section 17's `TypeTheory/Rewriting`, whose `reduces_trans`,
+  `reduces_map`, `reduces_flatten`, `convertible_sym` and
+  `convertible_trans` are folds. Fix: `gpaths_ind` transparent, with a
+  `computes:` comment naming the folds; an Example in `GraphPaths` that a
+  concatenation and a reversal of short paths have the expected length by
+  `idpath`.
+- **S17-2. Rewriting's theorems return data but end in `Qed`.**
+  `TypeTheory/Rewriting`'s header says every notion is a type "so the
+  proofs compute", but `churchrosser_of_semiconfluent`,
+  `confluent_of_churchrosser` and the other theorems returning a
+  `Joinable` (a common reduct with two reductions), here and in
+  `TypeTheory/RewritingDiamond` (`strip_strongly_confluent` to
+  `hindley_rosen`), end in `Qed`, so no common reduct they build can be
+  computed. Builds on it: only the two files; the next node of section 17
+  (Newman's lemma, unique normal forms) returns the same data. Fix, after
+  S17-1: those ending in a `Joinable` or a reduction made `Defined` with
+  `computes:` comments, and one Example computing the common reduct that
+  `churchrosser_of_semiconfluent` gives for a small relation by `idpath`;
+  or, if that Example cannot be made to reduce, the header's claim
+  corrected instead.
