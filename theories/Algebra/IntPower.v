@@ -106,9 +106,9 @@ Section Abelian.
   Proof.
     revert z. srapply Int_ind.
     - exact (monoid_unit_l e)^.
-    - intros n IH. cbn beta in *. rewrite !pow_succ, IH. exact (ab_interchange _ _ _ _).
+    - intros n IH. cbn beta in *. rewrite !pow_succ, IH. exact (abgroup_interchange _ _ _ _).
     - intros n IH. cbn beta in *. rewrite !pow_pred, IH, (group_inv_op g h), (abgroup_comm (inv h)).
-      exact (ab_interchange _ _ _ _).
+      exact (abgroup_interchange _ _ _ _).
   Qed.
 
   #[local] Instance plus_ab_power : Plus A := op.

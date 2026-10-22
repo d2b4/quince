@@ -18,13 +18,13 @@
     Dependencies: Density; Analysis Continuity, Derivatives, Integral,
     IntegralAdditive, IntegralPiecewise, ImproperLine,
     ImproperPiecewise; Reals Axioms, Ring, Order, Inequalities;
-    Hierarchy Operations, Notations; HoTT Basics, Types,
+    Hierarchy Operations, Notations, Ring; HoTT Basics, Types,
     ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations Ring.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Analysis Require Import Continuity Derivatives Integral IntegralAdditive
   IntegralPiecewise ImproperLine ImproperPiecewise.
@@ -151,9 +151,6 @@ Section Uniform.
 
   Example unif_mean_unfold : unif_mean = (a + b) / 2 := idpath.
 
-  Lemma times_zero (x : R) : x * 0 = 0.
-  Proof. ring_paths. Qed.
-
   Lemma derivable_lin (c x : R) : derivable_pt_lim (fun y => y - c) x (1 - 0).
   Proof. exact (derivable_pt_lim_minus _ _ x _ _ (derivable_pt_lim_id x) (derivable_pt_lim_const c x)). Qed.
 
@@ -166,8 +163,8 @@ Section Uniform.
     refine (transport (is_improper _) _
               (improper_compact_primitive _ (fun y => (y - 0) * c)
                  (fun y => c / 2 * ((y - 0) * (y - 0))) a b ab'
-                 (fun x h => ap (fun z => x * z) (unif_below x h) @ times_zero x)
-                 (fun x h => ap (fun z => x * z) (unif_above x h) @ times_zero x)
+                 (fun x h => ap (fun z => x * z) (unif_below x h) @ ring_mult_0_r x)
+                 (fun x h => ap (fun z => x * z) (unif_above x h) @ ring_mult_0_r x)
                  (fun x h1 h2 => ap (fun z => x * z) (unif_open a b (Rle_refl a) (Rle_refl b) x h1 h2)
                                  @ e0 x)
                  (fun x => derivable_continuous_pt _ x _ (dh x)) (fun x => _))).
@@ -188,8 +185,8 @@ Section Uniform.
     refine (transport (is_improper _) _
               (improper_compact_primitive _ (fun y => (y - m) * (y - m) * c)
                  (fun y => c / 3 * ((y - m) * (y - m) * (y - m))) a b ab'
-                 (fun x h => ap (fun z => (x - m) * (x - m) * z) (unif_below x h) @ times_zero _)
-                 (fun x h => ap (fun z => (x - m) * (x - m) * z) (unif_above x h) @ times_zero _)
+                 (fun x h => ap (fun z => (x - m) * (x - m) * z) (unif_below x h) @ ring_mult_0_r _)
+                 (fun x h => ap (fun z => (x - m) * (x - m) * z) (unif_above x h) @ ring_mult_0_r _)
                  (fun x h1 h2 => ap (fun z => (x - m) * (x - m) * z)
                                    (unif_open a b (Rle_refl a) (Rle_refl b) x h1 h2))
                  (fun x => derivable_continuous_pt _ x _ (dh x)) (fun x => _))).

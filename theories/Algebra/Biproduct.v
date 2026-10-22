@@ -25,13 +25,13 @@
 
     Layer: Algebra.
     Dependencies: GroupHom, AbHom; Hierarchy Operations, Notations,
-    Monoid, AlgebraStructures; HoTT Basics, Types.
+    Monoid, Group, AlgebraStructures; HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Monoid AlgebraStructures.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group AlgebraStructures.
 From Quince.Algebra Require Import GroupHom AbHom.
 
 Section Biproduct.
@@ -106,7 +106,7 @@ Section Biproduct.
     `{!IsGroupHom opA opY f} `{!IsGroupHom opB opY g} : IsGroupHom biprod_op opY (biprod_rec f g).
   Proof.
     constructor. intros x y. unfold biprod_rec. cbn.
-    rewrite (grouphom_op f), (grouphom_op g). exact (ab_interchange _ _ _ _).
+    rewrite (grouphom_op f), (grouphom_op g). exact (abgroup_interchange _ _ _ _).
   Qed.
 
   Lemma biprod_rec_beta_inl (f : A -> Y) (g : B -> Y) `{!IsGroupHom opB opY g} (a : A)

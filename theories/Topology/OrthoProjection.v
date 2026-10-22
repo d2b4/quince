@@ -151,16 +151,10 @@ Section Projection.
              (snd (nearest_subspace_iff ip M x y) (my, p))).
   Qed.
 
-  Lemma plus_minus_cancel (a x : V) : a + (x - a) = x.
-  Proof.
-    refine (ap (plus a) (abgroup_comm x (- a)) @ sg_assoc (op := plus) _ _ _ @ _).
-    exact (ap (fun v => v + x) (group_inv_r (op := plus) a) @ monoid_unit_l (op := plus) x).
-  Qed.
-
   Theorem orthogonal_decomposition (x : V)
     : prod (prod (M (ortho_proj x)) (orthogonal_complement ip M (x - ortho_proj x)))
         (ortho_proj x + (x - ortho_proj x) = x).
-  Proof. exact ((ortho_proj_mem x, ortho_proj_perp x), plus_minus_cancel _ x). Qed.
+  Proof. exact ((ortho_proj_mem x, ortho_proj_perp x), abgroup_op_inv_cancel (op := plus) _ x). Qed.
 
   Lemma ortho_proj_of_mem (x : V) (mx : M x) : ortho_proj x = x.
   Proof.

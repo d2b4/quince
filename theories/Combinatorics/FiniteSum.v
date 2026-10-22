@@ -96,7 +96,7 @@ Section FiniteSum.
   Proof.
     induction n as [| n IH].
     - exact (monoid_unit_l 0)^.
-    - exact (ap (fun w => w + _) (IH _ _) @ monoid_interchange (op := plus) _ _ _ _).
+    - exact (ap (fun w => w + _) (IH _ _) @ commonoid_interchange (op := plus) _ _ _ _).
   Qed.
 
   Lemma fsum_zero {X : Type} `{Finite X} : fsum (fun _ : X => 0) = 0.

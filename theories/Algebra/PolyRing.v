@@ -21,13 +21,13 @@
     Layer: Algebra.
     Dependencies: AbHom, CRingNormal, CRingTactic, RingHom, Module,
     PolyList, PolyCongruence, Polynomial; Hierarchy Operations,
-    Notations, Monoid, Ring, AlgebraStructures; HoTT Basics, Types,
+    Notations, Monoid, Group, Ring, AlgebraStructures; HoTT Basics, Types,
     Spaces.Nat, Spaces.List, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring AlgebraStructures.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring AlgebraStructures.
 From Quince.Algebra Require Import AbHom CRingNormal CRingTactic RingHom Module PolyList
   PolyCongruence Polynomial.
 
@@ -52,7 +52,7 @@ Section PolyRing.
     - change (scalar (a + b) (pclass q) + shift (pclass (padd p p') * pclass q)
               = (scalar a (pclass q) + shift (pclass p * pclass q))
                 + (scalar b (pclass q) + shift (pclass p' * pclass q))).
-      rewrite IH, shift_plus, (scalar_plus_l a b). exact (ab_interchange _ _ _ _).
+      rewrite IH, shift_plus, (scalar_plus_l a b). exact (abgroup_interchange _ _ _ _).
   Qed.
 
   Lemma poly_scalar_mult (c : R) (p q : list R)

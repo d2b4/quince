@@ -69,16 +69,10 @@ Section PseudoOrderedRingLemmas.
     exact (pseudo_ordered_ring_plus_lt_l z x y p).
   Qed.
 
-  Local Lemma neg_plus_cancel (w v : A) : - w + (w + v) = v.
-  Proof.
-    refine (sg_assoc (op := plus) _ _ _ @ ap (fun u => u + v) (group_inv_l (op := plus) w) @ _).
-    exact (monoid_unit_l (op := plus) v).
-  Qed.
-
   Lemma pseudo_plus_lt_cancel_l (x y z : A) (p : x + y < x + z) : y < z.
   Proof.
-    refine (transport (fun w => w < _) (neg_plus_cancel x y) _).
-    refine (transport (fun w => _ < w) (neg_plus_cancel x z) _).
+    refine (transport (fun w => w < _) (group_inv_op_cancel_l (op := plus) x y) _).
+    refine (transport (fun w => _ < w) (group_inv_op_cancel_l (op := plus) x z) _).
     exact (pseudo_ordered_ring_plus_lt_l (- x) _ _ p).
   Qed.
 

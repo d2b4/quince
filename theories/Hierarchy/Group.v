@@ -10,7 +10,10 @@
     Contents:
     1. Cancellation [group_cancel_l], [group_cancel_r]; uniqueness and
        involutivity of inverses; the inverse of the unit and of a
-       product; [group_eq_of_op_inv]
+       product; [group_eq_of_op_inv]; an element and its inverse
+       cancelling beside a third; in an abelian group,
+       [abgroup_op_inv_cancel], the inverse of a product
+       [abgroup_inv_op] and the interchange law [abgroup_interchange]
     2. Examples on [Bool] under exclusive or
 
     Layer: Hierarchy.
@@ -81,7 +84,46 @@ Section GroupLemmas.
     exact (group_inv_unique x (inv y) p)^.
   Qed.
 
+  (** An element and its inverse cancel beside a third: under [plus],
+      [(x + y) - y = x], [(x - y) + y = x] and [- x + (x + y) = y]. *)
+  Lemma group_op_inv_cancel_r (x y : A) : op (op x y) (inv y) = x.
+  Proof.
+    exact ((sg_assoc _ _ _)^ @ ap (op x) (group_inv_r y) @ monoid_unit_r x).
+  Qed.
+
+  Lemma group_inv_op_cancel_r (x y : A) : op (op x (inv y)) y = x.
+  Proof.
+    exact ((sg_assoc _ _ _)^ @ ap (op x) (group_inv_l y) @ monoid_unit_r x).
+  Qed.
+
+  Lemma group_inv_op_cancel_l (x y : A) : op (inv x) (op x y) = y.
+  Proof.
+    exact (sg_assoc _ _ _ @ ap (fun w => op w y) (group_inv_l x) @ monoid_unit_l y).
+  Qed.
+
 End GroupLemmas.
+
+Section AbGroupLemmas.
+
+  Context {A : Type} {op : A -> A -> A} {unit : A} {inv : A -> A}
+    `{!IsAbGroup op unit inv}.
+
+  (** Under [plus], [x + (y - x) = y]. *)
+  Lemma abgroup_op_inv_cancel (x y : A) : op x (op y (inv x)) = y.
+  Proof.
+    refine (ap (op x) (abgroup_comm y (inv x)) @ sg_assoc _ _ _ @ _).
+    exact (ap (fun w => op w y) (group_inv_r x) @ monoid_unit_l y).
+  Qed.
+
+  Lemma abgroup_inv_op (x y : A) : inv (op x y) = op (inv x) (inv y).
+  Proof. exact (group_inv_op x y @ abgroup_comm _ _). Qed.
+
+  Lemma abgroup_interchange (a b c d : A) : op (op a b) (op c d) = op (op a c) (op b d).
+  Proof.
+    exact (commonoid_interchange (IsCommutativeMonoid0 := iscommutativemonoid_isabgroup) a b c d).
+  Qed.
+
+End AbGroupLemmas.
 
 (** * 2. Examples on [Bool] under exclusive or *)
 

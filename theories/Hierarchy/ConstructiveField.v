@@ -92,13 +92,6 @@ Section ConstructiveField.
 
   (** * 3. Inverses of one, products, negatives and inverses *)
 
-  Lemma mult_interchange (a b c d : A) : (a * b) * (c * d) = (a * c) * (b * d).
-  Proof.
-    refine ((sg_assoc (op := mult) _ _ _)^ @ _ @ sg_assoc (op := mult) _ _ _).
-    apply ap. refine (sg_assoc (op := mult) _ _ _ @ _ @ (sg_assoc (op := mult) _ _ _)^).
-    exact (ap (fun w => w * d) (cring_mult_comm b c)).
-  Qed.
-
   Lemma field_recip_one (a : (1 : A) ≶ 0) : recip 1 a = 1.
   Proof. exact (field_recip_unique one one a (monoid_unit_l (op := mult) one))^. Qed.
 
@@ -106,7 +99,7 @@ Section ConstructiveField.
     : recip (x * y) c = recip x a * recip y b.
   Proof.
     symmetry. apply (field_recip_unique _ _ c).
-    refine (mult_interchange _ _ _ _ @ _).
+    refine (cring_mult_interchange _ _ _ _ @ _).
     refine (ap011 mult (field_recip_r x a) (field_recip_r y b) @ _).
     exact (monoid_unit_l (op := mult) one).
   Qed.
@@ -145,8 +138,8 @@ Section ConstructiveField.
       exact (ap (mult (c * recip d hd)) (cring_mult_comm b d)).
     - refine ((monoid_unit_r (op := mult) _)^ @ _).
       refine (ap (mult (a * recip b hb)) (field_recip_r d hd)^ @ _).
-      refine (mult_interchange _ _ _ _ @ ap (fun w => w * (recip b hb * recip d hd)) p @ _).
-      refine (ap (mult (c * b)) (cring_mult_comm _ _) @ mult_interchange _ _ _ _ @ _).
+      refine (cring_mult_interchange _ _ _ _ @ ap (fun w => w * (recip b hb * recip d hd)) p @ _).
+      refine (ap (mult (c * b)) (cring_mult_comm _ _) @ cring_mult_interchange _ _ _ _ @ _).
       refine (ap (mult (c * recip d hd)) (field_recip_r b hb) @ _).
       exact (monoid_unit_r (op := mult) _).
   Qed.

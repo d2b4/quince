@@ -20,7 +20,7 @@
 
     Layer: Algebra.
     Dependencies: CRingNormal, AbHom; Hierarchy Operations, Notations,
-    Monoid, Ring; HoTT Basics, Types, Spaces.Nat, Spaces.List.
+    Monoid, Group, Ring; HoTT Basics, Types, Spaces.Nat, Spaces.List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -73,7 +73,7 @@ Section Denote.
   Proof.
     induction p as [| [s m] p IH]; cbn [poly_neg list_map poly_denote].
     - exact group_inv_unit^.
-    - refine (ap011 plus _ IH @ (ab_inv_op _ _)^). unfold term_denote. cbn.
+    - refine (ap011 plus _ IH @ (abgroup_inv_op _ _)^). unfold term_denote. cbn.
       destruct s; [reflexivity | exact (group_inv_inv _)^].
   Qed.
 

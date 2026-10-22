@@ -16,7 +16,7 @@
     Contents:
     1. Semirings [IsSemiRing]
     2. Rings [IsRing]; a ring is a semiring; negation lemmas
-    3. Commutative rings [IsCommutativeRing]
+    3. Commutative rings [IsCommutativeRing]; interchange of products
     4. Integral domains [IsIntegralDomain]; cancellation
     5. Examples on [Bool]: the Boolean semiring, the two-element ring
 
@@ -132,6 +132,14 @@ Definition iscommutativemonoid_mult_iscommutativering {A : Type}
   `{IsCommutativeRing A}
   : IsCommutativeMonoid (A := A) mult one
   := Build_IsCommutativeMonoid A mult one _ cring_mult_comm.
+
+(** Interchange for the product of a commutative ring. *)
+Lemma cring_mult_interchange {A : Type} `{IsCommutativeRing A} (a b c d : A)
+  : (a * b) * (c * d) = (a * c) * (b * d).
+Proof.
+  exact (commonoid_interchange (IsCommutativeMonoid0 := iscommutativemonoid_mult_iscommutativering)
+           a b c d).
+Qed.
 
 (** * 4. Integral domains *)
 

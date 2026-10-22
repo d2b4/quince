@@ -43,23 +43,16 @@ Section FractionIdentities.
 
   Context {F : Type} `{IsDecField F}.
 
-  Lemma frac_interchange (x y z w : F) : (x * y) * (z * w) = (x * z) * (y * w).
-  Proof.
-    refine ((sg_assoc (op := mult) _ _ _)^ @ ap (mult x) _ @ sg_assoc (op := mult) _ _ _).
-    exact (sg_assoc (op := mult) _ _ _ @ ap (fun u => u * w) (cring_mult_comm y z)
-           @ (sg_assoc (op := mult) _ _ _)^).
-  Qed.
-
   Lemma frac_cancel (a b d : F) (hd : d <> 0) : (a * d) * (/ b * / d) = a / b.
   Proof.
-    exact (frac_interchange _ _ _ _ @ ap (mult (a / b)) (decfield_mult_inv d hd)
+    exact (cring_mult_interchange _ _ _ _ @ ap (mult (a / b)) (decfield_mult_inv d hd)
            @ monoid_unit_r (op := mult) _).
   Qed.
 
   Lemma frac_inv_mult (b d : F) (hb : b <> 0) (hd : d <> 0) : / (b * d) = / b * / d.
   Proof.
     refine (decfield_inv_unique _ _ _).
-    exact (frac_interchange _ _ _ _ @ ap011 mult (decfield_inv_l b hb) (decfield_inv_l d hd)
+    exact (cring_mult_interchange _ _ _ _ @ ap011 mult (decfield_inv_l b hb) (decfield_inv_l d hd)
            @ monoid_unit_r (op := mult) _).
   Qed.
 
@@ -88,7 +81,7 @@ Section FractionIdentities.
 
   Lemma div_mult_div (a b c d : F) (hb : b <> 0) (hd : d <> 0)
     : (a * c) / (b * d) = (a / b) * (c / d).
-  Proof. exact (ap (mult (a * c)) (frac_inv_mult b d hb hd) @ frac_interchange _ _ _ _). Qed.
+  Proof. exact (ap (mult (a * c)) (frac_inv_mult b d hb hd) @ cring_mult_interchange _ _ _ _). Qed.
 
   Lemma neg_div (a b : F) : (- a) / b = - (a / b).
   Proof. exact (ring_neg_mult_l _ _). Qed.

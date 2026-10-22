@@ -28,7 +28,7 @@
     4. Decidable paths give an apartness ring
 
     Layer: Hierarchy.
-    Dependencies: Operations, Notations, Orders, Apartness, Monoid,
+    Dependencies: Operations, Notations, Orders, Apartness, Monoid, Group,
     Ring, HoTT Basics, Types, Truncations.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
@@ -36,7 +36,7 @@
     whose notice is kept verbatim in docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Ring.
+From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Group Ring.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Apartness rings *)
@@ -77,17 +77,11 @@ Section ApartRingLemmas.
     intros [b | b]; [elim (irreflexivity z b) | exact b].
   Qed.
 
-  Local Lemma plus_neg_cancel (w z : A) : (w + z) - z = w.
-  Proof.
-    exact ((sg_assoc (op := plus) _ _ _)^ @ ap (plus w) (group_inv_r (op := plus) z)
-           @ monoid_unit_r (op := plus) w).
-  Qed.
-
   Lemma apart_plus_r (x y z : A) (a : x ≶ y) : x + z ≶ y + z.
   Proof.
     apply (apart_plus_cancel_r _ _ (- z)).
-    exact (transport (fun w => w ≶ _) (plus_neg_cancel x z)^
-             (transport (fun w => _ ≶ w) (plus_neg_cancel y z)^ a)).
+    exact (transport (fun w => w ≶ _) (group_op_inv_cancel_r (op := plus) x z)^
+             (transport (fun w => _ ≶ w) (group_op_inv_cancel_r (op := plus) y z)^ a)).
   Qed.
 
   Lemma apart_plus_l (x y z : A) (a : x ≶ y) : z + x ≶ z + y.

@@ -19,14 +19,14 @@
 
     Layer: Algebra.
     Dependencies: GroupHom, Subgroup, KernelImage, Module, ModuleHom;
-    Hierarchy Operations, Notations, Monoid, Ring; HoTT Basics, Types,
+    Hierarchy Operations, Notations, Monoid, Group, Ring; HoTT Basics, Types,
     Truncations.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring.
 From Quince.Algebra Require Import GroupHom Subgroup KernelImage AbHom Module ModuleHom.
 
 Local Open Scope hierarchy_scope.
@@ -119,7 +119,7 @@ Section Examples.
       intros x y px py. strip_truncations.
       destruct px as [p [q [[pp pq] e]]], py as [p' [q' [[pp' pq'] e']]].
       refine (tr (p - p'; q - q'; (subgroup_op_inv P _ _ pp pp', subgroup_op_inv Q _ _ pq pq', _))).
-      rewrite <- e, <- e', (ab_inv_op (op := plus) p' q'). exact (ab_interchange _ _ _ _).
+      rewrite <- e, <- e', (abgroup_inv_op (op := plus) p' q'). exact (abgroup_interchange _ _ _ _).
     - intros r m pm. strip_truncations. destruct pm as [p [q [[pp pq] e]]].
       exact (tr (scalar r p; scalar r q; (submodule_scalar P r p pp, submodule_scalar Q r q pq,
                                           (scalar_plus_r r p q)^ @ ap (scalar r) e))).

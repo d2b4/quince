@@ -98,19 +98,13 @@ Section FoldCommutativeMonoid.
 
   Context {A : Type} {op : A -> A -> A} {unit : A} `{!IsCommutativeMonoid op unit}.
 
-  Lemma monoid_interchange (a b c d : A) : op (op a b) (op c d) = op (op a c) (op b d).
-  Proof.
-    refine ((sg_assoc a b (op c d))^ @ ap (op a) _ @ sg_assoc a c (op b d)).
-    exact (commonoid_left_comm b c d).
-  Qed.
-
   Lemma fold_range_op (f g : nat -> A) (n : nat)
     : fold_range op unit (fun i => op (f i) (g i)) n
       = op (fold_range op unit f n) (fold_range op unit g n).
   Proof.
     induction n as [| n IH].
     - exact (monoid_unit_l unit)^.
-    - exact (ap (fun w => op w (op (f n) (g n))) IH @ monoid_interchange _ _ _ _).
+    - exact (ap (fun w => op w (op (f n) (g n))) IH @ commonoid_interchange _ _ _ _).
   Qed.
 
   (** Two range folds exchange. *)

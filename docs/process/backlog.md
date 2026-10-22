@@ -62,3 +62,5 @@ maintain status columns. Pitfalls met while proving are in
   of the library, one compile was killed (`Command got signal KILL`).
   A full `dune build -j3` first, then `make verify`, passed. A `JOBS`
   variable in the Makefile would let a capped session lower it.
+  It recurred on 2026-10-22 after `Hierarchy/Monoid` gained a lemma,
+  with the same remedy.

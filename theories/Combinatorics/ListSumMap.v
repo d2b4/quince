@@ -46,7 +46,7 @@ Section SemiRing.
       = list_sum (list_map f l) + list_sum (list_map g l).
   Proof.
     induction l as [| x l IH]; [exact (monoid_unit_l 0)^ |].
-    exact (ap (plus (f x + g x)) IH @ monoid_interchange (f x) (g x) _ _).
+    exact (ap (plus (f x + g x)) IH @ commonoid_interchange (f x) (g x) _ _).
   Qed.
 
   Lemma list_sum_map_mult_l (c : A) (f : X -> A) (l : list X)

@@ -22,13 +22,13 @@
 
     Layer: Numbers.
     Dependencies: Hierarchy Operations, Notations, Orders, Apartness,
-    Monoid, Ring, ApartRing, PseudoOrder, PseudoOrderedRing,
+    Monoid, Group, Ring, ApartRing, PseudoOrder, PseudoOrderedRing,
     LatticeOfOrder; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Ring ApartRing
+From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Group Ring ApartRing
   PseudoOrder PseudoOrderedRing LatticeOfOrder.
 Local Open Scope hierarchy_scope.
 
@@ -58,20 +58,6 @@ Section Steps.
 
   (** * 2. Differences under addition *)
 
-  Lemma plus_neg_cancel_r (y c : A) : y + c + - c = y.
-  Proof.
-    refine ((sg_assoc (op := plus) _ _ _)^ @ _).
-    refine (ap (plus y) (group_inv_r (op := plus) (unit := zero) c) @ _).
-    exact (monoid_unit_r (op := plus) y).
-  Qed.
-
-  Lemma neg_plus_cancel_r (y c : A) : y + - c + c = y.
-  Proof.
-    refine ((sg_assoc (op := plus) _ _ _)^ @ _).
-    refine (ap (plus y) (group_inv_l (op := plus) (unit := zero) c) @ _).
-    exact (monoid_unit_r (op := plus) y).
-  Qed.
-
   Lemma pseudo_plus_le_r (x y z : A) (p : x ≤ y) : x + z ≤ y + z.
   Proof.
     refine (transport (fun w => w ≤ y + z) (abgroup_comm z x) _).
@@ -81,7 +67,7 @@ Section Steps.
 
   Lemma pseudo_sub_le_self (x c : A) (p : 0 ≤ c) : x - c ≤ x.
   Proof.
-    refine (transport (fun w => x - c ≤ w) (neg_plus_cancel_r x c) _).
+    refine (transport (fun w => x - c ≤ w) (group_inv_op_cancel_r (op := plus) x c) _).
     refine (transport (fun w => w ≤ x - c + c) (monoid_unit_r (op := plus) (x - c)) _).
     exact (pseudo_plus_le_l (x - c) 0 c p).
   Qed.
@@ -93,9 +79,9 @@ Section Steps.
   Lemma meet_plus_le (x c b : A) (p : 0 ≤ c) : (x + c) ⊓ b ≤ x ⊓ b + c.
   Proof.
     set (m := (x + c) ⊓ b).
-    refine (transport (fun w => w ≤ _) (neg_plus_cancel_r m c) (pseudo_plus_le_r _ _ c _)).
+    refine (transport (fun w => w ≤ _) (group_inv_op_cancel_r (op := plus) m c) (pseudo_plus_le_r _ _ c _)).
     apply meet_glb.
-    - refine (transport (fun w => m - c ≤ w) (plus_neg_cancel_r x c) _).
+    - refine (transport (fun w => m - c ≤ w) (group_op_inv_cancel_r (op := plus) x c) _).
       exact (pseudo_plus_le_r _ _ (- c) (meet_lb_l (x + c) b)).
     - exact (transitivity (pseudo_sub_le_self m c p) (meet_lb_r (x + c) b)).
   Qed.

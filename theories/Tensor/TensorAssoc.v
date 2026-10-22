@@ -23,14 +23,14 @@
 
     Layer: Tensor.
     Dependencies: TensorFunctor, TensorRec, TensorProduct; Algebra AbHom,
-    Bilinear, ModuleHom, Module; Hierarchy Operations, Notations, Monoid,
+    Bilinear, ModuleHom, Module; Hierarchy Operations, Notations, Monoid, Group,
     Ring; HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring.
 From Quince.Algebra Require Import Module ModuleHom AbHom Bilinear.
 From Quince.Tensor Require Import TensorProduct TensorRec TensorFunctor.
 
@@ -70,7 +70,7 @@ Section Twist.
     - intros a a'. refine (tensor_ind_hprop _ (fun b c => _) (fun x y p q => _)).
       + rewrite !twist_at_tmul, (bilinear_plus_l tmul a a' c). exact (bilinear_plus_r tmul _ _ _).
       + rewrite (modulehom_plus (twist_at (a + a'))), (modulehom_plus (twist_at a)), (modulehom_plus (twist_at a')), p, q.
-        exact (ab_interchange _ _ _ _).
+        exact (abgroup_interchange _ _ _ _).
     - intros r a. refine (tensor_ind_hprop _ (fun b c => _) (fun x y p q => _)).
       + rewrite !twist_at_tmul, (bilinear_scalar_l tmul r a c). exact (bilinear_scalar_r tmul _ _ _).
       + rewrite (modulehom_plus (twist_at (scalar r a))), (modulehom_plus (twist_at a)), p, q.

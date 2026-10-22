@@ -32,7 +32,7 @@
     Dependencies: Int, Rationals, RationalsRing, RationalsField,
     RationalsOrder, RationalsOrderedField, RationalsTactic,
     RationalsMinMax, RationalsConstructive, OfQConstructive, Hierarchy
-    Operations, Notations, Orders, Apartness, Monoid, Ring, ApartRing,
+    Operations, Notations, Orders, Apartness, Monoid, Group, Ring, ApartRing,
     Field, ConstructiveField, PseudoOrder, PseudoOrderedRing,
     ConstructiveOrderedField, OrderedRing, OrderedField; HoTT Basics,
     Types, Truncations; Stdlib Setoid, Field.
@@ -40,7 +40,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Ring ApartRing
+From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Group Ring ApartRing
   Field ConstructiveField PseudoOrder PseudoOrderedRing ConstructiveOrderedField OrderedRing
   OrderedField.
 From Quince.Numbers Require Import Int Rationals RationalsRing RationalsField RationalsOrder
@@ -123,13 +123,6 @@ Section Uniqueness.
 
   Context `{Funext} {F : Type} `{IsConstructiveOrderedField F}.
 
-  Lemma plus_sub_cancel (a b : F) : a + (b - a) = b.
-  Proof.
-    refine (ap (plus a) (abgroup_comm _ _) @ sg_assoc (op := plus) _ _ _ @ _).
-    refine (ap (fun w => w + b) (group_inv_r (op := plus) (unit := zero) a) @ _).
-    exact (monoid_unit_l (op := plus) (unit := zero) b).
-  Qed.
-
   (** If [l < l'], a rational [q] lies between [0] and [l' - l]; at a
       quarter [e] of it, [l' < x e + (e + e) < l + q < l']. *)
   Lemma limit_not_lt (arch : IsCofArchimedean F) (x : Qpos -> F) (l l' : F)
@@ -146,7 +139,7 @@ Section Uniqueness.
     assert (e2 : l + c + c = l + cof_of_Q q).
     { refine ((sg_assoc (op := plus) _ _ _)^ @ ap (plus l) _).
       exact ((cof_of_Q_plus _ _)^ @ ap cof_of_Q (Q_quarters q)). }
-    pose proof (transport (fun w => _ < w) (plus_sub_cancel l l')
+    pose proof (transport (fun w => _ < w) (abgroup_op_inv_cancel (op := plus) l l')
                   (pseudo_ordered_ring_plus_lt_l l _ _ ql)) as r2.
     exact (pseudo_order_antisym _ _ (transport (fun w => l' < w) e2 r1, r2)).
   Qed.

@@ -13,10 +13,9 @@
     operations defined directly rather than through biproducts.
 
     Contents:
-    1. Interchange in an abelian group
-    2. Pointwise operations on homomorphisms
-    3. The abelian group of homomorphisms
-    4. Pre- and postcomposition
+    1. Pointwise operations on homomorphisms
+    2. The abelian group of homomorphisms
+    3. Pre- and postcomposition
 
     Layer: Algebra.
     Dependencies: GroupHom; Hierarchy Operations, Notations, Monoid,
@@ -29,26 +28,13 @@ From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group AlgebraStructures.
 From Quince.Algebra Require Import GroupHom.
 
-(** * 1. Interchange in an abelian group *)
-
-Lemma ab_interchange {B : Type} {op : B -> B -> B} {e : B} {inv : B -> B} `{!IsAbGroup op e inv}
-  (a b c d : B) : op (op a b) (op c d) = op (op a c) (op b d).
-Proof.
-  refine ((sg_assoc _ _ _)^ @ ap (op a) _ @ sg_assoc _ _ _).
-  exact (@commonoid_left_comm _ _ _ iscommutativemonoid_isabgroup b c d).
-Qed.
-
-Lemma ab_inv_op {B : Type} {op : B -> B -> B} {e : B} {inv : B -> B} `{!IsAbGroup op e inv}
-  (a b : B) : inv (op a b) = op (inv a) (inv b).
-Proof. exact (group_inv_op a b @ abgroup_comm _ _). Qed.
-
 Section Hom.
 
   Context {A B : Type} {opA : A -> A -> A} {eA : A} {invA : A -> A}
     {opB : B -> B -> B} {eB : B} {invB : B -> B}
     `{!IsGroup opA eA invA} `{!IsAbGroup opB eB invB}.
 
-  (** * 2. Pointwise operations on homomorphisms *)
+  (** * 1. Pointwise operations on homomorphisms *)
 
   Definition hom_carrier : Type := {f : A -> B & IsGroupHom opA opB f}.
 
@@ -56,7 +42,7 @@ Section Hom.
   Proof.
     refine (fun x => opB (f.1 x) (g.1 x); _). constructor. intros x y.
     rewrite (@grouphom_op _ _ _ _ f.1 f.2), (@grouphom_op _ _ _ _ g.1 g.2).
-    exact (ab_interchange _ _ _ _).
+    exact (abgroup_interchange _ _ _ _).
   Defined. (* data: its value is computed with *)
 
   Definition hom_zero : hom_carrier
@@ -65,7 +51,7 @@ Section Hom.
   Definition hom_neg (f : hom_carrier) : hom_carrier.
   Proof.
     refine (fun x => invB (f.1 x); _). constructor. intros x y.
-    rewrite (@grouphom_op _ _ _ _ f.1 f.2). exact (ab_inv_op _ _).
+    rewrite (@grouphom_op _ _ _ _ f.1 f.2). exact (abgroup_inv_op _ _).
   Defined. (* data: its value is computed with *)
 
   Example hom_add_apply (f g : hom_carrier) (x : A) : (hom_add f g).1 x = opB (f.1 x) (g.1 x)
@@ -75,7 +61,7 @@ Section Hom.
 
   Example hom_neg_apply (f : hom_carrier) (x : A) : (hom_neg f).1 x = invB (f.1 x) := idpath.
 
-  (** * 3. The abelian group of homomorphisms *)
+  (** * 2. The abelian group of homomorphisms *)
 
   Context `{Funext}.
 
@@ -101,7 +87,7 @@ Section Hom.
 
 End Hom.
 
-(** * 4. Pre- and postcomposition *)
+(** * 3. Pre- and postcomposition *)
 
 Section Compose.
 

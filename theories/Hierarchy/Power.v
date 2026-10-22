@@ -101,7 +101,7 @@ Section PowerCommutativeMonoid.
   Proof.
     induction n as [| n IH].
     - exact (monoid_unit_l (op := mult) (unit := one) one)^.
-    - exact (ap (mult (x * y)) IH @ monoid_interchange x y _ _).
+    - exact (ap (mult (x * y)) IH @ commonoid_interchange x y _ _).
   Qed.
 
   Lemma npow_comm (x y : A) (n : nat) : x * npow y n = npow y n * x.

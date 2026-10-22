@@ -36,8 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when the section 1 review recorded S1-6 and
-S1-7. Revise
+Last revised 2026-10-22, when defect S1-6 was fixed, the day the
+section 1 review recorded it and S1-7. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -671,31 +671,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 From the section 1 review of 2026-10-22:
 
-- **S1-6.** Monoid and group identities proved outside `Hierarchy/`'s
-  `Monoid` and `Group`. The interchange law `(a·b)·(c·d) = (a·c)·(b·d)`
-  of a commutative monoid is `Hierarchy/RangeSum`'s
-  `monoid_interchange`, in a file of finite sums that is over the line
-  guideline (256), and again `Algebra/AbHom`'s `ab_interchange`,
-  `Hierarchy/ConstructiveField`'s `mult_interchange`, `Numbers/OfQ`'s
-  `frac_interchange`, `Numbers/LinearForm`'s `lf_pair_identity` and
-  `Measure/SimpleIntegral`'s `ennreal_plus_swap` (whose file sees
-  `ExtendedSeries`' monoid instance). Cancellation in a group is proved
-  locally six times: `(w + z) - z = w` as `Hierarchy/ApartRing`'s
-  `plus_neg_cancel` and `Numbers/ApproxIVTSteps`' `plus_neg_cancel_r`;
-  `y - c + c = y` as `ApproxIVTSteps`' `neg_plus_cancel_r`;
-  `- w + (w + v) = v` as `Hierarchy/PseudoOrderedRing`'s
-  `neg_plus_cancel` and `Numbers/OfInt`'s `neg_plus_plus`; and
-  `a + (x - a) = x` as `Numbers/ConstructiveReals`' `plus_sub_cancel`
-  and `Topology/OrthoProjection`'s `plus_minus_cancel`. Over `R`,
-  `Probability/IndependentSimple`'s `mult_zero_l`, `mult_zero_r` and
-  `Probability/UniformDensity`'s `times_zero` are `Hierarchy/Ring`'s
-  `ring_mult_0_l`, `ring_mult_0_r`. Fixing it gives each fact one
-  proof where a reader of `Monoid` and `Group` finds it, and brings
-  `RangeSum` under the guideline. Built on it: every user of the
-  copies, among them `RangeSum`'s `fold_range_op` and the finite sums
-  above it. Fix, one batch: `commonoid_interchange` in `Monoid` and the
-  four cancellations in `Group` (the last over an abelian group), each
-  copy deleted and its uses citing them.
 - **S1-7.** The least-upper-bound predicates are defined twice.
   `Reals/Completeness`' `is_upper_bound` and `is_lub` over `R` are
   `Hierarchy/CompleteField`'s `is_upper_bound_pred` and `is_lub_pred`

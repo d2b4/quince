@@ -25,7 +25,7 @@
     RationalsOrder, RationalsOrderedField, RationalsTactic,
     RationalsArchimedean, RationalsMinMax, RationalsConstructive,
     OfQConstructive, ConstructiveReals, ApproxIVTSteps; Hierarchy
-    Operations, Notations, Orders, Apartness, Monoid, Ring, ApartRing,
+    Operations, Notations, Orders, Apartness, Monoid, Group, Ring, ApartRing,
     PseudoOrder, PseudoOrderedRing, LatticeOfOrder,
     ConstructiveOrderedField, OrderedRing, OrderedField; HoTT Basics,
     Types, Truncations.
@@ -33,7 +33,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Ring ApartRing
+From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Group Ring ApartRing
  PseudoOrder PseudoOrderedRing LatticeOfOrder ConstructiveOrderedField OrderedRing
  OrderedField.
 From Quince.Numbers Require Import Rationals RationalsOrder
@@ -128,7 +128,7 @@ Section ApproxIVT.
     intros [r [p _]].
     refine (Trunc_functor (-1) _ (Q_archimedean_scaled r d hd)). intros [m q].
     exists m. apply lt_le.
-    refine (transport (fun w => w < _) (plus_sub_cancel a b) _).
+    refine (transport (fun w => w < _) (abgroup_op_inv_cancel (op := plus) a b) _).
     apply pseudo_ordered_ring_plus_lt_l.
     exact (HoTT.Basics.Overture.transitivity p (cof_of_Q_lt _ _ q)).
   Qed.

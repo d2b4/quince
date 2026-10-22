@@ -24,13 +24,13 @@
     ExtendedReal, Borel, MeasurableMap, SigmaAlgebra; Analysis
     Sequences, LimitAlgebra; Numbers Linarith; Reals Axioms, Ring,
     Order, Inequalities, Abs, MinMax; Hierarchy Operations, Notations,
-    Orders, HPropLattice, Subsets; HoTT Basics, Types, Truncations,
+    Orders, Ring, HPropLattice, Subsets; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Spaces.List.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders Ring HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra.
@@ -131,12 +131,6 @@ Section Product.
              (fun x => srep_rvalue_le_bound l _) (fun x => srep_rvalue_le_bound l' _)).
   Qed.
 
-  Lemma mult_zero_r (a : R) : a * 0 = 0.
-  Proof. ring_paths. Qed.
-
-  Lemma mult_zero_l (a : R) : 0 * a = 0.
-  Proof. ring_paths. Qed.
-
   Lemma expectation_ext (u v : X -> R) (e : forall x, u x = v x)
     : expectation P u = expectation P v.
   Proof. exact (ap (expectation P) (path_forall _ _ e)). Qed.
@@ -148,7 +142,7 @@ Section Product.
   Proof.
     pose proof (measurable_preimage (f := f) A mA) as mF.
     induction l as [| [d B] l IH].
-    - rewrite (expectation_ext _ (fun _ => 0) (fun x => mult_zero_r _)), (expectation_const P 0),
+    - rewrite (expectation_ext _ (fun _ => 0) (fun x => ring_mult_0_r _)), (expectation_const P 0),
         (expectation_ext (fun x => srep_rvalue nil (g x)) (fun _ => 0) (fun x => idpath)),
         (expectation_const P 0).
       ring_paths.
@@ -181,7 +175,7 @@ Section Product.
       = expectation P (fun x => srep_rvalue l (f x)) * expectation P (fun x => srep_rvalue l' (g x)).
   Proof.
     induction l as [| [c A] l IH].
-    - rewrite (expectation_ext _ (fun _ => 0) (fun x => mult_zero_l _)),
+    - rewrite (expectation_ext _ (fun _ => 0) (fun x => ring_mult_0_l _)),
         (expectation_const P 0),
         (expectation_ext (fun x => srep_rvalue nil (f x)) (fun _ => 0) (fun x => idpath)),
         (expectation_const P 0).

@@ -19,13 +19,13 @@
     Layer: Numbers.
     Dependencies: Int, Rationals, RationalsRing, RationalsField, OfQ,
     RationalsOrder and RationalsOrderedField (for the examples),
-    Hierarchy Operations, Notations, Orders, Monoid, Ring, Field,
+    Hierarchy Operations, Notations, Orders, Monoid, Group, Ring, Field,
     OrderedRing, OrderedField, HoTT Basics, Types, Spaces.List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field.
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Group Ring Field.
 From Quince.Hierarchy Require Import OrderedRing OrderedField.
 From Quince.Numbers Require Import Int Rationals RationalsRing RationalsField OfQ.
 From Quince.Numbers Require Import RationalsOrder RationalsOrderedField.
@@ -96,16 +96,12 @@ Section RingIdentities.
 
   Context {F : Type} `{IsCommutativeRing F}.
 
-  Lemma lf_pair_identity (a b c d : F) : (a + b) + (c + d) = (a + c) + (b + d).
-  Proof.
-    refine ((sg_assoc (op := plus) _ _ _)^ @ ap (plus a) _ @ sg_assoc (op := plus) _ _ _).
-    exact (sg_assoc (op := plus) _ _ _ @ ap (fun u => u + d) (abgroup_comm (op := plus) b c)
-           @ (sg_assoc (op := plus) _ _ _)^).
-  Qed.
-
   Lemma lf_add_identity (a b e c d : F)
     : (a + b) * e + (c + d) = (a * e + c) + (b * e + d).
-  Proof. exact (ap (fun u => u + (c + d)) (ring_distr_r _ _ _) @ lf_pair_identity _ _ _ _). Qed.
+  Proof.
+    exact (ap (fun u => u + (c + d)) (ring_distr_r _ _ _)
+           @ abgroup_interchange (op := plus) _ _ _ _).
+  Qed.
 
   Lemma lf_scale_identity (a b e d : F) : (a * b) * e + a * d = a * (b * e + d).
   Proof.
@@ -168,7 +164,7 @@ Section Denotation.
     : lf_den env (lf_add f g) = lf_den env f + lf_den env g.
   Proof.
     unfold lf_den, lf_add; cbn [lf_const lf_coefs].
-    rewrite of_Q_plus, coefs_den_add. exact (lf_pair_identity _ _ _ _).
+    rewrite of_Q_plus, coefs_den_add. exact (abgroup_interchange (op := plus) _ _ _ _).
   Qed.
 
   Lemma lf_den_scale (env : nat -> F) (c : Q) (f : LinForm)

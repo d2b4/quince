@@ -54,13 +54,6 @@ Section OfIntRing.
     exact (monoid_unit_l (op := plus) (unit := zero) _).
   Qed.
 
-  Local Lemma neg_plus_plus (x a : A) : - x + (x + a) = a.
-  Proof.
-    refine (sg_assoc (op := plus) _ _ _ @ _).
-    refine (ap (fun w => w + a) (group_inv_l (op := plus) (unit := zero) x) @ _).
-    exact (monoid_unit_l (op := plus) (unit := zero) _).
-  Qed.
-
   Lemma of_int_succ (x : Int) : of_int (A := A) (int_succ x) = 1 + of_int x.
   Proof.
     destruct x as [[| n] | | n]; cbn.
@@ -75,8 +68,8 @@ Section OfIntRing.
     destruct x as [n | | [| n]]; cbn.
     - exact (group_inv_op (op := plus) one _ @ abgroup_comm _ _).
     - exact (ap neg (monoid_unit_r (op := plus) one) @ (monoid_unit_r (op := plus) _)^).
-    - exact (neg_plus_plus one zero)^.
-    - exact (neg_plus_plus one _)^.
+    - exact (group_inv_op_cancel_l (op := plus) one zero)^.
+    - exact (group_inv_op_cancel_l (op := plus) one _)^.
   Qed.
 
   (** * 2. The ring-map laws *)

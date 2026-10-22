@@ -24,13 +24,13 @@
     Layer: Tensor.
     Dependencies: FreeModuleOnRec, FreeModuleOn, FormalSum; Algebra
     AlgebraOver, AbHom, RingHom, ModuleHom, Module; Hierarchy Operations,
-    Notations, Monoid, Ring; HoTT Basics, Types, Colimits.Quotient,
+    Notations, Monoid, Group, Ring; HoTT Basics, Types, Colimits.Quotient,
     Spaces.List.Core, Spaces.List.Theory.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Colimits.Quotient Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring.
 From Quince.Algebra Require Import Module ModuleHom RingHom AbHom AlgebraOver.
 From Quince.Tensor Require Import FormalSum FreeModuleOn FreeModuleOnRec.
 
@@ -74,7 +74,7 @@ Section FreeAlgebra.
                 + fs_eval (list S) (fun w => fa_lmul_word w y') l).
       induction l as [| [a w] l IH]; cbn.
       + exact (monoid_unit_l 0)^.
-      + rewrite IH, (modulehom_plus (fa_lmul_word w)), scalar_plus_r. exact (ab_interchange _ _ _ _).
+      + rewrite IH, (modulehom_plus (fa_lmul_word w)), scalar_plus_r. exact (abgroup_interchange _ _ _ _).
     - intros r y. revert x; srapply Quotient_ind_hprop; intro l.
       change (fs_eval (list S) (fun w => fa_lmul_word w (scalar r y)) l
               = scalar r (fs_eval (list S) (fun w => fa_lmul_word w y) l)).

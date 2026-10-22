@@ -87,7 +87,7 @@ Section CofOfQ.
   Lemma cof_div_mult_div (a b c d : F) (hb : b ≶ 0) (hd : d ≶ 0) (hbd : b * d ≶ 0)
     : (a * recip b hb) * (c * recip d hd) = (a * c) * recip (b * d) hbd.
   Proof.
-    exact (mult_interchange _ _ _ _ @ ap (mult (a * c)) (field_recip_mult b d hb hd hbd)^).
+    exact (cring_mult_interchange _ _ _ _ @ ap (mult (a * c)) (field_recip_mult b d hb hd hbd)^).
   Qed.
 
   Lemma cof_div_scale (a b d : F) (hb : b ≶ 0) (hd : d ≶ 0) (hbd : b * d ≶ 0)

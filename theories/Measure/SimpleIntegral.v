@@ -22,13 +22,13 @@
     Layer: Measure.
     Dependencies: Measure, SigmaAlgebra, ExtendedReal, ExtendedSeries;
     Reals Axioms, Order; Hierarchy Operations, Notations, Orders,
-    HPropLattice, CompleteLattice, Subsets; HoTT Basics, Types,
+    Monoid, HPropLattice, CompleteLattice, Subsets; HoTT Basics, Types,
     Truncations, ExcludedMiddle, Spaces.List.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid HPropLattice
   CompleteLattice Subsets.
 From Quince.Reals Require Import Axioms Order.
 From Quince.Measure Require Import SigmaAlgebra ExtendedReal ExtendedSeries Measure.
@@ -113,15 +113,9 @@ Proof.
   reflexivity.
 Qed.
 
-Lemma ennreal_plus_swap (a b c d : ennreal) : (a + b) + (c + d) = (a + c) + (b + d).
-Proof.
-  rewrite <- !ennreal_plus_assoc. apply ap.
-  rewrite !ennreal_plus_assoc. apply (ap (fun t => t + d)). exact (ennreal_plus_comm _ _).
-Qed.
-
 Lemma ennreal_split_mult (b m1 m2 s1 s2 : ennreal)
   : b * (m1 + m2) + (s1 + s2) = (b * m1 + s1) + (b * m2 + s2).
-Proof. rewrite ennreal_mult_plus_distr_l. exact (ennreal_plus_swap _ _ _ _). Qed.
+Proof. rewrite ennreal_mult_plus_distr_l. exact (commonoid_interchange (op := plus) _ _ _ _). Qed.
 
 Lemma ennreal_split_mult_plus (a c m1 m2 s1 s2 : ennreal)
   : a * (m1 + m2) + (c * m1 + (s1 + s2)) = ((a + c) * m1 + s1) + (a * m2 + s2).
