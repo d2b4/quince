@@ -344,9 +344,12 @@ named, with the same text.
 16. Section 7, wild categories (g) and (g2), split on 2026-10-22.
     (g), landed 2026-10-22: `WildCat/AbEnriched`, with `IsAbEpiStable`
     and the exactness lemmas of `WildCat/EpiStable`, now under
-    "Covered". Left: (g2), `WildCat/HomologicalAlgebra`, whose chases
-    are written by hand, since `EpiStable`'s `fix_lift` tactic rewrites
-    with the blocked `WildCat/SetoidRewrite`.
+    "Covered". Left: `WildCat/HomologicalAlgebra`, whose chases are
+    written by hand, since `EpiStable`'s `fix_lift` tactic rewrites
+    with the blocked `WildCat/SetoidRewrite`: (g2) the four, two-by-three,
+    spider, snail and diamond lemmas, landed 2026-10-22 in
+    `Categories/WildFourLemma` and `WildDiagramLemmas`, and (g3) the
+    3×3 and baby dragon lemmas, which complete the module.
 17. Section 9, short exact sequences of abelian groups (a):
     `Algebra/AbSES`, `Algebra/AbSES/Core`, `Algebra/AbSES/DirectSum`,
     `Algebra/AbSES/Pullback`, `Algebra/AbSES/Pushout`.

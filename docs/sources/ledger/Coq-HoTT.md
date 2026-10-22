@@ -205,6 +205,8 @@
 | HoTT.WildCat.AbEnriched (`IsAbGroup_0gpd`, the operations as equivalences, cancellation and moves) | `theories/Categories/WildAbGroup0Gpd.v` | 344 | reproved [166] |
 | HoTT.WildCat.AbEnriched (`IsGroupHom_0gpd`, `IsAbEnriched`, composition with sums, zero and negatives) | `theories/Categories/WildAbEnriched.v` | 344 | reproved [167] |
 | HoTT.WildCat.EpiStable (`IsAbEpiStable`, `CatIsAbExact`, monos and epis as exact pairs with zero) | `theories/Categories/WildAbEpiStable.v` | 324 | reproved [168] |
+| HoTT.WildCat.HomologicalAlgebra (the weak four lemmas, the two-by-three lemmas) | `theories/Categories/WildFourLemma.v` | 816 | reproved [169] |
+| HoTT.WildCat.HomologicalAlgebra (the spider, incomplete snail and diamond lemmas) | `theories/Categories/WildDiagramLemmas.v` | 816 | reproved [170] |
 
 Notes:
 
@@ -383,3 +385,5 @@ Coq-HoTT's law classes.
 166. (the operations are Hierarchy's `Plus`, `Zero`, `Neg` for `SgOp`, `MonUnit`, `Inverse`, and the laws `unit_l_0gpd`, `unit_r_0gpd`, `neg_l_0gpd`, `neg_r_0gpd` for `mon_unit_l_0gpd` to `inverse_r_0gpd`; every 2-cell composed by hand where Coq-HoTT rewrites with `WildCat.SetoidRewrite`, whose `Proper` instances are not ported; the equivalences built with `cate_adjointify` in the wild category of 0-groupoids rather than as `Cat_IsBiInv` instances; `inv_0gpd` is `neg_op_0gpd`; `isabgroup_0gpd_paths`, a Hierarchy abelian group with paths, Quince's own)
 167. (statements in diagrammatic order; `isabenriched_preadditive`, a preadditive precategory of section 7 with paths as 2-cells, Quince's own, where Coq-HoTT's example is `abenriched_abgroup` in `Algebra.AbGroups.AbHom`, which needs a wild-category structure on Quince's abelian groups)
 168. (statements in diagrammatic order; `rewrite_with_assoc` and `rewrite_with_assoc_opp` are the 2-cells `assoc_rewrite_l` and `assoc_rewrite_r`; `fix_lift`, `elt_lift_epic` and `elt_lift_exact` are not ported, since they rewrite with `WildCat.SetoidRewrite`; `isabexact_nil_morphism_monic` gives its lift with `exists`)
+169. (statements in diagrammatic order; each chase written as explicit 2-cell composites, every lift moved back along its epimorphism with `EpiStable`'s `lift_helper` where Coq-HoTT's `fix_lift` rewrites with `WildCat.SetoidRewrite`; `epic_zero` and `plus_minus_0gpd` are Quince's helpers for these chases)
+170. (as 169; `diamond_chase`, the path from `H` round the square shared by the two diamond lemmas, Quince's own; the diamond's object `H` is `H'`, as `H` names the generalized hom instance)
