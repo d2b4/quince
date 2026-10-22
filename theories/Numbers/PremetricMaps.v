@@ -6,7 +6,9 @@
     is [1]-Lipschitz and conversely, a Lipschitz map is uniformly
     continuous with modulus [e / L], a uniformly continuous map is
     continuous, constants and the identity and the diagonal are
-    nonexpanding, and each kind is closed under composition.
+    nonexpanding, and each kind is closed under composition. The
+    pointwise limit of [L]-Lipschitz maps into a Cauchy complete space
+    is [L]-Lipschitz.
 
     Re-proved from Coq-HoTT Classes.theory.premetric ([NonExpanding],
     [Lipschitz], [Uniform], [Continuous], [BinaryDup]; section
@@ -18,7 +20,8 @@
     [nonexpanding_compose], [lipschitz_compose],
     [lipschitz_compose_nonexpanding_r],
     [lipschitz_compose_nonexpanding_l], [uniform_compose],
-    [continuous_compose]) onto Numbers/Premetric; HoTT Book section
+    [continuous_compose]; section lipschitz_lim:
+    [lipschitz_lim_lipschitz]) onto Numbers/Premetric; HoTT Book section
     11.3 for the notions. Differences: the classes are
     [IsNonExpanding], [IsLipschitz], [IsUniform] and
     [IsPremetricContinuous], the last so as not to meet
@@ -29,12 +32,15 @@
     [L * 1 = L]; names put the conclusion first, so upstream's
     [nonexpanding_lipschitz] is [lipschitz_nonexpanding] and its
     converse [nonexpanding_lipschitz_one], and [continuous_compose] is
-    [premetric_continuous_compose], apart from Topology/'s.
+    [premetric_continuous_compose], apart from Topology/'s, and
+    [lipschitz_lim_lipschitz] is [lipschitz_lim]; that one asks of
+    the domain only roundedness, where upstream asks a premetric space.
 
     Contents:
     1. The classes
     2. Identity, diagonal, constants; Lipschitz, uniform, continuous
     3. Compositions
+    4. Limits of Lipschitz maps
 
     Layer: Numbers.
     Dependencies: QPos, Premetric, PremetricProd, PremetricQ and Int
@@ -188,3 +194,27 @@ End Compositions.
 
 Example lipschitz_compose_Q
   : IsLipschitz ((fun q : Q => (q, q)) o (idmap : Q -> Q)) qpos_one := _.
+
+(** * 4. Limits of Lipschitz maps *)
+
+Section LipschitzLim.
+
+  Context {A B : Type} `{Closeness A} `{Closeness B} `{!IsRounded A} `{!IsPreMetric B}
+    {Blim : Lim B} `{!IsCauchyComplete B}.
+
+  (** The pointwise limit of [L]-Lipschitz maps is [L]-Lipschitz. *)
+  Global Instance lipschitz_lim (s : Approximation (A -> B)) (L : Qpos)
+    `{!forall e, IsLipschitz (s e) L}
+    : IsLipschitz (lim s) L.
+  Proof.
+    intros e x y xi.
+    pose proof (fst (within_rounded _ _ _) xi) as m. strip_truncations.
+    destruct m as [d [d' [p xi']]].
+    assert (r : qpos_plus (qpos_mult L d) (qpos_mult L d') = qpos_mult L e)
+      by (rewrite p; apply path_qpos; cbn; q_ring).
+    rewrite <- r.
+    apply (lim_same_distance (approx_at s x) (approx_at s y)).
+    intros d0 n. apply within_plus. exact (lipschitz (s n) L xi').
+  Qed.
+
+End LipschitzLim.

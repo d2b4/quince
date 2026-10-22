@@ -10,9 +10,10 @@
     [Qclose_rounded], [Q_premetric]) onto the Quince tower, over
     Numbers/Rationals. Differences: the bound in roundedness is the
     larger of [q - r] and [r - q] by [Q_max], where upstream uses the
-    absolute value, which section 12's premetric spaces (c) brings with
-    [Qclose_alt]; separation is by trichotomy on [Q] directly, with no
-    apartness; the inequalities are by [linarith].
+    absolute value (Numbers/QAbs' [Q_abs]; upstream's [Qclose_alt] is
+    Numbers/PremetricQOps' [within_Q_iff_abs]); separation is by
+    trichotomy on [Q] directly, with no apartness; the inequalities are
+    by [linarith].
 
     Contents:
     1. Closeness on [Q]

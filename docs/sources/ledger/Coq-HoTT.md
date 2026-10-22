@@ -115,7 +115,11 @@
 | HoTT.Classes.theory.premetric (the classes, approximations, limits, section cauchy) | `theories/Numbers/Premetric.v` | 1054 | reproved [84] |
 | HoTT.Classes.theory.premetric (`Q_close` and the rationals' premetric instance) | `theories/Numbers/PremetricQ.v` | 1054 | reproved [85] |
 | HoTT.Classes.theory.premetric (sections close_prod and close_arrow) | `theories/Numbers/PremetricProd.v` | 1054 | reproved [86] |
-| HoTT.Classes.theory.premetric (`NonExpanding`, `Lipschitz`, `Uniform`, `Continuous`; sections closeness and compositions) | `theories/Numbers/PremetricMaps.v` | 1054 | reproved [87] |
+| HoTT.Classes.theory.premetric (`NonExpanding`, `Lipschitz`, `Uniform`, `Continuous`; sections closeness and compositions; section lipschitz_lim since 2026-10-22) | `theories/Numbers/PremetricMaps.v` | 1054 | reproved [87] |
+| HoTT.Classes.theory.rationals (the absolute value: `Qabs_nonneg` through `Qabs_neg_flip`, `pos_of_Q`, `Q_abs_plus_1_bounds`, `Qabs_mult`) | `theories/Numbers/QAbs.v` | 617 | reproved [88] |
+| HoTT.Classes.theory.premetric (sections currying, pair, prod_equiv, map2) | `theories/Numbers/PremetricPairs.v` | 1054 | reproved [89] |
+| HoTT.Classes.theory.premetric (section interval) | `theories/Numbers/PremetricInterval.v` | 1054 | reproved [90] |
+| HoTT.Classes.theory.premetric (section rationals: `Qclose_alt` and the operations), Classes.theory.rationals (`Qpos_upper`, `Qpos_upper_inject`) | `theories/Numbers/PremetricQOps.v` | 1054 | reproved [91] |
 
 Notes:
 
@@ -205,7 +209,11 @@ Notes:
 84. (the relation `within`, since `close` is `Numbers/ConstructiveReals`' for ordered fields; reflexivity and symmetry fields of `IsPreMetric` stated directly; no `Univalence`; `approx_limit_unique` for `limit_unique`)
 85. (closeness `- e < q - r < e` as upstream; roundedness through `Q_max (q - r) (r - q)` for the absolute value; separation by trichotomy, with no apartness; inequalities by `linarith`)
 86. (the relation `within`; a product's roundedness by a case split on the larger index, upstream taking the join and the meet of the remainders, and its converse through each factor's roundedness, so no mereness hypothesis; `arrow_lim` as `lim_pointwise`; only the function space's separation uses `Funext`; no `Univalence`)
-87. (classes `IsNonExpanding`, `IsLipschitz`, `IsUniform`, `IsPremetricContinuous`, the last apart from `Topology/`'s `IsContinuous`; names conclusion first, so upstream's `nonexpanding_lipschitz` is `lipschitz_nonexpanding`; `continuous_compose` as `premetric_continuous_compose`, apart from `Topology/Space`'s; constants over a premetric space rather than a reflexive closeness; the diagonal unnamed, not `BinaryDup`; Lipschitz moduli through `qpos_div` of `Numbers/QPos`)
+87. (classes `IsNonExpanding`, `IsLipschitz`, `IsUniform`, `IsPremetricContinuous`, the last apart from `Topology/`'s `IsContinuous`; names conclusion first, so upstream's `nonexpanding_lipschitz` is `lipschitz_nonexpanding`; `continuous_compose` as `premetric_continuous_compose`, apart from `Topology/Space`'s; constants over a premetric space rather than a reflexive closeness; the diagonal unnamed, not `BinaryDup`; Lipschitz moduli through `qpos_div` of `Numbers/QPos`; `lipschitz_lim_lipschitz` as `lipschitz_lim`, over a rounded domain rather than a premetric space)
+88. (`Q_abs q` defined as `Q_max (- q) q`, where upstream assumes an `Abs` operation characterised on each sign, so `Qabs_is_join` holds by definition; names subject first, `Qabs_le_raw` as `Q_le_abs`, `Q_triangle_le` as `Q_abs_triangle`, `pos_of_Q` as `qpos_of_Q`; `Q_abs_lt_iff` new; inequalities by `linarith`)
+89. (`map2` is HoTT's `functor_prod`; the uncurried map written `fun p => f (fst p) (snd p)`; pairing over a premetric space rather than a reflexive closeness; names conclusion first; the larger and smaller indices `qpos_max` and `qpos_min`)
+90. (closeness and the premetric space stated for the carrier of every subset of `Hierarchy/Subsets`, the interval `Interval a b` one instance; `Interval_restrict_pr` as `interval_restrict_in`)
+91. (`Qclose_alt` as `within_Q_iff_abs`; meet and join `Q_min` and `Q_max`, their cases closed by `linarith`; `Qpos_upper e` as `QposUpper e`, a subset carrier; the inverse's constant `qpos_div qpos_one (qpos_mult e e)`, its proof bounding `|1/a - 1/b| * (a * b) = |b - a|` below by `|1/a - 1/b| * (e * e)`)
 
 On 2026-10-17 the thirty-one files that imported `canonical_names` only
 for its classes and notations (the `StatsBook/` directory, `Reals/Axioms`,

@@ -2,15 +2,16 @@
     premetric space: a positive rational is determined by its value,
     so [Qpos] is a set; sums, products, halves and thirds of positive
     rationals are positive, as are quotients, the difference of [q < r] and the
-    minimum of two; and any two positive rationals have a common
+    minimum and maximum of two; and any two positive rationals have a common
     positive part.
 
     Re-proved from Coq-HoTT Classes.theory.rationals ([Qpos],
     [Qpos_plus], [pos_eq], [Qpos_isset], [Qpos_one], [Qpos_mult],
     [qpos_plus_comm], [Qpos_plus_assoc], [pos_split2], [pos_split3],
-    [Qpos_meet], [Qpos_le_lt_min], [Qpos_lt_min], [Qpos_diff],
-    [Qpos_diff_pr], and [pos_unconjugate] as [qpos_mult_div]) onto the Quince tower, over Numbers/Rationals rather
-    than any model of the rationals' interface. Differences: [Qpos] is
+    [Qpos_meet], [Qpos_le_lt_min], the join of [Q+] as [qpos_max],
+    [Qpos_lt_min], [Qpos_diff], [Qpos_diff_pr], and [pos_unconjugate]
+    as [qpos_mult_div]) onto the Quince tower, over Numbers/Rationals
+    rather than any model of the rationals' interface. Differences: [Qpos] is
     the subtype [{e : Q & 0 < e}] (moved here from
     Numbers/ConstructiveReals, which had it first), not a record; the
     halves and thirds are [qpos_half] and [qpos_third], not division
@@ -21,7 +22,7 @@
     1. The positive rationals, and paths between them
     2. Sums, products and their laws
     3. Halves, thirds and quotients [qpos_div]
-    4. Differences, minima and common parts
+    4. Differences, minima, maxima and common parts
 
     Layer: Numbers.
     Dependencies: Int, Rationals, RationalsRing, RationalsField,
@@ -120,7 +121,7 @@ Proof.
   intro h. exact (match Q_pos_ne_zero _ L.2 (Qeq_paths _ _ h) with end).
 Qed.
 
-(** * 4. Differences, minima and common parts *)
+(** * 4. Differences, minima, maxima and common parts *)
 
 Lemma Q_sub_pos (q r : Q) (p : q < r) : 0 < r - q.
 Proof. linarith. Qed.
@@ -138,6 +139,11 @@ Definition qpos_min (d e : Qpos) : Qpos := (Q_min d.1 e.1; Q_lt_min 0 _ _ d.2 e.
 (** [Q_min] decides by an opaque comparison, so its value is an
     inequality rather than a computation. *)
 Example qpos_min_le (d e : Qpos) : (qpos_min d e).1 ≤ d.1 := Q_min_le_l _ _.
+
+Definition qpos_max (d e : Qpos) : Qpos
+  := (Q_max d.1 e.1; Q_lt_le_trans _ _ _ d.2 (Q_le_max_l _ _)).
+
+Example qpos_max_ge (d e : Qpos) : e.1 ≤ (qpos_max d e).1 := Q_le_max_r _ _.
 
 (** Any two positive rationals are a common positive part plus a
     positive rest. *)

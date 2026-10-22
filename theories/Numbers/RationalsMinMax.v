@@ -6,8 +6,9 @@
     rewriting, and multiplication by a factor of known sign. Those that
     [Hierarchy/OrderedRing], [OrderedField] and [OrderedSquares] prove
     for every ordered field are those lemmas at [Q], and the
-    non-strict bounds of the minimum and maximum are the lattice-order
-    laws of [Hierarchy/LatticeOfOrder] at [Q]. Linear facts about sums,
+    non-strict bounds of the minimum and maximum, their commutativity
+    and their values when the order of the arguments is known, are the
+    lattice-order laws of [Hierarchy/LatticeOfOrder] at [Q]. Linear facts about sums,
     differences and negation have no lemma here: [linarith]
     ([Numbers/Linarith]) proves each where it is used.
 
@@ -126,6 +127,29 @@ Proof. exact (Q_min_case (fun w => q < w) a b). Qed.
 
 Lemma Q_max_lt (q a b : Q) : a < q -> b < q -> Q_max a b < q.
 Proof. exact (Q_max_case (fun w => w < q) a b). Qed.
+
+Lemma Q_min_comm (a b : Q) : Q_min a b = Q_min b a.
+Proof. exact (@lo_meet_comm Q _ _ _ Q_islatticeorder a b). Qed.
+
+Lemma Q_max_comm (a b : Q) : Q_max a b = Q_max b a.
+Proof. exact (@lo_join_comm Q _ _ _ Q_islatticeorder a b). Qed.
+
+(** The value of each when the order of its arguments is known. *)
+Lemma Q_min_eq_l (a b : Q) : a ≤ b -> Q_min a b = a.
+Proof. exact (fst (@lo_le_iff_meet Q _ _ _ Q_islatticeorder a b)). Qed.
+
+Lemma Q_min_eq_r (a b : Q) : b ≤ a -> Q_min a b = b.
+Proof.
+  intro h. exact (Q_min_comm a b @ Q_min_eq_l b a h).
+Qed.
+
+Lemma Q_max_eq_r (a b : Q) : a ≤ b -> Q_max a b = b.
+Proof. exact (fst (@lo_le_iff_join Q _ _ _ Q_islatticeorder a b)). Qed.
+
+Lemma Q_max_eq_l (a b : Q) : b ≤ a -> Q_max a b = a.
+Proof.
+  intro h. exact (Q_max_comm a b @ Q_max_eq_r b a h).
+Qed.
 
 Example Q_min_example : Q_min 0 1 = 0 := dec_min_lt 0 1 strict_ordered_ring_zero_lt_one.
 Example Q_max_example : Q_max 0 1 = 1 := dec_max_lt 0 1 strict_ordered_ring_zero_lt_one.

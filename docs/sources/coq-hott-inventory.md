@@ -23,9 +23,8 @@ Every module is in exactly one of three places:
 - **New node**: an absent row of the map, listed below in the order the
   [selection rule](../process/selecting-sources.md) takes them.
 
-Counts: 159 covered, 17 in existing nodes, 184 in 28 new nodes (since
-2026-10-22, when nodes 1 and 2 landed; `Classes/theory/rationals`, split
-between "Covered" and node 3, is counted in node 3).
+Counts: 161 covered, 17 in existing nodes, 182 in 27 new nodes (since
+2026-10-22, when nodes 1 to 3 landed).
 Modules are named by their path under Coq-HoTT's `theories/`.
 
 ## How WildCat relates to section 7
@@ -183,6 +182,11 @@ products) are not restated for wild categories with set homs.
   `Classes/theory/rationals` the order, averages and density.
 - `Numbers/BinNat`, `BinNatSemiRing`, `BinNatOrder`, `BinNatSub`,
   `Algebra/BinNatInitial` (section 2's binary naturals, 2026-10-22): `Classes/implementations/binary_naturals`.
+- `Numbers/QPos`, `QAbs`, `Premetric`, `PremetricQ`, `PremetricProd`,
+  `PremetricMaps`, `PremetricPairs`, `PremetricInterval`,
+  `PremetricQOps` (section 12's premetric spaces, 2026-10-22):
+  `Classes/theory/premetric`, and of `Classes/theory/rationals` `Q+`
+  and the absolute value.
 
 ## Existing node
 
@@ -224,13 +228,8 @@ named, with the same text.
    node 3.
 2. Landed 2026-10-22: section 2's binary naturals, now under
    "Covered".
-3. Section 12, premetric spaces: `Classes/theory/premetric`, with the
-   lemmas of `Classes/theory/rationals` on `Q+` and the absolute value
-   that it uses. Split in three in the map on 2026-10-22; (a), `Q+`,
-   the classes, limits and `Q`'s instance, landed that day as
-   `Numbers/QPos`, `Premetric`, `PremetricQ`; (b), products, function
-   spaces and the kinds of map, landed the same day as
-   `Numbers/PremetricProd` and `PremetricMaps`; (c) remains.
+3. Landed 2026-10-22: section 12's premetric spaces, (a) to (c), now
+   under "Covered".
 4. Section 9, groups (b): `Algebra/Groups/Commutator`,
    `Algebra/Groups/Perfect`, `Algebra/AbGroups/Centralizer`,
    `Algebra/AbGroups/Abelianization`.

@@ -36,8 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when S3-4 was fixed: one subset type, with
-its carrier in `Hierarchy/Subsets`. Revise
+Last revised 2026-10-22, when section 12's premetric spaces (c)
+landed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -356,7 +356,7 @@ The theory of the structures whose predicates section 1 defines.
 | Stone's representation theorem for Boolean algebras, with the Boolean prime ideal theorem as a hypothesis | absent | Original, following Gehrke and van Gool, *Topological Duality for Distributive Lattices*, arXiv:2203.03286v5, 3.9, 3.10 and 3.41 (Johnstone, *Stone Spaces*, chapter II, not read); the hypothesis class shared with section 27's Hahn–Banach (b); needs section 1's Boolean algebras and the general topology rows; [hint](hints/12-topology.md) |
 | Premetric spaces (a): the positive rationals `Q+`; closeness `x ≈_ε y` indexed by `Q+` and premetric spaces; Cauchy approximations and unique limits; `Q` a premetric space (HoTT Book 11.3) | present | Quince `Numbers/QPos`, `Premetric`, `PremetricQ` (in `Numbers/`, which `Topology/` may not import); re-proved from Coq-HoTT `Classes.theory.premetric`, `Classes.theory.rationals` (`Q+`); inventory node 3 |
 | Premetric spaces (b): products and function spaces; nonexpanding, Lipschitz, uniformly continuous and continuous maps and their compositions | present | Quince `Numbers/PremetricProd`, `PremetricMaps`, `QPos`'s `qpos_div`; re-proved from Coq-HoTT `Classes.theory.premetric` (sections close_prod, close_arrow, closeness, compositions); inventory node 3 |
-| Premetric spaces (c): currying, pairs, `map2`, intervals; the absolute value on `Q`, and `Q`'s operations nonexpanding or Lipschitz; limits of Lipschitz maps | absent | Coq-HoTT `Classes.theory.premetric` (the rest), `Classes.theory.rationals` (the absolute value); needs (b) |
+| Premetric spaces (c): currying, pairs, `map2`, intervals; the absolute value on `Q`, and `Q`'s operations nonexpanding or Lipschitz; limits of Lipschitz maps | present | Quince `Numbers/QAbs`, `PremetricPairs`, `PremetricInterval` (every subspace), `PremetricQOps`, `PremetricMaps`' `lipschitz_lim`; re-proved from Coq-HoTT `Classes.theory.premetric` (the rest), `Classes.theory.rationals` (the absolute value); inventory node 3 |
 | Bar induction and the fan theorem: bars on lists, decidable and monotone bar induction, `nat`-graded uniform structures; the fan theorem gives uniform continuity of continuous maps | absent | Coq-HoTT `Misc.BarInduction`, `FanTheorem`, `UStructures`; Coq-HoTT inventory node 30 |
 
 ## 13. Measure theory (`theories/Measure/`)
