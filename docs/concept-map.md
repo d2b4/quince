@@ -669,14 +669,15 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 Open from the owner's decisions of 2026-10-21 (the backlog review, moved
 here from the backlog so the selection order takes them):
 
-- **S6-16.** Universe constraints in `Probability/` force two
-  workarounds. `OptionalStopping` proves a complement identity inline
-  that belongs in `StoppedProcess`. `IndependentBlock` and `Hoeffding`
-  take `HasTrChoice 0 nat` only for universe reasons. Concentration
-  (b2), McDiarmid's inequality, waits on the second. Fix, two batches,
-  as the backlog's line "measure and probability universes" sets out:
-  pin `Filtration`'s `stop_le` and `stop_gt` to the filtration's
-  universe, then take `IndependentBlock`'s choice-free route.
+- **S6-16.** Universe constraints in `Probability/` force a
+  workaround: `IndependentBlock` and `Hoeffding` take `HasTrChoice 0
+  nat` only for universe reasons. Concentration (b2), McDiarmid's
+  inequality, waits on it. Fix, one batch, as the backlog's line
+  "measure and probability universes" sets out: take
+  `IndependentBlock`'s choice-free route. The first of its two batches
+  landed on 2026-10-21: `Filtration`'s `stop_le` and `stop_gt` take
+  their propositions above `Set`, and `OptionalStopping`'s complement
+  identity is `StoppedProcess`'s `transform_stop_le_stopped`.
 - **S1-5.** Numerals in `hierarchy_scope` are not read as numbers. The
   traps this causes are under notations in `docs/process/pitfalls.md`,
   and proofs work around them with explicit terms. Fix, one batch: a

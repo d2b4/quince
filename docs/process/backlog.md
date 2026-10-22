@@ -11,10 +11,8 @@ maintain status columns. Pitfalls met while proving are in
   (2) Products distributed over sums, a monomial normal form for the
   atoms. The traps each removes are under linarith in `pitfalls.md`.
 - 2026-10-21: measure and probability universes (owner decision;
-  known defect S6-16 of the concept map). Pin
-  `Probability/Filtration`'s `stop_le` and `stop_gt` to the
-  filtration's universe (small), so `OptionalStopping`'s inline
-  complement identity can live in `StoppedProcess`. Then take
+  known defect S6-16 of the concept map; its first half, the stopping
+  events, landed 2026-10-21). Take
   `Probability/IndependentBlock`'s choice-free route: it and
   `Hoeffding` take `HasTrChoice 0 nat` only because
   `independent_product` takes independence at Borel sets below `X`'s

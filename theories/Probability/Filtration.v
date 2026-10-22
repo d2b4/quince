@@ -68,17 +68,29 @@ Section Filtration.
     : IsMeasurableMap f.
   Proof. intros V mV. exact (filtration_sub n _ (mf V mV)). Qed.
 
-  (** * 2. Stopping times *)
+End Filtration.
 
-  Definition stop_le (tau : X -> nat) (n : nat) : X -> HProp
-    := fun x => Build_HProp (tau x <= n)%nat.
+(** * 2. Stopping times *)
 
-  Definition stop_gt (tau : X -> nat) (n : nat) : X -> HProp
-    := fun x => Build_HProp (n < tau x)%nat.
+(** The events [{τ ≤ n}] and [{n < τ}] take one universe for [X] and one,
+    above [Set], for their propositions. A [~ (tau x <= n)] at [Set], from
+    [dec] or a lemma of [nat]'s order, then fails where it is used as
+    [~ stop_le tau n x], instead of lowering a lemma's events to [Set] so
+    that the lemma fails only where a filtration uses it. *)
+Definition stop_le@{u v | Set < v} {X : Type@{u}} (tau : X -> nat) (n : nat) : X -> HProp@{v}
+  := fun x => Build_HProp (tau x <= n)%nat.
 
-  Example stop_le_zero (x : X) : stop_le (fun _ => 0%nat) 0 x := leq_refl 0.
+Definition stop_gt@{u v | Set < v} {X : Type@{u}} (tau : X -> nat) (n : nat) : X -> HProp@{v}
+  := fun x => Build_HProp (n < tau x)%nat.
 
-  Example stop_gt_one (x : X) : stop_gt (fun _ => 1%nat) 0 x := leq_refl 1.
+Example stop_le_zero {X : Type} (x : X) : stop_le (fun _ => 0%nat) 0 x := leq_refl 0.
+
+Example stop_gt_one {X : Type} (x : X) : stop_gt (fun _ => 1%nat) 0 x := leq_refl 1.
+
+Section StoppingTime.
+
+  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+    (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}.
 
   Class IsStoppingTime (tau : X -> nat) := stopping_le : forall n, F n (stop_le tau n).
 
@@ -106,7 +118,7 @@ Section Filtration.
         exact (leq_refl _, leq_refl _).
   Qed.
 
-End Filtration.
+End StoppingTime.
 
 Section StoppingTimes.
 

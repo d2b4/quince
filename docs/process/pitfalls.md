@@ -94,13 +94,14 @@ entry when the tool is fixed so that the trap is gone.
   of `Q`'s order (`Q_trichotomy`, `Q_ltb_iff`, anything through
   `int_ring`) then fails with "Cannot enforce Set = …"; as a lemma
   argument it stays flexible (2026-10-21, `Numbers/ConstructiveReals`).
-- `Probability/Filtration`'s `stop_le` and `stop_gt` are universe
-  polymorphic, so a lemma stating them without the filtration has its
-  universes minimised to `Set`, and using it at the measure-theory
-  universe fails with "no subterm matching" or "Unable to unify";
-  `~ (tau x <= n)` from `dec` is `not@{Set}`, so eta-expand it to
-  `~ stop_le tau n x` (2026-10-19; the backlog's universes line pins
-  them).
+- `Probability/Filtration`'s `stop_le` and `stop_gt` take their
+  propositions in a universe above `Set`. A `~ (tau x <= n)` from `dec`
+  or a lemma of `nat`'s order (`gt_iff_not_leq`) is `not@{Set}`; given to
+  `rind_out` or another lemma about the event it fails in place, with
+  "no subterm matching `rind@{_ Set}`". Decide the event instead,
+  `dec (stop_le tau n x)`. Before the events were pinned (2026-10-21) the
+  same step silently lowered a lemma's events to `Set`, and the lemma
+  failed only where a filtration used it (2026-10-19).
 - A section `Let` whose body mentions `lintegral` (about forty universe
   parameters) made each lemma using it take tens of seconds to check; a
   `Local Notation` costs nothing (2026-10-19).

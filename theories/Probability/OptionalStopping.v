@@ -97,14 +97,7 @@ Section OptionalStopping.
     { rewrite <- (stopped_bound Y).
       rewrite <- (integral_plus mu (transform Y (stop_le tau) N) (stopped tau Y N)),
         <- (integral_plus mu (Y N) (Y O)).
-      apply ap, path_forall. intros x.
-      refine (ap (fun t => transform Y (stop_le tau) N x + t) (stopped_transform tau Y N x) @ _).
-      refine (transform_compl Y (stop_le tau) (stop_gt tau) _ N x). intros n z.
-      destruct (dec (tau z <= n)%nat) as [k | k].
-      - assert (ng : ~ stop_gt tau n z) by (intros g; exact (lt_irrefl _ (leq_trans g k))).
-        rewrite (rind_in _ z k), (rind_out _ z ng). ring_paths.
-      - assert (nl : ~ stop_le tau n z) by (intros l; exact (k l)).
-        rewrite (rind_out _ z nl), (rind_in _ z (fst gt_iff_not_leq k)). ring_paths. }
+      apply ap, path_forall. intros x. exact (transform_stop_le_stopped tau Y N x). }
     pose proof (submartingale_integral_le mu F (transform Y (stop_le tau)) O N (leq_zero_l N)) as l.
     change (integral mu (Y O) ≤ integral mu (transform Y (stop_le tau) N)) in l.
     revert q l. generalize (integral mu (transform Y (stop_le tau) N)) (integral mu (stopped_value Y))

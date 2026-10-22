@@ -6,7 +6,8 @@
     [A ∩ B n] of [F n], the transform of a submartingale, a
     supermartingale or a martingale is one of the same kind. A stopping
     time [τ] stops [Y] at [Y_{τ ∧ n}], which is the transform by the
-    sets [{n < τ}]; so a stopped (sub-, super-)martingale is one.
+    sets [{n < τ}]; so a stopped (sub-, super-)martingale is one, and
+    with the transform by the sets [{τ ≤ n}] it adds up to [Y n + Y 0].
 
     Re-proved from FormalML ProbTheory/Martingale
     ([martingale_transform], [martingale_transform_predictable_martingale],
@@ -178,6 +179,23 @@ Section Stopped.
   Lemma path_stopped_transform (Y : nat -> X -> R) : stopped Y = transform Y (stop_gt tau).
   Proof.
     apply path_forall. intros n. apply path_forall. intros x. exact (stopped_transform Y n x).
+  Qed.
+
+  (** The indicators of [{τ ≤ n}] and [{n < τ}] add up to [1]. *)
+  Lemma rind_stop_compl (n : nat) (x : X) : rind (stop_le tau n) x + rind (stop_gt tau n) x = 1.
+  Proof.
+    destruct (dec (stop_le tau n x)) as [l | l].
+    - assert (ng : ~ stop_gt tau n x) by (intros g; exact (lt_irrefl _ (leq_trans g l))).
+      rewrite (rind_in _ x l), (rind_out _ x ng). ring_paths.
+    - rewrite (rind_out _ x l), (rind_in _ x (fst gt_iff_not_leq l)). ring_paths.
+  Qed.
+
+  (** So the transform by the sets [{τ ≤ n}] and the stopped process,
+      the transform by their complements, add up to [Y n + Y 0]. *)
+  Lemma transform_stop_le_stopped (Y : nat -> X -> R) (n : nat) (x : X)
+    : transform Y (stop_le tau) n x + stopped Y n x = Y n x + Y O x.
+  Proof.
+    rewrite stopped_transform. exact (transform_compl Y (stop_le tau) (stop_gt tau) rind_stop_compl n x).
   Qed.
 
   Global Instance isprocess_stopped (Y : nat -> X -> R) `{!IsProcess mu F Y}
