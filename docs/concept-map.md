@@ -675,21 +675,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 From the section 5 review of 2026-10-22:
 
-- **S5-11. Real-power laws are proved for `Rpower` in the Gamma files
-  while `RealPower` proves them for `power`.** `Analysis/Rpower` has six
-  laws of `Rpower x y = exp (y ln x)`; `RealPower` proves the rest for
-  `power`, which agrees with `Rpower` on a positive base
-  (`power_pos_base`). `ImproperPower`'s `Rpower_pred` and
-  `Rpower_base_1` are `power_pred` and `power_base_one`, `GammaReal`'s
-  `Rpower_le_exponent` is `power_le_exp`, `GammaHalf`'s
-  `Rpower_half_le` is `power_le_base` at `/ 2`, and `BohrMollerup`'s
-  `ln_Rpower` is `Ln`'s `ln_exp` unfolded; each proof restates
-  `RealPower`'s. Fixing it gives `Rpower` one module of laws for the
-  Gamma, Beta and Stirling rows still to come. Built on it:
-  `BohrMollerup`, `GammaHalf`, `GammaReal`, `GammaRecurrence`,
-  `ImproperPower`. Fix, one batch: the five laws in `Rpower`, stated for
-  `Rpower`, with `RealPower`'s `power` forms derived from them through
-  `power_pos_base`; the local copies deleted.
 - **S5-12. Small order facts over `R` are proved twice.**
   `GammaHalfInt`'s `Rle_of_paths` and `sq_le_of_le` are
   `Topology/NearestPoint`'s `Rle_of_eq` and `square_le`;

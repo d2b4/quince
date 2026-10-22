@@ -1,6 +1,6 @@
 (** Real powers, defined as Rpower x y = exp (y * ln x), with the
-    exponent laws and agreement with the natural-number power on the
-    positive reals.
+    exponent laws, agreement with the natural-number power on the
+    positive reals, and monotonicity in the exponent and the base.
 
     Original. The definition and the lemma names follow Rocq Stdlib's
     Rpower.v; nothing is copied.
@@ -51,3 +51,30 @@ Proof.
   refine (ap exp _ @ exp_ln _ (pow_lt x n Hx)).
   exact (ln_pow x n Hx)^.
 Qed.
+
+(** The logarithm of a power, a base of [1], one factor split off the
+    exponent, and monotonicity in the exponent above [1] and in the base. *)
+
+Lemma ln_Rpower (a b : R) : ln (Rpower a b) = b * ln a.
+Proof. exact (ln_exp _). Qed.
+
+Lemma Rpower_base_1 (s : R) : Rpower 1 s = 1.
+Proof. unfold Rpower. rewrite ln_1. refine (ap exp _ @ exp_0). ring_paths. Qed.
+
+Lemma Rpower_pred (x s : R) (hx : 0 < x) : Rpower x s = Rpower x (s - 1) * x.
+Proof.
+  refine (_ @ ap (fun z => Rpower x (s - 1) * z) (Rpower_1 x hx)).
+  rewrite <- Rpower_plus. apply (ap (Rpower x)). ring_paths.
+Qed.
+
+Lemma Rpower_le_exponent (t u v : R) (ht : 1 ≤ t) (uv : u ≤ v) : Rpower t u ≤ Rpower t v.
+Proof.
+  apply exp_le. pose proof (ln_le 1 t Rlt_0_1 ht) as l. rewrite ln_1 in l.
+  exact (Rmult_le_compat_r _ _ _ l uv).
+Qed.
+
+Lemma Rpower_le_base (a b e : R) (he : 0 ≤ e) (ha : 0 < a) (ab : a ≤ b)
+  : Rpower a e ≤ Rpower b e.
+Proof. exact (exp_le _ _ (Rmult_le_compat_l _ _ _ he (ln_le a b ha ab))). Qed.
+
+Example Rpower_base_1_at_2 : Rpower 1 2 = 1 := Rpower_base_1 2.

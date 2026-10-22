@@ -71,13 +71,6 @@ Proof.
   ring_paths.
 Qed.
 
-(** For [t ≥ 1], [tᵘ] grows with [u]. *)
-Lemma Rpower_le_exponent (t u v : R) (ht : 1 ≤ t) (uv : u ≤ v) : Rpower t u ≤ Rpower t v.
-Proof.
-  apply exp_le. pose proof (ln_le 1 t Rlt_0_1 ht) as l. rewrite ln_1 in l.
-  exact (Rmult_le_compat_r _ _ _ l uv).
-Qed.
-
 Lemma euler_integrand_le_gamma (s t : R) (n : nat) (hn : s - 1 ≤ INR n) (ht : 1 ≤ t)
   : euler_integrand s t ≤ gamma_integrand n t.
 Proof.

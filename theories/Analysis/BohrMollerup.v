@@ -40,9 +40,6 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. The logarithm of a log-convex function *)
 
-Lemma ln_Rpower (a b : R) : ln (Rpower a b) = b * ln a.
-Proof. exact (ln_exp _). Qed.
-
 Lemma ln_log_convex (f : R -> R) (fpos : forall x, 0 < x -> 0 < f x)
   (fconv : forall x y lam : R, 0 < x -> 0 < y -> 0 ≤ lam -> lam ≤ 1 ->
      f (lam * x + (1 - lam) * y) ≤ Rpower (f x) lam * Rpower (f y) (1 - lam))

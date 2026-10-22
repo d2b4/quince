@@ -52,11 +52,6 @@ Proof.
   rewrite e. exact (Rpower_1 t ht).
 Qed.
 
-Lemma Rpower_half_le (x y : R) (hx : 0 < x) (xy : x ≤ y) : Rpower x (/ 2) ≤ Rpower y (/ 2).
-Proof.
-  exact (exp_le _ _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ Rinv_2_pos) (ln_le x y hx xy))).
-Qed.
-
 Lemma Rpower_half_of_sq (M : R) (hM : 0 < M) : Rpower (M * M) (/ 2) = M.
 Proof.
   unfold Rpower. rewrite (ln_mult M M hM hM).
@@ -93,7 +88,7 @@ Section GammaHalf.
     : RiemannInt (euler_integrand (/ 2)) c b pr
       = 2 * (gauss_G (Rpower b (/ 2)) - gauss_G (Rpower c (/ 2))).
   Proof.
-    pose proof (Rpower_half_le c b hc cb) as le.
+    pose proof (Rpower_le_base c b (/ 2) (Rlt_le_incl _ _ Rinv_2_pos) hc cb) as le.
     pose (q := continuity_implies_RiemannInt _ c b cb
                  (fun t h _ => continuity_euler_half_subst t (Rlt_le_trans _ _ _ hc h))).
     pose proof (RiemannInt_substitution_le gauss continuity_gauss (fun t => Rpower t (/ 2))
@@ -145,7 +140,7 @@ Section GammaHalf.
     exists (Rmax 1 B * Rmax 1 B). intros b pr hb.
     pose proof (integrable_le _ _ _ pr) as b1.
     rewrite (RiemannInt_euler_half 1 b Rlt_0_1 b1 pr), Rpower_base_1.
-    pose proof (Rpower_half_le _ b (Rmult_lt_0_compat _ _ M0 M0) hb) as hM.
+    pose proof (Rpower_le_base _ b (/ 2) (Rlt_le_incl _ _ Rinv_2_pos) (Rmult_lt_0_compat _ _ M0 M0) hb) as hM.
     rewrite (Rpower_half_of_sq _ M0) in hM.
     pose proof (Rdist_lt_bounds _ _ _ (hB _ (Rle_trans _ _ _ (Rmax_r 1 B) hM))) as [c1 c2].
     refine (Rdist_lt_of_bounds _ _ _ _ _); linarith.

@@ -89,10 +89,7 @@ Example power_one_one : power 1 1 = 1.
 Proof. exact (power_one 1 (Rlt_le_incl _ _ Rlt_0_1)). Qed.
 
 Lemma power_base_one (e : R) : power 1 e = 1.
-Proof.
-  rewrite (power_pos_base 1 e Rlt_0_1). unfold Rpower. rewrite ln_1.
-  refine (ap exp _ @ exp_0). ring_paths.
-Qed.
+Proof. rewrite (power_pos_base 1 e Rlt_0_1). exact (Rpower_base_1 e). Qed.
 
 Lemma power_plus (b x y : R) : 0 < b -> power b (x + y) = power b x * power b y.
 Proof.
@@ -133,11 +130,7 @@ Proof.
 Qed.
 
 Lemma power_pred (b e : R) : 0 < b -> power b e = power b (e - 1) * b.
-Proof.
-  intros hb. assert (q : e = e - 1 + 1) by ring_paths.
-  refine (ap (power b) q @ _).
-  rewrite (power_plus b _ 1 hb), (power_one b (Rlt_le_incl _ _ hb)). reflexivity.
-Qed.
+Proof. intros hb. rewrite !(power_pos_base b _ hb). exact (Rpower_pred b e hb). Qed.
 
 (** The [e]-th root undoes the [e]-th power on the non-negative reals. *)
 Lemma power_inv_cancel (b e : R) : 0 ≤ b -> 0 < e -> power (power b e) (/ e) = b.
@@ -173,8 +166,7 @@ Proof.
   - rewrite (power_nonpos_base a e la). exact (power_nonneg b e).
   - assert (hb : 0 < b) by linarith.
     rewrite (power_pos_base a e la), (power_pos_base b e hb).
-    apply exp_le. apply Rmult_le_compat_l; [exact he |].
-    exact (ln_le a b la hab).
+    exact (Rpower_le_base a b e he la hab).
 Qed.
 
 Lemma power_le_base_inv (a b e : R) : 0 ≤ b -> 0 < e -> power a e ≤ power b e -> a ≤ b.
@@ -197,9 +189,7 @@ Lemma power_le_exp (b x y : R) : 1 ≤ b -> x ≤ y -> power b x ≤ power b y.
 Proof.
   intros hb hxy. assert (hb0 : 0 < b) by (pose proof Rlt_0_1; linarith).
   rewrite (power_pos_base b x hb0), (power_pos_base b y hb0).
-  apply exp_le. assert (hl : 0 ≤ ln b).
-  { rewrite <- ln_1. exact (ln_le 1 b Rlt_0_1 hb). }
-  refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rmult_le_compat_l (ln b) x y hl hxy))); ring_paths.
+  exact (Rpower_le_exponent b x y hb hxy).
 Qed.
 
 Lemma power_le_exp_anti (b x y : R) : 0 < b -> b ≤ 1 -> x ≤ y -> power b y ≤ power b x.

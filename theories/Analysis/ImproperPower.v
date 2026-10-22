@@ -35,16 +35,6 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. The derivative of the power *)
 
-Lemma Rpower_pred (x s : R) (hx : 0 < x) : Rpower x s = Rpower x (s - 1) * x.
-Proof.
-  assert (e : Rpower x (s - 1) * x = Rpower x (s - 1) * Rpower x 1)
-    by (rewrite (Rpower_1 x hx); reflexivity).
-  rewrite e, <- Rpower_plus. apply (ap (Rpower x)). ring_paths.
-Qed.
-
-Lemma Rpower_base_1 (s : R) : Rpower 1 s = 1.
-Proof. unfold Rpower. rewrite ln_1. refine (ap exp _ @ exp_0). ring_paths. Qed.
-
 Lemma derivable_pt_lim_Rpower (s x : R) (hx : 0 < x)
   : derivable_pt_lim (fun t => Rpower t s) x (s * Rpower x (s - 1)).
 Proof.

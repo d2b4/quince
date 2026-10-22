@@ -129,7 +129,7 @@ Lemma little_o_iff_cv (f g : nat -> R) (hg : forall n, 0 < Rabs (g n))
 - `Reals/Axioms`: `archimedes`, `INR_add`; `Reals/Archimedean`:
   `INR_le`, `INR_lt`; `Analysis/SquareSums`: `INR_mul_nat`.
 - `Analysis/Ln` (`ln_le_sub1`, `ln_le`, `ln_pow`),
-  `Analysis/BohrMollerup` (`ln_Rpower`), `Analysis/RealPower` (`power`,
+  `Analysis/Rpower` (`ln_Rpower`), `Analysis/RealPower` (`power`,
   `power_plus`, `power_le_base`, `power_pos`),
   `Analysis/ExpPolyDecay` (`exp_ge_pow`, and `poly_exp_decay` for the
   real-variable form), `Analysis/Sequences` (`Un_cv`).

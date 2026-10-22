@@ -190,7 +190,8 @@ scratch file, by `Fail Check`. No `Beta` file exists in `Analysis/`.
   - `ImproperShift` has `improper_left_ext_on` and `RiemannInt_ext_on`,
     for the pointwise identities of step 5.
 - Powers and derivatives:
-  - `ImproperPower` has `Rpower_pred`, `derivable_pt_lim_Rpower`,
+  - `Rpower` has `Rpower_pred`, `Rpower_base_1`, `ln_Rpower` and the
+    monotonicity laws; `ImproperPower` has `derivable_pt_lim_Rpower`,
     `continuity_Rpower`, `Rpower_small` (the boundary term at `0`),
     `RiemannInt_Rpower`, and `improper_left_Rpower`, the `b = 1` case
     of `improper_left_Rpower_to`.
