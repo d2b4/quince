@@ -36,9 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when section 7's constructions on precategories
-landed (Coq-HoTT inventory node 19) and the section 8 review found
-nothing. Revise
+Last revised 2026-10-22, when section 7's precategory of precategories
+and exponential laws landed (Coq-HoTT inventory node 20). Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -269,7 +268,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Wild categories (g2): diagram lemmas in an abelian epi-stable category, chased by hand: the weak four lemmas, the two-by-three lemmas, the spider, incomplete snail and diamond lemmas | present | Quince `Categories/WildFourLemma`, `WildDiagramLemmas`, with abelian precategories an instance in `AbelianEpiStable`; Coq-HoTT `WildCat.HomologicalAlgebra` |
 | Wild categories (g3): the 3×3 lemmas after Mac Lane's *Homology* and the baby dragon lemmas, chased by hand | present | Quince `Categories/WildThreeByThree`, `WildBabyDragon`; Coq-HoTT `WildCat.HomologicalAlgebra` |
 | Constructions on precategories: full and wide subcategories, Σ-precategories and their univalence, sums, discrete, indiscrete and strict precategories, sections of a functor | present | Quince `Categories/SigmaCategory`, `SigmaCategoryIso`, `SigmaUnivalent`, `SumCategory`, `StrictCategory`, `SectionCategory`; Coq-HoTT inventory node 19, which the ledger lists module by module |
-| The precategory of precategories and the exponential laws: `Cat`, the opposite as a functor, the initial and terminal precategories, `C⁰ ≅ 1`, `C¹ ≅ C`, `C^(A+B) ≅ C^A × C^B`, `(A × B)^C ≅ A^C × B^C`, `(C^A)^B ≅ C^(A × B)`; composition as a functor | absent | Coq-HoTT `Categories.Cat`, `DualFunctor`, `InitialTerminalCategory`, `ExponentialLaws.*`, `ProductLaws`, `Functor.Pointwise`, `Composition.Functorial`; Coq-HoTT inventory node 20; needs the constructions row |
+| The precategory of precategories and the exponential laws: `Cat`, the opposite as a functor, the initial and terminal precategories, `C⁰ ≅ 1`, `C¹ ≅ C`, `C^(A+B) ≅ C^A × C^B`, `(A × B)^C ≅ A^C × B^C`, `(C^A)^B ≅ C^(A × B)`; composition as a functor | present | Quince `Categories/FunctorPath`, `ProdCategory`, `CatPrecategory`, `ProductLaws`, `ExponentialLaws`, `ExponentialCurry`, `FunctorPointwise`, `FunctorComposeFunctor`; Coq-HoTT inventory node 20, which the ledger lists module by module |
 | Adjunctions (b): composition of adjunctions and its laws, the dual adjunction, paths between adjunctions, the hom-set form, adjunctions between functor precategories | absent | Coq-HoTT `Categories.Adjoint.Composition.*`, `Dual`, `Paths`, `Pointwise`, `Functorial.*`, `Hom`; Coq-HoTT inventory node 21; needs the exponential-laws row |
 | Groupoids as precategories: groupoid precategories, the fundamental pregroupoid of a type, the homotopy precategory, the precategory of groupoids | absent | Coq-HoTT `Categories.GroupoidCategory.*`, `CategoryOfGroupoids`, `FundamentalPreGroupoidCategory`, `HomotopyPreCategory`; Coq-HoTT inventory node 22; needs the exponential-laws row |
 | The structure identity principle: notions of structure over a precategory, the precategory of structures, univalent when the base is (HoTT Book section 9.8) | absent | Coq-HoTT `Categories.Structure.*`; Coq-HoTT inventory node 23 |

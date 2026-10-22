@@ -23,10 +23,9 @@ Every module is in exactly one of three places:
 - **New node**: an absent row of the map, listed below in the order the
   [selection rule](../process/selecting-sources.md) takes them.
 
-Counts: 215 covered, 17 in existing nodes, 128 in 17 new nodes (since
-2026-10-22, when nodes 1 to 11, (c) to (c3) of node 12, node 13, (e)
-to (e2b) of node 14 and node 16 landed;
-`WildCat/SetoidRewrite`, blocked, is counted in node 12).
+Counts: 279 covered, 17 in existing nodes, 64 in 11 new nodes (since
+2026-10-22, when nodes 1 to 11, (c) to (c3) of node 12 and nodes 13
+to 20 landed; `WildCat/SetoidRewrite`, blocked, is counted in node 12).
 Modules are named by their path under Coq-HoTT's `theories/`.
 
 ## How WildCat relates to section 7
@@ -288,6 +287,25 @@ products) are not restated for wild categories with set homs.
   `Categories/NaturalTransformation/Sum`, `Categories/DiscreteCategory`,
   `Categories/IndiscreteCategory`, `Categories/CategoryOfSections`,
   `Categories/CategoryOfSections/Core`.
+- `Categories/FunctorPath`, `ProdCategory`, `CatPrecategory`,
+  `ProductLaws`, `ExponentialLaws`, `ExponentialCurry`,
+  `FunctorPointwise`, `FunctorComposeFunctor` (node 20, 2026-10-22):
+  `Categories/Cat`, `Categories/Cat/Core`, `Categories/Cat/Morphisms`,
+  `Categories/DualFunctor`, `Categories/InitialTerminalCategory`,
+  `Categories/InitialTerminalCategory/Core`,
+  `Categories/InitialTerminalCategory/Functors`,
+  `Categories/InitialTerminalCategory/NaturalTransformations`,
+  `Categories/InitialTerminalCategory/Notations`,
+  `Categories/ExponentialLaws` and its 14 submodules from `Law0` to
+  `Tactics`, `Categories/ProductLaws`, `Categories/Functor/Pointwise`,
+  `Categories/Functor/Pointwise/Core`,
+  `Categories/Functor/Pointwise/Properties`,
+  `Categories/Functor/Prod/Functorial`,
+  `Categories/Functor/Composition/Functorial` with its `Attributes`
+  and `Core`, `Categories/NaturalTransformation/Pointwise`,
+  `Categories/NaturalTransformation/Prod`,
+  `Categories/NaturalTransformation/Composition/Functorial`,
+  `Categories/FunctorCategory/Functorial`.
 
 ## Existing node
 
@@ -398,37 +416,8 @@ named, with the same text.
 19. Landed 2026-10-22: section 7's constructions on precategories, now
     under "Covered"; `Categories/DependentProduct` needs `Cat` and the
     Grothendieck construction and moved to node 24.
-20. Section 7, the precategory of precategories and the exponential laws:
-    `Categories/Cat`, `Categories/Cat/Core`, `Categories/Cat/Morphisms`,
-    `Categories/DualFunctor`, `Categories/InitialTerminalCategory`,
-    `Categories/InitialTerminalCategory/Core`,
-    `Categories/InitialTerminalCategory/Functors`,
-    `Categories/InitialTerminalCategory/NaturalTransformations`,
-    `Categories/InitialTerminalCategory/Notations`,
-    `Categories/ExponentialLaws`, `Categories/ExponentialLaws/Law0`,
-    `Categories/ExponentialLaws/Law1`,
-    `Categories/ExponentialLaws/Law1/Functors`,
-    `Categories/ExponentialLaws/Law1/Law`,
-    `Categories/ExponentialLaws/Law2`,
-    `Categories/ExponentialLaws/Law2/Functors`,
-    `Categories/ExponentialLaws/Law2/Law`,
-    `Categories/ExponentialLaws/Law3`,
-    `Categories/ExponentialLaws/Law3/Functors`,
-    `Categories/ExponentialLaws/Law3/Law`,
-    `Categories/ExponentialLaws/Law4`,
-    `Categories/ExponentialLaws/Law4/Functors`,
-    `Categories/ExponentialLaws/Law4/Law`,
-    `Categories/ExponentialLaws/Tactics`, `Categories/ProductLaws`,
-    `Categories/Functor/Pointwise`, `Categories/Functor/Pointwise/Core`,
-    `Categories/Functor/Pointwise/Properties`,
-    `Categories/Functor/Prod/Functorial`,
-    `Categories/Functor/Composition/Functorial`,
-    `Categories/Functor/Composition/Functorial/Attributes`,
-    `Categories/Functor/Composition/Functorial/Core`,
-    `Categories/NaturalTransformation/Pointwise`,
-    `Categories/NaturalTransformation/Prod`,
-    `Categories/NaturalTransformation/Composition/Functorial`,
-    `Categories/FunctorCategory/Functorial`.
+20. Landed 2026-10-22: section 7's precategory of precategories and the
+    exponential laws, now under "Covered".
 21. Section 7, adjunctions (b): `Categories/Adjoint/Composition`,
     `Categories/Adjoint/Composition/AssociativityLaw`,
     `Categories/Adjoint/Composition/Core`,

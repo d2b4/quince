@@ -251,6 +251,14 @@
 | HoTT.Categories.Category.Sum, Functor.Sum, NaturalTransformation.Sum | `theories/Categories/SumCategory.v` | 189 | reproved [204] |
 | HoTT.Categories.Category.Strict, DiscreteCategory, IndiscreteCategory | `theories/Categories/StrictCategory.v` | 103 | reproved [205] |
 | HoTT.Categories.CategoryOfSections, CategoryOfSections.Core | `theories/Categories/SectionCategory.v` | 67 | reproved [206] |
+| HoTT.Categories.Functor.Paths, Functor.Composition.Laws | `theories/Categories/FunctorPath.v` | 334 | reproved [208] |
+| HoTT.Categories.Category.Prod, Functor.Prod.Core, Functor.Prod.Universal, NaturalTransformation.Prod | `theories/Categories/ProdCategory.v` | 347 | reproved [209] |
+| HoTT.Categories.Cat.Core, Cat.Morphisms, InitialTerminalCategory.Core, .Functors, .NaturalTransformations, DualFunctor | `theories/Categories/CatPrecategory.v` | 394 | reproved [210] |
+| HoTT.Categories.ProductLaws | `theories/Categories/ProductLaws.v` | 139 | reproved [211] |
+| HoTT.Categories.ExponentialLaws.Law0, Law1.*, Law2.*, Law3.* | `theories/Categories/ExponentialLaws.v` | 399 | reproved [212] |
+| HoTT.Categories.ExponentialLaws.Law4.Functors, Law4.Law, Tactics | `theories/Categories/ExponentialCurry.v` | 318 | reproved [213] |
+| HoTT.Categories.Functor.Pointwise.Core, Pointwise.Properties, NaturalTransformation.Pointwise | `theories/Categories/FunctorPointwise.v` | 258 | reproved [214] |
+| HoTT.Categories.Functor.Composition.Functorial.Core, .Attributes, Functor.Prod.Functorial, NaturalTransformation.Composition.Functorial, FunctorCategory.Functorial | `theories/Categories/FunctorComposeFunctor.v` | 242 | reproved [215] |
 
 Notes:
 
@@ -468,3 +476,11 @@ Coq-HoTT's law classes.
 205. (`IsStrictCategory` a notation as upstream; the discrete precategory built on paths directly, and proved univalent, where Coq-HoTT takes the groupoid category of a set; the isomorphisms of an indiscrete precategory contractible, `contr_iso_indiscrete`, from which univalence over a proposition follows)
 206. (the precategory of sections is `SigmaCategory.full_subcategory` of `FunctorCategory.functor_precategory`, and a section a dependent pair, where Coq-HoTT builds the precategory again and declares a record; `issig_functor` and `ishset_functor`, functors into a strict category a set, added for the strictness instance)
 207. (`sig_obj_eq` is the isomorphism of precategories `full_as_sigma_catiso` instead of two paths of functors)
+208. (the morphism part of a path of functors is a square of `idtomor`s, where Coq-HoTT transports the morphism action; `path_functor` is the first projection of a pair whose second, `ap_fobj_path_functor`, gives its object part, so `idtomor_path_functor` reads off the components of `idtomor` along it in a functor precategory; the tactics `path_functor_by` and `path_functor_refl`)
+209. (binary products of precategories, which `ProductCategory`'s indexed products did not give by conversion; the universal property as paths of functors; `idtomor_path_prod`; the induced functors and natural transformations named `functor_fix_fst`, `functor_fix_snd`, `nattrans_fix_fst`, `nattrans_fix_snd`)
+210. (the initial and terminal precategories are `empty_precategory` and `unit_precategory`, not any precategory with the property; the opposite's involution is the path `opposite_opposite` of precategories and `functor_opp_opp_fmor` by conversion, where Coq-HoTT, whose opposite is involutive by conversion, proves a path of functors; `Cat.Morphisms`'s transport lemmas are replaced by `FunctorPath.idtomor_functor_component`)
+211. (each law a pair of paths of functors, built by `FunctorPath.path_functor`)
+212. (each law a pair of paths of functors, where the object paths between functors are themselves `path_functor`, so the outer squares reduce by `idtomor_path_functor` instead of Coq-HoTT's tactic `exp_laws_t`; `law00` is `exp_empty_law` at the empty precategory)
+213. (curried in the order `A`, then `B`; the uncurried action on `(f, g)` is `F a g` then `F f` at the target; currying is `ProdCategory.functor_fix_fst`)
+214. (`whiskerL` and `whiskerR` are `functor_postcompose` and `functor_precompose`; `pointwise_l` is covariant in the transformation's direction; the identity and composition laws as paths of functors between functor precategories)
+215. (`Functor.Prod.Functorial`'s functor is `ExponentialLaws.exp_prod_inv`; the uncurried composition functor acts by the horizontal composite `nattrans_hcomp`, and the curried one is `ExponentialCurry.exp_curry_ob` of it; faithfulness of precomposition is injectivity of `pre_whisker`, proved by the HoTT Book's argument (first edition, Lemma 9.9.1, p. 332); the functor of functor precategories on `Catᵒᵖ × Cat` takes the family's closure under functor precategories as a hypothesis)
