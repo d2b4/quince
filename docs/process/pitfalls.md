@@ -7,11 +7,6 @@ entry when the tool is fixed so that the trap is gone.
 
 ## linarith
 
-- It uses order hypotheses only and ignores equalities: `D - G = E`,
-  or `eps = e + ... + e` from `Rhalf_sum`, must first become an
-  inequality (rewrite it into one, or `clearbody` and `destruct` the
-  path `a + a = eps` as `Probability/WeakConverse` does) (2026-10-20,
-  2026-10-21).
 - A product with no constant factor is one atom, not distributed:
   `g * c ≤ d` does not give `g * (c - 1) + g ≤ d`, though it gives
   `g * c - g + g ≤ d`, and `2 * B1 * t` is not twice `B1 * t`. Rewrite
@@ -20,25 +15,20 @@ entry when the tool is fixed so that the trap is gone.
   The same holds for `c * (l - e / 2 / c)` beside `c * (e / 2 / c) =
   e / 2`: rewrite it to `c * l - e / 2` by `field_paths` (2026-10-21,
   `Analysis/GammaNat`).
-- Atoms are compared syntactically: `fsum` elaborated along two
-  convertible instance paths, or a beta-redex `(fun i => _) j` beside
-  its reduct, are two atoms; `set ... in *` or `cbv beta` first. A
-  hypothesis destructed after `set (t := ...)` still names the unfolded
-  term, so `set` after the `destruct`, `in *` (2026-10-20).
-- A goal that is an order fact only up to unfolding needs `change`
-  first: `lower cut_zero q` as `change (q < 0)`; `Build_HProp (0 < x)`
-  by `cbn; linarith` (fails with "No matching clauses for match")
-  (2026-10-20, 2026-10-21).
-- After `exfalso` the goal is `Logic.False`, which it does not match;
-  leave the goal `Empty`, or refute an inequality, as `destruct
-  (Rlt_not_le _ _ h ltac:(linarith))` (2026-10-21).
+- Atoms are compared up to beta and conversion only when their heads
+  are the same: the variable `t` of `set (t := ...)` and the term it
+  names are two atoms. A hypothesis destructed after `set (t := ...)`
+  still names the unfolded term, so `set` after the `destruct`, `in *`
+  (2026-10-20).
+- A goal that is an order fact only up to unfolding a definition
+  needs `change` first: `lower cut_zero q` as `change (q < 0)`;
+  otherwise it is read as a goal to prove by refuting the hypotheses,
+  and fails with "no certificate" (2026-10-20).
 - `ltac:(linarith)` inside a `refine` or `exact` term fails ("Not
   convertible", or the hypotheses of the surrounding goal unseen) when
   its goal still has evars, as in `Rmin_pos _ _ ltac:(linarith)`;
   `assert` the fact first, or give the goal by a cast,
   `(ltac:(linarith) : 0 < 1 - v)` (2026-10-21).
-- Failures say "Unable to unify true with false" or "No matching
-  clauses for match", never "no certificate".
 
 ## ring_paths and field_paths
 

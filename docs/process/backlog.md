@@ -5,11 +5,10 @@ maintain status columns. Pitfalls met while proving are in
 [pitfalls.md](pitfalls.md), not here.
 
 - 2026-10-21: `linarith` (section 2's linear arithmetic (d)), two
-  batches (owner decision; open foundation gap 2 of the concept map). (1) Equality hypotheses read as two
-  inequalities; `Logic.False` and `Build_HProp` goals; atoms compared up
-  to beta and convertibility; a "no certificate" message on failure.
-  (2) Products distributed over sums, a monomial normal form for the
-  atoms. The traps each removes are under linarith in `pitfalls.md`.
+  batches (owner decision; open foundation gap 1 of the concept map).
+  (1) landed 2026-10-22. (2) Products distributed over sums, a
+  monomial normal form for the atoms. The traps it removes are under
+  linarith in `pitfalls.md`.
 - 2026-10-21: measure and probability universes, two traps still
   worked around (known defect S6-16, fixed 2026-10-21, left them). The
   product σ-algebra's `swap_pair` puts the source's σ-algebra a

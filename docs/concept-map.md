@@ -637,8 +637,9 @@ review), in this order:
 1. **`linarith`, two batches.** Section 2's linear arithmetic (d), as
    the backlog's `linarith` line sets out: (1) equality hypotheses, the
    `Logic.False` and `Build_HProp` goals, atoms up to convertibility, a
-   failure message; (2) products distributed over sums. Each batch
-   removes the traps under linarith in `pitfalls.md` that it fixes.
+   failure message, landed 2026-10-22; (2) products distributed over
+   sums, open. Each batch removes the traps under linarith in
+   `pitfalls.md` that it fixes.
 
 Closed on 2026-10-21: instances over `R` and `Q`. Coq-HoTT's
 `Loose Hint Behavior "Strict"` uses an instance only in a file that

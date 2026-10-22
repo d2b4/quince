@@ -3,8 +3,9 @@
     hypotheses as a chain of implications into [Empty], the lemma
     [linarith_sound] that reduces such a chain to a Boolean check, the
     linearity of every term and a Fourier-Motzkin refutation over [Q],
-    and the negation of a goal [a < b] or [a ≤ b] by trichotomy. The
-    reification and the tactic are Linarith.v.
+    the negation of a goal [a < b] or [a ≤ b] by trichotomy, and an
+    equality as two inequalities. The reification and the tactic are
+    Linarith.v.
 
     Original. The design follows Rocq Stdlib's Lra (rocq-stdlib 9.1.0)
     in outline: reflection over a syntax, a check computed in Gallina,
@@ -13,7 +14,7 @@
     Contents:
     1. Hypotheses as pairs of linear terms; the check
     2. Soundness
-    3. Negating the goal
+    3. Negating the goal; equalities
 
     Layer: Numbers.
     Dependencies: Rationals, OfQ, LinearForm, LinearTerm,
@@ -112,7 +113,7 @@ Section Soundness.
     exact (fm_refute_sound env _ r (for_all_hyp_to_cst env hs l k)).
   Qed.
 
-  (** * 3. Negating the goal *)
+  (** * 3. Negating the goal; equalities *)
 
   Lemma linarith_lt (a b : F) (k : b ≤ a -> Empty) : a < b.
   Proof.
@@ -129,5 +130,13 @@ Section Soundness.
     - destruct e. exact (reflexivity a).
     - exact (Empty_rec (k g)).
   Qed.
+
+  (** An equality hypothesis is read as two non-strict inequalities,
+      and an equality goal is proved as two. *)
+  Lemma linarith_eq_le (a b : F) (p : a = b) : a ≤ b.
+  Proof. destruct p. exact (reflexivity a). Qed.
+
+  Lemma linarith_eq (a b : F) (h1 : a ≤ b) (h2 : b ≤ a) : a = b.
+  Proof. exact (antisymmetry le a b h1 h2). Qed.
 
 End Soundness.

@@ -14,6 +14,7 @@
     3. Mixed and non-strict sums; constants and scalars
     4. Inverses of constants
     5. Hypotheses that others depend on
+    6. Equalities, other goals, atoms up to conversion
 
     Layer: Numbers.
     Dependencies: Linarith, Hierarchy Operations, Notations, Orders,
@@ -140,6 +141,38 @@ Section Tests.
   (** The same, where the fact about the proof is not needed. *)
   Example linarith_dependent_unused (f : forall x : F, 0 < x -> F)
     (x y : F) (hx : 0 < x) : 0 ≤ f x hx -> y < 1 -> y < 2.
+  Proof. intros. linarith. Qed.
+
+  (** * 6. Equalities, other goals, atoms up to conversion *)
+
+  (** An equality hypothesis is two inequalities. *)
+  Example linarith_eq_hyp (x y z : F) : x - y = z -> 0 < z -> y < x.
+  Proof. intros. linarith. Qed.
+
+  Example linarith_eq_hyp_both (a b e : F) : a + a = e -> 0 ≤ a -> b ≤ a -> b + b ≤ e.
+  Proof. intros. linarith. Qed.
+
+  (** An equality goal is two non-strict ones. *)
+  Example linarith_eq_goal (x y z : F) : x + z ≤ y + z -> y ≤ x -> x = y.
+  Proof. intros. linarith. Qed.
+
+  (** [Logic.False], as [exfalso] leaves it, and any other goal. *)
+  Example linarith_false (x : F) : x < 0 -> 0 < x -> Logic.False.
+  Proof. intros. linarith. Qed.
+
+  Example linarith_other_goal (P : Type) (x : F) : x + 1 ≤ x -> P.
+  Proof. intros. linarith. Qed.
+
+  (** A goal [Build_HProp T] is [T]. *)
+  Example linarith_hprop (x : F) : 0 < x -> Build_HProp (0 < x + 1).
+  Proof. intros. linarith. Qed.
+
+  (** A beta-redex and its reduct are one atom. *)
+  Example linarith_beta (f : F -> F) (x : F) : (fun t => f t) x ≤ 1 -> f x < 2.
+  Proof. intros. linarith. Qed.
+
+  (** Two convertible atoms with the same head are one atom. *)
+  Example linarith_convertible (h : F -> F) (x : F) : h (idmap x) ≤ 1 -> h x < 2.
   Proof. intros. linarith. Qed.
 
 End Tests.

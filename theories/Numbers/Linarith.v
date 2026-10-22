@@ -13,6 +13,13 @@
     elimination. A product is linear when one factor is free of atoms,
     and an inverse when its argument is, so [x / 2] is half of [x];
     any other product or inverse, and any other subterm, is an atom.
+    When the order hypotheses with atoms compared syntactically give no
+    refutation, a second attempt reads each equality as two
+    inequalities and compares atoms up to beta and conversion, so an
+    [fsum] elaborated along two instance paths is one atom. A goal
+    [a = b] is two goals [a ≤ b] and [b ≤ a]; any goal that is not an
+    order relation, [Logic.False] among them, is proved by refuting the
+    hypotheses. A failure says "no certificate".
 
     Contents:
     1. Atoms
@@ -58,9 +65,58 @@ Ltac linarith_snoc x l :=
   | cons ?y ?l' => let r := linarith_snoc x l' in constr:(cons y r)
   end.
 
-(** An atom is numbered by its first position in [l], appended if new. *)
-Ltac linarith_atom x l :=
+(** The head of an application. *)
+Ltac linarith_head t :=
+  lazymatch t with
+  | ?f _ => linarith_head f
+  | _ => t
+  end.
+
+(** [true] when [x] and [y] have the same head and are convertible.
+    The head is compared first, so two atoms that differ there, as two
+    variables do, are never unfolded. *)
+Ltac linarith_conv x y :=
+  let hx := linarith_head x in
+  let hy := linarith_head y in
+  match constr:((hx, hy)) with
+  | (?h, ?h) =>
+      match constr:(tt) with
+      | _ => let _ := constr:((@idpath _ x : @paths _ x y)) in constr:(true)
+      | _ => constr:(false)
+      end
+  | _ => constr:(false)
+  end.
+
+Ltac linarith_find_conv x l :=
+  lazymatch l with
+  | nil => constr:(@None nat)
+  | cons ?y ?l' =>
+      let b := linarith_conv x y in
+      lazymatch b with
+      | true => constr:(Some O)
+      | false =>
+          let r := linarith_find_conv x l' in
+          lazymatch r with
+          | Some ?n => constr:(Some (S n))
+          | None => constr:(@None nat)
+          end
+      end
+  end.
+
+(** An atom is numbered by its first position in [l], appended if new.
+    With [c] false, atoms are compared syntactically; with [c] true, an
+    atom is first reduced by beta, and one not found syntactically is
+    looked for up to conversion. *)
+Ltac linarith_atom c x l :=
+  let x := lazymatch c with true => eval cbv beta in x | false => x end in
   let r := linarith_find x l in
+  let r := lazymatch r with
+           | Some _ => r
+           | None => lazymatch c with
+                     | true => linarith_find_conv x l
+                     | false => r
+                     end
+           end in
   lazymatch r with
   | Some ?n => constr:((lin_var n, l))
   | None =>
@@ -80,75 +136,75 @@ Ltac linarith_has_var t :=
 (** A product with a factor free of atoms is reified as a product, and
     the inverse of a term free of atoms as an inverse; any other product
     or inverse is an atom. *)
-Ltac linarith_reify t l :=
+Ltac linarith_reify c t l :=
   lazymatch t with
   | @zero _ _ => constr:((lin_zero, l))
   | @one _ _ => constr:((lin_one, l))
   | @plus _ _ ?a ?b =>
-      let ra := linarith_reify a l in
+      let ra := linarith_reify c a l in
       lazymatch ra with
       | (?ta, ?la) =>
-          let rb := linarith_reify b la in
+          let rb := linarith_reify c b la in
           lazymatch rb with (?tb, ?lb) => constr:((lin_add ta tb, lb)) end
       end
   | @mult _ _ ?a ?b =>
-      let ra := linarith_reify a l in
+      let ra := linarith_reify c a l in
       lazymatch ra with
       | (?ta, ?la) =>
-          let rb := linarith_reify b la in
+          let rb := linarith_reify c b la in
           lazymatch rb with
           | (?tb, ?lb) =>
               let va := linarith_has_var ta in
               let vb := linarith_has_var tb in
               lazymatch constr:((va, vb)) with
-              | (true, true) => linarith_atom t l
+              | (true, true) => linarith_atom c t l
               | _ => constr:((lin_mult ta tb, lb))
               end
           end
       end
   | @neg _ _ ?a =>
-      let ra := linarith_reify a l in
+      let ra := linarith_reify c a l in
       lazymatch ra with (?ta, ?la) => constr:((lin_neg ta, la)) end
   | @inv _ _ ?a =>
-      let ra := linarith_reify a l in
+      let ra := linarith_reify c a l in
       lazymatch ra with
       | (?ta, ?la) =>
           let va := linarith_has_var ta in
           lazymatch va with
           | false => constr:((lin_inv ta, la))
-          | true => linarith_atom t l
+          | true => linarith_atom c t l
           end
       end
   | @of_Q _ _ _ _ _ _ _ _ _ _ ?q => constr:((lin_const q, l))
-  | _ => linarith_atom t l
+  | _ => linarith_atom c t l
   end.
 
-Ltac linarith_reify_rel x y l :=
-  let rx := linarith_reify x l in
+Ltac linarith_reify_rel c x y l :=
+  let rx := linarith_reify c x l in
   lazymatch rx with
   | (?tx, ?lx) =>
-      let ry := linarith_reify y lx in
+      let ry := linarith_reify c y lx in
       lazymatch ry with (?ty, ?ly) => constr:((tx, ty, ly)) end
   end.
 
 (** A goal [T1 -> ... -> Tn -> Empty] of order relations. *)
-Ltac linarith_reify_hyps g l :=
+Ltac linarith_reify_hyps c g l :=
   lazymatch g with
   | Empty => constr:((@nil LinHyp, l))
   | (@lt _ _ ?x ?y -> ?g') =>
-      let r := linarith_reify_rel x y l in
+      let r := linarith_reify_rel c x y l in
       lazymatch r with
       | (?tx, ?ty, ?l1) =>
-          let rg := linarith_reify_hyps g' l1 in
+          let rg := linarith_reify_hyps c g' l1 in
           lazymatch rg with
           | (?hs, ?l2) => constr:((cons (Build_LinHyp tx ty true) hs, l2))
           end
       end
   | (@le _ _ ?x ?y -> ?g') =>
-      let r := linarith_reify_rel x y l in
+      let r := linarith_reify_rel c x y l in
       lazymatch r with
       | (?tx, ?ty, ?l1) =>
-          let rg := linarith_reify_hyps g' l1 in
+          let rg := linarith_reify_hyps c g' l1 in
           lazymatch rg with
           | (?hs, ?l2) => constr:((cons (Build_LinHyp tx ty false) hs, l2))
           end
@@ -177,11 +233,20 @@ Ltac linarith_gen F :=
              change (linarith_used T) in H
          end.
 
-Ltac linarith_close F :=
+(** Read each equality hypothesis over [F] as two inequalities. *)
+Ltac linarith_add_eqs F :=
+  repeat match goal with
+         | H : @paths F ?x ?y |- _ =>
+             pose proof (linarith_eq_le (F := F) x y H);
+             pose proof (linarith_eq_le (F := F) y x (inverse H));
+             change (linarith_used (@paths F x y)) in H
+         end.
+
+Ltac linarith_close c F :=
   linarith_gen F;
   lazymatch goal with
   | |- ?g =>
-      let r := linarith_reify_hyps g (@nil F) in
+      let r := linarith_reify_hyps c g (@nil F) in
       lazymatch r with
       | (?hs, ?l) =>
           change (hyps_arrow (F := F) (env_nth l) hs);
@@ -190,15 +255,36 @@ Ltac linarith_close F :=
       end
   end.
 
-(** Prove [a < b], [a ≤ b] or [Empty] from the order hypotheses over
-    the same ordered field, when it follows linearly. *)
+(** Refute the order hypotheses over [F]. The first attempt is the
+    cheap one, order hypotheses with atoms compared syntactically; the
+    second adds the equalities and compares atoms up to beta and
+    conversion. *)
+Ltac linarith_refute F :=
+  first
+    [ linarith_close false F
+    | linarith_add_eqs F; linarith_close true F
+    | fail 1 "linarith: no certificate; the goal does not follow"
+        "linearly from the hypotheses over" F ].
+
+(** Prove [a < b], [a ≤ b], [a = b] or [Empty] from the order and
+    equality hypotheses over the same ordered field, when it follows
+    linearly. A goal [Logic.False], or any other goal, is proved by
+    refuting the hypotheses; a goal [Build_HProp T] as [T]. *)
 Ltac linarith :=
   lazymatch goal with
-  | |- @lt ?F _ _ _ => apply (linarith_lt (F := F)); intro; linarith_close F
-  | |- @le ?F _ _ _ => apply (linarith_le (F := F)); intro; linarith_close F
+  | |- @lt ?F _ _ _ => apply (linarith_lt (F := F)); intro; linarith_refute F
+  | |- @le ?F _ _ _ => apply (linarith_le (F := F)); intro; linarith_refute F
+  | |- @trunctype_type _ (@Build_TruncType _ ?T _) => change T; linarith
   | |- Empty =>
-      match goal with
-      | _ : @lt ?F _ _ _ |- _ => linarith_close F
-      | _ : @le ?F _ _ _ |- _ => linarith_close F
-      end
+      first
+        [ match goal with
+          | _ : @lt ?F _ _ _ |- _ => linarith_refute F
+          | _ : @le ?F _ _ _ |- _ => linarith_refute F
+          end
+        | fail 1 "linarith: no certificate from the order hypotheses" ]
+  | |- @paths ?F _ _ =>
+      first
+        [ refine (linarith_eq (F := F) _ _ _ _); linarith
+        | refine (Empty_rec _); linarith ]
+  | |- _ => refine (Empty_rec _); linarith
   end.
