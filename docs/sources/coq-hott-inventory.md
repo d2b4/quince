@@ -23,8 +23,9 @@ Every module is in exactly one of three places:
 - **New node**: an absent row of the map, listed below in the order the
   [selection rule](../process/selecting-sources.md) takes them.
 
-Counts: 211 covered, 17 in existing nodes, 132 in 18 new nodes (since
-2026-10-22, when nodes 1 to 11, (c) to (c3) of node 12 and node 13 landed;
+Counts: 212 covered, 17 in existing nodes, 131 in 18 new nodes (since
+2026-10-22, when nodes 1 to 11, (c) to (c3) of node 12, node 13 and (e)
+of node 14 landed;
 `WildCat/SetoidRewrite`, blocked, is counted in node 12).
 Modules are named by their path under Coq-HoTT's `theories/`.
 
@@ -242,6 +243,11 @@ products) are not restated for wild categories with set homs.
   `WildCat/Pullbacks`, `WildCat/EpiStable`. The associators and
   monoidal instances of products and coproducts moved to node 14; the
   abelian part of `EpiStable` and its tactics to node 16.
+- `Categories/WildMonoidal`, `WildBraiding`, `WildSymmetricMonoidal`,
+  `WildMonoidalCoherence` (section 7's wild categories (e),
+  2026-10-22): `WildCat/Monoidal`. Its `ismonoidal_op'` and
+  `issymmetricmonoidal_op'` moved to (e2) of node 14, where the
+  cocartesian structure uses them.
 
 ## Existing node
 
@@ -310,10 +316,12 @@ named, with the same text.
     "Covered"; the associators and the cartesian and cocartesian
     monoidal instances moved to node 14, and `EpiStable`'s
     `IsAbEpiStable` and diagram-chasing tactics to node 16.
-14. Section 7, wild categories (e): `WildCat/Monoidal`,
-    `WildCat/MonoidalTwistConstruction`,
-    `Algebra/Categorical/MonoidObject`, with the associators and
-    monoidal instances of `WildCat/Products` and `Coproducts`.
+14. Section 7, wild categories, split on 2026-10-22: (e)
+    `WildCat/Monoidal`, landed 2026-10-22, now under "Covered"; (e2)
+    `WildCat/MonoidalTwistConstruction`, with the associators and
+    monoidal instances of `WildCat/Products` and `Coproducts` and
+    `Monoidal`'s `ismonoidal_op'` and `issymmetricmonoidal_op'`; (e3)
+    `Algebra/Categorical/MonoidObject`.
 15. Section 7, wild categories (f): `WildCat/Displayed`,
     `WildCat/DisplayedEquiv`.
 16. Section 7, wild categories (g): `WildCat/AbEnriched`,

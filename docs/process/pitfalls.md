@@ -151,6 +151,16 @@ entry when the tool is fixed so that the trap is gone.
   `cat_pb_pr1` over `Type`, with the `CatPullback` instance and
   `IsHSet` left to instance search, used over 2 GB and was killed;
   name the instance (`Categories/WildPullbacks`, 2026-10-22).
+- In a class field, an equivalence used as a morphism, as in
+  `cat_comp (wild_associator a b c) f`, leaves the composite's
+  instances unsolved: write `cate_fun` out. `wild_op (wild_op A)` has
+  `A`'s `Is1Cat` up to conversion but not its `HasEquivs`, since
+  `hasequivs_op` takes inverses through `cate_fun`; a structure over
+  the opposite of the opposite is moved back to `A` by rebuilding its
+  natural equivalences with `Build_NatEquiv'` (`associator_op'` in
+  `Categories/WildMonoidal`). Inside a proof of an instance over
+  `wild_op A`, a lemma about `A` may need `A`'s instances named
+  (`symmetricbraiding_op` in `Categories/WildBraiding`, 2026-10-22).
 - A record of two equations at `prod A B`'s ring structure, built as
   `{| f := path_prod' (ring_mult_0_r 1) (ring_mult_0_l 1) ; ... |}`
   with `(1, 0)` and `(0, 1)` in the statement, did not finish
