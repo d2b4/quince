@@ -132,6 +132,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/ComplexPowerSeries.v` | original over `Analysis/ComplexSeries` and `Radius`, the inside of the radius under `ExcludedMiddle` [69] |
 | `theories/Analysis/ComplexExp.v` | original over `Analysis/ComplexPowerSeries`, `ExpSeries`, `TrigSeries` and `Tan`, `exp (i π) = -1` under `ExcludedMiddle` [70] |
 | `theories/Analysis/MonotoneContinuity.v` | original over `Analysis/MonotoneConvergence`, `PowLimit` and `Reals/Completeness` [71] |
+| `theories/Analysis/DerivativeBound.v` | original over `Analysis/MeanValue` and `ChainRule` [72] |
+| `theories/Analysis/LimitAtInfinity.v` | original over `Analysis/CauchyComplete` and `ImproperComparison` [73] |
 
 Notes:
 
@@ -206,3 +208,5 @@ Notes:
 69. (`C_ps_term a z k = a k zᵏ`; Abel's lemma and bounded terms through the real series `Σ Cmod (a k) xᵏ` of `Radius`, so its radius is the complex radius; Beck et al., edition 1.6, Definition 7.4.1 and Theorem 7.4.3 (p. 111), for the statements)
 70. (`Cexp` the power series with coefficients `1 / k!`, convergent everywhere by `exp_bounded`; `Cexp (C_of_R x) = C_of_R (exps x)`; Euler's formula `Cexp_Ci` termwise, the parts of `Ciᵏ` being `TrigSeries`' `cos_sign` and `sin_sign`, without `ExcludedMiddle`; `Cexp_Ci_pi` from `Tan`'s `cos_pi`, `sin_pi`; Beck et al., edition 1.6, Definition 3.4.1 (p. 47), whose formula is proved here on the imaginary axis)
 71. (a nondecreasing function on `R` continuous at some point of every open interval, by nested intervals halving the rise and the least upper bound of their left ends, without `ExcludedMiddle`; Avigad, Hölzl and Serafin, arXiv 1405.7012v3, section 4.1, p. 26, for the need, met there by counting atoms; 2026-10-21)
+72. (a derivative bounded by `B` in absolute value moves a function by at most `B |y - x|`; a second derivative bounded by `B` keeps it within `B t² / 2` of its tangent line, by monotone comparison functions on each side; under `ExcludedMiddle`; textbook statements (the mean value inequality and Taylor's theorem at order one, as bounds); 2026-10-21)
+73. (limits of real functions at `+∞` and `-∞`; uniqueness, bounds passing to the limit, and a Cauchy criterion through the completeness of `R` along the naturals; textbook statements; 2026-10-21)

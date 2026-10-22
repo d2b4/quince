@@ -355,3 +355,20 @@ maintain status columns.
   fixing `S15-6` in `MDP/SoftmaxUnbounded`; leave the goal `Empty`, or
   refute an inequality (`destruct (Rlt_not_le _ _ h ltac:(linarith))`).
   Matching `Logic.False` in `Numbers/Linarith` would remove the trap.
+- 2026-10-21: a function of a sum of independent variables, against
+  `independent_product`, needs each measurability proof of a map
+  `R → R` built where it is used, by `borel_continuous_R` (target a
+  universe above the source), not `measurable_real_continuous` and not
+  one hypothesis shared between the independence and an integrability:
+  either fixes universes the two cannot both meet ("Cannot enforce
+  u <= v because v < ... < u"). `Probability/IndependentLeaveOut`'s
+  `leave_out_moments` and `CentralLimit`'s `term_bound` follow this; a
+  section lemma such as `measurable_leave_out_normalized`, whose
+  universes the section fixes, cannot be used next to them. A lemma
+  turning gen-measurability into `X`-measurability at a chosen universe
+  would remove the trap.
+- 2026-10-21: `Probability/SteinBound` (521 lines), `CentralLimit`
+  (473) and `IndependentLeaveOut` (321) pass the 250-line guideline.
+  Split by subject: SteinBound's existence and second derivative
+  (section 4) into a file of its own; CentralLimit's one-term bound,
+  whose proof is most of the file, apart from the bound and the limit.
