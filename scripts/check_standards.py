@@ -81,6 +81,13 @@ DECL_KW = (
 )
 DUP_ALLOWED = "scripts/duplicate_names.txt"
 
+# One structure, one definition (standards: hierarchy.md).
+STRUCT_ALLOWED = "scripts/duplicate_structures.txt"
+STRUCT_RE = re.compile(
+    r"(?:^|(?<=\.)\s)\s*(?:#\[[^\]]*\]\s*)*(?:(?:Global|Polymorphic|Monomorphic|Cumulative"
+    r"|NonCumulative|Local)\s+)*(?:Class|Record|Structure)\s+(?P<name>[A-Za-z_][\w']*)", re.M)
+IDENT_RE = re.compile(r"[A-Za-z_][\w']*")
+
 # What grep's [[:space:]] matches in a UTF-8 locale.
 SPACE = "[ \t\n\r\x0b\x0c  -  -    　]"
 
@@ -102,6 +109,87 @@ CHANGES_RE = re.compile(r"^ *Changes:")
 CC_RE = re.compile(r"License: CC BY-SA 4.0")
 STDLIB_RE = re.compile(r"^(" + STDLIB_ALLOWED + r")$")
 FIELDS_RE = re.compile(r"[ \t\n]+")
+
+
+def strip_comments(text):
+    """The text with every (* ... *) comment, nested ones included,
+    removed, and strings left alone."""
+    out, depth, i, n, in_string = [], 0, 0, len(text), False
+    while i < n:
+        c = text[i]
+        if depth == 0 and c == '"':
+            in_string = not in_string
+        if not in_string and text.startswith("(*", i):
+            depth, i = depth + 1, i + 2
+            continue
+        if depth and text.startswith("*)", i):
+            depth, i = depth - 1, i + 2
+            continue
+        if depth == 0:
+            out.append(c)
+        i += 1
+    return "".join(out)
+
+
+def split_top(text, sep):
+    """text split at each sep outside parentheses and braces."""
+    parts, depth, cur = [], 0, ""
+    for c in text:
+        depth += (c in "({[") - (c in ")}]")
+        if c == sep and depth == 0:
+            parts.append(cur)
+            cur = ""
+        else:
+            cur += c
+    return parts + [cur]
+
+
+def structure_keys(text):
+    """(name, key) for each Class, Record or Structure of text with a
+    braced list of two or more fields. The key is the parameters and the
+    sorted field types, each with the parameter and field names replaced
+    by their positions and its whitespace collapsed."""
+    text = strip_comments(text)
+    found = []
+    for m in STRUCT_RE.finditer(text):
+        assign = text.find(":=", m.end())
+        stop = text.find(".", m.end())
+        while stop >= 0 and stop + 1 < len(text) and not text[stop + 1].isspace():
+            stop = text.find(".", stop + 1)
+        if assign < 0 or (0 <= stop < assign):
+            continue
+        params = text[m.end():assign]
+        rest = text[assign + 2:]
+        k = re.match(r"\s*(?:[A-Za-z_][\w']*\s*)?\{", rest)
+        if not k:
+            continue
+        depth, j = 0, k.end() - 1
+        for j in range(k.end() - 1, len(rest)):
+            depth += (rest[j] == "{") - (rest[j] == "}")
+            if depth == 0:
+                break
+        body = rest[k.end():j]
+        fields = [f.strip() for f in split_top(body, ";") if f.strip()]
+        if len(fields) < 2:
+            continue
+        names = {}
+        for b in re.findall(r"[({]\s*([^:(){}]+?)\s*:", params):
+            for x in b.split():
+                names.setdefault(x, f"P{len(names)}")
+        heads = []
+        for fld in fields:
+            fm = re.match(r"([A-Za-z_][\w']*)\s*(.*)$", fld, re.S)
+            if not fm:
+                continue
+            names.setdefault(fm.group(1), f"F{len(heads)}")
+            heads.append(fm.group(2))
+
+        def norm(s):
+            s = IDENT_RE.sub(lambda w: names.get(w.group(0), w.group(0)), s)
+            return " ".join(re.sub(r"^(::|:>|:)", ":", s.strip()).split())
+        key = (norm(params), tuple(sorted(norm(h) for h in heads)))
+        found.append((m.group("name"), key))
+    return found
 
 
 class Checker:
@@ -321,6 +409,32 @@ class Checker:
             if name not in dups:
                 self.report(f"{DUP_ALLOWED} lists {name}, which is no longer declared in two files")
 
+    def check_structures(self, files):
+        # One structure, one definition (standards: hierarchy.md, since
+        # 2026-10-21): two Class, Record or Structure declarations with a
+        # braced field list of two or more fields fail when their
+        # parameters and field types coincide, up to the names of the
+        # parameters and fields, unless STRUCT_ALLOWED lists each of
+        # them as file:Name; a listed one no longer in such a group fails
+        # too. A single-field class is an operation class, whose name is
+        # its meaning, and is not compared.
+        groups = {}
+        for f, lines in files:
+            for name, key in structure_keys("\n".join(lines)):
+                groups.setdefault(key, []).append(f"{f}:{name}")
+        dups = sorted(sorted(v) for v in groups.values() if len(v) > 1)
+        allowed_lines, _ = self.read_lines(STRUCT_ALLOWED)
+        allowed = sorted(l.split()[0] for l in allowed_lines
+                         if not l.startswith("#") and l.split())
+        for group in dups:
+            missing = [d for d in group if d not in allowed]
+            if missing:
+                self.report(f"structures with the same fields: {' '.join(group)} (define it once, or list each in {STRUCT_ALLOWED} with why they differ)")
+        listed = {d for group in dups for d in group}
+        for d in allowed:
+            if d not in listed:
+                self.report(f"{STRUCT_ALLOWED} lists {d}, which no longer has the fields of another structure")
+
     def run(self):
         vfiles = self.vfiles()
         files = []
@@ -349,6 +463,7 @@ class Checker:
         self.check_map_rows()
         self.check_tables()
         self.check_duplicates(files)
+        self.check_structures(files)
         if self.status == 0:
             print(f"standards: {len(vfiles)} files checked, no violations", flush=True)
         return self.status

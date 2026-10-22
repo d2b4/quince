@@ -669,16 +669,16 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 Open from the owner's decisions of 2026-10-21 (the backlog review, moved
 here from the backlog so the selection order takes them):
 
-- **S0-2.** `scripts/check_standards.py` does not check three
-  standards. These are duplicate structures (two `Class` or `Record`
-  declarations with the same fields, `docs/standards/hierarchy.md`),
-  packed carriers in records, and the header's `Layer:` line (item 3
+- **S0-2.** `scripts/check_standards.py` does not check two
+  standards. These are packed carriers in records
+  (`docs/standards/hierarchy.md`) and the header's `Layer:` line (item 3
   of `docs/standards/file-layout.md`). 63 files lack that line besides
   `Experiments/SpecEquiv` (S8-1): 60 in `StatsBook/`, plus
   `Reals/Order`, `Reals/Ring` and `Smoke.v`. Each unchecked standard
   is broken again by the next file. Fix, one batch per check, in that
   order: the check, its tests in `scripts/test_check_standards.py`, and
-  the files it flags.
+  the files it flags. The first, duplicate structures, landed on
+  2026-10-21.
 - **S2-9.** Small fixes. Section 2's `Reals/Order` lacks
   `neq_not_Req`, so `Analysis/Reciprocal` and `ParamDerivative`
   (`Rh_neq`) keep local copies. `DecFieldTactic` keeps an unused

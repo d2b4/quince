@@ -1,0 +1,2 @@
+standards: structures with the same fields: theories/Numbers/Bad.v:IsTwo theories/Numbers/Bad.v:Pair (define it once, or list each in scripts/duplicate_structures.txt with why they differ)
+exit 1

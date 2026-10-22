@@ -1,0 +1,2 @@
+# Structures with the same fields, with why.
+theories/Numbers/Good.v:Gone  no longer a duplicate

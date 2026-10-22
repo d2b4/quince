@@ -47,7 +47,10 @@ For one file from an already-selected source.
    may import; when a generic lemma exists, use it at the type in
    hand instead of proving a copy. `make verify` fails on a name
    declared in two files that `scripts/duplicate_names.txt` does not
-   list (`docs/standards/naming.md`).
+   list (`docs/standards/naming.md`), and on a `Class` or `Record`
+   whose fields are another's, up to names, that
+   `scripts/duplicate_structures.txt` does not list
+   (`docs/standards/hierarchy.md`).
 
 7. **Record the metrics** in the ledger row, in the file under
    `docs/sources/ledger/` that the index `docs/sources/ledger.md` names: the upstream line count and one of `mechanical` (import and tactic renames

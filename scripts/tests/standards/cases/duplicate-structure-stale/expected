@@ -1,0 +1,2 @@
+standards: scripts/duplicate_structures.txt lists theories/Numbers/Good.v:Gone, which no longer has the fields of another structure
+exit 1

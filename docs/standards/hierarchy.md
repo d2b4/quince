@@ -119,7 +119,11 @@ other order in the library. That file was the first migration this
 standard asked for; it was refounded on 2026-10-17 as the lattice
 classes in `theories/Hierarchy/`.
 
-**Checked by:** nothing yet. A duplicate-definition check (two
-`Class`/`Record` declarations whose field sets coincide) and a
-packed-carrier check for `scripts/check_standards.py` are known defect
-S0-2 in the concept map.
+**Checked by:** `scripts/check_standards.py`, since 2026-10-21, for
+duplicate structures: two `Class`, `Record` or `Structure`
+declarations with two or more braced fields fail when their parameters
+and field types coincide, up to the names of parameters and fields,
+unless `scripts/duplicate_structures.txt` lists each with why they
+differ. A single-field class is an operation class and is not
+compared. A packed-carrier check is still known defect S0-2 in the
+concept map.

@@ -1,0 +1,6 @@
+# Structures with the same fields (scripts/check_standards.py), each a
+# distinct notion, so not merged (docs/standards/hierarchy.md). One line
+# per structure: file:Name, then why.
+theories/Analysis/Complex.v:C  the complex numbers, a pair of reals named Re and Im
+theories/Experiments/SpecEquiv.v:SpecA  the experiment's first of two equivalent specifications, distinct records by design
+theories/Experiments/SpecEquiv.v:SpecB  the experiment's second specification, distinct from SpecA by design

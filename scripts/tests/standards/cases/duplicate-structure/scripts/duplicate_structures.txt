@@ -1,0 +1,3 @@
+# Structures with the same fields, with why.
+theories/Numbers/Bad.v:Pt  the fixture's allowed pair
+theories/Numbers/Bad.v:Qt  the fixture's allowed pair
