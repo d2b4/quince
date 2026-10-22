@@ -11,20 +11,19 @@
     mean value theorem are.
 
     Contents:
-    1. Monotonicity from derivatives
-    2. Polynomial bounds
-    3. The first zero
+    1. Polynomial bounds
+    2. The first zero
 
     Layer: Analysis.
     Dependencies: Reals Axioms, Ring, Order, Inequalities; Analysis
     Continuity, Derivatives, ExtremeValue, MeanValue, TaylorPoly,
     IntermediateValue, MonotoneInverse, TrigSeries, TrigDerivative,
     TrigIdentities; Numbers Linarith; Hierarchy Operations, Notations,
-    OrderedSquares; HoTT Basics, Types, Truncations, ExcludedMiddle.
+    OrderedSquares; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
@@ -36,44 +35,7 @@ Section CosZero.
 
   Context `{ExcludedMiddle}.
 
-  (** * 1. Monotonicity from derivatives *)
-
-  (** If [f 0 ≤ g 0] and [f' ≤ g'] on [(0, ∞)] then [f ≤ g] on [[0, ∞)]. *)
-  Lemma deriv_compare (f f' g g' : R -> R) (hf : forall t, derivable_pt_lim f t (f' t))
-    (hg : forall t, derivable_pt_lim g t (g' t)) (h0 : f 0 ≤ g 0)
-    (h : forall t, 0 < t -> f' t ≤ g' t) (x : R) (hx : 0 ≤ x)
-    : f x ≤ g x.
-  Proof.
-    assert (hn : forall t, 0 < t -> t < x -> 0 ≤ g' t - f' t).
-    { intros t p _. pose proof (h t p). linarith. }
-    pose proof (increasing_of_deriv (fun t => g t - f t) (fun t => g' t - f' t)
-                  (fun t => derivable_pt_lim_minus _ _ t _ _ (hg t) (hf t)) 0 x hn hx) as k.
-    cbn beta in k. linarith.
-  Qed.
-
-  (** A function continuous on [[a, b]] whose derivative is positive on
-      [(a, b)] is strictly increasing on [[a, b]]. *)
-  Lemma strict_incr_of_deriv (f f' : R -> R) (a b : R) (hc : continuous_on f a b)
-    (hd : forall x, a < x -> x < b -> derivable_pt_lim f x (f' x))
-    (hp : forall x, a < x -> x < b -> 0 < f' x)
-    : strict_incr_on f a b.
-  Proof.
-    intros x y ax xy yb.
-    assert (hd' : forall z, x < z -> z < y -> derivable_pt_lim f z (f' z))
-      by (intros z p q; exact (hd z (Rle_lt_trans _ _ _ ax p) (Rlt_le_trans _ _ _ q yb))).
-    refine (Trunc_rec _ (MVT f x y xy (fun z p q => hc z (Rle_trans _ _ _ ax p) (Rle_trans _ _ _ q yb))
-                           (fun z p q => (f' z; hd' z p q)))).
-    intros [c [[p q] Hk]].
-    pose proof (uniqueness_limite f c _ _ (hd' c p q) Hk) as e.
-    pose proof (hp c (Rle_lt_trans _ _ _ ax p) (Rlt_le_trans _ _ _ q yb)) as pc.
-    rewrite e in pc. pose proof (Rlt_minus_pos _ _ xy) as pyx.
-    pose proof (Rmult_lt_0_compat _ _ pc pyx) as k.
-    assert (e' : (f y - f x) / (y - x) * (y - x) = f y - f x).
-    { field_paths. exact (Rlt_Req_neq' _ pyx). }
-    rewrite e' in k. linarith.
-  Qed.
-
-  (** * 2. Polynomial bounds *)
+  (** * 1. Polynomial bounds *)
 
   Lemma cos_le_1 (x : R) : cos x ≤ 1.
   Proof.
@@ -167,7 +129,7 @@ Section CosZero.
     - pose proof (sin_ge_cubic t (Rlt_le_incl _ _ p)). linarith.
   Qed.
 
-  (** * 3. The first zero *)
+  (** * 2. The first zero *)
 
   Lemma cos_2_neg : cos 2 < 0.
   Proof. pose proof (cos_le_quartic 2 (Rlt_le_incl _ _ Rlt_0_2)). linarith. Qed.

@@ -4,7 +4,11 @@
     to [f] minus the chord. A function whose derivative is non-negative
     inside an interval increases on it, in particular one with a
     derivative everywhere, and one whose derivative is zero is
-    constant.
+    constant. Further consequences: a function with a zero derivative
+    on all of [R] is constant; one with a positive derivative inside an
+    interval is strictly increasing on it; two functions ordered at [0]
+    with ordered derivatives stay ordered on [[0, ∞)]; and a derivative
+    at most [B] bounds every increment by [B] times its length.
 
     Original. The statements follow Rocq Stdlib's MVT.v
     ([MVT_cor1], [derive_increasing_interv], [null_derivative_loc]) with
@@ -14,19 +18,23 @@
     Contents:
     1. The mean value theorem
     2. Monotonicity from the sign of the derivative
+    3. Comparison, strict monotonicity and bounded derivatives
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities; Analysis
-    FunctionLimits, Continuity, Derivatives, ExtremeValue, Rolle;
-    Hierarchy Operations, Notations; HoTT Basics, Types, Truncations,
+    Dependencies: Reals Axioms, Ring, Order, Inequalities, Abs,
+    AbsTriangle; Analysis FunctionLimits, Continuity, Derivatives,
+    ExtremeValue, Rolle, MonotoneInverse; Numbers Linarith; Hierarchy
+    Operations, Notations; HoTT Basics, Types, Truncations,
     ExcludedMiddle; Stdlib Setoid, Morphisms, Ring, Field.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
-From Quince.Analysis Require Import FunctionLimits Continuity Derivatives ExtremeValue Rolle.
+From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
+From Quince.Analysis Require Import FunctionLimits Continuity Derivatives ExtremeValue Rolle
+  MonotoneInverse.
+From Quince.Numbers Require Import Linarith.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
@@ -110,6 +118,85 @@ Section MeanValue.
                     x y ax yb xy) as h.
       exact (Rle_rewrite_l (Ropp_involutive _) (Rle_rewrite_r (Ropp_involutive _)
                (Ropp_le_contravar _ _ h))).
+  Qed.
+
+  (** * 3. Comparison, strict monotonicity and bounded derivatives *)
+
+  (** A function whose derivative is [0] everywhere is constant. *)
+  Lemma deriv_zero_const (f : R -> R) (hf : forall x, derivable_pt_lim f x 0) (x : R)
+    : f x = f 0.
+  Proof.
+    pose proof (Rle_abs x) as h1. pose proof (Rabs_opp_le x) as h2.
+    pose proof (Rabs_pos x) as h3.
+    assert (hc : continuous_on f (- (Rabs x + 1)) (Rabs x + 1)).
+    { intros y _ _. exact (derivable_continuous_pt f y 0 (hf y)). }
+    pose proof (null_derivative_loc f _ _ hc (fun y _ _ => hf y)) as hn.
+    destruct (Rle_lt_dec x 0) as [h | h].
+    - apply hn; [linarith | linarith | exact h].
+    - symmetry. apply hn; [linarith | linarith | exact (Rlt_le_incl _ _ h)].
+  Qed.
+
+  (** A function derivable on [[a, b]] with a non-negative derivative
+      inside it is at least [f a] at [b]. *)
+  Lemma increasing_of_deriv_on (f f' : R -> R) (a b : R)
+    (hd : forall x, a ≤ x -> x ≤ b -> derivable_pt_lim f x (f' x))
+    (hn : forall x, a < x -> x < b -> 0 ≤ f' x) (hab : a ≤ b)
+    : f a ≤ f b.
+  Proof.
+    exact (derive_increasing_interv f a b (fun x p q => derivable_continuous_pt _ x _ (hd x p q))
+             (fun x p q => (f' x; (hd x (Rlt_le_incl _ _ p) (Rlt_le_incl _ _ q), hn x p q)))
+             a b (Rle_refl a) (Rle_refl b) hab).
+  Qed.
+
+  (** If [f 0 ≤ g 0] and [f' ≤ g'] on [(0, ∞)] then [f ≤ g] on [[0, ∞)]. *)
+  Lemma deriv_compare (f f' g g' : R -> R) (hf : forall t, derivable_pt_lim f t (f' t))
+    (hg : forall t, derivable_pt_lim g t (g' t)) (h0 : f 0 ≤ g 0)
+    (h : forall t, 0 < t -> f' t ≤ g' t) (x : R) (hx : 0 ≤ x)
+    : f x ≤ g x.
+  Proof.
+    assert (hn : forall t, 0 < t -> t < x -> 0 ≤ g' t - f' t).
+    { intros t p _. pose proof (h t p). linarith. }
+    pose proof (increasing_of_deriv (fun t => g t - f t) (fun t => g' t - f' t)
+                  (fun t => derivable_pt_lim_minus _ _ t _ _ (hg t) (hf t)) 0 x hn hx) as k.
+    cbn beta in k. linarith.
+  Qed.
+
+  (** A function continuous on [[a, b]] whose derivative is positive on
+      [(a, b)] is strictly increasing on [[a, b]]. *)
+  Lemma strict_incr_of_deriv (f f' : R -> R) (a b : R) (hc : continuous_on f a b)
+    (hd : forall x, a < x -> x < b -> derivable_pt_lim f x (f' x))
+    (hp : forall x, a < x -> x < b -> 0 < f' x)
+    : strict_incr_on f a b.
+  Proof.
+    intros x y ax xy yb.
+    assert (hd' : forall z, x < z -> z < y -> derivable_pt_lim f z (f' z))
+      by (intros z p q; exact (hd z (Rle_lt_trans _ _ _ ax p) (Rlt_le_trans _ _ _ q yb))).
+    refine (Trunc_rec _ (MVT f x y xy (fun z p q => hc z (Rle_trans _ _ _ ax p) (Rle_trans _ _ _ q yb))
+                           (fun z p q => (f' z; hd' z p q)))).
+    intros [c [[p q] Hk]].
+    pose proof (uniqueness_limite f c _ _ (hd' c p q) Hk) as e.
+    pose proof (hp c (Rle_lt_trans _ _ _ ax p) (Rlt_le_trans _ _ _ q yb)) as pc.
+    rewrite e in pc. pose proof (Rlt_minus_pos _ _ xy) as pyx.
+    pose proof (Rmult_lt_0_compat _ _ pc pyx) as k.
+    assert (e' : (f y - f x) / (y - x) * (y - x) = f y - f x).
+    { field_paths. exact (Rlt_Req_neq' _ pyx). }
+    rewrite e' in k. linarith.
+  Qed.
+
+  (** A derivative at most [B] everywhere bounds the increment over
+      [[x, y]] by [B (y - x)]. *)
+  Lemma increment_le_of_deriv (f f' : R -> R) (B : R)
+    (hd : forall x, derivable_pt_lim f x (f' x)) (hb : forall x, f' x ≤ B)
+    (x y : R) (xy : x ≤ y)
+    : f y - f x ≤ B * (y - x).
+  Proof.
+    refine (_ (increasing_of_deriv (fun s => B * s - f s) (fun s => B * 1 - f' s)
+                 (fun s => derivable_pt_lim_minus _ _ s _ _
+                             (derivable_pt_lim_scal B _ s 1 (derivable_pt_lim_id s)) (hd s))
+                 x y (fun s _ _ => _) xy)).
+    - cbv beta. intro h.
+      assert (e : B * (y - x) = B * y - B * x) by ring_paths. rewrite e. linarith.
+    - pose proof (hb s). cbv beta. linarith.
   Qed.
 
 End MeanValue.

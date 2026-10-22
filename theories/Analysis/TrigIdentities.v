@@ -14,14 +14,13 @@
     [TrigDerivative] and the mean value theorem are.
 
     Contents:
-    1. A zero derivative
-    2. Solutions of [f' = h], [h' = - f]
-    3. The identities
+    1. Solutions of [f' = h], [h' = - f]
+    2. The identities
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, Abs,
-    AbsTriangle; Analysis Derivatives, ChainRule, ExtremeValue,
-    MeanValue, TaylorPoly, TrigSeries, TrigDerivative; Numbers Linarith;
+    Dependencies: Reals Axioms, Ring, Order, Inequalities; Analysis
+    Derivatives, ChainRule, ExtremeValue, MeanValue, TaylorPoly,
+    TrigSeries, TrigDerivative; Numbers Linarith;
     Hierarchy Operations, Notations, OrderedSquares; HoTT Basics, Types,
     ExcludedMiddle.
 
@@ -29,7 +28,7 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Derivatives ChainRule ExtremeValue MeanValue TaylorPoly
   TrigSeries TrigDerivative.
@@ -41,22 +40,7 @@ Section Identities.
 
   Context `{ExcludedMiddle}.
 
-  (** * 1. A zero derivative *)
-
-  Lemma deriv_zero_const (f : R -> R) (hf : forall x, derivable_pt_lim f x 0) (x : R)
-    : f x = f 0.
-  Proof.
-    pose proof (Rle_abs x) as h1. pose proof (Rabs_opp_le x) as h2.
-    pose proof (Rabs_pos x) as h3.
-    assert (hc : continuous_on f (- (Rabs x + 1)) (Rabs x + 1)).
-    { intros y _ _. exact (derivable_continuous_pt f y 0 (hf y)). }
-    pose proof (null_derivative_loc f _ _ hc (fun y _ _ => hf y)) as hn.
-    destruct (Rle_lt_dec x 0) as [h | h].
-    - apply hn; [linarith | linarith | exact h].
-    - symmetry. apply hn; [linarith | linarith | exact (Rlt_le_incl _ _ h)].
-  Qed.
-
-  (** * 2. Solutions of [f' = h], [h' = - f] *)
+  (** * 1. Solutions of [f' = h], [h' = - f] *)
 
   Section Harmonic.
 
@@ -85,7 +69,7 @@ Section Identities.
 
   End Harmonic.
 
-  (** * 3. The identities *)
+  (** * 2. The identities *)
 
   Theorem sin2_cos2 (x : R) : sin x * sin x + cos x * cos x = 1.
   Proof.

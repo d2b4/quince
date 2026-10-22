@@ -36,20 +36,6 @@ Section DerivativeBound.
 
   (** * 1. A bounded derivative *)
 
-  Lemma increment_le_of_deriv (f f' : R -> R) (B : R)
-    (hd : forall x, derivable_pt_lim f x (f' x)) (hb : forall x, f' x ≤ B)
-    (x y : R) (xy : x ≤ y)
-    : f y - f x ≤ B * (y - x).
-  Proof.
-    refine (_ (increasing_of_deriv (fun s => B * s - f s) (fun s => B * 1 - f' s)
-                 (fun s => derivable_pt_lim_minus _ _ s _ _
-                             (derivable_pt_lim_scal B _ s 1 (derivable_pt_lim_id s)) (hd s))
-                 x y (fun s _ _ => _) xy)).
-    - cbv beta. intro h.
-      assert (e : B * (y - x) = B * y - B * x) by ring_paths. rewrite e. linarith.
-    - pose proof (hb s). cbv beta. linarith.
-  Qed.
-
   Theorem abs_increment_le (f f' : R -> R) (B : R)
     (hd : forall x, derivable_pt_lim f x (f' x)) (hb : forall x, Rabs (f' x) ≤ B) (x y : R)
     : Rabs (f y - f x) ≤ B * Rabs (y - x).

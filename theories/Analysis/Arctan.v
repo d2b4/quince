@@ -17,8 +17,9 @@
 
     Layer: Analysis.
     Dependencies: Reals Axioms, Ring, Order, Inequalities; Analysis
-    Continuity, Derivatives, Integral, Primitive, Pi, IntermediateValue,
-    TrigSeries, TrigDerivative, TrigIdentities, CosZero, Tan; Numbers
+    Continuity, Derivatives, MeanValue, Integral, Primitive, Pi,
+    IntermediateValue, TrigSeries, TrigDerivative, TrigIdentities,
+    CosZero, Tan; Numbers
     Linarith; Hierarchy Operations, Notations; HoTT Basics, Types,
     ExcludedMiddle.
 
@@ -28,7 +29,7 @@ From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Continuity Derivatives Integral Primitive Pi
+From Quince.Analysis Require Import Continuity Derivatives MeanValue Integral Primitive Pi
   IntermediateValue TrigSeries TrigDerivative TrigIdentities CosZero Tan.
 Local Open Scope hierarchy_scope.
 

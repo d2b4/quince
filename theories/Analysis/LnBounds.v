@@ -94,24 +94,14 @@ Section Bounds.
 
   Context `{ExcludedMiddle}.
 
-  (** A function with a non-negative derivative on [[0, ∞)] is at
-      least its value at [0] there. *)
-  Lemma increasing_from_0 (f f' : R -> R) (hd : forall x, 0 ≤ x -> derivable_pt_lim f x (f' x))
-    (hn : forall x, 0 ≤ x -> 0 ≤ f' x) (t : R) (ht : 0 ≤ t)
-    : f 0 ≤ f t.
-  Proof.
-    exact (derive_increasing_interv f 0 t (fun x p _ => derivable_continuous_pt _ x _ (hd x p))
-             (fun x p _ => (f' x; (hd x (Rlt_le_incl _ _ p), hn x (Rlt_le_incl _ _ p))))
-             0 t (Rle_refl 0) (Rle_refl t) ht).
-  Qed.
-
   Theorem ln_one_plus_lower (t : R) (ht : 0 ≤ t) : 2 * t / (2 + t) ≤ ln (1 + t).
   Proof.
     assert (hn : forall x, 0 ≤ x -> 0 ≤ x * x * / ((1 + x) * ((2 + x) * (2 + x)))).
     { intros x hx. assert (h1 : 0 < 1 + x) by linarith. assert (h2 : 0 < 2 + x) by linarith.
       exact (Rmult_le_pos _ _ (Rle_0_sqr x) (Rlt_le_incl _ _ (Rinv_pos _
                (Rmult_lt_0_compat _ _ h1 (Rmult_lt_0_compat _ _ h2 h2))))). }
-    pose proof (increasing_from_0 _ _ derivable_ln_lower_gap hn t ht) as hg.
+    pose proof (increasing_of_deriv_on _ _ 0 t (fun x p _ => derivable_ln_lower_gap x p)
+                    (fun x p _ => hn x (Rlt_le_incl _ _ p)) ht) as hg.
     rewrite ln_lower_gap_0 in hg. unfold ln_lower_gap in hg.
     assert (h2 : 0 < 2 + t) by linarith.
     assert (e : 2 * t / (2 + t) = 2 - 4 * / (2 + t)).
@@ -126,7 +116,8 @@ Section Bounds.
     { intros x hx. assert (h1 : 0 < 1 + x) by linarith.
       exact (Rmult_le_pos _ _ (Rmult_le_pos _ _ (Rle_0_sqr x) hx)
                (Rlt_le_incl _ _ (Rinv_pos _ h1))). }
-    pose proof (increasing_from_0 _ _ derivable_ln_upper_gap hn t ht) as hg.
+    pose proof (increasing_of_deriv_on _ _ 0 t (fun x p _ => derivable_ln_upper_gap x p)
+                    (fun x p _ => hn x (Rlt_le_incl _ _ p)) ht) as hg.
     rewrite ln_upper_gap_0 in hg. unfold ln_upper_gap in hg.
     linarith.
   Qed.

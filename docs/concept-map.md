@@ -36,8 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when the section 5 review recorded S5-9 to
-S5-12. Revise
+Last revised 2026-10-22, when S5-9 was fixed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -676,21 +675,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 From the section 5 review of 2026-10-22:
 
-- **S5-9. Consequences of the mean value theorem are proved in the
-  files that use them.** `Analysis/MeanValue` gives
-  `derive_increasing_interv`, `increasing_of_deriv` and
-  `null_derivative_loc`. `TrigIdentities`' `deriv_zero_const` (a zero
-  derivative on `R` gives a constant) is `null_derivative_loc` on
-  `[-|x| - 1, |x| + 1]`; `LnBounds`' `increasing_from_0` is
-  `derive_increasing_interv` on `[0, t]`; `CosZero`'s `deriv_compare`
-  (`f 0 ≤ g 0` and `f' ≤ g'` give `f ≤ g` on `[0, ∞)`) and
-  `strict_incr_of_deriv`, and `DerivativeBound`'s
-  `increment_le_of_deriv` (`f' ≤ B` gives `f y - f x ≤ B (y - x)`), are
-  general laws that `MeanValue` lacks. Fixing it gives the
-  differential-inequality arguments of sections 23 and 25 one module
-  to cite. Built on it: `Arctan`, `CosZero`, `DerivativeBound`,
-  `LnBounds`, `TrigIdentities`. Fix, one batch: the five laws in
-  `MeanValue`, the local copies deleted and their users citing them.
 - **S5-10. The derivative of a translate is proved twice, and
   `ChainRule` has no affine case.** `TrigIdentities`'
   `derivable_pt_lim_shift` (`t ↦ g (t + y)`) and `DerivativeBound`'s

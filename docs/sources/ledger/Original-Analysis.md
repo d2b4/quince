@@ -25,7 +25,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/IntervalCover.v` | original [4] |
 | `theories/Analysis/ExtremeValue.v` | original (bounds and extreme values on [a, b] under `ExcludedMiddle`) |
 | `theories/Analysis/Rolle.v` | original (`Rolle` under `ExcludedMiddle` through the extreme value theorem) |
-| `theories/Analysis/MeanValue.v` | original (under `ExcludedMiddle`: `MVT` through Rolle and the chord) |
+| `theories/Analysis/MeanValue.v` | original (under `ExcludedMiddle`: `MVT` through Rolle and the chord); the zero-derivative, comparison, strict-monotonicity and bounded-increment laws moved in from `TrigIdentities`, `LnBounds`, `CosZero` and `DerivativeBound` on 2026-10-22 (S5-9) |
 | `theories/Analysis/ExpDerivative.v` | original [5] |
 | `theories/Analysis/LnDerivative.v` | original [6] |
 | `theories/Analysis/UniformContinuity.v` | original [7] |
