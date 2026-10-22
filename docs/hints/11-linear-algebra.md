@@ -1,0 +1,691 @@
+# Hints: 11. Linear algebra
+
+Hints for the absent original nodes of section 11 of the
+[concept map](../concept-map.md); [README.md](README.md) says what a
+hint holds. The statements below typecheck, with their proofs
+`Admitted`, against `05b6a89`. A declaration marked "proposed" does not
+exist yet; a later node's block restates an earlier node's proposed
+declarations only to typecheck.
+
+The works cited are under NonCommercial terms (Axler's two books CC
+BY-NC 4.0, Treil's CC BY-NC-ND 3.0), so they give statements only: the
+routes below are this file's own, and nothing is ported from them.
+
+## Dimension and rank–nullity
+
+**Statements.** Axler, *Linear Algebra Done Right*, 4th ed. (Springer,
+2024), read in the author's open-access PDF of that edition (dated
+16 August 2026):
+
+- 2.22, p. 35: in a finite-dimensional space, a linearly independent
+  list is no longer than any spanning list.
+- 2.34, p. 44: any two bases have the same length; 2.35 defines the
+  dimension as that length.
+- 3.21, p. 62 (fundamental theorem of linear maps): for `T ∈ L(V, W)`
+  with `V` finite-dimensional, `range T` is finite-dimensional and
+  `dim V = dim null T + dim range T`.
+- 3.26, p. 65: a homogeneous system with more variables than equations
+  has a nonzero solution.
+
+Axler proves 3.21 by extending a basis of `null T` to one of `V`
+(2.32). Over `Fⁿ`, with elimination in Quince, the echelon form gives
+both bases directly. That is the route of Treil, *Linear Algebra Done
+Wrong* (author's PDF, version of 2017-09-04), chapter 2:
+Proposition 3.1 (p. 48: columns are independent exactly when the
+echelon form has a pivot in every column), Proposition 3.3 (p. 49:
+bases have equal size), and section 7 (pp. 59–64): bases of the column
+space and the null space read off the echelon form, Theorem 7.1
+(`rank A = rank Aᵀ`) and Theorem 7.2 (`dim Ker A + rank A = n`).
+
+**Route.**
+
+1. Count the pivots. `IsPivoted U p` does not bound `p` by the number
+   of rows `m`: once every row leads it holds for every `p ≥ m` (for
+   `m = 0`, for every `p`). The pivot count is `min p m`;
+   `pivoted_rows` turns `m ≤ p` into `IsPivoted U m`.
+2. Wide systems (3.26). For pivoted `U` with fewer pivots than
+   columns, peel the last column as `LinearSystem.pivoted_solvable`
+   does. If no row leads there, the column is free: give it the
+   coordinate `1` and solve the rest by `pivoted_solvable` on
+   `matrix_init U` with the column negated as right side (its entries
+   from row `p` down are zero by `pivoted_zero`). If row `r` leads
+   there, recurse on `matrix_init U` with `r` pivots
+   (`pivoted_init_last`) and extend by `0`. For general `A` with
+   `m < n`, eliminate: `E A` has at most `m` pivots, and
+   `equiv_solutions_mult` at `b = 0` moves the kernel vector back. For
+   square `A`, redo `matrix_invertible_dec`'s split on
+   `elimination_pivoted` (`n ≤ p` or not): its second branch has
+   `p < n`, where `pivoted_kernel_nonzero` gives the kernel vector that
+   `square_invertible_or_kernel` returns.
+3. Steinitz by elimination (2.22). Let `vs : Fin k -> fvec n` be
+   independent, each in the span of `ws : Fin l -> fvec n`. The goal
+   `k ≤ l` is a proposition, so `fin_choice` and `strip_truncations`
+   give coefficient vectors `C j` with `fvec_rec ws (C j) = vs j`. If
+   `l < k`, the `l × k` matrix with columns `C j` has a nonzero kernel
+   vector `c` by step 2, and `fvec_rec vs c = fvec_rec ws (C c) = 0`
+   contradicts independence. Decide `k ≤ l` by `leq_dichotomy`.
+4. Step 3 both ways gives 2.34, and `has_dim_unique` after stripping
+   the truncations.
+5. Images. `image (matrix_apply U) w` holds exactly when `w` vanishes
+   from row `p` down: `pivoted_solvable` one way, `pivoted_zero` the
+   other. So the first `min p m` standard basis vectors (indexed
+   through `Invertible.fin_of_nat`) are a basis of the image of `U`, and
+   their images under `E⁻¹` a basis of the image of `A`.
+   `matrix_rank` takes the count from `elimination_pivoted`.
+6. Kernels, by the same peeling of the last column. A free column adds
+   one dimension: with `w` solving `matrix_init U w = ` the column,
+   `(v, t) ↦ (v + t w, t)` is `pivoted_kernel_free`. A leading column
+   adds none: its row forces `t = 0` (`pivoted_kernel_lead`).
+   Induction on `n` gives a kernel basis of length `n - min p m`.
+7. Rank–nullity (3.21): `kernel_basis` and `image_basis` have lengths
+   `n - r` and `r` with `r ≤ n`, and `has_dim_unique` turns any other
+   dimensions into these.
+
+**Lemmas in build order.**
+
+```coq
+(* in a section over `{Funext} {F : Type} `{IsDecField F} `{!DecidablePaths F} *)
+(* proposed *)
+Definition is_basis {n k : nat} (P : fvec (R := F) n -> Type) (vs : Fin k -> fvec n) : Type
+  := lin_indep (R := F) vs * (forall v, P v <-> span (R := F) vs v).
+Definition has_dim {n : nat} (P : fvec (R := F) n -> Type) (d : nat) : Type
+  := merely {vs : Fin d -> fvec n & is_basis P vs}.
+
+Lemma pivoted_rows {m n : nat} (U : matrix (R := F) m n) (p : nat) `{!IsPivoted U p}
+  (h : (m <= p)%nat) : IsPivoted U m.
+Theorem pivoted_kernel_nonzero {m n : nat} (U : matrix (R := F) m n) (p : nat)
+  `{!IsPivoted U p} (h : (p < n)%nat)
+  : {v : fvec n & ((matrix_apply U v = 0) * (v <> 0))%type}.
+Theorem kernel_nonzero_wide {m n : nat} (A : matrix (R := F) m n) (h : (m < n)%nat)
+  : {v : fvec n & ((matrix_apply A v = 0) * (v <> 0))%type}.
+Theorem square_invertible_or_kernel {n : nat} (A : matrix (R := F) n n)
+  : {B : matrix n n & matrix_inverse A B}
+    + {v : fvec n & ((matrix_apply A v = 0) * (v <> 0))%type}.
+Theorem lin_indep_le_span {n k l : nat} (vs : Fin k -> fvec (R := F) n) (ws : Fin l -> fvec n)
+  (hv : lin_indep (R := F) vs) (hs : forall j, span (R := F) ws (vs j)) : (k <= l)%nat.
+Theorem basis_length_unique {n k l : nat} (P : fvec (R := F) n -> Type)
+  (vs : Fin k -> fvec n) (ws : Fin l -> fvec n) (bv : is_basis P vs) (bw : is_basis P ws)
+  : k = l.
+Corollary has_dim_unique {n : nat} (P : fvec (R := F) n -> Type) (d d' : nat)
+  : has_dim P d -> has_dim P d' -> d = d'.
+Lemma has_dim_invertible {n : nat} (E E' : matrix (R := F) n n) (e : matrix_inverse E E')
+  (P : fvec n -> Type) (d : nat) (h : has_dim P d)
+  : has_dim (fun w => P (matrix_apply E' w)) d.
+Lemma has_dim_full (n : nat) : has_dim (fun _ : fvec (R := F) n => Unit) n.
+
+Theorem pivoted_image_iff {m n : nat} (U : matrix (R := F) m n) (p : nat) `{!IsPivoted U p}
+  (w : fvec m) : image (matrix_apply U) w <-> (forall i : Fin m, (p <= fin_to_nat i)%nat -> w i = 0).
+Definition pivoted_kernel_free {m n : nat} (U : matrix (R := F) m (S n)) (p : nat)
+  `{!IsPivoted U p} (nl : forall i, ~ is_leading (U i) (inr tt))
+  : matrix_kernel U <~> matrix_kernel (matrix_init U) * F.
+Definition pivoted_kernel_lead {m n : nat} (U : matrix (R := F) m (S n)) (r : Fin m)
+  (lr : is_leading (U r) (inr tt))
+  : matrix_kernel U <~> matrix_kernel (matrix_init U).
+(* proposed *)
+Definition matrix_rank {m n : nat} (A : matrix (R := F) m n) : nat
+  := nat_min (snd (elimination_pivoted A).2).1 m.
+Theorem image_basis {m n : nat} (A : matrix (R := F) m n)
+  : {vs : Fin (matrix_rank A) -> fvec m & is_basis (image (matrix_apply A)) vs}.
+Theorem kernel_basis {m n : nat} (A : matrix (R := F) m n)
+  : {vs : Fin (n - matrix_rank A) -> fvec n & is_basis (kernel (eB := 0) (matrix_apply A)) vs}.
+Lemma rank_le_cols {m n : nat} (A : matrix (R := F) m n) : (matrix_rank A <= n)%nat.
+Theorem rank_nullity {m n : nat} (A : matrix (R := F) m n) (dk dr : nat)
+  (hk : has_dim (kernel (eB := 0) (matrix_apply A)) dk) (hr : has_dim (image (matrix_apply A)) dr)
+  : (dk + dr)%nat = n.
+Lemma rank_mult_invertible {m n : nat} (E E' : matrix (R := F) m m) (e : matrix_inverse E E')
+  (A : matrix m n) : matrix_rank (matrix_mult E A) = matrix_rank A.
+```
+
+**Already in Quince.**
+
+- `VectorSpace`: `span`, `span_in`, `span_least`, `lin_indep`,
+  `span_fbasis`, `lin_indep_fbasis`, `matrix_col`,
+  `matrix_apply_columns`, `image_matrix_apply` (the image is the span
+  of the columns); `LinearMap.lin_indep_injective`.
+- `Echelon`: `IsPivoted`, `is_leading`, `pivoted_lead_lt`,
+  `matrix_init`; `Elimination.elimination_pivoted` (the count `p` is
+  its last component).
+- `LinearSystem`: `pivoted_solvable`, `pivoted_init_nolast`,
+  `pivoted_init_last`, `below_last_zero`, `leading_last_dec`; steps 2
+  and 6 follow `pivoted_solvable`'s induction.
+- `Solutions`: `matrix_kernel`, `equiv_solutions_mult`,
+  `equiv_solutions_kernel`; `LinearMap`: `matrix_inverse`,
+  `isequiv_matrix_apply`.
+- `Invertible`: `matrix_invertible_dec`, `fin_of_nat`.
+- `Combinatorics/KFiniteSubtypes.fin_choice` for step 3;
+  `Combinatorics/FinSearch.search_fin`.
+
+**Obstacles.**
+
+- No `ExcludedMiddle` or choice beyond finite choice: everything
+  computes from `DecidablePaths F`. A subspace given by an arbitrary
+  predicate has no computed basis, so bases are built for images and
+  kernels only, and elsewhere `has_dim P d` is a hypothesis.
+- `span` is truncated: coefficients come from `fin_choice`, and the
+  goals they serve (`≤` on `nat`, `has_dim`) are propositions.
+- Write `lin_indep (R := F)` and `span (R := F)`. A binder `fvec n`
+  whose ring is fixed only by a module class can elaborate as a vector
+  of matrix rows, since `Scalar R (matrix m n)` is found first (met while
+  checking the dual node below).
+- `Fin (S n)` is `Fin n + Unit`, the last column `inr tt`, as in
+  `LinearSystem`.
+- `Dimension` and `RankNullity` are free names in `LinearAlgebra/`.
+
+**Split.** (a) `LinearAlgebra/Dimension`, steps 1–4, through
+`has_dim_full`; (b) `LinearAlgebra/RankNullity`, steps 5–7. Each is
+one batch, (a) first.
+
+**Checked against.** Axler, 4th ed., pp. 35, 44, 62 and 65 (text; p. 62
+rendered); Treil, pp. 48–49 and 59–64 (text; p. 64 rendered); the
+statements typechecked at `05b6a89`.
+
+## Dual spaces
+
+**Statements.** Axler, 4th ed., section 3F, read in the same PDF:
+
+- 3.110–3.111, p. 105: the dual space `V′ = L(V, F)`, and
+  `dim V′ = dim V`.
+- 3.112, p. 106: the dual basis `φ₁, …, φₙ` of `v₁, …, vₙ`, with
+  `φⱼ(vₖ)` one when `k = j` and zero otherwise; 3.114, p. 106:
+  `v = φ₁(v) v₁ + ⋯ + φₙ(v) vₙ`; 3.116, p. 107: the dual basis is a
+  basis of `V′`.
+- 3.118, p. 107: the dual map `T′(φ) = φ ∘ T`; 3.120, p. 108, its
+  algebraic properties; 3.132, p. 113: the matrix of `T′` is the
+  transpose of the matrix of `T`.
+- 3.121, p. 109: the annihilator `U⁰`, the functionals vanishing on
+  `U`; 3.125, p. 110: `dim U⁰ = dim V - dim U`.
+- 3.128, p. 111: `null T′ = (range T)⁰`; 3.130, p. 112:
+  `range T′ = (null T)⁰`; 3.133, p. 114: column rank equals row rank.
+- Exercise 3F.32, p. 118: `Λ : V → V″`, `(Λv)(φ) = φ(v)`, is linear,
+  commutes with double duals of operators, and is an isomorphism when
+  `V` is finite-dimensional.
+
+**Route.**
+
+1. `fvec n` is its own dual through the dot product: `a ↦ dot a`, back
+   by `φ ↦ (φ (fbasis n j))ⱼ` (`fvec_decompose` and linearity).
+   `IsModuleHom (dot a)` is not in Quince; add it to `DotProduct`.
+2. The dual basis of the columns of an invertible `V` is the rows of
+   `W = V⁻¹`: `dual_basis W i v` is the `i`-th entry of `W v`. Then
+   `W V = 1` is 3.112's defining property, and `V (W v) = v`, read by
+   `matrix_apply_columns`, is 3.114. For 3.116, expand
+   `φ v = φ (Σ (W v)ᵢ · Vᵢ)` by linearity; independence follows by
+   testing on the columns of `V`.
+3. The dual map is precomposition, and `dot_matrix_apply` with
+   `dot_comm` turns `dot w ∘ A` into `dot (Aᵀ w)`: 3.132 in the
+   identification of step 1.
+4. The double dual (3F.32) is stated without a module structure on
+   the dual: a `Ψ` additive and homogeneous on linear functionals is
+   evaluation at exactly one `v`. Take `v j = Ψ (coordinate j)`;
+   uniqueness because the coordinate functionals separate points.
+5. Annihilators, read through step 1: `annihilator P a` says
+   `dot a v = 0` on `P`. 3.128(a), `annihilator_image`, is the
+   definition unfolded with step 3.
+6. Row rank (3.133) by elimination, as in Treil's Theorem 7.1: the
+   image of `Aᵀ` equals that of `(E A)ᵀ = Aᵀ Eᵀ`
+   (`image_mult_invertible_r`), which is spanned by the `min p m`
+   nonzero rows of the pivoted `E A`. Those rows are independent
+   (`pivoted_rows_indep`: their leading columns increase), so
+   `rank Aᵀ = rank (E A) = rank A` by `rank_mult_invertible`. Axler's
+   route through 3.125 and 3.128 would be circular here, since 3.125
+   for a span needs the row rank of the matrix of its basis.
+7. 3.125: if `vs` is a basis of `P`, then `annihilator P` is the
+   kernel of the `d × n` matrix with rows `vs`, of rank `d` by step 6,
+   so rank–nullity gives `n - d`.
+8. 3.130(b): `image Aᵀ` lies in the annihilator of `kernel A`
+   (`dot (Aᵀ w) v = dot w (A v)`), both have dimension `rank A`, and
+   `has_dim_sub_eq` closes. That lemma (2.39 for a subspace of a
+   subspace) decides membership of `v` in the span of `P`'s basis by
+   `solutions_dec`; if `v` is outside it, the basis and `v` are `d + 1`
+   independent vectors in `Q`, against `lin_indep_le_span`.
+
+**Lemmas in build order.**
+
+```coq
+(* in a section over `{Funext} {R : Type} `{IsCommutativeRing R} *)
+(* proposed *)
+Definition dual_space (n : nat) : Type
+  := {phi : fvec (R := R) n -> R & IsModuleHom (R := R) phi}.
+Global Instance ismodulehom_dot {n : nat} (a : fvec (R := R) n)
+  : IsModuleHom (R := R) (dot a).
+Definition functional_of {n : nat} (a : fvec (R := R) n) : dual_space n
+  := (dot a; ismodulehom_dot a).
+Theorem equiv_dual (n : nat) : fvec (R := R) n <~> dual_space n.
+Example equiv_dual_apply {n : nat} (a : fvec (R := R) n) : (equiv_dual n a).1 = dot a.
+(* proposed: the dual basis of the columns of an invertible V is the rows of W = V⁻¹ *)
+Definition dual_basis {n : nat} (W : matrix (R := R) n n) (i : Fin n) : fvec n -> R
+  := fun v => matrix_apply W v i.
+Lemma dual_basis_kronecker {n : nat} (V W : matrix (R := R) n n) (p : matrix_inverse V W)
+  (i j : Fin n) : dual_basis W i (matrix_col V j) = kronecker n i j.
+Theorem dual_basis_coefficients {n : nat} (V W : matrix (R := R) n n) (p : matrix_inverse V W)
+  (v : fvec n) : v = fvec_rec n (matrix_col V) (fun i => dual_basis W i v).
+Theorem dual_basis_expand {n : nat} (V W : matrix (R := R) n n) (p : matrix_inverse V W)
+  (phi : fvec (R := R) n -> R) `{!IsModuleHom (R := R) phi} (v : fvec n)
+  : phi v = sum_fin n (fun i => phi (matrix_col V i) * dual_basis W i v).
+Theorem dual_basis_indep {n : nat} (V W : matrix (R := R) n n) (p : matrix_inverse V W)
+  (c : fvec n) (z : forall v, sum_fin n (fun i => c i * dual_basis W i v) = 0) : c = 0.
+(* proposed *)
+Definition dual_map {m n : nat} (A : matrix (R := R) m n) (phi : fvec m -> R) : fvec n -> R
+  := fun v => phi (matrix_apply A v).
+Theorem dual_map_transpose {m n : nat} (A : matrix (R := R) m n) (w : fvec m)
+  : dual_map A (dot w) = dot (matrix_apply (matrix_transpose A) w).
+Theorem double_dual {n : nat} (Psi : (fvec (R := R) n -> R) -> R)
+  (hplus : forall phi psi, IsModuleHom (R := R) phi -> IsModuleHom (R := R) psi
+           -> Psi (fun v => phi v + psi v) = Psi phi + Psi psi)
+  (hscal : forall r phi, IsModuleHom (R := R) phi -> Psi (fun v => r * phi v) = r * Psi phi)
+  : Contr {v : fvec n & forall phi, IsModuleHom (R := R) phi -> Psi phi = phi v}.
+
+(* in a section over `{Funext} {F : Type} `{IsDecField F} `{!DecidablePaths F},
+   with the dimension node's is_basis, has_dim and matrix_rank *)
+(* proposed: the annihilator, read through equiv_dual *)
+Definition annihilator {n : nat} (P : fvec (R := F) n -> Type) (a : fvec n) : Type
+  := forall v, P v -> dot a v = 0.
+Global Instance issubmodule_annihilator {n : nat} (P : fvec (R := F) n -> Type)
+  : IsSubmodule (R := F) (annihilator P).
+Theorem annihilator_image {m n : nat} (A : matrix (R := F) m n) (w : fvec m)
+  : annihilator (image (matrix_apply A)) w <-> kernel (eB := 0) (matrix_apply (matrix_transpose A)) w.
+Lemma image_mult_invertible_r {m n : nat} (A : matrix (R := F) m n) (E E' : matrix n n)
+  (e : matrix_inverse E E') (w : fvec m)
+  : image (matrix_apply (matrix_mult A E)) w <-> image (matrix_apply A) w.
+Lemma pivoted_rows_indep {m n : nat} (U : matrix (R := F) m n) (p : nat) `{!IsPivoted U p}
+  (hp : (p <= m)%nat)
+  : lin_indep (R := F) (fun i : Fin p => U (fin_of_nat (fin_to_nat i)
+                                           (lt_lt_leq_trans (is_bounded_fin_to_nat i) hp))).
+Theorem rank_transpose {m n : nat} (A : matrix (R := F) m n)
+  : matrix_rank (matrix_transpose A) = matrix_rank A.
+Theorem has_dim_annihilator {n : nat} (P : fvec (R := F) n -> Type) (d : nat)
+  (h : has_dim P d) : has_dim (annihilator P) (n - d).
+Lemma has_dim_sub_eq {n : nat} (P Q : fvec (R := F) n -> Type) `{!IsSubmodule (R := F) Q}
+  (d : nat) (sub : forall v, P v -> Q v) (hP : has_dim P d) (hQ : has_dim Q d)
+  (v : fvec n) (q : Q v) : P v.
+Theorem annihilator_kernel {m n : nat} (A : matrix (R := F) m n) (a : fvec n)
+  : annihilator (kernel (eB := 0) (matrix_apply A)) a <-> image (matrix_apply (matrix_transpose A)) a.
+```
+
+**Already in Quince.**
+
+- `DotProduct`: `dot`, `dot_comm`, `dot_plus_l`, `dot_scalar_l`,
+  `dot_fbasis_r`, `dot_fvec_rec_l`, `dot_matrix_apply` (step 3).
+- `FreeModule`: `fbasis`, `kronecker`, `fvec_decompose`;
+  `FreeModuleRec`: `fvec_rec`, `fvec_rec_unique`, `fvec_hom_ext`.
+- `Algebra/MatrixTranspose`: `matrix_transpose`,
+  `matrix_transpose_mult`, `matrix_transpose_identity`;
+  `LeastSquares.transpose_apply_col` (row `j` of `Aᵀ w` is
+  `dot (matrix_col A j) w`).
+- `LinearMap`: `matrix_of_hom`, `equiv_matrix_hom` (linear maps
+  `Fⁿ → Fᵐ` are matrices), `matrix_inverse`; `Invertible`:
+  `left_inverse_invertible`, `fin_of_nat`.
+- `LinearSystem.solutions_dec` decides span membership for step 8.
+- `Optimization/LeastSquaresConvex.dot_transpose_apply` is step 3's
+  identity, but `LinearAlgebra/` may not import `Optimization/`. Move
+  it down to `DotProduct` and import it there rather than state it
+  twice.
+
+**Obstacles.**
+
+- `dual_space` is a sigma type used once as the carrier of a subobject,
+  as `hierarchy.md` allows. It gets no module instances; the double
+  dual is stated through `Psi`'s linearity on linear functionals
+  instead. If a later node needs `V′` as a module, the pointwise
+  operations (`Module.plus_pointwise` and the rest, which are
+  definitions) restrict to it.
+- The annihilator through the dot product is, over an ordered field,
+  the orthogonal complement. A later "orthogonal complement" should be
+  this definition, not a second one.
+- The `fvec n` elaboration trap of the node above: `phi : fvec n -> R`
+  with `IsModuleHom (R := R) phi` elaborated `phi` on matrix rows until
+  written `fvec (R := R) n`.
+- Ring-level part (steps 1–4) over any commutative ring; steps 5–8
+  need the dimension node, so `DecidablePaths F`.
+
+**Split.** (a) `LinearAlgebra/Dual`, steps 1–4, one batch, independent
+of the dimension node; (b) `LinearAlgebra/Annihilator`, steps 5–8, one
+batch after the dimension node.
+
+**Checked against.** Axler, 4th ed., pp. 105–114 and 118 (text;
+pp. 107 and 111 rendered); Treil, p. 64 (rendered) for step 6; the
+statements typechecked at `05b6a89`.
+
+## The spectral theorem for real symmetric matrices
+
+**Statements.** Axler, 4th ed.:
+
+- 7.29, p. 245 (real spectral theorem): for `F = R` and `T ∈ L(V)`, the
+  following are equivalent: `T` is self-adjoint; `T` has a diagonal
+  matrix with respect to some orthonormal basis; `V` has an orthonormal
+  basis of eigenvectors of `T`.
+- 7.12, p. 233: eigenvalues of self-adjoint operators are real.
+- Exercise 7B.19, p. 249: a subspace invariant under a self-adjoint `T`
+  has an invariant orthogonal complement, and the restrictions are
+  self-adjoint.
+
+Axler proves 7.29 from the minimal polynomial (7.26–7.27, through the
+factorisation of real polynomials) and Schur's theorem; Quince has
+none of that. The row's second claim is not in Axler's chapter 7: it is
+the case `k = 1` of Treil, chapter 7, Theorem 4.3 (p. 211, minimax
+characterisation): for `A = A*` with eigenvalues
+`λ₁ ≥ ⋯ ≥ λₙ`, `λ₁` is the maximum of `(Ax, x)` over unit `x`. Treil's
+remark there says the maximum exists because the unit sphere is
+compact. The route below takes the shape of Axler, *Measure,
+Integration & Real Analysis* (GTM 282, 2020; author's PDF dated
+12 June 2026), 10.96 and 10.99, p. 326: `‖T‖²` lies in the spectrum of
+`T*T` because a maximising sequence makes `T*T - ‖T‖² I` almost kill
+unit vectors, and so a self-adjoint compact `T` has `±‖T‖` as an
+eigenvalue; 10.102, p. 327, is 7B.19 again, and 10.106, p. 329, the
+spectral theorem for compact self-adjoint operators.
+
+**Route.** Over `R`, no compactness, no `ExcludedMiddle`.
+
+1. Bounds over any ordered field. Row by row, `cauchy_schwarz` gives
+   `|C w|² ≤ tr(Cᵀ C) |w|²` (`dot_apply_le_trace`); so an invertible
+   `B` with inverse `C` has `|v|² ≤ tr(Cᵀ C) |B v|²`, and
+   `vᵀ A v ≤ c |v|²` with `c = 1 + tr(Aᵀ A)` (square both sides).
+2. Approximate kernel. For positive semidefinite `B`, with `c` as in
+   step 1, `0 ≤ q_B(v - t B v) = q_B(v) - 2t |Bv|² + t² q_B(Bv)` and
+   `q_B(Bv) ≤ c |Bv|²`; at `t = 1/c`, `|B v|² ≤ c q_B(v)`. No
+   Cauchy–Schwarz for the semidefinite form is needed.
+3. The Rayleigh supremum. The set of quotients `vᵀAv / vᵀv` over
+   `vᵀv > 0` (no square root needed) is bounded by step 1 and inhabited
+   at `fbasis`; `Reals/Completeness.completeness` gives its least upper
+   bound `λ`, so `vᵀAv ≤ λ vᵀv` for all `v`, and every `b` with that
+   property has `λ ≤ b`. Hence `B = λ I - A` is positive semidefinite.
+4. The eigenvector. `square_invertible_or_kernel` (dimension node) on
+   `B`, with `R_decpaths` as a local instance. A kernel vector `u ≠ 0`
+   is the eigenvector, `A u = λ u`. If `B` has an inverse `C`, steps 1
+   and 2 give `|v|² ≤ K q_B(v)` with `K = tr(Cᵀ C) (1 + tr(Bᵀ B))`, so
+   `vᵀAv ≤ (λ - 1/(K + 1)) vᵀv` for all `v`, and leastness gives
+   `λ ≤ λ - 1/(K + 1)`, a contradiction. Leastness replaces the maximising
+   sequence of 10.96, so no approximation lemma and no countable choice
+   is needed; `Analysis/IntervalCover.lub_approx`, which would need
+   `ExcludedMiddle`, is not used.
+5. `λ` is the largest eigenvalue: `A w = μ w` with `w ≠ 0` gives
+   `μ = wᵀAw / wᵀw ≤ λ`; and `u` attains the supremum.
+6. Deflation. Normalise `u` (square root, below). A Householder
+   reflection `H = I - 2 w wᵀ / wᵀw` with `w = u - e` (or `H = I` when
+   `u = e`, decided in `R`) is symmetric, orthogonal, and sends the last
+   standard basis vector `e` to `u`. Then `Hᵀ A H` is symmetric with last
+   column `λ e`, so it is `BackSubstitution.matrix_top` of itself plus
+   `λ` in the corner. The induction on `n` applies the theorem to that
+   top block and assembles `Q = H · block_last Q′`.
+7. Order. The corner eigenvalue `λ` is at least each eigenvalue of the
+   block, which are eigenvalues of `A` (step 5), so the diagonal comes
+   out ascending, the largest last.
+
+**Lemmas in build order.**
+
+```coq
+(* in a section over `{Funext} {F : Type} `{IsOrderedField F} *)
+Theorem dot_apply_le_trace {m n : nat} (C : matrix (R := F) m n) (w : fvec n)
+  : dot (matrix_apply C w) (matrix_apply C w) ≤ matrix_trace (gram C) * dot w w.
+Corollary inverse_bounded_below {n : nat} (B C : matrix (R := F) n n) (e : matrix_inverse B C)
+  (v : fvec n) : dot v v ≤ matrix_trace (gram C) * dot (matrix_apply B v) (matrix_apply B v).
+Lemma quad_form_le_trace {n : nat} (A : matrix (R := F) n n) (v : fvec n)
+  : quad_form A v ≤ (1 + matrix_trace (gram A)) * dot v v.
+Theorem psd_apply_le_quad {n : nat} (B : matrix (R := F) n n) (hB : matrix_psd B)
+  (v : fvec n)
+  : dot (matrix_apply B v) (matrix_apply B v) ≤ (1 + matrix_trace (gram B)) * quad_form B v.
+
+(* over R, in a section over `{Funext}, with #[local] Existing Instance R_decpaths *)
+(* proposed *)
+Definition rayleigh_set {n : nat} (A : matrix (R := R) n n) (r : R) : HProp
+  := Build_HProp (merely {v : fvec n & ((0 < dot v v) * (r = quad_form A v / dot v v))%type}).
+Lemma rayleigh_bound {n : nat} (A : matrix (R := R) n n) : bound (rayleigh_set A).
+Lemma rayleigh_inhabited {n : nat} (A : matrix (R := R) (S n) (S n))
+  : merely {r : R & rayleigh_set A r}.
+Definition rayleigh_sup {n : nat} (A : matrix (R := R) (S n) (S n)) : R
+  := (completeness _ (rayleigh_bound A) (rayleigh_inhabited A)).1.
+Lemma quad_form_le_sup {n : nat} (A : matrix (R := R) (S n) (S n)) (v : fvec (R := R) (S n))
+  : quad_form A v ≤ rayleigh_sup A * dot v v.
+Lemma rayleigh_sup_least {n : nat} (A : matrix (R := R) (S n) (S n)) (b : R)
+  (hb : forall v, quad_form A v ≤ b * dot v v) : rayleigh_sup A ≤ b.
+Lemma shift_psd {n : nat} (A : matrix (R := R) (S n) (S n)) (hA : matrix_symmetric A)
+  : matrix_psd (scalar (rayleigh_sup A) (identity_matrix (S n)) - A).
+Theorem symmetric_top_eigen {n : nat} (A : matrix (R := R) (S n) (S n))
+  (hA : matrix_symmetric A)
+  : {u : fvec (S n) & ((u <> 0) * (matrix_apply A u = scalar (rayleigh_sup A) u))%type}.
+Corollary eigenvalue_le_rayleigh_sup {n : nat} (A : matrix (R := R) (S n) (S n))
+  (mu : R) (w : fvec (R := R) (S n)) (hw : w <> 0) (e : matrix_apply A w = scalar mu w)
+  : mu ≤ rayleigh_sup A.
+Corollary rayleigh_sup_attained {n : nat} (A : matrix (R := R) (S n) (S n))
+  (hA : matrix_symmetric A)
+  : {u : fvec (S n) & prod (0 < dot u u) (quad_form A u = rayleigh_sup A * dot u u)}.
+
+(* over R, in a section over `{Funext} (sqrt : R -> R) (sqrt_nonneg : forall x, 0 ≤ sqrt x)
+   (sqrt_square : forall x, 0 ≤ x -> sqrt x * sqrt x = x), with R_decpaths local *)
+(* proposed *)
+Definition matrix_orthogonal {n : nat} (Q : matrix (R := R) n n) : Type
+  := matrix_mult (matrix_transpose Q) Q = identity_matrix n.
+Definition householder {n : nat} (w : fvec (R := R) n) : matrix (R := R) n n
+  := fun i j => kronecker n i j - 2 * (w i * w j) / dot w w.
+Lemma householder_symmetric {n : nat} (w : fvec (R := R) n)
+  : matrix_symmetric (householder w).
+Lemma householder_orthogonal {n : nat} (w : fvec (R := R) n) (hw : 0 < dot w w)
+  : matrix_orthogonal (householder w).
+Lemma householder_swap {n : nat} (u e : fvec (R := R) n) (hu : dot u u = dot e e)
+  (hw : 0 < dot (u - e) (u - e)) : matrix_apply (householder (u - e)) e = u.
+Lemma orthogonal_last_column {n : nat} (u : fvec (R := R) (S n)) (hu : dot u u = 1)
+  : {Q : matrix (S n) (S n) & (matrix_orthogonal Q * (matrix_col Q (inr tt) = u))%type}.
+Lemma deflate {n : nat} (A Q : matrix (R := R) (S n) (S n)) (hA : matrix_symmetric A)
+  (hQ : matrix_orthogonal Q) (lam : R)
+  (e : matrix_apply A (matrix_col Q (inr tt)) = scalar lam (matrix_col Q (inr tt)))
+  : prod (matrix_symmetric (matrix_mult (matrix_transpose Q) (matrix_mult A Q)))
+      (forall i, matrix_mult (matrix_transpose Q) (matrix_mult A Q) i (inr tt)
+                 = lam * kronecker (S n) i (inr tt)).
+Definition block_last {n : nat} (Q : matrix (R := R) n n) : matrix (R := R) (S n) (S n)
+  := fun i j => match i, j with
+                | inl i, inl j => Q i j
+                | inr _, inr _ => 1
+                | _, _ => 0
+                end.
+Lemma block_last_orthogonal {n : nat} (Q : matrix (R := R) n n) (hQ : matrix_orthogonal Q)
+  : matrix_orthogonal (block_last Q).
+Theorem spectral_symmetric {n : nat} (A : matrix (R := R) n n) (hA : matrix_symmetric A)
+  : {Q : matrix n n & {d : fvec n &
+      (matrix_orthogonal Q
+       * (matrix_mult (matrix_transpose Q) (matrix_mult A Q) = matrix_diag d)
+       * (forall i j : Fin n, (fin_to_nat i <= fin_to_nat j)%nat -> d i ≤ d j))%type}}.
+Corollary spectral_eigenbasis {n : nat} (A : matrix (R := R) n n) (hA : matrix_symmetric A)
+  : {Q : matrix n n & {d : fvec n &
+      ((forall i j, dot (matrix_col Q i) (matrix_col Q j) = kronecker n i j)
+       * (forall j, matrix_apply A (matrix_col Q j) = scalar (d j) (matrix_col Q j)))%type}}.
+```
+
+**Already in Quince.**
+
+- `Semidefinite`: `quad_form`, `matrix_psd`, `psd_congr`, `gram_psd`,
+  `matrix_apply_diag`, `quad_form_diag`; `Symmetric`:
+  `matrix_symmetric`, `gram`, `symmetric_congr` (so `Qᵀ A Q` is
+  symmetric), `symmetric_diag`, `matrix_inverse_symmetric`.
+- `EuclideanNorm`: `cauchy_schwarz`, `dot_self_nonneg`,
+  `dot_self_zero`; `DotProduct.dot_matrix_apply`.
+- `Algebra/MatrixTranspose`: `matrix_transpose_mult`,
+  `matrix_transpose_identity`, `matrix_trace`, `matrix_diag`,
+  `kronecker_symm`.
+- `Reals/Completeness`: `completeness`, `is_lub`, `bound`;
+  `Reals/Order.R_decpaths` (from trichotomy; a definition, so declare
+  it a local instance); elimination then applies over `R`, checked by
+  typechecking `square_invertible_or_kernel` at `λ I - A`.
+- `BackSubstitution.matrix_top` is the top-left block of step 6;
+  `Invertible.left_inverse_invertible` turns `Qᵀ Q = I` into
+  `Q Qᵀ = I`.
+- `Analysis/Sqrt`'s `sqrt_pos` and `sqrt_sqrt` discharge the square
+  root hypotheses, where a user in `Analysis/` or above instantiates
+  the theorem.
+
+**Obstacles.**
+
+- Constructivity. The eigenvalue comes from `completeness` (the tenth
+  axiom of `R`) and from elimination over `R`, whose decision comes
+  from trichotomy. No `ExcludedMiddle`, choice or compactness. The
+  compactness route would need `ExcludedMiddle` twice:
+  `EuclideanCompact.heine_borel_euclid` is under it, and Quince has no
+  extreme value theorem on a compact set, only boundedness
+  (`RealContinuous.continuous_bounded_on`), so attaining the maximum
+  would take another classical step. It would also put the node in
+  `Topology/`. This route keeps it in `LinearAlgebra/`, which may import
+  `Reals/`.
+- The square root is in `Analysis/`, above `LinearAlgebra/`: take it as
+  a section hypothesis, as `EuclideanNorm` does. Only the normalisation
+  in step 6 uses it; steps 1–5 do not.
+- `%type` and products: inside `(… * …)%type` every `*` is a product,
+  so `rayleigh_sup A * dot u u` there fails ("expected to have type
+  Type"); write `prod X Y`, as `rayleigh_sup_attained` does.
+- Instances over `R`: import Hierarchy `OrderedRing` and `OrderedField`
+  (`pitfalls.md`, Instance search), or `quad_form` at `R` does not find
+  `IsOrderedField R`.
+- The inequalities of steps 1–4 are `linarith` work with products as
+  atoms (`pitfalls.md`, linarith): set `c`, `K` and the norms as
+  variables first.
+- `Householder`, `Rayleigh` and `SpectralSymmetric` are free names in
+  `LinearAlgebra/`.
+
+**Split.** (a) `LinearAlgebra/Rayleigh`: steps 1–5 (the bounds may go
+in `Semidefinite`), one batch after the dimension node; (b)
+`LinearAlgebra/Householder` and `SpectralSymmetric`: steps 6–7, one
+batch.
+
+**Checked against.** Axler, 4th ed., pp. 233, 243–245 and 249 (text;
+p. 245 rendered); Treil, p. 211 (rendered); Axler, *Measure,
+Integration & Real Analysis*, pp. 326–329 (text; p. 326 rendered).
+Steps 2 and 4 are this hint's argument, not from a text. The statements
+typechecked at `05b6a89`.
+
+## The singular value decomposition
+
+**Statements.** Axler, 4th ed., sections 7E and 7F:
+
+- 7.64, p. 270: `T*T` is positive, `null T*T = null T`, and
+  `range T*T = range T*`.
+- 7.65, p. 271: the singular values of `T` are the non-negative square
+  roots of the eigenvalues of `T*T`, in decreasing order with
+  multiplicity.
+- 7.70, p. 273 (singular value decomposition): with positive singular
+  values `s₁, …, sₘ` there are orthonormal lists `e₁, …, eₘ` in `V` and
+  `f₁, …, fₘ` in `W` with `Tv = s₁⟨v, e₁⟩f₁ + ⋯ + sₘ⟨v, eₘ⟩fₘ`.
+- 7.80, p. 277 (matrix version): a `p × n` matrix of rank `m ≥ 1` is
+  `B D C*` with `B` (`p × m`) and `C` (`n × m`) having orthonormal
+  columns and `D` diagonal and positive.
+- 7.85, p. 280: `max {‖Tv‖ : ‖v‖ ≤ 1} = s₁`.
+- 7.92, p. 284 (the row's Eckart–Young theorem, in the operator norm):
+  for `1 ≤ k < m`, the minimum of `‖T - S‖` over `S` with
+  `dim range S ≤ k` is `s_{k+1}`, attained by the truncation `T_k`. The
+  Frobenius-norm form (Eckart and Young, 1936) is not in Axler and was
+  not read.
+
+**Route.**
+
+1. Apply `spectral_symmetric` to `gram A = Aᵀ A` (`gram_symmetric`):
+   `Q` orthogonal, `d` ascending. The columns `eₖ` of `Q` satisfy
+   `⟨A eᵢ, A eⱼ⟩ = dᵢ δᵢⱼ` (`gram_eigen_columns`, from
+   `Qᵀ (Aᵀ A) Q = diag d` and `dot_matrix_apply`), so `dₖ = |A eₖ|² ≥ 0`.
+2. `sₖ = sqrt dₖ`; `fₖ = A eₖ / sₖ` when `sₖ > 0` (decided in `R`),
+   and `0` otherwise, when `A eₖ = 0` because `|A eₖ|² = 0`.
+3. `v = Σ ⟨v, eₖ⟩ eₖ` (`orthonormal_expand`, from `Q Qᵀ = I`);
+   applying `A` gives 7.70's sum. The sum runs over all of `Fin n`,
+   with zero singular values included: their terms vanish. That avoids
+   counting the rank and reindexing by `Fin r`, which 7.80's thin
+   matrix form needs. With `d` ascending, the positive singular values
+   are the last `r`.
+4. Matrix form: `A = G diag(s) Qᵀ`, `G` the matrix with columns `fₖ`.
+5. Eckart–Young (7.92), squared, with `opnorm_sq A` the Rayleigh
+   supremum of `Aᵀ A` (7.85 makes it `s_max²`). In the ascending order,
+   index `j` holds the `(n - j + 1)`-th largest value of `Fin (S n)`.
+   The truncation keeping indices above `j` has rank at most `n - j`
+   and error `s_j²`. Conversely, if `rank B ≤ n - j`, the kernel of `B`
+   has dimension at least `j + 1` (rank–nullity) and the span of
+   `e_j, …, e_n` has dimension `n + 1 - j`, so they meet in some
+   `v ≠ 0` (`has_dim_meet`, from `kernel_nonzero_wide`), where
+   `|(A - B) v|² = |A v|² ≥ s_j² |v|²`.
+
+**Lemmas in build order.**
+
+```coq
+(* over R, in a section over `{Funext} and the square root hypotheses of the
+   spectral node, with R_decpaths local; matrix_rank, has_dim, matrix_orthogonal
+   and rayleigh_sup from the nodes above *)
+Lemma orthogonal_transpose {n : nat} (Q : matrix (R := R) n n) (hQ : matrix_orthogonal Q)
+  : matrix_orthogonal (matrix_transpose Q).
+Lemma orthonormal_expand {n : nat} (Q : matrix (R := R) n n) (hQ : matrix_orthogonal Q)
+  (v : fvec n) : v = sum_fin n (fun k => scalar (dot v (matrix_col Q k)) (matrix_col Q k)).
+Lemma gram_eigen_columns {m n : nat} (A : matrix (R := R) m n) (Q : matrix n n) (d : fvec n)
+  (hQ : matrix_orthogonal Q)
+  (hd : matrix_mult (matrix_transpose Q) (matrix_mult (gram A) Q) = matrix_diag d) (i j : Fin n)
+  : dot (matrix_apply A (matrix_col Q i)) (matrix_apply A (matrix_col Q j)) = d i * kronecker n i j.
+Lemma gram_eigen_nonneg {m n : nat} (A : matrix (R := R) m n) (Q : matrix n n) (d : fvec n)
+  (hQ : matrix_orthogonal Q)
+  (hd : matrix_mult (matrix_transpose Q) (matrix_mult (gram A) Q) = matrix_diag d) (i : Fin n)
+  : 0 ≤ d i.
+(* proposed *)
+Definition svd_apply {m n : nat} (e : Fin n -> fvec (R := R) n) (f : Fin n -> fvec (R := R) m)
+  (s : fvec n) (v : fvec n) : fvec m
+  := sum_fin n (fun k => scalar (s k * dot v (e k)) (f k)).
+Definition is_svd {m n : nat} (A : matrix (R := R) m n) (e : Fin n -> fvec n)
+  (f : Fin n -> fvec m) (s : fvec n) : Type
+  := ((forall i j, dot (e i) (e j) = kronecker n i j)
+      * (forall k, 0 ≤ s k)
+      * (forall i j, 0 < s i -> 0 < s j -> dot (f i) (f j) = kronecker n i j)
+      * (forall v, matrix_apply A v = svd_apply e f s v))%type.
+Theorem svd_sum {m n : nat} (A : matrix (R := R) m n)
+  : {e : Fin n -> fvec n & {f : Fin n -> fvec m & {s : fvec n & is_svd A e f s}}}.
+Corollary svd_matrix {m n : nat} (A : matrix (R := R) m n)
+  : {E : matrix n n & {G : matrix m n & {s : fvec n &
+      ((matrix_orthogonal E) * (forall k, 0 ≤ s k)
+       * (A = matrix_mult G (matrix_mult (matrix_diag s) (matrix_transpose E))))%type}}}.
+
+(* the far target *)
+Definition opnorm_sq {m n : nat} (A : matrix (R := R) m (S n)) : R := rayleigh_sup (gram A).
+Lemma has_dim_meet {N a b : nat} (P Q : fvec (R := R) N -> Type) (hP : has_dim P a)
+  (hQ : has_dim Q b) (h : (N < a + b)%nat)
+  : merely {v : fvec N & prod (prod (P v) (Q v)) (v <> 0)}.
+Definition svd_truncate {m n : nat} (e : Fin n -> fvec n) (f : Fin n -> fvec m) (s : fvec n)
+  (j : nat) : matrix (R := R) m n
+  := fun a b => sum_fin n (fun l => if dec (j < fin_to_nat l)%nat then s l * (f l a * e l b) else 0).
+Theorem svd_truncate_error {m n : nat} (A : matrix (R := R) m (S n))
+  (e : Fin (S n) -> fvec (S n)) (f : Fin (S n) -> fvec m) (s : fvec (S n))
+  (h : is_svd A e f s)
+  (sorted : forall i j : Fin (S n), (fin_to_nat i <= fin_to_nat j)%nat -> s i ≤ s j)
+  (j : Fin (S n))
+  : prod (matrix_rank (svd_truncate e f s (fin_to_nat j)) <= n - fin_to_nat j)%nat
+      (opnorm_sq (A - svd_truncate e f s (fin_to_nat j)) = s j * s j).
+Theorem eckart_young_lower {m n : nat} (A : matrix (R := R) m (S n))
+  (e : Fin (S n) -> fvec (S n)) (f : Fin (S n) -> fvec m) (s : fvec (S n))
+  (h : is_svd A e f s)
+  (sorted : forall i j : Fin (S n), (fin_to_nat i <= fin_to_nat j)%nat -> s i ≤ s j)
+  (j : Fin (S n)) (B : matrix m (S n)) (hB : (matrix_rank B <= n - fin_to_nat j)%nat)
+  : s j * s j ≤ opnorm_sq (A - B).
+```
+
+**Already in Quince.**
+
+- `Symmetric`: `gram`, `gram_symmetric`; `Semidefinite.gram_psd`
+  (so `dₖ ≥ 0` also by `quad_form`).
+- `VectorSpace.matrix_apply_columns` and
+  `Invertible.left_inverse_invertible` for `orthonormal_expand`;
+  `DotProduct.dot_matrix_apply`, `dot_fvec_rec_l`.
+- `Algebra/MatrixTranspose.matrix_diag`,
+  `Semidefinite.matrix_apply_diag`.
+- The spectral node's `spectral_symmetric` (with its ascending `d`)
+  and `rayleigh_sup`; the dimension node's `kernel_nonzero_wide`,
+  `rank_nullity` and `matrix_rank`.
+
+**Obstacles.**
+
+- Ordering. The deflation leaves eigenvalues ascending, and there is
+  no reversal of `Fin n` in Quince or the kernel (a `Search` found only
+  transpositions), so the statements use the ascending order rather
+  than Axler's decreasing one.
+- 7.80's thin form needs the rank `r` as a size and the positive
+  singular values reindexed by `Fin r`; `svd_sum` carries the zero
+  ones instead. The thin form is a corollary if a consumer needs it.
+- `svd_truncate` uses `dec` on `lt`, whose negative branch is
+  `not@{Set}` (`pitfalls.md`, Universes): eta-expand if a rewrite
+  fails to match.
+- The square root, as in the spectral node.
+
+**Split.** (a) `LinearAlgebra/SVD`: steps 1–4, one batch once the
+spectral node has landed; (b) `LinearAlgebra/EckartYoung`: step 5, the
+far target, one batch after (a) and the dimension node.
+
+**Checked against.** Axler, 4th ed., pp. 270–273, 277, 280 and 284
+(text; pp. 273 and 284 rendered); the statements typechecked at
+`05b6a89`.
