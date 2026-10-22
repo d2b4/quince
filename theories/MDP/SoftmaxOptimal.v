@@ -46,11 +46,6 @@ Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance iscommutativemonoid_plus_finitesumring.
 
-(** An order fact, proved apart from the sections, whose terms carry
-    proofs that [linarith] cannot read as atoms. *)
-Lemma le_of_sub_nonpos (u v : R) (h : u - v ≤ 0) : u ≤ v.
-Proof. linarith. Qed.
-
 (** * 1. Rules below a function no listed action improves on *)
 
 Section Rules.
@@ -105,7 +100,7 @@ Section Optimal.
   Proof.
     rewrite <- q_lim_act.
     pose proof (adv_lim_nonpos t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x (hμ x) a i) as h.
-    exact (le_of_sub_nonpos _ _ h).
+    unfold adv_lim in h. linarith.
   Qed.
 
   Theorem lim_ge_policy (pol : ListPolicy acts) (x : X)

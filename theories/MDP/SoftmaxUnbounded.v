@@ -49,17 +49,6 @@ Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance iscommutativemonoid_plus_finitesumring.
 
-(** Order facts, proved apart from the section, whose terms carry
-    proofs that [linarith] cannot read as atoms. *)
-Lemma sub_nonneg_of_opp_le (u L : R) (h : - u ≤ - L) : 0 ≤ u - L.
-Proof. linarith. Qed.
-
-Lemma le_add_of_sub_le (u L c : R) (h : u - L ≤ c) : u ≤ c + L.
-Proof. linarith. Qed.
-
-Lemma lt_of_opp_lt (u L : R) (h : - L < - u) : u < L.
-Proof. linarith. Qed.
-
 Section Unbounded.
 
   Context `{Funext} `{ExcludedMiddle} {X : Type} `{Finite X} {A : X -> Type}
@@ -190,12 +179,12 @@ Section Unbounded.
     destruct (list_find_gt (acts x) (fun b => - th k x b) (- L)) as [hl | [b [i hb]]].
     - (** Were every score at least [L], the summed score would exceed [c0]. *)
       assert (hn : forall b, InList b (acts x) -> 0 ≤ th k x b - L).
-      { intros b i. exact (sub_nonneg_of_opp_le _ _ (hl b i)). }
+      { intros b i. pose proof (hl b i). linarith. }
       pose proof (list_sum_map_inlist_le (acts x) (fun b => th k x b - L) hn a0 i0) as hs.
       rewrite list_sum_map_minus, list_sum_map_const_R in hs.
       rewrite (score_sum_const t reward acts ne γ hγ0 hγ1 μ θ1 k x) in hs.
-      destruct (Rlt_not_le _ _ h0 (le_add_of_sub_le _ _ _ hs)).
-    - exists b. exact (i, lt_of_opp_lt _ _ hb).
+      unfold c0 in h0. destruct (Rlt_not_le _ _ h0 ltac:(linarith)).
+    - exists b. refine (i, _). linarith.
   Qed.
 
 End Unbounded.

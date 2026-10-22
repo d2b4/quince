@@ -350,3 +350,8 @@ maintain status columns.
   equalities (2026-10-20 above) extends to `eps = e + ... + e` from
   `Rhalf_sum`; with `clearbody` and `destruct` on the paths `a + a =
   eps` the variable is replaced, as `Probability/WeakConverse` does.
+- 2026-10-21: after `exfalso` the goal is `Logic.False`, which
+  `linarith` does not match ("No matching clauses for match"), met
+  fixing `S15-6` in `MDP/SoftmaxUnbounded`; leave the goal `Empty`, or
+  refute an inequality (`destruct (Rlt_not_le _ _ h ltac:(linarith))`).
+  Matching `Logic.False` in `Numbers/Linarith` would remove the trap.

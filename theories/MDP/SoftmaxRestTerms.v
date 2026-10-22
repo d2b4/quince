@@ -50,9 +50,7 @@ Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance iscommutativemonoid_plus_finitesumring.
 
-(** Order facts, proved apart from the section, whose terms carry
-    proofs that [linarith] cannot read as atoms. *)
-
+(** Facts about products, which [linarith] does not prove. *)
 Lemma term_low (pa pp A e f : R) (hpa : 0 ≤ pa) (hA : - e ≤ A) (h : pa * e ≤ pp * f)
   : - (pp * f) ≤ pa * A.
 Proof.

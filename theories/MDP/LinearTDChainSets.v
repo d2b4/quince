@@ -119,7 +119,7 @@ Section ChainSets.
     rewrite e.
     pose proof (td_K0_nonneg r γ φ θs) as k0. pose proof (td_K1_nonneg γ φ) as k1.
     pose proof (ha0 k) as a0. pose proof (vdot_self_nonneg (fun i => θ k z i - θs i)) as v0.
-    (** [linarith] needs the atoms named: it fails on terms applied to proofs. *)
+    (** Short names for the atoms, which the equations below use. *)
     set (a := alpha k) in *. set (a' := alpha (S k)) in *.
     set (Vk := V k z) in *.
     set (D := vdot (fun i => θ k z i - θs i) (td_mean d t r γ φ (θ k z))) in *.

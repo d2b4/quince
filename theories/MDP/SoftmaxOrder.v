@@ -49,18 +49,12 @@ Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance iscommutativemonoid_plus_finitesumring.
 
-(** Order facts, proved apart from the section, whose terms carry
-    proofs that [linarith] cannot read as atoms. *)
-
+(** A sign fact of products, which [linarith] does not prove. *)
 Lemma mult_nonneg_nonpos (u v : R) (hu : 0 ≤ u) (hv : v ≤ 0) : u * v ≤ 0.
 Proof.
   pose proof (Rmult_le_compat_l _ _ _ hu hv) as h.
   refine (Rle_rewrite_r _ h). ring_paths.
 Qed.
-
-Lemma lead_bound (q qa ql qal vl a : R) (h1 : q ≤ ql) (h2 : ql - vl ≤ 0)
-  (h3 : qal - (qal - vl) < qa) : q < qa.
-Proof. linarith. Qed.
 
 Section Order.
 
@@ -97,8 +91,8 @@ Section Order.
       pose proof (Rhalf_pos _ hp). linarith.
     - intros a ha.
       pose proof (fst (Rdist_lt_bounds _ _ _ (h2 k (leq_trans (leq_nat_max_r T1 T2) hk)))) as b.
-      exact (lead_bound _ _ _ _ _ 0
-               (q_le_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 k x a) ha b).
+      pose proof (q_le_lim t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 k x a).
+      unfold adv_lim in ha, b. linarith.
   Qed.
 
   (** * 2. The lead is kept (lemma C.8) *)

@@ -48,41 +48,6 @@ Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance iscommutativemonoid_plus_finitesumring.
 
-(** Order facts, proved apart from the section, whose terms carry
-    proofs that [linarith] cannot read as atoms. *)
-Lemma trail_low (tb tb' ta ta' ta0 B K q qa : R) (h1 : tb - q ≤ tb') (h2 : q ≤ qa)
-  (h3 : qa ≤ K * (ta - ta')) (h4 : B - K * (ta0 - ta) ≤ tb)
-  : B - K * (ta0 - ta') ≤ tb'.
-Proof.
-  assert (e : K * (ta0 - ta') = K * (ta0 - ta) + K * (ta - ta')) by ring_paths.
-  rewrite e. linarith.
-Qed.
-
-Lemma trail_high (tb tb' L q m B d : R) (h1 : tb - q ≤ tb') (h2 : q ≤ m) (h3 : L < tb)
-  (h4 : B ≤ L - m) (h5 : 0 ≤ d) : B - d ≤ tb'.
-Proof. linarith. Qed.
-
-Lemma neg_sub_le (q v i : R) (hq : 0 ≤ q) (hv : v ≤ i) : - (q - v) ≤ i.
-Proof. linarith. Qed.
-
-Lemma step_low (u s f : R) (h : - f ≤ s) : u - f ≤ u + s.
-Proof. linarith. Qed.
-
-Lemma lt_neg_of_lt_opp (u c : R) (h : u < - c) : c < - u.
-Proof. linarith. Qed.
-
-Lemma trail_base (r tb f K z : R) (h1 : r ≤ tb) (h2 : 0 ≤ f) : r - f - K * (z - z) ≤ tb.
-Proof. assert (e : K * (z - z) = 0) by ring_paths. rewrite e. linarith. Qed.
-
-Lemma sub_le_sub (u v w : R) (h : u ≤ v) : u - w ≤ v - w.
-Proof. linarith. Qed.
-
-Lemma sub_le_sub_l (u v w : R) (h : u ≤ v) : w - v ≤ w - u.
-Proof. linarith. Qed.
-
-Lemma trail_combine (r r' f P P' : R) (h1 : r ≤ r') (h2 : P' ≤ P) : r - f - P ≤ r' - f - P'.
-Proof. linarith. Qed.
-
 Section Trail.
 
   Context `{Funext} `{ExcludedMiddle} {X : Type} `{Finite X} {A : X -> Type}
@@ -121,19 +86,20 @@ Section Trail.
   (** A listed score falls by at most [fall_coef] times its weight. *)
   Lemma score_fall_le (k : nat) (b : A x) : th k x b - fall_coef * p k x b ≤ th (S k) x b.
   Proof.
+    clear hμ.
     destruct (visits_bounds t acts ne γ hγ0 hγ1 μ hμ0 hμ1 (th k) x) as [hd0 hd1].
     destruct (pol_q_bounds t reward hr0 hr1 acts γ hγ0 hγ1 (softmax acts ne (th k)) x b) as [hq0 _].
     destruct (pol_value_bounds t reward hr0 hr1 acts γ hγ0 hγ1 (softmax acts ne (th k)) x)
       as [_ hv1].
     pose proof (softmax_nonneg acts ne (th k) x b) as hp.
     pose proof (Rlt_le_incl _ _ (step_size_pos γ hγ0 hγ1)) as he.
-    pose proof (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ hd0
-                                   (Rmult_le_compat_l _ _ _ hp (neg_sub_le _ _ _ hq0 hv1)))
+    assert (hn : - (Q k x b - V k x) ≤ ι) by linarith.
+    pose proof (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ hd0 (Rmult_le_compat_l _ _ _ hp hn))
                   (Rmult_le_compat_r _ _ _ (Rmult_le_pos _ _ hp (Rlt_le_incl _ _ iota_pos)) hd1))
       as h1.
     pose proof (Rmult_le_compat_l _ _ _ he h1) as h2.
     change (th k x b - fall_coef * p k x b ≤ th k x b + η * g k x b).
-    apply step_low. unfold softmax_grad, fall_coef.
+    enough (- (fall_coef * p k x b) ≤ η * g k x b) by linarith. unfold softmax_grad, fall_coef.
     refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Ropp_le_contravar _ _ h2))); ring_paths.
   Qed.
 
@@ -178,7 +144,7 @@ Section Trail.
     refine (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ (Rmult_le_pos _ _ hp (Rlt_le_incl _ _ hc))
                                (visits_ge_start t acts ne γ hγ0 hγ1 μ (th k) hμ0 x)) _).
     apply (Rmult_le_compat_l _ _ _ hd0), (Rmult_le_compat_l _ _ _ hp).
-    exact (Rlt_le_incl _ _ (lt_neg_of_lt_opp _ _ (hA k hk))).
+    pose proof (hA k hk). clear hμ. linarith.
   Qed.
 
   Lemma score_fall_pays (k : nat) (hk : (T <= k)%nat)
@@ -207,20 +173,25 @@ Section Trail.
     : Rmin L (th T x b) - fall_coef - pay_coef * (th T x a - th k x a) ≤ th k x b.
   Proof.
     induction hk as [| k hk IH].
-    - exact (trail_base _ _ _ _ _ (Rmin_r _ _) fall_coef_nonneg).
+    - pose proof (Rmin_r L (th T x b)). pose proof fall_coef_nonneg.
+      assert (e : pay_coef * (th T x a - th T x a) = 0) by ring_paths. rewrite e. linarith.
     - pose proof (score_fall_le k b) as h1.
       destruct (Rle_lt_dec (th k x b) L) as [hb | hb].
       + (** At or below [L], the fall of [b] is paid by that of [a]. *)
         pose proof (weight_mono k b (Rle_trans _ _ _ hb (hL k hk))) as hw.
-        exact (trail_low _ _ _ _ _ _ _ _ _ h1 (Rmult_le_compat_l _ _ _ fall_coef_nonneg hw)
-                 (score_fall_pays k hk) IH).
+        pose proof (Rmult_le_compat_l _ _ _ fall_coef_nonneg hw) as h2.
+        pose proof (score_fall_pays k hk) as h3.
+        assert (e : pay_coef * (th T x a - th k.+1 x a)
+                    = pay_coef * (th T x a - th k x a) + pay_coef * (th k x a - th k.+1 x a))
+          by ring_paths.
+        rewrite e. linarith.
       + (** Above [L], [b] falls by at most [fall_coef] in one step. *)
         pose proof (Rmult_le_compat_l _ _ _ fall_coef_nonneg
                       (weight_le_one t reward acts ne γ hγ0 hγ1 μ θ1 x k b i)) as h2.
         assert (e : fall_coef * 1 = fall_coef) by ring_paths. rewrite e in h2.
         pose proof (shrinking_from (fun k => th k x a) T score_falls (S k) (leq_succ_r hk)) as h5.
-        exact (trail_high _ _ _ _ _ _ _ h1 h2 hb (sub_le_sub _ _ _ (Rmin_l _ _))
-                 (Rmult_le_pos _ _ pay_coef_nonneg (sub_nonneg_of_le _ _ h5))).
+        pose proof (Rmult_le_pos _ _ pay_coef_nonneg (sub_nonneg_of_le _ _ h5)) as h6.
+        pose proof (Rmin_l L (th T x b)). linarith.
   Qed.
 
   Theorem scores_bounded
@@ -228,9 +199,10 @@ Section Trail.
   Proof.
     destruct (list_lower (acts x) (th T x)) as [m0 hm0].
     exists (Rmin L m0 - fall_coef - pay_coef * (th T x a - L)). intros b k i hk.
-    refine (Rle_trans _ _ _ _ (score_trail b i k hk)). apply trail_combine.
-    - exact (Rmin_glb _ _ _ (Rmin_l _ _) (Rle_trans _ _ _ (Rmin_r _ _) (hm0 b i))).
-    - exact (Rmult_le_compat_l _ _ _ pay_coef_nonneg (sub_le_sub_l _ _ _ (hL k hk))).
+    refine (Rle_trans _ _ _ _ (score_trail b i k hk)).
+    pose proof (Rmin_glb _ _ _ (Rmin_l L m0) (Rle_trans _ _ _ (Rmin_r _ _) (hm0 b i))) as h1.
+    assert (h2 : th T x a - th k x a ≤ th T x a - L) by (pose proof (hL k hk); linarith).
+    pose proof (Rmult_le_compat_l _ _ _ pay_coef_nonneg h2). linarith.
   Qed.
 
 End Trail.

@@ -24,6 +24,12 @@ from `theories/Reals/Ring.v`; inequalities use the lemmas in
 `theories/Reals/Order.v` and `theories/Reals/Inequalities.v`. Do not
 call Stdlib's `lra`; it cannot see the axiomatic `R`.
 
+**`linarith` in a section** adds every order hypothesis of the context
+to its proof, so a lemma it proves takes each order section variable as
+an argument once the section closes, whether the statement needs it or
+not. `clear` the ones it should not take before calling the tactic, as
+`MDP/SoftmaxTrail`'s `score_fall_le` clears `hμ` (noted 2026-10-21).
+
 **Axioms** are allowed only in files named in the allow-list in
 `scripts/check_standards.py`, today `Reals/Axioms.v` (the type of
 reals, its seven operations and the one structure axiom

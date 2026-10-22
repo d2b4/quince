@@ -604,22 +604,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 Open from the review of section 15 (2026-10-21):
 
-- **S15-6.** Order helpers kept for a `linarith` limit that is gone.
-  `MDP/SoftmaxTrail`, `SoftmaxScores`, `SoftmaxUnbounded`,
-  `SoftmaxOrder`, `SoftmaxRestTerms` and `SoftmaxOptimal` open with
-  blocks of order facts (`lt_plus_pos`, `sub_le_sub`, `lt_of_opp_lt`
-  and 15 more), "proved apart from the section, whose terms carry
-  proofs that linarith cannot read as atoms". Since S2-7's fix
-  (`1116dbb`) `linarith` reads those terms in the section: the steps
-  that cite `SoftmaxScores`' `lt_plus_pos` and `SoftmaxTrail`'s
-  `lt_neg_of_lt_opp` close by `pose proof` of the hypothesis and
-  `linarith`. Fixing it removes about twenty lemmas and their stale
-  comments, which later softmax files copy as a pattern; the
-  policy-gradient rows of section 15 build on these files. Fix, one
-  batch: call `linarith` at each use, delete the helpers left unused,
-  keep the product facts `linarith` cannot prove (`mult_pos_neg'`,
-  `mult_nonneg_nonpos`), and look for the same blocks across
-  `theories/`.
 - **S15-7.** Cancelling a positive factor in `≤` is proved three times
   under three names: `Analysis/Derivatives`' `Rmult_le_reg_r` (cited in
   12 files of `Analysis/` and `Optimization/`), `MDP/BanditMonotone`'s

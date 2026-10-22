@@ -49,17 +49,7 @@ Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance iscommutativemonoid_plus_finitesumring.
 
-(** Sign facts, proved apart from the section, whose terms carry
-    proofs that [linarith] cannot read as atoms. *)
-Lemma lt_plus_pos (u q : R) (h : 0 < q) : u < u + q.
-Proof. linarith. Qed.
-
-Lemma plus_neg_lt (u q : R) (h : q < 0) : u + q < u.
-Proof. linarith. Qed.
-
-Lemma lt_half_neg (q l : R) (h : q < l / 2) (hl : l < 0) : q < 0.
-Proof. linarith. Qed.
-
+(** Sign facts of products, which [linarith] does not prove. *)
 Lemma mult_pos_neg' (u q : R) (hu : 0 < u) (hq : q < 0) : u * q < 0.
 Proof.
   pose proof (Rmult_lt_0_compat _ _ hu (Ropp_lt_0 _ hq)) as b.
@@ -148,7 +138,7 @@ Section Scores.
                                     hμ1 θ1 x a h)).
     intros [T hT]. exists T. intros k hk.
     pose proof (fst (grad_sign k) (Rlt_trans _ _ _ (Rhalf_pos _ h) (hT k hk))) as b.
-    rewrite iter_succ. exact (lt_plus_pos _ _ (Rmult_lt_0_compat _ _ eta_pos b)).
+    rewrite iter_succ. pose proof (Rmult_lt_0_compat _ _ eta_pos b). linarith.
   Qed.
 
   Theorem score_down (h : Al x a < 0)
@@ -157,8 +147,9 @@ Section Scores.
     refine (Trunc_functor (-1) _ (adv_eventually_neg t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0
                                     hμ1 θ1 x a h)).
     intros [T hT]. exists T. intros k hk.
-    pose proof (snd (grad_sign k) (lt_half_neg _ _ (hT k hk) h)) as b.
-    rewrite iter_succ. exact (plus_neg_lt _ _ (mult_pos_neg' _ _ eta_pos b)).
+    pose proof (hT k hk) as hk'.
+    pose proof (snd (grad_sign k) ltac:(linarith)) as b.
+    rewrite iter_succ. pose proof (mult_pos_neg' _ _ eta_pos b). linarith.
   Qed.
 
   (** Increasing from [T] on, so bounded below by the score at [T]. *)
