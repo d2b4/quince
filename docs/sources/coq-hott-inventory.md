@@ -23,9 +23,9 @@ Every module is in exactly one of three places:
 - **New node**: an absent row of the map, listed below in the order the
   [selection rule](../process/selecting-sources.md) takes them.
 
-Counts: 305 covered, 17 in existing nodes, 38 in 8 new nodes (since
-2026-10-22, when nodes 1 to 11, (c) to (c3) of node 12, and nodes 13
-to 23 landed; `WildCat/SetoidRewrite`, blocked, is counted in node 12).
+Counts: 311 covered, 17 in existing nodes, 32 in 8 new nodes (since
+2026-10-22, when nodes 1 to 11, (c) to (c3) of node 12, nodes 13
+to 23 and (a) of node 24 landed; `WildCat/SetoidRewrite`, blocked, is counted in node 12).
 Modules are named by their path under Coq-HoTT's `theories/`.
 
 ## How WildCat relates to section 7
@@ -330,6 +330,12 @@ products) are not restated for wild categories with set homs.
   `Categories/CategoryOfGroupoids`,
   `Categories/FundamentalPreGroupoidCategory`,
   `Categories/HomotopyPreCategory`.
+- `Categories/Pseudofunctor`, `PseudofunctorCat` (node 24 (a),
+  2026-10-22): `Categories/Pseudofunctor`,
+  `Categories/Pseudofunctor/Core`, `Categories/Pseudofunctor/FromFunctor`,
+  `Categories/Pseudofunctor/Identity`,
+  `Categories/Pseudofunctor/RewriteLaws`,
+  `Categories/InitialTerminalCategory/Pseudofunctors`.
 - `Categories/Structure` (node 23, 2026-10-22): `Categories/Structure`,
   `Categories/Structure/Core`, `Categories/Structure/IdentityPrinciple`,
   `Categories/Structure/Notations`, `Categories/Structure/Utf8`.
@@ -464,20 +470,19 @@ named, with the same text.
     under "Covered".
 23. Landed 2026-10-22: section 7's structure identity principle, now
     under "Covered".
-24. Section 7, pseudofunctors and the Grothendieck construction:
-    `Categories/Pseudofunctor`, `Categories/Pseudofunctor/Core`,
-    `Categories/Pseudofunctor/FromFunctor`,
-    `Categories/Pseudofunctor/Identity`,
-    `Categories/Pseudofunctor/RewriteLaws`,
+24. Section 7, pseudofunctors and the Grothendieck construction, split
+    on 2026-10-22 into (a) pseudofunctors, landed 2026-10-22 in
+    `Categories/Pseudofunctor` and `PseudofunctorCat` and now under
+    "Covered" (without `RewriteLaws`' `_inverse_for_rewrite` forms);
+    (b) pseudonatural transformations and lax comma precategories:
     `Categories/PseudonaturalTransformation`,
-    `Categories/PseudonaturalTransformation/Core`,
-    `Categories/InitialTerminalCategory/Pseudofunctors`,
-    `Categories/Grothendieck/ToCat`,
-    `Categories/Grothendieck/PseudofunctorToCat`, `Categories/LaxComma`,
+    `Categories/PseudonaturalTransformation/Core`, `Categories/LaxComma`,
     `Categories/LaxComma/Core`, `Categories/LaxComma/CoreLaws`,
     `Categories/LaxComma/CoreParts`, `Categories/LaxComma/Notations`,
-    `Categories/LaxComma/Utf8`, `Categories/DependentProduct` (from node
-    19).
+    `Categories/LaxComma/Utf8`; and (c) the Grothendieck construction:
+    `Categories/Grothendieck/ToCat`,
+    `Categories/Grothendieck/PseudofunctorToCat`,
+    `Categories/DependentProduct` (from node 19).
 25. Section 7, profunctors: `Categories/Profunctor`,
     `Categories/Profunctor/Core`, `Categories/Profunctor/Identity`,
     `Categories/Profunctor/Notations`,
