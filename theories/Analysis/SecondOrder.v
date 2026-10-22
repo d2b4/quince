@@ -26,18 +26,18 @@
     Dependencies: Taylor2, SecondPartials, LineDerivative,
     ContinuousPartials, Gradient, DirectionalDerivative,
     FrechetDerivative, Rolle, Derivatives; Reals Axioms, Ring, Order,
-    Inequalities, Abs, Dist, MinMax; Combinatorics ListSum, FiniteSumRing; Algebra Module, FreeModule,
-    Matrix, MatrixRing; LinearAlgebra DotProduct, EuclideanNorm, Symmetric,
-    Semidefinite; Numbers Linarith; Hierarchy Operations, Notations,
-    Orders, Monoid, Ring, Field, OrderedRing, OrderedField,
+    Inequalities, Abs, Dist, MinMax; Combinatorics ListSum,
+    FiniteSumRing; Algebra Module, FreeModule, Matrix, MatrixRing;
+    LinearAlgebra DotProduct, EuclideanNorm, Symmetric, Semidefinite;
+    Numbers Linarith; Hierarchy Operations, Notations, Orders,
     OrderedSquares; HoTT Basics, Types, Truncations, ExcludedMiddle,
     Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
-  OrderedField OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations Orders
+ OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist MinMax.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.

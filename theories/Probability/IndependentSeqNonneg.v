@@ -28,14 +28,14 @@
     ExtendedSup, ExtendedReal, Borel, MeasurableMap, SigmaAlgebra;
     Analysis Sequences, LimitAlgebra, InfiniteProduct; Reals Axioms,
     Ring, Order, Inequalities, Abs; Hierarchy Operations, Notations,
-    Orders, OrderedRing, HPropLattice, Subsets, RangeSum; HoTT Basics,
+    Orders, HPropLattice, Subsets, RangeSum; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPropLattice Subsets
-  RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
+ RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
 From Quince.Analysis Require Import Sequences LimitAlgebra InfiniteProduct.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSup

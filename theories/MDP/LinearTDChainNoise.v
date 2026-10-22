@@ -35,14 +35,14 @@
     MeasurableReal, Measure, Borel, MeasurableMap, SigmaAlgebra;
     Combinatorics FiniteSum, FiniteSumRing; Numbers Linarith; Reals
     Axioms, Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy
-    Operations, Notations, Orders, Ring, OrderedRing, HPropLattice,
+    Operations, Notations, Orders, HPropLattice,
     Subsets; HoTT Basics, Types, ExcludedMiddle, Spaces.Nat,
     Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core Spaces.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteSum FiniteSumRing.

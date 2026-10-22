@@ -22,7 +22,7 @@
     Metric, MetricLimit, Compact, CompleteMetric; Analysis Sequences;
     Numbers Linarith; Reals Axioms, Ring, Order, Inequalities,
     Archimedean; Hierarchy Operations,
-    Notations, Orders, Monoid, Ring, Field, OrderedRing, OrderedField,
+    Notations, Orders,
     HPropLattice, Subsets; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Projective, Spaces.Nat.
 
@@ -30,8 +30,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
-  OrderedField HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders
+ HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.

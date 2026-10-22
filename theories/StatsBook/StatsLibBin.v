@@ -10,7 +10,7 @@
     kernel's [nat_choose] cast to the reals rather than a quotient of
     factorials, so absorption follows from Pascal's rule by induction.
     Layer: StatsBook.
-    Dependencies: Hierarchy/Ring, Field, RangeSum, Power;
+    Dependencies: Hierarchy/Ring, RangeSum, Power;
     Combinatorics/Binomial;
     Reals/Axioms, Ring, Order, Inequalities, Sum, Pow;
     StatsBook/StatsLibPMF.
@@ -19,8 +19,8 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Nat.Binomial.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field OrderedRing RangeSum
-  Power.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring RangeSum
+ Power.
 From Quince.Combinatorics Require Import Binomial.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Sum Pow.
 From Quince.StatsBook Require Import StatsLibPMF.

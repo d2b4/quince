@@ -7,13 +7,13 @@
     https://statproofbook.github.io/P/anova1-fols.
     Layer: StatsBook.
     Dependencies: Combinatorics/ListSum, ListSumMap, ListConcat; Reals/Axioms,
-    Ring, Order; StatsBook/StatsLibList, Anova1Ols.
+    Order; StatsBook/StatsLibList, Anova1Ols.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Combinatorics Require Import ListSum ListSumMap ListConcat.
 From Quince.Reals Require Import Axioms Ring Order.
 From Quince.StatsBook Require Import StatsLibList Anova1Ols.

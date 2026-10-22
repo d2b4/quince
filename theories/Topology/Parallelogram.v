@@ -22,14 +22,14 @@
     Dependencies: Analysis Sequences; LinearAlgebra InnerProduct; Algebra Module,
     Convex;
     Numbers Linarith; Reals Axioms, Ring, Order, Inequalities;
-    Hierarchy Operations, Notations, Orders, Monoid, Ring, Field,
-    OrderedRing, OrderedField, OrderedSquares; HoTT Basics, Types.
+    Hierarchy Operations, Notations, Orders,
+    OrderedSquares; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
-  OrderedField OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations Orders
+ OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Sequences.

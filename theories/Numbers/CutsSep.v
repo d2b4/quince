@@ -16,17 +16,17 @@
     3. Common points
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsRing, RationalsField,
+    Dependencies: Rationals,
     RationalsOrder, RationalsOrderedField, RationalsTactic,
     RationalsMinMax, QIntervals, Cuts, CutsBox, Hierarchy Operations,
-    Notations, OrderedRing; HoTT Basics, Types, Truncations.
+    Notations; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing.
-From Quince.Numbers Require Import Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsTactic RationalsMinMax QIntervals Cuts CutsBox.
+From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Numbers Require Import Rationals RationalsOrder
+ RationalsOrderedField RationalsTactic RationalsMinMax QIntervals Cuts CutsBox.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Equality by separation *)

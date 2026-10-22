@@ -23,15 +23,15 @@
     3. Monotonicity
 
     Layer: Analysis.
-    Dependencies: Rpower, Exp, Ln; Numbers Linarith; Reals Axioms,
-    Ring, Order, Inequalities; Hierarchy Operations, Notations, Orders,
-    OrderedRing; HoTT Basics, Types.
+    Dependencies: Rpower, Exp, Ln; Numbers Linarith; Reals Axioms, Ring,
+    Order, Inequalities; Hierarchy Operations, Notations, Orders; HoTT
+    Basics, Types.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Rpower.

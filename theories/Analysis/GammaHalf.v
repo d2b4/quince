@@ -20,18 +20,18 @@
     3. The two halves and [Γ (1 / 2)]
 
     Layer: Analysis.
-    Dependencies: Exp, Ln, Rpower, Sqrt, Continuity, Derivatives, Integral,
-    IntegralLinear, IntegralContinuous, Primitive, IntegrationRules,
-    Improper, ImproperLeft, ImproperExp, ImproperPower, ImproperShift,
-    Pi, GaussianDerivative,
-    Gaussian, GammaReal; Numbers Linarith; Reals Axioms, Ring, Order,
-    Inequalities, Dist, MinMax; Hierarchy Operations, Notations, Orders,
-    OrderedRing, Field; HoTT Basics, Types, Truncations, ExcludedMiddle.
+    Dependencies: Exp, Ln, Rpower, Sqrt, Continuity, Derivatives,
+    Integral, IntegralLinear, IntegralContinuous, Primitive,
+    IntegrationRules, Improper, ImproperLeft, ImproperExp,
+    ImproperPower, ImproperShift, Pi, GaussianDerivative, Gaussian,
+    GammaReal; Numbers Linarith; Reals Axioms, Ring, Order,
+    Inequalities, Dist, MinMax; Hierarchy Operations, Notations, Orders;
+    HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing Field.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Dist MinMax.
 From Quince.Analysis Require Import Exp Ln Rpower Sqrt Continuity Derivatives Integral
   IntegralLinear IntegralContinuous Primitive IntegrationRules Improper ImproperLeft ImproperExp

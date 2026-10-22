@@ -15,22 +15,21 @@
     Layer: Probability.
     Dependencies: IndependentNonneg, IndependentSimple, MarkovIntegral,
     LebesgueExpectation, Independence, RandomVariable,
-    ProbabilityMeasure; Measure ExtendedToReal,
-    DominatedConvergence, IndicatorReal, IntegralLinear, Integrable,
-    IntegralScaling, IntegralAdditive, Integral, SimpleStandard,
-    SimpleIntegral, SimpleFunction, SimpleApproximation, MeasurableExtended,
+    ProbabilityMeasure; Measure ExtendedToReal, DominatedConvergence,
+    IndicatorReal, IntegralLinear, Integrable, IntegralScaling,
+    IntegralAdditive, Integral, SimpleStandard, SimpleIntegral,
+    SimpleFunction, SimpleApproximation, MeasurableExtended,
     MeasurableReal, ExtendedLimits, LebesgueHalfLine, Measure,
     ExtendedSeries, ExtendedSup, ExtendedReal, Borel, MeasurableMap,
-    SigmaAlgebra;
-    Analysis Sequences, LimitAlgebra; Numbers Linarith; Reals Axioms, Ring, Order,
-    Inequalities, Abs, MinMax, Parts; Hierarchy Operations, Notations, Orders,
-    OrderedRing, HPropLattice, Subsets; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.List.Core.
+    SigmaAlgebra; Analysis Sequences, LimitAlgebra; Numbers Linarith;
+    Reals Axioms, Ring, Order, Inequalities, Abs, MinMax, Parts;
+    Hierarchy Operations, Notations, Orders, HPropLattice, Subsets; HoTT
+    Basics, Types, Truncations, ExcludedMiddle, Spaces.List.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax Parts.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra.

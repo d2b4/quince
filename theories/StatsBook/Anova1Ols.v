@@ -6,14 +6,14 @@
     Source: StatProofBook P369 (anova1-ols), "Ordinary least squares for one-way analysis of variance", Joram Soch, 2022-11-06,
     https://statproofbook.github.io/P/anova1-ols.
     Layer: StatsBook.
-    Dependencies: Combinatorics/ListSum; Reals/Axioms, Ring, Order,
+    Dependencies: Combinatorics/ListSum; Reals/Axioms, Order,
     Inequalities; StatsBook/StatsLibList, MeanMinimizesSse.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.StatsBook Require Import StatsLibList MeanMinimizesSse.

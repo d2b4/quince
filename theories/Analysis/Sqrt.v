@@ -14,13 +14,13 @@
 
     Layer: Analysis.
     Dependencies: Exp, Ln, Reals Axioms, Ring, Order, Inequalities,
-    Abs, AbsTriangle; Numbers Linarith; Hierarchy OrderedRing,
+    Abs, AbsTriangle; Numbers Linarith; Hierarchy
     Hierarchy Operations and Notations, HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln.

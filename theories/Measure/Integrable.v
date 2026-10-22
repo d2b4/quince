@@ -23,12 +23,12 @@
     LebesgueHalfLine, Borel, Measure, SigmaAlgebra, MeasurableMap,
     ExtendedReal, ExtendedSeries; Numbers Linarith; Reals Axioms, Ring,
     Order, Inequalities, Abs, AbsTriangle, MinMax; Hierarchy Operations,
-    Notations, Orders, OrderedRing; HoTT Basics, Types, ExcludedMiddle.
+    Notations, Orders; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries

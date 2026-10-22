@@ -29,20 +29,19 @@
     Layer: Topology.
     Dependencies: Space, Filter, FilterConstructions, FilterLimit,
     Metric, MetricLimit, Compact, CompleteMetric, ClosedLimit,
-    InnerNorm, Hilbert, Parallelogram, NearestPoint; LinearAlgebra InnerProduct; Analysis
-    Sequences, IntervalCover; Algebra Module, Convex; Numbers Linarith; Reals
-    Axioms, Ring, Order, Inequalities, Archimedean, Completeness;
-    Hierarchy Operations, Notations, Orders, Monoid, Ring, Field,
-    OrderedRing, OrderedField, OrderedSquares, HPropLattice, Subsets;
-    HoTT Basics, Types, Truncations, ExcludedMiddle, Projective,
-    Spaces.Nat.
+    InnerNorm, Hilbert, Parallelogram, NearestPoint; LinearAlgebra
+    InnerProduct; Analysis Sequences, IntervalCover; Algebra Module,
+    Convex; Numbers Linarith; Reals Axioms, Ring, Order, Inequalities,
+    Archimedean, Completeness; Hierarchy Operations, Notations, Orders,
+    OrderedSquares, HPropLattice, Subsets; HoTT Basics, Types,
+    Truncations, ExcludedMiddle, Projective, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
-  OrderedField OrderedSquares HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders
+ OrderedSquares HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean Completeness.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Sequences IntervalCover.

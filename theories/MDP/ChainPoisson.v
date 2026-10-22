@@ -25,16 +25,16 @@
     Layer: MDP.
     Dependencies: ChainPoissonBounds, ChainMixing, StationaryNorm, Pmf,
     PmfExpectation, PmfSeries; Analysis Sequences, LimitAlgebra,
-    LimitOrder, PowLimit, CauchyComplete, Series, AbsoluteSeries; Numbers Linarith; Reals
-    Axioms, Ring, Order, Inequalities, Abs, AbsTriangle, Pow; Hierarchy
-    Operations, Notations, Orders, Ring, OrderedRing, OrderedField,
-    RangeSum; HoTT Basics, Spaces.Nat.
+    LimitOrder, PowLimit, CauchyComplete, Series, AbsoluteSeries;
+    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs,
+    AbsTriangle, Pow; Hierarchy Operations, Notations, Orders,
+    OrderedRing, RangeSum; HoTT Basics, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField
-  RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing
+ RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder PowLimit CauchyComplete

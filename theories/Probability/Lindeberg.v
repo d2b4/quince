@@ -25,13 +25,13 @@
     ProbabilityMeasure, Density, NormalDensity; Measure MeasurableMap,
     Borel, Integrable, SigmaAlgebra; Analysis Derivatives, Sequences; Reals
     Axioms, Ring, Order, Inequalities, Abs, Dist; Numbers Linarith;
-    Hierarchy Operations, Notations, Orders, OrderedRing, RangeSum; HoTT
+    Hierarchy Operations, Notations, Orders, RangeSum; HoTT
     Basics, Types, Truncations, ExcludedMiddle, Projective.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Integrable.
 From Quince.Analysis Require Import Derivatives Sequences.

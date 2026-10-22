@@ -25,25 +25,24 @@
     3. Examples
 
     Layer: MDP.
-    Dependencies: QLearnIterates, QValues, PmfSelect, PmfExpectation, Pmf,
-    DvoretzkyL2; Probability CondExpIndependent, FiniteSpace, Filtration,
-    LebesgueExpectation, ProbabilityMeasure; Measure MeasurableSelect,
-    CondExpPos, CondExpPosExists, CondExpL2, L2Sub, L2Hilbert, LpSpace,
-    LpIntegrable, IndicatorReal, AlmostEverywhere, MeasurableReal,
-    Measure, ExtendedSeries, ExtendedReal, Borel, MeasurableMap, SigmaAlgebra;
-    Combinatorics ListSum, FiniteSum; Analysis FiniteArgmax; Numbers
-    Linarith; Reals Axioms, Ring, Order, Inequalities, Abs; Hierarchy
-    Operations, Notations, Orders, OrderedRing, HPropLattice, Subsets;
-    HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Projective, Quotient, Spaces.Nat,
-    Spaces.Finite.
+    Dependencies: QLearnIterates, QValues, PmfSelect, PmfExpectation,
+    Pmf, DvoretzkyL2; Probability CondExpIndependent, FiniteSpace,
+    Filtration, LebesgueExpectation, ProbabilityMeasure; Measure
+    MeasurableSelect, CondExpPos, CondExpPosExists, CondExpL2, L2Sub,
+    L2Hilbert, LpSpace, LpIntegrable, IndicatorReal, AlmostEverywhere,
+    MeasurableReal, Measure, ExtendedSeries, ExtendedReal, Borel,
+    MeasurableMap, SigmaAlgebra; Combinatorics ListSum, FiniteSum;
+    Analysis FiniteArgmax; Numbers Linarith; Reals Axioms, Ring, Order,
+    Inequalities, Abs; Hierarchy Operations, Notations, Orders,
+    HPropLattice, Subsets; HoTT Basics, Types, Truncations,
+    ExcludedMiddle, Projective, Quotient, Spaces.Nat, Spaces.Finite.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Colimits.Quotient
   Spaces.Nat.Core Spaces.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSum.

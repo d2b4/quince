@@ -30,15 +30,15 @@
     Dependencies: StochasticPolicy, BellmanResidual,
     PerformanceDifference, BellmanOptimal, BellmanPolicy, Mdp, Pmf,
     PmfExpectation; Analysis FunctionLimits, Derivatives,
-    LimitFiniteSum; Combinatorics ListSum, ListSumMap, FiniteSum, FiniteSumRing;
-    Reals Axioms, Ring, Order, Inequalities, Abs, Dist; Hierarchy
-    Operations, Notations, Orders, Ring, OrderedRing, OrderedField; HoTT Basics, Types, Spaces.List,
-    Spaces.Finite.
+    LimitFiniteSum; Combinatorics ListSum, ListSumMap, FiniteSum,
+    FiniteSumRing; Reals Axioms, Ring, Order, Inequalities, Abs, Dist;
+    Hierarchy Operations, Notations, Orders; HoTT Basics, Types,
+    Spaces.List, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.List.Core Spaces.Finite.Fin Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Combinatorics Require Import ListSum ListSumMap FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
 From Quince.Analysis Require Import FunctionLimits Derivatives LimitFiniteSum.

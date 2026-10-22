@@ -11,14 +11,14 @@
     Dependencies: MeasurableReal, SigmaAlgebra, Borel, MeasurableMap;
     Analysis Sequences; Numbers Linarith; Reals Axioms, Ring, Order,
     Inequalities, Archimedean, Dist; Hierarchy Operations, Notations,
-    Orders, OrderedRing, HPropLattice, CompleteLattice, Subsets; HoTT
+    Orders, HPropLattice, CompleteLattice, Subsets; HoTT
     Basics, Types, Truncations, Spaces.Nat.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing
-  HPropLattice CompleteLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders
+ HPropLattice CompleteLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean Dist.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.

@@ -39,11 +39,6 @@ entry when the tool is fixed so that the trap is gone.
   `(ltac:(linarith) : 0 < 1 - v)` (2026-10-21).
 - Failures say "Unable to unify true with false" or "No matching
   clauses for match", never "no certificate".
-- Its instances need imports: over `R`, `Hierarchy/OrderedRing`; over
-  `Q`, `RationalsRing` and `RationalsField` beside
-  `RationalsOrderedField`, or it fails with "No matching clauses for
-  match" or unresolved `Plus` ... `IsOrderedField` instances
-  (2026-10-20, 2026-10-21; the backlog's instances item removes this).
 
 ## ring_paths and field_paths
 
@@ -133,11 +128,12 @@ entry when the tool is fixed so that the trap is gone.
   found only when those files are imported, not merely required; a
   file citing `Hierarchy/Group` at `R` or `Int` imports `Monoid` (and
   `Ring` at `R`) beside it (2026-10-21).
-- `IsCommutativeRing R` is found only when the file imports Hierarchy
-  `Field`, `OrderedRing` and `OrderedField` (`Reals/Axioms` names it
-  `R_cring` but declares no instance); without them a statement over
-  `Algebra/` ring structures at `R` fails with unresolved `Plus R`
-  (2026-10-21; the backlog's instances item removes this).
+- Coq-HoTT sets `Loose Hint Behavior "Strict"`: an instance, a
+  `Global Instance` or a `::` field alike, is used only in a file that
+  imports (not merely requires) the file declaring it. `Reals/Axioms`
+  and `Numbers/RationalsOrderedField` export the ring, field and order
+  instances of `R` and `Q` for this reason; another carrier's instances
+  need their files imported (2026-10-21).
 - A class field used with its structure left to search, as
   `measure_nonneg _ mU` with nothing fixing the measure, takes the first
   instance search finds: a section's own hypothesis, else whatever

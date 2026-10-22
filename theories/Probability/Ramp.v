@@ -24,15 +24,15 @@
     Dependencies: Measure IndicatorReal, Borel; Analysis
     FunctionLimits, Continuity; Reals Axioms, Ring, Order, Inequalities,
     MinMax, Abs, Dist; Numbers Linarith; Hierarchy Operations,
-    Notations, Orders, Ring, OrderedRing, OrderedField, HPropLattice;
+    Notations, Orders, HPropLattice;
     HoTT Basics, Types, Truncations, Universes.TruncType,
     ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField
-  HPropLattice.
+From Quince.Hierarchy Require Import Operations Notations Orders
+ HPropLattice.
 From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import FunctionLimits Continuity.

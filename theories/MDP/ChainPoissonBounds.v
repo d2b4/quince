@@ -26,14 +26,14 @@
     Analysis Sequences, LimitAlgebra, PowLimit, CauchyComplete,
     GeometricSeries, AbsoluteSeries; Numbers Linarith; Reals Axioms,
     Ring, Order, Inequalities, Abs, Dist, Pow, Sum; Hierarchy Operations,
-    Notations, Orders, Ring, OrderedRing, OrderedField, RangeSum; HoTT
+    Notations, Orders, OrderedRing, OrderedField, RangeSum; HoTT
     Basics, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField
-  RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing OrderedField
+ RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist Pow Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra PowLimit CauchyComplete GeometricSeries

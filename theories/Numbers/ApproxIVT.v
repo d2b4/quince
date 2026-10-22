@@ -21,12 +21,12 @@
     3. The approximate intermediate value theorem
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsRing, RationalsField,
+    Dependencies: Rationals,
     RationalsOrder, RationalsOrderedField, RationalsTactic,
     RationalsArchimedean, RationalsMinMax, RationalsConstructive,
     OfQConstructive, ConstructiveReals, ApproxIVTSteps; Hierarchy
     Operations, Notations, Orders, Apartness, Monoid, Ring, ApartRing,
-    Field, PseudoOrder, PseudoOrderedRing, LatticeOfOrder,
+    PseudoOrder, PseudoOrderedRing, LatticeOfOrder,
     ConstructiveOrderedField, OrderedRing, OrderedField; HoTT Basics,
     Types, Truncations.
 
@@ -34,11 +34,11 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Ring ApartRing
-  Field PseudoOrder PseudoOrderedRing LatticeOfOrder ConstructiveOrderedField OrderedRing
-  OrderedField.
-From Quince.Numbers Require Import Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsTactic RationalsArchimedean RationalsMinMax
-  RationalsConstructive OfQConstructive ConstructiveReals ApproxIVTSteps.
+ PseudoOrder PseudoOrderedRing LatticeOfOrder ConstructiveOrderedField OrderedRing
+ OrderedField.
+From Quince.Numbers Require Import Rationals RationalsOrder
+ RationalsOrderedField RationalsTactic RationalsArchimedean RationalsMinMax
+ RationalsConstructive OfQConstructive ConstructiveReals ApproxIVTSteps.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Intervals and uniform continuity *)

@@ -27,14 +27,14 @@
     Dependencies: Sequences, LimitAlgebra, LimitOrder, Series,
     ProductDivergent; Numbers Linarith; Reals Axioms, Ring, Order,
     Inequalities, Abs, Dist, MinMax, Archimedean; Hierarchy Operations,
-    Notations, Ring, RangeSum, OrderedRing; HoTT Basics, Types,
+    Notations, Ring, RangeSum; HoTT Basics, Types,
     Truncations, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Ring RangeSum OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Ring RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist MinMax Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Series ProductDivergent.

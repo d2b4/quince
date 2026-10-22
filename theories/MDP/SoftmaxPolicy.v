@@ -26,15 +26,15 @@
     Layer: MDP.
     Dependencies: PolicyGradient, StochasticPolicy, BellmanResidual,
     BellmanOptimal, Pmf; Analysis Exp, Ln, ExpDerivative, LnDerivative,
-    Derivatives, ChainRule, LimitFiniteSum; Combinatorics ListSum, ListSumMap;
-    Reals Axioms, Ring, Order, Inequalities; Numbers Linarith; Hierarchy
-    Operations, Notations, Orders, Ring, OrderedRing, OrderedField; HoTT
-    Basics, Types, Spaces.List, Spaces.Finite.
+    Derivatives, ChainRule, LimitFiniteSum; Combinatorics ListSum,
+    ListSumMap; Reals Axioms, Ring, Order, Inequalities; Numbers
+    Linarith; Hierarchy Operations, Notations, Orders; HoTT Basics,
+    Types, Spaces.List, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.List.Core Spaces.Finite.Fin Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.

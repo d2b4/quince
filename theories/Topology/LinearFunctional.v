@@ -25,18 +25,18 @@
 
     Layer: Topology.
     Dependencies: Space, FilterLimit, Metric, MetricLimit, RealMetric,
-    Compact, InnerNorm, Parallelogram; LinearAlgebra InnerProduct; Algebra Subgroup,
-    KernelImage, Module, ModuleHom, Submodule;
-    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs,
-    AbsTriangle, Dist; Hierarchy Operations, Notations, Orders, Monoid,
-    Ring, Field, OrderedRing, OrderedField, OrderedSquares,
-    HPropLattice, Subsets; HoTT Basics, Types, Truncations.
+    Compact, InnerNorm, Parallelogram; LinearAlgebra InnerProduct;
+    Algebra Subgroup, KernelImage, Module, ModuleHom, Submodule; Numbers
+    Linarith; Reals Axioms, Ring, Order, Inequalities, Abs, AbsTriangle,
+    Dist; Hierarchy Operations, Notations, Orders, Monoid, OrderedRing,
+    OrderedSquares, HPropLattice, Subsets; HoTT Basics, Types,
+    Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Group Ring Field OrderedRing
-  OrderedField OrderedSquares HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Group OrderedRing
+ OrderedSquares HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist.
 From Quince.Algebra Require Import Subgroup KernelImage Module ModuleHom Submodule.
 From Quince.Numbers Require Import Linarith.

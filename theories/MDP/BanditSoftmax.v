@@ -25,15 +25,15 @@
 
     Layer: MDP.
     Dependencies: SoftmaxPolicy, StochasticPolicy, SoftmaxPartial;
-    Analysis Derivatives, LimitFiniteSum, Exp; Combinatorics ListSum, ListSumMap;
-    Reals Axioms, Ring, Order, Inequalities; Numbers Linarith; Hierarchy
-    Operations, Notations, Orders, Ring, OrderedRing, OrderedField; HoTT
-    Basics, Types, Spaces.List.
+    Analysis Derivatives, LimitFiniteSum, Exp; Combinatorics ListSum,
+    ListSumMap; Reals Axioms, Ring, Order, Inequalities; Numbers
+    Linarith; Hierarchy Operations, Notations, Orders; HoTT Basics,
+    Types, Spaces.List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.

@@ -35,7 +35,7 @@
     Measure, Borel, MeasurableMap, SigmaAlgebra; Analysis
     AbsoluteSeries, ProductDivergent, Series, Sequences; Numbers
     Linarith; Reals Axioms, Ring, Order, Inequalities, Abs, AbsTriangle,
-    MinMax, Sum; Hierarchy Operations, Notations, Orders, OrderedRing,
+    MinMax, Sum; Hierarchy Operations, Notations, Orders,
     HPropLattice, RangeSum; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Projective, Quotient.
 
@@ -43,7 +43,7 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPropLattice RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle MinMax Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series AbsoluteSeries ProductDivergent.

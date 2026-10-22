@@ -23,8 +23,7 @@
     SoftmaxLimits, SoftmaxRate, SoftmaxPolicy, StochasticPolicy, Mdp,
     Pmf; Analysis MonotoneConvergence; Combinatorics FiniteSum,
     FiniteSumRing; Reals Axioms, Ring, Order, Inequalities; Numbers
-    Linarith; Hierarchy Operations, Notations, Orders, Ring,
-    OrderedRing, OrderedField; HoTT Basics,
+    Linarith; Hierarchy Operations, Notations, Orders; HoTT Basics,
     Types, Truncations, Spaces.List, Spaces.Nat, Spaces.Finite,
     ExcludedMiddle.
 
@@ -32,7 +31,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Spaces.Nat.Core
   Spaces.Finite.Fin Spaces.Finite.Finite ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Combinatorics Require Import FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.

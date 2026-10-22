@@ -27,7 +27,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Dist Pow Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Continuity MonotoneConvergence LimitAlgebra

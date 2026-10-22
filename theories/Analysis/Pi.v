@@ -21,13 +21,13 @@
     Dependencies: LipschitzIntegrable, Integral, IntegralLinear,
     FunctionLimits, Continuity; Reals Axioms, Ring, Order, Inequalities,
     Archimedean, Abs, AbsTriangle, Dist; Hierarchy Operations,
-    Notations, OrderedRing, OrderedSquares; Numbers Linarith; HoTT
+    Notations, OrderedSquares; Numbers Linarith; HoTT
     Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean Abs AbsTriangle Dist.
 From Quince.Analysis Require Import FunctionLimits Continuity Integral IntegralLinear
   LipschitzIntegrable.

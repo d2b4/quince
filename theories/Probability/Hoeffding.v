@@ -26,14 +26,14 @@
     ProbabilityMeasure; Measure MeasurableReal, Integrable,
     MeasurableMap, Borel, SigmaAlgebra; Analysis Exp, InfiniteProduct;
     Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs, Sum;
-    Hierarchy Operations, Notations, Ring, OrderedRing, HPropLattice, Subsets,
+    Hierarchy Operations, Notations, HPropLattice, Subsets,
     RangeSum; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Ring OrderedRing HPropLattice Subsets
-  RangeSum.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets
+ RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp InfiniteProduct.

@@ -27,16 +27,16 @@
     StochasticPolicy, Mdp, Pmf; Analysis Sequences,
     MonotoneConvergence, Exp; Combinatorics ListSum, FiniteSum,
     FiniteSumRing; Reals Axioms, Ring, Order, Inequalities, MinMax;
-    Numbers Linarith; Hierarchy Operations, Notations, Orders, Ring,
-    OrderedRing, OrderedField, OrderedSquares; HoTT Basics, Types, Truncations,
+    Numbers Linarith; Hierarchy Operations, Notations, Orders,
+    OrderedSquares; HoTT Basics, Types, Truncations,
     Spaces.List, Spaces.Nat, Spaces.Finite, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Spaces.Nat.Core
   Spaces.Finite.Fin Spaces.Finite.Finite ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField
-  OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations Orders
+ OrderedSquares.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.

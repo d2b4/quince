@@ -37,13 +37,13 @@
     Dependencies: Analysis GradientProduct, Gradient, FrechetDerivative,
     Derivatives, Exp, ExpDerivative; LinearAlgebra DotProduct; Algebra
     Module, FreeModule; Reals Axioms, Ring; Hierarchy Operations,
-    Notations, Monoid, Ring, Field, OrderedRing, OrderedField; HoTT
+    Notations; HoTT
     Basics, Types, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field OrderedRing OrderedField.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.

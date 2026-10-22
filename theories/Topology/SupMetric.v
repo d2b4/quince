@@ -30,8 +30,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Spaces.Finite.Fin
   Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField
-  HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders
+ HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import FiniteMax.

@@ -22,18 +22,18 @@
     Layer: Measure.
     Dependencies: CondExpL2, L2Sub, L2Hilbert, L2Inner, LpSpace,
     LpIntegrable, Integrable, AlmostEverywhere, MeasurableReal, Measure,
-    Borel, MeasurableMap, SigmaAlgebra, ExtendedReal; LinearAlgebra InnerProduct;
-    Numbers Linarith; Reals Axioms, Ring, Order,
+    Borel, MeasurableMap, SigmaAlgebra, ExtendedReal; LinearAlgebra
+    InnerProduct; Numbers Linarith; Reals Axioms, Ring, Order,
     Inequalities, Abs, AbsTriangle; Algebra Module; Hierarchy
-    Operations, Notations, Orders, OrderedRing; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Projective, Colimits.Quotient.
+    Operations, Notations, Orders; HoTT Basics, Types, Truncations,
+    ExcludedMiddle, Projective, Colimits.Quotient.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
   Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module.

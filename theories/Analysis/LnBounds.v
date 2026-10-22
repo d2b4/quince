@@ -18,14 +18,14 @@
     Dependencies: Reals Axioms, Ring, Order, Inequalities; Analysis
     Exp, Ln, Continuity, Derivatives, ChainRule, LnDerivative,
     Reciprocal, ExtremeValue, MeanValue; Numbers Linarith; Hierarchy
-    Operations, Notations, Orders, OrderedRing, Field; HoTT Basics,
+    Operations, Notations, Orders, Field; HoTT Basics,
     Types, Truncations, ExcludedMiddle; Stdlib Setoid, Morphisms, Ring,
     Field.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing Field.
+From Quince.Hierarchy Require Import Operations Notations Orders Field.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Analysis Require Import Exp Ln Continuity Derivatives ChainRule LnDerivative
   Reciprocal ExtremeValue MeanValue.

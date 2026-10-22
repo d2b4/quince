@@ -9,13 +9,13 @@
     Layer: Analysis.
     Dependencies: Analysis Sequences, LimitAlgebra, LimitOrder, Series,
     AbsoluteSeries; Numbers Linarith; Reals Axioms, Ring, Order,
-    Inequalities, Abs, Sum; Hierarchy Operations, Notations, Orders,
-    OrderedRing; HoTT Basics, Types, Spaces.Nat.Core.
+    Inequalities, Abs, Sum; Hierarchy Operations, Notations, Orders;
+    HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Series AbsoluteSeries.
 From Quince.Numbers Require Import Linarith.

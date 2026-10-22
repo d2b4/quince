@@ -24,13 +24,13 @@
     Dependencies: Complex, ComplexModulus, ComplexSeries,
     ComplexPowerSeries, Series, Radius, ExpSeries, TrigSeries, Pi, Tan;
     Reals Axioms, Ring, Order, Inequalities, Abs, Pow; Numbers Linarith;
-    Hierarchy Operations, Notations, Monoid, Ring, OrderedRing, Power;
+    Hierarchy Operations, Notations, Monoid, Ring, Power;
     HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring OrderedRing Power.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring Power.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Series Radius ExpSeries TrigSeries Pi Tan

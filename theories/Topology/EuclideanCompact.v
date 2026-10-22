@@ -30,7 +30,7 @@
     Compact, MetricCompact, CompactBox; LinearAlgebra DotProduct,
     EuclideanNorm, InnerProduct; Algebra FreeModule; Combinatorics ListSum,
     FiniteSumRing; Reals Axioms, Ring, Order, Inequalities; Numbers
-    Linarith; Hierarchy Operations, Notations, Orders, Ring,
+    Linarith; Hierarchy Operations, Notations, Orders,
     OrderedRing, OrderedField, DecField, HPropLattice, Subsets; HoTT
     Basics, Types, Truncations, ExcludedMiddle, Spaces.Finite.
 
@@ -38,8 +38,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Finite.Fin
   Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField
-  DecField HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing OrderedField
+ DecField HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.

@@ -16,18 +16,18 @@
     4. The identity on [Q]; examples
 
     Layer: Numbers.
-    Dependencies: Int, IntRing, IntSign, Rationals, RationalsRing,
+    Dependencies: Int, IntRing, IntSign, Rationals,
     RationalsField, RationalsOrder, RationalsOrderedField, OfInt, OfQ,
-    Hierarchy Operations, Notations, Orders, Monoid, Ring, Field,
+    Hierarchy Operations, Notations, Orders,
     OrderedRing, OrderedField, HoTT Basics, Types, Truncations,
     Colimits.Quotient, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Int.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Hierarchy Require Import OrderedRing OrderedField.
-From Quince.Numbers Require Import Int IntRing IntSign Rationals RationalsRing.
+From Quince.Numbers Require Import Int IntRing IntSign Rationals.
 From Quince.Numbers Require Import RationalsField RationalsOrder RationalsOrderedField.
 From Quince.Numbers Require Import OfInt OfQ.
 Local Open Scope hierarchy_scope.

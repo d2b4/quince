@@ -20,13 +20,13 @@
     SigmaAlgebra, MeasurableMap, ExtendedReal, ExtendedSup,
     ExtendedSeries; Analysis Sequences; Numbers Linarith; Reals Axioms,
     Order, Inequalities; Hierarchy Operations, Notations, Orders,
-    OrderedRing, RangeSum, Subsets; HoTT Basics, Types, ExcludedMiddle,
+    RangeSum, Subsets; HoTT Basics, Types, ExcludedMiddle,
     Spaces.List.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Subsets.
 From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.

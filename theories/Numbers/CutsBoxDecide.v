@@ -13,19 +13,19 @@
     2. The decision
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsRing, RationalsField,
-    RationalsOrder, RationalsOrderedField, RationalsTactic,
-    RationalsMinMax, Linarith, QIntervals, Cuts, CutsApprox, CutsBox, Hierarchy
-    Operations, Notations, OrderedRing; HoTT Basics, Types,
-    Truncations; Stdlib Setoid, Morphisms, Ring, Field.
+    Dependencies: Rationals, RationalsOrder, RationalsOrderedField,
+    RationalsTactic, RationalsMinMax, Linarith, QIntervals, Cuts,
+    CutsApprox, CutsBox, Hierarchy Operations, Notations, OrderedRing;
+    HoTT Basics, Types, Truncations; Stdlib Setoid, Morphisms, Ring,
+    Field.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing.
-From Quince.Numbers Require Import Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsTactic RationalsMinMax Linarith QIntervals Cuts CutsApprox
-  CutsBox.
+From Quince.Numbers Require Import Rationals RationalsOrder
+ RationalsOrderedField RationalsTactic RationalsMinMax Linarith QIntervals Cuts CutsApprox
+ CutsBox.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 

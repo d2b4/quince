@@ -12,7 +12,8 @@
     Contents:
     1. The strict order
     2. The strictly ordered ring
-    3. Trichotomy and the ordered field; apartness
+    3. Trichotomy and the ordered field; apartness; the instances
+       of the files below, exported
 
     Layer: Numbers.
     Dependencies: Int, IntOrder, IntRing, IntSign, Rationals,
@@ -187,6 +188,16 @@ Qed.
 Global Instance apart_Q : Apart Q := apart_decidable.
 
 Definition istightapart_Q `{Funext} : IsTightApart Q := istightapart_decidable.
+
+(** The instances of [RationalsRing], [RationalsField] and
+    [RationalsOrder], exported again from here. Coq-HoTT sets [Loose
+    Hint Behavior "Strict"], so a [Global Instance] of a file that is
+    required but not imported is not used; with these, importing this
+    file is enough for [linarith] and for the ring and field
+    structures at [Q]. *)
+#[export] Existing Instances isabgroup_plus_Q iscommutativemonoid_mult_Q
+  iscommutativering_Q decidablepaths_Q inv_Q isdecfield_Q le_Q lt_Q
+  ishprop_le_Q ishprop_lt_Q istotalorder_Q isorderedring_Q.
 
 (** The ordered-ring lemmas of the hierarchy apply to [Q]. *)
 Example Q_plus_lt_r (x y z : Q) (p : x < y) : x + z < y + z

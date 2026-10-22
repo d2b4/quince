@@ -21,18 +21,18 @@
     4. Examples
 
     Layer: Numbers.
-    Dependencies: Int, Rationals, RationalsRing, RationalsField, OfQ,
-    LinearForm, RationalsOrder and RationalsOrderedField (for the
+    Dependencies: Int, Rationals, RationalsField, OfQ,
+    LinearForm and RationalsOrderedField (for the
     examples), Hierarchy Operations, Notations, Orders, Monoid, Ring,
-    Field, OrderedRing, OrderedField, HoTT Basics, Types.
+    OrderedRing, HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field.
-From Quince.Hierarchy Require Import OrderedRing OrderedField.
-From Quince.Numbers Require Import Int Rationals RationalsRing RationalsField OfQ.
-From Quince.Numbers Require Import RationalsOrder RationalsOrderedField LinearForm.
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring.
+From Quince.Hierarchy Require Import OrderedRing.
+From Quince.Numbers Require Import Int Rationals RationalsField OfQ.
+From Quince.Numbers Require Import RationalsOrderedField LinearForm.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Terms *)

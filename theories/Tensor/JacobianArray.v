@@ -31,14 +31,13 @@
     LinearAlgebra LinearMap, DotProduct; Algebra CRingTactic,
     CRingNormal, MatrixTranspose, MatrixRing, Matrix, FreeModule,
     ModuleHom, Module; Combinatorics ListSum, FiniteSum, FiniteSumRing;
-    Reals Axioms, Ring; Hierarchy Operations, Notations, Monoid, Ring,
-    Field, OrderedRing, OrderedField; HoTT Basics, Types,
-    Spaces.List.Core, Spaces.Finite.Fin.
+    Reals Axioms, Ring; Hierarchy Operations, Notations, Ring; HoTT
+    Basics, Types, Spaces.List.Core, Spaces.Finite.Fin.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.List.Core Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field OrderedRing OrderedField.
+From Quince.Hierarchy Require Import Operations Notations Ring.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import CRingNormal CRingTactic Module ModuleHom FreeModule Matrix

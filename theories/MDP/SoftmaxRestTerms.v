@@ -30,15 +30,15 @@
     SoftmaxRate, SoftmaxPolicy, StochasticPolicy, Mdp, Pmf, BanditLists;
     Analysis Sequences, Exp; Combinatorics ListSum, ListSumMap,
     FiniteSum, FiniteSumRing; Reals Axioms, Ring, Order, Inequalities,
-    Dist; Numbers Linarith; Hierarchy Operations, Notations, Orders,
-    Ring, OrderedRing, OrderedField; HoTT Basics, Types, Truncations,
-    Spaces.List, Spaces.Nat, Spaces.Finite, ExcludedMiddle.
+    Dist; Numbers Linarith; Hierarchy Operations, Notations, Orders;
+    HoTT Basics, Types, Truncations, Spaces.List, Spaces.Nat,
+    Spaces.Finite, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Spaces.Nat.Core
   Spaces.Finite.Fin Spaces.Finite.Finite ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Combinatorics Require Import ListSum ListSumMap FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Dist.
 From Quince.Numbers Require Import Linarith.

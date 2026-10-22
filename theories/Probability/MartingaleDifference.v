@@ -22,17 +22,16 @@
     Dependencies: SubGaussian, MarkovIntegral, LebesgueExpectation,
     ProbabilityMeasure; Measure CondExpRealFactor, CondExpSets,
     CondExpPosExists, CondExpPos, LpIntegrable, IndicatorReal,
-    Integrable, IntegralLinear, MeasurableReal, Measure, ExtendedSeries, Borel,
-    MeasurableMap, SigmaAlgebra; Analysis Exp, HoeffdingBound; Numbers
-    Linarith; Reals Axioms, Ring, Order, Inequalities, Abs, AbsTriangle;
-    Hierarchy
-    Operations, Notations, OrderedRing, HPropLattice, Subsets; HoTT
-    Basics, Types, Truncations, ExcludedMiddle.
+    Integrable, IntegralLinear, MeasurableReal, Measure, ExtendedSeries,
+    Borel, MeasurableMap, SigmaAlgebra; Analysis Exp, HoeffdingBound;
+    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs,
+    AbsTriangle; Hierarchy Operations, Notations, HPropLattice, Subsets;
+    HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp HoeffdingBound.

@@ -18,14 +18,14 @@
     Dependencies: LpSpace, LpIntegrable, AlmostEverywhere, Measure,
     Borel, MeasurableMap, SigmaAlgebra, ExtendedReal; Algebra Module;
     Reals Axioms, Ring; Hierarchy Operations, Notations, Monoid,
-    Orders, OrderedRing; HoTT Basics, Types, ExcludedMiddle,
+    Orders; HoTT Basics, Types, ExcludedMiddle,
     Colimits.Quotient.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Monoid Orders OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Monoid Orders.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Algebra Require Import Module.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure

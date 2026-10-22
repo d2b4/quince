@@ -19,13 +19,13 @@
     Layer: Analysis.
     Dependencies: Complex, ComplexModulus, Sequences, CauchyComplete;
     Reals Axioms, Ring, Order, Inequalities, Abs, Dist; Numbers
-    Linarith; Hierarchy Operations, Notations, OrderedRing; HoTT
+    Linarith; Hierarchy Operations, Notations; HoTT
     Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences CauchyComplete Complex ComplexModulus.

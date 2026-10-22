@@ -22,15 +22,15 @@
     IntervalLength, RealGrid, RealDense; Topology Space, RealMetric;
     Analysis Sequences, Continuity; Numbers Linarith; Reals Axioms,
     Ring, Order, Inequalities, Archimedean, Dist, MinMax; Hierarchy
-    Operations, Notations, Orders, OrderedRing, RangeSum, HPropLattice,
-    CompleteLattice, Subsets; HoTT Basics, Types, Truncations, Spaces.Nat.Core,
-    ExcludedMiddle.
+    Operations, Notations, Orders, RangeSum, HPropLattice,
+    CompleteLattice, Subsets; HoTT Basics, Types, Truncations,
+    Spaces.Nat.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum
-  HPropLattice CompleteLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum
+ HPropLattice CompleteLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean Dist MinMax.
 From Quince.Analysis Require Import Sequences Continuity.
 From Quince.Numbers Require Import Linarith.

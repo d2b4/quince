@@ -20,13 +20,13 @@
 
     Layer: Analysis.
     Dependencies: Reals Axioms, Ring, Order, Inequalities; Numbers
-    Linarith; Hierarchy Operations, Notations, Monoid, Ring, Field,
-    OrderedRing; HoTT Basics, Types.
+    Linarith; Hierarchy Operations, Notations, Ring, Field; HoTT Basics,
+    Types.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Ring Field.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Stdlib Require Import Setoid Morphisms Ring Field.

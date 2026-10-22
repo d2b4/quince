@@ -23,18 +23,18 @@
 
     Layer: Topology.
     Dependencies: Space, Base, Metric, MetricLimit, RealMetric, Compact,
-    MetricCompact, RealContinuous; Reals Axioms, Ring, Order, Inequalities, MinMax, Abs,
-    Dist, Completeness; Analysis Sequences, Continuity, IntervalCover;
-    Numbers Linarith; Hierarchy Operations, Notations, Orders, Monoid,
-    Ring, Field, OrderedRing, OrderedField, HPropLattice, Subsets; HoTT Basics, Types,
+    MetricCompact, RealContinuous; Reals Axioms, Ring, Order,
+    Inequalities, MinMax, Abs, Dist, Completeness; Analysis Sequences,
+    Continuity, IntervalCover; Numbers Linarith; Hierarchy Operations,
+    Notations, Orders, HPropLattice, Subsets; HoTT Basics, Types,
     Truncations, Universes.TruncType, ExcludedMiddle, Spaces.List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
-  OrderedField HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders
+ HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Abs Dist Completeness.
 From Quince.Analysis Require Import Sequences Continuity IntervalCover.
 From Quince.Numbers Require Import Linarith.

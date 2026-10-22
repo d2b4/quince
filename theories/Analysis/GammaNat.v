@@ -24,15 +24,13 @@
     ChainRule, Sequences, Integral, IntegralLinear, IntegralContinuous,
     IntegrationRules, ExtremeValue, Improper, ImproperExp, ExpPolyDecay,
     TaylorPoly; Numbers Linarith; Reals Axioms, Ring, Order,
-    Inequalities, Dist, Pow; Hierarchy Operations, Notations, Orders,
-    Monoid, Ring, Field, OrderedRing, OrderedField; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
+    Inequalities, Dist, Pow; Hierarchy Operations, Notations, Orders;
+    HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
-  OrderedField.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Dist Pow.
 From Quince.Analysis Require Import Exp ExpDerivative Continuity Derivatives ChainRule Sequences
   Integral IntegralLinear IntegralContinuous IntegrationRules ExtremeValue Improper ImproperExp

@@ -27,13 +27,13 @@
     StochasticPolicy, Pmf;
     Combinatorics ListSum, ListSumMap; Reals Axioms, Ring, Order,
     Inequalities, MinMax; Numbers Linarith; Hierarchy Operations,
-    Notations, Orders, Ring, OrderedRing, OrderedField; HoTT Basics,
+    Notations, Orders; HoTT Basics,
     Types, Truncations, Spaces.List, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.

@@ -25,7 +25,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Spaces.Nat.Core
   Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Inequalities.
 From Quince.Numbers Require Import Linarith.
 

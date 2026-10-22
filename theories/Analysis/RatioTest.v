@@ -18,13 +18,13 @@
     Dependencies: AbsoluteSeries; Reals Axioms, Ring, Order, Inequalities,
     Abs, AbsTriangle, Dist, Pow, Sum; Analysis Sequences, LimitOrder,
     CauchyComplete, Series, GeometricSeries; Hierarchy Operations,
-    Notations, OrderedRing; Numbers Linarith; HoTT Basics, Types,
+    Notations; Numbers Linarith; HoTT Basics, Types,
     Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist Pow Sum.
 From Quince.Analysis Require Import Sequences LimitOrder CauchyComplete Series GeometricSeries
   AbsoluteSeries.

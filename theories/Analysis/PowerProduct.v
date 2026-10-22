@@ -28,14 +28,14 @@
     Layer: Analysis.
     Dependencies: ProductBounds, ProductDivergent, InfiniteProduct, Exp;
     Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Pow;
-    Hierarchy Operations, Notations, RangeSum, OrderedRing; HoTT Basics,
+    Hierarchy Operations, Notations, RangeSum; HoTT Basics,
     Types.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp InfiniteProduct ProductDivergent ProductBounds.

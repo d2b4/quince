@@ -21,7 +21,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Universes.TruncType.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedRing OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Inequalities Abs AbsTriangle.
 From Quince.Analysis Require Import ConvexSet.
 

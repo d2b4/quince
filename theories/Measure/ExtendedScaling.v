@@ -16,13 +16,13 @@
     Layer: Measure.
     Dependencies: ExtendedReal, ExtendedSup, RealGrid; Numbers Linarith;
     Reals Axioms, Ring, Order, Inequalities, Archimedean; Hierarchy
-    Operations, Notations, Orders, OrderedRing; HoTT Basics, Types,
+    Operations, Notations, Orders; HoTT Basics, Types,
     Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import ExtendedReal ExtendedSup RealGrid.

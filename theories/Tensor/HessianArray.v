@@ -27,16 +27,14 @@
     DirectionalDerivative, FrechetDerivative, Derivatives; LinearAlgebra
     Symmetric, Semidefinite, DotProduct; Algebra MatrixTranspose,
     MatrixRing, Matrix, FreeModule; Combinatorics ListSum; Reals Axioms,
-    Ring, Abs; Hierarchy Operations, Notations, Orders, Monoid, Ring,
-    Field, OrderedRing, OrderedField; HoTT Basics, Types,
+    Ring, Abs; Hierarchy Operations, Notations, Orders; HoTT Basics, Types,
     Truncations, ExcludedMiddle, Spaces.List.Core, Spaces.Finite.Fin.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.List.Core
   Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
-  OrderedField.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring Abs.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import FreeModule Matrix MatrixRing MatrixTranspose.

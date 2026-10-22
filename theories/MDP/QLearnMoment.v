@@ -26,21 +26,21 @@
     Layer: MDP.
     Dependencies: QLearnNoise, QLearnIterates, QValues, PmfSelect,
     PmfExpectation, Pmf; Probability CondExpIndependent, Filtration,
-    LebesgueExpectation, ProbabilityMeasure; Measure CondExpPosL2, CondExpPos,
-    CondExpPosExists, CondExpL2, L2Sub, LpSpace, LpIntegrable,
-    IndicatorReal, AlmostEverywhere, MeasurableReal, MeasurableSelect,
-    ExtendedSeries, ExtendedReal, Measure, Borel, MeasurableMap,
-    SigmaAlgebra; Combinatorics ListSum, FiniteSum; Numbers Linarith; Reals
-    Axioms, Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy
-    Operations, Notations, Orders, OrderedRing, HPropLattice, Subsets;
-    HoTT Basics, Types, Truncations, ExcludedMiddle, Projective,
-    Spaces.Nat, Spaces.Finite.
+    LebesgueExpectation, ProbabilityMeasure; Measure CondExpPosL2,
+    CondExpPos, CondExpPosExists, CondExpL2, L2Sub, LpSpace,
+    LpIntegrable, IndicatorReal, AlmostEverywhere, MeasurableReal,
+    MeasurableSelect, ExtendedSeries, ExtendedReal, Measure, Borel,
+    MeasurableMap, SigmaAlgebra; Combinatorics ListSum, FiniteSum;
+    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs,
+    AbsTriangle; Hierarchy Operations, Notations, Orders, HPropLattice,
+    Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle,
+    Projective, Spaces.Nat, Spaces.Finite.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Spaces.Nat.Core Spaces.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSum.

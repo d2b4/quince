@@ -32,7 +32,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedRing OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist MinMax.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Sequences FunctionLimits Derivatives ChainRule.

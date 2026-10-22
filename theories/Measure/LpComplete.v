@@ -27,7 +27,7 @@
     Dependencies: LpTelescope, Minkowski, LpIntegrable, Measure,
     SigmaAlgebra, ExtendedReal; Analysis RealPower, Sequences, PowLimit;
     Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs,
-    Dist, Pow; Hierarchy Operations, Notations, Orders, OrderedRing,
+    Dist, Pow; Hierarchy Operations, Notations, Orders,
     RangeSum; HoTT Basics, Types, Truncations, ExcludedMiddle,
     Spaces.Nat; Combinatorics BoundedSearch.
 
@@ -35,7 +35,7 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
 From Quince.Combinatorics Require Import BoundedSearch.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist Pow.
 From Quince.Numbers Require Import Linarith.

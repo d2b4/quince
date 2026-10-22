@@ -44,7 +44,7 @@
     LpSpace, LpIntegrable, AlmostEverywhere, MeasurableReal, Measure,
     ExtendedReal, Borel, MeasurableMap, SigmaAlgebra; Analysis
     ProductDivergent, Series, Sequences; Reals Axioms, Ring, Order, Abs,
-    MinMax; Hierarchy Operations, Notations, Orders, OrderedRing,
+    MinMax; Hierarchy Operations, Notations, Orders,
     HPropLattice, Subsets, RangeSum; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Projective, Quotient, Spaces.Nat.
 
@@ -53,8 +53,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Colimits.Quotient
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPropLattice Subsets
-  RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
+ RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Abs MinMax.
 From Quince.Analysis Require Import Sequences Series ProductDivergent.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure

@@ -22,16 +22,16 @@
     4. Examples
 
     Layer: MDP.
-    Dependencies: BanditSoftmax, BanditSmooth, StochasticPolicy; Analysis
-    Derivatives, FTC; Combinatorics ListSum, ListSumMap; Reals Axioms, Ring, Order,
-    Inequalities, Abs, AbsTriangle; Numbers Linarith; Hierarchy
-    Operations, Notations, Orders, Ring, OrderedRing, OrderedField; HoTT
-    Basics, Types, Spaces.List, ExcludedMiddle.
+    Dependencies: BanditSoftmax, BanditSmooth, StochasticPolicy;
+    Analysis Derivatives, FTC; Combinatorics ListSum, ListSumMap; Reals
+    Axioms, Ring, Order, Inequalities, Abs, AbsTriangle; Numbers
+    Linarith; Hierarchy Operations, Notations, Orders; HoTT Basics,
+    Types, Spaces.List, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.List.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.

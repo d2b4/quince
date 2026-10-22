@@ -28,14 +28,14 @@
     Sequences, Series, ProductDivergent; Algebra Module, FreeModule;
     LinearAlgebra DotProduct, EuclideanNorm; Reals Axioms, Ring, Order,
     Inequalities; Numbers Linarith; Hierarchy Operations, Notations,
-    Orders, Ring, Field, OrderedRing, HPropLattice, Subsets, RangeSum;
+    Orders, HPropLattice, Subsets, RangeSum;
     HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring Field OrderedRing HPropLattice
-  Subsets RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice
+ Subsets RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.

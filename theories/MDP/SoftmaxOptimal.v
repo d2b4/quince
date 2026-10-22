@@ -28,14 +28,14 @@
     BellmanOptimal, PmfSeries, Mdp, Pmf; Analysis Sequences,
     LimitAlgebra, LimitOrder; Combinatorics FiniteSum, FiniteSumRing;
     Reals Axioms, Ring, Order, Inequalities; Numbers Linarith; Hierarchy
-    Operations, Notations, Orders, Ring, OrderedRing, OrderedField; HoTT
+    Operations, Notations, Orders; HoTT
     Basics, Types, Spaces.List, Spaces.Finite, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.List.Core Spaces.Finite.Fin Spaces.Finite.Finite
   ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Combinatorics Require Import FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.

@@ -19,22 +19,22 @@
     2. The strong law
 
     Layer: Probability.
-    Dependencies: StrongLawBounds, UnionBound, BorelCantelli, VarianceSum,
-    MarkovIntegral, LebesgueExpectation, Independence,
+    Dependencies: StrongLawBounds, UnionBound, BorelCantelli,
+    VarianceSum, MarkovIntegral, LebesgueExpectation, Independence,
     ProbabilityMeasure; Measure IntegralLinear, Integrable,
-    MeasurableReal, MeasureMonotone, FiniteMeasure, Measure, ExtendedReal,
-    Borel, MeasurableMap, SigmaAlgebra; Analysis SquareSums,
-    InverseSquares, AbsoluteSeries, LimitAlgebra, Series, Sequences; Numbers Linarith;
-    Reals Axioms, Ring, Order, Inequalities, Abs, AbsTriangle,
-    Archimedean, Sum; Hierarchy Operations, Notations, Orders, Monoid,
-    Ring, OrderedRing, HPropLattice, Subsets, RangeSum; HoTT Basics,
-    Types, Truncations.Core, ExcludedMiddle, Spaces.Nat.Core.
+    MeasurableReal, MeasureMonotone, FiniteMeasure, Measure,
+    ExtendedReal, Borel, MeasurableMap, SigmaAlgebra; Analysis
+    SquareSums, InverseSquares, AbsoluteSeries, LimitAlgebra, Series,
+    Sequences; Numbers Linarith; Reals Axioms, Ring, Order,
+    Inequalities, Abs, AbsTriangle, Archimedean, Sum; Hierarchy
+    Operations, Notations, Orders, HPropLattice, Subsets, RangeSum; HoTT
+    Basics, Types, Truncations.Core, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring OrderedRing
-  HPropLattice Subsets RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders
+ HPropLattice Subsets RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Archimedean Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series LimitAlgebra AbsoluteSeries InverseSquares

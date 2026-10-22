@@ -31,14 +31,14 @@
     Dependencies: Pmf, PmfFunctor; Combinatorics ListSum, ListSumMap,
     Permutation; Numbers Linarith; Reals Axioms, Ring, Order,
     Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations,
-    Orders, Ring, OrderedRing; HoTT Basics, Types, Spaces.List,
+    Orders; HoTT Basics, Types, Spaces.List,
     Spaces.Finite.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Spaces.List.Core Spaces.List.Theory Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Combinatorics Require Import ListSum ListSumMap Permutation.
 From Quince.Numbers Require Import Linarith.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.

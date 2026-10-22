@@ -33,14 +33,14 @@
     Sequences, LimitAlgebra, Series, AbsoluteSeries, GeometricSeries,
     FiniteMax, AbelSummation; Reals Axioms, Ring, Order, Inequalities,
     Abs, AbsTriangle, Pow, Sum; Numbers Linarith; Hierarchy Operations,
-    Notations, Orders, Ring, OrderedRing, OrderedField, RangeSum; HoTT
+    Notations, Orders, RangeSum; HoTT
     Basics, Types, Spaces.Nat, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField
-  RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders
+ RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Pow Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra Series AbsoluteSeries

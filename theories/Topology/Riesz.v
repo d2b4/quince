@@ -26,19 +26,19 @@
     3. The norm of the representing vector
 
     Layer: Topology.
-    Dependencies: Metric, Compact, CompleteMetric,
-    InnerNorm, Hilbert, Parallelogram, NearestPoint, NearestExists,
-    OrthoProjection, LinearFunctional; LinearAlgebra InnerProduct; Algebra Module, ModuleHom; Numbers
-    Linarith; Reals Axioms, Ring, Order, Inequalities, Abs; Hierarchy
-    Operations, Notations, Orders, Monoid, Ring, Field, OrderedRing,
-    OrderedField, OrderedSquares, HPropLattice, Subsets; HoTT Basics,
+    Dependencies: Metric, Compact, CompleteMetric, InnerNorm, Hilbert,
+    Parallelogram, NearestPoint, NearestExists, OrthoProjection,
+    LinearFunctional; LinearAlgebra InnerProduct; Algebra Module,
+    ModuleHom; Numbers Linarith; Reals Axioms, Ring, Order,
+    Inequalities, Abs; Hierarchy Operations, Notations, Orders,
+    OrderedRing, OrderedSquares, HPropLattice, Subsets; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Projective.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
-  OrderedField OrderedSquares HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing
+ OrderedSquares HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
 From Quince.Algebra Require Import Module ModuleHom.
 From Quince.Numbers Require Import Linarith.

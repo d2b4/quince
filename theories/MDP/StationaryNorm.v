@@ -21,12 +21,12 @@
     Layer: MDP.
     Dependencies: Pmf, PmfExpectation, PmfVariance; Numbers Linarith;
     Reals Axioms, Ring, Order, Inequalities; Hierarchy Operations,
-    Notations, Orders, Ring, OrderedRing; HoTT Basics.
+    Notations, Orders; HoTT Basics.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.MDP Require Import Pmf PmfExpectation PmfVariance.

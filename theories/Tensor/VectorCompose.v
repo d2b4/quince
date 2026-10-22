@@ -21,14 +21,13 @@
     Dependencies: VectorJacobian, VectorBackprop, Backprop; Analysis
     GradientProduct, Gradient; LinearAlgebra DotProduct; Algebra
     MatrixRing, Matrix, FreeModule, Module; Combinatorics ListSum,
-    FiniteSum; Reals Axioms, Ring; Hierarchy Operations, Notations,
-    Monoid, Ring, Field, OrderedRing, OrderedField; HoTT Basics, Types,
-    Spaces.Finite.
+    FiniteSum; Reals Axioms, Ring; Hierarchy Operations, Notations; HoTT
+    Basics, Types, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field OrderedRing OrderedField.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.

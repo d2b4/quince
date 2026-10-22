@@ -20,7 +20,7 @@
     Layer: MDP.
     Dependencies: Pmf, PmfExpectation; Probability FiniteSpace,
     Expectation; Combinatorics ListSum, FiniteSum; Reals Axioms, Ring;
-    Hierarchy Operations, Notations, Orders, Ring, OrderedRing; HoTT
+    Hierarchy Operations, Notations, Orders; HoTT
     Basics, Types, Spaces.List, Spaces.Finite.
 
     License: Apache-2.0; adapted from FormalML, notice in
@@ -28,7 +28,7 @@
 
 From HoTT Require Import Basics Types Spaces.List.Core Spaces.List.Theory
   Spaces.Finite.Fin Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Probability Require Import FiniteSpace Expectation.

@@ -14,7 +14,7 @@
 
     Layer: Numbers.
     Dependencies: Int, IntRing, IntOrder, IntSign, Rationals,
-    RationalsRing, RationalsField, RationalsOrder,
+
     RationalsOrderedField, RationalsTactic, Hierarchy Operations,
     Notations, Ring, OrderedRing; HoTT Basics, Types, Truncations,
     Colimits.Quotient, Spaces.Int; Stdlib Setoid, Morphisms, Ring,
@@ -24,8 +24,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Int.
 From Quince.Hierarchy Require Import Operations Notations Ring OrderedRing.
-From Quince.Numbers Require Import Int IntRing IntOrder IntSign Rationals RationalsRing
-  RationalsField RationalsOrder RationalsOrderedField RationalsTactic.
+From Quince.Numbers Require Import Int IntRing IntOrder IntSign Rationals
+ RationalsOrderedField RationalsTactic.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 

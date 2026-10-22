@@ -15,18 +15,17 @@
     3. Approximation
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsRing, RationalsField,
-    RationalsOrder, RationalsOrderedField, RationalsTactic,
-    RationalsMinMax, RationalsArchimedean, Linarith, Cuts, Hierarchy Operations, Notations,
-    OrderedRing; HoTT Basics, Types, Truncations; Stdlib Setoid,
-    Morphisms, Ring, Field.
+    Dependencies: Rationals, RationalsOrderedField, RationalsTactic,
+    RationalsMinMax, RationalsArchimedean, Linarith, Cuts, Hierarchy
+    Operations, Notations, OrderedRing; HoTT Basics, Types, Truncations;
+    Stdlib Setoid, Morphisms, Ring, Field.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing.
-From Quince.Numbers Require Import Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsTactic RationalsMinMax RationalsArchimedean Linarith Cuts.
+From Quince.Numbers Require Import Rationals
+ RationalsOrderedField RationalsTactic RationalsMinMax RationalsArchimedean Linarith Cuts.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 

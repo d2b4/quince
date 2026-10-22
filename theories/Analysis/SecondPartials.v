@@ -25,15 +25,15 @@
     Abs, AbsTriangle, Dist, MinMax; Algebra Module, ModuleHom,
     FreeModule, Matrix, MatrixRing, MatrixTranspose; LinearAlgebra
     DotProduct, EuclideanNorm, Symmetric; Numbers Linarith; Hierarchy
-    Operations, Notations, Orders, Monoid, Ring, Field, OrderedRing,
-    OrderedField, OrderedSquares; HoTT Basics, Types, Truncations,
+    Operations, Notations, Orders,
+    OrderedSquares; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
-  OrderedField OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations Orders
+ OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing MatrixTranspose.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm Symmetric.

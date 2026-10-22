@@ -23,13 +23,13 @@
     IntegralLinear, Integrable, MeasurableReal, Measure, ExtendedReal,
     Borel, MeasurableMap, SigmaAlgebra; Numbers Linarith; Reals Axioms,
     Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy Operations,
-    Notations, Orders, Monoid, Ring, OrderedRing, RangeSum; HoTT Basics,
+    Notations, Orders, RangeSum; HoTT Basics,
     Types, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring OrderedRing RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure

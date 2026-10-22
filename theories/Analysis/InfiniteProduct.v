@@ -39,13 +39,13 @@
     Layer: Analysis.
     Dependencies: Exp, Ln, Sequences, LimitAlgebra; Reals Axioms, Ring,
     Order, Inequalities; Hierarchy Operations, Notations, RangeSum,
-    OrderedRing, OrderedSquares; HoTT Basics, Types, Spaces.Nat.
+    OrderedSquares; HoTT Basics, Types, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedRing OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Analysis Require Import Exp Ln Sequences LimitAlgebra.
 Local Open Scope hierarchy_scope.

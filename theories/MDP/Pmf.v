@@ -26,13 +26,13 @@
     Layer: MDP.
     Dependencies: Combinatorics ListSum, ListSumMap, ListConcat; Reals
     Axioms, Ring, Order, Inequalities; Hierarchy Operations, Notations,
-    Orders, Ring, OrderedRing; HoTT Basics, Types, Spaces.List.
+    Orders; HoTT Basics, Types, Spaces.List.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Combinatorics Require Import ListSum ListSumMap ListConcat.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 Local Open Scope hierarchy_scope.

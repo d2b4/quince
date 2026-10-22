@@ -21,14 +21,14 @@
     Layer: Probability.
     Dependencies: Combinatorics ListSum, FinSumPermute, FiniteSum, FiniteSumRing;
     Reals Axioms, Ring, Order, Inequalities; Hierarchy Operations,
-    Notations, Orders, Monoid, Ring, OrderedRing; HoTT Basics, Types,
+    Notations, Orders, Monoid, Ring; HoTT Basics, Types,
     Truncations, Spaces.Nat, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Spaces.Finite.Fin
   Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring.
 From Quince.Combinatorics Require Import ListSum FinSumPermute FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 Local Open Scope hierarchy_scope.

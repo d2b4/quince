@@ -19,8 +19,8 @@
     3. The least upper bound
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsRing, RationalsField,
-    RationalsOrder, RationalsOrderedField, RationalsTactic,
+    Dependencies: Rationals,
+    RationalsOrderedField, RationalsTactic,
     RationalsMinMax, Linarith, Cuts, CutsOrder, Hierarchy Operations,
     Notations; HoTT Basics, Types, Truncations,
     ExcludedMiddle.
@@ -29,8 +29,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Numbers Require Import Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsTactic RationalsMinMax Linarith Cuts CutsOrder.
+From Quince.Numbers Require Import Rationals
+ RationalsOrderedField RationalsTactic RationalsMinMax Linarith Cuts CutsOrder.
 Local Open Scope hierarchy_scope.
 
 Section Complete.

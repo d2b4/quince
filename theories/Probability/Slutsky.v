@@ -32,14 +32,14 @@
     MeasurableReal, Integrable; Analysis Sequences, Continuity,
     MonotoneContinuity; Reals Axioms, Ring, Order, Inequalities, Abs,
     MinMax, Dist; Numbers Linarith; Hierarchy Operations, Notations,
-    Orders, Ring, OrderedRing, OrderedField, HPropLattice; HoTT Basics,
+    Orders, HPropLattice; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField
-  HPropLattice.
+From Quince.Hierarchy Require Import Operations Notations Orders
+ HPropLattice.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Continuity MonotoneContinuity.

@@ -26,13 +26,13 @@
     DirectionalDerivative, Gradient, LineDerivative, FTC; LinearAlgebra
     DotProduct, EuclideanNorm; Algebra Module, FreeModule; Numbers
     Linarith; Reals Axioms, Ring, Order, Inequalities; Hierarchy
-    Operations, Notations, Orders, Monoid, Ring, Field, OrderedRing;
+    Operations, Notations, Orders;
     HoTT Basics, Types, ExcludedMiddle, Spaces.Finite.Fin.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.

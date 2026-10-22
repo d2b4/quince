@@ -24,14 +24,14 @@
     Layer: MDP.
     Dependencies: MDP TsitsiklisNorm; Numbers Linarith; Reals Axioms, Ring,
     Order, Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations,
-    Orders, OrderedRing; HoTT Basics, Types, Spaces.Nat.Core,
+    Orders; HoTT Basics, Types, Spaces.Nat.Core,
     Spaces.Finite.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.MDP Require Import TsitsiklisNorm.

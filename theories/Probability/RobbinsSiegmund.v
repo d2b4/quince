@@ -29,20 +29,20 @@
     Layer: Probability.
     Dependencies: Filtration, Martingale, MartingaleConvergence,
     ProbabilityMeasure, LebesgueExpectation, VarianceSum; Measure
-    SigmaAlgebra, MeasurableMap, Borel, ExtendedSeries, ExtendedReal, Measure,
-    MeasurableReal, Integral, Integrable, IntegralLinear,
-    DominatedConvergence, IndicatorReal, IntegrableSets, AlmostEverywhere;
-    Analysis Sequences, Series, LimitAlgebra, ProductDivergent,
-    RobbinsSiegmundPath; Reals Axioms, Ring, Order, Inequalities, Abs,
-    Sum; Numbers Linarith; Hierarchy
-    Operations, Notations, Orders, OrderedRing, HPropLattice, Subsets,
-    RangeSum; HoTT Basics, Types, Truncations, ExcludedMiddle.
+    SigmaAlgebra, MeasurableMap, Borel, ExtendedSeries, ExtendedReal,
+    Measure, MeasurableReal, Integral, Integrable, IntegralLinear,
+    DominatedConvergence, IndicatorReal, IntegrableSets,
+    AlmostEverywhere; Analysis Sequences, Series, LimitAlgebra,
+    ProductDivergent, RobbinsSiegmundPath; Reals Axioms, Ring, Order,
+    Inequalities, Abs, Sum; Numbers Linarith; Hierarchy Operations,
+    Notations, Orders, HPropLattice, Subsets, RangeSum; HoTT Basics,
+    Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPropLattice Subsets
-  RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
+ RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Sum.
 From Quince.Analysis Require Import Sequences Series LimitAlgebra ProductDivergent RobbinsSiegmundPath.
 From Quince.Numbers Require Import Linarith.

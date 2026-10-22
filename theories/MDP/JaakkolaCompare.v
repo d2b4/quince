@@ -26,17 +26,17 @@
 
     Layer: MDP.
     Dependencies: MDP JaakkolaClip, TsitsiklisNorm,
-    TsitsiklisTheorem3Any; Analysis Sequences, LimitAlgebra, ProductDivergent,
-    AveragingLimit, DermanSacks; Numbers Linarith; Reals Axioms, Ring,
-    Order, Inequalities, Abs, AbsTriangle, Dist; Hierarchy Operations,
-    Notations, Orders, OrderedRing, RangeSum; HoTT Basics, Types,
-    Truncations, Spaces.Nat.Core, Spaces.Finite.
+    TsitsiklisTheorem3Any; Analysis Sequences, LimitAlgebra,
+    ProductDivergent, AveragingLimit, DermanSacks; Numbers Linarith;
+    Reals Axioms, Ring, Order, Inequalities, Abs, AbsTriangle, Dist;
+    Hierarchy Operations, Notations, Orders, RangeSum; HoTT Basics,
+    Types, Truncations, Spaces.Nat.Core, Spaces.Finite.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Spaces.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra ProductDivergent AveragingLimit DermanSacks.

@@ -27,7 +27,7 @@
     Measure, Borel, MeasurableMap, SigmaAlgebra, ExtendedReal; Topology
     Metric, MetricLimit, CompleteMetric; Analysis Sequences; Numbers
     Linarith; Reals Axioms, Order,
-    Inequalities; Hierarchy Operations, Notations, Orders, OrderedRing;
+    Inequalities; Hierarchy Operations, Notations, Orders;
     HoTT Basics, Types, Truncations, ExcludedMiddle, Projective,
     Colimits.Quotient.
 
@@ -36,7 +36,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
   Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences.

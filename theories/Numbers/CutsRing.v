@@ -13,19 +13,18 @@
     3. Rational cuts and the naturals
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsRing, RationalsField, RationalsOrder,
-    RationalsOrderedField, RationalsMinMax, Linarith, Cuts, CutsAdd, CutsAddLaws,
-    CutsMult, CutsMultLaws, CutsSep, CutsOrder, Hierarchy Operations,
-    Notations, Monoid, Ring, OrderedRing; HoTT Basics, Types,
-    Truncations.
+    Dependencies: Rationals, RationalsOrderedField, RationalsMinMax,
+    Linarith, Cuts, CutsAdd, CutsAddLaws, CutsMult, CutsMultLaws,
+    CutsSep, CutsOrder, Hierarchy Operations, Notations, Monoid, Ring,
+    OrderedRing; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring OrderedRing.
-From Quince.Numbers Require Import Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsMinMax Linarith Cuts CutsAdd CutsAddLaws CutsMult CutsMultLaws
-  CutsSep CutsOrder.
+From Quince.Numbers Require Import Rationals
+ RationalsOrderedField RationalsMinMax Linarith Cuts CutsAdd CutsAddLaws CutsMult CutsMultLaws
+ CutsSep CutsOrder.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Operation and order instances *)

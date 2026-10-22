@@ -15,9 +15,9 @@
     3. The reciprocal cut
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsRing, RationalsField,
-    RationalsOrder, RationalsOrderedField, RationalsTactic,
-    RationalsMinMax, Linarith, Cuts, CutsAdd, CutsOrder, Hierarchy Operations, Notations,
+    Dependencies: Rationals, RationalsRing, RationalsOrder,
+    RationalsOrderedField, RationalsTactic, RationalsMinMax, Linarith,
+    Cuts, CutsAdd, CutsOrder, Hierarchy Operations, Notations,
     OrderedRing; HoTT Basics, Types, Truncations; Stdlib Setoid,
     Morphisms, Ring, Field.
 
@@ -25,8 +25,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing.
-From Quince.Numbers Require Import Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsTactic RationalsMinMax Linarith Cuts CutsAdd CutsOrder.
+From Quince.Numbers Require Import Rationals RationalsRing RationalsOrder
+ RationalsOrderedField RationalsTactic RationalsMinMax Linarith Cuts CutsAdd CutsOrder.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 

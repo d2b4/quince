@@ -21,14 +21,14 @@
     Layer: Analysis.
     Dependencies: Numbers Linarith; Reals Axioms, Ring, Order,
     Inequalities, Abs, Dist, MinMax; Hierarchy Operations, Notations,
-    Orders, Ring, OrderedRing, OrderedField; HoTT Basics, Types,
+    Orders; HoTT Basics, Types,
     Truncations, Spaces.Nat, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Truncations.Constant Spaces.Nat.Core
   Spaces.Finite.Fin Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.

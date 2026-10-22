@@ -22,13 +22,13 @@
     MeasurableExtended, ExtendedScaling, Measure, SigmaAlgebra,
     MeasurableMap, ExtendedReal, ExtendedSup, ExtendedSeries; Numbers
     Linarith; Reals Axioms, Ring, Order, Inequalities; Hierarchy Operations,
-    Notations, Orders, OrderedRing; HoTT Basics, Types, Truncations,
+    Notations, Orders; HoTT Basics, Types, Truncations,
     ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap ExtendedReal ExtendedSup

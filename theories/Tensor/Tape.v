@@ -33,13 +33,13 @@
     Dependencies: Backprop, MultilinearExpand; Analysis GradientProduct,
     Gradient, VecChainRule, FrechetDerivative, Exp; LinearAlgebra
     DotProduct; Algebra Module, ModuleHom, FreeModule; Reals Axioms,
-    Ring; Hierarchy Operations, Notations, Monoid, Ring, Field,
-    OrderedRing, OrderedField; HoTT Basics, Types, Spaces.Finite.
+    Ring; Hierarchy Operations, Notations; HoTT Basics, Types,
+    Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field OrderedRing OrderedField.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Algebra Require Import Module ModuleHom FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.

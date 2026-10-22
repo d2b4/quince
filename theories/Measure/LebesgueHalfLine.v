@@ -23,7 +23,7 @@
     ExtendedSup, ExtendedReal, OuterMeasure, IntervalLength; Numbers
     Linarith; Analysis Sequences; Reals Axioms, Ring, Order,
     Inequalities, MinMax, Sum; Hierarchy Operations, Notations, Orders,
-    OrderedRing, RangeSum, HPropLattice, CompleteLattice, Subsets; HoTT
+    RangeSum, HPropLattice, CompleteLattice, Subsets; HoTT
     Basics, Types, Truncations, Universes.TruncType, ExcludedMiddle,
     Projective.
 
@@ -31,8 +31,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Projective.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum
-  HPropLattice CompleteLattice Subsets OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum
+ HPropLattice CompleteLattice Subsets OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Sum.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.

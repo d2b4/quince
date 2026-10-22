@@ -19,23 +19,23 @@
     2. Integrals against a measure with a density
 
     Layer: Measure.
-    Dependencies: ExtendedToReal, IndicatorReal, LebesgueHalfLine, Integrable,
-    IntegralScaling, IntegralAdditive, Integral, SimpleStandard,
-    SimpleRep, SimpleIntegral, SimpleFunction, SimpleApproximation,
-    MeasurableExtended, MeasurableReal, Measure, FiniteMeasure, Borel,
-    SigmaAlgebra, MeasurableMap, ExtendedScaling, ExtendedReal,
-    ExtendedSup, ExtendedSeries; Analysis Sequences; Numbers Linarith;
-    Reals Axioms, Ring,
-    Order, Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations, Orders,
-    OrderedRing, RangeSum, HPropLattice, CompleteLattice, Subsets; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Spaces.List.Core, Spaces.Nat.Core.
+    Dependencies: ExtendedToReal, IndicatorReal, LebesgueHalfLine,
+    Integrable, IntegralScaling, IntegralAdditive, Integral,
+    SimpleStandard, SimpleRep, SimpleIntegral, SimpleFunction,
+    SimpleApproximation, MeasurableExtended, MeasurableReal, Measure,
+    FiniteMeasure, Borel, SigmaAlgebra, MeasurableMap, ExtendedScaling,
+    ExtendedReal, ExtendedSup, ExtendedSeries; Analysis Sequences;
+    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs,
+    AbsTriangle; Hierarchy Operations, Notations, Orders, RangeSum,
+    HPropLattice, CompleteLattice, Subsets; HoTT Basics, Types,
+    Truncations, ExcludedMiddle, Spaces.List.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.List.Core
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum HPropLattice
-  CompleteLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum HPropLattice
+ CompleteLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.

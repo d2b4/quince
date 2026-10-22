@@ -22,18 +22,18 @@
 
     Layer: MDP.
     Dependencies: BanditEventually, BanditMonotone, BanditLists,
-    BanditAscent, BanditSoftmax, SoftmaxPolicy, SoftmaxPartial, SoftmaxGradient,
-    StochasticPolicy; Analysis Exp; Combinatorics ListSum, ListSumMap; Reals Axioms,
-    Ring, Order, Inequalities, Abs, AbsTriangle; Numbers Linarith;
-    Hierarchy Operations, Notations, Orders, Ring, OrderedRing,
-    OrderedField; HoTT Basics, Types, Truncations, Spaces.List,
-    Spaces.Nat, ExcludedMiddle.
+    BanditAscent, BanditSoftmax, SoftmaxPolicy, SoftmaxPartial,
+    SoftmaxGradient, StochasticPolicy; Analysis Exp; Combinatorics
+    ListSum, ListSumMap; Reals Axioms, Ring, Order, Inequalities, Abs,
+    AbsTriangle; Numbers Linarith; Hierarchy Operations, Notations,
+    Orders; HoTT Basics, Types, Truncations, Spaces.List, Spaces.Nat,
+    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Spaces.Nat.Core
   ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.

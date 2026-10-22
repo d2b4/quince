@@ -20,13 +20,13 @@
     Inequalities, MinMax, Abs, AbsTriangle, Dist; Analysis Sequences,
     LimitAlgebra, LimitOrder, FunctionLimits, Continuity, Derivatives,
     ExtremeValue, Rolle, MeanValue, IntermediateValue; Hierarchy
-    Operations, Notations, OrderedRing; Numbers Linarith; HoTT Basics,
+    Operations, Notations; Numbers Linarith; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Abs AbsTriangle Dist.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder FunctionLimits Continuity
   Derivatives ExtremeValue Rolle MeanValue IntermediateValue UniformConvergence.

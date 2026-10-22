@@ -21,14 +21,14 @@
     Dependencies: Reals Axioms, Ring, Order, Inequalities, Pow; Analysis
     Exp, Sqrt, Pi, TaylorPoly, Sequences, LimitAlgebra, LimitOrder,
     StirlingSequence, GammaHalfInt; Numbers Linarith; Hierarchy
-    Operations, Notations, Orders, OrderedRing, Field; HoTT Basics,
+    Operations, Notations, Orders, Field; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Spaces.Nat.Core; Stdlib Setoid,
     Morphisms, Ring, Field.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing Field.
+From Quince.Hierarchy Require Import Operations Notations Orders Field.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Pow.
 From Quince.Analysis Require Import Exp Sqrt Pi TaylorPoly Sequences LimitAlgebra LimitOrder
   StirlingSequence GammaHalfInt.

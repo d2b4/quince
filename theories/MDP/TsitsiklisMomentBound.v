@@ -25,7 +25,7 @@
     MeasurableMap, SigmaAlgebra; Analysis Sequences, ProductDivergent,
     InfiniteProduct; Numbers Linarith; Reals Axioms, Ring, Order,
     Inequalities, Abs, MinMax; Hierarchy Operations, Notations, Orders,
-    OrderedRing, RangeSum, OrderedSquares; HoTT Basics, Types, Truncations,
+    RangeSum, OrderedSquares; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Projective, Quotient, Spaces.Nat, Spaces.Finite.
 
     License: Apache-2.0; adapted from FormalML, notice in
@@ -33,7 +33,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Colimits.Quotient
   Spaces.Nat.Core Spaces.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences ProductDivergent InfiniteProduct.

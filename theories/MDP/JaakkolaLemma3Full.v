@@ -24,14 +24,14 @@
     Measure AlmostEverywhere, MeasurableReal, MeasurableMap, Borel,
     Measure, SigmaAlgebra; Analysis Sequences, ProductDivergent;
     Reals Axioms, Ring, Order, Inequalities, Abs;
-    Hierarchy Operations, Notations, Orders, OrderedRing, RangeSum; HoTT
+    Hierarchy Operations, Notations, Orders, RangeSum; HoTT
     Basics, Types, Truncations, ExcludedMiddle, Spaces.Finite.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
 From Quince.Analysis Require Import Sequences ProductDivergent.
 From Quince.Measure Require Import SigmaAlgebra Borel MeasurableMap MeasurableReal Measure AlmostEverywhere.

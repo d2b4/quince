@@ -26,8 +26,8 @@
     4. Rational cuts
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsRing, RationalsField,
-    RationalsOrder, RationalsOrderedField, RationalsTactic, Hierarchy
+    Dependencies: Rationals, RationalsRing,
+    RationalsOrderedField, RationalsTactic, Hierarchy
     Operations, Notations, Orders, OrderedRing; HoTT Basics, Types,
     Truncations, Universes.TruncType, Universes.HProp.
 
@@ -35,8 +35,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Universes.HProp.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
-From Quince.Numbers Require Import Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsTactic.
+From Quince.Numbers Require Import Rationals RationalsRing
+ RationalsOrderedField RationalsTactic.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The record [Cut] *)

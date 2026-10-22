@@ -29,11 +29,11 @@
 
     Layer: Probability.
     Dependencies: Filtration; Measure CondExpL1, CondExpL1Laws,
-    IntegrableSets, CondExpSets, DominatedConvergence, LpSpace, LpIntegrable, IndicatorReal,
-    IntegralLinear, IntegralAE, Integrable, AlmostEverywhere,
-    MeasurableReal, Measure, Borel, MeasurableMap, SigmaAlgebra,
-    ExtendedReal; Numbers Linarith; Reals Axioms, Ring, Order,
-    Inequalities; Hierarchy Operations, Notations, Orders, OrderedRing,
+    IntegrableSets, CondExpSets, DominatedConvergence, LpSpace,
+    LpIntegrable, IndicatorReal, IntegralLinear, IntegralAE, Integrable,
+    AlmostEverywhere, MeasurableReal, Measure, Borel, MeasurableMap,
+    SigmaAlgebra, ExtendedReal; Numbers Linarith; Reals Axioms, Ring,
+    Order, Inequalities; Hierarchy Operations, Notations, Orders,
     HPropLattice, Subsets; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Projective, Spaces.Nat.Core, Colimits.Quotient.
 
@@ -42,7 +42,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
   Spaces.Nat.Core Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure

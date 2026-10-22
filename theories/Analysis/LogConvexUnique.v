@@ -24,14 +24,13 @@
 
     Layer: Analysis.
     Dependencies: Reals Axioms, Ring, Order, Inequalities, Archimedean;
-    Analysis Exp, Ln, ConvexFunction; Numbers Linarith; Hierarchy Operations,
-    Notations, Orders, OrderedRing, Field; HoTT Basics, Types,
-    Truncations.
+    Analysis Exp, Ln, ConvexFunction; Numbers Linarith; Hierarchy
+    Operations, Notations, Orders; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing Field.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean.
 From Quince.Analysis Require Import Exp Ln ConvexFunction.
 From Quince.Numbers Require Import Linarith.

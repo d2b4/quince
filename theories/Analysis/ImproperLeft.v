@@ -19,18 +19,16 @@
     4. Comparison
 
     Layer: Analysis.
-    Dependencies: Sequences, LimitAlgebra, IntervalCover, DarbouxSums, Integral,
-    IntegralLinear, IntegralAdditive, ImproperComparison; Numbers
-    Linarith; Reals Axioms, Ring, Order, Inequalities, Abs, Dist,
-    MinMax, Completeness; Hierarchy Operations, Notations, Orders,
-    Monoid, Ring, Field, OrderedRing, OrderedField; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
+    Dependencies: Sequences, LimitAlgebra, IntervalCover, DarbouxSums,
+    Integral, IntegralLinear, IntegralAdditive, ImproperComparison;
+    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs,
+    Dist, MinMax, Completeness; Hierarchy Operations, Notations, Orders;
+    HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
-  OrderedField.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist MinMax Completeness.
 From Quince.Analysis Require Import Sequences LimitAlgebra IntervalCover DarbouxSums Integral IntegralLinear
   IntegralAdditive ImproperComparison.

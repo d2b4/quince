@@ -22,14 +22,14 @@
     Layer: MDP.
     Dependencies: Pmf, PmfExpectation, PmfSeries; Combinatorics ListSum,
     ListSumMap; Numbers Linarith; Reals Axioms, Ring, Order,
-    Inequalities; Hierarchy Operations, Notations, Orders, Ring,
-    OrderedRing; HoTT Basics, Types, Spaces.List.
+    Inequalities; Hierarchy Operations, Notations, Orders; HoTT Basics,
+    Types, Spaces.List.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Numbers Require Import Linarith.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.

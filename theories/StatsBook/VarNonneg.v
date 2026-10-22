@@ -4,7 +4,7 @@
 
     Source: StatProofBook P123 (var-nonneg), "Non-negativity of the variance", Joram Soch, 2020-06-06, https://statproofbook.github.io/P/var-nonneg.
     Layer: StatsBook.
-    Dependencies: Hierarchy Operations, Notations, OrderedRing,
+    Dependencies: Hierarchy Operations, Notations,
         OrderedSquares; Reals Axioms, Ring, Order; StatsBook
         StatsLibCov; HoTT Basics, Types.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
@@ -12,7 +12,7 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order.
 From Quince.StatsBook Require Import StatsLibCov.
 Local Open Scope hierarchy_scope.

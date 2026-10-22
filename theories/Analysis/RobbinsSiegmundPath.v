@@ -21,13 +21,13 @@
     Dependencies: Sequences, Series, LimitAlgebra, LimitOrder,
     MonotoneConvergence, ProductDivergent; Reals Axioms, Ring, Order,
     Inequalities, Abs, Completeness, Sum; Numbers Linarith; Hierarchy
-    Operations, Notations, Orders, OrderedRing, RangeSum; HoTT Basics,
+    Operations, Notations, Orders, RangeSum; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Completeness Sum.
 From Quince.Analysis Require Import Sequences Series LimitAlgebra LimitOrder MonotoneConvergence
   ProductDivergent.

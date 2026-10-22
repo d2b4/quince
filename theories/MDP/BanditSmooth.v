@@ -29,14 +29,14 @@
     SecondDerivative; Analysis ConvexFunction, ConvexTangent,
     Derivatives; Combinatorics ListSum; Reals Axioms, Ring, Order,
     Inequalities; Numbers Linarith; Hierarchy Operations, Notations,
-    Orders, Ring, OrderedRing, OrderedField, Subsets; HoTT
+    Orders, Subsets; HoTT
     Basics, Types, Spaces.List, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.List.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField
-  Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders
+ Subsets.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.

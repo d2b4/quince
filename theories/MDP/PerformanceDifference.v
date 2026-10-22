@@ -37,13 +37,13 @@
     Dependencies: BellmanResidual, QValues, BellmanPolicy, Mdp, Pmf,
     PmfExpectation; Reals Axioms, Ring, Order, Inequalities, Abs,
     AbsTriangle; Numbers Linarith; Hierarchy Operations, Notations,
-    Orders, Ring, OrderedRing, OrderedField; HoTT Basics, Types,
+    Orders; HoTT Basics, Types,
     Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Finite.Fin Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy QValues BellmanResidual.

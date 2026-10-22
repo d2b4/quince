@@ -23,13 +23,13 @@
     ImproperExp, Sqrt, Primitive, IntegrationRules, IntegralContinuous,
     Integral, IntegralLinear, MeanValue, ExtremeValue, Exp, Derivatives,
     Continuity; Reals Axioms, Ring, Order, Inequalities, MinMax, Abs,
-    AbsTriangle, Dist; Hierarchy Operations, Notations, OrderedRing,
+    AbsTriangle, Dist; Hierarchy Operations, Notations,
     OrderedSquares; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Abs AbsTriangle Dist.
 From Quince.Analysis Require Import Continuity ExtremeValue Derivatives Exp Sqrt Integral IntegralLinear
   IntegralContinuous Primitive IntegrationRules MeanValue Improper ImproperLine ImproperExp Pi

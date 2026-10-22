@@ -18,7 +18,7 @@
     4. Open subsets as unions of grid intervals
 
     Layer: Measure.
-    Dependencies: Hierarchy Operations, Notations, Orders, OrderedRing, Subsets,
+    Dependencies: Hierarchy Operations, Notations, Orders, Subsets,
     DiagonalSum;
     Reals Axioms, Ring, Order, Inequalities, Archimedean, Dist;
     Analysis Sequences; Numbers Linarith;
@@ -28,7 +28,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing Subsets DiagonalSum.
+From Quince.Hierarchy Require Import Operations Notations Orders Subsets DiagonalSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean Dist.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.

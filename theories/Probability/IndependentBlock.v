@@ -26,13 +26,13 @@
     LebesgueExpectation, ProbabilityMeasure; Measure IntegralLinear,
     Integrable, MeasurableReal, ExtendedReal, Borel, MeasurableMap,
     SigmaAlgebra; Analysis InfiniteProduct; Reals Axioms, Ring, Order,
-    MinMax, Parts; Hierarchy Operations, Notations, Orders, OrderedRing,
+    MinMax, Parts; Hierarchy Operations, Notations, Orders,
     RangeSum; HoTT Basics, Types, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
 From Quince.Reals Require Import Axioms Ring Order MinMax Parts.
 From Quince.Analysis Require Import InfiniteProduct.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal MeasurableReal

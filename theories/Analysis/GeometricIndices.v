@@ -15,13 +15,13 @@
     Layer: Analysis.
     Dependencies: Analysis SquareSums; Numbers Linarith; Reals Axioms,
     Ring, Order, Inequalities, Abs, Archimedean; Hierarchy Operations,
-    Notations, Orders, Monoid, Ring, OrderedRing, RangeSum; HoTT Basics,
+    Notations, Orders, RangeSum; HoTT Basics,
     Types, Spaces.Nat.Core, Spaces.Nat.Division.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Nat.Division.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring OrderedRing RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import SquareSums.

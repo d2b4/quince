@@ -12,19 +12,19 @@
     1. The product with the reciprocal
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsRing, RationalsField,
+    Dependencies: Rationals, RationalsRing,
     RationalsOrder, RationalsOrderedField, RationalsTactic,
     RationalsMinMax, Linarith, Cuts, CutsAdd, CutsBox, CutsMult, CutsSep,
-    CutsOrder, CutsInv, Hierarchy Operations, Notations, OrderedRing;
+    CutsOrder, CutsInv, Hierarchy Operations, Notations;
     HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing.
-From Quince.Numbers Require Import Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsTactic RationalsMinMax Linarith Cuts CutsAdd CutsBox CutsMult
-  CutsSep CutsOrder CutsInv.
+From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Numbers Require Import Rationals RationalsRing RationalsOrder
+ RationalsOrderedField RationalsTactic RationalsMinMax Linarith Cuts CutsAdd CutsBox CutsMult
+ CutsSep CutsOrder CutsInv.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The product with the reciprocal *)

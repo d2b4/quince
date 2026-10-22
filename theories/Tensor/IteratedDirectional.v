@@ -28,18 +28,16 @@
     TensorArray, Shape; Analysis ContinuousPartials, LineDerivative,
     DirectionalDerivative, Gradient, PartialIncrement,
     FrechetDerivative, Derivatives; LinearAlgebra DotProduct; Algebra
-    Module, FreeModule; Combinatorics ListSum; Reals Axioms, Ring, Inequalities;
-    Hierarchy Operations, Notations, Orders, Monoid, Ring, Field,
-    OrderedRing, OrderedField; HoTT Basics, Types, ExcludedMiddle,
-    Spaces.Nat.Core, Spaces.List.Core, Spaces.List.Theory,
-    Spaces.Finite.Fin.
+    Module, FreeModule; Combinatorics ListSum; Reals Axioms, Ring,
+    Inequalities; Hierarchy Operations, Notations, Orders; HoTT Basics,
+    Types, ExcludedMiddle, Spaces.Nat.Core, Spaces.List.Core,
+    Spaces.List.Theory, Spaces.Finite.Fin.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core Spaces.List.Core
   Spaces.List.Theory Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
-  OrderedField.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring Inequalities.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module FreeModule.

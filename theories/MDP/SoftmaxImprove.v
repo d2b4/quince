@@ -29,17 +29,17 @@
     Layer: MDP.
     Dependencies: SoftmaxStep, SoftmaxGradient, SoftmaxDirection,
     BanditLipschitz, BanditSoftmax, SoftmaxPolicy, StochasticPolicy,
-    OptimalPolicy, QValues, BellmanResidual, BellmanPolicy, BellmanOptimal, Mdp,
-    Pmf; Combinatorics ListSum, ListSumMap, FiniteSum, FiniteSumRing; Reals Axioms,
-    Ring, Order, Inequalities; Numbers Linarith; Hierarchy Operations,
-    Notations, Orders, Ring, OrderedRing, OrderedField; HoTT Basics,
-    Types, Spaces.List, Spaces.Finite, ExcludedMiddle.
+    OptimalPolicy, QValues, BellmanResidual, BellmanPolicy,
+    BellmanOptimal, Mdp, Pmf; Combinatorics ListSum, ListSumMap,
+    FiniteSum, FiniteSumRing; Reals Axioms, Ring, Order, Inequalities;
+    Numbers Linarith; Hierarchy Operations, Notations, Orders; HoTT
+    Basics, Types, Spaces.List, Spaces.Finite, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.List.Core Spaces.Finite.Fin Spaces.Finite.Finite
   ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Combinatorics Require Import ListSum ListSumMap FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.

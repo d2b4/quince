@@ -23,20 +23,20 @@
     Layer: Measure.
     Dependencies: SubSigma, L2Hilbert, LpSpaceComplete, LpComplete,
     LpSpace, LpIntegrable, MeasurableReal, Measure, Borel,
-    MeasurableMap, SigmaAlgebra, ExtendedReal; LinearAlgebra InnerProduct; Topology Space, Filter,
-    FilterConstructions, FilterLimit, Compact, Metric, MetricLimit, CompleteMetric,
-    ClosedLimit, InnerNorm, Parallelogram, NearestExists; Algebra Submodule; Numbers Linarith;
-    Reals Axioms, Order,
-    Inequalities; Hierarchy Operations, Notations, Orders, OrderedRing;
-    HoTT Basics, Types, Truncations, ExcludedMiddle, Projective,
-    Colimits.Quotient.
+    MeasurableMap, SigmaAlgebra, ExtendedReal; LinearAlgebra
+    InnerProduct; Topology Space, Filter, FilterConstructions,
+    FilterLimit, Compact, Metric, MetricLimit, CompleteMetric,
+    ClosedLimit, InnerNorm, Parallelogram, NearestExists; Algebra
+    Submodule; Numbers Linarith; Reals Axioms, Order, Inequalities;
+    Hierarchy Operations, Notations, Orders; HoTT Basics, Types,
+    Truncations, ExcludedMiddle, Projective, Colimits.Quotient.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
   Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.LinearAlgebra Require Import InnerProduct.

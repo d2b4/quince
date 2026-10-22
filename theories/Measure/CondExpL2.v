@@ -23,16 +23,17 @@
 
     Layer: Measure.
     Dependencies: L2Sub, L2Hilbert, LpSpace, SubSigma, Measure, Borel,
-    MeasurableMap, SigmaAlgebra, ExtendedReal; LinearAlgebra InnerProduct; Topology InnerNorm, Hilbert, Parallelogram, OrthoProjection; Numbers
-    Linarith; Reals Axioms, Order, Inequalities; Algebra Module; Hierarchy Operations,
-    Notations, Orders, OrderedRing; HoTT Basics, Types, ExcludedMiddle,
-    Projective.
+    MeasurableMap, SigmaAlgebra, ExtendedReal; LinearAlgebra
+    InnerProduct; Topology InnerNorm, Hilbert, Parallelogram,
+    OrthoProjection; Numbers Linarith; Reals Axioms, Order,
+    Inequalities; Algebra Module; Hierarchy Operations, Notations,
+    Orders; HoTT Basics, Types, ExcludedMiddle, Projective.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Projective.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module.

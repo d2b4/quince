@@ -23,14 +23,14 @@
     Layer: MDP.
     Dependencies: TsitsiklisScale; Analysis InfiniteProduct; Numbers
     Linarith; Reals Axioms, Ring, Order, Inequalities, MinMax; Hierarchy
-    Operations, Notations, Orders, OrderedRing, OrderedSquares; HoTT
+    Operations, Notations, Orders, OrderedSquares; HoTT
     Basics, Types.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import InfiniteProduct.

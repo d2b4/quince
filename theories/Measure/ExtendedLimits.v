@@ -22,13 +22,13 @@
     ExtendedReal, ExtendedSup, ExtendedSeries; Analysis Sequences,
     LimitOrder;
     Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs, Dist;
-    Hierarchy Operations, Notations, Orders, OrderedRing; HoTT Basics,
+    Hierarchy Operations, Notations, Orders; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
 From Quince.Analysis Require Import Sequences LimitOrder.
 From Quince.Numbers Require Import Linarith.

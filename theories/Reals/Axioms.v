@@ -65,13 +65,39 @@ Definition Rle (x y : R) : Type := (Rlt x y) + (x = y).
 Axiom R_archimedean_field : IsArchimedeanField R.
 #[export] Existing Instance R_archimedean_field.
 
-(** The substructures, named once so the projections below are short. *)
-Definition R_ordered_field : IsOrderedField R := _.
-Definition R_strict_ordered_ring : IsStrictOrderedRing R := _.
-Definition R_strict_order : IsStrictOrder R := _.
-Definition R_decfield : IsDecField R := _.
-Definition R_cring : IsCommutativeRing R := _.
-Definition R_ring : IsRing R := _.
+(** The substructures, named once so the projections below are short,
+    and exported as instances. Coq-HoTT sets [Loose Hint Behavior
+    "Strict"], so the [::] chains from [R_archimedean_field] down to
+    them are used only in a file that imports Hierarchy [OrderedRing],
+    [Field] and [Ring]; with these, importing this file is enough for
+    [linarith] and for a statement over a ring structure at [R]. Their
+    priority is low, so a file that imports those chains still finds
+    the instance terms it found before, which a lemma stated over an
+    ordered ring unifies with. [R_cring] is built from [R_ring], so
+    that its ring is the ordered ring's: a lemma over an ordered ring
+    unifies [ordered_ring_ring ?o] with [cring_ring R_cring]. *)
+#[export] Instance R_ordered_field : IsOrderedField R | 100 := _.
+#[export] Instance R_strict_ordered_ring : IsStrictOrderedRing R | 100 := _.
+#[export] Instance R_ordered_ring : IsOrderedRing R | 100 := _.
+#[export] Instance R_strict_order : IsStrictOrder R | 100 := _.
+#[export] Instance R_partial_order : IsPartialOrder R | 100 := _.
+#[export] Instance R_decfield : IsDecField R | 100 := _.
+#[export] Instance R_ring : IsRing R | 100 := ordered_ring_ring.
+#[export] Instance R_cring : IsCommutativeRing R | 100
+  := Build_IsCommutativeRing R _ _ _ _ _ R_ring cring_mult_comm.
+(** Search never reaches them through a projection of the hierarchy:
+    a file that imports [Ring] but not [Field] would otherwise find
+    [IsRing R] as [cring_ring R_cring] where it found [ordered_ring_ring
+    ...] before, and [linarith] reads two [fsum]s elaborated along the
+    two paths as two atoms. *)
+#[export] Hint Cut [ _* (ordered_field_decfield | ordered_field_strict_ordered_ring
+  | strict_ordered_ring_ordered_ring | strict_ordered_ring_strict_order
+  | ordered_ring_ring | ordered_ring_partial_order | strict_order_mere
+  | strict_order_irreflexive | strict_order_transitive | partial_order_preorder
+  | partial_order_antisymmetric | decfield_cring | cring_ring | ring_plus_group
+  | ring_mult_monoid)
+  (R_ordered_field | R_strict_ordered_ring | R_ordered_ring | R_strict_order
+  | R_partial_order | R_decfield | R_cring | R_ring) ] : typeclass_instances.
 Definition R_plus_group : IsAbGroup (A := R) plus zero neg := ring_plus_group.
 Definition R_plus_monoid : IsMonoid (A := R) plus zero
   := group_monoid (IsGroup := abgroup_group (IsAbGroup := R_plus_group)).

@@ -26,14 +26,14 @@
     Filtration, FiniteLebesgue, LebesgueExpectation, ProbabilityMeasure;
     Measure MeasurableSelect, Integrable, MeasurableReal, Measure, Borel,
     MeasurableMap, SigmaAlgebra; Numbers Linarith; Reals Axioms, Ring,
-    Order, Inequalities; Hierarchy Operations, Notations, Orders, Ring,
-    OrderedRing, HPropLattice, Subsets; HoTT Basics, Types,
+    Order, Inequalities; Hierarchy Operations, Notations, Orders,
+    HPropLattice, Subsets; HoTT Basics, Types,
     ExcludedMiddle, Spaces.Nat, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core Spaces.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal Integrable

@@ -18,13 +18,13 @@
     Layer: Analysis.
     Dependencies: MeanValue, Derivatives, ChainRule, FunctionLimits;
     Reals Axioms, Ring, Order, Inequalities, Abs, AbsTriangle; Numbers
-    Linarith; Hierarchy Operations, Notations, Orders, OrderedRing; HoTT
+    Linarith; Hierarchy Operations, Notations, Orders; HoTT
     Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Analysis Require Import FunctionLimits Derivatives ChainRule MeanValue.
 From Quince.Numbers Require Import Linarith.

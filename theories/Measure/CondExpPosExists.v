@@ -34,14 +34,14 @@
     ExtendedSeries, Borel, MeasurableMap, SigmaAlgebra, ExtendedSup,
     ExtendedReal; Numbers Linarith; Reals Axioms, Ring, Order,
     Inequalities, Abs, AbsTriangle, MinMax; Hierarchy Operations,
-    Notations, Orders, OrderedRing; HoTT Basics, Types, Truncations,
+    Notations, Orders; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Projective.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSup

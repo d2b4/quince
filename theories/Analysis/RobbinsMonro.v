@@ -27,14 +27,14 @@
 
     Layer: Analysis.
     Dependencies: Numbers Linarith; Reals Axioms, Ring, Order,
-    Inequalities, Abs, AbsTriangle, MinMax; Hierarchy Operations, Notations,
-    OrderedRing; HoTT Basics.
+    Inequalities, Abs, AbsTriangle, MinMax; Hierarchy Operations,
+    Notations; HoTT Basics.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Stdlib Require Import Setoid Morphisms Ring Field.

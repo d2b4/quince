@@ -31,7 +31,7 @@
     MeasureLimits, Measure, Borel, MeasurableMap, SigmaAlgebra,
     ExtendedReal, ExtendedSeries; Numbers Linarith; Reals Axioms, Ring,
     Order, Inequalities, Abs, Archimedean, Completeness; Hierarchy
-    Operations, Notations, Orders, OrderedRing, HPropLattice,
+    Operations, Notations, Orders, HPropLattice,
     CompleteLattice, Subsets; HoTT Basics, Types, Truncations,
     ExcludedMiddle.
 
@@ -39,8 +39,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPropLattice
-  CompleteLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice
+ CompleteLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Archimedean Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries

@@ -20,8 +20,8 @@
     3. [Q_min] and [Q_max]
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsRing, RationalsField,
-    RationalsOrder, RationalsOrderedField, RationalsTactic, Linarith, Hierarchy
+    Dependencies: Rationals, RationalsRing,
+    RationalsOrderedField, RationalsTactic, Linarith, Hierarchy
     Operations, Notations, Orders, OrderedRing, OrderedField,
     OrderedSquares, Lattice, LatticeOfOrder, DecidablePseudoOrder; HoTT
     Basics, Types;
@@ -32,8 +32,8 @@
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing OrderedField
   OrderedSquares Lattice LatticeOfOrder DecidablePseudoOrder.
-From Quince.Numbers Require Import Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsTactic Linarith.
+From Quince.Numbers Require Import Rationals RationalsRing
+ RationalsOrderedField RationalsTactic Linarith.
 From Stdlib Require Import Setoid Morphisms Ring.
 Local Open Scope hierarchy_scope.
 

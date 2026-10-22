@@ -25,15 +25,15 @@
     MeasureMonotone, MeasureContinuity; Analysis Sequences, Series,
     LimitAlgebra, LimitOrder; Reals Axioms, Ring, Order, Inequalities,
     Sum; Numbers Linarith; Hierarchy Operations, Notations, Orders,
-    OrderedRing, HPropLattice, Subsets, RangeSum; HoTT Basics, Types,
+    HPropLattice, Subsets, RangeSum; HoTT Basics, Types,
     Truncations, Universes.TruncType, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPropLattice Subsets
-  RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
+ RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Sum.
 From Quince.Analysis Require Import Sequences Series LimitAlgebra LimitOrder.
 From Quince.Measure Require Import SigmaAlgebra FiniteMeasure MeasureMonotone MeasureContinuity.

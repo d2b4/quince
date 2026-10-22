@@ -30,13 +30,13 @@
     Dependencies: StationaryNorm, Pmf, PmfExpectation; Analysis
     Sequences, LimitAlgebra, LimitOrder, PowLimit; Numbers Linarith;
     Reals Axioms, Ring, Order, Inequalities, Abs, Pow; Hierarchy
-    Operations, Notations, Orders, Ring, OrderedRing; HoTT Basics,
+    Operations, Notations, Orders; HoTT Basics,
     Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder PowLimit.

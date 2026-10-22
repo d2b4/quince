@@ -28,19 +28,19 @@
 
     Layer: Topology.
     Dependencies: Space, Filter, FilterConstructions, FilterLimit,
-    Metric, MetricLimit, RealMetric, CompleteMetric,
-    InnerNorm; Analysis Sqrt, VectorBounds; LinearAlgebra DotProduct,
-    EuclideanNorm, InnerProduct; Algebra Module, FreeModule; Combinatorics ListSum, FiniteSumRing;
-    Reals Axioms, Ring, Order, Inequalities, Abs, Dist; Hierarchy
-    Operations, Notations, Orders, HPropLattice, Subsets; HoTT Basics,
-    Types, Truncations, Spaces.Finite.
+    Metric, MetricLimit, RealMetric, CompleteMetric, InnerNorm; Analysis
+    Sqrt, VectorBounds; LinearAlgebra DotProduct, EuclideanNorm,
+    InnerProduct; Algebra Module, FreeModule; Combinatorics ListSum,
+    FiniteSumRing; Reals Axioms, Ring, Order, Inequalities, Abs, Dist;
+    Hierarchy Operations, Notations, Orders, HPropLattice, Subsets; HoTT
+    Basics, Types, Truncations, Spaces.Finite.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
-  OrderedField OrderedSquares HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders
+ OrderedSquares HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule.

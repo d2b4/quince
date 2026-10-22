@@ -23,13 +23,13 @@
     Continuity, Derivatives, Integral, IntegralLinear, Primitive,
     IntegrationRules, Pi, Reciprocal, TaylorPoly, TrigSeries,
     TrigDerivative, TrigIdentities, CosZero; Numbers Linarith; Hierarchy
-    Operations, Notations, OrderedRing, OrderedSquares; HoTT Basics,
+    Operations, Notations, OrderedSquares; HoTT Basics,
     Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Derivatives Integral IntegralLinear Primitive

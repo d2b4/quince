@@ -26,13 +26,13 @@
     Dependencies: Int, Rationals, RationalsOrder,
     RationalsOrderedField, RationalsReduce, LinearForm, LinearConstraint,
     Combinatorics ListConcat, Hierarchy
-    Operations, Notations, Orders, Ring, OrderedRing, OrderedField,
+    Operations, Notations, Orders, OrderedRing, OrderedField,
     HoTT Basics, Types, Spaces.Nat, Spaces.List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Hierarchy Require Import OrderedRing OrderedField.
 From Quince.Combinatorics Require Import ListConcat.
 From Quince.Numbers Require Import Int Rationals RationalsOrder RationalsOrderedField

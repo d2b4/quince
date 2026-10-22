@@ -43,16 +43,15 @@
     Layer: MDP.
     Dependencies: Pmf, PmfFunctor, PmfExpectation, PmfSeries; Analysis
     Sequences, LimitAlgebra, Series, AbsoluteSeries, GeometricSeries,
-    FiniteMax; Reals Axioms, Ring, Order, Inequalities, Abs, AbsTriangle, Pow, Sum;
-    Numbers Linarith; Hierarchy Operations, Notations, Orders, Ring,
-    OrderedRing, OrderedField; HoTT Basics, Types, Spaces.Nat,
-    Spaces.Finite.
+    FiniteMax; Reals Axioms, Ring, Order, Inequalities, Abs,
+    AbsTriangle, Pow, Sum; Numbers Linarith; Hierarchy Operations,
+    Notations, Orders; HoTT Basics, Types, Spaces.Nat, Spaces.Finite.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Pow Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra Series AbsoluteSeries

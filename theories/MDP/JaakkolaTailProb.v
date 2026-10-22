@@ -42,14 +42,14 @@
     Measure, SigmaAlgebra; Analysis Sequences, ProductDivergent,
     InfiniteProduct; Numbers Linarith; Reals Axioms, Ring, Order,
     Inequalities, Abs, Dist, Pow; Hierarchy Operations, Notations,
-    Orders, OrderedRing, RangeSum, HPropLattice, Subsets; HoTT Basics,
+    Orders, RangeSum, HPropLattice, Subsets; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Spaces.Nat.Core, Spaces.Finite.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core Spaces.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences ProductDivergent InfiniteProduct.

@@ -28,13 +28,13 @@
     Measure, SigmaAlgebra, MeasurableMap, ExtendedReal, ExtendedSeries;
     Analysis DarbouxSums, Integral; Topology CompactInterval; Numbers
     Linarith; Reals Axioms, Ring, Order, Inequalities, Abs, MinMax;
-    Hierarchy Operations, Notations, Orders, OrderedRing; HoTT Basics,
+    Hierarchy Operations, Notations, Orders; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Projective.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import DarbouxSums Integral.

@@ -30,7 +30,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Subsets OrderedRing OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations Subsets OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Inequalities Sum Completeness.
 From Quince.Analysis Require Import Sequences.
 From Quince.Measure Require Import IntervalLength.

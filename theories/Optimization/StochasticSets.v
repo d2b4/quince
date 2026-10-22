@@ -34,14 +34,14 @@
     LpIntegrable, IntegrableSets, IndicatorReal; Algebra Module,
     FreeModule; LinearAlgebra DotProduct, EuclideanNorm; Reals Axioms,
     Ring, Order, Inequalities; Numbers Linarith; Hierarchy Operations,
-    Notations, Orders, Ring, Field, OrderedRing, HPropLattice, Subsets;
+    Notations, Orders, HPropLattice, Subsets;
     HoTT Basics, Types, ExcludedMiddle, Fin.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring Field OrderedRing HPropLattice
-  Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice
+ Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.

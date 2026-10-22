@@ -27,14 +27,14 @@
     DominatedConvergence, Integrable, MeasurableReal, Measure, Borel,
     MeasurableMap, SigmaAlgebra, ExtendedReal; Numbers Linarith; Reals
     Axioms, Ring, Order; Hierarchy Operations, Notations, Orders,
-    OrderedRing, HPropLattice, Subsets; HoTT Basics, Types, Truncations,
+    HPropLattice, Subsets; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Spaces.Nat.Core.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure

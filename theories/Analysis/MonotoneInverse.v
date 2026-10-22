@@ -20,13 +20,13 @@
     Layer: Analysis.
     Dependencies: IntermediateValue; Reals Axioms, Ring, Order,
     Inequalities, MinMax, Dist; Analysis Sequences, FunctionLimits,
-    Continuity, ExtremeValue; Hierarchy Operations, Notations,
-    OrderedRing; Numbers Linarith; HoTT Basics, Types, Truncations.
+    Continuity, ExtremeValue; Hierarchy Operations, Notations; Numbers
+    Linarith; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Dist.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity ExtremeValue
   IntermediateValue.

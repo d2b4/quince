@@ -14,17 +14,17 @@
     3. Differences of products over a box
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsRing, RationalsField,
-    RationalsOrder, RationalsOrderedField, RationalsTactic,
-    RationalsMinMax, Linarith, Hierarchy Operations, Notations, OrderedRing; HoTT
-    Basics, Types; Stdlib Setoid, Morphisms, Ring.
+    Dependencies: Rationals, RationalsOrder, RationalsOrderedField,
+    RationalsTactic, RationalsMinMax, Linarith, Hierarchy Operations,
+    Notations, OrderedRing; HoTT Basics, Types; Stdlib Setoid,
+    Morphisms, Ring.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing.
-From Quince.Numbers Require Import Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsTactic RationalsMinMax Linarith.
+From Quince.Numbers Require Import Rationals RationalsOrder
+ RationalsOrderedField RationalsTactic RationalsMinMax Linarith.
 From Stdlib Require Import Setoid Morphisms Ring.
 Local Open Scope hierarchy_scope.
 

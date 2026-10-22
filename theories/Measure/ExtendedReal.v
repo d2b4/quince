@@ -25,14 +25,14 @@
     4. Multiplication
 
     Layer: Measure.
-    Dependencies: Numbers Linarith; Reals Axioms,
-    Ring, Order, Inequalities; Hierarchy Operations, Notations, Orders,
-    OrderedRing; HoTT Basics, Types.
+    Dependencies: Numbers Linarith; Reals Axioms, Ring, Order,
+    Inequalities; Hierarchy Operations, Notations, Orders; HoTT Basics,
+    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 

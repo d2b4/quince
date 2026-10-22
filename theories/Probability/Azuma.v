@@ -27,14 +27,14 @@
     ProbabilityMeasure; Measure IntegrableSets, IndicatorReal, Integrable,
     Measure, MeasurableReal, MeasurableMap, Borel, SigmaAlgebra; Analysis
     Exp, HoeffdingBound; Numbers Linarith; Reals Axioms, Ring, Order,
-    Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations, Ring,
-    OrderedRing, HPropLattice, RangeSum; HoTT Basics, Types,
+    Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations,
+    HPropLattice, RangeSum; HoTT Basics, Types,
     ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Ring OrderedRing HPropLattice RangeSum.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp HoeffdingBound.

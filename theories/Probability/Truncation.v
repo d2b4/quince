@@ -24,13 +24,13 @@
     MeasurableMap, SigmaAlgebra; Analysis GeometricIndices, SquareSums,
     Sequences; Numbers Linarith; Reals Axioms, Ring, Order, Inequalities,
     Abs, Archimedean, Dist; Hierarchy Operations, Notations, Orders,
-    Monoid, Ring, OrderedRing, RangeSum; HoTT Basics, Types,
+    RangeSum; HoTT Basics, Types,
     Truncations.Core, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring OrderedRing RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Archimedean Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences SquareSums GeometricIndices.

@@ -38,13 +38,13 @@
     FTC, Primitive, ImproperLine, ImproperAlgebra, ImproperSubstitution,
     GaussianDerivative, LimitAtInfinity; Reals Axioms, Ring, Order,
     Inequalities, Abs, AbsTriangle, Dist, MinMax; Numbers Linarith;
-    Hierarchy Operations, Notations, Orders, OrderedRing; HoTT Basics,
+    Hierarchy Operations, Notations, Orders; HoTT Basics,
     Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives ChainRule Reciprocal
   MeanValue Integral IntegralContinuous FTC Primitive ImproperLine ImproperAlgebra ImproperSubstitution

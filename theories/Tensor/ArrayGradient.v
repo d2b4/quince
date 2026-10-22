@@ -27,14 +27,13 @@
     Dependencies: JacobianArray, TensorArray, Shape; Analysis
     GradientProduct, Gradient, FrechetDerivative; LinearAlgebra
     DotProduct; Algebra Module, ModuleHom, FreeModule, MatrixRing;
-    Reals Axioms, Ring; Hierarchy Operations, Notations, Monoid, Ring,
-    Field, OrderedRing, OrderedField; HoTT Basics, Types,
+    Reals Axioms, Ring; Hierarchy Operations, Notations; HoTT Basics, Types,
     Spaces.List.Core, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.List.Core Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field OrderedRing OrderedField.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Algebra Require Import Module ModuleHom FreeModule MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct.

@@ -27,7 +27,7 @@
     SeriesThresholds, AbsoluteSeries, Series, Sequences,
     InfiniteProduct, Sqrt; Numbers Linarith; Reals Axioms, Ring, Order,
     Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations,
-    Orders, OrderedRing, HPropLattice, Subsets, RangeSum,
+    Orders, HPropLattice, Subsets, RangeSum,
     OrderedSquares; HoTT Basics, Types, Truncations, ExcludedMiddle,
     Spaces.Nat.
 
@@ -35,8 +35,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPropLattice Subsets
-  RangeSum OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
+ RangeSum OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import InfiniteProduct Sqrt Sequences Series AbsoluteSeries SeriesThresholds.

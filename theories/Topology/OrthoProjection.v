@@ -31,20 +31,19 @@
     6. Pythagoras
 
     Layer: Topology.
-    Dependencies: Space, Metric, Compact, CompleteMetric,
-    InnerNorm, Hilbert, Parallelogram, NearestPoint, NearestExists; LinearAlgebra InnerProduct;
-    Algebra Subgroup, Module, Submodule,
-    Convex;
-    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities; Hierarchy
-    Operations, Notations, Orders, Monoid, Ring, Field, OrderedRing,
-    OrderedField, OrderedSquares, HPropLattice, Subsets; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Projective.
+    Dependencies: Space, Metric, Compact, CompleteMetric, InnerNorm,
+    Hilbert, Parallelogram, NearestPoint, NearestExists; LinearAlgebra
+    InnerProduct; Algebra Subgroup, Module, Submodule, Convex; Numbers
+    Linarith; Reals Axioms, Ring, Order, Inequalities; Hierarchy
+    Operations, Notations, Orders, Monoid, OrderedSquares, HPropLattice,
+    Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle,
+    Projective.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Group Ring Field OrderedRing
-  OrderedField OrderedSquares HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Group
+ OrderedSquares HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Algebra Require Import Subgroup Module Submodule Convex.
 From Quince.Numbers Require Import Linarith.

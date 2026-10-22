@@ -13,18 +13,18 @@
     1. The constructive ordered field
 
     Layer: Numbers.
-    Dependencies: Int, Rationals, RationalsRing, RationalsField,
-    RationalsOrder, RationalsOrderedField, RationalsMinMax; Hierarchy
-    Operations, Notations, Orders, Ring, Field, OrderedRing,
+    Dependencies: Int, Rationals, RationalsField,
+    RationalsOrderedField, RationalsMinMax; Hierarchy
+    Operations, Notations, Orders, Field,
     ConstructiveOrderedField, DecidablePseudoOrder; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring Field OrderedRing
-  ConstructiveOrderedField DecidablePseudoOrder.
-From Quince.Numbers Require Import Int Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsMinMax.
+From Quince.Hierarchy Require Import Operations Notations Orders Field
+ ConstructiveOrderedField DecidablePseudoOrder.
+From Quince.Numbers Require Import Int Rationals RationalsField
+ RationalsOrderedField RationalsMinMax.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The constructive ordered field *)

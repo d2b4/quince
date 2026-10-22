@@ -25,7 +25,7 @@
     Dependencies: Caratheodory, ExtendedSeries, ExtendedSup,
     ExtendedReal, OuterMeasure, IntervalLength; Numbers Linarith;
     Analysis Sequences; Reals Axioms, Ring, Order, Inequalities, Sum;
-    Hierarchy Operations, Notations, Orders, Ring, OrderedRing, Monoid,
+    Hierarchy Operations, Notations, Orders, Ring, Monoid,
     RangeSum, DiagonalSum, HPropLattice, CompleteLattice, Subsets; HoTT
     Basics, Types, Truncations, Universes.TruncType, ExcludedMiddle,
     Projective, Spaces.Nat.
@@ -34,8 +34,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Projective Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing Monoid RangeSum
-  DiagonalSum HPropLattice CompleteLattice Subsets OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations Orders Ring Monoid RangeSum
+ DiagonalSum HPropLattice CompleteLattice Subsets OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Sum.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.

@@ -9,13 +9,13 @@
     https://statproofbook.github.io/P/slr-olsvar.
     Layer: StatsBook.
     Dependencies: Combinatorics/ListSum, ListSumMap, ListMap2; Reals/Axioms,
-    Ring, Order, Inequalities; StatsBook/StatsLibList.
+    Order, Inequalities; StatsBook/StatsLibList.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Combinatorics Require Import ListSum ListSumMap ListMap2.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.StatsBook Require Import StatsLibList.

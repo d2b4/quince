@@ -34,7 +34,7 @@
     ProductDivergent, InfiniteProduct, AveragingLimit, PowerProduct;
     Numbers Linarith; Reals Axioms, Ring, Order, Inequalities,
     Archimedean, Abs, Dist, MinMax, Pow; Hierarchy Operations,
-    Notations, Orders, OrderedRing, DecField, RangeSum, HPropLattice, Subsets;
+    Notations, Orders, DecField, RangeSum, HPropLattice, Subsets;
     HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core,
     Spaces.Finite.
 
@@ -42,8 +42,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core Spaces.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing DecField RangeSum HPropLattice
-  Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders DecField RangeSum HPropLattice
+ Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean Abs Dist MinMax Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitOrder ProductDivergent InfiniteProduct AveragingLimit

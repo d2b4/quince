@@ -43,7 +43,7 @@
     SupMetric, Contraction; Analysis Sequences, LimitAlgebra,
     ProductDivergent; Numbers Linarith; Reals Axioms, Ring, Order,
     Inequalities, Abs, Dist; Hierarchy Operations, Notations, Orders,
-    OrderedRing, HPropLattice, Subsets, RangeSum; HoTT Basics, Types,
+    HPropLattice, Subsets, RangeSum; HoTT Basics, Types,
     Truncations, ExcludedMiddle, Projective, Spaces.Nat, Spaces.Finite.
 
     License: Apache-2.0; adapted from FormalML, notice in
@@ -51,7 +51,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Spaces.Nat.Core
   Spaces.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPropLattice Subsets RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra ProductDivergent.

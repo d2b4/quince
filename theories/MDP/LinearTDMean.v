@@ -28,13 +28,13 @@
     VectorBounds; Probability FiniteSpace; Combinatorics ListSum,
     FiniteSum, FiniteSumRing; Numbers Linarith; Reals
     Axioms, Ring, Order, Inequalities; Hierarchy Operations, Notations,
-    Orders, Ring, OrderedRing, OrderedSquares; HoTT Basics, Types,
+    Orders, OrderedSquares; HoTT Basics, Types,
     Spaces.Finite.Fin.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Numbers Require Import Linarith.

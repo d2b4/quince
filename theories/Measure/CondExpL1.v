@@ -28,7 +28,7 @@
     LpIntegrable, IndicatorReal, IntegralAE, Integrable, AlmostEverywhere,
     MeasurableReal, Measure, Borel, MeasurableMap, SigmaAlgebra,
     ExtendedReal; Numbers Linarith; Reals Axioms, Ring, Order,
-    Inequalities; Hierarchy Operations, Notations, Orders, OrderedRing;
+    Inequalities; Hierarchy Operations, Notations, Orders;
     HoTT Basics, Types, Truncations, ExcludedMiddle, Projective,
     Colimits.Quotient.
 
@@ -37,7 +37,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
   Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure

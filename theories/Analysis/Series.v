@@ -20,13 +20,13 @@
     Layer: Analysis.
     Dependencies: Sequences, LimitAlgebra, LimitOrder, Reals Axioms,
     Ring, Order, Inequalities, Dist, Sum, Hierarchy Operations,
-    Notations, Monoid, Ring, OrderedRing and RangeSum, HoTT Basics,
+    Notations, Ring and RangeSum, HoTT Basics,
     Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring OrderedRing RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Ring RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Dist Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder.
 From Stdlib Require Import Setoid Morphisms Ring Field.

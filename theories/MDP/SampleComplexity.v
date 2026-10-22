@@ -35,19 +35,19 @@
     Dependencies: EmpiricalPmf, PerformanceDifference, BellmanResidual,
     Mdp, Pmf, PmfExpectation; Probability Hoeffding, FiniteUnion,
     FiniteSpace, MarkovIntegral, SubGaussian, Independence,
-    LebesgueExpectation, ProbabilityMeasure; Measure SigmaAlgebra, MeasurableMap, Borel,
-    MeasurableReal, Integrable; Analysis Exp; Combinatorics FiniteSum,
-    FiniteSumRing; Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs, AbsTriangle;
-    Hierarchy Operations, Notations, Orders, Ring, OrderedRing,
-    OrderedField, HPropLattice, Subsets, RangeSum; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Spaces.Finite.
+    LebesgueExpectation, ProbabilityMeasure; Measure SigmaAlgebra,
+    MeasurableMap, Borel, MeasurableReal, Integrable; Analysis Exp;
+    Combinatorics FiniteSum, FiniteSumRing; Numbers Linarith; Reals
+    Axioms, Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy
+    Operations, Notations, Orders, HPropLattice, Subsets, RangeSum; HoTT
+    Basics, Types, Truncations, ExcludedMiddle, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Finite.Fin Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField
-  HPropLattice Subsets RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders
+ HPropLattice Subsets RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp.

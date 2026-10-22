@@ -31,20 +31,20 @@
     Dependencies: Reals Axioms, Ring, Order, Inequalities, Abs; Analysis
     Sequences, CauchyComplete, AbsoluteSeries, LimitAlgebra; Numbers
     Linarith; Measure SigmaAlgebra, MeasurableMap, Borel, ExtendedReal,
-    ExtendedSup, ExtendedSupSet, ExtendedSeries, Measure, MeasurableExtended, Integral,
-    IntegralAdditive, IntegralAE, IntegralScaling, Integrable,
-    IntegralLinear, AlmostEverywhere, AELimit, ExtendedLimits,
-    LebesgueHalfLine, RealDense; Probability Filtration, Martingale,
-    Upcrossings, UpcrossingStates, UpcrossingInequality, Oscillation,
-    UpcrossingCount; Hierarchy Operations, Notations, Orders,
-    OrderedRing, HPropLattice, Subsets; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Spaces.Nat.
+    ExtendedSup, ExtendedSupSet, ExtendedSeries, Measure,
+    MeasurableExtended, Integral, IntegralAdditive, IntegralAE,
+    IntegralScaling, Integrable, IntegralLinear, AlmostEverywhere,
+    AELimit, ExtendedLimits, LebesgueHalfLine, RealDense; Probability
+    Filtration, Martingale, Upcrossings, UpcrossingStates,
+    UpcrossingInequality, Oscillation, UpcrossingCount; Hierarchy
+    Operations, Notations, Orders, HPropLattice, Subsets; HoTT Basics,
+    Types, Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
 From Quince.Analysis Require Import Sequences CauchyComplete AbsoluteSeries LimitAlgebra.
 From Quince.Numbers Require Import Linarith.

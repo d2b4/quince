@@ -27,14 +27,14 @@
     Dependencies: Reals Axioms, Ring, Order, Inequalities, Abs, Dist,
     Completeness; Analysis Sequences, CauchyComplete, AbsoluteSeries;
     Measure RealDense; Numbers Linarith; Hierarchy Operations, Notations,
-    Orders, OrderedRing; HoTT Basics, Types, Truncations, ExcludedMiddle,
+    Orders; HoTT Basics, Types, Truncations, ExcludedMiddle,
     Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist Completeness.
 From Quince.Analysis Require Import Sequences CauchyComplete AbsoluteSeries.
 From Quince.Numbers Require Import Linarith.

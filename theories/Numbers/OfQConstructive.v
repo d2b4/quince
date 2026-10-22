@@ -24,7 +24,7 @@
     5. Agreement with [of_Q]; the rationals
 
     Layer: Numbers.
-    Dependencies: Int, Rationals, RationalsRing, RationalsField,
+    Dependencies: Int, Rationals, RationalsField,
     RationalsOrder, RationalsOrderedField, RationalsMinMax,
     RationalsConstructive, IntSign, OfInt, OfQ, OfQOrder; Hierarchy
     Operations, Notations, Orders, Apartness, Monoid, Ring, ApartRing,
@@ -39,9 +39,9 @@ From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.
 From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Ring ApartRing
   Field ConstructiveField PseudoOrder PseudoOrderedRing ConstructiveOrderedField OrderedRing
   OrderedField DecidablePseudoOrder.
-From Quince.Numbers Require Import Int Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField
-  IntSign OfInt OfQ OfQOrder RationalsMinMax RationalsConstructive.
+From Quince.Numbers Require Import Int Rationals RationalsField RationalsOrder
+ RationalsOrderedField
+ IntSign OfInt OfQ OfQOrder RationalsMinMax RationalsConstructive.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Positive integers in a pseudo-ordered ring *)

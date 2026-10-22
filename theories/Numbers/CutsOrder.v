@@ -15,7 +15,7 @@
     3. Rational cuts
 
     Layer: Numbers.
-    Dependencies: Rationals, RationalsOrder, RationalsOrderedField,
+    Dependencies: Rationals, RationalsOrderedField,
     RationalsTactic, RationalsMinMax, Cuts, CutsSep, Hierarchy
     Operations, Notations; HoTT Basics, Types, Truncations.
 
@@ -23,8 +23,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Numbers Require Import Rationals RationalsOrder RationalsOrderedField RationalsTactic
-  RationalsMinMax Cuts CutsSep.
+From Quince.Numbers Require Import Rationals RationalsOrderedField RationalsTactic
+ RationalsMinMax Cuts CutsSep.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The strict order *)

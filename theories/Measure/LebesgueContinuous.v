@@ -16,13 +16,13 @@
     MeasurableMap; Analysis Continuity, ExtremeValue, Integral,
     IntegralContinuous; Topology RealMetric, CompactInterval; Numbers
     Linarith; Reals Axioms, Order, Inequalities, Abs, MinMax; Hierarchy
-    Operations, Notations, Orders, OrderedRing; HoTT Basics, Types,
+    Operations, Notations, Orders; HoTT Basics, Types,
     Truncations, ExcludedMiddle, Projective.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity ExtremeValue Integral IntegralContinuous.

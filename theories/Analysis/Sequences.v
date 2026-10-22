@@ -18,13 +18,13 @@
 
     Layer: Analysis.
     Dependencies: Reals Axioms, Ring, Order, Inequalities, Abs,
-    AbsTriangle, Dist, Hierarchy Operations, Notations, OrderedRing;
+    AbsTriangle, Dist, Hierarchy Operations, Notations;
     Numbers Linarith, HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Stdlib Require Import Setoid Morphisms Ring Field.

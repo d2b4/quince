@@ -26,13 +26,13 @@
     Integrable, Borel, MeasurableMap, SigmaAlgebra; Analysis Exp,
     ExpDerivative, Derivatives, Continuity, HoeffdingBound; Numbers
     Linarith; Reals Axioms, Ring, Order, Inequalities, Abs; Hierarchy
-    Operations, Notations, Orders, OrderedRing, HPropLattice, Subsets;
+    Operations, Notations, Orders, HPropLattice, Subsets;
     HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp ExpDerivative Derivatives Continuity HoeffdingBound.

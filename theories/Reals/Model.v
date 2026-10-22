@@ -12,12 +12,12 @@
 
     Layer: Reals.
     Dependencies: Axioms, Completeness; Hierarchy Operations,
-    Notations, OrderedRing, CompleteField; HoTT Basics.
+    Notations, CompleteField; HoTT Basics.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing CompleteField.
+From Quince.Hierarchy Require Import Operations Notations CompleteField.
 From Quince.Reals Require Import Axioms Completeness.
 Local Open Scope hierarchy_scope.
 

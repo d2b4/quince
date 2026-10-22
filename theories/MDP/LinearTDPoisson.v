@@ -26,13 +26,13 @@
     Dependencies: ChainPoissonFinite, ChainMixing, LinearTDMean,
     StationaryNorm, Pmf, PmfExpectation; Probability FiniteSpace;
     Combinatorics ListSum, FiniteSum, FiniteSumRing; Reals Axioms, Ring,
-    Order, Abs; Hierarchy Operations, Notations, Orders, Ring,
+    Order, Abs; Hierarchy Operations, Notations, Orders,
     OrderedRing; HoTT Basics, Spaces.Nat, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Spaces.Nat.Core Spaces.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
 From Quince.Reals Require Import Axioms Ring Order Abs.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Probability Require Import FiniteSpace.

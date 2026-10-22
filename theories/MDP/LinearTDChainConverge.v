@@ -32,15 +32,15 @@
     Borel, MeasurableMap, SigmaAlgebra; Analysis RobbinsSiegmundPath,
     LimitOrder, LimitAlgebra, ProductDivergent, Sequences, Series;
     Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs, Sum;
-    Hierarchy Operations, Notations, Orders, Ring, OrderedRing,
+    Hierarchy Operations, Notations, Orders,
     HPropLattice, Subsets, RangeSum; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Spaces.Nat, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations ExcludedMiddle Spaces.Nat.Core Spaces.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing HPropLattice Subsets
-  RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
+ RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series LimitAlgebra LimitOrder ProductDivergent

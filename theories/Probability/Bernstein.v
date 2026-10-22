@@ -24,12 +24,12 @@
     Dependencies: BinomialMoments; Analysis PolyFun, UniformContinuity;
     Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs,
     AbsTriangle, Dist, Archimedean, Sum; Hierarchy Operations,
-    Notations, OrderedRing; HoTT Basics, Types, Spaces.Nat.Core.
+    Notations; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist Archimedean Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import PolyFun UniformContinuity.

@@ -35,15 +35,15 @@
     MeasurableMap, Borel, Integrable; Analysis Sequences, Continuity,
     LimitAlgebra, UniformContinuity, MonotoneContinuity; Reals Axioms,
     Ring, Order, Inequalities, Abs, MinMax, Dist, Archimedean; Numbers
-    Linarith; Hierarchy Operations, Notations, Orders, Ring, OrderedRing,
-    OrderedField, HPropLattice; HoTT Basics, Types, Truncations,
+    Linarith; Hierarchy Operations, Notations, Orders,
+    HPropLattice; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField
-  HPropLattice.
+From Quince.Hierarchy Require Import Operations Notations Orders
+ HPropLattice.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax Dist Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Continuity LimitAlgebra UniformContinuity

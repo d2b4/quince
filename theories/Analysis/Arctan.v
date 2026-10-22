@@ -18,14 +18,14 @@
     Layer: Analysis.
     Dependencies: Reals Axioms, Ring, Order, Inequalities; Analysis
     Continuity, Derivatives, Integral, Primitive, Pi, IntermediateValue,
-    TrigSeries, TrigDerivative, TrigIdentities, CosZero, Tan; Numbers Linarith;
-    Hierarchy Operations, Notations, OrderedRing; HoTT Basics, Types,
+    TrigSeries, TrigDerivative, TrigIdentities, CosZero, Tan; Numbers
+    Linarith; Hierarchy Operations, Notations; HoTT Basics, Types,
     ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Derivatives Integral Primitive Pi

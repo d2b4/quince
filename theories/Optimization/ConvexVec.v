@@ -23,15 +23,15 @@
     Derivatives, FrechetDerivative, DirectionalDerivative, Gradient,
     LineDerivative; LinearAlgebra DotProduct; Algebra Module,
     FreeModule, Convex; Reals Axioms, Ring, Order, Inequalities; Hierarchy
-    Operations, Notations, Orders, Monoid, Ring, Field, OrderedRing,
+    Operations, Notations, Orders,
     HPropLattice, Subsets; HoTT Basics, Types,
     Spaces.Finite.Fin.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
-  HPropLattice Subsets OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations Orders
+ HPropLattice Subsets OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Algebra Require Import Module FreeModule Convex.
 From Quince.LinearAlgebra Require Import DotProduct.

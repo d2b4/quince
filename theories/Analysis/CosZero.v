@@ -17,15 +17,15 @@
 
     Layer: Analysis.
     Dependencies: Reals Axioms, Ring, Order, Inequalities; Analysis
-    Continuity, Derivatives, ExtremeValue, MeanValue, TaylorPoly, IntermediateValue,
-    MonotoneInverse, TrigSeries, TrigDerivative, TrigIdentities; Numbers
-    Linarith; Hierarchy Operations, Notations, OrderedRing,
+    Continuity, Derivatives, ExtremeValue, MeanValue, TaylorPoly,
+    IntermediateValue, MonotoneInverse, TrigSeries, TrigDerivative,
+    TrigIdentities; Numbers Linarith; Hierarchy Operations, Notations,
     OrderedSquares; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Derivatives ExtremeValue MeanValue TaylorPoly

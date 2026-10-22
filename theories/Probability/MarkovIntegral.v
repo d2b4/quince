@@ -19,14 +19,14 @@
     IndicatorReal, IntegralLinear, Integrable, MeasurableReal, Measure,
     ExtendedSeries, ExtendedReal, Borel, MeasurableMap, SigmaAlgebra;
     Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs,
-    AbsTriangle; Hierarchy Operations, Notations, Orders, OrderedRing,
+    AbsTriangle; Hierarchy Operations, Notations, Orders,
     HPropLattice;
     HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPropLattice.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries

@@ -23,15 +23,15 @@
     Measure, Borel, MeasurableMap, SigmaAlgebra, ExtendedReal,
     ExtendedSeries; Analysis RealPower; Numbers Linarith; Reals Axioms,
     Ring, Order, Inequalities, Abs, Archimedean; Hierarchy Operations,
-    Notations, Orders, OrderedRing, HPropLattice, CompleteLattice,
+    Notations, Orders, HPropLattice, CompleteLattice,
     Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle,
     Spaces.List.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPropLattice
-  CompleteLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice
+ CompleteLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import RealPower.

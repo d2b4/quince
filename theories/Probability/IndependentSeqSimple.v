@@ -25,14 +25,14 @@
     SimpleIntegral, IndicatorReal, MeasurableReal, MeasurableMap, Borel,
     SigmaAlgebra, ExtendedReal; Analysis InfiniteProduct; Reals Axioms,
     Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy Operations,
-    Notations, Orders, OrderedRing, HPropLattice, Subsets, RangeSum; HoTT
+    Notations, Orders, HPropLattice, Subsets, RangeSum; HoTT
     Basics, Types, ExcludedMiddle, Spaces.Nat.Core, Spaces.List.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing HPropLattice Subsets
-  RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
+ RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Analysis Require Import InfiniteProduct.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal MeasurableReal

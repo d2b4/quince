@@ -18,7 +18,7 @@
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring OrderedRing RangeSum.
+From Quince.Hierarchy Require Import Operations Notations RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean.
 From Quince.StatsBook Require Import StatsLibRange Anova2Means.
 Local Open Scope hierarchy_scope.

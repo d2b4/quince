@@ -22,13 +22,13 @@
     Dependencies: ParamCover, UniformContinuity, IntermediateValue,
     Integral, IntegralLinear; Reals Axioms, Ring, Order, Inequalities,
     Abs, AbsTriangle, Dist; Analysis Sequences, FunctionLimits,
-    Continuity; Hierarchy Operations, Notations, OrderedRing; Numbers
+    Continuity; Hierarchy Operations, Notations; Numbers
     Linarith; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity UniformContinuity
   IntermediateValue Integral IntegralLinear ParamCover.

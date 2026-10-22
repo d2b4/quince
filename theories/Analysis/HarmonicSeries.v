@@ -37,14 +37,14 @@
     SquareSums, Ln, Exp, Sequences, LimitAlgebra, LimitOrder, Series,
     AbsoluteSeries; Numbers Linarith; Reals Axioms, Ring, Order,
     Inequalities, Abs, Archimedean, Sum; Hierarchy Operations,
-    Notations, Ring, RangeSum, OrderedRing, OrderedSquares; HoTT Basics,
+    Notations, Ring, RangeSum, OrderedSquares; HoTT Basics,
     Types, Truncations, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Ring RangeSum OrderedRing OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations Ring RangeSum OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Archimedean Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Sequences LimitAlgebra LimitOrder Series

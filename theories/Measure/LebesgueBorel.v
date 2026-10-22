@@ -23,7 +23,7 @@
     ExtendedReal, OuterMeasure, IntervalLength; Topology Space,
     RealMetric, CompactInterval; Numbers Linarith; Reals Axioms, Ring,
     Order, Inequalities, Archimedean; Hierarchy Operations, Notations,
-    Orders, OrderedRing, HPropLattice, CompleteLattice, Subsets; HoTT
+    Orders, HPropLattice, CompleteLattice, Subsets; HoTT
     Basics, Types, Truncations, Universes.TruncType, ExcludedMiddle,
     Projective.
 
@@ -31,8 +31,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Projective.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing
-  HPropLattice CompleteLattice Subsets OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations Orders
+ HPropLattice CompleteLattice Subsets OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space RealMetric CompactInterval.

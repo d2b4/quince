@@ -22,14 +22,14 @@
     Layer: Measure.
     Dependencies: ExtendedReal, ExtendedSup; Numbers Linarith; Analysis
     Sequences, LimitOrder; Reals Axioms, Ring, Order, Inequalities,
-    Sum; Hierarchy Operations, Notations, Orders, OrderedRing, Monoid,
+    Sum; Hierarchy Operations, Notations, Orders, Monoid,
     RangeSum;
     HoTT Basics, Types, Spaces.Nat, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing Monoid RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Sum.
 From Quince.Analysis Require Import Sequences LimitOrder.
 From Quince.Numbers Require Import Linarith.

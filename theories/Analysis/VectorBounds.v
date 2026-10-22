@@ -23,16 +23,15 @@
     Layer: Analysis.
     Dependencies: Reals Axioms, Ring, Order, Inequalities; Algebra
     Module, ModuleHom, FreeModule, Matrix, MatrixRing, CRingTactic;
-    Combinatorics ListSum, FiniteSumRing; LinearAlgebra DotProduct, EuclideanNorm;
-    Hierarchy Operations, Notations, Orders, Monoid, Ring, Field,
-    OrderedRing, OrderedField, OrderedSquares; Numbers Linarith;
-    HoTT Basics, Types, Spaces.Finite.
+    Combinatorics ListSum, FiniteSumRing; LinearAlgebra DotProduct,
+    EuclideanNorm; Hierarchy Operations, Notations, Orders,
+    OrderedSquares; Numbers Linarith; HoTT Basics, Types, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
-  OrderedField OrderedSquares.
+From Quince.Hierarchy Require Import Operations Notations Orders
+ OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing CRingTactic.

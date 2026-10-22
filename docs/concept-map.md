@@ -634,20 +634,23 @@ are under [literature/](literature/README.md).
 Opened on 2026-10-21 by the owner's decisions of that day (the backlog
 review), in this order:
 
-1. **Instances over `R` and `Q`.** `Reals/Axioms` should export what
-   instance search needs for `IsCommutativeRing R` (`R_cring` is a
-   Definition today), and `Numbers/RationalsOrderedField` the same for
-   `Q`. Then sweep the imports this makes unneeded across `theories/`,
-   and remove the import entries of `pitfalls.md`. Every file over `R`
-   or `Q` carries those imports.
-2. **`linarith`, two batches.** Section 2's linear arithmetic (d), as
+1. **`linarith`, two batches.** Section 2's linear arithmetic (d), as
    the backlog's `linarith` line sets out: (1) equality hypotheses, the
    `Logic.False` and `Build_HProp` goals, atoms up to convertibility, a
    failure message; (2) products distributed over sums. Each batch
    removes the traps under linarith in `pitfalls.md` that it fixes.
 
-Closed on 2026-10-21: the constructive reals' inverse (gap 1 of that
-day's list). `IsField` takes the operation class `Recip`, the inverse
+Closed on 2026-10-21: instances over `R` and `Q`. Coq-HoTT's
+`Loose Hint Behavior "Strict"` uses an instance only in a file that
+imports its declaring file; `Reals/Axioms` now exports `R_ordered_field`
+down to `R_ring` as instances of low priority (`R_cring` built from
+the ordered ring's `R_ring`), and `Numbers/RationalsOrderedField`
+exports the instances of `RationalsRing`, `RationalsField` and
+`RationalsOrder`, so importing either file is enough for `linarith`
+and the ring structures; a sweep then removed the Hierarchy and
+rationals imports that only instance search needed, from 371 files.
+Also closed on 2026-10-21: the constructive
+reals' inverse (gap 1 of that day's list). `IsField` takes the operation class `Recip`, the inverse
 of an element apart from zero curried over the apartness proof, as the
 HoTT Book's 11.2.7 and Coq-HoTT's `Recip` do; a decidable field passes
 to it through `recip_of_inv`. `Hierarchy/ConstructiveField`,
