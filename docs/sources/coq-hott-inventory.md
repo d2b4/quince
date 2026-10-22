@@ -23,9 +23,9 @@ Every module is in exactly one of three places:
 - **New node**: an absent row of the map, listed below in the order the
   [selection rule](../process/selecting-sources.md) takes them.
 
-Counts: 214 covered, 17 in existing nodes, 129 in 18 new nodes (since
+Counts: 215 covered, 17 in existing nodes, 128 in 17 new nodes (since
 2026-10-22, when nodes 1 to 11, (c) to (c3) of node 12, node 13, (e)
-to (e2b) of node 14 and (g) of node 16 landed;
+to (e2b) of node 14 and node 16 landed;
 `WildCat/SetoidRewrite`, blocked, is counted in node 12).
 Modules are named by their path under Coq-HoTT's `theories/`.
 
@@ -265,6 +265,10 @@ products) are not restated for wild categories with set homs.
   (section 7's wild categories (g), 2026-10-22): `WildCat/AbEnriched`,
   with the abelian part of `WildCat/EpiStable`; its tactics are not
   ported, as they rewrite with `WildCat/SetoidRewrite`.
+- `Categories/WildFourLemma`, `WildDiagramLemmas`, `WildThreeByThree`,
+  `WildBabyDragon` (section 7's wild categories (g2) and (g3),
+  2026-10-22): `WildCat/HomologicalAlgebra`, its chases written by
+  hand.
 
 ## Existing node
 
@@ -341,15 +345,8 @@ named, with the same text.
     `Algebra/Categorical/MonoidObject`, all now under "Covered".
 15. Landed 2026-10-22: section 7's wild categories (f), now under
     "Covered".
-16. Section 7, wild categories (g) and (g2), split on 2026-10-22.
-    (g), landed 2026-10-22: `WildCat/AbEnriched`, with `IsAbEpiStable`
-    and the exactness lemmas of `WildCat/EpiStable`, now under
-    "Covered". Left: `WildCat/HomologicalAlgebra`, whose chases are
-    written by hand, since `EpiStable`'s `fix_lift` tactic rewrites
-    with the blocked `WildCat/SetoidRewrite`: (g2) the four, two-by-three,
-    spider, snail and diamond lemmas, landed 2026-10-22 in
-    `Categories/WildFourLemma` and `WildDiagramLemmas`, and (g3) the
-    3×3 and baby dragon lemmas, which complete the module.
+16. Section 7, wild categories (g), (g2) and (g3), split on
+    2026-10-22, all landed 2026-10-22, now under "Covered".
 17. Section 9, short exact sequences of abelian groups (a):
     `Algebra/AbSES`, `Algebra/AbSES/Core`, `Algebra/AbSES/DirectSum`,
     `Algebra/AbSES/Pullback`, `Algebra/AbSES/Pushout`.

@@ -207,6 +207,8 @@
 | HoTT.WildCat.EpiStable (`IsAbEpiStable`, `CatIsAbExact`, monos and epis as exact pairs with zero) | `theories/Categories/WildAbEpiStable.v` | 324 | reproved [168] |
 | HoTT.WildCat.HomologicalAlgebra (the weak four lemmas, the two-by-three lemmas) | `theories/Categories/WildFourLemma.v` | 816 | reproved [169] |
 | HoTT.WildCat.HomologicalAlgebra (the spider, incomplete snail and diamond lemmas) | `theories/Categories/WildDiagramLemmas.v` | 816 | reproved [170] |
+| HoTT.WildCat.HomologicalAlgebra (the 3×3 lemmas) | `theories/Categories/WildThreeByThree.v` | 816 | reproved [171] |
+| HoTT.WildCat.HomologicalAlgebra (the baby dragon lemmas) | `theories/Categories/WildBabyDragon.v` | 816 | reproved [172] |
 
 Notes:
 
@@ -387,3 +389,5 @@ Coq-HoTT's law classes.
 168. (statements in diagrammatic order; `rewrite_with_assoc` and `rewrite_with_assoc_opp` are the 2-cells `assoc_rewrite_l` and `assoc_rewrite_r`; `fix_lift`, `elt_lift_epic` and `elt_lift_exact` are not ported, since they rewrite with `WildCat.SetoidRewrite`; `isabexact_nil_morphism_monic` gives its lift with `exists`)
 169. (statements in diagrammatic order; each chase written as explicit 2-cell composites, every lift moved back along its epimorphism with `EpiStable`'s `lift_helper` where Coq-HoTT's `fix_lift` rewrites with `WildCat.SetoidRewrite`; `epic_zero` and `plus_minus_0gpd` are Quince's helpers for these chases)
 170. (as 169; `diamond_chase`, the path from `H` round the square shared by the two diamond lemmas, Quince's own; the diamond's object `H` is `H'`, as `H` names the generalized hom instance)
+171. (as 169; `middle_three_by_three_mono` cancels with the monic composite `f0i` then `fi1` where Coq-HoTT whiskers, and needs neither `sq2` nor `sq4`)
+172. (as 169; the record's fields are `dragon_top`, `dragon_mid`, `dragon_bot`, `dragon_top_l` and so on, as `top` and `bot` name `Hierarchy.Operations`' lattice operations; `baby_dragon_aux_right` cancels with the induction's composite directly where Coq-HoTT passes through the square)
