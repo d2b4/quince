@@ -24,6 +24,20 @@ from `theories/Reals/Ring.v`; inequalities use the lemmas in
 `theories/Reals/Order.v` and `theories/Reals/Inequalities.v`. Do not
 call Stdlib's `lra`; it cannot see the axiomatic `R`.
 
+**Linear chains of inequalities** are proved by `linarith` (in
+`Analysis/` and the layers above it), not written by hand as
+`Rle_rewrite_l _ (Rle_rewrite_r _ (Rplus_le_compat ...))`; replace a
+hand-written chain when you rewrite the proof that holds it. `Reals/`
+may not import `Numbers/`, so `Reals/Inequalities` keeps its proofs
+(owner decision, 2026-10-21). Its pitfalls are in
+[pitfalls.md](../process/pitfalls.md).
+
+**Write no new generic `Add Ring` section.** A section that registers a
+ring or field theory must be monomorphic, and its fixed universe
+reaches every type its lemmas are used at; prove a generic identity by
+hand, as a chain of the hierarchy's laws in a polymorphic section, as
+`OfQ`'s `FractionIdentities` does (owner decision, 2026-10-21).
+
 **`linarith` in a section** adds every order hypothesis of the context
 to its proof, so a lemma it proves takes each order section variable as
 an argument once the section closes, whether the statement needs it or

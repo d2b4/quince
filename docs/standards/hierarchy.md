@@ -121,4 +121,5 @@ classes in `theories/Hierarchy/`.
 
 **Checked by:** nothing yet. A duplicate-definition check (two
 `Class`/`Record` declarations whose field sets coincide) and a
-packed-carrier check are on the backlog for `scripts/check_standards.py`.
+packed-carrier check are on the backlog's line of missing checks for
+`scripts/check_standards.py`.
