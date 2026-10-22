@@ -349,11 +349,14 @@ named, with the same text.
     2026-10-22, all landed 2026-10-22, now under "Covered".
 17. Section 9, short exact sequences of abelian groups (a), split on
     2026-10-22 into (a), (a2) and (a3), `Algebra/AbSES/Core` in three
-    parts, and (a4), the rest; (a) landed 2026-10-22 in
+    parts, and (a4), the rest, itself split on 2026-10-22 into (a4)
+    direct sums and pullback with its pointed form, (a5) pullback's
+    pseudo-functoriality and (a6) pushouts; (a) landed 2026-10-22 in
     `Algebra/AbGroupPath`, `AbSES` and `AbSESPath`, (a2)
     2026-10-22 in `Algebra/AbSESWild`, `AbSESPathData` and
     `AbSESLoops`, (a3) 2026-10-22 in `Algebra/AbSESMorphism`, `AbSESSplit`
-    and `AbSESKernel`:
+    and `AbSESKernel`, (a4) 2026-10-22 in `Algebra/BiprodFunctor`,
+    `AbSESDirectSum`, `AbSESPullback` and `AbSESPullbackFunctor`:
     `Algebra/AbSES`, `Algebra/AbSES/Core`, `Algebra/AbSES/DirectSum`,
     `Algebra/AbSES/Pullback`, `Algebra/AbSES/Pushout`.
 18. Section 9, short exact sequences of abelian groups (b), Ext:

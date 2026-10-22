@@ -64,7 +64,7 @@
 | HoTT.Algebra.Groups.QuotientGroup, Algebra.Groups.Subgroup | `theories/Algebra/LeftCoset.v` | 1796 | reproved [41] |
 | HoTT.Algebra.Groups.Finite | `theories/Algebra/Lagrange.v` | 64 | reproved [42] |
 | HoTT.Algebra.AbGroups.AbHom (the functoriality of `ab_hom`) | `theories/Algebra/AbHom.v` | 143 | reproved (homomorphisms as maps with an `IsGroupHom` instance; pointwise operations directly, not through biproducts) |
-| HoTT.Algebra.AbGroups.Biproduct (injections, projections, its beta and eta laws) | `theories/Algebra/Biproduct.v` | 338 | reproved (a product of carriers with componentwise explicit operations; the bifunctor and twist lemmas left out) |
+| HoTT.Algebra.AbGroups.Biproduct (injections, projections, its beta and eta laws) | `theories/Algebra/Biproduct.v` | 338 | reproved (a product of carriers with componentwise explicit operations; the action on homomorphisms, swap and twist are in `BiprodFunctor`, the bifunctor laws left out) |
 | HoTT.Algebra.Groups.Group, Algebra.AbGroups.Z, Algebra.AbGroups.FiniteSum | `theories/Algebra/IntPower.v` | 1440 | reproved [43] |
 | HoTT.Algebra.AbGroups.Cyclic, Algebra.AbGroups.Z | `theories/Algebra/Cyclic.v` | 69 | reproved [44] |
 | HoTT.Algebra.Groups.FreeGroup | `theories/Algebra/FreeGroupWords.v` | 582 | reproved [45] |
@@ -218,6 +218,10 @@
 | HoTT.Algebra.AbSES.Core (`AbSESMorphism` to `absesmorphism_compose`) | `theories/Algebra/AbSESMorphism.v` | 753 | reproved [179] |
 | HoTT.Algebra.AbSES.Core (`projection_split_iso` to `iff_abses_trivial_split`) | `theories/Algebra/AbSESSplit.v` | 753 | reproved [180] |
 | HoTT.Algebra.AbSES.Core (`abses_from_inclusion` to the end), with HoTT.Algebra.AbGroups.AbelianGroup (`ab_kernel`, `ab_cokernel`) | `theories/Algebra/AbSESKernel.v` | 753 | reproved [181] |
+| HoTT.Algebra.AbGroups.Biproduct (`functor_ab_biprod`, `functor_ab_biprod_embedding`, `functor_ab_biprod_surjection`, `direct_sum_swap`, `ab_biprod_twist`) | `theories/Algebra/BiprodFunctor.v` | 338 | reproved [182] |
+| HoTT.Algebra.AbSES.DirectSum | `theories/Algebra/AbSESDirectSum.v` | 103 | reproved [183] |
+| HoTT.Algebra.AbSES.Pullback (`abses_pullback` to `abses_path_pullback_projection_commsq`) | `theories/Algebra/AbSESPullback.v` | 501 | reproved [184] |
+| HoTT.Algebra.AbSES.Pullback (`is0functor_abses_pullback` to `abses_pullback_pmap`) | `theories/Algebra/AbSESPullbackFunctor.v` | 501 | reproved [185] |
 
 Notes:
 
@@ -406,6 +410,10 @@ Coq-HoTT's law classes.
 176. (the 2-cells are stated as homotopies of the maps of middles, where Coq-HoTT induces them from the wild category of groups with `isgraph_induced`; composition is diagrammatic; `hasmorext_abses` is a composite of equivalences where Coq-HoTT uses `equiv_path_groupisomorphism`)
 177. (the pointed type of sequences is `pabses B A`, as the record `AbSES` is a type here; `equiv_path_absesV_1` holds by `idpath`, and the beta laws close with `path_mor` where Coq-HoTT uses `gpd_strong_rev_1` and `equiv_path_groupisomorphism`)
 178. (a homomorphism `B -> A` is a map with `IsGroupHom`; the endomorphism of the split sequence is `abses_split_endo`, `(a, b) |-> (a + f b, b)`, Quince's own, where Coq-HoTT builds it with `ab_biprod_rec` and `ab_biprod_corec`)
-179. (the components are maps with `IsGroupHom` fields; `issig_AbSESMorphism` nests the two squares as a Σ-type where Coq-HoTT has a product)
+179. (the components are maps with `IsGroupHom` fields; `issig_AbSESMorphism` nests the two squares as a Σ-type where Coq-HoTT has a product; `path_absesmorphism`, equality from homotopies of the components, Quince's own, added 2026-10-22 for `AbSESPullback`)
 180. (the isomorphism `E -> A * B` is the inverse of `(a, b) |-> i a + s b`, an equivalence by the short five lemma, where Coq-HoTT composes through the kernel of the projection; `projection_split_to_kernel`, `projection_split_to_kernel_beta` and `projection_split_iso1` are not ported; the section is a map with `IsGroupHom`)
 181. (the kernel is `Subgroup.subgroup_abgroup` of `KernelImage.kernel` and the cokernel `QuotientGroup.quotient_abgroup` of the image; exactness is `GroupExact.IsGroupExact` at the middle only, and the kernel isomorphism is `GroupExact.grp_cxfib`)
+182. (the action on homomorphisms is HoTT's `functor_prod` with the instance `isgrouphom_functor_prod`, at the biproduct `abgroup_biprod A B` of two records `AbGroup`; the swap and twist are `biprod_swap` and `biprod_twist`, maps of carriers with homomorphism instances)
+183. (exactness of a biproduct of exact pairs is `isgroupexact_functor_prod`, of `GroupExact.IsGroupExact`, and needs no Funext; the direct sum's class is the instance `isabses_functor_prod`)
+184. (the inclusion is `abses_pullback_inclusion`, `a ↦ (i a, 0)` with the constant homomorphism `abgroup_const`; exactness is proved directly where Coq-HoTT uses `hfiber_pullback_along_pointed`; `abses_pullback_morphism_corec_beta` closes with `AbSESMorphism.path_absesmorphism`, Quince's own; the map of `abses_path_pullback_projection_commsq` returns its homomorphism instance in a Σ-type)
+185. (the action on path data is `abses_pullback_fmap`, through `GroupPullback.functor_grp_pullback`; `ap_abses_pullback_data` is `AbSESPathData.abses_ap_fmap` at the pullback, and `ap_abses_pullback` is derived from it; the isomorphism of the split sequence's pullback is `abses_pullback_point_map`, `((a, b), b') ↦ (a, b')`, written out where Coq-HoTT pairs `ab_biprod_corec` and `grp_pullback_corec`)

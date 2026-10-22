@@ -1,13 +1,16 @@
 (** Morphisms of short exact sequences of abelian groups. A morphism
     from [A -> E -> B] to [X -> F -> Y] is a homomorphism on each of the
     three groups, making both squares commute: a natural transformation
-    between the two diagrams. Morphisms have identities and composites.
+    between the two diagrams. Morphisms have identities and composites,
+    and are equal when their components are homotopic.
 
     Re-proved from Coq-HoTT Algebra.AbSES.Core ([AbSESMorphism],
     [issig_AbSESMorphism], [abses_morphism_id],
     [absesmorphism_compose]). The components are maps with
     [IsGroupHom] fields, where Coq-HoTT's are group homomorphisms, and
     the squares are stated pointwise in the same direction.
+    [path_absesmorphism] is Quince's own, where Coq-HoTT goes through
+    [issig_AbSESMorphism] at each use.
 
     Contents:
     1. Morphisms, identities and composites
@@ -75,3 +78,16 @@ Example absesmorphism_compose_component2 {A0 A1 A2 B0 B1 B2 : AbGroup}
 Example abses_morphism_id_component1 {A B : AbGroup} (E : AbSES B A) (a : A)
   : component1 (abses_morphism_id E) a = a
   := idpath.
+
+(** Morphisms are equal when their components are homotopic. *)
+Lemma path_absesmorphism `{Funext} {A X B Y : AbGroup} {E : AbSES B A} {F : AbSES Y X}
+  (f g : AbSESMorphism E F) (p1 : component1 f == component1 g)
+  (p2 : component2 f == component2 g) (p3 : component3 f == component3 g)
+  : f = g.
+Proof.
+  destruct f as [f1 f2 f3 h1 h2 h3 l r], g as [g1 g2 g3 k1 k2 k3 l' r']; cbn in *.
+  apply path_forall in p1, p2, p3; destruct p1, p2, p3.
+  destruct (path_ishprop h1 k1), (path_ishprop h2 k2), (path_ishprop h3 k3).
+  destruct (path_ishprop l l'), (path_ishprop r r').
+  reflexivity.
+Defined. (* data: a path of morphisms, computed with *)

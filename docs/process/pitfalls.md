@@ -309,3 +309,9 @@ entry when the tool is fixed so that the trap is gone.
   state opened at that step ran out of memory; prove the field
   directly, `constructor; intros x y; apply path_sigma_hprop`
   (2026-10-22, `Algebra/AbSESKernel`).
+- `Build_IsGroupHom _ _ _ _ g (fun _ _ => idpath)` given inline as
+  the homomorphism field of an `AbGroupIso` out of a pullback group
+  fails ("cannot satisfy constraint" on `fst (abgroup_op P a a0).1`)
+  although the law holds by reflexivity; state it as an instance
+  proved by `constructor; intros x y; reflexivity` and name it in the
+  pair (2026-10-22, `Algebra/AbSESPullbackFunctor`).
