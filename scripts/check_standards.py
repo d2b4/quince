@@ -88,6 +88,11 @@ STRUCT_RE = re.compile(
     r"|NonCumulative|Local)\s+)*(?:Class|Record|Structure)\s+(?P<name>[A-Za-z_][\w']*)", re.M)
 IDENT_RE = re.compile(r"[A-Za-z_][\w']*")
 
+# The carrier is an explicit parameter (standards: hierarchy.md).
+PACKED_ALLOWED = "scripts/packed_carriers.txt"
+SORT_RE = re.compile(r"(?:Type|Set|HSet|hSet|Type0|Type1)(?:@\{[^}]*\})?")
+RELATION_RE = re.compile(r"<~>|<->|<>|<=|>=|≤|≥|≪|⊑|<|>|=")
+
 # What grep's [[:space:]] matches in a UTF-8 locale.
 SPACE = "[ \t\n\r\x0b\x0c  -  -    　]"
 
@@ -144,11 +149,10 @@ def split_top(text, sep):
     return parts + [cur]
 
 
-def structure_keys(text):
-    """(name, key) for each Class, Record or Structure of text with a
-    braced list of two or more fields. The key is the parameters and the
-    sorted field types, each with the parameter and field names replaced
-    by their positions and its whitespace collapsed."""
+def structure_fields(text):
+    """(kind, name, params, fields) for each Class, Record or Structure
+    of text, comments stripped, with a braced field list; each field is
+    (name, type), the type keeping its leading :, :> or ::."""
     text = strip_comments(text)
     found = []
     for m in STRUCT_RE.finditer(text):
@@ -168,27 +172,81 @@ def structure_keys(text):
             depth += (rest[j] == "{") - (rest[j] == "}")
             if depth == 0:
                 break
-        body = rest[k.end():j]
-        fields = [f.strip() for f in split_top(body, ";") if f.strip()]
+        fields = []
+        for fld in split_top(rest[k.end():j], ";"):
+            fm = re.match(r"\s*([A-Za-z_][\w']*)\s*(.*)$", fld, re.S)
+            if fm:
+                fields.append((fm.group(1), fm.group(2).strip()))
+        kind = m.group(0).split()[-2]
+        found.append((kind, m.group("name"), params, fields))
+    return found
+
+
+def top_level(s):
+    """s with everything inside parentheses, braces and brackets removed."""
+    out, depth = [], 0
+    for c in s:
+        if c in ")}]":
+            depth -= 1
+        elif depth == 0:
+            out.append(c)
+        if c in "({[":
+            depth += 1
+    return "".join(out)
+
+
+def is_law(ftype):
+    """Whether a field type states a law: its conclusion, after any
+    binders and premises, relates two terms by =, <>, an order or an
+    equivalence at the top level. Instance fields (::) are classes."""
+    if ftype.startswith("::"):
+        return False
+    t = top_level(re.sub(r"^(:>|:)", "", ftype))
+    t = t.split(",")[-1].split("->")[-1]
+    return bool(RELATION_RE.search(t))
+
+
+def packed_carriers(text):
+    """(name, why) for each structure of text that packs a carrier where
+    a parameter would do: a Class with a field that is a type, or a
+    Record or Structure with such a field and a law among its other
+    fields, which belongs in a property class over the carrier."""
+    found = []
+    for kind, name, _, fields in structure_fields(text):
+        sorts = [f for f, t in fields
+                 if SORT_RE.fullmatch(re.sub(r"^(::|:>|:)", "", t).strip())]
+        if not sorts:
+            continue
+        if kind == "Class":
+            found.append((name, f"the class has the type field {sorts[0]}"))
+            continue
+        laws = [f for f, t in fields if f not in sorts and is_law(t)]
+        if laws:
+            found.append((name, f"beside the type field {sorts[0]} it states the law {laws[0]}"))
+    return found
+
+
+def structure_keys(text):
+    """(name, key) for each Class, Record or Structure of text with a
+    braced list of two or more fields. The key is the parameters and the
+    sorted field types, each with the parameter and field names replaced
+    by their positions and its whitespace collapsed."""
+    found = []
+    for _, name, params, fields in structure_fields(text):
         if len(fields) < 2:
             continue
         names = {}
         for b in re.findall(r"[({]\s*([^:(){}]+?)\s*:", params):
             for x in b.split():
                 names.setdefault(x, f"P{len(names)}")
-        heads = []
-        for fld in fields:
-            fm = re.match(r"([A-Za-z_][\w']*)\s*(.*)$", fld, re.S)
-            if not fm:
-                continue
-            names.setdefault(fm.group(1), f"F{len(heads)}")
-            heads.append(fm.group(2))
+        for i, (f, _) in enumerate(fields):
+            names.setdefault(f, f"F{i}")
 
         def norm(s):
             s = IDENT_RE.sub(lambda w: names.get(w.group(0), w.group(0)), s)
             return " ".join(re.sub(r"^(::|:>|:)", ":", s.strip()).split())
-        key = (norm(params), tuple(sorted(norm(h) for h in heads)))
-        found.append((m.group("name"), key))
+        key = (norm(params), tuple(sorted(norm(t) for _, t in fields)))
+        found.append((name, key))
     return found
 
 
@@ -435,6 +493,27 @@ class Checker:
             if d not in listed:
                 self.report(f"{STRUCT_ALLOWED} lists {d}, which no longer has the fields of another structure")
 
+    def check_packed(self, files):
+        # The carrier is an explicit parameter (standards: hierarchy.md,
+        # since 2026-10-21): a Class never has a field that is a type,
+        # and a Record or Structure that has one states its laws through
+        # a property class over that type, as a structure record does,
+        # unless PACKED_ALLOWED lists it as file:Name with why; a listed
+        # one that no longer packs fails too.
+        found = {}
+        for f, lines in files:
+            for name, why in packed_carriers("\n".join(lines)):
+                found[f"{f}:{name}"] = why
+        allowed_lines, _ = self.read_lines(PACKED_ALLOWED)
+        allowed = sorted(l.split()[0] for l in allowed_lines
+                         if not l.startswith("#") and l.split())
+        for d in sorted(found):
+            if d not in allowed:
+                self.report(f"{d} packs its carrier: {found[d]} (take the carrier as a parameter, put the laws in a property class over it, or list it in {PACKED_ALLOWED} with why)")
+        for d in allowed:
+            if d not in found:
+                self.report(f"{PACKED_ALLOWED} lists {d}, which no longer packs a carrier")
+
     def run(self):
         vfiles = self.vfiles()
         files = []
@@ -464,6 +543,7 @@ class Checker:
         self.check_tables()
         self.check_duplicates(files)
         self.check_structures(files)
+        self.check_packed(files)
         if self.status == 0:
             print(f"standards: {len(vfiles)} files checked, no violations", flush=True)
         return self.status

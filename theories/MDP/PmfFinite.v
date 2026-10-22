@@ -83,7 +83,7 @@ Section FiniteSpace.
 
   Definition pmf_fin_space : FinProbSpace
     := Build_FinProbSpace pmf_position _ (fun k => fst (pmf_at k))
-         (for_all_list_at _ _ (pmf_nonneg p)) pmf_mass_sum.
+         (Build_IsFinProbMass _ _ _ (for_all_list_at _ _ (pmf_nonneg p)) pmf_mass_sum).
 
   Definition pmf_fin_outcome (k : fp_outcome pmf_fin_space) : A := snd (pmf_at k).
 

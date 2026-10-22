@@ -125,5 +125,12 @@ declarations with two or more braced fields fail when their parameters
 and field types coincide, up to the names of parameters and fields,
 unless `scripts/duplicate_structures.txt` lists each with why they
 differ. A single-field class is an operation class and is not
-compared. A packed-carrier check is still known defect S0-2 in the
-concept map.
+compared. Also since 2026-10-21, for packed carriers: a `Class`
+with a field that is a type (`Type`, `Set`, `HSet`) fails, and so
+does a `Record` or `Structure` with such a field beside a law field
+of its own, one whose conclusion relates two terms by `=`, `<>`, an
+order or `<~>`; the laws belong in a property class over the carrier,
+which the record carries as a field, as `Lattice` carries `IsLattice`.
+A record whose type field is not a carrier, such as the index of a
+family into a parameter, is listed in `scripts/packed_carriers.txt`
+with why.

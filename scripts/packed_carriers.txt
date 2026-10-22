@@ -1,0 +1,5 @@
+# Records that hold a type beside a law of their own
+# (scripts/check_standards.py) where a parameter would not do
+# (docs/standards/hierarchy.md, "The carrier is an explicit parameter").
+# One line per record: file:Name, then why.
+theories/OrderTheory/DCPOBasis.v:dcpo_basis_data  a family into the parameter X indexed by basis_type, not a carrier; basis_wb_equiv pins the small copy of way-below the data carries for size

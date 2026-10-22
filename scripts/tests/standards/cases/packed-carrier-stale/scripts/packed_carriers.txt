@@ -1,0 +1,2 @@
+# Records that hold a type beside a law, with why.
+theories/Numbers/Good.v:Gone  a record that no longer packs a carrier

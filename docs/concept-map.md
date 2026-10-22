@@ -677,8 +677,8 @@ here from the backlog so the selection order takes them):
   `Reals/Order`, `Reals/Ring` and `Smoke.v`. Each unchecked standard
   is broken again by the next file. Fix, one batch per check, in that
   order: the check, its tests in `scripts/test_check_standards.py`, and
-  the files it flags. The first, duplicate structures, landed on
-  2026-10-21.
+  the files it flags. The first, duplicate structures, and the second,
+  packed carriers, landed on 2026-10-21; the `Layer:` line remains.
 - **S2-9.** Small fixes. Section 2's `Reals/Order` lacks
   `neq_not_Req`, so `Analysis/Reciprocal` and `ParamDerivative`
   (`Rh_neq`) keep local copies. `DecFieldTactic` keeps an unused

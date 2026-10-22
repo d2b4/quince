@@ -86,8 +86,9 @@ End Expectation.
 
 Definition pmf_space (n : nat) (p : nat -> R) (hp : forall i, 0 ≤ p i) (hs : sum_f_R0 p n = 1)
   : FinProbSpace
-  := Build_FinProbSpace (Fin (S n)) _ (fun k => p (fin_to_nat k)) (fun k => hp _)
-       (fsum_fin (S n) _ @ sum_fin_range p (S n) @ hs).
+  := Build_FinProbSpace (Fin (S n)) _ (fun k => p (fin_to_nat k))
+       (Build_IsFinProbMass _ _ _ (fun k => hp _)
+          (fsum_fin (S n) _ @ sum_fin_range p (S n) @ hs)).
 
 Example pmf_space_mass (n : nat) (p : nat -> R) (hp : forall i, 0 ≤ p i)
   (hs : sum_f_R0 p n = 1) (k : Fin (S n))

@@ -1,7 +1,8 @@
 (** Finite probability spaces. A finite probability space is a finite
     type of outcomes with a non-negative mass function whose sum, over
     the type, is [1]; the sum is Combinatorics/FiniteSum's [fsum], which
-    needs no chosen enumeration. Events are decidable subsets, given as
+    needs no chosen enumeration. The two laws are the property class
+    [IsFinProbMass] over the type of outcomes. Events are decidable subsets, given as
     [Bool]-valued predicates; the probability of an event is the sum of
     the masses of its outcomes. It lies in [[0, 1]], is monotone, is
     [1 - P E] on the complement, adds on disjoint events, and satisfies
@@ -42,14 +43,25 @@ Local Open Scope hierarchy_scope.
 
 (** * 2. Finite probability spaces *)
 
+(** The laws of a mass function on a finite type, a property class over
+    the explicit carrier: the masses are non-negative and sum to [1]. *)
+Class IsFinProbMass (Ω : Type) `{Finite Ω} (m : Ω -> R) := {
+  fin_mass_nonneg : forall w, 0 ≤ m w ;
+  fin_mass_sum : fsum m = 1 }.
+
 Record FinProbSpace := Build_FinProbSpace {
   fp_outcome : Type ;
   fp_finite : Finite fp_outcome ;
   fp_mass : fp_outcome -> R ;
-  fp_mass_nonneg : forall w, 0 ≤ fp_mass w ;
-  fp_mass_sum : fsum fp_mass = 1 }.
+  fp_is_mass : @IsFinProbMass fp_outcome fp_finite fp_mass }.
 
-#[export] Existing Instance fp_finite.
+#[export] Existing Instances fp_finite fp_is_mass.
+
+Definition fp_mass_nonneg (P : FinProbSpace) : forall w, 0 ≤ fp_mass P w
+  := fin_mass_nonneg.
+
+Definition fp_mass_sum (P : FinProbSpace) : fsum (fp_mass P) = 1
+  := fin_mass_sum.
 
 (** * 3. Events and their probabilities *)
 
@@ -121,7 +133,8 @@ End Events.
 Definition uniform_space (n : nat) : FinProbSpace.
 Proof.
   refine (Build_FinProbSpace (Fin (S n)) _ (fun _ => / INR (S n))
-            (fun _ => Rlt_le_incl _ _ (Rinv_pos _ (INR_S_pos n))) _).
+            (Build_IsFinProbMass _ _ _
+               (fun _ => Rlt_le_incl _ _ (Rinv_pos _ (INR_S_pos n))) _)).
   refine (fsum_const _ @ ap (fun w => w * _) (INR_of_nat _)^ @ _).
   change (INR n.+1 / INR n.+1 = 1). pose proof (INR_S_pos n) as p. field_paths.
   exact (Rlt_Req_neq' _ p).
@@ -129,3 +142,6 @@ Defined. (* data: its value is computed with *)
 
 Example uniform_space_mass (n : nat) (k : Fin (S n)) : fp_mass (uniform_space n) k = / INR (S n)
   := idpath.
+
+Example uniform_space_is_mass (n : nat) : IsFinProbMass (Fin (S n)) (fun _ => / INR (S n))
+  := fp_is_mass (uniform_space n).
