@@ -176,10 +176,10 @@ Section CentralLimit.
         by (intro y; exact (continuity_pt_comp _ g1 y (cdiv y) (derivable_continuous_pt _ _ _ (hd1 _)))).
       (* [E [g (Wᵢ) Xᵢ] = 0] and [E [g' (Wᵢ) Xᵢ²] = E g' (Wᵢ)]. *)
       destruct (leave_out_moments P f hm hi n i lt (fun y => g (y / s)) cu0 B0 (fun y => b0 _)
-                  (hint1 i) (hint2 i) (hmean i) (hvar i)) as [m0 _].
+                  (hint1 i) (hint2 i)) as [m0 _].
       destruct (leave_out_moments P f hm hi n i lt (fun y => g1 (y / s)) cu1 B1 (fun y => b1 _)
-                  (hint1 i) (hint2 i) (hmean i) (hvar i)) as [_ m1].
-      cbv beta in m0, m1.
+                  (hint1 i) (hint2 i)) as [_ m1].
+      cbv beta in m0, m1. rewrite (hmean i) in m0. rewrite (hvar i) in m1.
       pose proof (fun w => derivable_continuous_pt _ w _ (hd0 w)) as cg.
       pose proof (fun w => derivable_continuous_pt _ w _ (hd1 w)) as cg1.
       assert (sp_W : forall x, normalized_sum f n x = leave_out_sum f n i x / s + f i x / s)

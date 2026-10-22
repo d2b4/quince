@@ -10,10 +10,10 @@
     those terms, and a function of that sum is independent of a
     function of [f i] ([leave_out_sum_independent]), and the expectation
     of their product is the product of the expectations
-    ([expectation_leave_out_product]). For [E (f i) = 0] and
-    [E (f i)² = 1] and a bounded continuous [u], that gives
-    [E [u (S) f i] = 0] and [E [u (S) (f i)²] = E u (S)], with [S] the
-    sum without [f i] ([leave_out_moments]).
+    ([expectation_leave_out_product]). For a bounded continuous [u],
+    that gives [E [u (S) f i] = E u (S) E (f i)] and
+    [E [u (S) (f i)²] = E u (S) E (f i)²], with [S] the sum without
+    [f i] ([leave_out_moments]).
 
     As in IndependentBlock, which this file follows with a block of
     indices before [n] instead of the indices below [n], the generated
@@ -252,18 +252,19 @@ Section Moments.
   Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
-  (** For a bounded continuous [u], [E [u (Sᵢ) Xᵢ] = 0] and
-      [E [u (Sᵢ) Xᵢ²] = E u (Sᵢ)], where [Sᵢ] is the sum without
-      [X i]. *)
+  (** For a bounded continuous [u], [E [u (Sᵢ) Xᵢ] = E u (Sᵢ) E Xᵢ]
+      and [E [u (Sᵢ) Xᵢ²] = E u (Sᵢ) E Xᵢ²], where [Sᵢ] is the sum
+      without [X i]. *)
   Lemma leave_out_moments (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
     (hi : IndependentRVSeq P f) (n i : nat) (lt : (i < n)%nat) (u : R -> R)
     (cu : forall y, continuity_pt u y) (B : R) (hb : forall y, Rabs (u y) ≤ B)
     (hint1 : IsIntegrable (pmeasure P) (f i))
     (hint2 : IsIntegrable (pmeasure P) (fun x => f i x * f i x))
-    (hmean : expectation P (f i) = 0) (hvar : expectation P (fun x => f i x * f i x) = 1)
-    : (expectation P (fun x => u (leave_out_sum f n i x) * f i x) = 0)
+    : (expectation P (fun x => u (leave_out_sum f n i x) * f i x)
+       = expectation P (fun x => u (leave_out_sum f n i x)) * expectation P (f i))
       * (expectation P (fun x => u (leave_out_sum f n i x) * (f i x * f i x))
-         = expectation P (fun x => u (leave_out_sum f n i x))).
+         = expectation P (fun x => u (leave_out_sum f n i x))
+           * expectation P (fun x => f i x * f i x)).
   Proof.
     (* Every measurability proof is built where it is used, each at
        its own universes; a shared one fixes universes that the
@@ -299,15 +300,7 @@ Section Moments.
          | exact (measurable_compose (f k) (fun _ => 0)
                    (IsMeasurableMap1 := borel_continuous_R (fun _ => 0)
                       (IsContinuous0 := iscontinuous_of_pt _ (continuity_pt_const 0))))].
-    split.
-    - refine (e0 @ _). change (expectation P (fun x => u (leave_out_sum f n i x))
-                                 * expectation P (f i) = 0).
-      rewrite hmean. ring_paths.
-    - refine (e1 @ _).
-      change (expectation P (fun x => u (leave_out_sum f n i x))
-              * expectation P (fun x => f i x * f i x)
-              = expectation P (fun x => u (leave_out_sum f n i x))).
-      rewrite hvar. ring_paths.
+    exact (e0, e1).
   Qed.
 
 End Moments.

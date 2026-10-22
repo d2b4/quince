@@ -33,7 +33,7 @@ Sources cell does not explain how a proof goes; the file header does.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21, when section 6's central limit theorem (a) landed in `Probability/`. Revise
+Last revised 2026-10-21, when section 6's central limit theorem (b) landed in `Probability/`. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -205,7 +205,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Convergence in distribution (a): weak convergence of laws on `R` against bounded continuous test functions; the continuous mapping theorem; distribution functions converge at continuity points of the limit | present | Quince `Probability/Ramp`, `WeakConvergence` (pointwise convergence gives convergence in distribution), `WeakDistribution`; under Univalence and `ExcludedMiddle`; original, Avigad, Hölzl and Serafin, arXiv 1405.7012v3, section 4.1, for the statements; split 2026-10-21 |
 | Convergence in distribution (b): the converse, from distribution functions at continuity points to bounded continuous test functions; convergence in probability; Slutsky's lemma | present | Quince `Analysis/MonotoneContinuity`, `Probability/StepApprox`, `WeakConverse`, `ConvergenceInProbability`, `Slutsky`; under Univalence and `ExcludedMiddle`; original, arXiv 1405.7012v3, section 4.1, and Mathlib, for the statements |
 | The central limit theorem (a): by Stein's method, for independent variables with mean `0`, variance `1` and bounded third absolute moments, `E h (W)` is within `O (1 / √n)` of the normal expectation for bounded `h` with a bounded derivative, so it converges | present | Quince `Analysis/DerivativeBound`, `LimitAtInfinity`, `Probability/SteinBound`, `IndependentLeaveOut`, `CentralLimit`; original, following Ross, arXiv 1109.1880v1, Lemma 2.5 and Theorem 3.2 |
-| The central limit theorem (b): finite variance only; the Lindeberg condition for independent non-identical summands | absent | Original, following Billingsley, section 27; needs (a) and the truncation rows |
+| The central limit theorem (b): finite variance only; under the Lindeberg condition for a triangular array of independent non-identical summands, `E h (Wₙ)` tends to the normal expectation for bounded `h` with a bounded derivative | present | Quince `Probability/LindebergBound`, `Lindeberg`; original, by Stein's method with the Taylor remainder split at `ε`; the condition is Ross, arXiv 1109.1880v1, (3.34) |
 
 ## 7. Category theory (`theories/Categories/`)
 

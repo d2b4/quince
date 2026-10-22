@@ -358,13 +358,17 @@ maintain status columns.
   one hypothesis shared between the independence and an integrability:
   either fixes universes the two cannot both meet ("Cannot enforce
   u <= v because v < ... < u"). `Probability/IndependentLeaveOut`'s
-  `leave_out_moments` and `CentralLimit`'s `term_bound` follow this; a
-  section lemma such as `measurable_leave_out_normalized`, whose
-  universes the section fixes, cannot be used next to them. A lemma
+  `leave_out_moments`, `CentralLimit`'s `stein_term_bound` and
+  `LindebergBound`'s `row_term_bound` follow this; a section lemma
+  such as `measurable_leave_out_normalized`, whose universes the
+  section fixes, cannot be used next to them. A lemma
   turning gen-measurability into `X`-measurability at a chosen universe
   would remove the trap.
 - 2026-10-21: `Probability/SteinBound` (521 lines), `CentralLimit`
-  (473) and `IndependentLeaveOut` (321) pass the 250-line guideline.
-  Split by subject: SteinBound's existence and second derivative
-  (section 4) into a file of its own; CentralLimit's one-term bound,
-  whose proof is most of the file, apart from the bound and the limit.
+  (473), `LindebergBound` (440) and `IndependentLeaveOut` (314) pass
+  the 250-line guideline. Split by subject: SteinBound's existence and
+  second derivative (section 4) into a file of its own; CentralLimit's
+  and LindebergBound's one-term bounds, whose proofs are most of each
+  file, apart from the sums and the bounds. The two one-term bounds
+  share their integrability and leave-out setup, which a lemma could
+  hold once its universes allow it (the line above).
