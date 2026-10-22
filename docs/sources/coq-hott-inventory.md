@@ -372,8 +372,11 @@ named, with the same text.
     2026-10-22 into (b), the Baer sum and Ext, landed 2026-10-22 in
     `Algebra/AbSESBaerSum`, `AbSESBaerAssoc` and `AbExt` (without
     `ishspace_abses` and the instances on `AbGroup^op`):
-    `Algebra/AbSES/BaerSum`, `Algebra/AbSES/Ext`; and (b2):
-    `Algebra/AbSES/PullbackFiberSequence`, `Algebra/AbSES/SixTerm`.
+    `Algebra/AbSES/BaerSum`, `Algebra/AbSES/Ext`; (b2), the fibre
+    sequence, landed 2026-10-22 in `Algebra/AbSESPullbackPreimage`,
+    `AbSESPullbackFiberSeq` and `AbSESPullbackExact`:
+    `Algebra/AbSES/PullbackFiberSequence`; and (b3), the six-term
+    sequence: `Algebra/AbSES/SixTerm`.
 19. Section 7, constructions on precategories:
     `Categories/Category/Sigma`, `Categories/Category/Sigma/Core`,
     `Categories/Category/Sigma/OnMorphisms`,

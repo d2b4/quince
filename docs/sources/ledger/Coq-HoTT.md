@@ -238,6 +238,9 @@
 | HoTT.Algebra.AbSES.BaerSum (`abses_baer_sum` to `baer_sum_distributive_pushouts`) | `theories/Algebra/AbSESBaerSum.v` | 279 | adapted [192] |
 | HoTT.Algebra.AbSES.BaerSum (`abses_trinary_baer_sum` to `baer_sum_pullback`), with HoTT.Algebra.AbGroups.Biproduct (`ab_triagonal`, `ab_cotriagonal`) | `theories/Algebra/AbSESBaerAssoc.v` | 279 | adapted [193] |
 | HoTT.Algebra.AbSES.Ext | `theories/Algebra/AbExt.v` | 177 | reproved [194] |
+| HoTT.Algebra.AbSES.PullbackFiberSequence (`abses_pullback_inclusion_transpose_map` to `abses_pullback_inclusion0_map'`) | `theories/Algebra/AbSESPullbackPreimage.v` | 402 | reproved [195] |
+| HoTT.Algebra.AbSES.PullbackFiberSequence (`cxfib'` to `equiv_path_hfiber_cxfib'`) | `theories/Algebra/AbSESPullbackFiberSeq.v` | 402 | adapted [196] |
+| HoTT.Algebra.AbSES.PullbackFiberSequence (`hfiber_cxfib'_inhabited` to `isexact_abses_pullback`) | `theories/Algebra/AbSESPullbackExact.v` | 402 | reproved [197] |
 
 Notes:
 
@@ -442,3 +445,6 @@ Coq-HoTT's law classes.
 192. (the sum of maps is `AbHom.isgrouphom_pointwise_op`, negation `AbHom.isgrouphom_abgroup_neg`, both added to `AbHom`; where Coq-HoTT uses that two composites are equal by definition, the instances proving them homomorphisms differ, and the step is `abses_pullback_homotopic` or `abses_pushout_homotopic` at a pointwise `idpath`; the bifunctor instances `is0bifunctor_abses'` and `is1bifunctor_abses'` on `AbGroup^op` are not ported, and `abses_reorder_pullback_pushout`, a copy of `abses_pushout_pullback_reorder`, is left out)
 193. (`ishspace_abses` is not ported, since `IsHSpace` is stated with Coq-HoTT Classes' `SgOp` and `LeftIdentity`; nor are `is0bifunctor_abses` and `is1bifunctor_abses`; the twist's homotopy `(a + b) + c = (c + b) + a` is written out where Coq-HoTT has `ab_cotriagonal_twist`)
 194. (restated: `Ext B A` is the carrier `abext` of one `AbGroup`, not a pointed type, with no separate `Group`; the functor and bifunctor instances on `AbGroup^op` are stated as the homomorphisms `ab_ext_pushout` and `ab_ext_pullback` with their identity, composition and interchange laws; `Ext'` is left out; `abses_pushout_ext` is a homomorphism from `AbHom.ab_hom`)
+195. (the map `B -> F` is an embedding because its projection to `E` is `E`'s inclusion, and the new inclusion `A -> F / B` is one by the same projection, where Coq-HoTT composes embeddings through the pullback and lifts the coset relation to `A × B`; exactness is `GroupExact.IsGroupExact` on representatives; `abses_pullback_trivial_preimage_class` is new, the class of `pr1 (p⁻¹ (a, b))`)
+196. (the path data of `cxfib'` is the component of `AbSESPullbackComplex.iscomplex_abses_pullback'`, so `pr2_cxfib'` is not needed and `eq_cxfib_cxfib'` is `concat_p1` and `concat_1p`; the last step of `equiv_path_hfiber_cxfib'` is `path_mor`, as in `AbSESPullbackFiber`)
+197. (the 2-cells are checked at `p⁻¹ y` and `Q⁻¹ f`, moving every inverse onto a point with `moveR_equiv_V`, where Coq-HoTT uses `gpd_moveR_Vh`, `gpd_moveL_hM` and `equiv_ab_biprod_ind_homotopy`; `hfiber_cxfib'_pr1` replaces `fmap_hfiber_abses_lemma` and `induced_map_eq`, read off the fibre point's own 2-cell; `abses_pullback_splits_induced_map'` is not needed)
