@@ -1,5 +1,8 @@
 (** Smoke test: verify Coq-HoTT is installed and usable.
 
+    Layer: none; the build's smoke test, at the root of theories/.
+    Dependencies: HoTT Basics, Types, Spaces.Nat.Core.
+
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.

@@ -5,6 +5,9 @@
     Source: StatProofBook P470 (ind-self), "Self-independence of random
     event", Joram Soch, 2024-09-20,
     https://statproofbook.github.io/P/ind-self.
+    Layer: StatsBook.
+    Dependencies: Hierarchy Operations, Notations; Reals Axioms, Ring,
+        Order; HoTT Basics, Types.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

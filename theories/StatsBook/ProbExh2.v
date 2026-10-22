@@ -6,6 +6,9 @@
     Source: StatProofBook P319 (prob-exh2), "Probability of exhaustive
     events", Joram Soch, 2022-03-27,
     https://statproofbook.github.io/P/prob-exh2.
+    Layer: StatsBook.
+    Dependencies: Hierarchy Operations, Notations; Reals Axioms, Ring,
+        Order; StatsBook ProbExh; HoTT Basics, Types.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

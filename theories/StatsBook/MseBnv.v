@@ -6,6 +6,9 @@
     Source: StatProofBook P5 (mse-bnv), "Partition of the mean squared
     error into bias and variance", Joram Soch, 2019-11-27,
     https://statproofbook.github.io/P/mse-bnv.
+    Layer: StatsBook.
+    Dependencies: Hierarchy Operations, Notations; Reals Axioms, Ring,
+        Order; StatsBook StatsLibCov; HoTT Basics, Types.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

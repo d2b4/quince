@@ -2,6 +2,9 @@
 
     Source: StatProofBook, definitions shared by the covariance proofs
     in this directory; no single page.
+    Layer: StatsBook.
+    Dependencies: Hierarchy Operations, Notations; Reals Axioms, Ring;
+        HoTT Basics, Types.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

@@ -7,6 +7,9 @@
     Source: StatProofBook P172 (momraw-2nd), "The second raw moment
     equals squared mean plus squared standard deviation", Joram Soch,
     2020-10-08, https://statproofbook.github.io/P/momraw-2nd.
+    Layer: StatsBook.
+    Dependencies: Hierarchy Operations, Notations; Reals Axioms, Ring,
+        Order; StatsBook StatsLibCov; HoTT Basics, Types.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

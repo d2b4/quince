@@ -6,6 +6,9 @@
     Source: StatProofBook P173 (momcent-2nd), "The second central moment
     equals the variance", Joram Soch, 2020-10-08,
     https://statproofbook.github.io/P/momcent-2nd.
+    Layer: StatsBook.
+    Dependencies: Hierarchy Operations, Notations; Reals Axioms, Ring,
+        Order; StatsBook StatsLibCov; HoTT Basics, Types.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

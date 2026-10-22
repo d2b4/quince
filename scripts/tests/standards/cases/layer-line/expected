@@ -1,0 +1,4 @@
+standards: theories/Numbers/Bad.v header has no 'Layer: Numbers' line naming its layer
+standards: theories/Numbers/Bad.v header has no 'Dependencies:' line naming the project files it depends on
+standards: theories/Topology/Space.v header has no 'Layer: Topology' line naming its layer
+exit 1

@@ -5,6 +5,9 @@
     Source: StatProofBook P279 (slr-corr), "Relationship between correlation
     coefficient and slope estimate in simple linear regression", Joram Soch,
     2021-10-27, https://statproofbook.github.io/P/slr-corr.
+    Layer: StatsBook.
+    Dependencies: Hierarchy Operations, Notations; Reals Axioms, Ring,
+        Order; HoTT Basics, Types.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

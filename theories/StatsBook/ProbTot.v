@@ -5,6 +5,9 @@
 
     Source: StatProofBook P248 (prob-tot), "Law of total probability",
     Joram Soch, 2021-08-08, https://statproofbook.github.io/P/prob-tot.
+    Layer: StatsBook.
+    Dependencies: Hierarchy Operations, Notations; Reals Axioms, Ring,
+        Order; HoTT Basics, Types.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

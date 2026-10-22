@@ -36,8 +36,9 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21, when defect S17-3 was fixed: the citations checked
-against the works. Revise
+Last revised 2026-10-21, when defect S0-2 was fixed: the standards
+script checks packed carriers and the header's `Layer:` and
+`Dependencies:` lines. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -669,16 +670,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 Open from the owner's decisions of 2026-10-21 (the backlog review, moved
 here from the backlog so the selection order takes them):
 
-- **S0-2.** `scripts/check_standards.py` does not check two
-  standards. These are packed carriers in records
-  (`docs/standards/hierarchy.md`) and the header's `Layer:` line (item 3
-  of `docs/standards/file-layout.md`). 63 files lack that line besides
-  `Experiments/SpecEquiv` (S8-1): 60 in `StatsBook/`, plus
-  `Reals/Order`, `Reals/Ring` and `Smoke.v`. Each unchecked standard
-  is broken again by the next file. Fix, one batch per check, in that
-  order: the check, its tests in `scripts/test_check_standards.py`, and
-  the files it flags. The first, duplicate structures, and the second,
-  packed carriers, landed on 2026-10-21; the `Layer:` line remains.
 - **S2-9.** Small fixes. Section 2's `Reals/Order` lacks
   `neq_not_Req`, so `Analysis/Reciprocal` and `ParamDerivative`
   (`Rh_neq`) keep local copies. `DecFieldTactic` keeps an unused

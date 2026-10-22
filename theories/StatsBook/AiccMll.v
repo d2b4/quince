@@ -6,6 +6,9 @@
     Source: StatProofBook P315 (aicc-mll), "Corrected Akaike information
     criterion in terms of maximum log-likelihood", Joram Soch,
     2022-03-11, https://statproofbook.github.io/P/aicc-mll.
+    Layer: StatsBook.
+    Dependencies: Hierarchy Operations, Notations; Reals Axioms, Ring,
+        Order; HoTT Basics, Types.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)

@@ -331,6 +331,18 @@ class Checker:
                 self.report(f"{f} is Apache-2.0 but its header names no existing notice in docs/sources/licenses/")
             if not any(CHANGES_RE.search(l) for l in header):
                 self.report(f"{f} is Apache-2.0 but its header has no 'Changes:' line")
+        # The header names its layer, the file's theories/ subdirectory,
+        # and the project files it depends on (standards: file-layout.md,
+        # item 3, since 2026-10-21). A file directly under theories/ has
+        # no subdirectory, and any Layer: line does.
+        if lines and lines[0].startswith("(**") and header:
+            m = re.match(r"^theories/([A-Za-z]+)/", f)
+            layer = re.escape(m.group(1)) + r"\b" if m else r"\S"
+            if not any(re.match(r"^\s*(\(\*\*\s*)?Layer: " + layer, l) for l in header):
+                want = f"Layer: {m.group(1)}" if m else "Layer:"
+                self.report(f"{f} header has no '{want}' line naming its layer")
+            if not any("Dependencies:" in l for l in header):
+                self.report(f"{f} header has no 'Dependencies:' line naming the project files it depends on")
         # Share-alike directories: every file carries that directory's license.
         if f.startswith("theories/StatsBook/") and not any(CC_RE.search(l) for l in header):
             self.report(f"{f} is in theories/StatsBook (CC BY-SA 4.0) but its header says otherwise")

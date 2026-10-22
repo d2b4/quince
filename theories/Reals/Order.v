@@ -9,6 +9,11 @@
     - Decidable paths, by trichotomy (since 2026-10-20)
     - Convenience tactics (lra_ring, solve_nonzero, field_lra)
 
+    Layer: Reals.
+    Dependencies: Hierarchy Operations, Notations, OrderedField; Reals
+        Axioms, Ring; HoTT Basics, Types; Stdlib Setoid, Morphisms,
+        Ring, Field.
+
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.

@@ -29,6 +29,11 @@ stating, in this order:
 4. A `License:` line naming the file's license and where its notice is
    kept, per [licensing.md](licensing.md).
 
+`scripts/check_standards.py` checks items 3 and 4 (since 2026-10-21
+for item 3): the header has a line `Layer: <Dir>`, naming the file's
+subdirectory of `theories/` (any layer for a file directly under it),
+and a `Dependencies:` line.
+
 Example:
 
 ```coq
