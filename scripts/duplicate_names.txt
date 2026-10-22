@@ -83,5 +83,6 @@ td_converges convergence of linear TD (MDP/LinearTDConverge) and of tabular TD (
 third_iso_map the isomorphism theorems for groups (Algebra/*Isomorphism) and for universal algebras (Algebra/UA*Iso)
 third_iso_map_class the isomorphism theorems for groups (Algebra/*Isomorphism) and for universal algebras (Algebra/UA*Iso)
 third_isomorphism the isomorphism theorems for groups (Algebra/*Isomorphism) and for universal algebras (Algebra/UA*Iso)
+triangle Mac Lane's triangle identity of a monoidal structure (Categories/Monoidal) and the triangular numbers of a well-founded recursion example (OrderTheory/WellFounded)
 variance Probability/Markov states them for random variables on a finite probability space, Probability/MarkovIntegral for integrable maps on a measure space; StatsBook's variance is a formula in moments. Kept apart: the finite ones assume nothing, and deriving them from the measure-theoretic ones would add Univalence and ExcludedMiddle (section 6 review, 2026-10-20).
 word words of a free group (Algebra/FreeGroupWords) and of generated subgroups (Algebra/SubgroupGenerated)

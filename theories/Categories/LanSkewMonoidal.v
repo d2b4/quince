@@ -208,9 +208,9 @@ Section LanSkew.
 
   (** * 4. The skew-monoidal functor precategory *)
 
-  Definition lan_skewmonoidal : SkewMonoidal (functor_precategory A C).
+  Definition lan_skewmonoidal_data : SkewMonoidalData (functor_precategory A C).
   Proof.
-    snapply (Build_SkewMonoidal (functor_precategory A C) lan_tensor
+    snapply (Build_SkewMonoidalData (functor_precategory A C) lan_tensor
                (@lan_lwhisker) (@lan_rwhisker)).
     - intros F G. apply path_nattrans. intro a. exact (fmor_id (Lan F) _).
     - intros F G. apply path_nattrans. intro a. exact (plan_map_id (L F) _).
@@ -227,6 +227,11 @@ Section LanSkew.
     - intros F G H H' h. apply path_nattrans. intro a. exact (lan_assoc_natural F G (h a))^.
     - intros F F' G H σ. apply path_nattrans. intro a. exact (lan_assoc_map_l G σ (H a)).
     - intros F G G' H τ. apply path_nattrans. intro a. exact (lan_assoc_map_m F τ (H a)).
+  Defined. (* data: lan_skewmonoidal carries it *)
+
+  Definition lan_skewmonoidal : SkewMonoidal (functor_precategory A C).
+  Proof.
+    snapply (Build_SkewMonoidal (functor_precategory A C) lan_skewmonoidal_data).
     - apply path_nattrans. intro a. exact (plan_in_lunit _).
     - intros F G. apply path_nattrans. intro a. exact (lan_triangle_at F (G a)).
     - intros G H. apply path_nattrans. intro a. exact (lan_assoc_lunit_at G (H a)).

@@ -1,34 +1,35 @@
 (** Skew-monoidal precategories. A (left) skew-monoidal structure on
-    [C], in the whiskered form of [Monoidal], has a tensor [x ⊗ y] of
-    objects with functorial whiskerings that commute past each other, a
-    unit object [I], and natural maps [λ_x : I ⊗ x -> x],
-    [ρ_x : x -> x ⊗ I] and [α_{x,y,z} : (x ⊗ y) ⊗ z -> x ⊗ (y ⊗ z)],
-    none required invertible, subject to five laws: [ρ_I · λ_I = 1], the
-    triangle [(ρ_x ⊗ y) · α_{x,I,y} · (x ⊗ λ_y) = 1],
+    [C] has a tensor [x ⊗ y] of objects with functorial whiskerings
+    that commute past each other, a unit object [I], and natural maps
+    [λ_x : I ⊗ x -> x], [ρ_x : x -> x ⊗ I] and
+    [α_{x,y,z} : (x ⊗ y) ⊗ z -> x ⊗ (y ⊗ z)], none required
+    invertible: the data [SkewMonoidalData], which [Monoidal] shares.
+    A skew-monoidal structure is the data subject to five laws:
+    [ρ_I · λ_I = 1], the triangle [(ρ_x ⊗ y) · α_{x,I,y} · (x ⊗ λ_y) = 1],
     [α_{I,x,y} · λ_{x⊗y} = λ_x ⊗ y], [ρ_{x⊗y} · α_{x,y,I} = x ⊗ ρ_y]
     and the pentagon. Every monoidal structure is one, with [ρ] the
-    inverse of its right unitor; the laws are its axioms and the
-    derived coherence laws of [MonoidalCoherence].
+    inverse of its right unitor ([MonoidalCoherence]'s
+    [monoidal_skew]).
 
     Translated from UniMath CategoryTheory.SkewMonoidal.
     SkewMonoidalCategories ([skewmonoidal_data],
     [skewmonoidal_category], [skewmonoidal_rho_lambda_eq],
     [skewmonoidal_triangle_eq], [skewmonoidal_alpha_lambda_eq],
     [skewmonoidal_rho_alpha_eq], [skewmonoidal_pentagon_eq]; Ambroise
-    Lafont, 2020) into the Coq-HoTT foundation; one record with the
-    laws as fields, the tensor in whiskered form as in [Monoidal]
+    Lafont, 2020) into the Coq-HoTT foundation; a record of the data and
+    one of the laws over it, as UniMath's [skewmonoidal_data] and
+    [skewmonoidal_category], the tensor in whiskered form as in [Monoidal]
     rather than a functor out of the product precategory. The laws are
     Szlachányi's, as listed in Altenkirch, Chapman and Uustalu, "Monads
     need not be endofunctors", LMCS 11 (2015), arXiv 1412.7148v2,
-    Theorem 3.1 (a)-(e) (page 13). The monoidal instance is added.
+    Theorem 3.1 (a)-(e) (page 13).
 
     Contents:
-    1. Skew-monoidal structures
+    1. Skew-monoidal data and structures
     2. The tensor of morphisms
-    3. A monoidal structure is skew-monoidal
 
     Layer: Categories.
-    Dependencies: Category, Monoidal, MonoidalCoherence; Hierarchy
+    Dependencies: Category; Hierarchy
     Operations, Notations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
@@ -36,11 +37,13 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Categories Require Import Category Monoidal MonoidalCoherence.
+From Quince.Categories Require Import Category.
 
-(** * 1. Skew-monoidal structures *)
+(** * 1. Skew-monoidal data and structures *)
 
-Record SkewMonoidal (C : PreCategory) := {
+(** The data: a whiskered tensor, a unit, the unitors and the
+    associator, with their naturality. [Monoidal] shares it. *)
+Record SkewMonoidalData (C : PreCategory) := {
   sk_tensor : C -> C -> C ;
   sk_lwhisker : forall (x : C) {y y' : C}, hom y y' -> hom (sk_tensor x y) (sk_tensor x y') ;
   sk_rwhisker : forall {x x' : C} (y : C), hom x x' -> hom (sk_tensor x y) (sk_tensor x' y) ;
@@ -69,22 +72,7 @@ Record SkewMonoidal (C : PreCategory) := {
     = cat_comp (sk_rwhisker z (sk_rwhisker y f)) (sk_associator x' y z) ;
   sk_associator_nat_lr : forall (x : C) {y y' : C} (z : C) (g : hom y y'),
     cat_comp (sk_associator x y z) (sk_lwhisker x (sk_rwhisker z g))
-    = cat_comp (sk_rwhisker z (sk_lwhisker x g)) (sk_associator x y' z) ;
-  sk_runitor_lunitor : cat_comp (sk_runitor sk_unit) (sk_lunitor sk_unit) = cat_id sk_unit ;
-  sk_triangle : forall x y : C,
-    cat_comp (cat_comp (sk_rwhisker y (sk_runitor x)) (sk_associator x sk_unit y))
-      (sk_lwhisker x (sk_lunitor y))
-    = cat_id (sk_tensor x y) ;
-  sk_associator_lunitor : forall x y : C,
-    cat_comp (sk_associator sk_unit x y) (sk_lunitor (sk_tensor x y))
-    = sk_rwhisker y (sk_lunitor x) ;
-  sk_runitor_associator : forall x y : C,
-    cat_comp (sk_runitor (sk_tensor x y)) (sk_associator x y sk_unit)
-    = sk_lwhisker x (sk_runitor y) ;
-  sk_pentagon : forall w x y z : C,
-    cat_comp (cat_comp (sk_rwhisker z (sk_associator w x y)) (sk_associator w (sk_tensor x y) z))
-      (sk_lwhisker w (sk_associator x y z))
-    = cat_comp (sk_associator (sk_tensor w x) y z) (sk_associator w x (sk_tensor y z)) }.
+    = cat_comp (sk_rwhisker z (sk_lwhisker x g)) (sk_associator x y' z) }.
 
 Arguments sk_tensor {C} V x y : rename.
 Arguments sk_lwhisker {C} V x {y y'} g : rename.
@@ -103,6 +91,32 @@ Arguments sk_runitor_nat {C} V {x y} f : rename.
 Arguments sk_associator_nat_l {C} V x y {z z'} h : rename.
 Arguments sk_associator_nat_r {C} V {x x'} y z f : rename.
 Arguments sk_associator_nat_lr {C} V x {y y'} z g : rename.
+
+(** The laws, over the data. The pentagon's sides, written out. *)
+Record SkewMonoidal (C : PreCategory) := {
+  sk_data :> SkewMonoidalData C ;
+  sk_runitor_lunitor :
+    cat_comp (sk_runitor sk_data (sk_unit sk_data)) (sk_lunitor sk_data (sk_unit sk_data))
+    = cat_id (sk_unit sk_data) ;
+  sk_triangle : forall x y : C,
+    cat_comp (cat_comp (sk_rwhisker sk_data y (sk_runitor sk_data x))
+                (sk_associator sk_data x (sk_unit sk_data) y))
+      (sk_lwhisker sk_data x (sk_lunitor sk_data y))
+    = cat_id (sk_tensor sk_data x y) ;
+  sk_associator_lunitor : forall x y : C,
+    cat_comp (sk_associator sk_data (sk_unit sk_data) x y) (sk_lunitor sk_data (sk_tensor sk_data x y))
+    = sk_rwhisker sk_data y (sk_lunitor sk_data x) ;
+  sk_runitor_associator : forall x y : C,
+    cat_comp (sk_runitor sk_data (sk_tensor sk_data x y)) (sk_associator sk_data x y (sk_unit sk_data))
+    = sk_lwhisker sk_data x (sk_runitor sk_data y) ;
+  sk_pentagon : forall w x y z : C,
+    cat_comp (cat_comp (sk_rwhisker sk_data z (sk_associator sk_data w x y))
+                (sk_associator sk_data w (sk_tensor sk_data x y) z))
+      (sk_lwhisker sk_data w (sk_associator sk_data x y z))
+    = cat_comp (sk_associator sk_data (sk_tensor sk_data w x) y z)
+        (sk_associator sk_data w x (sk_tensor sk_data y z)) }.
+
+Arguments sk_data {C} V : rename.
 Arguments sk_runitor_lunitor {C} V : rename.
 Arguments sk_triangle {C} V x y : rename.
 Arguments sk_associator_lunitor {C} V x y : rename.
@@ -113,7 +127,7 @@ Arguments sk_pentagon {C} V w x y z : rename.
 
 Section TensorMor.
 
-  Context {C : PreCategory} (V : SkewMonoidal C).
+  Context {C : PreCategory} (V : SkewMonoidalData C).
 
   (** [f ⊗ g], whiskering on the right first. *)
   Definition sk_tensor_mor {x x' y y' : C} (f : hom x x') (g : hom y y')
@@ -139,60 +153,3 @@ Section TensorMor.
   Qed.
 
 End TensorMor.
-
-(** * 3. A monoidal structure is skew-monoidal *)
-
-Section FromMonoidal.
-
-  Context {C : PreCategory} (M : Monoidal C).
-
-  Local Notation I := (mon_unit M).
-
-  Lemma monoidal_runitor_lunitor
-    : cat_comp (runitor_inv M I) (lunitor M I) = cat_id I.
-  Proof. exact (ap (cat_comp _) (unitors_coincide M) @ runitor_retr M I). Qed.
-
-  Lemma monoidal_skew_triangle (x y : C)
-    : cat_comp (cat_comp (rwhisker M y (runitor_inv M x)) (associator M x I y))
-        (lwhisker M x (lunitor M y))
-      = cat_id (tensor M x y).
-  Proof.
-    refine (assoc' _ _ _ @ ap (cat_comp _) (triangle M x y) @ _).
-    exact ((rwhisker_comp M y _ _)^ @ ap (rwhisker M y) (runitor_retr M x) @ rwhisker_id M x y).
-  Qed.
-
-  Lemma monoidal_runitor_associator (x y : C)
-    : cat_comp (runitor_inv M (tensor M x y)) (associator M x y I)
-      = lwhisker M x (runitor_inv M y).
-  Proof.
-    apply (cancel_iso_r (lwhisker M x (runitor M y)) (lwhisker M x (runitor_inv M y))
-             (lwhisker_sect M x (runitor_sect M y))).
-    refine (assoc' _ _ _ @ ap (cat_comp _) (triangle_runitor M x y) @ runitor_retr M _ @ _).
-    exact ((lwhisker_id M x y)^ @ ap (lwhisker M x) (runitor_retr M y)^ @ lwhisker_comp M x _ _).
-  Qed.
-
-  Definition monoidal_skew : SkewMonoidal C.
-  Proof.
-    snapply (Build_SkewMonoidal C (tensor M) (lwhisker M) (@rwhisker C M)
-               (lwhisker_id M) (rwhisker_id M) (lwhisker_comp M) (@rwhisker_comp C M)
-               (@whisker_exchange C M) I (lunitor M) (runitor_inv M) (associator M)
-               (@lunitor_nat C M)).
-    - intros x y f. exact (runitor_inv_nat M f)^.
-    - exact (associator_nat_l M).
-    - exact (@associator_nat_r C M).
-    - exact (associator_nat_lr M).
-    - exact monoidal_runitor_lunitor.
-    - exact monoidal_skew_triangle.
-    - exact (triangle_lunitor M).
-    - exact monoidal_runitor_associator.
-    - exact (pentagon M).
-  Defined. (* data: the Example below computes with it *)
-
-  Example monoidal_skew_runitor (x : C)
-    : sk_runitor monoidal_skew x = runitor_inv M x := idpath.
-
-End FromMonoidal.
-
-(** The skew-monoidal structure of a monoidal one has its tensor. *)
-Example monoidal_skew_tensor {C : PreCategory} (M : Monoidal C) (x y : C)
-  : sk_tensor (monoidal_skew M) x y = tensor M x y := idpath.

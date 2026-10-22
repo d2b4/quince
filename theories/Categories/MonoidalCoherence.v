@@ -6,7 +6,10 @@
     [α_{x,y,I} · (x ⊗ ρ_y) = ρ_{x⊗y}], by the pentagon at [(x, y, I, I)].
     Naturality gives [λ_{I⊗I} = I ⊗ λ_I], and with the triangles Kelly's
     theorem [λ_I = ρ_I] follows, and so the same of the inverses. The
-    triangles and the pentagon also hold for the inverse morphisms.
+    triangles and the pentagon also hold for the inverse morphisms. So
+    every monoidal structure is skew-monoidal on the same data
+    ([monoidal_skew]; added, moved here from [SkewMonoidal] when
+    [Monoidal] came to share its data, 2026-10-21).
 
     Translated from UniMath CategoryTheory.Monoidal.Categories
     ([leftwhiskering_faithful], [rightwhiskering_faithful],
@@ -24,9 +27,10 @@
     2. The derived triangles
     3. The unitors agree at the unit
     4. Inverse laws
+    5. A monoidal structure is skew-monoidal
 
     Layer: Categories.
-    Dependencies: Category, Monoidal, MonoidalFunctor; Hierarchy
+    Dependencies: Category, SkewMonoidal, Monoidal, MonoidalFunctor; Hierarchy
     Operations, Notations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
@@ -34,7 +38,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Categories Require Import Category Monoidal MonoidalFunctor.
+From Quince.Categories Require Import Category SkewMonoidal Monoidal MonoidalFunctor.
 
 (** * 1. Cancellation and faithfulness *)
 
@@ -194,3 +198,53 @@ Section Coherence.
   Qed.
 
 End Coherence.
+
+(** * 5. A monoidal structure is skew-monoidal *)
+
+Section FromMonoidal.
+
+  Context {C : PreCategory} (M : Monoidal C).
+
+  Local Notation I := (mon_unit M).
+
+  Lemma monoidal_runitor_lunitor
+    : cat_comp (runitor_inv M I) (lunitor M I) = cat_id I.
+  Proof. exact (ap (cat_comp _) (unitors_coincide M) @ runitor_retr M I). Qed.
+
+  Lemma monoidal_skew_triangle (x y : C)
+    : cat_comp (cat_comp (rwhisker M y (runitor_inv M x)) (associator M x I y))
+        (lwhisker M x (lunitor M y))
+      = cat_id (tensor M x y).
+  Proof.
+    refine (assoc' _ _ _ @ ap (cat_comp _) (triangle M x y) @ _).
+    exact ((rwhisker_comp M y _ _)^ @ ap (rwhisker M y) (runitor_retr M x) @ rwhisker_id M x y).
+  Qed.
+
+  Lemma monoidal_runitor_associator (x y : C)
+    : cat_comp (runitor_inv M (tensor M x y)) (associator M x y I)
+      = lwhisker M x (runitor_inv M y).
+  Proof.
+    apply (cancel_iso_r (lwhisker M x (runitor M y)) (lwhisker M x (runitor_inv M y))
+             (lwhisker_sect M x (runitor_sect M y))).
+    refine (assoc' _ _ _ @ ap (cat_comp _) (triangle_runitor M x y) @ runitor_retr M _ @ _).
+    exact ((lwhisker_id M x y)^ @ ap (lwhisker M x) (runitor_retr M y)^ @ lwhisker_comp M x _ _).
+  Qed.
+
+  Definition monoidal_skew : SkewMonoidal C.
+  Proof.
+    snapply (Build_SkewMonoidal C (mon_data M)).
+    - exact monoidal_runitor_lunitor.
+    - exact monoidal_skew_triangle.
+    - exact (triangle_lunitor M).
+    - exact monoidal_runitor_associator.
+    - exact (pentagon M).
+  Defined. (* data: the Example below computes with it *)
+
+  Example monoidal_skew_runitor (x : C)
+    : sk_runitor monoidal_skew x = runitor_inv M x := idpath.
+
+End FromMonoidal.
+
+(** The skew-monoidal structure of a monoidal one has its tensor. *)
+Example monoidal_skew_tensor {C : PreCategory} (M : Monoidal C) (x y : C)
+  : sk_tensor (monoidal_skew M) x y = tensor M x y := idpath.

@@ -21,7 +21,8 @@
     3. Sets
 
     Layer: Categories.
-    Dependencies: Category, Terminal, BinProduct, Exponential, Monoidal;
+    Dependencies: Category, Terminal, BinProduct, Exponential, SkewMonoidal,
+    Monoidal;
     Hierarchy Operations, Notations; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
@@ -29,7 +30,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Categories Require Import Category Terminal BinProduct Exponential Monoidal.
+From Quince.Categories Require Import Category Terminal BinProduct Exponential SkewMonoidal Monoidal.
 
 (** * 1. Projections after pairs *)
 
@@ -80,16 +81,23 @@ Section Cartesian.
       = bp_pair (P y z) (cat_comp (bp_pr1 _) (bp_pr2 _)) (bp_pr2 _).
   Proof. exact (bp_pair_pr2 _ _ _). Qed.
 
+  Definition cartesian_data : SkewMonoidalData C.
+  Proof.
+    snrefine (Build_SkewMonoidalData C (prod_ob P)
+                (fun x y y' g => bp_map P (cat_id x) g) (fun x x' y f => bp_map P f (cat_id y))
+                _ _ _ _ _ t (fun x => bp_pr2 (P t x))
+                (fun x => bp_pair (P x t) (cat_id x) (to_terminal x)) cart_associator
+                _ _ _ _ _).
+    all: intros; unfold cart_associator; cart.
+  Defined. (* data: its value is computed with *)
+
   Definition cartesian_monoidal : Monoidal C.
   Proof.
-    snrefine (Build_Monoidal C (prod_ob P)
-                (fun x y y' g => bp_map P (cat_id x) g) (fun x x' y f => bp_map P f (cat_id y))
-                _ _ _ _ _ t
-                (fun x => bp_pr2 (P t x)) (fun x => bp_pair (P t x) (to_terminal x) (cat_id x))
-                (fun x => bp_pr1 (P x t)) (fun x => bp_pair (P x t) (cat_id x) (to_terminal x))
-                cart_associator cart_associator_inv
-                _ _ _ _ _ _ _ _ _ _ _ _ _).
-    all: intros; unfold cart_associator, cart_associator_inv; cart.
+    snrefine (Build_Monoidal C cartesian_data
+                (fun x => bp_pair (P t x) (to_terminal x) (cat_id x))
+                (fun x => bp_pr1 (P x t)) cart_associator_inv
+                _ _ _ _ _ _ _ _).
+    all: intros; cbn; unfold cart_associator, cart_associator_inv; cart.
   Defined. (* data: its value is computed with *)
 
   Example cartesian_monoidal_tensor (x y : C)

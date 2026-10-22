@@ -36,9 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21, when defect S2-9 was fixed: `neq_not_Req` in
-`Reals/Order`, and the local-agreement lemma `derivable_pt_lim_near`
-in `Analysis/Derivatives`. Revise
+Last revised 2026-10-21, when defect S7-7 was fixed: `Monoidal` is
+`SkewMonoidal`'s data with inverses, triangle and pentagon. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -237,7 +236,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Exponentials and cartesian closed categories; sets cartesian closed | present | Quince `Categories/Exponential`, `CartesianClosed`; UniMath `CategoryTheory.Exponentials`, `Categories.HSET.Structures`, reproved from the universal property |
 | Presheaves, the category of elements, representable functors | present | Quince `Categories/Presheaf`, `Elements`, `Representable`; UniMath `CategoryTheory.Presheaf`, `Elements`, `RepresentableFunctors.Representation`, reproved onto records |
 | Kan extensions; pointwise extensions of set-valued functors | present | Quince `Categories/Reflection`, `Coreflection`, `KanExtension`, `LanSets`, `RanSets`; UniMath `CategoryTheory.Adjunctions.Reflections`, `Coreflections`, `LeftKanExtension`, `RightKanExtension`, reproved through universal arrows |
-| Monoidal categories (a): monoidal precategories with whiskering, unitors, associator, triangle and pentagon; the tensor of morphisms; the cartesian monoidal structure of chosen products and a terminal object, and of sets | present | Quince `Categories/Monoidal`, `CartesianMonoidal`; UniMath `CategoryTheory.Monoidal.Categories` (sections 1 and 7), `Monoidal.Examples.CartesianMonoidal`, `SetCartesianMonoidal`, reproved onto a record; split from the monoidal node 2026-10-18 |
+| Monoidal categories (a): monoidal precategories, skew-monoidal data with inverses, triangle and pentagon; the tensor of morphisms; the cartesian monoidal structure of chosen products and a terminal object, and of sets | present | Quince `Categories/Monoidal`, `CartesianMonoidal`; UniMath `CategoryTheory.Monoidal.Categories` (sections 1 and 7), `Monoidal.Examples.CartesianMonoidal`, `SetCartesianMonoidal`, reproved onto a record; split from the monoidal node 2026-10-18 |
 | Monoidal categories (b): lax and strong monoidal functors, the identity and composites, monoidal natural transformations | present | Quince `Categories/MonoidalFunctor`, `MonoidalNat`; UniMath `CategoryTheory.Monoidal.Functors`, reproved onto records; split from the monoidal node 2026-10-18 |
 | Monoidal categories (c): the derived coherence laws, the unitors agreeing at the unit (Kelly), the inverse triangle and pentagon | present | Quince `Categories/MonoidalCoherence`; UniMath `CategoryTheory.Monoidal.Categories` (sections 3, 4 and 6); split from the monoidal node 2026-10-18 |
 | Additive and abelian categories (a): zero objects and zero morphisms; monomorphisms and epimorphisms; kernels and cokernels | present | Quince `Categories/ZeroObject`, `MonicEpi`, `Kernel`, `Cokernel`; UniMath `CategoryTheory.Limits.Zero`, `Limits.Kernels`, `Limits.Cokernels`, `Monics`, `Epis`; split from the additive and abelian node 2026-10-18 |
@@ -670,16 +669,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 Open from the owner's decisions of 2026-10-21 (the backlog review, moved
 here from the backlog so the selection order takes them):
 
-- **S7-7.** `Categories/Monoidal` defines the tensor's fields beside
-  `Categories/SkewMonoidal`'s. A monoidal structure is a skew-monoidal
-  one whose unitors and associator are invertible, so the two should
-  share their fields. Fixing it lets the skew files (`LanSkewMonoidal`,
-  `RelativeSkewMonoid`) and the monoidal ones state one structure.
-  Builds on it: `MonoidalFunctor`, `MonoidalCoherence`,
-  `CartesianMonoidal`, and the Coq-HoTT inventory's wild monoidal row.
-  Fix, one batch: refound `Monoidal` as `SkewMonoidal` with inverses,
-  and adapt `MonoidalFunctor`, `MonoidalCoherence` and
-  `CartesianMonoidal`.
 - **S6-15.** Instance search is slow, and landed code works around it.
   `MDP/LinearTDNoise` keeps `FiniteMeasure.measure_nonneg` because
   `Probability/ProbabilityMeasure` does not give `0 ≤ P U`. A
