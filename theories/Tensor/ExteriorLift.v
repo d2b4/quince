@@ -27,7 +27,7 @@
     Dependencies: ExteriorWords, ExteriorWedge, ExteriorAlgebra,
     TensorAlgebra, FreeAlgebra, FreeModuleOn, FreeModuleOnRec,
     Alternating, MultilinearExpand, Multilinear; Algebra AlgebraOver,
-    IdealGenerated, SubgroupGenerated, QuotientRing, QuotientGroup,
+    IdealGenerated, SubgroupGenerated, QuotientModule, QuotientRing,
     KernelImage, Module, ModuleHom, RingHom; Hierarchy Operations,
     Notations, Monoid, Ring; HoTT Basics, Types, Truncations,
     Colimits.Quotient, Spaces.Finite, Spaces.List.
@@ -38,7 +38,7 @@ From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.
   Spaces.List.Core Spaces.List.Theory.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
 From Quince.Algebra Require Import Module ModuleHom RingHom KernelImage SubgroupGenerated IdealGenerated
-  QuotientGroup QuotientRing AlgebraOver.
+  QuotientRing QuotientModule AlgebraOver.
 From Quince.Tensor Require Import FreeModuleOn FreeModuleOnRec FreeAlgebra TensorAlgebra ExteriorAlgebra
   Multilinear Alternating MultilinearExpand ExteriorWords ExteriorWedge.
 
@@ -113,8 +113,7 @@ Section Lift.
   (** * 2. Through the tensor algebra *)
 
   Definition talg_lift : T -> N
-    := quotient_rec (op := plus) (e := zero) (inv := neg) (eB := zero) (invB := neg)
-         (talg_ideal M) fa_lift fa_lift_talg_ideal.
+    := qm_rec (talg_ideal M) fa_lift fa_lift_talg_ideal.
 
   Global Instance ismodulehom_talg_lift : IsModuleHom (R := R) talg_lift.
   Proof.
@@ -140,8 +139,7 @@ Section Lift.
   (** * 3. Through the exterior algebra *)
 
   Definition ealg_lift : E -> N
-    := quotient_rec (op := plus) (e := zero) (inv := neg) (eB := zero) (invB := neg)
-         (ealg_ideal M) talg_lift talg_lift_ealg_ideal.
+    := qm_rec (ealg_ideal M) talg_lift talg_lift_ealg_ideal.
 
   Global Instance ismodulehom_ealg_lift : IsModuleHom (R := R) ealg_lift.
   Proof.

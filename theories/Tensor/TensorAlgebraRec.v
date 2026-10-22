@@ -21,17 +21,17 @@
 
     Layer: Tensor.
     Dependencies: TensorAlgebra, FreeAlgebra, FreeModuleOn; Algebra
-    AlgebraOver, IdealGenerated, Ideal, KernelImage, QuotientRing,
-    RingHom, ModuleHom, Module; Hierarchy Operations, Notations, Monoid,
-    Ring; HoTT Basics, Types, Truncations.Core, Colimits.Quotient,
+    AlgebraOver, IdealGenerated, Ideal, KernelImage, QuotientAlgebra,
+    QuotientRing, RingHom, ModuleHom, Module; Hierarchy Operations,
+    Notations, Monoid, Ring; HoTT Basics, Types, Truncations.Core,
     Spaces.List.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.List.Core.
+From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
 From Quince.Algebra Require Import Module ModuleHom RingHom KernelImage Ideal IdealGenerated QuotientRing
-  AlgebraOver.
+  QuotientAlgebra AlgebraOver.
 From Quince.Tensor Require Import FreeModuleOn FreeAlgebra TensorAlgebra.
 
 Local Open Scope hierarchy_scope.
@@ -73,12 +73,8 @@ Section TensorAlgebraRec.
 
   Global Instance isringhom_talg_rec : IsRingHom talg_rec := isringhom_qr_rec _ _ _.
 
-  Global Instance ismodulehom_talg_rec : IsModuleHom (R := R) talg_rec.
-  Proof.
-    constructor.
-    - exact (ringhom_plus talg_rec).
-    - intro r. srapply Quotient_ind_hprop. intro x. exact (modulehom_scalar (fa_rec M f) r x).
-  Qed.
+  Global Instance ismodulehom_talg_rec : IsModuleHom (R := R) talg_rec
+    := ismodulehom_qr_rec (talg_ideal M) (fa_rec M f) fa_rec_talg_ideal.
 
   Theorem talg_rec_class (x : F) : talg_rec (talg_class M x) = fa_rec M f x.
   Proof. reflexivity. Qed.

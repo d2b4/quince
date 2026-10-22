@@ -138,6 +138,20 @@ entry when the tool is fixed so that the trap is gone.
   `probability_nonneg P`) (2026-10-21, defect S6-15).
 - `generated_rec` needs `(op := plus) (e := zero) (inv := neg)` given,
   or the subgroup instance is left as a goal (2026-10-20).
+- `ismodulehom_qr_rec _ _ _` against a recursor defined as `qr_rec`
+  (`Tensor/TensorAlgebraRec`'s `talg_rec`) runs for minutes: the holes
+  for the ideal and the map are solved by unfolding through instance
+  search. Give the ideal, the map and the vanishing proof explicitly;
+  it then checks at once (2026-10-21, defect S16-4).
+- A quotient of an algebra by an ideal carries two module structures
+  that are not convertible: `Algebra/QuotientModule`'s (`plus_qm`,
+  `scalar_qm`, with the ideal's submodule instance) and
+  `QuotientRing`/`QuotientAlgebra`'s (`plus_qr`, `scalar_qa`), whose
+  subgroup proofs differ. `qm_rec` on an ideal gives the right map, but
+  `ismodulehom_qm_rec` does not type at the algebra's structure; prove
+  that instance by `Quotient_ind_hprop`, as `Tensor/ExteriorLift` does,
+  or use `ismodulehom_qr_rec` when the map is a ring homomorphism
+  (2026-10-21, defect S16-4).
 
 ## rocq-mcp
 

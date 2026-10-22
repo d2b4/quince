@@ -20,17 +20,17 @@
 
     Layer: Tensor.
     Dependencies: SymmetricAlgebra, TensorAlgebraRec, TensorAlgebra;
-    Algebra AlgebraOver, QuotientRing, IdealGenerated,
+    Algebra AlgebraOver, QuotientAlgebra, QuotientRing, IdealGenerated,
     Ideal, KernelImage, RingHom, ModuleHom, Module; Hierarchy
     Operations, Notations, Monoid, Ring; HoTT Basics, Types,
-    Truncations.Core, Colimits.Quotient.
+    Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
+From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
 From Quince.Algebra Require Import Module ModuleHom RingHom KernelImage Ideal IdealGenerated QuotientRing
-  AlgebraOver.
+  QuotientAlgebra AlgebraOver.
 From Quince.Tensor Require Import TensorAlgebra TensorAlgebraRec SymmetricAlgebra.
 
 Local Open Scope hierarchy_scope.
@@ -64,12 +64,8 @@ Section SymmetricAlgebraRec.
 
   Global Instance isringhom_salg_rec : IsRingHom salg_rec := isringhom_qr_rec _ _ _.
 
-  Global Instance ismodulehom_salg_rec : IsModuleHom (R := R) salg_rec.
-  Proof.
-    constructor.
-    - exact (ringhom_plus salg_rec).
-    - intro r. srapply Quotient_ind_hprop. intro x. exact (modulehom_scalar (talg_rec f) r x).
-  Qed.
+  Global Instance ismodulehom_salg_rec : IsModuleHom (R := R) salg_rec
+    := ismodulehom_qr_rec (salg_ideal M) (talg_rec f) talg_rec_salg_ideal.
 
   Theorem salg_rec_class (x : T) : salg_rec (salg_class M x) = talg_rec f x.
   Proof. reflexivity. Qed.

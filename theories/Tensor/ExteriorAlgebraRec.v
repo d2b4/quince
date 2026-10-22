@@ -20,17 +20,17 @@
 
     Layer: Tensor.
     Dependencies: ExteriorAlgebra, TensorAlgebraRec, TensorAlgebra;
-    Algebra AlgebraOver, QuotientRing, IdealGenerated, Ideal,
-    KernelImage, RingHom, ModuleHom, Module; Hierarchy Operations,
-    Notations, Monoid, Ring; HoTT Basics, Types, Truncations.Core,
-    Colimits.Quotient.
+    Algebra AlgebraOver, QuotientAlgebra, QuotientRing, IdealGenerated,
+    Ideal, KernelImage, RingHom, ModuleHom, Module; Hierarchy
+    Operations, Notations, Monoid, Ring; HoTT Basics, Types,
+    Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
+From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
 From Quince.Algebra Require Import Module ModuleHom RingHom KernelImage Ideal IdealGenerated QuotientRing
-  AlgebraOver.
+  QuotientAlgebra AlgebraOver.
 From Quince.Tensor Require Import TensorAlgebra TensorAlgebraRec ExteriorAlgebra.
 
 Local Open Scope hierarchy_scope.
@@ -62,12 +62,8 @@ Section ExteriorAlgebraRec.
 
   Global Instance isringhom_ealg_rec : IsRingHom ealg_rec := isringhom_qr_rec _ _ _.
 
-  Global Instance ismodulehom_ealg_rec : IsModuleHom (R := R) ealg_rec.
-  Proof.
-    constructor.
-    - exact (ringhom_plus ealg_rec).
-    - intro r. srapply Quotient_ind_hprop. intro x. exact (modulehom_scalar (talg_rec f) r x).
-  Qed.
+  Global Instance ismodulehom_ealg_rec : IsModuleHom (R := R) ealg_rec
+    := ismodulehom_qr_rec (ealg_ideal M) (talg_rec f) talg_rec_ealg_ideal.
 
   Theorem ealg_rec_class (x : T) : ealg_rec (ealg_class M x) = talg_rec f x.
   Proof. reflexivity. Qed.
