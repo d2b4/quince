@@ -23,9 +23,9 @@ Every module is in exactly one of three places:
 - **New node**: an absent row of the map, listed below in the order the
   [selection rule](../process/selecting-sources.md) takes them.
 
-Counts: 337 covered, 17 in existing nodes, 6 in 4 new nodes (since
+Counts: 338 covered, 17 in existing nodes, 5 in 3 new nodes (since
 2026-10-22, when nodes 1 to 11, (c) to (c3) of node 12, and nodes 13
-to 27 landed; `WildCat/SetoidRewrite`, blocked, is counted in node 12).
+to 28 landed; `WildCat/SetoidRewrite`, blocked, is counted in node 12).
 Modules are named by their path under Coq-HoTT's `theories/`.
 
 ## How WildCat relates to section 7
@@ -364,6 +364,9 @@ products) are not restated for wild categories with set homs.
   `Sets/Hartogs`.
 - `OrderTheory/CardinalEquivalences`, `CantorVariants`, `GCHtoAC` (node
   27 (c), 2026-10-22): `Sets/GCHtoAC`.
+- `Numbers/Locator`, `LocatorBounds`, `LocatorArith`, `LocatorLimit`
+  (node 28, 2026-10-22): `Analysis/Locator`, without the product, which it
+  aborts (section 2's Reals, constructive (e2)).
 
 ## Existing node
 
@@ -519,7 +522,9 @@ named, with the same text.
     `SegmentImages` and `Hartogs`; and (c) `Sets/GCHtoAC`, landed
     2026-10-22 in `OrderTheory/CardinalEquivalences`, `CantorVariants`
     and `GCHtoAC`.
-28. Section 2, locators for real numbers: `Analysis/Locator`.
+28. Landed 2026-10-22: section 2's locators for real numbers, now
+    under "Covered"; the product, which Coq-HoTT aborts, is section 2's
+    Reals, constructive (e2), original.
 29. Section 4, compact types: `Misc/CompactTypes`.
 30. Section 12, bar induction and the fan theorem:
     `Misc/BarInduction`, `Misc/FanTheorem`, `Misc/UStructures`.

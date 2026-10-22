@@ -16,29 +16,32 @@
     Numbers/ConstructiveReals, which had it first), not a record; the
     halves and thirds are [qpos_half] and [qpos_third], not division
     in [Q+]; [qpos_lt_min] takes half the minimum as the common part;
-    the inequalities are by [linarith].
+    the inequalities are by [linarith]. Original: [1 / (n + 1)] as
+    [qpos_recip_succ], below any positive rational for some [n].
 
     Contents:
     1. The positive rationals, and paths between them
     2. Sums, products and their laws
     3. Halves, thirds and quotients [qpos_div]
     4. Differences, minima, maxima and common parts
+    5. Reciprocals of successors
 
     Layer: Numbers.
     Dependencies: Int, Rationals, RationalsRing, RationalsField,
     RationalsOrder, RationalsOrderedField, RationalsTactic,
-    RationalsMinMax, Linarith; Hierarchy Operations, Notations, Orders,
-    Monoid, Ring, OrderedRing, OrderedField; HoTT Basics, Types;
+    RationalsMinMax, RationalsArchimedean, Linarith; Hierarchy
+    Operations, Notations, Orders, Monoid, Ring, OrderedRing,
+    OrderedField; HoTT Basics, Types, Truncations;
     Stdlib Setoid, Field.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring OrderedRing
   OrderedField.
 From Quince.Numbers Require Import Int Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsTactic RationalsMinMax Linarith.
+  RationalsOrderedField RationalsTactic RationalsMinMax RationalsArchimedean Linarith.
 From Stdlib Require Import Setoid Field.
 Local Open Scope hierarchy_scope.
 
@@ -160,4 +163,27 @@ Proof.
   exists c, (qpos_diff _ _ pa), (qpos_diff _ _ pb). split.
   - apply path_qpos. exact (qpos_diff_pr _ _ pa).
   - apply path_qpos. exact (qpos_diff_pr _ _ pb).
+Qed.
+
+(** * 5. Reciprocals of successors *)
+
+(** [1 / (n + 1)]. *)
+Definition qpos_recip_succ (n : nat) : Qpos
+  := qpos_div qpos_one (of_nat (S n); of_nat_pos n).
+
+Example qpos_recip_succ_two : Q_eqb (qpos_recip_succ 2).1 (frac 1 3 tt) = true := idpath.
+
+(** If [1 < m e], then [1 / (m + 1) < e]. *)
+Lemma qpos_recip_succ_lt (e : Q) (pe : 0 < e) : merely { n : nat & (qpos_recip_succ n).1 < e }.
+Proof.
+  refine (Trunc_rec _ (Q_archimedean_scaled 1 e pe)). intros [m hm].
+  apply tr. exists m.
+  pose proof (ap pr1 (qpos_mult_div (of_nat (S m); of_nat_pos m) qpos_one)) as h.
+  change ((of_nat (S m)) * (qpos_recip_succ m).1 = 1) in h.
+  generalize dependent (qpos_recip_succ m).1. intros d h.
+  change (of_nat (S m)) with (1 + of_nat (A := Q) m) in h.
+  destruct (Q_trichotomy d e) as [[lt | eq] | gt].
+  - exact lt.
+  - destruct eq. linarith.
+  - pose proof (Q_mult_lt_l (1 + of_nat m) _ _ (of_nat_pos m) gt). linarith.
 Qed.

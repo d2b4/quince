@@ -112,7 +112,7 @@
 | HoTT.Classes.implementations.binary_naturals (the orders of naturals, other_laws, trichotomy) | `theories/Numbers/BinNatOrder.v` | 749 | reproved [81] |
 | HoTT.Classes.implementations.binary_naturals (minus) | `theories/Numbers/BinNatSub.v` | 749 | reproved [81] |
 | HoTT.Classes.implementations.binary_naturals (the map into semirings of naturals) | `theories/Algebra/BinNatInitial.v` | 749 | reproved [82] |
-| HoTT.Classes.theory.rationals (`Q+`: `Qpos` through `Qpos_diff_pr`; `pos_unconjugate`, since 2026-10-22) | `theories/Numbers/QPos.v` | 617 | reproved [83] |
+| HoTT.Classes.theory.rationals (`Q+`: `Qpos` through `Qpos_diff_pr`; `pos_unconjugate`, since 2026-10-22; with the original `qpos_recip_succ`, 2026-10-22) | `theories/Numbers/QPos.v` | 617 | reproved [83] |
 | HoTT.Classes.theory.premetric (the classes, approximations, limits, section cauchy) | `theories/Numbers/Premetric.v` | 1054 | reproved [84] |
 | HoTT.Classes.theory.premetric (`Q_close` and the rationals' premetric instance) | `theories/Numbers/PremetricQ.v` | 1054 | reproved [85] |
 | HoTT.Classes.theory.premetric (sections close_prod and close_arrow) | `theories/Numbers/PremetricProd.v` | 1054 | reproved [86] |
@@ -297,6 +297,11 @@
 | HoTT.Sets.GCHtoAC (path_sum_prod to path_infinite_power) | `theories/OrderTheory/CardinalEquivalences.v` | 315 | reproved [246] |
 | HoTT.Sets.GCHtoAC (Cantor to Cantor_injects_injects) | `theories/OrderTheory/CantorVariants.v` | 315 | reproved [247] |
 | HoTT.Sets.GCHtoAC (powfix, InjectsInto_sum, Sierpinski_step, GCH_injects', GCH_injects, GCH_AC) | `theories/OrderTheory/GCHtoAC.v` | 315 | reproved [248] |
+| HoTT.Classes.orders.lattices (join_lt_l_l, join_lt_l_r, join_lt_r, meet_lt_r_l, meet_lt_r_r, meet_lt_l) | `theories/Hierarchy/ConstructiveOrderedField.v` | 656 | reproved [249] |
+| HoTT.Analysis.Locator (locator to ltrx_locates_right, all_reals_locators, locator_left, locator_second) | `theories/Numbers/Locator.v` | 793 | reproved [250] |
+| HoTT.Analysis.Locator (lower_bound, upper_bound, tight_bound, archimedean_structure) | `theories/Numbers/LocatorBounds.v` | 793 | reproved [251] |
+| HoTT.Analysis.Locator (locator_minus, locator_meet, locator_join, locator_plus, locator_recip_pos, locator_recip_neg, locator_recip) | `theories/Numbers/LocatorArith.v` | 793 | reproved [252] |
+| HoTT.Analysis.Locator (locator_limit) | `theories/Numbers/LocatorLimit.v` | 793 | reproved [253] |
 
 Notes:
 
@@ -555,3 +560,8 @@ Coq-HoTT's law classes.
 246. (the paths built from the kernel's equivalences and composed with `ap` in place of `rewrite`; `path_bool_prop` sends `true` and `false` to `Unit_hp` and `False_hp` instead of `merely Unit` and `merely Empty`; the map of `path_sum_bool` the definition `sum_to_bool_prod`; `iota` the kernel's)
 247. (`Cantor` is `cantor_type`, `hCantor` `cantor_hprop` (with `Funext`), `Cantor_rel` `cantor_rel`, `InjectsInto_power_morph` `injectsinto_power`, `Cantor_path_injection` `cantor_path_injection`, `Cantor_injects_injects` `cantor_injects_injects`; the diagonal argument written as one term; `clean_sum` transparent, as the injections are built from it)
 248. (`InjectsInto_sum` is `injectsinto_sum`, by `functor_sum`; `Sierpinski_step` `sierpinski_step`, `GCH_injects'` `gch_injects_infinite`, `GCH_injects` `gch_injects`, `GCH_AC` `gch_choice`, concluding `AxiomOfChoice`; the section's `Variable`s and `Hypothesis`es are `Context` binders)
+249. (`join_lt_l_l` is `join_lt_of_lt_l`, `join_lt_l_r` `join_lt_of_lt_r`, `join_lt_r` `join_lt`, `meet_lt_r_l` `meet_lt_of_lt_l`, `meet_lt_r_r` `meet_lt_of_lt_r`, `meet_lt_l` `lt_meet`, over `IsLatticeOrder` and `IsFullPseudoOrder`; the contradiction in `join_lt` reached through `join_lub` rather than `join_l`, `join_r` and idempotence)
+250. (the field an `IsConstructiveOrderedField` with `cof_of_Q` for the cast, not a `Cast` from an abstract `Rationals` type with the enumerations and order-preservation hypotheses; `locator'` is the record `LocatorBool`, answering in `Bool` instead of `DHProp`, with `locator_to_bool`, `locator_of_bool` and `equiv_locator_bool` for `locator_locator'`, `locator'_locator` and `equiv_locator_locator'`; `nltqx_locates_left` to `ltrx_locates_right` are `locates_right_false_of_not_lt`, `locates_right_false_of_lt`, `locates_right_true_of_not_lt` and `locates_right_true_of_lt`; `all_reals_locators` is `locator_lem`, `locator_left` `locator_of_Q`, `locator_second` `locator_of_Q_upper`)
+251. (the searches run over `nat` with `Combinatorics/BoundedSearch`'s `minimal_n` instead of `minimal_n_alt_type` over enumerations of `Q` and `Q × Q+`; the lower bound is `-n - 1` and the upper `n + 1` for the least `n` the locator confirms; `tight_bound` finds the least point of a grid of step `ε / 2` that the locator puts above `x`, not Sperner's lemma on a grid of step `ε / 3`; `archimedean_structure` is `rational_between`, a tight bound at `1 / (n + 1)` for the least `n` at which the locator of `y` confirms it plus `1 / (n + 1)`, with `qpos_recip_succ` and `qpos_recip_succ_lt` original, in `Numbers/QPos`)
+252. (`locator_minus` is `locator_neg`; `locator_plus` without the hypotheses `char_plus_left` and `char_plus_right`, its two inequalities proved by `plus_lt_plus`; the reciprocal is Quince's `recip x a`, curried over the apartness, so `recip_irrelevant` and `recip_proper_alt` are not needed, and the rational reciprocal `/ r` is related to it by `recip_cof_of_Q_inv`; Coq-HoTT's aborted `locator_times` is the map's row Reals, constructive (e2))
+253. (`locator_limit` for a Cauchy approximation `Qpos -> F` and `IsLimit` of `Numbers/ConstructiveReals`, not a sequence with a `CauchyModulus`; the term taken at a sixth of `r - q` rather than at the modulus of a sixth)

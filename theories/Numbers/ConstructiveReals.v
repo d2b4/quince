@@ -17,9 +17,8 @@
     11.2.8 (archimedean), Definition 11.2.10 (Cauchy approximation and
     its limit) and section 11.3.4 (Cauchy complete), statements only.
     Closeness is the relation [x ∼ε y] of the Book's Cauchy reals,
-    stated here without an absolute value, since a lattice-ordered
-    constructive field need not have [x ⊔ y < z] from [x < z] and
-    [y < z].
+    stated as two strict inequalities rather than through an absolute
+    value, which the interface does not name.
 
     Contents:
     1. Closeness

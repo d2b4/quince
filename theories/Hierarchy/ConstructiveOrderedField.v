@@ -6,14 +6,18 @@
     below the other, and [≤] is the negation of the flipped [<]. Then
     [0 < 1], the reciprocal of a positive element is positive and of a
     negative element negative, it reverses [<] between positive
-    elements, [0 < 2], and halves add up. The ordered fields of
+    elements, [0 < 2], and halves add up. In a lattice order whose
+    order is a full pseudo-order, [x ⊔ y < z] when [x < z] and
+    [y < z], and dually for [⊓]. The ordered fields of
     [OrderedRing], with decidable trichotomy, are instances
     ([DecidablePseudoOrder]), and so are the rationals
     ([Numbers/RationalsConstructive]).
 
     Re-proved from Coq-HoTT Classes.interfaces.orders ([OrderedField])
     and Classes.orders.fields ([pos_recip_compat], [neg_recip_compat],
-    [flip_lt_recip], [field_split2]; the modules name no author) and
+    [flip_lt_recip], [field_split2]; the modules name no author),
+    Classes.orders.lattices ([join_lt_l_l], [join_lt_l_r], [join_lt_r],
+    [meet_lt_r_l], [meet_lt_r_r], [meet_lt_l]) and
     HoTT Book section 11.2 (Definition 11.2.7, ordered fields) onto the
     Quince tower: a property class over the field, pseudo-ordered ring
     and lattice order classes, with the reciprocal [Recip] curried over
@@ -24,6 +28,7 @@
     1. Constructive ordered fields [IsConstructiveOrderedField]
     2. Inverses of positive and negative elements
     3. Two and halves
+    4. Strict inequalities with meet and join
 
     Layer: Hierarchy.
     Dependencies: Operations, Notations, Orders, Apartness, Monoid,
@@ -117,3 +122,59 @@ Section ConstructiveOrderedFieldLemmas.
   Qed.
 
 End ConstructiveOrderedFieldLemmas.
+
+(** * 4. Strict inequalities with meet and join *)
+
+Section LatticeStrict.
+
+  Context {A : Type} `{Apart A, Le A, Lt A, Meet A, Join A}
+    `{!IsLatticeOrder A} `{!IsFullPseudoOrder A}.
+
+  Lemma join_lt_of_lt_l (x y z : A) (p : z < x) : z < x ⊔ y.
+  Proof. exact (pseudo_lt_le_trans z x _ p (join_ub_l x y)). Qed.
+
+  Lemma join_lt_of_lt_r (x y z : A) (p : z < y) : z < x ⊔ y.
+  Proof. exact (pseudo_lt_le_trans z y _ p (join_ub_r x y)). Qed.
+
+  Lemma meet_lt_of_lt_l (x y z : A) (p : x < z) : x ⊓ y < z.
+  Proof. exact (pseudo_le_lt_trans _ x z (meet_lb_l x y) p). Qed.
+
+  Lemma meet_lt_of_lt_r (x y z : A) (p : y < z) : x ⊓ y < z.
+  Proof. exact (pseudo_le_lt_trans _ y z (meet_lb_r x y) p). Qed.
+
+  (** By cotransitivity [x ⊔ y] is below [z] or above both [x] and
+      [y]; above both, [x < y] would make it at most [y], so [y ≤ x]
+      and it is at most [x]. *)
+  Lemma join_lt (x y z : A) (p : x < z) (q : y < z) : x ⊔ y < z.
+  Proof.
+    refine (Trunc_rec _ (pseudo_order_cotrans x z p (x ⊔ y))). intros [px | done].
+    2: exact done.
+    refine (Trunc_rec _ (pseudo_order_cotrans y z q (x ⊔ y))). intros [py | done].
+    2: exact done.
+    assert (yx : y ≤ x).
+    { apply (snd (le_iff_not_lt_flip y x)). intro xy.
+      pose proof (join_lub x y y (lt_le x y xy) (reflexivity y)) as e.
+      exact (Empty_rec (pseudo_order_antisym y y (pseudo_lt_le_trans y _ y py e,
+                                                    pseudo_lt_le_trans y _ y py e))). }
+    pose proof (join_lub x y x (reflexivity x) yx) as e.
+    exact (Empty_rec (pseudo_order_antisym x x (pseudo_lt_le_trans x _ x px e,
+                                                  pseudo_lt_le_trans x _ x px e))).
+  Qed.
+
+  Lemma lt_meet (x y z : A) (p : z < x) (q : z < y) : z < x ⊓ y.
+  Proof.
+    refine (Trunc_rec _ (pseudo_order_cotrans z x p (x ⊓ y))). intros [done | px].
+    1: exact done.
+    refine (Trunc_rec _ (pseudo_order_cotrans z y q (x ⊓ y))). intros [done | py].
+    1: exact done.
+    assert (xy : x ≤ y).
+    { apply (snd (le_iff_not_lt_flip x y)). intro yx.
+      pose proof (meet_glb x y y (lt_le y x yx) (reflexivity y)) as e.
+      exact (Empty_rec (pseudo_order_antisym y y (pseudo_le_lt_trans y _ y e py,
+                                                    pseudo_le_lt_trans y _ y e py))). }
+    pose proof (meet_glb x y x (reflexivity x) xy) as e.
+    exact (Empty_rec (pseudo_order_antisym x x (pseudo_le_lt_trans x _ x e px,
+                                                  pseudo_le_lt_trans x _ x e px))).
+  Qed.
+
+End LatticeStrict.
