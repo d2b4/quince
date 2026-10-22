@@ -23,8 +23,8 @@ Every module is in exactly one of three places:
 - **New node**: an absent row of the map, listed below in the order the
   [selection rule](../process/selecting-sources.md) takes them.
 
-Counts: 161 covered, 17 in existing nodes, 182 in 27 new nodes (since
-2026-10-22, when nodes 1 to 3 landed).
+Counts: 165 covered, 17 in existing nodes, 178 in 26 new nodes (since
+2026-10-22, when nodes 1 to 4 landed).
 Modules are named by their path under Coq-HoTT's `theories/`.
 
 ## How WildCat relates to section 7
@@ -187,6 +187,11 @@ products) are not restated for wild categories with set homs.
   `PremetricQOps` (section 12's premetric spaces, 2026-10-22):
   `Classes/theory/premetric`, and of `Classes/theory/rationals` `Q+`
   and the absolute value.
+- `Algebra/Commutator`, `CommutatorSubgroup`, `ThreeSubgroups`,
+  `Abelianization`, `AbelianizationUnique`, `Centralizer`, `Perfect`
+  (section 9's groups (b), 2026-10-22): `Algebra/Groups/Commutator`,
+  `Algebra/Groups/Perfect`, `Algebra/AbGroups/Centralizer`,
+  `Algebra/AbGroups/Abelianization`.
 
 ## Existing node
 
@@ -230,9 +235,7 @@ named, with the same text.
    "Covered".
 3. Landed 2026-10-22: section 12's premetric spaces, (a) to (c), now
    under "Covered".
-4. Section 9, groups (b): `Algebra/Groups/Commutator`,
-   `Algebra/Groups/Perfect`, `Algebra/AbGroups/Centralizer`,
-   `Algebra/AbGroups/Abelianization`.
+4. Landed 2026-10-22: section 9's groups (b), now under "Covered".
 5. Section 9, groups (c): `Algebra/Groups/GrpPullback`,
    `Algebra/Groups/GroupCoeq`, `Algebra/Groups/FreeProduct`,
    `Algebra/Groups/ShortExactSequence`.

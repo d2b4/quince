@@ -36,8 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when section 12's premetric spaces (c)
-landed. Revise
+Last revised 2026-10-22, when section 9's groups (b) landed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -291,7 +290,7 @@ The theory of the structures whose predicates section 1 defines.
 | Universal algebra: congruences, quotient algebras, subalgebras, the three isomorphism theorems | present | Quince `Algebra/FinQuotient`, `UACongruence`, `UAQuotient`, `UASubalgebra`, `UAFirstIso`, `UASecondIso`, `UAThirdIso`; Coq-HoTT `Algebra.Universal.Congruence`, `Classes.theory.ua_quotient_algebra`, `ua_subalgebra`, `ua_{first,second,third}_isomorphism`, restated to finite arities; finite choice original; UniMath `Algebra.Universal.*` |
 | Constructive algebra: apartness rings, constructive fields and the arithmetic of apartness and inverses in them | present | Quince `Hierarchy/ApartRing`, `Field`, `ConstructiveField`; UniMath `Algebra.Apartness`, `ConstructiveStructures`; Coq-HoTT `Classes.theory.apartness`, `Classes.theory.fields` |
 | Constructive algebra: pseudo-orders, pseudo-ordered rings and the ordered field over an apartness, the refinement named in section 1; fields with decidable trichotomy and the rationals as instances | present | Quince `Hierarchy/PseudoOrder`, `PseudoOrderedRing`, `LatticeOfOrder`, `ConstructiveOrderedField`, `DecidablePseudoOrder`, `Numbers/RationalsConstructive`; Coq-HoTT `Classes.interfaces.orders`, `Classes.orders.{orders,rings,lattices,fields}`; HoTT Book section 11.2 |
-| Groups (b): commutators and the commutator subgroup, centralisers, perfect groups, abelianisation and its universal property | absent | Coq-HoTT `Algebra.Groups.Commutator`, `Perfect`, `Algebra.AbGroups.Centralizer`, `Abelianization`; Coq-HoTT inventory node 4; needs the normal-subgroup row |
+| Groups (b): commutators and the commutator subgroup, centralisers, perfect groups, abelianisation and its universal property | present | Quince `Algebra/Commutator`, `CommutatorSubgroup`, `ThreeSubgroups`, `Abelianization` (the derived quotient), `AbelianizationUnique`, `Centralizer`, `Perfect`; Coq-HoTT `Algebra.Groups.Commutator`, `Perfect`, `Algebra.AbGroups.Centralizer`, `Abelianization`, reproved; Coq-HoTT inventory node 4 |
 | Groups (c): pullbacks and coequalisers of groups, free products and amalgamated free products, short exact sequences of groups | absent | Coq-HoTT `Algebra.Groups.GrpPullback`, `GroupCoeq`, `FreeProduct`, `ShortExactSequence`; Coq-HoTT inventory node 5; needs the free-group row |
 | Abelian groups (b): pullbacks, pushouts and coequalisers of abelian groups; free abelian groups; projective abelian groups | absent | Coq-HoTT `Algebra.AbGroups.AbPullback`, `AbPushout`, `Coequalizer`, `FreeAbelianGroup`, `AbProjective`; Coq-HoTT inventory node 6; needs groups (b) |
 | Rings (b): idempotent elements; ring structure transported along an equivalence | absent | Coq-HoTT `Algebra.Rings.Idempotent`, `Classes.isomorphisms.rings`; Coq-HoTT inventory node 7 |
