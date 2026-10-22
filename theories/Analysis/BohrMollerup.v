@@ -8,9 +8,12 @@
     [0 < s]; [gamma_ext] extends it by [1] to all of [R] so that it is
     a function to which the uniqueness applies.
 
-    Original. The theorem of H. Bohr and J. Mollerup (1922), its
-    statement written from memory with no text in reach (backlog
-    2026-10-21).
+    Original. The statement is E. Artin, The Gamma Function (transl.
+    M. Butler, 1964), Theorem 2.1, p. 14, whose preface (p. vi) credits
+    the method to H. Bohr and J. Mollerup, Laerebog i matematisk
+    Analyse III (Copenhagen, 1922), pp. 149–164; J. A. Gubner, "The
+    Gamma Function and Stirling's Formula" (notes, 2021), section 2,
+    proves it the same way.
 
     Contents:
     1. The logarithm of a log-convex function

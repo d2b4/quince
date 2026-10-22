@@ -14,7 +14,7 @@
     foundation, for a functor rather than a displayed category; the
     lift's object lies over [b] by a path, the strict form of
     Grothendieck's definition, as Jacobs, "Categorical Logic and Type
-    Theory" (1999), Definition 1.1.3, states it (from memory).
+    Theory" (1999), Definition 1.1.3, p. 27, states it.
 
     Contents:
     1. Cartesian lifts, cleavings and fibrations

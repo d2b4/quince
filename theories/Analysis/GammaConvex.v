@@ -12,9 +12,10 @@
     [e_z ≤ C (λ e_x / Γ x + (1 - λ) e_y / Γ y)] pointwise, and the
     right side integrates over each half to [C] in sum.
 
-    Original; the statement is the first half of the Bohr–Mollerup
-    theorem, as in E. Artin, The Gamma Function (1964), chapter 1, from
-    memory (docs/process/backlog.md has a line to check it).
+    Original; the statement is E. Artin, The Gamma Function (transl.
+    M. Butler, 1964), chapter 2, p. 13, where the log-convexity of
+    [Γ] follows from Theorem 1.9 of chapter 1, p. 10 (an integral
+    [∫ φ t tˣ⁻¹ dt] of a positive continuous [φ] is log-convex in [x]).
 
     Contents:
     1. The integrand as one exponential; [Γ] is positive

@@ -10,11 +10,17 @@
     type-category is a comprehension category over the elements of its
     types.
 
-    Original, after the remark of Jacobs, "Categorical Logic and Type
-    Theory" (1999), section 10.4 (from memory), that split
-    type-categories are comprehension categories over discrete
-    fibrations; the type-categories are those of Ahrens, Lumsdaine and
-    Voevodsky, arXiv 1705.04310v2, Definitions 3.3, 3.4 and 3.8.
+    Original, after Ahrens and Lumsdaine, "Displayed Categories", LMCS
+    15(1) (2019), arXiv 1705.04296v4, Problem 6.3 (p. 20:13: a category
+    with attributes induces a comprehension category with the same
+    base) and Construction 6.4 (p. 20:14: its types as a discrete
+    fibration), which credit Blanco, "Relating categorical approaches
+    to type theory" (master's thesis, Nijmegen, 1991), Theorem 2.3.
+    Jacobs, "Categorical Logic and Type Theory" (1999), Exercise
+    10.4.6, p. 622, is the nearest there: a category with families
+    gives a split full comprehension category. The type-categories are
+    those of Ahrens, Lumsdaine and Voevodsky, arXiv 1705.04310v2,
+    Definitions 3.3, 3.4 and 3.8.
 
     Contents:
     1. The comprehension maps of a q-morphism structure

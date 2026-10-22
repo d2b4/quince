@@ -14,7 +14,7 @@
     the functor into the arrow category unpacked into its extension,
     projection and maps, so that it lies over [p] by definition; the
     definition is Jacobs's, "Categorical Logic and Type Theory" (1999),
-    Definition 10.4.2 (from memory). Fullness follows the same.
+    Definition 10.4.2, p. 613, which also defines fullness.
 
     Contents:
     1. Comprehension structures

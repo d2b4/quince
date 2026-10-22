@@ -33,8 +33,8 @@ Sources cell does not explain how a proof goes; the file header does.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21, when the owner's scheduled backlog items became
-defects S17-3 to S1-5 and three open foundation gaps. Revise
+Last revised 2026-10-21, when defect S17-3 was fixed: the citations checked
+against the works. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -666,24 +666,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 Open from the owner's decisions of 2026-10-21 (the backlog review, moved
 here from the backlog so the selection order takes them):
 
-- **S17-3.** Citations that do not match the works, as checked
-  against stored copies. `TypeTheory/ComprehensionCat` says "(from
-  memory)" where it should cite Jacobs, *Categorical Logic and Type
-  Theory* (1999), Definition 10.4.2, p. 613.
-  `TypeTheory/ComprehensionTypeCat` should cite Ahrens and Lumsdaine,
-  "Displayed Categories", LMCS 15(1) (2019), arXiv 1705.04296v4,
-  Problem 6.3 and Construction 6.4, pp. 20:13–14, which credit Blanco
-  (1991), Theorem 2.3 (Jacobs's nearest is Exercise 10.4.6). Section
-  5's `Analysis/GammaConvex` should cite Artin, *The Gamma Function*
-  (transl. Butler, 1964), chapter 2, p. 13, by Theorem 1.9 of chapter
-  1, p. 10. `Analysis/BohrMollerup` and `LogConvexUnique` should cite
-  Artin, Theorem 2.1, p. 14, with Gubner, "The Gamma Function and
-  Stirling's Formula" (2021), section 2, as an open second source, and
-  Artin's credit (preface, p. vi) to Bohr and Mollerup, *Lærebog i
-  matematisk Analyse* III (1922), pp. 149–164. A wrong locator sends a
-  reader to the wrong page, and later headers copy the citations. Fix,
-  one batch: the five headers and their ledger notes, each locator
-  checked against the work.
 - **S5-8.** `exp` and `ln` are axioms although their models are
   proved. `Analysis/Exp` holds four axioms and `Analysis/Ln` two, while
   the series `exps` and `Analysis/LnModel` satisfy them. Every theorem

@@ -9,10 +9,13 @@
     so [|F x - G x| ≤ 1 / N] for every [N] when [0 < x ≤ 1]: they agree
     there, and by the recurrence on all of [(0, ∞)].
 
-    Original. The usual proof of the Bohr–Mollerup theorem, written
-    from memory with no text in reach (backlog 2026-10-21), here in
-    logarithms, with the squeeze an interval of width [1 / N] instead
-    of a limit.
+    Original. The proof of E. Artin, The Gamma Function (transl.
+    M. Butler, 1964), Theorem 2.1, p. 14, which bounds the difference
+    quotients of [log f] on each side of [n] and credits the method
+    (preface, p. vi) to Bohr and Mollerup (1922); J. A. Gubner, "The
+    Gamma Function and Stirling's Formula" (notes, 2021), section 2,
+    is a second source. Here in logarithms, with the squeeze an
+    interval of width [1 / N] instead of a limit.
 
     Contents:
     1. The two bounds at [N + x]
