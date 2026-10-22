@@ -114,8 +114,8 @@ products) are not restated for wild categories with set homs.
   `Algebra/Rings/Localization`, `Algebra/Rings/Module`,
   `Algebra/Rings/Vector`, `Algebra/Rings/KroneckerDelta`,
   `Algebra/Rings/Matrix`.
-- `Algebra/RingOpposite`, `Idempotent`, `RingTransport` (section 9's
-  rings (b), 2026-10-22): `Algebra/Rings/Idempotent`,
+- `Algebra/RingOpposite`, `Idempotent`, `RingPrecategory`,
+  `RingTransport` (section 9's rings (b), 2026-10-22): `Algebra/Rings/Idempotent`,
   `Classes/isomorphisms/rings`.
 - `Algebra/UAOperation`, `UAProduct`, `UAIsomorphic`, `UACategory`
   (section 9's universal algebra (c), 2026-10-22):
@@ -437,7 +437,8 @@ named, with the same text.
     parts, and (a4), the rest, itself split on 2026-10-22 into (a4)
     direct sums and pullback with its pointed form, (a5) pullback's
     pseudo-functoriality and (a6) pushouts; (a) landed 2026-10-22 in
-    `Algebra/AbGroupPath`, `AbSES` and `AbSESPath`, (a2)
+    `Algebra/AbGroupPath`, `AbSES` and `AbSESPath`, with
+    `AlgebraPrecategory` since the fix of S9-5, (a2)
     2026-10-22 in `Algebra/AbSESWild`, `AbSESPathData` and
     `AbSESLoops`, (a3) 2026-10-22 in `Algebra/AbSESMorphism`, `AbSESSplit`
     and `AbSESKernel`, (a4) 2026-10-22 in `Algebra/BiprodFunctor`,

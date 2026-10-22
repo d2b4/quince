@@ -9,10 +9,10 @@
     The unit and the inverse of a group are determined by its
     operation, so an isomorphism preserves them
     ([GroupHom.grouphom_unit], [grouphom_inv]) and its type records
-    only the operation. The proof contracts the type of groups with an
-    isomorphism from [G], as an identity system: [path_abgroup_structure]
-    identifies two group structures on one carrier whose operations
-    agree.
+    only the operation. The type of groups with an isomorphism from [G]
+    is contractible, an identity system, as a retract of the objects of
+    AlgebraPrecategory's [abgroup_precategory] with an isomorphism from
+    [G], which the structure identity principle makes univalent.
 
     Re-proved from Coq-HoTT Algebra.AbGroups.AbelianGroup
     ([equiv_path_abgroup]) and Algebra.Groups.Group ([equiv_path_group'])
@@ -25,16 +25,17 @@
     2. The structure identity principle
 
     Layer: Algebra.
-    Dependencies: GroupHom; Hierarchy Operations, Notations, Monoid,
-    Group, AlgebraStructures; HoTT Basics, Types,
-    Homotopy.IdentitySystems.
+    Dependencies: GroupHom, AlgebraPrecategory; Categories Iso;
+    Hierarchy Operations, Notations, Monoid, Group, AlgebraStructures;
+    HoTT Basics, Types, Homotopy.IdentitySystems.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Homotopy.IdentitySystems.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group AlgebraStructures.
-From Quince.Algebra Require Import GroupHom.
+From Quince.Categories Require Import Iso.
+From Quince.Algebra Require Import GroupHom AlgebraPrecategory.
 
 (** * 1. Isomorphisms of abelian groups *)
 
@@ -76,48 +77,19 @@ Qed.
 
 (** * 2. The structure identity principle *)
 
-Local Definition issig_abgroup
-  : {X : Type & {op : X -> X -> X & {e : X & {inv : X -> X & IsAbGroup op e inv}}}}
-    <~> AbGroup
-  := ltac:(issig).
-
-(** Two group structures on one carrier with the same operation are
-    equal, as the unit and the inverse are determined by it. *)
-Lemma path_abgroup_structure `{Funext} {X : Type} {op : X -> X -> X} {e : X} {inv : X -> X}
-  (P : IsAbGroup op e inv) {op' : X -> X -> X} {e' : X} {inv' : X -> X}
-  (P' : IsAbGroup op' e' inv') (h : forall x y, op x y = op' x y)
-  : ((op; (e; (inv; P))) : {op : X -> X -> X & {e : X & {inv : X -> X & IsAbGroup op e inv}}})
-    = (op'; (e'; (inv'; P'))).
-Proof.
-  assert (p : op = op') by (funext x y; exact (h x y)).
-  destruct p.
-  assert (q : e = e').
-  { exact (monoid_unit_unique (unit := e') e (monoid_unit_l (unit := e))
-      (monoid_unit_r (unit := e))). }
-  destruct q.
-  assert (r : inv = inv').
-  { funext x. exact (group_inv_unique (inv := inv') x (inv x) (group_inv_r (inv := inv) x)). }
-  destruct r.
-  apply ap, ap, ap, path_ishprop.
-Qed.
-
-(** The groups with an isomorphism from [G] form a contractible type. *)
+(** The groups with an isomorphism from [G] form a contractible type: a
+    retract of the objects of the univalent [abgroup_precategory] with
+    an isomorphism from [G]. *)
 Global Instance contr_abgroup_iso `{Univalence} (G : AbGroup)
   : Contr {H : AbGroup & AbGroupIso G H}.
 Proof.
-  refine (contr_equiv' {X : {X : Type & {op : X -> X -> X & {e : X & {inv : X -> X &
-      IsAbGroup op e inv}}}} & {f : G <~> X.1 & IsGroupHom (abgroup_op G) X.2.1 f}} _).
-  { exact (equiv_functor_sigma' (Q := fun H => AbGroupIso G H) issig_abgroup
-      (fun _ => equiv_idmap)). }
-  simple refine (contr_sigma_sigma _ _ (fun X : Type => G <~> X)
-    (fun X s f => IsGroupHom (abgroup_op G) s.1 f) (abgroup_carrier G) (equiv_idmap G)).
-  cbn.
-  refine (Build_Contr _ ((abgroup_op G; (abgroup_unit G; (abgroup_inv G; abgroup_is_abgroup G)));
-    isgrouphom_id _) _).
-  intros [[op [e [inv P]]] h].
-  apply path_sigma_hprop; cbn.
-  exact (path_abgroup_structure _ _ (fun x y => grouphom_op idmap x y)).
-Defined. (* data: a center and contraction, computed with *)
+  snapply (@contr_retract _ _
+    (contr_iso_univalent isunivalent_abgroup_precategory (abgroup_object G))).
+  - intros [t i]. exact (object_abgroup t; (structure_iso_equiv _ i; (iso_mor i).2)).
+  - intros [K f]. exact (abgroup_object K;
+      abgroup_structure_iso (s := (abgroup_object G).2) (t := (abgroup_object K).2) f.1 f.2).
+  - intros [K f]. apply (path_sigma' _ idpath). apply path_abgroup_iso. intro x. reflexivity.
+Qed.
 
 (** Paths between abelian groups are isomorphisms. *)
 Definition equiv_path_abgroup `{Univalence} {G H : AbGroup} : AbGroupIso G H <~> G = H

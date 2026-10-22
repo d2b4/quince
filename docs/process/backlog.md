@@ -14,10 +14,13 @@ maintain status columns. Pitfalls met while proving are in
   `is1functor_abses10`) making sequences a functor of `B` on
   `AbGroup^op`, and `Algebra/AbSESPushoutLaws` leaves out
   `AbSES.Pushout`'s four (`is0functor_abses'01` to
-  `is1functor_abses01`) making them a functor of `A`: Quince has no
-  wild category of abelian groups and their homomorphisms.
+  `is1functor_abses01`) making them a functor of `A`: Quince had no
+  wild category of abelian groups and their homomorphisms. Since
+  2026-10-22 `Algebra/AlgebraPrecategory`'s `abgroup_precategory` is
+  the precategory of abelian groups; the wild category is it through
+  `Categories/WildPreCategory`, and the instances can land on it.
   `AbSESPullbackLaws` and `AbSESPushoutLaws` have the laws they
-  package; land the instances when that wild category is defined.
+  package.
   The same holds for `AbSES.BaerSum`'s bifunctor instances
   (`is0bifunctor_abses'` to `is1bifunctor_abses`, left out of
   `Algebra/AbSESBaerSum` and `AbSESBaerAssoc`) and `AbSES.Ext`'s

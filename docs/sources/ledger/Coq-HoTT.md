@@ -144,6 +144,7 @@
 | HoTT.Algebra.AbGroups.AbelianGroup (`QuotientAbGroup`, section 5) | `theories/Algebra/QuotientGroup.v` | 333 | reproved (an instance on the quotient by any normal subgroup of an abelian group) |
 | HoTT.Algebra.Rings.Ring (`rng_op`, `rng_op_op`) | `theories/Algebra/RingOpposite.v` | 913 | reproved [105] |
 | HoTT.Algebra.Rings.Idempotent | `theories/Algebra/Idempotent.v` | 128 | reproved [106] |
+| HoTT.Classes.isomorphisms.rings (the identification of two structures, `iso_same_semirings`, `iso_same_rings`) | `theories/Algebra/RingPrecategory.v` | 137 | reproved [236] |
 | HoTT.Classes.isomorphisms.rings | `theories/Algebra/RingTransport.v` | 137 | reproved [107] |
 | HoTT.Algebra.Universal.Operation | `theories/Algebra/UAOperation.v` | 219 | reproved [108] |
 | HoTT.Classes.theory.ua_prod_algebra | `theories/Algebra/UAProduct.v` | 188 | reproved [109] |
@@ -219,6 +220,7 @@
 | HoTT.WildCat.HomologicalAlgebra (the spider, incomplete snail and diamond lemmas) | `theories/Categories/WildDiagramLemmas.v` | 816 | reproved [170] |
 | HoTT.WildCat.HomologicalAlgebra (the 3×3 lemmas) | `theories/Categories/WildThreeByThree.v` | 816 | reproved [171] |
 | HoTT.WildCat.HomologicalAlgebra (the baby dragon lemmas) | `theories/Categories/WildBabyDragon.v` | 816 | reproved [172] |
+| HoTT.Algebra.AbGroups.AbelianGroup (`equiv_path_abgroup`), with HoTT.Algebra.Groups.Group (`equiv_path_group'`); the precategory of abelian groups | `theories/Algebra/AlgebraPrecategory.v` | 333 | reproved [235] |
 | HoTT.Algebra.AbGroups.AbelianGroup (`equiv_path_abgroup`), with HoTT.Algebra.Groups.Group (`equiv_path_group'`) | `theories/Algebra/AbGroupPath.v` | 333 | reproved [173] |
 | HoTT.Algebra.AbSES.Core (`AbSES'` to `iscomplex_abses`, `short_five_lemma`) | `theories/Algebra/AbSES.v` | 753 | reproved [174] |
 | HoTT.Algebra.AbSES.Core (`abses_path_data_iso` to `path_abses`) | `theories/Algebra/AbSESPath.v` | 753 | reproved [175] |
@@ -392,7 +394,7 @@ Notes:
 104. (the class over carriers with explicit operations rather than bundled groups in one universe; `isabprojective_unit` new)
 105. (an instance `mult_op` of `Mult` on the same carrier, with the opposite semiring, ring and commutative ring as instances of the predicates, rather than a bundled ring; `mult_op_comm` new)
 106. (classes over the operation classes; orthogonality is the two equations alone, the elements' idempotence a hypothesis of each lemma rather than a parameter of the class; `npow_idempotent` for `npow e (S n)` in place of `1 <= n`; the two products of an idempotent with its complement as lemmas of their own)
-107. (paths of `Hierarchy/AlgebraStructures`' bundled `SemiRing`, `Ring` and `CommutativeRing` in place of a Σ-type of operations; proved by `equiv_induction` rather than by computing transports; `iso_leibnitz` as `semiring_transport`, `ring_transport` and `cring_transport`; `path_cring` new)
+107. (paths of `Hierarchy/AlgebraStructures`' bundled `SemiRing`, `Ring` and `CommutativeRing` in place of a Σ-type of operations; since 2026-10-22 an isomorphism in `RingPrecategory`'s univalent precategories, carried back to the records, rather than by computing transports; `iso_leibnitz` as `semiring_transport`, `ring_transport` and `cring_transport`; `path_cring` new)
 108. (curried operations with any result type, the recursion peeling the last argument, which `Fin n.+1 = Fin n + Unit` gives, in place of `fshead`, `fstail` and `cons_dom`; `Build_UAlgebra_curried` new)
 109. (the operations of the product defined at once on a family of arguments rather than by recursion on the symbol's type; `uahom_proj_prod_mapin` new)
 110. (the transport of an operation along a family of equivalences computed once for its family of arguments; `UAIsomorphic` over `IsUAIso` of `UASubalgebra`; paths of isomorphisms by their maps alone, every carrier being a set)
@@ -465,7 +467,7 @@ Coq-HoTT's law classes.
 170. (as 169; `diamond_chase`, the path from `H` round the square shared by the two diamond lemmas, Quince's own; the diamond's object `H` is `H'`, as `H` names the generalized hom instance)
 171. (as 169; `middle_three_by_three_mono` cancels with the monic composite `f0i` then `fi1` where Coq-HoTT whiskers, and needs neither `sq2` nor `sq4`)
 172. (as 169; the record's fields are `dragon_top`, `dragon_mid`, `dragon_bot`, `dragon_top_l` and so on, as `top` and `bot` name `Hierarchy.Operations`' lattice operations; `baby_dragon_aux_right` cancels with the induction's composite directly where Coq-HoTT passes through the square)
-173. (over the record `AbGroup`; an isomorphism is an equivalence preserving the operation, as `GroupIsomorphism`; the identity system is contracted with `path_abgroup_structure`, Quince's own, and `abgroup_iso_ind`, induction on isomorphisms, is Quince's own)
+173. (over the record `AbGroup`; an isomorphism is an equivalence preserving the operation, as `GroupIsomorphism`; since 2026-10-22 the identity system is a retract of the based isomorphisms of `AlgebraPrecategory`'s univalent `abgroup_precategory`, and `abgroup_iso_ind`, induction on isomorphisms, is Quince's own)
 174. (the five properties of the two maps are one field, the proposition `IsAbSES`; exactness is `GroupExact.IsGroupExact`, where Coq-HoTT's is `IsExact (Tr (-1))` of pointed maps; the split sequence is the definition `abses_split`; the short five lemma is `short_five_lemma_abses`, as `Categories/FiveLemma` has `short_five_lemma`; the record is the type, without Coq-HoTT's pointed `AbSES`)
 175. (the identity system is contracted directly with `abgroup_iso_ind`, where Coq-HoTT goes through `issig_abses` and its transport lemmas)
 176. (the 2-cells are stated as homotopies of the maps of middles, where Coq-HoTT induces them from the wild category of groups with `isgraph_induced`; composition is diagrammatic; `hasmorext_abses` is a composite of equivalences where Coq-HoTT uses `equiv_path_groupisomorphism`)
@@ -527,3 +529,5 @@ Coq-HoTT's law classes.
 232. (the morphisms a dependent pair as in Coq-HoTT, composition diagrammatic, `F`'s comparison first; the path lemma `path_grothmor`, with `idtomor` of the image of the path of the base, added)
 233. (each law is a chain of cancellations and one naturality square in the fibre after `pf_idtomor_assoc` and the unit forms, with `Pseudofunctor`'s section 4, where Coq-HoTT generalises over every functor and isomorphism; the functor-into-`Cat` case goes through `PseudofunctorCat.pseudofunctor_of_functor`, and the dependent product is `SectionCategory.section_precategory` of the projection; strictness of the construction added; the notation `Pi` left out)
 234. (a profunctor `C ⇸ D` a functor `Dᵒᵖ × C → Set` as in Coq-HoTT; the hom profunctor written out with composition diagrammatic, `(f, g)` acting by `h ↦ f ; h ; g`, where Coq-HoTT's `hom_functor` is `g ∘ h ∘ f`; representable and corepresentable profunctors through `profunctor_restrict`, the restriction along a functor on each side, with its identity and composition laws as paths; the agreement of the hom profunctor with `Yoneda.yoneda_obj`, the paths `representable_identity` and `corepresentable_identity`, and `representable_nattrans` and `corepresentable_nattrans` added; the notations not kept)
+235. (the structure identity principle for abelian groups is Categories/Structure's `isunivalent_structures` for a standard notion of structure on `hset_precategory`, where Coq-HoTT proves `equiv_path_abgroup` by hand; `path_abgroup_structure`, Quince's own, is the standardness; `structure_iso` and `structure_iso_equiv`, between isomorphisms of structures on sets and equivalences that are homomorphisms, are Quince's own)
+236. (semirings with the ring homomorphisms that keep `0`, rings with the ring homomorphisms, commutative rings the full subcategory of rings; the identification of two structures is upstream's proof after its induction on the equivalence)

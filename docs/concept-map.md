@@ -36,8 +36,9 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when S9-4 was fixed (three algebra files
-split by subject). Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-22, when S9-5 was fixed (the precategories of
+abelian groups and rings, univalent by the structure identity
+principle). Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -310,10 +311,10 @@ The theory of the structures whose predicates section 1 defines.
 | Groups (b): commutators and the commutator subgroup, centralisers, perfect groups, abelianisation and its universal property | present | Quince `Algebra/Commutator`, `CommutatorSubgroup`, `ThreeSubgroups`, `Abelianization` (the derived quotient), `AbelianizationUnique`, `Centralizer`, `Perfect`; Coq-HoTT `Algebra.Groups.Commutator`, `Perfect`, `Algebra.AbGroups.Centralizer`, `Abelianization`, reproved; Coq-HoTT inventory node 4 |
 | Groups (c): pullbacks and coequalisers of groups, free products and amalgamated free products, short exact sequences of groups | present | Quince `Algebra/GroupPullback`, `GroupCoeq`, `AmalgamatedFreeProduct` (a presented group), `FreeProduct` (the amalgamation over the trivial group), `GroupExact`, the direct product in `Biproduct`; Coq-HoTT `Algebra.Groups.GrpPullback`, `GroupCoeq`, `FreeProduct`, `ShortExactSequence`, `Group` (`grp_prod`), reproved; Coq-HoTT inventory node 5 |
 | Abelian groups (b): pullbacks, pushouts and coequalisers of abelian groups; free abelian groups; projective abelian groups | present | Quince `Algebra/AbPullback`, `AbPushout`, `AbPushoutMaps`, `AbCoequalizer` (GroupCoeq's coequaliser, abelian), `FreeAbelianGroup`, `AbProjective`, the abelian quotient in `QuotientGroup`; Coq-HoTT `Algebra.AbGroups.AbPullback`, `AbPushout`, `Coequalizer`, `FreeAbelianGroup`, `AbProjective`, reproved; Coq-HoTT inventory node 6 |
-| Rings (b): idempotent elements; ring structure transported along an equivalence | present | Quince `Algebra/RingOpposite`, `Idempotent`, `RingTransport`; Coq-HoTT `Algebra.Rings.Idempotent`, `Classes.isomorphisms.rings`, `rng_op` of `Algebra.Rings.Ring` |
+| Rings (b): idempotent elements; ring structure transported along an equivalence; the univalent precategories of semirings, rings and commutative rings | present | Quince `Algebra/RingOpposite`, `Idempotent`, `RingPrecategory`, `RingTransport`; Coq-HoTT `Algebra.Rings.Idempotent`, `Classes.isomorphisms.rings`, `rng_op` of `Algebra.Rings.Ring` |
 | Universal algebra (c): operations and their currying, product algebras, isomorphic algebras equal under `Univalence`, the precategory of algebras, univalent | present | Quince `Algebra/UAOperation`, `UAProduct`, `UAIsomorphic`, `UACategory`; Coq-HoTT `Algebra.Universal.Operation`, `Classes.theory.ua_prod_algebra`, `ua_isomorphic`, `Classes.categories.ua_category`, reproved; Coq-HoTT inventory node 8 |
 | Higher groups: ∞-groups as pointed connected types, their actions, the automorphism ∞-group of a type, cosets of a subgroup | present | Quince `Algebra/OoGroup`, `OoGroupCoset`, `OoAction`; Coq-HoTT `Algebra.ooGroup`, `ooAction`, `Aut`, reproved; Coq-HoTT inventory node 9; the kernel's `Pointed`, `Truncations`, `BAut` |
-| Short exact sequences of abelian groups (a): the type of short exact sequences, pointed by the split one; its paths as isomorphisms of the middle groups respecting both maps, with the structure identity principle for abelian groups; the short five lemma; 1-truncation | present | Quince `Algebra/AbGroupPath`, `AbSES`, `AbSESPath`; Coq-HoTT `Algebra.AbSES.Core` (to `path_abses`), `Algebra.AbGroups.AbelianGroup` |
+| Short exact sequences of abelian groups (a): the type of short exact sequences, pointed by the split one; its paths as isomorphisms of the middle groups respecting both maps, with the structure identity principle for abelian groups; the short five lemma; 1-truncation | present | Quince `Algebra/AlgebraPrecategory` (the univalent precategory of abelian groups), `AbGroupPath`, `AbSES`, `AbSESPath`; Coq-HoTT `Algebra.AbSES.Core` (to `path_abses`), `Algebra.AbGroups.AbelianGroup` |
 | Short exact sequences of abelian groups (a2): path data as a wild 1-groupoid, its composition and inverses against paths, and the loops of the split sequence as homomorphisms `B → A` | present | Quince `Algebra/AbSESWild`, `AbSESPathData`, `AbSESLoops`; Coq-HoTT `Algebra.AbSES.Core` (from `isgraph_abses_path_data` to `hom_loops_data_abses`); Coq-HoTT inventory node 17; needs (a) and section 7's wild categories (b) |
 | Short exact sequences of abelian groups (a3): morphisms of short exact sequences, split sequences as those whose projection has a section, and the sequences of an inclusion and of a surjection | present | Quince `Algebra/AbSESMorphism`, `AbSESSplit`, `AbSESKernel`; Coq-HoTT `Algebra.AbSES.Core` (from `AbSESMorphism`); Coq-HoTT inventory node 17; needs (a2) |
 | Short exact sequences of abelian groups (a4): direct sums, and pullback along a map, with its universal property, its action on path data and its pointed form | present | Quince `Algebra/BiprodFunctor`, `AbSESDirectSum`, `AbSESPullback`, `AbSESPullbackFunctor`; Coq-HoTT `Algebra.AbSES.DirectSum`, `Algebra.AbSES.Pullback` (to `abses_pullback_pmap`); Coq-HoTT inventory node 17; needs (a3) and section 7's wild categories (d) |
@@ -715,27 +716,4 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-From the section 9 review of 2026-10-22:
-
-- **S9-5. The structure identity principle is proved by hand for each
-  algebraic structure, and there is no precategory of abelian groups
-  or rings.** `Algebra/AbGroupPath` proves `equiv_path_abgroup` by an
-  identity system (lines 79 to 131); `Algebra/RingTransport` proves
-  `path_semiring`, `path_ring` and `path_cring` one at a time; since
-  2026-10-22 `Categories/Structure` proves the principle once, as
-  `isunivalent_structures` for a standard notion of structure over a
-  univalent precategory, and nothing in `Algebra/` uses it. With the
-  abelian groups and the rings as precategories of standard notions of
-  structure on `hset_precategory`, univalence, and so paths as
-  isomorphisms, comes from `isunivalent_structures`, and the
-  precategory of abelian groups, through `WildPreCategory`, is the
-  wild category the backlog's line on the `AbSES` functor instances
-  waits for. Builds on it: twelve `AbSES*` and `AbIntHom` files import
-  `AbGroupPath`; the functor and bifunctor instances of `AbSES.Pullback`,
-  `Pushout`, `BaerSum` and `Ext` wait on the precategory. Fix: one
-  batch; `abgroup_precategory` and `ring_precategory` (with semirings
-  and commutative rings as full subcategories or their own notions) in
-  a file under `Algebra/`, univalent by `isunivalent_structures`,
-  `equiv_path_abgroup` and the three ring path theorems derived from
-  that univalence or shown to agree with it, and the backlog line
-  updated to name the precategory.
+None open.
