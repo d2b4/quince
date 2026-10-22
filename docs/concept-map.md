@@ -36,7 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when short exact sequences of abelian groups (a6) landed. Revise
+Last revised 2026-10-22, when the section 7 review recorded S7-8 and
+S7-9. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -709,4 +710,47 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+From the section 7 review of 2026-10-22:
+
+- **S7-8. Three wild-category files over the line guideline split by
+  subject.** `Categories/WildConstructions` (431 lines) is six
+  constructions, Coq-HoTT's six modules `EmptyCat`, `UnitCat`, `Sum`,
+  `Prod`, `Forall` and `Sigma`: the empty and unit categories and sums
+  (to line 145), products with the functors into and out of them (146
+  to 334), and dependent products and Σ-types (335 on).
+  `Categories/WildCore` (363 lines) ends with initial and terminal
+  objects (section 5, which `WildPointed` builds on) and
+  basepoint-preserving functors (section 6), and holds strong
+  1-categories and morphism extensionality (section 3) between the
+  1-categories and the 1-functors. `Categories/WildEquiv` (391 lines)
+  ends with functors on equivalences and univalent wild 1-categories
+  (sections 5 and 6), after the cancellation and movement lemmas
+  (section 4, 105 lines). Fixing it puts each file under the guideline
+  by moving whole sections, names unchanged, so later ports land in
+  the file of their subject. Builds on it: every `Wild*` file, through
+  its imports. Fix: one batch; `WildConstructions` into three files
+  along the line numbers above, `WildCore`'s sections 3, 5 and 6 into
+  files of their own, `WildEquiv`'s sections 5 and 6 into one; imports
+  updated where a moved declaration is used, and the map rows of
+  wild categories (a) and (b) naming the new files.
+- **S7-9. The four lemma is proved twice.** `Categories/FourLemma`'s
+  `four_lemma_monic` and `four_lemma_epi` (abelian precategories, after
+  UniMath) are `WildFourLemma`'s `weak_four_mono` and `weak_four_epi`
+  (abelian epi-stable wild categories, after Coq-HoTT) with the same
+  hypotheses: three exact pairs, the outer maps epic and monic, and
+  the inner one monic or epic; `FourLemma` is 138 lines of chase. An
+  abelian precategory is an abelian epi-stable wild category:
+  `WildPreCategory` makes it a strong wild 1-category with paths as
+  2-cells, its hom abelian groups are 0-groupoid abelian groups with
+  paths, `AbelianPullback` has its pullbacks and their stability under
+  epis (`ispullback_pb`, `isepi_pb_pr2`), and `Exact`'s `IsExact`
+  gives `WildAbEpiStable`'s `CatIsAbExact` through `epi_cover`. Fixing
+  it proves the four lemma once and gives the abelian precategories of
+  section 7's additive and abelian rows the weak four, two-by-three,
+  spider, snail, diamond, 3×3 and baby dragon lemmas of wild
+  categories (g2) and (g3), which they now lack. Builds on it:
+  `FiveLemma`, through `FourLemma`. Fix: one batch, a file making an
+  abelian precategory an `IsAbEpiStable` instance, with `IsEpi`,
+  `IsMonic` and `IsExact` against `Epic`, `Monic` and `CatIsAbExact`,
+  and `FourLemma`'s two theorems derived from the wild ones with their
+  statements kept.
