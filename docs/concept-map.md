@@ -33,8 +33,8 @@ Sources cell does not explain how a proof goes; the file header does.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21, when the Coq-HoTT inventory added thirty absent rows to
-sections 2, 3, 4, 7, 9 and 12. Revise
+Last revised 2026-10-21, when the owner's scheduled backlog items became
+defects S17-3 to S1-5 and three open foundation gaps. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -627,7 +627,30 @@ are under [literature/](literature/README.md).
 
 ## Open foundation gaps, taken after defects and before new nodes
 
-None is open. Closed on 2026-10-21: improper integrals at a finite end
+Opened on 2026-10-21 by the owner's decisions of that day (the backlog
+review), in this order:
+
+1. **The constructive reals' inverse.** `Hierarchy/ConstructiveField`
+   and `IsConstructiveReals` take a total inverse. Without
+   `ExcludedMiddle` the Dedekind cuts have none, so section 2's Reals,
+   constructive (b) and (c) are blocked. Take the inverse on the
+   elements apart from zero, as the HoTT Book's 11.2.7 and Coq-HoTT's
+   `Recip` do. Then adapt (a), `Numbers/OfQConstructive` and
+   `ApproxIVT`, and do (b) and (c). The classical `IsField` is
+   unchanged.
+2. **Instances over `R` and `Q`.** `Reals/Axioms` should export what
+   instance search needs for `IsCommutativeRing R` (`R_cring` is a
+   Definition today), and `Numbers/RationalsOrderedField` the same for
+   `Q`. Then sweep the imports this makes unneeded across `theories/`,
+   and remove the import entries of `pitfalls.md`. Every file over `R`
+   or `Q` carries those imports.
+3. **`linarith`, two batches.** Section 2's linear arithmetic (d), as
+   the backlog's `linarith` line sets out: (1) equality hypotheses, the
+   `Logic.False` and `Build_HProp` goals, atoms up to convertibility, a
+   failure message; (2) products distributed over sums. Each batch
+   removes the traps under linarith in `pitfalls.md` that it fixes.
+
+Closed on 2026-10-21: improper integrals at a finite end
 (section 5's Integration (e2), found and closed the same day), which
 the Gamma function's rows (b) to (e) needed, its integrand `tˢ⁻¹ e⁻ᵗ`
 being unbounded at `0` for `s < 1`. Closed on 2026-10-18: linarith's layer (open since
@@ -640,4 +663,85 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None is open.
+Open from the owner's decisions of 2026-10-21 (the backlog review, moved
+here from the backlog so the selection order takes them):
+
+- **S17-3.** Citations that do not match the works, as checked
+  against stored copies. `TypeTheory/ComprehensionCat` says "(from
+  memory)" where it should cite Jacobs, *Categorical Logic and Type
+  Theory* (1999), Definition 10.4.2, p. 613.
+  `TypeTheory/ComprehensionTypeCat` should cite Ahrens and Lumsdaine,
+  "Displayed Categories", LMCS 15(1) (2019), arXiv 1705.04296v4,
+  Problem 6.3 and Construction 6.4, pp. 20:13–14, which credit Blanco
+  (1991), Theorem 2.3 (Jacobs's nearest is Exercise 10.4.6). Section
+  5's `Analysis/GammaConvex` should cite Artin, *The Gamma Function*
+  (transl. Butler, 1964), chapter 2, p. 13, by Theorem 1.9 of chapter
+  1, p. 10. `Analysis/BohrMollerup` and `LogConvexUnique` should cite
+  Artin, Theorem 2.1, p. 14, with Gubner, "The Gamma Function and
+  Stirling's Formula" (2021), section 2, as an open second source, and
+  Artin's credit (preface, p. vi) to Bohr and Mollerup, *Lærebog i
+  matematisk Analyse* III (1922), pp. 149–164. A wrong locator sends a
+  reader to the wrong page, and later headers copy the citations. Fix,
+  one batch: the five headers and their ledger notes, each locator
+  checked against the work.
+- **S5-8.** `exp` and `ln` are axioms although their models are
+  proved. `Analysis/Exp` holds four axioms and `Analysis/Ln` two, while
+  the series `exps` and `Analysis/LnModel` satisfy them. Every theorem
+  over `exp` or `ln` rests on the six, as the assumption audit
+  shows. Fix, one batch: define `exp` as `exps`
+  and `ln` from `Analysis/LnModel`, so that the six become lemmas
+  (`exp_series_model`, `ln_series_model`) with their statements
+  unchanged; remove them from `audit/allowed-axioms.txt` and from
+  `proofs.md`'s axiom list.
+- **S0-2.** `scripts/check_standards.py` does not check three
+  standards. These are duplicate structures (two `Class` or `Record`
+  declarations with the same fields, `docs/standards/hierarchy.md`),
+  packed carriers in records, and the header's `Layer:` line (item 3
+  of `docs/standards/file-layout.md`). 63 files lack that line besides
+  `Experiments/SpecEquiv` (S8-1): 60 in `StatsBook/`, plus
+  `Reals/Order`, `Reals/Ring` and `Smoke.v`. Each unchecked standard
+  is broken again by the next file. Fix, one batch per check, in that
+  order: the check, its tests in `scripts/test_check_standards.py`, and
+  the files it flags.
+- **S2-9.** Small fixes. Section 2's `Reals/Order` lacks
+  `neq_not_Req`, so `Analysis/Reciprocal` and `ParamDerivative`
+  (`Rh_neq`) keep local copies. `DecFieldTactic` keeps an unused
+  example section. `Analysis/Derivatives` lacks the local-agreement
+  lemma: maps equal near a point have equal derivatives there. Fix, one
+  batch: the lemma in `Reals/Order` with the copies replaced, the
+  example section deleted, and the agreement lemma added.
+- **S7-7.** `Categories/Monoidal` defines the tensor's fields beside
+  `Categories/SkewMonoidal`'s. A monoidal structure is a skew-monoidal
+  one whose unitors and associator are invertible, so the two should
+  share their fields. Fixing it lets the skew files (`LanSkewMonoidal`,
+  `RelativeSkewMonoid`) and the monoidal ones state one structure.
+  Builds on it: `MonoidalFunctor`, `MonoidalCoherence`,
+  `CartesianMonoidal`, and the Coq-HoTT inventory's wild monoidal row.
+  Fix, one batch: refound `Monoidal` as `SkewMonoidal` with inverses,
+  and adapt `MonoidalFunctor`, `MonoidalCoherence` and
+  `CartesianMonoidal`.
+- **S6-15.** Instance search is slow, and landed code works around it.
+  `MDP/LinearTDNoise` keeps `FiniteMeasure.measure_nonneg` because
+  `Probability/ProbabilityMeasure` does not give `0 ≤ P U`. A
+  `measurable_dist` `Global Instance` ran out of memory, yet compiles
+  at once as a `Lemma`. `MDP/LinearTDChainShift` takes about two
+  minutes to build. Fix, one batch: profile the
+  `MDP/LinearTDNoise`/`Measure/FiniteMeasure` slowdown (`Typeclasses
+  Debug`, timing); add `0 ≤ P U` to `ProbabilityMeasure` and remove the
+  workaround; make `measurable_dist` an instance; check whether
+  `LinearTDChainShift` has the same cause; add a standards line from
+  what is found.
+- **S6-16.** Universe constraints in `Probability/` force two
+  workarounds. `OptionalStopping` proves a complement identity inline
+  that belongs in `StoppedProcess`. `IndependentBlock` and `Hoeffding`
+  take `HasTrChoice 0 nat` only for universe reasons. Concentration
+  (b2), McDiarmid's inequality, waits on the second. Fix, two batches,
+  as the backlog's line "measure and probability universes" sets out:
+  pin `Filtration`'s `stop_le` and `stop_gt` to the filtration's
+  universe, then take `IndependentBlock`'s choice-free route.
+- **S1-5.** Numerals in `hierarchy_scope` are not read as numbers. The
+  traps this causes are under notations in `docs/process/pitfalls.md`,
+  and proofs work around them with explicit terms. Fix, one batch: a
+  `Number Notation` for every numeral in `hierarchy_scope`; try binding
+  the scope so that `1` inside `@` and `- 1` are read in it. Traps that
+  cannot be fixed stay in `pitfalls.md`.

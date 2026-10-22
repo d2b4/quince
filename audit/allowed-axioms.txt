@@ -16,8 +16,8 @@ Axioms.Rlt
 Axioms.R_archimedean_field
 Completeness.completeness
 
-# Analysis/Exp and Analysis/Ln, until they are retired (backlog, owner
-# decisions of 2026-10-21, item 4).
+# Analysis/Exp and Analysis/Ln, until they are retired (known defect
+# S5-8 in docs/concept-map.md).
 Exp.exp
 Exp.exp_0
 Exp.exp_plus
