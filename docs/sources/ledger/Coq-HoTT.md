@@ -103,6 +103,9 @@
 | HoTT.Classes.interfaces.integers, Classes.theory.integers | `theories/Algebra/Integers.v` | 220 | reproved [74] |
 | HoTT.Classes.orders.integers, Classes.orders.nat_int, Classes.orders.naturals | `theories/Algebra/IntegersOrder.v` | 354 | reproved [75] |
 | HoTT.Classes.theory.int_abs (and `IntAbs` of Classes.interfaces.integers) | `theories/Algebra/IntegersAbs.v` | 151 | reproved [76] |
+| HoTT.Classes.interfaces.rationals (`RationalsToField`), Classes.interfaces.canonical_names (`FieldCharacteristic`) | `theories/Algebra/RationalsToField.v` | 28 | reproved [77] |
+| HoTT.Classes.interfaces.rationals | `theories/Algebra/RationalsInterface.v` | 28 | reproved [78] |
+| HoTT.Classes.interfaces.round, Classes.theory.rationals (order, averages, density) | `theories/Algebra/RationalsInterfaceOrder.v` | 630 | reproved [79] |
 
 Notes:
 
@@ -182,6 +185,9 @@ Notes:
 74. (classes `IntegersToRing` and `IsIntegers` over the operation classes, the targets all rings rather than commutative ones, the order `IsStrictOrderedRing` without an apartness; `Int` a model through `of_int`; lemmas that map a model into `Int` take it in `Set`, since `IsRing` is not cumulative; `from_int_stmt` not ported)
 75. (by the decomposition of every element into `of_nat n` or `- of_nat n` through `Int`, not through a model of the naturals; `nat_int`'s statements for a model of the integers only; induction and biinduction as definitions, the order total, trichotomous and decidable)
 76. (one definition through `Int`'s `int_abs`, not a class of choices; uniqueness of the natural in place of uniqueness of the choice)
+77. (characteristic zero the property class `IsCharZero`, every `of_nat (S n)` nonzero; the targets decidable fields; the map is `LocalizationRec`'s `loc_rec` over `RationalsLocalization`'s localisation, not a class field)
+78. (classes `RationalsToField` and `IsRationals` after `Algebra/Integers`, the order `IsOrderedField`; uniqueness, equivalence of models and the retract re-proved on the pattern of Classes.theory.integers, which upstream has for the integers only)
+79. (the order through `of_Q` and `Numbers/OfQOrder`; `RoundUpStrict` stated for any ordered ring, a model's instance by bounded search over `Q_archimedean`; averages by `linarith`; the lemmas on `Q+` and the absolute value not ported here, left to inventory node 3)
 
 On 2026-10-17 the thirty-one files that imported `canonical_names` only
 for its classes and notations (the `StatsBook/` directory, `Reals/Axioms`,

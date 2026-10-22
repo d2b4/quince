@@ -37,7 +37,8 @@ declarations to reuse.
 its commit message records what was fixed.
 
 Last revised 2026-10-22, when section 2's number-system interfaces
-were split in two and (a), the integers, landed. Revise
+were split in two and both halves, the integers and the rationals,
+landed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -87,7 +88,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Linear arithmetic (c): Fourier-Motzkin elimination on systems of linear forms, computed in Gallina over `Q`, sound: a refutation it finds is a non-negative combination of the hypotheses that denotes `0 < 0` | present | Quince `Numbers/LinearConstraint`, `FourierMotzkin`; soundness only, no completeness; original, Rocq Stdlib `micromega/Fourier`, `RingMicromega` for the certificate idea only |
 | Linear arithmetic (d): the tactic: Ltac reification of the goal and hypotheses over any `IsOrderedField`, negation of the goal, a call to (c), products distributed over sums; tested by re-proving ten lemmas of `Reals/Order` and `Reals/Inequalities` with it | present | Quince `Numbers/LinarithSound`, `LinarithAtoms`, `LinarithPoly`, `LinarithPolyCheck`, `Monomial`, `Linarith`, `LinarithTests`, `Numbers/RationalsReduce`; original, Rocq Stdlib `Lra` for the user interface only; no plugin |
 | Number-system interfaces (a): the integers as the initial ring, with `Numbers/Int` as an instance and any two models equivalent; the integers' order and absolute value | present | Quince `Algebra/IntInitial`, `Integers`, `IntegersOrder`, `IntegersAbs`, `Numbers/IntAbs`; re-proved from Coq-HoTT `Classes.interfaces.integers`, `Classes.orders.integers`, `nat_int`, `naturals`, `Classes.theory.integers`, `int_abs`, `Algebra.Rings.Z` |
-| Number-system interfaces (b): the rationals as the initial field over the integers, with `Numbers/Rationals` as an instance and any two models equivalent; rounding | absent | Coq-HoTT `Classes.interfaces.rationals`, `round`, `Classes.theory.rationals`; Coq-HoTT inventory node 1; needs (a) and the rationals rows |
+| Number-system interfaces (b): the rationals as the initial field of characteristic zero, with `Numbers/Rationals` as an instance and any two models equivalent; rounding | present | Quince `Algebra/RationalsToField`, `RationalsInterface`, `RationalsInterfaceOrder`; re-proved from Coq-HoTT `Classes.interfaces.rationals`, `round`, `Classes.theory.rationals` (its `Q+` and absolute-value lemmas go with the premetric spaces of section 12) |
 | Binary naturals: positional naturals as a semiring with order, a model of the naturals' interface and so equivalent to `nat` | absent | Coq-HoTT `Classes.implementations.binary_naturals`; Coq-HoTT inventory node 2; needs the number-system interfaces |
 | Reals, constructive (e): locators, for every pair of rationals `q < r` a choice of `q < x` or `x < r`; locators for the rationals and for sums, negations, products and inverses | absent | Coq-HoTT `Analysis.Locator`; Coq-HoTT inventory node 28; needs (a) |
 
@@ -354,7 +355,7 @@ The theory of the structures whose predicates section 1 defines.
 | Tychonoff's theorem (b): arbitrary products, with the axiom of choice as a hypothesis; Hausdorff products under the Boolean prime ideal theorem | absent | Original, following Badzioch, 17.1 (Munkres, section 37, not read); over ZF it implies choice (Kelley, 1950); by ultrafilters (nLab, "Tychonoff theorem"), under `ExcludedMiddle`, an ultrafilter principle and `HasTrChoice 0 I`, the Hausdorff case without the last; needs (a) and the filter rows; [hint](hints/12-topology.md) |
 | Urysohn's lemma: for metric spaces by distance functions; for normal spaces by dyadic open sets; the Tietze extension theorem | absent | Original, following Badzioch, 9.19, 10.1, 11.1 and 11.8 (Munkres, sections 33 and 35, not read); the normal case under propositional resizing, as general topology (a)–(b), and the Baire row's dependent choice; [hint](hints/12-topology.md) |
 | Stone's representation theorem for Boolean algebras, with the Boolean prime ideal theorem as a hypothesis | absent | Original, following Gehrke and van Gool, *Topological Duality for Distributive Lattices*, arXiv:2203.03286v5, 3.9, 3.10 and 3.41 (Johnstone, *Stone Spaces*, chapter II, not read); the hypothesis class shared with section 27's Hahn–Banach (b); needs section 1's Boolean algebras and the general topology rows; [hint](hints/12-topology.md) |
-| Premetric spaces: closeness relations `x ≈_ε y` indexed by positive rationals, Cauchy approximations and limits, Lipschitz and uniformly continuous maps (HoTT Book section 11.3) | absent | Coq-HoTT `Classes.theory.premetric`; Coq-HoTT inventory node 3; needs section 9's constructive ordered field and the rationals |
+| Premetric spaces: closeness relations `x ≈_ε y` indexed by positive rationals, Cauchy approximations and limits, Lipschitz and uniformly continuous maps (HoTT Book section 11.3) | absent | Coq-HoTT `Classes.theory.premetric`, with `Classes.theory.rationals`' lemmas on `Q+` and the absolute value; Coq-HoTT inventory node 3; needs section 9's constructive ordered field and the rationals |
 | Bar induction and the fan theorem: bars on lists, decidable and monotone bar induction, `nat`-graded uniform structures; the fan theorem gives uniform continuity of continuous maps | absent | Coq-HoTT `Misc.BarInduction`, `FanTheorem`, `UStructures`; Coq-HoTT inventory node 30 |
 
 ## 13. Measure theory (`theories/Measure/`)

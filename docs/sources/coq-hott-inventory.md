@@ -23,8 +23,9 @@ Every module is in exactly one of three places:
 - **New node**: an absent row of the map, listed below in the order the
   [selection rule](../process/selecting-sources.md) takes them.
 
-Counts: 156 covered, 17 in existing nodes, 187 in 30 new nodes (since
-2026-10-22, when node 1's integers landed).
+Counts: 158 covered, 17 in existing nodes, 185 in 29 new nodes (since
+2026-10-22, when node 1 landed; `Classes/theory/rationals`, split
+between "Covered" and node 3, is counted in node 3).
 Modules are named by their path under Coq-HoTT's `theories/`.
 
 ## How WildCat relates to section 7
@@ -176,6 +177,10 @@ products) are not restated for wild categories with set homs.
   `Classes/orders/nat_int`, `Classes/orders/naturals`,
   `Classes/theory/integers`, `Classes/theory/int_abs`,
   `Algebra/Rings/Z`.
+- `Algebra/RationalsToField`, `RationalsInterface`,
+  `RationalsInterfaceOrder` (number-system interfaces (b), 2026-10-22):
+  `Classes/interfaces/rationals`, `Classes/interfaces/round`, and of
+  `Classes/theory/rationals` the order, averages and density.
 
 ## Existing node
 
@@ -211,12 +216,14 @@ and `Ext`; what is left of `Categories`; `Sets`, `Analysis`, `Misc`.
 Within that, prerequisites come first. Each is a row of the section
 named, with the same text.
 
-1. Section 2, number-system interfaces (b), the rationals (the
-   integers, (a), landed 2026-10-22 and are covered):
-   `Classes/interfaces/rationals`, `Classes/interfaces/round`,
-   `Classes/theory/rationals`.
+1. Landed 2026-10-22: section 2's number-system interfaces, (a) the
+   integers and (b) the rationals, now under "Covered"; the lemmas of
+   `Classes/theory/rationals` on `Q+` and the absolute value moved to
+   node 3.
 2. Section 2, binary naturals: `Classes/implementations/binary_naturals`.
-3. Section 12, premetric spaces: `Classes/theory/premetric`.
+3. Section 12, premetric spaces: `Classes/theory/premetric`, with the
+   lemmas of `Classes/theory/rationals` on `Q+` and the absolute value
+   that it uses.
 4. Section 9, groups (b): `Algebra/Groups/Commutator`,
    `Algebra/Groups/Perfect`, `Algebra/AbGroups/Centralizer`,
    `Algebra/AbGroups/Abelianization`.
