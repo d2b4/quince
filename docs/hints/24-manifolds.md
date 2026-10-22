@@ -1,0 +1,1471 @@
+# Hints: 24. Calculus on manifolds
+
+Hints for the absent original nodes of section 24 of the
+[concept map](../concept-map/24-manifolds.md); [README.md](README.md)
+says what a hint holds. The statements below typecheck, with their
+proofs `Admitted`, against `05b6a89`.
+
+The section builds on three hints that are not yet landed, and reuses
+their proposed shapes instead of proposing others: section 16's
+[tensor calculus (b′)](16-tensors.md) (`IsOpenVec`,
+`IsIteratedPartialsOn`, `PartialsContinuousOn`), section 13's
+[integration on `R`ⁿ (a)](13-measure.md) (`measurable_vec`,
+`lebesgue_vec`, `lintegral_linear`, `measure_unique_sf`, the box and
+permutation lemmas) and section 12's
+[compact metric spaces](12-topology.md) (`lebesgue_number`). The scratch
+files stated those shapes as definitions or admitted lemmas, exactly as
+their hints give them. Everything below marked "proposed" is new here.
+
+Three conventions run through the section and should be fixed by the
+first batch:
+
+- Maps are total on `Rⁿ` (`fvec (R := R) n`), and a set `U` with
+  `IsOpenVec U` says where hypotheses hold, as in (b′). Derivatives are
+  passed as data beside the map (a Jacobian `D`, a partials family
+  `P`), as section 5 and section 16 do; nothing below defines a total
+  derivative operator.
+- A `k`-form on `Rⁿ` is a field of maps `(Fin k -> fvec n) -> R`,
+  alternating and multilinear at each point of `U` (`Tensor/Alternating`,
+  `Tensor/Multilinear`). Index `i : Fin k.+1` counts from `0` with
+  `fin_to_nat`, and `inr tt` is the last index (`fin_last`).
+- `Combinatorics/FinArith.equiv_fin_add l k` sends `Fin k` (its `inr`)
+  to the first `k` places of `Fin (l + k)` and `Fin l` to the last `l`.
+  So the wedge of a `k`-form and an `l`-form has degree `l + k`, and
+  reads its first factor through `inr`. This follows from the recursion
+  in `equiv_fin_add`, read for this hint, not from a lemma; a batch
+  should prove it as `fin_to_nat (equiv_fin_add l k (inr i)) =
+  fin_to_nat i` before relying on it.
+
+## Calculus on open subsets of `R`ⁿ
+
+**Statements.** Lebl, *Basic Analysis II*, version 6.3 (dated
+2026-05-15), chapter 8, read in the author's PDF:
+
+- Definition 8.3.1, p. 35: `f : U → Rᵐ`, `U` open, is differentiable at
+  `x ∈ U` when some linear `A` has `‖f(x + h) - f(x) - A h‖ / ‖h‖ → 0`.
+- Theorem 8.3.7 (chain rule), p. 38: for `U ⊂ Rⁿ`, `V ⊂ Rᵐ` open,
+  `f(U) ⊂ V`, `f` differentiable at `p` and `g` at `f(p)`, `g ∘ f` is
+  differentiable at `p` with derivative `g'(f(p)) f'(p)`.
+- Definition 8.4.5 and Proposition 8.4.6, p. 48: `f` is `C¹` on open
+  `U` when it is differentiable and `f'` is continuous, which holds if
+  and only if all partials exist and are continuous on `U`.
+- Definition 8.6.1, p. 60: `Cᵏ` on open `U`, all partials up to order
+  `k` existing and continuous on `U`.
+
+Sjamaar, *Manifolds and Differential Forms*, revised edition (Cornell,
+2017), read in the author's PDF: Theorem B.2, p. 148 (chain rule): for
+`U ⊆ Rⁿ`, `V ⊆ Rᵐ` open and `φ : U → V`, `ψ : V → Rˡ` of class `Cʳ`,
+`ψ ∘ φ` is `Cʳ`, with `D(ψ ∘ φ)(x) = Dψ(φ(x)) Dφ(x)`. This is the
+node's "smooth maps closed under composition". Sjamaar's "smooth" is
+`C^∞`.
+
+**Route.**
+
+1. Open sets: `IsOpenVec` from section 16's (b′), with
+   `isopenvec_iff_open` there. Add the meet of two open sets and the
+   preimage of an open set under a map continuous at each point of an
+   open set (`continuous_at_vec`), intersected with that set.
+2. Locality of the derivative: `HasDerivativeAt` already looks only near
+   `x`, but a lemma saying so is needed whenever a map is changed off
+   `U`: maps equal on a ball `dot k k < r` have the same derivatives.
+   The remainder bound is unchanged for `dot h h < min r d`.
+3. `C¹` on `U`: `ContinuousPartials.continuous_partials_deriv` is
+   already local (it takes the partials on a ball `dot k k < r` and
+   their continuity at `x`); with the radius from openness it gives
+   Lebl's Proposition 8.4.6 (⇐) at every point of `U`.
+4. The chain rule for partials on open sets: from step 3,
+   `VecChainRule.deriv_compose` and `DirectionalDerivative.deriv_partial`,
+   `∂ⱼ(g ∘ f) = Σₗ (∂ₗ g ∘ f) ∂ⱼ fₗ`.
+5. `Cᵏ` on `U`, proposed as section 16's two `On` predicates under a
+   truncated existential (`IsCkOn`), coordinatewise for maps into `Rᵐ`
+   (`IsCkMapOn`), and `C^∞` with one family good for every order
+   (`IsSmoothOn`). (b′)'s `iterated_partials_on_unique` makes the
+   family unique on `U`, so the truncation costs nothing when the goal
+   is an equation in `R`.
+6. The recursion: `C^{K+1}` from first partials that are continuous and
+   `Cᴷ` (`isckon_of_partials`, building the family `w ↦ D_j`-family
+   with `j` appended, since `P (i :: w)` is `∂ᵢ` of `P w`), and back
+   (`partials_isckon`).
+7. Closure: constants, coordinates, sums, and products (the Leibniz
+   rule for words, by induction on `K` with step 6).
+8. Composition by induction on `K` with steps 4, 6 and 7, the argument
+   of Sjamaar's B.2: `∂ⱼ(g ∘ f)` is a sum of products of `(∂ₗ g) ∘ f`,
+   which is `Cᴷ` by the induction hypothesis, and `∂ⱼ fₗ`, which is
+   `Cᴷ` since `f` is `C^{K+1}`. Smooth maps follow for every `K`.
+
+**Lemmas in build order.**
+
+```coq
+(* section 16's (b′) shapes, as proposed in its hint *)
+Definition IsOpenVec {n : nat} (U : fvec (R := R) n -> HProp) : Type := ...
+Definition IsIteratedPartialsOn {n : nat} (U : fvec (R := R) n -> HProp) (K : nat)
+  (f : fvec (R := R) n -> R) (P : list (Fin n) -> fvec (R := R) n -> R) : Type := ...
+Definition PartialsContinuousOn {n : nat} (U : fvec (R := R) n -> HProp) (K : nat)
+  (P : list (Fin n) -> fvec (R := R) n -> R) : Type := ...
+
+(* proposed: Analysis/OpenSubsets *)
+Definition IsCkOn {n : nat} (U : fvec (R := R) n -> HProp) (K : nat)
+  (f : fvec (R := R) n -> R) : Type
+  := merely {P : list (Fin n) -> fvec (R := R) n -> R
+             & prod (IsIteratedPartialsOn U K f P) (PartialsContinuousOn U K P)}.
+Definition IsSmoothOn {n : nat} (U : fvec (R := R) n -> HProp) (f : fvec (R := R) n -> R) : Type
+  := merely {P : list (Fin n) -> fvec (R := R) n -> R
+             & forall K, prod (IsIteratedPartialsOn U K f P) (PartialsContinuousOn U K P)}.
+Definition IsCkMapOn {n m : nat} (U : fvec (R := R) n -> HProp) (K : nat)
+  (f : fvec (R := R) n -> fvec (R := R) m) : Type
+  := forall i, IsCkOn U K (fun y => f y i).
+Definition IsSmoothMapOn {n m : nat} (U : fvec (R := R) n -> HProp)
+  (f : fvec (R := R) n -> fvec (R := R) m) : Type
+  := forall i, IsSmoothOn U (fun y => f y i).
+Definition MapsInto {n m : nat} (U : fvec (R := R) n -> HProp) (V : fvec (R := R) m -> HProp)
+  (f : fvec (R := R) n -> fvec (R := R) m) : Type
+  := forall x, U x -> V (f x).
+
+Lemma isopenvec_meet {n : nat} (U V : fvec (R := R) n -> HProp)
+  (oU : IsOpenVec U) (oV : IsOpenVec V) : IsOpenVec (U ⊓ V).
+Lemma isopenvec_preimage {n m : nat} (U : fvec (R := R) n -> HProp) (V : fvec (R := R) m -> HProp)
+  (f : fvec (R := R) n -> fvec (R := R) m) (oU : IsOpenVec U) (oV : IsOpenVec V)
+  (hc : forall x, U x -> continuous_at_vec f x)
+  : IsOpenVec (U ⊓ preimage f V).
+Lemma hasderivativeat_local {n m : nat} (f g : fvec (R := R) n -> fvec (R := R) m) (x : fvec n)
+  (L : fvec n -> fvec m) (r : R) (pr : 0 < r)
+  (h : forall k, dot k k < r -> f (x + k) = g (x + k))
+  : HasDerivativeAt f x L -> HasDerivativeAt g x L.
+
+(* in a section over `{ExcludedMiddle} `{Funext} *)
+Theorem deriv_of_partials_on {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  (f : fvec (R := R) n -> fvec (R := R) m) (D : fvec n -> matrix (R := R) m n)
+  (hD : forall y, U y -> forall i j, rpartial (fun z => f z i) y j (D y i j))
+  (hc : forall y, U y -> forall i, continuous_at_vec (fun z => D z i) y)
+  : forall x, U x -> HasDerivativeAt f x (matrix_apply (D x)).
+Lemma rpartial_compose_on {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V)
+  (f : fvec (R := R) n -> fvec (R := R) m) (g : fvec (R := R) m -> R) (hfU : MapsInto U V f)
+  (Df : fvec n -> matrix (R := R) m n) (Dg : fvec m -> fvec (R := R) m)
+  (hDf : forall y, U y -> forall i j, rpartial (fun z => f z i) y j (Df y i j))
+  (hcf : forall y, U y -> forall i, continuous_at_vec (fun z => Df z i) y)
+  (hDg : forall y, V y -> forall l, rpartial g y l (Dg y l))
+  (hcg : forall y, V y -> continuous_at_vec Dg y)
+  (x : fvec n) (u : U x) (j : Fin n)
+  : rpartial (fun z => g (f z)) x j (sum_fin m (fun l => Dg (f x) l * Df x l j)).
+Lemma isckon_of_partials {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (K : nat)
+  (f : fvec (R := R) n -> R) (D : Fin n -> fvec (R := R) n -> R)
+  (hD : forall y, U y -> forall j, rpartial f y j (D j y))
+  (hc : forall y, U y -> continuous_at_vec (fun z j => D j z) y)
+  (hk : forall j, IsCkOn U K (D j))
+  : IsCkOn U (S K) f.
+Lemma partials_isckon {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (K : nat)
+  (f : fvec (R := R) n -> R) (hf : IsCkOn U (S K) f) (D : Fin n -> fvec (R := R) n -> R)
+  (hD : forall y, U y -> forall j, rpartial f y j (D j y))
+  : forall j, IsCkOn U K (D j).
+Lemma isckon_const {n : nat} (U : fvec (R := R) n -> HProp) (K : nat) (c : R)
+  : IsCkOn U K (fun _ => c).
+Lemma isckon_coord {n : nat} (U : fvec (R := R) n -> HProp) (K : nat) (i : Fin n)
+  : IsCkOn U K (fun y => y i).
+Lemma isckon_plus {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (K : nat)
+  (f g : fvec (R := R) n -> R) (hf : IsCkOn U K f) (hg : IsCkOn U K g)
+  : IsCkOn U K (fun y => f y + g y).
+Lemma isckon_mult {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U) (K : nat)
+  (f g : fvec (R := R) n -> R) (hf : IsCkOn U K f) (hg : IsCkOn U K g)
+  : IsCkOn U K (fun y => f y * g y).
+Theorem isckon_compose {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V) (K : nat)
+  (f : fvec (R := R) n -> fvec (R := R) m) (g : fvec (R := R) m -> R)
+  (hf : IsCkMapOn U (S K) f) (hfU : MapsInto U V f) (hg : IsCkOn V (S K) g)
+  : IsCkOn U (S K) (fun y => g (f y)).
+Corollary issmoothon_compose {n m : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V)
+  (f : fvec (R := R) n -> fvec (R := R) m) (g : fvec (R := R) m -> R)
+  (hf : IsSmoothMapOn U f) (hfU : MapsInto U V f) (hg : IsSmoothOn V g)
+  : IsSmoothOn U (fun y => g (f y)).
+```
+
+**Already in Quince.**
+
+- `Analysis/FrechetDerivative`: `HasDerivativeAt`, `small_remainder`,
+  `continuous_at_vec`, `deriv_continuous`, `deriv_linear`, `deriv_plus`.
+- `Analysis/VecChainRule.deriv_compose`;
+  `Analysis/DirectionalDerivative.deriv_partial`, `deriv_jacobian`,
+  `deriv_unique`.
+- `Analysis/ContinuousPartials.continuous_partials_deriv` (local, step
+  3) and `deriv_of_coordinates`.
+- `Analysis/PartialIncrement.rpartial`; `Tensor/IteratedPartials`'s
+  `IsIteratedPartials` and `PartialsContinuous`, of which (b′)'s
+  predicates are the `On` forms.
+- `Analysis/Derivatives.derivable_pt_lim_mult` and `derivable_pt_lim_plus`
+  for step 7 along a line.
+
+**Obstacles.**
+
+- Blocked by section 16's (b′), which defines the open sets and the
+  `On` predicates; this node must not define them again.
+- At `K = 0`, `IsCkOn U 0 f` says nothing about continuity, since (b′)'s
+  `PartialsContinuousOn` only constrains partials of order at least
+  one. State the theorems at `S K`, as above, or add continuity of `f`
+  on `U` as a separate conjunct; do not change (b′)'s predicates.
+- The row's prerequisite "section 23's Fréchet row" is not needed:
+  everything here is section 5's derivative on `Rⁿ`, and section 23's
+  row waits on section 27's normed spaces. The map row is corrected to
+  say so. If the owner wants section 24 over normed spaces, this node
+  waits instead.
+- Scope: the row does not mention the derivative forms of section 16's
+  (c) and (d) on an open set; nothing later in this section needs them.
+- `ExcludedMiddle` enters through `continuous_partials_deriv` and
+  (b′)'s symmetry; the definitions and steps 1–2 need none.
+- `*` between types does not parse in `hierarchy_scope` ("Cannot infer
+  the implicit parameter Mult"); the scratch file wrote `prod`.
+
+**Split.** (a) steps 1–4, open sets and the chain rule on them, one
+batch; (b) steps 5–8, `Cᵏ` and composition, one batch, after (a).
+
+**Checked against.** Lebl, *Basic Analysis II*, version 6.3, pp. 35,
+38, 48, 60 (text); Sjamaar, revised 2017 edition, p. 148, Theorem B.2
+(text); the statements typechecked at `05b6a89`.
+
+## Integration on `R`ⁿ (b)
+
+**Statements.** Sjamaar, revised 2017 edition, Theorem B.9, p. 151,
+read in the text and the rendered page: for `U`, `V` open in `Rⁿ` and
+`p : U → V` bijective with `p` and its inverse continuously
+differentiable, `∫_V f(y) dy = ∫_U f(p(x)) |det Dp(x)| dx` for every
+integrable `f`. This is the node as the map states it. Sjamaar gives no
+proof.
+
+Lebl, *Basic Analysis II*, version 6.3, section 10.7, p. 134, read in
+the text and the rendered page: Proposition 10.7.1, `V(A(R)) = |det A|
+V(R)` for a rectangle `R` and linear `A`; Theorem 10.7.2, for `U` open,
+`S ⊂ U` compact and Jordan measurable, `g : U → Rⁿ` one-to-one and `C¹`
+with `J_g` nowhere zero on `S`, and `f` Riemann integrable on `g(S)`:
+`∫_S f(g(x)) |J_g(x)| dx = ∫_{g(S)} f(u) du`. Lebl's proof (pp. 135–136)
+covers `S` by small rectangles, takes a Lebesgue number, and shows that
+`g` maps each small rectangle `R_j` into a rectangle of volume at most
+`|J_g(x_j)| V(R_j) (1 + 4√n ε)ⁿ`. Lebl's integral is the Riemann
+integral; Quince's is section 13's `λⁿ`.
+
+**Route.** Lebl's estimate, then measure theory in place of Riemann
+sums. `g : U → V` with inverse `h`, Jacobians `Dg`, `Dh`.
+
+1. `det (Dg x) * det (Dh (g x)) = 1` on `U`: `deriv_compose` gives the
+   derivative of `h ∘ g` at `x` as `Dh (g x) · Dg x`; it is the identity
+   by `deriv_unique` against `deriv_linear`; `DetMult.det_mult` and
+   `det_identity` finish.
+2. Measurability. Open sets are measurable for `measurable_vec`
+   (section 13's (a2) proves this on the way to
+   `measurable_vec_continuous`; expose it as `measurable_vec_open`).
+   `g(E) = V ∩ h⁻¹(E)` is then measurable, `h` being continuous on `V`.
+   No image of a set is formed; the statements use `V ⊓ preimage h E`.
+3. The cube estimate, Lebl's claim. On a cube `Q` (half-side `r`,
+   centre `c`) inside `U`, with `B` the inverse of `Dg c` and every
+   entry of `B · Dg y - I` at most `η` in absolute value on `Q`,
+   `PartialIncrement.partial_increment` applied to each coordinate of
+   `B ∘ g` puts `(B ∘ g)(Q)` inside a cube of half-side `r (1 + η n)`.
+   Section 13's `lebesgue_vec_linear_image` (with `B`'s inverse `Dg c`)
+   and `lebesgue_vec_box` give
+   `λ(g(Q)) ≤ |det Dg c| (1 + η n)ⁿ λ(Q)`. No mean value theorem in
+   normed spaces is needed: `partial_increment` is the box form of it.
+4. Open sets. Write an open `W ⊆ U` as a countable disjoint union of
+   half-open dyadic cubes whose closures lie in `W` (Lebl's covering
+   step; under `ExcludedMiddle` decide, per cube, whether its closure
+   lies inside). On a compact box inside `W` the entries of `Dg` are
+   uniformly continuous, by section 12's `lebesgue_number` on the box
+   (`CompactBox.compact_box`) as Lebl uses the Lebesgue covering
+   lemma. Fine enough cubes make `η` small; summing step 3 and letting
+   `η → 0` gives `λ(g(W)) ≤ ∫_W |det Dg|`.
+5. Lower semicontinuous integrands. If `F ≥ 0` has open superlevel sets
+   in `U`, then `Σ_{k=1}^{m2^m} 2⁻ᵐ 1{F > k/2ᵐ}` increases to `F`, each
+   term an open-set indicator, so step 4 and monotone convergence
+   (`Integral.lintegral_sup_seq`) give `∫_V F(h y) dy ≤ ∫_U F |det Dg|`.
+6. Equality on open sets. Apply step 5 to the inverse diffeomorphism
+   with `F = 1_{g(W)} · |det Dg ∘ h|`, which is lower semicontinuous on
+   `V`; step 1 turns the right side into `λ(g(W))`. With step 4 this
+   is equality.
+7. All measurable sets: `E ↦ λ(g(E ∩ U))` and `E ↦ ∫_{E ∩ U} |det Dg|`
+   are measures that agree on the π-system of open subsets of `U`,
+   which generates the σ-algebra on `U`; exhaust `U` by open sets whose
+   closures are compact inside `U`, which have finite measure under
+   both. Section 13's generic `measure_unique_sf` finishes.
+8. Functions: simple functions by linearity, then monotone convergence;
+   integrable `f` by parts.
+
+**Lemmas in build order.**
+
+```coq
+(* proposed: Measure/ChangeOfVariablesDiffeo; with section 13's (a)
+   shapes in scope: measurable_vec, lebesgue_vec, lebesgue_vec_linear_image *)
+Class IsC1DiffeoOn {n : nat} (U V : fvec (R := R) n -> HProp) (g h : fvec (R := R) n -> fvec n)
+  (Dg Dh : fvec (R := R) n -> matrix (R := R) n n) := {
+  diffeo_open_dom : IsOpenVec U ;
+  diffeo_open_cod : IsOpenVec V ;
+  diffeo_maps_to : MapsInto U V g ;
+  diffeo_maps_from : MapsInto V U h ;
+  diffeo_hg : forall x, U x -> h (g x) = x ;
+  diffeo_gh : forall y, V y -> g (h y) = y ;
+  diffeo_deriv_g : forall x, U x -> HasDerivativeAt g x (matrix_apply (Dg x)) ;
+  diffeo_deriv_h : forall y, V y -> HasDerivativeAt h y (matrix_apply (Dh y)) ;
+  diffeo_cont_g : forall x, U x -> forall i, continuous_at_vec (fun z => Dg z i) x ;
+  diffeo_cont_h : forall y, V y -> forall i, continuous_at_vec (fun z => Dh z i) y }.
+Definition cube `{Funext} {n : nat} (c : fvec (R := R) n) (r : R) : fvec (R := R) n -> HProp
+  := vec_box (fun i => c i - r) (fun i => c i + r).
+
+(* in a section over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat},
+   n, U, V, g, h, Dg, Dh and `{!IsC1DiffeoOn U V g h Dg Dh} *)
+Lemma det_jacobian_inverse (x : fvec n) (u : U x) : det (Dg x) * det (Dh (g x)) = 1.
+Lemma measurable_vec_open (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W)
+  : measurable_vec n W.
+Lemma measurable_diffeo_image (E : fvec (R := R) n -> HProp) (mE : measurable_vec n E)
+  : measurable_vec n (V ⊓ preimage h E).
+Lemma cube_image_le (c : fvec n) (r : R) (pr : 0 < r) (hQ : subset (cube c r) U)
+  (B : matrix (R := R) n n) (inv : matrix_inverse (Dg c) B) (eta : R)
+  (hb : forall y, cube c r y -> forall i j,
+          Rabs (matrix_mult B (Dg y) i j - identity_matrix n i j) ≤ eta)
+  : lebesgue_vec n (V ⊓ preimage h (cube c r))
+    ≤ of_real (Rabs (det (Dg c)) * pow (1 + eta * INR n) n) * lebesgue_vec n (cube c r).
+Theorem lebesgue_vec_open_le (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W)
+  (hW : subset W U)
+  : lebesgue_vec n (V ⊓ preimage h W)
+    ≤ lintegral (lebesgue_vec n) (fun x => indicator W x * of_real (Rabs (det (Dg x)))).
+Definition IsLowerSemicontinuousOn (F : fvec (R := R) n -> R) : Type
+  := forall t : R, IsOpenVec (fun x => U x ⊓ Build_HProp (t < F x)).
+Theorem lintegral_lsc_le (F : fvec (R := R) n -> R) (hF0 : forall x, 0 ≤ F x)
+  (hF : IsLowerSemicontinuousOn F)
+  : lintegral (lebesgue_vec n) (fun y => indicator V y * of_real (F (h y)))
+    ≤ lintegral (lebesgue_vec n)
+        (fun x => indicator U x * (of_real (F x) * of_real (Rabs (det (Dg x))))).
+Theorem lebesgue_vec_diffeo_open (W : fvec (R := R) n -> HProp) (oW : IsOpenVec W)
+  (hW : subset W U)
+  : lebesgue_vec n (V ⊓ preimage h W)
+    = lintegral (lebesgue_vec n) (fun x => indicator W x * of_real (Rabs (det (Dg x)))).
+Theorem lebesgue_vec_diffeo (E : fvec (R := R) n -> HProp) (mE : measurable_vec n E)
+  : lebesgue_vec n (V ⊓ preimage h E)
+    = lintegral (lebesgue_vec n) (fun x => indicator (U ⊓ E) x * of_real (Rabs (det (Dg x)))).
+Theorem lintegral_diffeo (f : fvec (R := R) n -> ennreal) `{!IsMeasurableMap f}
+  : lintegral (lebesgue_vec n) (fun y => indicator V y * f y)
+    = lintegral (lebesgue_vec n) (fun x => indicator U x * (f (g x) * of_real (Rabs (det (Dg x))))).
+Corollary integral_diffeo (f : fvec (R := R) n -> R) `{!IsMeasurableMap f}
+  `{!IsIntegrable (lebesgue_vec n) (fun y => rind V y * f y)}
+  : IsIntegrable (lebesgue_vec n) (fun x => rind U x * (f (g x) * Rabs (det (Dg x))))
+    * (integral (lebesgue_vec n) (fun y => rind V y * f y)
+       = integral (lebesgue_vec n) (fun x => rind U x * (f (g x) * Rabs (det (Dg x))))).
+```
+
+**Already in Quince.**
+
+- `Analysis/PartialIncrement.partial_increment`: step 3's increment
+  bound on a box.
+- `Analysis/VecChainRule.deriv_compose`,
+  `DirectionalDerivative.deriv_unique`, `FrechetDerivative.deriv_linear`,
+  `LinearAlgebra/DetMult.det_mult`, `Determinant.det_identity`: step 1.
+- `Topology/CompactBox.vec_box`, `compact_box`.
+- `Measure/Integral.lintegral`, `lintegral_mono`, `lintegral_sup_seq`;
+  `Measure/SimpleIntegral.indicator`; `Measure/IndicatorReal.rind`;
+  `Measure/Integrable.integral`.
+- From section 13's (a), not yet landed: `lebesgue_vec_box`,
+  `lebesgue_vec_linear_image`, `lebesgue_vec_translate`,
+  `measure_unique_sf`. From section 12's compact metric spaces, not yet
+  landed: `lebesgue_number`.
+
+**Obstacles.**
+
+- Blocked by section 13's (a1)–(a4), the open-subsets row above and
+  section 12's compact metric spaces. The row's "section 23's inverse
+  function row" is not needed: the inverse is `C¹` by hypothesis, as in
+  Sjamaar's B.9, and the route never inverts a map. Lebl's form (only
+  `g` one-to-one with `J_g ≠ 0`) would need it; it is a corollary once
+  section 23's row lands. The map row is corrected.
+- Choice and classical logic: `lebesgue_vec` carries `ExcludedMiddle`
+  and `HasTrChoice 0 nat`; the dyadic decomposition of step 4 decides
+  inclusions with `ExcludedMiddle`.
+- `ennreal` has no `Lt` instance, so the lower semicontinuous integrand
+  is a non-negative real map read through `of_real`.
+- Section 13's own obstacles carry over: Borel sets only, and the
+  `#[local]` `open_vec` instance of `CompactBox`.
+- Universes (`pitfalls.md`): build measurability of `x ↦ |det Dg x|`
+  where it is used.
+
+**Split.** (b1) steps 1–3, the Jacobian identity, measurability and the
+cube estimate; (b2) steps 4–5, open sets by dyadic cubes and lower
+semicontinuous integrands; (b3) steps 6–8, equality, measurable sets
+and functions. Each one batch, in that order.
+
+**Checked against.** Sjamaar, revised 2017 edition, p. 151 (text and
+rendered page); Lebl, *Basic Analysis II*, version 6.3, pp. 134–136
+(text, and the rendered p. 134); the measure-theoretic steps 5–7 are
+this hint's route, not taken from a text; the statements typechecked at
+`05b6a89`.
+
+## Differential forms on `R`ⁿ
+
+**Statements.** Sjamaar, revised 2017 edition, chapters 2, 3 and 7,
+read in the text; the rendered p. 41:
+
+- Proposition 2.1, p. 19 (graded commutativity): `αβ = (-1)^{kl} βα`
+  for a `k`-form `α` and an `l`-form `β`.
+- Proposition 2.5, p. 21: `d` is linear and `d(αβ) = (dα)β + (-1)ᵏ α dβ`.
+- Proposition 2.6, p. 22: `d(dα) = 0`.
+- Proposition 3.10, p. 40: pullback along a smooth `φ : U → V` is linear,
+  multiplicative, `φ*(αβ) = φ*(α) φ*(β)`, and natural,
+  `φ*(ψ*(α)) = (ψ ∘ φ)*(α)`.
+- Theorem 3.11, p. 41: `φ*(dα) = d φ*(α)`.
+- Definition 7.16, p. 99: a `k`-form on `M` is a choice, at each point,
+  of an alternating `k`-multilinear map on the tangent space; with
+  Theorem 7.14, p. 97, this agrees with chapter 2's forms `Σ f_I dx_I`.
+
+Sjamaar's chapter 2 defines forms on `Rⁿ` as formal sums over
+increasing multi-indices. The row asks for fields of alternating maps,
+which is chapter 7's definition, used here on `Rⁿ`. Spivak's chapter 4
+was not read (closed).
+
+**Route.**
+
+1. Forms: `form n k := fvec n -> (Fin k -> fvec n) -> R`, with
+   `IsFormOn U w` asking `IsMultilinear` and `IsAlternating` at points
+   of `U`, and `IsFormPartialsOn U K w P` asking (b′)'s two predicates
+   of the coefficient map `y ↦ w y v` with family `P · · v`, for every
+   `v`. One family serves all `v`, so `P u y` is again a map on
+   `Fin k -> fvec n`.
+2. The wedge, by the alternation over all of `S_{k+l}` with Spivak's
+   normalisation `1 / (k! l!)`: `fsum` over `Fin (l + k) <~> Fin (l + k)`
+   of `sign_ring s` times the two factors read through `equiv_fin_add`.
+   Multilinearity in each slot comes from the factors'. The value is
+   antisymmetric for any factors (reindex the sum by `s ∘ swap a b`,
+   `sign_ring_compose`), hence alternating over `R`, where `2x = 0`
+   forces `x = 0`.
+3. Graded commutativity: reindexing by the block exchange gives the
+   identity with no sign (`wedge_alt_swap`); the sign `(-1)^{kl}` is the
+   sign of the block exchange against the order-preserving
+   `transport Fin (nat_add_comm k l)`. Associativity by Spivak's
+   argument: the inner alternation is absorbed into the outer sum,
+   a sum over `S_{k+l}` of a function invariant up to sign.
+4. `d` from first partials `D j` of the coefficient maps, by the
+   coordinate-free formula
+   `dw x (v₀, …, v_k) = Σᵢ (-1)ⁱ Σⱼ (vᵢ)ⱼ D j x (v₀, …, v̂ᵢ, …, v_k)`,
+   with `fin_skip k i` listing the indices other than `i` in order. It
+   is the directional derivative along `vᵢ` with `vᵢ` left out. This
+   avoids the wedge in the definition; `ext_deriv_wedge_dx` proves it
+   equal to Sjamaar's `Σⱼ dxⱼ ∧ ∂ⱼ w`.
+5. `ext_deriv_partials`: the partials of `dw` along a word `u` are `d`
+   of the family `j ↦ P (u ++ [j])` (linearity of `d` in `D`), so `dw`
+   has (b′)-partials of one order fewer.
+6. `d ∘ d = 0`: by step 5 the second derivative is the double sum over
+   `i < i'` and `j, j'` of `P [j; j']` against two slots; exchanging
+   `i` with `i'` changes the sign, and (b′)'s `partials_swap_on`
+   exchanges `j` and `j'`. The terms cancel in pairs.
+7. Pullback along `φ` with Jacobian `J`: `(φ*w) x v = w (φ x) (J x · v)`.
+   Multiplicativity is definitional up to `fsum_ext`; naturality is
+   `matrix_mult` against `matrix_apply` (`Algebra/MatrixRing`).
+8. `φ* ∘ d = d ∘ φ*` (Sjamaar's 3.11): the partial of `φ*w` along `j`
+   has two parts, the chain rule through `w`'s coefficients and the
+   derivative of `J` in each slot. In `d(φ*w)` the second part is a sum
+   over pairs of slots of second partials of `φ`, symmetric by (b′), so
+   it cancels as in step 6; the first part is `φ*(dw)` by
+   multilinearity.
+
+**Lemmas in build order.**
+
+```coq
+(* proposed: Differential/Forms *)
+Definition form (n k : nat) : Type := fvec (R := R) n -> (Fin k -> fvec (R := R) n) -> R.
+Definition IsFormOn {n k : nat} (U : fvec (R := R) n -> HProp) (w : form n k) : Type
+  := forall x, U x
+     -> prod (IsMultilinear (R := R) (M := fun _ => fvec (R := R) n) (w x)) (IsAlternating (w x)).
+Definition IsFormPartialsOn {n k : nat} (U : fvec (R := R) n -> HProp) (K : nat) (w : form n k)
+  (P : list (Fin n) -> form n k) : Type
+  := forall v, prod (IsIteratedPartialsOn U K (fun y => w y v) (fun u y => P u y v))
+                    (PartialsContinuousOn U K (fun u y => P u y v)).
+
+Fixpoint fin_skip (k : nat) : Fin k.+1 -> Fin k -> Fin k.+1
+  := match k return Fin k.+1 -> Fin k -> Fin k.+1 with
+     | O => fun _ j => Empty_rec j
+     | S k' => fun i j => match i with
+         | inr _ => inl j
+         | inl i' => match j with
+                     | inl j' => inl (fin_skip k' i' j')
+                     | inr _ => inr tt
+                     end
+         end
+     end.
+Fixpoint fin_insert {V : Type} (k : nat) : Fin k.+1 -> V -> (Fin k -> V) -> Fin k.+1 -> V
+  := match k return Fin k.+1 -> V -> (Fin k -> V) -> Fin k.+1 -> V with
+     | O => fun _ e _ _ => e
+     | S k' => fun i e t => match i with
+         | inr _ => fun j => match j with inl j' => t j' | inr _ => e end
+         | inl i' => fun j => match j with
+                              | inl j' => fin_insert k' i' e (fun m => t (inl m)) j'
+                              | inr _ => t (inr tt)
+                              end
+         end
+     end.
+Definition fin_sign {k : nat} (i : Fin k) : R := pow (- (1 : R)) (fin_to_nat i).
+
+(* in a section over `{Funext} *)
+Definition wedge_alt {V : Type} {k l : nat} (a : (Fin k -> V) -> R) (b : (Fin l -> V) -> R)
+  (v : Fin (l + k)%nat -> V) : R
+  := / (Rfact k * Rfact l)
+     * fsum (fun s : Fin (l + k)%nat <~> Fin (l + k)%nat =>
+         sign_ring s * (a (fun i => v (s (equiv_fin_add l k (inr i))))
+                        * b (fun j => v (s (equiv_fin_add l k (inl j)))))).
+Definition wedge {n k l : nat} (a : form n k) (b : form n l) : form n (l + k)%nat
+  := fun x => wedge_alt (a x) (b x).
+Global Instance ismultilinear_wedge_alt {n k l : nat}
+  (a : (Fin k -> fvec (R := R) n) -> R) (b : (Fin l -> fvec (R := R) n) -> R)
+  `{!IsMultilinear (R := R) (M := fun _ => fvec (R := R) n) a}
+  `{!IsMultilinear (R := R) (M := fun _ => fvec (R := R) n) b}
+  : IsMultilinear (R := R) (M := fun _ => fvec (R := R) n) (wedge_alt a b).
+Global Instance isalternating_wedge_alt {n k l : nat}
+  (a : (Fin k -> fvec (R := R) n) -> R) (b : (Fin l -> fvec (R := R) n) -> R)
+  : IsAlternating (wedge_alt a b).
+Definition fin_add_swap (k l : nat) (i : Fin (k + l)%nat) : Fin (l + k)%nat
+  := equiv_fin_add l k (equiv_sum_symm _ _ ((equiv_fin_add k l)^-1 i)).
+Lemma wedge_alt_swap {V : Type} {k l : nat} (a : (Fin k -> V) -> R) (b : (Fin l -> V) -> R)
+  (v : Fin (l + k)%nat -> V)
+  : wedge_alt b a (fun i => v (fin_add_swap k l i)) = wedge_alt a b v.
+Theorem wedge_alt_comm {V : Type} {k l : nat} (a : (Fin k -> V) -> R) (b : (Fin l -> V) -> R)
+  (v : Fin (l + k)%nat -> V)
+  : wedge_alt b a (fun i => v (transport Fin (nat_add_comm k l) i))
+    = pow (- (1 : R)) (k * l)%nat * wedge_alt a b v.
+Theorem wedge_alt_assoc {V : Type} {k l m : nat} (a : (Fin k -> V) -> R)
+  (b : (Fin l -> V) -> R) (c : (Fin m -> V) -> R) (v : Fin (m + (l + k))%nat -> V)
+  : wedge_alt a (wedge_alt b c) (fun i => v (transport Fin (nat_add_assoc m l k)^ i))
+    = wedge_alt (wedge_alt a b) c v.
+
+Definition ext_deriv {n k : nat} (D : Fin n -> form n k) : form n k.+1
+  := fun x v => sum_fin k.+1 (fun i => fin_sign i
+       * sum_fin n (fun j => v i j * D j x (fun q => v (fin_skip k i q)))).
+Lemma ext_deriv_zero_form {n : nat} (D : Fin n -> form n 0) (x : fvec (R := R) n)
+  (v : Fin 1 -> fvec (R := R) n)
+  : ext_deriv D x v = sum_fin n (fun j => v fin_zero j * D j x (fun i => Empty_rec i)).
+Definition dx {n : nat} (j : Fin n) : form n 1 := fun _ v => v fin_zero j.
+Theorem ext_deriv_wedge_dx {n k : nat} (D : Fin n -> form n k) (x : fvec (R := R) n)
+  (v : Fin k.+1 -> fvec (R := R) n)
+  : ext_deriv D x v
+    = sum_fin n (fun j => wedge (dx j) (D j) x (fun i => v (transport Fin (nat_add_comm k 1) i))).
+Lemma ext_deriv_partials {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  (K : nat) (w : form n k) (P : list (Fin n) -> form n k) (hP : IsFormPartialsOn U (S K) w P)
+  : IsFormPartialsOn U K (ext_deriv (fun j => P (j :: nil)))
+      (fun u => ext_deriv (fun j => P (u ++ j :: nil))).
+Lemma ext_deriv_alternating {n k : nat} (U : fvec (R := R) n -> HProp)
+  (oU : IsOpenVec U) (w : form n k) (hw : IsFormOn U w) (P : list (Fin n) -> form n k)
+  (hP : IsFormPartialsOn U 1 w P) (x : fvec (R := R) n) (u : U x)
+  : IsAlternating (ext_deriv (fun j => P (j :: nil)) x).
+
+(* adding `{ExcludedMiddle} *)
+Theorem ext_deriv_ext_deriv {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  (w : form n k) (P : list (Fin n) -> form n k) (hP : IsFormPartialsOn U 2 w P)
+  (y : fvec n) (u : U y)
+  : ext_deriv (fun l => ext_deriv (fun j => P (l :: j :: nil))) y = fun _ => 0.
+
+Definition pullback {n m k : nat} (phi : fvec (R := R) n -> fvec (R := R) m)
+  (J : fvec (R := R) n -> matrix (R := R) m n) (w : form m k) : form n k
+  := fun x v => w (phi x) (fun i => matrix_apply (J x) (v i)).
+Theorem pullback_wedge {n m k l : nat} (phi : fvec (R := R) n -> fvec (R := R) m)
+  (J : fvec (R := R) n -> matrix (R := R) m n) (a : form m k) (b : form m l)
+  : pullback phi J (wedge a b) = wedge (pullback phi J a) (pullback phi J b).
+Theorem pullback_compose {n m p k : nat} (phi : fvec (R := R) n -> fvec (R := R) m)
+  (J : fvec (R := R) n -> matrix (R := R) m n) (psi : fvec (R := R) m -> fvec (R := R) p)
+  (L : fvec (R := R) m -> matrix (R := R) p m) (w : form p k)
+  : pullback phi J (pullback psi L w)
+    = pullback (fun x => psi (phi x)) (fun x => matrix_mult (L (phi x)) (J x)) w.
+(* phi C² on U with partials Pphi; w C¹ on V; Q any first partials of the pullback *)
+Theorem pullback_ext_deriv {n m k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V)
+  (phi : fvec (R := R) n -> fvec (R := R) m) (hphi : forall x, U x -> V (phi x))
+  (Pphi : Fin m -> list (Fin n) -> fvec (R := R) n -> R)
+  (hPphi : forall i, prod (IsIteratedPartialsOn U 2 (fun y => phi y i) (Pphi i))
+                          (PartialsContinuousOn U 2 (Pphi i)))
+  (w : form m k) (Pw : list (Fin m) -> form m k) (hw : IsFormOn V w)
+  (hPw : IsFormPartialsOn V 1 w Pw)
+  (Q : Fin n -> form n k)
+  (hQ : forall y, U y -> forall v j,
+          rpartial (fun z => pullback phi (fun x i j => Pphi i (j :: nil) x) w z v) y j (Q j y v))
+  (y : fvec n) (u : U y)
+  : ext_deriv Q y
+    = pullback phi (fun x i j => Pphi i (j :: nil) x) (ext_deriv (fun j => Pw (j :: nil))) y.
+```
+
+**Already in Quince.**
+
+- `Tensor/Multilinear`: `IsMultilinear`, `fupdate`, `multilinear_zero`;
+  `Tensor/Alternating`: `IsAlternating`, `alternating_swap`,
+  `alternating_perm`; `Tensor/AlternatingDet.alternating_det` (a top
+  form at a point is `det` times its value at the basis: Sjamaar's
+  Theorem 3.14, the pullback of the volume form).
+- `LinearAlgebra/PermSum.sign_ring`, `sign_ring_compose`,
+  `sign_ring_swap`; `Combinatorics/FiniteSum.fsum`, `fsum_ext`,
+  `FiniteSumTypes.fsum_equiv` (the reindexing in steps 2–3, as `det`'s
+  proofs use it); `Combinatorics/FinArith.equiv_fin_add`.
+- `Analysis/TaylorPoly.Rfact`.
+- `Tensor/MultilinearExpand.fjoin` and `multilinear_expand`, if a batch
+  wants the `dx_I` basis.
+- (b′)'s `partials_swap_on`, for steps 6 and 8.
+
+**Obstacles.**
+
+- Blocked by the open-subsets row and section 16's (b′).
+- The row says "needs the row above", which is the change of variables;
+  forms do not need it. They need the open-subsets row. Section 16's
+  exterior algebra is not used by this route, which works with
+  alternating maps only; its `ExteriorPower` could later identify
+  `Λᵏ` with alternating maps. The map row is corrected.
+- Index arithmetic: `l + k` and `k.+1` are different `nat` terms, so the
+  Leibniz rule `d(a ∧ b) = da ∧ b + (-1)ᵏ a ∧ db` needs `transport Fin`
+  along `nat_add_succ_r`. It is not in the row and is left out above.
+  Numerals: `- 1` against `R` is written `- (1 : R)`; the plain `- 1`
+  parsed as a `trunc_index` in the scratch file.
+- `ExcludedMiddle` enters only through (b′)'s symmetry (steps 6 and 8).
+- The wedge of a form whose two factors are not multilinear is still
+  alternating (step 2), so `isalternating_wedge_alt` needs no hypothesis.
+
+**Split.** (a) steps 1–3, forms and the wedge, in `Tensor/` or
+`Differential/`; (b) steps 4–6, `d` and `d ∘ d = 0`; (c) steps 7–8,
+pullback. Three batches, (b) and (c) after (a).
+
+**Checked against.** Sjamaar, revised 2017 edition, pp. 19, 21, 22,
+40, 41, 97, 99 (text; p. 41 rendered); the coordinate-free formula for
+`d` in step 4 is standard and was not read in a source here; Spivak not
+read; the statements typechecked at `05b6a89`.
+
+## Stokes's theorem for chains
+
+**Statements.** Sjamaar, revised 2017 edition, chapter 5, read in the
+text and the rendered p. 70:
+
+- Section 5.1, p. 63: the integral of a `k`-form `α` over a `k`-cube
+  `c` (a smooth map on a block) is the iterated integral of `h`, where
+  `c*(α) = h dt₁ ⋯ dt_k`.
+- Section 5.2, pp. 66–67: the faces `c_{i,ρ}` insert `ρ ∈ {0, 1}` in the
+  `i`-th slot; `∂c = Σᵢ Σ_ρ (-1)^{i+ρ} c_{i,ρ}`, extended linearly to
+  chains with real coefficients. Proposition 5.4, p. 67: `∂∂c = 0`.
+- Theorem 5.11, p. 70: for a `(k-1)`-form `α` on open `U ⊆ Rⁿ` and a
+  `k`-chain `c` in `U`, `∫_c dα = ∫_{∂c} α`. The proof pulls back to
+  `[0,1]ᵏ` (Theorem 3.11), writes `c*(α) = Σᵢ gᵢ dt₁ ⋯ d̂tᵢ ⋯ dt_k`,
+  and integrates `∂gᵢ/∂tᵢ` first.
+- Exercise 5.6, p. 72: Green's formula and Gauss's formula as cases.
+
+Hulak, Ramos and de Queiroz, "Stokes' Theorem for Smooth Singular Cubes
+in Lean 4" (arXiv 2605.01028v1, 1 May 2026), section 2, read in the
+LaTeX source: a smooth singular cube is a map smooth on all of
+`R^{n+1}`, integrated over `[0,1]^{n+1}`; faces by
+`faceInclusion i ε`; the pullback through the derivative; the face
+matching identity; and `singularStokes`:
+`∫_σ dω = Σᵢ (-1)ⁱ (∫_{face_i(1)} ω - ∫_{face_i(0)} ω)` with indices
+from `0`. The paper takes global smoothness as a hypothesis on purpose.
+
+**Route.**
+
+1. Index maps: `fin_skip` and `fin_insert` from the forms row;
+   `vec_insert` is `fin_insert` at `R`. Prove `vec_insert_skip` and
+   `vec_insert_at` by induction on `k`.
+2. A cube is a map `fvec k -> fvec n` with its Jacobian `J` passed
+   beside it; its integral is `λᵏ` over `[0,1]ᵏ` of the pullback
+   evaluated on the standard basis (`fbasis`). Faces compose with
+   `vec_insert`, and their Jacobians drop a column (`face_jacobian`).
+3. The box case (`c` the identity). `dw` on the basis is
+   `Σᵢ (-1)ⁱ ∂ᵢ gᵢ` with `gᵢ(t) = w t (e without i)`, by the formula of
+   `ext_deriv`. Bring coordinate `i` last with section 13's
+   `lebesgue_vec_permute`, take the last coordinate inside with
+   `integral_box_continuous_S`, and apply `FTC.FTC_Riemann` there.
+   This is the literature file's proof idea: no change of variables.
+4. Face matching: `pullback_face`, the chain rule for `c ∘ vec_insert`,
+   whose Jacobian is `J` with column `i` removed.
+5. The singular case: `pullback_ext_deriv` (forms row) turns
+   `∫_c dw` into the box integral of `d(c*w)`; step 3 and step 4 finish.
+6. Chains as lists of real coefficients and cubes; `∫` is linear by
+   `integral` linearity.
+7. Green on the unit square: step 3 at `k = 1` for `w = f dx + g dy`.
+   The divergence theorem on a box is step 3 at `k = n - 1` for the
+   `(n-1)`-form `Σᵢ (-1)ⁱ Fᵢ dx₁ ⋯ d̂xᵢ ⋯ dx_n`.
+
+**Lemmas in build order.**
+
+```coq
+(* proposed: Differential/Cubes, with the forms row's definitions and
+   section 13's lebesgue_vec, measurable_vec in scope *)
+Definition vec_insert (k : nat) : Fin k.+1 -> R -> fvec (R := R) k -> fvec (R := R) k.+1
+  := fin_insert k.
+Definition face {n k : nat} (c : fvec (R := R) k.+1 -> fvec (R := R) n) (i : Fin k.+1) (e : R)
+  : fvec (R := R) k -> fvec (R := R) n
+  := fun t => c (vec_insert k i e t).
+Definition face_jacobian {n k : nat} (J : fvec (R := R) k.+1 -> matrix (R := R) n k.+1)
+  (i : Fin k.+1) (e : R) : fvec (R := R) k -> matrix (R := R) n k
+  := fun t r q => J (vec_insert k i e t) r (fin_skip k i q).
+
+(* in a section over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} *)
+Definition unit_cube (k : nat) : fvec (R := R) k -> HProp := vec_box (fun _ => 0) (fun _ => 1).
+Definition cube_integral {n k : nat} (c : fvec (R := R) k -> fvec (R := R) n)
+  (J : fvec (R := R) k -> matrix (R := R) n k) (w : form n k) : R
+  := integral (lebesgue_vec k)
+       (fun t => rind (unit_cube k) t * pullback c J w t (fun i => fbasis k i)).
+Lemma vec_insert_skip (k : nat) (i : Fin k.+1) (e : R) (t : fvec (R := R) k) (q : Fin k)
+  : vec_insert k i e t (fin_skip k i q) = t q.
+Lemma vec_insert_at (k : nat) (i : Fin k.+1) (e : R) (t : fvec (R := R) k)
+  : vec_insert k i e t i = e.
+Theorem stokes_unit_cube {k : nat} (w : form k.+1 k) (P : list (Fin k.+1) -> form k.+1 k)
+  (hP : IsFormPartialsOn (fun _ => Build_HProp Unit) 1 w P)
+  : cube_integral (fun t => t) (fun _ => identity_matrix k.+1) (ext_deriv (fun j => P (j :: nil)))
+    = sum_fin k.+1 (fun i => fin_sign i
+        * (cube_integral (face (fun t => t) i 1) (face_jacobian (fun _ => identity_matrix k.+1) i 1) w
+           - cube_integral (face (fun t => t) i 0) (face_jacobian (fun _ => identity_matrix k.+1) i 0) w)).
+Lemma pullback_face {n k : nat} (c : fvec (R := R) k.+1 -> fvec (R := R) n)
+  (J : fvec (R := R) k.+1 -> matrix (R := R) n k.+1) (w : form n k) (i : Fin k.+1) (e : R)
+  (t : fvec (R := R) k)
+  : pullback (face c i e) (face_jacobian J i e) w t (fun q => fbasis k q)
+    = pullback c J w (vec_insert k i e t) (fun q => fbasis k.+1 (fin_skip k i q)).
+Theorem stokes_cube {n k : nat} (c : fvec (R := R) k.+1 -> fvec (R := R) n)
+  (Pc : Fin n -> list (Fin k.+1) -> fvec (R := R) k.+1 -> R)
+  (hPc : forall r, prod (IsIteratedPartialsOn (fun _ => Build_HProp Unit) 2 (fun t => c t r) (Pc r))
+                        (PartialsContinuousOn (fun _ => Build_HProp Unit) 2 (Pc r)))
+  (w : form n k) (hw : IsFormOn (fun _ => Build_HProp Unit) w) (P : list (Fin n) -> form n k)
+  (hP : IsFormPartialsOn (fun _ => Build_HProp Unit) 1 w P)
+  : let J := fun t r q => Pc r (q :: nil) t in
+    cube_integral c J (ext_deriv (fun j => P (j :: nil)))
+    = sum_fin k.+1 (fun i => fin_sign i
+        * (cube_integral (face c i 1) (face_jacobian J i 1) w
+           - cube_integral (face c i 0) (face_jacobian J i 0) w)).
+Definition chain (n k : nat) : Type
+  := list (R * {c : fvec (R := R) k -> fvec (R := R) n & fvec (R := R) k -> matrix (R := R) n k}).
+Definition chain_integral {n k : nat} (s : chain n k) (w : form n k) : R
+  := fold_right (fun a acc => fst a * cube_integral (snd a).1 (snd a).2 w + acc) 0 s.
+Corollary green_unit_square (f g : fvec (R := R) 2 -> R)
+  (Pf Pg : list (Fin 2) -> fvec (R := R) 2 -> R)
+  (hf : prod (IsIteratedPartialsOn (fun _ => Build_HProp Unit) 1 f Pf)
+             (PartialsContinuousOn (fun _ => Build_HProp Unit) 1 Pf))
+  (hg : prod (IsIteratedPartialsOn (fun _ => Build_HProp Unit) 1 g Pg)
+             (PartialsContinuousOn (fun _ => Build_HProp Unit) 1 Pg))
+  : integral (lebesgue_vec 2)
+      (fun t => rind (unit_cube 2) t * (Pg (inl (inr tt) :: nil) t - Pf (inr tt :: nil) t))
+    = integral lebesgue (fun s => rind (fun s => Build_HProp (prod (0 ≤ s) (s ≤ 1))) s
+        * ((g (vec_insert 1 (inl (inr tt)) 1 (fun _ => s)) - g (vec_insert 1 (inl (inr tt)) 0 (fun _ => s)))
+           - (f (vec_insert 1 (inr tt) 1 (fun _ => s)) - f (vec_insert 1 (inr tt) 0 (fun _ => s))))).
+```
+
+**Already in Quince.**
+
+- `Analysis/FTC.FTC_Riemann`; `Measure/LebesgueRiemann.lebesgue_riemann_closed`
+  and `LebesgueContinuous.lebesgue_riemann_continuous` (section 13's
+  (a2) uses them for `integral_box_continuous_S`).
+- `Topology/CompactBox.vec_box`; `Measure/IndicatorReal.rind`;
+  `Measure/LebesgueBorel.lebesgue`.
+- From section 13's (a), not yet landed: `lebesgue_vec`,
+  `integral_box_continuous_S`, `lebesgue_vec_permute`.
+- The forms row's `ext_deriv`, `pullback`, `pullback_ext_deriv`.
+
+**Obstacles.**
+
+- Blocked by the forms row and section 13's (a1)–(a3); (a4), the linear
+  change of variables, is not needed.
+- The scratch file takes `c` `C²` and `w` `C¹` on all of `Rⁿ`, as the
+  Lean paper does. Forms on an open `U` with cubes whose image lies in
+  `U` need `c` on an open set around `[0,1]ᵏ`; state the general case
+  after the global one, with `MapsInto` from the open-subsets row.
+- In `green_unit_square`, `Fin 2` is `(Fin 0 + Unit) + Unit`:
+  `inl (inr tt)` is coordinate `0` (`x`) and `inr tt` coordinate `1`
+  (`y`), so `vec_insert 1 (inl (inr tt)) 1` is the point `(1, s)`.
+- Integrability: `integral` is total, so each equation needs the
+  integrands integrable; on `[0,1]ᵏ` continuity and boundedness give it
+  (section 13's `integrable_box_continuous`).
+- Section 13's choice and `ExcludedMiddle` hypotheses carry over.
+
+**Split.** (a) steps 1–3, the box case with Green and the divergence
+theorem on boxes; (b) steps 4–6, singular cubes and chains. Two
+batches.
+
+**Checked against.** Sjamaar, revised 2017 edition, pp. 63, 66–67, 70,
+72 (text; p. 70 rendered); arXiv 2605.01028v1, section 2 (LaTeX
+source); Spivak not read; the statements typechecked at `05b6a89`.
+
+## The Poincaré lemma on star-shaped open sets
+
+**Statements.** Sjamaar, revised 2017 edition, chapter 10, read in the
+text and the rendered p. 131:
+
+- Lemma 10.7 (cylinder formula), p. 128: `ι₁*(α) - ι₀*(α) = κ(dα) + dκ(α)`
+  for forms on `M × [0, 1]`, where `κ` integrates the `dt` part over
+  `[0, 1]` (defined on the same page).
+- Theorem 10.8 (homotopy formula), p. 129:
+  `φ₁*(α) - φ₀*(α) = κφ*(dα) + dκφ*(α)` for a homotopy `φ`.
+- Theorem 10.17 (Poincaré lemma), p. 131: on a contractible manifold
+  every closed form of degree `k ≥ 1` is exact, with `β = κφ*(α)` for a
+  contraction `φ`.
+- Exercise 10.3, p. 136: a set star-shaped about `x₀` is contractible
+  onto `x₀`.
+
+**Route.** For an open `U` star-shaped about `x₀`, the contraction
+`φ(x, t) = x₀ + t (x - x₀)` makes `κφ*` the classical operator
+`(Kw)(x)(v) = ∫₀¹ tᵏ w(x₀ + t (x - x₀))(x - x₀, v₁, …, v_k) dt` on a
+`(k+1)`-form `w`, with `x - x₀` in the first slot (`fprepend`, at
+`fin_zero`, to match `ext_deriv`'s ordering).
+
+1. Define `K` as a relation through section 5's `is_integral`
+   (`IsHomotopyOp`), so that no integrability proof is carried, and
+   construct it with `IntegralContinuous.continuity_implies_RiemannInt`:
+   the integrand is continuous in `t`, since `w` is `C¹` on `U` and the
+   segment stays in `U`.
+2. Differentiate under the integral sign
+   (`ParamDerivative.param_derivative`): the `j`-th partial of `Kw` at
+   `x` is the integral of `tᵏ (t ∂ⱼw(γ t)(x - x₀, v) + w(γ t)(eⱼ, v))`,
+   the second term from multilinearity in the first slot.
+3. The homotopy formula `d(Kw) + K(dw) = w` on `U`: expand both sides
+   with step 2 and `ext_deriv`'s formula; the integrand of the sum is
+   `d/dt (t^{k+1} w(γ t)(v))`, and section 5's FTC gives `w(x)(v)`.
+4. A closed `w` (`dw = 0` on `U`) has `K(dw) = 0`, so `d(Kw) = w`.
+
+**Lemmas in build order.**
+
+```coq
+(* proposed: Differential/Poincare, with the forms row's definitions in scope *)
+Definition IsStarShaped {n : nat} (U : fvec (R := R) n -> HProp) (x0 : fvec (R := R) n) : Type
+  := prod (U x0) (forall x, U x -> forall t : R, 0 ≤ t -> t ≤ 1 -> U (x0 + scalar t (x - x0))).
+Definition fprepend {V : Type} {k : nat} (x : V) (v : Fin k -> V) : Fin k.+1 -> V
+  := fin_insert k fin_zero x v.
+Definition IsHomotopyOp {n k : nat} (U : fvec (R := R) n -> HProp) (x0 : fvec (R := R) n)
+  (w : form n k.+1) (Kw : form n k) : Type
+  := forall x, U x -> forall v,
+     is_integral (fun t => pow t k * w (x0 + scalar t (x - x0)) (fprepend (x - x0) v)) 0 1 (Kw x v).
+
+(* in a section over `{ExcludedMiddle} `{Funext} *)
+Lemma homotopy_op_exists {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  (x0 : fvec (R := R) n) (sU : IsStarShaped U x0) (w : form n k.+1)
+  (P : list (Fin n) -> form n k.+1) (hP : IsFormPartialsOn U 1 w P)
+  : {Kw : form n k & IsHomotopyOp U x0 w Kw}.
+Lemma homotopy_op_partials {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  (x0 : fvec (R := R) n) (sU : IsStarShaped U x0) (w : form n k.+1)
+  (P : list (Fin n) -> form n k.+1) (hP : IsFormPartialsOn U 1 w P)
+  (Kw : form n k) (hK : IsHomotopyOp U x0 w Kw) (Q : Fin n -> form n k)
+  (hQ : forall x, U x -> forall v j,
+          is_integral (fun t => pow t k
+              * (t * P (j :: nil) (x0 + scalar t (x - x0)) (fprepend (x - x0) v)
+                 + w (x0 + scalar t (x - x0)) (fprepend (fbasis n j) v)))
+            0 1 (Q j x v))
+  : forall x, U x -> forall v j, rpartial (fun y => Kw y v) x j (Q j x v).
+Theorem homotopy_formula {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  (x0 : fvec (R := R) n) (sU : IsStarShaped U x0) (w : form n k.+1)
+  (hw : IsFormOn U w) (P : list (Fin n) -> form n k.+1) (hP : IsFormPartialsOn U 1 w P)
+  (Kw : form n k) (Q : Fin n -> form n k)
+  (hQ : forall x, U x -> forall v j, rpartial (fun y => Kw y v) x j (Q j x v))
+  (hK : IsHomotopyOp U x0 w Kw)
+  (Kdw : form n k.+1) (hKd : IsHomotopyOp U x0 (ext_deriv (fun j => P (j :: nil))) Kdw)
+  : forall x, U x -> forall v, ext_deriv Q x v + Kdw x v = w x v.
+Theorem poincare_lemma {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  (x0 : fvec (R := R) n) (sU : IsStarShaped U x0) (w : form n k.+1)
+  (hw : IsFormOn U w) (P : list (Fin n) -> form n k.+1) (hP : IsFormPartialsOn U 1 w P)
+  (closed : forall x, U x -> ext_deriv (fun j => P (j :: nil)) x = fun _ => 0)
+  : {eta : form n k & {Q : Fin n -> form n k
+      & prod (forall x, U x -> forall v j, rpartial (fun y => eta y v) x j (Q j x v))
+             (forall x, U x -> ext_deriv Q x = w x)}}.
+```
+
+**Already in Quince.**
+
+- `Analysis/Integral.is_integral`, `RiemannInt`, `is_integral_unique`;
+  `IntegralContinuous.continuity_implies_RiemannInt`.
+- `Analysis/ParamDerivative.param_derivative` and
+  `ParamContinuity.param_continuity`: step 2 and the continuity of
+  `Kw`'s partials.
+- `Analysis/FTC.FTC_Riemann`, `Analysis/LineDerivative.line_deriv`
+  (derivative along `t ↦ x + t h`): step 3.
+- The forms row's `ext_deriv`, `fin_insert`, `IsFormPartialsOn`.
+
+**Obstacles.**
+
+- Blocked by the forms row.
+- Smoothness: the statements are at `C¹`, which is what `d(Kw) = w`
+  needs. That `K` keeps `w` smooth needs `param_derivative` at every
+  order, by induction on the word; it is the de Rham row's concern, not
+  this one's.
+- `param_derivative` takes the parameter in one real variable; step 2
+  applies it to `s ↦ Kw (x + s eⱼ) v`, with the joint continuity of the
+  integrand from `w`'s continuous partials.
+- `ExcludedMiddle` through `param_derivative` and the integral rows.
+- Prerequisite: section 5's parametric integrals is a real dependency
+  (step 2); the map row adds it.
+
+**Split.** One batch: steps 1–4, after the forms row.
+
+**Checked against.** Sjamaar, revised 2017 edition, pp. 128, 129, 131,
+136 (text; p. 131 rendered); the radial form of `K` is the standard
+specialisation of Sjamaar's `κφ*` to a star-shaped set, worked out
+here; Spivak not read; the statements typechecked at `05b6a89`.
+
+## Smooth manifolds
+
+**Statements.** Michor, *Topics in Differential Geometry* (AMS Graduate
+Studies in Mathematics 93, 2008), read in the author's PDF on his web
+page (text):
+
+- 1.1, p. 1: a manifold is a separable metrizable space locally
+  homeomorphic to `Rⁿ`; charts `(U, u)` with `u : U → u(U) ⊆ Rⁿ` a
+  homeomorphism onto an open set; an atlas is a family of charts
+  covering `M`; it is `Cᵏ` when the chart changings `u_α ∘ u_β⁻¹` are.
+- 1.3–1.4, pp. 3–4: smooth maps and functions through charts.
+- 1.5, p. 4 (Theorem): every manifold has smooth partitions of unity
+  subordinate to any open cover: `φ_α ≥ 0`, `supp φ_α ⊆ U_α`, the
+  supports locally finite, `Σ φ_α = 1`. The proof goes through the
+  Lindelöf property.
+- 1.8, p. 6: the tangent space at `x` as derivations at `x` of germs of
+  smooth functions.
+- 3.1–3.4, pp. 21–22: vector fields as smooth sections (3.1), as
+  derivations (3.3), and the Lie bracket (3.4).
+
+Immler and Zhan, *Smooth Manifolds* (Archive of Formal Proofs, October
+2018), theory sources read on the AFP site: `Chart` (a chart is a
+homeomorphism between open sets), `Differentiable_Manifold` (locale
+`c_manifold`: charts pairwise `k`-smooth compatible; `atlas`),
+`Tangent_Space` (`tangent_space p` is the derivations at `p` of the
+smooth functions, `is_derivation`), `Partition_Of_Unity`
+(`partitions_of_unityE`, the statement above with values in `[0, 1]`).
+
+Lee, *Introduction to Smooth Manifolds*, was not read (closed).
+
+**Route.**
+
+1. A chart is unbundled data `(Uc, φ, ψ, Vc)` with `IsChart`: `Uc` open
+   in `M`, `Vc` open in `Rⁿ` (`IsOpenVec`), `φ` and `ψ` inverse between
+   them, and the homeomorphism stated through open sets on both sides,
+   so that `fvec n` needs no `Open` instance.
+2. An atlas over an index type `I`: `IsSmoothAtlas`, charts covering
+   `M`, transitions `φⱼ ∘ ψᵢ` smooth (`IsSmoothMapOn`, open-subsets
+   row) on `Vcᵢ ∩ ψᵢ⁻¹(Ucⱼ)`, which is open by the chart axioms.
+   `M` carries `IsTopology`, `IsHausdorff` (`Topology/FilterLimit`)
+   and a countable base (`IsSecondCountable`, proposed, over
+   `Topology/Base.IsBase`).
+3. Smooth functions: `f ∘ ψᵢ` smooth on `Vcᵢ` for every `i`. Closure
+   under sums and products comes from the open-subsets row.
+4. The bump function, real analysis in `Analysis/`: `s(t) = e^{-1/t}`
+   for `t > 0`, `0` otherwise, is smooth. Its `k`-th derivative on
+   `t > 0` is `p_k(1/t) e^{-1/t}` for a polynomial `p_k`, and
+   `ExpPolyDecay.poly_exp_decay` gives the limit `0` at `0`. Then a
+   smooth `b` on `Rⁿ` equal to `1` near `c` and `0` off a ball, from
+   `s` and `dot`.
+5. Partitions of unity: Michor's route. Second countability gives a
+   countable cover by chart balls with compact closures, a compact
+   exhaustion, and a locally finite refinement; bumps on the refinement
+   divided by their (locally finite) sum.
+6. Tangent spaces: derivations at `p` (the AFP's shape); a chart gives
+   an equivalence with `Rⁿ` (`tangent_space_chart`), which needs step 4
+   (to localise a derivation) and Hadamard's lemma
+   (`f(x) = f(p) + Σ (xⱼ - pⱼ) gⱼ(x)` with smooth `gⱼ`, by section 5's
+   FTC and parametric integrals). Cotangent spaces are their duals
+   (section 11's dual spaces); vector fields are derivations of the
+   algebra of smooth functions.
+
+**Lemmas in build order.**
+
+```coq
+(* proposed: Differential/Manifold, with the open-subsets row in scope *)
+Class IsChart {M : Type} `{Open M} {n : nat} (Uc : M -> HProp) (phi : M -> fvec (R := R) n)
+  (psi : fvec (R := R) n -> M) (Vc : fvec (R := R) n -> HProp) := {
+  chart_open_dom : is_open Uc ;
+  chart_open_cod : IsOpenVec Vc ;
+  chart_maps_to : forall x, Uc x -> Vc (phi x) ;
+  chart_maps_from : forall y, Vc y -> Uc (psi y) ;
+  chart_left : forall x, Uc x -> psi (phi x) = x ;
+  chart_right : forall y, Vc y -> phi (psi y) = y ;
+  chart_open_image : forall O, is_open O -> IsOpenVec (Vc ⊓ preimage psi O) ;
+  chart_open_preimage : forall W, IsOpenVec W -> is_open (Uc ⊓ preimage phi W) }.
+Class IsSmoothAtlas {M : Type} `{Open M} {n : nat} {I : Type} (Uc : I -> M -> HProp)
+  (phi : I -> M -> fvec (R := R) n) (psi : I -> fvec (R := R) n -> M)
+  (Vc : I -> fvec (R := R) n -> HProp) := {
+  atlas_chart : forall i, IsChart (Uc i) (phi i) (psi i) (Vc i) ;
+  atlas_cover : forall x, merely {i : I & Uc i x} ;
+  atlas_smooth : forall i j, IsSmoothMapOn (Vc i ⊓ preimage (psi i) (Uc j)) (fun y => phi j (psi i y)) }.
+Class IsSecondCountable (M : Type) `{Open M}
+  := second_countable : merely {B : nat -> M -> HProp & IsBase B * (forall k, is_open (B k))}%type.
+
+(* in a section over `{Funext} {M} `{IsTopology M} `{!IsHausdorff M} `{!IsSecondCountable M}
+   and an atlas Uc phi psi Vc with `{!IsSmoothAtlas Uc phi psi Vc} *)
+Definition IsSmoothFunction (f : M -> R) : Type := forall i, IsSmoothOn (Vc i) (fun y => f (psi i y)).
+Definition smooth_function : Type := {f : M -> R & IsSmoothFunction f}.
+Definition IsDerivationAt (p : M) (X : smooth_function -> R) : Type
+  := prod (forall (f g : smooth_function) (a b : R) (hfg : IsSmoothFunction (fun x => a * f.1 x + b * g.1 x)),
+             X ((fun x => a * f.1 x + b * g.1 x); hfg) = a * X f + b * X g)
+          (forall (f g : smooth_function) (hfg : IsSmoothFunction (fun x => f.1 x * g.1 x)),
+             X ((fun x => f.1 x * g.1 x); hfg) = f.1 p * X g + g.1 p * X f).
+Definition tangent_space (p : M) : Type := {X : smooth_function -> R & IsDerivationAt p X}.
+Definition chart_derivation (i : I) (p : M) (u : Uc i p) (j : Fin n)
+  (D : smooth_function -> R)
+  (hD : forall f : smooth_function, rpartial (fun y => f.1 (psi i y)) (phi i p) j (D f))
+  : tangent_space p.
+(* adding `{ExcludedMiddle} *)
+Theorem tangent_space_chart (i : I) (p : M) (u : Uc i p)
+  : merely {e : tangent_space p -> fvec (R := R) n & IsEquiv e}.
+Theorem smooth_partition_of_unity `{HasTrChoice 0 nat} {J : Type} (W : J -> M -> HProp)
+  (oW : forall j, is_open (W j)) (cW : forall x, merely {j : J & W j x})
+  : merely {rho : J -> M -> R &
+      (forall j, IsSmoothFunction (rho j))
+      * (forall j x, ((0 : R) ≤ rho j x)%hierarchy)
+      * (forall j, merely {K : M -> HProp & closed K * subset K (W j)
+                                           * forall x, (K x -> Empty) -> rho j x = (0 : R)})
+      * (forall x, merely {O : M -> HProp & {l : list J & is_open O * O x
+           * (forall j y, O y -> (InList j l -> Empty) -> rho j y = (0 : R))
+           * (forall y, O y -> fold_right (fun j acc => (rho j y + acc)%hierarchy) (0 : R) l = (1 : R))}})}%type.
+
+(* proposed: Analysis/SmoothBump; in a section over `{Funext} *)
+Definition smooth_step (t : R) : R
+  := match Rle_lt_dec t 0 with inl _ => 0 | inr _ => exp (- / t) end.
+Theorem smooth_step_smooth `{ExcludedMiddle}
+  : IsSmoothOn (n := 1) (fun _ => Build_HProp Unit) (fun x => smooth_step (x fin_last)).
+Theorem smooth_bump `{ExcludedMiddle} {n : nat} (c : fvec (R := R) n) (r : R) (pr : 0 < r)
+  : {b : fvec (R := R) n -> R & prod (IsSmoothOn (fun _ => Build_HProp Unit) b)
+      (prod (forall x, prod (0 ≤ b x) (b x ≤ 1))
+        (prod (forall k, dot k k ≤ r * r / 4 -> b (c + k) = 1)
+              (forall k, r * r ≤ dot k k -> b (c + k) = 0)))}.
+```
+
+**Already in Quince.**
+
+- `Topology/Space`: `Open`, `IsTopology`, `IsContinuous`;
+  `Topology/FilterLimit.IsHausdorff`, `continuous_at`;
+  `Topology/Base.IsBase`; `Topology/Compact.IsCompact`, `covers`,
+  `closed`; `Hierarchy/Subsets.preimage`, `subset`, the meet `⊓`.
+- `Analysis/Exp`, `ExpDerivative.derivable_pt_lim_exp`,
+  `Reciprocal.derivable_pt_lim_inv`, `ExpPolyDecay.poly_exp_decay` and
+  `exp_ge_pow` for step 4.
+- `LinearAlgebra/VectorSpace.span`, `lin_indep`; section 11's dual
+  spaces (absent; its hint) for cotangent spaces.
+
+**Obstacles.**
+
+- Blocked by the open-subsets row. `IsSmoothAtlas` uses `IsSmoothMapOn`
+  on sets that are open only by the chart axioms, so prove that first.
+- The smooth structure is data (an atlas), not a property, so it is an
+  explicit parameter. Two atlases give the same manifold when their
+  union is an atlas; a maximal atlas is not needed for the theorems of
+  this section.
+- `Logic.not` expects a `Prop`; with `HProp` predicates write `P -> Empty`.
+  `*` and `+` between types and between reals share `type_scope` and
+  `hierarchy_scope`; the scratch file needed `%hierarchy` and `(0 : R)`
+  inside a `%type` product.
+- Partitions of unity need countable choice (choosing chart balls and a
+  locally finite refinement) and `ExcludedMiddle`; `HasTrChoice 0 nat`
+  is the hypothesis as elsewhere. Michor's manifolds are separable
+  metrizable; Hausdorff with a countable base is the equivalent
+  hypothesis used here, and it is a theorem (Urysohn's metrization) that
+  they agree, which Quince does not have.
+- Scope: the row has no forms on manifolds, no orientation and no
+  manifolds with boundary, yet the next row needs all three. They
+  belong in this row or in a new row before the next one; the lead
+  should decide. The Lie bracket of vector fields, needed by the
+  Frobenius row, is not named in any row either.
+- `tangent_space_chart` needs Hadamard's lemma, which is not in any row;
+  it is one lemma over section 5's parametric integrals.
+
+**Split.** (a) steps 1–3, charts, atlases, smooth functions and maps;
+(b) step 4, the smooth bump, in `Analysis/`; (c) step 5, partitions of
+unity, after (a) and (b); (d) step 6, tangent and cotangent spaces and
+vector fields. Four batches.
+
+**Checked against.** Michor, *Topics in Differential Geometry*,
+author's PDF, pp. 1, 3–4, 6, 21–22 (text); the AFP entry's theory
+sources `Chart`, `Differentiable_Manifold`, `Tangent_Space`,
+`Partition_Of_Unity` (read on the AFP site); Lee not read; the
+statements typechecked at `05b6a89`.
+
+## Stokes's theorem on compact oriented manifolds with boundary
+
+**Statements.**
+
+- Sjamaar, revised 2017 edition, Theorem 9.9, p. 119 (text and rendered
+  page): for an `(n-1)`-form `α` with compact support on an oriented
+  `n`-manifold with boundary `M`, with the induced orientation on `∂M`,
+  `∫_M dα = ∫_{∂M} α`. Sjamaar's manifolds lie in some `R^N`
+  (Definition 9.1, p. 113), and the integral is defined through a
+  partition of unity and parametrizations (formula 9.1, p. 119). Step 1
+  of the proof: on the half-space `Hⁿ = {t_n ≥ 0}`,
+  `∫_{Hⁿ} dα = (-1)ⁿ ∫ g_n(t₁, …, t_{n-1}, 0) dt` for
+  `α = Σ gᵢ dt₁ ⋯ d̂tᵢ ⋯ dt_n`.
+- Sjamaar, section 9.3, pp. 120–121: Gauss's divergence theorem as the case
+  `α = ∗(F · dx)`, with `dα = div(F) dx₁ ⋯ dx_n`.
+- Michor, *Topics in Differential Geometry*, 10.11, p. 129 (text and
+  rendered page): for an oriented `m`-manifold with boundary and an
+  `(m-1)`-form with compact support, `∫_M dω = ∫_{∂M} i*ω`; the proof
+  splits `ω` by a partition of unity subordinate to an oriented atlas.
+  Lemma 10.10, p. 129: the boundary of an oriented manifold with
+  boundary carries an induced orientation.
+
+Lee, chapter 16, was not read (closed).
+
+**Route.** Sjamaar's three steps.
+
+1. The half-space: for a compactly supported `C¹` `n`-form on
+   `R^{n+1}`, integrate each term `(-1)ⁱ ∂ᵢgᵢ` in its own coordinate
+   first (section 13's permutation and iterated-integral lemmas, as in
+   the chains row). For `i` other than the last, FTC over a box outside
+   the support gives `0`; for the last, it gives `-gₙ` at `t_last = 0`.
+   With indices from `0` on `R^{n+1}` this is
+   `-(fin_sign fin_last) ∫ gₙ(t, 0)`. The interior case (`stokes_compact_support`)
+   is the same computation with every term `0`.
+2. One chart: a form supported in one oriented chart pulls back to a
+   compactly supported form on `Vc` or on `Vc ∩ H`; the forms row's
+   `pullback_ext_deriv` and step 1.
+3. Partitions of unity: `Σ_α φ_α ω = ω` and `Σ_α d(φ_α ω) = dω`, finite
+   on the compact support; the integral is independent of the chart
+   choices by the change of variables row with positive Jacobian
+   determinants.
+
+**Lemmas in build order.**
+
+```coq
+(* in a section over `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat},
+   with the chains row's fin_skip, vec_insert, fin_sign in scope; proposed *)
+Definition halfspace (n : nat) : fvec (R := R) n.+1 -> HProp
+  := fun x => Build_HProp (0 ≤ x fin_last).
+Definition HasCompactSupport {n k : nat} (w : form n k) : Type
+  := merely {a : fvec (R := R) n & {b : fvec (R := R) n
+       & forall x, (vec_box a b x -> Empty) -> w x = fun _ => 0}}.
+Theorem stokes_halfspace {n : nat} (w : form n.+1 n) (P : list (Fin n.+1) -> form n.+1 n)
+  (hP : IsFormPartialsOn (fun _ => Build_HProp Unit) 1 w P) (hs : HasCompactSupport w)
+  : integral (lebesgue_vec n.+1)
+      (fun x => rind (halfspace n) x * ext_deriv (fun j => P (j :: nil)) x (fun i => fbasis n.+1 i))
+    = - (fin_sign (fin_last (n := n)) * integral (lebesgue_vec n)
+            (fun t => w (vec_insert n fin_last 0 t) (fun q => fbasis n.+1 (fin_skip n fin_last q)))).
+Theorem stokes_compact_support {n : nat} (w : form n.+1 n) (P : list (Fin n.+1) -> form n.+1 n)
+  (hP : IsFormPartialsOn (fun _ => Build_HProp Unit) 1 w P) (hs : HasCompactSupport w)
+  : integral (lebesgue_vec n.+1)
+      (fun x => ext_deriv (fun j => P (j :: nil)) x (fun i => fbasis n.+1 i)) = 0.
+
+(* proposed: an oriented atlas, the transition Jacobians passed as data *)
+Class IsOrientedAtlas `{Funext} {n : nat} {I : Type} (Vc : I -> fvec (R := R) n -> HProp)
+  (T : I -> I -> fvec (R := R) n -> matrix (R := R) n n) (dom : I -> I -> fvec (R := R) n -> HProp)
+  := oriented_transition : forall i j y, dom i j y -> 0 < det (T i j y).
+```
+
+The manifold statement is not given in Rocq: it needs forms on a
+manifold, manifolds with boundary and the integral over them, which no
+row defines (see Obstacles). A shape that fits the rows above: a form on
+`M` as a family `w : I -> form n k` of chart representatives with
+`w i = pullback (φⱼ ∘ ψᵢ) (Tᵢⱼ) (w j)` on overlaps; a boundary chart as
+an `IsChart` whose `Vc` is open in `halfspace`; and
+`∫_M w := Σᵢ ∫_{Vcᵢ} ψᵢ*(ρᵢ w)` for a partition of unity `ρ`.
+
+**Already in Quince.**
+
+- `Analysis/FTC.FTC_Riemann`; `Measure/Integrable.integral`;
+  `Measure/IndicatorReal.rind`; `Topology/CompactBox.vec_box`;
+  `LinearAlgebra/Determinant.det`.
+- From the rows above, once landed: `pullback_ext_deriv`,
+  `lintegral_diffeo`, `smooth_partition_of_unity`, the chains row's
+  `stokes_unit_cube` (whose proof step 1 repeats on a half-space).
+
+**Obstacles.**
+
+- Scope, the main obstacle: forms on manifolds, orientations, manifolds
+  with boundary and the integral of a top form over a manifold are in
+  no row. The smooth manifolds row lists charts, maps, tangent spaces,
+  vector fields and partitions of unity only. Either that row grows or
+  a row "Forms and integration on manifolds" goes between it and this
+  one; the lead should raise it with the owner.
+- Sjamaar's theorem is for compactly supported forms on any oriented
+  manifold with boundary; the row's "compact" manifolds are the case
+  where every form has compact support.
+- The divergence theorem needs the Hodge star or a unit normal (Sjamaar
+  section 2.4, "The Hodge star operator", and section 8.3, "Volume
+  forms"), also in no row; on a box it is the chains row's corollary.
+- Choice and `ExcludedMiddle` as in the partitions of unity.
+
+**Split.** (a) step 1, half-space and interior, one batch, after the
+chains row; (b) the missing manifold infrastructure, as scoped by the
+lead; (c) steps 2–3, after (b) and the change of variables row.
+
+**Checked against.** Sjamaar, revised 2017 edition, pp. 113, 119, 120–121
+(text; p. 119 rendered); Michor, author's PDF, p. 129 (text and rendered
+page); Lee not read; the statements typechecked at `05b6a89`.
+
+## The Frobenius theorem
+
+**Statements.** Michor, *Topics in Differential Geometry*, read in the
+author's PDF (text, and the rendered p. 32):
+
+- 3.18, p. 32: a vector subbundle `E ⊆ TM` of fibre dimension `k`
+  (a smooth distribution of constant rank, spanned near each point by a
+  local frame) is integrable or involutive when `[X, Y] ∈ Γ(E)` for all
+  `X, Y ∈ Γ(E)`. Local version of Frobenius's theorem: for integrable
+  `E` and every `x`, a chart `(U, u)` centred at `x` with
+  `u(U) = V × W ⊆ Rᵏ × R^{m-k}` and
+  `T(u⁻¹(V × {y})) = E|u⁻¹(V × {y})` for each `y ∈ W`.
+- The proof (pp. 32–33) normalises the frame so that
+  `Yᵢ = ∂/∂uⁱ + Σ_{p > k} hᵢᵖ ∂/∂uᵖ`, shows the `Yᵢ` commute, and applies
+  3.17, p. 31: commuting vector fields linearly independent at `x` are
+  the first coordinate fields of a chart, built from their flows by the
+  inverse function theorem. 3.16, p. 28: vector fields with vanishing
+  bracket have commuting flows.
+- 3.20, p. 33: the global version, the leaves of a foliation.
+
+Lee, chapter 19, was not read (closed).
+
+**Route.** The local version on an open set of `Rⁿ`, `n = m + k`, the
+frame `X : Fin k -> fvec n -> fvec n`.
+
+1. The Lie bracket of fields with Jacobians `DX`, `DY`:
+   `[X, Y] = DY · X - DX · Y`.
+2. Vanishing bracket gives commuting flows: differentiate
+   `t ↦ (Fl^X_{-t})_* Y` and use the variational equation from section
+   23's flows row.
+3. Michor 3.17: for commuting `Xᵢ` independent at `p`, extend by
+   constant fields to a basis and map
+   `(t, y) ↦ Fl^{X₁}_{t₁} ∘ ⋯ ∘ Fl^{X_k}_{t_k}(p + y)`; its derivative at
+   `0` is invertible, so section 23's inverse function theorem makes it
+   a local diffeomorphism, and its inverse is the chart.
+4. Normalise an involutive frame as Michor does: invert a `k × k` block
+   of the frame's coefficient matrix near `p` (the block is invertible
+   at `p` by independence and stays so by continuity). The new frame's
+   brackets lie in the span and have no `∂/∂uⁱ` components for `i ≤ k`,
+   so they vanish. Step 3 finishes.
+
+**Lemmas in build order.**
+
+```coq
+(* proposed: Differential/Frobenius, with the open-subsets row and the
+   change of variables row's IsC1DiffeoOn in scope *)
+Definition lie_bracket {n : nat} (DX DY : fvec (R := R) n -> matrix (R := R) n n)
+  (X Y : fvec (R := R) n -> fvec (R := R) n) : fvec (R := R) n -> fvec (R := R) n
+  := fun x => matrix_apply (DY x) (X x) - matrix_apply (DX x) (Y x).
+(* section 23's solves_ivp, as proposed in its Picard–Lindelöf hint, with n explicit *)
+Definition solves_ivp {n : nat} (f : R -> fvec (R := R) n -> fvec (R := R) n) (t0 T : R)
+  (x0 : fvec (R := R) n) (x : R -> fvec (R := R) n) : Type
+  := prod (x t0 = x0)
+       (forall (t : R) (i : Fin n), t0 ≤ t -> t ≤ t0 + T
+          -> derivable_pt_lim (fun s => x s i) t (f t (x t) i)).
+Definition IsInvolutiveOn {n k : nat} (U : fvec (R := R) n -> HProp)
+  (X : Fin k -> fvec (R := R) n -> fvec (R := R) n) (DX : Fin k -> fvec (R := R) n -> matrix (R := R) n n)
+  : Type
+  := forall i j, merely {c : Fin k -> fvec (R := R) n -> R
+       & prod (forall l, IsSmoothOn U (c l))
+              (forall x, U x -> lie_bracket (DX i) (DX j) (X i) (X j) x
+                                 = sum_fin k (fun l => scalar (c l x) (X l x)))}.
+
+(* in a section over `{ExcludedMiddle} `{Funext} *)
+Theorem flows_commute {n : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  (X Y : fvec (R := R) n -> fvec (R := R) n) (DX DY : fvec (R := R) n -> matrix (R := R) n n)
+  (hX : IsSmoothMapOn U X) (hY : IsSmoothMapOn U Y)
+  (hDX : forall x, U x -> HasDerivativeAt X x (matrix_apply (DX x)))
+  (hDY : forall x, U x -> HasDerivativeAt Y x (matrix_apply (DY x)))
+  (hb : forall x, U x -> lie_bracket DX DY X Y x = 0)
+  (eps : R) (pe : 0 < eps) (FX FY : R -> fvec (R := R) n -> fvec (R := R) n)
+  (fX : forall y, U y -> solves_ivp (fun _ w => X w) 0 eps y (fun t => FX t y))
+  (fY : forall y, U y -> solves_ivp (fun _ w => Y w) 0 eps y (fun t => FY t y))
+  (x : fvec n) (u : U x)
+  : merely {d : R & prod (0 < d) (forall s t, 0 ≤ s -> s < d -> 0 ≤ t -> t < d
+                                   -> FX s (FY t x) = FY t (FX s x))}.
+Theorem flat_chart_commuting {m k : nat} (U : fvec (R := R) (m + k)%nat -> HProp) (oU : IsOpenVec U)
+  (X : Fin k -> fvec (R := R) (m + k)%nat -> fvec (R := R) (m + k)%nat)
+  (DX : Fin k -> fvec (R := R) (m + k)%nat -> matrix (R := R) (m + k)%nat (m + k)%nat)
+  (hX : forall i, IsSmoothMapOn U (X i))
+  (hDX : forall i x, U x -> HasDerivativeAt (X i) x (matrix_apply (DX i x)))
+  (hb : forall i j x, U x -> lie_bracket (DX i) (DX j) (X i) (X j) x = 0)
+  (p : fvec (R := R) (m + k)%nat) (up : U p) (hi : lin_indep (fun i => X i p))
+  : merely {W : fvec (R := R) (m + k)%nat -> HProp & {V : fvec (R := R) (m + k)%nat -> HProp
+      & {u : fvec (R := R) (m + k)%nat -> fvec (R := R) (m + k)%nat
+      & {v : fvec (R := R) (m + k)%nat -> fvec (R := R) (m + k)%nat
+      & {Du : fvec (R := R) (m + k)%nat -> matrix (R := R) (m + k)%nat (m + k)%nat
+      & {Dv : fvec (R := R) (m + k)%nat -> matrix (R := R) (m + k)%nat (m + k)%nat
+      & prod (prod (W p) (subset W U))
+          (prod (IsC1DiffeoOn W V u v Du Dv)
+            (forall x i, W x -> matrix_apply (Du x) (X i x)
+                                 = fbasis (m + k)%nat (equiv_fin_add m k (inr i))))}}}}}}.
+Theorem frobenius_local {m k : nat} (U : fvec (R := R) (m + k)%nat -> HProp) (oU : IsOpenVec U)
+  (X : Fin k -> fvec (R := R) (m + k)%nat -> fvec (R := R) (m + k)%nat)
+  (DX : Fin k -> fvec (R := R) (m + k)%nat -> matrix (R := R) (m + k)%nat (m + k)%nat)
+  (hX : forall i, IsSmoothMapOn U (X i))
+  (hDX : forall i x, U x -> HasDerivativeAt (X i) x (matrix_apply (DX i x)))
+  (hinv : IsInvolutiveOn U X DX)
+  (p : fvec (R := R) (m + k)%nat) (up : U p) (hi : lin_indep (fun i => X i p))
+  : merely {W : fvec (R := R) (m + k)%nat -> HProp & {V : fvec (R := R) (m + k)%nat -> HProp
+      & {u : fvec (R := R) (m + k)%nat -> fvec (R := R) (m + k)%nat
+      & {v : fvec (R := R) (m + k)%nat -> fvec (R := R) (m + k)%nat
+      & {Du : fvec (R := R) (m + k)%nat -> matrix (R := R) (m + k)%nat (m + k)%nat
+      & {Dv : fvec (R := R) (m + k)%nat -> matrix (R := R) (m + k)%nat (m + k)%nat
+      & prod (prod (W p) (subset W U))
+          (prod (IsC1DiffeoOn W V u v Du Dv)
+            (forall x i (j : Fin m), W x
+               -> matrix_apply (Du x) (X i x) (equiv_fin_add m k (inl j)) = 0))}}}}}}.
+```
+
+`equiv_fin_add m k` puts `Fin k` first, so `inr i` names the `i`-th of
+the first `k` coordinates (the leaf directions) and `inl j` one of the
+last `m` (the transverse ones).
+
+**Already in Quince.**
+
+- `LinearAlgebra/VectorSpace.lin_indep`, `span`;
+  `Algebra/MatrixRing.matrix_apply`; `Algebra/FreeModule.fbasis`.
+- `Analysis/FrechetDerivative.HasDerivativeAt`,
+  `VecChainRule.deriv_compose`.
+- Nothing on flows or the inverse function theorem in the tree. Section
+  23's hint proposes `solves_ivp`, `differentiable_dependence`,
+  `flow_add` (Picard–Lindelöf node) and `inverse_function_rn` (mean value
+  inequality node); this node reuses `solves_ivp` as given there and
+  takes the flows as solution families, as `flow_add` does.
+
+**Obstacles.**
+
+- Blocked by section 23's flows row (with differentiable dependence on
+  the initial point) and its inverse function row; the row names only
+  the flows row, and the map row adds the inverse function row
+  (Michor's 3.17 uses it). Also by the open-subsets row.
+- `solves_ivp` is forward in time, so `flows_commute` is stated for
+  `0 ≤ s, t`; negative times are the flows of `-X` and `-Y`, which step 3
+  needs, and section 23's `flow_add` relates the two.
+- The flows row promises differentiable dependence; for a `C¹` chart
+  that is enough, while a smooth chart needs smooth dependence. State
+  the theorem at `C¹`, as above, unless the flows row gives more.
+- `IsInvolutiveOn` asks for smooth coefficients `c`; Michor's
+  definition asks only that brackets stay in `Γ(E)`. Over a frame the
+  two agree (coefficients of a smooth field in a smooth frame are smooth
+  by Cramer's rule), but that is a lemma to prove.
+- Scope: the row is the local theorem; the global version (Michor 3.20)
+  needs the smooth manifolds row, and the Lie bracket is named in no row.
+- `lin_indep` needs `IsLeftModule R (fvec n)` from instance search; the
+  scratch file found it with `Algebra/FreeModule` imported.
+
+**Split.** (a) step 1 and step 2, brackets and commuting flows, after
+section 23's flows row; (b) step 3; (c) step 4. Three batches.
+
+**Checked against.** Michor, author's PDF, pp. 28, 31–33 (text; p. 32
+rendered); Lee not read; the statements typechecked at `05b6a89`.
+
+## De Rham cohomology
+
+**Statements.**
+
+- Michor, *Topics in Differential Geometry*, section 11, read in the
+  author's PDF (text): 11.1, p. 131, `Hᵏ(M)` is closed `k`-forms modulo
+  exact ones; 11.4, p. 132 (Lemma), `C^∞`-homotopic maps induce the same
+  map in cohomology, the proof through the homotopy operator; 11.11,
+  pp. 137–138, the axioms that determine de Rham cohomology (functor,
+  point, homotopy, disjoint unions, Mayer–Vietoris), which Michor says
+  other cohomology theories with real coefficients satisfy, so that
+  they agree on manifolds, pointing to sheaf theory for the abstract de
+  Rham theorem; 11.12, p. 138, a contractible manifold has `H⁰ = R` and
+  `Hᵏ = 0` for `k > 0`.
+- Sjamaar, revised 2017 edition, Theorem 10.8, p. 129 (homotopy formula,
+  text) and Corollary 10.9, p. 129: homotopic maps pull closed forms
+  back to cohomologous ones.
+
+Bott and Tu was not read (closed). The de Rham theorem, de Rham
+cohomology isomorphic to singular cohomology with real coefficients, is
+stated here from memory; no open text read for this hint proves it.
+
+**Route.** On open subsets of `Rⁿ` first, with the forms row's
+representation; on manifolds once the missing manifold infrastructure
+exists.
+
+1. Closed and exact forms on `U`, stated through every family of first
+   partials (`IsClosedOn`, `IsExactOn`), so no family is chosen and both
+   are propositions; `IsExactOn` at degree `0` means zero on `U`, as in
+   Sjamaar (forms of degree `-1` are `0`).
+2. `Hᵏ(U)` as the set quotient of closed smooth forms by "the difference
+   is exact" (`Colimits.Quotient`). Forms equal on `U` are cohomologous
+   at once. Its vector space structure comes later through
+   `Algebra/QuotientModule`, once forms on `U` carry a module structure.
+3. Exact forms are closed: the forms row's `d ∘ d = 0`.
+4. Pullback induces a map on `Hᵏ`: `pullback_ext_deriv` (closed to
+   closed, exact to exact) and the open-subsets row's composition (smooth
+   to smooth).
+5. Homotopy invariance: for `h : U × R → V` smooth with `h(·, 0) = φ₀`
+   and `h(·, 1) = φ₁`, `φ₁*w - φ₀*w` is exact for closed `w`. The proof
+   is the Poincaré row's homotopy formula with the cylinder operator
+   `κ` of Sjamaar's 10.7 in place of the radial `K`: `κ` integrates the
+   last coordinate over `[0, 1]` after inserting `∂/∂t` into the first
+   slot.
+6. Star-shaped `U`: `Hᵏ(U) = 0` for `k ≥ 1`, from the Poincaré row.
+7. Far target, the de Rham theorem: needs singular (smooth singular)
+   cohomology, Mayer–Vietoris for both theories and good covers. None of
+   it is in any row.
+
+**Lemmas in build order.**
+
+```coq
+(* proposed: Differential/DeRham, with the forms row's definitions in scope *)
+Definition form_sub {n k : nat} (a b : form n k) : form n k := fun x v => a x v - b x v.
+Definition IsSmoothFormOn {n k : nat} (U : fvec (R := R) n -> HProp) (w : form n k) : Type
+  := prod (IsFormOn U w) (merely {P : list (Fin n) -> form n k & forall K, IsFormPartialsOn U K w P}).
+Definition IsClosedOn {n k : nat} (U : fvec (R := R) n -> HProp) (w : form n k) : Type
+  := forall P : list (Fin n) -> form n k, IsFormPartialsOn U 1 w P
+     -> forall x, U x -> ext_deriv (fun j => P (j :: nil)) x = fun _ => 0.
+Definition IsExactOn {n k : nat} (U : fvec (R := R) n -> HProp) : form n k -> Type
+  := match k return form n k -> Type with
+     | O => fun w => forall x, U x -> w x = fun _ => 0
+     | S k' => fun w => merely {eta : form n k' & prod (IsSmoothFormOn U eta)
+         (forall P : list (Fin n) -> form n k', IsFormPartialsOn U 1 eta P
+            -> forall x, U x -> ext_deriv (fun j => P (j :: nil)) x = w x)}
+     end.
+Definition closed_form {n : nat} (U : fvec (R := R) n -> HProp) (k : nat) : Type
+  := {w : form n k & prod (IsSmoothFormOn U w) (IsClosedOn U w)}.
+Definition cohomologous {n : nat} (U : fvec (R := R) n -> HProp) (k : nat)
+  (a b : closed_form U k) : Type
+  := IsExactOn U (form_sub a.1 b.1).
+Definition derham {n : nat} (U : fvec (R := R) n -> HProp) (k : nat) : Type
+  := Quotient (cohomologous U k).
+
+(* in a section over `{Funext} `{ExcludedMiddle} *)
+Lemma exact_closed {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  (w : form n k) (hw : IsSmoothFormOn U w) (he : IsExactOn U w) : IsClosedOn U w.
+Lemma pullback_smooth {n m k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V)
+  (phi : fvec (R := R) n -> fvec (R := R) m) (hphi : forall x, U x -> V (phi x))
+  (Pphi : Fin m -> list (Fin n) -> fvec (R := R) n -> R)
+  (hPphi : forall i K, prod (IsIteratedPartialsOn U K (fun y => phi y i) (Pphi i))
+                            (PartialsContinuousOn U K (Pphi i)))
+  (w : form m k) (hw : IsSmoothFormOn V w)
+  : IsSmoothFormOn U (pullback phi (fun x i j => Pphi i (j :: nil) x) w).
+Definition derham_pullback {n m k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V)
+  (phi : fvec (R := R) n -> fvec (R := R) m) (hphi : forall x, U x -> V (phi x))
+  (Pphi : Fin m -> list (Fin n) -> fvec (R := R) n -> R)
+  (hPphi : forall i K, prod (IsIteratedPartialsOn U K (fun y => phi y i) (Pphi i))
+                            (PartialsContinuousOn U K (Pphi i)))
+  : derham V k -> derham U k.
+Theorem homotopy_pullback_exact {n m k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  (V : fvec (R := R) m -> HProp) (oV : IsOpenVec V)
+  (h : fvec (R := R) n.+1 -> fvec (R := R) m)
+  (hV : forall z, U (fun i => z (inl i)) -> V (h z))
+  (Ph : Fin m -> list (Fin n.+1) -> fvec (R := R) n.+1 -> R)
+  (hPh : forall i K,
+     prod (IsIteratedPartialsOn (fun z : fvec (R := R) n.+1 => U (fun q => z (inl q))) K
+             (fun z => h z i) (Ph i))
+          (PartialsContinuousOn (fun z : fvec (R := R) n.+1 => U (fun q => z (inl q))) K (Ph i)))
+  (w : form m k) (hw : IsSmoothFormOn V w) (cw : IsClosedOn V w)
+  : let phi := fun (e : R) (x : fvec (R := R) n) => h (fin_insert n fin_last e x) in
+    let J := fun (e : R) (x : fvec (R := R) n) i j => Ph i (inl j :: nil) (fin_insert n fin_last e x) in
+    IsExactOn U (form_sub (pullback (phi 1) (J 1) w) (pullback (phi 0) (J 0) w)).
+Theorem derham_star_shaped {n k : nat} (U : fvec (R := R) n -> HProp) (oU : IsOpenVec U)
+  (x0 : fvec (R := R) n) (sU : IsStarShaped U x0) (a b : closed_form U k.+1)
+  : cohomologous U k.+1 a b.
+```
+
+**Already in Quince.**
+
+- HoTT's `Colimits.Quotient` (as `Algebra/QuotientModule` and
+  `QuotientGroup` use it); `Algebra/QuotientModule.qm_carrier`,
+  `qm_rec`, `Algebra/Submodule.IsSubmodule` for step 2's later module
+  structure.
+- From the rows above, once landed: `ext_deriv_ext_deriv`,
+  `pullback_ext_deriv`, `pullback_compose`, `issmoothon_compose`,
+  `homotopy_formula`, `poincare_lemma`.
+
+**Obstacles.**
+
+- Blocked by the Poincaré row (the homotopy operator and its partials)
+  and, through it, the forms row. On manifolds, also by the smooth
+  manifolds row and the missing forms on manifolds (see the Stokes on
+  manifolds hint). The map row adds the manifolds prerequisite.
+- Smoothness of `κw`: the Poincaré row works at `C¹`; here `κ` must
+  keep forms smooth, so `param_derivative` is needed at every order
+  (induction on the word, through (b′)'s families).
+- The homotopy `h` is taken smooth on `U × R`, not on `U × [0, 1]`:
+  Michor 11.4 does the same (`h ∈ C^∞(R × M, N)`) and remarks that
+  continuous homotopy suffices, by smoothing; that refinement is not in
+  the row.
+- The de Rham theorem needs singular cohomology, in no row of the map;
+  it stays a far target until one exists.
+- `Quotient` needs the relation only, so step 2 needs no `Univalence`;
+  equality in `derham` does (`path_quotient` uses `Univalence`).
+
+**Split.** (a) steps 1–4, definitions, the induced maps; (b) step 5,
+homotopy invariance; (c) step 6. Three batches on open subsets of `Rⁿ`;
+the manifold version after the manifold infrastructure; the de Rham
+theorem far.
+
+**Checked against.** Michor, author's PDF, pp. 131–132, 137–138 (text);
+Sjamaar, revised 2017 edition, p. 129 (text); Bott and Tu not read; the
+de Rham theorem from memory; the statements typechecked at `05b6a89`.
