@@ -39,7 +39,7 @@ Section Specialization.
   (** * 1. The specialisation preorder *)
 
   Definition specializes (x y : X) : Type :=
-    forall P : hsubtype X, is_scott_open P -> P x -> P y.
+    forall P : X -> HProp, is_scott_open P -> P x -> P y.
 
   Global Instance ishprop_specializes (x y : X) : IsHProp (specializes x y).
   Proof.
@@ -61,7 +61,7 @@ Section Specialization.
   (** * 2. The "does not specialise" relation *)
 
   Definition not_specializes (x y : X) : HProp :=
-    merely { P : hsubtype X & (is_scott_open P * P x) * (~ P y) }.
+    merely { P : X -> HProp & (is_scott_open P * P x) * (~ P y) }.
 
   Lemma irrefl_not_specializes (x : X) : ~ not_specializes x x.
   Proof.

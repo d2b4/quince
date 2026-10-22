@@ -6,6 +6,8 @@
     Translated from UniMath.OrderTheory.DCPOs.Elements.Maximal
     (Niels van der Weide), sections 2 to 4, into the Coq-HoTT
     foundation.  Split from MaximalElements.v for the file-size budget.
+    Two predicates are disjoint when their meet in Hierarchy/Subsets
+    lies in the empty subset.
 
     Contents:
     1. Disjoint predicates [are_disjoint]
@@ -15,13 +17,14 @@
 
     Layer: OrderTheory.
     Dependencies: Preorders, DirectedSets, DCPOs, WayBelow,
-    ScottTopology, ContinuousDCPO, DCPOBasis, HoTT Basics, Types,
-    Truncations.
+    ScottTopology, ContinuousDCPO, DCPOBasis; Hierarchy Operations,
+    Subsets; HoTT Basics, Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
+From Quince.Hierarchy Require Import Operations Subsets.
 From Quince.OrderTheory Require Import
   Preorders DirectedSets DCPOs WayBelow ScottTopology ContinuousDCPO DCPOBasis.
 
@@ -29,16 +32,16 @@ Local Open Scope dcpo_scope.
 
 (** * 1. Disjoint predicates *)
 
-Definition are_disjoint {X : Type} (P Q : hsubtype X) : Type :=
-  forall z : X, ~ (P z * Q z).
+Definition are_disjoint {X : Type} (P Q : X -> HProp) : Type :=
+  subset (meet P Q) bot.
 
-Global Instance ishprop_are_disjoint `{Funext} {X : Type} (P Q : hsubtype X)
+Global Instance ishprop_are_disjoint `{Funext} {X : Type} (P Q : X -> HProp)
   : IsHProp (are_disjoint P Q).
 Proof.
   unfold are_disjoint. exact _.
 Qed.
 
-Definition symm_are_disjoint {X : Type} {P Q : hsubtype X} (H : are_disjoint P Q)
+Definition symm_are_disjoint {X : Type} {P Q : X -> HProp} (H : are_disjoint P Q)
   : are_disjoint Q P := fun z pq => H z (snd pq, fst pq).
 
 (** * 2. Hausdorff separated elements *)

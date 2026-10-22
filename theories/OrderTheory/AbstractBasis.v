@@ -86,7 +86,7 @@ Section Ideals.
   Context {B : Type} (R : Relation B) `{!IsAbstractBasis R}.
 
   (** An ideal is an inhabited, directed lower set. *)
-  Record IsBasisIdeal (P : hsubtype B) : Type := {
+  Record IsBasisIdeal (P : B -> HProp) : Type := {
     ideal_inhabited : merely { b : B & P b } ;
     ideal_directed : forall a1 a2 : B, P a1 -> P a2 ->
       merely { b : B & (P b * R a1 b) * R a2 b } ;
@@ -96,24 +96,24 @@ Section Ideals.
   Arguments ideal_directed {P} _ {a1 a2} _ _.
   Arguments ideal_lower {P} _ {a b} _ _.
 
-  Definition issig_isbasisideal (P : hsubtype B)
+  Definition issig_isbasisideal (P : B -> HProp)
     : { _ : merely { b : B & P b } &
         { _ : forall a1 a2 : B, P a1 -> P a2 ->
                 merely { b : B & (P b * R a1 b) * R a2 b } &
           forall a b : B, P b -> R a b -> P a } } <~> IsBasisIdeal P
     := ltac:(issig).
 
-  Global Instance ishprop_isbasisideal `{Funext} (P : hsubtype B) : IsHProp (IsBasisIdeal P).
+  Global Instance ishprop_isbasisideal `{Funext} (P : B -> HProp) : IsHProp (IsBasisIdeal P).
   Proof.
     exact (istrunc_equiv_istrunc _ (issig_isbasisideal P)).
   Qed.
 
   (** Being an ideal, as a subtype of the subtypes of [B]. *)
-  Definition is_ideal `{Funext} : hsubtype (hsubtype B) :=
+  Definition is_ideal `{Funext} : (B -> HProp) -> HProp :=
     fun P => Build_HProp (IsBasisIdeal P).
 
   (** Every element of an ideal has a larger one in it. *)
-  Lemma ideal_rounded {P : hsubtype B} (HP : IsBasisIdeal P) {a : B} (Ha : P a)
+  Lemma ideal_rounded {P : B -> HProp} (HP : IsBasisIdeal P) {a : B} (Ha : P a)
     : merely { b : B & R a b * P b }.
   Proof.
     refine (Trunc_functor _ _ (ideal_directed HP Ha Ha)).
@@ -123,7 +123,7 @@ Section Ideals.
   (** * 4. Principal ideals *)
 
   (** The elements below [b]. *)
-  Definition principal_subset (b : B) : hsubtype B :=
+  Definition principal_subset (b : B) : B -> HProp :=
     fun a => Build_HProp (R a b).
 
   Example principal_subset_apply (a b : B)

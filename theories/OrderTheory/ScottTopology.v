@@ -8,6 +8,8 @@
     (Niels van der Weide), sections 1 to 8, into the Coq-HoTT
     foundation.  The preimage lemma is section 8 of upstream's
     ScottContinuous.  Intersections and unions are in ScottOpenSets.v.
+    Subsets, their complements, preimages, top and bottom are those of
+    Hierarchy/Subsets.
 
     Contents:
     1. Lower and upper sets, Scott open and Scott closed predicates
@@ -20,13 +22,14 @@
     Layer: OrderTheory.
     Dependencies: Preorders, DirectedSets, DCPOs, ScottContinuous,
     ScottContinuousMaps, WayBelow, ContinuousDCPO,
-    ContinuousInterpolation, HoTT Basics, Types, Truncations,
-    Universes.TruncType.
+    ContinuousInterpolation; Hierarchy Operations, Subsets; HoTT Basics,
+    Types, Truncations, Universes.TruncType.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType.
+From Quince.Hierarchy Require Import Operations Subsets.
 From Quince.OrderTheory Require Import
   Preorders DirectedSets DCPOs ScottContinuous ScottContinuousMaps WayBelow
   ContinuousDCPO ContinuousInterpolation.
@@ -39,33 +42,33 @@ Section ScottPredicates.
 
   Context `{Funext} {X : DCPO}.
 
-  Definition is_lower_set (P : hsubtype X) : Type :=
+  Definition is_lower_set (P : X -> HProp) : Type :=
     forall x y, P y -> x ⊑ y -> P x.
 
-  Definition is_upper_set (P : hsubtype X) : Type :=
+  Definition is_upper_set (P : X -> HProp) : Type :=
     forall x y, P x -> x ⊑ y -> P y.
 
-  Definition is_lub_inaccessible (P : hsubtype X) : Type :=
+  Definition is_lub_inaccessible (P : X -> HProp) : Type :=
     forall D : DirectedSet (dcpo_rel X),
       P (dcpo_lub D) -> merely { i : ds_index D & P (ds_map D i) }.
 
-  Definition is_closed_under_lub (P : hsubtype X) : Type :=
+  Definition is_closed_under_lub (P : X -> HProp) : Type :=
     forall D : DirectedSet (dcpo_rel X),
       (forall i, P (ds_map D i)) -> P (dcpo_lub D).
 
-  Definition is_scott_closed (P : hsubtype X) : Type :=
+  Definition is_scott_closed (P : X -> HProp) : Type :=
     is_lower_set P * is_closed_under_lub P.
 
-  Definition is_scott_open (P : hsubtype X) : Type :=
+  Definition is_scott_open (P : X -> HProp) : Type :=
     is_upper_set P * is_lub_inaccessible P.
 
-  Global Instance ishprop_is_scott_closed (P : hsubtype X)
+  Global Instance ishprop_is_scott_closed (P : X -> HProp)
     : IsHProp (is_scott_closed P).
   Proof.
     unfold is_scott_closed, is_lower_set, is_closed_under_lub. exact _.
   Qed.
 
-  Global Instance ishprop_is_scott_open (P : hsubtype X)
+  Global Instance ishprop_is_scott_open (P : X -> HProp)
     : IsHProp (is_scott_open P).
   Proof.
     unfold is_scott_open, is_upper_set, is_lub_inaccessible. exact _.
@@ -73,17 +76,17 @@ Section ScottPredicates.
 
   (** * 3. Accessors *)
 
-  Definition scott_open_upper {P : hsubtype X} (HP : is_scott_open P)
+  Definition scott_open_upper {P : X -> HProp} (HP : is_scott_open P)
       {x y : X} (Px : P x) (p : x ⊑ y) : P y := fst HP x y Px p.
 
-  Definition scott_open_inaccessible {P : hsubtype X} (HP : is_scott_open P)
+  Definition scott_open_inaccessible {P : X -> HProp} (HP : is_scott_open P)
       (D : DirectedSet (dcpo_rel X)) (HD : P (dcpo_lub D))
     : merely { i : ds_index D & P (ds_map D i) } := snd HP D HD.
 
-  Definition scott_closed_lower {P : hsubtype X} (HP : is_scott_closed P)
+  Definition scott_closed_lower {P : X -> HProp} (HP : is_scott_closed P)
       {x y : X} (Py : P y) (p : x ⊑ y) : P x := fst HP x y Py p.
 
-  Definition scott_closed_lub {P : hsubtype X} (HP : is_scott_closed P)
+  Definition scott_closed_lub {P : X -> HProp} (HP : is_scott_closed P)
       (D : DirectedSet (dcpo_rel X)) (HD : forall i, P (ds_map D i))
     : P (dcpo_lub D) := snd HP D HD.
 
@@ -111,13 +114,10 @@ Arguments Build_ScottClosed {_ _} _ _.
 
 (** Two Scott opens with the same members are equal. *)
 Lemma path_scott_open `{Univalence} {X : DCPO} {P Q : ScottOpen X}
-    (f : forall x, P x -> Q x) (g : forall x, Q x -> P x) : P = Q.
+    (f : subset P Q) (g : subset Q P) : P = Q.
 Proof.
   destruct P as [P HP], Q as [Q HQ].
-  assert (e : P = Q).
-  { apply path_forall. intro x. apply path_hprop.
-    exact (equiv_iff_hprop (f x) (g x)). }
-  destruct e. apply ap. apply path_ishprop.
+  destruct (path_subset P Q f g). apply ap. apply path_ishprop.
 Qed.
 
 (** * 4. Examples *)
@@ -137,7 +137,7 @@ Section Examples.
   Definition lower_scott_closed (x : X) : ScottClosed X :=
     Build_ScottClosed _ (lower_set_is_scott_closed x).
 
-  Lemma true_is_scott_open : is_scott_open (fun _ : X => Build_HProp Unit).
+  Lemma true_is_scott_open : is_scott_open (top : X -> HProp).
   Proof.
     split.
     - intros x y _ _. exact tt.
@@ -145,7 +145,7 @@ Section Examples.
       exact (tr (i; tt)).
   Qed.
 
-  Lemma false_is_scott_open : is_scott_open (fun _ : X => Build_HProp Empty).
+  Lemma false_is_scott_open : is_scott_open (bot : X -> HProp).
   Proof.
     split.
     - intros x y e _. exact e.
@@ -157,8 +157,8 @@ Section Examples.
 
   (** The complement of a Scott open set is Scott closed.  The converse
       needs excluded middle. *)
-  Lemma complement_is_scott_closed {P : hsubtype X} (HP : is_scott_open P)
-    : is_scott_closed (fun x => Build_HProp (~ P x)).
+  Lemma complement_is_scott_closed {P : X -> HProp} (HP : is_scott_open P)
+    : is_scott_closed (complement P).
   Proof.
     split.
     - intros x y ny p Px. exact (ny (scott_open_upper HP Px p)).
@@ -178,17 +178,17 @@ Section Preimage.
 
   Context `{Funext} {X Y : DCPO} (f : ScottContinuousMap X Y).
 
-  Lemma preimage_is_scott_open {P : hsubtype Y} (HP : is_scott_open P)
-    : is_scott_open (fun x => P (f x)).
+  Lemma preimage_is_scott_open {P : Y -> HProp} (HP : is_scott_open P)
+    : is_scott_open (preimage f P).
   Proof.
     split.
     - intros x y Px p. exact (scott_open_upper HP Px (scm_monotone f p)).
-    - intros D HD. rewrite scm_on_lub in HD.
+    - intros D HD. unfold preimage in HD |- *. rewrite scm_on_lub in HD.
       exact (scott_open_inaccessible HP _ HD).
   Qed.
 
   Definition preimage_scott_open (P : ScottOpen Y) : ScottOpen X :=
-    Build_ScottOpen (fun x => P (f x)) (preimage_is_scott_open (scott_open_is_open P)).
+    Build_ScottOpen (preimage f P) (preimage_is_scott_open (scott_open_is_open P)).
 
 End Preimage.
 
@@ -198,7 +198,7 @@ Section WayBelowUpperSet.
 
   Context `{Funext} {X : DCPO}.
 
-  Definition way_below_upper_set (x : X) : hsubtype X :=
+  Definition way_below_upper_set (x : X) : X -> HProp :=
     fun y => Build_HProp (x ≪ y).
 
   (** Inaccessibility is unary interpolation. *)

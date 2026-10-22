@@ -28,7 +28,7 @@ Section FixpointDCPO.
 
   (** The predicate "x is a fixpoint of f"; a mere proposition because
       the carrier of a DCPO is a set. *)
-  Definition is_fixpoint : hsubtype X := fun x => Build_HProp (f x = x).
+  Definition is_fixpoint : X -> HProp := fun x => Build_HProp (f x = x).
 
   (** * 1. Fixpoints are closed under least upper bounds *)
 

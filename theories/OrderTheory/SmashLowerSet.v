@@ -31,7 +31,7 @@ Section Smash.
 
   (** * 1. The smash lower set *)
 
-  Definition smash_set : hsubtype (X * Y) :=
+  Definition smash_set : X * Y -> HProp :=
     fun xy => hor (fst xy = ppo_bottom RX) (snd xy = ppo_bottom RY).
 
   Lemma smash_set_is_downward_closed : IsDownwardClosed (prod_ppo RX RY) smash_set.

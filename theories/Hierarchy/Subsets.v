@@ -2,10 +2,12 @@
     of the lattice of propositions taken pointwise: meet, join, top,
     bottom and suprema of type-indexed families. Inclusion is the
     pointwise implication [subset], [preimage f V] is the subset of
-    points that [f] sends into [V], and under Funext [complement U] is
-    the subset of points not in [U]. Under Univalence two subsets with
-    the same members are equal, so a statement about one subset
-    transports to any subset with the same members.
+    points that [f] sends into [V], under Funext [complement U] is
+    the subset of points not in [U], and [subset_carrier U] is the type
+    of points of [U], two of them equal when their points are. Under
+    Univalence two subsets with the same members are equal, so a
+    statement about one subset transports to any subset with the same
+    members.
 
     The suprema are of families indexed by a type, as for [HProp] in
     CompleteLattice; the union of a predicate on subsets would be one
@@ -52,6 +54,13 @@ Section Operations.
   Definition complement `{Funext} (U : X -> HProp) : X -> HProp
     := fun x => Build_HProp (~ U x).
 
+  (** The carrier of a subset: the points with their membership proofs. *)
+  Definition subset_carrier (U : X -> HProp) : Type := { x : X & U x }.
+
+  Definition path_subset_carrier {U : X -> HProp} (u v : subset_carrier U)
+    (p : u.1 = v.1) : u = v
+    := @path_sigma_hprop X (fun x => U x) _ u v p.
+
   Example meet_subset_at (U V : X -> HProp) (x : X) : (U ⊓ V) x = Build_HProp (U x * V x)
     := idpath.
 
@@ -65,6 +74,9 @@ Section Operations.
 
   Example complement_at `{Funext} (U : X -> HProp) (x : X)
     : complement U x = Build_HProp (~ U x) := idpath.
+
+  Example subset_carrier_pr1 (U : X -> HProp) (x : X) (u : U x)
+    : ((x; u) : subset_carrier U).1 = x := idpath.
 
   (** * 2. Inclusion and suprema *)
 

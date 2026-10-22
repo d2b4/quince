@@ -34,7 +34,7 @@ From Quince.OrderTheory Require Import Preorders PartialOrder MonotoneMaps Point
 
 Section LowerSetRel.
 
-  Context {X : Type} (R : PartialOrder X) (I : hsubtype X).
+  Context {X : Type} (R : PartialOrder X) (I : X -> HProp).
 
   (** Upstream's form of downward closure, derived from Preorders.v's. *)
   Definition downward_closed_below (HI : IsDownwardClosed R I) {x y : X}
@@ -71,7 +71,7 @@ End LowerSetRel.
 
 Section QuotientOrder.
 
-  Context `{Univalence} {X : Type} (R : PartialOrder X) (I : hsubtype X)
+  Context `{Univalence} {X : Type} (R : PartialOrder X) (I : X -> HProp)
     (HI : IsDownwardClosed R I)
     (E : Relation X) `{forall x y, IsHProp (E x y)}
     (HE : forall x y, E x y <-> lower_set_rel I x y).
@@ -170,7 +170,7 @@ End QuotientOrder.
 
 Section LowerSetQuotient.
 
-  Context `{Univalence} {X : Type} (R : PartialOrder X) (I : hsubtype X)
+  Context `{Univalence} {X : Type} (R : PartialOrder X) (I : X -> HProp)
     (HI : IsDownwardClosed R I).
 
   Definition lower_set_quotient_partial_order : PartialOrder (X / lower_set_rel I) :=

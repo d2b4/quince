@@ -20,13 +20,14 @@
 
     Layer: OrderTheory.
     Dependencies: Preorders, DirectedSets, DCPOs, MonotoneMaps,
-    ScottContinuous, SubDCPO, DepProductDCPO, HoTT Basics, Types,
-    Truncations.
+    ScottContinuous, SubDCPO, DepProductDCPO; Hierarchy Subsets; HoTT
+    Basics, Types, Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
+From Quince.Hierarchy Require Import Subsets.
 From Quince.OrderTheory Require Import
   Preorders DirectedSets DCPOs MonotoneMaps ScottContinuous SubDCPO DepProductDCPO.
 
@@ -114,7 +115,7 @@ Section PostFixpoint.
 
   Context `{Funext} {X : DCPO} (f : monotone_map_dcpo X X).
 
-  Definition post_fixpoint_pred : hsubtype X := fun x => Build_HProp (x ⊑ mm_fun f x).
+  Definition post_fixpoint_pred : X -> HProp := fun x => Build_HProp (x ⊑ mm_fun f x).
 
   Lemma lub_post_fixpoint (D : DirectedSet (dcpo_rel X))
       (HD : forall i, post_fixpoint_pred (ds_map D i))
@@ -147,7 +148,7 @@ Section PataraiaTheorem.
 
   Definition bot_post_fixpoint : post_fixpoint_dcpo f :=
     ((pdcpo_bottom X; pdcpo_is_bottom X (mm_fun f (pdcpo_bottom X)))
-       : carrier (post_fixpoint_pred f)).
+       : subset_carrier (post_fixpoint_pred f)).
 
   Let m : ProgressiveMap (post_fixpoint_dcpo f) := largest_progressive_map.
 

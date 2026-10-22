@@ -36,8 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when the section 3 review recorded S3-4 and
-S3-5. Revise
+Last revised 2026-10-22, when S3-4 was fixed: one subset type, with
+its carrier in `Hierarchy/Subsets`. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -676,32 +676,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 From the section 3 review of 2026-10-22:
 
-- **S3-4.** Subsets of a type are named and operated on twice.
-  `Hierarchy/Subsets` takes a subset to be a bare `X -> HProp`, with
-  `subset`, `preimage`, `complement` and the lattice operations `⊓`,
-  `⊔` and `sup`; `OrderTheory/Preorders` names the same type
-  `hsubtype X` and its sigma type `carrier`, and
-  `Combinatorics/KFiniteSubtypes` defines that sigma type again as
-  `sub_carrier`, its header saying the layer may not import
-  OrderTheory's `hsubtype`. Section 3 then writes Subsets' operations
-  out by hand: `ScottTopology`'s `complement_is_scott_closed` and
-  `preimage_is_scott_open` state `fun x => Build_HProp (~ P x)` and
-  `fun x => P (f x)`; `ScottOpenSets`' intersection, union and binary
-  union are `Build_HProp (P x * Q x)`, `merely {i & P i x}` and `hor`,
-  and `scott_open_exp` quantifies over `forall x, P x * R x -> Q x`
-  where `subset (P ⊓ R) Q` is meant; `HausdorffSeparated`'s
-  `are_disjoint` is `subset (P ⊓ Q) ⊥`. Fixing it gives the library one
-  subset type with one carrier, so the Scott opens' laws are stated
-  with the operations `Topology/Space`'s `IsTopology` asks for and
-  Subsets' lemmas (`subset_sup_least`, `path_subset`) apply to them.
-  Built on it: the eleven OrderTheory files that name `hsubtype`
-  (among them `AbstractBasis` and the ideal completion above it,
-  `QuotientPartialOrder`, `IntrinsicApartness`) and
-  `KFiniteSubtypes`' sixteen uses of `sub_carrier`. Fix, one batch: the
-  carrier moves to `Hierarchy/Subsets`, `hsubtype` and `sub_carrier`
-  are deleted with their uses citing `X -> HProp` and that carrier, and
-  the Scott-open and disjointness statements cite Subsets' operations,
-  each agreeing with the old statement by conversion.
 - **S3-5.** `OrderTheory/DCPOs` has 251 lines, over the line
   guideline since `14b55f6` added a header line, and holds two
   subjects: upper and least upper bounds of a family under a relation,

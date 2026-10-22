@@ -16,12 +16,14 @@
 
     Layer: OrderTheory.
     Dependencies: Preorders, DirectedSets, DCPOs, ScottContinuous,
-    ScottContinuousMaps, HoTT Basics, Types, Truncations.
+    ScottContinuousMaps; Hierarchy Subsets; HoTT Basics, Types,
+    Truncations.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
+From Quince.Hierarchy Require Import Subsets.
 From Quince.OrderTheory Require Import
   Preorders DirectedSets DCPOs ScottContinuous ScottContinuousMaps.
 
@@ -30,25 +32,25 @@ Local Open Scope dcpo_scope.
 Section SubDCPO.
 
   Context `{Funext}.
-  Context (X : DCPO) (P : hsubtype X).
+  Context (X : DCPO) (P : X -> HProp).
   Context (HP : forall D : DirectedSet (dcpo_rel X),
               (forall i, P (ds_map D i)) -> P (dcpo_lub D)).
 
   (** * 1. The sub-DCPO *)
 
-  Let R : Relation (carrier P) := sub_rel (dcpo_rel X) P.
+  Let R : Relation (subset_carrier P) := sub_rel (dcpo_rel X) P.
 
-  Local Instance ishprop_sub_rel_dcpo (a b : carrier P) : IsHProp (R a b).
+  Local Instance ishprop_sub_rel_dcpo (a b : subset_carrier P) : IsHProp (R a b).
   Proof.
     unfold R, sub_rel. exact _.
   Qed.
 
-  Lemma antisymm_sub_rel (a b : carrier P) : R a b -> R b a -> a = b.
+  Lemma antisymm_sub_rel (a b : subset_carrier P) : R a b -> R b a -> a = b.
   Proof.
     intros p q. apply path_sigma_hprop. exact (dcpo_antisymm X _ _ p q).
   Qed.
 
-  Lemma is_monotone_pr1_sub : forall a b : carrier P, R a b -> a.1 ⊑ b.1.
+  Lemma is_monotone_pr1_sub : forall a b : subset_carrier P, R a b -> a.1 ⊑ b.1.
   Proof.
     intros a b p. exact p.
   Qed.
@@ -75,7 +77,7 @@ Section SubDCPO.
   Defined. (* data: the least upper bounds, which later proofs reduce *)
 
   Definition sub_dcpo : DCPO :=
-    make_dcpo (carrier P) R _ antisymm_sub_rel _ is_dcpo_sub.
+    make_dcpo (subset_carrier P) R _ antisymm_sub_rel _ is_dcpo_sub.
 
   (** * 2. The first projection is Scott-continuous *)
 

@@ -31,7 +31,7 @@ Section Equalizer.
 
   Context `{Funext} {X Y : DCPO} (f g : ScottContinuousMap X Y).
 
-  Definition is_equalized : hsubtype X := fun x => Build_HProp (f x = g x).
+  Definition is_equalized : X -> HProp := fun x => Build_HProp (f x = g x).
 
   Lemma lub_equalized (D : DirectedSet (dcpo_rel X))
       (HD : forall i, f (ds_map D i) = g (ds_map D i))
