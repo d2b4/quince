@@ -29,6 +29,7 @@
 | UniMath.Combinatorics.DecSet | `theories/Combinatorics/DecSet.v` | 18 | adapted (record over DecidablePaths; Bool instance added) |
 | UniMath.Combinatorics.BoundedSearch | `theories/Combinatorics/BoundedSearch.v` | 124 | adapted (minimality truncated, no Funext; Coq-HoTT has its own port, HoTT.Misc.BoundedSearch) |
 | UniMath.OrderTheory.DCPOs.Core.Basics | `theories/OrderTheory/DCPOs.v` | 413 | reproved [13] |
+| UniMath.OrderTheory.DCPOs.Core.Basics (upper and least upper bounds, `eq_lub`) | `theories/OrderTheory/LeastUpperBounds.v` | 413 | reproved (split from `DCPOs.v` on 2026-10-22, known defect S3-5; the type of lubs is a record, not a sigma type) |
 | UniMath.OrderTheory.DCPOs.Core.DirectedSets | `theories/OrderTheory/DirectedSets.v` | 310 | reproved (directed sets are a record, not a sigma type) |
 | UniMath.OrderTheory.DCPOs.Core.WayBelow | `theories/OrderTheory/WayBelow.v` | 194 | mechanical |
 | UniMath.OrderTheory.Lattice.CompleteHeyting (the derived top, bottom and lub) | `theories/Hierarchy/CompleteLattice.v` | 756 | reproved [14] |

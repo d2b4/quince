@@ -26,7 +26,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType.
 From Quince.Hierarchy Require Import Operations CompleteLattice.
-From Quince.OrderTheory Require Import DirectedSets DCPOs.
+From Quince.OrderTheory Require Import DirectedSets LeastUpperBounds DCPOs.
 
 Section HPropDCPO.
 

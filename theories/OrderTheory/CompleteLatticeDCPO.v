@@ -18,7 +18,7 @@
 
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import Operations Lattice LatticeOrder CompleteLattice.
-From Quince.OrderTheory Require Import DirectedSets DCPOs.
+From Quince.OrderTheory Require Import DirectedSets LeastUpperBounds DCPOs.
 
 (** * 1. [sup] as a least upper bound; the DCPO *)
 

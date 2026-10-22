@@ -96,7 +96,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Node | State | Sources |
 | --- | --- | --- |
 | Preorders, partial orders, monotone maps, lifts, quotients, sums | present | Quince `OrderTheory/Preorders`, `PartialOrder`, `MonotoneMaps`, `MonotoneMapOrder`, `PointedPartialOrder`, `PointedPartialOrderMaps`, `LiftPartialOrder`, `QuotientPartialOrder`, `SmashLowerSet`, `SumPreorder`; UniMath `OrderTheory.Preorders`, `OrderTheory.Posets.*` |
-| Directed sets, DCPOs, pointed DCPOs, Scott-continuous maps | present | Quince `OrderTheory/DirectedSets`, `DCPOs`, `ScottContinuous`, `ScottContinuousMaps`, `CoordinateContinuity`, `Fubini`; UniMath `OrderTheory.DCPOs.Core.*` |
+| Directed sets, DCPOs, pointed DCPOs, Scott-continuous maps | present | Quince `OrderTheory/DirectedSets`, `LeastUpperBounds`, `DCPOs`, `ScottContinuous`, `ScottContinuousMaps`, `CoordinateContinuity`, `Fubini`; UniMath `OrderTheory.DCPOs.Core.*` |
 | DCPO constructions: products, sums, exponentials, equalizers, sub-DCPOs, lifts | present | Quince `OrderTheory/ProductDCPO`, `BinarySumDirected`, `BinarySumDCPO`, `SumDCPO`, `DepProductDCPO`, `ExponentialDCPO`, `EqualizerDCPO`, `SubDCPO`, `UnitDCPO`, `DiscreteDCPO`, `HPropDCPO`; UniMath `OrderTheory.DCPOs.Examples.*` |
 | Scott topology, way-below, bases, continuous and algebraic DCPOs | present | Quince `OrderTheory/ScottTopology`, `ScottOpenSets`, `ProductScottOpen`, `WayBelow`, `DCPOBasis`, `DCPOBasisMaps`, `CompactBasis`, `ProductDCPOBasis`, `ContinuousDCPO`, `ContinuousInterpolation`, `AlgebraicDCPO`; UniMath `OrderTheory.DCPOs.Core.*`, `Basis.*` |
 | Fixpoint theorems: least fixpoint, Pataraia | present | Quince `OrderTheory/LeastFixpoint`, `LeastFixpointMap`, `FixpointDCPO`, `Pataraia`; UniMath `OrderTheory.DCPOs.FixpointTheorems.*` |
@@ -674,16 +674,4 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-From the section 3 review of 2026-10-22:
-
-- **S3-5.** `OrderTheory/DCPOs` has 251 lines, over the line
-  guideline since `14b55f6` added a header line, and holds two
-  subjects: upper and least upper bounds of a family under a relation,
-  with the record `Lub` and its uniqueness (sections 1 and 2), and the
-  DCPO record with its accessors (sections 3 to 5). Fixing it removes
-  the standards warning and lets a file that needs least upper bounds
-  but not DCPOs (`CompleteLatticeDCPO`'s `sup_lub`, `HPropDCPO`'s
-  `hprop_lub`) cite them alone. Built on it: every DCPO file, through
-  `DCPOs`. Fix, one batch: sections 1 and 2 move to a new
-  `OrderTheory/LeastUpperBounds`, which `DCPOs` exports, with its ledger
-  row and the section 3 map row naming it.
+None open.

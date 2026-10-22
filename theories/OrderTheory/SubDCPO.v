@@ -25,7 +25,8 @@
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Subsets.
 From Quince.OrderTheory Require Import
-  Preorders DirectedSets DCPOs ScottContinuous ScottContinuousMaps.
+  Preorders DirectedSets LeastUpperBounds DCPOs ScottContinuous
+  ScottContinuousMaps.
 
 Local Open Scope dcpo_scope.
 
