@@ -23,9 +23,9 @@ Every module is in exactly one of three places:
 - **New node**: an absent row of the map, listed below in the order the
   [selection rule](../process/selecting-sources.md) takes them.
 
-Counts: 322 covered, 17 in existing nodes, 21 in 7 new nodes (since
+Counts: 328 covered, 17 in existing nodes, 15 in 6 new nodes (since
 2026-10-22, when nodes 1 to 11, (c) to (c3) of node 12, and nodes 13
-to 24 landed; `WildCat/SetoidRewrite`, blocked, is counted in node 12).
+to 25 landed; `WildCat/SetoidRewrite`, blocked, is counted in node 12).
 Modules are named by their path under Coq-HoTT's `theories/`.
 
 ## How WildCat relates to section 7
@@ -349,6 +349,10 @@ products) are not restated for wild categories with set homs.
   2026-10-22): `Categories/Grothendieck/ToCat`,
   `Categories/Grothendieck/PseudofunctorToCat`,
   `Categories/DependentProduct`.
+- `Categories/Profunctor` (node 25, 2026-10-22): `Categories/Profunctor`,
+  `Categories/Profunctor/Core`, `Categories/Profunctor/Identity`,
+  `Categories/Profunctor/Notations`,
+  `Categories/Profunctor/Representable`, `Categories/Profunctor/Utf8`.
 
 ## Existing node
 
@@ -491,10 +495,8 @@ named, with the same text.
     and the dependent product (`DependentProduct` from node 19), landed
     2026-10-22 in `Categories/Grothendieck` and `GrothendieckLaws` and
     now under "Covered" (without the notation `Pi`).
-25. Section 7, profunctors: `Categories/Profunctor`,
-    `Categories/Profunctor/Core`, `Categories/Profunctor/Identity`,
-    `Categories/Profunctor/Notations`,
-    `Categories/Profunctor/Representable`, `Categories/Profunctor/Utf8`.
+25. Landed 2026-10-22: section 7's profunctors, now under "Covered"
+    (without the notations `-|->`, `⇸` and `1`).
 26. Section 7, simplicial and semisimplicial sets:
     `Categories/ChainCategory`, `Categories/NatCategory`,
     `Categories/SimplicialSets`, `Categories/SemiSimplicialSets`.
