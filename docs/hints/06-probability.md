@@ -88,7 +88,7 @@ Theorem bernstein_abs (n : nat) (v : R) (hv : 0 < v) (hs : bernstein_variance n 
 - `SubGaussian.integrable_between` and `integrable_bounded` give the
   integrability of `e^{Î»X}` and `XÂ²`.
 - `IndependentBlock.expectation_block_prod` and
-  `Hoeffding.independent_seq_compose` do step 4; `subgaussian_sum` is
+  `Independence.independent_seq_compose` do step 4; `subgaussian_sum` is
   the model.
 - `ExpSeries.exps_sum` and `exp_term` give the series, and
   `GeometricSeries.GP_infinite` its geometric sum.
@@ -104,9 +104,8 @@ Theorem bernstein_abs (n : nat) (v : R) (hv : 0 < v) (hs : bernstein_variance n 
   not find an instance for Plus nat"); write `S (S k)` or `(k + 2)%nat`
   outside the scope. Numerals above `4` are not available
   (`pitfalls.md`, Notations); `3` is.
-- Like `Hoeffding`, the section takes `ExcludedMiddle` and, through
-  `IndependentBlock`, `HasTrChoice 0 nat` until known defect S6-16
-  removes the second.
+- Like `Hoeffding`, the section takes `ExcludedMiddle`; since S6-16 was
+  fixed (2026-10-21) it needs no `HasTrChoice 0 nat`.
 - The measurability of `fun y => exp (lam * y)` is built where it is
   used, by `measurable_exp_scal`, not shared between an independence
   and an integrability (`pitfalls.md`, Universes).
@@ -196,9 +195,10 @@ Theorem mcdiarmid (hw : 0 < sum_range (fun k => c k * c k) n) (t : R) (ht : 0 â‰
 
 **Already in Quince.**
 
-- `IndependentBlock.block_event` and `measurable_generated` give the
-  filtration of the first `k` variables, and `generated_block_independent`
-  the independence of the past from the next variable.
+- `IndependentBlockSigma.block_event` and `measurable_generated` give
+  the filtration of the first `k` variables, and
+  `generated_block_independent` the independence of the past from the
+  next variable, under `HasTrChoice 0 nat`.
 - `Measure/SequenceSigma`'s `measurable_seq`, `measurable_coord` and
   `measurable_into_seq` give the Ïƒ-algebra on `nat -> R`, for `g`'s
   measurability and `sample`'s.
@@ -210,11 +210,12 @@ Theorem mcdiarmid (hw : 0 < sum_range (fun k => c k * c k) n) (t : R) (ht : 0 â‰
 
 **Obstacles.**
 
-- Known defect S6-16 blocks this node: `IndependentBlock` and
-  `independent_product` take independence at Borel sets below `X`'s
-  universe, and the product route needs the choice-free
-  `IndependentBlock`. The backlog line "measure and probability
-  universes" gives the plan.
+- `IndependentBlockSigma.generated_block_independent` takes
+  `HasTrChoice 0 nat` (Dynkin's theorem at every universe); the
+  product route needs only the choice-free
+  `IndependentBlock.expectation_block_prod` (S6-16, fixed 2026-10-21).
+  An induction over a sequence's functions must fix the sequence and
+  vary the maps (`pitfalls.md`, Universes).
 - `Measure/Tonelli` and `Fubini` take both orders from
   `IteratedIntegral` along a pairing with no swap, because
   `swap_pair` raises a universe (the same backlog line). State the
@@ -232,7 +233,7 @@ Theorem mcdiarmid (hw : 0 < sum_range (fun k => c k * c k) n) (t : R) (ht : 0 â‰
 
 **Split.** (b2a) the Doob martingale and McDiarmid with Azuma's
 constant, steps 1â€“5; (b2b) the sharp constant, step 6. (b2a) is one
-batch once S6-16 has landed; (b2b) is a separate batch.
+batch; (b2b) is a separate batch.
 
 **Checked against.** Vershynin, 1st ed., p. 39 (text); van Handel,
 APC 550 notes, pp. 51â€“52 (text); step 6's way around the infima is this

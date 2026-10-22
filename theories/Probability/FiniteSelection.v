@@ -182,3 +182,14 @@ Proof.
              (fun k l e => transport (fun W : X -> HProp => W x) (h k l e)^
                              (fst (sel_inter_iff V s N x) a k l e))).
 Qed.
+
+Lemma sel_inter_meet `{Univalence} {X : Type} (U V : nat -> X -> HProp) (s : nat -> Bool) (n : nat)
+  : sel_inter U s n ⊓ sel_inter V s n = sel_inter (fun k => U k ⊓ V k) s n.
+Proof.
+  apply path_subset; intros x a.
+  - destruct a as [u v]. apply (snd (sel_inter_iff _ s n x)). intros k lt e.
+    exact (fst (sel_inter_iff U s n x) u k lt e, fst (sel_inter_iff V s n x) v k lt e).
+  - pose proof (fst (sel_inter_iff _ s n x) a) as w. split.
+    + apply (snd (sel_inter_iff U s n x)). intros k lt e. exact (fst (w k lt e)).
+    + apply (snd (sel_inter_iff V s n x)). intros k lt e. exact (snd (w k lt e)).
+Qed.

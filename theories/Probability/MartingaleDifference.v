@@ -27,11 +27,11 @@
     Linarith; Reals Axioms, Ring, Order, Inequalities, Abs, AbsTriangle;
     Hierarchy
     Operations, Notations, OrderedRing, HPropLattice, Subsets; HoTT
-    Basics, Types, Truncations, ExcludedMiddle, Projective.
+    Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
@@ -48,7 +48,7 @@ Local Open Scope hierarchy_scope.
 
 Section Difference.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (G : (X -> HProp) -> Type) (sG : @IsSigmaAlgebra X G) (sub : forall U, G U -> is_measurable U).
 

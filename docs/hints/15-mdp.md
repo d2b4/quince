@@ -331,8 +331,7 @@ is the batch's choice, so it is not stated here.
   present, for `Q*` and the plug-in optimal rule, which merely exists.
   It also needs the pair form of the total-variance lemma. The row now
   names (b1) and (b3).
-- As in Sample complexity (a): `Univalence`, `ExcludedMiddle` and
-  `HasTrChoice 0 nat` (until known defect S6-16), and the plug-in value
+- As in Sample complexity (a): `Univalence` and `ExcludedMiddle`, and the plug-in value
   need not be measurable, so bounds hold pointwise off a measurable
   event.
 - Numerals: `3` and `4` are available; write a `5` as `4 + 1`.

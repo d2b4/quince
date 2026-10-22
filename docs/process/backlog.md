@@ -10,31 +10,21 @@ maintain status columns. Pitfalls met while proving are in
   to beta and convertibility; a "no certificate" message on failure.
   (2) Products distributed over sums, a monomial normal form for the
   atoms. The traps each removes are under linarith in `pitfalls.md`.
-- 2026-10-21: measure and probability universes (owner decision;
-  known defect S6-16 of the concept map; its first half, the stopping
-  events, landed 2026-10-21). Take
-  `Probability/IndependentBlock`'s choice-free route: it and
-  `Hoeffding` take `HasTrChoice 0 nat` only because
-  `independent_product` takes independence at Borel sets below `X`'s
-  universe while measurability for the generated σ-algebra extends from
-  rays only above it (`measure_unique_pi` inconsistent,
-  `measure_unique_choice` not); prove `E Π h k ∘ f k = Π E (h k ∘ f k)`
-  for simple `h k` by induction, peeling the last factor against
-  intersections of later events, then pass to bounded and integrable
-  `h k`. That unblocks Concentration (b2), McDiarmid's inequality,
-  whose Doob-martingale increments need the freezing lemma (the joint
-  law of independent blocks as a product measure by `Measure/Fubini`,
-  and the σ-algebra a block generates); `Probability/Azuma` gives the
-  inequality once they are bounded. Two traps stay worked around: the
+- 2026-10-21: measure and probability universes, two traps still
+  worked around (known defect S6-16, fixed 2026-10-21, left them). The
   product σ-algebra's `swap_pair` puts the source's σ-algebra a
   universe above the target's, so `Measure/Tonelli` and `Fubini` take
   both orders from `IteratedIntegral` along a pairing with no swap; and
   `Probability/IndependentProduct` keeps `Rabs_Rmax_pos_le` and
   `Rabs_Rmax_neg_le` (`Reals/Parts`' `pos_part_abs` and `neg_part_abs`
   through `Rmax`), since citing `Parts` made `independent_product`'s
-  universe constraints stricter and broke `VarianceSum` and
-  `IndependentBlock`; removing them needs the file written with
-  `pos_part`/`neg_part` throughout, or the constraint's cause found.
+  universe constraints stricter; removing them needs the file written
+  with `pos_part`/`neg_part` throughout, or the constraint's cause
+  found. `Probability/IndependentBlockSigma` and `IndependentLeaveOut`
+  still take `HasTrChoice 0 nat` for Dynkin's theorem at every
+  universe; a leave-one-out product by `IndependentBlock`'s route (an
+  induction over the maps `h k`, not over new sequences) might remove
+  it from `IndependentLeaveOut`.
 - 2026-10-18: design note on countable choice (owner decision,
   2026-10-21: no batch). `Topology/NearestExists` takes `HasTrChoice 0
   nat` to choose a minimising sequence; since the nearest point is

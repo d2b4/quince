@@ -40,11 +40,11 @@
     FiniteSumRing; Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs, AbsTriangle;
     Hierarchy Operations, Notations, Orders, Ring, OrderedRing,
     OrderedField, HPropLattice, Subsets, RangeSum; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Projective, Spaces.Finite.
+    Truncations, ExcludedMiddle, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Finite.Fin Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField
   HPropLattice Subsets RangeSum.
@@ -63,7 +63,7 @@ Local Open Scope hierarchy_scope.
 #[local] Existing Instance issigmaalgebra_R.
 Section SampleComplexity.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {Ω : Type} `{IsSigmaAlgebra Ω}
+  Context `{Univalence} `{ExcludedMiddle} {Ω : Type} `{IsSigmaAlgebra Ω}
     (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   Context {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)

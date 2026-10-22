@@ -134,10 +134,9 @@ Corollary realizable_sample_complexity (n m : nat) (eps delta : R) (he : 0 < eps
   `hierarchy_scope`; write `prod`. `(i <= n)%nat` needs
   `Spaces.Nat.Core` imported, or it looks for `Le nat`.
 - Neither the kernel nor Quince has independence for random elements of
-  a general measurable space; `IndependentSeq` is new. Check, when it
-  lands, that `IndependentBlock`'s universe constraints (defect S6-16)
-  do not reach it: it uses only `MutuallyIndependent`, not the
-  generated σ-algebra.
+  a general measurable space; `IndependentSeq` is new. It uses only
+  `MutuallyIndependent`, not the generated σ-algebra, so
+  `IndependentBlockSigma`'s choice does not reach it.
 
 **Split.** One batch: the sample file in `Probability/` and
 `Learning/FiniteRealizable`. PAC learning (b) is small enough to share
@@ -177,7 +176,7 @@ copy, chapter 4:
 **Lemmas in build order.**
 
 ```coq
-(* section with HasTrChoice 0 nat (for Hoeffding), the sample of (a), and
+(* section with the sample of (a), and
    loss : nat -> Z -> R measurable with 0 ≤ loss i w ≤ 1 *)
 Definition risk (i : nat) : R := expectation P (fun x => loss i (z 0%nat x)).
 Definition emp_sum (i m : nat) (x : X) : R := sum_range (fun k => loss i (z k x)) m.
@@ -212,8 +211,6 @@ Theorem agnostic_finite (n m : nat) (hm : (0 < m)%nat) (eps : R) (he : 0 < eps)
 
 **Obstacles.**
 
-- `Hoeffding` takes `HasTrChoice 0 nat` until defect S6-16 removes it;
-  so does this node.
 - `hoeffding_union` asks `0 < hoeffding_width`, so `0 < m`.
 - The empirical risk divides by `INR m`; keep the theorem in terms of
   `emp_sum` where possible so `field_paths` side conditions stay few.
@@ -482,7 +479,7 @@ Theorem uc_growth (m t : nat) (hm : (0 < m)%nat) (ht : (0 < t)%nat)
   `measurable_into_seq`; `Measure/MeasureUnique.measure_unique_pi`
   (and `Dynkin`) for step 3.
 - `Measure/ProductMeasure.prod_measure`, `Tonelli.tonelli_l`,
-  `Fubini.fubini_l`; or `IndependentBlock.generated_block_independent`
+  `Fubini.fubini_l`; or `IndependentBlockSigma.generated_block_independent`
   with `Probability/CondExpIndependent` and `Measure/CondExpOrder` for
   the conditional route of step 2.
 - `Probability/FiniteSpace.FinProbSpace` and `Expectation.expect` for
@@ -608,8 +605,8 @@ Theorem rademacher_bound (m : nat) (hm : (0 < m)%nat) (t : R) (ht : 0 ≤ t)
   (b2) batch to state `splice`, `sample` and the Doob martingale over
   any measurable space `A` with `measurable_seq (A := A)`. It costs
   nothing there and saves a restatement here.
-- So this node waits on concentration (b2), which waits on defect
-  S6-16 and the freezing lemma.
+- So this node waits on concentration (b2), which waits on the
+  freezing lemma.
 - The supremum in `[0, ∞]` is not UML's `R` for classes not closed
   under negation (step 1); say so in the file header.
 
@@ -914,7 +911,7 @@ Theorem ucb_regret (n : nat) (hn : (1 < n)%nat)
   `UnionBound.prob_join_upto_le`.
 - `Analysis/FiniteArgmax.fin_argmax` (ties to a fixed arm, computably)
   for `commit` and for UCB's choice.
-- `IndependentBlock.generated_block_independent` and
+- `IndependentBlockSigma.generated_block_independent` and
   `IndependentLeaveOut.generated_leave_out_independent` for Lemma 4.5
   (Split).
 
@@ -933,8 +930,6 @@ Theorem ucb_regret (n : nat) (hn : (1 < n)%nat)
   That needs one independent family over all `(i, s)`, so a reindexing
   of `IndependentRVSeq` along an injection `nat -> nat`, which Quince
   lacks.
-- `Hoeffding` and `IndependentBlock` take `HasTrChoice 0 nat` (defect
-  S6-16).
 - LeanBandits was not read for this hint.
 
 **Split.** (b1) ETC's pseudo-regret; (b2) UCB's deterministic run and
@@ -1008,7 +1003,7 @@ Lemma donsker_varadhan (p q g : nat -> R) (n : nat)
   : sum_f_R0 (fun i => p i * g i) n - KL_disc p q n
     ≤ ln (sum_f_R0 (fun i => q i * exp (g i)) n).
 
-(* the sample of PAC learning (a), HasTrChoice 0 nat, loss in [0, 1];
+(* the sample of PAC learning (a), loss in [0, 1];
    n : nat, prior q > 0 on {0..n} summing to 1 *)
 Definition risk (i : nat) : R := expectation P (fun x => loss i (z 0%nat x)).
 Definition emp_risk (i m : nat) (x : X) : R := sum_range (fun k => loss i (z k x)) m / INR m.
@@ -1069,8 +1064,7 @@ Theorem pac_bayes_mcallester (m : nat) (hm : (1 < m)%nat) (delta : R) (hd : 0 < 
   `Learning/` needs the layer row to allow it (see the top of this file);
   otherwise restate the divergence over a `FinProbSpace` in
   `Probability/`.
-- `Hoeffding` brings `HasTrChoice 0 nat` (defect S6-16); `exp`, `ln`
-  are axioms until S5-8.
+- `exp` and `ln` were axioms until S5-8.
 
 **Split.** (a) the change of measure and the linear bound
 (`KL_disc_nonneg0`, `donsker_varadhan`, `gap_mgf`, `pac_bayes_linear`);

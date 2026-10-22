@@ -3,7 +3,8 @@
     independent when every finite selection of
     Probability/FiniteSelection multiplies, every finite set of indices
     being one. Random variables are independent when the preimages of
-    Borel sets are. Mutual independence gives pairwise independence,
+    Borel sets are, and functions of independent random variables are
+    independent. Mutual independence gives pairwise independence,
     and under Univalence and [ExcludedMiddle] the complement of one of
     two independent events is independent of the other.
 
@@ -158,5 +159,11 @@ Section RandomVariables.
     : P (fun x => Build_HProp (f x ≤ s) ⊓ Build_HProp (g x ≤ t))
       = P (fun x => Build_HProp (f x ≤ s)) * P (fun x => Build_HProp (g x ≤ t)).
   Proof. exact (h (ray_le s) (ray_le t) (borel_ray_le s) (borel_ray_le t)). Qed.
+
+  (** Functions of an independent sequence are independent. *)
+  Lemma independent_seq_compose (f : nat -> X -> R) (hi : IndependentRVSeq P f)
+    (h : nat -> R -> R) (hh : forall k, IsMeasurableMap (h k))
+    : IndependentRVSeq P (fun k x => h k (f k x)).
+  Proof. intros A mA. exact (hi (fun k => preimage (h k) (A k)) (fun k => hh k _ (mA k))). Qed.
 
 End RandomVariables.

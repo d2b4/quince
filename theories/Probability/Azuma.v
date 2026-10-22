@@ -29,11 +29,11 @@
     Exp, HoeffdingBound; Numbers Linarith; Reals Axioms, Ring, Order,
     Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations, Ring,
     OrderedRing, HPropLattice, RangeSum; HoTT Basics, Types,
-    ExcludedMiddle, Projective, Spaces.Nat.Core.
+    ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle Projective Spaces.Nat.Core.
+From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Ring OrderedRing HPropLattice RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
@@ -48,7 +48,7 @@ Local Open Scope hierarchy_scope.
 #[local] Existing Instance measurable_R.
 Section Azuma.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     (F : nat -> (X -> HProp) -> Type) `{!IsFiltration F}
     (Y : nat -> X -> R) `{!IsMartingale (pmeasure P) F Y}.

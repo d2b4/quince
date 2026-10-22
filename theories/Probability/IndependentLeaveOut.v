@@ -15,7 +15,7 @@
     [E [u (S) (f i)²] = E u (S) E (f i)²], with [S] the sum without
     [f i] ([leave_out_moments]).
 
-    As in IndependentBlock, which this file follows with a block of
+    As in IndependentBlockSigma, which this file follows with a block of
     indices before [n] instead of the indices below [n], the generated
     σ-algebra is read below the σ-algebra of [X], and Dynkin's theorem
     at every universe needs [HasTrChoice 0 nat]. Each measurability
@@ -37,7 +37,7 @@
 
     Layer: Probability.
     Dependencies: Independence, FiniteSelection, IndependentComplements,
-    IndependentProduct, IndependentBlock, LebesgueExpectation,
+    IndependentProduct, LebesgueExpectation,
     ProbabilityMeasure; Measure Integrable, MeasureUnique,
     SigmaGenerated, PiLambda, FiniteMeasure, MeasurableReal,
     MeasurableMap, Borel, SigmaAlgebra; Analysis Continuity; Reals
@@ -55,7 +55,7 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableRe
   FiniteMeasure PiLambda SigmaGenerated MeasureUnique.
 From Quince.Measure Require Import Integrable.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation FiniteSelection
-  Independence IndependentComplements IndependentProduct IndependentBlock.
+  Independence IndependentComplements IndependentProduct.
 
 Local Open Scope hierarchy_scope.
 
@@ -187,8 +187,8 @@ Section LeaveOut.
         unfold A' in w. rewrite update_eq in w. exact w.
   Qed.
 
-  (** The terms pass through measurable maps [h k], as in
-      IndependentBlock: composing [f k] with a map measurable between
+  (** The terms pass through measurable maps [h k]: composing [f k]
+      with a map measurable between
       two universes of Borel sets keeps the generated σ-algebra below
       the σ-algebra of [X], which [independent_product] needs. *)
   Context (h : nat -> R -> R) (hh : forall k, IsMeasurableMap (h k)).

@@ -6,8 +6,10 @@
     sum is the product of the exponentials, and the logarithm of a
     product of positive factors is the sum of their logarithms. If the
     products of a positive sequence tend to zero, so do the products of
-    its squares and the products started at any index. Example: the
-    product of [x, y] is [x y].
+    its squares and the products started at any index. A product is
+    linear in each factor, and the products of convergent sequences tend
+    to the product of the limits. Example: the product of [x, y] is
+    [x y].
 
     Re-proved from FormalML QLearn/infprod ([part_prod_n],
     [part_prod], [pos_part_prod_n], [pos_part_prod], [part_prod_n_S],
@@ -23,13 +25,15 @@
     [part_prod_n] over an interval and [part_prod] up to an index;
     positivity a hypothesis on a real sequence rather than [posreal]
     values; limits as [Un_cv] rather than Coquelicot's [is_lim_seq]. The
-    decrease in [n] for factors in [[0, 1]] is added (original).
+    decrease in [n] for factors in [[0, 1]], the sign from the factors
+    below [n] only, linearity in one factor and the limit of products
+    are added (original).
 
     Contents:
     1. Signs and bounds
     2. Splitting
     3. Exponentials and logarithms
-    4. Limits zero
+    4. Limits
     5. Examples
 
     Layer: Analysis.
@@ -85,6 +89,14 @@ Proof.
   - rewrite Rmult_1_r. exact (Rle_refl _).
 Qed.
 
+(** Only the factors below [n] need be non-negative. *)
+Lemma prod_range_nonneg_lt (a : nat -> R) (N : nat) (h : forall k, (k < N)%nat -> 0 ≤ a k)
+  : 0 ≤ prod_range a N.
+Proof.
+  induction N as [| N IH]; [exact (Rlt_le_incl _ _ Rlt_0_1) |].
+  exact (Rmult_le_pos _ _ (IH (fun k lt => h k (leq_succ_r lt))) (h N (leq_refl _))).
+Qed.
+
 (** * 2. Splitting *)
 
 (** The first [k + m] terms: the first [m], then [k] more from [m]. *)
@@ -105,6 +117,29 @@ Proof.
   rewrite !prod_range_S, IH. ring_paths.
 Qed.
 
+(** If [p n = a p₁ n + b p₂ n] and [p₁], [p₂] agree with [p] elsewhere,
+    then [Π_{k<N} p = a Π_{k<N} p₁ + b Π_{k<N} p₂] for [n < N]. *)
+Lemma prod_range_linear (p p1 p2 : nat -> R) (a b : R) (n : nat)
+  (hn : p n = a * p1 n + b * p2 n) (h1 : forall k, k <> n -> p1 k = p k)
+  (h2 : forall k, k <> n -> p2 k = p k) (N : nat) (lt : (n < N)%nat)
+  : prod_range p N = a * prod_range p1 N + b * prod_range p2 N.
+Proof.
+  induction N as [| N IH]; [destruct (not_lt_zero_r _ lt) |].
+  change (prod_range p N * p N = a * (prod_range p1 N * p1 N) + b * (prod_range p2 N * p2 N)).
+  destruct (dec (n = N)) as [e | ne].
+  - destruct e.
+    assert (q1 : prod_range p1 n = prod_range p n).
+    { apply fold_range_ext. intros k l. apply h1. intros q. destruct q. exact (lt_irrefl _ l). }
+    assert (q2 : prod_range p2 n = prod_range p n).
+    { apply fold_range_ext. intros k l. apply h2. intros q. destruct q. exact (lt_irrefl _ l). }
+    rewrite q1, q2, hn. ring_paths.
+  - assert (l : (n < N)%nat).
+    { pose proof (leq_pred' lt) as l. destruct (dec (n < N)%nat) as [q | q]; [exact q |].
+      destruct (ne (leq_antisym l (fst leq_iff_not_gt q))). }
+    assert (ne' : N <> n) by (intros q; exact (ne q^)).
+    rewrite (IH l), (h1 N ne'), (h2 N ne'). ring_paths.
+Qed.
+
 (** * 3. Exponentials and logarithms *)
 
 Lemma exp_sum_range (a : nat -> R) (n : nat)
@@ -122,7 +157,7 @@ Proof.
   rewrite prod_range_S, (ln_mult _ _ (prod_range_pos a h n) (h n)), IH. reflexivity.
 Qed.
 
-(** * 4. Limits zero *)
+(** * 4. Limits *)
 
 Lemma prod_lim_sqr (a : nat -> R) (l : Un_cv (prod_range a) 0)
   : Un_cv (prod_range (fun k => a k * a k)) 0.
@@ -142,6 +177,16 @@ Proof.
     exact (transport (Un_cv _) e (CV_scal _ _ _ (Un_cv_shift _ _ m l))).
 Qed.
 
+(** The products of convergent sequences tend to the product of the
+    limits. *)
+Lemma cv_prod_range (u : nat -> nat -> R) (l : nat -> R) (N : nat)
+  (h : forall k, (k < N)%nat -> Un_cv (u k) (l k))
+  : Un_cv (fun m => prod_range (fun k => u k m) N) (prod_range l N).
+Proof.
+  induction N as [| N IH]; [exact (Un_cv_const 1) |].
+  exact (CV_mult _ _ _ _ (IH (fun k lt => h k (leq_succ_r lt))) (h N (leq_refl _))).
+Qed.
+
 (** * 5. Examples *)
 
 Example prod_range_two (x y : R)
@@ -150,3 +195,14 @@ Proof. cbn. ring_paths. Qed.
 
 Example exp_sum_range_zero : exp (sum_range (fun _ => 0) 0) = 1.
 Proof. exact exp_0. Qed.
+
+Example prod_range_linear_two (a b c : R)
+  : prod_range (fun k => match k with O => a + b | _ => c end) 2
+    = 1 * prod_range (fun k => match k with O => a | _ => c end) 2
+      + 1 * prod_range (fun k => match k with O => b | _ => c end) 2.
+Proof.
+  refine (prod_range_linear _ _ _ 1 1 0 _ _ _ 2 _).
+  - cbn. ring_paths.
+  - intros [| k] ne; [destruct (ne idpath) | reflexivity].
+  - intros [| k] ne; [destruct (ne idpath) | reflexivity].
+Qed.

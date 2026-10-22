@@ -27,11 +27,11 @@
     MeasurableMap, Borel, SigmaAlgebra; Analysis Exp, InfiniteProduct;
     Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs, Sum;
     Hierarchy Operations, Notations, Ring, OrderedRing, HPropLattice, Subsets,
-    RangeSum; HoTT Basics, Types, ExcludedMiddle, Projective.
+    RangeSum; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle Projective.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Ring OrderedRing HPropLattice Subsets
   RangeSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Sum.
@@ -56,17 +56,10 @@ Example centred_sum_zero `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable
 
 Section Hoeffding.
 
-  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
+  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
   (** * 1. Sums of independent sub-Gaussian variables *)
-
-  Lemma independent_seq_compose (f : nat -> X -> R) (hi : IndependentRVSeq P f)
-    (h : nat -> R -> R) (hh : forall k, IsMeasurableMap (h k))
-    : IndependentRVSeq P (fun k x => h k (f k x)).
-  Proof.
-    intros A mA. exact (hi (fun k => preimage (h k) (A k)) (fun k => hh k _ (mA k))).
-  Qed.
 
   Theorem subgaussian_sum (f : nat -> X -> R) (hm : forall k, IsMeasurableMap (f k))
     (hi : IndependentRVSeq P f) (s2 : nat -> R) (hs : forall k, SubGaussian P (f k) (s2 k))
@@ -113,7 +106,7 @@ Section Hoeffding.
     Proof.
       pose (mu := fun k => expectation P (f k)).
       assert (hc : forall k, IsMeasurableMap (fun y : R => y - mu k)) by (intros k; exact _).
-      pose proof (independent_seq_compose f hi (fun k y => y - mu k) hc) as hi'.
+      pose proof (independent_seq_compose P f hi (fun k y => y - mu k) hc) as hi'.
       assert (hs : forall k, SubGaussian P (fun x => f k x - mu k) ((b k - a k) * (b k - a k) / 4)).
       { intros k. pose proof (integrable_between P (f k) (a k) (b k) (hf k)) as ik.
         assert (e : (b k - mu k - (a k - mu k)) = b k - a k) by ring_paths.

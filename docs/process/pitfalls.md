@@ -102,6 +102,17 @@ entry when the tool is fixed so that the trap is gone.
   `dec (stop_le tau n x)`. Before the events were pinned (2026-10-21) the
   same step silently lowered a lemma's events to `Set`, and the lemma
   failed only where a filtration used it (2026-10-19).
+- Composing a random variable with a map `R → R` moves its independence
+  a universe up: `independent_seq_compose` gives `h k ∘ g k` independence
+  at Borel sets one universe above `g`'s. So an induction cannot apply
+  its hypothesis to a new sequence `h k ∘ g k`; fix the sequence and
+  induct over the maps `h` (`Probability/IndependentBlock`'s
+  `expectation_prod_from`). Likewise a hypothesis `IsMeasurableMap q`
+  for `q : R → R` in an `assert` fixes source and target universes
+  equal, which no proof built from `measurable_real_max` or
+  `borel_continuous_R` meets; state what the proof uses instead, or
+  build the measurability of `x ↦ q (h x)` by `measurable_real_max (h k)`
+  at `h`'s own universes (2026-10-21).
 - A section `Let` whose body mentions `lintegral` (about forty universe
   parameters) made each lemma using it take tens of seconds to check; a
   `Local Notation` costs nothing (2026-10-19).
