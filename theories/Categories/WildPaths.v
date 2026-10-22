@@ -15,8 +15,8 @@
     [is2graph_paths], [is3graph_paths], [is01cat_paths], [is0gpd_paths],
     [is0functor_cat_postcomp_paths], [is0functor_cat_precomp_paths],
     [is1cat_paths], [is1gpd_paths]; the module names no author). The
-    (2,1)-category instance [is21cat_paths] waits for wild categories
-    (b); morphism extensionality is new here.
+    (2,1)-category instance [is21cat_paths] is in [WildTwoOneCat];
+    morphism extensionality is new here.
 
     Contents:
     1. The path graph and its 2-graph

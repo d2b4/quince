@@ -160,6 +160,12 @@
 | HoTT.WildCat.Equiv, Universe, Prod, Induced (the `HasEquivs` instances) | `theories/Categories/WildEquivInstances.v` | 1267 | adapted [122] |
 | HoTT.WildCat.Square | `theories/Categories/WildSquare.v` | 165 | reproved [123] |
 | HoTT.WildCat.PointedCat | `theories/Categories/WildPointed.v` | 115 | adapted [124] |
+| HoTT.WildCat.NatTrans (transformations, naturality, bundled natural transformations) | `theories/Categories/WildNatTrans.v` | 375 | reproved [125] |
+| HoTT.WildCat.NatTrans (natural equivalences, pointed transformations) | `theories/Categories/WildNatEquiv.v` | 375 | reproved [126] |
+| HoTT.WildCat.FunctorCat, Graph, Category | `theories/Categories/WildFunctorCat.v` | 272 | adapted [127] |
+| HoTT.WildCat.Bifunctor (bifunctors, their actions and laws, equivalences and squares) | `theories/Categories/WildBifunctor.v` | 502 | reproved [128] |
+| HoTT.WildCat.Bifunctor (flipping, composites, natural transformations, opposites) | `theories/Categories/WildBifunctorCompose.v` | 502 | reproved [129] |
+| HoTT.WildCat.TwoOneCat, Paths (`is21cat_paths`), Universe (`is21cat_type`) | `theories/Categories/WildTwoOneCat.v` | 375 | reproved [130] |
 
 Notes:
 
@@ -287,6 +293,12 @@ Notes:
 122. (the fields given as terms over Quince's classes; `catie_isequiv` a hint as upstream; the instances of `core Type` left out)
 123. (a square is a 2-cell from top then right to left then bottom, so its statement is mirrored; `gpdhom_square` used wherever a square is passed as a 2-cell, since `Square` would otherwise be read as a graph; `hinverse` and `vinverse` take equivalences as explicit arguments and are stated outside the section)
 124. (`zero_morphism` is the morphism to zero followed by the one out of it; `Build_IsPointedFunctor'` builds the equivalences explicitly where Coq-HoTT uses `rapply`)
+125. (composition diagrammatic, so `trans_comp alpha gamma` is `alpha` then `gamma`; the naturality square stated as the diagrammatic 2-cell; `NatTrans`, `nattrans_id`, `nattrans_comp`, `nattrans_prewhisker`, `nattrans_postwhisker` and `nattrans_op` renamed `WildNatTrans` and `wild_nattrans_*`, since section 7 has `NatTrans`; no coercion from naturality proofs to their squares; `trans_prewhisker` for a non-dependent codomain)
+126. (`natequiv_compose alpha beta` is `alpha` then `beta`; `nattrans_natequiv` renamed `wild_nattrans_natequiv`; `Build_NatEquiv'` names its instance argument; `natequiv_op` and `natequiv_inverse` built from projections rather than by destructing, so `hasequivs_fun01` computes; the notations `^*$` and `$@*` left out)
+127. (`Graph` and `Category` renamed `WildGraph` and `WildCategory`; `is01cat_fun01` split into `catid_fun01` and `catcomp_fun01`; `fun01_compose F G` and `fun11_compose F G` are `F` then `G`)
+128. (composition diagrammatic, so the two coherence fields are mirrored and swap names: Quince's `fmap11_is_fmap10_fmap01` is Coq-HoTT's `fmap11_is_fmap01_fmap10`; `fmap01_comp`, `fmap10_comp` and `fmap11_comp` take the morphisms in diagrammatic order; `Build_Is0Bifunctor''` passes `is0functor_prod_is0functor` explicitly)
+129. (the instances built as terms with their functor instances explicit, where Coq-HoTT uses `change` and `exact _`; `is0bifunctor_op'` and `is1bifunctor_op'` definitions rather than instances, as `is0functor_op'` is; `nattrans_flip` renamed `wild_nattrans_flip`)
+130. (every law mirrored into diagrammatic order, the unitor fields named for the Quince unit law they make natural; `is21cat_paths` by path induction, its whiskerings being `ap`, where Coq-HoTT cites `pentagon`, `triangulator` and the whiskering lemmas; `is21cat_type` proves the associator's naturality directly)
 
 On 2026-10-17 the thirty-one files that imported `canonical_names` only
 for its classes and notations (the `StatsBook/` directory, `Reals/Axioms`,

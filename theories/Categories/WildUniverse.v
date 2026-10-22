@@ -14,9 +14,9 @@
     [isterminal_unit_type], [is3graph_type], [is1cat_type_hom],
     [is1gpd_type_hom], [is1functor_cat_postcomp],
     [is1functor_cat_precomp]; the module names no author). The
-    equivalences of the universe ([hasequivs_type], [catie_isequiv]) and
-    its (2,1)-category structure ([is21cat_type]) wait for wild
-    categories (b).
+    equivalences of the universe ([hasequivs_type], [catie_isequiv]) are in
+    [WildEquivInstances], and its (2,1)-category structure
+    ([is21cat_type]) is in [WildTwoOneCat].
 
     Contents:
     1. Types and functions
