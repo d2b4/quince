@@ -36,8 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when section 7's profunctors landed
-(Coq-HoTT inventory node 25). Revise
+Last revised 2026-10-22, when the section 9 review recorded S9-4 and
+S9-5. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -716,4 +716,46 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+From the section 9 review of 2026-10-22:
+
+- **S9-4. Three algebra files over the line guideline split by
+  subject.** `Algebra/AmalgamatedFreeProduct` (300 lines) ends with the
+  free product (section 3, lines 203 to 300), the amalgamated product
+  over the trivial group, after the amalgamated product and its
+  universal property. `Algebra/IntegersOrder` (261 lines) ends with
+  induction over a model of the integers (section 4, lines 197 to 223)
+  and the ring homomorphisms out of a model (section 5, 224 to 261),
+  after the order. `Algebra/AbPushout` (259 lines) ends with the
+  pushouts of surjections and injections (section 3, 188 to 226) and
+  functoriality (section 4, 227 to 259), after the pushout and its
+  universal property. Fixing it puts each file under the guideline by
+  moving whole sections, names unchanged, so later ports land in the
+  file of their subject. Builds on it: `IntegersAbs` imports
+  `IntegersOrder`; `AbSESPushoutFunctor` and `AbSESPushoutLaws` import
+  `AbPushout`. Fix: one batch; the free product into a file of its
+  own, `IntegersOrder`'s sections 4 and 5 into one, `AbPushout`'s
+  sections 3 and 4 into one; imports updated where a moved declaration
+  is used, and the map rows of groups (c), number-system interfaces (a)
+  and abelian groups (b) naming the new files.
+- **S9-5. The structure identity principle is proved by hand for each
+  algebraic structure, and there is no precategory of abelian groups
+  or rings.** `Algebra/AbGroupPath` proves `equiv_path_abgroup` by an
+  identity system (lines 79 to 131); `Algebra/RingTransport` proves
+  `path_semiring`, `path_ring` and `path_cring` one at a time; since
+  2026-10-22 `Categories/Structure` proves the principle once, as
+  `isunivalent_structures` for a standard notion of structure over a
+  univalent precategory, and nothing in `Algebra/` uses it. With the
+  abelian groups and the rings as precategories of standard notions of
+  structure on `hset_precategory`, univalence, and so paths as
+  isomorphisms, comes from `isunivalent_structures`, and the
+  precategory of abelian groups, through `WildPreCategory`, is the
+  wild category the backlog's line on the `AbSES` functor instances
+  waits for. Builds on it: twelve `AbSES*` and `AbIntHom` files import
+  `AbGroupPath`; the functor and bifunctor instances of `AbSES.Pullback`,
+  `Pushout`, `BaerSum` and `Ext` wait on the precategory. Fix: one
+  batch; `abgroup_precategory` and `ring_precategory` (with semirings
+  and commutative rings as full subcategories or their own notions) in
+  a file under `Algebra/`, univalent by `isunivalent_structures`,
+  `equiv_path_abgroup` and the three ring path theorems derived from
+  that univalence or shown to agree with it, and the backlog line
+  updated to name the precategory.

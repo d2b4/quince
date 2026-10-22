@@ -226,6 +226,16 @@ entry when the tool is fixed so that the trap is gone.
   or use `ismodulehom_qr_rec` when the map is a ring homomorphism
   (2026-10-21, defect S16-4).
 
+- In a `PreCategory` built on a product with an opposite, such as
+  `prod_precategory (opposite C) C`, `cat_comp (fst f) h` takes its
+  `CatComp` from the type of `fst f`, the opposite's, and a term or a
+  proof step over `C` fails to unify ("Unable to unify cat_compm C
+  ..."); `@cat_comp C _ _` leaves the instance an unsolved goal. Give
+  it as `@cat_comp C (cat_hom C) (cat_compm C) a b c f g`, as
+  `Yoneda.yoneda_obj` does, and prove each law as a lemma over `C`
+  alone, applied by `exact`, rather than by `assoc` steps in the
+  product (2026-10-22, `Categories/Profunctor`).
+
 ## Wild categories
 
 - `$==` is notation for `hom` at any level, so a cast
