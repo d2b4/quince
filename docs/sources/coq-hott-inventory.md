@@ -350,7 +350,9 @@ named, with the same text.
 17. Section 9, short exact sequences of abelian groups (a), split on
     2026-10-22 into (a), (a2) and (a3), `Algebra/AbSES/Core` in three
     parts, and (a4), the rest; (a) landed 2026-10-22 in
-    `Algebra/AbGroupPath`, `AbSES` and `AbSESPath`:
+    `Algebra/AbGroupPath`, `AbSES` and `AbSESPath`, (a2)
+    2026-10-22 in `Algebra/AbSESWild`, `AbSESPathData` and
+    `AbSESLoops`:
     `Algebra/AbSES`, `Algebra/AbSES/Core`, `Algebra/AbSES/DirectSum`,
     `Algebra/AbSES/Pullback`, `Algebra/AbSES/Pushout`.
 18. Section 9, short exact sequences of abelian groups (b), Ext:

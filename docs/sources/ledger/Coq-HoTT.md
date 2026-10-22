@@ -212,6 +212,9 @@
 | HoTT.Algebra.AbGroups.AbelianGroup (`equiv_path_abgroup`), with HoTT.Algebra.Groups.Group (`equiv_path_group'`) | `theories/Algebra/AbGroupPath.v` | 333 | reproved [173] |
 | HoTT.Algebra.AbSES.Core (`AbSES'` to `iscomplex_abses`, `short_five_lemma`) | `theories/Algebra/AbSES.v` | 753 | reproved [174] |
 | HoTT.Algebra.AbSES.Core (`abses_path_data_iso` to `path_abses`) | `theories/Algebra/AbSESPath.v` | 753 | reproved [175] |
+| HoTT.Algebra.AbSES.Core (`isgraph_abses_path_data` to `hasmorext_abses`) | `theories/Algebra/AbSESWild.v` | 753 | reproved [176] |
+| HoTT.Algebra.AbSES.Core (`equiv_path_abses_1` to `equiv_ptransformation_phomotopy`) | `theories/Algebra/AbSESPathData.v` | 753 | reproved [177] |
+| HoTT.Algebra.AbSES.Core (`abses_endomorphism_trivial` to `hom_loops_data_abses`) | `theories/Algebra/AbSESLoops.v` | 753 | reproved [178] |
 
 Notes:
 
@@ -397,3 +400,6 @@ Coq-HoTT's law classes.
 173. (over the record `AbGroup`; an isomorphism is an equivalence preserving the operation, as `GroupIsomorphism`; the identity system is contracted with `path_abgroup_structure`, Quince's own, and `abgroup_iso_ind`, induction on isomorphisms, is Quince's own)
 174. (the five properties of the two maps are one field, the proposition `IsAbSES`; exactness is `GroupExact.IsGroupExact`, where Coq-HoTT's is `IsExact (Tr (-1))` of pointed maps; the split sequence is the definition `abses_split`; the short five lemma is `short_five_lemma_abses`, as `Categories/FiveLemma` has `short_five_lemma`; the record is the type, without Coq-HoTT's pointed `AbSES`)
 175. (the identity system is contracted directly with `abgroup_iso_ind`, where Coq-HoTT goes through `issig_abses` and its transport lemmas)
+176. (the 2-cells are stated as homotopies of the maps of middles, where Coq-HoTT induces them from the wild category of groups with `isgraph_induced`; composition is diagrammatic; `hasmorext_abses` is a composite of equivalences where Coq-HoTT uses `equiv_path_groupisomorphism`)
+177. (the pointed type of sequences is `pabses B A`, as the record `AbSES` is a type here; `equiv_path_absesV_1` holds by `idpath`, and the beta laws close with `path_mor` where Coq-HoTT uses `gpd_strong_rev_1` and `equiv_path_groupisomorphism`)
+178. (a homomorphism `B -> A` is a map with `IsGroupHom`; the endomorphism of the split sequence is `abses_split_endo`, `(a, b) |-> (a + f b, b)`, Quince's own, where Coq-HoTT builds it with `ab_biprod_rec` and `ab_biprod_corec`)
