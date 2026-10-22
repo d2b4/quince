@@ -3,8 +3,8 @@
     2-cell, hence an equivalence, and natural; the twist
     [x * (y * z) -> y * (x * z)] likewise, with its laws against the
     projections and the pairing. The twist is what Coq-HoTT builds the
-    associator of the cartesian monoidal structure from; that structure
-    waits on section 7's wild categories (e2b).
+    associator of the cartesian monoidal structure from, in
+    [WildBinProductsAssoc] and [WildBinProductsMonoidal].
 
     Composition is diagrammatic, as in [WildCore].
 

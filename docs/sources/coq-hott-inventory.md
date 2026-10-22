@@ -25,7 +25,7 @@ Every module is in exactly one of three places:
 
 Counts: 213 covered, 17 in existing nodes, 130 in 18 new nodes (since
 2026-10-22, when nodes 1 to 11, (c) to (c3) of node 12, node 13 and (e)
-and (e2) of node 14 landed;
+to (e2b) of node 14 landed;
 `WildCat/SetoidRewrite`, blocked, is counted in node 12).
 Modules are named by their path under Coq-HoTT's `theories/`.
 
@@ -241,13 +241,15 @@ products) are not restated for wild categories with set homs.
   `WildPullbacks`, `WildEpiStable` (section 7's wild categories (d),
   2026-10-22): `WildCat/Products`, `WildCat/Coproducts`,
   `WildCat/Pullbacks`, `WildCat/EpiStable`. The associators and
-  monoidal instances of products and coproducts moved to node 14; the
-  abelian part of `EpiStable` and its tactics to node 16.
+  monoidal instances of products and coproducts are in
+  `WildBinProductsAssoc`, `WildBinProductsMonoidal` and
+  `WildBinCoproductsMonoidal` (node 14's (e2b), 2026-10-22); the
+  abelian part of `EpiStable` and its tactics moved to node 16.
 - `Categories/WildMonoidal`, `WildBraiding`, `WildSymmetricMonoidal`,
   `WildMonoidalCoherence` (section 7's wild categories (e),
   2026-10-22): `WildCat/Monoidal`. Its `ismonoidal_op'` and
-  `issymmetricmonoidal_op'` moved to (e2b) of node 14, where the
-  cocartesian structure uses them.
+  `issymmetricmonoidal_op'` are in `WildMonoidalOp` (node 14's (e2b),
+  2026-10-22), where the cocartesian structure uses them.
 - `Categories/WildTwist`, `WildTwistMonoidal`, `WildTwistHexagon`
   (section 7's wild categories (e2), 2026-10-22):
   `WildCat/MonoidalTwistConstruction`.
@@ -320,11 +322,11 @@ named, with the same text.
     monoidal instances moved to node 14, and `EpiStable`'s
     `IsAbEpiStable` and diagram-chasing tactics to node 16.
 14. Section 7, wild categories, split on 2026-10-22: (e)
-    `WildCat/Monoidal` and (e2) `WildCat/MonoidalTwistConstruction`,
-    landed 2026-10-22, now under "Covered"; (e2b) the associators and
-    monoidal instances of `WildCat/Products` and `Coproducts`, and
-    `Monoidal`'s `ismonoidal_op'` and `issymmetricmonoidal_op'`, split
-    from (e2) on 2026-10-22; (e3) `Algebra/Categorical/MonoidObject`.
+    `WildCat/Monoidal`, (e2) `WildCat/MonoidalTwistConstruction` and
+    (e2b) the associators and monoidal instances of `WildCat/Products`
+    and `Coproducts` with `Monoidal`'s `ismonoidal_op'` and
+    `issymmetricmonoidal_op'`, landed 2026-10-22, now under "Covered";
+    (e3) `Algebra/Categorical/MonoidObject`.
 15. Section 7, wild categories (f): `WildCat/Displayed`,
     `WildCat/DisplayedEquiv`.
 16. Section 7, wild categories (g): `WildCat/AbEnriched`,

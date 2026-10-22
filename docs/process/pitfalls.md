@@ -218,6 +218,28 @@ entry when the tool is fixed so that the trap is gone.
   or use `ismodulehom_qr_rec` when the map is a ring homomorphism
   (2026-10-21, defect S16-4).
 
+## Wild categories
+
+- `$==` is notation for `hom` at any level, so a cast
+  `(t : cat_comp f g $== h)` elaborates as a 1-cell hom and fails.
+  Name a 2-cell type as `@hom (@hom A _ a b) (is2graph_hom a b) f g`
+  (2026-10-22, `Categories/WildBinCoproductsMonoidal`).
+- Finding where a law applies in a long composite by `refine` with
+  holes at each position, inside `first`, timed out: a failed attempt
+  unfolds `cate_fun` of the twist associator, and without
+  `solve_constraints` a postponed constraint escapes `first`. Match the
+  composite syntactically in Ltac and build the 2-cell with the law's
+  arguments given, as `WildBinProductsMonoidal`'s `redex` does
+  (2026-10-22).
+- A 2-cell of `wild_op A` cast inline to `A`'s type, `pose (p := (t :
+  T))`, hung the compile; `pose (p := t)`, then a second `pose` casting
+  the let-bound `p`, checks at once. Likewise an equivalence of the
+  opposite named at `A`'s `CatEquiv` (2026-10-22).
+- An `Example` at `Type` whose statement needs `HasEquivs Type` fails
+  with undefined evars, or a universe error at `idpath`, when the file
+  does not import `WildUniverse`, where those instances live
+  (2026-10-22).
+
 ## rocq-mcp
 
 - A state returned as `last_valid_state_id` after a failed

@@ -11,11 +11,11 @@
     Re-proved from Coq-HoTT WildCat.Monoidal
     ([cat_symm_tensor_hexagon_inv_assoc], [ismonoidal_op],
     [issymmetricmonoidal_op]; the module names no author). The
-    converses [ismonoidal_op'] and [issymmetricmonoidal_op'] wait on
-    section 7's wild categories (e2b), whose cocartesian structure uses
-    them: the opposite of the opposite has [A]'s 1-category up to
-    conversion but not its equivalences, since [hasequivs_op] takes an
-    inverse through [cate_fun], so they need a proof of their own.
+    converses [ismonoidal_op'] and [issymmetricmonoidal_op'] are in
+    [WildMonoidalOp]: the opposite of the opposite has [A]'s 1-category
+    up to conversion but not its equivalences, since [hasequivs_op]
+    takes an inverse through [cate_fun], so they need a proof of their
+    own.
 
     Contents:
     1. Inverting a 2-cell

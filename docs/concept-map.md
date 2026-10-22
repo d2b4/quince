@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when wild categories (e2) landed. Revise
+Last revised 2026-10-22, when wild categories (e2b) landed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -253,7 +253,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Wild categories (d): indexed and binary products and coproducts, their functors, swap and twist; pullbacks; epi-stable categories, lifts of generalized elements, mono-epi cancellation | present | Quince `Categories/WildProducts`, `WildBinProducts`, `WildBinProductsFunctor`, `WildBinProductsSym`, `WildCoproducts`, `WildBinCoproducts`, `WildPullbacks`, `WildEpiStable`; Coq-HoTT `WildCat.Products`, `Coproducts`, `Pullbacks`, `EpiStable`; Coq-HoTT inventory node 13 |
 | Wild categories (e): monoidal and symmetric monoidal wild categories; associators, unitors, braidings, the triangle, pentagon and hexagon identities, the opposite monoidal structure; Kelly's coherences; lax monoidal functors | present | Quince `Categories/WildMonoidal`, `WildBraiding`, `WildSymmetricMonoidal`, `WildMonoidalCoherence`; Coq-HoTT `WildCat.Monoidal`; Coq-HoTT inventory node 14; split from the monoidal node 2026-10-22 |
 | Wild categories (e2): the twist construction of a symmetric monoidal structure from a braiding, a self-inverse natural twist, a right unitor and three coherences; a hexagon of twists | present | Quince `Categories/WildTwist`, `WildTwistMonoidal`, `WildTwistHexagon`; Coq-HoTT `WildCat.MonoidalTwistConstruction`; Coq-HoTT inventory node 14; split from (e2b) 2026-10-22 |
-| Wild categories (e2b): the cartesian and cocartesian monoidal structures of binary products and coproducts; the converse of the opposite monoidal structure | absent | Coq-HoTT `WildCat.Products`, `Coproducts`, `Monoidal` (`ismonoidal_op'`); Coq-HoTT inventory node 14; needs (d), (e) and (e2) |
+| Wild categories (e2b): the cartesian and cocartesian monoidal structures of binary products and coproducts; the converse of the opposite monoidal structure | present | Quince `Categories/WildBinProductsAssoc`, `WildBinProductsMonoidal`, `WildMonoidalOp`, `WildBinCoproductsMonoidal`; Coq-HoTT `WildCat.Products`, `Coproducts`, `Monoidal` (`ismonoidal_op'`); Coq-HoTT inventory node 14; the pentagon and hexagon by a local projection-chasing tactic |
 | Wild categories (e3): monoid and comonoid objects in a monoidal wild category; categories whose homs are monoids | absent | Coq-HoTT `Algebra.Categorical.MonoidObject`; Coq-HoTT inventory node 14; needs (e2b) |
 | Wild categories (f): displayed wild categories and their equivalences | absent | Coq-HoTT `WildCat.Displayed`, `DisplayedEquiv`; Coq-HoTT inventory node 15; needs (c) |
 | Wild categories (g): categories enriched in abelian groups; homological algebra, exact sequences and the snake-shaped connecting maps in them | absent | Coq-HoTT `WildCat.AbEnriched`, `HomologicalAlgebra`; Coq-HoTT inventory node 16; needs (d) and section 9's abelian groups (b) |
