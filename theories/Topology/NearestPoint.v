@@ -17,9 +17,8 @@
     characterisation.
 
     Contents:
-    1. Two real inequalities
-    2. Nearest points are unique
-    3. The angle at a nearest point
+    1. Nearest points are unique
+    2. The angle at a nearest point
 
     Layer: Topology.
     Dependencies: Metric, InnerNorm, Parallelogram; LinearAlgebra InnerProduct;
@@ -42,18 +41,7 @@ From Quince.Topology Require Import Metric InnerNorm Parallelogram.
 
 Local Open Scope hierarchy_scope.
 
-(** * 1. Two real inequalities *)
-
-Lemma square_le (a b : R) (ha : 0 ≤ a) (p : a ≤ b) : a * a ≤ b * b.
-Proof.
-  exact (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ ha p)
-           (Rmult_le_compat_l _ _ _ (Rle_trans _ _ _ ha p) p)).
-Qed.
-
-Lemma Rle_of_eq (a b : R) (e : a = b) : a ≤ b.
-Proof. destruct e. exact (Rle_refl a). Qed.
-
-(** * 2. Nearest points are unique *)
+(** * 1. Nearest points are unique *)
 
 Section Nearest.
 
@@ -98,7 +86,7 @@ Section Nearest.
     refine (path_sigma_hprop (y; h) (y'; h') (nearest_unique C cC x y y' h h')).
   Defined. (* data: an instance whose fields are computed with *)
 
-  (** * 3. The angle at a nearest point *)
+  (** * 2. The angle at a nearest point *)
   Lemma nearest_of_inner (C : V -> HProp) (x y : V) (cy : C y)
     (h : forall z, C z -> ip (x - y) (z - y) ≤ 0)
     : IsNearest C x y.

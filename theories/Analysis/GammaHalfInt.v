@@ -18,29 +18,20 @@
     Dependencies: Reals Axioms, Ring, Order, Inequalities, Pow; Analysis
     Rpower, Sqrt, Pi, TaylorPoly, GammaReal, GammaConvex,
     GammaRecurrence, GammaHalf; Numbers Linarith; Hierarchy Operations,
-    Notations, Orders, Field; HoTT Basics, Types,
+    Notations, Orders, Field, OrderedSquares; HoTT Basics, Types,
     Truncations, ExcludedMiddle, Spaces.Nat.Core; Stdlib Setoid,
     Morphisms, Ring, Field.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Field.
+From Quince.Hierarchy Require Import Operations Notations Orders Field OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Pow.
 From Quince.Analysis Require Import Rpower Sqrt Pi TaylorPoly GammaReal GammaConvex
   GammaRecurrence GammaHalf.
 From Quince.Numbers Require Import Linarith.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
-
-Lemma Rle_of_paths (a b : R) (e : a = b) : a ≤ b.
-Proof. destruct e. exact (Rle_refl a). Qed.
-
-Lemma sq_le_of_le (a b : R) (ha : 0 ≤ a) (ab : a ≤ b) : a * a ≤ b * b.
-Proof.
-  pose proof (Rmult_le_compat_r a a b ha ab).
-  pose proof (Rmult_le_compat_l b a b (Rle_trans _ _ _ ha ab) ab). linarith.
-Qed.
 
 Lemma INR_half_pos (n : nat) : 0 < INR n + / 2.
 Proof. pose proof (INR_nonneg n). pose proof Rinv_2_pos. linarith. Qed.
@@ -107,8 +98,8 @@ Section HalfIntegers.
     specialize (c h1 hz).
     assert (e : 1 - / 2 = (/ 2 : R)) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
     rewrite (ap (Rpower (gamma y hy)) e) in c.
-    refine (Rle_trans _ _ _ (sq_le_of_le _ _ (Rlt_le_incl _ _ (gamma_pos _ hz)) c) _).
-    apply Rle_of_paths.
+    refine (Rle_trans _ _ _ (square_le _ _ (Rlt_le_incl _ _ (gamma_pos _ hz)) c) _).
+    apply Rle_of_eq.
     refine (_ @ ap011 mult (Rpower_half_sq _ (gamma_pos x hx)) (Rpower_half_sq _ (gamma_pos y hy))).
     ring_paths.
   Qed.
@@ -128,7 +119,7 @@ Section HalfIntegers.
       field_paths. exact (Rlt_Req_neq' _ Rlt_0_2). }
     rewrite e in c. rewrite (Rfact_S n) in *.
     refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (INR_S_pos n)) c) _).
-    apply Rle_of_paths. ring_paths.
+    apply Rle_of_eq. ring_paths.
   Qed.
 
   (** [(m!)² ≤ (m + 1 / 2) Γ (m + 1 / 2)²] for [m = n + 1], from
@@ -147,7 +138,7 @@ Section HalfIntegers.
     rewrite e in c. change (gamma _ (INR_half_pos (S n))) with (gamma_half_int (S n)) in c.
     change (gamma _ (INR_half_pos (S (S n)))) with (gamma_half_int (S (S n))) in c.
     rewrite (gamma_half_int_succ (S n)) in c.
-    refine (Rle_trans _ _ _ c _). apply Rle_of_paths. ring_paths.
+    refine (Rle_trans _ _ _ c _). apply Rle_of_eq. ring_paths.
   Qed.
 
 End HalfIntegers.

@@ -92,21 +92,15 @@ Qed.
 
 (** * 2. Weights *)
 
-Lemma Rplus_nonneg_zero (a b : R) (ha : 0 ≤ a) (hb : 0 ≤ b) (e : a + b = 0) : a = 0.
-Proof.
-  apply Rle_antisym; [| exact ha].
-  exact (Rle_rewrite_r e (Rle_plus_nonneg a b hb)).
-Qed.
-
 Lemma sum_nonneg_zero (w : nat -> R) (hw : forall i, 0 ≤ w i) (n : nat)
   (z : sum_f_R0 w n = 0) (i : nat) (p : (i <= n)%nat)
   : w i = 0.
 Proof.
   revert i p z. induction n as [| n IH]; intros i p z.
   - destruct (path_zero_leq_zero_r _ p)^. exact ((Rplus_0_l _)^ @ z).
-  - pose proof (Rplus_nonneg_zero _ _ (cond_pos_sum w n hw) (hw (S n)) z) as zn.
+  - pose proof (nonneg_plus_zero_l _ _ (cond_pos_sum w n hw) (hw (S n)) z) as zn.
     destruct (leq_succ_dichotomy p) as [e | q].
-    + destruct e^. refine (Rplus_nonneg_zero _ _ (hw (S n)) (cond_pos_sum w n hw) _).
+    + destruct e^. refine (nonneg_plus_zero_l _ _ (hw (S n)) (cond_pos_sum w n hw) _).
       exact (Rplus_comm _ _ @ z).
     + exact (IH i q zn).
 Qed.

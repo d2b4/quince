@@ -1,7 +1,7 @@
 (** Squares and differences in ordered rings and ordered fields: the
     sign of a difference, multiplication by a non-negative element is
-    monotone, as is the product of two non-negative increasing pairs,
-    a sum of two non-negative elements vanishes only when both do; in
+    monotone, as is the product of two non-negative increasing pairs
+    and so squaring on the non-negative elements, a sum of two non-negative elements vanishes only when both do; in
     an ordered field a square is non-negative, vanishes only at zero,
     and a non-negative element bounds every element whose square its
     square bounds, so non-negative square roots are unique;
@@ -10,7 +10,7 @@
     Euclidean norm.
 
     Original. The statement list is Mathlib's Algebra.Order.Ring.Lemmas
-    ([sub_nonneg], [mul_le_mul_of_nonneg_left], [mul_le_mul],
+    ([sub_nonneg], [mul_le_mul_of_nonneg_left], [mul_le_mul], [mul_self_le_mul_self],
     [add_eq_zero_iff_of_nonneg],
     [mul_self_nonneg], [mul_self_eq_zero], [abs_le_of_sq_le_sq],
     [mul_self_inj], [nonneg_of_mul_nonneg_right]); the
@@ -74,6 +74,10 @@ Section OrderedRingSquares.
   Lemma mult_le_both (a b c d : A) (ha : 0 ≤ a) (hc : 0 ≤ c) (ab : a ≤ b) (cd : c ≤ d)
     : a * c ≤ b * d.
   Proof. exact (transitivity (mult_le_r c a b hc ab) (mult_le_l b c d (transitivity ha ab) cd)). Qed.
+
+  (** Squaring is monotone on the non-negative elements. *)
+  Lemma square_le (a b : A) (ha : 0 ≤ a) (p : a ≤ b) : a * a ≤ b * b.
+  Proof. exact (mult_le_both a b a b ha ha p p). Qed.
 
   (** Two non-negative elements with sum zero are zero. *)
   Lemma nonneg_plus_zero_l (x y : A) (hx : 0 ≤ x) (hy : 0 ≤ y) (e : x + y = 0) : x = 0.

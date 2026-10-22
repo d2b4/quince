@@ -673,18 +673,4 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-From the section 5 review of 2026-10-22:
-
-- **S5-12. Small order facts over `R` are proved twice.**
-  `GammaHalfInt`'s `Rle_of_paths` and `sq_le_of_le` are
-  `Topology/NearestPoint`'s `Rle_of_eq` and `square_le`;
-  `ConvexSet`'s `Rplus_nonneg_zero` is `Hierarchy/OrderedSquares`'
-  `nonneg_plus_zero_l` at `R`; `IntermediateValue`'s `Rhalf_lt_self` is
-  `Rolle`'s `Rhalf_lt`. `square_le` and `Rle_of_eq` sit in a topology
-  file, out of the way of the analysis files that need them. Fixing it
-  leaves one copy of each where every layer can find it. Built on it:
-  `Rle_of_eq` in five `Topology/` files, `square_le` in three,
-  `Rhalf_lt_self` in six `Analysis/` files. Fix, one batch:
-  `square_le` (for an ordered ring) in `OrderedSquares` and `Rle_of_eq`
-  in `Reals/Order`, `Rhalf_lt_self` kept; the other copies deleted and
-  their users citing these.
+None open.

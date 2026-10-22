@@ -19,7 +19,7 @@
     Layer: Analysis.
     Dependencies: Reals Axioms, Ring, Order, Inequalities, MinMax, Abs,
     Dist; Analysis Sequences, FunctionLimits, Continuity, Derivatives,
-    IntervalCover, ExtremeValue; Hierarchy Operations, Notations;
+    IntervalCover, ExtremeValue, IntermediateValue; Hierarchy Operations, Notations;
     Numbers Linarith; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
@@ -28,15 +28,12 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Abs Dist.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives IntervalCover
-  ExtremeValue.
+  ExtremeValue IntermediateValue.
 From Quince.Numbers Require Import Linarith.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Points near an interior point *)
-
-Lemma Rhalf_lt (m : R) : 0 < m -> m / 2 < m.
-Proof. intro. linarith. Qed.
 
 Lemma dist_interior (a b x y : R) : Rdist y x < Rmin (x - a) (b - x) -> prod (a < y) (y < b).
 Proof.
@@ -60,7 +57,7 @@ Proof.
   - destruct (Rle_lt_dec l 0) as [h | h]; [exact h |].
     refine (Trunc_rec _ (Hd l h)). intros [d1 [pd1 H1]].
     set (m := Rmin d1 d). pose proof (Rmin_pos _ _ pd1 pd) as pm. pose proof (Rhalf_pos m pm) as pk.
-    pose proof (Rlt_rewrite_l (Rabs_pos_eq _ (Rlt_le_incl _ _ pk))^ (Rhalf_lt m pm)) as km.
+    pose proof (Rlt_rewrite_l (Rabs_pos_eq _ (Rlt_le_incl _ _ pk))^ (Rhalf_lt_self m pm)) as km.
     pose proof (Rlt_rewrite_l (Rdist_0_r (m / 2))^ km) as km'.
     destruct (Rdist_lt_bounds _ _ _ (H1 (m / 2) (Rlt_neq _ pk) (Rlt_le_trans _ _ _ km' (Rmin_l _ _))))
       as [q _].
@@ -74,7 +71,7 @@ Proof.
     pose proof (Rlt_rewrite_l Ropp_0 (Ropp_lt_contravar _ _ h)) as nl.
     refine (Trunc_rec _ (Hd (- l) nl)). intros [d1 [pd1 H1]].
     set (m := Rmin d1 d). pose proof (Rmin_pos _ _ pd1 pd) as pm. pose proof (Rhalf_pos m pm) as pk.
-    pose proof (Rlt_rewrite_l (Rabs_Ropp (m / 2) @ Rabs_pos_eq _ (Rlt_le_incl _ _ pk))^ (Rhalf_lt m pm))
+    pose proof (Rlt_rewrite_l (Rabs_Ropp (m / 2) @ Rabs_pos_eq _ (Rlt_le_incl _ _ pk))^ (Rhalf_lt_self m pm))
       as km.
     pose proof (Rlt_rewrite_l (Rdist_0_r (- (m / 2)))^ km) as km'.
     assert (nz : - (m / 2) <> 0).

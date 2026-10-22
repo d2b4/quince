@@ -6,7 +6,8 @@
 
     This file provides:
     - Non-zero from strict inequality, and path disequalities as
-      [Req] disequalities (field side conditions)
+      [Req] disequalities (field side conditions); a path as an
+      inequality ([Rle_of_eq])
     - Decidable paths, by trichotomy (since 2026-10-20)
     - Convenience tactics (lra_ring, solve_nonzero, field_lra)
 
@@ -34,6 +35,11 @@ Proof.
 Qed.
 
 Definition Rlt_neq_neg (x : R) : x < 0 -> x <> 0 := OrderedField.ne_of_lt (H6 := R_strict_ordered_ring) x 0.
+
+(** A path as an inequality, for [linarith], which reads [≤] hypotheses
+    but not paths between compound terms. *)
+Lemma Rle_of_eq (a b : R) (e : a = b) : a ≤ b.
+Proof. destruct e. exact (Rle_refl a). Qed.
 
 (** A path disequality as the [Req] side condition [field] asks for. *)
 Lemma neq_not_Req (x y : R) : x <> y -> Logic.not (Req x y).
