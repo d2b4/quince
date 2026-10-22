@@ -19,7 +19,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/FunctionLimits.v` | original (the punctured neighbourhood with a truncated existential; `limit_pt` for Stdlib's `limit1_in` off the point) |
 | `theories/Analysis/Continuity.v` | original [1] |
 | `theories/Analysis/Derivatives.v` | original [2] |
-| `theories/Analysis/ChainRule.v` | original (the chain rule through the Caratheodory slope, by `R_decidable_paths`) |
+| `theories/Analysis/ChainRule.v` | original (the chain rule through the Caratheodory slope, by `R_decidable_paths`; affine substitutions, with translates and the reflection as cases) |
 | `theories/Analysis/CauchyComplete.v` | original [3] |
 | `theories/Analysis/MonotoneConvergence.v` | original (`growing_cv` under `ExcludedMiddle` as a section hypothesis, the statement implying LPO; sequences growing or shrinking from an index on, 2026-10-20) |
 | `theories/Analysis/IntervalCover.v` | original [4] |

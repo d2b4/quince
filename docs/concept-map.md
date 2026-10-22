@@ -130,7 +130,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Series: convergence of partial sums over `Reals/Sum`, linearity, the geometric series, comparison | present | Quince `Analysis/Series`, `PowLimit`, `GeometricSeries`; original, Rocq Stdlib `Rfunctions`, `PartSum`, `Rseries` for the statement list only. The comparison test for convergence belongs to the completeness row below |
 | Completeness: least upper bounds, monotone and Cauchy convergence | present | Quince `Reals/Completeness` (the tenth axiom of `R`, Stdlib `Raxioms.completeness` in shape), `Analysis/CauchyComplete` (constructive), `MonotoneConvergence` (under `ExcludedMiddle`) |
 | Limits of functions at a point and continuity: punctured neighbourhoods, the algebra of limits, uniqueness, continuity, composition, sequential continuity | present | Quince `Analysis/FunctionLimits`, `Continuity` (original; Stdlib `Rlimit`, `Ranalysis1` statement lists, the truncated existential in place of `exists`) |
-| Derivatives: the difference-quotient limit and the algebra of derivatives (constants, identity, sums, scalars, products, the chain rule, powers) | present | Quince `Analysis/Derivatives`, `ChainRule` (original; Stdlib `Ranalysis1`, `Ranalysis2`, `Rderiv` statement lists; the chain rule through the Caratheodory slope) |
+| Derivatives: the difference-quotient limit and the algebra of derivatives (constants, identity, sums, scalars, products, the chain rule, powers, affine substitutions) | present | Quince `Analysis/Derivatives`, `ChainRule` (original; Stdlib `Ranalysis1`, `Ranalysis2`, `Rderiv` statement lists; the chain rule through the Caratheodory slope) |
 | Extreme values: a function continuous on [a, b] is bounded there and attains its maximum and minimum | present | Quince `Analysis/IntervalCover`, `ExtremeValue` (under `ExcludedMiddle`); Stdlib `Rtopology`, `Ranalysis1` statement lists |
 | Rolle, the mean value theorem, monotonicity from the sign of the derivative | present | Quince `Analysis/Rolle`, `MeanValue` (under `ExcludedMiddle`); Stdlib `Rolle`, `MVT` statement lists |
 | Derivatives of `exp` and `ln` from the stub axioms: continuity of `exp`, `exp' = exp` by squeezing `exp h - 1` between `h` and `h / (1 - h)` (from `exp_ineq1_le` at `h` and `-h`), continuity of `ln` and `ln' x = 1 / x` for `x > 0` | present | Quince `Analysis/ExpDerivative`, `LnDerivative` (by a quadratic error bound), over `Exp`, `Ln`, `ChainRule`; original, Rocq Stdlib `Exp_prop`, `Rpower` for the statement list only; no new axiom |
@@ -675,17 +675,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 From the section 5 review of 2026-10-22:
 
-- **S5-10. The derivative of a translate is proved twice, and
-  `ChainRule` has no affine case.** `TrigIdentities`'
-  `derivable_pt_lim_shift` (`t ↦ g (t + y)`) and `DerivativeBound`'s
-  `derivable_shift` (`t ↦ u (x + t)`) state one law;
-  `TrigIdentities`' `derivable_pt_lim_reflect` (`t ↦ g (- t)`) and
-  `ConvexTangent`'s `derivable_pt_lim_line` (`t ↦ f (x + t d)`) are
-  further instances of precomposing with an affine map. Fixing it
-  gives the substitutions of the integration and Gamma files one lemma.
-  Built on it: three files. Fix, one batch: `derivable_pt_lim_affine`
-  (`t ↦ f (a + t d)`) in `ChainRule`, with the shift and the reflection
-  as its corollaries there; the four local lemmas deleted.
 - **S5-11. Real-power laws are proved for `Rpower` in the Gamma files
   while `RealPower` proves them for `power`.** `Analysis/Rpower` has six
   laws of `Rpower x y = exp (y ln x)`; `RealPower` proves the rest for

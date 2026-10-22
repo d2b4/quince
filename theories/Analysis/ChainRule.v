@@ -4,7 +4,10 @@
     and the derivative at 0, chosen by decidable paths in [R]; it is
     continuous at 0 exactly when [g] has that derivative, and it
     factors the difference quotient of a composite, which gives the
-    chain rule. Powers follow from products by induction.
+    chain rule. Powers follow from products by induction. Precomposing
+    with an affine map [t ↦ a + t d] multiplies the derivative by [d]
+    ([derivable_pt_lim_affine]); a translate and the reflection are its
+    cases.
 
     Original. The statements follow Rocq Stdlib's Ranalysis1.v and
     Ranalysis2.v in name ([derivable_pt_lim_comp],
@@ -16,6 +19,7 @@
     2. The Caratheodory slope
     3. The chain rule
     4. Powers
+    5. Affine substitutions
 
     Layer: Analysis.
     Dependencies: Reals Axioms, Ring, Order, Inequalities, Pow;
@@ -114,3 +118,36 @@ Proof.
     exact (derivable_pt_lim_ext (fun y => y * pow y (S n)) _ x _ (fun y => (pow_S y (S n))^)
              (derivable_pt_lim_mult _ _ x 1 _ (derivable_pt_lim_id x) IH)).
 Qed.
+
+(** * 5. Affine substitutions *)
+
+Lemma derivable_pt_lim_affine (f : R -> R) (a d x l : R)
+  : derivable_pt_lim f (a + x * d) l -> derivable_pt_lim (fun t => f (a + t * d)) x (l * d).
+Proof.
+  intro hf. refine (derivable_pt_lim_comp (fun t => a + t * d) f x d l _ hf).
+  refine (limit_value _ _ _ _ _ (derivable_pt_lim_plus _ _ x _ _ (derivable_pt_lim_const a x)
+            (derivable_pt_lim_mult _ _ x _ _ (derivable_pt_lim_id x) (derivable_pt_lim_const d x)))).
+  ring_paths.
+Qed.
+
+Lemma derivable_pt_lim_shift (f : R -> R) (a x l : R)
+  : derivable_pt_lim f (a + x) l -> derivable_pt_lim (fun t => f (a + t)) x l.
+Proof.
+  intro hf.
+  refine (derivable_pt_lim_ext (fun t => f (a + t * 1)) _ x _ (fun t => ap (fun z => f (a + z)) (Rmult_1_r t))
+            (limit_value _ _ _ _ (Rmult_1_r l) (derivable_pt_lim_affine f a 1 x l _))).
+  exact (transport (fun z => derivable_pt_lim f (a + z) l) (Rmult_1_r x)^ hf).
+Qed.
+
+Lemma derivable_pt_lim_reflect (f : R -> R) (x l : R)
+  : derivable_pt_lim f (- x) l -> derivable_pt_lim (fun t => f (- t)) x (- l).
+Proof.
+  intro hf.
+  refine (derivable_pt_lim_ext (fun t => f (0 + t * - (1))) _ x _ (fun t => ap f _)
+            (limit_value _ _ _ _ _ (derivable_pt_lim_affine f 0 (- (1)) x l _))); [ring_paths | ring_paths |].
+  refine (transport (fun z => derivable_pt_lim f z l) _ hf). ring_paths.
+Qed.
+
+Example derivable_pt_lim_affine_id (a d x : R)
+  : derivable_pt_lim (fun t => a + t * d) x (1 * d)
+  := derivable_pt_lim_affine (fun y => y) a d x 1 (derivable_pt_lim_id _).

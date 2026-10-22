@@ -91,23 +91,13 @@ Qed.
 
 (** * 3. The tangent inequality *)
 
-Lemma derivable_pt_lim_line (f : R -> R) (x d l : R) (hd : derivable_pt_lim f x l)
-  : derivable_pt_lim (fun t => f (x + t * d)) 0 (l * d).
-Proof.
-  refine (derivable_pt_lim_comp (fun t => x + t * d) f 0 d l _ _).
-  - refine (transport (derivable_pt_lim _ 0) _
-              (derivable_pt_lim_plus _ _ 0 _ _ (derivable_pt_lim_const x 0)
-                 (derivable_pt_lim_ext (fun t => d * t) _ 0 _ (fun t => Rmult_comm _ _)
-                    (derivable_pt_lim_scal d _ 0 _ (derivable_pt_lim_id 0))))).
-    ring_paths.
-  - refine (transport (fun z => derivable_pt_lim f z l) _ hd). ring_paths.
-Qed.
-
 Theorem tangent_of_convex (C : R -> HProp) (f : R -> R) (hf : IsConvexOn C f)
   (x y l : R) (cx : C x) (cy : C y) (hd : derivable_pt_lim f x l)
   : f x + l * (y - x) ≤ f y.
 Proof.
-  pose proof (limit_le_right _ _ (f y - f x) (derivable_pt_lim_line f x (y - x) l hd)) as h.
+  assert (hd0 : derivable_pt_lim f (x + 0 * (y - x)) l).
+  { refine (transport (fun z => derivable_pt_lim f z l) _ hd). ring_paths. }
+  pose proof (limit_le_right _ _ (f y - f x) (derivable_pt_lim_affine f x (y - x) 0 l hd0)) as h.
   refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rplus_le_compat_l (f x) _ _ (h _))));
     [ring_paths | ring_paths |].
   intros t pt t1.

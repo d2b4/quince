@@ -69,21 +69,12 @@ Section DerivativeBound.
     Let g (c : R) (s : R) : R := f (x + s) - f x - f' x * s - c * B / 2 * (s * s).
     Let g' (c : R) (s : R) : R := f' (x + s) - f' x - c * B * s.
 
-    Lemma derivable_shift (u u' : R -> R) (hu : forall y, derivable_pt_lim u y (u' y)) (s : R)
-      : derivable_pt_lim (fun t => u (x + t)) s (u' (x + s)).
-    Proof.
-      refine (limit_value _ _ _ _ _ (derivable_pt_lim_comp (fun t => x + t) u s
-                (0 + 1) (u' (x + s)) _ (hu (x + s)))).
-      - ring_paths.
-      - exact (derivable_pt_lim_plus _ _ s _ _ (derivable_pt_lim_const x s) (derivable_pt_lim_id s)).
-    Qed.
-
     Lemma derivable_g (c s : R) : derivable_pt_lim (g c) s (g' c s).
     Proof.
       refine (limit_value _ _ _ _ _
                 (derivable_pt_lim_minus _ _ s _ _
                    (derivable_pt_lim_minus _ _ s _ _
-                      (derivable_pt_lim_minus _ _ s _ _ (derivable_shift f f' hd s)
+                      (derivable_pt_lim_minus _ _ s _ _ (derivable_pt_lim_shift f x s _ (hd (x + s)))
                          (derivable_pt_lim_const (f x) s))
                       (derivable_pt_lim_scal (f' x) _ s _ (derivable_pt_lim_id s)))
                    (derivable_pt_lim_scal (c * B / 2) _ s _

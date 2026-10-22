@@ -6,8 +6,8 @@
     and [h = cos] the constant is [1]. For parity take
     [f x = sin (- x) + sin x] and [h x = cos x - cos (- x)]; for the
     addition formulas at fixed [y],
-    [f x = sin (x + y) - (sin x cos y + cos x sin y)] and
-    [h x = cos (x + y) - (cos x cos y - sin x sin y)].
+    [f x = sin (y + x) - (sin x cos y + cos x sin y)] and
+    [h x = cos (y + x) - (cos x cos y - sin x sin y)].
 
     Original; textbook statements and the textbook proof by
     derivatives. Under [ExcludedMiddle], as the derivatives of
@@ -77,39 +77,19 @@ Section Identities.
     rewrite sin_0, cos_0. ring_paths.
   Qed.
 
-  Lemma derivable_pt_lim_reflect (g g' : R -> R) (hg : forall x, derivable_pt_lim g x (g' x))
-    (x : R) : derivable_pt_lim (fun t => g (- t)) x (- g' (- x)).
-  Proof.
-    refine (derivable_pt_lim_value _ _ _ _ _
-              (derivable_pt_lim_comp (fun t => - t) g x _ _
-                 (derivable_pt_lim_opp _ _ _ (derivable_pt_lim_id x)) (hg (- x)))).
-    ring_paths.
-  Qed.
-
-  Lemma derivable_pt_lim_shift (g g' : R -> R) (hg : forall x, derivable_pt_lim g x (g' x))
-    (y x : R) : derivable_pt_lim (fun t => g (t + y)) x (g' (x + y)).
-  Proof.
-    refine (derivable_pt_lim_value _ _ _ _ _
-              (derivable_pt_lim_comp (fun t => t + y) g x _ _
-                 (derivable_pt_lim_plus _ _ _ _ _ (derivable_pt_lim_id x)
-                    (derivable_pt_lim_const y x)) (hg (x + y)))).
-    ring_paths.
-  Qed.
-
   Theorem sin_cos_neg (x : R) : (sin (- x) = - sin x) * (cos (- x) = cos x).
   Proof.
     pose (F t := sin (- t) + sin t). pose (G t := cos t - cos (- t)).
     assert (hF : forall t, derivable_pt_lim F t (G t)).
     { intro t. refine (derivable_pt_lim_value _ _ _ _ _
                          (derivable_pt_lim_plus _ _ _ _ _
-                            (derivable_pt_lim_reflect sin cos derivable_pt_lim_sin t)
+                            (derivable_pt_lim_reflect sin t _ (derivable_pt_lim_sin (- t)))
                             (derivable_pt_lim_sin t))).
       unfold G. ring_paths. }
     assert (hG : forall t, derivable_pt_lim G t (- F t)).
     { intro t. refine (derivable_pt_lim_value _ _ _ _ _
                          (derivable_pt_lim_minus _ _ _ _ _ (derivable_pt_lim_cos t)
-                            (derivable_pt_lim_reflect cos (fun u => - sin u)
-                               derivable_pt_lim_cos t))).
+                            (derivable_pt_lim_reflect cos t _ (derivable_pt_lim_cos (- t))))).
       unfold F. ring_paths. }
     assert (F0 : F 0 = 0) by (unfold F; rewrite Ropp_0, sin_0; ring_paths).
     assert (G0 : G 0 = 0) by (unfold G; rewrite Ropp_0; ring_paths).
@@ -122,12 +102,12 @@ Section Identities.
   Theorem sin_cos_plus (x y : R)
     : (sin (x + y) = sin x * cos y + cos x * sin y) * (cos (x + y) = cos x * cos y - sin x * sin y).
   Proof.
-    pose (F t := sin (t + y) - (sin t * cos y + cos t * sin y)).
-    pose (G t := cos (t + y) - (cos t * cos y - sin t * sin y)).
+    pose (F t := sin (y + t) - (sin t * cos y + cos t * sin y)).
+    pose (G t := cos (y + t) - (cos t * cos y - sin t * sin y)).
     assert (hF : forall t, derivable_pt_lim F t (G t)).
     { intro t. refine (derivable_pt_lim_value _ _ _ _ _
                          (derivable_pt_lim_minus _ _ _ _ _
-                            (derivable_pt_lim_shift sin cos derivable_pt_lim_sin y t)
+                            (derivable_pt_lim_shift sin y t _ (derivable_pt_lim_sin (y + t)))
                             (derivable_pt_lim_plus _ _ _ _ _
                                (derivable_pt_lim_mult _ _ _ _ _ (derivable_pt_lim_sin t)
                                   (derivable_pt_lim_const (cos y) t))
@@ -137,16 +117,17 @@ Section Identities.
     assert (hG : forall t, derivable_pt_lim G t (- F t)).
     { intro t. refine (derivable_pt_lim_value _ _ _ _ _
                          (derivable_pt_lim_minus _ _ _ _ _
-                            (derivable_pt_lim_shift cos (fun u => - sin u) derivable_pt_lim_cos y t)
+                            (derivable_pt_lim_shift cos y t _ (derivable_pt_lim_cos (y + t)))
                             (derivable_pt_lim_minus _ _ _ _ _
                                (derivable_pt_lim_mult _ _ _ _ _ (derivable_pt_lim_cos t)
                                   (derivable_pt_lim_const (cos y) t))
                                (derivable_pt_lim_mult _ _ _ _ _ (derivable_pt_lim_sin t)
                                   (derivable_pt_lim_const (sin y) t))))).
       unfold F. ring_paths. }
-    assert (F0 : F 0 = 0) by (unfold F; rewrite Rplus_0_l, sin_0, cos_0; ring_paths).
-    assert (G0 : G 0 = 0) by (unfold G; rewrite Rplus_0_l, sin_0, cos_0; ring_paths).
+    assert (F0 : F 0 = 0) by (unfold F; rewrite Rplus_0_r, sin_0, cos_0; ring_paths).
+    assert (G0 : G 0 = 0) by (unfold G; rewrite Rplus_0_r, sin_0, cos_0; ring_paths).
     destruct (harmonic_zero F G hF hG F0 G0 x) as [e1 e2]. unfold F, G in e1, e2.
+    rewrite (Rplus_comm x y).
     split.
     - refine (_ @ ap (fun z => z + (sin x * cos y + cos x * sin y)) e1 @ _); ring_paths.
     - refine (_ @ ap (fun z => z + (cos x * cos y - sin x * sin y)) e2 @ _); ring_paths.

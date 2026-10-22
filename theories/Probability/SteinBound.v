@@ -241,8 +241,7 @@ Section Stein.
     (hP : forall x, derivable_pt_lim Phi x (k x * std_normal x)) (x : R)
     : derivable_pt_lim (fun t => Phi (- t)) x ((fun t => - k (- t)) x * std_normal x).
   Proof.
-    refine (limit_value _ _ _ _ _ (derivable_pt_lim_comp (fun t => - t) Phi x (- (1)) _
-              (derivable_pt_lim_opp _ x _ (derivable_pt_lim_id x)) (hP (- x)))).
+    refine (limit_value _ _ _ _ _ (derivable_pt_lim_reflect Phi x _ (hP (- x)))).
     rewrite std_normal_opp. ring_paths.
   Qed.
 
