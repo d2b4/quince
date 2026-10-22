@@ -600,14 +600,14 @@ in Rocq.
 
 | Node | State | Sources |
 | --- | --- | --- |
-| Feedforward networks: layers, activations and networks as composites of affine maps, over section 16's tensor rows | absent | Original, following Telgarsky's notes; needs section 16's tensors as arrays |
-| ReLU networks in one dimension: exactly the continuous piecewise-linear functions; dense in the continuous functions on an interval | absent | Original, following Telgarsky's notes; needs the row above |
-| Universal approximation (a): sigmoidal networks on an interval, constructively | absent | Original, following Costarelli and Spigler; the AFP entry Sigmoid_Universal_Approximation (BSD), arXiv 2512.03635, for statement shapes |
-| Universal approximation (b): several variables, through the Stone-Weierstrass theorem | absent | Original, following Bach, chapter 9; needs (a) and section 12's Stone-Weierstrass row (b) |
-| Depth separation: a function computed by a deep ReLU network that shallow networks of subexponential width cannot approximate | absent | Original, following Telgarsky, COLT 2016; needs the ReLU row |
-| Generalisation of norm-bounded networks by Rademacher complexity | absent | Original, following Bartlett and Mendelson (2002) and Golowich, Rakhlin and Shamir (2018); needs section 20's Rademacher complexity (b) |
-| Implicit bias: gradient descent on separable logistic regression converges in direction to the maximum-margin separator | absent | Original, following Soudry et al., JMLR 2018; needs section 14's gradient descent (a) |
-| Far targets: convergence of gradient descent for over-parametrised networks; the neural tangent kernel | absent | Original, following Du et al., ICLR 2019, and Jacot, Gabriel and Hongler (2018) |
+| Feedforward networks: layers, activations and networks as composites of affine maps, over section 16's tensor rows | absent | Original, following Telgarsky's notes (v. 2021-10-27), eq. (1); needs section 16's tensors as arrays and reverse-mode automatic differentiation (c1)–(c2); [hint](hints/21-deep-networks.md) |
+| ReLU networks in one dimension: exactly the continuous piecewise-linear functions; dense in the continuous functions on an interval | absent | Original, following Bach, section 9.3.1, and Telgarsky's notes, Definition 5.1 and Lemma 5.1; needs the row above; [hint](hints/21-deep-networks.md) |
+| Universal approximation (a): sigmoidal networks on an interval, constructively | absent | Original, following Costarelli and Spigler, Anal. Theory Appl. 29 (2013); the AFP entry Sigmoid_Universal_Approximation (BSD), arXiv 2512.03635, Theorem 6.2, for statement shapes; needs the feedforward row; [hint](hints/21-deep-networks.md) |
+| Universal approximation (b): several variables, through the Stone-Weierstrass theorem | absent | Original, following Telgarsky's notes, section 2.2 (Lemma 2.3, Theorem 2.3); Bach, chapter 9; TorchLean, arXiv 2602.22631, Theorem F.1, for statement shapes; needs (a) or the ReLU row, and section 12's Stone-Weierstrass row (b); [hint](hints/21-deep-networks.md) |
+| Depth separation: a function computed by a deep ReLU network that shallow networks of subexponential width cannot approximate | absent | Original, following Telgarsky, COLT 2016, Theorem 1.1, in the ReLU case of Telgarsky's notes, Theorem 5.1; needs the ReLU row; [hint](hints/21-deep-networks.md) |
+| Generalisation of norm-bounded networks by Rademacher complexity | absent | Original, following Bartlett and Mendelson (2002), Theorem 12, Telgarsky's notes, Theorem 14.1, and Golowich, Rakhlin and Shamir (2018), Theorem 1; needs the feedforward row and section 20's Rademacher complexity (b); [hint](hints/21-deep-networks.md) |
+| Implicit bias: gradient descent on separable logistic regression converges in direction to the maximum-margin separator | absent | Original, following Soudry et al., JMLR 2018, Lemma 1 and Theorems 3 and 9; needs section 14's gradient descent (a) and section 12's Hilbert spaces (b); [hint](hints/21-deep-networks.md) |
+| Far targets: convergence of gradient descent for over-parametrised networks; the neural tangent kernel | absent | Original, following Du et al., ICLR 2019, Theorem 4.1, and Jacot, Gabriel and Hongler (2018), Theorems 1 and 2; needs the feedforward row and section 14's gradient descent (b); [hint](hints/21-deep-networks.md) |
 
 ## 22–30. Sections in their own files
 
