@@ -368,8 +368,11 @@ named, with the same text.
     `Pullback`'s and `Pushout`'s four functor instances on `AbGroup^op`:
     `Algebra/AbSES`, `Algebra/AbSES/Core`, `Algebra/AbSES/DirectSum`,
     `Algebra/AbSES/Pullback`, `Algebra/AbSES/Pushout`.
-18. Section 9, short exact sequences of abelian groups (b), Ext:
-    `Algebra/AbSES/BaerSum`, `Algebra/AbSES/Ext`,
+18. Section 9, short exact sequences of abelian groups (b), split on
+    2026-10-22 into (b), the Baer sum and Ext, landed 2026-10-22 in
+    `Algebra/AbSESBaerSum`, `AbSESBaerAssoc` and `AbExt` (without
+    `ishspace_abses` and the instances on `AbGroup^op`):
+    `Algebra/AbSES/BaerSum`, `Algebra/AbSES/Ext`; and (b2):
     `Algebra/AbSES/PullbackFiberSequence`, `Algebra/AbSES/SixTerm`.
 19. Section 7, constructions on precategories:
     `Categories/Category/Sigma`, `Categories/Category/Sigma/Core`,

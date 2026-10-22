@@ -2,7 +2,8 @@
     group [B], the homomorphisms [A -> B] are closed under the pointwise
     operation [(f + g) x = f x + g x], since [B] is commutative, under
     the constant unit and under pointwise inverses; under Funext they
-    form an abelian group. Precomposing with a homomorphism of groups
+    form an abelian group; the pointwise sum of two homomorphisms is
+    one, and so is negation in an abelian group. Precomposing with a homomorphism of groups
     and postcomposing with a homomorphism of abelian groups are
     homomorphisms between these groups.
 
@@ -61,6 +62,12 @@ Section Hom.
 
   Example hom_neg_apply (f : hom_carrier) (x : A) : (hom_neg f).1 x = invB (f.1 x) := idpath.
 
+  (** The pointwise sum of two homomorphisms, as a map. *)
+  Global Instance isgrouphom_pointwise_op (f g : A -> B)
+    `{hf : !IsGroupHom opA opB f} `{hg : !IsGroupHom opA opB g}
+    : IsGroupHom opA opB (fun x => opB (f x) (g x))
+    := (hom_add (f; hf) (g; hg)).2.
+
   (** * 2. The abelian group of homomorphisms *)
 
   Context `{Funext}.
@@ -86,6 +93,13 @@ Section Hom.
   Example ab_hom_unit : abgroup_unit ab_hom = hom_zero := idpath.
 
 End Hom.
+
+(** Negation in an abelian group is a homomorphism; not an instance,
+    as its map is a variable. *)
+Definition isgrouphom_abgroup_neg {B : Type} {opB : B -> B -> B} {eB : B} {invB : B -> B}
+  `{!IsAbGroup opB eB invB}
+  : IsGroupHom opB opB invB
+  := (hom_neg (opA := opB) (eB := eB) (invB := invB) (idmap; isgrouphom_id opB)).2.
 
 (** * 3. Pre- and postcomposition *)
 

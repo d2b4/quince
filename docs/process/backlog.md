@@ -18,6 +18,11 @@ maintain status columns. Pitfalls met while proving are in
   wild category of abelian groups and their homomorphisms.
   `AbSESPullbackLaws` and `AbSESPushoutLaws` have the laws they
   package; land the instances when that wild category is defined.
+  The same holds for `AbSES.BaerSum`'s bifunctor instances
+  (`is0bifunctor_abses'` to `is1bifunctor_abses`, left out of
+  `Algebra/AbSESBaerSum` and `AbSESBaerAssoc`) and `AbSES.Ext`'s
+  (`is0bifunctor_ext` to `is1bifunctor_abext`; `Algebra/AbExt` has
+  their laws as `ab_ext_pushout_id` to `ab_ext_pushout_pullback`).
 - 2026-10-22: `Algebra/OoGroup` leaves out Coq-HoTT's wild-category
   instances on `ooGroup` (they need pointed homotopies as the 2-cells
   of pointed maps, which `Categories/Wild*` does not yet state over
@@ -82,4 +87,5 @@ maintain status columns. Pitfalls met while proving are in
   variable in the Makefile would let a capped session lower it.
   It recurred on 2026-10-22 after `Hierarchy/Monoid` gained a lemma,
   and again that day after `Hierarchy/Group` gained the trivial group,
-  with the same remedy.
+  and after `Algebra/AbHom` gained two homomorphism lemmas, with the
+  same remedy.
