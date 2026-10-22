@@ -36,8 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when (b3) of short exact sequences landed the
-contravariant six-term exact sequence of `Hom` and `Ext`. Revise
+Last revised 2026-10-22, when (b4) of short exact sequences landed
+`Ext(Z/n, A) ≅ A/n`, closing Coq-HoTT inventory node 18. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -320,7 +320,7 @@ The theory of the structures whose predicates section 1 defines.
 | Short exact sequences of abelian groups (b): the Baer sum, an abelian group law on sequences up to paths that pushouts and pullbacks respect; `Ext¹` as an abelian group, zero exactly on split classes, trivial from a projective and conversely | present | Quince `Algebra/AbSESBaerSum`, `AbSESBaerAssoc`, `AbExt`; Coq-HoTT `Algebra.AbSES.BaerSum`, `Ext` (without `ishspace_abses` and the instances on `AbGroup^op`); Coq-HoTT inventory node 18; needs (a5), (a6) |
 | Short exact sequences of abelian groups (b2): pulling back along a sequence's projection, then its inclusion, is a fibre sequence `AbSES C A -> AbSES E A -> AbSES B A`; what splits on `B` descends to `C` | present | Quince `Algebra/AbSESPullbackPreimage`, `AbSESPullbackFiberSeq`, `AbSESPullbackExact`; Coq-HoTT `Algebra.AbSES.PullbackFiberSequence`; Coq-HoTT inventory node 18; needs (a5) and (b) |
 | Short exact sequences of abelian groups (b3): the contravariant six-term exact sequence of `Hom` and `Ext¹` | present | Quince `Algebra/AbSESSixTerm`, `AbSESSixTermExt`; Coq-HoTT `Algebra.AbSES.SixTerm` (to `isexact_ext_contra_sixterm_v`); Coq-HoTT inventory node 18; needs (b2) |
-| Short exact sequences of abelian groups (b4): `Hom(Z, A) ≅ A`, the integers projective, and `Ext¹(Z/n, A) ≅ A/n` for `n ≠ 0` | absent | Coq-HoTT `Algebra.AbSES.SixTerm` (from `cyclic'`), `Algebra.AbGroups.Z`, `Algebra.AbGroups.FreeAbelianGroup`; Coq-HoTT inventory node 18; needs (b3) |
+| Short exact sequences of abelian groups (b4): `Hom(Z, A) ≅ A`, the integers projective, and `Ext¹(Z/n, A) ≅ A/n` for `n ≠ 0` | present | Quince `Algebra/AbIntHom`, `AbExtCyclic`; Coq-HoTT `Algebra.AbSES.SixTerm` (from `cyclic'`), `Algebra.AbGroups.Z`, `Algebra.AbGroups.FreeAbelianGroup`; Coq-HoTT inventory node 18; needs (b3) |
 | Group structure (a): `p`-groups: the class equation, and Cauchy's theorem | absent | Mathlib (Apache-2.0, kept so; the licence gate and its ledger file come first), `GroupTheory.ClassEquation`, `PGroup`; needs the finite-groups row (cosets, Lagrange, actions and orbit-stabiliser); owner decision 2026-10-22 |
 | Group structure (b): Sylow's theorems I–III | absent | Mathlib (Apache-2.0, kept so; the licence gate and its ledger file come first), `GroupTheory.Sylow`; needs (a); owner decision 2026-10-22 |
 | Group structure (c): composition series and the Jordan–Hölder theorem | absent | Mathlib (Apache-2.0, kept so; the licence gate and its ledger file come first), `Order.JordanHolder`; needs the normal-subgroups row (quotients and the isomorphism theorems); owner decision 2026-10-22 |

@@ -39,8 +39,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Truncations.SeparatedTrunc.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group AlgebraStructures.
-From Quince.Algebra Require Import GroupHom AbHom KernelImage GroupExact QuotientGroup Biproduct AbGroupPath
-  AbSES AbSESPath AbSESMorphism AbSESKernel AbSESPushout AbSESPushoutLaws AbExt.
+From Quince.Algebra Require Import GroupHom AbHom KernelImage GroupExact QuotientGroup Biproduct
+  AbGroupPath AbSES AbSESPath AbSESMorphism AbSESKernel AbSESPushout AbSESPushoutLaws AbExt.
 
 Section SixTerm.
 
@@ -67,8 +67,8 @@ Section SixTerm.
   (** [0 -> Hom(B, G) -> Hom(E, G)] is exact: [E]'s projection is
       surjective, so precomposing with it is injective. *)
   Theorem isexact_abses_sixterm_i `{Funext}
-    : IsGroupExact (eC := abgroup_unit (abhom E G)) (grp_trivial_rec (eA := abgroup_unit (abhom B G)))
-        hom_p.
+    : IsGroupExact (eC := abgroup_unit (abhom E G))
+        (grp_trivial_rec (eA := abgroup_unit (abhom B G))) hom_p.
   Proof.
     apply (snd (iff_grp_isexact_injective _)).
     intros f g q. apply path_hom. intro b.

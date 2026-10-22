@@ -87,5 +87,6 @@ maintain status columns. Pitfalls met while proving are in
   variable in the Makefile would let a capped session lower it.
   It recurred on 2026-10-22 after `Hierarchy/Monoid` gained a lemma,
   and again that day after `Hierarchy/Group` gained the trivial group,
-  and after `Algebra/AbHom` gained two homomorphism lemmas, with the
-  same remedy.
+  and after `Algebra/AbHom` gained two homomorphism lemmas, and after
+  `Numbers/Int`'s group instance gained a universe, with the same
+  remedy.

@@ -18,6 +18,11 @@ in a declared type, so such a file writes `Type0` there (`int_pos`,
 `Frac`, `Q`), and registers its theory at `Set` explicitly where a
 universe survives in a body (`Add Ring Q_ring :
 Q_ring_theory@{Set Set Set}`).
+Minimization fixes a class instance at `Set`, and a structure record
+such as `IsAbGroup` is not cumulative, so an instance needed in every
+universe names its own: `isabgroup_plus_int@{u}` in `Numbers/Int`, for
+`Algebra/AbIntHom`'s `ab_int@{u}`, without which `Ext(Z, A)` is defined
+only for `A` in `Set` (found 2026-10-22).
 
 **One namespace.** The logical root is `Quince`: the `rocq.theory`
 named `Quince` in `theories/dune`, with `(include_subdirs qualified)`.

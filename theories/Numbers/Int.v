@@ -43,7 +43,9 @@ Example int_neg_two_times_two : - (2 : Int) * 2 = negS 3 := idpath.
 
 (** * 2. The commutative ring *)
 
-Global Instance isabgroup_plus_int : IsAbGroup (A := Int) plus zero neg.
+(** In every universe, so that [Algebra/AbIntHom]'s group of integers
+    is in every universe too. *)
+Global Instance isabgroup_plus_int@{u} : IsAbGroup@{u} (A := Int) plus zero neg.
 Proof.
   constructor.
   - constructor.
