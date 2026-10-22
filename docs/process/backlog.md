@@ -4,6 +4,26 @@ Open work, dated when added. Remove a line when it lands; do not
 maintain status columns. Pitfalls met while proving are in
 [pitfalls.md](pitfalls.md), not here.
 
+- 2026-10-21: owner decision (Dan Blick, relayed by another session):
+  port Coq-HoTT's re-prove directories, all of them, in dependency
+  order, as map nodes rather than by source. His words: "in quince can
+  we prioritize porting from coq-hott? it seems like these should be
+  easy to port and quickly growing the library could leave us with
+  useful tools later on", then "what about adding everything but in the
+  order you suggest". The relaying session's plan, not yet taken: (A)
+  one batch of inventory only, no `.v` edits. Map every module of the
+  re-prove directories in `docs/standards/kernel.md` (Classes, Algebra,
+  Categories, WildCat, Sets, Analysis, Misc) to exactly one of: covered
+  by an existing Quince file (named in its ledger section or map row),
+  part of an existing node, or a new node of at most about ten files,
+  with prerequisites, in the section owning its directory. Record how
+  WildCat relates to section 7's categories. (B) The order: what is
+  left of Classes onto `Hierarchy/`; Algebra's Groups, AbGroups, Rings,
+  Universal; WildCat; AbSES and Ext; what is left of Categories, onto
+  section 7; Sets, Analysis, Misc. (C) A dated clause under item 4 of
+  `selecting-sources.md`: until these nodes are filled, take them
+  before other absent nodes, after reviews, defects and foundation
+  gaps; remove it when the last lands.
 - 2026-10-21: owner decisions of 2026-10-21 (backlog review), the
   scheduled work not yet done. The order is a suggestion; the selection
   rules apply.
