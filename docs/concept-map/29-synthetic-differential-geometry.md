@@ -11,7 +11,7 @@ system that implies it. The abstract categorical rows land in
 
 | Node | State | Sources |
 | --- | --- | --- |
-| SDG (0): the constructed reals have no nonzero nilsquare: `x² = 0` gives `¬ (x # 0)`, so `x = 0` by tightness; so the line of the Kock–Lawvere axiom is a larger ring | absent | Original; needs section 2's cuts and section 1's constructive ordered field |
+| SDG (0): the constructed reals have no nonzero nilsquare: `x² = 0` gives `¬ (x # 0)`, so `x = 0` by tightness; so the line of the Kock–Lawvere axiom is a larger ring | absent | Original; needs section 2's cuts and section 9's constructive ordered field |
 | SDG (a): the Kock–Lawvere axiom as a hypothesis on a commutative ring `R`; the derivative as the unique coefficient; the sum, product and chain rules; Taylor's formula on higher infinitesimal neighbourhoods | absent | Original, following Kock, *Synthetic Differential Geometry*, 2nd ed. (2006), part I; Brasca and Clemente, arXiv 2603.17457 (Lean), for shapes; needs section 1's ring predicates |
 | SDG (b): microlinear types; tangent bundles as maps out of `D`; vector fields as infinitesimal flows | absent | Original, following Kock, part I; needs (a) |
 | SDG (c): a model: presheaves on finitely presented commutative rings, as a category of presentations; the line the forgetful presheaf and `D` the representable of `Z[ε]`; `R × R ≅ R^D` by the Yoneda lemma, and likewise for every Weil algebra | absent | Original; Kock, part III, for such models; needs section 7's presheaves and Yoneda, section 9's polynomials and quotient rings |

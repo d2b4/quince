@@ -609,8 +609,8 @@ Theorem pullback_ext_deriv {n m k : nat} (U : fvec (R := R) n -> HProp) (oU : Is
 - Index arithmetic: `l + k` and `k.+1` are different `nat` terms, so the
   Leibniz rule `d(a ∧ b) = da ∧ b + (-1)ᵏ a ∧ db` needs `transport Fin`
   along `nat_add_succ_r`. It is not in the row and is left out above.
-  Numerals: `- 1` against `R` is written `- (1 : R)`; the plain `- 1`
-  parsed as a `trunc_index` in the scratch file.
+  Numerals: `- 1` against `R` reads as a number since defect S1-5 was
+  fixed (2026-10-21); the scratch file met it as a `trunc_index`.
 - `ExcludedMiddle` enters only through (b′)'s symmetry (steps 6 and 8).
 - The wedge of a form whose two factors are not multilinear is still
   alternating (step 2), so `isalternating_wedge_alt` needs no hypothesis.

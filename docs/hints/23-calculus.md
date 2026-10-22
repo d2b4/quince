@@ -1293,7 +1293,7 @@ Fréchet row); its sections are not checked.
 
 **Route.**
 
-1. Work in `R`ⁿ (section 11's `fvec n`), where section 5's integral
+1. Work in `R`ⁿ (section 9's `fvec n`), where section 5's integral
    applies coordinatewise; the Banach-valued case waits for the integral
    the higher-derivative row reports missing.
 2. The space `C ([a, b], R`ⁿ`)`: continuous maps constant outside
