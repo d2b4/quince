@@ -26,7 +26,7 @@
     4. Examples
 
     Layer: Probability.
-    Dependencies: SteinRow, SteinTransfer, SteinBound, IndependentLeaveOut,
+    Dependencies: SteinRow, SteinTransfer, SteinSolution, IndependentLeaveOut,
     IndependentProduct, Independence, LebesgueExpectation,
     ProbabilityMeasure, VarianceSum, Density, NormalDensity; Measure
     MeasurableReal, MeasurableMap, Integrable, IntegrableSets,
@@ -45,7 +45,7 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableRe
   IntegrableSets IndicatorReal.
 From Quince.Analysis Require Import Continuity Derivatives DerivativeBound AbsoluteSeries.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
-  IndependentProduct VarianceSum IndependentLeaveOut Density NormalDensity SteinBound
+  IndependentProduct VarianceSum IndependentLeaveOut Density NormalDensity SteinSolution
   SteinRow SteinTransfer.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.

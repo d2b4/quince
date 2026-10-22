@@ -166,7 +166,7 @@ Theorem levy_continuity (Q : nat -> (R -> HProp) -> R) `{forall n, IsProbability
   functions determine the law, for a uniqueness of measures rather than
   of distribution functions).
 - `DensityMeasure.dprob`, `NormalDensity.normal_density`,
-  `SteinBound.derivable_std_normal`, `UniformDensity.uniform`.
+  `NormalDensity.derivable_std_normal`, `UniformDensity.uniform`.
 
 **Obstacles.**
 

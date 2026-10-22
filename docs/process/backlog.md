@@ -61,11 +61,9 @@ maintain status columns. Pitfalls met while proving are in
   rows appended to sections 5, 6, 7, 11, 12 and 13. Their chapter and
   section numbers not marked † in `docs/literature/` are from memory:
   check each against the work before a file header cites it.
-- 2026-10-21: `Probability/SteinBound` (520 lines) passes the
-  250-line guideline; known defect S6-19 splits it. Since the fix of S6-17
-  (2026-10-22) the one-term bounds share `SteinRow`'s `stein_row_term`,
-  and `CentralLimit` (293) and `LindebergBound` (268) remain a little
-  over: `CentralLimit`'s `abs_moment_le` (`E |X| ≤ 1` when
+- 2026-10-21: `Probability/CentralLimit` (293 lines) and
+  `LindebergBound` (268) pass the 250-line guideline a little, since the
+  fix of S6-17 (2026-10-22) shares the one-term bounds in `SteinRow`: `CentralLimit`'s `abs_moment_le` (`E |X| ≤ 1` when
   `E X² = 1`) and `LindebergBound`'s `abs_le_tail` and
   `taylor_remainder_split` are the parts that could move out.
 - 2026-10-21: `make verify` runs `dune build -j8`; under a session

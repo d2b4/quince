@@ -7,7 +7,7 @@
     ([clt_bound]); so [E h (W)] tends to [c] ([central_limit]).
 
     The bounded solution [f] of [f' (w) - w f (w) = h (w) - c]
-    (SteinBound) turns [E h (W) - c] into [E [f' (W) - W f (W)]]
+    (SteinSolution) turns [E h (W) - c] into [E [f' (W) - W f (W)]]
     (SteinRow's [stein_transfer]). SteinRow's row step, for the
     unscaled row and [y ↦ f (y / √n)], whose second derivative is
     [f'' (y / √n) / n], bounds each term by the Taylor remainder
@@ -32,7 +32,7 @@
     4. Examples
 
     Layer: Probability.
-    Dependencies: SteinRow, SteinTransfer, SteinBound, IndependentLeaveOut, IndependentSimple,
+    Dependencies: SteinRow, SteinTransfer, SteinSolution, IndependentLeaveOut, IndependentSimple,
     IndependentProduct, Independence, LebesgueExpectation,
     ProbabilityMeasure, VarianceSum, Density, NormalDensity; Measure
     MeasurableReal, MeasurableMap, Integrable, Borel, SigmaAlgebra;
@@ -55,7 +55,7 @@ From Quince.Analysis Require Import Sequences Continuity Derivatives Sqrt Deriva
   AbsoluteSeries LimitAlgebra LimitOrder SeriesThresholds ChainRule.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
   IndependentSimple IndependentProduct VarianceSum IndependentLeaveOut Density NormalDensity
-  SteinBound SteinRow SteinTransfer.
+  SteinSolution SteinRow SteinTransfer.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 

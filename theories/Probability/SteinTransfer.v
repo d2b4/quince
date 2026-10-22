@@ -2,7 +2,7 @@
     [W] with [E |W|] finite, a bounded [h] with a derivative bounded by
     [H₁], and [c] the expectation of [h] under the standard normal law,
     a bound [K] on [|E g' (W) - E [W g (W)]|] over every [g] with the
-    bounds SteinBound proves for the Stein solution
+    bounds SteinSolution proves for the Stein solution
     ([|g| ≤ 2 (H + |c|)], [|g'| ≤ 3 (H + |c|)],
     [|g''| ≤ 3 (2 (H + |c|) + H₁)]) is a bound on [|E h (W) - c|]
     ([stein_transfer]), since the solution has
@@ -17,7 +17,7 @@
     1. From the step to the bound
 
     Layer: Probability.
-    Dependencies: SteinBound, LebesgueExpectation, ProbabilityMeasure,
+    Dependencies: SteinSolution, LebesgueExpectation, ProbabilityMeasure,
     Density, NormalDensity; Measure MeasurableReal, MeasurableMap,
     Integrable, Borel, SigmaAlgebra; Analysis Continuity, Derivatives;
     Reals Axioms, Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy Operations,
@@ -31,7 +31,7 @@ From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable.
 From Quince.Analysis Require Import Continuity Derivatives.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Density NormalDensity
-  SteinBound.
+  SteinSolution.
 Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance measurable_R.

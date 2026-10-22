@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when S6-18 was fixed. Revise
+Last revised 2026-10-22, when S6-19 was fixed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -189,7 +189,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Kullback-Leibler divergence between densities and its non-negativity | present | Quince `Analysis/ImproperAlgebra`, `Probability/DensityKL` (the exponential case under `ExcludedMiddle`); original, Cover and Thomas, chapter 8, for the statements |
 | Multiple linear regression in matrix form: the normal equations, the least-squares estimate minimises the residual sum of squares, the hat matrix symmetric and idempotent | present | Quince `LinearAlgebra/Symmetric`, `Statistics/LinearRegression`; the estimate and hat matrix over any commutative ring given an inverse of `Xᵀ X`, the minimisation over any ordered field; original, textbook statements |
 | Measure-theoretic probability: probability spaces as measure spaces, random variables as measurable maps | present | Quince `Measure/Borel`, `Pushforward`, `Probability/ProbabilityMeasure`, `RandomVariable`, `DistributionFunction`; a random variable is an `IsMeasurableMap` into the Borel reals; the closed rays Borel under `ExcludedMiddle`; original, Folland, *Real Analysis*, sections 1.5, 2.1 and 10.1, for the statements |
-| Independence of events and of random variables in a probability space; the Borel-Cantelli lemmas | present | Quince `Probability/FiniteSelection`, `Independence`, `IndependentComplements`, `UnionBound`, `BorelCantelli`; mutual independence as every finite selection multiplying; complements, countable subadditivity and both lemmas under Univalence and `ExcludedMiddle`; original, Durrett, *Probability: Theory and Examples*, sections 2.1 and 2.3, for the statements |
+| Independence of events and of random variables in a probability space; the Borel-Cantelli lemmas | present | Quince `Probability/FiniteSelection`, `Independence`, `IndependentComplements`, `IndependentSelection`, `UnionBound`, `BorelCantelli`; mutual independence as every finite selection multiplying; complements, countable subadditivity and both lemmas under Univalence and `ExcludedMiddle`; original, Durrett, *Probability: Theory and Examples*, sections 2.1 and 2.3, for the statements |
 | Expectation as a Lebesgue integral (a): the expectation of an integrable random variable, linear and monotone, given by the law; agreeing with the finite-space expectation above | present | Quince `Measure/ChangeOfVariables`, `Probability/LebesgueExpectation`, `FiniteLebesgue`; under `ExcludedMiddle`; original, Folland, *Real Analysis*, section 10.1, and Durrett, section 1.6, for the statements; FormalML `ProbTheory/Expectation` not read |
 | Expectation as a Lebesgue integral (b): a density on the line as a probability measure on the Borel sets; the expectation under it agreeing with the density expectation above | present | Quince `Measure/ExtendedToReal`, `WithDensity`, `Probability/DensityMeasure`; the density's measurability a hypothesis; under `ExcludedMiddle` and `HasTrChoice 0 nat`; original, Folland, sections 2.4 and 10.1, for the statements |
 | The strong law of large numbers (a): Markov's and Chebyshev's inequalities for the expectation; `E (f g) = E f E g` for independent integrable `f`, `g`; the variance of a sum of pairwise independent random variables the sum of their variances | present | Quince `Probability/MarkovIntegral`, `IndependentSimple`, `IndependentNonneg`, `IndependentProduct`, `VarianceSum`; under `ExcludedMiddle`; original, Durrett, sections 1.6, 2.1 and 2.2, for the statements |
@@ -215,7 +215,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Concentration (c): Bernstein's inequality for sums of independent bounded variables, through the sub-exponential moment bound | absent | Original, following Vershynin, *High-Dimensional Probability* (2018), Theorem 2.8.4 and Exercises 2.8.5–2.8.6; needs (a) and defect S5-8's series `exp`; [hint](hints/06-probability.md) |
 | Convergence in distribution (a): weak convergence of laws on `R` against bounded continuous test functions; the continuous mapping theorem; distribution functions converge at continuity points of the limit | present | Quince `Probability/Ramp`, `WeakConvergence` (pointwise convergence gives convergence in distribution), `WeakDistribution`; under Univalence and `ExcludedMiddle`; original, Avigad, Hölzl and Serafin, arXiv 1405.7012v3, section 4.1, for the statements; split 2026-10-21 |
 | Convergence in distribution (b): the converse, from distribution functions at continuity points to bounded continuous test functions; convergence in probability; Slutsky's lemma | present | Quince `Analysis/MonotoneContinuity`, `Probability/StepApprox`, `WeakConverse`, `ConvergenceInProbability`, `Slutsky`; under Univalence and `ExcludedMiddle`; original, arXiv 1405.7012v3, section 4.1, and Mathlib, for the statements |
-| The central limit theorem (a): by Stein's method, for independent variables with mean `0`, variance `1`, bounded third absolute moment, `E h (W)` is within `O (1 / √n)` of `E h (Z)`, `Z ~ N(0, 1)`, for bounded `h`, `h'`, so it converges | present | Quince `Analysis/DerivativeBound`, `LimitAtInfinity`, `Probability/SteinBound`, `IndependentSelection`, `IndependentLeaveOut`, `SteinRow`, `SteinTransfer`, `CentralLimit`; original, following Ross, arXiv 1109.1880v1, Lemma 2.5, Theorems 3.1, 3.2 |
+| The central limit theorem (a): by Stein's method, for independent terms of mean `0`, variance `1`, bounded third absolute moment, `E h (W)` is `O (1 / √n)` from `E h (Z)`, `Z ~ N(0,1)`, for bounded `h`, `h'`, so it converges | present | Quince `Analysis/DerivativeBound`, `LimitAtInfinity`, `Probability/NormalTail`, `SteinBounded`, `SteinSolution`, `IndependentLeaveOut`, `SteinRow`, `SteinTransfer`, `CentralLimit`; original, following Ross, arXiv 1109.1880v1, Lemma 2.5, Theorems 3.1, 3.2 |
 | The central limit theorem (b): finite variance only; under the Lindeberg condition for a triangular array of independent non-identical summands, `E h (Wₙ)` tends to the normal expectation for bounded `h` with a bounded derivative | present | Quince `Probability/SteinRow`, `SteinTransfer`, `LindebergBound`, `Lindeberg`; original, by Stein's method with the Taylor remainder split at `ε`; the condition is Ross, arXiv 1109.1880v1, (3.34) |
 
 ## 7. Category theory (`theories/Categories/`)
@@ -679,19 +679,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 From the section 6 review of 2026-10-22:
 
-- **S6-19. `Probability/SteinBound` has 520 lines on three subjects.**
-  The standard normal and its Mills-ratio tail bound (`std_normal` to
-  `stein_tail`, lines 56–270), the bounded solutions of Stein's
-  equation (`bounded_times_normal` to `solution_deriv_bound`), and the
-  normal expectation and the solution's derivatives (`improper_of_limits`
-  to `stein_solution`). It is the longest file of the library; the
-  standards script warns on it. Fixing it lets section 22's normal
-  family row import the tail bound without Stein's equation. Builds on
-  it: `SteinTransfer`, `CentralLimit`, `Lindeberg`, `LindebergBound`. Fix: one batch,
-  split by those subjects into `NormalTail`, `SteinBounded` and
-  `SteinSolution` (or names the hierarchy prefers), every statement
-  kept; `std_normal`, which is `NormalDensity`'s `normal 0 1`, moves to
-  `NormalDensity`.
 - **S6-20. Facts about `Rmax`, `Rmin` and `clamp` are proved in
   `Probability/` and again elsewhere.** `Probability/Ramp`'s
   `Rmax_dist`, `Rmin_dist` and `clamp_dist` (each 1-Lipschitz) use only

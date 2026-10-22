@@ -6,7 +6,8 @@
     [(x - μ) φ] is the derivative of [- s² φ / 2], and [(x - μ)² φ] is
     [s² φ / 2] plus the derivative of [- s² (x - μ) φ / 2]; these
     primitives vanish at infinity, so the mean is [μ] and the variance
-    [s² / 2 = σ²].
+    [s² / 2 = σ²]. The standard normal density [normal 0 1] is
+    [std_normal], with [φ' (x) = - x φ (x)] and [φ (- x) = φ (x)].
 
     Original; textbook statements.
 
@@ -14,6 +15,7 @@
     1. The density
     2. Its derivative and tails
     3. Mean and variance
+    4. The standard normal density
 
     Layer: Probability.
     Dependencies: Density; Analysis Exp, Sqrt, Pi, GaussianDerivative,
@@ -176,3 +178,47 @@ Section Normal.
   Qed.
 
 End Normal.
+
+(** * 4. The standard normal density *)
+
+Section Standard.
+
+  Context `{ExcludedMiddle}.
+
+  Definition std_normal (x : R) : R := normal 0 1 x.
+
+  Lemma std_normal_pos (x : R) : 0 < std_normal x.
+  Proof. exact (normal_pos 0 1 Rlt_0_1 x). Qed.
+
+  Lemma derivable_std_normal (x : R) : derivable_pt_lim std_normal x (- (x * std_normal x)).
+  Proof.
+    refine (limit_value _ _ _ _ _ (derivable_normal 0 1 Rlt_0_1 x)).
+    pose proof sqrt2_sq as s2. unfold normal_scale, std_normal.
+    assert (e : 1 * Sqrt.sqrt 2 * (1 * Sqrt.sqrt 2) = 2) by (refine (_ @ s2); ring_paths).
+    rewrite e. field_paths. apply Rlt_Req_neq'; exact Rlt_0_2.
+  Qed.
+
+  Lemma std_normal_opp (x : R) : std_normal (- x) = std_normal x.
+  Proof.
+    unfold std_normal, normal, gauss.
+    assert (e : (- x - 0) / normal_scale 1 * ((- x - 0) / normal_scale 1)
+                = (x - 0) / normal_scale 1 * ((x - 0) / normal_scale 1)) by ring_paths.
+    rewrite e. reflexivity.
+  Qed.
+
+  Lemma std_normal_vanishes : vanishes std_normal.
+  Proof.
+    pose proof (normal_tail_vanishes 0 1 Rlt_0_1) as v. pose proof sqrt2_sq as s2.
+    assert (e : normal_scale 1 * normal_scale 1 / 2 = 1).
+    { unfold normal_scale. refine (_ @ ap (fun z => z / 2) s2 @ _);
+        [ring_paths | field_paths; apply Rlt_Req_neq'; exact Rlt_0_2]. }
+    refine (vanishes_ext _ _ (fun x => _) (vanishes_scal (- (1)) _ v)).
+    cbv beta. rewrite e. unfold std_normal. ring_paths.
+  Qed.
+
+  Lemma continuity_std_normal (x : R) : continuity_pt std_normal x.
+  Proof. exact (derivable_continuous_pt _ _ _ (derivable_std_normal x)). Qed.
+
+  Example std_normal_at (x : R) : std_normal x = normal 0 1 x := idpath.
+
+End Standard.
