@@ -25,7 +25,7 @@
     [cat_bincoprod_fmap11_rec], [cat_bincoprod_swap_rec],
     [hasbinarycoproducts_type], [cat_bincoprod_binprod]; the module
     names no author). The associator and the cocartesian monoidal
-    structure wait on section 7's wild categories (e2).
+    structure wait on section 7's wild categories (e2b).
 
     Contents:
     1. Binary coproducts

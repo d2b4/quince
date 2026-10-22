@@ -44,13 +44,13 @@ Local Open Scope wild_scope.
 
 (** Cancelling [u] then [v], with [u] then [v] the identity, on either
     side of a 2-cell. *)
-Local Definition moveL_sect {A : Type} `{Is1Cat A} {x y z : A}
+Definition moveL_sect {A : Type} `{Is1Cat A} {x y z : A}
   {u : y $-> z} {v : z $-> y} (s : cat_comp u v $== cat_id y)
   {f : x $-> y} {g : x $-> z} (p : cat_comp f u $== g)
   : f $== cat_comp g v
   := (cat_idr f)^$ $@ (f $@L s^$) $@ cat_assoc _ _ _ $@ (p $@R v).
 
-Local Definition moveR_sect {A : Type} `{Is1Cat A} {x y z : A}
+Definition moveR_sect {A : Type} `{Is1Cat A} {x y z : A}
   {u : x $-> y} {v : y $-> x} (s : cat_comp v u $== cat_id y)
   {f : y $-> z} {g : x $-> z} (p : cat_comp u f $== g)
   : f $== cat_comp v g
