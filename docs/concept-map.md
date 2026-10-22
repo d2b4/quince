@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when section 7's pseudofunctors (a) landed
+Last revised 2026-10-22, when section 7's pseudofunctors (b) landed
 (Coq-HoTT inventory node 24, split that day into (a) to (c)). Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
@@ -274,7 +274,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Groupoids as precategories: groupoid precategories, univalent and self-dual, the discrete precategory among them; the fundamental pregroupoid of a type, the homotopy precategory, the precategory of groupoids | present | Quince `Categories/GroupoidCategory`, `GroupoidCat`, `FundamentalPregroupoid`; Coq-HoTT `Categories.GroupoidCategory.*`, `CategoryOfGroupoids`, `FundamentalPreGroupoidCategory`, `HomotopyPreCategory`; Coq-HoTT inventory node 22 |
 | The structure identity principle: notions of structure over a precategory, the precategory of structures, univalent when the base is (HoTT Book section 9.8); pointed sets | present | Quince `Categories/Structure`; Coq-HoTT `Categories.Structure.*` |
 | Pseudofunctors (a): pseudofunctors into precategories with their coherence laws, solved for the paths of the base; the unitors and associator of functor composition; the constant and empty pseudofunctors, the identity on `Cat`, a functor into `Cat` | present | Quince `Categories/FunctorUnitors`, `Pseudofunctor`, `PseudofunctorCat`; Coq-HoTT `Categories.Pseudofunctor.*`, `InitialTerminalCategory.Pseudofunctors` |
-| Pseudofunctors (b): pseudonatural transformations, lax comma precategories | absent | Coq-HoTT `Categories.PseudonaturalTransformation.*`, `LaxComma.*`; Coq-HoTT inventory node 24 (b) |
+| Pseudofunctors (b): pseudonatural transformations and the identity one; lax and oplax comma precategories of two pseudofunctors, lax slices, coslices and arrows | present | Quince `Categories/PseudonaturalTransformation`, `LaxComma`, `LaxCommaLaws`; Coq-HoTT `Categories.PseudonaturalTransformation.*`, `LaxComma.*` |
 | Pseudofunctors (c): the Grothendieck construction of a functor or pseudofunctor into `Cat`; the dependent product of a functor into `Cat`, the precategory of sections of its Grothendieck construction | absent | Coq-HoTT `Categories.Grothendieck.ToCat`, `PseudofunctorToCat`, `DependentProduct`; Coq-HoTT inventory node 24 (c) |
 | Profunctors: functors `Cᵒᵖ × D → Set`, the identity profunctor, representable profunctors | absent | Coq-HoTT `Categories.Profunctor.*`; Coq-HoTT inventory node 25; needs the exponential-laws row |
 | Simplicial and semisimplicial sets: the chain precategories `[n]`, the simplex categories, presheaves on them | absent | Coq-HoTT `Categories.ChainCategory`, `NatCategory`, `SimplicialSets`, `SemiSimplicialSets`; Coq-HoTT inventory node 26; needs the presheaf row |
