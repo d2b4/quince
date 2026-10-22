@@ -136,7 +136,7 @@ Corollary realizable_sample_complexity (n m : nat) (eps delta : R) (he : 0 < eps
 - Neither the kernel nor Quince has independence for random elements of
   a general measurable space; `IndependentSeq` is new. It uses only
   `MutuallyIndependent`, not the generated σ-algebra, so
-  `IndependentBlockSigma`'s choice does not reach it.
+  `IndependentSelection`'s choice does not reach it.
 
 **Split.** One batch: the sample file in `Probability/` and
 `Learning/FiniteRealizable`. PAC learning (b) is small enough to share
@@ -479,7 +479,7 @@ Theorem uc_growth (m t : nat) (hm : (0 < m)%nat) (ht : (0 < t)%nat)
   `measurable_into_seq`; `Measure/MeasureUnique.measure_unique_pi`
   (and `Dynkin`) for step 3.
 - `Measure/ProductMeasure.prod_measure`, `Tonelli.tonelli_l`,
-  `Fubini.fubini_l`; or `IndependentBlockSigma.generated_block_independent`
+  `Fubini.fubini_l`; or `IndependentSelection.generated_block_independent`
   with `Probability/CondExpIndependent` and `Measure/CondExpOrder` for
   the conditional route of step 2.
 - `Probability/FiniteSpace.FinProbSpace` and `Expectation.expect` for
@@ -911,9 +911,9 @@ Theorem ucb_regret (n : nat) (hn : (1 < n)%nat)
   `UnionBound.prob_join_upto_le`.
 - `Analysis/FiniteArgmax.fin_argmax` (ties to a fixed arm, computably)
   for `commit` and for UCB's choice.
-- `IndependentBlockSigma.generated_block_independent` and
-  `IndependentLeaveOut.generated_leave_out_independent` for Lemma 4.5
-  (Split).
+- `IndependentSelection.generated_block_independent` and
+  `generated_select_independent` (with `IndependentLeaveOut.all_but`)
+  for Lemma 4.5 (Split).
 
 **Obstacles.**
 

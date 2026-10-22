@@ -31,8 +31,8 @@ maintain status columns. Pitfalls met while proving are in
   through `Rmax`), since citing `Parts` made `independent_product`'s
   universe constraints stricter; removing them needs the file written
   with `pos_part`/`neg_part` throughout, or the constraint's cause
-  found. `Probability/IndependentBlockSigma` and `IndependentLeaveOut`
-  still take `HasTrChoice 0 nat` for Dynkin's theorem at every
+  found. `Probability/IndependentSelection`, and `IndependentLeaveOut`
+  over it, still take `HasTrChoice 0 nat` for Dynkin's theorem at every
   universe; a leave-one-out product by `IndependentBlock`'s route (an
   induction over the maps `h k`, not over new sequences) might remove
   it from `IndependentLeaveOut`.
@@ -61,9 +61,8 @@ maintain status columns. Pitfalls met while proving are in
   rows appended to sections 5, 6, 7, 11, 12 and 13. Their chapter and
   section numbers not marked † in `docs/literature/` are from memory:
   check each against the work before a file header cites it.
-- 2026-10-21: `Probability/SteinBound` (520 lines) and
-  `IndependentLeaveOut` (314) pass the 250-line guideline; known
-  defects S6-19 and S6-18 split them. Since the fix of S6-17
+- 2026-10-21: `Probability/SteinBound` (520 lines) passes the
+  250-line guideline; known defect S6-19 splits it. Since the fix of S6-17
   (2026-10-22) the one-term bounds share `SteinRow`'s `stein_row_term`,
   and `CentralLimit` (293) and `LindebergBound` (268) remain a little
   over: `CentralLimit`'s `abs_moment_le` (`E |X| ≤ 1` when

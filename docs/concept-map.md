@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when S6-17 was fixed. Revise
+Last revised 2026-10-22, when S6-18 was fixed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -215,7 +215,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Concentration (c): Bernstein's inequality for sums of independent bounded variables, through the sub-exponential moment bound | absent | Original, following Vershynin, *High-Dimensional Probability* (2018), Theorem 2.8.4 and Exercises 2.8.5–2.8.6; needs (a) and defect S5-8's series `exp`; [hint](hints/06-probability.md) |
 | Convergence in distribution (a): weak convergence of laws on `R` against bounded continuous test functions; the continuous mapping theorem; distribution functions converge at continuity points of the limit | present | Quince `Probability/Ramp`, `WeakConvergence` (pointwise convergence gives convergence in distribution), `WeakDistribution`; under Univalence and `ExcludedMiddle`; original, Avigad, Hölzl and Serafin, arXiv 1405.7012v3, section 4.1, for the statements; split 2026-10-21 |
 | Convergence in distribution (b): the converse, from distribution functions at continuity points to bounded continuous test functions; convergence in probability; Slutsky's lemma | present | Quince `Analysis/MonotoneContinuity`, `Probability/StepApprox`, `WeakConverse`, `ConvergenceInProbability`, `Slutsky`; under Univalence and `ExcludedMiddle`; original, arXiv 1405.7012v3, section 4.1, and Mathlib, for the statements |
-| The central limit theorem (a): by Stein's method, for independent variables with mean `0`, variance `1` and bounded third absolute moments, `E h (W)` is within `O (1 / √n)` of the normal expectation for bounded `h` with a bounded derivative, so it converges | present | Quince `Analysis/DerivativeBound`, `LimitAtInfinity`, `Probability/SteinBound`, `IndependentLeaveOut`, `SteinRow`, `SteinTransfer`, `CentralLimit`; original, following Ross, arXiv 1109.1880v1, Lemma 2.5, Theorems 3.1, 3.2 |
+| The central limit theorem (a): by Stein's method, for independent variables with mean `0`, variance `1`, bounded third absolute moment, `E h (W)` is within `O (1 / √n)` of `E h (Z)`, `Z ~ N(0, 1)`, for bounded `h`, `h'`, so it converges | present | Quince `Analysis/DerivativeBound`, `LimitAtInfinity`, `Probability/SteinBound`, `IndependentSelection`, `IndependentLeaveOut`, `SteinRow`, `SteinTransfer`, `CentralLimit`; original, following Ross, arXiv 1109.1880v1, Lemma 2.5, Theorems 3.1, 3.2 |
 | The central limit theorem (b): finite variance only; under the Lindeberg condition for a triangular array of independent non-identical summands, `E h (Wₙ)` tends to the normal expectation for bounded `h` with a bounded derivative | present | Quince `Probability/SteinRow`, `SteinTransfer`, `LindebergBound`, `Lindeberg`; original, by Stein's method with the Taylor remainder split at `ε`; the condition is Ross, arXiv 1109.1880v1, (3.34) |
 
 ## 7. Category theory (`theories/Categories/`)
@@ -679,23 +679,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 From the section 6 review of 2026-10-22:
 
-- **S6-18. `Probability/IndependentBlockSigma` is imported by no file
-  and named in no map row, and `IndependentLeaveOut` repeats it.** Fix
-  S6-16 (`4918a55`) moved the π-λ results there when `IndependentBlock`
-  stopped using them; `IndependentLeaveOut` then restated all five
-  (`leave_out_event`, `measurable_leave_out`, `leave_out_independent`,
-  `generated_leave_out_independent`, `measurable_leave_out_term`)
-  with the selection `all_but i` in place of `fun _ => true`, its
-  header saying that it follows the other file. Both are one statement
-  over a selection `s : nat → Bool` of indices below `n` and an index
-  `j` that `s` leaves out (`s j = false`, or `n ≤ j`). Fixing it removes
-  a dead file and makes a third grouping (the indices but one block,
-  for the Doob martingale of Concentration (b2)) an instance. Builds on
-  it: `SteinRow`, `CentralLimit`, `LindebergBound`, `Lindeberg`. Fix: one batch, the
-  four lemmas over a selection in `IndependentBlockSigma` (renamed for
-  its subject), `IndependentLeaveOut` over them; the universe notes of
-  backlog line 2026-10-21 (the `HasTrChoice 0 nat` it still takes)
-  apply, so keep each measurability proof where it is used.
 - **S6-19. `Probability/SteinBound` has 520 lines on three subjects.**
   The standard normal and its Mills-ratio tail bound (`std_normal` to
   `stein_tail`, lines 56–270), the bounded solutions of Stein's

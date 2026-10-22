@@ -195,10 +195,12 @@ Theorem mcdiarmid (hw : 0 < sum_range (fun k => c k * c k) n) (t : R) (ht : 0 â‰
 
 **Already in Quince.**
 
-- `IndependentBlockSigma.block_event` and `measurable_generated` give
-  the filtration of the first `k` variables, and
-  `generated_block_independent` the independence of the past from the
-  next variable, under `HasTrChoice 0 nat`.
+- `IndependentSelection.select_event` (with the selection
+  `fun _ => true`) and `measurable_generated` give the filtration of
+  the first `k` variables, and `generated_block_independent` the
+  independence of the past from the next variable, under
+  `HasTrChoice 0 nat`; `generated_select_independent` takes any
+  selection that leaves the variable out.
 - `Measure/SequenceSigma`'s `measurable_seq`, `measurable_coord` and
   `measurable_into_seq` give the Ïƒ-algebra on `nat -> R`, for `g`'s
   measurability and `sample`'s.
@@ -210,7 +212,7 @@ Theorem mcdiarmid (hw : 0 < sum_range (fun k => c k * c k) n) (t : R) (ht : 0 â‰
 
 **Obstacles.**
 
-- `IndependentBlockSigma.generated_block_independent` takes
+- `IndependentSelection.generated_block_independent` takes
   `HasTrChoice 0 nat` (Dynkin's theorem at every universe); the
   product route needs only the choice-free
   `IndependentBlock.expectation_block_prod` (S6-16, fixed 2026-10-21).

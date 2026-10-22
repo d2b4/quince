@@ -84,8 +84,8 @@ Section Row.
       pose proof (fun w => derivable_continuous_pt _ w _ (hd0 w)) as cg.
       pose proof (fun w => derivable_continuous_pt _ w _ (hd1 w)) as cg1.
       (* [E [g (Wᵢ) Xᵢ] = 0] and [E [g' (Wᵢ) Xᵢ²] = E g' (Wᵢ) E Xᵢ²]. *)
-      destruct (leave_out_moments P f hm hi n i lt g cg B0 b0 (hint1 i) (hint2 i)) as [m0 _].
-      destruct (leave_out_moments P f hm hi n i lt g1 cg1 B1 b1 (hint1 i) (hint2 i)) as [_ m1].
+      destruct (leave_out_moments P f hm hi n i g cg B0 b0 (hint1 i) (hint2 i)) as [m0 _].
+      destruct (leave_out_moments P f hm hi n i g1 cg1 B1 b1 (hint1 i) (hint2 i)) as [_ m1].
       rewrite (hmean i) in m0.
       assert (sp_W : forall x, row_sum f n x = leave_out_sum f n i x + f i x)
         by (intro x; exact (leave_out_split (fun k => f k x) n i lt)).
