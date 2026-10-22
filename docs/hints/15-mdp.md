@@ -1,0 +1,574 @@
+# Hints: 15. Markov decision processes and reinforcement learning
+
+Hints for the absent original nodes of section 15 of the
+[concept map](../concept-map.md); [README.md](README.md) says what a
+hint holds. The statements below typecheck, with their proofs
+`Admitted`, against `05b6a89`.
+
+## The total-variance lemma
+
+**Statements.** Azar, Munos and Kappen, "Minimax PAC bounds on the
+sample complexity of reinforcement learning with a generative model",
+*Machine Learning* 91(3), 2013, read in the authors' manuscript on HAL
+(hal-00831875v1), section 4.1, whose page numbers are the manuscript's:
+
+- Definitions, pp. 7–8: `Σ^π(z) = E[|Σ_{t≥0} γ^t r(Z_t) - Q^π(z)|² | Z_0 = z]`,
+  the variance of the discounted return from the state-action pair `z`,
+  and `σ_{Q^π}(z) = γ² V_{y∼P(·|z)}[Q^π(y, π(y))]`, the discounted
+  one-step variance. Rewards are deterministic in `[0, 1]` and
+  `β = 1/(1 - γ)`.
+- Lemma 6, p. 12: `Σ^π = σ_{Q^π} + γ² P^π Σ^π`.
+- Lemma 7, p. 13: (16) `‖(I - γ² P^π)^{-1} σ_{Q^π}‖ = ‖Σ^π‖ ≤ β²`, and
+  (17) `‖(I - γ P^π)^{-1} √σ_{Q^π}‖ ≤ 2 log(2) ‖√(β Σ^π)‖ ≤ 2 log(2) β^{1.5}`.
+  (17) is the form Sample complexity (b) uses.
+
+**Route.** In Quince the states carry the variance, not the pairs: for a
+decision rule `σ`, write `target(s, y) = r(s, σ s, y) + γ V(y)` and
+`σ_V(s) = Var_{y ∼ t(s, σ s)} target(s, ·)`. With a reward that does
+not depend on `y` this is Azar et al.'s `σ`. The node splits in two.
+
+(a) The discounted variance and its bounds, with no return distribution:
+
+1. Define `Σ` as the long-term value, at discount `γ²`, of the reward
+   `σ_V(s)` (constant in the action and the next state). Then `ltv_corec`
+   is lemma 6's equation, and `ltv_disc_expect` writes `Σ` as
+   `disc_expect` at discount `γ²`.
+2. `σ_V(s) = E_y[target²] - V(s)²`, by `pmf_variance_eq` and the
+   Bellman equation `E_y target = V(s)`.
+3. A telescoping lemma: `disc_expect` at discount `γ` of
+   `W - γ P W` is `W`. It follows from `bellman_residual`,
+   `ltv_disc_expect` and linearity.
+4. Bound (16), by a route suggested here and not taken from the paper:
+   expand `target² = r² + 2γ r V(y) + γ² V(y)²`; step 3 at discount `γ²`
+   removes `γ² P V² - V²`, leaving
+   `Σ = D_{γ²}(E_y[r² + 2γ r V(y)]) - V²`. With `|r| ≤ ρ` and
+   `|V| ≤ B = ρ/(1 - γ)`, the integrand is at most `ρ² + 2γρB`, and
+   `(ρ² + 2γρB)/(1 - γ²) = B²`. So `Σ ≤ B² - V² ≤ B²`.
+5. `D_γ σ_V ≤ (1 + γ) B²`: write `σ_V = (Σ - γ PΣ) + γ(1 - γ) PΣ`
+   by step 1; step 3 sends the first part to `Σ`, and the second is at
+   most `γ B²` after discounting.
+6. Bound (17), again by this hint's own route: the occupancy expectation
+   `occ_expect = (1 - γ) disc_expect` is linear, monotone and keeps
+   constants, so `0 ≤ occ((g - occ g)²)` gives `(occ g)² ≤ occ(g²)`.
+   With `g = √σ_V` and step 5,
+   `D_γ √σ_V ≤ √((1 + γ)/(1 - γ)) · B`, which is at most `√2 β^{1.5}`
+   for `ρ = 1`. This route needs neither the paper's blocks of `t` steps
+   nor its choice of `t`. Its constant `√2` is close to the paper's
+   `2 log 2`, which this hint did not re-derive.
+
+(b) `Σ` is the variance of the discounted return (lemma 6 proper):
+
+7. The law of the `n`-step return from `s` is a mass function on `R`:
+   `return_pmf (S n) s` binds the transition and maps
+   `g ↦ r(s, σ s, y) + γ g` over `return_pmf n y`.
+8. The law of total variance for `pmf_bind`:
+   `Var_{bind p k} f = E_p[Var_{k a} f] + Var_p(a ↦ E_{k a} f)`. Prove
+   it from `pmf_variance_eq`, `pmf_expect_bind` and linearity, the same
+   computation as `StatsBook/VarTot` does on numbers.
+9. Step 8 and `pmf_variance_map` with `pmf_variance_shift` and
+   `pmf_variance_scal` give the finite-horizon recursion
+   `Var_{n+1}(s) = σ_{m_n}(s) + γ² P Var_n(s)`, where `m_n` is the
+   `n`-step mean, which is `Σ_{k<n} γ^k expt_reward s k`.
+10. `m_n → V` uniformly at a geometric rate (the tail of `ltv`'s
+    series, or `bellman_iter_ltv`), so `|σ_{m_n} - σ_V| ≤ C γ^n` at
+    every state. The error `e_n = max_s |Var_n(s) - Σ(s)|` then
+    satisfies `e_{n+1} ≤ γ² e_n + C γ^n`, and
+    `recursion_lim_0_le_1` with factor `(1 + γ²)/2`, which is positive
+    even at `γ = 0`, gives `e_n → 0`.
+
+**Lemmas in build order.**
+
+```coq
+(* (a), in MDP/TotalVariance; context X finite, t, reward, 0 ≤ γ < 1, σ *)
+Lemma disc_sq_nonneg (γ : R) : 0 ≤ γ * γ.
+Lemma disc_sq_lt_1 (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) : γ * γ < 1.
+Lemma disc_expect_telescope (s : X) (W : X -> R)
+  : disc_expect t γ hγ0 hγ1 σ s (fun x => W x - γ * pmf_expect (t x (σ x)) W) = W s.
+Lemma occ_expect_sq (s : X) (g : X -> R)
+  : occ_expect t γ hγ0 hγ1 σ s g * occ_expect t γ hγ0 hγ1 σ s g
+    ≤ occ_expect t γ hγ0 hγ1 σ s (fun x => g x * g x).
+Lemma disc_expect_sqrt (s : X) (f : X -> R) (hf : forall x, 0 ≤ f x)
+  : disc_expect t γ hγ0 hγ1 σ s (fun x => sqrt (f x))
+    ≤ sqrt (disc_expect t γ hγ0 hγ1 σ s f * / (1 - γ)).
+
+Local Notation V := (ltv t reward σ γ hγ0 hγ1).
+Definition step_var (s : X) : R
+  := pmf_variance (t s (σ s)) (fun y => reward s (σ s) y + γ * V y).
+Lemma step_var_nonneg (s : X) : 0 ≤ step_var s.
+Lemma step_var_eq (s : X)
+  : step_var s = pmf_expect (t s (σ s)) (fun y => (reward s (σ s) y + γ * V y)
+                                                * (reward s (σ s) y + γ * V y))
+                 - V s * V s.
+Definition total_var : X -> R
+  := ltv t (fun s _ _ => step_var s) σ (γ * γ) (disc_sq_nonneg γ) (disc_sq_lt_1 γ hγ0 hγ1).
+Theorem total_var_bellman (s : X)                                    (* lemma 6 *)
+  : total_var s = step_var s + γ * γ * pmf_expect (t s (σ s)) total_var.
+Lemma total_var_disc (s : X)
+  : total_var s = disc_expect t (γ * γ) (disc_sq_nonneg γ) (disc_sq_lt_1 γ hγ0 hγ1) σ s step_var.
+Lemma total_var_nonneg (s : X) : 0 ≤ total_var s.
+Lemma total_var_eq (s : X)
+  : total_var s
+    = disc_expect t (γ * γ) (disc_sq_nonneg γ) (disc_sq_lt_1 γ hγ0 hγ1) σ s
+        (fun x => pmf_expect (t x (σ x))
+                    (fun y => reward x (σ x) y * reward x (σ x) y
+                              + 2 * γ * (reward x (σ x) y * V y)))
+      - V s * V s.
+(* with ρ and hρ : forall s a y, Rabs (reward s a y) ≤ ρ; B := ρ * / (1 - γ) *)
+Theorem total_var_bound (s : X) : total_var s ≤ B * B - V s * V s.       (* (16) *)
+Theorem disc_step_var_bound (s : X)
+  : disc_expect t γ hγ0 hγ1 σ s step_var ≤ (1 + γ) * (B * B).
+Theorem disc_sqrt_step_var (s : X)                                       (* (17) *)
+  : disc_expect t γ hγ0 hγ1 σ s (fun x => sqrt (step_var x))
+    ≤ sqrt ((1 + γ) * / (1 - γ)) * B.
+
+(* (b): PmfVariance additions, then MDP/ReturnVariance *)
+Theorem pmf_variance_map {A B : Type} (h : A -> B) (p : Pmf A) (f : B -> R)
+  : pmf_variance (pmf_map h p) f = pmf_variance p (fun a => f (h a)).
+Theorem pmf_variance_bind {A B : Type} (p : Pmf A) (k : A -> Pmf B) (f : B -> R)
+  : pmf_variance (pmf_bind p k) f
+    = pmf_expect p (fun a => pmf_variance (k a) f)
+      + pmf_variance p (fun a => pmf_expect (k a) f).
+
+Fixpoint return_pmf (n : nat) (s : X) : Pmf R
+  := match n with
+     | O => pmf_ret 0
+     | S n => pmf_bind (t s (σ s))
+                (fun y => pmf_map (fun g => reward s (σ s) y + γ * g) (return_pmf n y))
+     end.
+Definition return_mean (n : nat) (s : X) : R := pmf_expect (return_pmf n s) idmap.
+Definition return_var (n : nat) (s : X) : R := pmf_variance (return_pmf n s) idmap.
+Definition step_var_of (W : X -> R) (s : X) : R
+  := pmf_variance (t s (σ s)) (fun y => reward s (σ s) y + γ * W y).
+Lemma return_mean_succ (n : nat) (s : X)
+  : return_mean (S n) s
+    = pmf_expect (t s (σ s)) (fun y => reward s (σ s) y + γ * return_mean n y).
+Lemma return_mean_sum (n : nat) (s : X)
+  : return_mean n s = sum_range (fun k => pow γ k * expt_reward t reward σ s k) n.
+Theorem return_var_succ (n : nat) (s : X)
+  : return_var (S n) s
+    = step_var_of (return_mean n) s + γ * γ * pmf_expect (t s (σ s)) (return_var n).
+(* X finite, 0 ≤ γ < 1 *)
+Lemma return_mean_ltv (s : X) : Un_cv (fun n => return_mean n s) (ltv t reward σ γ hγ0 hγ1 s).
+Lemma return_mean_uniform (e : R) (he : 0 < e)
+  : {N : nat & forall n, (N <= n)%nat -> forall s,
+       Rabs (return_mean n s - ltv t reward σ γ hγ0 hγ1 s) < e}.
+Theorem return_var_limit (s : X)                                         (* lemma 6 *)
+  : Un_cv (fun n => return_var n s) (total_var t reward γ hγ0 hγ1 σ s).
+```
+
+**Already in Quince.**
+
+- `Mdp.ltv`, `ltv_corec`, `expt_reward_succ`; `BellmanResidual`'s
+  `disc_expect` with `disc_expect_plus`, `_scal`, `_minus`, `_le`,
+  `_const`, `_abs_bound`, `occ_expect`, `occ_expect_const`,
+  `ltv_disc_expect` and `bellman_residual`. These are all stated at a
+  discount given as an argument, so discount `γ * γ` needs only the two
+  bounds `disc_sq_nonneg` and `disc_sq_lt_1`.
+- `PmfVariance`: `pmf_variance`, `_nonneg`, `_eq`, `_shift`, `_scal`,
+  `_ret`. `PmfExpectation`: `pmf_expect_bind`, `pmf_expect_map`.
+- `PerformanceDifference.ltv_abs_bound` and `backup_target_bound` give
+  `|V| ≤ B` and `|target| ≤ B`. `SampleComplexity.target` is this
+  hint's `target`, so the two files can share it.
+- `Analysis/Sqrt` (`sqrt_le_mono`, `sqrt_sqrt`, `abs_le_sqrt`,
+  `sqrt_mult_nonneg`); `BellmanPolicy.bellman_iter_ltv`;
+  `RecursionBound.recursion_lim_0_le_1`.
+- Nothing in `theories/` defines a variance along an MDP or the law of
+  the return, as a search for `variance` under `MDP/` shows.
+  `StatsBook/VarTot` is the law of total variance on numbers only.
+
+**Obstacles.**
+
+- The row's prerequisite "the discounted return's moments" names no
+  node of the map. Part (a) needs none of it, and part (b) builds the
+  return's law and moments itself. The row now names the real
+  prerequisites.
+- Azar et al. index variances by state-action pairs with `Q^π`; Quince
+  rules are deterministic and values live on states. Sample complexity
+  (b) for an optimal policy needs the pair form at `(x, a)`: one step
+  under `a`, then `σ`. That form follows from the state form through
+  `total_var_bellman`; it is left to that node.
+- Quince's reward depends on the next state, so `σ_V` includes the
+  reward's variance. The paper's footnote 3 says its results extend to
+  stochastic rewards.
+- `ltv` takes the bound proofs as arguments: use the lemma terms
+  `disc_sq_nonneg γ` and `disc_sq_lt_1 γ hγ0 hγ1` everywhere, so that
+  statements match syntactically.
+- No `ExcludedMiddle` or choice is needed in either part.
+- Numerals: `2 * γ` is fine; nothing above `4` occurs.
+
+**Split.** (a) one batch: `MDP/TotalVariance`, steps 1–6, the
+telescoping and occupancy lemmas in its first section. (b) one batch
+after (a): `pmf_variance_map` and `pmf_variance_bind` in
+`MDP/PmfVariance`, and `MDP/ReturnVariance`, steps 7–10. Sample
+complexity (b) needs only (a).
+
+**Checked against.** Azar, Munos and Kappen (2013), authors' manuscript
+(hal-00831875v1), pp. 7–8 (definitions, text) and pp. 12–13 (lemmas 6
+and 7, text and rendered pages). Steps 4–6 are this hint's own route,
+not the paper's. The statements typechecked at `05b6a89`.
+
+## Sample complexity (b)
+
+**Statements.** Azar, Munos and Kappen (2013), authors' manuscript
+(hal-00831875v1), with rewards in `[0, 1]`, `N` state-action pairs,
+`n` samples of each, and `T = nN`:
+
+- Theorem 1, pp. 6–7: there are constants `c, c₀, d, d₀` such that for
+  `ε, δ ∈ (0, 1)` a budget `T = ⌈c β³ N log(c₀ N/δ) / ε²⌉` gives
+  `‖Q* - Q_k‖ ≤ ε` with probability at least `1 - δ`, after
+  `k = ⌈d log(d₀ β/ε) / log(1/γ)⌉` iterations of model-based Q-value
+  iteration or policy iteration.
+- Theorem 2, p. 7: the same order of budget bounds `‖Q* - Q^{π_k}‖` for
+  the greedy policy, for small `ε`.
+- Theorem 3, p. 7: a matching lower bound `T ≥ ⌈β³ N log(N/(c₂ δ)) / (c₁ ε²)⌉`
+  for every `(ε, δ)`-correct algorithm on a class of MDPs.
+- The upper bounds go through lemma 2 (two-sided bounds on `Q* - Q̂*`
+  through `(I - γ P̂^π)^{-1}`), lemma 3 (Hoeffding), lemma 4 (`σ_{V*}`
+  against the empirical variance of `Q̂^{π*}`), lemma 5 (Bernstein,
+  "Cesa-Bianchi and Lugosi, 2006, appendix, pg. 361"), lemma 7 and
+  lemma 8 (`‖Q* - Q̂*‖ ≤ ε'`), pp. 9–14. The leading term of `ε'` is
+  `√(4 β³ log(4N/δ) / n)`.
+
+**Route.** Start with one decision rule, as Sample complexity (a) does,
+since there the true value is a fixed function and Bernstein applies to
+each backup directly.
+
+1. `V̂ - V` is the plug-in model's discounted expectation of
+   `deviation`. This is `PerformanceDifference.simulation` with the
+   plug-in kernel, and `deviation_centred` makes each deviation a
+   centred mean of `N` draws.
+2. Bernstein per state: the draws lie in `[-B, B]`, so the centred
+   draws are bounded by `2B`, and their variance is the total-variance
+   hint's `step_var s`. Inverting Bernstein's tail at level `L` gives
+   `|deviation s| ≤ √(2 σ_V(s) L / N) + 4BL/(3N)` off an event of
+   probability `2e^{-L}`.
+3. The variance is the true model's, but step 1 discounts under the
+   plug-in model. This hint replaces Azar et al.'s lemma 4 with three
+   comparisons, each simple in Quince:
+   `√σ_V ≤ √Var_{P̂}(target_V) + √e₁`, where `e₁` bounds the two models'
+   difference in variance by Hoeffding on `target²` and `target`;
+   `√Var_{P̂}(target_V) ≤ √Var_{P̂}(target_{V̂}) + γ e₂`, where `e₂`
+   bounds `‖V̂ - V‖` (Sample complexity (a));
+   and the total-variance lemma's `disc_sqrt_step_var` applied to the
+   plug-in model itself.
+4. Together:
+   `|V̂ - V| ≤ √(2L/N) (√((1 + γ)/(1 - γ)) B + (√e₁ + γ e₂)/(1 - γ)) + 4BL/(3N(1 - γ))`.
+   At `ρ = 1` the leading term is at most `2 β^{1.5} √(L/N)`, the
+   leading term of the paper's `ε'`. A budget of order `β³ L / ε²` per state follows,
+   against the order `β⁴` of (a)'s Hoeffding route.
+5. The union bound over the states and the three event families, as
+   `prob_bad_event` does for one.
+6. Theorem 1 itself works with the optimal value. Lemma 2 squeezes
+   `Q* - Q̂*` between the discounted expectations, under the plug-in
+   model, of `γ(P - P̂)V*` along `π*` and along the plug-in optimal
+   `π̂*`. Bernstein applies to the fixed `V*`; the total-variance
+   bound is used along both policies on the plug-in model. Then
+   `‖Q̂* - Q_k‖ ≤ γ^k β` (lemma 1) gives the iteration count.
+7. Theorem 3 needs a change-of-measure argument over a class of MDPs
+   (lemmas 16 and 17), with nothing in Quince to build on.
+
+**Lemmas in build order.** For (b1), in a section with the context of
+`MDP/SampleComplexity`. `step_var` is the total-variance hint's
+proposed definition.
+
+```coq
+(* PmfVariance additions *)
+Lemma pmf_sd_triangle {A : Type} (p : Pmf A) (f g : A -> R) (D : R)
+  (h : forall a, Rabs (f a - g a) ≤ D)
+  : sqrt (pmf_variance p f) ≤ sqrt (pmf_variance p g) + D.
+Lemma pmf_variance_model {A : Type} (p q : Pmf A) (f : A -> R) (D : R)
+  (hf : forall a, Rabs (f a) ≤ D)
+  : Rabs (pmf_variance p f - pmf_variance q f)
+    ≤ Rabs (pmf_expect p (fun a => f a * f a) - pmf_expect q (fun a => f a * f a))
+      + 2 * D * Rabs (pmf_expect p f - pmf_expect q f).
+
+(* MDP/SampleComplexityBernstein; N := INR (S n), B := ρ * / (1 - γ),
+   dev := deviation t reward γ hγ0 hγ1 σ n Y, sv := step_var t reward γ hγ0 hγ1 σ,
+   Vh ω := ltv (plugin n Y ω) reward σ γ hγ0 hγ1 *)
+Definition bernstein_radius (v L : R) : R := sqrt (2 * v * L / N) + 4 * B * L / (3 * N).
+Lemma prob_dev_bernstein (s : X) (v L : R) (hv : sv s ≤ v) (hv0 : 0 < v) (hL : 0 ≤ L)
+  : P (abs_ge_event (dev s) (bernstein_radius v L)) ≤ 2 * exp (- L).
+Theorem plugin_value_variance_bound (ω : Ω) (L e1 e2 : R) (hL : 0 ≤ L)
+  (hdev : forall x, Rabs (dev x ω) ≤ bernstein_radius (sv x) L)
+  (he1 : forall x, Rabs (sv x - pmf_variance (plugin n Y ω x (σ x))
+                                   (target t reward γ hγ0 hγ1 σ x)) ≤ e1)
+  (he2 : forall x, Rabs (Vh ω x - V x) ≤ e2) (s : X)
+  : Rabs (Vh ω s - V s)
+    ≤ sqrt (2 * L / N) * (sqrt ((1 + γ) * / (1 - γ)) * B + (sqrt e1 + γ * e2) * / (1 - γ))
+      + 4 * B * L / (3 * N) * / (1 - γ).
+```
+
+The probabilistic theorem joins `prob_dev_bernstein`, two Hoeffding
+events for `e₁` and (a)'s `prob_bad_event` for `e₂`. Its exact constant
+is the batch's choice, so it is not stated here.
+
+**Already in Quince.**
+
+- `MDP/SampleComplexity`: `plugin`, `target`, `draw`, `deviation`,
+  `deviation_centred`, `draw_between`, `bad_event`, `prob_bad_event`,
+  `plugin_value_accurate` (this is `e₂`).
+- `PerformanceDifference.simulation`, `backup`, `ltv_abs_bound`;
+  `BellmanResidual.disc_expect_abs_bound`.
+- `Probability/Hoeffding` (`hoeffding_abs`, `centred_sum`),
+  `FiniteUnion`, `measurable_sup_finite`.
+- `MDP/OptimalPolicy`, `BellmanOptimal.opt_value`, `MDP/QValues` for
+  step 6.
+
+**Obstacles.**
+
+- Bernstein's inequality is absent: section 6's Concentration (c) has a
+  hint in [06-probability.md](06-probability.md). Its proposed
+  `bernstein` takes the exact variance sum and requires it positive.
+  Here the variance can be 0, as at a deterministic transition, so
+  this node wants Bernstein with any `v ≥ Σ E Xᵢ²`, `v > 0`. The
+  exponent is monotone in `v`, so the section 6 batch should state it
+  that way.
+- The row says "minimax bound": that covers theorems 1 and 2 (upper)
+  and theorem 3 (lower). The row's prerequisites cover only the upper
+  bounds. Theorem 3 is a separate far target with no prerequisite in
+  the map.
+- Theorem 1 needs Markov decision processes (b1) and (b3), which are
+  present, for `Q*` and the plug-in optimal rule, which merely exists.
+  It also needs the pair form of the total-variance lemma. The row now
+  names (b1) and (b3).
+- As in Sample complexity (a): `Univalence`, `ExcludedMiddle` and
+  `HasTrChoice 0 nat` (until known defect S6-16), and the plug-in value
+  need not be measurable, so bounds hold pointwise off a measurable
+  event.
+- Numerals: `3` and `4` are available; write a `5` as `4 + 1`.
+
+**Split.** (b1) the one-rule Bernstein bound, steps 1–5, one batch
+after Bernstein and the total-variance lemma (a). (b2) `‖Q* - Q̂*‖ ≤ ε'`
+(lemmas 2–8), with the pair form of the total-variance lemma. (b3)
+theorem 1 with lemma 1's iteration count. (b4) theorem 2 (lemmas 9–14).
+(b5) theorem 3, the lower bound.
+
+**Checked against.** Azar, Munos and Kappen (2013), authors'
+manuscript, pp. 6–14 (theorems 1–3 and lemmas 1–8, text; pp. 12–13
+rendered). Steps 3–4 replace the paper's lemma 4 and are this hint's
+suggestion. The statements typechecked at `05b6a89`.
+
+## Policy gradient (b2a′)
+
+**Statements.** Mei, Xiao, Szepesvári and Schuurmans, "On the global
+convergence rates of softmax policy gradient methods", arXiv
+2005.06392v3:
+
+- Theorem 3, p. 4 (proved on p. 19): with update 1 at `η = 2/5` and
+  uniform `π_{θ₁}`, for `t ≥ 1`, `(π* - π_{θ_t})ᵀ r ≤ 5K²/t`, and
+  `Σ_{t=1}^T (π* - π_{θ_t})ᵀ r ≤ min {K √(5T), 5K² log T + 1}`.
+- Lemma 4, p. 4 (proved on pp. 14–15), second part: the same sum is at
+  most `min {√(5T)/c_T, (5 log T)/c_T² + 1}`. The `log` part sums the
+  per-step rate. The `√` part sums `δ_t² ≤ (5/c_T²)(δ_t - δ_{t+1})`,
+  telescopes, and applies Cauchy–Schwarz.
+
+**Route.** Quince's iterates start at index 0, so the paper's `t` is
+`s + 1`, and `bandit_rate_mei` is the paper's first inequality
+`δ_s (s + 1) ≤ 5K²`. Quince's start ranks an optimal arm first, which
+includes the uniform start.
+
+1. Per step: `bandit_gap_step` with `1 ≤ K π_s(a⋆)`
+   (`bandit_iter_pi_lower`) gives `c δ_s² ≤ K² (δ_s - δ_{s+1})` for
+   `c = ascent_coef η`.
+2. Sum and telescope (`sum_range_telescope`), with `δ_0 ≤ 1` and
+   `δ_T ≥ 0` (`bandit_gap_bounds`): `c Σ_{s<T} δ_s² ≤ K²`.
+3. Cauchy–Schwarz (`sum_square_le`): `c (Σ_{s<T} δ_s)² ≤ K² T`. At
+   `η = 2/5`, `c = 8/25`, so `(Σ δ_s)² ≤ (25/8) K² T ≤ 5K² T`, and
+   `abs_le_sqrt` gives `Σ δ_s ≤ K √(5T)`. Quince's smoothness constant 1
+   (for the paper's `5/2`) makes the factor `25/8`, not `5`.
+4. The harmonic sum from above, new in `Analysis/HarmonicSeries`:
+   `1/(k + 2) ≤ ln(k + 2) - ln(k + 1)`, from `ln_le_sub1` at
+   `(k + 1)/(k + 2)`, so `Σ_{k<n} 1/(k + 2) ≤ ln(n + 1)`.
+5. The `log` bound over the paper's `T = S T'` terms: split off
+   `δ_0 ≤ 1` (this term is why the paper's bound ends in `+ 1`), bound
+   `δ_{k+1} ≤ 5K²/(k + 2)` by `bandit_rate_mei`, and apply step 4.
+6. `Rmin_glb` joins steps 3 and 5.
+
+**Lemmas in build order.**
+
+```coq
+(* Analysis/HarmonicSeries *)
+Lemma harmonic_ln_upper (n : nat)
+  : sum_range (fun k => / INR (S (S k))) n ≤ ln (INR (S n)).
+
+(* MDP/BanditRegret: the context of BanditRanked's section Ranked *)
+Local Notation δ s := (bandit_gap l r astar (bandit_iter l r η θ1 s)).
+Local Notation K := (INR (length l)).
+Lemma bandit_gap_step_ranked (s : nat)
+  : ascent_coef η * (δ s * δ s) ≤ K * K * (δ s - δ (S s)).
+Theorem bandit_gap_sq_sum (T : nat)
+  : ascent_coef η * sum_range (fun s => δ s * δ s) T ≤ K * K.
+Theorem bandit_regret_sq (T : nat)
+  : ascent_coef η * (sum_range (fun s => δ s) T * sum_range (fun s => δ s) T)
+    ≤ K * K * INR T.
+
+(* at η = 2 / (4 + 1), the context of bandit_rate_mei *)
+Theorem bandit_regret_sqrt (T : nat)
+  : sum_range (fun s => δ s) T ≤ K * sqrt ((4 + 1) * INR T).
+Theorem bandit_regret_log (T : nat)
+  : sum_range (fun s => δ s) (S T) ≤ (4 + 1) * (K * K) * ln (INR (S T)) + 1.
+Corollary bandit_regret_mei (T : nat)
+  : sum_range (fun s => δ s) (S T)
+    ≤ Rmin (K * sqrt ((4 + 1) * INR (S T))) ((4 + 1) * (K * K) * ln (INR (S T)) + 1).
+```
+
+**Already in Quince.**
+
+- `BanditAscent`: `bandit_gap_step`, `bandit_gap_bounds`,
+  `ascent_coef`, `ascent_coef_bounds`, `bandit_iter`, `bandit_update`.
+- `BanditRanked`: `bandit_iter_pi_lower`, `bandit_arms_ge_one`,
+  `bandit_rate_ranked`, `bandit_rate_mei`.
+- `Analysis/SquareSums.sum_square_le` (Cauchy–Schwarz for
+  `sum_range`), `AbelSummation.sum_range_telescope`,
+  `RangeSum.sum_range_le`, `fold_range_shift`.
+- `Analysis/HarmonicSeries.harmonic_ln` (the lower bound) and
+  `ln_succ_step`; `Analysis/Ln` (`ln_le_sub1`, `ln_div`, `ln_1`);
+  `Analysis/Sqrt.abs_le_sqrt`; `Reals/MinMax.Rmin_glb`.
+
+**Obstacles.**
+
+- Numerals: `5` is `4 + 1`, and `2/5` is `2 / (4 + 1)`, as in
+  `bandit_rate_mei`. `25/8` need not appear: compare `c (Σδ)²` with
+  `K² T` and multiply out.
+- `ExcludedMiddle` and `Funext` come with `BanditAscent`'s section.
+- `T = 0`: the `√` bound reads `0 ≤ 0`, and the `log` bound is stated
+  over `S T` terms, so `ln (INR (S T))` is never `ln 0`.
+
+**Split.** One batch: `harmonic_ln_upper` in `Analysis/HarmonicSeries`,
+and `MDP/BanditRegret`.
+
+**Checked against.** Mei et al., arXiv 2005.06392v3, p. 4 (theorem 3
+and lemma 4, text and rendered page), pp. 14–15 and 19 (proofs, LaTeX
+source and rendered p. 19). The statements typechecked at `05b6a89`.
+
+## Policy gradient (b2c2c′)
+
+**Statements.** Mei et al., arXiv 2005.06392v3:
+
+- p. 5, "Non-unique optimal actions": with several optimal actions,
+  the arguments use `Σ_{a* ∈ A*} π_θ(a*)`, the optimal actions' summed
+  probability, in place of `π_θ(a*)`.
+- Lemma 8, third inequality (equation (260), p. 27; proved on pp.
+  28–30): `‖∂V^{π_θ}(μ)/∂θ‖₂ ≥ (SA)^{-1/2} ‖d_ρ^{π*_θ}/d_μ^{π_θ}‖_∞^{-1}
+  [min_s Σ_{a ∈ A*(s)} π_θ(a|s)] (V*(ρ) - V^{π_θ}(ρ))`. Here `A*(s)`
+  holds the actions attaining `Q*(s, ·)`'s maximum, and `π*_θ` is
+  `π_θ` restricted to `A*(s)` and renormalised. The front note says
+  version 3 added this generalisation.
+- The paper proves lemma 9 and theorem 4 for a unique `a*(s)` only;
+  for the summed weight, this node's form of lemma 9 is new.
+
+**Route.** Of (b2c2c)'s files, only `SoftmaxRuleWeight` uses uniqueness
+(`huniq`). `SoftmaxLojasiewicz` and `SoftmaxRate` hold for any optimal
+rule.
+
+1. The optimal set: `opt_ind x a` is 1 when `Vσ x ≤ act_value Vσ x a`
+   and 0 otherwise, decided by `Rle_lt_dec` as `adv_zero_ind` is.
+   Under `hopt`, the first case means equality.
+   `opt_weight θ x` is the summed weight of the listed optimal actions.
+2. Any rule choosing optimal actions has value `Vσ`: `Vσ` is a fixed
+   point of its Bellman operator (`bellman_op_act_value`), so
+   `bellman_fixed_unique` applies. Hence its `softmax_gap` equals
+   `σ`'s.
+3. Choose the rule with θ. At each `x`, `list_least` (with `f = -π`)
+   picks the heaviest optimal listed action. Its weight is at least
+   `opt_weight θ x / |acts x|`, by `list_sum_map_le_const`. Applying
+   `gap_sq_le` to that rule, with `c / Kt` and
+   `Kt = Σ_x |acts x|`, gives the squared Łojasiewicz inequality for
+   the summed weight. This replaces the paper's `π*_θ`, so no
+   performance difference for stochastic policies is needed. The
+   constant is worse than the paper's `1/√(SA)` by up to `√(SA)`.
+4. Refactor `SoftmaxRate.softmax_pseudo_rate`: its proof uses `hpc` only
+   to call `gap_sq_le`. Make the per-step squared inequality the
+   hypothesis (`softmax_pseudo_rate_loj`) and derive the existing
+   theorem from it, so the rule may change from step to step.
+5. Lemma 9 for the summed weight: an action with limit advantage 0 is
+   optimal (`q_lim_act` and `value_lim_rule`), so `adv_zero_ind ≤
+   opt_ind`, and `zero_share_lim` gives `opt_weight (θ_k) x → 1`,
+   eventually above `1/2`. Earlier, `opt_weight ≥ π_k(σ x | x) > 0`.
+   Then `nat_pos_lower` and `finite_pos_lower` combine the bounds over
+   times and states, as `rule_weight_state` and `rule_weight_lower` do.
+6. Theorem 4 from any start: steps 3–5 with `rate_coef γ m (c / Kt)`.
+
+**Lemmas in build order.**
+
+```coq
+(* MDP/SoftmaxRate, refactored: the context of section PseudoRate *)
+Theorem softmax_pseudo_rate_loj (θ1 : forall s, A s -> R) (m c : R) (hm : 0 < m) (hc : 0 < c)
+  (hm1 : m ≤ 1) (hc1 : c ≤ 1) (T : nat)
+  (hl : forall k, (k < T)%nat
+        -> (gap (th θ1 k) * ((1 - γ) * (m * c))) * (gap (th θ1 k) * ((1 - γ) * (m * c)))
+           ≤ n * G (th θ1 k))
+  : gap (th θ1 T) * (1 + rate_coef γ m c * INR T) ≤ / (1 - γ).
+
+(* MDP/SoftmaxOptimalWeight: the context of SoftmaxRuleWeight without huniq *)
+Definition opt_ind (x : X) (a : A x) : R
+  := match Rle_lt_dec (Vσ x) (act_value t reward γ Vσ x a) with inl _ => 1 | inr _ => 0 end.
+Lemma opt_ind_cases (x : X) (a : A x) (i : InList a (acts x))
+  : ((opt_ind x a = 1) * (act_value t reward γ Vσ x a = Vσ x))
+    + ((opt_ind x a = 0) * (act_value t reward γ Vσ x a < Vσ x)).
+Definition opt_weight (θ : forall s, A s -> R) (x : X) : R
+  := list_sum (list_map (fun a => opt_ind x a * softmax_weight acts θ x a) (acts x)).
+Lemma ltv_optimal_rule (σ' : DecRule (A := A))
+  (h : forall x, act_value t reward γ Vσ x (σ' x) = Vσ x)
+  : ltv t reward σ' γ hγ0 hγ1 = Vσ.
+Lemma softmax_gap_rule (σ' : DecRule (A := A))
+  (h : forall x, act_value t reward γ Vσ x (σ' x) = Vσ x) (θ : forall s, A s -> R)
+  : softmax_gap t reward acts ne γ hγ0 hγ1 μ σ' θ = gap θ.
+Lemma heaviest_optimal (θ : forall s, A s -> R) (x : X)
+  : {a : A x & prod (prod (InList a (acts x)) (act_value t reward γ Vσ x a = Vσ x))
+                 (opt_weight θ x ≤ INR (length (acts x)) * softmax_weight acts θ x a)}.
+(* Kt := fsum (fun x => INR (length (acts x))) *)
+Theorem gap_sq_le_weight (θ : forall s, A s -> R) (m c : R) (hm : 0 < m) (hc : 0 < c)
+  (hμm : forall x, m ≤ μ x) (hpc : forall x, c ≤ opt_weight θ x)
+  : (gap θ * ((1 - γ) * (m * (c / Kt)))) * (gap θ * ((1 - γ) * (m * (c / Kt))))
+    ≤ n * G θ.
+Lemma adv_zero_optimal (x : X) (a : A x) (i : InList a (acts x)) (h : Al x a = 0)
+  : act_value t reward γ Vσ x a = Vσ x.
+Theorem opt_weight_eventually (x : X)
+  : merely {K : nat & forall k, (K <= k)%nat -> / 2 ≤ opt_weight (th k) x}.
+Theorem opt_weight_lower
+  : merely {c : R & ((0 < c) * (c ≤ 1) * (forall k x, c ≤ opt_weight (th k) x))%type}.
+Theorem softmax_rate_any_weight (m : R) (hm : 0 < m) (hm1 : m ≤ 1) (hμm : forall x, m ≤ μ x)
+  : merely {c : R & prod (0 < c)
+                     (forall T, gap (th T) * (1 + rate_coef γ m c * INR T) ≤ / (1 - γ))}.
+```
+
+Here `Vσ`, `gap`, `G`, `n`, `th` and `Al` are the local notations of
+`SoftmaxRuleWeight` and `SoftmaxRate`.
+
+**Already in Quince.**
+
+- `SoftmaxLojasiewicz.gap_sq_le` and `advantage_le_grad`, for any
+  optimal rule on listed actions.
+- `SoftmaxRate.softmax_pseudo_rate`, `rate_coef`, `gap_step`,
+  `softmax_iter`; `BanditAscent.quadratic_recurrence_rate`.
+- `SoftmaxVanish.adv_zero_ind`, `adv_zero_cases`, `zero_share_lim`;
+  `SoftmaxLimits.adv_lim`; `SoftmaxOptimal.q_lim_act`,
+  `value_lim_rule`.
+- `SoftmaxRuleWeight.finite_pos_lower`, and `rule_weight_state` and
+  `rule_weight_lower` as the models for step 5; `BanditLists`'
+  `list_least`, `list_sum_map_le_const`, `nat_pos_lower`.
+- `BellmanPolicy.bellman_fixed_unique`,
+  `BellmanOptimal.bellman_op_act_value`.
+
+**Obstacles.**
+
+- The optimal set is decided by `Rle_lt_dec`, under the section's
+  `ExcludedMiddle`.
+- Step 4 edits a present file. `SoftmaxRuleWeight.softmax_rate_any`
+  calls `softmax_pseudo_rate` and must still compile.
+- Combining merely-bounds over a finite type uses finite choice, which
+  `rule_weight_lower` already does; copy its pattern.
+- The constants differ from the paper's: `Kt` for `√(SA)`, and Quince's
+  `1/μ(x)` weighting in place of the distribution-mismatch coefficient.
+  Theorem 4's `16S/(c²(1 - γ)⁶ t)` is not reproduced, as in (b2b).
+- `/ 2` and `c / Kt` are fine numerals.
+
+**Split.** One batch: the refactor of `SoftmaxRate`, and
+`MDP/SoftmaxOptimalWeight` with steps 1–6. If it runs long, steps 1–4
+come first and steps 5–6 follow.
+
+**Checked against.** Mei et al., arXiv 2005.06392v3, p. 5 (the remark,
+text and rendered page), p. 27 (lemma 8 with equation (260), rendered),
+pp. 28–30 (its proof, LaTeX source); the uniqueness assumption of lemma
+9 on p. 30 (text). The statements typechecked at `05b6a89`.
