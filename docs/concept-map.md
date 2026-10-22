@@ -36,7 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when section 9's groups (b) landed. Revise
+Last revised 2026-10-22, when the section 4 review recorded S4-8 and
+S4-9. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -673,4 +674,39 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+From the section 4 review of 2026-10-22:
+
+- **S4-8. Finite choice is proved again beside the kernel's.**
+  `Combinatorics/KFiniteSubtypes` proves `fin_choice` over `Fin n` and
+  `finite_choice_merely` over a `Finite` type, its header saying
+  upstream's `ischoicebasefiniteset` has no counterpart; the kernel's
+  `Spaces.Finite.Finite` has `finite_choice : HasChoice X` for every
+  `Finite X`, which `MDP/TsitsiklisTheorem3Any` and
+  `Measure/CondExpVector` already cite (passing `fun _ => tt` for its
+  `In purely` argument). Fixing it leaves one finite choice, the
+  kernel's, as the kernel standard asks of what it supplies. Built on
+  it: four uses of `finite_choice_merely`, in `KFiniteSubtypes`' finite
+  unions and `MDP/SoftmaxRuleWeight`, `OptimalPolicy` and
+  `BackwardInduction`. Fix, one batch:
+  delete both, their uses cite `finite_choice`, and the header and the
+  Kuratowski-finite row of section 4 say so.
+- **S4-9. A homomorphism's commuting with a finite sum is proved by
+  induction four times.** `LinearAlgebra/DotProduct`'s
+  `dot_sum_fin_l`, `MDP/PmfExpectation`'s `pmf_expect_sum_fin`,
+  `MDP/SoftmaxGradient`'s `disc_expect_sum_fin` and
+  `Probability/CondExpIndependent`'s `cond_exp_sum_fin` each prove
+  `f (sum_fin n u) = sum_fin n (f o u)` by induction from `f 0 = 0` and
+  `f (x + y) = f x + f y`; the one general form, `Algebra/IntPower`'s
+  `grouphom_sum_fin`, asks for groups and lives in `Algebra/`, which
+  `MDP/` and `Probability/` may not import, and each of its six callers
+  (in `Algebra/` and `LinearAlgebra/VectorSpace`) passes `inv := neg`
+  by hand. The `fsum` forms
+  (`Tensor/MultilinearExpand`'s `scalar_fsum` and `fsum_scalar`,
+  `SoftmaxGradient`'s `disc_expect_fsum`) each re-derive theirs through
+  `fsum_enum`. `Combinatorics/FiniteSum` states no such law. Fixing it
+  gives every later linear map (expectations, integrals, inner
+  products) one lemma to cite. Built on it: the four lemmas' twelve
+  uses and `grouphom_sum_fin`'s six. Fix, one batch: `sum_fin_hom`
+  and `fsum_hom` in `FiniteSum`, over monoids, for a map preserving the
+  unit and the operation; the four become instances or are deleted,
+  and `grouphom_sum_fin` and the `fsum` forms cite them.
