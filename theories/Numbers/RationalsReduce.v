@@ -18,7 +18,7 @@
     2. Reducing a rational
 
     Layer: Numbers.
-    Dependencies: Int, Rationals, HoTT Basics, Types, Truncations,
+    Dependencies: Int, IntAbs, Rationals, HoTT Basics, Types, Truncations,
     Colimits.Quotient, Spaces.Int, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
@@ -26,14 +26,10 @@
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Int.
 From HoTT Require Import Spaces.Nat.Core Spaces.Nat.Division.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring.
-From Quince.Numbers Require Import Int Rationals.
+From Quince.Numbers Require Import Int IntAbs Rationals.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Reducing a fraction *)
-
-(** The absolute value of an integer, as a natural number. *)
-Definition int_abs_nat (x : Int) : nat
-  := match x with negS n => S n | posS n => S n | _ => O end.
 
 (** [x / g] rounded toward zero, with the sign of [x]. *)
 Definition int_div_nat (x : Int) (g : nat) : Int
@@ -50,7 +46,7 @@ Definition int_pos_dec (x : Int) : Decidable (int_pos x)
      end.
 
 Definition frac_gcd (q : Frac) : nat
-  := nat_gcd (int_abs_nat (frac_num q)) (int_abs_nat (frac_den q)).
+  := nat_gcd (int_abs (frac_num q)) (int_abs (frac_den q)).
 
 Definition frac_reduce (q : Frac) : Frac
   := let n := int_div_nat (frac_num q) (frac_gcd q) in

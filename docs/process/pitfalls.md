@@ -72,6 +72,14 @@ entry when the tool is fixed so that the trap is gone.
   of `Q`'s order (`Q_trichotomy`, `Q_ltb_iff`, anything through
   `int_ring`) then fails with "Cannot enforce Set = …"; as a lemma
   argument it stays flexible (2026-10-21, `Numbers/ConstructiveReals`).
+- A class that quantifies over rings, as `Algebra/Integers`'s
+  `IsIntegers Z` (a map into every ring `A`), fixes `A`'s universe as
+  one of its own. `IsRing` is not cumulative and `Int`'s ring instances
+  live in `Set`, so mapping a model into `Int` forces that universe to
+  `Set`, and mapping it into itself forces it to the model's: a lemma
+  doing both fails ("Cannot enforce Set = …") unless the model is
+  `Z : Set`, given as a lemma argument, since a section `Context`
+  makes its universes rigid (2026-10-22, `Algebra/IntegersOrder`).
 - `Probability/Filtration`'s `stop_le` and `stop_gt` take their
   propositions in a universe above `Set`. A `~ (tau x <= n)` from `dec`
   or a lemma of `nat`'s order (`gt_iff_not_leq`) is `not@{Set}`; given to
@@ -120,6 +128,10 @@ entry when the tool is fixed so that the trap is gone.
   and `Numbers/RationalsOrderedField` export the ring, field and order
   instances of `R` and `Q` for this reason; another carrier's instances
   need their files imported (2026-10-21).
+- When one instance of a term is missing, search leaves all of its
+  instance arguments unsolved and reports each, as "Could not find an
+  instance for `Plus Int`" beside the missing `Le Int`; check the
+  imports first (`Le Int` is `Numbers/IntOrder`'s) (2026-10-22).
 - A class field used with its structure left to search, as
   `measure_nonneg _ mU` with nothing fixing the measure, takes the first
   instance search finds: a section's own hypothesis, else whatever

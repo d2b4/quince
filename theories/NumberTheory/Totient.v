@@ -12,9 +12,9 @@
     3. The totient of a prime
 
     Layer: NumberTheory.
-    Dependencies: IntAbs, IntDivides, IntGcd, IntBezout, PrimeDivides,
+    Dependencies: IntDivides, IntGcd, IntBezout, PrimeDivides,
     IntMod, IntModUnits, IntModFinite; Combinatorics ListSum, Counting;
-    Algebra IdealGenerated, RingUnits; Numbers Nat, Int; Hierarchy
+    Algebra IdealGenerated, RingUnits; Numbers Nat, Int, IntAbs; Hierarchy
     Operations, Notations; HoTT Basics, Types, Spaces.Nat, Spaces.Int,
     Spaces.Finite.
 
@@ -26,7 +26,8 @@ From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Combinatorics Require Import ListSum Counting.
 From Quince.Numbers Require Import Nat Int.
 From Quince.Algebra Require Import IdealGenerated RingUnits.
-From Quince.NumberTheory Require Import IntAbs IntDivides IntGcd IntBezout PrimeDivides IntMod
+From Quince.Numbers Require Import IntAbs.
+From Quince.NumberTheory Require Import IntDivides IntGcd IntBezout PrimeDivides IntMod
   IntModUnits IntModFinite.
 
 (** * 1. The totient *)

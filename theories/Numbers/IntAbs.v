@@ -12,7 +12,7 @@
     1. The absolute value and its sign
     2. Products
 
-    Layer: NumberTheory.
+    Layer: Numbers.
     Dependencies: Numbers Int, IntOrder; Hierarchy Operations, Notations; HoTT
     Basics, Types, Spaces.Nat, Spaces.Int.
 

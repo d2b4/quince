@@ -36,8 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when `linarith` came to distribute products
-over sums, closing the last open foundation gap. Revise
+Last revised 2026-10-22, when section 2's number-system interfaces
+were split in two and (a), the integers, landed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -86,7 +86,8 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Linear arithmetic (b): linear forms: a reified syntax of linear terms with rational coefficients, its denotation in an ordered field, normalisation to a coefficient list, and soundness of normalisation | present | Quince `Numbers/LinearForm`, `LinearTerm`; original, Rocq Stdlib `micromega/RingMicromega`, `EnvRing` for the shape only |
 | Linear arithmetic (c): Fourier-Motzkin elimination on systems of linear forms, computed in Gallina over `Q`, sound: a refutation it finds is a non-negative combination of the hypotheses that denotes `0 < 0` | present | Quince `Numbers/LinearConstraint`, `FourierMotzkin`; soundness only, no completeness; original, Rocq Stdlib `micromega/Fourier`, `RingMicromega` for the certificate idea only |
 | Linear arithmetic (d): the tactic: Ltac reification of the goal and hypotheses over any `IsOrderedField`, negation of the goal, a call to (c), products distributed over sums; tested by re-proving ten lemmas of `Reals/Order` and `Reals/Inequalities` with it | present | Quince `Numbers/LinarithSound`, `LinarithAtoms`, `LinarithPoly`, `LinarithPolyCheck`, `Monomial`, `Linarith`, `LinarithTests`, `Numbers/RationalsReduce`; original, Rocq Stdlib `Lra` for the user interface only; no plugin |
-| Number-system interfaces: the integers as the initial ring and the rationals as the initial field over them, with `Numbers/Int` and `Rationals` as instances and any two models equivalent; the integers' order and absolute value; rounding | absent | Coq-HoTT `Classes.interfaces.integers`, `rationals`, `round`, `Classes.orders.integers`, `nat_int`, `naturals`, `Classes.theory.integers`, `int_abs`, `rationals`, `Algebra.Rings.Z`; Coq-HoTT inventory node 1; needs the integer and rationals rows |
+| Number-system interfaces (a): the integers as the initial ring, with `Numbers/Int` as an instance and any two models equivalent; the integers' order and absolute value | present | Quince `Algebra/IntInitial`, `Integers`, `IntegersOrder`, `IntegersAbs`, `Numbers/IntAbs`; re-proved from Coq-HoTT `Classes.interfaces.integers`, `Classes.orders.integers`, `nat_int`, `naturals`, `Classes.theory.integers`, `int_abs`, `Algebra.Rings.Z` |
+| Number-system interfaces (b): the rationals as the initial field over the integers, with `Numbers/Rationals` as an instance and any two models equivalent; rounding | absent | Coq-HoTT `Classes.interfaces.rationals`, `round`, `Classes.theory.rationals`; Coq-HoTT inventory node 1; needs (a) and the rationals rows |
 | Binary naturals: positional naturals as a semiring with order, a model of the naturals' interface and so equivalent to `nat` | absent | Coq-HoTT `Classes.implementations.binary_naturals`; Coq-HoTT inventory node 2; needs the number-system interfaces |
 | Reals, constructive (e): locators, for every pair of rationals `q < r` a choice of `q < x` or `x < r`; locators for the rationals and for sums, negations, products and inverses | absent | Coq-HoTT `Analysis.Locator`; Coq-HoTT inventory node 28; needs (a) |
 
@@ -303,7 +304,7 @@ The theory of the structures whose predicates section 1 defines.
 
 | Node | State | Sources |
 | --- | --- | --- |
-| Divisibility, gcd and Bézout on the integers, from the kernel's natural-number versions | present | Quince `Algebra/Divisibility`, `NumberTheory/IntAbs`, `IntDivides`, `IntGcd`, `IntBezout`; kernel `Spaces.Nat.Division` (imported, not re-proved); Rocq Stdlib `ZArith.Znumtheory` for the statement list only |
+| Divisibility, gcd and Bézout on the integers, from the kernel's natural-number versions | present | Quince `Algebra/Divisibility`, `Numbers/IntAbs`, `NumberTheory/IntDivides`, `IntGcd`, `IntBezout`; kernel `Spaces.Nat.Division` (imported, not re-proved); Rocq Stdlib `ZArith.Znumtheory` for the statement list only |
 | Primes: Euclid's lemma, infinitely many primes, uniqueness of prime factorisation (the kernel proves existence) | present | Quince `NumberTheory/PrimeDivides`, `InfinitePrimes`, `PrimeFactorization`, `Combinatorics/PermutationCons`; kernel `Spaces.Nat.Division` (existence of the factorisation); Rocq Stdlib `Znumtheory` for the statement list only |
 | The integers modulo `n` as a quotient ring; its units are the residues coprime to `n`; modulo a prime it is a field | present | Quince `NumberTheory/IntMod`, `IntModUnits`, `IntModField`, `Algebra/RingUnits`; original; needs section 9's quotient rings |
 | Fermat's little theorem, Euler's theorem and the totient (a): residues below `n` represent the classes, so `zmod n` is finite; the totient counts its units; in a finite abelian group every element to the order of the group is one; Euler's and Fermat's theorems | present | Quince `NumberTheory/IntResidue`, `IntModFinite`, `Totient`, `Euler`, `Algebra/FiniteAbelianPower`; original, through section 9's group rows, by the product of a finite abelian group rather than Lagrange |

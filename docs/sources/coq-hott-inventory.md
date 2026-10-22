@@ -23,7 +23,8 @@ Every module is in exactly one of three places:
 - **New node**: an absent row of the map, listed below in the order the
   [selection rule](../process/selecting-sources.md) takes them.
 
-Counts: 149 covered, 17 in existing nodes, 194 in 30 new nodes.
+Counts: 156 covered, 17 in existing nodes, 187 in 30 new nodes (since
+2026-10-22, when node 1's integers landed).
 Modules are named by their path under Coq-HoTT's `theories/`.
 
 ## How WildCat relates to section 7
@@ -169,6 +170,12 @@ products) are not restated for wild categories with set homs.
 - `Categories/ZeroObject`, `DirectSum`, `Additive`:
   `Categories/Additive/Additive`, `Categories/Additive/Biproducts`,
   `Categories/Additive/SemiAdditive`, `Categories/Additive/ZeroObjects`.
+- `Algebra/IntInitial`, `Integers`, `IntegersOrder`, `IntegersAbs`
+  (section 2's number-system interfaces (a), 2026-10-22):
+  `Classes/interfaces/integers`, `Classes/orders/integers`,
+  `Classes/orders/nat_int`, `Classes/orders/naturals`,
+  `Classes/theory/integers`, `Classes/theory/int_abs`,
+  `Algebra/Rings/Z`.
 
 ## Existing node
 
@@ -204,12 +211,10 @@ and `Ext`; what is left of `Categories`; `Sets`, `Analysis`, `Misc`.
 Within that, prerequisites come first. Each is a row of the section
 named, with the same text.
 
-1. Section 2, number-system interfaces: `Classes/interfaces/integers`,
+1. Section 2, number-system interfaces (b), the rationals (the
+   integers, (a), landed 2026-10-22 and are covered):
    `Classes/interfaces/rationals`, `Classes/interfaces/round`,
-   `Classes/orders/integers`, `Classes/orders/nat_int`,
-   `Classes/orders/naturals`, `Classes/theory/integers`,
-   `Classes/theory/int_abs`, `Classes/theory/rationals`,
-   `Algebra/Rings/Z`.
+   `Classes/theory/rationals`.
 2. Section 2, binary naturals: `Classes/implementations/binary_naturals`.
 3. Section 12, premetric spaces: `Classes/theory/premetric`.
 4. Section 9, groups (b): `Algebra/Groups/Commutator`,

@@ -15,8 +15,8 @@
     2. The residue of an integer
 
     Layer: NumberTheory.
-    Dependencies: IntAbs, IntDivides; Algebra IdealGenerated,
-    Divisibility, CRingTactic; Numbers Int, IntOrder; Hierarchy
+    Dependencies: IntDivides; Algebra IdealGenerated,
+    Divisibility, CRingTactic; Numbers Int, IntAbs, IntOrder; Hierarchy
     Operations, Notations; HoTT Basics, Types, Truncations, Spaces.Nat,
     Spaces.Int.
 
@@ -27,7 +27,8 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Spaces.Na
 From Quince.Hierarchy Require Import Operations Notations Monoid Group.
 From Quince.Numbers Require Import Int IntOrder.
 From Quince.Algebra Require Import IdealGenerated Divisibility CRingTactic.
-From Quince.NumberTheory Require Import IntAbs IntDivides.
+From Quince.Numbers Require Import IntAbs.
+From Quince.NumberTheory Require Import IntDivides.
 
 Local Open Scope hierarchy_scope.
 

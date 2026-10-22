@@ -17,8 +17,8 @@
     3. Euclid's lemma and coprimality on the integers
 
     Layer: NumberTheory.
-    Dependencies: IntAbs, IntDivides, IntGcd, IntBezout; Algebra
-    IdealGenerated; Combinatorics ListSum; Numbers Nat, Int; Hierarchy
+    Dependencies: IntDivides, IntGcd, IntBezout; Algebra
+    IdealGenerated; Combinatorics ListSum; Numbers Nat, Int, IntAbs; Hierarchy
     Operations, Notations; HoTT Basics, Types, Truncations, Spaces.Nat,
     Spaces.Int, Spaces.List.
 
@@ -30,7 +30,8 @@ From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Numbers Require Import Nat Int.
 From Quince.Algebra Require Import IdealGenerated.
-From Quince.NumberTheory Require Import IntAbs IntDivides IntGcd IntBezout.
+From Quince.Numbers Require Import IntAbs.
+From Quince.NumberTheory Require Import IntDivides IntGcd IntBezout.
 
 Local Open Scope list_scope.
 

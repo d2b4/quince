@@ -17,8 +17,8 @@
     3. Antisymmetry, bounds and units
 
     Layer: NumberTheory.
-    Dependencies: IntAbs; Algebra IdealGenerated, Divisibility; Numbers
-    Int; Hierarchy Operations, Notations, Monoid, Ring; HoTT Basics,
+    Dependencies: Algebra IdealGenerated, Divisibility; Numbers
+    Int, IntAbs; Hierarchy Operations, Notations, Monoid, Ring; HoTT Basics,
     Types, Truncations, Spaces.Nat, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
@@ -28,7 +28,7 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Spaces.Na
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
 From Quince.Numbers Require Import Int.
 From Quince.Algebra Require Import IdealGenerated Divisibility.
-From Quince.NumberTheory Require Import IntAbs.
+From Quince.Numbers Require Import IntAbs.
 
 Local Open Scope hierarchy_scope.
 

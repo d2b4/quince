@@ -13,10 +13,10 @@
     3. No repetition
 
     Layer: NumberTheory.
-    Dependencies: IntAbs, IntDivides, IntResidue, PrimeDivides, IntMod,
+    Dependencies: IntDivides, IntResidue, PrimeDivides, IntMod,
     IntModFinite; Combinatorics ListSum, ListNoDup; Algebra
     QuotientGroup, IdealGenerated, QuotientRing, Divisibility; Numbers
-    Int; Hierarchy Operations, Notations; HoTT Basics, Types,
+    Int, IntAbs; Hierarchy Operations, Notations; HoTT Basics, Types,
     Spaces.Nat, Spaces.Int, Spaces.List.
 
     License: MIT (this repository's LICENSE). Original. *)
@@ -27,7 +27,8 @@ From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Combinatorics Require Import ListSum ListNoDup.
 From Quince.Numbers Require Import Int.
 From Quince.Algebra Require Import QuotientGroup IdealGenerated QuotientRing Divisibility.
-From Quince.NumberTheory Require Import IntAbs IntDivides IntResidue PrimeDivides IntMod
+From Quince.Numbers Require Import IntAbs.
+From Quince.NumberTheory Require Import IntDivides IntResidue PrimeDivides IntMod
   IntModFinite.
 
 Local Open Scope hierarchy_scope.

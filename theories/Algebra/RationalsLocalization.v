@@ -7,24 +7,24 @@
     a common positive factor cancels in the integers, so the
     localisation's identification of fractions is [Q]'s
     cross-multiplication. The localisation's universal property then
-    makes [Q] initial: [of_int] is the only ring map out of [Int], any
-    two ring maps out of [Q] into a commutative ring agree, and [of_Q]
-    is the only ring map from [Q] to an ordered field.
+    makes [Q] initial: any two ring maps out of [Q] into a commutative
+    ring agree, and [of_Q] is the only ring map from [Q] to an ordered
+    field. That [of_int] is the only ring map out of [Int] is
+    IntInitial.v.
 
     Original. The initiality of the rationals is Coq-HoTT
     Classes.interfaces.rationals ([rationals_initial] of the class
     [Rationals], with [rationals_to_field_mor]), read for the statement
-    shapes; Mathlib's [eq_intCast] and [RingHom.ext_rat] are the
-    statements of [ringhom_int_unique] and [ringhom_Q_unique].
+    shapes; Mathlib's [RingHom.ext_rat] is the statement of
+    [ringhom_Q_unique].
 
     Contents:
-    1. The integers: positive integers are multiplicative; ring maps
-       out of [Int]
+    1. The integers: positive integers are multiplicative
     2. [Q] is the localisation
     3. Ring maps out of [Q] are unique
 
     Layer: Algebra.
-    Dependencies: RingHom, Localization, LocalizationRing,
+    Dependencies: RingHom, IntInitial, Localization, LocalizationRing,
     LocalizationRec; Numbers Int, IntRing, OfInt, Rationals,
     RationalsRing, OfQ; Hierarchy Operations, Notations, Monoid, Ring,
     Field, OrderedRing; HoTT Basics, Types, Truncations,
@@ -35,7 +35,7 @@
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Int.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field OrderedRing.
 From Quince.Numbers Require Import Int IntRing OfInt Rationals RationalsRing OfQ.
-From Quince.Algebra Require Import RingHom Localization LocalizationRing LocalizationRec.
+From Quince.Algebra Require Import RingHom IntInitial Localization LocalizationRing LocalizationRec.
 
 Local Open Scope hierarchy_scope.
 
@@ -44,21 +44,7 @@ Local Open Scope hierarchy_scope.
 Global Instance ismultiplicative_int_pos : IsMultiplicative int_pos
   := Build_IsMultiplicative _ _ _ int_pos tt int_pos_mul.
 
-Global Instance isringhom_of_int {B : Type} `{IsRing B} : IsRingHom (of_int (A := B))
-  := Build_IsRingHom _ _ _ _ _ _ _ _ _ of_int_add of_int_mul of_int_one.
-
-Lemma ringhom_of_int {A B : Type} `{IsRing A} `{IsRing B} (g : A -> B) `{!IsRingHom g}
-  (x : Int) : g (of_int x) = of_int x.
-Proof.
-  induction x as [| n IH | n IH] using Int_ind.
-  - exact (ringhom_zero g).
-  - rewrite !of_int_succ, (ringhom_plus g), (ringhom_one g), IH. reflexivity.
-  - rewrite !of_int_pred, (ringhom_plus g), (ringhom_neg g), (ringhom_one g), IH. reflexivity.
-Qed.
-
-Theorem ringhom_int_unique {B : Type} `{IsRing B} (g : Int -> B) `{!IsRingHom g} (x : Int)
-  : g x = of_int x.
-Proof. exact (ap g (of_int_id x)^ @ ringhom_of_int g x). Qed.
+(** Ring maps out of [Int] are IntInitial.v's. *)
 
 (** * 2. [Q] is the localisation *)
 

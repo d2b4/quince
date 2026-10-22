@@ -99,6 +99,10 @@
 | HoTT.Classes.theory.ua_first_isomorphism | `theories/Algebra/UAFirstIso.v` | 273 | reproved [69] |
 | HoTT.Classes.theory.ua_second_isomorphism | `theories/Algebra/UASecondIso.v` | 228 | reproved [70] |
 | HoTT.Classes.theory.ua_third_isomorphism | `theories/Algebra/UAThirdIso.v` | 195 | reproved [71] |
+| HoTT.Algebra.Rings.Z | `theories/Algebra/IntInitial.v` | 87 | reproved [73] |
+| HoTT.Classes.interfaces.integers, Classes.theory.integers | `theories/Algebra/Integers.v` | 220 | reproved [74] |
+| HoTT.Classes.orders.integers, Classes.orders.nat_int, Classes.orders.naturals | `theories/Algebra/IntegersOrder.v` | 354 | reproved [75] |
+| HoTT.Classes.theory.int_abs (and `IntAbs` of Classes.interfaces.integers) | `theories/Algebra/IntegersAbs.v` | 151 | reproved [76] |
 
 Notes:
 
@@ -174,6 +178,10 @@ Notes:
 70. (restated: the classes meeting the subalgebra as the image of the homomorphism from the subalgebra to the quotient rather than through `in_class`; Univalence only for injectivity; stated as `IsUAIso`)
 71. (restated: the congruence on the finer quotient as the kernel of the surjection, shown under Univalence to relate classes of related elements, so the theorem is the surjective first isomorphism theorem without transport along a path of algebras; stated as `IsUAIso`)
 72. (moved out of Hierarchy/Monoid on 2026-10-21, defect S16-5; explicit operation, unit and inverse as there; `group_eq_of_op_inv` added, the one statement of "`x - y = 0` gives `x = y`")
+73. (initiality as uniqueness of `of_int` among maps with `IsRingHom`, not an initial object of a wild category of bundled rings; integer multiples as IntPower's `pow` in the additive group; `ringhom_of_nat` added)
+74. (classes `IntegersToRing` and `IsIntegers` over the operation classes, the targets all rings rather than commutative ones, the order `IsStrictOrderedRing` without an apartness; `Int` a model through `of_int`; lemmas that map a model into `Int` take it in `Set`, since `IsRing` is not cumulative; `from_int_stmt` not ported)
+75. (by the decomposition of every element into `of_nat n` or `- of_nat n` through `Int`, not through a model of the naturals; `nat_int`'s statements for a model of the integers only; induction and biinduction as definitions, the order total, trichotomous and decidable)
+76. (one definition through `Int`'s `int_abs`, not a class of choices; uniqueness of the natural in place of uniqueness of the choice)
 
 On 2026-10-17 the thirty-one files that imported `canonical_names` only
 for its classes and notations (the `StatsBook/` directory, `Reals/Axioms`,

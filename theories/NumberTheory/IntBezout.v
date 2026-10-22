@@ -21,8 +21,8 @@
     3. Gauss's lemma and products of coprime divisors
 
     Layer: NumberTheory.
-    Dependencies: IntAbs, IntDivides, IntGcd; Algebra IdealGenerated,
-    Divisibility, CRingTactic; Numbers Int; Hierarchy Operations,
+    Dependencies: IntDivides, IntGcd; Algebra IdealGenerated,
+    Divisibility, CRingTactic; Numbers Int, IntAbs; Hierarchy Operations,
     Notations, Monoid, Ring; HoTT Basics, Types, Truncations,
     Spaces.Nat, Spaces.Int.
 
@@ -33,7 +33,8 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Spaces.Na
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
 From Quince.Numbers Require Import Int.
 From Quince.Algebra Require Import IdealGenerated Divisibility CRingTactic.
-From Quince.NumberTheory Require Import IntAbs IntDivides IntGcd.
+From Quince.Numbers Require Import IntAbs.
+From Quince.NumberTheory Require Import IntDivides IntGcd.
 
 Local Open Scope hierarchy_scope.
 

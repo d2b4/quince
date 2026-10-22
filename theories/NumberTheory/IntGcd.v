@@ -19,8 +19,8 @@
     4. Uniqueness
 
     Layer: NumberTheory.
-    Dependencies: IntAbs, IntDivides; Algebra IdealGenerated,
-    Divisibility; Numbers Int, IntOrder; Hierarchy Operations,
+    Dependencies: IntDivides; Algebra IdealGenerated,
+    Divisibility; Numbers Int, IntAbs, IntOrder; Hierarchy Operations,
     Notations; HoTT Basics, Types, Truncations, Spaces.Nat, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
@@ -30,7 +30,8 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Spaces.Na
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Numbers Require Import Int IntOrder.
 From Quince.Algebra Require Import IdealGenerated Divisibility.
-From Quince.NumberTheory Require Import IntAbs IntDivides.
+From Quince.Numbers Require Import IntAbs.
+From Quince.NumberTheory Require Import IntDivides.
 
 Local Open Scope hierarchy_scope.
 
