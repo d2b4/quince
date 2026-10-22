@@ -305,6 +305,11 @@
 | HoTT.Misc.CompactTypes (IsSigmaCompact to issigmacompact_iff_not_or_issearchable) | `theories/Combinatorics/CompactTypes.v` | 434 | adapted [254] |
 | HoTT.Misc.CompactTypes (issigmacompact_contr to issigmacompact_decidable_hprop, issigmacompact_sigma to issigmacompact_detachable_subtype) | `theories/Combinatorics/CompactClosure.v` | 434 | adapted [256] |
 | HoTT.Misc.CompactTypes (issearchable_hprop to issearchable_suspension) | `theories/Combinatorics/CompactImages.v` | 434 | adapted [255] |
+| HoTT.Misc.UStructures; HoTT.Spaces.NatSeq.UStructure (84 lines) | `theories/Topology/UStructure.v` | 80 | adapted [257] |
+| HoTT.Misc.BarInduction (IsBar to decidable_bar_induction_monotone_bar_induction) | `theories/Topology/BarInduction.v` | 328 | adapted [258] |
+| HoTT.Misc.BarInduction (barinduction_empty to LPO_barinduction) | `theories/Topology/BarInductionTypes.v` | 328 | mechanical [259] |
+| HoTT.Misc.FanTheorem | `theories/Topology/FanTheorem.v` | 95 | mechanical [260] |
+| HoTT.Misc.CompactTypes (section Uniform_Search) | `theories/Topology/UniformSearch.v` | 434 | adapted [261] |
 
 Notes:
 
@@ -571,3 +576,8 @@ Coq-HoTT's law classes.
 254. (restated: `IsCompact` and `IsCompact'` renamed `IsCounterCompact` and `IsWitnessCompact`, since `Topology/Compact` has `IsCompact`; the equivalence of the two proved directly rather than through `functor_forall`; the section `Uniform_Search` needs `Misc.UStructures` and moved to inventory node 30)
 255. (restated: the surjection is an `IsSurjection` instance and the domain and codomain implicit, not explicit arguments)
 256. (`issigmacompact_fin` from `Combinatorics/FinSearch`'s `search_fin` rather than by induction; `issigmacompact_decidable_hprop` by cases on the decision rather than through `equiv_decidable_hprop`; `issigmacompact_prod`, `decidable_forall_finite` and `decidable_merely_sigma_finite` original)
+257. (restated: the relation is the operation class `UCloseness` and the laws the property class `IsUStructure`, as `Numbers/Premetric` does for `Closeness`; the trivial and truncated structures are definitions, not instances, since a type carries several; `IsContinuous`, `uniformly_continuous` and `is_modulus_of_uniform_continuity` are `IsUContinuous`, `IsUniformlyContinuous` and `IsUModulus`, since `Topology/Space` has `IsContinuous`; `seq_agree_inductive`'s restatement is left out)
+258. (restated: `IsInductive`, `IsMonotone` and `IsMonotoneSingleton` are `IsBarInductive`, `IsBarMonotone` and `IsBarMonotoneSingleton`; the search for a prefix is `decidable_prefix`, over the kernel's `decidable_exists_bounded_nat` instead of `Misc.BoundedSearch`'s `decidable_search`)
+259. (restated: `issigcompact_barinduction` concludes `IsSigmaCompact` of `Combinatorics/CompactTypes`, and `LPO_barinduction` takes the principle as an explicit argument; `BI_sig_family` is `bar_sig_family`)
+260. (restated: continuity is `Topology/UStructure`'s, with paths in `Bool` as a local instance; `uc_theorem_family` is `fan_uc_family`)
+261. (restated: uniform searchability asks for a modulus `IsUModulus n P` rather than uniform continuity into `Type` with its trivial structure, of which the proof uses level `0` only; follows Martín Escardó's TypeTopology `UniformSearch`, as upstream says)

@@ -369,6 +369,11 @@ products) are not restated for wild categories with set homs.
   aborts (section 2's Reals, constructive (e2)).
 - `Combinatorics/CompactTypes`, `CompactClosure`, `CompactImages` (node 29, 2026-10-22):
   `Misc/CompactTypes` without the section `Uniform_Search`.
+- `Topology/UStructure`, `BarInduction`, `BarInductionTypes`,
+  `FanTheorem`, `UniformSearch` (node 30, 2026-10-22): `Misc/UStructures`,
+  `Misc/BarInduction`, `Misc/FanTheorem`, the section `Uniform_Search`
+  of `Misc/CompactTypes`, and the declarations of
+  `Spaces/NatSeq/UStructure`, which name `Misc/UStructures`.
 
 ## Existing node
 
@@ -530,9 +535,8 @@ named, with the same text.
 29. Landed 2026-10-22: section 4's compact types, now under
     "Covered"; the section `Uniform_Search` needs `Misc/UStructures`
     and moved to node 30.
-30. Section 12, bar induction and the fan theorem:
-    `Misc/BarInduction`, `Misc/FanTheorem`, `Misc/UStructures`, and
-    the section `Uniform_Search` of `Misc/CompactTypes`.
+30. Landed 2026-10-22: section 12's bar induction and the fan
+    theorem, now under "Covered".
 
 A node of more than about ten Coq-HoTT modules (19, 20, 21, 24) is not
 more than about ten Quince files: the `Notations`, `Utf8`, `Core` and
