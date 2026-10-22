@@ -264,7 +264,8 @@
 | HoTT.Categories.Adjoint.Composition.IdentityLaws, .AssociativityLaw, .LawsTactic | `theories/Categories/AdjunctionComposeLaws.v` | 149 | reproved [218] |
 | HoTT.Categories.Adjoint.Hom, Adjoint.HomCoercions | `theories/Categories/AdjunctionHom.v` | 319 | reproved [219] |
 | HoTT.Categories.Adjoint.Pointwise | `theories/Categories/AdjunctionPointwise.v` | 179 | reproved [220] |
-| HoTT.Categories.Adjoint.Functorial.Parts, Functorial.Laws | `theories/Categories/AdjunctionMate.v` | 319 | reproved [221] |
+| HoTT.Categories.Adjoint.Functorial.Parts, Functorial.Laws (`left_morphism_of`, `right_morphism_of`, `left_composition_of`, `right_composition_of`) | `theories/Categories/AdjunctionMate.v` | 319 | reproved [221] |
+| HoTT.Categories.Adjoint.Functorial.Parts, Functorial.Laws (the `_nondep` forms, `left_identity_of`, `right_identity_of`) | `theories/Categories/AdjunctionConjugate.v` | 319 | reproved [221] |
 | HoTT.Categories.Adjoint.Functorial.Core | `theories/Categories/AdjunctionFunctorial.v` | 60 | reproved [222] |
 
 Notes:

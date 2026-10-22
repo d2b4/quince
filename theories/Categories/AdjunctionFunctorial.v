@@ -9,7 +9,7 @@
     ([left_functor_nondep], [right_functor_nondep]); Jason Gross. The
     categories are full subcategories over a family on objects
     ([SigmaCategory.full_subcategory]), Coq-HoTT's [sig_obj]; the
-    action on morphisms is [AdjunctionMate.conjugate_left] or
+    action on morphisms is [AdjunctionConjugate.conjugate_left] or
     [conjugate_right], and the functor laws are the conjugates' identity
     and composition laws.
 
@@ -19,14 +19,14 @@
 
     Layer: Categories.
     Dependencies: Category, Functor, NaturalTransformation, FunctorCategory, ProdCategory,
-    SigmaCategory, Adjunction, AdjunctionMate; HoTT Basics, Types.
+    SigmaCategory, Adjunction, AdjunctionConjugate; HoTT Basics, Types.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
 From Quince.Categories Require Import Category Functor NaturalTransformation FunctorCategory
-  ProdCategory SigmaCategory Adjunction AdjunctionMate.
+  ProdCategory SigmaCategory Adjunction AdjunctionConjugate.
 
 Section AdjointFunctor.
 

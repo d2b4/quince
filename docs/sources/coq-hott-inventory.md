@@ -317,7 +317,8 @@ products) are not restated for wild categories with set homs.
   `Categories/Adjoint/Dual`, `Categories/Adjoint/Paths`,
   `Categories/Adjoint/Hom`, `Categories/Adjoint/HomCoercions`.
 - `Categories/AdjunctionPointwise`, `AdjunctionMate`,
-  `AdjunctionFunctorial` (node 21 (b2), 2026-10-22):
+  `AdjunctionConjugate`, `AdjunctionFunctorial` (node 21 (b2),
+  2026-10-22):
   `Categories/Adjoint/Pointwise`, `Categories/Adjoint/Functorial`,
   `Categories/Adjoint/Functorial/Core`,
   `Categories/Adjoint/Functorial/Laws`,
