@@ -25,7 +25,7 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Spaces.Int.
-From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Ring
+From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Group Ring
   OrderedRing.
 From Quince.Numbers Require Import Nat Int.
 Local Open Scope hierarchy_scope.
@@ -118,13 +118,6 @@ Proof.
   exact (ap (fun w => w + - x) (int_add_neg_l y) @ int_add_0_l (- x)).
 Qed.
 
-Lemma int_eq_of_sub_zero (x y : Int) (e : y - x = 0) : x = y.
-Proof.
-  refine (_ @ int_add_0_l x)^.
-  refine ((int_add_0_r y)^ @ ap (plus y) (int_add_neg_l x)^ @ _).
-  exact (int_add_assoc y (- x) x @ ap (fun w => w + x) e).
-Qed.
-
 Lemma int_add_sub_cancel_l (x z : Int) : (x + z) - x = z.
 Proof.
   refine (ap (fun w => w + - x) (int_add_comm x z) @ (int_add_assoc z x (- x))^ @ _).
@@ -158,7 +151,7 @@ Proof.
       * intro x. exact (transport int_nonneg (int_add_neg_r x)^ tt).
       * intros x y z p q.
         exact (transport int_nonneg (int_sub_sub_add x y z) (int_nonneg_add _ _ q p)).
-    + intros x y p q. apply int_eq_of_sub_zero.
+    + intros x y p q. symmetry. apply (group_eq_of_op_inv (op := plus)).
       exact (int_nonneg_add_zero _ _ p q (int_sub_sub_add y x y @ int_add_neg_r y)).
   - intros x y. apply tr.
     destruct (int_nonneg_cases (y - x)) as [p | q].
@@ -218,7 +211,7 @@ Definition int_trichotomy (x y : Int) : ((x < y) + (x = y)) + (y < x).
 Proof.
   destruct (int_sign_cases (y - x)) as [[p | e] | n].
   - exact (inl (inl p)).
-  - exact (inl (inr (int_eq_of_sub_zero x y e))).
+  - exact (inl (inr (group_eq_of_op_inv (op := plus) y x e)^)).
   - right. exact (transport int_pos (int_sub_neg x y)^ n).
 Defined. (* data: its value is computed with *)
 

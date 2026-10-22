@@ -30,7 +30,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring.
 From Quince.Algebra Require Import Module ModuleHom RingHom Submodule Ideal IdealGenerated QuotientRing
   QuotientAlgebra AlgebraOver.
 From Quince.Tensor Require Import FreeModuleOn TensorProduct FreeAlgebra.
@@ -99,7 +99,8 @@ Section TensorAlgebra.
   Theorem talg_word_plus (w : list M) (u v : M) (w' : list M)
     : talg_word (w ++ (u + v) :: w') = talg_word (w ++ u :: w') + talg_word (w ++ v :: w').
   Proof.
-    apply eq_of_minus_zero. refine (_ @ talg_rel_vanish (talg_rel_plus w u v w')). cbn.
+    apply (group_eq_of_op_inv (op := plus)).
+    refine (_ @ talg_rel_vanish (talg_rel_plus w u v w')). cbn.
     rewrite (modulehom_plus talg_class), (modulehom_neg (R := R) talg_class), (modulehom_plus talg_class).
     reflexivity.
   Qed.
@@ -107,7 +108,8 @@ Section TensorAlgebra.
   Theorem talg_word_scalar (w : list M) (r : R) (u : M) (w' : list M)
     : talg_word (w ++ scalar r u :: w') = scalar r (talg_word (w ++ u :: w')).
   Proof.
-    apply eq_of_minus_zero. refine (_ @ talg_rel_vanish (talg_rel_scalar w r u w')). cbn.
+    apply (group_eq_of_op_inv (op := plus)).
+    refine (_ @ talg_rel_vanish (talg_rel_scalar w r u w')). cbn.
     rewrite (modulehom_plus talg_class), (modulehom_neg (R := R) talg_class),
       (modulehom_scalar talg_class).
     reflexivity.

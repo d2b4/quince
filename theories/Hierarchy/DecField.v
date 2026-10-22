@@ -26,7 +26,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring Field.
 Local Open Scope hierarchy_scope.
 
 Section DecFieldInverse.

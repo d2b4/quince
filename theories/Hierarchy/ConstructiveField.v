@@ -33,8 +33,8 @@
     whose notice is kept verbatim in docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Ring ApartRing
-  Field.
+From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Group Ring
+  ApartRing Field.
 Local Open Scope hierarchy_scope.
 
 Section ConstructiveField.

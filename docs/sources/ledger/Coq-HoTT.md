@@ -23,6 +23,7 @@
 | HoTT.Classes.interfaces.orders and canonical_names | `theories/Hierarchy/Orders.v` | 199 | reproved [3] |
 | HoTT.Classes.interfaces.abstract_algebra | `theories/Hierarchy/Apartness.v` | 463 | reproved [4] |
 | HoTT.Classes.interfaces.abstract_algebra (`IsSemiGroup` through `IsAbGroup`) | `theories/Hierarchy/Monoid.v` | 463 | reproved [5] |
+| HoTT.Classes.theory.groups | `theories/Hierarchy/Group.v` | 233 | reproved [72] |
 | HoTT.Classes.interfaces.abstract_algebra | `theories/Hierarchy/Ring.v` | 463 | reproved [6] |
 | HoTT.Classes.interfaces.abstract_algebra | `theories/Hierarchy/Field.v` | 463 | reproved [7] |
 | HoTT.Classes.theory.apartness, Classes.theory.fields; also UniMath Algebra.Apartness, Algebra.ConstructiveStructures | `theories/Hierarchy/ApartRing.v` | 548 | reproved [8] |
@@ -172,6 +173,7 @@ Notes:
 69. (restated: isomorphisms as `IsUAIso` under Funext, the paths of algebras under Univalence left out; the homomorphism property on classes of representatives by `fin_quotient_ind_hprop`, so no step needs Univalence)
 70. (restated: the classes meeting the subalgebra as the image of the homomorphism from the subalgebra to the quotient rather than through `in_class`; Univalence only for injectivity; stated as `IsUAIso`)
 71. (restated: the congruence on the finer quotient as the kernel of the surjection, shown under Univalence to relate classes of related elements, so the theorem is the surjective first isomorphism theorem without transport along a path of algebras; stated as `IsUAIso`)
+72. (moved out of Hierarchy/Monoid on 2026-10-21, defect S16-5; explicit operation, unit and inverse as there; `group_eq_of_op_inv` added, the one statement of "`x - y = 0` gives `x = y`")
 
 On 2026-10-17 the thirty-one files that imported `canonical_names` only
 for its classes and notations (the `StatsBook/` directory, `Reals/Axioms`,

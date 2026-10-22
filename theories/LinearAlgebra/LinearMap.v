@@ -31,7 +31,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring.
 From Quince.Algebra Require Import GroupHom Module ModuleHom FreeModule FreeModuleRec Matrix
   MatrixRing.
 From Quince.LinearAlgebra Require Import VectorSpace.

@@ -27,7 +27,7 @@
     docs/sources/licenses/UniMath.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Monoid.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group.
 From Quince.Categories Require Import Category ZeroObject MonicEpi Kernel Cokernel Preadditive.
 
 Section PreadditiveKernel.

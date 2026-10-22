@@ -43,7 +43,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Group Ring Field OrderedRing
   OrderedField OrderedSquares HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Algebra Require Import Subgroup Module Submodule Convex.
@@ -109,7 +109,7 @@ Section Complement.
   Proof.
     assert (ea : a = a').
     { pose proof (subgroup_op_inv M a a' ma ma') as mw.
-      apply (minus_cancel ip). apply (inner_self_zero ip).
+      apply (group_eq_of_op_inv (op := plus)). apply (inner_self_zero ip).
       pose proof (ap (fun v => ip v (a - a')) e) as e'. simpl in e'.
       rewrite !(inner_plus_l ip), (pb _ mw), (pb' _ mw) in e'.
       rewrite (inner_plus_l ip), (inner_neg_l ip).

@@ -25,7 +25,7 @@
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring OrderedRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Dist Completeness.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity ExtremeValue.
 From Quince.Numbers Require Import Linarith.
@@ -99,11 +99,6 @@ Proof. intro. linarith. Qed.
 Lemma Rminus_0_le (x y : R) : y ≤ x -> 0 ≤ x - y.
 Proof. intro. linarith. Qed.
 
-Lemma Rminus_eq_0 (x y : R) : x - y = 0 -> x = y.
-Proof.
-  intro e. refine (_ @ ap (fun w => w + y) e @ Rplus_0_l y). ring_paths.
-Qed.
-
 Theorem ivt_value (f : R -> R) (a b y : R) (hab : a ≤ b) (hc : continuous_on f a b)
   (fa : f a ≤ y) (fb : y ≤ f b)
   : {c : R & ((a ≤ c) * (c ≤ b) * (f c = y))%type}.
@@ -111,7 +106,7 @@ Proof.
   destruct (ivt_zero (fun x => f x - y) a b hab
               (fun x h1 h2 => continuity_pt_minus _ _ x (hc x h1 h2) (continuity_pt_const y x))
               (Rle_minus_0 _ _ fa) (Rminus_0_le _ _ fb)) as [c [hcab e]].
-  exact (c; (hcab, Rminus_eq_0 _ _ e)).
+  exact (c; (hcab, (group_eq_of_op_inv (op := plus) _ _ e))).
 Qed.
 
 (** A decreasing crossing: [f a ≥ y ≥ f b]. *)

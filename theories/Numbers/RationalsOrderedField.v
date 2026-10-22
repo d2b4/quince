@@ -24,7 +24,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Int.
-From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Ring Field
+From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Group Ring Field
   OrderedRing.
 From Quince.Numbers Require Import Int IntOrder IntRing IntSign Rationals RationalsRing
   RationalsField RationalsOrder.
@@ -155,7 +155,8 @@ Proof.
   change (orb (int_pos_b (frac_diff q r)) (orb (frac_eqb q r) (int_pos_b (frac_diff r q))) = true).
   destruct (int_sign_cases (frac_diff q r)) as [[p | e] | n].
   - exact (ap (fun w => orb w _) (int_pos_to_b _ p)).
-  - refine (ap (fun w => orb _ (orb w _)) (frac_eqb_true q r (int_eq_of_sub_zero _ _ e)) @ _).
+  - refine (ap (fun w => orb _ (orb w _))
+             (frac_eqb_true q r (group_eq_of_op_inv (op := plus) _ _ e)^) @ _).
     destruct (int_pos_b (frac_diff q r)); reflexivity.
   - refine (ap (fun w => orb _ (orb _ w))
               (int_pos_to_b _ (transport int_pos (frac_diff_sym q r)^ n)) @ _).

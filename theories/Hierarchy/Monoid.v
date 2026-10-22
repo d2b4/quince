@@ -16,8 +16,8 @@
     1. Semigroups [IsSemiGroup], commutative semigroups
     2. Monoids [IsMonoid], commutative monoids; the unit is unique;
        left commutativity [commonoid_left_comm]
-    3. Groups [IsGroup], abelian groups [IsAbGroup]; cancellation,
-       uniqueness and involutivity of inverses
+    3. Groups [IsGroup], abelian groups [IsAbGroup]; their lemmas
+       (cancellation, inverses) are in Group.v
     4. Examples on [Bool]: disjunction, conjunction, exclusive or
 
     Layer: Hierarchy.
@@ -149,56 +149,6 @@ Definition iscommutativemonoid_isabgroup {A : Type}
   {op : A -> A -> A} {unit : A} {inv : A -> A} `{!IsAbGroup op unit inv}
   : IsCommutativeMonoid op unit
   := Build_IsCommutativeMonoid A op unit _ abgroup_comm.
-
-Section GroupLemmas.
-
-  Context {A : Type} {op : A -> A -> A} {unit : A} {inv : A -> A}
-    `{!IsGroup op unit inv}.
-
-  Lemma group_cancel_l (x y z : A) (p : op x y = op x z) : y = z.
-  Proof.
-    refine ((monoid_unit_l y)^ @ _ @ monoid_unit_l z).
-    refine (ap (fun w => op w y) (group_inv_l x)^ @ _
-            @ ap (fun w => op w z) (group_inv_l x)).
-    refine ((sg_assoc _ _ _)^ @ _ @ sg_assoc _ _ _).
-    exact (ap (op (inv x)) p).
-  Qed.
-
-  Lemma group_cancel_r (x y z : A) (p : op y x = op z x) : y = z.
-  Proof.
-    refine ((monoid_unit_r y)^ @ _ @ monoid_unit_r z).
-    refine (ap (op y) (group_inv_r x)^ @ _ @ ap (op z) (group_inv_r x)).
-    refine (sg_assoc _ _ _ @ _ @ (sg_assoc _ _ _)^).
-    exact (ap (fun w => op w (inv x)) p).
-  Qed.
-
-  (** A right inverse is the inverse. *)
-  Lemma group_inv_unique (x y : A) (p : op x y = unit) : y = inv x.
-  Proof.
-    apply (group_cancel_l x). exact (p @ (group_inv_r x)^).
-  Qed.
-
-  Lemma group_inv_inv (x : A) : inv (inv x) = x.
-  Proof.
-    symmetry. apply group_inv_unique. exact (group_inv_l x).
-  Qed.
-
-  Lemma group_inv_unit : inv unit = unit.
-  Proof.
-    symmetry. apply group_inv_unique. exact (monoid_unit_l unit).
-  Qed.
-
-  Lemma group_inv_op (x y : A) : inv (op x y) = op (inv y) (inv x).
-  Proof.
-    symmetry. apply group_inv_unique.
-    refine ((sg_assoc _ _ _)^ @ _).
-    refine (ap (op x) (sg_assoc _ _ _) @ _).
-    refine (ap (fun w => op x (op w (inv x))) (group_inv_r y) @ _).
-    refine (ap (op x) (monoid_unit_l _) @ _).
-    exact (group_inv_r x).
-  Qed.
-
-End GroupLemmas.
 
 (** * 4. Examples on [Bool] *)
 

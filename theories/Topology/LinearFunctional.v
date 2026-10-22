@@ -35,7 +35,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Group Ring Field OrderedRing
   OrderedField OrderedSquares HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist.
 From Quince.Algebra Require Import Subgroup KernelImage Module ModuleHom Submodule.
@@ -177,7 +177,7 @@ Section Inner.
 
   Lemma inner_ext (u v : V) (h : forall y, ip u y = ip v y) : u = v.
   Proof.
-    apply (minus_cancel ip). apply (inner_self_zero ip).
+    apply (group_eq_of_op_inv (op := plus)). apply (inner_self_zero ip).
     rewrite (inner_plus_l ip), (inner_neg_l ip), (h (u - v)). ring_paths.
   Qed.
 

@@ -29,7 +29,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Spaces.List.Core
   Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring.
 From Quince.Algebra Require Import Module PolyList PolyCongruence Polynomial PolyRing.
 
 Local Open Scope list_scope.

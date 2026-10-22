@@ -27,7 +27,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Int.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Group Ring OrderedRing.
 From Quince.Numbers Require Import Int IntOrder IntRing IntSign Rationals RationalsRing
   RationalsField.
 Local Open Scope hierarchy_scope.
@@ -154,7 +154,7 @@ Lemma frac_le_antisym (q r : Frac)
   (p : int_nonneg (frac_diff q r)) (p' : int_nonneg (frac_diff r q))
   : frac_eq q r.
 Proof.
-  apply int_eq_of_sub_zero.
+  symmetry. apply (group_eq_of_op_inv (op := plus)).
   exact (int_nonneg_antisym _ p (transport int_nonneg (frac_diff_sym q r) p')).
 Qed.
 

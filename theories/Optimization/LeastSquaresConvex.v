@@ -30,7 +30,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Group Ring Field OrderedRing
   HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.

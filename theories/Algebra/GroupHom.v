@@ -24,7 +24,7 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Monoid AlgebraStructures.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group AlgebraStructures.
 
 (** * 1. Homomorphisms *)
 

@@ -1,0 +1,90 @@
+(** Cancellation and inverse lemmas for groups given by an explicit
+    operation, unit and inverse, the classes of Monoid.v.
+
+    Re-proved from Coq-HoTT Classes.theory.groups onto the Quince tower.
+    Differences: the operation, unit and inverse are explicit arguments,
+    as in Monoid.v; the lemmas are the ones Ring.v and Field.v use, with
+    [group_eq_of_op_inv], which in an abelian group under [plus] reads
+    "[x - y = 0] gives [x = y]".
+
+    Contents:
+    1. Cancellation [group_cancel_l], [group_cancel_r]; uniqueness and
+       involutivity of inverses; the inverse of the unit and of a
+       product; [group_eq_of_op_inv]
+    2. Examples on [Bool] under exclusive or
+
+    Layer: Hierarchy.
+    Dependencies: Operations, Notations, Monoid, HoTT Basics, Types.
+
+    License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
+    verbatim in docs/sources/licenses/Coq-HoTT.md. *)
+
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import Operations Notations Monoid.
+Local Open Scope hierarchy_scope.
+
+(** * 1. Group lemmas *)
+
+Section GroupLemmas.
+
+  Context {A : Type} {op : A -> A -> A} {unit : A} {inv : A -> A}
+    `{!IsGroup op unit inv}.
+
+  Lemma group_cancel_l (x y z : A) (p : op x y = op x z) : y = z.
+  Proof.
+    refine ((monoid_unit_l y)^ @ _ @ monoid_unit_l z).
+    refine (ap (fun w => op w y) (group_inv_l x)^ @ _
+            @ ap (fun w => op w z) (group_inv_l x)).
+    refine ((sg_assoc _ _ _)^ @ _ @ sg_assoc _ _ _).
+    exact (ap (op (inv x)) p).
+  Qed.
+
+  Lemma group_cancel_r (x y z : A) (p : op y x = op z x) : y = z.
+  Proof.
+    refine ((monoid_unit_r y)^ @ _ @ monoid_unit_r z).
+    refine (ap (op y) (group_inv_r x)^ @ _ @ ap (op z) (group_inv_r x)).
+    refine (sg_assoc _ _ _ @ _ @ (sg_assoc _ _ _)^).
+    exact (ap (fun w => op w (inv x)) p).
+  Qed.
+
+  (** A right inverse is the inverse. *)
+  Lemma group_inv_unique (x y : A) (p : op x y = unit) : y = inv x.
+  Proof.
+    apply (group_cancel_l x). exact (p @ (group_inv_r x)^).
+  Qed.
+
+  Lemma group_inv_inv (x : A) : inv (inv x) = x.
+  Proof.
+    symmetry. apply group_inv_unique. exact (group_inv_l x).
+  Qed.
+
+  Lemma group_inv_unit : inv unit = unit.
+  Proof.
+    symmetry. apply group_inv_unique. exact (monoid_unit_l unit).
+  Qed.
+
+  Lemma group_inv_op (x y : A) : inv (op x y) = op (inv y) (inv x).
+  Proof.
+    symmetry. apply group_inv_unique.
+    refine ((sg_assoc _ _ _)^ @ _).
+    refine (ap (op x) (sg_assoc _ _ _) @ _).
+    refine (ap (fun w => op x (op w (inv x))) (group_inv_r y) @ _).
+    refine (ap (op x) (monoid_unit_l _) @ _).
+    exact (group_inv_r x).
+  Qed.
+
+  (** [op x (inv y) = unit] gives [x = y]; in an abelian group under
+      [plus], [x - y = 0] gives [x = y]. *)
+  Lemma group_eq_of_op_inv (x y : A) (p : op x (inv y) = unit) : x = y.
+  Proof.
+    refine ((group_inv_inv x)^ @ ap inv _ @ group_inv_inv y).
+    exact (group_inv_unique x (inv y) p)^.
+  Qed.
+
+End GroupLemmas.
+
+(** * 2. Examples on [Bool] under exclusive or *)
+
+(** In the two-element group, [xorb b c = false] gives [b = c]. *)
+Example group_eq_of_op_inv_xorb (b c : Bool) (p : xorb b c = false) : b = c
+  := group_eq_of_op_inv (IsGroup0 := abgroup_group (IsAbGroup := isabgroup_xorb)) b c p.

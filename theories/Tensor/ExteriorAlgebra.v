@@ -28,7 +28,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring.
 From Quince.Algebra Require Import Module ModuleHom RingHom Ideal IdealGenerated QuotientRing AlgebraOver
   QuotientAlgebra.
 From Quince.Tensor Require Import TensorAlgebra.

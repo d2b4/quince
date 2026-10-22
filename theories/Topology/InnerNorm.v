@@ -32,7 +32,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Group Ring Field OrderedRing
   OrderedField OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist.
 From Quince.Combinatorics Require Import ListSum.
@@ -134,12 +134,6 @@ Section Norm.
 
   Definition inner_dist (u v : V) : R := inner_norm (u - v).
 
-  Lemma minus_cancel (u v : V) (e : u - v = 0) : u = v.
-  Proof.
-    refine ((group_inv_inv (op := plus) u)^ @ ap neg _ @ group_inv_inv (op := plus) v).
-    exact (group_inv_unique (op := plus) u (- v) e)^.
-  Qed.
-
   Lemma minus_sym (u v : V) : - (v - u) = u - v.
   Proof.
     refine (group_inv_op (op := plus) v (- u) @ _).
@@ -157,7 +151,7 @@ Section Norm.
   Proof.
     split.
     - intro u. exact (ap inner_norm (group_inv_r (op := plus) u) @ inner_norm_zero).
-    - intros u v e. exact (minus_cancel u v (inner_norm_zero_eq _ e)).
+    - intros u v e. exact (group_eq_of_op_inv (op := plus) u v (inner_norm_zero_eq _ e)).
     - intros u v. unfold inner_dist. exact (ap inner_norm (minus_sym u v)^ @ inner_norm_neg _).
     - intros u v w. unfold inner_dist. rewrite <- (minus_split u v w).
       exact (inner_norm_triangle _ _).

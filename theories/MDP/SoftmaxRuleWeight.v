@@ -44,7 +44,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Spaces.Nat.Core
   Spaces.Finite.Fin Spaces.Finite.Finite ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring OrderedRing
+  OrderedField Group.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing KFiniteSubtypes.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean MinMax Dist.
 From Quince.Numbers Require Import Linarith.
@@ -72,9 +73,6 @@ Proof.
     refine (Rle_rewrite_r _ (Rinv_le_contravar _ _ (Rinv_pos _ (h x)) q')).
     field_paths. split; [exact (Rlt_Req_neq' _ (h x)) | exact (Rlt_Req_neq' _ Rlt_0_1)].
 Qed.
-
-Lemma eq_of_sub_eq_zero (u v : R) (h : u - v = 0) : u = v.
-Proof. transitivity (u - v + v); [ring_paths | rewrite h; ring_paths]. Qed.
 
 Section RuleWeight.
 
@@ -107,7 +105,7 @@ Section RuleWeight.
     { apply path_forall. intros y.
       exact (value_lim_rule t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 hμ θ1 σ hσ hopt y). }
     rewrite <- e, <- (q_lim_act t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ1 x a).
-    unfold adv_lim in h. exact (eq_of_sub_eq_zero _ _ h @ ap10 e x).
+    unfold adv_lim in h. exact ((group_eq_of_op_inv (op := plus) _ _ h) @ ap10 e x).
   Qed.
 
   (** * 2. The rule's weight from some time on *)

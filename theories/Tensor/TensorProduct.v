@@ -34,20 +34,11 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring.
 From Quince.Algebra Require Import Module ModuleHom KernelImage Submodule QuotientModule Bilinear.
 From Quince.Tensor Require Import FreeModuleOn FreeModuleOnRec.
 
 Local Open Scope hierarchy_scope.
-
-(** In an abelian group, [x - y = 0] gives [x = y]. *)
-Lemma eq_of_minus_zero {A : Type} `{Plus A, Zero A, Neg A} `{!IsAbGroup (A := A) plus zero neg}
-  (x y : A) (p : x - y = 0) : x = y.
-Proof.
-  pose proof (group_inv_unique (op := plus) (unit := zero) (inv := neg) x (- y) p) as q.
-  exact ((group_inv_inv (op := plus) (unit := zero) (inv := neg) y)^ @ ap neg q
-         @ group_inv_inv (op := plus) (unit := zero) (inv := neg) x)^.
-Qed.
 
 (** * 1. The relations *)
 
@@ -109,7 +100,7 @@ Section TensorProduct.
   Lemma tensor_class_eq (a b : F) (x : tensor_rel) (p : tensor_rel_elem x = a - b)
     : tensor_class a = tensor_class b.
   Proof.
-    apply eq_of_minus_zero.
+    apply (group_eq_of_op_inv (op := plus)).
     rewrite <- (modulehom_neg (R := R) tensor_class b), <- (modulehom_plus tensor_class a (- b)), <- p.
     exact (tensor_rel_vanish x).
   Qed.

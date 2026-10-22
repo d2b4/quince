@@ -58,3 +58,8 @@ maintain status columns. Pitfalls met while proving are in
   file, apart from the sums and the bounds. The two one-term bounds
   share their integrability and leave-out setup, which a lemma could
   hold once its universes allow it (`pitfalls.md`, Universes).
+- 2026-10-21: `make verify` runs `dune build -j8`; under a session
+  memory cap, after a change to `Hierarchy/Ring`'s imports rebuilt most
+  of the library, one compile was killed (`Command got signal KILL`).
+  A full `dune build -j3` first, then `make verify`, passed. A `JOBS`
+  variable in the Makefile would let a capped session lower it.

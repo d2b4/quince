@@ -28,7 +28,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring.
 From Quince.Algebra Require Import Module ModuleHom RingHom Ideal IdealGenerated QuotientRing AlgebraOver
   QuotientAlgebra.
 From Quince.Tensor Require Import FreeModuleOn FreeModuleOnRec TensorProduct FreeAlgebra TensorAlgebra.
@@ -90,7 +90,7 @@ Section SymmetricAlgebra.
 
   Theorem salg_iota_comm (u v : M) : salg_iota u * salg_iota v = salg_iota v * salg_iota u.
   Proof.
-    apply eq_of_minus_zero.
+    apply (group_eq_of_op_inv (op := plus)).
     exact (qr_class_ideal salg_ideal _ (ideal_generated_in salg_rels _ (tr ((u, v); idpath)))).
   Qed.
 

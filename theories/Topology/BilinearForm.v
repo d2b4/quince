@@ -27,7 +27,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Group Ring Field OrderedRing
   OrderedField OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
 From Quince.Algebra Require Import Module Bilinear.
@@ -97,7 +97,7 @@ Section Forms.
     (h : forall v, a u v = f v) (h' : forall v, a u' v = f v)
     : u = u'.
   Proof.
-    apply (minus_cancel ip). apply (inner_self_zero ip).
+    apply (group_eq_of_op_inv (op := plus)). apply (inner_self_zero ip).
     pose proof (snd ca (u - u')) as c.
     rewrite (bilinear_minus_l a), h, h' in c.
     pose proof (inner_self_nonneg ip (u - u')) as q.

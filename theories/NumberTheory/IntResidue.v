@@ -24,7 +24,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Spaces.Nat.Division
   Spaces.Int.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group.
 From Quince.Numbers Require Import Int IntOrder.
 From Quince.Algebra Require Import IdealGenerated Divisibility CRingTactic.
 From Quince.NumberTheory Require Import IntAbs IntDivides.
@@ -48,7 +48,8 @@ Lemma nat_residue_unique (n r s : nat) (hr : (r < n)%nat) (hs : (s < n)%nat)
   (d : multiples_of (int_of_nat n) (int_of_nat r - int_of_nat s)) : r = s.
 Proof.
   destruct (dec (int_of_nat r - int_of_nat s = 0)) as [z | nz].
-  - exact ((int_abs_of_nat r)^ @ ap int_abs (int_eq_of_sub_zero _ _ z)^ @ int_abs_of_nat s).
+  - exact ((int_abs_of_nat r)^ @ ap int_abs (group_eq_of_op_inv (op := plus) _ _ z)
+           @ int_abs_of_nat s).
   - pose proof (multiples_of_int_abs_le _ _ d nz) as l. rewrite int_abs_of_nat in l.
     elim (lt_irrefl n (lt_leq_lt_trans l (int_abs_sub_lt n r s hr hs))).
 Qed.

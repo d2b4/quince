@@ -28,7 +28,7 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid.
+From Quince.Hierarchy Require Import Operations Notations Monoid Group.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Semirings *)

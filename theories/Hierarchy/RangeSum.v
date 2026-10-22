@@ -27,7 +27,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Group Ring OrderedRing.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Folding a range *)

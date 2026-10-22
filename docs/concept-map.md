@@ -36,8 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21, when defect S16-4 was fixed (the section 16
-review had recorded it and S16-5 the same day). Revise
+Last revised 2026-10-21, when defect S16-5 was fixed (the last open
+defect; the section 16 review had recorded it). Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -54,7 +54,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Operation classes and notations: `Le`, `Lt`, `Meet`, `Join`, `Top`, `Bot`, `Plus`, `Mult`, `Zero`, `One`, `Neg`, `Inv`, `Apart` | present | Quince `Hierarchy/Operations`, `Notations`; re-proved from Coq-HoTT `Classes.interfaces.canonical_names`, with Mathlib's `Order` and `Algebra` names where they differ |
 | Order predicates: `IsPreOrder`, `IsPartialOrder`, `IsTotalOrder`, `IsStrictOrder`, apartness | present | Quince `Hierarchy/Orders`, `Apartness`; re-proved from Coq-HoTT `Classes.interfaces.orders`, `abstract_algebra`. `OrderTheory/PartialOrder` refounded on `IsPartialOrder` since 2026-10-17 |
 | Semilattice and lattice predicates through Boolean and Heyting | present | Quince `Hierarchy/Lattice`, `LatticeOrder`, `BoundedLattice`, `Complement`, `DistributiveLattice`, `BooleanAlgebra`, `Exponential`, `Heyting`, with `HPropLattice` as the second instance; from UniMath `OrderTheory.Lattice.*` in the shape of Coq-HoTT `Classes.interfaces.abstract_algebra` |
-| Algebra predicates: semigroup, monoid, group, abelian group, semiring, ring, commutative ring, integral domain, field, decidable field | present | Quince `Hierarchy/Monoid` (over explicit operations), `Ring`, `Field`, `DecField`; re-proved from Coq-HoTT `Classes.interfaces.abstract_algebra`, with Mathlib's noncommutative semiring and ring and its zero-product law; `Classes.theory.*` and UniMath `Algebra.*` remain sources for the theory of each |
+| Algebra predicates: semigroup, monoid, group, abelian group, semiring, ring, commutative ring, integral domain, field, decidable field | present | Quince `Hierarchy/Monoid` (over explicit operations), `Group`, `Ring`, `Field`, `DecField`; re-proved from Coq-HoTT `Classes.interfaces.abstract_algebra`, with Mathlib's noncommutative semiring and ring and its zero-product law; `Classes.theory.*` and UniMath `Algebra.*` remain sources for the theory of each |
 | Ordered algebra: ordered ring, ordered field, Archimedean field | present | Quince `Hierarchy/OrderedRing` (the ordered field with decidable trichotomy), with `Reals/Axioms` as the instance; re-proved from Coq-HoTT `Classes.interfaces.orders` in Mathlib's shape. The constructive ordered field of HoTT Book chapter 11 is `Hierarchy/ConstructiveOrderedField` since 2026-10-18, with these ordered fields as instances (`DecidablePseudoOrder`) |
 | Structure records derived from the predicates, one per structure | present | Quince `Hierarchy/OrderStructures`, `AlgebraStructures`; mechanical from the rows above |
 
@@ -666,20 +666,4 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-From the section 16 review of 2026-10-21:
-
-- **S16-5.** "`x - y = 0` gives `x = y`" is proved five times:
-  `Tensor/TensorProduct`'s `eq_of_minus_zero` (any abelian group),
-  `Topology/InnerNorm`'s `minus_cancel` (an abelian group under its
-  inner product), `Numbers/IntOrder`'s `int_eq_of_sub_zero` (with
-  `y - x`), `Analysis/IntermediateValue`'s `Rminus_eq_0` and
-  `MDP/SoftmaxRuleWeight`'s `eq_of_sub_eq_zero` (both over `R`). The
-  general one sits in a tensor file, so the others could not find it.
-  Fifteen files use them, the five that state them included, across
-  `Tensor/`, `Topology/`, `Measure/CondExpSets`, `Numbers/` and
-  `NumberTheory/IntResidue`. Fix, one batch: one lemma for groups
-  (`op x (inv y) = unit` gives `x = y`) beside `Hierarchy/Monoid`'s
-  `group_inv_unique` (Monoid is at 252 lines, so its group lemmas may
-  move to a file of their own first), the five copies removed and their uses pointed
-  at it (`int_eq_of_sub_zero`'s by symmetry), with any further copy a
-  search finds.
+None open.

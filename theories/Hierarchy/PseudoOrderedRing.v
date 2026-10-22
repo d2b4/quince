@@ -33,8 +33,8 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Ring ApartRing
-  PseudoOrder.
+From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoid Group Ring
+  ApartRing PseudoOrder.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Pseudo-ordered rings *)

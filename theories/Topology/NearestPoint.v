@@ -31,7 +31,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Group Ring Field OrderedRing
   OrderedField OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Algebra Require Import Module Convex.
@@ -85,7 +85,7 @@ Section Nearest.
     { rewrite <- (inner_norm_square ip (x - y')), <- (inner_norm_square ip (x - y)).
       exact (ap (fun t => t * t) e). }
     rewrite e2 in m.
-    apply (minus_cancel ip). apply (inner_self_zero ip).
+    apply (group_eq_of_op_inv (op := plus)). apply (inner_self_zero ip).
     apply Rle_antisym; [| exact (inner_self_nonneg ip (y - y'))].
     pose proof (Rle_of_eq _ _ m) as ma. pose proof (Rle_of_eq _ _ m^) as mb.
     clear -ma mb hm. linarith.
