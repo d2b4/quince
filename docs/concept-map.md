@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when S6-19 was fixed. Revise
+Last revised 2026-10-22, when S6-20 was fixed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -677,20 +677,4 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-From the section 6 review of 2026-10-22:
-
-- **S6-20. Facts about `Rmax`, `Rmin` and `clamp` are proved in
-  `Probability/` and again elsewhere.** `Probability/Ramp`'s
-  `Rmax_dist`, `Rmin_dist` and `clamp_dist` (each 1-Lipschitz) use only
-  `Reals/MinMax` and `Dist`, and `continuity_pt_clamp` only
-  `Analysis/Continuity`; `MDP/TsitsiklisNorm`'s `Rmax_one_dist` is
-  `Rmax_dist` at `1` up to `Rmax_comm`; `NoiseMoment`'s
-  `unit_clamp_abs` is the bound `Ramp`'s `ramp_abs` derives again;
-  `ConvergenceInProbability`'s `Un_cv_squeeze_0` is
-  `Analysis/LimitOrder`'s `Un_cv_squeeze` with the constant sequence `0`
-  below. Fixing it puts the clamp laws beside `clamp` in
-  `Reals/MinMax`, where section 14's projections and section 15's
-  clipped updates look for them. Builds on it: `WeakDistribution`,
-  `WeakConverse`, `StepApprox`, the MDP stochastic-approximation files.
-  Fix: one batch, the four laws moved to `Reals/MinMax` and
-  `Analysis/Continuity`, the three copies replaced by them.
+None open.

@@ -3,7 +3,7 @@
     functions is the algebra of limits. Since paths in [R] are
     decidable, the punctured neighbourhood can be filled in at [x0]
     ([continuity_pt_full]); from that form follow composition and
-    sequential continuity.
+    sequential continuity. Clamping to an interval is continuous.
 
     Original. The statements follow Rocq Stdlib's Ranalysis1.v and
     Rlimit.v in name ([continuity_pt], [continuity_pt_const],
@@ -18,7 +18,7 @@
     3. Composition and sequences
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, Dist;
+    Dependencies: Reals Axioms, Ring, Order, Inequalities, Dist, MinMax;
     Analysis Sequences, FunctionLimits; Hierarchy Operations and
     Notations; HoTT Basics, Types, Truncations, Spaces.Nat.
 
@@ -26,7 +26,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Dist.
+From Quince.Reals Require Import Axioms Ring Order Inequalities Dist MinMax.
 From Quince.Analysis Require Import Sequences FunctionLimits.
 Local Open Scope hierarchy_scope.
 
@@ -84,6 +84,13 @@ Proof. exact (limit_scal c f x0 (f x0)). Qed.
 Lemma continuity_pt_mult (f g : R -> R) (x0 : R)
   : continuity_pt f x0 -> continuity_pt g x0 -> continuity_pt (fun x => f x * g x) x0.
 Proof. exact (limit_mult f g x0 (f x0) (g x0)). Qed.
+
+(** Clamping does not increase distances ([clamp_dist]), so it is continuous. *)
+Lemma continuity_pt_clamp (lo hi x0 : R) : continuity_pt (clamp lo hi) x0.
+Proof.
+  apply continuity_pt_of_full. intros eps peps.
+  exact (tr (eps; (peps, fun x hx => Rle_lt_trans _ _ _ (clamp_dist lo hi x x0) hx))).
+Qed.
 
 (** * 3. Composition and sequences *)
 

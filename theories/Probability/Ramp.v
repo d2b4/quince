@@ -6,24 +6,21 @@
     distribution function at [a] and at [b]. WeakDistribution uses
     ramps as continuous test functions in place of the indicators.
 
-    [clamp lo hi], the larger of [lo] and the smaller of [hi] and its
-    argument, does not increase distances ([clamp_dist]), so it is
-    continuous.
+    A ramp is continuous because [clamp] is ([continuity_pt_clamp]).
 
     Original over Reals MinMax, Analysis Continuity and Measure
     IndicatorReal; the ramps are the textbook approximations of the
     indicator of a half-line by continuous functions.
 
     Contents:
-    1. Clamping does not increase distances
-    2. The ramp
-    3. The ramp between two indicators
-    4. Examples
+    1. The ramp
+    2. The ramp between two indicators
+    3. Examples
 
     Layer: Probability.
     Dependencies: Measure IndicatorReal, Borel; Analysis
     FunctionLimits, Continuity; Reals Axioms, Ring, Order, Inequalities,
-    MinMax, Abs, Dist; Numbers Linarith; Hierarchy Operations,
+    MinMax; Numbers Linarith; Hierarchy Operations,
     Notations, Orders, HPropLattice;
     HoTT Basics, Types, Truncations, Universes.TruncType,
     ExcludedMiddle.
@@ -33,49 +30,14 @@
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice.
-From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Abs Dist.
+From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import FunctionLimits Continuity.
 From Quince.Measure Require Import IndicatorReal Borel.
 
 Local Open Scope hierarchy_scope.
 
-(** * 1. Clamping does not increase distances *)
-
-Lemma Rmax_dist (c y z : R) : Rdist (Rmax c y) (Rmax c z) ≤ Rdist y z.
-Proof.
-  unfold Rdist. pose proof (Rle_abs (y - z)) as h1. pose proof (Rle_abs (z - y)) as h2.
-  rewrite Rabs_minus_sym in h2.
-  pose proof (Rmax_l c z). pose proof (Rmax_r c z). pose proof (Rmax_l c y). pose proof (Rmax_r c y).
-  assert (u : Rmax c y ≤ Rmax c z + Rabs (y - z)).
-  { apply Rmax_lub; pose proof (Rabs_pos (y - z)); linarith. }
-  assert (v : Rmax c z ≤ Rmax c y + Rabs (y - z)).
-  { apply Rmax_lub; pose proof (Rabs_pos (y - z)); linarith. }
-  apply Rabs_le; linarith.
-Qed.
-
-Lemma Rmin_dist (c y z : R) : Rdist (Rmin c y) (Rmin c z) ≤ Rdist y z.
-Proof.
-  unfold Rdist. pose proof (Rle_abs (y - z)) as h1. pose proof (Rle_abs (z - y)) as h2.
-  rewrite Rabs_minus_sym in h2.
-  pose proof (Rmin_l c z). pose proof (Rmin_r c z). pose proof (Rmin_l c y). pose proof (Rmin_r c y).
-  assert (u : Rmin c z - Rabs (y - z) ≤ Rmin c y).
-  { apply Rmin_glb; pose proof (Rabs_pos (y - z)); linarith. }
-  assert (v : Rmin c y - Rabs (y - z) ≤ Rmin c z).
-  { apply Rmin_glb; pose proof (Rabs_pos (y - z)); linarith. }
-  apply Rabs_le; linarith.
-Qed.
-
-Lemma clamp_dist (lo hi y z : R) : Rdist (clamp lo hi y) (clamp lo hi z) ≤ Rdist y z.
-Proof. exact (Rle_trans _ _ _ (Rmax_dist lo _ _) (Rmin_dist hi y z)). Qed.
-
-Lemma continuity_pt_clamp (lo hi x0 : R) : continuity_pt (clamp lo hi) x0.
-Proof.
-  apply continuity_pt_of_full. intros eps peps.
-  exact (tr (eps; (peps, fun x hx => Rle_lt_trans _ _ _ (clamp_dist lo hi x x0) hx))).
-Qed.
-
-(** * 2. The ramp *)
+(** * 1. The ramp *)
 
 Definition ramp (a b x : R) : R := clamp 0 1 (/ (b - a) * (b - x)).
 
@@ -92,9 +54,6 @@ Proof. exact (clamp_lo 0 1 _). Qed.
 
 Lemma ramp_le_one (a b x : R) : ramp a b x ≤ 1.
 Proof. exact (clamp_hi 0 1 _ (Rlt_le_incl _ _ Rlt_0_1)). Qed.
-
-Lemma ramp_abs (a b x : R) : Rabs (ramp a b x) ≤ 1.
-Proof. apply Rabs_le; pose proof (ramp_nonneg a b x); pose proof (ramp_le_one a b x); linarith. Qed.
 
 Section Ramp.
 
@@ -120,7 +79,7 @@ Section Ramp.
 
 End Ramp.
 
-(** * 3. The ramp between two indicators *)
+(** * 2. The ramp between two indicators *)
 
 Section Indicators.
 
@@ -142,7 +101,7 @@ Section Indicators.
 
 End Indicators.
 
-(** * 4. Examples *)
+(** * 3. Examples *)
 
 Example ramp_at (a b x : R) : ramp a b x = clamp 0 1 (/ (b - a) * (b - x)) := idpath.
 

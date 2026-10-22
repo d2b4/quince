@@ -58,12 +58,6 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. The clamp to [[0, 1]] *)
 
-(** [clamp 0 1] of Reals/MinMax is at most [1] in absolute value. *)
-Lemma unit_clamp_abs (y : R) : Rabs (clamp 0 1 y) ≤ 1.
-Proof.
-  rewrite (Rabs_pos_eq _ (clamp_lo 0 1 y)). exact (clamp_hi 0 1 y (Rlt_le_incl 0 1 Rlt_0_1)).
-Qed.
-
 Section Clamp.
   Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}.
 

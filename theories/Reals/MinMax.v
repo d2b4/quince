@@ -5,7 +5,8 @@
     greatest lower bound in the non-strict and strict senses; the
     opposite of a maximum is the minimum of the opposites. [clamp lo hi y]
     is [y] moved into [[lo, hi]]: it lies there, fixes its points, sends
-    what is below or above to the nearer end, and is monotone.
+    what is below or above to the nearer end, is monotone, and, as
+    [Rmax c] and [Rmin c] are, does not increase distances.
 
     Original. The statements follow Rocq Stdlib's Rbasic_fun.v in name
     where a name exists there; nothing is copied. The non-strict bounds,
@@ -20,10 +21,11 @@
     4. Opposites
     5. The maximum of finitely many terms
     6. Clamping to an interval
-    7. Examples
+    7. Clamping does not increase distances
+    8. Examples
 
     Layer: Reals.
-    Dependencies: Axioms, Ring, Order, Inequalities, Abs, Hierarchy
+    Dependencies: Axioms, Ring, Order, Inequalities, Abs, Dist, Hierarchy
     Operations, Notations, RangeSum, OrderedRing, Lattice,
     LatticeOfOrder and DecidablePseudoOrder, HoTT Basics, Types,
     Spaces.Nat.
@@ -33,7 +35,7 @@
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedRing Lattice
   LatticeOfOrder DecidablePseudoOrder.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
@@ -187,7 +189,43 @@ Proof.
   apply Rabs_le; [exact (clamp_lo _ _ _) | exact (clamp_hi _ _ _ q)].
 Qed.
 
-(** * 7. Examples *)
+(** [clamp 0 1] lands in [[-1, 1]]. *)
+Lemma unit_clamp_abs (y : R) : Rabs (clamp 0 1 y) ≤ 1.
+Proof.
+  rewrite (Rabs_pos_eq _ (clamp_lo 0 1 y)). exact (clamp_hi 0 1 y (Rlt_le_incl 0 1 Rlt_0_1)).
+Qed.
+
+(** * 7. Clamping does not increase distances *)
+
+Local Lemma Rmax_le_plus_dist (c y z : R) : Rmax c y ≤ Rmax c z + Rdist y z.
+Proof.
+  apply Rmax_lub.
+  - exact (Rle_trans _ _ _ (Rmax_l c z) (Rle_plus_nonneg _ _ (Rdist_pos y z))).
+  - refine (Rle_trans _ (z + Rdist y z) _ _ (Rplus_le_compat_r _ _ _ (Rmax_r c z))).
+    refine (Rle_rewrite_l (x := z + (y - z)) _ (Rplus_le_compat_l z _ _ (Rle_abs (y - z)))).
+    ring_paths.
+Qed.
+
+Lemma Rmax_dist (c y z : R) : Rdist (Rmax c y) (Rmax c z) ≤ Rdist y z.
+Proof.
+  apply Rdist_le_of_bounds; [| exact (Rmax_le_plus_dist c y z)].
+  pose proof (Rmax_le_plus_dist c z y) as h. rewrite Rdist_sym in h.
+  refine (Rle_rewrite_r (y := Rmax c y + Rdist y z - Rdist y z) _ (Rplus_le_compat_r _ _ _ h)).
+  ring_paths.
+Qed.
+
+(** [Rmin c] is [Rmax (- c)] conjugated by the opposite. *)
+Lemma Rmin_dist (c y z : R) : Rdist (Rmin c y) (Rmin c z) ≤ Rdist y z.
+Proof.
+  assert (e : forall w, Rmin c w = - Rmax (- c) (- w)).
+  { intro w. rewrite Ropp_Rmax, !Ropp_involutive. reflexivity. }
+  rewrite !e, Rdist_opp, <- (Rdist_opp y z). exact (Rmax_dist _ _ _).
+Qed.
+
+Lemma clamp_dist (lo hi y z : R) : Rdist (clamp lo hi y) (clamp lo hi z) ≤ Rdist y z.
+Proof. exact (Rle_trans _ _ _ (Rmax_dist lo _ _) (Rmin_dist hi y z)). Qed.
+
+(** * 8. Examples *)
 
 Example Rmax_example : Rmax 0 1 = 1 := Rmax_right 0 1 (Rlt_le_incl 0 1 Rlt_0_1).
 

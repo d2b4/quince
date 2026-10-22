@@ -30,7 +30,7 @@
     DistributionFunction, WeakConvergence, WeakDistribution,
     WeakConverse; Measure SigmaAlgebra, MeasurableMap, Borel, Measure,
     MeasureMonotone, FiniteMeasure, MeasurableReal, Integrable; Analysis
-    Sequences, Continuity, MonotoneContinuity; Reals Axioms, Ring, Order,
+    Sequences, LimitOrder, Continuity, MonotoneContinuity; Reals Axioms, Ring, Order,
     Inequalities, Abs, MinMax, Dist; Numbers Linarith; Hierarchy
     Operations, Notations, Orders,
     HPropLattice; HoTT Basics, Types, Truncations, ExcludedMiddle,
@@ -43,7 +43,7 @@ From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax Dist.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Sequences Continuity MonotoneContinuity.
+From Quince.Analysis Require Import Sequences LimitOrder Continuity MonotoneContinuity.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasureMonotone FiniteMeasure
   MeasurableReal Integrable.
 From Quince.Probability Require Import ProbabilityMeasure RandomVariable DistributionFunction
@@ -81,15 +81,6 @@ Section Close.
     : is_measurable (level_gt (fun x => Rdist (f x) (h x)) eta).
   Proof. exact (measurable_real_gt _ eta). Qed.
 
-  (** A sequence squeezed between zero and a null sequence is null. *)
-  Lemma Un_cv_squeeze_0 (u v : nat -> R) (h0 : forall n, 0 ≤ u n) (hle : forall n, u n ≤ v n)
-    (hv : Un_cv v 0) : Un_cv u 0.
-  Proof.
-    intros eps he. refine (Trunc_functor (-1) _ (hv eps he)). intros [N hN]. exists N.
-    intros n hn. destruct (Rdist_lt_bounds _ _ _ (hN n hn)).
-    pose proof (h0 n). pose proof (hle n). apply Rdist_lt_of_bounds; linarith.
-  Qed.
-
   (** Closeness passes to pairs that are pointwise nearer. *)
   Lemma close_in_probability_le (f h f' h' : nat -> X -> R) `{forall n, IsMeasurableMap (f n)}
     `{forall n, IsMeasurableMap (h n)} `{forall n, IsMeasurableMap (f' n)}
@@ -99,9 +90,9 @@ Section Close.
     : close_in_probability P f h.
   Proof.
     intros eta he.
-    refine (Un_cv_squeeze_0 _ _ (fun n => measure_nonneg _ (measurable_far _ _ _ _ eta))
-              (fun n => measure_mono P _ _ (measurable_far _ _ _ _ eta) (measurable_far _ _ _ _ eta) _)
-              (c eta he)).
+    refine (Un_cv_squeeze _ _ _ 0 (Un_cv_const 0) (c eta he)
+              (fun n => measure_nonneg _ (measurable_far _ _ _ _ eta))
+              (fun n => measure_mono P _ _ (measurable_far _ _ _ _ eta) (measurable_far _ _ _ _ eta) _)).
     intros x hx. exact (Rlt_le_trans _ _ _ hx (hle n x)).
   Qed.
 

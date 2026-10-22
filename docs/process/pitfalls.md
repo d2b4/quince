@@ -251,3 +251,7 @@ entry when the tool is fixed so that the trap is gone.
   `pose proof (Q_mid_lt_r 0 d p)` then `unfold Q_mid` worked, as did
   leaving a `Qpos` a variable rather than writing `(1; idpath)`
   (2026-10-21).
+- `rewrite !(Rmax_comm _ 1)` in `MDP/TsitsiklisNorm` ran the compile
+  out of memory: after the first rewrite each new try unifies
+  `Rmax ?x 1` with `Rmax 1 x` by unfolding `dec_max`. Name the
+  arguments, `rewrite (Rmax_comm x 1), (Rmax_comm x0 1)` (2026-10-22).

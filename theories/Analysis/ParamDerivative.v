@@ -39,13 +39,6 @@ Section Leibniz.
 
   (** * 1. The difference quotient of one slice *)
 
-  Lemma Rdist_le_of_bounds (y t0 e : R) : t0 - e ≤ y -> y ≤ t0 + e -> Rdist y t0 ≤ e.
-  Proof.
-    intros h1 h2. apply Rabs_le.
-    - refine (Rle_rewrite_l (x := t0 - e - t0) _ (Rplus_le_compat_r _ _ (- t0) h1)). ring_paths.
-    - refine (Rle_rewrite_r (y := t0 + e - t0) _ (Rplus_le_compat_r _ _ (- t0) h2)). ring_paths.
-  Qed.
-
   (** If [p] has derivative [p' s] within [e] of [k] on [[t0 - e', t0 + e']],
       its difference quotient at [t0] is within [e] of [k]. *)
   Lemma slice_quotient (p p' : R -> R) (k t0 e e' h : R)

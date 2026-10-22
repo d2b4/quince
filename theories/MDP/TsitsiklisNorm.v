@@ -91,22 +91,12 @@ Section Measurable.
 
   (** * 2. The inverse of a map at least 1 *)
 
-  Lemma Rmax_one_dist (a b : R) : Rdist (Rmax a 1) (Rmax b 1) ≤ Rdist a b.
-  Proof.
-    unfold Rdist. pose proof (Rle_abs (a - b)) as p1. pose proof (Rle_abs (- (a - b))) as p2.
-    rewrite Rabs_Ropp in p2.
-    destruct (Rle_lt_dec a 1) as [ha | ha], (Rle_lt_dec b 1) as [hb | hb].
-    all: try rewrite (Rmax_right _ _ ha); try rewrite (Rmax_left _ _ (Rlt_le_incl _ _ ha)).
-    all: try rewrite (Rmax_right _ _ hb); try rewrite (Rmax_left _ _ (Rlt_le_incl _ _ hb)).
-    all: apply Rabs_le; linarith.
-  Qed.
-
   Lemma continuous_inv_max_one : IsContinuous (fun y => / Rmax y 1).
   Proof.
     apply iscontinuous_of_pt. intros x0. apply continuity_pt_of_full. intros eps heps.
     refine (tr (eps; (heps, fun x hx => _))).
     refine (Rle_lt_trans _ _ _ (inv_dist_le _ _ (Rmax_r _ _) (Rmax_r _ _)) _).
-    exact (Rle_lt_trans _ _ _ (Rmax_one_dist _ _) hx).
+    rewrite (Rmax_comm x 1), (Rmax_comm x0 1). exact (Rle_lt_trans _ _ _ (Rmax_dist 1 x x0) hx).
   Qed.
 
   Lemma measurable_inv_ge_one (g : X -> R) `{!IsMeasurableMap g} (h : forall z, 1 ≤ g z)

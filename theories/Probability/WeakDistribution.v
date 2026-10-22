@@ -27,7 +27,7 @@
     LebesgueExpectation, DistributionFunction, Ramp, WeakConvergence;
     Measure SigmaAlgebra, MeasurableMap, Borel, Integrable,
     IndicatorReal; Analysis Sequences, Continuity; Reals Axioms, Ring,
-    Order, Inequalities, Dist; Numbers Linarith; Hierarchy Operations,
+    Order, Inequalities, Dist, MinMax; Numbers Linarith; Hierarchy Operations,
     Notations, Orders, HPropLattice;
     HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.
 
@@ -36,7 +36,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Dist.
+From Quince.Reals Require Import Axioms Ring Order Inequalities Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Continuity.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Integrable IndicatorReal.
@@ -62,7 +62,7 @@ Section WeakDistribution.
       := measurable_continuous_R (ramp a b) (continuity_pt_ramp a b).
 
     #[local] Instance integrable_ramp : IsIntegrable (pmeasure Q) (ramp a b)
-      := integrable_bounded Q (ramp a b) 1 (ramp_abs a b).
+      := integrable_bounded Q (ramp a b) 1 (fun x => unit_clamp_abs _).
 
     Lemma distribution_le_ramp : distribution_function Q a ≤ expectation Q (ramp a b).
     Proof.
@@ -98,9 +98,9 @@ Section WeakDistribution.
     { apply hd. apply Rdist_lt_of_bounds; unfold s; linarith. }
     destruct (Rdist_lt_bounds _ _ _ hup). destruct (Rdist_lt_bounds _ _ _ hlo).
     assert (hts : t < t + s) by linarith. assert (hst : t - s < t) by linarith.
-    refine (Trunc_rec _ (w (ramp t (t + s)) (continuity_pt_ramp _ _) 1 (ramp_abs _ _) (eps / 2) pe2)).
+    refine (Trunc_rec _ (w (ramp t (t + s)) (continuity_pt_ramp _ _) 1 (fun x => unit_clamp_abs _) (eps / 2) pe2)).
     intros [N1 h1].
-    refine (Trunc_rec _ (w (ramp (t - s) t) (continuity_pt_ramp _ _) 1 (ramp_abs _ _) (eps / 2) pe2)).
+    refine (Trunc_rec _ (w (ramp (t - s) t) (continuity_pt_ramp _ _) 1 (fun x => unit_clamp_abs _) (eps / 2) pe2)).
     intros [N2 h2].
     refine (tr (nat_max N1 N2; fun n hn => _)).
     destruct (Rdist_lt_bounds _ _ _ (h1 n (leq_trans (leq_nat_max_l N1 N2) hn))).

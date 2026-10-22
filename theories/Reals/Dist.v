@@ -2,7 +2,7 @@
     non-negative, symmetric, zero exactly on the diagonal, the triangle
     inequality and its form with two half steps, its behaviour under
     addition, opposites and scaling, the two-sided bounds a small
-    distance gives and is given by, and the bound on the distance of two
+    distance gives and is given by, strictly or not, and the bound on the distance of two
     products.
 
     Contents:
@@ -87,6 +87,13 @@ Proof.
   intros H1 H2. unfold Rdist. apply Rabs_def1.
   - refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rplus_lt_compat_r _ _ (- y) H2))); ring_paths.
   - refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rplus_lt_compat_r _ _ (- y) H1))); ring_paths.
+Qed.
+
+Lemma Rdist_le_of_bounds (x y e : R) : y - e ≤ x -> x ≤ y + e -> Rdist x y ≤ e.
+Proof.
+  intros h1 h2. apply Rabs_le.
+  - refine (Rle_rewrite_l (x := y - e - y) _ (Rplus_le_compat_r _ _ (- y) h1)). ring_paths.
+  - refine (Rle_rewrite_r (y := y + e - y) _ (Rplus_le_compat_r _ _ (- y) h2)). ring_paths.
 Qed.
 
 (** The distance of two products, as the algebra of limits splits it. *)
