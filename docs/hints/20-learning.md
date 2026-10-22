@@ -325,12 +325,14 @@ Theorem growth_of_vcdim `{forall m (A : (Fin m -> Bool) -> Bool) B, Decidable (s
   `Combinatorics/` (through `Bool ≃ Unit + Unit`), not in `Learning/`.
 - Decidability of `shatters A B` is a hypothesis above. Constructively
   it is a `forall` over `Fin m -> Bool` of a search over the same type.
-  That needs searching a finite type other than `Fin n`, which is
-  section 4's absent row "Compact and searchable types" (Coq-HoTT
-  `Misc.CompactTypes`). With `ExcludedMiddle` it is immediate. The same
-  holds for `realised` in `growth_of_vcdim`. Choose before starting: the
-  combinatorial core can stay free of `ExcludedMiddle` if the compact
-  types row lands first.
+  That needs searching a finite type other than `Fin n`: section 4's
+  compact types row, landed 2026-10-22 in `Combinatorics/CompactTypes`
+  and `CompactClosure`, gives `issigmacompact_fin`, `issigmacompact_prod` and
+  `ispicompact_issigmacompact` for an enumerated type, and
+  `decidable_forall_finite` for a `Finite` one with a family of
+  propositions. With `ExcludedMiddle` it is immediate. The same holds
+  for `realised` in `growth_of_vcdim`. The combinatorial core can stay
+  free of `ExcludedMiddle` through those.
 - Counts are in `nat` with local `Plus nat`/`Zero nat` instances, as
   `Combinatorics/Counting` does; numerals above `4` are unavailable in
   `hierarchy_scope` (`pitfalls.md`, Notations).

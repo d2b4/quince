@@ -367,6 +367,8 @@ products) are not restated for wild categories with set homs.
 - `Numbers/Locator`, `LocatorBounds`, `LocatorArith`, `LocatorLimit`
   (node 28, 2026-10-22): `Analysis/Locator`, without the product, which it
   aborts (section 2's Reals, constructive (e2)).
+- `Combinatorics/CompactTypes`, `CompactClosure`, `CompactImages` (node 29, 2026-10-22):
+  `Misc/CompactTypes` without the section `Uniform_Search`.
 
 ## Existing node
 
@@ -525,9 +527,12 @@ named, with the same text.
 28. Landed 2026-10-22: section 2's locators for real numbers, now
     under "Covered"; the product, which Coq-HoTT aborts, is section 2's
     Reals, constructive (e2), original.
-29. Section 4, compact types: `Misc/CompactTypes`.
+29. Landed 2026-10-22: section 4's compact types, now under
+    "Covered"; the section `Uniform_Search` needs `Misc/UStructures`
+    and moved to node 30.
 30. Section 12, bar induction and the fan theorem:
-    `Misc/BarInduction`, `Misc/FanTheorem`, `Misc/UStructures`.
+    `Misc/BarInduction`, `Misc/FanTheorem`, `Misc/UStructures`, and
+    the section `Uniform_Search` of `Misc/CompactTypes`.
 
 A node of more than about ten Coq-HoTT modules (19, 20, 21, 24) is not
 more than about ten Quince files: the `Notations`, `Utf8`, `Core` and

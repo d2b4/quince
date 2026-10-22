@@ -302,6 +302,9 @@
 | HoTT.Analysis.Locator (lower_bound, upper_bound, tight_bound, archimedean_structure) | `theories/Numbers/LocatorBounds.v` | 793 | reproved [251] |
 | HoTT.Analysis.Locator (locator_minus, locator_meet, locator_join, locator_plus, locator_recip_pos, locator_recip_neg, locator_recip) | `theories/Numbers/LocatorArith.v` | 793 | reproved [252] |
 | HoTT.Analysis.Locator (locator_limit) | `theories/Numbers/LocatorLimit.v` | 793 | reproved [253] |
+| HoTT.Misc.CompactTypes (IsSigmaCompact to issigmacompact_iff_not_or_issearchable) | `theories/Combinatorics/CompactTypes.v` | 434 | adapted [254] |
+| HoTT.Misc.CompactTypes (issigmacompact_contr to issigmacompact_decidable_hprop, issigmacompact_sigma to issigmacompact_detachable_subtype) | `theories/Combinatorics/CompactClosure.v` | 434 | adapted [256] |
+| HoTT.Misc.CompactTypes (issearchable_hprop to issearchable_suspension) | `theories/Combinatorics/CompactImages.v` | 434 | adapted [255] |
 
 Notes:
 
@@ -565,3 +568,6 @@ Coq-HoTT's law classes.
 251. (the searches run over `nat` with `Combinatorics/BoundedSearch`'s `minimal_n` instead of `minimal_n_alt_type` over enumerations of `Q` and `Q × Q+`; the lower bound is `-n - 1` and the upper `n + 1` for the least `n` the locator confirms; `tight_bound` finds the least point of a grid of step `ε / 2` that the locator puts above `x`, not Sperner's lemma on a grid of step `ε / 3`; `archimedean_structure` is `rational_between`, a tight bound at `1 / (n + 1)` for the least `n` at which the locator of `y` confirms it plus `1 / (n + 1)`, with `qpos_recip_succ` and `qpos_recip_succ_lt` original, in `Numbers/QPos`)
 252. (`locator_minus` is `locator_neg`; `locator_plus` without the hypotheses `char_plus_left` and `char_plus_right`, its two inequalities proved by `plus_lt_plus`; the reciprocal is Quince's `recip x a`, curried over the apartness, so `recip_irrelevant` and `recip_proper_alt` are not needed, and the rational reciprocal `/ r` is related to it by `recip_cof_of_Q_inv`; Coq-HoTT's aborted `locator_times` is the map's row Reals, constructive (e2))
 253. (`locator_limit` for a Cauchy approximation `Qpos -> F` and `IsLimit` of `Numbers/ConstructiveReals`, not a sequence with a `CauchyModulus`; the term taken at a sixth of `r - q` rather than at the modulus of a sixth)
+254. (restated: `IsCompact` and `IsCompact'` renamed `IsCounterCompact` and `IsWitnessCompact`, since `Topology/Compact` has `IsCompact`; the equivalence of the two proved directly rather than through `functor_forall`; the section `Uniform_Search` needs `Misc.UStructures` and moved to inventory node 30)
+255. (restated: the surjection is an `IsSurjection` instance and the domain and codomain implicit, not explicit arguments)
+256. (`issigmacompact_fin` from `Combinatorics/FinSearch`'s `search_fin` rather than by induction; `issigmacompact_decidable_hprop` by cases on the decision rather than through `equiv_decidable_hprop`; `issigmacompact_prod`, `decidable_forall_finite` and `decidable_merely_sigma_finite` original)
