@@ -33,7 +33,7 @@ Sources cell does not explain how a proof goes; the file header does.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21, when section 6's convergence in distribution (a) landed in `Probability/`. Revise
+Last revised 2026-10-21, when section 6's convergence in distribution (b) landed in `Probability/`. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -203,7 +203,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Concentration (b1): the Azuma-Hoeffding inequality for martingales with bounded differences | present | `Probability/MartingaleDifference` (the conditional form of Hoeffding's lemma), `Probability/Azuma` (`Y n - Y 0` sub-Gaussian; the Azuma-Hoeffding and Azuma inequalities); under Univalence, `ExcludedMiddle` and `HasTrChoice 0 nat`; original, following Williams, exercise E14.2 |
 | Concentration (b2): McDiarmid's bounded-differences inequality, through the Doob martingale of a function of independent variables | absent | Original, following the same; needs (b1) and conditional expectation given the first variables of an independent sequence |
 | Convergence in distribution (a): weak convergence of laws on `R` against bounded continuous test functions; the continuous mapping theorem; distribution functions converge at continuity points of the limit | present | Quince `Probability/Ramp`, `WeakConvergence` (pointwise convergence gives convergence in distribution), `WeakDistribution`; under Univalence and `ExcludedMiddle`; original, Avigad, Hölzl and Serafin, arXiv 1405.7012v3, section 4.1, for the statements; split 2026-10-21 |
-| Convergence in distribution (b): the converse, from distribution functions at continuity points to bounded continuous test functions; Slutsky's lemma | absent | Original, following Billingsley, section 25; needs (a); split 2026-10-21 |
+| Convergence in distribution (b): the converse, from distribution functions at continuity points to bounded continuous test functions; convergence in probability; Slutsky's lemma | present | Quince `Analysis/MonotoneContinuity`, `Probability/StepApprox`, `WeakConverse`, `ConvergenceInProbability`, `Slutsky`; under Univalence and `ExcludedMiddle`; original, arXiv 1405.7012v3, section 4.1, and Mathlib, for the statements |
 | The central limit theorem (a): by Lindeberg's replacement, for independent identically distributed variables with a finite third moment, against test functions with three bounded derivatives | absent | Original, following Chatterjee, Ann. Probab. 34 (2006), introduction; needs convergence in distribution, section 5's Taylor row and the normal density. No complex numbers |
 | The central limit theorem (b): finite variance only; the Lindeberg condition for independent non-identical summands | absent | Original, following Billingsley, section 27; needs (a) and the truncation rows |
 

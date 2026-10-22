@@ -334,3 +334,19 @@ maintain status columns.
   `Analysis/Complex` failed with "-1 has type trunc_index"); write
   `- (1 : C)`. Inside `@`, `(1 : R)` is still read as `idpath`; name the
   constant (`R1`), as `ComplexSeries.Cmod_1` does.
+- 2026-10-21: pitfalls met writing section 6's convergence in
+  distribution (b). (1) `Global Instance measurable_dist (f h : X -> R)
+  `{!IsMeasurableMap f} `{!IsMeasurableMap h} : IsMeasurableMap (fun x
+  => Rdist (f x) (h x))` in a section over `{IsSigmaAlgebra X}` never
+  got past `Proof.` (a capped compile ran out of memory before the first
+  tactic); the same statement as a `Lemma` with explicit arguments
+  compiles at once (`Probability/ConvergenceInProbability`). (2) Only
+  the numerals 0 to 4 have notations in `hierarchy_scope`; `7 * u`
+  reads `7` as a truncation index, so `Analysis/MonotoneContinuity`
+  writes its eighths as quarters of halves. (3) `ltac:(linarith)` as an
+  argument of `refine` or `exact` fails with "Not convertible" when the
+  goal it is given still has evars (`Rmin_pos _ _ ltac:(linarith) ...`);
+  state the fact with `assert` first. (4) `linarith`'s ignoring of
+  equalities (2026-10-20 above) extends to `eps = e + ... + e` from
+  `Rhalf_sum`; with `clearbody` and `destruct` on the paths `a + a =
+  eps` the variable is replaced, as `Probability/WeakConverse` does.

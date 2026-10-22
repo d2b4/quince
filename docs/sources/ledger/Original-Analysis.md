@@ -131,6 +131,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/ComplexSeries.v` | original over `Analysis/ComplexCauchy`, `Series` and `AbsoluteSeries` [68] |
 | `theories/Analysis/ComplexPowerSeries.v` | original over `Analysis/ComplexSeries` and `Radius`, the inside of the radius under `ExcludedMiddle` [69] |
 | `theories/Analysis/ComplexExp.v` | original over `Analysis/ComplexPowerSeries`, `ExpSeries`, `TrigSeries` and `Tan`, `exp (i π) = -1` under `ExcludedMiddle` [70] |
+| `theories/Analysis/MonotoneContinuity.v` | original over `Analysis/MonotoneConvergence`, `PowLimit` and `Reals/Completeness` [71] |
 
 Notes:
 
@@ -204,3 +205,4 @@ Notes:
 68. (`Csum` as `sum_range` at `C`, its parts the real partial sums; `C_infinite_sum` as `C_cv` of `Csum`, equivalent to the sums of the parts; absolute convergence by `sum_cv_compare` on each part; `Cmod_npow` by `npow_map`; Beck et al., edition 1.6, Definition 7.2.1 (p. 103) and Theorem 7.2.16 (p. 106), for the statements)
 69. (`C_ps_term a z k = a k zᵏ`; Abel's lemma and bounded terms through the real series `Σ Cmod (a k) xᵏ` of `Radius`, so its radius is the complex radius; Beck et al., edition 1.6, Definition 7.4.1 and Theorem 7.4.3 (p. 111), for the statements)
 70. (`Cexp` the power series with coefficients `1 / k!`, convergent everywhere by `exp_bounded`; `Cexp (C_of_R x) = C_of_R (exps x)`; Euler's formula `Cexp_Ci` termwise, the parts of `Ciᵏ` being `TrigSeries`' `cos_sign` and `sin_sign`, without `ExcludedMiddle`; `Cexp_Ci_pi` from `Tan`'s `cos_pi`, `sin_pi`; Beck et al., edition 1.6, Definition 3.4.1 (p. 47), whose formula is proved here on the imaginary axis)
+71. (a nondecreasing function on `R` continuous at some point of every open interval, by nested intervals halving the rise and the least upper bound of their left ends, without `ExcludedMiddle`; Avigad, Hölzl and Serafin, arXiv 1405.7012v3, section 4.1, p. 26, for the need, met there by counting atoms; 2026-10-21)

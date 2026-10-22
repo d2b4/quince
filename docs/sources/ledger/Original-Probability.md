@@ -60,6 +60,10 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Probability/Ramp.v` | original over `Measure/IndicatorReal` and `Analysis/Continuity` [40] |
 | `theories/Probability/WeakConvergence.v` | original over `Probability/LebesgueExpectation` and `Measure/DominatedConvergence` [41] |
 | `theories/Probability/WeakDistribution.v` | original over `Probability/WeakConvergence`, `Ramp` and `DistributionFunction` [41] |
+| `theories/Probability/StepApprox.v` | original over `Probability/LebesgueExpectation` and `DistributionFunction` [42] |
+| `theories/Probability/WeakConverse.v` | original over `Probability/StepApprox`, `WeakDistribution` and `Analysis/MonotoneContinuity` [42] |
+| `theories/Probability/ConvergenceInProbability.v` | original over `Probability/WeakConverse` and `Analysis/MonotoneContinuity` [43] |
+| `theories/Probability/Slutsky.v` | original over `Probability/ConvergenceInProbability` and `WeakConvergence` [43] |
 
 Notes:
 
@@ -104,3 +108,5 @@ Notes:
 39. (the union bound `P (sup U) ≤ Σ_i P (U i)` over a finite index type, by induction over `Fin n` and an enumeration; 2026-10-20; nothing copied)
 40. (`clamp` 1-Lipschitz, so continuous; the continuous ramp from `1` up to `a` to `0` from `b` on, between the indicators of `(-∞, a]` and `(-∞, b]`; 2026-10-21)
 41. (weak convergence of laws on `R` by bounded continuous test functions, convergence in distribution as weak convergence of laws, the continuous mapping theorem, pointwise convergence giving convergence in distribution by dominated convergence, and distribution functions converging at continuity points of the limit through ramps; Avigad, Hölzl and Serafin, arXiv 1405.7012v3, section 4.1, p. 25 (the Portmanteau theorem, condition 3 to condition 1), for the statements; 2026-10-21)
+42. (step functions on a grid of continuity points of the limit approximating a bounded continuous function, uniformly continuous between two small tails; distribution functions converging at continuity points give weak convergence, so the two definitions of convergence in distribution agree; Avigad, Hölzl and Serafin, arXiv 1405.7012v3, section 4.1, pp. 25 and 26 (the Portmanteau theorem, condition 1 to condition 3), for the statement; 2026-10-21)
+43. (closeness and convergence in probability by `P (η < |f n - h n|) → 0`; a sequence close in probability to one converging in distribution has the same limit, by squeezing distribution functions between continuity points; convergence in probability gives convergence in distribution; tightness; Slutsky's theorem for `f n + g n` and `f n g n` with `g n → c` in probability; Mathlib `MeasureTheory/Function/ConvergenceInDistribution` at 56a0058 (`tendstoInDistribution_of_tendstoInMeasure_sub`, `TendstoInDistribution.prodMk_of_tendstoInMeasure_const`) for the statements, nothing copied; 2026-10-21)
