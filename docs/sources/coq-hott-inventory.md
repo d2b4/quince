@@ -316,6 +316,12 @@ products) are not restated for wild categories with set homs.
   `Categories/Adjoint/Composition/LawsTactic`,
   `Categories/Adjoint/Dual`, `Categories/Adjoint/Paths`,
   `Categories/Adjoint/Hom`, `Categories/Adjoint/HomCoercions`.
+- `Categories/AdjunctionPointwise`, `AdjunctionMate`,
+  `AdjunctionFunctorial` (node 21 (b2), 2026-10-22):
+  `Categories/Adjoint/Pointwise`, `Categories/Adjoint/Functorial`,
+  `Categories/Adjoint/Functorial/Core`,
+  `Categories/Adjoint/Functorial/Laws`,
+  `Categories/Adjoint/Functorial/Parts`.
 
 ## Existing node
 
@@ -429,9 +435,9 @@ named, with the same text.
 20. Landed 2026-10-22: section 7's precategory of precategories and the
     exponential laws, now under "Covered".
 21. Section 7, adjunctions (b), split on 2026-10-22 into (b), the
-    composition, dual, path and hom-set modules, landed 2026-10-22 and
-    now under "Covered", and (b2), `Categories/Adjoint/Pointwise` and
-    `Categories/Adjoint/Functorial*`; the whole list:
+    composition, dual, path and hom-set modules, and (b2),
+    `Categories/Adjoint/Pointwise` and `Categories/Adjoint/Functorial*`,
+    both landed 2026-10-22 and now under "Covered"; the whole list:
     `Categories/Adjoint/Composition`,
     `Categories/Adjoint/Composition/AssociativityLaw`,
     `Categories/Adjoint/Composition/Core`,

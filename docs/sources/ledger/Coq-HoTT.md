@@ -263,6 +263,9 @@
 | HoTT.Categories.Adjoint.Composition.Core, Adjoint.Dual | `theories/Categories/AdjunctionCompose.v` | 121 | reproved [217] |
 | HoTT.Categories.Adjoint.Composition.IdentityLaws, .AssociativityLaw, .LawsTactic | `theories/Categories/AdjunctionComposeLaws.v` | 149 | reproved [218] |
 | HoTT.Categories.Adjoint.Hom, Adjoint.HomCoercions | `theories/Categories/AdjunctionHom.v` | 319 | reproved [219] |
+| HoTT.Categories.Adjoint.Pointwise | `theories/Categories/AdjunctionPointwise.v` | 179 | reproved [220] |
+| HoTT.Categories.Adjoint.Functorial.Parts, Functorial.Laws | `theories/Categories/AdjunctionMate.v` | 319 | reproved [221] |
+| HoTT.Categories.Adjoint.Functorial.Core | `theories/Categories/AdjunctionFunctorial.v` | 60 | reproved [222] |
 
 Notes:
 
@@ -492,3 +495,6 @@ Coq-HoTT's law classes.
 217. (composition diagrammatic, `adjunction_compose A A' : F ; F' ⊣ G' ; G`; `opposite_involutive` left out, since `Cᵒᵖᵒᵖ` is only equal to `C` here, by `CatPrecategory.opposite_opposite`, where Coq-HoTT's opposite is involutive by conversion)
 218. (the laws by `path_adjunction_over` over functor paths with identity object paths, where Coq-HoTT's `law_t` simplifies transports)
 219. (naturality elementwise, `adjhom_natural`, where Coq-HoTT asks for a natural isomorphism of hom functors into sets; the hom-set form goes straight to the unit-counit `Adjunction`, the unit the image of the identity and the counit the preimage of the identity, where Coq-HoTT goes through the unit with its universal property; `equiv_adjunction_hom` is Coq-HoTT's `equiv_hom_set_adjunction`)
+220. (`pointwise_l` is `adjunction_postcompose` and `pointwise_r` `adjunction_precompose`, over `FunctorPointwise.functor_postcompose` and `functor_precompose`; the units and counits written by their components, where Coq-HoTT transports along `Functor.Pointwise.Properties.identity_of` and `composition_of`, so the triangle identities are those of the given adjunction at a component and no rewriting database is needed)
+221. (`left_morphism_of` is `mate_left`, `right_morphism_of` `mate_right`, both the hom-set equivalence `adj_left`, `adj_right` at a component, the right mate defined directly where Coq-HoTT dualises; the `_nondep` forms are `conjugate_left` and `conjugate_right`, the mates along identity functors with the components unchanged; the composition laws as `mate_left_paste` and `mate_right_paste` over the pasting `square_paste` and `square_paste'`, where Coq-HoTT pastes with associators; `left_identity_of` is `conjugate_left_id` up to conversion and not stated apart; the naturality of `adj_left` and `adj_right`, and the mate and conjugate equivalences `equiv_mate`, `equiv_conjugate`, added)
+222. (`left_functor_nondep` is `left_adjoint_functor` and `right_functor_nondep` `right_adjoint_functor`, over `SigmaCategory.full_subcategory` for Coq-HoTT's `sig_obj`)
