@@ -352,7 +352,8 @@ named, with the same text.
     parts, and (a4), the rest; (a) landed 2026-10-22 in
     `Algebra/AbGroupPath`, `AbSES` and `AbSESPath`, (a2)
     2026-10-22 in `Algebra/AbSESWild`, `AbSESPathData` and
-    `AbSESLoops`:
+    `AbSESLoops`, (a3) 2026-10-22 in `Algebra/AbSESMorphism`, `AbSESSplit`
+    and `AbSESKernel`:
     `Algebra/AbSES`, `Algebra/AbSES/Core`, `Algebra/AbSES/DirectSum`,
     `Algebra/AbSES/Pullback`, `Algebra/AbSES/Pushout`.
 18. Section 9, short exact sequences of abelian groups (b), Ext:

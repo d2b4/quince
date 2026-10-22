@@ -48,7 +48,7 @@
 | HoTT.Sets.Ordinals (successor, lt_successor) | `theories/OrderTheory/OrdinalSuccessor.v` | 840 | adapted (the order on `A + Unit` an instance; `PropResizing` dropped) |
 | HoTT.Sets.Ordinals (Section Image, limit, le_on_Ordinal, limit_is_upper_bound) | `theories/OrderTheory/OrdinalLimit.v` | 840 | reproved [30] |
 | HoTT.Algebra.Groups.Group | `theories/Algebra/GroupHom.v` | 1311 | reproved [31] |
-| HoTT.Algebra.Groups.Subgroup | `theories/Algebra/Subgroup.v` | 1382 | reproved (a class over a predicate with explicit operations; the group of a subgroup as Hierarchy's `Group` record) |
+| HoTT.Algebra.Groups.Subgroup, with HoTT.Algebra.AbGroups.AbelianGroup (`isabgroup_subgroup`) | `theories/Algebra/Subgroup.v` | 1382 | reproved (a class over a predicate with explicit operations; the group of a subgroup as Hierarchy's `Group` record, and of a subgroup of an abelian group as `AbGroup`, `subgroup_abgroup`) |
 | HoTT.Algebra.Groups.Subgroup | `theories/Algebra/KernelImage.v` | 1382 | reproved [32] |
 | HoTT.Algebra.Groups.Subgroup | `theories/Algebra/SubgroupGenerated.v` | 1382 | adapted (the words over explicit operations; the subgroup through the one-step criterion) |
 | HoTT.Algebra.Groups.Subgroup | `theories/Algebra/NormalSubgroup.v` | 1382 | reproved [33] |
@@ -215,6 +215,9 @@
 | HoTT.Algebra.AbSES.Core (`isgraph_abses_path_data` to `hasmorext_abses`) | `theories/Algebra/AbSESWild.v` | 753 | reproved [176] |
 | HoTT.Algebra.AbSES.Core (`equiv_path_abses_1` to `equiv_ptransformation_phomotopy`) | `theories/Algebra/AbSESPathData.v` | 753 | reproved [177] |
 | HoTT.Algebra.AbSES.Core (`abses_endomorphism_trivial` to `hom_loops_data_abses`) | `theories/Algebra/AbSESLoops.v` | 753 | reproved [178] |
+| HoTT.Algebra.AbSES.Core (`AbSESMorphism` to `absesmorphism_compose`) | `theories/Algebra/AbSESMorphism.v` | 753 | reproved [179] |
+| HoTT.Algebra.AbSES.Core (`projection_split_iso` to `iff_abses_trivial_split`) | `theories/Algebra/AbSESSplit.v` | 753 | reproved [180] |
+| HoTT.Algebra.AbSES.Core (`abses_from_inclusion` to the end), with HoTT.Algebra.AbGroups.AbelianGroup (`ab_kernel`, `ab_cokernel`) | `theories/Algebra/AbSESKernel.v` | 753 | reproved [181] |
 
 Notes:
 
@@ -403,3 +406,6 @@ Coq-HoTT's law classes.
 176. (the 2-cells are stated as homotopies of the maps of middles, where Coq-HoTT induces them from the wild category of groups with `isgraph_induced`; composition is diagrammatic; `hasmorext_abses` is a composite of equivalences where Coq-HoTT uses `equiv_path_groupisomorphism`)
 177. (the pointed type of sequences is `pabses B A`, as the record `AbSES` is a type here; `equiv_path_absesV_1` holds by `idpath`, and the beta laws close with `path_mor` where Coq-HoTT uses `gpd_strong_rev_1` and `equiv_path_groupisomorphism`)
 178. (a homomorphism `B -> A` is a map with `IsGroupHom`; the endomorphism of the split sequence is `abses_split_endo`, `(a, b) |-> (a + f b, b)`, Quince's own, where Coq-HoTT builds it with `ab_biprod_rec` and `ab_biprod_corec`)
+179. (the components are maps with `IsGroupHom` fields; `issig_AbSESMorphism` nests the two squares as a Σ-type where Coq-HoTT has a product)
+180. (the isomorphism `E -> A * B` is the inverse of `(a, b) |-> i a + s b`, an equivalence by the short five lemma, where Coq-HoTT composes through the kernel of the projection; `projection_split_to_kernel`, `projection_split_to_kernel_beta` and `projection_split_iso1` are not ported; the section is a map with `IsGroupHom`)
+181. (the kernel is `Subgroup.subgroup_abgroup` of `KernelImage.kernel` and the cokernel `QuotientGroup.quotient_abgroup` of the image; exactness is `GroupExact.IsGroupExact` at the middle only, and the kernel isomorphism is `GroupExact.grp_cxfib`)

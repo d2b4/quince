@@ -3,14 +3,16 @@
     holds at [e] and is closed under [op] and [inv]; equivalently, it
     holds at [e] and is closed under [x, y ↦ x · y⁻¹]. The elements
     satisfying [P] form a group under the restricted operations, and
-    the first projection is a homomorphism into the ambient group. The
+    the first projection is a homomorphism into the ambient group; in
+    an abelian group they form an abelian group. The
     trivial and the whole subgroup, the intersection of two subgroups,
     and the preimage of a subgroup under a homomorphism are subgroups.
 
     Re-proved from Coq-HoTT Algebra.Groups.Subgroup ([IsSubgroup],
     [Build_IsSubgroup'], [subgroup_group], [subgroup_incl],
     [trivial_subgroup], [maximal_subgroup], [subgroup_intersection],
-    [subgroup_preimage]) onto the Quince tower: a class over a predicate
+    [subgroup_preimage]) and Algebra.AbGroups.AbelianGroup
+    ([isabgroup_subgroup]) onto the Quince tower: a class over a predicate
     on a carrier with explicit operations, not a record of a bundled
     group.
 
@@ -93,6 +95,19 @@ Section Criterion.
     := Build_IsGroupHom _ _ subgroup_mul op pr1 (fun _ _ => idpath).
 
 End Criterion.
+
+(** A subgroup of an abelian group is abelian. *)
+Global Instance isabgroup_subgroup {A : Type} {op : A -> A -> A} {e : A} {inv : A -> A}
+  `{!IsAbGroup op e inv} (P : A -> Type) `{!IsSubgroup op e inv P}
+  : IsAbGroup (subgroup_mul P) (subgroup_one P) (subgroup_neg P).
+Proof.
+  refine (Build_IsAbGroup _ _ _ _ _ _).
+  intros u v. apply path_sigma_hprop. exact (abgroup_comm u.1 v.1).
+Qed.
+
+Definition subgroup_abgroup (G : AbGroup) (P : G -> Type)
+  `{!IsSubgroup (abgroup_op G) (abgroup_unit G) (abgroup_inv G) P} : AbGroup
+  := Build_AbGroup (subgroup_carrier P) (subgroup_mul P) (subgroup_one P) (subgroup_neg P) _.
 
 (** * 3. Trivial and whole subgroups, intersections, preimages *)
 

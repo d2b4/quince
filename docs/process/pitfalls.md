@@ -303,3 +303,9 @@ entry when the tool is fixed so that the trap is gone.
   would declare again the lattice operations of `Hierarchy/Operations`,
   which `scripts/check_standards.py` rejects; prefix the fields, as
   `Categories/WildBabyDragon`'s `dragon_top` (2026-10-22).
+- `GroupExact.isgrouphom_grp_cxfib` does not typecheck as the
+  homomorphism field of an `AbGroupIso` into `subgroup_abgroup` of the
+  kernel ("cannot satisfy constraint" on `subgroup_mul`), and a coq-lsp
+  state opened at that step ran out of memory; prove the field
+  directly, `constructor; intros x y; apply path_sigma_hprop`
+  (2026-10-22, `Algebra/AbSESKernel`).
