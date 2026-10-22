@@ -375,8 +375,11 @@ named, with the same text.
     `Algebra/AbSES/BaerSum`, `Algebra/AbSES/Ext`; (b2), the fibre
     sequence, landed 2026-10-22 in `Algebra/AbSESPullbackPreimage`,
     `AbSESPullbackFiberSeq` and `AbSESPullbackExact`:
-    `Algebra/AbSES/PullbackFiberSequence`; and (b3), the six-term
-    sequence: `Algebra/AbSES/SixTerm`.
+    `Algebra/AbSES/PullbackFiberSequence`; (b3), the six-term
+    sequence, landed 2026-10-22 in `Algebra/AbSESSixTerm` and
+    `AbSESSixTermExt`: `Algebra/AbSES/SixTerm` (to
+    `isexact_ext_contra_sixterm_v`); and (b4), `Ext(Z/n, A) ≅ A/n`:
+    `Algebra/AbSES/SixTerm` (from `cyclic'`).
 19. Section 7, constructions on precategories:
     `Categories/Category/Sigma`, `Categories/Category/Sigma/Core`,
     `Categories/Category/Sigma/OnMorphisms`,
