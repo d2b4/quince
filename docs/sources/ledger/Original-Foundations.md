@@ -188,6 +188,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Numbers/ConstructiveReals.v` | original over `Numbers/OfQConstructive` [145] |
 | `theories/Numbers/ApproxIVTSteps.v` | original [146] |
 | `theories/Numbers/ApproxIVT.v` | original over `Numbers/ConstructiveReals` and `ApproxIVTSteps` [147] |
+| `theories/Categories/WildPreCategory.v` | original over `Categories/Category`, `Functor`, `WildCore` and `WildPaths` [150] |
 
 Notes:
 
@@ -340,5 +341,6 @@ Notes:
 147. (the approximate intermediate value theorem on `[a, b]` in any Archimedean constructive ordered field, uniform continuity with rational moduli, the partition `(a + i δ) ⊓ b`; HoTT Book (first edition) Exercise 11.13, page 424, statement only, there on `[0, 1]`; 2026-10-21)
 148. (monomials as lists of variable numbers, their comparison and sorting, moved from `Algebra/CRingNormal`, and their product in a commutative ring, moved from `Algebra/CRingTactic`, 2026-10-22, so that `linarith` uses the same monomials)
 149. (a linear term expanded into monomials with rational coefficients, the expansion of `Algebra/CRingNormal` with coefficients and no cancelling, and its value in an ordered field)
+150. (a precategory a strong wild 1-category with path 2-cells and morphism extensionality; a strong wild 1-category, or a wild 1-category with path 2-cells, with hom-sets a precategory; the round trip under `Funext`; functors of precategories as wild 1-functors; `idtomor` as `Hom_path`. Asked for by the Coq-HoTT inventory, which has no such statement upstream)
 150. (hypotheses expanded and read as linear over a table of their monomials, and the reflective soundness theorem `linarith_poly_sound` of that check)
 151. (the atoms of `linarith`, moved from `Numbers/Linarith` on 2026-10-22 when that file passed the length guideline)

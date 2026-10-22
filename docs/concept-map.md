@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when section 9's rings (b) landed. Revise
+Last revised 2026-10-22, when section 7's wild categories (a) landed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -245,9 +245,9 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Additive and abelian categories (d): abelian categories, kernels and cokernels of every morphism, monics kernels and epis cokernels; a monic epimorphism is an isomorphism | present | Quince `Categories/Abelian`, `AbelianKernel`; UniMath `CategoryTheory.Abelian`, the abelian precategory over the additive one; the image factorisation is not yet ported; split from the additive and abelian node 2026-10-18 |
 | Additive and abelian categories (e): exact sequences and the five lemma | present | Quince `Categories/AbelianPullback`, `Exact`, `ShortExact`, `FourLemma`, `FiveLemma`; UniMath `CategoryTheory.FiveLemma`, `ShortExactSequences`, `PseudoElements`, `AbelianPushoutPullback`; diagram chases by covers rather than pseudo-elements; split from the additive and abelian node 2026-10-18 |
 | Adjoint functor theorems: Freyd's general theorem with a solution set; the special theorem | absent | Original, following Riehl, *Category Theory in Context*, 2nd ed., section 4.7, and Leinster, *Basic Category Theory*, section 6.3 and appendix A; needs the adjunction, limit, comma, Kan extension (reflections) and additive and abelian (a) rows; [hint](hints/07-categories.md) |
-| Wild categories (a): graphs, wild 0- and 1-categories graded by classes, opposites, the universe, sums, products and Σ of wild categories; a precategory a strong wild 1-category and conversely, for set-valued homs | absent | Coq-HoTT `WildCat.Graph`, `Core`, `Category`, `Opposite`, `Paths`, `Induced`, `Universe`, `EmptyCat`, `UnitCat`, `Sum`, `Prod`, `Forall`, `Sigma`; Coq-HoTT inventory node 10, which records how WildCat relates to this section |
+| Wild categories (a): wild 0- and 1-categories graded by classes over `Hom`, `CatId`, `CatComp`; 1-groupoids, epis, monos; opposites, the path groupoid, the universe, sums, products, Σ; precategories as strong wild 1-categories and back | present | Quince `Categories/WildCore`, `WildGroupoid`, `WildPaths`, `WildOpposite`, `WildUniverse`, `WildConstructions`, `WildPreCategory`; Coq-HoTT `WildCat`, the eleven modules of inventory node 10 |
 | Wild categories (b): equivalences and groupoids: categorical equivalences, wild groupoids, zero-groupoids (setoids), squares, (2,1)-categories, pointed categories | absent | Coq-HoTT `WildCat.Equiv`, `EquivGpd`, `ZeroGroupoid`, `SetoidRewrite`, `Square`, `TwoOneCat`, `PointedCat`; Coq-HoTT inventory node 11; needs (a) |
-| Wild categories (c): natural transformations, functor categories, the Yoneda lemma, adjunctions, bifunctors | absent | Coq-HoTT `WildCat.NatTrans`, `FunctorCat`, `Yoneda`, `Adjoint`, `Bifunctor`; Coq-HoTT inventory node 12; needs (b) |
+| Wild categories (c): natural transformations, functor categories, the Yoneda lemma, adjunctions, bifunctors; the wild categories of graphs and of wild categories | absent | Coq-HoTT `WildCat.NatTrans`, `FunctorCat`, `Yoneda`, `Adjoint`, `Bifunctor`, `Graph`, `Category`; Coq-HoTT inventory node 12; needs (b) |
 | Wild categories (d): products, coproducts and pullbacks; epi-stable categories | absent | Coq-HoTT `WildCat.Products`, `Coproducts`, `Pullbacks`, `EpiStable`; Coq-HoTT inventory node 13; needs (c) |
 | Wild categories (e): monoidal and symmetric monoidal wild categories, the twist construction, monoid objects | absent | Coq-HoTT `WildCat.Monoidal`, `MonoidalTwistConstruction`, `Algebra.Categorical.MonoidObject`; Coq-HoTT inventory node 14; needs (d), and the backlog's refounding of `Categories/Monoidal` on `SkewMonoidal` first |
 | Wild categories (f): displayed wild categories and their equivalences | absent | Coq-HoTT `WildCat.Displayed`, `DisplayedEquiv`; Coq-HoTT inventory node 15; needs (c) |

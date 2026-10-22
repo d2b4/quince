@@ -23,8 +23,8 @@ Every module is in exactly one of three places:
 - **New node**: an absent row of the map, listed below in the order the
   [selection rule](../process/selecting-sources.md) takes them.
 
-Counts: 183 covered, 17 in existing nodes, 160 in 21 new nodes (since
-2026-10-22, when nodes 1 to 9 landed).
+Counts: 194 covered, 17 in existing nodes, 149 in 20 new nodes (since
+2026-10-22, when nodes 1 to 10 landed).
 Modules are named by their path under Coq-HoTT's `theories/`.
 
 ## How WildCat relates to section 7
@@ -209,6 +209,14 @@ products) are not restated for wild categories with set homs.
   (section 9's groups (b), 2026-10-22): `Algebra/Groups/Commutator`,
   `Algebra/Groups/Perfect`, `Algebra/AbGroups/Centralizer`,
   `Algebra/AbGroups/Abelianization`.
+- `Categories/WildCore`, `WildGroupoid`, `WildPaths`, `WildOpposite`,
+  `WildUniverse`, `WildConstructions`, with `WildPreCategory` relating
+  them to section 7's precategories (section 7's wild categories (a),
+  2026-10-22): `WildCat/Core`, `WildCat/Paths`, `WildCat/Opposite`,
+  `WildCat/Induced`, `WildCat/Universe`, `WildCat/EmptyCat`,
+  `WildCat/UnitCat`, `WildCat/Sum`, `WildCat/Prod`, `WildCat/Forall`,
+  `WildCat/Sigma`. Their `HasEquivs` and (2,1)-category instances
+  moved to node 11.
 
 ## Existing node
 
@@ -260,17 +268,16 @@ named, with the same text.
 8. Landed 2026-10-22: section 9's universal algebra (c), now under
    "Covered".
 9. Landed 2026-10-22: section 9's higher groups, now under "Covered".
-10. Section 7, wild categories (a): `WildCat/Graph`, `WildCat/Core`,
-    `WildCat/Category`, `WildCat/Opposite`, `WildCat/Paths`,
-    `WildCat/Induced`, `WildCat/Universe`, `WildCat/EmptyCat`,
-    `WildCat/UnitCat`, `WildCat/Sum`, `WildCat/Prod`, `WildCat/Forall`,
-    `WildCat/Sigma`.
+10. Landed 2026-10-22: section 7's wild categories (a), now under
+    "Covered"; `WildCat/Graph` and `WildCat/Category`, the wild
+    categories of graphs and of categories, need functor categories and
+    moved to node 12.
 11. Section 7, wild categories (b): `WildCat/Equiv`, `WildCat/EquivGpd`,
     `WildCat/ZeroGroupoid`, `WildCat/SetoidRewrite`, `WildCat/Square`,
     `WildCat/TwoOneCat`, `WildCat/PointedCat`.
 12. Section 7, wild categories (c): `WildCat/NatTrans`,
     `WildCat/FunctorCat`, `WildCat/Yoneda`, `WildCat/Adjoint`,
-    `WildCat/Bifunctor`.
+    `WildCat/Bifunctor`, `WildCat/Graph`, `WildCat/Category`.
 13. Section 7, wild categories (d): `WildCat/Products`,
     `WildCat/Coproducts`, `WildCat/Pullbacks`, `WildCat/EpiStable`.
 14. Section 7, wild categories (e): `WildCat/Monoidal`,

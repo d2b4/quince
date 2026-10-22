@@ -149,6 +149,12 @@
 | HoTT.Algebra.ooGroup | `theories/Algebra/OoGroup.v` | 296 | reproved [112] |
 | HoTT.Algebra.ooGroup (section `Subgroups`) | `theories/Algebra/OoGroupCoset.v` | 296 | adapted |
 | HoTT.Algebra.ooAction, Algebra.Aut | `theories/Algebra/OoAction.v` | 27 | reproved [113] |
+| HoTT.WildCat.Core (graphs through 1-functors, initial and terminal objects, basepoint-preserving functors) | `theories/Categories/WildCore.v` | 723 | reproved [114] |
+| HoTT.WildCat.Core (1-groupoids, epimorphisms, monomorphisms, sections, retractions) | `theories/Categories/WildGroupoid.v` | 723 | reproved [115] |
+| HoTT.WildCat.Paths | `theories/Categories/WildPaths.v` | 126 | adapted [116] |
+| HoTT.WildCat.Opposite, WildCat.Induced | `theories/Categories/WildOpposite.v` | 213 | adapted [117] |
+| HoTT.WildCat.Universe | `theories/Categories/WildUniverse.v` | 170 | adapted [118] |
+| HoTT.WildCat.EmptyCat, UnitCat, Sum, Prod, Forall, Sigma | `theories/Categories/WildConstructions.v` | 541 | adapted [119] |
 
 Notes:
 
@@ -265,6 +271,12 @@ Notes:
 111. (onto Quince's `PreCategory`, composition in diagrammatic order; `IsUnivalent` through `isequiv_homotopic` and the equivalence of `UAIsomorphic`)
 112. (the action on loops written out as `loops_fun`, conjugated `ap`, with its laws proved once for pointed maps, rather than the wild-category functor `loops`; the wild-category instances and `group_to_oogroup` left out)
 113. (the connectedness of `pBAut X` proved directly; the action of an element by transport, its laws, the trivial and tautological actions and `equiv_aut` added)
+114. (`IsGraph` and `Is01Cat` are section 7's `Hom`, `CatId` and `CatComp`, composition in diagrammatic order with every law restated; `$==` a notation for the hom of the hom-type rather than the definition `GpdHom`, since `Hom` is a definitional class; `IsInitial`, `IsTerminal` and `path_hom` renamed `IsWildInitial`, `IsWildTerminal` and `path_mor`; `GpdHom_path` is `Hom_path`)
+115. (statements mirrored into diagrammatic order and named after the kernel's path-groupoid lemmas, so Coq-HoTT's `gpd_V_hh` is `gpd_hh_V`; the movement lemmas are the kernel's twelve; `Epi` and `Mono` without the coercion to `Hom`)
+116. (the path graph a definition with operations exported rather than global; `is21cat_paths` left for wild categories (b); `hasmorext_paths` and `hom_path_paths` added)
+117. (`op` renamed `wild_op`, without the `^op` notation; the induced structures definitions rather than local instances; `hasequivs_induced` left for (b))
+118. (`hasequivs_type`, `catie_isequiv`, `hasmorext_core_type` and `is21cat_type` left for wild categories (b); `isinitial_zero` and `isterminal_unit` renamed `isinitial_empty_type` and `isterminal_unit_type`)
+119. (`hasequivs_prod` and `isequivs_prod` left for wild categories (b); `is1functor_prod_is1functor` proves its coherence with the diagrammatic bifunctor square)
 
 On 2026-10-17 the thirty-one files that imported `canonical_names` only
 for its classes and notations (the `StatsBook/` directory, `Reals/Axioms`,

@@ -115,6 +115,17 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Instance search
 
+- Section 7's `Hom` is a definitional class (`Hom A` is
+  `A -> A -> Type`), so unification can solve a hidden `Hom` argument
+  with any function of the right type: a defined `GpdHom f g := hom f g`
+  was taken as the hom-type's own graph, and `@Hom_path (hom a b) _ _ f g`
+  inside a class elaborated `hom a b` at the graph `fun _ _ => A`. In
+  `Categories/Wild*`, 2-cells are the notation `$==` for `hom`, the type
+  argument is left `_` (`@Hom_path _ _ _ f g`), and where a lemma's
+  objects come from an opposite or induced structure they are given
+  explicitly (`@cat_assoc_opp A _ _ _ _ _ d c b a h g f`). After
+  writing such a class, `Set Printing All` on its declarations and look
+  for a constant function as a `Hom` argument (2026-10-22).
 - A record of two equations at `prod A B`'s ring structure, built as
   `{| f := path_prod' (ring_mult_0_r 1) (ring_mult_0_l 1) ; ... |}`
   with `(1, 0)` and `(0, 1)` in the statement, did not finish
