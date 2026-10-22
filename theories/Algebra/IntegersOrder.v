@@ -2,20 +2,15 @@
     [of_nat n] or [- of_nat n], by its map into [Int]; so the
     non-negative elements are the naturals, [x ≤ y] exactly when [y] is
     [x] plus a natural, [x < y] exactly when [x + 1 ≤ y], and the order
-    is total, trichotomous and decidable. A model has induction up from
-    [0] and down from [0], and biinduction. A ring homomorphism from a
-    model into an ordered ring preserves the order, and into a strictly
-    ordered ring preserves the strict order and reflects both; in an
-    ordered ring [- of_nat n ≤ 0 ≤ of_nat n].
+    is total, trichotomous and decidable; in an ordered ring
+    [- of_nat n ≤ 0 ≤ of_nat n]. Induction over a model, and the order
+    under ring homomorphisms out of one, are IntegersInduction's.
 
-    Re-proved from Coq-HoTT Classes.orders.integers ([induction],
-    [induction_nonneg], [Biinduction], [slow_int_le_dec]),
+    Re-proved from Coq-HoTT Classes.orders.integers ([slow_int_le_dec]),
     Classes.orders.nat_int ([nat_int_nonneg_decompose],
     [nat_int_le_plus], [nat_int_lt_plus], [lt_iff_plus_1_le],
-    [lt_iff_S_le], [pos_ge_1], [le_iff_lt_plus_1], [le_iff_lt_S],
-    [orderpreserving_semiring_homomorphism],
-    [strictlyorderpreserving_semiring_homomorphism],
-    [nat_morphism_order_embedding]) and Classes.orders.naturals
+    [lt_iff_S_le], [pos_ge_1], [le_iff_lt_plus_1], [le_iff_lt_S]) and
+    Classes.orders.naturals
     ([negate_to_ring_nonpos], [between_to_ring]); from math-classes, by
     Eelis van der Weegen, Bas Spitters and Robbert Krebbers. The proofs
     are by the decomposition into [± of_nat n], not by a map from a
@@ -28,8 +23,6 @@
     1. Every element is [of_nat n] or [- of_nat n]
     2. The order through the naturals
     3. Trichotomy, totality, decidability
-    4. Induction
-    5. Ring homomorphisms out of a model
 
     Layer: Algebra.
     Dependencies: Integers, RingHom, IntInitial, CRingTactic; Numbers
@@ -193,69 +186,3 @@ Proof.
   - destruct e. exact (inr (strict_order_irreflexive x)).
   - exact (inr (fun q => strict_ordered_ring_lt_not_le _ _ q (strict_ordered_ring_lt_le _ _ p))).
 Defined. (* computes: the decision by trichotomy *)
-
-(** * 4. Induction *)
-
-Definition integers_induction {Z : Set} `{IsIntegers Z} (P : Z -> Type)
-  (p0 : P 0) (pup : forall x, 0 ≤ x -> P x -> P (x + 1))
-  (pdown : forall x, x ≤ 0 -> P x -> P (x - 1))
-  : forall x, P x.
-Proof.
-  assert (up : forall n, P (of_nat n)).
-  { induction n as [|n IH]; [exact p0 |].
-    refine (transport P _ (pup _ (of_nat_nonneg n) IH)). cbn. cring_paths. }
-  assert (down : forall n, P (- of_nat n)).
-  { induction n as [|n IH]; [exact (transport P group_inv_unit^ p0) |].
-    refine (transport P _ (pdown _ _ IH)); [cbn; cring_paths |].
-    exact (neg_of_nat_nonpos n). }
-  intro x. destruct (integers_nat_or_neg x) as [[n e] | [n e]]; rewrite e; [apply up | apply down].
-Defined. (* data: an induction principle *)
-
-Definition integers_biinduction {Z : Set} `{IsIntegers Z} (P : Z -> Type)
-  (p0 : P 0) (pS : forall x, P x <-> P (1 + x))
-  : forall x, P x.
-Proof.
-  apply integers_induction; [exact p0 | |].
-  - intros x _ p. refine (transport P _ (fst (pS x) p)). cring_paths.
-  - intros x _ p. apply (snd (pS (x - 1))).
-    refine (transport P _ p). cring_paths.
-Defined. (* data: an induction principle *)
-
-(** * 5. Ring homomorphisms out of a model *)
-
-Lemma ringhom_integers_le {Z : Set} `{IsIntegers Z} {A : Type} `{IsOrderedRing A}
-  (f : Z -> A) `{!IsRingHom f} (x y : Z) (p : x ≤ y) : f x ≤ f y.
-Proof.
-  destruct (fst (integers_le_plus x y) p) as [n e].
-  rewrite e, (ringhom_plus f), (ringhom_of_nat f n).
-  pose proof (ordered_ring_plus_le_l (f x) _ _ (of_nat_nonneg (A := A) n)) as q.
-  rewrite monoid_unit_r in q. exact q.
-Qed.
-
-Lemma ringhom_integers_lt {Z : Set} `{IsIntegers Z} {A : Type} `{IsStrictOrderedRing A}
-  (f : Z -> A) `{!IsRingHom f} (x y : Z) (p : x < y) : f x < f y.
-Proof.
-  destruct (fst (integers_lt_plus x y) p) as [n e].
-  rewrite e, (ringhom_plus f), (ringhom_of_nat f (S n)).
-  pose proof (strict_ordered_ring_plus_lt_l (f x) _ _ (of_nat_pos (A := A) n)) as q.
-  rewrite monoid_unit_r in q. exact q.
-Qed.
-
-Lemma ringhom_integers_le_reflect {Z : Set} `{IsIntegers Z} {A : Type}
-  `{IsStrictOrderedRing A} (f : Z -> A) `{!IsRingHom f} (x y : Z) (p : f x ≤ f y) : x ≤ y.
-Proof.
-  destruct (integers_trichotomy x y) as [[q | e] | q].
-  - exact (strict_ordered_ring_lt_le _ _ q).
-  - destruct e. exact (reflexivity x).
-  - elim (strict_ordered_ring_lt_not_le _ _ (ringhom_integers_lt f y x q) p).
-Qed.
-
-Lemma ringhom_integers_lt_reflect {Z : Set} `{IsIntegers Z} {A : Type}
-  `{IsStrictOrderedRing A} (f : Z -> A) `{!IsRingHom f} (x y : Z) (p : f x < f y) : x < y.
-Proof.
-  destruct (integers_trichotomy x y) as [[q | e] | q].
-  - exact q.
-  - destruct e. elim (strict_order_irreflexive _ p).
-  - elim (strict_ordered_ring_lt_not_le _ _ p
-      (ringhom_integers_le f y x (strict_ordered_ring_lt_le _ _ q))).
-Qed.

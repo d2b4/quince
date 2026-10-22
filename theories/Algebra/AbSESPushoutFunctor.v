@@ -21,8 +21,8 @@
 
     Layer: Algebra.
     Dependencies: GroupHom, QuotientGroup, Biproduct, BiprodFunctor,
-    AbPushout, AbGroupPath, AbSES, AbSESPath, AbSESWild, AbSESPathData,
-    AbSESPullback, AbSESPushout; Categories Category, WildCore,
+    AbPushout, AbPushoutMaps, AbGroupPath, AbSES, AbSESPath, AbSESWild,
+    AbSESPathData, AbSESPullback, AbSESPushout; Categories Category, WildCore,
     WildStrong, WildBasepointFunctor; Hierarchy Operations, Notations,
     Monoid, Group, AlgebraStructures; HoTT Basics, Types, Truncations,
     Colimits.Quotient, Pointed.Core.
@@ -34,7 +34,7 @@ From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Pointed
 From Quince.Hierarchy Require Import Operations Notations Monoid Group AlgebraStructures.
 From Quince.Categories Require Import Category WildCore WildBasepointFunctor WildStrong.
 From Quince.Algebra Require Import GroupHom QuotientGroup Biproduct BiprodFunctor AbPushout
-  AbGroupPath AbSES AbSESPath AbSESWild AbSESPathData AbSESPullback AbSESPushout.
+  AbPushoutMaps AbGroupPath AbSES AbSESPath AbSESWild AbSESPathData AbSESPullback AbSESPushout.
 
 Local Open Scope wild_scope.
 Local Open Scope pointed_scope.

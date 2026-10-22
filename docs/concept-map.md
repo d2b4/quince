@@ -36,9 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when the section 9 review recorded S9-4 and
-S9-5. Revise
-the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-22, when S9-4 was fixed (three algebra files
+split by subject). Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -86,7 +85,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Linear arithmetic (b): linear forms: a reified syntax of linear terms with rational coefficients, its denotation in an ordered field, normalisation to a coefficient list, and soundness of normalisation | present | Quince `Numbers/LinearForm`, `LinearTerm`; original, Rocq Stdlib `micromega/RingMicromega`, `EnvRing` for the shape only |
 | Linear arithmetic (c): Fourier-Motzkin elimination on systems of linear forms, computed in Gallina over `Q`, sound: a refutation it finds is a non-negative combination of the hypotheses that denotes `0 < 0` | present | Quince `Numbers/LinearConstraint`, `FourierMotzkin`; soundness only, no completeness; original, Rocq Stdlib `micromega/Fourier`, `RingMicromega` for the certificate idea only |
 | Linear arithmetic (d): the tactic: Ltac reification of the goal and hypotheses over any `IsOrderedField`, negation of the goal, a call to (c), products distributed over sums; tested by re-proving ten lemmas of `Reals/Order` and `Reals/Inequalities` with it | present | Quince `Numbers/LinarithSound`, `LinarithAtoms`, `LinarithPoly`, `LinarithPolyCheck`, `Monomial`, `Linarith`, `LinarithTests`, `Numbers/RationalsReduce`; original, Rocq Stdlib `Lra` for the user interface only; no plugin |
-| Number-system interfaces (a): the integers as the initial ring, with `Numbers/Int` as an instance and any two models equivalent; the integers' order and absolute value | present | Quince `Algebra/IntInitial`, `Integers`, `IntegersOrder`, `IntegersAbs`, `Numbers/IntAbs`; re-proved from Coq-HoTT `Classes.interfaces.integers`, `Classes.orders.integers`, `nat_int`, `naturals`, `Classes.theory.integers`, `int_abs`, `Algebra.Rings.Z` |
+| Number-system interfaces (a): the integers as the initial ring, with `Numbers/Int` as an instance and any two models equivalent; the integers' order and absolute value | present | Quince `Algebra/IntInitial`, `Integers`, `IntegersOrder`, `IntegersInduction`, `IntegersAbs`, `Numbers/IntAbs`; re-proved from Coq-HoTT `Classes.interfaces.integers`, `Classes.orders.integers`, `nat_int`, `naturals`, `Classes.theory.integers`, `int_abs`, `Algebra.Rings.Z` |
 | Number-system interfaces (b): the rationals as the initial field of characteristic zero, with `Numbers/Rationals` as an instance and any two models equivalent; rounding | present | Quince `Algebra/RationalsToField`, `RationalsInterface`, `RationalsInterfaceOrder`; re-proved from Coq-HoTT `Classes.interfaces.rationals`, `round`, `Classes.theory.rationals` (its `Q+` and absolute-value lemmas go with the premetric spaces of section 12) |
 | Binary naturals: positional naturals as a semiring with order, a model of the naturals' interface and so equivalent to `nat` | present | Quince `Numbers/BinNat`, `BinNatSemiRing`, `BinNatOrder`, `BinNatSub`, `Algebra/BinNatInitial` (initial among semirings, as `Numbers/Nat` states it for `nat`; equivalent to `nat` by ring homomorphisms; truncated subtraction); re-proved from Coq-HoTT `Classes.implementations.binary_naturals` |
 | Reals, constructive (e): locators, for every pair of rationals `q < r` a choice of `q < x` or `x < r`; locators for the rationals and for sums, negations, products and inverses | absent | Coq-HoTT `Analysis.Locator`; Coq-HoTT inventory node 28; needs (a) |
@@ -309,8 +308,8 @@ The theory of the structures whose predicates section 1 defines.
 | Constructive algebra: apartness rings, constructive fields and the arithmetic of apartness and inverses in them | present | Quince `Hierarchy/ApartRing`, `Field`, `ConstructiveField`; UniMath `Algebra.Apartness`, `ConstructiveStructures`; Coq-HoTT `Classes.theory.apartness`, `Classes.theory.fields` |
 | Constructive algebra: pseudo-orders, pseudo-ordered rings and the ordered field over an apartness, the refinement named in section 1; fields with decidable trichotomy and the rationals as instances | present | Quince `Hierarchy/PseudoOrder`, `PseudoOrderedRing`, `LatticeOfOrder`, `ConstructiveOrderedField`, `DecidablePseudoOrder`, `Numbers/RationalsConstructive`; Coq-HoTT `Classes.interfaces.orders`, `Classes.orders.{orders,rings,lattices,fields}`; HoTT Book section 11.2 |
 | Groups (b): commutators and the commutator subgroup, centralisers, perfect groups, abelianisation and its universal property | present | Quince `Algebra/Commutator`, `CommutatorSubgroup`, `ThreeSubgroups`, `Abelianization` (the derived quotient), `AbelianizationUnique`, `Centralizer`, `Perfect`; Coq-HoTT `Algebra.Groups.Commutator`, `Perfect`, `Algebra.AbGroups.Centralizer`, `Abelianization`, reproved; Coq-HoTT inventory node 4 |
-| Groups (c): pullbacks and coequalisers of groups, free products and amalgamated free products, short exact sequences of groups | present | Quince `Algebra/GroupPullback`, `GroupCoeq`, `AmalgamatedFreeProduct` (a presented group; the free product over the trivial group), `GroupExact`, the direct product in `Biproduct`; Coq-HoTT `Algebra.Groups.GrpPullback`, `GroupCoeq`, `FreeProduct`, `ShortExactSequence`, `Group` (`grp_prod`), reproved; Coq-HoTT inventory node 5 |
-| Abelian groups (b): pullbacks, pushouts and coequalisers of abelian groups; free abelian groups; projective abelian groups | present | Quince `Algebra/AbPullback`, `AbPushout`, `AbCoequalizer` (GroupCoeq's coequaliser, abelian), `FreeAbelianGroup`, `AbProjective`, the abelian quotient in `QuotientGroup`; Coq-HoTT `Algebra.AbGroups.AbPullback`, `AbPushout`, `Coequalizer`, `FreeAbelianGroup`, `AbProjective`, reproved; Coq-HoTT inventory node 6 |
+| Groups (c): pullbacks and coequalisers of groups, free products and amalgamated free products, short exact sequences of groups | present | Quince `Algebra/GroupPullback`, `GroupCoeq`, `AmalgamatedFreeProduct` (a presented group), `FreeProduct` (the amalgamation over the trivial group), `GroupExact`, the direct product in `Biproduct`; Coq-HoTT `Algebra.Groups.GrpPullback`, `GroupCoeq`, `FreeProduct`, `ShortExactSequence`, `Group` (`grp_prod`), reproved; Coq-HoTT inventory node 5 |
+| Abelian groups (b): pullbacks, pushouts and coequalisers of abelian groups; free abelian groups; projective abelian groups | present | Quince `Algebra/AbPullback`, `AbPushout`, `AbPushoutMaps`, `AbCoequalizer` (GroupCoeq's coequaliser, abelian), `FreeAbelianGroup`, `AbProjective`, the abelian quotient in `QuotientGroup`; Coq-HoTT `Algebra.AbGroups.AbPullback`, `AbPushout`, `Coequalizer`, `FreeAbelianGroup`, `AbProjective`, reproved; Coq-HoTT inventory node 6 |
 | Rings (b): idempotent elements; ring structure transported along an equivalence | present | Quince `Algebra/RingOpposite`, `Idempotent`, `RingTransport`; Coq-HoTT `Algebra.Rings.Idempotent`, `Classes.isomorphisms.rings`, `rng_op` of `Algebra.Rings.Ring` |
 | Universal algebra (c): operations and their currying, product algebras, isomorphic algebras equal under `Univalence`, the precategory of algebras, univalent | present | Quince `Algebra/UAOperation`, `UAProduct`, `UAIsomorphic`, `UACategory`; Coq-HoTT `Algebra.Universal.Operation`, `Classes.theory.ua_prod_algebra`, `ua_isomorphic`, `Classes.categories.ua_category`, reproved; Coq-HoTT inventory node 8 |
 | Higher groups: ∞-groups as pointed connected types, their actions, the automorphism ∞-group of a type, cosets of a subgroup | present | Quince `Algebra/OoGroup`, `OoGroupCoset`, `OoAction`; Coq-HoTT `Algebra.ooGroup`, `ooAction`, `Aut`, reproved; Coq-HoTT inventory node 9; the kernel's `Pointed`, `Truncations`, `BAut` |
@@ -718,25 +717,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 From the section 9 review of 2026-10-22:
 
-- **S9-4. Three algebra files over the line guideline split by
-  subject.** `Algebra/AmalgamatedFreeProduct` (300 lines) ends with the
-  free product (section 3, lines 203 to 300), the amalgamated product
-  over the trivial group, after the amalgamated product and its
-  universal property. `Algebra/IntegersOrder` (261 lines) ends with
-  induction over a model of the integers (section 4, lines 197 to 223)
-  and the ring homomorphisms out of a model (section 5, 224 to 261),
-  after the order. `Algebra/AbPushout` (259 lines) ends with the
-  pushouts of surjections and injections (section 3, 188 to 226) and
-  functoriality (section 4, 227 to 259), after the pushout and its
-  universal property. Fixing it puts each file under the guideline by
-  moving whole sections, names unchanged, so later ports land in the
-  file of their subject. Builds on it: `IntegersAbs` imports
-  `IntegersOrder`; `AbSESPushoutFunctor` and `AbSESPushoutLaws` import
-  `AbPushout`. Fix: one batch; the free product into a file of its
-  own, `IntegersOrder`'s sections 4 and 5 into one, `AbPushout`'s
-  sections 3 and 4 into one; imports updated where a moved declaration
-  is used, and the map rows of groups (c), number-system interfaces (a)
-  and abelian groups (b) naming the new files.
 - **S9-5. The structure identity principle is proved by hand for each
   algebraic structure, and there is no precategory of abelian groups
   or rings.** `Algebra/AbGroupPath` proves `equiv_path_abgroup` by an

@@ -93,9 +93,9 @@ products) are not restated for wild categories with set homs.
   `Algebra/Groups/QuotientGroup`, `Algebra/Groups/Finite`,
   `Algebra/Groups/FreeGroup`, `Algebra/Groups/Presentation`.
 - `Algebra/GroupPullback`, `GroupCoeq`, `AmalgamatedFreeProduct`,
-  `GroupExact`: `Algebra/Groups/GrpPullback`, `Algebra/Groups/GroupCoeq`,
+  `FreeProduct`, `GroupExact`: `Algebra/Groups/GrpPullback`, `Algebra/Groups/GroupCoeq`,
   `Algebra/Groups/FreeProduct`, `Algebra/Groups/ShortExactSequence`.
-- `Algebra/AbPullback`, `AbPushout`, `AbCoequalizer`,
+- `Algebra/AbPullback`, `AbPushout`, `AbPushoutMaps`, `AbCoequalizer`,
   `FreeAbelianGroup`, `AbProjective`: `Algebra/AbGroups/AbPullback`,
   `Algebra/AbGroups/AbPushout`, `Algebra/AbGroups/Coequalizer`,
   `Algebra/AbGroups/FreeAbelianGroup`, `Algebra/AbGroups/AbProjective`.
@@ -188,7 +188,8 @@ products) are not restated for wild categories with set homs.
 - `Categories/ZeroObject`, `DirectSum`, `Additive`:
   `Categories/Additive/Additive`, `Categories/Additive/Biproducts`,
   `Categories/Additive/SemiAdditive`, `Categories/Additive/ZeroObjects`.
-- `Algebra/IntInitial`, `Integers`, `IntegersOrder`, `IntegersAbs`
+- `Algebra/IntInitial`, `Integers`, `IntegersOrder`, `IntegersInduction`,
+  `IntegersAbs`
   (section 2's number-system interfaces (a), 2026-10-22):
   `Classes/interfaces/integers`, `Classes/orders/integers`,
   `Classes/orders/nat_int`, `Classes/orders/naturals`,

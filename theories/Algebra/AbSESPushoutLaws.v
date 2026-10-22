@@ -16,7 +16,7 @@
     without the four functor instances on [AbGroup^op]
     ([is0functor_abses'01] to [is1functor_abses01]), for want of a
     wild category of abelian groups, as in [AbSESPullbackFiber]. The
-    maps of middles are [AbPushout.functor_ab_pushout] and
+    maps of middles are [AbPushoutMaps.functor_ab_pushout] and
     [ab_pushout_rec]; the 2-cells are checked on representatives. The
     homomorphisms [A -> G] are [AbHom.ab_hom], pointed at zero.
 
@@ -28,7 +28,7 @@
 
     Layer: Algebra.
     Dependencies: GroupHom, QuotientGroup, Biproduct, AbHom, AbPushout,
-    AbGroupPath, AbSES, AbSESPath, AbSESMorphism, AbSESWild,
+    AbPushoutMaps, AbGroupPath, AbSES, AbSESPath, AbSESMorphism, AbSESWild,
     AbSESPathData, AbSESPullback, AbSESPushout, AbSESPushoutFunctor;
     Categories Category, WildCore, WildBasepointFunctor, WildGroupoid,
     WildNatTrans, WildNatEquiv; Hierarchy Operations, Notations, Monoid,
@@ -42,8 +42,8 @@ From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Pointed
 From Quince.Hierarchy Require Import Operations Notations Monoid Group AlgebraStructures.
 From Quince.Categories Require Import Category WildCore WildBasepointFunctor WildGroupoid
   WildNatTrans WildNatEquiv.
-From Quince.Algebra Require Import GroupHom QuotientGroup Biproduct AbHom AbPushout AbGroupPath
-  AbSES AbSESPath AbSESMorphism AbSESWild AbSESPathData AbSESPullback AbSESPushout
+From Quince.Algebra Require Import GroupHom QuotientGroup Biproduct AbHom AbPushout AbPushoutMaps
+  AbGroupPath AbSES AbSESPath AbSESMorphism AbSESWild AbSESPathData AbSESPullback AbSESPushout
   AbSESPushoutFunctor.
 
 Local Open Scope wild_scope.

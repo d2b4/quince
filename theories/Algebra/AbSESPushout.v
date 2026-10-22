@@ -24,7 +24,7 @@
 
     Layer: Algebra.
     Dependencies: GroupHom, KernelImage, QuotientGroup, GroupExact,
-    Biproduct, BiprodFunctor, AbPushout, AbSES, AbSESPath,
+    Biproduct, BiprodFunctor, AbPushout, AbPushoutMaps, AbSES, AbSESPath,
     AbSESMorphism, AbSESDirectSum, AbSESPullback; Hierarchy Operations,
     Notations, Monoid, Group, AlgebraStructures; HoTT Basics, Types,
     Truncations, Universes.HSet, Colimits.Quotient.
@@ -35,7 +35,8 @@
 From HoTT Require Import Basics Types Truncations.Core Universes.HSet Colimits.Quotient.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group AlgebraStructures.
 From Quince.Algebra Require Import GroupHom KernelImage QuotientGroup GroupExact Biproduct
-  BiprodFunctor AbPushout AbSES AbSESPath AbSESMorphism AbSESDirectSum AbSESPullback.
+  BiprodFunctor AbPushout AbPushoutMaps AbSES AbSESPath AbSESMorphism AbSESDirectSum
+  AbSESPullback.
 
 (** * 1. The pushed-out sequence *)
 

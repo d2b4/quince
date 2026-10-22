@@ -101,7 +101,8 @@
 | HoTT.Classes.theory.ua_third_isomorphism | `theories/Algebra/UAThirdIso.v` | 195 | reproved [71] |
 | HoTT.Algebra.Rings.Z | `theories/Algebra/IntInitial.v` | 87 | reproved [73] |
 | HoTT.Classes.interfaces.integers, Classes.theory.integers | `theories/Algebra/Integers.v` | 220 | reproved [74] |
-| HoTT.Classes.orders.integers, Classes.orders.nat_int, Classes.orders.naturals | `theories/Algebra/IntegersOrder.v` | 354 | reproved [75] |
+| HoTT.Classes.orders.integers, Classes.orders.nat_int, Classes.orders.naturals (the decomposition, the order, trichotomy and decidability) | `theories/Algebra/IntegersOrder.v` | 354 | reproved [75] |
+| HoTT.Classes.orders.integers, Classes.orders.nat_int (`induction`, `Biinduction`, the order-preserving homomorphisms) | `theories/Algebra/IntegersInduction.v` | 354 | reproved [75] |
 | HoTT.Classes.theory.int_abs (and `IntAbs` of Classes.interfaces.integers) | `theories/Algebra/IntegersAbs.v` | 151 | reproved [76] |
 | HoTT.Classes.interfaces.rationals (`RationalsToField`), Classes.interfaces.canonical_names (`FieldCharacteristic`) | `theories/Algebra/RationalsToField.v` | 28 | reproved [77] |
 | HoTT.Classes.interfaces.rationals | `theories/Algebra/RationalsInterface.v` | 28 | reproved [78] |
@@ -129,11 +130,13 @@
 | HoTT.Algebra.Groups.Perfect, Algebra.Groups.Subgroup (`IsSimpleGroup`) | `theories/Algebra/Perfect.v` | 83 | reproved [95] |
 | HoTT.Algebra.Groups.GrpPullback | `theories/Algebra/GroupPullback.v` | 262 | reproved [96] |
 | HoTT.Algebra.Groups.GroupCoeq | `theories/Algebra/GroupCoeq.v` | 115 | reproved [97] |
-| HoTT.Algebra.Groups.FreeProduct | `theories/Algebra/AmalgamatedFreeProduct.v` | 797 | reproved [98] |
+| HoTT.Algebra.Groups.FreeProduct (the amalgamated free product) | `theories/Algebra/AmalgamatedFreeProduct.v` | 797 | reproved [98] |
+| HoTT.Algebra.Groups.FreeProduct (`FreeProduct` and its recursor) | `theories/Algebra/FreeProduct.v` | 797 | reproved [98] |
 | HoTT.Algebra.Groups.ShortExactSequence | `theories/Algebra/GroupExact.v` | 79 | reproved [99] |
 | HoTT.Algebra.Groups.Group (`grp_prod`, `grp_prod_corec`: the direct product of groups, section 5) | `theories/Algebra/Biproduct.v` | 1311 | reproved (the biproduct's componentwise operations, which do not use commutativity, with a group instance) |
 | HoTT.Algebra.AbGroups.AbPullback | `theories/Algebra/AbPullback.v` | 57 | reproved [100] |
-| HoTT.Algebra.AbGroups.AbPushout | `theories/Algebra/AbPushout.v` | 193 | reproved [101] |
+| HoTT.Algebra.AbGroups.AbPushout (the pushout and its universal property) | `theories/Algebra/AbPushout.v` | 193 | reproved [101] |
+| HoTT.Algebra.AbGroups.AbPushout (`ab_pushout_embedding_inl`, `ab_pushout_surjection_inr`, `functor_ab_pushout`) | `theories/Algebra/AbPushoutMaps.v` | 193 | reproved [101] |
 | HoTT.Algebra.AbGroups.Coequalizer (`ab_coeq`, the cokernel of the difference) | `theories/Algebra/AbCoequalizer.v` | 125 | reproved [102] |
 | HoTT.Algebra.AbGroups.Coequalizer (`functor_ab_coeq_id`, `functor_ab_coeq_compose`, `grp_iso_ab_coeq`, for any groups) | `theories/Algebra/GroupCoeq.v` | 125 | reproved [102] |
 | HoTT.Algebra.AbGroups.FreeAbelianGroup | `theories/Algebra/FreeAbelianGroup.v` | 81 | reproved [103] |
