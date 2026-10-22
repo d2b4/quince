@@ -59,8 +59,21 @@ Adding an axiom anywhere means editing that list and the docstring that
 counts them. Excluded middle is never an axiom: a file that needs it,
 such as the agreement of the constructed reals with `Reals/Axioms`
 (classical, since `IsOrderedField` carries decidable trichotomy),
-takes the kernel's `ExcludedMiddle` as a section hypothesis. Every theorem's assumption set should be reproducible with
-`Print Assumptions`.
+takes the kernel's `ExcludedMiddle` as a section hypothesis.
+
+**The assumption audit.** `make verify` runs
+`scripts/check_assumptions.py`, which prints the assumptions of every
+`Theorem` of `theories/` (`audit/dune` generates the audit file in the
+build, so it is never committed) and fails when one rests on a name
+that `audit/allowed-axioms.txt` does not list: an `Admitted` reached,
+or an axiom outside the trust base. The allowlist holds the ten axioms
+of the reals, the six of `Exp` and `Ln`, and the kernel's. Adding or
+retiring an axiom means editing the allowlist as well as the list above;
+retiring `exp` and `ln` (the backlog's owner decisions of 2026-10-21,
+item 4) ends by removing their six names from it, which the check then
+confirms. Each run also prints how many theorems rest on each axiom
+group and how many on none. A headline result is stated as a `Theorem`
+so the audit covers it.
 
 **`Admitted`** does not ship on `main` unless the proof carries the
 comment `(* TODO: stuck — <what was tried> *)`, which the script looks

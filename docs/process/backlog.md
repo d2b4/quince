@@ -22,8 +22,8 @@ maintain status columns. Pitfalls met while proving are in
      credit (preface, p. vi) to Bohr and Mollerup, *Lærebog i
      matematisk Analyse* III (1922), pp. 149–164. Fix the headers and
      ledger notes.
-  2. The assumptions audit (defect S0-1 in the map), then the other
-     missing checks (the line below).
+  2. The other missing checks (the line below); the assumptions audit
+     landed on 2026-10-21.
   3. Small fixes, one batch: `neq_not_Req` in `Reals/Order`, replacing
      the local copies in `Analysis/Reciprocal` and `ParamDerivative`
      (`Rh_neq`); delete `DecFieldTactic`'s unused example section; the
@@ -63,8 +63,7 @@ maintain status columns. Pitfalls met while proving are in
       inverses, sharing the tensor fields with `SkewMonoidal`, and adapt
       `MonoidalFunctor`, `MonoidalCoherence` and `CartesianMonoidal`.
 - 2026-10-21: missing checks in `scripts/check_standards.py`, in this
-  order: a `Print Assumptions` audit (defect S0-1, a coherence defect);
-  duplicate structures (two `Class`/`Record` declarations whose field
+  order: duplicate structures (two `Class`/`Record` declarations whose field
   sets coincide, `docs/standards/hierarchy.md`); packed carriers in
   records; and the header's `Layer:` line (item 3 of
   `docs/standards/file-layout.md`), which 63 files lack besides

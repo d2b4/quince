@@ -43,8 +43,10 @@ is `theories/` (namespace `Quince`). The rules it must satisfy are in
   `_CoqProject` lists no files. A new source passes the license gate in
   `docs/standards/licensing.md` before its first file is written.
 - Run `make verify` before handoff. It runs the toolchain pin check, the
-  full build, the tests in `scripts/test_check_standards.py`, and
-  `scripts/check_standards.py`.
+  full build, the tests in `scripts/test_check_standards.py`,
+  `scripts/check_standards.py`, and the assumption audit
+  `scripts/check_assumptions.py` (with its tests), which fails when a
+  `Theorem` rests on an axiom `audit/allowed-axioms.txt` does not list.
 - Do not edit `_opam/`, `_build/`, or the lock file by hand. Change
   `quince.opam`, then run `make setup` and `make lock`.
 

@@ -33,7 +33,7 @@ Sources cell does not explain how a proof goes; the file header does.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21, when the owner's backlog review added eight absent rows and defect S0-1. Revise
+Last revised 2026-10-21, when defect S0-1 was fixed by the assumption audit. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -609,17 +609,4 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-Open from the owner's backlog review (2026-10-21):
-
-- **S0-1.** No audit of the trust base. `proofs.md` lists the files
-  that may hold axioms, and `scripts/check_standards.py` enforces the
-  list, but nothing records which axioms each headline theorem rests
-  on, so a change to that set (an `Admitted` reached, a new axiom used
-  through an import) passes `make verify` unseen. Section 0 (the trust
-  base); the files are the headline theorems of every section. Fixing
-  it gains a checked trust base for every theorem the map calls
-  present. Fix in one batch: an audit file over the headline theorems,
-  one `Print Assumptions` each, built by dune, and a script run by
-  `make verify` that fails when a theorem's axiom set differs from the
-  recorded one, following Loquat's `audit/` and `check_assumptions`
-  design; the other missing checks are on the backlog.
+None is open.

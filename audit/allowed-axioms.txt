@@ -1,0 +1,44 @@
+# The assumptions a Theorem of theories/ may rest on, one per line, as
+# `Print Assumptions` prints them. scripts/check_assumptions.py, run by
+# `make verify`, fails when an audited theorem rests on anything else:
+# an Admitted reached, or an axiom outside this list. Adding or retiring
+# an axiom means editing this list (standards: proofs.md, "Axioms").
+
+# Reals/Axioms and Reals/Completeness: the reals, ten axioms.
+Axioms.R
+Axioms.R0
+Axioms.R1
+Axioms.Rplus
+Axioms.Rmult
+Axioms.Ropp
+Axioms.Rinv
+Axioms.Rlt
+Axioms.R_archimedean_field
+Completeness.completeness
+
+# Analysis/Exp and Analysis/Ln, until they are retired (backlog, owner
+# decisions of 2026-10-21, item 4).
+Exp.exp
+Exp.exp_0
+Exp.exp_plus
+Exp.exp_ineq1_le
+Ln.ln
+Ln.exp_ln
+
+# The kernel (Coq-HoTT, docs/standards/kernel.md). Funext, Univalence,
+# ExcludedMiddle and PropResizing are the kernel's classes, declared as
+# axiom types; a theorem lists them when it takes an instance as a
+# hypothesis. The rest are the kernel's own axioms: function
+# extensionality and univalence, given an instance, and the path
+# constructors of its higher inductive types.
+Overture.Funext
+Overture.isequiv_apD10
+Universe.Univalence
+Universe.isequiv_equiv_path
+Universe.Univalence_implies_Funext
+ExcludedMiddle.ExcludedMiddle
+ExcludedMiddle.LEM
+Overture.PropResizing
+Overture.issmall_hprop
+Core.Trunc.istrunc_truncation
+GraphQuotient.GraphQuotient.gqglue

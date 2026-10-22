@@ -1,0 +1,33 @@
+; The assumption audit (scripts/check_assumptions.py). The first rule
+; generates Assumptions.v from the Theorems of theories/, so it is never
+; stale and never committed; the second loads it against the compiled
+; theories and writes what its Print Assumptions commands print. Dune
+; reruns each only when its inputs change. Loading with rocq repl writes
+; no .vo or .glob beside the file.
+
+; A plain dune build skips the audit: the output is built only when
+; scripts/check_assumptions.py asks for it.
+(rule
+ (alias default)
+ (action
+  (progn)))
+
+(rule
+ (target Assumptions.v)
+ (deps
+  %{workspace_root}/scripts/check_assumptions.py
+  (glob_files_rec %{workspace_root}/theories/*.v))
+ (action
+  (with-stdout-to
+   %{target}
+   (run python3 %{workspace_root}/scripts/check_assumptions.py --generate %{workspace_root}/theories))))
+
+(rule
+ (target Assumptions.out)
+ (deps
+  Assumptions.v
+  (glob_files_rec %{workspace_root}/theories/*.vo))
+ (action
+  (with-stdout-to
+   %{target}
+   (run rocq repl -q -batch -noinit -indices-matter -R %{workspace_root}/theories Quince -l Assumptions.v))))

@@ -9,9 +9,10 @@ Before a commit to `main`:
   has a backlog entry.
 - No new `Axiom` outside the allow-list; if the allow-list changed, the
   counts in `docs/standards/proofs.md` changed with it.
-- `Print Assumptions <main theorem>.` lists only axioms declared in the
-  allow-listed files, or `Funext`, `Univalence`, or `ExcludedMiddle`
-  taken as section hypotheses.
+- The main theorem is a `Theorem`, so `make verify`'s assumption audit
+  checks that it rests only on the axioms `audit/allowed-axioms.txt`
+  lists; a change to that list is a change to the trust base and the
+  commit says why.
 - No new file defines a structure `theories/` already has, every new
   structure is an `IsX` class over an explicit carrier
   (`docs/standards/hierarchy.md`), and no import names a declaration
