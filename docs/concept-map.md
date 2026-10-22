@@ -36,8 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when defect S1-6 was fixed, the day the
-section 1 review recorded it and S1-7. Revise
+Last revised 2026-10-22, when defect S1-7 was fixed, the last of
+those the section 1 review recorded that day. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -669,19 +669,4 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-From the section 1 review of 2026-10-22:
-
-- **S1-7.** The least-upper-bound predicates are defined twice.
-  `Reals/Completeness`' `is_upper_bound` and `is_lub` over `R` are
-  `Hierarchy/CompleteField`'s `is_upper_bound_pred` and `is_lub_pred`
-  at `A := R`, the two agreeing only by conversion (which
-  `Reals/Model` uses to give `completeness` as `complete_field_lub`);
-  the `IsHProp` instances exist only for the `R` copies. Fixing it
-  makes completeness one notion, so a lemma about least upper bounds in
-  a complete field applies to `R` without unfolding. Built on it:
-  `Reals/Model`, `Numbers/CutsModel`, and the fifteen uses of the `R`
-  names in `Analysis/`, `Measure/`, `Topology/`, `Probability/` and
-  `MDP/`. Fix, one batch: the `IsHProp` instances move to
-  `CompleteField` over any `Le` valued in propositions, and
-  `Reals/Completeness` defines `is_upper_bound` and `is_lub` as the
-  `Hierarchy` predicates at `R` (or its users cite those directly).
+None open.

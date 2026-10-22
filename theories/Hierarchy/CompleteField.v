@@ -17,7 +17,9 @@
     least-upper-bound property of the HoTT Book's section 11.2.
 
     Contents:
-    1. Upper bounds of predicates; complete fields [IsCompleteField]
+    1. Upper bounds of predicates, propositions under a propositional
+       order, unique under an antisymmetric one; complete fields
+       [IsCompleteField]
     2. The order "[<] or [=]" [lt_or_eq]; an Archimedean or complete
        field keeps its structure under it
     3. The record [RealsModel]
@@ -39,6 +41,24 @@ Definition is_upper_bound_pred {A : Type} `{Le A} (E : A -> HProp) (m : A) : Typ
 
 Definition is_lub_pred {A : Type} `{Le A} (E : A -> HProp) (m : A) : Type
   := is_upper_bound_pred E m * (forall b : A, is_upper_bound_pred E b -> m ≤ b).
+
+Global Instance ishprop_is_upper_bound_pred `{Funext} {A : Type} `{Le A}
+  `{forall x y : A, IsHProp (x ≤ y)} (E : A -> HProp) (m : A)
+  : IsHProp (is_upper_bound_pred E m).
+Proof. unfold is_upper_bound_pred. exact _. Qed.
+
+Global Instance ishprop_is_lub_pred `{Funext} {A : Type} `{Le A}
+  `{forall x y : A, IsHProp (x ≤ y)} (E : A -> HProp) (m : A)
+  : IsHProp (is_lub_pred E m).
+Proof. unfold is_lub_pred. exact _. Qed.
+
+(** Under an antisymmetric order a predicate has at most one least
+    upper bound. *)
+Lemma is_lub_pred_unique {A : Type} `{Le A} `{!AntiSymmetric (A:=A) (≤)}
+  (E : A -> HProp) (m m' : A) : is_lub_pred E m -> is_lub_pred E m' -> m = m'.
+Proof.
+  intros [Hm Hlm] [Hm' Hlm']. exact (antisymmetry _ _ _ (Hlm m' Hm') (Hlm' m Hm)).
+Qed.
 
 (** An Archimedean ordered field in which a predicate merely bounded
     above and merely inhabited has a least upper bound. *)

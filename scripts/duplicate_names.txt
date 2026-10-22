@@ -49,7 +49,6 @@ independent_sym symmetry of independence of events on a finite probability space
 index the index of a subgroup (Algebra/LeftCoset) and an index sequence (Analysis/GeometricIndices)
 indicator a nat-valued count (Combinatorics), an ennreal-valued simple function (Measure) and a random variable on a finite space (Probability/Expectation)
 integral_zero the integral of zero for the Lebesgue integral (Measure/Integrable) and for a finite space (Probability/FiniteLebesgue)
-is_upper_bound an upper bound of a family in an order (Hierarchy/CompleteLattice) and of a predicate on R (Reals/Completeness)
 ismeasure_sub a measure restricted to a sub-σ-algebra, as a definition (Measure/Measure) and as an instance (Measure/SubSigma)
 iter_succ the update rules of two different iterations (MDP/BanditMonotone, SoftmaxScores)
 kl_nonneg the StatsBook track, stated over its own primitives as StatProofBook states them, beside the measure-theoretic statements of Probability/, MDP/ and LinearAlgebra/
