@@ -40,7 +40,7 @@ LAYER_IMPORTS = {
     "Hierarchy": "", "Reals": "", "Combinatorics": "", "OrderTheory": "", "Categories": "Combinatorics",
     "Numbers": "Combinatorics",
     "Analysis": "Combinatorics Reals Algebra LinearAlgebra",
-    "Algebra": "Combinatorics Numbers",
+    "Algebra": "Combinatorics Numbers Categories",
     "NumberTheory": "Combinatorics Numbers Algebra",
     "LinearAlgebra": "Combinatorics Reals Algebra",
     "Topology": "Combinatorics Reals Analysis Algebra LinearAlgebra Categories",

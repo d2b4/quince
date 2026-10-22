@@ -45,7 +45,7 @@ except `StatsBook/`.
 | `Analysis/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Algebra/`, `LinearAlgebra/`, `Analysis/` |
 | `StatsBook/` | HoTT, `Hierarchy/`, `Reals/`, `Combinatorics/`, `Analysis/`, `StatsBook/` |
 | `Categories/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Categories/` |
-| `Algebra/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/` |
+| `Algebra/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Categories/`, `Algebra/` |
 | `NumberTheory/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/`, `NumberTheory/` |
 | `LinearAlgebra/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Algebra/`, `LinearAlgebra/` |
 | `Topology/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Categories/`, `Topology/` |
@@ -64,6 +64,12 @@ except `StatsBook/`.
 | `Synthetic/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/`, `Categories/`, `Synthetic/` |
 | `AnalyticCombinatorics/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/`, `NumberTheory/`, `Reals/`, `Analysis/`, `LinearAlgebra/`, `Topology/`, `Probability/`, `Complex/`, `AnalyticCombinatorics/` |
 | `Experiments/` | anything; nothing imports `Experiments/` |
+
+`Algebra/` may import `Categories/` (since 2026-10-22) so that the
+precategory of a signature's algebras, and later the wild categories
+that short exact sequences of abelian groups are built over, are
+stated onto section 7's `PreCategory`. `Categories/` imports no
+`Algebra/`, so this makes no cycle.
 
 `Statistics/` and `Optimization/` may import `Algebra/` (since
 2026-10-18) because the matrices and their transpose that

@@ -23,8 +23,8 @@ Every module is in exactly one of three places:
 - **New node**: an absent row of the map, listed below in the order the
   [selection rule](../process/selecting-sources.md) takes them.
 
-Counts: 176 covered, 17 in existing nodes, 167 in 23 new nodes (since
-2026-10-22, when nodes 1 to 7 landed).
+Counts: 180 covered, 17 in existing nodes, 163 in 22 new nodes (since
+2026-10-22, when nodes 1 to 8 landed).
 Modules are named by their path under Coq-HoTT's `theories/`.
 
 ## How WildCat relates to section 7
@@ -116,6 +116,10 @@ products) are not restated for wild categories with set homs.
 - `Algebra/RingOpposite`, `Idempotent`, `RingTransport` (section 9's
   rings (b), 2026-10-22): `Algebra/Rings/Idempotent`,
   `Classes/isomorphisms/rings`.
+- `Algebra/UAOperation`, `UAProduct`, `UAIsomorphic`, `UACategory`
+  (section 9's universal algebra (c), 2026-10-22):
+  `Algebra/Universal/Operation`, `Classes/theory/ua_prod_algebra`,
+  `Classes/theory/ua_isomorphic`, `Classes/categories/ua_category`.
 - `Combinatorics/BoundedSearch`: `Misc/BoundedSearch`.
 - Section 7's precategories, functors, natural transformations and
   functor precategories (`Categories/Category`, `Functor`,
@@ -250,9 +254,8 @@ named, with the same text.
 6. Landed 2026-10-22: section 9's abelian groups (b), now under
    "Covered".
 7. Landed 2026-10-22: section 9's rings (b), now under "Covered".
-8. Section 9, universal algebra (c): `Algebra/Universal/Operation`,
-   `Classes/theory/ua_prod_algebra`, `Classes/theory/ua_isomorphic`,
-   `Classes/categories/ua_category`.
+8. Landed 2026-10-22: section 9's universal algebra (c), now under
+   "Covered".
 9. Section 9, higher groups: `Algebra/ooGroup`, `Algebra/ooAction`,
    `Algebra/Aut`.
 10. Section 7, wild categories (a): `WildCat/Graph`, `WildCat/Core`,

@@ -142,6 +142,10 @@
 | HoTT.Algebra.Rings.Ring (`rng_op`, `rng_op_op`) | `theories/Algebra/RingOpposite.v` | 913 | reproved [105] |
 | HoTT.Algebra.Rings.Idempotent | `theories/Algebra/Idempotent.v` | 128 | reproved [106] |
 | HoTT.Classes.isomorphisms.rings | `theories/Algebra/RingTransport.v` | 137 | reproved [107] |
+| HoTT.Algebra.Universal.Operation | `theories/Algebra/UAOperation.v` | 219 | reproved [108] |
+| HoTT.Classes.theory.ua_prod_algebra | `theories/Algebra/UAProduct.v` | 188 | reproved [109] |
+| HoTT.Classes.theory.ua_isomorphic, Classes.theory.ua_homomorphism (`path_isomorphism`) | `theories/Algebra/UAIsomorphic.v` | 523 | reproved [110] |
+| HoTT.Classes.categories.ua_category | `theories/Algebra/UACategory.v` | 82 | reproved [111] |
 
 Notes:
 
@@ -252,6 +256,10 @@ Notes:
 105. (an instance `mult_op` of `Mult` on the same carrier, with the opposite semiring, ring and commutative ring as instances of the predicates, rather than a bundled ring; `mult_op_comm` new)
 106. (classes over the operation classes; orthogonality is the two equations alone, the elements' idempotence a hypothesis of each lemma rather than a parameter of the class; `npow_idempotent` for `npow e (S n)` in place of `1 <= n`; the two products of an idempotent with its complement as lemmas of their own)
 107. (paths of `Hierarchy/AlgebraStructures`' bundled `SemiRing`, `Ring` and `CommutativeRing` in place of a Σ-type of operations; proved by `equiv_induction` rather than by computing transports; `iso_leibnitz` as `semiring_transport`, `ring_transport` and `cring_transport`; `path_cring` new)
+108. (curried operations with any result type, the recursion peeling the last argument, which `Fin n.+1 = Fin n + Unit` gives, in place of `fshead`, `fstail` and `cons_dom`; `Build_UAlgebra_curried` new)
+109. (the operations of the product defined at once on a family of arguments rather than by recursion on the symbol's type; `uahom_proj_prod_mapin` new)
+110. (the transport of an operation along a family of equivalences computed once for its family of arguments; `UAIsomorphic` over `IsUAIso` of `UASubalgebra`; paths of isomorphisms by their maps alone, every carrier being a set)
+111. (onto Quince's `PreCategory`, composition in diagrammatic order; `IsUnivalent` through `isequiv_homotopic` and the equivalence of `UAIsomorphic`)
 
 On 2026-10-17 the thirty-one files that imported `canonical_names` only
 for its classes and notations (the `StatsBook/` directory, `Reals/Axioms`,
