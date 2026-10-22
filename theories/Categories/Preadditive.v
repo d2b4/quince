@@ -115,12 +115,6 @@ Definition opposite_preadditive (P : Preadditive) : Preadditive
 Example opposite_preadditive_add (P : Preadditive) (a b : P) (f g : hom a b)
   : @pa_add (opposite_preadditive P) b a f g = pa_add P a b f g := idpath.
 
-Definition isabgroup_unit : IsAbGroup (fun _ _ : Unit => tt) tt (fun _ => tt).
-Proof.
-  repeat constructor; try exact _; intros; repeat match goal with x : Unit |- _ => destruct x end;
-    reflexivity.
-Defined. (* data: its value is computed with *)
-
 Definition unit_preadditive : Preadditive.
 Proof.
   refine {| pa_cat := unit_precategory ; pa_add := fun _ _ _ _ => tt ;

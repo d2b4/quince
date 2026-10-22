@@ -8,13 +8,16 @@
     equivalence of the pairs of homomorphisms with the homomorphisms
     out of [A × B]. It is a product: two homomorphisms from a group pair
     to a homomorphism into [A × B]. The diagonal and codiagonal are
-    homomorphisms.
+    homomorphisms. The componentwise operations make the product of any
+    two groups a group, the direct product, with the projections, the
+    injections and the pairing of homomorphisms as homomorphisms.
 
     Re-proved from Coq-HoTT Algebra.AbGroups.Biproduct ([ab_biprod],
     [ab_biprod_inl], [ab_biprod_inr], [ab_biprod_pr1], [ab_biprod_pr2],
     [ab_biprod_rec], [ab_biprod_rec_beta_inl], [ab_biprod_rec_beta_inr],
     [ab_biprod_rec_eta], [isequiv_ab_biprod_rec], [ab_biprod_corec],
-    [ab_diagonal], [ab_codiagonal]) onto the Quince tower: a product of
+    [ab_diagonal], [ab_codiagonal]) and Algebra.Groups.Group
+    ([grp_prod], [grp_prod_corec]) onto the Quince tower: a product of
     carriers with explicit componentwise operations.
 
     Contents:
@@ -22,6 +25,7 @@
     2. Injections and projections
     3. Maps out of the biproduct
     4. Maps into the biproduct; diagonal and codiagonal
+    5. The direct product of groups
 
     Layer: Algebra.
     Dependencies: GroupHom, AbHom; Hierarchy Operations, Notations,
@@ -170,3 +174,34 @@ Section Diagonal.
     := isgrouphom_biprod_rec (eY := e) (invY := inv) idmap idmap.
 
 End Diagonal.
+
+(** * 5. The direct product of groups *)
+
+(** The operations of section 1 do not use commutativity, so they make
+    the product of any two groups a group; the injections, projections
+    and pairings of section 2 and 4 are homomorphisms between groups. *)
+Section DirectProduct.
+
+  Context {A B : Type} {opA : A -> A -> A} {eA : A} {invA : A -> A}
+    {opB : B -> B -> B} {eB : B} {invB : B -> B}
+    `{!IsGroup opA eA invA} `{!IsGroup opB eB invB}.
+
+  Global Instance isgroup_biprod
+    : IsGroup (biprod_op (opA := opA) (opB := opB)) (biprod_unit (eA := eA) (eB := eB))
+        (biprod_inv (invA := invA) (invB := invB)).
+  Proof.
+    snrefine (Build_IsGroup _ _ _ _ (Build_IsMonoid _ _ _ (Build_IsSemiGroup _ _ _ _) _ _) _ _).
+    - exact _.
+    - intros [a b] [c d] [f g]. exact (path_prod' (sg_assoc a c f) (sg_assoc b d g)).
+    - intros [a b]. exact (path_prod' (monoid_unit_l a) (monoid_unit_l b)).
+    - intros [a b]. exact (path_prod' (monoid_unit_r a) (monoid_unit_r b)).
+    - intros [a b]. exact (path_prod' (group_inv_l a) (group_inv_l b)).
+    - intros [a b]. exact (path_prod' (group_inv_r a) (group_inv_r b)).
+  Qed.
+
+  Definition grp_prod : Group
+    := Build_Group (A * B) biprod_op biprod_unit biprod_inv isgroup_biprod.
+
+  Example grp_prod_unit : group_unit grp_prod = (eA, eB) := idpath.
+
+End DirectProduct.

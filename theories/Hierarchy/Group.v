@@ -5,7 +5,9 @@
     Differences: the operation, unit and inverse are explicit arguments,
     as in Monoid.v; the lemmas are the ones Ring.v and Field.v use, with
     [group_eq_of_op_inv], which in an abelian group under [plus] reads
-    "[x - y = 0] gives [x = y]".
+    "[x - y = 0] gives [x = y]". The trivial group of section 3 is
+    original; it moved here from Categories/Preadditive on 2026-10-22,
+    so that Algebra/, which may not import Categories/, shares it.
 
     Contents:
     1. Cancellation [group_cancel_l], [group_cancel_r]; uniqueness and
@@ -15,6 +17,8 @@
        [abgroup_op_inv_cancel], the inverse of a product
        [abgroup_inv_op] and the interchange law [abgroup_interchange]
     2. Examples on [Bool] under exclusive or
+    3. The trivial group on [Unit], [isabgroup_unit], and its group
+       instance [isgroup_unit]
 
     Layer: Hierarchy.
     Dependencies: Operations, Notations, Monoid, HoTT Basics, Types.
@@ -130,3 +134,19 @@ End AbGroupLemmas.
 (** In the two-element group, [xorb b c = false] gives [b = c]. *)
 Example group_eq_of_op_inv_xorb (b c : Bool) (p : xorb b c = false) : b = c
   := group_eq_of_op_inv (IsGroup0 := abgroup_group (IsAbGroup := isabgroup_xorb)) b c p.
+
+(** * 3. The trivial group *)
+
+(** [Unit] under the constant operations is an abelian group, the
+    trivial group. *)
+Definition isabgroup_unit : IsAbGroup (fun _ _ : Unit => tt) tt (fun _ => tt).
+Proof.
+  repeat constructor; try exact _; intros; repeat match goal with x : Unit |- _ => destruct x end;
+    reflexivity.
+Defined. (* data: its value is computed with *)
+
+Global Instance isgroup_unit : IsGroup (fun _ _ : Unit => tt) tt (fun _ => tt)
+  := abgroup_group (IsAbGroup := isabgroup_unit).
+
+Example isabgroup_unit_comm (x y : Unit)
+  : abgroup_comm (IsAbGroup := isabgroup_unit) x y = idpath := idpath.

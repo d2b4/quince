@@ -63,4 +63,5 @@ maintain status columns. Pitfalls met while proving are in
   A full `dune build -j3` first, then `make verify`, passed. A `JOBS`
   variable in the Makefile would let a capped session lower it.
   It recurred on 2026-10-22 after `Hierarchy/Monoid` gained a lemma,
+  and again that day after `Hierarchy/Group` gained the trivial group,
   with the same remedy.
