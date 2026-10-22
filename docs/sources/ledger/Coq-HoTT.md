@@ -102,7 +102,7 @@
 Notes:
 
 1. (the thirteen classes the map names and, since 2026-10-17, `Sup` for indexed suprema, of the module's operation, law and comparison classes; `Bot`, `Neg`, `Inv` after Mathlib; no coercions between operation kinds)
-2. (`hierarchy_scope`, never opened globally; chained inequalities, operator sections, numerals above 4 and the order hints dropped)
+2. (`hierarchy_scope`, never opened globally; chained inequalities, operator sections and the order hints dropped; since 2026-10-21 every numeral through a `Number Notation` and the operations' argument scopes, Quince's own)
 3. (`IsEquivRel`, `IsPreOrder`, `IsPartialOrder`, `IsTotalOrder`, `IsStrictOrder` as propositions over `Le`/`Lt`; totality merely, where upstream's `TotalRelation` is a sum; set-ness of a partial order derived, not assumed; asymmetry of a strict order derived)
 4. (`IsApart` and `IsTightApart` as propositions over `Apart`; set-ness derived under Funext; the tight apartness of decidable paths original)
 5. (the operation, unit and inverse are explicit arguments, not the `SgOp`, `MonUnit`, `Inverse` classes; laws stated directly; cancellation and inverse lemmas from `Classes.theory.groups` in the form Ring.v needs)

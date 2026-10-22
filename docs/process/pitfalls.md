@@ -60,17 +60,14 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Notations
 
-- `hierarchy_scope` has numerals `0` to `4` only: `7 * u` reads `7` as
-  a truncation index; write `6` as `2 * 3`, `24` as `2 * 3 * 4`, `5` as
-  `4 + 1` (2026-10-20, 2026-10-21).
-- In a statement whose type is not fixed by its other side, `- 1` reads
-  as the truncation index `-1` (`Ci * Ci = - 1` failed with "-1 has
-  type trunc_index"); write `- (1 : C)` (2026-10-21).
-- Inside a term built with `@`, `1` reads as `idpath`, even as
-  `(1 : R)`, and `s - 1` fails ("- 1%path"); state the real equation
-  with `assert` and `rewrite` it, as `ImproperPower.Rpower_pred` does,
-  or name the constant `R1`, as `ComplexSeries.Cmod_1` does
-  (2026-10-21).
+- Every numeral reads in `hierarchy_scope` (known defect S1-5, fixed
+  2026-10-21): `n` is the term `1 + (1 + ... 1)` and `- n` is `neg n`,
+  so `6` is not `2 * 3` up to syntax; relate them with `ring_paths`.
+  Inside a `path_scope` notation such as `p @ q`, the operands of the
+  operations and the arguments and casts of type `R`, `Q` or `C` read
+  in `hierarchy_scope`, but a numeral that is a whole side of `=`, or
+  cast to a carrier that is a variable, still reads as `idpath`: write
+  `x = (1 : R)` or `(x = 1)%hierarchy` there (2026-10-21).
 - `o` is the composition notation, so `fun o => ...` does not parse,
   and a variable cannot be named `o` (2026-10-21).
 - `a - b` is notation for `a + - b`, and `/` for `x * / y`; a rewrite

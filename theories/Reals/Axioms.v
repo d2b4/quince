@@ -35,6 +35,10 @@ Local Open Scope hierarchy_scope.
 
 Monomorphic Axiom R : Type. (** One type, not one per universe instance. *)
 
+(** An argument or a cast of type [R] reads its numerals in
+    [hierarchy_scope], even inside a [path_scope] notation. *)
+Bind Scope hierarchy_scope with R.
+
 Axiom R0 : R.
 Axiom R1 : R.
 Axiom Rplus : R -> R -> R.

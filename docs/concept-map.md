@@ -36,8 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21, when the section 18 review recorded S18-1
-(after defect S6-15 was fixed the same day). Revise
+Last revised 2026-10-21, when defect S1-5 (numerals in
+`hierarchy_scope`) was fixed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -665,18 +665,6 @@ inequality lemmas of `Analysis/` are now one call of it.
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-Open from the owner's decisions of 2026-10-21 (the backlog review, moved
-here from the backlog so the selection order takes them; S6-16, the
-universe workarounds in `Probability/`, was fixed the same day in two
-batches):
-
-- **S1-5.** Numerals in `hierarchy_scope` are not read as numbers. The
-  traps this causes are under notations in `docs/process/pitfalls.md`,
-  and proofs work around them with explicit terms. Fix, one batch: a
-  `Number Notation` for every numeral in `hierarchy_scope`; try binding
-  the scope so that `1` inside `@` and `- 1` are read in it. Traps that
-  cannot be fixed stay in `pitfalls.md`.
 
 From the section 18 review of 2026-10-21:
 

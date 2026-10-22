@@ -342,8 +342,8 @@ instance, since today's classes take the total `Inv`. After gap 1 and
   `Int` and `Q` at `Set` for the field and the bound to meet on one
   `Cut`. The instance here may meet the same constraint; only the
   statements were checked, not proofs.
-- Numerals: an eighth of `r - q` is `(r - q) / Q_two / Q_two / Q_two`
-  (`hierarchy_scope` has numerals `0` to `4`).
+- Numerals: an eighth of `r - q` is `(r - q) / 8`, every numeral
+  reading in `hierarchy_scope` since 2026-10-21.
 - linarith ignores equalities: rewrite `e.1 + t.1` sums into
   inequalities first (`pitfalls.md`, linarith).
 

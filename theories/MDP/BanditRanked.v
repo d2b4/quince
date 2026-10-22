@@ -8,8 +8,7 @@
     [BanditAscent]'s pseudo-rate with [m = 1/K] gives
     [δ_T (K² + c T) ≤ K²] for any step [0 ≤ η ≤ 2], [c = η (1 - η/2)].
     At [η = 2/5], [c = 8/25] and [δ_T (T + 1) ≤ 5 K²]: Mei et al.'s
-    theorem 3, whose [t] is [T + 1], written with [5 = 4 + 1] as the
-    hierarchy's numerals stop at 4. Example: on a one-arm support the
+    theorem 3, whose [t] is [T + 1]. Example: on a one-arm support the
     single arm ranks first and [K = 1].
 
     Original, following Mei, Xiao, Szepesvári and Schuurmans, "On the
@@ -147,27 +146,27 @@ Corollary bandit_rate_mei `{Funext} `{ExcludedMiddle} {B : Type} (l : list B) (n
   (r : B -> R) (hr0 : forall b, InList b l -> 0 ≤ r b) (hr1 : forall b, InList b l -> r b ≤ 1)
   (astar : B) (ia : InList astar l) (hopt : forall b, InList b l -> r b ≤ r astar)
   (θ1 : B -> R) (hθ1 : forall b, InList b l -> θ1 b ≤ θ1 astar) (T : nat)
-  : bandit_gap l r astar (bandit_iter l r (2 / (4 + 1)) θ1 T) * INR (S T)
-    ≤ (4 + 1) * (INR (length l) * INR (length l)).
+  : bandit_gap l r astar (bandit_iter l r (2 / 5) θ1 T) * INR (S T)
+    ≤ 5 * (INR (length l) * INR (length l)).
 Proof.
-  assert (hη0 : 0 ≤ 2 / (4 + 1)) by linarith.
-  assert (hη2 : 2 / (4 + 1) ≤ 2) by linarith.
+  assert (hη0 : 0 ≤ 2 / 5) by linarith.
+  assert (hη2 : 2 / 5 ≤ 2) by linarith.
   pose proof (bandit_rate_ranked l ne r hr0 hr1 _ hη0 hη2 astar ia hopt θ1 hθ1 T) as h.
   pose proof (bandit_arms_ge_one l ne r hr0 hr1 _ hη0 hη2 astar ia hopt θ1 hθ1) as hK.
   pose proof (fst (bandit_gap_bounds l ne r hr0 hr1 astar ia hopt
-                     (bandit_iter l r (2 / (4 + 1)) θ1 T))) as hg.
+                     (bandit_iter l r (2 / 5) θ1 T))) as hg.
   change (INR T.+1) with (1 + INR T). unfold ascent_coef in h.
-  set (g := bandit_gap l r astar (bandit_iter l r (2 / (4 + 1)) θ1 T)) in *.
+  set (g := bandit_gap l r astar (bandit_iter l r (2 / 5) θ1 T)) in *.
   set (K := INR (length l)) in *. set (t := INR T) in *.
   assert (hKK : K ≤ K * K).
   { pose proof (Rmult_le_compat_l _ _ _ (INR_nonneg (length l)) hK) as q.
     change (INR (length l)) with K in q.
     assert (e : K * 1 = K) by ring_paths. rewrite e in q. exact q. }
-  assert (hc : 0 ≤ g * (K * K - 2 / (4 + 1) * (1 - 2 / (4 + 1) / 2))).
+  assert (hc : 0 ≤ g * (K * K - 2 / 5 * (1 - 2 / 5 / 2))).
   { refine (Rmult_le_pos _ _ hg _). clearbody K. linarith. }
-  assert (e : g * (K * K + 2 / (4 + 1) * (1 - 2 / (4 + 1) / 2) * t)
-              = 2 / (4 + 1) * (1 - 2 / (4 + 1) / 2) * (g * (1 + t))
-                + g * (K * K - 2 / (4 + 1) * (1 - 2 / (4 + 1) / 2))) by ring_paths.
+  assert (e : g * (K * K + 2 / 5 * (1 - 2 / 5 / 2) * t)
+              = 2 / 5 * (1 - 2 / 5 / 2) * (g * (1 + t))
+                + g * (K * K - 2 / 5 * (1 - 2 / 5 / 2))) by ring_paths.
   rewrite e in h. clearbody g K t. linarith.
 Qed.
 

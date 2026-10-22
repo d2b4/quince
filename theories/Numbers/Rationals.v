@@ -129,6 +129,7 @@ Qed.
 (** * 4. The rationals *)
 
 Definition Q : Type0 := Quotient frac_eq.
+Bind Scope hierarchy_scope with Q.
 
 Global Instance ishset_Q : IsHSet Q := ishset_quotient frac_eq.
 

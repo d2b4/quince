@@ -239,7 +239,7 @@ scratch file, by `Fail Check`. No `Beta` file exists in `Analysis/`.
   Rewrite `y + 1 - 1 = y` first, as `euler_integrand_succ` does.
   `1 - / 2 = / 2` and `x / (x + y)` need `field_paths`, with the side
   condition from `Rlt_Req_neq'` (`pitfalls.md`, ring_paths and
-  field_paths). Only numerals `0` to `4` exist, which is enough here.
+  field_paths).
 - In the convexity sum, `clearbody` the abbreviations before
   `linarith`, as `gamma_log_convex` does (`pitfalls.md`, linarith,
   atoms).

@@ -103,11 +103,10 @@ Section Signed.
     { intros k l l' x. unfold hn. destruct (dec (k = m)) as [q | q];
         [exact (Rmax_r _ _) | exact (hpos k (lnl k l q) l' x)]. }
     destruct (IH hp hhp hintp hposp) as [ip epr]. destruct (IH hn hhn hintn hposn) as [inn enr].
-    (* [- 1] is written [- (1 : R)]: a bare [-1] is read as a truncation index. *)
     assert (pw : forall x, prod_range (fun k => h k (g k x)) N
                            = 1 * prod_range (fun k => hp k (g k x)) N
-                             + (- (1 : R)) * prod_range (fun k => hn k (g k x)) N).
-    { intros x. refine (prod_range_linear _ _ _ 1 (- (1 : R)) m _ (fun k ne => ap10 (op k ne) _)
+                             + (- 1) * prod_range (fun k => hn k (g k x)) N).
+    { intros x. refine (prod_range_linear _ _ _ 1 (- 1) m _ (fun k ne => ap10 (op k ne) _)
                           (fun k ne => ap10 (on k ne) _) N lm).
       rewrite ep, en.
       transitivity (Rmax (h m (g m x)) 0 - Rmax (- h m (g m x)) 0);
@@ -115,11 +114,11 @@ Section Signed.
     rewrite (path_forall _ _ pw).
     split; [exact _ |].
     rewrite (expectation_plus P (fun x => 1 * prod_range (fun k => hp k (g k x)) N)
-               (fun x => (- (1 : R)) * prod_range (fun k => hn k (g k x)) N)),
+               (fun x => (- 1) * prod_range (fun k => hn k (g k x)) N)),
       (expectation_scal P 1 (fun x => prod_range (fun k => hp k (g k x)) N)),
-      (expectation_scal P (- (1 : R)) (fun x => prod_range (fun k => hn k (g k x)) N)), epr, enr.
+      (expectation_scal P (- 1) (fun x => prod_range (fun k => hn k (g k x)) N)), epr, enr.
     symmetry.
-    refine (prod_range_linear _ _ _ 1 (- (1 : R)) m _
+    refine (prod_range_linear _ _ _ 1 (- 1) m _
               (fun k ne => ap (fun q => expectation P (fun x => q (g k x))) (op k ne))
               (fun k ne => ap (fun q => expectation P (fun x => q (g k x))) (on k ne)) N lm).
     rewrite ep, en, (expectation_parts P (fun x => h m (g m x))). ring_paths.

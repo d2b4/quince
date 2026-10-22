@@ -35,6 +35,7 @@ Local Open Scope hierarchy_scope.
 (** * 1. The type and its paths *)
 
 Record C := Build_C { Re : R ; Im : R }.
+Bind Scope hierarchy_scope with C.
 
 Definition path_C (z w : C) (p : Re z = Re w) (q : Im z = Im w) : z = w.
 Proof. destruct z as [a b], w as [c d]. cbn in p, q. destruct p, q. reflexivity. Defined. (* computes: path_C_refl *)

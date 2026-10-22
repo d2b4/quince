@@ -76,10 +76,11 @@ so the audit covers it.
 comment `(* TODO: stuck — <what was tried> *)`, which the script looks
 for. The marker makes the gap searchable and the handoff honest.
 
-**Numerals and the letter `o`.** Under the HoTT notations a bare
-numeral can elaborate as a `trunc_index` (and `1` as `idpath`), so a
-`nat` in an `Example`, a pattern or an argument is written `3%nat`, or
-`O` and `S O` in patterns. `o` is the composition notation, so a bound
+**Numerals and the letter `o`.** Under `hierarchy_scope` a bare
+numeral reads as a number of whatever carrier the context gives, and
+under the HoTT notations alone as a `trunc_index` (or `1` as `idpath`
+inside `p @ q`), so a `nat` in an `Example`, a pattern or an argument
+is written `3%nat`, or `O` and `S O` in patterns. `o` is the composition notation, so a bound
 variable cannot be named `o`. An `Example` comparing terms whose
 constructors take function arguments compares those functions by
 conversion, which fails under a binder; read such terms back into a
