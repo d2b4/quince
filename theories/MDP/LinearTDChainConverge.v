@@ -82,7 +82,7 @@ Section ChainConverge.
 
   Context (hsmall : forall k, 4 * KH * alpha k ≤ 1)
     (hγ : 0 ≤ γ) (hγ1 : γ < 1) (c : R) (hc : forall u, c * vdot u u ≤ wnorm2 d (feat φ u))
-    (hfix : is_td_fixed d t r γ φ θs) (hβ : forall k, β k ≤ alpha k * ((1 - γ) * c))
+    (hfix : is_td_fixed d t r γ φ θs)
     (hc0 : 0 < c) (S2 : R) (hS2 : forall T, sum_range (fun k => alpha k * alpha k) T ≤ S2)
     (hdiv : cv_infty (sum_range alpha)).
 
@@ -100,7 +100,7 @@ Section ChainConverge.
 
   (** Linear TD along the chain converges almost surely to the TD fixed
       point: [|θₖ - θs|² → 0]. *)
-  Theorem td_chain_converges : ae mu (fun z => Un_cv (fun k => V k z) 0).
+  Theorem td_chain_converges (hβ : forall k, β k ≤ alpha k * ((1 - γ) * c)) : ae mu (fun z => Un_cv (fun k => V k z) 0).
   Proof.
     assert (hκ : 0 < (1 - γ) * c) by (apply Rmult_lt_0_compat; linarith).
     set (κ := (1 - γ) * c) in *.

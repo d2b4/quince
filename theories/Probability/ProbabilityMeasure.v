@@ -2,9 +2,10 @@
     type with a σ-algebra is a finite measure of total mass [1]; the
     record [ProbabilitySpace] bundles a carrier, its σ-algebra and a
     probability measure on it. Under Univalence and [ExcludedMiddle]
-    the probability of an event lies in [[0, 1]], the complement of an
-    event has probability [1 - P U], and the probability of a union is
-    at most the sum. A finite measure of positive total mass, divided
+    the probability of an event lies in [[0, 1]] (its lower bound,
+    [probability_nonneg], needs neither), the complement of an event
+    has probability [1 - P U], and the probability of a union is at
+    most the sum. A finite measure of positive total mass, divided
     by that mass, is a probability measure; under Funext and
     [ExcludedMiddle] every point carries a Dirac probability measure.
 
@@ -55,6 +56,9 @@ Section Laws.
 
   Context {X : Type} `{IsSigmaAlgebra X} (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
     `{Univalence} `{ExcludedMiddle}.
+
+  Lemma probability_nonneg (U : X -> HProp) (mU : is_measurable U) : 0 ≤ P U.
+  Proof. exact (measure_nonneg U mU). Qed.
 
   Lemma prob_le_one (U : X -> HProp) (mU : is_measurable U) : P U ≤ 1.
   Proof. exact (Rle_rewrite_r probability_top (measure_le_top P U mU)). Qed.

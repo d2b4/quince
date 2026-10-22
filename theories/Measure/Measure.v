@@ -122,7 +122,9 @@ End Additivity.
 
 (** * 4. Examples: zero, finite measures; restriction to a smaller σ-algebra *)
 
-Global Instance ismeasure_zero {X : Type} `{Measurable X}
+(** A definition, not an instance, as [FiniteMeasure]'s
+    [isfinitemeasure_zero]. *)
+Definition ismeasure_zero {X : Type} `{Measurable X}
   : IsMeasure (fun _ : X -> HProp => 0 : ennreal).
 Proof.
   snapply Build_IsMeasure; [reflexivity |].

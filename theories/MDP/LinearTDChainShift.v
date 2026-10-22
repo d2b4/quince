@@ -163,36 +163,40 @@ Section ChainShift.
   (** * 2. One step, on the sets of the past *)
 
   Context (hγ : 0 ≤ γ) (hγ1 : γ < 1) (c : R) (hc : forall u, c * vdot u u ≤ wnorm2 d (feat φ u))
-    (hfix : is_td_fixed d t r γ φ θs) (hβ : forall k, β k ≤ alpha k * ((1 - γ) * c)).
+    (hfix : is_td_fixed d t r γ φ θs).
 
   (** On every set of [F k],
       [∫ Uₖ₊₁ ≤ ∫ (Uₖ - αₖ (1 - γ) c Vₖ + βₖ)]. *)
-  Theorem td_chain_U_sets (k : nat) (A : Ω -> HProp) (a : F k A)
+  Theorem td_chain_U_sets (hβ : forall k, β k ≤ alpha k * ((1 - γ) * c)) (k : nat) (A : Ω -> HProp)
+    (a : F k A)
     : sint mu A (U (S k)) ≤ sint mu A (fun z => U k z - alpha k * ((1 - γ) * c) * V k z + β k).
   Proof.
-    pose proof (filtration_sub k A a) as mA.
+    set (b := β k) in *. pose proof (hβ k : b ≤ _) as hb. pose proof (filtration_sub k A a) as mA.
     pose proof (td_chain_sets t hd hm hδ hδ1 d hst r γ φ θs P F s hs hmk alpha θ0 ha0 hmon ha1 hγ
-                  (Rlt_le_incl _ _ hγ1) c hc hfix k A a) as h.
+                  (Rlt_le_incl _ _ hγ1) c hc hfix k A a
+                : sint mu A (W (S k))
+                  ≤ sint mu A (fun z => W k z - 2 * alpha k * ((1 - γ) * c) * V k z + b * (1 + V k z)))
+      as h.
     pose proof (td_chain_H_integrable t hd hm hδ hδ1 d hst r γ φ θs P F s hs alpha θ0 ha0).
-    set (f := fun z => W k z - 2 * alpha k * ((1 - γ) * c) * V k z + β k * (1 + V k z)) in *.
+    set (f := fun z => W k z - 2 * alpha k * ((1 - γ) * c) * V k z + b * (1 + V k z)) in *.
     set (e := 2 * KH * alpha (S k)).
     assert (iW : IsIntegrable mu (W (S k))) by (unfold td_chain_W; exact _).
-    assert (if_ : IsIntegrable mu f) by (unfold f, td_chain_W; exact _).
+    assert (if_ : IsIntegrable mu f) by (unfold f, b, td_chain_W; exact _).
     assert (e1 : sint mu A (U (S k)) = sint mu A (W (S k)) + sint mu A (fun _ => e))
       by exact (sint_plus P A mA (W (S k)) (fun _ => e)).
     assert (e2 : sint mu A (fun z => f z + e) = sint mu A f + sint mu A (fun _ => e))
       by exact (sint_plus P A mA f (fun _ => e)).
     assert (m3 : sint mu A (fun z => f z + e)
-                 ≤ sint mu A (fun z => U k z - alpha k * ((1 - γ) * c) * V k z + β k)).
+                 ≤ sint mu A (fun z => U k z - alpha k * ((1 - γ) * c) * V k z + b)).
     { pose proof (integrable_mult_rind mu (fun z => f z + e) A mA).
-      pose proof (integrable_mult_rind mu (fun z => U k z - alpha k * ((1 - γ) * c) * V k z + β k) A mA).
+      pose proof (integrable_mult_rind mu (fun z => U k z - alpha k * ((1 - γ) * c) * V k z + b) A mA).
       refine (integral_mono mu _ _ (fun z => Rmult_le_compat_r _ _ _ (rind_nonneg A z) _)).
       pose proof (vdot_self_nonneg (fun i => θ k z i - θs i)) as v0.
-      pose proof (Rmult_le_compat_r _ _ _ v0 (hβ k)) as q1.
+      pose proof (Rmult_le_compat_r _ _ _ v0 hb) as q1.
       pose proof (td_KH_nonneg t hd hm hδ hδ1 d hst r γ φ θs) as kh0.
       pose proof (Rmult_le_compat_l _ _ _ kh0 (hmon k)) as q2.
       unfold f, e, td_chain_U.
-      set (v := V k z) in *. set (w := W k z). set (b := β k) in *. set (κ := (1 - γ) * c) in *.
+      set (v := V k z) in *. set (w := W k z). set (κ := (1 - γ) * c) in *.
       set (a0 := alpha k) in *. set (a1 := alpha (S k)) in *. set (kh := KH) in *.
       assert (r1 : 2 * a0 * κ * v = 2 * (a0 * κ * v)) by ring_paths.
       assert (r2 : b * (1 + v) = b + b * v) by ring_paths.

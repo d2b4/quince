@@ -48,6 +48,23 @@ the tactics are registered only for one concrete type (`R`, `Q`,
 axiom `R`, is declared `Monomorphic`: a polymorphic axiom is a
 different type at each universe.
 
+**A hypothesis that names a large polymorphic definition belongs to
+the theorem, not the section.** Every Quince declaration is universe
+polymorphic (Coq-HoTT's global setting), and a definition built on many
+others can carry hundreds of universe variables (`MDP/LinearTDChainSets`'
+`td_chain_beta` carries 894). A section `Context` hypothesis that names
+such a definition fixes its universes to the section's, while a theorem
+statement that names it elaborates its own; relating the two, by
+`set`, `change`, `exact` or an application, unfolds the definition. In
+`MDP/LinearTDChainShift` one `set` took 149 seconds and in
+`LinearTDChainConverge` one `pose proof` took 120; with the hypothesis
+`hβ` made the theorem's first argument, each file builds in a few
+seconds (2026-10-21, defect S6-15). Inside a proof, name such a term
+once (`set (b := β k) in *` at the start) and give later facts its
+name by ascription (`pose proof (lemma ... : ... b ...)`). To find a
+slow sentence, compile a copy outside the tree with `rocq compile
+-time` and sort the times.
+
 **Why:** two foundations in one tree (the experiment that preceded
 Quince kept one tree on Stdlib and one on HoTT) doubled the build rules,
 the import rules, and the tooling configuration, and the two halves could

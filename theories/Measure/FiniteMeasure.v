@@ -75,11 +75,18 @@ End Additivity.
 
 (** * 3. Examples: zero, sums, scaling, restriction *)
 
+(** These are definitions, not instances. As instances they matched a
+    goal [IsFiniteMeasure ?mu] whose measure was still unknown, as in
+    [measure_nonneg _ mU]: [isfinitemeasure_zero], with no premises,
+    came before [probability_finite] and answered for a probability
+    measure with the zero measure, and [isfinitemeasure_plus] recursed
+    without end (MDP/LinearTDNoise, 2026-10-21). *)
+
 Section Examples.
 
   Context {X : Type} `{Measurable X}.
 
-  Global Instance isfinitemeasure_zero : IsFiniteMeasure (fun _ : X -> HProp => 0).
+  Definition isfinitemeasure_zero : IsFiniteMeasure (fun _ : X -> HProp => 0).
   Proof.
     snapply Build_IsFiniteMeasure.
     - intros. exact (Rle_refl 0).
@@ -88,7 +95,7 @@ Section Examples.
       intro n. refine (_ @ (sum_cte 0 n)^). ring_paths.
   Qed.
 
-  Global Instance isfinitemeasure_plus (mu nu : (X -> HProp) -> R) `{!IsFiniteMeasure mu}
+  Definition isfinitemeasure_plus (mu nu : (X -> HProp) -> R) `{!IsFiniteMeasure mu}
     `{!IsFiniteMeasure nu}
     : IsFiniteMeasure (fun U => mu U + nu U).
   Proof.
@@ -99,7 +106,7 @@ Section Examples.
       exact (CV_plus _ _ _ _ (measure_sigma_additive U mU dU) (measure_sigma_additive U mU dU)).
   Qed.
 
-  Global Instance isfinitemeasure_scal (c : R) (pc : 0 ≤ c) (mu : (X -> HProp) -> R)
+  Definition isfinitemeasure_scal (c : R) (pc : 0 ≤ c) (mu : (X -> HProp) -> R)
     `{!IsFiniteMeasure mu}
     : IsFiniteMeasure (fun U => c * mu U).
   Proof.
@@ -111,7 +118,7 @@ Section Examples.
   Qed.
 
   (** Restriction to a measurable subset [W]: [U ↦ mu (U ⊓ W)]. *)
-  Global Instance isfinitemeasure_restrict `{Univalence} `{ExcludedMiddle} `{!IsSigmaAlgebra X}
+  Definition isfinitemeasure_restrict `{Univalence} `{ExcludedMiddle} `{!IsSigmaAlgebra X}
     (W : X -> HProp) (mW : is_measurable W) (mu : (X -> HProp) -> R) `{!IsFiniteMeasure mu}
     : IsFiniteMeasure (fun U => mu (U ⊓ W)).
   Proof.

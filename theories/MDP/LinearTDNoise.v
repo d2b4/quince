@@ -20,7 +20,7 @@
     Dependencies: LinearTDIterates, LinearTDSample, FiniteSelect,
     LinearTDMean; Probability Martingale, Filtration, LebesgueExpectation,
     ProbabilityMeasure; Measure CondExpRealFactor, IndicatorReal,
-    Integrable, MeasurableReal, FiniteMeasure, Measure, Borel,
+    Integrable, MeasurableReal, Measure, Borel,
     MeasurableMap, SigmaAlgebra; Reals Axioms, Ring, Order,
     Inequalities, Abs, AbsTriangle; Numbers Linarith; Hierarchy
     Operations, Notations, Orders, OrderedRing, HPropLattice, Subsets; HoTT
@@ -34,7 +34,6 @@ From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal Integrable
   IndicatorReal CondExpRealFactor.
-From Quince.Measure Require FiniteMeasure.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Filtration Martingale.
 From Quince.MDP Require Import LinearTDMean FiniteSelect LinearTDSample LinearTDIterates.
 
@@ -73,7 +72,7 @@ Section Noise.
   Lemma rind_sub_prob_abs (k : nat) (xy : X * X) (z : Ω)
     : Rabs (rind (td_event k xy) z - P (td_event k xy)) ≤ 1.
   Proof.
-    pose proof (FiniteMeasure.measure_nonneg _ (td_event_measurable k xy)) as p0.
+    pose proof (probability_nonneg P _ (td_event_measurable k xy)) as p0.
     pose proof (prob_le_one P _ (td_event_measurable k xy)) as p1.
     apply Rabs_le; destruct (LEM (td_event k xy z) _) as [i | ni].
     - rewrite (rind_in _ z i). linarith.

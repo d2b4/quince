@@ -36,8 +36,9 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21, when defect S7-7 was fixed: `Monoidal` is
-`SkewMonoidal`'s data with inverses, triangle and pentagon. Revise
+Last revised 2026-10-21, when defect S6-15 was fixed: hypotheses
+naming large polymorphic definitions moved from section contexts into
+theorems, and `FiniteMeasure`'s example measures are no longer instances. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -669,17 +670,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 Open from the owner's decisions of 2026-10-21 (the backlog review, moved
 here from the backlog so the selection order takes them):
 
-- **S6-15.** Instance search is slow, and landed code works around it.
-  `MDP/LinearTDNoise` keeps `FiniteMeasure.measure_nonneg` because
-  `Probability/ProbabilityMeasure` does not give `0 ≤ P U`. A
-  `measurable_dist` `Global Instance` ran out of memory, yet compiles
-  at once as a `Lemma`. `MDP/LinearTDChainShift` takes about two
-  minutes to build. Fix, one batch: profile the
-  `MDP/LinearTDNoise`/`Measure/FiniteMeasure` slowdown (`Typeclasses
-  Debug`, timing); add `0 ≤ P U` to `ProbabilityMeasure` and remove the
-  workaround; make `measurable_dist` an instance; check whether
-  `LinearTDChainShift` has the same cause; add a standards line from
-  what is found.
 - **S6-16.** Universe constraints in `Probability/` force two
   workarounds. `OptionalStopping` proves a complement identity inline
   that belongs in `StoppedProcess`. `IndependentBlock` and `Hoeffding`

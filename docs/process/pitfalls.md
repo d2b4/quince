@@ -119,16 +119,14 @@ entry when the tool is fixed so that the trap is gone.
   `R_cring` but declares no instance); without them a statement over
   `Algebra/` ring structures at `R` fails with unresolved `Plus R`
   (2026-10-21; the backlog's instances item removes this).
-- A `Global Instance measurable_dist (f h : X -> R) ... : IsMeasurableMap
-  (fun x => Rdist (f x) (h x))` in a section over `{IsSigmaAlgebra X}`
-  ran out of memory before its first tactic; the same statement as a
-  `Lemma` with explicit arguments compiles at once (2026-10-21,
-  `Probability/ConvergenceInProbability`).
-- Importing `Measure/FiniteMeasure` into `MDP/LinearTDNoise` made
-  sections that compiled in three seconds run past two minutes,
-  presumably in search for `IsMeasurableMap` or `IsIntegrable` through
-  `exact _`; the file requires it without importing (2026-10-20; the
-  backlog's investigation item).
+- A class field used with its structure left to search, as
+  `measure_nonneg _ mU` with nothing fixing the measure, takes the first
+  instance search finds: a section's own hypothesis, else whatever
+  matches an unknown argument. An instance with no premises, or one
+  whose premises are of its own class, matches every such goal; declare
+  constructions like `FiniteMeasure`'s sum and zero measures as
+  definitions, or give the field its structure (`(mu := P)`,
+  `probability_nonneg P`) (2026-10-21, defect S6-15).
 - `generated_rec` needs `(op := plus) (e := zero) (inv := neg)` given,
   or the subgroup instance is left as a goal (2026-10-20).
 

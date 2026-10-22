@@ -69,9 +69,7 @@ Section Close.
   Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
 
-  (** Stated as a lemma with explicit arguments: as a [Global Instance]
-      with maximal-implicit hypotheses, entering its proof did not end. *)
-  Lemma measurable_real_dist (f h : X -> R) (mf : IsMeasurableMap f) (mh : IsMeasurableMap h)
+  Global Instance measurable_real_dist (f h : X -> R) `{!IsMeasurableMap f} `{!IsMeasurableMap h}
     : IsMeasurableMap (fun x => Rdist (f x) (h x)).
   Proof.
     exact (measurable_real_abs (fun x => f x - h x)
@@ -81,7 +79,7 @@ Section Close.
 
   Lemma measurable_far (f h : X -> R) (mf : IsMeasurableMap f) (mh : IsMeasurableMap h) (eta : R)
     : is_measurable (level_gt (fun x => Rdist (f x) (h x)) eta).
-  Proof. exact (measurable_real_gt _ (IsMeasurableMap0 := measurable_real_dist f h mf mh) eta). Qed.
+  Proof. exact (measurable_real_gt _ eta). Qed.
 
   (** A sequence squeezed between zero and a null sequence is null. *)
   Lemma Un_cv_squeeze_0 (u v : nat -> R) (h0 : forall n, 0 ≤ u n) (hle : forall n, u n ≤ v n)
