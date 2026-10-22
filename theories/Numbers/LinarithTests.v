@@ -15,6 +15,7 @@
     4. Inverses of constants
     5. Hypotheses that others depend on
     6. Equalities, other goals, atoms up to conversion
+    7. Products distributed over sums
 
     Layer: Numbers.
     Dependencies: Linarith, Hierarchy Operations, Notations, Orders,
@@ -173,6 +174,27 @@ Section Tests.
 
   (** Two convertible atoms with the same head are one atom. *)
   Example linarith_convertible (h : F -> F) (x : F) : h (idmap x) ≤ 1 -> h x < 2.
+  Proof. intros. linarith. Qed.
+
+  (** * 7. Products distributed over sums *)
+
+  Example linarith_distribute (g c d : F) : g * c ≤ d -> g * (c - 1) + g ≤ d.
+  Proof. intros. linarith. Qed.
+
+  (** A monomial is read up to the order of its factors. *)
+  Example linarith_mult_comm (x y : F) : x * y < 1 -> y * x < 2.
+  Proof. intros. linarith. Qed.
+
+  (** [2 * b * t] is twice [b * t]. *)
+  Example linarith_scalar_monomial (b t : F) : 0 < b * t -> b * t < 2 * b * t.
+  Proof. intros. linarith. Qed.
+
+  Example linarith_square (x y : F) : (x + y) * (x + y) = x * x + 2 * (x * y) + y * y.
+  Proof. linarith. Qed.
+
+  (** An inverse of an atom is an atom, and a factor of a monomial. *)
+  Example linarith_inverse_monomial (c l e : F)
+    : c * (e / 2 / c) = e / 2 -> c * l ≤ e -> c * (l - e / 2 / c) ≤ e / 2.
   Proof. intros. linarith. Qed.
 
 End Tests.

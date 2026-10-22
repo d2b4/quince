@@ -36,8 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when defect S1-7 was fixed, the last of
-those the section 1 review recorded that day. Revise
+Last revised 2026-10-22, when `linarith` came to distribute products
+over sums, closing the last open foundation gap. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -85,7 +85,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Linear arithmetic (a): the rationals into any ordered field: `of_Q` an injective, order-preserving and order-reflecting ring map, agreeing with `of_nat` and `of_int` | present | Quince `Numbers/OfInt`, `OfQ`, `OfQOrder`, over `Hierarchy/OrderedField` and `Numbers/DecFieldTactic`; original, Coq-HoTT `Classes.theory.rationals`, `Classes.orders.fields` for the statement list only |
 | Linear arithmetic (b): linear forms: a reified syntax of linear terms with rational coefficients, its denotation in an ordered field, normalisation to a coefficient list, and soundness of normalisation | present | Quince `Numbers/LinearForm`, `LinearTerm`; original, Rocq Stdlib `micromega/RingMicromega`, `EnvRing` for the shape only |
 | Linear arithmetic (c): Fourier-Motzkin elimination on systems of linear forms, computed in Gallina over `Q`, sound: a refutation it finds is a non-negative combination of the hypotheses that denotes `0 < 0` | present | Quince `Numbers/LinearConstraint`, `FourierMotzkin`; soundness only, no completeness; original, Rocq Stdlib `micromega/Fourier`, `RingMicromega` for the certificate idea only |
-| Linear arithmetic (d): the tactic: Ltac reification of the goal and hypotheses over any `IsOrderedField`, negation of the goal, a call to (c); tested by re-proving ten lemmas of `Reals/Order` and `Reals/Inequalities` with it | present | Quince `Numbers/LinarithSound`, `Linarith`, `LinarithTests` (lemmas of `Reals/Inequalities` restated over any ordered field), `Numbers/RationalsReduce`; original, Rocq Stdlib `Lra` for the user interface only; no plugin |
+| Linear arithmetic (d): the tactic: Ltac reification of the goal and hypotheses over any `IsOrderedField`, negation of the goal, a call to (c), products distributed over sums; tested by re-proving ten lemmas of `Reals/Order` and `Reals/Inequalities` with it | present | Quince `Numbers/LinarithSound`, `LinarithAtoms`, `LinarithPoly`, `LinarithPolyCheck`, `Monomial`, `Linarith`, `LinarithTests`, `Numbers/RationalsReduce`; original, Rocq Stdlib `Lra` for the user interface only; no plugin |
 | Number-system interfaces: the integers as the initial ring and the rationals as the initial field over them, with `Numbers/Int` and `Rationals` as instances and any two models equivalent; the integers' order and absolute value; rounding | absent | Coq-HoTT `Classes.interfaces.integers`, `rationals`, `round`, `Classes.orders.integers`, `nat_int`, `naturals`, `Classes.theory.integers`, `int_abs`, `rationals`, `Algebra.Rings.Z`; Coq-HoTT inventory node 1; needs the integer and rationals rows |
 | Binary naturals: positional naturals as a semiring with order, a model of the naturals' interface and so equivalent to `nat` | absent | Coq-HoTT `Classes.implementations.binary_naturals`; Coq-HoTT inventory node 2; needs the number-system interfaces |
 | Reals, constructive (e): locators, for every pair of rationals `q < r` a choice of `q < x` or `x < r`; locators for the rationals and for sums, negations, products and inverses | absent | Coq-HoTT `Analysis.Locator`; Coq-HoTT inventory node 28; needs (a) |
@@ -630,15 +630,17 @@ are under [literature/](literature/README.md).
 
 ## Open foundation gaps, taken after defects and before new nodes
 
-Opened on 2026-10-21 by the owner's decisions of that day (the backlog
-review), in this order:
+None open.
 
-1. **`linarith`, two batches.** Section 2's linear arithmetic (d), as
-   the backlog's `linarith` line sets out: (1) equality hypotheses, the
-   `Logic.False` and `Build_HProp` goals, atoms up to convertibility, a
-   failure message, landed 2026-10-22; (2) products distributed over
-   sums, open. Each batch removes the traps under linarith in
-   `pitfalls.md` that it fixes.
+Closed on 2026-10-22: `linarith`, in two batches (opened 2026-10-21 by
+the owner's decision of the backlog review). The first read equality
+hypotheses, the `Logic.False` and `Build_HProp` goals and atoms up to
+convertibility, and gave a failure message; the second, a third
+attempt over `Numbers/LinarithPoly` and `LinarithPolyCheck`,
+distributes products over sums, a product of atoms being a monomial of
+`Numbers/Monomial` (the monomials `Algebra/CRingNormal` and
+`CRingTactic` now share), so `g * (c - 1) + g` is `g * c` and
+`2 * b * t` twice `b * t`.
 
 Closed on 2026-10-21: instances over `R` and `Q`. Coq-HoTT's
 `Loose Hint Behavior "Strict"` uses an instance only in a file that

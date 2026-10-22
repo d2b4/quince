@@ -7,14 +7,10 @@ entry when the tool is fixed so that the trap is gone.
 
 ## linarith
 
-- A product with no constant factor is one atom, not distributed:
-  `g * c ≤ d` does not give `g * (c - 1) + g ≤ d`, though it gives
-  `g * c - g + g ≤ d`, and `2 * B1 * t` is not twice `B1 * t`. Rewrite
-  products into matching shape with `ring_paths` equations first
-  (`Optimization/StochasticGradient`, `StochasticStep`) (2026-10-20).
-  The same holds for `c * (l - e / 2 / c)` beside `c * (e / 2 / c) =
-  e / 2`: rewrite it to `c * l - e / 2` by `field_paths` (2026-10-21,
-  `Analysis/GammaNat`).
+- Products are distributed over sums (since 2026-10-22), but an
+  inverse of a term with atoms is one atom: `/ (x * y)` is not
+  `/ x * / y`, and `x * / x` is not `1`. Give such facts as
+  hypotheses, `field_paths` equations proved first.
 - Atoms are compared up to beta and conversion only when their heads
   are the same: the variable `t` of `set (t := ...)` and the term it
   names are two atoms. A hypothesis destructed after `set (t := ...)`

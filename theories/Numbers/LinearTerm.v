@@ -105,7 +105,7 @@ Section Soundness.
 
   Context {F : Type} `{IsOrderedField F}.
 
-  Local Lemma of_Q_neg_one_mult (x : F) : of_Q (neg 1) * x = - x.
+  Lemma of_Q_neg_one_mult (x : F) : of_Q (neg 1) * x = - x.
   Proof.
     rewrite of_Q_neg, of_Q_one, ring_neg_mult_l.
     exact (ap neg (monoid_unit_l (op := mult) x)).

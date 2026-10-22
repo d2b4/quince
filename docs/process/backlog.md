@@ -4,11 +4,11 @@ Open work, dated when added. Remove a line when it lands; do not
 maintain status columns. Pitfalls met while proving are in
 [pitfalls.md](pitfalls.md), not here.
 
-- 2026-10-21: `linarith` (section 2's linear arithmetic (d)), two
-  batches (owner decision; open foundation gap 1 of the concept map).
-  (1) landed 2026-10-22. (2) Products distributed over sums, a
-  monomial normal form for the atoms. The traps it removes are under
-  linarith in `pitfalls.md`.
+- 2026-10-22: `NumberTheory/Wilson`'s `wilson_mod_11` computes `10!`
+  modulo `11` by `idpath` and takes over 3 GB to check, the rest of the
+  file under 200 MB; a `make verify` at `-j8` beside other builds was
+  killed (signal KILL) while compiling it, and passed when rerun.
+  Compute it with `vm_compute` or a smaller prime.
 - 2026-10-21: measure and probability universes, two traps still
   worked around (known defect S6-16, fixed 2026-10-21, left them). The
   product σ-algebra's `swap_pair` puts the source's σ-algebra a

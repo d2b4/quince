@@ -67,6 +67,10 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Numbers/FourierMotzkin.v` | original [42] |
 | `theories/Numbers/RationalsReduce.v` | original [43] |
 | `theories/Numbers/LinarithSound.v` | original [44] |
+| `theories/Numbers/Monomial.v` | original [148] |
+| `theories/Numbers/LinarithPoly.v` | original [149] |
+| `theories/Numbers/LinarithPolyCheck.v` | original [150] |
+| `theories/Numbers/LinarithAtoms.v` | original [151] |
 | `theories/Numbers/Linarith.v` | original [45] |
 | `theories/Numbers/LinarithTests.v` | original [46] |
 | `theories/Experiments/SpecEquiv.v` | original |
@@ -231,8 +235,8 @@ Notes:
 42. (Fourier-Motzkin elimination over `Q`, the refutation sound in any ordered field; coefficients reduced by `Numbers/RationalsReduce` after every step; examples computed by conversion; soundness only)
 43. (a fraction divided by the gcd of numerator and denominator, the candidate kept only when a cross-multiplied test passes; `Q_reduce` the identity on `Q`, so the unary integers of a long computation stay small)
 44. (hypotheses as pairs of linear terms, the reflective soundness theorem, negation of the goal by trichotomy; Rocq Stdlib `Lra`'s design in outline only)
-45. (the tactic `linarith` over any `IsOrderedField`: Ltac reification whose denotation is the goal up to conversion, atoms for products of two non-constant factors and inverses of non-constant terms, the check by `vm_compute`; the user interface of Rocq Stdlib `Lra`, the name of Mathlib's `linarith`; no plugin)
-46. (eighteen lemmas of `Reals/Order` and `Reals/Inequalities` restated over any ordered field and each proved by one `linarith`, with examples of scalars and atoms, halves and thirds as inverses of constants, and quarters in several hypotheses)
+45. (the tactic `linarith` over any `IsOrderedField`: Ltac reification whose denotation is the goal up to conversion, atoms for inverses of non-constant terms and, before a third attempt that distributes products over sums (2026-10-22), for products of two non-constant factors, the check by `vm_compute`; the user interface of Rocq Stdlib `Lra`, the name of Mathlib's `linarith`; no plugin)
+46. (eighteen lemmas of `Reals/Order` and `Reals/Inequalities` restated over any ordered field and each proved by one `linarith`, with examples of scalars and atoms, halves and thirds as inverses of constants, and quarters in several hypotheses; products distributed over sums, monomials up to the order of their factors, 2026-10-22)
 47. (since 2026-10-17 one structure axiom, `IsArchimedeanField R`, and eight for the type and operations; the laws of Stdlib's `Raxioms.v` are projections under Stdlib's names)
 48. (positivity and cancellation lemmas, opposites, two-sided addition (with `Rplus_le_lt_compat` since S5-7) and right multiplication, the non-negative square, after Stdlib's RIneq names; since 2026-10-19 the statements that `Hierarchy/OrderedRing`, `OrderedField` and `OrderedSquares` prove generically are those lemmas at `R`)
 49. (since 2026-10-17 a facade: `pow` is `Hierarchy/Power`'s `npow` at `R`, the Rocq Stdlib `Rfunctions` names projections; Bernoulli's inequality)
@@ -334,3 +338,7 @@ Notes:
 145. (closeness, Cauchy approximations and limits without an absolute value, the Archimedean property by rationals, the class `IsConstructiveReals`; limits unique in an Archimedean field, so the class is a proposition; the constant approximation; `Q` Archimedean; HoTT Book (first edition) Definitions 11.2.7 and 11.2.10, the paragraph before Theorem 11.2.8 and section 11.3.4, statements only; 2026-10-21)
 146. (values starting below `η`, ending above `0` and rising by less than `η` at each step merely have one within `η` of `0`, by cotransitivity along a finite walk; a meet moves by at most `c` under translation by `c ≥ 0`; HoTT Book (first edition) Exercise 11.13, page 424, its hint; 2026-10-21)
 147. (the approximate intermediate value theorem on `[a, b]` in any Archimedean constructive ordered field, uniform continuity with rational moduli, the partition `(a + i δ) ⊓ b`; HoTT Book (first edition) Exercise 11.13, page 424, statement only, there on `[0, 1]`; 2026-10-21)
+148. (monomials as lists of variable numbers, their comparison and sorting, moved from `Algebra/CRingNormal`, and their product in a commutative ring, moved from `Algebra/CRingTactic`, 2026-10-22, so that `linarith` uses the same monomials)
+149. (a linear term expanded into monomials with rational coefficients, the expansion of `Algebra/CRingNormal` with coefficients and no cancelling, and its value in an ordered field)
+150. (hypotheses expanded and read as linear over a table of their monomials, and the reflective soundness theorem `linarith_poly_sound` of that check)
+151. (the atoms of `linarith`, moved from `Numbers/Linarith` on 2026-10-22 when that file passed the length guideline)

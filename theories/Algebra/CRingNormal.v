@@ -19,11 +19,13 @@
     2. Sorting and cancelling
 
     Layer: Algebra.
-    Dependencies: HoTT Basics, Types, Spaces.Nat, Spaces.List.
+    Dependencies: Numbers Monomial (the monomials, their order and
+    sorting); HoTT Basics, Types, Spaces.Nat, Spaces.List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core.
+From Quince.Numbers Require Import Monomial.
 
 Local Open Scope list_scope.
 
@@ -59,32 +61,6 @@ Example to_poly_square
 
 (** * 2. Sorting and cancelling *)
 
-Fixpoint cnat_leb (i j : nat) : Bool :=
-  match i, j with O, _ => true | S _, O => false | S i, S j => cnat_leb i j end.
-
-Fixpoint cnat_eqb (i j : nat) : Bool :=
-  match i, j with O, O => true | S i, S j => cnat_eqb i j | _, _ => false end.
-
-Fixpoint mono_eqb (m1 m2 : list nat) : Bool :=
-  match m1, m2 with
-  | nil, nil => true
-  | i :: m1, j :: m2 => if cnat_eqb i j then mono_eqb m1 m2 else false
-  | _, _ => false
-  end.
-
-Fixpoint mono_leb (m1 m2 : list nat) : Bool :=
-  match m1, m2 with
-  | nil, _ => true
-  | _ :: _, nil => false
-  | i :: m1, j :: m2 => if cnat_eqb i j then mono_leb m1 m2 else cnat_leb i j
-  end.
-
-Fixpoint cinsert_nat (i : nat) (m : list nat) : list nat :=
-  match m with nil => [i] | j :: m' => if cnat_leb i j then i :: m else j :: cinsert_nat i m' end.
-
-Fixpoint csort_nat (m : list nat) : list nat :=
-  match m with nil => nil | i :: m => cinsert_nat i (csort_nat m) end.
-
 (** Terms are ordered by monomial, a negative term before a positive. *)
 Definition term_leb (t u : cterm) : Bool
   := if mono_eqb (snd t) (snd u) then (if fst t then fst u else true) else mono_leb (snd t) (snd u).
@@ -111,16 +87,3 @@ Definition cnormalize (e : cexpr) : list cterm
   := ccancel (sort_terms (list_map (fun t => (fst t, csort_nat (snd t))) (to_poly e))).
 
 Example normalize_cancel : cnormalize (cadd (cvar 0) (cneg (cvar 0))) = nil := idpath.
-
-Lemma cnat_eqb_eq (i j : nat) : cnat_eqb i j = true -> i = j.
-Proof.
-  revert j. induction i as [| i IH]; intros [| j] p; try reflexivity; try discriminate.
-  exact (ap S (IH j p)).
-Qed.
-
-Lemma mono_eqb_eq (m1 m2 : list nat) : mono_eqb m1 m2 = true -> m1 = m2.
-Proof.
-  revert m2. induction m1 as [| i m1 IH]; intros [| j m2] p; try reflexivity; try discriminate.
-  cbn in p. remember (cnat_eqb i j) as b eqn:q; destruct b; [| discriminate].
-  exact (ap011 cons (cnat_eqb_eq i j q) (IH m2 p)).
-Qed.

@@ -19,13 +19,14 @@
     3. The tactic
 
     Layer: Algebra.
-    Dependencies: CRingNormal, AbHom; Hierarchy Operations, Notations,
-    Monoid, Group, Ring; HoTT Basics, Types, Spaces.Nat, Spaces.List.
+    Dependencies: CRingNormal, AbHom; Numbers Monomial; Hierarchy
+    Operations, Notations, Monoid, Group, Ring; HoTT Basics, Types, Spaces.Nat, Spaces.List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring.
+From Quince.Numbers Require Import Monomial.
 From Quince.Algebra Require Import AbHom CRingNormal.
 
 Local Open Scope list_scope.
@@ -50,8 +51,8 @@ Section Denote.
 
   Example cdenote_neg (n : nat) : cdenote (cneg (cvar n)) = - clookup env n := idpath.
 
-  Fixpoint mono_denote (m : list nat) : A :=
-    match m with nil => 1 | i :: m => clookup env i * mono_denote m end.
+  (** A monomial is Numbers/Monomial's product at [clookup env]. *)
+  Local Notation mono_denote := (mono_den (clookup env)).
 
   Definition term_denote (t : cterm) : A := if fst t then mono_denote (snd t) else - mono_denote (snd t).
 
@@ -77,17 +78,10 @@ Section Denote.
       destruct s; [reflexivity | exact (group_inv_inv _)^].
   Qed.
 
-  Lemma mono_denote_app (m1 m2 : list nat) : mono_denote (m1 ++ m2) = mono_denote m1 * mono_denote m2.
-  Proof.
-    induction m1 as [| i m1 IH]; cbn [app mono_denote].
-    - exact (monoid_unit_l _)^.
-    - exact (ap (mult _) IH @ sg_assoc (op := mult) _ _ _).
-  Qed.
-
   Lemma term_denote_mul (t u : cterm) : term_denote (term_mul t u) = term_denote t * term_denote u.
   Proof.
     destruct t as [s m], u as [s' m']. unfold term_denote, term_mul, sign_mul. cbn.
-    rewrite mono_denote_app.
+    rewrite mono_den_app.
     destruct s, s'; cbn.
     - reflexivity.
     - exact (ring_neg_mult_r _ _)^.
@@ -121,25 +115,11 @@ Section Denote.
     - rewrite poly_denote_neg, IH. reflexivity.
   Qed.
 
-  Lemma mono_denote_insert (i : nat) (m : list nat)
-    : mono_denote (cinsert_nat i m) = clookup env i * mono_denote m.
-  Proof.
-    induction m as [| j m IH]; cbn [cinsert_nat]; [reflexivity |].
-    destruct (cnat_leb i j); [reflexivity |]. cbn [mono_denote]. rewrite IH.
-    exact (@commonoid_left_comm _ _ _ iscommutativemonoid_mult_iscommutativering _ _ _).
-  Qed.
-
-  Lemma mono_denote_sort (m : list nat) : mono_denote (csort_nat m) = mono_denote m.
-  Proof.
-    induction m as [| i m IH]; [reflexivity |]. cbn [csort_nat mono_denote].
-    rewrite mono_denote_insert, IH. reflexivity.
-  Qed.
-
   Lemma poly_denote_sort_mono (p : list cterm)
     : poly_denote (list_map (fun t => (fst t, csort_nat (snd t))) p) = poly_denote p.
   Proof.
     induction p as [| [s m] p IH]; [reflexivity |]. cbn [list_map poly_denote].
-    rewrite IH. unfold term_denote. cbn. rewrite mono_denote_sort. reflexivity.
+    rewrite IH. unfold term_denote. cbn. rewrite mono_den_sort. reflexivity.
   Qed.
 
   Lemma poly_denote_insert (t : cterm) (p : list cterm)
