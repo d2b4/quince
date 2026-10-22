@@ -90,7 +90,7 @@ Section FreeModule.
   Theorem fvec_decompose `{Funext} (v : fvec) : v = sum_fin n (fun i => scalar (v i) (fbasis i)).
   Proof.
     apply path_forall. intro k. refine ((sum_kronecker v k)^ @ _).
-    exact (grouphom_sum_fin (e := 0) (inv := neg) (eB := 0) (invB := neg) (fun w : fvec => w k)
+    exact (sum_fin_hom (fun w : fvec => w k) idpath (fun _ _ => idpath)
              n (fun i => scalar (v i) (fbasis i)))^.
   Qed.
 

@@ -49,17 +49,11 @@ Section Expand.
 
   Lemma scalar_fsum {X : Type} {fX : Finite X} (r : R) (h : X -> N)
     : scalar r (fsum h) = fsum (fun x => scalar r (h x)).
-  Proof.
-    pose proof fX as fX'. destruct fX' as [n e]. strip_truncations.
-    rewrite !(fsum_enum n e). exact (scalar_sum_fin r n _).
-  Qed.
+  Proof. exact (fsum_hom (scalar r) (scalar_zero_r r) (scalar_plus_r r) h). Qed.
 
   Lemma fsum_scalar {X : Type} {fX : Finite X} (h : X -> R) (y : N)
     : scalar (fsum h) y = fsum (fun x => scalar (h x) y).
-  Proof.
-    pose proof fX as fX'. destruct fX' as [n e]. strip_truncations.
-    rewrite !(fsum_enum n e). exact (sum_fin_scalar n _ y).
-  Qed.
+  Proof. exact (fsum_hom (fun r => scalar r y) (scalar_zero_l y) (fun r s => scalar_plus_l r s y) h). Qed.
 
 End Expand.
 

@@ -93,10 +93,9 @@ Section Independent.
   Lemma cond_exp_sum_fin (m : nat) (u : Fin m -> Lp mu 2)
     : E (@sum_fin (Lp mu 2) _ _ m u) = @sum_fin (Lp mu 2) _ _ m (fun j => E (u j)).
   Proof.
-    induction m as [| m IH].
-    - refine (cond_exp_of_mem mu G sG sub _ _).
-      exact (snd (l2_sub_iff mu G _) (tr (lpf_zero mu 2; (measurable_real_const (H1 := G) 0, idpath)))).
-    - cbn. rewrite (cond_exp_plus mu G sG sub). exact (ap (fun v => v + _) (IH (fun j => u (inl j)))).
+    refine (sum_fin_hom E _ (fun v w => cond_exp_plus mu G sG sub v w) m u).
+    refine (cond_exp_of_mem mu G sG sub _ _).
+    exact (snd (l2_sub_iff mu G _) (tr (lpf_zero mu 2; (measurable_real_const (H1 := G) 0, idpath)))).
   Qed.
 
   (** * 2. An independent event *)

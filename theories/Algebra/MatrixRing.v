@@ -130,8 +130,7 @@ Section Homomorphisms.
   Proof.
     refine (fvec_rec_unique n (fun j => g (fbasis n j)) g (fun _ => idpath) v @ _).
     apply path_forall; intro i. unfold fvec_rec, matrix_apply, matrix_of_hom.
-    refine (grouphom_sum_fin (e := 0) (inv := neg) (eB := 0) (invB := neg)
-              (fun w : fvec m => w i) n _ @ _).
+    refine (sum_fin_hom (A := @fvec R m) (fun w => w i) idpath (fun _ _ => idpath) n _ @ _).
     apply sum_fin_ext; intro j. exact (cring_mult_comm _ _).
   Qed.
 

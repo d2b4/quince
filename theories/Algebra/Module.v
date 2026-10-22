@@ -84,13 +84,11 @@ Section ModuleLemmas.
 
   Lemma scalar_sum_fin (r : R) (n : nat) (u : Fin n -> M)
     : scalar r (sum_fin n u) = sum_fin n (fun k => scalar r (u k)).
-  Proof. exact (grouphom_sum_fin (e := 0) (inv := neg) (eB := 0) (invB := neg) (scalar r) n u). Qed.
+  Proof. exact (sum_fin_hom (scalar r) (scalar_zero_r r) (scalar_plus_r r) n u). Qed.
 
   Lemma sum_fin_scalar (n : nat) (u : Fin n -> R) (m : M)
     : scalar (sum_fin n u) m = sum_fin n (fun k => scalar (u k) m).
-  Proof.
-    exact (grouphom_sum_fin (e := 0) (inv := neg) (eB := 0) (invB := neg) (fun r => scalar r m) n u).
-  Qed.
+  Proof. exact (sum_fin_hom (fun r => scalar r m) (scalar_zero_l m) (fun r s => scalar_plus_l r s m) n u). Qed.
 
 End ModuleLemmas.
 

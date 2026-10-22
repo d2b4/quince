@@ -3,11 +3,12 @@
     instances at [plus], [zero] and [mult], [one]; the append law under
     a monoid; a range fold is the fold of [list_map f (seq n)]; and
     [sum_fin] over the kernel's [Fin n], which agrees with [sum_range]
-    along [fin_to_nat].
+    along [fin_to_nat] and commutes with any map preserving zero and
+    addition.
 
     Original. The kernel's Spaces.List supplies the lists, [seq] and
     their lemmas; the statement shapes are Mathlib's [List.sum] and
-    [Fin.sum_univ_eq_sum_range].
+    [Fin.sum_univ_eq_sum_range] and [map_sum].
 
     Contents:
     1. Folding a list through a monoid; sums and products
@@ -108,6 +109,34 @@ Section FinSum.
   Qed.
 
 End FinSum.
+
+(** A map preserving zero and addition commutes with [sum_fin]; no law
+    of either sum is needed. The pointwise form is for a map on
+    functions, such as an expectation, applied to a pointwise sum. *)
+Section FinSumHom.
+
+  Context {A B : Type} `{Plus A, Zero A, Plus B, Zero B}.
+
+  Lemma sum_fin_hom (f : A -> B) (h0 : f 0 = 0) (hplus : forall x y, f (x + y) = f x + f y)
+    (n : nat) (u : Fin n -> A)
+    : f (sum_fin n u) = sum_fin n (fun k => f (u k)).
+  Proof.
+    induction n as [| n IH].
+    - exact h0.
+    - exact (hplus _ _ @ ap (fun w => w + _) (IH _)).
+  Qed.
+
+  Lemma sum_fin_hom_pointwise {X : Type} (E : (X -> A) -> B) (h0 : E (fun _ => 0) = 0)
+    (hplus : forall f g, E (fun x => f x + g x) = E f + E g)
+    (n : nat) (F : Fin n -> X -> A)
+    : E (fun x => sum_fin n (fun k => F k x)) = sum_fin n (fun k => E (F k)).
+  Proof.
+    induction n as [| n IH].
+    - exact h0.
+    - exact (hplus _ _ @ ap (fun w => w + _) (IH _)).
+  Qed.
+
+End FinSumHom.
 
 Example sum_fin_example
   : @sum_fin nat nat_add O 3 (fun k => fin_to_nat k) = 3%nat := idpath.

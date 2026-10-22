@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when S4-8 was fixed. Revise
+Last revised 2026-10-22, when S4-9 was fixed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -673,25 +673,4 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-From the section 4 review of 2026-10-22:
-
-- **S4-9. A homomorphism's commuting with a finite sum is proved by
-  induction four times.** `LinearAlgebra/DotProduct`'s
-  `dot_sum_fin_l`, `MDP/PmfExpectation`'s `pmf_expect_sum_fin`,
-  `MDP/SoftmaxGradient`'s `disc_expect_sum_fin` and
-  `Probability/CondExpIndependent`'s `cond_exp_sum_fin` each prove
-  `f (sum_fin n u) = sum_fin n (f o u)` by induction from `f 0 = 0` and
-  `f (x + y) = f x + f y`; the one general form, `Algebra/IntPower`'s
-  `grouphom_sum_fin`, asks for groups and lives in `Algebra/`, which
-  `MDP/` and `Probability/` may not import, and each of its six callers
-  (in `Algebra/` and `LinearAlgebra/VectorSpace`) passes `inv := neg`
-  by hand. The `fsum` forms
-  (`Tensor/MultilinearExpand`'s `scalar_fsum` and `fsum_scalar`,
-  `SoftmaxGradient`'s `disc_expect_fsum`) each re-derive theirs through
-  `fsum_enum`. `Combinatorics/FiniteSum` states no such law. Fixing it
-  gives every later linear map (expectations, integrals, inner
-  products) one lemma to cite. Built on it: the four lemmas' twelve
-  uses and `grouphom_sum_fin`'s six. Fix, one batch: `sum_fin_hom`
-  and `fsum_hom` in `FiniteSum`, over monoids, for a map preserving the
-  unit and the operation; the four become instances or are deleted,
-  and `grouphom_sum_fin` and the `fsum` forms cite them.
+None open.

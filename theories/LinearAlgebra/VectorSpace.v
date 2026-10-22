@@ -153,8 +153,7 @@ Section Columns.
     : matrix_apply A v = fvec_rec n (matrix_col A) v.
   Proof.
     apply path_forall; intro i. unfold fvec_rec, matrix_apply.
-    refine (_ @ (grouphom_sum_fin (e := 0) (inv := neg) (eB := 0) (invB := neg)
-                   (fun w : fvec m => w i) n _)^).
+    refine (_ @ (sum_fin_hom (A := @fvec R m) (fun w => w i) idpath (fun _ _ => idpath) n _)^).
     apply sum_fin_ext; intro j. exact (cring_mult_comm _ _).
   Qed.
 

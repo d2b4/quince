@@ -44,19 +44,11 @@ Section FiniteSumRing.
 
   Lemma sum_fin_mult_l (c : A) (n : nat) (u : Fin n -> A)
     : c * sum_fin n u = sum_fin n (fun k => c * u k).
-  Proof.
-    induction n as [| n IH].
-    - exact (ring_mult_0_r c).
-    - exact (ring_distr_l _ _ _ @ ap (fun w => w + _) (IH _)).
-  Qed.
+  Proof. exact (sum_fin_hom (mult c) (ring_mult_0_r c) (fun x y => ring_distr_l _ _ _) n u). Qed.
 
   Lemma sum_fin_mult_r (c : A) (n : nat) (u : Fin n -> A)
     : sum_fin n u * c = sum_fin n (fun k => u k * c).
-  Proof.
-    induction n as [| n IH].
-    - exact (ring_mult_0_l c).
-    - exact (ring_distr_r _ _ _ @ ap (fun w => w + _) (IH _)).
-  Qed.
+  Proof. exact (sum_fin_hom (fun w => w * c) (ring_mult_0_l c) (fun x y => ring_distr_r _ _ _) n u). Qed.
 
   Lemma sum_fin_neg (n : nat) (f : Fin n -> A)
     : sum_fin n (fun k => - f k) = - sum_fin n f.
@@ -83,17 +75,11 @@ Section FiniteSumRing.
 
   Lemma fsum_mult_l {X : Type} `{Finite X} (c : A) (f : X -> A)
     : c * fsum f = fsum (fun x => c * f x).
-  Proof.
-    pose proof (merely_equiv_fin X) as e. strip_truncations.
-    exact (ap (mult c) (fsum_enum _ e f) @ sum_fin_mult_l c _ _ @ (fsum_enum _ e _)^).
-  Qed.
+  Proof. exact (fsum_hom (mult c) (ring_mult_0_r c) (fun x y => ring_distr_l _ _ _) f). Qed.
 
   Lemma fsum_mult_r {X : Type} `{Finite X} (f : X -> A) (c : A)
     : fsum f * c = fsum (fun x => f x * c).
-  Proof.
-    pose proof (merely_equiv_fin X) as e. strip_truncations.
-    exact (ap (fun w => w * c) (fsum_enum _ e f) @ sum_fin_mult_r c _ _ @ (fsum_enum _ e _)^).
-  Qed.
+  Proof. exact (fsum_hom (fun w => w * c) (ring_mult_0_l c) (fun x y => ring_distr_r _ _ _) f). Qed.
 
   Lemma fsum_neg {X : Type} `{Finite X} (f : X -> A) : fsum (fun x => - f x) = - fsum f.
   Proof.

@@ -127,10 +127,6 @@ Section Abelian.
 
   Lemma grouphom_sum_fin (f : A -> B) `{!IsGroupHom op opB f} (n : nat) (u : Fin n -> A)
     : f (sum_fin n u) = sum_fin n (fun k => f (u k)).
-  Proof.
-    induction n as [| n IH].
-    - exact (grouphom_unit f).
-    - exact (grouphom_op f _ _ @ ap (fun w => opB w _) (IH _)).
-  Qed.
+  Proof. exact (sum_fin_hom f (grouphom_unit f) (grouphom_op f) n u). Qed.
 
 End Abelian.

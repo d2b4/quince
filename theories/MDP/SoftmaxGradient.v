@@ -61,25 +61,23 @@ Section Visits.
 
   Local Notation D := (disc_expect t γ hγ0 hγ1 σ).
 
+  Lemma disc_expect_zero (s : X) : D s (fun _ => 0) = 0.
+  Proof.
+    transitivity (D s (fun _ => 0 * 0)); [apply disc_expect_ext; intros x; ring_paths |].
+    rewrite (disc_expect_scal t γ hγ0 hγ1 σ s 0 (fun _ => 0)). ring_paths.
+  Qed.
+
   Lemma disc_expect_sum_fin (n : nat) (F : Fin n -> X -> R) (s : X)
     : D s (fun x => sum_fin n (fun k => F k x)) = sum_fin n (fun k => D s (F k)).
   Proof.
-    induction n as [| n IH].
-    - change (D s (fun _ => 0) = 0).
-      transitivity (D s (fun _ => 0 * 0)); [apply disc_expect_ext; intros x; ring_paths |].
-      rewrite (disc_expect_scal t γ hγ0 hγ1 σ s 0 (fun _ => 0)). ring_paths.
-    - change (D s (fun x => sum_fin n (fun k => F (inl k) x) + F (inr tt) x)
-              = sum_fin n (fun k => D s (F (inl k))) + D s (F (inr tt))).
-      rewrite disc_expect_plus, (IH (fun k => F (inl k))). reflexivity.
+    exact (sum_fin_hom_pointwise (D s) (disc_expect_zero s) (disc_expect_plus t γ hγ0 hγ1 σ s) n F).
   Qed.
 
   Lemma disc_expect_fsum {Y : Type} `{Finite Y} (F : Y -> X -> R) (s : X)
     : D s (fun x => fsum (fun y => F y x)) = fsum (fun y => D s (F y)).
   Proof.
-    pose proof (merely_equiv_fin Y) as e. strip_truncations.
-    rewrite (fsum_enum _ e (fun y => D s (F y))).
-    refine (disc_expect_ext t γ hγ0 hγ1 σ s _ _ (fun x => fsum_enum _ e (fun y => F y x)) @ _).
-    exact (disc_expect_sum_fin _ (fun k => F (e^-1 k)) s).
+    exact (fsum_hom_pointwise (D s) (disc_expect_ext t γ hγ0 hγ1 σ s) (disc_expect_zero s)
+             (disc_expect_plus t γ hγ0 hγ1 σ s) F).
   Qed.
 
   (** A discounted expectation is the sum over the states of the

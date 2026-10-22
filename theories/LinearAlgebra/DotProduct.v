@@ -85,11 +85,7 @@ Section Dot.
 
   Lemma dot_sum_fin_l {n : nat} (k : nat) (f : Fin k -> fvec n) (v : fvec n)
     : dot (sum_fin k f) v = sum_fin k (fun j => dot (f j) v).
-  Proof.
-    induction k as [| k IH].
-    - exact (dot_zero_l v).
-    - exact (dot_plus_l _ _ v @ ap (fun w => w + _) (IH (fun j => f (inl j)))).
-  Qed.
+  Proof. exact (sum_fin_hom (fun w => dot w v) (dot_zero_l v) (fun x y => dot_plus_l x y v) k f). Qed.
 
   Lemma dot_fvec_rec_l {n : nat} (k : nat) (ws : Fin k -> fvec n) (c : fvec k) (v : fvec n)
     : dot (fvec_rec k ws c) v = sum_fin k (fun j => c j * dot (ws j) v).

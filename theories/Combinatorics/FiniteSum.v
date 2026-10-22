@@ -8,16 +8,19 @@
     [n] copies of [x] is [Hierarchy/Power]'s [npow x n] taken in the
     monoid's operation, sums add
     termwise, [fsum] is extensional, a family vanishing away from one
-    point sums to its value there, and a double sum may be taken in
-    either order.
+    point sums to its value there, a double sum may be taken in
+    either order, and a map preserving zero and addition commutes with
+    the sum.
 
     Original; the statement shapes are Mathlib's [Finset.sum_equiv],
-    [Finset.sum_const], [Finset.sum_add_distrib] and [Finset.sum_comm].
+    [Finset.sum_const], [Finset.sum_add_distrib], [Finset.sum_comm] and
+    [map_sum].
 
     Contents:
     1. The sum over a finite type
     2. Its value at an enumeration
     3. Laws
+    4. Maps preserving the sum
 
     Layer: Combinatorics.
     Dependencies: FinSumPermute, ListSum; Hierarchy Operations,
@@ -160,6 +163,39 @@ Section FiniteSum.
   Qed.
 
 End FiniteSum.
+
+(** * 4. Maps preserving the sum
+
+    A map preserving zero and addition commutes with [fsum], as with
+    [sum_fin] by [ListSum]'s [sum_fin_hom]. The pointwise form, for a map
+    on functions applied to a pointwise sum, asks that the map respect
+    pointwise equality, since the sum at an enumeration agrees with
+    [fsum] only up to a path. *)
+Section FiniteSumHom.
+
+  Context {A : Type} `{Plus A, Zero A} `{!IsCommutativeMonoid (A := A) plus zero}
+    {B : Type} `{Plus B, Zero B} `{!IsCommutativeMonoid (A := B) plus zero}.
+
+  Lemma fsum_hom (f : A -> B) (h0 : f 0 = 0) (hplus : forall x y, f (x + y) = f x + f y)
+    {X : Type} `{Finite X} (u : X -> A)
+    : f (fsum u) = fsum (fun x => f (u x)).
+  Proof.
+    pose proof (merely_equiv_fin X) as e. strip_truncations.
+    refine (ap f (fsum_enum _ e u) @ sum_fin_hom f h0 hplus _ _ @ (fsum_enum _ e _)^).
+  Qed.
+
+  Lemma fsum_hom_pointwise {X : Type} (E : (X -> A) -> B)
+    (hext : forall f g, (forall x, f x = g x) -> E f = E g) (h0 : E (fun _ => 0) = 0)
+    (hplus : forall f g, E (fun x => f x + g x) = E f + E g)
+    {Y : Type} `{Finite Y} (F : Y -> X -> A)
+    : E (fun x => fsum (fun y => F y x)) = fsum (fun y => E (F y)).
+  Proof.
+    pose proof (merely_equiv_fin Y) as e. strip_truncations.
+    refine (hext _ _ (fun x => fsum_enum _ e (fun y => F y x)) @ _ @ (fsum_enum _ e _)^).
+    exact (sum_fin_hom_pointwise E h0 hplus _ (fun k => F (e^-1 k))).
+  Qed.
+
+End FiniteSumHom.
 
 Section Examples.
 

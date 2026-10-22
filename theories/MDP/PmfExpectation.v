@@ -135,11 +135,7 @@ Section Laws.
   (** The expectation of a sum over [Fin n] is the sum of the expectations. *)
   Lemma pmf_expect_sum_fin (n : nat) (f : Fin n -> A -> R)
     : pmf_expect p (fun a => sum_fin n (fun j => f j a)) = sum_fin n (fun j => pmf_expect p (f j)).
-  Proof.
-    induction n as [| n IH].
-    - exact pmf_expect_zero.
-    - cbn. rewrite pmf_expect_plus, (IH (fun j => f (inl j))). reflexivity.
-  Qed.
+  Proof. exact (sum_fin_hom_pointwise (pmf_expect p) pmf_expect_zero pmf_expect_plus n f). Qed.
 
   Lemma pmf_expect_opp (f : A -> R) : pmf_expect p (fun a => - f a) = - pmf_expect p f.
   Proof.
