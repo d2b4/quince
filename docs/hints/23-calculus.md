@@ -8,10 +8,13 @@ says each node is split before work starts; each hint ends with the
 proposed split.
 
 Two absent nodes of section 27 come first: normed spaces (a) and (b).
-Section 27 is being drafted separately, so the hints below propose the
-smallest normed-space shape they need, marked **proposed**, and refer to
-section 27's rows by name only. If section 27 lands a different shape,
-restate these statements over it; the routes do not change.
+Their definitive shape is in section 27's hint,
+[normed spaces (a)](27-functional.md), which generalizes the block
+below to any scalars with an absolute value: `IsNormed` and `IsBanach`
+there are notations for its real case, with the same field names. The
+block below is kept so these hints read on their own; build section
+27's classes, not these. The statements in this file were typechecked
+over section 27's declarations as well, unchanged.
 
 The proposed shape, shared by every hint (typechecked at `05b6a89`):
 

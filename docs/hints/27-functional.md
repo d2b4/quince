@@ -1,0 +1,1428 @@
+# Hints: 27. Functional analysis and operator theory
+
+Hints for the absent original nodes of section 27 of the concept map,
+[27-functional-analysis.md](../concept-map/27-functional-analysis.md);
+[README.md](README.md) says what a hint holds. The statements below
+typecheck, with their proofs `Admitted`, against `05b6a89`. Declarations
+marked "proposed shape" do not exist yet; each is stated once, in the
+first hint that needs it, and later hints reuse it. The section says each
+node is split before work starts; each hint ends with a proposed split.
+
+Works read for these hints: Axler, *Measure, Integration & Real
+Analysis*, Springer GTM 282 (2020), author's PDF dated 2026-06-12, cited
+by printed page; Lebl, *Basic Analysis II*, version 6.3 (2026-05-15);
+C.-L. Wang, *Banach Calculus*, lecture notes (National Taiwan
+University, 2011–12); Shapiro, *Functional Analysis, Princeton
+University MAT520, Lecture Notes*, typeset 2025-12-10; Schnaubelt,
+*Spectral Theory*, lecture notes of summer semester 2025 (KIT, dated
+2025-07-30), cited by printed page; Sørensen's lecture log for
+*Functional Analysis II* (LMU, winter 2011/12, last updated
+2012-02-07); MIT OCW 18.102 (spring 2021, C. Rodriguez), lecture 22
+(2021-05-11), read in its LaTeX source; and the nLab page "Hahn-Banach
+theorem" (source read 2026-10-21). Dieudonné, *Foundations of Modern
+Analysis*, Bishop and Bridges, *Constructive Analysis*, Luxemburg (1962)
+and Pincus (1974) were not available; what a hint says of them is from
+memory and is marked so. The row's Schnaubelt citation is the 2023
+notes; the author's page now serves the 2025 notes, which were read.
+
+## Normed spaces (a)
+
+**Statements.** Axler, chapter 6:
+
+- 6.33, p. 163: a norm on a vector space over `F` (`R` or `C`) is a map
+  `‖·‖ : V → [0, ∞)` that is positive definite, homogeneous
+  (`‖αf‖ = |α| ‖f‖`) and satisfies the triangle inequality; 6.36 (its
+  page not checked): `d(f, g) = ‖f − g‖` is a metric.
+- 6.37, p. 165: a Banach space is a complete normed space.
+- 6.43, p. 167: the norm of a linear map is `sup {‖Tf‖ : ‖f‖ ≤ 1}`; the
+  map is bounded when that is finite; `B(V, W)` is the set of bounded
+  linear maps. 6.46, p. 168: the operator norm is a norm on `B(V, W)`.
+- 6.47, p. 168: `B(V, W)` is a Banach space when `W` is.
+- 6.48, p. 169: a linear map between normed spaces is continuous exactly
+  when it is bounded.
+
+**Route.**
+
+1. The shape. Axler's norms are over `R` or `C`, and the Banach algebra
+   and Gelfand rows below need complex scalars, since a real Banach
+   algebra can have elements with empty spectrum. So the norm class is
+   stated once over any scalars `K` carrying an absolute value
+   `abs : K → R` (`IsAbsValue`), and the real normed spaces are the
+   case `abs = Rabs`, through the notation `IsNormed V nrm`. A complex
+   normed space is the case `abs = Cmod`. The norm is an explicit
+   argument, as the distance of a metric and the inner product are,
+   because one space carries many norms (row (b) compares two).
+2. The metric `norm_dist nrm u v = nrm (u − v)` (Axler 6.36), and the
+   small lemmas: `nrm 0 = 0`, `nrm (−v) = nrm v` (from
+   `abs (−1) = 1`), the reverse triangle inequality.
+3. Instances: `R` with `Rabs`; every inner product space with
+   `inner_norm`, so section 12's Hilbert spaces, `R`ⁿ with `dot` and
+   `L²` are normed, and `IsHilbert` gives `IsBanach`; `C` as a real
+   normed space with `Cmod` and as a complex one over itself.
+   `norm_dist (inner_norm ip)` is `inner_dist ip` by `idpath`.
+4. Bounded linear maps: a linear map with a constant `c ≥ 0` such that
+   `nF (A v) ≤ c · nE v` (`IsBoundedLinear`), and its agreement with
+   `Topology/LinearFunctional`'s `IsBounded` for functionals on inner
+   product spaces, as `hierarchy.md` asks for two shapes of one notion.
+5. The operator norm is a supremum, so data with no choice:
+   `Reals/Completeness`'s `completeness` applied to
+   `{nF (A v) : nE v ≤ 1}`, bounded by `bounded_const` and inhabited at
+   `v = 0`. Then `op_norm_le` and `op_norm_least` (Axler 6.43).
+6. Continuity is boundedness (Axler 6.48), by the same steps as
+   `LinearFunctional.continuous_of_bounded` and `bounded_of_continuous`
+   with `nF` in place of `Rabs`.
+7. `L(E, F)`: a record `BoundedLinear` of a map and its boundedness,
+   with pointwise operations and `op_norm` as its norm (Axler 6.46),
+   and its completeness when `F` is complete (Axler 6.47). The pointwise
+   limits come from `CompleteMetric.lim_complete`, which returns the
+   limit as data because limits are unique, so no choice enters.
+
+**Lemmas in build order.**
+
+```coq
+(* proposed shapes *)
+Class IsAbsValue {K : Type} `{Plus K, Mult K, Zero K} (abs : K -> R) := {
+  absval_nonneg : forall x : K, 0 ≤ abs x ;
+  absval_zero : abs 0 = 0 ;
+  absval_eq_zero : forall x : K, abs x = 0 -> x = 0 ;
+  absval_mult : forall x y : K, abs (x * y) = abs x * abs y ;
+  absval_triangle : forall x y : K, abs (x + y) ≤ abs x + abs y }.
+Class IsNormedModule {K : Type} (V : Type) `{Plus K, Mult K, One K}
+  `{Plus V, Zero V, Neg V, Scalar K V} (abs : K -> R) (nrm : V -> R) := {
+  normed_module :: IsLeftModule K V ;
+  normed_nonneg : forall v : V, 0 ≤ nrm v ;
+  normed_zero : forall v : V, nrm v = 0 -> v = 0 ;
+  normed_scalar : forall (c : K) (v : V), nrm (scalar c v) = abs c * nrm v ;
+  normed_triangle : forall u v : V, nrm (u + v) ≤ nrm u + nrm v }.
+Notation IsNormed V nrm := (IsNormedModule V Rabs nrm).
+Definition norm_dist {V : Type} `{Plus V, Neg V} (nrm : V -> R) (u v : V) : R := nrm (u - v).
+
+(* in a section over K, IsRing K, abs with IsAbsValue abs, and V with IsNormedModule V abs nrm *)
+Lemma absval_neg_one : abs (- (1 : K)) = 1.
+Lemma normed_norm_zero : nrm 0 = 0.
+Lemma normed_neg (v : V) : nrm (- v) = nrm v.
+Lemma normed_minus_sym (u v : V) : nrm (u - v) = nrm (v - u).
+Lemma normed_triangle_inv (u v : V) : Rabs (nrm u - nrm v) ≤ nrm (u - v).
+Global Instance ismetric_norm_dist : IsMetric (norm_dist nrm).
+
+(* proposed shapes *)
+Class IsBanachModule {K : Type} (V : Type) `{Plus K, Mult K, Zero K, One K, Neg K}
+  `{Plus V, Zero V, Neg V, Scalar K V} (abs : K -> R) `{!IsRing K} `{!IsAbsValue abs}
+  (nrm : V -> R) := {
+  banach_normed :: IsNormedModule V abs nrm ;
+  banach_complete :: IsComplete (norm_dist nrm) }.
+Notation IsBanach V nrm := (IsBanachModule V Rabs nrm).
+Class IsBoundedLinear {K E F : Type} `{Plus E, Scalar K E} `{Plus F, Scalar K F}
+  (nE : E -> R) (nF : F -> R) (A : E -> F) := {
+  bounded_hom :: IsModuleHom (R := K) A ;
+  bounded_const : merely {c : R & prod (0 ≤ c) (forall v, nF (A v) ≤ c * nE v)} }.
+
+Global Instance isabsvalue_Rabs : IsAbsValue Rabs.
+Global Instance isabsvalue_Cmod : IsAbsValue Cmod.
+Global Instance isnormed_Rabs : IsNormed R Rabs.
+(* in a section over IsInnerProduct V ip *)
+Global Instance isnormed_inner : IsNormed V (inner_norm ip).
+Example norm_dist_inner (u v : V) : norm_dist (inner_norm ip) u v = inner_dist ip u v := idpath.
+Global Instance isbanach_hilbert `{!IsHilbert V ip} : IsBanach V (inner_norm ip).
+Lemma isbounded_iff (f : V -> R) `{!IsModuleHom (R := R) f}
+  : IsBounded ip f <-> IsBoundedLinear (K := R) (inner_norm ip) Rabs f.
+(* C, real and complex *)
+Global Instance scalar_R_C : Scalar R C := fun r z => C_of_R r * z.
+Global Instance isnormed_C : IsNormed C Cmod.
+Global Instance isnormedmodule_C_self : IsNormedModule (K := C) C Cmod Cmod.
+Global Instance isbanach_C `{Funext} : IsBanach C Cmod.
+
+(* in a section over K, IsCommutativeRing K, IsAbsValue abs,
+   IsNormedModule E abs nE, IsNormedModule F abs nF *)
+Definition op_set (A : E -> F) : R -> HProp
+  := fun r => Build_HProp (merely {v : E & prod (nE v ≤ 1) (r = nF (A v))}).
+Lemma op_set_bound (A : E -> F) `{!IsBoundedLinear nE nF A} : bound (op_set A).
+Lemma op_set_inhabited (A : E -> F) : merely {r : R & op_set A r}.
+Definition op_norm (A : E -> F) `{!IsBoundedLinear nE nF A} : R
+  := (completeness (op_set A) (op_set_bound A) (op_set_inhabited A)).1.
+Lemma op_norm_nonneg (A : E -> F) `{!IsBoundedLinear nE nF A} : 0 ≤ op_norm A.
+Lemma op_norm_le (A : E -> F) `{!IsBoundedLinear nE nF A} (v : E)
+  : nF (A v) ≤ op_norm A * nE v.
+Lemma op_norm_least (A : E -> F) `{!IsBoundedLinear nE nF A} (c : R)
+  (h : forall v, nF (A v) ≤ c * nE v) : op_norm A ≤ c.
+Global Instance isboundedlinear_plus (A B : E -> F) `{!IsBoundedLinear nE nF A}
+  `{!IsBoundedLinear nE nF B} : IsBoundedLinear nE nF (fun v => A v + B v).
+Global Instance isboundedlinear_zero : IsBoundedLinear (K := K) nE nF (fun _ => 0).
+Global Instance isboundedlinear_scalar (c : K) (A : E -> F) `{!IsBoundedLinear nE nF A}
+  : IsBoundedLinear nE nF (fun v => scalar c (A v)).
+Global Instance isboundedlinear_compose {G : Type} `{Plus G, Zero G, Neg G, Scalar K G}
+  (nG : G -> R) (A : E -> F) (B : F -> G) `{!IsBoundedLinear nE nF A}
+  `{!IsBoundedLinear nF nG B} : IsBoundedLinear nE nG (fun v => B (A v)).
+Lemma isboundedlinear_neg (A : E -> F) `{!IsBoundedLinear nE nF A}
+  : IsBoundedLinear nE nF (fun v => - A v).
+(* with Funext; local Open E := open_metric (norm_dist nE), the same for F *)
+Theorem continuous_of_bounded_linear (A : E -> F) `{!IsBoundedLinear nE nF A}
+  : IsContinuous A.
+Theorem bounded_linear_of_continuous (A : E -> F) `{!IsModuleHom (R := K) A}
+  (cA : IsContinuous A) : IsBoundedLinear nE nF A.
+(* proposed shape *)
+Record BoundedLinear := {
+  bl_map :> E -> F ;
+  bl_bounded :: IsBoundedLinear nE nF bl_map }.
+Lemma path_bounded_linear (A B : BoundedLinear) (h : forall v, A v = B v) : A = B.
+Global Instance plus_bl : Plus BoundedLinear
+  := fun A B => Build_BoundedLinear (fun v => A v + B v) _.
+Global Instance zero_bl : Zero BoundedLinear := Build_BoundedLinear (fun _ => 0) _.
+Global Instance scalar_bl : Scalar K BoundedLinear
+  := fun c A => Build_BoundedLinear (fun v => scalar c (A v)) _.
+Global Instance neg_bl : Neg BoundedLinear
+  := fun A => Build_BoundedLinear (fun v => - A v) (isboundedlinear_neg A).
+Definition bl_norm (A : BoundedLinear) : R := op_norm A.
+Global Instance isnormedmodule_bl : IsNormedModule BoundedLinear abs bl_norm.
+Lemma bl_pointwise_cauchy (u : nat -> BoundedLinear) (c : IsCauchy (norm_dist bl_norm) u)
+  (v : E) : IsCauchy (norm_dist nF) (fun n => u n v).
+Theorem iscomplete_bl `{!IsComplete (norm_dist nF)} : IsComplete (norm_dist bl_norm).
+
+(* after the section *)
+Lemma op_norm_compose {K : Type} `{IsCommutativeRing K} (abs : K -> R) `{!IsAbsValue abs}
+  {E F G : Type} `{Plus E, Zero E, Neg E, Scalar K E} `{Plus F, Zero F, Neg F, Scalar K F}
+  `{Plus G, Zero G, Neg G, Scalar K G} (nE : E -> R) (nF : F -> R) (nG : G -> R)
+  `{!IsNormedModule E abs nE} `{!IsNormedModule F abs nF} `{!IsNormedModule G abs nG}
+  (A : E -> F) (B : F -> G) `{!IsBoundedLinear nE nF A} `{!IsBoundedLinear nF nG B}
+  : op_norm abs nE nG (fun v => B (A v)) ≤ op_norm abs nF nG B * op_norm abs nE nF A.
+```
+
+**Already in Quince.**
+
+- `Algebra/Module.IsLeftModule`, `Scalar`, `scalar_self` (`Scalar R R`
+  as `mult`); `Algebra/ModuleHom.IsModuleHom`, `modulehom_zero`.
+- `Topology/Metric.IsMetric`; `Topology/CompleteMetric.IsCauchy`,
+  `IsComplete`, `lim_complete`, `iscomplete_R`.
+- `Topology/InnerNorm`: `inner_norm`, `inner_norm_nonneg`,
+  `inner_norm_zero_eq`, `inner_norm_scalar`, `inner_norm_triangle`,
+  `inner_dist`; these are `isnormed_inner`'s fields. `Topology/Hilbert`:
+  `IsHilbert`, `iscomplete_dot`, `ishilbert_dot`; `Measure/L2Hilbert`:
+  `ishilbert_l2` (under `HasTrChoice 0 nat`).
+- `Topology/LinearFunctional.IsBounded`, `continuous_of_bounded`,
+  `bounded_of_continuous`, the model for step 6.
+- `Analysis/ComplexModulus`: `Cmod_nonneg`, `Cmod_zero_eq`, `Cmod_mult`,
+  `Cmod_triangle`, `Cmod_C_of_R`; `Reals/Abs` and `AbsTriangle`:
+  `Rabs_pos`, `Rabs_R0`, `Rabs_eq_0`, `Rabs_mult`, `Rabs_triang`. These
+  are the two `IsAbsValue` instances.
+- `Reals/Completeness.completeness`, `is_lub`, `bound`.
+- No normed-space, operator-norm or absolute-value class exists
+  (`grep` for `IsNormed`, `IsBanach`, `op_norm`, `IsAbsValue`); no
+  `Scalar R C` instance exists.
+
+**Obstacles.**
+
+- This is the definitive shape that section 23's hint asked for. It
+  agrees with the shape section 23 proposed, which is its real case; the
+  differences are these. (1) `IsNormed V nrm` is a notation for
+  `IsNormedModule V Rabs nrm`, the class over any scalars with an
+  absolute value, with the same field names. (2) `IsBanach V nrm` is a
+  notation for `IsBanachModule V Rabs nrm` in the same way. (3)
+  `IsBoundedLinear`, and row (b)'s `IsBoundedMultilinear`, take the
+  scalars as an implicit `K`, inferred from the `Scalar` instances. The
+  reason is that the Banach algebra and Gelfand rows need complex
+  scalars, and a separate complex class later would be a second
+  definition of a normed space, which `hierarchy.md` forbids. Section
+  23's eight scratch files were compiled with their shape block replaced
+  by this hint's declarations, unchanged otherwise, and all eight
+  typecheck at `05b6a89`: in a context with only `Scalar R V`, instance
+  search fills `K := R`.
+- `normed_nonneg` follows from the other fields
+  (`0 = nrm (v − v) ≤ 2 nrm v`); it stays a field because section 23's
+  statements name it and Axler's norms take values in `[0, ∞)`.
+- The names avoid `norm_zero`, which `LinearAlgebra/EuclideanNorm`
+  declares for `R`ⁿ (as section 23 noted for `norm_nonneg` and
+  `norm_triangle`).
+- A context with both `Scalar R V` and `Scalar C V` (a complex space
+  seen as a real one) makes `K` ambiguous in `IsBoundedLinear`; give
+  `(K := C)` there.
+- `Admitted` statements in a section take every section variable, so
+  an instance stated after a section's `Context `{Funext}` cannot fire
+  in a lemma without `Funext`. The scratch file met this with
+  `isboundedlinear_compose`; state such instances before the `Funext`
+  context, or prove them, so that the proof decides what they take.
+- `Scalar R C` makes `C` a real vector space; `scalar_self` already
+  gives `Scalar C C`. A file holding both must not let instance search
+  choose the wrong one for a real statement.
+- The layer: normed spaces live in `Functional/`, which imports
+  `Topology/`, so `isnormed_inner` and `isbanach_hilbert` live there
+  too, beside the classes. `C`'s instances also live in `Functional/`,
+  as `imports-and-layers.md` says (`C` is a normed field there).
+
+**Split.** (a1) the classes, steps 1–3, `ismetric_norm_dist` and the
+instances; (a2) bounded linear maps, the operator norm, continuity and
+`isbounded_iff`, steps 4–6; (a3) `BoundedLinear`, its norm and its
+completeness, step 7. Each is one batch.
+
+**Checked against.** Axler, pp. 163–169 (text); the statements
+typechecked at `05b6a89`, and section 23's eight scratch files over them.
+
+## Normed spaces (b)
+
+**Statements.**
+
+- Wang, 1.2, pp. 2–3: a `k`-linear map `f` is continuous exactly when
+  `|f(x₁, …, x_k)| ≤ C |x₁| ⋯ |x_k|` for some `C`; its norm is defined
+  as for linear maps; `φ ↦ f_φ`, `f_φ(x₁, …, x_k) = φ(x₁)(x₂, …, x_k)`,
+  is a bijective linear map `L(E₁, L(E₂, …, E_k; G)) → L(E₁, …, E_k; G)`,
+  and its Exercise 4 says it preserves the norm. Wang's 1.1, p. 2,
+  Exercise 1: `L(E, F)` is Banach when `F` is.
+- Lebl, 8.2, p. 32, Exercise 8.2.12: for a finite-dimensional normed
+  space with basis `x₁, …, x_n`, `c ↦ ‖Σ cⱼ xⱼ‖` is continuous on `R`ⁿ,
+  and bounded above and below by positive numbers on the Euclidean unit
+  sphere; part (d), with Proposition 8.2.4, p. 22: every linear map out
+  of a finite-dimensional normed space is bounded.
+- Lebl, p. 33, Exercise 8.2.13: `m ‖c‖ ≤ ‖Σ cⱼ xⱼ‖ ≤ M ‖c‖` with
+  `m, M > 0`; any two norms on a finite-dimensional space are
+  equivalent, and give the same open sets.
+- The row's Dieudonné, chapter V ("Normed spaces"; the title from the
+  table of contents only), was not read.
+
+**Route.**
+
+1. Bounded multilinear maps refine `Tensor/Multilinear.IsMultilinear`
+   with a constant, as section 23's hint proposed, now over any `K`.
+   Their norm is a supremum by `completeness`, as for `op_norm`, and
+   `BoundedMultilinear k` is a normed space, complete when `F` is.
+2. Currying takes the last argument, because `Tensor/MultilinearExpand`'s
+   `fjoin vs x` puts `x` last and section 23's derivative towers use it:
+   `ml_curry Q x vs = Q (fjoin vs x)`. Wang curries the first argument;
+   the two differ by a permutation of the arguments, and the last is
+   cheaper here.
+3. The curried map is bounded linear into `BoundedMultilinear k` with
+   the same norm (Wang's Exercise 4): `≤` from `ml_norm_le`, `≥` by
+   taking the supremum in two stages. `ml_uncurry` inverts it.
+4. A positive continuous function on a compact set has a positive lower
+   bound, with no choice and no attained minimum: the open sets
+   `{x | f x > 1/(n+1)}` cover the set, a finite subcover has a largest
+   index, and its reciprocal is the bound. This replaces Lebl's
+   extreme-value step, since Quince has no attained minimum on a compact
+   set of `R`ⁿ.
+5. All norms on `R`ⁿ are equivalent to the Euclidean norm: the upper
+   bound `nrm v ≤ (Σ nrm eⱼ) · ‖v‖` by the triangle inequality and
+   `|vⱼ| ≤ ‖v‖` (`Hilbert.coord_le_norm`); so `nrm` is continuous for the
+   Euclidean metric; the unit sphere is compact by
+   `EuclideanCompact.heine_borel_euclid`; step 4 gives the lower bound.
+   Any two norms are then equivalent, and every norm on `R`ⁿ is complete
+   because the Euclidean one is (`iscomplete_dot`).
+6. A space with a basis `vs` (independent and spanning,
+   `LinearAlgebra/VectorSpace`) is isomorphic to `R`ⁿ by
+   `Algebra/FreeModuleRec.fvec_rec`;
+   transporting the norm gives completeness and the boundedness of every
+   linear map out of it (Lebl's Proposition 8.2.4 in general).
+
+**Lemmas in build order.**
+
+```coq
+(* proposed shape; section 23's, over any K *)
+Class IsBoundedMultilinear {K E F : Type} `{Plus E, Scalar K E} `{Plus F, Scalar K F}
+  (nE : E -> R) (nF : F -> R) {k : nat} (Q : (Fin k -> E) -> F) := {
+  bml_multilinear :: IsMultilinear (R := K) (M := fun _ => E) Q ;
+  bml_const : merely {c : R & prod (0 ≤ c)
+    (forall vs, nF (Q vs) ≤ c * prod_fin k (fun i => nE (vs i)))} }.
+
+(* in a section over K, IsCommutativeRing K, IsAbsValue abs,
+   IsNormedModule E abs nE, IsNormedModule F abs nF *)
+Definition ml_set {k : nat} (Q : (Fin k -> E) -> F) : R -> HProp
+  := fun r => Build_HProp (merely {vs : Fin k -> E &
+       prod (forall i, nE (vs i) ≤ 1) (r = nF (Q vs))}).
+Lemma ml_set_bound {k : nat} (Q : (Fin k -> E) -> F) `{!IsBoundedMultilinear nE nF Q}
+  : bound (ml_set Q).
+Lemma ml_set_inhabited {k : nat} (Q : (Fin k -> E) -> F) : merely {r : R & ml_set Q r}.
+Definition ml_norm {k : nat} (Q : (Fin k -> E) -> F) `{!IsBoundedMultilinear nE nF Q} : R
+  := (completeness (ml_set Q) (ml_set_bound Q) (ml_set_inhabited Q)).1.
+Lemma ml_norm_le {k : nat} (Q : (Fin k -> E) -> F) `{!IsBoundedMultilinear nE nF Q}
+  (vs : Fin k -> E) : nF (Q vs) ≤ ml_norm Q * prod_fin k (fun i => nE (vs i)).
+(* proposed shape *)
+Record BoundedMultilinear (k : nat) := {
+  bml_map :> (Fin k -> E) -> F ;
+  bml_bounded :: IsBoundedMultilinear nE nF bml_map }.
+Definition bml_norm {k : nat} (Q : BoundedMultilinear k) : R := ml_norm Q.
+Global Instance isboundedmultilinear_plus {k : nat} (Q P : (Fin k -> E) -> F)
+  `{!IsBoundedMultilinear nE nF Q} `{!IsBoundedMultilinear nE nF P}
+  : IsBoundedMultilinear nE nF (fun vs => Q vs + P vs).
+Global Instance isboundedmultilinear_scalar {k : nat} (c : K) (Q : (Fin k -> E) -> F)
+  `{!IsBoundedMultilinear nE nF Q} : IsBoundedMultilinear nE nF (fun vs => scalar c (Q vs)).
+Global Instance isboundedmultilinear_zero {k : nat}
+  : IsBoundedMultilinear (K := K) (k := k) nE nF (fun _ => 0).
+Lemma isboundedmultilinear_neg {k : nat} (Q : (Fin k -> E) -> F)
+  `{!IsBoundedMultilinear nE nF Q} : IsBoundedMultilinear nE nF (fun vs => - Q vs).
+(* plus_bml, zero_bml, neg_bml, scalar_bml as for BoundedLinear *)
+Global Instance isnormedmodule_bml `{Funext} {k : nat}
+  : IsNormedModule (BoundedMultilinear k) abs bml_norm.
+Theorem iscomplete_bml `{Funext} {k : nat} `{!IsComplete (norm_dist nF)}
+  : IsComplete (norm_dist (bml_norm (k := k))).
+
+(* with Funext, which fjoin takes *)
+Definition ml_curry {k : nat} (Q : (Fin (S k) -> E) -> F) (x : E) : (Fin k -> E) -> F
+  := fun vs => Q (fjoin vs x).
+Global Instance isboundedmultilinear_curry {k : nat} (Q : (Fin (S k) -> E) -> F)
+  `{!IsBoundedMultilinear nE nF Q} (x : E) : IsBoundedMultilinear nE nF (ml_curry Q x).
+Definition bml_curry {k : nat} (Q : BoundedMultilinear (S k)) (x : E) : BoundedMultilinear k
+  := Build_BoundedMultilinear k (ml_curry Q x) _.
+Global Instance isboundedlinear_bml_curry {k : nat} (Q : BoundedMultilinear (S k))
+  : IsBoundedLinear nE bml_norm (bml_curry Q).
+Theorem op_norm_bml_curry {k : nat} (Q : BoundedMultilinear (S k))
+  : op_norm abs nE bml_norm (bml_curry Q) = bml_norm Q.
+Definition ml_uncurry {k : nat} (L : E -> BoundedMultilinear k) : (Fin (S k) -> E) -> F
+  := fun vs => L (vs (inr tt)) (fun i => vs (inl i)).
+Global Instance isboundedmultilinear_uncurry {k : nat}
+  (L : E -> BoundedMultilinear k) `{!IsBoundedLinear nE bml_norm L}
+  : IsBoundedMultilinear nE nF (ml_uncurry L).
+Lemma ml_uncurry_curry {k : nat} (Q : BoundedMultilinear (S k)) (vs : Fin (S k) -> E)
+  : ml_uncurry (bml_curry Q) vs = Q vs.
+Lemma ml_curry_uncurry {k : nat} (L : E -> BoundedMultilinear k) `{!IsBoundedLinear nE bml_norm L}
+  (x : E) (vs : Fin k -> E) : ml_curry (ml_uncurry L) x vs = L x vs.
+
+(* finite-dimensional spaces, over R *)
+Lemma compact_pos_lower `{Funext} {X : Type} `{Open X} (C : X -> HProp) (cC : IsCompact C)
+  (f : X -> R) (cf : @IsContinuous X R _ open_R f) (hp : forall x, C x -> 0 < f x)
+  : merely {m : R & prod (0 < m) (forall x, C x -> m ≤ f x)}.
+(* in a section over Funext and n; local Open (fvec n) := open_metric (inner_dist dot) *)
+Definition unit_sphere : fvec (R := R) n -> HProp
+  := fun v => Build_HProp (inner_norm dot v = 1).
+Lemma compact_unit_sphere `{ExcludedMiddle} : IsCompact unit_sphere.
+(* and a norm nrm with IsNormed (fvec n) nrm *)
+Lemma norm_le_euclid : merely {M : R & prod (0 ≤ M) (forall v, nrm v ≤ M * inner_norm dot v)}.
+Lemma continuous_norm_euclid : @IsContinuous _ R _ open_R nrm.
+Theorem norm_equiv_euclid `{ExcludedMiddle}
+  : merely {m : R & {M : R & prod (prod (0 < m) (0 < M))
+      (forall v, prod (m * inner_norm dot v ≤ nrm v) (nrm v ≤ M * inner_norm dot v))}}.
+Theorem norm_equiv `{ExcludedMiddle} (nrm' : fvec (R := R) n -> R)
+  `{!IsNormed (fvec (R := R) n) nrm'}
+  : merely {m : R & {M : R & prod (prod (0 < m) (0 < M))
+      (forall v, prod (m * nrm v ≤ nrm' v) (nrm' v ≤ M * nrm v))}}.
+Theorem iscomplete_fvec_norm `{ExcludedMiddle} : IsComplete (norm_dist nrm).
+(* in a section over Funext, ExcludedMiddle, IsNormed V nV, IsNormed W nW, and a basis
+   vs : Fin n -> V with li : lin_indep (R := R) vs, sp : forall v, span (R := R) vs v *)
+Theorem iscomplete_finite_dim : IsComplete (norm_dist nV).
+Theorem isboundedlinear_finite_dim (A : V -> W) `{!IsModuleHom (R := R) A}
+  : IsBoundedLinear nV nW A.
+```
+
+**Already in Quince.**
+
+- `Tensor/Multilinear`: `IsMultilinear`, `fupdate`, `multilinear_zero`;
+  `Tensor/MultilinearExpand`: `fjoin`, `fjoin_eta`;
+  `LinearAlgebra/PermSum.prod_fin`.
+- `Topology/EuclideanCompact.heine_borel_euclid` (under `Funext` and
+  `ExcludedMiddle`) and `inner_dist_le_sup`; `Topology/Compact.IsCompact`;
+  `Topology/RealContinuous.open_lt` and `continuous_real_*`, for step 4.
+- `Topology/Hilbert.coord_le_norm`, `iscomplete_dot`, `ishilbert_dot`.
+- `LinearAlgebra/VectorSpace`: `span`, `lin_indep`, `span_fbasis`,
+  `lin_indep_fbasis`; `Algebra/FreeModuleRec.fvec_rec`.
+- `Analysis/FrechetDerivative` and `VectorBounds` hold the `R`ⁿ bound
+  `|L h|² ≤ K |h|²` for matrices; `isboundedlinear_finite_dim` is its
+  general form.
+
+**Obstacles.**
+
+- The row names section 12's compact metric spaces row (absent) as a
+  prerequisite. The route uses only Heine–Borel for `R`ⁿ, which is
+  present (`Topology/EuclideanCompact`), and the lower bound of step 4,
+  which is a lemma of this node; the compact metric spaces row is not
+  needed, and the corrected row says so.
+- `heine_borel_euclid` takes `ExcludedMiddle`, so norm equivalence does
+  too; Bishop's school proves it constructively, but that route is not
+  read here.
+- `fjoin` takes `Funext`, so the currying statements sit under it.
+- The dependency on section 16 is `IsMultilinear` over a constant family
+  of modules `M := fun _ => E`; Wang's spaces may differ (`E₁, …, E_k`),
+  which section 23 does not need. State the general family only if a
+  later row needs it.
+
+**Split.** (b1) bounded multilinear maps, their norm and completeness;
+(b2) currying and its isometry; (b3) step 4, norm equivalence on `R`ⁿ and
+completeness; (b4) spaces with a basis. (b1) and (b2) are section 23's
+prerequisite for its higher derivatives; (b3) and (b4) are one batch.
+
+**Checked against.** Wang, pp. 2–3 (text); Lebl, version 6.3, pp. 22
+and 32–33 (text, and p. 33 rendered); step 4 is this hint's suggestion;
+Dieudonné not read; the statements typechecked at `05b6a89`.
+
+## Hahn–Banach (a)
+
+**Statements.**
+
+- Axler, 6.63 (Extension Lemma), p. 178: on a real normed space, a
+  bounded functional `ψ` on a subspace `U` extends to `U + Rh`, for
+  `h ∉ U`, with the same norm. The value `c` at `h` must lie between
+  `sup_f (−‖ψ‖ ‖f + h‖ − ψ f)` and `inf_f (‖ψ‖ ‖f + h‖ − ψ f)`, which
+  6.66 shows to be ordered.
+- Axler, 6.69 (Hahn–Banach), p. 179: a bounded functional on a subspace
+  of a normed space extends to the whole space with the same norm. The
+  proof uses Zorn's lemma for `F = R`, and the real part for `F = C`.
+- nLab, "Hahn-Banach theorem", foundational issues: for separable
+  spaces, with a continuous bound, the theorem holds constructively from
+  dependent choice; the full theorem follows from the ultrafilter
+  theorem.
+- Bishop and Bridges, chapter 7, the row's constructive source, was not
+  read.
+
+**Route.** Under `ExcludedMiddle` the separable case needs no choice at
+all; this route is this hint's, assembled from Axler's lemma.
+
+1. Represent a functional on a subspace `U` as a total map that is
+   linear on `U` and dominated there by `c · nrm` (`linear_on`,
+   `dominated_on`), so extensions compare as maps on `V`.
+2. One step (Axler 6.63): take the value at `h` to be the supremum of
+   Axler's lower bounds, which `completeness` returns as data. Decide
+   whether `h ∈ U` by `ExcludedMiddle`; if not, the decomposition
+   `u + a h` is unique, so `a` is data too.
+3. Along a dense sequence `s` (the separability witness, untruncated
+   because the goal is a proposition): extend from `U` to
+   `U + span(s₀, …, s_{n−1})` by recursion on `n`. Each step is
+   determined, so the sequence of extensions is a definition, not a
+   choice; later extensions agree with earlier ones.
+4. The union `W` of these subspaces is dense, and the extension is
+   `c`-Lipschitz on it. Extend to `V` by the McShane formula
+   `Φ v = sup_{w ∈ W} (φ w − c ‖w − v‖)`, again a supremum, so no
+   approximating sequence is chosen. `Φ` agrees with `φ` on `W`, is
+   `c`-Lipschitz, and is linear because it is linear on a dense set
+   and continuous.
+5. The theorem: `Φ` extends `ψ` and `|Φ v| ≤ c ‖v‖`.
+
+**Lemmas in build order.**
+
+```coq
+(* proposed shape *)
+Definition IsSeparable {X : Type} (d : X -> X -> R) : Type
+  := merely {s : nat -> X & forall (x : X) (e : R), 0 < e -> merely {n : nat & d x (s n) < e}}.
+
+(* in a section over Funext, IsNormed V nrm, c with 0 ≤ c *)
+Definition linear_on (U : V -> HProp) (phi : V -> R) : Type
+  := forall (a b : R) (u v : V), U u -> U v
+     -> phi (scalar a u + scalar b v) = a * phi u + b * phi v.
+Definition dominated_on (U : V -> HProp) (phi : V -> R) : Type
+  := forall u, U u -> Rabs (phi u) ≤ c * nrm u.
+Definition add_line (U : V -> HProp) (h : V) : V -> HProp
+  := fun v => Build_HProp (merely {u : V & {a : R & prod (U u) (v = u + scalar a h)}}).
+Lemma issubmodule_add_line (U : V -> HProp) `{!IsSubmodule (R := R) U} (h : V)
+  : IsSubmodule (R := R) (add_line U h).
+Lemma add_line_incl (U : V -> HProp) (h u : V) (hu : U u) : add_line U h u.
+Lemma extension_constant (U : V -> HProp) `{!IsSubmodule (R := R) U} (phi : V -> R)
+  (lp : linear_on U phi) (dp : dominated_on U phi) (h : V)
+  : {a : R & forall u, U u -> Rabs (phi u + a) ≤ c * nrm (u + h)}.
+Definition extend_line `{ExcludedMiddle} (U : V -> HProp) `{!IsSubmodule (R := R) U}
+  (phi : V -> R) (lp : linear_on U phi) (dp : dominated_on U phi) (h : V)
+  : {phi' : V -> R & prod (prod (linear_on (add_line U h) phi') (dominated_on (add_line U h) phi'))
+      (forall u, U u -> phi' u = phi u)}.
+Fixpoint span_seq (U : V -> HProp) (s : nat -> V) (n : nat) : V -> HProp
+  := match n with
+     | O => U
+     | S m => add_line (span_seq U s m) (s m)
+     end.
+Global Instance issubmodule_span_seq (U : V -> HProp) `{!IsSubmodule (R := R) U}
+  (s : nat -> V) (n : nat) : IsSubmodule (R := R) (span_seq U s n).
+Definition extend_seq `{ExcludedMiddle} (U : V -> HProp) `{!IsSubmodule (R := R) U}
+  (phi : V -> R) (lp : linear_on U phi) (dp : dominated_on U phi) (s : nat -> V) (n : nat)
+  : {phi' : V -> R & prod (prod (linear_on (span_seq U s n) phi')
+      (dominated_on (span_seq U s n) phi')) (forall u, U u -> phi' u = phi u)}.
+Lemma extend_seq_agree `{ExcludedMiddle} (U : V -> HProp) `{!IsSubmodule (R := R) U}
+  (phi : V -> R) (lp : linear_on U phi) (dp : dominated_on U phi) (s : nat -> V)
+  (m n : nat) (hmn : (m <= n)%nat) (v : V) (hv : span_seq U s m v)
+  : (extend_seq U phi lp dp s n).1 v = (extend_seq U phi lp dp s m).1 v.
+Definition mcshane_set (W : V -> HProp) (phi : V -> R) (v : V) : R -> HProp
+  := fun r => Build_HProp (merely {u : V & prod (W u) (r = phi u - c * nrm (u - v))}).
+Lemma mcshane_bound (W : V -> HProp) `{!IsSubmodule (R := R) W} (phi : V -> R)
+  (lp : linear_on W phi) (dp : dominated_on W phi) (v : V) : bound (mcshane_set W phi v).
+Lemma mcshane_inhabited (W : V -> HProp) `{!IsSubmodule (R := R) W} (phi : V -> R) (v : V)
+  : merely {r : R & mcshane_set W phi v r}.
+Definition mcshane (W : V -> HProp) `{!IsSubmodule (R := R) W} (phi : V -> R)
+  (lp : linear_on W phi) (dp : dominated_on W phi) (v : V) : R
+  := (completeness (mcshane_set W phi v) (mcshane_bound W phi lp dp v)
+        (mcshane_inhabited W phi v)).1.
+Lemma mcshane_on (W : V -> HProp) `{!IsSubmodule (R := R) W} (phi : V -> R)
+  (lp : linear_on W phi) (dp : dominated_on W phi) (w : V) (hw : W w)
+  : mcshane W phi lp dp w = phi w.
+Lemma mcshane_lipschitz (W : V -> HProp) `{!IsSubmodule (R := R) W} (phi : V -> R)
+  (lp : linear_on W phi) (dp : dominated_on W phi) (v w : V)
+  : Rabs (mcshane W phi lp dp v - mcshane W phi lp dp w) ≤ c * nrm (v - w).
+Theorem mcshane_linear (W : V -> HProp) `{!IsSubmodule (R := R) W} (phi : V -> R)
+  (lp : linear_on W phi) (dp : dominated_on W phi)
+  (dW : forall (v : V) (e : R), 0 < e -> merely {w : V & prod (W w) (nrm (v - w) < e)})
+  : IsModuleHom (R := R) (mcshane W phi lp dp).
+Theorem hahn_banach_separable `{ExcludedMiddle} (sep : IsSeparable (norm_dist nrm))
+  (U : V -> HProp) `{!IsSubmodule (R := R) U} (psi : submodule_carrier U -> R)
+  `{!IsModuleHom (R := R) psi} (hb : forall u : submodule_carrier U, Rabs (psi u) ≤ c * nrm u.1)
+  : merely {phi : V -> R & prod (prod (IsModuleHom (R := R) phi)
+      (forall u : submodule_carrier U, phi u.1 = psi u)) (forall v, Rabs (phi v) ≤ c * nrm v)}.
+```
+
+**Already in Quince.**
+
+- `Algebra/Submodule`: `IsSubmodule`, `submodule_carrier` with its module
+  instances, `issubmodule_criterion`, `issubmodule_sum`.
+- `Reals/Completeness.completeness`, for steps 2 and 4.
+- `Topology/LinearFunctional.kernel_hprop` and `closed_kernel`;
+  `Topology/Riesz.riesz` is the Hilbert-space case of the theorem, with
+  `ExcludedMiddle` and `HasTrChoice 0 nat`.
+- No separability notion exists (`grep` for `separable`).
+
+**Obstacles.**
+
+- The row says "with dependent choice". The route above takes
+  `ExcludedMiddle` and no choice principle: every step picks a supremum
+  or recurses deterministically. Dependent choice is what Bishop and
+  Bridges need without excluded middle (from memory; the nLab page says
+  the constructive proof uses dependent choice). The node's scope needs
+  no change, but its hypothesis can be weaker than the row says; the
+  planning session should state the theorem without `HasDependentChoice`
+  if the route holds, and reword the node's name to match; the
+  corrected row leaves the name alone.
+- The bound is `c · nrm`, not the norm of `ψ`: stating it for any `c`
+  avoids the operator norm on a subspace, and `op_norm_least` turns it
+  into norm preservation.
+- Step 2 builds a map defined by cases on `ExcludedMiddle`; such a map
+  does not compute, so state its properties by lemmas, never by
+  `idpath`.
+
+**Split.** (a1) steps 1–2, one-step extension; (a2) steps 3–5. One
+batch each.
+
+**Checked against.** Axler, pp. 178–179 (text); nLab "Hahn-Banach
+theorem" (source); the choice-free route is this hint's suggestion;
+Bishop and Bridges not read; the statements typechecked at `05b6a89`.
+
+## Hahn–Banach (b)
+
+**Statements.** The extension theorem of Hahn–Banach (a), Axler 6.69,
+for any real normed space, under section 12's prime filter class. The
+row's Luxemburg (1962) and Pincus (1974) were not read; that the theorem
+follows from the Boolean prime ideal theorem and is strictly weaker is
+from the row and from memory.
+
+**Route.** This route is from memory of the ultrafilter proof, adapted
+so that the limit is a supremum.
+
+1. For a finite list `l` of vectors, extend `ψ` to `U + span l` by
+   finitely many steps of (a)'s `extend_line`; no choice.
+2. Let `E_l` be the set of maps `V → R` that are linear and dominated on
+   `U + span l` and extend `ψ`. Each is inhabited, and a finite meet
+   `E_{l₁} ⊓ ⋯ ⊓ E_{l_k}` contains `E_{l₁ ++ ⋯ ++ l_k}`, so no finite
+   meet is `⊥`.
+3. Section 12's `HasPrimeFilters` on the subsets of `V → R` gives a
+   lattice homomorphism `h` into `Bool` sending every `E_l` to `true`:
+   an ultrafilter on the candidate maps.
+4. The limit along `h` at `v` is `sup {t | h {φ | t ≤ φ v} = true}`,
+   data by `completeness` (bounded by `c ‖v‖`, since `E_[v]` forces
+   `|φ v| ≤ c ‖v‖`). For every `ε > 0`, the set of maps within `ε` of
+   it is sent to `true`.
+5. Linearity, the bound and the extension pass to the limit, because
+   each is a condition at finitely many vectors that holds on some
+   `E_l`, and `h` preserves finite meets.
+
+**Lemmas in build order.**
+
+```coq
+(* section 12's proposed shapes (the Stone hint), reused unchanged *)
+Class IsBoundedLatticeHom {A B : Type} `{Meet A, Join A, Top A, Bot A}
+  `{Meet B, Join B, Top B, Bot B} (f : A -> B) := {
+  hom_meet : forall x y, f (x ⊓ y) = f x ⊓ f y ;
+  hom_join : forall x y, f (x ⊔ y) = f x ⊔ f y ;
+  hom_top : f ⊤ = ⊤ ;
+  hom_bot : f ⊥ = ⊥ }.
+Fixpoint list_meet {B I : Type} `{Meet B, Top B} (c : I -> B) (l : list I) : B
+  := match l with
+     | nil => ⊤
+     | i :: l => c i ⊓ list_meet c l
+     end.
+Class HasPrimeFilters (B : Type) `{Meet B, Join B, Top B, Bot B} :=
+  prime_filter_above : forall (I : Type) (c : I -> B), (forall l : list I, list_meet c l <> ⊥)
+    -> merely {h : B -> Bool & (IsBoundedLatticeHom h * forall i, h (c i) = true)%type}.
+Global Instance isbooleanalgebra_subset `{ExcludedMiddle} `{Univalence} (X : Type)
+  : IsBooleanAlgebra (X -> HProp).
+
+(* in a section over Univalence, ExcludedMiddle, IsNormed V nrm, c, U a submodule,
+   psi : submodule_carrier U -> R linear with |psi u| ≤ c * nrm u.1 *)
+Fixpoint span_list (l : list V) : V -> HProp
+  := match l with
+     | nil => U
+     | h :: l => add_line (span_list l) h
+     end.
+Definition extension_set (l : list V) : (V -> R) -> HProp
+  := fun phi => Build_HProp (merely (prod (prod (linear_on (span_list l) phi)
+       (dominated_on nrm c (span_list l) phi)) (forall u : submodule_carrier U, phi u.1 = psi u))).
+Lemma extension_set_inhabited (l : list V) : merely {phi : V -> R & extension_set l phi}.
+Lemma extension_set_meet (ls : list (list V)) : list_meet extension_set ls <> ⊥.
+(* with HasPrimeFilters ((V -> R) -> HProp) *)
+Definition ultra_set (h : ((V -> R) -> HProp) -> Bool) (v : V) : R -> HProp
+  := fun t => Build_HProp (h (fun phi => Build_HProp (t ≤ phi v)) = true).
+Lemma ultra_set_bound (h : ((V -> R) -> HProp) -> Bool) `{!IsBoundedLatticeHom h}
+  (hE : forall l, h (extension_set l) = true) (v : V) : bound (ultra_set h v).
+Lemma ultra_set_inhabited (h : ((V -> R) -> HProp) -> Bool) `{!IsBoundedLatticeHom h}
+  (hE : forall l, h (extension_set l) = true) (v : V) : merely {t : R & ultra_set h v t}.
+Definition ultra_limit (h : ((V -> R) -> HProp) -> Bool) `{!IsBoundedLatticeHom h}
+  (hE : forall l, h (extension_set l) = true) (v : V) : R
+  := (completeness (ultra_set h v) (ultra_set_bound h hE v) (ultra_set_inhabited h hE v)).1.
+Lemma ultra_limit_near (h : ((V -> R) -> HProp) -> Bool) `{!IsBoundedLatticeHom h}
+  (hE : forall l, h (extension_set l) = true) (v : V) (e : R) (he : 0 < e)
+  : h (fun phi => Build_HProp (Rabs (phi v - ultra_limit h hE v) < e)) = true.
+Theorem hahn_banach_prime
+  : merely {phi : V -> R & prod (prod (IsModuleHom (R := R) phi)
+      (forall u : submodule_carrier U, phi u.1 = psi u)) (forall v, Rabs (phi v) ≤ c * nrm v)}.
+```
+
+**Already in Quince.**
+
+- `Hierarchy/Subsets`: `meet_subset`, `join_subset`, `top_subset`,
+  `bot_subset`, the operations `HasPrimeFilters` needs on
+  `(V → R) → HProp`; `Hierarchy/BooleanAlgebra` for `compl`.
+- Everything of Hahn–Banach (a) except the separability steps.
+
+**Obstacles.**
+
+- `HasPrimeFilters` and `isbooleanalgebra_subset` are section 12's
+  proposed shapes (Stone's representation theorem, parts (a) and (c));
+  this node waits for that class, so the corrected row names it as a
+  prerequisite. Section 12's hint already asks that the class be defined
+  once where both rows can import it.
+- The family is indexed by `list V`, an index type the class quantifies
+  over; section 12's hint asks to check such instantiations, and this
+  is one.
+- `Univalence` enters through `isbooleanalgebra_subset`; step 5 needs
+  only `h`'s preservation of meets and complements.
+- The complex case (Axler 6.69, second half) applies this to the real
+  part `Re ψ` and sets `φ f = Re-ext f − i · Re-ext (i f)`. The Banach
+  algebra row needs it, to separate points of a complex Banach space.
+
+**Split.** (b1) steps 1–2; (b2) steps 3–5 and the complex case. One
+batch each, after section 12's prime filter class.
+
+**Checked against.** Axler, pp. 178–180 (text); the route is from
+memory; Luxemburg and Pincus not read; the statements typechecked at
+`05b6a89`.
+
+## The uniform boundedness principle
+
+**Statements.** Axler, section 6E:
+
+- 6.86 (Principle of Uniform Boundedness), p. 190: `V` Banach, `W`
+  normed, `𝒜` a family of bounded linear maps with
+  `sup {‖Tf‖ : T ∈ 𝒜} < ∞` for each `f`; then `sup {‖T‖ : T ∈ 𝒜} < ∞`.
+  The proof covers `V` by the closed sets
+  `V_n = {f : ‖Tf‖ ≤ n for all T}`, gets a ball `B(h, r) ⊆ V_n` from
+  Baire, and bounds `‖T‖ ≤ 2n/r`.
+- 6.81 (Open Mapping Theorem), p. 186: a bounded linear map of a Banach
+  space onto a Banach space maps open sets to open sets.
+- 6.83 (Bounded Inverse Theorem), p. 188; 6.85 (Closed Graph Theorem),
+  p. 189: a linear map between Banach spaces is bounded exactly when its
+  graph is closed.
+
+**Route.**
+
+1. Uniform boundedness, as Axler: the level sets are closed (each
+   `‖T ·‖` is continuous), they cover `V`, so section 12's
+   `baire_closed` gives one with nonempty interior, and the ball gives
+   the bound. Getting from "not every level set has empty interior" to
+   a ball needs `ExcludedMiddle`.
+2. Open mapping, first half: Baire applied to `W = ∪ k · T(B)` gives a
+   ball `B(0, r)` inside the closure of `T(B)`.
+3. Second half: given `g` with `‖g‖ < r/2`, build partial sums `s_k`
+   in `V` with `‖g − T s_k‖ < r 2^{−k}` and `‖s_{k+1} − s_k‖ ≤ 2^{−k}`;
+   each step picks a point merely given by step 2, so the sequence comes
+   from staged dependent choice at `nat * V`. The partial sums are
+   Cauchy and their limit maps to `g`.
+4. Bounded inverse: open mapping applied to `T`.
+5. Closed graph, in sequential form: for a linear `T` whose graph is
+   sequentially closed, the graph norm `‖v‖ + ‖Tv‖` is complete, the
+   identity from it to `V`'s norm is a bounded bijection, and step 4
+   bounds its inverse. This avoids the product space `V × W`, which
+   needs a product module that Quince lacks (section 23's hint met the
+   same gap).
+
+**Lemmas in build order.**
+
+```coq
+(* section 12's proposed shapes (the Baire hint), reused unchanged *)
+Class HasDependentChoice (A : Type) :=
+  dependent_choice : forall (Rel : A -> A -> HProp), (forall a, merely {b : A & Rel a b})
+    -> forall a0 : A, merely {u : nat -> A & ((u 0%nat = a0) * forall n, Rel (u n) (u (S n)))%type}.
+Definition closed_ball (x : X) (r : R) : X -> HProp := fun y => Build_HProp (d x y ≤ r).
+Definition empty_interior (F : X -> HProp) : Type
+  := forall (x : X) (e : R), 0 < e -> ~ subset (ball d x e) F.
+Theorem baire_closed `{ExcludedMiddle} `{HasDependentChoice (nat * (X * R))%type} (h : merely X)
+  (F : nat -> X -> HProp) (cF : forall n, closed (F n)) (iF : forall n, empty_interior (F n))
+  : ~ (forall x, merely {n : nat & F n x}).
+
+(* in a section over Funext, ExcludedMiddle, IsBanach V nV, IsNormed W nW;
+   local Open V and W from norm_dist *)
+Definition level_set {I : Type} (T : I -> V -> W) (n : nat) : V -> HProp
+  := fun v => Build_HProp (forall i, nW (T i v) ≤ INR n).
+Lemma closed_level_set {I : Type} (T : I -> V -> W)
+  (bT : forall i, IsBoundedLinear nV nW (T i)) (n : nat) : closed (level_set T n).
+Lemma level_set_cover {I : Type} (T : I -> V -> W)
+  (pb : forall v, merely {M : R & forall i, nW (T i v) ≤ M}) (v : V)
+  : merely {n : nat & level_set T n v}.
+Lemma ball_in_level_bound {I : Type} (T : I -> V -> W)
+  (bT : forall i, IsBoundedLinear nV nW (T i)) (n : nat) (x : V) (e : R) (he : 0 < e)
+  (hs : subset (ball (norm_dist nV) x e) (level_set T n))
+  : forall i v, nW (T i v) ≤ (2 * INR n / e) * nV v.
+Theorem uniform_boundedness `{HasDependentChoice (nat * (V * R))%type} {I : Type}
+  (T : I -> V -> W) (bT : forall i, IsBoundedLinear nV nW (T i))
+  (pb : forall v, merely {M : R & forall i, nW (T i v) ≤ M})
+  : merely {M : R & forall i v, nW (T i v) ≤ M * nV v}.
+(* and IsBanach W nW *)
+Lemma open_mapping_closure `{HasDependentChoice (nat * (W * R))%type} (T : V -> W)
+  `{!IsBoundedLinear nV nW T} (sT : forall w, merely {v : V & T v = w})
+  : merely {r : R & prod (0 < r) (forall w, nW w ≤ r -> forall e, 0 < e
+      -> merely {v : V & prod (nV v < 1) (nW (w - T v) < e)})}.
+Lemma open_mapping_ball `{HasDependentChoice (nat * V)%type}
+  `{HasDependentChoice (nat * (W * R))%type}
+  (T : V -> W) `{!IsBoundedLinear nV nW T} (sT : forall w, merely {v : V & T v = w})
+  : merely {r : R & prod (0 < r) (forall w, nW w < r -> merely {v : V & prod (nV v < 1) (T v = w)})}.
+Theorem open_mapping `{HasDependentChoice (nat * V)%type}
+  `{HasDependentChoice (nat * (W * R))%type}
+  (T : V -> W) `{!IsBoundedLinear nV nW T} (sT : forall w, merely {v : V & T v = w})
+  (G : V -> HProp) (oG : is_open G)
+  : is_open (fun w => Build_HProp (merely {v : V & prod (G v) (T v = w)})).
+Theorem bounded_inverse `{HasDependentChoice (nat * V)%type}
+  `{HasDependentChoice (nat * (W * R))%type}
+  (T : V -> W) `{!IsBoundedLinear nV nW T} (S : W -> V)
+  (hST : forall w, T (S w) = w) (hTS : forall v, S (T v) = v)
+  : IsBoundedLinear nW nV S.
+Definition graph_norm (T : V -> W) (v : V) : R := nV v + nW (T v).
+Global Instance isnormed_graph_norm (T : V -> W) `{!IsModuleHom (R := R) T}
+  : IsNormed V (graph_norm T).
+Lemma iscomplete_graph_norm (T : V -> W) `{!IsModuleHom (R := R) T}
+  (cg : forall (u : nat -> V) (f : V) (g : W), is_lim u eventually f
+     -> is_lim (fun n => T (u n)) eventually g -> T f = g)
+  : IsComplete (norm_dist (graph_norm T)).
+Theorem closed_graph `{HasDependentChoice (nat * V)%type}
+  `{HasDependentChoice (nat * (V * R))%type}
+  (T : V -> W) `{!IsModuleHom (R := R) T}
+  (cg : forall (u : nat -> V) (f : V) (g : W), is_lim u eventually f
+     -> is_lim (fun n => T (u n)) eventually g -> T f = g)
+  : IsBoundedLinear nV nW T.
+```
+
+**Already in Quince.**
+
+- Nothing of Baire's theorem yet: `baire_closed`, `closed_ball`,
+  `empty_interior` and `HasDependentChoice` are section 12's proposed
+  shapes (its Baire hint), shown above unchanged.
+- `Topology/Space`: `closed`, `is_open`; `Topology/ClosedLimit.lim_dist_le`;
+  `Reals/Archimedean` (`archimedes_inv`, `INR_le`) for the cover.
+- `CompleteMetric.lim_complete` for the limit of the partial sums.
+
+**Obstacles.**
+
+- The theorems take `HasDependentChoice` at the carriers where choices
+  happen: `nat * (V * R)` or `nat * (W * R)` for Baire's balls, and
+  `nat * V` for the successive approximations of step 3. The closed
+  graph theorem applies the bounded inverse theorem to two norms on `V`,
+  so it takes both at `V`.
+- Uniform boundedness for a separable `V` should need no choice
+  (section 12's hint remarks the same for Baire, from memory); not
+  pursued.
+- Step 1's "some level set has interior" comes from the negation
+  `baire_closed` gives, through `ExcludedMiddle`.
+- The open mapping theorem is stated with surjectivity as mere
+  existence of preimages; the image of an open set is a subset under
+  `merely`.
+
+**Split.** (1) uniform boundedness; (2) open mapping and bounded
+inverse; (3) the graph norm and the closed graph theorem. One batch
+each, after section 12's Baire row.
+
+**Checked against.** Axler, pp. 186–190 (text, and p. 190 rendered);
+step 5's graph-norm route is from memory; the statements typechecked at
+`05b6a89`.
+
+## Compact operators
+
+**Statements.**
+
+- Axler, 10.66, p. 312: an operator on a Hilbert space is compact when
+  it maps every bounded sequence to one with a convergent subsequence;
+  10.67–10.68, p. 312: bounded operators of finite-dimensional range are
+  compact, and compact operators are bounded; 10.69, p. 313: the compact
+  operators form a closed two-sided ideal of `B(V)`.
+- Axler, 10.85 (Fredholm Alternative), p. 319: for compact `T` and
+  `α ≠ 0`, `α ∈ sp(T)` exactly when `α` is an eigenvalue, exactly when
+  `T − αI` is not surjective.
+- Axler, 10.99, p. 326: a self-adjoint compact operator on a nonzero
+  Hilbert space has `‖T‖` or `−‖T‖` as an eigenvalue; 10.102, p. 327:
+  the orthogonal complement of an invariant subspace of a self-adjoint
+  operator is invariant.
+- Axler, 10.106 (Spectral Theorem for self-adjoint compact operators),
+  p. 329: an orthonormal basis of eigenvectors, and
+  `T f = Σ_k α_k ⟨f, e_k⟩ e_k` over a countable orthonormal family with
+  nonzero real `α_k`.
+- MIT 18.102, lecture 22: the Fredholm alternative for self-adjoint
+  compact `A` and real `λ ≠ 0` (`Range(A − λ) = Null(A − λ)^⊥`); an
+  eigenvalue `λ₁` with `|λ₁| = sup_{‖u‖=1} |⟨Au, u⟩|`; the maximum
+  principle, eigenvalues ordered `|λ₁| ≥ |λ₂| ≥ ⋯` tending to `0`; and
+  the spectral theorem on a separable space.
+
+**Route.**
+
+1. Compactness as Axler's sequential definition, over section 12's real
+   Hilbert spaces, with the subsequence an `increasing_index`
+   (`Analysis/MonotoneSubsequence`). Compact maps are bounded; finite
+   rank maps are compact by `bolzano_weierstrass_fvec` on coordinates;
+   sums and compositions with bounded maps are compact.
+2. Closedness under operator-norm limits is a diagonal argument: one
+   subsequence per approximant, each refining the last. That is staged
+   dependent choice on index maps.
+3. For self-adjoint `T`, `‖T‖ = sup |⟨Tv, v⟩|` over unit `v`: one
+   inequality is Cauchy–Schwarz, the other the polarisation estimate.
+4. The eigenvalue (Axler 10.99, MIT): a maximising sequence for
+   `|⟨Tv, v⟩|` (countable choice, `HasTrChoice 0 nat`), a convergent
+   subsequence of its images by compactness, and the identity
+   `‖Tv − λv‖² ≤ λ² − 2λ⟨Tv, v⟩ + ‖Tv‖² → 0` show the limit is an
+   eigenvector.
+5. The Fredholm alternative. Injective implies surjective (Axler's
+   (a)⇒(b)): otherwise the ranges of `(T − α)^n` decrease strictly, and
+   unit vectors chosen in successive orthogonal differences have images
+   at distance at least `|α|`, against compactness. Surjective implies
+   injective uses the adjoint, built from `Topology/Riesz.riesz`. MIT's
+   self-adjoint form follows with `orthogonal_decomposition`.
+6. The spectral theorem (MIT's maximum principle): repeat step 4 on the
+   orthogonal complement of the eigenvectors found, which is invariant
+   (Axler 10.102). The eigenvalues fall in absolute value and tend to
+   `0` by compactness; the remainder `T − Σ_{k<n}` has norm `|λ_n|`,
+   so the partial sums converge to `T f`. A finite-rank `T` gives a
+   finite list; pad it with `λ_k = 0`, `e_k = 0`, as `IsEigenSystem`
+   allows.
+
+**Lemmas in build order.**
+
+```coq
+(* in a section over Funext, ExcludedMiddle, IsHilbert V ip;
+   local Open V := open_metric (inner_dist ip); nrm is inner_norm ip *)
+(* proposed shapes *)
+Definition IsCompactOperator (T : V -> V) : Type
+  := forall u : nat -> V, merely {M : R & forall k, nrm (u k) ≤ M}
+     -> merely {phi : nat -> nat & prod (increasing_index phi)
+          (merely {l : V & is_lim (fun k => T (u (phi k))) eventually l})}.
+Definition IsSelfAdjoint (T : V -> V) : Type := forall u v, ip (T u) v = ip u (T v).
+
+Lemma isboundedlinear_compact (T : V -> V) `{!IsModuleHom (R := R) T}
+  (cT : IsCompactOperator T) : IsBoundedLinear nrm nrm T.
+Lemma compact_finite_rank (T : V -> V) `{!IsBoundedLinear nrm nrm T} {k : nat}
+  (vs : Fin k -> V) (hr : forall v, span (R := R) vs (T v)) : IsCompactOperator T.
+Lemma compact_plus (S T : V -> V) (cS : IsCompactOperator S) (cT : IsCompactOperator T)
+  : IsCompactOperator (fun v => S v + T v).
+Lemma compact_compose_l (S T : V -> V) `{!IsBoundedLinear nrm nrm S}
+  (cT : IsCompactOperator T) : IsCompactOperator (fun v => S (T v)).
+Lemma compact_compose_r (S T : V -> V) `{!IsBoundedLinear nrm nrm S}
+  (cT : IsCompactOperator T) : IsCompactOperator (fun v => T (S v)).
+Theorem compact_limit `{HasDependentChoice (nat * (nat -> nat))%type}
+  (T : nat -> V -> V) (bT : forall k, IsBoundedLinear nrm nrm (T k))
+  (cT : forall k, IsCompactOperator (T k)) (S : V -> V) `{!IsBoundedLinear nrm nrm S}
+  (lim : forall e, 0 < e -> merely {N : nat & forall k, (N <= k)%nat
+     -> forall v, nrm (S v - T k v) ≤ e * nrm v})
+  : IsCompactOperator S.
+Lemma quadratic_le_op_norm (T : V -> V) `{!IsBoundedLinear nrm nrm T} (v : V)
+  : Rabs (ip (T v) v) ≤ op_norm Rabs nrm nrm T * (nrm v * nrm v).
+Lemma op_norm_le_quadratic (T : V -> V) `{!IsBoundedLinear nrm nrm T} (sT : IsSelfAdjoint T)
+  (c : R) (hc : forall v, Rabs (ip (T v) v) ≤ c * (nrm v * nrm v))
+  : op_norm Rabs nrm nrm T ≤ c.
+Theorem compact_selfadjoint_eigen `{HasTrChoice 0 nat} (T : V -> V)
+  `{!IsModuleHom (R := R) T} (cT : IsCompactOperator T) (sT : IsSelfAdjoint T)
+  : merely {e : V & {lam : R & prod (prod (nrm e = 1) (T e = scalar lam e))
+      (Rabs lam = op_norm Rabs nrm nrm T (IsBoundedLinear0 := isboundedlinear_compact T cT))}}.
+Lemma orthogonal_invariant (T : V -> V) (sT : IsSelfAdjoint T) (M : V -> HProp)
+  (iM : forall v, M v -> M (T v)) (v : V) (hv : orthogonal_complement ip M v)
+  : orthogonal_complement ip M (T v).
+Theorem fredholm_surjective `{HasTrChoice 0 nat} (T : V -> V) `{!IsModuleHom (R := R) T}
+  (cT : IsCompactOperator T) (a : R) (ha : a <> 0)
+  (inj : forall v, T v = scalar a v -> v = 0)
+  : forall w, merely {v : V & T v - scalar a v = w}.
+Theorem fredholm_injective `{HasTrChoice 0 nat} (T : V -> V) `{!IsModuleHom (R := R) T}
+  (cT : IsCompactOperator T) (a : R) (ha : a <> 0)
+  (surj : forall w, merely {v : V & T v - scalar a v = w})
+  : forall v, T v = scalar a v -> v = 0.
+Theorem fredholm_selfadjoint `{HasTrChoice 0 nat} (T : V -> V) `{!IsModuleHom (R := R) T}
+  (cT : IsCompactOperator T) (sT : IsSelfAdjoint T) (a : R) (ha : a <> 0) (w : V)
+  (hw : forall v, T v = scalar a v -> ip w v = 0)
+  : merely {v : V & T v - scalar a v = w}.
+(* proposed shape *)
+Definition IsEigenSystem (T : V -> V) (e : nat -> V) (lam : nat -> R) : Type
+  := (forall k, T (e k) = scalar (lam k) (e k))
+     * (forall j k, j <> k -> ip (e j) (e k) = 0)
+     * (forall k, lam k <> 0 -> nrm (e k) = 1)
+     * (forall k, lam k = 0 -> e k = 0)
+     * (forall k, Rabs (lam (S k)) ≤ Rabs (lam k)).
+Theorem spectral_compact_selfadjoint `{HasTrChoice 0 nat}
+  `{HasDependentChoice (nat * (V * R))%type} (T : V -> V) `{!IsModuleHom (R := R) T}
+  (cT : IsCompactOperator T) (sT : IsSelfAdjoint T)
+  : merely {e : nat -> V & {lam : nat -> R & prod (IsEigenSystem T e lam)
+      (forall f, is_lim (fun k => sum_range (fun j => scalar (lam j * ip f (e j)) (e j)) k)
+                   eventually (T f))}}.
+```
+
+**Already in Quince.**
+
+- `Topology/Hilbert.IsHilbert`; `Topology/InnerNorm`;
+  `Topology/OrthoProjection`: `orthogonal_complement`, `ortho_proj`,
+  `orthogonal_decomposition`, `ortho_proj_pythagoras` (under
+  `ExcludedMiddle` and `HasTrChoice 0 nat`); `Topology/Riesz.riesz`, for
+  the adjoint; `Topology/Parallelogram` for step 4's identity.
+- `Analysis/BolzanoWeierstrass.bolzano_weierstrass_fvec`;
+  `Analysis/MonotoneSubsequence.increasing_index`.
+- `Hierarchy/RangeSum.sum_range` over any `Plus`, `Zero`.
+- `LinearAlgebra/InnerProduct.inner_cauchy_schwarz`.
+
+**Obstacles.**
+
+- Choice enters three times: the maximising sequence of step 4
+  (`HasTrChoice 0 nat`, which `ortho_proj` already takes), the diagonal
+  subsequences of step 2, and the eigenvectors of step 6 (staged
+  dependent choice; the carrier `nat * (V * R)` holds the next
+  eigenpair). A sequence picked from a compactness statement is under
+  `merely`, so each pick is a choice.
+- The spectral theorem is stated with sums converging pointwise, not
+  with an orthonormal basis of `V`: a basis of the null space needs Zorn
+  or separability (MIT states it for separable spaces, Axler with an
+  orthonormal basis in general). Axler's (b) form is the one stated.
+- Section 12's Hilbert spaces are real, so `F = R` throughout. Axler's
+  10.85 holds for both fields; the complex form waits for complex
+  Hilbert spaces, which no row holds.
+- The row omits normed spaces (a) as a prerequisite; it needs the
+  operator norm, and the order of the section puts (a) first, so the
+  corrected row names it.
+
+**Split.** (1) compact operators, the ideal and closedness, steps 1–2;
+(2) self-adjoint compact operators and the eigenvalue, steps 3–4;
+(3) the Fredholm alternative, step 5; (4) the spectral theorem, step 6.
+One batch each.
+
+**Checked against.** Axler, pp. 312–329 (text, and p. 319 rendered);
+MIT 18.102, lecture 22, its LaTeX source; the statements typechecked at
+`05b6a89`.
+
+## Bounded self-adjoint operators
+
+**Statements.**
+
+- Schnaubelt, Theorem 4.11, p. 95: for self-adjoint `T ∈ B(X)` on a
+  Hilbert space there is exactly one map `C(σ(T)) → B(X)`, `f ↦ f(T)`,
+  that is linear, isometric (`‖f(T)‖ = ‖f‖_∞`), sends `1` to `I` and the
+  identity to `T`, is multiplicative and commutes with the adjoint; any
+  continuous map with linearity, the unit and multiplicativity equals
+  it. The proof sets `‖p(T)‖ = r(p(T)) = max |p| on σ(T)` through the
+  spectral radius of a normal operator (Proposition 4.3) and the
+  spectral mapping theorem for polynomials (Lemma 4.12, p. 96), then
+  extends by Weierstrass' theorem.
+- Sørensen's lecture log, 2011-11-22 to 11-29 (chapter 2): the
+  continuous functional calculus for bounded self-adjoint `T`, its
+  uniqueness from Weierstrass' theorem, the spectral mapping theorem for
+  continuous functions; then, from 12-05 to 12-20, the measurable
+  calculus through the Riesz representation of measures, spectral
+  measures, and the spectral theorem as integration against one. The
+  log names results; it holds no proofs.
+- Axler, 10.40, p. 298: the spectral mapping theorem `sp p(T) = p(sp T)`
+  on complex Banach spaces, proved by factoring `p − α` with the
+  fundamental theorem of algebra; Axler says it fails on real spaces.
+
+**Route.** The textbook route needs complex scalars, the spectral
+radius and the fundamental theorem of algebra. This hint suggests a real
+route that needs none of them and no choice, using Quince's explicit
+Bernstein polynomials; it is not taken from a text.
+
+1. Rescale so that `0 ≤ ⟨Tv, v⟩ ≤ ‖v‖²` (`T` and `I − T` positive).
+2. Apply polynomial functions to `T` by recursion on their
+   `IsPolyFun` derivation (`poly_op`): constants act by `scalar`, the
+   identity by `T`, sums and products by sums and composition. The
+   results are linear, self-adjoint and commute.
+3. `‖Tv‖² ≤ ⟨Tv, v⟩`: Cauchy–Schwarz for the semi-inner product
+   `⟨Tu, w⟩` and `T ≤ I`. Hence `T(I − T)` is positive, and every word
+   `T^k (I − T)^j` is positive: write it as `C X C` with `C` self-adjoint
+   and `X` one of `I`, `T`, `I − T`, `T(I − T)`.
+4. Bernstein's approximant of `g ≥ 0` on `[0, 1]` is a positive
+   combination of those words, so `B_n g (T)` is positive. With
+   `|f| ≤ c` on `[0, 1]`, both `B_n (c − f)(T)` and `B_n (c + f)(T)` are
+   positive, so `|⟨B_n f (T) v, v⟩| ≤ c ‖v‖²`, and compact operators'
+   `op_norm_le_quadratic` (it needs only self-adjointness) gives
+   `‖B_n f (T)‖ ≤ c`.
+5. For a polynomial `p`, `B_n p (T) → p(T)`, since `B_n` keeps degree
+   and its coefficients converge; so `‖p(T)‖ ≤ sup_{[0,1]} |p|`. Two
+   derivations of one function therefore give one operator.
+6. The calculus: `f(T) v` is the limit of `B_n f (T) v`, Cauchy by
+   `Probability/Bernstein`'s `bernstein_error` and step 5; the limit is
+   data by `lim_complete`. Linearity, multiplicativity, the bound and
+   self-adjointness pass to the limit; uniqueness is Schnaubelt's step 3,
+   by density of polynomials.
+7. The spectral theorem in Sørensen's and Schnaubelt's sense (a
+   projection-valued measure: Schnaubelt's Theorems 4.18 (the bounded
+   measurable calculus) and 4.19 (the spectral measure)) needs the
+   Riesz representation of measures on `[0, 1]`, which no row of the map
+   holds. It is a separate far target, below.
+
+**Lemmas in build order.**
+
+```coq
+(* in a section over Funext, ExcludedMiddle, IsHilbert V ip; nrm is inner_norm ip *)
+Fixpoint poly_op {f : R -> R} (hf : IsPolyFun f) (T : V -> V) : V -> V
+  := match hf with
+     | polyfun_const c => fun v => scalar c v
+     | polyfun_id => T
+     | polyfun_plus _ _ hf hg => fun v => poly_op hf T v + poly_op hg T v
+     | polyfun_mult _ _ hf hg => fun v => poly_op hf T (poly_op hg T v)
+     end.
+(* proposed shape *)
+Definition IsPositiveOp (S : V -> V) : Type := forall v, 0 ≤ ip (S v) v.
+Fixpoint op_pow (T : V -> V) (k : nat) : V -> V
+  := match k with
+     | O => idmap
+     | S k => fun v => T (op_pow T k v)
+     end.
+(* with T bounded linear, sT : IsSelfAdjoint ip T, h0 : IsPositiveOp T,
+   h1 : IsPositiveOp (fun v => v - T v) *)
+Global Instance ismodulehom_poly_op {f : R -> R} (hf : IsPolyFun f)
+  : IsModuleHom (R := R) (poly_op hf T).
+Lemma poly_op_selfadjoint {f : R -> R} (hf : IsPolyFun f) : IsSelfAdjoint ip (poly_op hf T).
+Lemma poly_op_commute {f g : R -> R} (hf : IsPolyFun f) (hg : IsPolyFun g) (v : V)
+  : poly_op hf T (poly_op hg T v) = poly_op hg T (poly_op hf T v).
+Lemma square_le_form (v : V) : nrm (T v) * nrm (T v) ≤ ip (T v) v.
+Lemma positive_op_pow (k j : nat)
+  : IsPositiveOp (fun v => op_pow T k (op_pow (fun w => w - T w) j v)).
+Lemma bernstein_op_positive (g : R -> R) (hg : forall x, 0 ≤ x -> x ≤ 1 -> 0 ≤ g x) (n : nat)
+  : IsPositiveOp (poly_op (bernstein_polyfun g n) T).
+Lemma bernstein_op_bound (f : R -> R) (c : R) (hf : forall x, 0 ≤ x -> x ≤ 1 -> Rabs (f x) ≤ c)
+  (n : nat) (v : V) : nrm (poly_op (bernstein_polyfun f n) T v) ≤ c * nrm v.
+Lemma bernstein_op_polyfun {f : R -> R} (hf : IsPolyFun f) (v : V)
+  : is_lim (fun n => poly_op (bernstein_polyfun f n) T v) eventually (poly_op hf T v).
+Theorem poly_op_bound {f : R -> R} (hf : IsPolyFun f) (c : R)
+  (hc : forall x, 0 ≤ x -> x ≤ 1 -> Rabs (f x) ≤ c) (v : V)
+  : nrm (poly_op hf T v) ≤ c * nrm v.
+Corollary poly_op_agree {f g : R -> R} (hf : IsPolyFun f) (hg : IsPolyFun g)
+  (e : forall x, 0 ≤ x -> x ≤ 1 -> f x = g x) (v : V) : poly_op hf T v = poly_op hg T v.
+Lemma bernstein_op_cauchy (f : R -> R) (hc : continuous_on f 0 1) (v : V)
+  : IsCauchy (inner_dist ip) (fun n => poly_op (bernstein_polyfun f n) T v).
+Definition cfc (f : R -> R) (hc : continuous_on f 0 1) (v : V) : V
+  := (lim_complete (inner_dist ip) _ (bernstein_op_cauchy f hc v)).1.
+Theorem cfc_poly {f : R -> R} (hf : IsPolyFun f) (hc : continuous_on f 0 1) (v : V)
+  : cfc f hc v = poly_op hf T v.
+Theorem cfc_bound (f : R -> R) (hc : continuous_on f 0 1) (c : R)
+  (hf : forall x, 0 ≤ x -> x ≤ 1 -> Rabs (f x) ≤ c) (v : V) : nrm (cfc f hc v) ≤ c * nrm v.
+Theorem cfc_mult (f g : R -> R) (hf : continuous_on f 0 1) (hg : continuous_on g 0 1)
+  (hfg : continuous_on (fun x => f x * g x) 0 1) (v : V)
+  : cfc (fun x => f x * g x) hfg v = cfc f hf (cfc g hg v).
+Theorem cfc_plus (f g : R -> R) (hf : continuous_on f 0 1) (hg : continuous_on g 0 1)
+  (hfg : continuous_on (fun x => f x + g x) 0 1) (v : V)
+  : cfc (fun x => f x + g x) hfg v = cfc f hf v + cfc g hg v.
+Theorem cfc_selfadjoint (f : R -> R) (hc : continuous_on f 0 1) : IsSelfAdjoint ip (cfc f hc).
+Theorem cfc_unique (Phi : forall f : R -> R, continuous_on f 0 1 -> V -> V)
+  (pid : forall hc v, Phi (fun x => x) hc v = T v)
+  (pconst : forall (c : R) hc v, Phi (fun _ => c) hc v = scalar c v)
+  (pplus : forall f g hf hg hfg v, Phi (fun x => f x + g x) hfg v = Phi f hf v + Phi g hg v)
+  (pmult : forall f g hf hg hfg v, Phi (fun x => f x * g x) hfg v = Phi f hf (Phi g hg v))
+  (pbound : forall f hf c, (forall x, 0 ≤ x -> x ≤ 1 -> Rabs (f x) ≤ c)
+     -> forall v, nrm (Phi f hf v) ≤ c * nrm v)
+  (f : R -> R) (hc : continuous_on f 0 1) (v : V) : Phi f hc v = cfc f hc v.
+```
+
+**Already in Quince.**
+
+- `Analysis/PolyFun.IsPolyFun` (with `polyfun_minus`, `polyfun_scal`,
+  `polyfun_sum`), `poly_of_polyfun`.
+- `Probability/Bernstein`: `bernstein`, `binp_polyfun`,
+  `bernstein_polyfun`, `bernstein_error`; `Probability/Weierstrass`:
+  `weierstrass`, `weierstrass_unit`. `Analysis/ExtremeValue.continuous_on`.
+- `Topology/LaxMilgram` and `BilinearForm.IsCoercive`, if the inverse of
+  `T − λ` is wanted for `λ` outside `[0, 1]`.
+- Compact operators' `IsSelfAdjoint` and `op_norm_le_quadratic`
+  (proposed there), so the corrected row names the compact operators row.
+
+**Obstacles.**
+
+- The row names only Weierstrass' theorem as a prerequisite. Taken as
+  written, Schnaubelt's proof also needs complex Hilbert spaces, the
+  spectral radius of a normal operator (the Banach algebra row, which
+  comes after this one) and the spectral mapping theorem, which needs
+  section 25's fundamental theorem of algebra. The real route above
+  avoids all three; if a batch takes the textbook route instead, the
+  order of this row and the Banach algebra row must swap.
+- The calculus is on `[0, 1]` after rescaling, not on `σ(T)`: the bound
+  is `sup` over the interval, a contraction rather than Schnaubelt's
+  isometry on the spectrum. The isometry needs the spectrum, and so
+  belongs with the spectral mapping theorem for continuous functions,
+  a later sub-node.
+- `poly_op` recurses on the derivation, but `binp_polyfun` and
+  `bernstein_polyfun` end in `Qed`, so `poly_op` does not reduce on
+  them. Make them `Defined` (with the comment `proofs.md` requires), or
+  prove `poly_op` of a Bernstein derivation by induction on `n` with
+  `binp`'s recursion.
+- The row's "the spectral theorem" is the projection-valued measure of
+  Sørensen's log and Schnaubelt's Theorem 4.19. It needs the Riesz
+  representation theorem for measures, absent from the map; the scope
+  is larger than one row, and this hint covers only the continuous
+  calculus.
+
+**Split.** (1) `poly_op` and positivity, steps 1–3; (2) the Bernstein
+bound and `poly_op_bound`, steps 4–5; (3) the calculus, step 6; (4) the
+spectral theorem as a projection-valued measure, step 7, a far target
+needing a new row for the Riesz–Markov theorem. (1)–(3) are one batch
+each.
+
+**Checked against.** Schnaubelt, 2025 notes, pp. 95–96 (text, and the
+proof of 4.11 read); Sørensen's log (text); Axler, p. 298 (text); the
+real route is this hint's suggestion; the statements typechecked at
+`05b6a89`.
+
+## Banach algebras
+
+**Statements.** Shapiro, chapter 6:
+
+- Definition 6.1, p. 45: a Banach algebra is a Banach space with an
+  associative multiplication, distributive and compatible with scalars,
+  with `‖ab‖ ≤ ‖a‖ ‖b‖` and a unit of norm `1`.
+- Lemma 6.5 and Claim 6.6, p. 46: `x` with `‖x − 1‖ < 1` is invertible,
+  and the invertible elements form an open set.
+- Theorem 6.20, p. 51: a weakly entire, weakly bounded Banach-valued map
+  is constant; its proof applies scalar Liouville to `Λ ∘ f` and uses a
+  functional not vanishing at `f(z) − f(0)`, that is, Hahn–Banach.
+- Definition 6.21 and Theorem 6.23, p. 51: the spectrum
+  `σ(a) = {z ∈ C | a − z1 not invertible}` is nonempty and compact;
+  `r(a) = sup |σ(a)|`.
+- Lemma 6.25 (Gelfand's formula), p. 53: `lim ‖aⁿ‖^{1/n}` exists and
+  equals `r(a)`. The proof uses Fekete's lemma for the limit, the
+  resolvent's Laurent series and a contour integral for `≤`, and
+  `zⁿ ∈ σ(aⁿ)` for `≥`.
+
+**Route.**
+
+1. The class refines `Algebra/AlgebraOver.IsAlgebra` and normed spaces
+   (a)'s `IsBanachModule` over `C` with `Cmod`, adding
+   submultiplicativity and `‖1‖ = 1`.
+2. Invertibility is two-sided (`balg_invertible`, a proposition since
+   inverses are unique). The Neumann series `Σ (1 − x)ⁿ` converges in
+   the complete space and inverts `x`; data by `lim_complete`. Openness
+   follows by multiplying.
+3. The spectrum is bounded by `‖a‖` and closed (step 2). The resolvent
+   is defined off the spectrum, by `ExcludedMiddle` from the double
+   negation, has complex derivative `R(z)²` there and tends to `0` at
+   infinity.
+4. Nonempty: if the spectrum were empty, the resolvent would be entire
+   and bounded; for each bounded functional `φ`, section 25's
+   `liouville` makes `φ ∘ R` constant, hence `0`; since functionals
+   separate points (complex Hahn–Banach (b)), `R = 0`, against
+   `R(z)(a − z) = 1`.
+5. Gelfand's formula, as two bounds that avoid `n`-th roots of a norm
+   that may be `0`: `r(a)ⁿ ≤ ‖aⁿ‖` from `zⁿ ∈ σ(aⁿ)`, and, for each
+   `R₀ > r(a)`, `‖aⁿ‖ ≤ M R₀ⁿ`. The second is Shapiro's contour step:
+   `aⁿ = −(1/2πi) ∮ zⁿ R(z) dz` on a circle of radius `R₀`. A
+   Banach-valued contour integral needs section 25's scalar integrals
+   carried to complete spaces, and the deformation of the contour from
+   radius `> ‖a‖` down to `R₀` uses Hahn–Banach again with scalar
+   Cauchy.
+
+**Lemmas in build order.**
+
+```coq
+(* proposed shape *)
+Class IsBanachAlgebra {K : Type} (A : Type) `{Plus K, Mult K, Zero K, One K, Neg K}
+  `{Plus A, Mult A, Zero A, One A, Neg A, Scalar K A} (abs : K -> R) `{!IsRing K}
+  `{!IsAbsValue abs} (nrm : A -> R) := {
+  balg_algebra :: IsAlgebra K A ;
+  balg_banach :: IsBanachModule A abs nrm ;
+  balg_submult : forall a b : A, nrm (a * b) ≤ nrm a * nrm b ;
+  balg_norm_one : nrm 1 = 1 }.
+
+(* in a section over Funext, ExcludedMiddle, IsBanachAlgebra (K := C) A Cmod nrm *)
+Definition balg_invertible (a : A) : Type := {b : A & prod (a * b = 1) (b * a = 1)}.
+Global Instance ishprop_balg_invertible (a : A) : IsHProp (balg_invertible a).
+Definition neumann_inverse (x : A) (h : nrm (1 - x) < 1) : A.
+Lemma neumann_inverse_spec (x : A) (h : nrm (1 - x) < 1)
+  : prod (x * neumann_inverse x h = 1) (neumann_inverse x h * x = 1).
+Lemma neumann_inverse_norm (x : A) (h : nrm (1 - x) < 1)
+  : nrm (neumann_inverse x h) ≤ / (1 - nrm (1 - x)).
+Lemma open_invertible (a : A) (ia : balg_invertible a)
+  : merely {r : R & prod (0 < r) (forall b, nrm (b - a) < r -> balg_invertible b)}.
+Definition spectrum (a : A) : C -> HProp
+  := fun z => Build_HProp (~ balg_invertible (a - scalar z 1)).
+Lemma spectrum_bounded (a : A) (z : C) (hz : spectrum a z) : Cmod z ≤ nrm a.
+Lemma resolvent_open (a : A) (z : C) (hz : ~ spectrum a z)
+  : merely {r : R & prod (0 < r) (forall w, Cmod (w - z) < r -> ~ spectrum a w)}.
+Definition resolvent (a : A) (z : C) (hz : ~ spectrum a z) : A.
+(* proposed shapes *)
+Definition HasBDerivAt (f : C -> A) (z : C) (l : A) : Type
+  := forall eps : R, 0 < eps -> merely {d : R & prod (0 < d) (forall h : C, h <> 0 -> Cmod h < d
+       -> nrm (f (z + h) - f z - scalar h l) ≤ eps * Cmod h)}.
+Definition SeparatesPoints : Type
+  := forall x : A, x <> 0 -> merely {phi : A -> C & prod (IsBoundedLinear nrm Cmod phi) (phi x <> 0)}.
+Theorem weak_liouville (sep : SeparatesPoints) (f f' : C -> A)
+  (hf : forall z, HasBDerivAt f z (f' z)) (M : R) (hM : forall z, nrm (f z) ≤ M) (z : C)
+  : f z = f 0.
+Lemma resolvent_entire (a : A) (ne : forall z, ~ spectrum a z)
+  : forall z, HasBDerivAt (fun w => resolvent a w (ne w)) z
+      (resolvent a z (ne z) * resolvent a z (ne z)).
+Lemma resolvent_small (a : A) (ne : forall z, ~ spectrum a z) (eps : R) (he : 0 < eps)
+  : merely {R0 : R & forall z, R0 < Cmod z -> nrm (resolvent a z (ne z)) ≤ eps}.
+Theorem spectrum_nonempty (sep : SeparatesPoints) (a : A) : merely {z : C & spectrum a z}.
+Definition radius_set (a : A) : R -> HProp
+  := fun r => Build_HProp (merely {z : C & prod (spectrum a z) (r = Cmod z)}).
+Lemma radius_set_bound (a : A) : bound (radius_set a).
+Lemma radius_set_inhabited (sep : SeparatesPoints) (a : A) : merely {r : R & radius_set a r}.
+Definition spectral_radius (sep : SeparatesPoints) (a : A) : R
+  := (completeness (radius_set a) (radius_set_bound a) (radius_set_inhabited sep a)).1.
+Lemma spectrum_pow (a : A) (z : C) (n : nat) (hz : spectrum a z)
+  : spectrum (npow a (S n)) (npow z (S n)).
+Theorem gelfand_lower (sep : SeparatesPoints) (a : A) (n : nat)
+  : pow (spectral_radius sep a) (S n) ≤ nrm (npow a (S n)).
+Theorem gelfand_upper (sep : SeparatesPoints) (a : A) (R0 : R) (hR : spectral_radius sep a < R0)
+  : merely {M : R & forall n, nrm (npow a n) ≤ M * pow R0 n}.
+```
+
+**Already in Quince.**
+
+- `Algebra/AlgebraOver.IsAlgebra`; `Hierarchy/Power.npow`;
+  `Reals/Pow.pow`.
+- `Analysis/Complex`: `C_cring`, `C_decfield`, `C_of_R`, `Ci`;
+  `Analysis/ComplexModulus.Cmod` and its lemmas.
+- `Analysis/ComplexSeries` and `ComplexPowerSeries` for scalar series;
+  nothing Banach-valued.
+- Section 25's `liouville` and `C_derivable_pt_lim` are proposed shapes
+  of its hint (Liouville row), not yet in Quince.
+- `Algebra/RingUnits.ring_unit` is for commutative rings, so it does not
+  serve a Banach algebra such as `B(X)`.
+
+**Obstacles.**
+
+- `SeparatesPoints` is the form in which Hahn–Banach enters: for a
+  nonseparable algebra it comes from Hahn–Banach (b), so under section
+  12's `HasPrimeFilters`, and in its complex form. The corrected row
+  names Hahn–Banach (b) for this reason. A Banach-valued Cauchy theory
+  (Shapiro's Lemma 6.19 states the Cauchy inequality for maps into a
+  Banach space) would
+  remove that hypothesis from nonemptiness, but Shapiro proves it through
+  functionals too.
+- Gelfand's upper bound needs Banach-valued contour integrals; no row
+  holds them. Section 25's integrals are for `C`-valued functions. This
+  is the largest step of the node; it may need its own sub-node with
+  Shapiro's Definition 6.12 (the Riemann integral of a continuous
+  Banach-valued map).
+- `resolvent` is defined by cases on `ExcludedMiddle` (from
+  `~ spectrum`, a double negation, to an inverse); a proposition-valued
+  inverse is unique, so the value is data.
+- A real Banach algebra can have elements with empty spectrum, which is
+  why normed spaces (a) is stated over any scalars.
+
+**Split.** (1) the class, invertibility, the Neumann series and the
+spectrum's bound and closedness, steps 1–3; (2) nonemptiness, step 4,
+after section 25's Liouville row and Hahn–Banach (b); (3) Gelfand's
+lower bound and the spectral radius; (4) Banach-valued contour integrals
+and the upper bound. One batch each.
+
+**Checked against.** Shapiro, typeset 2025-12-10, pp. 45–54 (text, and
+p. 51 rendered); the statements typechecked at `05b6a89`.
+
+## Gelfand duality for commutative C*-algebras
+
+**Statements.**
+
+- Shapiro, Theorem 6.26 (Gelfand–Mazur), p. 54: a Banach algebra in
+  which every nonzero element is invertible is `C`.
+- Shapiro, Claim 8.22 and Proposition 8.25, p. 86: every proper ideal is
+  contained in a maximal ideal (by Zorn's lemma); in a commutative Banach
+  algebra the nonzero homomorphisms to `C` correspond to the maximal
+  ideals. Theorem 8.27, p. 86: the maximal ideal space is compact
+  Hausdorff, and `σ(a) = {h(a) | h ∈ Σ}`.
+- Shapiro, Definition 8.28 and Theorem 8.29, p. 87: the Gelfand
+  transform `â(φ) = φ(a)` maps `A` into `C(Σ)` as a homomorphism of norm
+  `1` (the proof cites Conway).
+- Shapiro, Theorem 8.36, p. 88, stated without proof: for a commutative
+  C*-algebra the Gelfand transform is an isometric `*`-isomorphism onto
+  `C(Σ)`.
+- The holomorphic functional calculus: Shapiro, Theorem 6.33, p. 59, and
+  Schnaubelt, Theorems 5.1 and 5.3, pp. 110 and 112 (the calculus, and
+  `σ(f(T)) = f(σ(T))`).
+- The row cites Schnaubelt for both targets. Schnaubelt's notes hold the
+  holomorphic calculus (chapter 5) but not Gelfand duality; the
+  corrected row adds Shapiro, where the Gelfand transform and Theorem
+  8.36 are.
+
+**Route.** A far target: the outline only.
+
+1. Characters are bounded by the norm (`|φ a| ≤ ‖a‖`, since
+   `φ(a) − z ≠ 0` off the spectrum).
+2. Gelfand–Mazur: for each `a`, the spectrum holds some `z`
+   (nonemptiness), and `a − z` is not invertible, so it is `0`.
+3. The spectrum is the set of character values. One direction is direct;
+   the other needs a maximal ideal containing `a − z`, so Zorn's lemma or
+   a choice principle; take it as a hypothesis (`maxi` below), to be
+   discharged by section 12's prime filter class or by separability.
+4. The Gelfand transform is multiplicative and bounded by the norm.
+5. For a C*-algebra: `‖a*a‖ = ‖a‖²` gives `r(a) = ‖a‖` for
+   self-adjoint `a` (Gelfand's formula on `a^{2^n}`), hence the
+   isometry; characters commute with the involution; the image is dense
+   by the Stone–Weierstrass theorem and closed by isometry.
+6. The holomorphic calculus is a separate target, through the
+   Banach-valued contour integrals of the row above.
+
+**Lemmas in build order.**
+
+```coq
+(* proposed shapes *)
+Class Star (A : Type) := star : A -> A.
+Class IsCStarAlgebra (A : Type) `{Plus A, Mult A, Zero A, One A, Neg A, Scalar C A, Star A}
+  (nrm : A -> R) := {
+  cstar_banach :: IsBanachAlgebra (K := C) A Cmod nrm ;
+  star_plus : forall a b : A, star (a + b) = star a + star b ;
+  star_scalar : forall (z : C) (a : A), star (scalar z a) = scalar (Cconj z) (star a) ;
+  star_mult : forall a b : A, star (a * b) = star b * star a ;
+  star_star : forall a : A, star (star a) = a ;
+  cstar_identity : forall a : A, nrm (star a * a) = nrm a * nrm a }.
+
+(* in a section over Funext, ExcludedMiddle, IsBanachAlgebra (K := C) A Cmod nrm,
+   comm : forall a b, a * b = b * a *)
+Definition IsCharacter (phi : A -> C) : Type
+  := prod (IsModuleHom (R := C) phi)
+       (prod (forall a b, phi (a * b) = phi a * phi b) (phi 1 = 1)).
+Definition characters : Type := {phi : A -> C & IsCharacter phi}.
+Lemma character_bounded (phi : A -> C) (hp : IsCharacter phi) (a : A) : Cmod (phi a) ≤ nrm a.
+Theorem gelfand_mazur (sep : SeparatesPoints nrm)
+  (field : forall a : A, a <> 0 -> balg_invertible a)
+  : forall a : A, merely {z : C & a = scalar z 1}.
+Theorem spectrum_characters (sep : SeparatesPoints nrm) (a : A) (z : C)
+  (maxi : forall a0 : A, ~ balg_invertible a0
+     -> merely {phi : characters & phi.1 a0 = 0})
+  : spectrum a z <-> merely {phi : characters & phi.1 a = z}.
+Definition gelfand_transform (a : A) : characters -> C := fun phi => phi.1 a.
+Lemma gelfand_transform_mult (a b : A) (phi : characters)
+  : gelfand_transform (a * b) phi = gelfand_transform a phi * gelfand_transform b phi.
+Lemma gelfand_transform_bound (a : A) (phi : characters) : Cmod (gelfand_transform a phi) ≤ nrm a.
+(* in a section over IsCStarAlgebra A nrm and comm *)
+Theorem gelfand_isometry (sep : SeparatesPoints nrm) (a : A) (M : R)
+  (hM : forall phi : characters, Cmod (gelfand_transform a phi) ≤ M)
+  : nrm a ≤ M.
+Theorem gelfand_star (a : A) (phi : characters)
+  : gelfand_transform (star a) phi = Cconj (gelfand_transform a phi).
+```
+
+**Already in Quince.**
+
+- `Analysis/ComplexModulus.Cconj` and its laws (`Cconj_mult`,
+  `Cconj_involutive`).
+- `Topology/FunctionAlgebra` and `Probability/StoneWeierstrass`: the
+  real Stone–Weierstrass theorem on a compact metric space.
+- No involution class exists (`grep` for `Star`, `Involution`).
+
+**Obstacles.**
+
+- The character space is compact Hausdorff in the weak-* topology
+  (Banach–Alaoglu, which is Tychonoff for compact Hausdorff spaces, so
+  section 12's Tychonoff (b) and the prime ideal principle); it is
+  metrisable only for separable `A`. Quince's Stone–Weierstrass theorem
+  is for compact metric spaces and real functions, so the surjectivity
+  of the transform needs either separable `A` or a compact Hausdorff,
+  complex form of Stone–Weierstrass (with conjugation), which no row
+  holds.
+- Step 3's maximal ideals need Zorn or the prime filter class; they
+  enter as the hypothesis `maxi`.
+- The row's two targets have no common route: Gelfand duality needs
+  section 12's Tychonoff (b) and a complex Stone–Weierstrass theorem,
+  the holomorphic calculus needs Banach-valued contour integrals. They
+  are better two rows. The corrected row adds Tychonoff (b) as a
+  prerequisite; no row holds a complex Stone–Weierstrass theorem.
+
+**Split.** (1) characters, Gelfand–Mazur and the transform, steps 1–4;
+(2) C*-algebras and the isometry, step 5; (3) surjectivity, after a
+complex Stone–Weierstrass theorem; (4) the holomorphic functional
+calculus. Each is at least one batch; (3) and (4) wait for rows that do
+not exist.
+
+**Checked against.** Shapiro, pp. 54, 59 and 86–88 (text); Schnaubelt,
+pp. 110–112 (text); the statements typechecked at `05b6a89`.
