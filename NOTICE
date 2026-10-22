@@ -21,3 +21,7 @@ header and in docs/sources/ledger.md.
   the files whose headers say "License: Apache-2.0; adapted from
   FormalML": docs/sources/licenses/FormalML.md. Those files stay under
   Apache-2.0. FormalML ships no NOTICE file.
+- agda-unimath (https://github.com/UniMath/agda-unimath), MIT, the
+  source of the files whose headers say "adapted from agda-unimath":
+  docs/sources/licenses/agda-unimath.md. agda-unimath ships no NOTICE
+  file.
