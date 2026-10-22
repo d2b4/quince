@@ -295,3 +295,11 @@ entry when the tool is fixed so that the trap is gone.
   out of memory: after the first rewrite each new try unifies
   `Rmax ?x 1` with `Rmax 1 x` by unfolding `dec_max`. Name the
   arguments, `rewrite (Rmax_comm x 1), (Rmax_comm x0 1)` (2026-10-22).
+- An anonymous `` `{Funext} `` or `` `{Univalence} `` binder is named
+  `H`, so a later binder `(G H : AbGroup)` in the same statement fails
+  with "H is already used"; name the groups otherwise (2026-10-22,
+  `Algebra/AbGroupPath`).
+- A record field is a global name, so a field named `top` or `bot`
+  would declare again the lattice operations of `Hierarchy/Operations`,
+  which `scripts/check_standards.py` rejects; prefix the fields, as
+  `Categories/WildBabyDragon`'s `dragon_top` (2026-10-22).

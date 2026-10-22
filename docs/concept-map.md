@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when wild categories (g3) landed. Revise
+Last revised 2026-10-22, when short exact sequences of abelian groups (a) landed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -310,7 +310,10 @@ The theory of the structures whose predicates section 1 defines.
 | Rings (b): idempotent elements; ring structure transported along an equivalence | present | Quince `Algebra/RingOpposite`, `Idempotent`, `RingTransport`; Coq-HoTT `Algebra.Rings.Idempotent`, `Classes.isomorphisms.rings`, `rng_op` of `Algebra.Rings.Ring` |
 | Universal algebra (c): operations and their currying, product algebras, isomorphic algebras equal under `Univalence`, the precategory of algebras, univalent | present | Quince `Algebra/UAOperation`, `UAProduct`, `UAIsomorphic`, `UACategory`; Coq-HoTT `Algebra.Universal.Operation`, `Classes.theory.ua_prod_algebra`, `ua_isomorphic`, `Classes.categories.ua_category`, reproved; Coq-HoTT inventory node 8 |
 | Higher groups: ∞-groups as pointed connected types, their actions, the automorphism ∞-group of a type, cosets of a subgroup | present | Quince `Algebra/OoGroup`, `OoGroupCoset`, `OoAction`; Coq-HoTT `Algebra.ooGroup`, `ooAction`, `Aut`, reproved; Coq-HoTT inventory node 9; the kernel's `Pointed`, `Truncations`, `BAut` |
-| Short exact sequences of abelian groups (a): the groupoid of extensions, pullback and pushout along maps, direct sums | absent | Coq-HoTT `Algebra.AbSES.Core`, `DirectSum`, `Pullback`, `Pushout`; Coq-HoTT inventory node 17; needs abelian groups (b) and section 7's wild categories (b) and (d) |
+| Short exact sequences of abelian groups (a): the type of short exact sequences, pointed by the split one; its paths as isomorphisms of the middle groups respecting both maps, with the structure identity principle for abelian groups; the short five lemma; 1-truncation | present | Quince `Algebra/AbGroupPath`, `AbSES`, `AbSESPath`; Coq-HoTT `Algebra.AbSES.Core` (to `path_abses`), `Algebra.AbGroups.AbelianGroup` |
+| Short exact sequences of abelian groups (a2): path data as a wild 1-groupoid, its composition and inverses against paths, and the loops of the split sequence as homomorphisms `B → A` | absent | Coq-HoTT `Algebra.AbSES.Core` (from `isgraph_abses_path_data` to `hom_loops_data_abses`); Coq-HoTT inventory node 17; needs (a) and section 7's wild categories (b) |
+| Short exact sequences of abelian groups (a3): morphisms of short exact sequences, split sequences as those with a retraction, and the sequences of an inclusion and of a surjection | absent | Coq-HoTT `Algebra.AbSES.Core` (from `AbSESMorphism`); Coq-HoTT inventory node 17; needs (a2) |
+| Short exact sequences of abelian groups (a4): direct sums, and pullback and pushout along maps | absent | Coq-HoTT `Algebra.AbSES.DirectSum`, `Pullback`, `Pushout`; Coq-HoTT inventory node 17; needs (a3) and section 7's wild categories (d) |
 | Short exact sequences of abelian groups (b): the Baer sum and `Ext¹` as an abelian group; the pullback fibre sequence and the six-term exact sequence | absent | Coq-HoTT `Algebra.AbSES.BaerSum`, `Ext`, `PullbackFiberSequence`, `SixTerm`; Coq-HoTT inventory node 18; needs (a) and section 7's wild categories (g) |
 | Group structure (a): `p`-groups: the class equation, and Cauchy's theorem | absent | Mathlib (Apache-2.0, kept so; the licence gate and its ledger file come first), `GroupTheory.ClassEquation`, `PGroup`; needs the finite-groups row (cosets, Lagrange, actions and orbit-stabiliser); owner decision 2026-10-22 |
 | Group structure (b): Sylow's theorems I–III | absent | Mathlib (Apache-2.0, kept so; the licence gate and its ledger file come first), `GroupTheory.Sylow`; needs (a); owner decision 2026-10-22 |

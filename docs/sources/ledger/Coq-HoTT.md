@@ -209,6 +209,9 @@
 | HoTT.WildCat.HomologicalAlgebra (the spider, incomplete snail and diamond lemmas) | `theories/Categories/WildDiagramLemmas.v` | 816 | reproved [170] |
 | HoTT.WildCat.HomologicalAlgebra (the 3×3 lemmas) | `theories/Categories/WildThreeByThree.v` | 816 | reproved [171] |
 | HoTT.WildCat.HomologicalAlgebra (the baby dragon lemmas) | `theories/Categories/WildBabyDragon.v` | 816 | reproved [172] |
+| HoTT.Algebra.AbGroups.AbelianGroup (`equiv_path_abgroup`), with HoTT.Algebra.Groups.Group (`equiv_path_group'`) | `theories/Algebra/AbGroupPath.v` | 333 | reproved [173] |
+| HoTT.Algebra.AbSES.Core (`AbSES'` to `iscomplex_abses`, `short_five_lemma`) | `theories/Algebra/AbSES.v` | 753 | reproved [174] |
+| HoTT.Algebra.AbSES.Core (`abses_path_data_iso` to `path_abses`) | `theories/Algebra/AbSESPath.v` | 753 | reproved [175] |
 
 Notes:
 
@@ -391,3 +394,6 @@ Coq-HoTT's law classes.
 170. (as 169; `diamond_chase`, the path from `H` round the square shared by the two diamond lemmas, Quince's own; the diamond's object `H` is `H'`, as `H` names the generalized hom instance)
 171. (as 169; `middle_three_by_three_mono` cancels with the monic composite `f0i` then `fi1` where Coq-HoTT whiskers, and needs neither `sq2` nor `sq4`)
 172. (as 169; the record's fields are `dragon_top`, `dragon_mid`, `dragon_bot`, `dragon_top_l` and so on, as `top` and `bot` name `Hierarchy.Operations`' lattice operations; `baby_dragon_aux_right` cancels with the induction's composite directly where Coq-HoTT passes through the square)
+173. (over the record `AbGroup`; an isomorphism is an equivalence preserving the operation, as `GroupIsomorphism`; the identity system is contracted with `path_abgroup_structure`, Quince's own, and `abgroup_iso_ind`, induction on isomorphisms, is Quince's own)
+174. (the five properties of the two maps are one field, the proposition `IsAbSES`; exactness is `GroupExact.IsGroupExact`, where Coq-HoTT's is `IsExact (Tr (-1))` of pointed maps; the split sequence is the definition `abses_split`; the short five lemma is `short_five_lemma_abses`, as `Categories/FiveLemma` has `short_five_lemma`; the record is the type, without Coq-HoTT's pointed `AbSES`)
+175. (the identity system is contracted directly with `abgroup_iso_ind`, where Coq-HoTT goes through `issig_abses` and its transport lemmas)
