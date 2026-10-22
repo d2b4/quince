@@ -169,6 +169,10 @@
 | HoTT.WildCat.EquivGpd | `theories/Categories/WildEquivGpd.v` | 252 | reproved [131] |
 | HoTT.WildCat.ZeroGroupoid (the wild category of 0-groupoids, its equivalences, induced 0-groupoids) | `theories/Categories/WildZeroGpd.v` | 333 | reproved [132] |
 | HoTT.WildCat.ZeroGroupoid (products, the terminal 0-groupoid, pullbacks) | `theories/Categories/WildZeroGpdLimits.v` | 333 | adapted [133] |
+| HoTT.WildCat.Yoneda (the hom-functor into types, `opyon`, `yon`) | `theories/Categories/WildYoneda.v` | 547 | adapted [134] |
+| HoTT.WildCat.Yoneda (the hom-functor into 0-groupoids, `opyon_0gpd`, `yon_0gpd`) | `theories/Categories/WildYonedaZeroGpd.v` | 547 | adapted [135] |
+| HoTT.WildCat.Adjoint (adjunctions, their natural equivalences, unit, counit, triangles) | `theories/Categories/WildAdjoint.v` | 408 | reproved [136] |
+| HoTT.WildCat.Adjoint (adjunctions from a unit and counit, composites, natural equivalences, postcomposition) | `theories/Categories/WildAdjointBuild.v` | 408 | reproved [137] |
 
 Notes:
 
@@ -312,3 +316,7 @@ Coq-HoTT's law classes.
 131. (the proofs written as terms where Coq-HoTT uses tactics; `issurjinj_idmap`, the identity an equivalence, added; `isesssurj_iff_commsq` and `issurjinj_iff_commsq` pass the transported instance by name where Coq-HoTT uses `srapply` and `exact _`)
 132. (the record's fields renamed `zerogpd_carrier` and `*_zerogpd_carrier`, as `WildGraph`'s are; the graph, identities and composites given directly as `Fun01` and transformations rather than induced from `WildGraph`; 2-cells composed diagrammatically, `trans_comp p q`; `equiv_fun_0gpd` through `cate_fun`; `isequiv_0gpd_issurjinj` from `surjinj_inv` and its two transformations of `WildEquivGpd`)
 133. (morphisms of 0-groupoids written `hom G H` and composites `cat_comp f g`, `f` then `g`; `cate_prod_0gpd` moves the transport along `ap ie` with `transport_compose` before destructing `eissect`; `is_terminal_unit_0gpd` an instance of `IsWildTerminal`)
+134. (`opyon a` sends `f` to postcomposition `cat_comp g f`, the hom-functor's action `f1` then `g` then `f2`; `fun01_hom`, the bifunctor instances and `yoneda_isinj` pass the opposite's instances explicitly, which instance search does not find through `wild_op`; `opyon_equiv` proved directly with `isnat_natequiv` where Coq-HoTT goes through `GpdHom_path`)
+135. (as 134; the 0-groupoid composites written with `gpd_comp (A := F a)`, since `$@` alone elaborates in the category; `natequiv_opyon_equiv_0gpd` gives its naturality as `is1natural_opyoneda_0gpd` by name)
+136. (`Adjunction` renamed `WildAdjunction`, since section 7 has `Adjunction`; Coq-HoTT's `adjunction_counit`, the transformation `idmap $=> G o F`, is `wild_adjunction_unit`, and its `adjunction_unit` is `wild_adjunction_counit`; the triangle identities mirrored into diagrammatic order and ended with `Defined`, where Coq-HoTT uses `rewrite` and `Qed`; `is0functor_yon_compose` names the functor instance of `yon y o F` that Coq-HoTT passes inline; `fun01_profunctor` a definition)
+137. (`Build_Adjunction_unit_counit`, `adjunction_postcomp`, `adjunction_compose`, `adjunction_natequiv_left` and `_right` renamed with `wild_`; the hom-equivalence `equiv_unit_counit` and its two naturality witnesses proved directly from the unit's naturality, where Coq-HoTT passes through `is1natural_yoneda` and `is1natural_opyoneda`; the composite and the transfers along natural equivalences built from the hom-equivalences, without `HasEquivs` on the middle category; the postcomposite's unit and counit natural by the pair's own naturality, where Coq-HoTT goes through paths of natural equivalences)

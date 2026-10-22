@@ -126,6 +126,18 @@ entry when the tool is fixed so that the trap is gone.
   explicitly (`@cat_assoc_opp A _ _ _ _ _ d c b a h g f`). After
   writing such a class, `Set Printing All` on its declarations and look
   for a constant function as a `Hom` argument (2026-10-22).
+- Over `wild_op A`, a term written `:=` that needs the opposite's
+  instances (`Is2Graph`, `CatId`, `Is1Cat`, `HasEquivs` of `wild_op A`)
+  often fails to find them, and once took over 120 s to elaborate (a
+  `NatEquiv` statement into types with its functor instances left `_`).
+  Pass them by name: `@opyoneda_isinj (wild_op A) _ (is2graph_op (A := A))
+  (catid_op (A := A)) (catcomp_op (A := A)) (is1cat_op (A := A)) ...`,
+  give `NatEquiv`'s `HasEquivs` and functor instances explicitly, and
+  build such a definition with `snapply Build_NatEquiv` in a proof. In a
+  0-groupoid `F a`, `p $@ q` may elaborate in the category instead:
+  write `gpd_comp (A := F a) p q`; and where `isnat alpha f` is not
+  found from a context hypothesis, pass it, `@isnat _ .. _ alpha alnat
+  _ _ f` (`Categories/WildYoneda`, `WildAdjoint`, 2026-10-22).
 - A record of two equations at `prod A B`'s ring structure, built as
   `{| f := path_prod' (ring_mult_0_r 1) (ring_mult_0_l 1) ; ... |}`
   with `(1, 0)` and `(0, 1)` in the statement, did not finish

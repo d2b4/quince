@@ -23,8 +23,8 @@ Every module is in exactly one of three places:
 - **New node**: an absent row of the map, listed below in the order the
   [selection rule](../process/selecting-sources.md) takes them.
 
-Counts: 205 covered, 17 in existing nodes, 138 in 19 new nodes (since
-2026-10-22, when nodes 1 to 11 and (c) and (c2) of node 12 landed;
+Counts: 207 covered, 17 in existing nodes, 136 in 19 new nodes (since
+2026-10-22, when nodes 1 to 11 and (c) to (c3) of node 12 landed;
 `WildCat/SetoidRewrite`, blocked, is counted in node 12).
 Modules are named by their path under Coq-HoTT's `theories/`.
 
@@ -232,6 +232,9 @@ products) are not restated for wild categories with set homs.
 - `Categories/WildEquivGpd`, `WildZeroGpd`, `WildZeroGpdLimits`
   (section 7's wild categories (c2), 2026-10-22): `WildCat/EquivGpd`,
   `WildCat/ZeroGroupoid`.
+- `Categories/WildYoneda`, `WildYonedaZeroGpd`, `WildAdjoint`,
+  `WildAdjointBuild` (section 7's wild categories (c3), 2026-10-22):
+  `WildCat/Yoneda`, `WildCat/Adjoint`.
 
 ## Existing node
 
@@ -293,10 +296,9 @@ named, with the same text.
     node 12, and `WildCat/SetoidRewrite` waits on the backlog's
     allow-list question.
 12. Section 7, wild categories (c), (c2) and (c3), split on
-    2026-10-22. (c) and (c2) landed 2026-10-22, now under "Covered".
-    (c3): `WildCat/Yoneda`, `WildCat/Adjoint`, and
-    `WildCat/SetoidRewrite` once the backlog's allow-list question is
-    settled.
+    2026-10-22, all landed 2026-10-22, now under "Covered". Left:
+    `WildCat/SetoidRewrite`, blocked until the backlog's allow-list
+    question is settled.
 13. Section 7, wild categories (d): `WildCat/Products`,
     `WildCat/Coproducts`, `WildCat/Pullbacks`, `WildCat/EpiStable`.
 14. Section 7, wild categories (e): `WildCat/Monoidal`,
