@@ -36,8 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when S7-8 split `WildCore`,
-`WildConstructions` and `WildEquiv` by subject. Revise
+Last revised 2026-10-22, when S7-9 made abelian precategories abelian
+epi-stable wild categories. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -251,7 +251,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Additive and abelian categories (b): preadditive categories, abelian groups of morphisms with bilinear composition; zero morphisms as the units; monics and epis by vanishing composites | present | Quince `Categories/Preadditive`, `PreadditiveKernel`; UniMath `CategoryTheory.PrecategoriesWithAbgrops`, `PreAdditive`; the groups of morphisms are Hierarchy's `IsAbGroup`, since `Categories/` may not import `Algebra/`; split from the additive and abelian node 2026-10-18 |
 | Additive and abelian categories (c): additive categories, a zero object and binary biproducts; biproducts are products and coproducts | present | Quince `Categories/DirectSum`, `Additive`; UniMath `CategoryTheory.Additive`; split from the additive and abelian node 2026-10-18 |
 | Additive and abelian categories (d): abelian categories, kernels and cokernels of every morphism, monics kernels and epis cokernels; a monic epimorphism is an isomorphism | present | Quince `Categories/Abelian`, `AbelianKernel`; UniMath `CategoryTheory.Abelian`, the abelian precategory over the additive one; the image factorisation is not yet ported; split from the additive and abelian node 2026-10-18 |
-| Additive and abelian categories (e): exact sequences and the five lemma | present | Quince `Categories/AbelianPullback`, `Exact`, `ShortExact`, `FourLemma`, `FiveLemma`; UniMath `CategoryTheory.FiveLemma`, `ShortExactSequences`, `PseudoElements`, `AbelianPushoutPullback`; diagram chases by covers rather than pseudo-elements; split from the additive and abelian node 2026-10-18 |
+| Additive and abelian categories (e): exact sequences and the five lemma | present | Quince `Categories/AbelianPullback`, `Exact`, `ShortExact`, `AbelianEpiStable`, `FourLemma`, `FiveLemma`; UniMath `CategoryTheory.FiveLemma`, `ShortExactSequences`, `PseudoElements`, `AbelianPushoutPullback`; the four lemmas from wild categories (g2)'s; split from the additive and abelian node 2026-10-18 |
 | Adjoint functor theorems: Freyd's general theorem with a solution set; the special theorem | absent | Original, following Riehl, *Category Theory in Context*, 2nd ed., section 4.7, and Leinster, *Basic Category Theory*, section 6.3 and appendix A; needs the adjunction, limit, comma, Kan extension (reflections) and additive and abelian (a) rows; [hint](hints/07-categories.md) |
 | Wild categories (a): wild 0- and 1-categories graded by classes over `Hom`, `CatId`, `CatComp`; 1-groupoids, epis, monos; opposites, the path groupoid, the universe, sums, products, Σ; precategories as strong wild 1-categories and back | present | Quince `Categories/WildCore`, `WildStrong`, `WildInitialTerminal`, `WildBasepointFunctor`, `WildGroupoid`, `WildPaths`, `WildOpposite`, `WildUniverse`, `WildSum`, `WildProd`, `WildPiSigma`, `WildPreCategory`; Coq-HoTT inventory node 10 |
 | Wild categories (b): equivalences in wild categories (`HasEquivs`), the core, bi-invertible morphisms, univalent wild 1-categories; squares; pointed wild categories and zero morphisms | present | Quince `Categories/WildEquiv`, `WildEquivMove`, `WildEquivFunctor`, `WildEquivCore`, `WildEquivInstances`, `WildSquare`, `WildPointed`; Coq-HoTT `WildCat.Equiv`, `Square`, `PointedCat`; Coq-HoTT inventory node 11 |
@@ -265,7 +265,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Wild categories (e3): monoid and comonoid objects in a monoidal wild category; the monoid of maps into a monoid object of a cartesian category; lax monoidal functors preserve monoid objects | present | Quince `Categories/WildMonoidObject`, `WildMonoidObjectOp`, `WildMonoidEnriched`; Coq-HoTT `Algebra.Categorical.MonoidObject`; Coq-HoTT inventory node 14 |
 | Wild categories (f): displayed wild categories and their equivalences | present | Quince `Categories/WildDisplayed`, `WildDisplayedTotal`, `WildDisplayedFunctor`, `WildDisplayedEquiv`, `WildDisplayedEquivCompose`, `WildDisplayedEquivLaws`, `WildDisplayedEquivMaps` (Coq-HoTT `WildCat.Displayed`, `DisplayedEquiv`); Coq-HoTT inventory node 15 |
 | Wild categories (g): 0-groupoid abelian groups and their homomorphisms; wild categories enriched in abelian groups, preadditive precategories among them; abelian epi-stable categories, exactness by generalized elements, monos and epis as exact pairs with zero | present | Quince `Categories/WildAbGroup0Gpd`, `WildAbEnriched`, `WildAbEpiStable`; Coq-HoTT `WildCat.AbEnriched`, `EpiStable` (`IsAbEpiStable`) |
-| Wild categories (g2): diagram lemmas in an abelian epi-stable category, chased by hand: the weak four lemmas, the two-by-three lemmas, the spider, incomplete snail and diamond lemmas | present | Quince `Categories/WildFourLemma`, `WildDiagramLemmas`; Coq-HoTT `WildCat.HomologicalAlgebra` |
+| Wild categories (g2): diagram lemmas in an abelian epi-stable category, chased by hand: the weak four lemmas, the two-by-three lemmas, the spider, incomplete snail and diamond lemmas | present | Quince `Categories/WildFourLemma`, `WildDiagramLemmas`, with abelian precategories an instance in `AbelianEpiStable`; Coq-HoTT `WildCat.HomologicalAlgebra` |
 | Wild categories (g3): the 3×3 lemmas after Mac Lane's *Homology* and the baby dragon lemmas, chased by hand | present | Quince `Categories/WildThreeByThree`, `WildBabyDragon`; Coq-HoTT `WildCat.HomologicalAlgebra` |
 | Constructions on precategories: full and wide subcategories, Σ-precategories over families on objects and morphisms, sums, discrete, indiscrete and strict precategories, sections of a functor, dependent products of families of sets | absent | Coq-HoTT `Categories.Category.Sigma.*`, `Subcategory.*`, `Category.Sum`, `Strict`, `Functor.Sum`, `DiscreteCategory`, `IndiscreteCategory`, `CategoryOfSections`, `DependentProduct`; Coq-HoTT inventory node 19 |
 | The precategory of precategories and the exponential laws: `Cat`, the opposite as a functor, the initial and terminal precategories, `C⁰ ≅ 1`, `C¹ ≅ C`, `C^(A+B) ≅ C^A × C^B`, `(A × B)^C ≅ A^C × B^C`, `(C^A)^B ≅ C^(A × B)`; composition as a functor | absent | Coq-HoTT `Categories.Cat`, `DualFunctor`, `InitialTerminalCategory`, `ExponentialLaws.*`, `ProductLaws`, `Functor.Pointwise`, `Composition.Functorial`; Coq-HoTT inventory node 20; needs the constructions row |
@@ -710,26 +710,4 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-From the section 7 review of 2026-10-22:
-
-- **S7-9. The four lemma is proved twice.** `Categories/FourLemma`'s
-  `four_lemma_monic` and `four_lemma_epi` (abelian precategories, after
-  UniMath) are `WildFourLemma`'s `weak_four_mono` and `weak_four_epi`
-  (abelian epi-stable wild categories, after Coq-HoTT) with the same
-  hypotheses: three exact pairs, the outer maps epic and monic, and
-  the inner one monic or epic; `FourLemma` is 138 lines of chase. An
-  abelian precategory is an abelian epi-stable wild category:
-  `WildPreCategory` makes it a strong wild 1-category with paths as
-  2-cells, its hom abelian groups are 0-groupoid abelian groups with
-  paths, `AbelianPullback` has its pullbacks and their stability under
-  epis (`ispullback_pb`, `isepi_pb_pr2`), and `Exact`'s `IsExact`
-  gives `WildAbEpiStable`'s `CatIsAbExact` through `epi_cover`. Fixing
-  it proves the four lemma once and gives the abelian precategories of
-  section 7's additive and abelian rows the weak four, two-by-three,
-  spider, snail, diamond, 3×3 and baby dragon lemmas of wild
-  categories (g2) and (g3), which they now lack. Builds on it:
-  `FiveLemma`, through `FourLemma`. Fix: one batch, a file making an
-  abelian precategory an `IsAbEpiStable` instance, with `IsEpi`,
-  `IsMonic` and `IsExact` against `Epic`, `Monic` and `CatIsAbExact`,
-  and `FourLemma`'s two theorems derived from the wild ones with their
-  statements kept.
+None open.

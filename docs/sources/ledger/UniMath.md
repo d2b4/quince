@@ -129,7 +129,7 @@
 | UniMath.CategoryTheory.AbelianPushoutPullback, PseudoElements | `theories/Categories/AbelianPullback.v` | 373 | reproved [52] |
 | UniMath.CategoryTheory.ShortExactSequences, PseudoElements | `theories/Categories/Exact.v` | 1056 | reproved [53] |
 | UniMath.CategoryTheory.ShortExactSequences | `theories/Categories/ShortExact.v` | 1056 | reproved (over the exactness of `Exact`; the opposite and the pullback and pushout correspondences left out) |
-| UniMath.CategoryTheory.FiveLemma | `theories/Categories/FourLemma.v` | 639 | reproved (diagram chases with explicit covers rather than pseudo-elements) |
+| UniMath.CategoryTheory.FiveLemma | `theories/Categories/FourLemma.v` | 639 | adapted (statements only; since 2026-10-22 proved from `WildFourLemma` through `AbelianEpiStable`) |
 | UniMath.CategoryTheory.FiveLemma | `theories/Categories/FiveLemma.v` | 639 | reproved (over the four lemmas; rows as explicit morphisms rather than a record of five-row data) |
 | UniMath.OrderTheory.Posets.Basics | `theories/OrderTheory/PartialOrder.v` | 203 | adapted (record on any type over `Hierarchy/Orders`'s `IsPartialOrder`, the laws one field; set-ness derived) |
 | UniMath.OrderTheory.Posets.MonotoneFunctions (sections 1-3) | `theories/OrderTheory/MonotoneMaps.v` | 355 | adapted (record; preorder structures shown to be propositions for the equality of orders) |

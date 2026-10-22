@@ -189,6 +189,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Numbers/ApproxIVTSteps.v` | original [146] |
 | `theories/Numbers/ApproxIVT.v` | original over `Numbers/ConstructiveReals` and `ApproxIVTSteps` [147] |
 | `theories/Categories/WildPreCategory.v` | original over `Categories/Category`, `Functor`, `WildCore` and `WildPaths` [150] |
+| `theories/Categories/AbelianEpiStable.v` | original over `Categories/AbelianPullback`, `Exact`, `WildPreCategory`, `WildPullbacks`, `WildAbEnriched` and `WildAbEpiStable` [152] |
 
 Notes:
 
@@ -344,3 +345,4 @@ Notes:
 150. (a precategory a strong wild 1-category with path 2-cells and morphism extensionality; a strong wild 1-category, or a wild 1-category with path 2-cells, with hom-sets a precategory; the round trip under `Funext`; functors of precategories as wild 1-functors; `idtomor` as `Hom_path`. Asked for by the Coq-HoTT inventory, which has no such statement upstream)
 150. (hypotheses expanded and read as linear over a table of their monomials, and the reflective soundness theorem `linarith_poly_sound` of that check)
 151. (the atoms of `linarith`, moved from `Numbers/Linarith` on 2026-10-22 when that file passed the length guideline)
+152. (an abelian precategory, with paths as 2-cells, an abelian epi-stable wild category: `AbelianPullback`'s pullback as a wild pullback, the pullback of an epi epi; `IsEpi` and `IsMonic` as `Epic` and `Monic`; `IsExact` and `CatIsAbExact` each from the other through covers. Fixed known defect S7-9 of 2026-10-22, so `FourLemma` derives from `WildFourLemma`)
