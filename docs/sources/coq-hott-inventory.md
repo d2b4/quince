@@ -23,9 +23,10 @@ Every module is in exactly one of three places:
 - **New node**: an absent row of the map, listed below in the order the
   [selection rule](../process/selecting-sources.md) takes them.
 
-Counts: 279 covered, 17 in existing nodes, 64 in 11 new nodes (since
-2026-10-22, when nodes 1 to 11, (c) to (c3) of node 12 and nodes 13
-to 20 landed; `WildCat/SetoidRewrite`, blocked, is counted in node 12).
+Counts: 288 covered, 17 in existing nodes, 55 in 11 new nodes (since
+2026-10-22, when nodes 1 to 11, (c) to (c3) of node 12, nodes 13
+to 20 and (b) of node 21 landed; `WildCat/SetoidRewrite`, blocked, is
+counted in node 12).
 Modules are named by their path under Coq-HoTT's `theories/`.
 
 ## How WildCat relates to section 7
@@ -306,6 +307,15 @@ products) are not restated for wild categories with set homs.
   `Categories/NaturalTransformation/Prod`,
   `Categories/NaturalTransformation/Composition/Functorial`,
   `Categories/FunctorCategory/Functorial`.
+- `Categories/AdjunctionPath`, `AdjunctionCompose`,
+  `AdjunctionComposeLaws`, `AdjunctionHom` (node 21 (b), 2026-10-22):
+  `Categories/Adjoint/Composition`,
+  `Categories/Adjoint/Composition/AssociativityLaw`,
+  `Categories/Adjoint/Composition/Core`,
+  `Categories/Adjoint/Composition/IdentityLaws`,
+  `Categories/Adjoint/Composition/LawsTactic`,
+  `Categories/Adjoint/Dual`, `Categories/Adjoint/Paths`,
+  `Categories/Adjoint/Hom`, `Categories/Adjoint/HomCoercions`.
 
 ## Existing node
 
@@ -418,7 +428,11 @@ named, with the same text.
     Grothendieck construction and moved to node 24.
 20. Landed 2026-10-22: section 7's precategory of precategories and the
     exponential laws, now under "Covered".
-21. Section 7, adjunctions (b): `Categories/Adjoint/Composition`,
+21. Section 7, adjunctions (b), split on 2026-10-22 into (b), the
+    composition, dual, path and hom-set modules, landed 2026-10-22 and
+    now under "Covered", and (b2), `Categories/Adjoint/Pointwise` and
+    `Categories/Adjoint/Functorial*`; the whole list:
+    `Categories/Adjoint/Composition`,
     `Categories/Adjoint/Composition/AssociativityLaw`,
     `Categories/Adjoint/Composition/Core`,
     `Categories/Adjoint/Composition/IdentityLaws`,

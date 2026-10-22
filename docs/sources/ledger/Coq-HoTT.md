@@ -259,6 +259,10 @@
 | HoTT.Categories.ExponentialLaws.Law4.Functors, Law4.Law, Tactics | `theories/Categories/ExponentialCurry.v` | 318 | reproved [213] |
 | HoTT.Categories.Functor.Pointwise.Core, Pointwise.Properties, NaturalTransformation.Pointwise | `theories/Categories/FunctorPointwise.v` | 258 | reproved [214] |
 | HoTT.Categories.Functor.Composition.Functorial.Core, .Attributes, Functor.Prod.Functorial, NaturalTransformation.Composition.Functorial, FunctorCategory.Functorial | `theories/Categories/FunctorComposeFunctor.v` | 242 | reproved [215] |
+| HoTT.Categories.Adjoint.Paths | `theories/Categories/AdjunctionPath.v` | 80 | reproved [216] |
+| HoTT.Categories.Adjoint.Composition.Core, Adjoint.Dual | `theories/Categories/AdjunctionCompose.v` | 121 | reproved [217] |
+| HoTT.Categories.Adjoint.Composition.IdentityLaws, .AssociativityLaw, .LawsTactic | `theories/Categories/AdjunctionComposeLaws.v` | 149 | reproved [218] |
+| HoTT.Categories.Adjoint.Hom, Adjoint.HomCoercions | `theories/Categories/AdjunctionHom.v` | 319 | reproved [219] |
 
 Notes:
 
@@ -484,3 +488,7 @@ Coq-HoTT's law classes.
 213. (curried in the order `A`, then `B`; the uncurried action on `(f, g)` is `F a g` then `F f` at the target; currying is `ProdCategory.functor_fix_fst`)
 214. (`whiskerL` and `whiskerR` are `functor_postcompose` and `functor_precompose`; `pointwise_l` is covariant in the transformation's direction; the identity and composition laws as paths of functors between functor precategories)
 215. (`Functor.Prod.Functorial`'s functor is `ExponentialLaws.exp_prod_inv`; the uncurried composition functor acts by the horizontal composite `nattrans_hcomp`, and the curried one is `ExponentialCurry.exp_curry_ob` of it; faithfulness of precomposition is injectivity of `pre_whisker`, proved by the HoTT Book's argument (first edition, Lemma 9.9.1, p. 332); the functor of functor precategories on `Catᵒᵖ × Cat` takes the family's closure under functor precategories as a hypothesis)
+216. (`path_adjunction` from the components of the units and counits, Coq-HoTT's `path_adjunction`, with `path_adjunction'` its use of `path_nattrans`; `AdjunctionWithFunctors` and `path_adjunction_over`, adjunctions equal over paths of their functors through the `idtomor`s of the object paths, added for the laws of composition)
+217. (composition diagrammatic, `adjunction_compose A A' : F ; F' ⊣ G' ; G`; `opposite_involutive` left out, since `Cᵒᵖᵒᵖ` is only equal to `C` here, by `CatPrecategory.opposite_opposite`, where Coq-HoTT's opposite is involutive by conversion)
+218. (the laws by `path_adjunction_over` over functor paths with identity object paths, where Coq-HoTT's `law_t` simplifies transports)
+219. (naturality elementwise, `adjhom_natural`, where Coq-HoTT asks for a natural isomorphism of hom functors into sets; the hom-set form goes straight to the unit-counit `Adjunction`, the unit the image of the identity and the counit the preimage of the identity, where Coq-HoTT goes through the unit with its universal property; `equiv_adjunction_hom` is Coq-HoTT's `equiv_hom_set_adjunction`)
