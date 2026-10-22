@@ -36,7 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when section 7's wild categories (b) landed. Revise
+Last revised 2026-10-22, when the section 5 review recorded S5-9 to
+S5-12. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -673,4 +674,59 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+From the section 5 review of 2026-10-22:
+
+- **S5-9. Consequences of the mean value theorem are proved in the
+  files that use them.** `Analysis/MeanValue` gives
+  `derive_increasing_interv`, `increasing_of_deriv` and
+  `null_derivative_loc`. `TrigIdentities`' `deriv_zero_const` (a zero
+  derivative on `R` gives a constant) is `null_derivative_loc` on
+  `[-|x| - 1, |x| + 1]`; `LnBounds`' `increasing_from_0` is
+  `derive_increasing_interv` on `[0, t]`; `CosZero`'s `deriv_compare`
+  (`f 0 ≤ g 0` and `f' ≤ g'` give `f ≤ g` on `[0, ∞)`) and
+  `strict_incr_of_deriv`, and `DerivativeBound`'s
+  `increment_le_of_deriv` (`f' ≤ B` gives `f y - f x ≤ B (y - x)`), are
+  general laws that `MeanValue` lacks. Fixing it gives the
+  differential-inequality arguments of sections 23 and 25 one module
+  to cite. Built on it: `Arctan`, `CosZero`, `DerivativeBound`,
+  `LnBounds`, `TrigIdentities`. Fix, one batch: the five laws in
+  `MeanValue`, the local copies deleted and their users citing them.
+- **S5-10. The derivative of a translate is proved twice, and
+  `ChainRule` has no affine case.** `TrigIdentities`'
+  `derivable_pt_lim_shift` (`t ↦ g (t + y)`) and `DerivativeBound`'s
+  `derivable_shift` (`t ↦ u (x + t)`) state one law;
+  `TrigIdentities`' `derivable_pt_lim_reflect` (`t ↦ g (- t)`) and
+  `ConvexTangent`'s `derivable_pt_lim_line` (`t ↦ f (x + t d)`) are
+  further instances of precomposing with an affine map. Fixing it
+  gives the substitutions of the integration and Gamma files one lemma.
+  Built on it: three files. Fix, one batch: `derivable_pt_lim_affine`
+  (`t ↦ f (a + t d)`) in `ChainRule`, with the shift and the reflection
+  as its corollaries there; the four local lemmas deleted.
+- **S5-11. Real-power laws are proved for `Rpower` in the Gamma files
+  while `RealPower` proves them for `power`.** `Analysis/Rpower` has six
+  laws of `Rpower x y = exp (y ln x)`; `RealPower` proves the rest for
+  `power`, which agrees with `Rpower` on a positive base
+  (`power_pos_base`). `ImproperPower`'s `Rpower_pred` and
+  `Rpower_base_1` are `power_pred` and `power_base_one`, `GammaReal`'s
+  `Rpower_le_exponent` is `power_le_exp`, `GammaHalf`'s
+  `Rpower_half_le` is `power_le_base` at `/ 2`, and `BohrMollerup`'s
+  `ln_Rpower` is `Ln`'s `ln_exp` unfolded; each proof restates
+  `RealPower`'s. Fixing it gives `Rpower` one module of laws for the
+  Gamma, Beta and Stirling rows still to come. Built on it:
+  `BohrMollerup`, `GammaHalf`, `GammaReal`, `GammaRecurrence`,
+  `ImproperPower`. Fix, one batch: the five laws in `Rpower`, stated for
+  `Rpower`, with `RealPower`'s `power` forms derived from them through
+  `power_pos_base`; the local copies deleted.
+- **S5-12. Small order facts over `R` are proved twice.**
+  `GammaHalfInt`'s `Rle_of_paths` and `sq_le_of_le` are
+  `Topology/NearestPoint`'s `Rle_of_eq` and `square_le`;
+  `ConvexSet`'s `Rplus_nonneg_zero` is `Hierarchy/OrderedSquares`'
+  `nonneg_plus_zero_l` at `R`; `IntermediateValue`'s `Rhalf_lt_self` is
+  `Rolle`'s `Rhalf_lt`. `square_le` and `Rle_of_eq` sit in a topology
+  file, out of the way of the analysis files that need them. Fixing it
+  leaves one copy of each where every layer can find it. Built on it:
+  `Rle_of_eq` in five `Topology/` files, `square_le` in three,
+  `Rhalf_lt_self` in six `Analysis/` files. Fix, one batch:
+  `square_le` (for an ordered ring) in `OrderedSquares` and `Rle_of_eq`
+  in `Reals/Order`, `Rhalf_lt_self` kept; the other copies deleted and
+  their users citing these.
