@@ -139,6 +139,9 @@
 | HoTT.Algebra.AbGroups.FreeAbelianGroup | `theories/Algebra/FreeAbelianGroup.v` | 81 | reproved [103] |
 | HoTT.Algebra.AbGroups.AbProjective | `theories/Algebra/AbProjective.v` | 40 | reproved [104] |
 | HoTT.Algebra.AbGroups.AbelianGroup (`QuotientAbGroup`, section 5) | `theories/Algebra/QuotientGroup.v` | 333 | reproved (an instance on the quotient by any normal subgroup of an abelian group) |
+| HoTT.Algebra.Rings.Ring (`rng_op`, `rng_op_op`) | `theories/Algebra/RingOpposite.v` | 913 | reproved [105] |
+| HoTT.Algebra.Rings.Idempotent | `theories/Algebra/Idempotent.v` | 128 | reproved [106] |
+| HoTT.Classes.isomorphisms.rings | `theories/Algebra/RingTransport.v` | 137 | reproved [107] |
 
 Notes:
 
@@ -246,6 +249,9 @@ Notes:
 102. (the abelian coequaliser is GroupCoeq's with an abelian instance, not a second quotient; upstream's cokernel of `-f + g` appears as the equality of the relators' normal closure with the image of `a ↦ f a - g a`; maps, induction and functoriality are GroupCoeq's, for any groups)
 103. (the universal property over carriers with explicit operations, as `IsAbelianization`; the free abelian group the derived quotient of the free group, freeness proved directly, as Quince has no class of free groups; the functor instances left out)
 104. (the class over carriers with explicit operations rather than bundled groups in one universe; `isabprojective_unit` new)
+105. (an instance `mult_op` of `Mult` on the same carrier, with the opposite semiring, ring and commutative ring as instances of the predicates, rather than a bundled ring; `mult_op_comm` new)
+106. (classes over the operation classes; orthogonality is the two equations alone, the elements' idempotence a hypothesis of each lemma rather than a parameter of the class; `npow_idempotent` for `npow e (S n)` in place of `1 <= n`; the two products of an idempotent with its complement as lemmas of their own)
+107. (paths of `Hierarchy/AlgebraStructures`' bundled `SemiRing`, `Ring` and `CommutativeRing` in place of a Σ-type of operations; proved by `equiv_induction` rather than by computing transports; `iso_leibnitz` as `semiring_transport`, `ring_transport` and `cring_transport`; `path_cring` new)
 
 On 2026-10-17 the thirty-one files that imported `canonical_names` only
 for its classes and notations (the `StatsBook/` directory, `Reals/Axioms`,

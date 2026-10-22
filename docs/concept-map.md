@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when S4-9 was fixed. Revise
+Last revised 2026-10-22, when section 9's rings (b) landed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -293,7 +293,7 @@ The theory of the structures whose predicates section 1 defines.
 | Groups (b): commutators and the commutator subgroup, centralisers, perfect groups, abelianisation and its universal property | present | Quince `Algebra/Commutator`, `CommutatorSubgroup`, `ThreeSubgroups`, `Abelianization` (the derived quotient), `AbelianizationUnique`, `Centralizer`, `Perfect`; Coq-HoTT `Algebra.Groups.Commutator`, `Perfect`, `Algebra.AbGroups.Centralizer`, `Abelianization`, reproved; Coq-HoTT inventory node 4 |
 | Groups (c): pullbacks and coequalisers of groups, free products and amalgamated free products, short exact sequences of groups | present | Quince `Algebra/GroupPullback`, `GroupCoeq`, `AmalgamatedFreeProduct` (a presented group; the free product over the trivial group), `GroupExact`, the direct product in `Biproduct`; Coq-HoTT `Algebra.Groups.GrpPullback`, `GroupCoeq`, `FreeProduct`, `ShortExactSequence`, `Group` (`grp_prod`), reproved; Coq-HoTT inventory node 5 |
 | Abelian groups (b): pullbacks, pushouts and coequalisers of abelian groups; free abelian groups; projective abelian groups | present | Quince `Algebra/AbPullback`, `AbPushout`, `AbCoequalizer` (GroupCoeq's coequaliser, abelian), `FreeAbelianGroup`, `AbProjective`, the abelian quotient in `QuotientGroup`; Coq-HoTT `Algebra.AbGroups.AbPullback`, `AbPushout`, `Coequalizer`, `FreeAbelianGroup`, `AbProjective`, reproved; Coq-HoTT inventory node 6 |
-| Rings (b): idempotent elements; ring structure transported along an equivalence | absent | Coq-HoTT `Algebra.Rings.Idempotent`, `Classes.isomorphisms.rings`; Coq-HoTT inventory node 7 |
+| Rings (b): idempotent elements; ring structure transported along an equivalence | present | Quince `Algebra/RingOpposite`, `Idempotent`, `RingTransport`; Coq-HoTT `Algebra.Rings.Idempotent`, `Classes.isomorphisms.rings`, `rng_op` of `Algebra.Rings.Ring` |
 | Universal algebra (c): operations and their currying, product algebras, isomorphic algebras equal under `Univalence`, the precategory of algebras | absent | Coq-HoTT `Algebra.Universal.Operation`, `Classes.theory.ua_prod_algebra`, `ua_isomorphic`, `Classes.categories.ua_category`; Coq-HoTT inventory node 8 |
 | Higher groups: ∞-groups as pointed connected types, their actions, the automorphism ∞-group of a type | absent | Coq-HoTT `Algebra.ooGroup`, `ooAction`, `Aut`; Coq-HoTT inventory node 9; the kernel's `Pointed` and `Truncations` |
 | Short exact sequences of abelian groups (a): the groupoid of extensions, pullback and pushout along maps, direct sums | absent | Coq-HoTT `Algebra.AbSES.Core`, `DirectSum`, `Pullback`, `Pushout`; Coq-HoTT inventory node 17; needs abelian groups (b) and section 7's wild categories (b) and (d) |

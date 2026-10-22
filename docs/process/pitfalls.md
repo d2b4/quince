@@ -115,6 +115,14 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Instance search
 
+- A record of two equations at `prod A B`'s ring structure, built as
+  `{| f := path_prod' (ring_mult_0_r 1) (ring_mult_0_l 1) ; ... |}`
+  with `(1, 0)` and `(0, 1)` in the statement, did not finish
+  elaborating (killed at 120 s); `constructor; apply path_prod; cbn`
+  and then one `exact` per component checks at once
+  (`Algebra/Idempotent`'s `isorthogonal_prod`, 2026-10-22). When a
+  compile hangs, try this before suspecting looping instances.
+
 - A `Plus Qpos` instance made `+` between two `Q` terms elaborate at
   `Qpos` inside a later argument whose type is `Q`; `Numbers/QPos`
   therefore gives `Qpos` no operation instances, and its sum is
