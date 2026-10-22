@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when S5-9 was fixed. Revise
+Last revised 2026-10-22, when wild categories (d) landed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -250,7 +250,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Wild categories (c): natural transformations and natural equivalences, functor categories, bifunctors; (2,1)-categories, paths and the universe among them; the wild categories of graphs and of wild categories | present | Quince `Categories/WildNatTrans`, `WildNatEquiv`, `WildFunctorCat`, `WildBifunctor`, `WildBifunctorCompose`, `WildTwoOneCat`; Coq-HoTT `WildCat.NatTrans`, `FunctorCat`, `Bifunctor`, `TwoOneCat`, `Graph`, `Category`; Coq-HoTT inventory node 12 |
 | Wild categories (c2): equivalences of 0-groupoids (split essentially surjective, injective 0-functors); the wild category of 0-groupoids, its equivalences, products, terminal object and pullbacks | present | Quince `Categories/WildEquivGpd`, `WildZeroGpd`, `WildZeroGpdLimits`; Coq-HoTT `WildCat.EquivGpd`, `ZeroGroupoid`; Coq-HoTT inventory node 12 |
 | Wild categories (c3): the Yoneda lemma, with values in types and in 0-groupoids; adjunctions as natural equivalences of hom-types, their unit, counit and triangles, composites, transfer along natural equivalences, postcomposition | present | Quince `Categories/WildYoneda`, `WildYonedaZeroGpd`, `WildAdjoint`, `WildAdjointBuild`; Coq-HoTT `WildCat.Yoneda`, `Adjoint`; Coq-HoTT inventory node 12 |
-| Wild categories (d): products, coproducts and pullbacks; epi-stable categories | absent | Coq-HoTT `WildCat.Products`, `Coproducts`, `Pullbacks`, `EpiStable`; Coq-HoTT inventory node 13; needs (c) |
+| Wild categories (d): indexed and binary products and coproducts, their functors, swap and twist; pullbacks; epi-stable categories, lifts of generalized elements, mono-epi cancellation | present | Quince `Categories/WildProducts`, `WildBinProducts`, `WildBinProductsFunctor`, `WildBinProductsSym`, `WildCoproducts`, `WildBinCoproducts`, `WildPullbacks`, `WildEpiStable`; Coq-HoTT `WildCat.Products`, `Coproducts`, `Pullbacks`, `EpiStable`; Coq-HoTT inventory node 13 |
 | Wild categories (e): monoidal and symmetric monoidal wild categories, the twist construction, monoid objects | absent | Coq-HoTT `WildCat.Monoidal`, `MonoidalTwistConstruction`, `Algebra.Categorical.MonoidObject`; Coq-HoTT inventory node 14; needs (d), and the backlog's refounding of `Categories/Monoidal` on `SkewMonoidal` first |
 | Wild categories (f): displayed wild categories and their equivalences | absent | Coq-HoTT `WildCat.Displayed`, `DisplayedEquiv`; Coq-HoTT inventory node 15; needs (c) |
 | Wild categories (g): categories enriched in abelian groups; homological algebra, exact sequences and the snake-shaped connecting maps in them | absent | Coq-HoTT `WildCat.AbEnriched`, `HomologicalAlgebra`; Coq-HoTT inventory node 16; needs (d) and section 9's abelian groups (b) |

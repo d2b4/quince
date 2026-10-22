@@ -138,6 +138,19 @@ entry when the tool is fixed so that the trap is gone.
   write `gpd_comp (A := F a) p q`; and where `isnat alpha f` is not
   found from a context hypothesis, pass it, `@isnat _ .. _ alpha alnat
   _ _ f` (`Categories/WildYoneda`, `WildAdjoint`, 2026-10-22).
+- Over `wild_op A`, a term built from a lemma stated over any wild
+  category, such as `cat_prod_corec (A := wild_op A) I f`, fails to find
+  `Hom (wild_op A)` until the family is named: write
+  `(x := x)` as well, and pass the objects of a lemma like
+  `cat_binprod_fmap01_corec` explicitly rather than as `_`. A
+  `Definition` whose type mentions both `wild_op (wild_op A)` and `A`
+  is best left untyped (`Categories/WildCoproducts`). A definition
+  standing for a hom-type, such as `elt P B := hom P B`, hides the
+  hom-type from instance search in later statements; make it a
+  notation (`Categories/WildEpiStable`). An `Example` about
+  `cat_pb_pr1` over `Type`, with the `CatPullback` instance and
+  `IsHSet` left to instance search, used over 2 GB and was killed;
+  name the instance (`Categories/WildPullbacks`, 2026-10-22).
 - A record of two equations at `prod A B`'s ring structure, built as
   `{| f := path_prod' (ring_mult_0_r 1) (ring_mult_0_l 1) ; ... |}`
   with `(1, 0)` and `(0, 1)` in the statement, did not finish

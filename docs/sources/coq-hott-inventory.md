@@ -23,8 +23,8 @@ Every module is in exactly one of three places:
 - **New node**: an absent row of the map, listed below in the order the
   [selection rule](../process/selecting-sources.md) takes them.
 
-Counts: 207 covered, 17 in existing nodes, 136 in 19 new nodes (since
-2026-10-22, when nodes 1 to 11 and (c) to (c3) of node 12 landed;
+Counts: 211 covered, 17 in existing nodes, 132 in 18 new nodes (since
+2026-10-22, when nodes 1 to 11, (c) to (c3) of node 12 and node 13 landed;
 `WildCat/SetoidRewrite`, blocked, is counted in node 12).
 Modules are named by their path under Coq-HoTT's `theories/`.
 
@@ -235,6 +235,13 @@ products) are not restated for wild categories with set homs.
 - `Categories/WildYoneda`, `WildYonedaZeroGpd`, `WildAdjoint`,
   `WildAdjointBuild` (section 7's wild categories (c3), 2026-10-22):
   `WildCat/Yoneda`, `WildCat/Adjoint`.
+- `Categories/WildProducts`, `WildBinProducts`, `WildBinProductsFunctor`,
+  `WildBinProductsSym`, `WildCoproducts`, `WildBinCoproducts`,
+  `WildPullbacks`, `WildEpiStable` (section 7's wild categories (d),
+  2026-10-22): `WildCat/Products`, `WildCat/Coproducts`,
+  `WildCat/Pullbacks`, `WildCat/EpiStable`. The associators and
+  monoidal instances of products and coproducts moved to node 14; the
+  abelian part of `EpiStable` and its tactics to node 16.
 
 ## Existing node
 
@@ -299,15 +306,19 @@ named, with the same text.
     2026-10-22, all landed 2026-10-22, now under "Covered". Left:
     `WildCat/SetoidRewrite`, blocked until the backlog's allow-list
     question is settled.
-13. Section 7, wild categories (d): `WildCat/Products`,
-    `WildCat/Coproducts`, `WildCat/Pullbacks`, `WildCat/EpiStable`.
+13. Landed 2026-10-22: section 7's wild categories (d), now under
+    "Covered"; the associators and the cartesian and cocartesian
+    monoidal instances moved to node 14, and `EpiStable`'s
+    `IsAbEpiStable` and diagram-chasing tactics to node 16.
 14. Section 7, wild categories (e): `WildCat/Monoidal`,
     `WildCat/MonoidalTwistConstruction`,
-    `Algebra/Categorical/MonoidObject`.
+    `Algebra/Categorical/MonoidObject`, with the associators and
+    monoidal instances of `WildCat/Products` and `Coproducts`.
 15. Section 7, wild categories (f): `WildCat/Displayed`,
     `WildCat/DisplayedEquiv`.
 16. Section 7, wild categories (g): `WildCat/AbEnriched`,
-    `WildCat/HomologicalAlgebra`.
+    `WildCat/HomologicalAlgebra`, with `IsAbEpiStable` and the tactics
+    of `WildCat/EpiStable`.
 17. Section 9, short exact sequences of abelian groups (a):
     `Algebra/AbSES`, `Algebra/AbSES/Core`, `Algebra/AbSES/DirectSum`,
     `Algebra/AbSES/Pullback`, `Algebra/AbSES/Pushout`.
