@@ -23,10 +23,9 @@ Every module is in exactly one of three places:
 - **New node**: an absent row of the map, listed below in the order the
   [selection rule](../process/selecting-sources.md) takes them.
 
-Counts: 288 covered, 17 in existing nodes, 55 in 11 new nodes (since
-2026-10-22, when nodes 1 to 11, (c) to (c3) of node 12, nodes 13
-to 20 and (b) of node 21 landed; `WildCat/SetoidRewrite`, blocked, is
-counted in node 12).
+Counts: 305 covered, 17 in existing nodes, 38 in 8 new nodes (since
+2026-10-22, when nodes 1 to 11, (c) to (c3) of node 12, and nodes 13
+to 23 landed; `WildCat/SetoidRewrite`, blocked, is counted in node 12).
 Modules are named by their path under Coq-HoTT's `theories/`.
 
 ## How WildCat relates to section 7
@@ -331,6 +330,9 @@ products) are not restated for wild categories with set homs.
   `Categories/CategoryOfGroupoids`,
   `Categories/FundamentalPreGroupoidCategory`,
   `Categories/HomotopyPreCategory`.
+- `Categories/Structure` (node 23, 2026-10-22): `Categories/Structure`,
+  `Categories/Structure/Core`, `Categories/Structure/IdentityPrinciple`,
+  `Categories/Structure/Notations`, `Categories/Structure/Utf8`.
 
 ## Existing node
 
@@ -460,9 +462,8 @@ named, with the same text.
     `Categories/Adjoint/HomCoercions`.
 22. Landed 2026-10-22: section 7's groupoids as precategories, now
     under "Covered".
-23. Section 7, the structure identity principle: `Categories/Structure`,
-    `Categories/Structure/Core`, `Categories/Structure/IdentityPrinciple`,
-    `Categories/Structure/Notations`, `Categories/Structure/Utf8`.
+23. Landed 2026-10-22: section 7's structure identity principle, now
+    under "Covered".
 24. Section 7, pseudofunctors and the Grothendieck construction:
     `Categories/Pseudofunctor`, `Categories/Pseudofunctor/Core`,
     `Categories/Pseudofunctor/FromFunctor`,

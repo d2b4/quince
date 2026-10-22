@@ -270,6 +270,7 @@
 | HoTT.Categories.GroupoidCategory, GroupoidCategory.Core, .Morphisms, .Dual | `theories/Categories/GroupoidCategory.v` | 139 | reproved [223] |
 | HoTT.Categories.CategoryOfGroupoids | `theories/Categories/GroupoidCat.v` | 24 | reproved [224] |
 | HoTT.Categories.FundamentalPreGroupoidCategory, HomotopyPreCategory | `theories/Categories/FundamentalPregroupoid.v` | 152 | reproved [225] |
+| HoTT.Categories.Structure.Core, Structure.IdentityPrinciple, Structure.Notations, Structure.Utf8 | `theories/Categories/Structure.v` | 391 | reproved [226] |
 
 Notes:
 
@@ -505,3 +506,4 @@ Coq-HoTT's law classes.
 223. (`groupoid_category` is `groupoid_precategory`, `iscategory_groupoid_category` `isunivalent_groupoid`; `path_groupoid_dual` through the isomorphism of precategories `groupoid_opposite_catiso`, which inverts paths, and `CategoryEquality.equiv_catiso_path`, where Coq-HoTT uses univalence on each component; `StrictCategory.discrete_precategory` refounded on it, as upstream's `discrete_category`)
 224. (`sub_pre_cat` is `CatPrecategory.cat_precategory`; the functor of a map of 1-types, `functor_groupoid_map`, and the objects and morphisms of sets, added)
 225. (composition diagrammatic, by `Trunc_rec` twice; that the fundamental pregroupoid is a groupoid, and isomorphic to the groupoid precategory of a 1-type (`catiso_groupoid_fundamental`), added; the HoTT Book's examples 9.1.17 and 9.1.18 checked against the first edition's online build, pp. 312-313)
+226. (the precategory of structures is `SigmaCategory.subcategory` over the homomorphism propositions, where Coq-HoTT builds it with a record of morphisms; the principle, `isunivalent_structures`, is `SigmaUnivalent.isunivalent_sigma`, its hypothesis an equivalence of two propositions, the paths between two structures and the isomorphisms over the identity, where Coq-HoTT transports along `isotoid` (`sip_isotoid`, `sip_helper`); `preorder_is_structure_homomorphism` is the lemmas `structure_le_refl` and `structure_le_trans`, and the notations the definition `structure_le`; the trivial notion and pointed sets, `isunivalent_pointed_set`, added as examples)

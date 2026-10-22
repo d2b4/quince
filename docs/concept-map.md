@@ -36,8 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when section 7's groupoids as precategories
-landed (Coq-HoTT inventory node 22). Revise
+Last revised 2026-10-22, when section 7's structure identity principle
+landed (Coq-HoTT inventory node 23). Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -272,7 +272,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Adjunctions (b): composition of adjunctions and its laws, the dual adjunction, paths between adjunctions, the hom-set form | present | Quince `Categories/AdjunctionPath`, `AdjunctionCompose`, `AdjunctionComposeLaws`, `AdjunctionHom`; Coq-HoTT `Categories.Adjoint.Composition.*`, `Dual`, `Paths`, `Hom`, `HomCoercions`; Coq-HoTT inventory node 21; split from (b2) 2026-10-22 |
 | Adjunctions (b2): adjunctions between functor precategories, pointwise; mates and conjugates with their laws and equivalence; the left and right adjoint as functors of the adjunction | present | Quince `Categories/AdjunctionPointwise`, `AdjunctionMate`, `AdjunctionConjugate`, `AdjunctionFunctorial`; Coq-HoTT `Categories.Adjoint.Pointwise`, `Functorial.*`; Coq-HoTT inventory node 21 |
 | Groupoids as precategories: groupoid precategories, univalent and self-dual, the discrete precategory among them; the fundamental pregroupoid of a type, the homotopy precategory, the precategory of groupoids | present | Quince `Categories/GroupoidCategory`, `GroupoidCat`, `FundamentalPregroupoid`; Coq-HoTT `Categories.GroupoidCategory.*`, `CategoryOfGroupoids`, `FundamentalPreGroupoidCategory`, `HomotopyPreCategory`; Coq-HoTT inventory node 22 |
-| The structure identity principle: notions of structure over a precategory, the precategory of structures, univalent when the base is (HoTT Book section 9.8) | absent | Coq-HoTT `Categories.Structure.*`; Coq-HoTT inventory node 23 |
+| The structure identity principle: notions of structure over a precategory, the precategory of structures, univalent when the base is (HoTT Book section 9.8); pointed sets | present | Quince `Categories/Structure`; Coq-HoTT `Categories.Structure.*` |
 | Pseudofunctors into `Cat`, pseudonatural transformations, the Grothendieck construction of a functor or pseudofunctor into `Cat`, lax comma precategories; the dependent product of a functor into `Cat`, the precategory of sections of its Grothendieck construction | absent | Coq-HoTT `Categories.Pseudofunctor.*`, `PseudonaturalTransformation`, `Grothendieck.ToCat`, `PseudofunctorToCat`, `LaxComma.*`, `DependentProduct`; Coq-HoTT inventory node 24; needs the exponential-laws row |
 | Profunctors: functors `Cᵒᵖ × D → Set`, the identity profunctor, representable profunctors | absent | Coq-HoTT `Categories.Profunctor.*`; Coq-HoTT inventory node 25; needs the exponential-laws row |
 | Simplicial and semisimplicial sets: the chain precategories `[n]`, the simplex categories, presheaves on them | absent | Coq-HoTT `Categories.ChainCategory`, `NatCategory`, `SimplicialSets`, `SemiSimplicialSets`; Coq-HoTT inventory node 26; needs the presheaf row |
