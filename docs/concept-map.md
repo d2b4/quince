@@ -36,8 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21, when defect S18-1 and five other prerequisite
-pointers naming the wrong section were fixed. Revise
+Last revised 2026-10-21, when the section 16 review recorded S16-4
+and S16-5 (after defect S18-1 was fixed the same day). Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -666,4 +666,39 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+From the section 16 review of 2026-10-21:
+
+- **S16-4.** Quotient maps re-proved instead of cited. The
+  homomorphisms out of the tensor, symmetric and exterior algebras
+  (`Tensor/TensorAlgebraRec`'s `ismodulehom_talg_rec`,
+  `SymmetricAlgebraRec`'s `ismodulehom_salg_rec`,
+  `ExteriorAlgebraRec`'s `ismodulehom_ealg_rec`) each re-prove
+  `Algebra/QuotientAlgebra`'s `ismodulehom_qr_rec` by the same
+  `Quotient_ind_hprop` step; and `Tensor/ExteriorLift` defines
+  `talg_lift` and `ealg_lift` as the term `Algebra/QuotientModule`'s
+  `qm_rec` is (`quotient_rec` over the same ideal, `qr_carrier` and
+  `qm_carrier` being the same quotient) and re-proves
+  `ismodulehom_qm_rec` for each, where `Tensor/TensorRec` cites both.
+  Fixing it leaves one proof of each fact, so a change to the quotient
+  modules reaches the algebras. Built on it: `ExteriorPower`,
+  `ExteriorTop` (through `ealg_lift`) and every user of the three
+  recursors. Fix, one batch: the three instances become
+  `ismodulehom_qr_rec _ _ _`, and `talg_lift`, `ealg_lift` become
+  `qm_rec` with `ismodulehom_qm_rec`, giving the ideals' submodule
+  instance where `qm_rec` asks for it; any other module homomorphism
+  out of a quotient proved by hand is cited the same way.
+- **S16-5.** "`x - y = 0` gives `x = y`" is proved five times:
+  `Tensor/TensorProduct`'s `eq_of_minus_zero` (any abelian group),
+  `Topology/InnerNorm`'s `minus_cancel` (an abelian group under its
+  inner product), `Numbers/IntOrder`'s `int_eq_of_sub_zero` (with
+  `y - x`), `Analysis/IntermediateValue`'s `Rminus_eq_0` and
+  `MDP/SoftmaxRuleWeight`'s `eq_of_sub_eq_zero` (both over `R`). The
+  general one sits in a tensor file, so the others could not find it.
+  Fifteen files use them, the five that state them included, across
+  `Tensor/`, `Topology/`, `Measure/CondExpSets`, `Numbers/` and
+  `NumberTheory/IntResidue`. Fix, one batch: one lemma for groups
+  (`op x (inv y) = unit` gives `x = y`) beside `Hierarchy/Monoid`'s
+  `group_inv_unique` (Monoid is at 252 lines, so its group lemmas may
+  move to a file of their own first), the five copies removed and their uses pointed
+  at it (`int_eq_of_sub_zero`'s by symmetry), with any further copy a
+  search finds.
