@@ -1,0 +1,1084 @@
+# Hints: 20. Statistical learning theory
+
+Hints for the absent original nodes of section 20 of the
+[concept map](../concept-map.md); [README.md](README.md) says what a
+hint holds. The statements below typecheck, with their proofs
+`Admitted`, against `05b6a89`.
+
+`Learning/` has no row in the layer table of
+[standards/imports-and-layers.md](../standards/imports-and-layers.md);
+the first batch adds one. The hints below import `Hierarchy/`,
+`Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`,
+`Measure/` and `Probability/`; PAC-Bayes also wants `Optimization/`
+(Jensen) and `StatsBook/` (the discrete Kullback-Leibler divergence),
+and importing the share-alike `StatsBook/` into a new MIT layer is the
+owner's call. Several nodes share proposed shapes. PAC learning (a)
+introduces the sample (`IndependentSeq`, `IdenticalLaws`), VC
+dimension (a) introduces `finite_bool`, and VC dimension (b)
+introduces the sign space (`sign_space`, `signed_sum`). Later hints
+repeat them only in their scratch files.
+
+## PAC learning (a)
+
+**Statements.** Shalev-Shwartz and Ben-David, *Understanding Machine
+Learning* (Cambridge University Press, 2014), read in the authors'
+online copy (its page numbers differ from print, its section numbers
+do not), section 2.3.1, pp. 38–41:
+
+- Definition 2.1 (realizability): some `h* ∈ H` has `L_(D,f)(h*) = 0`.
+- Corollary 2.3, p. 40–41: for finite `H`, `δ ∈ (0, 1)`, `ε > 0` and
+  `m ≥ log(|H|/δ) / ε`, for every labelling `f` and distribution `D`
+  under realizability, with probability at least `1 - δ` over an i.i.d.
+  sample of size `m`, every ERM hypothesis has `L_(D,f)(h_S) ≤ ε`.
+- The proof, pp. 39–40: the failure event lies in the union over bad
+  hypotheses of `{L_S(h) = 0}`; each has probability
+  `(1 - L(h))^m ≤ (1 - ε)^m ≤ e^{-εm}`; the union bound gives
+  `|H| e^{-εm}`.
+
+**Route.**
+
+1. A sample is a sequence `z : nat -> X -> Z` of random elements of a
+   measurable space `Z` (instances and labels together), mutually
+   independent in the sense of `Independence.MutuallyIndependent` on
+   preimages of measurable sets, with equal laws. This generalises
+   `IndependentRVSeq` from `Z = R`; composing with measurable
+   `g k : Z -> R` gives back an `IndependentRVSeq`.
+2. Hypotheses `0, ..., n` are given by their error sets
+   `err i ⊆ Z` (where `h_i` mislabels), so `L(h_i) = P(z₀ ∈ err i)`.
+   Consistency with the first `m` points is the all-true selection
+   `sel_inter` of the complements' preimages.
+3. Independence turns its probability into `Π (1 - L(h_i))`, and
+   `prod_one_minus_le_exp` gives `e^{-m L(h_i)}`.
+4. A misleading event for `i` is "`ε < L(h_i)` and consistent"; under
+   `ExcludedMiddle` the constant proposition makes it measurable, with
+   probability at most `e^{-mε}`.
+5. The exceptional set `B` is `join_upto` of the misleading events, and
+   `prob_join_upto_le` bounds it by `(n + 1) e^{-mε}`. Off `B` every
+   consistent hypothesis has risk at most `ε`. Stating the theorem this
+   way avoids proving the ERM map measurable, the issue Tassarotti et al.
+   discuss. Realizability makes an ERM output consistent
+   almost surely, which is what the corollary uses.
+6. Solve `(n + 1) e^{-mε} ≤ δ` for `m` with `exp_ln`.
+
+**Lemmas in build order.**
+
+```coq
+(* proposed shapes, in a new Probability/ file since they generalise
+   IndependentRVSeq *)
+Definition IndependentSeq {X Z : Type} `{Measurable Z} (P : (X -> HProp) -> R)
+  (z : nat -> X -> Z) : Type
+  := forall A : nat -> Z -> HProp, (forall k, is_measurable (A k))
+     -> MutuallyIndependent P (fun k => preimage (z k) (A k)).
+Definition IdenticalLaws {X Z : Type} `{Measurable Z} (P : (X -> HProp) -> R)
+  (z : nat -> X -> Z) : Type
+  := forall (k : nat) (V : Z -> HProp), is_measurable V
+     -> P (preimage (z k) V) = P (preimage (z 0%nat) V).
+
+(* in a section over P, IsProbabilityMeasure P, z measurable,
+   hi : IndependentSeq P z, hl : IdenticalLaws P z *)
+Lemma independent_seq_compose (g : nat -> Z -> R) (hg : forall k, IsMeasurableMap (g k))
+  : IndependentRVSeq P (fun k x => g k (z k x)).
+Lemma expectation_identical (g : Z -> R) `{!IsMeasurableMap g} (k : nat)
+  : expectation P (fun x => g (z k x)) = expectation P (fun x => g (z 0%nat x)).
+Lemma prob_sel_inter_all (A : Z -> HProp) (mA : is_measurable A) (m : nat)
+  : P (sel_inter (fun k => preimage (z k) A) (fun _ => true) m)
+    = prod_range (fun _ => P (preimage (z 0%nat) A)) m.
+
+(* err : nat -> Z -> HProp, each measurable *)
+Definition true_risk (i : nat) : R := P (preimage (z 0%nat) (err i)).
+Definition consistent (i m : nat) : X -> HProp
+  := sel_inter (fun k => preimage (z k) (complement (err i))) (fun _ => true) m.
+Lemma measurable_consistent (i m : nat) : is_measurable (consistent i m).
+Lemma prob_consistent_le (i m : nat) : P (consistent i m) ≤ exp (- (INR m * true_risk i)).
+Definition misleading (eps : R) (i m : nat) : X -> HProp
+  := fun x => Build_HProp (eps < true_risk i) ⊓ consistent i m x.
+Lemma prob_misleading_le (eps : R) (he : 0 ≤ eps) (i m : nat)
+  : P (misleading eps i m) ≤ exp (- (INR m * eps)).
+Theorem realizable_finite (n m : nat) (eps : R) (he : 0 ≤ eps)
+  : {B : X -> HProp & prod (is_measurable B)
+      (prod (P B ≤ INR (S n) * exp (- (INR m * eps)))
+        (forall (x : X) (i : nat), (i <= n)%nat -> ~ B x -> consistent i m x
+         -> true_risk i ≤ eps))}.
+Corollary realizable_sample_complexity (n m : nat) (eps delta : R) (he : 0 < eps)
+  (hd : 0 < delta) (hm : ln (INR (S n) / delta) / eps ≤ INR m)
+  : {B : X -> HProp & prod (is_measurable B) (prod (P B ≤ delta)
+      (forall (x : X) (i : nat), (i <= n)%nat -> ~ B x -> consistent i m x
+       -> true_risk i ≤ eps))}.
+```
+
+**Already in Quince.**
+
+- `Independence.MutuallyIndependent`, `IndependentRVSeq`, and
+  `FiniteSelection.sel_inter`, `sel_prod` for step 3;
+  `IndependentComplements.mutual_upto` already gives
+  `P (inter_upto U n) = prod_upto (P ∘ U) n` for mutually independent
+  events, so `prob_sel_inter_all` is that lemma plus the equal laws.
+  Defining `consistent` with `inter_upto` instead of `sel_inter` may
+  save the conversion its proof does.
+- `Hoeffding.independent_seq_compose` is the real-valued case of
+  `independent_seq_compose`; the general one is the same one-line proof.
+- `Analysis/ProductDivergent.prod_one_minus_le_exp` (and
+  `one_minus_le_exp`) is step 3's inequality.
+- `UnionBound.join_upto`, `measurable_join_upto`, `prob_join_upto_le`
+  are step 5.
+- `Measure/ChangeOfVariables.integral_pushforward` gives
+  `expectation_identical` from `IdenticalLaws`; `StrongLawIID`'s
+  `law P (f k) = law P (f 0)` is the real-valued form of the same
+  hypothesis.
+
+**Obstacles.**
+
+- `ExcludedMiddle` enters for measurability of the constant proposition
+  in `misleading` and for complements, as everywhere in `Probability/`.
+- `*` inside `{B : _ & ...}` reads as the ring's product in
+  `hierarchy_scope`; write `prod`. `(i <= n)%nat` needs
+  `Spaces.Nat.Core` imported, or it looks for `Le nat`.
+- Neither the kernel nor Quince has independence for random elements of
+  a general measurable space; `IndependentSeq` is new. Check, when it
+  lands, that `IndependentBlock`'s universe constraints (defect S6-16)
+  do not reach it: it uses only `MutuallyIndependent`, not the
+  generated σ-algebra.
+
+**Split.** One batch: the sample file in `Probability/` and
+`Learning/FiniteRealizable`. PAC learning (b) is small enough to share
+the batch (see there).
+
+**Checked against.** Shalev-Shwartz and Ben-David, authors' online
+copy, pp. 38–41 (text, and the rendered p. 41); Tassarotti et al.,
+CPP 2021, sections 3 and 8 (text), for why the exceptional-set form;
+the statements typechecked at `05b6a89`.
+
+## PAC learning (b)
+
+**Statements.** Shalev-Shwartz and Ben-David (2014), authors' online
+copy, chapter 4:
+
+- Definition 4.1, p. 54: `S` is `ε`-representative when
+  `|L_S(h) - L_D(h)| ≤ ε` for every `h ∈ H`.
+- Lemma 4.2, pp. 54–55: on an `ε/2`-representative sample every ERM
+  output has `L_D(h_S) ≤ min_h L_D(h) + ε`.
+- Corollary 4.6, p. 57: for finite `H` and a loss with values in
+  `[0, 1]`, uniform convergence holds with
+  `m_UC(ε, δ) ≤ ⌈log(2|H|/δ) / (2ε²)⌉`, and ERM learns agnostically
+  with `m(ε, δ) ≤ ⌈2 log(2|H|/δ) / ε²⌉`. The proof is Hoeffding
+  (Lemma 4.5) for each `h` and the union bound.
+
+**Route.**
+
+1. `Hoeffding.hoeffding_union` already is the union step: for
+   `F i k x = loss i (z k x)` with `a = 0`, `b = 1`, the width is `m`,
+   and at `t = m ε` the bound is `2 (n + 1) e^{-2 m ε²}`.
+2. Rewrite `centred_sum` as `m (L_S - L_D)` by
+   `expectation_identical` (each term has the mean of `z₀`).
+3. Lemma 4.2 is deterministic: two triangle steps around the minimiser.
+4. Combine at `ε/2`: off the exceptional set, the empirical minimiser
+   over `0, ..., n` is within `ε` of every hypothesis.
+
+**Lemmas in build order.**
+
+```coq
+(* section with HasTrChoice 0 nat (for Hoeffding), the sample of (a), and
+   loss : nat -> Z -> R measurable with 0 ≤ loss i w ≤ 1 *)
+Definition risk (i : nat) : R := expectation P (fun x => loss i (z 0%nat x)).
+Definition emp_sum (i m : nat) (x : X) : R := sum_range (fun k => loss i (z k x)) m.
+Definition emp_risk (i m : nat) (x : X) : R := emp_sum i m x / INR m.
+Lemma centred_sum_loss (i m : nat) (x : X)
+  : centred_sum P (fun k x => loss i (z k x)) m x = emp_sum i m x - INR m * risk i.
+Theorem uniform_convergence_finite (n m : nat) (hm : (0 < m)%nat) (eps : R) (he : 0 ≤ eps)
+  : {B : X -> HProp & prod (is_measurable B)
+      (prod (P B ≤ INR (S n) * (2 * exp (- (2 * (INR m * (eps * eps))))))
+        (forall (x : X) (i : nat), (i <= n)%nat -> ~ B x
+         -> Rabs (emp_risk i m x - risk i) < eps))}.
+Lemma erm_of_representative (n : nat) (e r : nat -> R) (eps : R)
+  (hrep : forall i, (i <= n)%nat -> Rabs (e i - r i) ≤ eps / 2)
+  (j : nat) (hj : (j <= n)%nat) (hmin : forall i, (i <= n)%nat -> e j ≤ e i)
+  : forall i, (i <= n)%nat -> r j ≤ r i + eps.
+Theorem agnostic_finite (n m : nat) (hm : (0 < m)%nat) (eps : R) (he : 0 < eps)
+  : {B : X -> HProp & prod (is_measurable B)
+      (prod (P B ≤ INR (S n) * (2 * exp (- (INR m * (eps * eps)) / 2)))
+        (forall (x : X) (j : nat), (j <= n)%nat -> ~ B x
+         -> (forall i, (i <= n)%nat -> emp_risk j m x ≤ emp_risk i m x)
+         -> forall i, (i <= n)%nat -> risk j ≤ risk i + eps))}.
+```
+
+**Already in Quince.**
+
+- `Hoeffding.hoeffding_union`, `hoeffding_abs`, `centred_sum`,
+  `hoeffding_width`: the whole probabilistic content. This node must
+  not re-prove them.
+- `MarkovIntegral.ge_event`, `SubGaussian.abs_ge_event` are the events
+  `hoeffding_union` speaks of.
+- `independent_seq_compose` and `expectation_identical` from (a).
+
+**Obstacles.**
+
+- `Hoeffding` takes `HasTrChoice 0 nat` until defect S6-16 removes it;
+  so does this node.
+- `hoeffding_union` asks `0 < hoeffding_width`, so `0 < m`.
+- The empirical risk divides by `INR m`; keep the theorem in terms of
+  `emp_sum` where possible so `field_paths` side conditions stay few.
+
+**Split.** One batch, and small: it fits in the same batch as (a), in
+`Learning/FiniteAgnostic`.
+
+**Checked against.** Shalev-Shwartz and Ben-David, authors' online
+copy, pp. 54–57 (text, and the rendered p. 57); the statements
+typechecked at `05b6a89`.
+
+## VC dimension (a)
+
+**Statements.** Shalev-Shwartz and Ben-David (2014), authors' online
+copy, chapter 6:
+
+- Definition 6.2 (restriction `H_C`), Definition 6.3 (`H` shatters a
+  finite `C` when `H_C` is all of `{0, 1}^C`), p. 69; Definition 6.5
+  (VC dimension, the largest shattered size), p. 70.
+- Definition 6.9, p. 74: the growth function
+  `τ_H(m) = max_{|C| = m} |H_C|`.
+- Lemma 6.10 (Sauer–Shelah–Perles), p. 74: if `VCdim(H) ≤ d` then
+  `τ_H(m) ≤ Σ_{i=0}^{d} C(m, i)`, and `τ_H(m) ≤ (em/d)^d` when
+  `m > d + 1`.
+- The proof, pp. 74–75, goes through the stronger claim (6.3): for any
+  `C`, `|H_C| ≤ |{B ⊆ C : H shatters B}|`, by induction on `|C|`,
+  splitting `H_C` by the first point into `Y₀` and `Y₁`.
+- Lemma A.5, p. 420: `Σ_{k=0}^{d} C(m, k) ≤ (em/d)^d` for positive
+  `d ≤ m - 2`.
+
+**Route.**
+
+1. Work with patterns, not hypotheses: a set of labellings of `m`
+   points is a decidable subset `A : (Fin m -> Bool) -> Bool`; a subset
+   `B` of the points is also `Fin m -> Bool`. `A` shatters `B` when
+   every labelling is matched on `B` by some member of `A`.
+2. Claim (6.3) for `A`: induct on `m` through `Fin (S m) = Fin m + Unit`.
+   Split `A` by the last point into the patterns of the rest that occur
+   with at least one value there (`Y₀`) and with both (`Y₁`). Count
+   `|A| = |Y₀| + |Y₁|`. Shattering by `Y₁` lifts to shattering with the
+   last point added. Injections give the inequalities (the kernel's
+   `leq_inj_finite`).
+3. Subsets of size `i` of `Fin m` number `C(m, i)`: induct on `m`
+   with Pascal's rule, which the kernel's `nat_choose` computes.
+4. Sauer–Shelah: if every shattered `B` has size at most `d`, the
+   shattered sets inject into subsets of size at most `d`.
+5. The polynomial form. A route suggested here, not UML's induction:
+   multiply by `(d/m)^d ≤ (d/m)^i` for `i ≤ d`, use the binomial
+   theorem to get `(1 + d/m)^m`, and `1 + x ≤ e^x`. It needs only
+   `1 ≤ d ≤ m`, not UML's `d ≤ m - 2`.
+6. For a class `h : I -> D -> Bool`, the restriction to `c : Fin m -> D`
+   is the set of realised labellings. `VCdimLe d` and `GrowthLe m t`
+   are stated as bounds, so no maximum over all `C` is defined.
+
+**Lemmas in build order.**
+
+```coq
+(* proposed: neither the kernel nor Quince has it *)
+Global Instance finite_bool : Finite Bool.
+
+(* in a section with Funext and m : nat *)
+Definition agree_on (B u v : Fin m -> Bool) : Type := forall j, B j = true -> u j = v j.
+Definition shatters (A : (Fin m -> Bool) -> Bool) (B : Fin m -> Bool) : Type
+  := forall v : Fin m -> Bool, merely {u : Fin m -> Bool & ((A u = true) * agree_on B u v)%type}.
+Global Instance ishprop_shatters (A : (Fin m -> Bool) -> Bool) (B : Fin m -> Bool)
+  : IsHProp (shatters A B).
+Definition size (B : Fin m -> Bool) : nat := fcard {j : Fin m & B j = true}.
+Definition npatterns (A : (Fin m -> Bool) -> Bool) : nat
+  := fcard {u : Fin m -> Bool & A u = true}.
+(* given forall B, Decidable (shatters A B) *)
+Definition nshattered : nat := fcard {B : Fin m -> Bool & shatters A B}.
+Theorem pajor : (npatterns A <= nshattered)%nat.
+
+Lemma count_size (m i : nat) `{Funext}
+  : fcard {B : Fin m -> Bool & @size m B = i} = nat_choose m i.
+Theorem sauer_shelah `{Funext} (m d : nat) (A : (Fin m -> Bool) -> Bool)
+  `{forall B, Decidable (shatters A B)}
+  (hd : forall B, shatters A B -> (size B <= d)%nat)
+  : (npatterns A <= sum_range (fun i => nat_choose m i) (S d))%nat.
+Lemma sum_choose_le_pow (m d : nat) (hd : (0 < d)%nat) (hm : (d <= m)%nat)
+  : INR (sum_range (fun i => nat_choose m i) (S d)) ≤ pow (exp 1 * INR m / INR d) d.
+
+(* a class h : I -> D -> Bool *)
+Definition realised {m : nat} (c : Fin m -> D) (u : Fin m -> Bool) : Type
+  := merely {i : I & forall j, h i (c j) = u j}.
+Definition VCdimLe (d : nat) : Type
+  := forall (m : nat) (c : Fin m -> D), (forall v : Fin m -> Bool, realised c v) -> (m <= d)%nat.
+Definition GrowthLe (m t : nat) : Type
+  := forall (c : Fin m -> D) (A : (Fin m -> Bool) -> Bool),
+     (forall u, A u = true -> realised c u) -> (npatterns A <= t)%nat.
+Theorem growth_of_vcdim `{forall m (A : (Fin m -> Bool) -> Bool) B, Decidable (shatters A B)}
+  (d : nat) (hv : VCdimLe d) (m : nat)
+  : GrowthLe m (sum_range (fun i => nat_choose m i) (S d)).
+```
+
+**Already in Quince.**
+
+- The kernel's `Finite`, `fcard`, `finite_forall`, `finite_sigma`,
+  `finite_detachable_subset`, `fcard_domain`, `leq_inj_finite` and
+  `nat_choose` (all imported, not re-proved).
+- `Combinatorics/Counting.fcard_subset_fin`, `fcard_sigma_fin`,
+  `indicator`; `Combinatorics/Binomial.binomial_theorem`,
+  `sum_choose_row`; `Combinatorics/KFiniteDecidable.decidable_sigma_fin`
+  (decidable search over `Fin n`); `FiniteSumTypes.fsum_sum`, `fsum_prod`
+  and `fsum_equiv` for splitting sums along `Fin (S m) = Fin m + Unit`.
+- `Analysis/Exp.exp_tangent` at `0` gives `1 + x ≤ e^x`;
+  `Reals/Pow.pow`.
+
+**Obstacles.**
+
+- No `Finite Bool` instance exists anywhere; add it in
+  `Combinatorics/` (through `Bool ≃ Unit + Unit`), not in `Learning/`.
+- Decidability of `shatters A B` is a hypothesis above. Constructively
+  it is a `forall` over `Fin m -> Bool` of a search over the same type.
+  That needs searching a finite type other than `Fin n`, which is
+  section 4's absent row "Compact and searchable types" (Coq-HoTT
+  `Misc.CompactTypes`). With `ExcludedMiddle` it is immediate. The same
+  holds for `realised` in `growth_of_vcdim`. Choose before starting: the
+  combinatorial core can stay free of `ExcludedMiddle` if the compact
+  types row lands first.
+- Counts are in `nat` with local `Plus nat`/`Zero nat` instances, as
+  `Combinatorics/Counting` does; numerals above `4` are unavailable in
+  `hierarchy_scope` (`pitfalls.md`, Notations).
+- `exp 1` rests on defect S5-8's axioms until that fix lands.
+
+**Split.** (a1) patterns, shattering, Pajor's claim and `count_size`,
+in `Combinatorics/` (they mention no reals); (a2) Sauer–Shelah, the
+polynomial bound and the class-level definitions in `Learning/Vc`. Two
+batches.
+
+**Checked against.** Shalev-Shwartz and Ben-David, authors' online
+copy, pp. 69–70, 74–75 and 420 (text, and the rendered pp. 74, 75,
+420); step 5's proof is this hint's suggestion; the statements
+typechecked at `05b6a89`.
+
+## VC dimension (b)
+
+**Statements.** Shalev-Shwartz and Ben-David (2014), authors' online
+copy:
+
+- Theorem 6.7, p. 72–73: for binary classes and the 0–1 loss, uniform
+  convergence, agnostic PAC learnability by ERM and finite VC
+  dimension are equivalent (among six conditions).
+- Theorem 6.11, p. 75: with probability at least `1 - δ`,
+  `|L_D(h) - L_S(h)| ≤ (4 + √(log τ_H(2m))) / (δ √(2m))` for all `h`.
+- Its proof, pp. 76–77, bounds
+  `E sup_h |L_D(h) - L_S(h)|` by `(4 + √(log τ_H(2m))) / √(2m)` (6.4),
+  then applies Markov. Two steps lead there. A ghost sample `S'` and
+  Jensen give `E sup_h |L_{S'}(h) - L_S(h)|` (6.5). Swapping `z_i`
+  with `z'_i` leaves the law unchanged, so random signs may be put in.
+  For fixed `S, S'` the supremum is a maximum over the at most
+  `τ_H(2m)` patterns. UML then uses Hoeffding, the union bound and
+  Lemma A.4.
+- Chapter 28, section 28.1, pp. 392–393, proves the sharper
+  quantitative bound through Theorem 26.5 (McDiarmid) and Massart's
+  Lemma 26.8. That route needs both Rademacher rows.
+
+**Route.** Chapter 6's route, which needs no McDiarmid. The map's
+earlier prerequisite "concentration (b)" holds only for chapter 28's
+route.
+
+1. Ghost sample in the one-space model: `S` is `z₀ … z_{m-1}`, `S'` is
+   `z_m … z_{2m-1}`. For a countable class, take the supremum in
+   `[0, ∞]` (`sup_seq` of `of_real`, then `to_real`), which is
+   measurable by `measurable_sup_seq`. An uncountable class has no
+   measurable supremum in general (Tassarotti et al., section 3, after
+   Blumer et al. and Dudley). The countable index is the Lean
+   development's choice too.
+2. Symmetrisation `E unif_dev ≤ E ghost_dev`. It needs
+   `E[L_{S'}(h) | S] = L_D(h)` and the conditional Jensen
+   step. Either do it on a product of two probability spaces with
+   `Measure/ProductMeasure` and `Tonelli`/`Fubini`, or with the
+   freezing lemma that McDiarmid's hint (section 6, (b2) step 4) also
+   needs. The second is shared work.
+3. Exchangeability: the law of the sample sequence on `nat -> Z` is
+   unchanged by the permutation `flip m s` that swaps `k` and `m + k`
+   where `s k` holds. Both laws agree on finite intersections of
+   cylinders by independence and equal laws, and
+   `MeasureUnique.measure_unique_pi` extends this to
+   `SequenceSigma.measurable_seq`. Averaging over `s` turns
+   `ghost_dev` into a sign average.
+4. The sign average, with this hint's constant in place of UML's
+   Hoeffding-and-Lemma-A.4 step. For fixed `x`, the signed vectors
+   take at most `t` values (the growth bound on the `2m` points). By
+   Massart's argument (exponential moment, `cosh u ≤ e^{u²/2}`, `log`
+   of a finite sum), `E_σ max_i |Σ_j σ_j a_ij| ≤ c √(2 m ln(2t))`. So
+   `E unif_dev ≤ √(2 ln(2t) / m)`.
+5. Markov: `P(unif_dev ≥ ε) ≤ √(2 ln(2t)/m) / ε`; with (a)'s
+   `growth_of_vcdim` and `sum_choose_le_pow` at `2m` points this is
+   uniform convergence for finite VC dimension. PAC learning (b)'s
+   `erm_of_representative` then gives agnostic learnability by ERM
+   (Theorem 6.7, 6 ⇒ 1 ⇒ 2).
+
+**Lemmas in build order.**
+
+```coq
+(* proposed: uniform signs on m coordinates *)
+Definition sign (b : Bool) : R := if b then 1 else - (1 : R).
+Lemma sign_mass_nonneg (m : nat) (s : Fin m -> Bool) : 0 ≤ / pow 2 m.
+Lemma sign_mass_sum `{Funext} (m : nat) : fsum (fun _ : Fin m -> Bool => / pow 2 m) = 1.
+Definition sign_space `{Funext} (m : nat) : FinProbSpace
+  := Build_FinProbSpace (Fin m -> Bool) _ (fun _ => / pow 2 m) (sign_mass_nonneg m)
+       (sign_mass_sum m).
+Definition signed_sum {m : nat} (s : Fin m -> Bool) (a : Fin m -> R) : R
+  := sum_fin m (fun j => sign (s j) * a j).
+Theorem sign_max_abs `{Funext} {I : Type} `{Finite I} (m : nat) (a : I -> Fin m -> R) (c : R)
+  (hI : (0 < fcard I)%nat) (hc : forall i j, Rabs (a i j) ≤ c)
+  : expect (sign_space m) (fun s => fmax (fun i => Rabs (signed_sum s (a i))))
+    ≤ c * sqrt (2 * INR m * ln (2 * INR (fcard I))).
+
+(* the sample of PAC learning (a); err : nat -> Z -> Bool, each
+   {w | err i w = true} measurable *)
+Definition loss (i : nat) (w : Z) : R := if err i w then 1 else 0.
+Definition sample (x : X) : nat -> Z := fun k => z k x.
+Definition risk (i : nat) : R := expectation P (fun x => loss i (z 0%nat x)).
+Definition emp_risk (i m : nat) (x : X) : R := sum_range (fun k => loss i (z k x)) m / INR m.
+Definition ghost_risk (i m : nat) (x : X) : R
+  := sum_range (fun k => loss i (z (m + k)%nat x)) m / INR m.
+Definition unif_dev (m : nat) (x : X) : R
+  := to_real (sup_seq (fun i => of_real (Rabs (emp_risk i m x - risk i)))).
+Definition ghost_dev (m : nat) (x : X) : R
+  := to_real (sup_seq (fun i => of_real (Rabs (ghost_risk i m x - emp_risk i m x)))).
+Lemma measurable_unif_dev (m : nat) : IsMeasurableMap (unif_dev m).
+Definition flip (m : nat) (s : nat -> Bool) (k : nat) : nat
+  := match dec (k < m)%nat with
+     | inl _ => if s k then (m + k)%nat else k
+     | inr _ => match dec (k < m + m)%nat with
+                | inl _ => if s (k - m)%nat then (k - m)%nat else k
+                | inr _ => k
+                end
+     end.
+Lemma exchange (m : nat) (s : nat -> Bool)
+  (G : (nat -> Z) -> R) (mG : @IsMeasurableMap (nat -> Z) R measurable_seq _ G)
+  (c : R) (hG : forall y, Rabs (G y) ≤ c)
+  : expectation P (fun x => G (fun k => sample x (flip m s k)))
+    = expectation P (fun x => G (sample x)).
+Lemma symmetrisation_ghost (m : nat) (hm : (0 < m)%nat)
+  : expectation P (unif_dev m) ≤ expectation P (ghost_dev m).
+Definition signed_dev (m : nat) (s : Fin m -> Bool) (x : X) : R
+  := to_real (sup_seq (fun i => of_real (Rabs (signed_sum s
+       (fun j => loss i (z (m + fin_to_nat j)%nat x) - loss i (z (fin_to_nat j) x))) / INR m))).
+Lemma ghost_signed (m : nat) (hm : (0 < m)%nat)
+  : expectation P (ghost_dev m)
+    = expectation P (fun x => expect (sign_space m) (fun s => signed_dev m s x)).
+Definition GrowthOnSample (m t : nat) : Type
+  := forall (x : X) (A : (Fin (m + m) -> Bool) -> Bool),
+     (forall u, A u = true -> merely {i : nat & forall j, err i (z (fin_to_nat j) x) = u j})
+     -> (fcard {u : Fin (m + m) -> Bool & A u = true} <= t)%nat.
+Lemma signed_dev_bound (m t : nat) (hm : (0 < m)%nat) (ht : (0 < t)%nat)
+  (hg : GrowthOnSample m t) (x : X)
+  : expect (sign_space m) (fun s => signed_dev m s x) ≤ sqrt (2 * ln (2 * INR t) / INR m).
+Theorem expected_dev_growth (m t : nat) (hm : (0 < m)%nat) (ht : (0 < t)%nat)
+  (hg : GrowthOnSample m t)
+  : expectation P (unif_dev m) ≤ sqrt (2 * ln (2 * INR t) / INR m).
+Theorem uc_growth (m t : nat) (hm : (0 < m)%nat) (ht : (0 < t)%nat)
+  (hg : GrowthOnSample m t) (eps : R) (he : 0 < eps)
+  : P (ge_event (unif_dev m) eps) ≤ sqrt (2 * ln (2 * INR t) / INR m) / eps.
+```
+
+**Already in Quince.**
+
+- `Measure/ExtendedSup.sup_seq`, `Measure/MeasurableExtended.measurable_sup_seq`,
+  `Measure/ExtendedSeries.of_real`, `Measure/IntegralScaling.to_real`;
+  `MartingaleConvergence.upc_sup` is a supremum built the same way.
+- `Measure/SequenceSigma.measurable_seq`, `measurable_coord`,
+  `measurable_into_seq`; `Measure/MeasureUnique.measure_unique_pi`
+  (and `Dynkin`) for step 3.
+- `Measure/ProductMeasure.prod_measure`, `Tonelli.tonelli_l`,
+  `Fubini.fubini_l`; or `IndependentBlock.generated_block_independent`
+  with `Probability/CondExpIndependent` and `Measure/CondExpOrder` for
+  the conditional route of step 2.
+- `Probability/FiniteSpace.FinProbSpace` and `Expectation.expect` for
+  the sign average; `Analysis/FiniteMax.fmax` for the maximum (it is a
+  maximum with `0`, harmless for absolute values).
+- `Analysis/HoeffdingBound.hoeffding_real` at `p = 1/2`,
+  `h = 2u` is `cosh u ≤ e^{u²/2}`.
+- `MarkovIntegral.markov` for step 5; (a)'s `growth_of_vcdim`,
+  `sum_choose_le_pow`; PAC learning (b)'s `erm_of_representative`.
+
+**Obstacles.**
+
+- Measurability of suprema: the class must be countable (here indexed
+  by `nat`) or carry a measurability hypothesis. Say so in the node's
+  file header. UML's Remark 3.1 asks only that each `ℓ(h, ·)` be
+  measurable and does not treat the supremum.
+- Step 2 waits on the freezing lemma, or on the product-space detour.
+  The product route meets the universe raise of a swap of factors
+  (`Measure/IteratedIntegral` header, backlog line "measure and
+  probability universes"); state it in the order that needs no swap.
+- The growth bound must hold for every `x` and every finite set of
+  realised patterns. Under `ExcludedMiddle` the set of realised
+  patterns is decidable; otherwise see (a)'s compactness remark.
+- `- 1` in `sign` must be written `- (1 : R)` (`pitfalls.md`,
+  Notations).
+- A batch that follows UML's own step instead should know that p. 77
+  applies Hoeffding with exponent `-2mρ²` to averages of terms in
+  `[-1, 1]`. Width `2` gives `-mρ²/2`, which changes the constant of
+  Theorem 6.11. The Massart route above does not meet this.
+- The sign-average lemmas are Massart's lemma in all but name, and
+  Rademacher complexity (b) needs them too. Build them here, in a
+  shared `Learning/SignAverage`, so that (b) only adds its definitions.
+
+**Split.** (b1) `sign_space` and the maximal inequality
+`sign_max_abs` (with Massart's lemma, see Rademacher (b)); (b2) the
+ghost sample: `exchange` and `symmetrisation_ghost`, after the
+freezing lemma; (b3) `signed_dev_bound`, `expected_dev_growth`,
+`uc_growth` and the corollaries for finite VC dimension. Three batches.
+
+**Checked against.** Shalev-Shwartz and Ben-David, authors' online
+copy, pp. 72–77 and 392–393 (text, and the rendered pp. 75, 77); step
+4's constant is this hint's, from Massart's proof (p. 380); Tassarotti
+et al. (2021), sections 3 and 8; the statements typechecked at
+`05b6a89`.
+
+## Rademacher complexity (a)
+
+**Statements.** Shalev-Shwartz and Ben-David (2014), authors' online
+copy, section 26.1:
+
+- (26.4)–(26.5), p. 376: `R(A) = (1/m) E_σ sup_{a ∈ A} Σ σ_i a_i` for
+  `A ⊆ R^m` and uniform signs; `R(F ∘ S)` for a class on a sample.
+- Lemma 26.2, p. 376–377: `E_S Rep_D(F, S) ≤ 2 E_S R(F ∘ S)`, where
+  `Rep_D(F, S) = sup_f (L_D(f) - L_S(f))`.
+- Lemma 26.4 (McDiarmid), p. 378, for variables in any set `V`.
+- Theorem 26.5, p. 378: for `|ℓ(h, z)| ≤ c`, with probability at least
+  `1 - δ`, for all `h`,
+  `L_D(h) - L_S(h) ≤ 2 E_{S'} R(ℓ ∘ H ∘ S') + c √(2 ln(2/δ) / m)`; and
+  two data-dependent forms. The proof: `Rep` has bounded differences
+  `2c/m`, then McDiarmid and Lemma 26.2.
+- Sonoda et al., arXiv 2503.19605v5 (ITP 2026), sections 3–4: a Lean
+  development with signs as `Fin n → {±1}` averaged finitely, a
+  countable index, `expectation_le_rademacher`,
+  `uniformDeviation_bounded_difference` (`2b/n`) and the tail bound
+  `exp(-ε² n / (2 b²))`; read for statement shapes only.
+
+**Route.**
+
+1. The empirical complexity of a countable class is a finite average
+   over `sign_space m` of a supremum taken in `[0, ∞]`. That reads
+   `R(A)` at `A ∪ {0}`, which is at least `R(A)` and equals it for a
+   class closed under negation. Every bound below is an upper bound, so
+   nothing is lost.
+2. Lemma 26.2 is VC dimension (b)'s symmetrisation with the signs kept
+   inside the supremum and a triangle step splitting `S` from `S'`.
+   Reuse `exchange` and the ghost-sample lemma; do not prove them again.
+3. Bounded differences: changing one coordinate of the sample sequence
+   moves `rep_of m` by at most `1/m` for losses in `[0, 1]`. This is
+   deterministic, a supremum of functions each moving by at most `1/m`.
+4. McDiarmid with the sharp constant gives
+   `P(rep ≥ E rep + t) ≤ e^{-2 m t²}`; with step 2, the theorem. With
+   only (b2a)'s Azuma constant the exponent is `- m t² / 2`.
+
+**Lemmas in build order.**
+
+```coq
+(* the sample of PAC learning (a); loss : nat -> Z -> R measurable in [0, 1];
+   sign_space and signed_sum of VC dimension (b) *)
+Definition rad_count (m : nat) (a : nat -> Fin m -> R) : R
+  := expect (sign_space m)
+       (fun s => to_real (sup_seq (fun i => of_real (signed_sum s (a i))))) / INR m.
+Definition risk (i : nat) : R := expectation P (fun x => loss i (z 0%nat x)).
+Definition rep_of (m : nat) (y : nat -> Z) : R
+  := to_real (sup_seq (fun i =>
+       of_real (risk i - sum_range (fun k => loss i (y k)) m / INR m))).
+Definition emp_rad (m : nat) (x : X) : R
+  := rad_count m (fun i j => loss i (z (fin_to_nat j) x)).
+Lemma measurable_emp_rad (m : nat) : IsMeasurableMap (emp_rad m).
+Theorem symmetrisation (m : nat) (hm : (0 < m)%nat)
+  : expectation P (fun x => rep_of m (sample x)) ≤ 2 * expectation P (emp_rad m).
+Lemma rep_bounded_difference (m : nat) (hm : (0 < m)%nat) (y y' : nat -> Z) (k : nat)
+  (agree : forall j, j <> k -> y j = y' j)
+  : Rabs (rep_of m y - rep_of m y') ≤ / INR m.
+Theorem rademacher_bound (m : nat) (hm : (0 < m)%nat) (t : R) (ht : 0 ≤ t)
+  : P (ge_event (fun x => rep_of m (sample x)) (2 * expectation P (emp_rad m) + t))
+    ≤ exp (- (2 * (INR m * (t * t)))).
+```
+
+**Already in Quince.**
+
+- VC dimension (b)'s `sign_space`, `signed_sum`, `exchange`,
+  `symmetrisation_ghost`; PAC learning (a)'s sample.
+- `Measure/ExtendedSup.sup_seq` and its measurability, as in VC
+  dimension (b).
+- Section 6's McDiarmid, once (b2) lands: its hint's `mcdiarmid`
+  (sharp, (b2b)) or `mcdiarmid_azuma` ((b2a)).
+
+**Obstacles.**
+
+- McDiarmid's hint states the theorem for `g : (nat -> R) -> R` over
+  real coordinates. This node needs it for coordinates in a measurable
+  space `Z`, as Lemma 26.4 and Vershynin's footnote state it. Ask the
+  (b2) batch to state `splice`, `sample` and the Doob martingale over
+  any measurable space `A` with `measurable_seq (A := A)`. It costs
+  nothing there and saves a restatement here.
+- So this node waits on concentration (b2), which waits on defect
+  S6-16 and the freezing lemma.
+- The supremum in `[0, ∞]` is not UML's `R` for classes not closed
+  under negation (step 1); say so in the file header.
+
+**Split.** One batch after VC dimension (b2) and concentration (b2):
+`Learning/Rademacher`.
+
+**Checked against.** Shalev-Shwartz and Ben-David, authors' online
+copy, pp. 375–379 (text, and the rendered p. 378); Sonoda et al.,
+arXiv 2503.19605v5, sections 3–4 (LaTeX source, for shapes); the
+statements typechecked at `05b6a89`.
+
+## Rademacher complexity (b)
+
+**Statements.** Shalev-Shwartz and Ben-David (2014), authors' online
+copy, section 26.1.1 and 26.2:
+
+- Lemma 26.6, p. 379: `R({c a + a₀ : a ∈ A}) ≤ |c| R(A)`.
+- Lemma 26.8 (Massart), p. 380: for `A = {a₁, …, a_N} ⊆ R^m` with mean
+  `ā`, `R(A) ≤ max_{a ∈ A} ‖a - ā‖ √(2 log N) / m`. Proof: centre, then
+  `m R(λA) ≤ log E Σ e^{⟨σ, a⟩}` by Jensen, each coordinate's
+  `E e^{σ_i a_i} = cosh a_i ≤ e^{a_i²/2}` (Lemma A.6), optimise `λ`.
+- Lemma 26.10, p. 382: for vectors `x₁, …, x_m` of a Hilbert space and
+  `H₂ = {x ↦ ⟨w, x⟩ : ‖w‖ ≤ 1}`,
+  `R(H₂ ∘ S) ≤ max_i ‖x_i‖ / √m`, by Cauchy–Schwarz, Jensen for the
+  square root, and orthogonality of the signs.
+- Sonoda et al., arXiv 2503.19605v5, section 5: `linear_predictor_l2_bound`
+  (`XW/√n`), for shapes.
+
+**Route.**
+
+1. Massart without centring: with `amax` (a true maximum, from
+   `Analysis/FiniteArgmax`) the centred form follows by Lemma 26.6; with
+   `fmax` (maximum with `0`) the uncentred bound with `N + 1` is what
+   the same proof gives. The scratch statement uses `fmax`. Prefer
+   `amax` if the batch states UML's form exactly.
+2. Exponential moment of a signed sum: the sign space is a product,
+   `Fin (S m) -> Bool ≃ (Fin m -> Bool) * Bool`, so the average of
+   `e^{λ Σ σ_j a_j}` factors; bound each factor by `cosh`.
+3. `exp(λ E max) ≤ E exp(λ max) ≤ 1 + Σ_i E e^{λ ⟨σ, a_i⟩}`; take `ln`
+   and choose `λ`.
+4. Linear class: `E_σ ‖Σ σ_j x_j‖² = Σ ‖x_j‖²` (cross terms cancel by
+   flipping one sign), `E √Y ≤ √(E Y)`, and `⟨w, v⟩ ≤ ‖w‖ ‖v‖`.
+
+**Lemmas in build order.**
+
+```coq
+(* sign_space and signed_sum of VC dimension (b) *)
+Lemma cosh_le_exp (x : R) : (exp x + exp (- x)) / 2 ≤ exp (x * x / 2).
+Lemma sign_mgf (m : nat) (a : Fin m -> R) (lam : R)
+  : expect (sign_space m) (fun s => exp (lam * signed_sum s a))
+    ≤ exp (lam * lam * sum_fin m (fun j => a j * a j) / 2).
+Lemma exp_expect_le {P : FinProbSpace} (g : fp_outcome P -> R)
+  : exp (expect P g) ≤ expect P (fun w => exp (g w)).
+Lemma exp_fmax_le {I : Type} `{Finite I} (f : I -> R) (lam : R) (hl : 0 ≤ lam)
+  : exp (lam * fmax f) ≤ 1 + fsum (fun i => exp (lam * f i)).
+Definition rad_fin {I : Type} `{Finite I} (m : nat) (a : I -> Fin m -> R) : R
+  := expect (sign_space m) (fun s => fmax (fun i => signed_sum s (a i))) / INR m.
+Theorem massart {I : Type} `{Finite I} (m : nat) (hm : (0 < m)%nat) (a : I -> Fin m -> R)
+  (r : R) (hr0 : 0 ≤ r) (hr : forall i, sum_fin m (fun j => a i j * a i j) ≤ r * r)
+  : rad_fin m a ≤ r * sqrt (2 * ln (INR (S (fcard I)))) / INR m.
+
+(* with ExcludedMiddle, rad_count of Rademacher complexity (a) *)
+Lemma sign_orthogonal (m d : nat) (x : Fin m -> fvec (R := R) d)
+  : expect (sign_space m)
+      (fun s => dot (sum_fin m (fun j => scalar (sign (s j)) (x j)))
+                    (sum_fin m (fun j => scalar (sign (s j)) (x j))))
+    = sum_fin m (fun j => dot (x j) (x j)).
+Lemma expect_sqrt_le {P : FinProbSpace} (g : fp_outcome P -> R) (hg : forall w, 0 ≤ g w)
+  : expect P (fun w => sqrt (g w)) ≤ sqrt (expect P g).
+Theorem linear_rademacher (m d : nat) (hm : (0 < m)%nat) (x : Fin m -> fvec (R := R) d)
+  (cx : R) (hx : forall j, dot (x j) (x j) ≤ cx * cx) (hcx : 0 ≤ cx)
+  (w : nat -> fvec (R := R) d) (hw : forall i, dot (w i) (w i) ≤ 1)
+  : rad_count m (fun i j => dot (w i) (x j)) ≤ cx / sqrt (INR m).
+```
+
+**Already in Quince.**
+
+- `Analysis/HoeffdingBound.hoeffding_real` (at `p = 1/2`) is
+  `cosh_le_exp`.
+- `Analysis/FiniteMax.fmax`, `fmax_ge`, `fmax_le`;
+  `Analysis/FiniteArgmax.amax`, `amax_ge`, `amax_le` for the centred
+  form.
+- `FiniteSumTypes.fsum_equiv`, `fsum_prod` for the factorisation of
+  step 2; `Probability/Expectation.expect_le`, `expect_plus`,
+  `expect_scal`.
+- `LinearAlgebra/DotProduct.dot` and its laws,
+  `LinearAlgebra/EuclideanNorm.cauchy_schwarz`, `dot_le_norm`,
+  `Analysis/VectorBounds.sum_fin_cauchy_schwarz`;
+  `Analysis/Sqrt.sqrt_le_mono`, `sqrt_sqrt`.
+- `Optimization/Jensen.jensen` is over `sum_f_R0` weights;
+  `Probability/Expectation.pmf_space` links the two, or prove
+  `exp_expect_le` directly from `exp_tangent` at the mean.
+
+**Obstacles.**
+
+- This node needs only (a)'s definition `rad_count`, not McDiarmid.
+  With the sign-average file built by VC dimension (b), it can land
+  before the rest of (a).
+- `EuclideanNorm.norm` takes `sqrt` as a parameter over an ordered
+  field; at `R` the instances need the imports `pitfalls.md` (Instance
+  search) lists, until open gap 2 lands. The statements above avoid the
+  norm by bounding `dot`.
+- `ln` and `exp` are axioms until defect S5-8 is fixed.
+
+**Split.** One batch after VC dimension (b1): the definitions,
+`massart` (if (b1) did not), and the linear class, in
+`Learning/RademacherBounds`.
+
+**Checked against.** Shalev-Shwartz and Ben-David, authors' online
+copy, pp. 379–383 (text, and the rendered pp. 380, 382); Sonoda et al.,
+arXiv 2503.19605v5, section 5 (LaTeX source); the statements
+typechecked at `05b6a89`.
+
+## Online learning and bandits (a)
+
+**Statements.** Lattimore and Szepesvári, *Bandit Algorithms*
+(Cambridge University Press, 2020), read in the authors' free online
+edition (same content, page numbers differ from print):
+
+- Section 11.5, note 3, pp. 157–158: with full information (the whole
+  reward vector `x_t ∈ [0, 1]^k` seen after round `t`), exponential
+  weighting on the true rewards is Hedge. The proof of Theorem 11.2
+  goes through with Hoeffding's lemma in place of the polynomial bound
+  on `exp`, and gives regret `√(n log(k) / 2)`.
+- Algorithm 9 and (11.7), pp. 152–153: weights
+  `P_ti = exp(η S_{t-1,i}) / Σ_j exp(η S_{t-1,j})`.
+- Theorem 11.2, p. 156 (Exp3), whose telescoping of
+  `log W_t` the note reuses.
+- The book states no separate Hedge theorem. The statement below is
+  the note's, the constants checked here.
+
+**Route.**
+
+1. Everything is deterministic: rewards are a fixed table
+   (oblivious adversary), and the expected reward of Hedge is
+   `Σ_t Σ_i P_ti x_ti`. No probability space is needed.
+2. `W_t = Σ_i e^{η S_ti}`; `W_{t+1} = W_t Σ_i P_ti e^{η x_ti}`.
+3. Finite Hoeffding lemma: for weights `p` and values in `[0, 1]`,
+   `Σ p_i e^{η y_i} ≤ e^{η Σ p_i y_i + η²/8}`. Centre at the mean `μ`,
+   bound `e^{η (y - μ)}` by its chord on `[-μ, 1 - μ]`, average (the
+   chord is affine, so its average is its value at the mean `0`), and
+   `hoeffding_chord`.
+4. Telescoping: `ln W_n ≤ ln k + η Σ_t ⟨P_t, x_t⟩ + n η²/8`, and
+   `η S_ni ≤ ln W_n`. Divide by `η`.
+5. `η = √(8 ln k / n)` gives `√(n ln k / 2)`.
+
+**Lemmas in build order.**
+
+```coq
+Lemma hoeffding_weights (k : nat) (p y : Fin k -> R) (hp : forall i, 0 ≤ p i)
+  (hs : sum_fin k p = 1) (hy : forall i, (0 ≤ y i) * (y i ≤ 1)) (eta : R)
+  : sum_fin k (fun i => p i * exp (eta * y i))
+    ≤ exp (eta * sum_fin k (fun i => p i * y i) + eta * eta / (2 * 4)).
+
+(* k : nat, 0 < k, x : nat -> Fin k -> R with values in [0, 1] *)
+Definition cum (t : nat) (i : Fin k) : R := sum_range (fun s => x s i) t.
+Definition potential (eta : R) (t : nat) : R := sum_fin k (fun i => exp (eta * cum t i)).
+Definition hedge_weight (eta : R) (t : nat) (i : Fin k) : R
+  := exp (eta * cum t i) / potential eta t.
+Definition hedge_reward (eta : R) (n : nat) : R
+  := sum_range (fun t => sum_fin k (fun i => hedge_weight eta t i * x t i)) n.
+Lemma potential_pos (eta : R) (t : nat) : 0 < potential eta t.
+Lemma potential_step (eta : R) (t : nat)
+  : potential eta (S t)
+    = potential eta t * sum_fin k (fun i => hedge_weight eta t i * exp (eta * x t i)).
+Lemma ln_potential_le (eta : R) (n : nat)
+  : ln (potential eta n) ≤ ln (INR k) + eta * hedge_reward eta n + INR n * (eta * eta) / (2 * 4).
+Lemma cum_le_ln_potential (eta : R) (n : nat) (i : Fin k) : eta * cum n i ≤ ln (potential eta n).
+Theorem hedge_regret (eta : R) (he : 0 < eta) (n : nat) (i : Fin k)
+  : cum n i - hedge_reward eta n ≤ ln (INR k) / eta + eta * INR n / (2 * 4).
+Corollary hedge_regret_tuned (hk2 : (1 < k)%nat) (n : nat) (hn : (0 < n)%nat) (i : Fin k)
+  : cum n i - hedge_reward (sqrt (2 * 4 * ln (INR k) / INR n)) n ≤ sqrt (INR n * ln (INR k) / 2).
+```
+
+**Already in Quince.**
+
+- `Analysis/HoeffdingBound.exp_chord` and `hoeffding_chord` are step
+  3's two halves; the measure-theoretic `SubGaussian.hoeffding_lemma`
+  is the same argument and the model.
+- `MDP/BanditSoftmax.bandit_pi` is the same softmax over a listed
+  support, with `bandit_pi_sum` and `bandit_pi_nonneg`. Reusing it
+  needs `Learning/` to import `MDP/` (a layer-table decision); otherwise
+  state `hedge_weight` over `Fin k` as above.
+- `Analysis/Ln.ln_le`, `ln_mult`, `ln_exp`, `exp_ln`; `Analysis/Sqrt`.
+
+**Obstacles.**
+
+- Numerals: `8` and `16` are `2 * 4` and `4 * 4` in `hierarchy_scope`
+  (`pitfalls.md`, Notations).
+- `ln k > 0` needs `k ≥ 2` for the tuned rate; for `k = 1` the regret
+  is `0` and `η` may be anything.
+- Defect S5-8 (axiomatic `exp`, `ln`).
+
+**Split.** One batch: `Learning/Hedge`.
+
+**Checked against.** Lattimore and Szepesvári, free online edition,
+pp. 152–153, 156–158 (text, and the rendered pp. 157, 158); the
+constants of step 5 computed here; the statements typechecked at
+`05b6a89`.
+
+## Online learning and bandits (b)
+
+**Statements.** Lattimore and Szepesvári (2020), free online edition:
+
+- Definition 5.2, p. 77: `X` is `σ`-subgaussian when
+  `E e^{λX} ≤ e^{λ²σ²/2}` for all `λ`, which is Quince's
+  `SubGaussian P f σ²`. Lemma 5.4, p. 78: `cX` is `|c|σ`-subgaussian,
+  sums of independent ones add `σ²`; Corollary 5.5, p. 78: the mean of
+  `n` independent `σ`-subgaussian variables deviates by `ε` with
+  probability at most `e^{-nε²/(2σ²)}`.
+- Lemma 4.5, p. 62: `R_n = Σ_a Δ_a E[T_a(n)]`.
+- Section 4.6, p. 65: the random table and reward-stack models,
+  `X_t = X_{T_{A_t}(t), A_t}`.
+- Theorem 6.1, p. 92 (ETC with `1 ≤ m ≤ n/k` on 1-subgaussian arms):
+  `R_n ≤ m Σ_i Δ_i + (n - mk) Σ_i Δ_i exp(-m Δ_i² / 4)`.
+- Theorem 7.1, p. 105 (UCB with `δ = 1/n²`):
+  `R_n ≤ 3 Σ_i Δ_i + Σ_{i : Δ_i > 0} 16 log(n) / Δ_i`. Its proof uses
+  the reward-stack model and the good event `G_i` (pp. 105–107).
+
+**Route.**
+
+1. Bound the pseudo-regret `Σ Δ_i E T_i(n)` first; Lemma 4.5 (regret
+   equals it) is a separate step (see Split).
+2. ETC on the canonical model of its exploration phase. One
+   independent sequence `f` with round `t` exploring arm
+   `t mod (k + 1)`. The explore means are weighted sums of the `f t`,
+   so `μ̂_i - μ_i - (μ̂_* - μ_*)` is sub-Gaussian with proxy `2/m`
+   (`subgaussian_sum` after `subgaussian_scal`).
+   `P(commit = i) ≤ P(μ̂_i ≥ μ̂_*)` and `subgaussian_tail` give
+   `e^{-mΔ_i²/4}`. Then `T_i(n) = m + (n - m(k+1)) 1{commit = i}`.
+3. UCB on the reward-stack model: a deterministic run `ucb_counts` on
+   a table `y : Fin (S k) -> nat -> R`. The key lemma is
+   deterministic: on `G_i` (the optimal arm's index above `μ_*` at
+   every count `s ≤ n`, and arm `i`'s index at count `u` below `μ_*`)
+   `T_i(n) ≤ u`.
+4. `P(G_iᶜ) ≤ n δ + e^{-u c² Δ_i² / 2}` needs, for each fixed count
+   `s`, the tail of a stack prefix mean: `subgaussian_sum` within one
+   arm's stack, a union over `s ≤ n`. Independence across arms is not
+   used for the pseudo-regret.
+5. `E T_i(n) ≤ u + n P(G_iᶜ)` and L-S's choice of `u` and `c = 1/2`
+   give the theorem.
+
+**Lemmas in build order.**
+
+```coq
+Lemma subgaussian_scal (f : X -> R) (s2 c : R) (h : SubGaussian P f s2)
+  : SubGaussian P (fun x => c * f x) (c * c * s2).
+
+(* ETC: mu : Fin (S k) -> R; f : nat -> X -> R measurable, IndependentRVSeq P f *)
+Definition arm_of (t : nat) : Fin (S k).                       (* t mod (k + 1) *)
+(* hsg : forall t, SubGaussian P (fun x => f t x - mu (arm_of t)) 1 *)
+Definition explore_mean (m : nat) (i : Fin (S k)) (x : X) : R.  (* proposed *)
+Definition commit (m : nat) (x : X) : Fin (S k)
+  := (fin_argmax k (fun i => explore_mean m i x)).1.
+Definition gap (i : Fin (S k)) : R := mu best - mu i.
+Lemma explore_mean_gap_subgaussian (m : nat) (hm : (0 < m)%nat) (i : Fin (S k))
+  : SubGaussian P (fun x => (explore_mean m i x - mu i) - (explore_mean m best x - mu best))
+      (2 / INR m).
+Lemma prob_commit_le (m : nat) (hm : (0 < m)%nat) (i : Fin (S k))
+  : P (fun x => Build_HProp (commit m x = i)) ≤ exp (- (INR m * (gap i * gap i)) / 4).
+Definition etc_count (m n : nat) (i : Fin (S k)) (x : X) : R
+  := INR m + (INR n - INR m * INR (S k)) * (if dec (commit m x = i) then 1 else 0).
+Theorem etc_regret (m n : nat) (hm : (0 < m)%nat) (hmn : INR m * INR (S k) ≤ INR n)
+  : sum_fin (S k) (fun i => gap i * expectation P (etc_count m n i))
+    ≤ INR m * sum_fin (S k) gap
+      + (INR n - INR m * INR (S k))
+        * sum_fin (S k) (fun i => gap i * exp (- (INR m * (gap i * gap i)) / 4)).
+
+(* UCB, deterministic part: k : nat, delta : R *)
+Definition stack_mean (y : Fin (S k) -> nat -> R) (i : Fin (S k)) (s : nat) : R
+  := sum_range (y i) s / INR s.
+Definition ucb_counts (y : Fin (S k) -> nat -> R) (t : nat) : Fin (S k) -> nat.  (* proposed *)
+Lemma ucb_counts_sum (y : Fin (S k) -> nat -> R) (t : nat)
+  : sum_fin (S k) (fun i => INR (ucb_counts y t i)) = INR t.
+Lemma ucb_good_event (y : Fin (S k) -> nat -> R) (mu : Fin (S k) -> R)
+  (best i : Fin (S k)) (n u : nat) (hu : (0 < u)%nat)
+  (h1 : forall s, (0 < s)%nat -> (s <= n)%nat
+        -> mu best < stack_mean y best s + sqrt (2 * ln (/ delta) / INR s))
+  (h2 : stack_mean y i u + sqrt (2 * ln (/ delta) / INR u) < mu best)
+  : (ucb_counts y n i <= u)%nat.
+
+(* UCB, probabilistic part: rw : Fin (S k) -> nat -> X -> R measurable, each
+   rw i an IndependentRVSeq, rw i s - mu i 1-subgaussian *)
+Definition table (x : X) : Fin (S k) -> nat -> R := fun i s => rw i s x.
+Lemma measurable_ucb_count (delta : R) (n : nat) (i : Fin (S k))
+  : IsMeasurableMap (fun x => INR (ucb_counts k delta (table x) n i)).
+Theorem ucb_regret (n : nat) (hn : (1 < n)%nat)
+  : sum_fin (S k) (fun i => (mu best - mu i)
+      * expectation P (fun x => INR (ucb_counts k (/ (INR n * INR n)) (table x) n i)))
+    ≤ 3 * sum_fin (S k) (fun i => mu best - mu i)
+      + sum_fin (S k) (fun i => match Rle_lt_dec (mu best - mu i) 0 with
+                                 | inl _ => 0
+                                 | inr _ => 4 * 4 * ln (INR n) / (mu best - mu i)
+                                 end).
+```
+
+**Already in Quince.**
+
+- `SubGaussian.SubGaussian` (L-S's definition exactly),
+  `subgaussian_tail`, `subgaussian_opp`, `chernoff`;
+  `Hoeffding.subgaussian_sum`, `independent_seq_compose`;
+  `UnionBound.prob_join_upto_le`.
+- `Analysis/FiniteArgmax.fin_argmax` (ties to a fixed arm, computably)
+  for `commit` and for UCB's choice.
+- `IndependentBlock.generated_block_independent` and
+  `IndependentLeaveOut.generated_leave_out_independent` for Lemma 4.5
+  (Split).
+
+**Obstacles.**
+
+- There is no `subgaussian_scal` (L-S Lemma 5.4 (b)); it is a
+  substitution `λ ↦ cλ` in the definition.
+- `explore_mean` and `ucb_counts` are left abstract above; define them
+  by recursion on the round with `fin_argmax`, and prove the
+  measurability of the counts (`measurable_ucb_count`). Each count is
+  a finite case split on comparisons of measurable functions.
+- Lemma 4.5 in the stack model needs `E[X_{s,i} 1{A_t = i, T_i(t-1) = s}]
+  = μ_i P(A_t = i, T_i(t-1) = s)`. The event depends only on entries
+  other than `(s, i)` and on none after them in arm `i`'s stack, and
+  showing it measurable for the leave-one-out σ-algebra is the work.
+  That needs one independent family over all `(i, s)`, so a reindexing
+  of `IndependentRVSeq` along an injection `nat -> nat`, which Quince
+  lacks.
+- `Hoeffding` and `IndependentBlock` take `HasTrChoice 0 nat` (defect
+  S6-16).
+- LeanBandits was not read for this hint.
+
+**Split.** (b1) ETC's pseudo-regret; (b2) UCB's deterministic run and
+good-event lemma; (b3) UCB's pseudo-regret; (b4) Lemma 4.5 for both
+policies, with the reindexing lemma. Four batches; (b4) may wait.
+
+**Checked against.** Lattimore and Szepesvári, free online edition,
+pp. 62, 65, 77–78, 92, 105 (text, and the rendered pp. 78, 92, 105);
+the statements typechecked at `05b6a89`.
+
+## PAC-Bayes bounds
+
+**Statements.** McAllester, "PAC-Bayesian model averaging", COLT 1999,
+pp. 164–170, was not read: no open copy was found (ACM, closed). The
+statement is taken from open texts that follow it:
+
+- Shalev-Shwartz and Ben-David (2014), authors' online copy, Theorem
+  31.1, p. 416: for a loss in `[0, 1]`, a prior `P` on `H` and
+  `δ ∈ (0, 1)`, with probability at least `1 - δ` over the sample, for
+  all posteriors `Q` (even depending on `S`),
+  `L_D(Q) ≤ L_S(Q) + √((D(Q‖P) + ln(m/δ)) / (2(m - 1)))`.
+- Its proof, pp. 416–417: Markov on `e^{f(S)}` with
+  `f(S) = sup_Q (2(m-1) E_Q Δ(h)² - D(Q‖P))`, `Δ = L_D - L_S`. Jensen
+  for `ln` gives the change of measure (31.2). The order of expectations
+  is swapped (31.4). Then `E_S e^{2(m-1)Δ(h)²} ≤ m` by Exercise 31.1
+  (p. 417): `P[X ≥ ε] ≤ e^{-2mε²}` implies `E e^{2(m-1)X²} ≤ m`.
+- McAllester, "A PAC-Bayesian tutorial with a dropout bound",
+  arXiv 1307.2118v1, section 3, names McAllester (1999) as the first
+  PAC-Bayesian theorem and proves a variant with a free `λ`.
+
+**Route.**
+
+1. A gap in UML's proof, found here. The bound needs
+   `E_S e^{2(m-1)Δ²} ≤ m`, but Hoeffding gives the one-sided tail
+   `P[Δ ≥ ε] ≤ e^{-2mε²}`, which does not control `Δ²`; Exercise 31.1
+   as stated also fails for variables with large negative values.
+   Repair: run the proof with `Δ₊ = max(Δ, 0)`, whose tail is the
+   one-sided one, and finish with `E_Q Δ ≤ E_Q Δ₊ ≤ √(E_Q Δ₊²)`. The
+   theorem's statement is unchanged.
+2. Finite class `0, …, n`, prior `q > 0`, posteriors `p ≥ 0`, as
+   `sum_f_R0` mass functions, so `D(Q‖P)` is `KL_disc p q n`.
+3. Donsker–Varadhan on `{0, …, n}`: Gibbs' inequality for `p` against
+   the tilted `q_i e^{g_i} / Z` rearranges to
+   `Σ p_i g_i - KL ≤ ln Σ q_i e^{g_i}`. This needs Gibbs with zeros
+   allowed in `p`.
+4. Avoid the supremum over `Q`. For each `x`,
+   `F(x) = ln Σ_i q_i e^{2(m-1)Δ₊(i, x)²}` bounds every `Q`'s
+   expression at once (step 3). `F` is a finite sum, so measurable, and
+   `E e^F = Σ q_i E e^{…} ≤ m` by linearity. Markov gives
+   `P(F ≥ ln(m/δ)) ≤ δ`.
+5. Exercise 31.1 for `Y ≥ 0` with values in `[0, 1]`: the layer-cake
+   formula `E φ(Y) = φ(0) + ∫₀¹ φ'(t) P(Y > t) dt` on `P ⊗ Lebesgue`
+   by Tonelli, then the Gaussian-type integral
+   `1 + ∫ 2a t e^{a t²} e^{-2m t²} dt ≤ 1 + a/(2m - a)`, which equals
+   `m` at `a = 2(m-1)`.
+6. A cheaper theorem first, suggested here: for a fixed `λ > 0`, steps
+   3–4 with `λ m Δ - λ² m/8` in place of `2(m-1)Δ₊²` need only
+   Hoeffding's lemma (`subgaussian_centred_sum`). They give
+   `L_D(Q) ≤ L_S(Q) + (KL + ln(1/δ)) / (λ m) + λ/8` for all `Q`.
+
+**Lemmas in build order.**
+
+```coq
+(* StatsBook layer, beside KL_disc_nonneg *)
+Lemma KL_disc_nonneg0 (p q : nat -> R) (n : nat)
+  : (forall i, (i <= n)%nat -> 0 ≤ p i) -> (forall i, (i <= n)%nat -> 0 < q i)
+    -> sum_f_R0 p n = 1 -> sum_f_R0 q n = 1 -> 0 ≤ KL_disc p q n.
+Lemma donsker_varadhan (p q g : nat -> R) (n : nat)
+  (hp : forall i, (i <= n)%nat -> 0 ≤ p i) (hq : forall i, (i <= n)%nat -> 0 < q i)
+  (sp : sum_f_R0 p n = 1) (sq : sum_f_R0 q n = 1)
+  : sum_f_R0 (fun i => p i * g i) n - KL_disc p q n
+    ≤ ln (sum_f_R0 (fun i => q i * exp (g i)) n).
+
+(* the sample of PAC learning (a), HasTrChoice 0 nat, loss in [0, 1];
+   n : nat, prior q > 0 on {0..n} summing to 1 *)
+Definition risk (i : nat) : R := expectation P (fun x => loss i (z 0%nat x)).
+Definition emp_risk (i m : nat) (x : X) : R := sum_range (fun k => loss i (z k x)) m / INR m.
+Definition gap (i m : nat) (x : X) : R := risk i - emp_risk i m x.
+Definition IsPmf (p : nat -> R) : Type
+  := (forall i, (i <= n)%nat -> 0 ≤ p i) * (sum_f_R0 p n = 1).
+Lemma gap_mgf (i m : nat) (hm : (0 < m)%nat) (lam : R)
+  : expectation P (fun x => exp (lam * (INR m * gap i m x))) ≤ exp (lam * lam * INR m / (2 * 4)).
+Theorem pac_bayes_linear (m : nat) (hm : (0 < m)%nat) (lam : R) (hlam : 0 < lam)
+  (delta : R) (hd : 0 < delta)
+  : {B : X -> HProp & prod (is_measurable B) (prod (P B ≤ delta)
+      (forall x p, ~ B x -> IsPmf p
+       -> sum_f_R0 (fun i => p i * risk i) n
+          ≤ sum_f_R0 (fun i => p i * emp_risk i m x) n
+            + (KL_disc p q n + ln (/ delta)) / (lam * INR m) + lam / (2 * 4)))}.
+Lemma exp_square_tail (Y : X -> R) `{!IsMeasurableMap Y} (hY : forall x, 0 ≤ Y x)
+  (m : nat) (hm : (1 < m)%nat)
+  (ht : forall e, 0 ≤ e -> P (ge_event Y e) ≤ exp (- (2 * (INR m * (e * e)))))
+  : expectation P (fun x => exp (2 * (INR m - 1) * (Y x * Y x))) ≤ INR m.
+Definition gap_pos (i m : nat) (x : X) : R := Rmax 0 (gap i m x).
+Lemma gap_pos_tail (i m : nat) (hm : (0 < m)%nat) (e : R) (he : 0 ≤ e)
+  : P (ge_event (gap_pos i m) e) ≤ exp (- (2 * (INR m * (e * e)))).
+Theorem pac_bayes_mcallester (m : nat) (hm : (1 < m)%nat) (delta : R) (hd : 0 < delta)
+  : {B : X -> HProp & prod (is_measurable B) (prod (P B ≤ delta)
+      (forall x p, ~ B x -> IsPmf p
+       -> sum_f_R0 (fun i => p i * risk i) n
+          ≤ sum_f_R0 (fun i => p i * emp_risk i m x) n
+            + sqrt ((KL_disc p q n + ln (INR m / delta)) / (2 * (INR m - 1)))))}.
+```
+
+**Already in Quince.**
+
+- `StatsBook/StatsLibEntropy.KL_disc`, `KL_term_lower`,
+  `KL_disc_nonneg` (and `KlNonneg.kl_nonneg`): `KL_disc_nonneg0` is
+  `KL_disc_nonneg`'s proof with `KL_term_lower` extended to `p = 0`
+  (where `0 · ln(0/q) = 0`).
+- `Hoeffding.subgaussian_centred_sum` gives `gap_mgf`, and `hoeffding`
+  gives `gap_pos_tail`, through PAC learning (b)'s `centred_sum_loss`.
+- `MarkovIntegral.markov`, `SubGaussian.chernoff`.
+- `Optimization/Jensen.jensen_square` is the last step
+  `(Σ p_i Δ₊)² ≤ Σ p_i Δ₊²`; `Analysis/Ln.ln_le_sub1`.
+- `Measure/Tonelli.tonelli_l`, `Measure/ProductMeasure.prod_measure`
+  and section 13's Lebesgue measure on an interval for step 5.
+
+**Obstacles.**
+
+- UML's Theorem 31.1 proof uses a one-sided tail for a two-sided
+  quantity (step 1). The repair is this hint's.
+- Step 5 is the costly part. Quince has no layer-cake formula, and it
+  needs the product of `P` with Lebesgue measure on `[0, 1]`. The
+  linear bound (step 6) avoids it and could land alone.
+- The node's scope ("a prior and posterior on hypotheses") does not say
+  finite. A general `H` needs posteriors as measures and the divergence
+  through a density (`dQ/dP`), which Quince does not have for general
+  measures (`Probability/DensityKL` is for densities on the line).
+  Split, or say "finite class" in the row.
+- `KL_disc` lives in the share-alike `StatsBook/`. Importing it into
+  `Learning/` needs the layer row to allow it (see the top of this file);
+  otherwise restate the divergence over a `FinProbSpace` in
+  `Probability/`.
+- `Hoeffding` brings `HasTrChoice 0 nat` (defect S6-16); `exp`, `ln`
+  are axioms until S5-8.
+
+**Split.** (a) the change of measure and the linear bound
+(`KL_disc_nonneg0`, `donsker_varadhan`, `gap_mgf`, `pac_bayes_linear`);
+(b) the layer-cake lemma and `exp_square_tail`; (c) McAllester's form
+with `Δ₊`. Three batches.
+
+**Checked against.** Shalev-Shwartz and Ben-David, authors' online
+copy, pp. 415–417 (text, and the rendered pp. 416, 417); McAllester,
+arXiv 1307.2118v1, section 3 (LaTeX source); McAllester (1999) not
+read; step 1's repair and step 6's bound are this hint's; the
+statements typechecked at `05b6a89`.

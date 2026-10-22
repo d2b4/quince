@@ -580,15 +580,15 @@ gate.
 
 | Node | State | Sources |
 | --- | --- | --- |
-| PAC learning (a): finite hypothesis classes; empirical risk minimisation learns in the realizable case | absent | Original, following Shalev-Shwartz and Ben-David, chapter 2; Tassarotti et al., CPP 2021, for the measurability side; needs section 6's concentration (a) |
-| PAC learning (b): the agnostic case, by Hoeffding and the union bound | absent | Original, following Shalev-Shwartz and Ben-David, chapter 4; needs (a) |
-| VC dimension (a): shattering, the growth function and the VC dimension; the Sauer-Shelah lemma | absent | Original, following Shalev-Shwartz and Ben-David, chapter 6; needs section 4's finite types |
-| VC dimension (b): uniform convergence, and so agnostic PAC learnability, for classes of finite VC dimension | absent | Original, following the same, chapters 6 and 28; needs (a) and section 6's concentration (b) |
-| Rademacher complexity (a): empirical and expected Rademacher complexity; symmetrisation; the generalisation bound through McDiarmid's inequality | absent | Original, following Shalev-Shwartz and Ben-David, chapter 26; needs section 6's concentration (b) |
-| Rademacher complexity (b): Massart's finite-class lemma; bounded-norm linear predictors | absent | Original, following the same; Sonoda et al., arXiv 2503.19605, for statement shapes; needs (a) |
-| Online learning and bandits (a): prediction with expert advice; the regret of Hedge | absent | Original, following Lattimore and Szepesvári, *Bandit Algorithms* (2020) |
-| Online learning and bandits (b): stochastic bandits; the regret of explore-then-commit and of UCB | absent | Original, following Lattimore and Szepesvári; LeanBandits for statement shapes; needs section 6's concentration (a) |
-| PAC-Bayes bounds: McAllester's bound over a prior and posterior on hypotheses | absent | Original, following McAllester (1999); needs section 6's Kullback-Leibler rows and concentration (a) |
+| PAC learning (a): finite hypothesis classes; empirical risk minimisation learns in the realizable case | absent | Original, following Shalev-Shwartz and Ben-David (2014), Corollary 2.3; Tassarotti et al., CPP 2021, for the measurability side; needs section 6's concentration (a); [hint](hints/20-learning.md) |
+| PAC learning (b): the agnostic case, by Hoeffding and the union bound | absent | Original, following Shalev-Shwartz and Ben-David, Lemma 4.2 and Corollary 4.6; needs (a) and section 6's concentration (a); [hint](hints/20-learning.md) |
+| VC dimension (a): shattering, the growth function and the VC dimension; the Sauer-Shelah lemma | absent | Original, following Shalev-Shwartz and Ben-David, chapter 6 (Definitions 6.2–6.9, Lemma 6.10); needs section 4's finite types, and its compact types row to decide shattering without `ExcludedMiddle`; [hint](hints/20-learning.md) |
+| VC dimension (b): uniform convergence, and so agnostic PAC learnability, for classes of finite VC dimension | absent | Original, following the same, Theorems 6.7 and 6.11 (chapter 28's route needs the Rademacher rows); needs (a) and section 6's concentration (a), not (b); [hint](hints/20-learning.md) |
+| Rademacher complexity (a): empirical and expected Rademacher complexity; symmetrisation; the generalisation bound through McDiarmid's inequality | absent | Original, following Shalev-Shwartz and Ben-David, chapter 26 (Lemma 26.2, Theorem 26.5); Sonoda et al., arXiv 2503.19605, for statement shapes; needs section 6's concentration (b2), for variables in any space; [hint](hints/20-learning.md) |
+| Rademacher complexity (b): Massart's finite-class lemma; bounded-norm linear predictors | absent | Original, following the same, Lemmas 26.8 and 26.10; Sonoda et al., arXiv 2503.19605, for statement shapes; needs (a)'s definition only; [hint](hints/20-learning.md) |
+| Online learning and bandits (a): prediction with expert advice; the regret of Hedge | absent | Original, following Lattimore and Szepesvári, *Bandit Algorithms* (2020), section 11.5, note 3; needs section 6's concentration (a); [hint](hints/20-learning.md) |
+| Online learning and bandits (b): stochastic bandits; the regret of explore-then-commit and of UCB | absent | Original, following Lattimore and Szepesvári, Theorems 6.1 and 7.1; LeanBandits for statement shapes; needs section 6's concentration (a); [hint](hints/20-learning.md) |
+| PAC-Bayes bounds: McAllester's bound over a prior and posterior on hypotheses | absent | Original, following McAllester (1999) and Shalev-Shwartz and Ben-David, Theorem 31.1; needs section 6's Kullback-Leibler rows and concentration (a); [hint](hints/20-learning.md) |
 
 ## 21. Theory of deep networks (`theories/DeepLearning/`)
 
