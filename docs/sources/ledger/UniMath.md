@@ -159,6 +159,9 @@
 | UniMath.CategoryTheory.DisplayedCats.Codomain (cartesian_iff_isPullback, cod_disp_cleaving) | `theories/Categories/CodomainFibration.v` | 561 | reproved [71] |
 | UniMath.CategoryTheory.DisplayedCats.Fibrations (is_discrete_fibration, fibration_from_discrete_fibration, disc_fib_from_preshv) | `theories/Categories/ElementsFibration.v` | 3053 | reproved [72] |
 | UniMath.CategoryTheory.DisplayedCats.ComprehensionC (comprehension_cat_structure, comprehension) | `theories/TypeTheory/ComprehensionCat.v` | 239 | reproved [73] |
+| UniMath.OrderTheory.DCPOs.Examples.IdealCompletion (sections 1-3) | `theories/OrderTheory/AbstractBasis.v` | 745 | adapted [74] |
+| UniMath.OrderTheory.DCPOs.Examples.IdealCompletion (section 4) | `theories/OrderTheory/IdealCompletion.v` | 745 | adapted [75] |
+| UniMath.OrderTheory.DCPOs.Examples.IdealCompletion (sections 5, 6) | `theories/OrderTheory/IdealCompletionAlgebraic.v` | 745 | adapted (the compact basis laws as the fields of the record `compact_basis`; Hausdorff separation through `is_hausdorff_separated_iff_basis`) |
 
 Notes:
 
@@ -278,3 +281,5 @@ instances live in the file of each class.
 71. (restated: the codomain functor the second projection of `Categories/Comma`'s arrow category rather than a displayed category; the cleaving takes chosen pullbacks as a function; both directions from the universal properties; 2026-10-21)
 72. (restated: the opposite of `Categories/Elements` over a presheaf and its projection, rather than a displayed category; every morphism cartesian, by one factorisation; 2026-10-21)
 73. (restated: over a functor rather than a displayed category, the functor into the arrow category unpacked into extension, projection and maps so that it lies over the fibration by definition, and its cartesian squares asked to be pullbacks; fullness and the codomain example, after Jacobs (1999), Definition 10.4.2, from memory, added; 2026-10-21)
+74. (restated: the basis laws as the property class `IsAbstractBasis` over an explicit carrier and relation, an ideal as the record `IsBasisIdeal`; the preorder basis a named definition, not an instance)
+75. (no propositional resizing: an ideal is a predicate `B -> HProp`, one universe above `B`, and the completion the sub-DCPO of `subtype_pdcpo B`, as in de Jong's thesis, section 4.10; the basis carries the small relation `ideal_basis_wb`, equivalent to way-below by upstream's characterisation `way_below_ideal_iff`)

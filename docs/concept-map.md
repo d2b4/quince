@@ -33,7 +33,7 @@ Sources cell does not explain how a proof goes; the file header does.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21, when defect S0-1 was fixed by the assumption audit. Revise
+Last revised 2026-10-21, when the ideal completion of section 3 landed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -97,7 +97,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Complete lattices, Knaster-Tarski | present | Quince `Hierarchy/CompleteLattice` (an `HProp` under Univalence), `OrderTheory/KnasterTarski`, `CompleteLatticeDCPO`; re-proved from UniMath `OrderTheory.Lattice.CompleteHeyting`, fixpoints original with Mathlib `Order.FixedPoints` shapes |
 | Well-founded relations; ordinals as a set: extensionality, order isomorphisms, simulations | present | Quince `OrderTheory/WellFounded`, `Ordinal` (paths under Univalence), `Simulation`; re-proved from Coq-HoTT `Sets.Ordinals`; HoTT Book section 10.3 |
 | The ordinal of ordinals: initial segments, `<` on `Ordinal`, successor, limit | present | Quince `OrderTheory/InitialSegment`, `OrdinalOfOrdinals` (under Univalence), `OrdinalSuccessor`, `OrdinalLimit` (the limit as the kernel's set quotient); re-proved from Coq-HoTT `Sets.Ordinals` without its `PropResizing`, the relation of an ordinal constrained to its carrier's universe; HoTT Book section 10.3 |
-| The ideal completion of an abstract basis, without propositional resizing: its ideals kept in the basis's universe, as subgroups and filters avoid resizing | absent | UniMath `OrderTheory.DCPOs.Examples.IdealCompletion` (745 lines), which resizes; needs the bases row |
+| The ideal completion of an abstract basis, without propositional resizing: its ideals kept in the basis's universe, as subgroups and filters avoid resizing | present | Quince `OrderTheory/AbstractBasis`, `IdealCompletion` (continuous, the sub-DCPO of `subtype_pdcpo`), `IdealCompletionAlgebraic` (algebraic for a reflexive basis; Hausdorff separation); UniMath `OrderTheory.DCPOs.Examples.IdealCompletion` (745 lines), which resizes |
 
 ## 4. Combinatorics (`theories/Combinatorics/`)
 
