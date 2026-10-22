@@ -287,6 +287,8 @@
 | HoTT.Categories.Profunctor, Profunctor.Core, Profunctor.Identity, Profunctor.Representable, Profunctor.Notations, Profunctor.Utf8; HomFunctor (`hom_functor`, `contravariant_hom_functor`) | `theories/Categories/Profunctor.v` | 164 | reproved [234] |
 | HoTT.Categories.ChainCategory, NatCategory | `theories/Categories/ChainCategory.v` | 155 | reproved [237] |
 | HoTT.Categories.SimplicialSets, SemiSimplicialSets | `theories/Categories/SimplicialSets.v` | 99 | reproved [238] |
+| HoTT.Sets.Powers | `theories/OrderTheory/PowerSets.v` | 67 | reproved [239] |
+| HoTT.Sets.GCH | `theories/OrderTheory/GCH.v` | 133 | reproved [240] |
 
 Notes:
 
@@ -535,3 +537,5 @@ Coq-HoTT's law classes.
 236. (semirings with the ring homomorphisms that keep `0`, rings with the ring homomorphisms, commutative rings the full subcategory of rings; the identification of two structures is upstream's proof after its induction on the equivalence)
 237. (ω is `preorder_precategory` of the poset `nat_poset`, univalent by `isunivalent_poset`; `[n]` its full subcategory, univalent by `isunivalent_full_subcategory`; `nat_category n` the discrete precategory on the kernel's `Fin n`, where Coq-HoTT defines `CardinalityRepresentative` and takes the indiscrete precategory for `n ≤ 1`; the notations not kept)
 238. (Δ is `induced_precategory` of `strict_cat` along `n ↦ [n]`; simplicial sets `presheaf_precategory` of Δ; the semisimplex category `wide_subcategory` of Δ on `IsMonic`; `hprop_precategory`, `chain_map`, `ismonic_chain_map`, the vertices, a face map and the standard simplices added; the notation `Δ` not kept)
+239. (the power type's set-ness the kernel's instance for `HProp` under Univalence; the singleton map `power_singleton` named; `Injection_power` is `injection_power`, with the set as an instance argument)
+240. (`Cantor_inj` is `cantor_injection`, `hprop_GCH` `ishprop_GCH`, `injective_proj1` `injective_pr1_hprop` through `path_sigma_hprop`; the local `sings` a definition; `P \/ ~ P` written `merely (P + ~ P)`; `merely_destruct` replaced by `Trunc_rec`)
