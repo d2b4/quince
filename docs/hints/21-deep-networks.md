@@ -470,8 +470,10 @@ Theorem sigmoidal_approximation (sigma : R -> R) (hs : IsSigmoidal sigma)
   `Analysis/Exp` (`exp_plus`, `exp_increasing`) and
   `Analysis/ExpDerivative.continuity_exp`.
 - `StatsBook/LogregPnlo.logreg_pnlo` works with the logistic function
-  in a statistics setting; a batch should check whether it already
-  proves `logistic_deriv` or a positivity lemma before re-proving them.
+  in a statistics setting, but no layer outside `StatsBook/` imports
+  it, and its CC BY-SA proofs are not adapted into an MIT directory
+  ([standards/licensing.md](../standards/licensing.md)). Prove
+  `logistic_deriv` and the positivity lemmas from `Analysis/Exp`.
 - `Hierarchy/RangeSum.sum_range`, `Reals/Axioms.INR`,
   `Analysis/UniformContinuity.Heine_cor2`.
 

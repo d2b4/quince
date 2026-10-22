@@ -10,9 +10,9 @@ hint holds. The statements below typecheck, with their proofs
 the first batch adds one. The hints below import `Hierarchy/`,
 `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`,
 `Measure/` and `Probability/`; PAC-Bayes also wants `Optimization/`
-(Jensen) and `StatsBook/` (the discrete Kullback-Leibler divergence),
-and importing the share-alike `StatsBook/` into a new MIT layer is the
-owner's call. Several nodes share proposed shapes. PAC learning (a)
+(Jensen). `Learning/` does not import the share-alike `StatsBook/`
+(the owner's decision, 2026-10-22), so PAC-Bayes defines its own
+divergence in `Probability/`. Several nodes share proposed shapes. PAC learning (a)
 introduces the sample (`IndependentSeq`, `IdenticalLaws`), VC
 dimension (a) introduces `finite_bool`, and VC dimension (b)
 introduces the sign space (`sign_space`, `signed_sum`). Later hints
@@ -970,7 +970,7 @@ statement is taken from open texts that follow it:
    one-sided one, and finish with `E_Q Δ ≤ E_Q Δ₊ ≤ √(E_Q Δ₊²)`. The
    theorem's statement is unchanged.
 2. Finite class `0, …, n`, prior `q > 0`, posteriors `p ≥ 0`, as
-   `sum_f_R0` mass functions, so `D(Q‖P)` is `KL_disc p q n`.
+   `sum_f_R0` mass functions, so `D(Q‖P)` is `kl_fin p q n`.
 3. Donsker–Varadhan on `{0, …, n}`: Gibbs' inequality for `p` against
    the tilted `q_i e^{g_i} / Z` rearranges to
    `Σ p_i g_i - KL ≤ ln Σ q_i e^{g_i}`. This needs Gibbs with zeros
@@ -993,14 +993,16 @@ statement is taken from open texts that follow it:
 **Lemmas in build order.**
 
 ```coq
-(* StatsBook layer, beside KL_disc_nonneg *)
-Lemma KL_disc_nonneg0 (p q : nat -> R) (n : nat)
+(* Probability/FiniteKL, proposed: the divergence on {0..n} *)
+Definition kl_fin (p q : nat -> R) (n : nat) : R := sum_f_R0 (fun i => p i * ln (p i / q i)) n.
+Lemma kl_term_lower (p q : R) : 0 ≤ p -> 0 < q -> p - q ≤ p * ln (p / q).
+Lemma kl_fin_nonneg (p q : nat -> R) (n : nat)
   : (forall i, (i <= n)%nat -> 0 ≤ p i) -> (forall i, (i <= n)%nat -> 0 < q i)
-    -> sum_f_R0 p n = 1 -> sum_f_R0 q n = 1 -> 0 ≤ KL_disc p q n.
+    -> sum_f_R0 p n = 1 -> sum_f_R0 q n = 1 -> 0 ≤ kl_fin p q n.
 Lemma donsker_varadhan (p q g : nat -> R) (n : nat)
   (hp : forall i, (i <= n)%nat -> 0 ≤ p i) (hq : forall i, (i <= n)%nat -> 0 < q i)
   (sp : sum_f_R0 p n = 1) (sq : sum_f_R0 q n = 1)
-  : sum_f_R0 (fun i => p i * g i) n - KL_disc p q n
+  : sum_f_R0 (fun i => p i * g i) n - kl_fin p q n
     ≤ ln (sum_f_R0 (fun i => q i * exp (g i)) n).
 
 (* the sample of PAC learning (a), loss in [0, 1];
@@ -1018,7 +1020,7 @@ Theorem pac_bayes_linear (m : nat) (hm : (0 < m)%nat) (lam : R) (hlam : 0 < lam)
       (forall x p, ~ B x -> IsPmf p
        -> sum_f_R0 (fun i => p i * risk i) n
           ≤ sum_f_R0 (fun i => p i * emp_risk i m x) n
-            + (KL_disc p q n + ln (/ delta)) / (lam * INR m) + lam / (2 * 4)))}.
+            + (kl_fin p q n + ln (/ delta)) / (lam * INR m) + lam / (2 * 4)))}.
 Lemma exp_square_tail (Y : X -> R) `{!IsMeasurableMap Y} (hY : forall x, 0 ≤ Y x)
   (m : nat) (hm : (1 < m)%nat)
   (ht : forall e, 0 ≤ e -> P (ge_event Y e) ≤ exp (- (2 * (INR m * (e * e)))))
@@ -1031,15 +1033,20 @@ Theorem pac_bayes_mcallester (m : nat) (hm : (1 < m)%nat) (delta : R) (hd : 0 < 
       (forall x p, ~ B x -> IsPmf p
        -> sum_f_R0 (fun i => p i * risk i) n
           ≤ sum_f_R0 (fun i => p i * emp_risk i m x) n
-            + sqrt ((KL_disc p q n + ln (INR m / delta)) / (2 * (INR m - 1)))))}.
+            + sqrt ((kl_fin p q n + ln (INR m / delta)) / (2 * (INR m - 1)))))}.
 ```
 
 **Already in Quince.**
 
-- `StatsBook/StatsLibEntropy.KL_disc`, `KL_term_lower`,
-  `KL_disc_nonneg` (and `KlNonneg.kl_nonneg`): `KL_disc_nonneg0` is
-  `KL_disc_nonneg`'s proof with `KL_term_lower` extended to `p = 0`
-  (where `0 · ln(0/q) = 0`).
+- `Analysis/Ln.ln_le_sub1` (`ln x ≤ x − 1`) gives `kl_term_lower`
+  at `x = q/p` when `p > 0`; at `p = 0` both sides are `−q` and `0`.
+  Summing it gives `kl_fin_nonneg`.
+- `StatsBook/StatsLibEntropy.KL_disc` is the same sum, but
+  `Learning/` may not import it (see the top of this file). Prove
+  `kl_fin`'s lemmas from `ln_le_sub1` directly, not by adapting the
+  `StatsBook/` proofs: those are CC BY-SA, and an adaptation would have
+  to stay in a share-alike directory
+  ([standards/licensing.md](../standards/licensing.md)).
 - `Hoeffding.subgaussian_centred_sum` gives `gap_mgf`, and `hoeffding`
   gives `gap_pos_tail`, through PAC learning (b)'s `centred_sum_loss`.
 - `MarkovIntegral.markov`, `SubGaussian.chernoff`.
@@ -1060,14 +1067,14 @@ Theorem pac_bayes_mcallester (m : nat) (hm : (1 < m)%nat) (delta : R) (hd : 0 < 
   through a density (`dQ/dP`), which Quince does not have for general
   measures (`Probability/DensityKL` is for densities on the line).
   Split, or say "finite class" in the row.
-- `KL_disc` lives in the share-alike `StatsBook/`. Importing it into
-  `Learning/` needs the layer row to allow it (see the top of this file);
-  otherwise restate the divergence over a `FinProbSpace` in
-  `Probability/`.
+- The divergence is `kl_fin` in `Probability/`, not `StatsBook/`'s
+  `KL_disc` (see the top of this file). `Probability/` already holds
+  `DensityKL`, the divergence of densities on the line; `FiniteKL` sits
+  beside it.
 - `exp` and `ln` were axioms until S5-8.
 
 **Split.** (a) the change of measure and the linear bound
-(`KL_disc_nonneg0`, `donsker_varadhan`, `gap_mgf`, `pac_bayes_linear`);
+(`kl_fin`, `kl_fin_nonneg`, `donsker_varadhan`, `gap_mgf`, `pac_bayes_linear`);
 (b) the layer-cake lemma and `exp_square_tail`; (c) McAllester's form
 with `Δ₊`. Three batches.
 

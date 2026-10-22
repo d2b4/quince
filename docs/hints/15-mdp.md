@@ -63,8 +63,9 @@ not depend on `y` this is Azar et al.'s `σ`. The node splits in two.
    `g ↦ r(s, σ s, y) + γ g` over `return_pmf n y`.
 8. The law of total variance for `pmf_bind`:
    `Var_{bind p k} f = E_p[Var_{k a} f] + Var_p(a ↦ E_{k a} f)`. Prove
-   it from `pmf_variance_eq`, `pmf_expect_bind` and linearity, the same
-   computation as `StatsBook/VarTot` does on numbers.
+   it from `pmf_variance_eq`, `pmf_expect_bind` and linearity.
+   `StatsBook/VarTot` states the law on numbers, but `MDP/` does not
+   import `StatsBook/`, and its CC BY-SA proof is not adapted here.
 9. Step 8 and `pmf_variance_map` with `pmf_variance_shift` and
    `pmf_variance_scal` give the finite-horizon recursion
    `Var_{n+1}(s) = σ_{m_n}(s) + γ² P Var_n(s)`, where `m_n` is the

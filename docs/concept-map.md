@@ -594,7 +594,7 @@ gate.
 | Rademacher complexity (b): Massart's finite-class lemma; bounded-norm linear predictors | absent | Original, following the same, Lemmas 26.8 and 26.10; Sonoda et al., arXiv 2503.19605, for statement shapes; needs (a)'s definition only; [hint](hints/20-learning.md) |
 | Online learning and bandits (a): prediction with expert advice; the regret of Hedge | absent | Original, following Lattimore and Szepesvári, *Bandit Algorithms* (2020), section 11.5, note 3; needs section 6's concentration (a); [hint](hints/20-learning.md) |
 | Online learning and bandits (b): stochastic bandits; the regret of explore-then-commit and of UCB | absent | Original, following Lattimore and Szepesvári, Theorems 6.1 and 7.1; LeanBandits for statement shapes; needs section 6's concentration (a); [hint](hints/20-learning.md) |
-| PAC-Bayes bounds: McAllester's bound over a prior and posterior on hypotheses | absent | Original, following McAllester (1999) and Shalev-Shwartz and Ben-David, Theorem 31.1; needs section 6's Kullback-Leibler rows and concentration (a); [hint](hints/20-learning.md) |
+| PAC-Bayes bounds: McAllester's bound over a prior and posterior on hypotheses | absent | Original, following McAllester (1999) and Shalev-Shwartz and Ben-David, Theorem 31.1; needs concentration (a), and a finite Kullback-Leibler divergence of its own in `Probability/`, since `Learning/` does not import `StatsBook/`; [hint](hints/20-learning.md) |
 
 ## 21. Theory of deep networks (`theories/DeepLearning/`)
 
