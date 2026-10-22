@@ -23,9 +23,9 @@ Every module is in exactly one of three places:
 - **New node**: an absent row of the map, listed below in the order the
   [selection rule](../process/selecting-sources.md) takes them.
 
-Counts: 328 covered, 17 in existing nodes, 15 in 6 new nodes (since
+Counts: 332 covered, 17 in existing nodes, 11 in 5 new nodes (since
 2026-10-22, when nodes 1 to 11, (c) to (c3) of node 12, and nodes 13
-to 25 landed; `WildCat/SetoidRewrite`, blocked, is counted in node 12).
+to 26 landed; `WildCat/SetoidRewrite`, blocked, is counted in node 12).
 Modules are named by their path under Coq-HoTT's `theories/`.
 
 ## How WildCat relates to section 7
@@ -354,6 +354,9 @@ products) are not restated for wild categories with set homs.
   `Categories/Profunctor/Core`, `Categories/Profunctor/Identity`,
   `Categories/Profunctor/Notations`,
   `Categories/Profunctor/Representable`, `Categories/Profunctor/Utf8`.
+- `Categories/ChainCategory`, `SimplicialSets` (node 26, 2026-10-22):
+  `Categories/ChainCategory`, `Categories/NatCategory`,
+  `Categories/SimplicialSets`, `Categories/SemiSimplicialSets`.
 
 ## Existing node
 
@@ -499,9 +502,8 @@ named, with the same text.
     now under "Covered" (without the notation `Pi`).
 25. Landed 2026-10-22: section 7's profunctors, now under "Covered"
     (without the notations `-|->`, `⇸` and `1`).
-26. Section 7, simplicial and semisimplicial sets:
-    `Categories/ChainCategory`, `Categories/NatCategory`,
-    `Categories/SimplicialSets`, `Categories/SemiSimplicialSets`.
+26. Landed 2026-10-22: section 7's simplicial and semisimplicial
+    sets, now under "Covered".
 27. Section 3, Hartogs numbers and GCH implies AC: `Sets/AC`, `Sets/GCH`,
     `Sets/GCHtoAC`, `Sets/Hartogs`, `Sets/Powers`.
 28. Section 2, locators for real numbers: `Analysis/Locator`.

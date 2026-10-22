@@ -285,6 +285,8 @@
 | HoTT.Categories.Grothendieck.PseudofunctorToCat (`Pair`, its morphisms, `compose`, `identity`) | `theories/Categories/Grothendieck.v` | 46 | reproved [232] |
 | HoTT.Categories.Grothendieck.PseudofunctorToCat (the helpers, `category`, `pr1`), Grothendieck.ToCat, DependentProduct | `theories/Categories/GrothendieckLaws.v` | 323 | reproved [233] |
 | HoTT.Categories.Profunctor, Profunctor.Core, Profunctor.Identity, Profunctor.Representable, Profunctor.Notations, Profunctor.Utf8; HomFunctor (`hom_functor`, `contravariant_hom_functor`) | `theories/Categories/Profunctor.v` | 164 | reproved [234] |
+| HoTT.Categories.ChainCategory, NatCategory | `theories/Categories/ChainCategory.v` | 155 | reproved [237] |
+| HoTT.Categories.SimplicialSets, SemiSimplicialSets | `theories/Categories/SimplicialSets.v` | 99 | reproved [238] |
 
 Notes:
 
@@ -531,3 +533,5 @@ Coq-HoTT's law classes.
 234. (a profunctor `C ⇸ D` a functor `Dᵒᵖ × C → Set` as in Coq-HoTT; the hom profunctor written out with composition diagrammatic, `(f, g)` acting by `h ↦ f ; h ; g`, where Coq-HoTT's `hom_functor` is `g ∘ h ∘ f`; representable and corepresentable profunctors through `profunctor_restrict`, the restriction along a functor on each side, with its identity and composition laws as paths; the agreement of the hom profunctor with `Yoneda.yoneda_obj`, the paths `representable_identity` and `corepresentable_identity`, and `representable_nattrans` and `corepresentable_nattrans` added; the notations not kept)
 235. (the structure identity principle for abelian groups is Categories/Structure's `isunivalent_structures` for a standard notion of structure on `hset_precategory`, where Coq-HoTT proves `equiv_path_abgroup` by hand; `path_abgroup_structure`, Quince's own, is the standardness; `structure_iso` and `structure_iso_equiv`, between isomorphisms of structures on sets and equivalences that are homomorphisms, are Quince's own)
 236. (semirings with the ring homomorphisms that keep `0`, rings with the ring homomorphisms, commutative rings the full subcategory of rings; the identification of two structures is upstream's proof after its induction on the equivalence)
+237. (ω is `preorder_precategory` of the poset `nat_poset`, univalent by `isunivalent_poset`; `[n]` its full subcategory, univalent by `isunivalent_full_subcategory`; `nat_category n` the discrete precategory on the kernel's `Fin n`, where Coq-HoTT defines `CardinalityRepresentative` and takes the indiscrete precategory for `n ≤ 1`; the notations not kept)
+238. (Δ is `induced_precategory` of `strict_cat` along `n ↦ [n]`; simplicial sets `presheaf_precategory` of Δ; the semisimplex category `wide_subcategory` of Δ on `IsMonic`; `hprop_precategory`, `chain_map`, `ismonic_chain_map`, the vertices, a face map and the standard simplices added; the notation `Δ` not kept)

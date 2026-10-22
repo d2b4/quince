@@ -36,9 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when S9-5 was fixed (the precategories of
-abelian groups and rings, univalent by the structure identity
-principle). Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-22, when section 7's simplicial and
+semisimplicial sets landed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -277,7 +276,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Pseudofunctors (b): pseudonatural transformations and the identity one; lax and oplax comma precategories of two pseudofunctors, lax slices, coslices and arrows | present | Quince `Categories/PseudonaturalTransformation`, `LaxComma`, `LaxCommaLaws`; Coq-HoTT `Categories.PseudonaturalTransformation.*`, `LaxComma.*` |
 | Pseudofunctors (c): the Grothendieck construction of a pseudofunctor or a functor into `Cat`, its projection and strictness; the dependent product of a functor into `Cat`, the precategory of sections of the projection | present | Quince `Categories/Grothendieck`, `GrothendieckLaws`; Coq-HoTT `Categories.Grothendieck.ToCat`, `PseudofunctorToCat`, `DependentProduct` |
 | Profunctors: functors `Dᵒᵖ × C → Set`, the hom profunctor (the identity one), restriction along functors, representable and corepresentable profunctors and the morphisms a natural transformation induces between them | present | Quince `Categories/Profunctor`; Coq-HoTT `Categories.Profunctor.*`, `HomFunctor` |
-| Simplicial and semisimplicial sets: the chain precategories `[n]`, the simplex categories, presheaves on them | absent | Coq-HoTT `Categories.ChainCategory`, `NatCategory`, `SimplicialSets`, `SemiSimplicialSets`; Coq-HoTT inventory node 26; needs the presheaf row |
+| Simplicial and semisimplicial sets: the chain precategories `[n]`, the simplex categories, presheaves on them | present | Quince `Categories/ChainCategory`, `SimplicialSets`; Coq-HoTT `Categories.ChainCategory`, `NatCategory`, `SimplicialSets`, `SemiSimplicialSets` |
 
 ## 8. Experiments (`theories/Experiments/`)
 
