@@ -11,9 +11,8 @@
     [ExcludedMiddle].
 
     Contents:
-    1. Limits up to agreement near the point
-    2. The reciprocal of a limit
-    3. Derivatives of reciprocals and quotients
+    1. The reciprocal of a limit
+    2. Derivatives of reciprocals and quotients
 
     Layer: Analysis.
     Dependencies: Reals Axioms, Ring, Order, Inequalities, Abs,
@@ -30,20 +29,7 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives.
 Local Open Scope hierarchy_scope.
 
-(** * 1. Limits up to agreement near the point *)
-
-Lemma limit_near_ext (f g : R -> R) (x0 l : R) (h : near x0 (fun x => f x = g x))
-  : limit_pt f x0 l -> limit_pt g x0 l.
-Proof.
-  intros Hf eps he. refine (near_mono _ _ _ (fun x H => _) (near_and _ _ _ h (Hf eps he))).
-  destruct H as [e H]. exact (transport (fun w => Rdist w l < eps) e H).
-Qed.
-
-(** * 2. The reciprocal of a limit *)
-
-(** A path disequality as the [Req] side condition [field] asks for. *)
-Lemma neq_not_Req (x y : R) : x <> y -> Logic.not (Req x y).
-Proof. intros h q. exact (Empty_False (h (Req_paths _ _ q))). Qed.
+(** * 1. The reciprocal of a limit *)
 
 Lemma Rdist_inv_mult (u v : R) (hu : u <> 0) (hv : v <> 0)
   : Rdist (/ u) (/ v) * (Rabs u * Rabs v) = Rdist u v.
@@ -81,7 +67,7 @@ Proof.
   rewrite e, (Rmult_comm (Rabs l / 2 * Rabs l)). linarith.
 Qed.
 
-(** * 3. Derivatives of reciprocals and quotients *)
+(** * 2. Derivatives of reciprocals and quotients *)
 
 Lemma near_punctured (x0 : R) : near x0 (fun x => x <> x0).
 Proof. apply tr. exists 1. exact (Rlt_0_1, fun x n _ => n). Qed.

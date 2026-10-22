@@ -15,7 +15,7 @@
     1. The Prop-valued equality and its bridges
     2. Setoid and morphism instances
     3. The ring and field theories; the tactics
-    4. Examples
+    4. Example
 
     Layer: Numbers.
     Dependencies: Int (for the example), Hierarchy Operations,
@@ -122,23 +122,6 @@ Defined. (* data: its value is computed with *)
 Ltac dec_ring := apply deq_paths; ring.
 Ltac dec_field := apply deq_paths; field.
 
-(** * 4. Examples *)
+(** * 4. Example *)
 
 Example deq_int_two : deq (A := Int) (1 + 1) 2 := Logic.I.
-
-Section Example.
-
-  Local Unset Universe Polymorphism.
-
-  Context {A : Type} `{IsDecField A} `{DecidablePaths A}.
-
-  Add Field example_field : (decfield_theory A).
-
-  Example dec_ring_square (x y : A)
-    : (x + y) * (x + y) = x * x + 2 * (x * y) + y * y.
-  Proof. dec_ring. Qed.
-
-  Example dec_field_half (x : A) (two_ne : (2 : A) <> 0) : x / 2 + x / 2 = x.
-  Proof. dec_field. intro e. exact (match two_ne (deq_paths e) with end). Qed.
-
-End Example.

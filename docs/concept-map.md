@@ -36,9 +36,9 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21, when defect S0-2 was fixed: the standards
-script checks packed carriers and the header's `Layer:` and
-`Dependencies:` lines. Revise
+Last revised 2026-10-21, when defect S2-9 was fixed: `neq_not_Req` in
+`Reals/Order`, and the local-agreement lemma `derivable_pt_lim_near`
+in `Analysis/Derivatives`. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -488,7 +488,7 @@ commutative ring unless a row says otherwise.
 | The top exterior power (c2): the `n`-th exterior power of `Fⁿ` is free of rank one, and the determinant is the induced map | present | Quince `Tensor/ExteriorWords`, `ExteriorLift`, `ExteriorPower`, `ExteriorTop` (original; Mathlib `ExteriorAlgebra.liftAlternating`, `exteriorPower` for the shapes); `Λⁿ(M)` the span of the `n`-fold products, with no grading; an alternating map lifted through words of the free algebra |
 | Tensor calculus on `R`ⁿ (a): the Jacobian and the Hessian as arrays; the chain rule, the Jacobian-vector and vector-Jacobian products as contractions; the Hessian symmetric under its transposition; second-order Taylor in array form | present | Quince `Tensor/JacobianArray`, `HessianArray` (original; Spivak, *Calculus on Manifolds*, chapter 2, for the statements); back-propagation through one map as a vector-Jacobian product; symmetry under `ExcludedMiddle` |
 | Tensor calculus on `R`ⁿ (b): iterated partials of order `k` along words of coordinates, unchanged by exchanging two adjacent letters for continuous partials; their array of shape `[n, ..., n]`, fixed by adjacent transpositions | present | Quince `Tensor/IteratedPartials` (original; Spivak, *Calculus on Manifolds*, chapter 2, for the statements); over all of `R`ⁿ, not an open subset; under `ExcludedMiddle` |
-| Tensor calculus on `R`ⁿ (b′): (b) restated on an open set, as Spivak states it, through maps equal near a point having equal derivatives there | absent | Original; needs (b) and that local-agreement lemma in `Analysis/Derivatives` |
+| Tensor calculus on `R`ⁿ (b′): (b) restated on an open set, as Spivak states it, through maps equal near a point having equal derivatives there | absent | Original; needs (b); the local-agreement lemma is `Analysis/Derivatives`' `derivable_pt_lim_near` |
 | Tensor calculus on `R`ⁿ (c): higher derivatives as symmetric multilinear maps: the `k`-linear form of an array of shape `[n, ..., n]`, fixed by its values at basis vectors; the derivative form of order `k`, unchanged by exchanging adjacent vectors; of order one the directional derivative | present | Quince `Tensor/ArrayForm`, `HigherDerivative` (original; Spivak, *Calculus on Manifolds*, chapter 2, for the statements); symmetry under `ExcludedMiddle` |
 | Tensor calculus on `R`ⁿ (d): the derivative form of order `k` as the iterated directional derivative along `v₁, ..., vₖ`, for continuous partials | present | Quince `Tensor/IteratedDirectional`, `ArrayForm` (original; Spivak, *Calculus on Manifolds*, chapter 2, for the statements); along a line, the derivative of the form of order `k` on `v, ..., v` the form of order `k + 1`; under `ExcludedMiddle` |
 | Reverse-mode automatic differentiation (a): scalar expressions over `R`ⁿ from coordinates, constants, sums, products and differentiable primitives; the backward pass propagating adjoints, linear in its seed, computing the gradient; the forward tangent, its transpose | present | Quince `Analysis/GradientProduct`, `Tensor/Backprop` (original; Certigrad, Selsam, Liang and Dill, ICML 2017, section 4.2, for the statement's shape) |
@@ -670,13 +670,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 Open from the owner's decisions of 2026-10-21 (the backlog review, moved
 here from the backlog so the selection order takes them):
 
-- **S2-9.** Small fixes. Section 2's `Reals/Order` lacks
-  `neq_not_Req`, so `Analysis/Reciprocal` and `ParamDerivative`
-  (`Rh_neq`) keep local copies. `DecFieldTactic` keeps an unused
-  example section. `Analysis/Derivatives` lacks the local-agreement
-  lemma: maps equal near a point have equal derivatives there. Fix, one
-  batch: the lemma in `Reals/Order` with the copies replaced, the
-  example section deleted, and the agreement lemma added.
 - **S7-7.** `Categories/Monoidal` defines the tensor's fields beside
   `Categories/SkewMonoidal`'s. A monoidal structure is a skew-monoidal
   one whose unitors and associator are invertible, so the two should

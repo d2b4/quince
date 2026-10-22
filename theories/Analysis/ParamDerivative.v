@@ -46,9 +46,6 @@ Section Leibniz.
     - refine (Rle_rewrite_r (y := t0 + e - t0) _ (Rplus_le_compat_r _ _ (- t0) h2)). ring_paths.
   Qed.
 
-  Lemma Rh_neq (h : R) : h <> 0 -> Logic.not (Req h 0).
-  Proof. intros hh q. exact (Empty_False (hh (Req_paths _ _ q))). Qed.
-
   (** If [p] has derivative [p' s] within [e] of [k] on [[t0 - e', t0 + e']],
       its difference quotient at [t0] is within [e] of [k]. *)
   Lemma slice_quotient (p p' : R -> R) (k t0 e e' h : R)
@@ -68,7 +65,7 @@ Section Leibniz.
                   l3 l4 (Rlt_le_incl _ _ l1) (Rlt_le_incl _ _ l2)) as b.
     refine (Rle_rewrite_l (ap Rabs _) (quotient_dist_le p (fun s => k * s) t0 h e hh
               (Rle_rewrite_r (ap (fun w => e * Rabs w) _) (Rle_rewrite_l (ap Rabs _) b)))).
-    - unfold quotient. field_paths. exact (Rh_neq h hh).
+    - unfold quotient. field_paths. exact (neq_not_Req _ _ hh).
     - ring_paths.
     - ring_paths.
   Qed.
@@ -120,7 +117,7 @@ Section Leibniz.
                                  (Rlt_rewrite_l (Rdist_eq t0)^ prho)
                                  (Rlt_rewrite_l (Rdist_eq x)^ prho)))
               pm2 hh hdist)).
-    field_paths. exact (Rh_neq h hh).
+    field_paths. exact (neq_not_Req _ _ hh).
   Qed.
 
 End Leibniz.

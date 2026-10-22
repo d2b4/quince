@@ -1,7 +1,8 @@
 (** Derivatives of real functions at a point: [derivable_pt_lim f x l]
     holds when the difference quotient (f (x + h) - f x) / h tends to
     [l] as [h] tends to 0. The derivative is unique and respects
-    pointwise equality; constants, the identity, sums, opposites,
+    pointwise equality, and maps equal near the point have the same
+    derivatives there; constants, the identity, sums, opposites,
     differences and scalar multiples have their derivatives; a
     function with a derivative at [x] is continuous there; products
     obey Leibniz's rule. An error bound quadratic in the increment
@@ -16,8 +17,8 @@
     copied, the proofs are written against Analysis/FunctionLimits.
 
     Contents:
-    1. Limits that agree off the point
-    2. [derivable_pt_lim]; extensionality and uniqueness
+    1. Limits that agree off the point, or near it
+    2. [derivable_pt_lim]; extensionality, local agreement and uniqueness
     3. Constants, identity, sums, opposites, differences, scalars
     4. Continuity and products
     5. Derivatives from a quadratic error bound
@@ -36,7 +37,7 @@ From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle 
 From Quince.Analysis Require Import LimitAlgebra FunctionLimits Continuity.
 Local Open Scope hierarchy_scope.
 
-(** * 1. Limits that agree off the point *)
+(** * 1. Limits that agree off the point, or near it *)
 
 Lemma limit_ext_off (f g : R -> R) (x0 l : R) (h : forall x, x <> x0 -> f x = g x)
   : limit_pt f x0 l -> limit_pt g x0 l.
@@ -46,6 +47,14 @@ Proof.
   exact (Rlt_rewrite_l (ap (fun w => Rdist w l) (h x n)) (H x n Hx)).
 Qed.
 
+(** Limits up to agreement on a punctured neighbourhood. *)
+Lemma limit_near_ext (f g : R -> R) (x0 l : R) (h : near x0 (fun x => f x = g x))
+  : limit_pt f x0 l -> limit_pt g x0 l.
+Proof.
+  intros Hf eps he. refine (near_mono _ _ _ (fun x H => _) (near_and _ _ _ h (Hf eps he))).
+  destruct H as [e H]. exact (transport (fun w => Rdist w l < eps) e H).
+Qed.
+
 Lemma limit_value (f : R -> R) (x0 l m : R) : l = m -> limit_pt f x0 l -> limit_pt f x0 m.
 Proof. intro p. exact (transport (limit_pt f x0) p). Qed.
 
@@ -53,7 +62,7 @@ Proof. intro p. exact (transport (limit_pt f x0) p). Qed.
 Lemma Rdiv_self (h : R) : h <> 0 -> h / h = 1.
 Proof. exact (Rinv_l h). Qed.
 
-(** * 2. [derivable_pt_lim]; extensionality and uniqueness *)
+(** * 2. [derivable_pt_lim]; extensionality, local agreement and uniqueness *)
 
 Definition derivable_pt_lim (f : R -> R) (x l : R) : Type
   := limit_pt (fun h => (f (x + h) - f x) / h) 0 l.
@@ -67,6 +76,24 @@ Qed.
 Lemma uniqueness_limite (f : R -> R) (x l m : R)
   : derivable_pt_lim f x l -> derivable_pt_lim f x m -> l = m.
 Proof. exact (single_limit _ 0 l m). Qed.
+
+(** Moving a punctured neighbourhood of [x] to one of [0]. *)
+Lemma near_shift (x : R) (P : R -> Type) : near x P -> near 0 (fun k => P (x + k)).
+Proof.
+  intro HP. refine (Trunc_rec _ HP). intros [d [Hd H]].
+  apply tr. exists d. refine (Hd, fun k n Hk => H (x + k) _ _).
+  - intro e. apply n. refine (_ @ ap (fun w => w - x) e @ _); ring_paths.
+  - refine (Rlt_rewrite_l _ Hk). unfold Rdist. apply ap. ring_paths.
+Qed.
+
+(** Maps equal near [x], and at [x], have the same derivatives there. *)
+Lemma derivable_pt_lim_near (f g : R -> R) (x l : R) (hx : f x = g x)
+    (h : near x (fun y => f y = g y))
+  : derivable_pt_lim f x l -> derivable_pt_lim g x l.
+Proof.
+  apply limit_near_ext. refine (near_mono _ _ _ (fun k e => _) (near_shift x _ h)).
+  cbn in e. rewrite e, hx. reflexivity.
+Qed.
 
 (** * 3. Constants, identity, sums, opposites, differences, scalars *)
 

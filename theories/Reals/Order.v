@@ -5,7 +5,8 @@
     No additional axioms needed.
 
     This file provides:
-    - Non-zero from strict inequality (field side conditions)
+    - Non-zero from strict inequality, and path disequalities as
+      [Req] disequalities (field side conditions)
     - Decidable paths, by trichotomy (since 2026-10-20)
     - Convenience tactics (lra_ring, solve_nonzero, field_lra)
 
@@ -33,6 +34,10 @@ Proof.
 Qed.
 
 Definition Rlt_neq_neg (x : R) : x < 0 -> x <> 0 := OrderedField.ne_of_lt (H6 := R_strict_ordered_ring) x 0.
+
+(** A path disequality as the [Req] side condition [field] asks for. *)
+Lemma neq_not_Req (x y : R) : x <> y -> Logic.not (Req x y).
+Proof. intros h q. exact (Empty_False (h (Req_paths _ _ q))). Qed.
 
 (** Paths in [R] are decidable, by trichotomy: the decision of every
     ordered field. Not an instance, so that no proof over [R] picks up a
