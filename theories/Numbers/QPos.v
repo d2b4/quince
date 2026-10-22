@@ -1,7 +1,7 @@
 (** The positive rationals [Qpos], the index set of closeness in a
     premetric space: a positive rational is determined by its value,
     so [Qpos] is a set; sums, products, halves and thirds of positive
-    rationals are positive, as are the difference of [q < r] and the
+    rationals are positive, as are quotients, the difference of [q < r] and the
     minimum of two; and any two positive rationals have a common
     positive part.
 
@@ -9,7 +9,7 @@
     [Qpos_plus], [pos_eq], [Qpos_isset], [Qpos_one], [Qpos_mult],
     [qpos_plus_comm], [Qpos_plus_assoc], [pos_split2], [pos_split3],
     [Qpos_meet], [Qpos_le_lt_min], [Qpos_lt_min], [Qpos_diff],
-    [Qpos_diff_pr]) onto the Quince tower, over Numbers/Rationals rather
+    [Qpos_diff_pr], and [pos_unconjugate] as [qpos_mult_div]) onto the Quince tower, over Numbers/Rationals rather
     than any model of the rationals' interface. Differences: [Qpos] is
     the subtype [{e : Q & 0 < e}] (moved here from
     Numbers/ConstructiveReals, which had it first), not a record; the
@@ -20,7 +20,7 @@
     Contents:
     1. The positive rationals, and paths between them
     2. Sums, products and their laws
-    3. Halves and thirds
+    3. Halves, thirds and quotients [qpos_div]
     4. Differences, minima and common parts
 
     Layer: Numbers.
@@ -76,7 +76,7 @@ Lemma qpos_plus_assoc (c d e : Qpos)
   : qpos_plus c (qpos_plus d e) = qpos_plus (qpos_plus c d) e.
 Proof. apply path_qpos. cbn. q_ring. Qed.
 
-(** * 3. Halves and thirds *)
+(** * 3. Halves, thirds and quotients *)
 
 Definition Q_three : Q := 1 + 1 + 1.
 
@@ -104,6 +104,20 @@ Proof.
   apply path_qpos. cbn. transitivity (e.1 * (Q_three / Q_three)).
   { rewrite (Q_mult_inv Q_three (Q_pos_ne_zero _ Q_three_pos)). q_ring. }
   set (t := / Q_three). unfold Q_three. q_ring.
+Qed.
+
+(** The quotient [e / L], upstream's [e / L] in [Q+], with [L * (e / L) = e]. *)
+Definition qpos_div (e L : Qpos) : Qpos
+  := (e.1 / L.1; strict_ordered_ring_mult_pos _ _ e.2 (Q_inv_pos L.1 L.2)).
+
+Example qpos_div_Q
+  : Q_eqb (qpos_div (frac 1 2 tt; idpath) (frac 2 3 tt; idpath)).1 (frac 3 4 tt) = true
+  := idpath.
+
+Lemma qpos_mult_div (L e : Qpos) : qpos_mult L (qpos_div e L) = e.
+Proof.
+  apply path_qpos. cbn. q_field.
+  intro h. exact (match Q_pos_ne_zero _ L.2 (Qeq_paths _ _ h) with end).
 Qed.
 
 (** * 4. Differences, minima and common parts *)

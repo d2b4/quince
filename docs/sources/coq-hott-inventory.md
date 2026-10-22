@@ -228,7 +228,9 @@ named, with the same text.
    lemmas of `Classes/theory/rationals` on `Q+` and the absolute value
    that it uses. Split in three in the map on 2026-10-22; (a), `Q+`,
    the classes, limits and `Q`'s instance, landed that day as
-   `Numbers/QPos`, `Premetric`, `PremetricQ`; (b) and (c) remain.
+   `Numbers/QPos`, `Premetric`, `PremetricQ`; (b), products, function
+   spaces and the kinds of map, landed the same day as
+   `Numbers/PremetricProd` and `PremetricMaps`; (c) remains.
 4. Section 9, groups (b): `Algebra/Groups/Commutator`,
    `Algebra/Groups/Perfect`, `Algebra/AbGroups/Centralizer`,
    `Algebra/AbGroups/Abelianization`.

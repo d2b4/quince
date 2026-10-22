@@ -85,7 +85,11 @@ variable cannot be named `o`. An `Example` comparing terms whose
 constructors take function arguments compares those functions by
 conversion, which fails under a binder; read such terms back into a
 first-order type and compare that, as `TypeTheory/Binding`'s
-`lam_tree` does (noted 2026-10-21).
+`lam_tree` does (noted 2026-10-21). A rational literal `frac 1 2 tt`
+needs `Numbers/Int` imported, even in a file that imports
+`Rationals`: without it the `2` does not read as an `Int` literal,
+`int_pos 2` does not reduce to `Unit`, and `tt` is rejected (noted
+2026-10-22).
 
 **Test before proving.** For a new definition, add an `Example` or
 `Compute` that pins a concrete value before stating the general lemma.

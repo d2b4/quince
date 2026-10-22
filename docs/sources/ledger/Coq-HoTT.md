@@ -111,9 +111,11 @@
 | HoTT.Classes.implementations.binary_naturals (the orders of naturals, other_laws, trichotomy) | `theories/Numbers/BinNatOrder.v` | 749 | reproved [81] |
 | HoTT.Classes.implementations.binary_naturals (minus) | `theories/Numbers/BinNatSub.v` | 749 | reproved [81] |
 | HoTT.Classes.implementations.binary_naturals (the map into semirings of naturals) | `theories/Algebra/BinNatInitial.v` | 749 | reproved [82] |
-| HoTT.Classes.theory.rationals (`Q+`: `Qpos` through `Qpos_diff_pr`) | `theories/Numbers/QPos.v` | 617 | reproved [83] |
+| HoTT.Classes.theory.rationals (`Q+`: `Qpos` through `Qpos_diff_pr`; `pos_unconjugate`, since 2026-10-22) | `theories/Numbers/QPos.v` | 617 | reproved [83] |
 | HoTT.Classes.theory.premetric (the classes, approximations, limits, section cauchy) | `theories/Numbers/Premetric.v` | 1054 | reproved [84] |
 | HoTT.Classes.theory.premetric (`Q_close` and the rationals' premetric instance) | `theories/Numbers/PremetricQ.v` | 1054 | reproved [85] |
+| HoTT.Classes.theory.premetric (sections close_prod and close_arrow) | `theories/Numbers/PremetricProd.v` | 1054 | reproved [86] |
+| HoTT.Classes.theory.premetric (`NonExpanding`, `Lipschitz`, `Uniform`, `Continuous`; sections closeness and compositions) | `theories/Numbers/PremetricMaps.v` | 1054 | reproved [87] |
 
 Notes:
 
@@ -202,6 +204,8 @@ Notes:
 83. (`Qpos` the subtype `{e : Q & 0 < e}` over `Numbers/Rationals`, moved from `Numbers/ConstructiveReals`, with no operation instances; halves, thirds and differences as functions, not division in `Q+`; the common part of two is half their minimum)
 84. (the relation `within`, since `close` is `Numbers/ConstructiveReals`' for ordered fields; reflexivity and symmetry fields of `IsPreMetric` stated directly; no `Univalence`; `approx_limit_unique` for `limit_unique`)
 85. (closeness `- e < q - r < e` as upstream; roundedness through `Q_max (q - r) (r - q)` for the absolute value; separation by trichotomy, with no apartness; inequalities by `linarith`)
+86. (the relation `within`; a product's roundedness by a case split on the larger index, upstream taking the join and the meet of the remainders, and its converse through each factor's roundedness, so no mereness hypothesis; `arrow_lim` as `lim_pointwise`; only the function space's separation uses `Funext`; no `Univalence`)
+87. (classes `IsNonExpanding`, `IsLipschitz`, `IsUniform`, `IsPremetricContinuous`, the last apart from `Topology/`'s `IsContinuous`; names conclusion first, so upstream's `nonexpanding_lipschitz` is `lipschitz_nonexpanding`; `continuous_compose` as `premetric_continuous_compose`, apart from `Topology/Space`'s; constants over a premetric space rather than a reflexive closeness; the diagonal unnamed, not `BinaryDup`; Lipschitz moduli through `qpos_div` of `Numbers/QPos`)
 
 On 2026-10-17 the thirty-one files that imported `canonical_names` only
 for its classes and notations (the `StatsBook/` directory, `Reals/Axioms`,
