@@ -1,31 +1,47 @@
-(** The exponential function as an axiomatic stub: a function R -> R
-    with exp 0 = 1, exp (x + y) = exp x * exp y and 1 + x ≤ exp x.
-    Positivity, monotonicity, injectivity, exp (- x) = / exp x, the
-    tangent line below exp and exp (- / x) ≤ x for x > 0 are derived.
+(** The exponential function: the series [exps] of Analysis/ExpSeries,
+    with the three laws exp 0 = 1, exp (x + y) = exp x * exp y and
+    1 + x ≤ exp x that Analysis/ExpModel proves of it. Positivity,
+    monotonicity, injectivity, exp (- x) = / exp x, the tangent line
+    below exp and exp (- / x) ≤ x for x > 0 are derived from the three
+    laws alone.
 
-    Original. The axioms are the three textbook properties from which
-    the rest follows; the lemma names follow Rocq Stdlib's Exp_prop.v
-    and Rpower.v where one exists, nothing is copied. Nothing computes:
-    [exp] is an axiom, so the examples are instances of the laws.
+    Original. The lemma names follow Rocq Stdlib's Exp_prop.v and
+    Rpower.v where one exists, nothing is copied. Until 2026-10-21
+    [exp] and its three laws were axioms (known defect S5-8); they are
+    now [exp_series_model]'s fields, with their statements unchanged.
+    [exp] is made opaque to tactics after its definition, so proofs
+    use the laws and never unfold the series.
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, Archimedean,
-    Hierarchy Operations and Notations, HoTT Basics, Types.
+    Dependencies: ExpModel, ExpSeries, Reals Axioms, Ring, Order,
+    Inequalities, Archimedean, Hierarchy Operations and Notations,
+    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean.
+From Quince.Analysis Require Import ExpSeries ExpModel.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
-(** * The stub: four axioms *)
+(** * The definition and its three laws *)
 
-Axiom exp : R -> R.
-Axiom exp_0 : exp 0 = 1.
-Axiom exp_plus : forall x y : R, exp (x + y) = exp x * exp y.
-Axiom exp_ineq1_le : forall x : R, 1 + x ≤ exp x.
+Definition exp : R -> R := em_exp exp_series_model.
+
+Example exp_is_series : exp = exps := idpath.
+
+Global Opaque exp.
+
+Lemma exp_0 : exp 0 = 1.
+Proof. exact (em_exp_0 exp_series_model). Qed.
+
+Lemma exp_plus (x y : R) : exp (x + y) = exp x * exp y.
+Proof. exact (em_exp_plus exp_series_model x y). Qed.
+
+Lemma exp_ineq1_le (x : R) : 1 + x ≤ exp x.
+Proof. exact (em_exp_ineq1_le exp_series_model x). Qed.
 
 Example exp_double (x : R) : exp (x + x) = exp x * exp x := exp_plus x x.
 

@@ -43,7 +43,7 @@ Overture.isequiv_apD10 :
   Overture.IsEquiv Overture.apD10
 Axioms:
 Foo.stuck_lemma : True
-Exp.exp : forall _ : Axioms.R, Axioms.R
+Completeness.completeness : forall _ : Axioms.R, Axioms.R
 """
 
 
@@ -54,12 +54,12 @@ def cases():
     blocks = c.parse_output(OUTPUT)
     yield ("one block per result", len(blocks), 3)
     yield ("an allowed set passes, an Admitted lemma fails",
-           c.check(["A.t", "A.u", "A.v"], blocks, {"Axioms.R", "Exp.exp"} | set(c.GROUPS[0][1])
+           c.check(["A.t", "A.u", "A.v"], blocks, {"Axioms.R", "Completeness.completeness"} | set(c.GROUPS[0][1])
                    | {"Overture.isequiv_apD10"}),
            ["assumptions: A.v rests on Foo.stuck_lemma, which audit/allowed-axioms.txt does not allow"])
     yield ("a summary counts groups, other names and closed theorems",
            c.summary(blocks),
-           ["  reals: 1", "  exp: 1", "  funext: 1", "  Foo.stuck_lemma: 1", "  none: 1"])
+           ["  reals: 1", "  completeness: 1", "  funext: 1", "  Foo.stuck_lemma: 1", "  none: 1"])
     yield ("the audit file requires each module once",
            c.audit_text([("A.B", ["t", "u"])]).count("From Quince Require A.B."), 1)
 

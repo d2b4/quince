@@ -13,7 +13,7 @@
     [power_increasing]; the module names no author; IBM's FormalML
     project).
     Changes: re-proved over Quince's [Rpower] on the exponential and
-    logarithm stubs in place of Rocq Stdlib's; the case split is
+    logarithm in place of Rocq Stdlib's; the case split is
     [Rle_lt_dec] rather than [Rle_dec]; exponent monotonicity in
     place of upstream's [Rle_power].
 

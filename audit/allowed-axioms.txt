@@ -16,15 +16,6 @@ Axioms.Rlt
 Axioms.R_archimedean_field
 Completeness.completeness
 
-# Analysis/Exp and Analysis/Ln, until they are retired (known defect
-# S5-8 in docs/concept-map.md).
-Exp.exp
-Exp.exp_0
-Exp.exp_plus
-Exp.exp_ineq1_le
-Ln.ln
-Ln.exp_ln
-
 # The kernel (Coq-HoTT, docs/standards/kernel.md). Funext, Univalence,
 # ExcludedMiddle and PropResizing are the kernel's classes, declared as
 # axiom types; a theorem lists them when it takes an instance as a

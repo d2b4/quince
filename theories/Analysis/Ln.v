@@ -1,31 +1,45 @@
-(** The natural logarithm as an axiomatic stub: a function R -> R that
-    inverts the exponential on the positive reals. That it is a left
-    inverse everywhere, ln 1 = 0, the product, quotient and reciprocal
-    laws, monotonicity, injectivity, ln x ≤ x - 1 and ln of a power are
-    derived.
+(** The natural logarithm: [lns] of Analysis/LnModel, the inverse of
+    the series exponential on the positive reals, with the law
+    exp (ln x) = x for x > 0 that LnModel proves of it. That it is a
+    left inverse everywhere, ln 1 = 0, the product, quotient and
+    reciprocal laws, monotonicity, injectivity, ln x ≤ x - 1 and ln of
+    a power are derived from that law and Analysis/Exp.
 
     Original. The lemma names follow Rocq Stdlib's Rpower.v where one
-    exists; nothing is copied, and [ln] on the non-positive reals is
-    left unspecified. Nothing computes: [ln] is an axiom, so the
-    examples are instances of the laws.
+    exists; nothing is copied. Until 2026-10-21 [ln] and [exp_ln] were
+    axioms (known defect S5-8); they are now [ln_series_model]'s
+    fields, with their statements unchanged. [ln] is [0] on the
+    non-positive reals, and is made opaque to tactics after its
+    definition, so proofs use the law and never unfold it.
 
     Layer: Analysis.
-    Dependencies: Exp, Reals Axioms, Ring, Order, Inequalities, Pow,
-    Hierarchy Operations and Notations, HoTT Basics, Types.
+    Dependencies: Exp, LnModel, ExpSeries, Reals Axioms, Ring, Order,
+    Inequalities, Pow, Hierarchy Operations and Notations, HoTT Basics,
+    Types.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Pow.
-From Quince.Analysis Require Import Exp.
+From Quince.Analysis Require Import ExpSeries LnModel Exp.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
-(** * The stub: two axioms *)
+(** * The definition and its law *)
 
-Axiom ln : R -> R.
-Axiom exp_ln : forall x : R, 0 < x -> exp (ln x) = x.
+Definition ln : R -> R := lm_ln _ ln_series_model.
+
+Example ln_is_series : ln = lns := idpath.
+
+Global Opaque ln.
+
+Lemma exp_ln (x : R) : 0 < x -> exp (ln x) = x.
+Proof.
+  intro hx.
+  exact (transport (fun f => f (ln x) = x) exp_is_series^
+           (transport (fun g => exps (g x) = x) ln_is_series^ (exps_lns x hx))).
+Qed.
 
 Example exp_ln_1 : exp (ln 1) = 1 := exp_ln 1 Rlt_0_1.
 

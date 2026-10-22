@@ -25,8 +25,6 @@ MAX_LINES = 250
 AXIOM_FILES = [
     "theories/Reals/Axioms.v",
     "theories/Reals/Completeness.v",
-    "theories/Analysis/Exp.v",
-    "theories/Analysis/Ln.v",
 ]
 # License names a file header may declare (standards: licensing.md).
 LICENSE_ALLOWED = r"MIT|CC BY-SA 4\.0|UniMath license|BSD 2-clause|Apache-2\.0"

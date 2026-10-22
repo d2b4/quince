@@ -6,8 +6,8 @@ Their history is in `Original.md`; the conventions are in
 
 | Quince file | Note |
 | --- | --- |
-| `theories/Analysis/Exp.v` | original (stub: four axioms; the rest derived) |
-| `theories/Analysis/Ln.v` | original (stub: two axioms; the rest derived) |
+| `theories/Analysis/Exp.v` | original (`exp` the series of `ExpSeries`, its three laws from `ExpModel`, axioms until 2026-10-21; the rest derived) |
+| `theories/Analysis/Ln.v` | original (`ln` the inverse of `LnModel`, its law from there, axioms until 2026-10-21; the rest derived) |
 | `theories/Analysis/Rpower.v` | original (defined as exp (y * ln x)) |
 | `theories/Analysis/Sqrt.v` | original (defined by cases on trichotomy; `sqrt_exp_ln`, `ln_sqrt`, `sqrt_mult` added 2026-10-18; `sqrt_unique`, `sqrt_square`, `sqrt_mult_nonneg` added and `sqrt_le_mono`, `abs_le_sqrt` moved in from `SeriesThresholds` and `MDP/SoftmaxStep` 2026-10-21) |
 | `theories/Analysis/Sequences.v` | original (`Un_cv` with the truncated existential, a proposition under Funext; Stdlib `Rseries`, `SeqProp` names) |

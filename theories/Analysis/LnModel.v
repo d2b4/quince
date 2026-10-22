@@ -1,6 +1,7 @@
 (** The logarithm as the inverse of the series exponential, a model of
-    the two axioms of Analysis/Ln. From the functional equation and
-    [1 + x ≤ exps x], [exps] is positive and strictly increasing; as a
+    the law of Analysis/Ln, which defines [ln] as [lns]. From the
+    functional equation and [1 + x ≤ exps x], [exps] is positive and
+    strictly increasing; as a
     power series it is continuous everywhere. For [x > 0],
     [exps (- / x) ≤ x ≤ exps x], so the intermediate value theorem gives
     [lns x] with [exps (lns x) = x]; off the positive reals [lns] is

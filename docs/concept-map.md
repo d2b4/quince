@@ -124,7 +124,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 
 | Node | State | Sources |
 | --- | --- | --- |
-| Transcendental functions as axiomatic stubs: `exp`, `ln`, `sqrt`, `pow`, with the identities the statistics line needs | present | Quince `Analysis/Exp` (four axioms), `Ln` (two), `Rpower` and `Sqrt` (defined from them), `Reals/Pow` and `Reals/Inequalities`; Rocq Stdlib `Exp_prop`, `Rpower`, `R_sqrt` gave the statement list |
+| Transcendental functions: `exp`, `ln`, `sqrt`, `pow`, with the identities the statistics line needs | present | Quince `Analysis/Exp` (the series `exps` and its three laws from `ExpModel`), `Ln` (the inverse `lns` from `LnModel`), axioms until 2026-10-21 (S5-8), `Rpower` and `Sqrt` (defined from them), `Reals/Pow` and `Reals/Inequalities`; Rocq Stdlib `Exp_prop`, `Rpower`, `R_sqrt` gave the statement list |
 | Absolute value, maximum and minimum on the reals; the distance; positive and negative parts | present | Quince `Reals/MinMax`, `Parts`, `Abs`, `AbsTriangle`, `Dist`; original over `Reals/Axioms`, Rocq Stdlib `Rbasic_fun`, `Rfunctions` for the statement list only |
 | Sequences and limits: convergence, uniqueness, the algebra of limits, order and squeeze, the Archimedean limit of 1/n | present | Quince `Analysis/Sequences` (limits with a truncated existential), `LimitAlgebra`, `LimitOrder`, `Reals/Archimedean`; original, Rocq Stdlib `Rseries`, `SeqProp`, `Rlimit` for the statement list only |
 | Series: convergence of partial sums over `Reals/Sum`, linearity, the geometric series, comparison | present | Quince `Analysis/Series`, `PowLimit`, `GeometricSeries`; original, Rocq Stdlib `Rfunctions`, `PartSum`, `Rseries` for the statement list only. The comparison test for convergence belongs to the completeness row below |
@@ -146,7 +146,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Power series (a): absolute convergence, the ratio test, the radius of convergence, the Cauchy product | present | Quince `Analysis/AbsoluteSeries`, `RatioTest`, `Radius` (partly under `ExcludedMiddle`), `CauchyProduct` (Mertens' theorem); original; Rocq Stdlib `Alembert`, `Cauchy_prod`, `PSeries_reg` for the statement list only |
 | Power series (b): continuity and termwise differentiation inside the radius of convergence | present | Quince `Analysis/UniformConvergence`, `UniformDerivative` (under `ExcludedMiddle`), `PowerSeriesTerms`, `PowerSeries`; original, Rocq Stdlib `PSeries_reg` for the statement list only |
 | The exponential as a power series: the series satisfies the four `Analysis/Exp` axioms, stated as one record matching them field by field. A model, as the cuts are for `Reals/Axioms`; retiring the axioms is a separate decision, recorded in the backlog when this lands | present | Quince `Analysis/ExpSeries`, `ExpBinomial`, `ExpModel`; no `ExcludedMiddle`; original, Rocq Stdlib `Exp_prop` for the statement list only; retiring the axioms is a backlog line |
-| The logarithm as the inverse of the series exponential satisfies the two `Analysis/Ln` axioms, as one record | present | Quince `Analysis/LnModel`; no `ExcludedMiddle`; original, Rocq Stdlib `Rpower` for the statement list only |
+| The logarithm as the inverse of the series exponential satisfies the law of `Analysis/Ln`, as one record, and is `Analysis/Ln`'s `ln` | present | Quince `Analysis/LnModel`; no `ExcludedMiddle`; original, Rocq Stdlib `Rpower` for the statement list only |
 | Parametric integrals: uniform continuity on a rectangle; continuity and differentiation under the integral sign | present | Quince `Analysis/ParamCover`, `ParamContinuity`, `ParamDerivative`; all under `ExcludedMiddle`; original, Spivak, *Calculus*, for the statement list |
 | π and the Gaussian integral: `π` defined as `4 ∫₀¹ 1 / (1 + x²)`, and `∫ exp (- x²)` over the line equal to `sqrt π`, by differentiating `(∫₀ᵗ exp (- x²))² + ∫₀¹ exp (- t² (1 + x²)) / (1 + x²)` in `t` | present | Quince `Analysis/LipschitzIntegrable`, `Pi` (without `ExcludedMiddle`), `JointContinuity`, `GaussianDerivative`, `Gaussian` (under `ExcludedMiddle`, over the `Exp` stub); original, K. Conrad, "The Gaussian integral", for the proof by differentiation under the integral sign |
 | Calculus on `R`ⁿ (a): vectors as section 11's `fvec` over `R`; partial and directional derivatives; the derivative as a linear map, with a remainder small against the Euclidean norm; a differentiable map has its partials and is continuous | present | Quince `Analysis/VectorBounds`, `FrechetDerivative`, `DirectionalDerivative`; no `ExcludedMiddle`; original, Spivak, *Calculus on Manifolds*, chapter 2, for the statements |
@@ -669,15 +669,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 Open from the owner's decisions of 2026-10-21 (the backlog review, moved
 here from the backlog so the selection order takes them):
 
-- **S5-8.** `exp` and `ln` are axioms although their models are
-  proved. `Analysis/Exp` holds four axioms and `Analysis/Ln` two, while
-  the series `exps` and `Analysis/LnModel` satisfy them. Every theorem
-  over `exp` or `ln` rests on the six, as the assumption audit
-  shows. Fix, one batch: define `exp` as `exps`
-  and `ln` from `Analysis/LnModel`, so that the six become lemmas
-  (`exp_series_model`, `ln_series_model`) with their statements
-  unchanged; remove them from `audit/allowed-axioms.txt` and from
-  `proofs.md`'s axiom list.
 - **S0-2.** `scripts/check_standards.py` does not check three
   standards. These are duplicate structures (two `Class` or `Record`
   declarations with the same fields, `docs/standards/hierarchy.md`),

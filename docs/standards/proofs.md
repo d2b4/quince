@@ -51,10 +51,10 @@ reals, its seven operations and the one structure axiom
 are projections), `Reals/Completeness.v` (the least-upper-bound
 axiom `completeness` in the shape of Stdlib's `Raxioms.completeness`,
 over predicates `R -> HProp` with truncated hypotheses, one axiom;
-added 2026-10-17, so `R` rests on ten axioms),
-`Analysis/Exp.v` (the exponential and three of its laws, four axioms)
-and `Analysis/Ln.v` (the logarithm and its inversion of the
-exponential, two axioms).
+added 2026-10-17, so `R` rests on ten axioms). `Analysis/Exp.v` and
+`Analysis/Ln.v` held six more until 2026-10-21, when `exp` and `ln`
+became the series models of `Analysis/ExpModel` and `LnModel`
+(known defect S5-8).
 Adding an axiom anywhere means editing that list and the docstring that
 counts them. Excluded middle is never an axiom: a file that needs it,
 such as the agreement of the constructed reals with `Reals/Axioms`
@@ -67,11 +67,9 @@ takes the kernel's `ExcludedMiddle` as a section hypothesis.
 build, so it is never committed) and fails when one rests on a name
 that `audit/allowed-axioms.txt` does not list: an `Admitted` reached,
 or an axiom outside the trust base. The allowlist holds the ten axioms
-of the reals, the six of `Exp` and `Ln`, and the kernel's. Adding or
-retiring an axiom means editing the allowlist as well as the list above;
-retiring `exp` and `ln` (known defect S5-8 in the concept map) ends by removing their six names from it, which the check then
-confirms. Each run also prints how many theorems rest on each axiom
-group and how many on none. A headline result is stated as a `Theorem`
+of the reals and the kernel's. Adding or retiring an axiom means
+editing the allowlist as well as the list above. Each run also prints
+how many theorems rest on each axiom group and how many on none. A headline result is stated as a `Theorem`
 so the audit covers it.
 
 **`Admitted`** does not ship on `main` unless the proof carries the

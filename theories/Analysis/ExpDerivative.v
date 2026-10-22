@@ -2,8 +2,8 @@
     every [x], hence is continuous, and [exp] after a function with a
     derivative has the derivative the chain rule gives. The proof
     squeezes [exp h - 1] between [h] and [h / (1 - h)]: the lower
-    bound is the stub axiom [exp_ineq1_le] at [h], the upper bound the
-    same axiom at [- h], so [(1 - h) (exp h - 1 - h) ≤ h * h] and the
+    bound is the law [exp_ineq1_le] at [h], the upper bound the
+    same law at [- h], so [(1 - h) (exp h - 1 - h) ≤ h * h] and the
     error of the linear approximation is quadratic in [h]. No new
     axiom.
 

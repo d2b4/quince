@@ -10,7 +10,7 @@
 
     Original. The lemma names follow Rocq Stdlib's R_sqrt.v; the
     definition does not: Stdlib builds sqrt from a completeness
-    argument, Quince from the exponential stubs.
+    argument, Quince from the exponential and logarithm.
 
     Layer: Analysis.
     Dependencies: Exp, Ln, Reals Axioms, Ring, Order, Inequalities,

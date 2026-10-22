@@ -1,7 +1,7 @@
-(** The exponential series is a model of the four axioms of
-    Analysis/Exp. [exps (x + y) = exps x * exps y]: by Mertens' theorem
-    the Cauchy product of the two absolutely convergent series sums to
-    the product, and by ExpBinomial.v its terms are those of the series
+(** The exponential series is a model of the four laws of
+    Analysis/Exp, which defines [exp] as [exps].
+    [exps (x + y) = exps x * exps y]: by Mertens' theorem the Cauchy
+    product of the two absolutely convergent series sums to the product, and by ExpBinomial.v its terms are those of the series
     at [x + y]. [exps x] is a square, so non-negative. [1 + x ≤ exps x]:
     for [x ≥ -1] the partial sums of odd length are sums of pairs
     [x^(2j) / (2j)! (1 + x / (2j + 1))], each non-negative and the first
@@ -10,8 +10,8 @@
     inhabits it. No excluded middle is used.
 
     Original; Rocq Stdlib's Exp_prop.v gave the statement list only.
-    Whether to retire the axioms of Analysis/Exp in favour of this
-    model is a separate decision, recorded in docs/process/backlog.md.
+    Since 2026-10-21 Analysis/Exp defines [exp] as this model's
+    [em_exp], so its laws are no longer axioms.
 
     Contents:
     1. The functional equation

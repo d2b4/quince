@@ -35,8 +35,6 @@ GROUPS = [
     ("reals", ["Axioms.R", "Axioms.R0", "Axioms.R1", "Axioms.Rplus", "Axioms.Rmult",
                "Axioms.Ropp", "Axioms.Rinv", "Axioms.Rlt", "Axioms.R_archimedean_field"]),
     ("completeness", ["Completeness.completeness"]),
-    ("exp", ["Exp.exp", "Exp.exp_0", "Exp.exp_plus", "Exp.exp_ineq1_le"]),
-    ("ln", ["Ln.ln", "Ln.exp_ln"]),
     ("funext", ["Overture.Funext", "Overture.isequiv_apD10"]),
     ("univalence", ["Universe.Univalence", "Universe.isequiv_equiv_path",
                     "Universe.Univalence_implies_Funext"]),
