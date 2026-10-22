@@ -36,9 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21, when defect S6-15 was fixed: hypotheses
-naming large polymorphic definitions moved from section contexts into
-theorems, and `FiniteMeasure`'s example measures are no longer instances. Revise
+Last revised 2026-10-21, when the section 18 review recorded S18-1
+(after defect S6-15 was fixed the same day). Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -684,3 +683,16 @@ here from the backlog so the selection order takes them):
   `Number Notation` for every numeral in `hierarchy_scope`; try binding
   the scope so that `1` inside `@` and `- 1` are read in it. Traps that
   cannot be fixed stay in `pitfalls.md`.
+
+From the section 18 review of 2026-10-21:
+
+- **S18-1.** The Recurrences row of section 18 needs "section 5's real
+  powers", but section 5 has no such row: real powers are section 6's
+  `Lᵖ` spaces (a1) row (`Analysis/RealPower`, `PowerContinuity`), and
+  the section's hint names those files. A planning session that follows
+  the row looks in the wrong section and may judge the node blocked.
+  Nothing builds on it yet; Recurrences waits on Asymptotic notation.
+  Fix, one batch with any other prerequisite pointer of the map found
+  wrong the same way: point the row at section 6's (a1) row, or give
+  real powers a section 5 row of their own and move the files' entry
+  there.
