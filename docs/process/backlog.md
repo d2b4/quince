@@ -12,9 +12,12 @@ maintain status columns. Pitfalls met while proving are in
 - 2026-10-22: `Algebra/AbSESPullbackFiber` leaves out Coq-HoTT
   `AbSES.Pullback`'s four instances (`is0functor_abses'10` to
   `is1functor_abses10`) making sequences a functor of `B` on
-  `AbGroup^op`: Quince has no wild category of abelian groups and
-  their homomorphisms. `AbSESPullbackLaws` has the laws they package;
-  land the instances when that wild category is defined.
+  `AbGroup^op`, and `Algebra/AbSESPushoutLaws` leaves out
+  `AbSES.Pushout`'s four (`is0functor_abses'01` to
+  `is1functor_abses01`) making them a functor of `A`: Quince has no
+  wild category of abelian groups and their homomorphisms.
+  `AbSESPullbackLaws` and `AbSESPushoutLaws` have the laws they
+  package; land the instances when that wild category is defined.
 - 2026-10-22: `Algebra/OoGroup` leaves out Coq-HoTT's wild-category
   instances on `ooGroup` (they need pointed homotopies as the 2-cells
   of pointed maps, which `Categories/Wild*` does not yet state over

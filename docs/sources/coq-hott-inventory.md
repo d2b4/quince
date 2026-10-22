@@ -358,8 +358,9 @@ named, with the same text.
     and `AbSESKernel`, (a4) 2026-10-22 in `Algebra/BiprodFunctor`,
     `AbSESDirectSum`, `AbSESPullback` and `AbSESPullbackFunctor`, (a5)
     2026-10-22 in `Algebra/AbSESPullbackLaws`, `AbSESPullbackComplex`
-    and `AbSESPullbackFiber`, without `Pullback`'s four functor
-    instances on `AbGroup^op`:
+    and `AbSESPullbackFiber`, (a6) 2026-10-22 in `Algebra/AbSESPushout`,
+    `AbSESPushoutFunctor` and `AbSESPushoutLaws`, all without
+    `Pullback`'s and `Pushout`'s four functor instances on `AbGroup^op`:
     `Algebra/AbSES`, `Algebra/AbSES/Core`, `Algebra/AbSES/DirectSum`,
     `Algebra/AbSES/Pullback`, `Algebra/AbSES/Pushout`.
 18. Section 9, short exact sequences of abelian groups (b), Ext:
