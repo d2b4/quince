@@ -202,6 +202,9 @@
 | HoTT.WildCat.DisplayedEquiv (identities and composites of displayed equivalences) | `theories/Categories/WildDisplayedEquivCompose.v` | 557 | reproved [163] |
 | HoTT.WildCat.DisplayedEquiv (cancellation, monic and epic displayed equivalences, movement, inverses) | `theories/Categories/WildDisplayedEquivLaws.v` | 557 | reproved [164] |
 | HoTT.WildCat.DisplayedEquiv (`diemap` to `demap_inv`, displayed univalence, `isunivalent1cat_total`) | `theories/Categories/WildDisplayedEquivMaps.v` | 557 | reproved [165] |
+| HoTT.WildCat.AbEnriched (`IsAbGroup_0gpd`, the operations as equivalences, cancellation and moves) | `theories/Categories/WildAbGroup0Gpd.v` | 344 | reproved [166] |
+| HoTT.WildCat.AbEnriched (`IsGroupHom_0gpd`, `IsAbEnriched`, composition with sums, zero and negatives) | `theories/Categories/WildAbEnriched.v` | 344 | reproved [167] |
+| HoTT.WildCat.EpiStable (`IsAbEpiStable`, `CatIsAbExact`, monos and epis as exact pairs with zero) | `theories/Categories/WildAbEpiStable.v` | 324 | reproved [168] |
 
 Notes:
 
@@ -377,3 +380,6 @@ Coq-HoTT's law classes.
 163. (as 162; `dcompose_catie_isretr` and `dcompose_catie_issect` added for `WildEquiv`'s named cancellations of a composite; `dcompose_catie'` names its instances, which Coq-HoTT leaves to instance search, and `dcompose_cate` names the base's `compose_catie`)
 164. (as 162; the cancellation lemmas over `WildEquiv`'s `compose_hh_V`, `compose_hV_h`, `compose_V_hh` and `compose_h_Vh`, named by their diagrammatic composites; the six movement lemmas Coq-HoTT has, over `WildEquiv`'s namesakes; `dcate_inv_compose'` and `dcate_inv_compose` over `WildEquiv`'s split)
 165. (as 162; `diemap`'s first goal is the displayed functor instance `snrefine` leaves, closed by `exact _`; `isunivalent1cat_total` as Coq-HoTT's, the round trip `reflexivity` on `idpath`)
+166. (the operations are Hierarchy's `Plus`, `Zero`, `Neg` for `SgOp`, `MonUnit`, `Inverse`, and the laws `unit_l_0gpd`, `unit_r_0gpd`, `neg_l_0gpd`, `neg_r_0gpd` for `mon_unit_l_0gpd` to `inverse_r_0gpd`; every 2-cell composed by hand where Coq-HoTT rewrites with `WildCat.SetoidRewrite`, whose `Proper` instances are not ported; the equivalences built with `cate_adjointify` in the wild category of 0-groupoids rather than as `Cat_IsBiInv` instances; `inv_0gpd` is `neg_op_0gpd`; `isabgroup_0gpd_paths`, a Hierarchy abelian group with paths, Quince's own)
+167. (statements in diagrammatic order; `isabenriched_preadditive`, a preadditive precategory of section 7 with paths as 2-cells, Quince's own, where Coq-HoTT's example is `abenriched_abgroup` in `Algebra.AbGroups.AbHom`, which needs a wild-category structure on Quince's abelian groups)
+168. (statements in diagrammatic order; `rewrite_with_assoc` and `rewrite_with_assoc_opp` are the 2-cells `assoc_rewrite_l` and `assoc_rewrite_r`; `fix_lift`, `elt_lift_epic` and `elt_lift_exact` are not ported, since they rewrite with `WildCat.SetoidRewrite`; `isabexact_nil_morphism_monic` gives its lift with `exists`)

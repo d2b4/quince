@@ -20,8 +20,8 @@
     [epic_cancel_monic]; the module names no author). The last two are
     proved by hand, where Coq-HoTT uses its [fix_lift] tactic, which
     rewrites with [WildCat.SetoidRewrite]. The epi-stable categories
-    enriched in abelian groups, and the tactics, wait on section 7's
-    wild categories (g).
+    enriched in abelian groups are in [WildAbEpiStable]; the tactics
+    are not ported.
 
     Contents:
     1. Epi-stable categories
