@@ -36,8 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when section 3's Hartogs numbers (b), the
-axiom of choice and the Hartogs number, landed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-22, when section 3's Hartogs numbers (c),
+Sierpiński's theorem that GCH implies choice, landed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -107,7 +107,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | The ideal completion of an abstract basis, without propositional resizing: its ideals kept in the basis's universe, as subgroups and filters avoid resizing | present | Quince `OrderTheory/AbstractBasis`, `IdealCompletion` (continuous, the sub-DCPO of `subtype_pdcpo`), `IdealCompletionAlgebraic` (algebraic for a reflexive basis; Hausdorff separation); UniMath `OrderTheory.DCPOs.Examples.IdealCompletion` (745 lines), which resizes |
 | Hartogs numbers and Sierpiński's theorem (a): power sets and iterated powers; Cantor's theorem for injections; GCH a proposition, and GCH implies excluded middle, with propositional resizing as a hypothesis | present | Quince `OrderTheory/PowerSets`, `GCH`; Coq-HoTT `Sets.Powers`, `GCH` |
 | Hartogs numbers and Sierpiński's theorem (b): the axiom of choice as a proposition; well-ordering implies choice; the Hartogs number of a set, an ordinal that does not inject into it, with propositional resizing, `Univalence` and `ExcludedMiddle` as hypotheses | present | Quince `OrderTheory/OrdinalTrichotomy`, `Choice`, `PowerResizing`, `SegmentImages`, `Hartogs`; Coq-HoTT `Sets.AC`, `Hartogs` |
-| Hartogs numbers and Sierpiński's theorem (c): the generalised continuum hypothesis implies the axiom of choice | absent | Coq-HoTT `Sets.GCHtoAC`; Coq-HoTT inventory node 27; needs (b) |
+| Hartogs numbers and Sierpiński's theorem (c): the generalised continuum hypothesis implies the axiom of choice | present | Quince `OrderTheory/CardinalEquivalences`, `CantorVariants`, `GCHtoAC`; Coq-HoTT `Sets.GCHtoAC` |
 
 ## 4. Combinatorics (`theories/Combinatorics/`)
 

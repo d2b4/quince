@@ -294,6 +294,9 @@
 | HoTT.Sets.Hartogs (power_inj, injective_power_inj, power_morph, injective_power_morph, le_Cardinal_lt_Ordinal); HoTT.Sets.Ordinals (resize_ordinal, resize_ordinal_iso) | `theories/OrderTheory/PowerResizing.v` | 273 | reproved [243] |
 | HoTT.Sets.Hartogs (proper_subtype_inclusion, subtype_as_type', the isomorphism inside hartogs_number'_injection) | `theories/OrderTheory/SegmentImages.v` | 273 | reproved [244] |
 | HoTT.Sets.Hartogs (hartogs_number' to hartogs_number_no_injection) | `theories/OrderTheory/Hartogs.v` | 273 | reproved [245] |
+| HoTT.Sets.GCHtoAC (path_sum_prod to path_infinite_power) | `theories/OrderTheory/CardinalEquivalences.v` | 315 | reproved [246] |
+| HoTT.Sets.GCHtoAC (Cantor to Cantor_injects_injects) | `theories/OrderTheory/CantorVariants.v` | 315 | reproved [247] |
+| HoTT.Sets.GCHtoAC (powfix, InjectsInto_sum, Sierpinski_step, GCH_injects', GCH_injects, GCH_AC) | `theories/OrderTheory/GCHtoAC.v` | 315 | reproved [248] |
 
 Notes:
 
@@ -549,3 +552,6 @@ Coq-HoTT's law classes.
 243. (`le_Cardinal_lt_Ordinal` is `injects_lt_ordinal`, with `InjectsInto` for `card B ≤ card C`; `resize_ordinal` split into `lt_resize`, `isordinal_resize` and `resize_ordinal`, its relation resized by `issmall_hprop` given explicitly, since instance search finds the cumulativity instance first; `resize_ordinal_iso` is `orderiso_resize_ordinal`)
 244. (the isomorphism Coq-HoTT builds inside `hartogs_number'_injection` stated on its own: `seg_image`, `seg_subsets`, `equiv_seg_subsets`, `orderiso_seg_subsets`, with the two directions of the order as lemmas; `proper_subtype_inclusion` is `proper_subset`, `subtype_as_type'` `subset_type`)
 245. (`hartogs_number'` is `hartogs'` over `hartogs_carrier'`; the map of `hartogs_number'_injection` is `hartogs_map`, injective with no ordinal structure on the subsets, only `OrderIso`; `injective_uni_fix` is `isinjective_uni_fix`; `hartogs_equiv` built from its inverse, which unique existence gives, not from a surjective embedding; the injections stated as the kernel's `Injection`)
+246. (the paths built from the kernel's equivalences and composed with `ap` in place of `rewrite`; `path_bool_prop` sends `true` and `false` to `Unit_hp` and `False_hp` instead of `merely Unit` and `merely Empty`; the map of `path_sum_bool` the definition `sum_to_bool_prod`; `iota` the kernel's)
+247. (`Cantor` is `cantor_type`, `hCantor` `cantor_hprop` (with `Funext`), `Cantor_rel` `cantor_rel`, `InjectsInto_power_morph` `injectsinto_power`, `Cantor_path_injection` `cantor_path_injection`, `Cantor_injects_injects` `cantor_injects_injects`; the diagonal argument written as one term; `clean_sum` transparent, as the injections are built from it)
+248. (`InjectsInto_sum` is `injectsinto_sum`, by `functor_sum`; `Sierpinski_step` `sierpinski_step`, `GCH_injects'` `gch_injects_infinite`, `GCH_injects` `gch_injects`, `GCH_AC` `gch_choice`, concluding `AxiomOfChoice`; the section's `Variable`s and `Hypothesis`es are `Context` binders)
