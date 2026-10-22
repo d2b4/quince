@@ -1,0 +1,229 @@
+# Hints: 6. Probability and statistics
+
+Hints for the absent original nodes of section 6 of the
+[concept map](../concept-map.md); [README.md](README.md) says what a
+hint holds. The statements below typecheck, with their proofs
+`Admitted`, against `ade90e2`.
+
+## Concentration (c): Bernstein's inequality
+
+**Statements.** Vershynin, *High-Dimensional Probability*, 1st ed.
+(Cambridge University Press, 2018), section 2.8, p. 38, read in the
+author's PDF of the first edition (dated 2024-05-20):
+
+- Theorem 2.8.4: for independent mean-zero `X₁, …, X_N` with
+  `|Xᵢ| ≤ K`, and every `t ≥ 0`,
+  `P(|Σ Xᵢ| ≥ t) ≤ 2 exp(-(t²/2) / (σ² + K t / 3))`, where
+  `σ² = Σ E Xᵢ²`.
+- Exercise 2.8.5: for mean-zero `X` with `|X| ≤ K` and `|λ| < 3 / K`,
+  `E exp(λ X) ≤ exp(g(λ) E X²)` with `g(λ) = (λ²/2) / (1 - |λ| K / 3)`.
+  The book's hint is the numeric inequality
+  `e^z ≤ 1 + z + (z²/2) / (1 - |z|/3)` for `|z| < 3`.
+- Exercise 2.8.6: the theorem follows from the exercise as Hoeffding's
+  inequality follows from its lemma.
+
+**Route.**
+
+1. `k! ≥ 2 · 3^(k-2)` for `k ≥ 2`, by induction.
+2. The numeric inequality. Write `e^z - 1 - z` as the tail
+   `Σ_{k≥2} z^k / k!` of the series, bound each term by
+   `|z|^k / (2 · 3^(k-2))`, and sum the geometric series in `|z| / 3`.
+   This needs `exp` to be the series: known defect S5-8 makes it so,
+   and defects come before nodes, so it will have landed.
+3. One variable's moment generating function. Apply step 2 at
+   `z = λ X(x)`, where `|z| ≤ |λ| K < 3`, and use
+   `1 - |z|/3 ≥ 1 - |λ| K/3`. Taking expectations gives
+   `E e^{λX} ≤ 1 + g(λ) E X²` (the linear term vanishes), and
+   `1 + y ≤ e^y` finishes.
+4. The sum. Independence turns the expectation of the product into the
+   product of expectations, exactly as `Hoeffding.subgaussian_sum` does
+   with `expectation_block_prod`; the bounds multiply to
+   `exp(g(λ) σ²)`.
+5. Chernoff at `λ = t / (σ² + K t/3)`. Then `1 - λK/3 = σ² / (σ² + Kt/3)`,
+   so `λ K < 3` exactly when `σ² > 0`, and the exponent
+   `-λ t + g(λ) σ²` simplifies to `-(t²/2) / (σ² + K t/3)`. The case
+   `σ² = 0` is excluded by a hypothesis, as `hoeffding` excludes a zero
+   width.
+6. The two-sided bound applies step 5 to `-X` and adds, as
+   `subgaussian_tail_abs` does.
+
+**Lemmas in build order.**
+
+```coq
+Lemma fact_geometric (k : nat) : 2 * pow 3 k ≤ Rfact (S (S k)).
+Lemma exp_bernstein_bound (z : R) (hz : Rabs z < 3)
+  : exp z ≤ 1 + z + (z * z / 2) / (1 - Rabs z / 3).
+
+(* in a section over P : (X -> HProp) -> R, IsProbabilityMeasure P *)
+Definition bernstein_g (K lam : R) : R := (lam * lam / 2) / (1 - Rabs lam * K / 3).
+Theorem bernstein_mgf (f : X -> R) `{!IsMeasurableMap f} (K : R) (hK : 0 < K)
+  (hf : forall x, Rabs (f x) ≤ K) (h0 : expectation P f = 0)
+  (lam : R) (hl : Rabs lam * K < 3)
+  : IsIntegrable (pmeasure P) (fun x => exp (lam * f x))
+    * (expectation P (fun x => exp (lam * f x))
+       ≤ exp (bernstein_g K lam * expectation P (fun x => f x * f x))).
+
+(* with f : nat -> X -> R measurable, independent, |f k x| ≤ K, mean 0 *)
+Definition bernstein_variance (n : nat) : R
+  := sum_range (fun k => expectation P (fun x => f k x * f k x)) n.
+Theorem bernstein_mgf_sum (n : nat) (lam : R) (hl : Rabs lam * K < 3)
+  : IsIntegrable (pmeasure P) (fun x => exp (lam * sum_range (fun k => f k x) n))
+    * (expectation P (fun x => exp (lam * sum_range (fun k => f k x) n))
+       ≤ exp (bernstein_g K lam * bernstein_variance n)).
+Theorem bernstein (n : nat) (hs : 0 < bernstein_variance n) (t : R) (ht : 0 ≤ t)
+  : P (ge_event (fun x => sum_range (fun k => f k x) n) t)
+    ≤ exp (- (t * t / 2) / (bernstein_variance n + K * t / 3)).
+Theorem bernstein_abs (n : nat) (hs : 0 < bernstein_variance n) (t : R) (ht : 0 ≤ t)
+  : P (abs_ge_event (fun x => sum_range (fun k => f k x) n) t)
+    ≤ 2 * exp (- (t * t / 2) / (bernstein_variance n + K * t / 3)).
+```
+
+**Already in Quince.**
+
+- `SubGaussian.chernoff` is step 5's Markov step.
+- `SubGaussian.integrable_between` and `integrable_bounded` give the
+  integrability of `e^{λX}` and `X²`.
+- `IndependentBlock.expectation_block_prod` and
+  `Hoeffding.independent_seq_compose` do step 4; `subgaussian_sum` is
+  the model.
+- `ExpSeries.exps_sum` and `exp_term` give the series, and
+  `GeometricSeries.GP_infinite` its geometric sum.
+- `ExpModel.exps_ineq1_le` (or `Exp.exp_upper` and the tangent line
+  `exp_tangent`) gives `1 + y ≤ e^y`.
+- `TaylorPoly.Rfact` is the factorial.
+
+**Obstacles.**
+
+- The file cannot be `Probability/Bernstein`: that name holds Bernstein
+  polynomials. `Probability/BernsteinInequality` is free.
+- Numerals: `k + 2` at `nat` does not parse in `hierarchy_scope` ("Could
+  not find an instance for Plus nat"); write `S (S k)` or `(k + 2)%nat`
+  outside the scope. Numerals above `4` are not available
+  (`pitfalls.md`, Notations); `3` is.
+- Like `Hoeffding`, the section takes `ExcludedMiddle` and, through
+  `IndependentBlock`, `HasTrChoice 0 nat` until known defect S6-16
+  removes the second.
+- The measurability of `fun y => exp (lam * y)` is built where it is
+  used, by `measurable_exp_scal`, not shared between an independence
+  and an integrability (`pitfalls.md`, Universes).
+
+**Split.** One batch: steps 1–2 in `Analysis/` (they are real analysis,
+reusable by Bennett's inequality later) and steps 3–6 in
+`Probability/BernsteinInequality`.
+
+**Checked against.** Vershynin, 1st ed., p. 38, its text and the
+rendered page; the statements typechecked at `ade90e2`.
+
+## Concentration (b2): McDiarmid's inequality
+
+**Statements.** Vershynin, 1st ed. (2018), section 2.9, p. 39,
+Theorem 2.9.1 (stated there without proof): for independent
+`X₁, …, X_N` and measurable `f` whose value changes by at most `cᵢ`
+when coordinate `i` alone changes, and `t > 0`,
+`P(f(X) - E f(X) ≥ t) ≤ exp(-2t² / Σ cᵢ²)`. The book's footnote 10
+says the variables may take values in any set. The route is van
+Handel, *Probability in High Dimension*, APC 550 lecture notes
+(Princeton, version of 2016-12-21), section 3.2: Lemma 3.7 (Azuma),
+Corollary 3.9 (Azuma–Hoeffding with predictable bounds `A_k ≤ Δ_k ≤
+B_k`), p. 51, and Theorem 3.11 (McDiarmid), p. 52. There the bounds are
+the conditional expectations of the infimum and supremum of `f` over
+the `k`-th coordinate, minus `f`, and `B_k - A_k ≤ c_k`.
+
+**Route.**
+
+1. Freeze the past. Define the Doob martingale by an explicit
+   representative instead of a conditional expectation class:
+   `Z_k(x) = E_w g(x₀, …, x_{k-1}, w_k, w_{k+1}, …)`, the first `k`
+   coordinates taken from `x` and the rest integrated out.
+2. Endpoints: `Z_0` is the constant `E g(X)`, and `Z_n = g(X)` when
+   `g` reads only the first `n` coordinates.
+3. Increments: `Z_{k+1}(x) - Z_k(x)` is the expectation over `w` of
+   `g` at two points that differ only at coordinate `k`, so it is at
+   most `c_k` in absolute value. No martingale theory is needed here.
+4. The hard step is the martingale property: `Z_k` is measurable for
+   the first `k` variables, and integrating `Z_{k+1}` over a set of
+   that σ-algebra gives the integral of `Z_k`. This is the freezing
+   lemma: the first `k` variables are independent of the rest, so
+   their joint law is a product, and `Measure/Fubini` splits the
+   integral.
+5. `Azuma.azuma` with `c` then gives McDiarmid with Azuma's constant,
+   `exp(-t² / (2 Σ cᵢ²))`, four times weaker in the exponent than the
+   theorem.
+6. The theorem's constant needs van Handel's predictable bounds:
+   each increment lies in an interval of length `c_k` whose ends depend
+   only on the past. `cond_hoeffding` and `azuma_mgf` take constant
+   bounds today. Taken literally, the bounds are infima over a real
+   coordinate, whose measurability is not automatic. A way around it,
+   suggested here and not taken from a text: in the frozen form, fix
+   the past `y`; the map `z ↦ E_w g(y, z, w_{>k}) - Z_k` has mean zero
+   under the law of `X_k` and oscillation at most `c_k`, so the
+   unconditional `hoeffding_lemma`, with `a` its infimum (a constant for
+   that `y`, by completeness), bounds its moment generating function by
+   `e^{λ² c_k² / 8}`; the freezing lemma then integrates over the past.
+
+**Lemmas in build order.**
+
+```coq
+Definition splice (y y' : nat -> R) (k : nat) : nat -> R
+  := fun j => if dec (j < k)%nat then y j else y' j.
+
+(* f : nat -> X -> R measurable and independent; g : (nat -> R) -> R
+   reads only coordinates below n; |g y - g y'| ≤ c i when y and y'
+   agree off i *)
+Definition sample (x : X) : nat -> R := fun k => f k x.
+Definition doob_filtration (k : nat) : (X -> HProp) -> Type
+  := measurable_generated (block_event f k).
+Global Instance isfiltration_doob : IsFiltration doob_filtration.
+Definition doob (k : nat) (x : X) : R
+  := expectation P (fun w => g (splice (sample x) (sample w) k)).
+Lemma doob_0 (x : X) : doob 0 x = expectation P (fun w => g (sample w)).
+Lemma doob_n (x : X) : doob n x = g (sample x).
+Lemma doob_increment (k : nat) (x : X) : Rabs (doob (S k) x - doob k x) ≤ c k.
+Global Instance ismartingale_doob
+  (mg : @IsMeasurableMap (nat -> R) R (measurable_seq (A := R)) _ g)
+  : IsMartingale (pmeasure P) doob_filtration doob.
+Theorem mcdiarmid_azuma (hw : 0 < sum_range (fun k => c k * c k) n) (t : R) (ht : 0 ≤ t)
+  : P (ge_event (fun x => g (sample x) - expectation P (fun w => g (sample w))) t)
+    ≤ exp (- (t * t) / (2 * sum_range (fun k => c k * c k) n)).
+Theorem mcdiarmid (hw : 0 < sum_range (fun k => c k * c k) n) (t : R) (ht : 0 ≤ t)
+  : P (ge_event (fun x => g (sample x) - expectation P (fun w => g (sample w))) t)
+    ≤ exp (- (2 * (t * t)) / sum_range (fun k => c k * c k) n).
+```
+
+**Already in Quince.**
+
+- `IndependentBlock.block_event` and `measurable_generated` give the
+  filtration of the first `k` variables, and `generated_block_independent`
+  the independence of the past from the next variable.
+- `Measure/SequenceSigma`'s `measurable_seq`, `measurable_coord` and
+  `measurable_into_seq` give the σ-algebra on `nat -> R`, for `g`'s
+  measurability and `sample`'s.
+- `Measure/Fubini`, `Tonelli` and `IteratedIntegral` are for step 4.
+- `Probability/CondExpIndependent` does the finite-valued case of the
+  freezing lemma without a product space.
+- `Azuma.azuma` is step 5; `Azuma.azuma_mgf` and
+  `MartingaleDifference.cond_hoeffding` are what step 6 generalises.
+
+**Obstacles.**
+
+- Known defect S6-16 blocks this node: `IndependentBlock` and
+  `independent_product` take independence at Borel sets below `X`'s
+  universe, and the product route needs the choice-free
+  `IndependentBlock`. The backlog line "measure and probability
+  universes" gives the plan.
+- `Measure/Tonelli` and `Fubini` take both orders from
+  `IteratedIntegral` along a pairing with no swap, because
+  `swap_pair` raises a universe (the same backlog line). State the
+  freezing lemma in the order that needs no swap: the past's variables
+  first.
+- `splice` uses `dec` on `lt`, which is `not@{Set}` on the false
+  branch; eta-expand as `pitfalls.md` (Universes, `stop_le`) says if a
+  rewrite fails to match.
+
+**Split.** (b2a) the Doob martingale and McDiarmid with Azuma's
+constant, steps 1–5; (b2b) the sharp constant, step 6. (b2a) is one
+batch once S6-16 has landed; (b2b) is a separate batch.
+
+**Checked against.** Vershynin, 1st ed., p. 39 (text); van Handel,
+APC 550 notes, pp. 51–52 (text); step 6's way around the infima is this
+hint's suggestion; the statements typechecked at `ade90e2`.
