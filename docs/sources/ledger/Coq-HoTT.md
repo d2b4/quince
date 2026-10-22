@@ -146,6 +146,9 @@
 | HoTT.Classes.theory.ua_prod_algebra | `theories/Algebra/UAProduct.v` | 188 | reproved [109] |
 | HoTT.Classes.theory.ua_isomorphic, Classes.theory.ua_homomorphism (`path_isomorphism`) | `theories/Algebra/UAIsomorphic.v` | 523 | reproved [110] |
 | HoTT.Classes.categories.ua_category | `theories/Algebra/UACategory.v` | 82 | reproved [111] |
+| HoTT.Algebra.ooGroup | `theories/Algebra/OoGroup.v` | 296 | reproved [112] |
+| HoTT.Algebra.ooGroup (section `Subgroups`) | `theories/Algebra/OoGroupCoset.v` | 296 | adapted |
+| HoTT.Algebra.ooAction, Algebra.Aut | `theories/Algebra/OoAction.v` | 27 | reproved [113] |
 
 Notes:
 
@@ -260,6 +263,8 @@ Notes:
 109. (the operations of the product defined at once on a family of arguments rather than by recursion on the symbol's type; `uahom_proj_prod_mapin` new)
 110. (the transport of an operation along a family of equivalences computed once for its family of arguments; `UAIsomorphic` over `IsUAIso` of `UASubalgebra`; paths of isomorphisms by their maps alone, every carrier being a set)
 111. (onto Quince's `PreCategory`, composition in diagrammatic order; `IsUnivalent` through `isequiv_homotopic` and the equivalence of `UAIsomorphic`)
+112. (the action on loops written out as `loops_fun`, conjugated `ap`, with its laws proved once for pointed maps, rather than the wild-category functor `loops`; the wild-category instances and `group_to_oogroup` left out)
+113. (the connectedness of `pBAut X` proved directly; the action of an element by transport, its laws, the trivial and tautological actions and `equiv_aut` added)
 
 On 2026-10-17 the thirty-one files that imported `canonical_names` only
 for its classes and notations (the `StatsBook/` directory, `Reals/Axioms`,

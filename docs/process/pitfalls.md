@@ -185,6 +185,11 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Other tactics
 
+- Proving a pointed type connected with `conn_pointed_type`, pass the
+  base point as a literal term, `(point X; tr idpath)`: with `point BG`
+  for `BG` built by `[T, (pt; tr 1)]` or `Build_pType`, the point
+  elaborated through an instance evar, and the last goal, `pt.1 = x`,
+  was unprovable (2026-10-22, `Algebra/OoGroup`).
 - `strip_truncations` also destructs elements of a free module or a
   quotient (both are truncations); revert them, or the quotient
   induction after it, before stripping a `merely` hypothesis

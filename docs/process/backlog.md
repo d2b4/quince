@@ -4,6 +4,11 @@ Open work, dated when added. Remove a line when it lands; do not
 maintain status columns. Pitfalls met while proving are in
 [pitfalls.md](pitfalls.md), not here.
 
+- 2026-10-22: `Algebra/OoGroup` leaves out Coq-HoTT's wild-category
+  instances on `ooGroup` (add them with section 7's wild categories
+  (a)) and `group_to_oogroup`, 1-groups as ∞-groups, which needs a
+  classifying space of Quince's groups; the kernel's
+  `Homotopy.ClassifyingSpace` takes Coq-HoTT's `Group`.
 - 2026-10-22: `NumberTheory/Wilson`'s `wilson_mod_11` computes `10!`
   modulo `11` by `idpath` and takes over 3 GB to check, the rest of the
   file under 200 MB; a `make verify` at `-j8` beside other builds was
