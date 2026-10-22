@@ -31,6 +31,17 @@ Take the highest item in this order that is not blocked:
    lists come before every other absent node, in the inventory's order
    (its prerequisites first). Reviews, defects and foundation gaps still
    come before them. Remove this clause when the last of them lands.
+   Since 2026-10-22, by the owner's decision of that day ("I want quince
+   to grow to become a very large library with comprehensive coverage
+   of math in homotopy type theory"), the absent rows marked "owner
+   decision 2026-10-22" come next, after the inventory's nodes and
+   before every other absent node, in dependency order: Cardinality
+   (a)–(c), Graph theory I (a)–(d), Group structure (a)–(d),
+   Elementary number theory II (a)–(c), Eigenvalue theory (a)–(c),
+   Connectedness (a)–(b) and Linear inequalities (a)–(b), each after
+   its own prerequisites. Reviews, defects and foundation gaps still
+   come first. Remove this part of the clause when the last of them
+   lands.
 
 When the chosen node's map row links a hint in [docs/hints/](../hints/README.md), read the hint before writing the plan.
 
