@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when the section 17 review found nothing and the owner's rows of that day were added. Revise
+Last revised 2026-10-22, when wild categories (f) landed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -262,7 +262,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Wild categories (e2): the twist construction of a symmetric monoidal structure from a braiding, a self-inverse natural twist, a right unitor and three coherences; a hexagon of twists | present | Quince `Categories/WildTwist`, `WildTwistMonoidal`, `WildTwistHexagon`; Coq-HoTT `WildCat.MonoidalTwistConstruction`; Coq-HoTT inventory node 14; split from (e2b) 2026-10-22 |
 | Wild categories (e2b): the cartesian and cocartesian monoidal structures of binary products and coproducts; the converse of the opposite monoidal structure | present | Quince `Categories/WildBinProductsAssoc`, `WildBinProductsMonoidal`, `WildMonoidalOp`, `WildBinCoproductsMonoidal`; Coq-HoTT `WildCat.Products`, `Coproducts`, `Monoidal` (`ismonoidal_op'`); Coq-HoTT inventory node 14; the pentagon and hexagon by a local projection-chasing tactic |
 | Wild categories (e3): monoid and comonoid objects in a monoidal wild category; the monoid of maps into a monoid object of a cartesian category; lax monoidal functors preserve monoid objects | present | Quince `Categories/WildMonoidObject`, `WildMonoidObjectOp`, `WildMonoidEnriched`; Coq-HoTT `Algebra.Categorical.MonoidObject`; Coq-HoTT inventory node 14 |
-| Wild categories (f): displayed wild categories and their equivalences | absent | Coq-HoTT `WildCat.Displayed`, `DisplayedEquiv`; Coq-HoTT inventory node 15; needs (c) |
+| Wild categories (f): displayed wild categories and their equivalences | present | Quince `Categories/WildDisplayed`, `WildDisplayedTotal`, `WildDisplayedFunctor`, `WildDisplayedEquiv`, `WildDisplayedEquivCompose`, `WildDisplayedEquivLaws`, `WildDisplayedEquivMaps` (Coq-HoTT `WildCat.Displayed`, `DisplayedEquiv`); Coq-HoTT inventory node 15 |
 | Wild categories (g): categories enriched in abelian groups; homological algebra, exact sequences and the snake-shaped connecting maps in them | absent | Coq-HoTT `WildCat.AbEnriched`, `HomologicalAlgebra`; Coq-HoTT inventory node 16; needs (d) and section 9's abelian groups (b) |
 | Constructions on precategories: full and wide subcategories, Σ-precategories over families on objects and morphisms, sums, discrete, indiscrete and strict precategories, sections of a functor, dependent products of families of sets | absent | Coq-HoTT `Categories.Category.Sigma.*`, `Subcategory.*`, `Category.Sum`, `Strict`, `Functor.Sum`, `DiscreteCategory`, `IndiscreteCategory`, `CategoryOfSections`, `DependentProduct`; Coq-HoTT inventory node 19 |
 | The precategory of precategories and the exponential laws: `Cat`, the opposite as a functor, the initial and terminal precategories, `C⁰ ≅ 1`, `C¹ ≅ C`, `C^(A+B) ≅ C^A × C^B`, `(A × B)^C ≅ A^C × B^C`, `(C^A)^B ≅ C^(A × B)`; composition as a functor | absent | Coq-HoTT `Categories.Cat`, `DualFunctor`, `InitialTerminalCategory`, `ExponentialLaws.*`, `ProductLaws`, `Functor.Pointwise`, `Composition.Functorial`; Coq-HoTT inventory node 20; needs the constructions row |

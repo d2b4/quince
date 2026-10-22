@@ -256,6 +256,11 @@ products) are not restated for wild categories with set homs.
 - `Categories/WildMonoidObject`, `WildMonoidObjectOp`,
   `WildMonoidEnriched` (section 7's wild categories (e3), 2026-10-22):
   `Algebra/Categorical/MonoidObject`.
+- `Categories/WildDisplayed`, `WildDisplayedTotal`,
+  `WildDisplayedFunctor`, `WildDisplayedEquiv`,
+  `WildDisplayedEquivCompose`, `WildDisplayedEquivLaws`,
+  `WildDisplayedEquivMaps` (section 7's wild categories (f),
+  2026-10-22): `WildCat/Displayed`, `WildCat/DisplayedEquiv`.
 
 ## Existing node
 
@@ -330,8 +335,8 @@ named, with the same text.
     `Coproducts` with `Monoidal`'s `ismonoidal_op'` and
     `issymmetricmonoidal_op'`, and (e3)
     `Algebra/Categorical/MonoidObject`, all now under "Covered".
-15. Section 7, wild categories (f): `WildCat/Displayed`,
-    `WildCat/DisplayedEquiv`.
+15. Landed 2026-10-22: section 7's wild categories (f), now under
+    "Covered".
 16. Section 7, wild categories (g): `WildCat/AbEnriched`,
     `WildCat/HomologicalAlgebra`, with `IsAbEpiStable` and the tactics
     of `WildCat/EpiStable`.

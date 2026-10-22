@@ -249,6 +249,14 @@ entry when the tool is fixed so that the trap is gone.
   `tensorA (fst p) (snd p)`; pass the functor, `(F := G)`, and run
   `cbn [fst snd]` after `fmap_tensor_nat_l` and `_r`, which leave
   `fst (x, x)` in the goal (2026-10-22).
+- `DHom` of `Categories/WildDisplayed` is a definitional class, so
+  `DHom p f' g'` over a 2-cell, or `DId x.2` in a pair, can solve its
+  family from the wrong argument and fail far from the cause. Name the
+  family, `DHom (D := fun k : hom a b => DHom k a' b') p f' g'`, build
+  pairs of the total category with `exist` and their family, and build
+  a composite of displayed 2-cells from its last factor back, as the
+  `dref` tactic of `WildDisplayedEquiv` does, so the hom-category
+  instances are found against a known base 2-cell (2026-10-22).
 
 ## rocq-mcp
 
