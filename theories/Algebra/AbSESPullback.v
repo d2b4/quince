@@ -55,11 +55,11 @@ Section Pullback.
     := grp_pullback_corec (abses_projection E) f (abses_inclusion E) (fun _ => abgroup_unit B')
          (fun a => iscomplex_abses E a @ (grouphom_unit f)^).
 
-  Definition abses_pullback_projection : P -> B'
+  Definition abses_pullback_projection_map : P -> B'
     := grp_pullback_pr2 (abses_projection E) f.
 
   Global Instance isabses_pullback
-    : IsAbSES abses_pullback_inclusion abses_pullback_projection.
+    : IsAbSES abses_pullback_inclusion abses_pullback_projection_map.
   Proof.
     snapply Build_IsAbSES.
     - exact (isgrouphom_grp_pullback_corec _ _ _ _ _ (IsGroupHom3 := abgroup_const)).
@@ -80,7 +80,7 @@ Section Pullback.
 
   (** [A -> E ×_B B' -> B']. *)
   Definition abses_pullback : AbSES B' A := Build_AbSES P abses_pullback_inclusion
-    abses_pullback_projection.
+    abses_pullback_projection_map.
 
 End Pullback.
 

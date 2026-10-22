@@ -222,6 +222,9 @@
 | HoTT.Algebra.AbSES.DirectSum | `theories/Algebra/AbSESDirectSum.v` | 103 | reproved [183] |
 | HoTT.Algebra.AbSES.Pullback (`abses_pullback` to `abses_path_pullback_projection_commsq`) | `theories/Algebra/AbSESPullback.v` | 501 | reproved [184] |
 | HoTT.Algebra.AbSES.Pullback (`is0functor_abses_pullback` to `abses_pullback_pmap`) | `theories/Algebra/AbSESPullbackFunctor.v` | 501 | reproved [185] |
+| HoTT.Algebra.AbSES.Pullback (`abses_pullback_id` to `abses_pullback_pconst`) | `theories/Algebra/AbSESPullbackLaws.v` | 501 | reproved [186] |
+| HoTT.Algebra.AbSES.Pullback (`abses_pullback_projection_morphism` to `iscomplex_pullback_abses`) | `theories/Algebra/AbSESPullbackComplex.v` | 501 | reproved [187] |
+| HoTT.Algebra.AbSES.Pullback (`equiv_hfiber_abses` to `equiv_hfiber_abses_pullback`) | `theories/Algebra/AbSESPullbackFiber.v` | 501 | reproved [188] |
 
 Notes:
 
@@ -417,3 +420,6 @@ Coq-HoTT's law classes.
 183. (exactness of a biproduct of exact pairs is `isgroupexact_functor_prod`, of `GroupExact.IsGroupExact`, and needs no Funext; the direct sum's class is the instance `isabses_functor_prod`)
 184. (the inclusion is `abses_pullback_inclusion`, `a ↦ (i a, 0)` with the constant homomorphism `abgroup_const`; exactness is proved directly where Coq-HoTT uses `hfiber_pullback_along_pointed`; `abses_pullback_morphism_corec_beta` closes with `AbSESMorphism.path_absesmorphism`, Quince's own; the map of `abses_path_pullback_projection_commsq` returns its homomorphism instance in a Σ-type)
 185. (the action on path data is `abses_pullback_fmap`, through `GroupPullback.functor_grp_pullback`; `ap_abses_pullback_data` is `AbSESPathData.abses_ap_fmap` at the pullback, and `ap_abses_pullback` is derived from it; the isomorphism of the split sequence's pullback is `abses_pullback_point_map`, `((a, b), b') ↦ (a, b')`, written out where Coq-HoTT pairs `ab_biprod_corec` and `grp_pullback_corec`)
+186. (the isomorphisms are written out on elements of the pullbacks, `abses_pullback_id'` as the first projection with an inverse of its own; pulling back along a composite is `GroupPullback.grp_pullback_compose_r`, whose homomorphism law is proved again at the pullback groups; the zero map is `fun _ => 0` with `AbSESPullback.abgroup_const` as a local instance; the pointed transformations are `PointedTransformation` of `basepointpreservingfunctor_compose`, which composes in diagrammatic order)
+187. (a complex of homomorphisms is a pointwise path `g (f b) = 0`; `iscomplex_abses_pullback'` composes with `ptransformation_compose` and `ptransformation_inverse`, Coq-HoTT's `$@*` and `^*$`; pulling back along the projection is split by `biprod_rec` of the inclusion and the identity)
+188. (the last step is `path_mor` as an equivalence, where Coq-HoTT uses `equiv_path_groupisomorphism`; `transport_path_data_hfiber_abses_pullback_l` closes with `path_mor` pointwise; the four functor instances on `AbGroup^op`, `is0functor_abses'10` to `is1functor_abses10`, are not ported, as Quince has no wild category of abelian groups)
