@@ -4,7 +4,9 @@ For one file from an already-selected source.
 
 1. **Read the statement upstream.** Identify the mathematical content,
    the hypotheses, and the proof's main steps. Note which tactics or
-   library facts it uses.
+   library facts it uses. For a node whose map row links a hint in
+   `docs/hints/`, read the hint first, and update it in the same commit
+   if the batch departs from it.
 
 2. **Write the header first.** Create `theories/<Subject>/<Name>.v`
    starting with the docstring described in

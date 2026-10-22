@@ -32,6 +32,8 @@ Take the highest item in this order that is not blocked:
    (its prerequisites first). Reviews, defects and foundation gaps still
    come before them. Remove this clause when the last of them lands.
 
+When the chosen node's map row links a hint in [docs/hints/](../hints/README.md), read the hint before writing the plan.
+
 A node is blocked when a prerequisite node is absent or when the backlog
 records a tooling obstacle for it. Record a newly found blocker as a
 dated backlog line and take the next node instead.
