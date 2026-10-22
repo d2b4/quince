@@ -253,6 +253,9 @@ products) are not restated for wild categories with set homs.
 - `Categories/WildTwist`, `WildTwistMonoidal`, `WildTwistHexagon`
   (section 7's wild categories (e2), 2026-10-22):
   `WildCat/MonoidalTwistConstruction`.
+- `Categories/WildMonoidObject`, `WildMonoidObjectOp`,
+  `WildMonoidEnriched` (section 7's wild categories (e3), 2026-10-22):
+  `Algebra/Categorical/MonoidObject`.
 
 ## Existing node
 
@@ -321,12 +324,12 @@ named, with the same text.
     "Covered"; the associators and the cartesian and cocartesian
     monoidal instances moved to node 14, and `EpiStable`'s
     `IsAbEpiStable` and diagram-chasing tactics to node 16.
-14. Section 7, wild categories, split on 2026-10-22: (e)
-    `WildCat/Monoidal`, (e2) `WildCat/MonoidalTwistConstruction` and
-    (e2b) the associators and monoidal instances of `WildCat/Products`
-    and `Coproducts` with `Monoidal`'s `ismonoidal_op'` and
-    `issymmetricmonoidal_op'`, landed 2026-10-22, now under "Covered";
-    (e3) `Algebra/Categorical/MonoidObject`.
+14. Landed 2026-10-22: section 7's wild categories (e)
+    `WildCat/Monoidal`, (e2) `WildCat/MonoidalTwistConstruction`, (e2b)
+    the associators and monoidal instances of `WildCat/Products` and
+    `Coproducts` with `Monoidal`'s `ismonoidal_op'` and
+    `issymmetricmonoidal_op'`, and (e3)
+    `Algebra/Categorical/MonoidObject`, all now under "Covered".
 15. Section 7, wild categories (f): `WildCat/Displayed`,
     `WildCat/DisplayedEquiv`.
 16. Section 7, wild categories (g): `WildCat/AbEnriched`,

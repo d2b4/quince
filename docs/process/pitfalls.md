@@ -239,6 +239,16 @@ entry when the tool is fixed so that the trap is gone.
   with undefined evars, or a universe error at `idpath`, when the file
   does not import `WildUniverse`, where those instances live
   (2026-10-22).
+- A field projection given one explicit argument too many, as
+  `cmo_comm F I` where `unit` is implicit, hung the compile instead of
+  failing; under `Timeout`, `Check` reports the illegal application.
+  Check a law's explicit arguments with `About` before using it in a
+  term (2026-10-22, `Categories/WildMonoidEnriched`).
+- A law of `IsMonoidalFunctor` used with its functor left to
+  unification, as `fmap_tensor_assoc x x x`, fails on `p` against
+  `tensorA (fst p) (snd p)`; pass the functor, `(F := G)`, and run
+  `cbn [fst snd]` after `fmap_tensor_nat_l` and `_r`, which leave
+  `fst (x, x)` in the goal (2026-10-22).
 
 ## rocq-mcp
 
