@@ -23,9 +23,9 @@ Every module is in exactly one of three places:
 - **New node**: an absent row of the map, listed below in the order the
   [selection rule](../process/selecting-sources.md) takes them.
 
-Counts: 334 covered, 17 in existing nodes, 9 in 5 new nodes (since
+Counts: 336 covered, 17 in existing nodes, 7 in 5 new nodes (since
 2026-10-22, when nodes 1 to 11, (c) to (c3) of node 12, nodes 13
-to 26 and (a) of node 27 landed; `WildCat/SetoidRewrite`, blocked, is counted in node 12).
+to 26 and (a) and (b) of node 27 landed; `WildCat/SetoidRewrite`, blocked, is counted in node 12).
 Modules are named by their path under Coq-HoTT's `theories/`.
 
 ## How WildCat relates to section 7
@@ -359,6 +359,9 @@ products) are not restated for wild categories with set homs.
   `Categories/SimplicialSets`, `Categories/SemiSimplicialSets`.
 - `OrderTheory/PowerSets`, `GCH` (node 27 (a), 2026-10-22): `Sets/Powers`,
   `Sets/GCH`.
+- `OrderTheory/OrdinalTrichotomy`, `Choice`, `PowerResizing`,
+  `SegmentImages`, `Hartogs` (node 27 (b), 2026-10-22): `Sets/AC`,
+  `Sets/Hartogs`.
 
 ## Existing node
 
@@ -509,7 +512,10 @@ named, with the same text.
 27. Section 3, Hartogs numbers and GCH implies AC, split on 2026-10-22
     into (a) `Sets/Powers` and `Sets/GCH`, landed 2026-10-22 in
     `OrderTheory/PowerSets` and `GCH` and now under "Covered"; (b)
-    `Sets/AC`, `Sets/Hartogs`; and (c) `Sets/GCHtoAC`.
+    `Sets/AC`, `Sets/Hartogs`, landed 2026-10-22 in
+    `OrderTheory/OrdinalTrichotomy`, `Choice`, `PowerResizing`,
+    `SegmentImages` and `Hartogs` and now under "Covered"; and (c)
+    `Sets/GCHtoAC`.
 28. Section 2, locators for real numbers: `Analysis/Locator`.
 29. Section 4, compact types: `Misc/CompactTypes`.
 30. Section 12, bar induction and the fan theorem:

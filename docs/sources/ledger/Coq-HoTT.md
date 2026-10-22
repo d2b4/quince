@@ -289,6 +289,11 @@
 | HoTT.Categories.SimplicialSets, SemiSimplicialSets | `theories/Categories/SimplicialSets.v` | 99 | reproved [238] |
 | HoTT.Sets.Powers | `theories/OrderTheory/PowerSets.v` | 67 | reproved [239] |
 | HoTT.Sets.GCH | `theories/OrderTheory/GCH.v` | 133 | reproved [240] |
+| HoTT.Sets.Ordinals (trichotomy_ordinal, ordinal_has_minimal_hsolutions) | `theories/OrderTheory/OrdinalTrichotomy.v` | 840 | reproved [241] |
+| HoTT.Sets.AC | `theories/OrderTheory/Choice.v` | 49 | reproved [242] |
+| HoTT.Sets.Hartogs (power_inj, injective_power_inj, power_morph, injective_power_morph, le_Cardinal_lt_Ordinal); HoTT.Sets.Ordinals (resize_ordinal, resize_ordinal_iso) | `theories/OrderTheory/PowerResizing.v` | 273 | reproved [243] |
+| HoTT.Sets.Hartogs (proper_subtype_inclusion, subtype_as_type', the isomorphism inside hartogs_number'_injection) | `theories/OrderTheory/SegmentImages.v` | 273 | reproved [244] |
+| HoTT.Sets.Hartogs (hartogs_number' to hartogs_number_no_injection) | `theories/OrderTheory/Hartogs.v` | 273 | reproved [245] |
 
 Notes:
 
@@ -539,3 +544,8 @@ Coq-HoTT's law classes.
 238. (Δ is `induced_precategory` of `strict_cat` along `n ↦ [n]`; simplicial sets `presheaf_precategory` of Δ; the semisimplex category `wide_subcategory` of Δ on `IsMonic`; `hprop_precategory`, `chain_map`, `ismonic_chain_map`, the vertices, a face map and the standard simplices added; the notation `Δ` not kept)
 239. (the power type's set-ness the kernel's instance for `HProp` under Univalence; the singleton map `power_singleton` named; `Injection_power` is `injection_power`, with the set as an instance argument)
 240. (`Cantor_inj` is `cantor_injection`, `hprop_GCH` `ishprop_GCH`, `injective_proj1` `injective_pr1_hprop` through `path_sigma_hprop`; the local `sings` a definition; `P \/ ~ P` written `merely (P + ~ P)`; `merely_destruct` replaced by `Trunc_rec`)
+241. (`a < b \/ a = b \/ b < a` written `merely ((a < b) + ((a = b) + (b < a)))`; `ordinal_has_minimal_hsolutions` is `ordinal_has_minimal_solutions`, over any `IsOrdinal A`; `LEM_to_DNE` from the kernel's ExcludedMiddle)
+242. (`Choice_type` is `AxiomOfChoice`, a hypothesis: the class `Choice` and `Axiom AC` not ported; `ishprop_axiomofchoice` added; `WO_AC` is `wellordering_choice`, with `InjectsInto` from Spaces.Card and unique choice the kernel's `iota`)
+243. (`le_Cardinal_lt_Ordinal` is `injects_lt_ordinal`, with `InjectsInto` for `card B ≤ card C`; `resize_ordinal` split into `lt_resize`, `isordinal_resize` and `resize_ordinal`, its relation resized by `issmall_hprop` given explicitly, since instance search finds the cumulativity instance first; `resize_ordinal_iso` is `orderiso_resize_ordinal`)
+244. (the isomorphism Coq-HoTT builds inside `hartogs_number'_injection` stated on its own: `seg_image`, `seg_subsets`, `equiv_seg_subsets`, `orderiso_seg_subsets`, with the two directions of the order as lemmas; `proper_subtype_inclusion` is `proper_subset`, `subtype_as_type'` `subset_type`)
+245. (`hartogs_number'` is `hartogs'` over `hartogs_carrier'`; the map of `hartogs_number'_injection` is `hartogs_map`, injective with no ordinal structure on the subsets, only `OrderIso`; `injective_uni_fix` is `isinjective_uni_fix`; `hartogs_equiv` built from its inverse, which unique existence gives, not from a surjective embedding; the injections stated as the kernel's `Injection`)
