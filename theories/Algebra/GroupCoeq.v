@@ -6,7 +6,8 @@
     closure and descends to the coequaliser, uniquely; under Funext
     this is an equivalence of such homomorphisms with the homomorphisms
     out of the coequaliser. A map of parallel pairs induces a
-    homomorphism of coequalisers.
+    homomorphism of coequalisers; identities induce identities,
+    composites composites, and isomorphisms equivalences.
 
     Re-proved from Coq-HoTT Algebra.Groups.GroupCoeq ([GroupCoeq],
     [groupcoeq_in], [groupcoeq_glue], [groupcoeq_rec],
@@ -16,7 +17,10 @@
     closure, as Presentation's presented groups are, rather than an
     amalgamated free product of [B] with itself over [A * A]; so it
     needs neither free products nor [Funext] for its universal
-    property.
+    property. The functor laws of section 3 are re-proved from
+    Algebra.AbGroups.Coequalizer ([functor_ab_coeq_id],
+    [functor_ab_coeq_compose], [grp_iso_ab_coeq]), where upstream
+    states them for abelian groups; they hold for any groups.
 
     Contents:
     1. The coequaliser
@@ -164,3 +168,70 @@ Section Functor.
     : IsGroupHom (groupcoeq_mul f g) (groupcoeq_mul f' g') functor_groupcoeq := _.
 
 End Functor.
+
+(** The identity of a parallel pair induces the identity, and composites
+    induce composites; so isomorphisms of parallel pairs induce
+    equivalences of coequalisers. *)
+Section FunctorLaws.
+
+  Context {A B : Type} {opA : A -> A -> A} {eA : A} {invA : A -> A}
+    {opB : B -> B -> B} {eB : B} {invB : B -> B}
+    `{!IsGroup opA eA invA} `{!IsGroup opB eB invB}
+    (f g : A -> B) `{!IsGroupHom opA opB f} `{!IsGroupHom opA opB g}.
+
+  Lemma functor_groupcoeq_id (z : groupcoeq_carrier f g)
+    : functor_groupcoeq f g f g idmap idmap (fun _ => idpath) (fun _ => idpath) z = z.
+  Proof. revert z. srapply groupcoeq_ind_hprop. intro b. reflexivity. Qed.
+
+  Context {A' B' : Type} {opA' : A' -> A' -> A'} {eA' : A'} {invA' : A' -> A'}
+    {opB' : B' -> B' -> B'} {eB' : B'} {invB' : B' -> B'}
+    `{!IsGroup opA' eA' invA'} `{!IsGroup opB' eB' invB'}
+    (f' g' : A' -> B') `{!IsGroupHom opA' opB' f'} `{!IsGroupHom opA' opB' g'}
+    {A'' B'' : Type} {opA'' : A'' -> A'' -> A''} {eA'' : A''} {invA'' : A'' -> A''}
+    {opB'' : B'' -> B'' -> B''} {eB'' : B''} {invB'' : B'' -> B''}
+    `{!IsGroup opA'' eA'' invA''} `{!IsGroup opB'' eB'' invB''}
+    (f'' g'' : A'' -> B'') `{!IsGroupHom opA'' opB'' f''} `{!IsGroupHom opA'' opB'' g''}
+    (alpha : A -> A') (beta : B -> B') `{!IsGroupHom opB opB' beta}
+    (p : forall a, f' (alpha a) = beta (f a)) (q : forall a, g' (alpha a) = beta (g a))
+    (alpha' : A' -> A'') (beta' : B' -> B'') `{!IsGroupHom opB' opB'' beta'}
+    (p' : forall a, f'' (alpha' a) = beta' (f' a)) (q' : forall a, g'' (alpha' a) = beta' (g' a)).
+
+  Lemma functor_groupcoeq_compose (z : groupcoeq_carrier f g)
+    : functor_groupcoeq f' g' f'' g'' alpha' beta' p' q'
+        (functor_groupcoeq f g f' g' alpha beta p q z)
+      = functor_groupcoeq f g f'' g'' (alpha' o alpha) (beta' o beta)
+          (fun a => p' (alpha a) @ ap beta' (p a)) (fun a => q' (alpha a) @ ap beta' (q a)) z.
+  Proof. revert z. srapply groupcoeq_ind_hprop. intro b. reflexivity. Qed.
+
+End FunctorLaws.
+
+Section FunctorEquiv.
+
+  Context {A B A' B' : Type} {opA : A -> A -> A} {eA : A} {invA : A -> A}
+    {opB : B -> B -> B} {eB : B} {invB : B -> B}
+    {opA' : A' -> A' -> A'} {eA' : A'} {invA' : A' -> A'}
+    {opB' : B' -> B' -> B'} {eB' : B'} {invB' : B' -> B'}
+    `{!IsGroup opA eA invA} `{!IsGroup opB eB invB}
+    `{!IsGroup opA' eA' invA'} `{!IsGroup opB' eB' invB'}
+    (f g : A -> B) `{!IsGroupHom opA opB f} `{!IsGroupHom opA opB g}
+    (f' g' : A' -> B') `{!IsGroupHom opA' opB' f'} `{!IsGroupHom opA' opB' g'}
+    (alpha : A -> A') (beta : B -> B') `{!IsGroupHom opB opB' beta}
+    `{!IsEquiv alpha} `{!IsEquiv beta}
+    (p : forall a, f' (alpha a) = beta (f a)) (q : forall a, g' (alpha a) = beta (g a)).
+
+  Local Instance isgrouphom_groupcoeq_beta_inverse : IsGroupHom opB' opB beta^-1
+    := isgrouphom_inverse beta.
+
+  Theorem isequiv_functor_groupcoeq : IsEquiv (functor_groupcoeq f g f' g' alpha beta p q).
+  Proof.
+    assert (pi : forall a, f (alpha^-1 a) = beta^-1 (f' a)).
+    { intro a. apply (equiv_inj beta). refine ((p _)^ @ ap f' (eisretr alpha a) @ (eisretr beta _)^). }
+    assert (qi : forall a, g (alpha^-1 a) = beta^-1 (g' a)).
+    { intro a. apply (equiv_inj beta). refine ((q _)^ @ ap g' (eisretr alpha a) @ (eisretr beta _)^). }
+    srapply isequiv_adjointify.
+    - exact (functor_groupcoeq f' g' f g alpha^-1 beta^-1 pi qi).
+    - srapply groupcoeq_ind_hprop. intro b. exact (ap (groupcoeq_in f' g') (eisretr beta b)).
+    - srapply groupcoeq_ind_hprop. intro b. exact (ap (groupcoeq_in f g) (eissect beta b)).
+  Qed.
+
+End FunctorEquiv.

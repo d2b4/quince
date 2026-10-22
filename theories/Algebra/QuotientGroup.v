@@ -6,20 +6,25 @@
     homomorphism. A homomorphism [f] sending [N] to the unit factors
     through the quotient by a homomorphism, uniquely. Under Univalence
     the set quotient is effective, so [[x] = [y]] gives [N (x⁻¹ · y)],
-    and the kernel of the projection is [N].
+    and the kernel of the projection is [N]. A quotient of an abelian
+    group is abelian.
 
     Re-proved from Coq-HoTT Algebra.Groups.QuotientGroup
     ([QuotientGroup], [grp_quotient_map], [grp_quotient_rec],
     [grp_quotient_ind_hprop], [equiv_grp_quotient_ump],
     [grp_kernel_quotient_iso]) onto the Quince tower: the quotient of a
     carrier with explicit operations by the coset relation, the group
-    Hierarchy's [Group] record.
+    Hierarchy's [Group] record. The abelian quotient of section 5 is
+    re-proved from Algebra.AbGroups.AbelianGroup ([QuotientAbGroup]),
+    for any normal subgroup, which [isnormal_abelian] gives from any
+    subgroup.
 
     Contents:
     1. The quotient group
     2. The projection
     3. The universal property
     4. Effectiveness under Univalence
+    5. Quotients of abelian groups
 
     Layer: Algebra.
     Dependencies: GroupHom, Subgroup, NormalSubgroup; Hierarchy
@@ -137,3 +142,27 @@ Section Effective.
   Qed.
 
 End Effective.
+
+(** * 5. Quotients of abelian groups *)
+
+(** A quotient of an abelian group is abelian; every subgroup of an
+    abelian group is normal, by [isnormal_abelian]. *)
+Section Abelian.
+
+  Context {A : Type} {op : A -> A -> A} {e : A} {inv : A -> A} `{!IsAbGroup op e inv}
+    (N : A -> Type) `{!IsNormalSubgroup op e inv N}.
+
+  Global Instance isabgroup_quotient
+    : IsAbGroup (qmul (op := op) (e := e) (inv := inv) N) (qone (op := op) (e := e) (inv := inv) N)
+        (qinv (op := op) (e := e) (inv := inv) N).
+  Proof.
+    refine (Build_IsAbGroup _ _ _ _ _ _).
+    srapply Quotient_ind2_hprop. intros x y. exact (ap (qclass (op := op) (inv := inv) N) (abgroup_comm x y)).
+  Qed.
+
+  Definition quotient_abgroup : AbGroup := Build_AbGroup _ _ _ _ isabgroup_quotient.
+
+  Example quotient_abgroup_unit
+    : abgroup_unit quotient_abgroup = qclass (op := op) (inv := inv) N e := idpath.
+
+End Abelian.

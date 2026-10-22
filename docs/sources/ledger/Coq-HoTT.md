@@ -132,6 +132,13 @@
 | HoTT.Algebra.Groups.FreeProduct | `theories/Algebra/AmalgamatedFreeProduct.v` | 797 | reproved [98] |
 | HoTT.Algebra.Groups.ShortExactSequence | `theories/Algebra/GroupExact.v` | 79 | reproved [99] |
 | HoTT.Algebra.Groups.Group (`grp_prod`, `grp_prod_corec`: the direct product of groups, section 5) | `theories/Algebra/Biproduct.v` | 1311 | reproved (the biproduct's componentwise operations, which do not use commutativity, with a group instance) |
+| HoTT.Algebra.AbGroups.AbPullback | `theories/Algebra/AbPullback.v` | 57 | reproved [100] |
+| HoTT.Algebra.AbGroups.AbPushout | `theories/Algebra/AbPushout.v` | 193 | reproved [101] |
+| HoTT.Algebra.AbGroups.Coequalizer (`ab_coeq`, the cokernel of the difference) | `theories/Algebra/AbCoequalizer.v` | 125 | reproved [102] |
+| HoTT.Algebra.AbGroups.Coequalizer (`functor_ab_coeq_id`, `functor_ab_coeq_compose`, `grp_iso_ab_coeq`, for any groups) | `theories/Algebra/GroupCoeq.v` | 125 | reproved [102] |
+| HoTT.Algebra.AbGroups.FreeAbelianGroup | `theories/Algebra/FreeAbelianGroup.v` | 81 | reproved [103] |
+| HoTT.Algebra.AbGroups.AbProjective | `theories/Algebra/AbProjective.v` | 40 | reproved [104] |
+| HoTT.Algebra.AbGroups.AbelianGroup (`QuotientAbGroup`, section 5) | `theories/Algebra/QuotientGroup.v` | 333 | reproved (an instance on the quotient by any normal subgroup of an abelian group) |
 
 Notes:
 
@@ -234,6 +241,11 @@ Notes:
 97. (the quotient of `B` by the normal closure of the `f a · (g a)⁻¹`, not an amalgamated free product over `A * A`; the universal property without `Funext`)
 98. (a presented group over generators `H + K`, not a higher inductive type built from coequalisers on lists; the unit relators left out as consequences; the word induction principles and the wild-category coproduct instance left out; the free product the amalgamation over the trivial group, as upstream)
 99. (exactness for groups through KernelImage's kernel and image, upstream's `IsExact (Tr (-1))`; contractible pointed ends are the trivial group, embeddings injective maps; `equiv_grp_isexact_kernel` the iff with `injective_kernel_trivial`, without `Univalence`; the surjective end new)
+100. (the pullback abelian as an instance on GroupPullback's; stability of epimorphisms stated for surjections, proved for groups, without `Univalence`; the wild-category instances left out)
+101. (uniqueness for any homomorphism restricting to the two maps, in place of `ab_pushout_rec_beta`; embeddings injective maps; `path_ab_pushout` is QuotientGroup's `qclass_path_coset`)
+102. (the abelian coequaliser is GroupCoeq's with an abelian instance, not a second quotient; upstream's cokernel of `-f + g` appears as the equality of the relators' normal closure with the image of `a ↦ f a - g a`; maps, induction and functoriality are GroupCoeq's, for any groups)
+103. (the universal property over carriers with explicit operations, as `IsAbelianization`; the free abelian group the derived quotient of the free group, freeness proved directly, as Quince has no class of free groups; the functor instances left out)
+104. (the class over carriers with explicit operations rather than bundled groups in one universe; `isabprojective_unit` new)
 
 On 2026-10-17 the thirty-one files that imported `canonical_names` only
 for its classes and notations (the `StatsBook/` directory, `Reals/Axioms`,

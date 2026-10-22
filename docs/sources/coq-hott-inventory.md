@@ -23,8 +23,8 @@ Every module is in exactly one of three places:
 - **New node**: an absent row of the map, listed below in the order the
   [selection rule](../process/selecting-sources.md) takes them.
 
-Counts: 169 covered, 17 in existing nodes, 174 in 25 new nodes (since
-2026-10-22, when nodes 1 to 5 landed).
+Counts: 174 covered, 17 in existing nodes, 169 in 24 new nodes (since
+2026-10-22, when nodes 1 to 6 landed).
 Modules are named by their path under Coq-HoTT's `theories/`.
 
 ## How WildCat relates to section 7
@@ -94,6 +94,10 @@ products) are not restated for wild categories with set homs.
 - `Algebra/GroupPullback`, `GroupCoeq`, `AmalgamatedFreeProduct`,
   `GroupExact`: `Algebra/Groups/GrpPullback`, `Algebra/Groups/GroupCoeq`,
   `Algebra/Groups/FreeProduct`, `Algebra/Groups/ShortExactSequence`.
+- `Algebra/AbPullback`, `AbPushout`, `AbCoequalizer`,
+  `FreeAbelianGroup`, `AbProjective`: `Algebra/AbGroups/AbPullback`,
+  `Algebra/AbGroups/AbPushout`, `Algebra/AbGroups/Coequalizer`,
+  `Algebra/AbGroups/FreeAbelianGroup`, `Algebra/AbGroups/AbProjective`.
 - `Algebra/AbHom`, `Biproduct`, `IntPower`, `Cyclic`, and section 16's
   `Tensor/TensorProduct` to `TensorAssoc`: `Algebra/AbGroups/AbHom`,
   `Algebra/AbGroups/Biproduct`, `Algebra/AbGroups/FiniteSum`,
@@ -240,9 +244,8 @@ named, with the same text.
    under "Covered".
 4. Landed 2026-10-22: section 9's groups (b), now under "Covered".
 5. Landed 2026-10-22: section 9's groups (c), now under "Covered".
-6. Section 9, abelian groups (b): `Algebra/AbGroups/AbPullback`,
-   `Algebra/AbGroups/AbPushout`, `Algebra/AbGroups/Coequalizer`,
-   `Algebra/AbGroups/FreeAbelianGroup`, `Algebra/AbGroups/AbProjective`.
+6. Landed 2026-10-22: section 9's abelian groups (b), now under
+   "Covered".
 7. Section 9, rings (b): `Algebra/Rings/Idempotent`,
    `Classes/isomorphisms/rings`.
 8. Section 9, universal algebra (c): `Algebra/Universal/Operation`,
