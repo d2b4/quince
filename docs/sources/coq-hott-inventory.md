@@ -274,6 +274,20 @@ products) are not restated for wild categories with set homs.
   `WildBabyDragon` (section 7's wild categories (g2) and (g3),
   2026-10-22): `WildCat/HomologicalAlgebra`, its chases written by
   hand.
+- `Categories/SigmaCategory`, `SigmaCategoryIso`, `SigmaUnivalent`,
+  `SumCategory`, `StrictCategory`, `SectionCategory` (node 19,
+  2026-10-22):
+  `Categories/Category/Sigma`, `Categories/Category/Sigma/Core`,
+  `Categories/Category/Sigma/OnMorphisms`,
+  `Categories/Category/Sigma/OnObjects`,
+  `Categories/Category/Sigma/Univalent`,
+  `Categories/Category/Subcategory`,
+  `Categories/Category/Subcategory/Full`,
+  `Categories/Category/Subcategory/Wide`, `Categories/Category/Sum`,
+  `Categories/Category/Strict`, `Categories/Functor/Sum`,
+  `Categories/NaturalTransformation/Sum`, `Categories/DiscreteCategory`,
+  `Categories/IndiscreteCategory`, `Categories/CategoryOfSections`,
+  `Categories/CategoryOfSections/Core`.
 
 ## Existing node
 
@@ -381,18 +395,9 @@ named, with the same text.
     `isexact_ext_contra_sixterm_v`); and (b4), `Ext(Z/n, A) ≅ A/n`,
     landed 2026-10-22 in `Algebra/AbIntHom` and `AbExtCyclic`:
     `Algebra/AbSES/SixTerm` (from `cyclic'`), `Spaces/FreeInt`.
-19. Section 7, constructions on precategories:
-    `Categories/Category/Sigma`, `Categories/Category/Sigma/Core`,
-    `Categories/Category/Sigma/OnMorphisms`,
-    `Categories/Category/Sigma/OnObjects`,
-    `Categories/Category/Sigma/Univalent`,
-    `Categories/Category/Subcategory`,
-    `Categories/Category/Subcategory/Full`,
-    `Categories/Category/Subcategory/Wide`, `Categories/Category/Sum`,
-    `Categories/Category/Strict`, `Categories/Functor/Sum`,
-    `Categories/NaturalTransformation/Sum`, `Categories/DiscreteCategory`,
-    `Categories/IndiscreteCategory`, `Categories/CategoryOfSections`,
-    `Categories/CategoryOfSections/Core`, `Categories/DependentProduct`.
+19. Landed 2026-10-22: section 7's constructions on precategories, now
+    under "Covered"; `Categories/DependentProduct` needs `Cat` and the
+    Grothendieck construction and moved to node 24.
 20. Section 7, the precategory of precategories and the exponential laws:
     `Categories/Cat`, `Categories/Cat/Core`, `Categories/Cat/Morphisms`,
     `Categories/DualFunctor`, `Categories/InitialTerminalCategory`,
@@ -456,7 +461,8 @@ named, with the same text.
     `Categories/Grothendieck/PseudofunctorToCat`, `Categories/LaxComma`,
     `Categories/LaxComma/Core`, `Categories/LaxComma/CoreLaws`,
     `Categories/LaxComma/CoreParts`, `Categories/LaxComma/Notations`,
-    `Categories/LaxComma/Utf8`.
+    `Categories/LaxComma/Utf8`, `Categories/DependentProduct` (from node
+    19).
 25. Section 7, profunctors: `Categories/Profunctor`,
     `Categories/Profunctor/Core`, `Categories/Profunctor/Identity`,
     `Categories/Profunctor/Notations`,
