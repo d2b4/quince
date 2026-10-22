@@ -175,7 +175,7 @@ Section Trail.
           rewrite e. linarith. }
       pose proof (pL_sum k) as s. pose proof κ_pos as hk.
       assert (s' : sum_range (fun j => pL (j + t0)%nat) k ≤ K * Ψ t0 / κ).
-      { apply (Rmult_le_reg_pos κ _ _ hk). refine (Rle_rewrite_r _ s).
+      { apply (Rmult_le_reg_l κ _ _ hk). refine (Rle_rewrite_r _ s).
         field_paths.
         assert (h3 : (0 : R) < 3) by (pose proof Rlt_0_2; pose proof Rlt_0_1; linarith).
         split; [exact (Rlt_Req_neq' _ h3) |]. split; [apply Rlt_Req_neq'; linarith |].

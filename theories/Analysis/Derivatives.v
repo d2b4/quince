@@ -154,12 +154,6 @@ Qed.
 
 (** * 5. Derivatives from a quadratic error bound *)
 
-Lemma Rmult_le_reg_r (a b c : R) : 0 < c -> a * c ≤ b * c -> a ≤ b.
-Proof.
-  intros Hc H. destruct (Rle_lt_dec a b) as [Hab | Hba]; [exact Hab |].
-  exact (Empty_rec (Rlt_not_le _ _ (Rmult_lt_compat_r c b a Hc Hba) H)).
-Qed.
-
 (** |q - l| |k| is the error of the linear approximation, for q the
     difference quotient at the increment k. *)
 Lemma quotient_error (f : R -> R) (x l k : R) (n : k <> 0)

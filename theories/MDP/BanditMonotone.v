@@ -43,15 +43,6 @@ Local Open Scope list_scope.
 
 (** * 1. Softmax ratios and an exponential bound *)
 
-Lemma Rmult_le_reg_pos (x a b : R) (hx : 0 < x) (h : x * a ≤ x * b) : a ≤ b.
-Proof.
-  pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hx)) h) as k.
-  assert (e : forall z, / x * (x * z) = z).
-  { intros z. transitivity ((/ x * x) * z); [ring_paths |].
-    rewrite (Rinv_l_left x (Rlt_neq _ hx)). ring_paths. }
-  rewrite !e in k. exact k.
-Qed.
-
 (** [e^{-x} ≤ 1 - x/3] on [[0, 2]], from [e^{-x} (1 + x) ≤ 1]. *)
 Lemma exp_neg_le (x : R) (h0 : 0 ≤ x) (h2 : x ≤ 2) : exp (0 - x) ≤ 1 - x / 3.
 Proof.
@@ -62,7 +53,7 @@ Proof.
   rewrite e in k1.
   assert (hx : 0 < 1 + x) by linarith.
   assert (h3 : (0 : R) < 3) by (pose proof Rlt_0_2; pose proof Rlt_0_1; linarith).
-  apply (Rmult_le_reg_pos (1 + x)); [exact hx |].
+  apply (Rmult_le_reg_l (1 + x)); [exact hx |].
   assert (e2 : (1 + x) * (1 - x / 3) = 1 + x * (2 - x) / 3).
   { field_paths. exact (Rlt_Req_neq' _ h3). }
   rewrite e2.

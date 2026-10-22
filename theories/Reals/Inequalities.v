@@ -206,5 +206,17 @@ Proof.
   refine (Rlt_rewrite_l _ (Rlt_rewrite_r _ (Rmult_lt_compat_l x y z Hx H))); ring_paths.
 Qed.
 
+Lemma Rmult_le_reg_l (x y z : R) : 0 < x -> x * y ≤ x * z -> y ≤ z.
+Proof.
+  intros Hx H. destruct (Rle_lt_dec y z) as [Hyz | Hzy]; [exact Hyz |].
+  exact (Empty_rec (Rlt_not_le _ _ (Rmult_lt_compat_l x z y Hx Hzy) H)).
+Qed.
+
+Lemma Rmult_le_reg_r (a b c : R) : 0 < c -> a * c ≤ b * c -> a ≤ b.
+Proof.
+  intros Hc H. destruct (Rle_lt_dec a b) as [Hab | Hba]; [exact Hab |].
+  exact (Empty_rec (Rlt_not_le _ _ (Rmult_lt_compat_r c b a Hc Hba) H)).
+Qed.
+
 Lemma Rle_0_sqr (x : R) : 0 ≤ x * x.
 Proof. exact (square_nonneg x). Qed.

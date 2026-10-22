@@ -50,7 +50,7 @@ Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance iscommutativemonoid_plus_finitesumring.
 
-(** Facts about products, which [linarith] does not prove. *)
+(** A fact about products, which [linarith] does not prove. *)
 Lemma term_low (pa pp A e f : R) (hpa : 0 ≤ pa) (hA : - e ≤ A) (h : pa * e ≤ pp * f)
   : - (pp * f) ≤ pa * A.
 Proof.
@@ -58,11 +58,6 @@ Proof.
   assert (e1 : pa * - e = - (pa * e)) by ring_paths. rewrite e1 in h1. linarith.
 Qed.
 
-Lemma le_of_mult_le (u v z : R) (hz : 0 < z) (h : u * z ≤ v * z) : u ≤ v.
-Proof.
-  destruct (Rle_lt_dec u v) as [k | k]; [exact k |].
-  destruct (Rlt_not_le _ _ (Rmult_lt_compat_r _ _ _ hz k) h).
-Qed.
 Section Terms.
 
   Context `{Funext} `{ExcludedMiddle} {X : Type} `{Finite X} {A : X -> Type}
@@ -115,7 +110,7 @@ Section Terms.
                   (exp_le _ _ (hL k (leq_trans (leq_nat_max_r K T1) hk)))) as b3.
     pose proof (Rle_trans _ _ _ b1 (Rle_trans _ _ _ b2 b3)) as b.
     rewrite !(exp_weight t reward acts ne γ hγ0 hγ1 μ θ1 x k) in b.
-    refine (le_of_mult_le _ _ _ (softmax_Z_pos acts ne (th k) x) (Rle_rewrite_r _ b)).
+    refine (Rmult_le_reg_r _ _ _ (softmax_Z_pos acts ne (th k) x) (Rle_rewrite_r _ b)).
     ring_paths.
   Qed.
 

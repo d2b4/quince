@@ -116,7 +116,7 @@ Section Lower.
     pose proof (list_length_ge_one l ne) as hK.
     assert (hK0 : 0 < K) by (pose proof Rlt_0_1; linarith).
     assert (hKi : / K ≤ 1).
-    { apply (Rmult_le_reg_pos K _ _ hK0). rewrite (Rmult_comm K (/ K)), (Rinv_l_left _ (Rlt_neq _ hK0)).
+    { apply (Rmult_le_reg_l K _ _ hK0). rewrite (Rmult_comm K (/ K)), (Rinv_l_left _ (Rlt_neq _ hK0)).
       rewrite Rmult_1_r. exact hK. }
     assert (hcc : 0 ≤ c * c /\ c * c ≤ 1).
     { split; [exact (Rle_0_sqr c) |].

@@ -34,7 +34,7 @@
     ProductDivergent, InfiniteProduct, AveragingLimit, PowerProduct;
     Numbers Linarith; Reals Axioms, Ring, Order, Inequalities,
     Archimedean, Abs, Dist, MinMax, Pow; Hierarchy Operations,
-    Notations, Orders, OrderedRing, RangeSum, HPropLattice, Subsets;
+    Notations, Orders, OrderedRing, DecField, RangeSum, HPropLattice, Subsets;
     HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core,
     Spaces.Finite.
 
@@ -42,7 +42,8 @@
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core Spaces.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing DecField RangeSum HPropLattice
+  Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean Abs Dist MinMax Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitOrder ProductDivergent InfiniteProduct AveragingLimit
@@ -81,7 +82,7 @@ Lemma shrink_succ_le (C eps : R) (hC : 0 ≤ C) (heps : 0 ≤ eps) (k : nat) : s
 Proof.
   unfold shrink. rewrite pow_S.
   pose proof (Rinv_pos _ (ltac:(linarith) : 0 < 1 + eps)) as p.
-  pose proof (Rinv_le_contravar _ _ Rlt_0_1 (ltac:(linarith) : 1 ≤ 1 + eps)) as q. rewrite Rinv_one in q.
+  pose proof (Rinv_le_contravar _ _ Rlt_0_1 (ltac:(linarith) : 1 ≤ 1 + eps)) as q. rewrite decfield_inv_one in q.
   pose proof (Rmult_le_pos _ _ hC (pow_le _ k (Rlt_le_incl _ _ p))) as a.
   pose proof (Rmult_le_compat_r _ _ _ a q) as b.
   assert (e : C * (/ (1 + eps) * pow (/ (1 + eps)) k) = / (1 + eps) * (C * pow (/ (1 + eps)) k)) by ring_paths.
@@ -166,7 +167,7 @@ Section Lemma3.
     pose proof (Rinv_pos _ (ltac:(linarith) : (0 : R) < 1 + 1)) as h0.
     assert (h1 : / (1 + 1) < (1 : R)).
     { refine (Rlt_le_trans _ _ _ (Rinv_lt_contravar _ _ Rlt_0_1 (ltac:(linarith) : (1 : R) < 1 + 1)) _).
-      rewrite Rinv_one. exact (Rle_refl 1). }
+      rewrite decfield_inv_one. exact (Rle_refl 1). }
     unfold shrink_eps.
     pose proof (Rmin_l (contraction_margin (g + (1 - g) / 2)) (Rmin (/ INR (S m) / (1 + / INR (S m))) (/ (1 + 1)))) as m1.
     pose proof (Rmin_r (contraction_margin (g + (1 - g) / 2)) (Rmin (/ INR (S m) / (1 + / INR (S m))) (/ (1 + 1)))) as m2.

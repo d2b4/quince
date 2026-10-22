@@ -27,14 +27,14 @@
     MeasurableMap, Borel, SigmaAlgebra; Topology Space, RealMetric;
     Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs,
     AbsTriangle, Archimedean, MinMax; Hierarchy Operations, Notations,
-    Orders, OrderedRing; HoTT Basics, Types, Truncations,
+    Orders, OrderedRing, DecField; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Spaces.Finite.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
+From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing DecField.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Archimedean MinMax.
 From Quince.Topology Require Import Space RealMetric.
 From Quince.Numbers Require Import Linarith.
@@ -70,13 +70,10 @@ Definition clip_factor (n : nat) (C : R) (v : Fin n -> R) : R := / Rmax (/ C * v
 
 Definition clip (n : nat) (C : R) (v : Fin n -> R) : Fin n -> R := fun i => clip_factor n C v * v i.
 
-Lemma Rinv_one : / (1 : R) = 1.
-Proof. field_paths. exact Req_1_neq_0. Qed.
-
 Lemma clip_factor_le_one (n : nat) (C : R) (v : Fin n -> R) : clip_factor n C v ≤ 1.
 Proof.
   unfold clip_factor.
-  exact (transport (fun t => _ ≤ t) Rinv_one (Rinv_le_contravar _ _ Rlt_0_1 (Rmax_r _ _))).
+  exact (transport (fun t => _ ≤ t) decfield_inv_one (Rinv_le_contravar _ _ Rlt_0_1 (Rmax_r _ _))).
 Qed.
 
 Lemma clip_factor_pos (n : nat) (C : R) (v : Fin n -> R) : 0 < clip_factor n C v.
@@ -87,7 +84,7 @@ Section Clip.
 
   Lemma clip_factor_of_le (v : Fin n -> R) (h : vmax_abs n v ≤ C) : clip_factor n C v = 1.
   Proof.
-    unfold clip_factor. refine (ap (fun t => / t) (Rmax_right _ _ _) @ Rinv_one).
+    unfold clip_factor. refine (ap (fun t => / t) (Rmax_right _ _ _) @ decfield_inv_one).
     refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hC)) h) _).
     rewrite (Rinv_l_left C (fun e => Rlt_irrefl _ (transport (Rlt 0) e hC))). exact (Rle_refl 1).
   Qed.

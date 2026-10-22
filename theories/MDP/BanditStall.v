@@ -225,13 +225,13 @@ Section Absurd.
       set (S1 := sum_range (fun k => pL (k + t0)%nat) N) in *.
       set (S2 := sum_range (fun k => G (k + t0)%nat) N) in *.
       assert (h2' : S1 ≤ K * Ψ t0 / κ).
-      { apply (Rmult_le_reg_pos κ _ _ hk). refine (Rle_rewrite_r _ h2).
+      { apply (Rmult_le_reg_l κ _ _ hk). refine (Rle_rewrite_r _ h2).
         field_paths.
         assert (h3' : (0 : R) < 3) by (pose proof Rlt_0_2; pose proof Rlt_0_1; linarith).
         split; [exact (Rlt_Req_neq' _ h3') |]. split; [exact (Rlt_Req_neq' _ hΔ) |].
         split; [exact (Rlt_Req_neq' _ hε) | exact (Rlt_Req_neq' _ hη0)]. }
       assert (h3' : S2 ≤ / ascent_coef η).
-      { apply (Rmult_le_reg_pos (ascent_coef η) _ _ hc). refine (Rle_rewrite_r _ h3).
+      { apply (Rmult_le_reg_l (ascent_coef η) _ _ hc). refine (Rle_rewrite_r _ h3).
         field_paths. exact (Rlt_Req_neq' _ hc). }
       pose proof (Rmult_le_compat_l _ _ _ hK h2') as k1.
       pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ (Rmult_le_pos _ _ hK hK) hC) h3') as k2.

@@ -187,7 +187,7 @@ Section Lower.
       set (A1 := SO (S (k + t1))) in *. set (B1 := SS (S (k + t1))) in *.
       set (P0 := pO (k + t1)) in *. set (P1 := pO (S (k + t1))) in *.
       clearbody A0 B0 A1 B1 P0 P1.
-      apply (Rmult_le_reg_pos ((A0 + B0) * (A1 + B1))).
+      apply (Rmult_le_reg_l ((A0 + B0) * (A1 + B1))).
       { apply Rmult_lt_0_compat; linarith. }
       assert (e0 : (A0 + B0) * (A1 + B1) * P0 = A0 * (A1 + B1)).
       { transitivity (P0 * (A0 + B0) * (A1 + B1)); [ring_paths |]. rewrite s0. reflexivity. }

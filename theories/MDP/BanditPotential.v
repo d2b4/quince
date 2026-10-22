@@ -198,7 +198,7 @@ Section Potential.
     Lemma X_lower (t : nat) : Δ * pL t ≤ K * X t.
     Proof.
       pose proof (bandit_pi_pos l ne (th t) astar) as ps.
-      apply (Rmult_le_reg_pos (p t astar)); [exact ps |].
+      apply (Rmult_le_reg_l (p t astar)); [exact ps |].
       assert (e : p t astar * X t = list_sum (list_map (fun a => (lo a * p t a) * (lo a * p t a)) l)).
       { rewrite <- list_sum_map_mult_l. apply list_sum_map_ext'. intros a.
         rewrite (bandit_pi_ratio l (th t) a astar).
