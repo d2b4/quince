@@ -12,8 +12,10 @@ and a complex-valued function is a pair of real parts, packed in
 (its hint, "Characteristic functions and Lévy's continuity theorem",
 defines `char_fn` from the expectations of `cos (t x)` and `sin (t x)`).
 Quince has no translation invariance of Lebesgue measure and no density
-of continuous functions in `Lᵖ`; both are proposed below, in
-`Measure/`, and several nodes wait on them.
+of continuous functions in `Lᵖ`. Since 2026-10-22 both are rows of
+section 13, "Lebesgue measure on `R` (c)" and "Density in `Lᵖ`"; the
+lemmas proposed for them below are a start on those rows, and several
+nodes here wait on them.
 
 Axler, *Measure, Integration & Real Analysis* (GTM 282, 2020), is read
 in the author's PDF dated 12 June 2026; Lebl, *Basic Analysis II*, in

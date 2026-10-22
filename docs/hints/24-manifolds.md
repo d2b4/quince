@@ -1041,11 +1041,10 @@ Theorem smooth_bump `{ExcludedMiddle} {n : nat} (c : fvec (R := R) n) (r : R) (p
   metrizable; Hausdorff with a countable base is the equivalent
   hypothesis used here, and it is a theorem (Urysohn's metrization) that
   they agree, which Quince does not have.
-- Scope: the row has no forms on manifolds, no orientation and no
-  manifolds with boundary, yet the next row needs all three. They
-  belong in this row or in a new row before the next one; the lead
-  should decide. The Lie bracket of vector fields, needed by the
-  Frobenius row, is not named in any row either.
+- Scope: forms on manifolds, orientations and manifolds with boundary
+  are the two rows after this one, and the Lie bracket is in the vector
+  fields on manifolds row before Frobenius (all added on 2026-10-22).
+  This row keeps its scope.
 - `tangent_space_chart` needs Hadamard's lemma, which is not in any row;
   it is one lemma over section 5's parametric integrals.
 
@@ -1149,11 +1148,10 @@ an `IsChart` whose `Vc` is open in `halfspace`; and
 **Obstacles.**
 
 - Scope, the main obstacle: forms on manifolds, orientations, manifolds
-  with boundary and the integral of a top form over a manifold are in
-  no row. The smooth manifolds row lists charts, maps, tangent spaces,
-  vector fields and partitions of unity only. Either that row grows or
-  a row "Forms and integration on manifolds" goes between it and this
-  one; the lead should raise it with the owner.
+  with boundary and the integral of a top form over a manifold are the
+  forms on manifolds and manifolds with boundary rows (added on
+  2026-10-22), which this row now needs. Until they land, split (a),
+  the half-space case, is the part a batch can build.
 - Sjamaar's theorem is for compactly supported forms on any oriented
   manifold with boundary; the row's "compact" manifolds are the case
   where every form has compact support.
@@ -1313,7 +1311,8 @@ last `m` (the transverse ones).
   two agree (coefficients of a smooth field in a smooth frame are smooth
   by Cramer's rule), but that is a lemma to prove.
 - Scope: the row is the local theorem; the global version (Michor 3.20)
-  needs the smooth manifolds row, and the Lie bracket is named in no row.
+  needs the vector fields on manifolds row (added on 2026-10-22), which
+  holds the Lie bracket on a manifold.
 - `lin_indep` needs `IsLeftModule R (fvec n)` from instance search; the
   scratch file found it with `Algebra/FreeModule` imported.
 

@@ -1407,16 +1407,18 @@ Theorem gelfand_star (a : A) (phi : characters)
   section 12's Tychonoff (b) and the prime ideal principle); it is
   metrisable only for separable `A`. Quince's Stone–Weierstrass theorem
   is for compact metric spaces and real functions, so the surjectivity
-  of the transform needs either separable `A` or a compact Hausdorff,
-  complex form of Stone–Weierstrass (with conjugation), which no row
-  holds.
+  of the transform needs a complex form with conjugation. Section 12's
+  Stone-Weierstrass (c), added on 2026-10-22, is that form on compact
+  metric spaces, which covers separable `A`; non-separable `A` needs a
+  compact Hausdorff form, which no row holds.
 - Step 3's maximal ideals need Zorn or the prime filter class; they
   enter as the hypothesis `maxi`.
 - The row's two targets have no common route: Gelfand duality needs
   section 12's Tychonoff (b) and a complex Stone–Weierstrass theorem,
   the holomorphic calculus needs Banach-valued contour integrals. They
   are better two rows. The corrected row adds Tychonoff (b) as a
-  prerequisite; no row holds a complex Stone–Weierstrass theorem.
+  prerequisite, and since 2026-10-22 also section 12's
+  Stone-Weierstrass (c) and the `C(K, F)` row.
 
 **Split.** (1) characters, Gelfand–Mazur and the transform, steps 1–4;
 (2) C*-algebras and the isometry, step 5; (3) surjectivity, after a

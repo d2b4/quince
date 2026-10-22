@@ -1118,7 +1118,8 @@ al.'s proof is reachable now, the rest is not.
 6. Blocked: the random initialisation (Gaussian `wᵣ(0)`, the
    concentration of `H(0)` around `H^∞`, and the anti-concentration
    that few neurons are near the kink) needs Gaussian vectors in `R`ᵈ
-   and matrix concentration, which no row supplies at `05b6a89`.
+   (section 22's normal family row) and matrix concentration, which no
+   row supplies; the map row names it as a gap.
 7. Blocked: Jacot et al.'s infinite-width limit needs Gaussian process
    limits; a separate far target.
 

@@ -1390,9 +1390,10 @@ Theorem flow_add (s t : R) (x : V) (hs : Rabs s ≤ T) (ht : Rabs t ≤ T) (hst 
 
 - `C [a, b]` is a missing prerequisite: section 27's normed spaces (a)
   lists section 12's Hilbert spaces, `R`ⁿ and `C` as instances, but not
-  `C [a, b]`, and section 12's sup metric is over finite types only. The
-  space belongs to section 27 or 12. It is reported to the lead; this
-  hint proposes `Cab` and builds it as sub-node (g1).
+  `C [a, b]`, and section 12's sup metric is over finite types only. Since
+  2026-10-22 the space is section 27's `C(K, F)` row at `K = [a, b]`,
+  which this row now needs; this hint's `Cab` and sub-node (g1) are a
+  proposal for that row, better built there than as a sub-node here.
 - The row's prerequisite "the inverse function row" is needed only for
   Wang's route to differentiable dependence (step 7). Teschl's route
   needs the mean value inequality of the same row and a Gronwall lemma
