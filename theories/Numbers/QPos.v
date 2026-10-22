@@ -1,0 +1,143 @@
+(** The positive rationals [Qpos], the index set of closeness in a
+    premetric space: a positive rational is determined by its value,
+    so [Qpos] is a set; sums, products, halves and thirds of positive
+    rationals are positive, as are the difference of [q < r] and the
+    minimum of two; and any two positive rationals have a common
+    positive part.
+
+    Re-proved from Coq-HoTT Classes.theory.rationals ([Qpos],
+    [Qpos_plus], [pos_eq], [Qpos_isset], [Qpos_one], [Qpos_mult],
+    [qpos_plus_comm], [Qpos_plus_assoc], [pos_split2], [pos_split3],
+    [Qpos_meet], [Qpos_le_lt_min], [Qpos_lt_min], [Qpos_diff],
+    [Qpos_diff_pr]) onto the Quince tower, over Numbers/Rationals rather
+    than any model of the rationals' interface. Differences: [Qpos] is
+    the subtype [{e : Q & 0 < e}] (moved here from
+    Numbers/ConstructiveReals, which had it first), not a record; the
+    halves and thirds are [qpos_half] and [qpos_third], not division
+    in [Q+]; [qpos_lt_min] takes half the minimum as the common part;
+    the inequalities are by [linarith].
+
+    Contents:
+    1. The positive rationals, and paths between them
+    2. Sums, products and their laws
+    3. Halves and thirds
+    4. Differences, minima and common parts
+
+    Layer: Numbers.
+    Dependencies: Int, Rationals, RationalsRing, RationalsField,
+    RationalsOrder, RationalsOrderedField, RationalsTactic,
+    RationalsMinMax, Linarith; Hierarchy Operations, Notations, Orders,
+    Monoid, Ring, OrderedRing, OrderedField; HoTT Basics, Types;
+    Stdlib Setoid, Field.
+
+    License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
+    verbatim in docs/sources/licenses/Coq-HoTT.md. *)
+
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring OrderedRing
+  OrderedField.
+From Quince.Numbers Require Import Int Rationals RationalsRing RationalsField RationalsOrder
+  RationalsOrderedField RationalsTactic RationalsMinMax Linarith.
+From Stdlib Require Import Setoid Field.
+Local Open Scope hierarchy_scope.
+
+(** * 1. The positive rationals, and paths between them *)
+
+Definition Qpos : Type := { e : Q & 0 < e }.
+
+(** A positive rational is determined by its value. *)
+Definition path_qpos {d e : Qpos} (p : d.1 = e.1) : d = e
+  := path_sigma_hprop d e p.
+
+Global Instance ishset_qpos : IsHSet Qpos := _.
+
+(** * 2. Sums, products and their laws *)
+
+Definition qpos_plus (d e : Qpos) : Qpos
+  := (d.1 + e.1; plus_pos_nonneg d.1 e.1 d.2 (strict_ordered_ring_lt_le 0 e.1 e.2)).
+
+Example qpos_plus_Q
+  : Q_eqb (qpos_plus (frac 1 2 tt; idpath) (frac 1 3 tt; idpath)).1 (frac 1 2 tt + frac 1 3 tt) = true
+  := idpath.
+
+Definition qpos_one : Qpos := (1; strict_ordered_ring_zero_lt_one).
+
+Definition qpos_mult (d e : Qpos) : Qpos
+  := (d.1 * e.1; strict_ordered_ring_mult_pos _ _ d.2 e.2).
+
+Example qpos_mult_Q
+  : Q_eqb (qpos_mult (frac 1 2 tt; idpath) (frac 2 3 tt; idpath)).1 (frac 1 3 tt) = true
+  := idpath.
+
+Lemma qpos_plus_comm (d e : Qpos) : qpos_plus d e = qpos_plus e d.
+Proof. apply path_qpos. cbn. q_ring. Qed.
+
+Lemma qpos_plus_assoc (c d e : Qpos)
+  : qpos_plus c (qpos_plus d e) = qpos_plus (qpos_plus c d) e.
+Proof. apply path_qpos. cbn. q_ring. Qed.
+
+(** * 3. Halves and thirds *)
+
+Definition Q_three : Q := 1 + 1 + 1.
+
+Lemma Q_three_pos : 0 < Q_three.
+Proof. unfold Q_three. linarith. Qed.
+
+Definition qpos_half (e : Qpos) : Qpos
+  := (e.1 / Q_two; strict_ordered_ring_mult_pos _ _ e.2 Q_half_pos).
+
+Definition qpos_third (e : Qpos) : Qpos
+  := (e.1 / Q_three; strict_ordered_ring_mult_pos _ _ e.2
+       (Q_inv_pos Q_three Q_three_pos)).
+
+Example qpos_half_Q
+  : Q_eqb (qpos_half (frac 1 2 tt; idpath)).1 (frac 1 4 tt) = true := idpath.
+Example qpos_third_Q
+  : Q_eqb (qpos_third (frac 1 2 tt; idpath)).1 (frac 1 6 tt) = true := idpath.
+
+Lemma qpos_split2 (e : Qpos) : e = qpos_plus (qpos_half e) (qpos_half e).
+Proof. apply path_qpos. cbn. unfold Q_two. q_field. exact Q_two_Qneq. Qed.
+
+Lemma qpos_split3 (e : Qpos)
+  : e = qpos_plus (qpos_plus (qpos_third e) (qpos_third e)) (qpos_third e).
+Proof.
+  apply path_qpos. cbn. transitivity (e.1 * (Q_three / Q_three)).
+  { rewrite (Q_mult_inv Q_three (Q_pos_ne_zero _ Q_three_pos)). q_ring. }
+  set (t := / Q_three). unfold Q_three. q_ring.
+Qed.
+
+(** * 4. Differences, minima and common parts *)
+
+Lemma Q_sub_pos (q r : Q) (p : q < r) : 0 < r - q.
+Proof. linarith. Qed.
+
+Definition qpos_diff (q r : Q) (p : q < r) : Qpos := (r - q; Q_sub_pos q r p).
+
+Lemma qpos_diff_pr (q r : Q) (p : q < r) : r = q + (qpos_diff q r p).1.
+Proof. cbn. q_ring. Qed.
+
+Example qpos_diff_Q
+  : Q_eqb (qpos_diff (frac 1 3 tt) (frac 1 2 tt) idpath).1 (frac 1 6 tt) = true := idpath.
+
+Definition qpos_min (d e : Qpos) : Qpos := (Q_min d.1 e.1; Q_lt_min 0 _ _ d.2 e.2).
+
+(** [Q_min] decides by an opaque comparison, so its value is an
+    inequality rather than a computation. *)
+Example qpos_min_le (d e : Qpos) : (qpos_min d e).1 ≤ d.1 := Q_min_le_l _ _.
+
+(** Any two positive rationals are a common positive part plus a
+    positive rest. *)
+Lemma qpos_lt_min (a b : Qpos)
+  : { c : Qpos & { ca : Qpos & { cb : Qpos & prod (a = qpos_plus c ca) (b = qpos_plus c cb) } } }.
+Proof.
+  set (c := qpos_half (qpos_min a b)).
+  assert (pc : c.1 < (qpos_min a b).1).
+  { pose proof (qpos_min a b).2 as h. change (0 < Q_min a.1 b.1) in h.
+    change (Q_min a.1 b.1 / Q_two < Q_min a.1 b.1).
+    revert h. generalize (Q_min a.1 b.1). intros x hx. unfold Q_two. linarith. }
+  assert (pa : c.1 < a.1) by exact (Q_lt_le_trans _ _ _ pc (Q_min_le_l _ _)).
+  assert (pb : c.1 < b.1) by exact (Q_lt_le_trans _ _ _ pc (Q_min_le_r _ _)).
+  exists c, (qpos_diff _ _ pa), (qpos_diff _ _ pb). split.
+  - apply path_qpos. exact (qpos_diff_pr _ _ pa).
+  - apply path_qpos. exact (qpos_diff_pr _ _ pb).
+Qed.

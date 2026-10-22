@@ -111,6 +111,9 @@
 | HoTT.Classes.implementations.binary_naturals (the orders of naturals, other_laws, trichotomy) | `theories/Numbers/BinNatOrder.v` | 749 | reproved [81] |
 | HoTT.Classes.implementations.binary_naturals (minus) | `theories/Numbers/BinNatSub.v` | 749 | reproved [81] |
 | HoTT.Classes.implementations.binary_naturals (the map into semirings of naturals) | `theories/Algebra/BinNatInitial.v` | 749 | reproved [82] |
+| HoTT.Classes.theory.rationals (`Q+`: `Qpos` through `Qpos_diff_pr`) | `theories/Numbers/QPos.v` | 617 | reproved [83] |
+| HoTT.Classes.theory.premetric (the classes, approximations, limits, section cauchy) | `theories/Numbers/Premetric.v` | 1054 | reproved [84] |
+| HoTT.Classes.theory.premetric (`Q_close` and the rationals' premetric instance) | `theories/Numbers/PremetricQ.v` | 1054 | reproved [85] |
 
 Notes:
 
@@ -196,6 +199,9 @@ Notes:
 80. (names Quince's: `binnat_of_nat`, `nat_of_binnat` for `binary`, `unary`; `nat_of_binnat` a function preserving the operations rather than the inverse of the equivalence; decidable paths proved by digits before the laws, so set-ness comes from them; the laws are `IsSemiRing`'s and the two commutative monoids')
 81. (`IsTotalOrder` and `IsStrictOrder` with the compatibility laws as lemmas, for upstream's `FullPseudoSemiRingOrder`; the decidable apartness, as for `nat`; `binnat_sub` with its two laws for `CutMinus` and `CutMinusSpec`; multiplicative cancellation through trichotomy)
 82. (targets all semirings; the map by addition alone, `1 + (f n + f n)`, so it is `of_nat` after `nat_of_binnat` with no rearranging and `f_suc` is not needed; initiality as uniqueness among maps preserving 0, 1 and +, as `Numbers/Nat` states it, with no `NaturalsToSemiRing` class)
+83. (`Qpos` the subtype `{e : Q & 0 < e}` over `Numbers/Rationals`, moved from `Numbers/ConstructiveReals`, with no operation instances; halves, thirds and differences as functions, not division in `Q+`; the common part of two is half their minimum)
+84. (the relation `within`, since `close` is `Numbers/ConstructiveReals`' for ordered fields; reflexivity and symmetry fields of `IsPreMetric` stated directly; no `Univalence`; `approx_limit_unique` for `limit_unique`)
+85. (closeness `- e < q - r < e` as upstream; roundedness through `Q_max (q - r) (r - q)` for the absolute value; separation by trichotomy, with no apartness; inequalities by `linarith`)
 
 On 2026-10-17 the thirty-one files that imported `canonical_names` only
 for its classes and notations (the `StatsBook/` directory, `Reals/Axioms`,

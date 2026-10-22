@@ -22,7 +22,7 @@
     [y < z].
 
     Contents:
-    1. Positive rationals and closeness
+    1. Closeness
     2. Cauchy approximations, limits and the Archimedean property
     3. The interface [IsConstructiveReals]
     4. Limits are unique
@@ -31,7 +31,7 @@
     Layer: Numbers.
     Dependencies: Int, Rationals, RationalsRing, RationalsField,
     RationalsOrder, RationalsOrderedField, RationalsTactic,
-    RationalsMinMax, RationalsConstructive, OfQConstructive, Hierarchy
+    RationalsMinMax, RationalsConstructive, OfQConstructive, QPos, Hierarchy
     Operations, Notations, Orders, Apartness, Monoid, Group, Ring, ApartRing,
     Field, ConstructiveField, PseudoOrder, PseudoOrderedRing,
     ConstructiveOrderedField, OrderedRing, OrderedField; HoTT Basics,
@@ -44,20 +44,13 @@ From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoi
   Field ConstructiveField PseudoOrder PseudoOrderedRing ConstructiveOrderedField OrderedRing
   OrderedField.
 From Quince.Numbers Require Import Int Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsTactic RationalsMinMax RationalsConstructive OfQConstructive.
+  RationalsOrderedField RationalsTactic RationalsMinMax RationalsConstructive OfQConstructive QPos.
 From Stdlib Require Import Setoid Field.
 Local Open Scope hierarchy_scope.
 
-(** * 1. Positive rationals and closeness *)
+(** * 1. Closeness *)
 
-Definition Qpos : Type := { e : Q & 0 < e }.
-
-Definition qpos_plus (d e : Qpos) : Qpos
-  := (d.1 + e.1; plus_pos_nonneg d.1 e.1 d.2 (strict_ordered_ring_lt_le 0 e.1 e.2)).
-
-Example qpos_plus_Q
-  : Q_eqb (qpos_plus (frac 1 2 tt; idpath) (frac 1 3 tt; idpath)).1 (frac 1 2 tt + frac 1 3 tt) = true
-  := idpath.
+(** The positive rationals [Qpos] and [qpos_plus] are Numbers/QPos. *)
 
 Section Closeness.
 

@@ -299,7 +299,9 @@ instance, since today's classes take the total `Inv`. After gap 1 and
   `corner_below`, `corner_above`, for `Q_cut_mult`.
 - `Numbers/CutsRing`: `Q_cut_plus`, `of_nat_cut`.
 - `Numbers/CutsOrder`: `Q_cut_lt`, `Q_cut_lt_inv`, `Q_cut_le`.
-- `Numbers/ConstructiveReals`: `Qpos`, `qpos_plus`, `close`,
+- `Numbers/QPos` (since 2026-10-22): `Qpos`, `qpos_plus`, `path_qpos`,
+  `qpos_half`, `qpos_diff`.
+- `Numbers/ConstructiveReals`: `close`,
   `IsCauchyApprox`, `IsLimit`, `IsCofArchimedean`, `Q_quarter_pos`,
   `Q_quarters`, and `limit_unique` (the limit is unique, so the
   instance is a proposition).

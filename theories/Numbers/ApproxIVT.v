@@ -24,7 +24,7 @@
     Dependencies: Rationals,
     RationalsOrder, RationalsOrderedField, RationalsTactic,
     RationalsArchimedean, RationalsMinMax, RationalsConstructive,
-    OfQConstructive, ConstructiveReals, ApproxIVTSteps; Hierarchy
+    OfQConstructive, QPos, ConstructiveReals, ApproxIVTSteps; Hierarchy
     Operations, Notations, Orders, Apartness, Monoid, Group, Ring, ApartRing,
     PseudoOrder, PseudoOrderedRing, LatticeOfOrder,
     ConstructiveOrderedField, OrderedRing, OrderedField; HoTT Basics,
@@ -38,7 +38,7 @@ From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoi
  OrderedField.
 From Quince.Numbers Require Import Rationals RationalsOrder
  RationalsOrderedField RationalsTactic RationalsArchimedean RationalsMinMax
- RationalsConstructive OfQConstructive ConstructiveReals ApproxIVTSteps.
+ RationalsConstructive OfQConstructive QPos ConstructiveReals ApproxIVTSteps.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Intervals and uniform continuity *)

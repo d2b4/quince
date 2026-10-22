@@ -25,6 +25,9 @@ entry when the tool is fixed so that the trap is gone.
   its goal still has evars, as in `Rmin_pos _ _ ltac:(linarith)`;
   `assert` the fact first, or give the goal by a cast,
   `(ltac:(linarith) : 0 < 1 - v)` (2026-10-21).
+- After `generalize t h`, `h` stays in the context with `t` in its
+  type; `linarith` then builds a term that `Qed` rejects ("Illegal
+  application"). `revert h. generalize t.` instead (2026-10-22).
 
 ## ring_paths and field_paths
 
@@ -111,6 +114,11 @@ entry when the tool is fixed so that the trap is gone.
   new generic `Add Ring` sections).
 
 ## Instance search
+
+- A `Plus Qpos` instance made `+` between two `Q` terms elaborate at
+  `Qpos` inside a later argument whose type is `Q`; `Numbers/QPos`
+  therefore gives `Qpos` no operation instances, and its sum is
+  `qpos_plus` (2026-10-22).
 
 - A class binder whose class has class parameters of its own, as
   `` `{Recip A} `` (`Recip` takes `Zero A` and `Apart A`), generalizes

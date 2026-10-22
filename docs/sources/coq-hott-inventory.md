@@ -226,7 +226,9 @@ named, with the same text.
    "Covered".
 3. Section 12, premetric spaces: `Classes/theory/premetric`, with the
    lemmas of `Classes/theory/rationals` on `Q+` and the absolute value
-   that it uses.
+   that it uses. Split in three in the map on 2026-10-22; (a), `Q+`,
+   the classes, limits and `Q`'s instance, landed that day as
+   `Numbers/QPos`, `Premetric`, `PremetricQ`; (b) and (c) remain.
 4. Section 9, groups (b): `Algebra/Groups/Commutator`,
    `Algebra/Groups/Perfect`, `Algebra/AbGroups/Centralizer`,
    `Algebra/AbGroups/Abelianization`.
