@@ -224,6 +224,12 @@ Theorem mcdiarmid (hw : 0 < sum_range (fun k => c k * c k) n) (t : R) (ht : 0 â‰
   branch; eta-expand as `pitfalls.md` (Universes, `stop_le`) says if a
   rewrite fails to match.
 
+- State it for variables in any measurable space `A`, not only `R`:
+  `f : nat -> X -> A` and `g : (nat -> A) -> R`, with `measurable_seq
+  (A := A)`, which takes any `A`. Section 20's Rademacher complexity (a)
+  applies it to samples of feature and label pairs. The statements
+  above are written at `A = R`; only the types change.
+
 **Split.** (b2a) the Doob martingale and McDiarmid with Azuma's
 constant, steps 1â€“5; (b2b) the sharp constant, step 6. (b2a) is one
 batch once S6-16 has landed; (b2b) is a separate batch.
