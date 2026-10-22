@@ -59,7 +59,7 @@ space and the null space read off the echelon form, Theorem 7.1
    `square_invertible_or_kernel` returns.
 3. Steinitz by elimination (2.22). Let `vs : Fin k -> fvec n` be
    independent, each in the span of `ws : Fin l -> fvec n`. The goal
-   `k ≤ l` is a proposition, so `fin_choice` and `strip_truncations`
+   `k ≤ l` is a proposition, so the kernel's `finite_choice` and `strip_truncations`
    give coefficient vectors `C j` with `fvec_rec ws (C j) = vs j`. If
    `l < k`, the `l × k` matrix with columns `C j` has a nonzero kernel
    vector `c` by step 2, and `fvec_rec vs c = fvec_rec ws (C c) = 0`
@@ -152,7 +152,7 @@ Lemma rank_mult_invertible {m n : nat} (E E' : matrix (R := F) m m) (e : matrix_
   `equiv_solutions_kernel`; `LinearMap`: `matrix_inverse`,
   `isequiv_matrix_apply`.
 - `Invertible`: `matrix_invertible_dec`, `fin_of_nat`.
-- `Combinatorics/KFiniteSubtypes.fin_choice` for step 3;
+- the kernel's `Spaces.Finite.Finite.finite_choice` for step 3;
   `Combinatorics/FinSearch.search_fin`.
 
 **Obstacles.**
@@ -161,7 +161,7 @@ Lemma rank_mult_invertible {m n : nat} (E E' : matrix (R := F) m m) (e : matrix_
   computes from `DecidablePaths F`. A subspace given by an arbitrary
   predicate has no computed basis, so bases are built for images and
   kernels only, and elsewhere `has_dim P d` is a hypothesis.
-- `span` is truncated: coefficients come from `fin_choice`, and the
+- `span` is truncated: coefficients come from `finite_choice`, and the
   goals they serve (`≤` on `nat`, `has_dim`) are propositions.
 - Write `lin_indep (R := F)` and `span (R := F)`. A binder `fvec n`
   whose ring is fixed only by a module class can elaborate as a vector

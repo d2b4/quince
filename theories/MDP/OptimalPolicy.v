@@ -35,7 +35,7 @@
     Dependencies: Mdp, BellmanPolicy, BellmanOptimal, Pmf,
     PmfExpectation; Topology Space, Filter, FilterConstructions,
     FilterLimit, Metric, MetricLimit, CompleteMetric, Contraction,
-    SupMetric; Analysis FiniteArgmax; Combinatorics KFiniteSubtypes;
+    SupMetric; Analysis FiniteArgmax;
     Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs,
     Dist; Hierarchy Operations, Notations, Orders,
     Subsets; HoTT Basics, Types, Truncations, Spaces.Nat,
@@ -50,7 +50,6 @@ From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
-From Quince.Combinatorics Require Import KFiniteSubtypes.
 From Quince.Analysis Require Import FiniteArgmax.
 From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Metric
   MetricLimit CompleteMetric Contraction SupMetric.
@@ -141,7 +140,8 @@ Section OptimalPolicy.
   Lemma greedy_merely (W : X -> R) : merely {σ : DecRule & IsGreedy W σ}.
   Proof.
     refine (Trunc_functor (-1) _
-              (finite_choice_merely _ (fun s => argmax_merely (act_value t reward γ W s) (inh s)))).
+              (finite_choice _ (fun _ => tt)
+                 (fun s => argmax_merely (act_value t reward γ W s) (inh s)))).
     intros f. exact (fun s => (f s).1; fun s => (f s).2).
   Qed.
 

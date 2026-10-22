@@ -34,7 +34,7 @@
     Dependencies: SoftmaxOptimal, SoftmaxScores, SoftmaxVanish, SoftmaxLimits,
     SoftmaxRate, SoftmaxGap, SoftmaxPolicy, StochasticPolicy,
     BellmanOptimal, Mdp, Pmf, BanditLists; Analysis Sequences;
-    Combinatorics ListSum, FiniteSum, FiniteSumRing, KFiniteSubtypes;
+    Combinatorics ListSum, FiniteSum, FiniteSumRing;
     Reals Axioms, Ring, Order, Inequalities, Archimedean, MinMax, Dist;
     Numbers Linarith; Hierarchy Operations, Notations, Orders, Ring,
     OrderedRing, OrderedField; HoTT Basics, Types, Truncations,
@@ -46,7 +46,7 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Spaces.N
   Spaces.Finite.Fin Spaces.Finite.Finite ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring OrderedRing
   OrderedField Group.
-From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing KFiniteSubtypes.
+From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean MinMax Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences.
@@ -157,7 +157,7 @@ Section RuleWeight.
   Theorem rule_weight_lower
     : merely {c : R & ((0 < c) * (c ≤ 1) * (forall k x, c ≤ p k x (σ x)))%type}.
   Proof.
-    refine (Trunc_functor (-1) _ (finite_choice_merely _ rule_weight_state)). intros g.
+    refine (Trunc_functor (-1) _ (finite_choice _ (fun _ => tt) rule_weight_state)). intros g.
     destruct (finite_pos_lower (fun x => (g x).1) (fun x => fst (g x).2)) as [c [[hc hc1] hb]].
     exists c. refine ((hc, hc1), _). intros k x. exact (Rle_trans _ _ _ (hb x) (snd (g x).2 k)).
   Qed.

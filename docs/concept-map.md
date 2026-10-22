@@ -36,8 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when the section 4 review recorded S4-8 and
-S4-9. Revise
+Last revised 2026-10-22, when S4-8 was fixed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -118,7 +117,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Finite sums and products over lists and finite types | present | Quince `Hierarchy/RangeSum`, `Combinatorics/ListSum`, `ListSumMap`, `FiniteSum`, `FinSumPermute`, `FiniteSumTypes`, `FiniteSumRing`, `Reals/Sum` (Stdlib `PartSum` names for the StatProofBook route); shapes from Mathlib `Algebra.BigOperators`; UniMath `Combinatorics.FiniteSequences` builds on `stn` and was not followed |
 | Finite types, cardinality, counting | present | Kernel `Spaces.Finite`, `Spaces.Nat.Factorial`, `Spaces.Nat.Binomial` (imported, not re-proved); Quince `Hierarchy/Power` (`Reals/Pow` its facade at `R`), `Combinatorics/Binomial`, `Counting`; original, shapes from Mathlib; UniMath `Combinatorics.StandardFiniteSets` is covered by the kernel's `Fin` and not followed |
 | Graphs: graphs as types of vertices and edges, morphisms of graphs, metric trees | present | Quince `Combinatorics/Graph`, `MetricTree`, `Numbers/NatTree`; UniMath `Combinatorics.Graph`, `MetricTree` (the latter over `Numbers/Nat`'s distance) |
-| Kuratowski-finite types and subtypes, and their closure properties | present | Quince `Combinatorics/FinArith`, `KFiniteTypes`, `KFiniteDecidable`, `KFiniteSubtypes`; UniMath `Combinatorics.KFiniteTypes`, `KFiniteSubtypes` |
+| Kuratowski-finite types and subtypes, and their closure properties | present | Quince `Combinatorics/FinArith`, `KFiniteTypes`, `KFiniteDecidable`, `KFiniteSubtypes`; UniMath `Combinatorics.KFiniteTypes`, `KFiniteSubtypes`; finite choice is the kernel's `Spaces.Finite` `finite_choice` |
 | Compact and searchable types: a type compact when every decidable family over it has a decidable Σ-type; closure under finite products and sums; the finite types compact | absent | Coq-HoTT `Misc.CompactTypes`; Coq-HoTT inventory node 29; needs the bounded-search row |
 
 ## 5. Analysis (`theories/Analysis/`)
@@ -676,20 +675,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 From the section 4 review of 2026-10-22:
 
-- **S4-8. Finite choice is proved again beside the kernel's.**
-  `Combinatorics/KFiniteSubtypes` proves `fin_choice` over `Fin n` and
-  `finite_choice_merely` over a `Finite` type, its header saying
-  upstream's `ischoicebasefiniteset` has no counterpart; the kernel's
-  `Spaces.Finite.Finite` has `finite_choice : HasChoice X` for every
-  `Finite X`, which `MDP/TsitsiklisTheorem3Any` and
-  `Measure/CondExpVector` already cite (passing `fun _ => tt` for its
-  `In purely` argument). Fixing it leaves one finite choice, the
-  kernel's, as the kernel standard asks of what it supplies. Built on
-  it: four uses of `finite_choice_merely`, in `KFiniteSubtypes`' finite
-  unions and `MDP/SoftmaxRuleWeight`, `OptimalPolicy` and
-  `BackwardInduction`. Fix, one batch:
-  delete both, their uses cite `finite_choice`, and the header and the
-  Kuratowski-finite row of section 4 say so.
 - **S4-9. A homomorphism's commuting with a finite sum is proved by
   induction four times.** `LinearAlgebra/DotProduct`'s
   `dot_sum_fin_l`, `MDP/PmfExpectation`'s `pmf_expect_sum_fin`,

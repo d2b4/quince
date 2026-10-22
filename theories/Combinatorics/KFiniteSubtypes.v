@@ -10,16 +10,16 @@
     Lindgren) into the Coq-HoTT foundation. Differences: subtypes are
     the subsets [X -> HProp] of Hierarchy/Subsets with its carrier
     [subset_carrier], where upstream uses MoreFoundations.Subtypes, and
-    unions are that file's suprema and joins; finite choice over
-    [Fin n] is proved here, where upstream uses [ischoicebasefiniteset];
+    unions are that file's suprema and joins; finite choice is the
+    kernel's [finite_choice], where upstream uses
+    [ischoicebasefiniteset];
     the bundled subtype is a record with named projections.
 
     Contents:
     1. Subtypes: carriers, singletons, unions
-    2. Finite choice
-    3. Singletons and unions are K-finite
-    4. The record [KFiniteSubtype]
-    5. Examples
+    2. Singletons and unions are K-finite
+    3. The record [KFiniteSubtype]
+    4. Examples
 
     Layer: Combinatorics.
     Dependencies: KFiniteTypes; Hierarchy Operations, HPropLattice,
@@ -47,28 +47,7 @@ Definition sub_singleton {X : Type} (x : X) : X -> HProp
 Example sup_subset_kfin {X I : Type} (index : I -> X -> HProp) (x : X)
   : sup index x = Build_HProp (merely { i : I & index i x }) := idpath.
 
-(** * 2. Finite choice *)
-
-Definition fin_choice (n : nat)
-  : forall P : Fin n -> Type, (forall k, merely (P k)) -> merely (forall k, P k).
-Proof.
-  induction n as [| n IH]; intros P h.
-  - exact (tr (fun k => Empty_rec k)).
-  - pose proof (IH (fun k => P (inl k)) (fun k => h (inl k))) as g.
-    pose proof (h (inr tt)) as p. strip_truncations.
-    exact (tr (fun k => match k with inl k => g k | inr tt => p end)).
-Defined. (* data: its value is computed with *)
-
-Definition finite_choice_merely {I : Type} `{Finite I} (P : I -> Type)
-  (h : forall i, merely (P i)) : merely (forall i, P i).
-Proof.
-  pose proof (merely_equiv_fin I) as e. strip_truncations.
-  pose proof (fin_choice _ (fun k => P (e^-1 k)) (fun k => h (e^-1 k))) as g.
-  strip_truncations.
-  exact (tr (fun i => eissect e i # g (e i))).
-Defined. (* data: its value is computed with *)
-
-(** * 3. Singletons and unions are K-finite *)
+(** * 2. Singletons and unions are K-finite *)
 
 Definition kfin_singleton {X : Type} (x : X) : KFinStruct (subset_carrier (sub_singleton x)).
 Proof.
@@ -120,7 +99,7 @@ Definition iskfinite_union {X I : Type} `{Finite I} (index : I -> X -> HProp)
   (index_finite : forall i, IsKFinite (subset_carrier (index i)))
   : IsKFinite (subset_carrier (sup index)).
 Proof.
-  pose proof (finite_choice_merely _ index_finite) as h.
+  pose proof (finite_choice _ (fun _ => tt) index_finite) as h.
   pose proof (iskfinite_finite I) as g. strip_truncations.
   exact (tr (kfin_union index g h)).
 Defined. (* data: its value is computed with *)
@@ -150,7 +129,7 @@ Definition iskfinite_binary_union {X : Type} (A B : X -> HProp)
   : IsKFinite (subset_carrier (join A B))
   := iskfinite_from_surjection (sum_carrier_to_binary_union A B) (iskfinite_sum hA hB).
 
-(** * 4. The record [KFiniteSubtype] *)
+(** * 3. The record [KFiniteSubtype] *)
 
 Record KFiniteSubtype (X : Type) := Build_KFiniteSubtype {
   kfs_pred :> X -> HProp ;
@@ -168,7 +147,7 @@ Definition kfinite_subtype_union {X I : Type} `{Finite I} (index : I -> KFiniteS
 Definition kfinite_subtype_singleton {X : Type} (x : X) : KFiniteSubtype X
   := Build_KFiniteSubtype (sub_singleton x) (iskfinite_singleton x).
 
-(** * 5. Examples *)
+(** * 4. Examples *)
 
 Example kfin_singleton_card (x : Bool) : kfin_card (kfin_singleton x) = 1 := idpath.
 
@@ -187,5 +166,3 @@ Example kfin_union_card
   : kfin_card (kfin_union (I := Bool) sub_singleton kfin_bool kfin_singleton) = 2
   := idpath.
 
-Example fin_choice_unit : merely (forall k : Fin 2, Unit)
-  := fin_choice 2 (fun _ => Unit) (fun _ => tr tt).

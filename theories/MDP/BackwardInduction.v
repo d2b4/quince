@@ -32,10 +32,10 @@
     4. Examples
 
     Layer: MDP.
-    Dependencies: FiniteHorizon, Mdp, Pmf, PmfExpectation; Combinatorics
-    KFiniteSubtypes; Analysis FiniteArgmax; Reals Axioms, Ring, Order,
-    Inequalities; Hierarchy Operations, Notations; HoTT Basics, Types,
-    Truncations, Spaces.List, Spaces.Finite.
+    Dependencies: FiniteHorizon, Mdp, Pmf, PmfExpectation; Analysis
+    FiniteArgmax; Reals Axioms, Ring, Order, Inequalities; Hierarchy
+    Operations, Notations; HoTT Basics, Types, Truncations, Spaces.List,
+    Spaces.Finite (finite_choice).
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
@@ -44,7 +44,6 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Spaces.F
   Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
-From Quince.Combinatorics Require Import KFiniteSubtypes.
 From Quince.Analysis Require Import FiniteArgmax.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp FiniteHorizon.
 Local Open Scope hierarchy_scope.
@@ -82,7 +81,7 @@ Section BackwardInduction.
   Existing Instance finite_rules.
 
   Lemma rule_merely : merely (DecRule (A := A)).
-  Proof. exact (finite_choice_merely _ inh). Qed.
+  Proof. exact (finite_choice _ (fun _ => tt) inh). Qed.
 
   Lemma rules_merely (n : nat) : merely (rules n).
   Proof.
