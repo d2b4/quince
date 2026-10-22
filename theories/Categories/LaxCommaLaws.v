@@ -23,16 +23,16 @@
     Coq-HoTT proves each law by generalising over every functor and
     isomorphism in it and moving isomorphisms with its tactics; here
     each is a short chain of cancellations and naturality squares on
-    components. Coq-HoTT assumes that the functors [S a -> T b] form
+    components, with the lemmas of [Pseudofunctor]'s section 4.
+    Coq-HoTT assumes that the functors [S a -> T b] form
     sets for the precategory; only strictness needs it here. The
     notations of Categories.LaxComma.Notations and .Utf8, which choose
     among these precategories by typeclass search, are left out.
 
     Contents:
-    1. Cancelling and exchanging in a right-bracketed composite
-    2. The laws
-    3. The lax and oplax comma precategories
-    4. Slices, coslices and arrows
+    1. The laws
+    2. The lax and oplax comma precategories
+    3. Slices, coslices and arrows
 
     Layer: Categories.
     Dependencies: Category, Functor, NaturalTransformation,
@@ -46,47 +46,7 @@ From HoTT Require Import Basics Types.
 From Quince.Categories Require Import Category Functor NaturalTransformation FunctorCategory
   Iso StrictCategory CatPrecategory Pseudofunctor PseudofunctorCat LaxComma.
 
-(** * 1. Cancelling and exchanging in a right-bracketed composite *)
-
-Local Lemma comp_cancel {X : PreCategory} {a b c : X} (u : hom a b) (v : hom b a) (r : hom a c)
-  : cat_comp u v = cat_id a -> cat_comp u (cat_comp v r) = r.
-Proof. intro e. exact (assoc _ _ _ @ ap (fun t => cat_comp t r) e @ id_left r). Qed.
-
-Local Lemma comp_swap {X : PreCategory} {a b b' c d : X} (u : hom a b) (v : hom b c)
-  (u' : hom a b') (v' : hom b' c) (r : hom c d)
-  : cat_comp u v = cat_comp u' v' -> cat_comp u (cat_comp v r) = cat_comp u' (cat_comp v' r).
-Proof.
-  intro e. exact (assoc _ _ _ @ ap (fun t => cat_comp t r) e @ (assoc _ _ _)^).
-Qed.
-
-Local Lemma fmor_cancel {X Y : PreCategory} (K : Functor X Y) {a b : X} (u : hom a b) (v : hom b a)
-  : cat_comp u v = cat_id a -> cat_comp (fmor K u) (fmor K v) = cat_id (K a).
-Proof. intro e. exact ((fmor_comp K u v)^ @ ap (fmor K) e @ fmor_id K a). Qed.
-
-Section Components.
-
-  Context `{Funext} {X Y : PreCategory} {F G : Functor X Y}.
-
-  Local Lemma iso_retr_at (e : @Iso (functor_precategory X Y) F G) (a : X)
-    : cat_comp (nt_component (iso_inv (iso_is_iso e)) a) (nt_component (iso_mor e) a)
-      = cat_id (G a).
-  Proof. exact (ap (fun t => nt_component t a) (iso_retr (iso_is_iso e))). Qed.
-
-  Local Lemma iso_sect_at (e : @Iso (functor_precategory X Y) F G) (a : X)
-    : cat_comp (nt_component (iso_mor e) a) (nt_component (iso_inv (iso_is_iso e)) a)
-      = cat_id (F a).
-  Proof. exact (ap (fun t => nt_component t a) (iso_sect (iso_is_iso e))). Qed.
-
-End Components.
-
-(** * 2. The laws *)
-
-(** Split the morphisms of functors, drop identities, and bracket to
-    the right, in the precategory [X]. *)
-Local Ltac lc_normalise X :=
-  repeat first [rewrite fmor_comp | rewrite fmor_id | rewrite (id_left (A := X))
-               | rewrite (id_right (A := X)) | rewrite id_left | rewrite id_right];
-  repeat rewrite (assoc' (A := X)).
+(** * 1. The laws *)
 
 Section Laws.
 
@@ -100,7 +60,7 @@ Section Laws.
     refine (path_laxcommamor S T _ _ (assoc _ _ _) (assoc _ _ _) _).
     rewrite !pf_idtomor_assoc.
     apply path_nattrans; intro s; cbn.
-    lc_normalise (T (lc_b z)).
+    pf_normalise (T (lc_b z)).
     rewrite (comp_cancel (X := T (lc_b z)) _ _ _ (fmor_cancel (lc_f z) _ _
                (iso_retr_at (pf_comp S (lc_g m1) (cat_comp (lc_g m2) (lc_g m3))) s))).
     rewrite (comp_cancel (X := T (lc_b z)) _ _ _ (fmor_cancel (lc_f z) _ _
@@ -124,7 +84,7 @@ Section Laws.
     refine (path_laxcommamor S T _ _ (id_left _) (id_left _) _).
     rewrite !pf_idtomor_id_left.
     apply path_nattrans; intro s; cbn.
-    lc_normalise (T (lc_b y)).
+    pf_normalise (T (lc_b y)).
     rewrite (comp_cancel (X := T (lc_b y)) _ _ _ (fmor_cancel (lc_f y) _ _
                (iso_retr_at (pf_comp S (cat_id (lc_a x)) (lc_g m)) s))).
     do 2 apply ap.
@@ -140,7 +100,7 @@ Section Laws.
     refine (path_laxcommamor S T _ _ (id_right _) (id_right _) _).
     rewrite !pf_idtomor_id_right.
     apply path_nattrans; intro s; cbn.
-    lc_normalise (T (lc_b y)).
+    pf_normalise (T (lc_b y)).
     rewrite (comp_cancel (X := T (lc_b y)) _ _ _ (fmor_cancel (lc_f y) _ _
                (iso_retr_at (pf_comp S (lc_g m) (cat_id (lc_a y))) s))).
     apply ap.
@@ -148,7 +108,7 @@ Section Laws.
     exact (nt_natural (iso_mor (pf_id T (lc_b y))) (lc_p m s)).
   Qed.
 
-  (** * 3. The lax and oplax comma precategories *)
+  (** * 2. The lax and oplax comma precategories *)
 
   Definition lax_comma_precategory : PreCategory.
   Proof.
@@ -181,7 +141,7 @@ Section Laws.
 
 End Laws.
 
-(** * 4. Slices, coslices and arrows *)
+(** * 3. Slices, coslices and arrows *)
 
 Section Slices.
 

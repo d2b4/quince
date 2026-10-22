@@ -23,9 +23,9 @@ Every module is in exactly one of three places:
 - **New node**: an absent row of the map, listed below in the order the
   [selection rule](../process/selecting-sources.md) takes them.
 
-Counts: 319 covered, 17 in existing nodes, 24 in 8 new nodes (since
-2026-10-22, when nodes 1 to 11, (c) to (c3) of node 12, nodes 13
-to 23 and (a) and (b) of node 24 landed; `WildCat/SetoidRewrite`, blocked, is counted in node 12).
+Counts: 322 covered, 17 in existing nodes, 21 in 7 new nodes (since
+2026-10-22, when nodes 1 to 11, (c) to (c3) of node 12, and nodes 13
+to 24 landed; `WildCat/SetoidRewrite`, blocked, is counted in node 12).
 Modules are named by their path under Coq-HoTT's `theories/`.
 
 ## How WildCat relates to section 7
@@ -345,6 +345,10 @@ products) are not restated for wild categories with set homs.
   `Categories/LaxComma/Core`, `Categories/LaxComma/CoreLaws`,
   `Categories/LaxComma/CoreParts`, `Categories/LaxComma/Notations`,
   `Categories/LaxComma/Utf8`.
+- `Categories/Grothendieck`, `GrothendieckLaws` (node 24 (c),
+  2026-10-22): `Categories/Grothendieck/ToCat`,
+  `Categories/Grothendieck/PseudofunctorToCat`,
+  `Categories/DependentProduct`.
 
 ## Existing node
 
@@ -483,10 +487,10 @@ named, with the same text.
     (b) pseudonatural transformations and lax comma precategories,
     landed 2026-10-22 in `Categories/PseudonaturalTransformation`,
     `LaxComma` and `LaxCommaLaws` and now under "Covered" (without the
-    typeclass-chosen notations); and (c) the Grothendieck construction:
-    `Categories/Grothendieck/ToCat`,
-    `Categories/Grothendieck/PseudofunctorToCat`,
-    `Categories/DependentProduct` (from node 19).
+    typeclass-chosen notations); and (c) the Grothendieck construction
+    and the dependent product (`DependentProduct` from node 19), landed
+    2026-10-22 in `Categories/Grothendieck` and `GrothendieckLaws` and
+    now under "Covered" (without the notation `Pi`).
 25. Section 7, profunctors: `Categories/Profunctor`,
     `Categories/Profunctor/Core`, `Categories/Profunctor/Identity`,
     `Categories/Profunctor/Notations`,

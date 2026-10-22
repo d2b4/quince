@@ -9,7 +9,8 @@
     associativity and unit paths of [C], which is the form in which a
     later file rewrites with them. The unit precategory carries a
     constant pseudofunctor at each precategory, and the empty
-    precategory a unique one.
+    precategory a unique one. Lemmas for chasing a law through
+    components close the file.
 
     Re-proved from Coq-HoTT Categories.Pseudofunctor.Core
     ([Pseudofunctor]), Categories.Pseudofunctor.RewriteLaws
@@ -28,6 +29,7 @@
     1. Pseudofunctors
     2. The coherence laws solved for the paths of the base
     3. Pseudofunctors out of the unit and empty precategories
+    4. Chasing components
 
     Layer: Categories.
     Dependencies: Category, Functor, NaturalTransformation,
@@ -193,3 +195,47 @@ Section Unit.
     : pseudofunctor_empty x = match x with end := idpath.
 
 End Unit.
+
+(** * 4. Chasing components *)
+
+(** Cancelling and exchanging in a right-bracketed composite, and the
+    inverse laws of a natural isomorphism on components, for laws
+    checked on components. *)
+
+Lemma comp_cancel {X : PreCategory} {a b c : X} (u : hom a b) (v : hom b a) (r : hom a c)
+  : cat_comp u v = cat_id a -> cat_comp u (cat_comp v r) = r.
+Proof. intro e. exact (assoc _ _ _ @ ap (fun t => cat_comp t r) e @ id_left r). Qed.
+
+Lemma comp_swap {X : PreCategory} {a b b' c d : X} (u : hom a b) (v : hom b c)
+  (u' : hom a b') (v' : hom b' c) (r : hom c d)
+  : cat_comp u v = cat_comp u' v' -> cat_comp u (cat_comp v r) = cat_comp u' (cat_comp v' r).
+Proof.
+  intro e. exact (assoc _ _ _ @ ap (fun t => cat_comp t r) e @ (assoc _ _ _)^).
+Qed.
+
+Lemma fmor_cancel {X Y : PreCategory} (K : Functor X Y) {a b : X} (u : hom a b) (v : hom b a)
+  : cat_comp u v = cat_id a -> cat_comp (fmor K u) (fmor K v) = cat_id (K a).
+Proof. intro e. exact ((fmor_comp K u v)^ @ ap (fmor K) e @ fmor_id K a). Qed.
+
+Section Components.
+
+  Context `{Funext} {X Y : PreCategory} {F G : Functor X Y}.
+
+  Lemma iso_retr_at (e : @Iso (functor_precategory X Y) F G) (a : X)
+    : cat_comp (nt_component (iso_inv (iso_is_iso e)) a) (nt_component (iso_mor e) a)
+      = cat_id (G a).
+  Proof. exact (ap (fun t => nt_component t a) (iso_retr (iso_is_iso e))). Qed.
+
+  Lemma iso_sect_at (e : @Iso (functor_precategory X Y) F G) (a : X)
+    : cat_comp (nt_component (iso_mor e) a) (nt_component (iso_inv (iso_is_iso e)) a)
+      = cat_id (F a).
+  Proof. exact (ap (fun t => nt_component t a) (iso_sect (iso_is_iso e))). Qed.
+
+End Components.
+
+(** Split the morphisms of functors, drop identities, and bracket to
+    the right, in the precategory [X]. *)
+Ltac pf_normalise X :=
+  repeat first [rewrite fmor_comp | rewrite fmor_id | rewrite (id_left (A := X))
+               | rewrite (id_right (A := X)) | rewrite id_left | rewrite id_right];
+  repeat rewrite (assoc' (A := X)).
