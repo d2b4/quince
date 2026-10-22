@@ -3,7 +3,8 @@
 Hints for the absent original nodes of section 6 of the
 [concept map](../concept-map.md); [README.md](README.md) says what a
 hint holds. The statements below typecheck, with their proofs
-`Admitted`, against `ade90e2`.
+`Admitted`, against `ade90e2`; the variance-bound form of `bernstein`
+against `5e55066`.
 
 ## Concentration (c): Bernstein's inequality
 
@@ -39,11 +40,12 @@ author's PDF of the first edition (dated 2024-05-20):
    product of expectations, exactly as `Hoeffding.subgaussian_sum` does
    with `expectation_block_prod`; the bounds multiply to
    `exp(g(λ) σ²)`.
-5. Chernoff at `λ = t / (σ² + K t/3)`. Then `1 - λK/3 = σ² / (σ² + Kt/3)`,
-   so `λ K < 3` exactly when `σ² > 0`, and the exponent
-   `-λ t + g(λ) σ²` simplifies to `-(t²/2) / (σ² + K t/3)`. The case
-   `σ² = 0` is excluded by a hypothesis, as `hoeffding` excludes a zero
-   width.
+5. Chernoff at `λ = t / (v + K t/3)`, for any `v > 0` with `σ² ≤ v`.
+   Then `1 - λK/3 = v / (v + Kt/3)`, so `λ K < 3`; since `g(λ) ≥ 0`,
+   `g(λ) σ² ≤ g(λ) v`, and the exponent `-λ t + g(λ) v` simplifies to
+   `-(t²/2) / (v + K t/3)`. State it for such a `v`, not only for
+   `v = σ²`: section 15's sample-complexity node applies it with an
+   upper bound on the variance, and `v = σ²` is the case `σ² > 0`.
 6. The two-sided bound applies step 5 to `-X` and adds, as
    `subgaussian_tail_abs` does.
 
@@ -70,12 +72,14 @@ Theorem bernstein_mgf_sum (n : nat) (lam : R) (hl : Rabs lam * K < 3)
   : IsIntegrable (pmeasure P) (fun x => exp (lam * sum_range (fun k => f k x) n))
     * (expectation P (fun x => exp (lam * sum_range (fun k => f k x) n))
        ≤ exp (bernstein_g K lam * bernstein_variance n)).
-Theorem bernstein (n : nat) (hs : 0 < bernstein_variance n) (t : R) (ht : 0 ≤ t)
+Theorem bernstein (n : nat) (v : R) (hv : 0 < v) (hs : bernstein_variance n ≤ v)
+  (t : R) (ht : 0 ≤ t)
   : P (ge_event (fun x => sum_range (fun k => f k x) n) t)
-    ≤ exp (- (t * t / 2) / (bernstein_variance n + K * t / 3)).
-Theorem bernstein_abs (n : nat) (hs : 0 < bernstein_variance n) (t : R) (ht : 0 ≤ t)
+    ≤ exp (- (t * t / 2) / (v + K * t / 3)).
+Theorem bernstein_abs (n : nat) (v : R) (hv : 0 < v) (hs : bernstein_variance n ≤ v)
+  (t : R) (ht : 0 ≤ t)
   : P (abs_ge_event (fun x => sum_range (fun k => f k x) n) t)
-    ≤ 2 * exp (- (t * t / 2) / (bernstein_variance n + K * t / 3)).
+    ≤ 2 * exp (- (t * t / 2) / (v + K * t / 3)).
 ```
 
 **Already in Quince.**
