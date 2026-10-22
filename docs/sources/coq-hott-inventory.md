@@ -23,8 +23,8 @@ Every module is in exactly one of three places:
 - **New node**: an absent row of the map, listed below in the order the
   [selection rule](../process/selecting-sources.md) takes them.
 
-Counts: 158 covered, 17 in existing nodes, 185 in 29 new nodes (since
-2026-10-22, when node 1 landed; `Classes/theory/rationals`, split
+Counts: 159 covered, 17 in existing nodes, 184 in 28 new nodes (since
+2026-10-22, when nodes 1 and 2 landed; `Classes/theory/rationals`, split
 between "Covered" and node 3, is counted in node 3).
 Modules are named by their path under Coq-HoTT's `theories/`.
 
@@ -181,6 +181,8 @@ products) are not restated for wild categories with set homs.
   `RationalsInterfaceOrder` (number-system interfaces (b), 2026-10-22):
   `Classes/interfaces/rationals`, `Classes/interfaces/round`, and of
   `Classes/theory/rationals` the order, averages and density.
+- `Numbers/BinNat`, `BinNatSemiRing`, `BinNatOrder`, `BinNatSub`,
+  `Algebra/BinNatInitial` (section 2's binary naturals, 2026-10-22): `Classes/implementations/binary_naturals`.
 
 ## Existing node
 
@@ -220,7 +222,8 @@ named, with the same text.
    integers and (b) the rationals, now under "Covered"; the lemmas of
    `Classes/theory/rationals` on `Q+` and the absolute value moved to
    node 3.
-2. Section 2, binary naturals: `Classes/implementations/binary_naturals`.
+2. Landed 2026-10-22: section 2's binary naturals, now under
+   "Covered".
 3. Section 12, premetric spaces: `Classes/theory/premetric`, with the
    lemmas of `Classes/theory/rationals` on `Q+` and the absolute value
    that it uses.

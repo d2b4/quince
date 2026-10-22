@@ -106,6 +106,11 @@
 | HoTT.Classes.interfaces.rationals (`RationalsToField`), Classes.interfaces.canonical_names (`FieldCharacteristic`) | `theories/Algebra/RationalsToField.v` | 28 | reproved [77] |
 | HoTT.Classes.interfaces.rationals | `theories/Algebra/RationalsInterface.v` | 28 | reproved [78] |
 | HoTT.Classes.interfaces.round, Classes.theory.rationals (order, averages, density) | `theories/Algebra/RationalsInterfaceOrder.v` | 630 | reproved [79] |
+| HoTT.Classes.implementations.binary_naturals (basics, binary_equiv, semiring_struct, decidable) | `theories/Numbers/BinNat.v` | 749 | reproved [80] |
+| HoTT.Classes.implementations.binary_naturals (semiring_laws) | `theories/Numbers/BinNatSemiRing.v` | 749 | reproved [80] |
+| HoTT.Classes.implementations.binary_naturals (the orders of naturals, other_laws, trichotomy) | `theories/Numbers/BinNatOrder.v` | 749 | reproved [81] |
+| HoTT.Classes.implementations.binary_naturals (minus) | `theories/Numbers/BinNatSub.v` | 749 | reproved [81] |
+| HoTT.Classes.implementations.binary_naturals (the map into semirings of naturals) | `theories/Algebra/BinNatInitial.v` | 749 | reproved [82] |
 
 Notes:
 
@@ -188,6 +193,9 @@ Notes:
 77. (characteristic zero the property class `IsCharZero`, every `of_nat (S n)` nonzero; the targets decidable fields; the map is `LocalizationRec`'s `loc_rec` over `RationalsLocalization`'s localisation, not a class field)
 78. (classes `RationalsToField` and `IsRationals` after `Algebra/Integers`, the order `IsOrderedField`; uniqueness, equivalence of models and the retract re-proved on the pattern of Classes.theory.integers, which upstream has for the integers only)
 79. (the order through `of_Q` and `Numbers/OfQOrder`; `RoundUpStrict` stated for any ordered ring, a model's instance by bounded search over `Q_archimedean`; averages by `linarith`; the lemmas on `Q+` and the absolute value not ported here, left to inventory node 3)
+80. (names Quince's: `binnat_of_nat`, `nat_of_binnat` for `binary`, `unary`; `nat_of_binnat` a function preserving the operations rather than the inverse of the equivalence; decidable paths proved by digits before the laws, so set-ness comes from them; the laws are `IsSemiRing`'s and the two commutative monoids')
+81. (`IsTotalOrder` and `IsStrictOrder` with the compatibility laws as lemmas, for upstream's `FullPseudoSemiRingOrder`; the decidable apartness, as for `nat`; `binnat_sub` with its two laws for `CutMinus` and `CutMinusSpec`; multiplicative cancellation through trichotomy)
+82. (targets all semirings; the map by addition alone, `1 + (f n + f n)`, so it is `of_nat` after `nat_of_binnat` with no rearranging and `f_suc` is not needed; initiality as uniqueness among maps preserving 0, 1 and +, as `Numbers/Nat` states it, with no `NaturalsToSemiRing` class)
 
 On 2026-10-17 the thirty-one files that imported `canonical_names` only
 for its classes and notations (the `StatsBook/` directory, `Reals/Axioms`,
