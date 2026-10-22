@@ -36,7 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when wild categories (e) landed. Revise
+Last revised 2026-10-22, when the section 6 review recorded S6-17 to
+S6-20. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -677,4 +678,70 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+From the section 6 review of 2026-10-22:
+
+- **S6-17. The central limit theorem's step is proved twice.**
+  `Probability/CentralLimit`'s `stein_term_bound`, `stein_step` and
+  `clt_bound` and `LindebergBound`'s `row_term_bound`, `row_step` and
+  `row_bound` are the same argument, each about 150 lines: split `W`
+  at the left-out term by `IndependentLeaveOut`'s `leave_out_moments`,
+  build the measurability and integrability of `g (Wᵢ)`, `g' (Wᵢ)` and
+  `Wᵢ`'s products in place, compare `E g' (W)` with `E g' (Wᵢ)`, bound
+  the Taylor remainder `fᵢ (g (W) - g (Wᵢ) - g' (Wᵢ) fᵢ)`, sum over `i`
+  with `E [W g (W)] = Σ E [fᵢ g (W)]`, and close with `SteinBound`'s
+  solution. They differ only in the remainder's bound (the third
+  moment, against the split at `ε` of `taylor_remainder_split`) and in
+  `CentralLimit`'s scaling `normalized_sum f n = row_sum (f / √n) n`.
+  Fixing it gives one step for a row, with the remainder and the
+  `g'` comparison left as terms, of which each file is an instance;
+  both files fall under the line guideline, and the delta method and
+  section 22's asymptotic-normality rows, which need further variants
+  of the step, get it once. Builds on it: `Lindeberg` and section 6's
+  convergence rows. Fix: one batch, a new `Probability/SteinRow` with
+  the row step, and the two files rewritten over it with their
+  theorems' statements kept.
+- **S6-18. `Probability/IndependentBlockSigma` is imported by no file
+  and named in no map row, and `IndependentLeaveOut` repeats it.** Fix
+  S6-16 (`4918a55`) moved the π-λ results there when `IndependentBlock`
+  stopped using them; `IndependentLeaveOut` then restated all five
+  (`leave_out_event`, `measurable_leave_out`, `leave_out_independent`,
+  `generated_leave_out_independent`, `measurable_leave_out_term`)
+  with the selection `all_but i` in place of `fun _ => true`, its
+  header saying that it follows the other file. Both are one statement
+  over a selection `s : nat → Bool` of indices below `n` and an index
+  `j` that `s` leaves out (`s j = false`, or `n ≤ j`). Fixing it removes
+  a dead file and makes a third grouping (the indices but one block,
+  for the Doob martingale of Concentration (b2)) an instance. Builds on
+  it: `CentralLimit`, `LindebergBound`, `Lindeberg`. Fix: one batch, the
+  four lemmas over a selection in `IndependentBlockSigma` (renamed for
+  its subject), `IndependentLeaveOut` over them; the universe notes of
+  backlog line 2026-10-21 (the `HasTrChoice 0 nat` it still takes)
+  apply, so keep each measurability proof where it is used.
+- **S6-19. `Probability/SteinBound` has 520 lines on three subjects.**
+  The standard normal and its Mills-ratio tail bound (`std_normal` to
+  `stein_tail`, lines 56–270), the bounded solutions of Stein's
+  equation (`bounded_times_normal` to `solution_deriv_bound`), and the
+  normal expectation and the solution's derivatives (`improper_of_limits`
+  to `stein_solution`). It is the longest file of the library; the
+  standards script warns on it. Fixing it lets section 22's normal
+  family row import the tail bound without Stein's equation. Builds on
+  it: `CentralLimit`, `Lindeberg`, `LindebergBound`. Fix: one batch,
+  split by those subjects into `NormalTail`, `SteinBounded` and
+  `SteinSolution` (or names the hierarchy prefers), every statement
+  kept; `std_normal`, which is `NormalDensity`'s `normal 0 1`, moves to
+  `NormalDensity`.
+- **S6-20. Facts about `Rmax`, `Rmin` and `clamp` are proved in
+  `Probability/` and again elsewhere.** `Probability/Ramp`'s
+  `Rmax_dist`, `Rmin_dist` and `clamp_dist` (each 1-Lipschitz) use only
+  `Reals/MinMax` and `Dist`, and `continuity_pt_clamp` only
+  `Analysis/Continuity`; `MDP/TsitsiklisNorm`'s `Rmax_one_dist` is
+  `Rmax_dist` at `1` up to `Rmax_comm`; `NoiseMoment`'s
+  `unit_clamp_abs` is the bound `Ramp`'s `ramp_abs` derives again;
+  `ConvergenceInProbability`'s `Un_cv_squeeze_0` is
+  `Analysis/LimitOrder`'s `Un_cv_squeeze` with the constant sequence `0`
+  below. Fixing it puts the clamp laws beside `clamp` in
+  `Reals/MinMax`, where section 14's projections and section 15's
+  clipped updates look for them. Builds on it: `WeakDistribution`,
+  `WeakConverse`, `StepApprox`, the MDP stochastic-approximation files.
+  Fix: one batch, the four laws moved to `Reals/MinMax` and
+  `Analysis/Continuity`, the three copies replaced by them.
