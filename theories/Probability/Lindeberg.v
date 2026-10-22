@@ -21,7 +21,7 @@
     1. The limit
 
     Layer: Probability.
-    Dependencies: LindebergBound, Independence, LebesgueExpectation,
+    Dependencies: SteinRow, LindebergBound, Independence, LebesgueExpectation,
     ProbabilityMeasure, Density, NormalDensity; Measure MeasurableMap,
     Borel, Integrable, SigmaAlgebra; Analysis Derivatives, Sequences; Reals
     Axioms, Ring, Order, Inequalities, Abs, Dist; Numbers Linarith;
@@ -36,7 +36,7 @@ From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Integrable.
 From Quince.Analysis Require Import Derivatives Sequences.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
-  Density NormalDensity LindebergBound.
+  Density NormalDensity SteinRow LindebergBound.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 

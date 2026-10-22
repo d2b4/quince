@@ -7,12 +7,11 @@
     ([clt_bound]); so [E h (W)] tends to [c] ([central_limit]).
 
     The bounded solution [f] of [f' (w) - w f (w) = h (w) - c]
-    (SteinBound) turns [E h (W) - c] into [E [f' (W) - W f (W)]].
-    With [Wᵢ] the sum without [Xᵢ], divided by [√n], independent of
-    [Xᵢ] (IndependentLeaveOut), [E [Xᵢ f (W)]] is
-    [E [Xᵢ r] + E [Xᵢ] E f (Wᵢ) + E [Xᵢ²] E f' (Wᵢ) / √n], where
-    [|r| ≤ |f''| Xᵢ² / (2 n)] by Taylor's bound (DerivativeBound); and
-    [|E f' (W) - E f' (Wᵢ)| ≤ |f''| E |Xᵢ| / √n] with [E |Xᵢ| ≤ 1].
+    (SteinBound) turns [E h (W) - c] into [E [f' (W) - W f (W)]]
+    (SteinRow's [stein_transfer]). SteinRow's row step, for the
+    unscaled row and [y ↦ f (y / √n)], whose second derivative is
+    [f'' (y / √n) / n], bounds each term by the Taylor remainder
+    [|f''| |Xᵢ|³ / (2 n)] and [|f''| E |Xᵢ| / n] with [E |Xᵢ| ≤ 1].
     Summing over [i], [E [W f (W)]] is within
     [|f''| (1 + β / 2) / √n] of [E f' (W)] ([stein_step]).
 
@@ -27,20 +26,19 @@
     not be identically distributed.
 
     Contents:
-    1. The normalised sum and its leave-out sums
-    2. One term
-    3. Stein's step
-    4. The bound and the limit
-    5. Examples
+    1. The normalised sum
+    2. Stein's step
+    3. The bound and the limit
+    4. Examples
 
     Layer: Probability.
-    Dependencies: SteinBound, IndependentLeaveOut, IndependentSimple,
+    Dependencies: SteinRow, SteinTransfer, SteinBound, IndependentLeaveOut, IndependentSimple,
     IndependentProduct, Independence, LebesgueExpectation,
     ProbabilityMeasure, VarianceSum, Density, NormalDensity; Measure
     MeasurableReal, MeasurableMap, Integrable, Borel, SigmaAlgebra;
     Analysis Sqrt, Sequences, Continuity, Derivatives,
     DerivativeBound, AbsoluteSeries, LimitAlgebra, LimitOrder,
-    SeriesThresholds; Reals Axioms, Ring, Order, Inequalities, Abs,
+    SeriesThresholds, ChainRule; Reals Axioms, Ring, Order, Inequalities, Abs,
     AbsTriangle, Dist, MinMax, Archimedean; Numbers Linarith;
     Hierarchy Operations, Notations, Orders, RangeSum;
     HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core,
@@ -54,25 +52,21 @@ From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle 
   Archimedean.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable.
 From Quince.Analysis Require Import Sequences Continuity Derivatives Sqrt DerivativeBound
-  AbsoluteSeries LimitAlgebra LimitOrder SeriesThresholds.
+  AbsoluteSeries LimitAlgebra LimitOrder SeriesThresholds ChainRule.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
   IndependentSimple IndependentProduct VarianceSum IndependentLeaveOut Density NormalDensity
-  SteinBound.
+  SteinBound SteinRow SteinTransfer.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
-(** * 1. The normalised sum and its leave-out sums *)
+(** * 1. The normalised sum *)
 
 (** [(X 0 + ... + X (n-1)) / √n]. *)
 Definition normalized_sum {X : Type} (f : nat -> X -> R) (n : nat) (x : X) : R
   := sum_range (fun k => f k x) n / sqrt (INR n).
-
-(** The same without [X i]. *)
-Definition leave_out_normalized {X : Type} (f : nat -> X -> R) (n i : nat) (x : X) : R
-  := leave_out_sum f n i x / sqrt (INR n).
 
 Section CentralLimit.
 
@@ -87,25 +81,9 @@ Section CentralLimit.
     (hvar : forall k, expectation P (fun x => f k x * f k x) = 1)
     (hbeta : forall k, expectation P (fun x => Rabs (f k x) * (f k x * f k x)) ≤ beta).
 
-  Lemma normalized_split (n i : nat) (lt : (i < n)%nat) (x : X)
-    : normalized_sum f n x = leave_out_normalized f n i x + f i x / sqrt (INR n).
-  Proof.
-    unfold normalized_sum, leave_out_normalized, leave_out_sum.
-    rewrite (leave_out_split (fun k => f k x) n i lt). ring_paths.
-  Qed.
-
   Global Instance measurable_normalized (n : nat) : IsMeasurableMap (normalized_sum f n).
   Proof.
     pose proof (measurable_sum_range f hm n).
-    exact (measurable_real_mult _ (fun _ => / sqrt (INR n))).
-  Qed.
-
-  Global Instance measurable_leave_out_normalized (n i : nat)
-    : IsMeasurableMap (leave_out_normalized f n i).
-  Proof.
-    assert (mt : forall k, IsMeasurableMap (fun x => if all_but i k then f k x else 0)).
-    { intro k. destruct (all_but i k); [exact (hm k) | exact (measurable_real_const 0)]. }
-    pose proof (measurable_sum_range _ mt n).
     exact (measurable_real_mult _ (fun _ => / sqrt (INR n))).
   Qed.
 
@@ -136,232 +114,123 @@ Section CentralLimit.
     rewrite e. apply Rle_refl.
   Qed.
 
-  (** [|E Y - E Z| ≤ E D] when [|Y - Z| ≤ D] pointwise. *)
-  Lemma expectation_dist_le (Y Z D : X -> R) `{!IsIntegrable (pmeasure P) Y}
-    `{!IsIntegrable (pmeasure P) Z} `{!IsIntegrable (pmeasure P) D}
-    (h : forall x, Rabs (Y x - Z x) ≤ D x)
-    : Rabs (expectation P Y - expectation P Z) ≤ expectation P D.
+  (** * 2. Stein's step *)
+
+  (** The row step of SteinRow for [y ↦ g (y / √n)], whose derivatives
+      are [g' (y / √n) / √n] and [g'' (y / √n) / n]: each term is within
+      [|g''| (β / 2 + 1) / n] of [E g' (W) / √n]. *)
+  Theorem stein_step (g g1 g2 : R -> R) (B0 B1 B2 : R)
+    (hd0 : forall w, derivable_pt_lim g w (g1 w)) (hd1 : forall w, derivable_pt_lim g1 w (g2 w))
+    (b0 : forall w, Rabs (g w) ≤ B0) (b1 : forall w, Rabs (g1 w) ≤ B1)
+    (b2 : forall w, Rabs (g2 w) ≤ B2) (n : nat) (hn : (0 < n)%nat)
+    : Rabs (expectation P (fun x => g1 (normalized_sum f n x))
+            - expectation P (fun x => normalized_sum f n x * g (normalized_sum f n x)))
+      ≤ B2 * (1 + beta / 2) / sqrt (INR n).
   Proof.
-    pose proof (integrable_opp (pmeasure P) Z).
-    pose proof (integrable_plus (pmeasure P) Y (fun x => - Z x)) as i1.
-    pose proof (integrable_abs (pmeasure P) (fun x => Y x + - Z x)).
-    assert (e : expectation P Y - expectation P Z = expectation P (fun x => Y x + - Z x)).
-    { rewrite (expectation_plus P Y (fun x => - Z x)), (expectation_opp P Z). reflexivity. }
-    rewrite e. refine (Rle_trans _ _ _ (expectation_abs_le P _) _).
-    exact (expectation_mono P _ _ h).
+    set (s := sqrt (INR n)).
+    assert (hs : 0 < s) by exact (sqrt_lt_pos _ (INR_lt 0 n hn)).
+    assert (ss : s * s = INR n) by exact (sqrt_sqrt _ (INR_nonneg n)).
+    assert (sp : 0 ≤ / s) by exact (Rlt_le_incl _ _ (Rinv_pos _ hs)).
+    assert (B2p : 0 ≤ B2) by exact (Rle_trans _ _ _ (Rabs_pos _) (b2 0)).
+    (* The rescaled [g] and its derivatives. *)
+    assert (aff : forall (u : R -> R) (l w : R), derivable_pt_lim u (w / s) l
+                  -> derivable_pt_lim (fun y => u (y / s)) w (/ s * l)).
+    { intros u l w hu.
+      assert (e0 : w / s = 0 + w * / s) by ring_paths. rewrite e0 in hu.
+      pose proof (derivable_pt_lim_affine u 0 (/ s) w l hu) as d.
+      assert (e1 : (fun t => u (0 + t * / s)) = (fun y => u (y / s)))
+        by (apply path_forall; intro y; apply ap; ring_paths).
+      assert (e2 : l * / s = / s * l) by ring_paths.
+      rewrite e1, e2 in d. exact d. }
+    set (G := fun y => g (y / s)). set (G1 := fun y => / s * g1 (y / s)).
+    set (G2 := fun y => / s * (/ s * g2 (y / s))).
+    assert (dG : forall w, derivable_pt_lim G w (G1 w)) by (intro w; exact (aff g _ w (hd0 _))).
+    assert (dG1 : forall w, derivable_pt_lim G1 w (G2 w)).
+    { intro w. unfold G1, G2.
+      exact (derivable_pt_lim_scal (/ s) _ w _ (aff g1 _ w (hd1 _))). }
+    assert (absB : forall c y, 0 ≤ c -> Rabs (c * y) = c * Rabs y)
+      by (intros c y hc; rewrite Rabs_mult, (Rabs_pos_eq c hc); reflexivity).
+    assert (bG : forall w, Rabs (G w) ≤ B0) by (intro w; exact (b0 _)).
+    assert (bG2 : forall w, Rabs (G2 w) ≤ / s * (/ s * B2)).
+    { intro w. unfold G2. rewrite (absB _ _ sp), (absB _ _ sp).
+      exact (Rmult_le_compat_l _ _ _ sp (Rmult_le_compat_l _ _ _ sp (b2 _))). }
+    assert (bG1 : forall w, Rabs (G1 w) ≤ / s * B1).
+    { intro w. unfold G1. rewrite (absB _ _ sp). exact (Rmult_le_compat_l _ _ _ sp (b1 _)). }
+    set (K := B2 * (1 + beta / 2) / (s * s)).
+    (* One term: the remainder is at most [|g''| |Xᵢ|³ / (2 n)]. *)
+    assert (tb : forall i, (i < n)%nat ->
+                 Rabs (expectation P (fun x => f i x * G (row_sum f n x))
+                       - expectation P (fun x => f i x * f i x)
+                         * expectation P (fun x => G1 (row_sum f n x))) ≤ K).
+    { intros i lt.
+      pose proof (hint3 i).
+      pose proof (integrable_scal (pmeasure P) (/ s * (/ s * B2) / 2) _ (IsIntegrable0 := hint3 i)).
+      refine (Rle_trans _ _ _ (stein_row_term P f hm hi hint1 hint2 hmean G G1 G2 B0 (/ s * B1)
+                (/ s * (/ s * B2)) dG dG1 bG bG1 bG2 n i lt
+                (fun x => / s * (/ s * B2) / 2 * (Rabs (f i x) * (f i x * f i x))) _) _).
+      - intros w x. rewrite Rabs_mult.
+        refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (Rabs_pos _)
+                  (taylor1_bound G G1 G2 _ dG dG1 bG2 w (f i x))) _).
+        apply Rle_of_eq. ring_paths.
+      - rewrite (expectation_scal P _ _), (hvar i).
+        pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ (Rmult_le_pos _ _ sp
+                      (Rmult_le_pos _ _ sp B2p)) (Rlt_le_incl _ _ (Rinv_pos _ Rlt_0_2))) (hbeta i)).
+        pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ sp (Rmult_le_pos _ _ sp B2p))
+                      (abs_moment_le i)).
+        assert (e : K = / s * (/ s * B2) / 2 * beta + 1 * (/ s * (/ s * B2) * 1))
+          by (unfold K; field_paths; constructor; apply Rlt_Req_neq'; [exact hs | exact Rlt_0_2]).
+        rewrite e. linarith. }
+    pose proof (stein_row_sum P f hm hint1 G G1 B0 dG bG n (fun _ => K) tb) as t.
+    (* [Σ E Xᵢ² = n], [E G' (W) = E g' (W / √n) / √n] and
+       [E [W G (W)] = √n E [(W / √n) g (W / √n)]]. *)
+    assert (ev : sum_range (fun k => expectation P (fun x => f k x * f k x)) n = s * s).
+    { rewrite (path_forall _ (fun _ => 1) hvar), sum_range_const, ss, INR_of_nat. ring_paths. }
+    pose proof (fun w => derivable_continuous_pt _ w _ (hd0 w)) as cg.
+    pose proof (fun w => derivable_continuous_pt _ w _ (hd1 w)) as cg1.
+    pose proof (measurable_normalized n).
+    pose proof (measurable_real_continuous (normalized_sum f n) g1
+                  (IsContinuous0 := iscontinuous_of_pt g1 cg1)).
+    pose proof (integrable_bounded P _ B1 (fun x => b1 (normalized_sum f n x))).
+    assert (eg1 : expectation P (fun x => G1 (row_sum f n x))
+                  = / s * expectation P (fun x => g1 (normalized_sum f n x)))
+      by exact (expectation_scal P (/ s) _).
+    pose proof (measurable_real_continuous (normalized_sum f n) g
+                  (IsContinuous0 := iscontinuous_of_pt g cg)).
+    pose proof (fun k => integrable_abs (pmeasure P) (f k) (IsIntegrable0 := hint1 k)) as iab.
+    pose proof (integrable_sum_range P _ iab n) as isab.
+    assert (B0p : 0 ≤ B0) by exact (Rle_trans _ _ _ (Rabs_pos _) (b0 0)).
+    pose proof (integrable_scal (pmeasure P) (B0 * / s) _ (IsIntegrable0 := isab)) as idom.
+    assert (iNg : IsIntegrable (pmeasure P)
+                    (fun x => normalized_sum f n x * g (normalized_sum f n x))).
+    { refine (integrable_dominated (pmeasure P) _ _ (IsIntegrable0 := idom) _). intro x.
+      change (normalized_sum f n x) with (sum_range (fun k => f k x) n / s).
+      pose proof (sum_range_nonneg _ n (fun k _ => Rabs_pos (f k x))) as nn.
+      rewrite (Rabs_pos_eq (B0 / s * _)) by exact (Rmult_le_pos _ _ (Rmult_le_pos _ _ B0p sp) nn).
+      rewrite !Rabs_mult, (Rabs_pos_eq _ sp).
+      pose proof (Rabs_sum_range_le (fun k => f k x) n) as a.
+      pose proof (Rmult_le_compat_r _ _ _ (Rabs_pos (g (sum_range (fun k => f k x) n / s)))
+                    (Rmult_le_compat_r _ _ _ sp a)) as m1.
+      pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ nn sp)
+                    (b0 (sum_range (fun k => f k x) n / s))) as m2.
+      refine (Rle_trans _ _ _ m1 (Rle_trans _ _ _ m2 (Rle_of_eq _ _ _))). ring_paths. }
+    assert (ewg : expectation P (fun x => row_sum f n x * G (row_sum f n x))
+                  = s * expectation P (fun x => normalized_sum f n x * g (normalized_sum f n x))).
+    { rewrite <- (expectation_scal P s _). apply ap. apply path_forall; intro x.
+      change (row_sum f n x * g (row_sum f n x / s)
+              = s * (row_sum f n x / s * g (row_sum f n x / s))).
+      field_paths. apply Rlt_Req_neq'; exact hs. }
+    rewrite ev, eg1, ewg, sum_range_const, <- INR_of_nat, <- ss in t.
+    set (a := expectation P (fun x => g1 (normalized_sum f n x))) in *.
+    set (b := expectation P (fun x => normalized_sum f n x * g (normalized_sum f n x))) in *.
+    assert (e1 : s * s * (/ s * a) - s * b = s * (a - b))
+      by (field_paths; apply Rlt_Req_neq'; exact hs).
+    rewrite e1, Rabs_mult, (Rabs_pos_eq s (Rlt_le_incl _ _ hs)) in t.
+    assert (e2 : s * s * K = s * (B2 * (1 + beta / 2) / s))
+      by (unfold K; field_paths; constructor; apply Rlt_Req_neq'; [exact hs | exact Rlt_0_2]).
+    rewrite e2 in t. exact (Rmult_le_reg_l _ _ _ hs t).
   Qed.
 
-  (** * 2. One term *)
-
-  Section Step.
-
-    Context (g g1 g2 : R -> R) (B0 B1 B2 : R)
-      (hd0 : forall w, derivable_pt_lim g w (g1 w)) (hd1 : forall w, derivable_pt_lim g1 w (g2 w))
-      (b0 : forall w, Rabs (g w) ≤ B0) (b1 : forall w, Rabs (g1 w) ≤ B1)
-      (b2 : forall w, Rabs (g2 w) ≤ B2) (n : nat) (hn : (0 < n)%nat).
-
-    Lemma stein_term_bound (i : nat) (lt : (i < n)%nat)
-      : Rabs (expectation P (fun x => f i x * g (normalized_sum f n x))
-              - expectation P (fun x => g1 (normalized_sum f n x)) / sqrt (INR n))
-        ≤ B2 * (1 + beta / 2) / (sqrt (INR n) * sqrt (INR n)).
-    Proof.
-      set (s := sqrt (INR n)).
-      assert (hs : 0 < s) by exact (sqrt_lt_pos _ (INR_lt 0 n hn)).
-      assert (sp : 0 ≤ / s) by exact (Rlt_le_incl _ _ (Rinv_pos _ hs)).
-      assert (cdiv : forall y, continuity_pt (fun y => y / s) y)
-        by (intro y; exact (continuity_pt_mult _ _ y (continuity_pt_id y) (continuity_pt_const _ y))).
-      assert (cu0 : forall y, continuity_pt (fun y => g (y / s)) y)
-        by (intro y; exact (continuity_pt_comp _ g y (cdiv y) (derivable_continuous_pt _ _ _ (hd0 _)))).
-      assert (cu1 : forall y, continuity_pt (fun y => g1 (y / s)) y)
-        by (intro y; exact (continuity_pt_comp _ g1 y (cdiv y) (derivable_continuous_pt _ _ _ (hd1 _)))).
-      (* [E [g (Wᵢ) Xᵢ] = 0] and [E [g' (Wᵢ) Xᵢ²] = E g' (Wᵢ)]. *)
-      destruct (leave_out_moments P f hm hi n i lt (fun y => g (y / s)) cu0 B0 (fun y => b0 _)
-                  (hint1 i) (hint2 i)) as [m0 _].
-      destruct (leave_out_moments P f hm hi n i lt (fun y => g1 (y / s)) cu1 B1 (fun y => b1 _)
-                  (hint1 i) (hint2 i)) as [_ m1].
-      cbv beta in m0, m1. rewrite (hmean i) in m0. rewrite (hvar i) in m1.
-      pose proof (fun w => derivable_continuous_pt _ w _ (hd0 w)) as cg.
-      pose proof (fun w => derivable_continuous_pt _ w _ (hd1 w)) as cg1.
-      assert (sp_W : forall x, normalized_sum f n x = leave_out_sum f n i x / s + f i x / s)
-        by (intro x; exact (normalized_split n i lt x)).
-      pose proof (measurable_normalized n) as mW.
-      assert (B0p : 0 ≤ B0) by exact (Rle_trans _ _ _ (Rabs_pos _) (b0 0)).
-      assert (B1p : 0 ≤ B1) by exact (Rle_trans _ _ _ (Rabs_pos _) (b1 0)).
-      assert (B2p : 0 ≤ B2) by exact (Rle_trans _ _ _ (Rabs_pos _) (b2 0)).
-      (* Measurability of a function of [Wᵢ] is built in place each
-         time, at its own universes (IndependentLeaveOut). *)
-      assert (ig1Wi : IsIntegrable (pmeasure P) (fun x => g1 (leave_out_sum f n i x / s))).
-      { refine (integrable_bounded P _ (IsMeasurableMap0 := measurable_real_continuous _
-                  (fun y => g1 (y / s)) (IsContinuous0 := iscontinuous_of_pt _ cu1)
-                  (IsMeasurableMap0 := measurable_sum_range _ (fun k => _) n)) B1 (fun x => b1 _)).
-        cbn beta; destruct (all_but i k);
-          [exact (measurable_compose (f k) (fun y => y)
-                    (IsMeasurableMap1 := borel_continuous_R (fun y => y)
-                       (IsContinuous0 := iscontinuous_of_pt _ continuity_pt_id)))
-          | exact (measurable_compose (f k) (fun _ => 0)
-                    (IsMeasurableMap1 := borel_continuous_R (fun _ => 0)
-                       (IsContinuous0 := iscontinuous_of_pt _ (continuity_pt_const 0))))]. }
-      assert (mgWi : IsMeasurableMap (fun x => g (leave_out_sum f n i x / s))).
-      { refine (measurable_real_continuous _ (fun y => g (y / s))
-                  (IsContinuous0 := iscontinuous_of_pt _ cu0)
-                  (IsMeasurableMap0 := measurable_sum_range _ (fun k => _) n)).
-        cbn beta; destruct (all_but i k);
-          [exact (measurable_compose (f k) (fun y => y)
-                    (IsMeasurableMap1 := borel_continuous_R (fun y => y)
-                       (IsContinuous0 := iscontinuous_of_pt _ continuity_pt_id)))
-          | exact (measurable_compose (f k) (fun _ => 0)
-                    (IsMeasurableMap1 := borel_continuous_R (fun _ => 0)
-                       (IsContinuous0 := iscontinuous_of_pt _ (continuity_pt_const 0))))]. }
-      pose proof (measurable_real_continuous (normalized_sum f n) g
-                    (IsContinuous0 := iscontinuous_of_pt g cg)) as mgW.
-      pose proof (measurable_real_continuous (normalized_sum f n) g1
-                    (IsContinuous0 := iscontinuous_of_pt g1 cg1)) as mg1W.
-      pose proof (integrable_bounded P _ B1 (fun x => b1 (normalized_sum f n x))) as ig1W.
-      pose proof (hint1 i). pose proof (hint2 i). pose proof (hint3 i).
-      pose proof (integrable_abs (pmeasure P) (f i)).
-      assert (absdiv : forall y, Rabs (y / s) = Rabs y / s).
-      { intro y. change (Rabs (y * / s) = Rabs y * / s).
-        rewrite Rabs_mult, (Rabs_pos_eq (/ s) sp). reflexivity. }
-      assert (absB : forall c y, 0 ≤ c -> Rabs (c * y) = c * Rabs y)
-        by (intros c y hc; rewrite Rabs_mult, (Rabs_pos_eq c hc); reflexivity).
-      (* [|E g' (W) - E g' (Wᵢ)| ≤ |g''| E |Xᵢ| / √n ≤ |g''| / √n]. *)
-      pose proof (integrable_scal (pmeasure P) (B2 / s) (fun x => Rabs (f i x))).
-      assert (d1 : Rabs (expectation P (fun x => g1 (normalized_sum f n x))
-                         - expectation P (fun x => g1 (leave_out_sum f n i x / s))) ≤ B2 / s).
-      { refine (Rle_trans _ _ _ (expectation_dist_le _ _ (fun x => B2 / s * Rabs (f i x)) _) _).
-        - intro x. refine (Rle_trans _ _ _ (abs_increment_le g1 g2 B2 hd1 b2 _ _) _).
-          rewrite (sp_W x).
-          assert (e : leave_out_sum f n i x / s + f i x / s - leave_out_sum f n i x / s
-                      = f i x / s) by ring_paths.
-          rewrite e, absdiv.
-          assert (e2 : B2 * (Rabs (f i x) / s) = B2 / s * Rabs (f i x)) by ring_paths.
-          rewrite e2. apply Rle_refl.
-        - rewrite (expectation_scal P (B2 / s) (fun x => Rabs (f i x))).
-          pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ B2p sp) (abs_moment_le i)) as c.
-          assert (e : B2 / s * 1 = B2 / s) by ring_paths. rewrite e in c. exact c. }
-      (* Taylor's bound for [g] at [Wᵢ], with step [Xᵢ / √n]. *)
-      pose proof (integrable_scal (pmeasure P) B0 (fun x => Rabs (f i x))).
-      pose proof (integrable_scal (pmeasure P) B1 (fun x => f i x * f i x)).
-      assert (iY : IsIntegrable (pmeasure P) (fun x => f i x * g (normalized_sum f n x))).
-      { refine (integrable_dominated (pmeasure P) _ (fun x => B0 * Rabs (f i x)) _).
-        intro x. rewrite (absB B0) by exact B0p. rewrite Rabs_mult, Rabs_Rabsolu.
-        rewrite (Rmult_comm B0). apply Rmult_le_compat_l; [exact (Rabs_pos _) | exact (b0 _)]. }
-      assert (iZ1 : IsIntegrable (pmeasure P) (fun x => g (leave_out_sum f n i x / s) * f i x)).
-      { refine (integrable_dominated (pmeasure P) _ (fun x => B0 * Rabs (f i x)) _).
-        intro x. rewrite (absB B0) by exact B0p. rewrite Rabs_mult, Rabs_Rabsolu.
-        apply Rmult_le_compat_r; [exact (Rabs_pos _) | exact (b0 _)]. }
-      assert (iZ2 : IsIntegrable (pmeasure P)
-                      (fun x => g1 (leave_out_sum f n i x / s) * (f i x * f i x))).
-      { refine (integrable_dominated (pmeasure P) _ (fun x => B1 * (f i x * f i x)) _).
-        intro x. pose proof (Rle_0_sqr (f i x)) as sq.
-        rewrite (absB B1) by exact B1p. rewrite Rabs_mult, (Rabs_pos_eq _ sq).
-        apply Rmult_le_compat_r; [exact sq | exact (b1 _)]. }
-      pose proof (integrable_scal (pmeasure P) (/ s) _ (IsIntegrable0 := iZ2)) as iZ2s.
-      pose proof (integrable_plus (pmeasure P) _ _ (IsIntegrable0 := iZ1) (IsIntegrable1 := iZ2s)).
-      pose proof (integrable_scal (pmeasure P) (B2 / (2 * (s * s))) _ (IsIntegrable0 := hint3 i)).
-      assert (ez : expectation P (fun x => g (leave_out_sum f n i x / s) * f i x
-                                           + / s * (g1 (leave_out_sum f n i x / s) * (f i x * f i x)))
-                   = expectation P (fun x => g1 (leave_out_sum f n i x / s)) / s).
-      { rewrite (expectation_plus P _ _ (IsIntegrable0 := iZ1) (IsIntegrable1 := iZ2s)).
-        rewrite (expectation_scal P (/ s) _), m0, m1. ring_paths. }
-      assert (d0 : Rabs (expectation P (fun x => f i x * g (normalized_sum f n x))
-                         - expectation P (fun x => g (leave_out_sum f n i x / s) * f i x
-                                     + / s * (g1 (leave_out_sum f n i x / s) * (f i x * f i x))))
-                   ≤ B2 / (2 * (s * s)) * beta).
-      { refine (Rle_trans _ _ _ (expectation_dist_le _ _
-                  (fun x => B2 / (2 * (s * s)) * (Rabs (f i x) * (f i x * f i x))) _) _).
-        - intro x. rewrite (sp_W x).
-          pose proof (taylor1_bound g g1 g2 B2 hd0 hd1 b2 (leave_out_sum f n i x / s) (f i x / s))
-            as t.
-          assert (e : f i x * g (leave_out_sum f n i x / s + f i x / s)
-                      - (g (leave_out_sum f n i x / s) * f i x
-                         + / s * (g1 (leave_out_sum f n i x / s) * (f i x * f i x)))
-                      = f i x * (g (leave_out_sum f n i x / s + f i x / s)
-                                 - g (leave_out_sum f n i x / s)
-                                 - g1 (leave_out_sum f n i x / s) * (f i x / s))) by ring_paths.
-          rewrite e, Rabs_mult.
-          refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (Rabs_pos _) t) _).
-          assert (e3 : Rabs (f i x) * ((B2 * (f i x / s * (f i x / s))) / 2)
-                       = B2 / (2 * (s * s)) * (Rabs (f i x) * (f i x * f i x)))
-            by (field_paths; constructor; apply Rlt_Req_neq'; [exact hs | exact Rlt_0_2]).
-          rewrite e3. apply Rle_refl.
-        - rewrite (expectation_scal P (B2 / (2 * (s * s))) _).
-          refine (Rmult_le_compat_l _ _ _ _ (hbeta i)).
-          exact (Rmult_le_pos _ _ B2p (Rlt_le_incl _ _ (Rinv_pos _
-                   (Rmult_lt_0_compat _ _ Rlt_0_2 (Rmult_lt_0_compat _ _ hs hs))))). }
-      rewrite ez in d0.
-      set (a := expectation P (fun x => f i x * g (normalized_sum f n x))) in *.
-      set (b := expectation P (fun x => g1 (normalized_sum f n x))) in *.
-      set (c := expectation P (fun x => g1 (leave_out_sum f n i x / s))) in *.
-      pose proof (Rmult_le_compat_r _ _ _ sp d1) as d1'. rewrite <- absdiv in d1'.
-      pose proof (Rle_abs (a - c / s)). pose proof (Rabs_opp_le (a - c / s)).
-      pose proof (Rle_abs ((b - c) / s)). pose proof (Rabs_opp_le ((b - c) / s)).
-      assert (e1 : a - b / s = (a - c / s) - (b - c) / s) by ring_paths.
-      assert (e2 : B2 * (1 + beta / 2) / (s * s) = B2 / (2 * (s * s)) * beta + B2 / s * / s)
-        by (field_paths; constructor; apply Rlt_Req_neq'; [exact hs | exact Rlt_0_2]).
-      rewrite e1, e2. apply Rabs_le; linarith.
-    Qed.
-
-    (** * 3. Stein's step *)
-
-    Theorem stein_step
-      : Rabs (expectation P (fun x => g1 (normalized_sum f n x))
-              - expectation P (fun x => normalized_sum f n x * g (normalized_sum f n x)))
-        ≤ B2 * (1 + beta / 2) / sqrt (INR n).
-    Proof.
-      pose proof stein_term_bound as tb.
-      set (s := sqrt (INR n)) in *.
-      assert (hs : 0 < s) by exact (sqrt_lt_pos _ (INR_lt 0 n hn)).
-      assert (ss : s * s = INR n) by exact (sqrt_sqrt _ (INR_nonneg n)).
-      assert (sp : 0 ≤ / s) by exact (Rlt_le_incl _ _ (Rinv_pos _ hs)).
-      assert (B0p : 0 ≤ B0) by exact (Rle_trans _ _ _ (Rabs_pos _) (b0 0)).
-      pose proof (fun w => derivable_continuous_pt _ w _ (hd0 w)) as cg.
-      pose proof (measurable_normalized n).
-      pose proof (measurable_real_continuous (normalized_sum f n) g
-                    (IsContinuous0 := iscontinuous_of_pt g cg)).
-      assert (ik : forall k, IsIntegrable (pmeasure P) (fun x => f k x * g (normalized_sum f n x))).
-      { intro k. pose proof (hint1 k). pose proof (integrable_abs (pmeasure P) (f k)).
-        pose proof (integrable_scal (pmeasure P) B0 (fun x => Rabs (f k x))).
-        refine (integrable_dominated (pmeasure P) _ (fun x => B0 * Rabs (f k x)) _).
-        intro x. rewrite (Rabs_mult B0), (Rabs_pos_eq B0 B0p), Rabs_Rabsolu, Rabs_mult.
-        rewrite (Rmult_comm B0). apply Rmult_le_compat_l; [exact (Rabs_pos _) | exact (b0 _)]. }
-      pose proof (integrable_sum_range P _ ik n).
-      (* [E [W g (W)] = (Σ E [Xᵢ g (W)]) / √n]. *)
-      assert (ew : expectation P (fun x => normalized_sum f n x * g (normalized_sum f n x))
-                   = / s * sum_range (fun k => expectation P
-                                         (fun x => f k x * g (normalized_sum f n x))) n).
-      { rewrite <- (expectation_sum_range P _ ik n), <- (expectation_scal P (/ s) _).
-        apply ap. apply path_forall; intro x. cbv beta.
-        rewrite <- (sum_range_mult_r (g (normalized_sum f n x)) (fun k => f k x) n).
-        change (sum_range (fun k => f k x) n / s * g (normalized_sum f n x)
-                = / s * (sum_range (fun k => f k x) n * g (normalized_sum f n x))). ring_paths. }
-      rewrite ew.
-      set (b := expectation P (fun x => g1 (normalized_sum f n x))) in *.
-      set (a := fun k => expectation P (fun x => f k x * g (normalized_sum f n x))) in *.
-      set (K := B2 * (1 + beta / 2) / (s * s)) in *.
-      assert (up : sum_range (fun k => a k - b / s) n ≤ sum_range (fun _ => K) n).
-      { apply sum_range_le. intros k lk. exact (Rle_trans _ _ _ (Rle_abs _) (tb k lk)). }
-      assert (dn : sum_range (fun _ => - K) n ≤ sum_range (fun k => a k - b / s) n).
-      { apply sum_range_le. intros k lk. pose proof (Rabs_opp_le (a k - b / s)).
-        pose proof (tb k lk) as t. change (Rabs (a k - b / s) ≤ K) in t. linarith. }
-      rewrite sum_range_minus, !sum_range_const, <- !INR_of_nat in up, dn.
-      set (S := sum_range a n) in *.
-      pose proof (Rmult_le_compat_r _ _ _ sp up) as up'.
-      pose proof (Rmult_le_compat_r _ _ _ sp dn) as dn'.
-      assert (e1 : b - / s * S = - ((S - INR n * (b / s)) * / s)).
-      { rewrite <- ss. field_paths. apply Rlt_Req_neq'; exact hs. }
-      assert (e2 : INR n * K * / s = B2 * (1 + beta / 2) / s).
-      { unfold K. rewrite <- ss. field_paths.
-        constructor; apply Rlt_Req_neq'; [exact hs | exact Rlt_0_2]. }
-      assert (e3 : INR n * - K * / s = - (B2 * (1 + beta / 2) / s)).
-      { unfold K. rewrite <- ss. field_paths.
-        constructor; apply Rlt_Req_neq'; [exact hs | exact Rlt_0_2]. }
-      rewrite e2 in up'. rewrite e3 in dn'. rewrite e1. apply Rabs_le; linarith.
-    Qed.
-
-  End Step.
-
-  (** * 4. The bound and the limit *)
+  (** * 3. The bound and the limit *)
 
   Theorem clt_bound (h h' : R -> R) (hd : forall x, derivable_pt_lim h x (h' x))
     (Hb Hd : R) (hb : forall x, Rabs (h x) ≤ Hb) (hb1 : forall x, Rabs (h' x) ≤ Hd)
@@ -369,62 +238,13 @@ Section CentralLimit.
     : Rabs (expectation P (fun x => h (normalized_sum f n x)) - c)
       ≤ 3 * (2 * (Hb + Rabs c) + Hd) * (1 + beta / 2) / sqrt (INR n).
   Proof.
-    pose proof (fun x => derivable_continuous_pt _ x _ (hd x)) as hcont.
-    destruct (stein_solution h hcont Hb hb c hN h' hd Hd hb1) as [g [[d0 d1] [[b0 b1] b2]]].
-    set (s := sqrt (INR n)) in *.
-    assert (hs : 0 < s) by exact (sqrt_lt_pos _ (INR_lt 0 n hn)).
-    assert (B0p : 0 ≤ 2 * (Hb + Rabs c)) by exact (Rle_trans _ _ _ (Rabs_pos _) (b0 0)).
-    assert (sp : 0 ≤ / s) by exact (Rlt_le_incl _ _ (Rinv_pos _ hs)).
-    (* [|W g (W)| ≤ |g| (Σ |Xₖ|) / √n], so [W g (W)] is integrable. *)
-    assert (pw : forall x, Rabs (normalized_sum f n x * g (normalized_sum f n x))
-                           ≤ Rabs (2 * (Hb + Rabs c) / s * sum_range (fun k => Rabs (f k x)) n)).
-    { intro x. change (normalized_sum f n x) with (sum_range (fun k => f k x) n / s).
-      pose proof (Rabs_sum_range_le (fun k => f k x) n) as t.
-      pose proof (sum_range_nonneg (fun k => Rabs (f k x)) n (fun k _ => Rabs_pos _)) as nn.
-      rewrite (Rabs_pos_eq (2 * (Hb + Rabs c) / s * _))
-        by exact (Rmult_le_pos _ _ (Rmult_le_pos _ _ B0p sp) nn).
-      rewrite !Rabs_mult, (Rabs_pos_eq (/ s) sp).
-      pose proof (b0 (sum_range (fun k => f k x) n / s)) as bg.
-      pose proof (Rmult_le_compat_r _ _ _ (Rabs_pos (g (sum_range (fun k => f k x) n / s)))
-                    (Rmult_le_compat_r _ _ _ sp t)) as m1.
-      pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ nn sp) bg) as m2.
-      cbv beta in m1.
-      assert (e : sum_range (fun i => Rabs (f i x)) n * / s * (2 * (Hb + Rabs c))
-                  = 2 * (Hb + Rabs c) / s * sum_range (fun k => Rabs (f k x)) n) by ring_paths.
-      rewrite e in m2. exact (Rle_trans _ _ _ m1 m2). }
-    pose proof (stein_step g (stein_d1 h c g) (stein_d2 h c h' g) _ _ _ d0 d1 b0 b1 b2 n hn) as st.
-    fold s in st.
-    pose proof (fun w => derivable_continuous_pt _ w _ (d0 w)) as cg.
     pose proof (measurable_normalized n).
-    pose proof (measurable_real_continuous (normalized_sum f n) g
-                  (IsContinuous0 := iscontinuous_of_pt g cg)).
-    pose proof (measurable_real_continuous (normalized_sum f n) h
-                  (IsContinuous0 := iscontinuous_of_pt h hcont)).
-    pose proof (integrable_bounded P _ Hb (fun x => hb (normalized_sum f n x))) as ihW.
-    pose proof (fun k => integrable_abs (pmeasure P) (f k) (IsIntegrable0 := hint1 k)) as iab.
-    pose proof (integrable_sum_range P _ iab n) as isab.
-    pose proof (integrable_scal (pmeasure P) (2 * (Hb + Rabs c) * / s) _ (IsIntegrable0 := isab))
-      as idom.
-    pose proof (integrable_dominated (pmeasure P)
-                  (fun x => normalized_sum f n x * g (normalized_sum f n x)) _
-                  (IsIntegrable0 := idom) pw) as iWg.
-    pose proof (integrable_const P (- c)) as ic.
-    pose proof (integrable_plus (pmeasure P) _ _ (IsIntegrable0 := ihW) (IsIntegrable1 := ic)) as ihc.
-    (* [E f' (W) = E [W f (W)] + E h (W) - c] for the Stein solution [f]. *)
-    assert (e : expectation P (fun x => stein_d1 h c g (normalized_sum f n x))
-                = expectation P (fun x => normalized_sum f n x * g (normalized_sum f n x))
-                  + (expectation P (fun x => h (normalized_sum f n x)) - c)).
-    { unfold stein_d1.
-      rewrite (expectation_plus P _ _ (IsIntegrable0 := iWg) (IsIntegrable1 := ihc)).
-      rewrite (expectation_plus P _ _ (IsIntegrable0 := ihW) (IsIntegrable1 := ic)),
-        expectation_const.
-      1: reflexivity. exact _. }
-    rewrite e in st.
-    assert (e2 : expectation P (fun x => normalized_sum f n x * g (normalized_sum f n x))
-                 + (expectation P (fun x => h (normalized_sum f n x)) - c)
-                 - expectation P (fun x => normalized_sum f n x * g (normalized_sum f n x))
-                 = expectation P (fun x => h (normalized_sum f n x)) - c) by ring_paths.
-    rewrite e2 in st. exact st.
+    pose proof (integrable_scal (pmeasure P) (/ sqrt (INR n)) _
+                  (IsIntegrable0 := integrable_sum_range P f hint1 n)) as i.
+    pose proof (transport (IsIntegrable (pmeasure P))
+                  (path_forall _ (normalized_sum f n) (fun x => Rmult_comm _ _)) i).
+    exact (stein_transfer P (normalized_sum f n) h h' hd Hb Hd hb hb1 c hN _
+             (fun g g1 g2 d0 d1 b0 b1 b2 => stein_step g g1 g2 _ _ _ d0 d1 b0 b1 b2 n hn)).
   Qed.
 
   (** So [E h (W)] tends to [c]. *)
@@ -460,14 +280,14 @@ Section CentralLimit.
 
 End CentralLimit.
 
-(** * 5. Examples *)
+(** * 4. Examples *)
 
 (** With one variable, the normalised sum is that variable over [√1]. *)
 Example normalized_sum_one {X : Type} (f : nat -> X -> R) (x : X)
   : normalized_sum f 1 x = (0 + f 0%nat x) / sqrt (INR 1)
   := idpath.
 
-(** Leaving out the second of two variables keeps the first. *)
-Example leave_out_normalized_two {X : Type} (f : nat -> X -> R) (x : X)
-  : leave_out_normalized f 2 1 x = (0 + f 0%nat x + 0) / sqrt (INR 2)
+(** With two variables, their sum over [√2]. *)
+Example normalized_sum_two {X : Type} (f : nat -> X -> R) (x : X)
+  : normalized_sum f 2 x = (0 + f 0%nat x + f 1%nat x) / sqrt (INR 2)
   := idpath.

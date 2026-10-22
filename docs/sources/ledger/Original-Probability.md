@@ -66,8 +66,10 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Probability/Slutsky.v` | original over `Probability/ConvergenceInProbability` and `WeakConvergence` [43] |
 | `theories/Probability/SteinBound.v` | original over `Probability/NormalDensity`, `Analysis/ImproperLine`, `GaussianDerivative` and `LimitAtInfinity` [44] |
 | `theories/Probability/IndependentLeaveOut.v` | original over `Probability/IndependentProduct` and `Measure/MeasureUnique` [45] |
-| `theories/Probability/CentralLimit.v` | original over `Probability/SteinBound`, `IndependentLeaveOut` and `Analysis/DerivativeBound` [46] |
-| `theories/Probability/LindebergBound.v` | original over `Probability/CentralLimit`, `SteinBound`, `IndependentLeaveOut` and `Measure/IntegrableSets` [47] |
+| `theories/Probability/SteinRow.v` | original over `Probability/IndependentLeaveOut` and `Analysis/DerivativeBound` [52] |
+| `theories/Probability/SteinTransfer.v` | original over `Probability/SteinBound` [53] |
+| `theories/Probability/CentralLimit.v` | original over `Probability/SteinRow`, `SteinTransfer` and `Analysis/ChainRule` [46] |
+| `theories/Probability/LindebergBound.v` | original over `Probability/SteinRow`, `SteinTransfer` and `Measure/IntegrableSets` [47] |
 | `theories/Probability/Lindeberg.v` | original over `Probability/LindebergBound` [48] |
 | `theories/Probability/IndependentSeqSimple.v` | original over `Probability/IndependentSimple`, `Independence` and `Analysis/InfiniteProduct` [49] |
 | `theories/Probability/IndependentSeqNonneg.v` | original over `Probability/IndependentSeqSimple` and `IndependentNonneg` [50] |
@@ -126,3 +128,5 @@ Notes:
 49. (products of simple functions of an independent sequence: `E Π_{k<N} φ k ∘ g k = Π_{k<N} E (φ k ∘ g k)` for simple `φ k` given by representations, from mutual independence for indicators and by induction on the factors past which all are indicators; under Univalence and `ExcludedMiddle`, no countable choice; Durrett, *Probability: Theory and Examples*, Theorem 2.1.12, for the statement; 2026-10-21)
 50. (`Π_{k<N} g k` integrable with `E Π_{k<N} g k = Π_{k<N} E (g k)` for an independent sequence of integrable variables non-negative below `N`, by monotone convergence of the products of simple approximants; under Univalence and `ExcludedMiddle`, no countable choice; Durrett, *Probability: Theory and Examples*, Theorem 2.1.12, for the statement; 2026-10-21)
 51. (the π-λ part of the former `IndependentBlock`, kept for the σ-algebra a block generates: the block events a π-system, the generated σ-algebra independent of the next term, the block's terms measurable for it; under `ExcludedMiddle` and `HasTrChoice 0 nat`, the latter for Dynkin's theorem at every universe; Durrett, *Probability: Theory and Examples*, Theorems 2.1.7 and 2.1.12, for the statements; 2026-10-21)
+52. (Stein's method for one row of independent variables with mean `0`, from the former term bounds of `CentralLimit` and `LindebergBound` (fix S6-17, 2026-10-22): `|E [Xᵢ g (W)] - E Xᵢ² E g' (W)| ≤ E D + E Xᵢ² |g''| E |Xᵢ|` for any integrable `D` dominating the Taylor remainder `Xᵢ (g (Wᵢ + Xᵢ) - g (Wᵢ) - g' (Wᵢ) Xᵢ)` at every `Wᵢ`, and the sum over the row; under Univalence, `ExcludedMiddle` and `HasTrChoice 0 nat` (through `IndependentLeaveOut`); Ross, arXiv 1109.1880v1, Lemma 3.3 and the proof of Lemma 3.4 (pages 10 and 11), for the decomposition)
+53. (Stein's reduction: a bound on `|E g' (W) - E [W g (W)]|` over every `g` with the Stein solution's bounds bounds `|E h (W) - c|`, for any integrable `W`; from the former closing steps of `clt_bound` and `row_bound` (fix S6-17, 2026-10-22); under Univalence and `ExcludedMiddle`; Ross, arXiv 1109.1880v1, Theorem 3.1 (page 10), for the reduction)

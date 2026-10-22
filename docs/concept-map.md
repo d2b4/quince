@@ -36,8 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when the section 6 review recorded S6-17 to
-S6-20. Revise
+Last revised 2026-10-22, when S6-17 was fixed. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -216,8 +215,8 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Concentration (c): Bernstein's inequality for sums of independent bounded variables, through the sub-exponential moment bound | absent | Original, following Vershynin, *High-Dimensional Probability* (2018), Theorem 2.8.4 and Exercises 2.8.5–2.8.6; needs (a) and defect S5-8's series `exp`; [hint](hints/06-probability.md) |
 | Convergence in distribution (a): weak convergence of laws on `R` against bounded continuous test functions; the continuous mapping theorem; distribution functions converge at continuity points of the limit | present | Quince `Probability/Ramp`, `WeakConvergence` (pointwise convergence gives convergence in distribution), `WeakDistribution`; under Univalence and `ExcludedMiddle`; original, Avigad, Hölzl and Serafin, arXiv 1405.7012v3, section 4.1, for the statements; split 2026-10-21 |
 | Convergence in distribution (b): the converse, from distribution functions at continuity points to bounded continuous test functions; convergence in probability; Slutsky's lemma | present | Quince `Analysis/MonotoneContinuity`, `Probability/StepApprox`, `WeakConverse`, `ConvergenceInProbability`, `Slutsky`; under Univalence and `ExcludedMiddle`; original, arXiv 1405.7012v3, section 4.1, and Mathlib, for the statements |
-| The central limit theorem (a): by Stein's method, for independent variables with mean `0`, variance `1` and bounded third absolute moments, `E h (W)` is within `O (1 / √n)` of the normal expectation for bounded `h` with a bounded derivative, so it converges | present | Quince `Analysis/DerivativeBound`, `LimitAtInfinity`, `Probability/SteinBound`, `IndependentLeaveOut`, `CentralLimit`; original, following Ross, arXiv 1109.1880v1, Lemma 2.5 and Theorem 3.2 |
-| The central limit theorem (b): finite variance only; under the Lindeberg condition for a triangular array of independent non-identical summands, `E h (Wₙ)` tends to the normal expectation for bounded `h` with a bounded derivative | present | Quince `Probability/LindebergBound`, `Lindeberg`; original, by Stein's method with the Taylor remainder split at `ε`; the condition is Ross, arXiv 1109.1880v1, (3.34) |
+| The central limit theorem (a): by Stein's method, for independent variables with mean `0`, variance `1` and bounded third absolute moments, `E h (W)` is within `O (1 / √n)` of the normal expectation for bounded `h` with a bounded derivative, so it converges | present | Quince `Analysis/DerivativeBound`, `LimitAtInfinity`, `Probability/SteinBound`, `IndependentLeaveOut`, `SteinRow`, `SteinTransfer`, `CentralLimit`; original, following Ross, arXiv 1109.1880v1, Lemma 2.5, Theorems 3.1, 3.2 |
+| The central limit theorem (b): finite variance only; under the Lindeberg condition for a triangular array of independent non-identical summands, `E h (Wₙ)` tends to the normal expectation for bounded `h` with a bounded derivative | present | Quince `Probability/SteinRow`, `SteinTransfer`, `LindebergBound`, `Lindeberg`; original, by Stein's method with the Taylor remainder split at `ε`; the condition is Ross, arXiv 1109.1880v1, (3.34) |
 
 ## 7. Category theory (`theories/Categories/`)
 
@@ -680,26 +679,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 From the section 6 review of 2026-10-22:
 
-- **S6-17. The central limit theorem's step is proved twice.**
-  `Probability/CentralLimit`'s `stein_term_bound`, `stein_step` and
-  `clt_bound` and `LindebergBound`'s `row_term_bound`, `row_step` and
-  `row_bound` are the same argument, each about 150 lines: split `W`
-  at the left-out term by `IndependentLeaveOut`'s `leave_out_moments`,
-  build the measurability and integrability of `g (Wᵢ)`, `g' (Wᵢ)` and
-  `Wᵢ`'s products in place, compare `E g' (W)` with `E g' (Wᵢ)`, bound
-  the Taylor remainder `fᵢ (g (W) - g (Wᵢ) - g' (Wᵢ) fᵢ)`, sum over `i`
-  with `E [W g (W)] = Σ E [fᵢ g (W)]`, and close with `SteinBound`'s
-  solution. They differ only in the remainder's bound (the third
-  moment, against the split at `ε` of `taylor_remainder_split`) and in
-  `CentralLimit`'s scaling `normalized_sum f n = row_sum (f / √n) n`.
-  Fixing it gives one step for a row, with the remainder and the
-  `g'` comparison left as terms, of which each file is an instance;
-  both files fall under the line guideline, and the delta method and
-  section 22's asymptotic-normality rows, which need further variants
-  of the step, get it once. Builds on it: `Lindeberg` and section 6's
-  convergence rows. Fix: one batch, a new `Probability/SteinRow` with
-  the row step, and the two files rewritten over it with their
-  theorems' statements kept.
 - **S6-18. `Probability/IndependentBlockSigma` is imported by no file
   and named in no map row, and `IndependentLeaveOut` repeats it.** Fix
   S6-16 (`4918a55`) moved the π-λ results there when `IndependentBlock`
@@ -712,7 +691,7 @@ From the section 6 review of 2026-10-22:
   `j` that `s` leaves out (`s j = false`, or `n ≤ j`). Fixing it removes
   a dead file and makes a third grouping (the indices but one block,
   for the Doob martingale of Concentration (b2)) an instance. Builds on
-  it: `CentralLimit`, `LindebergBound`, `Lindeberg`. Fix: one batch, the
+  it: `SteinRow`, `CentralLimit`, `LindebergBound`, `Lindeberg`. Fix: one batch, the
   four lemmas over a selection in `IndependentBlockSigma` (renamed for
   its subject), `IndependentLeaveOut` over them; the universe notes of
   backlog line 2026-10-21 (the `HasTrChoice 0 nat` it still takes)
@@ -725,7 +704,7 @@ From the section 6 review of 2026-10-22:
   to `stein_solution`). It is the longest file of the library; the
   standards script warns on it. Fixing it lets section 22's normal
   family row import the tail bound without Stein's equation. Builds on
-  it: `CentralLimit`, `Lindeberg`, `LindebergBound`. Fix: one batch,
+  it: `SteinTransfer`, `CentralLimit`, `Lindeberg`, `LindebergBound`. Fix: one batch,
   split by those subjects into `NormalTail`, `SteinBounded` and
   `SteinSolution` (or names the hierarchy prefers), every statement
   kept; `std_normal`, which is `NormalDensity`'s `normal 0 1`, moves to

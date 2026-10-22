@@ -65,10 +65,9 @@ entry when the tool is fixed so that the trap is gone.
   between an independence and an integrability: either fixes universes
   the two cannot both meet ("Cannot enforce u <= v because v < ... <
   u"). `Probability/IndependentLeaveOut`'s `leave_out_moments`,
-  `CentralLimit`'s `stein_term_bound` and `LindebergBound`'s
-  `row_term_bound` do this; a section lemma whose universes the section
-  fixes, such as `measurable_leave_out_normalized`, cannot be used next
-  to them. A lemma turning gen-measurability into `X`-measurability at
+  and `SteinRow`'s `stein_row_term` do this; a section lemma whose
+  universes the section fixes, such as `CentralLimit`'s former
+  `measurable_leave_out_normalized`, cannot be used next to them. A lemma turning gen-measurability into `X`-measurability at
   a chosen universe would remove the trap (2026-10-21).
 - A hypothesis whose type mentions `Q` (as `IsCofArchimedean F`) put in
   a section `Context` fixes that `Q`'s universes rigidly, and a lemma

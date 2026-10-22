@@ -95,6 +95,21 @@ Section Expectation.
     : Rabs (expectation P f) ≤ expectation P (fun x => Rabs (f x)).
   Proof. exact (integral_abs_le (pmeasure P) f). Qed.
 
+  (** [|E Y - E Z| ≤ E D] when [|Y - Z| ≤ D] pointwise. *)
+  Lemma expectation_dist_le (Y Z D : X -> R) `{!IsIntegrable (pmeasure P) Y}
+    `{!IsIntegrable (pmeasure P) Z} `{!IsIntegrable (pmeasure P) D}
+    (h : forall x, Rabs (Y x - Z x) ≤ D x)
+    : Rabs (expectation P Y - expectation P Z) ≤ expectation P D.
+  Proof.
+    pose proof (integrable_opp (pmeasure P) Z).
+    pose proof (integrable_plus (pmeasure P) Y (fun x => - Z x)) as i1.
+    pose proof (integrable_abs (pmeasure P) (fun x => Y x + - Z x)).
+    assert (e : expectation P Y - expectation P Z = expectation P (fun x => Y x + - Z x)).
+    { rewrite (expectation_plus Y (fun x => - Z x)), (expectation_opp Z). reflexivity. }
+    rewrite e. refine (Rle_trans _ _ _ (expectation_abs_le _) _).
+    exact (expectation_mono _ _ h).
+  Qed.
+
   (** * 3. Constants and indicators *)
 
   Lemma integrable_prind (A : X -> HProp) (mA : is_measurable A)
