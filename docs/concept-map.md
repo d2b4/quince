@@ -36,8 +36,9 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when (b4) of short exact sequences landed
-`Ext(Z/n, A) ≅ A/n`, closing Coq-HoTT inventory node 18. Revise
+Last revised 2026-10-22, when section 7's constructions on precategories
+landed (Coq-HoTT inventory node 19) and the section 8 review found
+nothing. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
