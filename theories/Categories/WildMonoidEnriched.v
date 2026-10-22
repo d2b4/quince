@@ -28,23 +28,23 @@
 
     Layer: Categories.
     Dependencies: Hierarchy Monoid; Categories Category, WildCore,
-    WildOpposite, WildEquiv, WildEquivInstances, WildBifunctor,
-    WildBifunctorCompose, WildNatTrans, WildNatEquiv, WildMonoidal,
-    WildMonoidalCoherence, WildProducts, WildBinProducts,
-    WildBinProductsFunctor, WildBinProductsSym, WildBinProductsAssoc,
-    WildBinProductsMonoidal, WildMonoidObject, WildUniverse; HoTT
-    Basics, Types.
+    WildStrong, WildInitialTerminal, WildOpposite, WildEquiv,
+    WildEquivInstances, WildBifunctor, WildBifunctorCompose,
+    WildNatTrans, WildNatEquiv, WildMonoidal, WildMonoidalCoherence,
+    WildProducts, WildBinProducts, WildBinProductsFunctor,
+    WildBinProductsSym, WildBinProductsAssoc, WildBinProductsMonoidal,
+    WildMonoidObject, WildUniverse; HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Monoid.
-From Quince.Categories Require Import Category WildCore WildOpposite WildEquiv
-  WildEquivInstances WildBifunctor WildBifunctorCompose WildNatTrans WildNatEquiv
-  WildMonoidal WildMonoidalCoherence WildProducts WildBinProducts WildBinProductsFunctor
-  WildBinProductsSym WildBinProductsAssoc WildBinProductsMonoidal WildMonoidObject
-  WildUniverse.
+From Quince.Categories Require Import Category WildCore WildInitialTerminal WildStrong
+  WildOpposite WildEquiv WildEquivInstances WildBifunctor WildBifunctorCompose WildNatTrans
+  WildNatEquiv WildMonoidal WildMonoidalCoherence WildProducts WildBinProducts
+  WildBinProductsFunctor WildBinProductsSym WildBinProductsAssoc WildBinProductsMonoidal
+  WildMonoidObject WildUniverse.
 
 Local Open Scope wild_scope.
 

@@ -36,8 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when the section 7 review recorded S7-8 and
-S7-9. Revise
+Last revised 2026-10-22, when S7-8 split `WildCore`,
+`WildConstructions` and `WildEquiv` by subject. Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -253,8 +253,8 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Additive and abelian categories (d): abelian categories, kernels and cokernels of every morphism, monics kernels and epis cokernels; a monic epimorphism is an isomorphism | present | Quince `Categories/Abelian`, `AbelianKernel`; UniMath `CategoryTheory.Abelian`, the abelian precategory over the additive one; the image factorisation is not yet ported; split from the additive and abelian node 2026-10-18 |
 | Additive and abelian categories (e): exact sequences and the five lemma | present | Quince `Categories/AbelianPullback`, `Exact`, `ShortExact`, `FourLemma`, `FiveLemma`; UniMath `CategoryTheory.FiveLemma`, `ShortExactSequences`, `PseudoElements`, `AbelianPushoutPullback`; diagram chases by covers rather than pseudo-elements; split from the additive and abelian node 2026-10-18 |
 | Adjoint functor theorems: Freyd's general theorem with a solution set; the special theorem | absent | Original, following Riehl, *Category Theory in Context*, 2nd ed., section 4.7, and Leinster, *Basic Category Theory*, section 6.3 and appendix A; needs the adjunction, limit, comma, Kan extension (reflections) and additive and abelian (a) rows; [hint](hints/07-categories.md) |
-| Wild categories (a): wild 0- and 1-categories graded by classes over `Hom`, `CatId`, `CatComp`; 1-groupoids, epis, monos; opposites, the path groupoid, the universe, sums, products, Σ; precategories as strong wild 1-categories and back | present | Quince `Categories/WildCore`, `WildGroupoid`, `WildPaths`, `WildOpposite`, `WildUniverse`, `WildConstructions`, `WildPreCategory`; Coq-HoTT `WildCat`, the eleven modules of inventory node 10 |
-| Wild categories (b): equivalences in wild categories (`HasEquivs`), the core, bi-invertible morphisms, univalent wild 1-categories; squares; pointed wild categories and zero morphisms | present | Quince `Categories/WildEquiv`, `WildEquivCore`, `WildEquivInstances`, `WildSquare`, `WildPointed`; Coq-HoTT `WildCat.Equiv`, `Square`, `PointedCat`; Coq-HoTT inventory node 11 |
+| Wild categories (a): wild 0- and 1-categories graded by classes over `Hom`, `CatId`, `CatComp`; 1-groupoids, epis, monos; opposites, the path groupoid, the universe, sums, products, Σ; precategories as strong wild 1-categories and back | present | Quince `Categories/WildCore`, `WildStrong`, `WildInitialTerminal`, `WildBasepointFunctor`, `WildGroupoid`, `WildPaths`, `WildOpposite`, `WildUniverse`, `WildSum`, `WildProd`, `WildPiSigma`, `WildPreCategory`; Coq-HoTT inventory node 10 |
+| Wild categories (b): equivalences in wild categories (`HasEquivs`), the core, bi-invertible morphisms, univalent wild 1-categories; squares; pointed wild categories and zero morphisms | present | Quince `Categories/WildEquiv`, `WildEquivMove`, `WildEquivFunctor`, `WildEquivCore`, `WildEquivInstances`, `WildSquare`, `WildPointed`; Coq-HoTT `WildCat.Equiv`, `Square`, `PointedCat`; Coq-HoTT inventory node 11 |
 | Wild categories (c): natural transformations and natural equivalences, functor categories, bifunctors; (2,1)-categories, paths and the universe among them; the wild categories of graphs and of wild categories | present | Quince `Categories/WildNatTrans`, `WildNatEquiv`, `WildFunctorCat`, `WildBifunctor`, `WildBifunctorCompose`, `WildTwoOneCat`; Coq-HoTT `WildCat.NatTrans`, `FunctorCat`, `Bifunctor`, `TwoOneCat`, `Graph`, `Category`; Coq-HoTT inventory node 12 |
 | Wild categories (c2): equivalences of 0-groupoids (split essentially surjective, injective 0-functors); the wild category of 0-groupoids, its equivalences, products, terminal object and pullbacks | present | Quince `Categories/WildEquivGpd`, `WildZeroGpd`, `WildZeroGpdLimits`; Coq-HoTT `WildCat.EquivGpd`, `ZeroGroupoid`; Coq-HoTT inventory node 12 |
 | Wild categories (c3): the Yoneda lemma, with values in types and in 0-groupoids; adjunctions as natural equivalences of hom-types, their unit, counit and triangles, composites, transfer along natural equivalences, postcomposition | present | Quince `Categories/WildYoneda`, `WildYonedaZeroGpd`, `WildAdjoint`, `WildAdjointBuild`; Coq-HoTT `WildCat.Yoneda`, `Adjoint`; Coq-HoTT inventory node 12 |
@@ -712,27 +712,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 From the section 7 review of 2026-10-22:
 
-- **S7-8. Three wild-category files over the line guideline split by
-  subject.** `Categories/WildConstructions` (431 lines) is six
-  constructions, Coq-HoTT's six modules `EmptyCat`, `UnitCat`, `Sum`,
-  `Prod`, `Forall` and `Sigma`: the empty and unit categories and sums
-  (to line 145), products with the functors into and out of them (146
-  to 334), and dependent products and Σ-types (335 on).
-  `Categories/WildCore` (363 lines) ends with initial and terminal
-  objects (section 5, which `WildPointed` builds on) and
-  basepoint-preserving functors (section 6), and holds strong
-  1-categories and morphism extensionality (section 3) between the
-  1-categories and the 1-functors. `Categories/WildEquiv` (391 lines)
-  ends with functors on equivalences and univalent wild 1-categories
-  (sections 5 and 6), after the cancellation and movement lemmas
-  (section 4, 105 lines). Fixing it puts each file under the guideline
-  by moving whole sections, names unchanged, so later ports land in
-  the file of their subject. Builds on it: every `Wild*` file, through
-  its imports. Fix: one batch; `WildConstructions` into three files
-  along the line numbers above, `WildCore`'s sections 3, 5 and 6 into
-  files of their own, `WildEquiv`'s sections 5 and 6 into one; imports
-  updated where a moved declaration is used, and the map rows of
-  wild categories (a) and (b) naming the new files.
 - **S7-9. The four lemma is proved twice.** `Categories/FourLemma`'s
   `four_lemma_monic` and `four_lemma_epi` (abelian precategories, after
   UniMath) are `WildFourLemma`'s `weak_four_mono` and `weak_four_epi`

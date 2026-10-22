@@ -25,20 +25,20 @@
     4. Examples
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildEquiv,
-    WildEquivInstances, WildBifunctor, WildBifunctorCompose,
-    WildNatTrans, WildNatEquiv, WildMonoidal, WildBraiding, WildTwist,
-    WildTwistMonoidal, WildProducts, WildBinProducts,
-    WildBinProductsFunctor, WildBinProductsSym, WildUniverse; HoTT
-    Basics, Types.
+    Dependencies: Categories Category, WildCore, WildStrong,
+    WildInitialTerminal, WildEquiv, WildEquivInstances, WildBifunctor,
+    WildBifunctorCompose, WildNatTrans, WildNatEquiv, WildMonoidal,
+    WildBraiding, WildTwist, WildTwistMonoidal, WildProducts,
+    WildBinProducts, WildBinProductsFunctor, WildBinProductsSym,
+    WildUniverse; HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category WildCore WildEquiv WildEquivInstances
-  WildBifunctor WildBifunctorCompose WildNatTrans WildNatEquiv WildMonoidal WildBraiding
-  WildTwist WildTwistMonoidal WildProducts WildBinProducts WildBinProductsFunctor
+From Quince.Categories Require Import Category WildCore WildStrong WildInitialTerminal WildEquiv
+  WildEquivInstances WildBifunctor WildBifunctorCompose WildNatTrans WildNatEquiv WildMonoidal
+  WildBraiding WildTwist WildTwistMonoidal WildProducts WildBinProducts WildBinProductsFunctor
   WildBinProductsSym WildUniverse.
 
 Local Open Scope wild_scope.

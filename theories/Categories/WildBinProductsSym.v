@@ -22,7 +22,7 @@
     2. The twist
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildEquiv,
+    Dependencies: Categories Category, WildCore, WildStrong, WildEquiv,
     WildEquivInstances, WildBifunctor, WildUniverse, WildProducts,
     WildBinProducts, WildBinProductsFunctor; HoTT Basics.
 
@@ -30,7 +30,7 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics.
-From Quince.Categories Require Import Category WildCore WildEquiv WildEquivInstances
+From Quince.Categories Require Import Category WildCore WildStrong WildEquiv WildEquivInstances
   WildBifunctor WildUniverse WildProducts WildBinProducts
   WildBinProductsFunctor.
 

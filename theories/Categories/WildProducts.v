@@ -31,18 +31,19 @@
     5. Products in Type and in ZeroGpd
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildOpposite,
-    WildConstructions, WildEquiv, WildEquivGpd, WildNatTrans,
-    WildNatEquiv, WildFunctorCat, WildUniverse, WildZeroGpd,
-    WildZeroGpdLimits, WildYonedaZeroGpd; HoTT Basics, Types.
+    Dependencies: Categories Category, WildCore, WildStrong,
+    WildInitialTerminal, WildOpposite, WildProd, WildPiSigma, WildEquiv,
+    WildEquivGpd, WildNatTrans, WildNatEquiv, WildFunctorCat,
+    WildUniverse, WildZeroGpd, WildZeroGpdLimits, WildYonedaZeroGpd;
+    HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category WildCore WildOpposite WildConstructions
-  WildEquiv WildEquivGpd WildNatTrans WildNatEquiv WildFunctorCat WildUniverse
-  WildZeroGpd WildZeroGpdLimits WildYonedaZeroGpd.
+From Quince.Categories Require Import Category WildCore WildStrong WildInitialTerminal
+  WildOpposite WildProd WildPiSigma WildEquiv WildEquivGpd WildNatTrans WildNatEquiv
+  WildFunctorCat WildUniverse WildZeroGpd WildZeroGpdLimits WildYonedaZeroGpd.
 
 Local Open Scope wild_scope.
 

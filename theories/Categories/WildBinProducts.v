@@ -29,7 +29,7 @@
     3. Binary products in Type and in ZeroGpd
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildConstructions,
+    Dependencies: Categories Category, WildCore, WildStrong, WildProd,
     WildEquiv, WildFunctorCat, WildUniverse, WildZeroGpd,
     WildZeroGpdLimits, WildProducts; HoTT Basics, Types.
 
@@ -37,7 +37,7 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category WildCore WildConstructions WildEquiv
+From Quince.Categories Require Import Category WildCore WildStrong WildProd WildEquiv
   WildFunctorCat WildUniverse WildZeroGpd WildZeroGpdLimits WildProducts.
 
 Local Open Scope wild_scope.

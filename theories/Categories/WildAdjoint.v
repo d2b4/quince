@@ -34,8 +34,8 @@
     4. Adjunctions from natural equivalences
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildOpposite,
-    WildConstructions, WildEquiv, WildEquivInstances, WildUniverse,
+    Dependencies: Categories Category, WildCore, WildStrong,
+    WildOpposite, WildProd, WildEquiv, WildEquivInstances, WildUniverse,
     WildNatTrans, WildNatEquiv, WildFunctorCat, WildYoneda; HoTT Basics,
     Types.
 
@@ -43,7 +43,7 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category WildCore WildOpposite WildConstructions
+From Quince.Categories Require Import Category WildCore WildStrong WildOpposite WildProd
   WildEquiv WildEquivInstances WildUniverse WildNatTrans WildNatEquiv WildFunctorCat
   WildYoneda.
 

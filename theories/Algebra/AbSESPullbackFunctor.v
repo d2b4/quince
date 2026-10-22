@@ -21,16 +21,16 @@
     Layer: Algebra.
     Dependencies: GroupHom, Biproduct, GroupPullback, AbPullback,
     AbGroupPath, AbSES, AbSESPath, AbSESWild, AbSESPathData,
-    AbSESPullback; Categories WildCore; Hierarchy Operations,
-    Notations, Monoid, Group, AlgebraStructures; HoTT Basics, Types,
-    Pointed.Core.
+    AbSESPullback; Categories WildCore, WildBasepointFunctor; Hierarchy
+    Operations, Notations, Monoid, Group, AlgebraStructures; HoTT
+    Basics, Types, Pointed.Core.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Pointed.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group AlgebraStructures.
-From Quince.Categories Require Import WildCore.
+From Quince.Categories Require Import WildCore WildBasepointFunctor.
 From Quince.Algebra Require Import GroupHom Biproduct GroupPullback AbPullback AbGroupPath
   AbSES AbSESPath AbSESWild AbSESPathData AbSESPullback.
 

@@ -32,15 +32,15 @@
     2. Monoidal functors
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildConstructions,
-    WildEquiv, WildBifunctor, WildBifunctorCompose, WildNatTrans,
+    Dependencies: Categories Category, WildCore, WildProd, WildEquiv,
+    WildEquivMove, WildBifunctor, WildBifunctorCompose, WildNatTrans,
     WildNatEquiv, WildMonoidal; HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category WildCore WildConstructions WildEquiv
+From Quince.Categories Require Import Category WildCore WildProd WildEquiv WildEquivMove
   WildBifunctor WildBifunctorCompose WildNatTrans WildNatEquiv WildMonoidal.
 
 Local Open Scope wild_scope.

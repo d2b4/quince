@@ -25,14 +25,16 @@
     3. The opposite
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildOpposite, WildEquiv,
+    Dependencies: Categories Category, WildCore, WildInitialTerminal,
+    WildOpposite, WildEquiv, WildEquivMove, WildEquivFunctor,
     WildEquivCore; HoTT Basics.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics.
-From Quince.Categories Require Import Category WildCore WildOpposite WildEquiv WildEquivCore.
+From Quince.Categories Require Import Category WildCore WildInitialTerminal WildOpposite
+  WildEquiv WildEquivMove WildEquivFunctor WildEquivCore.
 
 Local Open Scope wild_scope.
 

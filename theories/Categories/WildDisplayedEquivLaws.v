@@ -27,16 +27,15 @@
 
     Layer: Categories.
     Dependencies: Categories Category, WildCore, WildGroupoid,
-    WildEquiv, WildDisplayed, WildDisplayedEquiv, WildDisplayedEquivCompose; HoTT
-    Basics.
+    WildEquiv, WildEquivMove, WildDisplayed, WildDisplayedEquiv,
+    WildDisplayedEquivCompose; HoTT Basics.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics.
-From Quince.Categories Require Import Category WildCore WildGroupoid WildEquiv WildDisplayed
-  WildDisplayedEquiv
-  WildDisplayedEquivCompose.
+From Quince.Categories Require Import Category WildCore WildGroupoid WildEquiv WildEquivMove
+  WildDisplayed WildDisplayedEquiv WildDisplayedEquivCompose.
 
 Local Open Scope wild_scope.
 

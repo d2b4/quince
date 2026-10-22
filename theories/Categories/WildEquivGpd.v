@@ -29,14 +29,14 @@
     4. Commuting squares and Σ-types
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildConstructions,
+    Dependencies: Categories Category, WildCore, WildProd, WildPiSigma,
     WildNatTrans; HoTT Basics.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics.
-From Quince.Categories Require Import Category WildCore WildConstructions WildNatTrans.
+From Quince.Categories Require Import Category WildCore WildProd WildPiSigma WildNatTrans.
 
 Local Open Scope wild_scope.
 

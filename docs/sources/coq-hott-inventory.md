@@ -211,16 +211,21 @@ products) are not restated for wild categories with set homs.
   (section 9's groups (b), 2026-10-22): `Algebra/Groups/Commutator`,
   `Algebra/Groups/Perfect`, `Algebra/AbGroups/Centralizer`,
   `Algebra/AbGroups/Abelianization`.
-- `Categories/WildCore`, `WildGroupoid`, `WildPaths`, `WildOpposite`,
-  `WildUniverse`, `WildConstructions`, with `WildPreCategory` relating
+- `Categories/WildCore`, `WildStrong`, `WildInitialTerminal`,
+  `WildBasepointFunctor`, `WildGroupoid`, `WildPaths`, `WildOpposite`,
+  `WildUniverse`, `WildSum`, `WildProd`, `WildPiSigma` (split from
+  `WildCore` and `WildConstructions` by S7-8, 2026-10-22), with
+  `WildPreCategory` relating
   them to section 7's precategories (section 7's wild categories (a),
   2026-10-22): `WildCat/Core`, `WildCat/Paths`, `WildCat/Opposite`,
   `WildCat/Induced`, `WildCat/Universe`, `WildCat/EmptyCat`,
   `WildCat/UnitCat`, `WildCat/Sum`, `WildCat/Prod`, `WildCat/Forall`,
   `WildCat/Sigma`. Their `HasEquivs` and (2,1)-category instances
   moved to node 11.
-- `Categories/WildEquiv`, `WildEquivCore`, `WildEquivInstances`,
-  `WildSquare`, `WildPointed` (section 7's wild categories (b),
+- `Categories/WildEquiv`, `WildEquivMove`, `WildEquivFunctor` (the
+  last two split from `WildEquiv` by S7-8, 2026-10-22), `WildEquivCore`,
+  `WildEquivInstances`, `WildSquare`, `WildPointed` (section 7's wild
+  categories (b),
   2026-10-22): `WildCat/Equiv`, `WildCat/Square`, `WildCat/PointedCat`,
   with the `HasEquivs` instances of `WildCat/Universe`, `Prod` and
   `Induced`. The (2,1)-category instances moved to node 12.

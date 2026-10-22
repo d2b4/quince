@@ -25,13 +25,14 @@
     4. Hom-types are wild 1-groupoids
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildGroupoid; HoTT Basics.
+    Dependencies: Categories Category, WildCore, WildInitialTerminal,
+    WildStrong, WildGroupoid; HoTT Basics.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics.
-From Quince.Categories Require Import Category WildCore WildGroupoid.
+From Quince.Categories Require Import Category WildCore WildInitialTerminal WildStrong WildGroupoid.
 
 Local Open Scope wild_scope.
 

@@ -22,16 +22,17 @@
     Layer: Algebra.
     Dependencies: GroupHom, QuotientGroup, Biproduct, BiprodFunctor,
     AbPushout, AbGroupPath, AbSES, AbSESPath, AbSESWild, AbSESPathData,
-    AbSESPullback, AbSESPushout; Categories Category, WildCore;
-    Hierarchy Operations, Notations, Monoid, Group, AlgebraStructures;
-    HoTT Basics, Types, Truncations, Colimits.Quotient, Pointed.Core.
+    AbSESPullback, AbSESPushout; Categories Category, WildCore,
+    WildStrong, WildBasepointFunctor; Hierarchy Operations, Notations,
+    Monoid, Group, AlgebraStructures; HoTT Basics, Types, Truncations,
+    Colimits.Quotient, Pointed.Core.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Pointed.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group AlgebraStructures.
-From Quince.Categories Require Import Category WildCore.
+From Quince.Categories Require Import Category WildCore WildBasepointFunctor WildStrong.
 From Quince.Algebra Require Import GroupHom QuotientGroup Biproduct BiprodFunctor AbPushout
   AbGroupPath AbSES AbSESPath AbSESWild AbSESPathData AbSESPullback AbSESPushout.
 

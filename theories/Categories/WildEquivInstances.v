@@ -17,15 +17,15 @@
     4. Induced wild categories
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildOpposite,
-    WildUniverse, WildConstructions, WildEquiv; HoTT Basics.
+    Dependencies: Categories Category, WildCore, WildStrong,
+    WildOpposite, WildUniverse, WildProd, WildEquiv; HoTT Basics.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics.
-From Quince.Categories Require Import Category WildCore WildOpposite WildUniverse
-  WildConstructions WildEquiv.
+From Quince.Categories Require Import Category WildCore WildStrong WildOpposite WildUniverse
+  WildProd WildEquiv.
 
 Local Open Scope wild_scope.
 

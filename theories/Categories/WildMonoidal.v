@@ -43,7 +43,7 @@
 
     Layer: Categories.
     Dependencies: Categories Category, WildCore, WildOpposite,
-    WildConstructions, WildEquiv, WildEquivInstances, WildBifunctor,
+    WildProd, WildEquiv, WildEquivInstances, WildBifunctor,
     WildBifunctorCompose, WildNatTrans, WildNatEquiv; HoTT Basics,
     Types.
 
@@ -51,7 +51,7 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category WildCore WildOpposite WildConstructions
+From Quince.Categories Require Import Category WildCore WildOpposite WildProd
   WildEquiv WildEquivInstances WildBifunctor WildBifunctorCompose WildNatTrans
   WildNatEquiv.
 

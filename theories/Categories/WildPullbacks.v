@@ -28,15 +28,16 @@
     4. Pullbacks in Type and in ZeroGpd
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildOpposite,
-    WildEquiv, WildEquivGpd, WildUniverse, WildFunctorCat, WildZeroGpd,
-    WildZeroGpdLimits, WildYonedaZeroGpd; HoTT Basics, Types, Limits.
+    Dependencies: Categories Category, WildCore, WildStrong,
+    WildOpposite, WildEquiv, WildEquivGpd, WildUniverse, WildFunctorCat,
+    WildZeroGpd, WildZeroGpdLimits, WildYonedaZeroGpd; HoTT Basics,
+    Types, Limits.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Limits.Pullback.
-From Quince.Categories Require Import Category WildCore WildOpposite WildEquiv
+From Quince.Categories Require Import Category WildCore WildStrong WildOpposite WildEquiv
   WildEquivGpd WildUniverse WildFunctorCat WildZeroGpd WildZeroGpdLimits
   WildYonedaZeroGpd.
 

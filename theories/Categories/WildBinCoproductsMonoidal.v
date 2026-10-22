@@ -23,8 +23,9 @@
     3. Examples
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildOpposite,
-    WildConstructions, WildEquiv, WildEquivInstances, WildBifunctor,
+    Dependencies: Categories Category, WildCore, WildStrong,
+    WildInitialTerminal, WildOpposite, WildProd, WildEquiv,
+    WildEquivMove, WildEquivInstances, WildBifunctor,
     WildBifunctorCompose, WildNatTrans, WildNatEquiv, WildMonoidal,
     WildBraiding, WildSymmetricMonoidal, WildProducts, WildBinProducts,
     WildBinProductsFunctor, WildBinProductsSym, WildBinCoproducts,
@@ -35,10 +36,10 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category WildCore WildOpposite WildConstructions
-  WildEquiv WildEquivInstances WildBifunctor WildBifunctorCompose WildNatTrans
-  WildNatEquiv WildMonoidal WildBraiding WildSymmetricMonoidal WildProducts
-  WildBinProducts WildBinProductsFunctor WildBinProductsSym WildBinCoproducts
+From Quince.Categories Require Import Category WildCore WildStrong WildInitialTerminal
+  WildOpposite WildProd WildEquiv WildEquivMove WildEquivInstances WildBifunctor
+  WildBifunctorCompose WildNatTrans WildNatEquiv WildMonoidal WildBraiding WildSymmetricMonoidal
+  WildProducts WildBinProducts WildBinProductsFunctor WildBinProductsSym WildBinCoproducts
   WildBinProductsAssoc WildBinProductsMonoidal WildMonoidalOp WildUniverse.
 
 Local Open Scope wild_scope.

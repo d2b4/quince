@@ -29,13 +29,14 @@
     5. Sections and retractions
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore; HoTT Basics.
+    Dependencies: Categories Category, WildCore, WildStrong; HoTT
+    Basics.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics.
-From Quince.Categories Require Import Category WildCore.
+From Quince.Categories Require Import Category WildCore WildStrong.
 
 Local Open Scope wild_scope.
 

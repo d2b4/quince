@@ -23,18 +23,17 @@
     3. The contravariant Yoneda lemma
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildOpposite,
-    WildConstructions, WildEquiv, WildEquivCore, WildEquivInstances,
-    WildNatTrans,
-    WildNatEquiv, WildFunctorCat, WildBifunctor, WildZeroGpd; HoTT
-    Basics, Types.
+    Dependencies: Categories Category, WildCore, WildOpposite, WildProd,
+    WildEquiv, WildEquivFunctor, WildEquivCore, WildEquivInstances,
+    WildNatTrans, WildNatEquiv, WildFunctorCat, WildBifunctor,
+    WildZeroGpd; HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category WildCore WildOpposite WildConstructions
-  WildEquiv WildEquivCore WildEquivInstances WildNatTrans WildNatEquiv WildFunctorCat
+From Quince.Categories Require Import Category WildCore WildOpposite WildProd WildEquiv
+  WildEquivFunctor WildEquivCore WildEquivInstances WildNatTrans WildNatEquiv WildFunctorCat
   WildBifunctor WildZeroGpd.
 
 Local Open Scope wild_scope.

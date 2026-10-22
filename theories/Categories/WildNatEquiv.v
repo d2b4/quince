@@ -29,16 +29,16 @@
     2. Pointed transformations
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildOpposite,
-    WildGroupoid, WildEquiv, WildEquivInstances, WildSquare,
-    WildNatTrans; HoTT Basics.
+    Dependencies: Categories Category, WildCore, WildBasepointFunctor,
+    WildOpposite, WildGroupoid, WildEquiv, WildEquivFunctor,
+    WildEquivInstances, WildSquare, WildNatTrans; HoTT Basics.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics.
-From Quince.Categories Require Import Category WildCore WildOpposite WildGroupoid WildEquiv
-  WildEquivInstances WildSquare WildNatTrans.
+From Quince.Categories Require Import Category WildCore WildBasepointFunctor WildOpposite
+  WildGroupoid WildEquiv WildEquivFunctor WildEquivInstances WildSquare WildNatTrans.
 
 Local Open Scope wild_scope.
 

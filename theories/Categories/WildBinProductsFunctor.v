@@ -19,7 +19,7 @@
     2. Pairing against the bifunctor's actions
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildConstructions,
+    Dependencies: Categories Category, WildCore, WildProd, WildPiSigma,
     WildBifunctor, WildBifunctorCompose, WildProducts, WildBinProducts;
     HoTT Basics, Types.
 
@@ -27,7 +27,7 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category WildCore WildConstructions WildBifunctor
+From Quince.Categories Require Import Category WildCore WildProd WildPiSigma WildBifunctor
   WildBifunctorCompose WildProducts WildBinProducts.
 
 Local Open Scope wild_scope.

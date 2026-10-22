@@ -5,12 +5,8 @@
     the 2-cells. A wild 0-groupoid reverses morphisms; a 0-functor acts
     on morphisms. A wild 1-category has hom-types that are wild
     0-groupoids, composition acting on 2-cells, and the unit and
-    associativity laws as 2-cells; a strong one has them as paths. A
-    1-functor acts on 2-cells and preserves identities and composites up
-    to a 2-cell. Morphism extensionality says that paths of morphisms
-    are their 2-cells; it makes a wild 1-category strong. Initial and
-    terminal objects, functors preserving them, and basepoint-preserving
-    functors.
+    associativity laws as 2-cells. A 1-functor acts on 2-cells and
+    preserves identities and composites up to a 2-cell.
 
     Composition is section 7's diagrammatic [cat_comp f g], f then g,
     where Coq-HoTT writes [g $o f]; every law is restated in that order,
@@ -19,23 +15,17 @@
     right, [cat_comp f h $== cat_comp g h].
 
     Re-proved from Coq-HoTT WildCat.Core ([IsGraph], [Is01Cat], [Is0Gpd],
-    [Is0Functor], [Is2Graph], [Is3Graph], [Is1Cat], [Is1Cat_Strong], [Is1Functor],
-    [Faithful], [HasMorExt], [IsInitial], [IsTerminal],
-    [PreservesInitial], [PreservesTerminal],
-    [BasepointPreservingFunctor]; the module names no author). [IsGraph]
-    and [Is01Cat] are Quince's [Hom], [CatId] and [CatComp];
-    [IsInitial] and [IsTerminal] are [IsWildInitial] and
-    [IsWildTerminal], since section 7's names are the precategory
-    notions. Wild 1-groupoids, epimorphisms and monomorphisms are in
-    [WildGroupoid].
+    [Is0Functor], [Is2Graph], [Is3Graph], [Is1Cat], [Is1Functor],
+    [Faithful]; the module names no author). [IsGraph] and [Is01Cat]
+    are Quince's [Hom], [CatId] and [CatComp]. The rest of the module
+    is in [WildStrong] (strong 1-categories, morphism extensionality),
+    [WildGroupoid] (wild 1-groupoids, epimorphisms and monomorphisms),
+    [WildInitialTerminal] and [WildBasepointFunctor].
 
     Contents:
     1. 2-graphs, wild 0-groupoids and 0-functors
     2. Wild 1-categories and whiskering
-    3. Strong 1-categories and morphism extensionality
-    4. 1-functors: identities, constants, composites
-    5. Initial and terminal objects
-    6. Basepoint-preserving functors
+    3. 1-functors: identities, constants, composites
 
     Layer: Categories.
     Dependencies: Categories Category; HoTT Basics, Types.
@@ -176,64 +166,7 @@ Definition cat_comp2 {A : Type} `{Is1Cat A} {a b c : A}
   := (p $@R h) $@ (g $@L q).
 Notation "p $@@ q" := (cat_comp2 p q) : wild_scope.
 
-(** * 3. Strong 1-categories and morphism extensionality *)
-
-(** The laws hold as paths. *)
-Class Is1Cat_Strong (A : Type) `{Hom A} `{!Is2Graph A, !CatId A, !CatComp A} := {
-  is1cat_hom_id_strong : forall a b : A, CatId (hom a b) ;
-  is1cat_hom_comp_strong : forall a b : A, CatComp (hom a b) ;
-  is0gpd_hom_strong : forall a b : A, Is0Gpd (hom a b) ;
-  is0functor_postcomp_strong : forall (a b c : A) (g : hom b c), Is0Functor (cat_postcomp a g) ;
-  is0functor_precomp_strong : forall (a b c : A) (f : hom a b), Is0Functor (cat_precomp c f) ;
-  cat_assoc_strong : forall (a b c d : A) (f : hom a b) (g : hom b c) (h : hom c d),
-    cat_comp f (cat_comp g h) = cat_comp (cat_comp f g) h ;
-  cat_assoc_opp_strong : forall (a b c d : A) (f : hom a b) (g : hom b c) (h : hom c d),
-    cat_comp (cat_comp f g) h = cat_comp f (cat_comp g h) ;
-  cat_idl_strong : forall (a b : A) (f : hom a b), cat_comp (cat_id a) f = f ;
-  cat_idr_strong : forall (a b : A) (f : hom a b), cat_comp f (cat_id b) = f }.
-
-Arguments cat_assoc_strong {A _ _ _ _ _ a b c d} f g h.
-Arguments cat_assoc_opp_strong {A _ _ _ _ _ a b c d} f g h.
-Arguments cat_idl_strong {A _ _ _ _ _ a b} f.
-Arguments cat_idr_strong {A _ _ _ _ _ a b} f.
-
-Definition is1cat_is1cat_strong (A : Type) `{Is1Cat_Strong A} : Is1Cat A.
-Proof.
-  pose proof is1cat_hom_id_strong as hid.
-  srapply Build_Is1Cat.
-  - exact is1cat_hom_id_strong.
-  - exact is1cat_hom_comp_strong.
-  - exact is0gpd_hom_strong.
-  - exact is0functor_postcomp_strong.
-  - exact is0functor_precomp_strong.
-  - intros; apply Hom_path, cat_assoc_strong.
-  - intros; apply Hom_path, cat_assoc_opp_strong.
-  - intros; apply Hom_path, cat_idl_strong.
-  - intros; apply Hom_path, cat_idr_strong.
-Defined. (* data: a wild-category structure or cell, computed with *)
-
-#[export] Hint Immediate is1cat_is1cat_strong : typeclass_instances.
-
-(** Morphism extensionality: on every hom-type, [Hom_path] is an
-    equivalence. *)
-Class HasMorExt (A : Type) `{Is1Cat A}
-  := isequiv_hom_path :: forall (a b : A) (f g : hom a b),
-       IsEquiv (@Hom_path _ _ _ f g).
-
-Definition path_mor {A : Type} `{HasMorExt A} {a b : A} {f g : hom a b} (p : f $== g)
-  : f = g
-  := (@Hom_path _ _ _ f g)^-1 p.
-
-Global Instance is1cat_strong_hasmorext {A : Type} `{HasMorExt A} : Is1Cat_Strong A.
-Proof.
-  srapply Build_Is1Cat_Strong; try exact _; intros; apply path_mor.
-  - apply cat_assoc.
-  - apply cat_assoc_opp.
-  - apply cat_idl.
-  - apply cat_idr.
-Defined. (* data: a wild-category structure or cell, computed with *)
-
-(** * 4. 1-functors: identities, constants, composites *)
+(** * 3. 1-functors: identities, constants, composites *)
 
 Class Is1Functor {A B : Type} `{Is1Cat A} `{Is1Cat B} (F : A -> B) `{!Is0Functor F} := {
   fmap2 : forall (a b : A) (f g : hom a b), f $== g -> fmap F f $== fmap F g ;
@@ -296,68 +229,3 @@ Example fmap_compose {A B C : Type} `{Hom A} `{Hom B} `{Hom C}
   (F : A -> B) `{!Is0Functor F} (G : B -> C) `{!Is0Functor G} {a b : A} (f : hom a b)
   : fmap (G o F) f = fmap G (fmap F f)
   := idpath.
-
-(** * 5. Initial and terminal objects *)
-
-Definition IsWildInitial {A : Type} `{Is1Cat A} (x : A) : Type
-  := forall y : A, {f : hom x y & forall g, f $== g}.
-Existing Class IsWildInitial.
-
-Definition mor_initial {A : Type} `{Is1Cat A} (x y : A) {h : IsWildInitial x} : hom x y
-  := (h y).1.
-
-Definition mor_initial_unique {A : Type} `{Is1Cat A} (x y : A) {h : IsWildInitial x}
-  (f : hom x y)
-  : mor_initial x y $== f
-  := (h y).2 f.
-
-Definition IsWildTerminal {A : Type} `{Is1Cat A} (y : A) : Type
-  := forall x : A, {f : hom x y & forall g, f $== g}.
-Existing Class IsWildTerminal.
-
-Definition mor_terminal {A : Type} `{Is1Cat A} (x y : A) {h : IsWildTerminal y} : hom x y
-  := (h x).1.
-
-Definition mor_terminal_unique {A : Type} `{Is1Cat A} (x y : A) {h : IsWildTerminal y}
-  (f : hom x y)
-  : mor_terminal x y $== f
-  := (h x).2 f.
-
-Class PreservesInitial {A B : Type} (F : A -> B) `{Is1Functor A B F} : Type
-  := isinitial_preservesinitial :: forall x : A, IsWildInitial x -> IsWildInitial (F x).
-
-Lemma fmap_initial {A B : Type} (F : A -> B) `{PreservesInitial A B F}
-  (x y : A) (h : IsWildInitial x)
-  : fmap F (mor_initial x y) $== mor_initial (F x) (F y).
-Proof. exact (mor_initial_unique _ _ _)^$. Defined. (* data: a wild-category structure or cell, computed with *)
-
-Class PreservesTerminal {A B : Type} (F : A -> B) `{Is1Functor A B F} : Type
-  := isterminal_preservesterminal :: forall x : A, IsWildTerminal x -> IsWildTerminal (F x).
-
-Lemma fmap_terminal {A B : Type} (F : A -> B) `{PreservesTerminal A B F}
-  (x y : A) (h : IsWildTerminal y)
-  : fmap F (mor_terminal x y) $== mor_terminal (F x) (F y).
-Proof. exact (mor_terminal_unique _ _ _)^$. Defined. (* data: a wild-category structure or cell, computed with *)
-
-(** * 6. Basepoint-preserving functors *)
-
-Record BasepointPreservingFunctor (B C : Type) `{Hom B} `{!CatId B, !CatComp B}
-  `{Hom C} `{!CatId C, !CatComp C} `{IsPointed B} `{IsPointed C} := {
-  bp_map :> B -> C ;
-  bp_is0functor :: Is0Functor bp_map ;
-  bp_pointed : hom (bp_map (point B)) (point C) }.
-
-Arguments bp_pointed {B C _ _ _ _ _ _ _ _} b.
-
-Definition basepointpreservingfunctor_compose {B C D : Type}
-  `{Hom B} `{!CatId B, !CatComp B} `{Hom C} `{!CatId C, !CatComp C}
-  `{Hom D} `{!CatId D, !CatComp D}
-  `{IsPointed B} `{IsPointed C} `{IsPointed D}
-  (F : BasepointPreservingFunctor B C) (G : BasepointPreservingFunctor C D)
-  : BasepointPreservingFunctor B D.
-Proof.
-  snapply Build_BasepointPreservingFunctor.
-  - exact (G o F).
-  - exact _.
-  - exact (cat_comp (fmap G (bp_pointed F)) (bp_pointed G)).
-Defined. (* data: a wild-category structure or cell, computed with *)

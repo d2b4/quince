@@ -22,17 +22,18 @@
     2. Pointed functors and transformations
 
     Layer: Algebra.
-    Dependencies: AbGroupPath, AbSES, AbSESPath, AbSESWild;
-    Categories Category, WildCore, WildGroupoid, WildNatTrans,
-    WildNatEquiv; Hierarchy Operations, Notations, Monoid, Group,
-    AlgebraStructures; HoTT Basics, Types, Pointed.Core.
+    Dependencies: AbGroupPath, AbSES, AbSESPath, AbSESWild; Categories
+    Category, WildCore, WildStrong, WildBasepointFunctor, WildGroupoid,
+    WildNatTrans, WildNatEquiv; Hierarchy Operations, Notations, Monoid,
+    Group, AlgebraStructures; HoTT Basics, Types, Pointed.Core.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Pointed.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group AlgebraStructures.
-From Quince.Categories Require Import Category WildCore WildGroupoid WildNatTrans WildNatEquiv.
+From Quince.Categories Require Import Category WildCore WildBasepointFunctor WildStrong
+  WildGroupoid WildNatTrans WildNatEquiv.
 From Quince.Algebra Require Import AbGroupPath AbSES AbSESPath AbSESWild.
 
 Local Open Scope wild_scope.

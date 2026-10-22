@@ -21,7 +21,7 @@
     4. Examples
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildConstructions,
+    Dependencies: Categories Category, WildCore, WildProd,
     WildEquiv, WildEquivInstances, WildBifunctor, WildBifunctorCompose,
     WildNatTrans, WildNatEquiv, WildSquare, WildMonoidal, WildBraiding,
     WildTwist; HoTT Basics, Types.
@@ -30,7 +30,7 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category WildCore WildConstructions WildEquiv
+From Quince.Categories Require Import Category WildCore WildProd WildEquiv
   WildEquivInstances WildBifunctor WildBifunctorCompose WildNatTrans WildNatEquiv
   WildSquare WildMonoidal WildBraiding WildTwist.
 

@@ -21,16 +21,17 @@
     Dependencies: GroupHom, Biproduct, GroupPullback, AbPullback,
     AbGroupPath, AbSES, AbSESPath, AbSESWild, AbSESPathData,
     AbSESMorphism, AbSESPullback, AbSESPullbackFunctor,
-    AbSESPullbackLaws; Categories WildCore, WildNatTrans, WildNatEquiv;
-    Hierarchy Operations, Notations, Monoid, Group, AlgebraStructures;
-    HoTT Basics, Types, Pointed.Core, Homotopy.ExactSequence.
+    AbSESPullbackLaws; Categories WildCore, WildBasepointFunctor,
+    WildNatTrans, WildNatEquiv; Hierarchy Operations, Notations, Monoid,
+    Group, AlgebraStructures; HoTT Basics, Types, Pointed.Core,
+    Homotopy.ExactSequence.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Pointed.Core Homotopy.ExactSequence.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group AlgebraStructures.
-From Quince.Categories Require Import WildCore WildNatTrans WildNatEquiv.
+From Quince.Categories Require Import WildCore WildBasepointFunctor WildNatTrans WildNatEquiv.
 From Quince.Algebra Require Import GroupHom Biproduct GroupPullback AbPullback AbGroupPath
   AbSES AbSESPath AbSESWild AbSESPathData AbSESMorphism AbSESPullback AbSESPullbackFunctor
   AbSESPullbackLaws.

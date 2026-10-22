@@ -34,18 +34,17 @@
     4. Binary coproducts in Type, and coproducts to products
 
     Layer: Categories.
-    Dependencies: Categories Category, WildCore, WildOpposite,
-    WildConstructions, WildEquiv, WildEquivInstances, WildBifunctor,
-    WildBifunctorCompose, WildUniverse, WildPointed, WildProducts,
-    WildBinProducts, WildBinProductsFunctor, WildBinProductsSym,
-    WildCoproducts; HoTT Basics,
-    Types.
+    Dependencies: Categories Category, WildCore, WildStrong,
+    WildOpposite, WildProd, WildEquiv, WildEquivInstances,
+    WildBifunctor, WildBifunctorCompose, WildUniverse, WildPointed,
+    WildProducts, WildBinProducts, WildBinProductsFunctor,
+    WildBinProductsSym, WildCoproducts; HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category WildCore WildOpposite WildConstructions
+From Quince.Categories Require Import Category WildCore WildStrong WildOpposite WildProd
   WildEquiv WildEquivInstances WildBifunctor WildBifunctorCompose WildUniverse
   WildPointed WildProducts WildBinProducts WildBinProductsFunctor WildBinProductsSym
   WildCoproducts.

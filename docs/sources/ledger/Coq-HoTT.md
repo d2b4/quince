@@ -149,13 +149,20 @@
 | HoTT.Algebra.ooGroup | `theories/Algebra/OoGroup.v` | 296 | reproved [112] |
 | HoTT.Algebra.ooGroup (section `Subgroups`) | `theories/Algebra/OoGroupCoset.v` | 296 | adapted |
 | HoTT.Algebra.ooAction, Algebra.Aut | `theories/Algebra/OoAction.v` | 27 | reproved [113] |
-| HoTT.WildCat.Core (graphs through 1-functors, initial and terminal objects, basepoint-preserving functors) | `theories/Categories/WildCore.v` | 723 | reproved [114] |
+| HoTT.WildCat.Core (graphs through 1-functors) | `theories/Categories/WildCore.v` | 723 | reproved [114] |
+| HoTT.WildCat.Core (strong 1-categories, morphism extensionality) | `theories/Categories/WildStrong.v` | 723 | reproved [114] |
+| HoTT.WildCat.Core (initial and terminal objects) | `theories/Categories/WildInitialTerminal.v` | 723 | reproved [114] |
+| HoTT.WildCat.Core (basepoint-preserving functors) | `theories/Categories/WildBasepointFunctor.v` | 723 | reproved [114] |
 | HoTT.WildCat.Core (1-groupoids, epimorphisms, monomorphisms, sections, retractions) | `theories/Categories/WildGroupoid.v` | 723 | reproved [115] |
 | HoTT.WildCat.Paths | `theories/Categories/WildPaths.v` | 126 | adapted [116] |
 | HoTT.WildCat.Opposite, WildCat.Induced | `theories/Categories/WildOpposite.v` | 213 | adapted [117] |
 | HoTT.WildCat.Universe | `theories/Categories/WildUniverse.v` | 170 | adapted [118] |
-| HoTT.WildCat.EmptyCat, UnitCat, Sum, Prod, Forall, Sigma | `theories/Categories/WildConstructions.v` | 541 | adapted [119] |
-| HoTT.WildCat.Equiv (`HasEquivs` through univalent wild 1-categories) | `theories/Categories/WildEquiv.v` | 719 | reproved [120] |
+| HoTT.WildCat.EmptyCat, UnitCat, Sum | `theories/Categories/WildSum.v` | 144 | adapted |
+| HoTT.WildCat.Prod | `theories/Categories/WildProd.v` | 287 | adapted [119] |
+| HoTT.WildCat.Forall, Sigma | `theories/Categories/WildPiSigma.v` | 110 | adapted |
+| HoTT.WildCat.Equiv (`HasEquivs`, inverses, identities and composites) | `theories/Categories/WildEquiv.v` | 719 | reproved [120] |
+| HoTT.WildCat.Equiv (cancellation and movement) | `theories/Categories/WildEquivMove.v` | 719 | reproved [120] |
+| HoTT.WildCat.Equiv (functors on equivalences, univalent wild 1-categories) | `theories/Categories/WildEquivFunctor.v` | 719 | reproved [120] |
 | HoTT.WildCat.Equiv (the core, initial and terminal objects up to equivalence, bi-invertible morphisms) | `theories/Categories/WildEquivCore.v` | 719 | reproved [121] |
 | HoTT.WildCat.Equiv, Universe, Prod, Induced (the `HasEquivs` instances) | `theories/Categories/WildEquivInstances.v` | 1267 | adapted [122] |
 | HoTT.WildCat.Square | `theories/Categories/WildSquare.v` | 165 | reproved [123] |

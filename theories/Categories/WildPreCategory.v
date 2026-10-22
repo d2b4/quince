@@ -21,13 +21,13 @@
     3. Functors
 
     Layer: Categories.
-    Dependencies: Categories Category, Functor, WildCore, WildPaths;
-    HoTT Basics, Types.
+    Dependencies: Categories Category, Functor, WildCore, WildStrong,
+    WildPaths; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Functor WildCore WildPaths.
+From Quince.Categories Require Import Category Functor WildCore WildStrong WildPaths.
 
 Local Open Scope wild_scope.
 

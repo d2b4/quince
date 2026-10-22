@@ -189,6 +189,14 @@ entry when the tool is fixed so that the trap is gone.
   and `Numbers/RationalsOrderedField` export the ring, field and order
   instances of `R` and `Q` for this reason; another carrier's instances
   need their files imported (2026-10-21).
+- Splitting a file moves its instances and `#[export] Hint`s out of
+  the files that imported it: a grep for the moved names finds the files
+  that cite them, but not those that only used an instance or hint
+  through search. S7-8's move of `is1cat_is1cat_strong` from `WildCore`
+  to `WildStrong` broke every file using the universe as a wild
+  1-category, each reporting a missing `Hom Type`; build, and add the
+  new file's import where the build names a missing instance
+  (2026-10-22).
 - When one instance of a term is missing, search leaves all of its
   instance arguments unsolved and reports each, as "Could not find an
   instance for `Plus Int`" beside the missing `Le Int`; check the
