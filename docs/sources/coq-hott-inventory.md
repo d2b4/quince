@@ -23,8 +23,9 @@ Every module is in exactly one of three places:
 - **New node**: an absent row of the map, listed below in the order the
   [selection rule](../process/selecting-sources.md) takes them.
 
-Counts: 194 covered, 17 in existing nodes, 149 in 20 new nodes (since
-2026-10-22, when nodes 1 to 10 landed).
+Counts: 197 covered, 17 in existing nodes, 146 in 19 new nodes (since
+2026-10-22, when nodes 1 to 11 landed; `WildCat/SetoidRewrite`, blocked,
+is counted in node 12).
 Modules are named by their path under Coq-HoTT's `theories/`.
 
 ## How WildCat relates to section 7
@@ -217,6 +218,11 @@ products) are not restated for wild categories with set homs.
   `WildCat/UnitCat`, `WildCat/Sum`, `WildCat/Prod`, `WildCat/Forall`,
   `WildCat/Sigma`. Their `HasEquivs` and (2,1)-category instances
   moved to node 11.
+- `Categories/WildEquiv`, `WildEquivCore`, `WildEquivInstances`,
+  `WildSquare`, `WildPointed` (section 7's wild categories (b),
+  2026-10-22): `WildCat/Equiv`, `WildCat/Square`, `WildCat/PointedCat`,
+  with the `HasEquivs` instances of `WildCat/Universe`, `Prod` and
+  `Induced`. The (2,1)-category instances moved to node 12.
 
 ## Existing node
 
@@ -272,12 +278,17 @@ named, with the same text.
     "Covered"; `WildCat/Graph` and `WildCat/Category`, the wild
     categories of graphs and of categories, need functor categories and
     moved to node 12.
-11. Section 7, wild categories (b): `WildCat/Equiv`, `WildCat/EquivGpd`,
-    `WildCat/ZeroGroupoid`, `WildCat/SetoidRewrite`, `WildCat/Square`,
-    `WildCat/TwoOneCat`, `WildCat/PointedCat`.
+11. Landed 2026-10-22: section 7's wild categories (b), now under
+    "Covered"; `WildCat/TwoOneCat`, `WildCat/EquivGpd` and
+    `WildCat/ZeroGroupoid` need natural transformations and moved to
+    node 12, and `WildCat/SetoidRewrite` waits on the backlog's
+    allow-list question.
 12. Section 7, wild categories (c): `WildCat/NatTrans`,
     `WildCat/FunctorCat`, `WildCat/Yoneda`, `WildCat/Adjoint`,
-    `WildCat/Bifunctor`, `WildCat/Graph`, `WildCat/Category`.
+    `WildCat/Bifunctor`, `WildCat/Graph`, `WildCat/Category`,
+    `WildCat/TwoOneCat`, `WildCat/EquivGpd`, `WildCat/ZeroGroupoid`,
+    and `WildCat/SetoidRewrite` once the backlog's allow-list question
+    is settled.
 13. Section 7, wild categories (d): `WildCat/Products`,
     `WildCat/Coproducts`, `WildCat/Pullbacks`, `WildCat/EpiStable`.
 14. Section 7, wild categories (e): `WildCat/Monoidal`,

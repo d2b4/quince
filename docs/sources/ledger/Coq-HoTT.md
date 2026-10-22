@@ -155,6 +155,11 @@
 | HoTT.WildCat.Opposite, WildCat.Induced | `theories/Categories/WildOpposite.v` | 213 | adapted [117] |
 | HoTT.WildCat.Universe | `theories/Categories/WildUniverse.v` | 170 | adapted [118] |
 | HoTT.WildCat.EmptyCat, UnitCat, Sum, Prod, Forall, Sigma | `theories/Categories/WildConstructions.v` | 541 | adapted [119] |
+| HoTT.WildCat.Equiv (`HasEquivs` through univalent wild 1-categories) | `theories/Categories/WildEquiv.v` | 719 | reproved [120] |
+| HoTT.WildCat.Equiv (the core, initial and terminal objects up to equivalence, bi-invertible morphisms) | `theories/Categories/WildEquivCore.v` | 719 | reproved [121] |
+| HoTT.WildCat.Equiv, Universe, Prod, Induced (the `HasEquivs` instances) | `theories/Categories/WildEquivInstances.v` | 1267 | adapted [122] |
+| HoTT.WildCat.Square | `theories/Categories/WildSquare.v` | 165 | reproved [123] |
+| HoTT.WildCat.PointedCat | `theories/Categories/WildPointed.v` | 115 | adapted [124] |
 
 Notes:
 
@@ -277,6 +282,11 @@ Notes:
 117. (`op` renamed `wild_op`, without the `^op` notation; the induced structures definitions rather than local instances; `hasequivs_induced` left for (b))
 118. (`hasequivs_type`, `catie_isequiv`, `hasmorext_core_type` and `is21cat_type` left for wild categories (b); `isinitial_zero` and `isterminal_unit` renamed `isinitial_empty_type` and `isterminal_unit_type`)
 119. (`hasequivs_prod` and `isequivs_prod` left for wild categories (b); `is1functor_prod_is1functor` proves its coherence with the diagrammatic bifunctor square)
+120. (fields and laws in diagrammatic order; no coercion from equivalences to morphisms, `cate_fun` written out; `compose_cate f g` is f then g; the lemmas Coq-HoTT derives in the opposite category, `cate_isretr`, `cate_inverse_retr`, `compose_cate_assoc_opp`, `compose_cate_idr`, `cate_epic_equiv` and half the movement lemmas, proved directly; the cancellations named for the diagrammatic composite, so Coq-HoTT's `compose_V_hh` is `compose_hh_V`)
+121. (the terminal statements proved directly rather than from the initial ones in the opposite; `hasmorext_core` takes its hypothesis as an explicit argument)
+122. (the fields given as terms over Quince's classes; `catie_isequiv` a hint as upstream; the instances of `core Type` left out)
+123. (a square is a 2-cell from top then right to left then bottom, so its statement is mirrored; `gpdhom_square` used wherever a square is passed as a 2-cell, since `Square` would otherwise be read as a graph; `hinverse` and `vinverse` take equivalences as explicit arguments and are stated outside the section)
+124. (`zero_morphism` is the morphism to zero followed by the one out of it; `Build_IsPointedFunctor'` builds the equivalences explicitly where Coq-HoTT uses `rapply`)
 
 On 2026-10-17 the thirty-one files that imported `canonical_names` only
 for its classes and notations (the `StatsBook/` directory, `Reals/Axioms`,

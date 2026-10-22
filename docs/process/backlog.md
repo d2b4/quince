@@ -4,11 +4,16 @@ Open work, dated when added. Remove a line when it lands; do not
 maintain status columns. Pitfalls met while proving are in
 [pitfalls.md](pitfalls.md), not here.
 
+- 2026-10-22: Coq-HoTT's `WildCat/SetoidRewrite` (rewriting with
+  2-cells through `Proper` instances) needs `CMorphisms` and
+  `CRelationClasses`, which are not on the Stdlib allow-list of
+  `docs/standards/imports-and-layers.md`; port it once the owner adds
+  `CMorphisms` there, or rewrite it on the kernel's own classes.
 - 2026-10-22: `Algebra/OoGroup` leaves out Coq-HoTT's wild-category
   instances on `ooGroup` (they need pointed homotopies as the 2-cells
   of pointed maps, which `Categories/Wild*` does not yet state over
-  Quince's classes; take them with wild categories (b)'s pointed
-  categories) and `group_to_oogroup`, 1-groups as ∞-groups, which needs a
+  Quince's classes; `Categories/WildPointed` is the class to land
+  them on) and `group_to_oogroup`, 1-groups as ∞-groups, which needs a
   classifying space of Quince's groups; the kernel's
   `Homotopy.ClassifyingSpace` takes Coq-HoTT's `Group`.
 - 2026-10-22: `NumberTheory/Wilson`'s `wilson_mod_11` computes `10!`
