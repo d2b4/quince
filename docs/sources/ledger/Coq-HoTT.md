@@ -166,6 +166,9 @@
 | HoTT.WildCat.Bifunctor (bifunctors, their actions and laws, equivalences and squares) | `theories/Categories/WildBifunctor.v` | 502 | reproved [128] |
 | HoTT.WildCat.Bifunctor (flipping, composites, natural transformations, opposites) | `theories/Categories/WildBifunctorCompose.v` | 502 | reproved [129] |
 | HoTT.WildCat.TwoOneCat, Paths (`is21cat_paths`), Universe (`is21cat_type`) | `theories/Categories/WildTwoOneCat.v` | 375 | reproved [130] |
+| HoTT.WildCat.EquivGpd | `theories/Categories/WildEquivGpd.v` | 252 | reproved [131] |
+| HoTT.WildCat.ZeroGroupoid (the wild category of 0-groupoids, its equivalences, induced 0-groupoids) | `theories/Categories/WildZeroGpd.v` | 333 | reproved [132] |
+| HoTT.WildCat.ZeroGroupoid (products, the terminal 0-groupoid, pullbacks) | `theories/Categories/WildZeroGpdLimits.v` | 333 | adapted [133] |
 
 Notes:
 
@@ -306,3 +309,6 @@ for its classes and notations (the `StatsBook/` directory, `Reals/Axioms`,
 each gaining a `Local Open Scope hierarchy_scope` line; `Reals/Axioms`
 states its eight ring laws as plain universal statements instead of
 Coq-HoTT's law classes.
+131. (the proofs written as terms where Coq-HoTT uses tactics; `issurjinj_idmap`, the identity an equivalence, added; `isesssurj_iff_commsq` and `issurjinj_iff_commsq` pass the transported instance by name where Coq-HoTT uses `srapply` and `exact _`)
+132. (the record's fields renamed `zerogpd_carrier` and `*_zerogpd_carrier`, as `WildGraph`'s are; the graph, identities and composites given directly as `Fun01` and transformations rather than induced from `WildGraph`; 2-cells composed diagrammatically, `trans_comp p q`; `equiv_fun_0gpd` through `cate_fun`; `isequiv_0gpd_issurjinj` from `surjinj_inv` and its two transformations of `WildEquivGpd`)
+133. (morphisms of 0-groupoids written `hom G H` and composites `cat_comp f g`, `f` then `g`; `cate_prod_0gpd` moves the transport along `ap ie` with `transport_compose` before destructing `eissect`; `is_terminal_unit_0gpd` an instance of `IsWildTerminal`)
