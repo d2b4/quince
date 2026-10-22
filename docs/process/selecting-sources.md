@@ -26,6 +26,11 @@ Take the highest item in this order that is not blocked:
    stubs all landed on 2026-10-17.
 4. **The next unfilled node of the map in its listed order**, where
    the node's prerequisites are present.
+   Since 2026-10-21, by the owner's decision of that day, the absent
+   nodes that [the Coq-HoTT inventory](../sources/coq-hott-inventory.md)
+   lists come before every other absent node, in the inventory's order
+   (its prerequisites first). Reviews, defects and foundation gaps still
+   come before them. Remove this clause when the last of them lands.
 
 A node is blocked when a prerequisite node is absent or when the backlog
 records a tooling obstacle for it. Record a newly found blocker as a

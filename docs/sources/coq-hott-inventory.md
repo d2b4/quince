@@ -1,0 +1,349 @@
+# Coq-HoTT's re-prove directories, module by module
+
+The inventory the owner's decision of 2026-10-21 asked for: port all of
+Coq-HoTT's re-prove directories (`docs/standards/kernel.md`: `Classes`,
+`Algebra`, `Categories`, `WildCat`, `Sets`, `Analysis`, `Misc`), in
+dependency order, as nodes of the [concept map](../concept-map.md) rather
+than by source. The owner's words: "in quince can we prioritize porting
+from coq-hott? it seems like these should be easy to port and quickly
+growing the library could leave us with useful tools later on", then
+"what about adding everything but in the order you suggest". Read at commit `fd312335d7949eb2b29aa33ad8552d5f49018a32`
+(the pin in [ledger/Coq-HoTT.md](ledger/Coq-HoTT.md)), 2026-10-21: 360
+modules, about 66,000 lines. The aggregator files at the root of
+Coq-HoTT's `theories/` (`Classes.v`, `Algebra.v`, `WildCat.v` and the
+like) only re-export, and are not counted.
+
+Every module is in exactly one of three places:
+
+- **Covered**: a Quince file already holds its content, named in the
+  Coq-HoTT ledger or in the map row given.
+- **Existing node**: its subject is a present node whose files state its
+  main results in Quince's shape; what is missing is auxiliary lemmas,
+  ported when a later file needs them. Nothing is scheduled.
+- **New node**: an absent row of the map, listed below in the order the
+  [selection rule](../process/selecting-sources.md) takes them.
+
+Counts: 149 covered, 17 in existing nodes, 194 in 30 new nodes.
+Modules are named by their path under Coq-HoTT's `theories/`.
+
+## How WildCat relates to section 7
+
+Section 7's `PreCategory` is UniMath's shape: hom-types are sets and the
+laws hold as paths. Coq-HoTT's `WildCat` grades structure by classes
+(`IsGraph`, `Is01Cat`, `Is0Gpd`, `Is1Cat`, `Is1Cat_Strong`), with 2-cells
+that need not be paths, so that the universe with homotopies, pointed
+types and groupoids are instances. The two are not two copies of one
+notion: a precategory is a strong wild 1-category whose 2-cells are the
+paths of its hom-sets, and a wild 1-category with set-valued homs and
+path 2-cells is a precategory. WildCat (a) proves both directions, so
+section 7's results apply to wild categories of that kind. The wild
+files keep the names `Categories/Wild*` and are ported only for what
+section 7 cannot state: hom-types that are not sets. Section 7's own
+notions (functors, natural transformations, Yoneda, adjunctions,
+products) are not restated for wild categories with set homs.
+
+## Covered
+
+- `Hierarchy/Operations`, `Notations`, `Orders`, `Apartness`, `Monoid`,
+  `Ring`, `Field`, `DecField`, `ApartRing`, `ConstructiveField`,
+  `PseudoOrder`, `PseudoOrderedRing`, `LatticeOfOrder`,
+  `ConstructiveOrderedField`, `DecidablePseudoOrder`, `OrderedRing`,
+  `HPropLattice`, `BoundedLattice` (the `Bool` instance), `Lattice` and
+  its neighbours: `Classes/interfaces/canonical_names`,
+  `Classes/interfaces/abstract_algebra`, `Classes/interfaces/orders`,
+  `Classes/theory/apartness`, `Classes/theory/fields`,
+  `Classes/theory/dec_fields`, `Classes/theory/groups`,
+  `Classes/theory/rings`, `Classes/theory/lattices`,
+  `Classes/theory/additional_operations` (`Hierarchy/Power`),
+  `Classes/orders/orders`, `Classes/orders/rings`,
+  `Classes/orders/semirings`, `Classes/orders/lattices`,
+  `Classes/orders/fields`, `Classes/orders/dec_fields`,
+  `Classes/implementations/hprop_lattice`, `Classes/implementations/bool`.
+- `Numbers/Nat`, `Int`, `IntOrder`, `Rationals`, `RationalsRing`,
+  `RationalsField`: `Classes/implementations/peano_naturals`,
+  `Classes/implementations/natpair_integers`,
+  `Classes/implementations/field_of_fractions`,
+  `Classes/implementations/assume_rationals` (an assumed model, replaced
+  by the constructed one), `Classes/interfaces/naturals`,
+  `Classes/theory/naturals`, `Classes/theory/nat_distance`.
+- `Algebra/CRingTactic`, `Numbers/IntRing` and `Reals/Ring` (the ring
+  tactics): `Classes/tactics/ring_pol`, `Classes/tactics/ring_quote`,
+  `Classes/tactics/ring_tac`.
+- `Algebra/UAlgebra`, `UAHom`, `UACongruence`, `UAQuotient`,
+  `UASubalgebra`, `UAFirstIso`, `UASecondIso`, `UAThirdIso`, with the
+  group forms `FirstIsomorphism`, `SecondIsomorphism`,
+  `ThirdIsomorphism`: `Classes/interfaces/ua_algebra`,
+  `Classes/interfaces/ua_congruence`, `Classes/interfaces/ua_setalgebra`,
+  `Classes/implementations/family_prod` (tuples of a signature's
+  arities, finite in Quince), `Classes/theory/ua_homomorphism`,
+  `Classes/theory/ua_quotient_algebra`, `Classes/theory/ua_subalgebra`,
+  `Classes/theory/ua_first_isomorphism`,
+  `Classes/theory/ua_second_isomorphism`,
+  `Classes/theory/ua_third_isomorphism`, `Algebra/Universal/Algebra`,
+  `Algebra/Universal/Congruence`, `Algebra/Universal/Homomorphism`,
+  `Algebra/Universal/TermAlgebra`.
+- `OrderTheory/WellFounded`, `Ordinal`, `Simulation`, `InitialSegment`,
+  `OrdinalOfOrdinals`, `OrdinalSuccessor`, `OrdinalLimit`: `Sets/Ordinals`.
+- `Algebra/GroupHom`, `Subgroup`, `KernelImage`, `SubgroupGenerated`,
+  `NormalSubgroup`, `QuotientGroup`, `LeftCoset`, `Lagrange`,
+  `FreeGroupWords`, `FreeGroup`, `Presentation`:
+  `Algebra/Groups/Group`, `Algebra/Groups/Subgroup`,
+  `Algebra/Groups/QuotientGroup`, `Algebra/Groups/Finite`,
+  `Algebra/Groups/FreeGroup`, `Algebra/Groups/Presentation`.
+- `Algebra/AbHom`, `Biproduct`, `IntPower`, `Cyclic`, and section 16's
+  `Tensor/TensorProduct` to `TensorAssoc`: `Algebra/AbGroups/AbHom`,
+  `Algebra/AbGroups/Biproduct`, `Algebra/AbGroups/FiniteSum`,
+  `Algebra/AbGroups/Cyclic`, `Algebra/AbGroups/Z`,
+  `Algebra/AbGroups/TensorProduct`.
+- `Algebra/RingHom`, `Ideal`, `IdealGenerated`, `QuotientRing`,
+  `RingFirstIsomorphism`, `ProductRing`, `ChineseRemainder`,
+  `Localization`, `LocalizationRing`, `LocalizationRec`, `Module`,
+  `ModuleHom`, `Submodule`, `QuotientModule`, `FreeModule`, `Matrix`,
+  `MatrixRing`, `MatrixTranspose`: `Algebra/Rings/Ring`,
+  `Algebra/Rings/CRing`, `Algebra/Rings/Ideal`,
+  `Algebra/Rings/QuotientRing`, `Algebra/Rings/ChineseRemainder`,
+  `Algebra/Rings/Localization`, `Algebra/Rings/Module`,
+  `Algebra/Rings/Vector`, `Algebra/Rings/KroneckerDelta`,
+  `Algebra/Rings/Matrix`.
+- `Combinatorics/BoundedSearch`: `Misc/BoundedSearch`.
+- Section 7's precategories, functors, natural transformations and
+  functor precategories (`Categories/Category`, `Functor`,
+  `NaturalTransformation`, `FunctorCategory`, `ProductCategory`,
+  `Iso`, `Univalent`, `FullyFaithful`, `Terminal`):
+  `Categories/Category`, `Categories/Category/Core`,
+  `Categories/Category/Dual`, `Categories/Category/Morphisms`,
+  `Categories/Category/Notations`, `Categories/Category/Objects`,
+  `Categories/Category/Paths`, `Categories/Category/Pi`,
+  `Categories/Category/Prod`, `Categories/Category/Univalent`,
+  `Categories/Category/Utf8`, `Categories/Functor`,
+  `Categories/Functor/Attributes`, `Categories/Functor/Composition`,
+  `Categories/Functor/Composition/Core`,
+  `Categories/Functor/Composition/Laws`, `Categories/Functor/Core`,
+  `Categories/Functor/Dual`, `Categories/Functor/Identity`,
+  `Categories/Functor/Notations`, `Categories/Functor/Paths`,
+  `Categories/Functor/Prod`, `Categories/Functor/Prod/Core`,
+  `Categories/Functor/Prod/Universal`, `Categories/Functor/Utf8`,
+  `Categories/NaturalTransformation`,
+  `Categories/NaturalTransformation/Composition`,
+  `Categories/NaturalTransformation/Composition/Core`,
+  `Categories/NaturalTransformation/Composition/Laws`,
+  `Categories/NaturalTransformation/Core`,
+  `Categories/NaturalTransformation/Dual`,
+  `Categories/NaturalTransformation/Identity`,
+  `Categories/NaturalTransformation/Isomorphisms`,
+  `Categories/NaturalTransformation/Notations`,
+  `Categories/NaturalTransformation/Paths`,
+  `Categories/NaturalTransformation/Utf8`, `Categories/FunctorCategory`,
+  `Categories/FunctorCategory/Core`, `Categories/FunctorCategory/Dual`,
+  `Categories/FunctorCategory/Morphisms`,
+  `Categories/FunctorCategory/Notations`,
+  `Categories/FunctorCategory/Utf8`, `Categories/Notations`,
+  `Categories/Utf8`.
+- `Categories/Adjunction`, `Reflection`, `Coreflection`:
+  `Categories/Adjoint`, `Categories/Adjoint/Core`,
+  `Categories/Adjoint/UnitCounit`,
+  `Categories/Adjoint/UnitCounitCoercions`,
+  `Categories/Adjoint/Identity`, `Categories/Adjoint/Notations`,
+  `Categories/Adjoint/Utf8`, `Categories/Adjoint/UniversalMorphisms`,
+  `Categories/Adjoint/UniversalMorphisms/Core`,
+  `Categories/UniversalProperties`.
+- `Categories/Comma`, `Slice`, `Coslice`: `Categories/Comma`,
+  `Categories/Comma/Core`, `Categories/Comma/Dual`,
+  `Categories/Comma/Functorial`, `Categories/Comma/InducedFunctors`,
+  `Categories/Comma/Notations`, `Categories/Comma/Projection`,
+  `Categories/Comma/ProjectionFunctors`, `Categories/Comma/Utf8`.
+- `Categories/Yoneda`, `Representable`, `Presheaf`, `Elements`,
+  `ElementsFibration`: `Categories/Yoneda`, `Categories/HomFunctor`,
+  `Categories/Grothendieck`, `Categories/Grothendieck/ToSet`,
+  `Categories/Grothendieck/ToSet/Core`,
+  `Categories/Grothendieck/ToSet/Morphisms`,
+  `Categories/Grothendieck/ToSet/Univalent`.
+- `Categories/KanExtension`, `LanSets`, `RanSets`:
+  `Categories/KanExtensions`, `Categories/KanExtensions/Core`,
+  `Categories/KanExtensions/Functors`.
+- `Categories/Univalent` (sets, univalent under Univalence):
+  `Categories/SetCategory`, `Categories/SetCategory/Core`,
+  `Categories/SetCategory/Morphisms`, `Categories/SetCategory/Functors`,
+  `Categories/SetCategory/Functors/SetProp`.
+- `Categories/Monoidal`: `Categories/Monoidal/MonoidalCategory`.
+- `Categories/ZeroObject`, `DirectSum`, `Additive`:
+  `Categories/Additive/Additive`, `Categories/Additive/Biproducts`,
+  `Categories/Additive/SemiAdditive`, `Categories/Additive/ZeroObjects`.
+
+## Existing node
+
+- Section 1, operation classes and order predicates:
+  `Classes/orders/maps` (order-preserving, order-reflecting and strictly
+  order-preserving maps; `OrderTheory/MonotoneMaps` has the first),
+  `Classes/orders/sum` (the order on a sum, section 3's sums),
+  `Classes/implementations/pointwise` (the pointwise operations, as
+  `plus_pointwise` gives them).
+- Section 1, ordered algebra, and section 2's Reals, constructive (a):
+  `Classes/interfaces/archimedean`, `Classes/orders/archimedean`,
+  `Classes/interfaces/cauchy`.
+- Section 4, lists: `Classes/implementations/ne_list`.
+- Section 7, monads: `Classes/interfaces/monad` (a monad on types, a
+  special case of `Categories/Monad`).
+- Section 7, limits and colimits of diagrams: `Categories/Limits`,
+  `Categories/Limits/Core`, `Categories/Limits/Functors` (limits as a
+  Kan extension along the functor to the terminal precategory).
+- Section 9, normal subgroups and quotients: `Algebra/Congruence` (a
+  relation respecting the group operation).
+- Section 9, abelian groups: `Algebra/AbGroups`,
+  `Algebra/AbGroups/AbelianGroup` (the abelian quotient and the
+  subgroups of an abelian group normal).
+- Section 9, monoids: `Algebra/Monoids/Monoid`.
+- Section 9, the aggregators of the covered rows, which only
+  re-export: `Algebra/Groups`, `Algebra/Rings`.
+
+## New nodes, in the order they are taken
+
+The order is the decision's: what is left of `Classes`; `Algebra`'s
+groups, abelian groups, rings and universal algebra; `WildCat`; `AbSES`
+and `Ext`; what is left of `Categories`; `Sets`, `Analysis`, `Misc`.
+Within that, prerequisites come first. Each is a row of the section
+named, with the same text.
+
+1. Section 2, number-system interfaces: `Classes/interfaces/integers`,
+   `Classes/interfaces/rationals`, `Classes/interfaces/round`,
+   `Classes/orders/integers`, `Classes/orders/nat_int`,
+   `Classes/orders/naturals`, `Classes/theory/integers`,
+   `Classes/theory/int_abs`, `Classes/theory/rationals`,
+   `Algebra/Rings/Z`.
+2. Section 2, binary naturals: `Classes/implementations/binary_naturals`.
+3. Section 12, premetric spaces: `Classes/theory/premetric`.
+4. Section 9, groups (b): `Algebra/Groups/Commutator`,
+   `Algebra/Groups/Perfect`, `Algebra/AbGroups/Centralizer`,
+   `Algebra/AbGroups/Abelianization`.
+5. Section 9, groups (c): `Algebra/Groups/GrpPullback`,
+   `Algebra/Groups/GroupCoeq`, `Algebra/Groups/FreeProduct`,
+   `Algebra/Groups/ShortExactSequence`.
+6. Section 9, abelian groups (b): `Algebra/AbGroups/AbPullback`,
+   `Algebra/AbGroups/AbPushout`, `Algebra/AbGroups/Coequalizer`,
+   `Algebra/AbGroups/FreeAbelianGroup`, `Algebra/AbGroups/AbProjective`.
+7. Section 9, rings (b): `Algebra/Rings/Idempotent`,
+   `Classes/isomorphisms/rings`.
+8. Section 9, universal algebra (c): `Algebra/Universal/Operation`,
+   `Classes/theory/ua_prod_algebra`, `Classes/theory/ua_isomorphic`,
+   `Classes/categories/ua_category`.
+9. Section 9, higher groups: `Algebra/ooGroup`, `Algebra/ooAction`,
+   `Algebra/Aut`.
+10. Section 7, wild categories (a): `WildCat/Graph`, `WildCat/Core`,
+    `WildCat/Category`, `WildCat/Opposite`, `WildCat/Paths`,
+    `WildCat/Induced`, `WildCat/Universe`, `WildCat/EmptyCat`,
+    `WildCat/UnitCat`, `WildCat/Sum`, `WildCat/Prod`, `WildCat/Forall`,
+    `WildCat/Sigma`.
+11. Section 7, wild categories (b): `WildCat/Equiv`, `WildCat/EquivGpd`,
+    `WildCat/ZeroGroupoid`, `WildCat/SetoidRewrite`, `WildCat/Square`,
+    `WildCat/TwoOneCat`, `WildCat/PointedCat`.
+12. Section 7, wild categories (c): `WildCat/NatTrans`,
+    `WildCat/FunctorCat`, `WildCat/Yoneda`, `WildCat/Adjoint`,
+    `WildCat/Bifunctor`.
+13. Section 7, wild categories (d): `WildCat/Products`,
+    `WildCat/Coproducts`, `WildCat/Pullbacks`, `WildCat/EpiStable`.
+14. Section 7, wild categories (e): `WildCat/Monoidal`,
+    `WildCat/MonoidalTwistConstruction`,
+    `Algebra/Categorical/MonoidObject`.
+15. Section 7, wild categories (f): `WildCat/Displayed`,
+    `WildCat/DisplayedEquiv`.
+16. Section 7, wild categories (g): `WildCat/AbEnriched`,
+    `WildCat/HomologicalAlgebra`.
+17. Section 9, short exact sequences of abelian groups (a):
+    `Algebra/AbSES`, `Algebra/AbSES/Core`, `Algebra/AbSES/DirectSum`,
+    `Algebra/AbSES/Pullback`, `Algebra/AbSES/Pushout`.
+18. Section 9, short exact sequences of abelian groups (b), Ext:
+    `Algebra/AbSES/BaerSum`, `Algebra/AbSES/Ext`,
+    `Algebra/AbSES/PullbackFiberSequence`, `Algebra/AbSES/SixTerm`.
+19. Section 7, constructions on precategories:
+    `Categories/Category/Sigma`, `Categories/Category/Sigma/Core`,
+    `Categories/Category/Sigma/OnMorphisms`,
+    `Categories/Category/Sigma/OnObjects`,
+    `Categories/Category/Sigma/Univalent`,
+    `Categories/Category/Subcategory`,
+    `Categories/Category/Subcategory/Full`,
+    `Categories/Category/Subcategory/Wide`, `Categories/Category/Sum`,
+    `Categories/Category/Strict`, `Categories/Functor/Sum`,
+    `Categories/NaturalTransformation/Sum`, `Categories/DiscreteCategory`,
+    `Categories/IndiscreteCategory`, `Categories/CategoryOfSections`,
+    `Categories/CategoryOfSections/Core`, `Categories/DependentProduct`.
+20. Section 7, the precategory of precategories and the exponential laws:
+    `Categories/Cat`, `Categories/Cat/Core`, `Categories/Cat/Morphisms`,
+    `Categories/DualFunctor`, `Categories/InitialTerminalCategory`,
+    `Categories/InitialTerminalCategory/Core`,
+    `Categories/InitialTerminalCategory/Functors`,
+    `Categories/InitialTerminalCategory/NaturalTransformations`,
+    `Categories/InitialTerminalCategory/Notations`,
+    `Categories/ExponentialLaws`, `Categories/ExponentialLaws/Law0`,
+    `Categories/ExponentialLaws/Law1`,
+    `Categories/ExponentialLaws/Law1/Functors`,
+    `Categories/ExponentialLaws/Law1/Law`,
+    `Categories/ExponentialLaws/Law2`,
+    `Categories/ExponentialLaws/Law2/Functors`,
+    `Categories/ExponentialLaws/Law2/Law`,
+    `Categories/ExponentialLaws/Law3`,
+    `Categories/ExponentialLaws/Law3/Functors`,
+    `Categories/ExponentialLaws/Law3/Law`,
+    `Categories/ExponentialLaws/Law4`,
+    `Categories/ExponentialLaws/Law4/Functors`,
+    `Categories/ExponentialLaws/Law4/Law`,
+    `Categories/ExponentialLaws/Tactics`, `Categories/ProductLaws`,
+    `Categories/Functor/Pointwise`, `Categories/Functor/Pointwise/Core`,
+    `Categories/Functor/Pointwise/Properties`,
+    `Categories/Functor/Prod/Functorial`,
+    `Categories/Functor/Composition/Functorial`,
+    `Categories/Functor/Composition/Functorial/Attributes`,
+    `Categories/Functor/Composition/Functorial/Core`,
+    `Categories/NaturalTransformation/Pointwise`,
+    `Categories/NaturalTransformation/Prod`,
+    `Categories/NaturalTransformation/Composition/Functorial`,
+    `Categories/FunctorCategory/Functorial`.
+21. Section 7, adjunctions (b): `Categories/Adjoint/Composition`,
+    `Categories/Adjoint/Composition/AssociativityLaw`,
+    `Categories/Adjoint/Composition/Core`,
+    `Categories/Adjoint/Composition/IdentityLaws`,
+    `Categories/Adjoint/Composition/LawsTactic`,
+    `Categories/Adjoint/Dual`, `Categories/Adjoint/Paths`,
+    `Categories/Adjoint/Pointwise`, `Categories/Adjoint/Functorial`,
+    `Categories/Adjoint/Functorial/Core`,
+    `Categories/Adjoint/Functorial/Laws`,
+    `Categories/Adjoint/Functorial/Parts`, `Categories/Adjoint/Hom`,
+    `Categories/Adjoint/HomCoercions`.
+22. Section 7, groupoids as precategories: `Categories/GroupoidCategory`,
+    `Categories/GroupoidCategory/Core`, `Categories/GroupoidCategory/Dual`,
+    `Categories/GroupoidCategory/Morphisms`,
+    `Categories/CategoryOfGroupoids`,
+    `Categories/FundamentalPreGroupoidCategory`,
+    `Categories/HomotopyPreCategory`.
+23. Section 7, the structure identity principle: `Categories/Structure`,
+    `Categories/Structure/Core`, `Categories/Structure/IdentityPrinciple`,
+    `Categories/Structure/Notations`, `Categories/Structure/Utf8`.
+24. Section 7, pseudofunctors and the Grothendieck construction:
+    `Categories/Pseudofunctor`, `Categories/Pseudofunctor/Core`,
+    `Categories/Pseudofunctor/FromFunctor`,
+    `Categories/Pseudofunctor/Identity`,
+    `Categories/Pseudofunctor/RewriteLaws`,
+    `Categories/PseudonaturalTransformation`,
+    `Categories/PseudonaturalTransformation/Core`,
+    `Categories/InitialTerminalCategory/Pseudofunctors`,
+    `Categories/Grothendieck/ToCat`,
+    `Categories/Grothendieck/PseudofunctorToCat`, `Categories/LaxComma`,
+    `Categories/LaxComma/Core`, `Categories/LaxComma/CoreLaws`,
+    `Categories/LaxComma/CoreParts`, `Categories/LaxComma/Notations`,
+    `Categories/LaxComma/Utf8`.
+25. Section 7, profunctors: `Categories/Profunctor`,
+    `Categories/Profunctor/Core`, `Categories/Profunctor/Identity`,
+    `Categories/Profunctor/Notations`,
+    `Categories/Profunctor/Representable`, `Categories/Profunctor/Utf8`.
+26. Section 7, simplicial and semisimplicial sets:
+    `Categories/ChainCategory`, `Categories/NatCategory`,
+    `Categories/SimplicialSets`, `Categories/SemiSimplicialSets`.
+27. Section 3, Hartogs numbers and GCH implies AC: `Sets/AC`, `Sets/GCH`,
+    `Sets/GCHtoAC`, `Sets/Hartogs`, `Sets/Powers`.
+28. Section 2, locators for real numbers: `Analysis/Locator`.
+29. Section 4, compact types: `Misc/CompactTypes`.
+30. Section 12, bar induction and the fan theorem:
+    `Misc/BarInduction`, `Misc/FanTheorem`, `Misc/UStructures`.
+
+A node of more than about ten Coq-HoTT modules (19, 20, 21, 24) is not
+more than about ten Quince files: the `Notations`, `Utf8`, `Core` and
+`Laws` splits of Jason Gross's library merge into the files they serve.

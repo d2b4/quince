@@ -9,6 +9,9 @@
   the notice, and name the module in their header.
 - Commit the ports read from: `fd312335d7949eb2b29aa33ad8552d5f49018a32`
   (the `coq-hott` 9.1 pin in `quince.opam`).
+- Inventory: every module of the re-prove directories, covered, in an
+  existing node or in a new one, is in `docs/sources/coq-hott-inventory.md`
+  (2026-10-21).
 - Route: translated onto the Quince tower per `docs/standards/hierarchy.md`;
   `reproved` when the shape changed, `adapted` when only names and scope
   handling changed.
