@@ -134,6 +134,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/MonotoneContinuity.v` | original over `Analysis/MonotoneConvergence`, `PowLimit` and `Reals/Completeness` [71] |
 | `theories/Analysis/DerivativeBound.v` | original over `Analysis/MeanValue` and `ChainRule` [72] |
 | `theories/Analysis/LimitAtInfinity.v` | original over `Analysis/CauchyComplete` and `ImproperComparison` [73] |
+| `theories/Analysis/RealsUncountable.v` | original (Cantor's nested-interval argument, thirds chosen by the trichotomy of `R`, the point found by `completeness`; the uncountability of agda-unimath `set-theory.uncountable-sets` for the definition only; 2026-10-22) |
 
 Notes:
 
