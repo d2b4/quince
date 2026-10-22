@@ -123,6 +123,16 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Instance search
 
+- A class binder whose class has class parameters of its own, as
+  `` `{Recip A} `` (`Recip` takes `Zero A` and `Apart A`), generalizes
+  fresh copies of them, so the class gains two hidden arguments and
+  positional uses break. Write `` `{!Recip A} `` to reuse the ones
+  already bound (2026-10-21).
+- The group lemmas' instances (`IsGroup plus zero neg` through a ring
+  or a module) are the `::` fields of `Monoid`, `Ring` and `Module`,
+  found only when those files are imported, not merely required; a
+  file citing `Hierarchy/Group` at `R` or `Int` imports `Monoid` (and
+  `Ring` at `R`) beside it (2026-10-21).
 - `IsCommutativeRing R` is found only when the file imports Hierarchy
   `Field`, `OrderedRing` and `OrderedField` (`Reals/Axioms` names it
   `R_cring` but declares no instance); without them a statement over

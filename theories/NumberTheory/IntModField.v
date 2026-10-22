@@ -90,7 +90,7 @@ Section Field.
       exact (fun d => nq (snd (zmod_zero_iff P x) d)).
   Qed.
 
-  Definition isfield_zmod `{Funext} : @IsField (zmod P) _ _ _ _ _ _ apart_decidable
+  Definition isfield_zmod `{Funext} : @IsField (zmod P) _ _ _ _ _ apart_decidable recip_of_inv
     := isfield_isdecfield.
 
 End Field.

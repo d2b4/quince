@@ -5,11 +5,16 @@ Hints for the absent original nodes of section 2 of the
 hint holds. The statements below typecheck, with their proofs
 `Admitted`, against `05b6a89`.
 
-Both nodes wait for open foundation gap 1, the constructive reals'
-inverse, which lands before them. The hints describe the library after
-that gap closes. Each hint says what the gap changes. Where a statement
-needs the gap's new classes, the hint shows a proposed shape, marked as
-such; the gap's batch chooses the real one.
+Both nodes waited for the foundation gap on the constructive reals'
+inverse, closed on 2026-10-21: `IsField` now takes `Recip` (in
+`Hierarchy/Operations`), curried over the apartness proof, in the shape
+step 5 below proposed, with the binder written `` `{!Recip A} `` so it
+reuses the bound `Zero` and `Apart`. Positional arguments put `Recip`
+right after `Apart` (`@IsConstructiveOrderedField Q _ _ _ _ _ apart_Q
+recip_Q _ _ Q_meet Q_join`). The lemmas are `field_recip_r`,
+`field_recip_l`, `field_recip_unique`, `field_recip_path` (equal
+elements, any proofs) in `Hierarchy/ConstructiveField`, and
+`cof_recip_pos`, `cof_half` in `ConstructiveOrderedField`.
 
 ## Reals, constructive (b)
 
@@ -109,17 +114,9 @@ Definition cut_recip (x : Cut) (a : x ≶ 0) : Cut
      end.
 Theorem cut_mult_recip `{Univalence} (x : Cut) (a : x ≶ 0) : x * cut_recip x a = 1.
 
-(* step 5. Proposed shape of gap 1, not in Quince: the inverse takes
-   the apartness proof, curried, where Coq-HoTT's Recip takes the
-   sigma type ApartZero A; IsConstructiveOrderedField changes only in
-   its binder list (Recip A in place of Inv A). *)
-Class Recip (A : Type) `{Apart A, Zero A} := recip : forall x : A, x ≶ 0 -> A.
-Class IsField (A : Type) `{Plus A, Mult A, Zero A, One A, Neg A, Apart A, Recip A} := {
-  field_cring :: IsCommutativeRing A ;
-  field_apartring :: IsApartRing A ;
-  field_nontrivial : (1 : A) ≶ 0 ;
-  field_mult_recip : forall (x : A) (a : x ≶ 0), x * recip x a = 1 }.
-
+(* step 5. Gap 1's shape, in Quince since 2026-10-21 (Hierarchy/Operations,
+   Field): Recip curried over the apartness proof; IsField and
+   IsConstructiveOrderedField take `{!Recip A} after Apart A. *)
 #[export] Instance recip_cut : Recip Cut := cut_recip.
 Global Instance isfield_cut `{Univalence} : IsField Cut.
 Global Instance isconstructiveorderedfield_cut `{Univalence} : IsConstructiveOrderedField Cut.
@@ -156,16 +153,10 @@ Global Instance isconstructiveorderedfield_cut `{Univalence} : IsConstructiveOrd
 - Scope: the interface also needs min and max on cuts, which the row
   does not name; this hint includes them, and the row is left as it is.
 
-- Gap 1 is the blocker. Under today's `IsField`, which takes the total
-  `Inv`, a constructive instance would need `/ x` for every cut,
-  including those not known to be apart from zero, and that needs
-  excluded middle. After the gap the inverse takes `x ≶ 0`, and on
-  cuts that is a sum, so step 4 is a plain match. Steps 1–3 do not
-  touch the inverse and typecheck today against the current classes.
-  Only step 5 waits on the gap.
-- The gap may rename `Hierarchy/ConstructiveField`'s lemmas
-  (`field_inv_r`, `field_inv_unique`, `field_mult_apart_zero`). The
-  hint uses today's names.
+- Gap 1 was the blocker, closed on 2026-10-21. The inverse takes
+  `x ≶ 0`, and on cuts that is a sum, so step 4 is a plain match.
+  Equal cuts have equal reciprocals by `field_recip_path`, whatever the
+  proofs.
 - `cut_not_lt_le`, `cut_neg_pos`, `cut_sub_pos` and `cut_mult_lt_l`
   live in `Numbers/CutsField`, which imports `ExcludedMiddle` and
   declares the classical instances `isdecfield_cut`,

@@ -1,11 +1,15 @@
 (** Fields and decidable fields as property classes over the ring
-    operations, [Apart] and the total inverse [Inv].
+    operations: a field over [Apart] and the reciprocal [Recip] of an
+    element apart from zero, a decidable field over the total inverse
+    [Inv].
 
     Re-proved from Coq-HoTT Classes.interfaces.abstract_algebra (the
     upper_classes section: IsField, IsDecField) onto the Quince tower.
-    Differences: a field's inverse is the total [Inv] of the operation
-    classes, constrained only on elements apart from zero, where
-    upstream's Recip is defined on the subtype of such elements; the
+    Differences: a field's inverse is [Recip], upstream's reciprocal
+    curried over the apartness proof rather than defined on the subtype
+    of elements apart from zero (since 2026-10-21; before, the total
+    [Inv], which the Dedekind cuts lack without excluded middle); a
+    decidable field passes to a field through [recip_of_inv]; the
     strong extensionality of addition and multiplication is that of an
     apartness ring ([IsApartRing], a parent since 2026-10-18, when the
     two fields stated here directly moved there). A decidable field has
@@ -33,14 +37,14 @@ Local Open Scope hierarchy_scope.
 (** * 1. Fields *)
 
 Class IsField (A : Type)
-  `{Plus A, Mult A, Zero A, One A, Neg A, Inv A, Apart A} := {
+  `{Plus A, Mult A, Zero A, One A, Neg A, Apart A} `{!Recip A} := {
   field_cring :: IsCommutativeRing A ;
   field_apartring :: IsApartRing A ;
   field_nontrivial : (1 : A) ≶ 0 ;
-  field_mult_inv : forall x : A, x ≶ 0 -> x / x = 1 }.
+  field_mult_recip : forall (x : A) (a : x ≶ 0), x * recip x a = 1 }.
 
 Global Instance ishprop_isfield `{Funext} {A : Type}
-  `{Plus A, Mult A, Zero A, One A, Neg A, Inv A, Apart A}
+  `{Plus A, Mult A, Zero A, One A, Neg A, Apart A} `{!Recip A}
   : IsHProp (IsField A).
 Proof.
   apply hprop_allpath. intros [r a n i] [r' a' n' i'].
@@ -70,6 +74,16 @@ Qed.
 
 (** * 3. Decidable paths make a decidable field a field *)
 
+(** The reciprocal of a total inverse forgets the apartness proof. A
+    named definition, not an instance: [Inv] and [Recip] together would
+    give two inverses to every decidable field. *)
+Definition recip_of_inv {A : Type} `{Zero A, Apart A, Inv A} : Recip A := fun x _ => / x.
+
+Example recip_of_inv_bool
+  : @recip Bool false (fun x y => x <> y) (@recip_of_inv Bool false _ idmap) true
+      (fun e => false_ne_true e^) = true
+  := idpath.
+
 Section DecidableField.
 
   Context `{Funext} {A : Type}
@@ -93,7 +107,7 @@ Section DecidableField.
   Definition isintegraldomain_isdecfield : IsIntegralDomain A
     := Build_IsIntegralDomain A _ _ _ _ _ _ decfield_nontrivial decfield_zero_product.
 
-  Definition isfield_isdecfield : @IsField A _ _ _ _ _ _ apart_decidable.
+  Definition isfield_isdecfield : @IsField A _ _ _ _ _ apart_decidable recip_of_inv.
   Proof.
     constructor.
     - exact _.
@@ -122,7 +136,7 @@ Qed.
 
 Example isfield_bool `{Funext}
   : @IsField Bool plus_bool_xor mult_bool_and' zero_bool one_bool neg_bool
-      inv_bool apart_decidable
+      apart_decidable (@recip_of_inv Bool zero_bool apart_decidable inv_bool)
   := @isfield_isdecfield _ Bool _ _ _ _ _ _ isdecfield_bool _.
 
 Example bool_field_inv_true : (@inv Bool inv_bool) true = true := idpath.

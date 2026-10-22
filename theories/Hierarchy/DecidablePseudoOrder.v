@@ -121,7 +121,7 @@ Section DecidablePseudoOrder.
   (** * 4. The constructive ordered field *)
 
   Definition isconstructiveorderedfield_decidable
-    : @IsConstructiveOrderedField A _ _ _ _ _ _ apart_decidable _ _ dec_min dec_max
+    : @IsConstructiveOrderedField A _ _ _ _ _ apart_decidable recip_of_inv _ _ dec_min dec_max
     := {| cof_field := isfield_isdecfield ;
           cof_ring_order := ispseudoorderedring_decidable ;
           cof_lattice_order := islatticeorder_decidable |}.

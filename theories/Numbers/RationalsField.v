@@ -210,7 +210,7 @@ Proof. apply qglue. reflexivity. Qed.
 (** Under Funext the general results of Hierarchy/Field apply: a
     decidable field with decidable paths is a field for the apartness
     [x <> y] and an integral domain. *)
-Definition isfield_Q `{Funext} : @IsField Q _ _ _ _ _ _ apart_decidable
+Definition isfield_Q `{Funext} : @IsField Q _ _ _ _ _ apart_decidable recip_of_inv
   := isfield_isdecfield.
 
 Definition isintegraldomain_Q `{Funext} : IsIntegralDomain Q

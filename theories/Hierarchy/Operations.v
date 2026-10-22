@@ -4,11 +4,14 @@
     Re-proved from Coq-HoTT Classes.interfaces.canonical_names (the
     math-classes interface of Spitters and van der Weegen) onto the
     Quince tower per docs/standards/hierarchy.md. Only the classes the
-    map names are kept: the semigroup, monoid, cast, apart-reciprocal,
+    map names are kept: the semigroup, monoid, cast,
     absolute value, comparison and law classes upstream are not ported.
     [Bot], [Neg] and [Inv] take Mathlib's names (upstream [Bottom],
     [Negate], [DecRecip]); [Inv] is the total reciprocal, and its value
-    at zero is a law of the decidable field, not of the class.
+    at zero is a law of the decidable field, not of the class. [Recip]
+    (since 2026-10-21) is upstream's reciprocal of an element apart from
+    zero, the inverse of a constructive field, curried over the
+    apartness proof where upstream takes the subtype [ApartZero].
 
     Layer: Hierarchy.
     Dependencies: HoTT Basics, Types.
@@ -43,11 +46,12 @@ Class Zero (A : Type) := zero : A.
 Class One (A : Type) := one : A.
 Class Neg (A : Type) := neg : A -> A.
 Class Inv (A : Type) := inv : A -> A.
+Class Recip (A : Type) `{Zero A, Apart A} := recip : forall x : A, apart x zero -> A.
 
 (** Each class is a definition, not a record, so that an instance
     unfolds to the operation during inference and in [cbn]. *)
 #[global] Typeclasses Transparent
-  Le Lt Apart Meet Join Top Bot Sup Plus Mult Zero One Neg Inv.
+  Le Lt Apart Meet Join Top Bot Sup Plus Mult Zero One Neg Inv Recip.
 
 (** * Bool as a lattice *)
 

@@ -36,8 +36,9 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-21, when defect S16-5 was fixed (the last open
-defect; the section 16 review had recorded it). Revise
+Last revised 2026-10-21, when the open foundation gap on the
+constructive reals' inverse closed, unblocking section 2's Reals,
+constructive (b). Revise
 the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -78,7 +79,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Reals, constructed (e): completeness of the cuts, discharging the axiom of `Reals/Completeness` in the model | present | Quince `Numbers/CutsComplete` (under `ExcludedMiddle`); HoTT Book section 11.2; needs (d) |
 | Reals, constructed (f): the model as one record: `RealsModel`, one field per axiom of `Reals/Axioms` and `Reals/Completeness`, inhabited by the axioms and by the cuts | present | Quince `Hierarchy/CompleteField`, `Reals/Model`, `Numbers/CutsModel` (`cuts_model`, under `ExcludedMiddle` and `Univalence`; it needs `Int` and `Q` at `Set`, so that the field and the bound meet on one `Cut`); original |
 | Reals, constructive (a): an interface without decidable trichotomy: an Archimedean `IsConstructiveOrderedField` (section 9) that is Cauchy complete | present | Quince `Numbers/OfQConstructive` (the rationals in the field), `ConstructiveReals` (`IsConstructiveReals`, a proposition since limits are unique); original; HoTT Book Definitions 11.2.7, 11.2.10, section 11.3.4, statements only |
-| Reals, constructive (b): the cuts an instance of (a)'s field without `ExcludedMiddle`: apartness and pseudo-order on cuts, the field over the apartness | absent | Original over the cut files; HoTT Book (11.2.3), Theorems 11.2.4, 11.2.8, Definition 11.2.7, statements only; needs (a); blocked by open foundation gap 1; [hint](hints/02-numbers.md) |
+| Reals, constructive (b): the cuts an instance of (a)'s field without `ExcludedMiddle`: apartness and pseudo-order on cuts, the field over the apartness | absent | Original over the cut files; HoTT Book (11.2.3), Theorems 11.2.4, 11.2.8, Definition 11.2.7, statements only; needs (a); [hint](hints/02-numbers.md) |
 | Reals, constructive (c): Cauchy completeness of the cuts without `ExcludedMiddle` | absent | Original; HoTT Book Lemma 11.2.2, Theorems 11.2.6, 11.2.12, Definition 11.2.10, statements only; needs (b); [hint](hints/02-numbers.md) |
 | Reals, constructive (d): a first consumer over (a): an approximate intermediate value theorem (for every `ε > 0` a point `x` with `abs (f x) < ε`) | present | Quince `Numbers/ApproxIVTSteps`, `ApproxIVT` (over any Archimedean constructive ordered field, by a finite partition); original; HoTT Book Exercise 11.13 |
 | Ring and field tactic bridge | present | Quince `Reals/Ring` (axiom-free since 2026-10-17: the Prop-valued equality has its carrier as a parameter, so it eliminates into paths); Stdlib `Ring`, `Field` through the allow-list |
@@ -633,27 +634,26 @@ are under [literature/](literature/README.md).
 Opened on 2026-10-21 by the owner's decisions of that day (the backlog
 review), in this order:
 
-1. **The constructive reals' inverse.** `Hierarchy/ConstructiveField`
-   and `IsConstructiveReals` take a total inverse. Without
-   `ExcludedMiddle` the Dedekind cuts have none, so section 2's Reals,
-   constructive (b) and (c) are blocked. Take the inverse on the
-   elements apart from zero, as the HoTT Book's 11.2.7 and Coq-HoTT's
-   `Recip` do. Then adapt (a), `Numbers/OfQConstructive` and
-   `ApproxIVT`, and do (b) and (c). The classical `IsField` is
-   unchanged.
-2. **Instances over `R` and `Q`.** `Reals/Axioms` should export what
+1. **Instances over `R` and `Q`.** `Reals/Axioms` should export what
    instance search needs for `IsCommutativeRing R` (`R_cring` is a
    Definition today), and `Numbers/RationalsOrderedField` the same for
    `Q`. Then sweep the imports this makes unneeded across `theories/`,
    and remove the import entries of `pitfalls.md`. Every file over `R`
    or `Q` carries those imports.
-3. **`linarith`, two batches.** Section 2's linear arithmetic (d), as
+2. **`linarith`, two batches.** Section 2's linear arithmetic (d), as
    the backlog's `linarith` line sets out: (1) equality hypotheses, the
    `Logic.False` and `Build_HProp` goals, atoms up to convertibility, a
    failure message; (2) products distributed over sums. Each batch
    removes the traps under linarith in `pitfalls.md` that it fixes.
 
-Closed on 2026-10-21: improper integrals at a finite end
+Closed on 2026-10-21: the constructive reals' inverse (gap 1 of that
+day's list). `IsField` takes the operation class `Recip`, the inverse
+of an element apart from zero curried over the apartness proof, as the
+HoTT Book's 11.2.7 and Coq-HoTT's `Recip` do; a decidable field passes
+to it through `recip_of_inv`. `Hierarchy/ConstructiveField`,
+`ConstructiveOrderedField`, `Numbers/OfQConstructive`,
+`ConstructiveReals` and `ApproxIVT` are over it, so section 2's Reals,
+constructive (b) is unblocked. Also closed on 2026-10-21: improper integrals at a finite end
 (section 5's Integration (e2), found and closed the same day), which
 the Gamma function's rows (b) to (e) needed, its integrand `tˢ⁻¹ e⁻ᵗ`
 being unbounded at `0` for `s < 1`. Closed on 2026-10-18: linarith's layer (open since

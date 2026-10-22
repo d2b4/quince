@@ -112,8 +112,8 @@ Record Field := {
   field_zero :: Zero field_carrier ;
   field_one :: One field_carrier ;
   field_neg :: Neg field_carrier ;
-  field_inv :: Inv field_carrier ;
   field_apartness :: Apart field_carrier ;
+  field_recip :: @Recip field_carrier field_zero field_apartness ;
   field_is_field :: IsField field_carrier }.
 
 Record DecField := {

@@ -5,7 +5,7 @@ maintain status columns. Pitfalls met while proving are in
 [pitfalls.md](pitfalls.md), not here.
 
 - 2026-10-21: `linarith` (section 2's linear arithmetic (d)), two
-  batches (owner decision; open foundation gap 3 of the concept map). (1) Equality hypotheses read as two
+  batches (owner decision; open foundation gap 2 of the concept map). (1) Equality hypotheses read as two
   inequalities; `Logic.False` and `Build_HProp` goals; atoms compared up
   to beta and convertibility; a "no certificate" message on failure.
   (2) Products distributed over sums, a monomial normal form for the

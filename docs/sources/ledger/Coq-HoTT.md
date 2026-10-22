@@ -102,19 +102,19 @@
 
 Notes:
 
-1. (the thirteen classes the map names and, since 2026-10-17, `Sup` for indexed suprema, of the module's operation, law and comparison classes; `Bot`, `Neg`, `Inv` after Mathlib; no coercions between operation kinds)
+1. (the thirteen classes the map names and, since 2026-10-17, `Sup` for indexed suprema, of the module's operation, law and comparison classes; `Bot`, `Neg`, `Inv` after Mathlib; since 2026-10-21 `Recip`, curried over the apartness proof rather than on upstream's `ApartZero` subtype; no coercions between operation kinds)
 2. (`hierarchy_scope`, never opened globally; chained inequalities, operator sections and the order hints dropped; since 2026-10-21 every numeral through a `Number Notation` and the operations' argument scopes, Quince's own)
 3. (`IsEquivRel`, `IsPreOrder`, `IsPartialOrder`, `IsTotalOrder`, `IsStrictOrder` as propositions over `Le`/`Lt`; totality merely, where upstream's `TotalRelation` is a sum; set-ness of a partial order derived, not assumed; asymmetry of a strict order derived)
 4. (`IsApart` and `IsTightApart` as propositions over `Apart`; set-ness derived under Funext; the tight apartness of decidable paths original)
 5. (the operation, unit and inverse are explicit arguments, not the `SgOp`, `MonUnit`, `Inverse` classes; laws stated directly; cancellation and inverse lemmas from `Classes.theory.groups` in the form Ring.v needs)
 6. (semiring and ring noncommutative with both distributive laws, after Mathlib; commutative ring a refinement of ring; zero-product law in Mathlib's positive form; left cancellation in an integral domain, from `Classes.theory.integral_domains`, added 2026-10-17 for the rationals; the two-element ring as example)
-7. (inverse is the total `Inv`, constrained on elements apart from zero, not `Recip` on a subtype; strong extensionality through the parent `IsApartRing` since 2026-10-18, stated directly before; a decidable field with decidable paths is a field and an integral domain, original; the two-element field as example)
+7. (the inverse is `Recip`, curried over the apartness proof, since 2026-10-21, the total `Inv` before; a decidable field passes to it through `recip_of_inv`; strong extensionality through the parent `IsApartRing` since 2026-10-18, stated directly before; a decidable field with decidable paths is a field and an integral domain, original; the two-element field as example)
 8. (a property class `IsApartRing` over `IsRing` and `IsApart`, taking the two extensionality fields out of `IsField`; translation, negation and differences for any apartness ring rather than a field; the decidable case moved from `Field.v`)
-9. (restated: the total `Inv` with apartness hypotheses rather than `Recip` on the subtype of elements apart from zero; cancellation by an element apart from zero added)
+9. (restated: `recip x a` with the apartness proof as an argument, not a point of upstream's subtype (since 2026-10-21; the total `Inv` with apartness hypotheses before); the reciprocal's independence of the proof (`field_recip_path`) and cancellation by an element apart from zero added)
 10. (property classes over Quince's `IsTightApart`, `IsStrictOrder` and `IsPartialOrder`; mixed transitivity stated for pseudo-orders; an example on `Unit` added)
 11. (restated: for rings over `IsApartRing`, so the partial subtraction field is dropped and strong extensionality of multiplication comes from the apartness ring)
 12. (one class `IsLatticeOrder` on `IsPartialOrder`; the algebraic `IsLattice` through `islattice_of_absorb`, as a definition)
-13. (restated: the total `Inv` with apartness hypotheses rather than `Recip` on the subtype; over `IsField`, `IsPseudoOrderedRing` and `IsLatticeOrder`)
+13. (restated: `Recip` curried over the apartness proof rather than on the subtype (since 2026-10-21; the total `Inv` before); halves as `cof_half`; over `IsField`, `IsPseudoOrderedRing` and `IsLatticeOrder`)
 14. (restated: from Quince's `IsOrderedField` with decidable trichotomy rather than a decidable strict order; minimum and maximum by cases on the trichotomy)
 15. (`IsOrderedRing`, `IsStrictOrderedRing`, `IsOrderedField`, `IsArchimedeanField` in the shape of Mathlib's `IsOrderedRing`, `IsStrictOrderedRing`, `LinearOrderedField`: a partial order and a strict order coupled by x < y iff x ≤ y and not y ≤ x, decidable trichotomy; the Archimedean property through `of_nat` original; the laws of `of_nat` into a semiring moved here from `Numbers/Nat` on 2026-10-17)
 16. (instances on the kernel's `nat` proved by its `Spaces.Nat.Core` lemmas; initiality as preservation and uniqueness for `of_nat`, not a `NaturalsToSemiRing` class; distance as the sum of truncated differences with upstream's specification as a lemma)

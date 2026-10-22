@@ -167,9 +167,9 @@ End ApproxIVT.
     within [ε] of zero. *)
 Example approx_ivt_Q `{Funext} (e : Qpos)
   : merely { x : Q & prod (InInterval (F := Q) (neg 1) 1 x)
-      (@close Q _ _ _ _ _ _ apart_Q _ _ Q_meet Q_join isconstructiveorderedfield_Q e.1 x 0) }.
+      (@close Q _ _ _ _ _ apart_Q recip_Q _ _ Q_meet Q_join isconstructiveorderedfield_Q e.1 x 0) }.
 Proof.
-  exact (@approx_ivt _ Q _ _ _ _ _ _ apart_Q _ _ Q_meet Q_join isconstructiveorderedfield_Q
+  exact (@approx_ivt _ Q _ _ _ _ _ apart_Q recip_Q _ _ Q_meet Q_join isconstructiveorderedfield_Q
            iscofarchimedean_Q (neg 1) 1 idmap idpath (isuniformlycontinuouson_id _ _) idpath
            idpath e).
 Qed.

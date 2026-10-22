@@ -103,7 +103,7 @@ Arguments IsCofArchimedean F {_ _ _ _ _ _ _ _ _ _ _ _}.
 (** * 3. The interface [IsConstructiveReals] *)
 
 Class IsConstructiveReals (F : Type)
-  `{Plus F, Mult F, Zero F, One F, Neg F, Inv F, Apart F, Le F, Lt F, Meet F, Join F} := {
+  `{Plus F, Mult F, Zero F, One F, Neg F, Apart F} `{!Recip F} `{Le F, Lt F, Meet F, Join F} := {
   cr_field :: IsConstructiveOrderedField F ;
   cr_archimedean : IsCofArchimedean F ;
   cr_limit : forall x : Qpos -> F, IsCauchyApprox x -> { l : F & IsLimit x l } }.
@@ -168,7 +168,7 @@ End Uniqueness.
 (** Cauchy completeness gives the limit itself, but the limit is
     unique, so being the constructive reals is a property. *)
 Global Instance ishprop_isconstructivereals `{Funext} (F : Type)
-  `{Plus F, Mult F, Zero F, One F, Neg F, Inv F, Apart F, Le F, Lt F, Meet F, Join F}
+  `{Plus F, Mult F, Zero F, One F, Neg F, Apart F} `{!Recip F} `{Le F, Lt F, Meet F, Join F}
   : IsHProp (IsConstructiveReals F).
 Proof.
   apply hprop_allpath. intros [a1 a2 a3] [b1 b2 b3].
@@ -190,7 +190,7 @@ Qed.
 (** The midpoint of [a < b] lies between them, so the rationals are
     Archimedean as a constructive ordered field. *)
 Lemma iscofarchimedean_Q `{Funext}
-  : @IsCofArchimedean Q _ _ _ _ _ _ apart_Q _ _ Q_meet Q_join isconstructiveorderedfield_Q.
+  : @IsCofArchimedean Q _ _ _ _ _ apart_Q recip_Q _ _ Q_meet Q_join isconstructiveorderedfield_Q.
 Proof.
   intros a b p. apply tr. exists (Q_mid a b).
   rewrite cof_of_Q_Q. exact (Q_mid_lt_l a b p, Q_mid_lt_r a b p).
@@ -198,18 +198,18 @@ Qed.
 
 (** Closeness at [Q] is decided by computation. *)
 Example close_Q `{Funext}
-  : @close Q _ _ _ _ _ _ apart_Q _ _ Q_meet Q_join isconstructiveorderedfield_Q
+  : @close Q _ _ _ _ _ apart_Q recip_Q _ _ Q_meet Q_join isconstructiveorderedfield_Q
       (frac 1 2 tt) 0 (frac 1 3 tt)
   := (idpath, idpath).
 
 (** A constant approximation is a Cauchy approximation and converges
     to its value. *)
 Example iscauchyapprox_const_Q `{Funext}
-  : @IsCauchyApprox Q _ _ _ _ _ _ apart_Q _ _ Q_meet Q_join isconstructiveorderedfield_Q
+  : @IsCauchyApprox Q _ _ _ _ _ apart_Q recip_Q _ _ Q_meet Q_join isconstructiveorderedfield_Q
       (fun _ => frac 1 3 tt)
   := iscauchyapprox_const _.
 
 Example islimit_const_Q `{Funext}
-  : @IsLimit Q _ _ _ _ _ _ apart_Q _ _ Q_meet Q_join isconstructiveorderedfield_Q
+  : @IsLimit Q _ _ _ _ _ apart_Q recip_Q _ _ Q_meet Q_join isconstructiveorderedfield_Q
       (fun _ => frac 1 3 tt) (frac 1 3 tt)
   := islimit_const _.

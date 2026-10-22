@@ -44,6 +44,7 @@ Arguments plus {A}%_type_scope {Plus} _%_hierarchy _%_hierarchy.
 Arguments mult {A}%_type_scope {Mult} _%_hierarchy _%_hierarchy.
 Arguments neg {A}%_type_scope {Neg} _%_hierarchy.
 Arguments inv {A}%_type_scope {Inv} _%_hierarchy.
+Arguments recip {A}%_type_scope {_ _ Recip} _%_hierarchy _.
 
 (** * Relations *)
 
