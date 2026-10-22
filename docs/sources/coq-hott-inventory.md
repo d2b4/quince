@@ -323,6 +323,14 @@ products) are not restated for wild categories with set homs.
   `Categories/Adjoint/Functorial/Core`,
   `Categories/Adjoint/Functorial/Laws`,
   `Categories/Adjoint/Functorial/Parts`.
+- `Categories/GroupoidCategory`, `GroupoidCat`,
+  `FundamentalPregroupoid` (node 22, 2026-10-22):
+  `Categories/GroupoidCategory`, `Categories/GroupoidCategory/Core`,
+  `Categories/GroupoidCategory/Dual`,
+  `Categories/GroupoidCategory/Morphisms`,
+  `Categories/CategoryOfGroupoids`,
+  `Categories/FundamentalPreGroupoidCategory`,
+  `Categories/HomotopyPreCategory`.
 
 ## Existing node
 
@@ -450,12 +458,8 @@ named, with the same text.
     `Categories/Adjoint/Functorial/Laws`,
     `Categories/Adjoint/Functorial/Parts`, `Categories/Adjoint/Hom`,
     `Categories/Adjoint/HomCoercions`.
-22. Section 7, groupoids as precategories: `Categories/GroupoidCategory`,
-    `Categories/GroupoidCategory/Core`, `Categories/GroupoidCategory/Dual`,
-    `Categories/GroupoidCategory/Morphisms`,
-    `Categories/CategoryOfGroupoids`,
-    `Categories/FundamentalPreGroupoidCategory`,
-    `Categories/HomotopyPreCategory`.
+22. Landed 2026-10-22: section 7's groupoids as precategories, now
+    under "Covered".
 23. Section 7, the structure identity principle: `Categories/Structure`,
     `Categories/Structure/Core`, `Categories/Structure/IdentityPrinciple`,
     `Categories/Structure/Notations`, `Categories/Structure/Utf8`.

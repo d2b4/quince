@@ -11,10 +11,10 @@
     Categories.DiscreteCategory ([discrete_category]) and
     Categories.IndiscreteCategory ([indiscrete_category],
     [isstrict_indiscrete_category], [iscategory_indiscrete_category],
-    [Functors.to]); Jason Gross. Coq-HoTT defines the discrete category
-    as the groupoid category of a set; it is built directly here, and
-    proved univalent, since groupoid precategories are a later node of
-    the concept map.
+    [Functors.to]); Jason Gross. As in Coq-HoTT, the discrete
+    precategory is the groupoid precategory of a set
+    ([GroupoidCategory.groupoid_precategory]); its isomorphisms and
+    univalence are that file's.
 
     Contents:
     1. Strict categories
@@ -22,13 +22,13 @@
     3. The indiscrete precategory of a type
 
     Layer: Categories.
-    Dependencies: Category, Iso, Univalent, Functor; HoTT Basics, Types.
+    Dependencies: Category, Iso, Univalent, Functor, GroupoidCategory; HoTT Basics, Types.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Categories Require Import Category Iso Univalent Functor.
+From Quince.Categories Require Import Category Iso Univalent Functor GroupoidCategory.
 
 (** * 1. Strict categories *)
 
@@ -51,46 +51,17 @@ Section Discrete.
 
   Context (X : Type) `{IsHSet X}.
 
-  Local Definition DiscreteOb : Type := X.
-
-  #[local] Instance hom_discrete : Hom DiscreteOb := fun a b => a = b.
-  #[local] Instance catid_discrete : CatId DiscreteOb := fun a => idpath a.
-  #[local] Instance catcomp_discrete : CatComp DiscreteOb := fun a b c p q => p @ q.
-
-  #[local] Instance isprecategory_discrete : IsPreCategory DiscreteOb.
-  Proof.
-    snapply Build_IsPreCategory.
-    - intros a b. exact _.
-    - intros a b p. exact (concat_1p p).
-    - intros a b p. exact (concat_p1 p).
-    - intros a b c d p q r. exact (concat_p_pp p q r).
-  Qed.
-
-  (** The precategory whose morphisms are the paths of [X]. *)
-  Definition discrete_precategory : PreCategory := Build_PreCategory DiscreteOb _ _ _ _.
+  (** The groupoid precategory of the set [X], as in Coq-HoTT. *)
+  Definition discrete_precategory : PreCategory := groupoid_precategory X.
 
   Example discrete_precategory_comp (a b c : X) (p : a = b) (q : b = c)
     : @cat_comp discrete_precategory _ _ a b c p q = p @ q := idpath.
 
   Definition discrete_strict_category : StrictCategory
-    := Build_StrictCategory discrete_precategory _.
-
-  (** Every morphism of the discrete precategory is an isomorphism. *)
-  Definition discrete_iso {a b : discrete_precategory} (p : hom a b) : Iso a b
-    := Build_Iso discrete_precategory a b p
-         (Build_IsIso discrete_precategory a b p (p^ : @hom discrete_precategory _ b a)
-            (concat_pV p) (concat_Vp p)).
-
-  Lemma idtomor_discrete {a b : discrete_precategory} (p : a = b) : idtomor p = p.
-  Proof. destruct p. reflexivity. Qed.
+    := Build_StrictCategory discrete_precategory (isstrict_groupoid X).
 
   Theorem isunivalent_discrete : IsUnivalent discrete_precategory.
-  Proof.
-    intros a b.
-    snapply (isequiv_adjointify _ (fun s : Iso a b => (iso_mor s : a = b))).
-    - intro s. apply path_iso. exact (idtoiso_mor _ @ idtomor_discrete _).
-    - intro p. exact (idtoiso_mor p @ idtomor_discrete p).
-  Qed.
+  Proof. exact (isunivalent_groupoid X). Qed.
 
 End Discrete.
 
