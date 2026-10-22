@@ -24,7 +24,9 @@ At most one batch in six is a review.
 One section of the [concept map](../concept-map.md): the one whose last
 `Review: section N` commit is oldest. A section never reviewed counts as
 oldest, and ties go in map order. Section 0, the kernel, is not
-reviewed.
+reviewed, nor is a section none of whose rows is present (so far
+skipped in practice, as the 2026-10-21 review of section 10 did;
+written here 2026-10-22).
 
 ## How to look
 
