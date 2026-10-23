@@ -309,6 +309,13 @@ entry when the tool is fixed so that the trap is gone.
   a composite of displayed 2-cells from its last factor back, as the
   `dref` tactic of `WildDisplayedEquiv` does, so the hom-category
   instances are found against a known base 2-cell (2026-10-22).
+- The kernel's `pointed_reduce` and `pelim` do not see a pointed map
+  typed `X $-> Y` or a pointed homotopy typed `f $== g` in `pType`
+  (`Categories/WildPType`'s `hom_ptype` and `hom_pforall` are instances
+  they do not unfold), so they leave the base-point paths in place and
+  an upstream proof fails several steps later. State such maps as
+  `X ->* Y`, homotopies as `f ==* g` and composites with `o*`, the same
+  types, as `SyntheticHomotopy/SmashFunctor` does (2026-10-23).
 
 ## rocq-mcp
 
