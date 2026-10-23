@@ -7,7 +7,8 @@
     zero for [b <> a]; by induction on the list of roots, a list
     without repetition of roots of a non-zero polynomial of degree
     below [n + 1] has length at most [n]. A field with decidable paths
-    is an integral domain, so the bound holds there too.
+    is an integral domain, so the bound holds there too. The constant
+    coefficient of a polynomial is its value at [0].
 
     Original. The statements are Mathlib's
     [Polynomial.modByMonic_X_sub_C_eq_C_eval],
@@ -63,6 +64,13 @@ Section Factor.
 
   Lemma eval_const (c x : R) : eval (const c) x = c.
   Proof. exact (peval_const idmap x c). Qed.
+
+  (** The constant coefficient is the value at [0]. *)
+  Lemma pcoeff_zero_eval (F : P) : pcoeff F 0 = eval F 0.
+  Proof.
+    revert F. srapply Quotient_ind_hprop. intros [| a p]; [reflexivity |].
+    change (a = a + 0 * leval idmap 0 p). cring_paths.
+  Qed.
 
   Lemma eval_linear_factor (a x : R) : eval (linear_factor a) x = x - a.
   Proof. change (- a + x * (1 + x * 0) = x - a). cring_paths. Qed.

@@ -61,6 +61,9 @@ Section PolyDegree.
   Lemma deg_lt_mono (F : P) (d e : nat) (hF : deg_lt F d) : deg_lt F (d + e).
   Proof. intro k. rewrite <- nat_add_assoc. exact (hF (e + k)). Qed.
 
+  Lemma deg_lt_pcoeff (F : P) (d m : nat) (hF : deg_lt F d) (le : (d <= m)%nat) : pcoeff F m = 0.
+  Proof. exact (ap (pcoeff F) (nat_add_sub_r_cancel le)^ @ hF (m - d)%nat). Qed.
+
   Lemma deg_lt_shift (F : P) (d : nat) (hF : deg_lt F d) : deg_lt (shift F) (S d).
   Proof. intro k. exact (pcoeff_shift F (d + k) @ hF k). Qed.
 

@@ -45,6 +45,10 @@ Their history is in `Original.md`; the conventions are in
 | `theories/LinearAlgebra/LeastSquares.v` | original over section 11's `OrthogonalProjection` and `LinearSystem`; textbook statements, shapes [32] |
 | `theories/LinearAlgebra/Symmetric.v` | original over section 9's `MatrixTranspose` and section 11's `LinearMap` [33] |
 | `theories/LinearAlgebra/Semidefinite.v` | original over section 11's `Symmetric` and `DotProduct` [34] |
+| `theories/LinearAlgebra/DetMap.v` | original over section 11's `Determinant`; statement shapes from Mathlib `RingHom.map_det`, `Matrix.det_smul` (commit `56a0058`) |
+| `theories/LinearAlgebra/CharPoly.v` | original over section 11's `Determinant`, `DetMap`, `DetInvertible` and section 9's polynomials; statement shapes from Mathlib `LinearAlgebra.Matrix.Charpoly.Basic` (327 lines) and `Coeff` (`Matrix.det_eq_sign_charpoly_coeff`), commit `56a0058`; adds `pcoeff_zero_eval` to `Algebra/PolyRoots` |
+| `theories/LinearAlgebra/LinearFactors.v` | original over section 9's `PolyDegree` and `PolyRoots`; statement shapes from Mathlib `Algebra.Polynomial.BigOperators` (commit `56a0058`) |
+| `theories/LinearAlgebra/CharPolyCoeff.v` | original over section 11's `CharPoly` and `LinearFactors` and section 4's `FinSubsets`; statement shapes from Mathlib `LinearAlgebra.Matrix.Charpoly.Coeff` (476 lines, commit `56a0058`), whose proof also counts fixed points; adds `deg_lt_pcoeff` to `Algebra/PolyDegree` |
 | `theories/Topology/Base.v` | original over `Topology/Space` [35] |
 | `theories/Topology/OrderTopology.v` | original over `Topology/Base` [36] |
 | `theories/Topology/Metric.v` | original over `Topology/Base` and `FilterLimit` [37] |
