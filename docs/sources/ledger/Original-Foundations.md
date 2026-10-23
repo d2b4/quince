@@ -108,7 +108,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/NumberTheory/IntCRT.v` | original, section 9's `ChineseRemainder` specialised [64] |
 | `theories/NumberTheory/IntModCRT.v` | original [65] |
 | `theories/Combinatorics/FinInjective.v` | original over the kernel's `fin_transpose_last_with` and `unfunctor_sum_l`; statement shape from [66] |
-| `theories/Hierarchy/Subsets.v` | original over `HPropLattice` and `CompleteLattice` [67] |
+| `theories/Hierarchy/Subsets.v` | original over `HPropLattice`, `CompleteLattice` and the lattice classes [67] |
 | `theories/Hierarchy/DecField.v` | original over `Hierarchy/Field` [68] |
 | `theories/TypeTheory/Rewriting.v` | original over `Combinatorics/GraphPaths` [72] |
 | `theories/TypeTheory/RewritingDiamond.v` | original over `TypeTheory/Rewriting` [73] |

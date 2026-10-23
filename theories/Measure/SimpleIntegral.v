@@ -22,13 +22,13 @@
     Layer: Measure.
     Dependencies: Measure, SigmaAlgebra, ExtendedReal, ExtendedSeries;
     Reals Axioms, Order; Hierarchy Operations, Notations, Orders,
-    Monoid, HPropLattice, CompleteLattice, Subsets; HoTT Basics, Types,
+    Monoid, Lattice, HPropLattice, CompleteLattice, Subsets; HoTT Basics, Types,
     Truncations, ExcludedMiddle, Spaces.List.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid HPropLattice
+From Quince.Hierarchy Require Import Operations Notations Lattice Orders Monoid HPropLattice
   CompleteLattice Subsets.
 From Quince.Reals Require Import Axioms Order.
 From Quince.Measure Require Import SigmaAlgebra ExtendedReal ExtendedSeries Measure.
@@ -135,9 +135,6 @@ Section Integral.
 
   (** * 3. Splitting along a subset *)
 
-  Lemma emeasure_meet_comm (A S : X -> HProp) : mu (A ⊓ S) = mu (S ⊓ A).
-  Proof. exact (emeasure_ext mu _ _ (fun x w => (snd w, fst w)) (fun x w => (snd w, fst w))). Qed.
-
   Lemma srep_integral_split (l : srep X) (ml : srep_measurable l) (S B : X -> HProp)
     (mS : is_measurable S) (mB : is_measurable B)
     : srep_integral_on mu S l
@@ -180,7 +177,7 @@ Section Integral.
       + rewrite (emeasure_empty S e), !ennreal_mult_zero_r. reflexivity.
     - destruct ml' as [mB ml']. cbn [srep_integral_on srep_value app].
       rewrite (emeasure_split mu S B mS mB), (srep_integral_split l' ml' S B mS mB),
-        (emeasure_meet_comm B S).
+        (meet_comm B S).
       rewrite <- (ennreal_plus_zero_l 0), (ennreal_split_mult a _ _ 0 0),
         (ennreal_split_mult_plus b (inl d)).
       apply ennreal_plus_le_compat.
@@ -202,7 +199,7 @@ Section Integral.
     induction l as [| [c A] l IH]; [exact (srep_le_on_nil l' ml') |].
     intros S mS a b h. destruct ml as [mA ml]. cbn [srep_integral_on srep_value app].
     rewrite (emeasure_split mu S A mS mA), (srep_integral_split l ml S A mS mA),
-      (srep_integral_split l' ml' S A mS mA), (emeasure_meet_comm A S).
+      (srep_integral_split l' ml' S A mS mA), (meet_comm A S).
     rewrite (ennreal_split_mult_plus a (inl c)), (ennreal_split_mult b).
     apply ennreal_plus_le_compat.
     - refine (IH ml _ (measurable_meet _ _ mS mA) (a + inl c) b _).

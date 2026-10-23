@@ -18,14 +18,15 @@
 
     Layer: Probability.
     Dependencies: Independence, FiniteSelection, ProbabilityMeasure;
-    Measure SigmaAlgebra, FiniteMeasure, MeasureMonotone; Reals Axioms,
-    Ring; Hierarchy Operations, Notations, HPropLattice, Subsets; HoTT
-    Basics, Types, Universes.TruncType, ExcludedMiddle, Spaces.Nat.
+    Measure SigmaAlgebra, FiniteMeasure, MeasureMonotone; Reals
+    Axioms, Ring; Hierarchy Operations, Notations, BoundedLattice,
+    HPropLattice, Subsets; HoTT Basics, Types, Universes.TruncType,
+    ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Universes.TruncType ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations BoundedLattice HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Measure Require Import SigmaAlgebra FiniteMeasure MeasureMonotone.
 From Quince.Probability Require Import FiniteSelection ProbabilityMeasure Independence.
@@ -184,7 +185,7 @@ Section Complements.
   Proof.
     assert (ei : forall n', inter_upto U n' = sel_inter U (fun _ => true) (S n')).
     { intro n'. induction n' as [| n' IH].
-      - apply path_subset; [intros x u; exact (tt, u) | intros x [_ u]; exact u].
+      - exact (meet_top_l _)^.
       - exact (ap (fun W => W ⊓ U (S n')) IH). }
     assert (ep : forall n', prod_upto (fun k => P (U k)) n'
                             = sel_prod (fun k => P (U k)) (fun _ => true) (S n')).

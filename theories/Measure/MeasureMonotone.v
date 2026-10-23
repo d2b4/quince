@@ -21,14 +21,15 @@
 
     Layer: Measure.
     Dependencies: SigmaAlgebra, FiniteMeasure, ExtendedSeries,
-    ExtendedIncreasing, Measure; Reals Axioms, Derived, Ring, Inequalities;
-    Hierarchy Operations, Notations, HPropLattice, Subsets; HoTT Basics,
-    Types, Truncations, Universes.TruncType, ExcludedMiddle.
+    ExtendedIncreasing, Measure; Reals Axioms, Derived, Ring,
+    Inequalities; Hierarchy Operations, Notations, Lattice,
+    HPropLattice, Subsets; HoTT Basics, Types, Truncations,
+    Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Lattice HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Inequalities.
 From Quince.Measure Require Import SigmaAlgebra FiniteMeasure ExtendedSeries ExtendedIncreasing
   Measure.
@@ -110,7 +111,7 @@ Section Monotone.
         + exact (tr (inr v)).
       - intros x u [_ nu]. exact (nu u). }
     assert (m : mu (U ⊓ V) = mu (V ⊓ U)).
-    { apply (measure_ext mu); intros x [a b]; exact (b, a). }
+    { exact (ap mu (meet_comm U V)). }
     rewrite j, m, (measure_split U V mU mV). ring_paths.
   Qed.
 

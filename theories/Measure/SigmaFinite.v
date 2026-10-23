@@ -23,13 +23,13 @@
     ExtendedReal, ExtendedSup, ExtendedScaling, Measure, MeasureLimits,
     IntegralScaling;
     Reals Axioms, Derived, Order; Hierarchy Operations, Notations, Orders,
-    HPropLattice, Subsets; HoTT Basics, Types, Truncations,
+    BoundedLattice, HPropLattice, Subsets; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations BoundedLattice Orders HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Order.
 From Quince.Measure Require Import SigmaAlgebra FiniteMeasure DisjointDifferences ExtendedReal
   ExtendedSup ExtendedScaling Measure MeasureLimits IntegralScaling.
@@ -83,14 +83,9 @@ Section Restriction.
     : IsMeasure (restrict S).
   Proof.
     snapply Build_IsMeasure.
-    - unfold restrict. refine (_ @ emeasure_bot). apply ap.
-      apply path_subset; intros x w; [exact (fst w) | destruct w].
+    - unfold restrict. exact (ap mu (meet_bot_l S) @ emeasure_bot).
     - intros U mU dU. unfold restrict.
-      assert (e : sup U ⊓ S = sup (fun n => U n ⊓ S)).
-      { apply path_subset; intros x w.
-        - destruct w as [u s]. strip_truncations. destruct u as [n u]. exact (tr (n; (u, s))).
-        - strip_truncations. destruct w as [n [u s]]. exact (tr (n; u), s). }
-      rewrite e. refine (emeasure_sigma_additive _ (fun n => measurable_meet _ _ (mU n) mS) _).
+      rewrite path_sup_meet_r. refine (emeasure_sigma_additive _ (fun n => measurable_meet _ _ (mU n) mS) _).
       intros m n x um un. exact (dU m n x (fst um) (fst un)).
   Qed.
 

@@ -23,13 +23,13 @@
     Layer: Measure.
     Dependencies: SigmaAlgebra; Reals Axioms, Derived, Ring, Inequalities, Sum;
     Analysis Sequences, LimitAlgebra; Hierarchy Operations, Notations,
-    HPropLattice, CompleteLattice, Subsets; HoTT Basics, Types,
+    BoundedLattice, HPropLattice, CompleteLattice, Subsets; HoTT Basics, Types,
     Truncations, Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice CompleteLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations BoundedLattice HPropLattice CompleteLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Inequalities Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra.
 From Quince.Measure Require Import SigmaAlgebra.
@@ -124,13 +124,9 @@ Section Examples.
   Proof.
     snapply Build_IsFiniteMeasure.
     - intros U mU. exact (measure_nonneg _ (measurable_meet U W mU mW)).
-    - refine (_ @ measure_bot). apply ap. apply path_subset; intros x u; [exact (fst u) | destruct u].
+    - exact (ap mu (meet_bot_l W) @ measure_bot).
     - intros U mU dU.
-      assert (e : sup U ⊓ W = sup (fun n => U n ⊓ W)).
-      { apply path_subset; intros x u.
-        - destruct u as [s w]. strip_truncations. destruct s as [n v]. exact (tr (n; (v, w))).
-        - strip_truncations. destruct u as [n [v w]]. exact (tr (n; v), w). }
-      cbv beta. rewrite e.
+      cbv beta. rewrite path_sup_meet_r.
       refine (measure_sigma_additive (fun n => U n ⊓ W) (fun n => measurable_meet _ _ (mU n) mW) _).
       intros m n x u v. exact (dU m n x (fst u) (fst v)).
   Qed.

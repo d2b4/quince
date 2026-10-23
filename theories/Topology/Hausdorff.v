@@ -26,9 +26,9 @@
     3. Continuous bijections onto Hausdorff spaces
 
     Layer: Topology.
-    Dependencies: Space, FilterLimit, Compact, ContinuousMap, Interior;
-    Hierarchy Operations,
-    Notations, HPropLattice, Subsets; HoTT Basics, Types, Truncations,
+    Dependencies: Space, FilterLimit, Compact, ContinuousMap,
+    Interior; Hierarchy Operations, Notations, BoundedLattice,
+    HPropLattice, Subsets; HoTT Basics, Types, Truncations,
     Universes.TruncType, Universes.Smallness, ExcludedMiddle,
     Spaces.List.
 
@@ -36,7 +36,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Universes.Smallness
   ExcludedMiddle Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations BoundedLattice HPropLattice Subsets.
 From Quince.Topology Require Import Space FilterLimit Compact ContinuousMap Interior.
 
 Local Open Scope hierarchy_scope.
@@ -152,7 +152,7 @@ Section Homeomorphism.
   Proof.
     apply compact_closed_hausdorff.
     refine (transport (fun K => IsCompact (subset_image f K))
-              (path_subset (⊤ ⊓ C) C (subset_meet_r _ _) (fun x c => (tt, c))) _).
+              (meet_top_l C) _).
     exact (compact_image f _ (compact_meet_closed ⊤ C cX oC)).
   Qed.
 

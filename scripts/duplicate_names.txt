@@ -72,7 +72,6 @@ measurable_diff the difference of measurable sets (Measure/SigmaAlgebra) and of 
 measurable_exceptional the exceptional sets of two different strong laws (Probability/EtemadiNonneg, StrongLaw), with their examples and null-set theorems
 measurable_increment the increments of two different processes (Probability/Azuma, StoppedProcess)
 measurable_sum_range partial sums of ennreal-valued maps (Measure/WithDensity) and of real-valued maps (Probability/LebesgueExpectation)
-meet_swap an inclusion (Measure/Dynkin) and an equality (Probability/Independence) of meets of subsets
 mse the StatsBook track, stated over its own primitives as StatProofBook states them, beside the measure-theoretic statements of Probability/, MDP/ and LinearAlgebra/
 null_join a join of null sets for an ennreal-valued measure (Measure/AlmostEverywhere) and for a real-valued probability (Probability/NullEvents)
 one the interval's endpoint South (SyntheticHomotopy/Interval) and the impredicative natural number one (SyntheticHomotopy/ImpredNatOrder)

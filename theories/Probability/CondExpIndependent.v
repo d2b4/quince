@@ -26,7 +26,7 @@
     MeasurableReal, Measure, ExtendedSeries, ExtendedReal, Borel,
     MeasurableMap, SigmaAlgebra;
     Combinatorics ListSum; Reals Axioms, Ring, Order, Abs; Hierarchy
-    Operations, Notations, Orders, HPropLattice, Subsets; HoTT Basics,
+    Operations, Notations, Orders, Lattice, HPropLattice, Subsets; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Projective, Quotient,
     Spaces.Finite.
 
@@ -34,7 +34,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Colimits.Quotient
   Spaces.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Lattice Orders HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Abs.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure
@@ -116,7 +116,7 @@ Section Independent.
       change (P B * to_real (of_real (P A)) = to_real (of_real (P (B ⊓ A)))).
       rewrite (to_real_of_real _ (measure_nonneg A mA)),
         (to_real_of_real _ (measure_nonneg _ (measurable_meet _ _ mB mA))).
-      rewrite (meet_swap B A), (hB A gA). ring_paths.
+      rewrite (meet_comm B A), (hB A gA). ring_paths.
   Qed.
 
   (** A bounded [G]-measurable factor comes out: [E(g 1_B | G) = P(B) g]. *)

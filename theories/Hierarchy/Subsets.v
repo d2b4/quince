@@ -7,7 +7,9 @@
     of points of [U], two of them equal when their points are. Under
     Univalence two subsets with the same members are equal, so a
     statement about one subset transports to any subset with the same
-    members.
+    members, and the subsets form a distributive complete lattice, each
+    law holding pointwise; its order is inclusion, and meet distributes
+    over suprema.
 
     The suprema are of families indexed by a type, as for [HProp] in
     CompleteLattice; the union of a predicate on subsets would be one
@@ -21,16 +23,19 @@
     1. The pointwise operations and inclusion
     2. Inclusion and suprema
     3. Extensionality
-    4. Examples
+    4. The lattice of subsets
+    5. Examples
 
     Layer: Hierarchy.
-    Dependencies: Operations, Notations, HPropLattice, CompleteLattice;
+    Dependencies: Operations, Notations, Lattice, LatticeOrder,
+    BoundedLattice, DistributiveLattice, HPropLattice, CompleteLattice;
     HoTT Basics, Types, Truncations, Universes.TruncType.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice CompleteLattice.
+From Quince.Hierarchy Require Import Operations Notations Lattice LatticeOrder BoundedLattice
+  DistributiveLattice HPropLattice CompleteLattice.
 
 Local Open Scope hierarchy_scope.
 
@@ -130,7 +135,72 @@ Section Operations.
 
 End Operations.
 
-(** * 4. Examples
+(** * 4. The lattice of subsets
+
+    The lattice laws hold pointwise in [HProp]; distributivity, the
+    suprema and the order are checked on members. *)
+
+Section SubsetLattice.
+
+  Context `{Univalence} {X : Type}.
+
+  Local Ltac pointwise law := intros; apply path_forall; intro; apply law.
+
+  Global Instance islattice_subset : IsLattice (X -> HProp).
+  Proof.
+    repeat split; try exact _.
+    - pointwise meet_assoc.
+    - pointwise meet_comm.
+    - pointwise meet_idem.
+    - pointwise join_assoc.
+    - pointwise join_comm.
+    - pointwise join_idem.
+    - pointwise meet_absorb.
+    - pointwise join_absorb.
+  Qed.
+
+  Global Instance isboundedlattice_subset : IsBoundedLattice (X -> HProp).
+  Proof.
+    split; [exact _ | pointwise join_bot_l | pointwise meet_top_l].
+  Qed.
+
+  Global Instance isdistributivelattice_subset : IsDistributiveLattice (X -> HProp).
+  Proof.
+    split; [exact _ |]. intros U V W. apply path_subset; intros x w.
+    - destruct w as [u vw]. strip_truncations.
+      destruct vw as [v | v]; [exact (tr (inl (u, v))) | exact (tr (inr (u, v)))].
+    - strip_truncations. destruct w as [[u v] | [u v]].
+      + exact (u, tr (inl v)).
+      + exact (u, tr (inr v)).
+  Qed.
+
+  (** The lattice order is inclusion. *)
+  Definition subset_of_le (U V : X -> HProp) (p : U ≤ V) : subset U V
+    := fun x u => snd (transport (fun W : X -> HProp => W x) p^ u).
+
+  Definition le_of_subset (U V : X -> HProp) (p : subset U V) : U ≤ V
+    := path_subset (U ⊓ V) U (fun x w => fst w) (fun x u => (u, p x u)).
+
+  Global Instance iscompletelattice_subset : IsCompleteLattice (X -> HProp).
+  Proof.
+    split; [exact _ | |].
+    - intros I U i. apply le_of_subset. exact (subset_sup_in U i).
+    - intros I U V h. apply le_of_subset, subset_sup_least.
+      intro i. exact (subset_of_le _ _ (h i)).
+  Qed.
+
+  (** Meet distributes over suprema. *)
+  Lemma path_sup_meet_r {I : Type} (U : I -> X -> HProp) (V : X -> HProp)
+    : sup U ⊓ V = sup (fun i => U i ⊓ V).
+  Proof.
+    apply path_subset; intros x w.
+    - destruct w as [u v]. strip_truncations. destruct u as [i u]. exact (tr (i; (u, v))).
+    - strip_truncations. destruct w as [i [u v]]. exact (tr (i; u), v).
+  Qed.
+
+End SubsetLattice.
+
+(** * 5. Examples
 
     On [Bool], the subset [{true}] is the join of itself with the empty
     subset, and lies in the top subset. *)
@@ -140,3 +210,13 @@ Example subset_top_bool : subset (fun b : Bool => Build_HProp (b = true)) ⊤
 
 Example join_subset_bool : ((fun b : Bool => Build_HProp (b = true)) ⊔ ⊥) true
   := tr (inl idpath).
+
+(** Under Univalence the lattice order and inclusion pass into each
+    other: [{true}] lies below the top subset, and so in it. *)
+Example le_subset_top_bool `{Univalence}
+  : (fun b : Bool => Build_HProp (b = true)) ≤ ⊤
+  := le_of_subset _ ⊤ (fun _ _ => tt).
+
+Example subset_of_le_bool `{Univalence}
+  : subset (fun b : Bool => Build_HProp (b = true)) ⊤
+  := subset_of_le _ ⊤ le_subset_top_bool.

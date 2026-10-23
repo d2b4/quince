@@ -35,17 +35,18 @@
     5. Blocks
 
     Layer: Probability.
-    Dependencies: Independence, FiniteSelection, IndependentComplements,
-    LebesgueExpectation, ProbabilityMeasure; Measure MeasureUnique,
-    SigmaGenerated, PiLambda, FiniteMeasure, Integrable, MeasurableReal,
-    MeasurableMap, Borel, SigmaAlgebra; Reals Axioms, Ring; Hierarchy
-    Operations, Notations, HPropLattice, Subsets, RangeSum; HoTT Basics,
+    Dependencies: Independence, FiniteSelection,
+    IndependentComplements, LebesgueExpectation, ProbabilityMeasure;
+    Measure MeasureUnique, SigmaGenerated, PiLambda, FiniteMeasure,
+    Integrable, MeasurableReal, MeasurableMap, Borel, SigmaAlgebra;
+    Reals Axioms, Ring; Hierarchy Operations, Notations,
+    BoundedLattice, HPropLattice, Subsets, RangeSum; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Spaces.Nat.Core, Projective.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core Projective.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets RangeSum.
+From Quince.Hierarchy Require Import Operations Notations BoundedLattice HPropLattice Subsets RangeSum.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable
   FiniteMeasure PiLambda SigmaGenerated MeasureUnique.
@@ -170,8 +171,7 @@ Section Selection.
     pose proof (isfinitemeasure_scal (P W) pW P) as i2.
     assert (htop : P (⊤ ⊓ W) = P W * P ⊤).
     { rewrite probability_top.
-      assert (t : ⊤ ⊓ W = W) by (apply path_subset; intros x u; [exact (snd u) | exact (tt, u)]).
-      rewrite t. ring_paths. }
+      rewrite meet_top_l. ring_paths. }
     pose proof (measure_unique_choice (fun U => P (U ⊓ W)) (fun U => P W * P U)
                   (select_event f s n) measurable_select_event
                   (fun V b => select_independent j hj B mB V b) htop U g) as q.

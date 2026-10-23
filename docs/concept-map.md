@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-23, when section 32's Cantor space and the surreals (b) landed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-23, when known defect S1-8 was fixed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -728,25 +728,6 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S1-8** (review of section 1, 2026-10-23). `Hierarchy/Subsets`
-  gives the subsets `X -> HProp` their `Meet`, `Join`, `Top`, `Bot`
-  and `Sup` and proves `path_subset` under `Univalence`, but no
-  instance of `IsLattice`, `IsBoundedLattice`, `IsDistributiveLattice`
-  or `IsCompleteLattice`, though `HPropLattice` and `CompleteLattice`
-  give them for `HProp`. So the lattice laws for subsets are proved
-  by hand through `path_subset` where they are needed: meet's
-  commutativity in `Probability/Independence` (`meet_swap`, and again
-  at line 109), `Measure/SimpleIntegral` (`emeasure_meet_comm`) and
-  `Measure/MeasureMonotone` (line 112); `⊤ ⊓ W = W` in
-  `Topology/Hausdorff`, `Probability/IndependentSelection` and
-  `IndependentComplements`; meet distributing over `sup` in
-  `Measure/SigmaFinite` and `FiniteMeasure`. Subsets has 127
-  importers, mostly in `Measure/`, `Probability/` and `Topology/`, so
-  each new event or open-set lemma writes these again. Fix, one batch:
-  the instances under `Univalence` (in `Subsets` or a new
-  `Hierarchy/SubsetLattice`), with meet distributing over `sup` as one
-  lemma, and the hand-written proofs above replaced by the
-  hierarchy's laws.
 - **S1-9** (review of section 1, 2026-10-23). `Hierarchy/Ring` states
   cancellation in an integral domain on the left only
   (`intdom_mult_cancel_l`), and the zero-product law's forms with one
