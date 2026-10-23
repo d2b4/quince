@@ -212,16 +212,14 @@ maintain status columns. Pitfalls met while proving are in
   Categories' `Wild*` files, whose classes (`Hom`, `CatId`,
   `CatComp`) differ from upstream's `IsGraph` and `Is01Cat`, and is
   better its own row, as Colimits of diagrams (d) is.
-- 2026-10-23: section 32's Joins row is blocked until Join core (b)
-  lands. Its modules (`Join/JoinAssoc`, `JoinSusp`, `TriJoin`, `Smash`,
-  `Wedge`, `Cofiber`) need `Homotopy/Join/Core`, which
-  `scripts/kernel_outside_core.txt` marks `loaded`, not `imported`;
-  the map's Join core rows (a), landed 2026-10-23, and (b) re-prove it
-  onto Categories' `Wild*` files as `SyntheticHomotopy/JoinCore` and
-  its successors. `Cofiber` also imports `BlakersMassey`. H-spaces,
-  which needs Joins, waits too, and so do Metatheory (c), Coq-HoTT's
-  `Metatheory/PropTrunc`, and Modalities (c)'s `Closed`, which import
-  `Join/Core`.
+- 2026-10-23: section 32's Joins row needs care before it starts.
+  Join core (a) and (b) re-proved `Homotopy/Join/Core` (as
+  `SyntheticHomotopy/JoinCore` and its successors), but the row's
+  `Cofiber` imports `Homotopy/BlakersMassey`, `loaded`, not
+  importable, whose re-proof is in the later row "Suspensions, exact
+  sequences ..."; split `Cofiber` off into a row after that one, or
+  re-prove only what it uses. `JoinAssoc`, `TriJoin` and `Smash`
+  import WildCat and go onto Categories' `Wild*`, as Join core did.
 - 2026-10-23: `ring_paths` compares atoms syntactically, so two sums
   of reals whose monoid instances differ (the abelian group's,
   `Monoid.iscommutativemonoid_isabgroup`, which Combinatorics/
