@@ -314,6 +314,15 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Other tactics
 
+- `rewrite` in a goal that holds a determinant of polynomials
+  (`charpoly A`, `adjugate (charmatrix A)`) can hang: matching a
+  pattern such as `kronecker (R := P) _ _ _` or `cring_mult_comm (charpoly A)`
+  unfolds the Leibniz sum. Rewrite under an explicit `ap` instead,
+  `ap (fun F => pcoeff F m) (e @ ap (mult (charpoly A)) (kronecker_poly n i j))`
+  (2026-10-22, `LinearAlgebra/CharmatrixAdjugate`). A `Scalar` with an
+  unannotated argument there may also pick the polynomials' action on
+  themselves: write `scalar (kronecker (R := R) n i l)`.
+
 - Proving a pointed type connected with `conn_pointed_type`, pass the
   base point as a literal term, `(point X; tr idpath)`: with `point BG`
   for `BG` built by `[T, (pt; tr 1)]` or `Build_pType`, the point
