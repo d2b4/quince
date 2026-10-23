@@ -1,0 +1,3 @@
+standards: theories/Numbers/Good.v imports above the kernel line: HoTT.Homotopy.ClassifyingSpace HoTT.Homotopy.HomotopyGroup 
+standards: theories/Topology/Space.v imports above the kernel line: HoTT.Homotopy.Bouquet 
+exit 1

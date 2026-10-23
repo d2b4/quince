@@ -14,7 +14,8 @@ version.
 | --- | --- | --- |
 | `Basics`, `Types`, `Tactics`, `Axioms`, `Metatheory` | Kernel | Paths, equivalences, universe settings, the axioms as typeclasses |
 | `Truncations`, `HIT`, `Colimits`, `Limits`, `Diagrams`, `Modalities`, `Cubical` | Kernel | Higher inductive types and what is built on their private inductives |
-| `Universes`, `Equiv`, `Pointed`, `Homotopy`, `Spectra` | Kernel | Synthetic homotopy theory; Quince has no competing development |
+| `Universes`, `Equiv`, `Pointed`, `Homotopy`, `Spectra` | Kernel | Synthetic homotopy theory built directly on the higher inductive types (`Homotopy` except the modules of the next row) |
+| `Homotopy/HomotopyGroup`, `ClassifyingSpace` (with `ClassifyingSpace/Core`, `Maps`), `EMSpace`, `Hopf`, `PiSpheres`, `WhiteheadsPrinciple`, `Bouquet` | Re-prove | Homotopy groups and the spaces built from them carry Coq-HoTT's groups; Quince re-proves them onto its own (section 31 of the concept map; owner decision of 2026-10-22) |
 | `Spaces` | Kernel | `Nat`, `Int`, `Finite`, the circle and spheres; arithmetic Quince builds on |
 | `Classes`, `Algebra` | Re-prove | Set-level algebra and order; this is the hierarchy Quince owns |
 | `Categories`, `WildCat` | Re-prove | Category theory lands in Quince's tower when the concept map reaches it |
@@ -27,7 +28,7 @@ facades `Categories` and `WildCat` are not.
 
 A Quince file imports only from kernel directories. A kernel module may
 load re-prove directories internally (for example `Pointed` loads
-`WildCat`); that is Coq-HoTT's business and does not make the loaded
+`WildCat`, and `Spaces/Torus/TorusHomotopy` loads `HomotopyGroup`); that is Coq-HoTT's business and does not make the loaded
 names part of Quince's interface. A Quince file never names a
 declaration from a re-prove directory.
 
@@ -87,3 +88,5 @@ every dependency on Coq-HoTT outside the kernel directories (an error
 since 2026-10-17, when `Reals/Construction/` was retired). Since
 2026-10-20 it reads the dependencies dune resolved, so it sees every
 `Require`, including continuation lines, and needs a build first.
+Since 2026-10-22 it also rejects the re-proved modules of `Homotopy`,
+listed as `REPROVE_MODULES` beside `KERNEL_MODULES`.

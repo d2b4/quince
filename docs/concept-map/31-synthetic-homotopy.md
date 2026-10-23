@@ -4,8 +4,8 @@ Added by the owner's decision of 2026-10-22 on synthetic homotopy
 theory. The algebraic top of Coq-HoTT's `Homotopy` (`HomotopyGroup`,
 `ClassifyingSpace`, `EMSpace`, `Hopf`, `PiSpheres`,
 `WhiteheadsPrinciple`, `Bouquet`) is re-proved here onto Quince's
-groups; the rest of the kernel line stays (known defect S0-1, in
-[../concept-map.md](../concept-map.md), moves the line first). Rows are
+groups; the rest of the kernel line stays (known defect S0-1 moved the
+line on 2026-10-22: [kernel.md](../standards/kernel.md)). Rows are
 in dependency order; each is marked "synthetic homotopy decision
 2026-10-22", which [selecting-sources.md](../process/selecting-sources.md)
 orders after the 21 rows of the owner decision of 2026-10-22.

@@ -68,6 +68,12 @@ KERNEL_MODULES = (
     "HFiber|EquivGroupoids|ExcludedMiddle|Extensions|Factorization|Functorish|Idempotents|"
     "Projective"
 )
+# Modules under a kernel directory that are re-proved all the same
+# (kernel.md: the split of Homotopy, owner decision of 2026-10-22), as
+# paths below HoTT/; a module's subdirectory goes with it.
+REPROVE_MODULES = (
+    "Homotopy/(HomotopyGroup|ClassifyingSpace|EMSpace|Hopf|PiSpheres|WhiteheadsPrinciple|Bouquet)"
+)
 DEPS_FILE = "_build/default/theories/.Quince.theory.d"
 
 # Concept-map rows and Sources cells (docs/concept-map.md, preamble).
@@ -373,8 +379,9 @@ class Checker:
         # The imports are read as dune resolved them, from the dependency
         # file of the theory: each HoTT dependency, a .vo under
         # user-contrib/HoTT/, is classified by its top-level directory
-        # there or, for a module at the root, its own name. Only that path
-        # suffix is matched. The dependency file is internal to dune, so a
+        # there or, for a module at the root, its own name, unless it is
+        # one of REPROVE_MODULES or below one. Only that path suffix is
+        # matched. The dependency file is internal to dune, so a
         # missing or empty file, or a source under theories/ with no entry,
         # is a failure rather than a silent pass; `make verify` builds
         # before it checks.
@@ -383,6 +390,7 @@ class Checker:
             self.report(f"kernel-line check: {DEPS_FILE} is missing or empty (run dune build first)")
             return
         kernel = re.compile("^(" + KERNEL_MODULES + ")$")
+        moved = re.compile("^(" + REPROVE_MODULES + ")(/|$)")
         seen, above = set(), {}
         with open(deps, encoding="utf-8", errors="surrogateescape") as h:
             for line in h:
@@ -394,9 +402,12 @@ class Checker:
                 for dep in fields[1:]:
                     if not re.search(r"/user-contrib/HoTT/.*\.vo$", dep):
                         continue
-                    top = re.sub(r".*/user-contrib/HoTT/", "", dep)
-                    top = re.sub(r"\.vo$", "", re.sub(r"/.*", "", top))
-                    if not kernel.search(top):
+                    mod = re.sub(r"\.vo$", "", re.sub(r".*/user-contrib/HoTT/", "", dep))
+                    top = re.sub(r"/.*", "", mod)
+                    m = moved.search(mod)
+                    if m:
+                        above.setdefault(src, []).append("HoTT." + m.group(1).replace("/", "."))
+                    elif not kernel.search(top):
                         above.setdefault(src, []).append("HoTT." + top)
         if not seen:
             self.report(f"kernel-line check: {DEPS_FILE} has no dependency entries (run dune build first)")

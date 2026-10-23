@@ -718,23 +718,3 @@ inequality lemmas of `Analysis/` are now one call of it.
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-Recorded by the owner's decision of 2026-10-22 on synthetic homotopy
-theory.
-
-- **S0-1. The kernel line admits the algebraic top of Coq-HoTT's
-  `Homotopy`.** `docs/standards/kernel.md` lists all of `Homotopy` as
-  kernel and `KERNEL_MODULES` in `scripts/check_standards.py` accepts
-  every module under it, but the decision moves `HomotopyGroup`,
-  `ClassifyingSpace` (with `ClassifyingSpace/Core`, `Maps`), `EMSpace`,
-  `Hopf`, `PiSpheres`, `WhiteheadsPrinciple` and `Bouquet` to
-  re-prove (section 31). Fix: split `Homotopy` in kernel.md's table,
-  keeping `Suspension`, `Join`, `IdentitySystems`, `NullHomotopy`,
-  `ExactSequence` and the other modules not named; make the standards
-  check refuse a Quince import of a moved module, with a test in
-  `scripts/test_check_standards.py`. Checked against Coq-HoTT
-  `fd312335` on 2026-10-22: no Quince file imports a moved module
-  (Quince's `Homotopy` imports are `ExactSequence`, `IdentitySystems`
-  and `Suspension`); the only kernel module loading one is
-  `Spaces/Torus/TorusHomotopy`, an internal load the check must still
-  allow, as it allows `Pointed` loading `WildCat`.
