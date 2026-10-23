@@ -197,3 +197,9 @@ maintain status columns. Pitfalls met while proving are in
   `Idempotents`; the work was not in the library, so neither the
   lemma's number nor its edition was checked. Read it in a dated
   version of Higher Algebra and give the edition, or correct the number.
+- 2026-10-23: `SyntheticHomotopy/CoherentIdempotent`'s header and
+  upstream comment cite Lurie's Higher Topos Theory, Corollary
+  4.4.5.14 (and section 4.4.5), from Coq-HoTT's comment in
+  `Idempotents`; the work was not in the library, so neither the
+  number nor the edition was checked. Read it in a dated version of
+  Higher Topos Theory and give the edition, or correct the number.

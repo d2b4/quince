@@ -58,6 +58,7 @@ index the index of a subgroup (Algebra/LeftCoset) and an index sequence (Analysi
 indicator a nat-valued count (Combinatorics), an ennreal-valued simple function (Measure) and a random variable on a finite space (Probability/Expectation)
 integral the Lebesgue integral (Measure/Integrable) and the graph of the points of a diagram of types, Coq-HoTT's (SyntheticHomotopy/DDiagram)
 integral_zero the integral of zero for the Lebesgue integral (Measure/Integrable) and for a finite space (Probability/FiniteLebesgue)
+IsIdempotent an idempotent element of a ring, e * e = e (Algebra/Idempotent) and a fully coherent idempotent map of a type, a point of the sequential limit splitting the retract of a map's quasi-idempotent structures, Coq-HoTT's (SyntheticHomotopy/CoherentIdempotent)
 ismeasure_sub a measure restricted to a sub-σ-algebra, as a definition (Measure/Measure) and as an instance (Measure/SubSigma)
 iter_succ the update rules of two different iterations (MDP/BanditMonotone, SoftmaxScores)
 kl_nonneg the StatsBook track, stated over its own primitives as StatProofBook states them, beside the measure-theoretic statements of Probability/, MDP/ and LinearAlgebra/

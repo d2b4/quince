@@ -153,7 +153,7 @@ Example splitting_idmap_sect (X : Type) (x : X)
   : retract_sect (splitting_idmap X).1 x = x
   := idpath.
 
-Example isidem_idmap (X : Type) (x : X) : isidem (preidem_idmap X) x = idpath
+Example isidem_preidem_idmap (X : Type) (x : X) : isidem (preidem_idmap X) x = idpath
   := idpath.
 
 (** On a set, a pre-idempotent splits through its fixed points: [x]
