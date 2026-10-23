@@ -97,9 +97,7 @@ maintain status columns. Pitfalls met while proving are in
   instances on `ooGroup` (they need pointed homotopies as the 2-cells
   of pointed maps, which `Categories/Wild*` does not yet state over
   Quince's classes; `Categories/WildPointed` is the class to land
-  them on) and `group_to_oogroup`, 1-groups as ∞-groups, which needs a
-  classifying space of Quince's groups; the kernel's
-  `Homotopy.ClassifyingSpace` takes Coq-HoTT's `Group`.
+  them on).
 - 2026-10-22: `NumberTheory/Wilson`'s `wilson_mod_11` computes `10!`
   modulo `11` by `idpath` and takes over 3 GB to check, the rest of the
   file under 200 MB; a `make verify` at `-j8` beside other builds was

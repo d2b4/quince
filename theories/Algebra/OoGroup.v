@@ -19,8 +19,8 @@
     author). The action on loops is written out as [loops_fun] rather
     than taken from the wild-category functor [loops], and its laws are
     proved once for pointed maps. The wild-category instances wait for
-    section 7's wild categories (a), and 1-groups as ∞-groups for a
-    classifying space of Quince's groups.
+    section 7's wild categories (a); 1-groups as ∞-groups are
+    SyntheticHomotopy/ClassifyingSpaceLoops' [group_to_oogroup].
 
     Contents:
     1. ∞-groups
