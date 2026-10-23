@@ -72,8 +72,11 @@ Section LoopsFun.
     rewrite !concat_p1, !concat_1p. apply ap_V.
   Qed.
 
-  Lemma loops_fun_1 {X Y : pType} (f : X ->* Y) : loops_fun f 1 = 1.
-  Proof. unfold loops_fun; cbn. rewrite concat_1p. apply concat_Vp. Qed.
+  (** [ap f 1] is [1], and what is left cancels. A term, so that
+      SyntheticHomotopy/LoopsFunctor's laws, which take it as the
+      pointing path of [ploops_fun], can compute. *)
+  Definition loops_fun_1 {X Y : pType} (f : X ->* Y) : loops_fun f 1 = 1
+    := ap (fun q => (point_eq f)^ @ q) (concat_1p (point_eq f)) @ concat_Vp (point_eq f).
 
   Lemma loops_fun_compose {X Y Z : pType} (g : Y ->* Z) (f : X ->* Y) (p : loops X)
     : loops_fun (g o* f) p = loops_fun g (loops_fun f p).
@@ -90,6 +93,9 @@ End LoopsFun.
 (** On a pointed map whose pointing path is reflexivity, [loops_fun]
     is [ap] up to the units of concatenation. *)
 Example loops_fun_idmap_refl (X : pType) : loops_fun (@pmap_idmap X) 1 = 1 := idpath.
+
+(** There [loops_fun_1] computes to reflexivity. *)
+Example loops_fun_1_idmap (X : pType) : loops_fun_1 (@pmap_idmap X) = idpath := idpath.
 
 (** * 3. Homomorphisms *)
 

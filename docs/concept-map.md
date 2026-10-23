@@ -36,8 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-23, when the first section 31 review recorded
-known defects S31-1 and S31-2. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-23, when known defect S31-1, found by the first
+section 31 review with S31-2, was fixed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -730,18 +730,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 Found by the first section 31 review (2026-10-23).
 
-- **S31-1. The action of a pointed map on the constant loop is proved
-  twice.** `Algebra/OoGroup`'s `loops_fun_1 : loops_fun f 1 = 1`
-  (opaque, by `rewrite`) and `SyntheticHomotopy/LoopsFunctor`'s
-  `loops_fun_point`, the same statement as a transparent term, which
-  `ploops_fun` takes as its pointing path so that the functor laws
-  compute. Fixing it gains one lemma: give `loops_fun_1` in `OoGroup`
-  the transparent term of `loops_fun_point` (ended by `Defined`),
-  delete `loops_fun_point` and point `ploops_fun` at `loops_fun_1`.
-  Built on it: `ploops_fun`, `iloops_fun` and their laws, so all of
-  `HomotopyGroup`, `HomotopyLES` and `HomotopyLESGroups`, and every
-  later row of section 31. One batch: two files, with `make` checking
-  that the `LoopsFunctor` laws still reduce.
 - **S31-2. The Eckmann–Hilton row would re-prove kernel theorems.**
   Section 31's absent row "Eckmann–Hilton: the two compositions on
   `Ω² A` agree and commute; double loop spaces" names agda-unimath's

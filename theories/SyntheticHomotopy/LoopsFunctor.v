@@ -34,13 +34,10 @@ Local Open Scope pointed_scope.
 
 (** * 1. The action on loops as a pointed map *)
 
-(** [loops_fun f] keeps the constant loop: [ap f 1] is [1], and what is
-    left cancels. Transparent, so that the laws below can compute. *)
-Definition loops_fun_point {X Y : pType} (f : X ->* Y) : loops_fun f 1 = 1
-  := ap (fun q => (point_eq f)^ @ q) (concat_1p (point_eq f)) @ concat_Vp (point_eq f).
-
+(** [loops_fun f] keeps the constant loop by Algebra/OoGroup's
+    transparent [loops_fun_1], so that the laws below can compute. *)
 Definition ploops_fun {X Y : pType} (f : X ->* Y) : loops X ->* loops Y
-  := Build_pMap (loops_fun f) (loops_fun_point f).
+  := Build_pMap (loops_fun f) (loops_fun_1 f).
 
 Example ploops_fun_apply {X : pType} (p : loops X)
   : ploops_fun (@pmap_idmap X) p = 1^ @ (ap idmap p @ 1) := idpath.
