@@ -728,4 +728,17 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+- **S16-6** (review of section 16, 2026-10-23). `Hierarchy/Monoid`'s
+  `iscommutativemonoid_isabgroup`, the commutative monoid of an
+  abelian group, is a `Definition`, not an instance, and no reason is
+  recorded; so the files that sum in a group or module declare it as a
+  local instance under a name of their own, twenty times in fifteen
+  files: four in `Tensor/` (`AlternatingDet`'s
+  `iscommutativemonoid_plus_altdet`, `MultilinearExpand`'s
+  `iscommutativemonoid_plus_expand_R`, `_expand` and `_expansion`),
+  the rest in `Hierarchy/RangeSum`, `Combinatorics/FiniteSumRing`,
+  `Algebra/` and `LinearAlgebra/` (the determinant,
+  characteristic-polynomial, dot-product and `FunSum` files). Fixing it lets the next file that sums in a module find the
+  monoid. Fix, one batch: make it a global instance of low priority
+  in `Hierarchy/Monoid` and remove the local copies, or, if instance
+  search cannot take it, record why beside the definition.
