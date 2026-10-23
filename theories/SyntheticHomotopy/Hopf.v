@@ -16,7 +16,7 @@
     Re-proved from Coq-HoTT (commit fd312335), module Homotopy.Hopf,
     lines 1–137 without [isequiv_Pi_connected_hspace] and
     [grp_iso_Pi_connected_hspace], which need homotopy groups along
-    connected maps (section 31's Homotopy groups (d3b)); the Coq-HoTT
+    connected maps and are in SyntheticHomotopy/PiSpheresHopf; the Coq-HoTT
     contributors. The left multiplication [x *.] is [mult x], on
     SyntheticHomotopy/HSpace's [IsHSpace]; the pointed suspension, its
     unit and Freudenthal's connectivity are SyntheticHomotopy/PointedSusp's;
