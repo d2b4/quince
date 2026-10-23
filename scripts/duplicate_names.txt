@@ -20,6 +20,7 @@ C the binomial coefficient of the StatsBook track (StatsBook/StatsLibBin), as St
 chebyshev Probability/Markov states them for random variables on a finite probability space, Probability/MarkovIntegral for integrable maps on a measure space; StatsBook's variance is a formula in moments. Kept apart: the finite ones assume nothing, and deriving them from the measure-theoretic ones would add Univalence and ExcludedMiddle (section 6 review, 2026-10-20).
 Cocone a cocone in a precategory, with a set of morphisms (Categories/Diagram) and a cocone of types and functions, Coq-HoTT's (SyntheticHomotopy/Cocone)
 Colimit a colimit in a precategory, a vertex with a universal cocone (Categories/Diagram), and the colimit of a diagram of types, the coequalizer of its source and target maps, Coq-HoTT's (SyntheticHomotopy/Colimit)
+code_nat the code of the paths of nat (Numbers/NatPaths, from Coq-HoTT Spaces/Nat/Paths) and the natural number of a universe code (TypeTheory/CwFFamiliesUniverse)
 complement a complement of an element of a finite type (Combinatorics), of a lattice element (Hierarchy/Complement) and of a subset (Hierarchy/Subsets)
 cond_prob the StatsBook track, stated over its own primitives as StatProofBook states them, beside the measure-theoretic statements of Probability/, MDP/ and LinearAlgebra/
 Cone a cone in a precategory, with a set of morphisms (Categories/Diagram) and a cone of types and functions, Coq-HoTT's (SyntheticHomotopy/Cone)
