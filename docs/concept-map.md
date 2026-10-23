@@ -728,4 +728,32 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+- **S1-8** (review of section 1, 2026-10-23). `Hierarchy/Subsets`
+  gives the subsets `X -> HProp` their `Meet`, `Join`, `Top`, `Bot`
+  and `Sup` and proves `path_subset` under `Univalence`, but no
+  instance of `IsLattice`, `IsBoundedLattice`, `IsDistributiveLattice`
+  or `IsCompleteLattice`, though `HPropLattice` and `CompleteLattice`
+  give them for `HProp`. So the lattice laws for subsets are proved
+  by hand through `path_subset` where they are needed: meet's
+  commutativity in `Probability/Independence` (`meet_swap`, and again
+  at line 109), `Measure/SimpleIntegral` (`emeasure_meet_comm`) and
+  `Measure/MeasureMonotone` (line 112); `⊤ ⊓ W = W` in
+  `Topology/Hausdorff`, `Probability/IndependentSelection` and
+  `IndependentComplements`; meet distributing over `sup` in
+  `Measure/SigmaFinite` and `FiniteMeasure`. Subsets has 127
+  importers, mostly in `Measure/`, `Probability/` and `Topology/`, so
+  each new event or open-set lemma writes these again. Fix, one batch:
+  the instances under `Univalence` (in `Subsets` or a new
+  `Hierarchy/SubsetLattice`), with meet distributing over `sup` as one
+  lemma, and the hand-written proofs above replaced by the
+  hierarchy's laws.
+- **S1-9** (review of section 1, 2026-10-23). `Hierarchy/Ring` states
+  cancellation in an integral domain on the left only
+  (`intdom_mult_cancel_l`), and the zero-product law's forms with one
+  factor known nonzero not at all; so `Algebra/PolyRoots`
+  (`intdom_cancel_r`: `x * y = 0`, `y <> 0` give `x = 0`) and
+  `NumberTheory/GaussLemma` (`zmod_mult_cancel_r`, right cancellation
+  over a decidable field, through `isintegraldomain_isdecfield`'s
+  field) prove them locally. Fix, one batch: `intdom_mult_cancel_r`
+  and the two one-factor-nonzero forms in `Hierarchy/Ring`'s
+  integral-domain section, and the two local lemmas replaced.
