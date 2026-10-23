@@ -32,7 +32,7 @@
     Layer: MDP.
     Dependencies: SoftmaxPartial, SoftmaxPolicy, PolicyGradient, StochasticPolicy,
     BellmanResidual, BellmanPolicy, BellmanOptimal, Mdp, Pmf,
-    PmfExpectation; Analysis Derivatives, Exp; Combinatorics ListSum,
+    PmfExpectation; Analysis Derivatives, Exp; Combinatorics ListSum, ListSumMap,
     FiniteSum, FiniteSumRing; Reals Axioms, Derived, Ring, Order, Inequalities,
     Abs, AbsTriangle, Archimedean; Numbers Linarith; Hierarchy
     Operations, Notations, Orders, Ring, OrderedRing, OrderedField; HoTT
@@ -42,7 +42,7 @@
 
 From HoTT Require Import Basics Types Spaces.List.Core Spaces.Finite.Fin Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
-From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
+From Quince.Combinatorics Require Import ListSum ListSumMap FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Derivatives Exp.
@@ -96,10 +96,10 @@ Section Domination.
     { unfold softmax_weight.
       exact (Rmult_lt_0_compat _ _ (exp_pos _) (Rinv_pos _ (softmax_Z_pos acts ne θ x))). }
     assert (hl : p x (σ x) ≤ listed x).
-    { refine (transport (fun z => z ≤ _) _ (list_sum_map_inlist (acts x)
-                (fun a => p x a * (if dec_paths (σ x) a then 1 else 0)) _ (σ x) (hσ x))).
+    { refine (transport (fun z => z ≤ _) _ (list_sum_map_inlist_le (fun a => p x a * (if dec_paths (σ x) a then 1 else 0))
+                                               (acts x) _ (σ x) (hσ x))).
       - cbn beta. destruct (dec_paths (σ x) (σ x)) as [q | q]; [ring_paths | destruct (q idpath)].
-      - intros a. apply Rmult_le_pos; [exact (softmax_nonneg acts ne θ x a) |].
+      - intros a _. apply Rmult_le_pos; [exact (softmax_nonneg acts ne θ x a) |].
         destruct (dec_paths (σ x) a); linarith. }
     assert (hv : μ x ≤ visits x).
     { assert (nn : forall s, 0 ≤ μ s * Dθ s (fun y => if dec_paths x y then 1 else 0)).

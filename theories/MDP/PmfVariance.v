@@ -114,13 +114,6 @@ Proof.
   rewrite IH, pmf_variance_eq. ring_paths.
 Qed.
 
-Lemma list_sum_squares_nonneg {B : Type} (g : B -> R) (l : list B)
-  : 0 ≤ list_sum (list_map (fun b => g b * g b) l).
-Proof.
-  induction l as [| b l IH]; [exact (Rle_refl _) |].
-  exact (Rle_rewrite_l (Rplus_0_r 0) (Rplus_le_compat _ _ _ _ (Rle_0_sqr (g b)) IH)).
-Qed.
-
 Corollary pmf_total_variance_le {A : Type} (l : list (Pmf A * (A -> R)))
   : pmf_total_variance l
     ≤ list_sum (list_map (fun pf => pmf_expect (fst pf) (fun a => snd pf a * snd pf a)) l).
@@ -128,6 +121,6 @@ Proof.
   rewrite pmf_total_variance_eq.
   assert (h : 0 ≤ list_sum (list_map (fun pf => pmf_expect (fst pf) (snd pf)
                                                 * pmf_expect (fst pf) (snd pf)) l))
-    by exact (list_sum_squares_nonneg (fun pf => pmf_expect (fst pf) (snd pf)) l).
+    by exact (list_sum_map_nonneg _ l (fun pf _ => Rle_0_sqr (pmf_expect (fst pf) (snd pf)))).
   linarith.
 Qed.

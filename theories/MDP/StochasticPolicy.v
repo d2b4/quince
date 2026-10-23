@@ -82,12 +82,6 @@ Theorem list_pmf_expect {B : Type} (l : list B) (w : B -> R) (hw : forall b, 0 â
   : pmf_expect (list_pmf l w hw hs) f = list_sum (list_map (fun b => w b * f b) l).
 Proof. exact (list_outcomes_expect l w f). Qed.
 
-Lemma list_sum_map_ext' {B : Type} (l : list B) (f g : B -> R) (h : forall b, f b = g b)
-  : list_sum (list_map f l) = list_sum (list_map g l).
-Proof.
-  induction l as [| b l IH]; [reflexivity |]. exact (ap011 plus (h b) IH).
-Qed.
-
 (** * 2. Policies and their MDP *)
 
 Section Policy.
@@ -143,7 +137,7 @@ Section Policy.
   Proof.
     unfold pol_bellman, bellman_op. rewrite pol_step_reward, pol_kernel_expect.
     unfold pol_reward. rewrite pol_pmf_expect, <- list_sum_map_mult_l, <- list_sum_map_plus.
-    apply list_sum_map_ext'. intros a. unfold act_value. ring_paths.
+    apply list_sum_map_ext. intros a _. unfold act_value. ring_paths.
   Qed.
 
   Theorem pol_value_bellman (x : X)

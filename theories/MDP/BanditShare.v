@@ -91,7 +91,7 @@ Section Lower.
   Lemma share_ge_astar (t : nat) : p t astar ≤ pO t.
   Proof.
     unfold opt_share.
-    refine (Rle_trans _ _ _ _ (list_sum_map_inlist l _ (fun a => Rmult_le_pos _ _
+    refine (Rle_trans _ _ _ _ (list_sum_map_inlist_le _ l (fun a _ => Rmult_le_pos _ _
               (fst (opt_ind_bounds r astar a)) (bandit_pi_nonneg l ne (th t) a)) astar ia)).
     unfold opt_ind. destruct (Rle_lt_dec (r astar) (r astar)) as [_ | k].
     - refine (Rle_rewrite_r _ (Rle_refl _)). ring_paths.
@@ -119,10 +119,10 @@ Section Lower.
     Lemma share_split (t : nat) : pO t * (SO t + SS t) = SO t.
     Proof.
       assert (eZ : SO t + SS t = softmax_Z (fun _ : Unit => l) (fun _ => th t) tt).
-      { rewrite <- list_sum_map_plus. unfold softmax_Z. apply list_sum_map_ext'. intros a.
+      { rewrite <- list_sum_map_plus. unfold softmax_Z. apply list_sum_map_ext. intros a _.
         ring_paths. }
       assert (eP : pO t = / softmax_Z (fun _ : Unit => l) (fun _ => th t) tt * SO t).
-      { rewrite <- list_sum_map_mult_l. unfold opt_share. apply list_sum_map_ext'. intros a.
+      { rewrite <- list_sum_map_mult_l. unfold opt_share. apply list_sum_map_ext. intros a _.
         unfold bandit_pi, softmax_weight. ring_paths. }
       rewrite eZ, eP.
       pose proof (softmax_Z_pos _ (fun _ : Unit => ne) (fun _ => th t) tt) as hz.
@@ -134,7 +134,7 @@ Section Lower.
     Lemma SO_pos (t : nat) : 0 < SO t.
     Proof.
       refine (Rlt_le_trans _ _ _ (exp_pos (th t astar)) _).
-      refine (Rle_trans _ _ _ _ (list_sum_map_inlist l _ (fun a => Rmult_le_pos _ _
+      refine (Rle_trans _ _ _ _ (list_sum_map_inlist_le _ l (fun a _ => Rmult_le_pos _ _
                 (fst (opt_ind_bounds r astar a)) (Rlt_le_incl _ _ (exp_pos _))) astar ia)).
       unfold opt_ind. destruct (Rle_lt_dec (r astar) (r astar)) as [_ | k].
       - refine (Rle_rewrite_r _ (Rle_refl _)). ring_paths.
@@ -143,14 +143,14 @@ Section Lower.
 
     Lemma SS_nonneg (t : nat) : 0 ≤ SS t.
     Proof.
-      apply list_sum_map_nonneg. intros a. apply Rmult_le_pos; [| exact (Rlt_le_incl _ _ (exp_pos _))].
+      apply list_sum_map_nonneg. intros a _. apply Rmult_le_pos; [| exact (Rlt_le_incl _ _ (exp_pos _))].
       pose proof (snd (opt_ind_bounds r astar a)). linarith.
     Qed.
 
     (** After [t₁] the optimal scores rise and the others fall. *)
     Lemma SO_mono (k : nat) : SO (k + t1) ≤ SO (S (k + t1)).
     Proof.
-      apply list_sum_map_le_inlist. intros a i.
+      apply list_sum_map_le. intros a i.
       destruct (opt_cases r astar a) as [[e q] | [e q]]; rewrite e;
         [| refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rle_refl 0))); ring_paths].
       rewrite !Rmult_1_l. refine (exp_le _ _ _). rewrite iter_succ.
@@ -162,7 +162,7 @@ Section Lower.
 
     Lemma SS_anti (k : nat) : SS (S (k + t1)) ≤ SS (k + t1).
     Proof.
-      apply list_sum_map_le_inlist. intros a i.
+      apply list_sum_map_le. intros a i.
       destruct (opt_cases r astar a) as [[e q] | [e q]]; rewrite e;
         [refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rle_refl 0))); ring_paths |].
       assert (e1 : forall z, (1 - 0) * z = z) by (intros z; ring_paths). rewrite !e1.
@@ -236,7 +236,7 @@ Section Examples.
   Example opt_share_one_arm : opt_share [b] r b θ = 1.
   Proof.
     transitivity (bandit_mean [b] θ (opt_ind r b)).
-    { unfold opt_share, bandit_mean. apply list_sum_map_ext'. intros a. ring_paths. }
+    { unfold opt_share, bandit_mean. apply list_sum_map_ext. intros a _. ring_paths. }
     rewrite bandit_mean_one. unfold opt_ind.
     destruct (Rle_lt_dec (r b) (r b)) as [_ | k]; [reflexivity | destruct (Rlt_irrefl _ k)].
   Qed.

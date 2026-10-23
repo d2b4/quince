@@ -34,7 +34,7 @@
     Dependencies: SoftmaxOptimal, SoftmaxScores, SoftmaxVanish, SoftmaxLimits,
     SoftmaxRate, SoftmaxGap, SoftmaxPolicy, StochasticPolicy,
     BellmanOptimal, Mdp, Pmf, BanditLists; Analysis Sequences;
-    Combinatorics ListSum, FiniteSum, FiniteSumRing;
+    Combinatorics ListSum, ListSumMap, FiniteSum, FiniteSumRing;
     Reals Axioms, Derived, Ring, Order, Inequalities, Archimedean, MinMax, Dist;
     Numbers Linarith; Hierarchy Operations, Notations, Orders, Ring,
     OrderedRing, OrderedField; HoTT Basics, Types, Truncations,
@@ -46,7 +46,7 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Spaces.N
   Spaces.Finite.Fin Spaces.Finite.Finite ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring OrderedRing
   OrderedField Group.
-From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
+From Quince.Combinatorics Require Import ListSum ListSumMap FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean MinMax Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences.
@@ -126,7 +126,7 @@ Section RuleWeight.
       - destruct (adv_zero_rule x a i z). refine (Rle_rewrite_l _ (Rle_refl _)). ring_paths.
       - assert (e0 : 0 * p k x a = 0) by ring_paths. rewrite e0.
         exact (softmax_nonneg acts ne (th k) x (σ x)). }
-    pose proof (list_sum_map_le_const (acts x) _ _ hl) as hs.
+    pose proof (list_sum_map_le_const _ _ (acts x) hl) as hs. rewrite <- INR_of_nat in hs.
     assert (hn0 : 0 < 2 * INR (length (acts x))) by linarith.
     assert (h1 : 1 ≤ 2 * (INR (length (acts x)) * p k x (σ x))) by linarith.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hn0)) h1) as h3.

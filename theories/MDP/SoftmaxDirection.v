@@ -156,7 +156,7 @@ Section Direction.
     { unfold bandit_cov. rewrite softmax_value_mean. unfold softmax_dir, bandit_mean.
       transitivity (list_sum (list_map (fun b => p x b * (u x b * Q x b)) (acts x))
                     - V x * list_sum (list_map (fun b => p x b * u x b) (acts x))).
-      - rewrite <- list_sum_map_mult_l, <- list_sum_map_minus. apply list_sum_map_ext'. intros a.
+      - rewrite <- list_sum_map_mult_l, <- list_sum_map_minus. apply list_sum_map_ext. intros a _.
         ring_paths.
       - change (bandit_pi (acts x) (θ x)) with (p x). ring_paths. }
     rewrite e.
@@ -183,12 +183,12 @@ Section Direction.
     assert (eg : list_sum (list_map (fun b => bandit_grad (acts x) (Q x) (θ x) b * u x b) (acts x))
                  = softmax_dir x).
     { unfold bandit_grad, bandit_value. rewrite softmax_value_mean.
-      apply list_sum_map_ext'. intros a. change (bandit_pi (acts x) (θ x) a) with (p x a).
+      apply list_sum_map_ext. intros a _. change (bandit_pi (acts x) (θ x) a) with (p x a).
       unfold softmax_dir. ring_paths. }
     assert (ed : list_sum (list_map (fun a => (p' x a - p x a) * Q x a) (acts x))
                  = bandit_mean (acts x) (fun a => θ x a + u x a) (Q x) - V x).
     { rewrite <- softmax_value_mean. unfold bandit_mean. rewrite <- list_sum_map_minus.
-      apply list_sum_map_ext'. intros a. change (bandit_pi (acts x) (θ x) a) with (p x a).
+      apply list_sum_map_ext. intros a _. change (bandit_pi (acts x) (θ x) a) with (p x a).
       change (bandit_pi (acts x) (fun b => θ x b + u x b) a) with (p' x a). ring_paths. }
     rewrite eg in h. rewrite ed.
     pose proof (Rmult_le_compat_l ι _ _ (Rlt_le_incl _ _ (Rinv_pos _ hg)) (hB x)) as k.
@@ -230,7 +230,7 @@ Section ExamplesDir.
     transitivity (0 * list_sum (list_map (fun a => softmax_weight acts θ x a
       * (pol_q t reward acts (softmax acts ne θ) γ hγ0 hγ1 x a
          - pol_value t reward acts (softmax acts ne θ) γ hγ0 hγ1 x)) (acts x))).
-    - rewrite <- list_sum_map_mult_l. apply list_sum_map_ext'. intros a. ring_paths.
+    - rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros a _. ring_paths.
     - ring_paths.
   Qed.
 

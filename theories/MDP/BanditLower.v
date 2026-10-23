@@ -64,7 +64,7 @@ Section Lower.
   Lemma share_le_one (t : nat) : pO t ≤ 1.
   Proof.
     unfold opt_share. rewrite <- (bandit_pi_sum l ne (th t)).
-    apply list_sum_map_le_inlist. intros a _.
+    apply list_sum_map_le. intros a _.
     pose proof (Rmult_le_compat_r _ _ _ (bandit_pi_nonneg l ne (th t) a)
                   (snd (opt_ind_bounds r astar a))) as k.
     rewrite Rmult_1_l in k. exact k.
@@ -81,7 +81,7 @@ Section Lower.
     assert (h1 : pO t * d ≤ list_sum (list_map (fun a => opt a * g t a) l)).
     { assert (e : pO t * d = list_sum (list_map (fun a => d * (opt a * p t a)) l)).
       { rewrite list_sum_map_mult_l. unfold opt_share. ring_paths. }
-      rewrite e. apply list_sum_map_le_inlist. intros a _.
+      rewrite e. apply list_sum_map_le. intros a _.
       unfold d, bandit_gap, bandit_grad. pose proof (bandit_pi_nonneg l ne (th t) a) as pa.
       destruct (opt_cases r astar a) as [[e1 q] | [e1 q]]; rewrite e1.
       - pose proof (Rmult_le_compat_l _ _ _ pa (ltac:(linarith) : r astar - V t ≤ r a - V t)) as k.
@@ -89,7 +89,7 @@ Section Lower.
       - refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rle_refl 0))); ring_paths. }
     pose proof (list_sum_sq_le l (fun a => opt a * g t a)) as cs.
     assert (h2 : list_sum (list_map (fun a => opt a * g t a * (opt a * g t a)) l) ≤ G t).
-    { apply list_sum_map_le_inlist. intros a _.
+    { apply list_sum_map_le. intros a _.
       destruct (opt_cases r astar a) as [[e1 _] | [e1 _]]; rewrite e1.
       - refine (Rle_rewrite_l _ (Rle_refl _)). ring_paths.
       - refine (Rle_rewrite_l _ (Rle_0_sqr _)). ring_paths. }

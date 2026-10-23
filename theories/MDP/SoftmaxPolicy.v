@@ -82,7 +82,7 @@ Section Softmax.
   Proof.
     unfold softmax_weight.
     transitivity (list_sum (list_map (fun b => / softmax_Z θ s * exp (θ s b)) (acts s))).
-    - apply list_sum_map_ext'. intros b. ring_paths.
+    - apply list_sum_map_ext. intros b _. ring_paths.
     - rewrite list_sum_map_mult_l.
       exact (Rinv_l_left (softmax_Z θ s) (Rlt_neq _ (softmax_Z_pos θ s))).
   Qed.
@@ -138,7 +138,7 @@ Section Softmax.
                             (acts s))
                 = / softmax_Z (line u) s
                   * list_sum (list_map (fun b => exp (line u s b) * d s b) (acts s))).
-    { rewrite <- list_sum_map_mult_l. apply list_sum_map_ext'. intros b. ring_paths. }
+    { rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros b _. ring_paths. }
     rewrite e. ring_paths.
   Qed.
 
@@ -172,10 +172,10 @@ Section SoftmaxGradient.
     set (db := list_sum (list_map (fun b : A x => p x b * d x b) (acts x))).
     transitivity (list_sum (list_map (fun a => p x a * d x a * Q x a - db * (p x a * Q x a))
                               (acts x)));
-      [apply list_sum_map_ext'; intros a; ring_paths |].
+      [apply list_sum_map_ext; intros a _; ring_paths |].
     transitivity (list_sum (list_map (fun a => p x a * d x a * Q x a - V u x * (p x a * d x a))
                               (acts x)));
-      [| apply list_sum_map_ext'; intros a; ring_paths].
+      [| apply list_sum_map_ext; intros a _; ring_paths].
     rewrite !list_sum_map_minus, !list_sum_map_mult_l.
     rewrite (pol_value_bellman t reward acts (pol u) γ hγ0 hγ1 x).
     change (lp_weight acts (pol u)) with p.

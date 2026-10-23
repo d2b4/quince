@@ -75,11 +75,9 @@ Section Optimal.
     { intros x. rewrite pol_bellman_expand.
       assert (hs : list_sum (list_map (fun a => lp_weight acts pol x a * W x) (acts x)) = W x).
       { transitivity (W x * list_sum (list_map (lp_weight acts pol x) (acts x))).
-        - rewrite <- list_sum_map_mult_l. apply list_sum_map_ext'. intros a. ring_paths.
+        - rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros a _. ring_paths.
         - rewrite (lp_sum acts pol x). ring_paths. }
-      pose proof (list_sum_map_le_inlist (acts x)
-                    (fun a => lp_weight acts pol x a * act_value t reward γ W x a)
-                    (fun a => lp_weight acts pol x a * W x)
+      pose proof (list_sum_map_le (fun a => lp_weight acts pol x a * act_value t reward γ W x a) (fun a => lp_weight acts pol x a * W x) (acts x)
                     (fun a i => Rmult_le_compat_l _ _ _ (lp_nonneg acts pol x a) (hW x a i))) as h.
       rewrite hs in h. linarith. }
     pose proof (disc_expect_le (pol_kernel t acts pol) γ hγ0 hγ1 pol_rule s _ (fun _ => 0) k) as h.

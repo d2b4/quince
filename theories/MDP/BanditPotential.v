@@ -110,7 +110,7 @@ Section Potential.
           linarith.
         - refine (Rle_rewrite_r _ (Rmult_le_pos _ _ q (_ : 0 ≤ 1 - ρ + r a))); [ring_paths |].
           linarith. }
-      pose proof (list_sum_map_inlist_le l h hn astar ia) as k.
+      pose proof (list_sum_map_inlist_le h l hn astar ia) as k.
       assert (ea : h astar = p t astar * Δ).
       { unfold h. rewrite lo_astar. ring_paths. }
       assert (es : list_sum (list_map h l) = pL t - (ρ - V t)).
@@ -118,7 +118,7 @@ Section Potential.
         assert (e1 : list_sum (list_map (fun a => p t a * (ρ - r a)) l) = ρ - V t).
         { transitivity (list_sum (list_map (fun a => ρ * bandit_pi l (th t) a
                                                     - bandit_pi l (th t) a * r a) l)).
-          { apply list_sum_map_ext'. intros a. ring_paths. }
+          { apply list_sum_map_ext. intros a _. ring_paths. }
           rewrite list_sum_map_minus, list_sum_map_mult_l, (bandit_pi_sum l ne).
           unfold bandit_value, bandit_mean. ring_paths. }
         rewrite e1. reflexivity. }
@@ -139,7 +139,7 @@ Section Potential.
 
     Lemma Ψ_nonneg (t : nat) : 0 ≤ Ψ t.
     Proof.
-      apply list_sum_map_nonneg. intros a.
+      apply list_sum_map_nonneg. intros a _.
       exact (Rmult_le_pos _ _ (lo_nonneg a) (Rlt_le_incl _ _ (exp_pos _))).
     Qed.
 
@@ -191,7 +191,7 @@ Section Potential.
 
     Lemma Ψ_step (k : nat) : Ψ (S (k + t0)) ≤ Ψ (k + t0) - η * ε / 3 * X (k + t0).
     Proof.
-      refine (Rle_trans _ _ _ (list_sum_map_le_inlist l _ _ (step_lo k)) (Rle_rewrite_l _ (Rle_refl _))).
+      refine (Rle_trans _ _ _ (list_sum_map_le _ _ l (step_lo k)) (Rle_rewrite_l _ (Rle_refl _))).
       rewrite list_sum_map_minus, list_sum_map_mult_l. reflexivity.
     Qed.
 
@@ -200,7 +200,7 @@ Section Potential.
       pose proof (bandit_pi_pos l ne (th t) astar) as ps.
       apply (Rmult_le_reg_l (p t astar)); [exact ps |].
       assert (e : p t astar * X t = list_sum (list_map (fun a => (lo a * p t a) * (lo a * p t a)) l)).
-      { rewrite <- list_sum_map_mult_l. apply list_sum_map_ext'. intros a.
+      { rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros a _.
         rewrite (bandit_pi_ratio l (th t) a astar).
         transitivity ((lo a * lo a) * (exp (th t a - th t astar) * p t astar)
                       * (exp (th t a - th t astar) * p t astar)); [| ring_paths].

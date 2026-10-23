@@ -36,8 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-23, when section 31's descent and flattening
-(a), for pushouts and coequalizers, landed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-23, when known defect S15-8 was fixed (after section 31's descent and flattening
+(a), for pushouts and coequalizers, landed). Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -729,25 +729,6 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S15-8** (review of section 15, 2026-10-23). Order laws of real
-  list sums proved in the MDP files that need them, beside
-  `Combinatorics/ListSumMap`, which holds the algebra of
-  `list_sum (list_map f l)` and imports `Hierarchy/OrderedRing` but has
-  no order law: `MDP/SoftmaxGradient`'s `list_sum_map_nonneg`,
-  `PmfVariance`'s `list_sum_squares_nonneg` (an instance of it),
-  `SoftmaxPartial`'s `list_sum_map_inlist` (an instance of
-  `BanditLists`' `list_sum_map_inlist_le`), `BanditSoftmax`'s
-  `list_sum_map_le_inlist` and `BanditLists`' `list_sum_map_le_const`;
-  and restatements of ListSumMap's own lemmas over `R`:
-  `StochasticPolicy`'s `list_sum_map_ext'` (`list_sum_map_ext`),
-  `BanditLists`' `list_sum_map_const_R` and `BanditSoftmax`'s
-  `list_sum_map_zero` (`list_sum_map_const`). Fixing it puts each law
-  once, at the ordered ring, where the next file over weighted lists
-  (section 15's softmax and bandit files, section 6's mass functions)
-  finds it. Builds on them: about thirty files of `MDP/`. Fix, one
-  batch: an order section of ListSumMap (nonnegative; monotone on the
-  listed elements; a listed nonnegative term below the sum; the sum
-  below `length * c`); the copies go and their uses name ListSumMap's.
 - **S15-9** (review of section 15, 2026-10-23). The maximum norm on
   `Fin n -> R` defined beside `Analysis/FiniteMax`: `MDP/TsitsiklisNorm`'s
   `vmax_abs n v`, the maximum of `|v i|` by recursion on `n`, with its

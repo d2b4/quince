@@ -94,8 +94,7 @@ Section Ranked.
   Lemma bandit_iter_pi_lower (t : nat) : 1 ≤ K * bandit_pi l (bandit_iter l r η θ1 t) astar.
   Proof.
     rewrite <- (bandit_pi_sum l ne (bandit_iter l r η θ1 t)).
-    refine (Rle_rewrite_r _ (list_sum_map_le_inlist l _
-              (fun _ => bandit_pi l (bandit_iter l r η θ1 t) astar)
+    refine (Rle_rewrite_r _ (list_sum_map_le _ (fun _ => bandit_pi l (bandit_iter l r η θ1 t) astar) l
               (fun b i => bandit_pi_le _ b (bandit_iter_ranks t b i)))).
     refine (list_sum_map_const _ l @ _).
     unfold K. rewrite INR_of_nat. reflexivity.

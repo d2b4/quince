@@ -69,7 +69,7 @@ Section Unbounded.
   Lemma weight_le_one (k : nat) (b : A x) (i : InList b (acts x)) : p k x b ≤ 1.
   Proof.
     rewrite <- (softmax_sum acts ne (th k) x).
-    exact (list_sum_map_inlist_le (acts x) (p k x) (fun c _ => softmax_nonneg acts ne (th k) x c)
+    exact (list_sum_map_inlist_le (p k x) (acts x) (fun c _ => softmax_nonneg acts ne (th k) x c)
              b i).
   Qed.
 
@@ -129,7 +129,7 @@ Section Unbounded.
     set (S := list_sum (list_map (fun b => w b * p k x b) (acts x))) in hS.
     (** The sum [Σ_b w(b) exp θ_k(x, b)] is [Z_k(x)] times the weight. *)
     assert (eS : list_sum (list_map (fun b => w b * exp (th k x b)) (acts x)) = Z k * S).
-    { unfold S. rewrite <- list_sum_map_mult_l. apply list_sum_map_ext'. intros b.
+    { unfold S. rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros b _.
       rewrite exp_weight. ring_paths. }
     assert (hlt : n * exp M < list_sum (list_map (fun b => w b * exp (th k x b)) (acts x))).
     { rewrite eS. refine (Rle_lt_trans _ (2 * (n * exp M) * S) _ _ _).
@@ -138,7 +138,8 @@ Section Unbounded.
       - exact (Rmult_lt_compat_r _ _ _ (Rlt_trans _ _ _ h2' hS) hZ). }
     destruct (list_find_gt (acts x) (fun b => w b * exp (th k x b)) (exp M))
       as [hl | [b [i hb]]].
-    { destruct (Rlt_not_le _ _ hlt (list_sum_map_le_const _ _ _ hl)). }
+    { pose proof (list_sum_map_le_const _ _ _ hl) as hs. rewrite <- INR_of_nat in hs.
+      destruct (Rlt_not_le _ _ hlt hs). }
     exists b. refine ((i, _), _).
     - destruct (Rle_lt_dec (w b) 0) as [h0 | h0]; [| exact h0].
       assert (e0 : w b = 0) by exact (Rle_antisym _ _ h0 (hw0 b)).
@@ -180,8 +181,8 @@ Section Unbounded.
     - (** Were every score at least [L], the summed score would exceed [c0]. *)
       assert (hn : forall b, InList b (acts x) -> 0 ≤ th k x b - L).
       { intros b i. pose proof (hl b i). linarith. }
-      pose proof (list_sum_map_inlist_le (acts x) (fun b => th k x b - L) hn a0 i0) as hs.
-      rewrite list_sum_map_minus, list_sum_map_const_R in hs.
+      pose proof (list_sum_map_inlist_le (fun b => th k x b - L) (acts x) hn a0 i0) as hs.
+      rewrite list_sum_map_minus, list_sum_map_const, <- INR_of_nat in hs.
       rewrite (score_sum_const t reward acts ne γ hγ0 hγ1 μ θ1 k x) in hs.
       unfold c0 in h0. destruct (Rlt_not_le _ _ h0 ltac:(linarith)).
     - exists b. refine (i, _). linarith.
@@ -202,7 +203,7 @@ Section Examples.
   Example weight_start_le_one (b : A x) (i : InList b (acts x)) : softmax_weight acts θ x b ≤ 1.
   Proof.
     rewrite <- (softmax_sum acts ne θ x).
-    exact (list_sum_map_inlist_le (acts x) _ (fun c _ => softmax_nonneg acts ne θ x c) b i).
+    exact (list_sum_map_inlist_le _ (acts x) (fun c _ => softmax_nonneg acts ne θ x c) b i).
   Qed.
 
 End Examples.

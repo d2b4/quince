@@ -27,7 +27,7 @@
     Layer: MDP.
     Dependencies: BanditSoftmax, SoftmaxPartial; Optimization
     SecondDerivative; Analysis ConvexFunction, ConvexTangent,
-    Derivatives; Combinatorics ListSum; Reals Axioms, Ring, Order,
+    Derivatives; Combinatorics ListSum, ListSumMap; Reals Axioms, Ring, Order,
     Inequalities; Numbers Linarith; Hierarchy Operations, Notations,
     Orders, Subsets; HoTT
     Basics, Types, Spaces.List, ExcludedMiddle.
@@ -37,7 +37,7 @@
 From HoTT Require Import Basics Types Spaces.List.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders
  Subsets.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Derivatives.
@@ -56,7 +56,7 @@ Section Bounds.
   Lemma bandit_mean_le_sum (θ f : B -> R) (hf : forall b, InList b l -> 0 ≤ f b)
     : bandit_mean l θ f ≤ list_sum (list_map f l).
   Proof.
-    apply list_sum_map_le_inlist. intros b i.
+    apply list_sum_map_le. intros b i.
     refine (Rle_rewrite_r _ (Rmult_le_compat_r _ _ _ (hf b i) (bandit_pi_le_one l ne θ b i))).
     ring_paths.
   Qed.

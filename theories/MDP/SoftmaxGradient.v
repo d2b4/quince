@@ -47,13 +47,6 @@ Local Open Scope list_scope.
 
 (** * 1. Discounted expectations as sums over the visits *)
 
-Lemma list_sum_map_nonneg {B : Type} (l : list B) (f : B -> R) (h : forall b, 0 ≤ f b)
-  : 0 ≤ list_sum (list_map f l).
-Proof.
-  induction l as [| b l IH]; [exact (Rle_refl 0) |].
-  change (0 ≤ f b + list_sum (list_map f l)). pose proof (h b). linarith.
-Qed.
-
 Section Visits.
 
   Context `{Funext} {X : Type} `{Finite X} {A : X -> Type} (t : forall s, A s -> Pmf X)
@@ -159,12 +152,12 @@ Section Gradient.
     unfold dir, softmax_dir, softmax_grad.
     transitivity (softmax_visits x * list_sum (list_map (fun a => p x a * u x a * (Q x a - V x))
                                                  (acts x))); [ring_paths |].
-    rewrite <- list_sum_map_mult_l. apply list_sum_map_ext'. intros a. ring_paths.
+    rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros a _. ring_paths.
   Qed.
 
   Lemma grad_sq_nonneg : 0 ≤ grad_sq.
   Proof.
-    apply fsum_nonneg. intros x. apply list_sum_map_nonneg. intros a. apply Rle_0_sqr.
+    apply fsum_nonneg. intros x. apply list_sum_map_nonneg. intros a _. apply Rle_0_sqr.
   Qed.
 
   (** Each coordinate squared is at most [G]. *)
@@ -172,9 +165,9 @@ Section Gradient.
     : softmax_grad x a * softmax_grad x a ≤ grad_sq.
   Proof.
     refine (Rle_trans _ _ _ _ (fsum_term_le _ (fun y => list_sum_map_nonneg _ _
-                                 (fun b => Rle_0_sqr (softmax_grad y b))) x)).
-    exact (list_sum_map_inlist (acts x) (fun b => softmax_grad x b * softmax_grad x b)
-             (fun b => Rle_0_sqr _) a i).
+                                 (fun b _ => Rle_0_sqr (softmax_grad y b))) x)).
+    exact (list_sum_map_inlist_le (fun b => softmax_grad x b * softmax_grad x b) (acts x)
+             (fun b _ => Rle_0_sqr _) a i).
   Qed.
 
 End Gradient.
@@ -228,7 +221,7 @@ Section Examples.
     unfold grad_sq, softmax_grad.
     refine (fsum_ext _ _ (fun x => _) @ fsum_zero).
     transitivity (0 * list_sum (list_map (fun _ => 0) (acts x))).
-    - rewrite <- list_sum_map_mult_l. apply list_sum_map_ext'. intros a.
+    - rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros a _.
       rewrite softmax_visits_zero_weight. ring_paths.
     - ring_paths.
   Qed.

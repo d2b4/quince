@@ -117,8 +117,7 @@ Section Absurd.
       rewrite eC.
       pose proof (Rmult_le_pos _ _ hδ2 hG) as c1. pose proof (Rmult_le_pos _ _ hΔ2 hG) as c2.
       assert (gsq : forall b, InList b l -> g (k + t0) b * g (k + t0) b ≤ G (k + t0)).
-      { intros b j. exact (list_sum_map_inlist l (fun b => g (k + t0) b * g (k + t0) b)
-                             (fun b => Rle_0_sqr _) b j). }
+      { intros b j. exact (list_sum_map_inlist_le (fun b => g (k + t0) b * g (k + t0) b) l (fun b _ => Rle_0_sqr _) b j). }
       destruct (lo_cases a) as [[e q] | [e q]]; rewrite e.
       2: { pose proof (Rmult_le_compat_r _ _ _ pa0 pa1) as h. clear eC.
            set (P := p (k + t0) a) in *. set (G1 := / (δ * δ) * G (k + t0)) in *.
@@ -174,8 +173,8 @@ Section Absurd.
     Proof.
       pose proof (list_sum_sq_le l (p (k + t0))) as cs.
       rewrite (bandit_pi_sum l ne) in cs. rewrite Rmult_1_l in cs.
-      pose proof (list_sum_map_le_inlist l _ _ (sq_bound k)) as sb.
-      rewrite list_sum_map_plus, list_sum_map_const_R in sb.
+      pose proof (list_sum_map_le _ _ l (sq_bound k)) as sb.
+      rewrite list_sum_map_plus, list_sum_map_const, <- INR_of_nat in sb.
       pose proof (Rmult_le_compat_l _ _ _ (INR_nonneg (length l)) sb) as k1.
       assert (e : K * (pL (k + t0) + K * (C * G (k + t0)))
                   = K * pL (k + t0) + K * K * C * G (k + t0)) by ring_paths.

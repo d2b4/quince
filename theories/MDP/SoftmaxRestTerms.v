@@ -182,8 +182,8 @@ Section Terms.
     assert (hb : forall b, InList b (acts x) -> 0 ≤ h b + δ).
     { intros b i. pose proof (hK b i k (leq_trans (leq_nat_max_l K N) hk)). unfold h, δ.
       linarith. }
-    pose proof (list_sum_map_inlist_le (acts x) _ hb ap ip) as hs. cbn beta in hs.
-    rewrite list_sum_map_plus, list_sum_map_const_R in hs.
+    pose proof (list_sum_map_inlist_le _ (acts x) hb ap ip) as hs. cbn beta in hs.
+    rewrite list_sum_map_plus, list_sum_map_const, <- INR_of_nat in hs.
     assert (e0 : h ap = p k x ap * (Q k x ap - V k x)).
     { unfold h. rewrite (lead_ind_ap t reward acts ne γ hγ0 hγ1 μ θ1 x ap T). ring_paths. }
     pose proof (Rmult_le_compat_l _ _ _ (softmax_nonneg acts ne (th k) x ap)

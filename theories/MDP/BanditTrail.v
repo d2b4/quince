@@ -20,7 +20,7 @@
     Layer: MDP.
     Dependencies: BanditPotential, BanditMonotone, BanditLists, BanditAscent, BanditSmooth,
     BanditSoftmax, SoftmaxPolicy, SoftmaxPartial, SoftmaxGradient,
-    StochasticPolicy; Analysis Exp; Combinatorics ListSum; Reals Axioms, Derived,
+    StochasticPolicy; Analysis Exp; Combinatorics ListSum, ListSumMap; Reals Axioms, Derived,
     Ring, Order, Inequalities, Abs, AbsTriangle, MinMax; Numbers
     Linarith; Hierarchy Operations, Notations, Orders,
     RangeSum; HoTT Basics, Types, Truncations, Spaces.List,
@@ -32,7 +32,7 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Spaces.N
   ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders
  RangeSum.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp.
@@ -182,8 +182,7 @@ Section Trail.
         split; [exact (Rlt_Req_neq' _ hε) | exact (Rlt_Req_neq' _ hη0)]. }
       pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hη0) s') as s2.
       pose proof (Rle_trans _ _ _ (Rle_abs (th t0 a - th t0 astar))
-                    (list_sum_map_inlist l (fun b => Rabs (th t0 b - th t0 astar))
-                       (fun b => Rabs_pos _) a i)) as m.
+                    (list_sum_map_inlist_le (fun b => Rabs (th t0 b - th t0 astar)) l (fun b _ => Rabs_pos _) a i)) as m.
       linarith.
     Qed.
 

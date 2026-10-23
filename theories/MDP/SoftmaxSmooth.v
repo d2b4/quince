@@ -111,7 +111,7 @@ Section Ascent.
       refine (simulation K K' rg γ hγ0 hγ1 pol_rule s @ _).
       apply disc_expect_ext. intros x. unfold backup.
       rewrite !pol_kernel_expect, <- list_sum_map_minus.
-      apply list_sum_map_ext'. intros a. unfold Hq, W, rg. cbn. ring_paths. }
+      apply list_sum_map_ext. intros a _. unfold Hq, W, rg. cbn. ring_paths. }
     assert (hW : forall y, Rabs (W y) ≤ m * ι * ι).
     { intros y. unfold W. rewrite lv. exact (disc_expect_abs_bound _ _ _ _ _ _ _ _ softmax_dir_abs). }
     assert (hH : forall x a, Rabs (Hq x a - softmax_dir x) ≤ γ * (m * ι * ι)).
@@ -127,7 +127,7 @@ Section Ascent.
                     (γ * (m * ι * ι)) (hu x) (fun a _ => hH x a)) as h.
       refine (transport (fun z => Rabs z ≤ _) _ h).
       unfold G, bandit_mean. rewrite <- list_sum_map_minus.
-      apply list_sum_map_ext'. intros a. change (bandit_pi (acts x) (θ x) a) with (p x a).
+      apply list_sum_map_ext. intros a _. change (bandit_pi (acts x) (θ x) a) with (p x a).
       change (bandit_pi (acts x) (fun b => θ x b + u x b) a) with (p' x a). ring_paths. }
     rewrite e.
     pose proof (disc_expect_abs_bound K' γ hγ0 hγ1 pol_rule s G _ hG) as k.

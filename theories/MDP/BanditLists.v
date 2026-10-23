@@ -1,14 +1,11 @@
 (** Finite lists over the reals, as the bandit's arms. The square of a
     sum over a list is at most the length times the sum of the squares
-    (Cauchy-Schwarz), and a nonempty list has length at least 1; a
-    listed term of a sum non-negative on the list is
-    at most the sum; a decidable property either fails on every listed
+    (Cauchy-Schwarz), and a nonempty list has length at least 1; a decidable property either fails on every listed
     element or holds at a listed element least in a given real order; a
     function positive on a list has a positive lower bound on it, and a
     function positive on [nat] one on [0, ..., n]; any function has a
-    lower bound on a list, is at most [c] on it or exceeds [c] at a
-    listed element, and, at most [c] on it, sums to at most the length
-    times [c]; and properties of
+    lower bound on a list, and is at most [c] on it or exceeds [c] at a
+    listed element; and properties of
     times that persist once true and each eventually hold at a listed
     element hold together at one time. The files from BanditPotential
     to BanditLower use them for the softmax bandit from any start. Example: on a list
@@ -47,29 +44,6 @@ Section Lists.
 
   Context {B : Type}.
 
-  Lemma list_sum_map_const_R (l : list B) (c : R)
-    : list_sum (list_map (fun _ => c) l) = INR (length l) * c.
-  Proof.
-    refine (list_sum_map_const _ l @ _).
-    rewrite INR_of_nat. reflexivity.
-  Qed.
-
-  (** A listed term of a sum non-negative on the list is at most the
-      sum. *)
-  Lemma list_sum_map_inlist_le (l : list B) (f : B -> R) (hf : forall b, InList b l -> 0 ≤ f b)
-    (b : B) (i : InList b l)
-    : f b ≤ list_sum (list_map f l).
-  Proof.
-    induction l as [| x l IH]; [destruct i |].
-    change (f b ≤ f x + list_sum (list_map f l)).
-    pose proof (hf x (inl idpath)) as hx.
-    pose proof (list_sum_map_le_inlist l (fun _ => 0) f (fun c j => hf c (inr j))) as hl.
-    rewrite list_sum_map_zero in hl.
-    destruct i as [e | j].
-    - destruct e. linarith.
-    - pose proof (IH (fun c j => hf c (inr j)) j). linarith.
-  Qed.
-
   (** [(Σ_l f)² ≤ |l| Σ_l f²], from [Σ_a Σ_b (f a - f b)² ≥ 0]. *)
   Theorem list_sum_sq_le (l : list B) (f : B -> R)
     : list_sum (list_map f l) * list_sum (list_map f l)
@@ -82,17 +56,17 @@ Section Lists.
     { intros a.
       transitivity (list_sum (list_map (fun b => f a * f a
                                                   + ((0 - 2 * f a) * f b + f b * f b)) l)).
-      { apply list_sum_map_ext'. intros b. ring_paths. }
-      rewrite list_sum_map_plus, list_sum_map_plus, list_sum_map_const_R,
+      { apply list_sum_map_ext. intros b _. ring_paths. }
+      rewrite list_sum_map_plus, list_sum_map_plus, list_sum_map_const, <- INR_of_nat,
         (list_sum_map_mult_l (0 - 2 * f a) f l).
       unfold S, Q, n. ring_paths. }
     assert (h : 0 ≤ list_sum (list_map (fun a => list_sum (list_map
                                           (fun b => (f a - f b) * (f a - f b)) l)) l)).
-    { apply list_sum_map_nonneg. intros a. apply list_sum_map_nonneg. intros b.
+    { apply list_sum_map_nonneg. intros a _. apply list_sum_map_nonneg. intros b _.
       exact (Rle_0_sqr _). }
-    rewrite (list_sum_map_ext' l _ _ e) in h.
+    rewrite (list_sum_map_ext _ _ l (fun b _ => e b)) in h.
     rewrite list_sum_map_plus, list_sum_map_plus, (list_sum_map_mult_l n _ l),
-      (list_sum_map_mult_l (0 - 2 * S) f l), list_sum_map_const_R in h.
+      (list_sum_map_mult_l (0 - 2 * S) f l), list_sum_map_const, <- INR_of_nat in h.
     change (list_sum (list_map (fun b => f b * f b) l)) with Q in h.
     change (list_sum (list_map f l)) with S in h. fold n in h.
     assert (e2 : n * Q + ((0 - 2 * S) * S + n * Q) = 2 * (n * Q - S * S)) by ring_paths.
@@ -170,15 +144,6 @@ Section Lists.
         * left. intros b [e | i]; [destruct e; exact hx | exact (hl b i)].
         * right. exact (b; (inr i, hb)).
       + right. exact (x; (inl idpath, hx)).
-  Qed.
-
-  Lemma list_sum_map_le_const (l : list B) (f : B -> R) (c : R)
-    (h : forall b, InList b l -> f b ≤ c)
-    : list_sum (list_map f l) ≤ INR (length l) * c.
-  Proof.
-    rewrite <- list_sum_map_const_R.
-    induction l as [| x l IH]; [exact (Rle_refl _) |].
-    exact (Rplus_le_compat _ _ _ _ (h x (inl idpath)) (IH (fun b i => h b (inr i)))).
   Qed.
 
   (** * 3. A common time *)

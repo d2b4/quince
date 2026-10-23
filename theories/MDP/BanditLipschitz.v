@@ -132,7 +132,7 @@ Section Lipschitz.
       by (intros θ'; exact (bandit_mean_scal l θ' (/ ρ) r)).
     assert (eg : list_sum (list_map (fun b => bandit_grad l r' θ b * u b) l)
                  = / ρ * list_sum (list_map (fun b => bandit_grad l r θ b * u b) l)).
-    { rewrite <- list_sum_map_mult_l. apply list_sum_map_ext'. intros b.
+    { rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros b _.
       unfold bandit_grad. rewrite ev. unfold r'. ring_paths. }
     rewrite !ev, eg in h.
     set (S := list_sum (list_map (fun b => u b * u b) l)) in *.

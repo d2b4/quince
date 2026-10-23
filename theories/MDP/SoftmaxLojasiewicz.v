@@ -23,7 +23,7 @@
     SoftmaxDomination, SoftmaxPartial, SoftmaxPolicy, BanditSoftmax,
     StochasticPolicy, BellmanResidual, BellmanPolicy, BellmanOptimal,
     Mdp, Pmf, PmfExpectation; Analysis Exp, Derivatives; Combinatorics
-    ListSum, FiniteSum, FiniteSumRing; Reals Axioms, Derived, Ring, Order,
+    ListSum, ListSumMap, FiniteSum, FiniteSumRing; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs, AbsTriangle, Archimedean; Numbers Linarith; Hierarchy
     Operations, Notations, Orders, Ring, OrderedRing, OrderedField; HoTT
     Basics, Types, Spaces.List, Spaces.Finite, ExcludedMiddle.
@@ -33,7 +33,7 @@
 From HoTT Require Import Basics Types Spaces.List.Core Spaces.Finite.Fin Spaces.Finite.Finite
   ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
-From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
+From Quince.Combinatorics Require Import ListSum ListSumMap FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Derivatives.
@@ -173,7 +173,7 @@ Section Lojasiewicz.
   Lemma grad_sigma_sq : fsum (fun x => g θ x (σ x) * g θ x (σ x)) ≤ G θ.
   Proof.
     apply fsum_le. intros x.
-    exact (list_sum_map_inlist (acts x) (fun a => g θ x a * g θ x a) (fun a => Rle_0_sqr _)
+    exact (list_sum_map_inlist_le (fun a => g θ x a * g θ x a) (acts x) (fun a _ => Rle_0_sqr _)
              (σ x) (hσ x)).
   Qed.
 

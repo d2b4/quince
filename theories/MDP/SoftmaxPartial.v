@@ -8,9 +8,8 @@
     of [σ x] under [π_θ(· | x)], counted once per listing,
     [A(x, σ x) = Q_θ(x, σ x) - V_θ(x)] is the advantage, and [N_x] counts the discounted
     visits to [x] from [μ]: the direction is zero off [x], and at [x] it
-    picks out the listings of [σ x]. Two bounds used by
-    [SoftmaxDomination]: a listed non-negative term is at most the sum, and
-    a discounted expectation of a non-negative function is at least its
+    picks out the listings of [σ x]. A bound used by
+    [SoftmaxDomination]: a discounted expectation of a non-negative function is at least its
     value at the start. Example: the coordinate direction of [x] is 1 at
     [(x, σ x)].
 
@@ -20,7 +19,7 @@
     nothing copied.
 
     Contents:
-    1. A listed term is at most the sum; the first discounted step
+    1. The first discounted step
     2. The partial derivatives of the softmax value
     3. Examples
 
@@ -52,21 +51,7 @@ Local Open Scope list_scope.
 
 #[local] Existing Instance iscommutativemonoid_plus_finitesumring.
 
-(** * 1. A listed term is at most the sum; the first discounted step *)
-
-Lemma list_sum_map_inlist {B : Type} (l : list B) (f : B -> R) (hf : forall b, 0 ≤ f b)
-  (b : B) (i : InList b l)
-  : f b ≤ list_sum (list_map f l).
-Proof.
-  assert (pos : forall l', 0 ≤ list_sum (list_map f l')).
-  { intros l'. induction l' as [| c l' IH]; [exact (Rle_refl 0) |].
-    change (0 ≤ f c + list_sum (list_map f l')). pose proof (hf c). linarith. }
-  induction l as [| c l IH]; [destruct i |].
-  change (f b ≤ f c + list_sum (list_map f l)).
-  destruct i as [e | i].
-  - destruct e. pose proof (pos l). linarith.
-  - pose proof (IH i). pose proof (hf c). linarith.
-Qed.
+(** * 1. The first discounted step *)
 
 (** A discounted expectation of a non-negative function is at least its
     value at the start. *)
@@ -155,11 +140,11 @@ Section Partials.
       - destruct q.
         transitivity (list_sum (list_map (fun a => (Q x (σ x) - Vθ x)
                         * (p x a * (if dec_paths (σ x) a then 1 else 0))) (acts x))).
-        + apply list_sum_map_ext'. intros a.
+        + apply list_sum_map_ext. intros a _.
           destruct (dec_paths (σ x) a) as [r | r]; [destruct r |]; ring_paths.
         + rewrite list_sum_map_mult_l. unfold c. ring_paths.
       - transitivity (list_sum (list_map (fun a => 0 * p y a) (acts y))).
-        + apply list_sum_map_ext'. intros a. ring_paths.
+        + apply list_sum_map_ext. intros a _. ring_paths.
         + rewrite list_sum_map_mult_l. ring_paths. }
     rewrite e, disc_expect_scal. ring_paths.
   Qed.

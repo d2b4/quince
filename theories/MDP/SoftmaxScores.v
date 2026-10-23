@@ -97,7 +97,7 @@ Section Scores.
     { transitivity (list_sum (list_map (fun a => p k x a * Q k x a) (acts x))
                     - V k x * list_sum (list_map (p k x) (acts x))).
       - rewrite <- list_sum_map_mult_l, <- list_sum_map_minus.
-        apply list_sum_map_ext'. intros a. ring_paths.
+        apply list_sum_map_ext. intros a _. ring_paths.
       - rewrite (softmax_sum acts ne (th k) x).
         rewrite <- (pol_value_bellman t reward acts (softmax acts ne (th k)) γ hγ0 hγ1 x).
         ring_paths. }

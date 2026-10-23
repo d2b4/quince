@@ -122,7 +122,7 @@ Section Lead.
     : Un_cv (fun k => list_sum (list_map (fun b => lead_ind b * p k x b) (acts x))) 1.
   Proof.
     pose proof (CV_list_sum (acts x) _ (fun _ => 0) rest_vanish) as hs.
-    rewrite list_sum_map_const_R in hs.
+    rewrite list_sum_map_const, <- INR_of_nat in hs.
     assert (e0 : INR (length (acts x)) * 0 = 0) by ring_paths. rewrite e0 in hs.
     pose proof (CV_minus _ _ _ _ (Un_cv_const 1) hs) as hm.
     assert (e1 : 1 - 0 = 1) by ring_paths. rewrite e1 in hm.
@@ -130,7 +130,7 @@ Section Lead.
     transitivity (list_sum (list_map (p k x) (acts x))
                   - list_sum (list_map (fun b => (1 - lead_ind b) * p k x b) (acts x))).
     { rewrite (softmax_sum acts ne (th k) x). reflexivity. }
-    rewrite <- list_sum_map_minus. apply list_sum_map_ext'. intros a. ring_paths.
+    rewrite <- list_sum_map_minus. apply list_sum_map_ext. intros a _. ring_paths.
   Qed.
 
   (** * 3. The summed score of the marked actions is unbounded (lemma C.12) *)
@@ -155,11 +155,11 @@ Section Lead.
     { intros c _. destruct (lead_ind_cases c) as [[e h] | [e _]]; rewrite e.
       - pose proof (h k k3). pose proof (hL k k2). apply Rmult_le_pos; linarith.
       - assert (e0 : 0 * (th k x c - L) = 0) by ring_paths. rewrite e0. exact (Rle_refl 0). }
-    pose proof (list_sum_map_inlist_le (acts x) _ hn b i) as hs. cbn beta in hs.
+    pose proof (list_sum_map_inlist_le _ (acts x) hn b i) as hs. cbn beta in hs.
     assert (e : list_sum (list_map (fun c => lead_ind c * (th k x c - L)) (acts x))
                 = list_sum (list_map (fun c => lead_ind c * th k x c) (acts x)) - L * S).
     { unfold S. rewrite <- list_sum_map_mult_l, <- list_sum_map_minus.
-      apply list_sum_map_ext'. intros c. ring_paths. }
+      apply list_sum_map_ext. intros c _. ring_paths. }
     rewrite e in hs.
     destruct (lead_ind_cases b) as [[e1 _] | [e1 _]]; rewrite e1 in hs, hb0.
     - assert (e2 : 1 * (th k x b - L) = th k x b - L) by ring_paths. rewrite e2 in hs.

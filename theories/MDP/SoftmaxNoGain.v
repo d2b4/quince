@@ -86,12 +86,12 @@ Section NoGain.
     assert (e1 : list_sum (list_map (fun b => w b * th (S k) x b) (acts x))
                  = list_sum (list_map (fun b => w b * th k x b) (acts x))
                    + η * list_sum (list_map (fun b => w b * g k x b) (acts x))).
-    { rewrite <- list_sum_map_mult_l, <- list_sum_map_plus. apply list_sum_map_ext'. intros b.
+    { rewrite <- list_sum_map_mult_l, <- list_sum_map_plus. apply list_sum_map_ext. intros b _.
       rewrite (iter_succ t reward acts ne γ hγ0 hγ1 μ θ1 k x b). ring_paths. }
     assert (e2 : list_sum (list_map (fun b => w b * g k x b) (acts x)) = 0 - d k x * Sr).
     { rewrite <- (grad_sum_zero t reward acts ne γ hγ0 hγ1 μ θ1 k x).
       unfold Sr. rewrite <- list_sum_map_mult_l, <- list_sum_map_minus.
-      apply list_sum_map_ext'. intros b. unfold SoftmaxGradient.softmax_grad. ring_paths. }
+      apply list_sum_map_ext. intros b _. unfold SoftmaxGradient.softmax_grad. ring_paths. }
     rewrite e1, e2.
     pose proof (Rmult_le_pos _ _ (fst (visits_bounds t acts ne γ hγ0 hγ1 μ hμ0 hμ1 (th k) x))
                   (hK k hk)) as h1.

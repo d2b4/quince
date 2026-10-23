@@ -71,7 +71,7 @@ Section PolicyGradient.
     apply disc_expect_ext. intros x.
     refine (ap (fun z => z - _) (pol_bellman_expand t reward acts (pol v) γ (V u) x) @ _).
     rewrite (pol_value_bellman t reward acts (pol u) γ hγ0 hγ1 x), <- list_sum_map_minus.
-    apply list_sum_map_ext'. intros a. unfold pol_q. ring_paths.
+    apply list_sum_map_ext. intros a _. unfold pol_q. ring_paths.
   Qed.
 
   (** * 2. Discounted expectations along a moving policy *)
@@ -114,7 +114,7 @@ Section PolicyGradient.
       transitivity ((a1 - a0) + a0); [ring_paths |]. apply (ap (fun z => z + a0)).
       refine (sim @ _). apply disc_expect_ext. intros x. unfold backup.
       rewrite !pol_kernel_expect, <- list_sum_map_minus.
-      apply list_sum_map_ext'. intros a. unfold W, rg. cbn. ring_paths. }
+      apply list_sum_map_ext. intros a _. unfold W, rg. cbn. ring_paths. }
     refine (limit_ext _ _ _ _ (fun h => (e h)^) _).
     refine (limit_value _ _ (0 + D u s g) _ _ _); [ring_paths |].
     refine (limit_plus _ _ 0 _ _ (disc_expect_small G _ s) (limit_const _ 0)).
@@ -145,7 +145,7 @@ Section PolicyGradient.
     match goal with |- disc_expect ?k ?g ?a ?b ?r ?s ?f / ?h = _ =>
       transitivity (/ h * disc_expect k g a b r s f); [ring_paths | rewrite <- disc_expect_scal] end.
     apply disc_expect_ext. intros x. unfold quotient_integrand.
-    rewrite <- list_sum_map_mult_l. apply list_sum_map_ext'. intros a. ring_paths.
+    rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros a _. ring_paths.
   Qed.
 
   Lemma quotient_limit (x : X)

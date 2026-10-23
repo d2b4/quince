@@ -194,7 +194,7 @@ Section Vanish.
     pose proof (CV_list_sum (acts x) _ (fun _ => 0) h0) as hs.
     assert (e0 : forall l : list (A x), list_sum (list_map (fun _ => 0) l) = 0).
     { intros l. transitivity (list_sum (list_map (fun b => 0 * (fun _ => 0) b) l)).
-      - apply list_sum_map_ext'. intros b. ring_paths.
+      - apply list_sum_map_ext. intros b _. ring_paths.
       - rewrite list_sum_map_mult_l. ring_paths. }
     rewrite e0 in hs. pose proof (CV_minus _ _ _ _ (Un_cv_const 1) hs) as hm.
     assert (e1 : 1 - 0 = 1) by ring_paths. rewrite e1 in hm.
@@ -202,7 +202,7 @@ Section Vanish.
     transitivity (list_sum (list_map (p k x) (acts x))
                   - list_sum (list_map (fun b => (1 - adv_zero_ind x b) * p k x b) (acts x))).
     { rewrite (softmax_sum acts ne (th k) x). reflexivity. }
-    rewrite <- list_sum_map_minus. apply list_sum_map_ext'. intros a. ring_paths.
+    rewrite <- list_sum_map_minus. apply list_sum_map_ext. intros a _. ring_paths.
   Qed.
 
   (** * 4. Examples *)

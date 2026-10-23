@@ -130,18 +130,18 @@ Section Improve.
                                               * (η * g x b))
                              (acts x))
                  = k * S).
-    { unfold S. rewrite <- list_sum_map_mult_l. apply list_sum_map_ext'. intros a.
+    { unfold S. rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros a _.
       unfold bandit_grad, bandit_value. rewrite softmax_value_mean.
       change (bandit_pi (acts x) (θ x) a) with (p x a). unfold softmax_grad, k. ring_paths. }
     assert (e2 : list_sum (list_map (fun b => η * g x b
                                               * (η * g x b))
                              (acts x))
                  = (k * k) * S).
-    { unfold S. rewrite <- list_sum_map_mult_l. apply list_sum_map_ext'. intros a.
+    { unfold S. rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros a _.
       unfold softmax_grad, k. ring_paths. }
     rewrite e1, e2 in h.
     assert (hS : 0 ≤ S).
-    { apply list_sum_map_nonneg. intros a. apply Rle_0_sqr. }
+    { apply list_sum_map_nonneg. intros a _. apply Rle_0_sqr. }
     destruct (visits_bounds t acts ne γ hγ0 hγ1 μ hμ0 hμ1 θ x) as [n0 n1].
     assert (hk0 : 0 ≤ k) by exact (Rmult_le_pos _ _ hη0 n0).
     assert (hk : k ≤ 2 * ((1 - γ) * (1 - γ)) * ι).

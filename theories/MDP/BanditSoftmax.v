@@ -44,21 +44,6 @@ Local Open Scope list_scope.
 
 (** * 1. Means against the softmax weights *)
 
-Lemma list_sum_map_le_inlist {B : Type} (l : list B) (f g : B -> R)
-  (h : forall b, InList b l -> f b ≤ g b)
-  : list_sum (list_map f l) ≤ list_sum (list_map g l).
-Proof.
-  induction l as [| c l IH]; [exact (Rle_refl 0) |].
-  change (f c + list_sum (list_map f l) ≤ g c + list_sum (list_map g l)).
-  pose proof (h c (inl idpath)). pose proof (IH (fun b i => h b (inr i))). linarith.
-Qed.
-
-Lemma list_sum_map_zero {B : Type} (l : list B) : list_sum (list_map (fun _ : B => 0) l) = 0.
-Proof.
-  induction l as [| c l IH]; [reflexivity |].
-  change (0 + list_sum (list_map (fun _ => 0) l) = 0). rewrite IH. ring_paths.
-Qed.
-
 Section Means.
 
   Context {B : Type} (l : list B) (ne : l <> nil).
@@ -80,39 +65,39 @@ Section Means.
   Lemma bandit_pi_le_one (θ : B -> R) (a : B) (i : InList a l) : bandit_pi θ a ≤ 1.
   Proof.
     rewrite <- (bandit_pi_sum θ).
-    exact (list_sum_map_inlist l (bandit_pi θ) (bandit_pi_nonneg θ) a i).
+    exact (list_sum_map_inlist_le (bandit_pi θ) l (fun b _ => (bandit_pi_nonneg θ) b) a i).
   Qed.
 
   Lemma bandit_mean_ext (θ f g : B -> R) (h : forall b, f b = g b)
     : bandit_mean θ f = bandit_mean θ g.
-  Proof. apply list_sum_map_ext'. intros b. rewrite h. reflexivity. Qed.
+  Proof. apply list_sum_map_ext. intros b _. rewrite h. reflexivity. Qed.
 
   Lemma bandit_mean_plus (θ f g : B -> R)
     : bandit_mean θ (fun b => f b + g b) = bandit_mean θ f + bandit_mean θ g.
   Proof.
     unfold bandit_mean. rewrite <- list_sum_map_plus.
-    apply list_sum_map_ext'. intros b. ring_paths.
+    apply list_sum_map_ext. intros b _. ring_paths.
   Qed.
 
   Lemma bandit_mean_scal (θ : B -> R) (c : R) (f : B -> R)
     : bandit_mean θ (fun b => c * f b) = c * bandit_mean θ f.
   Proof.
     unfold bandit_mean. rewrite <- list_sum_map_mult_l.
-    apply list_sum_map_ext'. intros b. ring_paths.
+    apply list_sum_map_ext. intros b _. ring_paths.
   Qed.
 
   Lemma bandit_mean_const (θ : B -> R) (c : R) : bandit_mean θ (fun _ => c) = c.
   Proof.
     unfold bandit_mean.
     transitivity (c * list_sum (list_map (bandit_pi θ) l)).
-    - rewrite <- list_sum_map_mult_l. apply list_sum_map_ext'. intros b. ring_paths.
+    - rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros b _. ring_paths.
     - rewrite bandit_pi_sum. ring_paths.
   Qed.
 
   Lemma bandit_mean_nonneg (θ f : B -> R) (hf : forall b, InList b l -> 0 ≤ f b)
     : 0 ≤ bandit_mean θ f.
   Proof.
-    refine (Rle_rewrite_l _ (list_sum_map_le_inlist l (fun _ => 0) _ (fun b i => _))).
+    refine (Rle_rewrite_l _ (list_sum_map_le (fun _ => 0) _ l (fun b i => _))).
     - exact (list_sum_map_zero l).
     - exact (Rmult_le_pos _ _ (bandit_pi_nonneg θ b) (hf b i)).
   Qed.
@@ -173,7 +158,7 @@ Section Value.
       rewrite (bandit_mean_plus l), (bandit_mean_scal l). unfold bandit_value. ring_paths.
     - unfold bandit_grad, bandit_mean.
       rewrite <- list_sum_map_mult_l, <- list_sum_map_minus.
-      apply list_sum_map_ext'. intros b. ring_paths.
+      apply list_sum_map_ext. intros b _. ring_paths.
   Qed.
 
   Context (θ d : B -> R).

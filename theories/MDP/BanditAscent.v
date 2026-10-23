@@ -112,11 +112,11 @@ Section Update.
     cbv beta.
     assert (e1 : list_sum (list_map (fun b => bandit_grad l r θ b * (η * bandit_grad l r θ b)) l)
                  = η * G θ).
-    { refine (_ @ (list_sum_map_mult_l η _ l)). apply list_sum_map_ext'. intros b. ring_paths. }
+    { refine (_ @ (list_sum_map_mult_l η _ l)). apply list_sum_map_ext. intros b _. ring_paths. }
     assert (e2 : list_sum (list_map (fun b => η * bandit_grad l r θ b * (η * bandit_grad l r θ b))
                              l)
                  = (η * η) * G θ).
-    { refine (_ @ (list_sum_map_mult_l (η * η) _ l)). apply list_sum_map_ext'. intros b.
+    { refine (_ @ (list_sum_map_mult_l (η * η) _ l)). apply list_sum_map_ext. intros b _.
       ring_paths. }
     rewrite e1, e2. unfold ascent_coef. generalize (G θ). intros S.
     generalize (bandit_value l r θ). intros v. clearbody G.
@@ -145,8 +145,7 @@ Section Update.
   Theorem bandit_lojasiewicz (θ : B -> R)
     : (bandit_pi l θ astar * bandit_gap θ) * (bandit_pi l θ astar * bandit_gap θ) ≤ G θ.
   Proof.
-    exact (list_sum_map_inlist l (fun b => bandit_grad l r θ b * bandit_grad l r θ b)
-             (fun b => Rle_0_sqr _) astar ia).
+    exact (list_sum_map_inlist_le (fun b => bandit_grad l r θ b * bandit_grad l r θ b) l (fun b _ => Rle_0_sqr _) astar ia).
   Qed.
 
   Theorem bandit_gap_step (θ : B -> R)

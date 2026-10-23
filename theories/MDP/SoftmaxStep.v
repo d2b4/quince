@@ -75,10 +75,10 @@ Section Step.
     { intros x. unfold u.
       transitivity (η * η * list_sum (list_map (fun a => g θ x a * g θ x a) (acts x))).
       - rewrite <- list_sum_map_mult_l. refine (Rle_rewrite_r _ (Rle_refl _)).
-        apply list_sum_map_ext'. intros a. ring_paths.
+        apply list_sum_map_ext. intros a _. ring_paths.
       - apply Rmult_le_compat_l; [exact (Rmult_le_pos _ _ hη hη) |].
         exact (fsum_term_le (fun y => list_sum (list_map (fun a => g θ y a * g θ y a) (acts y)))
-                 (fun y => list_sum_map_nonneg _ _ (fun b => Rle_0_sqr _)) x). }
+                 (fun y => list_sum_map_nonneg _ _ (fun b _ => Rle_0_sqr _)) x). }
     assert (hmB : η * sqrt (G θ) * (η * sqrt (G θ)) ≤ η * η * G θ).
     { refine (Rle_rewrite_r _ (Rle_refl _)).
       transitivity (η * η * (sqrt (G θ) * sqrt (G θ))); [ring_paths |].
@@ -99,7 +99,7 @@ Section Step.
     assert (eD : fsum (fun s => μ s * Df s) = η * G θ).
     { unfold Df. rewrite (grad_pairing t reward acts ne γ hγ0 hγ1 μ θ u).
       unfold grad_sq. rewrite fsum_mult_l. apply fsum_ext. intros x.
-      rewrite <- list_sum_map_mult_l. apply list_sum_map_ext'. intros a. unfold u. ring_paths. }
+      rewrite <- list_sum_map_mult_l. apply list_sum_map_ext. intros a _. unfold u. ring_paths. }
     change (fsum (fun s => μ s * Vf s) + η * G θ - c ≤ fsum (fun s => μ s * (Vf s + Df s - c))).
     rewrite e, eD, hμ1. refine (Rle_rewrite_r _ (Rle_refl _)). ring_paths.
   Qed.
