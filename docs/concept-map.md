@@ -316,7 +316,7 @@ The theory of the structures whose predicates section 1 defines.
 | Abelian groups (b): pullbacks, pushouts and coequalisers of abelian groups; free abelian groups; projective abelian groups | present | Quince `Algebra/AbPullback`, `AbPushout`, `AbPushoutMaps`, `AbCoequalizer` (GroupCoeq's coequaliser, abelian), `FreeAbelianGroup`, `AbProjective`, the abelian quotient in `QuotientGroup`; Coq-HoTT `Algebra.AbGroups.AbPullback`, `AbPushout`, `Coequalizer`, `FreeAbelianGroup`, `AbProjective`, reproved; Coq-HoTT inventory node 6 |
 | Rings (b): idempotent elements; ring structure transported along an equivalence; the univalent precategories of semirings, rings and commutative rings | present | Quince `Algebra/RingOpposite`, `Idempotent`, `RingPrecategory`, `RingTransport`; Coq-HoTT `Algebra.Rings.Idempotent`, `Classes.isomorphisms.rings`, `rng_op` of `Algebra.Rings.Ring` |
 | Universal algebra (c): operations and their currying, product algebras, isomorphic algebras equal under `Univalence`, the precategory of algebras, univalent | present | Quince `Algebra/UAOperation`, `UAProduct`, `UAIsomorphic`, `UACategory`; Coq-HoTT `Algebra.Universal.Operation`, `Classes.theory.ua_prod_algebra`, `ua_isomorphic`, `Classes.categories.ua_category`, reproved; Coq-HoTT inventory node 8 |
-| Higher groups: ∞-groups as pointed connected types, their actions, the automorphism ∞-group of a type, cosets of a subgroup | present | Quince `Algebra/OoGroup`, `OoGroupCoset`, `OoAction`; Coq-HoTT `Algebra.ooGroup`, `ooAction`, `Aut`, reproved; Coq-HoTT inventory node 9; the kernel's `Pointed`, `Truncations`, `BAut` |
+| Higher groups: ∞-groups as pointed connected types, their wild category, their actions, the automorphism ∞-group of a type, cosets of a subgroup | present | Quince `Algebra/OoGroup`, `OoGroupWild`, `OoGroupCoset`, `OoAction`; Coq-HoTT `Algebra.ooGroup`, `ooAction`, `Aut`, reproved; Coq-HoTT inventory node 9; the kernel's `Pointed`, `Truncations`, `BAut` |
 | Short exact sequences of abelian groups (a): the type of short exact sequences, pointed by the split one; its paths as isomorphisms of the middle groups respecting both maps, with the structure identity principle for abelian groups; the short five lemma; 1-truncation | present | Quince `Algebra/AlgebraPrecategory` (the univalent precategory of abelian groups), `AbGroupPath`, `AbSES`, `AbSESPath`; Coq-HoTT `Algebra.AbSES.Core` (to `path_abses`), `Algebra.AbGroups.AbelianGroup` |
 | Short exact sequences of abelian groups (a2): path data as a wild 1-groupoid, its composition and inverses against paths, and the loops of the split sequence as homomorphisms `B → A` | present | Quince `Algebra/AbSESWild`, `AbSESPathData`, `AbSESLoops`; Coq-HoTT `Algebra.AbSES.Core` (from `isgraph_abses_path_data` to `hom_loops_data_abses`); Coq-HoTT inventory node 17; needs (a) and section 7's wild categories (b) |
 | Short exact sequences of abelian groups (a3): morphisms of short exact sequences, split sequences as those whose projection has a section, and the sequences of an inclusion and of a surjection | present | Quince `Algebra/AbSESMorphism`, `AbSESSplit`, `AbSESKernel`; Coq-HoTT `Algebra.AbSES.Core` (from `AbSESMorphism`); Coq-HoTT inventory node 17; needs (a2) |
@@ -730,28 +730,5 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-From the section 7 review of 2026-10-23:
-
-- **S7-10. `Algebra/OoGroup` leaves out the wild category of
-  ∞-groups, which `Categories/WildPType` now gives.** Coq-HoTT's
-  `Algebra/ooGroup` makes `ooGroup` a wild 1-category through its
-  classifying spaces (`isgraph_oogroup`, `is01cat_oogroup`,
-  `is2graph_oogroup`, `is1cat_oogroup`: maps and pointed homotopies of
-  `classifying_space`) and `group_to_oogroup` a 1-functor
-  (`is0functor_group_to_oogroup`, `is1functor_group_to_oogroup`). The
-  backlog line of 2026-10-22 leaves them out because `Categories/Wild*`
-  did not state pointed homotopies as 2-cells over Quince's classes;
-  `Categories/WildPType` (`hom_ptype`, `hom_pforall`, `is1cat_ptype`),
-  landed since, does, so the line is stale. Fixing it gains ∞-groups
-  as objects of Quince's wild categories, as Coq-HoTT has them, and
-  closes the backlog line; nothing builds on the instances yet, so
-  waiting costs only the stale line. Fix, one batch: give `ooGroup` the
-  four instances by pulling `WildPType`'s back along
-  `classifying_space` (in a new `Algebra/` file beside `OoGroup`;
-  `Algebra/` may import `Categories/`), and delete the backlog line.
-  The functor instances need a wild category of groups, which Quince
-  does not have (`Algebra/AlgebraPrecategory` has abelian groups
-  only); `SyntheticHomotopy/ClassifyingSpaceHom`'s
-  `group_to_oogroup_fmap` is its action on maps, and the fix records
-  the instances as left out until one lands.
-
+None open. S7-10, the finding of the section 7 review of 2026-10-23,
+was fixed on 2026-10-23 (`Algebra/OoGroupWild`).

@@ -52,11 +52,6 @@ maintain status columns. Pitfalls met while proving are in
   `Algebra/AbSESBaerSum` and `AbSESBaerAssoc`) and `AbSES.Ext`'s
   (`is0bifunctor_ext` to `is1bifunctor_abext`; `Algebra/AbExt` has
   their laws as `ab_ext_pushout_id` to `ab_ext_pushout_pullback`).
-- 2026-10-22: `Algebra/OoGroup` leaves out Coq-HoTT's wild-category
-  instances on `ooGroup` (they need pointed homotopies as the 2-cells
-  of pointed maps, which `Categories/Wild*` does not yet state over
-  Quince's classes; `Categories/WildPointed` is the class to land
-  them on).
 - 2026-10-22: `NumberTheory/Wilson`'s `wilson_mod_11` computes `10!`
   modulo `11` by `idpath` and takes over 3 GB to check, the rest of the
   file under 200 MB; a `make verify` at `-j8` beside other builds was

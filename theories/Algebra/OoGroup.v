@@ -18,8 +18,8 @@
     [grouphom_pp], [grouphom_V], [grouphom_1]; the module names no
     author). The action on loops is written out as [loops_fun] rather
     than taken from the wild-category functor [loops], and its laws are
-    proved once for pointed maps. The wild-category instances wait for
-    section 7's wild categories (a); 1-groups as ∞-groups are
+    proved once for pointed maps. The wild-category instances are
+    Algebra/OoGroupWild; 1-groups as ∞-groups are
     SyntheticHomotopy/ClassifyingSpaceLoops' [group_to_oogroup].
 
     Contents:
