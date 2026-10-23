@@ -192,3 +192,8 @@ maintain status columns. Pitfalls met while proving are in
   Suspensions … Blakers–Massey) come after section 31's rows. Either
   the owner moves those rows ahead of (d2) and (d3), or (d2) and (d3)
   wait for them; until then the selection rule passes over them.
+- 2026-10-23: `SyntheticHomotopy/QuasiIdempotent`'s header cites
+  Lurie's Higher Algebra, Lemma 7.3.5.14, from Coq-HoTT's comment in
+  `Idempotents`; the work was not in the library, so neither the
+  lemma's number nor its edition was checked. Read it in a dated
+  version of Higher Algebra and give the edition, or correct the number.

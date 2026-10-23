@@ -3,3 +3,4 @@
 # (docs/standards/hierarchy.md, "The carrier is an explicit parameter").
 # One line per record: file:Name, then why.
 theories/OrderTheory/DCPOBasis.v:dcpo_basis_data  a family into the parameter X indexed by basis_type, not a carrier; basis_wb_equiv pins the small copy of way-below the data carries for size
+theories/SyntheticHomotopy/Retract.v:RetractOf  the type is what a retract of the parameter X chooses, not a carrier with a structure: RetractOf X is the type of retracts of X, and equiv_path_retractof computes its paths, which a parameter would hide
