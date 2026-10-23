@@ -121,11 +121,10 @@ Defined. (* data: a pointed homotopy *)
 Definition ptr_fmap_compose (k : trunc_index) {X Y Z : pType} (g : Y ->* Z) (f : X ->* Y)
   : ptr_fmap k (g o* f) ==* ptr_fmap k g o* ptr_fmap k f.
 Proof.
-  pointed_reduce.
-  snapply Build_pHomotopy.
-  - intro x. strip_truncations. reflexivity.
-  - reflexivity.
-Defined. (* data: a pointed homotopy *)
+  srapply Build_pHomotopy.
+  1: by rapply Trunc_ind.
+  by pointed_reduce.
+Defined. (* computes: reflexivity at [tr x], used by FiberSequence's isexact_ptr *)
 
 (** Naturality of [ptr]: an equality of pointed functions, and a
     pointed homotopy that is reflexivity at each point. *)

@@ -12,7 +12,8 @@
     [unfold_iterated_fmap_loops]), whose functor laws are wild-category
     instances above the kernel line; here they are paths of pointed
     maps under [Funext], proved by reducing the pointing paths to
-    reflexivity, and the action on loops is Algebra/OoGroup's
+    reflexivity, and pointed homotopies without it ([ploops_fun_htpy],
+    [ploops_fun_compose_htpy], [ploops_fun_pconst]), and the action on loops is Algebra/OoGroup's
     [loops_fun], not a second definition.
 
     Contents:
@@ -69,6 +70,41 @@ Section Laws.
   Qed.
 
 End Laws.
+
+(** The same laws as pointed homotopies, without funext: upstream's
+    [is1functor_loops] and [fmap_loops_pconst]. *)
+
+Definition ploops_fun_htpy {A B : pType} {f g : A ->* B} (p : f ==* g)
+  : ploops_fun f ==* ploops_fun g.
+Proof.
+  pointed_reduce.
+  srapply Build_pHomotopy; cbn.
+  { intro q. unfold loops_fun; cbn.
+    refine (_ @ (concat_p1 _)^ @ (concat_1p _)^).
+    apply moveR_Vp.
+    apply (concat_Ap (fun x => p x @ 1)). }
+  simpl. generalize (p point0). generalize (g point0).
+  intros _ []. reflexivity.
+Defined. (* data: a pointed homotopy *)
+
+Definition ploops_fun_compose_htpy {A B C : pType} (g : B ->* C) (f : A ->* B)
+  : ploops_fun (g o* f) ==* ploops_fun g o* ploops_fun f.
+Proof.
+  pointed_reduce.
+  snapply Build_pHomotopy.
+  - intro p. unfold loops_fun. simpl.
+    exact (concat_1p _ @ concat_p1 _ @ ap_compose f g p
+           @ (ap (ap g) (concat_1p _ @ concat_p1 _))^ @ (concat_p1 _)^ @ (concat_1p _)^).
+  - reflexivity.
+Defined. (* data: a pointed homotopy *)
+
+Definition ploops_fun_pconst {A B : pType} : ploops_fun (@pconst A B) ==* pconst.
+Proof.
+  srapply Build_pHomotopy.
+  - intro p. cbn. unfold loops_fun; cbn.
+    exact (concat_1p _ @ concat_p1 _ @ ap_const _ _).
+  - reflexivity.
+Defined. (* data: a pointed homotopy *)
 
 (** * 3. Iterated loops *)
 

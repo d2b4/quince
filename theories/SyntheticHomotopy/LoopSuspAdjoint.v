@@ -87,15 +87,6 @@ Section Adjunction.
     : ploops_fun (g o* f) ==* ploops_fun g o* ploops_fun f
     := phomotopy_path (ploops_fun_compose g f).
 
-  Lemma ploops_fun_pconst {X Y : pType}
-    : ploops_fun (@pconst X Y) ==* pconst.
-  Proof.
-    snapply Build_pHomotopy.
-    - intro p; cbn.
-      exact (concat_1p _ @ concat_p1 _ @ ap_const p _).
-    - reflexivity.
-  Qed.
-
   Lemma pconst_compose {X Y Z : pType} (f : X ->* Y)
     : (@pconst Y Z) o* f ==* pconst.
   Proof.
