@@ -197,6 +197,11 @@ maintain status columns. Pitfalls met while proving are in
   remains. Either
   the owner moves those rows ahead of (d2) and (d3), or (d2) and (d3)
   wait for them; until then the selection rule passes over them.
+- 2026-10-23: `Hierarchy/ObjectClassifier`'s `pslice_fiber` writes out
+  upstream's `pfiber` (`Pointed/pFiber`, not importable) for pointed
+  bundles; it and `Hierarchy/BAutClassifying` state the pointed
+  classifications with it. When section 32's row "Pointed maps, ..."
+  re-proves `pfiber`, restate them over it and remove `pslice_fiber`.
 - 2026-10-23: `SyntheticHomotopy/QuasiIdempotent`'s header cites
   Lurie's Higher Algebra, Lemma 7.3.5.14, from Coq-HoTT's comment in
   `Idempotents`; the work was not in the library, so neither the

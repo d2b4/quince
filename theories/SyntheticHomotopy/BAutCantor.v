@@ -5,8 +5,8 @@
     of [(Cantor + Cantor + Cantor) + Cantor] into two different summands.
 
     Re-proved from Coq-HoTT Spaces.BAut.Cantor onto the Quince tower,
-    with upstream's definitions and proofs, over the kernel's
-    Universes.BAut, SyntheticHomotopy's idempotents and
+    with upstream's definitions and proofs, over Hierarchy/BAut,
+    SyntheticHomotopy's idempotents and
     Combinatorics/CantorSpace. As upstream, the short names live in the
     module [BAut_Cantor_Idempotent], which is not exported.
 
@@ -17,12 +17,13 @@
 
     Layer: SyntheticHomotopy.
     Dependencies: PreIdempotent, QuasiIdempotent, Combinatorics
-    CantorSpace; HoTT Basics, Types, Truncations.Core, Universes.BAut.
+    CantorSpace; Hierarchy/BAut; HoTT Basics, Types, Truncations.Core.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.BAut.
+From HoTT Require Import Basics Types Truncations.Core.
+From Quince.Hierarchy Require Import BAut.
 From Quince.SyntheticHomotopy Require Import PreIdempotent QuasiIdempotent.
 From Quince.Combinatorics Require Import CantorSpace.
 

@@ -6,7 +6,7 @@
 
     Re-proved from Coq-HoTT Spaces.BAut.Bool (lines 370-441) onto the
     Quince tower, with upstream's definitions and proofs, over the
-    kernel's Universes.BAut, BAutBool and BAutBoolPairing.
+    Hierarchy/BAut, BAutCenter, BAutBool and BAutBoolPairing.
     BAutBoolIncoherent makes the 2-central element a quasi-idempotence
     witness that is not coherent.
 
@@ -15,13 +15,14 @@
     2. A nontrivial 2-central element of [BAut (BAut Bool)]
 
     Layer: SyntheticHomotopy.
-    Dependencies: BAutBool, BAutBoolPairing; HoTT Basics, Types,
-    Universes.BAut, Pointed.Core.
+    Dependencies: BAutBool, BAutBoolPairing; Hierarchy/BAut,
+    BAutCenter; HoTT Basics, Types, Pointed.Core.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Universes.BAut Pointed.Core.
+From HoTT Require Import Basics Types Pointed.Core.
+From Quince.Hierarchy Require Import BAut BAutCenter.
 From Quince.SyntheticHomotopy Require Import BAutBool BAutBoolPairing.
 
 Local Open Scope path_scope.

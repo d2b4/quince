@@ -6,7 +6,7 @@
 
     Re-proved from Coq-HoTT Spaces.BAut.Bool (lines 209-368) onto the
     Quince tower, with upstream's definitions and proofs, over the
-    kernel's Universes.BAut and BAutBool. Differences: the notation
+    Hierarchy/BAut and BAutBool. Differences: the notation
     [Z ** W] is declared outside the section, so that BAutBoolAut reads
     it; upstream's is local to its section.
 
@@ -16,14 +16,15 @@
     3. Associativity
 
     Layer: SyntheticHomotopy.
-    Dependencies: BAutBool; HoTT Basics, Types, Truncations.Core,
-    Truncations.Constant, Universes.BAut, Pointed.Core.
+    Dependencies: BAutBool; Hierarchy/BAut; HoTT Basics, Types, Truncations.Core,
+    Truncations.Constant, Pointed.Core.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Truncations.Constant
-  Universes.BAut Pointed.Core.
+  Pointed.Core.
+From Quince.Hierarchy Require Import BAut.
 From Quince.SyntheticHomotopy Require Import BAutBool.
 
 Local Open Scope trunc_scope.

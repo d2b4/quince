@@ -132,7 +132,7 @@ Spectra/Spectrum	28	-
 Truncations	4	imported	aggregator
 Truncations/Constant	183	imported
 Universes/Automorphisms	192	-
-Universes/BAut	255	imported
+Universes/BAut	255	-
 Universes/DProp	250	-
 Universes/ObjectClassifier	145	loaded
 Universes/Rigid	129	-

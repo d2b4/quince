@@ -17,13 +17,13 @@
 
     Layer: SyntheticHomotopy.
     Dependencies: Retract, PreIdempotent, QuasiIdempotent,
-    CoherentIdempotent, BAutBool, BAutBoolAut; HoTT Basics, Types,
-    Universes.BAut.
+    CoherentIdempotent, BAutBool, BAutBoolAut; Hierarchy/BAut; HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Universes.BAut.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import BAut.
 From Quince.SyntheticHomotopy Require Import Retract PreIdempotent
   QuasiIdempotent CoherentIdempotent BAutBool BAutBoolAut.
 

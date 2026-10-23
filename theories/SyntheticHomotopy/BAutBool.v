@@ -6,7 +6,7 @@
 
     Re-proved from Coq-HoTT Spaces.BAut.Bool (lines 1-209) onto the
     Quince tower, with upstream's definitions and proofs, over the
-    kernel's Universes.BAut. BAutBoolPairing makes [BAut Bool] a group
+    Hierarchy/BAut, BAutCenter. BAutBoolPairing makes [BAut Bool] a group
     from it.
 
     Contents:
@@ -15,14 +15,16 @@
     3. Equivalence types
 
     Layer: SyntheticHomotopy.
-    Dependencies: HoTT Basics, Types, Truncations.Core,
-    Truncations.Connectedness, Universes.BAut, Pointed.Core.
+    Dependencies: Hierarchy/BAut, BAutCenter; HoTT Basics, Types,
+    Truncations.Core,
+    Truncations.Connectedness, Pointed.Core.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core
-  Truncations.Connectedness Universes.BAut Pointed.Core.
+  Truncations.Connectedness Pointed.Core.
+From Quince.Hierarchy Require Import BAut BAutCenter.
 
 Local Open Scope trunc_scope.
 Local Open Scope path_scope.

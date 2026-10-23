@@ -16,14 +16,14 @@
     2. Automorphism ∞-groups
 
     Layer: Algebra.
-    Dependencies: OoGroup; HoTT Basics, Types, Pointed, Truncations,
-    Universes.BAut.
+    Dependencies: OoGroup; Hierarchy/BAut; HoTT Basics, Types, Pointed,
+    Truncations.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Pointed.Core Truncations.Core Truncations.Connectedness.
-From HoTT Require Import Universes.BAut.
+From Quince.Hierarchy Require Import BAut.
 From Quince.Algebra Require Import OoGroup.
 
 (** * 1. Actions *)
