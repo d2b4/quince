@@ -1,7 +1,8 @@
 # Kernel modules outside the closed core of Coq-HoTT; written by scripts/kernel_core.py.
 # Coq-HoTT: the sources installed in the switch (the pin of quince.opam, fd312335).
-# Kernel-directory modules: 221, 54315 non-blank lines; in the core: 86; outside: 135 (126 besides aggregators), 25843 lines.
-# Private-inductive seeds: Colimits/GraphQuotient HIT/Flattening HIT/Interval HIT/V HIT/quotient Modalities/Localization Spaces/Circle Spaces/No/Core Spaces/Torus/Torus Spaces/TwoSphere Truncations/Core.
+# Kernel-directory modules: 221, 54315 non-blank lines; in the core: 85; exempt: 2; outside: 134 (125 besides aggregators), 25813 lines.
+# Private-inductive seeds: Colimits/GraphQuotient HIT/Flattening HIT/V HIT/quotient Modalities/Localization Spaces/Circle Spaces/No/Core Spaces/Torus/Torus Spaces/TwoSphere Truncations/Core; excluded: HIT/Interval.
+# Exempt (notations only): Utf8 Utf8Minimal.
 # Columns: module, non-blank lines, Quince's use (imported, loaded, -), aggregator.
 Colimits/CoeqUnivProp	204	-
 Colimits/Colimit	368	-
@@ -27,6 +28,7 @@ EquivGroupoids	186	-
 ExcludedMiddle	57	imported
 Functorish	31	-
 HIT/FreeIntQuotient	91	-
+HIT/Interval	37	-
 HIT/SetCone	10	-
 HIT/epi	174	-
 HIT/iso	35	-
@@ -136,5 +138,3 @@ Universes/ObjectClassifier	145	loaded
 Universes/Rigid	129	-
 Universes/Smallness	172	imported
 Universes/UniverseLevel	112	-
-Utf8	55	-
-Utf8Minimal	12	-

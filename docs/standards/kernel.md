@@ -60,17 +60,24 @@ universe and axiom settings) and every module of a kernel directory
 that declares a `Private Inductive` (a higher inductive type's trusted
 encoding, which user code cannot declare again: `Truncations/Core`,
 `Modalities/Localization`, `Colimits/GraphQuotient`, `HIT/Flattening`,
-`Interval`, `V`, `quotient`, `Spaces/Circle`, `TwoSphere`, `No/Core`,
-`Torus/Torus`). `scripts/kernel_core.py` (`make kernel-core`) computes
-it from the `rocq dep` graph of the Coq-HoTT installed in the switch
-and writes the modules of the kernel directories outside it to
-`scripts/kernel_outside_core.txt`, with their non-blank lines and
+`V`, `quotient`, `Spaces/Circle`, `TwoSphere`, `No/Core`,
+`Torus/Torus`). By the owner's decision of 2026-10-23 on the seeds,
+`HIT/Interval` is not a seed, though it declares one: no core module
+loads it, and it is re-proved as the suspension of the unit type
+(section 32's interval row). `Utf8` is exempt from the rule, holding
+only notations, and so is `Utf8Minimal`, which `Utf8` re-exports and
+which holds only notations too: the two are neither core nor listed,
+and a Quince file may import them. `scripts/kernel_core.py`
+(`make kernel-core`, with the lists `EXCLUDED_SEEDS` and `EXEMPT`)
+computes the core from the `rocq dep` graph of the Coq-HoTT installed
+in the switch and writes the modules of the kernel directories outside
+it to `scripts/kernel_outside_core.txt`, with their non-blank lines and
 Quince's use; rerun it after a new pin. At the pin `fd312335`
-(computed 2026-10-23): 221 modules in the kernel directories, 54,315
-non-blank lines; 86 in the core; 135 outside, 126 besides the nine
-aggregators of `Require Export` lines, 25,843 lines. Of the 135, 26
-are imported by a Quince file, 11 only loaded by a kernel module
-Quince imports, and 98 unused.
+(computed 2026-10-23, after the seed decision): 221 modules in the
+kernel directories, 54,315 non-blank lines; 85 in the core; 2 exempt;
+134 outside, 125 besides the nine aggregators of `Require Export`
+lines, 25,813 lines. Of the 134, 26 are imported by a Quince file, 11
+only loaded by a kernel module Quince imports, and 97 unused.
 
 The core loads some modules of re-prove directories (`Pointed/Core`
 loads `WildCat`); as before, that is Coq-HoTT's business and does not

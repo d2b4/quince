@@ -729,25 +729,8 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-Recorded by the owner's decision of 2026-10-23 on the closed core's
-seeds (the backlog's line of that day).
-
-- **S0-2. The closed core counts `HIT/Interval` as a seed, and does
-  not exempt `Utf8`.** `scripts/kernel_core.py` seeds the core with
-  every kernel module declaring a `Private Inductive`, so
-  `HIT/Interval` is core though no core module loads it, and lists
-  `Utf8` and `Utf8Minimal` among the modules outside the core. The
-  decision takes `HIT/Interval` out of the seeds, to be re-proved as
-  the suspension of the unit type, keeps `Spaces/TwoSphere`,
-  `Spaces/Torus/Torus`, `HIT/V` and `Spaces/No/Core` as seeds, and
-  exempts `Utf8`. Fix: give `kernel_core.py` an explicit list of
-  excluded seeds (`HIT/Interval`) and of exempt modules (`Utf8`, and
-  `Utf8Minimal` if the exemption is read to cover what `Utf8`
-  re-exports; record which), rerun `make kernel-core`, update the
-  counts and the seed list in `docs/standards/kernel.md` ("The closed
-  core"), add a section 32 row for the interval as `Susp Unit` (with
-  `interval_ind`, `interval_rec` and `contr_interval`), and test the
-  exclusion in `scripts/test_check_standards.py` if the check reads
-  the list. Nothing in `theories/` imports `HIT/Interval` or `Utf8`,
-  so no file switches. Report the commit and the new counts to the
-  owner.
+None open. S0-2, from the owner's decision of 2026-10-23 on the
+closed core's seeds, was fixed on 2026-10-23: `scripts/kernel_core.py`
+excludes `HIT/Interval` from the seeds and exempts `Utf8` and
+`Utf8Minimal` (the second because `Utf8` re-exports it and it holds
+only notations); the interval is section 32's row as `Susp Unit`.

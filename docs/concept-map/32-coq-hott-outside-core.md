@@ -5,8 +5,9 @@ kernel is the closed core of Coq-HoTT, and a module of a kernel
 directory that the core does not use is re-proved
 ([kernel.md](../standards/kernel.md), "The closed core"). The modules,
 with their lines and Quince's use, are `scripts/kernel_outside_core.txt`
-(135 at the pin `fd312335`, 126 besides aggregators, 25,843 non-blank
-lines). Each row is marked "closed-core decision 2026-10-23", which
+(134 at the pin `fd312335`, 125 besides aggregators, 25,813 non-blank
+lines, after the owner's decision of 2026-10-23 on the seeds, which
+added `HIT/Interval` and exempted `Utf8` and `Utf8Minimal`). Each row is marked "closed-core decision 2026-10-23", which
 [selecting-sources.md](../process/selecting-sources.md) orders after
 section 31's rows. Rows whose modules no Quince file uses come first,
 in dependency order; rows holding a module Quince imports (`imported`
@@ -27,8 +28,8 @@ non-blank lines at `fd312335`.
 | Injective types, the Kan extension of type families, covering spaces, encode–decode | absent | Coq-HoTT `Homotopy/InjectiveTypes/` (`InjectiveTypes`, `InjectiveSigma`, `TypeFamKanExt`), `Homotopy/Cover`, `EncodeDecode` (959), re-proved; closed-core decision 2026-10-23 |
 | Joins, their associativity and suspensions, the tri-join, smash products, wedges, cofibers | absent | Coq-HoTT `Homotopy/Join/` (`JoinAssoc`, `JoinSusp`, `TriJoin`), `Smash`, `Wedge`, `Cofiber` (2191), re-proved over the kernel's `Join/Core` until its row lands; closed-core decision 2026-10-23 |
 | H-spaces: coherent and pointwise H-spaces, the moduli of H-structures, the circle as an H-space, the Cayley–Dickson construction, evaluation fibrations | absent | Coq-HoTT `Homotopy/HSpace/` (`Core`, `Coherent`, `Pointwise`, `Moduli`), `HSpaceS1`, `CayleyDickson`, `EvaluationFibration` (870), re-proved; needs Joins; closed-core decision 2026-10-23 |
+| The interval as the suspension of the unit type: `interval_ind`, `interval_rec` and their computation rules, the points' rules judgmental and `seg`'s propositional, `contr_interval` | absent | Coq-HoTT `HIT/Interval` (37), re-proved as `Susp Unit` over the kernel's `Colimits/Pushout` (Coq-HoTT's `Susp` being that pushout); seeds decision 2026-10-23 (the private inductive leaves the seeds); closed-core decision 2026-10-23 |
 | Metatheory: varieties of function extensionality and univalence and what implies them, impredicative propositional truncation, the naturals' metatheory | absent | Coq-HoTT `Metatheory/` (`Core`, `FunextVarieties`, `UnivalenceVarieties`, `UnivalenceImpliesFunext`, `IntervalImpliesFunext`, `TruncImpliesFunext`, `ImpredicativeTruncation`, `PropTrunc`, `Nat`; 1489), re-proved; closed-core decision 2026-10-23 |
-| Unicode notations | absent | Coq-HoTT `Utf8`, `Utf8Minimal` (67), against Quince's `Hierarchy/Notations`; closed-core decision 2026-10-23 |
 | Binary integers and positive binary numbers, the free integers, loop powers over binary integers | absent | Coq-HoTT `Spaces/BinInt/` (`Core`, `Equiv`, `LoopExp`, `Spec`), `Spaces/Pos/` (`Core`, `Spec`), `Spaces/FreeInt` (1509), re-proved, against Quince's `Numbers/BinNat`; closed-core decision 2026-10-23 |
 | Cantor space, the surreals' addition and negation, `BAut Bool` and `BAut` of Cantor space, the torus as two circles and its homotopy groups | absent | Coq-HoTT `Spaces/Cantor`, `No/Addition`, `No/Negation`, `BAut/Bool` (with `IncoherentIdempotent`), `BAut/Cantor`, `Torus/TorusEquivCircles`, `TorusHomotopy` (1263), re-proved; closed-core decision 2026-10-23 |
 | Modalities: lex, open, closed, double-negation and topological modalities, nullification, meets, separated types, fracture squares, coreflective subuniverses, the identity modality | absent | Coq-HoTT `Modalities/` (`Lex`, `Open`, `Closed`, `Notnot`, `Topological`, `Nullification`, `Meet`, `Separated`, `Fracture`, `CoreflectiveSubuniverse`, `Identity`; 1642), re-proved; `Identity` imported; closed-core decision 2026-10-23 |

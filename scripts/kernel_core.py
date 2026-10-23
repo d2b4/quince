@@ -11,7 +11,13 @@ it: the smallest set of modules closed under Require that contains
   the universe and axiom settings), and
 - every module of a kernel directory that declares a Private Inductive
   (a higher inductive type's trusted encoding, which user code cannot
-  declare again).
+  declare again), except those in EXCLUDED_SEEDS.
+
+By the owner's decision of 2026-10-23 on the seeds, HIT/Interval is not a
+seed (no core module loads it; it is re-proved as the suspension of the
+unit type), and the modules in EXEMPT, which hold only notations, are
+neither in the core nor listed: Utf8, and Utf8Minimal, which Utf8
+re-exports.
 
 A module of a kernel directory (check_standards.KERNEL_MODULES, less
 REPROVE_MODULES) outside that set is listed, with its non-blank lines and
@@ -42,6 +48,8 @@ import check_standards  # noqa: E402
 HOTT = os.path.join(ROOT, "_opam", "lib", "coq", "user-contrib", "HoTT")
 OUT = os.path.join(HERE, "kernel_outside_core.txt")
 SEED_DIRS = ("Basics", "Types", "Tactics", "Axioms")
+EXCLUDED_SEEDS = ("HIT/Interval",)
+EXEMPT = ("Utf8", "Utf8Minimal")
 
 
 def sources(top):
@@ -95,7 +103,8 @@ def main():
                 todo += graph.get(m, ())
         return seen
 
-    private = [m for m in graph if in_kernel(m) and re.search(r"^\s*(Local\s+|Cumulative\s+)*Private\s+(Cumulative\s+)?Inductive", text(m), re.M)]
+    private = [m for m in graph if in_kernel(m) and re.search(r"^\s*(Local\s+|Cumulative\s+)*Private\s+(Cumulative\s+)?Inductive", text(m), re.M)
+               and m not in EXCLUDED_SEEDS]
     core = closure([m for m in graph if m.split("/")[0] in SEED_DIRS] + private)
 
     theories = os.path.join(ROOT, "theories")
@@ -111,7 +120,7 @@ def main():
     def lines(m):
         return sum(1 for l in text(m).splitlines() if l.strip())
 
-    outside = sorted(m for m in graph if in_kernel(m) and m not in core)
+    outside = sorted(m for m in graph if in_kernel(m) and m not in core and m not in EXEMPT)
     rows = []
     for m in outside:
         use = "imported" if m in imported else ("loaded" if m in loaded else "-")
@@ -122,9 +131,10 @@ def main():
         "# Kernel modules outside the closed core of Coq-HoTT; written by scripts/kernel_core.py.",
         "# Coq-HoTT: the sources installed in the switch (the pin of quince.opam, fd312335).",
         f"# Kernel-directory modules: {len(kernel_all)}, {sum(lines(m) for m in kernel_all)} non-blank lines;"
-        f" in the core: {len(kernel_all) - len(outside)}; outside: {len(outside)} ({len(real)} besides"
+        f" in the core: {len(kernel_all) - len(outside) - len(EXEMPT)}; exempt: {len(EXEMPT)}; outside: {len(outside)} ({len(real)} besides"
         f" aggregators), {sum(lines(m) for m in real)} lines.",
-        f"# Private-inductive seeds: {' '.join(sorted(private))}.",
+        f"# Private-inductive seeds: {' '.join(sorted(private))}; excluded: {' '.join(EXCLUDED_SEEDS)}.",
+        f"# Exempt (notations only): {' '.join(EXEMPT)}.",
         "# Columns: module, non-blank lines, Quince's use (imported, loaded, -), aggregator.",
     ]
     out = "\n".join(head + rows) + "\n"
