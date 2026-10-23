@@ -101,6 +101,16 @@ entry when the tool is fixed so that the trap is gone.
   `borel_continuous_R` meets; state what the proof uses instead, or
   build the measurability of `x ↦ q (h x)` by `measurable_real_max (h k)`
   at `h`'s own universes (2026-10-21).
+- A theorem inside a `Section` whose statement drops a section variable
+  (as `{k & fcard S = 1 + k * p}` drops the Sylow subgroup `P`) has the
+  universes of that statement minimised, some to `Set`, while the
+  section's lemmas about `P` keep the section's rigid universes; using
+  them fails with a long "cannot unify" between two instances of the
+  same term (`fixed@{…} pact sb`), and an instance declared in the
+  section is not found for the same reason. State the theorem after
+  `End`, taking `P` as an argument, so each lemma gets a fresh universe
+  instance (2026-10-22, `Algebra/SylowCount`'s
+  `sylow_count_congruence_at`).
 - A section `Let` whose body mentions `lintegral` (about forty universe
   parameters) made each lemma using it take tens of seconds to check; a
   `Local Notation` costs nothing (2026-10-19).
@@ -114,6 +124,13 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Instance search
 
+- A lemma over a group action (`PGroup`'s `pgroup_fixed_divides`),
+  applied to an action of a subgroup (`subgroup_act Q act`) inside
+  `refine`, leaves the subgroup's operations as unsolved goals
+  `IsGroup ?op ?e ?inv`; name them, `(op := subgroup_mul Q) (e :=
+  subgroup_one Q) (inv := subgroup_neg Q)`, in a `pose proof`, with a
+  `Local Instance` for the action's `IsAction` (2026-10-22,
+  `Algebra/SylowNormalising`).
 - Section 7's `Hom` is a definitional class (`Hom A` is
   `A -> A -> Type`), so unification can solve a hidden `Hom` argument
   with any function of the right type: a defined `GpdHom f g := hom f g`

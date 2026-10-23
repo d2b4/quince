@@ -36,7 +36,7 @@ Take the highest item in this order that is not blocked:
    of math in homotopy type theory"), the absent rows marked "owner
    decision 2026-10-22" come next, after the inventory's nodes and
    before every other absent node, in dependency order: Cardinality
-   (a)–(c), Graph theory I (a)–(d), Group structure (a)–(d) (with (b2) and (b3), split from (b)),
+   (a)–(c), Graph theory I (a)–(d), Group structure (a)–(d) (with (b2) and (b3), split from (b), and (c2), split from (c)),
    Elementary number theory II (a)–(c), Eigenvalue theory (a)–(c),
    Connectedness (a)–(b) and Linear inequalities (a)–(b), each after
    its own prerequisites. Reviews, defects and foundation gaps still

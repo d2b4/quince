@@ -36,8 +36,9 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when section 9's Group structure (b3), Sylow's
-third theorem, landed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-22, when section 9's Group structure (c), the
+Jordan–Hölder theorem for Jordan–Hölder lattices, landed and (c2) was
+split from it. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -330,7 +331,8 @@ The theory of the structures whose predicates section 1 defines.
 | Group structure (b): Sylow's first theorem: subgroups of every prime-power order dividing `\|G\|`, each above a given smaller one; Sylow subgroups exist (split from Sylow I–III 2026-10-22) | present | Quince `Combinatorics/ClassCount`, `Algebra/PrimeCyclic`, `SubgroupLift`, `Normaliser`, `SylowExtend`, `Sylow` (original; Mathlib `GroupTheory.Sylow` for statements and proof plan); needs (a); owner decision 2026-10-22 |
 | Group structure (b2): Sylow's second theorem: every `p`-subgroup lies in a conjugate of each Sylow `p`-subgroup, and the Sylow `p`-subgroups are conjugate | present | Quince `Algebra/SylowExtend` (`subgroup_act`), `ConjugateSubgroup`, `SylowConjugate` (original, by the fixed coset; Mathlib `GroupTheory.Sylow`, `IsPGroup.exists_le_sylow` and `Sylow.isPretransitive_of_finite`, for the statements); needs (b); owner decision 2026-10-22 |
 | Group structure (b3): Sylow's third theorem: the number of Sylow `p`-subgroups is `1` modulo `p` and divides the index of one | present | Quince `Algebra/SylowSet` (the Sylow subgroups as a finite set of maps to `Bool`), `SylowNormalising`, `SylowCount` (original; Mathlib `GroupTheory.Sylow`, `card_sylow_modEq_one` and `Sylow.card_dvd_index`, for the statements); needs (b2); owner decision 2026-10-22 |
-| Group structure (c): composition series and the Jordan–Hölder theorem | absent | Mathlib (Apache-2.0, kept so; gate passed, `docs/sources/ledger/Mathlib.md`), `Order.JordanHolder`; needs the normal-subgroups row (quotients and the isomorphism theorems); owner decision 2026-10-22 |
+| Group structure (c): Jordan–Hölder lattices, composition series and the Jordan–Hölder theorem: two series with the same ends are equivalent (split 2026-10-22) | present | Quince `Algebra/JordanHolderLattice`, `CompositionSeries` (series as chains of maximal steps, equivalence as a permutation of factors), `JordanHolder` (for decidable equality); original, Mathlib `Order.JordanHolder` for the statements and proof plan; owner decision 2026-10-22 |
+| Group structure (c2): the Jordan–Hölder theorem for finite groups: subgroups as maps to `Bool` (`Algebra/SylowSet`) a Jordan–Hölder lattice, maximal normal subgroups, quotients isomorphic by the second isomorphism theorem | absent | Mathlib (Apache-2.0, gate passed, `docs/sources/ledger/Mathlib.md`), `Order.JordanHolder` (`Iso.rel`), `GroupTheory.QuotientGroup`; needs (c) and the normal-subgroups row; owner decision 2026-10-22 |
 | Group structure (d): solvable and nilpotent groups, over Groups (b)'s commutator subgroup | absent | Mathlib (Apache-2.0, kept so; gate passed, `docs/sources/ledger/Mathlib.md`), `GroupTheory.Solvable`, `Nilpotent`; needs Groups (b) and the normal-subgroups row; owner decision 2026-10-22 |
 
 ## 10. Number theory (`theories/NumberTheory/`)
