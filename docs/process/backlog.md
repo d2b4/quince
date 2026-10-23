@@ -203,3 +203,12 @@ maintain status columns. Pitfalls met while proving are in
   `Idempotents`; the work was not in the library, so neither the
   number nor the edition was checked. Read it in a dated version of
   Higher Topos Theory and give the edition, or correct the number.
+- 2026-10-23: a module of a kernel directory outside the closed core
+  may itself import `WildCat` or `Categories`, above the kernel line
+  (`Colimits/CoeqUnivProp` imports nine `WildCat` modules), and
+  `scripts/check_standards.py` rejects a Quince file that copies the
+  import. Before planning a section 32 row, grep its upstream modules
+  for `WildCat` and `Categories`; such a module is re-proved onto
+  Categories' `Wild*` files, whose classes (`Hom`, `CatId`,
+  `CatComp`) differ from upstream's `IsGraph` and `Is01Cat`, and is
+  better its own row, as Colimits of diagrams (d) is.
