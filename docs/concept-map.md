@@ -718,4 +718,28 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+Found by the third section 11 review (2026-10-22).
+
+- **S11-8. The norm of an inner product is developed twice.**
+  `LinearAlgebra/EuclideanNorm`'s section 3 defines `norm v = sqrt
+  (dot v v)` over any ordered field with a square root as a section
+  hypothesis and proves `norm_nonneg`, `norm_square`, `norm_unique`,
+  `norm_zero`, `norm_zero_eq`, `norm_scalar_nonneg`, `dot_le_norm` and
+  `norm_triangle`; `Topology/InnerNorm` defines `inner_norm ip v =
+  sqrt (ip v v)` for any `IsInnerProduct` over `R` and proves the same
+  facts (`inner_norm_nonneg` to `inner_norm_triangle`) by the same
+  argument. Since S12's fix of 2026-10-20 (`7129df2`) Cauchy-Schwarz is
+  proved once over any ordered field, but the norm built on it is not.
+  Nothing outside `EuclideanNorm` uses its `norm`: `Topology/Hilbert`
+  uses `inner_norm dot`, and the analysis files the squared norm `dot v
+  v`. Fixing it gains one
+  norm for every inner product over every ordered field with a square
+  root. Builds on it: the sixteen importers of `Topology/InnerNorm`
+  (`Hilbert`, `NearestPoint`, `OrthoProjection`, `Riesz`, `LaxMilgram`,
+  and section 13's `L2Inner`, `L2Hilbert`, `CondExpL2` among them). Fix: state the norm and its field-free facts
+  once in `LinearAlgebra/InnerProduct` (or a new `InnerNormField`
+  beside it) for any `IsInnerProduct` over an ordered field with the
+  square root as a section hypothesis; `EuclideanNorm`'s section 3
+  becomes its instance at `dot`, and `Topology/InnerNorm` keeps only
+  what needs `R` (`inner_norm_scalar` with `Rabs`, the metric) over it
+  at `Analysis/Sqrt`'s square root.
