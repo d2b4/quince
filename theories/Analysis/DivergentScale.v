@@ -51,17 +51,8 @@ Section Scale.
   (** The factor [ρₙ = 1 / (1 + Σ_{k≤n} gₖ)]. *)
   Definition scale (n : nat) : R := / (1 + sum_range g (S n)).
 
-  Lemma partial_mono (m n : nat) (h : (m <= n)%nat) : G m ≤ G n.
-  Proof.
-    induction h as [| n h IH]; [exact (Rle_refl _) |].
-    change (G m ≤ G n + g n). pose proof (hg0 n). linarith.
-  Qed.
-
-  Lemma partial_nonneg (n : nat) : 0 ≤ G n.
-  Proof. exact (partial_mono 0 n (leq_zero_l n)). Qed.
-
   Lemma scale_pos (n : nat) : 0 < scale n.
-  Proof. apply Rinv_pos. pose proof (partial_nonneg (S n)). linarith. Qed.
+  Proof. apply Rinv_pos. pose proof (sum_range_nonneg g (S n) (fun i _ => hg0 i)). linarith. Qed.
 
   Theorem scale_lim : Un_cv scale 0.
   Proof.
@@ -69,7 +60,7 @@ Section Scale.
     apply tr. exists N. intros n hn. specialize (hN (S n) (leq_succ_r hn)).
     unfold Rdist. assert (e : scale n - 0 = scale n) by ring_paths.
     rewrite e, (Rabs_pos_eq _ (Rlt_le_incl _ _ (scale_pos n))).
-    pose proof (Rinv_pos _ he) as ie. pose proof (partial_nonneg (S n)).
+    pose proof (Rinv_pos _ he) as ie. pose proof (sum_range_nonneg g (S n) (fun i _ => hg0 i)).
     assert (c : / eps < 1 + G (S n)) by linarith.
     pose proof (Rinv_lt_contravar _ _ ie c) as d. unfold scale.
     assert (e2 : / / eps = eps)
@@ -81,7 +72,7 @@ Section Scale.
     : (G n - G m) * / (1 + G n0)
       ≤ sum_range (fun k => scale k * g k) n - sum_range (fun k => scale k * g k) m.
   Proof.
-    pose proof (partial_nonneg n0) as q0.
+    pose proof (sum_range_nonneg g n0 (fun i _ => hg0 i)) as q0.
     assert (qp : 0 < 1 + G n0) by linarith. pose proof (Rlt_le_incl _ _ (Rinv_pos _ qp)) as iq.
     revert hn. induction hm as [| n hm IH]; intros hn.
     - assert (e : (G m - G m) * / (1 + G n0) = 0) by ring_paths. rewrite e.
@@ -89,7 +80,8 @@ Section Scale.
         by ring_paths.
       rewrite e'. exact (Rle_refl 0).
     - specialize (IH (leq_trans (leq_succ_r (leq_refl n)) hn)).
-      pose proof (partial_mono (S n) n0 hn) as gm. pose proof (partial_nonneg (S n)) as gs.
+      pose proof (sum_range_le_length g hg0 (S n) n0 hn) as gm.
+      pose proof (sum_range_nonneg g (S n) (fun i _ => hg0 i)) as gs.
       assert (sc : / (1 + G n0) ≤ scale n) by (apply Rinv_le_contravar; linarith).
       pose proof (Rmult_le_compat_l _ _ _ (hg0 n) sc) as k.
       change (sum_range (fun k => scale k * g k) (S n))
@@ -115,7 +107,7 @@ Section Scale.
         strip_truncations. destruct w as [N' hN']. apply tr. exists (N' + n)%nat.
         pose proof (hN' (N' + n)%nat (leq_add_r _ _)) as big.
         pose proof (scale_block n (N' + n) (N' + n) (leq_add_l _ _) (leq_refl _)) as bl.
-        pose proof (partial_nonneg (N' + n)) as p0.
+        pose proof (sum_range_nonneg g (N' + n) (fun i _ => hg0 i)) as p0.
         set (q := 1 + G (N' + n)%nat) in *. assert (qp : 0 < q) by (unfold q; linarith).
         assert (k : q * / 2 ≤ G (N' + n)%nat - G n) by (unfold q; linarith).
         pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ qp)) k) as k2.

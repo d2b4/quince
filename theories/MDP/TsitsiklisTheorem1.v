@@ -33,7 +33,7 @@
     LebesgueExpectation, ProbabilityMeasure; Measure CondExpPos,
     CondExpL2, L2Hilbert, LpSpace, LpIntegrable, AlmostEverywhere,
     MeasurableReal, Measure, ExtendedSeries, ExtendedReal, Borel,
-    MeasurableMap, SigmaAlgebra; Analysis Sequences, ProductDivergent;
+    MeasurableMap, SigmaAlgebra; Analysis Sequences, ProductDivergent, MonotoneConvergence;
     Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
     MinMax; Hierarchy Operations, Notations, Orders,
     RangeSum; HoTT Basics, Types, Truncations, ExcludedMiddle,
@@ -47,7 +47,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Sequences ProductDivergent.
+From Quince.Analysis Require Import Sequences ProductDivergent MonotoneConvergence.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure
   MeasurableReal AlmostEverywhere LpIntegrable LpSpace L2Hilbert CondExpL2 CondExpPos.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Filtration.
@@ -60,12 +60,6 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. A nondecreasing sequence that does not diverge is bounded *)
 
-Lemma nondecreasing_le (u : nat -> R) (hu : forall t, u t ≤ u (S t)) (s t : nat) (h : (s <= t)%nat)
-  : u s ≤ u t.
-Proof.
-  induction h as [| t h IH]; [exact (Rle_refl _) |]. exact (Rle_trans _ _ _ IH (hu t)).
-Qed.
-
 Lemma bounded_of_not_diverge `{ExcludedMiddle} (u : nat -> R) (hu : forall t, u t ≤ u (S t))
   (h : cv_infty u -> Empty)
   : merely {c : R & forall t, u t ≤ c}.
@@ -74,7 +68,7 @@ Proof.
   apply Empty_rec, h. intros c.
   destruct (LEM (merely {N : nat & c < u N}) _) as [y | ny2].
   - strip_truncations. destruct y as [N hN]. apply tr. exists N. intros k hk.
-    exact (Rlt_le_trans _ _ _ hN (nondecreasing_le u hu N k hk)).
+    exact (Rlt_le_trans _ _ _ hN (Un_growing_le u hu N k hk)).
   - apply Empty_rec, ny, tr. exists c. intros t.
     destruct (Rle_lt_dec (u t) c) as [l | l]; [exact l |]. exact (Empty_rec (ny2 (tr (t; l)))).
 Qed.

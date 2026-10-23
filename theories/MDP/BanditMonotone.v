@@ -20,8 +20,8 @@
     Layer: MDP.
     Dependencies: BanditLists, BanditAscent, BanditSmooth,
     BanditSoftmax, SoftmaxPolicy, SoftmaxPartial, SoftmaxGradient,
-    StochasticPolicy; Analysis Exp; Combinatorics ListSum, ListSumMap; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, AbsTriangle, MinMax; Numbers
+    StochasticPolicy; Analysis Exp, MonotoneConvergence; Combinatorics ListSum, ListSumMap;
+    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle, MinMax; Numbers
     Linarith; Hierarchy Operations, Notations, Orders,
     RangeSum; HoTT Basics, Types, Truncations, Spaces.List,
     Spaces.Nat, ExcludedMiddle.
@@ -35,7 +35,7 @@ From Quince.Hierarchy Require Import Operations Notations Orders
 From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Exp.
+From Quince.Analysis Require Import Exp MonotoneConvergence.
 From Quince.MDP Require Import StochasticPolicy SoftmaxPolicy SoftmaxPartial SoftmaxGradient
   BanditSoftmax BanditSmooth BanditAscent BanditLists.
 Local Open Scope hierarchy_scope.
@@ -127,10 +127,7 @@ Section Monotone.
   Qed.
 
   Lemma value_mono_le (s t : nat) (h : (s <= t)%nat) : V s ≤ V t.
-  Proof.
-    induction h as [| t h IH]; [exact (Rle_refl _) |].
-    exact (Rle_trans _ _ _ IH (value_mono t)).
-  Qed.
+  Proof. exact (Un_growing_le (fun t => V t) value_mono s t h). Qed.
 
   Lemma value_bounds (t : nat) : (0 ≤ V t) * (V t ≤ 1).
   Proof. exact (bandit_value_bounds l ne r hr0 hr1 (th t)). Qed.

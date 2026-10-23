@@ -21,10 +21,9 @@
 
     Layer: Analysis.
     Dependencies: Combinatorics KFiniteTypes, Countable, Uncountable;
-    Reals Axioms, Derived,
-    Ring, Order,
-    Inequalities, Completeness; Numbers Linarith; Hierarchy Operations,
-    Notations, Orders; HoTT Basics, Types, Truncations.Core,
+    Reals Axioms, Derived, Ring, Order, Inequalities, Completeness;
+    Analysis MonotoneConvergence; Numbers Linarith; Hierarchy
+    Operations, Notations, Orders; HoTT Basics, Types, Truncations.Core,
     Truncations.Connectedness, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
@@ -35,6 +34,7 @@ From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import KFiniteTypes Countable Uncountable.
+From Quince.Analysis Require Import MonotoneConvergence.
 
 Local Open Scope hierarchy_scope.
 
@@ -97,10 +97,8 @@ Section Nested.
 
   Lemma nested_intervals_add (n k : nat) : (a n ≤ a (n + k)%nat) * (b (n + k)%nat ≤ b n).
   Proof.
-    induction k as [|k [IHa IHb]].
-    - rewrite nat_add_zero_r. exact (Rle_refl _, Rle_refl _).
-    - rewrite nat_add_succ_r. destruct (nested_intervals_succ (n + k)) as [ha hb].
-      exact (Rle_trans _ _ _ IHa ha, Rle_trans _ _ _ hb IHb).
+    exact (Un_growing_le a (fun m => fst (nested_intervals_succ m)) n (n + k) _,
+           Un_decreasing_le b (fun m => snd (nested_intervals_succ m)) n (n + k) _).
   Qed.
 
   Lemma nested_intervals_left_below_right (m n : nat) : a m ≤ b n.

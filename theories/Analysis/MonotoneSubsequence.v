@@ -68,10 +68,6 @@ Proof. intro k. exact (increasing_index_lt φ hφ _ _ (hψ k)). Qed.
 
 (** * 2. Peaks *)
 
-Definition Un_decreasing (u : nat -> R) : Type := forall n : nat, u (S n) ≤ u n.
-
-Example Un_decreasing_const (c : R) : Un_decreasing (fun _ => c) := fun n => Rle_refl c.
-
 (** [n] is a peak of [u] when no later term exceeds [u n]. *)
 Definition is_peak (u : nat -> R) (n : nat) : Type := forall m : nat, (n <= m)%nat -> u m ≤ u n.
 

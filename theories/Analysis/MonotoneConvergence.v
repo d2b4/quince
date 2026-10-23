@@ -3,8 +3,10 @@
     principle of omniscience, so it is proved under [ExcludedMiddle]
     as a section hypothesis: excluded middle decides whether some term
     comes within [eps] of the bound, and if none does the bound was not
-    least. A sequence growing from some index on stays above its term
-    there, and one shrinking stays below.
+    least. A sequence growing at each step grows between any two
+    indices, and one shrinking at each step shrinks; one growing from
+    some index on stays above its term there, and one shrinking stays
+    below.
 
     Original. The statements follow Rocq Stdlib's Rseries.v and
     SeqProp.v in name ([Un_growing], [EUn], [growing_cv]) with the
@@ -12,7 +14,7 @@
     copied.
 
     Contents:
-    1. Growing sequences and their terms
+    1. Growing and shrinking sequences and their terms
     2. Monotone convergence
 
     Layer: Analysis.
@@ -28,7 +30,7 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist Com
 From Quince.Analysis Require Import Sequences.
 Local Open Scope hierarchy_scope.
 
-(** * 1. Growing sequences and their terms *)
+(** * 1. Growing and shrinking sequences and their terms *)
 
 Definition Un_growing (u : nat -> R) : Type := forall n : nat, u n ≤ u (S n).
 
@@ -42,6 +44,20 @@ Proof.
   - exact (Rle_refl _).
   - exact (Rle_trans _ _ _ IH (g m)).
 Qed.
+
+Definition Un_decreasing (u : nat -> R) : Type := forall n : nat, u (S n) ≤ u n.
+
+Example Un_decreasing_const (c : R) : Un_decreasing (fun _ => c) := fun n => Rle_refl c.
+
+Lemma Un_decreasing_le (u : nat -> R) (d : Un_decreasing u) (n m : nat) : (n <= m)%nat -> u m ≤ u n.
+Proof.
+  intro h. induction h as [| m h IH].
+  - exact (Rle_refl _).
+  - exact (Rle_trans _ _ _ (d m) IH).
+Qed.
+
+Example Un_decreasing_le_const (c : R) : c ≤ c
+  := Un_decreasing_le (fun _ => c) (Un_decreasing_const c) 1 3 _.
 
 (** Growing, or shrinking, from [T] on: every later term is beyond the
     term at [T]. *)
