@@ -201,10 +201,12 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Combinatorics/EulerParity.v` | original (the degrees and reach forced by an Eulerian walk; Mathlib `IsEulerian.even_degree_iff`, `card_odd_degree`, `connected_of_forall_not_isIsolated`) |
 | `theories/Combinatorics/EulerTrail.v` | original (a trail from the parity of the degrees, closed trails in even graphs; Hierholzer) |
 | `theories/Combinatorics/Eulerian.v` | original (Euler's theorem, the converse Mathlib's `Trails` leaves as a TODO; Hierholzer's splicing) |
-| `theories/Combinatorics/FinSubsets.v` | original (subsets of `Fin k` as maps to `Bool`: sizes, unions and intersections, search over all subsets; after Mathlib `Data.Finset.Card`) |
+| `theories/Combinatorics/FinSubsets.v` | original (subsets of `Fin k` as maps to `Bool`: sizes, unions and intersections, splits by a test, search over all subsets; after Mathlib `Data.Finset.Card`) |
 | `theories/Combinatorics/HallCondition.v` | original (neighbourhoods, Hall's condition, decided; systems of distinct representatives give it) |
 | `theories/Combinatorics/HallRemove.v` | original (one of two members of a set can be removed keeping Hall's condition, by submodularity of the neighbourhood sizes) |
 | `theories/Combinatorics/Hall.v` | original (Hall's theorem by induction on the total size; statement after Mathlib `Combinatorics.Hall.Finite`, whose proof by tight sets is not followed) |
+| `theories/Combinatorics/Ramsey.v` | original (homogeneous subsets inside a subset; Erdős–Szekeres's bound `nat_choose (s + t) s` by induction through a member's neighbours and non-neighbours; agda-unimath `univalent-combinatorics.ramsey-theory` states Ramsey sets without proofs, Mathlib has no finite graph Ramsey theorem) |
+| `theories/Combinatorics/RamseyFive.v` | original (a test checked on all subsets of `Fin m`, homogeneity tested by search; the 5-cycle has no triangle and no independent triple, so `R(3, 3) = 6`) |
 
 Notes:
 

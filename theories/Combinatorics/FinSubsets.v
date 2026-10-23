@@ -1,7 +1,9 @@
 (** Subsets of [Fin k] as maps to [Bool]. The size of a subset counts
     its members; a subset inside another is no larger, two distinct
     members make the size at least two, and the sizes of a union and
-    an intersection add up to the sizes of the two sets. Search finds a
+    an intersection add up to the sizes of the two sets, as do those of
+    the members passing a test and the members failing it; the whole of
+    [Fin k] has size [k]. Search finds a
     member of a subset of non-zero size, and two distinct members of
     one of size at least two. Whether some
     index of [Fin m] satisfies a boolean test is a boolean, true
@@ -87,6 +89,21 @@ Lemma subset_size_union_inter {k : nat} (X Y : Fin k -> Bool)
 Proof.
   unfold subset_size. refine ((sum_fin_plus k _ _)^ @ _ @ sum_fin_plus k _ _).
   apply sum_fin_ext. intro y. destruct (X y), (Y y); reflexivity.
+Qed.
+
+(** A test splits a subset into the members passing it and the rest. *)
+Lemma subset_size_split {k : nat} (X P : Fin k -> Bool)
+  : subset_size (fun i => andb (X i) (P i))
+    + subset_size (fun i => andb (X i) (negb (P i))) = subset_size X.
+Proof.
+  unfold subset_size. refine ((sum_fin_plus k _ _)^ @ _).
+  apply sum_fin_ext. intro y. destruct (X y), (P y); reflexivity.
+Qed.
+
+Lemma subset_size_full (n : nat) : subset_size (fun _ : Fin n => true) = n.
+Proof.
+  induction n as [| n IH]; [reflexivity |].
+  exact (ap (fun m => m + 1) IH @ nat_add_comm _ 1).
 Qed.
 
 (** Two distinct members make a subset of size at least two. *)
