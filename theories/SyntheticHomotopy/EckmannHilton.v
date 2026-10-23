@@ -9,7 +9,7 @@
     under [q]", and [eckmann_hilton' q p] is the inverse of
     [eckmann_hilton p q], so the two 3-loops are inverse. This is not
     the syllepsis, which relates [eckmann_hilton p q] to
-    [eckmann_hilton q p] for 3-loops (Coq-HoTT's [eh_V]).
+    [eckmann_hilton q p] for 3-loops (SyntheticHomotopy/Syllepsis's [eh_V]).
 
     Adapted from agda-unimath (commit 75518656), modules
     synthetic-homotopy-theory.loop-spaces
