@@ -21,14 +21,14 @@
 
     Layer: SyntheticHomotopy.
     Dependencies: Hierarchy Suspension; Quince SyntheticHomotopy
-    SuspensionFunctor, JoinCore, JoinFunctor, JoinEmpty, JoinAssoc; HoTT
-    Basics, Types, Pointed.Core, Pointed.pEquiv, Spaces.Spheres,
-    Spaces.Nat.Core.
+    SuspensionFunctor, Spheres, JoinCore, JoinFunctor, JoinEmpty, JoinAssoc; HoTT
+    Basics, Types, Pointed.Core, Pointed.pEquiv, Spaces.Nat.Core.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Pointed.Core Pointed.pEquiv Spaces.Spheres Spaces.Nat.Core.
+From HoTT Require Import Basics Types Pointed.Core Pointed.pEquiv Spaces.Nat.Core.
+From Quince.SyntheticHomotopy Require Import Spheres.
 From Quince.Hierarchy Require Import Suspension.
 From Quince.SyntheticHomotopy Require Import SuspensionFunctor.
 From Quince.SyntheticHomotopy Require Import JoinCore JoinFunctor

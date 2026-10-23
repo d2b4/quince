@@ -125,7 +125,7 @@ Spaces/No/Negation	58	-
 Spaces/Pos	2	-	aggregator
 Spaces/Pos/Core	339	-
 Spaces/Pos/Spec	239	-
-Spaces/Spheres	262	imported
+Spaces/Spheres	262	-
 Spaces/Torus/TorusEquivCircles	165	-
 Spaces/Torus/TorusHomotopy	53	-
 Spectra/Spectrum	28	-

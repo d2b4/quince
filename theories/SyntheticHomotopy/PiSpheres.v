@@ -21,7 +21,7 @@
     4. Vanishing above the truncation level
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy LoopsFunctor, Pi1, HomotopyGroup;
+    Dependencies: SyntheticHomotopy Spheres, LoopsFunctor, Pi1, HomotopyGroup;
     Algebra GroupHom, SubgroupFactor; Numbers Int; Hierarchy
     PointedTrunc, Operations, Monoid, AlgebraStructures; HoTT Basics,
     Types, Pointed, Truncations, Spaces.
@@ -31,7 +31,8 @@
 
 From HoTT Require Import Basics Types Pointed.Core Pointed.Loops Pointed.pEquiv.
 From HoTT Require Import Truncations.Core Truncations.Connectedness.
-From HoTT Require Import Spaces.Nat.Core Spaces.Int Spaces.Circle Spaces.Spheres.
+From HoTT Require Import Spaces.Nat.Core Spaces.Int Spaces.Circle.
+From Quince.SyntheticHomotopy Require Import Spheres.
 From Quince.Hierarchy Require Import PointedTrunc.
 From Quince.Hierarchy Require Import Operations Monoid AlgebraStructures.
 From Quince.Numbers Require Import Int.

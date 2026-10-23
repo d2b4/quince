@@ -26,17 +26,16 @@
 
     Layer: SyntheticHomotopy.
     Dependencies: Quince Hierarchy Suspension, Operations, Notations;
-    SyntheticHomotopy SuspensionFunctor, HSpace, HSpaceCoherent; HoTT
-    Basics, Types, Pointed.Core, Cubical.DPath, Cubical.PathSquare,
-    Spaces.Spheres.
+    SyntheticHomotopy SuspensionFunctor, Spheres, HSpace, HSpaceCoherent;
+    HoTT Basics, Types, Pointed.Core, Cubical.DPath, Cubical.PathSquare.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Pointed.Core Cubical.DPath
-  Cubical.PathSquare Spaces.Spheres.
+  Cubical.PathSquare.
 From Quince.Hierarchy Require Import Suspension.
-From Quince.SyntheticHomotopy Require Import SuspensionFunctor.
+From Quince.SyntheticHomotopy Require Import SuspensionFunctor Spheres.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.SyntheticHomotopy Require Import HSpace HSpaceCoherent.
 
