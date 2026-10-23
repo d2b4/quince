@@ -5,9 +5,11 @@ maintain status columns. Pitfalls met while proving are in
 [pitfalls.md](pitfalls.md), not here.
 
 - 2026-10-22: owner decision of 2026-10-22, synthetic homotopy theory
-  (relayed by another session; not yet scheduled, and the owner set no
-  priority against that day's owner-decision rows, so the selection
-  rules order it). Decision: (1) the algebraic top of Coq-HoTT's
+  (relayed by another session). Scheduled 2026-10-22: part (a) is
+  known defect S0-1 in the concept map, parts (b) and (d) are the rows
+  of section 31 (`docs/concept-map/31-synthetic-homotopy.md`), and
+  `selecting-sources.md` takes them after the 21 owner-decision rows of
+  2026-10-22. Decision: (1) the algebraic top of Coq-HoTT's
   `Homotopy` moves from kernel to re-prove: `HomotopyGroup`,
   `ClassifyingSpace` (with `ClassifyingSpace/Core`, `Maps`), `EMSpace`,
   `Hopf`, `PiSpheres`, `WhiteheadsPrinciple`, `Bouquet`, as a new node

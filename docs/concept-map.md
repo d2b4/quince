@@ -656,7 +656,7 @@ in Rocq.
 | Implicit bias: gradient descent on separable logistic regression converges in direction to the maximum-margin separator | absent | Original, following Soudry et al., JMLR 2018, Lemma 1 and Theorems 3 and 9; needs section 14's gradient descent (a) and section 12's Hilbert spaces (b); [hint](hints/21-deep-networks.md) |
 | Far targets: convergence of gradient descent for over-parametrised networks; the neural tangent kernel | absent | Original, following Du et al., ICLR 2019, Theorem 4.1, and Jacot, Gabriel and Hongler (2018), Theorems 1 and 2; needs the feedforward row, section 14's gradient descent (b), section 22's normal family for Gaussian vectors, and matrix concentration, which no row holds; [hint](hints/21-deep-networks.md) |
 
-## 22–30. Sections in their own files
+## 22–31. Sections in their own files
 
 Each of these sections is one file under [concept-map/](concept-map/), so
 that the map grows by small files. They follow the same states, order and
@@ -674,6 +674,7 @@ are under [literature/](literature/README.md).
 | 28. Partial differential equations | `theories/PDE/` | [28-pde.md](concept-map/28-pde.md) |
 | 29. Synthetic and categorical differential geometry | `theories/Synthetic/` | [29-synthetic-differential-geometry.md](concept-map/29-synthetic-differential-geometry.md) |
 | 30. Analytic combinatorics | `theories/AnalyticCombinatorics/` | [30-analytic-combinatorics.md](concept-map/30-analytic-combinatorics.md) |
+| 31. Synthetic homotopy theory | `theories/SyntheticHomotopy/` | [31-synthetic-homotopy.md](concept-map/31-synthetic-homotopy.md) |
 
 ## Open foundation gaps, taken after defects and before new nodes
 
@@ -718,4 +719,22 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+Recorded by the owner's decision of 2026-10-22 on synthetic homotopy
+theory.
+
+- **S0-1. The kernel line admits the algebraic top of Coq-HoTT's
+  `Homotopy`.** `docs/standards/kernel.md` lists all of `Homotopy` as
+  kernel and `KERNEL_MODULES` in `scripts/check_standards.py` accepts
+  every module under it, but the decision moves `HomotopyGroup`,
+  `ClassifyingSpace` (with `ClassifyingSpace/Core`, `Maps`), `EMSpace`,
+  `Hopf`, `PiSpheres`, `WhiteheadsPrinciple` and `Bouquet` to
+  re-prove (section 31). Fix: split `Homotopy` in kernel.md's table,
+  keeping `Suspension`, `Join`, `IdentitySystems`, `NullHomotopy`,
+  `ExactSequence` and the other modules not named; make the standards
+  check refuse a Quince import of a moved module, with a test in
+  `scripts/test_check_standards.py`. Checked against Coq-HoTT
+  `fd312335` on 2026-10-22: no Quince file imports a moved module
+  (Quince's `Homotopy` imports are `ExactSequence`, `IdentitySystems`
+  and `Suspension`); the only kernel module loading one is
+  `Spaces/Torus/TorusHomotopy`, an internal load the check must still
+  allow, as it allows `Pointed` loading `WildCat`.

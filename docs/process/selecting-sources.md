@@ -42,6 +42,15 @@ Take the highest item in this order that is not blocked:
    its own prerequisites. Reviews, defects and foundation gaps still
    come first. Remove this part of the clause when the last of them
    lands.
+   Since 2026-10-22, by the owner's decision of that day on synthetic
+   homotopy theory, the absent rows marked "synthetic homotopy decision
+   2026-10-22" (section 31,
+   [31-synthetic-homotopy.md](../concept-map/31-synthetic-homotopy.md))
+   come after the 21 rows of the owner decision of 2026-10-22 above and
+   before every other absent node, in dependency order. Reviews, defects
+   and foundation gaps still come first; the kernel split, known defect
+   S0-1, is a defect and lands before them. Remove this part of the
+   clause when the last of them lands.
 
 When the chosen node's map row links a hint in [docs/hints/](../hints/README.md), read the hint before writing the plan.
 

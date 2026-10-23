@@ -333,3 +333,8 @@ entry when the tool is fixed so that the trap is gone.
   although the law holds by reflexivity; state it as an instance
   proved by `constructor; intros x y; reflexivity` and name it in the
   pair (2026-10-22, `Algebra/AbSESPullbackFunctor`).
+- A `transport` whose motive leaves the left side of `≤` a hole,
+  `(fun w => _ ≤ w)`, can make unification unfold a definition such
+  as `ip_norm` into its body and overflow the stack; give the motive's
+  left side, or the path's type, explicitly (2026-10-22,
+  `LinearAlgebra/InnerProductNorm`).

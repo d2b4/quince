@@ -1,0 +1,24 @@
+# 31. Synthetic homotopy theory (`theories/SyntheticHomotopy/`)
+
+Added by the owner's decision of 2026-10-22 on synthetic homotopy
+theory. The algebraic top of Coq-HoTT's `Homotopy` (`HomotopyGroup`,
+`ClassifyingSpace`, `EMSpace`, `Hopf`, `PiSpheres`,
+`WhiteheadsPrinciple`, `Bouquet`) is re-proved here onto Quince's
+groups; the rest of the kernel line stays (known defect S0-1, in
+[../concept-map.md](../concept-map.md), moves the line first). Rows are
+in dependency order; each is marked "synthetic homotopy decision
+2026-10-22", which [selecting-sources.md](../process/selecting-sources.md)
+orders after the 21 rows of the owner decision of 2026-10-22.
+
+| Node | State | Sources |
+| --- | --- | --- |
+| Homotopy groups (a): `π_n` of a pointed type, a pointed set for `n = 0`, a group on `Hierarchy/AlgebraStructures`' `Group` for `n ≥ 1`, abelian (its `AbGroup`) for `n ≥ 2`; functoriality and the long exact sequence of a fibration | absent | Coq-HoTT `Homotopy/HomotopyGroup` (408 lines, needs `AbGroups`), re-proved; needs S0-1; synthetic homotopy decision 2026-10-22 |
+| Homotopy groups (b): the classifying space `B G` of a group and maps between them; agreement with section 9's higher groups (`Algebra/OoGroup`, Coq-HoTT `Universes/BAut`) for a set-level `G`, the node's coherence check | absent | Coq-HoTT `Homotopy/ClassifyingSpace/Core` (678 lines), `Maps` (217), re-proved; needs (a); synthetic homotopy decision 2026-10-22 |
+| Homotopy groups (c): Whitehead's principle for truncated types; `π_k` of spheres below their dimension, `π_1 S¹ = ℤ` | absent | Coq-HoTT `Homotopy/WhiteheadsPrinciple` (109 lines), `PiSpheres` (118, needs `Groups/ShortExactSequence`, `AbGroups/Z`), re-proved; needs (a); synthetic homotopy decision 2026-10-22 |
+| Homotopy groups (d): Eilenberg–Mac Lane spaces `K(G, n)`, the Hopf fibration, bouquets of circles and free groups | absent | Coq-HoTT `Homotopy/EMSpace` (425 lines), `Hopf` (181), `Bouquet` (76, `FreeGroup`), re-proved; needs (b), (c); synthetic homotopy decision 2026-10-22 |
+| Eckmann–Hilton: the two compositions on `Ω² A` agree and commute; double loop spaces | absent | agda-unimath (MIT; gate passed) `eckmann-hilton-argument`, `double-loop-spaces`; HoTT Book, first edition, Theorem 2.1.6; needs the kernel only; synthetic homotopy decision 2026-10-22 |
+| Descent for the circle and its universal cover | absent | agda-unimath `descent-circle`, `universal-cover-circle`; HoTT Book §8.1; needs the kernel only; synthetic homotopy decision 2026-10-22 |
+| Descent and the flattening lemma for pushouts and sequential colimits | absent | agda-unimath `descent-pushouts`, `flattening-lemma-pushouts`, `descent-sequential-colimits`; HoTT Book §6.12; needs the kernel only; synthetic homotopy decision 2026-10-22 |
+| Cofibers of maps and coequalizers | absent | agda-unimath `cofibers-of-maps`, `coequalizers`; needs the kernel only; synthetic homotopy decision 2026-10-22 |
+| Acyclic maps and types; Hatcher's acyclic type | absent | agda-unimath `acyclic-types`, `hatchers-acyclic-type`; needs Homotopy groups (a)–(d); synthetic homotopy decision 2026-10-22 |
+| Prespectra and spectra | absent | agda-unimath `prespectra`, `spectra`; needs Homotopy groups (a)–(d); synthetic homotopy decision 2026-10-22 |
