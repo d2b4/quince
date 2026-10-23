@@ -5,7 +5,7 @@
     kernel's [nat_choose]; the row sum of Pascal's triangle as the
     corollary at a = b = 1.
 
-    Original. The kernel's Spaces.Nat.Binomial supplies [nat_choose]
+    Original. Combinatorics/BinomialCoefficient supplies [nat_choose]
     and its vanishing above the diagonal; the statement shape is
     Mathlib's [add_pow]; nothing is copied.
 
@@ -16,12 +16,13 @@
     4. Examples on the two-element ring
 
     Layer: Combinatorics.
-    Dependencies: Hierarchy Operations, Notations, Monoid, Ring,
+    Dependencies: BinomialCoefficient; Hierarchy Operations, Notations, Monoid, Ring,
     OrderedRing, RangeSum, Power, HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Nat.Binomial.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Combinatorics Require Import BinomialCoefficient.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring OrderedRing RangeSum
   Power.
 Local Open Scope hierarchy_scope.

@@ -20,11 +20,12 @@
     Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Pow, Sum;
     Analysis FunctionLimits, Derivatives, ChainRule; Hierarchy
     Operations, Notations, Ring, OrderedRing; HoTT Basics, Types,
-    Spaces.Nat.
+    Spaces.Nat; Combinatorics Factorial.
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Nat.Factorial.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Combinatorics Require Import Factorial.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing.
 From Quince.Hierarchy Require Ring.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow Sum.

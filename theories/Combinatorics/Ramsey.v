@@ -26,17 +26,16 @@
     3. Ramsey's theorem
 
     Layer: Combinatorics.
-    Dependencies: ListSum, FiniteSum, FinSearch, SimpleGraph,
+    Dependencies: BinomialCoefficient, ListSum, FiniteSum, FinSearch, SimpleGraph,
     GraphDelete, GraphWalks, EulerParity, FinSubsets, Hierarchy
     Operations, Notations, Monoid; HoTT Basics, Types, Spaces.Nat,
     Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Nat.Binomial
-  Spaces.Finite.Fin.
+From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Monoid.
-From Quince.Combinatorics Require Import ListSum FiniteSum FinSearch
+From Quince.Combinatorics Require Import BinomialCoefficient ListSum FiniteSum FinSearch
   SimpleGraph GraphDelete GraphWalks EulerParity FinSubsets.
 
 (** The natural numbers as the carrier of the sums, as in

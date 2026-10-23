@@ -7,21 +7,22 @@
 
     Source: StatProofBook, definitions shared by the binomial proofs in
     this directory (P97, P23, P302); no single page. [C] is the
-    kernel's [nat_choose] cast to the reals rather than a quotient of
-    factorials, so absorption follows from Pascal's rule by induction.
+    [nat_choose] of Combinatorics/BinomialCoefficient cast to the reals
+    rather than a quotient of factorials, so absorption follows from
+    Pascal's rule by induction.
     Layer: StatsBook.
     Dependencies: Hierarchy/Ring, RangeSum, Power;
-    Combinatorics/Binomial;
+    Combinatorics/BinomialCoefficient, Binomial;
     Reals/Axioms, Ring, Order, Inequalities, Sum, Pow;
     StatsBook/StatsLibPMF.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Nat.Binomial.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring RangeSum
  Power.
-From Quince.Combinatorics Require Import Binomial.
+From Quince.Combinatorics Require Import BinomialCoefficient Binomial.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Sum Pow.
 From Quince.StatsBook Require Import StatsLibPMF.
 Local Open Scope hierarchy_scope.

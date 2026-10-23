@@ -113,9 +113,9 @@ Spaces/List/Paths	89	imported
 Spaces/List/Theory	1163	imported
 Spaces/Nat	6	-	aggregator
 Spaces/Nat/Arithmetic	254	-
-Spaces/Nat/Binomial	136	imported
+Spaces/Nat/Binomial	136	-
 Spaces/Nat/Division	1189	imported
-Spaces/Nat/Factorial	95	imported
+Spaces/Nat/Factorial	95	loaded
 Spaces/Nat/Paths	39	-
 Spaces/NatSeq/Core	59	imported
 Spaces/NatSeq/UStructure	72	-

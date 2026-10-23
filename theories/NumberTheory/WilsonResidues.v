@@ -14,17 +14,18 @@
 
     Layer: NumberTheory.
     Dependencies: IntDivides, IntResidue, PrimeDivides, IntMod,
-    IntModFinite; Combinatorics ListSum, ListNoDup; Algebra
+    IntModFinite; Combinatorics ListSum, ListNoDup,
+    Factorial; Algebra
     QuotientGroup, IdealGenerated, QuotientRing, Divisibility; Numbers
     Int, IntAbs; Hierarchy Operations, Notations; HoTT Basics, Types,
     Spaces.Nat, Spaces.Int, Spaces.List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Nat.Division Spaces.Nat.Factorial
+From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Nat.Division
   Spaces.Int Spaces.List.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Combinatorics Require Import ListSum ListNoDup.
+From Quince.Combinatorics Require Import ListSum ListNoDup Factorial.
 From Quince.Numbers Require Import Int.
 From Quince.Algebra Require Import QuotientGroup IdealGenerated QuotientRing Divisibility.
 From Quince.Numbers Require Import IntAbs.
