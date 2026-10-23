@@ -18,17 +18,17 @@
 
     Layer: SyntheticHomotopy.
     Dependencies: SyntheticHomotopy LoopsFunctor, HomotopyGroup,
-    HomotopyLES; Algebra GroupHom, OoGroup, GroupExact; Hierarchy
-    AlgebraStructures; HoTT Basics, Types, Pointed, Truncations,
-    Modalities, Homotopy.ExactSequence.
+    IdentityModality, ExactSequence, ConnectingMap, HomotopyLES; Algebra
+    GroupHom, OoGroup, GroupExact; Hierarchy AlgebraStructures; HoTT
+    Basics, Types, Pointed, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types Pointed.Core Pointed.Loops Truncations.Core
-  Modalities.Identity Homotopy.ExactSequence.
+From HoTT Require Import Basics Types Pointed.Core Pointed.Loops Truncations.Core.
 From Quince.Hierarchy Require Import AlgebraStructures.
 From Quince.Algebra Require Import GroupHom OoGroup GroupExact.
-From Quince.SyntheticHomotopy Require Import LoopsFunctor HomotopyGroup HomotopyLES.
+From Quince.SyntheticHomotopy Require Import LoopsFunctor HomotopyGroup IdentityModality
+  ExactSequence ConnectingMap HomotopyLES.
 
 Local Open Scope pointed_scope.
 

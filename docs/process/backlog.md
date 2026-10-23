@@ -202,3 +202,16 @@ maintain status columns. Pitfalls met while proving are in
   initiality would make the result unconditional. Also, in a file that
   opens `pointed_scope`, `A * B` is the pointed product: write
   `(A * B)%type` for a product of types.
+- 2026-10-23: section 32's Suspensions (b4b2) is blocked by the layer
+  table: `Hierarchy/BAutClassifying` (`FiberSeq`, `classify_fiberseq`)
+  and `Algebra/AbSESPullbackComplex`, `AbSESSixTermExt`,
+  `AbSESPullbackExact`, `AbSESPullbackFiberSeq` (`IsComplex`, `cxfib`,
+  `IsExact`, `purely`, `FiberSeq`) still import the kernel's
+  `Homotopy/ExactSequence` and `Modalities/Identity`, and neither
+  `Hierarchy/` nor `Algebra/` may import `SyntheticHomotopy/`, where
+  Quince's re-proofs live. A fix moves the loop-free part
+  (`IdentityModality`, `IsComplex`, `cxfib`, `pfib_cxfib`, `IsExact`
+  and its equivalence lemmas, `FiberSeq`, `classify_fiberseq`) into
+  `Hierarchy/` beside `PointedFiber` and `ObjectClassifier`, leaving
+  the loop and truncation lemmas in `SyntheticHomotopy/`; it needs a
+  plan of its own (or an owner decision on the layer table).

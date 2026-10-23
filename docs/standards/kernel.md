@@ -76,8 +76,11 @@ Quince's use; rerun it after a new pin. At the pin `fd312335`
 (computed 2026-10-23, after the seed decision): 221 modules in the
 kernel directories, 54,315 non-blank lines; 85 in the core; 2 exempt;
 134 outside, 125 besides the nine aggregators of `Require Export`
-lines, 25,813 lines. Of the 134, 26 are imported by a Quince file, 11
-only loaded by a kernel module Quince imports, and 97 unused.
+lines, 25,813 lines. Of the 134, 26 were imported by a Quince file, 11
+only loaded by a kernel module Quince imports, and 97 unused; the
+list's third column is kept current as rows switch their importers
+(`Homotopy/SuccessorStructure`, switched by section 32's Suspensions
+(b4b1), is now only loaded).
 
 The core loads some modules of re-prove directories (`Pointed/Core`
 loads `WildCat`); as before, that is Coq-HoTT's business and does not

@@ -31,10 +31,10 @@
     4. Freudenthal for H-spaces and Licata–Finster
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy SuspensionFunctor, HSpace,
+    Dependencies: SyntheticHomotopy SuspensionFunctor, ConnectingMap, HSpace,
     HSpaceHomotopy, PointedSusp, JoinCore; Hierarchy Suspension,
     PointedTrunc, Operations, Notations; HoTT Basics, Types, Pointed
-    (Core, Loops, pEquiv), Homotopy.ExactSequence, Colimits.Pushout,
+    (Core, Loops, pEquiv), Colimits.Pushout,
     Truncations (Core, Connectedness, SeparatedTrunc),
     Modalities.Descent.
 
@@ -43,11 +43,11 @@
 
 From HoTT Require Import Basics Types.
 From HoTT Require Import Pointed.Core Pointed.Loops Pointed.pEquiv.
-From HoTT Require Import Homotopy.ExactSequence Colimits.Pushout.
+From HoTT Require Import Colimits.Pushout.
 From HoTT Require Import Truncations.Core Truncations.Connectedness Truncations.SeparatedTrunc.
 From HoTT Require Import Modalities.Descent.
 From Quince.Hierarchy Require Import Suspension.
-From Quince.SyntheticHomotopy Require Import SuspensionFunctor.
+From Quince.SyntheticHomotopy Require Import SuspensionFunctor ConnectingMap.
 From Quince.Hierarchy Require Import PointedTrunc.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.SyntheticHomotopy Require Import HSpace HSpaceHomotopy PointedSusp JoinCore.

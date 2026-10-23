@@ -31,14 +31,13 @@
     3. The Hopf fibration and [π_3 S²]
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy SuspensionFunctor, HSpace, HSpaceS1,
+    Dependencies: SyntheticHomotopy SuspensionFunctor, FiberSequence, HSpace, HSpaceS1,
     PointedSusp, LoopsFunctor, Pi1, HomotopyGroup, HomotopyGroupConnMap,
     Spheres, PiSpheres, Hopf, JoinCore, JoinSusp, HomotopyLES, HomotopyLESGroups,
     EMSpace; Algebra GroupHom, SubgroupFactor, KernelImage, GroupExact;
     Hierarchy Suspension, Monoid, AlgebraStructures; HoTT Basics, Types,
     HFiber, Pointed (Core, Loops, pEquiv), Truncations (Core,
-    Connectedness), Spaces.Nat.Core, Homotopy.ExactSequence,
-    Universes.HSet.
+    Connectedness), Spaces.Nat.Core, Universes.HSet.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
@@ -47,9 +46,9 @@ From HoTT Require Import Basics Types HFiber Pointed.Core Pointed.Loops Pointed.
 From HoTT Require Import Truncations.Core Truncations.Connectedness.
 From HoTT Require Import Spaces.Nat.Core.
 From Quince.SyntheticHomotopy Require Import Spheres.
-From HoTT Require Import Homotopy.ExactSequence Universes.HSet.
+From HoTT Require Import Universes.HSet.
 From Quince.Hierarchy Require Import Suspension.
-From Quince.SyntheticHomotopy Require Import SuspensionFunctor.
+From Quince.SyntheticHomotopy Require Import SuspensionFunctor FiberSequence.
 From Quince.Hierarchy Require Import Monoid AlgebraStructures.
 From Quince.Algebra Require Import GroupHom SubgroupFactor KernelImage GroupExact.
 From Quince.SyntheticHomotopy Require Import HSpace HSpaceS1 PointedSusp LoopsFunctor Pi1

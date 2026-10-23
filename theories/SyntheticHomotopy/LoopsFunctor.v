@@ -106,6 +106,13 @@ Proof.
   - reflexivity.
 Defined. (* data: a pointed homotopy *)
 
+Definition ploops_fun_idmap_htpy (A : pType) : ploops_fun (@pmap_idmap A) ==* pmap_idmap.
+Proof.
+  snapply Build_pHomotopy.
+  - intro p. unfold loops_fun. simpl. exact (concat_1p _ @ concat_p1 _ @ ap_idmap p).
+  - reflexivity.
+Defined. (* data: a pointed homotopy *)
+
 (** * 3. Iterated loops *)
 
 Fixpoint iloops_fun (n : nat) {X Y : pType} (f : X ->* Y)

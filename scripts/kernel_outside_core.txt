@@ -55,7 +55,7 @@ Homotopy/Join/JoinAssoc	391	-
 Homotopy/Join/JoinSusp	78	-
 Homotopy/Join/TriJoin	789	-
 Homotopy/Smash	390	-
-Homotopy/SuccessorStructure	216	imported
+Homotopy/SuccessorStructure	216	loaded
 Homotopy/Suspension	579	loaded
 Homotopy/Syllepsis	926	-
 Homotopy/Wedge	407	-
