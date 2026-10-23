@@ -133,21 +133,20 @@ Section Singletons.
 
   Context `{Funext} {X : Type} `{DecidablePaths X}.
 
-  Definition singleton (a : X) : X -> HProp := fun x => Build_HProp (x = a).
-
-  Example singleton_at (a x : X) : singleton a x = Build_HProp (x = a) := idpath.
+  (** The singletons are Hierarchy/Subsets' [singleton]. *)
+  Example singleton_at (a x : X) : singleton a x = Build_HProp (a = x) := idpath.
 
   Global Instance isbase_singleton : IsBase singleton.
   Proof.
     split.
     - intro x. exact (tr (x; idpath)).
     - intros j k x bj bk. refine (tr (x; (idpath, fun y w => _))).
-      change (y = x) in w. destruct w. exact (bj, bk).
+      change (x = y) in w. destruct w. exact (bj, bk).
   Qed.
 
   Lemma open_singleton_all (U : X -> HProp) : @is_open X (open_base singleton) U.
   Proof.
-    intros x u. refine (tr (x; (idpath, fun y w => _))). change (y = x) in w. destruct w.
+    intros x u. refine (tr (x; (idpath, fun y w => _))). change (x = y) in w. destruct w.
     exact u.
   Qed.
 

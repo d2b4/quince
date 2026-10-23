@@ -95,11 +95,11 @@ Section Sierpinski.
   Qed.
 
   Theorem gch_injects_infinite (X : HSet)
-    : GCH -> infinite X -> InjectsInto X (HN (Build_HSet (power_type X))).
+    : GCH -> infinite X -> InjectsInto X (HN (Build_HSet (X -> HProp))).
   Proof.
     intros gch hX.
     refine (InjectsInto_trans _ _ _ (tr (injection_power X)) _).
-    apply (sierpinski_step (Build_HSet (power_type X)) HN_bound gch).
+    apply (sierpinski_step (Build_HSet (X -> HProp)) HN_bound gch).
     - exact (infinite_inject _ _ hX (injection_power X)).
     - intros n. cbn. rewrite !power_iterated_shift.
       exact (path_infinite_power (Build_HSet (power_iterated X n))
@@ -108,7 +108,7 @@ Section Sierpinski.
   Qed.
 
   Theorem gch_injects (X : HSet)
-    : GCH -> InjectsInto X (HN (Build_HSet (power_type (Build_HSet (nat + X))))).
+    : GCH -> InjectsInto X (HN (Build_HSet (Build_HSet (nat + X) -> HProp))).
   Proof.
     intros gch.
     refine (InjectsInto_trans _ (nat + X) _ (tr (inr; fun x y => path_sum_inr _)) _).
@@ -123,7 +123,7 @@ Theorem gch_choice `{Univalence} `{PropResizing} `{ExcludedMiddle}
   : GCH -> AxiomOfChoice.
 Proof.
   intros gch. apply wellordering_choice. intros X. apply tr.
-  exists (hartogs_number (Build_HSet (power_type (Build_HSet (nat + X))))).
+  exists (hartogs_number (Build_HSet (Build_HSet (nat + X) -> HProp))).
   exact (gch_injects (fun Y => Build_HSet (hartogs_number Y))
            (fun Y h => Trunc_rec (hartogs_number_no_injection Y) h)
            3 (fun Y => tr (hartogs_number_injection Y)) X gch).

@@ -1,21 +1,21 @@
-(** Power sets. The power type of [A] is [A → HProp], its subsets; it
-    is a set under Univalence. With propositional resizing a set
-    injects into its power type, by sending [x] to the singleton
+(** Power sets. The power type of [A] is [A → HProp], its subsets as
+    Hierarchy/Subsets has them; it is a set under Univalence. With
+    propositional resizing a set injects into its power type, by sending [x] to the singleton
     [{y | x = y}] resized into the universe of [HProp]. Iterating the
     power type [n] times gives a set that [X] injects into, and is
     infinite when [X] is.
 
-    Re-proved from Coq-HoTT Sets.Powers ([power_type],
-    [Injection_power], [power_iterated], [power_iterated_shift],
-    [hset_power], [hset_power_iterated], [Injection_power_iterated],
-    [infinite_inject], [infinite_power_iterated]); Dominik Kirst.
-    [Injection], [InjectsInto] and [infinite] are the
-    kernel's, from Spaces.Card. The set-ness of the power type is the
-    kernel's instance for [HProp] under Univalence, where Coq-HoTT
-    proves it again.
+    Re-proved from Coq-HoTT Sets.Powers ([Injection_power],
+    [power_iterated], [power_iterated_shift], [hset_power_iterated],
+    [Injection_power_iterated], [infinite_inject],
+    [infinite_power_iterated]); Dominik Kirst. Its [power_type A] is
+    written [A -> HProp], and its [hset_power], the set-ness of the
+    power type, is the kernel's instance for [HProp] under Univalence.
+    [Injection], [InjectsInto] and [infinite] are the kernel's, from
+    Spaces.Card.
 
     Contents:
-    1. The power type
+    1. A set in its power type
     2. Iterated powers
 
     Layer: OrderTheory.
@@ -28,19 +28,10 @@
 From HoTT Require Import Basics Types Universes.TruncType Universes.Smallness
   Spaces.Nat.Core Spaces.Card.
 
-(** * 1. The power type *)
-
-(** The subsets of [A], as propositions on it. *)
-Definition power_type (A : Type) : Type := A -> HProp.
-
-Example power_type_bool_true : power_type Bool
-  := fun b => Build_HProp (b = true).
-
-Global Instance ishset_power_type `{Univalence} (X : Type) : IsHSet (power_type X).
-Proof. unfold power_type. exact _. Qed.
+(** * 1. A set in its power type *)
 
 (** The singleton of [x], resized into the universe of [HProp]. *)
-Definition power_singleton `{PropResizing} {X : Type} `{IsHSet X} (x : X) : power_type X
+Definition power_singleton `{PropResizing} {X : Type} `{IsHSet X} (x : X) : X -> HProp
   := fun y => Build_HProp (smalltype (x = y)).
 
 Example power_singleton_self `{PropResizing} {X : Type} `{IsHSet X} (x : X)
@@ -49,7 +40,7 @@ Example power_singleton_self `{PropResizing} {X : Type} `{IsHSet X} (x : X)
 
 (** A set injects into its power type. *)
 Lemma injection_power `{PropResizing} (X : Type) `{IsHSet X}
-  : Injection X (power_type X).
+  : Injection X (X -> HProp).
 Proof.
   exists power_singleton. intros x x' e.
   apply (equiv_smalltype (x = x')).
@@ -60,13 +51,14 @@ Qed.
 (** * 2. Iterated powers *)
 
 (** The [n]-fold power type of [X]. *)
-Definition power_iterated (X : Type) (n : nat) : Type := nat_iter n power_type X.
+Definition power_iterated (X : Type) (n : nat) : Type
+  := nat_iter n (fun A => A -> HProp) X.
 
 Example power_iterated_two (X : Type)
-  : power_iterated X 2 = power_type (power_type X) := idpath.
+  : power_iterated X 2 = ((X -> HProp) -> HProp) := idpath.
 
 Definition power_iterated_shift (X : Type) (n : nat)
-  : power_iterated (power_type X) n = power_type (power_iterated X n)
+  : power_iterated (X -> HProp) n = (power_iterated X n -> HProp)
   := (nat_iter_succ_r _ _ _)^.
 
 Global Instance ishset_power_iterated `{Univalence} (X : Type) `{IsHSet X} (n : nat)
@@ -74,7 +66,7 @@ Global Instance ishset_power_iterated `{Univalence} (X : Type) `{IsHSet X} (n : 
 Proof.
   destruct n as [|n].
   - exact _.
-  - exact (ishset_power_type _).
+  - change (IsHSet (power_iterated X n -> HProp)). exact _.
 Qed.
 
 Lemma injection_power_iterated `{Univalence} `{PropResizing} (X : Type) `{IsHSet X}

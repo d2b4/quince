@@ -25,7 +25,7 @@
     3. The power set of [X] injecting into [X + Y]
 
     Layer: OrderTheory.
-    Dependencies: PowerSets, CardinalEquivalences; HoTT Basics, Types,
+    Dependencies: CardinalEquivalences; HoTT Basics, Types,
     Universes.TruncType, Universes.Smallness, Truncations.Core,
     Spaces.Card.
 
@@ -34,7 +34,7 @@
 
 From HoTT Require Import Basics Types Universes.TruncType Universes.Smallness
   Truncations.Core Spaces.Card.
-From Quince.OrderTheory Require Import PowerSets CardinalEquivalences.
+From Quince.OrderTheory Require Import CardinalEquivalences.
 
 (** * 1. Cantor's theorem for maps and relations *)
 
@@ -60,12 +60,12 @@ Qed.
 (** A relation from [X] to its subsets, functional up to mere
     equality, misses a subset: the subset of the [x] outside every
     subset related to [x]. *)
-Lemma cantor_rel `{PropResizing} `{Funext} (X : Type) (R : X -> power_type X -> HProp)
+Lemma cantor_rel `{PropResizing} `{Funext} (X : Type) (R : X -> (X -> HProp) -> HProp)
   : (forall x p p', R x p -> R x p' -> merely (p = p'))
-    -> {p : power_type X & forall x, ~ R x p}.
+    -> {p : X -> HProp & forall x, ~ R x p}.
 Proof.
   intros hR.
-  pose (pc x := Build_HProp (smalltype (forall p : power_type X, R x p -> ~ p x))).
+  pose (pc x := Build_HProp (smalltype (forall p : X -> HProp, R x p -> ~ p x))).
   exists pc. intros x h.
   assert (hpc : pc x <-> ~ pc x).
   { split.

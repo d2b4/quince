@@ -412,3 +412,10 @@ entry when the tool is fixed so that the trap is gone.
   past a 4 GB memory cap; state the unfolding once as an
   `Example ... := idpath` and rewrite with it instead (2026-10-23,
   `SyntheticHomotopy/Bouquet`'s `equiv_pi1bouquet_rec_apply`).
+- Whether the kernel's `irreflexivity` takes its relation as an
+  explicit argument depends on what the file imports: in
+  `OrderTheory/SegmentImages`, `irreflexivity lt b' r'` stopped
+  elaborating ("of type Empty cannot be applied") when the imports
+  changed to `Hierarchy/Subsets` in place of `PowerSets`. Write
+  `irreflexivity (R := lt) x`, which works under either set of
+  imports (2026-10-23, the S3-6 fix).

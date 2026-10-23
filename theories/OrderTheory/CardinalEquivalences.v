@@ -21,7 +21,7 @@
     3. Infinite sets
 
     Layer: OrderTheory.
-    Dependencies: PowerSets; HoTT Basics, Types, Universes.TruncType,
+    Dependencies: HoTT Basics, Types, Universes.TruncType,
     Truncations.Core, ExcludedMiddle, HIT.unique_choice,
     Spaces.Nat.Core, Spaces.Card.
 
@@ -30,7 +30,6 @@
 
 From HoTT Require Import Basics Types Universes.TruncType Truncations.Core
   ExcludedMiddle HIT.unique_choice Spaces.Nat.Core Spaces.Card.
-From Quince.OrderTheory Require Import PowerSets.
 
 Section Paths.
   Context `{Univalence}.
@@ -141,9 +140,9 @@ Section Paths.
   Qed.
 
   Theorem path_infinite_power (X : HSet)
-    : infinite X -> (power_type X + power_type X) = power_type X.
+    : infinite X -> ((X -> HProp) + (X -> HProp)) = (X -> HProp).
   Proof.
-    intros h. unfold power_type.
+    intros h.
     refine (path_sum_bool _ @ _).
     refine (ap (fun T => T * (X -> HProp)) path_bool_subsingleton^ @ _).
     refine (path_sum_prod _ _ _ @ _).

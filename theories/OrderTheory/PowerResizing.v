@@ -26,7 +26,7 @@
 
     Layer: OrderTheory.
     Dependencies: Ordinal, Simulation, InitialSegment,
-    OrdinalOfOrdinals, PowerSets, Hierarchy Operations, Notations,
+    OrdinalOfOrdinals, Hierarchy Operations, Notations,
     Orders; HoTT Basics, Types, Universes.TruncType,
     Universes.Smallness, Truncations.Core, Spaces.Card.
 
@@ -37,7 +37,7 @@ From HoTT Require Import Basics Types Universes.TruncType Universes.Smallness
   Truncations.Core Spaces.Card.
 From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.OrderTheory Require Import Ordinal Simulation InitialSegment
-  OrdinalOfOrdinals PowerSets.
+  OrdinalOfOrdinals.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Changing the universe of a power set *)
@@ -63,10 +63,10 @@ Qed.
 
 (** The direct image of a subset along [f : C → B], resized. *)
 Definition power_morph `{PropResizing} `{Funext} {C B : Type} (f : C -> B)
-  : power_type C -> power_type B
+  : (C -> HProp) -> (B -> HProp)
   := fun p b => Build_HProp (smalltype (forall a, f a = b -> p a)).
 
-Example power_morph_idmap `{PropResizing} `{Funext} (p : power_type Bool)
+Example power_morph_idmap `{PropResizing} `{Funext} (p : Bool -> HProp)
   : power_morph idmap p true = Build_HProp (smalltype (forall a, a = true -> p a))
   := idpath.
 
@@ -75,7 +75,7 @@ Lemma injective_power_morph `{PropResizing} `{Univalence} {C B : Type}
   : IsInjective (power_morph f).
 Proof.
   (* [p a] is the image of [p] at [f a]. *)
-  assert (img : forall (p : power_type C) a, p a -> power_morph f p (f a)).
+  assert (img : forall (p : C -> HProp) a, p a -> power_morph f p (f a)).
   { intros p a h. apply (equiv_smalltype _)^-1. intros a' e.
     exact (transport (fun x => trunctype_type (p x)) (injective f _ _ e)^ h). }
   intros p p' q. apply path_forall. intros a. apply path_iff_hprop; intros h.

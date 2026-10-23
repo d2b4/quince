@@ -3,7 +3,8 @@
     bottom and suprema of type-indexed families. Inclusion is the
     pointwise implication [subset], [preimage f V] is the subset of
     points that [f] sends into [V], under Funext [complement U] is
-    the subset of points not in [U], and [subset_carrier U] is the type
+    the subset of points not in [U], [singleton x] is the subset
+    [{y | x = y}] of a set, and [subset_carrier U] is the type
     of points of [U], two of them equal when their points are. Under
     Univalence two subsets with the same members are equal, so a
     statement about one subset transports to any subset with the same
@@ -59,6 +60,9 @@ Section Operations.
   Definition complement `{Funext} (U : X -> HProp) : X -> HProp
     := fun x => Build_HProp (~ U x).
 
+  (** The singleton [{y | x = y}] of a point of a set. *)
+  Definition singleton `{IsHSet X} (x : X) : X -> HProp := fun y => Build_HProp (x = y).
+
   (** The carrier of a subset: the points with their membership proofs. *)
   Definition subset_carrier (U : X -> HProp) : Type := { x : X & U x }.
 
@@ -79,6 +83,8 @@ Section Operations.
 
   Example complement_at `{Funext} (U : X -> HProp) (x : X)
     : complement U x = Build_HProp (~ U x) := idpath.
+
+  Example singleton_self `{IsHSet X} (x : X) : singleton x x := idpath.
 
   Example subset_carrier_pr1 (U : X -> HProp) (x : X) (u : U x)
     : ((x; u) : subset_carrier U).1 = x := idpath.

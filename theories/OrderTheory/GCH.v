@@ -12,9 +12,10 @@
     Re-proved from Coq-HoTT Sets.GCH ([GCH], [Cantor_inj], [hprop_GCH],
     [hpaths], [sing], [Cantor_sing], [injective_proj1],
     [inject_sings], [CH_LEM], [GCH_LEM]); Dominik Kirst. Coq-HoTT's
-    local [sings] is the definition [sings] here, [injective_proj1]
-    the lemma [injective_pr1_hprop], and its [P \/ ~ P] is written
-    out as [merely (P + ~ P)].
+    [hpaths x] is Hierarchy/Subsets' [singleton x], its power type
+    Subsets' [X -> HProp], its local [sings] the definition [sings]
+    here, [injective_proj1] the lemma [injective_pr1_hprop], and its
+    [P \/ ~ P] is written out as [merely (P + ~ P)].
 
     Contents:
     1. Cantor's theorem for injections
@@ -22,7 +23,7 @@
     3. GCH implies excluded middle
 
     Layer: OrderTheory.
-    Dependencies: PowerSets; HoTT Basics, Types, Universes.TruncType,
+    Dependencies: Hierarchy Subsets; HoTT Basics, Types, Universes.TruncType,
     Universes.Smallness, Truncations.Core, Spaces.Nat.Core,
     Spaces.Card.
 
@@ -31,14 +32,14 @@
 
 From HoTT Require Import Basics Types Universes.TruncType Universes.Smallness
   Truncations.Core Spaces.Nat.Core Spaces.Card.
-From Quince.OrderTheory Require Import PowerSets.
+From Quince.Hierarchy Require Import Subsets.
 
 (** * 1. Cantor's theorem for injections *)
 
-(** No injection [power_type X → X]: for an injection [i], the subset
+(** No injection [(X → HProp) → X]: for an injection [i], the subset
     [p n := ∀ q, i q = n → ¬ q n] would satisfy [p (i p) ↔ ¬ p (i p)]. *)
 Theorem cantor_injection `{PropResizing} `{Funext} (X : Type)
-  : ~ Injection (power_type X) X.
+  : ~ Injection (X -> HProp) X.
 Proof.
   intros [i hi].
   pose (p n := Build_HProp (smalltype (forall q, i q = n -> ~ q n))).
@@ -53,14 +54,14 @@ Qed.
 
 (** The generalised continuum hypothesis. *)
 Definition GCH : Type
-  := forall X Y : HSet, infinite X -> InjectsInto X Y -> InjectsInto Y (power_type X)
-     -> InjectsInto Y X + InjectsInto (power_type X) Y.
+  := forall X Y : HSet, infinite X -> InjectsInto X Y -> InjectsInto Y (X -> HProp)
+     -> InjectsInto Y X + InjectsInto (X -> HProp) Y.
 
 (** Under GCH, [nat] receives an injection from itself, so a set [Y]
-    with injections [nat → Y → power_type nat] falls in one case. *)
+    with injections [nat → Y → (nat → HProp)] falls in one case. *)
 Example gch_nat (gch : GCH) (Y : HSet) (h1 : InjectsInto nat Y)
-  (h2 : InjectsInto Y (power_type nat))
-  : InjectsInto Y nat + InjectsInto (power_type nat) Y
+  (h2 : InjectsInto Y (nat -> HProp))
+  : InjectsInto Y nat + InjectsInto (nat -> HProp) Y
   := gch (Build_HSet nat) Y (Injection_refl nat) h1 h2.
 
 Theorem ishprop_GCH `{PropResizing} `{Funext} : IsHProp GCH.
@@ -79,27 +80,23 @@ Section ExcludedMiddle.
 
   Context `{PropResizing} `{Funext} (X : HSet) (P : HProp).
 
-  Definition hpaths (x y : X) : HProp := Build_HProp (x = y).
+  (** A subset is a singleton when it is [singleton x] for some [x]. *)
+  Definition sing (p : X -> HProp) : Type := {x : X & p = singleton x}.
 
-  Example hpaths_refl (x : X) : hpaths x x := idpath.
-
-  (** A subset is a singleton when it is [hpaths x] for some [x]. *)
-  Definition sing (p : power_type X) : Type := {x : X & p = hpaths x}.
-
-  Example sing_hpaths (x : X) : sing (hpaths x) := (x; idpath).
+  Example sing_singleton (x : X) : sing (singleton x) := (x; idpath).
 
   (** The subsets that are singletons or satisfy [P + ¬P]. *)
-  Definition sings : Type := {p : power_type X & merely (sing p + (P + ~ P))}.
+  Definition sings : Type := {p : X -> HProp & merely (sing p + (P + ~ P))}.
 
-  Example sings_hpaths (x : X) : sings := (hpaths x; tr (inl (x; idpath))).
+  Example sings_singleton (x : X) : sings := (singleton x; tr (inl (x; idpath))).
 
   (** Cantor's argument against an injection of the power type into
       itself whose values are singletons. *)
-  Lemma cantor_sing (i : power_type X -> power_type X)
-    : IsInjective i -> {p : power_type X & ~ sing (i p)}.
+  Lemma cantor_sing (i : (X -> HProp) -> (X -> HProp))
+    : IsInjective i -> {p : X -> HProp & ~ sing (i p)}.
   Proof.
     intro hi.
-    pose (p n := Build_HProp (smalltype (forall q, i q = hpaths n -> ~ q n))).
+    pose (p n := Build_HProp (smalltype (forall q, i q = singleton n -> ~ q n))).
     exists p. intros [n hn].
     enough (hp : p n <-> ~ p n).
     { apply hp; apply hp; intro h; by apply hp. }
@@ -113,7 +110,7 @@ Section ExcludedMiddle.
     : IsInjective (@pr1 Z r).
   Proof. intros a b e. exact (path_sigma_hprop a b e). Qed.
 
-  Lemma inject_sings : (P + ~ P) -> Injection (power_type X) sings.
+  Lemma inject_sings : (P + ~ P) -> Injection (X -> HProp) sings.
   Proof.
     intro hp. exists (fun p => (p; tr (inr hp))).
     intros p q e. exact (ap pr1 e).
@@ -121,8 +118,8 @@ Section ExcludedMiddle.
 
   (** CH for [X], at the set [sings], decides [P]. *)
   Theorem CH_LEM
-    : (Injection X sings -> Injection sings (power_type X) -> ~ Injection sings X
-       -> InjectsInto (power_type X) sings)
+    : (Injection X sings -> Injection sings (X -> HProp) -> ~ Injection sings X
+       -> InjectsInto (X -> HProp) sings)
       -> merely (P + ~ P).
   Proof.
     intro ch. refine (Trunc_rec _ (ch _ _ _)).
@@ -132,9 +129,9 @@ Section ExcludedMiddle.
       + destruct (i p) as [q hq]; cbn in hp.
         refine (Trunc_rec _ hq).
         intros [h|h]; [destruct (hp h) | exact (tr h)].
-    - exists (fun x => (hpaths x; tr (inl (x; idpath)))).
-      intros x y e. change (hpaths x y).
-      exact (transport (fun q : power_type X => q y) (ap pr1 e)^ idpath).
+    - exists (fun x => (singleton x; tr (inl (x; idpath)))).
+      intros x y e. change (singleton x y).
+      exact (transport (fun q : X -> HProp => q y) (ap pr1 e)^ idpath).
     - exists pr1. exact (injective_pr1_hprop _).
     - intro h. assert (hp' : ~ ~ (P + ~ P)).
       { intro hp. apply hp. right. intro p. apply hp. by left. }

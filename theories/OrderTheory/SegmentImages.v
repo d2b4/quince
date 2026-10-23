@@ -1,11 +1,11 @@
 (** The images of the initial segments of an ordinal. For an
     ordinal [B] with an injection [f] into a set [A], the image of the
     initial segment below [b] is a subset of [A]; these subsets, a
-    subset of [power_type A] ordered by proper inclusion, are order
+    subset of [A -> HProp] ordered by proper inclusion, are order
     isomorphic to [B]. Under excluded middle, by trichotomy: a proper
     inclusion of the images of [b1] and [b2] excludes [b1 = b2] and
     [b2 < b1]. The Hartogs number ([Hartogs]) uses it to recover an
-    ordinal from the subsets of [power_type A] order isomorphic to it.
+    ordinal from the subsets of [A -> HProp] order isomorphic to it.
 
     Re-proved from the proof of [hartogs_number'_injection] in Coq-HoTT
     Sets.Hartogs, with [proper_subtype_inclusion] and
@@ -14,15 +14,16 @@
     [seg_subsets] and [orderiso_seg_subsets], and the proof that a
     subset is the image of at most one segment is the instance
     [ishprop_seg_subset]. [proper_subtype_inclusion] is
-    [proper_subset], [subtype_as_type'] is [subset_type].
+    [proper_subset], over Hierarchy/Subsets' inclusion [subset], and
+    [subtype_as_type'] is Subsets' [subset_carrier].
 
     Contents:
     1. Proper inclusion of subsets
     2. The images of the initial segments
 
     Layer: OrderTheory.
-    Dependencies: Ordinal, OrdinalTrichotomy, PowerSets, Hierarchy
-    Operations, Notations, Orders; HoTT Basics, Types,
+    Dependencies: Ordinal, OrdinalTrichotomy, Hierarchy Operations,
+    Notations, Orders, Subsets; HoTT Basics, Types,
     Universes.TruncType, Truncations.Core, ExcludedMiddle.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
@@ -30,8 +31,8 @@
 
 From HoTT Require Import Basics Types Universes.TruncType Truncations.Core
   ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.OrderTheory Require Import Ordinal OrdinalTrichotomy PowerSets.
+From Quince.Hierarchy Require Import Operations Notations Orders Subsets.
+From Quince.OrderTheory Require Import Ordinal OrdinalTrichotomy.
 Local Open Scope hierarchy_scope.
 
 Section SubsetImages.
@@ -40,10 +41,9 @@ Section SubsetImages.
 
   (** * 1. Proper inclusion of subsets *)
 
-
   (** [U] is properly contained in [V]. *)
-  Definition proper_subset (U V : power_type A) : Type
-    := ((forall a, U a -> V a) * merely {a : A & V a * ~ U a})%type.
+  Definition proper_subset (U V : A -> HProp) : Type
+    := (subset U V * merely {a : A & V a * ~ U a})%type.
 
   (** The empty subset is properly contained in the full one when [A]
       has an element. *)
@@ -51,12 +51,8 @@ Section SubsetImages.
     : proper_subset (fun _ => False_hp) (fun _ => Unit_hp)
     := (fun _ => Empty_rec, tr (a; (tt, idmap))).
 
-  Definition subset_type {X : Type} (Y : power_type X) : Type := {x : X & Y x}.
-
-  Example subset_type_full (a : A) : subset_type (fun _ : A => Unit_hp) := (a; tt).
-
-  Global Instance lt_subset_type (X : power_type (power_type A))
-    : Lt (subset_type X)
+  Global Instance lt_subset_carrier (X : (A -> HProp) -> HProp)
+    : Lt (subset_carrier X)
     := fun U V => proper_subset U.1 V.1.
 
   (** * 2. The images of the initial segments *)
@@ -78,7 +74,7 @@ Section SubsetImages.
     Qed.
 
     (** A subset is the image of at most one initial segment. *)
-    Global Instance ishprop_seg_subset (U : power_type A)
+    Global Instance ishprop_seg_subset (U : A -> HProp)
       : IsHProp {b : B & forall a, U a <-> seg_image b a}.
     Proof.
       apply hprop_allpath. intros [b1 h1] [b2 h2].
@@ -90,10 +86,10 @@ Section SubsetImages.
         destruct (injective f _ _ p)^. exact r''.
     Qed.
 
-    Definition seg_subsets : power_type (power_type A)
+    Definition seg_subsets : (A -> HProp) -> HProp
       := fun U => Build_HProp {b : B & forall a, U a <-> seg_image b a}.
 
-    Definition equiv_seg_subsets : subset_type seg_subsets <~> B.
+    Definition equiv_seg_subsets : subset_carrier seg_subsets <~> B.
     Proof.
       srapply equiv_adjointify.
       - intros [U [b _]]. exact b.
@@ -109,7 +105,7 @@ Section SubsetImages.
       : (equiv_seg_subsets^-1 b).2.1 = b
       := idpath.
 
-    Lemma lt_equiv_seg_subsets (x y : subset_type seg_subsets)
+    Lemma lt_equiv_seg_subsets (x y : subset_carrier seg_subsets)
       : x < y -> equiv_seg_subsets x < equiv_seg_subsets y.
     Proof.
       destruct x as [U1 [b1 h1]], y as [U2 [b2 h2]]. cbn. intros [incl ex].
@@ -123,7 +119,7 @@ Section SubsetImages.
         exact (b'; (transitivity r' r, p)).
     Qed.
 
-    Lemma lt_equiv_seg_subsets_inv (x y : subset_type seg_subsets)
+    Lemma lt_equiv_seg_subsets_inv (x y : subset_carrier seg_subsets)
       : equiv_seg_subsets x < equiv_seg_subsets y -> x < y.
     Proof.
       destruct x as [U1 [b1 h1]], y as [U2 [b2 h2]]. cbn. intros r. split.
@@ -133,10 +129,10 @@ Section SubsetImages.
       - apply tr. exists (f b1). split.
         + apply (snd (h2 (f b1))). exact (b1; (r, idpath)).
         + intros U1a. destruct (fst (h1 (f b1)) U1a) as [b' [r' p]].
-          destruct (injective f _ _ p)^. exact (irreflexivity lt b' r').
+          destruct (injective f _ _ p)^. exact (irreflexivity (R := lt) b' r').
     Qed.
 
-    Definition orderiso_seg_subsets : OrderIso (subset_type seg_subsets) B
+    Definition orderiso_seg_subsets : OrderIso (subset_carrier seg_subsets) B
       := (equiv_seg_subsets; fun x y => (lt_equiv_seg_subsets x y,
                                           lt_equiv_seg_subsets_inv x y)).
   End SegmentImages.

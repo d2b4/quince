@@ -2,7 +2,7 @@
     that does not inject into [A] but injects into its threefold power
     set. The ordinals that inject into [A] form an ordinal [hartogs']
     one universe up, under the order of ordinals. Sending such an
-    ordinal [B] to the subsets of [power_type A] order isomorphic to it
+    ordinal [B] to the subsets of [A -> HProp] order isomorphic to it
     injects [hartogs'] into the threefold power set, since the images
     of the initial segments of [B] are one of them ([SegmentImages]).
     Propositional resizing brings that power set, and so a copy of
@@ -17,7 +17,7 @@
     Kirst. The map of [hartogs_number'_injection] is the definition
     [hartogs_map]; its [Isomorphism] is [OrderIso], and the injectivity
     of [hartogs_map] needs no ordinal structure on the subsets of
-    [power_type A], only the order isomorphism. The equivalence
+    [A -> HProp], only the order isomorphism. The equivalence
     [hartogs_equiv] is built from its inverse, which unique existence
     gives, in place of Coq-HoTT's surjective embedding.
 
@@ -28,8 +28,8 @@
 
     Layer: OrderTheory.
     Dependencies: PowerResizing, SegmentImages, Ordinal, Simulation,
-    InitialSegment, OrdinalOfOrdinals, PowerSets, Hierarchy
-    Operations, Notations, Orders; HoTT Basics, Types,
+    InitialSegment, OrdinalOfOrdinals, Hierarchy Operations,
+    Notations, Orders, Subsets; HoTT Basics, Types,
     Universes.TruncType, Universes.Smallness, Truncations.Core,
     ExcludedMiddle, Spaces.Card.
 
@@ -38,9 +38,9 @@
 
 From HoTT Require Import Basics Types Universes.TruncType Universes.Smallness
   Truncations.Core ExcludedMiddle Spaces.Card.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From Quince.Hierarchy Require Import Operations Notations Orders Subsets.
 From Quince.OrderTheory Require Import Ordinal Simulation InitialSegment
-  OrdinalOfOrdinals PowerSets PowerResizing SegmentImages.
+  OrdinalOfOrdinals PowerResizing SegmentImages.
 Local Open Scope hierarchy_scope.
 
 Section Hartogs.
@@ -76,11 +76,11 @@ Section Hartogs.
 
   (** An ordinal goes to the sets of subsets of [A] isomorphic to it. *)
   Definition hartogs_map (B : hartogs_carrier')
-    : power_type (power_type (power_type A))
-    := fun X => Build_HProp (merely (OrderIso (subset_type X) B.1)).
+    : ((A -> HProp) -> HProp) -> HProp
+    := fun X => Build_HProp (merely (OrderIso (subset_carrier X) B.1)).
 
-  Example hartogs_map_unfold (B : hartogs_carrier') (X : power_type (power_type A))
-    : hartogs_map B X = Build_HProp (merely (OrderIso (subset_type X) B.1))
+  Example hartogs_map_unfold (B : hartogs_carrier') (X : (A -> HProp) -> HProp)
+    : hartogs_map B X = Build_HProp (merely (OrderIso (subset_carrier X) B.1))
     := idpath.
 
   (** If [B] injects into [A], the subsets of [A] isomorphic to [B]
@@ -98,15 +98,15 @@ Section Hartogs.
   Qed.
   (** * 3. The Hartogs number *)
 
-  Definition power3_small : Type@{uA} := power_type (power_type (power_type A)).
+  Definition power3_small : Type@{uA} := ((A -> HProp) -> HProp) -> HProp.
 
   (** Resizing all three levels brings the threefold power set into the
       universe of [A]. *)
-  Definition uni_fix : power_type (power_type (power_type A)) -> power3_small
+  Definition uni_fix : (((A -> HProp) -> HProp) -> HProp) -> power3_small
     := power_morph (power_morph power_inj).
 
-  Example uni_fix_unfold (X : power_type (power_type (power_type A)))
-    (q : power_type (power_type A))
+  Example uni_fix_unfold (X : ((A -> HProp) -> HProp) -> HProp)
+    (q : (A -> HProp) -> HProp)
     : uni_fix X q
       = Build_HProp (smalltype (forall p, power_morph power_inj p = q -> X p))
     := idpath.
