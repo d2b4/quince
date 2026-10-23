@@ -728,25 +728,5 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-Found by the first section 31 review (2026-10-23).
-
-- **S31-2. The Eckmann–Hilton row would re-prove kernel theorems.**
-  Section 31's absent row "Eckmann–Hilton: the two compositions on
-  `Ω² A` agree and commute; double loop spaces" names agda-unimath's
-  `eckmann-hilton-argument` and `double-loop-spaces` and needs only
-  the kernel. The kernel already has the argument, `eckmann_hilton`
-  (Coq-HoTT `Basics/PathGroupoids`), with the interchange law
-  `concat_concat2`, the unit laws `whiskerL_1p`, `whiskerR_p1` relating
-  `@@` to `@`, and `Homotopy/Syllepsis`, below the line since S0-1,
-  for the syllepsis `eh_V` and the naturality of `eh`;
-  `SyntheticHomotopy/HomotopyGroup`'s `isabgroup_pi_group` uses
-  `eckmann_hilton` directly. Built as written, the row would be a
-  second Eckmann–Hilton beside the kernel's, against "prefer re-proving
-  over importing" ([selecting-sources.md](process/selecting-sources.md)),
-  whose exception is the kernel. Fixing it gains a row that matches the
-  library. Fix, docs only: replace the row with one stating what the
-  kernel lacks (agda-unimath's comparison of its two constructions as
-  a 3-loop, if a batch wants it, over the kernel's `eh`), or delete it
-  and name the kernel's declarations in the Homotopy groups (a) row.
-  Nothing builds on the row yet; the cost of waiting is a batch spent
-  re-proving the kernel when planning reaches it.
+None open. S31-2, the last finding of the first section 31 review
+(2026-10-23), was fixed on 2026-10-23.

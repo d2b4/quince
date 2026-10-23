@@ -53,7 +53,8 @@ maintain status columns. Pitfalls met while proving are in
   check. (d) First rows, each needing only the kernel unless named: the
   Eckmann–Hilton argument and double loop spaces (agda-unimath
   `eckmann-hilton-argument`, `double-loop-spaces`; HoTT Book, first
-  edition, Theorem 2.1.6); descent for the circle and its universal
+  edition, Theorem 2.1.6; narrowed on 2026-10-23 by S31-2 to its
+  3-loops, the argument being the kernel's); descent for the circle and its universal
   cover (`descent-circle`, `universal-cover-circle`; Book §8.1); descent
   and the flattening lemma for pushouts and sequential colimits
   (`descent-pushouts`, `flattening-lemma-pushouts`,
