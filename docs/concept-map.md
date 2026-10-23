@@ -728,4 +728,34 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+- **S3-6** (review of section 3, 2026-10-23). The Hartogs files that
+  landed after the S3-4 fix define subsets again. `OrderTheory/PowerSets`
+  defines `power_type A := A -> HProp` (and `ishset_power_type`) beside
+  `Hierarchy/Subsets`, and `SegmentImages` defines `subset_type`, which
+  is Subsets' `subset_carrier`, and `proper_subset`, whose first
+  component is Subsets' `subset` written out. `power_type` appears 53
+  times in eight files (`PowerSets`, `GCH`, `Hartogs`, `SegmentImages`,
+  `GCHtoAC`, `PowerResizing`, `CantorVariants`,
+  `CardinalEquivalences`). The singleton of a set is defined three
+  times: `GCH`'s `hpaths`, `Topology/Base`'s `singleton` (under
+  `DecidablePaths`) and `KFiniteSubtypes`' `sub_singleton` (with
+  `merely`, for any type). Fixing it gives the Hartogs line Subsets'
+  lattice instances and lemmas (S1-8) instead of a second subset type
+  that nothing else imports. Nothing outside these eight files builds
+  on `power_type`, so waiting costs only what a later Hartogs or
+  cardinal row adds. Fix: write `X -> HProp`, `subset_carrier` and
+  `subset` for `power_type`, `subset_type` and the inclusion in
+  `proper_subset`; delete `power_type`'s definition and its `IsHSet`
+  instance, which the kernel derives; state `hpaths` as Subsets' one
+  singleton on sets and use it in `Topology/Base`. One batch.
+- **S3-7** (review of section 3, 2026-10-23).
+  `OrderTheory/CantorVariants` proves `cantor_hprop`, that a family
+  `f : X -> X -> HProp` misses the diagonal subset `x ↦ ¬ f x x`,
+  which is `Combinatorics/Cantor`'s `cantor_diagonal` with
+  `cantor_diagonal_not_in_image` proved again, and `cantor_type` repeats
+  the same argument for `Type`-valued families. Fixing it leaves one
+  diagonal argument for `HProp`; nothing imports either lemma yet, so
+  waiting costs only later users who pick the wrong copy. Fix: make
+  `cantor_hprop` the pair of Cantor's two declarations (importing
+  `Combinatorics/Cantor`), and keep `cantor_type`, which Cantor does not
+  state. A few lines in one file.
