@@ -7,8 +7,7 @@
 
     Original, with Rocq Stdlib ZArith ([Z.mod_pos_bound], [Z.mod_unique],
     [Z.mod_divide], rocq-stdlib 9.1.0) as the statement list only, over
-    the kernel's Spaces.Nat.Division ([nat_div_mod_spec''],
-    [nat_mod_lt_r]), imported and not re-proved.
+    Combinatorics/NatDivision ([nat_div_mod_spec''], [nat_mod_lt_r]).
 
     Contents:
     1. Residues below [n] are determined by their class
@@ -22,8 +21,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Spaces.Nat.Division
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   Spaces.Int.
+From Quince.Combinatorics Require Import NatDivision.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group.
 From Quince.Numbers Require Import Int IntOrder.
 From Quince.Algebra Require Import IdealGenerated Divisibility CRingTactic.

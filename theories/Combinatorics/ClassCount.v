@@ -31,7 +31,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.HSet Colimits.Quotient
-  Spaces.Nat.Core Spaces.Nat.Division Spaces.Finite.Fin Spaces.Finite.Finite.
+  Spaces.Nat.Core Spaces.Finite.Fin Spaces.Finite.Finite.
+From Quince.Combinatorics Require Import NatDivision.
 From Quince.Combinatorics Require Import FinArith.
 
 Local Open Scope nat_scope.

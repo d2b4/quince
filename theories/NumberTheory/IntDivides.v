@@ -8,8 +8,8 @@
 
     Original, with Rocq Stdlib ZArith.Znumtheory ([Zdivide_dec],
     [Zdivide_antisym], [Zdivide_bounds], [Zdivide_1], rocq-stdlib
-    9.1.0) as the statement list only, over the kernel's
-    Spaces.Nat.Division, whose lemmas are imported and not re-proved.
+    9.1.0) as the statement list only, over
+    Combinatorics/NatDivision.
 
     Contents:
     1. Agreement with the kernel's divisibility of naturals
@@ -23,8 +23,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Spaces.Nat.Division
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   Spaces.Int.
+From Quince.Combinatorics Require Import NatDivision.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
 From Quince.Numbers Require Import Int.
 From Quince.Algebra Require Import IdealGenerated Divisibility.

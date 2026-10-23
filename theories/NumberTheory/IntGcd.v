@@ -8,9 +8,9 @@
     Original, with Rocq Stdlib ZArith.Znumtheory ([Zis_gcd], [Z.gcd],
     [Zis_gcd_unique], [Z.gcd_comm], [Z.gcd_assoc], [Z.gcd_opp_l],
     [Z.gcd_0_r], [Z.gcd_1_r], [Z.gcd_eq_0], rocq-stdlib 9.1.0) as the
-    statement list only, over the kernel's Spaces.Nat.Division
-    ([nat_gcd], [nat_divides_l_gcd], [nat_divides_r_gcd],
-    [nat_gcd_unique]), imported and not re-proved.
+    statement list only, over the kernel's [nat_gcd] and
+    Combinatorics/NatDivision ([nat_divides_l_gcd], [nat_divides_r_gcd],
+    [nat_gcd_unique]).
 
     Contents:
     1. The gcd and its computation
@@ -25,8 +25,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Spaces.Nat.Division
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   Spaces.Int.
+From Quince.Combinatorics Require Import NatDivision.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Numbers Require Import Int IntOrder.
 From Quince.Algebra Require Import IdealGenerated Divisibility.

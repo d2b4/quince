@@ -18,6 +18,13 @@ reduces through it *)` for a proof something reduces through, `Defined.
 fails on a `Defined.` with no comment after it on its line, for
 propositions and data alike (since 2026-10-20, at Dan Blick's request:
 `Defined` on a proposition was a finding in 9 of the first 18 reviews).
+A proof of an inequality or of a path in `nat` can be one something
+reduces through: a recursion by `nat_ind_strong` (or any recursion on
+a bound) computes through the `<` proofs it is given, and a `rewrite`
+in a definition of data transports along its path. Before turning such
+a `Defined` into `Qed`, build the Examples downstream that compute; the
+re-proof of Coq-HoTT's `Spaces/Nat/Division` (2026-10-23, ledger
+[329]) kept eleven of them transparent for that reason.
 
 **Equality goals over the reals** use `ring_paths` and `field_paths`
 from `theories/Reals/Ring.v`; inequalities use the lemmas in

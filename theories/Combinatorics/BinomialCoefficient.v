@@ -8,7 +8,7 @@
     Spaces.Nat.Binomial; the Coq-HoTT contributors. The module is
     outside the closed core of Coq-HoTT (docs/standards/kernel.md); its
     proofs are upstream's, over the kernel's Spaces.Nat.Core and
-    Spaces.Nat.Division and Combinatorics/Factorial. The binomial
+    Combinatorics/NatDivision and Factorial. The binomial
     theorem is Combinatorics/Binomial.
 
     Contents:
@@ -18,14 +18,15 @@
     4. Examples
 
     Layer: Combinatorics.
-    Dependencies: HoTT Basics, Spaces.Nat.Core, Spaces.Nat.Division,
-    Tactics.EvalIn; Combinatorics Factorial.
+    Dependencies: NatDivision, Factorial; HoTT Basics,
+    Spaces.Nat.Core, Tactics.EvalIn.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Spaces.Nat.Core Spaces.Nat.Division
+From HoTT Require Import Basics Spaces.Nat.Core
   Tactics.EvalIn.
+From Quince.Combinatorics Require Import NatDivision.
 From Quince.Combinatorics Require Import Factorial.
 
 Local Set Universe Minimization ToSet.

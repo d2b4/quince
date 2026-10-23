@@ -24,8 +24,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Nat.Division Spaces.Int
+From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Int
   Spaces.Finite.Finite.
+From Quince.Combinatorics Require Import NatDivision.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring Power.
 From Quince.Numbers Require Import Int.
 From Quince.Algebra Require Import QuotientGroup IdealGenerated QuotientRing Divisibility

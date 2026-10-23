@@ -30,8 +30,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Spaces.Nat.Division
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   Spaces.Finite.Fin Spaces.Finite.Finite.
+From Quince.Combinatorics Require Import NatDivision.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group Power.
 From Quince.Algebra Require Import ConjugateSubgroup ElementOrder Sylow SylowCount.
 

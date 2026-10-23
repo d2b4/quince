@@ -25,8 +25,9 @@
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Colimits.Quotient Spaces.Nat.Core Spaces.Nat.Division
+From HoTT Require Import Basics Types Colimits.Quotient Spaces.Nat.Core
   Spaces.Finite.Finite.
+From Quince.Combinatorics Require Import NatDivision.
 From Quince.Hierarchy Require Import Operations Notations Monoid AlgebraStructures.
 From Quince.Algebra Require Import Subgroup NormalSubgroup QuotientGroup LeftCoset.
 

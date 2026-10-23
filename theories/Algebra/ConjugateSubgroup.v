@@ -23,7 +23,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Nat.Division Spaces.Finite.Finite.
+From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Finite.
+From Quince.Combinatorics Require Import NatDivision.
 From Quince.Hierarchy Require Import Operations Notations Monoid AlgebraStructures.
 From Quince.Algebra Require Import Subgroup NormalSubgroup LeftCoset Lagrange Sylow.
 

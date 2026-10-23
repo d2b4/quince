@@ -20,8 +20,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Nat.Division
+From HoTT Require Import Basics Types Spaces.Nat.Core
   Spaces.Int Spaces.List.Core.
+From Quince.Combinatorics Require Import NatDivision.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field DecField.
 From Quince.Combinatorics Require Import ListSum Factorial.
 From Quince.Numbers Require Import Int.

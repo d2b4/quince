@@ -4,9 +4,9 @@
     prime divisors by a decidable search.
 
     Original (Euclid, Elements IX.20, in the factorial form), with Rocq
-    Stdlib ZArith.Znumtheory ([prime]) for the vocabulary only, over the
-    kernel's Spaces.Nat.Division ([exists_prime_divisor]), imported and
-    not re-proved, and Combinatorics/Factorial
+    Stdlib ZArith.Znumtheory ([prime]) for the vocabulary only, over
+    Combinatorics/NatDivision ([exists_prime_divisor]) and
+    Combinatorics/Factorial
     ([nat_divides_factorial_factor]).
 
     Contents:
@@ -18,7 +18,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Nat.Division.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Combinatorics Require Import NatDivision.
 From Quince.Combinatorics Require Import Factorial.
 From Quince.NumberTheory Require Import PrimeDivides.
 

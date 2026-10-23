@@ -27,7 +27,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Nat.Core
-  Spaces.Nat.Division Spaces.Finite.Finite.
+ Spaces.Finite.Finite.
+From Quince.Combinatorics Require Import NatDivision.
 From Quince.Hierarchy Require Import Operations Notations Monoid AlgebraStructures.
 From Quince.Combinatorics Require Import ClassCount.
 From Quince.Algebra Require Import Subgroup NormalSubgroup LeftCoset GroupAction

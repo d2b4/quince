@@ -6,9 +6,8 @@
 
     Original, with Rocq Stdlib's statement of the theorem in
     ZArith.Znumtheory ([prime]) and Lists.Permutation for the
-    vocabulary only, over the kernel's Spaces.Nat.Division
-    ([prime_factorization], whose comment leaves uniqueness open),
-    imported and not re-proved.
+    vocabulary only, over Combinatorics/NatDivision
+    ([prime_factorization], whose comment leaves uniqueness open).
 
     Contents:
     1. Existence over [list_prod]
@@ -21,8 +20,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Nat.Division Spaces.List.Core
+From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core
   Spaces.List.Theory.
+From Quince.Combinatorics Require Import NatDivision.
 From Quince.Hierarchy Require Import Operations Notations Monoid.
 From Quince.Combinatorics Require Import ListSum Permutation PermutationCons.
 From Quince.Numbers Require Import Nat.

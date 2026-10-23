@@ -7,9 +7,9 @@
 
     Original, with Rocq Stdlib ZArith.Znumtheory ([prime_mult],
     [prime_rel_prime], [rel_prime_prime], [prime_div_prime],
-    rocq-stdlib 9.1.0) as the statement list only, over the kernel's
-    Spaces.Nat.Division ([IsPrime], [Prime], [nat_divides_prime_l],
-    [nat_coprime_iff_not_divides]), imported and not re-proved.
+    rocq-stdlib 9.1.0) as the statement list only, over
+    Combinatorics/NatDivision ([IsPrime], [Prime], [nat_divides_prime_l],
+    [nat_coprime_iff_not_divides]).
 
     Contents:
     1. Primes dividing primes and one
@@ -24,8 +24,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Spaces.Nat.Division
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   Spaces.Int Spaces.List.Core.
+From Quince.Combinatorics Require Import NatDivision.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Numbers Require Import Nat Int.

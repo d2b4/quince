@@ -9,9 +9,9 @@
     Original, with Rocq Stdlib ZArith.Znumtheory ([Zis_gcd_bezout],
     [rel_prime], [rel_prime_bezout], [bezout_rel_prime], [Gauss],
     [rel_prime_sym], [rel_prime_mult] for the shape of the product
-    lemma, rocq-stdlib 9.1.0) as the statement list only, over the
-    kernel's Spaces.Nat.Division ([NatBezout], [nat_bezout]), imported
-    and not re-proved. The kernel states Bézout over the naturals as
+    lemma, rocq-stdlib 9.1.0) as the statement list only, over
+    Combinatorics/NatDivision ([NatBezout], [nat_bezout]), which
+    states Bézout over the naturals as
     [a n = d + b m] in one of the two orders; here the signs are
     absorbed into integer coefficients.
 
@@ -28,8 +28,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Spaces.Nat.Division
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   Spaces.Int.
+From Quince.Combinatorics Require Import NatDivision.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
 From Quince.Numbers Require Import Int.
 From Quince.Algebra Require Import IdealGenerated Divisibility CRingTactic.

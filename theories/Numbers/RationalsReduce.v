@@ -24,7 +24,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Int.
-From HoTT Require Import Spaces.Nat.Core Spaces.Nat.Division.
+From HoTT Require Import Spaces.Nat.Core.
+From Quince.Combinatorics Require Import NatDivision.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring.
 From Quince.Numbers Require Import Int IntAbs Rationals.
 Local Open Scope hierarchy_scope.
