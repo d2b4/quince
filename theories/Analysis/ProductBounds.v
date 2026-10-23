@@ -44,7 +44,7 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Sum.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Exp ExpDerivative Ln LnDerivative Sequences LimitAlgebra
+From Quince.Analysis Require Import Exp Ln LnDerivative Sequences LimitAlgebra
   LimitOrder Series AbsoluteSeries SquareSums InfiniteProduct ProductLogSum.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
@@ -73,14 +73,11 @@ Qed.
 
 (** * 2. Products of [1 + aₙ] *)
 
-Lemma one_plus_le_exp (x : R) : 1 + x ≤ exp x.
-Proof. pose proof (exp_sub_lin_nonneg x). linarith. Qed.
-
 Lemma prod_one_plus_le_exp (a : nat -> R) (h0 : forall k, 0 ≤ a k) (n : nat)
   : prod_range (fun k => 1 + a k) n ≤ exp (sum_range a n).
 Proof.
   rewrite exp_sum_range.
-  refine (prod_range_le _ _ (fun k => _) (fun k => one_plus_le_exp _) n).
+  refine (prod_range_le _ _ (fun k => _) (fun k => exp_ineq1_le _) n).
   pose proof (h0 k). linarith.
 Qed.
 
@@ -125,5 +122,6 @@ End OneMinus.
 
 (** * 4. Examples *)
 
-(** [1 + x ≤ exp x] at [x = 0]. *)
-Example one_plus_le_exp_zero : 1 + 0 ≤ exp 0 := one_plus_le_exp 0.
+(** [exp (-2y) ≤ 1 - y] at [y = 0]. *)
+Example exp_neg_two_le_zero : exp (- (2 * 0)) ≤ 1 - 0 :=
+  exp_neg_two_le 0 (Rle_refl 0) (Rlt_le_incl _ _ (Rinv_pos 2 Rlt_0_2)).

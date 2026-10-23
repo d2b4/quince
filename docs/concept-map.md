@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-23, when S5-13 was fixed (one monotonicity lemma for step-monotone sequences, MonotoneConvergence's Un_growing_le and Un_decreasing_le). Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-23, when S5-14 was fixed (one statement of `1 + x ≤ exp x`, Analysis/Exp's exp_ineq1_le). Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -730,14 +730,6 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S5-14** (review of section 5, 2026-10-23). `1 + x ≤ exp x` is stated
-  three times: `Analysis/Exp`'s `exp_ineq1_le` (13 uses in eight
-  files), `ProductBounds`' `one_plus_le_exp` (proved from the next, used
-  only in its own file) and `ExpDerivative`'s `exp_sub_lin_nonneg`, `0 ≤
-  exp h - 1 - h` (six uses in three files, each a `linarith` step away
-  from `exp_ineq1_le`). Fix in one batch: delete `one_plus_le_exp` for
-  `exp_ineq1_le`, and prove `exp_sub_lin_nonneg` from `exp_ineq1_le` or
-  replace its uses.
 - **S5-15** (review of section 5, 2026-10-23). Small order facts over
   `R` stated beside each other, as S5-12 was: `SecondPartials`'
   `half_lt_self` is `IntermediateValue`'s `Rhalf_lt_self` (11 uses in

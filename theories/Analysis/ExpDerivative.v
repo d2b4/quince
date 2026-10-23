@@ -27,6 +27,7 @@
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Continuity Derivatives ChainRule.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
@@ -57,13 +58,6 @@ Proof.
   exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (exp_pos h)) (exp_ineq1_le (- h))).
 Qed.
 
-Lemma exp_sub_lin_nonneg (h : R) : 0 ≤ exp h - 1 - h.
-Proof.
-  refine (Rle_rewrite_l (x := 1 + h + - (1 + h)) _ _); [ring_paths |].
-  refine (Rle_rewrite_r (y := exp h + - (1 + h)) _ _); [ring_paths |].
-  exact (Rplus_le_compat_r _ _ _ (exp_ineq1_le h)).
-Qed.
-
 Lemma exp_ineq_quadratic (h : R) : (1 - h) * (exp h - 1 - h) ≤ h * h.
 Proof.
   refine (Rle_rewrite_l (x := exp h * (1 - h) + (h * h - 1)) _ _); [ring_paths |].
@@ -73,8 +67,8 @@ Qed.
 
 Lemma exp_sub_lin_bound (h : R) : Rabs h < / 2 -> exp h - 1 - h ≤ 2 * (h * h).
 Proof.
-  intro H.
-  exact (Rle_double_of_half _ _ _ (exp_sub_lin_nonneg h) (half_le_1_sub h H)
+  intro H. assert (n : 0 ≤ exp h - 1 - h) by (pose proof (exp_ineq1_le h); linarith).
+  exact (Rle_double_of_half _ _ _ n (half_le_1_sub h H)
            (exp_ineq_quadratic h)).
 Qed.
 
@@ -94,8 +88,9 @@ Proof.
                                     (Rlt_le_incl _ _ Rlt_0_2)) (fun k _ Hk => _)).
   assert (p : exp (x + k) - exp x - exp x * k = exp x * (exp k - 1 - k)).
   { rewrite exp_plus. ring_paths. }
+  assert (q : 0 ≤ exp k - 1 - k) by (pose proof (exp_ineq1_le k); linarith).
   rewrite p, Rabs_mult, (Rabs_pos_eq _ (Rlt_le_incl _ _ Hx)),
-    (Rabs_pos_eq _ (exp_sub_lin_nonneg k)).
+    (Rabs_pos_eq _ q).
   refine (Rle_rewrite_r (y := exp x * (2 * (k * k))) _ _); [ring_paths |].
   exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ Hx) (exp_sub_lin_bound k Hk)).
 Qed.

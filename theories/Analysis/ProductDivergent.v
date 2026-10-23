@@ -41,7 +41,7 @@ From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedSquare
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
   Archimedean.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Exp ExpDerivative Sequences Series InfiniteProduct.
+From Quince.Analysis Require Import Exp Sequences Series InfiniteProduct.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Divergence to infinity *)
@@ -63,7 +63,7 @@ Qed.
 (** * 2. Products tending to zero *)
 
 Lemma one_minus_le_exp (x : R) : 1 - x ≤ exp (- x).
-Proof. pose proof (exp_sub_lin_nonneg (- x)). linarith. Qed.
+Proof. pose proof (exp_ineq1_le (- x)). linarith. Qed.
 
 Lemma prod_one_minus_le_exp (a : nat -> R) (h1 : forall k, a k ≤ 1) (n : nat)
   : prod_range (fun k => 1 - a k) n ≤ exp (- sum_range a n).
@@ -82,7 +82,7 @@ Qed.
 (** [exp (- s)] is below [ε] once [s] is above [/ ε]. *)
 Lemma exp_opp_small (s e : R) (he : 0 < e) (hs : / e < s) : exp (- s) < e.
 Proof.
-  rewrite exp_Ropp. pose proof (exp_sub_lin_nonneg s).
+  rewrite exp_Ropp. pose proof (exp_ineq1_le s).
   pose proof (Rinv_pos e he) as hie.
   assert (l : / e < exp s) by linarith.
   rewrite <- (Rinv_involutive_pos e he). exact (Rinv_lt_contravar _ _ hie l).
