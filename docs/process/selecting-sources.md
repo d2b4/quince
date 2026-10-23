@@ -31,23 +31,15 @@ Take the highest item in this order that is not blocked:
    lists come before every other absent node, in the inventory's order
    (its prerequisites first). Reviews, defects and foundation gaps still
    come before them. Remove this clause when the last of them lands.
-   Since 2026-10-22, by the owner's decision of that day on synthetic
-   homotopy theory, the absent rows marked "synthetic homotopy decision
-   2026-10-22" (section 31,
-   [31-synthetic-homotopy.md](../concept-map/31-synthetic-homotopy.md))
-   come after the inventory's nodes and before every other absent
-   node, in dependency order. (The rows marked "owner decision
-   2026-10-22", of the owner's wish that day for comprehensive coverage
-   of mathematics in homotopy type theory, came before them; the last
-   landed on 2026-10-23.) Reviews, defects
-   and foundation gaps still come first (the kernel split, known defect
-   S0-1, landed 2026-10-22). Remove this part of the
-   clause when the last of them lands.
+   The rows marked "owner decision 2026-10-22" and then those marked
+   "synthetic homotopy decision 2026-10-22" (section 31) came next, by
+   the owner's decisions of that day; the last of section 31's landed
+   on 2026-10-23.
    Since 2026-10-23, by the owner's decision of that day on the kernel
    line (the closed core, [kernel.md](../standards/kernel.md)), the
    absent rows marked "closed-core decision 2026-10-23" (section 32,
    [32-coq-hott-outside-core.md](../concept-map/32-coq-hott-outside-core.md))
-   come after section 31's rows and before every other absent node, in
+   come after the inventory's nodes and before every other absent node, in
    their listed order. Remove this part of the clause when the last of
    them lands.
 

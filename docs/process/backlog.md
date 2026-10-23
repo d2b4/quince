@@ -24,59 +24,6 @@ maintain status columns. Pitfalls met while proving are in
   owner's decision of 2026-10-23 on the seeds (`HIT/Interval` leaves
   the seeds, the other four stay, `Utf8` is exempt), which landed on
   2026-10-23 as S0-2 (`kernel.md`, "The closed core").
-- 2026-10-22: owner decision of 2026-10-22, synthetic homotopy theory
-  (relayed by another session). Scheduled 2026-10-22: part (a), known
-  defect S0-1, landed 2026-10-22; parts (b) and (d) are the rows
-  of section 31 (`docs/concept-map/31-synthetic-homotopy.md`), and
-  `selecting-sources.md` takes them after the 21 owner-decision rows of
-  2026-10-22. Decision: (1) the algebraic top of Coq-HoTT's
-  `Homotopy` moves from kernel to re-prove: `HomotopyGroup`,
-  `ClassifyingSpace` (with `ClassifyingSpace/Core`, `Maps`), `EMSpace`,
-  `Hopf`, `PiSpheres`, `WhiteheadsPrinciple`, `Bouquet`, as a new node
-  "homotopy groups on Quince's groups"; (2) synthetic homotopy rows
-  built on the kernel, from agda-unimath and the HoTT Book; (3) the rest
-  of the line stays: `Basics`, `Types`, `Truncations`, `HIT`,
-  `Modalities`, `Colimits`, `Universes`, `Spaces`, and `Homotopy`'s
-  `Suspension`, `Join`, `IdentitySystems`, `NullHomotopy`,
-  `ExactSequence` and the other modules not named. Plan, checked against
-  Coq-HoTT `fd312335` and Quince on 2026-10-22: (a) The line. Split
-  `Homotopy` in the table of `docs/standards/kernel.md` and make
-  `KERNEL_MODULES` in `scripts/check_standards.py` refuse the moved
-  modules (it accepts all of `Homotopy` now), with a test. No Quince
-  file imports a moved module; Quince's `Homotopy` imports are
-  `ExactSequence`, `IdentitySystems` and `Suspension`, in
-  `Algebra/AbSES*`, `AbGroupPath` and
-  `Categories/FundamentalPregroupoid`. Outside `Homotopy` the only
-  kernel module loading a moved one is `Spaces/Torus/TorusHomotopy`
-  (`HomotopyGroup`, `PiSpheres`), an internal load as `Pointed` loading
-  `WildCat` is; `Pointed/pSusp` loads `Suspension` and `BlakersMassey`,
-  `Universes/BAut` loads `ExactSequence`, both kept. (b) Order, by their
-  `Require`s: `HomotopyGroup` (408 non-blank lines, needs `AbGroups`)
-  first; then `ClassifyingSpace/Core` (678) and `Maps` (217);
-  `WhiteheadsPrinciple` (109) and `PiSpheres` (118, needs
-  `Groups/ShortExactSequence`, `AbGroups/Z`); then `EMSpace` (425) and
-  `Hopf` (181), which name `ClassifyingSpace`/`EMSpace`, and `Bouquet`
-  (76, `FreeGroup`), about 2,200 lines, so the node splits into about
-  three sub-nodes. (c) Carriers: `π_n` for `n ≥ 1` lands on
-  `Hierarchy/AlgebraStructures`' `Group` and for `n ≥ 2` on its
-  `AbGroup`, with `π_0` a pointed set; the classifying space meets
-  section 9's higher groups (`Algebra/OoGroup`, `BAut` there), whose
-  agreement with `B G` for a set-level `G` is the node's coherence
-  check. (d) First rows, each needing only the kernel unless named: the
-  Eckmann–Hilton argument and double loop spaces (agda-unimath
-  `eckmann-hilton-argument`, `double-loop-spaces`; HoTT Book, first
-  edition, Theorem 2.1.6; narrowed on 2026-10-23 by S31-2 to its
-  3-loops, the argument being the kernel's); descent for the circle and its universal
-  cover (`descent-circle`, `universal-cover-circle`; Book §8.1); descent
-  and the flattening lemma for pushouts and sequential colimits
-  (`descent-pushouts`, `flattening-lemma-pushouts`,
-  `descent-sequential-colimits`; Book §6.12); cofibers and coequalizers
-  (`cofibers-of-maps`, `coequalizers`); acyclic maps and types, with
-  Hatcher's acyclic type (`acyclic-types`, `hatchers-acyclic-type`),
-  after the homotopy-groups node; prespectra and spectra (`prespectra`,
-  `spectra`), after the homotopy-groups node. agda-unimath's gate is
-  passed (`docs/sources/ledger/agda-unimath.md`); the Book rows are
-  original.
 - 2026-10-22: `Combinatorics/Forests` defines `IsAcyclic` as every
   edge a bridge, Mathlib's `isAcyclic_iff_forall_isBridge` form. Prove
   it equivalent to having no cycle, as Mathlib defines it, over the
