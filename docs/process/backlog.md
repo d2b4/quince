@@ -223,3 +223,5 @@ maintain status columns. Pitfalls met while proving are in
   `BlakersMassey`. The fix is a map change: a row for `Join/Core`
   onto Categories' `Wild*` files, ordered before Joins. H-spaces,
   which needs Joins, waits too; until then the rule passes over both.
+  So does Metatheory (c), Coq-HoTT's `Metatheory/PropTrunc`, which
+  imports `Join/Core` (split off 2026-10-23).
