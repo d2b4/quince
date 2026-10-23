@@ -4,6 +4,14 @@ Open work, dated when added. Remove a line when it lands; do not
 maintain status columns. Pitfalls met while proving are in
 [pitfalls.md](pitfalls.md), not here.
 
+- 2026-10-22: the rocq MCP server's `rocq_start` by theorem fails for a
+  theorem inside a `Section` whose `Context` it uses ("The reference X
+  was not found"), and by position returned no goals in
+  `Algebra/PGroup` and timed out (120 s) in
+  `Combinatorics/ClassCount`, both of which build in seconds; that
+  batch fell back to `dune build` and its error messages. Find whether
+  the server replays the section context, and note the workaround in
+  AGENTS.md.
 - 2026-10-22: owner decision of 2026-10-22, synthetic homotopy theory
   (relayed by another session). Scheduled 2026-10-22: part (a), known
   defect S0-1, landed 2026-10-22; parts (b) and (d) are the rows

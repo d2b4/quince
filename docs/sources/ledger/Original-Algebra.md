@@ -94,6 +94,12 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Algebra/RingUnits.v` | original [77] |
 | `theories/Algebra/Convex.v` | original over `Algebra/Submodule` [78] |
 | `theories/Algebra/QuotientAlgebra.v` | original over `Algebra/QuotientRing`, `QuotientModule` and `AlgebraOver` [79] |
+| `theories/Algebra/OrbitCount.v` | original (the orbit relation of a finite group action decided; fixed points as the solitary points; a finite set as its fixed points and its orbits of more than one point; orbit sizes dividing the order; shapes from Mathlib `MulAction.card_eq_sum_card_group_div_card_stabilizer`, read at `56a00585`) |
+| `theories/Algebra/ClassEquation.v` | original (conjugation as an action, the centre a subgroup and the points it fixes, the class equation; shapes from Mathlib `GroupTheory.ClassEquation` (`Group.nat_card_center_add_sum_card_noncenter_eq_card`), read at `56a00585`) |
+| `theories/Algebra/PGroup.v` | original (a divisor of `pⁿ` is `1` or a multiple of `p`; finite `p`-groups by their order, restated from Mathlib's elementwise `IsPGroup` through `IsPGroup.iff_card`; the fixed points of a `p`-group action congruent to the set modulo `p`; a non-trivial `p`-group has a non-trivial centre; shapes from Mathlib `GroupTheory.PGroup`, read at `56a00585`) |
+| `theories/Algebra/CauchyTuples.v` | original (`(a mod p + b) mod p`; products of a sequence; `p`-tuples on the kernel's `FinNat p`, their rotations, `\|A\|^(p-1)` tuples of product `e` by multiplying the first entry; shapes from Mathlib `vectorsProdEqOne` in `GroupTheory.Perm.Cycle.Type`, read at `56a00585`) |
+| `theories/Algebra/CauchyRotation.v` | original (the rotation relation on the tuples of product `e`, decided; a fixed tuple solitary, any other with `p` rotations, by Bézout; shapes from Mathlib `card_fixedPoints_modEq` in `GroupTheory.Perm.Cycle.Type`, read at `56a00585`) |
+| `theories/Algebra/Cauchy.v` | original (Cauchy's theorem by McKay's argument: the tuples rotation fixes are the `p`-th roots of `e`; shape from Mathlib `exists_prime_orderOf_dvd_card`, read at `56a00585`) |
 | `theories/Tensor/SymmetricAlgebra.v` | original over `Tensor/TensorAlgebra`, `FreeModuleOnRec` and `Algebra/QuotientAlgebra` [80] |
 | `theories/Tensor/SymmetricAlgebraRec.v` | original over `Tensor/SymmetricAlgebra` and `TensorAlgebraRec` [81] |
 | `theories/Tensor/ExteriorAlgebra.v` | original over `Tensor/TensorAlgebra` and `Algebra/QuotientAlgebra` [82] |

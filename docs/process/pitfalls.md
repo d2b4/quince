@@ -338,3 +338,15 @@ entry when the tool is fixed so that the trap is gone.
   as `ip_norm` into its body and overflow the stack; give the motive's
   left side, or the path's type, explicitly (2026-10-22,
   `LinearAlgebra/InnerProductNorm`).
+- Two `Finite` instances on one type give `fcard` terms that are equal
+  but not convertible, so `refine`, `rewrite` and `exact` fail with
+  "Unable to unify" on statements that print the same (an instance
+  from `Funext` beside one from `Univalence`, or a subtype's instance
+  found two ways). Bridge with `ap (fun fY => @fcard _ fY)
+  (path_ishprop _ _)` (or the same for `finadd`), let a corollary's
+  type be inferred from the lemma it applies, or give a section only
+  `Univalence` so every `Funext` comes from it (2026-10-22,
+  `Algebra/PGroup`, `CauchyRotation`, `Cauchy`).
+- `o` is the kernel's composition notation, so `as [o|m]` or `as o`
+  is a syntax error; name the hypothesis otherwise (2026-10-22,
+  `Algebra/PGroup`).

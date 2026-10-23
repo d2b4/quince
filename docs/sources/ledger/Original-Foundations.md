@@ -207,6 +207,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Combinatorics/Hall.v` | original (Hall's theorem by induction on the total size; statement after Mathlib `Combinatorics.Hall.Finite`, whose proof by tight sets is not followed) |
 | `theories/Combinatorics/Ramsey.v` | original (homogeneous subsets inside a subset; Erdős–Szekeres's bound `nat_choose (s + t) s` by induction through a member's neighbours and non-neighbours; agda-unimath `univalent-combinatorics.ramsey-theory` states Ramsey sets without proofs, Mathlib has no finite graph Ramsey theorem) |
 | `theories/Combinatorics/RamseyFive.v` | original (a test checked on all subsets of `Fin m`, homogeneity tested by search; the 5-cycle has no triangle and no independent triple, so `R(3, 3) = 6`) |
+| `theories/Combinatorics/ClassCount.v` | original (the kernel's `finadd` split along a decidable predicate, a sum of multiples of `d` a multiple of `d`; a finite type counted by the classes of a decidable equivalence relation, its solitary points being the one-point classes; shapes from Mathlib `Finset.sum_filter_add_sum_filter_not` and the counting step of `MulAction.card_modEq_card_fixedPoints`, read at `56a00585`) |
 
 Notes:
 
