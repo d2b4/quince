@@ -64,7 +64,8 @@ Section KernelNonzero.
         * intro z. apply nv. apply path_forall; intro j. exact (ap10 z (inl j)).
       + pose proof (pivoted_init_nolast U p nl).
         destruct (pivoted_solvable (matrix_init U) p (fun i => - U i (inr tt))
-                    (fun i q => ap neg (pivoted_zero (A := U) i q (inr tt)) @ group_inv_unit (op := plus)))
+                    (fun i q => ap neg (pivoted_zero (A := U) i q (inr tt))
+                                  @ group_inv_unit (op := plus)))
           as [w e].
         exists (fun j => match j with inl j => w j | inr _ => 1 end). split.
         * apply path_forall; intro i.

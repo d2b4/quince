@@ -68,6 +68,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Topology/TopUnivalent.v` | original over `Topology/CategoryTop` and Categories/Univalent [46] |
 | `theories/Topology/Interior.v` | original over `Topology/Space` and `FilterLimit`, with Coq-HoTT's `PropResizing` as a hypothesis [47] |
 | `theories/Topology/Hausdorff.v` | original over `Topology/Interior`, `Compact` and `ContinuousMap`, with Coq-HoTT's `PropResizing` as a hypothesis [48] |
+| `theories/Topology/Connected.v` | original over `Topology/Space` and `Compact`; statement shapes from Mathlib `Topology.Connected.Basic` (`IsPreconnected`, `IsPreconnected.union`, `.image`) and `Topology.Connected.TotallyDisconnected` (`IsPreconnected.constant`), commit `56a0058`, the splitting stated negatively |
+| `theories/Topology/IntervalConnected.v` | original over `Topology/Connected`, `RealMetric`, `CompactInterval` and section 5's `IntermediateValue`; statement shapes from Mathlib `Set.OrdConnected.isPreconnected`, `isPreconnected_Icc` (`Topology.Order.IntermediateValue`) and `IsPathConnected.isConnected` (`Topology.Connected.PathConnected`), commit `56a0058`; the proof through the intermediate value theorem, not Mathlib's |
 | `theories/LinearAlgebra/InnerProduct.v` | original over section 9's `Algebra/Module` [49] |
 | `theories/LinearAlgebra/InnerProductNorm.v` | original over section 11's `InnerProduct` [104] |
 | `theories/Topology/InnerNorm.v` | original over section 11's `LinearAlgebra/InnerProduct`, `InnerProductNorm`, `Metric` and section 5's `sqrt` [50] |
