@@ -1,8 +1,8 @@
 (** The maximum norm over [Fin n] and the inverse of a scale, for
     Tsitsiklis's theorem 1. [vmax_abs n v] is the largest [|vᵢ|], or 0
     when [n = 0], by recursion on [n]: [Analysis/FiniteMax]'s [fmax] of
-    the [|vᵢ|], monotone and with the triangle inequalities for a sum
-    and a difference; it is measurable when its entries are. The inverse of a measurable map at least 1 is
+    the [|vᵢ|], monotone, homogeneous ([|a|] times the norm of [v] for
+    [a v]) and with the triangle inequalities for a sum and a difference; it is measurable when its entries are. The inverse of a measurable map at least 1 is
     measurable, since it agrees there with [y ↦ 1/max(y, 1)], which is
     continuous ([Analysis/Pi]'s [inv_dist_le]).
 
@@ -72,6 +72,14 @@ Proof.
 Qed.
 
 (** The maximum norm is [Analysis/FiniteMax]'s maximum of the [|vᵢ|]. *)
+Lemma vmax_abs_scale (n : nat) (a : R) (v : Fin n -> R)
+  : vmax_abs n (fun i => a * v i) = Rabs a * vmax_abs n v.
+Proof.
+  induction n as [| n IH]; [simpl; ring_paths |].
+  simpl. rewrite (IH (fun i => v (inl i))), Rabs_mult.
+  exact (Rmax_mult_l _ _ _ (Rabs_pos a)).
+Qed.
+
 Lemma vmax_abs_fmax (n : nat) (v : Fin n -> R) : vmax_abs n v = fmax (fun i => Rabs (v i)).
 Proof.
   apply Rle_antisym.

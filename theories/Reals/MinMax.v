@@ -3,7 +3,8 @@
     so a lattice. Each is a bound, is one of its arguments, is
     commutative and associative, and is the least upper bound or
     greatest lower bound in the non-strict and strict senses; the
-    opposite of a maximum is the minimum of the opposites. [clamp lo hi y]
+    opposite of a maximum is the minimum of the opposites, and a
+    nonnegative multiple of a maximum is the maximum of the multiples. [clamp lo hi y]
     is [y] moved into [[lo, hi]]: it lies there, fixes its points, sends
     what is below or above to the nearer end, is monotone, and, as
     [Rmax c] and [Rmin c] are, does not increase distances.
@@ -18,7 +19,7 @@
     1. The lattice order of [R]
     2. [Rmax]
     3. [Rmin]
-    4. Opposites
+    4. Opposites and nonnegative multiples
     5. The maximum of finitely many terms
     6. Clamping to an interval
     7. Clamping does not increase distances
@@ -122,7 +123,7 @@ Proof.
   intros Hx Hy. unfold Rmin, dec_min. destruct (ordered_field_trichotomy x y); assumption.
 Qed.
 
-(** * 4. Opposites *)
+(** * 4. Opposites and nonnegative multiples *)
 
 Lemma Ropp_Rmax (x y : R) : - Rmax x y = Rmin (- x) (- y).
 Proof.
@@ -142,6 +143,19 @@ Proof.
     + exact (Rle_rewrite_r (Ropp_involutive y) (Ropp_le_contravar _ _ (Rmax_r (- x) (- y)))).
   - exact (Rmax_lub _ _ _ (Ropp_le_contravar _ _ (Rmin_l x y))
                           (Ropp_le_contravar _ _ (Rmin_r x y))).
+Qed.
+
+Lemma Rmax_mult_l (a x y : R) (ha : 0 ≤ a) : Rmax (a * x) (a * y) = a * Rmax x y.
+Proof.
+  destruct (Rle_lt_dec x y) as [h | h].
+  - rewrite (Rmax_right _ _ h). exact (Rmax_right _ _ (Rmult_le_compat_l _ _ _ ha h)).
+  - rewrite (Rmax_left _ _ (Rlt_le_incl _ _ h)).
+    exact (Rmax_left _ _ (Rmult_le_compat_l _ _ _ ha (Rlt_le_incl _ _ h))).
+Qed.
+
+Lemma Rmax_mult_r (x y t : R) (ht : 0 ≤ t) : Rmax (x * t) (y * t) = Rmax x y * t.
+Proof.
+  rewrite (Rmult_comm x), (Rmult_comm y), (Rmult_comm (Rmax x y)). exact (Rmax_mult_l t x y ht).
 Qed.
 
 (** * 5. The maximum of finitely many terms *)

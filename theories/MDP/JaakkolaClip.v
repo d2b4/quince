@@ -18,9 +18,8 @@
     with [0 < C] as a hypothesis in place of a [posreal].
 
     Contents:
-    1. The maximum norm of a multiple
-    2. The clipping factor and the clipped vector
-    3. Measurability
+    1. The clipping factor and the clipped vector
+    2. Measurability
 
     Layer: MDP.
     Dependencies: MDP TsitsiklisNorm; Measure MeasurableReal,
@@ -47,25 +46,7 @@ Local Open Scope hierarchy_scope.
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance open_R.
 
-(** * 1. The maximum norm of a multiple *)
-
-Lemma Rmax_mult_nonneg (a x y : R) (ha : 0 ≤ a) : Rmax (a * x) (a * y) = a * Rmax x y.
-Proof.
-  destruct (Rle_lt_dec x y) as [h | h].
-  - rewrite (Rmax_right _ _ h). exact (Rmax_right _ _ (Rmult_le_compat_l _ _ _ ha h)).
-  - rewrite (Rmax_left _ _ (Rlt_le_incl _ _ h)).
-    exact (Rmax_left _ _ (Rmult_le_compat_l _ _ _ ha (Rlt_le_incl _ _ h))).
-Qed.
-
-Lemma vmax_abs_scale (n : nat) (a : R) (v : Fin n -> R)
-  : vmax_abs n (fun i => a * v i) = Rabs a * vmax_abs n v.
-Proof.
-  induction n as [| n IH]; [simpl; ring_paths |].
-  simpl. rewrite (IH (fun i => v (inl i))), Rabs_mult.
-  exact (Rmax_mult_nonneg _ _ _ (Rabs_pos a)).
-Qed.
-
-(** * 2. The clipping factor and the clipped vector *)
+(** * 1. The clipping factor and the clipped vector *)
 
 Definition clip_factor (n : nat) (C : R) (v : Fin n -> R) : R := / Rmax (/ C * vmax_abs n v) 1.
 
@@ -142,7 +123,7 @@ Proof.
   exact (Rlt_Req_neq' _ (ltac:(linarith) : (0 : R) < 1 + 1)).
 Qed.
 
-(** * 3. Measurability *)
+(** * 2. Measurability *)
 
 Section Measurable.
   Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X} (n : nat) (C : R)

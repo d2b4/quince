@@ -94,7 +94,7 @@ Section Divide.
     : zeta (S n) / P (S n) ≤ Rmax (a n * w n) (zeta n / P n + delta n * w n - c n * w n).
   Proof.
     refine (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ (weight_nonneg n) (hrec n)) _).
-    refine (Rle_rewrite_r _ (Rmax_mult_le _ _ _ (weight_nonneg n))).
+    rewrite <- (Rmax_mult_r _ _ _ (weight_nonneg n)). refine (Rle_rewrite_r _ (Rle_refl _)).
     assert (q : 0 < 1 + b n) by (pose proof (hb0 n); linarith).
     change (P (S n)) with (P n * (1 + b n)).
     apply ap. field_paths. split; refine (Rlt_Req_neq' _ _); [exact q | exact (prod_pos n)].

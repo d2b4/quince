@@ -36,8 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-23, when known defects S15-8 and S15-9 were fixed (after section 31's descent and flattening
-(a), for pushouts and coequalizers, landed). Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-23, when known defect S15-10 was fixed (after S15-8 and S15-9 that day, and section 31's
+descent and flattening (a), for pushouts and coequalizers). Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -729,14 +729,4 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S15-10** (review of section 15, 2026-10-23). Scaling of `Rmax`
-  proved twice outside `Reals/MinMax`: `MDP/JaakkolaClip`'s
-  `Rmax_mult_nonneg`, `Rmax (a * x) (a * y) = a * Rmax x y` for
-  `0 ≤ a`, and `Analysis/DermanSacksCore`'s `Rmax_mult_le`,
-  `Rmax x y * t ≤ Rmax (x * t) (y * t)` for `0 ≤ t`, the same fact
-  weakened to an inequality. MinMax holds `Rmax`'s laws and has
-  neither. Builds on them: `JaakkolaClip`, `Analysis/DermanSacks`. Fix,
-  one batch: MinMax gains the equation, multiplied on either side; the
-  two copies go, and `JaakkolaClip`'s `vmax_abs_scale`, which uses the
-  first, moves to `MDP/TsitsiklisNorm` with the maximum norm's other
-  laws (gathered there by the fix of S15-9, 2026-10-23).
+None open.

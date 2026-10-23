@@ -5,7 +5,7 @@
     the recursion stays below the larger of a constant [p] bounding
     [αₙ] minus those sums, and [ξ k] minus the sums of [e] from [k]; the
     latter eventually falls below [p]. Lemmas on maxima: monotone,
-    lowered by a constant, scaled by a non-negative factor. Example: a
+    lowered by a constant. Example: a
     maximum lowered by a non-negative amount.
 
     Re-proved from FormalML QLearn/Dvoretzky ([DS_1_helper],
@@ -59,11 +59,6 @@ Lemma Rmax_sub_nonneg (p x t : R) (ht : 0 ≤ t) : Rmax p x - t ≤ Rmax p (x - 
 Proof.
   pose proof (Rmax_l p (x - t)). pose proof (Rmax_r p (x - t)).
   assert (h : Rmax p x ≤ Rmax p (x - t) + t) by (apply Rmax_lub; linarith). linarith.
-Qed.
-
-Lemma Rmax_mult_le (x y t : R) (ht : 0 ≤ t) : Rmax x y * t ≤ Rmax (x * t) (y * t).
-Proof.
-  refine (Rmax_case (fun m => m * t ≤ Rmax (x * t) (y * t)) x y (Rmax_l _ _) (Rmax_r _ _)).
 Qed.
 
 (** * 2. The recursion with [bₙ = 0] *)
