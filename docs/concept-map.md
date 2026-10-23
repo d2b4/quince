@@ -729,4 +729,46 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+- **S15-8** (review of section 15, 2026-10-23). Order laws of real
+  list sums proved in the MDP files that need them, beside
+  `Combinatorics/ListSumMap`, which holds the algebra of
+  `list_sum (list_map f l)` and imports `Hierarchy/OrderedRing` but has
+  no order law: `MDP/SoftmaxGradient`'s `list_sum_map_nonneg`,
+  `PmfVariance`'s `list_sum_squares_nonneg` (an instance of it),
+  `SoftmaxPartial`'s `list_sum_map_inlist` (an instance of
+  `BanditLists`' `list_sum_map_inlist_le`), `BanditSoftmax`'s
+  `list_sum_map_le_inlist` and `BanditLists`' `list_sum_map_le_const`;
+  and restatements of ListSumMap's own lemmas over `R`:
+  `StochasticPolicy`'s `list_sum_map_ext'` (`list_sum_map_ext`),
+  `BanditLists`' `list_sum_map_const_R` and `BanditSoftmax`'s
+  `list_sum_map_zero` (`list_sum_map_const`). Fixing it puts each law
+  once, at the ordered ring, where the next file over weighted lists
+  (section 15's softmax and bandit files, section 6's mass functions)
+  finds it. Builds on them: about thirty files of `MDP/`. Fix, one
+  batch: an order section of ListSumMap (nonnegative; monotone on the
+  listed elements; a listed nonnegative term below the sum; the sum
+  below `length * c`); the copies go and their uses name ListSumMap's.
+- **S15-9** (review of section 15, 2026-10-23). The maximum norm on
+  `Fin n -> R` defined beside `Analysis/FiniteMax`: `MDP/TsitsiklisNorm`'s
+  `vmax_abs n v`, the maximum of `|v i|` by recursion on `n`, with its
+  laws spread over `TsitsiklisNorm`, `JaakkolaSplit` (`vmax_abs_add_le`,
+  `vmax_abs_mono`), `JaakkolaClip` (`vmax_abs_scale`),
+  `TsitsiklisCombined` (`vmax_abs_sub_le`) and `TsitsiklisTheorem3Any`.
+  FiniteMax's `fmax` is the same maximum over any finite type, with
+  nonnegativity, the bound by each term, the least bound and
+  monotonicity; `Topology/SupMetric`'s `sup_dist` is built on it, and
+  `MDP/QLearnConverge`'s `sup_dist_le_vmax` bridges the two by hand.
+  Fixing it gains one maximum with one set of laws. Builds on it: about
+  twenty files of `MDP/`. Fix, one batch: `vmax_abs n v = fmax (fun i
+  => Rabs (v i))` proved in TsitsiklisNorm, its order laws derived from
+  fmax's and the rest of its laws gathered there (measurability stays
+  by induction on `n`); `sup_dist_le_vmax` becomes an equation.
+- **S15-10** (review of section 15, 2026-10-23). Scaling of `Rmax`
+  proved twice outside `Reals/MinMax`: `MDP/JaakkolaClip`'s
+  `Rmax_mult_nonneg`, `Rmax (a * x) (a * y) = a * Rmax x y` for
+  `0 ≤ a`, and `Analysis/DermanSacksCore`'s `Rmax_mult_le`,
+  `Rmax x y * t ≤ Rmax (x * t) (y * t)` for `0 ≤ t`, the same fact
+  weakened to an inequality. MinMax holds `Rmax`'s laws and has
+  neither. Builds on them: `JaakkolaClip`, `Analysis/DermanSacks`. Fix,
+  one batch: MinMax gains the equation, multiplied on either side; the
+  two copies go.
