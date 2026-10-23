@@ -12,7 +12,7 @@
     upstream leaves to its connectivity lemmas; here it is
     [contr_pi_sphere], by the connectivity of iterated loop spaces.
     [π_n S^n ≅ ℤ] for [n ≥ 2] and [π_3 S² ≅ ℤ] need the Hopf
-    construction and are row (d) of section 31.
+    construction (SyntheticHomotopy/Hopf) and are row (d3b) of section 31.
 
     Contents:
     1. The group of integers
