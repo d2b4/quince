@@ -27,6 +27,7 @@ cut_le the order on Dedekind cuts (Numbers) and a truncation step (Probability/E
 deviation different deviation events of two proofs (MDP/SampleComplexity, Probability/EtemadiBounds)
 Diagram a diagram in a precategory (Categories/Diagram) and a diagram of types and functions, in the universe, whose hom-types are not sets, Coq-HoTT's (SyntheticHomotopy/Diagram)
 diff_bound bounds on rationals over a box (Numbers/QIntervals) and steps of unrelated proofs (MDP/BanditTrail, Probability/BorelCantelli)
+Disjoint pairwise disjoint sets (Measure/FiniteMeasure) and two modalities whose intersection is trivial, the fracture gluing hypothesis (SyntheticHomotopy/FractureTheorem, Coq-HoTT's name)
 drift_measurable measurability of two different drift processes (MDP/JaakkolaBounded, QLearnConverge)
 eventually_below different statements of two proofs (Analysis/CauchyComplete, Probability/StrongLaw)
 exceptional the exceptional sets of two different strong laws (Probability/EtemadiNonneg, StrongLaw), with their examples and null-set theorems
