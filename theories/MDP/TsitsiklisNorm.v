@@ -1,7 +1,8 @@
 (** The maximum norm over [Fin n] and the inverse of a scale, for
     Tsitsiklis's theorem 1. [vmax_abs n v] is the largest [|vᵢ|], or 0
-    when [n = 0], by recursion on [n]; it is measurable when its
-    entries are. The inverse of a measurable map at least 1 is
+    when [n = 0], by recursion on [n]: [Analysis/FiniteMax]'s [fmax] of
+    the [|vᵢ|], monotone and with the triangle inequalities for a sum
+    and a difference; it is measurable when its entries are. The inverse of a measurable map at least 1 is
     measurable, since it agrees there with [y ↦ 1/max(y, 1)], which is
     continuous ([Analysis/Pi]'s [inv_dist_le]).
 
@@ -19,9 +20,10 @@
 
     Layer: MDP.
     Dependencies: Measure MeasurableReal, Integrable, MeasurableMap, Borel,
-    SigmaAlgebra; Topology Space, RealMetric; Analysis Continuity, Pi;
+    SigmaAlgebra; Topology Space, RealMetric; Analysis Continuity, Pi,
+    FiniteMax;
     Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    Dist, MinMax; Hierarchy Operations, Notations, Orders;
+    AbsTriangle, Dist, MinMax; Hierarchy Operations, Notations, Orders;
     HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Finite.
 
     License: Apache-2.0; adapted from FormalML, notice in
@@ -29,10 +31,10 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Topology Require Import Space RealMetric.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Continuity Pi.
+From Quince.Analysis Require Import Continuity Pi FiniteMax.
 From Quince.Measure Require Import SigmaAlgebra Borel MeasurableMap MeasurableReal Integrable.
 
 Local Open Scope hierarchy_scope.
@@ -67,6 +69,42 @@ Lemma vmax_abs_le (n : nat) (v : Fin n -> R) (c : R) (hc : 0 ≤ c) (h : forall 
 Proof.
   induction n as [| n IH]; [exact hc |].
   exact (Rmax_lub _ _ _ (IH (fun j => v (inl j)) (fun j => h (inl j))) (h (inr tt))).
+Qed.
+
+(** The maximum norm is [Analysis/FiniteMax]'s maximum of the [|vᵢ|]. *)
+Lemma vmax_abs_fmax (n : nat) (v : Fin n -> R) : vmax_abs n v = fmax (fun i => Rabs (v i)).
+Proof.
+  apply Rle_antisym.
+  - exact (vmax_abs_le n v _ (fmax_nonneg _) (fmax_ge (fun i => Rabs (v i)))).
+  - exact (fmax_le _ _ (vmax_abs_nonneg n v) (vmax_abs_ge n v)).
+Qed.
+
+(** A vector bounded coordinatewise by another has at most its norm. *)
+Lemma vmax_abs_mono (n : nat) (u v : Fin n -> R) (h : forall j, Rabs (u j) ≤ v j)
+  : vmax_abs n u ≤ vmax_abs n v.
+Proof.
+  rewrite !vmax_abs_fmax. apply fmax_mono. intros j.
+  exact (Rle_trans _ _ _ (h j) (Rle_abs (v j))).
+Qed.
+
+(** [‖u + v‖ ≤ ‖u‖ + ‖v‖] in the maximum norm. *)
+Lemma vmax_abs_add_le (n : nat) (u v : Fin n -> R)
+  : vmax_abs n (fun j => u j + v j) ≤ vmax_abs n u + vmax_abs n v.
+Proof.
+  pose proof (vmax_abs_nonneg n u). pose proof (vmax_abs_nonneg n v).
+  refine (vmax_abs_le n _ (vmax_abs n u + vmax_abs n v) (ltac:(linarith)) _). intros j.
+  pose proof (Rabs_triang (u j) (v j)).
+  pose proof (vmax_abs_ge n u j). pose proof (vmax_abs_ge n v j). linarith.
+Qed.
+
+(** [‖u - v‖ ≤ ‖u‖ + ‖v‖] in the maximum norm. *)
+Lemma vmax_abs_sub_le (n : nat) (u v : Fin n -> R)
+  : vmax_abs n (fun j => u j - v j) ≤ vmax_abs n u + vmax_abs n v.
+Proof.
+  pose proof (vmax_abs_nonneg n u). pose proof (vmax_abs_nonneg n v).
+  refine (vmax_abs_le n _ (vmax_abs n u + vmax_abs n v) (ltac:(linarith)) _). intros j.
+  pose proof (Rabs_triang (u j) (- v j)) as tr. rewrite Rabs_Ropp in tr.
+  pose proof (vmax_abs_ge n u j). pose proof (vmax_abs_ge n v j). exact (ltac:(linarith)).
 Qed.
 
 Example vmax_abs_two : vmax_abs 2 (fun i => match i with inl _ => 1 | inr _ => - (1 + 1) end) = 1 + 1.

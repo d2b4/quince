@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-23, when known defect S15-8 was fixed (after section 31's descent and flattening
+Last revised 2026-10-23, when known defects S15-8 and S15-9 were fixed (after section 31's descent and flattening
 (a), for pushouts and coequalizers, landed). Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
@@ -729,21 +729,6 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S15-9** (review of section 15, 2026-10-23). The maximum norm on
-  `Fin n -> R` defined beside `Analysis/FiniteMax`: `MDP/TsitsiklisNorm`'s
-  `vmax_abs n v`, the maximum of `|v i|` by recursion on `n`, with its
-  laws spread over `TsitsiklisNorm`, `JaakkolaSplit` (`vmax_abs_add_le`,
-  `vmax_abs_mono`), `JaakkolaClip` (`vmax_abs_scale`),
-  `TsitsiklisCombined` (`vmax_abs_sub_le`) and `TsitsiklisTheorem3Any`.
-  FiniteMax's `fmax` is the same maximum over any finite type, with
-  nonnegativity, the bound by each term, the least bound and
-  monotonicity; `Topology/SupMetric`'s `sup_dist` is built on it, and
-  `MDP/QLearnConverge`'s `sup_dist_le_vmax` bridges the two by hand.
-  Fixing it gains one maximum with one set of laws. Builds on it: about
-  twenty files of `MDP/`. Fix, one batch: `vmax_abs n v = fmax (fun i
-  => Rabs (v i))` proved in TsitsiklisNorm, its order laws derived from
-  fmax's and the rest of its laws gathered there (measurability stays
-  by induction on `n`); `sup_dist_le_vmax` becomes an equation.
 - **S15-10** (review of section 15, 2026-10-23). Scaling of `Rmax`
   proved twice outside `Reals/MinMax`: `MDP/JaakkolaClip`'s
   `Rmax_mult_nonneg`, `Rmax (a * x) (a * y) = a * Rmax x y` for
@@ -752,4 +737,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   weakened to an inequality. MinMax holds `Rmax`'s laws and has
   neither. Builds on them: `JaakkolaClip`, `Analysis/DermanSacks`. Fix,
   one batch: MinMax gains the equation, multiplied on either side; the
-  two copies go.
+  two copies go, and `JaakkolaClip`'s `vmax_abs_scale`, which uses the
+  first, moves to `MDP/TsitsiklisNorm` with the maximum norm's other
+  laws (gathered there by the fix of S15-9, 2026-10-23).

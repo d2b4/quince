@@ -16,10 +16,9 @@
     instance; pointwise, for one outcome at a time.
 
     Contents:
-    1. The maximum norm of a sum
-    2. The two runs and their sum
-    3. The step bound of the drift run
-    4. Examples
+    1. The two runs and their sum
+    2. The step bound of the drift run
+    3. Examples
 
     Layer: MDP.
     Dependencies: MDP TsitsiklisNorm; Numbers Linarith; Reals Axioms, Derived,
@@ -39,27 +38,7 @@ From Quince.MDP Require Import TsitsiklisNorm.
 
 Local Open Scope hierarchy_scope.
 
-(** * 1. The maximum norm of a sum *)
-
-(** [‖u + v‖ ≤ ‖u‖ + ‖v‖] in the maximum norm. *)
-Lemma vmax_abs_add_le (n : nat) (u v : Fin n -> R)
-  : vmax_abs n (fun j => u j + v j) ≤ vmax_abs n u + vmax_abs n v.
-Proof.
-  pose proof (vmax_abs_nonneg n u). pose proof (vmax_abs_nonneg n v).
-  refine (vmax_abs_le n _ (vmax_abs n u + vmax_abs n v) (ltac:(linarith)) _). intros j.
-  pose proof (Rabs_triang (u j) (v j)).
-  pose proof (vmax_abs_ge n u j). pose proof (vmax_abs_ge n v j). linarith.
-Qed.
-
-(** A vector bounded coordinatewise by another has at most its norm. *)
-Lemma vmax_abs_mono (n : nat) (u v : Fin n -> R) (h : forall j, Rabs (u j) ≤ v j)
-  : vmax_abs n u ≤ vmax_abs n v.
-Proof.
-  refine (vmax_abs_le n _ _ (vmax_abs_nonneg n v) _). intros j.
-  pose proof (Rle_abs (v j)). pose proof (vmax_abs_ge n v j). pose proof (h j). linarith.
-Qed.
-
-(** * 2. The two runs and their sum *)
+(** * 1. The two runs and their sum *)
 
 Section Split.
   Context {X : Type} (n : nat) (x alpha beta w Fd : nat -> Fin n -> X -> R).
@@ -86,7 +65,7 @@ Section Split.
     rewrite hrec, IH. cbn. ring_paths.
   Qed.
 
-  (** * 3. The step bound of the drift run *)
+  (** * 2. The step bound of the drift run *)
 
   Lemma drift_step (g e : R) (hg : 0 ≤ g) (t : nat) (z : X)
     (ha1 : forall i, alpha t i z ≤ 1) (hb0 : forall i, 0 ≤ beta t i z)
@@ -117,7 +96,7 @@ Section Split.
   Qed.
 End Split.
 
-(** * 4. Examples *)
+(** * 3. Examples *)
 
 Example drift_run_zero {X : Type} (n : nat) (x alpha beta Fd : nat -> Fin n -> X -> R)
   : drift_run n x alpha beta Fd 0 = x 0%nat := idpath.

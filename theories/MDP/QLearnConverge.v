@@ -109,11 +109,14 @@ Section Converge.
   Proof. cbn beta. unfold qnoise. simpl qlearn. ring_paths. Qed.
 
   (** The distance of [Qₖ] from [Q*] is the maximum norm of the error. *)
-  Lemma sup_dist_le_vmax (k : nat) (z : Ω) : sup_dist (Q k z) Qs ≤ vmax_abs n (fun j => xq k j z).
+  Lemma sup_dist_vmax (k : nat) (z : Ω) : sup_dist (Q k z) Qs = vmax_abs n (fun j => xq k j z).
   Proof.
-    apply sup_dist_le; [exact (vmax_abs_nonneg n _) |]. intros sa.
-    pose proof (vmax_abs_ge n (fun j => xq k j z) (e sa)) as h. cbn beta in h.
-    rewrite (eissect e sa) in h. exact h.
+    apply Rle_antisym.
+    - apply sup_dist_le; [exact (vmax_abs_nonneg n _) |]. intros sa.
+      pose proof (vmax_abs_ge n (fun j => xq k j z) (e sa)) as h. cbn beta in h.
+      rewrite (eissect e sa) in h. exact h.
+    - apply vmax_abs_le; [exact (sup_dist_nonneg _ _) |]. intros j.
+      exact (coord_le_sup_dist (Q k z) Qs (e^-1 j)).
   Qed.
 
   Lemma drift_le (k : nat) (i : Fin n) (z : Ω)
@@ -122,7 +125,7 @@ Section Converge.
     cbn beta. rewrite <- (ap10 hQs (e^-1 i)).
     pose proof (coord_le_sup_dist (bellman_q inh t reward γ (Q k z)) (bellman_q inh t reward γ Qs) (e^-1 i)) as h1.
     pose proof (contraction_dist (IsContraction := iscontraction_bellman_q inh t reward γ hγ hγ1) (Q k z) Qs) as h2.
-    pose proof (sup_dist_le_vmax k z) as h3. pose proof (vmax_abs_nonneg n (fun j => xq k j z)) as h4.
+    pose proof (Rle_rewrite_r (sup_dist_vmax k z) (Rle_refl _)) as h3. pose proof (vmax_abs_nonneg n (fun j => xq k j z)) as h4.
     pose proof (Rmult_le_compat_l _ _ _ hγ h3) as h5.
     assert (h6 : γ * vmax_abs n (fun j => xq k j z) ≤ (1 + γ) / 2 * vmax_abs n (fun j => xq k j z)).
     { apply Rmult_le_compat_r; [exact h4 | linarith]. }

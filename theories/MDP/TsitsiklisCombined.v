@@ -113,16 +113,6 @@ End Combined.
 
 (** * 2. The form with a fixed point *)
 
-(** [‖u - v‖ ≤ ‖u‖ + ‖v‖] in the maximum norm. *)
-Lemma vmax_abs_sub_le (n : nat) (u v : Fin n -> R)
-  : vmax_abs n (fun j => u j - v j) ≤ vmax_abs n u + vmax_abs n v.
-Proof.
-  pose proof (vmax_abs_nonneg n u). pose proof (vmax_abs_nonneg n v).
-  refine (vmax_abs_le n _ (vmax_abs n u + vmax_abs n v) (ltac:(linarith)) _). intros j.
-  pose proof (Rabs_triang (u j) (- v j)) as tr. rewrite Rabs_Ropp in tr.
-  pose proof (vmax_abs_ge n u j). pose proof (vmax_abs_ge n v j). exact (ltac:(linarith)).
-Qed.
-
 Section Fixed.
   Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}
