@@ -136,5 +136,5 @@ Universes/BAut	255	imported
 Universes/DProp	250	-
 Universes/ObjectClassifier	145	loaded
 Universes/Rigid	129	-
-Universes/Smallness	172	imported
+Universes/Smallness	172	-
 Universes/UniverseLevel	112	-

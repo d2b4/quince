@@ -68,6 +68,7 @@ ismeasure_sub a measure restricted to a sub-σ-algebra, as a definition (Measure
 iter_succ the update rules of two different iterations (MDP/BanditMonotone, SoftmaxScores)
 kl_nonneg the StatsBook track, stated over its own primitives as StatProofBook states them, beside the measure-theoretic statements of Probability/, MDP/ and LinearAlgebra/
 lim_unique uniqueness of a categorical limit (Categories) and of a metric limit (Topology)
+Lift a lift of an element through a morphism of a wild category, its type of lifts (Categories/WildEpiStable), and a type raised to a strictly higher universe, Coq-HoTT's (Hierarchy/UniverseLevel)
 Limit a limit in a precategory, a vertex with a universal cone (Categories/Diagram), and the limit of a diagram of types, its type of compatible families, Coq-HoTT's (SyntheticHomotopy/Limit)
 markov Probability/Markov states them for random variables on a finite probability space, Probability/MarkovIntegral for integrable maps on a measure space; StatsBook's variance is a formula in moments. Kept apart: the finite ones assume nothing, and deriving them from the measure-theoretic ones would add Univalence and ExcludedMiddle (section 6 review, 2026-10-20).
 measurable_diff the difference of measurable sets (Measure/SigmaAlgebra) and of two process values (Probability/Azuma)

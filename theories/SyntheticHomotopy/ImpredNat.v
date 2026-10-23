@@ -23,13 +23,14 @@
     4. Induction into families of propositions
 
     Layer: SyntheticHomotopy.
-    Dependencies: ImpredNatGraph, HoTT Basics, Types, HProp,
-    Universes.Smallness.
+    Dependencies: ImpredNatGraph, Hierarchy Smallness, HoTT Basics,
+    Types, HProp.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types HProp Universes.Smallness.
+From HoTT Require Import Basics Types HProp.
+From Quince.Hierarchy Require Import Smallness.
 From Quince.SyntheticHomotopy Require Import ImpredNatGraph.
 
 Local Open Scope path_scope.

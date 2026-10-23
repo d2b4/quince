@@ -28,15 +28,15 @@
     Layer: Topology.
     Dependencies: Space, FilterLimit, Compact, ContinuousMap,
     Interior; Hierarchy Operations, Notations, BoundedLattice,
-    HPropLattice, Subsets; HoTT Basics, Types, Truncations,
-    Universes.TruncType, Universes.Smallness, ExcludedMiddle,
+    HPropLattice, Subsets, Smallness; HoTT Basics, Types, Truncations,
+    Universes.TruncType, ExcludedMiddle,
     Spaces.List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Universes.Smallness
+From HoTT Require Import Basics Types Truncations.Core Universes.TruncType
   ExcludedMiddle Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations BoundedLattice HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations BoundedLattice HPropLattice Subsets Smallness.
 From Quince.Topology Require Import Space FilterLimit Compact ContinuousMap Interior.
 
 Local Open Scope hierarchy_scope.

@@ -18,12 +18,13 @@
     3. Resized into any universe
 
     Layer: SyntheticHomotopy.
-    Dependencies: HoTT Basics, Universes.Smallness.
+    Dependencies: Hierarchy Smallness; HoTT Basics.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Universes.Smallness.
+From HoTT Require Import Basics.
+From Quince.Hierarchy Require Import Smallness.
 
 Local Open Scope path_scope.
 

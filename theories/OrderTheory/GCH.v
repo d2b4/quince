@@ -23,16 +23,16 @@
     3. GCH implies excluded middle
 
     Layer: OrderTheory.
-    Dependencies: Hierarchy Subsets; HoTT Basics, Types, Universes.TruncType,
-    Universes.Smallness, Truncations.Core, Spaces.Nat.Core,
+    Dependencies: Hierarchy Subsets, Smallness; HoTT Basics, Types,
+    Universes.TruncType, Truncations.Core, Spaces.Nat.Core,
     Spaces.Card.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Universes.TruncType Universes.Smallness
+From HoTT Require Import Basics Types Universes.TruncType
   Truncations.Core Spaces.Nat.Core Spaces.Card.
-From Quince.Hierarchy Require Import Subsets.
+From Quince.Hierarchy Require Import Subsets Smallness.
 
 (** * 1. Cantor's theorem for injections *)
 

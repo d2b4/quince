@@ -24,13 +24,13 @@
     4. Continuity from continuity at every point
 
     Layer: Topology.
-    Dependencies: Space, Filter, FilterLimit; Hierarchy Operations, Notations, HPropLattice, Subsets; HoTT
-    Basics, Types, Truncations, Universes.TruncType, Universes.Smallness.
+    Dependencies: Space, Filter, FilterLimit; Hierarchy Operations, Notations, HPropLattice, Subsets, Smallness; HoTT
+    Basics, Types, Truncations, Universes.TruncType.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Universes.Smallness.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
+From HoTT Require Import Basics Types Truncations.Core Universes.TruncType.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Smallness.
 From Quince.Topology Require Import Space Filter FilterLimit.
 
 Local Open Scope hierarchy_scope.

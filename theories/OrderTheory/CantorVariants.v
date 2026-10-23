@@ -25,15 +25,16 @@
     3. The power set of [X] injecting into [X + Y]
 
     Layer: OrderTheory.
-    Dependencies: CardinalEquivalences; HoTT Basics, Types,
-    Universes.TruncType, Universes.Smallness, Truncations.Core,
+    Dependencies: CardinalEquivalences; Hierarchy Smallness; HoTT Basics, Types,
+    Universes.TruncType, Truncations.Core,
     Spaces.Card.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Universes.TruncType Universes.Smallness
+From HoTT Require Import Basics Types Universes.TruncType
   Truncations.Core Spaces.Card.
+From Quince.Hierarchy Require Import Smallness.
 From Quince.OrderTheory Require Import CardinalEquivalences.
 
 (** * 1. Cantor's theorem for maps and relations *)

@@ -19,14 +19,15 @@
     2. Iterated powers
 
     Layer: OrderTheory.
-    Dependencies: HoTT Basics, Types, Universes.TruncType,
-    Universes.Smallness, Spaces.Nat.Core, Spaces.Card.
+    Dependencies: Hierarchy Smallness; HoTT Basics, Types,
+    Universes.TruncType, Spaces.Nat.Core, Spaces.Card.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Universes.TruncType Universes.Smallness
+From HoTT Require Import Basics Types Universes.TruncType
   Spaces.Nat.Core Spaces.Card.
+From Quince.Hierarchy Require Import Smallness.
 
 (** * 1. A set in its power type *)
 
