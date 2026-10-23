@@ -195,6 +195,12 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Combinatorics/GraphReach.v` | original over `Combinatorics/GraphPaths` (reachability, decidable by induction on edges) |
 | `theories/Combinatorics/GraphComponents.v` | original (components counted by least vertices, not Mathlib's quotient) |
 | `theories/Combinatorics/Forests.v` | original (restated: acyclic as every edge a bridge, Mathlib's `isAcyclic_iff_forall_isBridge`) |
+| `theories/Combinatorics/GraphWalks.v` | original (walks as a start and a list; crossings and the parity of a walk's degree, after Mathlib `Combinatorics.SimpleGraph.Trails` `IsTrail.even_countP_edges_iff`) |
+| `theories/Combinatorics/GraphWalkSplice.v` | original (vertices on a walk, splitting and splicing; after Mathlib `Combinatorics.SimpleGraph.Walk.Decomp`) |
+| `theories/Combinatorics/GraphTrails.v` | original (trails, Eulerian walks and the remainder graph; after Mathlib `Combinatorics.SimpleGraph.Trails` and agda-unimath `graph-theory.eulerian-circuits-undirected-graphs`) |
+| `theories/Combinatorics/EulerParity.v` | original (the degrees and reach forced by an Eulerian walk; Mathlib `IsEulerian.even_degree_iff`, `card_odd_degree`, `connected_of_forall_not_isIsolated`) |
+| `theories/Combinatorics/EulerTrail.v` | original (a trail from the parity of the degrees, closed trails in even graphs; Hierholzer) |
+| `theories/Combinatorics/Eulerian.v` | original (Euler's theorem, the converse Mathlib's `Trails` leaves as a TODO; Hierholzer's splicing) |
 
 Notes:
 
