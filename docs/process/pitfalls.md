@@ -56,6 +56,15 @@ entry when the tool is fixed so that the trap is gone.
   and a variable cannot be named `o` (2026-10-21).
 - `a - b` is notation for `a + - b`, and `/` for `x * / y`; a rewrite
   of one into the other changes nothing (2026-10-21).
+- A numeral in a `nat` or `Int` position also reads in
+  `hierarchy_scope` and then asks for `Plus nat` or `One nat`: write
+  `(7%nat; isprime_7) : Prime`, `p <> 2%nat` and `legendre p 2%int`,
+  and keep `*` between ring elements out of a `%type` scope (write
+  `prod A B` there) (2026-10-22, `NumberTheory/Legendre`).
+- A product over `Fin n` is `@sum_fin A mult one n f`; give
+  `sum_fin_plus` and `sum_fin_ext` their `A`, `mult`, `one` and both
+  integrands explicitly, since unifying `?f k * ?g k` with a class of
+  `zmod` unfolds the quotient (2026-10-22, `NumberTheory/GaussLemma`).
 
 ## Universes
 
