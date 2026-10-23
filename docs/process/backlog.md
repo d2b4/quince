@@ -193,7 +193,8 @@ maintain status columns. Pitfalls met while proving are in
   joins are re-proved (Join core, and Joins (b), 2026-10-23), and so
   are `HSpace/Core`, `Coherent` and `HSpaceS1` (H-spaces (a),
   2026-10-23; `Hopf` imports the aggregator `HSpace`, whose `Moduli`
-  is H-spaces (b)); the Blakers–Massey row remains. Either
+  is H-spaces (b), re-proved 2026-10-23); the Blakers–Massey row
+  remains. Either
   the owner moves those rows ahead of (d2) and (d3), or (d2) and (d3)
   wait for them; until then the selection rule passes over them.
 - 2026-10-23: `SyntheticHomotopy/QuasiIdempotent`'s header cites
