@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-23, when S4-10 was fixed (one search over `Fin m`). Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-23, when S4-11 was fixed (`subset_size` is the kernel's `fcard`). Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -126,7 +126,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Cardinality (c): the Schröder–Bernstein theorem, with `ExcludedMiddle` as a hypothesis: types embedding into each other are equivalent (Escardó's form), sets injecting into each other too | present | agda-unimath (MIT) `foundation.perfect-images`, `foundation.cantor-schroder-bernstein-decidable-embeddings`, `foundation.cantor-schroder-bernstein-escardo`; Quince `Combinatorics/SchroederBernstein`; owner decision 2026-10-22 |
 | Graph theory I (a): finite simple graphs on `Fin n`; the handshake lemma; edges plus components at least the vertices, equal exactly for forests; a tree on `n + 1` vertices has `n` edges; spanning forests and trees | present | Quince `Combinatorics/SimpleGraph`, `GraphDelete`, `GraphReach`, `GraphComponents`, `Forests` (original); statements after Mathlib (Apache-2.0) `Combinatorics.SimpleGraph.DegreeSum`, `Acyclic`; owner decision 2026-10-22 |
 | Graph theory I (b): Eulerian trails and circuits, characterised by the parity of degrees | present | Quince `Combinatorics/GraphWalks`, `GraphWalkSplice`, `GraphTrails`, `EulerParity`, `EulerTrail`, `Eulerian` (original, Hierholzer); statements after Mathlib (Apache-2.0) `Combinatorics.SimpleGraph.Trails`, whose converse is a TODO, and agda-unimath (MIT) `graph-theory.eulerian-circuits-undirected-graphs`; owner decision 2026-10-22 |
-| Graph theory I (c): Hall's marriage theorem for finite families of finite sets | present | Quince `Combinatorics/FinSubsets`, `HallCondition`, `HallRemove`, `Hall` (original, by induction on the total size); statement after Mathlib (Apache-2.0) `Combinatorics.Hall.Finite`; owner decision 2026-10-22 |
+| Graph theory I (c): Hall's marriage theorem for finite families of finite sets | present | Quince `Combinatorics/FinSubsets`, `FinSubsetsCard` (sizes as `fcard`), `HallCondition`, `HallRemove`, `Hall` (original, by induction on the total size; also stated by `fcard`); statement after Mathlib (Apache-2.0) `Combinatorics.Hall.Finite`; owner decision 2026-10-22 |
 | Graph theory I (d): Ramsey's theorem for pairs, finite form | present | Quince `Combinatorics/Ramsey`, `RamseyFive` (original, Erdős–Szekeres's bound `nat_choose (s + t) s` for a clique of `s + 1` or an independent set of `t + 1`; `R(3, 3) = 6`, the 5-cycle decided over the subsets of `Fin 5`); agda-unimath (MIT) `univalent-combinatorics.ramsey-theory` states Ramsey sets without proofs; owner decision 2026-10-22 |
 
 ## 5. Analysis (`theories/Analysis/`)
@@ -730,18 +730,5 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S4-11** (review of section 4, 2026-10-23). A Boolean subset of
-  `Fin k` is counted beside a decidable one, with nothing linking the
-  two: `SimpleGraph`'s `bool_nat b` (`1` or `0`, 40 uses in 11 files)
-  is `Counting`'s `indicator` at the predicate `b = true`, and
-  `FinSubsets`' `subset_size X`, the sum of `bool_nat (X y)` (65 uses in
-  eight files: the Hall and Ramsey files and
-  `LinearAlgebra/CharPolyCoeff`, `CharmatrixAdjugate`), is the
-  cardinality that `Counting`'s `fcard_subset_fin` gives the subtype
-  `{y : Fin k & X y = true}`. Linking them states Hall's and Ramsey's
-  counts as cardinalities of finite types, the kernel's `fcard`. Fix in
-  one batch: prove `bool_nat (X y) = indicator (fun y => X y = true) y`
-  and `subset_size X = fcard {y : Fin k & X y = true}` (in
-  `FinSubsets`, which may import `Counting`), and restate one of Hall's
-  or Ramsey's theorems through it as an example; or define `bool_nat`
-  through `indicator` if every value still computes.
+None open. S4-11, the last finding of the review of section 4
+(2026-10-23), was fixed on 2026-10-23.
