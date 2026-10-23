@@ -96,12 +96,6 @@ Section Degree.
 
   (** * 3. The top coefficients *)
 
-  #[local] Instance iscommutativemonoid_plus_charpoly_R : IsCommutativeMonoid (A := R) plus zero
-    := iscommutativemonoid_isabgroup.
-
-  #[local] Instance iscommutativemonoid_plus_charpoly_P : IsCommutativeMonoid (A := P) plus zero
-    := iscommutativemonoid_isabgroup.
-
   Theorem charpoly_coeff_high {d : nat} (A : matrix (R := R) (S d) (S d)) (m : nat)
     (le : (d <= m)%nat)
     : pcoeff (charpoly A) m = pcoeff (prod_fin (S d) (fun i => linear_factor (A i i))) m.

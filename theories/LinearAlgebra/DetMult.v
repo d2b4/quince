@@ -37,9 +37,6 @@ Section DetMult.
 
   Context `{Funext} {R : Type} `{IsCommutativeRing R}.
 
-  #[local] Instance iscommutativemonoid_plus_detmult : IsCommutativeMonoid (A := R) plus zero
-    := iscommutativemonoid_isabgroup.
-
   (** * 1. Permuting rows *)
 
   Theorem det_permute_rows {n : nat} (A : matrix (R := R) n n) (t : perm (Fin n))

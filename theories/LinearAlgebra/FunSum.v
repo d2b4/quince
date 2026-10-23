@@ -36,9 +36,6 @@ Section FunSum.
 
   Context `{Funext} {R : Type} `{IsCommutativeRing R}.
 
-  #[local] Instance iscommutativemonoid_plus_funsum : IsCommutativeMonoid (A := R) plus zero
-    := iscommutativemonoid_isabgroup.
-
   (** * 1. A product of sums *)
 
   Definition equiv_fun_succ (n : nat) (Y : Type) : (Fin n -> Y) * Y <~> (Fin (S n) -> Y).

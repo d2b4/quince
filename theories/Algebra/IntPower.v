@@ -114,9 +114,6 @@ Section Abelian.
   #[local] Instance plus_ab_power : Plus A := op.
   #[local] Instance zero_ab_power : Zero A := e.
 
-  #[local] Instance iscommutativemonoid_ab_power : IsCommutativeMonoid (A := A) plus zero
-    := iscommutativemonoid_isabgroup.
-
   Lemma sum_fin_const_pow (n : nat) (a : A) : sum_fin n (fun _ => a) = pow a n.
   Proof. exact (sum_fin_const_npow n a @ (pow_nat a n)^). Qed.
 

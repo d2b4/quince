@@ -48,9 +48,6 @@ Section CharmatrixAdjugate.
 
   Local Notation P := (poly (R := R)).
 
-  #[local] Instance iscommutativemonoid_plus_charadj_P : IsCommutativeMonoid (A := P) plus zero
-    := iscommutativemonoid_isabgroup.
-
   (** * 1. Degrees of determinants of polynomials *)
 
   Theorem deg_lt_det_linear {n : nat} (M : matrix (R := P) n n) (h : forall i j, deg_lt (M i j) 2)

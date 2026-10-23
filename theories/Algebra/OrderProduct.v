@@ -83,9 +83,6 @@ Section OrderProduct.
 
   Local Instance mult_op : Mult A := op.
   Local Instance one_op : One A := e.
-  Local Instance iscommutativemonoid_op : IsCommutativeMonoid (A := A) mult one
-    := iscommutativemonoid_isabgroup.
-
   Local Notation pow := (@npow A op e).
   Local Notation ord := (elem_order (op := op) (e := e) (inv := inv)).
 

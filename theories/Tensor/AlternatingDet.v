@@ -39,9 +39,6 @@ Section AlternatingDet.
   Context `{Funext} {R : Type} `{IsCommutativeRing R}
     {N : Type} `{Plus N, Zero N, Neg N, Scalar R N} `{!IsLeftModule R N} {n : nat}.
 
-  #[local] Instance iscommutativemonoid_plus_altdet : IsCommutativeMonoid (A := N) plus zero
-    := iscommutativemonoid_isabgroup.
-
   Local Notation V := (fvec (R := R) n).
   Local Notation e := (fun i : Fin n => fbasis n i).
 

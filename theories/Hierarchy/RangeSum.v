@@ -168,9 +168,6 @@ Section SumRing.
 
   Context {A : Type} `{IsRing A}.
 
-  #[local] Instance iscommutativemonoid_plus_ring : IsCommutativeMonoid (A := A) plus zero
-    := iscommutativemonoid_isabgroup.
-
   Lemma sum_range_neg (f : nat -> A) (n : nat) : sum_range (fun i => - f i) n = - sum_range f n.
   Proof.
     induction n as [| n IH].

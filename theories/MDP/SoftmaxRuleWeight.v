@@ -54,7 +54,7 @@ From Quince.MDP Require Import Pmf Mdp BellmanOptimal StochasticPolicy SoftmaxPo
   SoftmaxGap SoftmaxLimits SoftmaxVanish SoftmaxScores SoftmaxOptimal BanditLists.
 Local Open Scope hierarchy_scope.
 
-#[local] Existing Instance iscommutativemonoid_plus_finitesumring.
+#[local] Existing Instance Monoid.iscommutativemonoid_isabgroup | 0.
 
 (** A positive function on a finite type has a positive lower bound at
     most 1: [1/(1 + Σ_x 1/c_x)]. *)

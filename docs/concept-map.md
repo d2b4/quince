@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-23, when section 32's interval row landed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-23, when known defect S16-6 was fixed (after section 32's interval row landed). Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -728,17 +728,4 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S16-6** (review of section 16, 2026-10-23). `Hierarchy/Monoid`'s
-  `iscommutativemonoid_isabgroup`, the commutative monoid of an
-  abelian group, is a `Definition`, not an instance, and no reason is
-  recorded; so the files that sum in a group or module declare it as a
-  local instance under a name of their own, twenty times in fifteen
-  files: four in `Tensor/` (`AlternatingDet`'s
-  `iscommutativemonoid_plus_altdet`, `MultilinearExpand`'s
-  `iscommutativemonoid_plus_expand_R`, `_expand` and `_expansion`),
-  the rest in `Hierarchy/RangeSum`, `Combinatorics/FiniteSumRing`,
-  `Algebra/` and `LinearAlgebra/` (the determinant,
-  characteristic-polynomial, dot-product and `FunSum` files). Fixing it lets the next file that sums in a module find the
-  monoid. Fix, one batch: make it a global instance of low priority
-  in `Hierarchy/Monoid` and remove the local copies, or, if instance
-  search cannot take it, record why beside the definition.
+None open.

@@ -39,12 +39,6 @@ Section DetMap.
   Context `{Funext} {R : Type} `{IsCommutativeRing R} {S : Type} `{IsCommutativeRing S}
     (f : R -> S) `{!IsRingHom f}.
 
-  #[local] Instance iscommutativemonoid_plus_detmap_R : IsCommutativeMonoid (A := R) plus zero
-    := iscommutativemonoid_isabgroup.
-
-  #[local] Instance iscommutativemonoid_plus_detmap_S : IsCommutativeMonoid (A := S) plus zero
-    := iscommutativemonoid_isabgroup.
-
   Lemma ringhom_prod_fin (n : nat) (u : Fin n -> R)
     : f (prod_fin n u) = prod_fin n (fun i => f (u i)).
   Proof.
@@ -73,9 +67,6 @@ End DetMap.
 Section DetScale.
 
   Context `{Funext} {R : Type} `{IsCommutativeRing R}.
-
-  #[local] Instance iscommutativemonoid_plus_detscale : IsCommutativeMonoid (A := R) plus zero
-    := iscommutativemonoid_isabgroup.
 
   Lemma prod_fin_scale (n : nat) (c : R) (u : Fin n -> R)
     : prod_fin n (fun i => c * u i) = npow c n * prod_fin n u.

@@ -36,9 +36,6 @@ Section FiniteAbelian.
   Local Instance mult_op : Mult G := op.
   Local Instance one_op : One G := e.
 
-  Local Instance iscommutativemonoid_op : IsCommutativeMonoid (A := G) plus zero
-    := iscommutativemonoid_isabgroup.
-
   (** * 1. Translations *)
 
   (** Translation by [x], as a permutation with inverse translation by [x]. *)

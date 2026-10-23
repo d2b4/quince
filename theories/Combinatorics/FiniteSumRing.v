@@ -32,10 +32,6 @@ From Quince.Hierarchy Require Import Operations Notations Orders Monoid Group Ri
 From Quince.Combinatorics Require Import ListSum FiniteSum.
 Local Open Scope hierarchy_scope.
 
-#[local] Instance iscommutativemonoid_plus_finitesumring {A : Type} `{IsRing A}
-  : IsCommutativeMonoid (A := A) plus zero
-  := iscommutativemonoid_isabgroup.
-
 Section FiniteSumRing.
 
   Context {A : Type} `{IsRing A}.

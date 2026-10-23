@@ -44,9 +44,6 @@ Section Determinant.
 
   Context `{Funext} {R : Type} `{IsCommutativeRing R}.
 
-  #[local] Instance iscommutativemonoid_plus_det : IsCommutativeMonoid (A := R) plus zero
-    := iscommutativemonoid_isabgroup.
-
   (** * 1. The Leibniz formula *)
 
   Definition leibniz_term {n : nat} (A : matrix (R := R) n n) (s : perm (Fin n)) : R

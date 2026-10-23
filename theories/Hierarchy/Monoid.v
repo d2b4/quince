@@ -17,7 +17,8 @@
     2. Monoids [IsMonoid], commutative monoids; the unit is unique;
        left commutativity [commonoid_left_comm] and interchange
        [commonoid_interchange]
-    3. Groups [IsGroup], abelian groups [IsAbGroup]; their lemmas
+    3. Groups [IsGroup], abelian groups [IsAbGroup], the commutative
+       monoid of an abelian group an instance; their lemmas
        (cancellation, inverses) are in Group.v
     4. Examples on [Bool]: disjunction, conjunction, exclusive or
 
@@ -153,9 +154,13 @@ Proof.
   reflexivity.
 Qed.
 
-Definition iscommutativemonoid_isabgroup {A : Type}
+(** The commutative monoid of an abelian group. It is an instance of
+    low priority, so a file that sums in a group or module finds the
+    monoid, and a structure that carries its own commutative monoid (a
+    semiring's addition) is tried first. *)
+Global Instance iscommutativemonoid_isabgroup {A : Type}
   {op : A -> A -> A} {unit : A} {inv : A -> A} `{!IsAbGroup op unit inv}
-  : IsCommutativeMonoid op unit
+  : IsCommutativeMonoid op unit | 100
   := Build_IsCommutativeMonoid A op unit _ abgroup_comm.
 
 (** * 4. Examples on [Bool] *)

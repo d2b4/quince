@@ -42,9 +42,6 @@ Section Dot.
 
   Context {R : Type} `{IsCommutativeRing R}.
 
-  #[local] Instance iscommutativemonoid_plus_dot : IsCommutativeMonoid (A := R) plus zero
-    := iscommutativemonoid_isabgroup.
-
   (** * 1. The dot product *)
 
   Definition dot {n : nat} (u v : fvec (R := R) n) : R := sum_fin n (fun i => u i * v i).

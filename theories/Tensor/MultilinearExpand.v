@@ -40,11 +40,6 @@ Section Expand.
   Context `{Funext} {R : Type} `{IsCommutativeRing R}
     {N : Type} `{Plus N, Zero N, Neg N, Scalar R N} `{!IsLeftModule R N}.
 
-  #[local] Instance iscommutativemonoid_plus_expand_R : IsCommutativeMonoid (A := R) plus zero
-    := iscommutativemonoid_isabgroup.
-  #[local] Instance iscommutativemonoid_plus_expand : IsCommutativeMonoid (A := N) plus zero
-    := iscommutativemonoid_isabgroup.
-
   (** * 1. Sums in a module *)
 
   Lemma scalar_fsum {X : Type} {fX : Finite X} (r : R) (h : X -> N)
@@ -132,9 +127,6 @@ Section Expansion.
 
   Context `{Funext} {R : Type} `{IsCommutativeRing R}
     {N : Type} `{Plus N, Zero N, Neg N, Scalar R N} `{!IsLeftModule R N} {m : nat}.
-
-  #[local] Instance iscommutativemonoid_plus_expansion : IsCommutativeMonoid (A := N) plus zero
-    := iscommutativemonoid_isabgroup.
 
   Local Notation V := (fvec (R := R) m).
 

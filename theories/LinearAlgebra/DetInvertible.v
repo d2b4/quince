@@ -62,9 +62,6 @@ Section Triangular.
 
   Context `{Funext} {R : Type} `{IsCommutativeRing R}.
 
-  #[local] Instance iscommutativemonoid_plus_detinv : IsCommutativeMonoid (A := R) plus zero
-    := iscommutativemonoid_isabgroup.
-
   Theorem det_upper_triangular {n : nat} (U : matrix (R := R) n n)
     (u : forall i j : Fin n, (fin_to_nat j < fin_to_nat i)%nat -> U i j = 0)
     : det U = prod_fin n (fun i => U i i).

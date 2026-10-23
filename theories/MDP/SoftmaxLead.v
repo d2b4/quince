@@ -48,7 +48,7 @@ From Quince.MDP Require Import Pmf Mdp StochasticPolicy SoftmaxPolicy SoftmaxRat
   SoftmaxVanish SoftmaxScores SoftmaxUnbounded SoftmaxOrder BanditLists.
 Local Open Scope hierarchy_scope.
 
-#[local] Existing Instance iscommutativemonoid_plus_finitesumring.
+#[local] Existing Instance Monoid.iscommutativemonoid_isabgroup | 0.
 
 Section Lead.
 
