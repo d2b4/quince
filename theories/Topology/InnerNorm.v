@@ -9,6 +9,11 @@
     then a metric ([IsMetric]), which gives every inner product space
     section 12's metric topology; on the reals it is [Rdist].
 
+    The norm is section 11's InnerProductNorm at Analysis/Sqrt's
+    square root, which proves its facts over any ordered field; this
+    file adds what needs the reals: the absolute value and the metric.
+    Until 2026-10-22 it proved them all itself.
+
     Original over InnerProduct and Metric, as section 11's
     EuclideanNorm does for [R]ⁿ; the statements are the textbook ones
     (Kreyszig, Introductory Functional Analysis with Applications,
@@ -23,7 +28,7 @@
     5. The reals
 
     Layer: Topology.
-    Dependencies: Metric; LinearAlgebra InnerProduct; Analysis Sqrt; Algebra Module;
+    Dependencies: Metric; LinearAlgebra InnerProduct, InnerProductNorm; Analysis Sqrt; Algebra Module;
     Combinatorics ListSum; Reals Axioms, Ring, Order, Inequalities, Abs,
     AbsTriangle, Dist; Hierarchy Operations, Notations, Orders, Monoid,
     OrderedSquares; HoTT Basics,
@@ -38,7 +43,7 @@ From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle 
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module.
 From Quince.Analysis Require Import Sqrt.
-From Quince.LinearAlgebra Require Import InnerProduct.
+From Quince.LinearAlgebra Require Import InnerProduct InnerProductNorm.
 From Quince.Topology Require Import Metric.
 
 Local Open Scope hierarchy_scope.
@@ -53,30 +58,26 @@ Section Norm.
 
   (** * 1. The norm *)
 
-  Definition inner_norm (v : V) : R := sqrt (ip v v).
+  Definition inner_norm (v : V) : R := ip_norm sqrt ip v.
+
+  Example inner_norm_at (v : V) : inner_norm v = sqrt (ip v v) := idpath.
 
   Lemma inner_norm_nonneg (v : V) : 0 ≤ inner_norm v.
-  Proof. exact (sqrt_pos _). Qed.
+  Proof. exact (ip_norm_nonneg sqrt sqrt_pos ip v). Qed.
 
   Lemma inner_norm_square (v : V) : inner_norm v * inner_norm v = ip v v.
-  Proof. exact (sqrt_sqrt _ (inner_self_nonneg ip v)). Qed.
+  Proof. exact (ip_norm_square sqrt sqrt_sqrt ip v). Qed.
 
   (** The norm of [v] is the one non-negative [r] with [r r = ip v v]. *)
   Lemma inner_norm_unique (v : V) (r : R) (hr : 0 ≤ r) (e : r * r = ip v v)
     : inner_norm v = r.
-  Proof. exact (square_inj_nonneg _ _ (inner_norm_nonneg v) hr (inner_norm_square v @ e^)). Qed.
+  Proof. exact (ip_norm_unique sqrt sqrt_pos sqrt_sqrt ip v r hr e). Qed.
 
   Lemma inner_norm_zero : inner_norm 0 = 0.
-  Proof.
-    apply inner_norm_unique; [exact (Rle_refl 0) |].
-    refine (_ @ (inner_zero_l ip 0)^). ring_paths.
-  Qed.
+  Proof. exact (ip_norm_zero sqrt sqrt_pos sqrt_sqrt ip). Qed.
 
   Lemma inner_norm_zero_eq (v : V) (e : inner_norm v = 0) : v = 0.
-  Proof.
-    apply (inner_self_zero ip).
-    refine ((inner_norm_square v)^ @ ap (fun w => w * w) e @ _). ring_paths.
-  Qed.
+  Proof. exact (ip_norm_zero_eq sqrt sqrt_sqrt ip v e). Qed.
 
   (** * 2. Scalars, signs and the inner product *)
 
@@ -89,10 +90,7 @@ Section Norm.
   Qed.
 
   Lemma inner_norm_neg (v : V) : inner_norm (- v) = inner_norm v.
-  Proof.
-    unfold inner_norm. apply ap.
-    rewrite (inner_neg_l ip), (inner_neg_r ip). ring_paths.
-  Qed.
+  Proof. exact (ip_norm_neg sqrt ip v). Qed.
 
   Theorem inner_abs_le_norm (u v : V) : Rabs (ip u v) ≤ inner_norm u * inner_norm v.
   Proof.
@@ -103,32 +101,16 @@ Section Norm.
   Qed.
 
   Corollary inner_le_norm (u v : V) : ip u v ≤ inner_norm u * inner_norm v.
-  Proof. exact (Rle_trans _ _ _ (Rle_abs _) (inner_abs_le_norm u v)). Qed.
+  Proof. exact (inner_le_ip_norm sqrt sqrt_pos sqrt_sqrt ip u v). Qed.
 
   (** * 3. The triangle inequality *)
 
   Theorem inner_norm_triangle (u v : V) : inner_norm (u + v) ≤ inner_norm u + inner_norm v.
-  Proof.
-    apply le_of_square_le;
-      [exact (Rplus_le_0_compat _ _ (inner_norm_nonneg u) (inner_norm_nonneg v)) |].
-    rewrite inner_norm_square, (inner_plus_l ip), !(inner_plus_r ip), (inner_sym ip v u).
-    pose proof (inner_le_norm u v) as h.
-    refine (Rle_rewrite_r (_ : (inner_norm u * inner_norm u + inner_norm u * inner_norm v)
-                               + (inner_norm u * inner_norm v + inner_norm v * inner_norm v) = _)
-              _).
-    - ring_paths.
-    - rewrite (inner_norm_square u), (inner_norm_square v).
-      exact (Rplus_le_compat _ _ _ _ (Rplus_le_compat_l _ _ _ h) (Rplus_le_compat_r _ _ _ h)).
-  Qed.
+  Proof. exact (ip_norm_triangle sqrt sqrt_pos sqrt_sqrt ip u v). Qed.
 
   Lemma inner_norm_sum_fin (k : nat) (f : Fin k -> V)
     : inner_norm (sum_fin k f) ≤ sum_fin k (fun j => inner_norm (f j)).
-  Proof.
-    induction k as [| k IH].
-    - exact (Rle_rewrite_l inner_norm_zero^ (Rle_refl 0)).
-    - exact (Rle_trans _ _ _ (inner_norm_triangle _ _)
-               (Rplus_le_compat _ _ _ _ (IH (fun j => f (inl j))) (Rle_refl _))).
-  Qed.
+  Proof. exact (ip_norm_sum_fin sqrt sqrt_pos sqrt_sqrt ip k f). Qed.
 
   (** * 4. The induced metric *)
 

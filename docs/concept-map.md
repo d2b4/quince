@@ -357,7 +357,7 @@ The theory of the structures whose predicates section 1 defines.
 | Determinants (a): the Leibniz formula, a sum over the permutations of `Fin n`; the identity and the transpose; linear in each row; a zero row or a repeated row gives zero, and exchanging two rows changes the sign | present | Quince `LinearAlgebra/PermSum`, `Determinant`; original, Mathlib `LinearAlgebra.Matrix.Determinant` for the statement shapes |
 | Determinants (b): multiplicativity, `det (A B) = det A * det B` | present | Quince `Combinatorics/FinInjective`, `LinearAlgebra/FunSum`, `DetMult`; over any commutative ring; original, Mathlib `Matrix.det_mul` for the shape |
 | Determinants (c): the determinant of an upper triangular matrix is the product of its diagonal; over a field with decidable paths a matrix is invertible exactly when its determinant is non-zero | present | Quince `Combinatorics/FinInjective`, `LinearAlgebra/DetInvertible`; the triangular case over any commutative ring; original, Mathlib `Matrix.det_of_upperTriangular`, `Matrix.isUnit_iff_isUnit_det` for the shapes |
-| Inner products on `R`ⁿ: inner product spaces over an ordered field, the dot product, Cauchy-Schwarz, the Euclidean norm, orthogonal projection onto the span of finitely many vectors | present | Quince `Hierarchy/OrderedSquares`, `LinearAlgebra/DotProduct`, `InnerProduct`, `EuclideanNorm`, `GramSchmidt`, `OrthogonalProjection`; the square root a section hypothesis; original, Mathlib `Matrix.dotProduct`, `InnerProductSpace.gramSchmidt`, `orthogonalProjection` for the shapes |
+| Inner products on `R`ⁿ: inner product spaces over an ordered field, the dot product, Cauchy-Schwarz, the Euclidean norm, orthogonal projection onto the span of finitely many vectors | present | Quince `Hierarchy/OrderedSquares`, `LinearAlgebra/DotProduct`, `InnerProduct`, `InnerProductNorm`, `EuclideanNorm`, `GramSchmidt`, `OrthogonalProjection`; the square root a section hypothesis; original, Mathlib `Matrix.dotProduct`, `InnerProductSpace.gramSchmidt`, `orthogonalProjection` for the shapes |
 | Least squares: the normal equations, the projection characterisation of the minimiser | present | Quince `LinearAlgebra/LeastSquares`; over any ordered field, the solution computed by elimination; original, textbook statements, Mathlib `orthogonalProjection_minimal` for the shape |
 | Symmetric and positive semidefinite matrices; a covariance matrix is positive semidefinite | present | Quince `LinearAlgebra/Symmetric`, `Semidefinite`; over any ordered field, the covariance of weighted points as `Dᵀ diag(w) D`; original, textbook statements, Mathlib `Matrix.PosSemidef` for the shape |
 | Dimension and rank–nullity: bases of subspaces of `Fⁿ` by elimination; dimension well defined; `dim ker + rank = n` | absent | Original, following Axler, *Linear Algebra Done Right*, 4th ed. (2024), 2.22, 2.34 and 3.21, and Treil, *Linear Algebra Done Wrong* (2017), chapter 2, sections 3 and 7, for the elimination route; needs Gaussian elimination (b)–(d); [hint](hints/11-linear-algebra.md) |
@@ -380,7 +380,7 @@ The theory of the structures whose predicates section 1 defines.
 | The category of topological spaces | present | Quince `Topology/ContinuousMap`, `CategoryTop`, `TopAdjunction`, `TopUnivalent`; spaces on sets, the forgetful functor faithful with discrete and indiscrete adjoints, isomorphisms homeomorphisms, univalent under Univalence; UniMath `Topology.CategoryTop`, reproved without displayed categories |
 | General topology under propositional resizing (a): with Coq-HoTT's `PropResizing` as a section hypothesis, the interior of a subset; a subset that is a neighbourhood of each of its points is open, and a map continuous at every point is continuous | present | Quince `Topology/Interior`; original, UniMath `Topology.Topology` (`neighborhood_isOpen`) and Munkres, *Topology*, sections 13 and 18, for the statements |
 | General topology under propositional resizing (b): Hausdorff spaces; compact subsets of a Hausdorff space are closed, and a continuous bijection from a compact space onto a Hausdorff space is a homeomorphism | present | Quince `Topology/Hausdorff`; under (a)'s hypothesis, the homeomorphism also under `ExcludedMiddle`; original, Munkres, sections 17 and 26, for the statements |
-| Hilbert spaces (a): inner product spaces over section 9's modules, the norm, Cauchy-Schwarz and the induced metric; Hilbert spaces as complete real inner product spaces; `R`ⁿ one | present | Quince section 11's `LinearAlgebra/InnerProduct`, `Topology/InnerNorm` (original, Kreyszig, *Introductory Functional Analysis*, sections 3.1 and 3.2), `Hilbert` (re-proved from FormalML `ProbTheory/RealVectorHilbert`) |
+| Hilbert spaces (a): inner product spaces over section 9's modules, the norm, Cauchy-Schwarz and the induced metric; Hilbert spaces as complete real inner product spaces; `R`ⁿ one | present | Quince section 11's `LinearAlgebra/InnerProduct`, `InnerProductNorm`, `Topology/InnerNorm` (original, Kreyszig, *Introductory Functional Analysis*, sections 3.1 and 3.2), `Hilbert` (re-proved from FormalML `ProbTheory/RealVectorHilbert`) |
 | Hilbert spaces (b): the nearest point of a closed convex subset; the orthogonal projection onto a closed subspace and the orthogonal decomposition | present | Quince `Topology/Parallelogram`, `NearestPoint`, `ClosedLimit`, `NearestExists`, `OrthoProjection`; existence under `ExcludedMiddle` and `HasTrChoice 0 nat`; original, Kreyszig, sections 3.3 and 3.4 |
 | Hilbert spaces (c): continuous linear functionals; the Riesz representation theorem; the Lax-Milgram theorem for a bounded coercive bilinear form | present | Quince `Topology/LinearFunctional`, `Riesz`, `BilinearForm`, `LaxMilgram`; under (b)'s hypotheses; original, Kreyszig, sections 2.7, 2.8 and 3.8, and Evans, section 6.2 |
 | The Stone-Weierstrass theorem (a): the Weierstrass approximation theorem, a continuous function on a closed interval a uniform limit of polynomial functions, through Bernstein polynomials | present | `Analysis/PolyFun` (polynomial functions), `Probability/Bernstein` (Bernstein polynomials and their error bound), `Probability/Weierstrass`; original, following Bernstein (1912) as in Feller, vol. II, VII.2, and Rudin, 7.26 |
@@ -718,28 +718,4 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-Found by the third section 11 review (2026-10-22).
-
-- **S11-8. The norm of an inner product is developed twice.**
-  `LinearAlgebra/EuclideanNorm`'s section 3 defines `norm v = sqrt
-  (dot v v)` over any ordered field with a square root as a section
-  hypothesis and proves `norm_nonneg`, `norm_square`, `norm_unique`,
-  `norm_zero`, `norm_zero_eq`, `norm_scalar_nonneg`, `dot_le_norm` and
-  `norm_triangle`; `Topology/InnerNorm` defines `inner_norm ip v =
-  sqrt (ip v v)` for any `IsInnerProduct` over `R` and proves the same
-  facts (`inner_norm_nonneg` to `inner_norm_triangle`) by the same
-  argument. Since S12's fix of 2026-10-20 (`7129df2`) Cauchy-Schwarz is
-  proved once over any ordered field, but the norm built on it is not.
-  Nothing outside `EuclideanNorm` uses its `norm`: `Topology/Hilbert`
-  uses `inner_norm dot`, and the analysis files the squared norm `dot v
-  v`. Fixing it gains one
-  norm for every inner product over every ordered field with a square
-  root. Builds on it: the sixteen importers of `Topology/InnerNorm`
-  (`Hilbert`, `NearestPoint`, `OrthoProjection`, `Riesz`, `LaxMilgram`,
-  and section 13's `L2Inner`, `L2Hilbert`, `CondExpL2` among them). Fix: state the norm and its field-free facts
-  once in `LinearAlgebra/InnerProduct` (or a new `InnerNormField`
-  beside it) for any `IsInnerProduct` over an ordered field with the
-  square root as a section hypothesis; `EuclideanNorm`'s section 3
-  becomes its instance at `dot`, and `Topology/InnerNorm` keeps only
-  what needs `R` (`inner_norm_scalar` with `Rabs`, the metric) over it
-  at `Analysis/Sqrt`'s square root.
+None open.

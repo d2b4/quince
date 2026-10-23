@@ -59,7 +59,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Topology/Interior.v` | original over `Topology/Space` and `FilterLimit`, with Coq-HoTT's `PropResizing` as a hypothesis [47] |
 | `theories/Topology/Hausdorff.v` | original over `Topology/Interior`, `Compact` and `ContinuousMap`, with Coq-HoTT's `PropResizing` as a hypothesis [48] |
 | `theories/LinearAlgebra/InnerProduct.v` | original over section 9's `Algebra/Module` [49] |
-| `theories/Topology/InnerNorm.v` | original over section 11's `LinearAlgebra/InnerProduct`, `Metric` and section 5's `sqrt` [50] |
+| `theories/LinearAlgebra/InnerProductNorm.v` | original over section 11's `InnerProduct` [104] |
+| `theories/Topology/InnerNorm.v` | original over section 11's `LinearAlgebra/InnerProduct`, `InnerProductNorm`, `Metric` and section 5's `sqrt` [50] |
 | `theories/Topology/Parallelogram.v` | original over section 11's `LinearAlgebra/InnerProduct` and section 9's `Algebra/Convex` [51] |
 | `theories/Topology/NearestPoint.v` | original over `Topology/InnerNorm` and `Parallelogram` [52] |
 | `theories/Topology/ClosedLimit.v` | original over `Topology/MetricLimit`, `Compact` and `CompleteMetric` [101] |
@@ -224,3 +225,4 @@ Notes:
 101. (reciprocals of successors bounded; closed subsets of a metric space contain the limits of their sequences under `ExcludedMiddle`, and conversely under `HasTrChoice 0 nat`; a limit of points within `ρ + 1 / (n + 1)` of `x` within `ρ` of it; moved from `NearestExists` on 2026-10-21 (S12-6))
 102. (the max metric on a product of metric spaces; the product of two compact subsets compact by the tube lemma, without `ExcludedMiddle`)
 103. (Heine-Borel in `R`ⁿ, a subset compact exactly when closed and bounded, under `ExcludedMiddle`; boxes compact by induction on `n` through `CompactProduct`, in the sup metric, which has the Euclidean metric's open sets; Lebl, *Basic Analysis I*, version 6.3, Theorem 7.4.14, p. 284, for the statement, proved there through sequential compactness)
+104. (the norm `sqrt (ip v v)` of any inner product over an ordered field with a square root as a section hypothesis: non-negative, its square, unique, zero only at zero, signs, non-negative scalars, `ip u v ≤ ‖u‖ ‖v‖`, the triangle inequality and finite sums; from 2026-10-22, fixing known defect S11-8, `EuclideanNorm`'s norm is its instance at the dot product and `Topology/InnerNorm`'s at the reals' square root, both of which proved these facts themselves before; Kreyszig, section 3.1, for the statements; Mathlib `norm_smul`, `real_inner_le_norm`, `norm_add_le` for the shapes)
