@@ -20,7 +20,8 @@
     Layer: SyntheticHomotopy.
     Dependencies: HoTT Basics, Types, Cubical.DPath, HFiber, Extensions,
     Limits.Pullback, Modalities (Modality, Accessible),
-    Truncations.Core, Homotopy.Suspension.
+    Truncations.Core; Hierarchy Suspension; SyntheticHomotopy
+    SuspensionFunctor, SuspensionExtendable.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
@@ -29,7 +30,8 @@ From HoTT Require Import Basics Types Cubical.DPath.
 From HoTT Require Import HFiber Extensions Limits.Pullback.
 From HoTT Require Import Modalities.Modality Modalities.Accessible.
 From HoTT Require Import Truncations.Core.
-From HoTT Require Import Homotopy.Suspension.
+From Quince.Hierarchy Require Import Suspension.
+From Quince.SyntheticHomotopy Require Import SuspensionFunctor SuspensionExtendable.
 
 Local Open Scope path_scope.
 Local Open Scope subuniverse_scope.
