@@ -209,6 +209,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Combinatorics/RamseyFive.v` | original (a test checked on all subsets of `Fin m`, homogeneity tested by search; the 5-cycle has no triangle and no independent triple, so `R(3, 3) = 6`) |
 | `theories/Combinatorics/ClassCount.v` | original (the kernel's `finadd` split along a decidable predicate, a sum of multiples of `d` a multiple of `d`; a finite type counted by the classes of a decidable equivalence relation, its solitary points being the one-point classes; shapes from Mathlib `Finset.sum_filter_add_sum_filter_not` and the counting step of `MulAction.card_modEq_card_fixedPoints`, read at `56a00585`; a decidable subset as large as its superset is all of it, added 2026-10-22 for Sylow's theorems) |
 | `theories/NumberTheory/PrimitiveRoot.v` | original (a unit modulo a prime `p` of order `p − 1` whose powers are every unit, and every non-zero residue a power of one residue, from `Algebra/CyclicUnits` and `Totient`; statement from Mathlib `ZMod.isCyclic_units_prime` in `RingTheory.ZMod.UnitsCyclic`, read at `56a00585`) |
+| `theories/NumberTheory/LegendreEuler.v` | original (for an odd prime `p`, `(a/p) ≡ a^(p/2)`, the symbol multiplicative, `(−1/p) = (−1)^(p/2)`, and `−1` a square exactly when `p/2` is even, from `Algebra/EulerCriterion` and the distinct classes of `−1`, `0`, `1`; statements from Mathlib `legendreSym.eq_pow`, `legendreSym.mul`, `legendreSym.at_neg_one`, `ZMod.exists_sq_eq_neg_one_iff` in `NumberTheory.LegendreSymbol.Basic`, read at `56a00585`) |
 
 Notes:
 

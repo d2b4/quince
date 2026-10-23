@@ -37,7 +37,7 @@ Take the highest item in this order that is not blocked:
    decision 2026-10-22" come next, after the inventory's nodes and
    before every other absent node, in dependency order: Cardinality
    (a)–(c), Graph theory I (a)–(d), Group structure (a)–(d) (with (b2) and (b3), split from (b), (c2) and (c3), split from (c), and (d2), split from (d)),
-   Elementary number theory II (a)–(c) (with (a2), split from (a)), Eigenvalue theory (a)–(c),
+   Elementary number theory II (a)–(c) (with (a2), split from (a), and (b2) and (b3), split from (b)), Eigenvalue theory (a)–(c),
    Connectedness (a)–(b) and Linear inequalities (a)–(b), each after
    its own prerequisites. Reviews, defects and foundation gaps still
    come first. Remove this part of the clause when the last of them
