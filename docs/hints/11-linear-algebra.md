@@ -56,7 +56,8 @@ space and the null space read off the echelon form, Theorem 7.1
    square `A`, redo `matrix_invertible_dec`'s split on
    `elimination_pivoted` (`n ≤ p` or not): its second branch has
    `p < n`, where `pivoted_kernel_nonzero` gives the kernel vector that
-   `square_invertible_or_kernel` returns.
+   `square_invertible_or_kernel` returns. Both landed on 2026-10-22 in
+   `LinearAlgebra/KernelNonzero`, for Eigenvalue theory (c).
 3. Steinitz by elimination (2.22). Let `vs : Fin k -> fvec n` be
    independent, each in the span of `ws : Fin l -> fvec n`. The goal
    `k ≤ l` is a proposition, so the kernel's `finite_choice` and `strip_truncations`
@@ -93,14 +94,12 @@ Definition has_dim {n : nat} (P : fvec (R := F) n -> Type) (d : nat) : Type
 
 Lemma pivoted_rows {m n : nat} (U : matrix (R := F) m n) (p : nat) `{!IsPivoted U p}
   (h : (m <= p)%nat) : IsPivoted U m.
-Theorem pivoted_kernel_nonzero {m n : nat} (U : matrix (R := F) m n) (p : nat)
-  `{!IsPivoted U p} (h : (p < n)%nat)
-  : {v : fvec n & ((matrix_apply U v = 0) * (v <> 0))%type}.
+(* present since 2026-10-22, in LinearAlgebra/KernelNonzero, whose
+   kernel_nonzero A is {v : fvec n & ((matrix_apply A v = 0) * (v <> 0))%type}:
+   pivoted_kernel_nonzero U p (h : (p < n)%nat) : kernel_nonzero U
+   square_invertible_or_kernel A : {B & matrix_inverse A B} + kernel_nonzero A *)
 Theorem kernel_nonzero_wide {m n : nat} (A : matrix (R := F) m n) (h : (m < n)%nat)
   : {v : fvec n & ((matrix_apply A v = 0) * (v <> 0))%type}.
-Theorem square_invertible_or_kernel {n : nat} (A : matrix (R := F) n n)
-  : {B : matrix n n & matrix_inverse A B}
-    + {v : fvec n & ((matrix_apply A v = 0) * (v <> 0))%type}.
 Theorem lin_indep_le_span {n k l : nat} (vs : Fin k -> fvec (R := F) n) (ws : Fin l -> fvec n)
   (hv : lin_indep (R := F) vs) (hs : forall j, span (R := F) ws (vs j)) : (k <= l)%nat.
 Theorem basis_length_unique {n k l : nat} (P : fvec (R := F) n -> Type)
@@ -389,7 +388,7 @@ spectral theorem for compact self-adjoint operators.
    at `fbasis`; `Reals/Completeness.completeness` gives its least upper
    bound `λ`, so `vᵀAv ≤ λ vᵀv` for all `v`, and every `b` with that
    property has `λ ≤ b`. Hence `B = λ I - A` is positive semidefinite.
-4. The eigenvector. `square_invertible_or_kernel` (dimension node) on
+4. The eigenvector. `square_invertible_or_kernel` (`KernelNonzero`) on
    `B`, with `R_decpaths` as a local instance. A kernel vector `u ≠ 0`
    is the eigenvector, `A u = λ u`. If `B` has an inverse `C`, steps 1
    and 2 give `|v|² ≤ K q_B(v)` with `K = tr(Cᵀ C) (1 + tr(Bᵀ B))`, so
