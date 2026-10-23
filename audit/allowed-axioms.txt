@@ -21,7 +21,9 @@ Completeness.completeness
 # axiom types; a theorem lists them when it takes an instance as a
 # hypothesis. The rest are the kernel's own axioms: function
 # extensionality and univalence, given an instance, and the path
-# constructors of its higher inductive types.
+# constructors of its higher inductive types and their computation
+# rules (GraphQuotient_ind_beta_gqglue, since 2026-10-23, when
+# SyntheticHomotopy/Bouquet's theorem first reached it through B G).
 Overture.Funext
 Overture.isequiv_apD10
 Universe.Univalence
@@ -33,3 +35,4 @@ Overture.PropResizing
 Overture.issmall_hprop
 Core.Trunc.istrunc_truncation
 GraphQuotient.GraphQuotient.gqglue
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue

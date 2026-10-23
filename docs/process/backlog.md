@@ -182,3 +182,13 @@ maintain status columns. Pitfalls met while proving are in
   first, and `Tensor/ExteriorWords`' `wlist` is its reverse; a list
   file in `Combinatorics/` would hold one, once `Optimization/` may
   import it.
+- 2026-10-23: section 31's Homotopy groups (d2), Eilenberg–Mac Lane
+  spaces, and (d3), the Hopf fibration and `π_n S^n`, are blocked:
+  Coq-HoTT's `EMSpace` and `Hopf` use the Freudenthal suspension
+  theorem (in `Homotopy/BlakersMassey`, loaded but not importable),
+  H-spaces (`Homotopy/HSpace/*`, `HSpaceS1`) and joins
+  (`Homotopy/Join/Core`, `JoinSusp`), all outside the closed core and
+  not marked `imported`; their section 32 rows (H-spaces, Joins, and
+  Suspensions … Blakers–Massey) come after section 31's rows. Either
+  the owner moves those rows ahead of (d2) and (d3), or (d2) and (d3)
+  wait for them; until then the selection rule passes over them.

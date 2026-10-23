@@ -41,7 +41,8 @@ GROUPS = [
     ("lem", ["ExcludedMiddle.ExcludedMiddle", "ExcludedMiddle.LEM"]),
     ("resizing", ["Overture.PropResizing", "Overture.issmall_hprop"]),
     ("trunc", ["Core.Trunc.istrunc_truncation"]),
-    ("quotient", ["GraphQuotient.GraphQuotient.gqglue"]),
+    ("quotient", ["GraphQuotient.GraphQuotient.gqglue",
+                  "GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue"]),
 ]
 
 AUDIT_HEADER = """\

@@ -407,3 +407,8 @@ entry when the tool is fixed so that the trap is gone.
   carries it into `Int` for `cring_paths`; the summands must be
   `nat_add`/`nat_mul` (scope `%nat`), not hierarchy `+` on `nat`
   (2026-10-22).
+- `cbn` on a goal holding a composite of equivalences into the
+  classifying space (`equiv_bg_pi1_adjoint`, `equiv_g_loops_bg`) ran
+  past a 4 GB memory cap; state the unfolding once as an
+  `Example ... := idpath` and rewrite with it instead (2026-10-23,
+  `SyntheticHomotopy/Bouquet`'s `equiv_pi1bouquet_rec_apply`).
