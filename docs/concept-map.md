@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-23, when section 32's Universes (a) landed (universe levels, decidable propositions, smallness; the kernel's `Universes/Smallness` no longer imported; (b) split off). Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-23, when the review of section 5 recorded S5-13 to S5-15. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -730,5 +730,38 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open. S4-11, the last finding of the review of section 4
-(2026-10-23), was fixed on 2026-10-23.
+- **S5-13** (review of section 5, 2026-10-23). A sequence that rises at
+  each step rises between any two indices, `Analysis/MonotoneConvergence`'s
+  `Un_growing_le`, is proved again by its own induction four times:
+  `MDP/TsitsiklisTheorem1`'s `nondecreasing_le` (the same statement),
+  `MDP/BanditMonotone`'s `value_mono_le`, `Analysis/RealsUncountable`'s
+  `nested_intervals_add` (with the falling right ends, for which
+  `MonotoneSubsequence`'s `Un_decreasing` has no such lemma), and
+  `Analysis/DivergentScale`'s `partial_mono` and `partial_nonneg`, which
+  are `Hierarchy/RangeSum`'s `sum_range_le_length` and
+  `sum_range_nonneg` for partial sums of non-negative terms. Fix in one
+  batch: add `Un_decreasing_le` beside `Un_growing_le`, delete
+  `nondecreasing_le` for `Un_growing_le`, prove `value_mono_le` and
+  `nested_intervals_add` from the two, and replace `partial_mono` and
+  `partial_nonneg` by the `RangeSum` lemmas.
+- **S5-14** (review of section 5, 2026-10-23). `1 + x ≤ exp x` is stated
+  three times: `Analysis/Exp`'s `exp_ineq1_le` (13 uses in eight
+  files), `ProductBounds`' `one_plus_le_exp` (proved from the next, used
+  only in its own file) and `ExpDerivative`'s `exp_sub_lin_nonneg`, `0 ≤
+  exp h - 1 - h` (six uses in three files, each a `linarith` step away
+  from `exp_ineq1_le`). Fix in one batch: delete `one_plus_le_exp` for
+  `exp_ineq1_le`, and prove `exp_sub_lin_nonneg` from `exp_ineq1_le` or
+  replace its uses.
+- **S5-15** (review of section 5, 2026-10-23). Small order facts over
+  `R` stated beside each other, as S5-12 was: `SecondPartials`'
+  `half_lt_self` is `IntermediateValue`'s `Rhalf_lt_self` (11 uses in
+  seven files); `x ≤ y` from `x ≤ y + ε` for every `ε > 0` is
+  `Measure/Minkowski`'s `le_of_le_plus_eps` and
+  `Measure/OuterMeasure`'s `Rle_of_le_plus`, the same statement, with
+  `Analysis/ImproperComparison`'s `Rle_of_lt_plus` its strict-hypothesis
+  form; `DermanSacksCore`'s `Rmax_mono` and
+  `Measure/LebesgueHalfLine`'s `Rmax_le_compat_r`, its one-sided case,
+  are monotonicity laws `Reals/MinMax` lacks; `IntermediateValue`'s
+  `Rminus_self` is `Reals/Derived`'s `Rplus_opp_r`. Fix in one batch:
+  state each once, in `Reals/Inequalities` or `Reals/MinMax` (`Rhalf_lt_self`,
+  the ε lemmas, `Rmax_mono`), and delete the copies.
