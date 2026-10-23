@@ -28,16 +28,18 @@
     4. Levelwise equivalences
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy Spectrum, LoopsFunctor, PointedSusp,
-    LoopSuspAdjoint; HoTT Basics, Types, Pointed (Core, Loops, pEquiv),
-    Homotopy.Suspension.
+    Dependencies: Hierarchy Suspension; SyntheticHomotopy
+    SuspensionFunctor, Spectrum, LoopsFunctor, PointedSusp,
+    LoopSuspAdjoint; HoTT Basics, Types, Pointed (Core, Loops, pEquiv).
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 
 From HoTT Require Import Basics Types.
 From HoTT Require Import Pointed.Core Pointed.Loops Pointed.pEquiv.
-From HoTT Require Import Homotopy.Suspension.
+From Quince.Hierarchy Require Import Suspension.
+From Quince.SyntheticHomotopy Require Import SuspensionFunctor.
+
 From Quince.SyntheticHomotopy Require Import
   Spectrum LoopsFunctor PointedSusp LoopSuspAdjoint.
 

@@ -10,7 +10,7 @@
     module is outside the closed core of Coq-HoTT
     (docs/standards/kernel.md), so it is re-proved here, with
     upstream's proofs. Upstream's [emap Susp] is Coq-HoTT's WildCat
-    applied to the kernel's [functor_susp]; here it is
+    applied to [functor_susp]; here it is
     [equiv_functor_susp], built from [functor_susp] and its laws.
     Upstream's [psusp X] (from [Pointed/pSusp], outside the core) is
     written [[Susp X, North]].
@@ -20,16 +20,17 @@
     2. Spheres as joins
 
     Layer: SyntheticHomotopy.
-    Dependencies: Quince SyntheticHomotopy JoinCore, JoinFunctor,
-    JoinEmpty, JoinAssoc; HoTT Basics, Types, Pointed.Core,
-    Pointed.pEquiv, Homotopy.Suspension, Spaces.Spheres,
+    Dependencies: Hierarchy Suspension; Quince SyntheticHomotopy
+    SuspensionFunctor, JoinCore, JoinFunctor, JoinEmpty, JoinAssoc; HoTT
+    Basics, Types, Pointed.Core, Pointed.pEquiv, Spaces.Spheres,
     Spaces.Nat.Core.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Pointed.Core Pointed.pEquiv
-  Homotopy.Suspension Spaces.Spheres Spaces.Nat.Core.
+From HoTT Require Import Basics Types Pointed.Core Pointed.pEquiv Spaces.Spheres Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Suspension.
+From Quince.SyntheticHomotopy Require Import SuspensionFunctor.
 From Quince.SyntheticHomotopy Require Import JoinCore JoinFunctor
   JoinEmpty JoinAssoc.
 

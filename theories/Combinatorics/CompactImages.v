@@ -14,14 +14,16 @@
     2. Set truncation and images
 
     Layer: Combinatorics.
-    Dependencies: Combinatorics/CompactTypes, CompactClosure; HoTT Basics, Types,
-    Truncations, Universes.TruncType, Pointed.Core, Homotopy.Suspension.
+    Dependencies: Hierarchy Suspension; Combinatorics/CompactTypes,
+    CompactClosure; HoTT Basics, Types, Truncations,
+    Universes.TruncType, Pointed.Core.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Truncations.Connectedness
-  Universes.TruncType Universes.HProp Pointed.Core Homotopy.Suspension.
+  Universes.TruncType Universes.HProp Pointed.Core.
+From Quince.Hierarchy Require Import Suspension.
 From Quince Require Import Combinatorics.CompactTypes Combinatorics.CompactClosure.
 
 (** * 1. The type of propositions *)

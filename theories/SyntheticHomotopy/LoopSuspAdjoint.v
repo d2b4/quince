@@ -22,15 +22,18 @@
     3. Its naturality
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy PointedSusp, LoopsFunctor; HoTT
-    Basics, Types, Pointed (Core, Loops, pEquiv), Homotopy.Suspension.
+    Dependencies: Hierarchy Suspension; SyntheticHomotopy
+    SuspensionFunctor, PointedSusp, LoopsFunctor; HoTT Basics, Types,
+    Pointed (Core, Loops, pEquiv).
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
 From HoTT Require Import Pointed.Core Pointed.Loops Pointed.pEquiv.
-From HoTT Require Import Homotopy.Suspension.
+From Quince.Hierarchy Require Import Suspension.
+From Quince.SyntheticHomotopy Require Import SuspensionFunctor.
+
 From Quince.SyntheticHomotopy Require Import LoopsFunctor PointedSusp.
 
 Local Open Scope path_scope.

@@ -18,14 +18,16 @@
     2. The projections of the pinch map
 
     Layer: SyntheticHomotopy.
-    Dependencies: Quince SyntheticHomotopy Wedge; HoTT Basics, Types,
-    Colimits.Pushout, Pointed.Core, Homotopy.Suspension.
+    Dependencies: Hierarchy Suspension; Quince SyntheticHomotopy
+    SuspensionFunctor, Wedge; HoTT Basics, Types, Colimits.Pushout,
+    Pointed.Core.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Colimits.Pushout Pointed.Core
-  Homotopy.Suspension.
+From HoTT Require Import Basics Types Colimits.Pushout Pointed.Core.
+From Quince.Hierarchy Require Import Suspension.
+From Quince.SyntheticHomotopy Require Import SuspensionFunctor.
 From Quince.SyntheticHomotopy Require Import Wedge.
 
 Local Open Scope pointed_scope.
@@ -36,7 +38,6 @@ Local Notation loop_susp_unit X x
   := (merid x @ (merid pt)^ : North = North :> psusp X).
 
 (** * 1. The pinch map *)
-
 
 (** Given a suspension, there is a natural map from the suspension to the wedge of the suspension with itself. This is known as the pinch map.
 

@@ -25,13 +25,15 @@
     3. The fibres of the codiagonal
 
     Layer: SyntheticHomotopy.
-    Dependencies: HoTT Basics, Types, HFiber, Colimits.Pushout,
-    Homotopy.Suspension.
+    Dependencies: Hierarchy Suspension; SyntheticHomotopy
+    SuspensionFunctor; HoTT Basics, Types, HFiber, Colimits.Pushout.
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 
-From HoTT Require Import Basics Types HFiber Colimits.Pushout Homotopy.Suspension.
+From HoTT Require Import Basics Types HFiber Colimits.Pushout.
+From Quince.Hierarchy Require Import Suspension.
+From Quince.SyntheticHomotopy Require Import SuspensionFunctor.
 
 (** * 1. The codiagonal *)
 

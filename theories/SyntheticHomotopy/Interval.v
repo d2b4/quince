@@ -7,10 +7,10 @@
     Adapted from Coq-HoTT (commit fd312335), module HIT.Interval; the
     Coq-HoTT contributors. Upstream declares the interval as a private
     inductive type with an axiom [seg] and an axiom for the computation
-    rule on [seg]. By the owner's decision of 2026-10-23 on the seeds
-    of the closed core (docs/standards/kernel.md) it is not a seed, so
-    here it is the kernel's [Susp Unit], a pushout, and the computation
-    rule on [seg] is [Susp_ind_beta_merid], a theorem.
+    rule on [seg]. By the owner's decision of 2026-10-23 on the seeds of
+    the closed core (docs/standards/kernel.md) it is not a seed, so here
+    it is Hierarchy/Suspension's [Susp Unit], a pushout, and the
+    computation rule on [seg] is [Susp_ind_beta_merid], a theorem.
 
     Contents:
     1. The interval and its induction principle
@@ -18,12 +18,15 @@
     3. Contractibility
 
     Layer: SyntheticHomotopy.
-    Dependencies: HoTT Basics, Types, Homotopy.Suspension.
+    Dependencies: Hierarchy Suspension; SyntheticHomotopy
+    SuspensionFunctor; HoTT Basics, Types.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Homotopy.Suspension.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import Suspension.
+From Quince.SyntheticHomotopy Require Import SuspensionFunctor.
 
 Local Open Scope path_scope.
 

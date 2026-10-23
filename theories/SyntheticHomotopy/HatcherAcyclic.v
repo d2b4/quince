@@ -41,14 +41,16 @@
     3. Hatcher's acyclic type is acyclic
 
     Layer: SyntheticHomotopy.
-    Dependencies: Acyclic, HatcherStructure, PointedSusp; Algebra/OoGroup;
-    HoTT Basics, Types, Pointed.Core, Pointed.Loops,
-    Homotopy.Suspension.
+    Dependencies: Hierarchy Suspension; SyntheticHomotopy
+    SuspensionFunctor, Acyclic, HatcherStructure, PointedSusp;
+    Algebra/OoGroup; HoTT Basics, Types, Pointed.Core, Pointed.Loops.
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 
-From HoTT Require Import Basics Types Pointed.Core Pointed.Loops Homotopy.Suspension.
+From HoTT Require Import Basics Types Pointed.Core Pointed.Loops.
+From Quince.Hierarchy Require Import Suspension.
+From Quince.SyntheticHomotopy Require Import SuspensionFunctor.
 From Quince.Algebra Require Import OoGroup.
 From Quince.SyntheticHomotopy Require Import Acyclic HatcherStructure PointedSusp.
 

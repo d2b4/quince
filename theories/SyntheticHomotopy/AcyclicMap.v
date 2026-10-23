@@ -27,13 +27,16 @@
     3. Acyclic types through their maps
 
     Layer: SyntheticHomotopy.
-    Dependencies: Acyclic, Codiagonal, Epimorphism; HoTT Basics, Types,
-    HFiber, Homotopy.Suspension.
+    Dependencies: Hierarchy Suspension; SyntheticHomotopy
+    SuspensionFunctor, Acyclic, Codiagonal, Epimorphism; HoTT Basics,
+    Types, HFiber.
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 
-From HoTT Require Import Basics Types HFiber Homotopy.Suspension.
+From HoTT Require Import Basics Types HFiber.
+From Quince.Hierarchy Require Import Suspension.
+From Quince.SyntheticHomotopy Require Import SuspensionFunctor.
 From Quince.SyntheticHomotopy Require Import Acyclic Codiagonal Epimorphism.
 
 (** * 1. Acyclic maps *)

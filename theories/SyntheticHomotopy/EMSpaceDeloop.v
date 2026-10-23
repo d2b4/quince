@@ -26,23 +26,24 @@
     2. Delooping pointed maps of Eilenberg–Mac Lane spaces
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy EMSpace, EMSpaceFunctor,
-    EMSpaceNatural, HomotopyGroupConnMap, HomotopyGroup,
+    Dependencies: SyntheticHomotopy SuspensionFunctor, EMSpace,
+    EMSpaceFunctor, EMSpaceNatural, HomotopyGroupConnMap, HomotopyGroup,
     WhiteheadsPrinciple, ClassifyingSpaceAdjoint,
     ClassifyingSpaceHSpace, PointedSusp, LoopSuspAdjoint, LoopsFunctor;
-    Algebra GroupHom; Hierarchy PointedTrunc, Monoid, AlgebraStructures;
-    HoTT Basics, Types, Pointed (Core, Loops, pEquiv),
-    Homotopy.Suspension, Truncations (Core, Connectedness,
-    SeparatedTrunc), Modalities (ReflectiveSubuniverse, Descent).
+    Algebra GroupHom; Hierarchy Suspension, PointedTrunc, Monoid,
+    AlgebraStructures; HoTT Basics, Types, Pointed (Core, Loops,
+    pEquiv), Truncations (Core, Connectedness, SeparatedTrunc),
+    Modalities (ReflectiveSubuniverse, Descent).
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From HoTT Require Import Pointed.Core Pointed.Loops Pointed.pEquiv
-  Homotopy.Suspension.
+From HoTT Require Import Pointed.Core Pointed.Loops Pointed.pEquiv.
 From HoTT Require Import Truncations.Core Truncations.Connectedness Truncations.SeparatedTrunc.
 From HoTT Require Import Modalities.ReflectiveSubuniverse Modalities.Descent.
+From Quince.Hierarchy Require Import Suspension.
+From Quince.SyntheticHomotopy Require Import SuspensionFunctor.
 From Quince.Hierarchy Require Import PointedTrunc.
 From Quince.Hierarchy Require Import Monoid AlgebraStructures.
 From Quince.Algebra Require Import GroupHom.

@@ -21,19 +21,21 @@
     2. The connectivity of the counit
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy Hopf, HSpace, HSpaceHomotopy,
-    PointedSusp, JoinCore, JoinTrunc, JoinSusp; Hierarchy PointedTrunc,
-    Operations, Notations, PointedFiber; HoTT Basics, Types, Pointed
-    (Core, Loops, pEquiv), Homotopy.Suspension, Truncations (Core,
-    Connectedness).
+    Dependencies: SyntheticHomotopy SuspensionFunctor, Hopf, HSpace,
+    HSpaceHomotopy, PointedSusp, JoinCore, JoinTrunc, JoinSusp;
+    Hierarchy Suspension, PointedTrunc, Operations, Notations,
+    PointedFiber; HoTT Basics, Types, Pointed (Core, Loops, pEquiv),
+    Truncations (Core, Connectedness).
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
 From HoTT Require Import Pointed.Core Pointed.Loops Pointed.pEquiv.
-From HoTT Require Import Homotopy.Suspension.
+
 From HoTT Require Import Truncations.Core Truncations.Connectedness.
+From Quince.Hierarchy Require Import Suspension.
+From Quince.SyntheticHomotopy Require Import SuspensionFunctor.
 From Quince.Hierarchy Require Import PointedTrunc.
 From Quince.Hierarchy Require Import Operations Notations PointedFiber.
 From Quince.SyntheticHomotopy Require Import HSpace HSpaceHomotopy PointedSusp JoinCore JoinTrunc

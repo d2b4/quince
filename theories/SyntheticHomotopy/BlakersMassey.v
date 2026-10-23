@@ -22,20 +22,21 @@
     4. Examples
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy BlakersMasseyGBM, JoinCore,
-    JoinTrunc; HoTT Basics, Types, HFiber, Colimits (Pushout,
-    SpanPushout), Limits.Pullback, Homotopy.Suspension, Truncations
-    (Core, Connectedness).
+    Dependencies: Hierarchy Suspension; SyntheticHomotopy
+    SuspensionFunctor, BlakersMasseyGBM, JoinCore, JoinTrunc; HoTT
+    Basics, Types, HFiber, Colimits (Pushout, SpanPushout),
+    Limits.Pullback, Truncations (Core, Connectedness).
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types HFiber.
 From HoTT Require Import Colimits.Pushout Colimits.SpanPushout Limits.Pullback.
-From HoTT Require Import Homotopy.Suspension.
-From HoTT Require Import Truncations.Core Truncations.Connectedness.
-From Quince.SyntheticHomotopy Require Import JoinCore JoinTrunc BlakersMasseyGBM.
 
+From HoTT Require Import Truncations.Core Truncations.Connectedness.
+From Quince.Hierarchy Require Import Suspension.
+From Quince.SyntheticHomotopy Require Import SuspensionFunctor.
+From Quince.SyntheticHomotopy Require Import JoinCore JoinTrunc BlakersMasseyGBM.
 
 (** * 1. The classical Blakers–Massey theorem *)
 

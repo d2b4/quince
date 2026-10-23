@@ -31,20 +31,23 @@
     4. Freudenthal for H-spaces and Licata–Finster
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy HSpace, HSpaceHomotopy, PointedSusp,
-    JoinCore; Hierarchy PointedTrunc, Operations, Notations; HoTT
-    Basics, Types, Pointed (Core, Loops, pEquiv), Homotopy (Suspension,
-    ExactSequence), Colimits.Pushout, Truncations (Core, Connectedness,
-    SeparatedTrunc), Modalities.Descent.
+    Dependencies: SyntheticHomotopy SuspensionFunctor, HSpace,
+    HSpaceHomotopy, PointedSusp, JoinCore; Hierarchy Suspension,
+    PointedTrunc, Operations, Notations; HoTT Basics, Types, Pointed
+    (Core, Loops, pEquiv), Homotopy.ExactSequence, Colimits.Pushout,
+    Truncations (Core, Connectedness, SeparatedTrunc),
+    Modalities.Descent.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
 From HoTT Require Import Pointed.Core Pointed.Loops Pointed.pEquiv.
-From HoTT Require Import Homotopy.Suspension Homotopy.ExactSequence Colimits.Pushout.
+From HoTT Require Import Homotopy.ExactSequence Colimits.Pushout.
 From HoTT Require Import Truncations.Core Truncations.Connectedness Truncations.SeparatedTrunc.
 From HoTT Require Import Modalities.Descent.
+From Quince.Hierarchy Require Import Suspension.
+From Quince.SyntheticHomotopy Require Import SuspensionFunctor.
 From Quince.Hierarchy Require Import PointedTrunc.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.SyntheticHomotopy Require Import HSpace HSpaceHomotopy PointedSusp JoinCore.

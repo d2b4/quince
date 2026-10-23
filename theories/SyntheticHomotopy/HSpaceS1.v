@@ -25,16 +25,18 @@
     3. Associativity and commutativity
 
     Layer: SyntheticHomotopy.
-    Dependencies: Quince Hierarchy Operations, Notations;
-    SyntheticHomotopy HSpace, HSpaceCoherent; HoTT Basics, Types,
-    Pointed.Core, Cubical.DPath, Cubical.PathSquare,
-    Homotopy.Suspension, Spaces.Spheres.
+    Dependencies: Quince Hierarchy Suspension, Operations, Notations;
+    SyntheticHomotopy SuspensionFunctor, HSpace, HSpaceCoherent; HoTT
+    Basics, Types, Pointed.Core, Cubical.DPath, Cubical.PathSquare,
+    Spaces.Spheres.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Pointed.Core Cubical.DPath
-  Cubical.PathSquare Homotopy.Suspension Spaces.Spheres.
+  Cubical.PathSquare Spaces.Spheres.
+From Quince.Hierarchy Require Import Suspension.
+From Quince.SyntheticHomotopy Require Import SuspensionFunctor.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.SyntheticHomotopy Require Import HSpace HSpaceCoherent.
 
@@ -121,7 +123,6 @@ Global Instance iscoherent_s1 : IsCoherent (psphere 1) := idpath.
 
 Definition iscohhspace_s1 : IsCohHSpace (psphere 1)
   := Build_IsCohHSpace _ _ _.
-
 
 (** * 3. Associativity and commutativity *)
 
