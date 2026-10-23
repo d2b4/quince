@@ -36,7 +36,7 @@ Take the highest item in this order that is not blocked:
    of math in homotopy type theory"), the absent rows marked "owner
    decision 2026-10-22" come next, after the inventory's nodes and
    before every other absent node, in dependency order: Cardinality
-   (a)–(c), Graph theory I (a)–(d), Group structure (a)–(d),
+   (a)–(c), Graph theory I (a)–(d), Group structure (a)–(d) (with (b2) and (b3), split from (b)),
    Elementary number theory II (a)–(c), Eigenvalue theory (a)–(c),
    Connectedness (a)–(b) and Linear inequalities (a)–(b), each after
    its own prerequisites. Reviews, defects and foundation gaps still
@@ -46,7 +46,7 @@ Take the highest item in this order that is not blocked:
    homotopy theory, the absent rows marked "synthetic homotopy decision
    2026-10-22" (section 31,
    [31-synthetic-homotopy.md](../concept-map/31-synthetic-homotopy.md))
-   come after the 21 rows of the owner decision of 2026-10-22 above and
+   come after the rows of the owner decision of 2026-10-22 above and
    before every other absent node, in dependency order. Reviews, defects
    and foundation gaps still come first (the kernel split, known defect
    S0-1, landed 2026-10-22). Remove this part of the

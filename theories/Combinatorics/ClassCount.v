@@ -9,7 +9,8 @@
     divisible by [d], the type and its solitary points have
     cardinalities congruent modulo [d]. A finite type with a point has
     positive cardinality, and one of more than one point has a point
-    other than any given one.
+    other than any given one. A decidable subset with as many points as
+    a decidable superset is all of it.
 
     Original. The statement shapes are Mathlib's [Finset.sum_filter_add_sum_filter_not],
     [Finset.card_eq_sum_ones] and the counting step of
@@ -21,6 +22,7 @@
     2. Solitary points
     3. Counting by classes
     4. Positive cardinalities
+    5. A subset as large as its superset
 
     Layer: Combinatorics.
     Dependencies: FinArith; HoTT Basics, Types, Truncations, Universes,
@@ -181,6 +183,33 @@ Proof.
   assert (u : fcard {y : X & y = x} = 1).
   { refine (fcard_equiv' (equiv_contr_unit (A := {y : X & y = x}))). }
   rewrite u in c. rewrite c in l. exact (leq_pred' l).
+Qed.
+
+(** * 5. A subset as large as its superset *)
+
+Lemma fcard_zero_empty {X : Type} `{Finite X} (c : fcard X = 0) (x : X) : Empty.
+Proof. pose proof (fcard_pos x) as l. rewrite c in l. exact (not_lt_zero_r _ l). Qed.
+
+(** A decidable subset [Q] of [P] with as many points as [P] is all of [P]. *)
+Lemma subset_fcard_eq `{Funext} {X : Type} `{Finite X} (P Q : X -> Type)
+  `{forall x, IsHProp (P x)} `{forall x, IsHProp (Q x)}
+  `{forall x, Decidable (P x)} `{forall x, Decidable (Q x)}
+  (sub : forall x, Q x -> P x) (c : fcard {x : X & P x} = fcard {x : X & Q x})
+  : forall x, P x -> Q x.
+Proof.
+  intros x px.
+  destruct (dec (Q x)) as [q|nq]. 1: exact q.
+  pose proof (fcard_equiv' (equiv_decidable_sum (fun u : {x : X & P x} => Q u.1)) @ fcard_sum _ _) as d.
+  assert (r : fcard {u : {x : X & P x} & Q u.1} = fcard {x : X & Q x}).
+  { apply fcard_equiv'. srapply equiv_adjointify.
+    - intro u. exact (u.1.1; u.2).
+    - intro v. exact ((v.1; sub v.1 v.2); v.2).
+    - intro v. reflexivity.
+    - intro u. apply path_sigma_hprop. apply path_sigma_hprop. reflexivity. }
+  rewrite r, c in d.
+  assert (z : fcard {u : {x : X & P x} & ~ Q u.1} = 0).
+  { exact (isinj_nat_add_l _ _ _ (d^ @ (nat_add_zero_r _)^)). }
+  exact (Empty_rec (fcard_zero_empty z ((x; px); nq))).
 Qed.
 
 (** In the discrete relation on [Bool] every point is solitary. *)
