@@ -287,7 +287,7 @@ Theorem central_limit_weak
 (`tight_of_converges_in_distribution`, `slutsky_plus`,
 `slutsky_mult`), `ConvergenceInProbability` (`close_in_probability`,
 `converges_in_probability`, `converges_in_distribution_of_close`),
-`CentralLimit` (`central_limit`, `normalized_sum`),
+`CentralLimit.central_limit`, `SteinStep.normalized_sum`,
 `Lindeberg.lindeberg_clt`, `DensityMeasure.dprob`.
 
 **Obstacles.**

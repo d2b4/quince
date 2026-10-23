@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-23, when the review of section 6 recorded S6-21. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-23, when the fix of S6-21 split `CentralLimit` and `LindebergBound`. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -224,8 +224,8 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Concentration (c): Bernstein's inequality for sums of independent bounded variables, through the sub-exponential moment bound | absent | Original, following Vershynin, *High-Dimensional Probability* (2018), Theorem 2.8.4 and Exercises 2.8.5–2.8.6; needs (a) and defect S5-8's series `exp`; [hint](hints/06-probability.md) |
 | Convergence in distribution (a): weak convergence of laws on `R` against bounded continuous test functions; the continuous mapping theorem; distribution functions converge at continuity points of the limit | present | Quince `Probability/Ramp`, `WeakConvergence` (pointwise convergence gives convergence in distribution), `WeakDistribution`; under Univalence and `ExcludedMiddle`; original, Avigad, Hölzl and Serafin, arXiv 1405.7012v3, section 4.1, for the statements; split 2026-10-21 |
 | Convergence in distribution (b): the converse, from distribution functions at continuity points to bounded continuous test functions; convergence in probability; Slutsky's lemma | present | Quince `Analysis/MonotoneContinuity`, `Probability/StepApprox`, `WeakConverse`, `ConvergenceInProbability`, `Slutsky`; under Univalence and `ExcludedMiddle`; original, arXiv 1405.7012v3, section 4.1, and Mathlib, for the statements |
-| The central limit theorem (a): by Stein's method, for independent terms of mean `0`, variance `1`, bounded third absolute moment, `E h (W)` is `O (1 / √n)` from `E h (Z)`, `Z ~ N(0,1)`, for bounded `h`, `h'`, so it converges | present | Quince `Analysis/DerivativeBound`, `LimitAtInfinity`, `Probability/NormalTail`, `SteinBounded`, `SteinSolution`, `IndependentLeaveOut`, `SteinRow`, `SteinTransfer`, `CentralLimit`; original, following Ross, arXiv 1109.1880v1, Lemma 2.5, Theorems 3.1, 3.2 |
-| The central limit theorem (b): finite variance only; under the Lindeberg condition for a triangular array of independent non-identical summands, `E h (Wₙ)` tends to the normal expectation for bounded `h` with a bounded derivative | present | Quince `Probability/SteinRow`, `SteinTransfer`, `LindebergBound`, `Lindeberg`; original, by Stein's method with the Taylor remainder split at `ε`; the condition is Ross, arXiv 1109.1880v1, (3.34) |
+| The central limit theorem (a): by Stein's method, for independent terms of mean `0`, variance `1`, bounded third absolute moment, `E h (W)` is `O(1/√n)` from `E h (Z)`, `Z ~ N(0,1)`, for bounded `h`, `h'`, so it converges | present | Quince `Analysis/DerivativeBound`, `LimitAtInfinity`, `Probability/NormalTail`, `SteinBounded`, `SteinSolution`, `IndependentLeaveOut`, `SteinRow`, `SteinTransfer`, `SteinStep`, `CentralLimit`; original after Ross, arXiv 1109.1880v1, Lemma 2.5, Theorems 3.1, 3.2 |
+| The central limit theorem (b): finite variance only; under the Lindeberg condition for a triangular array of independent non-identical summands, `E h (Wₙ)` tends to the normal expectation for bounded `h` with a bounded derivative | present | Quince `Probability/SteinRow`, `SteinTransfer`, `TailSplit`, `LindebergBound`, `Lindeberg`; original, by Stein's method with the Taylor remainder split at `ε`; the condition is Ross, arXiv 1109.1880v1, (3.34) |
 
 ## 7. Category theory (`theories/Categories/`)
 
@@ -730,20 +730,6 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S6-21** (review of section 6, 2026-10-23). Two files of the central
-  limit theorem pass the 250-line guideline and split by subject, as the
-  backlog line of 2026-10-21 notes: `Probability/CentralLimit` (294
-  lines) holds the normalised sum, `abs_moment_le` and the 110-line
-  `stein_step` beside the theorem `clt_bound` and `central_limit`, and
-  `Probability/LindebergBound` (268) holds two bounds with no
-  probability in them, `abs_le_tail` (pointwise, `|f x| ≤ ε + f x² 1{|f|>ε}
-  / ε`) and the 40-line `taylor_remainder_split` (over `R` alone), beside
-  the Lindeberg row bound. Fixing it gains files of one subject each and
-  lets the next central limit row (a rate, or Lindeberg–Feller's
-  converse) import the step without the theorem. Nothing outside
-  `Probability/Lindeberg` imports either file. Fix in one batch: move
-  `normalized_sum`, `abs_moment_le` and `stein_step` into a new
-  `Probability/SteinStep` that `CentralLimit` imports, and
-  `abs_le_tail` and `taylor_remainder_split` into a new file that
-  `LindebergBound` imports, keeping every statement; then delete the
-  backlog line.
+None open. S6-21, the only finding of the review of section 6
+(2026-10-23), was fixed on 2026-10-23.
+
