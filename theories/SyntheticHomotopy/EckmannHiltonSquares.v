@@ -127,7 +127,7 @@ Definition lrucancel_sHs_1_pp {X} {a b c : X} {p : a = b} {q : b = c}
   : (lrucancel 1 [I] lrucancel 1) @ whiskerR theta _ = whiskerL _ theta @ (lrucancel 1).
 Proof.
   by destruct theta, p, q.
-Qed.
+Defined. (* computes: SyntheticHomotopy/SyllepsisNatConcat's ehrnat_p1_pp reduces through it at idpath *)
 
 Definition rlucancel_sHs_1 {X} {a b : X} (p : a = b)
   : (rlucancel 1 [I] rlucancel 1) = rlucancel (idpath p).
@@ -139,7 +139,7 @@ Definition lrucancel_sVs_1 {X} {a b : X} (p : a = b)
   : (lrucancel 1 [-] lrucancel 1) = lrucancel (idpath p).
 Proof.
   by destruct p.
-Qed.
+Defined. (* computes: SyntheticHomotopy/SyllepsisNatConcat's ehrnat_p1_pp reduces through it at idpath *)
 
 (** * 2. Naturality squares and Eckmann–Hilton *)
 

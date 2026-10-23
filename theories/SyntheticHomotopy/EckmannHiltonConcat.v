@@ -89,7 +89,7 @@ Proof.
   snapply equiv_path_ind_rlucancel.
   destruct wlx0.
   reflexivity.
-Qed.
+Defined. (* computes: SyntheticHomotopy/SyllepsisConcat's eh_V_p_pp_gen reduces through it at idpath *)
 
 Theorem eh_p_pp {X} {a : X} (p q r : idpath a = idpath a)
   : eh p (q @ r) @ (concat_pp_p _ _ _ @ whiskerL _ (eh p r)^) =
@@ -169,7 +169,7 @@ Proof.
   snapply equiv_path_ind_lrucancel.
   destruct wrz0.
   reflexivity.
-Qed.
+Defined. (* computes: SyntheticHomotopy/SyllepsisConcat's eh_V_p_pp_gen reduces through it at idpath *)
 
 Theorem eh_pp_p {X} {a : X} (p q r : idpath a = idpath a)
   : eh (p @ q) r @ (concat_p_pp _ _ _ @ whiskerR (eh p r)^ _) =

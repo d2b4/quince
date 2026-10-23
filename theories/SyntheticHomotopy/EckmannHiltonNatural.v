@@ -68,7 +68,7 @@ Definition ehrnat_p1 {X} {a : X} {u v : idpath a = idpath a} (p : u = v)
 Proof.
   destruct p.
   apply lrucancel_sHs_1_pp.
-Qed.
+Defined. (* computes: SyntheticHomotopy/SyllepsisNatConcat's ehrnat_p1_pp and wlrnat_V_p_pp reduce through it at idpath *)
 
 (** * 2. Squares and concatenation *)
 
@@ -100,13 +100,13 @@ Definition ulnat_pp {X} {a b : X} {u v w : a = b} (p : u = v) (q : v = w)
   : ulnat p [-] ulnat q = whiskerR (whiskerL_pp_comp _ p q)^ _ @ ulnat (p @ q).
 Proof.
   by destruct p, q, u.
-Qed.
+Defined. (* computes: SyntheticHomotopy/SyllepsisNatConcat's ehrnat_p1_pp and wlrnat_V_p_pp reduce through it at idpath *)
 
 Definition urnat_pp {X} {a b : X} {u v w : a = b} (p : u = v) (q : v = w)
   : urnat p [-] urnat q = whiskerR (whiskerR_pp_comp _ p q)^ _ @ urnat (p @ q).
 Proof.
   by destruct p, q, u.
-Qed.
+Defined. (* computes: SyntheticHomotopy/SyllepsisNatConcat's ehrnat_p1_pp and wlrnat_V_p_pp reduce through it at idpath *)
 
 Definition ehlnat_pp {X} {a : X} (u : idpath a = idpath a)
   {v w : idpath a = idpath a} (p : v = 1) (q : 1 = w)
@@ -129,7 +129,7 @@ Proof.
   destruct q.
   cbn.
   apply rlucancel, lrucancel_sVs_1.
-Qed.
+Defined. (* computes: SyntheticHomotopy/SyllepsisNatConcat's ehrnat_p1_pp and wlrnat_V_p_pp reduce through it at idpath *)
 
 Definition wlrnat_p_pp {X} {a b c : X} {u v w : a = b} {x y : b = c}
   (p : x = y) (q : u = v) (r : v = w)
@@ -137,7 +137,7 @@ Definition wlrnat_p_pp {X} {a b c : X} {u v w : a = b} {x y : b = c}
     whiskerL _ (whiskerR_pp_comp _ q r)^ @ wlrnat p (q @ r).
 Proof.
   by destruct p, q, r.
-Qed.
+Defined. (* computes: SyntheticHomotopy/SyllepsisNatConcat's ehrnat_p1_pp and wlrnat_V_p_pp reduce through it at idpath *)
 
 Definition wlrnat_pp_p {X} {a b c : X} {u v : a = b} {x y z : b = c}
   (p : x = y) (q : y = z) (r : u = v)
@@ -145,7 +145,7 @@ Definition wlrnat_pp_p {X} {a b c : X} {u v : a = b} {x y z : b = c}
     whiskerR (whiskerL_pp_comp _ p q)^ _ @ wlrnat (p @ q) r.
 Proof.
   by destruct p, q, r.
-Qed.
+Defined. (* computes: SyntheticHomotopy/SyllepsisNatConcat's ehrnat_p1_pp and wlrnat_V_p_pp reduce through it at idpath *)
 
 (** [wlrnat p q] against [wlrnat q p], through the naturality of [eh]. *)
 Definition wlrnat_V {X} {a : X} {u v x y : idpath a = idpath a} p q
@@ -154,4 +154,4 @@ Definition wlrnat_V {X} {a : X} {u v x y : idpath a = idpath a} p q
 Proof.
   destruct p, q.
   exact (lrucancel 1).
-Qed.
+Defined. (* computes: SyntheticHomotopy/SyllepsisNatConcat's ehrnat_p1_pp and wlrnat_V_p_pp reduce through it at idpath *)

@@ -96,7 +96,7 @@ Proof.
   revert wlx0.
   snapply equiv_path_ind_lrucancel.
   reflexivity.
-Qed.
+Defined. (* computes: SyntheticHomotopy/SyllepsisConcat's eh_V_p_pp_gen reduces through it at idpath *)
 
 Theorem eh_V {X} {a : X} (p q : idpath (idpath a) = idpath (idpath a))
   : eh p q @ eh q p = 1.
@@ -107,4 +107,4 @@ Proof.
   - exact (ehrnat_p1 q).
   - exact (ehrnat_p1 q).
   - exact (wlrnat_V p q).
-Qed.
+Defined. (* computes: SyntheticHomotopy/SyllepsisConcat's eh_V_p_pp unfolds it to eh_V_gen *)
