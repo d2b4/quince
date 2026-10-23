@@ -212,19 +212,16 @@ maintain status columns. Pitfalls met while proving are in
   Categories' `Wild*` files, whose classes (`Hom`, `CatId`,
   `CatComp`) differ from upstream's `IsGraph` and `Is01Cat`, and is
   better its own row, as Colimits of diagrams (d) is.
-- 2026-10-23: section 32's Joins row is blocked. Its modules
-  (`Join/JoinAssoc`, `JoinSusp`, `TriJoin`, `Smash`, `Wedge`,
-  `Cofiber`) need `Homotopy/Join/Core`, which the row meant to use
-  from the kernel, but `scripts/kernel_outside_core.txt` marks it
-  `loaded`, not `imported`, so a Quince file may not import it; its
-  re-proof is in the later row "Suspensions, the join, exact
-  sequences …". `Join/Core`, `JoinAssoc`, `TriJoin` and `Smash` also
-  import `WildCat` (above the kernel line), and `Cofiber` imports
-  `BlakersMassey`. The fix is a map change: a row for `Join/Core`
-  onto Categories' `Wild*` files, ordered before Joins. H-spaces,
-  which needs Joins, waits too; until then the rule passes over both.
-  So does Metatheory (c), Coq-HoTT's `Metatheory/PropTrunc`, which
-  imports `Join/Core` (split off 2026-10-23).
+- 2026-10-23: section 32's Joins row is blocked until Join core (b)
+  lands. Its modules (`Join/JoinAssoc`, `JoinSusp`, `TriJoin`, `Smash`,
+  `Wedge`, `Cofiber`) need `Homotopy/Join/Core`, which
+  `scripts/kernel_outside_core.txt` marks `loaded`, not `imported`;
+  the map's Join core rows (a), landed 2026-10-23, and (b) re-prove it
+  onto Categories' `Wild*` files as `SyntheticHomotopy/JoinCore` and
+  its successors. `Cofiber` also imports `BlakersMassey`. H-spaces,
+  which needs Joins, waits too, and so do Metatheory (c), Coq-HoTT's
+  `Metatheory/PropTrunc`, and Modalities (c)'s `Closed`, which import
+  `Join/Core`.
 - 2026-10-23: `ring_paths` compares atoms syntactically, so two sums
   of reals whose monoid instances differ (the abelian group's,
   `Monoid.iscommutativemonoid_isabgroup`, which Combinatorics/
@@ -260,3 +257,9 @@ maintain status columns. Pitfalls met while proving are in
   build, and `make verify` then passed. A memory-capped session that
   edits a low layer builds with fewer workers first; a `JOBS` variable
   in the Makefile would let it say so.
+- 2026-10-23: `Is1Cat Type` (so `Fun11 Type _`, `Is1Functor` from
+  `Type`, `opyon_0gpd` at a type) comes from `Categories/WildStrong`'s
+  `#[export] Hint Immediate is1cat_is1cat_strong` over `WildUniverse`'s
+  `is1cat_strong_type`; a file that imports `WildUniverse` without
+  `WildStrong` fails with "Could not find an instance for Hom Type"
+  and a list of the 1-category's classes. Import `WildStrong` too.
