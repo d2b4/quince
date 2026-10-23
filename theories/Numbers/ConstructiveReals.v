@@ -63,15 +63,9 @@ Section Closeness.
 
   Definition close_sym (e : Q) (a b : F) (c : close e a b) : close e b a := (snd c, fst c).
 
-  Lemma lt_plus_pos (a c : F) (p : 0 < c) : a < a + c.
-  Proof.
-    refine (transport (fun w => w < a + c) (monoid_unit_r (op := plus) a) _).
-    exact (pseudo_ordered_ring_plus_lt_l a 0 c p).
-  Qed.
-
   Lemma close_refl `{Funext} (e : Q) (p : 0 < e) (a : F) : close e a a.
   Proof.
-    pose proof (lt_plus_pos a _ (cof_of_Q_pos e p)) as q. exact (q, q).
+    pose proof (pseudo_lt_plus_pos a _ (cof_of_Q_pos e p)) as q. exact (q, q).
   Qed.
 
   (** Closeness at a positive rational [e] is [close e.1], the

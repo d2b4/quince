@@ -1,6 +1,7 @@
 (** Pseudo-ordered rings: apartness rings with a full pseudo-order in
     which translation preserves [<] and products of positive elements
-    are positive. Translation then reflects [<] and preserves [≤];
+    are positive. Translation then reflects [<] and preserves [≤], and
+    adding a positive element increases;
     negation reverses [<]; [x < y] exactly when [0 < y - x]; multiplying
     by a positive element on either side preserves [<]; products of
     non-negative elements are non-negative, because a negative product
@@ -74,6 +75,12 @@ Section PseudoOrderedRingLemmas.
     refine (transport (fun w => w < _) (group_inv_op_cancel_l (op := plus) x y) _).
     refine (transport (fun w => _ < w) (group_inv_op_cancel_l (op := plus) x z) _).
     exact (pseudo_ordered_ring_plus_lt_l (- x) _ _ p).
+  Qed.
+
+  Lemma pseudo_lt_plus_pos (x d : A) (p : 0 < d) : x < x + d.
+  Proof.
+    refine (transport (fun w => w < x + d) (monoid_unit_r (op := plus) x) _).
+    exact (pseudo_ordered_ring_plus_lt_l x 0 d p).
   Qed.
 
   Lemma pseudo_plus_le_l (x y z : A) (p : y ≤ z) : x + y ≤ x + z.

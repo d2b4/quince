@@ -55,9 +55,7 @@ Proof.
 Qed.
 
 Lemma Rlt_plus_pos (x d : R) : 0 < d -> x < x + d.
-Proof.
-  intro H. exact (Rlt_rewrite_l (Rplus_0_r x) (Rplus_lt_compat_l x 0 d H)).
-Qed.
+Proof. exact (strict_ordered_ring_lt_plus_pos x d). Qed.
 
 Lemma Rplus_lt_0_compat (x y : R) : 0 < x -> 0 < y -> 0 < x + y.
 Proof.

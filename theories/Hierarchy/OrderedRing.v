@@ -20,7 +20,7 @@
        laws into a semiring
     2. Ordered rings [IsOrderedRing]; translation and cancellation
     3. Strictly ordered rings [IsStrictOrderedRing]; strict
-       translation, positivity of products
+       translation, adding a positive element, positivity of products
     4. Ordered fields [IsOrderedField]; trichotomy is a proposition
     5. Archimedean fields [IsArchimedeanField]
 
@@ -179,6 +179,12 @@ Section StrictOrderedRingLemmas.
     refine (transport (fun w => w < _) (abgroup_comm (op := plus) z x) _).
     refine (transport (fun w => _ < w) (abgroup_comm (op := plus) z y) _).
     exact (strict_ordered_ring_plus_lt_l z x y p).
+  Qed.
+
+  Lemma strict_ordered_ring_lt_plus_pos (x d : A) (p : 0 < d) : x < x + d.
+  Proof.
+    refine (transport (fun w => w < x + d) (monoid_unit_r (op := plus) x) _).
+    exact (strict_ordered_ring_plus_lt_l x 0 d p).
   Qed.
 
   Lemma strict_ordered_ring_mult_pos (x y : A) (p : 0 < x) (q : 0 < y) : 0 < x * y.

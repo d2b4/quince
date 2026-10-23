@@ -126,10 +126,7 @@ Qed.
 
 (** * 4. Differences, minima, maxima and common parts *)
 
-Lemma Q_sub_pos (q r : Q) (p : q < r) : 0 < r - q.
-Proof. linarith. Qed.
-
-Definition qpos_diff (q r : Q) (p : q < r) : Qpos := (r - q; Q_sub_pos q r p).
+Definition qpos_diff (q r : Q) (p : q < r) : Qpos := (r - q; sub_pos_of_lt q r p).
 
 Lemma qpos_diff_pr (q r : Q) (p : q < r) : r = q + (qpos_diff q r p).1.
 Proof. cbn. q_ring. Qed.

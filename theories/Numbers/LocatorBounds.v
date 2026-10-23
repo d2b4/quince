@@ -60,7 +60,7 @@ Section Bounds.
 
   Local Lemma sub_one_lt : x - 1 < x.
   Proof.
-    pose proof (lt_plus_pos (x - 1) 1 cof_zero_lt_one) as h.
+    pose proof (pseudo_lt_plus_pos (x - 1) 1 cof_zero_lt_one) as h.
     pose proof (group_inv_op_cancel_r (op := plus) x 1) as e.
     exact (transport (fun w => x - 1 < w) e h).
   Qed.
@@ -88,7 +88,7 @@ Section Bounds.
 
   Local Lemma upper_test_inhab : hexists upper_test.
   Proof.
-    refine (Trunc_rec _ (arch x (x + 1) (lt_plus_pos x 1 cof_zero_lt_one))). intros [t [xt _]].
+    refine (Trunc_rec _ (arch x (x + 1) (pseudo_lt_plus_pos x 1 cof_zero_lt_one))). intros [t [xt _]].
     refine (Trunc_rec _ (Q_archimedean t)). intros [m hm].
     apply tr. exists m. apply locates_right_false_of_lt.
     exact (transitivity xt (cof_of_Q_lt _ _ hm)).

@@ -686,7 +686,8 @@ are under [literature/](literature/README.md).
 
 ## Open foundation gaps, taken after defects and before new nodes
 
-None open.
+None open. S2-12, the last finding of the fourth section 2 review
+(2026-10-22), was fixed on 2026-10-23.
 
 Closed on 2026-10-22: `linarith`, in two batches (opened 2026-10-21 by
 the owner's decision of the backlog review). The first read equality
@@ -727,17 +728,5 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-Found by the fourth section 2 review (2026-10-22).
-
-- **S2-12. "`x < x + d` for positive `d`" and "`0 < y - x` from
-  `x < y`" are proved at single structures.** `Numbers/ConstructiveReals`'
-  `lt_plus_pos` (a constructive ordered field) and `Reals/Inequalities`'
-  `Rlt_plus_pos` (`R`, cited in 36 files) prove the first, with no
-  lemma in `Hierarchy/OrderedRing` or `PseudoOrderedRing`;
-  `Numbers/QPos`' `Q_sub_pos` restates `Hierarchy/OrderedField`'s
-  `sub_pos_of_lt` at `Q`. Fixing it gains the ordered-ring facts at
-  every instance, as S1-6 did for the monoid identities. Builds on it:
-  `QPos`' `qpos_diff` and the premetric rows over it. Fix: state the
-  first once in the hierarchy, for strict and pseudo-ordered rings,
-  with `Rlt_plus_pos` its instance; replace `Q_sub_pos` by
-  `sub_pos_of_lt`.
+None open. S2-12, the last finding of the fourth section 2 review
+(2026-10-22), was fixed on 2026-10-23.

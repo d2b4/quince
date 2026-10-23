@@ -36,12 +36,6 @@ Section Steps.
 
   Context {A : Type} `{IsPseudoOrderedRing A}.
 
-  Lemma pseudo_lt_plus_pos (x c : A) (p : 0 < c) : x < x + c.
-  Proof.
-    refine (transport (fun w => w < x + c) (monoid_unit_r (op := plus) x) _).
-    exact (pseudo_ordered_ring_plus_lt_l x 0 c p).
-  Qed.
-
   (** * 1. The discrete step *)
 
   Lemma approx_zero_steps (η : A) (hη : 0 < η) (n : nat)
