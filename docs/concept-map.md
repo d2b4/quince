@@ -36,8 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when section 10's Elementary number theory II
-(c), Fermat's two-squares theorem by Thue's lemma, landed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-23, when section 31's Homotopy groups (a2), the
+long exact sequence of homotopy groups, landed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)

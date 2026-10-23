@@ -313,6 +313,7 @@
 | HoTT.Pointed.Loops (is0functor_loops, is1functor_loops, is0functor_iterated_loops, is1functor_iterated_loops) | `theories/SyntheticHomotopy/LoopsFunctor.v` | 465 | reproved [262] |
 | HoTT.Homotopy.HomotopyGroup (Pi1, is0functor_pi1, is1functor_pi1) | `theories/SyntheticHomotopy/Pi1.v` | 465 | reproved [263] |
 | HoTT.Homotopy.HomotopyGroup (Pi, pi_succ, ishset_pi, commutative_pi, is0functor_pi, fmap_pi_succ, is1functor_pi, pPi) | `theories/SyntheticHomotopy/HomotopyGroup.v` | 465 | reproved [264] |
+| HoTT.Homotopy.HomotopyGroup (section PiLES: pi_carrier, pi_connecting_map, pi_les_fn, Pi_les, isexact_pi_fiber, isexact_pi_total, isexact_pi_base) | `theories/SyntheticHomotopy/HomotopyLES.v` | 465 | reproved [265] |
 
 Notes:
 
@@ -587,3 +588,4 @@ Coq-HoTT's law classes.
 262. (restated: the functor laws of `loops` and `iterated_loops`, wild-category instances upstream (`Pointed` is kernel, the laws' `fmap` is `WildCat`'s), are paths of pointed maps under `Funext`; the action on loops is section 9's `loops_fun` (`Algebra/OoGroup`), made a pointed map with a transparent pointing path so the laws compute at the constant loop; 2026-10-23)
 263. (restated: on `Hierarchy/AlgebraStructures`' `Group` and `Algebra/GroupHom`'s `IsGroupHom`; the operations by recursion on the truncation, so they compute on `tr`; the functor laws pointwise; 2026-10-23)
 264. (restated: upstream's `Pi n : HomotopyGroup_type n` is split into the pointed sets `pi_pset n`, the groups `pi_group n` (`π_(n+1)`) and the abelian groups `pi_abgroup n` (`π_(n+2)`, an `AbGroup` where upstream only proves `Commutative`); functoriality on elements under `Funext`; `pi_prod`, `isequiv_pi_connmap`, `pi_Tr`, `pi_loops` and the rest of the module are not ported here, `PiLES` being the node (a2); 2026-10-23)
+265. (restated: built on Quince's `pi_fmap` and a truncated kernel connecting map rather than transported from the kernel's `Pi_les_pset` along `pequiv_pi_carrier` and `pi_les_square`; each exactness is moved from the kernel's (`isexact_loops`, `isexact_connect_R`, `isexact_ptr_purely`) by a pointed homotopy, so that WildCat's `fmap` is not named; adds `isgroupexact_pi`, exactness as Quince groups (`Algebra/GroupExact`) at `π_(n+1) X`; 2026-10-23)
