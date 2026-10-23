@@ -6,8 +6,8 @@
     points are preconnected, and so is the join of two preconnected
     subsets with a common point. A continuous map sends preconnected
     and connected subsets to preconnected and connected images. A
-    continuous map from a preconnected space to the discrete [Bool] is
-    constant.
+    continuous map to the discrete [Bool] is constant on a preconnected
+    subset, so on a preconnected space.
     Original over Space and Compact; the statement shapes are Mathlib's
     [IsPreconnected], [IsConnectedSubset], [IsPreconnected.union],
     [IsPreconnected.image] and [IsPreconnected.constant] (Mathlib,
@@ -135,25 +135,32 @@ Section Bool.
 
   (** * 4. Maps to the discrete booleans *)
 
-  Theorem preconnected_bool_const (c : IsPreconnected ⊤) (f : X -> Bool)
-    (cf : @IsContinuous X Bool _ (open_discrete Bool) f) (x y : X)
+  (** A continuous map to the discrete booleans is constant on a
+      preconnected subset. *)
+  Theorem preconnected_bool_const_on (S : X -> HProp) (c : IsPreconnected S) (f : X -> Bool)
+    (cf : @IsContinuous X Bool _ (open_discrete Bool) f) (x y : X) (sx : S x) (sy : S y)
     : f x = f y.
   Proof.
     pose (U := preimage f (fun b => Build_HProp (b = true))).
     pose (V := preimage f (fun b => Build_HProp (b = false))).
-    assert (cov : subset ⊤ (U ⊔ V)).
+    assert (cov : subset S (U ⊔ V)).
     { intros z _. unfold U, V, preimage. cbn.
       destruct (f z); [exact (tr (inl idpath)) | exact (tr (inr idpath))]. }
-    assert (disj : forall z, (⊤ : X -> HProp) z -> U z -> V z -> Empty).
+    assert (disj : forall z, S z -> U z -> V z -> Empty).
     { intros z _ p q. exact (true_ne_false (p^ @ q)). }
     assert (key : forall b b' : Bool, f x = b -> f y = b' -> b = b').
     2: exact (key (f x) (f y) idpath idpath).
     intros [] [] ex ey; try reflexivity.
-    - elim (c U V (cf _ tt) (cf _ tt) cov disj x y tt tt ex ey).
+    - elim (c U V (cf _ tt) (cf _ tt) cov disj x y sx sy ex ey).
     - refine (Empty_rec (c V U (cf _ tt) (cf _ tt) _ (fun z s q p => disj z s p q)
-                           x y tt tt ex ey)).
+                           x y sx sy ex ey)).
       intros z s. pose proof (cov z s) as w. strip_truncations.
       destruct w as [p | q]; [exact (tr (inr p)) | exact (tr (inl q))].
   Qed.
+
+  Corollary preconnected_bool_const (c : IsPreconnected ⊤) (f : X -> Bool)
+    (cf : @IsContinuous X Bool _ (open_discrete Bool) f) (x y : X)
+    : f x = f y.
+  Proof. exact (preconnected_bool_const_on ⊤ c f cf x y tt tt). Qed.
 
 End Bool.
