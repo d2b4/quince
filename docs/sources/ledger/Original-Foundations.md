@@ -208,6 +208,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Combinatorics/Ramsey.v` | original (homogeneous subsets inside a subset; Erdős–Szekeres's bound `nat_choose (s + t) s` by induction through a member's neighbours and non-neighbours; agda-unimath `univalent-combinatorics.ramsey-theory` states Ramsey sets without proofs, Mathlib has no finite graph Ramsey theorem) |
 | `theories/Combinatorics/RamseyFive.v` | original (a test checked on all subsets of `Fin m`, homogeneity tested by search; the 5-cycle has no triangle and no independent triple, so `R(3, 3) = 6`) |
 | `theories/Combinatorics/ClassCount.v` | original (the kernel's `finadd` split along a decidable predicate, a sum of multiples of `d` a multiple of `d`; a finite type counted by the classes of a decidable equivalence relation, its solitary points being the one-point classes; shapes from Mathlib `Finset.sum_filter_add_sum_filter_not` and the counting step of `MulAction.card_modEq_card_fixedPoints`, read at `56a00585`; a decidable subset as large as its superset is all of it, added 2026-10-22 for Sylow's theorems) |
+| `theories/NumberTheory/PrimitiveRoot.v` | original (a unit modulo a prime `p` of order `p − 1` whose powers are every unit, and every non-zero residue a power of one residue, from `Algebra/CyclicUnits` and `Totient`; statement from Mathlib `ZMod.isCyclic_units_prime` in `RingTheory.ZMod.UnitsCyclic`, read at `56a00585`) |
 
 Notes:
 

@@ -77,18 +77,27 @@ Section Field.
 
   (** * 2. The field *)
 
-  Global Instance isdecfield_zmod : IsDecField (zmod P).
+  Lemma zmod_nontrivial : (1 : zmod P) <> 0.
   Proof.
-    constructor.
-    - exact _.
-    - intro e. apply (prime_not_divides_one p).
-      exact (fst (multiples_of_nat_iff p 1) (fst (zmod_zero_iff P 1) e)).
-    - exact (ap (zmod_class P) (zmod_inv_rep_zero 0 (multiples_of_zero_r P))).
-    - intros q nq. pose proof (zmod_class_surj P q) as h. strip_truncations.
-      destruct h as [x px]. revert nq. destruct px. intro nq.
-      refine (cring_mult_comm _ _ @ zmod_inv_rep_spec x _).
-      exact (fun d => nq (snd (zmod_zero_iff P x) d)).
+    intro e. apply (prime_not_divides_one p).
+    exact (fst (multiples_of_nat_iff p 1) (fst (zmod_zero_iff P 1) e)).
   Qed.
+
+  Lemma zmod_inv_zero : (/ 0 : zmod P) = 0.
+  Proof. exact (ap (zmod_class P) (zmod_inv_rep_zero 0 (multiples_of_zero_r P))). Qed.
+
+  Lemma zmod_mult_inv (q : zmod P) (nq : q <> 0) : q / q = 1.
+  Proof.
+    pose proof (zmod_class_surj P q) as h. strip_truncations.
+    destruct h as [x px]. revert nq. destruct px. intro nq.
+    refine (cring_mult_comm _ _ @ zmod_inv_rep_spec x _).
+    exact (fun d => nq (snd (zmod_zero_iff P x) d)).
+  Qed.
+
+  (** Built from its fields, so that its ring is the ring of [zmod P] by
+      computation. *)
+  Global Instance isdecfield_zmod : IsDecField (zmod P)
+    := Build_IsDecField _ _ _ _ _ _ _ _ zmod_nontrivial zmod_inv_zero zmod_mult_inv.
 
   Definition isfield_zmod `{Funext} : @IsField (zmod P) _ _ _ _ _ apart_decidable recip_of_inv
     := isfield_isdecfield.

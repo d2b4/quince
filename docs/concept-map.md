@@ -36,7 +36,9 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when the section 13 review found nothing. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-22, when section 10's Elementary number theory II
+(a2), the order of an element, cyclic units of a finite field and
+primitive roots, landed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -346,7 +348,7 @@ The theory of the structures whose predicates section 1 defines.
 | Fermat's little theorem, Euler's theorem and the totient (b): Wilson's theorem | present | Quince `NumberTheory/WilsonResidues`, `Wilson`, `Algebra/InversePairs`, `WilsonField`, `Combinatorics/ListNoDup`; original, Gauss's pairing proof |
 | The Chinese remainder theorem for the integers | present | Quince `NumberTheory/IntCRT`, `IntModCRT`; original; section 9's Chinese remainder row specialised, without Univalence |
 | Elementary number theory II (a): the factor theorem; a non-zero polynomial over an integral domain, so over a field with decidable paths, has at most `deg` roots (split 2026-10-22) | present | Quince `Algebra/PolyRoots` (roots as a list without repetition); original, Mathlib `Algebra.Polynomial.Div`, `Algebra.Polynomial.Roots` for the statements; needs section 9's polynomial division; owner decision 2026-10-22 |
-| Elementary number theory II (a2): the order of an element of a finite group; the units of a finite field are cyclic, so primitive roots modulo a prime exist (split from (a) 2026-10-22) | absent | Mathlib (Apache-2.0, kept so; gate passed, `docs/sources/ledger/Mathlib.md`), `FieldTheory.Finite.Basic`, `RingTheory.RootsOfUnity.PrimitiveRoots`; needs (a), section 9's cyclic groups and `Z/p` a field; owner decision 2026-10-22 |
+| Elementary number theory II (a2): the order of an element of a finite group; the units of a finite field are cyclic, so primitive roots modulo a prime exist (split from (a) 2026-10-22) | present | Quince `Algebra/ElementOrder`, `OrderProduct`, `CyclicUnits`, `NumberTheory/PrimitiveRoot`; original, Mathlib `GroupTheory.OrderOfElement`, `GroupTheory.Exponent`, `RingTheory.IntegralDomain`, `RingTheory.ZMod.UnitsCyclic`, for the statements; owner decision 2026-10-22 |
 | Elementary number theory II (b): the Legendre symbol, Euler's criterion, Gauss's lemma and quadratic reciprocity | absent | agda-unimath (MIT; gate passed), `elementary-number-theory.legendre-symbol`; Mathlib (Apache-2.0, kept so; gate passed, `docs/sources/ledger/Mathlib.md`), `NumberTheory.LegendreSymbol.QuadraticReciprocity`; needs (a) and (a2); owner decision 2026-10-22 |
 | Elementary number theory II (c): sums of two squares: Fermat's theorem that a prime `1 mod 4` is a sum of two squares | absent | Mathlib (Apache-2.0, kept so; gate passed, `docs/sources/ledger/Mathlib.md`), `NumberTheory.SumTwoSquares`; needs (b) and Wilson's theorem; owner decision 2026-10-22 |
 

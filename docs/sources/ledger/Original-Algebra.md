@@ -150,6 +150,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Tensor/VectorCompose.v` | original over `Tensor/VectorJacobian` [98] |
 | `theories/Tensor/ArrayGradient.v` | original over `Tensor/JacobianArray` and `Shape` [99] |
 | `theories/Tensor/AffineLayer.v` | original over `Tensor/ArrayGradient` and `VectorJacobian` [99] |
+| `theories/Algebra/ElementOrder.v` | original (the order of an element of a finite group, the least positive power that is the unit, found by bounded search after pigeonhole on `Fin`; a power the unit exactly when the order divides it; the order of `gᵈ` for `d` dividing it; the powers below the order distinct, and a generator's order the size of the group; statements from Mathlib `orderOf`, `pow_orderOf_eq_one`, `orderOf_dvd_iff_pow_eq_one` and `orderOf_pow_of_dvd` in `GroupTheory.OrderOfElement`, read at `56a00585`) |
+| `theories/Algebra/OrderProduct.v` | original (in a finite abelian group, the order of `x y` for orders `v` and `pᵏ` with `p ∤ v`; any two orders divide a third, by strong induction on one of them; an element whose order every order divides; statements from Mathlib `orderOf_mul_eq_mul_orderOf_of_coprime` in `GroupTheory.OrderOfElement` and `exists_orderOf_eq_exponent` in `GroupTheory.Exponent`, read at `56a00585`) |
+| `theories/Algebra/CyclicUnits.v` | original (the polynomial `xᵐ − 1`, of degree below `m + 1`, non-zero; the powers of an element as a list without repetition; the units of a finite field with decidable paths cyclic, a generator's order their number, through `PolyRoots`; every non-zero element a power of one; statements from Mathlib's `IsCyclic Rˣ` instance in `RingTheory.IntegralDomain`, read at `56a00585`) |
 
 Notes:
 
