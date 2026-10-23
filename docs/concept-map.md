@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-23, when section 32's Suspensions (b4a), exact sequences and fibre sequences, landed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-23, when the section 7 review recorded S7-10. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -730,6 +730,28 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open. S6-21, the only finding of the review of section 6
-(2026-10-23), was fixed on 2026-10-23.
+From the section 7 review of 2026-10-23:
+
+- **S7-10. `Algebra/OoGroup` leaves out the wild category of
+  ∞-groups, which `Categories/WildPType` now gives.** Coq-HoTT's
+  `Algebra/ooGroup` makes `ooGroup` a wild 1-category through its
+  classifying spaces (`isgraph_oogroup`, `is01cat_oogroup`,
+  `is2graph_oogroup`, `is1cat_oogroup`: maps and pointed homotopies of
+  `classifying_space`) and `group_to_oogroup` a 1-functor
+  (`is0functor_group_to_oogroup`, `is1functor_group_to_oogroup`). The
+  backlog line of 2026-10-22 leaves them out because `Categories/Wild*`
+  did not state pointed homotopies as 2-cells over Quince's classes;
+  `Categories/WildPType` (`hom_ptype`, `hom_pforall`, `is1cat_ptype`),
+  landed since, does, so the line is stale. Fixing it gains ∞-groups
+  as objects of Quince's wild categories, as Coq-HoTT has them, and
+  closes the backlog line; nothing builds on the instances yet, so
+  waiting costs only the stale line. Fix, one batch: give `ooGroup` the
+  four instances by pulling `WildPType`'s back along
+  `classifying_space` (in a new `Algebra/` file beside `OoGroup`;
+  `Algebra/` may import `Categories/`), and delete the backlog line.
+  The functor instances need a wild category of groups, which Quince
+  does not have (`Algebra/AlgebraPrecategory` has abelian groups
+  only); `SyntheticHomotopy/ClassifyingSpaceHom`'s
+  `group_to_oogroup_fmap` is its action on maps, and the fix records
+  the instances as left out until one lands.
 
