@@ -12,6 +12,27 @@ maintain status columns. Pitfalls met while proving are in
   batch fell back to `dune build` and its error messages. Find whether
   the server replays the section context, and note the workaround in
   AGENTS.md.
+- 2026-10-23: owner decision of 2026-10-23, answering the two
+  questions for the owner in the kernel-line line below (relayed by
+  another session). The owner's words, in order: "Assuming you're
+  right that we can safely reprove those modules by construction, I
+  agree with your recommendations"; then, on a corrected plan, "Is the
+  interval used in the torus? We want a closed core" (it is not) and
+  "Agreed"; then "Keep the 2 sphere core". Decision: (1) `HIT/Interval`
+  leaves the private-inductive seeds and is re-proved by construction
+  as the suspension of the unit type (its point rules judgmental
+  through the kernel's suspension, `seg` the meridian with a
+  propositional rule, as upstream's axiom is); (2) `Spaces/TwoSphere`,
+  `Spaces/Torus/Torus`, `HIT/V` and `Spaces/No/Core` stay core, as
+  seeds; (3) `Utf8` is exempt from the closed-core rule, holding only
+  notations. Checked against Coq-HoTT `fd312335` on 2026-10-23: only
+  `HoTT.v` and `Metatheory/IntervalImpliesFunext` (already outside the
+  core) require `HIT/Interval`, which declares `contr_interval`, so the
+  core stays closed under `Require` without it; `Utf8` loads
+  `Utf8Minimal` and, among others, `Homotopy/Suspension`, which is
+  outside the core; no Quince file imports `Utf8` today. Scheduled
+  2026-10-23 as known defect S0-2 in the concept map, so that it lands
+  before section 31's next row.
 - 2026-10-23: owner decision of 2026-10-23, the kernel line (relayed
   by another session): the kernel is the closed core of Coq-HoTT and
   what the core does not use is re-proved. Scheduled 2026-10-23 as
