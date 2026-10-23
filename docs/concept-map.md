@@ -723,20 +723,5 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-Found by the third section 12 review (2026-10-22).
-
-- **S12-8. Three proofs are over twice the fifteen-tactic guideline.**
-  `Topology/BarInduction`'s `decidablebarinduction'_monotonebarinduction'`
-  (about 30 tactics, ported from Coq-HoTT `Misc.BarInduction`),
-  `NearestPoint`'s `inner_of_nearest` (about 30, with its steps `key`
-  and `two` as inline assertions) and `Riesz`'s `riesz` (about 35, the
-  zero case and the representer `f w / ip w w` inline) are the three
-  longest proofs of the section, each with its steps already named
-  inside it. Fixing it gains steps that later proofs can cite (the
-  variational inequality at each `t` in `(0, 1]`, the kernel's
-  orthogonal vector) and proofs readable by step, as `3e6d8c8` did for
-  S12-6. Builds on it: `FanTheorem` and `BarInductionTypes` on
-  `BarInduction`; `NearestExists`, `OrthoProjection` and `LaxMilgram`
-  on `NearestPoint`, and `LaxMilgram` on `Riesz`. Fix: split each into
-  helper lemmas named for their steps, in the same files; no statement
-  changes.
+None open. S12-8, the last finding of the third section 12 review
+(2026-10-22), was fixed on 2026-10-22.

@@ -102,43 +102,58 @@ Section Nearest.
     pose proof (Rle_of_eq _ _ e^). clear -hz q X. linarith.
   Qed.
 
+  (** A number below [t q] for every [t] in [(0, 1]], with [0 ≤ q], is
+      at most [0]. *)
+  Lemma le_zero_of_le_mult_unit (a q : R) (hq : 0 ≤ q)
+    (h : forall t, 0 < t -> t ≤ 1 -> a ≤ t * q)
+    : a ≤ 0.
+  Proof.
+    apply Rle_0_epsilon. intros eps he.
+    pose (D := eps + q + 1).
+    assert (hD : 0 < D) by (unfold D; linarith).
+    pose proof (Rdiv_pos _ _ he hD) as ht.
+    pose proof (Rdiv_pos _ _ (Rmult_lt_0_compat eps (eps + 1) he ltac:(linarith)) hD) as h1.
+    pose proof (Rle_of_eq _ _ (ltac:(unfold D; field_paths; exact (Rlt_Req_neq' _ hD))
+                                : eps * (eps + 1) / D = eps - eps / D * q)) as e1.
+    pose proof (Rdiv_pos _ _ (ltac:(linarith) : 0 < q + 1) hD) as h2.
+    pose proof (Rle_of_eq _ _ (ltac:(unfold D; field_paths; exact (Rlt_Req_neq' _ hD))
+                                : (q + 1) / D = 1 - eps / D)) as e2.
+    pose proof (h (eps / D) ht ltac:(linarith)) as k.
+    clear -k h1 e1. linarith.
+  Qed.
+
+  (** The square distance from [x] to a point of the segment from [y] to [z]. *)
+  Lemma inner_segment_expand (x y z : V) (t : R)
+    : ip (x - (scalar t z + scalar (1 - t) y)) (x - (scalar t z + scalar (1 - t) y))
+      = ip (x - y) (x - y) - t * (2 * ip (x - y) (z - y)) + t * (t * ip (z - y) (z - y)).
+  Proof.
+    inner_expand ip. inner_expand ip.
+    rewrite ?(inner_sym ip y x), ?(inner_sym ip z x), ?(inner_sym ip z y). ring_paths.
+  Qed.
+
+  (** The variational inequality at each [t] in [(0, 1]]: [y] is no
+      farther from [x] than [t z + (1 - t) y]. *)
+  Lemma nearest_variational (C : V -> HProp) (cC : IsConvex R C) (x y : V)
+    (h : IsNearest C x y) (z : V) (cz : C z) (t : R) (ht : 0 < t) (ht1 : t ≤ 1)
+    : 2 * ip (x - y) (z - y) ≤ t * ip (z - y) (z - y).
+  Proof.
+    destruct h as [cy ly].
+    pose proof (square_le _ _ (inner_norm_nonneg ip _)
+                  (ly _ (cC z y t cz cy (Rlt_le_incl _ _ ht) ht1))) as hs.
+    unfold inner_dist in hs. rewrite !(inner_norm_square ip), inner_segment_expand in hs.
+    apply le_of_sub_nonneg. refine (nonneg_of_mult_pos_l t _ ht _).
+    refine (Rle_rewrite_r (ltac:(ring_paths)
+              : t * (t * ip (z - y) (z - y)) - t * (2 * ip (x - y) (z - y))
+                = t * (t * ip (z - y) (z - y) - 2 * ip (x - y) (z - y))) _).
+    clear -hs. linarith.
+  Qed.
+
   Lemma inner_of_nearest (C : V -> HProp) (cC : IsConvex R C) (x y : V) (h : IsNearest C x y)
     (z : V) (cz : C z)
     : ip (x - y) (z - y) ≤ 0.
   Proof.
-    destruct h as [cy ly].
-    pose proof (inner_self_nonneg ip (z - y)) as hq.
-    assert (key : forall t, 0 < t -> t ≤ 1
-                  -> 2 * ip (x - y) (z - y) ≤ t * ip (z - y) (z - y)).
-    { intros t ht ht1.
-      pose proof (square_le _ _ (inner_norm_nonneg ip _)
-                    (ly _ (cC z y t cz cy (Rlt_le_incl _ _ ht) ht1))) as hs.
-      unfold inner_dist in hs. rewrite !(inner_norm_square ip) in hs.
-      assert (e : ip (x - (scalar t z + scalar (1 - t) y)) (x - (scalar t z + scalar (1 - t) y))
-                  = ip (x - y) (x - y) - t * (2 * ip (x - y) (z - y))
-                    + t * (t * ip (z - y) (z - y))).
-      { inner_expand ip. inner_expand ip.
-        rewrite ?(inner_sym ip y x), ?(inner_sym ip z x), ?(inner_sym ip z y). ring_paths. }
-      rewrite e in hs.
-      apply le_of_sub_nonneg. refine (nonneg_of_mult_pos_l t _ ht _).
-      refine (Rle_rewrite_r (ltac:(ring_paths)
-                : t * (t * ip (z - y) (z - y)) - t * (2 * ip (x - y) (z - y))
-                  = t * (t * ip (z - y) (z - y) - 2 * ip (x - y) (z - y))) _).
-      clear -hs. linarith. }
-    assert (two : 2 * ip (x - y) (z - y) ≤ 0).
-    { apply Rle_0_epsilon. intros eps he.
-      pose (D := eps + ip (z - y) (z - y) + 1).
-      assert (hD : 0 < D) by (unfold D; linarith).
-      pose proof (Rdiv_pos _ _ he hD) as ht.
-      pose proof (Rdiv_pos _ _ (Rmult_lt_0_compat eps (eps + 1) he ltac:(linarith)) hD) as h1.
-      pose proof (Rle_of_eq _ _ (ltac:(unfold D; field_paths; exact (Rlt_Req_neq' _ hD))
-                                  : eps * (eps + 1) / D = eps - eps / D * ip (z - y) (z - y)))
-        as e1.
-      pose proof (Rdiv_pos _ _ (ltac:(linarith) : 0 < ip (z - y) (z - y) + 1) hD) as h2.
-      pose proof (Rle_of_eq _ _ (ltac:(unfold D; field_paths; exact (Rlt_Req_neq' _ hD))
-                                  : (ip (z - y) (z - y) + 1) / D = 1 - eps / D)) as e2.
-      pose proof (key (eps / D) ht ltac:(linarith)) as k.
-      clear -k h1 e1. linarith. }
+    pose proof (le_zero_of_le_mult_unit _ _ (inner_self_nonneg ip (z - y))
+                  (nearest_variational C cC x y h z cz)).
     linarith.
   Qed.
 

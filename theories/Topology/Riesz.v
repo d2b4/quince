@@ -22,8 +22,9 @@
 
     Contents:
     1. Representing vectors are unique
-    2. The representation theorem
-    3. The norm of the representing vector
+    2. The representer of a vector orthogonal to the kernel
+    3. The representation theorem
+    4. The norm of the representing vector
 
     Layer: Topology.
     Dependencies: Metric, Compact, CompleteMetric, InnerNorm, Hilbert,
@@ -65,46 +66,89 @@ Section Unique.
 
 End Unique.
 
-(** * 2. The representation theorem *)
+(** * 2. The representer of a vector orthogonal to the kernel *)
 
-Section Riesz.
+Section Representer.
 
-  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {V : Type}
-    `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R) `{!IsHilbert V ip}.
+  Context `{Funext} {V : Type} `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R)
+    `{!IsInnerProduct V ip}.
 
-  Theorem riesz (f : V -> R) `{!IsModuleHom (R := R) f} (bf : IsBounded ip f)
-    : {z : V & forall x : V, f x = ip z x}.
+  (** A functional with no value merely apart from [0] is [ip 0]. *)
+  Lemma representing_zero (f : V -> R) (n : ~ merely {x0 : V & f x0 <> 0})
+    : forall x : V, f x = ip 0 x.
   Proof.
-    pose (kK := closed_kernel ip f bf).
-    destruct (LEM (merely {x0 : V & f x0 <> 0}) _) as [n | n].
-    2: { refine (0; fun x => _). rewrite (inner_zero_l ip).
-         destruct (ordered_field_trichotomy (f x) 0) as [[l | e] | g]; [| exact e |].
-         - elim (n (tr (x; fun e => Rlt_irrefl 0 (transport (fun t => t < 0) e l)))).
-         - elim (n (tr (x; fun e => Rlt_irrefl 0 (transport (fun t => 0 < t) e g)))). }
-    strip_truncations. destruct n as [x0 n0].
-    pose (w := x0 - ortho_proj ip (kernel_hprop f) kK x0).
-    assert (fw : f w = f x0).
-    { unfold w. rewrite (modulehom_minus f).
-      rewrite (ortho_proj_mem ip (kernel_hprop f) kK x0 : f _ = 0). ring_paths. }
-    pose proof (ortho_proj_perp ip (kernel_hprop f) kK x0 : orthogonal_complement ip (kernel_hprop f) w)
-      as pw.
-    assert (nw : f w <> 0) by (rewrite fw; exact n0).
-    assert (hq : 0 < ip w w).
-    { destruct (inner_self_nonneg ip w) as [l | e]; [exact l |].
-      elim (nw (ap f (inner_self_zero ip w e^) @ modulehom_zero f)). }
-    refine (scalar (f w / ip w w) w; fun x => _).
-    rewrite (inner_scalar_l ip).
+    intro x. rewrite (inner_zero_l ip).
+    destruct (ordered_field_trichotomy (f x) 0) as [[l | e] | g]; [| exact e |].
+    - elim (n (tr (x; fun e => Rlt_irrefl 0 (transport (fun t => t < 0) e l)))).
+    - elim (n (tr (x; fun e => Rlt_irrefl 0 (transport (fun t => 0 < t) e g)))).
+  Qed.
+
+  Context (f : V -> R) `{!IsModuleHom (R := R) f}.
+
+  Lemma inner_self_pos_of_value (w : V) (nw : f w <> 0) : 0 < ip w w.
+  Proof.
+    destruct (inner_self_nonneg ip w) as [l | e]; [exact l |].
+    elim (nw (ap f (inner_self_zero ip w e^) @ modulehom_zero f)).
+  Qed.
+
+  (** For [w] orthogonal to the kernel, [x - (f x / f w) w] lies in the
+      kernel, so [ip w x = (f x / f w) ‖w‖²]. *)
+  Lemma inner_perp_kernel (w : V) (pw : orthogonal_complement ip (kernel_hprop f) w)
+    (nw : f w <> 0) (x : V)
+    : ip w x = f x / f w * ip w w.
+  Proof.
     pose (t := f x / f w).
     assert (kv : f (x - scalar t w) = 0).
     { rewrite (modulehom_minus f), (modulehom_scalar f). unfold t, scalar, scalar_self. field_paths.
       exact (fun r => match nw (Req_paths _ _ r) with end). }
     pose proof (pw _ kv) as e.
     rewrite (inner_plus_r ip), (inner_neg_r ip), (inner_scalar_r ip) in e.
-    assert (e2 : ip w x = t * ip w w).
-    { pose proof (Rle_of_eq _ _ e). pose proof (Rle_of_eq _ _ e^).
-      apply Rle_antisym; linarith. }
-    rewrite e2. unfold t. field_paths.
-    split; [exact (fun r => match nw (Req_paths _ _ r) with end) | exact (Rlt_Req_neq' _ hq)].
+    pose proof (Rle_of_eq _ _ e). pose proof (Rle_of_eq _ _ e^).
+    apply Rle_antisym; unfold t in *; linarith.
+  Qed.
+
+  (** Such a [w] gives the representer [(f w / ‖w‖²) w]. *)
+  Lemma representing_of_perp (w : V) (pw : orthogonal_complement ip (kernel_hprop f) w)
+    (nw : f w <> 0)
+    : forall x : V, f x = ip (scalar (f w / ip w w) w) x.
+  Proof.
+    intro x. rewrite (inner_scalar_l ip), (inner_perp_kernel w pw nw x). field_paths.
+    split; [exact (fun r => match nw (Req_paths _ _ r) with end) |].
+    exact (Rlt_Req_neq' _ (inner_self_pos_of_value w nw)).
+  Qed.
+
+End Representer.
+
+(** * 3. The representation theorem *)
+
+Section Riesz.
+
+  Context `{Funext} `{ExcludedMiddle} `{HasTrChoice 0 nat} {V : Type}
+    `{Plus V, Zero V, Neg V, Scalar R V} (ip : V -> V -> R) `{!IsHilbert V ip}.
+
+  (** The kernel's orthogonal vector: [x0] less its projection onto the
+      kernel is orthogonal to the kernel and has the value of [x0]. *)
+  Lemma kernel_perp (f : V -> R) `{!IsModuleHom (R := R) f} (bf : IsBounded ip f) (x0 : V)
+    : let w := x0 - ortho_proj ip (kernel_hprop f) (closed_kernel ip f bf) x0 in
+      (f w = f x0) * orthogonal_complement ip (kernel_hprop f) w.
+  Proof.
+    split.
+    - rewrite (modulehom_minus f).
+      rewrite (ortho_proj_mem ip (kernel_hprop f) (closed_kernel ip f bf) x0 : f _ = 0).
+      ring_paths.
+    - exact (ortho_proj_perp ip (kernel_hprop f) (closed_kernel ip f bf) x0).
+  Qed.
+
+  Theorem riesz (f : V -> R) `{!IsModuleHom (R := R) f} (bf : IsBounded ip f)
+    : {z : V & forall x : V, f x = ip z x}.
+  Proof.
+    pose proof (kernel_perp f bf) as kp.
+    destruct (LEM (merely {x0 : V & f x0 <> 0}) _) as [n | n].
+    2: exact (0; representing_zero ip f n).
+    strip_truncations. destruct n as [x0 n0].
+    destruct (kp x0) as [fw pw].
+    refine (_; representing_of_perp ip f _ pw _).
+    rewrite fw; exact n0.
   Qed.
 
   Example riesz_inner (z : V) : (riesz (ip z) (isbounded_inner ip z)).1 = z.
@@ -112,7 +156,7 @@ Section Riesz.
     exact (inner_ext ip _ _ (fun y => ((riesz (ip z) (isbounded_inner ip z)).2 y)^)).
   Qed.
 
-  (** * 3. The norm of the representing vector *)
+  (** * 4. The norm of the representing vector *)
 
   Context (f : V -> R) `{!IsModuleHom (R := R) f} (bf : IsBounded ip f).
 
