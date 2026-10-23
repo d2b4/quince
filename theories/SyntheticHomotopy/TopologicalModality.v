@@ -19,7 +19,8 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From HoTT Require Import Extensions Truncations.
+From HoTT Require Import Extensions Truncations.Core
+  Truncations.SeparatedTrunc Truncations.Connectedness.
 From HoTT Require Import Modalities.Accessible.
 From Quince.SyntheticHomotopy Require Import Nullification LexModality
   LexCharacterize LexReflective.

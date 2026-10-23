@@ -12,19 +12,19 @@
     134–249 (sections "Splittings" and "Pre-idempotents"); the Coq-HoTT
     contributors. The module is outside the closed core of Coq-HoTT
     (docs/standards/kernel.md), so it is re-proved here; upstream's
-    [Constant] is the kernel's [Truncations.Constant], which the closed
-    core does not hold either but which Quince files still import
-    (section 32's row on constant maps).
+    [Constant] (Truncations.Constant, also outside the core) is
+    Hierarchy/ConditionallyConstant.
 
     Layer: SyntheticHomotopy.
     Dependencies: SyntheticHomotopy Retract; HoTT Basics, Types, HFiber,
-    Truncations.Constant, Truncations.Core, Modalities.Modality.
+    Hierarchy/ConditionallyConstant, Truncations.Core, Modalities.Modality.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types HFiber Truncations.Constant Truncations.Core
+From HoTT Require Import Basics Types HFiber Truncations.Core
   Modalities.Modality.
+From Quince.Hierarchy Require Import ConditionallyConstant.
 From Quince.SyntheticHomotopy Require Import Retract.
 
 Local Open Scope path_scope.

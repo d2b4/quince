@@ -24,8 +24,8 @@
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core Truncations.Constant.
-From Quince.Hierarchy Require Import BAut.
+From HoTT Require Import Basics Types Truncations.Core.
+From Quince.Hierarchy Require Import BAut MerelyRecHSet.
 
 Local Open Scope type_scope.
 Local Open Scope path_scope.

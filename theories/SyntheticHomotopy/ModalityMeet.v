@@ -22,7 +22,8 @@
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From HoTT Require Import Extensions HFiber Truncations NullHomotopy
+From HoTT Require Import Extensions HFiber Truncations.Core
+  Truncations.SeparatedTrunc Truncations.Connectedness NullHomotopy
   Limits.Pullback.
 From HoTT Require Import Modalities.Descent.
 From Quince.SyntheticHomotopy Require Import SeparatedTypes LexModality.

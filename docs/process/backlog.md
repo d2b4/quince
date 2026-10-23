@@ -197,6 +197,20 @@ maintain status columns. Pitfalls met while proving are in
   remains. Either
   the owner moves those rows ahead of (d2) and (d3), or (d2) and (d3)
   wait for them; until then the selection rule passes over them.
+- 2026-10-23: `make verify`'s `dune build -j8` was killed (signal KILL)
+  under a session memory cap when an import change to
+  `Combinatorics/FiniteSum` rebuilt most of the library; `dune build -j3`
+  finished it and `make verify` then passed. A `-j` setting for the
+  Makefile (or a lower default) would avoid the rerun.
+- 2026-10-23: section 32's row "Excluded middle" is blocked. Coq-HoTT's
+  `ExcludedMiddle` declares `Monomorphic Axiom ExcludedMiddle : Type0`
+  and `Axiom LEM`; re-proving the module in a Quince file declares an
+  `Axiom` outside `AXIOM_FILES` (scripts/check_standards.py) and moves
+  two names of audit/allowed-axioms.txt, and 347 files import the
+  kernel's module. Either the owner allows that file (and the audit
+  names), or the row becomes a class with a `LEM` field and no axiom,
+  which changes the interface; until then the selection rule passes
+  over it.
 - 2026-10-23: `Hierarchy/ObjectClassifier`'s `pslice_fiber` writes out
   upstream's `pfiber` (`Pointed/pFiber`, not importable) for pointed
   bundles; it and `Hierarchy/BAutClassifying` state the pointed

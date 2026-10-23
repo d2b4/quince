@@ -24,15 +24,15 @@
     Layer: SyntheticHomotopy.
     Dependencies: SyntheticHomotopy TypeFamKanExt, InjectiveTypes;
     Hierarchy Smallness; HoTT Basics,
-    Types, HFiber, Truncations.Core, Truncations.Constant,
+    Types, HFiber, Truncations.Core, Hierarchy/ConditionallyConstant,
     Modalities.Modality, Universes.HProp.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types HFiber Truncations.Core Truncations.Constant
+From HoTT Require Import Basics Types HFiber Truncations.Core
   Modalities.Modality Universes.HProp.
-From Quince.Hierarchy Require Import Smallness.
+From Quince.Hierarchy Require Import Smallness ConditionallyConstant.
 From Quince.SyntheticHomotopy Require Import TypeFamKanExt InjectiveTypes.
 
 (** * 1. Algebraic flabbiness and resizing constructions *)

@@ -129,8 +129,8 @@ Spaces/Spheres	262	imported
 Spaces/Torus/TorusEquivCircles	165	-
 Spaces/Torus/TorusHomotopy	53	-
 Spectra/Spectrum	28	-
-Truncations	4	imported	aggregator
-Truncations/Constant	183	imported
+Truncations	4	loaded	aggregator
+Truncations/Constant	183	loaded
 Universes/Automorphisms	192	-
 Universes/BAut	255	-
 Universes/DProp	250	-

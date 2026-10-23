@@ -17,14 +17,14 @@
 
     Layer: SyntheticHomotopy.
     Dependencies: BAutBool; Hierarchy/BAut; HoTT Basics, Types, Truncations.Core,
-    Truncations.Constant, Pointed.Core.
+    Hierarchy/MerelyRecHSet, Pointed.Core.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core Truncations.Constant
+From HoTT Require Import Basics Types Truncations.Core
   Pointed.Core.
-From Quince.Hierarchy Require Import BAut.
+From Quince.Hierarchy Require Import BAut MerelyRecHSet.
 From Quince.SyntheticHomotopy Require Import BAutBool.
 
 Local Open Scope trunc_scope.
