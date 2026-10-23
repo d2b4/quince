@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-23, when known defect S3-6, subsets defined again in the Hartogs files, was fixed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-23, when known defect S3-7, the diagonal argument proved again for propositions in `OrderTheory/CantorVariants`, was fixed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -728,14 +728,4 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S3-7** (review of section 3, 2026-10-23).
-  `OrderTheory/CantorVariants` proves `cantor_hprop`, that a family
-  `f : X -> X -> HProp` misses the diagonal subset `x ↦ ¬ f x x`,
-  which is `Combinatorics/Cantor`'s `cantor_diagonal` with
-  `cantor_diagonal_not_in_image` proved again, and `cantor_type` repeats
-  the same argument for `Type`-valued families. Fixing it leaves one
-  diagonal argument for `HProp`; nothing imports either lemma yet, so
-  waiting costs only later users who pick the wrong copy. Fix: make
-  `cantor_hprop` the pair of Cantor's two declarations (importing
-  `Combinatorics/Cantor`), and keep `cantor_type`, which Cantor does not
-  state. A few lines in one file.
+None open.

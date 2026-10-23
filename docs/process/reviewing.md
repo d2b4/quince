@@ -66,7 +66,11 @@ A style preference that gains nothing is not a finding.
 A review edits no `.v` file. Each finding becomes an entry under "Known
 defects" in the concept map, headed by its ID, saying what is wrong, the files involved,
 what fixing it gains, what builds on it (so the cost of waiting is
-visible), and a fix sized to one batch. The commit's subject is
+visible), and a fix sized to one batch. A fix that moves a
+declaration or adds an import stays inside the layer table of
+[imports-and-layers.md](../standards/imports-and-layers.md): S3-7's
+fix, importing `Combinatorics/Cantor` into `OrderTheory/`, could not be
+taken as written (2026-10-23). The commit's subject is
 `Review: section N (<title>)`, and its body lists the findings, or says
 nothing was found. A review that finds nothing still counts as the
 section's review.

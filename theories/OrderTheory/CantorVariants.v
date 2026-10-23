@@ -46,15 +46,15 @@ Proof.
   assert (hx : f x x <-> ~ f x x)
     by exact (transport (fun g : X -> Type => f x x <-> g x) e (idmap, idmap)).
   exact (fst hx (snd hx (fun h => fst hx h h)) (snd hx (fun h => fst hx h h))).
-Qed.
+Defined. (* data: [cantor_hprop] reuses its diagonal [x ↦ ¬ f x x] *)
 
+(** The same for propositions: a path of [HProp]-valued families is one
+    of the underlying [Type]-valued families. *)
 Lemma cantor_hprop `{Funext} {X : Type} (f : X -> X -> HProp)
   : {p : X -> HProp & forall x, f x <> p}.
 Proof.
-  exists (fun x => Build_HProp (f x x -> Empty)). intros x e.
-  assert (hx : f x x <-> ~ f x x)
-    by exact (transport (fun g : X -> HProp => f x x <-> g x) e (idmap, idmap)).
-  exact (fst hx (snd hx (fun h => fst hx h h)) (snd hx (fun h => fst hx h h))).
+  exists (fun x => Build_HProp (~ f x x)). intros x e.
+  exact ((cantor_type X (fun x y => f x y)).2 x (ap (fun (g : X -> HProp) y => (g y : Type)) e)).
 Qed.
 
 (** A relation from [X] to its subsets, functional up to mere
