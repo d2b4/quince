@@ -36,8 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when section 4's Graph theory I (b), Euler's
-theorem for trails and circuits, landed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-22, when section 4's Graph theory I (c), Hall's
+marriage theorem, landed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -127,7 +127,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Cardinality (c): the Schröder–Bernstein theorem, with `ExcludedMiddle` as a hypothesis: types embedding into each other are equivalent (Escardó's form), sets injecting into each other too | present | agda-unimath (MIT) `foundation.perfect-images`, `foundation.cantor-schroder-bernstein-decidable-embeddings`, `foundation.cantor-schroder-bernstein-escardo`; Quince `Combinatorics/SchroederBernstein`; owner decision 2026-10-22 |
 | Graph theory I (a): finite simple graphs on `Fin n`; the handshake lemma; edges plus components at least the vertices, equal exactly for forests; a tree on `n + 1` vertices has `n` edges; spanning forests and trees | present | Quince `Combinatorics/SimpleGraph`, `GraphDelete`, `GraphReach`, `GraphComponents`, `Forests` (original); statements after Mathlib (Apache-2.0) `Combinatorics.SimpleGraph.DegreeSum`, `Acyclic`; owner decision 2026-10-22 |
 | Graph theory I (b): Eulerian trails and circuits, characterised by the parity of degrees | present | Quince `Combinatorics/GraphWalks`, `GraphWalkSplice`, `GraphTrails`, `EulerParity`, `EulerTrail`, `Eulerian` (original, Hierholzer); statements after Mathlib (Apache-2.0) `Combinatorics.SimpleGraph.Trails`, whose converse is a TODO, and agda-unimath (MIT) `graph-theory.eulerian-circuits-undirected-graphs`; owner decision 2026-10-22 |
-| Graph theory I (c): Hall's marriage theorem for finite families of finite sets | absent | Mathlib (Apache-2.0, kept so; gate passed, `docs/sources/ledger/Mathlib.md`), `Combinatorics.Hall.Basic`; needs the finite-types and Kuratowski-finite rows above; owner decision 2026-10-22 |
+| Graph theory I (c): Hall's marriage theorem for finite families of finite sets | present | Quince `Combinatorics/FinSubsets`, `HallCondition`, `HallRemove`, `Hall` (original, by induction on the total size); statement after Mathlib (Apache-2.0) `Combinatorics.Hall.Finite`; owner decision 2026-10-22 |
 | Graph theory I (d): Ramsey's theorem for pairs, finite form | absent | Source chosen at planning (none found by name in Mathlib or agda-unimath); needs (a) and the finite-types and counting row above; owner decision 2026-10-22 |
 
 ## 5. Analysis (`theories/Analysis/`)
