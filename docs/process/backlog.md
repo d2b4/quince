@@ -193,8 +193,10 @@ maintain status columns. Pitfalls met while proving are in
   joins are re-proved (Join core, and Joins (b), 2026-10-23), and so
   are `HSpace/Core`, `Coherent` and `HSpaceS1` (H-spaces (a),
   2026-10-23; `Hopf` imports the aggregator `HSpace`, whose `Moduli`
-  is H-spaces (b), re-proved 2026-10-23); the Blakers–Massey row
-  remains. Either
+  is H-spaces (b), re-proved 2026-10-23), and so is `BlakersMassey`
+  (Suspensions (a), 2026-10-23); `Pointed/pSusp` (`psusp`,
+  `loop_susp_unit`, which `Hopf` and `PiSpheres` use), section 32's
+  Pointed maps (b), remains. Either
   the owner moves those rows ahead of (d2) and (d3), or (d2) and (d3)
   wait for them; until then the selection rule passes over them.
 - 2026-10-23: `make verify`'s `dune build -j8` was killed (signal KILL)
