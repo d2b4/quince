@@ -376,3 +376,17 @@ entry when the tool is fixed so that the trap is gone.
 - `o` is the kernel's composition notation, so `as [o|m]` or `as o`
   is a syntax error; name the hypothesis otherwise (2026-10-22,
   `Algebra/PGroup`).
+- `destruct t as [a b] eqn:e` is a syntax error here (the library is
+  built with `-noinit`); `set (ab := t) in h` and work with `fst ab`,
+  `snd ab`, or keep the path by hand (2026-10-22,
+  `NumberTheory/Thue`).
+- A `Fixpoint` whose branch names its recursive call more than once
+  (`if dec (f k ...) then S (f k) else f k`) makes an `idpath` Example
+  exponential: conversion unfolds each copy. Pass the call once to a
+  helper, as `NumberTheory/NatSqrt`'s `nat_sqrt_step` does
+  (2026-10-22).
+- An identity of natural numbers built from `+`, `*`, `S` and
+  numerals is proved by `nat_cring` (`NumberTheory/FloorSum`), which
+  carries it into `Int` for `cring_paths`; the summands must be
+  `nat_add`/`nat_mul` (scope `%nat`), not hierarchy `+` on `nat`
+  (2026-10-22).

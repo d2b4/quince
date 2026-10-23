@@ -37,8 +37,7 @@ declarations to reuse.
 its commit message records what was fixed.
 
 Last revised 2026-10-22, when section 10's Elementary number theory II
-(b3), quadratic reciprocity by Eisenstein's lattice-point count,
-landed. Revise the map when a node changes state, not on a schedule: update this date
+(c), Fermat's two-squares theorem by Thue's lemma, landed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -352,7 +351,7 @@ The theory of the structures whose predicates section 1 defines.
 | Elementary number theory II (b): Euler's criterion (a non-zero `x` in a finite field with `2m` units a square exactly when `xᵐ = 1`); the Legendre symbol, `(a/p) ≡ a^(p/2)`, multiplicative, `(−1/p) = (−1)^(p/2)` (split 2026-10-22) | present | Quince `Algebra/EulerCriterion`, `NumberTheory/Legendre`, `LegendreEuler`; agda-unimath (MIT), `elementary-number-theory.legendre-symbol` (the definition); Mathlib `NumberTheory.LegendreSymbol.Basic`, statements; owner decision 2026-10-22 |
 | Elementary number theory II (b2): Gauss's lemma, `(a/p) = (−1)^μ` with `μ` the number of `a, 2a, …, (p/2)a` whose least residue exceeds `p/2`, and the second supplementary law `(2/p) = (−1)^(h − h/2)`, `h = p/2` (split from (b) 2026-10-22) | present | Quince `NumberTheory/GaussFold`, `GaussLemma`, `LegendreTwo`; original, Mathlib `NumberTheory.LegendreSymbol.GaussEisensteinLemmas`, `QuadraticReciprocity` (`legendreSym.at_two`) for the statements; owner decision 2026-10-22 |
 | Elementary number theory II (b3): quadratic reciprocity for distinct odd primes, by Eisenstein's lattice-point count (split from (b) 2026-10-22) | present | Quince `NumberTheory/FloorSum` (the lattice-point count `Σ ⌊qk/p⌋ + Σ ⌊pj/q⌋ = (p/2)(q/2)`), `Eisenstein` (Eisenstein's lemma), `Reciprocity` (`(q/p)(p/q) = (−1)^((p/2)(q/2))`); original, Mathlib `NumberTheory.LegendreSymbol.QuadraticReciprocity`, `GaussEisensteinLemmas` for the statements; owner decision 2026-10-22 |
-| Elementary number theory II (c): sums of two squares: Fermat's theorem that a prime `1 mod 4` is a sum of two squares | absent | Mathlib (Apache-2.0, kept so; gate passed, `docs/sources/ledger/Mathlib.md`), `NumberTheory.SumTwoSquares`; needs (b) and Wilson's theorem; owner decision 2026-10-22 |
+| Elementary number theory II (c): sums of two squares: Fermat's theorem that a prime `1 mod 4` is a sum of two squares | present | Quince `NumberTheory/NatSqrt` (the integer square root), `Thue` (a pigeonhole on `Fin`; Thue's lemma), `TwoSquares` (a prime with `p/2` even is `a² + b²`); original, by Thue's lemma and the square root of `−1` from (b); Mathlib `NumberTheory.SumTwoSquares` (`Nat.Prime.sq_add_sq`) for the statement; owner decision 2026-10-22 |
 
 ## 11. Linear algebra (`theories/LinearAlgebra/`)
 
