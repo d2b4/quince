@@ -112,18 +112,12 @@ Section HalfLine.
   Example cut_above_at (t : R) (I : nat -> R * R) (n : nat)
     : cut_above t I n = (Rmax (fst (I n)) t, Rmax (snd (I n)) t) := idpath.
 
-  Lemma Rmin_le_compat_r (x y t : R) (p : x ≤ y) : Rmin x t ≤ Rmin y t.
-  Proof. exact (Rmin_glb _ _ _ (Rle_trans _ _ _ (Rmin_l _ _) p) (Rmin_r _ _)). Qed.
-
-  Lemma Rmax_le_compat_r (x y t : R) (p : x ≤ y) : Rmax x t ≤ Rmax y t.
-  Proof. exact (Rmax_lub _ _ _ (Rle_trans _ _ _ p (Rmax_l _ _)) (Rmax_r _ _)). Qed.
-
   Lemma cut_lengths (t : R) (I : nat -> R * R) (le : forall n, fst (I n) ≤ snd (I n)) (n : nat)
     : of_real (interval_length (cut_below t I) n) + of_real (interval_length (cut_above t I) n)
       = of_real (interval_length I n).
   Proof.
-    refine ((of_real_plus _ _ (sub_nonneg_of_le _ _ (Rmin_le_compat_r _ _ t (le n)))
-               (sub_nonneg_of_le _ _ (Rmax_le_compat_r _ _ t (le n))))^ @ ap of_real _).
+    refine ((of_real_plus _ _ (sub_nonneg_of_le _ _ (Rmin_mono _ _ _ _ (le n) (Rle_refl t)))
+               (sub_nonneg_of_le _ _ (Rmax_mono _ _ _ _ (le n) (Rle_refl t))))^ @ ap of_real _).
     unfold interval_length, cut_below, cut_above. cbn.
     pose proof (Rmin_plus_Rmax (fst (I n)) t) as e1.
     pose proof (Rmin_plus_Rmax (snd (I n)) t) as e2.
@@ -143,7 +137,7 @@ Section HalfLine.
     : lebesgue_outer (A ⊓ half_line_gt t)
       ≤ esum (fun n => of_real (interval_length (cut_above t I) n)).
   Proof.
-    apply (lebesgue_outer_le_esum _ (cut_above t I) (fun n => Rmax_le_compat_r _ _ t (fst cI n))).
+    apply (lebesgue_outer_le_esum _ (cut_above t I) (fun n => Rmax_mono _ _ _ _ (fst cI n) (Rle_refl t))).
     intros x [ax tx]. pose proof (snd cI x ax) as c. strip_truncations. destruct c as [n [l r]].
     exact (tr (n; (Rmax_lub_lt _ _ _ l tx, Rlt_le_trans _ _ _ r (Rmax_l _ _)))).
   Qed.
@@ -167,7 +161,7 @@ Section HalfLine.
         * pose proof (Rhalf_pos _ pe). linarith.
         * refine (Rle_rewrite_r _ (Rle_refl _)). refine (_ @ Rhalf_sum eps). ring_paths.
       + exact (transitivity (lebesgue_outer_mono _ _ (fun x w => w))
-                 (lebesgue_outer_le_esum _ (cut_below t I) (fun n => Rmin_le_compat_r _ _ t (fst cI n))
+                 (lebesgue_outer_le_esum _ (cut_below t I) (fun n => Rmin_mono _ _ _ _ (fst cI n) (Rle_refl t))
                     (fun x w => w))).
   Qed.
 

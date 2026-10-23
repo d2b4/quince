@@ -43,11 +43,6 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. Maxima *)
 
-Lemma Rmax_mono (x y x' y' : R) (hx : x ≤ x') (hy : y ≤ y') : Rmax x y ≤ Rmax x' y'.
-Proof.
-  exact (Rmax_lub _ _ _ (Rle_trans _ _ _ hx (Rmax_l _ _)) (Rle_trans _ _ _ hy (Rmax_r _ _))).
-Qed.
-
 Lemma Rmax_sub_le (x y t : R) : Rmax x y - t ≤ Rmax (x - t) (y - t).
 Proof.
   pose proof (Rmax_l (x - t) (y - t)). pose proof (Rmax_r (x - t) (y - t)).

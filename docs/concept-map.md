@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-23, when S5-14 was fixed (one statement of `1 + x ≤ exp x`, Analysis/Exp's exp_ineq1_le). Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-23, when S5-15 was fixed (small order facts over R stated once, in Reals/Inequalities and Reals/MinMax). Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -730,16 +730,4 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S5-15** (review of section 5, 2026-10-23). Small order facts over
-  `R` stated beside each other, as S5-12 was: `SecondPartials`'
-  `half_lt_self` is `IntermediateValue`'s `Rhalf_lt_self` (11 uses in
-  seven files); `x ≤ y` from `x ≤ y + ε` for every `ε > 0` is
-  `Measure/Minkowski`'s `le_of_le_plus_eps` and
-  `Measure/OuterMeasure`'s `Rle_of_le_plus`, the same statement, with
-  `Analysis/ImproperComparison`'s `Rle_of_lt_plus` its strict-hypothesis
-  form; `DermanSacksCore`'s `Rmax_mono` and
-  `Measure/LebesgueHalfLine`'s `Rmax_le_compat_r`, its one-sided case,
-  are monotonicity laws `Reals/MinMax` lacks; `IntermediateValue`'s
-  `Rminus_self` is `Reals/Derived`'s `Rplus_opp_r`. Fix in one batch:
-  state each once, in `Reals/Inequalities` or `Reals/MinMax` (`Rhalf_lt_self`,
-  the ε lemmas, `Rmax_mono`), and delete the copies.
+None open.

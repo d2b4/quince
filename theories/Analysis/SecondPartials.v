@@ -83,9 +83,6 @@ Section SecondPartials.
   Lemma quarter_pos (e : R) (pe : 0 < e) : 0 < e / 4.
   Proof. linarith. Qed.
 
-  Lemma half_lt_self (e : R) (pe : 0 < e) : e / 2 < e.
-  Proof. linarith. Qed.
-
   Lemma side_bounds (m : R) (pm : 0 < m)
     : prod (0 < Rmin 1 (m / 4 / 2)) (4 * (Rmin 1 (m / 4 / 2) * Rmin 1 (m / 4 / 2)) < m).
   Proof.
@@ -164,7 +161,7 @@ Section SecondPartials.
       { unfold eta. field_paths.
         split; apply Rlt_Req_neq'; [exact (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2) | exact Rlt_0_2]. }
       rewrite k1. exact (Rle_trans _ _ _ tr (Rplus_le_compat _ _ _ _ b1 b2)). }
-    exact (Rle_lt_trans _ _ _ k (half_lt_self eps pe)).
+    exact (Rle_lt_trans _ _ _ k (Rhalf_lt_self eps pe)).
   Qed.
 
 End SecondPartials.

@@ -94,17 +94,6 @@ Example is_outer_measure_at (A : R -> HProp) (r : R)
     = ((forall s, outer_bound A s -> r ≤ s) * (forall eps, 0 < eps -> outer_bound A (r + eps)))
   := idpath.
 
-Lemma Rle_of_le_plus (r s : R) (h : forall eps, 0 < eps -> r ≤ s + eps) : r ≤ s.
-Proof.
-  assert (d : r - s ≤ 0).
-  { apply Rle_0_epsilon. intros eps pe.
-    refine (Rle_lt_trans _ (eps / 2) _ _ _).
-    - refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rplus_le_compat_r _ _ (- s)
-                (h (eps / 2) (Rhalf_pos eps pe))))); ring_paths.
-    - refine (Rlt_rewrite_r (Rhalf_sum eps) (Rlt_plus_pos _ _ (Rhalf_pos eps pe))). }
-  refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rplus_le_compat_r _ _ s d))); ring_paths.
-Qed.
-
 Section Relation.
 
   Context (A : R -> HProp).

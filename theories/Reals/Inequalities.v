@@ -1,7 +1,8 @@
 (** Inequalities for the axiomatic reals: positivity of sums, products,
     inverses and squares, cancellation of addition and multiplication,
     the sign of the naturals, opposites, two-sided addition and right
-    multiplication.
+    multiplication, halves, and [x ≤ y] from [x ≤ y + ε] for every
+    [ε > 0].
 
     Original. The statements follow Rocq Stdlib's RIneq.v in name
     where a name exists there; the proofs are written against the
@@ -218,3 +219,24 @@ Qed.
 
 Lemma Rle_0_sqr (x : R) : 0 ≤ x * x.
 Proof. exact (square_nonneg x). Qed.
+
+(** * Halves and bounds up to every [ε] *)
+
+Lemma Rhalf_lt_self (d : R) : 0 < d -> d / 2 < d.
+Proof.
+  intro h. refine (Rlt_rewrite_r _ (Rlt_plus_pos (d / 2) _ (Rdiv_pos d 2 h Rlt_0_2))).
+  refine (_ @ ap (mult d) (Rinv_l_left 2 (Rlt_neq 2 Rlt_0_2)) @ Rmult_1_r d). ring_paths.
+Qed.
+
+Lemma Rle_of_lt_plus (x y : R) : (forall eps, 0 < eps -> x < y + eps) -> x ≤ y.
+Proof.
+  intro h. destruct (Rle_lt_dec x y) as [p | p]; [exact p |].
+  refine (Empty_rec (Rlt_irrefl x (Rlt_rewrite_r _ (h _ (Rlt_minus_pos _ _ p))))). ring_paths.
+Qed.
+
+Lemma Rle_of_le_plus (x y : R) : (forall eps, 0 < eps -> x ≤ y + eps) -> x ≤ y.
+Proof.
+  intro h. apply Rle_of_lt_plus. intros eps he.
+  exact (Rle_lt_trans _ _ _ (h _ (Rdiv_pos eps 2 he Rlt_0_2))
+           (Rplus_lt_compat_l y _ _ (Rhalf_lt_self eps he))).
+Qed.

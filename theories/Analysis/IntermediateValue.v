@@ -42,12 +42,6 @@ Qed.
 Lemma Rminus_half_lt (c d : R) : 0 < d -> c - d < c - d / 2.
 Proof. intro. linarith. Qed.
 
-Lemma Rhalf_lt_self (d : R) : 0 < d -> d / 2 < d.
-Proof. intro. linarith. Qed.
-
-Lemma Rminus_self (x : R) : x - x = 0.
-Proof. exact (Rplus_opp_r x). Qed.
-
 Lemma Rminus_lt_self (c d : R) : 0 < d -> c - d < c.
 Proof. intro. linarith. Qed.
 
@@ -86,7 +80,7 @@ Proof.
     intros x [[ax xb] fx].
     destruct (Rle_lt_dec x (c - d / 2)) as [h | h]; [exact h |].
     refine (Empty_rec (Rlt_not_le _ _ _ fx)).
-    refine (Rlt_rewrite_l (Rminus_self (f c)) (fst (Rdist_lt_bounds _ _ _ (hd x _)))).
+    refine (Rlt_rewrite_l (Rplus_opp_r (f c)) (fst (Rdist_lt_bounds _ _ _ (hd x _)))).
     exact (Rdist_lt_of_le_left x c d (Rlt_trans _ _ _ (Rminus_half_lt c d pd) h)
              (ub x ((ax, xb), fx)) pd).
 Qed.

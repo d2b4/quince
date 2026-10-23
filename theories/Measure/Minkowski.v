@@ -42,16 +42,6 @@ Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance measurable_R.
 
-Lemma le_of_le_plus_eps (x y : R) (h : forall eps, 0 < eps -> x ≤ y + eps) : x ≤ y.
-Proof.
-  destruct (Rle_lt_dec x y) as [l | l]; [exact l |].
-  assert (he : 0 < (x - y) / 2) by linarith.
-  pose proof (h _ he). linarith.
-Qed.
-
-Example le_of_le_plus_eps_zero : (0 : R) ≤ 0.
-Proof. refine (le_of_le_plus_eps 0 0 (fun eps he => _)). linarith. Qed.
-
 Section Minkowski.
 
   Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
@@ -108,7 +98,7 @@ Section Minkowski.
   Proof.
     assert (hp0 : 0 < p) by (pose proof Rlt_0_1; linarith).
     pose proof (Rinv_pos p hp0) as hp'.
-    apply le_of_le_plus_eps. intros eps heps.
+    apply Rle_of_le_plus. intros eps heps.
     assert (ha : lp_norm mu p f < lp_norm mu p f + eps / 2) by linarith.
     assert (hb : lp_norm mu p g < lp_norm mu p g + eps / 2) by linarith.
     pose proof (minkowski_above _ _ ha hb) as K.

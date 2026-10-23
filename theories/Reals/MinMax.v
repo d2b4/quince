@@ -82,6 +82,11 @@ Proof. intro H. exact (Rmax_comm x y @ Rmax_right y x H). Qed.
 Lemma Rmax_assoc (x y z : R) : Rmax x (Rmax y z) = Rmax (Rmax x y) z.
 Proof. exact (lo_join_assoc x y z). Qed.
 
+Lemma Rmax_mono (x y x' y' : R) (hx : x ≤ x') (hy : y ≤ y') : Rmax x y ≤ Rmax x' y'.
+Proof.
+  exact (Rmax_lub _ _ _ (Rle_trans _ _ _ hx (Rmax_l _ _)) (Rle_trans _ _ _ hy (Rmax_r _ _))).
+Qed.
+
 Lemma Rmax_case (P : R -> Type) (x y : R) : P x -> P y -> P (Rmax x y).
 Proof.
   intros Hx Hy. unfold Rmax, dec_max. destruct (ordered_field_trichotomy x y); assumption.
@@ -117,6 +122,11 @@ Proof. intro H. exact (Rmin_comm x y @ Rmin_left y x H). Qed.
 
 Lemma Rmin_assoc (x y z : R) : Rmin x (Rmin y z) = Rmin (Rmin x y) z.
 Proof. exact (lo_meet_assoc x y z). Qed.
+
+Lemma Rmin_mono (x y x' y' : R) (hx : x ≤ x') (hy : y ≤ y') : Rmin x y ≤ Rmin x' y'.
+Proof.
+  exact (Rmin_glb _ _ _ (Rle_trans _ _ _ (Rmin_l _ _) hx) (Rle_trans _ _ _ (Rmin_r _ _) hy)).
+Qed.
 
 Lemma Rmin_case (P : R -> Type) (x y : R) : P x -> P y -> P (Rmin x y).
 Proof.
@@ -243,6 +253,9 @@ Proof. exact (Rle_trans _ _ _ (Rmax_dist lo _ _) (Rmin_dist hi y z)). Qed.
 (** * 8. Examples *)
 
 Example Rmax_example : Rmax 0 1 = 1 := Rmax_right 0 1 (Rlt_le_incl 0 1 Rlt_0_1).
+
+Example Rmax_mono_example : Rmax 0 0 ≤ Rmax 1 1 :=
+  Rmax_mono 0 0 1 1 (Rlt_le_incl 0 1 Rlt_0_1) (Rlt_le_incl 0 1 Rlt_0_1).
 
 Example Rmin_example : Rmin 0 1 = 0 := Rmin_left 0 1 (Rlt_le_incl 0 1 Rlt_0_1).
 

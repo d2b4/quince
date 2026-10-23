@@ -47,12 +47,6 @@ Proof.
   ring_paths.
 Qed.
 
-Lemma Rle_of_lt_plus (x y : R) : (forall eps, 0 < eps -> x < y + eps) -> x ≤ y.
-Proof.
-  intro h. destruct (Rle_lt_dec x y) as [p | p]; [exact p |].
-  refine (Empty_rec (Rlt_irrefl x (Rlt_rewrite_r _ (h _ (Rlt_minus_pos _ _ p))))). ring_paths.
-Qed.
-
 Lemma integral_le_improper (g : R -> R) (a L b : R) (hg : forall y, a ≤ y -> 0 ≤ g y)
   (h : is_improper_from g a L) (pr : Riemann_integrable g a b)
   : RiemannInt g a b pr ≤ L.
