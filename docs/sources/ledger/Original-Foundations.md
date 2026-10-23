@@ -189,6 +189,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Numbers/ConstructiveReals.v` | original over `Numbers/OfQConstructive` [145] |
 | `theories/Numbers/ApproxIVTSteps.v` | original [146] |
 | `theories/Numbers/ApproxIVT.v` | original over `Numbers/ConstructiveReals` and `ApproxIVTSteps` [147] |
+| `theories/Numbers/BinIntRing.v` | original over `Numbers/BinIntLaws` and `BinIntAssoc` [153] |
 | `theories/Categories/WildPreCategory.v` | original over `Categories/Category`, `Functor`, `WildCore` and `WildPaths` [150] |
 | `theories/Categories/AbelianEpiStable.v` | original over `Categories/AbelianPullback`, `Exact`, `WildPreCategory`, `WildPullbacks`, `WildAbEnriched` and `WildAbEpiStable` [152] |
 | `theories/Combinatorics/SimpleGraph.v` | original (simple graphs on `Fin n`, the handshake lemma; statements after Mathlib `Combinatorics.SimpleGraph.DegreeSum`) |
@@ -377,3 +378,4 @@ Notes:
 150. (hypotheses expanded and read as linear over a table of their monomials, and the reflective soundness theorem `linarith_poly_sound` of that check)
 151. (the atoms of `linarith`, moved from `Numbers/Linarith` on 2026-10-22 when that file passed the length guideline)
 152. (an abelian precategory, with paths as 2-cells, an abelian epi-stable wild category: `AbelianPullback`'s pullback as a wild pullback, the pullback of an epi epi; `IsEpi` and `IsMonic` as `Epic` and `Monic`; `IsExact` and `CatIsAbExact` each from the other through covers. Fixed known defect S7-9 of 2026-10-22, so `FourLemma` derives from `WildFourLemma`)
+153. (the operation classes over Coq-HoTT's binary integers and `IsCommutativeRing BinInt` from their laws, section 32's Binary integers (a), 2026-10-23)
