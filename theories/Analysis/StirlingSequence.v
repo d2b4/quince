@@ -20,7 +20,7 @@
     3. The limit
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, Pow;
+    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Pow;
     Analysis Exp, Ln, Sqrt, TaylorPoly, Sequences, LimitOrder,
     MonotoneConvergence, Continuity, ExpDerivative, LnBounds; Numbers
     Linarith; Hierarchy Operations, Notations, Orders,
@@ -31,7 +31,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Field.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Pow Completeness.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow Completeness.
 From Quince.Analysis Require Import Exp Ln Sqrt TaylorPoly Sequences LimitAlgebra LimitOrder
   MonotoneConvergence Continuity ExpDerivative LnBounds.
 From Quince.Numbers Require Import Linarith.

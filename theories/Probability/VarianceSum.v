@@ -21,7 +21,7 @@
     Dependencies: IndependentProduct, IndependentSimple, MarkovIntegral,
     LebesgueExpectation, Independence, ProbabilityMeasure; Measure
     IntegralLinear, Integrable, MeasurableReal, Measure, ExtendedReal,
-    Borel, MeasurableMap, SigmaAlgebra; Numbers Linarith; Reals Axioms,
+    Borel, MeasurableMap, SigmaAlgebra; Numbers Linarith; Reals Axioms, Derived,
     Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy Operations,
     Notations, Orders, RangeSum; HoTT Basics,
     Types, ExcludedMiddle, Spaces.Nat.Core.
@@ -30,7 +30,7 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal Integrable IntegralLinear.

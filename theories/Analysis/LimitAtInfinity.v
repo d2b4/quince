@@ -14,7 +14,9 @@
     3. Examples
 
     Layer: Analysis.
-    Dependencies: Sequences, CauchyComplete, ImproperComparison; Reals Axioms, Ring, Order,
+    Dependencies: Sequences, CauchyComplete, ImproperComparison;
+    Reals Axioms, Derived,
+    Ring, Order,
     Inequalities, Dist, MinMax, Archimedean; Numbers Linarith;
     Hierarchy Operations, Notations, Orders; HoTT Basics,
     Types, Truncations, Spaces.Nat.Core.
@@ -23,7 +25,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Dist MinMax Archimedean.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist MinMax Archimedean.
 From Quince.Analysis Require Import Sequences CauchyComplete ImproperComparison.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.

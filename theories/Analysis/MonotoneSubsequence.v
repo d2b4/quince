@@ -18,7 +18,7 @@
     3. Monotone subsequences
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Order; Analysis MonotoneConvergence;
+    Dependencies: Reals Axioms, Derived, Order; Analysis MonotoneConvergence;
     Combinatorics BoundedSearch; Hierarchy Operations, Notations; HoTT
     Basics, Types, Truncations.Core, Spaces.Nat.Core, ExcludedMiddle.
 
@@ -26,7 +26,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Order.
+From Quince.Reals Require Import Axioms Derived Order.
 From Quince.Combinatorics Require Import BoundedSearch.
 From Quince.Analysis Require Import MonotoneConvergence.
 

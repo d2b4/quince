@@ -21,7 +21,7 @@
     3. Matrices and linear maps
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities; Algebra
+    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities; Algebra
     Module, ModuleHom, FreeModule, Matrix, MatrixRing, CRingTactic;
     Combinatorics ListSum, FiniteSumRing; LinearAlgebra DotProduct,
     EuclideanNorm; Hierarchy Operations, Notations, Orders,
@@ -32,7 +32,7 @@
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Orders
  OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing CRingTactic.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.

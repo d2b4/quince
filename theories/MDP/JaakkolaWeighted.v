@@ -35,7 +35,7 @@
     L2Hilbert, LpModule, LpSpace, LpIntegrable, AlmostEverywhere,
     MeasurableReal, Measure, ExtendedSeries, ExtendedReal, Borel,
     MeasurableMap, SigmaAlgebra; Analysis Sequences,
-    LimitAlgebra, ProductDivergent; Numbers Linarith; Reals Axioms,
+    LimitAlgebra, ProductDivergent; Numbers Linarith; Reals Axioms, Derived,
     Ring, Order, Inequalities, Abs; Hierarchy Operations, Notations,
     Orders, RangeSum; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Projective, Spaces.Nat, Spaces.Finite.
@@ -46,7 +46,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Spaces.Nat.Core
   Spaces.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra ProductDivergent.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure

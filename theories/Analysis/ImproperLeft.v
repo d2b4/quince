@@ -21,7 +21,7 @@
     Layer: Analysis.
     Dependencies: Sequences, LimitAlgebra, IntervalCover, DarbouxSums,
     Integral, IntegralLinear, IntegralAdditive, ImproperComparison;
-    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs,
+    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
     Dist, MinMax, Completeness; Hierarchy Operations, Notations, Orders;
     HoTT Basics, Types, Truncations, ExcludedMiddle.
 
@@ -29,7 +29,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist MinMax Completeness.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax
+  Completeness.
 From Quince.Analysis Require Import Sequences LimitAlgebra IntervalCover DarbouxSums Integral IntegralLinear
   IntegralAdditive ImproperComparison.
 From Quince.Numbers Require Import Linarith.

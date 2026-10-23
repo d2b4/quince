@@ -33,7 +33,8 @@
 
     Layer: MDP.
     Dependencies: MDP JaakkolaSplit, TsitsiklisNorm; Analysis Sequences;
-    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs, Dist;
+    Numbers Linarith; Reals Axioms, Derived,
+    Ring, Order, Inequalities, Abs, Dist;
     Hierarchy Operations, Notations, Orders; HoTT Basics,
     Types, Truncations, Spaces.Nat.Core, Spaces.Finite.
 
@@ -42,7 +43,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Spaces.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences.
 From Quince.MDP Require Import TsitsiklisNorm JaakkolaSplit.

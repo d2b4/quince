@@ -30,7 +30,7 @@
     AlmostEverywhere, MeasurableReal, Measure, ExtendedSeries,
     ExtendedReal, Borel, MeasurableMap, SigmaAlgebra; Analysis
     Sequences, ProductDivergent, InfiniteProduct; Numbers Linarith;
-    Reals Axioms, Ring, Order, Inequalities, Abs; Hierarchy Operations,
+    Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Hierarchy Operations,
     Notations, Orders, RangeSum, OrderedSquares; HoTT
     Basics, Types, Truncations, ExcludedMiddle, Projective, Quotient,
     Spaces.Nat, Spaces.Finite.
@@ -41,7 +41,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Colimits.Quotient
   Spaces.Nat.Core Spaces.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences ProductDivergent InfiniteProduct.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure

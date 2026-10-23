@@ -2,7 +2,7 @@
     [E : R -> HProp] that is merely bounded above and merely inhabited
     has a least upper bound. Least upper bounds are unique, so the
     mere hypotheses give an actual element. This is the tenth axiom of
-    [R], beside the nine of Reals/Axioms; the Dedekind-cut model of
+    [R], beside the nine of Reals/Axioms, Derived; the Dedekind-cut model of
     section 2 of the concept map is to prove it under ExcludedMiddle.
 
     The predicates are [Hierarchy/CompleteField]'s at [R]:
@@ -30,7 +30,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations CompleteField.
-From Quince.Reals Require Import Axioms.
+From Quince.Reals Require Import Axioms Derived.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Upper bounds and least upper bounds *)

@@ -32,7 +32,7 @@
     IndicatorReal, IntegralLinear, Integrable, MeasurableReal, Measure,
     Borel, MeasurableMap, SigmaAlgebra; Analysis ProductDivergent,
     Sequences; Combinatorics ListSum, FiniteSum, FiniteSumRing; Numbers
-    Linarith; Reals Axioms, Ring, Order, Inequalities; Hierarchy
+    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities; Hierarchy
     Operations, Notations, Orders, HPropLattice, Subsets, RangeSum; HoTT
     Basics, Types, ExcludedMiddle, Spaces.Finite.
 
@@ -41,7 +41,7 @@
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Finite.Fin Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
  RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Analysis Require Import Sequences ProductDivergent.

@@ -24,7 +24,7 @@
     Layer: MDP.
     Dependencies: ChainMixing, StationaryNorm, Pmf, PmfExpectation;
     Analysis Sequences, LimitAlgebra, PowLimit, CauchyComplete,
-    GeometricSeries, AbsoluteSeries; Numbers Linarith; Reals Axioms,
+    GeometricSeries, AbsoluteSeries; Numbers Linarith; Reals Axioms, Derived,
     Ring, Order, Inequalities, Abs, Dist, Pow, Sum; Hierarchy Operations,
     Notations, Orders, OrderedRing, OrderedField, RangeSum; HoTT
     Basics, Truncations, Spaces.Nat.
@@ -34,7 +34,7 @@
 From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing OrderedField
  RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist Pow Sum.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Pow Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra PowLimit CauchyComplete GeometricSeries
   AbsoluteSeries.

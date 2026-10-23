@@ -21,7 +21,7 @@
 
     Layer: Measure.
     Dependencies: SigmaAlgebra, FiniteMeasure, ExtendedSeries,
-    ExtendedIncreasing, Measure; Reals Axioms, Ring, Inequalities;
+    ExtendedIncreasing, Measure; Reals Axioms, Derived, Ring, Inequalities;
     Hierarchy Operations, Notations, HPropLattice, Subsets; HoTT Basics,
     Types, Truncations, Universes.TruncType, ExcludedMiddle.
 
@@ -29,7 +29,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Ring Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities.
 From Quince.Measure Require Import SigmaAlgebra FiniteMeasure ExtendedSeries ExtendedIncreasing
   Measure.
 

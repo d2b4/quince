@@ -17,7 +17,7 @@
     4. Examples
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, Dist,
+    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Dist,
     Completeness; Analysis Sequences, Continuity, ExtremeValue; Hierarchy
     Operations, Notations, OrderedRing; Numbers Linarith; HoTT Basics,
     Types, Truncations.
@@ -26,7 +26,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring OrderedRing.
-From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Dist Completeness.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Dist Completeness.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity ExtremeValue.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.

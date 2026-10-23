@@ -33,7 +33,7 @@
     Measure, MeasurableReal, Integral, Integrable, IntegralLinear,
     DominatedConvergence, IndicatorReal, IntegrableSets,
     AlmostEverywhere; Analysis Sequences, Series, LimitAlgebra,
-    ProductDivergent, RobbinsSiegmundPath; Reals Axioms, Ring, Order,
+    ProductDivergent, RobbinsSiegmundPath; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs, Sum; Numbers Linarith; Hierarchy Operations,
     Notations, Orders, HPropLattice, Subsets, RangeSum; HoTT Basics,
     Types, Truncations, ExcludedMiddle.
@@ -43,7 +43,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
  RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Sum.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Sum.
 From Quince.Analysis Require Import Sequences Series LimitAlgebra ProductDivergent RobbinsSiegmundPath.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure MeasurableReal

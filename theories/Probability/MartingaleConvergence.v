@@ -28,7 +28,8 @@
     4. Convergence
 
     Layer: Probability.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, Abs; Analysis
+    Dependencies: Reals Axioms, Derived,
+    Ring, Order, Inequalities, Abs; Analysis
     Sequences, CauchyComplete, AbsoluteSeries, LimitAlgebra; Numbers
     Linarith; Measure SigmaAlgebra, MeasurableMap, Borel, ExtendedReal,
     ExtendedSup, ExtendedSupSet, ExtendedSeries, Measure,
@@ -45,7 +46,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Analysis Require Import Sequences CauchyComplete AbsoluteSeries LimitAlgebra.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSup

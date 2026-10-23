@@ -21,7 +21,7 @@
     LebesgueInterval, CaratheodoryMeasure, Caratheodory, Measure, Borel,
     SigmaAlgebra, SigmaGenerated, ExtendedSeries, ExtendedSup,
     ExtendedReal, OuterMeasure, IntervalLength; Topology Space,
-    RealMetric, CompactInterval; Numbers Linarith; Reals Axioms, Ring,
+    RealMetric, CompactInterval; Numbers Linarith; Reals Axioms, Derived, Ring,
     Order, Inequalities, Archimedean; Hierarchy Operations, Notations,
     Orders, HPropLattice, CompleteLattice, Subsets; HoTT
     Basics, Types, Truncations, Universes.TruncType, ExcludedMiddle,
@@ -33,7 +33,7 @@ From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Exclu
   Projective.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice CompleteLattice Subsets OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space RealMetric CompactInterval.
 From Quince.Measure Require Import SigmaAlgebra SigmaGenerated Borel IntervalLength

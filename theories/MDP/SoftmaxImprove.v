@@ -31,7 +31,7 @@
     BanditLipschitz, BanditSoftmax, SoftmaxPolicy, StochasticPolicy,
     OptimalPolicy, QValues, BellmanResidual, BellmanPolicy,
     BellmanOptimal, Mdp, Pmf; Combinatorics ListSum, ListSumMap,
-    FiniteSum, FiniteSumRing; Reals Axioms, Ring, Order, Inequalities;
+    FiniteSum, FiniteSumRing; Reals Axioms, Derived, Ring, Order, Inequalities;
     Numbers Linarith; Hierarchy Operations, Notations, Orders; HoTT
     Basics, Types, Spaces.List, Spaces.Finite, ExcludedMiddle.
 
@@ -41,7 +41,7 @@ From HoTT Require Import Basics Types Spaces.List.Core Spaces.Finite.Fin Spaces.
   ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Combinatorics Require Import ListSum ListSumMap FiniteSum FiniteSumRing.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.MDP Require Import Pmf Mdp BellmanOptimal BellmanPolicy BellmanResidual OptimalPolicy
   QValues StochasticPolicy SoftmaxPolicy BanditSoftmax BanditLipschitz SoftmaxDirection

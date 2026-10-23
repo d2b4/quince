@@ -13,14 +13,14 @@
 
     Layer: Measure.
     Dependencies: RealGrid; Hierarchy Operations, Notations, Orders,
-    DiagonalSum; Reals Axioms, Ring, Order, Inequalities,
+    DiagonalSum; Reals Axioms, Derived, Ring, Order, Inequalities,
     Archimedean; Numbers Linarith; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders DiagonalSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import RealGrid.
 

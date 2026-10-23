@@ -17,7 +17,8 @@
     3. The maximum and the minimum
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, MinMax, Dist,
+    Dependencies: Reals Axioms, Derived,
+    Ring, Order, Inequalities, MinMax, Dist,
     Completeness; Analysis Sequences, FunctionLimits, Continuity,
     IntervalCover; Hierarchy Operations, Notations; HoTT Basics, Types,
     Truncations, ExcludedMiddle.
@@ -26,7 +27,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Dist Completeness.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Dist Completeness.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity IntervalCover.
 Local Open Scope hierarchy_scope.
 

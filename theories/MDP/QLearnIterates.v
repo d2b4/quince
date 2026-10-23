@@ -30,7 +30,7 @@
     Layer: MDP.
     Dependencies: QValues; Probability Filtration; Measure
     MeasurableSelect, MeasurableReal, MeasurableMap, Borel, SigmaAlgebra;
-    Analysis FiniteArgmax; Numbers Linarith; Reals Axioms, Ring, Order,
+    Analysis FiniteArgmax; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs; Hierarchy Operations, Notations, Orders; HoTT
     Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat,
     Spaces.Finite.
@@ -40,7 +40,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core Spaces.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import FiniteArgmax.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal MeasurableSelect.

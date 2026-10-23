@@ -31,7 +31,7 @@
     Independence, LebesgueExpectation, ProbabilityMeasure, VarianceSum,
     Measure MeasurableReal, MeasurableMap,
     Integrable, Borel, SigmaAlgebra; Analysis Continuity, Derivatives,
-    DerivativeBound, AbsoluteSeries; Reals Axioms, Ring, Order,
+    DerivativeBound, AbsoluteSeries; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs, AbsTriangle; Numbers Linarith; Hierarchy
     Operations, Notations, Orders, RangeSum; HoTT Basics, Types,
     Truncations, ExcludedMiddle, Spaces.Nat.Core, Projective.
@@ -40,7 +40,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core Projective.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable.
 From Quince.Analysis Require Import Continuity Derivatives DerivativeBound AbsoluteSeries.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence

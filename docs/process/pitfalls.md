@@ -222,7 +222,9 @@ entry when the tool is fixed so that the trap is gone.
   to `WildStrong` broke every file using the universe as a wild
   1-category, each reporting a missing `Hom Type`; build, and add the
   new file's import where the build names a missing instance
-  (2026-10-22).
+  (2026-10-22). Again for S2-11: `Rle_ishprop` moved to
+  `Reals/Derived`, and files that only build an `HProp` from `x ≤ y`
+  at `R` reported an unsolved `IsHProp (x ≤ y)` (2026-10-23).
 - When one instance of a term is missing, search leaves all of its
   instance arguments unsolved and reports each, as "Could not find an
   instance for `Plus Int`" beside the missing `Le Int`; check the

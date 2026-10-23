@@ -19,7 +19,7 @@
     Layer: Measure.
     Dependencies: IntervalLength, OuterMeasure; Topology Space, Metric,
     RealMetric, Compact, MetricCompact, CompactInterval; Analysis
-    Sequences; Reals Axioms, Ring, Inequalities, MinMax, Dist, Sum;
+    Sequences; Reals Axioms, Derived, Ring, Inequalities, MinMax, Dist, Sum;
     Hierarchy Operations, Notations, Subsets; HoTT Basics, Types,
     Truncations, Universes.TruncType, ExcludedMiddle, Spaces.Nat,
     Spaces.List.
@@ -29,7 +29,7 @@
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Spaces.Nat.Core Spaces.List.Core Spaces.List.Theory.
 From Quince.Hierarchy Require Import Operations Notations Subsets.
-From Quince.Reals Require Import Axioms Ring Inequalities MinMax Dist Sum.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities MinMax Dist Sum.
 From Quince.Analysis Require Import Sequences.
 From Quince.Topology Require Import Space Metric RealMetric Compact MetricCompact CompactInterval.
 From Quince.Measure Require Import IntervalLength OuterMeasure.

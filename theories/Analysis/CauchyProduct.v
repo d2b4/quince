@@ -17,7 +17,8 @@
     3. Mertens' theorem
 
     Layer: Analysis.
-    Dependencies: AbsoluteSeries; Reals Axioms, Ring, Order, Inequalities,
+    Dependencies: AbsoluteSeries; Reals Axioms, Derived,
+    Ring, Order, Inequalities,
     Abs, AbsTriangle, Dist, Sum; Analysis Sequences, LimitAlgebra,
     CauchyComplete, Series; Hierarchy Operations, Notations,
     RangeSum; Numbers Linarith; HoTT Basics, Types, Truncations,
@@ -27,7 +28,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist Sum.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra CauchyComplete Series
   AbsoluteSeries.
 From Quince.Numbers Require Import Linarith.

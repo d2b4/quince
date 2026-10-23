@@ -6,7 +6,7 @@
     value", Joram Soch, 2020-02-17,
     https://statproofbook.github.io/P/mean-mono.
     Layer: StatsBook.
-    Dependencies: Hierarchy Operations, Notations; Reals Axioms, Ring,
+    Dependencies: Hierarchy Operations, Notations; Reals Axioms, Derived, Ring,
         Order; HoTT Basics, Types.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
@@ -14,7 +14,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Reals Require Import Axioms Derived Ring Order.
 Local Open Scope hierarchy_scope.
 
 Theorem mean_mono : forall E_X E_Y E_YmX : R,

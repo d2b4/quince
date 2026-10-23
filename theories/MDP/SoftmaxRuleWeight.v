@@ -35,7 +35,7 @@
     SoftmaxRate, SoftmaxGap, SoftmaxPolicy, StochasticPolicy,
     BellmanOptimal, Mdp, Pmf, BanditLists; Analysis Sequences;
     Combinatorics ListSum, FiniteSum, FiniteSumRing;
-    Reals Axioms, Ring, Order, Inequalities, Archimedean, MinMax, Dist;
+    Reals Axioms, Derived, Ring, Order, Inequalities, Archimedean, MinMax, Dist;
     Numbers Linarith; Hierarchy Operations, Notations, Orders, Ring,
     OrderedRing, OrderedField; HoTT Basics, Types, Truncations,
     Spaces.List, Spaces.Nat, Spaces.Finite, ExcludedMiddle.
@@ -47,7 +47,7 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Spaces.N
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring OrderedRing
   OrderedField Group.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean MinMax Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean MinMax Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences.
 From Quince.MDP Require Import Pmf Mdp BellmanOptimal StochasticPolicy SoftmaxPolicy SoftmaxRate

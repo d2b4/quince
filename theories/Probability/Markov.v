@@ -16,7 +16,7 @@
     4. Chebyshev's inequality
 
     Layer: Probability.
-    Dependencies: FiniteSpace, Expectation; Reals Axioms, Ring, Order,
+    Dependencies: FiniteSpace, Expectation; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations;
     HoTT Basics, Types.
 
@@ -24,7 +24,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Probability Require Import FiniteSpace Expectation.
 Local Open Scope hierarchy_scope.
 

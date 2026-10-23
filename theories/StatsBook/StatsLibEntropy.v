@@ -7,7 +7,7 @@
     Source: StatProofBook, definitions shared by the entropy proofs in
     this directory (P57, P113, P117, P410, P411); no single page.
     Layer: StatsBook.
-    Dependencies: Reals/Axioms, Ring, Order, Inequalities, Sum;
+    Dependencies: Reals/Axioms, Derived, Ring, Order, Inequalities, Sum;
     Analysis/Ln.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
@@ -15,7 +15,7 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Sum.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum.
 From Quince.Analysis Require Import Exp Ln.
 Local Open Scope hierarchy_scope.
 

@@ -22,7 +22,7 @@
     Measure UniformAE, CondExpPos, CondExpL2, L2Hilbert, LpSpace,
     LpIntegrable, AlmostEverywhere, MeasurableReal, Measure,
     ExtendedSeries, ExtendedReal, Borel, MeasurableMap, SigmaAlgebra;
-    Analysis Sequences, ProductDivergent; Reals Axioms, Order, Abs;
+    Analysis Sequences, ProductDivergent; Reals Axioms, Derived, Order, Abs;
     Hierarchy Operations, Notations, Orders, RangeSum; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Projective, Spaces.Nat,
     Spaces.Finite.
@@ -33,7 +33,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Spaces.Nat.Core
   Spaces.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
-From Quince.Reals Require Import Axioms Order Abs.
+From Quince.Reals Require Import Axioms Derived Order Abs.
 From Quince.Analysis Require Import Sequences ProductDivergent.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure
   MeasurableReal AlmostEverywhere LpIntegrable LpSpace L2Hilbert CondExpL2 CondExpPos UniformAE.

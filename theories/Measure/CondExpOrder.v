@@ -25,7 +25,7 @@
     HolderLinf, LpSpace, LpIntegrable, IntegralLinear, Integrable,
     AlmostEverywhere, MeasurableReal, Measure, Borel, MeasurableMap,
     SigmaAlgebra, ExtendedReal; LinearAlgebra InnerProduct; Numbers
-    Linarith; Reals Axioms, Ring, Order, Inequalities, Abs, MinMax,
+    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs, MinMax,
     Parts; Analysis RealPower; Algebra Module; Hierarchy Operations,
     Notations, Orders; HoTT Basics, Types, Truncations, ExcludedMiddle,
     Projective, Colimits.Quotient.
@@ -36,7 +36,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
   Colimits.Quotient.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax Parts.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax Parts.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import RealPower.
 From Quince.Algebra Require Import Module.

@@ -20,14 +20,15 @@
     Dependencies: SteinSolution, LebesgueExpectation, ProbabilityMeasure,
     Density, NormalDensity; Measure MeasurableReal, MeasurableMap,
     Integrable, Borel, SigmaAlgebra; Analysis Continuity, Derivatives;
-    Reals Axioms, Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy Operations,
+    Reals Axioms, Derived,
+    Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy Operations,
     Notations, Orders; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable.
 From Quince.Analysis Require Import Continuity Derivatives.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Density NormalDensity

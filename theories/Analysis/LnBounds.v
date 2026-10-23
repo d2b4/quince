@@ -15,7 +15,7 @@
     2. The two bounds
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities; Analysis
+    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities; Analysis
     Exp, Ln, Continuity, Derivatives, ChainRule, LnDerivative,
     Reciprocal, ExtremeValue, MeanValue; Numbers Linarith; Hierarchy
     Operations, Notations, Orders, Field; HoTT Basics,
@@ -26,7 +26,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Field.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Analysis Require Import Exp Ln Continuity Derivatives ChainRule LnDerivative
   Reciprocal ExtremeValue MeanValue.
 From Quince.Numbers Require Import Linarith.

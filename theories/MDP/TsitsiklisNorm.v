@@ -20,7 +20,7 @@
     Layer: MDP.
     Dependencies: Measure MeasurableReal, Integrable, MeasurableMap, Borel,
     SigmaAlgebra; Topology Space, RealMetric; Analysis Continuity, Pi;
-    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs,
+    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
     Dist, MinMax; Hierarchy Operations, Notations, Orders;
     HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Finite.
 
@@ -29,7 +29,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
 From Quince.Topology Require Import Space RealMetric.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Pi.

@@ -19,7 +19,7 @@
     Dependencies: FiniteSelection, ProbabilityMeasure, RandomVariable;
     Measure SigmaAlgebra, MeasurableMap, Borel, FiniteMeasure,
     MeasureMonotone;
-    Reals Axioms, Ring; Hierarchy Operations, Notations, HPropLattice,
+    Reals Axioms, Derived, Ring; Hierarchy Operations, Notations, HPropLattice,
     Subsets; HoTT Basics, Types, Truncations, Universes.TruncType,
     ExcludedMiddle, Spaces.Nat.
 
@@ -28,7 +28,7 @@
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Reals Require Import Axioms Derived Ring.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel FiniteMeasure MeasureMonotone.
 From Quince.Probability Require Import FiniteSelection ProbabilityMeasure RandomVariable.
 

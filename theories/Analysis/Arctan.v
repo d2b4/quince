@@ -16,7 +16,7 @@
     3. The arctangent as an integral
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities; Analysis
+    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities; Analysis
     Continuity, Derivatives, MeanValue, Integral, Primitive, Pi,
     IntermediateValue, TrigSeries, TrigDerivative, TrigIdentities,
     CosZero, Tan; Numbers
@@ -27,7 +27,7 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Derivatives MeanValue Integral Primitive Pi
   IntermediateValue TrigSeries TrigDerivative TrigIdentities CosZero Tan.

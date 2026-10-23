@@ -7,14 +7,14 @@
     https://statproofbook.github.io/P/corr-range.
     Layer: StatsBook.
     Dependencies: Hierarchy Operations, Notations; Reals
-        Axioms, Ring, Order, Inequalities; HoTT Basics, Types.
+        Axioms, Derived, Ring, Order, Inequalities; HoTT Basics, Types.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 Local Open Scope hierarchy_scope.
 
 Theorem corr_range : forall rho : R,

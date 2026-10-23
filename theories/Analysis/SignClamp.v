@@ -26,7 +26,7 @@
 
     Layer: Analysis.
     Dependencies: DermanSacks, ProductDivergent, PowLimit, Series, LimitOrder,
-    LimitAlgebra, Sequences; Numbers Linarith; Reals Axioms, Ring,
+    LimitAlgebra, Sequences; Numbers Linarith; Reals Axioms, Derived, Ring,
     Order, Inequalities, Abs, AbsTriangle, Dist, MinMax; Hierarchy
     Operations, Notations, RangeSum; HoTT Basics,
     Truncations, Spaces.Nat.
@@ -36,7 +36,7 @@
 
 From HoTT Require Import Basics Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Series ProductDivergent
   DermanSacks PowLimit.

@@ -28,7 +28,8 @@
 
     Layer: MDP.
     Dependencies: Mdp, BellmanPolicy, BellmanOptimal, Pmf,
-    PmfExpectation; Combinatorics ListSum, ListSumMap; Reals Axioms, Ring, Order,
+    PmfExpectation; Combinatorics ListSum, ListSumMap; Reals Axioms, Derived,
+    Ring, Order,
     Inequalities;
     Hierarchy Operations, Notations; HoTT Basics, Types, Spaces.List,
     Spaces.Finite.
@@ -38,7 +39,7 @@
 From HoTT Require Import Basics Types Spaces.List.Core Spaces.Finite.Fin Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy BellmanOptimal.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

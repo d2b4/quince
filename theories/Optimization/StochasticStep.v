@@ -21,7 +21,7 @@
     Layer: Optimization.
     Dependencies: ConvexVec, Smooth, GradientDescent,
     GradientDescentLinear; Algebra Module, FreeModule; LinearAlgebra
-    DotProduct, EuclideanNorm; Numbers Linarith; Reals Axioms, Ring,
+    DotProduct, EuclideanNorm; Numbers Linarith; Reals Axioms, Derived, Ring,
     Order, Inequalities, Pow; Hierarchy Operations, Notations, Orders,
     OrderedSquares, HPropLattice, Subsets,
     RangeSum; HoTT Basics, Types, ExcludedMiddle.
@@ -31,7 +31,7 @@
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders
  OrderedSquares HPropLattice Subsets RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Pow.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.

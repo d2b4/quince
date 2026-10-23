@@ -18,7 +18,7 @@
     Dependencies: SigmaAlgebra, MeasurableMap, Borel, ExtendedReal,
     ExtendedSeries, Measure, MeasurableReal, MeasurableExtended,
     SimpleRep, Integral, IntegralAdditive, IntegralScaling, Integrable,
-    AlmostEverywhere, IntegralAE, AELimit; Reals Axioms, Order,
+    AlmostEverywhere, IntegralAE, AELimit; Reals Axioms, Derived, Order,
     Inequalities, Abs; Hierarchy Operations, Notations, HPropLattice,
     Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
@@ -26,7 +26,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries
   Measure MeasurableReal MeasurableExtended SimpleRep Integral IntegralAdditive IntegralScaling
   Integrable AlmostEverywhere IntegralAE AELimit.

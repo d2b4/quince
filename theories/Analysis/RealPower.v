@@ -23,7 +23,8 @@
     3. Monotonicity
 
     Layer: Analysis.
-    Dependencies: Rpower, Exp, Ln; Numbers Linarith; Reals Axioms, Ring,
+    Dependencies: Rpower, Exp, Ln; Numbers Linarith; Reals Axioms, Derived,
+    Ring,
     Order, Inequalities; Hierarchy Operations, Notations, Orders; HoTT
     Basics, Types.
 
@@ -32,7 +33,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Rpower.
 From Stdlib Require Import Setoid Morphisms Ring Field.

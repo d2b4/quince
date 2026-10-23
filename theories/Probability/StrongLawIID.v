@@ -17,7 +17,8 @@
     LebesgueExpectation, Independence, RandomVariable, ProbabilityMeasure;
     Measure IntegralLinear, Integrable, MeasurableReal, Measure,
     ExtendedReal, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    LimitAlgebra, Series, Sequences; Numbers Linarith; Reals Axioms, Ring,
+    LimitAlgebra, Series, Sequences; Numbers Linarith; Reals Axioms, Derived,
+    Ring,
     Order, Inequalities, Abs; Hierarchy Operations, Notations, Orders,
     RangeSum; HoTT Basics, Types,
     ExcludedMiddle, Spaces.Nat.Core.
@@ -26,7 +27,7 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series LimitAlgebra.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure

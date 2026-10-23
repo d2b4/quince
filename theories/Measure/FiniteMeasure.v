@@ -21,7 +21,7 @@
     3. Examples: zero, sums, scaling, restriction
 
     Layer: Measure.
-    Dependencies: SigmaAlgebra; Reals Axioms, Ring, Inequalities, Sum;
+    Dependencies: SigmaAlgebra; Reals Axioms, Derived, Ring, Inequalities, Sum;
     Analysis Sequences, LimitAlgebra; Hierarchy Operations, Notations,
     HPropLattice, CompleteLattice, Subsets; HoTT Basics, Types,
     Truncations, Universes.TruncType, ExcludedMiddle.
@@ -30,7 +30,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice CompleteLattice Subsets.
-From Quince.Reals Require Import Axioms Ring Inequalities Sum.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra.
 From Quince.Measure Require Import SigmaAlgebra.
 

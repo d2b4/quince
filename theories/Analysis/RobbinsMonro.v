@@ -26,7 +26,7 @@
     3. Examples
 
     Layer: Analysis.
-    Dependencies: Numbers Linarith; Reals Axioms, Ring, Order,
+    Dependencies: Numbers Linarith; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs, AbsTriangle, MinMax; Hierarchy Operations,
     Notations; HoTT Basics.
 
@@ -35,7 +35,7 @@
 
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.

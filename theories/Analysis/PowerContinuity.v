@@ -13,7 +13,7 @@
     Layer: Analysis.
     Dependencies: RealPower, Rpower, Exp, Ln, ExpDerivative,
     LnDerivative, Continuity, FunctionLimits; Numbers Linarith; Reals
-    Axioms, Ring, Order, Inequalities, Abs, MinMax, Dist; Hierarchy
+    Axioms, Derived, Ring, Order, Inequalities, Abs, MinMax, Dist; Hierarchy
     Operations, Notations, Orders; HoTT Basics, Types,
     Truncations.
 
@@ -22,7 +22,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Rpower FunctionLimits Continuity ExpDerivative
   LnDerivative RealPower.

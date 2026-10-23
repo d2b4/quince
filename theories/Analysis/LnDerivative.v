@@ -17,7 +17,7 @@
     2. The derivative and continuity of [ln]
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, Abs,
+    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
     AbsTriangle; Analysis Exp, Ln, Continuity, Derivatives, ChainRule,
     ExpDerivative; Hierarchy Operations and Notations; HoTT Basics,
     Types.
@@ -26,7 +26,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Analysis Require Import Exp Ln Continuity Derivatives ChainRule ExpDerivative.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.

@@ -22,7 +22,8 @@
 
     Layer: MDP.
     Dependencies: TsitsiklisScale; Analysis InfiniteProduct; Numbers
-    Linarith; Reals Axioms, Ring, Order, Inequalities, MinMax; Hierarchy
+    Linarith; Reals Axioms, Derived,
+    Ring, Order, Inequalities, MinMax; Hierarchy
     Operations, Notations, Orders, OrderedSquares; HoTT
     Basics, Types.
 
@@ -31,7 +32,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import InfiniteProduct.
 From Quince.MDP Require Import TsitsiklisScale.

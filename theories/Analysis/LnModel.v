@@ -20,7 +20,7 @@
 
     Layer: Analysis.
     Dependencies: ExpModel, ExpSeries, PowerSeries, Radius,
-    IntermediateValue, ExtremeValue, Continuity; Reals Axioms, Ring,
+    IntermediateValue, ExtremeValue, Continuity; Reals Axioms, Derived, Ring,
     Order, Inequalities, Abs, Archimedean; Hierarchy Operations, Notations; HoTT
     Basics, Types.
 
@@ -28,7 +28,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Archimedean.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
 From Quince.Analysis Require Import Continuity ExtremeValue IntermediateValue Radius PowerSeries
   ExpSeries ExpModel.
 Local Open Scope hierarchy_scope.

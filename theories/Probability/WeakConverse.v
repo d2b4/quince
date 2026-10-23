@@ -33,7 +33,7 @@
     LebesgueExpectation, DistributionFunction, StepApprox,
     WeakConvergence, WeakDistribution; Measure SigmaAlgebra,
     MeasurableMap, Borel, Integrable; Analysis Sequences, Continuity,
-    LimitAlgebra, UniformContinuity, MonotoneContinuity; Reals Axioms,
+    LimitAlgebra, UniformContinuity, MonotoneContinuity; Reals Axioms, Derived,
     Ring, Order, Inequalities, Abs, MinMax, Dist, Archimedean; Numbers
     Linarith; Hierarchy Operations, Notations, Orders,
     HPropLattice; HoTT Basics, Types, Truncations,
@@ -44,7 +44,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax Dist Archimedean.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax Dist Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Continuity LimitAlgebra UniformContinuity
   MonotoneContinuity.

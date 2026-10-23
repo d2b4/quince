@@ -18,7 +18,7 @@
     2. The identities
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities; Analysis
+    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities; Analysis
     Derivatives, ChainRule, ExtremeValue, MeanValue, TaylorPoly,
     TrigSeries, TrigDerivative; Numbers Linarith;
     Hierarchy Operations, Notations, OrderedSquares; HoTT Basics, Types,
@@ -28,7 +28,7 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Derivatives ChainRule ExtremeValue MeanValue TaylorPoly
   TrigSeries TrigDerivative.

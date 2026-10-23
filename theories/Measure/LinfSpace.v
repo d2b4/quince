@@ -26,7 +26,7 @@
     Dependencies: EssentialSup, LinfIntegrable, AlmostEverywhere,
     Integrable, MeasurableReal, Measure, Borel, MeasurableMap,
     SigmaAlgebra, ExtendedReal; Topology Metric; Numbers Linarith; Reals
-    Axioms, Ring, Order, Inequalities, Abs; Hierarchy Operations,
+    Axioms, Derived, Ring, Order, Inequalities, Abs; Hierarchy Operations,
     Notations, Orders; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Colimits.Quotient.
 
@@ -35,7 +35,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Colimits.Quotient.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Metric.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure

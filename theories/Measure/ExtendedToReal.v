@@ -18,7 +18,7 @@
     Dependencies: ExtendedIncreasing, IndicatorReal, IntegralScaling,
     SimpleIntegral, MeasurableReal, Measure, FiniteMeasure, Borel,
     SigmaAlgebra, MeasurableMap, ExtendedReal, ExtendedSup,
-    ExtendedSeries; Analysis Sequences; Numbers Linarith; Reals Axioms,
+    ExtendedSeries; Analysis Sequences; Numbers Linarith; Reals Axioms, Derived,
     Order, Inequalities; Hierarchy Operations, Notations, Orders,
     RangeSum, Subsets; HoTT Basics, Types, ExcludedMiddle,
     Spaces.List.Core.
@@ -27,7 +27,7 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.List.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Subsets.
-From Quince.Reals Require Import Axioms Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel FiniteMeasure ExtendedReal

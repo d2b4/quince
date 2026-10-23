@@ -20,7 +20,7 @@
     Layer: Measure.
     Dependencies: Hierarchy Operations, Notations, Orders, Subsets,
     DiagonalSum;
-    Reals Axioms, Ring, Order, Inequalities, Archimedean, Dist;
+    Reals Axioms, Derived, Ring, Order, Inequalities, Archimedean, Dist;
     Analysis Sequences; Numbers Linarith;
     Topology Space, Metric, RealMetric; Measure IntervalLength; HoTT Basics,
     Types, Truncations, Spaces.Nat.Core.
@@ -29,7 +29,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Subsets DiagonalSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Dist.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space Metric RealMetric.

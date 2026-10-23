@@ -26,7 +26,8 @@
     MeasurableReal, MeasureMonotone, FiniteMeasure, Measure, ExtendedReal,
     Borel, MeasurableMap, SigmaAlgebra; Analysis GeometricInterpolation,
     GeometricIndices, Cesaro, SquareSums, LimitOrder, LimitAlgebra,
-    Sequences; Numbers Linarith; Reals Axioms, Ring, Order, Inequalities,
+    Sequences; Numbers Linarith; Reals Axioms, Derived,
+    Ring, Order, Inequalities,
     Abs, AbsTriangle, Archimedean, Dist, Sum; Hierarchy Operations,
     Notations, Orders, HPropLattice, Subsets,
     RangeSum; HoTT Basics, Types, Truncations.Core, ExcludedMiddle,
@@ -37,7 +38,8 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice Subsets RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Archimedean Dist Sum.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Archimedean
+  Dist Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder SquareSums Cesaro
   GeometricIndices GeometricInterpolation.

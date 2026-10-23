@@ -24,7 +24,7 @@
 
     Layer: Analysis.
     Dependencies: VectorBounds, FrechetDerivative, Sequences,
-    FunctionLimits, Derivatives; Reals Axioms, Ring, Order,
+    FunctionLimits, Derivatives; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs, AbsTriangle, Dist, MinMax; Algebra Module,
     ModuleHom, FreeModule, Matrix, MatrixRing; LinearAlgebra DotProduct,
     EuclideanNorm; Hierarchy Operations, Notations, Orders,
@@ -36,7 +36,7 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Orders
  OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Analysis Require Import Sequences FunctionLimits Derivatives VectorBounds

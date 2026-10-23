@@ -20,7 +20,9 @@
     Layer: MDP.
     Dependencies: SoftmaxGradient, SoftmaxSmooth, SoftmaxDirection, SoftmaxPolicy,
     StochasticPolicy, BellmanResidual, Mdp, Pmf; Analysis Sqrt;
-    Combinatorics ListSum, ListSumMap, FiniteSum, FiniteSumRing; Reals Axioms, Ring,
+    Combinatorics ListSum, ListSumMap, FiniteSum, FiniteSumRing;
+    Reals Axioms, Derived,
+    Ring,
     Order, Inequalities, Abs, AbsTriangle; Numbers Linarith; Hierarchy
     Operations, Notations, Orders, Ring, OrderedRing, OrderedField; HoTT
     Basics, Types, Spaces.List, Spaces.Finite, ExcludedMiddle.
@@ -31,7 +33,7 @@ From HoTT Require Import Basics Types Spaces.List.Core Spaces.Finite.Fin Spaces.
   ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
 From Quince.Combinatorics Require Import ListSum ListSumMap FiniteSum FiniteSumRing.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sqrt.
 From Quince.MDP Require Import Pmf Mdp BellmanResidual StochasticPolicy SoftmaxPolicy

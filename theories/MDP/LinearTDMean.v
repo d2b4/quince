@@ -27,7 +27,7 @@
     Dependencies: StationaryNorm, Pmf, PmfExpectation; Analysis Taylor2,
     VectorBounds; Probability FiniteSpace; Combinatorics ListSum,
     FiniteSum, FiniteSumRing; Numbers Linarith; Reals
-    Axioms, Ring, Order, Inequalities; Hierarchy Operations, Notations,
+    Axioms, Derived, Ring, Order, Inequalities; Hierarchy Operations, Notations,
     Orders, OrderedSquares; HoTT Basics, Types,
     Spaces.Finite.Fin.
 
@@ -35,7 +35,7 @@
 
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Taylor2 VectorBounds.

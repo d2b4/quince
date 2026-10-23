@@ -16,7 +16,7 @@
     3. Independence
 
     Layer: Probability.
-    Dependencies: FiniteSpace; Combinatorics FiniteSum; Reals Axioms,
+    Dependencies: FiniteSpace; Combinatorics FiniteSum; Reals Axioms, Derived,
     Ring, Order, Inequalities; Hierarchy Operations, Notations; HoTT
     Basics, Types, Spaces.Finite.
 
@@ -25,7 +25,7 @@
 From HoTT Require Import Basics Types Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Combinatorics Require Import FiniteSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Probability Require Import FiniteSpace.
 Local Open Scope hierarchy_scope.
 

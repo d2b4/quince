@@ -15,7 +15,8 @@
     3. The sums
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, Abs, AbsTriangle, Pow,
+    Dependencies: Reals Axioms, Derived,
+    Ring, Order, Inequalities, Abs, AbsTriangle, Pow,
     Sum; Analysis Sequences, Series, Radius, TaylorPoly, ExpSeries;
     Hierarchy Operations, Notations; HoTT Basics, Types,
     Truncations.Core.
@@ -24,7 +25,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Pow Sum.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Pow Sum.
 From Quince.Analysis Require Import Sequences Series Radius TaylorPoly ExpSeries.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 

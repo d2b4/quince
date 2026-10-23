@@ -22,7 +22,7 @@
     4. Points
 
     Layer: Measure.
-    Dependencies: IntervalLength; Analysis Sequences; Reals Axioms,
+    Dependencies: IntervalLength; Analysis Sequences; Reals Axioms, Derived,
     Ring, Inequalities, Sum, Completeness; Hierarchy Operations,
     Notations, Subsets; HoTT Basics, Types, Truncations,
     Universes.TruncType, ExcludedMiddle.
@@ -31,7 +31,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Subsets OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Inequalities Sum Completeness.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities Sum Completeness.
 From Quince.Analysis Require Import Sequences.
 From Quince.Measure Require Import IntervalLength.
 

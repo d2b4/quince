@@ -21,7 +21,8 @@
     LebesgueExpectation; Measure UniformAE, AlmostEverywhere,
     MeasurableMap, SigmaAlgebra; Analysis Sequences, ProductDivergent;
     Hierarchy Operations, Notations, Orders, HPropLattice, Subsets,
-    RangeSum; Reals Axioms, Order, Inequalities, Abs; HoTT Basics, Types, Truncations,
+    RangeSum; Reals Axioms, Derived,
+    Order, Inequalities, Abs; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Projective, Spaces.Nat, Spaces.Finite.
 
     License: Apache-2.0; adapted from FormalML, notice in
@@ -30,7 +31,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Spaces.Nat.Core
   Spaces.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets RangeSum.
-From Quince.Reals Require Import Axioms Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs.
 From Quince.Analysis Require Import Sequences ProductDivergent.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap AlmostEverywhere UniformAE.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Filtration.

@@ -21,7 +21,8 @@
     SimpleFunction, MeasurableExtended, ExtendedSupSet, ExtendedScaling,
     ExtendedReal, ExtendedSup, ExtendedSeries; Analysis Sequences,
     LimitOrder;
-    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs, Dist;
+    Numbers Linarith; Reals Axioms, Derived,
+    Ring, Order, Inequalities, Abs, Dist;
     Hierarchy Operations, Notations, Orders; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
@@ -29,7 +30,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
 From Quince.Analysis Require Import Sequences LimitOrder.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import ExtendedReal ExtendedSup ExtendedSeries ExtendedSupSet

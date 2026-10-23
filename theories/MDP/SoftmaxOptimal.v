@@ -27,7 +27,8 @@
     SoftmaxPolicy, StochasticPolicy, BellmanResidual, BellmanPolicy,
     BellmanOptimal, PmfSeries, Mdp, Pmf; Analysis Sequences,
     LimitAlgebra, LimitOrder; Combinatorics FiniteSum, FiniteSumRing;
-    Reals Axioms, Ring, Order, Inequalities; Numbers Linarith; Hierarchy
+    Reals Axioms, Derived,
+    Ring, Order, Inequalities; Numbers Linarith; Hierarchy
     Operations, Notations, Orders; HoTT
     Basics, Types, Spaces.List, Spaces.Finite, ExcludedMiddle.
 
@@ -37,7 +38,7 @@ From HoTT Require Import Basics Types Spaces.List.Core Spaces.Finite.Fin Spaces.
   ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Combinatorics Require Import FiniteSum FiniteSumRing.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder.
 From Quince.MDP Require Import Pmf PmfSeries Mdp BellmanPolicy BellmanOptimal BellmanResidual

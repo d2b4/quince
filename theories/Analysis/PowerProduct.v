@@ -27,7 +27,7 @@
 
     Layer: Analysis.
     Dependencies: ProductBounds, ProductDivergent, InfiniteProduct, Exp;
-    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Pow;
+    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Pow;
     Hierarchy Operations, Notations, RangeSum; HoTT Basics,
     Types.
 
@@ -36,7 +36,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Pow.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp InfiniteProduct ProductDivergent ProductBounds.
 Local Open Scope hierarchy_scope.

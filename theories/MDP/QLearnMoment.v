@@ -31,7 +31,7 @@
     LpIntegrable, IndicatorReal, AlmostEverywhere, MeasurableReal,
     MeasurableSelect, ExtendedSeries, ExtendedReal, Measure, Borel,
     MeasurableMap, SigmaAlgebra; Combinatorics ListSum, FiniteSum;
-    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs,
+    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
     AbsTriangle; Hierarchy Operations, Notations, Orders, HPropLattice,
     Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle,
     Projective, Spaces.Nat, Spaces.Finite.
@@ -41,7 +41,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Spaces.Nat.Core Spaces.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure

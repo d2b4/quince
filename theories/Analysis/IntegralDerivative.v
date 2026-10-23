@@ -14,7 +14,7 @@
     2. Increments that are integrals
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, Abs, MinMax,
+    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Abs, MinMax,
     Dist; Analysis Sequences, FunctionLimits, Continuity, Derivatives,
     Integral, IntegralLinear, IntegralContinuous; Hierarchy Operations
     and Notations; HoTT Basics, Types, Truncations.
@@ -23,7 +23,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax Dist.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives.
 From Quince.Analysis Require Import Integral IntegralLinear IntegralContinuous.
 Local Open Scope hierarchy_scope.

@@ -19,7 +19,8 @@
 
     Layer: Probability.
     Dependencies: Measure IndicatorReal, Borel; Analysis
-    FunctionLimits, Continuity; Reals Axioms, Ring, Order, Inequalities,
+    FunctionLimits, Continuity; Reals Axioms, Derived,
+    Ring, Order, Inequalities,
     MinMax; Numbers Linarith; Hierarchy Operations,
     Notations, Orders, HPropLattice;
     HoTT Basics, Types, Truncations, Universes.TruncType,
@@ -30,7 +31,7 @@
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice.
-From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import FunctionLimits Continuity.
 From Quince.Measure Require Import IndicatorReal Borel.

@@ -16,7 +16,7 @@
     - For paths goals: use ring_paths/field_paths (apply Req_paths first)
 
     Layer: Reals.
-    Dependencies: Hierarchy Operations, Notations; Reals Axioms; HoTT
+    Dependencies: Hierarchy Operations, Notations; Reals Axioms, Derived; HoTT
         Basics, Types; Stdlib Setoid, Morphisms, Ring_theory,
         Field_theory, Ring, Field, InitialRing.
 
@@ -24,7 +24,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms.
+From Quince.Reals Require Import Axioms Derived.
 
 From Stdlib Require Import Setoid Morphisms.
 From Stdlib Require Import Ring_theory Field_theory Ring Field InitialRing.

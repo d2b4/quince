@@ -16,7 +16,7 @@
     Layer: Measure.
     Dependencies: SimpleIntegral, SimpleApproximation, SimpleFunction,
     MeasurableExtended, MeasurableReal, RealDense, SigmaAlgebra, Borel,
-    MeasurableMap, ExtendedReal, ExtendedSeries; Reals Axioms, Order,
+    MeasurableMap, ExtendedReal, ExtendedSeries; Reals Axioms, Derived, Order,
     Inequalities, MinMax; Hierarchy Operations, Notations, Orders,
     HPropLattice, CompleteLattice, Subsets; HoTT Basics, Types,
     Truncations, ExcludedMiddle, Spaces.Nat.Core, Spaces.List.Core.
@@ -27,7 +27,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat
   Spaces.List.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice
   CompleteLattice Subsets.
-From Quince.Reals Require Import Axioms Order Inequalities MinMax.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax.
 From Quince.Measure Require Import SigmaAlgebra Borel MeasurableMap ExtendedReal
   ExtendedSeries RealDense MeasurableReal MeasurableExtended SimpleFunction
   SimpleApproximation SimpleIntegral.

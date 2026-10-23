@@ -21,7 +21,7 @@
 
     Layer: MDP.
     Dependencies: Pmf, PmfExpectation, PmfSeries; Combinatorics ListSum,
-    ListSumMap; Numbers Linarith; Reals Axioms, Ring, Order,
+    ListSumMap; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
     Inequalities; Hierarchy Operations, Notations, Orders; HoTT Basics,
     Types, Spaces.List.
 
@@ -32,7 +32,7 @@ From HoTT Require Import Basics Types Spaces.List.Core Spaces.List.Theory.
 From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Numbers Require Import Linarith.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.MDP Require Import Pmf PmfExpectation PmfSeries.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

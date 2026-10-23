@@ -19,7 +19,7 @@
     Dependencies: Density; Analysis Exp, ExpPolyDecay, ImproperExp,
     Continuity, Derivatives, Integral, IntegralLinear,
     IntegralContinuous, IntegralPiecewise, Improper, ImproperLine,
-    ImproperPiecewise; Reals Axioms, Ring, Order, Inequalities, Abs,
+    ImproperPiecewise; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
     Dist, Pow; Hierarchy Operations, Notations; HoTT Basics, Types,
     Truncations, ExcludedMiddle.
 
@@ -27,7 +27,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist Pow.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Pow.
 From Quince.Analysis Require Import Exp ExpPolyDecay ImproperExp Continuity Derivatives Integral
   IntegralLinear IntegralContinuous IntegralPiecewise Improper ImproperLine ImproperPiecewise.
 From Quince.Probability Require Import Density.

@@ -16,7 +16,7 @@
     2. Continuous functions are integrable
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, Abs, Dist;
+    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Dist;
     Analysis Sequences, ExtremeValue, UniformContinuity, DarbouxSums,
     Integral; Hierarchy Operations, Notations; Numbers
     Linarith; HoTT Basics, Types, Truncations, ExcludedMiddle.
@@ -25,7 +25,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
 From Quince.Analysis Require Import Sequences ExtremeValue UniformContinuity DarbouxSums Integral.
 From Quince.Numbers Require Import Linarith.
 From Stdlib Require Import Setoid Morphisms Ring Field.

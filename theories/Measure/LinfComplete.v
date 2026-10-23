@@ -23,7 +23,7 @@
     Dependencies: AELimit, LinfIntegrable, EssentialSup,
     AlmostEverywhere, MeasurableReal, Measure, Borel, MeasurableMap,
     SigmaAlgebra, ExtendedReal; Analysis Sequences, CauchyComplete,
-    LimitAlgebra, LimitOrder; Numbers Linarith; Reals Axioms, Ring,
+    LimitAlgebra, LimitOrder; Numbers Linarith; Reals Axioms, Derived, Ring,
     Order, Inequalities, Abs, AbsTriangle, Dist; Hierarchy Operations,
     Notations, Orders; HoTT Basics, Types, Truncations, ExcludedMiddle,
     Spaces.Nat.
@@ -33,7 +33,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences CauchyComplete LimitAlgebra LimitOrder.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure

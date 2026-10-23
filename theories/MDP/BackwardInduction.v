@@ -33,7 +33,7 @@
 
     Layer: MDP.
     Dependencies: FiniteHorizon, Mdp, Pmf, PmfExpectation; Analysis
-    FiniteArgmax; Reals Axioms, Ring, Order, Inequalities; Hierarchy
+    FiniteArgmax; Reals Axioms, Derived, Ring, Order, Inequalities; Hierarchy
     Operations, Notations; HoTT Basics, Types, Truncations, Spaces.List,
     Spaces.Finite (finite_choice).
 
@@ -43,7 +43,7 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Spaces.Finite.Fin
   Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Analysis Require Import FiniteArgmax.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp FiniteHorizon.
 Local Open Scope hierarchy_scope.

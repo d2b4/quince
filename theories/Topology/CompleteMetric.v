@@ -22,7 +22,7 @@
 
     Layer: Topology.
     Dependencies: Space, Filter, FilterConstructions, FilterLimit,
-    Metric, MetricLimit, RealMetric; Reals Axioms, Order, Inequalities,
+    Metric, MetricLimit, RealMetric; Reals Axioms, Derived, Order, Inequalities,
     Dist; Analysis Sequences, CauchyComplete; Hierarchy Operations,
     Notations, Subsets; HoTT Basics, Types, Truncations,
     Universes.TruncType, Universes.HSet, Spaces.Nat.
@@ -32,7 +32,7 @@
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Universes.HSet
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Order Inequalities Dist.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Dist.
 From Quince.Analysis Require Import Sequences CauchyComplete.
 From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Metric
   MetricLimit RealMetric.

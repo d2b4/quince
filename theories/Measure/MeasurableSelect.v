@@ -18,7 +18,8 @@
 
     Layer: Measure.
     Dependencies: MeasurableReal, SigmaAlgebra, Borel, MeasurableMap;
-    Analysis FiniteArgmax; Reals Axioms, Order; Hierarchy Operations, Notations, Orders, HPropLattice,
+    Analysis FiniteArgmax; Reals Axioms, Derived,
+    Order; Hierarchy Operations, Notations, Orders, HPropLattice,
     Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle,
     Spaces.Finite.
 
@@ -26,7 +27,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Order.
+From Quince.Reals Require Import Axioms Derived Order.
 From Quince.Analysis Require Import FiniteArgmax.
 From Quince.Measure Require Import SigmaAlgebra Borel MeasurableMap MeasurableReal.
 

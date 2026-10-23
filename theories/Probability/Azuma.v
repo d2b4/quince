@@ -26,7 +26,7 @@
     Martingale, Filtration, MarkovIntegral, LebesgueExpectation,
     ProbabilityMeasure; Measure IntegrableSets, IndicatorReal, Integrable,
     Measure, MeasurableReal, MeasurableMap, Borel, SigmaAlgebra; Analysis
-    Exp, HoeffdingBound; Numbers Linarith; Reals Axioms, Ring, Order,
+    Exp, HoeffdingBound; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations,
     HPropLattice, RangeSum; HoTT Basics, Types,
     ExcludedMiddle, Spaces.Nat.Core.
@@ -35,7 +35,7 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp HoeffdingBound.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal Integrable

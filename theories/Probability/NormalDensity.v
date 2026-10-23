@@ -20,7 +20,7 @@
     Layer: Probability.
     Dependencies: Density; Analysis Exp, Sqrt, Pi, GaussianDerivative,
     Gaussian, GaussianTail, Continuity, Derivatives, ExpDerivative,
-    ImproperLine, ImproperAlgebra, ImproperSubstitution; Reals Axioms,
+    ImproperLine, ImproperAlgebra, ImproperSubstitution; Reals Axioms, Derived,
     Ring, Order, Inequalities; Hierarchy Operations, Notations; HoTT
     Basics, Types, ExcludedMiddle.
 
@@ -28,7 +28,7 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Analysis Require Import Exp ExpDerivative Sqrt Pi GaussianDerivative Gaussian
   GaussianTail Continuity Derivatives ImproperLine ImproperAlgebra ImproperSubstitution.
 From Quince.Probability Require Import Density.

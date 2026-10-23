@@ -28,7 +28,7 @@
     MeasurableExtended, MeasurableReal, ExtendedSup, ExtendedSeries,
     Measure, Borel, MeasurableMap, SigmaAlgebra, ExtendedReal; Analysis
     RealPower, Sequences, CauchyComplete, LimitAlgebra, LimitOrder,
-    AbsoluteSeries, MonotoneConvergence; Numbers Linarith; Reals Axioms,
+    AbsoluteSeries, MonotoneConvergence; Numbers Linarith; Reals Axioms, Derived,
     Ring, Order, Inequalities, Abs, AbsTriangle, Dist, Completeness;
     Hierarchy Operations, Notations, Orders, RangeSum; HoTT
     Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.
@@ -38,7 +38,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist Completeness.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
+  Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import RealPower Sequences CauchyComplete LimitAlgebra LimitOrder
   AbsoluteSeries MonotoneConvergence.

@@ -32,7 +32,7 @@
     L2Hilbert, LpSpace, LpIntegrable, IndicatorReal, AlmostEverywhere,
     MeasurableReal, Measure, ExtendedSeries, ExtendedReal, Borel,
     MeasurableMap, SigmaAlgebra; Combinatorics ListSum, FiniteSum;
-    Analysis FiniteArgmax; Numbers Linarith; Reals Axioms, Ring, Order,
+    Analysis FiniteArgmax; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs; Hierarchy Operations, Notations, Orders,
     HPropLattice, Subsets; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Projective, Quotient, Spaces.Nat, Spaces.Finite.
@@ -43,7 +43,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Colimits.Quotient
   Spaces.Nat.Core Spaces.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Analysis Require Import FiniteArgmax.

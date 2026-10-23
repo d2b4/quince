@@ -11,14 +11,14 @@
     2. Their laws
 
     Layer: Reals.
-    Dependencies: MinMax, Abs, Inequalities, Order, Ring, Axioms;
+    Dependencies: MinMax, Abs, Inequalities, Order, Ring, Axioms, Derived;
     Hierarchy Operations, Notations; HoTT Basics.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.

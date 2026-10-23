@@ -26,7 +26,8 @@
     LinearTDSample, LinearTDMean, FiniteSelect, ChainMixing,
     StationaryNorm, Pmf; Analysis VectorBounds; Probability FiniteSpace;
     Combinatorics ListSum, FiniteSum, FiniteSumRing; Numbers Linarith;
-    Reals Axioms, Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy Operations,
+    Reals Axioms, Derived,
+    Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy Operations,
     Notations, Orders, Ring, OrderedRing; HoTT Basics, Spaces.Nat,
     Spaces.Finite.
 
@@ -34,7 +35,7 @@
 
 From HoTT Require Import Basics Spaces.Nat.Core Spaces.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import VectorBounds.

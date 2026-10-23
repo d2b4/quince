@@ -17,7 +17,7 @@
 
     Layer: Analysis.
     Dependencies: DarbouxSums, DarbouxAlgebra, Integral, IntegralLinear;
-    Reals Axioms, Ring, Order, Inequalities, MinMax, Abs, AbsTriangle;
+    Reals Axioms, Derived, Ring, Order, Inequalities, MinMax, Abs, AbsTriangle;
     Analysis Sequences, IntermediateValue; Hierarchy Operations,
     Notations; HoTT Basics,
     Types, Truncations.
@@ -26,7 +26,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs AbsTriangle.
 From Quince.Analysis Require Import Sequences IntermediateValue DarbouxSums DarbouxAlgebra Integral
   IntegralLinear.
 Local Open Scope hierarchy_scope.

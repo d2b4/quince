@@ -37,7 +37,7 @@
     IndicatorReal, ExtendedSets, AELimit, AlmostEverywhere,
     SimpleIntegral, MeasurableExtended, MeasurableReal, ExtendedSeries,
     ExtendedReal, Measure, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    ProductDivergent, Sequences; Numbers Linarith; Reals Axioms, Ring,
+    ProductDivergent, Sequences; Numbers Linarith; Reals Axioms, Derived, Ring,
     Order, Inequalities, Abs, MinMax; Hierarchy Operations, Notations,
     Orders, HPropLattice, Subsets, RangeSum; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Projective, Quotient, Spaces.Nat.
@@ -48,7 +48,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Colimits.Quotient
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences ProductDivergent.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure

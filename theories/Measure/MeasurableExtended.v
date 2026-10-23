@@ -16,7 +16,7 @@
 
     Layer: Measure.
     Dependencies: SigmaAlgebra, SigmaGenerated, Borel, MeasurableMap,
-    ExtendedReal, ExtendedSup, ExtendedSeries; Reals Axioms, Order;
+    ExtendedReal, ExtendedSup, ExtendedSeries; Reals Axioms, Derived, Order;
     Hierarchy Operations, Notations, Orders, HPropLattice,
     CompleteLattice, Subsets; HoTT Basics, Types, Truncations,
     ExcludedMiddle.
@@ -26,7 +26,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice
   CompleteLattice Subsets.
-From Quince.Reals Require Import Axioms Order.
+From Quince.Reals Require Import Axioms Derived Order.
 From Quince.Measure Require Import SigmaAlgebra SigmaGenerated Borel MeasurableMap
   ExtendedReal ExtendedSup ExtendedSeries.
 

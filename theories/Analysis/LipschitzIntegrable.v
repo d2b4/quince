@@ -15,7 +15,7 @@
 
     Layer: Analysis.
     Dependencies: IntegralContinuous, UniformContinuity, DarbouxSums,
-    Integral; Reals Axioms, Ring, Order, Inequalities, Abs, Dist;
+    Integral; Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Dist;
     Analysis Sequences; Hierarchy Operations, Notations; HoTT Basics,
     Types, Truncations.
 
@@ -23,7 +23,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
 From Quince.Analysis Require Import Sequences UniformContinuity DarbouxSums Integral
   IntegralContinuous.
 Local Open Scope hierarchy_scope.

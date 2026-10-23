@@ -19,7 +19,7 @@
 
     Layer: Analysis.
     Dependencies: Complex, ComplexModulus, ComplexSeries, Series,
-    Radius; Reals Axioms, Ring, Order, Inequalities, Abs, Pow,
+    Radius; Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Pow,
     Completeness; Numbers Linarith; Hierarchy Operations, Notations,
     Power; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
@@ -27,7 +27,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Power.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Pow Completeness.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Series Radius Complex ComplexModulus ComplexSeries.
 From Stdlib Require Import Setoid Morphisms Ring Field.

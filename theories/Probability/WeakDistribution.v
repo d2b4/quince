@@ -26,7 +26,7 @@
     Dependencies: ProbabilityMeasure, RandomVariable,
     LebesgueExpectation, DistributionFunction, Ramp, WeakConvergence;
     Measure SigmaAlgebra, MeasurableMap, Borel, Integrable,
-    IndicatorReal; Analysis Sequences, Continuity; Reals Axioms, Ring,
+    IndicatorReal; Analysis Sequences, Continuity; Reals Axioms, Derived, Ring,
     Order, Inequalities, Dist, MinMax; Numbers Linarith; Hierarchy Operations,
     Notations, Orders, HPropLattice;
     HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.
@@ -36,7 +36,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Dist MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Continuity.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Integrable IndicatorReal.

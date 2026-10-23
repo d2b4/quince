@@ -14,7 +14,7 @@
     3. Termwise bounds
 
     Layer: Analysis.
-    Dependencies: RatioTest, AbsoluteSeries; Reals Axioms, Ring, Order,
+    Dependencies: RatioTest, AbsoluteSeries; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs, AbsTriangle, Dist, Pow, Sum; Analysis Sequences,
     LimitAlgebra, LimitOrder, Series, FunctionLimits, Derivatives,
     ChainRule; Hierarchy Operations, Notations; HoTT Basics, Types,
@@ -24,7 +24,8 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist Pow Sum.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist Pow
+  Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Series FunctionLimits
   Derivatives ChainRule AbsoluteSeries RatioTest.
 Local Open Scope hierarchy_scope.

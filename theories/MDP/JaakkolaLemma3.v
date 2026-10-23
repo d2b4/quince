@@ -32,7 +32,7 @@
     MeasureMonotone, FiniteMeasure, MeasurableMap, Borel, ExtendedReal,
     ExtendedSeries, Measure, SigmaAlgebra; Analysis Sequences, LimitOrder,
     ProductDivergent, InfiniteProduct, AveragingLimit, PowerProduct;
-    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities,
+    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
     Archimedean, Abs, Dist, MinMax, Pow; Hierarchy Operations,
     Notations, Orders, DecField, RangeSum, HPropLattice, Subsets;
     HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core,
@@ -44,7 +44,8 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core Spaces.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders DecField RangeSum HPropLattice
  Subsets.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean Abs Dist MinMax Pow.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Abs Dist MinMax
+  Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitOrder ProductDivergent InfiniteProduct AveragingLimit
   PowerProduct.

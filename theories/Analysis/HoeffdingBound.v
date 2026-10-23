@@ -17,7 +17,7 @@
     3. The chord bound
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities; Numbers
+    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities; Numbers
     Linarith; Analysis Exp, Ln, Continuity, Derivatives, ExpDerivative,
     LnDerivative, ExtremeValue, MeanValue; Hierarchy Operations,
     Notations; HoTT Basics, Types, ExcludedMiddle.
@@ -26,7 +26,7 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Continuity Derivatives ExpDerivative LnDerivative
   ExtremeValue MeanValue.

@@ -18,7 +18,8 @@
     3. Stirling's formula
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, Pow; Analysis
+    Dependencies: Reals Axioms, Derived,
+    Ring, Order, Inequalities, Pow; Analysis
     Exp, Sqrt, Pi, TaylorPoly, Sequences, LimitAlgebra, LimitOrder,
     StirlingSequence, GammaHalfInt; Numbers Linarith; Hierarchy
     Operations, Notations, Orders, Field; HoTT Basics,
@@ -29,7 +30,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Field.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Pow.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
 From Quince.Analysis Require Import Exp Sqrt Pi TaylorPoly Sequences LimitAlgebra LimitOrder
   StirlingSequence GammaHalfInt.
 From Quince.Numbers Require Import Linarith.

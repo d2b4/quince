@@ -23,7 +23,7 @@
     3. Two such functions agree
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, Archimedean;
+    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Archimedean;
     Analysis Exp, Ln, ConvexFunction; Numbers Linarith; Hierarchy
     Operations, Notations, Orders; HoTT Basics, Types, Truncations.
 
@@ -31,7 +31,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
 From Quince.Analysis Require Import Exp Ln ConvexFunction.
 From Quince.Numbers Require Import Linarith.
 

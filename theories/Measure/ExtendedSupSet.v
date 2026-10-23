@@ -17,7 +17,7 @@
     3. Infima and lower limits of sequences
 
     Layer: Measure.
-    Dependencies: ExtendedReal, ExtendedSup; Reals Axioms, Order,
+    Dependencies: ExtendedReal, ExtendedSup; Reals Axioms, Derived, Order,
     Completeness; Hierarchy Operations, Notations, Orders; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
@@ -25,7 +25,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Order Completeness.
+From Quince.Reals Require Import Axioms Derived Order Completeness.
 From Quince.Measure Require Import ExtendedReal ExtendedSup.
 
 Local Open Scope hierarchy_scope.

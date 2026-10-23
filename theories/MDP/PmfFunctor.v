@@ -26,7 +26,9 @@
     4. The product
 
     Layer: MDP.
-    Dependencies: Pmf; Combinatorics Permutation, ListConcat; Reals Axioms, Ring;
+    Dependencies: Pmf; Combinatorics Permutation, ListConcat;
+    Reals Axioms, Derived,
+    Ring;
     Hierarchy Operations, Notations; HoTT Basics, Types, Spaces.List.
 
     License: Apache-2.0; adapted from FormalML, notice in
@@ -35,7 +37,7 @@
 From HoTT Require Import Basics Types Spaces.List.Core Spaces.List.Theory.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Combinatorics Require Import Permutation ListConcat.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Reals Require Import Axioms Derived Ring.
 From Quince.MDP Require Import Pmf.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

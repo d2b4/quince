@@ -11,7 +11,7 @@
     Dependencies: UnionBound, BorelCantelli, ProbabilityMeasure; Measure
     MeasureMonotone, FiniteMeasure, Measure, ExtendedReal, SigmaAlgebra;
     Analysis MonotoneConvergence, Series, Sequences; Numbers Linarith;
-    Reals Axioms, Ring, Order, Inequalities, Sum; Hierarchy Operations,
+    Reals Axioms, Derived, Ring, Order, Inequalities, Sum; Hierarchy Operations,
     Notations, Orders, HPropLattice, Subsets,
     RangeSum; HoTT Basics, Types, Truncations.Core, ExcludedMiddle,
     Spaces.Nat.Core.
@@ -21,7 +21,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice Subsets RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Sum.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series MonotoneConvergence.
 From Quince.Measure Require Import SigmaAlgebra ExtendedReal Measure FiniteMeasure MeasureMonotone.

@@ -26,7 +26,7 @@
     SoftmaxStep, SoftmaxGradient, SoftmaxPolicy, BanditLists,
     StochasticPolicy, Mdp, Pmf; Analysis Sequences,
     MonotoneConvergence, Exp; Combinatorics ListSum, FiniteSum,
-    FiniteSumRing; Reals Axioms, Ring, Order, Inequalities, MinMax;
+    FiniteSumRing; Reals Axioms, Derived, Ring, Order, Inequalities, MinMax;
     Numbers Linarith; Hierarchy Operations, Notations, Orders,
     OrderedSquares; HoTT Basics, Types, Truncations,
     Spaces.List, Spaces.Nat, Spaces.Finite, ExcludedMiddle.
@@ -38,7 +38,7 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Spaces.N
 From Quince.Hierarchy Require Import Operations Notations Orders
  OrderedSquares.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
-From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences MonotoneConvergence Exp.
 From Quince.MDP Require Import Pmf Mdp StochasticPolicy SoftmaxPolicy SoftmaxGradient

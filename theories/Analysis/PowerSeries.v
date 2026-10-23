@@ -19,7 +19,7 @@
 
     Layer: Analysis.
     Dependencies: PowerSeriesTerms, UniformConvergence,
-    UniformDerivative, Radius, RatioTest, AbsoluteSeries; Reals Axioms,
+    UniformDerivative, Radius, RatioTest, AbsoluteSeries; Reals Axioms, Derived,
     Ring, Order, Inequalities, Abs, AbsTriangle, Pow, Sum; Analysis
     Sequences, Series, FunctionLimits, Continuity, Derivatives,
     CauchyComplete; Hierarchy Operations, Notations; HoTT Basics, Types,
@@ -29,7 +29,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Pow Sum.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Pow Sum.
 From Quince.Analysis Require Import Sequences Series FunctionLimits Continuity Derivatives
   CauchyComplete AbsoluteSeries RatioTest Radius UniformConvergence UniformDerivative
   PowerSeriesTerms.

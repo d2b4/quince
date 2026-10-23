@@ -18,7 +18,7 @@
     4. Tails of series
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, Abs,
+    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
     AbsTriangle, Dist, Pow, Sum; Analysis Sequences, LimitAlgebra,
     LimitOrder, CauchyComplete, Series, GeometricSeries; Hierarchy
     Operations, Notations, RangeSum;
@@ -28,7 +28,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist Pow Sum.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist Pow
+  Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder CauchyComplete Series
   GeometricSeries.
 Local Open Scope hierarchy_scope.

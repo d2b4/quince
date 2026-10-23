@@ -22,7 +22,7 @@
     4. Stationary points and monotone derivatives
 
     Layer: Analysis.
-    Dependencies: ConvexSet, ConvexFunction; Reals Axioms, Ring, Order,
+    Dependencies: ConvexSet, ConvexFunction; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs, Dist, MinMax; Analysis Sequences,
     FunctionLimits, Derivatives, ChainRule; Algebra Module, Convex;
     Hierarchy Operations, Notations,
@@ -33,7 +33,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Sequences FunctionLimits Derivatives ChainRule.
 From Quince.Analysis Require Import ConvexSet ConvexFunction.

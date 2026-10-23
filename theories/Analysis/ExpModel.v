@@ -21,7 +21,7 @@
 
     Layer: Analysis.
     Dependencies: ExpSeries, ExpBinomial, CauchyProduct, RatioTest,
-    TaylorPoly; Reals Axioms, Ring, Order, Inequalities, Pow, Sum;
+    TaylorPoly; Reals Axioms, Derived, Ring, Order, Inequalities, Pow, Sum;
     Analysis Sequences, LimitOrder, Series; Hierarchy Operations,
     Notations; HoTT Basics, Types, Truncations, Spaces.Nat.
 
@@ -29,7 +29,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Pow Sum.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow Sum.
 From Quince.Analysis Require Import Sequences LimitOrder Series TaylorPoly RatioTest
   CauchyProduct ExpSeries ExpBinomial.
 Local Open Scope hierarchy_scope.

@@ -24,7 +24,7 @@
     3. The limit
 
     Layer: Probability.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, Abs, Dist,
+    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Dist,
     Completeness; Analysis Sequences, CauchyComplete, AbsoluteSeries;
     Measure RealDense; Numbers Linarith; Hierarchy Operations, Notations,
     Orders; HoTT Basics, Types, Truncations, ExcludedMiddle,
@@ -35,7 +35,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist Completeness.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Completeness.
 From Quince.Analysis Require Import Sequences CauchyComplete AbsoluteSeries.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import RealDense.

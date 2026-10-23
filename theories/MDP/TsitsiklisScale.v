@@ -24,7 +24,7 @@
     Layer: MDP.
     Dependencies: Probability Filtration; Measure IndicatorReal,
     MeasurableReal, MeasurableMap, Borel, SigmaAlgebra; Numbers
-    Linarith; Reals Axioms, Ring, Order, Inequalities, MinMax;
+    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, MinMax;
     Hierarchy Operations, Notations, Orders; HoTT Basics,
     Types, ExcludedMiddle, Spaces.Nat.
 
@@ -33,7 +33,7 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal MeasurableReal
   IndicatorReal.

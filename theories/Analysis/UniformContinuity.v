@@ -20,7 +20,7 @@
     3. Heine-Cantor
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, Abs, MinMax,
+    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Abs, MinMax,
     Dist, Completeness; Analysis Sequences, Continuity, IntervalCover,
     ExtremeValue; Hierarchy Operations, Notations; HoTT Basics, Types,
     Truncations, ExcludedMiddle.
@@ -29,7 +29,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax Dist Completeness.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax Dist
+  Completeness.
 From Quince.Analysis Require Import Sequences Continuity IntervalCover ExtremeValue.
 Local Open Scope hierarchy_scope.
 

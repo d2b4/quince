@@ -20,7 +20,7 @@
     5. Uniqueness of the limit
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, Abs,
+    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
     AbsTriangle, Dist, MinMax; Analysis Sequences, LimitAlgebra;
     Hierarchy Operations and Notations; HoTT Basics, Types,
     Truncations.
@@ -29,7 +29,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Analysis Require Import Sequences LimitAlgebra.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.

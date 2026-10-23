@@ -25,7 +25,8 @@
     8. Examples
 
     Layer: Reals.
-    Dependencies: Axioms, Ring, Order, Inequalities, Abs, Dist, Hierarchy
+    Dependencies: Axioms, Derived,
+    Ring, Order, Inequalities, Abs, Dist, Hierarchy
     Operations, Notations, RangeSum, OrderedRing, Lattice,
     LatticeOfOrder and DecidablePseudoOrder, HoTT Basics, Types,
     Spaces.Nat.
@@ -35,7 +36,7 @@
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedRing Lattice
   LatticeOfOrder DecidablePseudoOrder.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 

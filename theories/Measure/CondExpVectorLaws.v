@@ -31,7 +31,7 @@
     LpModule, LpSpace, LpIntegrable, IndicatorReal, Integrable,
     AlmostEverywhere, MeasurableReal, Measure, Borel, MeasurableMap,
     SigmaAlgebra, ExtendedReal; Algebra Module, ModuleHom, FreeModule,
-    FreeModuleRec, Matrix, MatrixRing; Reals Axioms, Order; Hierarchy
+    FreeModuleRec, Matrix, MatrixRing; Reals Axioms, Derived, Order; Hierarchy
     Operations, Notations, Orders, HPropLattice, Subsets; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Projective, Spaces.Finite.Fin,
     Colimits.Quotient.
@@ -42,7 +42,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
   Spaces.Finite.Fin Colimits.Quotient.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Order.
+From Quince.Reals Require Import Axioms Derived Order.
 From Quince.Algebra Require Import Module ModuleHom FreeModule FreeModuleRec Matrix MatrixRing.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal AlmostEverywhere Integrable LpIntegrable IndicatorReal LpSpace LpModule

@@ -29,7 +29,7 @@
     Layer: MDP.
     Dependencies: StationaryNorm, Pmf, PmfExpectation; Analysis
     Sequences, LimitAlgebra, LimitOrder, PowLimit; Numbers Linarith;
-    Reals Axioms, Ring, Order, Inequalities, Abs, Pow; Hierarchy
+    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Pow; Hierarchy
     Operations, Notations, Orders; HoTT Basics,
     Spaces.Nat.
 
@@ -37,7 +37,7 @@
 
 From HoTT Require Import Basics Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Pow.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder PowLimit.
 From Quince.MDP Require Import Pmf PmfExpectation StationaryNorm.

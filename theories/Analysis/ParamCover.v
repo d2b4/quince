@@ -15,7 +15,8 @@
     1. The tube lemma
 
     Layer: Analysis.
-    Dependencies: IntervalCover; Reals Axioms, Ring, Order, Inequalities,
+    Dependencies: IntervalCover; Reals Axioms, Derived,
+    Ring, Order, Inequalities,
     MinMax, Dist, Completeness; Analysis Sequences; Hierarchy
     Operations, Notations; HoTT Basics, Types, Truncations,
     ExcludedMiddle.
@@ -24,7 +25,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Dist Completeness.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Dist Completeness.
 From Quince.Analysis Require Import Sequences IntervalCover.
 Local Open Scope hierarchy_scope.
 

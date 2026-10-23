@@ -21,7 +21,7 @@
     Layer: Measure.
     Dependencies: LebesgueOuter, Caratheodory, ExtendedSeries,
     ExtendedSup, ExtendedReal, OuterMeasure, IntervalLength; Numbers
-    Linarith; Analysis Sequences; Reals Axioms, Ring, Order,
+    Linarith; Analysis Sequences; Reals Axioms, Derived, Ring, Order,
     Inequalities, MinMax, Sum; Hierarchy Operations, Notations, Orders,
     RangeSum, HPropLattice, CompleteLattice, Subsets; HoTT
     Basics, Types, Truncations, Universes.TruncType, ExcludedMiddle,
@@ -33,7 +33,7 @@ From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Exclu
   Projective.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum
  HPropLattice CompleteLattice Subsets OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Sum.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Sum.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import IntervalLength OuterMeasure ExtendedReal ExtendedSup

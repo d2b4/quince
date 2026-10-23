@@ -17,7 +17,7 @@
     Layer: Probability.
     Dependencies: Density; Analysis Continuity, Derivatives, Integral,
     IntegralAdditive, IntegralPiecewise, ImproperLine,
-    ImproperPiecewise; Reals Axioms, Ring, Order, Inequalities;
+    ImproperPiecewise; Reals Axioms, Derived, Ring, Order, Inequalities;
     Hierarchy Operations, Notations, Ring; HoTT Basics, Types,
     ExcludedMiddle.
 
@@ -25,7 +25,7 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Ring.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Analysis Require Import Continuity Derivatives Integral IntegralAdditive
   IntegralPiecewise ImproperLine ImproperPiecewise.
 From Quince.Probability Require Import Density.

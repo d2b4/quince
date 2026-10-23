@@ -20,7 +20,9 @@
     3. A real outside every sequence
 
     Layer: Analysis.
-    Dependencies: Combinatorics KFiniteTypes, Countable, Uncountable; Reals Axioms, Ring, Order,
+    Dependencies: Combinatorics KFiniteTypes, Countable, Uncountable;
+    Reals Axioms, Derived,
+    Ring, Order,
     Inequalities, Completeness; Numbers Linarith; Hierarchy Operations,
     Notations, Orders; HoTT Basics, Types, Truncations.Core,
     Truncations.Connectedness, Spaces.Nat.Core.
@@ -30,7 +32,7 @@
 From HoTT Require Import Basics Types Truncations.Core Truncations.Connectedness
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Completeness.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import KFiniteTypes Countable Uncountable.
 

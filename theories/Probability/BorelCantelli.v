@@ -23,7 +23,7 @@
     Dependencies: UnionBound, IndependentComplements, Independence,
     ProbabilityMeasure; Measure SigmaAlgebra, FiniteMeasure,
     MeasureMonotone, MeasureContinuity; Analysis Sequences, Series,
-    LimitAlgebra, LimitOrder; Reals Axioms, Ring, Order, Inequalities,
+    LimitAlgebra, LimitOrder; Reals Axioms, Derived, Ring, Order, Inequalities,
     Sum; Numbers Linarith; Hierarchy Operations, Notations, Orders,
     HPropLattice, Subsets, RangeSum; HoTT Basics, Types,
     Truncations, Universes.TruncType, ExcludedMiddle, Spaces.Nat.
@@ -34,7 +34,7 @@ From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Exclu
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
  RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Sum.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum.
 From Quince.Analysis Require Import Sequences Series LimitAlgebra LimitOrder.
 From Quince.Measure Require Import SigmaAlgebra FiniteMeasure MeasureMonotone MeasureContinuity.
 From Quince.Probability Require Import ProbabilityMeasure Independence IndependentComplements

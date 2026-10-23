@@ -25,7 +25,7 @@
 
     Layer: Analysis.
     Dependencies: InfiniteProduct, Exp, ExpDerivative, Ln, LnDerivative,
-    Continuity, Sequences, LimitOrder; Reals Axioms, Ring, Order,
+    Continuity, Sequences, LimitOrder; Reals Axioms, Derived, Ring, Order,
     Inequalities; Hierarchy
     Operations, Notations, RangeSum; HoTT Basics, Types, Spaces.Nat.
 
@@ -34,7 +34,7 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Analysis Require Import Exp ExpDerivative Ln LnDerivative Continuity Sequences
   LimitOrder InfiniteProduct.
 Local Open Scope hierarchy_scope.

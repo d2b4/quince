@@ -26,7 +26,7 @@
     Dependencies: DermanSacksCore, AbelSummation, ProductBounds,
     HarmonicSeries, ProductDivergent, CauchyComplete, AbsoluteSeries,
     Exp, Sequences, LimitAlgebra, LimitOrder, Series; Numbers Linarith;
-    Reals Axioms, Ring, Order, Inequalities, Abs, Dist, MinMax, Sum,
+    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Dist, MinMax, Sum,
     Archimedean; Hierarchy Operations, Notations, Ring, RangeSum,
     OrderedSquares; HoTT Basics, Types, Truncations,
     Spaces.Nat.
@@ -36,7 +36,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Ring RangeSum OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist MinMax Sum Archimedean.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax Sum
+  Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Sequences LimitAlgebra LimitOrder Series CauchyComplete
   AbsoluteSeries InfiniteProduct ProductDivergent HarmonicSeries ProductBounds AbelSummation

@@ -21,7 +21,7 @@
     Layer: Topology.
     Dependencies: Analysis Sequences; LinearAlgebra InnerProduct; Algebra Module,
     Convex;
-    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities;
+    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities;
     Hierarchy Operations, Notations, Orders,
     OrderedSquares; HoTT Basics, Types.
 
@@ -30,7 +30,7 @@
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations Orders
  OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.

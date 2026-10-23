@@ -28,7 +28,7 @@
     ExtendedSup, ExtendedSeries, ExtendedScaling, Measure,
     MeasurableReal, MeasurableExtended, SimpleFunction,
     SimpleApproximation, SimpleIntegral, SimpleRep, SimpleStandard,
-    Integral, IntegralAdditive, IntegralScaling; Reals Axioms, Order,
+    Integral, IntegralAdditive, IntegralScaling; Reals Axioms, Derived, Order,
     Inequalities; Hierarchy Operations, Notations, HPropLattice,
     Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
@@ -36,7 +36,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap ExtendedReal ExtendedSup
   ExtendedSeries ExtendedScaling Measure MeasurableReal MeasurableExtended SimpleFunction
   SimpleApproximation

@@ -14,7 +14,7 @@
     3. The Archimedean limit
 
     Layer: Analysis.
-    Dependencies: Sequences, Reals Axioms, Ring, Order, Inequalities,
+    Dependencies: Sequences, Reals Axioms, Derived, Ring, Order, Inequalities,
     Abs, AbsTriangle, Dist, Archimedean, Hierarchy Operations and Notations, HoTT
     Basics, Types, Truncations, Spaces.Nat.
 
@@ -22,7 +22,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist Archimedean.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
+  Archimedean.
 From Quince.Analysis Require Import Sequences.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.

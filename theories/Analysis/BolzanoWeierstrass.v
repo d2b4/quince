@@ -19,7 +19,7 @@
     3. In [R]ⁿ, coordinatewise
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Order, Inequalities, Abs, Completeness;
+    Dependencies: Reals Axioms, Derived, Order, Inequalities, Abs, Completeness;
     Algebra FreeModule; Analysis Sequences, LimitAlgebra,
     MonotoneConvergence, MonotoneSubsequence; Hierarchy Operations,
     Notations; HoTT Basics, Types, Truncations.Core, Spaces.Nat.Core,
@@ -30,7 +30,7 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Spaces.Finite.Fin
   ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Order Inequalities Abs Completeness.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Completeness.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Analysis Require Import Sequences LimitAlgebra MonotoneConvergence
   MonotoneSubsequence.

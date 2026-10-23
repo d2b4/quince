@@ -22,7 +22,7 @@
     Dependencies: LpIntegrable, Integrable, IntegralLinear,
     MeasurableReal, Measure, Borel, MeasurableMap, SigmaAlgebra,
     ExtendedReal; Analysis RealPower, Young; Numbers Linarith; Reals
-    Axioms, Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy
+    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy
     Operations, Notations, Orders; HoTT Basics, Types,
     ExcludedMiddle.
 
@@ -31,7 +31,7 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import RealPower Young.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure

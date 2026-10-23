@@ -19,7 +19,7 @@
     3. A bounded count
 
     Layer: Probability.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities; Numbers
+    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities; Numbers
     Linarith; Probability Upcrossings, Oscillation; Hierarchy Operations,
     Notations, Orders; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Spaces.Nat.
@@ -29,7 +29,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Probability Require Import Upcrossings Oscillation.
 

@@ -21,7 +21,7 @@
 
     Layer: Analysis.
     Dependencies: PartialIncrement, DirectionalDerivative, Derivatives;
-    Reals Axioms, Ring, Order, Inequalities, Abs; Algebra Module,
+    Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Algebra Module,
     FreeModule, Matrix;
     Hierarchy Operations, Notations; HoTT Basics, Types,
     ExcludedMiddle, Spaces.Finite.
@@ -30,7 +30,7 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Algebra Require Import Module FreeModule Matrix.
 From Quince.Analysis Require Import Derivatives DirectionalDerivative PartialIncrement.
 

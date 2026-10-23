@@ -19,7 +19,8 @@
 
     Layer: Topology.
     Dependencies: InnerNorm, Parallelogram,
-    LinearFunctional; LinearAlgebra InnerProduct; Algebra Bilinear, Module; Numbers Linarith; Reals Axioms,
+    LinearFunctional; LinearAlgebra InnerProduct; Algebra Bilinear, Module; Numbers Linarith;
+    Reals Axioms, Derived,
     Ring, Order, Inequalities, Abs; Hierarchy Operations, Notations,
     Orders, Monoid, Ring, Field, OrderedRing, OrderedField,
     OrderedSquares; HoTT Basics, Types, Truncations.
@@ -29,7 +30,7 @@
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Group Ring Field OrderedRing
   OrderedField OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Algebra Require Import Module Bilinear.
 From Quince.Numbers Require Import Linarith.
 From Quince.LinearAlgebra Require Import InnerProduct.

@@ -17,7 +17,8 @@
     3. The length of a finite cover
 
     Layer: Measure.
-    Dependencies: Numbers Linarith; Reals Axioms, Ring, Inequalities; Hierarchy
+    Dependencies: Numbers Linarith; Reals Axioms, Derived,
+    Ring, Inequalities; Hierarchy
     Operations, Notations; HoTT Basics, Types, Truncations,
     Universes.TruncType, Spaces.Nat, Spaces.List.
 
@@ -26,7 +27,7 @@
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Spaces.Nat.Core
   Spaces.List.Core Spaces.List.Theory.
 From Quince.Hierarchy Require Import Operations Notations OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Inequalities.
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.

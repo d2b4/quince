@@ -26,7 +26,7 @@
     Dependencies: Exp, Ln, Rpower, Young, Continuity, Integral,
     IntegralLinear, IntegralContinuous, Primitive, Improper,
     ImproperLeft, ImproperComparison, ImproperExp, GammaReal; Numbers
-    Linarith; Reals Axioms, Ring, Order, Inequalities, Abs; Hierarchy
+    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Hierarchy
     Operations, Notations, Orders; HoTT Basics,
     Types, Truncations, ExcludedMiddle.
 
@@ -34,7 +34,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Analysis Require Import Exp Ln Rpower Young Continuity Integral IntegralLinear
   IntegralContinuous Primitive Improper ImproperLeft ImproperComparison ImproperExp GammaReal.
 From Quince.Numbers Require Import Linarith.

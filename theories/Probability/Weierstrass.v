@@ -18,7 +18,7 @@
 
     Layer: Probability.
     Dependencies: Bernstein; Analysis PolyFun, UniformContinuity,
-    ExtremeValue, Continuity; Numbers Linarith; Reals Axioms, Ring,
+    ExtremeValue, Continuity; Numbers Linarith; Reals Axioms, Derived, Ring,
     Order, Inequalities, Abs, Archimedean; Hierarchy Operations,
     Notations; HoTT Basics, Types, Truncations,
     ExcludedMiddle.
@@ -27,7 +27,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Archimedean.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity ExtremeValue UniformContinuity PolyFun.
 From Quince.Probability Require Import Bernstein.

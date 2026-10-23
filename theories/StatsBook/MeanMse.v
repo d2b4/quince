@@ -6,14 +6,15 @@
     Source: StatProofBook P469 (mean-mse), "The expected value minimizes the mean squared error", Joram Soch, 2024-09-13,
     https://statproofbook.github.io/P/mean-mse.
     Layer: StatsBook.
-    Dependencies: Reals/Axioms, Ring, Order, Inequalities; StatsBook/StatsLibCov.
+    Dependencies: Reals/Axioms, Derived,
+    Ring, Order, Inequalities; StatsBook/StatsLibCov.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.StatsBook Require Import StatsLibCov.
 Local Open Scope hierarchy_scope.
 

@@ -20,7 +20,7 @@
     IntegralScaling, IntegralAdditive, Integral, LebesgueHalfLine,
     MeasurableReal, MeasurableLimit, MeasurableExtended, ExtendedSupSet,
     Borel, Measure, SigmaAlgebra, MeasurableMap, ExtendedReal,
-    ExtendedSeries; Analysis Sequences; Numbers Linarith; Reals Axioms,
+    ExtendedSeries; Analysis Sequences; Numbers Linarith; Reals Axioms, Derived,
     Ring, Order, Inequalities, Abs, AbsTriangle, Dist; Hierarchy
     Operations, Notations, Orders; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Spaces.Nat.Core.
@@ -29,7 +29,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries

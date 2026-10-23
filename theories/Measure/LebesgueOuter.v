@@ -24,7 +24,7 @@
     Layer: Measure.
     Dependencies: Caratheodory, ExtendedSeries, ExtendedSup,
     ExtendedReal, OuterMeasure, IntervalLength; Numbers Linarith;
-    Analysis Sequences; Reals Axioms, Ring, Order, Inequalities, Sum;
+    Analysis Sequences; Reals Axioms, Derived, Ring, Order, Inequalities, Sum;
     Hierarchy Operations, Notations, Orders, Ring, Monoid,
     RangeSum, DiagonalSum, HPropLattice, CompleteLattice, Subsets; HoTT
     Basics, Types, Truncations, Universes.TruncType, ExcludedMiddle,
@@ -36,7 +36,7 @@ From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Exclu
   Projective Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring Monoid RangeSum
  DiagonalSum HPropLattice CompleteLattice Subsets OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Sum.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import IntervalLength OuterMeasure ExtendedReal ExtendedSup

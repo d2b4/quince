@@ -14,7 +14,7 @@
     2. [pow_lt_1_zero]
 
     Layer: Analysis.
-    Dependencies: Sequences, LimitAlgebra, LimitOrder, Reals Axioms,
+    Dependencies: Sequences, LimitAlgebra, LimitOrder, Reals Axioms, Derived,
     Ring, Order, Inequalities, Abs, Dist, Pow, Archimedean, Hierarchy
     Operations and Notations, HoTT Basics, Types, Truncations,
     Spaces.Nat.
@@ -23,7 +23,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist Pow Archimedean.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Pow Archimedean.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.

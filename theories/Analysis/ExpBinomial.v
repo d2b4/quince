@@ -14,7 +14,7 @@
     3. The identity
 
     Layer: Analysis.
-    Dependencies: ExpSeries, CauchyProduct, TaylorPoly; Reals Axioms,
+    Dependencies: ExpSeries, CauchyProduct, TaylorPoly; Reals Axioms, Derived,
     Ring, Order, Inequalities, Pow, Sum; Hierarchy Operations,
     Notations; HoTT Basics, Types, Spaces.Nat.
 
@@ -22,7 +22,7 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Pow Sum.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow Sum.
 From Quince.Analysis Require Import TaylorPoly CauchyProduct ExpSeries.
 Local Open Scope hierarchy_scope.
 

@@ -22,7 +22,8 @@
     4. Examples
 
     Layer: MDP.
-    Dependencies: MDP TsitsiklisNorm; Numbers Linarith; Reals Axioms, Ring,
+    Dependencies: MDP TsitsiklisNorm; Numbers Linarith; Reals Axioms, Derived,
+    Ring,
     Order, Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations,
     Orders; HoTT Basics, Types, Spaces.Nat.Core,
     Spaces.Finite.
@@ -32,7 +33,7 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.MDP Require Import TsitsiklisNorm.
 

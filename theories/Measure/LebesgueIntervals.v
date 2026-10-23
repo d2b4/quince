@@ -15,7 +15,7 @@
     Dependencies: IndicatorReal, IntegralScaling, LebesgueBorel,
     LebesgueOuter, Caratheodory, IntervalLength, MeasurableReal, Borel,
     MeasurableMap, SigmaAlgebra, ExtendedReal, ExtendedSeries; Topology
-    RealMetric, CompactInterval; Reals Axioms, Ring, Order,
+    RealMetric, CompactInterval; Reals Axioms, Derived, Ring, Order,
     Inequalities, MinMax; Hierarchy Operations, Notations, Orders,
     HPropLattice, Subsets; HoTT Basics, Types, ExcludedMiddle,
     Projective.
@@ -25,7 +25,7 @@
 From HoTT Require Import Basics Types ExcludedMiddle Projective.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice
  Subsets.
-From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
 From Quince.Topology Require Import RealMetric CompactInterval.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel IntervalLength ExtendedReal ExtendedSeries
   Caratheodory LebesgueOuter LebesgueBorel MeasurableReal IntegralScaling IndicatorReal.

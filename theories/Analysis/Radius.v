@@ -16,7 +16,7 @@
     3. The radius
 
     Layer: Analysis.
-    Dependencies: AbsoluteSeries; Reals Axioms, Ring, Order,
+    Dependencies: AbsoluteSeries; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs, AbsTriangle, Pow, Sum, Completeness; Analysis
     Sequences, LimitAlgebra, CauchyComplete, Series, GeometricSeries,
     IntervalCover; Hierarchy Operations, Notations; HoTT Basics, Types,
@@ -26,7 +26,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Pow Sum
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Pow Sum
   Completeness.
 From Quince.Analysis Require Import Sequences LimitAlgebra CauchyComplete Series GeometricSeries
   IntervalCover AbsoluteSeries.

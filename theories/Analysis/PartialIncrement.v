@@ -23,7 +23,7 @@
     Layer: Analysis.
     Dependencies: Gradient, DirectionalDerivative, MeanValue,
     ExtremeValue, Continuity, FunctionLimits, Derivatives; Reals
-    Axioms, Ring, Order, Inequalities, Abs, AbsTriangle, Dist; Algebra
+    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle, Dist; Algebra
     Module, FreeModule; LinearAlgebra DotProduct; Hierarchy Operations,
     Notations; Numbers Linarith; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Spaces.Finite.
@@ -32,7 +32,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.

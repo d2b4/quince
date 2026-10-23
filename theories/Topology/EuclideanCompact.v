@@ -29,7 +29,7 @@
     Dependencies: Space, Metric, InnerNorm, Hilbert, SupMetric,
     Compact, MetricCompact, CompactBox; LinearAlgebra DotProduct,
     EuclideanNorm, InnerProduct; Algebra FreeModule; Combinatorics ListSum,
-    FiniteSumRing; Reals Axioms, Ring, Order, Inequalities; Numbers
+    FiniteSumRing; Reals Axioms, Derived, Ring, Order, Inequalities; Numbers
     Linarith; Hierarchy Operations, Notations, Orders,
     OrderedRing, OrderedField, DecField, HPropLattice, Subsets; HoTT
     Basics, Types, Truncations, ExcludedMiddle, Spaces.Finite.
@@ -40,7 +40,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Fin
   Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing OrderedField
  DecField HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import FreeModule.

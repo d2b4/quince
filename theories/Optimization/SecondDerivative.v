@@ -30,7 +30,8 @@
     Layer: Optimization.
     Dependencies: Analysis ConvexSet, ConvexFunction, ConvexTangent,
     FunctionLimits, Continuity, Derivatives, ExtremeValue, MeanValue,
-    Exp, ExpDerivative; Reals Axioms, Ring, Order, Inequalities; Algebra
+    Exp, ExpDerivative; Reals Axioms, Derived,
+    Ring, Order, Inequalities; Algebra
     Module, Convex; Hierarchy Operations, Notations, HPropLattice,
     Subsets; HoTT Basics, Types, Truncations, Universes.TruncType,
     ExcludedMiddle.
@@ -39,7 +40,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import FunctionLimits Continuity Derivatives ExtremeValue MeanValue
   Exp ExpDerivative.

@@ -11,7 +11,7 @@
 
     Layer: Analysis.
     Dependencies: Exp, GaussianDerivative, IntermediateValue,
-    ImproperSubstitution; Reals Axioms, Ring, Order, Inequalities, Abs,
+    ImproperSubstitution; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
     AbsTriangle, MinMax, Archimedean; Hierarchy Operations, Notations;
     HoTT Basics, Types, Truncations.
 
@@ -19,7 +19,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle MinMax Archimedean.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax
+  Archimedean.
 From Quince.Analysis Require Import Exp IntermediateValue GaussianDerivative ImproperSubstitution.
 Local Open Scope hierarchy_scope.
 

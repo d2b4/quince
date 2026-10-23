@@ -13,7 +13,7 @@
     3. Boundedness and products
 
     Layer: Analysis.
-    Dependencies: Sequences, Reals Axioms, Ring, Order, Inequalities,
+    Dependencies: Sequences, Reals Axioms, Derived, Ring, Order, Inequalities,
     Abs, AbsTriangle, Dist, MinMax, Hierarchy Operations, Notations and
     RangeSum, HoTT Basics, Types, Truncations, Spaces.Nat.
 
@@ -21,7 +21,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Analysis Require Import Sequences.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.

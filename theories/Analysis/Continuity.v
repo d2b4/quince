@@ -18,7 +18,8 @@
     3. Composition and sequences
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, Dist, MinMax;
+    Dependencies: Reals Axioms, Derived,
+    Ring, Order, Inequalities, Dist, MinMax;
     Analysis Sequences, FunctionLimits; Hierarchy Operations and
     Notations; HoTT Basics, Types, Truncations, Spaces.Nat.
 
@@ -26,7 +27,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Dist MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist MinMax.
 From Quince.Analysis Require Import Sequences FunctionLimits.
 Local Open Scope hierarchy_scope.
 

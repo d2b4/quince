@@ -26,7 +26,7 @@
     3. Path-connected subsets
     Layer: Topology.
     Dependencies: Space, Metric, RealMetric, CompactInterval, Connected;
-    Reals Axioms, Order, Inequalities, MinMax, Dist; Analysis
+    Reals Axioms, Derived, Order, Inequalities, MinMax, Dist; Analysis
     Continuity, ExtremeValue, IntermediateValue; Numbers Linarith;
     Hierarchy Operations, Notations, HPropLattice, Subsets; HoTT
     Basics, Types, Truncations.
@@ -34,7 +34,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Order Inequalities MinMax Dist.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Dist.
 From Quince.Analysis Require Import Continuity ExtremeValue IntermediateValue.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space Metric RealMetric CompactInterval Connected.

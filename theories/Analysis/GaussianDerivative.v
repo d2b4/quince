@@ -21,14 +21,14 @@
     Dependencies: Pi, JointContinuity, ParamContinuity, ParamDerivative,
     Primitive, IntegrationRules, IntegralContinuous, Integral,
     IntegralLinear, ExpDerivative, Exp, Derivatives, Continuity; Reals
-    Axioms, Ring, Order, Inequalities; Hierarchy Operations, Notations;
+    Axioms, Derived, Ring, Order, Inequalities; Hierarchy Operations, Notations;
     HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Analysis Require Import Continuity Derivatives Exp ExpDerivative Integral
   IntegralLinear IntegralContinuous Primitive IntegrationRules ParamContinuity ParamDerivative
   JointContinuity Pi.

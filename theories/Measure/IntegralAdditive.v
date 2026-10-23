@@ -23,7 +23,7 @@
     SimpleApproximation, SimpleFunction, MeasurableExtended,
     MeasurableReal, ExtendedSupSet, Measure, SigmaAlgebra,
     MeasurableMap, ExtendedReal, ExtendedSup, ExtendedSeries; Numbers
-    Linarith; Reals Axioms, Order, Inequalities, Archimedean; Hierarchy
+    Linarith; Reals Axioms, Derived, Order, Inequalities, Archimedean; Hierarchy
     Operations, Notations, Orders, HPropLattice, CompleteLattice,
     Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle,
     Spaces.Nat.Core, Spaces.List.Core.
@@ -34,7 +34,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat
   Spaces.List.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice
  CompleteLattice Subsets.
-From Quince.Reals Require Import Axioms Order Inequalities Archimedean.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap ExtendedReal ExtendedSup
   ExtendedSeries ExtendedSupSet Measure MeasurableReal MeasurableExtended SimpleFunction

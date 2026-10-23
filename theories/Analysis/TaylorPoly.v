@@ -17,7 +17,7 @@
     4. The derivative in the centre
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, Pow, Sum;
+    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Pow, Sum;
     Analysis FunctionLimits, Derivatives, ChainRule; Hierarchy
     Operations, Notations, Ring, OrderedRing; HoTT Basics, Types,
     Spaces.Nat.
@@ -27,7 +27,7 @@
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Nat.Factorial.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing.
 From Quince.Hierarchy Require Ring.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Pow Sum.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow Sum.
 From Quince.Analysis Require Import FunctionLimits Derivatives ChainRule.
 Local Open Scope hierarchy_scope.
 

@@ -20,7 +20,7 @@
     Layer: Measure.
     Dependencies: SigmaAlgebra, SigmaGenerated, Borel, MeasurableMap,
     IntervalLength, RealGrid, RealDense; Topology Space, RealMetric;
-    Analysis Sequences, Continuity; Numbers Linarith; Reals Axioms,
+    Analysis Sequences, Continuity; Numbers Linarith; Reals Axioms, Derived,
     Ring, Order, Inequalities, Archimedean, Dist, MinMax; Hierarchy
     Operations, Notations, Orders, RangeSum, HPropLattice,
     CompleteLattice, Subsets; HoTT Basics, Types, Truncations,
@@ -31,7 +31,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum
  HPropLattice CompleteLattice Subsets.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean Dist MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Dist MinMax.
 From Quince.Analysis Require Import Sequences Continuity.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space RealMetric.

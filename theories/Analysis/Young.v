@@ -29,7 +29,7 @@
     Layer: Analysis.
     Dependencies: RealPower, Exp, Ln, Rpower, ConvexSet,
     ConvexFunction, ConvexTangent; Algebra Module, Convex; Numbers
-    Linarith; Reals Axioms, Ring, Order, Inequalities; Hierarchy
+    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities; Hierarchy
     Operations, Notations, Orders, HPropLattice, Subsets;
     HoTT Basics, Types.
 
@@ -38,7 +38,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Exp Ln Rpower RealPower ConvexSet ConvexFunction ConvexTangent.

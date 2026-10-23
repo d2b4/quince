@@ -38,7 +38,8 @@
     MeasurableReal, MeasurableMap, Integrable, Borel, SigmaAlgebra;
     Analysis Sqrt, Sequences, Continuity, Derivatives,
     DerivativeBound, AbsoluteSeries, LimitAlgebra, LimitOrder,
-    SeriesThresholds, ChainRule; Reals Axioms, Ring, Order, Inequalities, Abs,
+    SeriesThresholds, ChainRule; Reals Axioms, Derived,
+    Ring, Order, Inequalities, Abs,
     AbsTriangle, Dist, MinMax, Archimedean; Numbers Linarith;
     Hierarchy Operations, Notations, Orders, RangeSum;
     HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core,
@@ -48,7 +49,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core Projective.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist MinMax
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax
   Archimedean.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable.
 From Quince.Analysis Require Import Sequences Continuity Derivatives Sqrt DerivativeBound

@@ -23,7 +23,7 @@
     ChangeOfVariables, IndicatorReal, IntegralLinear, Integrable,
     IntegralScaling, Integral, MeasurableReal, Measure, ExtendedSeries,
     ExtendedReal, Pushforward, FiniteMeasure, Borel, MeasurableMap,
-    SigmaAlgebra; Reals Axioms, Ring, Abs; Hierarchy Operations,
+    SigmaAlgebra; Reals Axioms, Derived, Ring, Abs; Hierarchy Operations,
     Notations, Orders, HPropLattice, Subsets; HoTT Basics, Types,
     ExcludedMiddle.
 
@@ -31,7 +31,7 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Ring Abs.
+From Quince.Reals Require Import Axioms Derived Ring Abs.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel FiniteMeasure Pushforward
   ExtendedReal ExtendedSeries Measure MeasurableReal Integral IntegralScaling Integrable
   IntegralLinear IndicatorReal ChangeOfVariables.

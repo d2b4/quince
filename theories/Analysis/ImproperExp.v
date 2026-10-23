@@ -13,7 +13,7 @@
     3. The improper integral
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, Abs, Dist,
+    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Dist,
     Archimedean; Analysis Exp, ExpDerivative, Continuity, Derivatives,
     ExtremeValue, Integral, IntegralContinuous, FTC, Improper; Hierarchy
     Operations and Notations; HoTT Basics, Types, Truncations,
@@ -23,7 +23,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist Archimedean.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Archimedean.
 From Quince.Analysis Require Import Exp ExpDerivative Continuity Derivatives ExtremeValue.
 From Quince.Analysis Require Import Integral IntegralContinuous FTC Improper.
 From Stdlib Require Import Setoid Morphisms Ring Field.

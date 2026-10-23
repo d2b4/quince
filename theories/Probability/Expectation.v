@@ -20,7 +20,7 @@
 
     Layer: Probability.
     Dependencies: FiniteSpace; Combinatorics ListSum, FiniteSum, FiniteSumRing; Reals
-    Axioms, Ring, Order, Inequalities, Sum; Hierarchy Operations,
+    Axioms, Derived, Ring, Order, Inequalities, Sum; Hierarchy Operations,
     Notations, RangeSum; HoTT Basics, Types, Spaces.Nat,
     Spaces.Finite.
 
@@ -29,7 +29,7 @@
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations RangeSum.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Sum.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum.
 From Quince.Probability Require Import FiniteSpace.
 Local Open Scope hierarchy_scope.
 

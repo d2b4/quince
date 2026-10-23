@@ -6,7 +6,7 @@
     Source: StatProofBook P411 (duni-maxent), "Discrete uniform distribution maximizes entropy for finite support", Joram Soch, 2023-08-18,
     https://statproofbook.github.io/P/duni-maxent.
     Layer: StatsBook.
-    Dependencies: Reals/Axioms, Ring, Order, Inequalities, Sum;
+    Dependencies: Reals/Axioms, Derived, Ring, Order, Inequalities, Sum;
     Analysis/Ln; StatsBook/StatsLibEntropy, DuniPmf, DuniEnt.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
@@ -14,7 +14,7 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Sum.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum.
 From Quince.Analysis Require Import Exp Ln.
 From Quince.StatsBook Require Import StatsLibEntropy DuniPmf DuniEnt.
 Local Open Scope hierarchy_scope.

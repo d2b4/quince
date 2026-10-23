@@ -14,7 +14,7 @@
     2. Convergence
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, Dist,
+    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Dist,
     Completeness; Analysis Sequences; Hierarchy Operations, Notations;
     HoTT Basics, Types, Truncations, Spaces.Nat.
 
@@ -22,7 +22,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Dist Completeness.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist Completeness.
 From Quince.Analysis Require Import Sequences.
 Local Open Scope hierarchy_scope.
 

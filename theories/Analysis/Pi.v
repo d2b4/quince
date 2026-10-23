@@ -19,7 +19,8 @@
 
     Layer: Analysis.
     Dependencies: LipschitzIntegrable, Integral, IntegralLinear,
-    FunctionLimits, Continuity; Reals Axioms, Ring, Order, Inequalities,
+    FunctionLimits, Continuity; Reals Axioms, Derived,
+    Ring, Order, Inequalities,
     Archimedean, Abs, AbsTriangle, Dist; Hierarchy Operations,
     Notations, OrderedSquares; Numbers Linarith; HoTT
     Basics, Types, Truncations.
@@ -28,7 +29,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean Abs AbsTriangle Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Abs AbsTriangle
+  Dist.
 From Quince.Analysis Require Import FunctionLimits Continuity Integral IntegralLinear
   LipschitzIntegrable.
 From Quince.Numbers Require Import Linarith.

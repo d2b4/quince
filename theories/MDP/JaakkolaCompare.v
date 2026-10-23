@@ -28,7 +28,7 @@
     Dependencies: MDP JaakkolaClip, TsitsiklisNorm,
     TsitsiklisTheorem3Any; Analysis Sequences, LimitAlgebra,
     ProductDivergent, AveragingLimit, DermanSacks; Numbers Linarith;
-    Reals Axioms, Ring, Order, Inequalities, Abs, AbsTriangle, Dist;
+    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle, Dist;
     Hierarchy Operations, Notations, Orders, RangeSum; HoTT Basics,
     Types, Truncations, Spaces.Nat.Core, Spaces.Finite.
 
@@ -37,7 +37,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Spaces.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra ProductDivergent AveragingLimit DermanSacks.
 From Quince.MDP Require Import TsitsiklisNorm TsitsiklisTheorem3Any JaakkolaClip.

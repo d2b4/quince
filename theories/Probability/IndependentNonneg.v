@@ -24,7 +24,7 @@
     MeasurableReal, ExtendedIncreasing, LebesgueHalfLine, Measure,
     ExtendedSeries, ExtendedSup, ExtendedReal, Borel, MeasurableMap,
     SigmaAlgebra; Analysis Sequences, LimitAlgebra; Numbers Linarith;
-    Reals Axioms, Ring, Order, Inequalities, Abs, MinMax; Hierarchy
+    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, MinMax; Hierarchy
     Operations, Notations, Orders, HPropLattice, Subsets; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Spaces.List.Core.
 
@@ -32,7 +32,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.List.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSup

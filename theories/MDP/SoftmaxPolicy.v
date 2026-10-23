@@ -27,7 +27,7 @@
     Dependencies: PolicyGradient, StochasticPolicy, BellmanResidual,
     BellmanOptimal, Pmf; Analysis Exp, Ln, ExpDerivative, LnDerivative,
     Derivatives, ChainRule, LimitFiniteSum; Combinatorics ListSum,
-    ListSumMap; Reals Axioms, Ring, Order, Inequalities; Numbers
+    ListSumMap; Reals Axioms, Derived, Ring, Order, Inequalities; Numbers
     Linarith; Hierarchy Operations, Notations, Orders; HoTT Basics,
     Types, Spaces.List, Spaces.Finite.
 
@@ -36,7 +36,7 @@
 From HoTT Require Import Basics Types Spaces.List.Core Spaces.Finite.Fin Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Derivatives ChainRule ExpDerivative LnDerivative
   LimitFiniteSum.

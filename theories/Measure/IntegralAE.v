@@ -21,7 +21,7 @@
     IntegralScaling, Integral, SimpleRep, SimpleIntegral,
     SimpleFunction, MeasurableExtended, MeasurableReal, MeasureLimits,
     Measure, Borel, MeasurableMap, SigmaAlgebra, ExtendedReal,
-    ExtendedSeries; Analysis RealPower; Numbers Linarith; Reals Axioms,
+    ExtendedSeries; Analysis RealPower; Numbers Linarith; Reals Axioms, Derived,
     Ring, Order, Inequalities, Abs, Archimedean; Hierarchy Operations,
     Notations, Orders, HPropLattice, CompleteLattice,
     Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle,
@@ -32,7 +32,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.List.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice
  CompleteLattice Subsets.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Archimedean.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import RealPower.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries

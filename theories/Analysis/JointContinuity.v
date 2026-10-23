@@ -18,7 +18,7 @@
 
     Layer: Analysis.
     Dependencies: ParamContinuity, LimitAlgebra, FunctionLimits,
-    Continuity; Reals Axioms, Ring, Order, Inequalities, MinMax, Abs,
+    Continuity; Reals Axioms, Derived, Ring, Order, Inequalities, MinMax, Abs,
     AbsTriangle, Dist; Analysis Sequences; Hierarchy Operations,
     Notations; HoTT Basics, Types, Truncations.
 
@@ -26,7 +26,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Abs AbsTriangle Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs AbsTriangle Dist.
 From Quince.Analysis Require Import Sequences LimitAlgebra FunctionLimits Continuity
   ParamContinuity.
 Local Open Scope hierarchy_scope.

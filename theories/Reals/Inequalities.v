@@ -10,7 +10,7 @@
     for every ordered field is that lemma at [R] (since 2026-10-19).
 
     Layer: Reals.
-    Dependencies: Axioms, Ring, Order, Hierarchy Operations, Notations,
+    Dependencies: Axioms, Derived, Ring, Order, Hierarchy Operations, Notations,
     OrderedRing, OrderedField and OrderedSquares, HoTT Basics, Types,
     Spaces.Nat.
 
@@ -19,7 +19,7 @@
 From HoTT Require Import Basics Types.
 From HoTT Require Import Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations OrderedRing OrderedField OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Reals Require Import Axioms Derived Ring Order.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 

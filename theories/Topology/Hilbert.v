@@ -31,7 +31,7 @@
     Metric, MetricLimit, RealMetric, CompleteMetric, InnerNorm; Analysis
     Sqrt, VectorBounds; LinearAlgebra DotProduct, EuclideanNorm,
     InnerProduct; Algebra Module, FreeModule; Combinatorics ListSum,
-    FiniteSumRing; Reals Axioms, Ring, Order, Inequalities, Abs, Dist;
+    FiniteSumRing; Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Dist;
     Hierarchy Operations, Notations, Orders, HPropLattice, Subsets; HoTT
     Basics, Types, Truncations, Spaces.Finite.
 
@@ -41,7 +41,7 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Orders
  OrderedSquares HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm InnerProduct.

@@ -29,7 +29,7 @@
     LpIntegrable, AlmostEverywhere, Measure, Borel, MeasurableMap,
     SigmaAlgebra, ExtendedReal; LinearAlgebra InnerProduct; Topology
     InnerNorm, Hilbert, CompleteMetric; Algebra Module; Analysis
-    RealPower; Numbers Linarith; Reals Axioms, Order, Inequalities;
+    RealPower; Numbers Linarith; Reals Axioms, Derived, Order, Inequalities;
     Hierarchy Operations, Notations, Orders; HoTT Basics, Types,
     ExcludedMiddle, Projective, Colimits.Quotient.
 
@@ -38,7 +38,7 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle Projective Colimits.Quotient.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import RealPower.
 From Quince.Algebra Require Import Module.

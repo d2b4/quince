@@ -20,7 +20,7 @@
 
     Layer: Analysis.
     Dependencies: Sequences, Continuity, MonotoneConvergence,
-    LimitAlgebra, PowLimit; Reals Axioms, Order, Inequalities, MinMax,
+    LimitAlgebra, PowLimit; Reals Axioms, Derived, Order, Inequalities, MinMax,
     Dist, Pow, Completeness; Numbers Linarith; Hierarchy Operations,
     Notations; HoTT Basics, Types, Truncations.
 
@@ -28,7 +28,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Dist Pow Completeness.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Dist Pow
+  Completeness.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Continuity MonotoneConvergence LimitAlgebra
   PowLimit.

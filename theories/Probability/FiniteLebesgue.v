@@ -24,7 +24,7 @@
     ProbabilityMeasure; Measure IndicatorReal, IntegralLinear,
     Integrable, MeasurableReal, Measure, ExtendedSeries, ExtendedReal,
     FiniteMeasure, Borel, MeasurableMap, SigmaAlgebra; Combinatorics
-    FiniteSum, ListSum; Reals Axioms, Ring, Abs; Hierarchy Operations,
+    FiniteSum, ListSum; Reals Axioms, Derived, Ring, Abs; Hierarchy Operations,
     Notations, HPropLattice; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Spaces.Finite.
 
@@ -33,7 +33,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Finite.Fin
   Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice.
-From Quince.Reals Require Import Axioms Ring Abs.
+From Quince.Reals Require Import Axioms Derived Ring Abs.
 From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel FiniteMeasure ExtendedReal
   ExtendedSeries Measure MeasurableReal Integrable IntegralLinear IndicatorReal.

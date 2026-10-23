@@ -21,7 +21,7 @@
 
     Layer: Probability.
     Dependencies: Measure SigmaAlgebra, FiniteMeasure, MeasureMonotone;
-    Analysis Sequences; Reals Axioms, Ring, Order, Inequalities, Sum;
+    Analysis Sequences; Reals Axioms, Derived, Ring, Order, Inequalities, Sum;
     Hierarchy Operations, Notations, HPropLattice, CompleteLattice,
     Subsets; HoTT Basics, Types, Truncations, Universes.TruncType,
     ExcludedMiddle.
@@ -31,7 +31,7 @@
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice CompleteLattice Subsets.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Sum.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum.
 From Quince.Analysis Require Import Sequences.
 From Quince.Measure Require Import SigmaAlgebra FiniteMeasure MeasureMonotone.
 

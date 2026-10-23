@@ -27,7 +27,7 @@
 
     Layer: Topology.
     Dependencies: Space, Base, Metric, Compact, MetricCompact; Reals
-    Axioms, Ring, Order, MinMax; Numbers Linarith; Combinatorics
+    Axioms, Derived, Ring, Order, MinMax; Numbers Linarith; Combinatorics
     ListConcat; Hierarchy
     Operations, Notations, Orders,
     HPropLattice, Subsets; HoTT Basics, Types, Truncations,
@@ -40,7 +40,7 @@ From HoTT Require Import Basics Types Truncations.Core Universes.TruncType
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice Subsets.
 From Quince.Combinatorics Require Import ListConcat.
-From Quince.Reals Require Import Axioms Ring Order MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space Base Metric Compact MetricCompact.
 

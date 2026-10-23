@@ -20,7 +20,7 @@
     Layer: Measure.
     Dependencies: MeasurableExtended, MeasurableReal, RealDense,
     SigmaAlgebra, Borel, MeasurableMap, ExtendedReal, ExtendedSeries;
-    Numbers Linarith; Reals Axioms, Order, Inequalities, Archimedean,
+    Numbers Linarith; Reals Axioms, Derived, Order, Inequalities, Archimedean,
     MinMax; Hierarchy Operations, Notations, Orders, HPropLattice,
     CompleteLattice, Subsets; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Spaces.Nat.Core.
@@ -30,7 +30,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice CompleteLattice Subsets.
-From Quince.Reals Require Import Axioms Order Inequalities Archimedean MinMax.
+From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra Borel MeasurableMap ExtendedReal
   ExtendedSeries RealDense MeasurableReal MeasurableExtended.

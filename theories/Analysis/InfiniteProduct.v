@@ -37,7 +37,7 @@
     5. Examples
 
     Layer: Analysis.
-    Dependencies: Exp, Ln, Sequences, LimitAlgebra; Reals Axioms, Ring,
+    Dependencies: Exp, Ln, Sequences, LimitAlgebra; Reals Axioms, Derived, Ring,
     Order, Inequalities; Hierarchy Operations, Notations, RangeSum,
     OrderedSquares; HoTT Basics, Types, Spaces.Nat.
 
@@ -46,7 +46,7 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Analysis Require Import Exp Ln Sequences LimitAlgebra.
 Local Open Scope hierarchy_scope.
 

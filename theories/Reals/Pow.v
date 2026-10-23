@@ -14,7 +14,7 @@
     that a recursion of its own.
 
     Layer: Reals.
-    Dependencies: Axioms, Ring, Order, Inequalities, Abs, AbsTriangle,
+    Dependencies: Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle,
     Hierarchy Operations, Notations, Monoid, Ring, Field, OrderedRing, Power,
     HoTT Basics, Types, Spaces.Nat.
 
@@ -23,7 +23,7 @@
 From HoTT Require Import Basics Types.
 From HoTT Require Import Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field OrderedRing Power.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 

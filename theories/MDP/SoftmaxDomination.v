@@ -33,7 +33,7 @@
     Dependencies: SoftmaxPartial, SoftmaxPolicy, PolicyGradient, StochasticPolicy,
     BellmanResidual, BellmanPolicy, BellmanOptimal, Mdp, Pmf,
     PmfExpectation; Analysis Derivatives, Exp; Combinatorics ListSum,
-    FiniteSum, FiniteSumRing; Reals Axioms, Ring, Order, Inequalities,
+    FiniteSum, FiniteSumRing; Reals Axioms, Derived, Ring, Order, Inequalities,
     Abs, AbsTriangle, Archimedean; Numbers Linarith; Hierarchy
     Operations, Notations, Orders, Ring, OrderedRing, OrderedField; HoTT
     Basics, Types, Spaces.List, Spaces.Finite.
@@ -43,7 +43,7 @@
 From HoTT Require Import Basics Types Spaces.List.Core Spaces.Finite.Fin Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Archimedean.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Derivatives Exp.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy BellmanOptimal

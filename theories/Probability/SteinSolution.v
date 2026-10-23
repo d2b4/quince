@@ -24,7 +24,7 @@
     Analysis Sequences, FunctionLimits, Continuity, Derivatives,
     ChainRule, Reciprocal, MeanValue, Integral, IntegralContinuous, FTC,
     Primitive, ImproperLine, ImproperAlgebra, LimitAtInfinity; Reals
-    Axioms, Ring,
+    Axioms, Derived, Ring,
     Order, Inequalities, Abs, AbsTriangle, Dist, MinMax; Numbers
     Linarith; Hierarchy Operations, Notations, Orders; HoTT Basics,
     Types, Truncations, ExcludedMiddle.
@@ -33,7 +33,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives ChainRule Reciprocal
   MeanValue Integral IntegralContinuous FTC Primitive ImproperLine ImproperAlgebra LimitAtInfinity.
 From Quince.Probability Require Import Density NormalDensity NormalTail SteinBounded.

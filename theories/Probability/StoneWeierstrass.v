@@ -35,7 +35,8 @@
     Layer: Probability.
     Dependencies: ClosureLattice; Topology Space, Metric, RealMetric,
     Compact, RealContinuous, FunctionAlgebra; Numbers Linarith; Reals
-    Axioms, Ring, Order, Inequalities, Abs, MinMax; Hierarchy Operations,
+    Axioms, Derived,
+    Ring, Order, Inequalities, Abs, MinMax; Hierarchy Operations,
     Notations, Orders, HPropLattice,
     Subsets; HoTT Basics, Types, Truncations, Universes.TruncType,
     ExcludedMiddle, Spaces.List.
@@ -46,7 +47,7 @@ From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Exclu
   Spaces.List.Core Spaces.List.Theory.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space Metric RealMetric Compact RealContinuous
   FunctionAlgebra.

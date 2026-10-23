@@ -23,7 +23,7 @@
     4. The binomial space
 
     Layer: Probability.
-    Dependencies: FiniteSpace, Expectation; Reals Axioms, Ring, Order,
+    Dependencies: FiniteSpace, Expectation; Reals Axioms, Derived, Ring, Order,
     Inequalities, Sum; Hierarchy Operations, Notations; HoTT Basics,
     Types, Spaces.Nat, Spaces.Finite.
 
@@ -31,7 +31,7 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Sum.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum.
 From Quince.Probability Require Import FiniteSpace Expectation.
 Local Open Scope hierarchy_scope.
 

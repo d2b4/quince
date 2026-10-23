@@ -19,14 +19,14 @@
     Layer: Probability.
     Dependencies: Analysis DarbouxSums, Integral, ImproperLine,
     ImproperPiecewise;
-    Reals Axioms, Ring, Order, Inequalities; Hierarchy Operations,
+    Reals Axioms, Derived, Ring, Order, Inequalities; Hierarchy Operations,
     Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Analysis Require Import DarbouxSums Integral ImproperLine ImproperPiecewise.
 Local Open Scope hierarchy_scope.
 

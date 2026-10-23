@@ -18,7 +18,7 @@
     Layer: MDP.
     Dependencies: ChainPoisson, ChainMixing, StationaryNorm, Pmf,
     PmfExpectation; Probability FiniteSpace; Combinatorics FiniteSum,
-    FiniteSumRing; Numbers Linarith; Reals Axioms, Ring, Order,
+    FiniteSumRing; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations,
     Orders, OrderedRing; HoTT Basics, Spaces.Nat, Spaces.Finite.
 
@@ -26,7 +26,7 @@
 
 From HoTT Require Import Basics Spaces.Nat.Core Spaces.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Combinatorics Require Import FiniteSum FiniteSumRing.
 From Quince.Numbers Require Import Linarith.
 From Quince.Probability Require Import FiniteSpace.

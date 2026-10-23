@@ -75,6 +75,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Numbers/LinarithTests.v` | original [46] |
 | `theories/Experiments/SpecEquiv.v` | original |
 | `theories/Reals/Axioms.v` | original [47] |
+| `theories/Reals/Derived.v` | original (the derived ring and order laws, `Rle` a proposition; split from `Reals/Axioms` on 2026-10-23, known defect S2-11) |
 | `theories/Reals/Order.v` | original (decidable paths and non-zero from order are the ordered-field lemmas at `R`) |
 | `theories/Reals/Inequalities.v` | original [48] |
 | `theories/Reals/Pow.v` | original [49] |

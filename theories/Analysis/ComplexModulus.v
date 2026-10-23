@@ -19,7 +19,7 @@
     3. The parts and the triangle inequality
 
     Layer: Analysis.
-    Dependencies: Complex, Sqrt; Reals Axioms, Ring, Order,
+    Dependencies: Complex, Sqrt; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs, AbsTriangle; Numbers Linarith; Hierarchy
     Operations, Notations; HoTT Basics, Types.
 
@@ -27,7 +27,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sqrt Complex.
 From Stdlib Require Import Setoid Morphisms Ring Field.

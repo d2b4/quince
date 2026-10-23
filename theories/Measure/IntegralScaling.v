@@ -21,7 +21,8 @@
     SimpleIntegral, SimpleApproximation, SimpleFunction, MeasurableReal,
     MeasurableExtended, ExtendedScaling, Measure, SigmaAlgebra,
     MeasurableMap, ExtendedReal, ExtendedSup, ExtendedSeries; Numbers
-    Linarith; Reals Axioms, Ring, Order, Inequalities; Hierarchy Operations,
+    Linarith; Reals Axioms, Derived,
+    Ring, Order, Inequalities; Hierarchy Operations,
     Notations, Orders; HoTT Basics, Types, Truncations,
     ExcludedMiddle.
 
@@ -29,7 +30,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap ExtendedReal ExtendedSup
   ExtendedSeries ExtendedScaling Measure MeasurableReal MeasurableExtended SimpleFunction

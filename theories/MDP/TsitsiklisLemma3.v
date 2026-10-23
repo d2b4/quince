@@ -31,7 +31,7 @@
     Dependencies: TsitsiklisStarts, TsitsiklisLemma2; Measure
     AELimit, AlmostEverywhere, Measure, ExtendedReal, SigmaAlgebra;
     Analysis ProductDivergent, Sequences; Numbers Linarith; Reals
-    Axioms, Ring, Order, Inequalities, Abs, Dist; Hierarchy
+    Axioms, Derived, Ring, Order, Inequalities, Abs, Dist; Hierarchy
     Operations, Notations, Orders; HoTT Basics, Types,
     Truncations, ExcludedMiddle, Spaces.Nat, Spaces.Finite.
 
@@ -40,7 +40,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core Spaces.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences ProductDivergent.
 From Quince.Measure Require Import SigmaAlgebra ExtendedReal Measure AlmostEverywhere AELimit.

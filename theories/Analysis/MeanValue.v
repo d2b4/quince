@@ -21,7 +21,7 @@
     3. Comparison, strict monotonicity and bounded derivatives
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, Abs,
+    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
     AbsTriangle; Analysis FunctionLimits, Continuity, Derivatives,
     ExtremeValue, Rolle, MonotoneInverse; Numbers Linarith; Hierarchy
     Operations, Notations; HoTT Basics, Types, Truncations,
@@ -31,7 +31,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Analysis Require Import FunctionLimits Continuity Derivatives ExtremeValue Rolle
   MonotoneInverse.
 From Quince.Numbers Require Import Linarith.

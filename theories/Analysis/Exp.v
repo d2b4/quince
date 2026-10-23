@@ -13,7 +13,7 @@
     use the laws and never unfold the series.
 
     Layer: Analysis.
-    Dependencies: ExpModel, ExpSeries, Reals Axioms, Ring, Order,
+    Dependencies: ExpModel, ExpSeries, Reals Axioms, Derived, Ring, Order,
     Inequalities, Archimedean, Hierarchy Operations and Notations,
     HoTT Basics, Types.
 
@@ -21,7 +21,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
 From Quince.Analysis Require Import ExpSeries ExpModel.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.

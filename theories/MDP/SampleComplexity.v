@@ -38,7 +38,7 @@
     LebesgueExpectation, ProbabilityMeasure; Measure SigmaAlgebra,
     MeasurableMap, Borel, MeasurableReal, Integrable; Analysis Exp;
     Combinatorics FiniteSum, FiniteSumRing; Numbers Linarith; Reals
-    Axioms, Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy
+    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy
     Operations, Notations, Orders, HPropLattice, Subsets, RangeSum; HoTT
     Basics, Types, Truncations, ExcludedMiddle, Spaces.Finite.
 
@@ -48,7 +48,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Finite.Fin Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice Subsets RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp.
 From Quince.Combinatorics Require Import FiniteSum FiniteSumRing.

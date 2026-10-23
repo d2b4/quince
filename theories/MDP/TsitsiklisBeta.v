@@ -32,7 +32,7 @@
     Measure CondExpPos, CondExpL2, L2Hilbert, LpSpace, LpIntegrable,
     AlmostEverywhere, MeasurableReal, Measure, ExtendedSeries,
     ExtendedReal, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    Sequences, ProductDivergent; Numbers Linarith; Reals Axioms, Ring,
+    Sequences, ProductDivergent; Numbers Linarith; Reals Axioms, Derived, Ring,
     Order, Inequalities, Abs, MinMax; Hierarchy Operations, Notations,
     Orders, RangeSum; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Projective, Quotient, Spaces.Nat, Spaces.Finite.
@@ -43,7 +43,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Colimits.Quotient
   Spaces.Nat.Core Spaces.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences ProductDivergent.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure

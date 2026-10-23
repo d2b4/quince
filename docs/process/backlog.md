@@ -159,3 +159,9 @@ maintain status columns. Pitfalls met while proving are in
   and after `Algebra/AbHom` gained two homomorphism lemmas, and after
   `Numbers/Int`'s group instance gained a universe, with the same
   remedy.
+- 2026-10-23: `Numbers/ConstructiveReals` is 254 lines after known
+  defect S2-10 (66cffdd) added its premetric section 3; split by
+  subject, for example its section 5 (the rationals:
+  `iscofarchimedean_Q`, `within_cof_Q` and the examples) into a file
+  that `LocatorArith`, `LocatorBounds`, `LocatorLimit` and `ApproxIVT`
+  import.

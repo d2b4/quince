@@ -27,7 +27,7 @@
     LpSpaceComplete, LpComplete, LpSpace, LpIntegrable, IndicatorReal,
     IntegralLinear, Integrable, MeasurableReal, Measure, Borel,
     MeasurableMap, SigmaAlgebra, ExtendedReal; Analysis Sequences;
-    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs,
+    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
     Dist; Algebra Module; Hierarchy Operations, Notations, Orders; HoTT
     Basics, Types, Truncations, ExcludedMiddle, Projective,
     Spaces.Nat.Core.
@@ -37,7 +37,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module.

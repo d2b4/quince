@@ -15,7 +15,8 @@
     2. Log-convexity squared; the two bounds
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, Pow; Analysis
+    Dependencies: Reals Axioms, Derived,
+    Ring, Order, Inequalities, Pow; Analysis
     Rpower, Sqrt, Pi, TaylorPoly, GammaReal, GammaConvex,
     GammaRecurrence, GammaHalf; Numbers Linarith; Hierarchy Operations,
     Notations, Orders, Field, OrderedSquares; HoTT Basics, Types,
@@ -26,7 +27,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Field OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Pow.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
 From Quince.Analysis Require Import Rpower Sqrt Pi TaylorPoly GammaReal GammaConvex
   GammaRecurrence GammaHalf.
 From Quince.Numbers Require Import Linarith.

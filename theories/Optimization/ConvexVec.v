@@ -22,7 +22,8 @@
     Dependencies: Analysis ConvexSet, ConvexFunction, ConvexTangent,
     Derivatives, FrechetDerivative, DirectionalDerivative, Gradient,
     LineDerivative; LinearAlgebra DotProduct; Algebra Module,
-    FreeModule, Convex; Reals Axioms, Ring, Order, Inequalities; Hierarchy
+    FreeModule, Convex; Reals Axioms, Derived,
+    Ring, Order, Inequalities; Hierarchy
     Operations, Notations, Orders,
     HPropLattice, Subsets; HoTT Basics, Types,
     Spaces.Finite.Fin.
@@ -32,7 +33,7 @@
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice Subsets OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Algebra Require Import Module FreeModule Convex.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import Derivatives FrechetDerivative DirectionalDerivative Gradient

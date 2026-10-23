@@ -15,7 +15,8 @@
     3. From the two half-lines
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, Dist, MinMax,
+    Dependencies: Reals Axioms, Derived,
+    Ring, Order, Inequalities, Dist, MinMax,
     Archimedean;
     Analysis Sequences, UniformContinuity, Integral, IntegralAdditive,
     Improper; Hierarchy Operations, Notations; Numbers
@@ -25,7 +26,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Dist MinMax Archimedean.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist MinMax Archimedean.
 From Quince.Analysis Require Import Sequences UniformContinuity Integral IntegralAdditive Improper.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.

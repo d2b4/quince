@@ -14,7 +14,7 @@
     3. Archimedean bounds
 
     Layer: Reals.
-    Dependencies: Axioms, Ring, Order, Inequalities, Hierarchy
+    Dependencies: Axioms, Derived, Ring, Order, Inequalities, Hierarchy
     Operations and Notations, HoTT Basics, Types, Truncations,
     Spaces.Nat.
 
@@ -22,7 +22,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 

@@ -35,7 +35,7 @@
     Layer: Analysis.
     Dependencies: InfiniteProduct, ProductDivergent, InverseSquares,
     SquareSums, Ln, Exp, Sequences, LimitAlgebra, LimitOrder, Series,
-    AbsoluteSeries; Numbers Linarith; Reals Axioms, Ring, Order,
+    AbsoluteSeries; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs, Archimedean, Sum; Hierarchy Operations,
     Notations, Ring, RangeSum, OrderedSquares; HoTT Basics,
     Types, Truncations, Spaces.Nat.
@@ -45,7 +45,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Ring RangeSum OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Archimedean Sum.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Sequences LimitAlgebra LimitOrder Series
   AbsoluteSeries SquareSums InverseSquares InfiniteProduct ProductDivergent.

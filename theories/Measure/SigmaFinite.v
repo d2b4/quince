@@ -22,7 +22,7 @@
     Dependencies: SigmaAlgebra, FiniteMeasure, DisjointDifferences,
     ExtendedReal, ExtendedSup, ExtendedScaling, Measure, MeasureLimits,
     IntegralScaling;
-    Reals Axioms, Order; Hierarchy Operations, Notations, Orders,
+    Reals Axioms, Derived, Order; Hierarchy Operations, Notations, Orders,
     HPropLattice, Subsets; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Spaces.Nat.
 
@@ -30,7 +30,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Order.
+From Quince.Reals Require Import Axioms Derived Order.
 From Quince.Measure Require Import SigmaAlgebra FiniteMeasure DisjointDifferences ExtendedReal
   ExtendedSup ExtendedScaling Measure MeasureLimits IntegralScaling.
 

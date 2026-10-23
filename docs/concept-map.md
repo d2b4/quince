@@ -66,7 +66,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Rationals (a): a ring tactic for the integers, so the quotient-respect proofs of (b) and (c) are mechanical | present | Quince `Numbers/IntRing` (axiom-free, through a Prop-valued equality decided by cases; `Reals/Ring` made axiom-free the same way); Rocq Stdlib `Ring` through the allow-list |
 | Rationals (b): Q as a quotient of pairs of integers; ring and decidable field | present | Quince `Numbers/Rationals` (over the kernel's `Colimits.Quotient`), `RationalsRing`, `RationalsField` (decidable paths without univalence; a field and integral domain under Funext); re-proved from Coq-HoTT `Classes.implementations.field_of_fractions` |
 | Rationals (c): the order on Q, total and compatible with the field; retire `Reals/Construction/` | present | Quince `Numbers/RationalsOrder` (decidable by computation), `RationalsOrderedField`, `IntSign`; no axiom, no Funext. `Reals/Construction/` retired 2026-10-17; nothing in `theories/` imports above the kernel line |
-| Reals, axiomatic: Archimedean ordered field | present | Quince `Reals/Axioms` (one structure axiom `IsArchimedeanField R` over section 1, the laws of Rocq Stdlib's `Raxioms` projected from it), `Ring`, `Order` |
+| Reals, axiomatic: Archimedean ordered field | present | Quince `Reals/Axioms` (one structure axiom `IsArchimedeanField R` over section 1, the laws of Rocq Stdlib's `Raxioms` projected from it), `Derived` (the laws derived from them, `Rle` a proposition), `Ring`, `Order` |
 | Reals, constructed (a): two-sided Dedekind cuts over `Numbers/Rationals` and their equality; the cuts live one universe above their predicates, with no resizing | present | Quince `Numbers/RationalsTactic`, `Numbers/Cuts`; HoTT Book section 11.2, statements only |
 | Reals, constructed (b1): the additive group of cuts: addition, negation, zero, commutativity, associativity, unit, inverses | present | Quince `Numbers/RationalsArchimedean`, `CutsApprox`, `CutsAdd`, `CutsAddLaws`; HoTT Book section 11.2, statements only |
 | Reals, constructed (b2a): multiplication of cuts is a cut and is commutative | present | Quince `Numbers/RationalsMinMax`, `QIntervals`, `CutsBox`, `CutsBoxDecide` (locatedness through narrow boxes), `CutsMult`; HoTT Book section 11.2, statements only |
@@ -729,17 +729,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 Found by the fourth section 2 review (2026-10-22).
 
-- **S2-11. `Reals/Axioms` is over the line guideline (280 lines) and
-  splits by subject.** Its sections 4 to 6 (about 90 lines: derived
-  ring properties, the non-strict order `Rle` and derived order facts
-  such as `Rle_trans` and `Rplus_le_compat_l`) are proved from the
-  axioms, not assumed; since the 2026-10-21 instances over `R` the
-  file grew past the guideline that S2-8 brought it under. Fixing it
-  gains an axiom file that holds only what is assumed, the file the
-  assumption audit trusts. Builds on it: the 616 files that import
-  `Reals/Axioms`, 73 of them without `Reals/Order`. Fix: move sections
-  4 to 6 to a new `Reals/` file that `Reals/Order` and `Ring` import,
-  adding its import, by script, to the files that cite its lemmas.
 - **S2-12. "`x < x + d` for positive `d`" and "`0 < y - x` from
   `x < y`" are proved at single structures.** `Numbers/ConstructiveReals`'
   `lt_plus_pos` (a constructive ordered field) and `Reals/Inequalities`'

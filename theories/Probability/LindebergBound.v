@@ -31,7 +31,7 @@
     ProbabilityMeasure, VarianceSum, Density, NormalDensity; Measure
     MeasurableReal, MeasurableMap, Integrable, IntegrableSets,
     IndicatorReal, Borel, SigmaAlgebra; Analysis Continuity,
-    Derivatives, DerivativeBound, AbsoluteSeries; Reals Axioms, Ring,
+    Derivatives, DerivativeBound, AbsoluteSeries; Reals Axioms, Derived, Ring,
     Order, Inequalities, Abs, AbsTriangle; Numbers Linarith; Hierarchy
     Operations, Notations, Orders, RangeSum; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Spaces.Nat.Core, Projective.
@@ -40,7 +40,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core Projective.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable
   IntegrableSets IndicatorReal.
 From Quince.Analysis Require Import Continuity Derivatives DerivativeBound AbsoluteSeries.

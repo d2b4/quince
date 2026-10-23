@@ -13,7 +13,7 @@
 
     Layer: Reals.
     Dependencies: Hierarchy Operations, Notations, OrderedField; Reals
-        Axioms, Ring; HoTT Basics, Types; Stdlib Setoid, Morphisms,
+        Axioms, Derived, Ring; HoTT Basics, Types; Stdlib Setoid, Morphisms,
         Ring, Field.
 
     License: MIT (this repository's LICENSE). Original. *)
@@ -21,7 +21,7 @@
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Hierarchy Require OrderedField.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Reals Require Import Axioms Derived Ring.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 

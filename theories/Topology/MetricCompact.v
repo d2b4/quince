@@ -21,7 +21,7 @@
     3. Compact subsets are closed
 
     Layer: Topology.
-    Dependencies: Space, Base, Metric, Compact; Reals Axioms, Order,
+    Dependencies: Space, Base, Metric, Compact; Reals Axioms, Derived, Order,
     Inequalities, MinMax, Archimedean; Analysis Sequences; Hierarchy
     Operations, Notations, Subsets; HoTT Basics, Types, Truncations,
     Universes.TruncType, Spaces.Nat, Spaces.List.
@@ -31,7 +31,7 @@
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Spaces.Nat.Core
   Spaces.List.Core.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Order Inequalities MinMax Archimedean.
+From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax Archimedean.
 From Quince.Analysis Require Import Sequences.
 From Quince.Topology Require Import Space Base Metric Compact.
 

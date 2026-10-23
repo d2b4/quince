@@ -19,7 +19,7 @@
 
     Layer: Probability.
     Dependencies: Density, ExponentialDensity; Analysis Exp, Ln,
-    ImproperExp, ImproperLine, ImproperAlgebra; Reals Axioms, Ring,
+    ImproperExp, ImproperLine, ImproperAlgebra; Reals Axioms, Derived, Ring,
     Order, Inequalities; Hierarchy Operations, Notations; HoTT Basics,
     Types, ExcludedMiddle.
 
@@ -27,7 +27,7 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Analysis Require Import Exp Ln ImproperExp ImproperLine ImproperAlgebra.
 From Quince.Probability Require Import Density ExponentialDensity.
 Local Open Scope hierarchy_scope.

@@ -25,7 +25,7 @@
     Layer: MDP.
     Dependencies: MDP TsitsiklisNorm; Measure MeasurableReal,
     MeasurableMap, Borel, SigmaAlgebra; Topology Space, RealMetric;
-    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs,
+    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
     AbsTriangle, Archimedean, MinMax; Hierarchy Operations, Notations,
     Orders, DecField; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Spaces.Finite.
@@ -35,7 +35,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders DecField.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Archimedean MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Archimedean
+  MinMax.
 From Quince.Topology Require Import Space RealMetric.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra Borel MeasurableMap MeasurableReal.

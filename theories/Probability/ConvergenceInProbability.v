@@ -30,7 +30,8 @@
     DistributionFunction, WeakConvergence, WeakDistribution,
     WeakConverse; Measure SigmaAlgebra, MeasurableMap, Borel, Measure,
     MeasureMonotone, FiniteMeasure, MeasurableReal, Integrable; Analysis
-    Sequences, LimitOrder, Continuity, MonotoneContinuity; Reals Axioms, Ring, Order,
+    Sequences, LimitOrder, Continuity, MonotoneContinuity; Reals Axioms, Derived,
+    Ring, Order,
     Inequalities, Abs, MinMax, Dist; Numbers Linarith; Hierarchy
     Operations, Notations, Orders,
     HPropLattice; HoTT Basics, Types, Truncations, ExcludedMiddle,
@@ -41,7 +42,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitOrder Continuity MonotoneContinuity.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasureMonotone FiniteMeasure

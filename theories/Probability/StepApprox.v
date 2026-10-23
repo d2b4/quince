@@ -27,7 +27,7 @@
     Dependencies: ProbabilityMeasure, LebesgueExpectation,
     DistributionFunction; Measure SigmaAlgebra, MeasurableMap, Borel,
     MeasurableReal, Integrable, IndicatorReal; Analysis Sequences,
-    LimitAlgebra, MonotoneConvergence; Reals Axioms, Ring, Order,
+    LimitAlgebra, MonotoneConvergence; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs, Dist; Numbers Linarith; Hierarchy Operations,
     Notations, Orders, HPropLattice;
     HoTT Basics, Types, ExcludedMiddle.
@@ -37,7 +37,7 @@
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra MonotoneConvergence.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable

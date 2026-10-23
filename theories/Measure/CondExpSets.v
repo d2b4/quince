@@ -27,7 +27,8 @@
     IndicatorReal, IntegralAE, HolderLinf, IntegralLinear, LpSpace,
     LpIntegrable, Integrable, AlmostEverywhere, MeasurableReal, Measure,
     Borel, MeasurableMap, SigmaAlgebra, ExtendedReal; LinearAlgebra InnerProduct; Topology
-    InnerNorm, Parallelogram; Numbers Linarith; Reals Axioms, Ring, Order,
+    InnerNorm, Parallelogram; Numbers Linarith; Reals Axioms, Derived,
+    Ring, Order,
     Inequalities, Abs; Algebra Subgroup, Module, Submodule; Hierarchy Operations, Notations, HPropLattice, Subsets,
     Orders, OrderedRing; HoTT Basics, Types, Truncations, ExcludedMiddle,
     Projective, Colimits.Quotient.
@@ -39,7 +40,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
   Colimits.Quotient.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid OrderedRing HPropLattice
   Subsets Group.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Subgroup Module Submodule.
 From Quince.LinearAlgebra Require Import InnerProduct.

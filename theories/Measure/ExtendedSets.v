@@ -24,7 +24,7 @@
     Dependencies: AELimit, IntegralAE, AlmostEverywhere, Integral, SimpleRep,
     SimpleIntegral, SimpleFunction, MeasurableExtended, RealDense,
     MeasureLimits, Measure, MeasurableMap, SigmaAlgebra, ExtendedSeries,
-    ExtendedReal; Numbers Linarith; Reals Axioms, Ring, Order,
+    ExtendedReal; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
     Inequalities, MinMax, Archimedean; Hierarchy Operations, Notations,
     Orders, HPropLattice, CompleteLattice, Subsets; HoTT
     Basics, Types, Truncations, ExcludedMiddle, Spaces.List.Core.
@@ -35,7 +35,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.List.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice
  CompleteLattice Subsets.
-From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Archimedean.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap ExtendedReal ExtendedSeries
   Measure MeasureLimits RealDense MeasurableExtended SimpleFunction SimpleIntegral SimpleRep

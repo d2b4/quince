@@ -40,7 +40,7 @@
     AlmostEverywhere, IntegralAE, MeasureContinuity, MeasureMonotone,
     FiniteMeasure, MeasurableReal, MeasurableMap, Borel, ExtendedReal,
     Measure, SigmaAlgebra; Analysis Sequences, ProductDivergent,
-    InfiniteProduct; Numbers Linarith; Reals Axioms, Ring, Order,
+    InfiniteProduct; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs, Dist, Pow; Hierarchy Operations, Notations,
     Orders, RangeSum, HPropLattice, Subsets; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Spaces.Nat.Core, Spaces.Finite.
@@ -50,7 +50,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core Spaces.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist Pow.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences ProductDivergent InfiniteProduct.
 From Quince.Measure Require Import SigmaAlgebra Borel MeasurableMap MeasurableReal FiniteMeasure MeasureMonotone

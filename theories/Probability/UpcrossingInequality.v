@@ -26,7 +26,7 @@
     Martingale, Filtration; Measure IndicatorReal, IntegralLinear,
     DominatedConvergence, Integrable, MeasurableReal, Measure, Borel,
     MeasurableMap, SigmaAlgebra, ExtendedReal; Numbers Linarith; Reals
-    Axioms, Ring, Order; Hierarchy Operations, Notations, Orders,
+    Axioms, Derived, Ring, Order; Hierarchy Operations, Notations, Orders,
     HPropLattice, Subsets; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Spaces.Nat.Core.
 
@@ -35,7 +35,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Ring Order.
+From Quince.Reals Require Import Axioms Derived Ring Order.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
   MeasurableReal Integrable IntegralLinear IndicatorReal DominatedConvergence.

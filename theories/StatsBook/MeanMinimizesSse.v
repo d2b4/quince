@@ -7,7 +7,7 @@
     of its own; reached through the ledger's StatProofBook route (a
     Rocq Stdlib proof kept outside the repository, then the HoTT port).
     Layer: StatsBook.
-    Dependencies: StatsBook/StatsLibList; Reals/Axioms, Ring, Order,
+    Dependencies: StatsBook/StatsLibList; Reals/Axioms, Derived, Ring, Order,
     Inequalities.
     License: CC BY-SA 4.0, the license of this directory; see the
     LICENSE file in this directory and
@@ -16,7 +16,7 @@
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core Spaces.List.Theory.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Combinatorics Require Import ListSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.StatsBook Require Import StatsLibList.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

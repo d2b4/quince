@@ -21,7 +21,7 @@
     Dependencies: CondExpSets, IntegrableSets, DominatedConvergence,
     IndicatorReal, IntegralLinear, L2Inner, LpIntegrable, Integrable,
     MeasurableReal, Measure, Borel, MeasurableMap, SigmaAlgebra,
-    ExtendedReal; Analysis Sequences; Numbers Linarith; Reals Axioms,
+    ExtendedReal; Analysis Sequences; Numbers Linarith; Reals Axioms, Derived,
     Ring, Order, Inequalities, Abs, AbsTriangle, Dist, Archimedean;
     Hierarchy Operations, Notations, Orders, Subsets; HoTT
     Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
@@ -31,7 +31,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Subsets.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist Archimedean.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
+  Archimedean.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure

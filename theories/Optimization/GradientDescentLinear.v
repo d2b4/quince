@@ -25,7 +25,7 @@
     Dependencies: ConvexVec, Smooth, GradientDescent; Analysis
     Derivatives, FrechetDerivative, Gradient, VectorBounds; LinearAlgebra
     DotProduct, EuclideanNorm; Algebra Module, FreeModule; Numbers
-    Linarith; Reals Axioms, Ring, Order, Inequalities, Pow; Hierarchy
+    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Pow; Hierarchy
     Operations, Notations, Orders,
     HPropLattice, Subsets; HoTT Basics, Types, ExcludedMiddle,
     Spaces.Finite.Fin.
@@ -35,7 +35,7 @@
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Finite.Fin.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Pow.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.

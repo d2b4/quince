@@ -24,7 +24,7 @@
     4. Metric spaces are Hausdorff
 
     Layer: Topology.
-    Dependencies: Space, Base, Filter, FilterLimit; Reals Axioms, Ring,
+    Dependencies: Space, Base, Filter, FilterLimit; Reals Axioms, Derived, Ring,
     Order, Inequalities, MinMax; Analysis Sequences; Hierarchy
     Operations, Notations, Subsets; HoTT Basics, Types, Truncations,
     Universes.TruncType.
@@ -33,7 +33,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
 From Quince.Analysis Require Import Sequences.
 From Quince.Topology Require Import Space Base Filter FilterLimit.
 

@@ -27,7 +27,7 @@
     Filtration, ProbabilityMeasure, LebesgueExpectation; Measure UniformAE, AlmostEverywhere,
     SigmaAlgebra; Analysis Sequences, ProductDivergent, FiniteArgmax;
     Hierarchy Operations, Notations, Orders, HPropLattice, Subsets, RangeSum;
-    Reals Axioms, Ring, Order, Abs; HoTT Basics, Types, Truncations,
+    Reals Axioms, Derived, Ring, Order, Abs; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Projective, Spaces.Nat, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
@@ -35,7 +35,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Spaces.Nat.Core
   Spaces.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Abs.
+From Quince.Reals Require Import Axioms Derived Ring Order Abs.
 From Quince.Analysis Require Import Sequences ProductDivergent FiniteArgmax.
 From Quince.Measure Require Import SigmaAlgebra AlmostEverywhere UniformAE.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Filtration.

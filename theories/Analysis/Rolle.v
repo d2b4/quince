@@ -17,7 +17,7 @@
     3. Rolle's theorem
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, MinMax, Abs,
+    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, MinMax, Abs,
     Dist; Analysis Sequences, FunctionLimits, Continuity, Derivatives,
     IntervalCover, ExtremeValue, IntermediateValue; Hierarchy Operations, Notations;
     Numbers Linarith; HoTT Basics, Types, Truncations, ExcludedMiddle.
@@ -26,7 +26,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Abs Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs Dist.
 From Quince.Analysis Require Import Sequences FunctionLimits Continuity Derivatives IntervalCover
   ExtremeValue IntermediateValue.
 From Quince.Numbers Require Import Linarith.

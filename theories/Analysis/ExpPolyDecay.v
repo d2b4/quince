@@ -13,7 +13,7 @@
     2. The decay of [x^k exp (- λ x)]
 
     Layer: Analysis.
-    Dependencies: Exp; Reals Axioms, Ring, Order, Inequalities,
+    Dependencies: Exp; Reals Axioms, Derived, Ring, Order, Inequalities,
     Archimedean, Pow, MinMax; Hierarchy Operations, Notations; HoTT Basics,
     Types.
 
@@ -21,7 +21,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean Pow MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Pow MinMax.
 From Quince.Analysis Require Import Exp.
 Local Open Scope hierarchy_scope.
 

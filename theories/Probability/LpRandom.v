@@ -23,7 +23,7 @@
     Dependencies: LebesgueExpectation, ProbabilityMeasure; Measure
     LpIntegrable, Holder, Integrable, IntegralLinear, MeasurableReal,
     Measure, Borel, MeasurableMap, SigmaAlgebra, ExtendedReal; Analysis
-    RealPower; Numbers Linarith; Reals Axioms, Ring, Order,
+    RealPower; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs; Hierarchy Operations, Notations, Orders; HoTT
     Basics, Types, ExcludedMiddle.
 
@@ -32,7 +32,7 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import RealPower.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure

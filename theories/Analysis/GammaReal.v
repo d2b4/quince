@@ -25,7 +25,7 @@
     Integral,
     IntegralLinear, IntegralContinuous, Improper, ImproperComparison,
     ImproperLeft, ImproperShift, ImproperExp, ImproperPower, GammaNat;
-    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Pow;
+    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Pow;
     Hierarchy Operations, Notations, Orders; HoTT Basics,
     Types, Truncations, ExcludedMiddle.
 
@@ -33,7 +33,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Pow.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
 From Quince.Analysis Require Import Exp Ln Rpower Continuity Derivatives TaylorPoly Integral
   IntegralLinear
   IntegralContinuous Improper ImproperComparison ImproperLeft ImproperShift ImproperExp

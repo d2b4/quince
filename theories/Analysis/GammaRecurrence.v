@@ -23,7 +23,8 @@
     Dependencies: Exp, Rpower, Continuity, Derivatives, Sequences, Integral,
     IntegralLinear, IntegrationRules, Improper, ImproperLeft,
     ImproperExp, ImproperPower, ExpPolyDecay, GammaNat, GammaReal;
-    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Dist, MinMax,
+    Numbers Linarith; Reals Axioms, Derived,
+    Ring, Order, Inequalities, Dist, MinMax,
     Pow; Hierarchy Operations, Notations, Orders;
     HoTT Basics, Types, Truncations, ExcludedMiddle.
 
@@ -31,7 +32,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Dist MinMax Pow.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist MinMax Pow.
 From Quince.Analysis Require Import Exp Rpower Continuity Derivatives Sequences Integral
   IntegralLinear IntegrationRules Improper ImproperLeft ImproperExp ImproperPower ExpPolyDecay
   GammaNat GammaReal.

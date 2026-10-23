@@ -19,7 +19,7 @@
 
     Layer: Analysis.
     Dependencies: Complex, ComplexModulus, ComplexCauchy, Sequences,
-    LimitAlgebra, Series, AbsoluteSeries; Reals Axioms, Ring, Order,
+    LimitAlgebra, Series, AbsoluteSeries; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs, Pow, Sum; Numbers Linarith; Hierarchy
     Operations, Notations, RangeSum, Power; HoTT Basics,
     Types, Truncations, Spaces.Nat.
@@ -28,7 +28,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum Power.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Pow Sum.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Pow Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra Series AbsoluteSeries
   Complex ComplexModulus ComplexCauchy.

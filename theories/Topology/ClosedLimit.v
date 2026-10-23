@@ -20,7 +20,7 @@
     Layer: Topology.
     Dependencies: Space, Filter, FilterConstructions, FilterLimit,
     Metric, MetricLimit, Compact, CompleteMetric; Analysis Sequences;
-    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities,
+    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
     Archimedean; Hierarchy Operations,
     Notations, Orders,
     HPropLattice, Subsets; HoTT Basics, Types, Truncations,
@@ -32,7 +32,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Metric

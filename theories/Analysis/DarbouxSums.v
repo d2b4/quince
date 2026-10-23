@@ -17,14 +17,14 @@
     4. Lower sums are below upper sums
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities; Hierarchy
+    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities; Hierarchy
     Operations and Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Lower and upper sums *)

@@ -13,7 +13,7 @@
     argument, Quince from the exponential and logarithm.
 
     Layer: Analysis.
-    Dependencies: Exp, Ln, Reals Axioms, Ring, Order, Inequalities,
+    Dependencies: Exp, Ln, Reals Axioms, Derived, Ring, Order, Inequalities,
     Abs, AbsTriangle; Numbers Linarith; Hierarchy
     Hierarchy Operations and Notations, HoTT Basics, Types.
 
@@ -21,7 +21,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln.
 From Stdlib Require Import Setoid Morphisms Ring Field.

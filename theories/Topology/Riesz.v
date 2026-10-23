@@ -30,7 +30,7 @@
     Dependencies: Metric, Compact, CompleteMetric, InnerNorm, Hilbert,
     Parallelogram, NearestPoint, NearestExists, OrthoProjection,
     LinearFunctional; LinearAlgebra InnerProduct; Algebra Module,
-    ModuleHom; Numbers Linarith; Reals Axioms, Ring, Order,
+    ModuleHom; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs; Hierarchy Operations, Notations, Orders,
     OrderedRing, OrderedSquares, HPropLattice, Subsets; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Projective.
@@ -40,7 +40,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing
  OrderedSquares HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Algebra Require Import Module ModuleHom.
 From Quince.Numbers Require Import Linarith.
 From Quince.LinearAlgebra Require Import InnerProduct.

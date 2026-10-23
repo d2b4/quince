@@ -42,7 +42,7 @@
     SigmaAlgebra; Topology InnerNorm; Analysis DermanSacks, SignClamp,
     SeriesThresholds, ProductDivergent, InfiniteProduct, AbsoluteSeries,
     Series, LimitOrder, LimitAlgebra, Sequences; Numbers Linarith; Reals
-    Axioms, Ring, Order, Inequalities, Abs, AbsTriangle, Dist, MinMax;
+    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle, Dist, MinMax;
     Hierarchy Operations, Notations, Orders, HPropLattice,
     Subsets, RangeSum, OrderedSquares; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Projective, Quotient, Spaces.Nat.
@@ -54,7 +54,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
  RangeSum OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import InnerNorm.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Series AbsoluteSeries

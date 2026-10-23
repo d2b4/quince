@@ -18,7 +18,7 @@
     3. The derivative of the primitive
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities; Analysis
+    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities; Analysis
     Continuity, Derivatives, ExtremeValue, DarbouxSums, Integral,
     IntegralContinuous, IntegralAdditive, IntegralDerivative; Hierarchy
     Operations and Notations; HoTT Basics, Types, ExcludedMiddle.
@@ -27,7 +27,7 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Analysis Require Import Continuity Derivatives ExtremeValue DarbouxSums Integral.
 From Quince.Analysis Require Import IntegralContinuous IntegralAdditive IntegralDerivative.
 Local Open Scope hierarchy_scope.

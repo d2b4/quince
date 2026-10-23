@@ -28,7 +28,7 @@
     Dependencies: SoftmaxScores, SoftmaxVanish, SoftmaxLimits,
     SoftmaxRate, SoftmaxStep, SoftmaxPolicy, BanditLists,
     StochasticPolicy, Mdp, Pmf; Analysis Sequences, Exp; Combinatorics
-    ListSum, FiniteSum, FiniteSumRing; Reals Axioms, Ring, Order,
+    ListSum, FiniteSum, FiniteSumRing; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs, Dist, MinMax; Numbers Linarith; Hierarchy
     Operations, Notations, Orders;
     HoTT Basics, Types, Truncations, Spaces.List, Spaces.Nat,
@@ -40,7 +40,7 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Spaces.N
   Spaces.Finite.Fin Spaces.Finite.Finite ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Combinatorics Require Import ListSum ListSumMap FiniteSum FiniteSumRing.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Exp.
 From Quince.MDP Require Import Pmf Mdp StochasticPolicy SoftmaxPolicy SoftmaxStep SoftmaxRate

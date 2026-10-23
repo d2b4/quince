@@ -16,7 +16,7 @@
     3. The theorem
 
     Layer: Analysis.
-    Dependencies: UniformConvergence; Reals Axioms, Ring, Order,
+    Dependencies: UniformConvergence; Reals Axioms, Derived, Ring, Order,
     Inequalities, MinMax, Abs, AbsTriangle, Dist; Analysis Sequences,
     LimitAlgebra, LimitOrder, FunctionLimits, Continuity, Derivatives,
     ExtremeValue, Rolle, MeanValue, IntermediateValue; Hierarchy
@@ -27,7 +27,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Abs AbsTriangle Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs AbsTriangle Dist.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder FunctionLimits Continuity
   Derivatives ExtremeValue Rolle MeanValue IntermediateValue UniformConvergence.
 From Quince.Numbers Require Import Linarith.

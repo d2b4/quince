@@ -20,7 +20,7 @@
 
     Layer: Probability.
     Dependencies: NormalDensity, NormalTail; Analysis FunctionLimits,
-    Derivatives, ImproperSubstitution, LimitAtInfinity; Reals Axioms,
+    Derivatives, ImproperSubstitution, LimitAtInfinity; Reals Axioms, Derived,
     Ring, Order, Inequalities, Abs, AbsTriangle, Dist, MinMax; Numbers
     Linarith; Hierarchy Operations, Notations, Orders; HoTT Basics,
     Types, Truncations, ExcludedMiddle.
@@ -29,7 +29,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Analysis Require Import FunctionLimits Derivatives ImproperSubstitution LimitAtInfinity.
 From Quince.Probability Require Import NormalDensity NormalTail.
 From Quince.Numbers Require Import Linarith.

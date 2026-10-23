@@ -22,7 +22,7 @@
 
     Layer: Probability.
     Dependencies: BinomialMoments; Analysis PolyFun, UniformContinuity;
-    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs,
+    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
     AbsTriangle, Dist, Archimedean, Sum; Hierarchy Operations,
     Notations; HoTT Basics, Types, Spaces.Nat.Core.
 
@@ -30,7 +30,8 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist Archimedean Sum.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
+  Archimedean Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import PolyFun UniformContinuity.
 From Quince.Probability Require Import BinomialMoments.

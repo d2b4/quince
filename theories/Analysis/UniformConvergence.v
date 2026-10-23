@@ -16,7 +16,7 @@
     3. Partial sums below the limit; the M-test
 
     Layer: Analysis.
-    Dependencies: AbsoluteSeries; Reals Axioms, Ring, Order,
+    Dependencies: AbsoluteSeries; Reals Axioms, Derived, Ring, Order,
     Inequalities, MinMax, Abs, Dist, Sum; Analysis Sequences,
     LimitAlgebra, LimitOrder, Series, FunctionLimits, Continuity, Rolle;
     Hierarchy Operations, Notations; HoTT Basics, Types, Truncations,
@@ -26,7 +26,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax Abs Dist Sum.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Abs Dist Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra LimitOrder Series FunctionLimits
   Continuity Rolle AbsoluteSeries.
 Local Open Scope hierarchy_scope.

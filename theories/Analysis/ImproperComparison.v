@@ -18,7 +18,7 @@
     2. Comparison
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities, Dist,
+    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Dist,
     MinMax, Completeness; Analysis Sequences, IntervalCover,
     DarbouxSums, Integral,
     IntegralLinear, IntegralAdditive, Improper; Hierarchy Operations
@@ -28,7 +28,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Dist MinMax Completeness.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist MinMax Completeness.
 From Quince.Analysis Require Import Sequences IntervalCover DarbouxSums Integral IntegralLinear.
 From Quince.Analysis Require Import IntegralAdditive.
 From Quince.Analysis Require Import Improper.

@@ -34,7 +34,7 @@
     IntegralScaling, Integrable, Integral, AlmostEverywhere,
     MeasurableExtended, MeasurableReal, ExtendedSeries, ExtendedReal,
     Measure, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    InfiniteProduct; Numbers Linarith; Reals Axioms, Ring, Order,
+    InfiniteProduct; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs, AbsTriangle, MinMax; Hierarchy Operations,
     Notations, Orders, HPropLattice, OrderedSquares; HoTT
     Basics, Types, Truncations, ExcludedMiddle.
@@ -44,7 +44,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import InfiniteProduct.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure

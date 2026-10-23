@@ -25,7 +25,7 @@
     Dependencies: L2Sub, L2Hilbert, LpSpace, SubSigma, Measure, Borel,
     MeasurableMap, SigmaAlgebra, ExtendedReal; LinearAlgebra
     InnerProduct; Topology InnerNorm, Hilbert, Parallelogram,
-    OrthoProjection; Numbers Linarith; Reals Axioms, Order,
+    OrthoProjection; Numbers Linarith; Reals Axioms, Derived, Order,
     Inequalities; Algebra Module; Hierarchy Operations, Notations,
     Orders; HoTT Basics, Types, ExcludedMiddle, Projective.
 
@@ -34,7 +34,7 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle Projective.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module.
 From Quince.LinearAlgebra Require Import InnerProduct.

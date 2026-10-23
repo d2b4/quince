@@ -29,7 +29,8 @@
     LpIntegrable, AlmostEverywhere, MeasurableReal, ExtendedSeries,
     ExtendedReal, Measure, Borel, MeasurableMap, SigmaAlgebra; Analysis
     SquareSums, HarmonicSeries, ProductDivergent, Sequences; Numbers
-    Linarith; Reals Axioms, Inequalities; Hierarchy Operations, Notations,
+    Linarith; Reals Axioms, Derived,
+    Inequalities; Hierarchy Operations, Notations,
     Orders, RangeSum; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Projective, Quotient, Spaces.Nat.
 
@@ -39,7 +40,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Colimits.Quotient
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
-From Quince.Reals Require Import Axioms Inequalities.
+From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences ProductDivergent HarmonicSeries SquareSums.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure

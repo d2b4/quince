@@ -18,7 +18,7 @@
     Dependencies: LebesgueExpectation, ProbabilityMeasure; Measure
     IndicatorReal, IntegralLinear, Integrable, MeasurableReal, Measure,
     ExtendedSeries, ExtendedReal, Borel, MeasurableMap, SigmaAlgebra;
-    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs,
+    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
     AbsTriangle; Hierarchy Operations, Notations, Orders,
     HPropLattice;
     HoTT Basics, Types, ExcludedMiddle.
@@ -27,7 +27,7 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries
   Measure MeasurableReal Integrable IntegralLinear IndicatorReal.

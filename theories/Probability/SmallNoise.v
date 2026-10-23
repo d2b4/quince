@@ -25,7 +25,7 @@
     LpIntegrable, AlmostEverywhere, SimpleFunction, MeasurableReal,
     Measure, ExtendedReal, Borel, MeasurableMap, SigmaAlgebra; Analysis
     SeriesThresholds, AbsoluteSeries, Series, Sequences,
-    InfiniteProduct, Sqrt; Numbers Linarith; Reals Axioms, Ring, Order,
+    InfiniteProduct, Sqrt; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations,
     Orders, HPropLattice, Subsets, RangeSum,
     OrderedSquares; HoTT Basics, Types, Truncations, ExcludedMiddle,
@@ -37,7 +37,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
  RangeSum OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import InfiniteProduct Sqrt Sequences Series AbsoluteSeries SeriesThresholds.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure MeasurableReal

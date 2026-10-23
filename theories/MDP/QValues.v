@@ -42,7 +42,7 @@
     Dependencies: Mdp, BellmanPolicy, BellmanOptimal, OptimalPolicy,
     Pmf, PmfExpectation; Topology Space, Filter, FilterConstructions,
     FilterLimit, Metric, MetricLimit, CompleteMetric, Contraction,
-    SupMetric; Analysis FiniteArgmax; Reals Axioms, Ring, Order,
+    SupMetric; Analysis FiniteArgmax; Reals Axioms, Derived, Ring, Order,
     Inequalities, Dist; Hierarchy Operations, Notations, Subsets; HoTT
     Basics, Types, Truncations, Spaces.Nat, Spaces.Finite.
 
@@ -52,7 +52,7 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Spaces.Finite.Fin
   Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist.
 From Quince.Analysis Require Import FiniteArgmax.
 From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Metric
   MetricLimit CompleteMetric Contraction SupMetric.

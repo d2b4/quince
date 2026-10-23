@@ -22,7 +22,7 @@
     2. The bound
 
     Layer: Probability.
-    Dependencies: Reals Axioms, Ring, Order, MinMax; Numbers Linarith;
+    Dependencies: Reals Axioms, Derived, Ring, Order, MinMax; Numbers Linarith;
     Hierarchy Operations, Notations, Orders; HoTT Basics,
     Types.
 
@@ -31,7 +31,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order MinMax.
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.

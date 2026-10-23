@@ -23,7 +23,7 @@
 
     Layer: MDP.
     Dependencies: TsitsiklisLemma2; Analysis ProductDivergent,
-    Sequences; Numbers Linarith; Reals Axioms, Ring, Order,
+    Sequences; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs, Dist; Hierarchy Operations, Notations, Orders;
     HoTT Basics, Types, Truncations, Projective, Spaces.Nat,
     Spaces.Finite.
@@ -33,7 +33,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Projective Spaces.Nat.Core Spaces.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences ProductDivergent.
 From Quince.MDP Require Import TsitsiklisLemma2.

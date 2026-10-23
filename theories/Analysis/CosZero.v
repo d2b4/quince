@@ -15,7 +15,7 @@
     2. The first zero
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Ring, Order, Inequalities; Analysis
+    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities; Analysis
     Continuity, Derivatives, ExtremeValue, MeanValue, TaylorPoly,
     IntermediateValue, MonotoneInverse, TrigSeries, TrigDerivative,
     TrigIdentities; Numbers Linarith; Hierarchy Operations, Notations,
@@ -25,7 +25,7 @@
 
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Derivatives ExtremeValue MeanValue TaylorPoly
   IntermediateValue MonotoneInverse TrigSeries TrigDerivative TrigIdentities.

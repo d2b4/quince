@@ -30,7 +30,7 @@
     GradientDescentLinear; Probability ProbabilityMeasure,
     LebesgueExpectation; Measure SigmaAlgebra, MeasurableMap, Measure,
     Integrable; Algebra Module, FreeModule; LinearAlgebra DotProduct,
-    EuclideanNorm; Numbers Linarith; Reals Axioms, Ring, Order,
+    EuclideanNorm; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
     Inequalities, Pow; Hierarchy Operations, Notations, Orders,
     HPropLattice, Subsets, RangeSum; HoTT Basics,
     Types, ExcludedMiddle.
@@ -40,7 +40,7 @@
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice Subsets RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Pow.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.

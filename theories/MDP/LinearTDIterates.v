@@ -22,7 +22,7 @@
     FiniteSpace, LebesgueExpectation, ProbabilityMeasure; Measure
     MeasurableSelect, CondExpPos, IndicatorReal, Integrable,
     MeasurableReal, Measure, Borel, MeasurableMap, SigmaAlgebra;
-    Combinatorics ListSum, FiniteSum; Numbers Linarith; Reals Axioms,
+    Combinatorics ListSum, FiniteSum; Numbers Linarith; Reals Axioms, Derived,
     Ring, Order, Inequalities, Abs; Hierarchy Operations, Notations,
     Orders; HoTT Basics, Types, ExcludedMiddle, Spaces.Nat,
     Spaces.Finite.
@@ -32,7 +32,7 @@
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core Spaces.Finite.Fin
   Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal Integrable

@@ -25,7 +25,7 @@
 
     Layer: Measure.
     Dependencies: AELimit, AlmostEverywhere, Measure, ExtendedReal,
-    SigmaAlgebra; Analysis Sequences; Numbers Linarith; Reals Axioms,
+    SigmaAlgebra; Analysis Sequences; Numbers Linarith; Reals Axioms, Derived,
     Ring, Order, Inequalities, Abs, Dist, Archimedean; Hierarchy
     Operations, Notations, Orders, HPropLattice, Subsets,
     RangeSum; HoTT Basics, Types, Truncations, ExcludedMiddle,
@@ -36,7 +36,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist Archimedean.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences.
 From Quince.Measure Require Import SigmaAlgebra ExtendedReal Measure AlmostEverywhere AELimit.

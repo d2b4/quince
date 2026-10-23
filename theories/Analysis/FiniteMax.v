@@ -17,7 +17,7 @@
     3. Examples
 
     Layer: Analysis.
-    Dependencies: Combinatorics ListSum, FiniteSum; Reals Axioms, Ring,
+    Dependencies: Combinatorics ListSum, FiniteSum; Reals Axioms, Derived, Ring,
     Order, Inequalities, MinMax; Hierarchy Operations, Notations,
     Monoid; HoTT Basics, Types, Truncations, Spaces.Nat, Spaces.Finite.
 
@@ -27,7 +27,7 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Spaces.Fi
   Spaces.Finite.Finite.
 From Quince.Hierarchy Require Import Operations Notations Monoid.
 From Quince.Combinatorics Require Import ListSum FiniteSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The monoid of non-negative reals under the maximum *)

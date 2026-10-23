@@ -18,7 +18,7 @@
 
     Layer: Analysis.
     Dependencies: Algebra Module, Convex; Numbers Linarith; Reals
-    Axioms, Ring, Order, Inequalities, Sum; Hierarchy Operations,
+    Axioms, Derived, Ring, Order, Inequalities, Sum; Hierarchy Operations,
     Notations, HPropLattice, Subsets; HoTT Basics, Types,
     Universes.TruncType, Spaces.Nat.
 
@@ -26,7 +26,7 @@
 
 From HoTT Require Import Basics Types Universes.TruncType Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets OrderedSquares.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Sum.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Numbers Require Import Linarith.
 

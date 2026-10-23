@@ -9,7 +9,7 @@
     Original.
 
     Layer: Analysis.
-    Dependencies: Numbers Linarith; Reals Axioms, Ring, Order,
+    Dependencies: Numbers Linarith; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations,
     Orders, OrderedRing, RangeSum; HoTT Basics, Types,
     Spaces.Nat.Core.
@@ -18,7 +18,7 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.

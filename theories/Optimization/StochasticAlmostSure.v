@@ -26,7 +26,7 @@
     RobbinsSiegmund; Measure SigmaAlgebra, MeasurableMap, Borel, Measure,
     MeasurableReal, Integrable, IndicatorReal, AlmostEverywhere; Analysis
     Sequences, Series, ProductDivergent; Algebra Module, FreeModule;
-    LinearAlgebra DotProduct, EuclideanNorm; Reals Axioms, Ring, Order,
+    LinearAlgebra DotProduct, EuclideanNorm; Reals Axioms, Derived, Ring, Order,
     Inequalities; Numbers Linarith; Hierarchy Operations, Notations,
     Orders, HPropLattice, Subsets, RangeSum;
     HoTT Basics, Types, Truncations, ExcludedMiddle.
@@ -36,7 +36,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice
  Subsets RangeSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
