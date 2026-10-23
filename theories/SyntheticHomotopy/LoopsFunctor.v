@@ -8,7 +8,8 @@
 
     Re-proved from Coq-HoTT Pointed.Loops ([is0functor_loops],
     [is1functor_loops], [is0functor_iterated_loops],
-    [is1functor_iterated_loops]), whose functor laws are wild-category
+    [is1functor_iterated_loops], [unfold_iterated_loops'],
+    [unfold_iterated_fmap_loops]), whose functor laws are wild-category
     instances above the kernel line; here they are paths of pointed
     maps under [Funext], proved by reducing the pointing paths to
     reflexivity, and the action on loops is Algebra/OoGroup's
@@ -18,6 +19,7 @@
     1. The action on loops as a pointed map
     2. Its laws
     3. Iterated loops
+    4. Unfolding iterated loops
 
     Layer: SyntheticHomotopy.
     Dependencies: Algebra OoGroup; HoTT Basics, Types, Pointed.
@@ -25,7 +27,7 @@
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Pointed.Core Pointed.Loops.
+From HoTT Require Import Basics Types Pointed.Core Pointed.Loops Pointed.pEquiv.
 From Quince.Algebra Require Import OoGroup.
 
 Local Open Scope pointed_scope.
@@ -110,3 +112,54 @@ Section Iterated.
   Proof. exact (ap10 (ap pointed_fun (iloops_fun_idmap n)) p). Qed.
 
 End Iterated.
+
+(** * 4. Unfolding iterated loops *)
+
+(** [loops_fun] of an equivalence is an equivalence: [ap e] between
+    conjugations. *)
+Global Instance isequiv_loops_fun {X Y : pType} (e : X ->* Y) `{IsEquiv _ _ e}
+  : IsEquiv (loops_fun e).
+Proof.
+  pose proof (isequiv_compose (ap e (x := point X) (y := point X))
+                (fun q => q @ point_eq e)).
+  exact (isequiv_compose (fun p : loops X => ap e p @ point_eq e)
+           (fun q => (point_eq e)^ @ q)).
+Defined. (* data: the inverse, used by iloops_unfold's equivalence *)
+
+(** [Ω^(n+1) X] is [Ω (Ω^n X)]; [iloops_unfold n X] takes it to
+    [Ω^n (Ω X)], loops of the identity at each level. *)
+Fixpoint iloops_unfold (n : nat) (X : pType) : iterated_loops (S n) X ->* iterated_loops n (loops X)
+  := match n with
+     | O => pmap_idmap
+     | S n => ploops_fun (iloops_unfold n X)
+     end.
+
+Example iloops_unfold_one (X : pType) (p : iterated_loops 2 X)
+  : iloops_unfold 1 X p = loops_fun pmap_idmap p := idpath.
+
+Global Instance isequiv_iloops_unfold (n : nat) (X : pType) : IsEquiv (iloops_unfold n X).
+Proof.
+  induction n as [| n IH]; [exact _ |]. exact (isequiv_loops_fun (iloops_unfold n X)).
+Defined. (* data: the inverse of a pointed equivalence *)
+
+Definition pequiv_iloops_unfold (n : nat) (X : pType)
+  : iterated_loops (S n) X <~>* iterated_loops n (loops X)
+  := Build_pEquiv (iloops_unfold n X) _.
+
+Example pequiv_iloops_unfold_zero (X : pType) (p : loops X) : pequiv_iloops_unfold 0 X p = p
+  := idpath.
+
+Section Unfold.
+
+  Context `{Funext}.
+
+  (** The unfolding is natural: [Ω^(n+1) f] is [Ω^n (Ω f)]. *)
+  Lemma iloops_unfold_natural (n : nat) {X Y : pType} (f : X ->* Y)
+    : iloops_unfold n Y o* iloops_fun (S n) f = iloops_fun n (ploops_fun f) o* iloops_unfold n X.
+  Proof.
+    induction n as [| n IH].
+    - apply path_pforall. exact (pmap_postcompose_idmap _ @* (pmap_precompose_idmap _)^*).
+    - exact ((ploops_fun_compose _ _)^ @ ap ploops_fun IH @ ploops_fun_compose _ _).
+  Qed.
+
+End Unfold.

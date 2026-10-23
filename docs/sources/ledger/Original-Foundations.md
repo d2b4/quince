@@ -1,6 +1,6 @@
-# Original: hierarchy, numbers, reals, order theory, combinatorics, number theory, category theory, type theory and experiments
+# Original: hierarchy, numbers, reals, order theory, combinatorics, number theory, category theory, type theory, synthetic homotopy theory and experiments
 
-Rows for the original files (no upstream proof) under `theories/Smoke.v`, `theories/Hierarchy/`, `theories/Numbers/`, `theories/Reals/`, `theories/OrderTheory/`, `theories/Combinatorics/`, `theories/NumberTheory/`, `theories/Categories/`, `theories/TypeTheory/`, `theories/Experiments/`.
+Rows for the original files (no upstream proof) under `theories/Smoke.v`, `theories/Hierarchy/`, `theories/Numbers/`, `theories/Reals/`, `theories/OrderTheory/`, `theories/Combinatorics/`, `theories/NumberTheory/`, `theories/Categories/`, `theories/TypeTheory/`, `theories/SyntheticHomotopy/`, `theories/Experiments/`.
 Their history is in `Original.md`; the conventions are in
 `docs/sources/ledger.md`.
 
@@ -220,6 +220,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/NumberTheory/NatSqrt.v` | original (the integer square root by stepping up from `0`, `r² ≤ n < (r + 1)²`; a prime is not a square, so `⌊√p⌋² < p`; statements from Mathlib `Nat.sqrt_le'`, `Nat.lt_succ_sqrt'` in `Mathlib.Data.Nat.Sqrt`, read at `56a00585`) |
 | `theories/NumberTheory/Thue.v` | original (a pigeonhole for maps `Fin n → Fin k`, `k < n`, through `Combinatorics/FinInjective` and the kernel's `leq_inj_finite`; Thue's lemma, `u ≡ xv (mod p)` with `\|u\|, \|v\| ≤ ⌊√p⌋`, not both `0`, by the pairs of `Fin (m + 1) × Fin (m + 1)` through `Combinatorics/FinArith`) |
 | `theories/NumberTheory/TwoSquares.v` | original (Fermat's two-squares theorem for a prime with `p/2` even, from a square root of `−1` by `LegendreEuler` and Thue's lemma; statement from Mathlib `Nat.Prime.sq_add_sq` in `NumberTheory.SumTwoSquares`, read at `56a00585`, whose proof through the Gaussian integers is not followed) |
+| `theories/SyntheticHomotopy/HomotopyLESGroups.v` | original (the connecting map of the long exact sequence of homotopy groups a homomorphism from `π_2` on, as `ploops_fun` of a map, and the sequence exact as groups at its inner places; Coq-HoTT's `PiLES` stops at pointed sets) |
 
 Notes:
 

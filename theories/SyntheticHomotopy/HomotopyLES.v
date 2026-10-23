@@ -1,44 +1,45 @@
 (** The long exact sequence of homotopy groups of a fibre sequence. For
     a purely exact [F -> X -> Y] (the kernel's [IsExact purely], [F] the
     fibre of [f : X ->* Y]), the iterated loop maps [iloops_fun n i],
-    [iloops_fun n f] are purely exact again, and with the kernel's
-    connecting maps [Ω^(n+1) Y ->* Ω^n F] the truncated sequence
+    [iloops_fun n f] are purely exact again; with the connecting maps
+    [connecting_loops n : Ω^(n+1) Y ->* Ω^n F], [Ω^n] of the kernel's
+    [connecting_map i f] after unfolding [Ω^(n+1) Y] to [Ω^n (Ω Y)],
+    the truncated sequence
     [... -> π_(n+1) Y -> π_n F -> π_n X -> π_n Y -> ... -> π_0 Y] is
-    exact as pointed sets at every place, [Pi_les]. From [π_1] on, the
-    part [π_(n+1) F -> π_(n+1) X -> π_(n+1) Y] is exact as groups.
+    exact as pointed sets at every place, [Pi_les]. Its maps as group
+    homomorphisms are SyntheticHomotopy/HomotopyLESGroups.
 
     Re-proved from Coq-HoTT Homotopy.HomotopyGroup (section [PiLES]:
     [pi_carrier], [pi_connecting_map], [pi_les_fn], [Pi_les],
     [isexact_pi_fiber], [isexact_pi_total], [isexact_pi_base]) over the
     kernel's Homotopy.ExactSequence ([isexact_loops], [connecting_map],
-    [isexact_connect_R], [isexact_ptr_purely]). Upstream transports the
-    kernel's [Pi_les_pset] along pointed equivalences; here the
-    sequence is built on Quince's [pi_fmap] directly, each exactness
-    moved from the kernel's by a pointed homotopy, so that no
-    declaration of WildCat is named: the kernel's action of [loops] and
-    of [pTr 0] on a pointed map agrees with [ploops_fun] and [ptr0_fmap]
-    pointwise by reflexivity. That the connecting map is a homomorphism
-    is the next node of the map, (a3).
+    [isexact_connect_R], [isexact_ptr_purely], [isexact_equiv_i],
+    [isexact_equiv_fiber]). Upstream transports the kernel's
+    [Pi_les_pset] along pointed equivalences, its connecting map at
+    level [n] the kernel's connecting map of the [n]-fold looped
+    sequence; here the sequence is built on Quince's [pi_fmap]
+    directly, and the connecting map is the [n]-fold loops of the one
+    at level [0], so that it is a loop map from [n = 1] on. Each
+    exactness is moved from the kernel's by a pointed homotopy or
+    equivalence, so that no declaration of WildCat is named: the
+    kernel's action of [loops] and of [pTr 0] on a pointed map agrees
+    with [ploops_fun] and [ptr0_fmap] pointwise by reflexivity.
 
     Contents:
     1. Iterated loops of a fibre sequence
     2. Truncation
     3. The long exact sequence
-    4. Exactness as groups
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy LoopsFunctor, HomotopyGroup;
-    Algebra GroupExact; Hierarchy AlgebraStructures; HoTT Basics,
-    Types, Pointed, Truncations, Modalities, Homotopy.ExactSequence,
-    Homotopy.SuccessorStructure.
+    Dependencies: SyntheticHomotopy LoopsFunctor, HomotopyGroup; HoTT
+    Basics, Types, Pointed, Truncations, Modalities,
+    Homotopy.ExactSequence, Homotopy.SuccessorStructure.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Pointed.Core Pointed.Loops Pointed.pTrunc
+From HoTT Require Import Basics Types Pointed.Core Pointed.Loops Pointed.pTrunc Pointed.pEquiv
   Truncations.Core Modalities.Identity Homotopy.ExactSequence Homotopy.SuccessorStructure.
-From Quince.Hierarchy Require Import AlgebraStructures.
-From Quince.Algebra Require Import GroupExact.
 From Quince.SyntheticHomotopy Require Import LoopsFunctor HomotopyGroup.
 
 Local Open Scope pointed_scope.
@@ -104,30 +105,53 @@ Defined. (* data: an exactness witness, as the kernel's are *)
 Section PiLES.
   Context `{Univalence} {F X Y : pType} (i : F ->* X) (f : X ->* Y) `{IsExact purely F X Y i f}.
 
-  (** The connecting map [π_(n+1) Y ->* π_n F], the kernel's connecting
-      map of the [n]-fold looped sequence, truncated. *)
+  (** The connecting map of the [n]-fold looped sequence: [Ω^n] of the
+      kernel's [connecting_map i f : Ω Y ->* F], after [Ω^(n+1) Y] is
+      unfolded to [Ω^n (Ω Y)]. From [n = 1] it is [ploops_fun] of a
+      map, so it respects concatenation. *)
+  Definition connecting_loops (n : nat) : iterated_loops (S n) Y ->* iterated_loops n F
+    := iloops_fun n (connecting_map i f) o* iloops_unfold n Y.
+
+  Example connecting_loops_zero (p : loops Y) : connecting_loops 0 p = connecting_map i f p
+    := idpath.
+
+  (** [Ω Y -> F -> X] and [Ω X -> Ω Y -> F] are purely exact (the
+      kernel's [isexact_purely_fiberseq], [isexact_connect_R]), and so
+      are their [n]-fold loops. *)
+  Definition isexact_connecting_fiber (n : nat)
+    : IsExact purely (connecting_loops n) (iloops_fun n i)
+    := isexact_equiv_fiber purely _ _ (pequiv_iloops_unfold n Y)
+         (E := @isexact_iloops _ _ _ _ _ (isexact_purely_fiberseq (connect_fiberseq i f)) n).
+
+  Definition isexact_connecting_base (n : nat)
+    : IsExact purely (iloops_fun (S n) f) (connecting_loops n)
+    := @isexact_equiv_i purely _ _ _ _ _ (iloops_fun n (ploops_fun f)) (iloops_fun (S n) f)
+         (pequiv_iloops_unfold n X) (pequiv_iloops_unfold n Y)
+         (phomotopy_path (iloops_unfold_natural n f)) (iloops_fun n (connecting_map i f))
+         (@isexact_iloops _ _ _ _ _
+            (@isexact_homotopic_i purely _ _ _ _ _ (ploops_fun_kernel f) _
+               (isexact_connect_R i f)) n).
+
+  (** The connecting map [π_(n+1) Y ->* π_n F]. *)
   Definition pi_connecting_map (n : nat) : pi_pset (S n) Y ->* pi_pset n F
-    := ptr0_fmap (connecting_map (iloops_fun n i) (iloops_fun n f)).
+    := ptr0_fmap (connecting_loops n).
 
   Example pi_connecting_map_tr (n : nat) (p : iterated_loops (S n) Y)
-    : pi_connecting_map n (tr p) = tr (connecting_map (iloops_fun n i) (iloops_fun n f) p)
-    := idpath.
+    : pi_connecting_map n (tr p) = tr (connecting_loops n p) := idpath.
 
   (** The three exactness statements of each level, named after the
       space whose homotopy set sits in the middle. *)
 
   Definition isexact_pi_fiber (n : nat)
     : IsExact (Tr (-1)) (pi_connecting_map n) (pi_fmap n i)
-    := @isexact_ptr0_fmap _ _ _ _ _ _ (isexact_purely_fiberseq (connect_fiberseq _ _)).
+    := @isexact_ptr0_fmap _ _ _ _ _ _ (isexact_connecting_fiber n).
 
   Definition isexact_pi_total (n : nat) : IsExact (Tr (-1)) (pi_fmap n i) (pi_fmap n f)
     := isexact_ptr0_fmap (iloops_fun n i) (iloops_fun n f).
 
   Definition isexact_pi_base (n : nat)
     : IsExact (Tr (-1)) (pi_fmap (S n) f) (pi_connecting_map n)
-    := @isexact_ptr0_fmap _ _ _ _ _ _
-         (@isexact_homotopic_i purely _ _ _ _ _ (ploops_fun_kernel _) _
-            (isexact_connect_R (iloops_fun n i) (iloops_fun n f))).
+    := @isexact_ptr0_fmap _ _ _ _ _ _ (isexact_connecting_base n).
 
   Local Open Scope succ_scope.
 
@@ -164,19 +188,5 @@ Section PiLES.
 
   Example Pi_les_fn_total (n : nat) : les_fn Pi_les (n, inl (inr tt)) = pi_fmap n i
     := idpath.
-
-  (** * 4. Exactness as groups *)
-
-  (** [π_(n+1) F -> π_(n+1) X -> π_(n+1) Y] is exact as groups. *)
-  Lemma isgroupexact_pi (n : nat)
-    : IsGroupExact (eC := group_unit (pi_group n Y)) (pi_group_fmap n i) (pi_group_fmap n f).
-  Proof.
-    pose proof (isexact_pi_total (S n)) as E.
-    constructor.
-    - intro a. exact (cx_isexact (IsExact := E) a).
-    - intros b p.
-      pose proof (@center _ (conn_map_isexact (IsExact := E) (b; p))) as u.
-      strip_truncations. exact (tr (u.1; ap pr1 u.2)).
-  Qed.
 
 End PiLES.
