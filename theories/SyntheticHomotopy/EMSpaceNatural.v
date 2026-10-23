@@ -8,33 +8,36 @@
 
     Re-proved from Coq-HoTT (commit fd312335), module Homotopy.EMSpace,
     lines 156–222; the Coq-HoTT contributors. Upstream's
-    [ptr_loops_commutes] is stated for the kernel's [fmap loops];
-    [ptr_loops_ploops] states it for SyntheticHomotopy/LoopsFunctor's
-    [ploops_fun], and [ptr_natural] is [ptr_fmap_ptr] for
-    SyntheticHomotopy/EMSpaceFunctor's [ptr_fmap]; [fmap2 loops] is
+    [ptr_loops_commutes] and [ptr_natural] are SyntheticHomotopy/
+    PointedTruncLoops' and Hierarchy/PointedTrunc's, stated for
+    LoopsFunctor's [ploops_fun] and PointedTrunc's [ptr_fmap];
+    [fmap2 loops] is
     [ploops_fun_homotopic]; [pbloop_natural] is
     SyntheticHomotopy/ClassifyingSpaceFunctor's [bg_fmap_loops] pointed
     in a set; [fmap_pi_loops] is [iloops_unfold_inv_natural] here, from
     LoopsFunctor's [iloops_unfold_natural].
 
     Contents:
-    1. Truncation maps and loops
+    1. Loops of pointed homotopies
     2. The loop identification, natural
     3. Homotopy groups of [K(f, n+1)]
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy EMSpace, EMSpaceFunctor,
-    ClassifyingSpaceFunctor, ClassifyingSpaceHSpace, PointedSusp,
-    LoopsFunctor, Pi1, HomotopyGroup, PiSpheres; Algebra GroupHom,
-    SubgroupFactor; Hierarchy Monoid, AlgebraStructures; HoTT Basics, Types, Pointed
-    (Core, Loops, pEquiv, pTrunc), Truncations.Core.
+    Dependencies: SyntheticHomotopy PointedTruncLoops, EMSpace,
+    EMSpaceFunctor, ClassifyingSpaceFunctor, ClassifyingSpaceHSpace,
+    PointedSusp, LoopsFunctor, Pi1, HomotopyGroup, PiSpheres; Algebra
+    GroupHom, SubgroupFactor; Hierarchy PointedTrunc, Monoid,
+    AlgebraStructures; HoTT Basics, Types, Pointed (Core, Loops,
+    pEquiv), Truncations.Core.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From HoTT Require Import Pointed.Core Pointed.Loops Pointed.pEquiv Pointed.pTrunc.
+From HoTT Require Import Pointed.Core Pointed.Loops Pointed.pEquiv.
 From HoTT Require Import Truncations.Core.
+From Quince.Hierarchy Require Import PointedTrunc.
+From Quince.SyntheticHomotopy Require Import PointedTruncLoops.
 From Quince.Hierarchy Require Import Monoid AlgebraStructures.
 From Quince.Algebra Require Import GroupHom SubgroupFactor.
 From Quince.SyntheticHomotopy Require Import ClassifyingSpaceFunctor ClassifyingSpaceHSpace
@@ -42,26 +45,7 @@ From Quince.SyntheticHomotopy Require Import ClassifyingSpaceFunctor Classifying
 
 Local Open Scope pointed_scope.
 
-(** * 1. Truncation maps and loops *)
-
-Definition ptr_loops_ploops `{Univalence} (k : trunc_index) (Y : pType)
-  : ptr_loops k Y o* ptr ==* ploops_fun (@ptr k.+1 Y).
-Proof.
-  snapply Build_pHomotopy.
-  - intro p. exact (path_Tr_commutes _ _ _ _ p @ (concat_1p _ @ concat_p1 _)^).
-  - reflexivity.
-Defined. (* data: a pointed homotopy *)
-
-Definition ptr_fmap_ptr (k : trunc_index) {X Y : pType} (g : X ->* Y)
-  : ptr_fmap k g o* ptr ==* ptr o* g.
-Proof.
-  snapply Build_pHomotopy.
-  - reflexivity.
-  - pointed_reduce. reflexivity.
-Defined. (* data: a pointed homotopy *)
-
-Example ptr_fmap_ptr_apply (k : trunc_index) {X Y : pType} (g : X ->* Y) (x : X)
-  : ptr_fmap_ptr k g x = idpath := idpath.
+(** * 1. Loops of pointed homotopies *)
 
 Definition ploops_fun_homotopic `{Funext} {X Y : pType} {f g : X ->* Y} (h : f ==* g)
   : ploops_fun f ==* ploops_fun g
@@ -76,10 +60,10 @@ Definition loops_em_em_ptr_unit `{Univalence} (A : AbGroup) (n : nat)
   : pequiv_loops_em_em A (S n)
     ==* ploops_fun ptr o* loop_susp_unit K(group_of_abgroup A, S n).
 Proof.
-  refine (_ @* pmap_prewhisker _ (ptr_loops_ploops _ _)).
+  refine (_ @* pmap_prewhisker _ (ptr_loops_commutes _ _)).
   refine (_ @* (pmap_compose_assoc _ _ _)^*).
   napply pmap_postwhisker.
-  destruct n; exact (ptr_fmap_ptr _ _).
+  destruct n; exact (ptr_natural _ _).
 Defined. (* data: a pointed homotopy *)
 
 (** [K(f, n+1)] on loops is [K(f, n)]: a map of spectra. *)
@@ -97,7 +81,7 @@ Proof.
     refine (_ @* pmap_prewhisker _ (loops_em_em_ptr_unit B n)^*).
     refine ((pmap_compose_assoc _ _ _)^* @* _).
     refine (pmap_prewhisker _ (phomotopy_path (ploops_fun_compose _ _))^* @* _).
-    refine (pmap_prewhisker _ (ploops_fun_homotopic (ptr_fmap_ptr _ _)) @* _).
+    refine (pmap_prewhisker _ (ploops_fun_homotopic (ptr_natural _ _)) @* _).
     refine (pmap_prewhisker _ (phomotopy_path (ploops_fun_compose _ _)) @* _).
     refine (pmap_compose_assoc _ _ _ @* _).
     refine (pmap_postwhisker _ (loop_susp_unit_natural _)^* @* _).

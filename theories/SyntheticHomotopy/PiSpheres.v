@@ -23,16 +23,16 @@
     Layer: SyntheticHomotopy.
     Dependencies: SyntheticHomotopy LoopsFunctor, Pi1, HomotopyGroup;
     Algebra GroupHom, SubgroupFactor; Numbers Int; Hierarchy
-    Operations, Monoid, AlgebraStructures; HoTT Basics, Types, Pointed,
-    Truncations, Spaces.
+    PointedTrunc, Operations, Monoid, AlgebraStructures; HoTT Basics,
+    Types, Pointed, Truncations, Spaces.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Pointed.Core Pointed.Loops Pointed.pEquiv
-  Pointed.pTrunc.
+From HoTT Require Import Basics Types Pointed.Core Pointed.Loops Pointed.pEquiv.
 From HoTT Require Import Truncations.Core Truncations.Connectedness.
 From HoTT Require Import Spaces.Nat.Core Spaces.Int Spaces.Circle Spaces.Spheres.
+From Quince.Hierarchy Require Import PointedTrunc.
 From Quince.Hierarchy Require Import Operations Monoid AlgebraStructures.
 From Quince.Numbers Require Import Int.
 From Quince.Algebra Require Import GroupHom SubgroupFactor OoGroup.

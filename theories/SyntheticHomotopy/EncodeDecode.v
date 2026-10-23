@@ -17,14 +17,15 @@
     2. Loop spaces and truncated loop spaces
 
     Layer: SyntheticHomotopy.
-    Dependencies: HoTT Basics, Types, Pointed.Core, Pointed.Loops,
-    Pointed.pTrunc, Truncations.Core.
+    Dependencies: Hierarchy PointedTrunc; HoTT Basics, Types,
+    Pointed.Core, Pointed.Loops, Truncations.Core.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Pointed.Core Pointed.Loops Pointed.pTrunc
+From HoTT Require Import Basics Types Pointed.Core Pointed.Loops
   Truncations.Core.
+From Quince.Hierarchy Require Import PointedTrunc.
 
 (** * 1. Paths and truncated paths *)
 

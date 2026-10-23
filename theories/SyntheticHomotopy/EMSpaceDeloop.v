@@ -28,21 +28,22 @@
     Layer: SyntheticHomotopy.
     Dependencies: SyntheticHomotopy EMSpace, EMSpaceFunctor,
     EMSpaceNatural, HomotopyGroupConnMap, HomotopyGroup,
-    WhiteheadsPrinciple, ClassifyingSpaceAdjoint, ClassifyingSpaceHSpace,
-    PointedSusp, LoopSuspAdjoint, LoopsFunctor; Algebra GroupHom;
-    Hierarchy Monoid, AlgebraStructures; HoTT Basics, Types, Pointed
-    (Core, pMap, Loops, pEquiv, pTrunc), Homotopy.Suspension,
-    Truncations (Core, Connectedness, SeparatedTrunc), Modalities
-    (ReflectiveSubuniverse, Descent).
+    WhiteheadsPrinciple, ClassifyingSpaceAdjoint,
+    ClassifyingSpaceHSpace, PointedSusp, LoopSuspAdjoint, LoopsFunctor;
+    Algebra GroupHom; Hierarchy PointedTrunc, Monoid, AlgebraStructures;
+    HoTT Basics, Types, Pointed (Core, Loops, pEquiv),
+    Homotopy.Suspension, Truncations (Core, Connectedness,
+    SeparatedTrunc), Modalities (ReflectiveSubuniverse, Descent).
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From HoTT Require Import Pointed.Core Pointed.pMap Pointed.Loops Pointed.pEquiv Pointed.pTrunc
+From HoTT Require Import Pointed.Core Pointed.Loops Pointed.pEquiv
   Homotopy.Suspension.
 From HoTT Require Import Truncations.Core Truncations.Connectedness Truncations.SeparatedTrunc.
 From HoTT Require Import Modalities.ReflectiveSubuniverse Modalities.Descent.
+From Quince.Hierarchy Require Import PointedTrunc.
 From Quince.Hierarchy Require Import Monoid AlgebraStructures.
 From Quince.Algebra Require Import GroupHom.
 From Quince.SyntheticHomotopy Require Import ClassifyingSpaceAdjoint ClassifyingSpaceHSpace

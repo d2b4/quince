@@ -22,15 +22,16 @@
     3. Functoriality
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy LoopsFunctor, Pi1; Algebra
-    GroupHom, OoGroup; Hierarchy Operations, Notations, Monoid,
+    Dependencies: SyntheticHomotopy LoopsFunctor, Pi1; Algebra GroupHom,
+    OoGroup; Hierarchy PointedTrunc, Operations, Notations, Monoid,
     AlgebraStructures; HoTT Basics, Types, Pointed, Truncations.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Pointed.Core Pointed.Loops Pointed.pTrunc
+From HoTT Require Import Basics Types Pointed.Core Pointed.Loops
   Truncations.Core.
+From Quince.Hierarchy Require Import PointedTrunc.
 From Quince.Hierarchy Require Import Operations Notations Monoid AlgebraStructures.
 From Quince.Algebra Require Import GroupHom OoGroup.
 From Quince.SyntheticHomotopy Require Import LoopsFunctor Pi1.

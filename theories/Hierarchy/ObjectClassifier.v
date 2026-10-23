@@ -25,15 +25,15 @@
     5. Examples
 
     Layer: Hierarchy.
-    Dependencies: HoTT Basics, Types, HFiber, Limits.Pullback,
-    Pointed (Core, pMap, pEquiv), Truncations (Core, Connectedness),
+    Dependencies: HoTT Basics, Types, HFiber, Limits.Pullback, Pointed
+    (Core, pEquiv), Truncations (Core, Connectedness),
     Modalities.ReflectiveSubuniverse; Hierarchy PointedFiber.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types HFiber Limits.Pullback.
-From HoTT Require Import Pointed.Core Pointed.pMap Pointed.pEquiv.
+From HoTT Require Import Pointed.Core Pointed.pEquiv.
 From HoTT Require Import Truncations.Core Truncations.Connectedness.
 From HoTT Require Import Modalities.ReflectiveSubuniverse.
 From Quince.Hierarchy Require Import PointedFiber.

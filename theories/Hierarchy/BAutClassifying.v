@@ -18,7 +18,7 @@
     2. Examples
 
     Layer: Hierarchy.
-    Dependencies: HoTT Basics, Types, Pointed (Core, pMap, pEquiv),
+    Dependencies: HoTT Basics, Types, Pointed (Core, pEquiv),
     Truncations (Core, Connectedness), Modalities.ReflectiveSubuniverse,
     Homotopy.ExactSequence; Hierarchy/PointedFiber, ObjectClassifier,
     BAut.
@@ -26,7 +26,7 @@
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Pointed.Core Pointed.pMap Pointed.pEquiv.
+From HoTT Require Import Basics Types Pointed.Core Pointed.pEquiv.
 From HoTT Require Import Truncations.Core Truncations.Connectedness.
 From HoTT Require Import Modalities.ReflectiveSubuniverse Homotopy.ExactSequence.
 From Quince.Hierarchy Require Import PointedFiber ObjectClassifier BAut.

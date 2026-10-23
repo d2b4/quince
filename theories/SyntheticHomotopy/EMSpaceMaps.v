@@ -29,16 +29,17 @@
     Dependencies: SyntheticHomotopy EMSpace, EMSpaceFunctor,
     EMSpaceNatural, EMSpaceUnique, ClassifyingSpaceHom,
     ClassifyingSpaceHSpace, PointedSusp, LoopSuspAdjoint, LoopsFunctor,
-    HomotopyGroup; Algebra GroupHom, SubgroupFactor; Hierarchy Monoid,
-    AlgebraStructures; HoTT Basics, Types, Pointed (Core, Loops, pEquiv,
-    pTrunc), Truncations (Core, Connectedness).
+    HomotopyGroup; Algebra GroupHom, SubgroupFactor; Hierarchy
+    PointedTrunc, Monoid, AlgebraStructures; HoTT Basics, Types, Pointed
+    (Core, Loops, pEquiv), Truncations (Core, Connectedness).
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From HoTT Require Import Pointed.Core Pointed.Loops Pointed.pEquiv Pointed.pTrunc.
+From HoTT Require Import Pointed.Core Pointed.Loops Pointed.pEquiv.
 From HoTT Require Import Truncations.Core Truncations.Connectedness.
+From Quince.Hierarchy Require Import PointedTrunc.
 From Quince.Hierarchy Require Import Monoid AlgebraStructures.
 From Quince.Algebra Require Import GroupHom SubgroupFactor.
 From Quince.SyntheticHomotopy Require Import ClassifyingSpaceHom ClassifyingSpaceHSpace PointedSusp
@@ -77,7 +78,7 @@ Section HomPMap.
     refine (pmap_postwhisker _ (loop_susp_unit_natural _) @* _).
     refine ((pmap_compose_assoc _ _ _)^* @* _).
     refine (pmap_prewhisker _ (phomotopy_path (ploops_fun_compose _ _))^* @* _).
-    exact (pmap_prewhisker _ (ploops_fun_homotopic (ptr_fmap_ptr _ _))^*).
+    exact (pmap_prewhisker _ (ploops_fun_homotopic (ptr_natural _ _))^*).
   Defined. (* data: a pointed homotopy *)
 
   Global Instance isequiv_em_fmap (n : nat) : IsEquiv (em_fmap_hom (S n)).

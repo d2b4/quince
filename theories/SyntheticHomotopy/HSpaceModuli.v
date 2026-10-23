@@ -29,15 +29,13 @@
     Layer: SyntheticHomotopy.
     Dependencies: Quince Hierarchy Operations, Notations;
     SyntheticHomotopy HSpace, HSpaceCoherent, HSpacePointwise,
-    PointedSection,
-    EvaluationFibration; HoTT Basics, Types, Pointed.Core,
-    Pointed.pEquiv, Pointed.pMap.
+    PointedSection, EvaluationFibration; HoTT Basics, Types,
+    Pointed.Core, Pointed.pEquiv.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Pointed.Core Pointed.pEquiv
-  Pointed.pMap.
+From HoTT Require Import Basics Types Pointed.Core Pointed.pEquiv.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.SyntheticHomotopy Require Import HSpace HSpaceCoherent
   HSpacePointwise PointedSection EvaluationFibration.

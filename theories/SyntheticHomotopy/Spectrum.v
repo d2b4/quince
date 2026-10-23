@@ -7,7 +7,9 @@
     Re-proved from Coq-HoTT (commit fd312335), module Spectra.Spectrum;
     the Coq-HoTT contributors. The module is outside the closed core of
     Coq-HoTT (docs/standards/kernel.md). Upstream imports the aggregator
-    [Pointed]; here only its core modules and pTrunc.
+    [Pointed]; here only its core modules and
+    Hierarchy/PointedTrunc and SyntheticHomotopy/PointedTruncLoops, the
+    re-proof of its [pTrunc].
 
     Contents:
     1. Prespectra and spectra
@@ -15,14 +17,17 @@
     3. Examples
 
     Layer: SyntheticHomotopy.
-    Dependencies: HoTT Basics, Types, Pointed (Core, Loops, pEquiv,
-    pTrunc), Truncations.Core.
+    Dependencies: SyntheticHomotopy PointedTruncLoops; Hierarchy
+    PointedTrunc; HoTT Basics, Types, Pointed (Core, Loops, pEquiv),
+    Truncations.Core.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From HoTT Require Import Pointed.Core Pointed.Loops Pointed.pEquiv Pointed.pTrunc.
+From HoTT Require Import Pointed.Core Pointed.Loops Pointed.pEquiv.
+From Quince.Hierarchy Require Import PointedTrunc.
+From Quince.SyntheticHomotopy Require Import PointedTruncLoops.
 
 
 Local Open Scope nat_scope.

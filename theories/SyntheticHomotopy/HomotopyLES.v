@@ -31,15 +31,17 @@
     3. The long exact sequence
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy LoopsFunctor, HomotopyGroup; HoTT
-    Basics, Types, Pointed, Truncations, Modalities,
-    Homotopy.ExactSequence, Homotopy.SuccessorStructure.
+    Dependencies: Hierarchy PointedTrunc; SyntheticHomotopy
+    LoopsFunctor, HomotopyGroup; HoTT Basics, Types, Pointed,
+    Truncations, Modalities, Homotopy.ExactSequence,
+    Homotopy.SuccessorStructure.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Pointed.Core Pointed.Loops Pointed.pTrunc Pointed.pEquiv
+From HoTT Require Import Basics Types Pointed.Core Pointed.Loops Pointed.pEquiv
   Truncations.Core Modalities.Identity Homotopy.ExactSequence Homotopy.SuccessorStructure.
+From Quince.Hierarchy Require Import PointedTrunc.
 From Quince.SyntheticHomotopy Require Import LoopsFunctor HomotopyGroup.
 
 Local Open Scope pointed_scope.

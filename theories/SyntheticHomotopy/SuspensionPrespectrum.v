@@ -35,19 +35,20 @@
     4. Connective prespectra
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy Spectrum, PrespectrumMap,
-    LoopsFunctor, PointedSusp, LoopSuspAdjoint; HoTT Basics, Types,
-    Pointed (Core, Loops, pEquiv, pTrunc), Homotopy.Suspension,
+    Dependencies: Hierarchy PointedTrunc; SyntheticHomotopy Spectrum,
+    PrespectrumMap, LoopsFunctor, PointedSusp, LoopSuspAdjoint; HoTT
+    Basics, Types, Pointed (Core, Loops, pEquiv), Homotopy.Suspension,
     Truncations (Core, Connectedness), Spaces.Spheres.
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 
 From HoTT Require Import Basics Types.
-From HoTT Require Import Pointed.Core Pointed.Loops Pointed.pEquiv Pointed.pTrunc.
+From HoTT Require Import Pointed.Core Pointed.Loops Pointed.pEquiv.
 From HoTT Require Import Homotopy.Suspension.
 From HoTT Require Import Truncations.Core Truncations.Connectedness.
 From HoTT Require Import Spaces.Spheres.
+From Quince.Hierarchy Require Import PointedTrunc.
 From Quince.SyntheticHomotopy Require Import
   Spectrum PrespectrumMap LoopsFunctor PointedSusp LoopSuspAdjoint.
 

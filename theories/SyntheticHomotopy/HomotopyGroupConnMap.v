@@ -27,17 +27,18 @@
     Layer: SyntheticHomotopy.
     Dependencies: SyntheticHomotopy LoopsFunctor, Pi1, HomotopyGroup,
     WhiteheadsPrinciple; Algebra GroupHom, SubgroupFactor; Hierarchy
-    Monoid, AlgebraStructures; HoTT Basics, Types, HFiber, Pointed
-    (Core, Loops, pTrunc), Truncations (Core, Connectedness,
+    PointedTrunc, Monoid, AlgebraStructures; HoTT Basics, Types, HFiber,
+    Pointed (Core, Loops), Truncations (Core, Connectedness,
     SeparatedTrunc), Modalities (ReflectiveSubuniverse, Modality),
     Universes.HSet.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types HFiber Pointed.Core Pointed.Loops Pointed.pTrunc.
+From HoTT Require Import Basics Types HFiber Pointed.Core Pointed.Loops.
 From HoTT Require Import Truncations.Core Truncations.Connectedness Truncations.SeparatedTrunc.
 From HoTT Require Import Modalities.ReflectiveSubuniverse Modalities.Modality Universes.HSet.
+From Quince.Hierarchy Require Import PointedTrunc.
 From Quince.Hierarchy Require Import Monoid AlgebraStructures.
 From Quince.Algebra Require Import GroupHom SubgroupFactor.
 From Quince.SyntheticHomotopy Require Import LoopsFunctor Pi1 HomotopyGroup

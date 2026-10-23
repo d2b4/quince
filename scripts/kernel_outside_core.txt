@@ -84,11 +84,11 @@ Modalities/Separated	239	-
 Modalities/Topological	129	-
 Pointed	9	loaded	aggregator
 Pointed/pFiber	171	loaded
-Pointed/pMap	193	imported
+Pointed/pMap	193	loaded
 Pointed/pModality	62	loaded
 Pointed/pSect	54	loaded
 Pointed/pSusp	273	loaded
-Pointed/pTrunc	161	imported
+Pointed/pTrunc	161	loaded
 Projective	151	imported
 Spaces/BAut/Bool	392	-
 Spaces/BAut/Bool/IncoherentIdempotent	45	-

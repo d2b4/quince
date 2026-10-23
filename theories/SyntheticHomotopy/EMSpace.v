@@ -27,19 +27,22 @@
     4. Homotopy groups and the H-space structure
 
     Layer: SyntheticHomotopy.
-    Dependencies: SyntheticHomotopy ClassifyingSpace,
+    Dependencies: SyntheticHomotopy PointedTruncLoops, ClassifyingSpace,
     ClassifyingSpaceLoops, ClassifyingSpaceHSpace, PointedSusp, Hopf,
     HSpace, HSpaceCoherent, LoopsFunctor, Pi1, HomotopyGroup, PiSpheres;
-    Algebra GroupHom, SubgroupFactor; Hierarchy Operations, Notations,
-    Monoid, AlgebraStructures; HoTT Basics, Types, Pointed (Core, Loops,
-    pEquiv, pTrunc), Truncations (Core, Connectedness).
+    Algebra GroupHom, SubgroupFactor; Hierarchy PointedTrunc,
+    Operations, Notations, Monoid, AlgebraStructures; HoTT Basics,
+    Types, Pointed (Core, Loops, pEquiv), Truncations (Core,
+    Connectedness).
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.
-From HoTT Require Import Pointed.Core Pointed.Loops Pointed.pEquiv Pointed.pTrunc.
+From HoTT Require Import Pointed.Core Pointed.Loops Pointed.pEquiv.
 From HoTT Require Import Homotopy.Suspension Truncations.Core Truncations.Connectedness.
+From Quince.Hierarchy Require Import PointedTrunc.
+From Quince.SyntheticHomotopy Require Import PointedTruncLoops.
 From Quince.Hierarchy Require Import Operations Notations Monoid AlgebraStructures.
 From Quince.Algebra Require Import GroupHom SubgroupFactor.
 From Quince.SyntheticHomotopy Require Import ClassifyingSpace ClassifyingSpaceLoops
