@@ -155,7 +155,7 @@ maintain status columns. Pitfalls met while proving are in
   rows appended to sections 5, 6, 7, 11, 12 and 13. Their chapter and
   section numbers not marked † in `docs/literature/` are from memory:
   check each against the work before a file header cites it.
-- 2026-10-21: `Probability/CentralLimit` (293 lines) and
+- 2026-10-21 (known defect S6-21 since 2026-10-23): `Probability/CentralLimit` (293 lines) and
   `LindebergBound` (268) pass the 250-line guideline a little, since the
   fix of S6-17 (2026-10-22) shares the one-term bounds in `SteinRow`: `CentralLimit`'s `abs_moment_le` (`E |X| ≤ 1` when
   `E X² = 1`) and `LindebergBound`'s `abs_le_tail` and

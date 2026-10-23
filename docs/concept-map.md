@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-23, when section 32's Constant maps and spectra landed (conditionally constant maps, maps out of truncations into sets, spectra; the kernel's `Truncations/Constant` no longer imported; projective types and excluded middle split off). Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-23, when the review of section 6 recorded S6-21. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -730,4 +730,20 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+- **S6-21** (review of section 6, 2026-10-23). Two files of the central
+  limit theorem pass the 250-line guideline and split by subject, as the
+  backlog line of 2026-10-21 notes: `Probability/CentralLimit` (294
+  lines) holds the normalised sum, `abs_moment_le` and the 110-line
+  `stein_step` beside the theorem `clt_bound` and `central_limit`, and
+  `Probability/LindebergBound` (268) holds two bounds with no
+  probability in them, `abs_le_tail` (pointwise, `|f x| ≤ ε + f x² 1{|f|>ε}
+  / ε`) and the 40-line `taylor_remainder_split` (over `R` alone), beside
+  the Lindeberg row bound. Fixing it gains files of one subject each and
+  lets the next central limit row (a rate, or Lindeberg–Feller's
+  converse) import the step without the theorem. Nothing outside
+  `Probability/Lindeberg` imports either file. Fix in one batch: move
+  `normalized_sum`, `abs_moment_le` and `stein_step` into a new
+  `Probability/SteinStep` that `CentralLimit` imports, and
+  `abs_le_tail` and `taylor_remainder_split` into a new file that
+  `LindebergBound` imports, keeping every statement; then delete the
+  backlog line.
