@@ -6,8 +6,8 @@
     Re-proved from Coq-HoTT Analysis.Locator ([locator_limit]; the
     module names no author). Coq-HoTT's limits are of sequences with a
     modulus of Cauchy convergence; here they are of the Cauchy
-    approximations of [Numbers/ConstructiveReals], maps from the
-    positive rationals.
+    approximations of Numbers/Premetric, in the closeness
+    [closeness_cof] of Numbers/ConstructiveReals.
 
     Layer: Numbers.
     Dependencies: Locator, LocatorArith, Int, Rationals, RationalsField,
@@ -28,7 +28,7 @@ From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoi
   ConstructiveOrderedField OrderedRing OrderedField.
 From Quince.Numbers Require Import Int Rationals RationalsField RationalsOrder
   RationalsOrderedField RationalsMinMax RationalsConstructive RationalsTactic QPos
-  OfQConstructive ConstructiveReals Linarith Locator LocatorArith.
+  OfQConstructive ConstructiveReals Premetric Linarith Locator LocatorArith.
 Local Open Scope hierarchy_scope.
 
 Section Limits.
@@ -37,15 +37,15 @@ Section Limits.
 
   (** With [ε] a third of [r - q] and [δ] half of [ε], [x δ] is within
       [ε] of the limit; locate [x δ] at [q + ε < r - ε]. *)
-  Definition locator_limit (xs : Qpos -> F) (ls : forall e, locator (xs e)) (y : F)
-    (lim : IsLimit xs y)
+  Definition locator_limit (xs : Approximation F) (ls : forall e, locator (xs e)) (y : F)
+    (lim : IsApproxLimit xs y)
     : locator y.
   Proof.
     intros q r p.
     pose (e := qpos_third (qpos_diff q r p)).
     pose (d := qpos_half e).
     destruct (lim d d) as [c1 c2].
-    assert (de : d.1 + d.1 = e.1) by exact (ap pr1 (qpos_split2 e))^.
+    assert (de : (qpos_plus d d).1 = e.1) by exact (ap pr1 (qpos_split2 e))^.
     rewrite de in c1, c2.
     assert (s : q + e.1 < r - e.1).
     { cbn. unfold Q_three. linarith. }
@@ -69,7 +69,8 @@ Section Examples.
 
   Example locator_limit_Q
     : locator (F := Q) (cof_of_Q (frac 1 2 tt))
-    := locator_limit (fun _ => cof_of_Q (frac 1 2 tt)) (fun _ => locator_of_Q _) _
-         (islimit_const _).
+    := locator_limit (@const_approximation Q _ (ispremetric_cof iscofarchimedean_Q) _)
+         (fun _ => locator_of_Q _) _
+         (@approx_limit_const Q _ (ispremetric_cof iscofarchimedean_Q) _).
 
 End Examples.

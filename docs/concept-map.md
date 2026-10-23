@@ -76,7 +76,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Reals, constructed (d2): the field, and the cuts an `IsArchimedeanField` instance | present | Quince `Numbers/CutsRing`, `CutsField` (under `ExcludedMiddle`); HoTT Book section 11.2, statements only |
 | Reals, constructed (e): completeness of the cuts, discharging the axiom of `Reals/Completeness` in the model | present | Quince `Numbers/CutsComplete` (under `ExcludedMiddle`); HoTT Book section 11.2; needs (d) |
 | Reals, constructed (f): the model as one record: `RealsModel`, one field per axiom of `Reals/Axioms` and `Reals/Completeness`, inhabited by the axioms and by the cuts | present | Quince `Hierarchy/CompleteField`, `Reals/Model`, `Numbers/CutsModel` (`cuts_model`, under `ExcludedMiddle` and `Univalence`; it needs `Int` and `Q` at `Set`, so that the field and the bound meet on one `Cut`); original |
-| Reals, constructive (a): an interface without decidable trichotomy: an Archimedean `IsConstructiveOrderedField` (section 9) that is Cauchy complete | present | Quince `Numbers/OfQConstructive` (the rationals in the field), `ConstructiveReals` (`IsConstructiveReals`, a proposition since limits are unique); original; HoTT Book Definitions 11.2.7, 11.2.10, section 11.3.4, statements only |
+| Reals, constructive (a): an interface without decidable trichotomy: an Archimedean `IsConstructiveOrderedField` (section 9) that is Cauchy complete | present | Quince `Numbers/OfQConstructive` (the rationals in the field), `ConstructiveReals` (`IsConstructiveReals`, a proposition since limits are unique; an Archimedean field a premetric space, its limits those of `Numbers/Premetric`); original; HoTT Book Definitions 11.2.7, 11.2.10, section 11.3.4, statements only |
 | Reals, constructive (b): the cuts an instance of (a)'s field without `ExcludedMiddle`: apartness and pseudo-order on cuts, the field over the apartness | absent | Original over the cut files; HoTT Book (11.2.3), Theorems 11.2.4, 11.2.8, Definition 11.2.7, statements only; needs (a); [hint](hints/02-numbers.md) |
 | Reals, constructive (c): Cauchy completeness of the cuts without `ExcludedMiddle` | absent | Original; HoTT Book Lemma 11.2.2, Theorems 11.2.6, 11.2.12, Definition 11.2.10, statements only; needs (b); [hint](hints/02-numbers.md) |
 | Reals, constructive (d): a first consumer over (a): an approximate intermediate value theorem (for every `ε > 0` a point `x` with `abs (f x) < ε`) | present | Quince `Numbers/ApproxIVTSteps`, `ApproxIVT` (over any Archimedean constructive ordered field, by a finite partition); original; HoTT Book Exercise 11.13 |
@@ -729,24 +729,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 Found by the fourth section 2 review (2026-10-22).
 
-- **S2-10. Cauchy approximations and their limits are defined twice.**
-  `Numbers/ConstructiveReals` (2026-10-21) defines `close e a b` on a
-  constructive ordered field, `IsCauchyApprox`, `IsLimit`,
-  `limit_unique` and the interface's `cr_limit` over them;
-  `Numbers/Premetric` (2026-10-22, Coq-HoTT `premetric`) defines the
-  general `Closeness`, `Approximation`, `IsApproxLimit` and
-  `approx_limit_unique`, the same conditions for any premetric space,
-  with `IsApproxLimit x l` being `IsLimit x l` with its arguments
-  swapped. Fixing it gains one notion of limit, so the constructive
-  reals inherit the premetric rows' products, Lipschitz maps and
-  `lipschitz_lim`. Builds on it: `Numbers/LocatorLimit` and
-  `OfQConstructive`'s consumers through `IsConstructiveReals`, and the
-  absent row Reals, constructive (c), whose Cauchy completeness would
-  otherwise pick one of the two. Fix: make `close` a `Closeness`
-  instance of a constructive ordered field (a premetric space under
-  `IsCofArchimedean`), state `cr_limit` with `Approximation` and
-  `IsApproxLimit`, and derive `limit_unique` from
-  `approx_limit_unique`; drop `IsCauchyApprox` and `IsLimit`.
 - **S2-11. `Reals/Axioms` is over the line guideline (280 lines) and
   splits by subject.** Its sections 4 to 6 (about 90 lines: derived
   ring properties, the non-strict order `Rle` and derived order facts

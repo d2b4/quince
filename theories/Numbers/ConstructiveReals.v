@@ -2,15 +2,17 @@
     ordered field in which every Cauchy approximation has a limit,
     with no decidable trichotomy. Two elements are [e]-close when each
     is below the other plus [e], the absolute value of their difference
-    being below [e] in a field with absolute values. A Cauchy
-    approximation is a map [x] from the positive rationals with [x δ]
-    and [x ε] [(δ + ε)]-close; [l] is its limit when [x ε] and [l] are
-    [(ε + θ)]-close for all [ε], [θ]. A field is Archimedean when a
-    rational lies strictly between any two elements one below the
-    other. In an Archimedean field a Cauchy approximation has at most
-    one limit, so Cauchy completeness, which gives the limit itself,
-    is a property; the constant approximation has its value as limit;
-    and the rationals are Archimedean.
+    being below [e] in a field with absolute values; at a positive
+    rational this is the closeness [closeness_cof] of a premetric
+    space (Numbers/Premetric), whose Cauchy approximations and limits
+    the interface uses. A field is Archimedean when a rational lies
+    strictly between any two elements one below the other; an
+    Archimedean field is a premetric space, separated and rounded by
+    rationals between its elements. So a Cauchy approximation has at
+    most one limit, Cauchy completeness, which gives the limit itself,
+    is a property, and the constant approximation has its value as
+    limit. The rationals are Archimedean, and there the closeness is
+    Numbers/PremetricQ's.
 
     Original. HoTT Book (first edition, current online build)
     Definition 11.2.7 (ordered field), the paragraph before Theorem
@@ -22,19 +24,20 @@
 
     Contents:
     1. Closeness
-    2. Cauchy approximations, limits and the Archimedean property
-    3. The interface [IsConstructiveReals]
-    4. Limits are unique
+    2. The Archimedean property
+    3. An Archimedean field is a premetric space
+    4. The interface [IsConstructiveReals]; limits are unique
     5. The rationals
 
     Layer: Numbers.
     Dependencies: Int, Rationals, RationalsRing, RationalsField,
     RationalsOrder, RationalsOrderedField, RationalsTactic,
-    RationalsMinMax, RationalsConstructive, OfQConstructive, QPos, Hierarchy
+    RationalsMinMax, RationalsConstructive, OfQConstructive, QPos,
+    Linarith, Premetric, PremetricQ; Hierarchy
     Operations, Notations, Orders, Apartness, Monoid, Group, Ring, ApartRing,
     Field, ConstructiveField, PseudoOrder, PseudoOrderedRing,
     ConstructiveOrderedField, OrderedRing, OrderedField; HoTT Basics,
-    Types, Truncations; Stdlib Setoid, Field.
+    Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -43,8 +46,8 @@ From Quince.Hierarchy Require Import Operations Notations Orders Apartness Monoi
   Field ConstructiveField PseudoOrder PseudoOrderedRing ConstructiveOrderedField OrderedRing
   OrderedField.
 From Quince.Numbers Require Import Int Rationals RationalsRing RationalsField RationalsOrder
-  RationalsOrderedField RationalsTactic RationalsMinMax RationalsConstructive OfQConstructive QPos.
-From Stdlib Require Import Setoid Field.
+  RationalsOrderedField RationalsTactic RationalsMinMax RationalsConstructive OfQConstructive QPos
+  Linarith Premetric PremetricQ.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Closeness *)
@@ -71,104 +74,148 @@ Section Closeness.
     pose proof (lt_plus_pos a _ (cof_of_Q_pos e p)) as q. exact (q, q).
   Qed.
 
-  (** * 2. Cauchy approximations, limits and the Archimedean property *)
+  (** Closeness at a positive rational [e] is [close e.1], the
+      closeness of a premetric space. At [Q] it is not
+      Numbers/PremetricQ's [closeness_Q], which instance search takes
+      first; [within_cof_Q] shows that the two agree. *)
+  Global Instance closeness_cof : Closeness F | 100 := fun e a b => close e.1 a b.
 
-  Definition IsCauchyApprox (x : Qpos -> F) : Type
-    := forall d e : Qpos, close (d.1 + e.1) (x d) (x e).
-
-  Definition IsLimit (x : Qpos -> F) (l : F) : Type
-    := forall e t : Qpos, close (e.1 + t.1) (x e) l.
+  (** * 2. The Archimedean property *)
 
   Definition IsCofArchimedean : Type
     := forall a b : F, a < b -> merely { q : Q & prod (a < cof_of_Q q) (cof_of_Q q < b) }.
-
-  Lemma iscauchyapprox_const `{Funext} (c : F) : IsCauchyApprox (fun _ => c).
-  Proof. intros d e. exact (close_refl _ (qpos_plus d e).2 c). Qed.
-
-  Lemma islimit_const `{Funext} (c : F) : IsLimit (fun _ => c) c.
-  Proof. intros e t. exact (close_refl _ (qpos_plus e t).2 c). Qed.
 
 End Closeness.
 
 Arguments IsCofArchimedean F {_ _ _ _ _ _ _ _ _ _ _ _}.
 
-(** * 3. The interface [IsConstructiveReals] *)
+(** * 3. An Archimedean field is a premetric space *)
+
+Section PreMetric.
+
+  Context `{Funext} {F : Type} `{IsConstructiveOrderedField F}.
+
+  Lemma lt_plus_of_sub_lt (a b x : F) (p : a - b < x) : a < b + x.
+  Proof.
+    refine (transport (fun w => w < b + x) (abgroup_op_inv_cancel (op := plus) b a) _).
+    exact (pseudo_ordered_ring_plus_lt_l b _ _ p).
+  Qed.
+
+  Lemma sub_lt_of_lt_plus (a b x : F) (p : a < b + x) : a - b < x.
+  Proof.
+    apply (pseudo_plus_lt_cancel_l b).
+    exact (transport (fun w => w < b + x) (abgroup_op_inv_cancel (op := plus) b a)^ p).
+  Qed.
+
+  Lemma close_lt_mono (d e : Q) (a b : F) (p : d < e) (c : a < b + cof_of_Q d)
+    : a < b + cof_of_Q e.
+  Proof. exact (HoTT.Basics.Overture.transitivity c (pseudo_ordered_ring_plus_lt_l b _ _ (cof_of_Q_lt d e p))). Qed.
+
+  Lemma close_mono (d e : Q) (a b : F) (p : d < e) (c : close d a b) : close e a b.
+  Proof. exact (close_lt_mono d e a b p (fst c), close_lt_mono d e b a p (snd c)). Qed.
+
+  Lemma close_triangular_lt (e d : Q) (u v w : F)
+    (p : u < v + cof_of_Q e) (q : v < w + cof_of_Q d)
+    : u < w + cof_of_Q (e + d).
+  Proof.
+    refine (transport (fun t => u < t) _
+              (HoTT.Basics.Overture.transitivity p (pseudo_plus_lt_r _ _ (cof_of_Q e) q))).
+    refine ((sg_assoc (op := plus) _ _ _)^ @ ap (plus w) _).
+    exact (abgroup_comm _ _ @ (cof_of_Q_plus e d)^).
+  Qed.
+
+  (** Below [b] by every positive rational, [a] is not above [b]: a
+      rational [q] below [a - b] would give [a < b + q < a]. *)
+  Lemma not_lt_of_close_all (arch : IsCofArchimedean F) (a b : F)
+    (c : forall e : Qpos, a < b + cof_of_Q e.1) : ~ (b < a).
+  Proof.
+    intro lt.
+    refine (Trunc_rec _ (arch 0 (a - b) (fst (pseudo_lt_minus_pos b a) lt))).
+    intros [q [q0 qa]].
+    pose proof (transport (fun w => b + cof_of_Q q < w) (abgroup_op_inv_cancel (op := plus) b a)
+                  (pseudo_ordered_ring_plus_lt_l b _ _ qa)) as r.
+    exact (pseudo_order_antisym _ _ (c (q; cof_of_Q_pos_reflect q q0), r)).
+  Qed.
+
+  Context (arch : IsCofArchimedean F).
+
+  (** For [a] within [e] of [b], rationals [q1] above [a - b] and [q2]
+      above [b - a], both below [e]; the larger of [q1], [q2] and
+      [e / 2] is a smaller index at which they are close. *)
+  Lemma close_rounded (e : Qpos) (a b : F) (c : close e.1 a b)
+    : merely { d : Qpos & { d' : Qpos & prod (e = qpos_plus d d') (close d.1 a b) } }.
+  Proof.
+    destruct c as [c1 c2].
+    pose proof (arch _ _ (sub_lt_of_lt_plus _ _ _ c1)) as m1.
+    pose proof (arch _ _ (sub_lt_of_lt_plus _ _ _ c2)) as m2.
+    strip_truncations. destruct m1 as [q1 [l1 u1]], m2 as [q2 [l2 u2]].
+    apply cof_of_Q_lt_reflect in u1, u2.
+    set (m := Q_max (Q_max q1 q2) (qpos_half e).1).
+    assert (mpos : 0 < m).
+    { exact (Q_lt_le_trans _ _ _ (qpos_half e).2 (Q_le_max_r _ _)). }
+    assert (me : m < e.1).
+    { apply Q_max_lt; [ exact (Q_max_lt _ _ _ u1 u2) | ].
+      clear m mpos. destruct e as [e ep]. cbn. unfold Q_two. linarith. }
+    apply tr. exists (m; mpos). exists (qpos_diff m e.1 me). split.
+    - exact (path_qpos (d := e) (e := qpos_plus (m; mpos) (qpos_diff m e.1 me)) (qpos_diff_pr m e.1 me)).
+    - split; apply lt_plus_of_sub_lt; cbn.
+      + exact (pseudo_lt_le_trans _ _ _ l1
+                 (cof_of_Q_le _ _ (Q_le_trans _ _ _ (Q_le_max_l _ _) (Q_le_max_l _ _)))).
+      + exact (pseudo_lt_le_trans _ _ _ l2
+                 (cof_of_Q_le _ _ (Q_le_trans _ _ _ (Q_le_max_r _ _) (Q_le_max_l _ _)))).
+  Qed.
+
+  Definition ispremetric_cof : IsPreMetric F.
+  Proof.
+    split.
+    - intros e a b. exact _.
+    - intros e a. exact (close_refl e.1 e.2 a).
+    - intros e a b. exact (close_sym e.1 a b).
+    - intros a b c.
+      exact (nlt_antisym a b (not_lt_of_close_all arch b a (fun e => snd (c e)))
+               (not_lt_of_close_all arch a b (fun e => fst (c e)))).
+    - intros u v w e d p q.
+      exact (close_triangular_lt _ _ _ _ _ (fst p) (fst q),
+             transport (fun t => w < u + cof_of_Q t) (abgroup_comm d.1 e.1)
+               (close_triangular_lt _ _ _ _ _ (snd q) (snd p))).
+    - intros e u v. split; [ exact (close_rounded e u v) | ].
+      intro m. strip_truncations. destruct m as [d [d' [p c]]].
+      refine (transport (fun t => close t.1 u v) p^ (close_mono d.1 _ u v _ c)).
+      destruct d' as [d' dp]. cbn. linarith.
+  Qed.
+
+End PreMetric.
+
+(** * 4. The interface [IsConstructiveReals]; limits are unique *)
 
 Class IsConstructiveReals (F : Type)
   `{Plus F, Mult F, Zero F, One F, Neg F, Apart F} `{!Recip F} `{Le F, Lt F, Meet F, Join F} := {
   cr_field :: IsConstructiveOrderedField F ;
   cr_archimedean : IsCofArchimedean F ;
-  cr_limit : forall x : Qpos -> F, IsCauchyApprox x -> { l : F & IsLimit x l } }.
+  cr_limit : forall x : Approximation F, { l : F & IsApproxLimit x l } }.
 
-(** * 4. Limits are unique *)
-
-Lemma Q_quarter_pos (q : Q) (p : 0 < q) : 0 < q / Q_two / Q_two.
-Proof.
-  exact (strict_ordered_ring_mult_pos _ _ (strict_ordered_ring_mult_pos _ _ p Q_half_pos)
-           Q_half_pos).
-Qed.
-
-Lemma Q_quarters (q : Q) : let e := q / Q_two / Q_two in (e + e) + (e + e) = q.
-Proof. unfold Q_two. apply Qeq_paths. field. exact Q_two_Qneq. Qed.
-
-Section Uniqueness.
-
-  Context `{Funext} {F : Type} `{IsConstructiveOrderedField F}.
-
-  (** If [l < l'], a rational [q] lies between [0] and [l' - l]; at a
-      quarter [e] of it, [l' < x e + (e + e) < l + q < l']. *)
-  Lemma limit_not_lt (arch : IsCofArchimedean F) (x : Qpos -> F) (l l' : F)
-    (p : IsLimit x l) (p' : IsLimit x l')
-    : ~ (l < l').
-  Proof.
-    intro lt.
-    refine (Trunc_rec _ (arch 0 (l' - l) (fst (pseudo_lt_minus_pos l l') lt))).
-    intros [q [q0 ql]].
-    pose (ep := (q / Q_two / Q_two; Q_quarter_pos q (cof_of_Q_pos_reflect q q0)) : Qpos).
-    pose proof (fst (p ep ep)) as c1. pose proof (snd (p' ep ep)) as c2. cbn in c1, c2.
-    set (c := cof_of_Q (ep.1 + ep.1)) in *.
-    pose proof (HoTT.Basics.Overture.transitivity c2 (pseudo_plus_lt_r _ _ c c1)) as r1.
-    assert (e2 : l + c + c = l + cof_of_Q q).
-    { refine ((sg_assoc (op := plus) _ _ _)^ @ ap (plus l) _).
-      exact ((cof_of_Q_plus _ _)^ @ ap cof_of_Q (Q_quarters q)). }
-    pose proof (transport (fun w => _ < w) (abgroup_op_inv_cancel (op := plus) l l')
-                  (pseudo_ordered_ring_plus_lt_l l _ _ ql)) as r2.
-    exact (pseudo_order_antisym _ _ (transport (fun w => l' < w) e2 r1, r2)).
-  Qed.
-
-  Lemma limit_unique (arch : IsCofArchimedean F) (x : Qpos -> F) (l l' : F)
-    (p : IsLimit x l) (p' : IsLimit x l')
-    : l = l'.
-  Proof. exact (nlt_antisym l l' (limit_not_lt arch x l l' p p') (limit_not_lt arch x l' l p' p)). Qed.
-
-  Lemma ishprop_limit (arch : IsCofArchimedean F) (x : Qpos -> F)
-    : IsHProp { l : F & IsLimit x l }.
-  Proof.
-    apply hprop_allpath. intros [l p] [l' p'].
-    apply path_sigma_hprop. exact (limit_unique arch x l l' p p').
-  Qed.
-
-End Uniqueness.
+Global Instance ispremetric_cr `{Funext} {F : Type} `{IsConstructiveReals F}
+  : IsPreMetric F
+  := ispremetric_cof cr_archimedean.
 
 (** Cauchy completeness gives the limit itself, but the limit is
-    unique, so being the constructive reals is a property. *)
+    unique (Numbers/Premetric's [approx_limit_unique]), so being the
+    constructive reals is a property. *)
 Global Instance ishprop_isconstructivereals `{Funext} (F : Type)
   `{Plus F, Mult F, Zero F, One F, Neg F, Apart F} `{!Recip F} `{Le F, Lt F, Meet F, Join F}
   : IsHProp (IsConstructiveReals F).
 Proof.
   apply hprop_allpath. intros [a1 a2 a3] [b1 b2 b3].
   destruct (path_ishprop a1 b1), (path_ishprop a2 b2).
-  apply ap. apply path_forall; intro x. apply path_forall; intro c.
-  pose proof (ishprop_limit a2 x). apply path_ishprop.
+  apply ap. apply path_forall; intro x.
+  pose proof (ispremetric_cof a2). pose proof (ishprop_approx_limit x). apply path_ishprop.
 Qed.
 
 (** In the constructive reals the limit of a constant approximation
     is its value. *)
 Lemma cr_limit_const `{Funext} {F : Type} `{IsConstructiveReals F} (c : F)
-  : (cr_limit (fun _ => c) (iscauchyapprox_const c)).1 = c.
-Proof.
-  exact (limit_unique cr_archimedean _ _ _ (cr_limit _ _).2 (islimit_const c)).
-Qed.
+  : (cr_limit (const_approximation c)).1 = c.
+Proof. exact (approx_limit_unique _ _ _ (cr_limit _).2 (approx_limit_const c)). Qed.
 
 (** * 5. The rationals *)
 
@@ -187,14 +234,21 @@ Example close_Q `{Funext}
       (frac 1 2 tt) 0 (frac 1 3 tt)
   := (idpath, idpath).
 
-(** A constant approximation is a Cauchy approximation and converges
-    to its value. *)
-Example iscauchyapprox_const_Q `{Funext}
-  : @IsCauchyApprox Q _ _ _ _ _ apart_Q recip_Q _ _ Q_meet Q_join isconstructiveorderedfield_Q
-      (fun _ => frac 1 3 tt)
-  := iscauchyapprox_const _.
+(** At [Q] the closeness of the ordered field is Numbers/PremetricQ's:
+    [q < r + e] and [r < q + e] exactly when [- e < q - r < e]. *)
+Lemma within_cof_Q `{Funext} (e : Qpos) (q r : Q)
+  : @within Q (@closeness_cof Q _ _ _ _ _ apart_Q recip_Q _ _ Q_meet Q_join
+                 isconstructiveorderedfield_Q) e q r
+    <-> within e q r.
+Proof.
+  unfold within, closeness_cof, close, closeness_Q. rewrite !cof_of_Q_Q.
+  split; intros [a b]; split; linarith.
+Qed.
 
-Example islimit_const_Q `{Funext}
-  : @IsLimit Q _ _ _ _ _ apart_Q recip_Q _ _ Q_meet Q_join isconstructiveorderedfield_Q
-      (fun _ => frac 1 3 tt) (frac 1 3 tt)
-  := islimit_const _.
+(** The constant approximation at [1/3] converges to [1/3]. *)
+Example approx_limit_const_Q `{Funext}
+  : @IsApproxLimit Q (@closeness_cof Q _ _ _ _ _ apart_Q recip_Q _ _ Q_meet Q_join
+                        isconstructiveorderedfield_Q)
+      (@const_approximation Q _ (ispremetric_cof iscofarchimedean_Q) (frac 1 3 tt))
+      (frac 1 3 tt)
+  := @approx_limit_const Q _ (ispremetric_cof iscofarchimedean_Q) _.

@@ -5,9 +5,10 @@
     give [within (e + d) u w]) and rounded ([within e u v] exactly when
     it holds at some [d] with [e = d + d']). A premetric space is a
     set. Cauchy approximations, their limits, and Cauchy completeness;
-    closeness at [e] gives closeness at any larger [d]; a Cauchy
-    approximation has at most one limit; and closeness passes through
-    approximations to their limits.
+    a constant approximation converges to its value; closeness at [e]
+    gives closeness at any larger [d]; a Cauchy approximation has at
+    most one limit, so having one is a proposition; and closeness
+    passes through approximations to their limits.
 
     Re-proved from Coq-HoTT Classes.theory.premetric ([Closeness],
     [Separated], [Triangular], [Rounded], [PreMetric], [premetric_hset],
@@ -112,6 +113,10 @@ Class IsCauchyComplete (A : Type) `{Closeness A} `{Lim A}
 Definition const_approximation {A : Type} `{IsPreMetric A} (a : A) : Approximation A
   := {| approximate := fun _ => a ; approx_within := fun d e => premetric_refl _ a |}.
 
+Definition approx_limit_const {A : Type} `{IsPreMetric A} (a : A)
+  : IsApproxLimit (const_approximation a) a
+  := fun e d => premetric_refl _ a.
+
 Example const_approximation_value {A : Type} `{IsPreMetric A} (a : A) (e : Qpos)
   : const_approximation a e = a := idpath.
 
@@ -153,6 +158,14 @@ Section Limits.
     { apply path_qpos. cbn. unfold Q_two. q_field. exact Q_two_Qneq. }
     refine (transport (fun t => within t l1 l2) r _).
     exact (within_triangular _ (x q) _ _ _ (premetric_symm _ (E1 q q)) (E2 q q)).
+  Qed.
+
+  (** So having a limit is a proposition. *)
+  Lemma ishprop_approx_limit `{Funext} (x : Approximation A)
+    : IsHProp { l : A & IsApproxLimit x l }.
+  Proof.
+    apply hprop_allpath. intros [l1 E1] [l2 E2].
+    apply path_sigma_hprop. exact (approx_limit_unique x l1 l2 E1 E2).
   Qed.
 
   Lemma within_through_approx0 (y : Approximation A) (ly : A) (E1 : IsApproxLimit y ly)

@@ -270,18 +270,18 @@ Lemma close_cut (e : Q) (a b : Cut)
     <-> prod (merely {r : Q & prod (upper a r) (lower b (r - e))})
              (merely {r : Q & prod (upper b r) (lower a (r - e))}).
 Theorem iscofarchimedean_cut : IsCofArchimedean Cut.
-Definition lim_lower (x : Qpos -> Cut) (q : Q) : HProp
+Definition lim_lower (x : Approximation Cut) (q : Q) : HProp
   := Build_HProp (merely {e : Qpos & {t : Qpos & lower (x e) (q + e.1 + t.1)}}).
-Definition lim_upper (x : Qpos -> Cut) (r : Q) : HProp
+Definition lim_upper (x : Approximation Cut) (r : Q) : HProp
   := Build_HProp (merely {e : Qpos & {t : Qpos & upper (x e) (r - e.1 - t.1)}}).
-Lemma lim_disjoint (x : Qpos -> Cut) (hx : IsCauchyApprox x) (q : Q)
+Lemma lim_disjoint (x : Approximation Cut) (q : Q)
   : lim_lower x q -> lim_upper x q -> Empty.
-Lemma lim_located (x : Qpos -> Cut) (q r : Q) (p : q < r)
+Lemma lim_located (x : Approximation Cut) (q r : Q) (p : q < r)
   : merely (lim_lower x q + lim_upper x r).
-Definition cut_lim (x : Qpos -> Cut) (hx : IsCauchyApprox x) : Cut.
-Lemma cut_lim_lower (x : Qpos -> Cut) (hx : IsCauchyApprox x) (q : Q)
-  : lower (cut_lim x hx) q = lim_lower x q.
-Theorem islimit_cut_lim (x : Qpos -> Cut) (hx : IsCauchyApprox x) : IsLimit x (cut_lim x hx).
+Definition cut_lim (x : Approximation Cut) : Cut.
+Lemma cut_lim_lower (x : Approximation Cut) (q : Q)
+  : lower (cut_lim x) q = lim_lower x q.
+Theorem islimit_cut_lim (x : Approximation Cut) : IsApproxLimit x (cut_lim x).
 Definition isconstructivereals_cut : IsConstructiveReals Cut.
 ```
 
@@ -301,10 +301,15 @@ instance, since today's classes take the total `Inv`. After gap 1 and
 - `Numbers/CutsOrder`: `Q_cut_lt`, `Q_cut_lt_inv`, `Q_cut_le`.
 - `Numbers/QPos` (since 2026-10-22): `Qpos`, `qpos_plus`, `path_qpos`,
   `qpos_half`, `qpos_diff`.
-- `Numbers/ConstructiveReals`: `close`,
-  `IsCauchyApprox`, `IsLimit`, `IsCofArchimedean`, `Q_quarter_pos`,
-  `Q_quarters`, and `limit_unique` (the limit is unique, so the
-  instance is a proposition).
+- `Numbers/ConstructiveReals`: `close`, its premetric closeness
+  `closeness_cof` (`within e a b` is `close e.1 a b`),
+  `IsCofArchimedean`, and `ispremetric_cof` (since 2026-10-23, known
+  defect S2-10).
+- `Numbers/Premetric`: `Approximation` (the Cauchy condition is its
+  field `approx_within`), `IsApproxLimit` (`IsApproxLimit x l` is
+  `within (e + d) (x d) l` for all `e`, `d`), and
+  `approx_limit_unique` (the limit is unique, so the instance is a
+  proposition).
 - `Numbers/OfQConstructive`: `cof_of_Q_frac`, `cof_of_Q_Q`, and the
   ring-map laws of `cof_of_Q`.
 - `Numbers/RationalsTactic`: `Q_mid`, `Q_mid_lt_l`, `Q_mid_lt_r`,
