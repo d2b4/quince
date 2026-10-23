@@ -310,6 +310,9 @@
 | HoTT.Misc.BarInduction (barinduction_empty to LPO_barinduction) | `theories/Topology/BarInductionTypes.v` | 328 | mechanical [259] |
 | HoTT.Misc.FanTheorem | `theories/Topology/FanTheorem.v` | 95 | mechanical [260] |
 | HoTT.Misc.CompactTypes (section Uniform_Search) | `theories/Topology/UniformSearch.v` | 434 | adapted [261] |
+| HoTT.Pointed.Loops (is0functor_loops, is1functor_loops, is0functor_iterated_loops, is1functor_iterated_loops) | `theories/SyntheticHomotopy/LoopsFunctor.v` | 465 | reproved [262] |
+| HoTT.Homotopy.HomotopyGroup (Pi1, is0functor_pi1, is1functor_pi1) | `theories/SyntheticHomotopy/Pi1.v` | 465 | reproved [263] |
+| HoTT.Homotopy.HomotopyGroup (Pi, pi_succ, ishset_pi, commutative_pi, is0functor_pi, fmap_pi_succ, is1functor_pi, pPi) | `theories/SyntheticHomotopy/HomotopyGroup.v` | 465 | reproved [264] |
 
 Notes:
 
@@ -581,3 +584,6 @@ Coq-HoTT's law classes.
 259. (restated: `issigcompact_barinduction` concludes `IsSigmaCompact` of `Combinatorics/CompactTypes`, and `LPO_barinduction` takes the principle as an explicit argument; `BI_sig_family` is `bar_sig_family`)
 260. (restated: continuity is `Topology/UStructure`'s, with paths in `Bool` as a local instance; `uc_theorem_family` is `fan_uc_family`)
 261. (restated: uniform searchability asks for a modulus `IsUModulus n P` rather than uniform continuity into `Type` with its trivial structure, of which the proof uses level `0` only; follows Martín Escardó's TypeTopology `UniformSearch`, as upstream says)
+262. (restated: the functor laws of `loops` and `iterated_loops`, wild-category instances upstream (`Pointed` is kernel, the laws' `fmap` is `WildCat`'s), are paths of pointed maps under `Funext`; the action on loops is section 9's `loops_fun` (`Algebra/OoGroup`), made a pointed map with a transparent pointing path so the laws compute at the constant loop; 2026-10-23)
+263. (restated: on `Hierarchy/AlgebraStructures`' `Group` and `Algebra/GroupHom`'s `IsGroupHom`; the operations by recursion on the truncation, so they compute on `tr`; the functor laws pointwise; 2026-10-23)
+264. (restated: upstream's `Pi n : HomotopyGroup_type n` is split into the pointed sets `pi_pset n`, the groups `pi_group n` (`π_(n+1)`) and the abelian groups `pi_abgroup n` (`π_(n+2)`, an `AbGroup` where upstream only proves `Commutative`); functoriality on elements under `Funext`; `pi_prod`, `isequiv_pi_connmap`, `pi_Tr`, `pi_loops` and the rest of the module are not ported here, `PiLES` being the node (a2); 2026-10-23)

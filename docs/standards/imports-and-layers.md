@@ -62,6 +62,7 @@ except `StatsBook/`.
 | `Fourier/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Complex/`, `Functional/`, `Fourier/` |
 | `PDE/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Complex/`, `Functional/`, `Differential/`, `Fourier/`, `PDE/` |
 | `Synthetic/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/`, `Categories/`, `Synthetic/` |
+| `SyntheticHomotopy/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/`, `Categories/`, `SyntheticHomotopy/` |
 | `AnalyticCombinatorics/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/`, `NumberTheory/`, `Reals/`, `Analysis/`, `LinearAlgebra/`, `Topology/`, `Probability/`, `Complex/`, `AnalyticCombinatorics/` |
 | `Experiments/` | anything; nothing imports `Experiments/` |
 
