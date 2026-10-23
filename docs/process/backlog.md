@@ -190,8 +190,10 @@ maintain status columns. Pitfalls met while proving are in
   (`Homotopy/Join/Core`, `JoinSusp`), all outside the closed core and
   not marked `imported`; their section 32 rows (H-spaces, Joins, and
   Suspensions … Blakers–Massey) come after section 31's rows. The
-  joins are re-proved (Join core, and Joins (b), 2026-10-23); the
-  H-spaces and Blakers–Massey rows remain. Either
+  joins are re-proved (Join core, and Joins (b), 2026-10-23), and so
+  are `HSpace/Core`, `Coherent` and `HSpaceS1` (H-spaces (a),
+  2026-10-23; `Hopf` imports the aggregator `HSpace`, whose `Moduli`
+  is H-spaces (b)); the Blakers–Massey row remains. Either
   the owner moves those rows ahead of (d2) and (d3), or (d2) and (d3)
   wait for them; until then the selection rule passes over them.
 - 2026-10-23: `SyntheticHomotopy/QuasiIdempotent`'s header cites
