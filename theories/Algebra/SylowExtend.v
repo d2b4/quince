@@ -15,7 +15,7 @@
     copied.
 
     Contents:
-    1. [H] acting on its cosets
+    1. A subgroup acting
     2. The fixed cosets are [N(H)/H]
     3. [p] divides the order of [N(H)/H]
     4. A subgroup of order [pⁿ⁺¹] above [H]
@@ -38,6 +38,29 @@ From Quince.Algebra Require Import Subgroup NormalSubgroup NormalClosure Quotien
   Lagrange GroupAction OrbitStabiliser OrbitCount PGroup Cauchy PrimeCyclic SubgroupLift Normaliser.
 
 Local Open Scope nat_scope.
+
+(** * 1. A subgroup acting *)
+
+Section SubgroupAct.
+  Context {A X : Type} {op : A -> A -> A} {e : A} {inv : A -> A} `{!IsGroup op e inv}
+    (Q : A -> Type) `{!IsSubgroup op e inv Q} (act : A -> X -> X) `{!IsAction op e act}.
+
+  (** The group of [Q] acting through [act]. *)
+  Definition subgroup_act (u : subgroup_carrier Q) : X -> X := act u.1.
+
+  (** Not an instance: with [action_set] it would send the search for
+      [IsHSet X] round a loop, as [isaction_trivial] would. *)
+  Definition isaction_subgroup_act : IsAction (subgroup_mul Q) (subgroup_one Q) subgroup_act.
+  Proof.
+    constructor.
+    - exact (action_set (act := act)).
+    - exact (action_unit act).
+    - intros u v. exact (action_op act u.1 v.1).
+  Defined. (* data: an instance whose fields are computed with *)
+
+  Example subgroup_act_apply (u : subgroup_carrier Q) (x : X) : subgroup_act u x = act u.1 x
+    := idpath.
+End SubgroupAct.
 
 (** A subgroup with [k] elements. *)
 Definition subgroup_of_order {A : Type} (op : A -> A -> A) (e : A) (inv : A -> A) (k : nat) : Type
@@ -64,17 +87,10 @@ Section Extend.
   Local Instance decidable_H (x : A) : Decidable (H x)
     := decidable_subgroup (op := op) (e := e) (inv := inv) H x.
 
-  (** * 1. [H] acting on its cosets *)
+  Local Notation hact := (subgroup_act H (coset_act (e := e) H)).
 
-  Definition hact (u : subgroup_carrier H) : C -> C := coset_act (e := e) H u.1.
-
-  Global Instance isaction_hact : IsAction (subgroup_mul H) (subgroup_one H) hact.
-  Proof.
-    constructor.
-    - exact _.
-    - exact (action_unit (coset_act (e := e) H)).
-    - intros u v. exact (action_op (coset_act (e := e) H) u.1 v.1).
-  Defined. (* data: an instance whose fields are computed with *)
+  Local Instance isaction_hact : IsAction (subgroup_mul H) (subgroup_one H) hact
+    := isaction_subgroup_act H (coset_act (e := e) H).
 
   Example hact_class (u : subgroup_carrier H) (x : A) : hact u (lc x) = lc (op u.1 x) := idpath.
 

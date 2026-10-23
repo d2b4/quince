@@ -36,8 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-22, when section 9's Group structure (b), Sylow's
-first theorem, landed and Sylow II and III became rows (b2) and (b3). Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-22, when section 9's Group structure (b2), Sylow's
+second theorem, landed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -328,7 +328,7 @@ The theory of the structures whose predicates section 1 defines.
 | Short exact sequences of abelian groups (b4): `Hom(Z, A) ≅ A`, the integers projective, and `Ext¹(Z/n, A) ≅ A/n` for `n ≠ 0` | present | Quince `Algebra/AbIntHom`, `AbExtCyclic`; Coq-HoTT `Algebra.AbSES.SixTerm` (from `cyclic'`), `Algebra.AbGroups.Z`, `Algebra.AbGroups.FreeAbelianGroup`; Coq-HoTT inventory node 18; needs (b3) |
 | Group structure (a): `p`-groups: the class equation, and Cauchy's theorem | present | Quince `Combinatorics/ClassCount`, `Algebra/OrbitCount`, `ClassEquation`, `PGroup` (`p`-groups by their order), `CauchyTuples`, `CauchyRotation`, `Cauchy` (McKay's argument); original, Mathlib `GroupTheory.ClassEquation`, `PGroup`, `Perm.Cycle.Type` for the statement shapes; needs the finite-groups row (cosets, Lagrange, actions and orbit-stabiliser); owner decision 2026-10-22 |
 | Group structure (b): Sylow's first theorem: subgroups of every prime-power order dividing `\|G\|`, each above a given smaller one; Sylow subgroups exist (split from Sylow I–III 2026-10-22) | present | Quince `Combinatorics/ClassCount`, `Algebra/PrimeCyclic`, `SubgroupLift`, `Normaliser`, `SylowExtend`, `Sylow` (original; Mathlib `GroupTheory.Sylow` for statements and proof plan); needs (a); owner decision 2026-10-22 |
-| Group structure (b2): Sylow's second theorem: every `p`-subgroup lies in a conjugate of each Sylow `p`-subgroup, and the Sylow `p`-subgroups are conjugate | absent | Mathlib (Apache-2.0, kept so; gate passed, `docs/sources/ledger/Mathlib.md`), `GroupTheory.Sylow` (`exists_le_conj`-style fixed coset of a `p`-group acting on `G/P`); needs (b); owner decision 2026-10-22 |
+| Group structure (b2): Sylow's second theorem: every `p`-subgroup lies in a conjugate of each Sylow `p`-subgroup, and the Sylow `p`-subgroups are conjugate | present | Quince `Algebra/SylowExtend` (`subgroup_act`), `ConjugateSubgroup`, `SylowConjugate` (original, by the fixed coset; Mathlib `GroupTheory.Sylow`, `IsPGroup.exists_le_sylow` and `Sylow.isPretransitive_of_finite`, for the statements); needs (b); owner decision 2026-10-22 |
 | Group structure (b3): Sylow's third theorem: the number of Sylow `p`-subgroups is `1` modulo `p` and divides the index of one | absent | Mathlib (Apache-2.0, kept so; gate passed, `docs/sources/ledger/Mathlib.md`), `GroupTheory.Sylow` (`card_sylow_modEq_one`, `card_sylow_dvd_index`); needs (b2) and a finite type of subgroups (decidable subsets); owner decision 2026-10-22 |
 | Group structure (c): composition series and the Jordan–Hölder theorem | absent | Mathlib (Apache-2.0, kept so; gate passed, `docs/sources/ledger/Mathlib.md`), `Order.JordanHolder`; needs the normal-subgroups row (quotients and the isomorphism theorems); owner decision 2026-10-22 |
 | Group structure (d): solvable and nilpotent groups, over Groups (b)'s commutator subgroup | absent | Mathlib (Apache-2.0, kept so; gate passed, `docs/sources/ledger/Mathlib.md`), `GroupTheory.Solvable`, `Nilpotent`; needs Groups (b) and the normal-subgroups row; owner decision 2026-10-22 |
