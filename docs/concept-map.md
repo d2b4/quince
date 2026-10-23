@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-23, when known defect S1-8 was fixed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-23, when known defect S1-9 was fixed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -728,13 +728,4 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S1-9** (review of section 1, 2026-10-23). `Hierarchy/Ring` states
-  cancellation in an integral domain on the left only
-  (`intdom_mult_cancel_l`), and the zero-product law's forms with one
-  factor known nonzero not at all; so `Algebra/PolyRoots`
-  (`intdom_cancel_r`: `x * y = 0`, `y <> 0` give `x = 0`) and
-  `NumberTheory/GaussLemma` (`zmod_mult_cancel_r`, right cancellation
-  over a decidable field, through `isintegraldomain_isdecfield`'s
-  field) prove them locally. Fix, one batch: `intdom_mult_cancel_r`
-  and the two one-factor-nonzero forms in `Hierarchy/Ring`'s
-  integral-domain section, and the two local lemmas replaced.
+None open.

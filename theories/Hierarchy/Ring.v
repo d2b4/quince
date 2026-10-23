@@ -175,6 +175,25 @@ Section IntegralDomainLemmas.
     - exact (group_cancel_r (op := plus) (- b) a b (eab @ (group_inv_r (op := plus) b)^)).
   Qed.
 
+  Lemma intdom_mult_cancel_r (x a b : A) (nx : x <> 0) (e : a * x = b * x) : a = b.
+  Proof.
+    apply (intdom_mult_cancel_l x a b nx).
+    exact (cring_mult_comm x a @ e @ cring_mult_comm b x).
+  Qed.
+
+  (** The zero-product law with one factor known nonzero. *)
+  Lemma intdom_zero_product_l (x y : A) (nx : x <> 0) (p : x * y = 0) : y = 0.
+  Proof.
+    refine (Trunc_rec _ (intdom_zero_product x y p)).
+    intros [ex | ey]; [elim (nx ex) | exact ey].
+  Qed.
+
+  Lemma intdom_zero_product_r (x y : A) (ny : y <> 0) (p : x * y = 0) : x = 0.
+  Proof.
+    refine (Trunc_rec _ (intdom_zero_product x y p)).
+    intros [ex | ey]; [exact ex | elim (ny ey)].
+  Qed.
+
 End IntegralDomainLemmas.
 
 (** * 5. Examples on [Bool] *)

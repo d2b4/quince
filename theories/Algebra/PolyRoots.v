@@ -142,12 +142,6 @@ Section Roots.
     intros x [p | []]. destruct p. rewrite eval_linear_factor. cring_paths.
   Qed.
 
-  Lemma intdom_cancel_r (x y : R) (p : x * y = 0) (q : y <> 0) : x = 0.
-  Proof.
-    pose proof (intdom_zero_product x y p) as m. strip_truncations.
-    destruct m as [a | b]; [exact a | destruct (q b)].
-  Qed.
-
   Theorem roots_in_length (l : list R) (hl : list_nodup l)
     : forall (n : nat) (F : P), deg_lt F (S n) -> F <> 0 -> roots_in F l -> (length l <= n)%nat.
   Proof.
@@ -163,11 +157,11 @@ Section Roots.
     destruct n as [| n].
     - destruct (nQ (deg_lt_zero_path Q hQ)).
     - apply leq_succ. apply (IH hl n Q hQ nQ). intros x i.
-      apply (intdom_cancel_r _ (x - a)).
-      + rewrite <- eval_linear_factor, <- eval_mult, <- f. exact (r x (inr i)).
+      apply (intdom_zero_product_r _ (x - a)).
       + intro z. apply na. assert (p : a = x).
         { refine (_ @ (ap (fun w => w + a) z)^ @ _); cring_paths. }
         destruct p. exact i.
+      + rewrite <- eval_linear_factor, <- eval_mult, <- f. exact (r x (inr i)).
   Qed.
 
 End Roots.

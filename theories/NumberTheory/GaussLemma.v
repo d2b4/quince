@@ -46,6 +46,8 @@ Section Gauss.
   Local Instance iscommutativemonoid_mult_zmod : IsCommutativeMonoid (A := zmod P) mult one
     := iscommutativemonoid_mult_iscommutativering.
 
+  Local Instance isintegraldomain_zmod : IsIntegralDomain (zmod P) := isintegraldomain_isdecfield.
+
   (** * 1. Products over [Fin n] *)
 
   Lemma prod_npow_sum (c : zmod P) (n : nat) (g : Fin n -> nat)
@@ -63,14 +65,6 @@ Section Gauss.
     - exact (hg _ z2).
   Qed.
 
-  Lemma zmod_mult_cancel_r (x y c : zmod P) (nc : c <> 0) (e : x * c = y * c) : x = y.
-  Proof.
-    assert (z : (x - y) * c = 0).
-    { refine (_ @ ap (fun w => w - y * c) e @ group_inv_r (op := plus) _). cring_paths. }
-    destruct (decfield_zero_product_dec _ _ z) as [z1 | z2]. 2: elim (nc z2).
-    refine ((_ : x = (x - y) + y) @ ap (fun w => w + y) z1 @ monoid_unit_l _). cring_paths.
-  Qed.
-
   (** * 2. Gauss's lemma *)
 
   Context (a : Int) (na : ~ multiples_of P a).
@@ -79,7 +73,7 @@ Section Gauss.
   Lemma gauss_product : npow (zmod_class P a) h = npow (- one) (gauss_count p a).
   Proof.
     destruct (fold_perm p hp a na) as [e he].
-    apply (zmod_mult_cancel_r _ _ (prod h (fun x => cls (K x)))).
+    apply (intdom_mult_cancel_r (prod h (fun x => cls (K x)))).
     1: exact (prod_nonzero h _ (fun x => zmod_class_nonzero p _ _ (lt_half_prime p hp _
                                                  (is_bounded_fin_to_nat x)))).
     refine (ap (fun w => w * _) (sum_fin_const_npow (A := zmod P) h (zmod_class P a))^ @ _).

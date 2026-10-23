@@ -253,3 +253,10 @@ maintain status columns. Pitfalls met while proving are in
   assumption audit fails on the first theorem that reaches one until
   `audit/allowed-axioms.txt` lists it with why; before porting over a
   seed, `Print Assumptions` one of its eliminators.
+- 2026-10-23: `make verify`'s `dune build -j8` was killed (dune: "Command
+  got signal KILL") in a session capped at 6 GiB, after a change to
+  `Hierarchy/Ring` rebuilt most of the library; eight compiles at once
+  passed the cap. `opam exec --switch=. -- dune build -j3` finished the
+  build, and `make verify` then passed. A memory-capped session that
+  edits a low layer builds with fewer workers first; a `JOBS` variable
+  in the Makefile would let it say so.
