@@ -69,12 +69,6 @@ Section Duality.
 
   Example dual_optimal_feasible (y : fvec m) (h : dual_optimal y) : dual_feasible y := fst h.
 
-  Lemma dot_nonneg {k : nat} (u v : fvec (R := F) k) (hu : forall i, 0 ≤ u i)
-    (hv : forall i, 0 ≤ v i) : 0 ≤ dot u v.
-  Proof.
-    exact (transport (fun w => w ≤ _) (dot_zero_r u) (dot_le_of_le u _ v hu hv)).
-  Qed.
-
   Theorem weak_duality (x : fvec n) (y : fvec m) (hx : primal_feasible x)
     (hy : dual_feasible y) : dot c x ≤ dot b y.
   Proof.

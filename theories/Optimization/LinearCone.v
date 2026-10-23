@@ -129,32 +129,15 @@ Section Rows.
     exact (dot_plus_l (scalar t a) b x @ ap (fun w => w + dot b x) (dot_scalar_l t a x)).
   Qed.
 
-  Lemma dot_row_zero {n : nat} (x : fvec n) : dot (fun _ => 0) x = 0.
-  Proof. exact (dot_zero_l x). Qed.
-
   Theorem cone_holds {n : nat} (S : Row n -> Type) (x : fvec n)
     (hS : forall r, S r -> row_holds x r) (v : Row n) (h : in_cone S v) : row_holds x v.
   Proof.
     induction h as [| r s t p w hw IH]; unfold row_holds in *; cbn.
-    - pose proof (dot_row_zero x). linarith.
+    - pose proof (dot_zero_l x : dot (fun _ => 0) x = 0). linarith.
     - pose proof (dot_row_plus_scale t (fst r) (fst w) x) as e.
       pose proof (hS r s) as hr. unfold row_holds in hr.
       assert (q : 0 ≤ t * (snd r - dot (fst r) x)).
       { apply ordered_ring_mult_nonneg; [exact p | linarith]. }
-      linarith.
-  Qed.
-
-  Lemma dot_le_of_le {m : nat} (y u v : fvec m) (hy : forall i, 0 ≤ y i)
-    (h : forall i, u i ≤ v i) : dot y u ≤ dot y v.
-  Proof.
-    induction m as [| m IH].
-    - cbn. linarith.
-    - change (dot (fun k => y (inl k)) (fun k => u (inl k)) + y (inr tt) * u (inr tt)
-              ≤ dot (fun k => y (inl k)) (fun k => v (inl k)) + y (inr tt) * v (inr tt)).
-      pose proof (IH (fun k => y (inl k)) (fun k => u (inl k)) (fun k => v (inl k))
-                    (fun k => hy (inl k)) (fun k => h (inl k))) as e.
-      assert (q : 0 ≤ y (inr tt) * (v (inr tt) - u (inr tt))).
-      { apply ordered_ring_mult_nonneg; [exact (hy (inr tt)) | pose proof (h (inr tt)); linarith]. }
       linarith.
   Qed.
 

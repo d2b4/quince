@@ -2,8 +2,9 @@
     section 9's [fvec n], [dot u v = Σ u i · v i]. It is symmetric and
     linear in each argument, so it commutes with finite sums and with
     linear combinations; against a standard basis vector it reads off
-    an entry; and a matrix moves across it as its transpose,
-    [dot (A v) w = dot v (Aᵀ w)].
+    an entry; a matrix moves across it as its transpose,
+    [dot (A v) w = dot v (Aᵀ w)]; and over an ordered ring, weights
+    [y ≥ 0] make it monotone in the other argument.
 
     Original over section 9's FreeModule, FreeModuleRec, MatrixRing and
     MatrixTranspose, with Mathlib's [Matrix.dotProduct],
@@ -16,18 +17,21 @@
     2. Linearity
     3. Sums and linear combinations
     4. The basis and the transpose
-    5. Over the two-element field
+    5. Order
+    6. Over the two-element field
 
     Layer: LinearAlgebra.
     Dependencies: Algebra PairSums, Module, FreeModule, FreeModuleRec, Matrix,
     MatrixRing, MatrixTranspose, CRingTactic; Combinatorics ListSum, FiniteSum, FiniteSumRing;
-    Hierarchy Operations, Notations, Monoid, Ring, Field; HoTT Basics,
+    Hierarchy Operations, Notations, Orders, Monoid, Ring, Field, OrderedRing,
+    OrderedSquares; HoTT Basics,
     Types, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field.
+From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
+  OrderedSquares.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import PairSums Module FreeModule FreeModuleRec Matrix MatrixRing
   MatrixTranspose CRingTactic.
@@ -81,6 +85,9 @@ Section Dot.
     - refine (dot_scalar_l (neg (one : R)) u v @ _). cring_paths.
   Qed.
 
+  Lemma dot_neg_r {n : nat} (u v : fvec n) : dot u (- v) = - dot u v.
+  Proof. exact (dot_comm u (- v) @ dot_neg_l v u @ ap neg (dot_comm v u)). Qed.
+
   (** * 3. Sums and linear combinations *)
 
   Lemma dot_sum_fin_l {n : nat} (k : nat) (f : Fin k -> fvec n) (v : fvec n)
@@ -116,7 +123,24 @@ Section Dot.
 
 End Dot.
 
-(** * 5. Over the two-element field *)
+(** * 5. Order *)
+
+Section DotOrder.
+
+  Context {R : Type} `{IsCommutativeRing R} `{Le R} `{!IsOrderedRing R}.
+
+  (** Weights [y ≥ 0] keep the order of [u ≤ v] entrywise. *)
+  Lemma dot_le_of_le {n : nat} (y u v : fvec (R := R) n) (hy : forall i, 0 ≤ y i)
+    (h : forall i, u i ≤ v i) : dot y u ≤ dot y v.
+  Proof. exact (sum_fin_le n _ _ (fun i => mult_le_l (y i) (u i) (v i) (hy i) (h i))). Qed.
+
+  Lemma dot_nonneg {n : nat} (u v : fvec (R := R) n) (hu : forall i, 0 ≤ u i)
+    (hv : forall i, 0 ≤ v i) : 0 ≤ dot u v.
+  Proof. exact (sum_fin_nonneg n _ (fun i => ordered_ring_mult_nonneg _ _ (hu i) (hv i))). Qed.
+
+End DotOrder.
+
+(** * 6. Over the two-element field *)
 
 Section Bool.
 

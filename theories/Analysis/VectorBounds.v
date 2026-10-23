@@ -42,9 +42,6 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. The parallelogram bound *)
 
-Lemma dot_neg_r {n : nat} (u v : fvec (R := R) n) : dot u (- v) = - dot u v.
-Proof. rewrite (dot_comm u), dot_neg_l, dot_comm. reflexivity. Qed.
-
 Lemma dot_plus_le {n : nat} (u v : fvec (R := R) n)
   : dot (u + v) (u + v) ≤ 2 * dot u u + 2 * dot v v.
 Proof.
