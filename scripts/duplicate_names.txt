@@ -21,6 +21,7 @@ chebyshev Probability/Markov states them for random variables on a finite probab
 Cocone a cocone in a precategory, with a set of morphisms (Categories/Diagram) and a cocone of types and functions, Coq-HoTT's (SyntheticHomotopy/Cocone)
 complement a complement of an element of a finite type (Combinatorics), of a lattice element (Hierarchy/Complement) and of a subset (Hierarchy/Subsets)
 cond_prob the StatsBook track, stated over its own primitives as StatProofBook states them, beside the measure-theoretic statements of Probability/, MDP/ and LinearAlgebra/
+Cone a cone in a precategory, with a set of morphisms (Categories/Diagram) and a cone of types and functions, Coq-HoTT's (SyntheticHomotopy/Cone)
 cut_le the order on Dedekind cuts (Numbers) and a truncation step (Probability/EtemadiBounds)
 deviation different deviation events of two proofs (MDP/SampleComplexity, Probability/EtemadiBounds)
 Diagram a diagram in a precategory (Categories/Diagram) and a diagram of types and functions, in the universe, whose hom-types are not sets, Coq-HoTT's (SyntheticHomotopy/Diagram)
@@ -61,6 +62,7 @@ ismeasure_sub a measure restricted to a sub-σ-algebra, as a definition (Measure
 iter_succ the update rules of two different iterations (MDP/BanditMonotone, SoftmaxScores)
 kl_nonneg the StatsBook track, stated over its own primitives as StatProofBook states them, beside the measure-theoretic statements of Probability/, MDP/ and LinearAlgebra/
 lim_unique uniqueness of a categorical limit (Categories) and of a metric limit (Topology)
+Limit a limit in a precategory, a vertex with a universal cone (Categories/Diagram), and the limit of a diagram of types, its type of compatible families, Coq-HoTT's (SyntheticHomotopy/Limit)
 markov Probability/Markov states them for random variables on a finite probability space, Probability/MarkovIntegral for integrable maps on a measure space; StatsBook's variance is a formula in moments. Kept apart: the finite ones assume nothing, and deriving them from the measure-theoretic ones would add Univalence and ExcludedMiddle (section 6 review, 2026-10-20).
 measurable_diff the difference of measurable sets (Measure/SigmaAlgebra) and of two process values (Probability/Azuma)
 measurable_exceptional the exceptional sets of two different strong laws (Probability/EtemadiNonneg, StrongLaw), with their examples and null-set theorems
