@@ -11,10 +11,10 @@
     Coq-HoTT (docs/standards/kernel.md), so it is re-proved here.
     Upstream builds the pointed cover as [pfiber (pto O [X, x])] and its
     functoriality with [functor_pfiber] and [pto_O_natural], of
-    Pointed.pFiber and Pointed.pModality, outside the core and not
-    importable; here the pointed fibre is written out, the same type
-    and point, and one map [pfunctor_O_pcover_gen] gives both pointed
-    functorialities.
+    Pointed.pFiber and Pointed.pModality (Hierarchy/PointedFiber and
+    PointedModality); here the pointed fibre is written out, the same
+    type and point by [O_pcover_pfiber], and one map
+    [pfunctor_O_pcover_gen] gives both pointed functorialities.
 
     Contents:
     1. Covers and pointed covers
@@ -24,7 +24,8 @@
     Layer: SyntheticHomotopy.
     Dependencies: HoTT Basics, Types, HFiber, Truncations.Core,
     Truncations.SeparatedTrunc, Pointed.Core, Pointed.pEquiv,
-    Modalities.ReflectiveSubuniverse.
+    Modalities.ReflectiveSubuniverse; Hierarchy PointedFiber,
+    PointedModality.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
@@ -32,6 +33,7 @@
 From HoTT Require Import Basics Types HFiber Truncations.Core
   Truncations.SeparatedTrunc Pointed.Core Pointed.pEquiv
   Modalities.ReflectiveSubuniverse.
+From Quince.Hierarchy Require Import PointedFiber PointedModality.
 
 Local Open Scope pointed_scope.
 
@@ -52,6 +54,11 @@ Definition O_pcover@{u} (O : ReflectiveSubuniverse@{u})
 
 Example O_pcover_point (O : ReflectiveSubuniverse) (X : Type) (x : X)
   : point (O_pcover O X x) = (x; idpath)
+  := idpath.
+
+(** It is upstream's pointed fibre of the pointed unit. *)
+Example O_pcover_pfiber (O : ReflectiveSubuniverse) (X : Type) (x : X)
+  : O_pcover O X x = pfiber (pto O [X, x])
   := idpath.
 
 (** Covers commute with products. *)

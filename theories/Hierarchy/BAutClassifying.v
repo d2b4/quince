@@ -11,7 +11,7 @@
     lines 229–end (section ClassifyingMaps); the Coq-HoTT contributors.
     The module is outside the closed core of Coq-HoTT
     (docs/standards/kernel.md). Upstream's [pfiber] is
-    Hierarchy/ObjectClassifier's [pslice_fiber].
+    Hierarchy/PointedFiber's.
 
     Contents:
     1. Maps into BAut F classify bundles with fibre F
@@ -20,7 +20,8 @@
     Layer: Hierarchy.
     Dependencies: HoTT Basics, Types, Pointed (Core, pMap, pEquiv),
     Truncations (Core, Connectedness), Modalities.ReflectiveSubuniverse,
-    Homotopy.ExactSequence; Hierarchy/ObjectClassifier, BAut.
+    Homotopy.ExactSequence; Hierarchy/PointedFiber, ObjectClassifier,
+    BAut.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
@@ -28,7 +29,7 @@
 From HoTT Require Import Basics Types Pointed.Core Pointed.pMap Pointed.pEquiv.
 From HoTT Require Import Truncations.Core Truncations.Connectedness.
 From HoTT Require Import Modalities.ReflectiveSubuniverse Homotopy.ExactSequence.
-From Quince.Hierarchy Require Import ObjectClassifier BAut.
+From Quince.Hierarchy Require Import PointedFiber ObjectClassifier BAut.
 
 Local Open Scope type_scope.
 Local Open Scope path_scope.
@@ -78,7 +79,7 @@ Section ClassifyingMaps.
 
   Definition equiv_pmap_pbaut_pfibration `{Univalence} {Y F : pType@{u}}
     : (Y ->* pBAut@{u v} F) <~> { p : { q : pSlice Y & forall y:Y, merely (hfiber q.2 y <~> F) } &
-                                      pslice_fiber p.1 <~>* F }
+                                      pfiber p.1.2 <~>* F }
     := (equiv_sigma_pfibration_O (subuniverse_merely_equiv F))
          oE pequiv_pequiv_postcompose pequiv_pbaut_typeOp.
 

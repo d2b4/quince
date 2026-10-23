@@ -14,9 +14,8 @@
     Re-proved from Coq-HoTT (commit fd312335), module
     Universes.ObjectClassifier; the Coq-HoTT contributors. The module is
     outside the closed core of Coq-HoTT (docs/standards/kernel.md).
-    Upstream's [pfiber] is in Pointed.pFiber, outside the core and of
-    the later row "Pointed maps, ..." of section 32; here the pointed
-    fibre of a pointed bundle is written out as [pslice_fiber].
+    The pointed fibre of a pointed bundle [p] is [pfiber p.2], of
+    Hierarchy/PointedFiber.
 
     Contents:
     1. Bundles and type families
@@ -28,7 +27,7 @@
     Layer: Hierarchy.
     Dependencies: HoTT Basics, Types, HFiber, Limits.Pullback,
     Pointed (Core, pMap, pEquiv), Truncations (Core, Connectedness),
-    Modalities.ReflectiveSubuniverse.
+    Modalities.ReflectiveSubuniverse; Hierarchy PointedFiber.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
@@ -37,6 +36,7 @@ From HoTT Require Import Basics Types HFiber Limits.Pullback.
 From HoTT Require Import Pointed.Core Pointed.pMap Pointed.pEquiv.
 From HoTT Require Import Truncations.Core Truncations.Connectedness.
 From HoTT Require Import Modalities.ReflectiveSubuniverse.
+From Quince.Hierarchy Require Import PointedFiber.
 
 Local Open Scope pointed_scope.
 
@@ -45,11 +45,6 @@ Local Open Scope pointed_scope.
 (** The maps into [Y], "bundles over [Y]". *)
 Definition Slice (Y : Type@{u}) := { X : Type@{u} & X -> Y }.
 Definition pSlice (Y : pType@{u}) := { X : pType@{u} & X ->* Y }.
-
-(** The pointed fibre of a pointed bundle over its base point
-    (upstream's [pfiber p.2]). *)
-Definition pslice_fiber {Y : pType} (p : pSlice Y) : pType
-  := [hfiber p.2 (point Y), (point p.1; point_eq p.2)].
 
 Definition sigma_fibration@{u v} {Y : Type@{u}} (P : Y -> Type@{u}) : Slice@{u v} Y
   := (sig@{u u} P; pr1).
@@ -118,7 +113,7 @@ Defined. (* data: an equivalence *)
     pointed fibre [F]. *)
 Lemma equiv_pfiber_fibration_pfibration@{u v} {Y F : pType@{u}}
   : { p : Slice@{u v} Y & hfiber p.2 (point Y) <~> F}
-      <~> { p : pSlice@{u v} Y & pslice_fiber p <~>* F }.
+      <~> { p : pSlice@{u v} Y & pfiber p.2 <~>* F }.
 Proof.
   equiv_via
     (sig@{v u} (fun X : Type@{u} =>
@@ -138,7 +133,7 @@ Proof.
 Defined. (* data: an equivalence *)
 
 Definition equiv_sigma_pfibration@{u v +} `{Univalence} {Y F : pType@{u}}
-  : (Y ->* [Type@{u}, F]) <~> { p : pSlice@{u v} Y & pslice_fiber p <~>* F}
+  : (Y ->* [Type@{u}, F]) <~> { p : pSlice@{u v} Y & pfiber p.2 <~>* F}
   := equiv_pfiber_fibration_pfibration oE equiv_sigma_fibration_p.
 
 (** * 4. The classifier for O-local types *)
@@ -188,11 +183,11 @@ Defined. (* data: an equivalence *)
 Proposition equiv_sigma_pfibration_O `{Univalence} (O : Subuniverse)
             {Y F : pType} `{inO : In O F}
   : (Y ->* [Type_ O, (pointed_type F; inO)])
-      <~> { p : { q : pSlice Y & MapIn O q.2 } & pslice_fiber p.1 <~>* F }.
+      <~> { p : { q : pSlice Y & MapIn O q.2 } & pfiber p.1.2 <~>* F }.
 Proof.
   refine (_ oE equiv_sigma_fibration_Op).
   refine (_ oE equiv_sigma_symm' _ (fun q => hfiber q.2 (point Y) <~> F)).
-  refine (equiv_sigma_symm' (fun q => pslice_fiber q <~>* F) _ oE _).
+  refine (equiv_sigma_symm' (fun q => pfiber q.2 <~>* F) _ oE _).
   by rapply (equiv_functor_sigma' equiv_pfiber_fibration_pfibration).
 Defined. (* data: an equivalence *)
 
@@ -201,7 +196,7 @@ Defined. (* data: an equivalence *)
 Definition equiv_sigma_pfibration_O_connected@{u v +} `{Univalence} (O : Subuniverse)
           {Y F : pType@{u}} `{IsConnected 0 Y} `{inO : In O F}
   : (Y ->* [Type_ O, (pointed_type F; inO)])
-      <~> { p : pSlice@{u v} Y & pslice_fiber p <~>* F }
+      <~> { p : pSlice@{u v} Y & pfiber p.2 <~>* F }
   := equiv_pfiber_fibration_pfibration oE equiv_sigma_fibration_Op_connected.
 
 (** Over a connected base, pointed maps into [Type_ O] are pointed maps
@@ -223,5 +218,5 @@ Example sigma_fibration_inverse_fiber {Y : Type} (p : Slice Y) (y : Y)
 
 (** The pointed fibre of the identity bundle on [Y] is pointed at
     [(point Y; 1)]. *)
-Example pslice_fiber_point (Y : pType)
-  : point (pslice_fiber (Y; pmap_idmap)) = (point Y; idpath) := idpath.
+Example pfiber_pslice_point (Y : pType)
+  : point (pfiber (@pmap_idmap Y)) = (point Y; idpath) := idpath.
