@@ -176,4 +176,9 @@ maintain status columns. Pitfalls met while proving are in
   `Numbers/` (beyond `Linarith`) nor `Combinatorics/`, and only
   `Hierarchy/` and HoTT lie below both. A layer for list functions
   below both, or `Combinatorics/` among `Optimization/`'s imports (as
-  `MDP/` has it), would let one copy go; an owner decision.
+  `MDP/` has it), would let one copy go; an owner decision. The review of
+  section 14 (2026-10-23) found a third copy behind the same wall:
+  `Optimization/Farkas`' `fin_list` lists `f : Fin m -> X` last entry
+  first, and `Tensor/ExteriorWords`' `wlist` is its reverse; a list
+  file in `Combinatorics/` would hold one, once `Optimization/` may
+  import it.

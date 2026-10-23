@@ -729,4 +729,20 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+- **S14-4** (review of section 14, 2026-10-23). Dot-product laws proved
+  outside `LinearAlgebra/DotProduct`, beside the lemmas they repeat:
+  `Analysis/VectorBounds`' `dot_neg_r` (over `R` only, beside
+  DotProduct's general `dot_neg_l`; `Optimization/GradientDescentLinear`
+  uses it), `Optimization/LinearCone`'s `dot_row_zero` (DotProduct's
+  `dot_zero_l` restated) and `dot_le_of_le` (an induction repeating
+  `Combinatorics/FiniteSumRing`'s `sum_fin_le` termwise), and
+  `Optimization/LPDuality`'s `dot_nonneg` (`sum_fin_nonneg` termwise).
+  Fixing it puts each law once at the ring or ordered ring where it
+  holds, so the next file over vectors (section 14's linear programs,
+  section 11's inner products) finds it in DotProduct. Builds on them:
+  `Analysis/VectorBounds`, `Optimization/GradientDescentLinear`,
+  `FourierMotzkinStep`, `Farkas`, `LPDuality`. Fix, one batch:
+  DotProduct gains `dot_neg_r` over a commutative ring and an order
+  section over an ordered commutative ring with `dot_le_of_le` and
+  `dot_nonneg` from the finite-sum laws; the copies go and their uses
+  name DotProduct's.
