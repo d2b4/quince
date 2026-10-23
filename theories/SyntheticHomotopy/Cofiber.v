@@ -17,7 +17,8 @@
     [equiv_Pushout_rec]; the names [Cofiber], [cofib], [cf_apex],
     [cfglue], [cofiber_rec] and [cofiber_ind] are those of Coq-HoTT's
     Homotopy/Cofiber (pin fd312335), outside the closed core, whose
-    re-proof (section 32 of the concept map) extends this file.
+    re-proof (section 32 of the concept map) continues in
+    SyntheticHomotopy/CofiberConnectivity.
 
     Contents:
     1. The cofiber, its points and its glue
