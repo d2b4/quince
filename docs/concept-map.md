@@ -36,8 +36,8 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-23, when section 31's Homotopy groups (b3)
-landed and (b4) was split off it. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-23, when section 31's Homotopy groups (b4)
+landed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -729,8 +729,4 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open. S0-2, from the owner's decision of 2026-10-23 on the
-closed core's seeds, was fixed on 2026-10-23: `scripts/kernel_core.py`
-excludes `HIT/Interval` from the seeds and exempts `Utf8` and
-`Utf8Minimal` (the second because `Utf8` re-exports it and it holds
-only notations); the interval is section 32's row as `Susp Unit`.
+None open.
