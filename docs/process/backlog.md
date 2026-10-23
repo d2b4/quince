@@ -252,3 +252,11 @@ maintain status columns. Pitfalls met while proving are in
   `is1cat_strong_type`; a file that imports `WildUniverse` without
   `WildStrong` fails with "Could not find an instance for Hom Type"
   and a list of the 1-category's classes. Import `WildStrong` too.
+- 2026-10-23: `SyntheticHomotopy/HatcherAcyclic` proves an initial
+  Hatcher algebra acyclic but, like agda-unimath, does not construct
+  one. The presentation complex (the bouquet of two circles,
+  `SyntheticHomotopy/Bouquet`, with two discs attached along
+  `a⁵ b⁻³` and `b³ (ab)⁻²`, as pushouts of the kernel) and its
+  initiality would make the result unconditional. Also, in a file that
+  opens `pointed_scope`, `A * B` is the pointed product: write
+  `(A * B)%type` for a product of types.
