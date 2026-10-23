@@ -28,7 +28,10 @@ Completeness.completeness
 # Numbers/SurrealAdditionLaws first reached them): the path constructor
 # path_No, the truncation of the two orders, and No_Empty_admitted, the
 # element of an empty type its private inductive-inductive encoding
-# uses to state the order eliminators, which no Quince file names.
+# uses to state the order eliminators, which no Quince file names;
+# and the torus's (Spaces/Torus/Torus, since 2026-10-23, when
+# SyntheticHomotopy/TorusHomotopy first reached them): its two loops,
+# its surface, and the computation rules on them.
 Overture.Funext
 Overture.isequiv_apD10
 Universe.Univalence
@@ -45,3 +48,9 @@ Core.Surreals.path_No
 Core.Surreals.ishprop_No_le
 Core.Surreals.ishprop_No_lt
 Core.Surreals.No_Empty_admitted
+Torus.Torus.loop_a
+Torus.Torus.loop_b
+Torus.Torus.surf
+Torus.Torus.Torus_ind_beta_loop_a
+Torus.Torus.Torus_ind_beta_loop_b
+Torus.Torus_rec_beta_surf
