@@ -76,6 +76,11 @@ REPROVE_MODULES = (
     "Homotopy/(HomotopyGroup|ClassifyingSpace|EMSpace|Hopf|PiSpheres|WhiteheadsPrinciple|Bouquet)"
 )
 DEPS_FILE = "_build/default/theories/.Quince.theory.d"
+# Kernel modules outside the closed core (kernel.md, owner decision of
+# 2026-10-23), written by scripts/kernel_core.py: module, lines, Quince's
+# use. A Quince file may import a listed module only while it is marked
+# "imported"; a module so marked that no file imports is stale.
+OUTSIDE_CORE = "scripts/kernel_outside_core.txt"
 
 # Concept-map rows and Sources cells (docs/concept-map.md, preamble).
 MAX_MAP_ROW = 500
@@ -392,7 +397,15 @@ class Checker:
             return
         kernel = re.compile("^(" + KERNEL_MODULES + ")$")
         moved = re.compile("^(" + REPROVE_MODULES + ")(/|$)")
-        seen, above = set(), {}
+        outside = {}
+        if os.path.isfile(self.path(OUTSIDE_CORE)):
+            for row in self.read_lines(OUTSIDE_CORE)[0]:
+                cols = row.split("\t")
+                if not row.startswith("#") and len(cols) >= 3:
+                    outside[cols[0]] = cols[2]
+        else:
+            self.report(f"kernel-line check: {OUTSIDE_CORE} is missing (run scripts/kernel_core.py --write)")
+        seen, above, used = set(), {}, set()
         with open(deps, encoding="utf-8", errors="surrogateescape") as h:
             for line in h:
                 fields = line.split()
@@ -406,7 +419,11 @@ class Checker:
                     mod = re.sub(r"\.vo$", "", re.sub(r".*/user-contrib/HoTT/", "", dep))
                     top = re.sub(r"/.*", "", mod)
                     m = moved.search(mod)
-                    if m:
+                    if mod in outside:
+                        used.add(mod)
+                    if mod in outside and outside[mod] != "imported":
+                        above.setdefault(src, []).append("HoTT." + mod.replace("/", ".") + " (outside the closed core)")
+                    elif m:
                         above.setdefault(src, []).append("HoTT." + m.group(1).replace("/", "."))
                     elif not kernel.search(top):
                         above.setdefault(src, []).append("HoTT." + top)
@@ -418,6 +435,8 @@ class Checker:
         for src in sorted(above):
             mods = "".join(m + " " for m in sorted(set(above[src])))
             self.report(f"theories/{src}.v imports above the kernel line: {mods}")
+        for mod in sorted(m for m, use in outside.items() if use == "imported" and m not in used):
+            self.report(f"{OUTSIDE_CORE} marks {mod} imported, but no file imports it (mark it - or loaded)")
 
     def check_map_rows(self):
         # Concept-map rows stay short enough to compare with their

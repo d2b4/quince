@@ -26,6 +26,10 @@ The modules at the root of the library (`HFiber`, `Extensions`,
 `EquivGroupoids`, `Functorish`, `Utf8`) are kernel too; the root
 facades `Categories` and `WildCat` are not.
 
+Since 2026-10-23 the line is drawn inside the kernel directories too: a
+module outside the closed core of Coq-HoTT is re-proved
+([below](#the-closed-core-owner-decision-of-2026-10-23)).
+
 A Quince file imports only from kernel directories. A kernel module may
 load re-prove directories internally (for example `Pointed` loads
 `WildCat`, and `Spaces/Torus/TorusHomotopy` loads `HomotopyGroup`); that is Coq-HoTT's business and does not make the loaded
@@ -40,6 +44,50 @@ from the ledger's legend (`mechanical`, `adapted` or `reproved`, which
 describe the proof), and a note beginning `restated:` when the
 statement changed shape to fit the tower. Where Coq-HoTT's proof is better
 than another source's, Quince keeps Coq-HoTT's and says so in the row.
+
+## The closed core (owner decision of 2026-10-23)
+
+The owner's words: "if something is not used by a closed core of hott
+let's reprove it and make this the policy, quince can confirm where the
+line is". So the kernel is the closed core of Coq-HoTT, and a module of
+a kernel directory that the core does not use is re-proved like the
+directories above the line.
+
+**Where the line falls.** The closed core is the smallest set of
+Coq-HoTT modules closed under `Require` that contains every module of
+`Basics`, `Types`, `Tactics` and `Axioms` (paths, equivalences, the
+universe and axiom settings) and every module of a kernel directory
+that declares a `Private Inductive` (a higher inductive type's trusted
+encoding, which user code cannot declare again: `Truncations/Core`,
+`Modalities/Localization`, `Colimits/GraphQuotient`, `HIT/Flattening`,
+`Interval`, `V`, `quotient`, `Spaces/Circle`, `TwoSphere`, `No/Core`,
+`Torus/Torus`). `scripts/kernel_core.py` (`make kernel-core`) computes
+it from the `rocq dep` graph of the Coq-HoTT installed in the switch
+and writes the modules of the kernel directories outside it to
+`scripts/kernel_outside_core.txt`, with their non-blank lines and
+Quince's use; rerun it after a new pin. At the pin `fd312335`
+(computed 2026-10-23): 221 modules in the kernel directories, 54,315
+non-blank lines; 86 in the core; 135 outside, 126 besides the nine
+aggregators of `Require Export` lines, 25,843 lines. Of the 135, 26
+are imported by a Quince file, 11 only loaded by a kernel module
+Quince imports, and 98 unused.
+
+The core loads some modules of re-prove directories (`Pointed/Core`
+loads `WildCat`); as before, that is Coq-HoTT's business and does not
+make their names part of Quince's interface.
+
+**What moves.** Each module outside the core is re-proved onto the
+tower, as rows of section 32 of the concept map
+([32-coq-hott-outside-core.md](../concept-map/32-coq-hott-outside-core.md)),
+ordered after section 31's rows, by their own dependencies, with the
+modules Quince already imports last, since re-proving those means
+switching the files that import them. Until a row lands, its modules
+stay importable only where the list marks them `imported`.
+
+**Checked by:** `scripts/check_standards.py` reads the list and rejects
+a dependency on a listed module that is not marked `imported`, and a
+module marked `imported` that no file imports any longer (test case
+`kernel-outside-core`).
 
 ## Migration
 

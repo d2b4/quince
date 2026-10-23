@@ -1,0 +1,3 @@
+# Kernel modules outside the closed core of Coq-HoTT (test fixture).
+Homotopy/Syllepsis	926	-
+Homotopy/Smash	390	imported

@@ -13,7 +13,7 @@ else
 OPAM_EXEC ?=
 endif
 
-.PHONY: all build setup toolchain-check verify lock clean distclean check-ids
+.PHONY: all build setup toolchain-check verify lock clean distclean check-ids kernel-core
 
 all: build
 
@@ -34,6 +34,11 @@ verify: toolchain-check build
 	python3 scripts/check_standards.py
 	python3 scripts/test_check_assumptions.py
 	OPAM_SWITCH='$(OPAM_SWITCH)' python3 scripts/check_assumptions.py
+
+# The closed core of Coq-HoTT and the kernel modules outside it
+# (docs/standards/kernel.md); rerun after a new Coq-HoTT pin.
+kernel-core: build
+	python3 scripts/kernel_core.py --write
 
 clean:
 	-$(OPAM_EXEC) dune clean

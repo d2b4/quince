@@ -12,6 +12,19 @@ maintain status columns. Pitfalls met while proving are in
   batch fell back to `dune build` and its error messages. Find whether
   the server replays the section context, and note the workaround in
   AGENTS.md.
+- 2026-10-23: owner decision of 2026-10-23, the kernel line (relayed
+  by another session): the kernel is the closed core of Coq-HoTT and
+  what the core does not use is re-proved. Scheduled 2026-10-23 as
+  section 32 of the map, with the rule, method and counts in
+  `docs/standards/kernel.md` ("The closed core") and the list in
+  `scripts/kernel_outside_core.txt`; it supersedes, for the modules
+  that list names, part (3) of the 2026-10-22 decision below ("the
+  rest of the line stays"). For the owner: the eleven modules that
+  declare a `Private Inductive` are counted core even where no other
+  core module loads them (`HIT/V`, `HIT/Interval`, `Spaces/No/Core`,
+  `Spaces/TwoSphere`, `Spaces/Torus/Torus`), since re-proving one adds
+  a second trusted encoding; and `Utf8` is listed like any module,
+  though it holds only notations.
 - 2026-10-22: owner decision of 2026-10-22, synthetic homotopy theory
   (relayed by another session). Scheduled 2026-10-22: part (a), known
   defect S0-1, landed 2026-10-22; parts (b) and (d) are the rows

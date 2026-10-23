@@ -1,0 +1,3 @@
+standards: theories/Numbers/Good.v imports above the kernel line: HoTT.Homotopy.Syllepsis (outside the closed core) 
+standards: scripts/kernel_outside_core.txt marks Homotopy/Smash imported, but no file imports it (mark it - or loaded)
+exit 1

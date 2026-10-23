@@ -1,0 +1,140 @@
+# Kernel modules outside the closed core of Coq-HoTT; written by scripts/kernel_core.py.
+# Coq-HoTT: the sources installed in the switch (the pin of quince.opam, fd312335).
+# Kernel-directory modules: 221, 54315 non-blank lines; in the core: 86; outside: 135 (126 besides aggregators), 25843 lines.
+# Private-inductive seeds: Colimits/GraphQuotient HIT/Flattening HIT/Interval HIT/V HIT/quotient Modalities/Localization Spaces/Circle Spaces/No/Core Spaces/Torus/Torus Spaces/TwoSphere Truncations/Core.
+# Columns: module, non-blank lines, Quince's use (imported, loaded, -), aggregator.
+Colimits/CoeqUnivProp	204	-
+Colimits/Colimit	368	-
+Colimits/Colimit_Coequalizer	72	-
+Colimits/Colimit_Flattening	209	-
+Colimits/Colimit_Prod	38	-
+Colimits/Colimit_Pushout	203	-
+Colimits/Colimit_Pushout_Flattening	70	-
+Colimits/Colimit_Sigma	127	-
+Colimits/Quotient/Choice	282	-
+Colimits/Sequential	552	-
+Diagrams/Cocone	214	-
+Diagrams/Cone	204	-
+Diagrams/ConstantDiagram	61	-
+Diagrams/DDiagram	30	-
+Diagrams/Diagram	178	-
+Diagrams/Graph	9	-
+Diagrams/ParallelPair	29	-
+Diagrams/Sequence	44	-
+Diagrams/Span	29	-
+Equiv/Relational	49	-
+EquivGroupoids	186	-
+ExcludedMiddle	57	imported
+Functorish	31	-
+HIT/FreeIntQuotient	91	-
+HIT/SetCone	10	-
+HIT/epi	174	-
+HIT/iso	35	-
+HIT/unique_choice	27	imported
+Homotopy/BlakersMassey	540	loaded
+Homotopy/CayleyDickson	243	-
+Homotopy/Cofiber	136	-
+Homotopy/Cover	82	-
+Homotopy/EncodeDecode	59	-
+Homotopy/EvaluationFibration	17	-
+Homotopy/ExactSequence	617	imported
+Homotopy/HSpace	4	-	aggregator
+Homotopy/HSpace/Coherent	39	-
+Homotopy/HSpace/Core	161	-
+Homotopy/HSpace/Moduli	203	-
+Homotopy/HSpace/Pointwise	103	-
+Homotopy/HSpaceS1	104	-
+Homotopy/InjectiveTypes/InjectiveSigma	155	-
+Homotopy/InjectiveTypes/InjectiveTypes	382	-
+Homotopy/InjectiveTypes/TypeFamKanExt	281	-
+Homotopy/Join	4	-	aggregator
+Homotopy/Join/Core	846	loaded
+Homotopy/Join/JoinAssoc	391	-
+Homotopy/Join/JoinSusp	78	-
+Homotopy/Join/TriJoin	789	-
+Homotopy/Smash	390	-
+Homotopy/SuccessorStructure	216	imported
+Homotopy/Suspension	579	imported
+Homotopy/Syllepsis	926	-
+Homotopy/Wedge	407	-
+Idempotents	718	-
+Limits/Equalizer	27	-
+Limits/Limit	150	-
+Metatheory/Core	10	-
+Metatheory/FunextVarieties	125	-
+Metatheory/ImpredicativeTruncation	101	-
+Metatheory/IntervalImpliesFunext	12	-
+Metatheory/Nat	972	-
+Metatheory/PropTrunc	52	-
+Metatheory/TruncImpliesFunext	53	-
+Metatheory/UnivalenceImpliesFunext	85	-
+Metatheory/UnivalenceVarieties	79	-
+Modalities/Closed	92	-
+Modalities/CoreflectiveSubuniverse	118	-
+Modalities/Fracture	181	-
+Modalities/Identity	22	imported
+Modalities/Lex	399	-
+Modalities/Meet	289	-
+Modalities/Notnot	25	-
+Modalities/Nullification	73	-
+Modalities/Open	75	-
+Modalities/Separated	239	-
+Modalities/Topological	129	-
+Pointed	9	loaded	aggregator
+Pointed/pFiber	171	loaded
+Pointed/pMap	193	imported
+Pointed/pModality	62	loaded
+Pointed/pSect	54	loaded
+Pointed/pSusp	273	loaded
+Pointed/pTrunc	161	imported
+Projective	151	imported
+Spaces/BAut/Bool	392	-
+Spaces/BAut/Bool/IncoherentIdempotent	45	-
+Spaces/BAut/Cantor	164	-
+Spaces/BinInt	4	-	aggregator
+Spaces/BinInt/Core	192	-
+Spaces/BinInt/Equiv	95	-
+Spaces/BinInt/LoopExp	181	-
+Spaces/BinInt/Spec	406	-
+Spaces/Cantor	37	-
+Spaces/Card	148	imported
+Spaces/Finite	6	imported	aggregator
+Spaces/Finite/Fin	382	imported
+Spaces/Finite/FinInduction	71	loaded
+Spaces/Finite/FinNat	143	imported
+Spaces/Finite/FinSeq	181	loaded
+Spaces/Finite/Finite	666	imported
+Spaces/Finite/Tactics	12	loaded
+Spaces/FreeInt	57	-
+Spaces/List/Core	159	imported
+Spaces/List/Paths	89	imported
+Spaces/List/Theory	1163	imported
+Spaces/Nat	6	-	aggregator
+Spaces/Nat/Arithmetic	254	-
+Spaces/Nat/Binomial	136	imported
+Spaces/Nat/Division	1189	imported
+Spaces/Nat/Factorial	95	imported
+Spaces/Nat/Paths	39	-
+Spaces/NatSeq/Core	59	imported
+Spaces/NatSeq/UStructure	72	-
+Spaces/No	3	-	aggregator
+Spaces/No/Addition	349	-
+Spaces/No/Negation	58	-
+Spaces/Pos	2	-	aggregator
+Spaces/Pos/Core	339	-
+Spaces/Pos/Spec	239	-
+Spaces/Spheres	262	imported
+Spaces/Torus/TorusEquivCircles	165	-
+Spaces/Torus/TorusHomotopy	53	-
+Spectra/Spectrum	28	-
+Truncations	4	imported	aggregator
+Truncations/Constant	183	imported
+Universes/Automorphisms	192	-
+Universes/BAut	255	imported
+Universes/DProp	250	-
+Universes/ObjectClassifier	145	loaded
+Universes/Rigid	129	-
+Universes/Smallness	172	imported
+Universes/UniverseLevel	112	-
+Utf8	55	-
+Utf8Minimal	12	-

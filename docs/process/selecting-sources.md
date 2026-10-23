@@ -43,6 +43,13 @@ Take the highest item in this order that is not blocked:
    and foundation gaps still come first (the kernel split, known defect
    S0-1, landed 2026-10-22). Remove this part of the
    clause when the last of them lands.
+   Since 2026-10-23, by the owner's decision of that day on the kernel
+   line (the closed core, [kernel.md](../standards/kernel.md)), the
+   absent rows marked "closed-core decision 2026-10-23" (section 32,
+   [32-coq-hott-outside-core.md](../concept-map/32-coq-hott-outside-core.md))
+   come after section 31's rows and before every other absent node, in
+   their listed order. Remove this part of the clause when the last of
+   them lands.
 
 When the chosen node's map row links a hint in [docs/hints/](../hints/README.md), read the hint before writing the plan.
 

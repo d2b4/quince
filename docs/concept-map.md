@@ -664,7 +664,7 @@ in Rocq.
 | Implicit bias: gradient descent on separable logistic regression converges in direction to the maximum-margin separator | absent | Original, following Soudry et al., JMLR 2018, Lemma 1 and Theorems 3 and 9; needs section 14's gradient descent (a) and section 12's Hilbert spaces (b); [hint](hints/21-deep-networks.md) |
 | Far targets: convergence of gradient descent for over-parametrised networks; the neural tangent kernel | absent | Original, following Du et al., ICLR 2019, Theorem 4.1, and Jacot, Gabriel and Hongler (2018), Theorems 1 and 2; needs the feedforward row, section 14's gradient descent (b), section 22's normal family for Gaussian vectors, and matrix concentration, which no row holds; [hint](hints/21-deep-networks.md) |
 
-## 22–31. Sections in their own files
+## 22–32. Sections in their own files
 
 Each of these sections is one file under [concept-map/](concept-map/), so
 that the map grows by small files. They follow the same states, order and
@@ -683,6 +683,7 @@ are under [literature/](literature/README.md).
 | 29. Synthetic and categorical differential geometry | `theories/Synthetic/` | [29-synthetic-differential-geometry.md](concept-map/29-synthetic-differential-geometry.md) |
 | 30. Analytic combinatorics | `theories/AnalyticCombinatorics/` | [30-analytic-combinatorics.md](concept-map/30-analytic-combinatorics.md) |
 | 31. Synthetic homotopy theory | `theories/SyntheticHomotopy/` | [31-synthetic-homotopy.md](concept-map/31-synthetic-homotopy.md) |
+| 32. Coq-HoTT outside the closed core | by subject, under `theories/` | [32-coq-hott-outside-core.md](concept-map/32-coq-hott-outside-core.md) |
 
 ## Open foundation gaps, taken after defects and before new nodes
 
