@@ -13,7 +13,7 @@
     [path_pred_sum], [ran], [path_ran], [path_infinite_unit],
     [path_infinite_power]); Dominik Kirst. The paths are built from the
     kernel's equivalences, [infinite] is the kernel's from Spaces.Card,
-    and unique choice the kernel's [iota].
+    and unique choice Hierarchy/UniqueChoice's [iota].
 
     Contents:
     1. Paths of types
@@ -21,15 +21,16 @@
     3. Infinite sets
 
     Layer: OrderTheory.
-    Dependencies: HoTT Basics, Types, Universes.TruncType,
-    Truncations.Core, ExcludedMiddle, HIT.unique_choice,
+    Dependencies: Hierarchy UniqueChoice; HoTT Basics, Types,
+    Universes.TruncType, Truncations.Core, ExcludedMiddle,
     Spaces.Nat.Core, Spaces.Card.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Universes.TruncType Truncations.Core
-  ExcludedMiddle HIT.unique_choice Spaces.Nat.Core Spaces.Card.
+  ExcludedMiddle Spaces.Nat.Core Spaces.Card.
+From Quince.Hierarchy Require Import UniqueChoice.
 
 Section Paths.
   Context `{Univalence}.

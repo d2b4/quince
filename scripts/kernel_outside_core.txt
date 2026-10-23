@@ -32,7 +32,7 @@ HIT/Interval	37	-
 HIT/SetCone	10	-
 HIT/epi	174	-
 HIT/iso	35	-
-HIT/unique_choice	27	imported
+HIT/unique_choice	27	-
 Homotopy/BlakersMassey	540	loaded
 Homotopy/CayleyDickson	243	-
 Homotopy/Cofiber	136	-

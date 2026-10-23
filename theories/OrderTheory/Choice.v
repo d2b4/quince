@@ -11,7 +11,7 @@
     Kirst. Coq-HoTT's class [Choice] and its [Axiom AC] are not ported:
     [AxiomOfChoice] is [Choice_type], used as a hypothesis. Its
     [InjectsInto X A] is the kernel's, from Spaces.Card, and its
-    unique choice the kernel's [iota], from HIT.unique_choice.
+    unique choice Hierarchy/UniqueChoice's [iota].
 
     Contents:
     1. The axiom of choice, a proposition
@@ -19,16 +19,15 @@
 
     Layer: OrderTheory.
     Dependencies: Ordinal, OrdinalTrichotomy, WellFounded, Hierarchy
-    Operations, Notations, Orders; HoTT Basics, Types,
-    Universes.TruncType, Truncations.Core, ExcludedMiddle,
-    HIT.unique_choice, Spaces.Card.
+    Operations, Notations, Orders, UniqueChoice; HoTT Basics, Types,
+    Universes.TruncType, Truncations.Core, ExcludedMiddle, Spaces.Card.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Universes.TruncType Truncations.Core
-  ExcludedMiddle HIT.unique_choice Spaces.Card.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+  ExcludedMiddle Spaces.Card.
+From Quince.Hierarchy Require Import Operations Notations Orders UniqueChoice.
 From Quince.OrderTheory Require Import WellFounded Ordinal OrdinalTrichotomy.
 Local Open Scope hierarchy_scope.
 
