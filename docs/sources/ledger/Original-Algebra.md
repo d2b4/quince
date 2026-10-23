@@ -74,6 +74,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Topology/Components.v` | original over `Topology/Connected`, `IntervalConnected` and `QuotientTopology`; statement shapes from Mathlib `connectedComponent` and its lemmas (`Topology.Connected.Basic`) and `IsPreconnected.constant` (`Topology.Connected.TotallyDisconnected`), commit `56a0058`; components one universe up, so no resizing |
 | `theories/LinearAlgebra/InnerProduct.v` | original over section 9's `Algebra/Module` [49] |
 | `theories/LinearAlgebra/InnerProductNorm.v` | original over section 11's `InnerProduct` [104] |
+| `theories/LinearAlgebra/BlockVector.v` | original over section 9's `FreeModule` and section 11's `DotProduct` [105] |
 | `theories/Topology/InnerNorm.v` | original over section 11's `LinearAlgebra/InnerProduct`, `InnerProductNorm`, `Metric` and section 5's `sqrt` [50] |
 | `theories/Topology/Parallelogram.v` | original over section 11's `LinearAlgebra/InnerProduct` and section 9's `Algebra/Convex` [51] |
 | `theories/Topology/NearestPoint.v` | original over `Topology/InnerNorm` and `Parallelogram` [52] |
@@ -274,3 +275,4 @@ Notes:
 102. (the max metric on a product of metric spaces; the product of two compact subsets compact by the tube lemma, without `ExcludedMiddle`)
 103. (Heine-Borel in `R`ⁿ, a subset compact exactly when closed and bounded, under `ExcludedMiddle`; boxes compact by induction on `n` through `CompactProduct`, in the sup metric, which has the Euclidean metric's open sets; Lebl, *Basic Analysis I*, version 6.3, Theorem 7.4.14, p. 284, for the statement, proved there through sequential compactness)
 104. (the norm `sqrt (ip v v)` of any inner product over an ordered field with a square root as a section hypothesis: non-negative, its square, unique, zero only at zero, signs, non-negative scalars, `ip u v ≤ ‖u‖ ‖v‖`, the triangle inequality and finite sums; from 2026-10-22, fixing known defect S11-8, `EuclideanNorm`'s norm is its instance at the dot product and `Topology/InnerNorm`'s at the reals' square root, both of which proved these facts themselves before; Kreyszig, section 3.1, for the statements; Mathlib `norm_smul`, `real_inner_le_norm`, `norm_add_le` for the shapes)
+105. (families on `Fin (a + b)` as two blocks: their join, the two inclusions as computing functions, the halves of `Combinatorics/FinArith`'s `equiv_fin_add`; sums and dot products split across the blocks; for the stacked system of `Optimization/LPStacked`; 2026-10-23)

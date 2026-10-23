@@ -31,23 +31,15 @@ Take the highest item in this order that is not blocked:
    lists come before every other absent node, in the inventory's order
    (its prerequisites first). Reviews, defects and foundation gaps still
    come before them. Remove this clause when the last of them lands.
-   Since 2026-10-22, by the owner's decision of that day ("I want quince
-   to grow to become a very large library with comprehensive coverage
-   of math in homotopy type theory"), the absent rows marked "owner
-   decision 2026-10-22" come next, after the inventory's nodes and
-   before every other absent node, in dependency order: Cardinality
-   (a)–(c), Graph theory I (a)–(d), Group structure (a)–(d) (with (b2) and (b3), split from (b), (c2) and (c3), split from (c), and (d2), split from (d)),
-   Elementary number theory II (a)–(c) (with (a2), split from (a), and (b2) and (b3), split from (b)), Eigenvalue theory (a)–(c),
-   Connectedness (a)–(b) and Linear inequalities (a)–(b), each after
-   its own prerequisites. Reviews, defects and foundation gaps still
-   come first. Remove this part of the clause when the last of them
-   lands.
    Since 2026-10-22, by the owner's decision of that day on synthetic
    homotopy theory, the absent rows marked "synthetic homotopy decision
    2026-10-22" (section 31,
    [31-synthetic-homotopy.md](../concept-map/31-synthetic-homotopy.md))
-   come after the rows of the owner decision of 2026-10-22 above and
-   before every other absent node, in dependency order. Reviews, defects
+   come after the inventory's nodes and before every other absent
+   node, in dependency order. (The rows marked "owner decision
+   2026-10-22", of the owner's wish that day for comprehensive coverage
+   of mathematics in homotopy type theory, came before them; the last
+   landed on 2026-10-23.) Reviews, defects
    and foundation gaps still come first (the kernel split, known defect
    S0-1, landed 2026-10-22). Remove this part of the
    clause when the last of them lands.

@@ -89,6 +89,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Optimization/FourierMotzkinStep.v` | original over `Optimization/LinearCone` and `ListBounds` [84] |
 | `theories/Optimization/FourierMotzkinExtend.v` | original over `Optimization/FourierMotzkinStep` [84] |
 | `theories/Optimization/Farkas.v` | original over `Optimization/FourierMotzkinExtend` and section 9's `MatrixTranspose` [85] |
+| `theories/Optimization/LPStacked.v` | original over `Optimization/LinearCone` and section 11's `BlockVector` [86] |
+| `theories/Optimization/LPDuality.v` | original over `Optimization/Farkas` and `LPStacked` [86] |
 
 Notes:
 
@@ -177,3 +179,4 @@ Notes:
 83. (`pairs_map` and `for_all` across lists, as `Numbers/FourierMotzkin` has them, which this layer may not import; a point between two lists of bounds, by comparing; 2026-10-23)
 84. (Fourier-Motzkin elimination of the last unknown over an ordered field, the step of `Numbers/FourierMotzkin` with coefficients in the field: its rows in the cone of the system, and its solutions extending, the last coordinate between the bounds the rows give; 2026-10-23)
 85. (Farkas's lemma for `A x ≤ b`: a solution or a `y ≥ 0` with `Aᵀ y = 0` and `y · b < 0`, not both, by induction on the unknowns through 84; the statement as the theorem of the alternative, from no single text; Mathlib's `ProperCone.hyperplane_separation` (`Analysis.Convex.Cone.Dual`) is the topological form, not followed; 2026-10-23)
+86. (duality of linear programs over an ordered field, the primal `max c · x`, `A x ≤ b`, `x ≥ 0`, and the dual `min b · y`, `Aᵀ y ≥ c`, `y ≥ 0`: weak duality, equal values certifying optimality, and strong duality when both are feasible, by Farkas's lemma (85) on the system in `(x, y)` that adds `b · y ≤ c · x`, which `LPStacked` builds and reads block by block; the textbook route, from no single text; Mathlib at `56a00585` has no duality of linear programs; 2026-10-23)
