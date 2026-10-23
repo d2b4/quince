@@ -247,3 +247,9 @@ maintain status columns. Pitfalls met while proving are in
   term "3" has type "BinInt" while it is expected to have type "Pos"",
   the numeral read in the open `binint_scope`. Only `1` (`xH`) and the
   digit notations `p~0`, `p~1` are in `Pos`.
+- 2026-10-23: a kernel seed may declare axioms of its own, beyond its
+  path constructors: `Spaces/No/Core` has `No_Empty_admitted`, an
+  element of an empty type, behind its order eliminators. The
+  assumption audit fails on the first theorem that reaches one until
+  `audit/allowed-axioms.txt` lists it with why; before porting over a
+  seed, `Print Assumptions` one of its eliminators.

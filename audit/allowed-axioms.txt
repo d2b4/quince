@@ -23,7 +23,12 @@ Completeness.completeness
 # extensionality and univalence, given an instance, and the path
 # constructors of its higher inductive types and their computation
 # rules (GraphQuotient_ind_beta_gqglue, since 2026-10-23, when
-# SyntheticHomotopy/Bouquet's theorem first reached it through B G).
+# SyntheticHomotopy/Bouquet's theorem first reached it through B G),
+# and the surreals' (Spaces/No/Core, since 2026-10-23, when
+# Numbers/SurrealAdditionLaws first reached them): the path constructor
+# path_No, the truncation of the two orders, and No_Empty_admitted, the
+# element of an empty type its private inductive-inductive encoding
+# uses to state the order eliminators, which no Quince file names.
 Overture.Funext
 Overture.isequiv_apD10
 Universe.Univalence
@@ -36,3 +41,7 @@ Overture.issmall_hprop
 Core.Trunc.istrunc_truncation
 GraphQuotient.GraphQuotient.gqglue
 GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue
+Core.Surreals.path_No
+Core.Surreals.ishprop_No_le
+Core.Surreals.ishprop_No_lt
+Core.Surreals.No_Empty_admitted
