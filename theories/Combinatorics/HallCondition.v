@@ -101,7 +101,7 @@ Proof.
   { destruct (A (inr tt)); [exact (sum_fin_point _) | exact (sum_fin_zero k)]. }
   rewrite <- hz. unfold subset_size at 1.
   refine ((sum_fin_plus k _ _)^ @ sum_fin_ext k _ _ _). intro y.
-  unfold fin_image; cbn.
+  unfold fin_image; rewrite fin_any_succ; cbn.
   pose proof (fin_any_witness m (fun i => andb (A (inl i)) (fin_eqb y (f (inl i))))) as w.
   destruct (fin_any m (fun i => andb (A (inl i)) (fin_eqb y (f (inl i)))));
     [| reflexivity].

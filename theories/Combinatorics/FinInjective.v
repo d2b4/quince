@@ -1,6 +1,6 @@
 (** Injective maps between finite types [Fin n]. A property decidable
     at each index is decided for all indices, or fails at a computed
-    one; so injectivity of a map [Fin n -> Fin m] is decided, with two
+    one (FinSearch's [search_fin] on the negation); so injectivity of a map [Fin n -> Fin m] is decided, with two
     colliding places when it fails. An injective map [Fin n -> Fin n]
     is an equivalence: follow it by the transposition carrying the
     image of the last place back to the last place; the result fixes
@@ -21,27 +21,25 @@
     4. Maps that move no index down
 
     Layer: Combinatorics.
-    Dependencies: HoTT Basics, Types, Spaces.Nat, Spaces.Finite.
+    Dependencies: FinSearch; HoTT Basics, Types, Spaces.Nat,
+    Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin Spaces.Finite.FinNat.
+From Quince.Combinatorics Require Import FinSearch.
 
 Local Open Scope nat_scope.
 
 (** * 1. A decision for every index *)
 
+(** A search for an index where [P] fails. *)
 Definition fin_forall_dec {n : nat} (P : Fin n -> Type) (d : forall i, Decidable (P i))
-  : (forall i, P i) + {i : Fin n & ~ P i}.
-Proof.
-  induction n as [| n IH].
-  - left. intros [].
-  - destruct (IH (fun i => P (inl i)) (fun i => d (inl i))) as [a | [i r]].
-    + destruct (d (inr tt)) as [r | r].
-      * left. intros [i | []]; [exact (a i) | exact r].
-      * right. exact (inr tt; r).
-    + right. exact (inl i; r).
-Defined. (* data: its value is computed with *)
+  : (forall i, P i) + {i : Fin n & ~ P i}
+  := match search_fin (fun i => ~ P i) (fun i => _) with
+     | inl s => inr s
+     | inr z => inl (fun i => match d i with inl p => p | inr r => Empty_rec (z i r) end)
+     end.
 
 Example fin_forall_dec_one
   : match fin_forall_dec (n := 3) (fun i => fin_to_nat i = 0) (fun i => dec_paths _ _) with

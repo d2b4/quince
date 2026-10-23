@@ -6,8 +6,8 @@
     [Fin k] has size [k]. Search finds a
     member of a subset of non-zero size, and two distinct members of
     one of size at least two. Whether some
-    index of [Fin m] satisfies a boolean test is a boolean, true
-    exactly when a witness exists. A property of subsets of [Fin m]
+    index of [Fin m] satisfies a boolean test is a boolean, the decision
+    of FinSearch's [search_fin], true exactly when a witness exists. A property of subsets of [Fin m]
     that respects pointwise equality is decided by trying all [2 ^ m]
     of them.
 
@@ -155,11 +155,8 @@ Defined. (* data: the two members *)
 
 (** * 2. Some index satisfies a test *)
 
-Fixpoint fin_any (m : nat) : (Fin m -> Bool) -> Bool
-  := match m with
-     | O => fun _ => false
-     | S m => fun p => orb (fin_any m (fun i => p (inl i))) (p (inr tt))
-     end.
+Definition fin_any (m : nat) (p : Fin m -> Bool) : Bool
+  := if search_fin (fun i => p i = true) (fun i => _) then true else false.
 
 Example fin_any_values
   : (fin_any 3 (fun i => fin_eqb i fin_last), fin_any 3 (fun _ => false))
@@ -169,27 +166,39 @@ Example fin_any_values
 Definition fin_any_witness (m : nat) (p : Fin m -> Bool) (h : fin_any m p = true)
   : {i : Fin m & p i = true}.
 Proof.
-  induction m as [| m IH]; [elim (false_ne_true h) |].
-  cbn in h. pose proof (IH (fun i => p (inl i))) as w.
-  destruct (fin_any m (fun i => p (inl i))).
-  - destruct (w idpath) as [i q]. exact (inl i; q).
-  - exact (inr tt; h).
+  unfold fin_any in h.
+  destruct (search_fin _ _) as [s | z]; [exact s | elim (false_ne_true h)].
 Defined. (* data: the witness *)
 
 Lemma fin_any_intro (m : nat) (p : Fin m -> Bool) (i : Fin m) (h : p i = true)
   : fin_any m p = true.
 Proof.
-  induction m as [| m IH]; [destruct i |].
-  cbn. destruct i as [i | []].
-  - rewrite (IH (fun j => p (inl j)) i h). reflexivity.
-  - rewrite h. destruct (fin_any m (fun j => p (inl j))); reflexivity.
+  unfold fin_any. destruct (search_fin _ _) as [s | z]; [reflexivity | elim (z i h)].
 Qed.
 
 Lemma fin_any_ext (m : nat) (p q : Fin m -> Bool) (h : forall i, p i = q i)
   : fin_any m p = fin_any m q.
 Proof.
-  induction m as [| m IH]; [reflexivity |].
-  cbn. rewrite (IH _ _ (fun i => h (inl i))), (h (inr tt)). reflexivity.
+  unfold fin_any.
+  destruct (search_fin (fun i => p i = true) _) as [[i s] | z],
+    (search_fin (fun i => q i = true) _) as [[j t] | w]; try reflexivity.
+  - elim (w i ((h i)^ @ s)).
+  - elim (z j (h j @ t)).
+Qed.
+
+(** The test on [Fin (S m)] is the test on [Fin m] or on the last
+    index. *)
+Lemma fin_any_succ (m : nat) (p : Fin (S m) -> Bool)
+  : fin_any (S m) p = orb (fin_any m (fun i => p (inl i))) (p (inr tt)).
+Proof.
+  remember (fin_any m (fun i => p (inl i))) as u eqn:t. destruct u.
+  - exact (fin_any_intro _ p _ (fin_any_witness m _ t).2).
+  - remember (p (inr tt)) as v eqn:e. destruct v.
+    + exact (fin_any_intro _ p (inr tt) e).
+    + remember (fin_any (S m) p) as w eqn:f. destruct w; [| reflexivity].
+      destruct (fin_any_witness _ p f) as [[i | []] r].
+      * rewrite (fin_any_intro m _ i r) in t. exact t.
+      * elim (false_ne_true (e^ @ r)).
 Qed.
 
 (** * 3. Searching all subsets *)

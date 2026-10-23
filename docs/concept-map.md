@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-23, when the review of section 4 recorded S4-10 and S4-11. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-23, when S4-10 was fixed (one search over `Fin m`). Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -730,22 +730,6 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S4-10** (review of section 4, 2026-10-23). Search over `Fin m` is
-  proved three times, each by its own induction on `m`:
-  `Combinatorics/FinSearch`'s `search_fin` (a witness or none, used in
-  11 files, `CompactClosure`'s `issigmacompact_fin` among them),
-  `FinInjective`'s `fin_forall_dec` (every index or a counterexample,
-  used in six files of `LinearAlgebra/` and `Combinatorics/`), which is
-  `search_fin` on the decidable negation, and `FinSubsets`' `fin_any`
-  with `fin_any_witness`, `fin_any_intro` and `fin_any_ext` (a Boolean
-  test, used in `HallCondition`, `HallRemove`, `Hall` and `RamseyFive`),
-  which is `search_fin` on `p i = true`. Fixing it leaves one search,
-  whose decision every later finite search (graph theory II, section
-  18's decision trees) can take. Fix in one batch: prove
-  `fin_forall_dec` from `search_fin`, and `fin_any_witness` and
-  `fin_any_intro` from `search_fin` (or define `fin_any` as the decision
-  of `search_fin (fun i => p i = true)`), keeping every value computing
-  and the `Example`s passing.
 - **S4-11** (review of section 4, 2026-10-23). A Boolean subset of
   `Fin k` is counted beside a decidable one, with nothing linking the
   two: `SimpleGraph`'s `bool_nat b` (`1` or `0`, 40 uses in 11 files)
