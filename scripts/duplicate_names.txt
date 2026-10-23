@@ -53,6 +53,7 @@ gap a bound and a difference local to each proof (Measure/LpTelescope, Probabili
 gauss_0 two examples of different values at 0 of the Gaussian (Analysis/GaussianDerivative, GaussianTail)
 grad_sq squared gradient norms of different functions (Analysis/Gradient, MDP/SoftmaxGradient)
 gram_bool examples at different types (LinearAlgebra, Statistics)
+Graph a graph of UniMath's, a pregraph with a set of vertices and sets of edges (Combinatorics/Graph), and Coq-HoTT's graph with proposition-valued edges, on which the impredicative natural numbers are built (SyntheticHomotopy/ImpredNatGraph)
 increment_bound steps of unrelated proofs (Analysis, Measure, MDP)
 independent_sym symmetry of independence of events on a finite probability space (Probability/Conditional) and in the measure-theoretic one (Probability/Independence). Kept apart: the finite ones assume nothing, and deriving them from the measure-theoretic ones would add Univalence and ExcludedMiddle (section 6 review, 2026-10-20).
 index the index of a subgroup (Algebra/LeftCoset) and an index sequence (Analysis/GeometricIndices)
@@ -74,6 +75,7 @@ measurable_sum_range partial sums of ennreal-valued maps (Measure/WithDensity) a
 meet_swap an inclusion (Measure/Dynkin) and an equality (Probability/Independence) of meets of subsets
 mse the StatsBook track, stated over its own primitives as StatProofBook states them, beside the measure-theoretic statements of Probability/, MDP/ and LinearAlgebra/
 null_join a join of null sets for an ennreal-valued measure (Measure/AlmostEverywhere) and for a real-valued probability (Probability/NullEvents)
+one the interval's endpoint South (SyntheticHomotopy/Interval) and the impredicative natural number one (SyntheticHomotopy/ImpredNatOrder)
 open_interval an interval as a measurable set (Measure) and as an open set of an order topology (Topology)
 pairs_map the same list function, copied: Optimization/ListBounds may import neither Numbers/ (Numbers/FourierMotzkin) nor Combinatorics/, and no layer both import holds list functions (backlog 2026-10-23)
 partial a partial derivative (Analysis) and a partial sum (Probability/StrongLawBounds)
@@ -99,3 +101,4 @@ third_isomorphism the isomorphism theorems for groups (Algebra/*Isomorphism) and
 triangle Mac Lane's triangle identity of a monoidal structure (Categories/Monoidal) and the triangular numbers of a well-founded recursion example (OrderTheory/WellFounded)
 variance Probability/Markov states them for random variables on a finite probability space, Probability/MarkovIntegral for integrable maps on a measure space; StatsBook's variance is a formula in moments. Kept apart: the finite ones assume nothing, and deriving them from the measure-theoretic ones would add Univalence and ExcludedMiddle (section 6 review, 2026-10-20).
 word words of a free group (Algebra/FreeGroupWords) and of generated subgroups (Algebra/SubgroupGenerated)
+zero the interval's endpoint North (SyntheticHomotopy/Interval) and the impredicative natural number zero (SyntheticHomotopy/ImpredNat)

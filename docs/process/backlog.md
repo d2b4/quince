@@ -225,3 +225,19 @@ maintain status columns. Pitfalls met while proving are in
   which needs Joins, waits too; until then the rule passes over both.
   So does Metatheory (c), Coq-HoTT's `Metatheory/PropTrunc`, which
   imports `Join/Core` (split off 2026-10-23).
+- 2026-10-23: `ring_paths` compares atoms syntactically, so two sums
+  of reals whose monoid instances differ (the abelian group's,
+  `Monoid.iscommutativemonoid_isabgroup`, which Combinatorics/
+  FiniteSumRing's lemmas carry, and the semiring's, which
+  `Reals/Axioms`' `Hint Extern 100` supplies) are two atoms although
+  convertible: "not a valid ring equation". `set` on the sum merges
+  them; the MDP/ policy-gradient files instead declare the group's
+  instance locally at priority 0 (fix of S16-6). Reading atoms up to
+  instance conversion in `Algebra/CRingTactic` would remove both.
+- 2026-10-23: a port that splits an upstream section over several files
+  turns the section's `Context` classes (`Univalence`, `PropResizing`)
+  into implicit arguments of the earlier files' definitions, and
+  `srefine` leaves those as goals ahead of upstream's bullets
+  (`SyntheticHomotopy/ImpredNatRec`'s `contr_partial_Nrec_zero` closes
+  them with `1-4: exact _`). Upstream's universe annotations `@{}`
+  carry over when each file redeclares the section's universes.
