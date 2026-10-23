@@ -190,6 +190,11 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Numbers/ApproxIVT.v` | original over `Numbers/ConstructiveReals` and `ApproxIVTSteps` [147] |
 | `theories/Categories/WildPreCategory.v` | original over `Categories/Category`, `Functor`, `WildCore` and `WildPaths` [150] |
 | `theories/Categories/AbelianEpiStable.v` | original over `Categories/AbelianPullback`, `Exact`, `WildPreCategory`, `WildPullbacks`, `WildAbEnriched` and `WildAbEpiStable` [152] |
+| `theories/Combinatorics/SimpleGraph.v` | original (simple graphs on `Fin n`, the handshake lemma; statements after Mathlib `Combinatorics.SimpleGraph.DegreeSum`) |
+| `theories/Combinatorics/GraphDelete.v` | original (deleting an edge; statements after Mathlib `Combinatorics.SimpleGraph.DeleteEdges`) |
+| `theories/Combinatorics/GraphReach.v` | original over `Combinatorics/GraphPaths` (reachability, decidable by induction on edges) |
+| `theories/Combinatorics/GraphComponents.v` | original (components counted by least vertices, not Mathlib's quotient) |
+| `theories/Combinatorics/Forests.v` | original (restated: acyclic as every edge a bridge, Mathlib's `isAcyclic_iff_forall_isBridge`) |
 
 Notes:
 

@@ -4,6 +4,11 @@ Open work, dated when added. Remove a line when it lands; do not
 maintain status columns. Pitfalls met while proving are in
 [pitfalls.md](pitfalls.md), not here.
 
+- 2026-10-22: `Combinatorics/Forests` defines `IsAcyclic` as every
+  edge a bridge, Mathlib's `isAcyclic_iff_forall_isBridge` form. Once
+  graph walks without repeated vertices exist (Graph theory I (b)'s
+  trails), prove it equivalent to having no cycle, as Mathlib defines
+  it.
 - 2026-10-22: Coq-HoTT's `WildCat/SetoidRewrite` (rewriting with
   2-cells through `Proper` instances) needs `CMorphisms` and
   `CRelationClasses`, which are not on the Stdlib allow-list of

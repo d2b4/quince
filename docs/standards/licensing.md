@@ -77,6 +77,7 @@ ledger before any file is written:
 | HoTT Book | CC BY-SA 3.0 | Not yet ported. Would need its own share-alike directory, as StatsBook does. |
 | FormalML | Apache-2.0 | Gate passed 2026-10-18 at commit `8ee433dc`; no `NOTICE`. Re-proved files are Apache-2.0 under the rule above, notice in `docs/sources/licenses/FormalML.md`. Its `rocq/CertRL/LM/` files carry LGPL-3 headers (the Elfic library) and are not ported. |
 | agda-unimath | MIT | Gate passed 2026-10-22 at commit `75518656`; no `NOTICE`, no share-alike. Adapted files stay MIT; the notice is kept verbatim in `docs/sources/licenses/agda-unimath.md` and each header names it and the upstream modules. |
+| Mathlib | Apache-2.0 | Gate passed 2026-10-22 at commit `56a00585`; no `NOTICE`, no share-alike. Adapted files stay Apache-2.0 under the rule above, notice in `docs/sources/licenses/Mathlib.md`; files that take only statements from it and prove them afresh are original and MIT. |
 | MathComp-Analysis | CeCILL-C | Not on the allow-list (owner decision, Dan Blick, 2026-10-21). Read for statement shapes and proof plans only, as the Rocq Stdlib is: proofs are written fresh, nothing is copied, and none is translated line by line. CeCILL-C counts translations and adaptations as modifications that stay under CeCILL-C (Article 1, "Integrated Contribution"; Article 5.3.2). |
 
 ## Why
