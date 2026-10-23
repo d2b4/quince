@@ -241,3 +241,9 @@ maintain status columns. Pitfalls met while proving are in
   (`SyntheticHomotopy/ImpredNatRec`'s `contr_partial_Nrec_zero` closes
   them with `1-4: exact _`). Upstream's universe annotations `@{}`
   carry over when each file redeclares the section's universes.
+- 2026-10-23: the numerals of `Pos` (`3%pos`) come from
+  `Numbers/PosNumerals`' `Number Notation`, not from `Numbers/Pos`; a
+  file that writes one without importing `PosNumerals` fails with "The
+  term "3" has type "BinInt" while it is expected to have type "Pos"",
+  the numeral read in the open `binint_scope`. Only `1` (`xH`) and the
+  digit notations `p~0`, `p~1` are in `Pos`.
