@@ -212,3 +212,14 @@ maintain status columns. Pitfalls met while proving are in
   Categories' `Wild*` files, whose classes (`Hom`, `CatId`,
   `CatComp`) differ from upstream's `IsGraph` and `Is01Cat`, and is
   better its own row, as Colimits of diagrams (d) is.
+- 2026-10-23: section 32's Joins row is blocked. Its modules
+  (`Join/JoinAssoc`, `JoinSusp`, `TriJoin`, `Smash`, `Wedge`,
+  `Cofiber`) need `Homotopy/Join/Core`, which the row meant to use
+  from the kernel, but `scripts/kernel_outside_core.txt` marks it
+  `loaded`, not `imported`, so a Quince file may not import it; its
+  re-proof is in the later row "Suspensions, the join, exact
+  sequences …". `Join/Core`, `JoinAssoc`, `TriJoin` and `Smash` also
+  import `WildCat` (above the kernel line), and `Cofiber` imports
+  `BlakersMassey`. The fix is a map change: a row for `Join/Core`
+  onto Categories' `Wild*` files, ordered before Joins. H-spaces,
+  which needs Joins, waits too; until then the rule passes over both.
