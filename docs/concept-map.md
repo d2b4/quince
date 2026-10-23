@@ -727,5 +727,46 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open. S12-8, the last finding of the third section 12 review
-(2026-10-22), was fixed on 2026-10-22.
+Found by the fourth section 2 review (2026-10-22).
+
+- **S2-10. Cauchy approximations and their limits are defined twice.**
+  `Numbers/ConstructiveReals` (2026-10-21) defines `close e a b` on a
+  constructive ordered field, `IsCauchyApprox`, `IsLimit`,
+  `limit_unique` and the interface's `cr_limit` over them;
+  `Numbers/Premetric` (2026-10-22, Coq-HoTT `premetric`) defines the
+  general `Closeness`, `Approximation`, `IsApproxLimit` and
+  `approx_limit_unique`, the same conditions for any premetric space,
+  with `IsApproxLimit x l` being `IsLimit x l` with its arguments
+  swapped. Fixing it gains one notion of limit, so the constructive
+  reals inherit the premetric rows' products, Lipschitz maps and
+  `lipschitz_lim`. Builds on it: `Numbers/LocatorLimit` and
+  `OfQConstructive`'s consumers through `IsConstructiveReals`, and the
+  absent row Reals, constructive (c), whose Cauchy completeness would
+  otherwise pick one of the two. Fix: make `close` a `Closeness`
+  instance of a constructive ordered field (a premetric space under
+  `IsCofArchimedean`), state `cr_limit` with `Approximation` and
+  `IsApproxLimit`, and derive `limit_unique` from
+  `approx_limit_unique`; drop `IsCauchyApprox` and `IsLimit`.
+- **S2-11. `Reals/Axioms` is over the line guideline (280 lines) and
+  splits by subject.** Its sections 4 to 6 (about 90 lines: derived
+  ring properties, the non-strict order `Rle` and derived order facts
+  such as `Rle_trans` and `Rplus_le_compat_l`) are proved from the
+  axioms, not assumed; since the 2026-10-21 instances over `R` the
+  file grew past the guideline that S2-8 brought it under. Fixing it
+  gains an axiom file that holds only what is assumed, the file the
+  assumption audit trusts. Builds on it: the 616 files that import
+  `Reals/Axioms`, 73 of them without `Reals/Order`. Fix: move sections
+  4 to 6 to a new `Reals/` file that `Reals/Order` and `Ring` import,
+  adding its import, by script, to the files that cite its lemmas.
+- **S2-12. "`x < x + d` for positive `d`" and "`0 < y - x` from
+  `x < y`" are proved at single structures.** `Numbers/ConstructiveReals`'
+  `lt_plus_pos` (a constructive ordered field) and `Reals/Inequalities`'
+  `Rlt_plus_pos` (`R`, cited in 36 files) prove the first, with no
+  lemma in `Hierarchy/OrderedRing` or `PseudoOrderedRing`;
+  `Numbers/QPos`' `Q_sub_pos` restates `Hierarchy/OrderedField`'s
+  `sub_pos_of_lt` at `Q`. Fixing it gains the ordered-ring facts at
+  every instance, as S1-6 did for the monoid identities. Builds on it:
+  `QPos`' `qpos_diff` and the premetric rows over it. Fix: state the
+  first once in the hierarchy, for strict and pseudo-ordered rings,
+  with `Rlt_plus_pos` its instance; replace `Q_sub_pos` by
+  `sub_pos_of_lt`.
