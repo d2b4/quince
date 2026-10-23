@@ -28,6 +28,12 @@ entry when the tool is fixed so that the trap is gone.
 - After `generalize t h`, `h` stays in the context with `t` in its
   type; `linarith` then builds a term that `Qed` rejects ("Illegal
   application"). `revert h. generalize t.` instead (2026-10-22).
+- `cbn` on a hypothesis about a `dot` or `sum_fin` over `Fin n`
+  unfolds `Fin` in the binder of its function, `fun j : (fix Fin ...) n
+  => ...`, and `linarith` (and `cring_paths`) then take it for an atom
+  other than the same term with `fun j : Fin n`: "no certificate".
+  `change` the hypothesis to the stated form instead of `cbn`, or
+  `transport` it along the equation you have (2026-10-23).
 
 ## ring_paths and field_paths
 

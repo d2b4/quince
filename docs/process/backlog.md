@@ -159,3 +159,10 @@ maintain status columns. Pitfalls met while proving are in
   and after `Algebra/AbHom` gained two homomorphism lemmas, and after
   `Numbers/Int`'s group instance gained a universe, with the same
   remedy.
+- 2026-10-23: `pairs_map` and `for_all_pairs_map` are copied in
+  `Numbers/FourierMotzkin` and `Optimization/ListBounds`
+  (`scripts/duplicate_names.txt`): `Optimization/` may import neither
+  `Numbers/` (beyond `Linarith`) nor `Combinatorics/`, and only
+  `Hierarchy/` and HoTT lie below both. A layer for list functions
+  below both, or `Combinatorics/` among `Optimization/`'s imports (as
+  `MDP/` has it), would let one copy go; an owner decision.

@@ -84,6 +84,11 @@ Their history is in `Original.md`; the conventions are in
 | `theories/MDP/SoftmaxNoGain.v` | original over `MDP/SoftmaxRestTerms` and `SoftmaxLead` [79] |
 | `theories/MDP/SoftmaxOptimal.v` | original over `MDP/SoftmaxNoGain` and `SoftmaxGap` [80] |
 | `theories/MDP/SoftmaxRuleWeight.v` | original over `MDP/SoftmaxOptimal`, `SoftmaxVanish` and `SoftmaxRate` [81] |
+| `theories/Optimization/LinearCone.v` | original over section 11's `DotProduct` [82] |
+| `theories/Optimization/ListBounds.v` | original [83] |
+| `theories/Optimization/FourierMotzkinStep.v` | original over `Optimization/LinearCone` and `ListBounds` [84] |
+| `theories/Optimization/FourierMotzkinExtend.v` | original over `Optimization/FourierMotzkinStep` [84] |
+| `theories/Optimization/Farkas.v` | original over `Optimization/FourierMotzkinExtend` and section 9's `MatrixTranspose` [85] |
 
 Notes:
 
@@ -168,3 +173,7 @@ Notes:
 79. (the proof of theorem 5.1 (pages 67 and 68) recast: the marked gradient sum at most 0, so the marked summed score does not rise, against its unboundedness, instead of a strictly negative sum against divergence; every listed action's limit advantage at most 0 where `μ(x) > 0`; 2026-10-20)
 80. (restated: the same, theorem 5.1 (page 18): with `μ > 0`, the limit value at least that of every policy and every rule on the listed actions, and `V_∞ = V^σ`, so `V_k → V^σ`, for a rule `σ` optimal among them; `ltv σ ≤ W` for `W` no listed action improves on, by the Bellman residual; 2026-10-20)
 81. (restated: Mei, Xiao, Szepesvári and Schuurmans, arXiv 2005.06392v3, lemma 9 and theorem 4 (page 6), for a rule `σ` that is the only listed action attaining its value, as the gap `Δ*(s) > 0` of lemma 9's proof (pages 30 to 33) assumes; lemma 9 proved from Agarwal et al.'s theorem 5.1 (SoftmaxOptimal) and SoftmaxVanish's share of the actions of limit advantage 0, in place of Mei et al.'s invariant regions; the bound over states as `1/(1 + Σ_x 1/c_x)`; theorem 4 as SoftmaxRate's pseudo-rate at every `T` with that bound; 2026-10-20)
+82. (rows `(a, c)` for `a · x ≤ c` over an ordered field; the cone of a family of rows as an inductive family, closed under sums and non-negative multiples and carried by maps of rows; rows of the cone hold where the family holds; 2026-10-23)
+83. (`pairs_map` and `for_all` across lists, as `Numbers/FourierMotzkin` has them, which this layer may not import; a point between two lists of bounds, by comparing; 2026-10-23)
+84. (Fourier-Motzkin elimination of the last unknown over an ordered field, the step of `Numbers/FourierMotzkin` with coefficients in the field: its rows in the cone of the system, and its solutions extending, the last coordinate between the bounds the rows give; 2026-10-23)
+85. (Farkas's lemma for `A x ≤ b`: a solution or a `y ≥ 0` with `Aᵀ y = 0` and `y · b < 0`, not both, by induction on the unknowns through 84; the statement as the theorem of the alternative, from no single text; Mathlib's `ProperCone.hyperplane_separation` (`Analysis.Convex.Cone.Dual`) is the topological form, not followed; 2026-10-23)
