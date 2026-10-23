@@ -215,7 +215,7 @@ Notes:
 2. (the enumeration `diag_pair` of `nat * nat` by diagonals, the inverse of Cantor's pairing, surjective; `tri`; a range fold split into blocks; the fold over the first `tri D` pairs equal to the fold of row folds, over a commutative monoid)
 3. (folds, sums and products on the kernel's lists; range folds as list folds over `seq`; `sum_fin` over the kernel's `Fin`)
 4. (sums of mapped lists: extensionality under `InList`; under a semiring the pointwise sum, left and right scalar multiples and the constant map, after Mathlib's `List.sum_map_add`, `List.sum_const`)
-5. (`list_concat` on the kernel's lists, its `app` and `list_map` laws, the sum of a flattened list under a monoid; `for_all_app`, once for `Numbers/FourierMotzkin` and `MDP/Pmf`)
+5. (`list_concat` on the kernel's lists, its `app` and `list_map` laws, the sum of a flattened list under a monoid; `for_all_app`, once for `Numbers/FourierMotzkin` and `MDP/Pmf`; `flat_map` with its `list_map` and membership laws, once for `Topology/CompactProduct` and `MDP/PmfFunctor`, since S12-7 (2026-10-22))
 6. (two laws of the kernel's `list_map2` with truncating defaults: a second-argument map is a `list_map`, a post-composed function factors out)
 7. (the inductive `Permutation` relation on the kernel's lists and the invariance of length, membership, maps, concatenation, reversal and commutative folds; proofs structural so they compute; statement list of Rocq Stdlib `Lists.Permutation`, nothing copied)
 8. (`npow` under `Mult`, `One`, preserved by any map preserving products and one, and its laws under the monoid, semiring and ordered-ring classes; shapes from Mathlib `Monoid.npow` and its `pow_*` lemmas)

@@ -26,7 +26,7 @@
     4. The product
 
     Layer: MDP.
-    Dependencies: Pmf; Combinatorics Permutation; Reals Axioms, Ring;
+    Dependencies: Pmf; Combinatorics Permutation, ListConcat; Reals Axioms, Ring;
     Hierarchy Operations, Notations; HoTT Basics, Types, Spaces.List.
 
     License: Apache-2.0; adapted from FormalML, notice in
@@ -34,7 +34,7 @@
 
 From HoTT Require Import Basics Types Spaces.List.Core Spaces.List.Theory.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Combinatorics Require Import Permutation.
+From Quince.Combinatorics Require Import Permutation ListConcat.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.MDP Require Import Pmf.
 Local Open Scope hierarchy_scope.
@@ -42,31 +42,8 @@ Local Open Scope list_scope.
 
 (** * 1. Flat maps and their permutations *)
 
-Fixpoint flat_map {X Z : Type} (h : X -> list Z) (l : list X) : list Z
-  := match l with
-     | nil => nil
-     | x :: l' => h x ++ flat_map h l'
-     end.
-
-Example flat_map_nat : flat_map (fun n => n :: n :: nil) (1 :: 2 :: nil) = 1 :: 1 :: 2 :: 2 :: nil
-  := idpath.
-
-Lemma flat_map_ext {X Z : Type} (h h' : X -> list Z) (e : forall x, h x = h' x) (l : list X)
-  : flat_map h l = flat_map h' l.
-Proof.
-  induction l as [| x l IH]; [reflexivity |].
-  cbn. rewrite e, IH. reflexivity.
-Qed.
-
-Lemma flat_map_nil {X Z : Type} (l : list X) : flat_map (fun _ => nil : list Z) l = nil.
-Proof. induction l as [| x l IH]; [reflexivity | exact IH]. Qed.
-
-Lemma list_map_flat_map {X Z W : Type} (g : Z -> W) (h : X -> list Z) (l : list X)
-  : list_map g (flat_map h l) = flat_map (fun x => list_map g (h x)) l.
-Proof.
-  induction l as [| x l IH]; [reflexivity |].
-  cbn. rewrite list_map_app, IH. reflexivity.
-Qed.
+(** [flat_map] and its plain laws are [Combinatorics/ListConcat]'s;
+    the permutation laws are here. *)
 
 Lemma bind_outcomes_flat_map {A B : Type} (f : A -> list (R * B)) (l : list (R * A))
   : bind_outcomes f l = flat_map (fun y => list_map (scale_outcome (fst y)) (f (snd y))) l.

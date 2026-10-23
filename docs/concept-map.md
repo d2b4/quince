@@ -725,22 +725,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 Found by the third section 12 review (2026-10-22).
 
-- **S12-7. The flat map of a list is defined twice.**
-  `Topology/CompactProduct` defines `list_bind f l`, the concatenation
-  of `f a` along `l`, with `inlist_bind`, for the tube lemma's finite
-  subcover; `MDP/PmfFunctor` defines the same fixpoint as `flat_map`,
-  with `flat_map_ext`, `flat_map_nil`, `flat_map_app_perm` and
-  `flat_map_comm`, for the commutativity of bind on finite mass
-  functions. Both are
-  `list_concat (map f l)` over `Combinatorics/ListConcat`, which both
-  layers may import, and Coq-HoTT's lists have neither. Fixing it gains
-  one flat map with its membership, extensionality and permutation
-  facts for every later finite-cover or list-monad argument. Builds on
-  it: `Topology/CompactBox` and `EuclideanCompact` (Heine–Borel in
-  `R`ⁿ, section 5) through `CompactProduct`, and section 15's
-  `PmfFunctor` and its importers. Fix: define the flat map once in
-  `Combinatorics/ListConcat` with `inlist_bind` and the four
-  `flat_map` facts; `CompactProduct` and `PmfFunctor` use it.
 - **S12-8. Three proofs are over twice the fifteen-tactic guideline.**
   `Topology/BarInduction`'s `decidablebarinduction'_monotonebarinduction'`
   (about 30 tactics, ported from Coq-HoTT `Misc.BarInduction`),

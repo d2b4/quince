@@ -27,7 +27,8 @@
 
     Layer: Topology.
     Dependencies: Space, Base, Metric, Compact, MetricCompact; Reals
-    Axioms, Ring, Order, MinMax; Numbers Linarith; Hierarchy
+    Axioms, Ring, Order, MinMax; Numbers Linarith; Combinatorics
+    ListConcat; Hierarchy
     Operations, Notations, Orders,
     HPropLattice, Subsets; HoTT Basics, Types, Truncations,
     Universes.TruncType, Spaces.List.
@@ -38,6 +39,7 @@ From HoTT Require Import Basics Types Truncations.Core Universes.TruncType
   Spaces.List.Core Spaces.List.Theory.
 From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice Subsets.
+From Quince.Combinatorics Require Import ListConcat.
 From Quince.Reals Require Import Axioms Ring Order MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space Base Metric Compact MetricCompact.
@@ -76,24 +78,6 @@ Section MaxMetric.
 End MaxMetric.
 
 (** * 2. Tubes *)
-
-(** The concatenation of the lists a function gives along a list. *)
-
-Fixpoint list_bind {A B : Type} (f : A -> list B) (l : list A) : list B
-  := match l with
-     | nil => nil
-     | a :: l => f a ++ list_bind f l
-     end.
-
-Lemma inlist_bind {A B : Type} (f : A -> list B) (l : list A) (a : A) (b : B)
-  (ha : InList a l) (hb : InList b (f a))
-  : InList b (list_bind f l).
-Proof.
-  induction l as [| a' l IH]; [destruct ha |].
-  destruct ha as [p | h].
-  - destruct p. exact (equiv_inlist_app _ _ b (inl hb)).
-  - exact (equiv_inlist_app _ _ b (inr (IH h))).
-Qed.
 
 Section Tube.
 
@@ -139,10 +123,10 @@ Section Tube.
     pose (T := {x : X & {δ : R & {l : list I & ((0 < δ) * tube_covered U L x δ l)%type}}}).
     refine (Trunc_functor (-1) _
               (cK T (fun t => ball dX t.1 t.2.1) (fun t => open_ball dX _ _) _)).
-    - intros [ts hts]. exists (list_bind (fun t : T => t.2.2.1) ts).
+    - intros [ts hts]. exists (flat_map (fun t : T => t.2.2.1) ts).
       intros [x' y] [kx ly]. refine (Trunc_rec _ (hts x' kx)). intros [t [it w]].
       refine (Trunc_functor (-1) _ (snd t.2.2.2 x' y w ly)). intros [i [il u]].
-      exact (i; (inlist_bind _ ts t i it il, u)).
+      exact (i; (inlist_flat_map _ ts t i it il, u)).
     - intros x kx.
       refine (Trunc_functor (-1) _ (tube U oU L cL x (fun y ly => c (x, y) (kx, ly)))).
       intros [δ [l [pδ h]]]. exact ((x; (δ; (l; (pδ, h)))); ball_center dX x δ pδ).
@@ -158,9 +142,4 @@ Example max_dist_at {X Y : Type} (dX : X -> X -> R) (dY : Y -> Y -> R) (x x' : X
 
 Example prod_subset_at {X Y : Type} (K : X -> HProp) (L : Y -> HProp) (x : X) (y : Y)
   : prod_subset K L (x, y) = Build_HProp (K x * L y)
-  := idpath.
-
-Example list_bind_two
-  : list_bind (fun b : Bool => b :: negb b :: nil) (true :: false :: nil)
-    = true :: false :: false :: true :: nil
   := idpath.
