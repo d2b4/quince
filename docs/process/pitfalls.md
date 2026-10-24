@@ -273,6 +273,15 @@ entry when the tool is fixed so that the trap is gone.
   To find the clash, print both types with `Set Printing Universes` and
   compare the instances position by position (2026-10-24, Integration
   on `R`ⁿ (a4b)).
+- A hypothesis `forall E, is_measurable E -> ...` that a lemma passes
+  on (`LintegralCongr.lintegral_measure_congr`'s agreement of two
+  measures) gives `is_measurable` at the σ-algebra instance of that
+  lemma's own `lintegral`. Feeding it to a lemma on `lebesgue_vec`
+  directly fails with a type mismatch between terms that print the
+  same, and every instance printed differs only by fresh universes, so
+  the search for a pinned universe finds nothing. Convert the hypothesis
+  with `LinearChange.measurable_vec_change` (2026-10-24, Integration on
+  `R`ⁿ (a4c)).
 - A map into `Fin n -> R` proved measurable by `measurable_into_vec`
   has its source σ-algebra above its target, so an invariance theorem
   proved by pushing `lebesgue_vec` along it, as `LebesgueVecInvariant`'s

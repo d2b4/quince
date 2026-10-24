@@ -601,14 +601,15 @@ clearings (conjugated by a swap to the last column, upper triangular)
 and `invertible_factor`. `Measure/MeasureScale` holds the scaled measure
 that `measure_vec_unique` compares with `λⁿ`.
 
-**For (a4c).** `∫ f(A x) dx = |det A|⁻¹ ∫ f` follows from (a4b) by
-`lintegral_pushforward` once two measures that agree on measurable sets
-are known to have the same `lintegral` (none in `Measure/Integral` or
-`IntegralAdditive` as of 2026-10-24): `below_rep` reads a measure only
-on the sets of measurable simple representations. Expect the universe
-issues of docs/process/pitfalls.md, Universes: give the instances of the
-pushforward as terms, and the map's measurability through
-`LinearChange.measurable_vec_map_change`.
+**Route taken for (a4c) (2026-10-24).** `LinearIntegral.lintegral_linear`
+rewrites `∫ f(A x) dx` as the integral of `f` against the pushforward
+of `λⁿ` along `A` (`lintegral_pushforward`), replaces that measure by
+`|det A|⁻¹ λⁿ` with `LintegralCongr.lintegral_measure_congr`, which
+needs agreement only on measurable sets (where (a4b) gives it), and
+takes the constant out with `IntegralScaling.lintegral_measure_scale`.
+The one universe step: `lintegral_measure_congr` hands over
+measurability at its own σ-algebra instance, and `lebesgue_vec_linear`
+takes it through `LinearChange.measurable_vec_change`.
 
 ## The Radon–Nikodym theorem and the Lebesgue decomposition
 
