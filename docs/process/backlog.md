@@ -244,7 +244,3 @@ maintain status columns. Pitfalls met while proving are in
   `SimpleRep` for the first. A review of section 13 should record it
   as a defect, the fix one lemma in `Measure/ExtendedReal` that both
   uses take.
-- 2026-10-24: the map row of the Carathéodory extension theorem (c)
-  cites Folland, *Real Analysis*, Proposition 1.7 and Theorem 1.14,
-  from memory. Check the numbers and statements in the text before
-  that row is planned.

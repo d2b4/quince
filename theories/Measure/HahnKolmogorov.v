@@ -21,7 +21,7 @@
     Contents:
     1. The outer measure of covers
     2. An outer measure
-    3. The algebra is Carathéodory measurable
+    3. On the algebra: [μ₀], and Carathéodory measurable
     4. The extension
 
     Layer: Measure.
@@ -69,10 +69,10 @@ Proof.
   rewrite (of_real_fin eps (Rlt_le_incl _ _ pe)) in l. change (r + eps ≤ r) in l. linarith.
 Qed.
 
-Section HahnKolmogorov.
+Section Covers.
 
   Context `{Univalence} `{ExcludedMiddle} {X : Type} (A : (X -> HProp) -> Type)
-    `{!IsSetAlgebra A} (mu0 : (X -> HProp) -> ennreal) `{!IsPreMeasure A mu0}.
+    (mu0 : (X -> HProp) -> ennreal).
 
   (** * 1. The outer measure of covers *)
 
@@ -105,21 +105,6 @@ Section HahnKolmogorov.
     elim (ennreal_plus_eps_not_le (hk_outer E) fE eps pe).
     apply le_hk_outer. intros F c. apply ennreal_not_le. intro l. exact (nw (tr (F; (c, l)))).
   Qed.
-
-  (** [μ₀] on a member of [A] covered by [E, ⊥, ⊥, ...]; [hk_outer] is
-      [μ₀] on [A]. *)
-  Theorem hk_outer_algebra (E : X -> HProp) (aE : A E) : hk_outer E = mu0 E.
-  Proof.
-    apply (antisymmetry (≤)).
-    - refine (transitivity (hk_outer_le_cover E (seq_two E ⊥)
-                              (setalg_seq_two A E ⊥ aE setalg_bot, fun x u => tr (0%nat; u))) _).
-      rewrite (esum_eventually_zero _ 1).
-      + exact (transport (fun w => w ≤ _) (ennreal_plus_zero_l _)^ (reflexivity _)).
-      + intros [| [| n]] p; [destruct (not_lt_zero_r _ p) | exact premeasure_bot | exact premeasure_bot].
-    - apply le_hk_outer. intros F [aF c]. exact (premeasure_countable_subadditive A mu0 E aE F aF c).
-  Qed.
-
-  Example hk_outer_bot : hk_outer ⊥ = 0 := hk_outer_algebra ⊥ setalg_bot @ premeasure_bot.
 
   (** * 2. An outer measure *)
 
@@ -154,7 +139,7 @@ Section HahnKolmogorov.
     exact (sum_range_mono _ _ (fun k => transitivity (le_esum (u k) _) (row k)) (S N)).
   Qed.
 
-  Context `{HasTrChoice 0 nat}.
+  Context `{HasTrChoice 0 nat} (hA : forall U, IsHProp (A U)).
 
   Theorem hk_outer_sigma_subadditive (U : nat -> X -> HProp) (t : ennreal)
     (h : forall n, sum_range (fun k => hk_outer (U k)) n ≤ t)
@@ -180,15 +165,50 @@ Section HahnKolmogorov.
     exact (of_real_le _ _ (sum_halves_le eps pe (S N))).
   Qed.
 
-  Global Instance isoutermeasure_hk_outer : IsOuterMeasure hk_outer.
+  (** The laws ask of [A] and [μ₀] only that membership is a
+      proposition, [A ⊥] and [μ₀ ⊥ = 0], so [SemiringExtension] uses
+      them for semirings. *)
+  Lemma isoutermeasure_hk_outer_of (ab : A ⊥) (mb : mu0 ⊥ = 0) : IsOuterMeasure hk_outer.
   Proof.
     snapply Build_IsOuterMeasure.
-    - exact hk_outer_bot.
+    - apply (antisymmetry (≤)); [| exact (zero_le _)].
+      refine (transitivity (hk_outer_le_cover ⊥ (fun _ => ⊥) (fun _ => ab, fun x u => tr (0%nat; u))) _).
+      rewrite mb, esum_zero. exact (reflexivity _).
     - exact hk_outer_mono.
     - exact hk_outer_sigma_subadditive.
   Qed.
 
-  (** * 3. The algebra is Carathéodory measurable *)
+End Covers.
+
+Section HahnKolmogorov.
+
+  Context `{Univalence} `{ExcludedMiddle} {X : Type} (A : (X -> HProp) -> Type)
+    `{!IsSetAlgebra A} (mu0 : (X -> HProp) -> ennreal) `{!IsPreMeasure A mu0}.
+
+  Local Notation hk_outer := (hk_outer A mu0).
+  Local Notation IsAlgebraCover := (IsAlgebraCover A).
+
+  (** * 3. On the algebra: [μ₀], and Carathéodory measurable *)
+
+  (** [μ₀] on a member of [A] covered by [E, ⊥, ⊥, ...]; [hk_outer] is
+      [μ₀] on [A]. *)
+  Theorem hk_outer_algebra (E : X -> HProp) (aE : A E) : hk_outer E = mu0 E.
+  Proof.
+    apply (antisymmetry (≤)).
+    - refine (transitivity (hk_outer_le_cover A mu0 E (seq_two E ⊥)
+                              (setalg_seq_two A E ⊥ aE setalg_bot, fun x u => tr (0%nat; u))) _).
+      rewrite (esum_eventually_zero _ 1).
+      + exact (transport (fun w => w ≤ _) (ennreal_plus_zero_l _)^ (reflexivity _)).
+      + intros [| [| n]] p; [destruct (not_lt_zero_r _ p) | exact premeasure_bot | exact premeasure_bot].
+    - apply (le_hk_outer A mu0). intros F [aF c]. exact (premeasure_countable_subadditive A mu0 E aE F aF c).
+  Qed.
+
+  Example hk_outer_bot : hk_outer ⊥ = 0 := hk_outer_algebra ⊥ setalg_bot @ premeasure_bot.
+
+  Context `{HasTrChoice 0 nat}.
+
+  Global Instance isoutermeasure_hk_outer : IsOuterMeasure hk_outer
+    := isoutermeasure_hk_outer_of A mu0 setalg_hprop setalg_bot premeasure_bot.
 
   Lemma algebra_cover_meet (T E : X -> HProp) (aE : A E) (F : nat -> X -> HProp)
     (c : IsAlgebraCover T F)
@@ -205,10 +225,10 @@ Section HahnKolmogorov.
     { destruct (hk_outer T) as [x | []]; [exact (inl (inl_ne_inr _ _)) | exact (inr idpath)]. }
     destruct cases as [fT | iT]; [| rewrite iT; exact (le_infty _)].
     apply ennreal_le_of_le_plus_eps; [exact fT |]. intros eps pe.
-    refine (Trunc_rec (fun w => _) (hk_outer_approx T fT eps pe)). destruct w as [F [c l]].
+    refine (Trunc_rec (fun w => _) (hk_outer_approx A mu0 T fT eps pe)). destruct w as [F [c l]].
     refine (transitivity (ennreal_plus_le_compat _ _ _ _
-              (hk_outer_le_cover _ _ (algebra_cover_meet T E aE F c))
-              (hk_outer_le_cover _ _ (algebra_cover_meet T (complement E) (setalg_compl A E aE) F c)))
+              (hk_outer_le_cover A mu0 _ _ (algebra_cover_meet T E aE F c))
+              (hk_outer_le_cover A mu0 _ _ (algebra_cover_meet T (complement E) (setalg_compl A E aE) F c)))
               (transitivity _ l)).
     rewrite <- esum_plus. apply esum_mono. intro n.
     exact (transport (fun w => _ ≤ w) (premeasure_split A mu0 (F n) E (fst c n) aE)^ (reflexivity _)).

@@ -10,7 +10,11 @@ declarations; the rest name what a batch proves.
 
 (a) and (b) landed on 2026-10-24 as `Measure/SetAlgebra`,
 `HahnKolmogorov` and `HahnKolmogorovUnique`, close to the route and
-lemmas below; what remains is (c), the first obstacle's semiring step.
+lemmas below. (c1) landed the same day as `Measure/SetSemiring` and
+`SemiringExtension`: the extension from a semiring, through the same
+`hk_outer`, for a pre-measure that is countably subadditive on the
+semiring (`SigmaSubadditive`). What remains is (c2), the first
+obstacle's last step.
 
 **Statements.** Tao, *An Introduction to Measure Theory* (AMS Graduate
 Studies in Mathematics 126, 2011), section 1.7.2, read in the author's
@@ -177,16 +181,29 @@ Corollary hk_unique_generated `{HasTrChoice 0 nat} (ex : AlgebraExhaustion)
 
 **Obstacles.**
 
-- Scope. The node cell says "a semiring of sets". Tao states the
-  theorem for a Boolean algebra, and so does Folland, *Real Analysis*,
-  Theorem 1.14 (from memory, not read). Going from a semiring to the
-  algebra of its finite disjoint unions is a separate step: Folland's
-  Proposition 1.7 and the extension of `μ₀` to those unions (from
-  memory). That step needs the extended value to be independent of the
-  decomposition, which is finite combinatorics. Half-open intervals and
-  boxes of `R`ⁿ form semirings, so that step is what Lebesgue–Stieltjes
-  measures would use. The lead should decide whether the node's scope
-  stays "semiring"; this hint covers the algebra.
+- Scope. Folland's numbers, cited from memory, were never read and
+  were dropped. (c1) follows Durrett, *Probability: Theory and
+  Examples*, 5th ed. (version of 11 January 2019), Theorem 1.1.9, p. 5
+  (read on the rendered page), whose hypothesis (ii) is countable
+  subadditivity over disjoint unions, and Mathlib's
+  `OuterMeasure/OfAddContent.lean`, which takes `IsSigmaSubadditive`
+  as a hypothesis, as (c1) does. Durrett proves the rest in his
+  appendix A.1 (not read). `IsSetSemiring` asks that a difference be
+  the union of a disjoint *sequence* of members, the usual finite
+  family padded with `⊥`; that keeps every decomposition a sequence.
+- (c2), proposed route: `SigmaSubadditive C μ₀` for every pre-measure
+  on a semiring, under `HasTrChoice 0 nat`. (i) By induction on `m`,
+  `U \ (V₀ ∪ ... ∪ Vₘ₋₁)` splits into a disjoint sequence of members:
+  split each piece of the step before along `Vₘ₋₁` (`setsemi_diff`),
+  choose the splits (countable choice), and list them along
+  `diag_pair`. Disjointness of that list needs `diag_pair` injective,
+  which `Hierarchy/DiagonalSum` does not yet state. (ii) Disjoint
+  members `Dₖ` inside a member `F` sum to at most `μ₀ F`: for each `N`,
+  `F` is the disjoint union of `D₀, ..., Dₙ₋₁` and the pieces of
+  `F \ (D₀ ∪ ... ∪ Dₙ₋₁)`, so `le_esum` at `N` bounds the partial sum.
+  (iii) For `sup F` a member, split each `Fₙ \ (F₀ ∪ ... ∪ Fₙ₋₁)` by
+  (i), list all the pieces along `diag_pair`, apply the pre-measure
+  law, and bound rows by (ii) with `HahnKolmogorov.diag_partial_le`.
 - Naming. `Measure/Caratheodory` is taken. `Measure/HahnKolmogorov`
   is free and matches Tao's name for the theorem.
 - Hierarchy. `IsSetAlgebra` is a new property class over an explicit
@@ -206,8 +223,7 @@ Corollary hk_unique_generated `{HasTrChoice 0 nat} (ex : AlgebraExhaustion)
 
 **Split.** (a) Steps 1–6, the extension, one batch. (b) Step 7,
 uniqueness, small; it joins (a) if the batch has room. (c) The
-semiring step of the first obstacle, a separate batch, with statements
-still to be read in a text.
+semiring step, split into (c1), landed, and (c2), the route above.
 
 **Checked against.** Tao, preliminary version of the 2011 edition,
 pp. 181 and 185–188, the text and the rendered pp. 185 and 187; the

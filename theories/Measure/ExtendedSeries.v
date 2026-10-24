@@ -4,8 +4,8 @@
     of its partial sums, which always exists in [[0, ∞]]; no
     convergence is asked. The supremum of the sum of two increasing
     sequences is the sum of their suprema, so [esum] is additive; it is
-    monotone, and a sequence that vanishes from [N] on sums to its
-    [N]-th partial sum. [of_real] sends a real to [[0, ∞]], negative
+    monotone, a sequence that vanishes from [N] on sums to its [N]-th
+    partial sum, and a sum is its first term plus the sum of the rest. [of_real] sends a real to [[0, ∞]], negative
     reals to [0]; a convergent series of non-negative reals sums under
     [esum] to [of_real] of its limit.
 
@@ -169,6 +169,18 @@ Section Sums.
 
   Example esum_zero : esum (fun _ => 0) = 0.
   Proof. exact (esum_eventually_zero _ 0 (fun _ _ => idpath)). Qed.
+
+  (** A sum is its first term plus the sum of the rest. *)
+  Theorem esum_shift (u : nat -> ennreal) : esum u = u 0%nat + esum (fun n => u (S n)).
+  Proof.
+    apply sup_seq_of_is_sup. split.
+    - intros [| n]; [exact (zero_le _) |].
+      refine (transport (fun w => w ≤ _) (fold_range_shift u n)^ _).
+      exact (ennreal_plus_le_compat _ _ _ _ (reflexivity _) (le_esum _ n)).
+    - intros t ht. refine (transport (fun w => w ≤ t) (ennreal_plus_comm _ _) _).
+      apply sup_seq_plus_le. intro n.
+      exact (transport (fun w => w ≤ t) (fold_range_shift u n @ ennreal_plus_comm _ _) (ht (S n))).
+  Qed.
 
 End Sums.
 
