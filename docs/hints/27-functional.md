@@ -1411,6 +1411,9 @@ Theorem gelfand_star (a : A) (phi : characters)
   Stone-Weierstrass (c), added on 2026-10-22, is that form on compact
   metric spaces, which covers separable `A`; non-separable `A` needs a
   compact Hausdorff form, which no row holds.
+  (c) landed on 2026-10-24 as `Probability/StoneWeierstrassComplex`
+  (`stone_weierstrass_complex`, with `continuous_complex` and
+  `uniform_closure_C` through `Cmod`).
 - Step 3's maximal ideals need Zorn or the prime filter class; they
   enter as the hypothesis `maxi`.
 - The row's two targets have no common route: Gelfand duality needs
