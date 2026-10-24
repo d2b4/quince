@@ -18,7 +18,7 @@
     Contents:
     1. Sums with one nonzero term
     2. The module of vectors
-    3. The Kronecker delta and the basis
+    3. The Kronecker delta and the basis, and on [Fin (n + 1)]
 
     Layer: Algebra.
     Dependencies: GroupHom, IntPower, PairSums, Module; Combinatorics
@@ -95,3 +95,26 @@ Section FreeModule.
   Qed.
 
 End FreeModule.
+
+(** The delta on [Fin (n + 1)], read off the last element. *)
+
+Section KroneckerLast.
+
+  Context {R : Type} `{Zero R, One R} {n : nat}.
+
+  Lemma kronecker_inl_inl (i j : Fin n)
+    : kronecker (R := R) n.+1 (inl i) (inl j) = kronecker n i j.
+  Proof.
+    destruct (dec_paths i j) as [p | d].
+    - destruct p. exact (kronecker_refl _ _ @ (kronecker_refl _ _)^).
+    - exact (kronecker_neq n.+1 (inl i) (inl j) (fun q => d (path_sum_inl _ q))
+             @ (kronecker_neq _ _ _ d)^).
+  Qed.
+
+  Lemma kronecker_inl_inr (j : Fin n) : kronecker (R := R) n.+1 (inl j) (inr tt) = 0.
+  Proof. exact (kronecker_neq n.+1 (inl j) (inr tt) (inl_ne_inr j tt)). Qed.
+
+  Lemma kronecker_inr_inl (j : Fin n) : kronecker (R := R) n.+1 (inr tt) (inl j) = 0.
+  Proof. exact (kronecker_neq n.+1 (inr tt) (inl j) (inr_ne_inl tt j)). Qed.
+
+End KroneckerLast.

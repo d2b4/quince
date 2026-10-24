@@ -119,23 +119,6 @@ Section Increment.
   Definition embed {n : nat} (y : fvec (R := R) n) : fvec (R := R) n.+1
     := fun i => match i with inl j => y j | inr _ => 0 end.
 
-  Lemma kronecker_inl_inr {n : nat} (j : Fin n)
-    : kronecker (R := R) n.+1 (inl j) (inr tt) = 0.
-  Proof. exact (kronecker_neq n.+1 (inl j) (inr tt) (inl_ne_inr j tt)). Qed.
-
-  Lemma kronecker_inr_inl {n : nat} (j : Fin n)
-    : kronecker (R := R) n.+1 (inr tt) (inl j) = 0.
-  Proof. exact (kronecker_neq n.+1 (inr tt) (inl j) (inr_ne_inl tt j)). Qed.
-
-  Lemma kronecker_inl_inl {n : nat} (i j : Fin n)
-    : kronecker (R := R) n.+1 (inl i) (inl j) = kronecker n i j.
-  Proof.
-    destruct (dec_paths i j) as [p | d].
-    - destruct p. exact (kronecker_refl _ _ @ (kronecker_refl _ _)^).
-    - exact (kronecker_neq n.+1 (inl i) (inl j) (fun q => d (path_sum_inl _ q))
-             @ (kronecker_neq _ _ _ d)^).
-  Qed.
-
   Lemma embed_plus {n : nat} (u v : fvec (R := R) n) : embed (u + v) = embed u + embed v.
   Proof. apply path_forall; intros [j | []]; [reflexivity | change (0 = 0 + 0 :> R); ring_paths]. Qed.
 

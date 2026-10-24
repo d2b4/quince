@@ -586,6 +586,18 @@ so there is no `linarith`: each inequality is `le_of_sub_nonneg` and a
 terms, with `nonneg_of_mult_pos_l` to clear a positive factor.
 `rayleigh_sup_identity` pins `rayleigh_sup I = 1`.
 
+**Landed (b), 2026-10-24.** `LinearAlgebra/Householder` is over any
+ordered field: `householder_apply` (`H v = v - (2 wᵀv / wᵀw) w`) gives
+`householder_involutive`, and `orthogonal_with_col` puts a unit vector
+in any column `j`, deciding `u = e` by trichotomy on `|u - e|²`. The
+hint's `block_last Q` is `block_corner Q 1` in a file of its own,
+`BlockCorner`, over any commutative ring, with `block_corner_of_col`
+for the deflated matrix. `SpectralSymmetric` needs only
+`sqrt x * sqrt x = x` for `0 ≤ x`, not `0 ≤ sqrt x`;
+`orthogonal_diag_eigen` turns `Qᵀ A Q = diag d` into eigenvectors, which
+step 7 and `spectral_eigenbasis` both use. Axler's 7.29 checked on
+p. 245 (rendered).
+
 **Checked against.** Axler, 4th ed., pp. 233, 243–245 and 249 (text;
 p. 245 rendered); Treil, p. 211 (rendered); Axler, *Measure,
 Integration & Real Analysis*, pp. 326–329 (text; p. 326 rendered).
