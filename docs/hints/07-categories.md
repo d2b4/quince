@@ -40,7 +40,16 @@ takes the members' monicity) and `Categories/SpecialInitial`
 `cosep_diagram`, `cosep_cone`, `ismonic_cosep_map`, `saft_reindex`,
 `isinitial_saft_meet`), with the shapes below; none needs `Funext`.
 Riehl's Lemma 4.7.11 and the proof of Theorem 4.7.10 were read in the
-2nd edition's author's PDF, printed p. 179. Part (c2) is step 8.
+2nd edition's author's PDF, printed p. 179. Part (c2), 2026-10-23,
+step 8: `Categories/SpecialAdjoint` (`path_under_mor`,
+`ismonic_under_reflect`, `under_square_cone`, `ismonic_under_pr2`,
+`wellpowering_under`, `iscoseparating_under`, `saft_reflection`,
+`special_adjoint_functor`), with the shapes below, except that
+`saft_reflection` and the theorem take the hypotheses as section
+variables, `ismonic_under_reflect` and `iscoseparating_under` need no
+limits, and `ismonic_under_pr2` takes the kernel pair under `d` by
+`haslimits_under` instead of mapping one along `G`. Theorem 4.7.10 was
+read on printed p. 178.
 
 **Statements.** Leinster, *Basic Category Theory*, arXiv:1612.09375v2
 (the text of Cambridge Studies in Advanced Mathematics 143, 2014), read
