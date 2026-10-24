@@ -565,6 +565,11 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Other tactics
 
+- In a file that imports Stdlib's `Setoid`, the term `transitivity a b`
+  for two `≤` facts in `[0, ∞]` elaborates against Stdlib's relation
+  classes and fails with "Unable to satisfy the following constraints"
+  over the unfolded `match` of `≤`. Write `Overture.transitivity a b`
+  (2026-10-24, `Measure/SigmaFiniteWeight`).
 - `exfalso` turns the goal into `Logic.False`, which a term of type
   `Empty` does not prove ("has type Empty while it is expected to have
   type Logic.False"). Use `apply Empty_rec` instead, or end with

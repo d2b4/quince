@@ -801,6 +801,16 @@ is step 6's identity for one `g`; the σ-finite step can apply
 section whose `Context` holds `(lg : IsLp rho 2 g)`, instance search
 does not find `lg`: pass it by name (`(IsLp1 := lg)`).
 
+**Landed (b1), 2026-10-24.** Step 7 changed: no gluing and no choice
+of the `(Bₖ, hₖ)`. `Measure/SigmaFiniteWeight` builds `sf_weight mu em`,
+positive, constant on the disjoint differences of the exhaustion, with
+`with_density mu (sf_weight mu em) ⊤ ≤ 1` (`sf_weight_finite`) and the
+same null sets (`sf_weight_null`); `Measure/RadonNikodym` applies
+`lebesgue_decomposition_finite` to that finite measure and `ν`
+(`lebesgue_decomposition`, `lebesgue_decomposition_singular`,
+`radon_nikodym`, with `abs_cont` and `mutually_singular`). Step 9,
+uniqueness, is row (b2).
+
 **Checked against.** Axler, GTM 282, pp. 233, 268 and 270–274, the text
 and the rendered pp. 271 and 272; Rudin from memory only; the
 statements typechecked at `05b6a89`.

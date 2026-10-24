@@ -114,6 +114,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Measure/VonNeumann.v` | original over `Measure/MeasurePlus`, `L2Hilbert` and `Topology/Riesz` [106] |
 | `theories/Measure/VonNeumannNull.v` | original over `Measure/VonNeumann` and `L2Inner` [108] |
 | `theories/Measure/LebesgueDecompositionFinite.v` | original over `Measure/VonNeumannNull`, `WithDensity`, `ExtendedIncreasing` and `MeasurableLimit` [107] |
+| `theories/Measure/SigmaFiniteWeight.v` | original over `Measure/SigmaFinite`, `DisjointDifferences` and `WithDensity` [109] |
+| `theories/Measure/RadonNikodym.v` | original over `Measure/LebesgueDecompositionFinite` and `SigmaFiniteWeight` [110] |
 
 Notes:
 
@@ -225,3 +227,5 @@ Notes:
 106. (for finite `μ`, `ν`, `f ↦ ∫ f dν` on `L²(μ + ν)` descends to the quotient, is linear, and is bounded by `‖1‖` through `inner_abs_le_norm` where Axler uses Hölder; `riesz` gives `g` with `∫ f dν = ∫ f g d(μ + ν)`, so `∫ f (1 - g) dν = ∫ f g dμ`; Axler, 9.37–9.39, p. 272)
 107. (restated: Axler's 9.35 is for a complex `ν` and 9.36 for `ν ≪ μ`; here finite positive `μ`, `ν`, and the decomposition `ν(U) = ∫_U h dμ + ν(U ∩ B)`, `μ(B) = 0`, with `B = {g ≥ 1}` kept rather than moved by `ν ≪ μ`, as in Rudin's 6.10, recalled from memory; on `{0 ≤ g < 1}` the test functions `(1 + ⋯ + gⁿ) χ_W` and monotone convergence on both sides, Axler, pp. 272–273)
 108. (a bounded measurable function in `L²` of a finite sum of measures; from von Neumann's identity, `μ{g ≥ 1} = 0` and `ν{g < 0} = 0` with indicators as test functions, without `ν ≪ μ`; bounds on `1 + x + ⋯ + xⁿ` for `0 ≤ x ≤ 1`; Axler (2020), proof of 9.36, pp. 272–273)
+109. (a positive measurable weight constant on the disjoint differences of an exhaustion, `2⁻⁽ᵏ⁺¹⁾ / (1 + μ(D k))` on `D k`, with `∫ w dμ ≤ 1`; the piece of a point a function, its index type being a proposition; sets null for `w μ` null for `μ`; replaces the gluing in the σ-finite step of Axler (2020), 9.36, p. 273)
+110. (restated: Axler's 9.35 and 9.36 take a complex `ν`; here a finite positive `ν` and σ-finite `μ`; the decomposition from the finite one against `w μ`, the density `w h`; `abs_cont` and `mutually_singular` after Axler's 9.32 and 9.28, pp. 270 and 268)
