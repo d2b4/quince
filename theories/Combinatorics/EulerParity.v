@@ -22,13 +22,12 @@
     Dependencies: GraphTrails, GraphWalkSplice, GraphWalks, GraphReach,
     GraphDelete, SimpleGraph, FinSearch, ListSum, FiniteSum, Hierarchy
     Operations, Notations, Monoid; HoTT Basics, Types, Truncations,
-    Spaces.Nat, Hierarchy/FinSets, Spaces.List.
+    Spaces.Nat, Hierarchy/FinSets, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
-  Spaces.List.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid.
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List FinSets Operations Notations Monoid.
 From Quince.Combinatorics Require Import ListSum FiniteSum FinSearch
   SimpleGraph GraphDelete GraphReach GraphWalks GraphWalkSplice GraphTrails.
 

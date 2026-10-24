@@ -4,7 +4,7 @@
     the lists [h x] along [l] joined, with its laws for [list_map] and
     membership.
 
-    Original. The kernel's Spaces.List has no [concat]; the statement
+    Original. Hierarchy/List has no [concat]; the statement
     shapes are Stdlib's [List.concat] and [List.flat_map] lemmas and
     Mathlib's [List.join] and [List.flatMap].
 
@@ -16,12 +16,13 @@
 
     Layer: Combinatorics.
     Dependencies: Combinatorics ListSum; Hierarchy Operations,
-    Notations, Monoid; HoTT Basics, Types, Spaces.Nat, Spaces.List.
+    Notations, Monoid; HoTT Basics, Types, Spaces.Nat, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import Operations Notations Monoid.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List ListTheory Operations Notations
+  Monoid.
 From Quince.Combinatorics Require Import ListSum.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

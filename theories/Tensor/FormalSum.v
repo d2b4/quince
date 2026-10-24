@@ -19,12 +19,12 @@
 
     Layer: Tensor.
     Dependencies: Hierarchy Operations, Notations; HoTT Basics, Types,
-    Spaces.List.
+    Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import Operations Notations.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import List ListTheory Operations Notations.
 
 Local Open Scope list_scope.
 Local Open Scope hierarchy_scope.

@@ -23,12 +23,13 @@
     Dependencies: TensorAlgebra; Algebra QuotientAlgebra, AlgebraOver,
     QuotientRing, IdealGenerated, Ideal, RingHom, ModuleHom, Module;
     Hierarchy Operations, Notations, Monoid, Ring; HoTT Basics, Types,
-    Truncations.Core, Spaces.List.Core.
+    Truncations.Core, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring.
+From HoTT Require Import Basics Types Truncations.Core.
+From Quince.Hierarchy Require Import List Operations Notations Monoid Group
+  Ring.
 From Quince.Algebra Require Import Module ModuleHom RingHom Ideal IdealGenerated QuotientRing AlgebraOver
   QuotientAlgebra.
 From Quince.Tensor Require Import TensorAlgebra.

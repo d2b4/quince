@@ -28,12 +28,12 @@
     Dependencies: Backprop, JacobianArray, TensorArray, Shape; Analysis
     Exp; Algebra MatrixRing, Matrix, FreeModule, Module; Combinatorics
     ListSum; Reals Axioms, Ring; Hierarchy Operations, Notations; HoTT
-    Basics, Types, Spaces.List.Core, Spaces.Finite.
+    Basics, Types, Hierarchy List, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.List.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import List FinSets Operations Notations.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.

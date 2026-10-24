@@ -28,13 +28,12 @@
     Symmetric, Semidefinite, DotProduct; Algebra MatrixTranspose,
     MatrixRing, Matrix, FreeModule; Combinatorics ListSum; Reals Axioms,
     Ring, Abs; Hierarchy Operations, Notations, Orders; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Spaces.List.Core, Spaces.Finite.Fin.
+    Truncations, ExcludedMiddle, Hierarchy List, Spaces.Finite.Fin.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
-  Spaces.List.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import List FinSets Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring Abs.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import FreeModule Matrix MatrixRing MatrixTranspose.

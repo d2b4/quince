@@ -28,13 +28,14 @@
     Dependencies: GroupHom, Subgroup, NormalSubgroup, QuotientGroup,
     FreeGroupWords, FreeGroup, NormalClosure; Numbers Int; Hierarchy
     Operations, Notations, Monoid, AlgebraStructures; HoTT Basics,
-    Types, Colimits.Quotient, Spaces.Int, Spaces.List.
+    Types, Colimits.Quotient, Spaces.Int, Hierarchy List.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Colimits.Quotient Spaces.Int Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid AlgebraStructures.
+From HoTT Require Import Basics Types Colimits.Quotient Spaces.Int.
+From Quince.Hierarchy Require Import List Operations Notations Monoid
+  AlgebraStructures.
 From Quince.Numbers Require Import Int.
 From Quince.Algebra Require Import GroupHom Subgroup NormalSubgroup QuotientGroup FreeGroupWords
   FreeGroup NormalClosure.

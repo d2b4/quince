@@ -16,14 +16,14 @@
     Combinatorics ListSum, Factorial; Algebra QuotientGroup, IdealGenerated,
     QuotientRing, Divisibility, CRingTactic, WilsonField; Numbers Int; Hierarchy Operations,
     Notations, Monoid, Ring, Field, DecField; HoTT Basics, Types,
-    Spaces.Nat, Spaces.Int, Spaces.List.
+    Spaces.Nat, Spaces.Int, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core
-  Spaces.Int Spaces.List.Core.
+From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Int.
 From Quince.Combinatorics Require Import NatDivision.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field DecField.
+From Quince.Hierarchy Require Import List Operations Notations Monoid Ring
+  Field DecField.
 From Quince.Combinatorics Require Import ListSum Factorial.
 From Quince.Numbers Require Import Int.
 From Quince.Algebra Require Import QuotientGroup IdealGenerated QuotientRing Divisibility

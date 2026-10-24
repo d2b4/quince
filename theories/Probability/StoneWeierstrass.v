@@ -39,14 +39,14 @@
     Ring, Order, Inequalities, Abs, MinMax; Hierarchy Operations,
     Notations, Orders, HPropLattice,
     Subsets; HoTT Basics, Types, Truncations, Universes.TruncType,
-    ExcludedMiddle, Spaces.List.
+    ExcludedMiddle, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
-  Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import Operations Notations Orders
- HPropLattice Subsets.
+From HoTT Require Import Basics Types Truncations.Core Universes.TruncType
+  ExcludedMiddle.
+From Quince.Hierarchy Require Import List ListTheory Operations Notations
+  Orders HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space Metric RealMetric Compact RealContinuous

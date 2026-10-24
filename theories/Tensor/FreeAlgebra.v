@@ -25,12 +25,13 @@
     Dependencies: FreeModuleOnRec, FreeModuleOn, FormalSum; Algebra
     AlgebraOver, AbHom, RingHom, ModuleHom, Module; Hierarchy Operations,
     Notations, Monoid, Group, Ring; HoTT Basics, Types, Colimits.Quotient,
-    Spaces.List.Core, Spaces.List.Theory.
+    Hierarchy List, Hierarchy ListTheory.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Colimits.Quotient Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring.
+From HoTT Require Import Basics Types Colimits.Quotient.
+From Quince.Hierarchy Require Import List ListTheory Operations Notations
+  Monoid Group Ring.
 From Quince.Algebra Require Import Module ModuleHom RingHom AbHom AlgebraOver.
 From Quince.Tensor Require Import FormalSum FreeModuleOn FreeModuleOnRec.
 

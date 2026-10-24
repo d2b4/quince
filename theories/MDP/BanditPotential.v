@@ -26,14 +26,13 @@
     ListSum, ListSumMap; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
     AbsTriangle, MinMax; Numbers Linarith; Hierarchy Operations,
     Notations, Orders, RangeSum; HoTT Basics, Types, Truncations,
-    Spaces.List, Spaces.Nat, ExcludedMiddle.
+    Hierarchy List, Spaces.Nat, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Spaces.Nat.Core
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders
- RangeSum.
+From Quince.Hierarchy Require Import List Operations Notations Orders RangeSum.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.

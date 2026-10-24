@@ -24,12 +24,13 @@
     4. The quotient and its operations
 
     Layer: Algebra.
-    Dependencies: HoTT Basics, Types, Colimits.Quotient, Spaces.List.
+    Dependencies: HoTT Basics, Types, Colimits.Quotient, Hierarchy List.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Colimits.Quotient Spaces.List.Core Spaces.List.Theory.
+From HoTT Require Import Basics Types Colimits.Quotient.
+From Quince.Hierarchy Require Import List ListTheory.
 
 Local Open Scope list_scope.
 

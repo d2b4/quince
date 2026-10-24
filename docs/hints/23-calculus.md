@@ -732,7 +732,7 @@ Theorem faa_di_bruno (f : E -> F) (g : F -> G) (n : nat)
 **Already in Quince.**
 
 - `Combinatorics/ListSum.list_sum`, `Combinatorics/ListConcat.list_concat`
-  and `list_concat_cons`; the kernel's `Spaces.List` for `list_map`
+  and `list_concat_cons`; `Hierarchy/List` for `list_map`
   and `length`.
 - `Tensor/MultilinearExpand.fjoin` for `list_to_fun`.
 - The higher-derivative row's towers, and the Fréchet row's chain and

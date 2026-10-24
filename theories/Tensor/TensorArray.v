@@ -23,12 +23,13 @@
     Dependencies: Shape; Algebra CRingTactic, CRingNormal, Bilinear,
     MatrixTranspose, Matrix, FreeModule, ModuleHom, Module; Hierarchy
     Operations, Notations, Monoid, Ring; HoTT Basics, Types,
-    Spaces.Nat.Core, Spaces.List.Core, Spaces.Finite.Fin.
+    Spaces.Nat.Core, Hierarchy List, Spaces.Finite.Fin.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List FinSets Operations Notations Monoid
+  Ring.
 From Quince.Algebra Require Import CRingNormal CRingTactic Module ModuleHom Bilinear FreeModule Matrix
   MatrixTranspose.
 From Quince.Tensor Require Import Shape.

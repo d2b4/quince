@@ -20,14 +20,14 @@
     Dependencies: IntDivides, IntGcd, IntBezout; Algebra
     IdealGenerated; Combinatorics ListSum; Numbers Nat, Int, IntAbs; Hierarchy
     Operations, Notations; HoTT Basics, Types, Truncations, Spaces.Nat,
-    Spaces.Int, Spaces.List.
+    Spaces.Int, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
-  Spaces.Int Spaces.List.Core.
+  Spaces.Int.
 From Quince.Combinatorics Require Import NatDivision.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import List Operations Notations.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Numbers Require Import Nat Int.
 From Quince.Algebra Require Import IdealGenerated.

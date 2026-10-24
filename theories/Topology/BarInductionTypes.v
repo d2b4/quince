@@ -18,13 +18,13 @@
 
     Layer: Topology.
     Dependencies: Topology/BarInduction, Combinatorics/CompactTypes; HoTT
-    Basics, Types, Spaces.Nat.Core, Spaces.NatSeq.Core, Spaces.List.
+    Basics, Types, Spaces.Nat.Core, Hierarchy NatSeq, Hierarchy List.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.NatSeq.Core
-  Spaces.List.Core Spaces.List.Theory.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List ListTheory NatSeq.
 From Quince Require Import Topology.BarInduction Combinatorics.CompactTypes.
 
 Local Open Scope nat_scope.

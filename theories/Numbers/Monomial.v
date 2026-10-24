@@ -18,12 +18,12 @@
 
     Layer: Numbers.
     Dependencies: Hierarchy Operations, Notations, Monoid, Ring; HoTT
-    Basics, Types, Spaces.List.
+    Basics, Types, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import List Operations Notations Monoid Ring.
 Local Open Scope list_scope.
 
 (** * 1. Comparing and sorting monomials *)

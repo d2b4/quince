@@ -26,13 +26,14 @@
     Dependencies: MultilinearExpand, Multilinear, TensorArray, Shape;
     Algebra CRingTactic, CRingNormal, FreeModule, Module; Combinatorics
     ListSum, FiniteSum, FiniteSumRing; Hierarchy Operations, Notations,
-    Monoid, Ring; HoTT Basics, Types, Spaces.Nat.Core, Spaces.List.Core,
+    Monoid, Ring; HoTT Basics, Types, Spaces.Nat.Core, Hierarchy List,
     Spaces.Finite.Fin.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List FinSets Operations Notations Monoid
+  Ring.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import CRingNormal CRingTactic Module FreeModule.
 From Quince.Tensor Require Import Shape TensorArray Multilinear MultilinearExpand.

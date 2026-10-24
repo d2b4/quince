@@ -30,13 +30,12 @@
     Derivatives; Combinatorics ListSum, ListSumMap; Reals Axioms, Ring, Order,
     Inequalities; Numbers Linarith; Hierarchy Operations, Notations,
     Orders, Subsets; HoTT
-    Basics, Types, Spaces.List, ExcludedMiddle.
+    Basics, Types, Hierarchy List, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.List.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders
- Subsets.
+From HoTT Require Import Basics Types ExcludedMiddle.
+From Quince.Hierarchy Require Import List Operations Notations Orders Subsets.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.

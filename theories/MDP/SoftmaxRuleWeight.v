@@ -38,13 +38,13 @@
     Reals Axioms, Derived, Ring, Order, Inequalities, Archimedean, MinMax, Dist;
     Numbers Linarith; Hierarchy Operations, Notations, Orders, Ring,
     OrderedRing, OrderedField; HoTT Basics, Types, Truncations,
-    Spaces.List, Spaces.Nat, Hierarchy/FinSets, Combinatorics/FiniteTypes, ExcludedMiddle.
+    Hierarchy List, Spaces.Nat, Hierarchy/FinSets, Combinatorics/FiniteTypes, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core
-  Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
+  ExcludedMiddle.
+From Quince.Hierarchy Require Import List FinSets Operations Notations Orders
   Monoid Ring OrderedRing OrderedField Group.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
   FiniteSum FiniteSumRing.

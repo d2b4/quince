@@ -20,12 +20,13 @@
     Layer: Combinatorics.
     Dependencies: Combinatorics ListSum; Hierarchy Operations,
     Notations, Orders, Monoid, Ring, OrderedRing, RangeSum; HoTT Basics, Types,
-    Spaces.Nat, Spaces.List.
+    Spaces.Nat, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Group Ring OrderedRing RangeSum.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List ListTheory Operations Notations
+  Orders Monoid Group Ring OrderedRing RangeSum.
 From Quince.Combinatorics Require Import ListSum.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

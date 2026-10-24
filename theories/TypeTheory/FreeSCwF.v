@@ -24,12 +24,12 @@
 
     Layer: TypeTheory.
     Dependencies: CwF, SimplyTyped; Categories Category, Functor,
-    Terminal, Elements, Presheaf; HoTT Basics, Types, Spaces.List.Core.
+    Terminal, Elements, Presheaf; HoTT Basics, Types, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import List Operations Notations.
 From Quince.Categories Require Import Category Functor Terminal Elements Presheaf.
 From Quince.TypeTheory Require Import CwF SimplyTyped.
 

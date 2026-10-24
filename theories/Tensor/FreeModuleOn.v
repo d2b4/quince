@@ -21,12 +21,13 @@
     Layer: Tensor.
     Dependencies: FormalSum; Algebra Module; Hierarchy Operations,
     Notations, Monoid, Ring; HoTT Basics, Types, Colimits.Quotient,
-    Spaces.List.
+    Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Colimits.Quotient Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
+From HoTT Require Import Basics Types Colimits.Quotient.
+From Quince.Hierarchy Require Import List ListTheory Operations Notations
+  Monoid Ring.
 From Quince.Algebra Require Import Module.
 From Quince.Tensor Require Import FormalSum.
 

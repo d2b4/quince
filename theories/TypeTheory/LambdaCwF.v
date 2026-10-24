@@ -25,12 +25,12 @@
     SimpleLambdaSubst, SimpleConversion, SimpleLambdaQuot, FreeSCwF;
     Categories Category, Functor, Terminal, Elements, Presheaf;
     Hierarchy Operations, Notations; HoTT Basics, Types,
-    Colimits.Quotient, Spaces.List.Core.
+    Colimits.Quotient, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Colimits.Quotient Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From HoTT Require Import Basics Types Colimits.Quotient.
+From Quince.Hierarchy Require Import List Operations Notations.
 From Quince.Categories Require Import Category Functor Terminal Elements Presheaf.
 From Quince.TypeTheory Require Import CwF SimplyTyped CwFArrow SimpleTypes FreeSCwF SimpleLambda
   SimpleLambdaSubst SimpleConversion SimpleLambdaQuot.

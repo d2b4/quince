@@ -17,12 +17,12 @@
     Layer: MDP.
     Dependencies: Pmf, PmfExpectation; Combinatorics ListSum; Reals
     Axioms, Derived, Ring, Order, Inequalities; Hierarchy Operations, Notations,
-    RangeSum; HoTT Basics, Types, Spaces.List.
+    RangeSum; HoTT Basics, Types, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import List Operations Notations RangeSum.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.MDP Require Import Pmf PmfExpectation.

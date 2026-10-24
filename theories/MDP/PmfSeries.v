@@ -25,13 +25,14 @@
     Dependencies: Pmf, PmfExpectation; Analysis Sequences, LimitAlgebra,
     Series, AbsoluteSeries; Combinatorics ListSum; Reals Axioms, Ring,
     Order, Inequalities, Abs, Sum; Hierarchy Operations, Notations,
-    RangeSum; HoTT Basics, Types, Spaces.List.
+    RangeSum; HoTT Basics, Types, Hierarchy List.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List ListTheory Operations Notations
+  RangeSum.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Sum.
 From Quince.Analysis Require Import Sequences LimitAlgebra Series AbsoluteSeries.

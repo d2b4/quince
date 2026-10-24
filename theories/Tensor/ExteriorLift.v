@@ -30,13 +30,13 @@
     IdealGenerated, SubgroupGenerated, QuotientModule, QuotientRing,
     KernelImage, Module, ModuleHom, RingHom; Hierarchy Operations,
     Notations, Monoid, Ring; HoTT Basics, Types, Truncations,
-    Colimits.Quotient, Hierarchy/FinSets, Spaces.List.
+    Colimits.Quotient, Hierarchy/FinSets, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient
-  Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
+From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
+From Quince.Hierarchy Require Import List ListTheory FinSets Operations
+  Notations Monoid Ring.
 From Quince.Algebra Require Import Module ModuleHom RingHom KernelImage SubgroupGenerated IdealGenerated
   QuotientRing QuotientModule AlgebraOver.
 From Quince.Tensor Require Import FreeModuleOn FreeModuleOnRec FreeAlgebra TensorAlgebra ExteriorAlgebra

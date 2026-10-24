@@ -23,14 +23,14 @@
     Dependencies: Continuity; Reals Axioms, Ring, Pow, Sum; Algebra
     RingHom, Polynomial, PolyRing, PolyEval; Hierarchy Operations,
     Notations, Monoid, Ring, Field, OrderedRing, OrderedField (which
-    make [R] a commutative ring to instance search); HoTT Basics, Types, Truncations, Spaces.List,
+    make [R] a commutative ring to instance search); HoTT Basics, Types, Truncations, Hierarchy List,
     Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field OrderedRing
-  OrderedField.
+From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
+From Quince.Hierarchy Require Import List Operations Notations Monoid Ring
+  Field OrderedRing OrderedField.
 From Quince.Reals Require Import Axioms Ring Pow Sum.
 From Quince.Algebra Require Import RingHom Polynomial PolyRing PolyEval.
 From Quince.Analysis Require Import Continuity.

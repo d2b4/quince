@@ -14,11 +14,12 @@
 
     Layer: Combinatorics.
     Dependencies: Permutation, PermutationCons; HoTT Basics, Types,
-    Spaces.Nat, Spaces.List.
+    Spaces.Nat, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core Spaces.List.Theory.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List ListTheory.
 From Quince.Combinatorics Require Import Permutation PermutationCons.
 Local Open Scope list_scope.
 

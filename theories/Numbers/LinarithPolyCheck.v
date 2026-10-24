@@ -17,12 +17,13 @@
     Dependencies: Monomial, LinarithPoly, Rationals, RationalsField,
     LinearForm, LinearTerm, LinarithSound, Hierarchy Operations,
     Notations, Monoid, Ring, Field, OrderedRing; HoTT Basics, Types,
-    Spaces.List.
+    Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field OrderedRing.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import List Operations Notations Monoid Ring
+  Field OrderedRing.
 From Quince.Numbers Require Import Monomial Rationals RationalsField LinearForm LinearTerm.
 From Quince.Numbers Require Import LinarithSound LinarithPoly.
 Local Open Scope hierarchy_scope.

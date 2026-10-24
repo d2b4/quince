@@ -12,7 +12,7 @@
     Permutation_app_head, Permutation_app_tail, Permutation_app,
     Permutation_cons_app, Permutation_app_comm, Permutation_rev),
     nothing copied; proofs are structural so they compute. The
-    kernel's Spaces.List supplies induction, maps, folds and
+    Hierarchy/List supplies induction, maps, folds and
     membership for the rest of the node; UniMath Combinatorics.Lists
     (vector-encoded) has no permutations.
 
@@ -25,12 +25,13 @@
 
     Layer: Combinatorics.
     Dependencies: ListSum, Hierarchy Operations, Notations, Monoid,
-    HoTT Basics, Types, Spaces.Nat, Spaces.List.
+    HoTT Basics, Types, Spaces.Nat, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import Operations Notations Monoid.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List ListTheory Operations Notations
+  Monoid.
 From Quince.Combinatorics Require Import ListSum.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

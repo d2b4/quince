@@ -20,12 +20,13 @@
     Dependencies: Int, Rationals, RationalsRing, RationalsField, OfQ,
     RationalsOrder and RationalsOrderedField (for the examples),
     Hierarchy Operations, Notations, Orders, Monoid, Group, Ring, Field,
-    OrderedRing, OrderedField, HoTT Basics, Types, Spaces.List.
+    OrderedRing, OrderedField, HoTT Basics, Types, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Group Ring Field.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import List Operations Notations Orders Monoid
+  Group Ring Field.
 From Quince.Hierarchy Require Import OrderedRing OrderedField.
 From Quince.Numbers Require Import Int Rationals RationalsRing RationalsField OfQ.
 From Quince.Numbers Require Import RationalsOrder RationalsOrderedField.

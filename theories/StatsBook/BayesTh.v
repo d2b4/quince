@@ -1,6 +1,6 @@
 (** Bayes' theorem. P(A_i|B) = P(B|A_i) P(A_i) / sum_j P(B|A_j) P(A_j),
     from conditional probability and the law of total probability; the
-    likelihoods and priors are lists paired by the kernel's [list_map2].
+    likelihoods and priors are lists paired by Hierarchy/List's [list_map2].
     StatProofBook P4 (bayes-th).
 
     Source: StatProofBook P4 (bayes-th), "Bayes' theorem", Joram Soch, 2019-09-27,
@@ -12,8 +12,8 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import Operations Notations.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List ListTheory Operations Notations.
 From Quince.Combinatorics Require Import ListSum ListSumMap ListMap2.
 From Quince.Reals Require Import Axioms Ring Order.
 Local Open Scope hierarchy_scope.

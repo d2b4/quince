@@ -24,12 +24,13 @@
     SigmaAlgebra; Analysis Sequences, LimitAlgebra; Numbers Linarith;
     Reals Axioms, Ring, Order, Inequalities, Abs, MinMax, Parts;
     Hierarchy Operations, Notations, Orders, HPropLattice, Subsets; HoTT
-    Basics, Types, Truncations, ExcludedMiddle, Spaces.List.Core.
+    Basics, Types, Truncations, ExcludedMiddle, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import List Operations Notations Orders
+  HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs MinMax Parts.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra.

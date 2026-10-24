@@ -31,13 +31,13 @@
     FiniteMeasure, Pushforward, Measure, Integrable, ChangeOfVariables;
     Combinatorics FiniteSum; Reals Axioms, Ring; Hierarchy Operations,
     Notations, HPropLattice; HoTT Basics, Types, ExcludedMiddle,
-    Spaces.List, Spaces.Finite.
+    Hierarchy List, Spaces.Finite.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle Spaces.List.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations
+From HoTT Require Import Basics Types ExcludedMiddle.
+From Quince.Hierarchy Require Import List FinSets Operations Notations
   HPropLattice.
 From Quince.Combinatorics Require Import FiniteSum.
 From Quince.Reals Require Import Axioms Ring.

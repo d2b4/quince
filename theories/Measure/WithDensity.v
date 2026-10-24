@@ -28,14 +28,14 @@
     Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
     AbsTriangle; Hierarchy Operations, Notations, Orders, RangeSum,
     HPropLattice, CompleteLattice, Subsets; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Spaces.List.Core, Spaces.Nat.Core.
+    Truncations, ExcludedMiddle, Hierarchy List, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.List.Core
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum HPropLattice
- CompleteLattice Subsets.
+From Quince.Hierarchy Require Import List Operations Notations Orders RangeSum
+  HPropLattice CompleteLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.

@@ -25,14 +25,14 @@
     BellmanOptimal, Mdp, Pmf, PmfExpectation; Combinatorics ListSum, ListSumMap,
     FiniteSum, FiniteSumRing; Reals Axioms, Derived, Ring, Order, Inequalities;
     Numbers Linarith; Hierarchy Operations, Notations, Orders, Ring,
-    OrderedRing, OrderedField; HoTT Basics, Types, Spaces.List,
+    OrderedRing, OrderedField; HoTT Basics, Types, Hierarchy List,
     Hierarchy/FinSets, Combinatorics/FiniteTypes, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.List.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders Ring
-  OrderedRing OrderedField.
+From HoTT Require Import Basics Types ExcludedMiddle.
+From Quince.Hierarchy Require Import List FinSets Operations Notations Orders
+  Ring OrderedRing OrderedField.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
   FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.

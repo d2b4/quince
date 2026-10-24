@@ -26,12 +26,13 @@
     Measure, FiniteMeasure, SigmaAlgebra, MeasurableMap, ExtendedReal,
     ExtendedSup, ExtendedSeries; Reals Axioms, Abs; Hierarchy
     Operations, Notations, Orders, HPropLattice, Subsets; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Spaces.List.Core.
+    Types, Truncations, ExcludedMiddle, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import List Operations Notations Orders
+  HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Abs.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel FiniteMeasure Pushforward
   ExtendedReal ExtendedSup ExtendedSeries Measure MeasurableReal MeasurableExtended SimpleFunction

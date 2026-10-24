@@ -22,12 +22,13 @@
     Dependencies: AbHom, CRingNormal, CRingTactic, RingHom, Module,
     PolyList, PolyCongruence, Polynomial; Hierarchy Operations,
     Notations, Monoid, Group, Ring, AlgebraStructures; HoTT Basics, Types,
-    Spaces.Nat, Spaces.List, Colimits.Quotient.
+    Spaces.Nat, Hierarchy List, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring AlgebraStructures.
+From HoTT Require Import Basics Types Spaces.Nat.Core Colimits.Quotient.
+From Quince.Hierarchy Require Import List Operations Notations Monoid Group
+  Ring AlgebraStructures.
 From Quince.Algebra Require Import AbHom CRingNormal CRingTactic RingHom Module PolyList
   PolyCongruence Polynomial.
 

@@ -20,12 +20,13 @@
     Layer: Topology.
     Dependencies: Topology/UStructure, Combinatorics/CompactTypes,
     CompactClosure; HoTT
-    Basics, Types, Spaces.Nat.Core, Spaces.NatSeq.Core.
+    Basics, Types, Spaces.Nat.Core, Hierarchy NatSeq.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.NatSeq.Core.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import NatSeq.
 From Quince Require Import Topology.UStructure Combinatorics.CompactTypes
   Combinatorics.CompactClosure.
 

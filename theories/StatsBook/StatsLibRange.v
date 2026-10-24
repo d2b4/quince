@@ -14,8 +14,9 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring OrderedRing RangeSum.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List ListTheory Operations Notations
+  Monoid Ring OrderedRing RangeSum.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean.
 From Quince.StatsBook Require Import StatsLibList.

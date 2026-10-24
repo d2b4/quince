@@ -15,12 +15,13 @@
 
     Layer: Optimization.
     Dependencies: Numbers Linarith; Hierarchy Operations, Notations,
-    Orders, OrderedRing, OrderedField; HoTT Basics, Types, Spaces.List.
+    Orders, OrderedRing, OrderedField; HoTT Basics, Types, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing OrderedField.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import List ListTheory Operations Notations
+  Orders OrderedRing OrderedField.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

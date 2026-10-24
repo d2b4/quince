@@ -25,13 +25,13 @@
     ExtendedSeries; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
     Inequalities, Archimedean; Hierarchy Operations, Notations, Orders,
     HPropLattice, CompleteLattice, Subsets; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Spaces.List.Core.
+    Truncations, ExcludedMiddle, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice
- CompleteLattice Subsets.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import List Operations Notations Orders
+  HPropLattice CompleteLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap ExtendedReal ExtendedSup

@@ -25,12 +25,12 @@
     Layer: TypeTheory.
     Dependencies: CwF, CwFTransport, CwFWeaken, NaturalModelCwF,
     SimplyTyped, FreeSCwF; Categories Category, Functor, Elements; HoTT
-    Basics, Types, Spaces.List.Core.
+    Basics, Types, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import List Operations Notations.
 From Quince.Categories Require Import Category Functor Elements.
 From Quince.TypeTheory Require Import CwF CwFTransport CwFWeaken NaturalModelCwF SimplyTyped
   FreeSCwF.

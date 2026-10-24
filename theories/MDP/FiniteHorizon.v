@@ -36,13 +36,13 @@
     Layer: MDP.
     Dependencies: Mdp, Pmf, PmfExpectation; Analysis Sequences, Series;
     Reals Axioms, Ring, Pow, Sum; Hierarchy Operations, Notations,
-    Orders, Monoid, Ring, OrderedRing, RangeSum; HoTT Basics, Types, Spaces.List, Spaces.Finite.
+    Orders, Monoid, Ring, OrderedRing, RangeSum; HoTT Basics, Types, Hierarchy List, Spaces.Finite.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import Basics Types Spaces.List.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import List FinSets Operations Notations Orders
   Monoid Ring OrderedRing RangeSum.
 From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Reals Require Import Axioms Ring Pow Sum.

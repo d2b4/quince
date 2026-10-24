@@ -20,17 +20,17 @@
     Layer: NumberTheory.
     Dependencies: IntMod, IntModFinite; Algebra IdealGenerated; Numbers
     Int; Hierarchy Operations, Notations, Monoid, Ring, Power; HoTT
-    Basics, Types, Truncations, Spaces.Nat, Spaces.Int, Spaces.List,
+    Basics, Types, Truncations, Spaces.Nat, Spaces.Int, Hierarchy List,
     Spaces.Finite.
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
-  Spaces.Int Spaces.List.Theory.
+  Spaces.Int.
 From Quince.Combinatorics Require Import NatDivision.
-From Quince.Hierarchy Require Import FinNat Operations Notations Monoid Ring
-  Power.
+From Quince.Hierarchy Require Import ListTheory FinNat Operations Notations
+  Monoid Ring Power.
 From Quince.Numbers Require Import Int.
 From Quince.Algebra Require Import IdealGenerated.
 From Quince.NumberTheory Require Import IntMod IntModFinite.

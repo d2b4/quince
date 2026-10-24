@@ -20,11 +20,12 @@
 
     Layer: Algebra.
     Dependencies: Numbers Monomial (the monomials, their order and
-    sorting); HoTT Basics, Types, Spaces.Nat, Spaces.List.
+    sorting); HoTT Basics, Types, Spaces.Nat, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List.
 From Quince.Numbers Require Import Monomial.
 
 Local Open Scope list_scope.

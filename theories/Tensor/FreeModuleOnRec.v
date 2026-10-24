@@ -23,13 +23,13 @@
     FreeModule, ModuleHom, Module, GroupHom; Combinatorics ListSum;
     Hierarchy Operations,
     Notations, Monoid, Ring; HoTT Basics, Types, Colimits.Quotient,
-    Spaces.List, Spaces.Finite.
+    Hierarchy List, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Colimits.Quotient Spaces.List.Core
-  Spaces.List.Theory.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
+From HoTT Require Import Basics Types Colimits.Quotient.
+From Quince.Hierarchy Require Import List ListTheory FinSets Operations
+  Notations Monoid Ring.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import GroupHom Module ModuleHom FreeModule FreeModuleRec.
 From Quince.Tensor Require Import FormalSum FreeModuleOn.

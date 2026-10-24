@@ -36,12 +36,13 @@
     Layer: Numbers.
     Dependencies: LinarithAtoms, LinarithSound, LinarithPolyCheck,
     LinearTerm, Rationals, OfQ, Hierarchy Operations, Notations,
-    Orders, OrderedRing, HoTT Basics, Types, Spaces.List.
+    Orders, OrderedRing, HoTT Basics, Types, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderedRing.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import List Operations Notations Orders
+  OrderedRing.
 From Quince.Numbers Require Import Rationals OfQ LinearTerm LinarithAtoms LinarithSound.
 From Quince.Numbers Require Import LinarithPolyCheck.
 Local Open Scope hierarchy_scope.

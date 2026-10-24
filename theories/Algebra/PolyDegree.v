@@ -22,14 +22,15 @@
     Layer: Algebra.
     Dependencies: Module, PolyList, PolyCongruence, Polynomial,
     PolyRing; Hierarchy Operations, Notations, Monoid, Ring; HoTT
-    Basics, Types, Truncations, Spaces.Nat, Spaces.List,
+    Basics, Types, Truncations, Spaces.Nat, Hierarchy List,
     Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Spaces.List.Core
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring.
+From Quince.Hierarchy Require Import List Operations Notations Monoid Group
+  Ring.
 From Quince.Algebra Require Import Module PolyList PolyCongruence Polynomial PolyRing.
 
 Local Open Scope list_scope.

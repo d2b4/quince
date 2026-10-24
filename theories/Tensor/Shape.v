@@ -23,12 +23,12 @@
 
     Layer: Tensor.
     Dependencies: Combinatorics FinArith; HoTT Basics, Types, Spaces.Nat.Core,
-    Spaces.List.Core, Spaces.Finite.Fin.
+    Hierarchy List, Spaces.Finite.Fin.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core.
-From Quince.Hierarchy Require Import FinSets.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List FinSets.
 From Quince.Combinatorics Require Import FinArith.
 
 Local Open Scope nat_scope.

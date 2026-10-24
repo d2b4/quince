@@ -12,7 +12,7 @@
     ([ismonoidop_concatenate], [free_monoid], [free_monoid_unit],
     [free_monoid_extend], [free_monoid_extend_comp],
     [free_monoid_universal_property], [free_monoidfun]; Floris van
-    Doorn) into the Coq-HoTT foundation, over the kernel's lists and the
+    Doorn) into the Coq-HoTT foundation, over Hierarchy/List's lists and the
     Quince monoid predicates over explicit operations.
 
     Contents:
@@ -23,14 +23,14 @@
 
     Layer: Algebra.
     Dependencies: Hierarchy Operations, Notations, Monoid,
-    AlgebraStructures; HoTT Basics, Types, Spaces.List.
+    AlgebraStructures; HoTT Basics, Types, Hierarchy List.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core Spaces.List.Theory
-  Spaces.List.Paths.
-From Quince.Hierarchy Require Import Operations Notations Monoid AlgebraStructures.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List ListPaths ListTheory Operations
+  Notations Monoid AlgebraStructures.
 
 Local Open Scope list_scope.
 

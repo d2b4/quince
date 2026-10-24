@@ -18,14 +18,13 @@
     Factorial; Algebra
     QuotientGroup, IdealGenerated, QuotientRing, Divisibility; Numbers
     Int, IntAbs; Hierarchy Operations, Notations; HoTT Basics, Types,
-    Spaces.Nat, Spaces.Int, Spaces.List.
+    Spaces.Nat, Spaces.Int, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core
-  Spaces.Int Spaces.List.Core.
+From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Int.
 From Quince.Combinatorics Require Import NatDivision.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import List Operations Notations.
 From Quince.Combinatorics Require Import ListSum ListNoDup Factorial.
 From Quince.Numbers Require Import Int.
 From Quince.Algebra Require Import QuotientGroup IdealGenerated QuotientRing Divisibility.

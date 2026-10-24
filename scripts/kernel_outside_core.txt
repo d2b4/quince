@@ -108,16 +108,16 @@ Spaces/Finite/FinSeq	181	-
 Spaces/Finite/Finite	666	-
 Spaces/Finite/Tactics	12	loaded
 Spaces/FreeInt	57	-
-Spaces/List/Core	159	imported
-Spaces/List/Paths	89	imported
-Spaces/List/Theory	1163	imported
+Spaces/List/Core	159	-
+Spaces/List/Paths	89	-
+Spaces/List/Theory	1163	-
 Spaces/Nat	6	-	aggregator
 Spaces/Nat/Arithmetic	254	-
 Spaces/Nat/Binomial	136	-
 Spaces/Nat/Division	1189	-
 Spaces/Nat/Factorial	95	-
 Spaces/Nat/Paths	39	-
-Spaces/NatSeq/Core	59	imported
+Spaces/NatSeq/Core	59	-
 Spaces/NatSeq/UStructure	72	-
 Spaces/No	3	-	aggregator
 Spaces/No/Addition	349	-

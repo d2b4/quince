@@ -31,14 +31,14 @@
     SoftmaxPolicy, StochasticPolicy, Mdp, Pmf; Combinatorics FiniteSum,
     FiniteSumRing; Reals Axioms, Derived, Ring, Order, Inequalities, Dist;
     Numbers Linarith; Analysis Sequences; Hierarchy Operations,
-    Notations, Orders; HoTT Basics, Types, Truncations, Spaces.List,
+    Notations, Orders; HoTT Basics, Types, Truncations, Hierarchy List,
     Spaces.Nat, Hierarchy/FinSets, Combinatorics/FiniteTypes, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core
-  Spaces.Nat.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
+  ExcludedMiddle.
+From Quince.Hierarchy Require Import List FinSets Operations Notations Orders.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Dist.
 From Quince.Numbers Require Import Linarith.

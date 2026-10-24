@@ -20,13 +20,14 @@
     Dependencies: Numbers Linarith; Reals Axioms, Derived,
     Ring, Inequalities; Hierarchy
     Operations, Notations; HoTT Basics, Types, Truncations,
-    Universes.TruncType, Spaces.Nat, Spaces.List.
+    Universes.TruncType, Spaces.Nat, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Spaces.Nat.Core
-  Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import Operations Notations OrderedSquares.
+From HoTT Require Import Basics Types Truncations.Core Universes.TruncType
+  Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List ListTheory Operations Notations
+  OrderedSquares.
 From Quince.Reals Require Import Axioms Derived Ring Inequalities.
 From Quince.Numbers Require Import Linarith.
 

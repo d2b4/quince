@@ -22,13 +22,14 @@
     Sequences; Reals Axioms, Derived, Ring, Inequalities, MinMax, Dist, Sum;
     Hierarchy Operations, Notations, Subsets; HoTT Basics, Types,
     Truncations, Universes.TruncType, ExcludedMiddle, Spaces.Nat,
-    Spaces.List.
+    Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
-  Spaces.Nat.Core Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import Operations Notations Subsets.
+From HoTT Require Import Basics Types Truncations.Core Universes.TruncType
+  ExcludedMiddle Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List ListTheory Operations Notations
+  Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Inequalities MinMax Dist Sum.
 From Quince.Analysis Require Import Sequences.
 From Quince.Topology Require Import Space Metric RealMetric Compact MetricCompact CompactInterval.

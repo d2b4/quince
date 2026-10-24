@@ -22,12 +22,12 @@
     SigmaAlgebra, MeasurableMap, ExtendedReal, ExtendedSeries; Numbers
     Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Hierarchy
     Operations, Notations, Orders, Subsets; HoTT Basics,
-    Types, ExcludedMiddle, Spaces.List.Core.
+    Types, ExcludedMiddle, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Subsets.
+From HoTT Require Import Basics Types ExcludedMiddle.
+From Quince.Hierarchy Require Import List Operations Notations Orders Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries

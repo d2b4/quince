@@ -16,14 +16,14 @@
     Layer: NumberTheory.
     Dependencies: PrimeDivides; Combinatorics ListSum, Permutation,
     PermutationCons; Numbers Nat; Hierarchy Operations, Notations,
-    Monoid; HoTT Basics, Types, Spaces.Nat, Spaces.List.
+    Monoid; HoTT Basics, Types, Spaces.Nat, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core
-  Spaces.List.Theory.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Combinatorics Require Import NatDivision.
-From Quince.Hierarchy Require Import Operations Notations Monoid.
+From Quince.Hierarchy Require Import List ListTheory Operations Notations
+  Monoid.
 From Quince.Combinatorics Require Import ListSum Permutation PermutationCons.
 From Quince.Numbers Require Import Nat.
 From Quince.NumberTheory Require Import PrimeDivides.

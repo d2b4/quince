@@ -23,13 +23,13 @@
 
     Layer: Topology.
     Dependencies: HoTT Basics, Types, Truncations.Core, Spaces.Nat.Core,
-    Spaces.List.
+    Hierarchy List.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
-  Spaces.List.Core Spaces.List.Theory.
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List ListTheory.
 
 Local Open Scope nat_scope.
 Local Open Scope type_scope.

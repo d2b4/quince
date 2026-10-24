@@ -19,13 +19,13 @@
     Layer: Analysis.
     Dependencies: Sequences, LimitAlgebra, FunctionLimits, Derivatives; Combinatorics ListSum,
     FiniteSum; Reals Axioms, Derived, Ring, Order, Abs, Dist; Hierarchy
-    Operations, Notations, Monoid; HoTT Basics, Types, Truncations, Spaces.List,
+    Operations, Notations, Monoid; HoTT Basics, Types, Truncations, Hierarchy List,
     Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid.
+From HoTT Require Import Basics Types Truncations.Core.
+From Quince.Hierarchy Require Import List FinSets Operations Notations Monoid.
 From Quince.Reals Require Import Axioms Derived Ring Order Abs Dist.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum.
 From Quince.Analysis Require Import Sequences LimitAlgebra FunctionLimits Derivatives.

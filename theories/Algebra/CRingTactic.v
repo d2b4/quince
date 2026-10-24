@@ -20,12 +20,13 @@
 
     Layer: Algebra.
     Dependencies: CRingNormal, AbHom; Numbers Monomial; Hierarchy
-    Operations, Notations, Monoid, Group, Ring; HoTT Basics, Types, Spaces.Nat, Spaces.List.
+    Operations, Notations, Monoid, Group, Ring; HoTT Basics, Types, Spaces.Nat, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List Operations Notations Monoid Group
+  Ring.
 From Quince.Numbers Require Import Monomial.
 From Quince.Algebra Require Import AbHom CRingNormal.
 

@@ -18,14 +18,14 @@
     Order, Inequalities, MinMax; Hierarchy
     Operations, Notations, Orders, HPropLattice, CompleteLattice,
     Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat.Core, Spaces.List.Core.
+    Spaces.Nat.Core, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core
-  Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice
-  CompleteLattice Subsets.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
+  Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List Operations Notations Orders
+  HPropLattice CompleteLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax.
 From Quince.Measure Require Import SigmaAlgebra Borel MeasurableMap ExtendedReal
   ExtendedSeries MeasurableReal SimpleFunction SimpleIntegral SimpleRep.

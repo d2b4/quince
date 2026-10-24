@@ -27,13 +27,14 @@
     Polynomial, PolyRing, PolyDegree, PolyDivision, PolyEval;
     Combinatorics ListNoDup; Hierarchy Operations, Notations, Monoid,
     Group, Ring, Field; HoTT Basics, Types, Truncations, Spaces.Nat,
-    Spaces.List, Colimits.Quotient.
+    Hierarchy List, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Spaces.List.Core
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring Field.
+From Quince.Hierarchy Require Import List Operations Notations Monoid Group
+  Ring Field.
 From Quince.Algebra Require Import CRingNormal CRingTactic RingHom Module PolyList Polynomial
   PolyRing PolyDegree PolyDivision PolyEval.
 From Quince.Combinatorics Require Import ListNoDup.

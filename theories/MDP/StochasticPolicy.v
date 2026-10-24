@@ -31,13 +31,13 @@
     PmfExpectation; Combinatorics ListSum, ListSumMap; Reals Axioms, Derived,
     Ring, Order,
     Inequalities;
-    Hierarchy Operations, Notations; HoTT Basics, Types, Spaces.List,
+    Hierarchy Operations, Notations; HoTT Basics, Types, Hierarchy List,
     Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.List.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import List FinSets Operations Notations.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy BellmanOptimal.

@@ -34,12 +34,12 @@
     FreeSCwFInitial, SimpleTypes, SimpleLambda, SimpleLambdaQuot,
     LambdaCwF, LambdaInterp, LambdaCwFMor, FreeLambdaMor; Categories
     Category, Functor, Elements; Hierarchy Operations, Notations; HoTT
-    Basics, Types, Truncations.Core, Colimits.Quotient, Spaces.List.Core.
+    Basics, Types, Truncations.Core, Colimits.Quotient, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
+From Quince.Hierarchy Require Import List Operations Notations.
 From Quince.Categories Require Import Category Functor Elements.
 From Quince.TypeTheory Require Import CwF CwFMorphism CwFTransport NaturalModelCwF SimplyTyped
   CwFArrow CwFArrowLaws FreeSCwF SimplyTypedTuples FreeSCwFInitial SimpleTypes SimpleLambda

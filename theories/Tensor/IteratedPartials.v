@@ -26,13 +26,13 @@
     DotProduct; Algebra Module, FreeModule, Matrix, MatrixTranspose;
     Reals Axioms, Ring, Inequalities; Hierarchy Operations, Notations,
     Orders; HoTT Basics, Types, ExcludedMiddle, Spaces.Nat.Core,
-    Spaces.List.Core, Spaces.List.Theory, Spaces.Finite.Fin.
+    Hierarchy List, Hierarchy ListTheory, Spaces.Finite.Fin.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core
-  Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
+From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List ListTheory FinSets Operations
+  Notations Orders.
 From Quince.Reals Require Import Axioms Ring Inequalities.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixTranspose.
 From Quince.LinearAlgebra Require Import DotProduct.

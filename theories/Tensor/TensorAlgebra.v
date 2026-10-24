@@ -25,12 +25,13 @@
     Submodule, RingHom, ModuleHom, Module; Hierarchy Operations,
     Notations, Monoid, Ring; HoTT Basics, Types, Truncations.Core,
     Colimits.Quotient,
-    Spaces.List.Core.
+    Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring.
+From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
+From Quince.Hierarchy Require Import List Operations Notations Monoid Group
+  Ring.
 From Quince.Algebra Require Import Module ModuleHom RingHom Submodule Ideal IdealGenerated QuotientRing
   QuotientAlgebra AlgebraOver.
 From Quince.Tensor Require Import FreeModuleOn TensorProduct FreeAlgebra.

@@ -28,12 +28,12 @@
     CwFTransport, CwFArrow, CwFArrowLaws, SimplyTypedTuples, FreeSCwF,
     SimpleTypes, SimpleLambda, SimpleLambdaSubst, SimpleConversion;
     Categories Category, Functor, Elements; Hierarchy Operations,
-    Notations; HoTT Basics, Types, Spaces.List.Core.
+    Notations; HoTT Basics, Types, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import List Operations Notations.
 From Quince.Categories Require Import Category Functor Elements.
 From Quince.TypeTheory Require Import CwF SimplyTyped NaturalModelCwF CwFWeaken CwFTransport
   CwFArrow CwFArrowLaws FreeSCwF SimplyTypedTuples SimpleTypes SimpleLambda SimpleLambdaSubst

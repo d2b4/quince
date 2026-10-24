@@ -6,7 +6,7 @@
     along [fin_to_nat] and commutes with any map preserving zero and
     addition.
 
-    Original. The kernel's Spaces.List supplies the lists, [seq] and
+    Original. Hierarchy/List supplies the lists, [seq] and
     their lemmas; the statement shapes are Mathlib's [List.sum] and
     [Fin.sum_univ_eq_sum_range] and [map_sum].
 
@@ -17,14 +17,13 @@
 
     Layer: Combinatorics.
     Dependencies: Hierarchy Operations, Notations, Monoid, RangeSum,
-    HoTT Basics, Types, Spaces.Nat, Spaces.List, Spaces.Finite.Fin.
+    HoTT Basics, Types, Spaces.Nat, Hierarchy List, Spaces.Finite.Fin.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core
-  Spaces.List.Theory.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid
-  RangeSum.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List ListTheory FinSets Operations
+  Notations Monoid RangeSum.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 

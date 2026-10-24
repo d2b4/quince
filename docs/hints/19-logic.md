@@ -253,7 +253,7 @@ Theorem boolean_complete (φ : form (prop_sig A) 0) (hq : qfree φ)
 - The kernel's `Colimits.Quotient`: `Quotient`, `class_of`,
   `Quotient_rec2`, `Quotient_ind_hprop`, and `related_quotient_paths`,
   which takes `Univalence` and a mere equivalence relation.
-- The kernel's `Spaces.List.Core`: `InList`, `list_map`.
+- Quince's `Hierarchy/List`: `InList`, `list_map`.
 - `TypeTheory/SimpleConversion` and `SimpleLambdaQuot` show the pattern
   of a Type-valued inductive relation and its set quotient.
 

@@ -34,14 +34,14 @@
     Layer: MDP.
     Dependencies: FiniteHorizon, Mdp, Pmf, PmfExpectation; Analysis
     FiniteArgmax; Reals Axioms, Derived, Ring, Order, Inequalities; Hierarchy
-    Operations, Notations; HoTT Basics, Types, Truncations, Spaces.List,
+    Operations, Notations; HoTT Basics, Types, Truncations, Hierarchy List,
     Hierarchy/FinSets, Combinatorics/FiniteTypes (finite_choice).
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
+From HoTT Require Import Basics Types Truncations.Core.
+From Quince.Hierarchy Require Import List FinSets Operations Notations.
 From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Analysis Require Import FiniteArgmax.

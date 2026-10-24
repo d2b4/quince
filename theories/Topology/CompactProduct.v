@@ -31,14 +31,13 @@
     ListConcat; Hierarchy
     Operations, Notations, Orders,
     HPropLattice, Subsets; HoTT Basics, Types, Truncations,
-    Universes.TruncType, Spaces.List.
+    Universes.TruncType, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.TruncType
-  Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import Operations Notations Orders
- HPropLattice Subsets.
+From HoTT Require Import Basics Types Truncations.Core Universes.TruncType.
+From Quince.Hierarchy Require Import List ListTheory Operations Notations
+  Orders HPropLattice Subsets.
 From Quince.Combinatorics Require Import ListConcat.
 From Quince.Reals Require Import Axioms Derived Ring Order MinMax.
 From Quince.Numbers Require Import Linarith.

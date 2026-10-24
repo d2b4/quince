@@ -28,13 +28,13 @@
     Matrix, MatrixRing, MatrixTranspose, CRingTactic; Hierarchy
     Operations, Notations, Orders, Monoid, Ring, Field, DecField,
     OrderedRing, OrderedField; HoTT Basics, Types, Hierarchy/FinSets,
-    Spaces.List.
+    Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  Monoid Ring Field DecField OrderedRing OrderedField.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import List ListTheory FinSets Operations
+  Notations Orders Monoid Ring Field DecField OrderedRing OrderedField.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing MatrixTranspose
   CRingTactic.

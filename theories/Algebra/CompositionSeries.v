@@ -20,12 +20,13 @@
 
     Layer: Algebra.
     Dependencies: JordanHolderLattice; Hierarchy Operations, Notations,
-    Lattice, LatticeOrder; HoTT Basics, Types, Spaces.List.
+    Lattice, LatticeOrder; HoTT Basics, Types, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Lattice LatticeOrder.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import List Operations Notations Lattice
+  LatticeOrder.
 From Quince.Algebra Require Import JordanHolderLattice.
 
 Local Open Scope hierarchy_scope.

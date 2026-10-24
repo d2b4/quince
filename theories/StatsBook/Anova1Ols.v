@@ -12,8 +12,8 @@
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import Operations Notations.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List ListTheory Operations Notations.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.StatsBook Require Import StatsLibList MeanMinimizesSse.
@@ -21,7 +21,7 @@ Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
 (** The residual sum of squares of the groups about their parameters,
-    paired by the kernel's [list_map2]; unequal lengths truncate. *)
+    paired by Hierarchy/List's [list_map2]; unequal lengths truncate. *)
 Definition rss (groups : list (list R)) (mus : list R) : R
   := list_sum (list_map2 (fun g mu => sse mu g) (fun _ => nil) (fun _ => nil) groups mus).
 

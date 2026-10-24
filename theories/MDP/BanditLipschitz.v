@@ -26,12 +26,12 @@
     Analysis Derivatives, FTC; Combinatorics ListSum, ListSumMap; Reals
     Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle; Numbers
     Linarith; Hierarchy Operations, Notations, Orders; HoTT Basics,
-    Types, Spaces.List, ExcludedMiddle.
+    Types, Hierarchy List, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.List.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From HoTT Require Import Basics Types ExcludedMiddle.
+From Quince.Hierarchy Require Import List Operations Notations Orders.
 From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.

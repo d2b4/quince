@@ -27,12 +27,13 @@
     RationalsOrderedField, RationalsReduce, LinearForm, LinearConstraint,
     Combinatorics ListConcat, Hierarchy
     Operations, Notations, Orders, OrderedRing, OrderedField,
-    HoTT Basics, Types, Spaces.Nat, Spaces.List.
+    HoTT Basics, Types, Spaces.Nat, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List ListTheory Operations Notations
+  Orders.
 From Quince.Hierarchy Require Import OrderedRing OrderedField.
 From Quince.Combinatorics Require Import ListConcat.
 From Quince.Numbers Require Import Int Rationals RationalsOrder RationalsOrderedField

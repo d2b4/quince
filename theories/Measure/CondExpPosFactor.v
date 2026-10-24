@@ -35,13 +35,13 @@
     MeasurableExtended, Measure, Borel, MeasurableMap,
     SigmaAlgebra, ExtendedReal; Reals Axioms; Hierarchy Operations,
     Notations, Orders; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.List.
+    Hierarchy List.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import List Operations Notations Orders.
 From Quince.Reals Require Import Axioms.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure MeasurableExtended
   SimpleFunction SimpleIntegral SimpleApproximation SimpleRep SimpleStandard Integral IntegralAdditive

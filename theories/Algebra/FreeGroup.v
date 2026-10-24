@@ -26,13 +26,14 @@
     Layer: Algebra.
     Dependencies: GroupHom, FreeMonoid, FreeGroupWords; Hierarchy
     Operations, Notations, Monoid, AlgebraStructures; HoTT Basics,
-    Types, Colimits.Quotient, Spaces.List.
+    Types, Colimits.Quotient, Hierarchy List.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Colimits.Quotient Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import Operations Notations Monoid AlgebraStructures.
+From HoTT Require Import Basics Types Colimits.Quotient.
+From Quince.Hierarchy Require Import List ListTheory Operations Notations
+  Monoid AlgebraStructures.
 From Quince.Algebra Require Import GroupHom FreeMonoid FreeGroupWords.
 
 Local Open Scope list_scope.

@@ -26,11 +26,12 @@
     Layer: TypeTheory.
     Dependencies: SimpleTypes, SimpleLambda, SimpleLambdaSubst,
     SimpleConversion, FreeSCwF; HoTT Basics, Types, Truncations.Core,
-    Colimits.Quotient, Spaces.List.Core.
+    Colimits.Quotient, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.List.Core.
+From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
+From Quince.Hierarchy Require Import List.
 From Quince.TypeTheory Require Import SimpleTypes FreeSCwF SimpleLambda SimpleLambdaSubst
   SimpleConversion.
 

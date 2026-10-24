@@ -30,14 +30,14 @@
     Derivatives, LimitFiniteSum; Combinatorics ListSum, ListSumMap, FiniteSum,
     FiniteSumRing; Reals Axioms, Derived, Ring, Order, Inequalities; Numbers
     Linarith; Hierarchy Operations, Notations, Orders, Ring, OrderedRing,
-    OrderedField, RangeSum; HoTT Basics, Types, Spaces.List,
+    OrderedField, RangeSum; HoTT Basics, Types, Hierarchy List,
     Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.List.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders Ring
-  OrderedRing OrderedField RangeSum.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import List FinSets Operations Notations Orders
+  Ring OrderedRing OrderedField RangeSum.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
   FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.

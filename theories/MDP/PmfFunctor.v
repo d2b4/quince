@@ -29,13 +29,13 @@
     Dependencies: Pmf; Combinatorics Permutation, ListConcat;
     Reals Axioms, Derived,
     Ring;
-    Hierarchy Operations, Notations; HoTT Basics, Types, Spaces.List.
+    Hierarchy Operations, Notations; HoTT Basics, Types, Hierarchy List.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import Basics Types Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import Operations Notations.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import List ListTheory Operations Notations.
 From Quince.Combinatorics Require Import Permutation ListConcat.
 From Quince.Reals Require Import Axioms Derived Ring.
 From Quince.MDP Require Import Pmf.

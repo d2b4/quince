@@ -20,12 +20,13 @@
     Dependencies: Rationals, OfQ, LinearForm, LinearTerm,
     LinearConstraint, FourierMotzkin, Hierarchy Operations, Notations,
     Orders, Monoid, Ring, Field, OrderedRing, OrderedField,
-    OrderedSquares, HoTT Basics, Types, Spaces.List.
+    OrderedSquares, HoTT Basics, Types, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import List Operations Notations Orders Monoid
+  Ring Field.
 From Quince.Hierarchy Require Import OrderedRing OrderedField OrderedSquares.
 From Quince.Numbers Require Import Rationals OfQ LinearForm LinearTerm LinearConstraint.
 From Quince.Numbers Require Import FourierMotzkin.

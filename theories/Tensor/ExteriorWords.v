@@ -18,12 +18,13 @@
     Layer: Tensor.
     Dependencies: MultilinearExpand, Alternating, Multilinear; Algebra
     Module, ModuleHom; Hierarchy Operations, Notations, Monoid, Ring;
-    HoTT Basics, Types, Hierarchy/FinSets, Spaces.List.
+    HoTT Basics, Types, Hierarchy/FinSets, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import List ListTheory FinSets Operations
+  Notations Monoid Ring.
 From Quince.Algebra Require Import Module ModuleHom.
 From Quince.Tensor Require Import Multilinear Alternating MultilinearExpand.
 

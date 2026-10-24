@@ -1,4 +1,4 @@
-(** Two laws of the kernel's [list_map2] with truncating defaults: a map
+(** Two laws of Hierarchy/List's [list_map2] with truncating defaults: a map
     that ignores its first argument is a [list_map] of the second list,
     and a post-composed function factors out as a [list_map].
 
@@ -6,11 +6,12 @@
     for the statistics line.
 
     Layer: Combinatorics.
-    Dependencies: HoTT Basics, Types, Spaces.Nat, Spaces.List.
+    Dependencies: HoTT Basics, Types, Spaces.Nat, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core Spaces.List.Theory.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List ListTheory.
 Local Open Scope list_scope.
 
 Lemma list_map2_snd {A B C : Type} (f : B -> C) (l1 : list A) (l2 : list B)

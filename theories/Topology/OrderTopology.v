@@ -25,13 +25,13 @@
     Layer: Topology.
     Dependencies: Space, Base; Hierarchy Operations, Notations,
     HPropLattice, CompleteLattice, Subsets; HoTT Basics, Types,
-    Truncations, Universes.TruncType, Spaces.List.
+    Truncations, Universes.TruncType, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Spaces.List.Core
-  Spaces.List.Theory.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice CompleteLattice Subsets.
+From HoTT Require Import Basics Types Truncations.Core Universes.TruncType.
+From Quince.Hierarchy Require Import List ListTheory Operations Notations
+  HPropLattice CompleteLattice Subsets.
 From Quince.Topology Require Import Space Base.
 
 Local Open Scope hierarchy_scope.

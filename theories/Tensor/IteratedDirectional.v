@@ -30,14 +30,14 @@
     FrechetDerivative, Derivatives; LinearAlgebra DotProduct; Algebra
     Module, FreeModule; Combinatorics ListSum; Reals Axioms, Ring,
     Inequalities; Hierarchy Operations, Notations, Orders; HoTT Basics,
-    Types, ExcludedMiddle, Spaces.Nat.Core, Spaces.List.Core,
-    Spaces.List.Theory, Spaces.Finite.Fin.
+    Types, ExcludedMiddle, Spaces.Nat.Core, Hierarchy List,
+    Hierarchy ListTheory, Spaces.Finite.Fin.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core
-  Spaces.List.Core Spaces.List.Theory.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
+From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
+From Quince.Hierarchy Require Import List ListTheory FinSets Operations
+  Notations Orders.
 From Quince.Reals Require Import Axioms Ring Inequalities.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module FreeModule.

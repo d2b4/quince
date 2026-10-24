@@ -36,13 +36,13 @@
     FiniteSum, FiniteSumRing; Reals Axioms, Derived, Ring, Order, Inequalities,
     Abs, AbsTriangle, Archimedean; Numbers Linarith; Hierarchy
     Operations, Notations, Orders, Ring, OrderedRing, OrderedField; HoTT
-    Basics, Types, Spaces.List, Spaces.Finite.
+    Basics, Types, Hierarchy List, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.List.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders Ring
-  OrderedRing OrderedField.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import List FinSets Operations Notations Orders
+  Ring OrderedRing OrderedField.
 From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
   FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Archimedean.

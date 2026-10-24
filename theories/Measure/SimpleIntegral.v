@@ -23,13 +23,13 @@
     Dependencies: Measure, SigmaAlgebra, ExtendedReal, ExtendedSeries;
     Reals Axioms, Order; Hierarchy Operations, Notations, Orders,
     Monoid, Lattice, HPropLattice, CompleteLattice, Subsets; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Spaces.List.Core.
+    Truncations, ExcludedMiddle, Hierarchy List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Lattice Orders Monoid HPropLattice
-  CompleteLattice Subsets.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import List Operations Notations Lattice Orders
+  Monoid HPropLattice CompleteLattice Subsets.
 From Quince.Reals Require Import Axioms Order.
 From Quince.Measure Require Import SigmaAlgebra ExtendedReal ExtendedSeries Measure.
 
