@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-23, when Concentration (c), Bernstein's inequality, became present. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-23, when the section 10 review recorded S10-7. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -732,6 +732,26 @@ inequality lemmas of `Analysis/` are now one call of it.
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
+
+From the section 10 review of 2026-10-23:
+
+- **S10-7. Two power lemmas of `Algebra/ElementOrder` sit under
+  hypotheses they do not use, and `Algebra/PrimeCyclic` proves them
+  again.** `ElementOrder`'s `pow_cancel_l` (`gⁱ = gⁱ⁺ʲ` gives
+  `gʲ = e`) and `pow_mod_period` (`gⁱ = g^(i mod n)` when `gⁿ = e`)
+  need only a group, but the section states them under `Funext` and
+  `Finite A`. `PrimeCyclic`, over any group, therefore cannot use them:
+  its `pow_mod` repeats `pow_mod_period`'s proof at `n = S m`, and its
+  `power_of_inj_lt` inlines `pow_cancel_l`. Fixing it gains one proof
+  of each, available to infinite groups; `SylowExtend` builds on
+  `PrimeCyclic`, and `EulerCriterion`, `CyclicUnits` and
+  `NumberTheory/PrimitiveRoot` build on `ElementOrder`. Fix, one
+  batch: move `pow_cancel_l` and `pow_mod_period` into a section of
+  `ElementOrder` whose context is only the group. Then `PrimeCyclic`
+  imports `ElementOrder` (both in `Algebra/`, and `ElementOrder` does
+  not import `PrimeCyclic`). It drops `pow_mod` for
+  `pow_mod_period c (S m) cp` and proves `power_of_inj_lt` through
+  `pow_cancel_l`.
 
 S9-6 and S9-7, the findings of the section 9 review of 2026-10-23,
 were fixed on 2026-10-23.
