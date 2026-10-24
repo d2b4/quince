@@ -333,6 +333,13 @@ entry when the tool is fixed so that the trap is gone.
   alone, applied by `exact`, rather than by `assoc` steps in the
   product (2026-10-22, `Categories/Profunctor`).
 
+- A hypothesis whose type is `filter_image f F P` passed to
+  `filter_meet _ _` (or `filter_imply`) makes unification take the image
+  filter as the class's `F`, and the result then fails to match a goal
+  about `F` itself with a long `Unable to unify`. Name the filter and
+  both subsets: `@filter_meet _ F _ P Q a b` (2026-10-24,
+  `Topology/PiTopology`, `pi_lim_iff`).
+
 ## Wild categories
 
 - `$==` is notation for `hom` at any level, so a cast

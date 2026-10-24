@@ -612,6 +612,19 @@ should not prove continuity through `Base.continuous_base`, which
 fails for a base indexed by opens (`pitfalls.md`, Universes); (a)'s
 `ProductTopology.continuous_pair` shows the way around it.
 
+**Landed (b2)** (2026-10-24). `Topology/PiTopology` (`cyl_index`,
+`cylinder`, `cylinder_meet`, which is `CompactProductTop.list_meet` of
+the cylinders, `isbase_cylinder_meet`, `open_pi`, `istopology_pi`,
+`continuous_eval`, `pi_lim_iff`) and `Topology/Tychonoff`
+(`factor_lim`, `pi_lim_of_factor_lim`, `tychonoff`,
+`tychonoff_hausdorff`). One change from the shapes above: the factors
+are sets (`forall i, IsHSet (X i)`). `HasTrChoice 0 I` chooses only in
+families of sets, and the limits of a filter in `X i` form a set only
+when `X i` is one; for Hausdorff factors, `filter_lim_unique` gives
+`~~ (x = y)`, a path under `ExcludedMiddle` only when `x = y` is a
+proposition. `pi_lim_iff` needs only `IsPreFilter`, and neither it nor
+`continuous_eval` uses `Univalence`.
+
 **Checked against.** Badzioch's notes, pp. 104 and 108 (text; p. 104
 rendered); nLab "Tychonoff theorem" (text); Gehrke and van Gool, p. 55
 (LaTeX source and the rendered page); Munkres and Kelley (1950) not read;
