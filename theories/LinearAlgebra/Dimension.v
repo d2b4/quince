@@ -112,6 +112,13 @@ Section Dimension.
     exact (basis_length_unique P h.1 h'.1 h.2 h'.2).
   Qed.
 
+  Lemma matrix_inverse_apply {n : nat} (E E' : matrix (R := F) n n) (e : matrix_inverse E E')
+    (w : fvec n) : matrix_apply E' (matrix_apply E w) = w.
+  Proof.
+    exact ((matrix_apply_mult _ _ _)^ @ ap (fun X => matrix_apply X w) (snd e)
+             @ matrix_apply_identity w).
+  Qed.
+
   (** An invertible matrix carries a basis of [P] to one of [P]'s
       image under it. *)
   Lemma is_basis_invertible {n k : nat} (E E' : matrix (R := F) n n) (e : matrix_inverse E E')
@@ -122,12 +129,8 @@ Section Dimension.
                           = matrix_apply E (fvec_rec k vs c)).
     { intro c. refine (fvec_rec_unique k _ (matrix_apply E o fvec_rec k vs) _ c)^.
       intro j. exact (ap _ (fvec_rec_basis k vs j)). }
-    assert (ee : forall w, matrix_apply E' (matrix_apply E w) = w).
-    { intro w. exact ((matrix_apply_mult _ _ _)^ @ ap (fun X => matrix_apply X w) (snd e)
-                        @ matrix_apply_identity w). }
-    assert (ee' : forall w, matrix_apply E (matrix_apply E' w) = w).
-    { intro w. exact ((matrix_apply_mult _ _ _)^ @ ap (fun X => matrix_apply X w) (fst e)
-                        @ matrix_apply_identity w). }
+    pose proof (matrix_inverse_apply E E' e) as ee.
+    pose proof (matrix_inverse_apply E' E (snd e, fst e)) as ee'.
     split.
     - intros c z. apply (fst b c).
       exact ((ee _)^ @ ap (matrix_apply E') ((r c)^ @ z) @ modulehom_zero (matrix_apply E')).
@@ -152,12 +155,21 @@ Section Dimension.
   Lemma has_dim_full (n : nat) : has_dim (fun _ : fvec (R := F) n => Unit) n.
   Proof. exact (tr (fbasis n; is_basis_fbasis n)). Qed.
 
+  (** A basis of [P] is one of any [Q] with the same vectors. *)
+  Lemma is_basis_iff {n k : nat} (P Q : fvec (R := F) n -> Type) (h : forall v, P v <-> Q v)
+    (vs : Fin k -> fvec n) (b : is_basis P vs) : is_basis Q vs.
+  Proof. exact (fst b, fun v => iff_compose (iff_inverse (h v)) (snd b v)). Qed.
+
   (** The zero subspace has the empty basis. *)
-  Example has_dim_zero (n : nat) : has_dim (fun v : fvec (R := F) n => v = 0) 0.
+  Lemma is_basis_zero {n : nat} (P : fvec (R := F) n -> Type) (h : forall v, P v <-> v = 0)
+    (vs : Fin 0 -> fvec n) : is_basis P vs.
   Proof.
-    refine (tr (Empty_rec; (lin_indep_empty _, fun v => (fun p => tr (0; p^), _)))).
+    refine (lin_indep_empty _, fun v => iff_compose (h v) (fun p => tr (0; p^), _)).
     intro s. strip_truncations. exact s.2^.
   Qed.
+
+  Example has_dim_zero (n : nat) : has_dim (fun v : fvec (R := F) n => v = 0) 0
+    := tr (Empty_rec; is_basis_zero _ (fun v => (idmap, idmap)) _).
 
 End Dimension.
 

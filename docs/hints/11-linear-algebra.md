@@ -177,8 +177,17 @@ one batch, (a) first. (a) landed on 2026-10-23 with the statements
 above, `is_basis` and `has_dim` as proposed, and two more:
 `is_basis_invertible` (the basis form of `has_dim_invertible`) and
 `is_basis_fbasis`; `KernelNonzero.kernel_nonzero_mult` moves a kernel
-vector of `E A` back to `A`, as step 2 says, for (b)'s kernel basis
-too.
+vector of `E A` back to `A`, as step 2 says. (b) landed on
+2026-10-23 by another route than steps 5–6: `PivotedBases.pivoted_bases`
+peels the last column once for both bases (a leading column adds the
+column to the image's basis, a free one adds `(w, −1)` to the kernel's,
+with `U' w` the column), so the two lengths add to `n` at each step and
+no `min p m` or `pivoted_image_iff` is needed. `RankNullity.bases`
+moves them to any `A`; `matrix_rank` is the image's length (not
+`nat_min`), `matrix_nullity` the kernel's, with `nullity_plus_rank`,
+`rank_nullity`, `rank_le_cols` and `rank_mult_invertible` as proposed,
+and `image_basis`, `kernel_basis` the record's fields `mb_image_basis`,
+`mb_kernel_basis`.
 
 **Checked against.** Axler, 4th ed., pp. 35, 44, 62 and 65 (text; p. 62
 rendered); Treil, pp. 48–49 and 59–64 (text; p. 64 rendered); the
