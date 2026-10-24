@@ -17,7 +17,20 @@ hint holds. The statements below typecheck, with their proofs
 `isinitial_limit_family`), with the shapes below, except that the record is `EqualizerOf`:
 `SyntheticHomotopy/Equalizer` declares `Equalizer`. `adj_left_pre` and
 `adj_right_post` already existed, in `Categories/AdjunctionMate`, with
-`adj_left_post` and `adj_right_pre`. Parts (b) and (c) are steps 4 to 8.
+`adj_left_post` and `adj_right_pre`. Part (b), 2026-10-23:
+`Categories/Under` (`functor_point`, `under`, `under_ob`, `under_pr`,
+`under_mor`, `isreflection_isinitial`, `reflection_of_initial`,
+`under_limit` and `haslimits_under`, both under `Funext`) and
+`Categories/GeneralAdjoint` (`SolutionSet`, `solution_family`,
+`isweaklyinitial_solution`, `solution_limit`,
+`isinitial_solution_limit`, `gaft_reflection`,
+`general_adjoint_functor`, `solution_set_of_adjunction`, and
+`general_adjoint_functor_iff`, Leinster's Theorem 6.3.10 as stated).
+`under_limit` takes the limit in `C` and its preservation as arguments,
+as below. Not landed: `ishprop_reflection` and
+`general_adjoint_functor_univalent` (step 6, last sentence), which need
+a lemma transporting a reflection's arrow along `isotoid`. Part (c) is
+steps 7 and 8.
 
 **Statements.** Leinster, *Basic Category Theory*, arXiv:1612.09375v2
 (the text of Cambridge Studies in Advanced Mathematics 143, 2014), read

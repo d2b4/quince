@@ -236,3 +236,9 @@ maintain status columns. Pitfalls met while proving are in
   could move to a Reals or Analysis file; sections 2 and 3 (the
   increment and `mgf_step`) and section 4 (the induction and the tail)
   could be two files. Check `mgf_step`'s universes after a split.
+- 2026-10-23: `scripts/check_standards.py`'s duplicate-name check reads
+  a comment line that begins with a declaration keyword as a
+  declaration: `Lemma A.2, printed p. 172` in a header and `Theorem
+  A.1.5` in `Measure/MeasureUnique` both declared `A`. Skip text inside
+  `(* ... *)` before matching keywords; until then, reflow such a
+  comment so the keyword does not start its line.
