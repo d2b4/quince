@@ -748,6 +748,17 @@ for `A`; `orthogonal_of_col_dot`, the converse of `orthogonal_col_dot`,
 is definitional and makes `E` from the `eₖ` in `svd_matrix`. Axler's
 7.70 and 7.80 checked on pp. 273 and 277 (rendered).
 
+**Landed (b), 2026-10-24.** `LinearAlgebra/SVDNorm` and `EckartYoung`.
+`svd_truncate` is `svd_mat e f (svd_high j s)`, the matrix
+`G diag(s) Eᵀ` with the singular values up to `j` set to `0`, rather
+than the sum above; `A - svd_truncate` is again an SVD (`is_svd_low`),
+so `opnorm_sq_le` and `opnorm_sq_ge` give its error. Ranks are stated
+as `rank + j ≤ n`. `has_dim_meet` was not needed: the lower bound takes
+a basis of `ker B` (`has_dim_kernel`) and a kernel vector of the wide
+matrix of its inner products with `e₀, …, e_{j-1}`, which `fin_first`
+indexes. Axler's 7.82–7.85 and 7.92 checked on pp. 280 and 284
+(rendered).
+
 **Checked against.** Axler, 4th ed., pp. 270–273, 277, 280 and 284
 (text; pp. 273 and 284 rendered); the statements typechecked at
 `05b6a89`.
