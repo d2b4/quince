@@ -91,15 +91,23 @@ Section Unique.
   (** * 2. Uniqueness *)
 
   (** Finite measures that agree on the whole space and on a π-system of
-      measurable subsets agree on the σ-algebra it generates. *)
+      measurable subsets agree on the σ-algebra it generates, whose sets
+      are measurable; [measure_agree_pi] gives both at one reading of the
+      generated σ-algebra. *)
+  Theorem measure_agree_pi (C : (X -> HProp) -> Type) `{!IsPiSystem C}
+    (mC : forall V, C V -> is_measurable V) (hC : forall V, C V -> mu V = nu V)
+    (htop : mu ⊤ = nu ⊤) (U : X -> HProp) (g : measurable_generated C U)
+    : measure_agree U.
+  Proof.
+    exact (dynkin C measure_agree (IsLambdaSystem0 := islambdasystem_agree htop)
+             (fun V c => (mC V c, hC V c)) U g).
+  Qed.
+
   Theorem measure_unique_pi (C : (X -> HProp) -> Type) `{!IsPiSystem C}
     (mC : forall V, C V -> is_measurable V) (hC : forall V, C V -> mu V = nu V)
     (htop : mu ⊤ = nu ⊤) (U : X -> HProp) (g : measurable_generated C U)
     : mu U = nu U.
-  Proof.
-    exact (snd (dynkin C measure_agree (IsLambdaSystem0 := islambdasystem_agree htop)
-                  (fun V c => (mC V c, hC V c)) U g)).
-  Qed.
+  Proof. exact (snd (measure_agree_pi C mC hC htop U g)). Qed.
 
   (** The generated σ-algebra read at any universe, under countable
       choice, so also when it is the σ-algebra of the measures. *)

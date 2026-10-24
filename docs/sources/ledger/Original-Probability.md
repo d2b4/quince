@@ -78,7 +78,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Probability/IndependentSeqSimple.v` | original over `Probability/IndependentSimple`, `Independence` and `Analysis/InfiniteProduct` [49] |
 | `theories/Probability/IndependentSeqNonneg.v` | original over `Probability/IndependentSeqSimple` and `IndependentNonneg` [50] |
 | `theories/Probability/IndependentSelection.v` | original over `Measure/MeasureUnique` and `Probability/Independence` [51] |
-| `theories/Probability/Freezing.v` | original over `Probability/IndependentSelection`, `Measure/ProductUnique`, `Fubini`, `ChangeOfVariables` and `MeasureAgree`, under `ExcludedMiddle` and `HasTrChoice 0 nat` [56] |
+| `theories/Probability/Freezing.v` | original over `Probability/IndependentSelection`, `Measure/ProductUnique` (its choice-free `prod_measure_unique_sub`), `Fubini` (`fubini_l` only), `ChangeOfVariables` and `MeasureAgree`, under `ExcludedMiddle` and `HasTrChoice 0 nat` [56] |
 | `theories/Probability/DoobMartingale.v` | original over `Probability/IndependentSelection`, `Measure/Fubini`, `ProductSigmaFinite` and `SequenceSigma`, under `ExcludedMiddle` and `HasTrChoice 0 nat`; partial, Concentration (b2a2) [57] |
 
 Notes:

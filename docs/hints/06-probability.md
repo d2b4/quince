@@ -279,24 +279,21 @@ product (`measurable_g_splice_prod`, with `measurable_g_splice` its
 section at `y`) fixed it; the instances then check in milliseconds,
 given by name.
 
-**Blocked: known defect S6-22.** Section 5 needs `freeze` with `W`
-sequence-valued (`others`, `(rind A, first_terms k)`), and no such call
-typechecks. `freeze`'s statement puts `Y`'s σ-algebra strictly below
-`X`'s: `prod_measure_unique` takes the factors' σ-algebras below its
-choice universe, which `freeze_law` sets equal to `X`'s σ-algebra (the
-law of `(W, f j)` is a pushforward from `X`). A `W` into sequences that
-is measurable for the past's σ-algebra, shown coordinatewise by
-`measurable_into_seq`, puts the sequence σ-algebra above the past's,
-which is above `X`'s. Splitting `Freezing`'s choice hypothesis in two
-(one for `generated_select_independent`, one for the product) was tried
-and does not help: both universes still equal `X`'s σ-algebra. The fix
-belongs in `Freezing` (S6-22); `MeasureUnique.measure_unique_pi`, which
-needs no choice and reads the generated σ-algebra one universe up, is
-the likely route, with `φ` measurable at both readings.
+**S6-22, fixed 2026-10-23.** Section 5 needs `freeze` with `W`
+sequence-valued (`others`, `(rind A, first_terms k)`), which put `Y`'s
+σ-algebra above `X`'s. `Freezing` now takes it: the law of a pair runs
+on the product sets with measurable preimage
+(`ProductUnique.prod_measure_unique_sub`, no choice), and `freeze_r`
+goes through the swapped pair and `fubini_l`. A scratch copy applying
+`freeze_r` to `others` and `frozen y` compiles. The full draft below
+next fails in `doob_at_step`: `integrable_bounded` finds no
+`IsMeasurableMap (fun w => frozen y (others w, f k w))`; give it by
+name, composing `measurable_frozen y` with the pair of
+`measurable_others` (read into `X`'s σ-algebra) and `hm k`.
 
 The draft of section 5, below, compiles in the file through
 `frozen_next` (checked 2026-10-23); `doob_at_step`, `doob_step` and
-`ismartingale_doob` wait on S6-22. It needs `Martingale`, `Freezing`
+`ismartingale_doob` are not yet checked. It needs `Martingale`, `Freezing`
 and `IndependentComplements` imported again, and uses
 `measurable_const_any` from section 1.
 

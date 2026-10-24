@@ -224,10 +224,10 @@ maintain status columns. Pitfalls met while proving are in
   to `OrderTheory/Cardinal`. When switching a file off such a module,
   expect `Arguments` and instance differences, and write the relation
   as `(R := lt)`.
-- 2026-10-23: section 6's Concentration (b2a2) is partial and blocked
-  by known defect S6-22 (`Freezing.freeze` cannot take a
-  sequence-valued `W`). `Probability/DoobMartingale` holds sections 1
-  to 4 with `measurable_doob` and `integrable_doob`; the earlier hang
-  adding them was a universe clash, fixed by measuring every composite
-  of `g` on a product. Section 5 and `Probability/McDiarmid` are drafted
-  in `docs/hints/06-probability.md`; resume after S6-22.
+- 2026-10-23: section 6's Concentration (b2a2) is partial.
+  `Probability/DoobMartingale` holds sections 1 to 4 with
+  `measurable_doob` and `integrable_doob`; the earlier hang adding them
+  was a universe clash, fixed by measuring every composite of `g` on a
+  product. Section 5 and `Probability/McDiarmid` are drafted in
+  `docs/hints/06-probability.md`; S6-22, which blocked section 5, is
+  fixed.

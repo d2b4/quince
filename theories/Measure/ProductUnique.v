@@ -6,7 +6,11 @@
     theorem (Measure/MeasureUnique) on every measurable subset. This
     takes countable choice ([HasTrChoice 0 nat]), through which
     Measure/MeasureUnique reads the generated σ-algebra at the universe
-    of the measures. The swap [Y × X → X × Y] is measurable and takes
+    of the measures. Without choice the same holds for a measure on any
+    σ-algebra between the rectangles and the product one, on the
+    σ-algebra the rectangles generate read one universe up
+    ([prod_measure_unique_sub]); Probability/Freezing takes it for the
+    law of a pair. The swap [Y × X → X × Y] is measurable and takes
     rectangles to rectangles; Measure/ProductSigmaUnique uses it to show
     [∫ μ(E^y) dν = ∫ ν(E_x) dμ] for measurable [E] and σ-finite
     measures, finite ones among them (SigmaFinite's [exhaustion_finite]).
@@ -110,6 +114,52 @@ Section ProductUnique.
       exact (hrho _ _ measurable_top measurable_top @ (hprod _ _ measurable_top measurable_top)^). }
     exact (ap of_real (measure_unique_choice (fun U => to_real (rho U))
                          (fun U => to_real (prod_measure mu nu U)) is_rectangle mC hC ht E mE)).
+  Qed.
+
+  (** Without choice, for a measure [ρ] on a σ-algebra [M] between the
+      rectangles and the product σ-algebra: [ρ] agrees with the product
+      on the σ-algebra the rectangles generate, read one universe above
+      [M]. [M] need not be the product σ-algebra itself; for the law of
+      a pair it is the σ-algebra of the product sets whose preimage is
+      measurable, which keeps the universe of the product σ-algebra free
+      (Probability/Freezing). *)
+  Theorem prod_measure_unique_sub (M : Measurable (X * Y)) (sM : @IsSigmaAlgebra (X * Y) M)
+    (Msub : forall E, M E -> measurable_prod E)
+    (Mrect : forall A B, is_measurable A -> is_measurable B -> M (rect A B))
+    (rho : (X * Y -> HProp) -> ennreal) (irho : @IsMeasure (X * Y) M rho)
+    (hrho : forall A B, is_measurable A -> is_measurable B -> rho (rect A B) = mu A * nu B)
+    (E : X * Y -> HProp) (mE : measurable_generated is_rectangle E)
+    : rho E = prod_measure mu nu E.
+  Proof.
+    assert (htop : rho ⊤ = mu ⊤ * nu ⊤).
+    { rewrite <- rect_top. exact (hrho ⊤ ⊤ measurable_top measurable_top). }
+    assert (hprod : forall A B, is_measurable A -> is_measurable B
+                    -> prod_measure mu nu (rect A B) = mu A * nu B).
+    { intros A B mA mB. exact (prod_measure_rect mu nu A B mA (hnu B mB)). }
+    pose (ip := @Build_IsMeasure (X * Y) M (prod_measure mu nu) emeasure_bot
+                  (fun U mU d => emeasure_sigma_additive U (fun n => Msub _ (mU n)) d)).
+    assert (frho : forall U, M U -> rho U <> infty).
+    { intros U mU.
+      refine (finite_le _ _ (@emeasure_mono (X * Y) M sM rho irho _ _ U ⊤ mU
+                               (@measurable_top _ M sM) (fun _ _ => tt)) _).
+      rewrite htop. exact (mult_finite _ _ (hmu _ measurable_top) (hnu _ measurable_top)). }
+    assert (fprod : forall U, M U -> prod_measure mu nu U <> infty)
+      by (intros U mU; exact (prod_measure_finite U (Msub U mU))).
+    pose proof (@isfinitemeasure_to_real_measurable _ _ (X * Y) M sM rho irho frho).
+    pose proof (@isfinitemeasure_to_real_measurable _ _ (X * Y) M sM _ ip fprod).
+    assert (mC : forall V : X * Y -> HProp, is_rectangle V -> M V).
+    { intros V [A [B [mA [mB p]]]]. destruct p. exact (Mrect A B mA mB). }
+    assert (hC : forall V : X * Y -> HProp,
+                 is_rectangle V -> to_real (rho V) = to_real (prod_measure mu nu V)).
+    { intros V [A [B [mA [mB p]]]]. destruct p. apply ap.
+      exact (hrho A B mA mB @ (hprod A B mA mB)^). }
+    assert (ht : to_real (rho ⊤) = to_real (prod_measure mu nu ⊤)).
+    { apply ap. rewrite <- rect_top.
+      exact (hrho _ _ measurable_top measurable_top @ (hprod _ _ measurable_top measurable_top)^). }
+    destruct (@measure_agree_pi _ _ (X * Y) M sM (fun U => to_real (rho U))
+                (fun U => to_real (prod_measure mu nu U)) _ _ is_rectangle _ mC hC ht E mE)
+      as [mEM hE].
+    exact ((of_real_to_real _ (frho E mEM))^ @ ap of_real hE @ of_real_to_real _ (fprod E mEM)).
   Qed.
 
   (** * 3. The swap of the factors *)

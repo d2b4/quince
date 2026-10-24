@@ -152,9 +152,17 @@ entry when the tool is fixed so that the trap is gone.
 - A σ-algebra generated and then used by induction (`measurable_into_seq`,
   `measurable_pair` from a generated source) sits one universe above the
   σ-algebra the induction lands in. A lemma that needs its `Y` below the
-  ambient σ-algebra of `X` (as `Freezing.freeze` does, through
+  ambient σ-algebra of `X` (as `Freezing.freeze` did, through
   `prod_measure_unique`'s choice universe) cannot take a `Y` reached that
   way from a sub-σ-algebra of `X` (known defect S6-22, 2026-10-23).
+  Records such as `IsSigmaAlgebra` are not cumulative, so an induction
+  into `X`'s σ-algebra (`measurable_into_generated`, `generated_least`)
+  pins the generated σ-algebra's universe to `X`'s; `fubini_r` and
+  `prod_measure_unique` (choice) pin it below the choice universe. To
+  free it, run the uniqueness on a σ-algebra that is the intersection of
+  the two (`Freezing.law_measurable`, through
+  `prod_measure_unique_sub`) and integrate with `fubini_l` only
+  (S6-22's fix, 2026-10-23).
 
 ## Instance search
 
