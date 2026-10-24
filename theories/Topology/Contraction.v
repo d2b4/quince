@@ -6,7 +6,8 @@
     first step, so [(1 - k)] times the distance from the [m]th iterate
     to any later one is at most [k ^ m] times the first step. A
     contraction has at most one fixed point, so having a fixed point is
-    a proposition. If the metric is complete and the space merely
+    a proposition, and the [n]th iterate is within [k ^ n] times the
+    starting distance of one. If the metric is complete and the space merely
     inhabited, the contraction has a fixed point (Banach), and the
     iterates from every point tend to it. Example: [x ↦ x / 2 + 1] on
     [R] has the fixed point [2].
@@ -154,6 +155,19 @@ Section Contraction.
       refine (Rle_rewrite_l _ (Rle_rewrite_r _ (Rplus_le_compat_r _ _ (- (k * d x y)) h)));
         ring_paths.
     - exact q^.
+  Qed.
+
+  (** The [n]th iterate is within [k ^ n] times the starting distance
+      of a fixed point. *)
+  Lemma iter_fixed_dist (x y : X) (fy : f y = y) (n : nat)
+    : d (nat_iter n f x) y ≤ pow k n * d x y.
+  Proof.
+    induction n as [| n IH].
+    - refine (Rle_rewrite_r _ (Rle_refl _)). rewrite pow_0. ring_paths.
+    - change (d (f (nat_iter n f x)) y ≤ pow k (S n) * d x y).
+      refine (Rle_trans _ _ _ (transport (fun z => d _ z ≤ _) fy (contraction_dist _ y)) _).
+      refine (Rle_rewrite_r _ (Rmult_le_compat_l _ _ _ contraction_nonneg IH)).
+      rewrite pow_S. ring_paths.
   Qed.
 
   Global Instance ishprop_fixed_point : IsHProp {x : X & f x = x}.

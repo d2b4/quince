@@ -469,6 +469,17 @@ add it, apply it to `bellman_max_op` (`MDP/BellmanOptimal`) or
 `bellman_q` (`MDP/QValues`) on the plug-in model from `0`, where
 `‖V̂*‖ ≤ B`, and take `k` with `γᵏ B ≤ ε/2`.
 
+**Landed (b3b)** (2026-10-24). `Topology/Contraction`'s `iter_fixed_dist`
+is the a-priori bound, and `MDP/SampleBudgetIterates` applies it to
+`bellman_max_op` from `0` (`value_iterate_dist`, with
+`opt_value_abs_bound` from `greedy_ltv` and `ltv_abs_bound`).
+`pow_le_of_count` turns `k ≥ ln(1/c)/ln(1/γ)` into `γᵏ ≤ c` through
+`ln_pow`, and `value_iterate_budget_count` gives `2ε` on (b3a)'s event.
+What remains of (b): theorem 1 in the action values (`MDP/QValues`'
+`bellman_q` and `opt_q`, where `Q̂* - Q*` adds `pair_dev` at `V*_t` to
+`γ P̂ (V̂* - V*)`), policy iteration (lemma 1's second half, p. 8),
+theorem 2 (lemmas 9 and 10, p. 15) and theorem 3.
+
 ## Policy gradient (b2a′)
 
 **Statements.** Mei, Xiao, Szepesvári and Schuurmans, "On the global
