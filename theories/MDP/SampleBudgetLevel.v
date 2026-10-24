@@ -4,7 +4,8 @@
     squared target and [τ = B√(2L/N)] for the target make the Hoeffding
     exponents of [MDP/SampleComplexityBernsteinUnion] and
     [MDP/SampleComplexity] equal to [-L]; the slack in the variance is
-    [η = B²√(L/N)].
+    [η = B²√(L/N)]. The radius [τ] is at most [ε] once
+    [100 ρ² β³ L ≤ ε² N].
 
     Original, following Azar, Munos and Kappen, "Minimax PAC bounds on
     the sample complexity of reinforcement learning with a generative
@@ -20,7 +21,7 @@
 
     Layer: MDP.
     Dependencies: OptimalSampleComplexity, SampleComplexityBernsteinUnion,
-    SampleComplexity; Analysis Exp, Ln, Sqrt; Combinatorics FiniteTypes,
+    SampleComplexity, SampleBudgetBound; Analysis Exp, Ln, Sqrt; Combinatorics FiniteTypes,
     FiniteSum, FiniteSumRing; Numbers Linarith; Reals Axioms, Derived,
     Ring, Order, Inequalities, Archimedean; Hierarchy Operations,
     Notations, Orders; HoTT Basics.
@@ -34,7 +35,7 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln Sqrt.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
 From Quince.MDP Require Import SampleComplexity SampleComplexityBernsteinUnion
-  OptimalSampleComplexity.
+  OptimalSampleComplexity SampleBudgetBound.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The radii *)
@@ -103,6 +104,42 @@ Section Radii.
   Qed.
 
 End Radii.
+
+(** The radius [B √(2L/N)] is at most [ε] once [100 ρ² β³ L ≤ ε² N]. *)
+Lemma dev_radius_le (γ : R) (n : nat) (ρ L ε : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) (hρ0 : 0 ≤ ρ)
+  (hL : 0 ≤ L) (hε : 0 < ε)
+  (hNε : 100 * (ρ * ρ) * (/ (1 - γ) * / (1 - γ) * / (1 - γ)) * L ≤ ε * ε * INR (S n))
+  : dev_radius γ n ρ L ≤ ε.
+Proof.
+  unfold dev_radius.
+  assert (h1γ : 0 < 1 - γ) by (change (0 < 1 - γ); linarith).
+  pose proof (Rinv_pos _ h1γ) as hb. pose proof (INR_S_pos n) as hn.
+  set (β := / (1 - γ)) in *. set (N := INR (S n)) in *.
+  assert (hβ1 : 1 ≤ β).
+  { assert (e : 1 = β - γ * β) by (unfold β; field_paths; exact (Rlt_Req_neq' _ h1γ)).
+    pose proof (Rmult_le_pos _ _ hγ0 (Rlt_le_incl _ _ hb)). linarith. }
+  assert (hLN : 0 ≤ 2 * L / N).
+  { apply Rmult_le_pos; [linarith | exact (Rlt_le_incl _ _ (Rinv_pos _ hn))]. }
+  pose proof (sqrt_pos (2 * L / N)).
+  assert (hB : 0 ≤ ρ * β) by exact (Rmult_le_pos _ _ hρ0 (Rlt_le_incl _ _ hb)).
+  apply le_of_sqr_le; [exact (Rmult_le_pos _ _ hB (sqrt_pos _)) | linarith |].
+  rewrite (ltac:(ring_paths) : ρ * β * sqrt (2 * L / N) * (ρ * β * sqrt (2 * L / N))
+                               = (ρ * ρ) * (β * β) * (sqrt (2 * L / N) * sqrt (2 * L / N))).
+  rewrite (sqrt_sqrt _ hLN).
+  (** [ρ² β² · 2L/N ≤ 2 ε²/(100 β) ≤ ε²]. *)
+  pose proof (Rmult_le_compat_r (/ N) _ _ (Rlt_le_incl _ _ (Rinv_pos _ hn)) hNε) as h.
+  rewrite (ltac:(field_paths; exact (Rlt_Req_neq' _ hn)) : ε * ε * N * / N = ε * ε) in h.
+  assert (hρL : 0 ≤ ρ * ρ * (β * β) * (L * / N)).
+  { repeat apply Rmult_le_pos; try assumption; try exact (Rlt_le_incl _ _ hb);
+      exact (Rlt_le_incl _ _ (Rinv_pos _ hn)). }
+  assert (hβ : ρ * ρ * (β * β) * (L * / N) ≤ ρ * ρ * (β * β) * (L * / N) * β).
+  { pose proof (Rmult_le_compat_l _ _ _ hρL hβ1) as h'. rewrite Rmult_1_r in h'. exact h'. }
+  rewrite (ltac:(ring_paths) : 100 * (ρ * ρ) * (β * β * β) * L * / N
+                               = 100 * (ρ * ρ * (β * β) * (L * / N) * β)) in h.
+  rewrite (ltac:(ring_paths) : ρ * ρ * (β * β) * (2 * L / N)
+                               = 2 * (ρ * ρ * (β * β) * (L * / N))).
+  pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ hε) (Rlt_le_incl _ _ hε)). linarith.
+Qed.
 
 (** * 2. The level *)
 

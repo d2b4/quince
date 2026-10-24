@@ -91,15 +91,16 @@ Their history is in `Original.md`; the conventions are in
 | `theories/MDP/SampleComplexityBernstein.v` | original over `MDP/SampleComplexity`, `TotalVariance` and `Probability/BernsteinInequality` [89] |
 | `theories/MDP/PluginMean.v` | original over `MDP/SampleComplexity` and `Probability/Hoeffding` [90] |
 | `theories/MDP/SampleComplexityBernsteinUnion.v` | original over `MDP/SampleComplexityBernstein` and `PluginMean` [90] |
-| `theories/MDP/OptimalSimulation.v` | original over `MDP/OptimalPolicy` and `BellmanResidual` [91] |
+| `theories/MDP/OptimalSimulation.v` | original over `MDP/OptimalPolicy`, `BellmanResidual` and `QValues` [91, 95] |
 | `theories/MDP/OptimalVarianceBound.v` | original over `MDP/OptimalSimulation`, `TotalVariance` and `SampleComplexityBernstein` [91] |
 | `theories/MDP/PairBernstein.v` | original over `MDP/PluginMean` and `Probability/BernsteinInequality` [92] |
 | `theories/MDP/OptimalTarget.v` | original over `MDP/OptimalSimulation` and `OptimalPolicy` [92] |
 | `theories/MDP/OptimalSampleComplexity.v` | original over `MDP/OptimalVarianceBound`, `OptimalTarget`, `PairBernstein` and `PluginMean` [92] |
 | `theories/MDP/SampleBudgetBound.v` | original [93] |
-| `theories/MDP/SampleBudgetLevel.v` | original over `MDP/SampleComplexity` and `SampleComplexityBernsteinUnion` [93] |
+| `theories/MDP/SampleBudgetLevel.v` | original over `MDP/SampleComplexity`, `SampleComplexityBernsteinUnion` and `SampleBudgetBound` [93, 95] |
 | `theories/MDP/OptimalSampleBudget.v` | original over `MDP/OptimalSampleComplexity`, `SampleBudgetBound` and `SampleBudgetLevel` [93] |
 | `theories/MDP/SampleBudgetIterates.v` | original over `MDP/OptimalSampleBudget`, `BellmanOptimal` and `Topology/Contraction` [94] |
+| `theories/MDP/SampleBudgetQIterates.v` | original over `MDP/SampleBudgetIterates`, `OptimalSampleBudget` and `QValues` [95] |
 | `theories/Optimization/LinearCone.v` | original over section 11's `DotProduct` [82] |
 | `theories/Optimization/ListBounds.v` | original [83] |
 | `theories/Optimization/FourierMotzkinStep.v` | original over `Optimization/LinearCone` and `ListBounds` [84] |
@@ -204,3 +205,4 @@ Notes:
 92. (the probability step for 91 with the plug-in model: `PluginMean` restated at a state-action pair (`pair_mean_dev`, with Hoeffding), Bernstein's inequality for the same means (`PairBernstein`, of which 89's `prob_dev_bernstein` is now the instance at a rule), and three event families per pair at the fixed target `r(x, a, ·) + γ V*_t`, whose union over the finitely many pairs has probability at most `Σ_{(x,a)} (2e^{-L} + 2e^{-2Nτ₁²/B⁴} + 2e^{-Nτ²/(2B²)})`, and off it `‖V*_u - V*_t‖` within 89's bound with `e₁ = τ₁ + 2Bτ + η` and `e₂ = τ/(1 - γ)`; following Azar, Munos and Kappen (2013), authors' manuscript hal-00831875v1, lemma 3, p. 10 (rendered), and lemmas 5 and 8, pp. 12 and 14; 2026-10-24)
 93. (theorem 1's parameters for 92: the level `L = ln(6M/δ)` for `M` state-action pairs and the radii `τ₁ = B²√(L/(2N))`, `τ = B√(2L/N)` and `η = B²√(L/N)`, at which each Hoeffding exponent is `-L` and the union has probability at most `δ`; off it, once `β³L ≤ N`, `‖V*_u - V*_t‖ ≤ 10ρβ^{3/2}√(L/N)`, and so `ε` once also `100ρ²β³L ≤ ε²N`; the condition absorbs the lower-order terms of the paper's `ε'`; following Azar, Munos and Kappen (2013), authors' manuscript hal-00831875v1, lemma 8, p. 14, and the proof of theorem 1, p. 15 (both rendered); 2026-10-24)
 94. (the iterates for 93: value iteration from `0` within `γᵏB` of the optimal value by the a-priori bound for contractions, added to `Topology/Contraction` as `iter_fixed_dist`, `k ≥ ln(1/c)/ln(1/γ)` iterations for `γᵏ ≤ c`, and, on 93's event, `k` steps of value iteration on the plug-in model within `2ε` of the true optimal value; in values, not the paper's action values, and for value iteration only; following Azar, Munos and Kappen (2013), authors' manuscript hal-00831875v1, lemma 1, p. 8, and the proof of theorem 1, p. 15 (both rendered); 2026-10-24)
+95. (theorem 1 in the action values for 94: the optimal Q-functions of two models within `γ‖V*_u - V*_t‖` plus the pair deviation at `V*_t`, added to `OptimalSimulation` as `opt_q_close`, Q-value iteration from `0` within `γᵏB` of `Q*`, the pair-deviation radius `B√(2L/N)` at most `ε` once `100ρ²β³L ≤ ε²N`, added to `SampleBudgetLevel` as `dev_radius_le`, and, on 93's event, `k` steps of Q-value iteration on the plug-in model within `3ε` of the true `Q*`, the paper's `ε`; `‖Q* - Q̂*‖` from 93's bound on the optimal value, not the paper's lemma 8, and for Q-value iteration only; following Azar, Munos and Kappen (2013), authors' manuscript hal-00831875v1, theorem 1, pp. 6–7, lemma 1, p. 8, and the proof of theorem 1, p. 15 (pp. 8 and 15 rendered); 2026-10-24)

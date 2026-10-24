@@ -111,6 +111,25 @@ Proof.
   rewrite (ltac:(ring_paths) : INR k * - ln γ = - (INR k * ln γ)) in h. linarith.
 Qed.
 
+(** [k ≥ ln(B/ε)/ln(1/γ)] gives [γᵏ B ≤ ε] for [B = ρ/(1 - γ)]. *)
+Lemma iterate_count_le (γ ρ ε : R) (hγ : 0 < γ) (hγ1 : γ < 1) (hρ0 : 0 < ρ) (hε : 0 < ε)
+  (k : nat) (hk : ln (ρ * / (1 - γ) / ε) * / ln (/ γ) ≤ INR k)
+  : pow γ k * (ρ * / (1 - γ)) ≤ ε.
+Proof.
+  assert (h1γ : 0 < 1 - γ) by (change (0 < 1 - γ); linarith).
+  set (B := ρ * / (1 - γ)) in *.
+  assert (hB : 0 < B) by exact (Rmult_lt_0_compat _ _ hρ0 (Rinv_pos _ h1γ)).
+  assert (hc : 0 < ε / B) by exact (Rdiv_pos _ _ hε hB).
+  rewrite (ltac:(unfold B; field_paths; repeat split; apply Rlt_Req_neq';
+                 first [exact hε | exact hρ0 | exact h1γ])
+            : B / ε = / (ε / B)) in hk.
+  pose proof (pow_le_of_count γ (ε / B) hγ hγ1 hc k hk) as h.
+  pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hB) h) as h'.
+  rewrite (ltac:(unfold B; field_paths; repeat split; apply Rlt_Req_neq';
+                 first [exact hρ0 | exact h1γ]) : ε / B * B = ε) in h'.
+  exact h'.
+Qed.
+
 (** * 3. The iterates on the plug-in model *)
 
 #[local] Existing Instance measurable_R.
@@ -177,18 +196,8 @@ Section PluginIterates.
           * forall ω, E ω -> forall s,
               Rabs (value_iterate inh (plugin n Y ω) reward γ k s - Vt s) ≤ 2 * ε)%type }.
   Proof.
-    assert (h1γ : 0 < 1 - γ) by (change (0 < 1 - γ); linarith).
-    assert (hB : 0 < B) by exact (Rmult_lt_0_compat _ _ hρ0 (Rinv_pos _ h1γ)).
     refine (value_iterate_budget δ ε hδ0 hδ1 hε s0 hN hNε k _).
-    assert (hc : 0 < ε / B) by exact (Rdiv_pos _ _ hε hB).
-    rewrite (ltac:(field_paths; repeat split; apply Rlt_Req_neq';
-                   first [exact hε | exact hρ0 | exact h1γ])
-              : B / ε = / (ε / B)) in hk.
-    pose proof (pow_le_of_count γ (ε / B) hγ hγ1 hc k hk) as h.
-    pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hB) h) as h'.
-    rewrite (ltac:(field_paths; repeat split; apply Rlt_Req_neq';
-                   first [exact hρ0 | exact h1γ]) : ε / B * B = ε) in h'.
-    exact h'.
+    exact (iterate_count_le γ ρ ε hγ hγ1 hρ0 hε k hk).
   Qed.
 
 End PluginIterates.

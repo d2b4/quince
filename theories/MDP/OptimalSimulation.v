@@ -8,38 +8,44 @@
     along a rule [σu] greedy for [V*_u]. Both sums are taken at the fixed
     [V*_t], which is what lets a concentration bound for each pair apply
     when [u] is a plug-in model. In particular [|V*_u - V*_t| ≤ τ/(1 - γ)]
-    when every pair deviation is at most [τ].
+    when every pair deviation is at most [τ]. The optimal Q-functions,
+    the action values against the optimal values, differ by at most
+    [γ ‖V*_u - V*_t‖] plus the pair deviation at [V*_t].
 
     Original, following Azar, Munos and Kappen, "Minimax PAC bounds on
     the sample complexity of reinforcement learning with a generative
     model", Machine Learning 91(3), 2013, read in the authors'
     manuscript hal-00831875v1: lemma 2 (p. 9), here for values rather
     than Q-values, through the Bellman residual of [V*_t] in place of the
-    paper's resolvents [(I - γ P̂^σ)^{-1}].
+    paper's resolvents [(I - γ P̂^σ)^{-1}]; the Q-functions follow from
+    the values by one more step.
 
     Contents:
     1. Pair deviations
     2. The value of a rule greedy for the first model
     3. The optimal values compared
-    4. Examples
+    4. The optimal Q-functions compared
+    5. Examples
 
     Layer: MDP.
-    Dependencies: OptimalPolicy, BellmanOptimal, BellmanResidual,
-    BellmanPolicy, Mdp, Pmf, PmfExpectation; Analysis FiniteArgmax;
+    Dependencies: QValues, OptimalPolicy, BellmanOptimal,
+    BellmanResidual, BellmanPolicy, Mdp, Pmf, PmfExpectation; Topology
+    SupMetric; Analysis FiniteArgmax;
     Combinatorics FiniteTypes; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy Operations,
+    Ring, Order, Inequalities, Abs, AbsTriangle, Dist; Hierarchy Operations,
     Notations, Orders; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import FiniteArgmax.
 From Quince.Combinatorics Require Import FiniteTypes.
+From Quince.Topology Require Import SupMetric.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp BellmanPolicy BellmanResidual
-  BellmanOptimal OptimalPolicy.
+  BellmanOptimal OptimalPolicy QValues.
 Local Open Scope hierarchy_scope.
 
 Section OptimalSimulation.
@@ -112,9 +118,31 @@ Section OptimalSimulation.
     apply Rabs_le; linarith.
   Qed.
 
+  (** * 4. The optimal Q-functions compared *)
+
+  (** [Q*_u - Q*_t] is [γ P_u (V*_u - V*_t)] plus the pair deviation at
+      [V*_t]. *)
+  Theorem opt_q_close (e τ : R) (he : forall x, Rabs (Vu x - Vt x) ≤ e)
+    (hτ : forall x a, Rabs (pair_dev Vt x a) ≤ τ) (s : X) (a : A s)
+    : Rabs (opt_q inh u reward γ hγ0 hγ1 (s; a) - opt_q inh t reward γ hγ0 hγ1 (s; a))
+      ≤ γ * e + τ.
+  Proof.
+    rewrite !opt_q_act_value.
+    rewrite (ltac:(ring_paths)
+              : act_value u reward γ Vu s a - act_value t reward γ Vt s a
+                = (act_value u reward γ Vu s a - act_value u reward γ Vt s a)
+                  + (act_value u reward γ Vt s a - act_value t reward γ Vt s a)).
+    refine (Rle_trans _ _ _ (Rabs_triang _ _) _).
+    pose proof (hτ s a) as h2. unfold pair_dev in h2.
+    assert (he0 : 0 ≤ e) by exact (Rle_trans _ _ _ (Rabs_pos _) (he s)).
+    pose proof (Rle_trans _ _ _ (act_value_dist u reward γ hγ0 Vu Vt s a)
+                  (Rmult_le_compat_l _ _ _ hγ0 (sup_dist_le Vu Vt e he0 he))) as h1.
+    unfold Rdist in h1. linarith.
+  Qed.
+
 End OptimalSimulation.
 
-(** * 4. Examples *)
+(** * 5. Examples *)
 
 (** A model does not deviate from itself. *)
 Example pair_dev_self {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)

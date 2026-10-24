@@ -480,6 +480,25 @@ What remains of (b): theorem 1 in the action values (`MDP/QValues`'
 `γ P̂ (V̂* - V*)`), policy iteration (lemma 1's second half, p. 8),
 theorem 2 (lemmas 9 and 10, p. 15) and theorem 3.
 
+**Landed (b3c)** (2026-10-24). `MDP/SampleBudgetQIterates`, with
+`opt_q_close` in `OptimalSimulation` and `dev_radius_le` in
+`SampleBudgetLevel`, so that no file passes the line guideline.
+`opt_q_close` writes `Q*_u - Q*_t` through `opt_q_act_value` as
+`act_value_dist` at `V*_u, V*_t` plus `pair_dev` at `V*_t`;
+`pair_dev_off_budget` reads the pair deviation off (b3a)'s event, and
+`dev_radius_le` bounds the radius by `ε` from `100ρ²β³L ≤ ε²N` and
+`β ≥ 1`. `q_iterate_dist` is `iter_fixed_dist` for `bellman_q` with
+`opt_q_abs_bound`; `q_iterate_budget(_count)` gives `3ε`, and the
+count of iterations is `SampleBudgetIterates.iterate_count_le`, shared
+with `value_iterate_budget_count`. What remains of (b): policy
+iteration (lemma 1's second half, p. 8), theorem 2 (lemmas 9 and 10,
+p. 15) and theorem 3. For policy iteration, take any sequence of rules
+with `σ_{k+1}` greedy for `ltv σ_k` (`IsGreedy`; greedy rules merely
+exist, so the sequence is a hypothesis): `ltv σ_{k+1} ≥ T(ltv σ_k)`
+from `greedy_improves` and the monotonicity of `bellman_op`, so
+`0 ≤ V* - V^{σ_{k+1}} ≤ γ‖V* - V^{σ_k}‖`, then `qvalue` against
+`opt_q` gains one more `γ`.
+
 ## Policy gradient (b2a′)
 
 **Statements.** Mei, Xiao, Szepesvári and Schuurmans, "On the global
