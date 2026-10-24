@@ -234,8 +234,29 @@ Theorem mcdiarmid (hw : 0 < sum_range (fun k => c k * c k) n) (t : R) (ht : 0 �
   above are written at `A = R`; only the types change.
 
 **Split.** (b2a) the Doob martingale and McDiarmid with Azuma's
-constant, steps 1–5; (b2b) the sharp constant, step 6. (b2a) is one
-batch; (b2b) is a separate batch.
+constant, steps 1–5; (b2b) the sharp constant, step 6. On 2026-10-23
+(b2a) was split again in the map: (b2a1) the freezing lemma, landed
+2026-10-23 in `Measure/MeasureAgree` and `Probability/Freezing`, and
+(b2a2) the Doob martingale and `mcdiarmid_azuma`, steps 1–3 and 5 over
+it.
+
+**The freezing lemma as landed.** `Freezing.freeze` takes an
+independent `f`, a selection `s` of the first `n` terms leaving out
+`f j`, and `W : X -> Y` measurable for
+`measurable_generated (select_event f s n)`, and gives
+`integral mu (fun x => φ (W x, f j x))
+= integral mu (fun x => integral mu (fun w => φ (W x, f j w)))` for
+measurable `φ` on `Y * R` with `φ (W, f j)` integrable. For (b2a2)
+it applies twice. For adaptedness and the martingale property, take
+`s` the first `k` terms, `W` the past `x ↦ (j ↦ f j x for j < k)`, and
+`f k`. For `Z_k(y) = E_w Z_{k+1}(y[k := f k w])`, take `s` the terms
+strictly between `k` and `n`, and `f k`; the order of the two integrals
+there is the reverse of `freeze`'s, so it also needs `fubini_r`, which
+takes `HasTrChoice 0 nat`, as `freeze` already does. A set of the
+past's σ-algebra is a preimage under `W` of a measurable set of
+`nat -> R`: the sets of that form are a σ-algebra containing the
+selected events. `g` is bounded, by `Σ cᵢ` around `g 0`, so every
+`φ` built from it is integrable.
 
 **Checked against.** Vershynin, 1st ed., p. 39 (text); van Handel,
 APC 550 notes, pp. 51–52 (text); step 6's way around the infima is this

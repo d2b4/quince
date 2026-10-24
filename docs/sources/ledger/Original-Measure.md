@@ -77,6 +77,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Measure/CondExpRealFactor.v` | original over `Measure/CondExpPosFactor` [68] |
 | `theories/Measure/DisjointDifferences.v` | original over `Measure/FiniteMeasure` [69] |
 | `theories/Measure/ExtendedIncreasing.v` | original over `Measure/ExtendedSeries` and section 5's `MonotoneConvergence` [70] |
+| `theories/Measure/MeasureAgree.v` | original over `Measure/Integral` and `Integrable` [72] |
 
 Notes:
 
@@ -151,3 +152,4 @@ Notes:
 69. (the differences of consecutive terms of a sequence of subsets, disjoint on an increasing sequence, with its union under `ExcludedMiddle`, measurable on measurable terms; moved from `MeasureContinuity` on 2026-10-20; Folland, theorem 1.8 (c))
 70. (order reflection and injectivity of `of_real` on non-negative reals; an increasing non-negative sequence converges to `l` exactly when `of_real l` is the supremum of its terms, moved from `ExtendedLimits` on 2026-10-20; Folland, section 2.2)
 71. (a pointwise limit of measurable real functions measurable, `f x ≤ t` as a meet over `m` of eventual bounds `t + 1 / (m + 1)`, by the ray criterion of `MeasurableReal`; Folland, section 2.1, Proposition 2.7)
+72. (two `[0, ∞]`-valued measures equal on the measurable sets have equal simple integrals of measurable representations, so equal integrals, the same integrable functions and equal integrals of them; for the image of a measure against a product measure, which `prod_measure_unique` identifies on measurable sets only; 2026-10-23)

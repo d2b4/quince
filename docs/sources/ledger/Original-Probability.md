@@ -78,6 +78,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Probability/IndependentSeqSimple.v` | original over `Probability/IndependentSimple`, `Independence` and `Analysis/InfiniteProduct` [49] |
 | `theories/Probability/IndependentSeqNonneg.v` | original over `Probability/IndependentSeqSimple` and `IndependentNonneg` [50] |
 | `theories/Probability/IndependentSelection.v` | original over `Measure/MeasureUnique` and `Probability/Independence` [51] |
+| `theories/Probability/Freezing.v` | original over `Probability/IndependentSelection`, `Measure/ProductUnique`, `Fubini`, `ChangeOfVariables` and `MeasureAgree`, under `ExcludedMiddle` and `HasTrChoice 0 nat` [56] |
 
 Notes:
 
@@ -136,3 +137,4 @@ Notes:
 53. (Stein's reduction: a bound on `|E g' (W) - E [W g (W)]|` over every `g` with the Stein solution's bounds bounds `|E h (W) - c|`, for any integrable `W`; from the former closing steps of `clt_bound` and `row_bound` (fix S6-17, 2026-10-22); under Univalence and `ExcludedMiddle`; Ross, arXiv 1109.1880v1, Theorem 3.1 (page 10), for the reduction)
 54. (the normalised sum `W = Σ X k / √n`, `E |X k| ≤ 1` from `E X k² = 1`, and Stein's step `|E g' (W) - E [W g (W)]| ≤ B₂ (1 + β / 2) / √n` for independent `X k` with mean `0`, variance `1` and `E |X k|³ ≤ β`; split from `CentralLimit` (fix S6-21, 2026-10-23); under Univalence, `ExcludedMiddle` and `HasTrChoice 0 nat`; Ross, arXiv 1109.1880v1, Lemma 3.4 (page 11), in the third-moment form of the remark after Theorem 3.2 (page 10))
 55. (the event `|f| > ε`, `|y| ≤ ε + y² 1[|y| > ε] / ε`, and the Taylor remainder `t (g (w + t) - g w - g' (w) t)` bounded by `B₂ ε t² / 2 + 2 B₁ t² I` for `I ≥ 0` equal to `1` where `|t| > ε`; split from `LindebergBound` (fix S6-21, 2026-10-23); under `ExcludedMiddle`)
+56. (for a map measurable for the σ-algebra of a selection of an independent sequence and a term the selection leaves out, the law of the pair is the product of the laws on rectangles by `generated_select_independent`, so on all measurable sets by `prod_measure_unique`, and Fubini gives `E φ (W, f j) = E_x E_w φ (W x, f j w)`; van Handel, APC 550 notes (version of 2016-12-21), section 3.2, for the use; 2026-10-23)
