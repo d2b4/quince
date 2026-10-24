@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-23, when Adjoint functor theorems (c1) landed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-23, when the section 11 review recorded S11-9. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -735,6 +735,29 @@ inequality lemmas of `Analysis/` are now one call of it.
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
+
+Found by the fourth section 11 review (2026-10-23).
+
+- **S11-9. The inverse from a full elimination is built three times.**
+  `LinearAlgebra/Invertible`'s `matrix_invertible_dec`,
+  `DetInvertible`'s `det_zero_or_invertible` and `KernelNonzero`'s
+  `square_invertible_or_kernel` each run `elimination_pivoted A`, split
+  on `leq_dichotomy n p`, and in the case `n ≤ p` build the same
+  inverse with the same eight lines: `back_sub (matrix_mult E A)` times
+  `E`, through `pivoted_full_upper`, `upper_triangular_inverse` and
+  `matrix_inverse_mult`. Only the case `p < n` differs (no right
+  inverse, a zero determinant, a kernel vector). The third copy came
+  from the hint's advice to "redo `matrix_invertible_dec`'s split".
+  Fixing it gains one computed inverse for the three decisions and for
+  the next one: the absent Dimension and rank–nullity row takes its
+  pivot count from the same split. Builds on it: the three decisions'
+  computing Examples, `invertible_iff_det_nonzero`,
+  `det_zero_iff_kernel`, and through them `CharPoly` and `Eigenvalues`.
+  Fix: in `Invertible`, below `matrix_invertible_dec`'s section 1, one
+  transparent definition from the elimination data and `n ≤ p` to
+  `{B & matrix_inverse A B}` (or one sum type, the inverse or the
+  elimination data with `p < n`), used by all three; keep it `Defined`
+  so that the Examples still compute, and update the hint's step 2.
 
 S10-7, the finding of the section 10 review of 2026-10-23, was fixed
 on 2026-10-23. Its premise was wrong in part: `ElementOrder`'s
