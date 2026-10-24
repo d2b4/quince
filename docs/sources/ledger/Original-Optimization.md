@@ -84,6 +84,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/MDP/SoftmaxNoGain.v` | original over `MDP/SoftmaxRestTerms` and `SoftmaxLead` [79] |
 | `theories/MDP/SoftmaxOptimal.v` | original over `MDP/SoftmaxNoGain` and `SoftmaxGap` [80] |
 | `theories/MDP/SoftmaxRuleWeight.v` | original over `MDP/SoftmaxOptimal`, `SoftmaxVanish` and `SoftmaxRate` [81] |
+| `theories/MDP/DiscountedTelescope.v` | original over `MDP/BellmanResidual` [87] |
+| `theories/MDP/TotalVariance.v` | original over `MDP/DiscountedTelescope` and `PmfVariance` [87] |
 | `theories/Optimization/LinearCone.v` | original over section 11's `DotProduct` [82] |
 | `theories/Optimization/ListBounds.v` | original [83] |
 | `theories/Optimization/FourierMotzkinStep.v` | original over `Optimization/LinearCone` and `ListBounds` [84] |
@@ -180,3 +182,4 @@ Notes:
 84. (Fourier-Motzkin elimination of the last unknown over an ordered field, the step of `Numbers/FourierMotzkin` with coefficients in the field: its rows in the cone of the system, and its solutions extending, the last coordinate between the bounds the rows give; 2026-10-23)
 85. (Farkas's lemma for `A x ≤ b`: a solution or a `y ≥ 0` with `Aᵀ y = 0` and `y · b < 0`, not both, by induction on the unknowns through 84; the statement as the theorem of the alternative, from no single text; Mathlib's `ProperCone.hyperplane_separation` (`Analysis.Convex.Cone.Dual`) is the topological form, not followed; 2026-10-23)
 86. (duality of linear programs over an ordered field, the primal `max c · x`, `A x ≤ b`, `x ≥ 0`, and the dual `min b · y`, `Aᵀ y ≥ c`, `y ≥ 0`: weak duality, equal values certifying optimality, and strong duality when both are feasible, by Farkas's lemma (85) on the system in `(x, y)` that adds `b · y ≤ c · x`, which `LPStacked` builds and reads block by block; the textbook route, from no single text; Mathlib at `56a00585` has no duality of linear programs; 2026-10-23)
+87. (the total-variance lemma, part (a): the one-step variance of the backup target and its discounted sum at discount `γ²`, with lemma 6's equation and bounds (16) and (17) of Azar, Munos and Kappen, "Minimax PAC bounds on the sample complexity of reinforcement learning with a generative model", *Machine Learning* 91(3), 2013, authors' manuscript hal-00831875v1, section 4.1, pp. 7–8 and 12–13, checked on the rendered pages; variances on states rather than state-action pairs, and the proofs of (16) and (17) are docs/hints/15-mdp.md's, not the paper's, with the constant `√((1 + γ)/(1 - γ))` in (17) for the paper's `2 log 2 · √β`; nothing copied; 2026-10-24)

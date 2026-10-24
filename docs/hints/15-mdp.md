@@ -208,6 +208,19 @@ complexity (b) needs only (a).
 and 7, text and rendered pages). Steps 4–6 are this hint's own route,
 not the paper's. The statements typechecked at `05b6a89`.
 
+**Landed (a)** (2026-10-24). Steps 1–6 as planned, with two changes.
+The telescoping and square-root lemmas, with `disc_sq_nonneg`,
+`disc_sq_lt_1` and a new `disc_expect_nonneg`, are their own file,
+`MDP/DiscountedTelescope`, so that `MDP/TotalVariance` stays under the
+line guideline; `disc_sq_lt_1` takes `hγ0` and `hγ1` explicitly, so
+the discount `γ * γ` is written `disc_sq_nonneg γ` and
+`disc_sq_lt_1 γ hγ0 hγ1`. `TotalVariance`
+adds `step_reward_step_var`, `value_abs_bound` (the bound
+`PerformanceDifference.ltv_abs_bound` states inside a section that also
+takes a second model), and the examples `step_var_ret` and
+`total_var_ret`. Part (b) starts from `total_var_disc` and
+`total_var_bellman`.
+
 ## Sample complexity (b)
 
 **Statements.** Azar, Munos and Kappen (2013), authors' manuscript
