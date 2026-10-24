@@ -373,6 +373,11 @@ entry when the tool is fixed so that the trap is gone.
 
 ## rocq-mcp
 
+- The `rocq-search` skill's `About name` answers "not a defined
+  object" for a short name it has not loaded (`About cauchy_schwarz`),
+  while `Search "cauchy_schwarz"` finds it; give `About` the qualified
+  name, or ask `rocq_query` with `file` set to a file that imports the
+  module (2026-10-23).
 - A state returned as `last_valid_state_id` after a failed
   `rocq_check` may sit inside a `{` the body opened; branching from it
   proves inside that focus. Restart from the state before the body
@@ -399,6 +404,10 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Other tactics
 
+- `exfalso` turns the goal into `Logic.False`, which a term of type
+  `Empty` does not prove ("has type Empty while it is expected to have
+  type Logic.False"). Use `apply Empty_rec` instead, or end with
+  `elim (... : Empty)` (2026-10-23, `LinearAlgebra/Rayleigh`).
 - A lemma in a `Section` takes only the `Context` variables its
   statement or proof uses, so a `Funext` or `Finite A` in the section's
   context need not be in the lemma's closed statement. Read it with
