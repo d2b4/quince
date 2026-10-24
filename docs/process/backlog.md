@@ -244,17 +244,13 @@ maintain status columns. Pitfalls met while proving are in
   `SimpleRep` for the first. A review of section 13 should record it
   as a defect, the fix one lemma in `Measure/ExtendedReal` that both
   uses take.
-- 2026-10-24: section 13's (a4b), `λⁿ(A⁻¹ E) = |det A| λⁿ(E)`, is
-  blocked by universes, not mathematics. Scaling the last coordinate
-  and the upper triangular induction both need the section formula
-  `LinearChange.lebesgue_vec_sections` on two sides of one equation,
-  and the two `lebesgue_vec` occurrences (with the product σ-algebra's
-  `is_rectangle` under them) take different universe instances (see
-  pitfalls, Universes). A foundation fix to try first: bind the
-  universes of `VecSigma.measurable_vec` and `LebesgueVec.lebesgue_vec`
-  explicitly (`@{u}` with constraints stated once), or make them
-  monomorphic, so every occurrence agrees; then reprove (a4b) from
-  `LinearChange`'s helpers. A route that avoids the section formula,
-  the box-uniqueness argument of `LebesgueVecInvariant` applied to
-  `A` directly, needs the image of a box under a shear, which is not a
-  box.
+- 2026-10-24: `LebesgueVecInvariant.lebesgue_vec_translate` and
+  `lebesgue_vec_permute` relate two strictly ordered universe instances
+  (docs/process/pitfalls.md, Universes), so neither can be used with
+  both sides at one instance. Proving them with the map's measurability
+  read through `LinearChange.measurable_vec_map_change`, as
+  `LinearElementary.lebesgue_vec_permute_inst` is, would lift that and
+  make `lebesgue_vec_permute_inst` redundant.
+- 2026-10-24: `Probability/FiniteLebesgue.measurable_sum_fin` repeats
+  `Measure/LinearChange.measurable_sum_fin_real`, which sits in a lower
+  layer; the Probability one could be its corollary.

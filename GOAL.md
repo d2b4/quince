@@ -21,22 +21,4 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-Node: section 13, "Integration on `R`ⁿ (a4b)": linear change of
-variables, `∫ f(A x) dx = (1 / |det A|) ∫ f` and
-`λⁿ(A⁻¹ E) = |det A| λⁿ(E)`. State: partial (2026-10-24); the node
-stays absent in the map. Done: `theories/Measure/LinearChange.v`
-(measurability of `matrix_apply`, `vec_snoc (·, c)` and the last
-coordinate's scaling; `measurable_vec_change`; `lintegral_dilate`;
-Cavalieri along the last coordinate, `lebesgue_vec_sections` and
-`lintegral_lebesgue_vec_S_r`). Stuck: the scaling of the last
-coordinate, and so the upper triangular induction, applies the
-section formula to both sides of one equation, and the two
-`lebesgue_vec` occurrences take universe instances whose product
-`is_rectangle` differ (docs/process/pitfalls.md, Universes; backlog
-2026-10-24). Next: a foundation fix binding the universes of
-`measurable_vec` and `lebesgue_vec` explicitly, then the planned route
-in `docs/hints/13-measure.md` ("Route attempted for (a4b)"). Sources:
-original, following Tao, *An Introduction to Measure Theory* (2011,
-preliminary version), Exercises 1.2.21 and 1.3.16 (no upstream code).
-Why: map order; the next absent node of section 13 with its
-prerequisites present.
+(none)

@@ -52,6 +52,10 @@ entry when the tool is fixed so that the trap is gone.
 
 ## ring_paths and field_paths
 
+- `ring_paths` reported "not a valid ring equation" for
+  `b i - U i k * t - (a i - U i k * t) = b i - a i` with `U` a
+  `matrix (R := R)`, while `linarith` proved it (2026-10-24,
+  `Measure/LinearUpper`).
 - `ring_paths` fails with "not a valid ring equation" on a goal holding
   `pow x (S n)` for a variable `n`; rewrite `pow_S` first (2026-10-21).
   It fails the same way when the equation needs `2 * / 2 = 1`, as
@@ -254,20 +258,43 @@ entry when the tool is fixed so that the trap is gone.
   culprit, abstract one argument at a time as a `fun` binder in a
   `pose proof` and see which abstraction makes it typecheck
   (2026-10-24, Integration on `R`ⁿ (a3)).
-- A dimension induction on `λⁿ` that applies `lebesgue_vec_sections`
-  (or `iterated_indicator_sf`) to both sides of one equation fails:
-  each occurrence of `lebesgue_vec` carries its own universe instance,
-  and the product σ-algebra's `is_rectangle` on `(Fin n -> R) * R`
-  takes its factor's universe from that instance, so the two sides'
-  rectangles differ and `rewrite` and `exact` report "cannot unify"
-  between terms that print the same. `Measure/LinearChange`'s helpers
-  take `Univalence` and `ExcludedMiddle` as their own binders: inside
-  a section `Context` those fix the universes of every lemma at once,
-  and maps into `Fin n -> R` built with `measurable_into_vec` then do
-  not compose with `vec_snoc`. `LinearChange.measurable_vec_change`
-  moves `measurable_vec n E` between instances, which suffices for one
-  use of the section formula but not for two (2026-10-24, Integration
+- A polymorphic lemma's statement fixes its universes: the proof can
+  order them but cannot make one equal to another, or to a global one
+  such as that of `R`. A statement with `lebesgue_vec` on both sides has
+  two instances, and a lemma proved at universes minimised to those of
+  `R` (stated with `inl c` for a non-negative real `c`, say) cannot be
+  applied inside it. Errors show as "Unable to unify" or a type mismatch
+  between terms that print the same. State constants as `c : ennreal`
+  (`MeasureScale.ismeasure_scale`), give each instance as a term at its
+  use (`(IsMeasure0 := ismeasure_epushforward ... (IsMeasure0 :=
+  ismeasure_lebesgue_vec n) (IsMeasurableMap0 := ...))`) rather than by
+  `pose proof` before it, and pass `rho` to `measure_vec_unique`
+  explicitly: instance search otherwise takes `rho := lebesgue_vec n`.
+  To find the clash, print both types with `Set Printing Universes` and
+  compare the instances position by position (2026-10-24, Integration
   on `R`ⁿ (a4b)).
+- A map into `Fin n -> R` proved measurable by `measurable_into_vec`
+  has its source σ-algebra above its target, so an invariance theorem
+  proved by pushing `lebesgue_vec` along it, as `LebesgueVecInvariant`'s
+  are, relates two strictly ordered instances and cannot be used with
+  both sides at one instance; an induction that chains such theorems
+  then fails. Read the map's measurability through
+  `LinearChange.measurable_vec_map_change`, as
+  `LinearElementary.lebesgue_vec_permute_inst` does. A map proved
+  measurable through the product σ-algebra on `(Fin n -> R) * R` also
+  fixes the Borel universe of its preimages to that of `R`; sum
+  coordinates over one source instead (`measurable_sum_fin_real`)
+  (2026-10-24, Integration on `R`ⁿ (a4b)).
+- The measures of the sections, `t ↦ λⁿ(E_t)`, are measurable
+  (`measurable_section_measure_r`) only at a universe below the product
+  σ-algebra's, so `lintegral_pushforward` and `lintegral_scale` cannot
+  take them in a proof that also uses `lebesgue_vec_sections`. Compute
+  the sections pointwise instead, as `LinearUpper.upper_box` does
+  (2026-10-24, Integration on `R`ⁿ (a4b)).
+- `matrix_apply A x` has type `fvec n`, and a σ-algebra or measure on
+  `fvec n` is not found for one on `Fin n -> R`: annotate the map,
+  `(fun x : Fin n -> R => (matrix_apply A x : Fin n -> R))`
+  (2026-10-24).
 
 ## Instance search
 

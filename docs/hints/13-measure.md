@@ -585,24 +585,30 @@ in place of the proposal's `InList`. `LinearAlgebra/ElementaryDet`:
 `lintegral_switch_or_clear` needs no case for it beyond `det` being
 `1` there.
 
-**Route attempted for (a4b) (2026-10-24).** `Measure/LinearChange`
-holds the pieces that do not need a dimension induction:
-`measurable_matrix_apply` (each coordinate a linear form, by induction
-through `vec_unsnoc`), `measurable_snoc_at`, `measurable_vec_scale_last`,
-`measurable_vec_change`, `lintegral_dilate` (`∫ g(c x) = |c⁻¹| ∫ g` on
-`R`), `lintegral_lebesgue_vec_S_r` and `lebesgue_vec_sections`
-(Cavalieri along the last coordinate). The planned route was: scale
-the last coordinate by the section formula and `lintegral_dilate`; the
-upper triangular case by induction on `n`, `U (y, t) = (U' y + t u,
-δ t)`, each section a translate of a preimage under `U'`; switches and
-clearings by conjugating a last-coordinate shear with a coordinate
-permutation (`lebesgue_vec_permute`); the composite by
-`invertible_factor` and `det_mult`. It stopped at the first step:
-applying the section formula to both sides of one equation leaves two
-`lebesgue_vec` instances whose product σ-algebras' `is_rectangle`
-differ (docs/process/pitfalls.md, Universes, and the backlog entry of
-the same date). Fix the universes of `measurable_vec` and
-`lebesgue_vec` first, then resume from these helpers.
+**Route taken for (a4b) (2026-10-24).** The route that applies the
+section formula to both sides of one equation and dilates the integral
+over the last coordinate fails on universes: the measures of the
+sections, measurable as a function of `t` by `measurable_section_measure_r`,
+are measurable only at a universe below the product σ-algebra, and
+`lintegral_pushforward` wants them at that of the integral. What landed
+avoids that measurability. `Measure/LinearUpper` proves
+`λⁿ(U⁻¹ E) = |det U|⁻¹ λⁿ(E)` for upper triangular `U` by induction on
+`n`, through `measure_vec_unique` on boxes: the preimage of a box
+`B × [α, β]` has sections `U'⁻¹(B - t u)` or `∅`, read pointwise by the
+hypothesis, so their integral is `lintegral_indicator` of a constant on
+`{t | δ t ∈ [α, β]}`. `Measure/LinearElementary` adds switches,
+clearings (conjugated by a swap to the last column, upper triangular)
+and `invertible_factor`. `Measure/MeasureScale` holds the scaled measure
+that `measure_vec_unique` compares with `λⁿ`.
+
+**For (a4c).** `∫ f(A x) dx = |det A|⁻¹ ∫ f` follows from (a4b) by
+`lintegral_pushforward` once two measures that agree on measurable sets
+are known to have the same `lintegral` (none in `Measure/Integral` or
+`IntegralAdditive` as of 2026-10-24): `below_rep` reads a measure only
+on the sets of measurable simple representations. Expect the universe
+issues of docs/process/pitfalls.md, Universes: give the instances of the
+pushforward as terms, and the map's measurability through
+`LinearChange.measurable_vec_map_change`.
 
 ## The Radon–Nikodym theorem and the Lebesgue decomposition
 

@@ -1,15 +1,17 @@
 (** Toward the linear change of variables on [R]ⁿ: the pieces that hold
     without an induction on the dimension. A matrix acts measurably on
-    [Fin n -> R]; measurability of a set of vectors read at one universe
-    instance of the resized σ-algebra gives it at another
-    ([measurable_vec_change]); the measure of a set in [R]ⁿ⁺¹ is the
-    integral over the last coordinate of the measures of its sections
-    (Cavalieri's principle, [lebesgue_vec_sections]); and the integral of
-    a non-negative function on [R] scales by [|c⁻¹|] under [x ↦ c x].
+    [Fin n -> R], each coordinate a sum of scaled coordinates;
+    measurability of a set of vectors, or of a map between vector
+    spaces, read at one universe instance of the resized σ-algebra gives
+    it at another ([measurable_vec_change], [measurable_vec_map_change]);
+    the measure of a set in [R]ⁿ⁺¹ is the integral over the last
+    coordinate of the measures of its sections (Cavalieri's principle,
+    [lebesgue_vec_sections]); and the integral of a non-negative
+    function on [R] scales by [|c⁻¹|] under [x ↦ c x].
 
-    The change of variables itself, [λⁿ(A⁻¹ E) = |det A| λⁿ(E)], is not
-    here: its induction on [n] meets the universe trap recorded in
-    docs/process/pitfalls.md under Universes (2026-10-24).
+    The change of variables itself, [λⁿ(A⁻¹ E) = |det A|⁻¹ λⁿ(E)], is
+    Measure/LinearUpper for an upper triangular [A] and Measure/
+    LinearElementary for an invertible one.
 
     Original; Tao, *An Introduction to Measure Theory* (2011),
     Exercises 1.2.21 and 1.3.16, for the statements toward which these
@@ -84,6 +86,19 @@ Proof.
   exact (measurable_vec_coord n i U mU).
 Qed.
 
+(** A measurable map between vector spaces read at other universe
+    instances of the two σ-algebras. [measurable_into_vec] gives a map
+    whose source sits above its target; through this lemma a pushforward
+    of [lebesgue_vec n] is a measure at the instance of [lebesgue_vec n]
+    itself, and the invariance theorems built on it hold with both sides
+    at one instance. *)
+Lemma measurable_vec_map_change `{Univalence} `{ExcludedMiddle} (m n : nat)
+  (f : (Fin m -> R) -> (Fin n -> R)) (h : IsMeasurableMap f)
+  : IsMeasurableMap f.
+Proof.
+  intros E mE. exact (measurable_vec_change _ _ (h E (measurable_vec_change _ _ mE))).
+Qed.
+
 (** A constant map is measurable for any σ-algebra on its source. *)
 Lemma measurable_const_map `{Univalence} `{ExcludedMiddle} {X Y : Type} `{IsSigmaAlgebra X}
   `{Measurable Y} (c : Y)
@@ -94,31 +109,31 @@ Proof.
   - exact (measurable_ext ⊥ _ (fun _ w => Empty_rec w) (fun _ w => h w) measurable_bot).
 Qed.
 
-(** A linear form [x ↦ Σ aₗ xₗ] is measurable: it is the form on the
-    first [n] coordinates plus a multiple of the last, read through
-    [vec_unsnoc]. *)
-Lemma measurable_linear_form `{Univalence} `{ExcludedMiddle} (n : nat) (a : Fin n -> R)
-  : IsMeasurableMap (fun x : Fin n -> R => sum_fin n (fun l => a l * x l)).
+(** A finite sum of measurable real maps is measurable, by induction on
+    the number of terms over one source. Probability/FiniteLebesgue has
+    the same lemma in a higher layer. *)
+Lemma measurable_sum_fin_real `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
+  (n : nat) (h : Fin n -> X -> R) (mh : forall l, IsMeasurableMap (h l))
+  : IsMeasurableMap (fun x => sum_fin n (fun l => h l x)).
 Proof.
   induction n as [|n IH].
   - exact (measurable_const_map 0).
-  - pose proof (IH (fun l => a (inl l))) as h.
-    pose proof (@measurable_fst (Fin n -> R) R _ _ _ _) as m1.
-    pose proof (@measurable_snd (Fin n -> R) R _ _ _ _) as m2.
-    pose proof (measurable_scale (a (inr tt))).
-    assert (h1 : IsMeasurableMap (fun p : (Fin n -> R) * R
-                                   => sum_fin n (fun l => a (inl l) * fst p l))).
-    { change (IsMeasurableMap ((fun y : Fin n -> R => sum_fin n (fun l => a (inl l) * y l))
-                                 o (fun p : (Fin n -> R) * R => fst p))).
-      exact _. }
-    assert (h2 : IsMeasurableMap (fun p : (Fin n -> R) * R => a (inr tt) * snd p)).
-    { change (IsMeasurableMap ((fun t => a (inr tt) * t) o (fun p : (Fin n -> R) * R => snd p))).
-      exact _. }
-    pose proof (measurable_real_plus (fun p : (Fin n -> R) * R
-                                       => sum_fin n (fun l => a (inl l) * fst p l))
-                  (fun p => a (inr tt) * snd p)) as h3.
-    pose proof (measurable_vec_unsnoc n) as h4.
-    exact (measurable_compose (IsMeasurableMap0 := h4) (IsMeasurableMap1 := h3) vec_unsnoc _).
+  - pose proof (IH (fun l => h (inl l)) (fun l => mh (inl l))). pose proof (mh (inr tt)).
+    exact (measurable_real_plus (fun x => sum_fin n (fun l => h (inl l) x)) (h (inr tt))).
+Qed.
+
+(** A linear form [x ↦ Σ aₗ xₗ] is measurable, a sum of coordinates
+    scaled. An induction on [n] through [vec_unsnoc] and the product
+    σ-algebra also proves it, but fixes the universe of the Borel sets
+    the map takes preimages of to that of [R], and [lebesgue_vec] can
+    then not be pushed forward along the map inside a statement whose
+    universes are its own. *)
+Lemma measurable_linear_form `{Univalence} `{ExcludedMiddle} (n : nat) (a : Fin n -> R)
+  : IsMeasurableMap (fun x : Fin n -> R => sum_fin n (fun l => a l * x l)).
+Proof.
+  apply (measurable_sum_fin_real n (fun l x => a l * x l)). intros l.
+  pose proof (measurable_vec_coord n l). pose proof (measurable_scale (a l)).
+  exact (measurable_compose (fun x : Fin n -> R => x l) (fun t => a l * t)).
 Qed.
 
 Global Instance measurable_matrix_apply `{Univalence} `{ExcludedMiddle} (n : nat)
