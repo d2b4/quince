@@ -19,6 +19,11 @@ For one file from an already-selected source.
    refines. A new structure is an `IsX` class over an explicit carrier
    per `docs/standards/hierarchy.md`; a file never names a declaration
    from above the kernel line in `docs/standards/kernel.md`.
+   To learn what a module or a name offers, run
+   `python3 scripts/decls.py <module or name regex>` (as
+   `decls.py Probability/Freezing` or `decls.py '^freeze'`): it prints
+   each declaration's `file:line`, kind and statement without its proof,
+   in place of reading `theories/` with sed, cat or grep.
 
 4. **State before proving.** Write the definitions and the theorem
    statement with `Proof. Admitted.` and a `(* TODO: stuck *)` marker,
@@ -63,7 +68,15 @@ For one file from an already-selected source.
 
 8. **Run `make verify`**, then the review checklist, then commit the
    `.v` file, the ledger row, and the concept
-   map's state change together.
+   map's state change together. Run it as `python3 scripts/verify.py`,
+   in the foreground: it runs `make verify` under a 570 s timeout,
+   prints only the failing lines and one summary line (exit status,
+   time, log path, last line of output), and exits as `make verify`
+   does, or 124 on a timeout; run it once more after a 124, since dune
+   keeps what it built. Do not background `make verify` and poll its
+   log. On a built tree it takes about 7 s, of which the standards and
+   assumption checks about 5 s, so there is no changed-files shortcut
+   (timed 2026-10-23).
 
 If a port stalls after several attempts, keep its `Admitted` with the
 marker, add a line to `docs/process/backlog.md` naming what was tried,

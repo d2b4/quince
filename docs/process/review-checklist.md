@@ -2,7 +2,8 @@
 
 Before a commit to `main`:
 
-- `make verify` exits 0 (toolchain pins, full build, standards script).
+- `make verify` exits 0 (toolchain pins, full build, standards script),
+  run through `python3 scripts/verify.py`.
 - Each new or changed `.v` file's header names its source and layer, and
   matches its ledger row.
 - No `Admitted` without the `TODO: stuck` marker, and every marked stub
