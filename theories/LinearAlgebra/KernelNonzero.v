@@ -5,7 +5,8 @@
     the first columns against the column negated, which vanishes from
     row [p] on. If row [r] leads there, the first columns have [r]
     pivots, fewer than their number, and a kernel vector of theirs
-    extended by [0] is one of [U]. Invertible's [square_elimination]
+    extended by [0] is one of [U]. A kernel vector of [E A], for [E]
+    invertible, is one of [A]. Invertible's [square_elimination]
     then splits every square matrix over a decidable field with
     decidable paths: it is invertible, or it has a non-zero kernel
     vector, and so its determinant is zero exactly when such a vector
@@ -75,17 +76,25 @@ Section KernelNonzero.
         * intro z. exact (decfield_nontrivial (ap10 z (inr tt))).
   Defined. (* data: its value is computed with *)
 
+  (** An invertible [E] does not change the kernel: a kernel vector of
+      [E A] is one of [A]. *)
+  Definition kernel_nonzero_mult {m n : nat} (E E' : matrix (R := F) m m)
+    (e : matrix_inverse E E') (A : matrix m n) (k : kernel_nonzero (matrix_mult E A))
+    : kernel_nonzero A.
+  Proof.
+    destruct k as [v [z nv]]. refine (v; (_, nv)).
+    refine ((matrix_apply_identity _)^ @ ap (fun X => matrix_apply X _) (snd e)^ @ _).
+    refine (matrix_apply_mult _ _ _ @ ap (matrix_apply E') ((matrix_apply_mult _ _ _)^ @ z) @ _).
+    exact (modulehom_zero (matrix_apply E')).
+  Defined. (* data: its value is computed with *)
+
   (** * 2. Square matrices *)
 
   Definition square_invertible_or_kernel {n : nat} (A : matrix (R := F) n n)
     : {B : matrix n n & matrix_inverse A B} + kernel_nonzero A.
   Proof.
     destruct (square_elimination A) as [i | [E [[E' e] [p [hp h]]]]]; [left; exact i |].
-    right. destruct (pivoted_kernel_nonzero (matrix_mult E A) p h) as [v [z nv]].
-    refine (v; (_, nv)).
-    refine ((matrix_apply_identity _)^ @ ap (fun X => matrix_apply X _) (snd e)^ @ _).
-    refine (matrix_apply_mult _ _ _ @ ap (matrix_apply E') ((matrix_apply_mult _ _ _)^ @ z) @ _).
-    exact (modulehom_zero (matrix_apply E')).
+    right. exact (kernel_nonzero_mult E E' e A (pivoted_kernel_nonzero (matrix_mult E A) p h)).
   Defined. (* data: its value is computed with *)
 
   (** An invertible matrix has no non-zero kernel vector. *)

@@ -173,7 +173,12 @@ Lemma rank_mult_invertible {m n : nat} (E E' : matrix (R := F) m m) (e : matrix_
 
 **Split.** (a) `LinearAlgebra/Dimension`, steps 1–4, through
 `has_dim_full`; (b) `LinearAlgebra/RankNullity`, steps 5–7. Each is
-one batch, (a) first.
+one batch, (a) first. (a) landed on 2026-10-23 with the statements
+above, `is_basis` and `has_dim` as proposed, and two more:
+`is_basis_invertible` (the basis form of `has_dim_invertible`) and
+`is_basis_fbasis`; `KernelNonzero.kernel_nonzero_mult` moves a kernel
+vector of `E A` back to `A`, as step 2 says, for (b)'s kernel basis
+too.
 
 **Checked against.** Axler, 4th ed., pp. 35, 44, 62 and 65 (text; p. 62
 rendered); Treil, pp. 48–49 and 59–64 (text; p. 64 rendered); the
