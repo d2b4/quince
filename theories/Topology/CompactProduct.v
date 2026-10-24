@@ -1,8 +1,8 @@
 (** Products of compact subsets of metric spaces. The product [X * Y]
     of two metric spaces carries the max metric [max_dist], the larger
     of the two coordinate distances, and the product [prod_subset K L]
-    of a compact subset [K] of [X] and a compact subset [L] of [Y] is
-    compact in it ([compact_prod]).
+    (ProductTopology) of a compact subset [K] of [X] and a compact
+    subset [L] of [Y] is compact in it ([compact_prod]).
 
     The proof is the tube lemma. For a point [x] of [K], each point
     [(x, y)] of [{x} × L] is the centre of a ball inside a member of
@@ -26,8 +26,9 @@
     4. Examples
 
     Layer: Topology.
-    Dependencies: Space, Base, Metric, Compact, MetricCompact; Reals
-    Axioms, Derived, Ring, Order, MinMax; Numbers Linarith;
+    Dependencies: Space, Base, ProductTopology, Metric, Compact,
+    MetricCompact; Reals Axioms, Derived, Ring, Order, MinMax; Numbers
+    Linarith;
     Combinatorics ListConcat; Hierarchy Operations, Notations, Orders,
     HPropLattice, Subsets, List; HoTT Basics, Types, Truncations,
     Universes.TruncType.
@@ -40,7 +41,7 @@ From Quince.Hierarchy Require Import List ListTheory Operations Notations
 From Quince.Combinatorics Require Import ListConcat.
 From Quince.Reals Require Import Axioms Derived Ring Order MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Topology Require Import Space Base Metric Compact MetricCompact.
+From Quince.Topology Require Import Space Base ProductTopology Metric Compact MetricCompact.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
@@ -69,9 +70,6 @@ Section MaxMetric.
       pose proof (Rmax_l (dX x' x'') (dY y' y'')). pose proof (Rmax_r (dX x' x'') (dY y' y'')).
       apply Rmax_lub; linarith.
   Qed.
-
-  Definition prod_subset (K : X -> HProp) (L : Y -> HProp) : X * Y -> HProp
-    := fun p => Build_HProp (K (fst p) * L (snd p)).
 
 End MaxMetric.
 
@@ -136,8 +134,4 @@ End Tube.
 
 Example max_dist_at {X Y : Type} (dX : X -> X -> R) (dY : Y -> Y -> R) (x x' : X) (y y' : Y)
   : max_dist dX dY (x, y) (x', y') = Rmax (dX x x') (dY y y')
-  := idpath.
-
-Example prod_subset_at {X Y : Type} (K : X -> HProp) (L : Y -> HProp) (x : X) (y : Y)
-  : prod_subset K L (x, y) = Build_HProp (K x * L y)
   := idpath.

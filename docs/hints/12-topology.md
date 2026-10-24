@@ -453,6 +453,23 @@ Theorem compact_fin_prod (n : nat) (X : Fin n -> Type) (oX : forall i, Open (X i
 **Split.** One batch: `Topology/ProductTopology` (steps 1, 5) and
 `Topology/CompactProductTop` (steps 2–4).
 
+**Landed** (2026-10-24). `Topology/ProductTopology` (`prod_subset`,
+moved there from `CompactProduct`; `rect_index`, `rectangle`,
+`isbase_rectangle`, `open_prod`, `istopology_prod`, `continuous_fst`,
+`continuous_snd`, `continuous_pair`), `Topology/CompactProductTop`
+(`list_meet`, `tube_top`, `compact_prod_top`, `fin_prod`,
+`open_fin_prod`, `istopology_fin_prod`, `compact_fin_prod`) and
+`Topology/ProductMetric` (step 5: `compact_coarser`, `open_max_dist_iff`,
+`compact_prod_max`), which keeps the second file under 250 lines. The
+universe obstacle came up in `continuous_pair`, not in compactness:
+`Base.continuous_base` forms the union over all rectangles, whose index,
+the pairs of opens, must then fit the universe of the subsets
+(`u0 <= u1` in its constraints). So `continuous_pair` goes through
+`Interior.open_of_neighborhood` and takes `PropResizing`.
+`compact_prod_top` applies to `compact_interval` unchanged
+(`CompactProductTop.compact_square`). The meet of the first factors is a
+fold along the list, `list_meet`, not `open_meet_fin`.
+
 **Checked against.** Badzioch's notes, pp. 95–96, the text and the
 rendered pages; Munkres not read; the statements typechecked at
 `05b6a89`.

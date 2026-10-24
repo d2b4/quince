@@ -32,8 +32,9 @@
 
     Layer: Topology.
     Dependencies: Space, Metric, MetricLimit, RealMetric, Compact,
-    MetricCompact, CompactInterval, SupMetric, CompactProduct; Reals
-    Axioms, Derived, Ring, Order, MinMax, Dist; Numbers Linarith;
+    MetricCompact, CompactInterval, SupMetric, ProductTopology,
+    CompactProduct; Reals Axioms, Derived, Ring, Order, MinMax, Dist;
+    Numbers Linarith;
     Hierarchy Operations, Notations, Orders, HPropLattice, Subsets,
     FinSets; Combinatorics FiniteTypes; HoTT Basics, Types, Truncations,
     Universes.TruncType, ExcludedMiddle, Spaces.Nat.
@@ -48,7 +49,7 @@ From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Reals Require Import Axioms Derived Ring Order MinMax Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space Metric MetricLimit RealMetric Compact MetricCompact
-  CompactInterval SupMetric CompactProduct.
+  CompactInterval SupMetric ProductTopology CompactProduct.
 
 Local Open Scope hierarchy_scope.
 
