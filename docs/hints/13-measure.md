@@ -811,6 +811,16 @@ same null sets (`sf_weight_null`); `Measure/RadonNikodym` applies
 `radon_nikodym`, with `abs_cont` and `mutually_singular`). Step 9,
 uniqueness, is row (b2).
 
+**Landed (b2), 2026-10-24.** `Measure/RadonNikodymUnique`. Step 9
+changed: no pieces of the exhaustion and no `ae_countable`. When the
+measure `h μ` is finite, `h` is integrable over `μ`, so
+`ae_eq_of_sets` (with `G` the ambient σ-algebra) gives
+`radon_nikodym_unique` with `fin` at `⊤` only. For the decomposition,
+each singular part equals `ν(U ∩ B ∩ B')`, since `h μ` vanishes on
+`μ`-null sets (`with_density_null`), and the finite singular part
+cancels (`ennreal_plus_cancel_r`), in place of Axler's subtraction of
+signed measures and 9.34 (pp. 270–271, rendered).
+
 **Checked against.** Axler, GTM 282, pp. 233, 268 and 270–274, the text
 and the rendered pp. 271 and 272; Rudin from memory only; the
 statements typechecked at `05b6a89`.
