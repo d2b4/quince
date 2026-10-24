@@ -241,6 +241,15 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Instance search
 
+- `Could not find an instance for "FiniteType.Finite (Fin n)"` at
+  `open_metric sup_dist` means only that `Combinatorics/FiniteTypes` is
+  not imported (2026-10-24, `Measure/VecGrid`).
+- The projections `integrable_measurable` and `integrable_finite`
+  applied as `integrable_finite _ _ I` can run past every timeout; give
+  every parameter, `@integrable_finite _ _ _ _ _ _ I`. A placeholder left
+  for a proof that cannot exist, as a bound `0` with `_` for its proof,
+  does the same, and in a file build ran until the memory cap killed it
+  (2026-10-24, `Measure/BoxContinuous`).
 - 2026-10-24: `exact _` for `IsHSet` of a type that mentions membership
   in a section's family can find the section's class instance (here
   `setalg_hprop` of `IsSetAlgebra`), so the lemma silently takes that

@@ -540,6 +540,16 @@ the rendered page; Spivak not read; the statements typechecked at
 - `lintegral_lebesgue_vec_S` and `integral_lebesgue_vec_S` take no
   choice beyond `lebesgue`'s own `HasTrChoice 0 nat`.
 
+**Route taken for (a2) (2026-10-24).** `Measure/VecGrid`,
+`BoxContinuous`. Index vectors are listed by `vec_index` along
+`diag_pair` (`vec_index_onto`), grid boxes are `vec_grid_box`, and
+`fin_merely_choice` picks one grid interval per coordinate.
+`integrable_box_continuous` and `integral_box_continuous_S` take
+`hab : forall i, a i ≤ b i`, since the box's measure is computed by
+`lebesgue_vec_box`. The full `n`-fold iterated formula (Lebl's
+corollary) is not stated; `integral_box_continuous_S` is its step.
+Each file declares `open_vec` locally again, as `CompactBox` does.
+
 ## The Radon–Nikodym theorem and the Lebesgue decomposition
 
 **Statements.** Axler, *Measure, Integration & Real Analysis* (Springer
