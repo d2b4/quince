@@ -143,9 +143,12 @@ Section Invertible.
 
   Context `{Funext} `{!DecidablePaths F}.
 
-  Definition matrix_invertible_dec {n : nat} (A : matrix (R := F) n n)
+  (** Eliminate [A]. With [n] pivots, back substitution inverts [E A],
+      and so [A]; otherwise the elimination has fewer than [n] pivots. *)
+  Definition square_elimination {n : nat} (A : matrix (R := F) n n)
     : {B : matrix n n & matrix_inverse A B}
-      + (forall B : matrix (R := F) n n, matrix_mult A B = identity_matrix n -> Empty).
+      + {E : matrix (R := F) n n & ({E' : matrix n n & matrix_inverse E E'}
+                                   * {p : nat & IsPivoted (matrix_mult E A) p * (p < n)%nat})%type}.
   Proof.
     destruct (elimination_pivoted A) as [E [[E' e] [p hp]]].
     destruct (leq_dichotomy n p) as [h | h].
@@ -155,13 +158,21 @@ Section Invertible.
                 (matrix_inverse_mult _ _ E' E (upper_triangular_inverse _ u d) (snd e, fst e))).
       exact (matrix_mult_assoc _ _ _ @ ap (fun X => matrix_mult X A) (snd e)
                @ matrix_mult_identity_l A).
-    - right. intros B b.
-      refine (zero_row_no_right_inverse (matrix_mult E A) (matrix_mult B E') (fin_of_nat p h)
-                (pivoted_zero _ (transport (fun t => (p <= t)%nat) (fin_of_nat_to_nat p h)^
-                                   (leq_refl p))) _).
-      refine ((matrix_mult_assoc _ _ _)^ @ _ @ fst e). apply ap.
-      refine (matrix_mult_assoc _ _ _ @ _ @ matrix_mult_identity_l E').
-      exact (ap (fun X => matrix_mult X E') b).
+    - right. exact (E; ((E'; e), (p; (hp, h)))).
+  Defined. (* data: its value is computed with *)
+
+  Definition matrix_invertible_dec {n : nat} (A : matrix (R := F) n n)
+    : {B : matrix n n & matrix_inverse A B}
+      + (forall B : matrix (R := F) n n, matrix_mult A B = identity_matrix n -> Empty).
+  Proof.
+    destruct (square_elimination A) as [i | [E [[E' e] [p [hp h]]]]]; [left; exact i |].
+    right. intros B b.
+    refine (zero_row_no_right_inverse (matrix_mult E A) (matrix_mult B E') (fin_of_nat p h)
+              (pivoted_zero _ (transport (fun t => (p <= t)%nat) (fin_of_nat_to_nat p h)^
+                                 (leq_refl p))) _).
+    refine ((matrix_mult_assoc _ _ _)^ @ _ @ fst e). apply ap.
+    refine (matrix_mult_assoc _ _ _ @ _ @ matrix_mult_identity_l E').
+    exact (ap (fun X => matrix_mult X E') b).
   Defined. (* data: its value is computed with *)
 
   (** * 4. One-sided inverses *)
@@ -187,7 +198,7 @@ End Invertible.
 
     The decision computes: the identity and [[1, 1], [0, 1]] are
     invertible, the latter its own inverse, and the matrix of ones is
-    not. *)
+    not: its elimination has one pivot. *)
 
 Section Bool.
 
@@ -204,6 +215,11 @@ Section Bool.
     := idpath.
 
   Example invertible_bool_ones `{Funext} : invertible_bool (fun (_ _ : Fin 2) => true) = false
+    := idpath.
+
+  Example square_elimination_ones `{Funext}
+    : match square_elimination (F := Bool) (fun (_ _ : Fin 2) => true) with
+      | inl _ => 0%nat | inr d => (snd d.2).1 end = 1%nat
     := idpath.
 
   Example invertible_bool_unipotent `{Funext}

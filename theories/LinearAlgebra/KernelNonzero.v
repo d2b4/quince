@@ -5,13 +5,13 @@
     the first columns against the column negated, which vanishes from
     row [p] on. If row [r] leads there, the first columns have [r]
     pivots, fewer than their number, and a kernel vector of theirs
-    extended by [0] is one of [U]. Elimination then splits every
-    square matrix over a decidable field with decidable paths: it is
-    invertible, or it has a non-zero kernel vector, and so its
-    determinant is zero exactly when such a vector exists. The vector
-    is computed.
-    Original over section 11's Echelon, Elimination, Invertible,
-    LinearSystem and DetInvertible; the statements are the textbook
+    extended by [0] is one of [U]. Invertible's [square_elimination]
+    then splits every square matrix over a decidable field with
+    decidable paths: it is invertible, or it has a non-zero kernel
+    vector, and so its determinant is zero exactly when such a vector
+    exists. The vector is computed.
+    Original over section 11's Echelon, Invertible, LinearSystem and
+    DetInvertible; the statements are the textbook
     ones (a homogeneous system with more unknowns than pivots has a
     non-zero solution; Mathlib [Matrix.exists_mulVec_eq_zero_iff], commit
     56a005855ea17e0b0958f73ec801ae140b0a1679, for the shape of the
@@ -22,12 +22,11 @@
     3. The determinant
     4. Over the two-element field
     Layer: LinearAlgebra.
-    Dependencies: LinearMap, Echelon, ClearColumn, Elimination,
-    BackSubstitution, Invertible, LinearSystem, Determinant,
-    DetInvertible; Combinatorics FinSearch; Algebra Module, ModuleHom,
-    FreeModule, Matrix, MatrixRing; Hierarchy Operations, Notations,
-    Monoid, Group, Ring, Field, DecField, FinNat, FinSets; HoTT Basics,
-    Types, Spaces.Nat.
+    Dependencies: LinearMap, Echelon, Invertible, LinearSystem,
+    Determinant, DetInvertible; Combinatorics FinSearch; Algebra Module,
+    ModuleHom, FreeModule, Matrix, MatrixRing; Hierarchy Operations,
+    Notations, Monoid, Group, Ring, Field, DecField, FinNat, FinSets;
+    HoTT Basics, Types, Spaces.Nat.
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
@@ -35,8 +34,8 @@ From Quince.Hierarchy Require Import FinSets FinNat Operations Notations
   Monoid Group Ring Field DecField.
 From Quince.Combinatorics Require Import FinSearch.
 From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing.
-From Quince.LinearAlgebra Require Import LinearMap Echelon ClearColumn Elimination
-  BackSubstitution Invertible LinearSystem Determinant DetInvertible.
+From Quince.LinearAlgebra Require Import LinearMap Echelon Invertible LinearSystem
+  Determinant DetInvertible.
 
 Local Open Scope hierarchy_scope.
 
@@ -81,19 +80,12 @@ Section KernelNonzero.
   Definition square_invertible_or_kernel {n : nat} (A : matrix (R := F) n n)
     : {B : matrix n n & matrix_inverse A B} + kernel_nonzero A.
   Proof.
-    destruct (elimination_pivoted A) as [E [[E' e] [p hp]]].
-    destruct (leq_dichotomy n p) as [h | h].
-    - left. refine (matrix_mult (matrix_of_hom (back_sub (matrix_mult E A))) E; _).
-      destruct (pivoted_full_upper (matrix_mult E A) p h) as [u d].
-      refine (transport (fun X => matrix_inverse X _) _
-                (matrix_inverse_mult _ _ E' E (upper_triangular_inverse _ u d) (snd e, fst e))).
-      exact (matrix_mult_assoc _ _ _ @ ap (fun X => matrix_mult X A) (snd e)
-               @ matrix_mult_identity_l A).
-    - right. destruct (pivoted_kernel_nonzero (matrix_mult E A) p h) as [v [z nv]].
-      refine (v; (_, nv)).
-      refine ((matrix_apply_identity _)^ @ ap (fun X => matrix_apply X _) (snd e)^ @ _).
-      refine (matrix_apply_mult _ _ _ @ ap (matrix_apply E') ((matrix_apply_mult _ _ _)^ @ z) @ _).
-      exact (modulehom_zero (matrix_apply E')).
+    destruct (square_elimination A) as [i | [E [[E' e] [p [hp h]]]]]; [left; exact i |].
+    right. destruct (pivoted_kernel_nonzero (matrix_mult E A) p h) as [v [z nv]].
+    refine (v; (_, nv)).
+    refine ((matrix_apply_identity _)^ @ ap (fun X => matrix_apply X _) (snd e)^ @ _).
+    refine (matrix_apply_mult _ _ _ @ ap (matrix_apply E') ((matrix_apply_mult _ _ _)^ @ z) @ _).
+    exact (modulehom_zero (matrix_apply E')).
   Defined. (* data: its value is computed with *)
 
   (** An invertible matrix has no non-zero kernel vector. *)

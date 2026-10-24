@@ -53,9 +53,10 @@ space and the null space read off the echelon form, Theorem 7.1
    (`pivoted_init_last`) and extend by `0`. For general `A` with
    `m < n`, eliminate: `E A` has at most `m` pivots, and
    `equiv_solutions_mult` at `b = 0` moves the kernel vector back. For
-   square `A`, redo `matrix_invertible_dec`'s split on
-   `elimination_pivoted` (`n ≤ p` or not): its second branch has
-   `p < n`, where `pivoted_kernel_nonzero` gives the kernel vector that
+   square `A`, `Invertible.square_elimination` gives the inverse or
+   the elimination data with `p < n`; do not split
+   `elimination_pivoted` again (S11-9, fixed 2026-10-23). In the second
+   case `pivoted_kernel_nonzero` gives the kernel vector that
    `square_invertible_or_kernel` returns. Both landed on 2026-10-22 in
    `LinearAlgebra/KernelNonzero`, for Eigenvalue theory (c).
 3. Steinitz by elimination (2.22). Let `vs : Fin k -> fvec n` be

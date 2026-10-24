@@ -23,11 +23,11 @@
     4. Over the two-element field
 
     Layer: LinearAlgebra.
-    Dependencies: LinearMap, Echelon, ClearColumn, Elimination,
-    BackSubstitution, Invertible, PermSum, Determinant, DetMult; Algebra
-    SymmetricGroup, Sign, Matrix, MatrixRing; Combinatorics FiniteSum,
-    FinInjective, FiniteTypes; Hierarchy Operations, Notations, Monoid,
-    Ring, Field, DecField, FinSets; HoTT Basics, Types, Spaces.Nat.
+    Dependencies: LinearMap, Echelon, Invertible, PermSum, Determinant,
+    DetMult; Algebra SymmetricGroup, Sign, Matrix, MatrixRing;
+    Combinatorics FiniteSum, FinInjective, FiniteTypes; Hierarchy
+    Operations, Notations, Monoid, Ring, Field, DecField, FinSets; HoTT
+    Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -36,8 +36,8 @@ From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring
   Field DecField.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FinInjective.
 From Quince.Algebra Require Import SymmetricGroup Sign Matrix MatrixRing.
-From Quince.LinearAlgebra Require Import LinearMap Echelon ClearColumn Elimination
-  BackSubstitution Invertible PermSum Determinant DetMult.
+From Quince.LinearAlgebra Require Import LinearMap Echelon Invertible PermSum Determinant
+  DetMult.
 
 Local Open Scope hierarchy_scope.
 
@@ -100,23 +100,16 @@ Section Invertibility.
   Definition det_zero_or_invertible {n : nat} (A : matrix (R := F) n n)
     : (det A = 0) + {B : matrix n n & matrix_inverse A B}.
   Proof.
-    destruct (elimination_pivoted A) as [E [[E' e] [p hp]]].
-    destruct (leq_dichotomy n p) as [h | h].
-    - right. refine (matrix_mult (matrix_of_hom (back_sub (matrix_mult E A))) E; _).
-      destruct (pivoted_full_upper (matrix_mult E A) p h) as [u d].
-      refine (transport (fun X => matrix_inverse X _) _
-                (matrix_inverse_mult _ _ E' E (upper_triangular_inverse _ u d) (snd e, fst e))).
-      exact (matrix_mult_assoc _ _ _ @ ap (fun X => matrix_mult X A) (snd e)
-               @ matrix_mult_identity_l A).
-    - left.
-      assert (z : det (matrix_mult E A) = 0).
-      { exact (det_zero_row _ (fin_of_nat p h)
-                 (pivoted_zero _ (transport (fun t => (p <= t)%nat) (fin_of_nat_to_nat p h)^
-                                    (leq_refl p)))). }
-      refine ((monoid_unit_l (op := mult) _)^ @ _).
-      refine (ap (fun w => w * det A) (det_right_inverse E' E (snd e))^ @ _).
-      refine ((sg_assoc (op := mult) _ _ _)^ @ _).
-      exact (ap (mult _) ((det_mult E A)^ @ z) @ ring_mult_0_r _).
+    destruct (square_elimination A) as [i | [E [[E' e] [p [hp h]]]]]; [right; exact i |].
+    left.
+    assert (z : det (matrix_mult E A) = 0).
+    { exact (det_zero_row _ (fin_of_nat p h)
+               (pivoted_zero _ (transport (fun t => (p <= t)%nat) (fin_of_nat_to_nat p h)^
+                                  (leq_refl p)))). }
+    refine ((monoid_unit_l (op := mult) _)^ @ _).
+    refine (ap (fun w => w * det A) (det_right_inverse E' E (snd e))^ @ _).
+    refine ((sg_assoc (op := mult) _ _ _)^ @ _).
+    exact (ap (mult _) ((det_mult E A)^ @ z) @ ring_mult_0_r _).
   Defined. (* data: its value is computed with *)
 
   Theorem invertible_iff_det_nonzero {n : nat} (A : matrix (R := F) n n)
