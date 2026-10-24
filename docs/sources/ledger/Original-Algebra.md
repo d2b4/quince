@@ -126,6 +126,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Topology/ProductTopology.v` | original over `Topology/Base` and `Interior` [111] |
 | `theories/Topology/CompactProductTop.v` | original over `Topology/ProductTopology` and `Compact` [112] |
 | `theories/Topology/ProductMetric.v` | original over `Topology/ProductTopology`, `CompactProduct` and `CompactProductTop` [113] |
+| `theories/Topology/Ultrafilter.v` | original over `Topology/Filter` and `FilterConstructions` [114] |
+| `theories/Topology/UltrafilterCompact.v` | original over `Topology/Ultrafilter`, `FilterLimit` and `Compact` [115] |
 | `theories/Algebra/RationalsLocalization.v` | original over `Algebra/LocalizationRec` and `Numbers/OfQ` [76] |
 | `theories/Algebra/RingUnits.v` | original [77] |
 | `theories/Algebra/Convex.v` | original over `Algebra/Submodule` [78] |
@@ -305,3 +307,5 @@ Notes:
 111. (products of subsets, moved here from `Topology/CompactProduct`; rectangles of opens a base, generating the product topology on `X * Y`; the projections continuous; a map continuous when its coordinates are, under `PropResizing` through `Interior.open_of_neighborhood`, since `Base.continuous_base` would need the rectangles' index, the pairs of opens, to sit in the universe of the subsets; Badzioch, *MTH 427/527 Introduction to Topology I*, notes dated 2018-08-07, section 15, p. 95; 2026-10-24)
 112. (the tube lemma in the product topology, with the meet of the rectangles' first factors along a list for the least radius; the product of two compact subsets compact; the product of finitely many compact spaces compact, by induction on `n` with the last factor split off; no choice and no `ExcludedMiddle`; Badzioch, notes dated 2018-08-07, Theorem 15.5, p. 95, and Corollary 15.6, p. 96, read in the text; 2026-10-24)
 113. (the max metric's opens are the product topology's opens, by balls inside rectangles and rectangles of balls of the smaller radius; compactness passes to a coarser topology, so `CompactProduct.compact_prod` follows from `CompactProductTop.compact_prod_top`; 2026-10-24)
+114. (ultrafilters as prime filters, since a class should not take the `Funext` that complements need; the ultrafilter principle for a type as the hypothesis class `HasUltrafilters`, with no instance; point filters and images ultrafilters; an ultrafilter holding a join along a list holds a member; under `ExcludedMiddle` it holds each subset or its complement; nLab, "compact space", revised 2025-08-18, section "Compactness via convergence"; 2026-10-24)
+115. (under `ExcludedMiddle`, a compact space has a limit for every ultrafilter, by the opens an ultrafilter without limit misses; the converse under `HasUltrafilters`, by the filter of subsets holding every point outside the members of some list of a cover with no finite subcover; nLab, "compact space", revised 2025-08-18, section "Compactness via convergence"; 2026-10-24)

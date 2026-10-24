@@ -598,6 +598,20 @@ Theorem tychonoff_hausdorff `{!HasUltrafilters (forall i, X i)}
 **Split.** (b1) ultrafilters and step 2; (b2) the product topology,
 step 3 and both theorems. Each is one batch after (a).
 
+**Landed (b1)** (2026-10-24). `Topology/Ultrafilter` (`IsUltrafilter`,
+`HasUltrafilters`, `isultrafilter_point`, `isultrafilter_image`,
+`list_join`, `ultrafilter_list_join`, `ultrafilter_compl`) and
+`Topology/UltrafilterCompact` (`compact_ultrafilter_lim`,
+`outside_filter`, `isfilter_outside`, `compact_of_ultrafilter_lim`,
+`compact_iff_ultrafilter_lim`), with the statements above, step 4
+included. The section takes `Univalence` and `ExcludedMiddle` for both
+directions. The universes gave no trouble: `IsCompact` took the cover
+indexed by opens that miss the ultrafilter. (b2) remains: step 3's
+`open_pi`, `pi_lim_iff`, `tychonoff` and `tychonoff_hausdorff`. Step 3
+should not prove continuity through `Base.continuous_base`, which
+fails for a base indexed by opens (`pitfalls.md`, Universes); (a)'s
+`ProductTopology.continuous_pair` shows the way around it.
+
 **Checked against.** Badzioch's notes, pp. 104 and 108 (text; p. 104
 rendered); nLab "Tychonoff theorem" (text); Gehrke and van Gool, p. 55
 (LaTeX source and the rendered page); Munkres and Kelley (1950) not read;

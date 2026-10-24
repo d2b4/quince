@@ -178,6 +178,15 @@ entry when the tool is fixed so that the trap is gone.
   measured another way (moved along the pointwise equation), and to
   compare two integrals freeze their nonnegative difference and use
   `expectation_nonneg`, which needs no measurability (2026-10-23).
+- `Base.continuous_base` and `open_base_least` form the union of the
+  base's members, so the base's index must sit in the universe of the
+  subsets (`u0 <= u1` in `continuous_base`'s constraints). A base
+  indexed by opens, as `ProductTopology.rectangle` is, fails there with
+  "cannot ensure that Type@{..} is a subtype of Type@{..}". Prove
+  continuity point by point and close with
+  `Interior.open_of_neighborhood` under `PropResizing`, as
+  `ProductTopology.continuous_pair` does. `IsCompact` takes covers
+  indexed by such a type without trouble (2026-10-24).
 
 ## Instance search
 
