@@ -5,8 +5,8 @@
     over [Fin (S n)] is the union over [Fin n] joined with the last
     event; over any finite type through an enumeration, which exists
     merely, as both conclusions are propositions. UnionBound's
-    [join_upto] is the same bound for events indexed by [0, ..., n].
-    Example: over [Fin 1], the union is at most the one event.
+    [prob_union_upto_le] is the same bound for events indexed by
+    [0, ..., n]. Example: over [Fin 1], the union is at most the one event.
 
     Original; nothing copied.
 

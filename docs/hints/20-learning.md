@@ -52,8 +52,8 @@ do not), section 2.3.1, pp. 38–41:
 4. A misleading event for `i` is "`ε < L(h_i)` and consistent"; under
    `ExcludedMiddle` the constant proposition makes it measurable, with
    probability at most `e^{-mε}`.
-5. The exceptional set `B` is `join_upto` of the misleading events, and
-   `prob_join_upto_le` bounds it by `(n + 1) e^{-mε}`. Off `B` every
+5. The exceptional set `B` is `union_upto` of the misleading events, and
+   `prob_union_upto_le` bounds it by `(n + 1) e^{-mε}`. Off `B` every
    consistent hypothesis has risk at most `ε`. Stating the theorem this
    way avoids proving the ERM map measurable, the issue Tassarotti et al.
    discuss. Realizability makes an ERM output consistent
@@ -119,8 +119,8 @@ Corollary realizable_sample_complexity (n m : nat) (eps delta : R) (he : 0 < eps
   `independent_seq_compose`; the general one is the same one-line proof.
 - `Analysis/ProductDivergent.prod_one_minus_le_exp` (and
   `one_minus_le_exp`) is step 3's inequality.
-- `UnionBound.join_upto`, `measurable_join_upto`, `prob_join_upto_le`
-  are step 5.
+- `Subsets.union_upto`, `SigmaAlgebra.measurable_union_upto` and
+  `UnionBound.prob_union_upto_le` are step 5.
 - `Measure/ChangeOfVariables.integral_pushforward` gives
   `expectation_identical` from `IdenticalLaws`; `StrongLawIID`'s
   `law P (f k) = law P (f 0)` is the real-valued form of the same
@@ -910,7 +910,7 @@ Theorem ucb_regret (n : nat) (hn : (1 < n)%nat)
 - `SubGaussian.SubGaussian` (L-S's definition exactly),
   `subgaussian_tail`, `subgaussian_opp`, `chernoff`;
   `Hoeffding.subgaussian_sum`, `independent_seq_compose`;
-  `UnionBound.prob_join_upto_le`.
+  `UnionBound.prob_union_upto_le`.
 - `Analysis/FiniteArgmax.fin_argmax` (ties to a fixed arm, computably)
   for `commit` and for UCB's choice.
 - `IndependentSelection.generated_block_independent` and

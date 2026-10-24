@@ -208,8 +208,7 @@ Section PreMeasure.
     assert (e : sup G = E).
     { apply path_subset; [intros x w; strip_truncations; exact (fst w.2) |].
       intros x u. pose proof (c x u) as w. strip_truncations. destruct w as [n f].
-      assert (fu : union_upto F n x) by (destruct n as [| n]; [exact f | exact (tr (inr f))]).
-      pose proof (seq_diff_cover _ n x fu) as s. strip_truncations.
+      pose proof (seq_diff_cover _ n x (subset_union_upto_in F n x f)) as s. strip_truncations.
       exact (tr (s.1; (u, s.2))). }
     pose proof (premeasure_sigma_additive G aG dG (transport A e^ aE)) as s. rewrite e in s.
     refine (snd s _ (fun n => transitivity (sum_range_mono _ _ (fun k => _) n) (le_esum _ n))).

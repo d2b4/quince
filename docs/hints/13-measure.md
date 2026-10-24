@@ -171,7 +171,7 @@ Corollary hk_unique_generated `{HasTrChoice 0 nat} (ex : AlgebraExhaustion)
   `lebesgue_outer_sigma_subadditive` are the model for step 3;
   `Hierarchy/DiagonalSum` has `diag_pair` and `fold_range_diag`.
 - `DisjointDifferences`: `seq_diff`, `disjoint_seq_diff`, `seq_diff_cover`.
-  `MeasureLimits`: `union_upto`, `emeasure_continuous_below`,
+  `Subsets.union_upto`; `MeasureLimits`: `emeasure_continuous_below`,
   `emeasure_countable_subadditive`. `Measure.emeasure_mono`.
 - `SigmaGenerated`: `measurable_generated`, `generated_least`.
   `SigmaAlgebra`: `seq_two`, `path_sup_seq_two`, `measurable_join` (for

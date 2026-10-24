@@ -57,11 +57,6 @@ Section CaratheodoryTheorem.
       + exact (tr (S n; (leq_refl _, e))).
   Qed.
 
-  Lemma subset_union_upto_sup (E : nat -> X -> HProp) (n : nat) : subset (union_upto E n) (sup E).
-  Proof.
-    intros x w. exact (Trunc_functor (-1) (fun s => (s.1; snd s.2)) (union_upto_member E n x w)).
-  Qed.
-
   Lemma caratheodory_union_upto (E : nat -> X -> HProp) (mE : forall n, caratheodory nu (E n))
     (n : nat)
     : caratheodory nu (union_upto E n).

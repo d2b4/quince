@@ -8,7 +8,8 @@
     [MeasurableSpace] bundles a carrier with its measurable subsets.
     From the laws: the whole space is measurable, under Funext so is
     the complement of a measurable subset, and under Univalence so are
-    binary unions, the unions of the sequences [U, V, ⊥, ⊥, ...], and
+    binary unions, the finite unions [union_upto U n] of measurable
+    subsets, the unions of the sequences [U, V, ⊥, ⊥, ...], and
     any subset with the same members as a measurable one. Under
     [ExcludedMiddle] countable and binary intersections and differences
     of measurable subsets are measurable. Every type carries
@@ -120,6 +121,13 @@ Section Laws.
   Proof.
     rewrite <- path_sup_seq_two.
     exact (measurable_sup _ (measurable_seq_two U V mU mV)).
+  Qed.
+
+  Lemma measurable_union_upto (U : nat -> X -> HProp) (mU : forall n, is_measurable (U n))
+    (n : nat)
+    : is_measurable (union_upto U n).
+  Proof.
+    induction n as [| n IH]; [exact (mU 0%nat) | exact (measurable_join _ _ IH (mU _))].
   Qed.
 
   (** * 3. Intersections and differences, under excluded middle *)

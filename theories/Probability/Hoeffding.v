@@ -158,14 +158,14 @@ Section Hoeffding.
     (hi : forall i, IndependentRVSeq P (F i)) (a b : nat -> R) (hab : forall k, a k < b k)
     (hf : forall i k x, (a k ≤ F i k x) * (F i k x ≤ b k))
     (n : nat) (hw : 0 < hoeffding_width a b n) (t : R) (ht : 0 ≤ t) (m : nat)
-    : P (join_upto (fun i => abs_ge_event (centred_sum P (F i) n) t) m)
+    : P (union_upto (fun i => abs_ge_event (centred_sum P (F i) n) t) m)
       ≤ INR (S m) * (2 * exp (- (2 * (t * t)) / hoeffding_width a b n)).
   Proof.
     pose (U := fun i => abs_ge_event (centred_sum P (F i) n) t).
     assert (mU : forall i, is_measurable (U i)).
     { intros i. pose proof (measurable_centred_sum (F i) (hm i) n).
       exact (measurable_ge_event (fun x => Rabs (centred_sum P (F i) n x)) t). }
-    refine (Rle_trans _ _ _ (prob_join_upto_le P U mU m) _).
+    refine (Rle_trans _ _ _ (prob_union_upto_le P U mU m) _).
     rewrite Rmult_comm, <- sum_cte. apply sum_Rle. intros i _.
     exact (hoeffding_abs (F i) (hm i) (hi i) a b hab (hf i) n hw t ht).
   Qed.

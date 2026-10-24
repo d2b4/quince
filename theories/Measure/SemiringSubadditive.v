@@ -214,8 +214,7 @@ Section Subadditive.
       - pose proof (fst (sup_diag_flat _ x) w) as z. strip_truncations. destruct z as [k z].
         strip_truncations. exact (tr (k; pD k z.1 x z.2)).
       - strip_truncations. destruct w as [n f].
-        assert (fu : union_upto F n x) by (destruct n as [| n]; [exact f | exact (tr (inr f))]).
-        pose proof (seq_diff_cover _ n x fu) as s. strip_truncations.
+        pose proof (seq_diff_cover _ n x (subset_union_upto_in F n x f)) as s. strip_truncations.
         exact (snd (sup_diag_flat _ x) (tr (s.1; snd (snd (D s.1).2 x) s.2))). }
     pose proof (premeasure_sigma_additive G sG dG (transport C e^ sE)) as s. rewrite e in s.
     refine (transport (fun w => w ≤ _) (sup_seq_of_is_sup _ _ s) (esum_le _ _ (fun N => _))).
