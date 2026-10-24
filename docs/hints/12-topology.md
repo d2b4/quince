@@ -1023,3 +1023,18 @@ inside `U` has `U` as its basic open. Then step 8. The index type of
 `HasPrimeFilters` instantiated at a cover's refinement
 (`{i : I & {a : A & subset (stone_basic a) (U i)}}`) without universe
 trouble.
+
+**Landed Stone (b), 2026-10-24.** Steps 7 and 8. `Hierarchy/LatticeHom`
+has the general `list_join` (Topology/Ultrafilter's joins of subsets are
+now its instance), `latticehom_list_join_intro` and `_true`.
+`Topology/StoneClopen` has `stone_basic_join`, `stone_basic_list_join`,
+`stone_clopen` (`ExcludedMiddle`, `Funext`), `stone_clopens`,
+`stone_clopen_of` and `isequiv_stone_clopen_of` (`Univalence`);
+`Topology/PrimeUltrafilter` has `isbooleanalgebra_subset`,
+`filter_list_meet` and the instance `hasultrafilters_of_primefilters`. Step 7 covers the space by the basic
+opens inside `U` and those inside its complement, as the obstacle above
+suggests, so `Hausdorff.compact_closed_hausdorff` and `PropResizing` are
+not needed. The index type `{P : X -> HProp & F P}` of a filter's
+members instantiated `HasPrimeFilters (X -> HProp)` without universe
+trouble. The clopens carry no Boolean algebra instance; the equivalence
+and the three preservation lemmas stand for it.

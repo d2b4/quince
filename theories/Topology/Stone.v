@@ -21,6 +21,9 @@
     on all of them is a point outside every one. This replaces the
     Alexander subbase theorem that their Proposition 3.13 uses.
 
+    Topology/StoneClopen has the rest of Stone's representation theorem:
+    the clopens are the basic opens.
+
     Original, following Gehrke and van Gool, *Topological Duality for
     Distributive Lattices*, arXiv:2203.03286v5: Lemma 3.9 (p. 54),
     Definition 3.40 and Corollary 3.41 (p. 73).

@@ -3,7 +3,9 @@
     subsets, it merely holds one of them. A type has ultrafilters
     ([HasUltrafilters]) when every filter on it is coarser than an
     ultrafilter, the ultrafilter principle for that type; it is a
-    hypothesis, a weak form of choice, and no instance is given.
+    hypothesis, a weak form of choice, and no instance is given here;
+    Topology/PrimeUltrafilter derives it from the prime filter principle for the
+    subsets of the type.
 
     The point filters are ultrafilters, and so is the image of an
     ultrafilter under any map. An ultrafilter that holds the join of a
@@ -28,13 +30,13 @@
 
     Layer: Topology.
     Dependencies: Filter, FilterConstructions; Hierarchy List,
-    Operations, Notations, HPropLattice, Subsets; HoTT Basics, Types,
-    Truncations, Universes.TruncType, ExcludedMiddle.
+    Operations, Notations, HPropLattice, Subsets, LatticeHom; HoTT
+    Basics, Types, Truncations, Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
-From Quince.Hierarchy Require Import List Operations Notations HPropLattice Subsets.
+From Quince.Hierarchy Require Import List Operations Notations HPropLattice Subsets LatticeHom.
 From Quince.Topology Require Import Filter FilterConstructions.
 
 Local Open Scope hierarchy_scope.
@@ -65,11 +67,7 @@ Qed.
 
 (** * 3. Joins along a list *)
 
-Fixpoint list_join {X A : Type} (V : A -> X -> HProp) (l : list A) : X -> HProp
-  := match l with
-     | nil => ⊥
-     | cons a m => V a ⊔ list_join V m
-     end.
+(** [list_join] is Hierarchy/LatticeHom's, at [X -> HProp]. *)
 
 Lemma list_join_intro {X A : Type} (V : A -> X -> HProp) (l : list A) (x : X) (a : A)
   (i : InList a l) (v : V a x)

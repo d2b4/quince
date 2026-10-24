@@ -15,7 +15,8 @@
     the axiom of choice and is taken as a hypothesis, as Topology/
     Ultrafilter takes [HasUltrafilters]. [list_meet c l] is the meet of
     [c] along [l], [⊤] on the empty list; on subsets it is
-    Topology/CompactProductTop's.
+    Topology/CompactProductTop's. [list_join] is the dual, [⊥] on the
+    empty list; on subsets it is Topology/Ultrafilter's.
 
     Original, following Gehrke and van Gool, *Topological Duality for
     Distributive Lattices*, arXiv:2203.03286v5: Lemma 3.9 and Theorem
@@ -23,7 +24,7 @@
 
     Contents:
     1. Homomorphisms of bounded lattices
-    2. Finite meets along a list
+    2. Finite meets and joins along a list
     3. The prime filter principle
 
     Layer: Hierarchy.
@@ -97,7 +98,7 @@ Lemma latticehom_compl_bool {A : Type} `{IsBooleanAlgebra A}
   : f (compl a) = negb (f a).
 Proof. refine (latticehom_compl f a @ _). by destruct (f a). Qed.
 
-(** * 2. Finite meets along a list *)
+(** * 2. Finite meets and joins along a list *)
 
 Fixpoint list_meet {B I : Type} `{Meet B, Top B} (c : I -> B) (l : list I) : B
   := match l with
@@ -137,6 +138,44 @@ Proof.
     + exact (i; (inl idpath, fi)).
     + assert (ti : f (c i) = true) by (destruct (f (c i)); [reflexivity | destruct (nfi idpath)]).
       rewrite ti in e.
+      destruct (IH e) as [j [u p]]. exact (j; (inr u, p)).
+Defined. (* data: the index found *)
+
+(** Finite joins along a list, [⊥] on the empty list, dually. *)
+Fixpoint list_join {B I : Type} `{Join B, Bot B} (c : I -> B) (l : list I) : B
+  := match l with
+     | nil => ⊥
+     | cons i m => c i ⊔ list_join c m
+     end.
+
+Example list_join_bool_example : list_join (fun b : Bool => b) (cons false (cons true nil)) = true
+  := idpath.
+
+(** A homomorphism into [Bool] is [true] on a finite join exactly when
+    it is [true] on some term. *)
+Lemma latticehom_list_join_intro {A I : Type} `{Meet A, Join A, Top A, Bot A}
+  (f : A -> Bool) `{!IsBoundedLatticeHom f} (c : I -> A) (l : list I) (i : I)
+  (il : InList i l) (t : f (c i) = true)
+  : f (list_join c l) = true.
+Proof.
+  induction l as [| j l IH]; [destruct il |]. cbn.
+  refine (latticehom_join _ _ @ _). destruct il as [p | il].
+  - destruct p. rewrite t. reflexivity.
+  - rewrite (IH il). by destruct (f (c j)).
+Qed.
+
+Lemma latticehom_list_join_true {A I : Type} `{Meet A, Join A, Top A, Bot A}
+  (f : A -> Bool) `{!IsBoundedLatticeHom f} (c : I -> A) (l : list I)
+  (e : f (list_join c l) = true)
+  : {i : I & (InList i l * (f (c i) = true))%type}.
+Proof.
+  induction l as [| i l IH]; cbn in e.
+  - destruct (false_ne_true (latticehom_bot^ @ e)).
+  - rewrite latticehom_join in e.
+    destruct (dec_paths (f (c i)) true) as [ti | nti].
+    + exact (i; (inl idpath, ti)).
+    + assert (fi : f (c i) = false) by (destruct (f (c i)); [destruct (nti idpath) | reflexivity]).
+      rewrite fi in e.
       destruct (IH e) as [j [u p]]. exact (j; (inr u, p)).
 Defined. (* data: the index found *)
 
