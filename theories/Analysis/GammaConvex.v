@@ -10,7 +10,9 @@
     inequality done by hand: with [z = λ x + (1 - λ) y] and
     [C = Γ x ^ λ Γ y ^ (1 - λ)], the convexity of [exp] (Young) gives
     [e_z ≤ C (λ e_x / Γ x + (1 - λ) e_y / Γ y)] pointwise, and the
-    right side integrates over each half to [C] in sum.
+    right side integrates over each half to [C] in sum. The pointwise
+    bound holds for any exponent affine in [x] ([exp_affine_convex]),
+    which BetaGamma uses for the Beta function.
 
     Original; the statement is E. Artin, The Gamma Function (transl.
     M. Butler, 1964), chapter 2, p. 13, where the log-convexity of
@@ -95,7 +97,27 @@ Section GammaConvex.
     rewrite e, exp_plus, exp_Ropp, (exp_ln A hA). reflexivity.
   Qed.
 
-  (** With [z = λ x + (1 - λ) y], [A, B > 0] and [C = A ^ λ B ^ (1 - λ)]:
+  (** With [z = λ x₁ + (1 - λ) x₂], [A, B > 0] and [C = A ^ λ B ^ (1 - λ)],
+      for an exponent affine in [x]:
+      [exp (z g + h) ≤ C (λ exp (x₁ g + h) / A + (1 - λ) exp (x₂ g + h) / B)]. *)
+  Lemma exp_affine_convex (g h x1 x2 lam A B : R) (h0 : 0 ≤ lam) (h1 : lam ≤ 1)
+    (hA : 0 < A) (hB : 0 < B)
+    : exp ((lam * x1 + (1 - lam) * x2) * g + h)
+      ≤ Rpower A lam * Rpower B (1 - lam)
+        * (lam * / A * exp (x1 * g + h) + (1 - lam) * / B * exp (x2 * g + h)).
+  Proof.
+    set (u := x1 * g + h - ln A). set (v := x2 * g + h - ln B).
+    assert (e1 : exp ((lam * x1 + (1 - lam) * x2) * g + h)
+                 = Rpower A lam * Rpower B (1 - lam) * exp (lam * u + (1 - lam) * v)).
+    { unfold Rpower. rewrite <- !exp_plus. apply ap. unfold u, v. ring_paths. }
+    rewrite e1.
+    refine (Rmult_le_compat_l _ _ _ _ _).
+    - exact (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ (Rpower_pos _ _) (Rpower_pos _ _))).
+    - refine (Rle_rewrite_r _ (convex_exp u v lam tt tt h0 h1)).
+      unfold u, v. rewrite (exp_minus_ln _ A hA), (exp_minus_ln _ B hB). ring_paths.
+  Qed.
+
+  (** The case [g = ln t], [h = - ln t - t]:
       [e_z ≤ C (λ e_x / A + (1 - λ) e_y / B)]. *)
   Lemma euler_integrand_convex (x y lam A B t : R) (h0 : 0 ≤ lam) (h1 : lam ≤ 1)
     (hA : 0 < A) (hB : 0 < B)
@@ -103,19 +125,9 @@ Section GammaConvex.
       ≤ Rpower A lam * Rpower B (1 - lam)
         * (lam * / A * euler_integrand x t + (1 - lam) * / B * euler_integrand y t).
   Proof.
-    set (u := (x - 1) * ln t - t - ln A). set (v := (y - 1) * ln t - t - ln B).
-    assert (e1 : euler_integrand (lam * x + (1 - lam) * y) t
-                 = Rpower A lam * Rpower B (1 - lam) * exp (lam * u + (1 - lam) * v)).
-    { rewrite euler_integrand_exp. unfold Rpower. rewrite <- !exp_plus. apply ap.
-      unfold u, v. ring_paths. }
-    assert (eu : exp u = / A * euler_integrand x t)
-      by (unfold u; rewrite euler_integrand_exp; exact (exp_minus_ln _ A hA)).
-    assert (ev : exp v = / B * euler_integrand y t)
-      by (unfold v; rewrite euler_integrand_exp; exact (exp_minus_ln _ B hB)).
-    rewrite e1.
-    refine (Rmult_le_compat_l _ _ _ _ _).
-    - exact (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ (Rpower_pos _ _) (Rpower_pos _ _))).
-    - refine (Rle_rewrite_r _ (convex_exp u v lam tt tt h0 h1)). rewrite eu, ev. ring_paths.
+    assert (e : forall s, euler_integrand s t = exp (s * ln t + (- ln t - t)))
+      by (intro s; rewrite euler_integrand_exp; apply ap; ring_paths).
+    rewrite !e. exact (exp_affine_convex _ _ x y lam A B h0 h1 hA hB).
   Qed.
 
   (** * 3. [ln Γ] is convex *)

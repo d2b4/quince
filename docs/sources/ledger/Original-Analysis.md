@@ -8,7 +8,7 @@ Their history is in `Original.md`; the conventions are in
 | --- | --- |
 | `theories/Analysis/Exp.v` | original (`exp` the series of `ExpSeries`, its three laws from `ExpModel`, axioms until 2026-10-21; the rest derived) |
 | `theories/Analysis/Ln.v` | original (`ln` the inverse of `LnModel`, its law from there, axioms until 2026-10-21; the rest derived) |
-| `theories/Analysis/Rpower.v` | original (defined as exp (y * ln x)) |
+| `theories/Analysis/Rpower.v` | original (defined as exp (y * ln x); `Rpower_mult_base` added 2026-10-23) |
 | `theories/Analysis/Sqrt.v` | original (defined by cases on trichotomy; `sqrt_exp_ln`, `ln_sqrt`, `sqrt_mult` added 2026-10-18; `sqrt_unique`, `sqrt_square`, `sqrt_mult_nonneg` added and `sqrt_le_mono`, `abs_le_sqrt` moved in from `SeriesThresholds` and `MDP/SoftmaxStep` 2026-10-21) |
 | `theories/Analysis/Sequences.v` | original (`Un_cv` with the truncated existential, a proposition under Funext; Stdlib `Rseries`, `SeqProp` names) |
 | `theories/Analysis/LimitAlgebra.v` | original (the algebra of limits; Stdlib `SeqProp` names) |
@@ -115,7 +115,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/GammaReal.v` | original over `Analysis/GammaNat`, `ImproperPower`, `ImproperShift` and `ImproperComparison`, under `ExcludedMiddle` [54] |
 | `theories/Analysis/GammaRecurrence.v` | original over `Analysis/GammaReal`, `IntegrationRules` and `ExpPolyDecay`, under `ExcludedMiddle` [55] |
 | `theories/Analysis/GammaHalf.v` | original over `Analysis/GammaReal`, `Gaussian` and `IntegrationRules`, under `ExcludedMiddle` [56] |
-| `theories/Analysis/GammaConvex.v` | original over `Analysis/GammaReal`, `Young` and `ImproperLeft`, under `ExcludedMiddle` [57] |
+| `theories/Analysis/GammaConvex.v` | original over `Analysis/GammaReal`, `Young` and `ImproperLeft`, under `ExcludedMiddle` [57]; `exp_affine_convex`, the pointwise bound for any exponent affine in `x`, added 2026-10-23 |
 | `theories/Analysis/LogConvexUnique.v` | original over `Analysis/Ln` [58] |
 | `theories/Analysis/BohrMollerup.v` | original over `Analysis/GammaConvex`, `GammaRecurrence` and `LogConvexUnique`, under `ExcludedMiddle` [59] |
 | `theories/Analysis/LnBounds.v` | original over `Analysis/LnDerivative` and `MeanValue`, the bounds under `ExcludedMiddle` [60] |
@@ -124,6 +124,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/Stirling.v` | original over `Analysis/StirlingSequence` and `GammaHalfInt`, under `ExcludedMiddle` [61] |
 | `theories/Analysis/BetaReal.v` | original over `Analysis/ImproperPower` and `ImproperLeft`, under `ExcludedMiddle` [74] |
 | `theories/Analysis/BetaRecurrence.v` | original over `Analysis/BetaReal`, `ImproperPower` and `ImproperShift`, under `ExcludedMiddle` [75] |
+| `theories/Analysis/BetaGamma.v` | original over `Analysis/BetaRecurrence`, `GammaConvex`, `BohrMollerup` and `GammaHalf`, under `ExcludedMiddle` [76] |
 | `theories/Analysis/ConvexSet.v` | original over section 2's axiomatic reals and `Reals/Sum` [62] |
 | `theories/Analysis/ConvexFunction.v` | original over `Analysis/ConvexSet` [63] |
 | `theories/Analysis/ConvexTangent.v` | original over `Analysis/ConvexFunction` and `Derivatives`, `ChainRule` [64] |
@@ -215,3 +216,4 @@ Notes:
 73. (limits of real functions at `+∞` and `-∞`; uniqueness, bounds passing to the limit, and a Cauchy criterion through the completeness of `R` along the naturals; textbook statements; 2026-10-21)
 74. (the integrand `tˣ⁻¹ (1 - t)ʸ⁻¹`, its mirror at `1 - t` and its split by `t + (1 - t) = 1`; `(1 - t)ʸ⁻¹` between `2^(-|y - 1|)` and `2^|y - 1|` on `(0, 1/2]`; `B (x, y)` as the sum of the heads of `b (x, y)` and `b (y, x)` over `(0, 1/2]`, since Quince's improper integrals have a singular left end only, so symmetric by definition and positive; Artin, *The Gamma Function* (transl. Butler, 1964), p. 18, eq. (2.12); 2026-10-23)
 75. (`tˣ (1 - t)ʸ` a primitive of `x b (x, y + 1) - y b (x + 1, y)` tending to `0` at `0`, so `x h (x, y + 1) - y h (x + 1, y) = 2^(-x) 2^(-y)` for each head `h`, whose boundary terms cancel in `x B (x, y + 1) = y B (x + 1, y)`; with `B (x, y) = B (x + 1, y) + B (x, y + 1)` this gives `B (x + 1, y) = x / (x + y) · B (x, y)`; `B (1, y) = 1 / y` from a primitive continuous at `0`; Artin, *The Gamma Function* (transl. Butler, 1964), p. 18, who integrates by parts once; 2026-10-23)
+76. (`B (x, y)` log-convex in `x`, each head's integrand the exponential of an affine function of `x`, by the convexity of `exp` as for `Γ`; `x ↦ B (x, y) Γ (x + y) / Γ y` positive, log-convex, `1` at `1` and `f (x + 1) = x f x`, so `Γ` by Bohr–Mollerup, giving `B (x, y) = Γ x Γ y / Γ (x + y)`, and `B (1/2, 1/2) = π`; Artin, *The Gamma Function* (transl. Butler, 1964), eq. (2.13), p. 19, and Theorem 1.9, p. 10, as read for the hint; 2026-10-23)

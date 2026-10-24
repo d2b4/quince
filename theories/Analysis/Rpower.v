@@ -52,14 +52,20 @@ Proof.
   exact (ln_pow x n Hx)^.
 Qed.
 
-(** The logarithm of a power, a base of [1], one factor split off the
-    exponent, and monotonicity in the exponent above [1] and in the base. *)
+(** The logarithm of a power, a base of [1], the power of a product,
+    one factor split off the exponent, and monotonicity in the exponent above [1] and in the base. *)
 
 Lemma ln_Rpower (a b : R) : ln (Rpower a b) = b * ln a.
 Proof. exact (ln_exp _). Qed.
 
 Lemma Rpower_base_1 (s : R) : Rpower 1 s = 1.
 Proof. unfold Rpower. rewrite ln_1. refine (ap exp _ @ exp_0). ring_paths. Qed.
+
+Lemma Rpower_mult_base (a b z : R) (ha : 0 < a) (hb : 0 < b)
+  : Rpower (a * b) z = Rpower a z * Rpower b z.
+Proof.
+  unfold Rpower. rewrite (ln_mult a b ha hb), <- exp_plus. apply ap. ring_paths.
+Qed.
 
 Lemma Rpower_pred (x s : R) (hx : 0 < x) : Rpower x s = Rpower x (s - 1) * x.
 Proof.

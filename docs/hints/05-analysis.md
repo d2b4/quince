@@ -257,6 +257,8 @@ scratch file, by `Fail Check`. No `Beta` file exists in `Analysis/`.
   heads as equations of reals.
 - (d2) `Analysis/BetaGamma`, steps 6–7, with `exp_affine_convex` in
   `GammaConvex` and `Rpower_mult_base` in `Rpower`.
+  Landed 2026-10-23 with the names above, and `beta_half_half`,
+  `B (1/2, 1/2) = π` from `gamma_half`.
 
 **Checked against.**
 
