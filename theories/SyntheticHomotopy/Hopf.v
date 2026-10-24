@@ -175,8 +175,7 @@ Definition licata_finster `{Univalence}
 Proof.
   refine (_ o*E pequiv_ptr (n:=k)).
   snapply Build_pEquiv.
-  1: exact (Build_pMap (Trunc_functor k (loop_susp_unit X))
-             (ap tr (point_eq (loop_susp_unit X)))).
+  1: exact (ptr_fmap k (loop_susp_unit X)).
   exact (freudenthal_hspace X).
 Defined. (* data: the equivalence *)
 

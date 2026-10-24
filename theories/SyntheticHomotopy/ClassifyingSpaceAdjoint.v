@@ -30,14 +30,14 @@
     Dependencies: SyntheticHomotopy ClassifyingSpace,
     ClassifyingSpaceLoops, ClassifyingSpaceFunctor, ClassifyingSpaceHom,
     Pi1, LoopsFunctor, WhiteheadsPrinciple; Algebra GroupHom, OoGroup; Hierarchy
-    Monoid, AlgebraStructures; HoTT Basics, Types, Pointed, Truncations.
+    PointedTrunc, Monoid, AlgebraStructures; HoTT Basics, Types, Pointed, Truncations.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Pointed.Core Pointed.pEquiv Pointed.Loops.
 From HoTT Require Import Truncations.Core Truncations.SeparatedTrunc Truncations.Connectedness.
-From Quince.Hierarchy Require Import Monoid AlgebraStructures.
+From Quince.Hierarchy Require Import PointedTrunc Monoid AlgebraStructures.
 From Quince.Algebra Require Import GroupHom OoGroup.
 From Quince.SyntheticHomotopy Require Import ClassifyingSpace ClassifyingSpaceLoops Pi1
   LoopsFunctor WhiteheadsPrinciple ClassifyingSpaceFunctor ClassifyingSpaceHom.
@@ -158,18 +158,13 @@ Section Precompose.
 
   Local Notation T := [Tr 1 X, tr (point X)].
 
-  (** A pointed map out of [X] into a 1-type extends along [tr]. *)
-  Definition pmap_tr_rec (ψ : X ->* Y) : T ->* Y
-    := Build_pMap (Trunc_rec ψ) (point_eq ψ).
-
-  Example pmap_tr_rec_tr (ψ : X ->* Y) (x : X) : pmap_tr_rec ψ (tr x) = ψ x
-    := idpath.
-
+  (** A pointed map out of [X] into a 1-type extends along [tr],
+      Hierarchy/PointedTrunc's [pTr_rec 1]. *)
   Definition equiv_pmap_tr_precompose : (T ->* Y) <~> (X ->* Y).
   Proof.
     snapply equiv_adjointify.
     - exact (fun φ => Build_pMap (φ o tr) (point_eq φ)).
-    - exact pmap_tr_rec.
+    - exact (pTr_rec 1).
     - intro ψ. apply path_pforall.
       snapply Build_pHomotopy.
       + intro x. reflexivity.

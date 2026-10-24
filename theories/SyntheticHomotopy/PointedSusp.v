@@ -158,8 +158,7 @@ Definition pequiv_ptr_loop_psusp `{Univalence} (X : pType) n `{IsConnected n.+1 
   : pTr (n +2+ n) X <~>* pTr (n +2+ n) (loops (psusp X)).
 Proof.
   snapply Build_pEquiv.
-  1: exact (Build_pMap (Trunc_functor _ (loop_susp_unit X))
-             (ap tr (point_eq (loop_susp_unit X)))).
+  1: exact (ptr_fmap _ (loop_susp_unit X)).
   rapply O_inverts_conn_map.
 Defined. (* data: the equivalence *)
 

@@ -21,10 +21,10 @@
     its connecting map at level [n] the connecting map of the [n]-fold
     looped sequence; here the sequence is built on Quince's [pi_fmap]
     directly, and the connecting map is the [n]-fold loops of the one
-    at level [0], so that it is a loop map from [n = 1] on. Exactness
-    after truncation is moved from [isexact_ptr_purely]'s by a pointed
-    homotopy, [ptr_fmap 0] and [ptr0_fmap] agreeing pointwise by
-    reflexivity.
+    at level [0], so that it is a loop map from [n = 1] on. Every map
+    of the sequence is Hierarchy/PointedTrunc's [ptr_fmap 0] of a map of
+    iterated loop spaces, so exactness after truncation is
+    [isexact_ptr_purely]'s.
 
     Contents:
     1. Iterated loops of a fibre sequence
@@ -59,27 +59,12 @@ Example isexact_iloops_zero {F X Y : pType} (i : F ->* X) (f : X ->* Y)
 
 (** * 2. Truncation *)
 
-(** [pTr 0] on a pointed map; [pi_fmap n g] is [ptr0_fmap (iloops_fun n g)]. *)
-Definition ptr0_fmap {A B : pType} (g : A ->* B) : pTr 0 A ->* pTr 0 B
-  := Build_pMap (Trunc_rec (fun a => tr (g a) : pTr 0 B)) (ap tr (point_eq g)).
-
-Example ptr0_fmap_tr {A B : pType} (g : A ->* B) (a : A) : ptr0_fmap g (tr a) = tr (g a)
-  := idpath.
-
-Example pi_fmap_ptr0_fmap (n : nat) {A B : pType} (g : A ->* B)
-  : pi_fmap n g = ptr0_fmap (iloops_fun n g) := idpath.
-
-(** Truncating a fibre sequence gives a sequence of pointed sets exact
-    in the sense of [Tr (-1)]: what goes to the point is merely in the
-    image. *)
-Global Instance isexact_ptr0_fmap `{Univalence} {A B C : pType} (g : A ->* B) (h : B ->* C)
-  `{IsExact purely A B C g h} : IsExact (Tr (-1)) (ptr0_fmap g) (ptr0_fmap h).
-Proof.
-  pose proof (isexact_ptr_purely (-1) g h) as E.
-  refine (@isexact_homotopic_i _ _ _ _ _ _ (phomotopy_homotopy_hset _) _
-            (@isexact_homotopic_f _ _ _ _ _ _ _ (phomotopy_homotopy_hset _) E));
-    intro x; strip_truncations; reflexivity.
-Defined. (* data: an exactness witness, as FiberSequence's are *)
+(** [pi_fmap n g] is [ptr_fmap 0] of [g]'s [n]-fold loops, so a purely
+    exact sequence truncates to one exact in the sense of [Tr (-1)]
+    (what goes to the point is merely in the image) by FiberSequence's
+    [isexact_ptr_purely (-1)]. *)
+Example pi_fmap_ptr_fmap (n : nat) {A B : pType} (g : A ->* B)
+  : pi_fmap n g = ptr_fmap 0 (iloops_fun n g) := idpath.
 
 (** * 3. The long exact sequence *)
 
@@ -113,7 +98,7 @@ Section PiLES.
 
   (** The connecting map [π_(n+1) Y ->* π_n F]. *)
   Definition pi_connecting_map (n : nat) : pi_pset (S n) Y ->* pi_pset n F
-    := ptr0_fmap (connecting_loops n).
+    := ptr_fmap 0 (connecting_loops n).
 
   Example pi_connecting_map_tr (n : nat) (p : iterated_loops (S n) Y)
     : pi_connecting_map n (tr p) = tr (connecting_loops n p) := idpath.
@@ -123,14 +108,14 @@ Section PiLES.
 
   Definition isexact_pi_fiber (n : nat)
     : IsExact (Tr (-1)) (pi_connecting_map n) (pi_fmap n i)
-    := @isexact_ptr0_fmap _ _ _ _ _ _ (isexact_connecting_fiber n).
+    := @isexact_ptr_purely _ (-1) _ _ _ _ _ (isexact_connecting_fiber n).
 
   Definition isexact_pi_total (n : nat) : IsExact (Tr (-1)) (pi_fmap n i) (pi_fmap n f)
-    := isexact_ptr0_fmap (iloops_fun n i) (iloops_fun n f).
+    := isexact_ptr_purely (-1) (iloops_fun n i) (iloops_fun n f).
 
   Definition isexact_pi_base (n : nat)
     : IsExact (Tr (-1)) (pi_fmap (S n) f) (pi_connecting_map n)
-    := @isexact_ptr0_fmap _ _ _ _ _ _ (isexact_connecting_base n).
+    := @isexact_ptr_purely _ (-1) _ _ _ _ _ (isexact_connecting_base n).
 
   Local Open Scope succ_scope.
 

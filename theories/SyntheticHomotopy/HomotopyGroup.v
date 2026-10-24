@@ -4,8 +4,9 @@
     fundamental group of the [n]-fold loop space, so that [pi_pset (S n) X]
     and [pi_group n X] have the same elements; from [n = 2] the group is
     abelian by the Eckmann–Hilton argument, [pi_abgroup n X]. A pointed
-    map acts on every [pi_pset n] as a pointed map and on every [pi_group n]
-    as a homomorphism, functorially.
+    map acts on every [pi_pset n] as a pointed map, Hierarchy/PointedTrunc's
+    [ptr_fmap 0] of its [n]-fold loops, and on every [pi_group n] as a
+    homomorphism, functorially.
 
     Re-proved from Coq-HoTT Homotopy.HomotopyGroup ([Pi], [pi_succ],
     [ishset_pi], [commutative_pi], [is0functor_pi], [fmap_pi_succ],
@@ -74,8 +75,7 @@ Example pi_abgroup_elements (n : nat) (X : pType)
 (** * 3. Functoriality *)
 
 Definition pi_fmap (n : nat) {X Y : pType} (f : X ->* Y) : pi_pset n X ->* pi_pset n Y
-  := Build_pMap (Trunc_rec (fun p : iterated_loops n X => tr (iloops_fun n f p) : pi_pset n Y))
-       (ap tr (point_eq (iloops_fun n f))).
+  := ptr_fmap 0 (iloops_fun n f).
 
 Example pi_fmap_tr (n : nat) {X Y : pType} (f : X ->* Y) (p : iterated_loops n X)
   : pi_fmap n f (tr p) = tr (iloops_fun n f p) := idpath.

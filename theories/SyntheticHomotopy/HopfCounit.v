@@ -103,8 +103,7 @@ Definition pequiv_ptr_psusp_loops `{Univalence} (X : pType) (n : nat) `{IsConnec
   : pTr n.+2 (psusp (loops X)) <~>* pTr n.+2 X.
 Proof.
   snapply Build_pEquiv.
-  1: exact (Build_pMap (Trunc_functor _ (loop_susp_counit X))
-             (ap tr (point_eq (loop_susp_counit X)))).
+  1: exact (ptr_fmap _ (loop_susp_counit X)).
   napply O_inverts_conn_map.
   napply (isconnmap_pred_add n.-2).
   rewrite 2 trunc_index_add_succ.

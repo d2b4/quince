@@ -104,8 +104,7 @@ Local Definition pequiv_ptr_loop_psusp' `{Univalence} (X : pType) (n : nat)
   : pTr n.+2 X <~>* pTr n.+2 (loops (psusp X)).
 Proof.
   snapply Build_pEquiv.
-  1: exact (Build_pMap (Trunc_functor _ (loop_susp_unit X))
-             (ap tr (point_eq (loop_susp_unit X)))).
+  1: exact (ptr_fmap _ (loop_susp_unit X)).
   napply O_inverts_conn_map.
   napply (isconnmap_pred_add n.-2).
   rewrite 2 trunc_index_add_succ.
