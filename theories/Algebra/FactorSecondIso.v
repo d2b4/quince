@@ -24,12 +24,12 @@
     3. The factors of composition series
 
     Layer: Algebra.
-    Dependencies: GroupHom, Subgroup, NormalSubgroup, QuotientGroup,
-    SylowSet, SubgroupLattice, SubgroupNormalising, MaximalNormal,
-    JordanHolderLattice, CompositionSeries, JordanHolderGroup,
-    SubgroupFactor; Hierarchy Operations, Notations, Monoid,
-    AlgebraStructures; HoTT Basics, Types, Truncations, Universes,
-    Colimits.Quotient, Hierarchy List, Spaces.Finite.
+    Dependencies: GroupHom, Subgroup, NormalSubgroup, NormalClosure,
+    QuotientGroup, SylowSet, SubgroupLattice, SubgroupNormalising,
+    MaximalNormal, JordanHolderLattice, CompositionSeries,
+    JordanHolderGroup, SubgroupFactor; Combinatorics FiniteTypes;
+    Hierarchy List, Operations, Notations, Monoid, AlgebraStructures;
+    HoTT Basics, Types, Truncations, Universes, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -38,8 +38,8 @@ From HoTT Require Import Basics Types Truncations.Core Universes.HSet
 From Quince.Hierarchy Require Import List Operations Notations Monoid
   AlgebraStructures.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Algebra Require Import GroupHom Subgroup NormalSubgroup QuotientGroup SylowSet
-  SubgroupLattice SubgroupNormalising MaximalNormal JordanHolderLattice CompositionSeries
+From Quince.Algebra Require Import GroupHom Subgroup NormalSubgroup NormalClosure QuotientGroup
+  SylowSet SubgroupLattice SubgroupNormalising MaximalNormal JordanHolderLattice CompositionSeries
   JordanHolderGroup SubgroupFactor.
 
 Local Open Scope hierarchy_scope.
@@ -51,7 +51,6 @@ Section FactorSecondIso.
     `{!IsGroup op e inv} `{!Finite A}.
 
   Local Notation SB := (@SubgroupBool A op e inv).
-  Local Notation conj g k := (op g (op k (inv g))).
 
   (** * 1. The second isomorphism inside the join *)
 
@@ -62,7 +61,7 @@ Section FactorSecondIso.
     - intros g hg k hk. apply (snd (bool_pred_meet x y _)).
       destruct (fst (bool_pred_meet x y k) hk) as [kx ky]. split.
       + exact (snd hn g (sb_sub_join_r x y g hg) k kx).
-      + exact (subgroup_op (bool_pred y.1) _ _ hg
+      + unfold conj_by. exact (subgroup_op (bool_pred y.1) _ _ hg
                  (subgroup_op (bool_pred y.1) _ _ ky (subgroup_inv (bool_pred y.1) _ hg))).
   Qed.
 

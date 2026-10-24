@@ -21,10 +21,11 @@
     2. The Jordan–Hölder lattice
 
     Layer: Algebra.
-    Dependencies: Subgroup, NormalSubgroup, SylowSet, SubgroupLattice,
-    SubgroupNormalising, JordanHolderLattice; Hierarchy Operations,
-    Notations, Orders, Lattice, LatticeOrder, Monoid, AlgebraStructures;
-    HoTT Basics, Types, Truncations, Spaces.Finite.
+    Dependencies: Subgroup, NormalSubgroup, NormalClosure, SylowSet,
+    SubgroupLattice, SubgroupNormalising, JordanHolderLattice;
+    Combinatorics FiniteTypes; Hierarchy Operations, Notations, Orders,
+    Lattice, LatticeOrder, Monoid, AlgebraStructures; HoTT Basics, Types,
+    Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -33,7 +34,7 @@ From Quince.Hierarchy Require Import Operations Notations Orders Lattice Lattice
   AlgebraStructures.
 From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Algebra Require Import Subgroup NormalSubgroup SylowSet SubgroupLattice
-  SubgroupNormalising JordanHolderLattice.
+  NormalClosure SubgroupNormalising JordanHolderLattice.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope type_scope.
@@ -42,7 +43,7 @@ Section MaximalNormal.
     `{!IsGroup op e inv} `{!Finite A}.
 
   Local Notation SB := (@SubgroupBool A op e inv).
-  Local Notation conj g k := (op g (op k (inv g))).
+  Local Notation conj := (conj_by (op := op) (inv := inv)).
 
   (** * 1. Maximal normal subgroups *)
 
@@ -90,7 +91,7 @@ Section MaximalNormal.
       split.
       - intros k hk. exact (fst (fst (bool_pred_meet x y k) hk)).
       - intros g hg k hk. apply (bool_pred_meet x y k) in hk. apply bool_pred_meet. split.
-        + exact (subgroup_op _ _ _ hg (subgroup_op _ _ _ (fst hk) (subgroup_inv _ _ hg))).
+        + unfold conj_by. exact (subgroup_op _ _ _ hg (subgroup_op _ _ _ (fst hk) (subgroup_inv _ _ hg))).
         + exact (cy g (sb_sub_join_l x y g hg) k (snd hk)).
     Qed.
 

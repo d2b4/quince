@@ -26,8 +26,8 @@
     3. Composition series exist
 
     Layer: Algebra.
-    Dependencies: Subgroup, NormalSubgroup, SylowSet, SubgroupLattice,
-    SubgroupNormalising, MaximalNormal, CompositionSeries,
+    Dependencies: Subgroup, NormalSubgroup, NormalClosure, SylowSet,
+    SubgroupLattice, SubgroupNormalising, MaximalNormal, CompositionSeries,
     JordanHolderGroup, SubgroupFactor; Hierarchy Operations, Notations,
     Monoid, AlgebraStructures; HoTT Basics, Types, Truncations,
     Spaces.Nat, Spaces.Finite.
@@ -38,7 +38,7 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid
   AlgebraStructures.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Algebra Require Import Subgroup NormalSubgroup SylowSet SubgroupLattice
+From Quince.Algebra Require Import Subgroup NormalSubgroup NormalClosure SylowSet SubgroupLattice
   SubgroupNormalising MaximalNormal CompositionSeries JordanHolderGroup SubgroupFactor.
 
 Local Open Scope nat_scope.
@@ -132,7 +132,7 @@ Section CompositionExists.
     split.
     - intros a ha. apply bool_of_iff in ha. rewrite ha. exact (subgroup_unit (bool_pred t.1)).
     - intros g hg k hk. apply bool_of_iff in hk. apply bool_of_iff. rewrite hk.
-      group_paths op e inv.
+      unfold conj_by. group_paths op e inv.
   Qed.
 
   (** * 3. Composition series exist *)

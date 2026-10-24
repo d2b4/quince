@@ -6,7 +6,9 @@
     normalising [w] form a subgroup, its normaliser; and the join of [w]
     with a subgroup [y] that every element of [w] normalises is the set
     of products [k h], [k] in [w] and [h] in [y], which is a subgroup
-    above both.
+    above both. The normaliser and the conjugate are those of
+    [Normaliser] and [ConjugateSubgroup], read through [bool_pred]
+    ([normaliser_pred_iff], [sb_conj_iff]).
 
     Original; the statements are Mathlib's [Subgroup.normalizer]
     (Algebra.Group.Subgroup.Defs) and [Subgroup.mul_normal]
@@ -19,10 +21,11 @@
     2. Products
 
     Layer: Algebra.
-    Dependencies: Subgroup, NormalSubgroup, SylowSet, SubgroupLattice;
-    Hierarchy Operations, Notations, Orders, Lattice, LatticeOrder,
-    Monoid, AlgebraStructures; HoTT Basics, Types, Truncations,
-    Spaces.Finite.
+    Dependencies: Subgroup, NormalSubgroup, SylowSet, SubgroupLattice,
+    NormalClosure, Normaliser, ConjugateSubgroup; Combinatorics
+    FiniteTypes; Hierarchy Operations, Notations, Orders, Lattice,
+    LatticeOrder, Monoid, AlgebraStructures; HoTT Basics, Types,
+    Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -30,7 +33,8 @@ From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Lattice LatticeOrder Monoid
   AlgebraStructures.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Algebra Require Import Subgroup NormalSubgroup SylowSet SubgroupLattice.
+From Quince.Algebra Require Import Subgroup NormalSubgroup SylowSet SubgroupLattice NormalClosure
+  Normaliser ConjugateSubgroup.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope type_scope.
@@ -39,7 +43,7 @@ Section Normalising.
     `{!IsGroup op e inv} `{!Finite A}.
 
   Local Notation SB := (@SubgroupBool A op e inv).
-  Local Notation conj g k := (op g (op k (inv g))).
+  Local Notation conj := (conj_by (op := op) (inv := inv)).
 
   (** * 1. Normalising elements *)
 
@@ -57,7 +61,7 @@ Section Normalising.
   Lemma normalises_op (g h : A) (s : SB) (hg : Normalises g s) (hh : Normalises h s)
     : Normalises (op g h) s.
   Proof.
-    intros k hk. refine (transport (bool_pred s.1) _ (hg _ (hh k hk))). group_paths op e inv.
+    intros k hk. refine (transport (bool_pred s.1) _ (hg _ (hh k hk))). unfold conj_by; group_paths op e inv.
   Qed.
 
   (** The conjugate [g⁻¹ s g], the [k] with [g k g⁻¹] in [s]. *)
@@ -66,13 +70,13 @@ Section Normalising.
     refine (fun k => s.1 (conj g k); _).
     snapply Build_IsSubgroup; [exact _ | | |]; unfold bool_pred.
     - refine (transport (fun a => s.1 a = true) _ (subgroup_unit (bool_pred s.1))).
-      group_paths op e inv.
+      unfold conj_by; group_paths op e inv.
     - intros x y hx hy.
       refine (transport (fun a => s.1 a = true) _ (subgroup_op (bool_pred s.1) _ _ hx hy)).
-      group_paths op e inv.
+      unfold conj_by; group_paths op e inv.
     - intros x hx.
       refine (transport (fun a => s.1 a = true) _ (subgroup_inv (bool_pred s.1) _ hx)).
-      group_paths op e inv.
+      unfold conj_by; group_paths op e inv.
   Defined. (* data: the subgroup *)
 
   Example sb_conj_at (g : A) (s : SB) (k : A) : (sb_conj g s).1 k = s.1 (conj g k) := idpath.
@@ -101,19 +105,43 @@ Section Normalising.
     refine (bool_of (normaliser_pred w); _).
     snapply Build_IsSubgroup; [exact _ | | |].
     - apply bool_of_iff. split.
-      + intros k hk. refine (transport (bool_pred w.1) _ hk). group_paths op e inv.
-      + intros k hk. refine (transport (bool_pred w.1) _ hk). group_paths op e inv.
+      + intros k hk. refine (transport (bool_pred w.1) _ hk). unfold conj_by; group_paths op e inv.
+      + intros k hk. refine (transport (bool_pred w.1) _ hk). unfold conj_by; group_paths op e inv.
     - intros g h hg hh. apply bool_of_iff in hg, hh. apply bool_of_iff. split.
       + exact (normalises_op g h w (fst hg) (fst hh)).
       + refine (normalises_path _ _ _ w (normalises_op _ _ w (snd hh) (snd hg))).
-        group_paths op e inv.
+        unfold conj_by; group_paths op e inv.
     - intros g hg. apply bool_of_iff in hg. apply bool_of_iff. split.
       + exact (snd hg).
-      + refine (normalises_path g _ _ w (fst hg)). group_paths op e inv.
+      + refine (normalises_path g _ _ w (fst hg)). unfold conj_by; group_paths op e inv.
   Defined. (* data: the subgroup *)
 
   Example sb_normaliser_at (w : SB) : (sb_normaliser w).1 = bool_of (normaliser_pred w)
     := idpath.
+
+  (** [normaliser_pred] is [Normaliser]'s [normaliser] of [bool_pred w.1]:
+      the inclusion for [g⁻¹] gives the converse inclusion for [g]. *)
+  Lemma normaliser_pred_iff (w : SB) (g : A)
+    : normaliser_pred w g <-> normaliser (op := op) (inv := inv) (bool_pred w.1) g.
+  Proof.
+    split.
+    - intros [n m] x. split.
+      + intro c. refine (transport (bool_pred w.1) _ (m _ c)). exact (conj_inv_l g x).
+      + exact (n x).
+    - intro n. split.
+      + intros k hk. exact (snd (n k) hk).
+      + intros k hk. apply (fst (n (conj (inv g) k))).
+        exact (transport (bool_pred w.1) (conj_inv_r g k)^ hk).
+  Qed.
+
+  (** [sb_conj g s] is [ConjugateSubgroup]'s [conj_subgroup] of
+      [bool_pred s.1] at [g⁻¹]. *)
+  Lemma sb_conj_iff (g : A) (s : SB) (k : A)
+    : bool_pred (sb_conj g s).1 k <-> conj_subgroup (op := op) (inv := inv) (inv g) (bool_pred s.1) k.
+  Proof.
+    assert (p : conj g k = op (inv (inv g)) (op k (inv g))) by (unfold conj_by; group_paths op e inv).
+    exact (transport (bool_pred s.1) p, transport (bool_pred s.1) p^).
+  Qed.
 
   (** * 2. Products *)
 
@@ -130,18 +158,18 @@ Section Normalising.
     refine (bool_of (in_product w y); _).
     snapply Build_IsSubgroup; [exact _ | | |].
     - apply bool_of_iff. refine (tr (e; (subgroup_unit _, _))).
-      refine (transport (bool_pred y.1) _ (subgroup_unit (bool_pred y.1))). group_paths op e inv.
+      refine (transport (bool_pred y.1) _ (subgroup_unit (bool_pred y.1))). unfold conj_by; group_paths op e inv.
     - intros a b ha hb. apply bool_of_iff in ha, hb. apply bool_of_iff.
       strip_truncations. destruct ha as [k [hk ha]], hb as [k' [hk' hb]].
       refine (tr (op k k'; (subgroup_op _ _ _ hk hk', _))).
       refine (transport (bool_pred y.1) _
                 (subgroup_op _ _ _ (n (inv k') (subgroup_inv _ _ hk') _ ha) hb)).
-      group_paths op e inv.
+      unfold conj_by; group_paths op e inv.
     - intros a ha. apply bool_of_iff in ha. apply bool_of_iff.
       strip_truncations. destruct ha as [k [hk ha]].
       refine (tr (inv k; (subgroup_inv _ _ hk, _))).
       refine (transport (bool_pred y.1) _ (n k hk _ (subgroup_inv _ _ ha))).
-      group_paths op e inv.
+      unfold conj_by; group_paths op e inv.
   Defined. (* data: the subgroup *)
 
   Example sb_product_at (w y : SB) (n : forall k, bool_pred w.1 k -> Normalises k y)
@@ -155,9 +183,9 @@ Section Normalising.
     apply (bool_of_iff (in_product w y)).
     refine (sb_join_least w y (sb_product w y n) _ _ a ha).
     - intros k hk. apply bool_of_iff. refine (tr (k; (hk, _))).
-      refine (transport (bool_pred y.1) _ (subgroup_unit (bool_pred y.1))). group_paths op e inv.
+      refine (transport (bool_pred y.1) _ (subgroup_unit (bool_pred y.1))). unfold conj_by; group_paths op e inv.
     - intros h hh. apply bool_of_iff. refine (tr (e; (subgroup_unit _, _))).
-      refine (transport (bool_pred y.1) _ hh). group_paths op e inv.
+      refine (transport (bool_pred y.1) _ hh). unfold conj_by; group_paths op e inv.
   Qed.
 
 End Normalising.
