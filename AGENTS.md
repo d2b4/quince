@@ -20,10 +20,10 @@ is `theories/` (namespace `Quince`). The rules it must satisfy are in
   `make verify` in the foreground and prints only what failed; do not run
   it in the background and poll. If `make` fails with a missing `rocq`,
   run `make setup` first (it creates `./_opam`).
-- To learn a module's API or a lemma's statement:
-  `python3 scripts/decls.py <module or name regex>` prints each
-  declaration's `file:line`, kind and statement without its proof. Use it
-  before reading the file.
+- To learn a module's API or a lemma's statement, or to find a lemma by
+  its type: the `rocq-search` skill (`.claude/skills/rocq-search/SKILL.md`)
+  runs Rocq's `Search` and `About` over every built module. Use it before
+  reading `theories/` with grep, sed or cat.
 - To add or change a proof: read `docs/standards/README.md` (the rules)
   and `docs/process/porting-workflow.md` (the steps), then the file
   headers in the directory you are changing.
@@ -50,7 +50,7 @@ is `theories/` (namespace `Quince`). The rules it must satisfy are in
   `docs/standards/licensing.md` before its first file is written.
 - Run `make verify` before handoff. It runs the toolchain pin check, the
   full build, the tests in `scripts/test_check_standards.py`,
-  `scripts/test_verify.py` and `scripts/test_decls.py`,
+  `scripts/test_verify.py`,
   `scripts/check_standards.py`, and the assumption audit
   `scripts/check_assumptions.py` (with its tests), which fails when a
   `Theorem` rests on an axiom `audit/allowed-axioms.txt` does not list.

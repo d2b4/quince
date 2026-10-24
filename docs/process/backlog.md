@@ -224,12 +224,6 @@ maintain status columns. Pitfalls met while proving are in
   to `OrderTheory/Cardinal`. When switching a file off such a module,
   expect `Arguments` and instance differences, and write the relation
   as `(R := lt)`.
-- 2026-10-23: `AGENTS.md` (which `CLAUDE.md` links to) still says to
-  run `make verify` and, through the session prompts, to background and
-  poll it; the S0-3 batch pointed `docs/process/` at
-  `scripts/verify.py` and `scripts/decls.py` but left `AGENTS.md` to a
-  session the owner directs, since the request came relayed by another
-  session.
 - 2026-10-23: section 6's Concentration (b2a2) is partial and blocked
   by known defect S6-22 (`Freezing.freeze` cannot take a
   sequence-valued `W`). `Probability/DoobMartingale` holds sections 1

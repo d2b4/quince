@@ -32,7 +32,6 @@ lock:
 verify: toolchain-check build
 	python3 scripts/test_check_standards.py
 	python3 scripts/test_verify.py
-	python3 scripts/test_decls.py
 	python3 scripts/check_standards.py
 	python3 scripts/test_check_assumptions.py
 	OPAM_SWITCH='$(OPAM_SWITCH)' python3 scripts/check_assumptions.py

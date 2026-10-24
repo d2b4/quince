@@ -19,10 +19,10 @@ For one file from an already-selected source.
    refines. A new structure is an `IsX` class over an explicit carrier
    per `docs/standards/hierarchy.md`; a file never names a declaration
    from above the kernel line in `docs/standards/kernel.md`.
-   To learn what a module or a name offers, run
-   `python3 scripts/decls.py <module or name regex>` (as
-   `decls.py Probability/Freezing` or `decls.py '^freeze'`): it prints
-   each declaration's `file:line`, kind and statement without its proof,
+   To learn what a module or a name offers, use the `rocq-search`
+   skill (`.claude/skills/rocq-search/SKILL.md`): `About` prints a
+   declaration's statement without its proof, and `Search _ inside
+   Quince.Dir.File` lists a module's declarations with their types,
    in place of reading `theories/` with sed, cat or grep.
 
 4. **State before proving.** Write the definitions and the theorem
