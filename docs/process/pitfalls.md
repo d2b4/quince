@@ -254,6 +254,20 @@ entry when the tool is fixed so that the trap is gone.
   culprit, abstract one argument at a time as a `fun` binder in a
   `pose proof` and see which abstraction makes it typecheck
   (2026-10-24, Integration on `R`ⁿ (a3)).
+- A dimension induction on `λⁿ` that applies `lebesgue_vec_sections`
+  (or `iterated_indicator_sf`) to both sides of one equation fails:
+  each occurrence of `lebesgue_vec` carries its own universe instance,
+  and the product σ-algebra's `is_rectangle` on `(Fin n -> R) * R`
+  takes its factor's universe from that instance, so the two sides'
+  rectangles differ and `rewrite` and `exact` report "cannot unify"
+  between terms that print the same. `Measure/LinearChange`'s helpers
+  take `Univalence` and `ExcludedMiddle` as their own binders: inside
+  a section `Context` those fix the universes of every lemma at once,
+  and maps into `Fin n -> R` built with `measurable_into_vec` then do
+  not compose with `vec_snoc`. `LinearChange.measurable_vec_change`
+  moves `measurable_vec n E` between instances, which suffices for one
+  use of the section formula but not for two (2026-10-24, Integration
+  on `R`ⁿ (a4b)).
 
 ## Instance search
 

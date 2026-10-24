@@ -585,6 +585,25 @@ in place of the proposal's `InList`. `LinearAlgebra/ElementaryDet`:
 `lintegral_switch_or_clear` needs no case for it beyond `det` being
 `1` there.
 
+**Route attempted for (a4b) (2026-10-24).** `Measure/LinearChange`
+holds the pieces that do not need a dimension induction:
+`measurable_matrix_apply` (each coordinate a linear form, by induction
+through `vec_unsnoc`), `measurable_snoc_at`, `measurable_vec_scale_last`,
+`measurable_vec_change`, `lintegral_dilate` (`∫ g(c x) = |c⁻¹| ∫ g` on
+`R`), `lintegral_lebesgue_vec_S_r` and `lebesgue_vec_sections`
+(Cavalieri along the last coordinate). The planned route was: scale
+the last coordinate by the section formula and `lintegral_dilate`; the
+upper triangular case by induction on `n`, `U (y, t) = (U' y + t u,
+δ t)`, each section a translate of a preimage under `U'`; switches and
+clearings by conjugating a last-coordinate shear with a coordinate
+permutation (`lebesgue_vec_permute`); the composite by
+`invertible_factor` and `det_mult`. It stopped at the first step:
+applying the section formula to both sides of one equation leaves two
+`lebesgue_vec` instances whose product σ-algebras' `is_rectangle`
+differ (docs/process/pitfalls.md, Universes, and the backlog entry of
+the same date). Fix the universes of `measurable_vec` and
+`lebesgue_vec` first, then resume from these helpers.
+
 ## The Radon–Nikodym theorem and the Lebesgue decomposition
 
 **Statements.** Axler, *Measure, Integration & Real Analysis* (Springer

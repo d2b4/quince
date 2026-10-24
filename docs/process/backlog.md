@@ -244,3 +244,17 @@ maintain status columns. Pitfalls met while proving are in
   `SimpleRep` for the first. A review of section 13 should record it
   as a defect, the fix one lemma in `Measure/ExtendedReal` that both
   uses take.
+- 2026-10-24: section 13's (a4b), `λⁿ(A⁻¹ E) = |det A| λⁿ(E)`, is
+  blocked by universes, not mathematics. Scaling the last coordinate
+  and the upper triangular induction both need the section formula
+  `LinearChange.lebesgue_vec_sections` on two sides of one equation,
+  and the two `lebesgue_vec` occurrences (with the product σ-algebra's
+  `is_rectangle` under them) take different universe instances (see
+  pitfalls, Universes). A foundation fix to try first: bind the
+  universes of `VecSigma.measurable_vec` and `LebesgueVec.lebesgue_vec`
+  explicitly (`@{u}` with constraints stated once), or make them
+  monomorphic, so every occurrence agrees; then reprove (a4b) from
+  `LinearChange`'s helpers. A route that avoids the section formula,
+  the box-uniqueness argument of `LebesgueVecInvariant` applied to
+  `A` directly, needs the image of a box under a shear, which is not a
+  box.
