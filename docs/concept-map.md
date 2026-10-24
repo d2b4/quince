@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-24, when the Tietze extension theorem (b) landed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-24, when the section 31 review recorded S31-3. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -744,7 +744,31 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-No defect is open.
+Found by the second section 31 review (2026-10-24).
+
+- **S31-3. The pointed truncation map spelled out beside
+  `Hierarchy/PointedTrunc`'s.** `SyntheticHomotopy/HomotopyLES` defines
+  `ptr0_fmap g`, which is `PointedTrunc.ptr_fmap 0 g` by `idpath`, and
+  proves `isexact_ptr0_fmap` by moving `FiberSequence`'s
+  `isexact_ptr_purely (-1)` along two pointed homotopies, although that
+  term already has its type; its header says the two maps agree only
+  pointwise. `HomotopyGroup.pi_fmap n f` is `ptr_fmap 0 (iloops_fun n
+  f)` by `idpath`, written out with `Trunc_rec`. `EMSpace`
+  (`pequiv_ptr_loop_psusp'`), `Hopf`, `HopfCounit` and section 32's
+  `PointedSusp` write `ptr_fmap`'s body inline, as `Build_pMap
+  (Trunc_functor k g) (ap tr (point_eq g))`, where upstream writes
+  `fmap (pTr _)`, which `LongExactSequence`'s header translates as
+  `ptr_fmap`. `ClassifyingSpaceAdjoint.pmap_tr_rec` is
+  `PointedTrunc.pTr_rec 1` by `idpath`. Fixing it leaves one
+  functorial action of `pTr`, so `ptr_fmap`'s laws (`_idmap`,
+  `_compose`, `_homotopic`) apply to `pi_fmap` and the connecting maps
+  without unfolding. Builds on it: `HomotopyLESGroups`,
+  `HomotopyGroupConnMap`, `WhiteheadsPrinciple`, `EMSpaceDeloop` and
+  `PiSpheresHopf`, through `pi_fmap`. Fix: define `pi_fmap` as
+  `ptr_fmap 0 (iloops_fun n f)`, delete `ptr0_fmap` for `ptr_fmap 0`,
+  make `isexact_ptr0_fmap` `isexact_ptr_purely (-1)`, replace the four
+  inline bodies by `ptr_fmap` and `pmap_tr_rec` by `pTr_rec 1`; every
+  statement keeps its type up to conversion. One batch.
 
 S2-13, the finding of the fifth section 2 review (2026-10-24), was
 fixed on 2026-10-24: `Hierarchy/ClassicalOrderedField` makes a
