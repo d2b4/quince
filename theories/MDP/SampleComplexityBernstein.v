@@ -30,7 +30,8 @@
     2. The plug-in value off the deviation events
 
     Layer: MDP.
-    Dependencies: SampleComplexity, TotalVariance, PerformanceDifference,
+    Dependencies: PairBernstein, PluginMean, SampleComplexity,
+    TotalVariance, PerformanceDifference,
     BellmanResidual, Mdp, Pmf, PmfExpectation, PmfVariance; Probability
     BernsteinInequality, Hoeffding, SubGaussian, Independence,
     LebesgueExpectation, ProbabilityMeasure; Measure SigmaAlgebra,
@@ -51,7 +52,7 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
   SubGaussian Hoeffding BernsteinInequality.
 From Quince.MDP Require Import Pmf PmfExpectation PmfVariance Mdp BellmanResidual
-  PerformanceDifference TotalVariance SampleComplexity.
+  PerformanceDifference TotalVariance SampleComplexity PluginMean PairBernstein.
 Local Open Scope hierarchy_scope.
 
 (** [√a ≤ √b + √e] when [a] and [b] differ by at most [e]. *)
@@ -101,88 +102,9 @@ Section SampleComplexityBernstein.
   Theorem prob_dev_bernstein (s : X) (v L : R) (hv : sv s ≤ v) (hv0 : 0 < v) (hL : 0 ≤ L)
     : P (abs_ge_event (dev s) (bernstein_radius v L)) ≤ 2 * exp (- L).
   Proof.
-    rewrite (abs_ge_deviation P t reward γ hγ0 hγ1 σ n Y hYe s).
-    (** The centred draws are [g (Y k)] for one function [g]. *)
-    set (c := pmf_expect (t s (σ s)) (tg s)).
-    set (g := fun y => tg s y - c).
-    set (f := fun k ω => g (Y s (σ s) k ω)).
-    assert (ef : centred_sum P (draw t reward γ hγ0 hγ1 σ Y s) (S n)
-                 = fun ω => sum_range (fun k => f k ω) (S n)).
-    { apply path_forall. intro ω. unfold centred_sum. apply fold_range_ext. intros k _.
-      unfold f, g. rewrite (hYe s (σ s) (tg s) k). reflexivity. }
-    rewrite ef.
-    pose proof (INR_S_pos n) as hN.
-    assert (htg : forall y, Rabs (tg s y) ≤ B)
-      by (intro y; exact (backup_target_bound t reward γ hγ0 hγ1 σ ρ hρ s y)).
-    assert (hc : Rabs c ≤ B) by exact (pmf_expect_abs_bound _ _ _ htg).
-    assert (hf : forall k ω, Rabs (f k ω) ≤ B + B).
-    { intros k ω. unfold f, g. refine (Rle_trans _ _ _ (Rabs_triang _ _) _).
-      rewrite Rabs_Ropp. pose proof (htg (Y s (σ s) k ω)). linarith. }
-    assert (h0 : forall k, expectation P (f k) = 0).
-    { intro k. unfold f. rewrite (hYe s (σ s) g k). unfold g.
-      rewrite pmf_expect_minus, pmf_expect_const. change (c - c = 0). ring_paths. }
-    (** Each draw has variance [σ_V(s)]. *)
-    assert (hs : bernstein_variance P f (S n) ≤ N * v).
-    { unfold bernstein_variance.
-      assert (e : sum_range (fun k => expectation P (fun x => f k x * f k x)) (S n)
-                  = sum_range (fun _ => sv s) (S n)).
-      { apply fold_range_ext. intros k _. unfold f.
-        exact (hYe s (σ s) (fun y => g y * g y) k). }
-      rewrite e, sum_range_const, <- INR_of_nat.
-      apply Rmult_le_compat_l; [exact (Rlt_le_incl _ _ hN) | exact hv]. }
-    assert (hB : 0 < B).
-    { assert (q : 0 < 1 - γ) by linarith. exact (Rmult_lt_0_compat _ _ hρ0 (Rinv_pos _ q)). }
-    assert (hNv : 0 < N * v) by exact (Rmult_lt_0_compat _ _ hN hv0).
-    (** [N] times the radius is [a + cc] with [a² = 2 L N v]. *)
-    set (a := N * sqrt (2 * v * L / N)).
-    assert (ha0 : 0 ≤ a) by exact (Rmult_le_pos _ _ (Rlt_le_incl _ _ hN) (sqrt_pos _)).
-    assert (ha2 : a * a = 2 * L * (N * v)).
-    { unfold a. set (q := sqrt (2 * v * L / N)).
-      assert (hx : 0 ≤ 2 * v * L / N).
-      { apply Rmult_le_pos; [| exact (Rlt_le_incl _ _ (Rinv_pos _ hN))].
-        apply Rmult_le_pos; [| exact hL]. apply Rmult_le_pos; [linarith | linarith]. }
-      assert (hq : q * q = 2 * v * L / N) by exact (sqrt_sqrt _ hx).
-      transitivity (N * N * (q * q)); [ring_paths |]. rewrite hq.
-      field_paths. apply Rlt_Req_neq'. exact hN. }
-    set (cc := 4 * B * L / 3).
-    assert (h3 : (0 : R) < 3) by linarith.
-    assert (h2 : (0 : R) < 2) by linarith.
-    assert (q1 : 0 < 1 - γ) by linarith.
-    assert (hcc : 0 ≤ cc).
-    { unfold cc. apply Rmult_le_pos; [| exact (Rlt_le_incl _ _ (Rinv_pos _ h3))].
-      apply Rmult_le_pos; [| exact hL]. apply Rmult_le_pos; linarith. }
-    assert (eT : N * bernstein_radius v L = a + cc).
-    { unfold bernstein_radius, a, cc. field_paths.
-      repeat split; apply Rlt_Req_neq'; first [exact h3 | exact hN | exact q1]. }
-    rewrite eT.
-    refine (Rle_trans _ _ _ (bernstein_inequality_abs P f (fun k => hYm s (σ s) g k)
-              (hYi s (σ s) g) (B + B) ltac:(linarith) hf h0 (S n) (N * v) hNv hs (a + cc)
-              ltac:(linarith)) _).
-    clear ef hf h0 hs hYm hYi hYe hc htg.
-    (** The exponent: [L D ≤ T² / 2], with room [a cc / 2]. *)
-    set (T := a + cc).
-    set (D := N * v + (B + B) * T / 3).
-    assert (hD : 0 < D).
-    { unfold D. assert (0 ≤ (B + B) * T / 3).
-      { apply Rmult_le_pos; [| exact (Rlt_le_incl _ _ (Rinv_pos _ h3))].
-        apply Rmult_le_pos; unfold T; linarith. }
-      linarith. }
-    assert (e2 : L * (N * v) = a * a / 2).
-    { rewrite ha2. field_paths. apply Rlt_Req_neq'. exact h2. }
-    assert (eD : L * D = a * a / 2 + L * ((B + B) * T) / 3).
-    { unfold D. rewrite <- e2. ring_paths. }
-    assert (key : T * T / 2 - L * D = a * cc / 2).
-    { rewrite eD. unfold T, cc. field_paths.
-      repeat split; apply Rlt_Req_neq'; first [exact h3 | exact h2 | exact q1]. }
-    assert (hac : 0 ≤ a * cc / 2).
-    { apply Rmult_le_pos;
-        [exact (Rmult_le_pos _ _ ha0 hcc) | exact (Rlt_le_incl _ _ (Rinv_pos _ h2))]. }
-    assert (hLD : L ≤ T * T / 2 / D).
-    { assert (u : L = L * D * / D) by (field_paths; apply Rlt_Req_neq'; exact hD).
-      rewrite u. apply Rmult_le_compat_r; [exact (Rlt_le_incl _ _ (Rinv_pos _ hD)) | linarith]. }
-    apply Rmult_le_compat_l; [linarith |]. apply exp_le.
-    change (- (T * T / 2) / D) with (- (T * T / 2) * / D).
-    rewrite (ltac:(ring_paths) : - (T * T / 2) * / D = - (T * T / 2 / D)). linarith.
+    exact (prob_pair_mean_dev_bernstein P t n Y hYm hYi hYe (tg s) s (σ s) B
+             (Rlt_le_incl _ _ (bound_pos γ hγ0 hγ1 ρ hρ0))
+             (backup_target_bound t reward γ hγ0 hγ1 σ ρ hρ s) v L hv hv0 hL).
   Qed.
 
   (** * 2. The plug-in value off the deviation events *)

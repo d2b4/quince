@@ -430,6 +430,28 @@ fixed `V*_t`, which needs `PluginMean.mean_dev` and Bernstein
 `e₁ = τ₁ + 2Bτ` through `pmf_variance_model`, and the union over the
 pairs, finite by Coq-HoTT's `finite_sigma`.
 
+**Landed (b2b)** (2026-10-24). The probability with `u` the plug-in
+model, in `MDP/PluginMean`, `PairBernstein`, `OptimalTarget` and
+`OptimalSampleComplexity`. `PluginMean` now states its lemmas at a pair
+(`pair_mean_dev g x a`, Hoeffding as `prob_abs_ge_pair_mean_dev`), and
+`mean_dev`'s are their instances at `(s, σ s)`. `PairBernstein`'s
+`prob_pair_mean_dev_bernstein` is Bernstein for `|g| ≤ K` and variance at
+most `v`; `prob_dev_bernstein` is its instance, which took 80 lines out
+of `SampleComplexityBernstein`. `opt_target_bound` bounds
+`r + γ V*_t` by `B` through `greedy_ltv` and `ltv_abs_bound`, and
+`pair_dev_target` writes `pair_dev` at `V*_t` as the difference of the
+two models' means of that target (`pmf_expect_plus`, `pmf_expect_scal`),
+which `pair_dev_plugin` reads as the plug-in mean. The union `opt_union_event`
+runs over `{x : X & A x}`, a local instance by `finite_sigma`, and
+`plugin_opt_value_bernstein` applies `opt_value_variance_bound` off it
+with `e₁ = τ₁ + 2Bτ + η`. Next for (b): theorem 1's parameters, as
+plain real arithmetic. With `M` pairs, set each of the three sums to
+`δ/3`, so that `L = log(6M/δ)`. The Hoeffding exponents give
+`τ₁ = B²√(L/(2N))` and `τ = B√(2L/N)`. Take any `η > 0`, then show the
+bound is at most `c β^{3/2} √(L/N)` for `N ≥ c' β L` (the paper's
+lemma 8, p. 14). Then `‖Q̂* - Q_k‖ ≤ γ^k β` (lemma 1, p. 8) gives the
+iteration count.
+
 ## Policy gradient (b2a′)
 
 **Statements.** Mei, Xiao, Szepesvári and Schuurmans, "On the global
