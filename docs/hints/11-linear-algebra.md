@@ -740,6 +740,14 @@ Theorem eckart_young_lower {m n : nat} (A : matrix (R := R) m (S n))
 spectral node has landed; (b) `LinearAlgebra/EckartYoung`: step 5, the
 far target, one batch after (a) and the dimension node.
 
+**Landed (a), 2026-10-24.** `LinearAlgebra/SVD`, as steps 1–4 say,
+with the section hypotheses `sqrt_nonneg` and `sqrt_square` (the
+singular values need `0 ≤ sqrt x`). `matrix_apply_orthonormal`
+(`B v = Σ ⟨v, Q_k⟩ B Q_k`) gives both `orthonormal_expand` and the sum
+for `A`; `orthogonal_of_col_dot`, the converse of `orthogonal_col_dot`,
+is definitional and makes `E` from the `eₖ` in `svd_matrix`. Axler's
+7.70 and 7.80 checked on pp. 273 and 277 (rendered).
+
 **Checked against.** Axler, 4th ed., pp. 270–273, 277, 280 and 284
 (text; pp. 273 and 284 rendered); the statements typechecked at
 `05b6a89`.
