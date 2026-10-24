@@ -22,7 +22,8 @@
     decision rule. Differences: the paper's lemma 4 is replaced by the
     three comparisons of docs/hints/15-mdp.md's "Sample complexity (b)",
     steps 1–4; the events on [e₁] and [e₂] and the union bound (step 5)
-    are not here.
+    are in [MDP/SampleComplexityBernsteinUnion], which takes the radius at
+    [σ_V + η] through [plugin_value_variance_bound_at].
 
     Contents:
     1. Bernstein's inequality for one backup
@@ -186,9 +187,13 @@ Section SampleComplexityBernstein.
 
   (** * 2. The plug-in value off the deviation events *)
 
-  Theorem plugin_value_variance_bound (ω : Ω) (L e1 e2 : R) (hL : 0 ≤ L)
-    (hdev : forall x, Rabs (dev x ω) ≤ bernstein_radius (sv x) L)
-    (he1 : forall x, Rabs (sv x - pmf_variance (plugin n Y ω x (σ x)) (tg x)) ≤ e1)
+  (** The bound holds for any nonnegative [w] in place of [σ_V]: the
+      radius may be taken at [σ_V + η], as Bernstein's inequality needs a
+      positive variance. *)
+  Theorem plugin_value_variance_bound_at (w : X -> R) (hw : forall x, 0 ≤ w x) (ω : Ω)
+    (L e1 e2 : R) (hL : 0 ≤ L)
+    (hdev : forall x, Rabs (dev x ω) ≤ bernstein_radius (w x) L)
+    (he1 : forall x, Rabs (w x - pmf_variance (plugin n Y ω x (σ x)) (tg x)) ≤ e1)
     (he2 : forall x, Rabs (ltv (plugin n Y ω) reward σ γ hγ0 hγ1 x - V x) ≤ e2) (s : X)
     : Rabs (ltv (plugin n Y ω) reward σ γ hγ0 hγ1 s - V s)
       ≤ sqrt (2 * L / N) * (sqrt ((1 + γ) * / (1 - γ)) * B + (sqrt e1 + γ * e2) * / (1 - γ))
@@ -197,7 +202,7 @@ Section SampleComplexityBernstein.
     pose proof (INR_S_pos n) as hN.
     assert (q1 : 0 < 1 - γ) by linarith.
     assert (he1_0 : 0 ≤ e1).
-    { pose proof (Rabs_pos (sv s - pmf_variance (plugin n Y ω s (σ s)) (tg s))).
+    { pose proof (Rabs_pos (w s - pmf_variance (plugin n Y ω s (σ s)) (tg s))).
       pose proof (he1 s). linarith. }
     assert (he2_0 : 0 ≤ e2).
     { pose proof (Rabs_pos (ltv (plugin n Y ω) reward σ γ hγ0 hγ1 s - V s)).
@@ -212,13 +217,13 @@ Section SampleComplexityBernstein.
         one-step variance, widened by [e₁] and [γ e₂]. *)
     assert (hx : forall x, Rabs (dev x ω) ≤ k * sqrt (svh x) + (k * b1 + c2)).
     { intro x. refine (Rle_trans _ _ _ (hdev x) _). unfold bernstein_radius.
-      pose proof (step_var_nonneg t reward γ hγ0 hγ1 σ x) as hv.
+      pose proof (hw x) as hv.
       assert (hLN : 0 ≤ 2 * L / N).
       { apply Rmult_le_pos; [linarith | exact (Rlt_le_incl _ _ (Rinv_pos _ hN))]. }
-      rewrite (ltac:(ring_paths) : 2 * sv x * L / N = 2 * L / N * sv x).
+      rewrite (ltac:(ring_paths) : 2 * w x * L / N = 2 * L / N * w x).
       rewrite (sqrt_mult_nonneg _ _ hLN hv). fold k.
       set (vP := pmf_variance (plugin n Y ω x (σ x)) (tg x)).
-      assert (h1 : sqrt (sv x) ≤ sqrt vP + sqrt e1)
+      assert (h1 : sqrt (w x) ≤ sqrt vP + sqrt e1)
         by exact (sqrt_le_add_abs _ _ _ hv (pmf_variance_nonneg _ _) (he1 x)).
       assert (h2 : sqrt vP ≤ sqrt (svh x) + γ * e2).
       { refine (pmf_sd_triangle _ (tg x) _ (γ * e2) (Rmult_le_pos _ _ hγ0 he2_0) _).
@@ -227,9 +232,9 @@ Section SampleComplexityBernstein.
                                      = γ * (- (Vh y - V y))).
         rewrite Rabs_mult, Rabs_Ropp, (Rabs_pos_eq _ hγ0).
         exact (Rmult_le_compat_l _ _ _ hγ0 (he2 y)). }
-      assert (h3 : k * sqrt (sv x) ≤ k * (sqrt (svh x) + b1))
+      assert (h3 : k * sqrt (w x) ≤ k * (sqrt (svh x) + b1))
         by (apply Rmult_le_compat_l; [exact hk | unfold b1; linarith]).
-      change (k * sqrt (sv x) + c2 ≤ k * sqrt (svh x) + (k * b1 + c2)).
+      change (k * sqrt (w x) + c2 ≤ k * sqrt (svh x) + (k * b1 + c2)).
       rewrite (ltac:(ring_paths) : k * (sqrt (svh x) + b1) = k * sqrt (svh x) + k * b1) in h3.
       linarith. }
     (** The simulation lemma, and bound (17) for the plug-in model. *)
@@ -256,6 +261,18 @@ Section SampleComplexityBernstein.
     change (Rabs (Dh (fun x => dev x ω))
             ≤ k * (sqrt ((1 + γ) * / (1 - γ)) * B + b1 * / (1 - γ)) + c2 * / (1 - γ)).
     rewrite eR. apply Rabs_le; linarith.
+  Qed.
+
+  Corollary plugin_value_variance_bound (ω : Ω) (L e1 e2 : R) (hL : 0 ≤ L)
+    (hdev : forall x, Rabs (dev x ω) ≤ bernstein_radius (sv x) L)
+    (he1 : forall x, Rabs (sv x - pmf_variance (plugin n Y ω x (σ x)) (tg x)) ≤ e1)
+    (he2 : forall x, Rabs (ltv (plugin n Y ω) reward σ γ hγ0 hγ1 x - V x) ≤ e2) (s : X)
+    : Rabs (ltv (plugin n Y ω) reward σ γ hγ0 hγ1 s - V s)
+      ≤ sqrt (2 * L / N) * (sqrt ((1 + γ) * / (1 - γ)) * B + (sqrt e1 + γ * e2) * / (1 - γ))
+        + 4 * B * L / (3 * N) * / (1 - γ).
+  Proof.
+    exact (plugin_value_variance_bound_at sv (step_var_nonneg t reward γ hγ0 hγ1 σ) ω L e1 e2 hL
+             hdev he1 he2 s).
   Qed.
 
   (** The radius at variance 0 and level 0 is 0. *)

@@ -390,6 +390,24 @@ two Hoeffding events for `e₁` through `pmf_variance_model` (the draws of
 `target²` in `[0, B²]` and of `target` in `[-B, B]`), and (a)'s
 `prob_bad_event` for `e₂`.
 
+**Landed (b1b)** (2026-10-24). Step 5, in
+`MDP/SampleComplexityBernsteinUnion`. `SampleComplexityBernstein` gained
+`plugin_value_variance_bound_at`, the bound for any nonnegative `w` in
+place of `σ_V`; `plugin_value_variance_bound` is its instance at `σ_V`.
+New `MDP/PluginMean`: `mean_dev g s` is the plug-in mean of `g s` less
+the true one, with Hoeffding for it (`prob_abs_ge_mean_dev`, values in
+`[lo, hi]`). The
+union `union_event η L τ₁ τ₂` joins `bern_event` (radius at `σ_V + η`),
+`sq_event` (`mean_dev` of the squared target, in `[0, B²]`) and (a)'s
+`bad_event`. The second Hoeffding event of the plan was not needed: the
+plug-in mean of the target less the true one is the deviation itself,
+so (a)'s `bad_event` at `τ₂` bounds both `e₂ = τ₂/(1 - γ)` and the mean
+term of `pmf_variance_model`, giving `e₁ = τ₁ + 2Bτ₂ + η`. Next is (b2),
+step 6, with the optimal value: check first whether lemma 2's two
+policies, `π*` and the plug-in optimal `π̂*`, are both decision rules,
+so that this file's per-rule bounds apply along each without the pair
+form of the total-variance lemma.
+
 ## Policy gradient (b2a′)
 
 **Statements.** Mei, Xiao, Szepesvári and Schuurmans, "On the global

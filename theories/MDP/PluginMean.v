@@ -1,0 +1,144 @@
+(** The plug-in mean of a function of the next state, with a generative
+    model as in [MDP/SampleComplexity]: at a state [s], the plug-in
+    model's mean of [g s] less the true model's mean is [1/N] times a
+    centred sum of [N = n + 1] independent draws. So Hoeffding's
+    inequality bounds it: when [g] takes values in [[lo, hi]], the
+    plug-in mean is [τ] or more from the true one with probability at
+    most [2 e^{-2 N τ² / (hi - lo)²}]. [MDP/SampleComplexity] proves the
+    case [g s = target s] for its own bad event; this file states it for
+    any [g], for the squared target of
+    [MDP/SampleComplexityBernsteinUnion].
+
+    Original, a generalisation of [MDP/SampleComplexity]'s sections 2
+    and 3 from the backup target to any function of the next state.
+
+    Contents:
+    1. Plug-in means as centred sums
+    2. Hoeffding for plug-in means
+    3. Examples
+
+    Layer: MDP.
+    Dependencies: SampleComplexity, Mdp, Pmf, PmfExpectation,
+    EmpiricalPmf; Probability Hoeffding, SubGaussian, Independence,
+    LebesgueExpectation, ProbabilityMeasure, MarkovIntegral; Measure
+    SigmaAlgebra, MeasurableMap, Borel, MeasurableReal, Integrable;
+    Analysis Exp; Combinatorics FiniteTypes; Numbers Linarith; Reals
+    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy FinSets,
+    Operations, Notations, Orders, HPropLattice, Subsets, RangeSum; HoTT
+    Basics, Types, Truncations, ExcludedMiddle.
+
+    License: MIT (this repository's LICENSE). Original. *)
+
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders HPropLattice Subsets
+  RangeSum.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.Numbers Require Import Linarith.
+From Quince.Analysis Require Import Exp.
+From Quince.Combinatorics Require Import FiniteTypes.
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable.
+From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
+  SubGaussian Hoeffding MarkovIntegral.
+From Quince.MDP Require Import Pmf PmfExpectation EmpiricalPmf Mdp SampleComplexity.
+Local Open Scope hierarchy_scope.
+
+#[local] Existing Instance measurable_R.
+#[local] Existing Instance issigmaalgebra_R.
+Section PluginMean.
+
+  Context `{Univalence} `{ExcludedMiddle} {Ω : Type} `{IsSigmaAlgebra Ω}
+    (P : (Ω -> HProp) -> R) `{!IsProbabilityMeasure P}.
+
+  Context {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X) (σ : DecRule (A := A)).
+
+  Context (n : nat) (Y : forall s, A s -> nat -> Ω -> X)
+    (hYm : forall s a (g : X -> R) k, IsMeasurableMap (fun ω => g (Y s a k ω)))
+    (hYi : forall s a (g : X -> R), IndependentRVSeq P (fun k ω => g (Y s a k ω)))
+    (hYe : forall s a (g : X -> R) k,
+           expectation P (fun ω => g (Y s a k ω)) = pmf_expect (t s a) g).
+
+  Local Notation N := (INR (S n)).
+
+  (** * 1. Plug-in means as centred sums *)
+
+  (** The plug-in mean of [g s] at [s] less its true mean. *)
+  Definition mean_dev (g : X -> X -> R) (s : X) (ω : Ω) : R
+    := pmf_expect (plugin n Y ω s (σ s)) (g s) - pmf_expect (t s (σ s)) (g s).
+
+  Lemma mean_dev_centred (g : X -> X -> R) (s : X) (ω : Ω)
+    : mean_dev g s ω = / N * centred_sum P (fun k ω => g s (Y s (σ s) k ω)) (S n) ω.
+  Proof.
+    unfold mean_dev, plugin, centred_sum.
+    rewrite emp_pmf_expect, sum_range_minus.
+    assert (e : sum_range (fun k => expectation P (fun ω => g s (Y s (σ s) k ω))) (S n)
+                = sum_range (fun _ => pmf_expect (t s (σ s)) (g s)) (S n)).
+    { apply fold_range_ext. intros k _. exact (hYe s (σ s) (g s) k). }
+    rewrite e, sum_range_const, <- INR_of_nat.
+    pose proof (Rinv_l_left _ (Rlt_neq _ (INR_S_pos n))) as u.
+    set (c := pmf_expect (t s (σ s)) _).
+    set (m := sum_range _ (S n)).
+    refine (_ @ ap (fun z => / N * m - z * c) u^ @ _); ring_paths.
+  Qed.
+
+  Lemma abs_ge_mean_dev (g : X -> X -> R) (s : X) (τ : R)
+    : abs_ge_event (mean_dev g s) τ
+      = abs_ge_event (centred_sum P (fun k ω => g s (Y s (σ s) k ω)) (S n)) (N * τ).
+  Proof.
+    pose proof (INR_S_pos n) as hN. pose proof (Rinv_l_left _ (Rlt_neq _ hN)) as u.
+    set (cs := centred_sum P (fun k ω => g s (Y s (σ s) k ω)) (S n)).
+    assert (e : forall ω, Rabs (cs ω) = N * Rabs (mean_dev g s ω)).
+    { intros ω. rewrite mean_dev_centred, Rabs_mult, (Rabs_pos_eq (/ N)).
+      - set (c := Rabs _). refine (_ @ ap (fun z => z * c) u^ @ _); ring_paths.
+      - exact (Rlt_le_incl _ _ (Rinv_pos _ hN)). }
+    apply path_subset; intros ω; cbn; rewrite e.
+    - intros h. exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hN) h).
+    - intros h. pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hN)) h) as h'.
+      change (/ N * (N * τ) ≤ / N * (N * Rabs (mean_dev g s ω))) in h'.
+      assert (k : forall x, / N * (N * x) = x).
+      { intros x. refine (_ @ ap (fun z => z * x) u @ _); ring_paths. }
+      rewrite !k in h'. exact h'.
+  Qed.
+
+  Lemma measurable_abs_ge_mean_dev (g : X -> X -> R) (s : X) (τ : R)
+    : is_measurable (abs_ge_event (mean_dev g s) τ).
+  Proof.
+    rewrite abs_ge_mean_dev.
+    set (f := fun k ω => g s (Y s (σ s) k ω)).
+    pose proof (measurable_centred_sum P f (fun k => hYm s (σ s) (g s) k) (S n)).
+    exact (measurable_ge_event (fun ω => Rabs (centred_sum P f (S n) ω)) _).
+  Qed.
+
+  (** * 2. Hoeffding for plug-in means *)
+
+  (** Hoeffding for the plug-in mean of a function with values in [[lo, hi]]. *)
+  Lemma prob_abs_ge_mean_dev (g : X -> X -> R) (lo hi : R) (hlh : lo < hi)
+    (hg : forall s y, (lo ≤ g s y) * (g s y ≤ hi)) (s : X) (τ : R) (hτ : 0 ≤ τ)
+    : P (abs_ge_event (mean_dev g s) τ)
+      ≤ 2 * exp (- (2 * (N * (τ * τ))) / ((hi - lo) * (hi - lo))).
+  Proof.
+    pose proof (INR_S_pos n) as hN.
+    assert (w : hoeffding_width (fun _ => lo) (fun _ => hi) (S n)
+                = N * ((hi - lo) * (hi - lo))).
+    { unfold hoeffding_width. rewrite sum_range_const, <- INR_of_nat. reflexivity. }
+    assert (hd : 0 < hi - lo) by linarith.
+    assert (hw : 0 < hoeffding_width (fun _ => lo) (fun _ => hi) (S n)).
+    { rewrite w. exact (Rmult_lt_0_compat _ _ hN (Rmult_lt_0_compat _ _ hd hd)). }
+    rewrite abs_ge_mean_dev.
+    refine (Rle_trans _ _ _ (hoeffding_abs P _ (fun k => hYm s (σ s) (g s) k)
+                               (hYi s (σ s) (g s)) (fun _ => lo) (fun _ => hi) (fun _ => hlh)
+                               (fun k ω => hg s (Y s (σ s) k ω)) (S n) hw (N * τ)
+                               (Rmult_le_pos _ _ (Rlt_le_incl _ _ hN) hτ)) _).
+    rewrite w.
+    set (d := hi - lo) in *. clearbody d. set (m := N) in *. clearbody m.
+    assert (e : - (2 * (m * τ * (m * τ))) / (m * (d * d)) = - (2 * (m * (τ * τ))) / (d * d)).
+    { field_paths. repeat split; apply Rlt_Req_neq'; assumption. }
+    rewrite e. exact (Rle_refl _).
+  Qed.
+
+  (** * 3. Examples *)
+
+  (** A constant has no plug-in error. *)
+  Example mean_dev_const (c : R) (s : X) (ω : Ω) : mean_dev (fun _ _ => c) s ω = 0.
+  Proof. unfold mean_dev. rewrite !pmf_expect_const. ring_paths. Qed.
+
+End PluginMean.
