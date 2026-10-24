@@ -8,6 +8,10 @@ declarations; the rest name what a batch proves.
 
 ## The Carathéodory extension theorem
 
+(a) and (b) landed on 2026-10-24 as `Measure/SetAlgebra`,
+`HahnKolmogorov` and `HahnKolmogorovUnique`, close to the route and
+lemmas below; what remains is (c), the first obstacle's semiring step.
+
 **Statements.** Tao, *An Introduction to Measure Theory* (AMS Graduate
 Studies in Mathematics 126, 2011), section 1.7.2, read in the author's
 preliminary version from his site; pages are that version's printed

@@ -90,6 +90,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Measure/ContinuousDense.v` | original over `Measure/Tent` and `StepDense` [82] |
 | `theories/Measure/LpTranslate.v` | original over `Measure/IntegralTranslate` and `Minkowski` [83] |
 | `theories/Measure/TranslateContinuous.v` | original over `Measure/LpTranslate`, `ContinuousDense` and `Analysis/UniformContinuity` [84] |
+| `theories/Measure/SetAlgebra.v` | original over `Measure/SigmaAlgebra` and `DisjointDifferences` [85] |
+| `theories/Measure/HahnKolmogorov.v` | original over `Measure/SetAlgebra`, `CaratheodoryMeasure` and `LebesgueOuter` [86] |
+| `theories/Measure/HahnKolmogorovUnique.v` | original over `Measure/HahnKolmogorov` [87] |
 
 Notes:
 
@@ -177,3 +180,6 @@ Notes:
 82. (continuous functions zero off a bounded set dense in `Lᵖ (R)` for every `0 < p`: a step function from `Measure/StepDense`, its tent sum, and `lp_perturb` for `|f - τ| ≤ |f - g| + B χ_G`, in place of Axler's triangle inequality, which fails for `p < 1`; `Lᵖ` of an interval `(u, v)` read as the `f` in `Lᵖ (R)` zero off it, the step function's intervals cut down to `(u, v)` first; Axler, 3.48, p. 98, for `p = 1`, and Exercise 7A.19, p. 201, for `0 < p < ∞`, read on the rendered pages; Density in `Lᵖ` (c), 2026-10-24)
 83. (translates `f(· - t)` of an `f` in `Lᵖ` in `Lᵖ` with the same norm, by `∫ g(x - t) dx = ∫ g`; `‖f_s - f_t‖ₚ = ‖f - f_(t - s)‖ₚ`; `‖f - f_t‖ₚ ≤ 2 ‖f‖ₚ` for `1 ≤ p` by Minkowski's inequality; Axler, *Measure, Integration & Real Analysis* (2020, author's PDF of 12 June 2026), Exercise 7A.23(a), p. 201, read in the extracted text; Density in `Lᵖ` (d), 2026-10-24)
 84. (for `g` continuous and zero off `[-M, M]`, Heine–Cantor on `[-L - 1, L + 1]`, `L = |M| + 1`, gives `|g - g_h| ≤ η χ_[-L, L)` for `|h| < min(δ, 1)`, so `‖g - g_h‖ₚ → 0` for every `0 < p`; for `f` in `Lᵖ`, `1 ≤ p`, a `g` within `ε/3` from `Measure/ContinuousDense` and Minkowski's inequality; `t ↦ ‖f - f_t‖ₚ` bounded by `2 ‖f‖ₚ` and uniformly continuous, `|N(s) - N(t)| ≤ ‖f - f_(s - t)‖ₚ`; Axler, Exercise 7A.23(a), p. 201, read in the extracted text; Density in `Lᵖ` (d), 2026-10-24)
+85. (algebras of sets as a class over an explicit family, as `PiLambda`'s systems are, with an instance for each σ-algebra; pre-measures, restated: `μ₀ ∅ = 0` in place of finite additivity, as Tao's Exercise 1.7.4 (i) allows, so finite additivity, monotonicity and countable subadditivity inside the algebra are proved; Tao, *An Introduction to Measure Theory* (AMS GSM 126, 2011, author's preliminary version), Definition 1.7.7, p. 185)
+86. (the Hahn–Kolmogorov theorem: the infimum over covers by members of the algebra, as the `sup_set` of its lower bounds, an outer measure under countable choice, equal to `μ₀` on the algebra, which it makes Carathéodory measurable, so a measure on the σ-algebra the algebra generates; Tao, Theorem 1.7.8, p. 185, proof pp. 186–187)
+87. (uniqueness for a pre-measure exhausted by members of finite measure: any measure agreeing with `μ₀` on the algebra is below the extension, and agrees with it on each part of the disjoint differences of the exhaustion, without Dynkin's theorem; Tao, Exercise 1.7.7, p. 187)

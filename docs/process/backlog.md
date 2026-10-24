@@ -237,3 +237,14 @@ maintain status columns. Pitfalls met while proving are in
   `Topology/Stone`, which inlines the case split rather than add a
   fourth. A review of one of their sections should record it as a
   defect, the fix one lemma in `Hierarchy/` that all three use.
+- 2026-10-24: the order of `[0, ∞]` is total, but its lemmas live in
+  integration files: `Measure/SimpleRep.ennreal_not_le` (`~ a ≤ b`
+  gives `b ≤ a`) and its special case
+  `IntegralAE.ennreal_le_of_not_le`. `Measure/HahnKolmogorov` imports
+  `SimpleRep` for the first. A review of section 13 should record it
+  as a defect, the fix one lemma in `Measure/ExtendedReal` that both
+  uses take.
+- 2026-10-24: the map row of the Carathéodory extension theorem (c)
+  cites Folland, *Real Analysis*, Proposition 1.7 and Theorem 1.14,
+  from memory. Check the numbers and statements in the text before
+  that row is planned.
