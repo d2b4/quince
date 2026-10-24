@@ -56,6 +56,7 @@ gauss_0 two examples of different values at 0 of the Gaussian (Analysis/Gaussian
 grad_sq squared gradient norms of different functions (Analysis/Gradient, MDP/SoftmaxGradient)
 gram_bool examples at different types (LinearAlgebra, Statistics)
 Graph a graph of UniMath's, a pregraph with a set of vertices and sets of edges (Combinatorics/Graph), and Coq-HoTT's graph with proposition-valued edges, on which the impredicative natural numbers are built (SyntheticHomotopy/ImpredNatGraph)
+head the first entry of a list (Hierarchy/List) and a point between two reals (Analysis/ImproperLeft)
 increment_bound steps of unrelated proofs (Analysis, Measure, MDP)
 independent_sym symmetry of independence of events on a finite probability space (Probability/Conditional) and in the measure-theoretic one (Probability/Independence). Kept apart: the finite ones assume nothing, and deriving them from the measure-theoretic ones would add Univalence and ExcludedMiddle (section 6 review, 2026-10-20).
 index the index of a subgroup (Algebra/LeftCoset) and an index sequence (Analysis/GeometricIndices)
@@ -96,6 +97,7 @@ slice a slice category (Categories) and a section of a set in a product (Measure
 span the linear span of vectors (LinearAlgebra/VectorSpace) and the span diagram B <- A -> C of types (SyntheticHomotopy/DiagramShapes)
 step a backward-induction step (MDP) and a step function (Measure)
 step_bound steps of unrelated proofs (Analysis, Measure, MDP)
+tail a list without its first entry (Hierarchy/List) and a partial sum local to a proof (Measure/LpTelescope)
 tail_bound steps of unrelated proofs (Analysis, Measure, MDP)
 td_converges convergence of linear TD (MDP/LinearTDConverge) and of tabular TD (MDP/TemporalDifference)
 third_iso_map the isomorphism theorems for groups (Algebra/*Isomorphism) and for universal algebras (Algebra/UA*Iso)
