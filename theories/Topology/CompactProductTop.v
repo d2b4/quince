@@ -31,7 +31,7 @@
     Layer: Topology.
     Dependencies: Space, Base, ProductTopology, Metric, RealMetric,
     Compact, CompactInterval, CompactBox; Reals Axioms, Dist;
-    Combinatorics ListConcat; Hierarchy List, ListTheory, FinSets,
+    Combinatorics ListConcat; Hierarchy List, ListTheory, FinSets, LatticeHom,
     Operations, Notations, Orders, HPropLattice, Subsets; HoTT Basics,
     Types, Truncations, Universes.TruncType, ExcludedMiddle.
 
@@ -39,7 +39,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import List ListTheory FinSets Operations Notations
-  Orders HPropLattice Subsets.
+  Orders HPropLattice Subsets LatticeHom.
 From Quince.Combinatorics Require Import ListConcat.
 From Quince.Reals Require Import Axioms Dist.
 From Quince.Topology Require Import Space Base ProductTopology Metric RealMetric Compact
@@ -50,11 +50,7 @@ Local Open Scope list_scope.
 
 (** * 1. Finite meets along a list *)
 
-Fixpoint list_meet {X A : Type} (V : A -> X -> HProp) (l : list A) : X -> HProp
-  := match l with
-     | nil => ⊤
-     | cons a m => V a ⊓ list_meet V m
-     end.
+(** Hierarchy/LatticeHom's [list_meet], in the lattice [X -> HProp]. *)
 
 Lemma list_meet_proj {X A : Type} (V : A -> X -> HProp) (l : list A) (x : X)
   (m : list_meet V l x) (a : A) (i : InList a l)

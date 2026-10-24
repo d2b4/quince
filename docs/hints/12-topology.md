@@ -1004,3 +1004,22 @@ Hausdorff case can use. Each is one batch.
 and 73, the LaTeX source and the rendered pages; Definition 3.38 and
 Proposition 3.13 in the extracted text only; nLab "prime ideal theorem"
 (text); Johnstone not read; the statements typechecked at `05b6a89`.
+
+**Landed Stone (a), 2026-10-24.** Steps 1–6. `Hierarchy/LatticeHom`
+has `IsBoundedLatticeHom` (fields `latticehom_meet`, `_join`, `_top`,
+`_bot`), `latticehom_compl`, `latticehom_compl_bool`, the general
+`list_meet` (CompactProductTop's meets of subsets are now its instance
+at `X -> HProp`), `latticehom_list_meet_true` and `_false`, and
+`HasPrimeFilters` in the shape above. `Topology/Stone` has
+`stone_space`, `stone_basic`, the instances `open_stone`,
+`isboundedlatticehom_stone`, `isbase_stone_basic`, `istopology_stone`,
+`ishausdorff_stone` (under `ExcludedMiddle`), and `stone_compl`,
+`stone_basic_compl`, `closed_stone_basic`, `path_stone`,
+`stone_separate`, `stone_le`, `stone_injective`, `compact_stone`. The
+row's (b) is step 7, clopens are basic: with `compact_stone`, a clopen
+`U` is covered by the basic opens inside it and those inside its
+complement, and finitely many suffice; the join of the finitely many
+inside `U` has `U` as its basic open. Then step 8. The index type of
+`HasPrimeFilters` instantiated at a cover's refinement
+(`{i : I & {a : A & subset (stone_basic a) (U i)}}`) without universe
+trouble.

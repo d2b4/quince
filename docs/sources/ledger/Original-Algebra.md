@@ -143,6 +143,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Topology/Tietze.v` | original over `Topology/TietzeStep`, `RealSpace` and `Analysis/CauchyComplete` [128] |
 | `theories/Topology/RealSpaceMult.v` | original over `Topology/RealSpace` and `Analysis/Reciprocal` [129] |
 | `theories/Topology/TietzeUnbounded.v` | original over `Topology/Tietze`, `Urysohn` and `RealSpaceMult` [130] |
+| `theories/Topology/Stone.v` | original over `Hierarchy/LatticeHom`, `Topology/Base` and `Compact` [131] |
 | `theories/Algebra/RationalsLocalization.v` | original over `Algebra/LocalizationRec` and `Numbers/OfQ` [76] |
 | `theories/Algebra/RingUnits.v` | original [77] |
 | `theories/Algebra/Convex.v` | original over `Algebra/Submodule` [78] |
@@ -339,3 +340,4 @@ Notes:
 128. (the partial sums as the sequence, chosen by `HasDependentChoice (nat * (X -> R))`, within `(2/3)^n` of `f` on `A` and bounded by `1 - (2/3)^n`; their pointwise limit by `R_complete`, uniform, so continuous; the range `[-1, 1]` in place of Badzioch's `[a, b]`; Badzioch, Theorem 11.1, p. 71, and its proof, p. 73, read in the PDF's text; Tietze's theorem (a), 2026-10-24)
 129. (composition of a continuous real function on any space with a map of `R` continuous at each of its values, the preimage of an open a union over `R * R` of meets of level sets; absolute values, squares, products by polarization, reciprocals and quotients, as `RealContinuousMult` does on a metric space; Tietze's theorem (b), 2026-10-24)
 130. (`squash t = t / (1 + |t|)` in place of Badzioch's arbitrary homeomorphism of `R` with `(-1, 1)`, `unsquash s = s / (1 - |s|)` its inverse on `(-1, 1)`; the closed set where `|g1| ≥ 1`, which under `|g1| ≤ 1` is Badzioch's `g1⁻¹({-1, 1})`; Badzioch, Theorem 11.8 and its proof, p. 73, read on the rendered page; Tietze's theorem (b), 2026-10-24)
+131. (the Stone space of a Boolean algebra as its homomorphisms into `Bool`, Gehrke and van Gool's prime filters (Lemma 3.9) in place of ultrafilters (Definition 3.40); basic opens closed, Hausdorff under `ExcludedMiddle`; with `HasPrimeFilters`, `a ↦ â` injective (the injectivity half of Corollary 3.41) and the space compact, by refining a cover to basic opens in place of Proposition 3.13's Alexander subbase theorem; arXiv:2203.03286v5, pp. 54 and 73, read on the rendered pages; Stone's representation theorem (a), 2026-10-24)
