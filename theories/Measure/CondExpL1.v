@@ -29,15 +29,15 @@
     MeasurableReal, Measure, Borel, MeasurableMap, SigmaAlgebra,
     ExtendedReal; Numbers Linarith; Reals Axioms, Ring, Order,
     Inequalities; Hierarchy Operations, Notations, Orders;
-    HoTT Basics, Types, Truncations, ExcludedMiddle, Projective,
+  HoTT Basics, Types, Truncations, ExcludedMiddle, Hierarchy/Projective,
     Colimits.Quotient.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From Quince.Hierarchy Require Import Operations Notations Orders Projective.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure

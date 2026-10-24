@@ -33,13 +33,13 @@
     Bilinear, Module, ModuleHom; Numbers Linarith; Reals Axioms, Derived, Ring,
     Order, Inequalities, Abs, AbsTriangle; Hierarchy Operations,
     Notations, Orders, OrderedSquares; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Projective.
+  ExcludedMiddle, Hierarchy/Projective.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders
- OrderedSquares.
+ OrderedSquares Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Algebra Require Import Module ModuleHom Bilinear.
 From Quince.Analysis Require Import Sqrt.

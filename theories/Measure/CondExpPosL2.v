@@ -22,12 +22,12 @@
     L2Sub, LpSpace, LpIntegrable, IndicatorReal, MeasurableReal, MeasurableExtended,
     AlmostEverywhere, ExtendedSeries, ExtendedReal, Measure, Borel, MeasurableMap,
     SigmaAlgebra; Reals Axioms; Hierarchy Operations, Notations; HoTT
-    Basics, Types, Truncations, ExcludedMiddle, Projective.
+  Basics, Types, Truncations, ExcludedMiddle, Hierarchy/Projective.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective.
-From Quince.Hierarchy Require Import Operations Notations.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import Operations Notations Projective.
 From Quince.Reals Require Import Axioms.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure MeasurableExtended
   MeasurableReal AlmostEverywhere IndicatorReal LpIntegrable LpSpace L2Sub CondExpL2 CondExpSets CondExpPos

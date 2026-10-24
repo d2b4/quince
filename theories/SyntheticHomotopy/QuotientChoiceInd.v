@@ -14,13 +14,14 @@
 
     Layer: SyntheticHomotopy.
     Dependencies: SyntheticHomotopy QuotientChoice; HoTT Basics, Types,
-    Universes.HSet, Truncations.Core, Colimits.Quotient, Projective.
+  Universes.HSet, Truncations.Core, Colimits.Quotient, Hierarchy/Projective.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Universes.HSet Truncations.Core
-  Colimits.Quotient Projective.
+  Colimits.Quotient.
+From Quince.Hierarchy Require Import Projective.
 From Quince.SyntheticHomotopy Require Import QuotientChoice.
 
 (** Under set-level choice on [I], a function out of

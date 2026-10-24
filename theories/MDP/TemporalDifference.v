@@ -28,14 +28,14 @@
     SigmaAlgebra; Analysis Sequences, ProductDivergent, FiniteArgmax;
     Hierarchy Operations, Notations, Orders, HPropLattice, Subsets, RangeSum;
     Reals Axioms, Derived, Ring, Order, Abs; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Projective, Spaces.Nat, Spaces.Finite.
+  ExcludedMiddle, Hierarchy/Projective, Spaces.Nat, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
-  Projective Spaces.Nat.Core.
+  Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
-  Operations Notations Orders HPropLattice Subsets RangeSum.
+  Operations Notations Orders HPropLattice Subsets RangeSum Projective.
 From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Reals Require Import Axioms Derived Ring Order Abs.
 From Quince.Analysis Require Import Sequences ProductDivergent FiniteArgmax.

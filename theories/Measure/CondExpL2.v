@@ -27,13 +27,13 @@
     InnerProduct; Topology InnerNorm, Hilbert, Parallelogram,
     OrthoProjection; Numbers Linarith; Reals Axioms, Derived, Order,
     Inequalities; Algebra Module; Hierarchy Operations, Notations,
-    Orders; HoTT Basics, Types, ExcludedMiddle, Projective.
+  Orders; HoTT Basics, Types, ExcludedMiddle, Hierarchy/Projective.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle Projective.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From HoTT Require Import Basics Types ExcludedMiddle.
+From Quince.Hierarchy Require Import Operations Notations Orders Projective.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module.

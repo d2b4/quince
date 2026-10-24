@@ -20,12 +20,12 @@
     Integrable, AlmostEverywhere, ProductSigma, ProductMeasure,
     SigmaFinite, ProductSigmaFinite, ProductSigmaUnique, Tonelli,
     IteratedIntegrable; Reals Axioms; Hierarchy Operations, Notations;
-    HoTT Basics, Types, ExcludedMiddle, Projective.
+  HoTT Basics, Types, ExcludedMiddle, Hierarchy/Projective.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle Projective.
-From Quince.Hierarchy Require Import Operations Notations.
+From HoTT Require Import Basics Types ExcludedMiddle.
+From Quince.Hierarchy Require Import Operations Notations Projective.
 From Quince.Reals Require Import Axioms.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap ExtendedReal Measure Integrable
   AlmostEverywhere ProductSigma ProductMeasure SigmaFinite ProductSigmaFinite ProductSigmaUnique

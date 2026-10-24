@@ -33,16 +33,16 @@
     SigmaAlgebra, ExtendedReal; Algebra Module, ModuleHom, FreeModule,
     FreeModuleRec, Matrix, MatrixRing; Reals Axioms, Derived, Order; Hierarchy
     Operations, Notations, Orders, HPropLattice, Subsets; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Projective, Hierarchy/FinSets,
+  Types, Truncations, ExcludedMiddle, Hierarchy/Projective, Hierarchy/FinSets,
     Colimits.Quotient.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
-  Projective Colimits.Quotient.
+  Colimits.Quotient.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  HPropLattice Subsets.
+  HPropLattice Subsets Projective.
 From Quince.Reals Require Import Axioms Derived Order.
 From Quince.Algebra Require Import Module ModuleHom FreeModule FreeModuleRec Matrix MatrixRing.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure

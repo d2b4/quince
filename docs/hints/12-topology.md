@@ -290,8 +290,9 @@ Theorem baire_closed `{ExcludedMiddle} `{HasDependentChoice (nat * (X * R))} (h 
 **Obstacles.**
 
 - No dependent choice exists in Quince or in Coq-HoTT (`grep` for
-  `DependentChoice`; Coq-HoTT has `HasOChoice` in `Projective` and the
-  global axiom `Sets.AC.Choice`, which Quince does not use).
+  `DependentChoice`; Quince has `HasOChoice` in `Hierarchy/Projective`,
+  re-proved from Coq-HoTT, and Coq-HoTT the global axiom
+  `Sets.AC.Choice`, which Quince does not use).
   `HasDependentChoice` is a new hypothesis class; adding it is a
   hierarchy decision for the planning session. Urysohn's lemma below
   reuses it.

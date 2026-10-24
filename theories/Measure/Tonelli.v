@@ -20,12 +20,12 @@
     MeasurableExtended, Integral, ProductSigma, ProductMeasure,
     ProductUnique, SigmaFinite, ProductSigmaFinite, ProductSigmaUnique,
     IteratedIntegral; Hierarchy Operations, Notations, HPropLattice,
-    Subsets; HoTT Basics, Types, ExcludedMiddle, Projective.
+  Subsets; HoTT Basics, Types, ExcludedMiddle, Hierarchy/Projective.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle Projective.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
+From HoTT Require Import Basics Types ExcludedMiddle.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap ExtendedReal Measure
   MeasurableExtended Integral ProductSigma ProductMeasure ProductUnique SigmaFinite
   ProductSigmaFinite ProductSigmaUnique IteratedIntegral.

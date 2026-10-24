@@ -32,14 +32,14 @@
     Linarith; Reals Axioms, Derived,
     Inequalities; Hierarchy Operations, Notations,
     Orders, RangeSum; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Projective, Quotient, Spaces.Nat.
+  ExcludedMiddle, Hierarchy/Projective, Quotient, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Colimits.Quotient
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Colimits.Quotient
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Projective.
 From Quince.Reals Require Import Axioms Derived Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences ProductDivergent HarmonicSeries SquareSums.

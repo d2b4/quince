@@ -26,12 +26,12 @@
     Borel, Integrable, SigmaAlgebra; Analysis Derivatives, Sequences; Reals
     Axioms, Derived, Ring, Order, Inequalities, Abs, Dist; Numbers Linarith;
     Hierarchy Operations, Notations, Orders, RangeSum; HoTT
-    Basics, Types, Truncations, ExcludedMiddle, Projective.
+  Basics, Types, Truncations, ExcludedMiddle, Hierarchy/Projective.
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Integrable.
 From Quince.Analysis Require Import Derivatives Sequences.

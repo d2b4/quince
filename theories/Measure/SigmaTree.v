@@ -22,13 +22,13 @@
     Dependencies: Dynkin, PiLambda, SigmaGenerated, SigmaAlgebra;
     Hierarchy Operations, Notations, HPropLattice, Subsets; HoTT Basics,
     Types, Types.WType, Truncations, Universes.TruncType, ExcludedMiddle,
-    Projective.
+  Hierarchy/Projective.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Types.WType Truncations.Core Universes.TruncType
-  ExcludedMiddle Projective.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
+  ExcludedMiddle.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective.
 From Quince.Measure Require Import SigmaAlgebra SigmaGenerated PiLambda Dynkin.
 
 Local Open Scope hierarchy_scope.

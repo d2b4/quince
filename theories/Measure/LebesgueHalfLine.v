@@ -25,14 +25,13 @@
     Inequalities, MinMax, Sum; Hierarchy Operations, Notations, Orders,
     RangeSum, HPropLattice, CompleteLattice, Subsets; HoTT
     Basics, Types, Truncations, Universes.TruncType, ExcludedMiddle,
-    Projective.
+  Hierarchy/Projective.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
-  Projective.
+From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum
- HPropLattice CompleteLattice Subsets OrderedSquares.
+ HPropLattice CompleteLattice Subsets OrderedSquares Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Sum.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.

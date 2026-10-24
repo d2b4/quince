@@ -27,15 +27,15 @@
     Measure, ExtendedSeries, ExtendedReal, Borel, MeasurableMap, SigmaAlgebra;
     Combinatorics FiniteSum, FiniteSumRing; Reals Axioms, Order, Abs;
     Hierarchy Operations, Notations, Orders, HPropLattice, Subsets; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Projective, Quotient,
+  Types, Truncations, ExcludedMiddle, Hierarchy/Projective, Quotient,
     Spaces.Nat, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
-  Projective Colimits.Quotient Spaces.Nat.Core.
+  Colimits.Quotient Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
-  Operations Notations Orders HPropLattice Subsets.
+  Operations Notations Orders HPropLattice Subsets Projective.
 From Quince.Reals Require Import Axioms Order Abs.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure MeasurableReal

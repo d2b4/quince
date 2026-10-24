@@ -31,13 +31,13 @@
     SimpleFunction, MeasurableExtended, Measure, ExtendedSeries, Borel,
     MeasurableMap, SigmaAlgebra, ExtendedReal; Reals Axioms; Hierarchy
     Operations, Notations, Orders, HPropLattice; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Projective.
+  Truncations, ExcludedMiddle, Hierarchy/Projective.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Projective.
 From Quince.Reals Require Import Axioms.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure MeasurableExtended
   ExtendedSeries SimpleFunction SimpleIntegral SimpleApproximation Integral IntegralAdditive Integrable

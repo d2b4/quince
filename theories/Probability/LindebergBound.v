@@ -35,12 +35,12 @@
     IndicatorReal, Borel, SigmaAlgebra; Analysis Derivatives; Reals
     Axioms, Derived, Ring, Order, Inequalities, Abs; Numbers Linarith;
     Hierarchy Operations, Notations, Orders, RangeSum; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Spaces.Nat.Core, Projective.
+  Types, Truncations, ExcludedMiddle, Spaces.Nat.Core, Hierarchy/Projective.
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core Projective.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable
   IntegrableSets IndicatorReal.

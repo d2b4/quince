@@ -10,10 +10,9 @@
     Spaces.Finite.Finite, lines 148–232; the Coq-HoTT contributors.
     The module is outside the closed core of Coq-HoTT
     (docs/standards/kernel.md); the proofs are upstream's, over the
-    kernel's Basics, Types, Truncations, Modalities and Projective and
-    Quince's Hierarchy/Fin and Combinatorics/FiniteType. [HasChoice] and
-    [IsProjective] are the kernel's Projective, which section 32's row
-    Projective types re-proves.
+    kernel's Basics, Types, Truncations and Modalities and Quince's
+    Hierarchy/Fin, Hierarchy/Projective and Combinatorics/FiniteType.
+    [HasChoice] and [IsProjective] are Hierarchy/Projective's.
 
     Contents:
     1. Decidability
@@ -23,15 +22,15 @@
 
     Layer: Combinatorics.
     Dependencies: HoTT Basics, Types, Truncations.Core,
-    Modalities.ReflectiveSubuniverse, Projective;
+  Modalities.ReflectiveSubuniverse, Hierarchy/Projective;
     Hierarchy Fin; Combinatorics FiniteType.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core
-  Modalities.ReflectiveSubuniverse Projective.
-From Quince.Hierarchy Require Import Fin.
+  Modalities.ReflectiveSubuniverse.
+From Quince.Hierarchy Require Import Fin Projective.
 From Quince.Combinatorics Require Import FiniteType.
 
 Local Open Scope path_scope.

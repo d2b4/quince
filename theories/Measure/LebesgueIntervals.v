@@ -18,13 +18,13 @@
     RealMetric, CompactInterval; Reals Axioms, Derived, Ring, Order,
     Inequalities, MinMax; Hierarchy Operations, Notations, Orders,
     HPropLattice, Subsets; HoTT Basics, Types, ExcludedMiddle,
-    Projective.
+  Hierarchy/Projective.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle Projective.
+From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice
- Subsets.
+ Subsets Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
 From Quince.Topology Require Import RealMetric CompactInterval.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel IntervalLength ExtendedReal ExtendedSeries

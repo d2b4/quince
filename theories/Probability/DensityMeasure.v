@@ -30,13 +30,13 @@
     Sequences, Integral, ImproperLine; Numbers Linarith; Reals Axioms, Derived,
     Ring, Order, Inequalities, Abs, Dist, Archimedean; Hierarchy
     Operations, Notations, Orders, HPropLattice, Subsets;
-    HoTT Basics, Types, Truncations, ExcludedMiddle, Projective,
+  HoTT Basics, Types, Truncations, ExcludedMiddle, Hierarchy/Projective,
     Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Integral ImproperLine.

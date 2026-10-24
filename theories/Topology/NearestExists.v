@@ -11,7 +11,7 @@
 
     The proof chooses the sequence from the mere existence of each
     term, so it takes countable choice for families of sets, the
-    kernel's [HasTrChoice 0 nat] (Coq-HoTT's Projective), as a section
+    [HasTrChoice 0 nat] (Hierarchy/Projective), as a section
     hypothesis, beside [ExcludedMiddle] for the infimum and for
     [closed_lim].
 
@@ -34,14 +34,14 @@
     Convex; Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
     Archimedean, Completeness; Hierarchy Operations, Notations, Orders,
     OrderedSquares, HPropLattice, Subsets; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Projective, Spaces.Nat.
+  Truncations, ExcludedMiddle, Hierarchy/Projective, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
- OrderedSquares HPropLattice Subsets.
+ OrderedSquares HPropLattice Subsets Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Completeness.
 From Quince.Algebra Require Import Module Convex.
 From Quince.Analysis Require Import Sequences IntervalCover.

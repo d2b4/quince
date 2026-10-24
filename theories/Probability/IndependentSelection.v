@@ -41,12 +41,13 @@
     Integrable, MeasurableReal, MeasurableMap, Borel, SigmaAlgebra;
     Reals Axioms, Ring; Hierarchy Operations, Notations,
     BoundedLattice, HPropLattice, Subsets, RangeSum; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Spaces.Nat.Core, Projective.
+  Types, Truncations, ExcludedMiddle, Spaces.Nat.Core, Hierarchy/Projective.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core Projective.
-From Quince.Hierarchy Require Import Operations Notations BoundedLattice HPropLattice Subsets RangeSum.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Operations Notations BoundedLattice HPropLattice Subsets RangeSum
+  Projective.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable
   FiniteMeasure PiLambda SigmaGenerated MeasureUnique.

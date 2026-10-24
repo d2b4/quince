@@ -89,7 +89,7 @@ Pointed/pModality	62	loaded
 Pointed/pSect	54	loaded
 Pointed/pSusp	273	loaded
 Pointed/pTrunc	161	loaded
-Projective	151	imported
+Projective	151	-
 Spaces/BAut/Bool	392	-
 Spaces/BAut/Bool/IncoherentIdempotent	45	-
 Spaces/BAut/Cantor	164	-

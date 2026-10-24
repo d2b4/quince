@@ -46,15 +46,15 @@
     ProductDivergent, Series, Sequences; Reals Axioms, Ring, Order, Abs,
     MinMax; Hierarchy Operations, Notations, Orders,
     HPropLattice, Subsets, RangeSum; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Projective, Quotient, Spaces.Nat.
+  ExcludedMiddle, Hierarchy/Projective, Quotient, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Colimits.Quotient
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Colimits.Quotient
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
- RangeSum.
+ RangeSum Projective.
 From Quince.Reals Require Import Axioms Ring Order Abs MinMax.
 From Quince.Analysis Require Import Sequences Series ProductDivergent.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure

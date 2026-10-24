@@ -31,13 +31,13 @@
     InnerNorm, Hilbert, CompleteMetric; Algebra Module; Analysis
     RealPower; Numbers Linarith; Reals Axioms, Derived, Order, Inequalities;
     Hierarchy Operations, Notations, Orders; HoTT Basics, Types,
-    ExcludedMiddle, Projective, Colimits.Quotient.
+  ExcludedMiddle, Hierarchy/Projective, Colimits.Quotient.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle Projective Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From HoTT Require Import Basics Types ExcludedMiddle Colimits.Quotient.
+From Quince.Hierarchy Require Import Operations Notations Orders Projective.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import RealPower.

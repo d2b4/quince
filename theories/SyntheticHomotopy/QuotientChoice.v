@@ -9,8 +9,7 @@
     Colimits.Quotient.Choice (lines 1–168); the Coq-HoTT contributors. The module is
     outside the closed core of Coq-HoTT (docs/standards/kernel.md), so
     it is re-proved here, over the kernel's set quotients
-    (Colimits.Quotient) and Projective's [HasTrChoice], a module
-    outside the core that Quince still imports.
+    (Colimits.Quotient) and Hierarchy/Projective's [HasTrChoice].
 
     Contents:
     1. Quotient choice
@@ -19,13 +18,14 @@
 
     Layer: SyntheticHomotopy.
     Dependencies: HoTT Basics, Types, Universes.HSet, Truncations.Core,
-    Colimits.Quotient, Projective.
+  Colimits.Quotient, Hierarchy/Projective.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Universes.HSet Truncations.Core
-  Colimits.Quotient Projective.
+  Colimits.Quotient.
+From Quince.Hierarchy Require Import Projective.
 
 (** * 1. Quotient choice *)
 

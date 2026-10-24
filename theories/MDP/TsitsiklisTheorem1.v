@@ -37,15 +37,15 @@
     Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
     MinMax; Hierarchy Operations, Notations, Orders,
     RangeSum; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Projective, Quotient, Spaces.Nat, Spaces.Finite.
+  Hierarchy/Projective, Quotient, Spaces.Nat, Spaces.Finite.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
-  Projective Colimits.Quotient Spaces.Nat.Core.
+  Colimits.Quotient Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
-  Operations Notations Orders RangeSum.
+  Operations Notations Orders RangeSum Projective.
 From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.

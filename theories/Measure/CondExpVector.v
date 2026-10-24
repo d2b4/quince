@@ -34,14 +34,13 @@
     MeasurableReal, Measure, Borel, MeasurableMap, SigmaAlgebra,
     ExtendedReal; Algebra FreeModule; Reals Axioms; Hierarchy
     Operations, Notations; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Projective, Spaces.Finite.
+  ExcludedMiddle, Hierarchy/Projective, Spaces.Finite.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
-  Projective.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import FinSets Operations Notations Projective.
 From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import FreeModule.

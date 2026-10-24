@@ -36,15 +36,15 @@
     Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Hierarchy Operations,
     Notations, Orders, HPropLattice, Subsets, RangeSum,
     OrderedSquares; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Projective, Quotient.
+  Hierarchy/Projective, Quotient.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
- RangeSum OrderedSquares.
+ RangeSum OrderedSquares Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.LinearAlgebra Require Import InnerProduct.

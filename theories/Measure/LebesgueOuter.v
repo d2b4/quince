@@ -28,14 +28,14 @@
     Hierarchy Operations, Notations, Orders, Ring, Monoid,
     RangeSum, DiagonalSum, HPropLattice, CompleteLattice, Subsets; HoTT
     Basics, Types, Truncations, Universes.TruncType, ExcludedMiddle,
-    Projective, Spaces.Nat.
+  Hierarchy/Projective, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle
-  Projective Spaces.Nat.Core.
+  Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Ring Monoid RangeSum
- DiagonalSum HPropLattice CompleteLattice Subsets OrderedSquares.
+ DiagonalSum HPropLattice CompleteLattice Subsets OrderedSquares Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.

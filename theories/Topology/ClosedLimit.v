@@ -24,14 +24,14 @@
     Archimedean; Hierarchy Operations,
     Notations, Orders,
     HPropLattice, Subsets; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Projective, Spaces.Nat.
+  ExcludedMiddle, Hierarchy/Projective, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders
- HPropLattice Subsets.
+ HPropLattice Subsets Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.

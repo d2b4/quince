@@ -35,14 +35,14 @@
     SigmaAlgebra, ExtendedReal; Numbers Linarith; Reals Axioms, Derived, Ring,
     Order, Inequalities; Hierarchy Operations, Notations, Orders,
     HPropLattice, Subsets; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Projective, Spaces.Nat.Core, Colimits.Quotient.
+  ExcludedMiddle, Hierarchy/Projective, Spaces.Nat.Core, Colimits.Quotient.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core Colimits.Quotient.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure

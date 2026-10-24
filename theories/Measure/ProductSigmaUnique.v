@@ -22,12 +22,12 @@
     DisjointDifferences, Integral, ChangeOfVariables, ProductSigma,
     ProductMeasure, ProductUnique, SigmaFinite, ProductSigmaFinite;
     Hierarchy Operations, Notations, HPropLattice, Subsets; HoTT
-    Basics, Types, Truncations, ExcludedMiddle, Projective, Spaces.Nat.
+  Basics, Types, Truncations, ExcludedMiddle, Hierarchy/Projective, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
+From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets Projective.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap ExtendedReal Measure
   DisjointDifferences Integral ChangeOfVariables ProductSigma ProductMeasure ProductUnique
   SigmaFinite ProductSigmaFinite.
