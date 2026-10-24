@@ -57,6 +57,16 @@ class ParseTest(unittest.TestCase):
         self.assertEqual(rs.skipped(STDERR), ["Quince.Measure.Fubini"])
 
 
+class UniversesTest(unittest.TestCase):
+    def test_a_long_universe_list_becomes_its_count(self):
+        out = "freeze@{u u0 u1 u2\nu3 u4 u5} :\nforall x, x = x\nFinished transaction in 0. secs\n"
+        self.assertEqual(rs.answers(out)[0].lines, ["freeze@{… 7 universes} :", "forall x, x = x"])
+
+    def test_a_short_list_and_one_with_constraints(self):
+        self.assertEqual(rs.short_universes("seq_update@{u} :"), "seq_update@{u} :")
+        self.assertEqual(rs.short_universes("f@{u u0 u1 u2 u3 | u < u0} :"), "f@{… 5 universes} :")
+
+
 class ReportTest(unittest.TestCase):
     def test_each_query_gets_its_answer_or_its_error(self):
         text, status = rs.report(QUERIES, rs.answers(STDOUT), rs.errors(STDERR), rs.skipped(STDERR), 0, 40)

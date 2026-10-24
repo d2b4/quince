@@ -20,6 +20,7 @@ stopped the search; 137 if the memory cap did.
 """
 
 import argparse
+import re
 import shutil
 import subprocess
 import sys
@@ -37,6 +38,12 @@ _DONE = "Finished transaction in "
 _FAILED = "Finished failing transaction in "
 _PROMPT = "Rocq < "
 _NOISE = ("[Loading ML file", "Welcome to Rocq", "Skipping rcfile")
+# A universe-polymorphic declaration prints its universe list first, as
+# `name@{u u0 ... u302}`: on 2026-10-23 one such list took 18 of the 40
+# lines shown and cut the statement after it. A longer list than this
+# becomes its count.
+SHORT_UNIVERSES = 4
+_UNIVERSES = re.compile(r"@\{([\w.'\s]*?)(\|[^{}]*)?\}")
 
 
 @dataclass(frozen=True)
@@ -74,12 +81,21 @@ def script(preamble: str, modules: list[str], queries: list[str]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def short_universes(text: str) -> str:
+    def count(m: re.Match) -> str:
+        names = m.group(1).split()
+        return m.group(0) if len(names) <= SHORT_UNIVERSES else f"@{{… {len(names)} universes}}"
+
+    return _UNIVERSES.sub(count, text)
+
+
 def answers(stdout: str) -> list[Answer]:
-    """Each query that finished, in order, with what it printed."""
+    """Each query that finished, in order, with what it printed, long
+    universe lists shortened."""
     found, cur = [], []
     for line in stdout.replace(_PROMPT, "").splitlines():
         if line.startswith((_DONE, _FAILED)):
-            found.append(Answer(line.startswith(_DONE), cur))
+            found.append(Answer(line.startswith(_DONE), short_universes("\n".join(cur)).splitlines()))
             cur = []
         elif not line.startswith(_NOISE) and (line.strip() or cur):
             cur.append(line)
