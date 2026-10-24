@@ -72,6 +72,11 @@ entry when the tool is fixed so that the trap is gone.
   linarith` for `6`, while `linarith` proves `0 ≤ 6` as written
   (2026-10-24). A path `x <> 0` converts by
   `Reciprocal.neq_not_Req` (2026-10-21).
+- A proof copied from one at `100` and `10` (`OptimalSampleBudget`'s
+  `plugin_opt_value_eps`) did not finish at `1600` and `40` within 60
+  seconds; restated with `100` and `ε/4` it took under a second. Keep
+  numerals in ring and field steps small and scale afterwards
+  (2026-10-24, `MDP/RuleSampleBudget`'s `loss_radius_le`).
 
 ## Notations
 
@@ -584,6 +589,17 @@ entry when the tool is fixed so that the trap is gone.
   dune and read the error (2026-10-24).
 
 ## Other tactics
+
+- Passing a hypothesis `hω : ~ E δ ω`, with `E` a definition that
+  unfolds to a lemma's event at its parameters, straight to that lemma
+  in `pose proof (lemma ... ω hω ...)` did not finish within 45
+  seconds, though every explicit argument was given. First
+  `assert (hω' : ~ <the lemma's event> ω) by exact hω` (0.1 seconds),
+  then pass `hω'` (2026-10-24, `MDP/RuleSampleBudget`'s
+  `greedy_iterate_level`).
+- `repeat apply Rmult_le_pos` on `0 ≤ x * g` with `g` a `set` variable
+  unfolds `g` and splits it as well; give the product's proof term
+  (2026-10-24).
 
 - In a file that imports Stdlib's `Setoid`, the term `transitivity a b`
   for two `≤` facts in `[0, ∞]` elaborates against Stdlib's relation

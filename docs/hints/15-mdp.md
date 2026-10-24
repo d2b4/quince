@@ -581,6 +581,21 @@ probability bounds. What remains of theorem 2: choose `L`, `τ₁`, `τ`,
 make `γk/(1 - γ) ≤ 1/2`, and pass to Q-values by one step of `t`
 (`‖Q^σ - Q*‖ ≤ γ‖V^σ - V*‖`).
 
+**Landed (b4d)** (2026-10-24). `MDP/RuleSampleBudget`, the plan above.
+`rule_budget_event δ` is `rule_loss_event` at (b3a)'s radii for
+`budget_level (δ/2) = ln(12M/δ)` and at `k = √(2L'/N)`, `L' =
+rule_level δ = ln(4K/δ)`; `prob_rule_budget_event` is `δ/2 + δ/2`.
+Off it, `rule_factor_le` (`N ≥ 8γ²β²L'`) makes the factor at most `2`
+(`half_factor_le`), `var_dev_bound_shift` and `shift_le` (`N ≥ β³L`)
+put the main term within `c₀ + 2g`, and `budget_bound_le` is `c₀`, so
+`greedy_iterate_level` gives `4·10ρβ^{3/2}√(L/N) + 12γᵐρβ²`;
+`greedy_iterate_budget` and `_count` (with `pow_le_of_count`) give
+`2ε` in values and, by `act_value_dist`, in Q-values. Theorem 2's
+statement (p. 7) has `ε < c'₁√(β/(γ|X|))` to fold the second condition
+on `N` into the budget; here both stay hypotheses, and `L'` is of
+order `|X| log |A| + log(M/δ)`. What remains of (b): theorem 3, the
+lower bound (stated p. 7, proved from p. 18).
+
 ## Policy gradient (b2a′)
 
 **Statements.** Mei, Xiao, Szepesvári and Schuurmans, "On the global
