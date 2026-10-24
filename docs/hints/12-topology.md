@@ -854,6 +854,17 @@ real functions on any space (composition with maps of `R`, as
 `RealContinuousMult` does on a metric space, now that `RealSpace` has
 sums), and the homeomorphism `t ↦ t / (1 + |t|)` of `R` with `(-1, 1)`.
 
+**Landed Tietze (b), 2026-10-24.** `Topology/RealSpaceMult` has
+`continuous_space_comp`: a continuous `f : X -> R` composed with a map
+of `R` continuous at each value of `f` (`continuity_pt`), the preimage
+being a union over `R * R` of level-set intervals; then `_abs`, `_sq`,
+`_mult` (polarization), `_inv` and `_div`. `TietzeUnbounded` fixes the
+homeomorphism as `squash t = t / (1 + |t|)` with `unsquash s = s / (1 -
+|s|)` (`unsquash_squash`); `tietze_open_interval` is 11.8's first
+paragraph, with `B = {1 ≤ |g1|}`, and `tietze` has (a)'s hypotheses.
+`IsTopology R` is not a global instance: a section that needs it
+declares `istopology_metric Rdist` locally.
+
 ## Stone's representation theorem
 
 **Statements.** Gehrke and van Gool, arXiv:2203.03286v5:
