@@ -67,9 +67,7 @@ Section Stone.
   Lemma stone_basic_meet (a b : A) (p : stone_space)
     : stone_basic (a ⊓ b) p <-> (stone_basic a p * stone_basic b p)%type.
   Proof.
-    cbn. rewrite latticehom_meet.
-    destruct (p.1 a), (p.1 b); split; try (intros [u v]; exact (ap011 andb u v));
-      intro e; try discriminate e; split; reflexivity.
+    cbn. rewrite latticehom_meet. exact (andb_true_iff _ _).
   Qed.
 
   Global Instance isbase_stone_basic : IsBase stone_basic.

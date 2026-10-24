@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-24, when Sample complexity (b4d) landed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-24, when S1-10 was fixed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -773,17 +773,6 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S1-10** (review of section 1, 2026-10-24). `Hierarchy/Operations`
-  makes `andb` Bool's meet and `Hierarchy/Lattice` makes Bool a
-  lattice, but nothing in `Hierarchy/` says that `andb a b = true`
-  gives `a = true` and `b = true`. Three files prove it locally:
-  `Numbers/LinearForm` (`andb_true`), `Combinatorics/HallRemove`
-  (`andb_true_both`) and `Algebra/SubgroupLattice` (`andb_true_iff`,
-  with the converse), with 27 uses in nine files; `Topology/Stone`
-  inlines the case split instead of adding a fourth (a backlog line
-  until this review). Fix, one batch: one lemma and its converse
-  beside Bool's lattice in `Hierarchy/`, and the three local lemmas
-  removed and their uses switched.
 - **S1-11** (review of section 1, 2026-10-24). `Hierarchy/Subsets`
   gives the subsets their joins and `sup` but no finite union of a
   sequence up to `n`, so two files define it with the same body:

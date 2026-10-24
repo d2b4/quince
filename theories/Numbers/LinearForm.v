@@ -25,7 +25,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List Operations Notations Orders Monoid
+From Quince.Hierarchy Require Import List Operations Notations Lattice Orders Monoid
   Group Ring Field.
 From Quince.Hierarchy Require Import OrderedRing OrderedField.
 From Quince.Numbers Require Import Int Rationals RationalsRing RationalsField OfQ.
@@ -81,11 +81,6 @@ Definition lf_mult (f g : LinForm) : LinForm
   := if coefs_zerob (lf_coefs f) then lf_scale (lf_const f) g
      else lf_scale (lf_const g) f.
 
-Lemma andb_true (a b : Bool) (e : andb a b = true) : (a = true) * (b = true).
-Proof.
-  destruct a, b; try exact (idpath, idpath);
-    exact (Empty_rec (false_ne_true e)).
-Qed.
 
 (** * 2. Ring identities *)
 

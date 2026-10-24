@@ -77,14 +77,6 @@ Section SubgroupLattice.
 
   (** * 2. The meet *)
 
-  Lemma andb_true_iff (b c : Bool) : andb b c = true <-> (b = true) * (c = true).
-  Proof.
-    destruct b, c; split; intro h; try exact (idpath, idpath); try reflexivity;
-      try exact (Empty_rec (false_ne_true h)).
-    - exact (Empty_rec (false_ne_true (snd h))).
-    - exact (Empty_rec (false_ne_true (fst h))).
-    - exact (Empty_rec (false_ne_true (fst h))).
-  Qed.
 
   Global Instance meet_subgroupbool : Meet SubgroupBool.
   Proof.

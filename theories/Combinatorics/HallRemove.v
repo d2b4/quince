@@ -27,7 +27,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid.
+From Quince.Hierarchy Require Import FinSets Operations Notations Lattice Monoid.
 From Quince.Combinatorics Require Import ListSum FiniteSum SimpleGraph
   GraphDelete GraphWalks FinSubsets HallCondition.
 
@@ -50,8 +50,6 @@ Qed.
 
 Local Open Scope nat_scope.
 
-Lemma andb_true_both (a b : Bool) (h : andb a b = true) : (a = true) * (b = true).
-Proof. destruct a; [exact (idpath, h) | elim (false_ne_true h)]. Qed.
 
 (** * 1. Removing a member from one set *)
 
@@ -71,7 +69,7 @@ Example total_size_remove_ex
 Lemma remove_member_sub {m k : nat} (t : Fin m -> Fin k -> Bool) (i : Fin m)
   (y0 : Fin k) (j : Fin m) (y : Fin k) (h : remove_member t i y0 j y = true)
   : t j y = true.
-Proof. exact (fst (andb_true_both _ _ h)). Qed.
+Proof. exact (fst (andb_true _ _ h)). Qed.
 
 Lemma remove_member_other {m k : nat} (t : Fin m -> Fin k -> Bool) (i : Fin m)
   (y0 : Fin k) (j : Fin m) (y : Fin k) (d : j <> i)
@@ -168,15 +166,15 @@ Proof.
               (transport (fun n => _ <= n) (sum_fin_plus k _ _) (sum_fin_le_nat k _ _ _))).
     intro y. apply bool_nat_le_two.
     - intro q. destruct (fin_any_witness m _ q) as [x hx].
-      destruct (andb_true_both _ _ hx) as [hI ht]. unfold I in hI.
-      destruct (andb_true_both _ _ hI) as [h12 hn]. destruct (andb_true_both _ _ h12) as [h1' h2'].
+      destruct (andb_true _ _ hx) as [hI ht]. unfold I in hI.
+      destruct (andb_true _ _ hI) as [h12 hn]. destruct (andb_true _ _ h12) as [h1' h2'].
       assert (dx : x <> i).
       { intro p. destruct p. rewrite fin_eqb_refl in hn. exact (false_ne_true hn). }
       split; apply (fin_any_intro m _ x).
       + rewrite (remove_member_other t i y1 x y dx), h1', ht. reflexivity.
       + rewrite (remove_member_other t i y2 x y dx), h2', ht. reflexivity.
     - intro q. destruct (fin_any_witness m _ q) as [x hx].
-      destruct (andb_true_both _ _ hx) as [hU ht].
+      destruct (andb_true _ _ hx) as [hU ht].
       destruct (dec (x = i)) as [p | dx].
       + destruct p. destruct (dec (y = y1)) as [q1 | n1].
         * right. apply (fin_any_intro m _ x). rewrite a2. unfold remove_member.

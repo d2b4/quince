@@ -15,7 +15,7 @@
     2. Lattices [IsLattice] and the absorption-only constructor
     3. The classes are propositions
     4. Duality: swapping meet and join
-    5. Bool is a lattice
+    5. Bool is a lattice; its meet [andb] is [true] when both sides are
 
     Layer: Hierarchy.
     Dependencies: Operations, Notations, HoTT Basics, Types.
@@ -66,6 +66,16 @@ Section AbsorbConstructor.
   Proof.
     exact (ap (meet x) (jabsorb x x)^ @ mabsorb x (x ⊓ x)).
   Defined. (* computes: islattice_bool_computes reduces through it *)
+
+(** The meet of two Booleans is [true] exactly when both are. *)
+Lemma andb_true (a b : Bool) (e : andb a b = true) : (a = true) * (b = true).
+Proof. destruct a; [exact (idpath, e) | elim (false_ne_true e)]. Qed.
+
+Lemma andb_true_iff (a b : Bool) : andb a b = true <-> (a = true) * (b = true).
+Proof.
+  split; [exact (andb_true a b) |].
+  intros [p q]. exact (ap011 andb p q).
+Qed.
 
   Lemma join_idem_of_absorb (x : A) : x ⊔ x = x.
   Proof.

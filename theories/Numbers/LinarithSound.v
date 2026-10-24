@@ -25,7 +25,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List Operations Notations Orders Monoid
+From Quince.Hierarchy Require Import List Operations Notations Lattice Orders Monoid
   Ring Field.
 From Quince.Hierarchy Require Import OrderedRing OrderedField OrderedSquares.
 From Quince.Numbers Require Import Rationals OfQ LinearForm LinearTerm LinearConstraint.

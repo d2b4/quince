@@ -30,7 +30,7 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid.
+From Quince.Hierarchy Require Import FinSets Operations Notations Lattice Monoid.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
   FinSearch SimpleGraph GraphDelete GraphWalks FinSubsets FinSubsetsCard
   HallCondition HallRemove.
@@ -59,7 +59,7 @@ Local Open Scope nat_scope.
 Lemma nbhd_singleton_sub {m k : nat} (t : Fin m -> Fin k -> Bool) (j : Fin m)
   (y : Fin k) (h : nbhd t (fun x => fin_eqb x j) y = true) : t j y = true.
 Proof.
-  destruct (fin_any_witness m _ h) as [x hx]. destruct (andb_true_both _ _ hx) as [e ht].
+  destruct (fin_any_witness m _ h) as [x hx]. destruct (andb_true _ _ hx) as [e ht].
   unfold fin_eqb in e.
   destruct (dec (x = j)) as [p | _]; [destruct p; exact ht | elim (false_ne_true e)].
 Qed.
@@ -88,7 +88,7 @@ Proof.
   { refine (transport (fun n => _ <= n) (sum_fin_point (f i))
               (subset_size_le _ (fun y => fin_eqb y (f i)) _)).
     intros y q. destruct (fin_any_witness m _ q) as [x hx].
-    destruct (andb_true_both _ _ hx) as [hA ht].
+    destruct (andb_true _ _ hx) as [hA ht].
     assert (r : y = f i).
     { unfold A, fin_eqb in hA. destruct (dec (x = i)) as [e | _].
       - destruct e.
