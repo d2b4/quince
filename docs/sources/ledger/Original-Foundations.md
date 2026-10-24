@@ -239,6 +239,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/NumberTheory/TwoSquares.v` | original (Fermat's two-squares theorem for a prime with `p/2` even, from a square root of `−1` by `LegendreEuler` and Thue's lemma; statement from Mathlib `Nat.Prime.sq_add_sq` in `NumberTheory.SumTwoSquares`, read at `56a00585`, whose proof through the Gaussian integers is not followed) |
 | `theories/SyntheticHomotopy/HomotopyLESGroups.v` | original (the connecting map of the long exact sequence of homotopy groups a homomorphism from `π_2` on, as `ploops_fun` of a map, and the sequence exact as groups at its inner places; Coq-HoTT's `PiLES` stops at pointed sets) |
 | `theories/Hierarchy/DependentChoice.v` | original [161] |
+| `theories/Hierarchy/ClassicalOrderedField.v` | original [162] |
 
 Notes:
 
@@ -272,7 +273,7 @@ Notes:
 28. (`cut_lt` by a rational between, `cut_le` by inclusion of lower predicates, after the HoTT Book 11.2, statements only; irreflexive, transitive, cotransitive, partial order, rational cuts)
 29. (reciprocal lemmas on Q; `cut_inv_pos` for a cut above zero, after the HoTT Book 11.2, statement only; locatedness at the reciprocals)
 30. (operation and order instances on `Cut`; the abelian group, multiplicative monoid and commutative ring under Univalence; `Q_cut_plus`, `of_nat_cut`)
-31. (under the section hypotheses `ExcludedMiddle` and `Univalence`: trichotomy, the inverse by cases, a decidable field and an Archimedean strictly ordered ring; `Print Assumptions` shows only the kernel's gated axioms)
+31. (under the section hypotheses `ExcludedMiddle` and `Univalence`: trichotomy, the inverse, a decidable field and an Archimedean strictly ordered ring; since S2-13 (2026-10-24) an application of `Hierarchy/ClassicalOrderedField` to `CutsConstructiveField`, where it first built the inverse by cases on the cuts' own lemmas; `Print Assumptions` of `cuts_model` unchanged, only the kernel's gated axioms)
 32. (under `ExcludedMiddle`: completeness in the shape of `Reals/Completeness`; the bound's predicates decided to `Unit` or `Empty` to stay in the cuts' universe without resizing)
 33. (mixed transitivity, the sign of a difference, sums of positive elements, decidable paths from trichotomy, positivity of inverses; Mathlib's `lt_of_lt_of_le`, `sub_pos`, `inv_pos` for the statement list)
 34. (differences, monotone multiplication, the product of two non-negative increasing pairs (since S5-7), squares in an ordered field; Mathlib's `sub_nonneg`, `mul_self_nonneg`, `mul_self_eq_zero`, `abs_le_of_sq_le_sq`, `mul_le_mul` for the statement list), added 2026-10-18 for section 11's inner products
@@ -404,3 +405,4 @@ Notes:
 159. (coseparating families; well-powerings as families of monics, indexed in the hom universe, merely representing every monic; the intersection of all subobjects of the product of a coseparating family initial in a complete category, uniqueness by splitting the equalizer rather than Riehl's minimality, existence mere and then the centre; Adjoint functor theorems (c1), 2026-10-23)
 160. (monics under `d` those whose part in `C` is monic, preservation through the kernel pair taken under `d` by Lemma A.2 rather than through `G`'s image of it; the well-powering under `(c, f)` indexed by a representative and a factorisation of `f`; the coseparating family `(k j, f)` over every `f : d -> G (k j)`; the special adjoint functor theorem through the initial-object lemma under `d`, with no choice; Adjoint functor theorems (c2), 2026-10-23)
 161. (dependent choice as a hypothesis class over a carrier, as `HasTrChoice` is over its index in `Hierarchy/Projective`; its staged form from the class at `nat * A`, and countable choice from that; `Unit` an instance; the principle as the nLab page "dependent choice" (revision of 2025-12-10) states it; for section 12's Baire category theorem, 2026-10-24)
+162. (a constructive ordered field with a decidable `<` an `IsOrderedField`: the apartness from zero decided through `<`, the inverse the reciprocal there and zero elsewhere, `≤` products from `PseudoOrderedRing.pseudo_mult_nonneg`, trichotomy by deciding both strict orders and tightness; under `ExcludedMiddle` every constructive ordered field; the converse of `Hierarchy/DecidablePseudoOrder`; for S2-13, 2026-10-24)

@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-24, when the section 2 review recorded S2-13. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-24, when S2-13 was fixed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -53,7 +53,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Order predicates: `IsPreOrder`, `IsPartialOrder`, `IsTotalOrder`, `IsStrictOrder`, apartness | present | Quince `Hierarchy/Orders`, `Apartness`; re-proved from Coq-HoTT `Classes.interfaces.orders`, `abstract_algebra`. `OrderTheory/PartialOrder` refounded on `IsPartialOrder` since 2026-10-17 |
 | Semilattice and lattice predicates through Boolean and Heyting | present | Quince `Hierarchy/Lattice`, `LatticeOrder`, `BoundedLattice`, `Complement`, `DistributiveLattice`, `BooleanAlgebra`, `Exponential`, `Heyting`, with `HPropLattice` as the second instance; from UniMath `OrderTheory.Lattice.*` in the shape of Coq-HoTT `Classes.interfaces.abstract_algebra` |
 | Algebra predicates: semigroup, monoid, group, abelian group, semiring, ring, commutative ring, integral domain, field, decidable field | present | Quince `Hierarchy/Monoid` (over explicit operations), `Group`, `Ring`, `Field`, `DecField`; re-proved from Coq-HoTT `Classes.interfaces.abstract_algebra`, with Mathlib's noncommutative semiring and ring and its zero-product law; `Classes.theory.*` and UniMath `Algebra.*` remain sources for the theory of each |
-| Ordered algebra: ordered ring, ordered field, Archimedean field | present | Quince `Hierarchy/OrderedRing` (the ordered field with decidable trichotomy), with `Reals/Axioms` as the instance; re-proved from Coq-HoTT `Classes.interfaces.orders` in Mathlib's shape. The constructive ordered field of HoTT Book chapter 11 is `Hierarchy/ConstructiveOrderedField` since 2026-10-18, with these ordered fields as instances (`DecidablePseudoOrder`) |
+| Ordered algebra: ordered ring, ordered field, Archimedean field | present | Quince `Hierarchy/OrderedRing` (the ordered field with decidable trichotomy), with `Reals/Axioms` as the instance; re-proved from Coq-HoTT `Classes.interfaces.orders` in Mathlib's shape. The constructive ordered field of HoTT Book chapter 11 is `Hierarchy/ConstructiveOrderedField` since 2026-10-18, with these ordered fields as instances (`DecidablePseudoOrder`), and conversely (`ClassicalOrderedField`) |
 | Structure records derived from the predicates, one per structure | present | Quince `Hierarchy/OrderStructures`, `AlgebraStructures`; mechanical from the rows above |
 
 ## 2. Numbers (`theories/Numbers/`)
@@ -741,33 +741,14 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-Found by the fifth section 2 review (2026-10-24).
+No defect is open.
 
-- **S2-13. The classical field of the cuts built by hand beside the
-  constructive one.** `Numbers/CutsField` (158 lines, under
-  `ExcludedMiddle`) proves `isdecfield_cut`, `isstrictorderedring_cut`
-  and `cut_trichotomy` from the cuts' own lemmas, although
-  `CutsApart`, `CutsApartRing` and `CutsConstructiveField`, landed on
-  2026-10-23, make the cuts an `IsConstructiveOrderedField` without it.
-  `cut_mult_inv`'s case for a negative cut repeats
-  `CutsConstructiveField.cut_mult_recip`'s line for line, `cut_inv` is
-  `cut_recip` after deciding the apartness, and the strict ordered ring
-  restates what the full pseudo-order gives. The passage is general:
-  under `ExcludedMiddle`, a constructive ordered field whose apartness
-  is tight is an ordered field (inverse the reciprocal where `x ≶ 0`,
-  zero elsewhere; trichotomy by deciding both strict orders; `≤`
-  nonnegative products by `PseudoOrderedRing.pseudo_mult_nonneg`), the
-  converse of `Hierarchy/DecidablePseudoOrder`'s
-  `isconstructiveorderedfield_decidable`. Fixing it gains that theorem
-  for any constructive model and leaves `CutsField` an application of
-  it. Builds on it: `CutsModel` (the cuts a `RealsModel`), through
-  `isarchimedeanfield_cut`. Fix: state the passage in a Hierarchy file
-  over `ConstructiveOrderedField`, `PseudoOrderedRing` and
-  `OrderedRing` (Hierarchy may import HoTT's `ExcludedMiddle`), with an
-  example at a decidable field through `DecidablePseudoOrder`; derive
-  `isdecfield_cut`, `isstrictorderedring_cut` and `cut_trichotomy`
-  from it, keeping their statements and `cut_archimedean` for the
-  Archimedean field. One batch.
+S2-13, the finding of the fifth section 2 review (2026-10-24), was
+fixed on 2026-10-24: `Hierarchy/ClassicalOrderedField` makes a
+constructive ordered field with a decidable `<` an ordered field, and
+every one under `ExcludedMiddle`, the converse of
+`DecidablePseudoOrder`; `Numbers/CutsField` is its application to
+`CutsConstructiveField`, and `RationalsConstructive` computes with it.
 
 S13-7, the finding of the fourth section 13 review (2026-10-24), was
 fixed on 2026-10-24: `Measure/ExtendedReal` states `[0, ∞]`'s
