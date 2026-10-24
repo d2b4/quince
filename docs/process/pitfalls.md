@@ -238,6 +238,22 @@ entry when the tool is fixed so that the trap is gone.
   such as `measurable_fst` that is not an instance, `pose proof` it
   first. Unifying `g o f` against a lambda can otherwise run until the
   memory cap stops the build (2026-10-24).
+- `IsSigmaAlgebra` is not cumulative, so a σ-algebra eliminated into
+  from a generated one must have its values in exactly the universe the
+  generated one quantifies over. At the instance where
+  `LebesgueVec.ismeasure_lebesgue_vec` holds, `vec_generated` and the
+  Borel sets of `R` quantify over different universes, so one σ-algebra
+  cannot be the target of both eliminations; the failure shows only as
+  "Could not find an instance for IsMeasure (lebesgue_vec n)" or a
+  type mismatch with equal printed terms. Resize the target and read it
+  at two instances, converting through the proposition it resizes, as
+  `Measure/VecBoxUnique.generated_vec_box` does. Lemmas proved through
+  MeasurableReal on `Fin n -> R` (`measurable_real_plus` and the like)
+  fix `measurable_vec`'s universes the same way; for a coordinate map
+  compose `measurable_vec_coord` with a map on `R` instead. To find the
+  culprit, abstract one argument at a time as a `fun` binder in a
+  `pose proof` and see which abstraction makes it typecheck
+  (2026-10-24, Integration on `R`ⁿ (a3)).
 
 ## Instance search
 

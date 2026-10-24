@@ -550,6 +550,27 @@ the rendered page; Spivak not read; the statements typechecked at
 corollary) is not stated; `integral_box_continuous_S` is its step.
 Each file declares `open_vec` locally again, as `CompactBox` does.
 
+**Route taken for (a3) (2026-10-24).** `Measure/SigmaFiniteUnique`,
+`VecBoxUnique`, `LebesgueVecInvariant`. Step 6 was already present:
+`LebesgueTranslate.lebesgue_outer_reflect` and `IntegralTranslate`'s
+`lebesgue_translate` and `lebesgue_dilate`; `lebesgue_reflect` restates
+the reflection for `lebesgue`. Departures from the proposal above:
+
+- `is_vec_box` is a box with ordered ends or the empty set, so that it
+  is a π-system (`ispisystem_vec_box`, through `vec_box_meet` and
+  `vec_box_empty`); `measure_vec_unique`'s hypothesis is on ordered boxes.
+- `generated_vec_box` takes `vec_generated n E`, not `measurable_vec n E`.
+  It eliminates into the box σ-algebra resized (`box_generated`), and
+  converts that σ-algebra between two universes: `vec_generated`'s and
+  the Borel sets', which differ where `lebesgue_vec` is a measure
+  (`pitfalls.md`, Universes).
+- The translation is `vec_shift v x = x - v`, as `translate` is on `R`,
+  so `preimage (vec_shift v) E` is `E + v`; its coordinates are
+  measurable as composites with `measurable_translate`.
+- The integral forms, `lintegral_lebesgue_vec_translate`,
+  `integral_lebesgue_vec_permute` and the other two, are in
+  `LebesgueVecInvariant`, for step 9.
+
 ## The Radon–Nikodym theorem and the Lebesgue decomposition
 
 **Statements.** Axler, *Measure, Integration & Real Analysis* (Springer
