@@ -11,9 +11,12 @@ and a complex-valued function is a pair of real parts, packed in
 `Analysis/Complex`'s `C` as section 22's characteristic functions are
 (its hint, "Characteristic functions and Lévy's continuity theorem",
 defines `char_fn` from the expectations of `cos (t x)` and `sin (t x)`).
-Quince has no translation invariance of Lebesgue measure and no density
-of continuous functions in `Lᵖ`. Since 2026-10-22 both are rows of
-section 13, "Lebesgue measure on `R` (c)" and "Density in `Lᵖ`"; the
+Quince has no density of continuous functions in `Lᵖ`. Since 2026-10-22
+it and translation invariance are rows of section 13, "Lebesgue measure
+on `R` (c)" and "Density in `Lᵖ`"; (c) was split on 2026-10-24, and its
+(c1), translation invariance and `∫ f(x − t) dx = ∫ f`, landed in
+`Measure/LebesgueTranslate` and `IntegralTranslate`; (c2), dilations of
+integrals, is absent. The
 lemmas proposed for them below are a start on those rows, and several
 nodes here wait on them.
 

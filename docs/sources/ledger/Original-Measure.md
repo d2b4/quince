@@ -78,6 +78,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Measure/DisjointDifferences.v` | original over `Measure/FiniteMeasure` [69] |
 | `theories/Measure/ExtendedIncreasing.v` | original over `Measure/ExtendedSeries` and section 5's `MonotoneConvergence` [70] |
 | `theories/Measure/MeasureAgree.v` | original over `Measure/Integral` and `Integrable` [72] |
+| `theories/Measure/LebesgueTranslate.v` | original over `Measure/LebesgueOuter` and `OuterMeasure` [73] |
+| `theories/Measure/IntegralTranslate.v` | original over `Measure/LebesgueTranslate`, `LebesgueBorel` and `ChangeOfVariables` [74] |
 
 Notes:
 
@@ -153,3 +155,5 @@ Notes:
 70. (order reflection and injectivity of `of_real` on non-negative reals; an increasing non-negative sequence converges to `l` exactly when `of_real l` is the supremum of its terms, moved from `ExtendedLimits` on 2026-10-20; Folland, section 2.2)
 71. (a pointwise limit of measurable real functions measurable, `f x ≤ t` as a meet over `m` of eventual bounds `t + 1 / (m + 1)`, by the ray criterion of `MeasurableReal`; Folland, section 2.1, Proposition 2.7)
 72. (two `[0, ∞]`-valued measures equal on the measurable sets have equal simple integrals of measurable representations, so equal integrals, the same integrable functions and equal integrals of them; for the image of a measure against a product measure, which `prod_measure_unique` identifies on measurable sets only; 2026-10-23)
+73. (translates `x - t ∈ A` and dilates `{c a | a ∈ A}` of subsets of `R`; covers by open intervals moved and stretched, the reflection `dilate (-1)` for `c < 0`, so `|t + A| = |A|` and `|cA| = |c| |A|` with `0 · ∞ = 0`; Axler, *Measure, Integration & Real Analysis* (2020, author's PDF of 12 June 2026), Definition 2.6 and 2.7, p. 16, and Exercise 2A.2, p. 23, read on the rendered pages; Lebesgue measure on `R` (c1), 2026-10-24)
+74. (the same for Lebesgue measure; translates of Borel subsets Borel; the image of Lebesgue measure under `x ↦ x - t` is itself, so `∫ g(x - t) dx = ∫ g` and integrability is kept, by the change of variables; Axler, Exercises 2B.7, p. 38, and 3A.15(a), p. 86, read in the extracted text; Lebesgue measure on `R` (c1), 2026-10-24)
