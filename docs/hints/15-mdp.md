@@ -374,6 +374,22 @@ manuscript, pp. 6–14 (theorems 1–3 and lemmas 1–8, text; pp. 12–13
 rendered). Steps 3–4 replace the paper's lemma 4 and are this hint's
 suggestion. The statements typechecked at `05b6a89`.
 
+**Landed (b1a)** (2026-10-24). Steps 1–4, in
+`MDP/SampleComplexityBernstein`. `PmfVariance` gained `pmf_sd_triangle`
+(with `0 ≤ D` as a hypothesis), `pmf_variance_model` and
+`pmf_expect_abs_dev_le`. `prob_dev_bernstein` centres the draws as
+`g (Y k)` for one `g`, so that `hYi` gives independence, with `K = 2B`
+and `v' = N v`. The exponent works because `L D = T²/2 - a·cc/2`, with
+`T = a + cc`, `a = √(2LNv)` and `cc = 4BL/3`.
+`plugin_value_variance_bound` takes `e₁` and `e₂` as pointwise
+hypotheses; their signs follow from the hypotheses at `s`. Next is
+(b1b), step 5: the union bound joining `prob_dev_bernstein` at
+`v = σ_V(s) + η` with `η > 0`, since Bernstein needs `v > 0`, and so
+`plugin_value_variance_bound` restated with the radius at `σ_V + η`,
+two Hoeffding events for `e₁` through `pmf_variance_model` (the draws of
+`target²` in `[0, B²]` and of `target` in `[-B, B]`), and (a)'s
+`prob_bad_event` for `e₂`.
+
 ## Policy gradient (b2a′)
 
 **Statements.** Mei, Xiao, Szepesvári and Schuurmans, "On the global
