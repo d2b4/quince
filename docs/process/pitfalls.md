@@ -46,6 +46,9 @@ entry when the tool is fixed so that the trap is gone.
   which then shadow the projections in later terms ("Illegal
   application ... The expression fst of type ..."); name them
   (2026-10-24).
+- `linarith` finds "no certificate" from `c.2 : 0 ≤ c.1` for
+  `c : nonneg_real`; use it in a term, as `Rplus_le_0_compat _ _ c.2 IH`
+  or `Rmult_le_pos _ _ c.2 _` (2026-10-24, `Measure/SimpleStep`).
 
 ## ring_paths and field_paths
 
@@ -83,6 +86,12 @@ entry when the tool is fixed so that the trap is gone.
   `sum_fin_plus` and `sum_fin_ext` their `A`, `mult`, `one` and both
   integrands explicitly, since unifying `?f k * ?g k` with a class of
   `zmod` unfolds the quotient (2026-10-22, `NumberTheory/GaussLemma`).
+
+- With `Measure/Borel` imported, the unqualified `measurable_bot` and
+  `measurable_join` are Borel's lemmas about the generated σ-algebra, not
+  SigmaAlgebra's; write `SigmaAlgebra.measurable_join _ _ mU mV` and
+  `@SigmaAlgebra.measurable_bot R _ _` (2026-10-24,
+  `Measure/StepFunction`).
 
 ## Universes
 
