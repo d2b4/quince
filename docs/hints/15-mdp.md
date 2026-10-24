@@ -562,6 +562,25 @@ plug-in variance (lemma 7, as in (b1a)) is new. Then lemma 14 solves
 `d ≤ c + γτd/(1 - γ)` for `d = ‖V^{π_k}_t - V*_t‖` once
 `γτ < 1 - γ`.
 
+**Landed (b4c)** (2026-10-24). `MDP/RuleLossBound`. Lemma 11 (p. 16)
+is `rule_main_bound`: `rule_dev_variance_bound` along any `σ` with
+`W = V*_t` and `e₂ = g + τ/(1 - γ)`, `g ≥ ‖V^σ_u - V*_u‖`, since
+`|V^σ_u - V*_t| ≤ g + |V*_u - V*_t|` (`opt_value_close`); so the
+variance moves from `V*_t` to `V^σ_u` in one step, where the paper goes
+through `Q̂*`. `var_dev_bound L e₁ e₂` names the bound.
+`rule_loss_bound` is lemma 14 (p. 17) in values, by `le_solve_linear`
+(`d ≤ a + κd`, `κ < 1`). `OptimalSampleComplexity` now states the
+three facts off its union as `opt_union_dev`, `opt_union_close` and
+`opt_union_var`. Off `rule_loss_event` (that union with
+`rules_bad_event k`), `plugin_rule_loss` holds for every rule and
+`q_iterate_rule_loss` for the rule greedy for the `m`th plug-in
+iterate (`g = 2γᵐB/(1 - γ)`); `prob_rule_loss_event` adds the two
+probability bounds. What remains of theorem 2: choose `L`, `τ₁`, `τ`,
+`η` as in (b3a) and `k = √(2L'/N)` with `L'` for the rules, bound
+`var_dev_bound` by `c√(β³L/N)` once `N` is large (`SampleBudgetBound`),
+make `γk/(1 - γ) ≤ 1/2`, and pass to Q-values by one step of `t`
+(`‖Q^σ - Q*‖ ≤ γ‖V^σ - V*‖`).
+
 ## Policy gradient (b2a′)
 
 **Statements.** Mei, Xiao, Szepesvári and Schuurmans, "On the global

@@ -182,31 +182,41 @@ Section OptimalSampleComplexity.
 
   (** * 3. The optimal value off the union *)
 
-  Theorem plugin_opt_value_bernstein (η L τ1 τ : R) (hη : 0 ≤ η) (hL : 0 ≤ L) (ω : Ω)
-    (hω : ~ opt_union_event η L τ1 τ ω) (s : X)
-    : Rabs (opt_value inh (plugin n Y ω) reward γ hγ0 hγ1 s - Vt s)
-      ≤ sqrt (2 * L / N) * (sqrt ((1 + γ) * / (1 - γ)) * B
-                            + (sqrt (τ1 + 2 * B * τ + η) + γ * (τ * / (1 - γ))) * / (1 - γ))
-        + 4 * B * L / (3 * N) * / (1 - γ).
-  Proof.
-    set (u := plugin n Y ω).
-    assert (hdev : forall x a, Rabs (pmd (opt_target x a) x a ω) ≤ rad (opt_var x a + η) L).
-    { intros x a. destruct (Rle_lt_dec (rad (opt_var x a + η) L)
-                                       (Rabs (pmd (opt_target x a) x a ω))) as [l | l].
+  Section OffUnion.
+
+    Context (η L τ1 τ : R) (hη : 0 ≤ η) (ω : Ω) (hω : ~ opt_union_event η L τ1 τ ω).
+
+    Local Notation u := (plugin n Y ω).
+
+    (** The pair deviations at [V*_t] within the Bernstein radius. *)
+    Lemma opt_union_dev (x : X) (a : A x)
+      : Rabs (pair_dev t u reward γ Vt x a) ≤ rad (opt_var x a + η) L.
+    Proof.
+      rewrite pair_dev_plugin.
+      destruct (Rle_lt_dec (rad (opt_var x a + η) L) (Rabs (pmd (opt_target x a) x a ω)))
+        as [l | l].
       - exact (Empty_rec (hω (tr (inl (tr ((x; a); l)))))).
-      - exact (Rlt_le_incl _ _ l). }
-    assert (hsq : forall x a, Rabs (pmd (sq x a) x a ω) ≤ τ1).
-    { intros x a. destruct (Rle_lt_dec τ1 (Rabs (pmd (sq x a) x a ω))) as [l | l].
-      - exact (Empty_rec (hω (tr (inr (tr (inl (tr ((x; a); l)))))))).
-      - exact (Rlt_le_incl _ _ l). }
-    assert (hd : forall x a, Rabs (pmd (opt_target x a) x a ω) ≤ τ).
-    { intros x a. destruct (Rle_lt_dec τ (Rabs (pmd (opt_target x a) x a ω))) as [l | l].
+      - exact (Rlt_le_incl _ _ l).
+    Qed.
+
+    (** The pair deviations at [V*_t] at most [τ]. *)
+    Lemma opt_union_close (x : X) (a : A x) : Rabs (pair_dev t u reward γ Vt x a) ≤ τ.
+    Proof.
+      rewrite pair_dev_plugin.
+      destruct (Rle_lt_dec τ (Rabs (pmd (opt_target x a) x a ω))) as [l | l].
       - exact (Empty_rec (hω (tr (inr (tr (inr (tr ((x; a); l)))))))).
-      - exact (Rlt_le_incl _ _ l). }
+      - exact (Rlt_le_incl _ _ l).
+    Qed.
+
     (** The variances under the two models differ by at most [τ₁ + 2 B τ]. *)
-    assert (he1 : forall x a, Rabs (opt_var x a + η - pmf_variance (u x a) (opt_target x a))
-                              ≤ τ1 + 2 * B * τ + η).
-    { intros x a.
+    Lemma opt_union_var (x : X) (a : A x)
+      : Rabs (opt_var x a + η - pmf_variance (u x a) (opt_target x a)) ≤ τ1 + 2 * B * τ + η.
+    Proof.
+      assert (hsq : Rabs (pmd (sq x a) x a ω) ≤ τ1).
+      { destruct (Rle_lt_dec τ1 (Rabs (pmd (sq x a) x a ω))) as [l | l].
+        - exact (Empty_rec (hω (tr (inr (tr (inl (tr ((x; a); l)))))))).
+        - exact (Rlt_le_incl _ _ l). }
+      pose proof (opt_union_close x a) as hd. rewrite pair_dev_plugin in hd.
       pose proof (pmf_variance_model (t x a) (u x a) (opt_target x a) B (opt_target_bound x a))
         as h.
       rewrite (Rabs_minus_sym (pmf_expect (t x a) _)) in h.
@@ -214,19 +224,30 @@ Section OptimalSampleComplexity.
       change (Rabs (opt_var x a - pmf_variance (u x a) (opt_target x a))
               ≤ Rabs (pmd (sq x a) x a ω) + 2 * B * Rabs (pmd (opt_target x a) x a ω)) in h.
       pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ Rlt_0_2
-                                            (bound_pos γ hγ0 hγ1 ρ hρ0))) (hd x a)) as h2.
+                                            (bound_pos γ hγ0 hγ1 ρ hρ0))) hd) as h2.
       set (v := opt_var x a) in *.
       set (v' := pmf_variance (u x a) (opt_target x a)) in *.
       rewrite (ltac:(ring_paths) : v + η - v' = (v - v') + η).
       refine (Rle_trans _ _ _ (Rabs_triang _ _) _). rewrite (Rabs_pos_eq _ hη).
-      pose proof (hsq x a). linarith. }
-    refine (opt_value_variance_bound inh t u reward γ hγ0 hγ1 n ρ hρ0 hρ
-              (fun x a => opt_var x a + η)
-              (fun x a => ltac:(pose proof (pmf_variance_nonneg (t x a) (opt_target x a));
-                                unfold opt_var; linarith))
-              L _ τ hL _ he1 _ s).
-    - intros x a. unfold u. rewrite pair_dev_plugin. exact (hdev x a).
-    - intros x a. unfold u. rewrite pair_dev_plugin. exact (hd x a).
+      linarith.
+    Qed.
+
+    Lemma opt_union_var_nonneg (x : X) (a : A x) : 0 ≤ opt_var x a + η.
+    Proof. pose proof (pmf_variance_nonneg (t x a) (opt_target x a)). unfold opt_var. linarith. Qed.
+
+  End OffUnion.
+
+  Theorem plugin_opt_value_bernstein (η L τ1 τ : R) (hη : 0 ≤ η) (hL : 0 ≤ L) (ω : Ω)
+    (hω : ~ opt_union_event η L τ1 τ ω) (s : X)
+    : Rabs (opt_value inh (plugin n Y ω) reward γ hγ0 hγ1 s - Vt s)
+      ≤ sqrt (2 * L / N) * (sqrt ((1 + γ) * / (1 - γ)) * B
+                            + (sqrt (τ1 + 2 * B * τ + η) + γ * (τ * / (1 - γ))) * / (1 - γ))
+        + 4 * B * L / (3 * N) * / (1 - γ).
+  Proof.
+    exact (opt_value_variance_bound inh t (plugin n Y ω) reward γ hγ0 hγ1 n ρ hρ0 hρ
+             (fun x a => opt_var x a + η) (opt_union_var_nonneg η hη)
+             L _ τ hL (opt_union_dev η L τ1 τ ω hω) (opt_union_var η L τ1 τ hη ω hω)
+             (opt_union_close η L τ1 τ ω hω) s).
   Qed.
 
   (** * 4. Examples *)
