@@ -9,7 +9,9 @@
     [infty] times a finite [x] is [infty] unless [x] is [0], when it
     is [0], the convention of measure theory. Both operations are
     commutative and associative with units [0] and [1], multiplication
-    distributes over addition, and both are monotone. The tactic
+    distributes over addition, and both are monotone. Sums and products
+    of finite elements are finite, and so is an element below a finite
+    one. The tactic
     [ennreal_solve] splits every element into its finite and infinite
     cases and decides which finite values are zero.
 
@@ -23,6 +25,7 @@
     2. The order
     3. Addition
     4. Multiplication
+    5. Finiteness
 
     Layer: Measure.
     Dependencies: Numbers Linarith; Reals Axioms, Derived, Ring, Order,
@@ -203,3 +206,31 @@ Proof. ennreal_solve. Qed.
 
 Lemma ennreal_mult_le_compat_r (a b c : ennreal) (p : a ≤ b) : a * c ≤ b * c.
 Proof. ennreal_solve. exact (Rmult_le_compat_r _ _ _ hx p). Qed.
+
+(** * 5. Finiteness *)
+
+Lemma finite_le (a b : ennreal) (p : a ≤ b) (hb : b <> infty) : a <> infty.
+Proof.
+  destruct b as [y | []]; [| destruct (hb idpath)].
+  destruct a as [x | []]; [intros q; exact (inl_ne_inr _ _ q) | destruct p].
+Qed.
+
+Lemma finite_plus (a b : ennreal) (ha : a <> infty) (hb : b <> infty) : a + b <> infty.
+Proof.
+  destruct a as [x | []]; [| destruct (ha idpath)].
+  destruct b as [y | []]; [| destruct (hb idpath)].
+  intros q; exact (inl_ne_inr _ _ q).
+Qed.
+
+Lemma finite_plus_l (a b : ennreal) (h : a + b <> infty) : a <> infty.
+Proof. exact (finite_le a (a + b) (ennreal_le_plus_r a b) h). Qed.
+
+Lemma mult_ne_infty (a b : ennreal) (ha : a <> infty) (hb : b <> infty) : a * b <> infty.
+Proof.
+  destruct a as [x | []]; [| destruct (ha idpath)].
+  destruct b as [y | []]; [| destruct (hb idpath)].
+  exact (inl_ne_inr _ _).
+Qed.
+
+Lemma finite_scale (c : nonneg_real) (a : ennreal) (ha : a <> infty) : inl c * a <> infty.
+Proof. exact (mult_ne_infty (inl c) a (inl_ne_inr _ _) ha). Qed.

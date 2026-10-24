@@ -12,7 +12,7 @@
     2. Points
 
     Layer: Measure.
-    Dependencies: IndicatorReal, IntegralScaling, LebesgueBorel,
+    Dependencies: IndicatorReal, LebesgueBorel,
     LebesgueOuter, Caratheodory, IntervalLength, MeasurableReal, Borel,
     MeasurableMap, SigmaAlgebra, ExtendedReal, ExtendedSeries; Topology
     RealMetric, CompactInterval; Reals Axioms, Derived, Ring, Order,
@@ -28,7 +28,7 @@ From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
 From Quince.Topology Require Import RealMetric CompactInterval.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel IntervalLength ExtendedReal ExtendedSeries
-  Caratheodory LebesgueOuter LebesgueBorel MeasurableReal IntegralScaling IndicatorReal.
+  Caratheodory LebesgueOuter LebesgueBorel MeasurableReal IndicatorReal.
 
 Local Open Scope hierarchy_scope.
 

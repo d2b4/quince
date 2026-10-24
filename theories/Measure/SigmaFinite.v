@@ -20,8 +20,7 @@
 
     Layer: Measure.
     Dependencies: SigmaAlgebra, FiniteMeasure, DisjointDifferences,
-    ExtendedReal, ExtendedSup, ExtendedScaling, Measure, MeasureLimits,
-    IntegralScaling;
+    ExtendedReal, ExtendedSup, ExtendedScaling, Measure, MeasureLimits;
     Reals Axioms, Derived, Order; Hierarchy Operations, Notations, Orders,
     BoundedLattice, HPropLattice, Subsets; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Spaces.Nat.
@@ -32,7 +31,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat
 From Quince.Hierarchy Require Import Operations Notations BoundedLattice Orders HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Order.
 From Quince.Measure Require Import SigmaAlgebra FiniteMeasure DisjointDifferences ExtendedReal
-  ExtendedSup ExtendedScaling Measure MeasureLimits IntegralScaling.
+  ExtendedSup ExtendedScaling Measure MeasureLimits.
 
 Local Open Scope hierarchy_scope.
 

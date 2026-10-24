@@ -114,28 +114,6 @@ Proof.
   destruct a as [[x hx] | []]; [exact (of_real_fin x hx) | destruct (ha idpath)].
 Qed.
 
-Lemma finite_le (a b : ennreal) (p : a ≤ b) (hb : b <> infty) : a <> infty.
-Proof.
-  destruct b as [y | []]; [| destruct (hb idpath)].
-  destruct a as [x | []]; [intros q; exact (inl_ne_inr _ _ q) | destruct p].
-Qed.
-
-Lemma finite_plus (a b : ennreal) (ha : a <> infty) (hb : b <> infty) : a + b <> infty.
-Proof.
-  destruct a as [x | []]; [| destruct (ha idpath)].
-  destruct b as [y | []]; [| destruct (hb idpath)].
-  intros q; exact (inl_ne_inr _ _ q).
-Qed.
-
-Lemma finite_plus_l (a b : ennreal) (h : a + b <> infty) : a <> infty.
-Proof. exact (finite_le a (a + b) (ennreal_le_plus_r a b) h). Qed.
-
-Lemma finite_scale (c : nonneg_real) (a : ennreal) (ha : a <> infty) : inl c * a <> infty.
-Proof.
-  destruct a as [x | []]; [| destruct (ha idpath)].
-  intros q; exact (inl_ne_inr _ _ q).
-Qed.
-
 Lemma to_real_plus (a b : ennreal) (ha : a <> infty) (hb : b <> infty)
   : to_real (a + b) = to_real a + to_real b.
 Proof.

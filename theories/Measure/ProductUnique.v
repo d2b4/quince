@@ -61,13 +61,6 @@ Section ProductUnique.
 
   (** * 1. Finiteness *)
 
-  Lemma mult_finite (a b : ennreal) (ha : a <> infty) (hb : b <> infty) : a * b <> infty.
-  Proof.
-    revert ha hb. destruct a as [a | []], b as [b | []]; intros ha hb;
-      [| destruct (hb idpath) | destruct (ha idpath) | destruct (ha idpath)].
-    intros q. exact (inl_ne_inr _ _ q).
-  Qed.
-
   Lemma rect_top : rect (⊤ : X -> HProp) (⊤ : Y -> HProp) = ⊤.
   Proof. apply path_subset; intros p w; [exact tt | exact (tt, tt)]. Qed.
 
@@ -77,7 +70,7 @@ Section ProductUnique.
     : rho E <> infty.
   Proof.
     refine (finite_le _ _ (emeasure_mono rho E ⊤ mE measurable_top (fun _ _ => tt)) _).
-    rewrite htop. exact (mult_finite _ _ (hmu _ measurable_top) (hnu _ measurable_top)).
+    rewrite htop. exact (mult_ne_infty _ _ (hmu _ measurable_top) (hnu _ measurable_top)).
   Qed.
 
   Lemma prod_measure_finite (E : X * Y -> HProp) (mE : measurable_prod E)
@@ -142,7 +135,7 @@ Section ProductUnique.
     { intros U mU.
       refine (finite_le _ _ (@emeasure_mono (X * Y) M sM rho irho _ _ U ⊤ mU
                                (@measurable_top _ M sM) (fun _ _ => tt)) _).
-      rewrite htop. exact (mult_finite _ _ (hmu _ measurable_top) (hnu _ measurable_top)). }
+      rewrite htop. exact (mult_ne_infty _ _ (hmu _ measurable_top) (hnu _ measurable_top)). }
     assert (fprod : forall U, M U -> prod_measure mu nu U <> infty)
       by (intros U mU; exact (prod_measure_finite U (Msub U mU))).
     pose proof (@isfinitemeasure_to_real_measurable _ _ (X * Y) M sM rho irho frho).

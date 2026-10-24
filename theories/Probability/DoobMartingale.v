@@ -173,13 +173,6 @@ End BoundedDifferences.
 
 (** A bounded measurable function on a product of finite measures has a
     measurable integral over the second factor. *)
-Lemma mult_ne_infty (a b : ennreal) (ha : a <> infty) (hb : b <> infty) : a * b <> infty.
-Proof.
-  destruct a as [x | []]; [| destruct (ha idpath)].
-  destruct b as [y | []]; [| destruct (hb idpath)].
-  exact (inl_ne_inr _ _).
-Qed.
-
 Lemma integrable_bounded_finite `{Univalence} `{ExcludedMiddle} {Y : Type} `{IsSigmaAlgebra Y}
   (lam : (Y -> HProp) -> ennreal) `{!IsMeasure lam} (hl : lam ⊤ <> infty)
   (F : Y -> R) `{!IsMeasurableMap F} (B : R) (hB : forall y, Rabs (F y) ≤ B)
