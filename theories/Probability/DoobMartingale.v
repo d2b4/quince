@@ -14,9 +14,12 @@
     is bounded, so integrable ([integrable_doob]). Every composite of
     [g] is measured on a product ([measurable_g_splice_prod]), so that
     one universe instance of [g]'s measurability serves all of them.
-    The martingale property, by the freezing lemma, is not yet here:
-    Freezing's [freeze] cannot take a sequence-valued [W] (known defect
-    S6-22 in the concept map).
+    Its one step, [Z_k = E_v Z_{k+1}] with the [k]-th variable
+    integrated out ([doob_at_step]), is Freezing's [freeze_r] with the
+    terms other than the [k]-th frozen ([others]). The martingale
+    property over the sets of the past is not yet here: measuring
+    [Z_{k+1}] times an indicator of the past on a product clashes with
+    the universe of [g]'s measurability (see the hint for section 6).
 
     Original, following van Handel, Probability in High Dimension (APC
     550 notes, Princeton, version of 2016-12-21), section 3.2, the proof
@@ -28,6 +31,7 @@
     2. Bounded differences
     3. The Doob martingale
     4. Measurability
+    5. The martingale step
 
     Layer: Probability.
     Dependencies: Measure SigmaAlgebra, MeasurableMap, Borel,
@@ -36,7 +40,7 @@
     Fubini, ChangeOfVariables, SequenceSigma, MeasurableReal,
     IntegralLinear; Probability ProbabilityMeasure, LebesgueExpectation,
     Independence, FiniteSelection, IndependentSelection,
-    Filtration; Numbers Linarith; Reals Axioms,
+    Filtration, Freezing, IndependentComplements; Numbers Linarith; Reals Axioms,
     Derived, Ring, Order, Abs, AbsTriangle; Hierarchy Operations,
     Notations, Orders, HPropLattice, Subsets, RangeSum, Projective; HoTT
     Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
@@ -52,7 +56,7 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel SigmaGenerat
   ExtendedSeries Measure Integrable IndicatorReal SigmaFinite ProductSigma ProductMeasure ProductSigmaFinite
   Fubini ChangeOfVariables SequenceSigma MeasurableReal IntegralLinear.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
-  FiniteSelection IndependentSelection Filtration.
+  FiniteSelection IndependentSelection Filtration Freezing IndependentComplements.
 
 Local Open Scope hierarchy_scope.
 
@@ -373,5 +377,123 @@ Section Doob.
   Local Instance integrable_doob (k : nat) : IsIntegrable mu (doob k)
     := @integrable_bounded _ _ X _ _ P _ (doob k) (measurable_doob k) gB
          (fun x => doob_at_bounded k (sample x)).
+
+  (** * 5. The martingale step *)
+
+  Section Step.
+
+    Context (k : nat).
+
+    (** The value at [S k] of the past [y] with [u] as its [k]-th term. *)
+    Definition doob_next (p : (nat -> R) * R) : R := doob_at (S k) (seq_update (fst p) k (snd p)).
+
+    Example doob_next_at (y : nat -> R) (u : R)
+      : doob_next (y, u) = doob_at (S k) (seq_update y k u) := idpath.
+
+    Local Instance measurable_update
+      : IsMeasurableMap (fun p : (nat -> R) * R => seq_update (fst p) k (snd p)).
+    Proof.
+      apply measurable_into_seq. intros j. unfold seq_update. destruct (dec (j = k)).
+      - exact measurable_snd.
+      - exact (measurable_compose fst (fun h : nat -> R => h j)
+                 (IsMeasurableMap0 := measurable_fst) (IsMeasurableMap1 := measurable_coord j)).
+    Qed.
+
+    Local Instance measurable_doob_next : IsMeasurableMap doob_next
+      := measurable_compose (fun p : (nat -> R) * R => seq_update (fst p) k (snd p)) (doob_at (S k)).
+
+    (** The terms below [n] other than the [k]-th, then zeros. *)
+    Definition others (w : X) : nat -> R
+      := fun j => if dec (j < n)%nat then (if dec (j = k) then 0 else f j w) else 0.
+
+    Example others_at (w : X) (j : nat)
+      : others w j = if dec (j < n)%nat then (if dec (j = k) then 0 else f j w) else 0 := idpath.
+
+    Lemma drop_at : sel_drop (fun _ => true) k k = false.
+    Proof. unfold sel_drop. destruct (dec (k = k)) as [_ | q]; [reflexivity | destruct (q idpath)]. Qed.
+
+    Lemma measurable_others
+      : @IsMeasurableMap X (nat -> R) (measurable_generated (select_event f (sel_drop (fun _ => true) k) n))
+          _ others.
+    Proof.
+      pose proof (issigmaalgebra_generated (select_event f (sel_drop (fun _ => true) k) n)) as sG.
+      refine (@measurable_into_seq R _ X _ sG others _). intros j.
+      unfold others. destruct (dec (j < n)%nat) as [l | _]; [destruct (dec (j = k)) as [_ | q] |].
+      - exact (@measurable_const_at _ _ X _ sG 0).
+      - exact (measurable_select_term f _ n j l (sel_drop_ne _ k j q)).
+      - exact (@measurable_const_at _ _ X _ sG 0).
+    Qed.
+
+    (** [g] with [y] below [k], [u] at [k] and [z] above. *)
+    Definition frozen (y : nat -> R) (p : (nat -> R) * R) : R
+      := g (splice (seq_update y k (snd p)) (fst p) (S k)).
+
+    Example frozen_pair (y z : nat -> R) (u : R)
+      : frozen y (z, u) = g (splice (seq_update y k u) z (S k)) := idpath.
+
+    Local Instance measurable_frozen (y : nat -> R) : IsMeasurableMap (frozen y).
+    Proof.
+      assert (ms : IsMeasurableMap
+                     (fun p : (nat -> R) * R => splice (seq_update y k (snd p)) (fst p) (S k))).
+      { apply measurable_into_seq. intros j. unfold splice, seq_update.
+        destruct (dec (j < S k)%nat); [destruct (dec (j = k)) |].
+        - exact measurable_snd.
+        - exact (measurable_const_any (y j)).
+        - exact (measurable_compose fst (fun h : nat -> R => h j)
+                   (IsMeasurableMap0 := measurable_fst) (IsMeasurableMap1 := measurable_coord j)). }
+      exact (measurable_compose _ g (IsMeasurableMap0 := ms) (IsMeasurableMap1 := mg)).
+    Qed.
+
+    Lemma seq_update_here (y : nat -> R) (u : R) : seq_update y k u k = u.
+    Proof. unfold seq_update. destruct (dec (k = k)) as [_ | q]; [reflexivity | destruct (q idpath)]. Qed.
+
+    Lemma seq_update_ne (y : nat -> R) (u : R) (j : nat) (q : j <> k) : seq_update y k u j = y j.
+    Proof. unfold seq_update. destruct (dec (j = k)) as [e | _]; [destruct (q e) | reflexivity]. Qed.
+
+    Lemma others_ne (w : X) (j : nat) (l : (j < n)%nat) (q : j <> k) : others w j = f j w.
+    Proof.
+      unfold others. destruct (dec (j < n)%nat) as [_ | q']; [| destruct (q' l)].
+      destruct (dec (j = k)) as [e | _]; [destruct (q e) | reflexivity].
+    Qed.
+
+    Lemma frozen_at (y : nat -> R) (w : X) : frozen y (others w, f k w) = g (splice y (sample w) k).
+    Proof.
+      apply gn. intros j l. unfold frozen; cbn.
+      destruct (nat_trichotomy j k) as [[lt | e] | gt].
+      - rewrite (splice_below _ _ k j lt), (splice_below _ _ (S k) j (leq_succ_r lt)).
+        apply seq_update_ne. intros e. destruct e. exact (lt_irrefl _ lt).
+      - destruct e^.
+        rewrite (splice_below _ _ (S k) k (leq_refl _)), (splice_above _ _ k k (leq_refl _)).
+        exact (seq_update_here y _).
+      - rewrite (splice_above _ _ (S k) j gt), (splice_above _ _ k j (leq_succ_l gt)).
+        apply others_ne; [exact l |]. intros e. destruct e. exact (lt_irrefl _ gt).
+    Qed.
+
+    Lemma frozen_next (y : nat -> R) (u : R)
+      : integral mu (fun w => frozen y (others w, u)) = doob_next (y, u).
+    Proof.
+      unfold doob_next, doob_at, expectation. apply ap. apply path_forall. intros w.
+      apply gn. intros j l. unfold frozen; cbn.
+      destruct (dec (j < S k)%nat) as [l1 | l1].
+      - rewrite (splice_below _ _ _ j l1), (splice_below _ _ _ j l1). reflexivity.
+      - pose proof (fst geq_iff_not_lt l1) as l2.
+        rewrite (splice_above _ _ _ j l2), (splice_above _ _ _ j l2).
+        apply others_ne; [exact l |]. intros e. destruct e. exact (lt_irrefl _ l2).
+    Qed.
+
+    (** [Z_k] is the average of [Z_{k+1}] over the [k]-th variable. *)
+    Lemma doob_at_step (y : nat -> R)
+      : doob_at k y = integral mu (fun v => doob_next (y, f k v)).
+    Proof.
+      pose proof (transport (fun h => IsIntegrable mu h) (path_forall _ _ (frozen_at y))^
+                    (integrable_g_splice y k)) as i.
+      unfold doob_at, expectation.
+      rewrite <- (path_forall _ _ (frozen_at y)).
+      refine (freeze_r P f hm hi (sel_drop (fun _ => true) k) n k
+                (leaves_out_false _ n k drop_at) others measurable_others (frozen y) _ i @ _).
+      apply ap. apply path_forall. intros v. exact (frozen_next y (f k v)).
+    Qed.
+
+  End Step.
 
 End Doob.

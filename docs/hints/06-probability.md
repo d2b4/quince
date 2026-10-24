@@ -284,16 +284,45 @@ sequence-valued (`others`, `(rind A, first_terms k)`), which put `Y`'s
 σ-algebra above `X`'s. `Freezing` now takes it: the law of a pair runs
 on the product sets with measurable preimage
 (`ProductUnique.prod_measure_unique_sub`, no choice), and `freeze_r`
-goes through the swapped pair and `fubini_l`. A scratch copy applying
-`freeze_r` to `others` and `frozen y` compiles. The full draft below
-next fails in `doob_at_step`: `integrable_bounded` finds no
-`IsMeasurableMap (fun w => frozen y (others w, f k w))`; give it by
-name, composing `measurable_frozen y` with the pair of
-`measurable_others` (read into `X`'s σ-algebra) and `hm k`.
+goes through the swapped pair and `fubini_l`. Section 5 of
+`DoobMartingale` now holds the draft through `doob_at_step` (landed
+2026-10-23; its integrability is `integrable_g_splice` moved along
+`frozen_at`).
+
+**`doob_step` is stuck on universes (2026-10-23).** What was tried:
+- The draft's `refine (measurable_real_mult _ _ ...)` for `mphi` times
+  out (instance search); giving both factors' instances by name, as
+  `pose proof (measurable_real_mult _ _ (IsMeasurableMap0 := m1)
+  (IsMeasurableMap1 := m2))`, checks at once. `abs_mult_rind_le` does
+  not exist; `IntegrableSets.integrable_mult_rind mu (doob (S k)) A mAX`,
+  moved along `e1`, gives `i`. In `e1` the last case is
+  `destruct (equiv_leq_lt_or_eq (leq_pred' l)) as [l' | l']; [exact l' | destruct (e l')]`.
+- `freeze` with `W := (rind A, first_terms k)` and with
+  `W := past_mark A` (the first [k] terms with [rind A] put at [k], so
+  `Y` is `nat -> R`, defined as `seq_update (first_terms k x) k (rind A x)`)
+  both fail on `mphi`: its domain's σ-algebra is pinned to a section
+  universe. `doob_next`'s measurability goes through
+  `measurable_doob_at`, whose sequence σ-algebra is read below `g`'s
+  (`mg`), and `measurable_update` lands in it, so the product the
+  frozen pair lives on sits below the one `freeze` needs above the
+  past. `frozen` in `doob_at_step` avoids this by composing with `g`
+  directly.
+- Lowering `mg` two readings (`measurable_g_low`, the identity
+  `measurable_into_seq (fun h => h) measurable_coord` twice before `mg`)
+  and using it in `measurable_g_splice_prod` and `measurable_frozen` then
+  breaks `past_mark`'s measurability: the past σ-algebra is pinned by the
+  section-level `measurable_past`, `measurable_doob_sigma` and
+  `isfiltration_doob`.
+- Likely route: measure `phi` without `doob_at`, as `frozen` does,
+  by `measurable_param_integral` over `X` of
+  `fun (p, w) => g (splice (seq_update (fst p) k (snd p)) (sample w) (S k)) * fst p k`
+  on `((nat -> R) * R) * X`, proved inside `doob_step`; or state
+  `doob_step` for `A` measurable for one fixed reading of the past and
+  give every measurability there by name.
 
 The draft of section 5, below, compiles in the file through
-`frozen_next` (checked 2026-10-23); `doob_at_step`, `doob_step` and
-`ismartingale_doob` are not yet checked. It needs `Martingale`, `Freezing`
+`frozen_next` (checked 2026-10-23); `doob_at_step` is landed, `doob_step` and
+`ismartingale_doob` are not. It needs `Martingale`, `Freezing`
 and `IndependentComplements` imported again, and uses
 `measurable_const_any` from section 1.
 
@@ -355,7 +384,7 @@ and `IndependentComplements` imported again, and uses
       exact (measurable_compose _ g (IsMeasurableMap0 := ms) (IsMeasurableMap1 := mg)).
     Qed.
 
-    Lemma seq_update_at (y : nat -> R) (u : R) : seq_update y k u k = u.
+    Lemma seq_update_here (y : nat -> R) (u : R) : seq_update y k u k = u.
     Proof. unfold seq_update. destruct (dec (k = k)) as [_ | q]; [reflexivity | destruct (q idpath)]. Qed.
 
     Lemma seq_update_ne (y : nat -> R) (u : R) (j : nat) (q : j <> k) : seq_update y k u j = y j.
@@ -375,7 +404,7 @@ and `IndependentComplements` imported again, and uses
         apply seq_update_ne. intros e. destruct e. exact (lt_irrefl _ lt).
       - destruct e^.
         rewrite (splice_below _ _ (S k) k (leq_refl _)), (splice_above _ _ k k (leq_refl _)).
-        exact (seq_update_at y _).
+        exact (seq_update_here y _).
       - rewrite (splice_above _ _ (S k) j gt), (splice_above _ _ k j (leq_succ_l gt)).
         apply others_ne; [exact l |]. intros e. destruct e. exact (lt_irrefl _ gt).
     Qed.

@@ -225,9 +225,9 @@ maintain status columns. Pitfalls met while proving are in
   expect `Arguments` and instance differences, and write the relation
   as `(R := lt)`.
 - 2026-10-23: section 6's Concentration (b2a2) is partial.
-  `Probability/DoobMartingale` holds sections 1 to 4 with
-  `measurable_doob` and `integrable_doob`; the earlier hang adding them
-  was a universe clash, fixed by measuring every composite of `g` on a
-  product. Section 5 and `Probability/McDiarmid` are drafted in
-  `docs/hints/06-probability.md`; S6-22, which blocked section 5, is
-  fixed.
+  `Probability/DoobMartingale` holds sections 1 to 5 through
+  `doob_at_step` (`Z_k = E_v Z_{k+1}`). `doob_step`, the martingale
+  property over the sets of the past, is stuck on a universe clash
+  between `doob_next`'s measurability and `freeze`'s product; what was
+  tried and the likely route are in `docs/hints/06-probability.md`.
+  `ismartingale_doob` and `Probability/McDiarmid` (drafted there) follow.

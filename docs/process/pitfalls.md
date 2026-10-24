@@ -166,6 +166,13 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Instance search
 
+- `refine (measurable_real_mult _ _ (IsMeasurableMap0 := _) (IsMeasurableMap1 := _))`
+  for a map on a nested product (`((R * (nat -> R)) * R)` in
+  `DoobMartingale`) times out, in unification of the product with
+  `fun x => f x * g x` or in the search for the factors' instances.
+  Prove each factor's measurability first, with every instance given by
+  name, and pass them with `(IsMeasurableMap0 := m1)
+  (IsMeasurableMap1 := m2)` (2026-10-23).
 - `const_approximation` at `Cut` under `Univalence` and `Funext` finds
   no `IsPreMetric Cut` (Numbers/ConstructiveReals' `ispremetric_cr` is
   not tried through `isconstructivereals_cut`); pass it explicitly,
