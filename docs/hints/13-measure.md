@@ -516,6 +516,30 @@ and 199; Lebl, *Basic Analysis II*, version 6.3, p. 106, the text and
 the rendered page; Spivak not read; the statements typechecked at
 `05b6a89`.
 
+**Route taken for (a1) (2026-10-24).** `Measure/VecSigma`,
+`LebesgueVec`, `IteratedVec`. Departures from the proposal above:
+
+- `measurable_vec n` is not `measurable_generated is_vec_cylinder` but
+  that σ-algebra (`vec_generated n`) resized by `DistSet.resize_hprop`,
+  with `measurable_vec_iff` between them. Generated as it is, the
+  σ-algebra on `Fin n.+1 -> R` lies strictly above the product one on
+  `(Fin n -> R) * R` (`measurable_vec_snoc` pulls the target's
+  generation back to the source), which lies above the one on
+  `Fin n -> R`; `IsMeasure (lebesgue_vec n)` by induction on `n` then
+  fails with a universe inconsistency. Resized, all `n` share one
+  universe instance. `measurable_vec` and `issigmaalgebra_vec` are
+  global instances and take `Funext`/`Univalence` and `ExcludedMiddle`.
+- Boxes are measurable as a finite meet of cylinders
+  (`measurable_fin_meet`), in one σ-algebra; `vec_box_snoc` gives the
+  preimage under `vec_snoc` as a rectangle over `vec_init`.
+- `vec_point_mass` is defined by `LEM`, and is a measure because it is
+  the image of `restrict lebesgue (closed_interval 0 1)` under the
+  constant map at `vec_zero`.
+- `exhaustion_lebesgue` (`[-(k+1), k+1]`) and `exhaustion_lebesgue_vec`
+  (`vec_cube n k`) are in `LebesgueVec`; `prod_fin_nonneg` is there too.
+- `lintegral_lebesgue_vec_S` and `integral_lebesgue_vec_S` take no
+  choice beyond `lebesgue`'s own `HasTrChoice 0 nat`.
+
 ## The Radon–Nikodym theorem and the Lebesgue decomposition
 
 **Statements.** Axler, *Measure, Integration & Real Analysis* (Springer

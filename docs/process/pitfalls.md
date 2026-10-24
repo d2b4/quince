@@ -223,6 +223,22 @@ entry when the tool is fixed so that the trap is gone.
   `ProductTopology.continuous_pair` does. `IsCompact` takes covers
   indexed by such a type without trouble (2026-10-24).
 
+- A σ-algebra generated over a family that mentions another generated
+  σ-algebra sits a universe above it, and a measurable map into a
+  generated σ-algebra forces its source below it. So a σ-algebra on
+  `Fin n -> R` defined by generation for every `n` cannot be used by an
+  induction on `n` that passes through the product with `R`: the
+  hypothesis and the step need different universe instances ("Cannot
+  enforce u = v because v <= ... < u"). Resize it with
+  `DistSet.resize_hprop` under `ExcludedMiddle`, as
+  `Measure/VecSigma`'s `measurable_vec` does (2026-10-24, Integration
+  on `R`ⁿ (a1)).
+- `MeasurableMap.measurable_compose f g` takes the measurability of `f`
+  and `g` as implicit instances, not explicit arguments; with a lemma
+  such as `measurable_fst` that is not an instance, `pose proof` it
+  first. Unifying `g o f` against a lambda can otherwise run until the
+  memory cap stops the build (2026-10-24).
+
 ## Instance search
 
 - 2026-10-24: `exact _` for `IsHSet` of a type that mentions membership
