@@ -361,6 +361,16 @@ Theorem annihilator_kernel {m n : nat} (A : matrix (R := F) m n) (a : fvec n)
 **Split.** (a) `LinearAlgebra/Dual`, steps 1–4, one batch, independent
 of the dimension node; (b) `LinearAlgebra/Annihilator`, steps 5–8, one
 batch after the dimension node.
+Both landed on 2026-10-23. (b) took another route for step 6: each
+column of `A` is a combination of a basis of `A`'s image, of length
+`rank A`, so every `Aᵀ w` lies in the span of the `rank A` rows of the
+coefficient matrix, and `lin_indep_le_span` gives
+`rank_transpose_le : rank Aᵀ ≤ rank A`; `matrix_transpose_transpose`
+gives the converse. `image_mult_invertible_r` and `pivoted_rows_indep`
+were not needed and do not exist. `has_dim_sub_eq` takes
+`forall v, IsHProp (P v)` in place of `IsSubmodule Q`, since `has_dim`
+is truncated, and decides span membership by `span_dec`; it extends
+the basis by `lin_indep_snoc`.
 
 **Checked against.** Axler, 4th ed., pp. 105–114 and 118 (text;
 pp. 107 and 111 rendered); Treil, p. 64 (rendered) for step 6; the
