@@ -1,6 +1,7 @@
 (** The absolute value of a product is the product of the absolute
-    values; the triangle inequality and its two inverse forms; a square
-    bounded below through the absolute value, and [|a b| ≤ a² + b²].
+    values, and of an inverse the inverse; the triangle inequality and
+    its two inverse forms; a square bounded below through the absolute
+    value, and [|a b| ≤ a² + b²].
 
     Original. The statements follow Rocq Stdlib's Rbasic_fun.v in name;
     nothing is copied, the proofs are written against Axioms.v and
@@ -41,6 +42,14 @@ Proof.
     refine (Rle_rewrite_r _ (Rlt_le_incl _ _
               (Rmult_lt_0_compat (- x) (- y) (Ropp_lt_0 x px) (Ropp_lt_0 y py)))).
     ring_paths.
+Qed.
+
+Lemma Rabs_inv (x : R) (hx : x <> 0) : Rabs (/ x) = / Rabs x.
+Proof.
+  pose proof (Rinv_l (Rabs x) (Rabs_no_R0 x hx)) as e.
+  pose proof (ap Rabs (Rinv_l_left x hx)) as f. rewrite Rabs_mult, Rabs_R1 in f.
+  refine (_ @ ap (fun t => t * / Rabs x) f @ _); [| ring_paths].
+  refine (_ @ ap (fun t => Rabs (/ x) * t) e^ @ _); ring_paths.
 Qed.
 
 (** * 2. The triangle inequalities *)

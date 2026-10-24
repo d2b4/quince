@@ -6,7 +6,8 @@
     two, so both are finite exactly when [f] is integrable. Sums,
     multiples, negatives and absolute values of integrable functions are
     integrable, and so is a measurable function dominated by one.
-    Being integrable is a proposition.
+    Being integrable is a proposition. Scaling the measure by [c] keeps
+    a function integrable and scales its integral by [c].
     Linearity and monotonicity are in IntegralLinear.
 
     Original; Folland, *Real Analysis*, section 2.3 (the definition of
@@ -198,3 +199,29 @@ Section Integrable.
   Proof. rewrite (integral_nonneg_eq f h). exact (of_real_to_real _ (integrable_pos f))^. Qed.
 
 End Integrable.
+
+(** Scaling the measure by [c] keeps a function integrable and scales
+    its integral by [c]. *)
+Section MeasureScale.
+
+  Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
+    (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
+
+  Lemma integrable_measure_scale (c : nonneg_real) (g : X -> R) `{!IsIntegrable mu g}
+    : IsIntegrable (fun A => inl c * mu A) g.
+  Proof.
+    split; [exact _ |].
+    rewrite (lintegral_measure_scale mu c (fun x => of_real (Rabs (g x)))).
+    exact (finite_scale c _ (@integrable_finite _ _ _ _ mu g _)).
+  Qed.
+
+  Theorem integral_measure_scale (c : nonneg_real) (g : X -> R) `{!IsMeasurableMap g}
+    : integral (fun A => inl c * mu A) g = c.1 * integral mu g.
+  Proof.
+    unfold integral.
+    rewrite (lintegral_measure_scale mu c (fun x => of_real (g x))),
+      (lintegral_measure_scale mu c (fun x => of_real (- g x))), !to_real_scale.
+    ring_paths.
+  Qed.
+
+End MeasureScale.

@@ -6,7 +6,8 @@
     simple approximants (SimpleApproximation), and multiplication by a
     finite constant commutes with suprema (ExtendedScaling), so monotone
     convergence gives the integral of [c f] as [c] times the integral of
-    [f]. The real value [to_real a] of [a] is [0] at [∞]; on finite
+    [f]. Scaling the measure instead scales the integral the same way
+    ([lintegral_measure_scale]). The real value [to_real a] of [a] is [0] at [∞]; on finite
     elements it is additive, homogeneous and monotone.
 
     Original; Folland, *Real Analysis*, section 2.2 (Proposition 2.14
@@ -87,6 +88,34 @@ Section Scaling.
       apply ap. apply path_forall. intros n. exact (lintegral_simple_scale c _).
     - intros n x. unfold u. rewrite !of_real_scale.
       exact (ennreal_mult_le_compat_l _ _ _ (approx_succ_e (f x) n)).
+  Qed.
+
+  (** Scaling the measure by [c] scales a representation's integral. *)
+  Lemma srep_integral_measure_scale (c : nonneg_real) (l : srep X)
+    : srep_integral (fun A => inl c * mu A) l = inl c * srep_integral mu l.
+  Proof.
+    unfold srep_integral.
+    induction l as [| [d A] l IH]; [exact (ennreal_mult_zero_r _)^ |].
+    cbn [srep_integral_on]. rewrite IH, ennreal_mult_plus_distr_l, !ennreal_mult_assoc,
+      (ennreal_mult_comm (inl d) (inl c)).
+    reflexivity.
+  Qed.
+
+  (** The integral against [c mu] is [c] times the integral against
+      [mu]; [c mu] need not be shown a measure, since the bound from
+      below goes through the simple approximants of [f] against [mu]. *)
+  Theorem lintegral_measure_scale (c : nonneg_real) (f : X -> ennreal) `{!IsMeasurableMap f}
+    : lintegral (fun A => inl c * mu A) f = inl c * lintegral mu f.
+  Proof.
+    apply (antisymmetry (≤)).
+    - apply lintegral_le. intros l ml hl. rewrite srep_integral_measure_scale.
+      exact (ennreal_mult_le_compat_l _ _ _ (le_lintegral mu f l ml hl)).
+    - rewrite (lintegral_approx mu f), <- sup_seq_mult_l. apply sup_seq_le. intros n.
+      pose proof (simple_srep (fun x => approx (f x) n)) as r. strip_truncations.
+      destruct r as [l [ml el]].
+      rewrite <- (lintegral_ext mu _ _ el), (lintegral_srep mu _ ml),
+        <- srep_integral_measure_scale.
+      apply (le_lintegral _ f l ml). intros x. rewrite el. exact (approx_le (f x) n).
   Qed.
 
 End Scaling.

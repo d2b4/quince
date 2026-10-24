@@ -16,7 +16,9 @@ it and translation invariance are rows of section 13, "Lebesgue measure
 on `R` (c)" and "Density in `Lᵖ`"; (c) was split on 2026-10-24, and its
 (c1), translation invariance and `∫ f(x − t) dx = ∫ f`, landed in
 `Measure/LebesgueTranslate` and `IntegralTranslate`; (c2), dilations of
-integrals, is absent. The
+integrals and the reflection, landed in `Measure/IntegralDilate`
+(`integral_dilate`, `integrable_dilate`, `integral_reflect`, for any
+`c ≠ 0`, with `/ Rabs c`). The
 lemmas proposed for them below are a start on those rows, and several
 nodes here wait on them.
 
@@ -485,10 +487,11 @@ point `v` where `f` is continuous.
 
 **Route.**
 
-1. Measure foundations, all absent: translation, reflection and
-   dilation invariance of `lebesgue`, from its outer measure (interval
-   covers move and scale with the set), then for integrals by
-   `ChangeOfVariables.integral_pushforward`; an `Exhaustion lebesgue`
+1. Measure foundations: translation, reflection and dilation
+   invariance of `lebesgue` and of its integrals are present (section
+   13's (c1) and (c2), in `Measure/IntegralTranslate` and
+   `IntegralDilate`; the lemmas below are stated there in their own
+   form); still absent are an `Exhaustion lebesgue`
    by `[−n, n)` for `Fubini`; the line form of (b)'s density lemma; and
    continuity of translation in `Lᵖ` from it.
 2. Complex integrals as pairs: `IsCIntegrable` and `Cintegral`, with
