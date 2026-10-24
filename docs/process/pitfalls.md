@@ -105,6 +105,19 @@ entry when the tool is fixed so that the trap is gone.
   universes the section fixes, such as `CentralLimit`'s former
   `measurable_leave_out_normalized`, cannot be used next to them. A lemma turning gen-measurability into `X`-measurability at
   a chosen universe would remove the trap (2026-10-21).
+- A map `R → R` measurable by `borel_continuous_R` has its source a
+  universe above its target, so `f ∘ g` lands a universe above `f`, and
+  `f` and `f ∘ g` cannot be added or compared in one `Lᵖ`. For a
+  homeomorphism such as `x ↦ x - t`, prove the Borel sets closed under
+  it directly: pull back each σ-algebra `M` in `borel`'s quantifier
+  (`measurable_image g M`, at `M`'s universe) and check the open sets,
+  as `Measure/IntegralTranslate`'s `measurable_R_translate` does
+  (2026-10-24, Density in `Lᵖ` (d)).
+- "Could not find an instance for `IsMeasurableMap (fun x => f x - g x)`"
+  can mean only that `Measure/MeasurableReal`, which declares
+  `measurable_real_plus` and `measurable_real_opp`, is not imported, or
+  that `Measure/IntegralTranslate` (for `x ↦ x - t`) is not
+  (2026-10-24).
 - A hypothesis whose type mentions `Q` (as `IsCofArchimedean F`) put in
   a section `Context` fixes that `Q`'s universes rigidly, and a lemma
   of `Q`'s order (`Q_trichotomy`, `Q_ltb_iff`, anything through

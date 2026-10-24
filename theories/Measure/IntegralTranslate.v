@@ -2,8 +2,10 @@
     Lebesgue measure is the Lebesgue outer measure on the Borel subsets,
     so Measure/LebesgueTranslate's [|t + A| = |A|] and [|cA| = |c| |A|]
     hold for it ([lebesgue_translate], [lebesgue_dilate]). A translate
-    of a Borel subset is Borel, a preimage under the continuous
-    [x ↦ x - t] ([measurable_R_translate]). The image of
+    of a Borel subset is Borel at its own universe, each σ-algebra
+    containing the open sets pulled back along [x ↦ x - t]
+    ([measurable_R_translate]), so [f] and [f(· - t)] are measurable
+    at the same universes. The image of
     Lebesgue measure under [x ↦ x - t] gives a subset [V] the measure of
     [t + V], so it is Lebesgue measure itself ([epushforward_translate]),
     and by Measure/ChangeOfVariables [∫ g(x - t) dx = ∫ g]
@@ -22,7 +24,7 @@
     Layer: Measure.
     Dependencies: LebesgueTranslate, ExtendedReal, SigmaAlgebra,
     MeasurableMap, Borel, MeasurableReal, Measure, Integrable,
-    ChangeOfVariables, LebesgueBorel; Analysis Continuity; Reals Axioms,
+    ChangeOfVariables, LebesgueBorel; Analysis Continuity; Topology Space; Reals Axioms,
     Abs; Hierarchy Operations, Notations, Subsets, Projective; HoTT
     Basics, Types, Truncations, ExcludedMiddle.
 
@@ -32,6 +34,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Subsets Projective.
 From Quince.Reals Require Import Axioms Abs.
 From Quince.Analysis Require Import Continuity.
+From Quince.Topology Require Import Space.
 From Quince.Measure Require Import ExtendedReal SigmaAlgebra MeasurableMap Borel MeasurableReal
   Measure Integrable ChangeOfVariables LebesgueBorel LebesgueTranslate.
 
@@ -54,14 +57,24 @@ Section TranslateIntegral.
     : lebesgue (dilate c A) = fin (Rabs c) (Rabs_pos c) * lebesgue A.
   Proof. exact (lebesgue_outer_dilate c A). Qed.
 
-  Global Instance measurable_translate (t : R) : IsMeasurableMap (fun x : R => x - t)
-    := borel_continuous_R _ (IsContinuous0 := iscontinuous_of_pt _
-         (fun x => continuity_pt_minus _ _ x (continuity_pt_id x) (continuity_pt_const t x))).
-
-  (** Axler's Exercise 2B.7: a translate of a Borel subset is Borel. *)
+  (** Axler's Exercise 2B.7: a translate of a Borel subset is Borel, at
+      its own universe. Each σ-algebra [M] containing the open sets
+      pulls back along [x ↦ x - t] to one at [M]'s universe, as the
+      open sets do; [borel_continuous_R] would put the source a universe
+      above the target, and then [f] and [f(· - t)] could not meet. *)
   Lemma measurable_R_translate (t : R) (B : R -> HProp) (b : is_measurable B)
     : is_measurable (translate t B).
-  Proof. exact (measurable_preimage (f := fun x : R => x - t) B b). Qed.
+  Proof.
+    intros M sM hM.
+    pose proof (iscontinuous_of_pt (fun x : R => x - t)
+                  (fun x => continuity_pt_minus _ _ x (continuity_pt_id x) (continuity_pt_const t x))).
+    exact (b (@measurable_image R R (fun x => x - t) M)
+             (@issigmaalgebra_image R R (fun x => x - t) M sM)
+             (fun V oV => hM _ (continuous_preimage V oV))).
+  Qed.
+
+  Global Instance measurable_translate (t : R) : IsMeasurableMap (fun x : R => x - t)
+    := fun V mV => measurable_R_translate t V mV.
 
   (** The image of Lebesgue measure under a translation is itself. *)
   Lemma epushforward_translate (t : R) : epushforward (fun x => x - t) lebesgue = lebesgue.
