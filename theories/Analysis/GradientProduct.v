@@ -24,8 +24,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import FinSets Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module FreeModule.

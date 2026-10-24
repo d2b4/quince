@@ -26,10 +26,9 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import Basics Types Spaces.List.Core Spaces.List.Theory
-  Spaces.Finite.Fin Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Combinatorics Require Import ListSum FiniteSum.
+From HoTT Require Import Basics Types Spaces.List.Core Spaces.List.Theory.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
+From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Probability Require Import FiniteSpace Expectation.
 From Quince.MDP Require Import Pmf PmfExpectation.

@@ -23,13 +23,13 @@
     Algebra FreeModule; Analysis Sequences, LimitAlgebra,
     MonotoneConvergence, MonotoneSubsequence; Hierarchy Operations,
     Notations; HoTT Basics, Types, Truncations.Core, Spaces.Nat.Core,
-    Spaces.Finite.Fin, ExcludedMiddle.
+    Hierarchy/FinSets, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Spaces.Finite.Fin
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Hierarchy Require Import FinSets Operations Notations.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Completeness.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Analysis Require Import Sequences LimitAlgebra MonotoneConvergence

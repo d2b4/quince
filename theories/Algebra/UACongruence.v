@@ -32,8 +32,8 @@
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Orders.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import FinSets Orders.
 From Quince.Algebra Require Import UAlgebra UAHom UATerm UATermSet.
 
 (** * 1. Compatible relations and congruences *)

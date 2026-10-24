@@ -37,8 +37,9 @@
     Spaces.Finite.
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring Field DecField.
+From HoTT Require Import Basics Types Truncations.Core.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid
+  Group Ring Field DecField.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import IntPower Module ModuleHom Submodule FreeModule FreeModuleRec
   Matrix MatrixRing Polynomial PolyEval CRingTactic.

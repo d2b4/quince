@@ -36,7 +36,8 @@
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Finite.Fin.
+From HoTT Require Import Basics Types Truncations.Core.
+From Quince.Hierarchy Require Import FinSets.
 From Quince.Algebra Require Import FinQuotient UAlgebra UAHom.
 
 (** * 1. Predicates closed under the operations *)

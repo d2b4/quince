@@ -29,9 +29,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Orders
- OrderedSquares.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders
+  OrderedSquares.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing CRingTactic.

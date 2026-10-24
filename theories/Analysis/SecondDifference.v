@@ -28,8 +28,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations.
+From HoTT Require Import Basics Types ExcludedMiddle.
+From Quince.Hierarchy Require Import FinSets Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Algebra Require Import Module FreeModule Matrix.
 From Quince.Analysis Require Import Derivatives DirectionalDerivative PartialIncrement.

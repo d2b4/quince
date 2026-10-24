@@ -26,9 +26,10 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations RangeSum.
-From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets Operations Notations RangeSum.
+From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
+  FiniteSumRing.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum.
 From Quince.Probability Require Import FiniteSpace.
 Local Open Scope hierarchy_scope.

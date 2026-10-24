@@ -1,11 +1,11 @@
-(** Counting on the kernel's finite types: the cardinality of [Fin n]
+(** Counting on finite types: the cardinality of [Fin n]
     is n; the cardinality of a sigma over [Fin n] is the [sum_fin] of
-    the fibres' cardinalities, so the kernel's [finadd] over [Fin n] is
+    the fibres' cardinalities, so FiniteTypes' [finadd] over [Fin n] is
     [sum_fin]; the sum of a constant; a decidable proposition has
     cardinality its truth value, so the cardinality of a decidable
     subset of [Fin n] is the [sum_fin] of its [indicator].
 
-    Original. The kernel's Spaces.Finite supplies [Finite], [fcard],
+    Original. Combinatorics/FiniteTypes supplies [Finite], [fcard],
     [finadd] and the closure lemmas (sums, sigmas, decidable
     propositions); the statement shapes are Mathlib's
     [Fintype.card_sigma] and [Finset.card_eq_sum_ones]; nothing is
@@ -22,10 +22,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin
-  Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Combinatorics Require Import ListSum.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets Operations Notations.
+From Quince.Combinatorics Require Import FiniteTypes ListSum.
 Local Open Scope hierarchy_scope.
 
 (** The natural numbers as the carrier of the sums; Numbers/Nat

@@ -27,8 +27,8 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
-  Spaces.Int Spaces.Finite.Finite.
-From Quince.Combinatorics Require Import NatDivision.
+  Spaces.Int.
+From Quince.Combinatorics Require Import FiniteTypes NatDivision.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field DecField Power.
 From Quince.Numbers Require Import Int IntAbs.
 From Quince.Algebra Require Import IdealGenerated RingUnits EulerCriterion.

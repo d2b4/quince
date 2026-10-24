@@ -26,9 +26,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Finite.Finite.
+From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Lattice LatticeOrder Monoid
   AlgebraStructures.
+From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Algebra Require Import Subgroup NormalSubgroup SylowSet SubgroupLattice.
 
 Local Open Scope hierarchy_scope.

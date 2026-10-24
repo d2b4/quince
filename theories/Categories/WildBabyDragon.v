@@ -21,7 +21,7 @@
     square is monic. Cancelling gives the two lemmas: the last map
     [top -> mid] is epic, and the first map [mid -> bot] is monic.
 
-    The diagram is the record [BabyDragon] over the kernel's [Fin];
+    The diagram is the record [BabyDragon] over Hierarchy/Fin's [Fin];
     its fields are named [dragon_*], since [top] and [bot] name the
     lattice operations of [Hierarchy.Operations]. [dragon_bot_l k] is
     the map into [bot k] from the left, which points down and to the
@@ -53,8 +53,8 @@
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Spaces.Nat.Core Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations.
+From HoTT Require Import Basics Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets Operations Notations.
 From Quince.Categories Require Import Category WildCore WildGroupoid WildBifunctor WildEpiStable
   WildAbGroup0Gpd WildAbEnriched WildAbEpiStable WildFourLemma.
 

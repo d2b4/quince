@@ -24,12 +24,13 @@
     4. Finite choice for mere inhabitants
 
     Layer: Algebra.
-    Dependencies: HoTT Basics, Types, Truncations, Spaces.Finite.Fin,
+    Dependencies: HoTT Basics, Types, Truncations, Hierarchy/FinSets,
     Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Finite.Fin Colimits.Quotient.
+From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
+From Quince.Hierarchy Require Import FinSets.
 
 (** * 1. Families on [Fin (n + 1)] *)
 

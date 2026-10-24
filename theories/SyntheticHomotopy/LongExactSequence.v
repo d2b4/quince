@@ -19,7 +19,7 @@
     [fmap (iterated_loops n)] of Coq-HoTT's WildCat (above the kernel
     line) are Hierarchy/PointedTrunc's [ptr_fmap k] and
     SyntheticHomotopy/LoopsFunctor's [iloops_fun n]; upstream's
-    [FinIndOn] (of the kernel's Spaces.Finite.Tactics, not imported) is
+    [FinIndOn] (of Coq-HoTT's Spaces.Finite.Tactics, Hierarchy/FinInduction's, not imported) is
     a case split on [Fin 3] by [destruct].
 
     Contents:

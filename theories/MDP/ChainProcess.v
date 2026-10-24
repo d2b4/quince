@@ -36,10 +36,11 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core Spaces.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
+From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
+  Operations Notations Orders HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order.
-From Quince.Combinatorics Require Import FiniteSum FiniteSumRing.
+From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure MeasurableReal
   Integrable IndicatorReal.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation FiniteLebesgue Filtration

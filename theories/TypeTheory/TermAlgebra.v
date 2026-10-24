@@ -31,7 +31,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets.
 From Quince.Categories Require Import Category Iso Functor Terminal FunctorAlgebra
   ProductCategory.
 From Quince.TypeTheory Require Import Binding TermSet.

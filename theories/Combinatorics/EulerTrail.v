@@ -18,13 +18,12 @@
     Layer: Combinatorics.
     Dependencies: EulerParity, GraphTrails, GraphWalks, GraphDelete,
     SimpleGraph, ListSum, FiniteSum, Hierarchy Operations, Notations,
-    Monoid; HoTT Basics, Types, Spaces.Nat, Spaces.Finite, Spaces.List.
+    Monoid; HoTT Basics, Types, Spaces.Nat, Hierarchy/FinSets, Spaces.List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin
-  Spaces.List.Core.
-From Quince.Hierarchy Require Import Operations Notations Monoid.
+From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid.
 From Quince.Combinatorics Require Import ListSum FiniteSum SimpleGraph
   GraphDelete GraphWalks GraphTrails EulerParity.
 

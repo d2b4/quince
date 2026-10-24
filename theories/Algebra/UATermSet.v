@@ -28,7 +28,8 @@
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Universes.HSet Spaces.Finite.Fin.
+From HoTT Require Import Basics Types Universes.HSet.
+From Quince.Hierarchy Require Import FinSets.
 From Quince.Algebra Require Import UAlgebra UATerm.
 
 (** * 1. Paths of terms *)

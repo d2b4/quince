@@ -39,9 +39,10 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective
-  Spaces.Finite.Fin Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
+  Projective.
+From Quince.Hierarchy Require Import FinSets Operations Notations.
+From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Reals Require Import Axioms.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure

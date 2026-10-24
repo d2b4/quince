@@ -33,8 +33,8 @@
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import GroupHom IntPower PairSums Module FreeModule.
 

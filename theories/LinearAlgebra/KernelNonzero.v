@@ -29,8 +29,9 @@
     DecField; HoTT Basics, Types, Spaces.Nat, Spaces.Finite.
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin Spaces.Finite.FinNat.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring Field DecField.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets FinNat Operations Notations
+  Monoid Group Ring Field DecField.
 From Quince.Combinatorics Require Import FinSearch.
 From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import LinearMap Echelon ClearColumn Elimination

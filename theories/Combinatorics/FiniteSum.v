@@ -1,5 +1,5 @@
 (** The sum of a family over a finite type, in a commutative monoid.
-    The kernel's [Finite X] gives the cardinality [fcard X] and merely an
+    FiniteTypes' [Finite X] gives the cardinality [fcard X] and merely an
     enumeration [X ≃ Fin (fcard X)]. Summing along an enumeration gives
     the same value for any two, by FinSumPermute, so the kernel's
     [merely_rec_hset] turns the merely given enumeration into one sum
@@ -29,10 +29,10 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
- Spaces.Finite.Fin Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations Monoid Power RangeSum MerelyRecHSet.
-From Quince.Combinatorics Require Import ListSum FinSumPermute.
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid
+  Power RangeSum MerelyRecHSet.
+From Quince.Combinatorics Require Import FiniteTypes ListSum FinSumPermute.
 Local Open Scope hierarchy_scope.
 
 Section FiniteSum.

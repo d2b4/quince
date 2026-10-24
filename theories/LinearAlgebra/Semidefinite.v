@@ -31,9 +31,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing
-  OrderedField OrderedSquares.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders
+  Monoid Ring Field OrderedRing OrderedField OrderedSquares.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule PairSums Matrix MatrixRing MatrixTranspose
   CRingTactic.

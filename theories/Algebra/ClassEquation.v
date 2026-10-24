@@ -24,9 +24,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Colimits.Quotient Spaces.Nat.Core Spaces.Finite.Finite.
+From HoTT Require Import Basics Types Colimits.Quotient Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid AlgebraStructures.
-From Quince.Combinatorics Require Import ClassCount.
+From Quince.Combinatorics Require Import FiniteTypes ClassCount.
 From Quince.Algebra Require Import Subgroup NormalSubgroup NormalClosure Centralizer GroupAction
   OrbitStabiliser OrbitCount.
 

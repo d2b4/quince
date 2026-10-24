@@ -24,15 +24,15 @@
     Pmf; Analysis MonotoneConvergence; Combinatorics FiniteSum,
     FiniteSumRing; Reals Axioms, Derived, Ring, Order, Inequalities; Numbers
     Linarith; Hierarchy Operations, Notations, Orders; HoTT Basics,
-    Types, Truncations, Spaces.List, Spaces.Nat, Spaces.Finite,
+    Types, Truncations, Spaces.List, Spaces.Nat, Hierarchy/FinSets, Combinatorics/FiniteTypes,
     ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Spaces.Nat.Core
-  Spaces.Finite.Fin Spaces.Finite.Finite ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Combinatorics Require Import FiniteSum FiniteSumRing.
+From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core
+  Spaces.Nat.Core ExcludedMiddle.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
+From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import MonotoneConvergence.

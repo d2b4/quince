@@ -1,12 +1,12 @@
 (** For a positive natural [n], the integers modulo [n] are finite with
     [n] elements: the residues [0, ..., n - 1] represent the classes, so
-    [zmod n] is equivalent to the kernel's [FinNat n] and to [Fin n]. Being
+    [zmod n] is equivalent to Hierarchy/FinNat's [FinNat n] and to [Fin n]. Being
     a unit (RingUnits.v) is decidable through the representative, so
     the units of [zmod n] form a finite type.
 
     Original, with Mathlib [ZMod.card] and [ZMod.fintype] as the
-    statement list only, over the residues of IntResidue.v and the
-    kernel's Spaces.Finite.
+    statement list only, over the residues of IntResidue.v and
+    Hierarchy/FinSets, FinNat and Combinatorics/FiniteTypes.
 
     Contents:
     1. Classes and residues
@@ -22,9 +22,11 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Nat.Core
-  Spaces.Int Spaces.Finite.Fin Spaces.Finite.FinNat Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
+From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient
+  Spaces.Nat.Core Spaces.Int.
+From Quince.Hierarchy Require Import FinSets FinNat Operations Notations
+  Monoid Ring.
+From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Numbers Require Import Int.
 From Quince.Algebra Require Import QuotientGroup IdealGenerated QuotientRing Divisibility
   CRingTactic RingUnits.

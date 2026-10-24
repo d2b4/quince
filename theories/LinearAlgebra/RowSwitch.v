@@ -21,8 +21,8 @@
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
-From HoTT Require Import Basics Types Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import VectorSpace LinearMap RowOps.
 

@@ -597,7 +597,7 @@ Theorem ln_fact_theta : big_theta (fun n => ln (Rfact n)) (fun n => INR n * ln (
 
 **Already in Quince.**
 
-- The kernel's `Spaces.Finite`: `fcard_aut` (`fcard (X <~> X) =
+- `Combinatorics/FiniteTypes`: `fcard_aut` (`fcard (X <~> X) =
   factorial (fcard X)`, under `Funext`), `leq_inj_finite` (an
   embedding between finite types bounds the cardinality: the
   pigeonhole principle), `fcard_sum`, `finite_decidable_hprop`,
@@ -620,7 +620,7 @@ Theorem ln_fact_theta : big_theta (fun n => ln (Rfact n)) (fun n => INR n * ln (
   what is counted here: the inputs are the kernel's equivalences
   `Fin n <~> Fin n`, whose number is `fcard_aut`. The row's "section
   4's finite types and permutations" points at the right row, but read
-  it as the kernel's `Spaces.Finite`, not the list files.
+  it as `Combinatorics/FiniteTypes`, not the list files.
 - `Finite (Fin n <~> Fin n)` is the kernel's `finite_aut`, which
   needs `Funext`.
 - The model counts comparisons only and assumes distinct keys, as the

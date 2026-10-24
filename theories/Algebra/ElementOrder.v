@@ -28,10 +28,11 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.HSet Spaces.Nat.Core
- Spaces.Finite.Fin Spaces.Finite.FinNat Spaces.Finite.Finite.
-From Quince.Combinatorics Require Import NatDivision.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Power.
+From HoTT Require Import Basics Types Truncations.Core Universes.HSet
+  Spaces.Nat.Core.
+From Quince.Combinatorics Require Import FiniteTypes NatDivision.
+From Quince.Hierarchy Require Import FinSets FinNat Operations Notations
+  Monoid Group Power.
 From Quince.Combinatorics Require Import BoundedSearch FinInjective.
 From Quince.Algebra Require Import PairSums.
 

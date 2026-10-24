@@ -30,9 +30,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.HSet Colimits.Quotient
-  Spaces.Nat.Core Spaces.Finite.Finite.
-From Quince.Combinatorics Require Import NatDivision.
+From HoTT Require Import Basics Types Truncations.Core Universes.HSet
+  Colimits.Quotient Spaces.Nat.Core.
+From Quince.Combinatorics Require Import FiniteTypes NatDivision.
 From Quince.Hierarchy Require Import Operations Notations Monoid Power AlgebraStructures.
 From Quince.Combinatorics Require Import ClassCount.
 From Quince.Algebra Require Import Subgroup NormalSubgroup NormalClosure QuotientGroup LeftCoset

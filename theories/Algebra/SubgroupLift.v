@@ -23,9 +23,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient Spaces.Nat.Core
-  Spaces.Finite.Finite.
+From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient
+  Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid AlgebraStructures.
+From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Algebra Require Import Subgroup NormalSubgroup QuotientGroup LeftCoset Lagrange.
 
 Local Open Scope nat_scope.

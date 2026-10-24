@@ -27,12 +27,12 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Spaces.List.Core
-  Spaces.Finite.Finite.
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
+  Spaces.List.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring Field Power.
 From Quince.Algebra Require Import ElementOrder OrderProduct RingUnits Polynomial PolyRing
   PolyDegree PolyDivision PolyEval PolyRoots.
-From Quince.Combinatorics Require Import ListNoDup.
+From Quince.Combinatorics Require Import FiniteTypes ListNoDup.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

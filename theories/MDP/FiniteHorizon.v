@@ -41,10 +41,10 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import Basics Types Spaces.List.Core Spaces.Finite.Fin
-  Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring OrderedRing
-  RangeSum.
+From HoTT Require Import Basics Types Spaces.List.Core.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders
+  Monoid Ring OrderedRing RangeSum.
+From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Reals Require Import Axioms Ring Pow Sum.
 From Quince.Analysis Require Import Sequences Series.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp.

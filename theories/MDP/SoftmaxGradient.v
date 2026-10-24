@@ -28,14 +28,15 @@
     Combinatorics ListSum, ListSumMap, FiniteSum, FiniteSumRing; Reals
     Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle; Numbers
     Linarith; Hierarchy Operations, Notations, Orders; HoTT Basics,
-    Types, Truncations, Spaces.List, Spaces.Finite, ExcludedMiddle.
+    Types, Truncations, Spaces.List, Hierarchy/FinSets, Combinatorics/FiniteTypes, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Spaces.Finite.Fin
-  Spaces.Finite.Finite ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Combinatorics Require Import ListSum ListSumMap FiniteSum FiniteSumRing.
+From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core
+  ExcludedMiddle.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
+From Quince.Combinatorics Require Import FiniteTypes ListSum ListSumMap
+  FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.MDP Require Import Pmf Mdp BellmanResidual StochasticPolicy SoftmaxPolicy

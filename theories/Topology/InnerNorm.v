@@ -36,9 +36,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Orders Monoid Group
- OrderedSquares.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders
+  Monoid Group OrderedSquares.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Dist.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module.

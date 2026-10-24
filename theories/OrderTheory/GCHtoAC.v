@@ -32,15 +32,15 @@
     Dependencies: PowerSets, GCH, Choice, Hartogs,
     CardinalEquivalences, CantorVariants, Ordinal; HoTT Basics, Types,
     Universes.TruncType, Truncations.Core, ExcludedMiddle,
-    Spaces.Nat.Core, Spaces.Card.
+    Spaces.Nat.Core, OrderTheory/Cardinal.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Universes.TruncType Truncations.Core
-  ExcludedMiddle Spaces.Nat.Core Spaces.Card.
-From Quince.OrderTheory Require Import Ordinal PowerSets GCH Choice Hartogs
-  CardinalEquivalences CantorVariants.
+  ExcludedMiddle Spaces.Nat.Core.
+From Quince.OrderTheory Require Import Cardinal Ordinal PowerSets GCH Choice
+  Hartogs CardinalEquivalences CantorVariants.
 
 (** * 1. Injections into sums *)
 

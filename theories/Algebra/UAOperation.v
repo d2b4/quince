@@ -26,7 +26,8 @@
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets.
 From Quince.Algebra Require Import UAlgebra.
 
 (** * 1. Curried operations *)

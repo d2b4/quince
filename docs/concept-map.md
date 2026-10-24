@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-23, when section 32's Finite types (b) landed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-23, when section 32's Finite types (c) landed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -117,7 +117,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Option type, decidable sets, bounded search | present | UniMath `Combinatorics.Maybe`, `DecSet`, `BoundedSearch`; Quince `Combinatorics/Maybe`, `DecSet`, `BoundedSearch`; `FinSearch`, `FinInjective` (original, search over `Fin m`, injectivity of maps of `Fin n` decided) |
 | Lists: induction, maps, folds, membership, permutations | present | Kernel `Spaces.List` (imported, not re-proved), Quince `Combinatorics/Permutation`, `PermutationCons`, `ListNoDup`, `ListConcat`, `ListMap2`; original, statement list of Rocq Stdlib `Lists.Permutation`; UniMath `Combinatorics.Lists` is vector-encoded and has no permutations, not followed |
 | Finite sums and products over lists and finite types | present | Quince `Hierarchy/RangeSum`, `Combinatorics/ListSum`, `ListSumMap`, `FiniteSum`, `FinSumPermute`, `FiniteSumTypes`, `FiniteSumRing`, `Reals/Sum` (Stdlib `PartSum` names for the StatProofBook route); shapes from Mathlib `Algebra.BigOperators`; UniMath `Combinatorics.FiniteSequences` builds on `stn` and was not followed |
-| Finite types, cardinality, counting | present | Kernel `Spaces.Finite`, `Spaces.Nat.Factorial`, `Spaces.Nat.Binomial` (imported, not re-proved); Quince `Hierarchy/Power` (`Reals/Pow` its facade at `R`), `Combinatorics/Binomial`, `Counting`; original, shapes from Mathlib; UniMath `Combinatorics.StandardFiniteSets` is covered by the kernel's `Fin` and not followed |
+| Finite types, cardinality, counting | present | Quince `Hierarchy/FinSets`, `Combinatorics/FiniteTypes`, `Factorial`, `BinomialCoefficient` (section 32's re-proofs of the kernel's `Spaces.Finite` and `Spaces.Nat`), `Hierarchy/Power` (`Reals/Pow` its facade at `R`), `Combinatorics/Binomial`, `Counting`; original, shapes from Mathlib; UniMath `Combinatorics.StandardFiniteSets` is covered by `Hierarchy/Fin` and not followed |
 | Graphs: graphs as types of vertices and edges, morphisms of graphs, metric trees | present | Quince `Combinatorics/Graph`, `MetricTree`, `Numbers/NatTree`; UniMath `Combinatorics.Graph`, `MetricTree` (the latter over `Numbers/Nat`'s distance) |
 | Kuratowski-finite types and subtypes, and their closure properties | present | Quince `Combinatorics/FinArith`, `KFiniteTypes`, `KFiniteDecidable`, `KFiniteSubtypes`; UniMath `Combinatorics.KFiniteTypes`, `KFiniteSubtypes`; finite choice is the kernel's `Spaces.Finite` `finite_choice` |
 | Compact and searchable types: a type compact when every decidable family over it has a decidable Σ-type; closure under finite products and sums; the finite types compact | present | Coq-HoTT `Misc.CompactTypes` without `Uniform_Search` (inventory node 30); Quince `Combinatorics/CompactTypes`, `CompactClosure`, `CompactImages`; `Fin n` through `FinSearch`; a `Finite` type, unenumerated, decides only quantifiers over propositions |

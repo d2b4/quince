@@ -2,7 +2,7 @@
     family [t : Fin m -> Fin k -> Bool] has a system of distinct
     representatives exactly when every set [A] of indices has a
     neighbourhood at least as large as [A]. Stated by cardinalities,
-    the condition compares the kernel's [fcard] of the indices in [A]
+    the condition compares FiniteTypes' [fcard] of the indices in [A]
     with that of the members of its neighbourhood.
 
     The proof is by induction on the total size of the sets. When
@@ -30,12 +30,11 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin
-  Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations Monoid.
-From Quince.Combinatorics Require Import ListSum FiniteSum FinSearch
-  SimpleGraph GraphDelete GraphWalks FinSubsets FinSubsetsCard HallCondition
-  HallRemove.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid.
+From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
+  FinSearch SimpleGraph GraphDelete GraphWalks FinSubsets FinSubsetsCard
+  HallCondition HallRemove.
 
 (** The natural numbers as the carrier of the sums, as in
     [SimpleGraph]; Numbers/Nat registers them globally, one layer up. *)
@@ -139,7 +138,7 @@ Example hall_ex_sdr
     end = (1, 0).
 Proof. vm_compute. reflexivity. Qed.
 
-(** Hall's condition stated by the kernel's cardinalities: the indices
+(** Hall's condition stated by FiniteTypes' cardinalities: the indices
     in [A] are no more than the members of their neighbourhood. *)
 Definition HallConditionCard {m k : nat} (t : Fin m -> Fin k -> Bool) : Type
   := forall A : Fin m -> Bool,

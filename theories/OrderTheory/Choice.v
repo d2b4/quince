@@ -20,15 +20,16 @@
     Layer: OrderTheory.
     Dependencies: Ordinal, OrdinalTrichotomy, WellFounded, Hierarchy
     Operations, Notations, Orders, UniqueChoice; HoTT Basics, Types,
-    Universes.TruncType, Truncations.Core, ExcludedMiddle, Spaces.Card.
+    Universes.TruncType, Truncations.Core, ExcludedMiddle, OrderTheory/Cardinal.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Universes.TruncType Truncations.Core
-  ExcludedMiddle Spaces.Card.
+  ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders UniqueChoice.
-From Quince.OrderTheory Require Import WellFounded Ordinal OrdinalTrichotomy.
+From Quince.OrderTheory Require Import Cardinal WellFounded Ordinal
+  OrdinalTrichotomy.
 Local Open Scope hierarchy_scope.
 
 (** * 1. The axiom of choice, a proposition *)
@@ -74,7 +75,7 @@ Proof.
       apply hf.
       refine (Trunc_rec _ (hy y' Ry')). intros [l | e]; [|exact e].
       refine (Trunc_rec _ (hy' y Ry)). intros [l' | e']; [|exact e'^].
-      destruct (irreflexivity lt (f y) (transitivity l l')). }
+      destruct (irreflexivity (R := lt) (f y) (transitivity l l')). }
   apply tr. exists (fun x => (iota (Q x) _ (hQ x)).1).
   intros x. destruct (iota (Q x) _ (hQ x)) as [y hy]. cbn.
   revert hy. apply Trunc_rec. intros [Ry _]. exact Ry.

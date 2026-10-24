@@ -29,8 +29,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
 From Quince.Algebra Require Import Module ModuleHom Bilinear.
 
 Local Open Scope hierarchy_scope.

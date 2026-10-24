@@ -24,10 +24,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.HSet Colimits.Quotient
-  Spaces.Nat.Core Spaces.Finite.FinNat Spaces.Finite.Finite.
-From Quince.Combinatorics Require Import NatDivision.
-From Quince.Hierarchy Require Import Operations Notations Monoid.
+From HoTT Require Import Basics Types Truncations.Core Universes.HSet
+  Colimits.Quotient Spaces.Nat.Core.
+From Quince.Combinatorics Require Import FiniteTypes NatDivision.
+From Quince.Hierarchy Require Import FinNat Operations Notations Monoid.
 From Quince.Combinatorics Require Import ClassCount.
 From Quince.Algebra Require Import CauchyTuples.
 

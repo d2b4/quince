@@ -27,15 +27,14 @@
     Layer: OrderTheory.
     Dependencies: CardinalEquivalences; Hierarchy Smallness; HoTT Basics, Types,
     Universes.TruncType, Truncations.Core,
-    Spaces.Card.
+    OrderTheory/Cardinal.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Universes.TruncType
-  Truncations.Core Spaces.Card.
+From HoTT Require Import Basics Types Universes.TruncType Truncations.Core.
 From Quince.Hierarchy Require Import Smallness.
-From Quince.OrderTheory Require Import CardinalEquivalences.
+From Quince.OrderTheory Require Import Cardinal CardinalEquivalences.
 
 (** * 1. Cantor's theorem for maps and relations *)
 

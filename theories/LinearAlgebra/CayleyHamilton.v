@@ -28,8 +28,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring Power RangeSum.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid
+  Group Ring Power RangeSum.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing Polynomial PolyDegree.
 From Quince.LinearAlgebra Require Import CharPoly CharPolyCoeff CharmatrixAdjugate.

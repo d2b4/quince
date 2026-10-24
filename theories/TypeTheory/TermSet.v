@@ -21,13 +21,14 @@
 
     Layer: TypeTheory.
     Dependencies: Binding; HoTT Basics, Types, Spaces.Nat.Core,
-    Spaces.Finite.Fin, Types.IWType, HFiber, Truncations.Core,
+    Hierarchy/FinSets, Types.IWType, HFiber, Truncations.Core,
     Modalities.ReflectiveSubuniverse.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin Types.IWType
-  HFiber Truncations.Core Modalities.ReflectiveSubuniverse.
+From HoTT Require Import Basics Types Spaces.Nat.Core Types.IWType HFiber
+  Truncations.Core Modalities.ReflectiveSubuniverse.
+From Quince.Hierarchy Require Import FinSets.
 From Quince.TypeTheory Require Import Binding.
 
 (** * 1. Terms as indexed W-trees *)

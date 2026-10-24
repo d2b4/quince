@@ -35,14 +35,14 @@
     Dependencies: FiniteHorizon, Mdp, Pmf, PmfExpectation; Analysis
     FiniteArgmax; Reals Axioms, Derived, Ring, Order, Inequalities; Hierarchy
     Operations, Notations; HoTT Basics, Types, Truncations, Spaces.List,
-    Spaces.Finite (finite_choice).
+    Hierarchy/FinSets, Combinatorics/FiniteTypes (finite_choice).
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core Spaces.Finite.Fin
-  Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations.
+From HoTT Require Import Basics Types Truncations.Core Spaces.List.Core.
+From Quince.Hierarchy Require Import FinSets Operations Notations.
+From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Analysis Require Import FiniteArgmax.
 From Quince.MDP Require Import Pmf PmfExpectation Mdp FiniteHorizon.

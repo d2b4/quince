@@ -9,7 +9,7 @@
 
     Re-proved from Coq-HoTT Algebra.Groups.Finite
     ([divides_fcard_subgroup], [fcard_grp_quotient]) onto the Quince
-    tower: the cardinality of the kernel's [Finite] through
+    tower: the cardinality of Combinatorics/FiniteTypes' [Finite] through
     [fcard_quotient] and [finadd_const], with the index the cardinality
     of the coset space of a subgroup predicate.
 
@@ -25,9 +25,8 @@
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Colimits.Quotient Spaces.Nat.Core
-  Spaces.Finite.Finite.
-From Quince.Combinatorics Require Import NatDivision.
+From HoTT Require Import Basics Types Colimits.Quotient Spaces.Nat.Core.
+From Quince.Combinatorics Require Import FiniteTypes NatDivision.
 From Quince.Hierarchy Require Import Operations Notations Monoid AlgebraStructures.
 From Quince.Algebra Require Import Subgroup NormalSubgroup QuotientGroup LeftCoset.
 

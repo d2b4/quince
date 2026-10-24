@@ -26,8 +26,9 @@
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Int Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Power.
+From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Int.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid
+  Group Power.
 From Quince.Numbers Require Import Int.
 From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Algebra Require Import GroupHom AbHom.

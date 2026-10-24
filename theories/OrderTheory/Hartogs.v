@@ -31,16 +31,16 @@
     InitialSegment, OrdinalOfOrdinals, Hierarchy Operations,
     Notations, Orders, Subsets, Smallness; HoTT Basics, Types,
     Universes.TruncType, Truncations.Core,
-    ExcludedMiddle, Spaces.Card.
+    ExcludedMiddle, OrderTheory/Cardinal.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Universes.TruncType
-  Truncations.Core ExcludedMiddle Spaces.Card.
+From HoTT Require Import Basics Types Universes.TruncType Truncations.Core
+  ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Subsets Smallness.
-From Quince.OrderTheory Require Import Ordinal Simulation InitialSegment
-  OrdinalOfOrdinals PowerResizing SegmentImages.
+From Quince.OrderTheory Require Import Cardinal Ordinal Simulation
+  InitialSegment OrdinalOfOrdinals PowerResizing SegmentImages.
 Local Open Scope hierarchy_scope.
 
 Section Hartogs.

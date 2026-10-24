@@ -19,11 +19,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin
-  Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Combinatorics Require Import ListSum FiniteSum SimpleGraph
-  GraphDelete FinSubsets Counting.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets Operations Notations.
+From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
+  SimpleGraph GraphDelete FinSubsets Counting.
 
 (** The natural numbers as the carrier of the sums, as in
     [SimpleGraph]; Numbers/Nat registers them globally, one layer up. *)

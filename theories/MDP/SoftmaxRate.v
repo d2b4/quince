@@ -29,14 +29,15 @@
     Combinatorics FiniteSum, FiniteSumRing; Reals Axioms, Derived, Ring, Order,
     Inequalities, Archimedean; Numbers Linarith; Hierarchy Operations,
     Notations, Orders, Ring, OrderedRing, OrderedField; HoTT Basics,
-    Types, Spaces.List, Spaces.Nat, Spaces.Finite, ExcludedMiddle.
+    Types, Spaces.List, Spaces.Nat, Hierarchy/FinSets, Combinatorics/FiniteTypes, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.List.Core Spaces.Nat.Core Spaces.Finite.Fin
-  Spaces.Finite.Finite ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Orders Ring OrderedRing OrderedField.
-From Quince.Combinatorics Require Import FiniteSum FiniteSumRing.
+From HoTT Require Import Basics Types Spaces.List.Core Spaces.Nat.Core
+  ExcludedMiddle.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders Ring
+  OrderedRing OrderedField.
+From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Derivatives.

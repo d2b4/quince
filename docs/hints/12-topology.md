@@ -688,7 +688,7 @@ Theorem tietze `{HasDependentChoice (nat * dyadic_stage X)}
   is the uniform-limit theorem on an interval of `R`. Neither is step 6's
   lemma on a general space.
 - `GeometricSeries.GP_infinite`.
-- Coq-HoTT `Spaces.Finite.Finite.finite_choice` for one dyadic level.
+- `Combinatorics/FiniteDecidable`'s `finite_choice` for one dyadic level.
 
 **Obstacles.**
 

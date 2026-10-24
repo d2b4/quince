@@ -27,7 +27,7 @@
     project).
     Changes: no record for an MDP: the states, actions, transition and
     reward are section variables, and only the value needs the states
-    finite (the kernel's [Finite]); the [n]-step distribution recurses
+    finite (FiniteTypes' [Finite]); the [n]-step distribution recurses
     on the first step, so its expected reward unfolds by one bind, with
     upstream's iteration recovered as [stoch_iter_succ_r]; the reward
     bound is Analysis/FiniteMax's maximum of the one-step reward rather
@@ -50,8 +50,9 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
+From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs AbsTriangle Pow Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra Series AbsoluteSeries

@@ -24,8 +24,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
-  Spaces.Finite.Fin.
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets.
 From Quince.Combinatorics Require Import GraphPaths SimpleGraph GraphDelete.
 
 (** * 1. Reachability *)

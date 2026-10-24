@@ -25,14 +25,15 @@
     Layer: OrderTheory.
     Dependencies: Hierarchy Subsets, Smallness; HoTT Basics, Types,
     Universes.TruncType, Truncations.Core, Spaces.Nat.Core,
-    Spaces.Card.
+    OrderTheory/Cardinal.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Universes.TruncType
-  Truncations.Core Spaces.Nat.Core Spaces.Card.
+From HoTT Require Import Basics Types Universes.TruncType Truncations.Core
+  Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Subsets Smallness.
+From Quince.OrderTheory Require Import Cardinal.
 
 (** * 1. Cantor's theorem for injections *)
 

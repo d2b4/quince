@@ -2,7 +2,7 @@
     unit] is the kernel's [fold_right], [list_sum] and [list_prod] its
     instances at [plus], [zero] and [mult], [one]; the append law under
     a monoid; a range fold is the fold of [list_map f (seq n)]; and
-    [sum_fin] over the kernel's [Fin n], which agrees with [sum_range]
+    [sum_fin] over Hierarchy/Fin's [Fin n], which agrees with [sum_range]
     along [fin_to_nat] and commutes with any map preserving zero and
     addition.
 
@@ -21,9 +21,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core Spaces.List.Theory
-  Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Monoid RangeSum.
+From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core
+  Spaces.List.Theory.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid
+  RangeSum.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 

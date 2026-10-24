@@ -32,9 +32,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
-From Quince.Combinatorics Require Import ListSum FiniteSum FinInjective SimpleGraph FinSubsets.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
+From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
+  FinInjective SimpleGraph FinSubsets.
 From Quince.Algebra Require Import SymmetricGroup Sign Matrix MatrixTranspose Polynomial PolyRing
   PolyDegree PolyRoots CRingTactic.
 From Quince.LinearAlgebra Require Import PermSum Determinant CharPoly LinearFactors.

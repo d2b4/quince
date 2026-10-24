@@ -26,10 +26,11 @@
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Spaces.Int
-  Spaces.List.Theory Spaces.Finite.FinNat.
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
+  Spaces.Int Spaces.List.Theory.
 From Quince.Combinatorics Require Import NatDivision.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Power.
+From Quince.Hierarchy Require Import FinNat Operations Notations Monoid Ring
+  Power.
 From Quince.Numbers Require Import Int.
 From Quince.Algebra Require Import IdealGenerated.
 From Quince.NumberTheory Require Import IntMod IntModFinite.

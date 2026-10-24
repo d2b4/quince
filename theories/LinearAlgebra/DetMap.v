@@ -24,9 +24,11 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Finite.Fin Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Power.
-From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring
+  Power.
+From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
+  FiniteSumRing.
 From Quince.Algebra Require Import SymmetricGroup Sign RingHom Matrix CRingTactic.
 From Quince.LinearAlgebra Require Import PermSum Determinant.
 

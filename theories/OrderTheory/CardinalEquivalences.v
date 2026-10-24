@@ -23,14 +23,15 @@
     Layer: OrderTheory.
     Dependencies: Hierarchy UniqueChoice; HoTT Basics, Types,
     Universes.TruncType, Truncations.Core, ExcludedMiddle,
-    Spaces.Nat.Core, Spaces.Card.
+    Spaces.Nat.Core, OrderTheory/Cardinal.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Universes.TruncType Truncations.Core
-  ExcludedMiddle Spaces.Nat.Core Spaces.Card.
+  ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import UniqueChoice.
+From Quince.OrderTheory Require Import Cardinal.
 
 Section Paths.
   Context `{Univalence}.

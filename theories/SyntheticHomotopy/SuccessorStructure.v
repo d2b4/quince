@@ -27,7 +27,8 @@
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Int Spaces.Finite.Fin.
+From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Int.
+From Quince.Hierarchy Require Import FinSets.
 
 Local Set Universe Minimization ToSet.
 

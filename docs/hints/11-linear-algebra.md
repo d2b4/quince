@@ -151,7 +151,7 @@ Lemma rank_mult_invertible {m n : nat} (E E' : matrix (R := F) m m) (e : matrix_
   `equiv_solutions_kernel`; `LinearMap`: `matrix_inverse`,
   `isequiv_matrix_apply`.
 - `Invertible`: `matrix_invertible_dec`, `fin_of_nat`.
-- the kernel's `Spaces.Finite.Finite.finite_choice` for step 3;
+- `Combinatorics/FiniteDecidable`'s `finite_choice` for step 3;
   `Combinatorics/FinSearch.search_fin`.
 
 **Obstacles.**

@@ -11,8 +11,8 @@
     complement of [y] is cut out by the Boolean [neqb y] rather than by
     a negation, so that its paths are decidable without function
     extensionality; whether [y] is a value of the rest of [f] is decided
-    by [decidable_sigma_fin] over the kernel's [Fin n]; the result is
-    the kernel's [Finite].
+    by [decidable_sigma_fin] over Hierarchy/Fin's [Fin n]; the result is
+    FiniteTypes' [Finite].
 
     Contents:
     1. Searching [Fin n]
@@ -27,9 +27,9 @@
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
-  Spaces.Finite.Fin Spaces.Finite.Finite.
-From Quince.Combinatorics Require Import KFiniteTypes.
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets.
+From Quince.Combinatorics Require Import FiniteTypes KFiniteTypes.
 Local Open Scope nat_scope.
 
 (** * 1. Searching [Fin n] *)

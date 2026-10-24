@@ -32,9 +32,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.List.Core
-  Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
+  Spaces.List.Core.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring Abs.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import FreeModule Matrix MatrixRing MatrixTranspose.

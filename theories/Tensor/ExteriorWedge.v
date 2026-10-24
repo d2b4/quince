@@ -26,8 +26,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Ring.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid
+  Group Ring.
 From Quince.Algebra Require Import Module ModuleHom FreeModule AlgebraOver SymmetricGroup.
 From Quince.LinearAlgebra Require Import PermSum Determinant.
 From Quince.Tensor Require Import Multilinear Alternating MultilinearExpand AlternatingDet

@@ -99,13 +99,13 @@ Spaces/BinInt/Equiv	95	-
 Spaces/BinInt/LoopExp	181	-
 Spaces/BinInt/Spec	406	-
 Spaces/Cantor	37	-
-Spaces/Card	148	imported
-Spaces/Finite	6	imported	aggregator
-Spaces/Finite/Fin	382	imported
-Spaces/Finite/FinInduction	71	loaded
-Spaces/Finite/FinNat	143	imported
-Spaces/Finite/FinSeq	181	loaded
-Spaces/Finite/Finite	666	imported
+Spaces/Card	148	-
+Spaces/Finite	6	-	aggregator
+Spaces/Finite/Fin	382	loaded
+Spaces/Finite/FinInduction	71	-
+Spaces/Finite/FinNat	143	-
+Spaces/Finite/FinSeq	181	-
+Spaces/Finite/Finite	666	-
 Spaces/Finite/Tactics	12	loaded
 Spaces/FreeInt	57	-
 Spaces/List/Core	159	imported
@@ -114,8 +114,8 @@ Spaces/List/Theory	1163	imported
 Spaces/Nat	6	-	aggregator
 Spaces/Nat/Arithmetic	254	-
 Spaces/Nat/Binomial	136	-
-Spaces/Nat/Division	1189	loaded
-Spaces/Nat/Factorial	95	loaded
+Spaces/Nat/Division	1189	-
+Spaces/Nat/Factorial	95	-
 Spaces/Nat/Paths	39	-
 Spaces/NatSeq/Core	59	imported
 Spaces/NatSeq/UStructure	72	-

@@ -38,12 +38,13 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle Spaces.Finite.Fin Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
- RangeSum.
+From HoTT Require Import Basics Types ExcludedMiddle.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders
+  HPropLattice Subsets RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
-From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
+From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
+  FiniteSumRing.
 From Quince.Analysis Require Import Sequences ProductDivergent.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal Integrable
   IntegralLinear IndicatorReal IntegrableSets AlmostEverywhere.

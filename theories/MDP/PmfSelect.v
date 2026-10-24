@@ -23,10 +23,11 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle Spaces.Finite.
-From Quince.Hierarchy Require Import Operations Notations.
+From HoTT Require Import Basics Types ExcludedMiddle.
+From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
+  Operations Notations.
 From Quince.Reals Require Import Axioms Ring.
-From Quince.Combinatorics Require Import ListSum FiniteSum.
+From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal IndicatorReal.
 From Quince.Probability Require Import FiniteSpace.
 From Quince.MDP Require Import Pmf PmfExpectation.

@@ -27,7 +27,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core Spaces.Finite.Fin.
+From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core.
+From Quince.Hierarchy Require Import FinSets.
 From Quince.Combinatorics Require Import FinArith.
 
 Local Open Scope nat_scope.

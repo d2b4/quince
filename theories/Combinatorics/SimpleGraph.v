@@ -1,5 +1,5 @@
-(** Finite simple graphs and the handshake lemma. A simple graph on the
-    kernel's [Fin n] is an adjacency map to [Bool], symmetric and
+(** Finite simple graphs and the handshake lemma. A simple graph on
+    Hierarchy/Fin's [Fin n] is an adjacency map to [Bool], symmetric and
     irreflexive. The degree of a vertex counts its neighbours; the
     darts are the ordered adjacent pairs, the sum of the degrees; the
     edges are the adjacent pairs [i < j]. Each dart [(i, j)] is the
@@ -27,9 +27,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin
-  Spaces.Finite.FinNat.
-From Quince.Hierarchy Require Import Operations Notations Monoid.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets FinNat Operations Notations
+  Monoid.
 From Quince.Combinatorics Require Import ListSum FiniteSum FinSearch.
 
 (** The natural numbers as the carrier of the sums; Numbers/Nat

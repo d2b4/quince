@@ -27,9 +27,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Colimits.Quotient Spaces.List.Core Spaces.List.Theory
-  Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
+From HoTT Require Import Basics Types Colimits.Quotient Spaces.List.Core
+  Spaces.List.Theory.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import GroupHom Module ModuleHom FreeModule FreeModuleRec.
 From Quince.Tensor Require Import FormalSum FreeModuleOn.

@@ -28,9 +28,9 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core Spaces.List.Core
-  Spaces.List.Theory Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Orders.
+From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core
+  Spaces.List.Core Spaces.List.Theory.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module FreeModule.

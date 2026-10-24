@@ -28,10 +28,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Int
-  Spaces.Finite.Fin Spaces.Finite.FinNat.
+From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Int.
 From Quince.Combinatorics Require Import NatDivision.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Power.
+From Quince.Hierarchy Require Import FinSets FinNat Operations Notations
+  Monoid Ring Power.
 From Quince.Combinatorics Require Import Counting ListSum FiniteSum FinSumPermute.
 From Quince.Numbers Require Import Nat Int.
 From Quince.Algebra Require Import IdealGenerated CRingTactic.

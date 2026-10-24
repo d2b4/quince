@@ -32,8 +32,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations.
+From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import FinSets Operations Notations.
 From Quince.Categories Require Import Category Functor Elements.
 From Quince.TypeTheory Require Import CwF CwFRenaming CwFWeaken NaturalModelCwF.
 

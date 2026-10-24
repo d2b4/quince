@@ -15,13 +15,13 @@
 
     Layer: Combinatorics.
     Dependencies: GraphWalks, GraphReach, GraphPaths, SimpleGraph,
-    GraphDelete; HoTT Basics, Types, Spaces.Nat, Spaces.Finite,
+    GraphDelete; HoTT Basics, Types, Spaces.Nat, Hierarchy/FinSets,
     Spaces.List.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin
-  Spaces.List.Core.
+From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.List.Core.
+From Quince.Hierarchy Require Import FinSets.
 From Quince.Combinatorics Require Import GraphPaths SimpleGraph GraphDelete
   GraphReach GraphWalks.
 

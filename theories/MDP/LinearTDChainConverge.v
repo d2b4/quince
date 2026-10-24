@@ -40,9 +40,11 @@
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core
-  Truncations.SeparatedTrunc Truncations.Connectedness ExcludedMiddle Spaces.Nat.Core Spaces.Finite.
-From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets
- RangeSum.
+  Truncations.SeparatedTrunc Truncations.Connectedness ExcludedMiddle
+  Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
+  Operations Notations Orders HPropLattice Subsets RangeSum.
+From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Sum.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series LimitAlgebra LimitOrder ProductDivergent

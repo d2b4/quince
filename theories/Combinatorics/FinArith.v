@@ -1,4 +1,4 @@
-(** Arithmetic of the kernel's finite types: [Fin n + Fin m] is
+(** Arithmetic of the canonical finite types: [Fin n + Fin m] is
     equivalent to [Fin (n + m)], [Fin n * Fin m] to [Fin (n * m)], and
     a sigma over [Fin n] of [Fin (J k)] to [Fin] of the [sum_fin] of
     [J]. Each equivalence is built by induction on [n] from the kernel's
@@ -7,7 +7,7 @@
     Original. The statements are UniMath's [weqfromcoprodofstn],
     [weqfromprodofstn] and [weqstnsum1]
     (UniMath.Combinatorics.StandardFiniteSets), which KFiniteTypes.v
-    uses; the proofs are new, since the kernel's [Fin n.+1] is
+    uses; the proofs are new, since Hierarchy/Fin's [Fin n.+1] is
     [Fin n + Unit] where upstream's is a subtype of the naturals.
 
     Contents:
@@ -21,7 +21,8 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets.
 From Quince.Combinatorics Require Import ListSum.
 Local Open Scope nat_scope.
 

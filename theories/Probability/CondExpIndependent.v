@@ -32,11 +32,12 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Projective Colimits.Quotient
-  Spaces.Finite.
-From Quince.Hierarchy Require Import Operations Notations Lattice Orders HPropLattice Subsets.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
+  Projective Colimits.Quotient.
+From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
+  Operations Notations Lattice Orders HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Ring Order Abs.
-From Quince.Combinatorics Require Import ListSum.
+From Quince.Combinatorics Require Import FiniteTypes ListSum.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure
   MeasurableReal AlmostEverywhere FiniteMeasure Integrable IndicatorReal IntegralScaling IntegralLinear
   LpIntegrable LpSpace

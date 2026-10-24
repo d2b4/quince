@@ -26,9 +26,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Finite.Finite.
+From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations Orders Lattice LatticeOrder LatticeOfOrder Monoid
   AlgebraStructures.
+From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Algebra Require Import Subgroup SylowSet.
 
 Local Open Scope hierarchy_scope.

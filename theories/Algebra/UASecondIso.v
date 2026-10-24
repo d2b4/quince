@@ -31,14 +31,14 @@
     Layer: Algebra.
     Dependencies: FinQuotient, UAlgebra, UAHom, UACongruence,
     UAQuotient, UASubalgebra; Hierarchy Orders; HoTT Basics, Types,
-    Truncations, Universes.HSet, Spaces.Finite.Fin, Colimits.Quotient.
+    Truncations, Universes.HSet, Hierarchy/FinSets, Colimits.Quotient.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core Truncations.Connectedness Universes.HSet
-  Spaces.Finite.Fin Colimits.Quotient.
-From Quince.Hierarchy Require Import Orders.
+From HoTT Require Import Basics Types Truncations.Core
+  Truncations.Connectedness Universes.HSet Colimits.Quotient.
+From Quince.Hierarchy Require Import FinSets Orders.
 From Quince.Algebra Require Import FinQuotient UAlgebra UAHom UACongruence UAQuotient
   UASubalgebra.
 

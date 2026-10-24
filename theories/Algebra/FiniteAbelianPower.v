@@ -20,10 +20,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core Spaces.Finite.Fin
-  Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations Monoid Group Power.
-From Quince.Combinatorics Require Import ListSum FiniteSum.
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid
+  Group Power.
+From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum.
 
 Local Open Scope hierarchy_scope.
 

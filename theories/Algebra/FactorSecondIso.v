@@ -33,9 +33,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.HSet Colimits.Quotient
-  Spaces.List.Core Spaces.Finite.Finite.
+From HoTT Require Import Basics Types Truncations.Core Universes.HSet
+  Colimits.Quotient Spaces.List.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid AlgebraStructures.
+From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Algebra Require Import GroupHom Subgroup NormalSubgroup QuotientGroup SylowSet
   SubgroupLattice SubgroupNormalising MaximalNormal JordanHolderLattice CompositionSeries
   JordanHolderGroup SubgroupFactor.

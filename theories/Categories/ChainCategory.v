@@ -30,8 +30,9 @@
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations Orders OrderStructures.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets Operations Notations Orders
+  OrderStructures.
 From Quince.Categories Require Import Category Univalent SigmaCategory SigmaUnivalent
   StrictCategory.
 

@@ -22,9 +22,9 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Finite.Fin Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations Monoid.
-From Quince.Combinatorics Require Import ListSum FiniteSum.
+From HoTT Require Import Basics Types Truncations.Core.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid.
+From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum.
 Local Open Scope hierarchy_scope.
 
 Section FiniteSumTypes.

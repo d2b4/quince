@@ -35,9 +35,9 @@
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core Truncations.Connectedness
-  Spaces.Nat.Core Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import DiagonalSum.
+From HoTT Require Import Basics Types Truncations.Core
+  Truncations.Connectedness Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets DiagonalSum.
 From Quince.Combinatorics Require Import Maybe KFiniteTypes.
 Local Open Scope nat_scope.
 

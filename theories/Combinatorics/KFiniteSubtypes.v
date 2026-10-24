@@ -10,8 +10,8 @@
     Lindgren) into the Coq-HoTT foundation. Differences: subtypes are
     the subsets [X -> HProp] of Hierarchy/Subsets with its carrier
     [subset_carrier], where upstream uses MoreFoundations.Subtypes, and
-    unions are that file's suprema and joins; finite choice is the
-    kernel's [finite_choice], where upstream uses
+    unions are that file's suprema and joins; finite choice is
+    FiniteTypes' [finite_choice], where upstream uses
     [ischoicebasefiniteset];
     the bundled subtype is a record with named projections.
 
@@ -29,10 +29,10 @@
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
-  Spaces.Finite.Fin Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations HPropLattice CompleteLattice Subsets.
-From Quince.Combinatorics Require Import KFiniteTypes.
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets Operations HPropLattice
+  CompleteLattice Subsets.
+From Quince.Combinatorics Require Import FiniteTypes KFiniteTypes.
 Local Open Scope nat_scope.
 
 (** * 1. Subtypes *)

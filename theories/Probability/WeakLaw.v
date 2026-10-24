@@ -20,8 +20,8 @@
 
     License: MIT (this repository's LICENSE). *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets Operations Notations.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
 From Quince.Probability Require Import FiniteSpace Expectation Markov BinomialMoments.
 Local Open Scope hierarchy_scope.

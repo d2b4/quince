@@ -36,8 +36,9 @@
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle Spaces.List.Core Spaces.Finite.Fin.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice.
+From HoTT Require Import Basics Types ExcludedMiddle Spaces.List.Core.
+From Quince.Hierarchy Require Import FinSets Operations Notations
+  HPropLattice.
 From Quince.Combinatorics Require Import FiniteSum.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel FiniteMeasure Pushforward Measure

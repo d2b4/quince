@@ -1,6 +1,6 @@
 (** The determinant by the Leibniz formula,
     [det A = Σ_σ sign σ · Π_i A_{i, σ i}], a sum over the permutations
-    of [Fin n], which the kernel's [finite_aut] makes a finite type. The
+    of [Fin n], which FiniteTypes' [finite_aut] makes a finite type. The
     identity has determinant [1], and transposing keeps the
     determinant: reindex each product by [σ⁻¹] and the sum by
     inversion. The determinant is linear in each row, since each term
@@ -32,9 +32,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Finite.Fin Spaces.Finite.Finite.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring.
-From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumTypes FiniteSumRing FinInjective.
+From HoTT Require Import Basics Types Truncations.Core.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
+From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
+  FiniteSumTypes FiniteSumRing FinInjective.
 From Quince.Algebra Require Import SymmetricGroup Sign FreeModule Matrix CRingTactic.
 From Quince.LinearAlgebra Require Import PermSum.
 

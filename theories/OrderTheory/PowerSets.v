@@ -20,14 +20,14 @@
 
     Layer: OrderTheory.
     Dependencies: Hierarchy Smallness; HoTT Basics, Types,
-    Universes.TruncType, Spaces.Nat.Core, Spaces.Card.
+    Universes.TruncType, Spaces.Nat.Core, OrderTheory/Cardinal.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Universes.TruncType
-  Spaces.Nat.Core Spaces.Card.
+From HoTT Require Import Basics Types Universes.TruncType Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Smallness.
+From Quince.OrderTheory Require Import Cardinal.
 
 (** * 1. A set in its power type *)
 

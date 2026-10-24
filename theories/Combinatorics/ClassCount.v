@@ -1,4 +1,4 @@
-(** Counting a finite type class by class. Three laws of the kernel's
+(** Counting a finite type class by class. Three laws of FiniteTypes'
     [finadd]: it splits along a decidable predicate, a sum of ones is a
     cardinality, and a sum of multiples of [d] is a multiple of [d].
     For a decidable equivalence relation [R] on a finite type, a point
@@ -15,7 +15,7 @@
     Original. The statement shapes are Mathlib's [Finset.sum_filter_add_sum_filter_not],
     [Finset.card_eq_sum_ones] and the counting step of
     [MulAction.card_modEq_card_fixedPoints] (GroupTheory.PGroup);
-    nothing is copied. The kernel's [fcard_quotient] sums the classes.
+    nothing is copied. FiniteTypes' [fcard_quotient] sums the classes.
 
     Contents:
     1. Laws of [finadd]
@@ -30,9 +30,10 @@
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.HSet Colimits.Quotient
-  Spaces.Nat.Core Spaces.Finite.Fin Spaces.Finite.Finite.
-From Quince.Combinatorics Require Import NatDivision.
+From HoTT Require Import Basics Types Truncations.Core Universes.HSet
+  Colimits.Quotient Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets.
+From Quince.Combinatorics Require Import FiniteTypes NatDivision.
 From Quince.Combinatorics Require Import FinArith.
 
 Local Open Scope nat_scope.

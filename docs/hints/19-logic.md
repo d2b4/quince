@@ -242,7 +242,7 @@ Theorem boolean_complete (φ : form (prop_sig A) 0) (hq : qfree φ)
   (`subst`, `lift_sub`, `inst_sub`, `subst_ext`, `subst_var`,
   `subst_subst`, `rename_as_subst`, `subst_rename`, `rename_subst`,
   `subst_inst`) are the term layer; `fin_incl` and `decidablepaths_fin`
-  are the kernel's (`Spaces.Finite.Fin`).
+  are `Hierarchy/Fin`'s (facade `Hierarchy/FinSets`).
 - `Hierarchy/Heyting`: `IsHeytingAlgebra`, `himp`, `himp_adjoint_l`,
   `himp_adjoint_r`, `himp_eval`, and `isheytingalgebra_of_boolean`. That
   last one is a `Definition`, not an instance, so a Boolean statement

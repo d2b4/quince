@@ -27,9 +27,9 @@
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
-  Spaces.Finite.Fin Spaces.Finite.Finite.
-From Quince.Combinatorics Require Import FinArith.
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets.
+From Quince.Combinatorics Require Import FiniteTypes FinArith.
 Local Open Scope nat_scope.
 
 (** * 1. Surjections *)

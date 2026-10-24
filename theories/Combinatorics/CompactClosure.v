@@ -23,8 +23,9 @@
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)
 
-From HoTT Require Import Basics Types Truncations.Core
-  Spaces.Nat.Core Spaces.Finite.Fin Spaces.Finite.Finite.
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
+From Quince.Hierarchy Require Import FinSets.
+From Quince.Combinatorics Require Import FiniteTypes.
 From Quince Require Import Combinatorics.CompactTypes Combinatorics.FinSearch.
 
 (** * 1. Compact types and closure properties *)
