@@ -499,6 +499,25 @@ from `greedy_improves` and the monotonicity of `bellman_op`, so
 `0 ≤ V* - V^{σ_{k+1}} ≤ γ‖V* - V^{σ_k}‖`, then `qvalue` against
 `opt_q` gains one more `γ`.
 
+**Landed (b3d)** (2026-10-24). `MDP/SampleBudgetPolicyIteration`.
+`IsPolicyIteration σ` asks each `σ (S k)` to be greedy for
+`ltv (σ k)`. `greedy_ltv_ge` is `T V^σ ≤ V^τ` (`amax_at`,
+`ltv_bellman`, `bellman_op_mono`, `greedy_improves`), so
+`policy_iteration_step` gives `‖V^τ - V*‖ ≤ γ‖V^σ - V*‖` through
+`amax_dist` and `act_value_dist`; `policy_iteration_value` is
+`2γᵏB` and `policy_iteration_q` one more `γ`. `SampleBudgetQIterates`
+now states the event once, as `opt_q_budget` (`Q̂*` within `2ε` of
+`Q*`), and both `q_iterate_budget` and `policy_iteration_budget` start
+from it. What remains of (b): theorem 2 (p. 7: `‖Q* - Q^{π_k}‖ ≤ ε`
+for `π_k` greedy for `Q_k`, with budget of order `β³N log(N/δ)/ε²`
+for `ε < c'√(β/(γ|X|))`), through corollary 1 (p. 8, after Singh and
+Yee 1994; its statement not yet read) and lemmas 9 to 14 (pp. 15–18,
+lemma 12 being Weissman et al.'s `L¹` bound for the empirical
+distribution), and theorem 3, the lower bound (pp. 20–25). The cheap
+bound for a greedy rule, `‖V* - V^π‖ ≤ 2γ‖Q - Q*‖/(1-γ)`, would give
+`β⁵` in place of `β³`; split theorem 2 so that a first batch states
+corollary 1 and lemma 10 without probability.
+
 ## Policy gradient (b2a′)
 
 **Statements.** Mei, Xiao, Szepesvári and Schuurmans, "On the global

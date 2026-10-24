@@ -17,8 +17,9 @@
     comes from the bound on the optimal value rather than from the
     paper's lemma 8 in the action values, at the cost of the constant
     3 for 1; the iterates start from [0] in place of any [Q₀] in
-    [[0, β]], and are Q-value iteration only, not policy iteration; the
-    bound is [γᵏ B] for rewards in [[-ρ, ρ]].
+    [[0, β]], and are Q-value iteration only (policy iteration is
+    MDP/SampleBudgetPolicyIteration, over [opt_q_budget]); the bound is
+    [γᵏ B] for rewards in [[-ρ, ρ]].
 
     Contents:
     1. Q-value iteration from zero
@@ -151,6 +152,32 @@ Section PluginQIterates.
     - exact (Rlt_le_incl _ _ l).
   Qed.
 
+  (** With probability at least [1 - δ], the plug-in model's [Q*] is
+      within [2ε] of the true one. *)
+  Theorem opt_q_budget (δ ε : R) (hδ0 : 0 < δ) (hδ1 : δ < 1) (hε : 0 < ε) (s0 : X)
+    (hN : β * β * β * level δ ≤ N)
+    (hNε : 100 * (ρ * ρ) * (β * β * β) * level δ ≤ ε * ε * N)
+    : { E : Ω -> HProp & (is_measurable E * (1 - δ ≤ P E)
+          * forall ω, E ω -> forall s a,
+              Rabs (opt_q inh (plugin n Y ω) reward γ hγ0 hγ1 (s; a) - Qt (s; a))
+              ≤ 2 * ε)%type }.
+  Proof.
+    pose proof (Rlt_le_incl _ _ (budget_level_pos (pairs_pos inh s0) δ hδ0 hδ1)) as hL.
+    refine (complement (budget_event (level δ)); (_, _, _)).
+    - exact (measurable_compl _ (measurable_opt_union_event P inh t reward γ hγ0 hγ1 n Y hYm
+                                   hYe ρ _ _ _ _)).
+    - exact (prob_good_budget P inh t reward γ hγ0 hγ1 n Y hYm hYi hYe ρ hρ0 hρ δ hδ0 hδ1 s0).
+    - intros ω hω s a.
+      pose proof (opt_q_close inh t (plugin n Y ω) reward γ hγ0 hγ1 ε ε
+                    (plugin_opt_value_eps inh t reward γ hγ0 hγ1 n Y ρ hρ0 hρ
+                       _ ε hL hε hN hNε ω hω)
+                    (fun x a => Rle_trans _ _ _ (pair_dev_off_budget _ ω hω x a)
+                                  (dev_radius_le γ n ρ _ ε hγ0 hγ1 (Rlt_le_incl _ _ hρ0)
+                                     hL hε hNε)) s a) as h.
+      pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hε) (Rlt_le_incl _ _ hγ1)).
+      linarith.
+  Qed.
+
   (** Theorem 1: with probability at least [1 - δ], [k] steps of
       Q-value iteration on the plug-in model are within [3ε] of [Q*],
       once [N ≥ β³L], [N ≥ 100 ρ² β³ L / ε²] and [γᵏ B ≤ ε]. *)
@@ -162,29 +189,18 @@ Section PluginQIterates.
           * forall ω, E ω -> forall s a,
               Rabs (q_iterate inh (plugin n Y ω) reward γ k (s; a) - Qt (s; a)) ≤ 3 * ε)%type }.
   Proof.
-    pose proof (Rlt_le_incl _ _ (budget_level_pos (pairs_pos inh s0) δ hδ0 hδ1)) as hL.
-    refine (complement (budget_event (level δ)); (_, _, _)).
-    - exact (measurable_compl _ (measurable_opt_union_event P inh t reward γ hγ0 hγ1 n Y hYm
-                                   hYe ρ _ _ _ _)).
-    - exact (prob_good_budget P inh t reward γ hγ0 hγ1 n Y hYm hYi hYe ρ hρ0 hρ δ hδ0 hδ1 s0).
-    - intros ω hω s a. set (u := plugin n Y ω).
-      pose proof (opt_q_close inh t u reward γ hγ0 hγ1 ε ε
-                    (plugin_opt_value_eps inh t reward γ hγ0 hγ1 n Y ρ hρ0 hρ
-                       _ ε hL hε hN hNε ω hω)
-                    (fun x a => Rle_trans _ _ _ (pair_dev_off_budget _ ω hω x a)
-                                  (dev_radius_le γ n ρ _ ε hγ0 hγ1 (Rlt_le_incl _ _ hρ0)
-                                     hL hε hNε)) s a) as h2.
-      pose proof (Rle_trans _ _ _ (coord_le_sup_dist _ _ (s; a))
-                    (q_iterate_dist inh u reward γ hγ0 hγ1 ρ (Rlt_le_incl _ _ hρ0) hρ k))
-        as h1.
-      unfold Rdist in h1.
-      rewrite (ltac:(ring_paths)
-                : q_iterate inh u reward γ k (s; a) - Qt (s; a)
-                  = (q_iterate inh u reward γ k (s; a) - opt_q inh u reward γ hγ0 hγ1 (s; a))
-                    + (opt_q inh u reward γ hγ0 hγ1 (s; a) - Qt (s; a))).
-      refine (Rle_trans _ _ _ (Rabs_triang _ _) _).
-      pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ hε) (Rlt_le_incl _ _ hγ1)).
-      linarith.
+    destruct (opt_q_budget δ ε hδ0 hδ1 hε s0 hN hNε) as [E [[mE pE] hE]].
+    refine (E; (mE, pE, _)). intros ω hω s a.
+    pose proof (hE ω hω s a) as h2. set (u := plugin n Y ω) in *.
+    pose proof (Rle_trans _ _ _ (coord_le_sup_dist _ _ (s; a))
+                  (q_iterate_dist inh u reward γ hγ0 hγ1 ρ (Rlt_le_incl _ _ hρ0) hρ k))
+      as h1.
+    unfold Rdist in h1.
+    rewrite (ltac:(ring_paths)
+              : q_iterate inh u reward γ k (s; a) - Qt (s; a)
+                = (q_iterate inh u reward γ k (s; a) - opt_q inh u reward γ hγ0 hγ1 (s; a))
+                  + (opt_q inh u reward γ hγ0 hγ1 (s; a) - Qt (s; a))).
+    refine (Rle_trans _ _ _ (Rabs_triang _ _) _). linarith.
   Qed.
 
   (** With the count of iterations: for [0 < γ],
