@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-23, when section 2's Reals, constructive (b) landed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-23, when the section 9 review recorded S9-6 and S9-7. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -731,5 +731,46 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open. S7-10, the finding of the section 7 review of 2026-10-23,
-was fixed on 2026-10-23 (`Algebra/OoGroupWild`).
+From the section 9 review of 2026-10-23:
+
+- **S9-6. The normaliser of a subgroup and the conjugate subgroup are
+  each defined twice in `Algebra/`.** `Algebra/Normaliser`'s
+  `normaliser H g` (`g x g⁻¹ ∈ H` exactly when `x ∈ H`, over an
+  `IsSubgroup` predicate) and `Algebra/SubgroupNormalising`'s
+  `normaliser_pred w g` (`Normalises g w` and `Normalises g⁻¹ w`, one
+  inclusion each, over a `SubgroupBool`) are the same notion at
+  `bool_pred w.1`; `Algebra/ConjugateSubgroup`'s `conj_subgroup g P`
+  (`g⁻¹ x g ∈ P`) and `SubgroupNormalising`'s `sb_conj g s`
+  (`g k g⁻¹ ∈ s`) are the same subgroup up to `g ↦ g⁻¹`. Neither pair
+  has a lemma relating them, so the Sylow files (over `Normaliser`)
+  and the subgroup lattice (`SubgroupNormalising`, `MaximalNormal`)
+  cannot share a result about either. Fixing it gains one normaliser
+  and one conjugate subgroup with both representations; `MaximalNormal`
+  and `SylowCount`, `SylowExtend`, `SylowNormalising` build on them, so
+  each further file over one copy widens the gap. Fix, one batch:
+  `SubgroupNormalising` imports `Normaliser` and `ConjugateSubgroup`
+  (both in `Algebra/`, no new layer edge) and proves
+  `normaliser_pred w g <-> normaliser (bool_pred w.1) g` and that
+  `bool_pred (sb_conj g s).1` is `conj_subgroup (inv g) (bool_pred s.1)`
+  pointwise, or defines its two notions through them; the local
+  `conj g k` notations of `SubgroupNormalising`, `MaximalNormal` and
+  `FactorSecondIso` become `NormalClosure`'s `conj_by`, as the other
+  files have it.
+- **S9-7. 274 file headers name the kernel's `Spaces.Finite` in their
+  Dependencies line, which the files no longer import.** The switch of
+  2026-10-23 (`ea0e7ed`, section 32's Finite types (c)) replaced the
+  kernel's `Spaces/Finite` modules and `Spaces/Card` in the imports of
+  323 files by `Hierarchy/FinSets`, `FinNat`, `FinInduction`, `FinSeq`,
+  `Combinatorics/FiniteTypes` and `OrderTheory/Cardinal`, but 274
+  headers, 51 of them in `Algebra/` (`Cauchy`, `ConjugateSubgroup`,
+  `SubgroupNormalising`, …), still list `Spaces.Finite`; 134 of those
+  import `Combinatorics/FiniteTypes` without naming it. The header is
+  where the standards say a reader finds a file's dependencies, and
+  these name a module outside the closed core that no Quince file
+  imports. Nothing builds on a header, but every batch that copies a
+  neighbour's header copies the error. Fix, one batch, library-wide:
+  rewrite each such Dependencies line from the file's imports (the
+  Quince modules that replaced `Spaces.Finite`, under their layer's
+  name), and add to `scripts/check_standards.py`, with a test, a check
+  that every kernel module a header's Dependencies names is imported by
+  the file.
