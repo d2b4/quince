@@ -19,7 +19,7 @@
 
     Original, following Lebl, Basic Analysis I, version 6.3, Theorem
     7.4.11 (p. 282), the first half of its proof, for the statement;
-    the converse, which needs choice, is not here.
+    the converse, which needs choice, is [Topology/SeqCompactCompact].
 
     Contents:
     1. Sequential compactness and cluster points

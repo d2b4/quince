@@ -188,6 +188,19 @@ the cluster point takes `ExcludedMiddle`. The `Example` against
 interval as a metric subspace. (b) reads `lebesgue_number`'s shape for
 `lebesgue_number_seq`.
 
+**Landed (b)** (2026-10-24). Step 6 is `Topology/SeqCompactCompact`
+(`list_merely_choice`, `lebesgue_number_seq`, `greedy`,
+`seq_compact_totally_bounded`, `compact_of_seq_compact_totally_bounded`,
+`seq_compact_compact`, `compact_iff_seq_compact`); steps 7–8 are
+`Topology/CompleteTotallyBounded` (`infinitely`, `first_infinite`,
+`stage`, `center`, `totally_bounded_cluster`,
+`totally_bounded_seq_compact`, `compact_iff_closed_totally_bounded`).
+Step 7 builds a cluster point, the limit of the stages' centers, in
+place of the diagonal subsequence, and reuses `cluster_subseq`. The
+equivalence needs no `HasTrChoice 0 (list X)`: the net is a hypothesis
+there, so `compact_of_seq_compact_totally_bounded` uses only the
+Lebesgue number.
+
 **Checked against.** Lebl, *Basic Analysis I*, version 6.3, pp. 282,
 286 and 291, the text and the rendered pages; Badzioch's notes,
 pp. 98–100, the text and the rendered pages; the choice analysis of
