@@ -571,6 +571,20 @@ the reflection for `lebesgue`. Departures from the proposal above:
   `integral_lebesgue_vec_permute` and the other two, are in
   `LebesgueVecInvariant`, for step 9.
 
+**Route taken for (a4a) (2026-10-24).** (a4) was split into (a4a), step
+8 with the determinants of step 9, and (a4b), steps 9–10's change of
+variables. `LinearAlgebra/ElementaryFactor`: `elimination_factored`
+repeats `elimination_pivoted`'s induction keeping the list of factors
+and the list of their inverses, the clearing's inverse rewritten as the
+clearing by `- c` (`unclear_matrix`); `invertible_factor` states
+`A = matrix_product l * U` with `all_switch_or_clear l`, a `Fixpoint`
+in place of the proposal's `InList`. `LinearAlgebra/ElementaryDet`:
+`det_switch_row_matrix` and `det_clear_matrix`, through
+`det_row_replace`. For (a4b), over `R` pass `R_decpaths` locally
+(Obstacles above); a switch with `r1 = r2` is the identity, so
+`lintegral_switch_or_clear` needs no case for it beyond `det` being
+`1` there.
+
 ## The Radon–Nikodym theorem and the Lebesgue decomposition
 
 **Statements.** Axler, *Measure, Integration & Real Analysis* (Springer
