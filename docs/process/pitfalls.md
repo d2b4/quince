@@ -334,6 +334,12 @@ entry when the tool is fixed so that the trap is gone.
 - The proof server's memory runs on the tensor files and its missing
   goals in `Measure/Integral` are investigated on the runner side
   (owner decision, 2026-10-21).
+- A `rocq_start` in preamble mode caches its imports by the preamble's
+  text, not by the `.vo` files: after a lemma was added to
+  `Analysis/ImproperPower` and the file rebuilt, a new preamble state
+  with the same imports did not see it ("The reference
+  improper_left_Rpower_to was not found"). Start the new state with
+  `force_restart`, or from a file (2026-10-23).
 
 ## Other tactics
 
