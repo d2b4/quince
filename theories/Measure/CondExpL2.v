@@ -27,7 +27,7 @@
     InnerProduct; Topology InnerNorm, Hilbert, Parallelogram,
     OrthoProjection; Numbers Linarith; Reals Axioms, Derived, Order,
     Inequalities; Algebra Module; Hierarchy Operations, Notations,
-  Orders; HoTT Basics, Types, ExcludedMiddle, Hierarchy/Projective.
+    Orders, Projective; HoTT Basics, Types, ExcludedMiddle.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

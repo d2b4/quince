@@ -23,9 +23,9 @@
     Layer: LinearAlgebra.
     Dependencies: Echelon, Elimination, BackSubstitution, Solutions;
     Combinatorics FinSearch; Algebra PairSums, FreeModule, Matrix,
-    MatrixRing, CRingTactic;
-    Hierarchy Operations, Notations, Monoid, Ring, Field, DecField; HoTT Basics,
-    Types, Spaces.Nat, Spaces.Finite.
+    MatrixRing, CRingTactic; Hierarchy Operations, Notations, Monoid,
+    Ring, Field, DecField, FinNat, FinSets; HoTT Basics, Types,
+    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

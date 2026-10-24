@@ -17,8 +17,8 @@
     Dependencies: Optimization LinearCone, ListBounds,
     FourierMotzkinStep; Numbers Linarith; LinearAlgebra DotProduct;
     Algebra Module, FreeModule; Hierarchy Operations, Notations, Orders,
-    Monoid, Ring, Field, DecField, OrderedRing, OrderedField; HoTT
-    Basics, Types, Hierarchy/FinSets, Hierarchy List.
+    Monoid, Ring, Field, DecField, OrderedRing, OrderedField, FinSets,
+    List; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

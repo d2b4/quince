@@ -23,9 +23,8 @@
 
     Layer: SyntheticHomotopy.
     Dependencies: SyntheticHomotopy TypeFamKanExt, InjectiveTypes;
-    Hierarchy Smallness; HoTT Basics,
-    Types, HFiber, Truncations.Core, Hierarchy/ConditionallyConstant,
-    Modalities.Modality, Universes.HProp.
+    Hierarchy Smallness, ConditionallyConstant; HoTT Basics, Types,
+    HFiber, Truncations.Core, Modalities.Modality, Universes.HProp.
 
     License: BSD 2-clause; adapted from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

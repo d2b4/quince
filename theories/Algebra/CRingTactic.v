@@ -20,7 +20,8 @@
 
     Layer: Algebra.
     Dependencies: CRingNormal, AbHom; Numbers Monomial; Hierarchy
-    Operations, Notations, Monoid, Group, Ring; HoTT Basics, Types, Spaces.Nat, Hierarchy List.
+    Operations, Notations, Monoid, Group, Ring, List; HoTT Basics,
+    Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

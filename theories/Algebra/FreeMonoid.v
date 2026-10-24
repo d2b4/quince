@@ -23,7 +23,7 @@
 
     Layer: Algebra.
     Dependencies: Hierarchy Operations, Notations, Monoid,
-    AlgebraStructures; HoTT Basics, Types, Hierarchy List.
+    AlgebraStructures, List; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

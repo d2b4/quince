@@ -17,10 +17,11 @@
     3. The class equation
 
     Layer: Algebra.
-    Dependencies: Subgroup, NormalSubgroup, NormalClosure, Centralizer, GroupAction,
-    OrbitStabiliser, OrbitCount; Combinatorics ClassCount; Hierarchy
-    Operations, Notations, Monoid, AlgebraStructures; HoTT Basics,
-    Types, Colimits.Quotient, Spaces.Nat, Spaces.Finite.
+    Dependencies: Subgroup, NormalSubgroup, NormalClosure, Centralizer,
+    GroupAction, OrbitStabiliser, OrbitCount; Combinatorics ClassCount,
+    FiniteTypes; Hierarchy Operations, Notations, Monoid,
+    AlgebraStructures; HoTT Basics, Types, Colimits.Quotient,
+    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

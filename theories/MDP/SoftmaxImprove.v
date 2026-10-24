@@ -31,9 +31,10 @@
     BanditLipschitz, BanditSoftmax, SoftmaxPolicy, StochasticPolicy,
     OptimalPolicy, QValues, BellmanResidual, BellmanPolicy,
     BellmanOptimal, Mdp, Pmf; Combinatorics ListSum, ListSumMap,
-    FiniteSum, FiniteSumRing; Reals Axioms, Derived, Ring, Order, Inequalities;
-    Numbers Linarith; Hierarchy Operations, Notations, Orders; HoTT
-    Basics, Types, Hierarchy List, Hierarchy/FinSets, Combinatorics/FiniteTypes, ExcludedMiddle.
+    FiniteSum, FiniteSumRing, FiniteTypes; Reals Axioms, Derived, Ring,
+    Order, Inequalities; Numbers Linarith; Hierarchy Operations,
+    Notations, Orders, List, FinSets; HoTT Basics, Types,
+    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

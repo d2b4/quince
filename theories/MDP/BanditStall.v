@@ -24,11 +24,10 @@
     Dependencies: BanditTrail, BanditPotential, BanditMonotone,
     BanditLists, BanditAscent, BanditSmooth, BanditSoftmax,
     SoftmaxPolicy, SoftmaxPartial, SoftmaxGradient, StochasticPolicy;
-    Analysis Exp; Combinatorics ListSum, ListSumMap; Reals Axioms, Derived,
-    Ring,
-    Order, Inequalities, Abs, AbsTriangle, MinMax; Numbers Linarith;
-    Hierarchy Operations, Notations, Orders, RangeSum; HoTT Basics,
-    Types, Truncations, Hierarchy List, Spaces.Nat, ExcludedMiddle.
+    Analysis Exp; Combinatorics ListSum, ListSumMap; Reals Axioms,
+    Derived, Ring, Order, Inequalities, Abs, AbsTriangle, MinMax;
+    Numbers Linarith; Hierarchy Operations, Notations, Orders, RangeSum,
+    List; HoTT Basics, Types, Truncations, Spaces.Nat, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

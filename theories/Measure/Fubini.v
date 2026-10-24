@@ -19,8 +19,8 @@
     Dependencies: SigmaAlgebra, MeasurableMap, ExtendedReal, Measure,
     Integrable, AlmostEverywhere, ProductSigma, ProductMeasure,
     SigmaFinite, ProductSigmaFinite, ProductSigmaUnique, Tonelli,
-    IteratedIntegrable; Reals Axioms; Hierarchy Operations, Notations;
-  HoTT Basics, Types, ExcludedMiddle, Hierarchy/Projective.
+    IteratedIntegrable; Reals Axioms; Hierarchy Operations, Notations,
+    Projective; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

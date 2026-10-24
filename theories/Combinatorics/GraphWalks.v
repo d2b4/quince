@@ -18,9 +18,9 @@
     3. The degree of a walk
 
     Layer: Combinatorics.
-    Dependencies: SimpleGraph, GraphDelete, ListSum,
-    FiniteSum, Hierarchy Operations, Notations, Monoid; HoTT Basics,
-    Types, Spaces.Nat, Hierarchy/FinSets, Hierarchy List.
+    Dependencies: SimpleGraph, GraphDelete, ListSum, FiniteSum,
+    Hierarchy Operations, Notations, Monoid; Hierarchy FinSets, List;
+    HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

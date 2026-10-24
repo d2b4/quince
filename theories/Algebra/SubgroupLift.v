@@ -16,10 +16,9 @@
 
     Layer: Algebra.
     Dependencies: Subgroup, NormalSubgroup, QuotientGroup, LeftCoset,
-    Lagrange;
-    Hierarchy Operations, Notations, Monoid, AlgebraStructures; HoTT
-    Basics, Types, Truncations, Colimits.Quotient, Spaces.Nat,
-    Spaces.Finite.
+    Lagrange; Hierarchy Operations, Notations, Monoid,
+    AlgebraStructures; Combinatorics FiniteTypes; HoTT Basics, Types,
+    Truncations, Colimits.Quotient, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

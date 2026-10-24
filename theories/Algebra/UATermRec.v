@@ -25,8 +25,8 @@
     2. The universal property
 
     Layer: Algebra.
-    Dependencies: UAlgebra, UAHom, UATerm, UATermSet; HoTT Basics,
-    Types, Spaces.Finite.Fin.
+    Dependencies: UAlgebra, UAHom, UATerm, UATermSet; Hierarchy FinSets;
+    HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

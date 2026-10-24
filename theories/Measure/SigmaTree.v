@@ -20,9 +20,9 @@
 
     Layer: Measure.
     Dependencies: Dynkin, PiLambda, SigmaGenerated, SigmaAlgebra;
-    Hierarchy Operations, Notations, HPropLattice, Subsets; HoTT Basics,
-    Types, Types.WType, Truncations, Universes.TruncType, ExcludedMiddle,
-  Hierarchy/Projective.
+    Hierarchy Operations, Notations, HPropLattice, Subsets, Projective;
+    HoTT Basics, Types, Types.WType, Truncations, Universes.TruncType,
+    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

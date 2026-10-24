@@ -23,10 +23,11 @@
     SoftmaxDomination, SoftmaxPartial, SoftmaxPolicy, BanditSoftmax,
     StochasticPolicy, BellmanResidual, BellmanPolicy, BellmanOptimal,
     Mdp, Pmf, PmfExpectation; Analysis Exp, Derivatives; Combinatorics
-    ListSum, ListSumMap, FiniteSum, FiniteSumRing; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle, Archimedean; Numbers Linarith; Hierarchy
-    Operations, Notations, Orders, Ring, OrderedRing, OrderedField; HoTT
-    Basics, Types, Hierarchy List, Hierarchy/FinSets, Combinatorics/FiniteTypes, ExcludedMiddle.
+    ListSum, ListSumMap, FiniteSum, FiniteSumRing, FiniteTypes; Reals
+    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle,
+    Archimedean; Numbers Linarith; Hierarchy Operations, Notations,
+    Orders, Ring, OrderedRing, OrderedField, List, FinSets; HoTT Basics,
+    Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

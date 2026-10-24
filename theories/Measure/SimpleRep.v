@@ -16,10 +16,10 @@
     Layer: Measure.
     Dependencies: SimpleIntegral, SimpleApproximation, SimpleFunction,
     MeasurableExtended, MeasurableReal, RealDense, SigmaAlgebra, Borel,
-    MeasurableMap, ExtendedReal, ExtendedSeries; Reals Axioms, Derived, Order,
-    Inequalities, MinMax; Hierarchy Operations, Notations, Orders,
-    HPropLattice, CompleteLattice, Subsets; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Spaces.Nat.Core, Hierarchy List.
+    MeasurableMap, ExtendedReal, ExtendedSeries; Reals Axioms, Derived,
+    Order, Inequalities, MinMax; Hierarchy Operations, Notations,
+    Orders, HPropLattice, CompleteLattice, Subsets, List; HoTT Basics,
+    Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

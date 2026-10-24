@@ -25,14 +25,14 @@
     Layer: Optimization.
     Dependencies: StochasticGradient; Probability ProbabilityMeasure,
     LebesgueExpectation, FiniteLebesgue, Filtration; Measure
-    CondExpRealFactor, DominatedConvergence, LpIntegrable, IntegrableSets,
-    IndicatorReal, Integrable,
-    IntegralLinear, MeasurableReal, MeasurableMap, Borel, Measure,
-    SigmaAlgebra; Analysis VectorBounds; Algebra Module, FreeModule,
-    PairSums; LinearAlgebra DotProduct; Numbers Linarith; Reals Axioms,
-    Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy Operations,
-    Notations, Orders, OrderedSquares; HoTT Basics,
-    Types, ExcludedMiddle, Spaces.Finite.Fin.
+    CondExpRealFactor, DominatedConvergence, LpIntegrable,
+    IntegrableSets, IndicatorReal, Integrable, IntegralLinear,
+    MeasurableReal, MeasurableMap, Borel, Measure, SigmaAlgebra;
+    Analysis VectorBounds; Algebra Module, FreeModule, PairSums;
+    LinearAlgebra DotProduct; Numbers Linarith; Reals Axioms, Ring,
+    Order, Inequalities, Abs, AbsTriangle; Hierarchy Operations,
+    Notations, Orders, OrderedSquares, FinSets; HoTT Basics, Types,
+    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -24,8 +24,7 @@
     Layer: Categories.
     Dependencies: Category, Univalent, SigmaCategory, SigmaUnivalent,
     StrictCategory; Hierarchy Operations, Notations, Orders,
-    OrderStructures; HoTT Basics, Types, Spaces.Nat.Core,
-    Spaces.Finite.Fin.
+    OrderStructures, FinSets; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

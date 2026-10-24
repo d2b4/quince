@@ -18,8 +18,8 @@
     IntModField, Euler, WilsonResidues; Combinatorics Counting, ListSum,
     FiniteSum, FinSumPermute; Algebra IdealGenerated, CRingTactic;
     Numbers Nat, Int; Hierarchy Operations, Notations, Monoid, Ring,
-    Field, Power; HoTT Basics, Types, Spaces.Nat, Spaces.Int,
-    Spaces.Finite.
+    Field, Power, FinNat, FinSets; HoTT Basics, Types, Spaces.Nat,
+    Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

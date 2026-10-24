@@ -22,8 +22,8 @@
     2. The term algebra
 
     Layer: Algebra.
-    Dependencies: UAlgebra, UATerm; HoTT Basics, Types, Universes.HSet,
-    Spaces.Finite.Fin.
+    Dependencies: UAlgebra, UATerm; Hierarchy FinSets; HoTT Basics,
+    Types, Universes.HSet.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

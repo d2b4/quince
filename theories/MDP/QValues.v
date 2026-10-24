@@ -42,9 +42,10 @@
     Dependencies: Mdp, BellmanPolicy, BellmanOptimal, OptimalPolicy,
     Pmf, PmfExpectation; Topology Space, Filter, FilterConstructions,
     FilterLimit, Metric, MetricLimit, CompleteMetric, Contraction,
-    SupMetric; Analysis FiniteArgmax; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Dist; Hierarchy Operations, Notations, Subsets; HoTT
-    Basics, Types, Truncations, Spaces.Nat, Spaces.Finite.
+    SupMetric; Analysis FiniteArgmax; Reals Axioms, Derived, Ring,
+    Order, Inequalities, Dist; Hierarchy Operations, Notations, Subsets,
+    FinSets; Combinatorics FiniteTypes; HoTT Basics, Types, Truncations,
+    Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

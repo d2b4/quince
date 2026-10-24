@@ -24,12 +24,12 @@
     Layer: Analysis.
     Dependencies: LineDerivative, ContinuousPartials, PartialIncrement,
     Gradient, DirectionalDerivative, VectorBounds, FrechetDerivative,
-    Derivatives; Reals Axioms, Derived, Ring, Order, Inequalities, Abs, MinMax;
-    Combinatorics ListSum, FiniteSumRing; Algebra Module, FreeModule,
-    Matrix, MatrixRing; LinearAlgebra DotProduct, EuclideanNorm,
-    Semidefinite; Hierarchy Operations, Notations, Orders,
-    OrderedSquares; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Finite.
+    Derivatives; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
+    MinMax; Combinatorics ListSum, FiniteSumRing; Algebra Module,
+    FreeModule, Matrix, MatrixRing; LinearAlgebra DotProduct,
+    EuclideanNorm, Semidefinite; Hierarchy Operations, Notations,
+    Orders, OrderedSquares, FinSets; HoTT Basics, Types, Truncations,
+    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

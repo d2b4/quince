@@ -24,8 +24,8 @@
     Dependencies: CwF, SimplyTyped, CwFArrow, SimpleTypes, SimpleLambda,
     SimpleLambdaSubst, SimpleConversion, SimpleLambdaQuot, FreeSCwF;
     Categories Category, Functor, Terminal, Elements, Presheaf;
-    Hierarchy Operations, Notations; HoTT Basics, Types,
-    Colimits.Quotient, Hierarchy List.
+    Hierarchy Operations, Notations, List; HoTT Basics, Types,
+    Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -21,11 +21,11 @@
     3. Examples
 
     Layer: MDP.
-    Dependencies: MDP TsitsiklisNorm; Numbers Linarith; Reals Axioms, Derived,
-    Ring,
-    Order, Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations,
-    Orders; HoTT Basics, Types, Spaces.Nat.Core,
-    Spaces.Finite.
+    Dependencies: MDP TsitsiklisNorm; Numbers Linarith; Reals Axioms,
+    Derived, Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy
+    Operations, Notations, Orders, FinInduction, FinNat, FinSeq,
+    FinSets; Combinatorics FiniteTypes; HoTT Basics, Types,
+    Spaces.Nat.Core.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

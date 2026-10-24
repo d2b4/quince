@@ -29,8 +29,8 @@
     NaturalModelCwF, SimplyTyped, CwFArrow, SimplyTypedTuples, FreeSCwF,
     SimpleTypes, SimpleLambda, SimpleLambdaSubst, SimpleLambdaQuot,
     LambdaCwF, LambdaInterp; Categories Category, Functor, Elements;
-    Hierarchy Operations, Notations; HoTT Basics, Types,
-    Truncations.Core, Colimits.Quotient, Hierarchy List.
+    Hierarchy Operations, Notations, List; HoTT Basics, Types,
+    Truncations.Core, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -36,7 +36,8 @@
     Layer: MDP.
     Dependencies: Mdp, Pmf, PmfExpectation; Analysis Sequences, Series;
     Reals Axioms, Ring, Pow, Sum; Hierarchy Operations, Notations,
-    Orders, Monoid, Ring, OrderedRing, RangeSum; HoTT Basics, Types, Hierarchy List, Spaces.Finite.
+    Orders, Monoid, Ring, OrderedRing, RangeSum, List, FinSets;
+    Combinatorics FiniteTypes; HoTT Basics, Types.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

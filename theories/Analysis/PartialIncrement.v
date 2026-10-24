@@ -22,11 +22,11 @@
 
     Layer: Analysis.
     Dependencies: Gradient, DirectionalDerivative, MeanValue,
-    ExtremeValue, Continuity, FunctionLimits, Derivatives; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle, Dist; Algebra
+    ExtremeValue, Continuity, FunctionLimits, Derivatives; Reals Axioms,
+    Derived, Ring, Order, Inequalities, Abs, AbsTriangle, Dist; Algebra
     Module, FreeModule; LinearAlgebra DotProduct; Hierarchy Operations,
-    Notations; Numbers Linarith; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Finite.
+    Notations, FinSets; Numbers Linarith; HoTT Basics, Types,
+    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

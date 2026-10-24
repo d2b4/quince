@@ -36,10 +36,9 @@
     Dependencies: Mdp, Pmf, PmfExpectation; Topology Space, Filter,
     FilterConstructions, FilterLimit, Metric, MetricLimit,
     CompleteMetric, Contraction, SupMetric; Analysis FiniteMax; Reals
-    Axioms, Derived,
-    Ring, Order, Inequalities, Abs, AbsTriangle, Dist; Hierarchy
-    Operations, Notations, Subsets; HoTT Basics, Types, Truncations,
-    Spaces.Nat, Spaces.Finite.
+    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle, Dist;
+    Hierarchy Operations, Notations, Subsets, FinSets; Combinatorics
+    FiniteTypes; HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

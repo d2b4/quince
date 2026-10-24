@@ -11,8 +11,8 @@
     2. Examples
 
     Layer: Combinatorics.
-    Dependencies: Permutation; HoTT Basics, Types, Spaces.Nat,
-    Hierarchy List.
+    Dependencies: Permutation; Hierarchy List; HoTT Basics, Types,
+    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

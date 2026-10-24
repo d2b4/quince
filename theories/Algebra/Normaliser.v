@@ -18,8 +18,8 @@
 
     Layer: Algebra.
     Dependencies: Subgroup, NormalSubgroup, NormalClosure, LeftCoset;
-    Combinatorics ClassCount; Hierarchy Operations, Notations, Monoid,
-    AlgebraStructures; HoTT Basics, Types, Spaces.Finite.
+    Combinatorics ClassCount, FiniteTypes; Hierarchy Operations,
+    Notations, Monoid, AlgebraStructures; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

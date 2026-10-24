@@ -26,8 +26,8 @@
 
     Layer: TypeTheory.
     Dependencies: Binding, TermSet; Categories Category, Iso, Functor,
-    Terminal, FunctorAlgebra, ProductCategory; HoTT Basics, Types,
-    Spaces.Nat.Core, Spaces.Finite.Fin.
+    Terminal, FunctorAlgebra, ProductCategory; Hierarchy FinSets; HoTT
+    Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

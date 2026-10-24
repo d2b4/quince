@@ -16,7 +16,7 @@
     Layer: Probability.
     Dependencies: BinomialMoments, Markov, FiniteSpace, Expectation;
     Reals Axioms, Ring, Order, Inequalities, Abs; Hierarchy Operations,
-    Notations; HoTT Basics, Types, Spaces.Nat, Spaces.Finite.
+    Notations, FinSets; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

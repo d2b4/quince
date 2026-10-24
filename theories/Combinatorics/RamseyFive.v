@@ -17,8 +17,8 @@
     Layer: Combinatorics.
     Dependencies: Ramsey, FinSubsets, SimpleGraph, GraphDelete,
     GraphWalks, EulerParity, ListSum, FiniteSum, FinSearch, Hierarchy
-    Operations, Notations, Monoid; HoTT Basics, Types, Spaces.Nat,
-    Spaces.Finite.
+    Operations, Notations, Monoid; Hierarchy FinSets; HoTT Basics,
+    Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

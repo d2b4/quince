@@ -19,10 +19,10 @@
 
     Layer: Tensor.
     Dependencies: Multilinear; LinearAlgebra FunSum, PermSum; Algebra
-    FreeModuleRec, FreeModule, IntPower, GroupHom, Module, ModuleHom; Combinatorics
-    FiniteSumTypes, FiniteSum, ListSum; Hierarchy Operations,
-    Notations, Monoid, Ring; HoTT Basics, Types, Truncations.Core,
-    Spaces.Finite.
+    FreeModuleRec, FreeModule, IntPower, GroupHom, Module, ModuleHom;
+    Combinatorics FiniteSumTypes, FiniteSum, ListSum, FiniteTypes;
+    Hierarchy Operations, Notations, Monoid, Ring, FinSets; HoTT Basics,
+    Types, Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

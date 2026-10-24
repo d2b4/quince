@@ -29,8 +29,8 @@
     Layer: LinearAlgebra.
     Dependencies: LinearMap, Echelon, ClearColumn, Elimination,
     BackSubstitution; Algebra PairSums, FreeModule, Matrix, MatrixRing;
-    Hierarchy Operations, Notations, Monoid, Ring, Field; HoTT Basics,
-    Types, Spaces.Nat, Spaces.Finite.
+    Hierarchy Operations, Notations, Monoid, Ring, Field, FinNat,
+    FinSets; HoTT Basics, Types, Spaces.Nat.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

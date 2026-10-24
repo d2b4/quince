@@ -23,9 +23,8 @@
     ExtendedSup, ExtendedReal, OuterMeasure, IntervalLength; Numbers
     Linarith; Analysis Sequences; Reals Axioms, Derived, Ring, Order,
     Inequalities, MinMax, Sum; Hierarchy Operations, Notations, Orders,
-    RangeSum, HPropLattice, CompleteLattice, Subsets; HoTT
-    Basics, Types, Truncations, Universes.TruncType, ExcludedMiddle,
-  Hierarchy/Projective.
+    RangeSum, HPropLattice, CompleteLattice, Subsets, Projective; HoTT
+    Basics, Types, Truncations, Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

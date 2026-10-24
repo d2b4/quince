@@ -44,9 +44,9 @@
     LpSpace, LpIntegrable, AlmostEverywhere, MeasurableReal, Measure,
     ExtendedReal, Borel, MeasurableMap, SigmaAlgebra; Analysis
     ProductDivergent, Series, Sequences; Reals Axioms, Ring, Order, Abs,
-    MinMax; Hierarchy Operations, Notations, Orders,
-    HPropLattice, Subsets, RangeSum; HoTT Basics, Types, Truncations,
-  ExcludedMiddle, Hierarchy/Projective, Quotient, Spaces.Nat.
+    MinMax; Hierarchy Operations, Notations, Orders, HPropLattice,
+    Subsets, RangeSum, Projective; HoTT Basics, Types, Truncations,
+    ExcludedMiddle, Colimits.Quotient, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

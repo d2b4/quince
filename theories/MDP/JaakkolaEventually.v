@@ -34,9 +34,10 @@
     ExtendedSeries, ExtendedReal, Borel, MeasurableMap, SigmaAlgebra;
     Analysis Sequences, AbsoluteSeries, ProductDivergent; Numbers
     Linarith; Reals Axioms, Ring, Order, Inequalities, Abs, Dist;
-    Hierarchy Operations, Notations, Orders, RangeSum; HoTT
-  Basics, Types, Truncations, ExcludedMiddle, Hierarchy/Projective, Quotient,
-    Spaces.Nat, Spaces.Finite.
+    Hierarchy Operations, Notations, Orders, RangeSum, Projective,
+    FinInduction, FinNat, FinSeq, FinSets; Combinatorics FiniteTypes;
+    HoTT Basics, Types, Truncations, ExcludedMiddle, Colimits.Quotient,
+    Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

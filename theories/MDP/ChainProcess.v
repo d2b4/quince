@@ -30,9 +30,10 @@
     FiniteLebesgue, LebesgueExpectation, ProbabilityMeasure; Measure
     IndicatorReal, Integrable, MeasurableReal, Measure, ExtendedReal,
     Borel, MeasurableMap, SigmaAlgebra; Combinatorics FiniteSum,
-    FiniteSumRing; Reals Axioms, Ring, Order; Hierarchy Operations,
-    Notations, Orders, HPropLattice, Subsets; HoTT Basics, Types,
-    ExcludedMiddle, Spaces.Nat, Spaces.Finite.
+    FiniteSumRing, FiniteTypes; Reals Axioms, Ring, Order; Hierarchy
+    Operations, Notations, Orders, HPropLattice, Subsets, FinInduction,
+    FinNat, FinSeq, FinSets; HoTT Basics, Types, ExcludedMiddle,
+    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

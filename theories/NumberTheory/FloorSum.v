@@ -24,8 +24,8 @@
     Layer: NumberTheory.
     Dependencies: Totient; Combinatorics Counting, ListSum, FiniteSum;
     Numbers Nat, Int, IntAbs; Algebra CRingTactic; Hierarchy Operations,
-    Notations, Monoid, Ring; HoTT Basics, Types, Spaces.Nat, Spaces.Int,
-    Spaces.Finite.
+    Notations, Monoid, Ring, FinNat, FinSets; HoTT Basics, Types,
+    Spaces.Nat, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

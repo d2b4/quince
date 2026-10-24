@@ -17,8 +17,8 @@
 
     Layer: Tensor.
     Dependencies: MultilinearExpand, Alternating, Multilinear; Algebra
-    Module, ModuleHom; Hierarchy Operations, Notations, Monoid, Ring;
-    HoTT Basics, Types, Hierarchy/FinSets, Hierarchy List.
+    Module, ModuleHom; Hierarchy Operations, Notations, Monoid, Ring,
+    FinSets, List; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

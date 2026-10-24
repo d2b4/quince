@@ -21,12 +21,12 @@
     4. A subgroup of order [pⁿ⁺¹] above [H]
 
     Layer: Algebra.
-    Dependencies: Subgroup, NormalSubgroup, NormalClosure, QuotientGroup,
-    LeftCoset, Lagrange, GroupAction, OrbitStabiliser, OrbitCount,
-    PGroup, Cauchy, PrimeCyclic, SubgroupLift, Normaliser; Combinatorics
-    ClassCount; Hierarchy Operations, Notations, Monoid, Power,
-    AlgebraStructures; HoTT Basics, Types, Truncations, Universes,
-    Colimits.Quotient, Spaces.Nat, Spaces.Finite.
+    Dependencies: Subgroup, NormalSubgroup, NormalClosure,
+    QuotientGroup, LeftCoset, Lagrange, GroupAction, OrbitStabiliser,
+    OrbitCount, PGroup, Cauchy, PrimeCyclic, SubgroupLift, Normaliser;
+    Combinatorics ClassCount, FiniteTypes; Hierarchy Operations,
+    Notations, Monoid, Power, AlgebraStructures; HoTT Basics, Types,
+    Truncations, Universes, Colimits.Quotient, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

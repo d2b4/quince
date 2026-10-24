@@ -24,8 +24,8 @@
 
     Layer: TypeTheory.
     Dependencies: CwF, CwFTransport, CwFWeaken, NaturalModelCwF,
-    SimplyTyped, FreeSCwF; Categories Category, Functor, Elements; HoTT
-    Basics, Types, Hierarchy List.
+    SimplyTyped, FreeSCwF; Categories Category, Functor, Elements;
+    Hierarchy List; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

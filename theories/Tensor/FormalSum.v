@@ -18,8 +18,8 @@
     3. Examples
 
     Layer: Tensor.
-    Dependencies: Hierarchy Operations, Notations; HoTT Basics, Types,
-    Hierarchy List.
+    Dependencies: Hierarchy Operations, Notations, List; HoTT Basics,
+    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

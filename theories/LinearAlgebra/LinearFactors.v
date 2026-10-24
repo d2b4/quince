@@ -18,10 +18,10 @@
     3. Products of linear factors
 
     Layer: LinearAlgebra.
-    Dependencies: PermSum; Algebra CRingTactic, Module, Polynomial, PolyRing,
-    PolyDegree, PolyRoots; Combinatorics ListSum; Hierarchy Operations,
-    Notations, Monoid, Ring; HoTT Basics, Types, Spaces.Nat,
-    Spaces.Finite.
+    Dependencies: PermSum; Algebra CRingTactic, Module, Polynomial,
+    PolyRing, PolyDegree, PolyRoots; Combinatorics ListSum; Hierarchy
+    Operations, Notations, Monoid, Ring, FinSets; HoTT Basics, Types,
+    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

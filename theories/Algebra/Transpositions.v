@@ -18,10 +18,9 @@
     3. Transpositions generate
 
     Layer: Algebra.
-    Dependencies: GroupHom, Subgroup, SubgroupGenerated,
-    SymmetricGroup; Hierarchy Operations, Notations, Monoid,
-    AlgebraStructures; HoTT Basics, Types, Truncations, Spaces.Nat,
-    Spaces.Finite.Fin.
+    Dependencies: GroupHom, Subgroup, SubgroupGenerated, SymmetricGroup;
+    Hierarchy Operations, Notations, Monoid, AlgebraStructures, FinSets;
+    HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

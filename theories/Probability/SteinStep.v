@@ -28,9 +28,9 @@
     MeasurableReal, MeasurableMap, Integrable, Borel, SigmaAlgebra;
     Analysis Derivatives, Sqrt, DerivativeBound, AbsoluteSeries,
     ChainRule; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle, Archimedean; Numbers Linarith; Hierarchy Operations, Notations,
-    Orders, RangeSum; HoTT Basics, Types, Truncations,
-  ExcludedMiddle, Spaces.Nat.Core, Hierarchy/Projective.
+    AbsTriangle, Archimedean; Numbers Linarith; Hierarchy Operations,
+    Notations, Orders, RangeSum, Projective; HoTT Basics, Types,
+    Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). *)
 

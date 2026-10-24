@@ -26,13 +26,13 @@
     5. Examples
 
     Layer: Topology.
-    Dependencies: Space, Metric, InnerNorm, Hilbert, SupMetric,
-    Compact, MetricCompact, CompactBox; LinearAlgebra DotProduct,
-    EuclideanNorm, InnerProduct; Algebra FreeModule; Combinatorics ListSum,
-    FiniteSumRing; Reals Axioms, Derived, Ring, Order, Inequalities; Numbers
-    Linarith; Hierarchy Operations, Notations, Orders,
-    OrderedRing, OrderedField, DecField, HPropLattice, Subsets; HoTT
-    Basics, Types, Truncations, ExcludedMiddle, Spaces.Finite.
+    Dependencies: Space, Metric, InnerNorm, Hilbert, SupMetric, Compact,
+    MetricCompact, CompactBox; LinearAlgebra DotProduct, EuclideanNorm,
+    InnerProduct; Algebra FreeModule; Combinatorics ListSum,
+    FiniteSumRing, FiniteTypes; Reals Axioms, Derived, Ring, Order,
+    Inequalities; Numbers Linarith; Hierarchy Operations, Notations,
+    Orders, OrderedRing, OrderedField, DecField, HPropLattice, Subsets,
+    FinSets; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

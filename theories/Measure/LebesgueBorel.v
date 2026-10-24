@@ -21,11 +21,11 @@
     LebesgueInterval, CaratheodoryMeasure, Caratheodory, Measure, Borel,
     SigmaAlgebra, SigmaGenerated, ExtendedSeries, ExtendedSup,
     ExtendedReal, OuterMeasure, IntervalLength; Topology Space,
-    RealMetric, CompactInterval; Numbers Linarith; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Archimedean; Hierarchy Operations, Notations,
-    Orders, HPropLattice, CompleteLattice, Subsets; HoTT
-    Basics, Types, Truncations, Universes.TruncType, ExcludedMiddle,
-  Hierarchy/Projective.
+    RealMetric, CompactInterval; Numbers Linarith; Reals Axioms,
+    Derived, Ring, Order, Inequalities, Archimedean; Hierarchy
+    Operations, Notations, Orders, HPropLattice, CompleteLattice,
+    Subsets, Projective; HoTT Basics, Types, Truncations,
+    Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -123,7 +123,8 @@ maintain status columns. Pitfalls met while proving are in
   under a session memory cap when an import change to
   `Combinatorics/FiniteSum` rebuilt most of the library; `dune build -j3`
   finished it and `make verify` then passed. A `-j` setting for the
-  Makefile (or a lower default) would avoid the rerun.
+  Makefile (or a lower default) would avoid the rerun. Seen again
+  2026-10-23 (S9-7's header rewrite of 476 files, a 6 GB cap).
 - 2026-10-23: section 32's row "Excluded middle" is blocked. Coq-HoTT's
   `ExcludedMiddle` declares `Monomorphic Axiom ExcludedMiddle : Type0`
   and `Axiom LEM`; re-proving the module in a Quince file declares an

@@ -22,11 +22,11 @@
 
     Layer: Measure.
     Dependencies: SigmaAlgebra, SigmaGenerated, MeasurableMap, Borel,
-    FiniteMeasure, ExtendedReal, ExtendedSeries, Measure, IntegralScaling,
-    ExtendedToReal, MeasureUnique, ProductSigma,
+    FiniteMeasure, ExtendedReal, ExtendedSeries, Measure,
+    IntegralScaling, ExtendedToReal, MeasureUnique, ProductSigma,
     ProductMeasure; Reals Axioms; Hierarchy Operations, Notations,
-    HPropLattice, Subsets; HoTT Basics, Types, Truncations,
-  ExcludedMiddle, Hierarchy/Projective.
+    HPropLattice, Subsets, Projective; HoTT Basics, Types, Truncations,
+    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

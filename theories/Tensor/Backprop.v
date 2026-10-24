@@ -37,8 +37,7 @@
     Dependencies: Analysis GradientProduct, Gradient, FrechetDerivative,
     Derivatives, Exp, ExpDerivative; LinearAlgebra DotProduct; Algebra
     Module, FreeModule; Reals Axioms, Ring; Hierarchy Operations,
-    Notations; HoTT
-    Basics, Types, Spaces.Finite.
+    Notations, FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

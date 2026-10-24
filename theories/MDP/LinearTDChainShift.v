@@ -23,16 +23,17 @@
 
     Layer: MDP.
     Dependencies: LinearTDChainSets, LinearTDChainIterates,
-    LinearTDChainBound, LinearTDChainStep, ChainProcess, LinearTDIterates,
-    LinearTDSample, LinearTDMean, FiniteSelect, StationaryNorm,
-    ChainMixing, Pmf; Probability RobbinsSiegmund, Martingale, Filtration,
-    LebesgueExpectation, ProbabilityMeasure; Measure MeasurableSelect,
-    IntegrableSets, IntegralLinear, IndicatorReal, Integrable,
-    MeasurableReal, Measure, Borel, MeasurableMap, SigmaAlgebra; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Hierarchy
-    Operations, Notations, Orders, HPropLattice,
-    Subsets, RangeSum; HoTT Basics, Types, ExcludedMiddle, Spaces.Nat,
-    Spaces.Finite.
+    LinearTDChainBound, LinearTDChainStep, ChainProcess,
+    LinearTDIterates, LinearTDSample, LinearTDMean, FiniteSelect,
+    StationaryNorm, ChainMixing, Pmf; Probability RobbinsSiegmund,
+    Martingale, Filtration, LebesgueExpectation, ProbabilityMeasure;
+    Measure MeasurableSelect, IntegrableSets, IntegralLinear,
+    IndicatorReal, Integrable, MeasurableReal, Measure, Borel,
+    MeasurableMap, SigmaAlgebra; Numbers Linarith; Reals Axioms,
+    Derived, Ring, Order, Inequalities, Abs; Hierarchy Operations,
+    Notations, Orders, HPropLattice, Subsets, RangeSum, FinInduction,
+    FinNat, FinSeq, FinSets; Combinatorics FiniteTypes; HoTT Basics,
+    Types, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

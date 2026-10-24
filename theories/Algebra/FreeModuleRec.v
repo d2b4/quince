@@ -17,8 +17,8 @@
 
     Layer: Algebra.
     Dependencies: GroupHom, IntPower, PairSums, Module, ModuleHom,
-    FreeModule; Combinatorics ListSum, FiniteSum; Hierarchy Operations, Notations,
-    Monoid, Ring; HoTT Basics, Types, Spaces.Finite.
+    FreeModule; Combinatorics ListSum, FiniteSum; Hierarchy Operations,
+    Notations, Monoid, Ring, FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

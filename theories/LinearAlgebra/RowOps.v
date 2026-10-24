@@ -21,10 +21,10 @@
     3. Multiplying a row by a scalar
 
     Layer: LinearAlgebra.
-    Dependencies: VectorSpace, LinearMap; Algebra PairSums, Module, Matrix, MatrixRing,
-    FreeModule, CRingTactic; Combinatorics ListSum, FiniteSum, FiniteSumRing; Hierarchy
-    Operations, Notations, Monoid, Ring, Field, DecField; HoTT Basics, Types,
-    Spaces.Finite.
+    Dependencies: VectorSpace, LinearMap; Algebra PairSums, Module,
+    Matrix, MatrixRing, FreeModule, CRingTactic; Combinatorics ListSum,
+    FiniteSum, FiniteSumRing; Hierarchy Operations, Notations, Monoid,
+    Ring, Field, DecField, FinSets; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

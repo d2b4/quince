@@ -22,9 +22,9 @@
 
     Layer: Tensor.
     Dependencies: Multilinear; LinearAlgebra Determinant, PermSum;
-    Algebra Transpositions, SubgroupGenerated, Subgroup, SymmetricGroup, Sign,
-    Matrix, FreeModule, Module; Hierarchy Operations, Notations, Monoid,
-    Ring; HoTT Basics, Types, Spaces.Finite.Fin.
+    Algebra Transpositions, SubgroupGenerated, Subgroup, SymmetricGroup,
+    Sign, Matrix, FreeModule, Module; Hierarchy Operations, Notations,
+    Monoid, Ring, FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

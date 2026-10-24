@@ -27,8 +27,8 @@
 
     Layer: TypeTheory.
     Dependencies: CwF, CwFRenaming, CwFWeaken, NaturalModelCwF;
-    Categories Category, Functor, Elements; HoTT Basics, Types,
-    Spaces.Finite.Fin.
+    Categories Category, Functor, Elements; Hierarchy FinSets; HoTT
+    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

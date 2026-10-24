@@ -23,12 +23,11 @@
 
     Layer: Optimization.
     Dependencies: Optimization LinearCone, FourierMotzkinStep,
-    FourierMotzkinExtend; Numbers
-    Linarith; LinearAlgebra DotProduct; Algebra Module, FreeModule,
-    Matrix, MatrixRing, MatrixTranspose, CRingTactic; Hierarchy
-    Operations, Notations, Orders, Monoid, Ring, Field, DecField,
-    OrderedRing, OrderedField; HoTT Basics, Types, Hierarchy/FinSets,
-    Hierarchy List.
+    FourierMotzkinExtend; Numbers Linarith; LinearAlgebra DotProduct;
+    Algebra Module, FreeModule, Matrix, MatrixRing, MatrixTranspose,
+    CRingTactic; Hierarchy Operations, Notations, Orders, Monoid, Ring,
+    Field, DecField, OrderedRing, OrderedField, FinSets, List; HoTT
+    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

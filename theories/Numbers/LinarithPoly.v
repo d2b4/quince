@@ -19,7 +19,7 @@
     Dependencies: Monomial, Rationals, RationalsField,
     RationalsOrderedField (for the examples), OfQ, LinearForm,
     LinearTerm, Hierarchy Operations, Notations, Monoid, Ring, Field,
-    OrderedRing; HoTT Basics, Types, Hierarchy List.
+    OrderedRing; Hierarchy List; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -22,11 +22,10 @@
 
     Layer: Analysis.
     Dependencies: VectorBounds; Reals Axioms, Derived, Ring, Order,
-    Inequalities, MinMax; Algebra Module, ModuleHom, FreeModule,
-    Matrix, MatrixRing; LinearAlgebra DotProduct, EuclideanNorm;
-    Hierarchy Operations, Notations, Orders,
-    OrderedSquares; Numbers Linarith; HoTT
-    Basics, Types, Truncations, Spaces.Finite.
+    Inequalities, MinMax; Algebra Module, ModuleHom, FreeModule, Matrix,
+    MatrixRing; LinearAlgebra DotProduct, EuclideanNorm; Hierarchy
+    Operations, Notations, Orders, OrderedSquares, FinSets; Numbers
+    Linarith; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

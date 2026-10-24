@@ -25,10 +25,10 @@
     SimpleApproximation, MeasurableExtended, MeasurableReal, Measure,
     FiniteMeasure, Borel, SigmaAlgebra, MeasurableMap, ExtendedScaling,
     ExtendedReal, ExtendedSup, ExtendedSeries; Analysis Sequences;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle; Hierarchy Operations, Notations, Orders, RangeSum,
-    HPropLattice, CompleteLattice, Subsets; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Hierarchy List, Spaces.Nat.Core.
+    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
+    Abs, AbsTriangle; Hierarchy Operations, Notations, Orders, RangeSum,
+    HPropLattice, CompleteLattice, Subsets, List; HoTT Basics, Types,
+    Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

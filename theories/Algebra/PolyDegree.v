@@ -21,9 +21,8 @@
 
     Layer: Algebra.
     Dependencies: Module, PolyList, PolyCongruence, Polynomial,
-    PolyRing; Hierarchy Operations, Notations, Monoid, Ring; HoTT
-    Basics, Types, Truncations, Spaces.Nat, Hierarchy List,
-    Colimits.Quotient.
+    PolyRing; Hierarchy Operations, Notations, Monoid, Ring, List; HoTT
+    Basics, Types, Truncations, Spaces.Nat, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

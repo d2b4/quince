@@ -17,9 +17,9 @@
     Layer: MDP.
     Dependencies: LinearTDMean, PmfSelect, PmfExpectation, Pmf;
     Probability FiniteSpace; Analysis VectorBounds; Combinatorics
-    ListSum, FiniteSum, FiniteSumRing; Numbers Linarith; Reals Axioms,
-    Ring, Order, Inequalities, Abs; Hierarchy Operations, Notations,
-    Orders; HoTT Basics, Types, Truncations, Spaces.Finite.
+    ListSum, FiniteSum, FiniteSumRing, FiniteTypes; Numbers Linarith;
+    Reals Axioms, Ring, Order, Inequalities, Abs; Hierarchy Operations,
+    Notations, Orders, FinSets; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

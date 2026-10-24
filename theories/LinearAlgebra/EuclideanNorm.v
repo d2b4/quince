@@ -26,10 +26,11 @@
     3. The Euclidean norm
 
     Layer: LinearAlgebra.
-    Dependencies: DotProduct, InnerProduct, InnerProductNorm; Algebra Module, FreeModule, CRingTactic;
-    Combinatorics ListSum, FiniteSumRing; Hierarchy Operations, Notations, Orders,
-    Monoid, Ring, Field, OrderedRing, OrderedField, OrderedSquares;
-    HoTT Basics, Types, Spaces.Finite.
+    Dependencies: DotProduct, InnerProduct, InnerProductNorm; Algebra
+    Module, FreeModule, CRingTactic; Combinatorics ListSum,
+    FiniteSumRing; Hierarchy Operations, Notations, Orders, Monoid,
+    Ring, Field, OrderedRing, OrderedField, OrderedSquares, FinSets;
+    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

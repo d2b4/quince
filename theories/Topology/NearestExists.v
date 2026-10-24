@@ -31,10 +31,11 @@
     Metric, MetricLimit, Compact, CompleteMetric, ClosedLimit,
     InnerNorm, Hilbert, Parallelogram, NearestPoint; LinearAlgebra
     InnerProduct; Analysis Sequences, IntervalCover; Algebra Module,
-    Convex; Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Archimedean, Completeness; Hierarchy Operations, Notations, Orders,
-    OrderedSquares, HPropLattice, Subsets; HoTT Basics, Types,
-  Truncations, ExcludedMiddle, Hierarchy/Projective, Spaces.Nat.
+    Convex; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
+    Inequalities, Archimedean, Completeness; Hierarchy Operations,
+    Notations, Orders, OrderedSquares, HPropLattice, Subsets,
+    Projective; HoTT Basics, Types, Truncations, ExcludedMiddle,
+    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

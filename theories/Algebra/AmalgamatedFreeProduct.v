@@ -30,8 +30,7 @@
     Dependencies: GroupHom, AbHom, Subgroup, NormalSubgroup,
     QuotientGroup, FreeGroupWords, FreeGroup, NormalClosure,
     Presentation; Hierarchy Operations, Notations, Monoid, Group,
-    AlgebraStructures; HoTT Basics, Types, Colimits.Quotient,
-    Hierarchy List.
+    AlgebraStructures, List; HoTT Basics, Types, Colimits.Quotient.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

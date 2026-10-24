@@ -26,11 +26,10 @@
     Dependencies: SoftmaxNoGain, SoftmaxGap, SoftmaxLimits, SoftmaxRate,
     SoftmaxPolicy, StochasticPolicy, BellmanResidual, BellmanPolicy,
     BellmanOptimal, PmfSeries, Mdp, Pmf; Analysis Sequences,
-    LimitAlgebra, LimitOrder; Combinatorics FiniteSum, FiniteSumRing;
-    Reals Axioms, Derived,
-    Ring, Order, Inequalities; Numbers Linarith; Hierarchy
-    Operations, Notations, Orders; HoTT
-    Basics, Types, Hierarchy List, Hierarchy/FinSets, Combinatorics/FiniteTypes, ExcludedMiddle.
+    LimitAlgebra, LimitOrder; Combinatorics FiniteSum, FiniteSumRing,
+    FiniteTypes; Reals Axioms, Derived, Ring, Order, Inequalities;
+    Numbers Linarith; Hierarchy Operations, Notations, Orders, List,
+    FinSets; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

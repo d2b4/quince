@@ -19,10 +19,10 @@
 
     Layer: Algebra.
     Dependencies: Subgroup, NormalSubgroup, LeftCoset, GroupAction,
-    OrbitCount, PGroup, SylowExtend, Sylow,
-    ConjugateSubgroup; Combinatorics ClassCount; Hierarchy Operations,
+    OrbitCount, PGroup, SylowExtend, Sylow, ConjugateSubgroup;
+    Combinatorics ClassCount, FiniteTypes; Hierarchy Operations,
     Notations, Monoid, AlgebraStructures; HoTT Basics, Types,
-    Truncations, Colimits.Quotient, Spaces.Nat, Spaces.Finite.
+    Truncations, Colimits.Quotient, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

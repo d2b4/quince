@@ -20,7 +20,7 @@
 
     Layer: Algebra.
     Dependencies: Numbers Monomial (the monomials, their order and
-    sorting); HoTT Basics, Types, Spaces.Nat, Hierarchy List.
+    sorting); Hierarchy List; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

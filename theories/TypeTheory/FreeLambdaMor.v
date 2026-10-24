@@ -21,7 +21,7 @@
     Layer: TypeTheory.
     Dependencies: CwF, CwFMorphism, CwFTransport, FreeSCwF, SimpleTypes,
     SimpleLambda, SimpleLambdaQuot, LambdaCwF; Categories Category,
-    Functor, Elements; HoTT Basics, Types, Hierarchy List.
+    Functor, Elements; Hierarchy List; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

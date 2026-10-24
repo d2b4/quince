@@ -26,8 +26,7 @@
     FrechetDerivative, Derivatives; LinearAlgebra DotProduct; Algebra
     MatrixRing, Matrix, FreeModule, Module; Combinatorics ListSum,
     FiniteSum, FiniteSumRing; Reals Axioms, Ring; Hierarchy Operations,
-    Notations; HoTT
-    Basics, Types, Hierarchy List, Spaces.Finite.
+    Notations, List, FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

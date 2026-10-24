@@ -16,8 +16,8 @@
     3. Associativity
 
     Layer: SyntheticHomotopy.
-    Dependencies: BAutBool; Hierarchy/BAut; HoTT Basics, Types, Truncations.Core,
-    Hierarchy/MerelyRecHSet, Pointed.Core.
+    Dependencies: BAutBool; Hierarchy/BAut; Hierarchy MerelyRecHSet;
+    HoTT Basics, Types, Truncations.Core, Pointed.Core.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

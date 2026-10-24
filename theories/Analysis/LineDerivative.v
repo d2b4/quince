@@ -20,7 +20,7 @@
     PartialIncrement, Derivatives; Reals Axioms, Ring; Combinatorics
     ListSum; Algebra Module, FreeModule, Matrix, MatrixRing;
     LinearAlgebra DotProduct, Semidefinite; Hierarchy Operations,
-    Notations; HoTT Basics, Types, Spaces.Finite.
+    Notations, FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

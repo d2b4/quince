@@ -23,9 +23,9 @@
 
     Layer: Tensor.
     Dependencies: FreeModuleOnRec, FreeModuleOn, FormalSum; Algebra
-    AlgebraOver, AbHom, RingHom, ModuleHom, Module; Hierarchy Operations,
-    Notations, Monoid, Group, Ring; HoTT Basics, Types, Colimits.Quotient,
-    Hierarchy List, Hierarchy ListTheory.
+    AlgebraOver, AbHom, RingHom, ModuleHom, Module; Hierarchy
+    Operations, Notations, Monoid, Group, Ring, List, ListTheory; HoTT
+    Basics, Types, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

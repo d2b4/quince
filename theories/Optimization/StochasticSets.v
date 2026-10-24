@@ -26,16 +26,16 @@
     2. The step on the sets of the filtration
 
     Layer: Optimization.
-    Dependencies: StochasticStep, StochasticGradient, StochasticUnbiased,
-    ConvexVec, Smooth, GradientDescentLinear; Probability
-    ProbabilityMeasure, LebesgueExpectation, FiniteLebesgue, Filtration,
-    Martingale, RobbinsSiegmund; Measure SigmaAlgebra, MeasurableMap,
-    Borel, Measure, MeasurableReal, Integrable, IntegralLinear,
-    LpIntegrable, IntegrableSets, IndicatorReal; Algebra Module,
-    FreeModule; LinearAlgebra DotProduct, EuclideanNorm; Reals Axioms,
-    Ring, Order, Inequalities; Numbers Linarith; Hierarchy Operations,
-    Notations, Orders, HPropLattice, Subsets;
-    HoTT Basics, Types, ExcludedMiddle, Fin.
+    Dependencies: StochasticStep, StochasticGradient,
+    StochasticUnbiased, ConvexVec, Smooth, GradientDescentLinear;
+    Probability ProbabilityMeasure, LebesgueExpectation, FiniteLebesgue,
+    Filtration, Martingale, RobbinsSiegmund; Measure SigmaAlgebra,
+    MeasurableMap, Borel, Measure, MeasurableReal, Integrable,
+    IntegralLinear, LpIntegrable, IntegrableSets, IndicatorReal; Algebra
+    Module, FreeModule; LinearAlgebra DotProduct, EuclideanNorm; Reals
+    Axioms, Ring, Order, Inequalities; Numbers Linarith; Hierarchy
+    Operations, Notations, Orders, HPropLattice, Subsets, FinSets; HoTT
+    Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

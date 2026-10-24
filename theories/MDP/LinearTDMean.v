@@ -26,10 +26,9 @@
     Layer: MDP.
     Dependencies: StationaryNorm, Pmf, PmfExpectation; Analysis Taylor2,
     VectorBounds; Probability FiniteSpace; Combinatorics ListSum,
-    FiniteSum, FiniteSumRing; Numbers Linarith; Reals
-    Axioms, Derived, Ring, Order, Inequalities; Hierarchy Operations, Notations,
-    Orders, OrderedSquares; HoTT Basics, Types,
-    Spaces.Finite.Fin.
+    FiniteSum, FiniteSumRing; Numbers Linarith; Reals Axioms, Derived,
+    Ring, Order, Inequalities; Hierarchy Operations, Notations, Orders,
+    OrderedSquares, FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

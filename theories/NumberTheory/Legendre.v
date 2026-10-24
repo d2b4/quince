@@ -19,9 +19,8 @@
 
     Layer: NumberTheory.
     Dependencies: IntMod, IntModFinite; Algebra IdealGenerated; Numbers
-    Int; Hierarchy Operations, Notations, Monoid, Ring, Power; HoTT
-    Basics, Types, Truncations, Spaces.Nat, Spaces.Int, Hierarchy List,
-    Spaces.Finite.
+    Int; Hierarchy Operations, Notations, Monoid, Ring, Power, List,
+    FinNat; HoTT Basics, Types, Truncations, Spaces.Nat, Spaces.Int.
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)

@@ -26,8 +26,8 @@
     Dependencies: CRingNormal, CRingTactic, RingHom, Module, PolyList,
     Polynomial, PolyRing, PolyDegree, PolyDivision, PolyEval;
     Combinatorics ListNoDup; Hierarchy Operations, Notations, Monoid,
-    Group, Ring, Field; HoTT Basics, Types, Truncations, Spaces.Nat,
-    Hierarchy List, Colimits.Quotient.
+    Group, Ring, Field, List; HoTT Basics, Types, Truncations,
+    Spaces.Nat, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

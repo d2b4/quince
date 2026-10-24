@@ -23,8 +23,8 @@
     ExtendedSeries, ExtendedSup, ExtendedReal, Borel, MeasurableMap,
     SigmaAlgebra; Analysis Sequences, LimitAlgebra; Numbers Linarith;
     Reals Axioms, Ring, Order, Inequalities, Abs, MinMax, Parts;
-    Hierarchy Operations, Notations, Orders, HPropLattice, Subsets; HoTT
-    Basics, Types, Truncations, ExcludedMiddle, Hierarchy List.
+    Hierarchy Operations, Notations, Orders, HPropLattice, Subsets,
+    List; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

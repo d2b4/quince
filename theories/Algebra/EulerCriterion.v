@@ -20,8 +20,8 @@
     Layer: Algebra.
     Dependencies: ElementOrder, RingUnits, CyclicUnits,
     FiniteAbelianPower; Hierarchy Operations, Notations, Monoid, Group,
-    Ring, Field, DecField, Power; HoTT Basics, Types, Truncations,
-    Spaces.Nat, Spaces.Finite.
+    Ring, Field, DecField, Power; Combinatorics FiniteTypes; HoTT
+    Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

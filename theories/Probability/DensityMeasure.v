@@ -22,16 +22,16 @@
     Layer: Probability.
     Dependencies: LebesgueExpectation, Density, ProbabilityMeasure;
     Measure WithDensity, ExtendedToReal, LebesgueRiemann,
-    LebesgueIntervals, LebesgueHalfLine, IndicatorReal, ExtendedIncreasing,
-    DominatedConvergence, IntegralLinear, Integrable, IntegralScaling,
-    IntegralAdditive, Integral, MeasurableExtended, MeasurableReal,
-    LebesgueBorel, Measure, ExtendedSeries, ExtendedSup, ExtendedReal,
-    FiniteMeasure, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    Sequences, Integral, ImproperLine; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, Dist, Archimedean; Hierarchy
-    Operations, Notations, Orders, HPropLattice, Subsets;
-  HoTT Basics, Types, Truncations, ExcludedMiddle, Hierarchy/Projective,
-    Spaces.Nat.Core.
+    LebesgueIntervals, LebesgueHalfLine, IndicatorReal,
+    ExtendedIncreasing, DominatedConvergence, IntegralLinear,
+    Integrable, IntegralScaling, IntegralAdditive, Integral,
+    MeasurableExtended, MeasurableReal, LebesgueBorel, Measure,
+    ExtendedSeries, ExtendedSup, ExtendedReal, FiniteMeasure, Borel,
+    MeasurableMap, SigmaAlgebra; Analysis Sequences, Integral,
+    ImproperLine; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
+    Inequalities, Abs, Dist, Archimedean; Hierarchy Operations,
+    Notations, Orders, HPropLattice, Subsets, Projective; HoTT Basics,
+    Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

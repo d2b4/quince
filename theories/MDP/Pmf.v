@@ -25,8 +25,8 @@
 
     Layer: MDP.
     Dependencies: Combinatorics ListSum, ListSumMap, ListConcat; Reals
-    Axioms, Derived, Ring, Order, Inequalities; Hierarchy Operations, Notations,
-    Orders; HoTT Basics, Types, Hierarchy List.
+    Axioms, Derived, Ring, Order, Inequalities; Hierarchy Operations,
+    Notations, Orders, List; HoTT Basics, Types.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

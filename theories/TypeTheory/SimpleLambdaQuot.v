@@ -25,8 +25,8 @@
 
     Layer: TypeTheory.
     Dependencies: SimpleTypes, SimpleLambda, SimpleLambdaSubst,
-    SimpleConversion, FreeSCwF; HoTT Basics, Types, Truncations.Core,
-    Colimits.Quotient, Hierarchy List.
+    SimpleConversion, FreeSCwF; Hierarchy List; HoTT Basics, Types,
+    Truncations.Core, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

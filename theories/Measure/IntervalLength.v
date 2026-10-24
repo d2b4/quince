@@ -17,10 +17,9 @@
     3. The length of a finite cover
 
     Layer: Measure.
-    Dependencies: Numbers Linarith; Reals Axioms, Derived,
-    Ring, Inequalities; Hierarchy
-    Operations, Notations; HoTT Basics, Types, Truncations,
-    Universes.TruncType, Spaces.Nat, Hierarchy List.
+    Dependencies: Numbers Linarith; Reals Axioms, Derived, Ring,
+    Inequalities; Hierarchy Operations, Notations, List; HoTT Basics,
+    Types, Truncations, Universes.TruncType, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

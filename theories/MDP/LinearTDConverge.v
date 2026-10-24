@@ -31,10 +31,10 @@
     ProbabilityMeasure; Measure AlmostEverywhere, IntegrableSets,
     IndicatorReal, IntegralLinear, Integrable, MeasurableReal, Measure,
     Borel, MeasurableMap, SigmaAlgebra; Analysis ProductDivergent,
-    Sequences; Combinatorics ListSum, FiniteSum, FiniteSumRing; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities; Hierarchy
-    Operations, Notations, Orders, HPropLattice, Subsets, RangeSum; HoTT
-    Basics, Types, ExcludedMiddle, Spaces.Finite.
+    Sequences; Combinatorics ListSum, FiniteSum, FiniteSumRing,
+    FiniteTypes; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
+    Inequalities; Hierarchy Operations, Notations, Orders, HPropLattice,
+    Subsets, RangeSum, FinSets; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

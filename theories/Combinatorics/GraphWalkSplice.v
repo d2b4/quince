@@ -15,8 +15,8 @@
 
     Layer: Combinatorics.
     Dependencies: GraphWalks, GraphReach, GraphPaths, SimpleGraph,
-    GraphDelete; HoTT Basics, Types, Spaces.Nat, Hierarchy/FinSets,
-    Hierarchy List.
+    GraphDelete; Hierarchy FinSets, List; HoTT Basics, Types,
+    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

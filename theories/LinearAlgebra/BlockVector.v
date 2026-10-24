@@ -19,8 +19,8 @@
 
     Layer: LinearAlgebra.
     Dependencies: LinearAlgebra DotProduct; Algebra FreeModule,
-    CRingTactic; Combinatorics ListSum; Hierarchy Operations,
-    Notations, Monoid, Ring; HoTT Basics, Types, Spaces.Nat, Spaces.Finite.
+    CRingTactic; Combinatorics ListSum; Hierarchy Operations, Notations,
+    Monoid, Ring, FinSets; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

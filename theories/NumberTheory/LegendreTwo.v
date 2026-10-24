@@ -19,8 +19,8 @@
     Dependencies: GaussFold, GaussLemma, Legendre, LegendreEuler,
     IntResidue, IntMod, Totient; Combinatorics Counting, ListSum;
     Algebra IdealGenerated, Divisibility; Numbers Nat, Int; Hierarchy
-    Operations, Notations, Monoid, Ring, Power; HoTT Basics, Types,
-    Truncations, Spaces.Nat, Spaces.Int, Spaces.Finite.
+    Operations, Notations, Monoid, Ring, Power, FinNat, FinSets; HoTT
+    Basics, Types, Truncations, Spaces.Nat, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

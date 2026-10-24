@@ -30,8 +30,8 @@
     EuclideanNorm, GramSchmidt, OrthogonalProjection; Algebra Subgroup,
     Module, Submodule, FreeModule, Matrix, MatrixRing, MatrixTranspose,
     CRingTactic; Hierarchy Operations, Notations, Orders, Monoid, Ring,
-    Field, OrderedRing, OrderedSquares; HoTT Basics, Types,
-    Truncations, Spaces.Finite.
+    Field, OrderedRing, OrderedSquares, FinSets; HoTT Basics, Types,
+    Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

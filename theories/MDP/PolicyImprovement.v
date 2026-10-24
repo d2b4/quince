@@ -30,9 +30,9 @@
 
     Layer: MDP.
     Dependencies: Mdp, BellmanPolicy, BellmanOptimal, OptimalPolicy,
-    Pmf; Topology Metric, Contraction, SupMetric; Analysis
-    FiniteArgmax; Reals Axioms, Order; Hierarchy Operations, Notations;
-    HoTT Basics, Types, Truncations, Spaces.Finite.
+    Pmf; Topology Metric, Contraction, SupMetric; Analysis FiniteArgmax;
+    Reals Axioms, Order; Hierarchy Operations, Notations, FinSets;
+    Combinatorics FiniteTypes; HoTT Basics, Types, Truncations.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

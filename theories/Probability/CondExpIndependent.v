@@ -24,11 +24,11 @@
     L2Inner, LpSpace, LpIntegrable, IntegralLinear, IndicatorReal,
     Integrable, FiniteMeasure, IntegralScaling, AlmostEverywhere,
     MeasurableReal, Measure, ExtendedSeries, ExtendedReal, Borel,
-    MeasurableMap, SigmaAlgebra;
-    Combinatorics ListSum; Reals Axioms, Ring, Order, Abs; Hierarchy
-    Operations, Notations, Orders, Lattice, HPropLattice, Subsets; HoTT Basics,
-  Types, Truncations, ExcludedMiddle, Hierarchy/Projective, Quotient,
-    Spaces.Finite.
+    MeasurableMap, SigmaAlgebra; Combinatorics ListSum, FiniteTypes;
+    Reals Axioms, Ring, Order, Abs; Hierarchy Operations, Notations,
+    Orders, Lattice, HPropLattice, Subsets, Projective, FinInduction,
+    FinNat, FinSeq, FinSets; HoTT Basics, Types, Truncations,
+    ExcludedMiddle, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

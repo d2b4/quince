@@ -26,10 +26,10 @@
     3. The triangle inequality
 
     Layer: LinearAlgebra.
-    Dependencies: InnerProduct; Algebra Module, CRingTactic; Combinatorics
-    ListSum; Hierarchy Operations, Notations, Orders, Monoid, Ring, Field,
-    OrderedRing, OrderedField, OrderedSquares; HoTT Basics, Types,
-    Spaces.Finite.
+    Dependencies: InnerProduct; Algebra Module, CRingTactic;
+    Combinatorics ListSum; Hierarchy Operations, Notations, Orders,
+    Monoid, Ring, Field, OrderedRing, OrderedField, OrderedSquares,
+    FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

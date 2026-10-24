@@ -34,17 +34,18 @@
     4. Examples
 
     Layer: MDP.
-    Dependencies: QLearnMoment, QLearnNoise, QLearnIterates, QValues, JaakkolaBounded,
-    JaakkolaEventually, TsitsiklisNorm, DvoretzkyL2, PmfSelect,
-    PmfExpectation, Pmf; Probability Filtration, ProbabilityMeasure,
-    LebesgueExpectation; Measure UniformAE, CondExpPos, LpSums,
-    LpIntegrable, AlmostEverywhere, MeasurableReal, ExtendedSeries,
-    ExtendedReal, Measure, Borel, MeasurableMap, SigmaAlgebra; Topology
-    SupMetric, Contraction; Analysis Sequences, LimitAlgebra,
-    ProductDivergent; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, Dist; Hierarchy Operations, Notations, Orders,
-    HPropLattice, Subsets, RangeSum; HoTT Basics, Types,
-  Truncations, ExcludedMiddle, Hierarchy/Projective, Spaces.Nat, Spaces.Finite.
+    Dependencies: QLearnMoment, QLearnNoise, QLearnIterates, QValues,
+    JaakkolaBounded, JaakkolaEventually, TsitsiklisNorm, DvoretzkyL2,
+    PmfSelect, PmfExpectation, Pmf; Probability Filtration,
+    ProbabilityMeasure, LebesgueExpectation; Measure UniformAE,
+    CondExpPos, LpSums, LpIntegrable, AlmostEverywhere, MeasurableReal,
+    ExtendedSeries, ExtendedReal, Measure, Borel, MeasurableMap,
+    SigmaAlgebra; Topology SupMetric, Contraction; Analysis Sequences,
+    LimitAlgebra, ProductDivergent; Numbers Linarith; Reals Axioms,
+    Derived, Ring, Order, Inequalities, Abs, Dist; Hierarchy Operations,
+    Notations, Orders, HPropLattice, Subsets, RangeSum, Projective,
+    FinInduction, FinNat, FinSeq, FinSets; Combinatorics FiniteTypes;
+    HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

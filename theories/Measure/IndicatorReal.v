@@ -17,12 +17,13 @@
 
     Layer: Measure.
     Dependencies: IntegralLinear, Integrable, IntegralScaling,
-    IntegralAdditive, Integral, SimpleIntegral, SimpleRep, SimpleFunction,
-    MeasurableReal, MeasurableExtended, LebesgueHalfLine, Borel, Measure,
-    SigmaAlgebra, MeasurableMap, ExtendedReal, ExtendedSeries; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Hierarchy
-    Operations, Notations, Orders, Subsets; HoTT Basics,
-    Types, ExcludedMiddle, Hierarchy List.
+    IntegralAdditive, Integral, SimpleIntegral, SimpleRep,
+    SimpleFunction, MeasurableReal, MeasurableExtended,
+    LebesgueHalfLine, Borel, Measure, SigmaAlgebra, MeasurableMap,
+    ExtendedReal, ExtendedSeries; Numbers Linarith; Reals Axioms,
+    Derived, Ring, Order, Inequalities, Abs; Hierarchy Operations,
+    Notations, Orders, Subsets, List; HoTT Basics, Types,
+    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

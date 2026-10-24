@@ -30,8 +30,8 @@
     AlmostEverywhere, MeasurableReal, ExtendedSeries, ExtendedReal,
     Measure, Borel, MeasurableMap, SigmaAlgebra; Analysis
     ProductDivergent, Sequences; Reals Axioms; Hierarchy Operations,
-    Notations, Orders, RangeSum; HoTT Basics, Types, Truncations,
-  ExcludedMiddle, Hierarchy/Projective, Quotient, Spaces.Nat.
+    Notations, Orders, RangeSum, Projective; HoTT Basics, Types,
+    Truncations, ExcludedMiddle, Colimits.Quotient, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

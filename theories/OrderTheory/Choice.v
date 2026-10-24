@@ -19,8 +19,8 @@
 
     Layer: OrderTheory.
     Dependencies: Ordinal, OrdinalTrichotomy, WellFounded, Hierarchy
-    Operations, Notations, Orders, UniqueChoice; HoTT Basics, Types,
-    Universes.TruncType, Truncations.Core, ExcludedMiddle, OrderTheory/Cardinal.
+    Operations, Notations, Orders, UniqueChoice, Cardinal; HoTT Basics,
+    Types, Universes.TruncType, Truncations.Core, ExcludedMiddle.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

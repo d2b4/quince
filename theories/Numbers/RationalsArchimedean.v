@@ -14,7 +14,6 @@
 
     Layer: Numbers.
     Dependencies: Int, IntRing, IntOrder, IntSign, Rationals,
-
     RationalsOrderedField, RationalsTactic, Hierarchy Operations,
     Notations, Ring, OrderedRing; HoTT Basics, Types, Truncations,
     Colimits.Quotient, Spaces.Int; Stdlib Setoid, Morphisms, Ring,

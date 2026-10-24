@@ -24,9 +24,9 @@
     Layer: MDP.
     Dependencies: TsitsiklisLemma2; Analysis ProductDivergent,
     Sequences; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, Dist; Hierarchy Operations, Notations, Orders;
-  HoTT Basics, Types, Truncations, Hierarchy/Projective, Spaces.Nat,
-    Spaces.Finite.
+    Inequalities, Abs, Dist; Hierarchy Operations, Notations, Orders,
+    Projective, FinInduction, FinNat, FinSeq, FinSets; Combinatorics
+    FiniteTypes; HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

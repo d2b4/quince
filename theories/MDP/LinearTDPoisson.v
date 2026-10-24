@@ -25,9 +25,10 @@
     Layer: MDP.
     Dependencies: ChainPoissonFinite, ChainMixing, LinearTDMean,
     StationaryNorm, Pmf, PmfExpectation; Probability FiniteSpace;
-    Combinatorics ListSum, FiniteSum, FiniteSumRing; Reals Axioms, Ring,
-    Order, Abs; Hierarchy Operations, Notations, Orders,
-    OrderedRing; HoTT Basics, Spaces.Nat, Spaces.Finite.
+    Combinatorics ListSum, FiniteSum, FiniteSumRing, FiniteTypes; Reals
+    Axioms, Ring, Order, Abs; Hierarchy Operations, Notations, Orders,
+    OrderedRing, FinInduction, FinNat, FinSeq, FinSets; HoTT Basics,
+    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

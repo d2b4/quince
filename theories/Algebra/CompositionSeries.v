@@ -20,7 +20,7 @@
 
     Layer: Algebra.
     Dependencies: JordanHolderLattice; Hierarchy Operations, Notations,
-    Lattice, LatticeOrder; HoTT Basics, Types, Hierarchy List.
+    Lattice, LatticeOrder, List; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

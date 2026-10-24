@@ -24,9 +24,9 @@
     MeasurableReal, ExtendedIncreasing, LebesgueHalfLine, Measure,
     ExtendedSeries, ExtendedSup, ExtendedReal, Borel, MeasurableMap,
     SigmaAlgebra; Analysis Sequences, LimitAlgebra; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, MinMax; Hierarchy
-    Operations, Notations, Orders, HPropLattice, Subsets; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Hierarchy List.
+    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, MinMax;
+    Hierarchy Operations, Notations, Orders, HPropLattice, Subsets,
+    List; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

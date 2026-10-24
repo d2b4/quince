@@ -45,7 +45,8 @@
     Sequences, LimitAlgebra, Series, AbsoluteSeries, GeometricSeries,
     FiniteMax; Reals Axioms, Ring, Order, Inequalities, Abs,
     AbsTriangle, Pow, Sum; Numbers Linarith; Hierarchy Operations,
-    Notations, Orders; HoTT Basics, Types, Spaces.Nat, Spaces.Finite.
+    Notations, Orders, FinSets; Combinatorics FiniteTypes; HoTT Basics,
+    Types, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

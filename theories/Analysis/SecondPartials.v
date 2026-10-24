@@ -19,15 +19,14 @@
     2. The Hessian is symmetric
 
     Layer: Analysis.
-    Dependencies: SecondDifference, PartialIncrement, ContinuousPartials,
-    Gradient, DirectionalDerivative, VectorBounds, FrechetDerivative,
-    Sequences, Derivatives; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Abs, AbsTriangle, Dist, MinMax; Algebra Module, ModuleHom,
-    FreeModule, Matrix, MatrixRing, MatrixTranspose; LinearAlgebra
-    DotProduct, EuclideanNorm, Symmetric; Numbers Linarith; Hierarchy
-    Operations, Notations, Orders,
-    OrderedSquares; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Finite.
+    Dependencies: SecondDifference, PartialIncrement,
+    ContinuousPartials, Gradient, DirectionalDerivative, VectorBounds,
+    FrechetDerivative, Sequences, Derivatives; Reals Axioms, Derived,
+    Ring, Order, Inequalities, Abs, AbsTriangle, Dist, MinMax; Algebra
+    Module, ModuleHom, FreeModule, Matrix, MatrixRing, MatrixTranspose;
+    LinearAlgebra DotProduct, EuclideanNorm, Symmetric; Numbers
+    Linarith; Hierarchy Operations, Notations, Orders, OrderedSquares,
+    FinSets; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

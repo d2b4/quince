@@ -33,8 +33,7 @@
     Dependencies: Backprop, MultilinearExpand; Analysis GradientProduct,
     Gradient, VecChainRule, FrechetDerivative, Exp; LinearAlgebra
     DotProduct; Algebra Module, ModuleHom, FreeModule; Reals Axioms,
-    Ring; Hierarchy Operations, Notations; HoTT Basics, Types,
-    Spaces.Finite.
+    Ring; Hierarchy Operations, Notations, FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

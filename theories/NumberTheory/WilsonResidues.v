@@ -14,11 +14,10 @@
 
     Layer: NumberTheory.
     Dependencies: IntDivides, IntResidue, PrimeDivides, IntMod,
-    IntModFinite; Combinatorics ListSum, ListNoDup,
-    Factorial; Algebra
+    IntModFinite; Combinatorics ListSum, ListNoDup, Factorial; Algebra
     QuotientGroup, IdealGenerated, QuotientRing, Divisibility; Numbers
-    Int, IntAbs; Hierarchy Operations, Notations; HoTT Basics, Types,
-    Spaces.Nat, Spaces.Int, Hierarchy List.
+    Int, IntAbs; Hierarchy Operations, Notations, List; HoTT Basics,
+    Types, Spaces.Nat, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

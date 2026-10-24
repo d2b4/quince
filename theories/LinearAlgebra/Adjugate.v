@@ -25,8 +25,8 @@
 
     Layer: LinearAlgebra.
     Dependencies: Determinant; Algebra FreeModule, Matrix; Combinatorics
-    ListSum; Hierarchy Operations, Notations, Monoid, Ring; HoTT Basics,
-    Types, Spaces.Finite.
+    ListSum; Hierarchy Operations, Notations, Monoid, Ring, FinSets;
+    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

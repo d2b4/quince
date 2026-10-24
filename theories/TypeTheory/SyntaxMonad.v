@@ -22,8 +22,8 @@
 
     Layer: TypeTheory.
     Dependencies: Binding, Substitution, TermSet; Categories Category,
-    Functor, RelativeMonad, RelativeKleisli; HoTT Basics, Types,
-    Spaces.Nat.Core, Spaces.Finite.Fin.
+    Functor, RelativeMonad, RelativeKleisli; Hierarchy FinSets; HoTT
+    Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

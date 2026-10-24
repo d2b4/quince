@@ -16,8 +16,9 @@
     Layer: NumberTheory.
     Dependencies: IntMod, IntModField, IntModFinite, Totient; Algebra
     RingUnits, ElementOrder, CyclicUnits; Numbers Int; Hierarchy
-    Operations, Notations, Monoid, Ring, Field, Power; HoTT Basics,
-    Types, Truncations, Spaces.Nat, Spaces.Int, Spaces.Finite.
+    Operations, Notations, Monoid, Ring, Field, Power; Combinatorics
+    FiniteTypes; HoTT Basics, Types, Truncations, Spaces.Nat,
+    Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

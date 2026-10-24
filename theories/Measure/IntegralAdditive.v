@@ -23,10 +23,10 @@
     SimpleApproximation, SimpleFunction, MeasurableExtended,
     MeasurableReal, ExtendedSupSet, Measure, SigmaAlgebra,
     MeasurableMap, ExtendedReal, ExtendedSup, ExtendedSeries; Numbers
-    Linarith; Reals Axioms, Derived, Order, Inequalities, Archimedean; Hierarchy
-    Operations, Notations, Orders, HPropLattice, CompleteLattice,
-    Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat.Core, Hierarchy List.
+    Linarith; Reals Axioms, Derived, Order, Inequalities, Archimedean;
+    Hierarchy Operations, Notations, Orders, HPropLattice,
+    CompleteLattice, Subsets, List; HoTT Basics, Types, Truncations,
+    ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

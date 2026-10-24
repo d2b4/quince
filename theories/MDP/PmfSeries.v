@@ -25,7 +25,7 @@
     Dependencies: Pmf, PmfExpectation; Analysis Sequences, LimitAlgebra,
     Series, AbsoluteSeries; Combinatorics ListSum; Reals Axioms, Ring,
     Order, Inequalities, Abs, Sum; Hierarchy Operations, Notations,
-    RangeSum; HoTT Basics, Types, Hierarchy List.
+    RangeSum, List; HoTT Basics, Types.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

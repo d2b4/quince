@@ -33,8 +33,8 @@
     LpIntegrable, IndicatorReal, Integrable, AlmostEverywhere,
     MeasurableReal, Measure, Borel, MeasurableMap, SigmaAlgebra,
     ExtendedReal; Algebra FreeModule; Reals Axioms; Hierarchy
-    Operations, Notations; HoTT Basics, Types, Truncations,
-  ExcludedMiddle, Hierarchy/Projective, Spaces.Finite.
+    Operations, Notations, Projective, FinSets; Combinatorics
+    FiniteTypes; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

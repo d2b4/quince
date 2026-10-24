@@ -21,8 +21,9 @@
     Dependencies: Legendre, IntDivides, IntMod, IntModField,
     IntModFinite, Totient, Euler; Algebra IdealGenerated, RingUnits,
     EulerCriterion; Numbers Int, IntAbs; Hierarchy Operations,
-    Notations, Monoid, Ring, Field, DecField, Power; HoTT Basics, Types,
-    Truncations, Spaces.Nat, Spaces.Int, Spaces.Finite.
+    Notations, Monoid, Ring, Field, DecField, Power; Combinatorics
+    FiniteTypes; HoTT Basics, Types, Truncations, Spaces.Nat,
+    Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

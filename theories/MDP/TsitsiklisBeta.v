@@ -32,10 +32,11 @@
     Measure CondExpPos, CondExpL2, L2Hilbert, LpSpace, LpIntegrable,
     AlmostEverywhere, MeasurableReal, Measure, ExtendedSeries,
     ExtendedReal, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    Sequences, ProductDivergent; Numbers Linarith; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs, MinMax; Hierarchy Operations, Notations,
-    Orders, RangeSum; HoTT Basics, Types, Truncations,
-  ExcludedMiddle, Hierarchy/Projective, Quotient, Spaces.Nat, Spaces.Finite.
+    Sequences, ProductDivergent; Numbers Linarith; Reals Axioms,
+    Derived, Ring, Order, Inequalities, Abs, MinMax; Hierarchy
+    Operations, Notations, Orders, RangeSum, Projective, FinInduction,
+    FinNat, FinSeq, FinSets; Combinatorics FiniteTypes; HoTT Basics,
+    Types, Truncations, ExcludedMiddle, Colimits.Quotient, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

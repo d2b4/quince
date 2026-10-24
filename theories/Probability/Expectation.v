@@ -19,10 +19,10 @@
     3. Mass functions on {0, ..., n}
 
     Layer: Probability.
-    Dependencies: FiniteSpace; Combinatorics ListSum, FiniteSum, FiniteSumRing; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Sum; Hierarchy Operations,
-    Notations, RangeSum; HoTT Basics, Types, Spaces.Nat,
-    Spaces.Finite.
+    Dependencies: FiniteSpace; Combinatorics ListSum, FiniteSum,
+    FiniteSumRing, FiniteTypes; Reals Axioms, Derived, Ring, Order,
+    Inequalities, Sum; Hierarchy Operations, Notations, RangeSum,
+    FinSets; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

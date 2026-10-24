@@ -20,9 +20,9 @@
     3. Order laws
 
     Layer: Combinatorics.
-    Dependencies: ListSum, FiniteSum; Hierarchy Operations, Notations,
-    Orders, Monoid, Ring, OrderedRing, OrderedSquares; HoTT Basics, Types, Truncations,
-    Spaces.Finite.
+    Dependencies: ListSum, FiniteSum, FiniteTypes; Hierarchy Operations,
+    Notations, Orders, Monoid, Ring, OrderedRing, OrderedSquares,
+    FinSets; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). *)
 

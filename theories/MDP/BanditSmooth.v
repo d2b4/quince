@@ -27,10 +27,10 @@
     Layer: MDP.
     Dependencies: BanditSoftmax, SoftmaxPartial; Optimization
     SecondDerivative; Analysis ConvexFunction, ConvexTangent,
-    Derivatives; Combinatorics ListSum, ListSumMap; Reals Axioms, Ring, Order,
-    Inequalities; Numbers Linarith; Hierarchy Operations, Notations,
-    Orders, Subsets; HoTT
-    Basics, Types, Hierarchy List, ExcludedMiddle.
+    Derivatives; Combinatorics ListSum, ListSumMap; Reals Axioms, Ring,
+    Order, Inequalities; Numbers Linarith; Hierarchy Operations,
+    Notations, Orders, Subsets, List; HoTT Basics, Types,
+    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

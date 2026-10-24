@@ -19,9 +19,9 @@
     4. The number of tuples of product [e]
 
     Layer: Algebra.
-    Dependencies: NormalSubgroup; Combinatorics ClassCount; Hierarchy Operations,
-    Notations, Monoid, Power; HoTT Basics, Types, Truncations,
-    Colimits.Quotient, Spaces.Nat, Spaces.Finite.
+    Dependencies: NormalSubgroup; Combinatorics ClassCount, FiniteTypes;
+    Hierarchy Operations, Notations, Monoid, Power, FinNat, FinSets;
+    HoTT Basics, Types, Truncations, Colimits.Quotient, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -12,11 +12,11 @@
     3. The totient of a prime
 
     Layer: NumberTheory.
-    Dependencies: IntDivides, IntGcd, IntBezout, PrimeDivides,
-    IntMod, IntModUnits, IntModFinite; Combinatorics ListSum, Counting;
-    Algebra IdealGenerated, RingUnits; Numbers Nat, Int, IntAbs; Hierarchy
-    Operations, Notations; HoTT Basics, Types, Spaces.Nat, Spaces.Int,
-    Spaces.Finite.
+    Dependencies: IntDivides, IntGcd, IntBezout, PrimeDivides, IntMod,
+    IntModUnits, IntModFinite; Combinatorics ListSum, Counting,
+    FiniteTypes; Algebra IdealGenerated, RingUnits; Numbers Nat, Int,
+    IntAbs; Hierarchy Operations, Notations, FinNat, FinSets; HoTT
+    Basics, Types, Spaces.Nat, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

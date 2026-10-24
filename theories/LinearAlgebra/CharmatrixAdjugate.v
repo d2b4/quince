@@ -28,8 +28,8 @@
     Adjugate; Algebra SymmetricGroup, Sign, Module, FreeModule, Matrix,
     RingHom, Polynomial, PolyRing, PolyDegree, PolyRoots, CRingTactic;
     Combinatorics ListSum, FiniteSum, FiniteSumRing, SimpleGraph,
-    FinSubsets; Hierarchy Operations, Notations, Monoid, Ring; HoTT
-    Basics, Types, Spaces.Nat, Spaces.Finite.
+    FinSubsets, FiniteTypes; Hierarchy Operations, Notations, Monoid,
+    Ring, FinSets; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

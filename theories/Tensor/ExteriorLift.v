@@ -29,8 +29,8 @@
     Alternating, MultilinearExpand, Multilinear; Algebra AlgebraOver,
     IdealGenerated, SubgroupGenerated, QuotientModule, QuotientRing,
     KernelImage, Module, ModuleHom, RingHom; Hierarchy Operations,
-    Notations, Monoid, Ring; HoTT Basics, Types, Truncations,
-    Colimits.Quotient, Hierarchy/FinSets, Hierarchy List.
+    Notations, Monoid, Ring, FinSets, List; HoTT Basics, Types,
+    Truncations, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -25,10 +25,10 @@
     Dependencies: BanditLipschitz, BanditSoftmax, SoftmaxPolicy,
     PolicyGradient, PerformanceDifference, BellmanResidual,
     StochasticPolicy, BellmanOptimal, Mdp, Pmf, PmfExpectation; Analysis
-    Derivatives; Combinatorics ListSum, ListSumMap; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs, AbsTriangle; Numbers Linarith; Hierarchy
-    Operations, Notations, Orders; HoTT Basics, Types, Hierarchy List,
-    Combinatorics/FiniteTypes, ExcludedMiddle.
+    Derivatives; Combinatorics ListSum, ListSumMap, FiniteTypes; Reals
+    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle;
+    Numbers Linarith; Hierarchy Operations, Notations, Orders, List;
+    HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -30,13 +30,14 @@
     2. Gradient domination
 
     Layer: MDP.
-    Dependencies: SoftmaxPartial, SoftmaxPolicy, PolicyGradient, StochasticPolicy,
-    BellmanResidual, BellmanPolicy, BellmanOptimal, Mdp, Pmf,
-    PmfExpectation; Analysis Derivatives, Exp; Combinatorics ListSum, ListSumMap,
-    FiniteSum, FiniteSumRing; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Abs, AbsTriangle, Archimedean; Numbers Linarith; Hierarchy
-    Operations, Notations, Orders, Ring, OrderedRing, OrderedField; HoTT
-    Basics, Types, Hierarchy List, Spaces.Finite.
+    Dependencies: SoftmaxPartial, SoftmaxPolicy, PolicyGradient,
+    StochasticPolicy, BellmanResidual, BellmanPolicy, BellmanOptimal,
+    Mdp, Pmf, PmfExpectation; Analysis Derivatives, Exp; Combinatorics
+    ListSum, ListSumMap, FiniteSum, FiniteSumRing, FiniteTypes; Reals
+    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle,
+    Archimedean; Numbers Linarith; Hierarchy Operations, Notations,
+    Orders, Ring, OrderedRing, OrderedField, List, FinSets; HoTT Basics,
+    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

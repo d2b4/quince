@@ -26,12 +26,12 @@
     Dependencies: CondExpOrder, CondExpL2, L2Sub, L2Hilbert, L2Inner,
     IndicatorReal, IntegralAE, HolderLinf, IntegralLinear, LpSpace,
     LpIntegrable, Integrable, AlmostEverywhere, MeasurableReal, Measure,
-    Borel, MeasurableMap, SigmaAlgebra, ExtendedReal; LinearAlgebra InnerProduct; Topology
-    InnerNorm, Parallelogram; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order,
-    Inequalities, Abs; Algebra Subgroup, Module, Submodule; Hierarchy Operations, Notations, HPropLattice, Subsets,
-    Orders, OrderedRing; HoTT Basics, Types, Truncations, ExcludedMiddle,
-  Hierarchy/Projective, Colimits.Quotient.
+    Borel, MeasurableMap, SigmaAlgebra, ExtendedReal; LinearAlgebra
+    InnerProduct; Topology InnerNorm, Parallelogram; Numbers Linarith;
+    Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Algebra
+    Subgroup, Module, Submodule; Hierarchy Operations, Notations,
+    HPropLattice, Subsets, Orders, OrderedRing, Projective; HoTT Basics,
+    Types, Truncations, ExcludedMiddle, Colimits.Quotient.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

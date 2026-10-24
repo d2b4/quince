@@ -22,10 +22,10 @@
     Dependencies: SimpleRep, SimpleIntegral, ExtendedScaling,
     ExtendedSupSet, MeasurableExtended, MeasureLimits, Measure,
     SigmaAlgebra, MeasurableMap, ExtendedReal, ExtendedSup,
-    ExtendedSeries; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Archimedean; Hierarchy Operations, Notations, Orders,
-    HPropLattice, CompleteLattice, Subsets; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Hierarchy List.
+    ExtendedSeries; Numbers Linarith; Reals Axioms, Derived, Ring,
+    Order, Inequalities, Archimedean; Hierarchy Operations, Notations,
+    Orders, HPropLattice, CompleteLattice, Subsets, List; HoTT Basics,
+    Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

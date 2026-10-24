@@ -21,11 +21,10 @@
 
     Layer: MDP.
     Dependencies: BanditSoftmax, SoftmaxGradient, SoftmaxPartial,
-    StochasticPolicy, Pmf;
-    Combinatorics ListSum, ListSumMap; Reals Axioms, Derived, Ring, Order,
-    Inequalities, MinMax; Numbers Linarith; Hierarchy Operations,
-    Notations, Orders; HoTT Basics,
-    Types, Truncations, Hierarchy List, Spaces.Nat.
+    StochasticPolicy, Pmf; Combinatorics ListSum, ListSumMap; Reals
+    Axioms, Derived, Ring, Order, Inequalities, MinMax; Numbers
+    Linarith; Hierarchy Operations, Notations, Orders, List; HoTT
+    Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

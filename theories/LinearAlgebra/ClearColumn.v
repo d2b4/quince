@@ -19,7 +19,7 @@
     Layer: LinearAlgebra.
     Dependencies: VectorSpace, LinearMap; Algebra Module, ModuleHom,
     FreeModule, Matrix, MatrixRing, CRingTactic; Hierarchy Operations,
-    Notations, Monoid, Ring; HoTT Basics, Types, Spaces.Finite.
+    Notations, Monoid, Ring, FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

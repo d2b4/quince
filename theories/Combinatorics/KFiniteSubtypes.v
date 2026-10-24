@@ -22,9 +22,9 @@
     4. Examples
 
     Layer: Combinatorics.
-    Dependencies: KFiniteTypes; Hierarchy Operations, HPropLattice,
-    CompleteLattice, Subsets (unions and carriers); HoTT Basics,
-    Types, Truncations, Spaces.Nat, Spaces.Finite.
+    Dependencies: KFiniteTypes, FiniteTypes; Hierarchy Operations,
+    HPropLattice, CompleteLattice, Subsets (unions and carriers),
+    FinSets; HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

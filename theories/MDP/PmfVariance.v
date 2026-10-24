@@ -22,8 +22,8 @@
     Layer: MDP.
     Dependencies: Pmf, PmfExpectation, PmfSeries; Combinatorics ListSum,
     ListSumMap; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities; Hierarchy Operations, Notations, Orders; HoTT Basics,
-    Types, Hierarchy List.
+    Inequalities; Hierarchy Operations, Notations, Orders, List; HoTT
+    Basics, Types.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

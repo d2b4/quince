@@ -33,9 +33,9 @@
 
     Layer: MDP.
     Dependencies: FiniteHorizon, Mdp, Pmf, PmfExpectation; Analysis
-    FiniteArgmax; Reals Axioms, Derived, Ring, Order, Inequalities; Hierarchy
-    Operations, Notations; HoTT Basics, Types, Truncations, Hierarchy List,
-    Hierarchy/FinSets, Combinatorics/FiniteTypes (finite_choice).
+    FiniteArgmax; Reals Axioms, Derived, Ring, Order, Inequalities;
+    Hierarchy Operations, Notations, List, FinSets; Combinatorics
+    FiniteTypes; HoTT Basics, Types, Truncations.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

@@ -21,12 +21,13 @@
     3. The change of variables
 
     Layer: Measure.
-    Dependencies: IntegralAdditive, Integrable, Integral, SimpleStandard,
-    SimpleFunction, SimpleIntegral, MeasurableReal, MeasurableExtended, Pushforward,
-    Measure, FiniteMeasure, SigmaAlgebra, MeasurableMap, ExtendedReal,
-    ExtendedSup, ExtendedSeries; Reals Axioms, Abs; Hierarchy
-    Operations, Notations, Orders, HPropLattice, Subsets; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Hierarchy List.
+    Dependencies: IntegralAdditive, Integrable, Integral,
+    SimpleStandard, SimpleFunction, SimpleIntegral, MeasurableReal,
+    MeasurableExtended, Pushforward, Measure, FiniteMeasure,
+    SigmaAlgebra, MeasurableMap, ExtendedReal, ExtendedSup,
+    ExtendedSeries; Reals Axioms, Abs; Hierarchy Operations, Notations,
+    Orders, HPropLattice, Subsets, List; HoTT Basics, Types,
+    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

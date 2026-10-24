@@ -27,8 +27,8 @@
     3. The extension of an equivalence relation
 
     Layer: Algebra.
-    Dependencies: UAlgebra; Hierarchy Orders; HoTT Basics, Types,
-    Spaces.Finite.Fin.
+    Dependencies: UAlgebra; Hierarchy Orders, FinSets; HoTT Basics,
+    Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

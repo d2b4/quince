@@ -26,8 +26,7 @@
     Dependencies: MultilinearExpand, Multilinear, TensorArray, Shape;
     Algebra CRingTactic, CRingNormal, FreeModule, Module; Combinatorics
     ListSum, FiniteSum, FiniteSumRing; Hierarchy Operations, Notations,
-    Monoid, Ring; HoTT Basics, Types, Spaces.Nat.Core, Hierarchy List,
-    Spaces.Finite.Fin.
+    Monoid, Ring, List, FinSets; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -17,7 +17,7 @@
 
     Layer: Algebra.
     Dependencies: PolyList; Hierarchy Operations, Notations, Monoid,
-    Ring; HoTT Basics, Types, Spaces.Nat, Hierarchy List.
+    Ring, List; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

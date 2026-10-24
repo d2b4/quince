@@ -23,8 +23,8 @@
 
     Layer: Combinatorics.
     Dependencies: GraphWalks, GraphWalkSplice, SimpleGraph, GraphDelete,
-    ListSum, FiniteSum, Hierarchy Operations, Notations, Monoid; HoTT
-    Basics, Types, Spaces.Nat, Hierarchy/FinSets, Hierarchy List.
+    ListSum, FiniteSum, Hierarchy Operations, Notations, Monoid;
+    Hierarchy FinSets, List; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

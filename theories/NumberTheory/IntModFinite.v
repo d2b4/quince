@@ -14,11 +14,12 @@
     3. Units
 
     Layer: NumberTheory.
-    Dependencies: IntResidue, IntMod, IntModUnits; Algebra QuotientGroup,
-    IdealGenerated, QuotientRing, Divisibility, CRingTactic, RingUnits;
-    Numbers Int; Hierarchy Operations, Notations, Monoid, Ring; HoTT
-    Basics, Types, Truncations, Colimits.Quotient, Spaces.Nat,
-    Spaces.Int, Spaces.Finite.
+    Dependencies: IntResidue, IntMod, IntModUnits; Algebra
+    QuotientGroup, IdealGenerated, QuotientRing, Divisibility,
+    CRingTactic, RingUnits; Numbers Int; Hierarchy Operations,
+    Notations, Monoid, Ring, FinNat, FinSets; Combinatorics FiniteTypes;
+    HoTT Basics, Types, Truncations, Colimits.Quotient, Spaces.Nat,
+    Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 

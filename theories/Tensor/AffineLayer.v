@@ -28,8 +28,7 @@
     LinearAlgebra DotProduct; Algebra Module, ModuleHom, FreeModule,
     Matrix, MatrixRing, MatrixTranspose; Combinatorics ListSum,
     FiniteSum, FiniteSumRing; Reals Axioms, Ring; Hierarchy Operations,
-    Notations; HoTT
-    Basics, Types, Hierarchy List, Spaces.Finite.
+    Notations, List, FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

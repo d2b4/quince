@@ -28,9 +28,10 @@
     Dependencies: MDP JaakkolaClip, TsitsiklisNorm,
     TsitsiklisTheorem3Any; Analysis Sequences, LimitAlgebra,
     ProductDivergent, AveragingLimit, DermanSacks; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle, Dist;
-    Hierarchy Operations, Notations, Orders, RangeSum; HoTT Basics,
-    Types, Truncations, Spaces.Nat.Core, Spaces.Finite.
+    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle,
+    Dist; Hierarchy Operations, Notations, Orders, RangeSum,
+    FinInduction, FinNat, FinSeq, FinSets; Combinatorics FiniteTypes;
+    HoTT Basics, Types, Truncations, Spaces.Nat.Core.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

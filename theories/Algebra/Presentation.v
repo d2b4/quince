@@ -27,8 +27,8 @@
     Layer: Algebra.
     Dependencies: GroupHom, Subgroup, NormalSubgroup, QuotientGroup,
     FreeGroupWords, FreeGroup, NormalClosure; Numbers Int; Hierarchy
-    Operations, Notations, Monoid, AlgebraStructures; HoTT Basics,
-    Types, Colimits.Quotient, Spaces.Int, Hierarchy List.
+    Operations, Notations, Monoid, AlgebraStructures, List; HoTT Basics,
+    Types, Colimits.Quotient, Spaces.Int.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

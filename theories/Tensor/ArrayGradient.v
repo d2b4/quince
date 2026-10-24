@@ -26,9 +26,9 @@
     Layer: Tensor.
     Dependencies: JacobianArray, TensorArray, Shape; Analysis
     GradientProduct, Gradient, FrechetDerivative; LinearAlgebra
-    DotProduct; Algebra Module, ModuleHom, FreeModule, MatrixRing;
-    Reals Axioms, Ring; Hierarchy Operations, Notations; HoTT Basics, Types,
-    Hierarchy List, Spaces.Finite.
+    DotProduct; Algebra Module, ModuleHom, FreeModule, MatrixRing; Reals
+    Axioms, Ring; Hierarchy Operations, Notations, List, FinSets; HoTT
+    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -30,10 +30,10 @@
     Dependencies: Metric, CompleteMetric, Contraction, InnerNorm,
     Hilbert, Parallelogram, NearestPoint, LinearFunctional, Riesz,
     BilinearForm; LinearAlgebra InnerProduct; Analysis Sqrt; Algebra
-    Bilinear, Module, ModuleHom; Numbers Linarith; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs, AbsTriangle; Hierarchy Operations,
-    Notations, Orders, OrderedSquares; HoTT Basics, Types, Truncations,
-  ExcludedMiddle, Hierarchy/Projective.
+    Bilinear, Module, ModuleHom; Numbers Linarith; Reals Axioms,
+    Derived, Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy
+    Operations, Notations, Orders, OrderedSquares, Projective; HoTT
+    Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

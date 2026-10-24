@@ -18,13 +18,13 @@
 
     Layer: MDP.
     Dependencies: LinearTDIterates, LinearTDSample, FiniteSelect,
-    LinearTDMean; Probability Martingale, Filtration, LebesgueExpectation,
-    ProbabilityMeasure; Measure CondExpRealFactor, IndicatorReal,
-    Integrable, MeasurableReal, Measure, Borel,
+    LinearTDMean; Probability Martingale, Filtration,
+    LebesgueExpectation, ProbabilityMeasure; Measure CondExpRealFactor,
+    IndicatorReal, Integrable, MeasurableReal, Measure, Borel,
     MeasurableMap, SigmaAlgebra; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs, AbsTriangle; Numbers Linarith; Hierarchy
-    Operations, Notations, Orders, HPropLattice, Subsets; HoTT
-    Basics, Types, ExcludedMiddle, Spaces.Finite.
+    Operations, Notations, Orders, HPropLattice, Subsets, FinSets;
+    Combinatorics FiniteTypes; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -33,10 +33,10 @@
     Integral, AlmostEverywhere, MeasurableReal, ExtendedSeries,
     ExtendedReal, Measure, Borel, MeasurableMap, SigmaAlgebra; Analysis
     SquareSums, InfiniteProduct, ProductDivergent, Series, Sequences;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    MinMax; Hierarchy Operations, Notations, Orders,
-    HPropLattice, RangeSum, OrderedSquares; HoTT Basics, Types,
-  Truncations, ExcludedMiddle, Hierarchy/Projective, Quotient, Spaces.Nat.
+    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
+    Abs, MinMax; Hierarchy Operations, Notations, Orders, HPropLattice,
+    RangeSum, OrderedSquares, Projective; HoTT Basics, Types,
+    Truncations, ExcludedMiddle, Colimits.Quotient, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

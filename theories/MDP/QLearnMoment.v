@@ -30,11 +30,12 @@
     CondExpPos, CondExpPosExists, CondExpL2, L2Sub, LpSpace,
     LpIntegrable, IndicatorReal, AlmostEverywhere, MeasurableReal,
     MeasurableSelect, ExtendedSeries, ExtendedReal, Measure, Borel,
-    MeasurableMap, SigmaAlgebra; Combinatorics ListSum, FiniteSum;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle; Hierarchy Operations, Notations, Orders, HPropLattice,
-    Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle,
-  Hierarchy/Projective, Spaces.Nat, Spaces.Finite.
+    MeasurableMap, SigmaAlgebra; Combinatorics ListSum, FiniteSum,
+    FiniteTypes; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
+    Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations,
+    Orders, HPropLattice, Subsets, Projective, FinInduction, FinNat,
+    FinSeq, FinSets; HoTT Basics, Types, Truncations, ExcludedMiddle,
+    Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

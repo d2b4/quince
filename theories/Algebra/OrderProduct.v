@@ -24,9 +24,9 @@
 
     Layer: Algebra.
     Dependencies: ConjugateSubgroup, ElementOrder, Sylow, SylowCount;
-    Hierarchy Operations,
-    Notations, Monoid, Group, Power; HoTT Basics, Types, Truncations,
-    Spaces.Nat, Spaces.Finite.
+    Hierarchy Operations, Notations, Monoid, Group, Power, FinSets;
+    Combinatorics FiniteTypes; HoTT Basics, Types, Truncations,
+    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

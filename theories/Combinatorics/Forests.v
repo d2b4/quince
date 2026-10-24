@@ -29,8 +29,8 @@
     Layer: Combinatorics.
     Dependencies: SimpleGraph, GraphDelete, GraphReach, GraphComponents,
     FinInjective, ListSum, FiniteSum, Hierarchy Operations, Notations,
-    Monoid; HoTT Basics, Types, Truncations.Core, Spaces.Nat,
-    Spaces.Finite.
+    Monoid; Hierarchy FinSets; HoTT Basics, Types, Truncations.Core,
+    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

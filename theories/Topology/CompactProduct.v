@@ -27,11 +27,10 @@
 
     Layer: Topology.
     Dependencies: Space, Base, Metric, Compact, MetricCompact; Reals
-    Axioms, Derived, Ring, Order, MinMax; Numbers Linarith; Combinatorics
-    ListConcat; Hierarchy
-    Operations, Notations, Orders,
-    HPropLattice, Subsets; HoTT Basics, Types, Truncations,
-    Universes.TruncType, Hierarchy List.
+    Axioms, Derived, Ring, Order, MinMax; Numbers Linarith;
+    Combinatorics ListConcat; Hierarchy Operations, Notations, Orders,
+    HPropLattice, Subsets, List; HoTT Basics, Types, Truncations,
+    Universes.TruncType.
 
     License: MIT (this repository's LICENSE). Original. *)
 

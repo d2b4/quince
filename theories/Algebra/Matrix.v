@@ -27,8 +27,8 @@
 
     Layer: Algebra.
     Dependencies: GroupHom, IntPower, PairSums, Module, FreeModule;
-    Combinatorics ListSum, FiniteSum, FiniteSumRing; Hierarchy Operations, Notations, Monoid,
-    Ring; HoTT Basics, Types, Spaces.Finite.
+    Combinatorics ListSum, FiniteSum, FiniteSumRing; Hierarchy
+    Operations, Notations, Monoid, Ring, FinSets; HoTT Basics, Types.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

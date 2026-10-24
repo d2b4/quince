@@ -22,8 +22,9 @@
     4. Subgraphs
 
     Layer: Combinatorics.
-    Dependencies: ListSum, FiniteSum, FinSearch, Hierarchy Operations, Notations,
-    Monoid; HoTT Basics, Types, Spaces.Nat, Spaces.Finite.
+    Dependencies: ListSum, FiniteSum, FinSearch, Hierarchy Operations,
+    Notations, Monoid; Hierarchy FinNat, FinSets; HoTT Basics, Types,
+    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

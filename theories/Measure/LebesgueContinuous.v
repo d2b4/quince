@@ -16,8 +16,8 @@
     MeasurableMap; Analysis Continuity, ExtremeValue, Integral,
     IntegralContinuous; Topology RealMetric, CompactInterval; Numbers
     Linarith; Reals Axioms, Order, Inequalities, Abs, MinMax; Hierarchy
-    Operations, Notations, Orders; HoTT Basics, Types,
-  Truncations, ExcludedMiddle, Hierarchy/Projective.
+    Operations, Notations, Orders, Projective; HoTT Basics, Types,
+    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

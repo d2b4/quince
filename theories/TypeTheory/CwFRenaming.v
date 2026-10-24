@@ -22,8 +22,7 @@
 
     Layer: TypeTheory.
     Dependencies: CwF, SyntaxMonad; Categories Category, Functor,
-    Terminal, Elements, Presheaf; HoTT Basics, Types,
-    Spaces.Finite.Fin.
+    Terminal, Elements, Presheaf; Hierarchy FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

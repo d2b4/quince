@@ -21,8 +21,8 @@
     Layer: Analysis.
     Dependencies: Numbers Linarith; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs, Dist, MinMax; Hierarchy Operations, Notations,
-    Orders; HoTT Basics, Types,
-    Truncations, Spaces.Nat, Spaces.Finite.
+    Orders, FinSets; Combinatorics FiniteTypes; HoTT Basics, Types,
+    Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

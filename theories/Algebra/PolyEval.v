@@ -21,8 +21,8 @@
     Layer: Algebra.
     Dependencies: CRingNormal, CRingTactic, RingHom, Module, PolyList,
     PolyCongruence, Polynomial, PolyRing; Hierarchy Operations,
-    Notations, Monoid, Ring; HoTT Basics, Types, Spaces.Nat,
-    Hierarchy List, Colimits.Quotient.
+    Notations, Monoid, Ring, List; HoTT Basics, Types, Spaces.Nat,
+    Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 

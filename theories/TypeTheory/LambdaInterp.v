@@ -28,7 +28,7 @@
     CwFTransport, CwFArrow, CwFArrowLaws, SimplyTypedTuples, FreeSCwF,
     SimpleTypes, SimpleLambda, SimpleLambdaSubst, SimpleConversion;
     Categories Category, Functor, Elements; Hierarchy Operations,
-    Notations; HoTT Basics, Types, Hierarchy List.
+    Notations, List; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

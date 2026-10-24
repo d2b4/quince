@@ -13,8 +13,9 @@
     2. Folding a double sum in the two-element group
 
     Layer: Algebra.
-    Dependencies: Combinatorics ListSum, FiniteSum; Hierarchy Operations,
-    Notations, Monoid; HoTT Basics, Types, Spaces.Nat, Spaces.Finite.Fin.
+    Dependencies: Combinatorics ListSum, FiniteSum; Hierarchy
+    Operations, Notations, Monoid, FinSets; HoTT Basics, Types,
+    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

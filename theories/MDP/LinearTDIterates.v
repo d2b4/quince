@@ -22,10 +22,10 @@
     FiniteSpace, LebesgueExpectation, ProbabilityMeasure; Measure
     MeasurableSelect, CondExpPos, IndicatorReal, Integrable,
     MeasurableReal, Measure, Borel, MeasurableMap, SigmaAlgebra;
-    Combinatorics ListSum, FiniteSum; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs; Hierarchy Operations, Notations,
-    Orders; HoTT Basics, Types, ExcludedMiddle, Spaces.Nat,
-    Spaces.Finite.
+    Combinatorics ListSum, FiniteSum, FiniteTypes; Numbers Linarith;
+    Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Hierarchy
+    Operations, Notations, Orders, FinSets; HoTT Basics, Types,
+    ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

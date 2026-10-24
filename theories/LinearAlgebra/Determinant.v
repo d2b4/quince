@@ -26,9 +26,10 @@
 
     Layer: LinearAlgebra.
     Dependencies: PermSum; Algebra SymmetricGroup, Sign, FreeModule,
-    Matrix, CRingTactic; Combinatorics ListSum, FiniteSum, FiniteSumTypes,
-    FiniteSumRing, FinInjective; Hierarchy Operations, Notations, Monoid, Ring; HoTT
-    Basics, Types, Truncations, Spaces.Finite.
+    Matrix, CRingTactic; Combinatorics ListSum, FiniteSum,
+    FiniteSumTypes, FiniteSumRing, FinInjective, FiniteTypes; Hierarchy
+    Operations, Notations, Monoid, Ring, FinSets; HoTT Basics, Types,
+    Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

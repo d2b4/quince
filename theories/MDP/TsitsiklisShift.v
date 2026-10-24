@@ -29,10 +29,9 @@
     LpIntegrable, AlmostEverywhere, MeasurableReal, ExtendedSeries,
     ExtendedReal, Measure, Borel, MeasurableMap, SigmaAlgebra; Analysis
     SquareSums, HarmonicSeries, ProductDivergent, Sequences; Numbers
-    Linarith; Reals Axioms, Derived,
-    Inequalities; Hierarchy Operations, Notations,
-    Orders, RangeSum; HoTT Basics, Types, Truncations,
-  ExcludedMiddle, Hierarchy/Projective, Quotient, Spaces.Nat.
+    Linarith; Reals Axioms, Derived, Inequalities; Hierarchy Operations,
+    Notations, Orders, RangeSum, Projective; HoTT Basics, Types,
+    Truncations, ExcludedMiddle, Colimits.Quotient, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

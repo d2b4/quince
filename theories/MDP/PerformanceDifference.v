@@ -35,10 +35,9 @@
 
     Layer: MDP.
     Dependencies: BellmanResidual, QValues, BellmanPolicy, Mdp, Pmf,
-    PmfExpectation; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle; Numbers Linarith; Hierarchy Operations, Notations,
-    Orders; HoTT Basics, Types,
-    Spaces.Finite.
+    PmfExpectation; Reals Axioms, Derived, Ring, Order, Inequalities,
+    Abs, AbsTriangle; Numbers Linarith; Hierarchy Operations, Notations,
+    Orders, FinSets; Combinatorics FiniteTypes; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -21,13 +21,13 @@
     2. Comparison by the integrals over the sets of [G]
 
     Layer: Measure.
-    Dependencies: AELimit, IntegralAE, AlmostEverywhere, Integral, SimpleRep,
-    SimpleIntegral, SimpleFunction, MeasurableExtended, RealDense,
-    MeasureLimits, Measure, MeasurableMap, SigmaAlgebra, ExtendedSeries,
-    ExtendedReal; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, MinMax, Archimedean; Hierarchy Operations, Notations,
-    Orders, HPropLattice, CompleteLattice, Subsets; HoTT
-    Basics, Types, Truncations, ExcludedMiddle, Hierarchy List.
+    Dependencies: AELimit, IntegralAE, AlmostEverywhere, Integral,
+    SimpleRep, SimpleIntegral, SimpleFunction, MeasurableExtended,
+    RealDense, MeasureLimits, Measure, MeasurableMap, SigmaAlgebra,
+    ExtendedSeries, ExtendedReal; Numbers Linarith; Reals Axioms,
+    Derived, Ring, Order, Inequalities, MinMax, Archimedean; Hierarchy
+    Operations, Notations, Orders, HPropLattice, CompleteLattice,
+    Subsets, List; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

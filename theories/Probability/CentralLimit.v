@@ -27,16 +27,14 @@
     2. The limit
 
     Layer: Probability.
-    Dependencies: SteinStep, SteinTransfer, SteinSolution,
-    Independence, LebesgueExpectation, ProbabilityMeasure, VarianceSum,
-    Density, NormalDensity; Measure MeasurableReal, MeasurableMap,
-    Integrable, Borel, SigmaAlgebra; Analysis Sqrt, Sequences,
-    Derivatives, LimitAlgebra, LimitOrder, SeriesThresholds; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Abs, Dist,
-    Archimedean; Numbers Linarith;
-    Hierarchy Operations, Notations, Orders, RangeSum;
-    HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core,
-  Hierarchy/Projective.
+    Dependencies: SteinStep, SteinTransfer, SteinSolution, Independence,
+    LebesgueExpectation, ProbabilityMeasure, VarianceSum, Density,
+    NormalDensity; Measure MeasurableReal, MeasurableMap, Integrable,
+    Borel, SigmaAlgebra; Analysis Sqrt, Sequences, Derivatives,
+    LimitAlgebra, LimitOrder, SeriesThresholds; Reals Axioms, Derived,
+    Ring, Order, Inequalities, Abs, Dist, Archimedean; Numbers Linarith;
+    Hierarchy Operations, Notations, Orders, RangeSum, Projective; HoTT
+    Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). *)
 

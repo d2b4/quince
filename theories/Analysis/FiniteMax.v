@@ -17,9 +17,10 @@
     3. Examples
 
     Layer: Analysis.
-    Dependencies: Combinatorics ListSum, FiniteSum; Reals Axioms, Derived, Ring,
-    Order, Inequalities, MinMax; Hierarchy Operations, Notations,
-    Monoid; HoTT Basics, Types, Truncations, Spaces.Nat, Spaces.Finite.
+    Dependencies: Combinatorics ListSum, FiniteSum, FiniteTypes; Reals
+    Axioms, Derived, Ring, Order, Inequalities, MinMax; Hierarchy
+    Operations, Notations, Monoid, FinSets; HoTT Basics, Types,
+    Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

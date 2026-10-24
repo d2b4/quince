@@ -27,9 +27,9 @@
     LpSpaceComplete, LpComplete, LpSpace, LpIntegrable, IndicatorReal,
     IntegralLinear, Integrable, MeasurableReal, Measure, Borel,
     MeasurableMap, SigmaAlgebra, ExtendedReal; Analysis Sequences;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    Dist; Algebra Module; Hierarchy Operations, Notations, Orders; HoTT
-  Basics, Types, Truncations, ExcludedMiddle, Hierarchy/Projective,
+    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
+    Abs, Dist; Algebra Module; Hierarchy Operations, Notations, Orders,
+    Projective; HoTT Basics, Types, Truncations, ExcludedMiddle,
     Spaces.Nat.Core.
 
     License: Apache-2.0; adapted from FormalML, notice in

@@ -23,14 +23,14 @@
     2. The conditional second moment
 
     Layer: MDP.
-    Dependencies: DvoretzkyL2; Measure CondExpTower, CondExpPosFactor, LpModule,
-    CondExpPos, CondExpL2, L2Hilbert, LpSpace, LpIntegrable,
+    Dependencies: DvoretzkyL2; Measure CondExpTower, CondExpPosFactor,
+    LpModule, CondExpPos, CondExpL2, L2Hilbert, LpSpace, LpIntegrable,
     MeasurableExtended, ExtendedScaling, ExtendedSets, AlmostEverywhere,
     Integral, SimpleIntegral, MeasurableReal, ExtendedToReal, Measure,
-    Borel, MeasurableMap, SigmaAlgebra, ExtendedSeries, ExtendedReal; Reals Axioms,
-    Ring, Order, Inequalities, Abs; Hierarchy Operations, Notations,
-    Orders; HoTT Basics, Types, Truncations, ExcludedMiddle,
-  Hierarchy/Projective, Quotient.
+    Borel, MeasurableMap, SigmaAlgebra, ExtendedSeries, ExtendedReal;
+    Reals Axioms, Ring, Order, Inequalities, Abs; Hierarchy Operations,
+    Notations, Orders, Projective; HoTT Basics, Types, Truncations,
+    ExcludedMiddle, Colimits.Quotient.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

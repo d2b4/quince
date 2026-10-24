@@ -21,8 +21,8 @@
 
     Layer: Algebra.
     Dependencies: Subgroup, SylowSet; Hierarchy Operations, Notations,
-    Orders, Lattice, LatticeOrder, LatticeOfOrder, Monoid, AlgebraStructures; HoTT
-    Basics, Types, Spaces.Finite.
+    Orders, Lattice, LatticeOrder, LatticeOfOrder, Monoid,
+    AlgebraStructures; Combinatorics FiniteTypes; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -20,7 +20,7 @@
     MeasurableExtended, Integral, ProductSigma, ProductMeasure,
     ProductUnique, SigmaFinite, ProductSigmaFinite, ProductSigmaUnique,
     IteratedIntegral; Hierarchy Operations, Notations, HPropLattice,
-  Subsets; HoTT Basics, Types, ExcludedMiddle, Hierarchy/Projective.
+    Subsets, Projective; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

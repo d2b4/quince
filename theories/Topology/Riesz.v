@@ -32,8 +32,8 @@
     LinearFunctional; LinearAlgebra InnerProduct; Algebra Module,
     ModuleHom; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs; Hierarchy Operations, Notations, Orders,
-    OrderedRing, OrderedSquares, HPropLattice, Subsets; HoTT Basics,
-  Types, Truncations, ExcludedMiddle, Hierarchy/Projective.
+    OrderedRing, OrderedSquares, HPropLattice, Subsets, Projective; HoTT
+    Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

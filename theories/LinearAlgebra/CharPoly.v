@@ -30,8 +30,8 @@
     Dependencies: PermSum, Determinant, DetMap, DetInvertible; Algebra
     RingHom, FreeModule, Matrix, MatrixTranspose, CRingTactic,
     Polynomial, PolyRing, PolyEval, PolyRoots; Hierarchy Operations,
-    Notations, Monoid, Ring, Power; HoTT Basics, Types, Spaces.Nat,
-    Spaces.Finite.
+    Notations, Monoid, Ring, Power, FinSets; HoTT Basics, Types,
+    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

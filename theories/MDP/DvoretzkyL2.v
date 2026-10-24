@@ -33,10 +33,10 @@
     L2Hilbert, L2Inner, LpSpace, LpIntegrable, IntegralLinear,
     Integrable, MeasurableReal, Measure, ExtendedReal, Borel,
     MeasurableMap, SigmaAlgebra; Topology InnerNorm; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Hierarchy Operations,
-    Notations, Orders, HPropLattice, Subsets, RangeSum,
-    OrderedSquares; HoTT Basics, Types, Truncations, ExcludedMiddle,
-  Hierarchy/Projective, Quotient.
+    Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Hierarchy
+    Operations, Notations, Orders, HPropLattice, Subsets, RangeSum,
+    OrderedSquares, Projective; HoTT Basics, Types, Truncations,
+    ExcludedMiddle, Colimits.Quotient.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

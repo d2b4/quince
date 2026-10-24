@@ -35,11 +35,9 @@
     Layer: Probability.
     Dependencies: ClosureLattice; Topology Space, Metric, RealMetric,
     Compact, RealContinuous, FunctionAlgebra; Numbers Linarith; Reals
-    Axioms, Derived,
-    Ring, Order, Inequalities, Abs, MinMax; Hierarchy Operations,
-    Notations, Orders, HPropLattice,
-    Subsets; HoTT Basics, Types, Truncations, Universes.TruncType,
-    ExcludedMiddle, Hierarchy List.
+    Axioms, Derived, Ring, Order, Inequalities, Abs, MinMax; Hierarchy
+    Operations, Notations, Orders, HPropLattice, Subsets, List; HoTT
+    Basics, Types, Truncations, Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

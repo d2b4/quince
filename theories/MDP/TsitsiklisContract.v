@@ -26,12 +26,13 @@
     3. Convergence to 0
 
     Layer: MDP.
-    Dependencies: TsitsiklisLemma2, TsitsiklisSandwich, TsitsiklisStarts;
-    Analysis Sequences, LimitAlgebra, PowLimit, ProductDivergent,
-    DermanSacks; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, Dist, MinMax, Pow; Hierarchy Operations,
-    Notations, Orders, RangeSum; HoTT Basics, Types,
-  Truncations, Hierarchy/Projective, Spaces.Nat, Spaces.Finite.
+    Dependencies: TsitsiklisLemma2, TsitsiklisSandwich,
+    TsitsiklisStarts; Analysis Sequences, LimitAlgebra, PowLimit,
+    ProductDivergent, DermanSacks; Numbers Linarith; Reals Axioms,
+    Derived, Ring, Order, Inequalities, Abs, Dist, MinMax, Pow;
+    Hierarchy Operations, Notations, Orders, RangeSum, Projective,
+    FinInduction, FinNat, FinSeq, FinSets; Combinatorics FiniteTypes;
+    HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

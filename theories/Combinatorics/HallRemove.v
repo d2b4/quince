@@ -22,7 +22,7 @@
     Layer: Combinatorics.
     Dependencies: HallCondition, FinSubsets, GraphWalks, GraphDelete,
     SimpleGraph, ListSum, FiniteSum, Hierarchy Operations, Notations,
-    Monoid; HoTT Basics, Types, Spaces.Nat, Spaces.Finite.
+    Monoid; Hierarchy FinSets; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

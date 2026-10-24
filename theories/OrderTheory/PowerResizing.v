@@ -25,9 +25,9 @@
 
     Layer: OrderTheory.
     Dependencies: Ordinal, Simulation, InitialSegment,
-    OrdinalOfOrdinals, Hierarchy Operations, Notations,
-    Orders, Smallness; HoTT Basics, Types, Universes.TruncType,
-    Truncations.Core, OrderTheory/Cardinal.
+    OrdinalOfOrdinals, Hierarchy Operations, Notations, Orders,
+    Smallness, Cardinal; HoTT Basics, Types, Universes.TruncType,
+    Truncations.Core.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

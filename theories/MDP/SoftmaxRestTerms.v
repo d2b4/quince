@@ -29,10 +29,10 @@
     SoftmaxUnbounded, SoftmaxScores, SoftmaxDirection, SoftmaxLimits,
     SoftmaxRate, SoftmaxPolicy, StochasticPolicy, Mdp, Pmf, BanditLists;
     Analysis Sequences, Exp; Combinatorics ListSum, ListSumMap,
-    FiniteSum, FiniteSumRing; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Dist; Numbers Linarith; Hierarchy Operations, Notations, Orders;
-    HoTT Basics, Types, Truncations, Hierarchy List, Spaces.Nat,
-    Hierarchy/FinSets, Combinatorics/FiniteTypes, ExcludedMiddle.
+    FiniteSum, FiniteSumRing, FiniteTypes; Reals Axioms, Derived, Ring,
+    Order, Inequalities, Dist; Numbers Linarith; Hierarchy Operations,
+    Notations, Orders, List, FinSets; HoTT Basics, Types, Truncations,
+    Spaces.Nat, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

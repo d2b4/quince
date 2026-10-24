@@ -22,9 +22,9 @@
     Dependencies: ConvexVec, Smooth; Analysis Derivatives,
     FrechetDerivative, Gradient; LinearAlgebra DotProduct,
     EuclideanNorm; Algebra Module, FreeModule, Convex; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities; Hierarchy Operations,
-    Notations, Orders, HPropLattice, Subsets; HoTT Basics, Types,
-    ExcludedMiddle, Spaces.Finite.Fin.
+    Reals Axioms, Derived, Ring, Order, Inequalities; Hierarchy
+    Operations, Notations, Orders, HPropLattice, Subsets, FinSets; HoTT
+    Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

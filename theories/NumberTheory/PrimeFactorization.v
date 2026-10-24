@@ -16,7 +16,7 @@
     Layer: NumberTheory.
     Dependencies: PrimeDivides; Combinatorics ListSum, Permutation,
     PermutationCons; Numbers Nat; Hierarchy Operations, Notations,
-    Monoid; HoTT Basics, Types, Spaces.Nat, Hierarchy List.
+    Monoid, List; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -21,13 +21,13 @@
     5. One-variable derivatives and the gradient of [φ ∘ f]
 
     Layer: Analysis.
-    Dependencies: VectorBounds, FrechetDerivative, DirectionalDerivative,
-    VecChainRule, Derivatives; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Abs, Dist, MinMax; Algebra Module, ModuleHom, FreeModule, Matrix,
-    MatrixRing; LinearAlgebra DotProduct, EuclideanNorm; Hierarchy
-    Operations, Notations, Orders,
-    OrderedSquares; Numbers Linarith; HoTT Basics, Types,
-    Truncations, Spaces.Finite.
+    Dependencies: VectorBounds, FrechetDerivative,
+    DirectionalDerivative, VecChainRule, Derivatives; Reals Axioms,
+    Derived, Ring, Order, Inequalities, Abs, Dist, MinMax; Algebra
+    Module, ModuleHom, FreeModule, Matrix, MatrixRing; LinearAlgebra
+    DotProduct, EuclideanNorm; Hierarchy Operations, Notations, Orders,
+    OrderedSquares, FinSets; Numbers Linarith; HoTT Basics, Types,
+    Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

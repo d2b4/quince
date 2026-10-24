@@ -18,9 +18,9 @@
 
     Layer: Algebra.
     Dependencies: Subgroup, GroupAction, OrbitStabiliser; Combinatorics
-    ClassCount; Hierarchy Operations, Notations, Monoid,
+    ClassCount, FiniteTypes; Hierarchy Operations, Notations, Monoid,
     AlgebraStructures; HoTT Basics, Types, Truncations,
-    Colimits.Quotient, Spaces.Nat, Spaces.Finite.
+    Colimits.Quotient, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

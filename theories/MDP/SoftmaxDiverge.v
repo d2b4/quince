@@ -22,9 +22,9 @@
     Dependencies: SoftmaxTrail, SoftmaxUnbounded, SoftmaxScores,
     SoftmaxLimits, SoftmaxRate, SoftmaxPolicy, StochasticPolicy, Mdp,
     Pmf; Analysis MonotoneConvergence; Combinatorics FiniteSum,
-    FiniteSumRing; Reals Axioms, Derived, Ring, Order, Inequalities; Numbers
-    Linarith; Hierarchy Operations, Notations, Orders; HoTT Basics,
-    Types, Truncations, Hierarchy List, Spaces.Nat, Hierarchy/FinSets, Combinatorics/FiniteTypes,
+    FiniteSumRing, FiniteTypes; Reals Axioms, Derived, Ring, Order,
+    Inequalities; Numbers Linarith; Hierarchy Operations, Notations,
+    Orders, List, FinSets; HoTT Basics, Types, Truncations, Spaces.Nat,
     ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)

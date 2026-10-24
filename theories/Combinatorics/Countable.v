@@ -28,9 +28,9 @@
     5. Decidable subtypes
 
     Layer: Combinatorics.
-    Dependencies: Maybe, KFiniteTypes; Hierarchy DiagonalSum;
+    Dependencies: Maybe, KFiniteTypes; Hierarchy DiagonalSum, FinSets;
     HoTT Basics, Types, Truncations.Core, Truncations.Connectedness,
-    Spaces.Nat.Core, Spaces.Finite.Fin.
+    Spaces.Nat.Core.
 
     License: MIT; adapted from agda-unimath, whose notice is kept
     verbatim in docs/sources/licenses/agda-unimath.md. *)

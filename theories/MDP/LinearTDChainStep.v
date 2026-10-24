@@ -30,8 +30,9 @@
     Dependencies: LinearTDPoisson, ChainPoissonFinite, LinearTDSample,
     LinearTDMean, FiniteSelect, ChainMixing, StationaryNorm, Pmf,
     PmfExpectation; Probability FiniteSpace; Combinatorics ListSum,
-    FiniteSum, FiniteSumRing; Reals Axioms, Ring, Order; Hierarchy
-    Operations, Notations, Orders; HoTT Basics, Spaces.Nat, Spaces.Finite.
+    FiniteSum, FiniteSumRing, FiniteTypes; Reals Axioms, Ring, Order;
+    Hierarchy Operations, Notations, Orders, FinInduction, FinNat,
+    FinSeq, FinSets; HoTT Basics, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

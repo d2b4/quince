@@ -28,8 +28,8 @@
 
     Layer: Topology.
     Dependencies: Space; Hierarchy Operations, Notations, HPropLattice,
-    Subsets; HoTT Basics, Types, Truncations, Universes.TruncType,
-    ExcludedMiddle, Hierarchy List.
+    Subsets, List; HoTT Basics, Types, Truncations, Universes.TruncType,
+    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

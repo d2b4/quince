@@ -25,10 +25,10 @@
     HolderLinf, LpSpace, LpIntegrable, IntegralLinear, Integrable,
     AlmostEverywhere, MeasurableReal, Measure, Borel, MeasurableMap,
     SigmaAlgebra, ExtendedReal; LinearAlgebra InnerProduct; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs, MinMax,
-    Parts; Analysis RealPower; Algebra Module; Hierarchy Operations,
-    Notations, Orders; HoTT Basics, Types, Truncations, ExcludedMiddle,
-  Hierarchy/Projective, Colimits.Quotient.
+    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
+    MinMax, Parts; Analysis RealPower; Algebra Module; Hierarchy
+    Operations, Notations, Orders, Projective; HoTT Basics, Types,
+    Truncations, ExcludedMiddle, Colimits.Quotient.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

@@ -17,9 +17,9 @@
     Layer: MDP.
     Dependencies: PmfExpectation, Pmf; Probability FiniteSpace; Measure
     IndicatorReal, MeasurableReal, Borel, MeasurableMap, SigmaAlgebra;
-    Combinatorics ListSum, FiniteSum; Reals Axioms, Ring; Hierarchy
-    Operations, Notations; HoTT Basics, Types, ExcludedMiddle,
-    Spaces.Finite.
+    Combinatorics ListSum, FiniteSum, FiniteTypes; Reals Axioms, Ring;
+    Hierarchy Operations, Notations, FinInduction, FinNat, FinSeq,
+    FinSets; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

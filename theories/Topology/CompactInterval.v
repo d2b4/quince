@@ -26,8 +26,8 @@
     MetricCompact, RealContinuous; Reals Axioms, Derived, Ring, Order,
     Inequalities, MinMax, Abs, Dist, Completeness; Analysis Sequences,
     Continuity, IntervalCover; Numbers Linarith; Hierarchy Operations,
-    Notations, Orders, HPropLattice, Subsets; HoTT Basics, Types,
-    Truncations, Universes.TruncType, ExcludedMiddle, Hierarchy List.
+    Notations, Orders, HPropLattice, Subsets, List; HoTT Basics, Types,
+    Truncations, Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

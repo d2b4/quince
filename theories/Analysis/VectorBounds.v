@@ -21,11 +21,11 @@
     3. Matrices and linear maps
 
     Layer: Analysis.
-    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities; Algebra
-    Module, ModuleHom, FreeModule, Matrix, MatrixRing, CRingTactic;
-    Combinatorics ListSum, FiniteSumRing; LinearAlgebra DotProduct,
-    EuclideanNorm; Hierarchy Operations, Notations, Orders,
-    OrderedSquares; Numbers Linarith; HoTT Basics, Types, Spaces.Finite.
+    Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities;
+    Algebra Module, ModuleHom, FreeModule, Matrix, MatrixRing,
+    CRingTactic; Combinatorics ListSum, FiniteSumRing; LinearAlgebra
+    DotProduct, EuclideanNorm; Hierarchy Operations, Notations, Orders,
+    OrderedSquares, FinSets; Numbers Linarith; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

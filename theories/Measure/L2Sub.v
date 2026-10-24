@@ -28,8 +28,8 @@
     FilterLimit, Compact, Metric, MetricLimit, CompleteMetric,
     ClosedLimit, InnerNorm, Parallelogram, NearestExists; Algebra
     Submodule; Numbers Linarith; Reals Axioms, Order, Inequalities;
-    Hierarchy Operations, Notations, Orders; HoTT Basics, Types,
-  Truncations, ExcludedMiddle, Hierarchy/Projective, Colimits.Quotient.
+    Hierarchy Operations, Notations, Orders, Projective; HoTT Basics,
+    Types, Truncations, ExcludedMiddle, Colimits.Quotient.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

@@ -24,8 +24,8 @@
     ExteriorAlgebra, AlternatingDet, Alternating, Multilinear,
     FreeModuleOn, FreeModuleOnRec; LinearAlgebra Determinant; Algebra
     Matrix, FreeModule, Submodule, KernelImage, AlgebraOver, RingHom,
-    Module, ModuleHom; Hierarchy Operations, Notations, Monoid, Ring;
-    HoTT Basics, Types, Truncations, Spaces.Finite.
+    Module, ModuleHom; Hierarchy Operations, Notations, Monoid, Ring,
+    FinSets; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

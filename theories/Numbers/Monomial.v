@@ -17,8 +17,8 @@
     2. Denotation in a commutative ring
 
     Layer: Numbers.
-    Dependencies: Hierarchy Operations, Notations, Monoid, Ring; HoTT
-    Basics, Types, Hierarchy List.
+    Dependencies: Hierarchy Operations, Notations, Monoid, Ring, List;
+    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

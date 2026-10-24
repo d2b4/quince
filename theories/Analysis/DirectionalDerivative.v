@@ -28,8 +28,8 @@
     Inequalities, Abs, AbsTriangle, Dist, MinMax; Algebra Module,
     ModuleHom, FreeModule, Matrix, MatrixRing; LinearAlgebra DotProduct,
     EuclideanNorm; Hierarchy Operations, Notations, Orders,
-    OrderedSquares; Numbers Linarith; HoTT Basics, Types, Truncations,
-    Spaces.Finite.
+    OrderedSquares, FinSets; Numbers Linarith; HoTT Basics, Types,
+    Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

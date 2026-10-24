@@ -22,14 +22,14 @@
     3. Examples
 
     Layer: MDP.
-    Dependencies: LinearTDChainStep, LinearTDPoisson, ChainPoissonFinite,
-    LinearTDSample, LinearTDMean, FiniteSelect, ChainMixing,
-    StationaryNorm, Pmf; Analysis VectorBounds; Probability FiniteSpace;
-    Combinatorics ListSum, FiniteSum, FiniteSumRing; Numbers Linarith;
-    Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy Operations,
-    Notations, Orders, Ring, OrderedRing; HoTT Basics, Spaces.Nat,
-    Spaces.Finite.
+    Dependencies: LinearTDChainStep, LinearTDPoisson,
+    ChainPoissonFinite, LinearTDSample, LinearTDMean, FiniteSelect,
+    ChainMixing, StationaryNorm, Pmf; Analysis VectorBounds; Probability
+    FiniteSpace; Combinatorics ListSum, FiniteSum, FiniteSumRing,
+    FiniteTypes; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
+    Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations,
+    Orders, Ring, OrderedRing, FinInduction, FinNat, FinSeq, FinSets;
+    HoTT Basics, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

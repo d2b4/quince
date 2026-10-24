@@ -17,8 +17,8 @@
 
     Layer: Combinatorics.
     Dependencies: Combinatorics NatDivides, NatDivMod, NatDivModLaws,
-    NatDivModCancel, NatGcd, NatBezoutLcm; HoTT Basics, Types,
-    Spaces.Nat.Core, Hierarchy List.
+    NatDivModCancel, NatGcd, NatBezoutLcm; Hierarchy List; HoTT Basics,
+    Types, Spaces.Nat.Core.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)

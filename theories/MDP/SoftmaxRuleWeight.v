@@ -31,14 +31,15 @@
     5. Examples
 
     Layer: MDP.
-    Dependencies: SoftmaxOptimal, SoftmaxScores, SoftmaxVanish, SoftmaxLimits,
-    SoftmaxRate, SoftmaxGap, SoftmaxPolicy, StochasticPolicy,
-    BellmanOptimal, Mdp, Pmf, BanditLists; Analysis Sequences;
-    Combinatorics ListSum, ListSumMap, FiniteSum, FiniteSumRing;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Archimedean, MinMax, Dist;
-    Numbers Linarith; Hierarchy Operations, Notations, Orders, Ring,
-    OrderedRing, OrderedField; HoTT Basics, Types, Truncations,
-    Hierarchy List, Spaces.Nat, Hierarchy/FinSets, Combinatorics/FiniteTypes, ExcludedMiddle.
+    Dependencies: SoftmaxOptimal, SoftmaxScores, SoftmaxVanish,
+    SoftmaxLimits, SoftmaxRate, SoftmaxGap, SoftmaxPolicy,
+    StochasticPolicy, BellmanOptimal, Mdp, Pmf, BanditLists; Analysis
+    Sequences; Combinatorics ListSum, ListSumMap, FiniteSum,
+    FiniteSumRing, FiniteTypes; Reals Axioms, Derived, Ring, Order,
+    Inequalities, Archimedean, MinMax, Dist; Numbers Linarith; Hierarchy
+    Operations, Notations, Orders, Ring, OrderedRing, OrderedField,
+    List, FinSets; HoTT Basics, Types, Truncations, Spaces.Nat,
+    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

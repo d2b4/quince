@@ -22,8 +22,8 @@
     6. Examples
 
     Layer: Tensor.
-    Dependencies: Combinatorics FinArith; HoTT Basics, Types, Spaces.Nat.Core,
-    Hierarchy List, Spaces.Finite.Fin.
+    Dependencies: Combinatorics FinArith; Hierarchy List, FinSets; HoTT
+    Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

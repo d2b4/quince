@@ -25,8 +25,8 @@
     Layer: Optimization.
     Dependencies: Numbers Linarith; LinearAlgebra DotProduct; Algebra
     Module, FreeModule, CRingTactic; Hierarchy Operations, Notations,
-    Orders, Monoid, Ring, Field, DecField, OrderedRing, OrderedField;
-    HoTT Basics, Types, Spaces.Finite.
+    Orders, Monoid, Ring, Field, DecField, OrderedRing, OrderedField,
+    FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

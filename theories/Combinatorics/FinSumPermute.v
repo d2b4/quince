@@ -19,7 +19,7 @@
 
     Layer: Combinatorics.
     Dependencies: ListSum (sum_fin); Hierarchy Operations, Notations,
-    Monoid, RangeSum; HoTT Basics, Types, Spaces.Nat, Spaces.Finite.Fin.
+    Monoid, RangeSum, FinSets; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

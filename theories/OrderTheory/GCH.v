@@ -23,9 +23,8 @@
     3. GCH implies excluded middle
 
     Layer: OrderTheory.
-    Dependencies: Hierarchy Subsets, Smallness; HoTT Basics, Types,
-    Universes.TruncType, Truncations.Core, Spaces.Nat.Core,
-    OrderTheory/Cardinal.
+    Dependencies: Cardinal; Hierarchy Subsets, Smallness; HoTT Basics,
+    Types, Universes.TruncType, Truncations.Core, Spaces.Nat.Core.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

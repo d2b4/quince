@@ -16,9 +16,9 @@
     3. Independence
 
     Layer: Probability.
-    Dependencies: FiniteSpace; Combinatorics FiniteSum; Reals Axioms, Derived,
-    Ring, Order, Inequalities; Hierarchy Operations, Notations; HoTT
-    Basics, Types, Spaces.Finite.
+    Dependencies: FiniteSpace; Combinatorics FiniteSum, FiniteTypes;
+    Reals Axioms, Derived, Ring, Order, Inequalities; Hierarchy
+    Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). *)
 

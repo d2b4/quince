@@ -22,9 +22,10 @@
     5. Generators
 
     Layer: Algebra.
-    Dependencies: PairSums; Combinatorics BoundedSearch, FinInjective;
-    Hierarchy Operations, Notations, Monoid, Group, Power; HoTT Basics,
-    Types, Truncations, Universes.HSet, Spaces.Nat, Spaces.Finite.
+    Dependencies: PairSums; Combinatorics BoundedSearch, FinInjective,
+    FiniteTypes; Hierarchy Operations, Notations, Monoid, Group, Power,
+    FinNat, FinSets; HoTT Basics, Types, Truncations, Universes.HSet,
+    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

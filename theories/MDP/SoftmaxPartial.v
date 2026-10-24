@@ -27,11 +27,11 @@
     Dependencies: SoftmaxPolicy, PolicyGradient, StochasticPolicy,
     BellmanResidual, BellmanPolicy, BellmanOptimal, Mdp, Pmf,
     PmfExpectation; Analysis Series, AbsoluteSeries, FunctionLimits,
-    Derivatives, LimitFiniteSum; Combinatorics ListSum, ListSumMap, FiniteSum,
-    FiniteSumRing; Reals Axioms, Derived, Ring, Order, Inequalities; Numbers
-    Linarith; Hierarchy Operations, Notations, Orders, Ring, OrderedRing,
-    OrderedField, RangeSum; HoTT Basics, Types, Hierarchy List,
-    Spaces.Finite.
+    Derivatives, LimitFiniteSum; Combinatorics ListSum, ListSumMap,
+    FiniteSum, FiniteSumRing, FiniteTypes; Reals Axioms, Derived, Ring,
+    Order, Inequalities; Numbers Linarith; Hierarchy Operations,
+    Notations, Orders, Ring, OrderedRing, OrderedField, RangeSum, List,
+    FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

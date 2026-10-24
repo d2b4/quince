@@ -27,10 +27,11 @@
 
     Layer: Algebra.
     Dependencies: Subgroup, NormalSubgroup, NormalClosure, SylowSet,
-    SubgroupLattice, SubgroupNormalising, MaximalNormal, CompositionSeries,
-    JordanHolderGroup, SubgroupFactor; Hierarchy Operations, Notations,
-    Monoid, AlgebraStructures; HoTT Basics, Types, Truncations,
-    Spaces.Nat, Spaces.Finite.
+    SubgroupLattice, SubgroupNormalising, MaximalNormal,
+    CompositionSeries, JordanHolderGroup, SubgroupFactor; Hierarchy
+    Operations, Notations, Monoid, AlgebraStructures, FinSets;
+    Combinatorics FiniteTypes; HoTT Basics, Types, Truncations,
+    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -21,8 +21,8 @@
     Dependencies: SigmaAlgebra, MeasurableMap, ExtendedReal, Measure,
     DisjointDifferences, Integral, ChangeOfVariables, ProductSigma,
     ProductMeasure, ProductUnique, SigmaFinite, ProductSigmaFinite;
-    Hierarchy Operations, Notations, HPropLattice, Subsets; HoTT
-  Basics, Types, Truncations, ExcludedMiddle, Hierarchy/Projective, Spaces.Nat.
+    Hierarchy Operations, Notations, HPropLattice, Subsets, Projective;
+    HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

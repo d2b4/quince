@@ -25,11 +25,11 @@
     Layer: Measure.
     Dependencies: CondExpL1Exists, IntegrableSets, CondExpSets,
     CondExpOrder, CondExpL2, L2Sub, L2Hilbert, L2Inner, LpSpace,
-    LpIntegrable, IndicatorReal, IntegralAE, Integrable, AlmostEverywhere,
-    MeasurableReal, Measure, Borel, MeasurableMap, SigmaAlgebra,
-    ExtendedReal; Numbers Linarith; Reals Axioms, Ring, Order,
-    Inequalities; Hierarchy Operations, Notations, Orders;
-  HoTT Basics, Types, Truncations, ExcludedMiddle, Hierarchy/Projective,
+    LpIntegrable, IndicatorReal, IntegralAE, Integrable,
+    AlmostEverywhere, MeasurableReal, Measure, Borel, MeasurableMap,
+    SigmaAlgebra, ExtendedReal; Numbers Linarith; Reals Axioms, Ring,
+    Order, Inequalities; Hierarchy Operations, Notations, Orders,
+    Projective; HoTT Basics, Types, Truncations, ExcludedMiddle,
     Colimits.Quotient.
 
     License: Apache-2.0; adapted from FormalML, notice in

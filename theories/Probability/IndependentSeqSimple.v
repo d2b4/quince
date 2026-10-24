@@ -19,14 +19,15 @@
     3. Products of simple functions of an independent sequence
 
     Layer: Probability.
-    Dependencies: IndependentSimple, FiniteSelection, IndependentComplements,
-    Independence, LebesgueExpectation, ProbabilityMeasure; Measure
-    IntegralLinear, Integrable, ExtendedToReal, SimpleStandard,
-    SimpleIntegral, IndicatorReal, MeasurableReal, MeasurableMap, Borel,
-    SigmaAlgebra, ExtendedReal; Analysis InfiniteProduct; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy Operations,
-    Notations, Orders, HPropLattice, Subsets, RangeSum; HoTT
-    Basics, Types, ExcludedMiddle, Spaces.Nat.Core, Hierarchy List.
+    Dependencies: IndependentSimple, FiniteSelection,
+    IndependentComplements, Independence, LebesgueExpectation,
+    ProbabilityMeasure; Measure IntegralLinear, Integrable,
+    ExtendedToReal, SimpleStandard, SimpleIntegral, IndicatorReal,
+    MeasurableReal, MeasurableMap, Borel, SigmaAlgebra, ExtendedReal;
+    Analysis InfiniteProduct; Reals Axioms, Derived, Ring, Order,
+    Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations,
+    Orders, HPropLattice, Subsets, RangeSum, List; HoTT Basics, Types,
+    ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

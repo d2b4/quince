@@ -37,10 +37,11 @@
     FiniteSpace, MarkovIntegral, SubGaussian, Independence,
     LebesgueExpectation, ProbabilityMeasure; Measure SigmaAlgebra,
     MeasurableMap, Borel, MeasurableReal, Integrable; Analysis Exp;
-    Combinatorics FiniteSum, FiniteSumRing; Numbers Linarith; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy
-    Operations, Notations, Orders, HPropLattice, Subsets, RangeSum; HoTT
-    Basics, Types, Truncations, ExcludedMiddle, Spaces.Finite.
+    Combinatorics FiniteSum, FiniteSumRing, FiniteTypes; Numbers
+    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
+    AbsTriangle; Hierarchy Operations, Notations, Orders, HPropLattice,
+    Subsets, RangeSum, FinSets; HoTT Basics, Types, Truncations,
+    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

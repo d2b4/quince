@@ -18,8 +18,8 @@
 
     Layer: Algebra.
     Dependencies: Subgroup, NormalSubgroup, LeftCoset, Lagrange, Sylow;
-    Hierarchy Operations, Notations, Monoid, AlgebraStructures; HoTT
-    Basics, Types, Spaces.Nat, Spaces.Finite.
+    Hierarchy Operations, Notations, Monoid, AlgebraStructures;
+    Combinatorics FiniteTypes; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

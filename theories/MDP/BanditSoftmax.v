@@ -26,9 +26,9 @@
     Layer: MDP.
     Dependencies: SoftmaxPolicy, StochasticPolicy, SoftmaxPartial;
     Analysis Derivatives, LimitFiniteSum, Exp; Combinatorics ListSum,
-    ListSumMap; Reals Axioms, Derived, Ring, Order, Inequalities; Numbers
-    Linarith; Hierarchy Operations, Notations, Orders; HoTT Basics,
-    Types, Hierarchy List.
+    ListSumMap; Reals Axioms, Derived, Ring, Order, Inequalities;
+    Numbers Linarith; Hierarchy Operations, Notations, Orders, List;
+    HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

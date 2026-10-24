@@ -31,8 +31,8 @@
     LinearAlgebra LinearMap, DotProduct; Algebra CRingTactic,
     CRingNormal, MatrixTranspose, MatrixRing, Matrix, FreeModule,
     ModuleHom, Module; Combinatorics ListSum, FiniteSum, FiniteSumRing;
-    Reals Axioms, Ring; Hierarchy Operations, Notations, Ring; HoTT
-    Basics, Types, Hierarchy List, Spaces.Finite.Fin.
+    Reals Axioms, Ring; Hierarchy Operations, Notations, Ring, List,
+    FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

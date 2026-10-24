@@ -31,10 +31,10 @@
     LpModule, LpSpace, LpIntegrable, IndicatorReal, Integrable,
     AlmostEverywhere, MeasurableReal, Measure, Borel, MeasurableMap,
     SigmaAlgebra, ExtendedReal; Algebra Module, ModuleHom, FreeModule,
-    FreeModuleRec, Matrix, MatrixRing; Reals Axioms, Derived, Order; Hierarchy
-    Operations, Notations, Orders, HPropLattice, Subsets; HoTT Basics,
-  Types, Truncations, ExcludedMiddle, Hierarchy/Projective, Hierarchy/FinSets,
-    Colimits.Quotient.
+    FreeModuleRec, Matrix, MatrixRing; Reals Axioms, Derived, Order;
+    Hierarchy Operations, Notations, Orders, HPropLattice, Subsets,
+    Projective, FinSets; HoTT Basics, Types, Truncations,
+    ExcludedMiddle, Colimits.Quotient.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

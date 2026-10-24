@@ -33,8 +33,8 @@
     Sequences, LimitAlgebra, Series, AbsoluteSeries, GeometricSeries,
     FiniteMax, AbelSummation; Reals Axioms, Ring, Order, Inequalities,
     Abs, AbsTriangle, Pow, Sum; Numbers Linarith; Hierarchy Operations,
-    Notations, Orders, RangeSum; HoTT
-    Basics, Types, Spaces.Nat, Spaces.Finite.
+    Notations, Orders, RangeSum, FinSets; Combinatorics FiniteTypes;
+    HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

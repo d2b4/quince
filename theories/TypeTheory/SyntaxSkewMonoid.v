@@ -24,8 +24,8 @@
     Category, Functor, NaturalTransformation, FunctorCategory,
     RelativeMonad, SkewMonoidal, SkewMonoid, LanSets, PointwiseLan,
     PointwiseLanSets, LanSkewMonoidal, RelativeSkewMonoid,
-    RelativeSkewRoundTrip; HoTT Basics, Types,
-    Colimits.Quotient, Spaces.Nat.Core, Spaces.Finite.Fin.
+    RelativeSkewRoundTrip; Hierarchy FinSets; HoTT Basics, Types,
+    Colimits.Quotient, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -22,8 +22,8 @@
     Layer: Measure.
     Dependencies: Measure, SigmaAlgebra, ExtendedReal, ExtendedSeries;
     Reals Axioms, Order; Hierarchy Operations, Notations, Orders,
-    Monoid, Lattice, HPropLattice, CompleteLattice, Subsets; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Hierarchy List.
+    Monoid, Lattice, HPropLattice, CompleteLattice, Subsets, List; HoTT
+    Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

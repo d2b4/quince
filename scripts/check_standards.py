@@ -438,6 +438,75 @@ class Checker:
         for mod in sorted(m for m, use in outside.items() if use == "imported" and m not in used):
             self.report(f"{OUTSIDE_CORE} marks {mod} imported, but no file imports it (mark it - or loaded)")
 
+    def check_header_kernel(self, files):
+        # Each kernel module a header's Dependencies line names in its
+        # HoTT clause is one the file depends on, directly or through the
+        # Quince files it imports, as dune resolved them (known defect
+        # S9-7, 2026-10-23: the switches to Quince's re-proofs left
+        # Spaces.Finite and Projective in about 300 headers, and put Quince
+        # modules in the HoTT clause of about 200 more). A name is a module
+        # or a directory, dotted or with slashes; "Basics/Types" names two;
+        # a parenthesised list after a name is not read. Missing
+        # dependency files are check_kernel's to report.
+        deps = self.path(DEPS_FILE)
+        if not (os.path.isfile(deps) and os.path.getsize(deps) > 0):
+            return
+        quince, hott = {}, {}
+        with open(deps, encoding="utf-8", errors="surrogateescape") as h:
+            for line in h:
+                fields = line.split()
+                if not fields or not fields[0].endswith(".vo"):
+                    continue
+                src = fields[0][:-3]
+                quince[src] = [d[:-3] for d in fields[1:] if d.endswith(".vo") and not d.startswith("/")]
+                hott[src] = {m.group(1) for d in fields[1:]
+                             for m in [re.search(r"/user-contrib/HoTT/(.*)\.vo$", d)] if m}
+        reach = {}
+
+        def kernel_deps(src):
+            if src not in reach:
+                reach[src] = set()
+                found = set(hott.get(src, ()))
+                for d in quince.get(src, ()):
+                    found |= kernel_deps(d)
+                reach[src] = found
+            return reach[src]
+
+        def named(name, mods):
+            path = name.replace(".", "/")
+            return any(m == path or m.startswith(path + "/") for m in mods)
+
+        for f, lines in files:
+            src = f[len("theories/"):-2]
+            if src not in quince:
+                continue
+            end = next((i for i, l in enumerate(lines) if "*)" in l), None)
+            if end is None:
+                continue
+            start = next((i for i in range(end + 1) if "Dependencies:" in lines[i]), None)
+            if start is None:
+                continue
+            para = [lines[start].split("Dependencies:", 1)[1]]
+            for l in lines[start + 1:end + 1]:
+                if not l.strip() or re.match(r"^\s*[A-Z][A-Za-z]*:", l):
+                    break
+                para.append(l)
+            text = re.sub(r"\([^()]*\)", "", " ".join(x.strip() for x in para).replace("*)", ""))
+            mods = kernel_deps(src)
+            stale = []
+            for clause in text.strip().rstrip(".").split(";"):
+                m = re.match(r"^\s*(?:and\s+)?HoTT\b(.*)$", clause)
+                if not m:
+                    continue
+                for item in m.group(1).split(","):
+                    item = item.strip().rstrip(".").strip()
+                    if item and not (named(item, mods)
+                                     or ("/" in item and all(named(x, mods) for x in item.split("/")))):
+                        stale.append(item)
+            if stale:
+                self.report(f"{f} header's HoTT dependencies name modules the file does not depend on: "
+                            + ", ".join(stale))
+
     def check_map_rows(self):
         # Concept-map rows stay short enough to compare with their
         # neighbours, and Sources cells name sources and files, not
@@ -582,6 +651,7 @@ class Checker:
         for f, lines in files:
             self.layer_findings(f, lines)
         self.check_kernel(vfiles)
+        self.check_header_kernel(files)
         self.check_map_rows()
         self.check_tables()
         self.check_duplicates(files)

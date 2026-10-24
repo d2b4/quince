@@ -22,9 +22,8 @@
     DirectionalDerivative, PartialIncrement, FrechetDerivative,
     Derivatives; LinearAlgebra DotProduct; Algebra Module, FreeModule;
     Combinatorics ListSum; Reals Axioms, Ring; Hierarchy Operations,
-    Notations, Orders;
-    HoTT Basics, Types, ExcludedMiddle, Spaces.Nat.Core,
-    Hierarchy List, Hierarchy ListTheory, Spaces.Finite.Fin.
+    Notations, Orders, List, ListTheory, FinSets; HoTT Basics, Types,
+    ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

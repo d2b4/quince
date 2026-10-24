@@ -22,8 +22,8 @@
     Layer: TypeTheory.
     Dependencies: Binding, Substitution, SyntaxMonad; Categories
     Category, RelativeMonad, RelativeModule,
-    RelativeModuleConstructions; HoTT Basics, Types, Spaces.Nat.Core,
-    Spaces.Finite.Fin.
+    RelativeModuleConstructions; Hierarchy FinSets; HoTT Basics, Types,
+    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

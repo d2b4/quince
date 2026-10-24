@@ -25,10 +25,11 @@
     Layer: MDP.
     Dependencies: SoftmaxDirection, SoftmaxPolicy, SoftmaxPartial,
     BanditSoftmax, StochasticPolicy, BellmanResidual, Mdp, Pmf;
-    Combinatorics ListSum, ListSumMap, FiniteSum, FiniteSumRing; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle; Numbers
-    Linarith; Hierarchy Operations, Notations, Orders; HoTT Basics,
-    Types, Truncations, Hierarchy List, Hierarchy/FinSets, Combinatorics/FiniteTypes, ExcludedMiddle.
+    Combinatorics ListSum, ListSumMap, FiniteSum, FiniteSumRing,
+    FiniteTypes; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
+    AbsTriangle; Numbers Linarith; Hierarchy Operations, Notations,
+    Orders, List, FinSets; HoTT Basics, Types, Truncations,
+    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -17,8 +17,8 @@
     2. Finite types
 
     Layer: Combinatorics.
-    Dependencies: Combinatorics/CompactTypes, FinSearch; HoTT Basics,
-    Types, Truncations.Core, Spaces.Finite.
+    Dependencies: FiniteTypes; Combinatorics/CompactTypes, FinSearch;
+    Hierarchy FinSets; HoTT Basics, Types, Truncations.Core.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
     docs/sources/licenses/Coq-HoTT.md. *)

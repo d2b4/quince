@@ -26,11 +26,10 @@
     3. Continuous bijections onto Hausdorff spaces
 
     Layer: Topology.
-    Dependencies: Space, FilterLimit, Compact, ContinuousMap,
-    Interior; Hierarchy Operations, Notations, BoundedLattice,
-    HPropLattice, Subsets, Smallness; HoTT Basics, Types, Truncations,
-    Universes.TruncType, ExcludedMiddle,
-    Hierarchy List.
+    Dependencies: Space, FilterLimit, Compact, ContinuousMap, Interior;
+    Hierarchy Operations, Notations, BoundedLattice, HPropLattice,
+    Subsets, Smallness, List; HoTT Basics, Types, Truncations,
+    Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

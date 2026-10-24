@@ -18,9 +18,9 @@
     3. Counting the classes
 
     Layer: Algebra.
-    Dependencies: CauchyTuples; Combinatorics ClassCount; Hierarchy
-    Operations, Notations, Monoid; HoTT Basics, Types, Truncations,
-    Universes, Colimits.Quotient, Spaces.Nat, Spaces.Finite.
+    Dependencies: CauchyTuples; Combinatorics ClassCount, FiniteTypes;
+    Hierarchy Operations, Notations, Monoid, FinNat; HoTT Basics, Types,
+    Truncations, Universes, Colimits.Quotient, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

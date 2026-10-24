@@ -19,16 +19,17 @@
     3. Examples
 
     Layer: MDP.
-    Dependencies: ChainProcess, ChainMixing, StationaryNorm, FiniteSelect,
-    PmfSelect, Pmf, DvoretzkyL2; Probability Filtration,
+    Dependencies: ChainProcess, ChainMixing, StationaryNorm,
+    FiniteSelect, PmfSelect, Pmf, DvoretzkyL2; Probability Filtration,
     LebesgueExpectation, ProbabilityMeasure, FiniteSpace; Measure
     CondExpSets, CondExpPosExists, CondExpPos, CondExpL2, L2Sub,
-    L2Hilbert, LpSpace, LpIntegrable, MeasurableSelect, IndicatorReal, MeasurableReal,
-    Measure, ExtendedSeries, ExtendedReal, Borel, MeasurableMap, SigmaAlgebra;
-    Combinatorics FiniteSum, FiniteSumRing; Reals Axioms, Order, Abs;
-    Hierarchy Operations, Notations, Orders, HPropLattice, Subsets; HoTT Basics,
-  Types, Truncations, ExcludedMiddle, Hierarchy/Projective, Quotient,
-    Spaces.Nat, Spaces.Finite.
+    L2Hilbert, LpSpace, LpIntegrable, MeasurableSelect, IndicatorReal,
+    MeasurableReal, Measure, ExtendedSeries, ExtendedReal, Borel,
+    MeasurableMap, SigmaAlgebra; Combinatorics FiniteSum, FiniteSumRing,
+    FiniteTypes; Reals Axioms, Order, Abs; Hierarchy Operations,
+    Notations, Orders, HPropLattice, Subsets, Projective, FinInduction,
+    FinNat, FinSeq, FinSets; HoTT Basics, Types, Truncations,
+    ExcludedMiddle, Colimits.Quotient, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

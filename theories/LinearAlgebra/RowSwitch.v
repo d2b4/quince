@@ -16,7 +16,7 @@
     Layer: LinearAlgebra.
     Dependencies: RowOps, VectorSpace, LinearMap; Algebra Module,
     Matrix, MatrixRing, FreeModule; Hierarchy Operations, Notations,
-    Monoid, Ring; HoTT Basics, Types, Spaces.Finite.
+    Monoid, Ring, FinSets; HoTT Basics, Types.
 
     License: UniMath license (MIT-style); the notice is kept verbatim in
     docs/sources/licenses/UniMath.md. *)

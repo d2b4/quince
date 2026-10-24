@@ -21,8 +21,8 @@
     3. The functor laws of renaming
 
     Layer: TypeTheory.
-    Dependencies: SimpleTypes, FreeSCwF; HoTT Basics, Types,
-    Hierarchy List.
+    Dependencies: SimpleTypes, FreeSCwF; Hierarchy List; HoTT Basics,
+    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

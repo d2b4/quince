@@ -24,8 +24,8 @@
     4. Examples
 
     Layer: Tensor.
-    Dependencies: Algebra Bilinear, ModuleHom, Module; Hierarchy Operations,
-    Notations, Monoid, Ring; HoTT Basics, Types, Spaces.Finite.
+    Dependencies: Algebra Bilinear, ModuleHom, Module; Hierarchy
+    Operations, Notations, Monoid, Ring, FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

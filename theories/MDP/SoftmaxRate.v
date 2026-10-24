@@ -26,10 +26,11 @@
     Dependencies: SoftmaxLojasiewicz, SoftmaxGap, SoftmaxStep,
     SoftmaxGradient, SoftmaxPolicy, BanditAscent, StochasticPolicy,
     BellmanPolicy, BellmanOptimal, Mdp, Pmf; Analysis Derivatives;
-    Combinatorics FiniteSum, FiniteSumRing; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Archimedean; Numbers Linarith; Hierarchy Operations,
-    Notations, Orders, Ring, OrderedRing, OrderedField; HoTT Basics,
-    Types, Hierarchy List, Spaces.Nat, Hierarchy/FinSets, Combinatorics/FiniteTypes, ExcludedMiddle.
+    Combinatorics FiniteSum, FiniteSumRing, FiniteTypes; Reals Axioms,
+    Derived, Ring, Order, Inequalities, Archimedean; Numbers Linarith;
+    Hierarchy Operations, Notations, Orders, Ring, OrderedRing,
+    OrderedField, List, FinSets; HoTT Basics, Types, Spaces.Nat,
+    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

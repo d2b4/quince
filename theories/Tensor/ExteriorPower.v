@@ -18,8 +18,7 @@
     Dependencies: ExteriorWedge, ExteriorAlgebraRec, ExteriorAlgebra,
     FreeModuleOn, FreeModuleOnRec; Algebra Submodule, KernelImage,
     AlgebraOver, RingHom, Module, ModuleHom; Hierarchy Operations,
-    Notations, Monoid, Ring; HoTT Basics, Types, Truncations,
-    Spaces.Finite.
+    Notations, Monoid, Ring, FinSets; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 

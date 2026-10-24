@@ -21,7 +21,7 @@
     BlockVector; Numbers Linarith; Algebra Module, FreeModule, Matrix,
     MatrixRing, MatrixTranspose, CRingTactic; Hierarchy Operations,
     Notations, Orders, Monoid, Ring, Field, DecField, OrderedRing,
-    OrderedField; HoTT Basics, Types, Spaces.Nat, Spaces.Finite.
+    OrderedField, FinSets; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

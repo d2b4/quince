@@ -25,13 +25,13 @@
     Layer: Analysis.
     Dependencies: Taylor2, SecondPartials, LineDerivative,
     ContinuousPartials, Gradient, DirectionalDerivative,
-    FrechetDerivative, Rolle, Derivatives; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, Dist, MinMax; Combinatorics ListSum,
+    FrechetDerivative, Rolle, Derivatives; Reals Axioms, Derived, Ring,
+    Order, Inequalities, Abs, Dist, MinMax; Combinatorics ListSum,
     FiniteSumRing; Algebra Module, FreeModule, Matrix, MatrixRing;
     LinearAlgebra DotProduct, EuclideanNorm, Symmetric, Semidefinite;
     Numbers Linarith; Hierarchy Operations, Notations, Orders,
-    OrderedSquares; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Finite.
+    OrderedSquares, FinSets; HoTT Basics, Types, Truncations,
+    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

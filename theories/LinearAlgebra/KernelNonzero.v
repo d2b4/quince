@@ -22,11 +22,12 @@
     3. The determinant
     4. Over the two-element field
     Layer: LinearAlgebra.
-    Dependencies: LinearMap, Echelon, ClearColumn, Elimination, BackSubstitution,
-    Invertible, LinearSystem, Determinant, DetInvertible; Combinatorics
-    FinSearch; Algebra Module, ModuleHom, FreeModule, Matrix, MatrixRing;
-    Hierarchy Operations, Notations, Monoid, Group, Ring, Field,
-    DecField; HoTT Basics, Types, Spaces.Nat, Spaces.Finite.
+    Dependencies: LinearMap, Echelon, ClearColumn, Elimination,
+    BackSubstitution, Invertible, LinearSystem, Determinant,
+    DetInvertible; Combinatorics FinSearch; Algebra Module, ModuleHom,
+    FreeModule, Matrix, MatrixRing; Hierarchy Operations, Notations,
+    Monoid, Group, Ring, Field, DecField, FinNat, FinSets; HoTT Basics,
+    Types, Spaces.Nat.
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.

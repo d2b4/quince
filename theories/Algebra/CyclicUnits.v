@@ -21,9 +21,9 @@
     Layer: Algebra.
     Dependencies: ElementOrder, OrderProduct, RingUnits, Polynomial,
     PolyRing, PolyDegree, PolyDivision, PolyEval, PolyRoots;
-    Combinatorics ListNoDup; Hierarchy Operations, Notations, Monoid,
-    Group, Ring, Field, Power; HoTT Basics, Types, Truncations,
-    Spaces.Nat, Hierarchy List, Spaces.Finite.
+    Combinatorics ListNoDup, FiniteTypes; Hierarchy Operations,
+    Notations, Monoid, Group, Ring, Field, Power, List; HoTT Basics,
+    Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

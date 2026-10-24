@@ -31,11 +31,11 @@
     IntegralLinear, IndicatorReal, Integrable, MeasurableReal, Measure,
     Borel, MeasurableMap, SigmaAlgebra; Analysis RobbinsSiegmundPath,
     LimitOrder, LimitAlgebra, ProductDivergent, Sequences, Series;
-    Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, Sum;
-    Hierarchy Operations, Notations, Orders,
-    HPropLattice, Subsets, RangeSum; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat, Spaces.Finite.
+    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
+    Abs, Sum; Hierarchy Operations, Notations, Orders, HPropLattice,
+    Subsets, RangeSum, FinInduction, FinNat, FinSeq, FinSets;
+    Combinatorics FiniteTypes; HoTT Basics, Types, Truncations,
+    ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

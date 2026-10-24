@@ -22,8 +22,8 @@
     Layer: Tensor.
     Dependencies: Shape; Algebra CRingTactic, CRingNormal, Bilinear,
     MatrixTranspose, Matrix, FreeModule, ModuleHom, Module; Hierarchy
-    Operations, Notations, Monoid, Ring; HoTT Basics, Types,
-    Spaces.Nat.Core, Hierarchy List, Spaces.Finite.Fin.
+    Operations, Notations, Monoid, Ring, List, FinSets; HoTT Basics,
+    Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 

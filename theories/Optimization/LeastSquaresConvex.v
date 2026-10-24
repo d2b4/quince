@@ -23,8 +23,7 @@
     Algebra Module, ModuleHom, FreeModule, Matrix, MatrixRing,
     MatrixTranspose, Convex; Numbers Linarith; Reals Axioms, Ring,
     Order, Inequalities; Hierarchy Operations, Notations, Orders,
-    Monoid, HPropLattice, Subsets; HoTT Basics, Types,
-    Spaces.Finite.Fin.
+    Monoid, HPropLattice, Subsets, FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

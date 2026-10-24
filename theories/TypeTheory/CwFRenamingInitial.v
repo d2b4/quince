@@ -23,9 +23,9 @@
     2. Uniqueness
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFMorphism, CwFTransport, CwFRenaming, UnitypedTuples,
-    CwFWeaken, NaturalModelCwF, SyntaxMonad; Categories Category,
-    Functor, Elements; HoTT Basics, Types, Spaces.Finite.Fin.
+    Dependencies: CwF, CwFMorphism, CwFTransport, CwFRenaming,
+    UnitypedTuples, CwFWeaken, NaturalModelCwF, SyntaxMonad; Categories
+    Category, Functor, Elements; Hierarchy FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

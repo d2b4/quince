@@ -28,11 +28,9 @@
 
     Layer: MDP.
     Dependencies: Mdp, BellmanPolicy, BellmanOptimal, Pmf,
-    PmfExpectation; Combinatorics ListSum, ListSumMap; Reals Axioms, Derived,
-    Ring, Order,
-    Inequalities;
-    Hierarchy Operations, Notations; HoTT Basics, Types, Hierarchy List,
-    Spaces.Finite.
+    PmfExpectation; Combinatorics ListSum, ListSumMap, FiniteTypes;
+    Reals Axioms, Derived, Ring, Order, Inequalities; Hierarchy
+    Operations, Notations, List, FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

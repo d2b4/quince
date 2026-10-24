@@ -24,9 +24,9 @@
     Layer: MDP.
     Dependencies: BanditSoftmax, BanditSmooth, StochasticPolicy;
     Analysis Derivatives, FTC; Combinatorics ListSum, ListSumMap; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle; Numbers
-    Linarith; Hierarchy Operations, Notations, Orders; HoTT Basics,
-    Types, Hierarchy List, ExcludedMiddle.
+    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle;
+    Numbers Linarith; Hierarchy Operations, Notations, Orders, List;
+    HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

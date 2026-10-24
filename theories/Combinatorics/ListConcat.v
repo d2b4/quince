@@ -16,7 +16,7 @@
 
     Layer: Combinatorics.
     Dependencies: Combinatorics ListSum; Hierarchy Operations,
-    Notations, Monoid; HoTT Basics, Types, Spaces.Nat, Hierarchy List.
+    Notations, Monoid, List; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

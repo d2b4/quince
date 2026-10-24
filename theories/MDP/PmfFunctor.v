@@ -26,10 +26,9 @@
     4. The product
 
     Layer: MDP.
-    Dependencies: Pmf; Combinatorics Permutation, ListConcat;
-    Reals Axioms, Derived,
-    Ring;
-    Hierarchy Operations, Notations; HoTT Basics, Types, Hierarchy List.
+    Dependencies: Pmf; Combinatorics Permutation, ListConcat; Reals
+    Axioms, Derived, Ring; Hierarchy Operations, Notations, List; HoTT
+    Basics, Types.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

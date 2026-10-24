@@ -29,10 +29,10 @@
 
     Layer: Statistics.
     Dependencies: LinearAlgebra VectorSpace, LinearMap, DotProduct,
-    OrthogonalProjection, LeastSquares, Symmetric; Algebra Module, FreeModule,
-    Matrix, MatrixRing, MatrixTranspose; Hierarchy Operations,
-    Notations, Orders, Monoid, Ring, Field, OrderedRing; HoTT Basics,
-    Types, Spaces.Finite.
+    OrthogonalProjection, LeastSquares, Symmetric; Algebra Module,
+    FreeModule, Matrix, MatrixRing, MatrixTranspose; Hierarchy
+    Operations, Notations, Orders, Monoid, Ring, Field, OrderedRing,
+    FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

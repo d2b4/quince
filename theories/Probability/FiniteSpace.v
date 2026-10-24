@@ -19,10 +19,10 @@
     4. The uniform space
 
     Layer: Probability.
-    Dependencies: Combinatorics ListSum, FinSumPermute, FiniteSum, FiniteSumRing;
-    Reals Axioms, Derived, Ring, Order, Inequalities; Hierarchy Operations,
-    Notations, Orders, Monoid, Ring; HoTT Basics, Types,
-    Truncations, Spaces.Nat, Spaces.Finite.
+    Dependencies: Combinatorics ListSum, FinSumPermute, FiniteSum,
+    FiniteSumRing, FiniteTypes; Reals Axioms, Derived, Ring, Order,
+    Inequalities; Hierarchy Operations, Notations, Orders, Monoid, Ring,
+    FinSets; HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 

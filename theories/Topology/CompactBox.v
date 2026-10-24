@@ -33,10 +33,10 @@
     Layer: Topology.
     Dependencies: Space, Metric, MetricLimit, RealMetric, Compact,
     MetricCompact, CompactInterval, SupMetric, CompactProduct; Reals
-    Axioms, Derived, Ring, Order, MinMax, Dist; Numbers Linarith; Hierarchy
-    Operations, Notations, Orders,
-    HPropLattice, Subsets; HoTT Basics, Types, Truncations,
-    Universes.TruncType, ExcludedMiddle, Spaces.Nat, Spaces.Finite.
+    Axioms, Derived, Ring, Order, MinMax, Dist; Numbers Linarith;
+    Hierarchy Operations, Notations, Orders, HPropLattice, Subsets,
+    FinSets; Combinatorics FiniteTypes; HoTT Basics, Types, Truncations,
+    Universes.TruncType, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

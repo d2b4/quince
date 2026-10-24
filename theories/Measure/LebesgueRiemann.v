@@ -24,12 +24,12 @@
     Layer: Measure.
     Dependencies: LebesgueIntervals, IndicatorReal, IntegralLinear,
     Integrable, IntegralScaling, LebesgueBorel, IntervalLength,
-    MeasurableReal, Borel,
-    Measure, SigmaAlgebra, MeasurableMap, ExtendedReal, ExtendedSeries;
-    Analysis DarbouxSums, Integral; Topology CompactInterval; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs, MinMax;
-    Hierarchy Operations, Notations, Orders; HoTT Basics,
-  Types, Truncations, ExcludedMiddle, Hierarchy/Projective.
+    MeasurableReal, Borel, Measure, SigmaAlgebra, MeasurableMap,
+    ExtendedReal, ExtendedSeries; Analysis DarbouxSums, Integral;
+    Topology CompactInterval; Numbers Linarith; Reals Axioms, Derived,
+    Ring, Order, Inequalities, Abs, MinMax; Hierarchy Operations,
+    Notations, Orders, Projective; HoTT Basics, Types, Truncations,
+    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 

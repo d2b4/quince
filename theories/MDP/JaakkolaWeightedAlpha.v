@@ -22,10 +22,10 @@
     Measure UniformAE, CondExpPos, CondExpL2, L2Hilbert, LpSpace,
     LpIntegrable, AlmostEverywhere, MeasurableReal, Measure,
     ExtendedSeries, ExtendedReal, Borel, MeasurableMap, SigmaAlgebra;
-    Analysis Sequences, ProductDivergent; Reals Axioms, Derived, Order, Abs;
-    Hierarchy Operations, Notations, Orders, RangeSum; HoTT Basics,
-  Types, Truncations, ExcludedMiddle, Hierarchy/Projective, Spaces.Nat,
-    Spaces.Finite.
+    Analysis Sequences, ProductDivergent; Reals Axioms, Derived, Order,
+    Abs; Hierarchy Operations, Notations, Orders, RangeSum, Projective,
+    FinInduction, FinNat, FinSeq, FinSets; Combinatorics FiniteTypes;
+    HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)

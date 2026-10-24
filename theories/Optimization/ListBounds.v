@@ -15,7 +15,7 @@
 
     Layer: Optimization.
     Dependencies: Numbers Linarith; Hierarchy Operations, Notations,
-    Orders, OrderedRing, OrderedField; HoTT Basics, Types, Hierarchy List.
+    Orders, OrderedRing, OrderedField, List; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 

@@ -23,8 +23,8 @@
     Dependencies: CharPoly, CharPolyCoeff, CharmatrixAdjugate; Algebra
     Module, FreeModule, Matrix, MatrixRing, Polynomial, PolyDegree;
     Combinatorics ListSum, FiniteSumRing; Hierarchy Operations,
-    Notations, Monoid, Group, Ring, Power, RangeSum; HoTT Basics, Types,
-    Spaces.Nat, Spaces.Finite.
+    Notations, Monoid, Group, Ring, Power, RangeSum, FinSets; HoTT
+    Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 

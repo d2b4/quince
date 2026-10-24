@@ -15,9 +15,9 @@
 
     Layer: NumberTheory.
     Dependencies: NatSqrt, IntResidue; Combinatorics FinInjective,
-    FinArith; Algebra Divisibility, PairSums, CRingTactic; Numbers Nat,
-    Int, IntAbs; Hierarchy Operations, Notations, Ring; HoTT Basics,
-    Types, Spaces.Nat, Spaces.Int, Spaces.Finite.
+    FinArith, FiniteTypes; Algebra Divisibility, PairSums, CRingTactic;
+    Numbers Nat, Int, IntAbs; Hierarchy Operations, Notations, Ring,
+    FinNat, FinSets; HoTT Basics, Types, Spaces.Nat, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 
