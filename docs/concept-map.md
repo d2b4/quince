@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-24, when Density in `Lᵖ` (b1) landed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-24, when Density in `Lᵖ` (b2) landed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -452,7 +452,7 @@ Long-run. Each node is split into sub-nodes before work starts.
 | Lebesgue measure on `R` (c2): Borel sets dilation invariant, and `∫ f(tx) dx = ∫ f / \|t\|` for `t ≠ 0` | present | Quince `Measure/IntegralDilate`, with the integral against `c μ` in `IntegralScaling` and `Integrable`; under `ExcludedMiddle` (the integral also `HasTrChoice 0 nat`); original, following Axler, *Measure, Integration & Real Analysis* (2020), Exercises 2B.8 and 3A.15(b) |
 | Density in `Lᵖ` (a): simple functions are dense in `Lᵖ (μ)`, `0 < p < ∞`, for any measure: differences of two simple functions in `Lᵖ` (split 2026-10-24) | present | Quince `Measure/SimpleDense`; under `ExcludedMiddle`; original, following Axler, *Measure, Integration & Real Analysis* (2020), 3.44 and Exercise 7A.17, by dominated convergence |
 | Density in `Lᵖ` (b1): a Borel subset of `R` of finite Lebesgue measure within any `ε` of a finite union of open intervals, `λ(A \ E) + λ(E \ A) ≤ ε` (split 2026-10-24) | present | Quince `Measure/IntervalApprox`; under `ExcludedMiddle` and `HasTrChoice 0 nat`; original, through the cover behind the outer measure, following Axler, *Measure, Integration & Real Analysis* (2020), proof of 3.47 |
-| Density in `Lᵖ` (b2): step functions, finite sums `Σ aₖ χ_(cₖ, dₖ)`, are dense in `Lᵖ` of Lebesgue measure on `R`, `0 < p < ∞` (split 2026-10-24) | absent | Original, following Axler, *Measure, Integration & Real Analysis* (2020), 3.47 and Exercise 7A.18; needs (a) and (b1) |
+| Density in `Lᵖ` (b2): step functions, finite sums `Σ aₖ χ_(cₖ, dₖ)`, are dense in `Lᵖ` of Lebesgue measure on `R`, `0 < p < ∞` (split 2026-10-24) | present | Quince `Measure/StepFunction`, `SimpleStep`, `StepDense`, with indicator lemmas in `IndicatorReal`; open intervals only, every `0 < p` through `(a + b)ᵖ ≤ 2ᵖ (aᵖ + bᵖ)`; under `ExcludedMiddle` and `HasTrChoice 0 nat`; original, following Axler, *Measure, Integration & Real Analysis* (2020), 3.47 and Exercise 7A.18 |
 | Density in `Lᵖ` (c): continuous functions of bounded support are dense in `Lᵖ` of Lebesgue measure, `1 ≤ p < ∞`, on `R` and on an interval (split 2026-10-24) | absent | Original, following Axler, *Measure, Integration & Real Analysis* (2020), 3.48 and Exercise 7A.19; needs (b2) and section 6's `Lᵖ` (a2) |
 | Density in `Lᵖ` (d): translation is continuous in `Lᵖ (R)`, `1 ≤ p < ∞`: `t ↦ ‖f − f(· − t)‖ₚ` bounded and uniformly continuous (split 2026-10-24) | absent | Original, following Axler, *Measure, Integration & Real Analysis* (2020), Exercise 7A.23(a); needs (c) and Lebesgue measure on `R` (c1) |
 | The Carathéodory extension theorem: a premeasure on a semiring of sets extends to a measure on the σ-algebra it generates, uniquely if σ-finite | absent | Original, following Tao, *An Introduction to Measure Theory* (2011), Theorem 1.7.8 (Hahn–Kolmogorov, on a Boolean algebra) and Exercise 1.7.7 (uniqueness); needs the outer-measure row, and Dynkin's π-λ theorem only off Tao's route; [hint](hints/13-measure.md) |

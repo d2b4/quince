@@ -1,6 +1,9 @@
 (** The real indicator of a subset. [rind A x] is [1] on [A] and [0] off
     it, decided by excluded middle, so it lies in [[0, 1]], equals its
-    square, and multiplies as the meet of sets; [of_real] of it is the
+    square, and multiplies as the meet of sets; it is monotone in the
+    set, [χ_(U ∪ V) = χ_U + χ_V - χ_(U ∩ V)] ([rind_join]), and
+    [|χ_A - χ_E|] is at most [χ] of the symmetric difference
+    ([rind_sym_diff]); [of_real] of it is the
     [[0, ∞]]-valued indicator of SimpleIntegral. For measurable [A] it is
     measurable, by the ray criterion: the set where it is at most [t] is
     empty, the complement of [A], or everything. Its integral is the
@@ -23,11 +26,11 @@
     ExtendedReal, ExtendedSeries; Numbers Linarith; Reals Axioms,
     Derived, Ring, Order, Inequalities, Abs; Hierarchy Operations,
     Notations, Orders, Subsets, List; HoTT Basics, Types,
-    ExcludedMiddle.
+    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle.
+From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Orders Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
@@ -87,6 +90,59 @@ Section Indicator.
       + rewrite (rind_in A x a), (rind_out B x nb), (rind_out (A ⊓ B) x (fun ab => nb (snd ab))). ring_paths.
     - rewrite (rind_out A x na), (rind_out (A ⊓ B) x (fun ab => na (fst ab))). ring_paths.
   Qed.
+
+  (** [χ] of a union is the sum less [χ] of the meet. *)
+  Lemma rind_join (U V : X -> HProp) (x : X)
+    : rind (U ⊔ V) x = rind U x + rind V x - rind (U ⊓ V) x.
+  Proof.
+    destruct (LEM (U x) _) as [u | u], (LEM (V x) _) as [v | v].
+    - rewrite (rind_in _ x (tr (inl u))), (rind_in U x u), (rind_in V x v),
+        (rind_in (U ⊓ V) x (u, v)).
+      ring_paths.
+    - rewrite (rind_in _ x (tr (inl u))), (rind_in U x u), (rind_out V x v),
+        (rind_out (U ⊓ V) x (fun w => v (snd w))).
+      ring_paths.
+    - rewrite (rind_in _ x (tr (inr v))), (rind_out U x u), (rind_in V x v),
+        (rind_out (U ⊓ V) x (fun w => u (fst w))).
+      ring_paths.
+    - rewrite (rind_out (U ⊔ V) x), (rind_out U x u), (rind_out V x v),
+        (rind_out (U ⊓ V) x (fun w => u (fst w))).
+      1: ring_paths.
+      intro w. strip_truncations. destruct w as [w | w]; [exact (u w) | exact (v w)].
+  Qed.
+
+  Lemma rind_ext (U V : X -> HProp) (x : X) (f : U x -> V x) (g : V x -> U x)
+    : rind U x = rind V x.
+  Proof.
+    destruct (LEM (U x) _) as [u | u].
+    - rewrite (rind_in U x u). exact (rind_in V x (f u))^.
+    - rewrite (rind_out U x u). exact (rind_out V x (fun v => u (g v)))^.
+  Qed.
+
+  Lemma rind_mono (U V : X -> HProp) (x : X) (f : U x -> V x) : rind U x ≤ rind V x.
+  Proof.
+    destruct (LEM (U x) _) as [u | u].
+    - rewrite (rind_in U x u), (rind_in V x (f u)). exact (Rle_refl 1).
+    - rewrite (rind_out U x u). exact (rind_nonneg V x).
+  Qed.
+
+  (** [|χ_A - χ_E| ≤ χ_(A Δ E)]. *)
+  Lemma rind_sym_diff (A E : X -> HProp) (x : X)
+    : Rabs (rind A x - rind E x) ≤ rind ((A ⊓ complement E) ⊔ (E ⊓ complement A)) x.
+  Proof.
+    destruct (LEM (A x) _) as [a | a], (LEM (E x) _) as [e | e].
+    - rewrite (rind_in A x a), (rind_in E x e).
+      assert (z : (1 : R) - 1 = 0) by ring_paths. rewrite z, Rabs_R0. exact (rind_nonneg _ x).
+    - rewrite (rind_in A x a), (rind_out E x e), (rind_in _ x (tr (inl (a, e)))).
+      assert (z : (1 : R) - 0 = 1) by ring_paths.
+      rewrite z, (Rabs_pos_eq 1 (Rlt_le_incl _ _ Rlt_0_1)). exact (Rle_refl 1).
+    - rewrite (rind_out A x a), (rind_in E x e), (rind_in _ x (tr (inr (e, a)))).
+      assert (z : (0 : R) - 1 = - 1) by ring_paths. rewrite z, Rabs_Ropp.
+      rewrite (Rabs_pos_eq 1 (Rlt_le_incl _ _ Rlt_0_1)). exact (Rle_refl 1).
+    - rewrite (rind_out A x a), (rind_out E x e).
+      assert (z : (0 : R) - 0 = 0) by ring_paths. rewrite z, Rabs_R0. exact (rind_nonneg _ x).
+  Qed.
+
 
   Lemma of_real_rind (A : X -> HProp) (x : X) : of_real (rind A x) = indicator A x.
   Proof.
