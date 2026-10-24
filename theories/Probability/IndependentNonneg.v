@@ -17,10 +17,10 @@
     Layer: Probability.
     Dependencies: IndependentSimple, MarkovIntegral,
     LebesgueExpectation, Independence, RandomVariable,
-    ProbabilityMeasure; Measure ExtendedToReal, DominatedConvergence,
-    IndicatorReal, IntegralLinear, Integrable, IntegralScaling,
-    IntegralAdditive, Integral, SimpleStandard, SimpleIntegral,
-    SimpleFunction, SimpleApproximation, MeasurableExtended,
+    ProbabilityMeasure; Measure SimpleDense, ExtendedToReal,
+    DominatedConvergence, IndicatorReal, IntegralLinear, Integrable,
+    IntegralScaling, IntegralAdditive, Integral, SimpleStandard,
+    SimpleIntegral, SimpleFunction, SimpleApproximation, MeasurableExtended,
     MeasurableReal, ExtendedIncreasing, LebesgueHalfLine, Measure,
     ExtendedSeries, ExtendedSup, ExtendedReal, Borel, MeasurableMap,
     SigmaAlgebra; Analysis Sequences, LimitAlgebra; Numbers Linarith;
@@ -40,7 +40,7 @@ From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal
   ExtendedSeries Measure LebesgueHalfLine MeasurableReal MeasurableExtended SimpleFunction
   SimpleApproximation
   SimpleIntegral SimpleStandard Integral IntegralAdditive IntegralScaling Integrable
-  IntegralLinear IndicatorReal DominatedConvergence ExtendedIncreasing ExtendedToReal.
+  IntegralLinear IndicatorReal DominatedConvergence ExtendedIncreasing ExtendedToReal SimpleDense.
 From Quince.Probability Require Import ProbabilityMeasure RandomVariable Independence
   LebesgueExpectation MarkovIntegral IndependentSimple.
 
@@ -57,19 +57,6 @@ Section NonNeg.
 
   Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
     (P : (X -> HProp) -> R) `{!IsProbabilityMeasure P}.
-
-  Lemma approx_real_le (y : R) (hy : 0 ≤ y) (n : nat) : approx (of_real y) n ≤ y.
-  Proof.
-    assert (q : of_real (approx (of_real y) n) ≤ fin y hy).
-    { rewrite <- (of_real_fin y hy). exact (approx_le _ n). }
-    rewrite (of_real_fin _ (approx_nonneg _ n)) in q. exact q.
-  Qed.
-
-  Lemma approx_real_cv (y : R) (hy : 0 ≤ y) : Un_cv (fun n => approx (of_real y) n) y.
-  Proof.
-    refine (cv_of_is_sup_of_real _ (approx_nonneg _) (approx_succ _) y hy _).
-    exact (transport (is_sup _) (sup_seq_approx (of_real y)) (sup_exists _).2).
-  Qed.
 
   Lemma approx_product_inc (y z : ennreal) (n : nat)
     : approx y n * approx z n ≤ approx y (S n) * approx z (S n).

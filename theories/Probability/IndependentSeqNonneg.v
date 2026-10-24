@@ -21,10 +21,10 @@
     Layer: Probability.
     Dependencies: IndependentSeqSimple, IndependentNonneg,
     IndependentSimple, Independence, LebesgueExpectation,
-    ProbabilityMeasure; Measure ExtendedToReal, ExtendedLimits,
-    ExtendedIncreasing, IntegralLinear, Integrable, IntegralScaling,
-    IntegralAdditive, Integral, SimpleApproximation, SimpleFunction,
-    MeasurableExtended, MeasurableReal, Measure, ExtendedSeries,
+    ProbabilityMeasure; Measure SimpleDense, ExtendedToReal,
+    ExtendedLimits, ExtendedIncreasing, IntegralLinear, Integrable,
+    IntegralScaling, IntegralAdditive, Integral, SimpleApproximation,
+    SimpleFunction, MeasurableExtended, MeasurableReal, Measure, ExtendedSeries,
     ExtendedSup, ExtendedReal, Borel, MeasurableMap, SigmaAlgebra;
     Analysis Sequences, LimitAlgebra, InfiniteProduct; Reals Axioms, Derived,
     Ring, Order, Inequalities, Abs; Hierarchy Operations, Notations,
@@ -41,7 +41,7 @@ From Quince.Analysis Require Import Sequences LimitAlgebra InfiniteProduct.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSup
   ExtendedSeries Measure MeasurableReal MeasurableExtended SimpleFunction SimpleApproximation
   Integral IntegralAdditive IntegralScaling Integrable IntegralLinear ExtendedIncreasing
-  ExtendedLimits ExtendedToReal.
+  ExtendedLimits ExtendedToReal SimpleDense.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
   IndependentSimple IndependentNonneg IndependentSeqSimple.
 

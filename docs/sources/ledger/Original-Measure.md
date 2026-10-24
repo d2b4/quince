@@ -81,6 +81,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Measure/LebesgueTranslate.v` | original over `Measure/LebesgueOuter` and `OuterMeasure` [73] |
 | `theories/Measure/IntegralTranslate.v` | original over `Measure/LebesgueTranslate`, `LebesgueBorel` and `ChangeOfVariables` [74] |
 | `theories/Measure/IntegralDilate.v` | original over `Measure/LebesgueTranslate`, `Integrable` and `ChangeOfVariables` [75] |
+| `theories/Measure/SimpleDense.v` | original over `Measure/LpIntegrable`, `DominatedConvergence` and `SimpleFunction` [76] |
 
 Notes:
 
@@ -159,3 +160,4 @@ Notes:
 73. (translates `x - t ∈ A` and dilates `{c a | a ∈ A}` of subsets of `R`; covers by open intervals moved and stretched, the reflection `dilate (-1)` for `c < 0`, so `|t + A| = |A|` and `|cA| = |c| |A|` with `0 · ∞ = 0`; Axler, *Measure, Integration & Real Analysis* (2020, author's PDF of 12 June 2026), Definition 2.6 and 2.7, p. 16, and Exercise 2A.2, p. 23, read on the rendered pages; Lebesgue measure on `R` (c1), 2026-10-24)
 74. (the same for Lebesgue measure; translates of Borel subsets Borel; the image of Lebesgue measure under `x ↦ x - t` is itself, so `∫ g(x - t) dx = ∫ g` and integrability is kept, by the change of variables; Axler, Exercises 2B.7, p. 38, and 3A.15(a), p. 86, read in the extracted text; Lebesgue measure on `R` (c1), 2026-10-24)
 75. (the map `x ↦ c x` Borel measurable; dilates of Borel subsets Borel, for `c ≠ 0` as the preimage under `x ↦ c⁻¹ x` and for `c = 0` as `{0}` or empty, by excluded middle; the image of Lebesgue measure under `x ↦ c x` is `|c⁻¹|` times Lebesgue measure, so `∫ g(c x) dx = |c|⁻¹ ∫ g` and integrability is kept, by the change of variables and the integral against a scaled measure; the reflection `x ↦ -x` as `c = -1`; Axler, *Measure, Integration & Real Analysis* (2020, author's PDF of 12 June 2026), Exercises 2B.8, p. 38, and 3A.15(b), p. 86, read on the rendered pages; Lebesgue measure on `R` (c2), 2026-10-24)
+76. (the real approximants `approx (of_real y) n - approx (of_real (- y)) n`, between `0` and `y` and tending to `y`; for `f` in `Lᵖ` and `0 < p`, `|f - gₙ|ᵖ ≤ |f|ᵖ` tends to `0` pointwise, so `‖f - gₙ‖ₚ → 0` by dominated convergence; `approx_real_le` and `approx_real_cv` moved here from `Probability/IndependentNonneg`; Axler, *Measure, Integration & Real Analysis* (2020, author's PDF of 12 June 2026), 3.44, p. 96, and Exercise 7A.17, p. 200, read on the rendered pages; Density in `Lᵖ` (a), 2026-10-24)
