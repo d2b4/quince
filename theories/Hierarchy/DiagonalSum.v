@@ -2,7 +2,8 @@
     [diag_pair] lists [nat * nat] diagonal by diagonal: the pairs with
     [i + j = d] come in the order [(0, d), (1, d - 1), ..., (d, 0)],
     starting at position [tri d], the number of pairs on the earlier
-    diagonals. So [diag_pair] is surjective, and over a commutative
+    diagonals. So [diag_pair] is surjective, and injective, since
+    Cantor's pairing [diag_index] undoes it; over a commutative
     monoid the first [tri D] values of [f] along it sum to the sum of
     the rows [f k 0, ..., f k (D - k - 1)] for [k < D]. A range sum
     splits into two blocks at any point.
@@ -59,6 +60,23 @@ Proof. exact (diag_pair_tri_plus (k + j) k j idpath). Qed.
 Lemma diag_pair_diagonal (d i : nat) (p : (i <= d)%nat)
   : diag_pair (i + tri d) = (i, (d - i)%nat).
 Proof. exact (diag_pair_tri_plus d i (d - i) (nat_add_sub_r_cancel p)). Qed.
+
+(** The position of a pair, Cantor's pairing function; it undoes
+    [diag_pair], so [diag_pair] is injective. *)
+Definition diag_index (p : nat * nat) : nat := (fst p + tri (fst p + snd p))%nat.
+
+Example diag_index_two_zero : diag_index (2, 0)%nat = 5%nat := idpath.
+
+Lemma diag_index_pair (m : nat) : diag_index (diag_pair m) = m.
+Proof.
+  induction m as [| m IH]; [reflexivity |]. cbn [diag_pair].
+  destruct (diag_pair m) as [k [| j]]; unfold diag_index in *; cbn in *.
+  - exact (ap S (ap (fun d => (k + tri d)%nat) (nat_add_zero_r k)^ @ IH)).
+  - exact (ap S (ap (fun d => (k + tri d)%nat) (nat_add_succ_r k j)^ @ IH)).
+Qed.
+
+Theorem diag_pair_injective (m n : nat) (e : diag_pair m = diag_pair n) : m = n.
+Proof. exact ((diag_index_pair m)^ @ ap diag_index e @ diag_index_pair n). Qed.
 
 Section Sums.
 

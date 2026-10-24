@@ -13,8 +13,10 @@ declarations; the rest name what a batch proves.
 lemmas below. (c1) landed the same day as `Measure/SetSemiring` and
 `SemiringExtension`: the extension from a semiring, through the same
 `hk_outer`, for a pre-measure that is countably subadditive on the
-semiring (`SigmaSubadditive`). What remains is (c2), the first
-obstacle's last step.
+semiring (`SigmaSubadditive`). (c2) landed the same day as
+`Measure/SemiringSubadditive`, along the route in the first obstacle,
+except that the bound in (ii) went by induction on the number of
+terms, splitting along the first.
 
 **Statements.** Tao, *An Introduction to Measure Theory* (AMS Graduate
 Studies in Mathematics 126, 2011), section 1.7.2, read in the author's
@@ -191,13 +193,13 @@ Corollary hk_unique_generated `{HasTrChoice 0 nat} (ex : AlgebraExhaustion)
   appendix A.1 (not read). `IsSetSemiring` asks that a difference be
   the union of a disjoint *sequence* of members, the usual finite
   family padded with `⊥`; that keeps every decomposition a sequence.
-- (c2), proposed route: `SigmaSubadditive C μ₀` for every pre-measure
+- (c2), the route taken: `SigmaSubadditive C μ₀` for every pre-measure
   on a semiring, under `HasTrChoice 0 nat`. (i) By induction on `m`,
   `U \ (V₀ ∪ ... ∪ Vₘ₋₁)` splits into a disjoint sequence of members:
   split each piece of the step before along `Vₘ₋₁` (`setsemi_diff`),
   choose the splits (countable choice), and list them along
   `diag_pair`. Disjointness of that list needs `diag_pair` injective,
-  which `Hierarchy/DiagonalSum` does not yet state. (ii) Disjoint
+  now `Hierarchy/DiagonalSum.diag_pair_injective`. (ii) Disjoint
   members `Dₖ` inside a member `F` sum to at most `μ₀ F`: for each `N`,
   `F` is the disjoint union of `D₀, ..., Dₙ₋₁` and the pieces of
   `F \ (D₀ ∪ ... ∪ Dₙ₋₁)`, so `le_esum` at `N` bounds the partial sum.
@@ -223,7 +225,7 @@ Corollary hk_unique_generated `{HasTrChoice 0 nat} (ex : AlgebraExhaustion)
 
 **Split.** (a) Steps 1–6, the extension, one batch. (b) Step 7,
 uniqueness, small; it joins (a) if the batch has room. (c) The
-semiring step, split into (c1), landed, and (c2), the route above.
+semiring step, split into (c1) and (c2), both landed.
 
 **Checked against.** Tao, preliminary version of the 2011 edition,
 pp. 181 and 185–188, the text and the rendered pp. 185 and 187; the

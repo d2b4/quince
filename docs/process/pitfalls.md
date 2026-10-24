@@ -65,6 +65,10 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Notations
 
+- 2026-10-24: a section variable or binder named `S` hides the
+  constructor `S` of `nat`, so `ap S e` or `tr (S n; u)` then fails
+  with a type error about the family, not about the name. Name a family
+  of subsets `C` (as `SetSemiring` does) or `A`.
 - Every numeral reads in `hierarchy_scope` (known defect S1-5, fixed
   2026-10-21): `n` is the term `1 + (1 + ... 1)` and `- n` is `neg n`,
   so `6` is not `2 * 3` up to syntax; relate them with `ring_paths`.
@@ -221,6 +225,12 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Instance search
 
+- 2026-10-24: `exact _` for `IsHSet` of a type that mentions membership
+  in a section's family can find the section's class instance (here
+  `setalg_hprop` of `IsSetAlgebra`), so the lemma silently takes that
+  class as an argument. `About` shows it. To keep a lemma general, put
+  it in a section without the class and assume only what it needs
+  (`HahnKolmogorov`'s `Covers` takes `forall U, IsHProp (A U)`).
 - `refine (measurable_real_mult _ _ (IsMeasurableMap0 := _) (IsMeasurableMap1 := _))`
   for a map on a nested product (`((R * (nat -> R)) * R)` in
   `DoobMartingale`) times out, in unification of the product with
