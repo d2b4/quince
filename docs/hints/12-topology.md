@@ -177,6 +177,17 @@ The file opens `type_scope` after `hierarchy_scope`, as
 **Split.** (a) steps 1–5 and Heine–Cantor, in `Topology/CompactMetric`;
 (b) steps 6–8 and the equivalence. Each is one batch.
 
+**Landed (a)** (2026-10-24). Steps 1–3 are `Topology/CompactMetric`
+(`IsTotallyBounded`, `compact_totally_bounded`, `lebesgue_number`,
+`uniformly_continuous`, `heine_cantor`); steps 4–5 are
+`Topology/SeqCompact` (`IsSeqCompact`, `is_cluster`, `compact_cluster`,
+`cluster_subseq`, `compact_seq_compact`, `cauchy_subseq_lim`,
+`compact_complete`). The search of step 4 uses `Rle_lt_dec`, so only
+the cluster point takes `ExcludedMiddle`. The `Example` against
+`Heine_cor2` on a closed interval was not written: it needs the
+interval as a metric subspace. (b) reads `lebesgue_number`'s shape for
+`lebesgue_number_seq`.
+
 **Checked against.** Lebl, *Basic Analysis I*, version 6.3, pp. 282,
 286 and 291, the text and the rendered pages; Badzioch's notes,
 pp. 98–100, the text and the rendered pages; the choice analysis of
