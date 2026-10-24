@@ -163,6 +163,14 @@ entry when the tool is fixed so that the trap is gone.
   the two (`Freezing.law_measurable`, through
   `prod_measure_unique_sub`) and integrate with `fubini_l` only
   (S6-22's fix, 2026-10-23).
+- A measure used only to run Fubini still sets universes. Measuring
+  `y ↦ ∫ F (y, w) dμ(w)` with `measurable_param_integral` and the law of
+  a map from `X` as the first factor's measure ties that factor's
+  σ-algebra to `X`'s; in `Probability/DoobMartingale` it kept the past
+  σ-algebra below `X`'s, so `IsMartingale` could not also take a step
+  that needs the past inside `X`'s σ-algebra. The lemma's conclusion
+  does not mention the measure: pass a point mass,
+  `pmeasure (dirac y0)` (2026-10-23).
 
 ## Instance search
 

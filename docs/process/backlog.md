@@ -224,10 +224,10 @@ maintain status columns. Pitfalls met while proving are in
   to `OrderTheory/Cardinal`. When switching a file off such a module,
   expect `Arguments` and instance differences, and write the relation
   as `(R := lt)`.
-- 2026-10-23: section 6's Concentration (b2a2) is partial.
-  `Probability/DoobMartingale` holds sections 1 to 5 through
-  `doob_at_step` (`Z_k = E_v Z_{k+1}`). `doob_step`, the martingale
-  property over the sets of the past, is stuck on a universe clash
-  between `doob_next`'s measurability and `freeze`'s product; what was
-  tried and the likely route are in `docs/hints/06-probability.md`.
-  `ismartingale_doob` and `Probability/McDiarmid` (drafted there) follow.
+- 2026-10-23: `Probability/DoobMartingale` has 553 lines (guideline
+  250). Split it by subject: sections 1 to 4 (splices, bounded
+  differences, the martingale and its measurability) and sections 5 to
+  6 (the step by freezing, `ismartingale_doob`). The second file needs
+  the first's section context restated and its local instances
+  (`measurable_doob_at`, `measurable_g_splice_prod`) made global or
+  re-proved; check the universes with `ismartingale_doob` after the split.

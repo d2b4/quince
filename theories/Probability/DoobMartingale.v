@@ -9,17 +9,18 @@
     expectation is needed: [Z_0] is the constant [E g (f ·)], [Z_n] is
     [g (f ·)], and [|Z_{k+1} - Z_k| ≤ c k] pointwise, since the two
     splices differ only at [k]. [Z_k] is a function of the first [k]
-    variables ([doob_past]), measurable by Fubini ([measurable_doob_at]),
-    and the σ-algebras of the first [k] variables are a filtration; it
-    is bounded, so integrable ([integrable_doob]). Every composite of
-    [g] is measured on a product ([measurable_g_splice_prod]), so that
-    one universe instance of [g]'s measurability serves all of them.
-    Its one step, [Z_k = E_v Z_{k+1}] with the [k]-th variable
-    integrated out ([doob_at_step]), is Freezing's [freeze_r] with the
-    terms other than the [k]-th frozen ([others]). The martingale
-    property over the sets of the past is not yet here: measuring
-    [Z_{k+1}] times an indicator of the past on a product clashes with
-    the universe of [g]'s measurability (see the hint for section 6).
+    variables ([doob_past]), measurable by Fubini against a point mass
+    ([measurable_doob_at]), and the σ-algebras of the first [k]
+    variables are a filtration; it is bounded, so integrable
+    ([integrable_doob]). Every composite of [g] is measured on a product
+    ([measurable_g_splice_prod]), so that one universe instance of [g]'s
+    measurability serves all of them. Its one step, [Z_k = E_v Z_{k+1}]
+    with the [k]-th variable integrated out ([doob_at_step]), is
+    Freezing's [freeze_r] with the terms other than the [k]-th frozen
+    ([others]). Over a set [A] of the past, Freezing's [freeze] with the
+    past and the indicator of [A] frozen turns [∫_A Z_{k+1}] into
+    [∫_A E_v Z_{k+1}], which is [∫_A Z_k] ([doob_step]); so [Z] is a
+    martingale ([ismartingale_doob]).
 
     Original, following van Handel, Probability in High Dimension (APC
     550 notes, Princeton, version of 2016-12-21), section 3.2, the proof
@@ -32,15 +33,16 @@
     3. The Doob martingale
     4. Measurability
     5. The martingale step
+    6. The martingale
 
     Layer: Probability.
     Dependencies: Measure SigmaAlgebra, MeasurableMap, Borel,
     SigmaGenerated, ExtendedReal, ExtendedSeries, Measure, Integrable, IndicatorReal,
     SigmaFinite, ProductSigma, ProductMeasure, ProductSigmaFinite,
-    Fubini, ChangeOfVariables, SequenceSigma, MeasurableReal,
-    IntegralLinear; Probability ProbabilityMeasure, LebesgueExpectation,
+    Fubini, SequenceSigma, MeasurableReal,
+    IntegralLinear, IntegrableSets; Probability ProbabilityMeasure, LebesgueExpectation,
     Independence, FiniteSelection, IndependentSelection,
-    Filtration, Freezing, IndependentComplements; Numbers Linarith; Reals Axioms,
+    Filtration, Martingale, Freezing, IndependentComplements; Numbers Linarith; Reals Axioms,
     Derived, Ring, Order, Abs, AbsTriangle; Hierarchy Operations,
     Notations, Orders, HPropLattice, Subsets, RangeSum, Projective; HoTT
     Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
@@ -54,9 +56,9 @@ From Quince.Reals Require Import Axioms Derived Ring Order Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel SigmaGenerated ExtendedReal
   ExtendedSeries Measure Integrable IndicatorReal SigmaFinite ProductSigma ProductMeasure ProductSigmaFinite
-  Fubini ChangeOfVariables SequenceSigma MeasurableReal IntegralLinear.
+  Fubini SequenceSigma MeasurableReal IntegralLinear IntegrableSets.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
-  FiniteSelection IndependentSelection Filtration Freezing IndependentComplements.
+  FiniteSelection IndependentSelection Filtration Martingale Freezing IndependentComplements.
 
 Local Open Scope hierarchy_scope.
 
@@ -305,14 +307,15 @@ Section Doob.
 
   (** * 4. Measurability *)
 
-  Local Notation law := (epushforward sample mu).
-
-  Lemma law_top : law ⊤ <> infty.
-  Proof. exact (of_real_ne_infty _). Qed.
-
+  (** The integral over the second factor is measurable for any finite
+      measure on the first; a point mass keeps the σ-algebra of the
+      sequences free of [X]'s, which the law of [sample] would tie it
+      to, and so lets [doob k] be measured on the σ-algebra of the past
+      at the universes [IsMartingale] needs. *)
   Local Instance measurable_doob_at (k : nat) : IsMeasurableMap (doob_at k).
   Proof.
-    exact (measurable_param_integral law law_top mu (of_real_ne_infty _)
+    exact (measurable_param_integral (pmeasure (dirac (fun _ : nat => 0))) (of_real_ne_infty _)
+             mu (of_real_ne_infty _)
              (fun p => g (splice (fst p) (sample (snd p)) k)) gB
              (fun p => bounded_abs n c g gn gc _)).
   Qed.
@@ -494,6 +497,57 @@ Section Doob.
       apply ap. apply path_forall. intros v. exact (frozen_next y (f k v)).
     Qed.
 
+    (** The martingale property over a set of the past: freeze the
+        past, with the indicator of [A], and integrate out [f k]. *)
+    Lemma doob_step (A : X -> HProp) (a : past_sigma k A)
+      : sint mu A (doob (S k)) = sint mu A (doob k).
+    Proof.
+      pose proof (issigmaalgebra_generated (select_event f (fun _ => true) k)) as sG.
+      pose proof (@measurable_rind _ _ X (past_sigma k) sG A a) as mA.
+      pose proof (@measurable_pair _ _ X R (nat -> R) (past_sigma k) sG _ _ (rind A) (first_terms k)
+                    mA (measurable_past k)) as mW.
+      pose proof (generated_least _ (measurable_select_event f hm _ k) A a) as mAX.
+      set (phi := fun q : (R * (nat -> R)) * R => doob_next (snd (fst q), snd q) * fst (fst q)).
+      pose proof (measurable_compose (fun q : (R * (nat -> R)) * R => fst q) snd
+                    (IsMeasurableMap0 := measurable_fst) (IsMeasurableMap1 := measurable_snd)) as m0.
+      pose proof (measurable_pair (fun q : (R * (nat -> R)) * R => snd (fst q)) snd
+                    (IsMeasurableMap0 := m0) (IsMeasurableMap1 := measurable_snd)) as mp.
+      pose proof (measurable_compose (fun q : (R * (nat -> R)) * R => (snd (fst q), snd q)) doob_next
+                    (IsMeasurableMap0 := mp) (IsMeasurableMap1 := measurable_doob_next)) as m1.
+      pose proof (measurable_compose (fun q : (R * (nat -> R)) * R => fst q) fst
+                    (IsMeasurableMap0 := measurable_fst) (IsMeasurableMap1 := measurable_fst)) as m2.
+      pose proof (measurable_real_mult _ _ (IsMeasurableMap0 := m1) (IsMeasurableMap1 := m2)) as mphi.
+      assert (e1 : forall x, doob (S k) x * rind A x = phi ((rind A x, first_terms k x), f k x)).
+      { intros x. unfold phi, doob_next; cbn. apply (ap (fun t => t * rind A x)).
+        apply doob_at_agree. intros j l. unfold sample, seq_update.
+        destruct (dec (j = k)) as [e | e]; [exact (ap (fun i => f i x) e) |].
+        unfold first_terms. rewrite splice_below; [reflexivity |].
+        destruct (equiv_leq_lt_or_eq (leq_pred' l)) as [l' | l']; [exact l' | destruct (e l')]. }
+      pose proof (transport (fun h => IsIntegrable mu h) (path_forall _ _ e1)
+                    (integrable_mult_rind mu (doob (S k)) A mAX)) as i.
+      unfold sint. rewrite (path_forall _ _ e1).
+      refine (freeze P f hm hi (fun _ => true) k k (leaves_out_ge _ k k (leq_refl k))
+                (fun x => (rind A x, first_terms k x)) mW phi mphi i @ _).
+      apply ap. apply path_forall. intros x. unfold phi; cbn.
+      rewrite (doob_past k x), (doob_at_step (first_terms k x)).
+      pose proof (measurable_pair (fun _ : X => first_terms k x) (f k)
+                    (IsMeasurableMap0 := measurable_const_any (first_terms k x))
+                    (IsMeasurableMap1 := hm k)) as mq.
+      pose proof (measurable_compose (fun v => (first_terms k x, f k v)) doob_next
+                    (IsMeasurableMap0 := mq) (IsMeasurableMap1 := measurable_doob_next)) as mv.
+      rewrite Rmult_comm, <- (integral_scal mu (rind A x) (fun v => doob_next (first_terms k x, f k v))).
+      apply ap. apply path_forall. intros v. exact (Rmult_comm _ _).
+    Qed.
+
   End Step.
+
+  (** * 6. The martingale *)
+
+  Global Instance ismartingale_doob : IsMartingale mu (fun k => past_sigma k) doob.
+  Proof.
+    constructor.
+    - constructor; [exact measurable_doob_sigma | exact _].
+    - exact doob_step.
+  Qed.
 
 End Doob.
