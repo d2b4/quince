@@ -37,6 +37,15 @@ entry when the tool is fixed so that the trap is gone.
 - `pose proof t.2` for `t : Qpos` states `(fun e => 0 < e) t.1`, a
   beta-redex `linarith` does not read ("no certificate from the order
   hypotheses"); cast it, `pose proof (t.2 : 0 < t.1)` (2026-10-23).
+- A function written inside `refine (tr (fun x => 2 * (c / 3 * phi x) - c / 3; ...))`
+  keeps its `Plus`, `Mult` and `One` instances as shelved evars, which
+  print as the usual operations, so `linarith` sees atoms other than the
+  hypotheses' and finds "no certificate". `pose (h := (fun x => ...) :
+  X -> R)` first, then `refine (tr (h; ...)); unfold h` (2026-10-24).
+- A `destruct` of a pair with no `as` names its parts `fst` and `snd`,
+  which then shadow the projections in later terms ("Illegal
+  application ... The expression fst of type ..."); name them
+  (2026-10-24).
 
 ## ring_paths and field_paths
 
