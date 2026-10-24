@@ -10,9 +10,13 @@
     [g (f ·)], and [|Z_{k+1} - Z_k| ≤ c k] pointwise, since the two
     splices differ only at [k]. [Z_k] is a function of the first [k]
     variables ([doob_past]), measurable by Fubini ([measurable_doob_at]),
-    and the σ-algebras of the first [k] variables are a filtration. The
-    martingale property, by the freezing lemma, is not yet here
-    (backlog 2026-10-23).
+    and the σ-algebras of the first [k] variables are a filtration; it
+    is bounded, so integrable ([integrable_doob]). Every composite of
+    [g] is measured on a product ([measurable_g_splice_prod]), so that
+    one universe instance of [g]'s measurability serves all of them.
+    The martingale property, by the freezing lemma, is not yet here:
+    Freezing's [freeze] cannot take a sequence-valued [W] (known defect
+    S6-22 in the concept map).
 
     Original, following van Handel, Probability in High Dimension (APC
     550 notes, Princeton, version of 2016-12-21), section 3.2, the proof
@@ -106,6 +110,16 @@ Lemma measurable_const_at `{Univalence} `{ExcludedMiddle} {Z : Type} `{IsSigmaAl
   (c : R) : IsMeasurableMap (fun _ : Z => c).
 Proof.
   intros V mV. destruct (LEM (V c) _) as [v | v].
+  - exact (measurable_ext ⊤ _ (fun _ _ => v) (fun _ _ => tt) measurable_top).
+  - refine (measurable_ext ⊥ _ (fun _ e => Empty_rec e) _ measurable_bot).
+    intros x w. exact (v w).
+Qed.
+
+(** A constant into any σ-algebra, at its universes. *)
+Lemma measurable_const_any `{Univalence} `{ExcludedMiddle} {Z A : Type} `{IsSigmaAlgebra Z}
+  `{Measurable A} (a : A) : IsMeasurableMap (fun _ : Z => a).
+Proof.
+  intros V mV. destruct (LEM (V a) _) as [v | v].
   - exact (measurable_ext ⊤ _ (fun _ _ => v) (fun _ _ => tt) measurable_top).
   - refine (measurable_ext ⊥ _ (fun _ e => Empty_rec e) _ measurable_bot).
     intros x w. exact (v w).
@@ -210,14 +224,27 @@ Section Doob.
   Local Instance measurable_sample : IsMeasurableMap sample
     := measurable_into_seq sample hm.
 
+  (** Every composite of [g] here is measured on a product, as in
+      [measurable_doob_at]: [g] after a map from [X] itself would fix
+      the universes of [mg] below those a product needs. *)
+  Local Instance measurable_g_splice_prod (k : nat)
+    : IsMeasurableMap (fun p : (nat -> R) * X => g (splice (fst p) (sample (snd p)) k)).
+  Proof.
+    assert (ms : IsMeasurableMap (fun p : (nat -> R) * X => splice (fst p) (sample (snd p)) k)).
+    { apply measurable_into_seq. intros j. unfold splice. destruct (dec (j < k)%nat).
+      - exact (measurable_compose fst (fun h : nat -> R => h j)
+                 (IsMeasurableMap0 := measurable_fst) (IsMeasurableMap1 := measurable_coord j)).
+      - exact (measurable_compose snd (f j) (IsMeasurableMap0 := measurable_snd)). }
+    exact (measurable_compose (fun p : (nat -> R) * X => splice (fst p) (sample (snd p)) k) g).
+  Qed.
+
   Local Instance measurable_g_splice (y : nat -> R) (k : nat)
     : IsMeasurableMap (fun w => g (splice y (sample w) k)).
   Proof.
-    assert (ms : IsMeasurableMap (fun w => splice y (sample w) k)).
-    { apply measurable_into_seq. intros j. unfold splice. destruct (dec (j < k)%nat).
-      - exact (measurable_real_const _).
-      - exact (hm j). }
-    exact (measurable_compose (fun w => splice y (sample w) k) g).
+    pose proof (measurable_pair (fun _ : X => y) idmap (IsMeasurableMap0 := measurable_const_any y)
+                  (IsMeasurableMap1 := measurable_idmap)) as mp.
+    exact (measurable_compose (fun w => (y, w)) _ (IsMeasurableMap0 := mp)
+             (IsMeasurableMap1 := measurable_g_splice_prod k)).
   Qed.
 
   Local Instance integrable_g_splice (y : nat -> R) (k : nat)
@@ -281,13 +308,6 @@ Section Doob.
 
   Local Instance measurable_doob_at (k : nat) : IsMeasurableMap (doob_at k).
   Proof.
-    assert (ms : IsMeasurableMap (fun p : (nat -> R) * X => splice (fst p) (sample (snd p)) k)).
-    { apply measurable_into_seq. intros j. unfold splice. destruct (dec (j < k)%nat).
-      - exact (measurable_compose fst (fun h : nat -> R => h j)
-                 (IsMeasurableMap0 := measurable_fst) (IsMeasurableMap1 := measurable_coord j)).
-      - exact (measurable_compose snd (f j) (IsMeasurableMap0 := measurable_snd)). }
-    pose proof (measurable_compose (fun p : (nat -> R) * X => splice (fst p) (sample (snd p)) k) g)
-      as mF.
     exact (measurable_param_integral law law_top mu (of_real_ne_infty _)
              (fun p => g (splice (fst p) (sample (snd p)) k)) gB
              (fun p => bounded_abs n c g gn gc _)).
@@ -346,5 +366,12 @@ Section Doob.
     exact (@measurable_compose X (nat -> R) R (past_sigma k) _ _ (first_terms k) (doob_at k)
              (measurable_past k) _).
   Qed.
+
+  Local Instance measurable_doob (k : nat) : IsMeasurableMap (doob k)
+    := @measurable_compose _ _ _ _ _ _ sample (doob_at k) measurable_sample (measurable_doob_at k).
+
+  Local Instance integrable_doob (k : nat) : IsIntegrable mu (doob k)
+    := @integrable_bounded _ _ X _ _ P _ (doob k) (measurable_doob k) gB
+         (fun x => doob_at_bounded k (sample x)).
 
 End Doob.

@@ -224,13 +224,10 @@ maintain status columns. Pitfalls met while proving are in
   to `OrderTheory/Cardinal`. When switching a file off such a module,
   expect `Arguments` and instance differences, and write the relation
   as `(R := lt)`.
-- 2026-10-23: section 6's Concentration (b2a2) is partial.
-  `Probability/DoobMartingale` holds the Doob martingale's definition,
-  endpoints, increments, measurability of `doob_at` and the filtration
-  of the first `k` variables. Adding the ambient instance
-  `measurable_doob (k) : IsMeasurableMap (doob k) := measurable_compose
-  sample (doob_at k)` and `integrable_doob` made the file's compile run
-  past two minutes (stopped; not located further). Section 5, the
-  martingale property, and `Probability/McDiarmid` are drafted in
-  `docs/hints/06-probability.md`, never compiled. Locate the hang by
-  truncated copies first.
+- 2026-10-23: section 6's Concentration (b2a2) is partial and blocked
+  by known defect S6-22 (`Freezing.freeze` cannot take a
+  sequence-valued `W`). `Probability/DoobMartingale` holds sections 1
+  to 4 with `measurable_doob` and `integrable_doob`; the earlier hang
+  adding them was a universe clash, fixed by measuring every composite
+  of `g` on a product. Section 5 and `Probability/McDiarmid` are drafted
+  in `docs/hints/06-probability.md`; resume after S6-22.

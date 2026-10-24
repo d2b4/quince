@@ -139,6 +139,22 @@ entry when the tool is fixed so that the trap is gone.
   = e`. `R` is a `Monomorphic Axiom` for the same reason: polymorphic,
   each `R@{u}` was a different type (2026-10-21; `proofs.md` forbids
   new generic `Add Ring` sections).
+- A section variable's universes are fixed for the whole section, but
+  each lemma's constraints on them stay with that lemma, so two lemmas
+  can each check and a third that uses both fail with a universe
+  inconsistency or a hang in instance search. In
+  `Probability/DoobMartingale` a measurable `g` on sequences, composed
+  with a map from `X`, set its σ-algebra's universe equal to `X`'s, and
+  composed with a map from a product set it above; a lemma using both
+  hung. Route every composite through one shape (there, the product) and
+  give instances by name to see the inconsistency instead of a timeout
+  (2026-10-23).
+- A σ-algebra generated and then used by induction (`measurable_into_seq`,
+  `measurable_pair` from a generated source) sits one universe above the
+  σ-algebra the induction lands in. A lemma that needs its `Y` below the
+  ambient σ-algebra of `X` (as `Freezing.freeze` does, through
+  `prod_measure_unique`'s choice universe) cannot take a `Y` reached that
+  way from a sub-σ-algebra of `X` (known defect S6-22, 2026-10-23).
 
 ## Instance search
 
@@ -340,6 +356,11 @@ entry when the tool is fixed so that the trap is gone.
   with the same imports did not see it ("The reference
   improper_left_Rpower_to was not found"). Start the new state with
   `force_restart`, or from a file (2026-10-23).
+- `rocq_start` on a file checks the whole file, so a slow or broken
+  proof below the target makes it time out. Copy the file's text up to
+  the target into a scratch file inside the repository (the server
+  refuses paths outside the workspace), start there, and delete the
+  copy before committing (2026-10-23).
 
 ## Other tactics
 

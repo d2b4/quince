@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-23, when Concentration (b2) was split into (b2a1), (b2a2) and (b2b) and (b2a1) landed (the freezing lemma). Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-23, when known defect S6-22 (the freezing lemma cannot take a sequence-valued past) was recorded, blocking Concentration (b2a2). Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -222,7 +222,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Concentration (a): sub-Gaussian random variables; Hoeffding's lemma; Hoeffding's inequality for sums of independent bounded variables; the union bound | present | Quince `Analysis/HoeffdingBound`, `Probability/SubGaussian`, `IndependentSeqSimple`, `IndependentSeqNonneg`, `IndependentBlock`, `Hoeffding`, `Probability/UnionBound`; under `ExcludedMiddle`; original, Boucheron, Lugosi and Massart, *Concentration Inequalities* (2013), and Vershynin, *High-Dimensional Probability* (2018), chapter 2 |
 | Concentration (b1): the Azuma-Hoeffding inequality for martingales with bounded differences | present | `Probability/MartingaleDifference` (the conditional form of Hoeffding's lemma), `Probability/Azuma` (`Y n - Y 0` sub-Gaussian; the Azuma-Hoeffding and Azuma inequalities); under Univalence and `ExcludedMiddle`; original, following Williams, exercise E14.2 |
 | Concentration (b2a1): the freezing lemma: for `W` measurable for the σ-algebra of a selection of an independent sequence leaving out `f j`, the law of `(W, f j)` is the product of the laws, and `E φ (W, f j) = E_x E_w φ (W x, f j w)`; split 2026-10-23 | present | Quince `Measure/MeasureAgree`, `Probability/Freezing`; under `ExcludedMiddle` and `HasTrChoice 0 nat`; original, following van Handel's APC 550 notes (2016), section 3.2; [hint](hints/06-probability.md) |
-| Concentration (b2a2): McDiarmid's bounded-differences inequality with Azuma's constant `exp (-t² / (2 Σ cᵢ²))`, through the Doob martingale of a function of independent variables | absent | Original, following Vershynin, *High-Dimensional Probability* (2018), Theorem 2.9.1, and van Handel's APC 550 notes (2016), Theorem 3.11; needs (b1) and (b2a1); started in Quince `Probability/DoobMartingale` (backlog 2026-10-23); [hint](hints/06-probability.md) |
+| Concentration (b2a2): McDiarmid's bounded-differences inequality with Azuma's constant `exp (-t² / (2 Σ cᵢ²))`, through the Doob martingale of a function of independent variables | absent | Original, following Vershynin, *High-Dimensional Probability* (2018), Theorem 2.9.1, and van Handel's APC 550 notes (2016), Theorem 3.11; needs (b1) and (b2a1); started in Quince `Probability/DoobMartingale`, blocked by S6-22; [hint](hints/06-probability.md) |
 | Concentration (b2b): McDiarmid's inequality with the sharp constant `exp (-2t² / Σ cᵢ²)`, through predictable bounds on the increments | absent | Original, following van Handel's APC 550 notes (2016), Corollary 3.9 and Theorem 3.11; needs (b2a2); [hint](hints/06-probability.md) |
 | Concentration (c): Bernstein's inequality for sums of independent bounded variables, through the sub-exponential moment bound | absent | Original, following Vershynin, *High-Dimensional Probability* (2018), Theorem 2.8.4 and Exercises 2.8.5–2.8.6; needs (a) and defect S5-8's series `exp`; [hint](hints/06-probability.md) |
 | Convergence in distribution (a): weak convergence of laws on `R` against bounded continuous test functions; the continuous mapping theorem; distribution functions converge at continuity points of the limit | present | Quince `Probability/Ramp`, `WeakConvergence` (pointwise convergence gives convergence in distribution), `WeakDistribution`; under Univalence and `ExcludedMiddle`; original, Avigad, Hölzl and Serafin, arXiv 1405.7012v3, section 4.1, for the statements; split 2026-10-21 |
@@ -733,5 +733,26 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open. S9-6 and S9-7, the findings of the section 9 review of
-2026-10-23, were fixed on 2026-10-23.
+S9-6 and S9-7, the findings of the section 9 review of 2026-10-23,
+were fixed on 2026-10-23.
+
+**S6-22.** `Probability/Freezing`'s `freeze`, `freeze_swap` and
+`freeze_r` (b2a1) cannot be applied to a `W` valued in sequences, or
+in any space whose σ-algebra is generated and whose maps are shown
+measurable by induction (found 2026-10-23, building (b2a2)). The
+statement puts `Y`'s σ-algebra strictly below `X`'s:
+`ProductUnique.prod_measure_unique` takes the factors' σ-algebras below
+its choice universe, and `freeze_law` sets that universe equal to `X`'s
+σ-algebra, since the law of `(W, f j)` is a pushforward from `X`. A `W`
+measurable for the past's σ-algebra by `SequenceSigma.measurable_into_seq`
+puts `Y`'s σ-algebra above the past's, which is above `X`'s. Splitting
+the choice hypothesis in two does not help (both universes still equal
+`X`'s σ-algebra). Gains: the Doob martingale's martingale property, so
+(b2a2) and (b2b), and every later use of freezing with a vector-valued
+past. Fix, one batch: restate `freeze_law` and `freeze` through
+`MeasureUnique.measure_unique_pi`, which needs no choice and gives
+agreement on the rectangles' σ-algebra read one universe up, with
+`φ`'s measurability asked at both readings (a concrete `φ` proves it
+once, universe-polymorphically); check it by applying `freeze_r` to
+`DoobMartingale`'s `others` and `frozen y`, as the
+[hint](hints/06-probability.md)'s section 5 draft does.
