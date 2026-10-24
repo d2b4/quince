@@ -137,6 +137,10 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Topology/Dyadic.v` | original [123] |
 | `theories/Topology/UrysohnStages.v` | original over `Topology/Normal`, `Dyadic` and `Hierarchy/DependentChoice` [124] |
 | `theories/Topology/Urysohn.v` | original over `Topology/UrysohnStages` and `DistSet` [122] |
+| `theories/Topology/RealSpace.v` | original over `Topology/RealContinuous`; `continuous_of_level_sets` moved from `Urysohn` [125] |
+| `theories/Topology/Subspace.v` | original over `Topology/Interior` [126] |
+| `theories/Topology/TietzeStep.v` | original over `Topology/Urysohn` and `Subspace` [127] |
+| `theories/Topology/Tietze.v` | original over `Topology/TietzeStep`, `RealSpace` and `Analysis/CauchyComplete` [128] |
 | `theories/Algebra/RationalsLocalization.v` | original over `Algebra/LocalizationRec` and `Numbers/OfQ` [76] |
 | `theories/Algebra/RingUnits.v` | original [77] |
 | `theories/Algebra/Convex.v` | original over `Algebra/Submodule` [78] |
@@ -327,3 +331,7 @@ Notes:
 122. (`f` the infimum of the dyadics, continuous through its strict level sets, `{f > a}` a union of the stages' separating opens indexed by `nat * nat`; Badzioch, Theorem 10.1, p. 66, and Lemma 10.2, pp. 66–67, read in the PDF's text and the rendered p. 66; Urysohn's lemma (b), 2026-10-24)
 123. (no statement from a source: dyadic `k / 2^n` as `INR k * half_pow n`, numerators doubled so that a dyadic keeps its value one level up; interleaving two sequences; written for Urysohn's lemma (b), 2026-10-24)
 124. (dyadic `k / 2^n` in place of Badzioch's enumeration of the rationals of `[0, 1]`; each stage carries its separating opens; the stages chosen by `HasDependentChoice (nat * dyadic_stage X)`, the finitely many opens of one stage by induction on the bound; Badzioch, the proof of Theorem 10.1, p. 68, read in the PDF's text; Urysohn's lemma (b), 2026-10-24)
+125. (a real function on any space continuous when its strict level sets are open, and conversely; sums by unions over `R` of meets of level sets; negatives and multiples by composing with maps of `R`; uniform limits, with the uniform bound resized under `ExcludedMiddle` so that the union is indexed by a small type; Badzioch, MTH 427/527 notes (dated 2018-08-07), Proposition 11.6, p. 72, read in the PDF's text; Tietze's theorem (a), 2026-10-24)
+126. (the subspace topology stated through neighbourhoods, since opens of the form `U ∩ A` need a choice of `U` for each member of a union; restrictions continuous; a subset of a closed `A` closed in `A` closed in `X`, under `PropResizing` through `Interior.open_of_neighborhood`; no statement from a source beyond Badzioch's "closed subspace" in 11.1, p. 71; Tietze's theorem (a), 2026-10-24)
+127. (the two closed level sets of `g` on `A` separated by Urysohn's lemma, `h = 2 (c/3) φ - c/3`; Badzioch, Lemma 11.7, p. 72, read in the PDF's text, the proof there left to the reader; Tietze's theorem (a), 2026-10-24)
+128. (the partial sums as the sequence, chosen by `HasDependentChoice (nat * (X -> R))`, within `(2/3)^n` of `f` on `A` and bounded by `1 - (2/3)^n`; their pointwise limit by `R_complete`, uniform, so continuous; the range `[-1, 1]` in place of Badzioch's `[a, b]`; Badzioch, Theorem 11.1, p. 71, and its proof, p. 73, read in the PDF's text; Tietze's theorem (a), 2026-10-24)

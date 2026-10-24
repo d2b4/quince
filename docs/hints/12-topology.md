@@ -838,6 +838,22 @@ in `DistSet`; `urysohn` with the statement above, the hypothesis at
 were fetched from the `www.nsm.buffalo.edu` host; `nsm.buffalo.edu`
 without `www` did not resolve this session.
 
+**Landed Tietze (a), 2026-10-24.** The map row is split into (a),
+bounded, and (b), unbounded (11.8). `Topology/Subspace` defines
+`open_sub` through neighbourhoods, not as the shape above: the trace
+form `merely {U & ...}` needs a choice of `U` for each member of a
+union, or a union indexed by the opens of `X`, one universe up.
+`closed_of_closed_sub` takes `PropResizing` for
+`Interior.open_of_neighborhood`. `Topology/RealSpace` has the level-set
+criterion (moved from `Urysohn`), sums, negatives, multiples and
+`continuous_uniform_lim` with one `n` for each `e`. `TietzeStep` has
+`tietze_step` with the statement above; `Tietze` has `tietze_bounded`
+with the statement above plus `PropResizing`. The partial sums, not the
+steps, are the chosen sequence. Left for (b): products of continuous
+real functions on any space (composition with maps of `R`, as
+`RealContinuousMult` does on a metric space, now that `RealSpace` has
+sums), and the homeomorphism `t ↦ t / (1 + |t|)` of `R` with `(-1, 1)`.
+
 ## Stone's representation theorem
 
 **Statements.** Gehrke and van Gool, arXiv:2203.03286v5:

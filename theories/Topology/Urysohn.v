@@ -10,20 +10,19 @@
     [k / 2^n < a], and for [0 ≤ a] the set [{a < f}] is the union of the
     [W_{k/2^n}] with [a < k / 2^n]: both unions are indexed by
     [nat * nat]. A real function whose strict sublevel and superlevel
-    sets are open is continuous ([continuous_of_level_sets]).
+    sets are open is continuous (RealSpace's [continuous_of_level_sets]).
 
     Original, following Badzioch, MTH 427/527 Introduction to Topology I
     (lecture notes, University at Buffalo, dated 2018-08-07): Theorem
     10.1 (p. 66), Lemma 10.2 (pp. 66-67) and the proof of 10.1 (p. 68).
 
     Contents:
-    1. Continuity from strict level sets
-    2. The function of a sequence of stages
-    3. Urysohn's lemma
+    1. The function of a sequence of stages
+    2. Urysohn's lemma
 
     Layer: Topology.
     Dependencies: Space, Compact, Metric, RealMetric, DistSet, Normal,
-    Dyadic, UrysohnStages; Numbers Linarith; Reals Axioms, Derived,
+    Dyadic, UrysohnStages, RealSpace; Numbers Linarith; Reals Axioms, Derived,
     Ring, Order, Inequalities, Abs, Dist, Completeness; Analysis
     IntervalCover; Hierarchy Operations, Notations, HPropLattice,
     Subsets, DependentChoice; HoTT Basics, Types, Truncations,
@@ -38,40 +37,11 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import IntervalCover.
 From Quince.Topology Require Import Space Compact Metric RealMetric DistSet Normal Dyadic
-  UrysohnStages.
+  UrysohnStages RealSpace.
 
 Local Open Scope hierarchy_scope.
 
-(** * 1. Continuity from strict level sets *)
-
-Section LevelSets.
-
-  Context `{Univalence} {X : Type} `{IsTopology X}.
-
-  #[local] Existing Instance open_R.
-
-  (** An open of [R] is a union of intervals [(c - e, c + e)], so its preimage is a union of
-      meets of the two level sets. *)
-  Lemma continuous_of_level_sets (g : X -> R)
-    (hlt : forall a, is_open (fun x => Build_HProp (g x < a)))
-    (hgt : forall a, is_open (fun x => Build_HProp (a < g x)))
-    : IsContinuous g.
-  Proof.
-    intros V oV.
-    pose (I := {ce : R * R & subset (ball Rdist (fst ce) (snd ce)) V}).
-    refine (open_of_cover (preimage g V)
-              (fun i : I => (fun x => Build_HProp (fst i.1 - snd i.1 < g x))
-                            ⊓ (fun x => Build_HProp (g x < fst i.1 + snd i.1))) _ _ _).
-    - intros i. apply open_meet; [apply hgt | apply hlt].
-    - intros [[c e] s] x [h1 h2]. apply s. cbn in *. unfold Rdist.
-      apply Rabs_def1; linarith.
-    - intros x v. pose proof (fst (open_metric_iff Rdist V) oV (g x) v) as h.
-      strip_truncations. destruct h as [e [pe s]]. refine (tr (((g x, e); s); _)).
-      cbn. split; linarith.
-  Qed.
-
-End LevelSets.
-
+(** * 1. The function of a sequence of stages *)
 
 Section DyadicInf.
 
@@ -235,6 +205,8 @@ Section DyadicInf.
 
 End DyadicInf.
 
+
+(** * 2. Urysohn's lemma *)
 
 Section Urysohn.
 
