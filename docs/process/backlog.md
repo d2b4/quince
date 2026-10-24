@@ -107,11 +107,6 @@ maintain status columns. Pitfalls met while proving are in
   and after `Algebra/AbHom` gained two homomorphism lemmas, and after
   `Numbers/Int`'s group instance gained a universe, with the same
   remedy.
-- 2026-10-23: `pairs_map` and `for_all_pairs_map` are copied in
-  `Numbers/FourierMotzkin` and `Optimization/ListBounds`
-  (`scripts/duplicate_names.txt`). Since `Hierarchy/` gained lists
-  (`0e231ae`) this is no longer an owner decision: it is known defect
-  S14-5 (review of section 14, 2026-10-24), whose fix removes this line.
 - 2026-10-23: `make verify`'s `dune build -j8` was killed (signal KILL)
   under a session memory cap when an import change to
   `Combinatorics/FiniteSum` rebuilt most of the library; `dune build -j3`

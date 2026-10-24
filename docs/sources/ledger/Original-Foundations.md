@@ -241,6 +241,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Hierarchy/DependentChoice.v` | original [161] |
 | `theories/Hierarchy/ClassicalOrderedField.v` | original [162] |
 | `theories/Hierarchy/LatticeHom.v` | original [163] |
+| `theories/Hierarchy/ListPairs.v` | original [164] |
 
 Notes:
 
@@ -248,7 +249,7 @@ Notes:
 2. (the enumeration `diag_pair` of `nat * nat` by diagonals, the inverse of Cantor's pairing, surjective; `tri`; a range fold split into blocks; the fold over the first `tri D` pairs equal to the fold of row folds, over a commutative monoid)
 3. (folds, sums and products on the kernel's lists; range folds as list folds over `seq`; `sum_fin` over the kernel's `Fin`)
 4. (sums of mapped lists: extensionality under `InList`; under a semiring the pointwise sum, left and right scalar multiples and the constant map, after Mathlib's `List.sum_map_add`, `List.sum_const`)
-5. (`list_concat` on the kernel's lists, its `app` and `list_map` laws, the sum of a flattened list under a monoid; `for_all_app`, once for `Numbers/FourierMotzkin` and `MDP/Pmf`; `flat_map` with its `list_map` and membership laws, once for `Topology/CompactProduct` and `MDP/PmfFunctor`, since S12-7 (2026-10-22))
+5. (`list_concat` on the kernel's lists, its `app` and `list_map` laws, the sum of a flattened list under a monoid; `flat_map` with its `list_map` and membership laws, once for `Topology/CompactProduct` and `MDP/PmfFunctor`, since S12-7 (2026-10-22); `for_all_app` moved to `Hierarchy/ListPairs` by the S14-5 fix, 2026-10-24)
 6. (two laws of the kernel's `list_map2` with truncating defaults: a second-argument map is a `list_map`, a post-composed function factors out)
 7. (the inductive `Permutation` relation on the kernel's lists and the invariance of length, membership, maps, concatenation, reversal and commutative folds; proofs structural so they compute; statement list of Rocq Stdlib `Lists.Permutation`, nothing copied)
 8. (`npow` under `Mult`, `One`, preserved by any map preserving products and one, and its laws under the monoid, semiring and ordered-ring classes; shapes from Mathlib `Monoid.npow` and its `pow_*` lemmas)
@@ -408,3 +409,4 @@ Notes:
 161. (dependent choice as a hypothesis class over a carrier, as `HasTrChoice` is over its index in `Hierarchy/Projective`; its staged form from the class at `nat * A`, and countable choice from that; `Unit` an instance; the principle as the nLab page "dependent choice" (revision of 2025-12-10) states it; for section 12's Baire category theorem, 2026-10-24)
 162. (a constructive ordered field with a decidable `<` an `IsOrderedField`: the apartness from zero decided through `<`, the inverse the reciprocal there and zero elsewhere, `≤` products from `PseudoOrderedRing.pseudo_mult_nonneg`, trichotomy by deciding both strict orders and tightness; under `ExcludedMiddle` every constructive ordered field; the converse of `Hierarchy/DecidablePseudoOrder`; for S2-13, 2026-10-24)
 163. (bounded-lattice homomorphisms, which preserve complements between Boolean algebras; finite meets along a list, of which `Topology/CompactProductTop`'s meets of subsets are now the instance at `X -> HProp`; the Boolean prime ideal theorem as the hypothesis class `HasPrimeFilters`, a family with nonzero finite meets sent to `true` by a homomorphism into `Bool`, shared with section 27's Hahn–Banach (b); Gehrke and van Gool, arXiv:2203.03286v5, Lemma 3.9 and Theorem 3.10, p. 54, read on the rendered page; Stone's representation theorem (a), 2026-10-24; finite joins along a list, dually, of which `Topology/Ultrafilter`'s joins of subsets are now the instance, with Stone's representation theorem (b), 2026-10-24)
+164. (`for_all` across implication, pairs, concatenation and `list_map`, both ways; `pairs_map f xs ys` with `for_all` across it; `fin_list`, the entries of a `Fin m`-indexed family, last first, with `for_all` and membership read back; one copy of what `Numbers/FourierMotzkin`, `Optimization/ListBounds` and `Farkas`, `Combinatorics/ListConcat` and `Tensor/ExteriorWords` each kept, by the S14-5 fix, 2026-10-24)

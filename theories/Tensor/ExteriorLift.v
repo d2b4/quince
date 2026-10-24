@@ -29,14 +29,14 @@
     Alternating, MultilinearExpand, Multilinear; Algebra AlgebraOver,
     IdealGenerated, SubgroupGenerated, QuotientModule, QuotientRing,
     KernelImage, Module, ModuleHom, RingHom; Hierarchy Operations,
-    Notations, Monoid, Ring, FinSets, List; HoTT Basics, Types,
+    Notations, Monoid, Ring, FinSets, List, ListPairs; HoTT Basics, Types,
     Truncations, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
 From Quince.Hierarchy Require Import List ListTheory FinSets Operations
-  Notations Monoid Ring.
+  Notations Monoid Ring ListPairs.
 From Quince.Algebra Require Import Module ModuleHom RingHom KernelImage SubgroupGenerated IdealGenerated
   QuotientRing QuotientModule AlgebraOver.
 From Quince.Tensor Require Import FreeModuleOn FreeModuleOnRec FreeAlgebra TensorAlgebra ExteriorAlgebra
@@ -149,17 +149,17 @@ Section Lift.
   Qed.
 
   Lemma ealg_wedge_word (k : nat) (v : Fin k -> M)
-    : ealg_wedge k v = ealg_class M (talg_word M (wlist k v)).
+    : ealg_wedge k v = ealg_class M (talg_word M (reverse (fin_list k v))).
   Proof.
     induction k as [| k IH]; [reflexivity |].
-    cbn [ealg_wedge wlist]. rewrite IH, talg_word_app, (ringhom_mult (ealg_class M)).
+    cbn [ealg_wedge fin_list]. rewrite reverse_cons, IH, talg_word_app, (ringhom_mult (ealg_class M)).
     reflexivity.
   Qed.
 
   (** The universal property: the lift takes the value of [g]. *)
   Theorem ealg_lift_wedge (v : Fin n -> M) : ealg_lift (ealg_wedge n v) = g v.
   Proof.
-    rewrite ealg_wedge_word. exact (fa_lift_word _ @ wapp_wlist n g v).
+    rewrite ealg_wedge_word. exact (fa_lift_word _ @ ap (wapp n g) (reverse_reverse _) @ wapp_fin_list n g v).
   Qed.
 
 End Lift.

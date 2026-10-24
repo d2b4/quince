@@ -17,7 +17,7 @@
     proved; the procedure is computed in Gallina over [Q].
 
     Contents:
-    1. Lists: Boolean filter, pairwise maps, Boolean existence
+    1. Lists: Boolean filter, Boolean existence
     2. The elimination step and its soundness
     3. Elimination of every variable; [fm_refute] and its soundness
     4. Examples
@@ -25,7 +25,7 @@
     Layer: Numbers.
     Dependencies: Int, Rationals, RationalsOrder,
     RationalsOrderedField, RationalsReduce, LinearForm, LinearConstraint,
-    Combinatorics ListConcat, Hierarchy
+    Hierarchy ListPairs,
     Operations, Notations, Orders, OrderedRing, OrderedField,
     HoTT Basics, Types, Spaces.Nat, Hierarchy List.
 
@@ -34,8 +34,7 @@
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListTheory Operations Notations
   Orders.
-From Quince.Hierarchy Require Import OrderedRing OrderedField.
-From Quince.Combinatorics Require Import ListConcat.
+From Quince.Hierarchy Require Import OrderedRing OrderedField ListPairs.
 From Quince.Numbers Require Import Int Rationals RationalsOrder RationalsOrderedField
   RationalsReduce.
 From Quince.Numbers Require Import LinearForm LinearConstraint.
@@ -48,13 +47,6 @@ Fixpoint list_filterb {A : Type} (f : A -> Bool) (l : list A) : list A :=
   match l with
   | nil => nil
   | x :: l' => if f x then x :: list_filterb f l' else list_filterb f l'
-  end.
-
-(** All pairs [f x y] for [x] in [xs] and [y] in [ys]. *)
-Fixpoint pairs_map {A B C : Type} (f : A -> B -> C) (xs : list A) (ys : list B) : list C :=
-  match xs with
-  | nil => nil
-  | x :: xs' => list_map (f x) ys ++ pairs_map f xs' ys
   end.
 
 Fixpoint list_existsb {A : Type} (f : A -> Bool) (l : list A) : Bool :=
@@ -75,26 +67,6 @@ Section ListLemmas.
               | true => fun e => _ | false => fun _ => _ end idpath).
       + exact ((e, px), IH pl).
       + exact (IH pl).
-  Qed.
-
-  Lemma for_all_weaken {A : Type} (P Q : A -> Type) (k : forall x, P x -> Q x) (l : list A)
-    (h : for_all P l) : for_all Q l.
-  Proof.
-    induction l as [| x l IH]; cbn in *.
-    - exact tt.
-    - exact (k x (fst h), IH (snd h)).
-  Qed.
-
-  Lemma for_all_pairs_map {A B C : Type} (P : A -> Type) (Q : B -> Type) (R : C -> Type)
-    (f : A -> B -> C) (k : forall x y, P x -> Q y -> R (f x y))
-    (xs : list A) (ys : list B) (hx : for_all P xs) (hy : for_all Q ys)
-    : for_all R (pairs_map f xs ys).
-  Proof.
-    induction xs as [| x xs IH].
-    - exact tt.
-    - exact (for_all_app R _ _
-               (for_all_list_map Q R (f x) (fun y => k x y (fst hx)) ys hy)
-               (IH (snd hx))).
   Qed.
 
   Lemma list_existsb_for_all {A : Type} (P : A -> Type) (f : A -> Bool)

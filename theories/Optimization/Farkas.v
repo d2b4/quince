@@ -25,15 +25,16 @@
     Dependencies: Optimization LinearCone, FourierMotzkinStep,
     FourierMotzkinExtend; Numbers Linarith; LinearAlgebra DotProduct;
     Algebra Module, FreeModule, Matrix, MatrixRing, MatrixTranspose,
-    CRingTactic; Hierarchy Operations, Notations, Orders, Monoid, Ring,
-    Field, DecField, OrderedRing, OrderedField, FinSets, List; HoTT
-    Basics, Types.
+    CRingTactic; Hierarchy ListPairs, Operations, Notations, Orders,
+    Monoid, Ring, Field, DecField, OrderedRing, OrderedField, FinSets,
+    List; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List ListTheory FinSets Operations
-  Notations Orders Monoid Ring Field DecField OrderedRing OrderedField.
+  Notations Orders Monoid Ring Field DecField OrderedRing OrderedField
+  ListPairs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing MatrixTranspose
   CRingTactic.
@@ -90,31 +91,6 @@ Section Farkas.
   Qed.
 
   (** * 2. The rows of a matrix, and certificates as vectors *)
-
-  (** The list [f (m - 1), ..., f 0]. *)
-  Fixpoint fin_list {X : Type} (m : nat) : (Fin m -> X) -> list X :=
-    match m with
-    | O => fun _ => nil
-    | S m => fun f => f (inr tt) :: fin_list m (fun k => f (inl k))
-    end.
-
-  Example fin_list_two {X : Type} (f : Fin 2 -> X)
-    : fin_list 2 f = f (inr tt) :: f (inl (inr tt)) :: nil := idpath.
-
-  Lemma for_all_fin_list {X : Type} (P : X -> Type) (m : nat) (f : Fin m -> X)
-    (h : for_all P (fin_list m f)) (i : Fin m) : P (f i).
-  Proof.
-    induction m as [| m IH]; [destruct i |].
-    destruct i as [i | []]; [exact (IH _ (snd h) i) | exact (fst h)].
-  Qed.
-
-  Lemma inlist_fin_list {X : Type} (m : nat) (f : Fin m -> X) (r : X)
-    (h : InList r (fin_list m f)) : {i : Fin m & f i = r}.
-  Proof.
-    induction m as [| m IH]; [destruct h |].
-    destruct h as [e | h]; [exact (inr tt; e) |].
-    destruct (IH _ h) as [i e]. exact (inl i; e).
-  Qed.
 
   Definition matrix_rows {m n : nat} (A : matrix (R := F) m n) (b : fvec m) (i : Fin m)
     : RowF n := (A i, b i).

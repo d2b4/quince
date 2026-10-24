@@ -20,15 +20,16 @@
     Layer: Optimization.
     Dependencies: Optimization LinearCone, ListBounds; Numbers Linarith;
     LinearAlgebra DotProduct; Algebra Module, FreeModule, CRingTactic;
-    Hierarchy Operations, Notations, Orders, Monoid, Ring, Field,
-    DecField, OrderedRing, OrderedField, FinSets, List; HoTT Basics,
+    Hierarchy ListPairs, Operations, Notations, Orders, Monoid, Ring,
+    Field, DecField, OrderedRing, OrderedField, FinSets, List; HoTT Basics,
     Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List ListTheory FinSets Operations
-  Notations Orders Monoid Ring Field DecField OrderedRing OrderedField.
+  Notations Orders Monoid Ring Field DecField OrderedRing OrderedField
+  ListPairs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule CRingTactic.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -123,7 +124,7 @@ Section Step.
     : for_all (fun r' => in_cone (in_list L) (row_extend r')) (fm_zero L).
   Proof.
     induction L as [| r L IH]; cbn; [exact tt |].
-    pose proof (for_all_impl _ _ (fun w => in_cone_cons L r _) _ IH) as IH'.
+    pose proof (for_all_weaken _ _ (fun w => in_cone_cons L r _) _ IH) as IH'.
     destruct (ordered_field_trichotomy (row_last r) 0) as [[k | k] | k]; try exact IH'.
     refine (_, IH').
     refine (transport (in_cone (in_list (r :: L))) _ (cone_of_mem _ r (inl idpath))).
@@ -134,7 +135,7 @@ Section Step.
     : for_all (fun p => prod (InList p L) (0 < row_last p)) (fm_pos L).
   Proof.
     induction L as [| r L IH]; cbn; [exact tt |].
-    pose proof (for_all_impl _ _ (fun w (q : prod (InList w L) _) => (inr (fst q) : InList w (r :: L), snd q)) _ IH) as IH'.
+    pose proof (for_all_weaken _ _ (fun w (q : prod (InList w L) _) => (inr (fst q) : InList w (r :: L), snd q)) _ IH) as IH'.
     destruct (ordered_field_trichotomy (row_last r) 0) as [[k | k] | k]; try exact IH'.
     exact ((inl idpath, k), IH').
   Qed.
@@ -143,7 +144,7 @@ Section Step.
     : for_all (fun q => prod (InList q L) (row_last q < 0)) (fm_neg L).
   Proof.
     induction L as [| r L IH]; cbn; [exact tt |].
-    pose proof (for_all_impl _ _ (fun w (q : prod (InList w L) _) => (inr (fst q) : InList w (r :: L), snd q)) _ IH) as IH'.
+    pose proof (for_all_weaken _ _ (fun w (q : prod (InList w L) _) => (inr (fst q) : InList w (r :: L), snd q)) _ IH) as IH'.
     destruct (ordered_field_trichotomy (row_last r) 0) as [[k | k] | k]; try exact IH'.
     exact ((inl idpath, k), IH').
   Qed.
@@ -166,7 +167,7 @@ Section Step.
   Theorem fm_step_cone {n : nat} (L : list (RowF (S n)))
     : for_all (fun r' => in_cone (in_list L) (row_extend r')) (fm_step L).
   Proof.
-    apply for_all_app_join; [exact (fm_zero_cone L) |].
+    apply for_all_app; [exact (fm_zero_cone L) |].
     exact (for_all_pairs_map _ _ _ fm_comb (fm_comb_cone L) _ _ (fm_pos_in L) (fm_neg_in L)).
   Qed.
 

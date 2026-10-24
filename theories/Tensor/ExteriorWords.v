@@ -18,13 +18,13 @@
     Layer: Tensor.
     Dependencies: MultilinearExpand, Alternating, Multilinear; Algebra
     Module, ModuleHom; Hierarchy Operations, Notations, Monoid, Ring,
-    FinSets, List; HoTT Basics, Types.
+    FinSets, List, ListPairs; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List ListTheory FinSets Operations
-  Notations Monoid Ring.
+  Notations Monoid Ring ListPairs.
 From Quince.Algebra Require Import Module ModuleHom.
 From Quince.Tensor Require Import Multilinear Alternating MultilinearExpand.
 
@@ -72,20 +72,14 @@ Section Words.
     exact (IH _ l).
   Qed.
 
-  (** The letters of [v] in order; [ealg_wedge n v] is their word. *)
-  Fixpoint wlist (n : nat) : (Fin n -> M) -> list M
-    := match n with
-       | O => fun _ => nil
-       | S n => fun v => wlist n (fun i => v (inl i)) ++ [v (inr tt)]
-       end.
-
-  Lemma wapp_wlist (n : nat) (g : (Fin n -> M) -> N) (v : Fin n -> M)
-    : wapp n g (reverse (wlist n v)) = g v.
+  (** Read from its head, [fin_list n v] (the letters of [v], last
+      first) gives [g v]; the word [ealg_wedge n v] is its reverse. *)
+  Lemma wapp_fin_list (n : nat) (g : (Fin n -> M) -> N) (v : Fin n -> M)
+    : wapp n g (fin_list n v) = g v.
   Proof.
     revert g v; induction n as [| n IH]; intros g v.
     - exact (ap g (path_forall _ _ (fun i : Fin 0 => match i with end))).
-    - cbn [wlist]. rewrite reverse_app. cbn.
-      exact (IH _ (fun i => v (inl i)) @ ap g (fjoin_eta v)).
+    - cbn. exact (IH _ (fun i => v (inl i)) @ ap g (fjoin_eta v)).
   Qed.
 
   (** * 2. Multilinearity and a repeated letter *)
@@ -148,7 +142,5 @@ Section Examples.
 
   (** A word of the wrong length reads as [0]. *)
   Example wapp_short (g : (Fin 2 -> M) -> N) (x : M) : wapp 2 g [x] = 0 := idpath.
-
-  Example wlist_two (v : Fin 2 -> M) : wlist 2 v = v (inl (inr tt)) :: v (inr tt) :: nil := idpath.
 
 End Examples.

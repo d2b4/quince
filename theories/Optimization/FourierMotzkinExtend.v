@@ -16,15 +16,16 @@
     Layer: Optimization.
     Dependencies: Optimization LinearCone, ListBounds,
     FourierMotzkinStep; Numbers Linarith; LinearAlgebra DotProduct;
-    Algebra Module, FreeModule; Hierarchy Operations, Notations, Orders,
-    Monoid, Ring, Field, DecField, OrderedRing, OrderedField, FinSets,
-    List; HoTT Basics, Types.
+    Algebra Module, FreeModule; Hierarchy ListPairs, Operations,
+    Notations, Orders, Monoid, Ring, Field, DecField, OrderedRing,
+    OrderedField, FinSets, List; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List ListTheory FinSets Operations
-  Notations Orders Monoid Ring Field DecField OrderedRing OrderedField.
+  Notations Orders Monoid Ring Field DecField OrderedRing OrderedField
+  ListPairs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -118,9 +119,9 @@ Section Extend.
     assert (hb : for_all (fun u => for_all (fun l => l ≤ u) (list_map (fm_bound x) (fm_neg L)))
                    (list_map (fm_bound x) (fm_pos L))).
     { apply for_all_list_map'.
-      refine (for_all_impl _ _ _ _ (for_all_zip _ _ _ (fm_pos_in L) hc')).
+      refine (for_all_weaken _ _ _ _ (for_all_zip _ _ _ (fm_pos_in L) hc')).
       intros p [[_ kp] hp]. apply for_all_list_map'.
-      refine (for_all_impl _ _ _ _ (for_all_zip _ _ _ (fm_neg_in L) hp)).
+      refine (for_all_weaken _ _ _ _ (for_all_zip _ _ _ (fm_neg_in L) hp)).
       intros q [[_ kq] hq]. exact (fm_comb_bounds x p q kp kq hq). }
     destruct (between_bounds _ _ hb) as [t [hl hu]].
     exact (t; fm_extend_rows x t L hz hl hu).

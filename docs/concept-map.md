@@ -749,30 +749,17 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S14-5** (review of section 14, 2026-10-24). Generic list functions
-  and facts copied beside each other, behind a layer wall that no
-  longer stands: since `0e231ae` (2026-10-23) `Hierarchy/` holds lists
-  (`Hierarchy/List`, `ListForall` and the rest), and every layer imports
-  `Hierarchy/`. The copies: `pairs_map` and `for_all_pairs_map` in both
-  `Numbers/FourierMotzkin` and `Optimization/ListBounds`
-  (`scripts/duplicate_names.txt` excuses both); `ListBounds`'
-  `for_all_impl`, which is `FourierMotzkin`'s `for_all_weaken` under
-  another name; and `Optimization/Farkas`' `fin_list`, which lists
-  `f : Fin m -> X` last entry first, beside `Tensor/ExteriorWords`'
-  `wlist`, its reverse. `ListBounds`' other `for_all` lemmas
-  (`for_all_zip`, `for_all_app_split` and `_join`,
-  `for_all_list_map_inv`, `for_all_pairs_map_inv`) are generic too.
-  Fixing it puts each once in `Hierarchy/`, so the next file over lists
-  of constraints or of vectors finds them there, and two
-  `duplicate_names.txt` excuses and a backlog line go. Builds on them:
-  `Numbers/FourierMotzkin`, `Optimization/FourierMotzkinStep`,
-  `FourierMotzkinExtend`, `Farkas`, `Tensor/ExteriorWords`,
-  `ExteriorLift`. Fix, one batch: a new `Hierarchy/ListPairs` (header
-  original, layer Hierarchy) holds `pairs_map`, its `for_all` lemmas,
-  one weakening lemma under one name, the `ListBounds` lemmas above and
-  one listing of a `Fin`-indexed family with its reverse; the copies go,
-  with their `duplicate_names.txt` lines and the backlog line of
-  2026-10-23.
+No defect is open.
+
+S14-5, the finding of the fourth section 14 review (2026-10-24), was
+fixed on 2026-10-24: `Hierarchy/ListPairs` states the generic list
+helpers once (`for_all_weaken`, `for_all_zip`, `for_all_app_split`,
+`for_all_app`, `for_all_list_map_inv`, `pairs_map` and its two
+`for_all` lemmas, `fin_list` with `for_all_fin_list` and
+`inlist_fin_list`), in place of the copies in `Numbers/FourierMotzkin`,
+`Optimization/ListBounds` and `Farkas`, `Combinatorics/ListConcat`'s
+`for_all_app`, and `Tensor/ExteriorWords`' `wlist`, now
+`reverse (fin_list n v)`.
 
 S31-3, the finding of the second section 31 review (2026-10-24), was
 fixed on 2026-10-24: `HomotopyGroup.pi_fmap n f` is

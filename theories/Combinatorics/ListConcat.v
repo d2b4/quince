@@ -1,6 +1,6 @@
 (** Flattening a list of lists: [list_concat], its laws for [app],
-    [list_map] and [length], and the sum of a flattened list; the
-    kernel's [for_all] on an append; and the flat map [flat_map h l],
+    [list_map] and [length], and the sum of a flattened list; and the
+    flat map [flat_map h l],
     the lists [h x] along [l] joined, with its laws for [list_map] and
     membership.
 
@@ -11,8 +11,7 @@
     Contents:
     1. [list_concat] and its laws
     2. The sum of a flattened list
-    3. [for_all] on an append
-    4. Flat maps
+    3. Flat maps
 
     Layer: Combinatorics.
     Dependencies: Combinatorics ListSum; Hierarchy Operations,
@@ -67,16 +66,7 @@ Proof.
   exact (fold_list_app l _ @ ap (plus (list_sum l)) IH).
 Qed.
 
-(** * 3. [for_all] on an append *)
-
-Lemma for_all_app {A : Type} (P : A -> Type) (l l' : list A)
-  : for_all P l -> for_all P l' -> for_all P (l ++ l').
-Proof.
-  induction l as [| x l IH]; [intros _ h; exact h |].
-  intros [hx hl] h. exact (hx, IH hl h).
-Qed.
-
-(** * 4. Flat maps *)
+(** * 3. Flat maps *)
 
 Fixpoint flat_map {A B : Type} (h : A -> list B) (l : list A) : list B
   := match l with
