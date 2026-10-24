@@ -365,8 +365,9 @@ products) are not restated for wild categories with set homs.
 - `OrderTheory/CardinalEquivalences`, `CantorVariants`, `GCHtoAC` (node
   27 (c), 2026-10-22): `Sets/GCHtoAC`.
 - `Numbers/Locator`, `LocatorBounds`, `LocatorArith`, `LocatorLimit`
-  (node 28, 2026-10-22): `Analysis/Locator`, without the product, which it
-  aborts (section 2's Reals, constructive (e2)).
+  (node 28, 2026-10-22): `Analysis/Locator`; the product, which it
+  aborts, is original in `Numbers/LocatorScale` and `LocatorTimes`
+  (section 2's Reals, constructive (e2), 2026-10-23).
 - `Combinatorics/CompactTypes`, `CompactClosure`, `CompactImages` (node 29, 2026-10-22):
   `Misc/CompactTypes` without the section `Uniform_Search`.
 - `Topology/UStructure`, `BarInduction`, `BarInductionTypes`,

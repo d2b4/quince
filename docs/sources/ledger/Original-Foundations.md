@@ -61,6 +61,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Numbers/CutsConstructiveField.v` | original (`cut_recip` by a match on the apartness, Theorem 11.2.4 as `cut_apart_zero_iff_invertible`, `IsField` and `IsConstructiveOrderedField` under `Univalence` alone; HoTT Book 11.2.1, statements only) |
 | `theories/Numbers/CutsRationals.v` | original (Lemma 11.2.2 as `lower_iff_Q_cut_lt` and `upper_iff_lt_Q_cut`, shifting by a rational cut, `Q_cut` a ring map with `Q_cut_neg`, `Q_cut_mult` by the box's corner bounds, `of_int_cut`; HoTT Book 11.2.1, p. 379, statements only) |
 | `theories/Numbers/CutsConstructiveReals.v` | original (`cof_of_Q_cut`, closeness by rational points, Theorem 11.2.6 as `iscofarchimedean_cut`, the limit of Definition 11.2.10 and Theorem 11.2.12 built as the Book builds it, its closeness through `cut_approx`, and `IsConstructiveReals Cut` under `Univalence` alone; HoTT Book 11.2.1-11.2.2, pp. 379-381, statements only) |
+| `theories/Numbers/LocatorScale.v` | original (`locator_transport`, rational multiples `locator_scale` by the sign of the rational, the product bounds `cof_mult_lt_mult`, `mult_lt_cof_mult` and the identity `mult_shift`; Coq-HoTT `Analysis/Locator.v` at `fd312335`, whose `locator_times` is aborted, for the statement only) |
+| `theories/Numbers/LocatorTimes.v` | original (`locator_times_pos` by tight bounds of a width fixed by upper bounds, `locator_times` by shifting both factors to positive ones; Coq-HoTT `Analysis/Locator.v` at `fd312335`, statement only) |
 | `theories/Hierarchy/OrderedField.v` | original [33] |
 | `theories/Hierarchy/OrderedSquares.v` | original [34] |
 | `theories/Numbers/DecFieldTactic.v` | original [35] |

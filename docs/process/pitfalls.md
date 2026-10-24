@@ -34,6 +34,9 @@ entry when the tool is fixed so that the trap is gone.
   other than the same term with `fun j : Fin n`: "no certificate".
   `change` the hypothesis to the stated form instead of `cbn`, or
   `transport` it along the equation you have (2026-10-23).
+- `pose proof t.2` for `t : Qpos` states `(fun e => 0 < e) t.1`, a
+  beta-redex `linarith` does not read ("no certificate from the order
+  hypotheses"); cast it, `pose proof (t.2 : 0 < t.1)` (2026-10-23).
 
 ## ring_paths and field_paths
 
@@ -139,6 +142,11 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Instance search
 
+- `const_approximation` at `Cut` under `Univalence` and `Funext` finds
+  no `IsPreMetric Cut` (Numbers/ConstructiveReals' `ispremetric_cr` is
+  not tried through `isconstructivereals_cut`); pass it explicitly,
+  `@const_approximation Cut _ ispremetric_cr a`, as
+  Numbers/CutsConstructiveReals' `const_cut` does (2026-10-23).
 - A lemma over a group action (`PGroup`'s `pgroup_fixed_divides`),
   applied to an action of a subgroup (`subgroup_act Q act`) inside
   `refine`, leaves the subgroup's operations as unsolved goals
