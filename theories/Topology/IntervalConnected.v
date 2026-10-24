@@ -120,12 +120,6 @@ Definition is_interval (S : R -> HProp) : Type
 Example is_interval_closed (a b : R) : is_interval (closed_interval a b)
   := fun x y z sx sy p q => (Rle_trans _ _ _ (fst sx) p, Rle_trans _ _ _ q (snd sy)).
 
-Lemma hor_swap (P Q : HProp) : P ⊔ Q -> Q ⊔ P.
-Proof.
-  intro w. strip_truncations.
-  destruct w as [p | q]; [exact (tr (inr p)) | exact (tr (inl q))].
-Qed.
-
 Theorem interval_preconnected (S : R -> HProp) (hS : is_interval S) : IsPreconnected S.
 Proof.
   intros U V oU oV cov disj x y sx sy u v.
@@ -133,7 +127,7 @@ Proof.
   - exact (split_interval_empty U V oU oV x y h (fun t a b => cov t (hS x y t sx sy a b))
              (fun t a b => disj t (hS x y t sx sy a b)) u v).
   - exact (split_interval_empty V U oV oU y x (Rlt_le_incl _ _ h)
-             (fun t a b => hor_swap _ _ (cov t (hS y x t sy sx a b)))
+             (fun t a b => hprop_or_swap _ _ (cov t (hS y x t sy sx a b)))
              (fun t a b q p => disj t (hS y x t sy sx a b) p q) v u).
 Qed.
 

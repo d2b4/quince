@@ -44,6 +44,15 @@ Example hprop_meet_example : (⊤ ⊓ ⊤ : HProp) := (tt, tt).
 
 Example hprop_join_example : (⊥ ⊔ ⊤ : HProp) := tr (inr tt).
 
+(** Swapping the disjuncts, a map that needs no Univalence;
+    [hprop_or_comm] below is the path it gives. *)
+
+Definition hprop_or_swap (P Q : HProp) : hprop_or P Q -> hprop_or Q P
+  := Trunc_functor (-1) (fun x => match x with inl p => inr p | inr q => inl q end).
+
+Example hprop_or_swap_example : hprop_or_swap ⊥ ⊤ (tr (inr tt)) = tr (inl tt)
+  := idpath.
+
 Section HPropLattice.
 
   Context `{Univalence}.
@@ -84,11 +93,7 @@ Section HPropLattice.
 
   Lemma hprop_or_comm (P Q : HProp) : hprop_or P Q = hprop_or Q P.
   Proof.
-    apply path_iff_hprop; intro x; strip_truncations; destruct x as [p | q].
-    - exact (tr (inr p)).
-    - exact (tr (inl q)).
-    - exact (tr (inr p)).
-    - exact (tr (inl q)).
+    exact (path_iff_hprop (hprop_or_swap P Q) (hprop_or_swap Q P)).
   Qed.
 
   Lemma hprop_and_absorb (P Q : HProp) : hprop_and P (hprop_or P Q) = P.

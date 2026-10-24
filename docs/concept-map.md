@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-23, when the section 12 review recorded S12-9. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-24, when S12-9 was fixed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -739,21 +739,11 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-Found by the fourth section 12 review (2026-10-23).
-
-- **S12-9. Commutativity of `⊔` on propositions proved twice.**
-  `Topology/IntervalConnected`'s `hor_swap (P Q : HProp) : P ⊔ Q -> Q ⊔ P`
-  re-proves by hand one direction of `Hierarchy/HPropLattice`'s
-  `hprop_or_comm`, since `⊔` on `HProp` is `join_hprop := hprop_or`. No
-  other copy exists in `theories/` (a search for an or-swap statement
-  finds only this one). Fixing it gains one statement of the law, where
-  the next file that swaps a disjunction will look for it. Builds on it:
-  only `interval_preconnected`, which applies it to each point of the
-  cover. Fix: delete `hor_swap` and give `interval_preconnected`
-  `transport idmap (ap trunctype_type (hprop_or_comm _ _))`, or, if a
-  map is wanted in more places, state `hprop_or_swap` beside
-  `hprop_or_comm` in `HPropLattice` and use it; one batch, one file or
-  two.
+S12-9, the finding of the fourth section 12 review (2026-10-23), was
+fixed on 2026-10-24: `Hierarchy/HPropLattice` states the swap once, as
+`hprop_or_swap`, which needs no Univalence; `hprop_or_comm` is the path
+it gives, and `Topology/IntervalConnected` uses it in place of its own
+`hor_swap`.
 
 S11-9, the finding of the fourth section 11 review (2026-10-23), was
 fixed on 2026-10-23: `Invertible.square_elimination` builds the inverse
