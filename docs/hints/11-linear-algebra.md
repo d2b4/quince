@@ -574,6 +574,18 @@ in `Semidefinite`), one batch after the dimension node; (b)
 `LinearAlgebra/Householder` and `SpectralSymmetric`: steps 6–7, one
 batch.
 
+**Landed (a), 2026-10-23.** Steps 1–2 went into a file of their own,
+`LinearAlgebra/TraceBounds` (with `trace_gram_nonneg`, `dot_self_pos`,
+`div_le_of_le_mult` and `le_mult_of_div_le`), not into `Semidefinite`,
+and steps 3–5 into `LinearAlgebra/Rayleigh` (with `matrix_apply_shift`
+and `quad_form_shift`), each under 250 lines. `quad_form_le_trace`
+does not square both sides: `2 vᵀAv ≤ |v|² + |Av|²` from
+`0 ≤ |v - Av|²` is enough. `LinearAlgebra/` may not import `Numbers/`,
+so there is no `linarith`: each inequality is `le_of_sub_nonneg` and a
+`cring_paths` identity writing the difference as a sum of non-negative
+terms, with `nonneg_of_mult_pos_l` to clear a positive factor.
+`rayleigh_sup_identity` pins `rayleigh_sup I = 1`.
+
 **Checked against.** Axler, 4th ed., pp. 233, 243–245 and 249 (text;
 p. 245 rendered); Treil, p. 211 (rendered); Axler, *Measure,
 Integration & Real Analysis*, pp. 326–329 (text; p. 326 rendered).
