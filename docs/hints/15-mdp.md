@@ -452,6 +452,23 @@ bound is at most `c β^{3/2} √(L/N)` for `N ≥ c' β L` (the paper's
 lemma 8, p. 14). Then `‖Q̂* - Q_k‖ ≤ γ^k β` (lemma 1, p. 8) gives the
 iteration count.
 
+**Landed (b3a)** (2026-10-24). The parameters, in `MDP/SampleBudgetBound`
+(the real arithmetic), `SampleBudgetLevel` (`budget_level`, `sq_radius`,
+`dev_radius`, `var_slack`) and `OptimalSampleBudget`. The Hoeffding
+exponents at the radii are `-L` (`sq_exponent_radius`,
+`hoeffding_exponent_radius`) and `fsum_level` makes each sum `δ/3`, so
+`prob_budget_event` bounds the union by `δ`; `budget_level_pos` needs one
+state, which gives a pair through `inh`. The paper's `ε'` keeps two
+lower-order terms for every `n`; `budget_bound_le` instead assumes
+`β³L ≤ N` and bounds the four terms through `k = β^{3/2}√(L/N) ≤ 1`,
+with the constant 10 for the paper's 2. `opt_value_budget` packages the
+event, its probability `≥ 1 - δ` and `‖V*_u - V*_t‖ ≤ ε`. Next for (b):
+the iterates. `Topology/Contraction` has no a-priori bound
+`d(fᵏx, x*) ≤ γᵏ d(x, x*)` (only `iter_tail_le` and `banach_iter_lim`);
+add it, apply it to `bellman_max_op` (`MDP/BellmanOptimal`) or
+`bellman_q` (`MDP/QValues`) on the plug-in model from `0`, where
+`‖V̂*‖ ≤ B`, and take `k` with `γᵏ B ≤ ε/2`.
+
 ## Policy gradient (b2a′)
 
 **Statements.** Mei, Xiao, Szepesvári and Schuurmans, "On the global

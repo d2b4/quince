@@ -7,6 +7,10 @@ entry when the tool is fixed so that the trap is gone.
 
 ## linarith
 
+- In `exact (lemma _ _ ltac:(linarith))`, `ltac:` runs before the
+  holes are unified, so a side goal over an evar (`0 ≤ ?y`) fails with
+  "no certificate". Give the arguments, or `apply lemma; [.. | linarith]`
+  (2026-10-24, `MDP/SampleBudgetBound`).
 - Products are distributed over sums (since 2026-10-22), but an
   inverse of a term with atoms is one atom: `/ (x * y)` is not
   `/ x * / y`, and `x * / x` is not `1`. Give such facts as
@@ -64,7 +68,9 @@ entry when the tool is fixed so that the trap is gone.
   its own normal form (`2` as `Rplus R1 R1`, `3` as `Rplus R1 (Rplus R1
   R1)`, `2 * 3 * 4` as `2 * (2 * (2 * 3))`, in any order inside nested
   `Logic.and`s); give `Rlt_Req_neq'` a positivity fact in that shape,
-  `change (0 < (3 : R)); linarith` for `3`. A path `x <> 0` converts by
+  `change (0 < (3 : R)); linarith` for `3` and `change (0 < 2 * 3);
+  linarith` for `6`, while `linarith` proves `0 ≤ 6` as written
+  (2026-10-24). A path `x <> 0` converts by
   `Reciprocal.neq_not_Req` (2026-10-21).
 
 ## Notations
@@ -562,6 +568,13 @@ entry when the tool is fixed so that the trap is gone.
   in the state found nothing, and `NumberTheory/LegendreEuler` then
   built with the new import under dune. To test a step that needs a new
   import, edit the file and build it with dune (2026-10-23).
+- The server's `pet` process counts against the session's memory cap:
+  after a few `rocq_start`s on `MDP` files it held 2 GB of a 6 GiB cap,
+  and `make verify`'s assumption audit (`audit/Assumptions.out`, one
+  `rocq repl` loading every module) was killed with "Command got signal
+  KILL", also under `dune build -j2`. Stopping that `pet` by its PID
+  (the server starts a new one on the next call) let `make verify` pass.
+  Stop it before `make verify` in a capped session (2026-10-24).
 
 ## Other tactics
 
