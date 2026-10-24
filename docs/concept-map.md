@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-24, when the spectral theorem (b) landed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-24, when the section 13 review recorded S13-7. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -740,6 +740,30 @@ inequality lemmas of `Analysis/` are now one call of it.
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
+
+Found by the fourth section 13 review (2026-10-24).
+
+- **S13-7. Finiteness in `[0, ∞]` proved where it is used.** The
+  facts that `a ≠ ∞` passes to sums, products and smaller elements are
+  not in `Measure/ExtendedReal` (205 lines), the file of `[0, ∞]`'s
+  order and arithmetic. `IntegralScaling` states `finite_le`,
+  `finite_plus`, `finite_plus_l` and `finite_scale`; the product case
+  is stated twice, as `ProductUnique`'s `mult_finite` and
+  `Probability/DoobMartingale`'s `mult_ne_infty`, with the same
+  statement and a two-line case split each. `finite_scale` is the
+  product case with `inl c ≠ ∞`. Fixing it gains one home for these
+  facts, where the next file proving a measure or an integral finite
+  will look, and removes a copy. Builds on them: the 15 files that state or cite
+  one of these names (among them `SigmaFinite`, `Integrable`,
+  `IntegralLinear`, `L2Inner`, `HolderLinf`, `LebesgueIntervals`,
+  `Probability/MartingaleConvergence`, `FiniteUnion`, `DensityMeasure`,
+  `NoiseMoment`, `MDP/SampleComplexity`, `TsitsiklisTruncation`). Fix:
+  move `finite_le`, `finite_plus`, `finite_plus_l` and one product
+  lemma, `mult_ne_infty`, into `ExtendedReal` (or a new
+  `ExtendedFinite` beside it if the order lemmas they need are not
+  there); prove `finite_scale` from `mult_ne_infty`; delete
+  `mult_finite` and `DoobMartingale`'s copy, and point the citing files
+  at the new home. One batch; statements unchanged.
 
 S12-9, the finding of the fourth section 12 review (2026-10-23), was
 fixed on 2026-10-24: `Hierarchy/HPropLattice` states the swap once, as
