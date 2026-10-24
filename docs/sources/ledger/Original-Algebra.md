@@ -133,6 +133,10 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Topology/RealContinuousMult.v` | original over `Topology/RealContinuous` and `Analysis/Reciprocal` [118] |
 | `theories/Topology/DistSet.v` | original over `Topology/RealContinuous`; `resize_hprop` and the infimum moved from `NearestExists` [119] |
 | `theories/Topology/MetricUrysohn.v` | original over `Topology/DistSet` and `RealContinuousMult` [120] |
+| `theories/Topology/Normal.v` | original over `Topology/Space` and `MetricUrysohn` [121] |
+| `theories/Topology/Dyadic.v` | original [123] |
+| `theories/Topology/UrysohnStages.v` | original over `Topology/Normal`, `Dyadic` and `Hierarchy/DependentChoice` [124] |
+| `theories/Topology/Urysohn.v` | original over `Topology/UrysohnStages` and `DistSet` [122] |
 | `theories/Algebra/RationalsLocalization.v` | original over `Algebra/LocalizationRec` and `Numbers/OfQ` [76] |
 | `theories/Algebra/RingUnits.v` | original [77] |
 | `theories/Algebra/Convex.v` | original over `Algebra/Submodule` [78] |
@@ -319,3 +323,7 @@ Notes:
 118. (a continuous real function on a metric space followed by a map of `R` continuous at its values continuous; products through `x y = ((x + y)² - x² - y²) / 2` and squares, reciprocals through `Analysis/Reciprocal.continuity_pt_inv`, quotients; Rudin, 4.9, for the statements, Mathlib's `Continuous.mul` and `Continuous.inv₀` for the shapes; Urysohn's lemma (a), 2026-10-24)
 119. (the distance to an inhabited subset of a metric space as an infimum under `ExcludedMiddle`, any universe through `resize_hprop`; at most `d x a`, approached from above, the distance to a one-point subset, 1-Lipschitz and continuous, zero exactly on a closed subset and positive off it; Badzioch, MTH 427/527 notes (dated 2018-08-07), 9.16–9.18, p. 63, read in the PDF's text; Urysohn's lemma (a), 2026-10-24)
 120. (the distance, or `1` for an empty subset, so one formula serves every case; `ρ(x, A) / (ρ(x, A) + ρ(x, B))` continuous into `[0, 1]`, zero exactly on `A` and one exactly on `B`, under `Funext` and `ExcludedMiddle`; Badzioch, the proof of Theorem 9.14, pp. 63–64, and Corollary 9.19, p. 64, read in the PDF's text; Urysohn's lemma (a), 2026-10-24)
+121. (normality stated through two opens covering the space, without `T₁`; an open separating `P` from `Q`, so the closure of `P` lies in `Q` without naming closures; interpolation through an open, Lemma 10.3, whose proof the notes leave as an exercise; metric spaces normal through `urysohn_metric`; Badzioch, MTH 427/527 notes (dated 2018-08-07), 9.12 and 9.14, p. 62, and 10.3, p. 67, read in the PDF's text and the rendered p. 66; Urysohn's lemma (b), 2026-10-24)
+122. (`f` the infimum of the dyadics, continuous through its strict level sets, `{f > a}` a union of the stages' separating opens indexed by `nat * nat`; Badzioch, Theorem 10.1, p. 66, and Lemma 10.2, pp. 66–67, read in the PDF's text and the rendered p. 66; Urysohn's lemma (b), 2026-10-24)
+123. (no statement from a source: dyadic `k / 2^n` as `INR k * half_pow n`, numerators doubled so that a dyadic keeps its value one level up; interleaving two sequences; written for Urysohn's lemma (b), 2026-10-24)
+124. (dyadic `k / 2^n` in place of Badzioch's enumeration of the rationals of `[0, 1]`; each stage carries its separating opens; the stages chosen by `HasDependentChoice (nat * dyadic_stage X)`, the finitely many opens of one stage by induction on the bound; Badzioch, the proof of Theorem 10.1, p. 68, read in the PDF's text; Urysohn's lemma (b), 2026-10-24)

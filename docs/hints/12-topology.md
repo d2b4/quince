@@ -818,6 +818,26 @@ The notes' URL is the author's course page at the `nsm.buffalo.edu`
 host (`~badzioch/MTH427/_static/mth427_notes.pdf`); the `acsu` host
 returns an HTML page. The map row is split into (a), (b) and Tietze.
 
+**Landed (b), 2026-10-24.** `Topology/Normal` (`IsNormal` in the shape
+above; `separates W P Q`, an open `W` disjoint from `P` containing the
+complement of `Q`; `separates_subset`, `_top`, `_mono`;
+`normal_interpolate`, which replaces `normal_shrink` and needs no
+closures; `normal_start`; `isnormal_metric`), `Topology/Dyadic`
+(`dyadic k n = INR k * half_pow n`, `dyadic_above`, `interleave`),
+`Topology/UrysohnStages` (`choice_below`, finite choice below a bound by
+induction, in place of `finite_choice`; `dyadic_stage X`, a pair of
+families, the opens and the opens separating each from the next, so
+that `{f > a}` is a union over `nat * nat` rather than over opens, which
+would need an index one universe up; `dyadic_stage_next` by
+`interleave`; `dyadic_stage_sequence` by `dependent_choice_staged`) and
+`Topology/Urysohn` (`continuous_of_level_sets` for real functions on any
+space; `dyadic_inf`, the infimum by `completeness` and `resize_hprop` as
+in `DistSet`; `urysohn` with the statement above, the hypothesis at
+`nat * dyadic_stage X`). Every open above
+`2^n` is the whole space, so `f ≤ 1` without a case split. The notes
+were fetched from the `www.nsm.buffalo.edu` host; `nsm.buffalo.edu`
+without `www` did not resolve this session.
+
 ## Stone's representation theorem
 
 **Statements.** Gehrke and van Gool, arXiv:2203.03286v5:
