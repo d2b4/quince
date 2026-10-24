@@ -5,6 +5,10 @@
     ([derivable_pt_lim_Rpower]), so under [ExcludedMiddle] the integral
     over [[c, b]] is [(bˢ - cˢ) / s] by the fundamental theorem, and
     [cˢ] tends to [0] with [c] by RealPower's continuity at [0].
+    A primitive [F] of [f] on [(a, b]] whose values tend to [L] at [a]
+    gives [f] the improper integral [F b - L]
+    ([improper_left_primitive]), and so [tˢ⁻¹] the integral [bˢ / s]
+    over any [(0, b]] ([improper_left_Rpower_to]).
 
     Original; nothing is copied.
 
@@ -12,6 +16,7 @@
     1. The derivative of the power
     2. The integral over [[c, b]]
     3. The improper integral over [(0, 1]]
+    4. Primitives at the left end
 
     Layer: Analysis.
     Dependencies: Exp, ExpDerivative, Ln, LnDerivative, Rpower,
@@ -102,6 +107,54 @@ Section Integral.
     refine (Rlt_rewrite_r (_ : eps * s / s = eps)
               (Rmult_lt_compat_r _ _ _ (Rinv_pos _ hs) hc')).
     field_paths. exact (Rlt_Req_neq' _ hs).
+  Qed.
+
+  (** * 4. Primitives at the left end *)
+
+  Lemma improper_left_primitive (f F : R -> R) (a b L : R)
+    (pf : forall c, a < c -> c ≤ b -> Riemann_integrable f c b)
+    (hF : forall x, a < x -> x ≤ b -> derivable_pt_lim F x (f x))
+    (lim : forall eps, 0 < eps
+       -> merely {d : R & prod (0 < d) (forall c, a < c -> c < a + d -> Rdist (F c) L < eps)})
+    : is_improper_left f a b (F b - L).
+  Proof.
+    refine (pf, fun eps he => Trunc_functor (-1) _ (lim eps he)). intros [d [hd h]].
+    refine (d; (hd, fun c pr hc cd => _)).
+    rewrite (FTC_Riemann F f c b pr (fun x h1 h2 => hF x (Rlt_le_trans _ _ _ hc h1) h2)).
+    assert (e : F b - F c - (F b - L) = - (F c - L)) by ring_paths.
+    unfold Rdist. rewrite e, Rabs_Ropp. exact (h c hc cd).
+  Qed.
+
+  (** A primitive on all of [[a, b]] is continuous at [a]. *)
+  Corollary improper_left_primitive_at (f F : R -> R) (a b : R) (ab : a ≤ b)
+    (pf : forall c, a < c -> c ≤ b -> Riemann_integrable f c b)
+    (hF : forall x, a ≤ x -> x ≤ b -> derivable_pt_lim F x (f x))
+    : is_improper_left f a b (F b - F a).
+  Proof.
+    refine (improper_left_primitive f F a b (F a) pf (fun x h1 h2 => hF x (Rlt_le_incl _ _ h1) h2)
+              (fun eps he => _)).
+    refine (Trunc_functor (-1) _ (continuity_pt_full F a
+              (derivable_continuous_pt _ a _ (hF a (Rle_refl a) ab)) eps he)).
+    intros [d [hd h]]. refine (d; (hd, fun c hc cd => h c _)).
+    unfold Rdist. rewrite (Rabs_pos_eq (c - a) ltac:(linarith)). linarith.
+  Qed.
+
+  Theorem improper_left_Rpower_to (s b : R) (hs : 0 < s)
+    : is_improper_left (fun t => Rpower t (s - 1)) 0 b (Rpower b s / s).
+  Proof.
+    refine (transport (is_improper_left _ 0 b) (_ : / s * Rpower b s - 0 = Rpower b s / s)
+              (improper_left_primitive _ (fun t => / s * Rpower t s) 0 b 0
+                 (fun c hc cb => Rpower_integrable s c b hc cb) (fun x hx _ => _) (fun eps he => _))).
+    - ring_paths.
+    - refine (transport (derivable_pt_lim _ x) _
+                (derivable_pt_lim_scal (/ s) _ x _ (derivable_pt_lim_Rpower s x hx))).
+      field_paths. exact (Rlt_Req_neq' _ hs).
+    - refine (Trunc_functor (-1) _ (Rpower_small s hs (eps * s) (Rmult_lt_0_compat _ _ he hs))).
+      intros [d [hd h]]. refine (d; (hd, fun c hc cd => _)).
+      pose proof (h c hc ltac:(linarith)) as hc'. pose proof (Rpower_pos c s) as hp.
+      rewrite Rdist_0_r, (Rabs_pos_eq _ (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ (Rinv_pos _ hs) hp))).
+      refine (Rlt_rewrite_r (_ : / s * (eps * s) = eps) (Rmult_lt_compat_l _ _ _ (Rinv_pos _ hs) hc')).
+      field_paths. exact (Rlt_Req_neq' _ hs).
   Qed.
 
 End Integral.

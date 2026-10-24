@@ -249,6 +249,12 @@ scratch file, by `Fail Check`. No `Beta` file exists in `Analysis/`.
 
 - (d1) `Analysis/BetaReal` and `BetaRecurrence`, steps 1–5, with the
   two `ImproperPower` lemmas.
+  Landed 2026-10-23 with the names above, except that
+  `improper_left_Rpower_to` needs no `0 < b`, and with two additions:
+  `improper_left_primitive_at` in `ImproperPower` (a primitive on all
+  of `[a, b]`, used for `beta_one`) and `beta_head_split`,
+  `beta_head_parts_eq` in `BetaRecurrence`, the two identities of the
+  heads as equations of reals.
 - (d2) `Analysis/BetaGamma`, steps 6–7, with `exp_affine_convex` in
   `GammaConvex` and `Rpower_mult_base` in `Rpower`.
 
