@@ -330,10 +330,16 @@ Theorem annihilator_kernel {m n : nat} (A : matrix (R := F) m n) (a : fvec n)
   `Fⁿ → Fᵐ` are matrices), `matrix_inverse`; `Invertible`:
   `left_inverse_invertible`, `fin_of_nat`.
 - `LinearSystem.solutions_dec` decides span membership for step 8.
-- `Optimization/LeastSquaresConvex.dot_transpose_apply` is step 3's
-  identity, but `LinearAlgebra/` may not import `Optimization/`. Move
-  it down to `DotProduct` and import it there rather than state it
-  twice.
+- `DotProduct.dot_transpose_apply` is step 3's identity; it was moved
+  down from `Optimization/LeastSquaresConvex` on 2026-10-23.
+- (a) landed as `LinearAlgebra/Dual` on 2026-10-23: `dual_space`,
+  `ismodulehom_dot`, `functional_of`, `dual_hom_dot`, `equiv_dual`,
+  `dual_basis`, `ismodulehom_dual_basis`, `matrix_apply_inverse`,
+  `matrix_apply_fbasis`, `dual_basis_kronecker`,
+  `dual_basis_coefficients`, `dual_basis_expand`, `dual_basis_indep`,
+  `dual_map`, `ismodulehom_dual_map`, `dual_map_transpose`,
+  `ismodulehom_sum_fin`, `double_dual_eval` and `double_dual`, with
+  the statements of the block above.
 
 **Obstacles.**
 

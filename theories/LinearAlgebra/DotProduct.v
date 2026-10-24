@@ -118,6 +118,11 @@ Section Dot.
     apply sum_fin_ext; intro i. cring_paths.
   Qed.
 
+  (** [⟨Aᵀ w, v⟩ = ⟨w, A v⟩]. *)
+  Lemma dot_transpose_apply {m n : nat} (A : matrix (R := R) m n) (w : fvec m) (v : fvec n)
+    : dot (matrix_apply (matrix_transpose A) w) v = dot w (matrix_apply A v).
+  Proof. exact (dot_comm _ _ @ (dot_matrix_apply A v w)^ @ dot_comm _ _). Qed.
+
 End Dot.
 
 (** * 5. Order *)

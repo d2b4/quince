@@ -54,13 +54,6 @@ Section LeastSquaresConvex.
 
   Context `{Funext} {m n : nat} (A : matrix (R := R) m n) (b : fvec (R := R) m).
 
-  (** [⟨Aᵀ w, v⟩ = ⟨w, A v⟩]. *)
-  Lemma dot_transpose_apply (w : fvec m) (v : fvec n)
-    : dot (matrix_apply (matrix_transpose A) w) v = dot w (matrix_apply A v).
-  Proof.
-    refine (dot_comm _ _ @ (dot_matrix_apply A v w)^ @ dot_comm _ _).
-  Qed.
-
   (** Section 11's [rss A b x = |b - A x|²] is [|A x - b|²]. *)
   Lemma rss_flip (x : fvec n) : rss A b x = dot (matrix_apply A x - b) (matrix_apply A x - b).
   Proof.
@@ -81,7 +74,7 @@ Section LeastSquaresConvex.
       ring_paths. }
     assert (eg : dot (rss_grad A b x) (y - x) = 2 * dot r d).
     { unfold rss_grad. rewrite dot_scalar_l.
-      exact (ap (fun s => 2 * s) (dot_transpose_apply r _)). }
+      exact (ap (fun s => 2 * s) (dot_transpose_apply A r _)). }
     assert (e2 : dot (matrix_apply A y - b) (matrix_apply A y - b)
                  = dot r r + dot r d + (dot r d + dot d d)).
     { rewrite ey, dot_plus_l, (dot_plus_r r r d), (dot_plus_r d r d), (dot_comm d r).
