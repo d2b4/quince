@@ -7,6 +7,18 @@ hint holds. The statements below typecheck, with their proofs
 
 ## Adjoint functor theorems
 
+**Landed.** Part (a), 2026-10-23: `Categories/Continuity` (`map_cone`,
+`PreservesLimit`, `PreservesLimits`, `HasLimits`, `adj_left_cone`,
+`right_adjoint_preserves_limit` under `Funext`,
+`right_adjoint_preserveslimits`) and `Categories/WeaklyInitial`
+(`EqualizerOf`, `parallel_graph`, `parallel_diagram`, `parallel_cone`,
+`isequalizer_limit`, `equalizer_of_limit`, `IsWeaklyInitialFamily`,
+`family_graph`, `family_diagram`, `hom_limit_family_hprop`,
+`isinitial_limit_family`), with the shapes below, except that the record is `EqualizerOf`:
+`SyntheticHomotopy/Equalizer` declares `Equalizer`. `adj_left_pre` and
+`adj_right_post` already existed, in `Categories/AdjunctionMate`, with
+`adj_left_post` and `adj_right_pre`. Parts (b) and (c) are steps 4 to 8.
+
 **Statements.** Leinster, *Basic Category Theory*, arXiv:1612.09375v2
 (the text of Cambridge Studies in Advanced Mathematics 143, 2014), read
 in its LaTeX source and PDF:

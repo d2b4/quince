@@ -200,6 +200,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Numbers/BinIntRing.v` | original over `Numbers/BinIntLaws` and `BinIntAssoc` [153] |
 | `theories/Categories/WildPreCategory.v` | original over `Categories/Category`, `Functor`, `WildCore` and `WildPaths` [150] |
 | `theories/Categories/AbelianEpiStable.v` | original over `Categories/AbelianPullback`, `Exact`, `WildPreCategory`, `WildPullbacks`, `WildAbEnriched` and `WildAbEpiStable` [152] |
+| `theories/Categories/Continuity.v` | original over `Categories/Diagram`, `Chain`, `Adjunction` and `AdjunctionMate`, following Leinster, *Basic Category Theory*, arXiv:1612.09375v2, Theorem 6.3.1, printed p. 158 [154] |
+| `theories/Categories/WeaklyInitial.v` | original over `Categories/Diagram`, `Equalizer` and `Terminal`, following Leinster, *Basic Category Theory*, arXiv:1612.09375v2, Lemma A.1, printed p. 172 [155] |
 | `theories/Combinatorics/SimpleGraph.v` | original (simple graphs on `Fin n`, the handshake lemma; statements after Mathlib `Combinatorics.SimpleGraph.DegreeSum`) |
 | `theories/Combinatorics/GraphDelete.v` | original (deleting an edge; statements after Mathlib `Combinatorics.SimpleGraph.DeleteEdges`) |
 | `theories/Combinatorics/GraphReach.v` | original over `Combinatorics/GraphPaths` (reachability, decidable by induction on edges) |
@@ -388,3 +390,5 @@ Notes:
 151. (the atoms of `linarith`, moved from `Numbers/Linarith` on 2026-10-22 when that file passed the length guideline)
 152. (an abelian precategory, with paths as 2-cells, an abelian epi-stable wild category: `AbelianPullback`'s pullback as a wild pullback, the pullback of an epi epi; `IsEpi` and `IsMonic` as `Epic` and `Monic`; `IsExact` and `CatIsAbExact` each from the other through covers. Fixed known defect S7-9 of 2026-10-22, so `FourLemma` derives from `WildFourLemma`)
 153. (the operation classes over Coq-HoTT's binary integers and `IsCommutativeRing BinInt` from their laws, section 32's Binary integers (a), 2026-10-23)
+154. (cones mapped by a functor, preserving limits, continuity and completeness; a right adjoint continuous, the factorisations matched through the hom-set equivalence rather than Leinster's representables; Adjoint functor theorems (a), 2026-10-23)
+155. (the equalizer as the limit of a parallel pair; weakly initial families and their full diagrams; the limit of such a diagram initial given equalizers out of it, Leinster's Lemma A.1 without choosing the map from the family; Adjoint functor theorems (a), 2026-10-23)
