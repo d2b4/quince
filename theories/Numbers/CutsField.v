@@ -6,7 +6,8 @@
     CutsInv on positive cuts, its negation on negative cuts, and zero at
     zero. Excluded middle is the kernel's, taken as a hypothesis here
     and never as a global axiom. The constructive ordered field, over
-    an apartness rather than decidable trichotomy, is left for later.
+    an apartness rather than decidable trichotomy, is
+    CutsConstructiveField.
 
     Original. The statement is the HoTT Book's (section 11.2), cited for
     its statement only; the proofs are written fresh.
@@ -23,7 +24,7 @@
     RationalsOrderedField, RationalsTactic,
     RationalsMinMax, Linarith, Cuts, CutsAdd, CutsAddLaws,
     CutsMult, CutsMultLaws, CutsOrder, CutsOrderAlg, CutsInv,
-    CutsInvLaw, CutsRing, Hierarchy Operations, Notations, Orders,
+    CutsInvLaw, CutsRing, CutsApart, Hierarchy Operations, Notations, Orders,
     Monoid, Ring, Field, OrderedRing; HoTT Basics, Types,
     Truncations, ExcludedMiddle; Stdlib Setoid, Morphisms, Ring.
 
@@ -33,27 +34,14 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid Ring Field OrderedRing.
 From Quince.Numbers Require Import Rationals
  RationalsOrderedField RationalsTactic RationalsMinMax Linarith Cuts CutsAdd CutsAddLaws
- CutsMult CutsMultLaws CutsOrder CutsOrderAlg CutsInv CutsInvLaw CutsRing.
+ CutsMult CutsMultLaws CutsOrder CutsOrderAlg CutsInv CutsInvLaw CutsRing CutsApart.
 From Stdlib Require Import Setoid Morphisms Ring.
 Local Open Scope hierarchy_scope.
 
-(** * 1. Constructive order facts *)
+(** * 1. Constructive order facts
 
-Lemma cut_not_lt_le (x y : Cut) : ~ cut_lt x y -> cut_le y x.
-Proof.
-  intros n q l. refine (Trunc_rec _ (fst (cut_lower_rounded y q) l)). intros [r [p l']].
-  refine (Trunc_rec _ (cut_located x q r p)). intros [lx | ux].
-  - exact lx.
-  - exact (Empty_rec (n (tr (r; (ux, l'))))).
-Qed.
-
-Lemma cut_neg_pos (x : Cut) : cut_lt x cut_zero -> cut_lt cut_zero (cut_neg x).
-Proof.
-  intro h. refine (Trunc_functor (-1) _ h). intros [q [u l]]. change (q < 0) in l.
-  exists (- q). split.
-  - change (0 < - q). linarith.
-  - change (upper x (- - q)). refine (transport (upper x) _ u). q_ring.
-Qed.
+    [cut_not_lt_le], [cut_neg_pos], [cut_sub_pos] and [cut_mult_lt_l]
+    use no excluded middle and are in CutsApart. *)
 
 Section Field.
 
@@ -120,26 +108,6 @@ Section Field.
   Qed.
 
   (** * 4. The strictly ordered ring *)
-
-  Lemma cut_sub_pos (y z : Cut) : cut_lt y z -> cut_lt cut_zero (cut_plus z (cut_neg y)).
-  Proof.
-    intro h. exact (transport (fun w => cut_lt w _) (cut_plus_neg_r y) (cut_plus_lt_r _ _ _ h)).
-  Qed.
-
-  Lemma cut_mult_lt_l (x y z : Cut) : cut_lt cut_zero x -> cut_lt y z -> cut_lt (x * y) (x * z).
-  Proof.
-    intros px h.
-    pose proof (cut_plus_lt_r _ _ (x * y) (cut_mult_pos x _ px (cut_sub_pos y z h))) as k.
-    refine (transport (fun w => cut_lt w _) (cut_plus_zero_l _)
-              (transport (fun w => cut_lt _ w) _ k)).
-    change (x * (z + - y) + x * y = x * z).
-    refine (ap (fun w => w + x * y) (ring_distr_l x z (- y)) @ _).
-    refine ((sg_assoc (op := plus) _ _ _)^ @ _).
-    refine (ap (plus (x * z)) (ring_distr_l x (- y) y)^ @ _).
-    refine (ap (fun w => x * z + x * w) (group_inv_l (op := plus) (unit := zero) y) @ _).
-    refine (ap (plus (x * z)) (ring_mult_0_r x) @ _).
-    exact (monoid_unit_r (op := plus) (unit := zero) _).
-  Qed.
 
   #[local] Instance isstrictorder_cut : IsStrictOrder Cut.
   Proof.

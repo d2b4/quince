@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-23, when section 32's Lists and sequences of naturals (b) landed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-23, when section 2's Reals, constructive (b) landed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -76,7 +76,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Reals, constructed (e): completeness of the cuts, discharging the axiom of `Reals/Completeness` in the model | present | Quince `Numbers/CutsComplete` (under `ExcludedMiddle`); HoTT Book section 11.2; needs (d) |
 | Reals, constructed (f): the model as one record: `RealsModel`, one field per axiom of `Reals/Axioms` and `Reals/Completeness`, inhabited by the axioms and by the cuts | present | Quince `Hierarchy/CompleteField`, `Reals/Model`, `Numbers/CutsModel` (`cuts_model`, under `ExcludedMiddle` and `Univalence`; it needs `Int` and `Q` at `Set`, so that the field and the bound meet on one `Cut`); original |
 | Reals, constructive (a): an interface without decidable trichotomy: an Archimedean `IsConstructiveOrderedField` (section 9) that is Cauchy complete | present | Quince `Numbers/OfQConstructive` (the rationals in the field), `ConstructiveReals` (`IsConstructiveReals`, a proposition since limits are unique; an Archimedean field a premetric space, its limits those of `Numbers/Premetric`); original; HoTT Book Definitions 11.2.7, 11.2.10, section 11.3.4, statements only |
-| Reals, constructive (b): the cuts an instance of (a)'s field without `ExcludedMiddle`: apartness and pseudo-order on cuts, the field over the apartness | absent | Original over the cut files; HoTT Book (11.2.3), Theorems 11.2.4, 11.2.8, Definition 11.2.7, statements only; needs (a); [hint](hints/02-numbers.md) |
+| Reals, constructive (b): the cuts an instance of (a)'s field without `ExcludedMiddle`: apartness and pseudo-order on cuts, min and max, the field over the apartness | present | Quince `Numbers/CutsApart`, `CutsMinMax`, `CutsApartRing`, `CutsConstructiveField` (under `Univalence` alone); original; HoTT Book (11.2.3), Theorems 11.2.4, 11.2.8, Definition 11.2.7, statements only |
 | Reals, constructive (c): Cauchy completeness of the cuts without `ExcludedMiddle` | absent | Original; HoTT Book Lemma 11.2.2, Theorems 11.2.6, 11.2.12, Definition 11.2.10, statements only; needs (b); [hint](hints/02-numbers.md) |
 | Reals, constructive (d): a first consumer over (a): an approximate intermediate value theorem (for every `ε > 0` a point `x` with `abs (f x) < ε`) | present | Quince `Numbers/ApproxIVTSteps`, `ApproxIVT` (over any Archimedean constructive ordered field, by a finite partition); original; HoTT Book Exercise 11.13 |
 | Ring and field tactic bridge | present | Quince `Reals/Ring` (axiom-free since 2026-10-17: the Prop-valued equality has its carrier as a parameter, so it eliminates into paths); Stdlib `Ring`, `Field` through the allow-list |

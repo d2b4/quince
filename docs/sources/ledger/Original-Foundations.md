@@ -55,6 +55,10 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Numbers/CutsRing.v` | original [30] |
 | `theories/Numbers/CutsField.v` | original [31] |
 | `theories/Numbers/CutsComplete.v` | original [32] |
+| `theories/Numbers/CutsApart.v` | original (apartness and the full pseudo-order of cuts, after the HoTT Book 11.2.1, statements only; `cut_not_lt_le`, `cut_neg_pos`, `cut_sub_pos`, `cut_mult_lt_l` moved from `CutsField`) |
+| `theories/Numbers/CutsMinMax.v` | original (`cut_min`, `cut_max` and the lattice order; HoTT Book Definition 11.2.7, statement only) |
+| `theories/Numbers/CutsApartRing.v` | original (strong extensionality of addition and multiplication, the latter through the first half of Theorem 11.2.4 by a box's signs; HoTT Book 11.2.1, statements only) |
+| `theories/Numbers/CutsConstructiveField.v` | original (`cut_recip` by a match on the apartness, Theorem 11.2.4 as `cut_apart_zero_iff_invertible`, `IsField` and `IsConstructiveOrderedField` under `Univalence` alone; HoTT Book 11.2.1, statements only) |
 | `theories/Hierarchy/OrderedField.v` | original [33] |
 | `theories/Hierarchy/OrderedSquares.v` | original [34] |
 | `theories/Numbers/DecFieldTactic.v` | original [35] |
