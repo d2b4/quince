@@ -575,6 +575,13 @@ entry when the tool is fixed so that the trap is gone.
   KILL", also under `dune build -j2`. Stopping that `pet` by its PID
   (the server starts a new one on the next call) let `make verify` pass.
   Stop it before `make verify` in a capped session (2026-10-24).
+- `About` on an `MDP` declaration, through `rocq_query` or the
+  `rocq-search` skill, prints its universe list first, hundreds of
+  `u…` names (25 000 characters for `pairs_pos`), and the skill's
+  40-line cut leaves only that list. To learn a section lemma's explicit
+  arguments, read its `Context` and the variables its statement and
+  proof use (a section drops the unused ones), or build a call with
+  dune and read the error (2026-10-24).
 
 ## Other tactics
 
