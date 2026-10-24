@@ -1,0 +1,15 @@
+[project]
+name = "rocq-search"
+version = "0.1.0"
+description = "Rocq queries over every built module, for the rocq-search skill"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.uv]
+package = false
+
+# The first line of each search, before it requires every built module.
+# The library builds with -noinit, so the notations of a query, such as
+# `o` and `==`, come from here.
+[tool.rocq-search]
+preamble = "From HoTT Require Import Basics Types."

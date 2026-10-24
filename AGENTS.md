@@ -50,7 +50,7 @@ is `theories/` (namespace `Quince`). The rules it must satisfy are in
   `docs/standards/licensing.md` before its first file is written.
 - Run `make verify` before handoff. It runs the toolchain pin check, the
   full build, the tests in `scripts/test_check_standards.py`,
-  `scripts/test_verify.py`,
+  `scripts/test_verify.py` and the `rocq-search` skill's,
   `scripts/check_standards.py`, and the assumption audit
   `scripts/check_assumptions.py` (with its tests), which fails when a
   `Theorem` rests on an axiom `audit/allowed-axioms.txt` does not list.
