@@ -1,4 +1,5 @@
-(** The order of an element of a finite group. Of the [N + 1] powers
+(** The order of an element of a finite group. In any monoid,
+    [gⁱ = g^(i mod n)] when [gⁿ = e]. Of the [N + 1] powers
     [g⁰, …, gᴺ] of an element of a group with [N] elements two agree, so
     some positive power of [g] is [e]; the least one is the order of
     [g], found by bounded search since the group's paths are decidable.
@@ -15,11 +16,12 @@
     copied.
 
     Contents:
-    1. A positive power is the unit
-    2. The order
-    3. Powers equal to the unit
-    4. The order of a power
-    5. Generators
+    1. Powers modulo a period
+    2. A positive power is the unit
+    3. The order
+    4. Powers equal to the unit
+    5. The order of a power
+    6. Generators
 
     Layer: Algebra.
     Dependencies: PairSums; Combinatorics BoundedSearch, FinInjective,
@@ -39,13 +41,34 @@ From Quince.Algebra Require Import PairSums.
 
 Local Open Scope nat_scope.
 
+Section PowerMod.
+  Context {A : Type} {op : A -> A -> A} {e : A} `{!IsMonoid op e}.
+
+  Local Notation pow := (@npow A op e).
+
+  (** * 1. Powers modulo a period *)
+
+  (** [gⁱ = g^(i mod n)] when [gⁿ = e]; a monoid suffices. *)
+  Lemma pow_mod_period (g : A) (n i : nat) (p : pow g n = e) : pow g i = pow g (i mod n).
+  Proof.
+    refine (ap (pow g) (nat_div_mod_spec i n) @ npow_add g _ _ @ _).
+    refine (ap (fun y => op y _) (ap (pow g) (nat_mul_comm n (i / n)) @ npow_mul g _ _) @ _).
+    refine (ap (fun y => op (pow y (i / n)) _) p @ _).
+    exact (ap (fun y => op y _) (npow_one_l _) @ monoid_unit_l _).
+  Qed.
+
+  Example pow_mod_period_unit (n i : nat) : pow e i = pow e (i mod n)
+    := pow_mod_period e n i (npow_one_l n).
+
+End PowerMod.
+
 Section ElementOrder.
   Context `{Funext} {A : Type} {op : A -> A -> A} {e : A} {inv : A -> A} `{!IsGroup op e inv}
     `{Finite A}.
 
   Local Notation pow := (@npow A op e).
 
-  (** * 1. A positive power is the unit *)
+  (** * 2. A positive power is the unit *)
 
   (** [n] is a period of [g]: positive, with [gⁿ = e]. *)
   Definition IsPeriod (g : A) (n : nat) : Type := (0 < n) * (pow g n = e).
@@ -81,7 +104,7 @@ Section ElementOrder.
         exact (nat_add_sub_r_cancel (leq_succ_l l))^.
   Qed.
 
-  (** * 2. The order *)
+  (** * 3. The order *)
 
   Definition elem_order (g : A) : nat := (minimal_n (IsPeriod g) _ (period_exists g)).1.
 
@@ -100,16 +123,7 @@ Section ElementOrder.
     strip_truncations. exact (m n p).
   Qed.
 
-  (** * 3. Powers equal to the unit *)
-
-  (** [gⁱ = g^(i mod n)] for a period [n]. *)
-  Lemma pow_mod_period (g : A) (n i : nat) (p : pow g n = e) : pow g i = pow g (i mod n).
-  Proof.
-    refine (ap (pow g) (nat_div_mod_spec i n) @ npow_add g _ _ @ _).
-    refine (ap (fun y => op y _) (ap (pow g) (nat_mul_comm n (i / n)) @ npow_mul g _ _) @ _).
-    refine (ap (fun y => op (pow y (i / n)) _) p @ _).
-    exact (ap (fun y => op y _) (npow_one_l _) @ monoid_unit_l _).
-  Qed.
+  (** * 4. Powers equal to the unit *)
 
   Theorem pow_unit_iff_divides (g : A) (j : nat) : pow g j = e <-> (elem_order g | j).
   Proof.
@@ -134,7 +148,7 @@ Section ElementOrder.
     - exact (h _ (pow_elem_order g)).
   Qed.
 
-  (** * 4. The order of a power *)
+  (** * 5. The order of a power *)
 
   Theorem elem_order_pow (g : A) (d q : nat) (hq : elem_order g = d * q) : elem_order (pow g d) = q.
   Proof.
@@ -148,7 +162,7 @@ Section ElementOrder.
       exact ((nat_mul_assoc _ _ _)^ @ ap (nat_mul k) (nat_mul_comm _ _)).
   Qed.
 
-  (** * 5. Generators *)
+  (** * 6. Generators *)
 
   (** The powers [gⁱ] with [i] below the order are distinct. *)
   Lemma pow_lt_order_inj (g : A) (i j : nat) (l : i < j) (lj : j < elem_order g)

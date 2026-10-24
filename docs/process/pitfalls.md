@@ -391,8 +391,20 @@ entry when the tool is fixed so that the trap is gone.
   the target into a scratch file inside the repository (the server
   refuses paths outside the workspace), start there, and delete the
   copy before committing (2026-10-23).
+- A file-and-position `rocq_start`, even with `force_restart`, did not
+  see an import just added to the file's header: `Locate ElementOrder`
+  in the state found nothing, and `NumberTheory/LegendreEuler` then
+  built with the new import under dune. To test a step that needs a new
+  import, edit the file and build it with dune (2026-10-23).
 
 ## Other tactics
+
+- A lemma in a `Section` takes only the `Context` variables its
+  statement or proof uses, so a `Funext` or `Finite A` in the section's
+  context need not be in the lemma's closed statement. Read it with
+  `About` before calling a lemma over-hypothesised: the section 10
+  review's S10-7 said `ElementOrder.pow_cancel_l` needed `Funext` and
+  `Finite A`, and `About` showed it took only the group (2026-10-23).
 
 - `rewrite` in a goal that holds a determinant of polynomials
   (`charpoly A`, `adjugate (charmatrix A)`) can hang: matching a

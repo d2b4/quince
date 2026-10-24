@@ -1,9 +1,10 @@
 (** The powers of an element of prime order. In a group, the powers
     [cⁱ] of an element [c] form a subgroup when [cᵖ = e] for some [p > 0],
-    and [cⁱ = c^(i mod p)]. When moreover [p] is prime and [c ≠ e], the
-    powers [c⁰, …, c^(p-1)] are distinct: a repeat gives [cᵈ = e] for some
-    [0 < d < p], and Bézout's identity [a d = 1 + b p] then gives [c = e].
-    So the subgroup has exactly [p] elements.
+    and [cⁱ = c^(i mod p)] ([ElementOrder.pow_mod_period]). When moreover
+    [p] is prime and [c ≠ e], the powers [c⁰, …, c^(p-1)] are distinct: a
+    repeat gives [cᵈ = e] for some [0 < d < p], and Bézout's identity
+    [a d = 1 + b p] then gives [c = e]. So the subgroup has exactly [p]
+    elements.
 
     Original. The statement shapes are Mathlib's [Subgroup.zpowers],
     [orderOf_eq_prime] and [Nat.card_zpowers] (GroupTheory.OrderOfElement),
@@ -12,11 +13,10 @@
 
     Contents:
     1. The powers of an element
-    2. Powers modulo [p]
-    3. [p] distinct powers
+    2. [p] distinct powers
 
     Layer: Algebra.
-    Dependencies: Subgroup; Hierarchy Operations, Notations, Monoid,
+    Dependencies: Subgroup, ElementOrder; Hierarchy Operations, Notations, Monoid,
     Group, Power, AlgebraStructures, FinNat; Combinatorics FiniteTypes;
     HoTT Basics, Types, Truncations, Universes.HSet, Spaces.Nat.
 
@@ -27,7 +27,7 @@ From HoTT Require Import Basics Types Truncations.Core Universes.HSet
 From Quince.Combinatorics Require Import FiniteTypes NatDivision.
 From Quince.Hierarchy Require Import FinNat Operations Notations Monoid Group
   Power AlgebraStructures.
-From Quince.Algebra Require Import Subgroup.
+From Quince.Algebra Require Import Subgroup ElementOrder.
 
 Local Open Scope nat_scope.
 
@@ -59,16 +59,7 @@ Section PrimeCyclic.
       apply ap. refine (_ @ (nat_mul_succ_r i m)^). exact (nat_add_comm _ _).
   Qed.
 
-  (** * 2. Powers modulo [p] *)
-
-  Lemma pow_mod (i : nat) : pow c i = pow c (i mod p).
-  Proof.
-    refine (ap (pow c) (nat_div_mod_spec i p) @ npow_add c _ _ @ _).
-    refine (ap (fun y => op y _) (ap (pow c) (nat_mul_comm p (i / p)) @ pow_mul_p (i / p)) @ _).
-    exact (monoid_unit_l _).
-  Qed.
-
-  (** * 3. [p] distinct powers *)
+  (** * 2. [p] distinct powers *)
 
   Context (hp : IsPrime p) (ne : c <> e).
 
@@ -94,9 +85,8 @@ Section PrimeCyclic.
     srapply (pow_period (j.1 - i.1)).
     - exact (equiv_lt_lt_sub _ _ l).
     - exact (lt_leq_lt_trans (leq_sub_l _ _) j.2).
-    - apply (group_cancel_l (pow c i.1)). refine (_ @ (monoid_unit_r _)^).
-      refine ((npow_add c _ _)^ @ _ @ q^). apply ap.
-      exact (nat_add_comm _ _ @ nat_add_sub_l_cancel (leq_succ_l l)).
+    - apply (pow_cancel_l c i.1). refine (q @ ap (pow c) _).
+      exact (nat_add_comm _ _ @ nat_add_sub_l_cancel (leq_succ_l l))^.
   Qed.
 
   Lemma power_of_inj (i j : FinNat p) (q : power_of i = power_of j) : i = j.
@@ -113,7 +103,7 @@ Section PrimeCyclic.
     apply isequiv_surj_emb.
     - apply BuildIsSurjection. intros [x r]. strip_truncations. destruct r as [i hi].
       apply tr. exists (i mod p; nat_mod_lt_r i p _).
-      apply path_sigma_hprop. exact ((pow_mod i)^ @ hi).
+      apply path_sigma_hprop. exact ((pow_mod_period c p i cp)^ @ hi).
     - apply isembedding_isinj_hset. exact power_of_inj.
   Qed.
 

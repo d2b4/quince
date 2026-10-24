@@ -20,7 +20,7 @@
     Layer: NumberTheory.
     Dependencies: Legendre, IntDivides, IntMod, IntModField,
     IntModFinite, Totient, Euler; Algebra IdealGenerated, RingUnits,
-    EulerCriterion; Numbers Int, IntAbs; Hierarchy Operations,
+    EulerCriterion, ElementOrder; Numbers Int, IntAbs; Hierarchy Operations,
     Notations, Monoid, Ring, Field, DecField, Power; Combinatorics
     FiniteTypes; HoTT Basics, Types, Truncations, Spaces.Nat,
     Spaces.Int.
@@ -32,7 +32,7 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
 From Quince.Combinatorics Require Import FiniteTypes NatDivision.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring Field DecField Power.
 From Quince.Numbers Require Import Int IntAbs.
-From Quince.Algebra Require Import IdealGenerated RingUnits EulerCriterion.
+From Quince.Algebra Require Import IdealGenerated RingUnits EulerCriterion ElementOrder.
 From Quince.NumberTheory Require Import IntDivides IntMod IntModField IntModFinite Totient
   Euler Legendre.
 
@@ -150,11 +150,7 @@ End OddPrime.
 Lemma npow_neg_one_iff_even (n : nat) : npow (- 1 : Int) n = 1 <-> (2 | n)%nat.
 Proof.
   pose proof (nat_mod_iff_divides n 2) as d. pose proof (nat_mod_lt_r n 2 _) as l.
-  assert (v : npow (- 1 : Int) n = npow (- 1) (n mod 2)%nat).
-  { refine (ap (npow (- 1)) (nat_div_mod_spec n 2) @ npow_add _ _ _ @ _).
-    refine (ap (fun w => npow (- 1) w * _) (nat_mul_comm 2 _) @ _).
-    refine (ap (fun w : Int => w * _) (npow_mul (- 1 : Int) (n / 2) 2 @ npow_one_l (A := Int) (n / 2)) @ _).
-    exact (monoid_unit_l (op := mult) _). }
+  pose proof (pow_mod_period (- 1 : Int) 2 n idpath) as v.
   rewrite v. revert d l. generalize (n mod 2)%nat. intros r d l. destruct r as [| [| r]].
   - split; intros _; [exact (fst d idpath) | reflexivity].
   - split; intro h; [discriminate h |]. elim (neq_nat_zero_succ 0 (snd d h)^).
