@@ -9,7 +9,7 @@
     [pos_pow], whose arguments to [pos_iter] upstream swaps, so that its
     [pos_pow x y] is [x * y]. Halving, the number of digits, the maps
     to and from [nat] and the numerals are Numbers/PosNumerals; the laws
-    are Numbers/PosLaws.
+    are Numbers/PosLaws and Numbers/PosMult.
 
     Contents:
     1. Addition

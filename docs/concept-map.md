@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-24, when the Radon–Nikodym theorem (b2) landed and section 32 was reviewed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-24, when known defect S32-1 was fixed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -760,29 +760,17 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S32-1** (review of section 32, 2026-10-24). Three files over the
-  250-line guideline of [file-layout.md](standards/file-layout.md)
-  hold more than one subject, each in numbered sections that already
-  separate them: `Numbers/PosLaws` (300 lines: addition and the
-  successor, lines 29–179; multiplication, 180–300),
-  `Numbers/BinIntLaws` (305: units, inverses, negation, successor and
-  predecessor, 31–191; the difference of positive numbers, 192–305)
-  and `SyntheticHomotopy/ImpredNatOrder` (348: one and addition,
-  41–130; the order, the strict order and segments, 131–348). Fixing
-  it gives each subject its own file, as S6-21 did for `CentralLimit`,
-  so a reader or a later port finds multiplication, the difference
-  `pos_sub`, or addition on the impredicative naturals by file name,
-  and the standards script's three warnings go. Builds on them:
-  `Numbers/PosOps`, `BinIntIter`, `BinIntLoopExp`, `BinIntLoopExpAdd`,
-  `BinIntAssoc`, `BinIntRing`, `SyntheticHomotopy/ImpredNatRec`. Fix,
-  one batch: split each file at the section boundary named above, the
-  later part importing the earlier (for instance `PosLaws` and
-  `PosMult`, `BinIntLaws` and `BinIntPosSub`, `ImpredNatAdd` and
-  `ImpredNatOrder`), headers and ledger rows for the new files, and the
-  importers switched to the file that states what they use; no
-  statement changes.
+No defect is open.
 
-No other defect is open.
+S32-1, the finding of the review of section 32 (2026-10-24), was
+fixed on 2026-10-24: each of the three files over the line guideline
+holds one subject, with every statement kept. `Numbers/PosLaws` keeps
+addition, the successor, the doublings and iteration, and
+`Numbers/PosMult` has multiplication; `Numbers/BinIntLaws` keeps units,
+inverses, negation, the successor and the predecessor, and
+`Numbers/BinIntPosSub` has the difference of positive numbers;
+`SyntheticHomotopy/ImpredNatAdd` has one and addition, and
+`ImpredNatOrder` keeps the order and segments.
 
 S14-5, the finding of the fourth section 14 review (2026-10-24), was
 fixed on 2026-10-24: `Hierarchy/ListPairs` states the generic list

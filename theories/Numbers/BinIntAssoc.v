@@ -13,14 +13,15 @@
     2. Multiplication
 
     Layer: Numbers.
-    Dependencies: Pos, PosOps, PosLaws, BinInt, BinIntOps, BinIntLaws;
-    HoTT Basics.
+    Dependencies: Pos, PosOps, PosLaws, PosMult, BinInt, BinIntOps,
+    BinIntLaws, BinIntPosSub; HoTT Basics.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics.
-From Quince.Numbers Require Import Pos PosOps PosLaws BinInt BinIntOps BinIntLaws.
+From Quince.Numbers Require Import Pos PosOps PosLaws PosMult BinInt BinIntOps
+  BinIntLaws BinIntPosSub.
 
 Local Set Universe Minimization ToSet.
 Local Open Scope binint_scope.

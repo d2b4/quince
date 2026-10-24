@@ -9,8 +9,9 @@
     upstream's constructors [neg], [zero] and [pos] are the Coq standard
     library's [Zneg], [Z0] and [Zpos], since [neg] and [zero] would
     hide the operation classes' fields in Hierarchy/Operations. The
-    operations are Numbers/BinIntOps, their laws Numbers/BinIntLaws and
-    Numbers/BinIntAssoc, the commutative ring Numbers/BinIntRing.
+    operations are Numbers/BinIntOps, their laws Numbers/BinIntLaws,
+    Numbers/BinIntPosSub and Numbers/BinIntAssoc, the commutative ring
+    Numbers/BinIntRing.
 
     Contents:
     1. The type and its constructors

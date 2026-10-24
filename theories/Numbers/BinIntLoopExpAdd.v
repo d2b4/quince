@@ -19,14 +19,14 @@
 
     Layer: Numbers.
     Dependencies: Pos, PosOps, PosNumerals, PosLaws, BinInt, BinIntOps,
-    BinIntLaws, BinIntIter, BinIntLoopExp; HoTT Basics, Types.Universe.
+    BinIntPosSub, BinIntIter, BinIntLoopExp; HoTT Basics, Types.Universe.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types.Universe.
 From Quince.Numbers Require Import Pos PosOps PosNumerals PosLaws BinInt
-  BinIntOps BinIntLaws BinIntIter BinIntLoopExp.
+  BinIntOps BinIntPosSub BinIntIter BinIntLoopExp.
 
 Local Set Universe Minimization ToSet.
 Local Open Scope positive_scope.

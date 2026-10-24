@@ -1,18 +1,16 @@
-(** The laws of the positive binary numbers: [pos_add_carry] is the
-    successor of the sum; addition is commutative and associative and
-    has no neutral element; the successor is injective and commutes with
-    addition; multiplication has unit [1], is commutative and
-    associative and distributes over addition; iteration commutes with
-    the successor.
+(** The additive laws of the positive binary numbers: [pos_add_carry]
+    is the successor of the sum; addition is commutative and
+    associative and has no neutral element; the successor is injective,
+    commutes with addition and with the doublings, and commutes with
+    iteration.
 
-    Re-proved from Coq-HoTT Spaces.Pos.Spec onto the Quince tower, with
-    upstream's proofs. Differences: upstream's [mul_xO_r] and [mul_xI_r]
-    are [pos_mul_x0_r] and [pos_mul_x1_r], named after the constructors
-    [x0] and [x1].
+    Re-proved from Coq-HoTT Spaces.Pos.Spec (lines 1–156 and 169–208)
+    onto the Quince tower, with upstream's proofs. Multiplication is
+    Numbers/PosMult.
 
     Contents:
     1. Addition and the successor
-    2. Multiplication
+    2. The successor, the doublings and iteration
 
     Layer: Numbers.
     Dependencies: Pos, PosOps; HoTT Basics.
@@ -102,7 +100,7 @@ Proof.
   apply x1_inj, H.
 Qed.
 
-(** * Injectivity of [pos_succ] *)
+(** ** Injectivity of [pos_succ] *)
 Lemma pos_succ_inj n m : pos_succ n = pos_succ m -> n = m.
 Proof.
   revert m.
@@ -177,21 +175,9 @@ Proof.
     apply IHp.
 Qed.
 
-(** * 2. Multiplication *)
+(** * 2. The successor, the doublings and iteration *)
 
-(** ** One is neutral for multiplication *)
-
-Lemma pos_mul_1_l p : 1 * p = p.
-Proof.
-  reflexivity.
-Qed.
-
-Lemma pos_mul_1_r p : p * 1 = p.
-Proof.
-  induction p; cbn; trivial; by apply ap.
-Qed.
-
-(** [pos_succ] and doubling functions *)
+(** ** [pos_succ] and doubling functions *)
 
 Lemma pos_pred_double_succ n
   : pos_pred_double (pos_succ n) = n~1.
@@ -229,72 +215,4 @@ Proof.
     by rewrite pos_peano_rec_beta_pos_succ.
   apply ap.
   apply q.
-Qed.
-
-(** ** Right reduction properties for multiplication *)
-Lemma pos_mul_x0_r p q : p * q~0 = (p * q)~0.
-Proof.
-  induction p; simpl; f_ap; f_ap; trivial.
-Qed.
-
-Lemma pos_mul_x1_r p q : p * q~1 = p + (p * q)~0.
-Proof.
-  induction p; simpl; trivial; f_ap.
-  rewrite IHp.
-  rewrite pos_add_assoc.
-  rewrite (pos_add_comm q p).
-  symmetry.
-  apply pos_add_assoc.
-Qed.
-
-(** ** Commutativity of multiplication *)
-Lemma pos_mul_comm p q : p * q = q * p.
-Proof.
-  induction q; simpl.
-  1: apply pos_mul_1_r.
-  + rewrite pos_mul_x0_r.
-    f_ap.
-  + rewrite pos_mul_x1_r.
-    f_ap; f_ap.
-Qed.
-
-(** ** Distributivity of addition over multiplication *)
-Theorem pos_mul_add_distr_l p q r :
-  p * (q + r) = p * q + p * r.
-Proof.
-  induction p; cbn; [reflexivity | f_ap | ].
-  rewrite IHp.
-  set (m:=(p*q)~0).
-  set (n:=(p*r)~0).
-  change ((p*q+p*r)~0) with (m+n).
-  rewrite 2 pos_add_assoc; f_ap.
-  rewrite <- 2 pos_add_assoc; f_ap.
-  apply pos_add_comm.
-Qed.
-
-Theorem pos_mul_add_distr_r p q r :
-  (p + q) * r = p * r + q * r.
-Proof.
-  rewrite 3 (pos_mul_comm _ r); apply pos_mul_add_distr_l.
-Qed.
-
-(** ** Associativity of multiplication *)
-Theorem pos_mul_assoc p q r : p * (q * r) = p * q * r.
-Proof.
-  induction p; simpl; rewrite ?IHp; trivial.
-  by rewrite pos_mul_add_distr_r.
-Qed.
-
-(** ** [pos_succ] and [pos_mul] *)
-
-Lemma pos_mul_succ_l p q
-  : (pos_succ p) * q = p * q + q.
-Proof.
-  by rewrite <- pos_add_1_r, pos_mul_add_distr_r, pos_mul_1_l.
-Qed.
-
-Lemma pos_mul_succ_r p q
-  : p * (pos_succ q) = p + p * q.
-Proof.
-  by rewrite <- pos_add_1_l, pos_mul_add_distr_l, pos_mul_1_r.
 Qed.

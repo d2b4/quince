@@ -7,7 +7,7 @@
     adapts the Coq standard library's positive binary numbers, and its
     Peano induction is due to Daniel Schepler) onto the Quince tower,
     with upstream's names and proofs. The operations on [Pos] are
-    Numbers/PosOps, their laws Numbers/PosLaws. [Pos] is beside
+    Numbers/PosOps, their laws Numbers/PosLaws and PosMult. [Pos] is beside
     Numbers/BinNat's [binnat], whose constructors are zero,
     [n ↦ 2n + 1] and [n ↦ 2n + 2].
 
