@@ -785,6 +785,22 @@ Theorem radon_nikodym_unique (h h' : X -> R) `{!IsMeasurableMap h} `{!IsMeasurab
 **Split.** (a) Steps 1–6: the measure sum and the finite
 decomposition. (b) Steps 7–9: σ-finite `μ`, Radon–Nikodym, uniqueness.
 
+**Landed (a), 2026-10-24.** `Measure/MeasurePlus` (`measure_plus`,
+`ismeasure_plus`, `lintegral_measure_plus`, `integral_measure_plus`,
+`ae_plus_l`/`_r`), `VonNeumann` (`vn_functional`, `vn_density`, whose
+`g` is in `L²(ρ)` but not clamped, and `vn_identity`:
+`∫ f (1 − g) dν = ∫ f g dμ`), `VonNeumannNull` (`vn_big_null`,
+`vn_neg_null`), `LebesgueDecompositionFinite`
+(`lebesgue_decomposition_finite`). Step 4 changed: no clamp. Following
+Axler, `B = vn_big g = {g ≥ 1}` has `μ(B) = 0` and `N = {g < 0}` has
+`ν(N) = 0` directly from the identity, and `h = vn_h g` is
+`g / (1 − g)` on `{0 ≤ g < 1}`, `0` elsewhere, measurable as the limit
+of the right-hand partial sums. For (b), `vn_decomposition g lg hg U mU`
+is step 6's identity for one `g`; the σ-finite step can apply
+`lebesgue_decomposition_finite` to `restrict` on each piece. In a
+section whose `Context` holds `(lg : IsLp rho 2 g)`, instance search
+does not find `lg`: pass it by name (`(IsLp1 := lg)`).
+
 **Checked against.** Axler, GTM 282, pp. 233, 268 and 270–274, the text
 and the rendered pp. 271 and 272; Rudin from memory only; the
 statements typechecked at `05b6a89`.

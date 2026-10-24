@@ -472,6 +472,19 @@ entry when the tool is fixed so that the trap is gone.
   both subsets: `@filter_meet _ F _ P Q a b` (2026-10-24,
   `Topology/PiTopology`, `pi_lim_iff`).
 
+- `exact _` on `IsMeasurableMap (fun x => f x * pow (f x) n)`, with both
+  factors' instances in context, runs until the timeout or the memory
+  cap; so does `refine (_, _, _)` when one hole is an `IsMeasurableMap`.
+  Name the instance, `measurable_real_mult f (fun x => pow (f x) n)`,
+  and give a tuple of proofs as one term (2026-10-24,
+  `Measure/LebesgueDecompositionFinite`).
+- A section `Context (g : X -> R) `{!IsLp rho 2 g}`, with `rho` a local
+  notation for `measure_plus mu nu`, is not found by instance search in
+  the section's lemmas ("no type class instance found" with it in
+  context), nor is a `pose proof` of `IsIntegrable rho (rind ⊤)`. Bind
+  it by name and pass it as `(IsLp1 := lg)` or `(IsIntegrable0 := i)`
+  (2026-10-24, `Measure/LebesgueDecompositionFinite`).
+
 ## Wild categories
 
 - `$==` is notation for `hom` at any level, so a cast

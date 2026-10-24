@@ -110,6 +110,10 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Measure/LinearElementary.v` | original over `Measure/LinearUpper`, `LinearAlgebra/ElementaryFactor` and `ElementaryDet` [102] |
 | `theories/Measure/LintegralCongr.v` | original over `Measure/Integral` [103] |
 | `theories/Measure/LinearIntegral.v` | original over `Measure/LinearElementary`, `LintegralCongr`, `ChangeOfVariables` and `IntegralScaling` [104] |
+| `theories/Measure/MeasurePlus.v` | original over `Measure/Measure`, `IntegralAdditive` and `Integrable` [105] |
+| `theories/Measure/VonNeumann.v` | original over `Measure/MeasurePlus`, `L2Hilbert` and `Topology/Riesz` [106] |
+| `theories/Measure/VonNeumannNull.v` | original over `Measure/VonNeumann` and `L2Inner` [108] |
+| `theories/Measure/LebesgueDecompositionFinite.v` | original over `Measure/VonNeumannNull`, `WithDensity`, `ExtendedIncreasing` and `MeasurableLimit` [107] |
 
 Notes:
 
@@ -217,3 +221,7 @@ Notes:
 102. (`λⁿ(A⁻¹ E) = |det A|⁻¹ λⁿ(E)` for invertible `A`, and `λⁿ(A E) = |det A| λⁿ(E)`: `invertible_factor` gives switches and clearings times an upper triangular matrix; a switch permutes coordinates, by `lebesgue_vec_permute` proved again through `measurable_vec_map_change` so both sides share one universe instance; a clearing conjugated by the swap of `k` and the last coordinate is the upper triangular clearing of the last column; `|det| = 1` for both by `det_switch_row_matrix` and `det_clear_matrix`; Tao, Exercise 1.2.21, p. 41)
 103. (two set functions agreeing on measurable sets give a simple representation with measurable sets one integral, by induction on the list, and so every function one `lintegral`, both ways by `lintegral_le` and `le_lintegral`; neither need be a measure nor the function measurable)
 104. (`∫ f(A x) dx = |det A|⁻¹ ∫ f` for invertible `A` and measurable `f ≥ 0`, and `∫ f(B x) dx = |det A| ∫ f` for the inverse `B`: `lintegral_pushforward` along `A`, the pushforward `|det A|⁻¹ λⁿ` on measurable sets by `lebesgue_vec_linear`, read through `measurable_vec_change`, and `lintegral_measure_scale`; Tao, *An Introduction to Measure Theory* (2011, preliminary version), Exercise 1.3.16, p. 66)
+105. (the sum `μ + ν` of two `[0, ∞]`-valued measures a measure, by `sup_seq_plus` on the partial sums; `∫ f d(μ + ν) = ∫ f dμ + ∫ f dν` through simple representations and `lintegral_approx`; integrability, integrals and null sets split; the measure `ν + μ` of Axler, *Measure, Integration & Real Analysis* (GTM 282, 2020), proof of 9.36, p. 272)
+106. (for finite `μ`, `ν`, `f ↦ ∫ f dν` on `L²(μ + ν)` descends to the quotient, is linear, and is bounded by `‖1‖` through `inner_abs_le_norm` where Axler uses Hölder; `riesz` gives `g` with `∫ f dν = ∫ f g d(μ + ν)`, so `∫ f (1 - g) dν = ∫ f g dμ`; Axler, 9.37–9.39, p. 272)
+107. (restated: Axler's 9.35 is for a complex `ν` and 9.36 for `ν ≪ μ`; here finite positive `μ`, `ν`, and the decomposition `ν(U) = ∫_U h dμ + ν(U ∩ B)`, `μ(B) = 0`, with `B = {g ≥ 1}` kept rather than moved by `ν ≪ μ`, as in Rudin's 6.10, recalled from memory; on `{0 ≤ g < 1}` the test functions `(1 + ⋯ + gⁿ) χ_W` and monotone convergence on both sides, Axler, pp. 272–273)
+108. (a bounded measurable function in `L²` of a finite sum of measures; from von Neumann's identity, `μ{g ≥ 1} = 0` and `ν{g < 0} = 0` with indicators as test functions, without `ν ≪ μ`; bounds on `1 + x + ⋯ + xⁿ` for `0 ≤ x ≤ 1`; Axler (2020), proof of 9.36, pp. 272–273)
