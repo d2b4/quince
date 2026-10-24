@@ -230,13 +230,6 @@ maintain status columns. Pitfalls met while proving are in
   A.1.5` in `Measure/MeasureUnique` both declared `A`. Skip text inside
   `(* ... *)` before matching keywords; until then, reflow such a
   comment so the keyword does not start its line.
-- 2026-10-24: three lemmas say that `andb a b = true` gives `a = true`
-  and `b = true`: `LinearAlgebra/LinearForm.andb_true`,
-  `Combinatorics/HallRemove.andb_true_both` and
-  `Algebra/SubgroupLattice.andb_true_iff`. Found while writing
-  `Topology/Stone`, which inlines the case split rather than add a
-  fourth. A review of one of their sections should record it as a
-  defect, the fix one lemma in `Hierarchy/` that all three use.
 - 2026-10-24: the order of `[0, ∞]` is total, but its lemmas live in
   integration files: `Measure/SimpleRep.ennreal_not_le` (`~ a ≤ b`
   gives `b ≤ a`) and its special case

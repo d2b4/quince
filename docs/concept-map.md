@@ -773,7 +773,29 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-No defect is open.
+- **S1-10** (review of section 1, 2026-10-24). `Hierarchy/Operations`
+  makes `andb` Bool's meet and `Hierarchy/Lattice` makes Bool a
+  lattice, but nothing in `Hierarchy/` says that `andb a b = true`
+  gives `a = true` and `b = true`. Three files prove it locally:
+  `Numbers/LinearForm` (`andb_true`), `Combinatorics/HallRemove`
+  (`andb_true_both`) and `Algebra/SubgroupLattice` (`andb_true_iff`,
+  with the converse), with 27 uses in nine files; `Topology/Stone`
+  inlines the case split instead of adding a fourth (a backlog line
+  until this review). Fix, one batch: one lemma and its converse
+  beside Bool's lattice in `Hierarchy/`, and the three local lemmas
+  removed and their uses switched.
+- **S1-11** (review of section 1, 2026-10-24). `Hierarchy/Subsets`
+  gives the subsets their joins and `sup` but no finite union of a
+  sequence up to `n`, so two files define it with the same body:
+  `Measure/MeasureLimits`' `union_upto` (used in five files) and
+  `Probability/UnionBound`'s `join_upto` (three files). The lemmas on
+  them repeat too: `measurable_union_upto` and
+  `measurable_join_upto`, `path_sup_union_upto` and `sup_join_upto`.
+  Each new event or measure file picks one of the two. Fix, one batch:
+  `union_upto` and `sup (union_upto U) = sup U` in `Hierarchy/Subsets`,
+  its measurability once in `Measure/`, and `UnionBound`, `Hoeffding`
+  and `FiniteUnion` switched from `join_upto`; `prob_join_upto_le`
+  keeps its statement over `union_upto`.
 
 S32-1, the finding of the review of section 32 (2026-10-24), was
 fixed on 2026-10-24: each of the three files over the line guideline
