@@ -171,6 +171,13 @@ entry when the tool is fixed so that the trap is gone.
   that needs the past inside `X`'s σ-algebra. The lemma's conclusion
   does not mention the measure: pass a point mass,
   `pmeasure (dirac y0)` (2026-10-23).
+- Beside `Freezing.freeze` on a past `W` measured for a generated
+  σ-algebra, measuring `φ ∘ (W, f j)` or `x ↦ ∫ φ (W x, f j w)` for
+  `X`'s own σ-algebra fails with a universe inconsistency
+  (`McDiarmidSharp.mgf_step`). Take integrability from an equal function
+  measured another way (moved along the pointwise equation), and to
+  compare two integrals freeze their nonnegative difference and use
+  `expectation_nonneg`, which needs no measurability (2026-10-23).
 
 ## Instance search
 

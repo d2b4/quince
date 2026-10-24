@@ -231,3 +231,8 @@ maintain status columns. Pitfalls met while proving are in
   the first's section context restated and its local instances
   (`measurable_doob_at`, `measurable_g_splice_prod`) made global or
   re-proved; check the universes with `ismartingale_doob` after the split.
+- 2026-10-23: `Probability/McDiarmidSharp` has 358 lines (guideline
+  250). `oscillation_interval` (section 1) is a fact about the reals and
+  could move to a Reals or Analysis file; sections 2 and 3 (the
+  increment and `mgf_step`) and section 4 (the induction and the tail)
+  could be two files. Check `mgf_step`'s universes after a split.

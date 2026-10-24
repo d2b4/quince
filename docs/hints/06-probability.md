@@ -288,6 +288,17 @@ goes through the swapped pair and `fubini_l`. Section 5 of
 2026-10-23; its integrability is `integrable_g_splice` moved along
 `frozen_at`).
 
+**(b2b) landed 2026-10-23,** in `Probability/McDiarmidSharp`, by
+step 6's route: `oscillation_interval` gives the interval from the
+least upper bound (the case of an empty `X` is vacuous, by
+`ExcludedMiddle` on `merely X`), `increment_subgaussian` applies
+`hoeffding_lemma` for a fixed past, and `mgf_step` integrates over the
+past. Measuring the inner integral as a function of `x`, or any
+composite of `g` with `first_terms` on `X`'s σ-algebra, next to
+`freeze` clashed with its universes; `mgf_step` instead freezes the
+nonnegative difference `K e^{λ (Z_k - E g)} - e^{λ (Z_{k+1} - E g)}`
+and closes with `expectation_nonneg`, which needs no integrability.
+
 **(b2a2) landed 2026-10-23.** `doob_step` and `ismartingale_doob`
 are in sections 5 and 6 of `DoobMartingale`, and `mcdiarmid_azuma` is
 `Probability/McDiarmid`. Two universe clashes had stopped them, both
