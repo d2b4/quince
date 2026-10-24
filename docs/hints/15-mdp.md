@@ -408,6 +408,28 @@ policies, `π*` and the plug-in optimal `π̂*`, are both decision rules,
 so that this file's per-rule bounds apply along each without the pair
 form of the total-variance lemma.
 
+**Landed (b2a)** (2026-10-24). Step 6 without probability, for any two
+models `t` and `u`, in `MDP/OptimalSimulation` and
+`OptimalVarianceBound`. The pair form of the total-variance lemma is
+not needed: lemma 2 in value form compares `V*_u - V*_t` with the
+discounted sums, under `u`, of `pair_dev V*_t x a` (the difference of
+the two models' `act_value` at the fixed `V*_t`) along a rule `σt`
+greedy for `V*_t` (below, `ltv_greedy_sim`) and a rule `σu` greedy for
+`V*_u` (above). Both come from `bellman_residual` at `W = V*_t`; the
+greedy rules merely exist, and `≤` is an HProp. `rule_dev_variance_bound` is
+(b1a)'s argument for any rule, model and fixed `W`, ending in bound
+(17) for `u` along that rule. `opt_value_variance_bound` takes, at every
+pair, the deviation within the radius at `w x a`, `w x a` within `e₁`
+of `u`'s variance of `r + γ V*_t`, and the deviation at most `τ`, which
+gives `e₂ = τ/(1 - γ)` through `opt_value_close`. Next is (b2b), the
+probability with `u` the plug-in model: the per-pair events at the
+fixed `V*_t`, which needs `PluginMean.mean_dev` and Bernstein
+(`prob_dev_bernstein`'s proof) at a pair `(x, a)` rather than at
+`(x, σ x)`, the identity of `pair_dev` with the plug-in mean of
+`r(x, a, ·) + γ V*_t` less the true one (by linearity of `pmf_expect`),
+`e₁ = τ₁ + 2Bτ` through `pmf_variance_model`, and the union over the
+pairs, finite by Coq-HoTT's `finite_sigma`.
+
 ## Policy gradient (b2a′)
 
 **Statements.** Mei, Xiao, Szepesvári and Schuurmans, "On the global
