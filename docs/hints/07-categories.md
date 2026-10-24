@@ -29,8 +29,18 @@ hint holds. The statements below typecheck, with their proofs
 `under_limit` takes the limit in `C` and its preservation as arguments,
 as below. Not landed: `ishprop_reflection` and
 `general_adjoint_functor_univalent` (step 6, last sentence), which need
-a lemma transporting a reflection's arrow along `isotoid`. Part (c) is
-steps 7 and 8.
+a lemma transporting a reflection's arrow along `isotoid`. Part (c1),
+2026-10-23, step 7: `Categories/LimitMonic` (`ismonic_equalizer`,
+`ismonic_pullback`, `cospan_graph`, `wide_cospan`, `cospan_diagram`,
+`square_cone`, `ispullback_limit`, `ismonic_wide_pullback`, which also
+takes the members' monicity) and `Categories/SpecialInitial`
+(`IsCoseparating`, `SubobjectFamily`, `WellPowering`, `product_graph`,
+`product_diagram`, `product_cone`, `saft_product`, `saft_meet`,
+`ismonic_saft_meet`, `saft_meet_below`, `hom_saft_meet_hprop`,
+`cosep_diagram`, `cosep_cone`, `ismonic_cosep_map`, `saft_reindex`,
+`isinitial_saft_meet`), with the shapes below; none needs `Funext`.
+Riehl's Lemma 4.7.11 and the proof of Theorem 4.7.10 were read in the
+2nd edition's author's PDF, printed p. 179. Part (c2) is step 8.
 
 **Statements.** Leinster, *Basic Category Theory*, arXiv:1612.09375v2
 (the text of Cambridge Studies in Advanced Mathematics 143, 2014), read
