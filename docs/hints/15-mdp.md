@@ -542,7 +542,25 @@ deviation of `V* - V^{π_k}`, which depends on the samples through
 theorem 2 (pp. 17–18). A route around lemma 12: a union bound over the
 finitely many rules, Hoeffding for each fixed `V* - V^σ` at each pair,
 at the price of `|X| log |A|` in place of `|X|` inside the logarithm;
-check first that the product of the action types is `Finite`.
+`Combinatorics/FiniteClosure`'s `finite_forall` makes the rules `Finite`.
+
+**Landed (b4b)** (2026-10-24). `MDP/RuleDevUnion`, the route above.
+Hoeffding needs a range of positive width, so `rule_scale σ` is
+`‖V^σ_t - V*_t‖` or `1` where that is `0`, chosen by
+`R_decidable_paths`; the event `rule_dev_event τ σ p` is the plug-in
+mean of `V^σ_t - V*_t` off by `τ` times the scale, each of probability
+at most `2exp(-Nτ²/2)` whatever the scale, and `rules_bad_event` is the
+union over `DecRule * {x & A x}`. Off it, `rules_kernel_dev` bounds the
+kernel deviation by `τ‖V^σ_t - V*_t‖` (where the distance is `0` the
+deviation is `0`), and `rules_ltv_sim` and `rules_qvalue_sim` are
+lemma 10 with `d = τ‖V^σ_t - V*_t‖` for every rule at once. The factor
+is in values, where the paper's lemma 13 has `‖Q* - Q^{π_k}‖`. Next
+for theorem 2: lemma 11, the main term `Du σ (pair_dev V*_t ∘ σ)` of
+lemma 10 for the random rule; the per-pair Bernstein events at `V*_t`
+are (b2b)'s, for a fixed function, so only the sum along `σ` with the
+plug-in variance (lemma 7, as in (b1a)) is new. Then lemma 14 solves
+`d ≤ c + γτd/(1 - γ)` for `d = ‖V^{π_k}_t - V*_t‖` once
+`γτ < 1 - γ`.
 
 ## Policy gradient (b2a′)
 
