@@ -221,6 +221,19 @@ takes a second model), and the examples `step_var_ret` and
 `total_var_ret`. Part (b) starts from `total_var_disc` and
 `total_var_bellman`.
 
+**Landed (b)** (2026-10-24). Steps 7–10 as planned, in two files by
+subject: `MDP/ReturnLaw` has the law, `return_mean_sum` and
+`return_var_succ`, and `MDP/ReturnVariance` the limit.
+`PmfVariance` gained `pmf_variance_ext`, `_map` and `_bind`. Step 10
+needs neither `bellman_iter_ltv` nor a reward bound:
+`return_mean_close` shows `|m_n - V| ≤ γⁿ K0` by induction, with
+`K0 = fmax |V|`, since `m_{n+1} - V = γ P(m_n - V)`. Then
+`step_var_of_close` bounds the change in the one-step variance by
+`2δ(2K1 + δ)`, with `K1` the `fmax` of the backup target. The error
+`return_var_err n = fmax_s |Var_n(s) - Σ(s)|` then goes to 0 by
+`recursion_lim_0_le_1`, with factor `(1 + γ²)/2`. The hint's
+`return_mean_uniform` is replaced by the stronger `return_mean_close`.
+
 ## Sample complexity (b)
 
 **Statements.** Azar, Munos and Kappen (2013), authors' manuscript

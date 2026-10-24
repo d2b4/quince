@@ -2,7 +2,9 @@
     function, [E[(f - E f)²]], and the total variance of a list of such
     pairs. The variance is non-negative, equals [E[f²] - (E f)²] and so
     is at most [E[f²]]; it vanishes under return, is unchanged by adding
-    a constant and scales by [c²] under multiplication by [c]. The total
+    a constant and scales by [c²] under multiplication by [c]. Under a
+    map it is the variance of the composite, and under a bind it obeys
+    the law of total variance, [Var = E[Var | a] + Var(E[· | a])]. The total
     variance of a list of mass functions and functions is the sum of the
     second moments less the sum of the squared means, at most the sum of
     the second moments.
@@ -13,14 +15,15 @@
     names no author; IBM's FormalML project).
     Changes: restated: the total variance over one list of pairs of a
     mass function and a function, rather than two lists zipped; the
-    variance under return, a shift and a scaling added (original).
+    variance under return, a shift, a scaling, a map and a bind (the
+    law of total variance) added (original).
 
     Contents:
     1. Variance
     2. Total variance
 
     Layer: MDP.
-    Dependencies: Pmf, PmfExpectation, PmfSeries; Combinatorics ListSum,
+    Dependencies: Pmf, PmfFunctor, PmfExpectation, PmfSeries; Combinatorics ListSum,
     ListSumMap; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
     Inequalities; Hierarchy Operations, Notations, Orders, List; HoTT
     Basics, Types.
@@ -34,7 +37,7 @@ From Quince.Hierarchy Require Import List ListTheory Operations Notations
 From Quince.Combinatorics Require Import ListSum ListSumMap.
 From Quince.Numbers Require Import Linarith.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
-From Quince.MDP Require Import Pmf PmfExpectation PmfSeries.
+From Quince.MDP Require Import Pmf PmfFunctor PmfExpectation PmfSeries.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
@@ -53,6 +56,13 @@ Section Variance.
 
   Lemma pmf_variance_nonneg (f : A -> R) : 0 ≤ pmf_variance p f.
   Proof. apply pmf_expect_nonneg. intro a. exact (Rle_0_sqr _). Qed.
+
+  Lemma pmf_variance_ext (f g : A -> R) (h : forall a, f a = g a)
+    : pmf_variance p f = pmf_variance p g.
+  Proof.
+    unfold pmf_variance. rewrite (pmf_expect_ext p f g h).
+    apply pmf_expect_ext. intro a. rewrite h. reflexivity.
+  Qed.
 
   Theorem pmf_variance_eq (f : A -> R)
     : pmf_variance p f
@@ -90,6 +100,23 @@ End Variance.
 
 Theorem pmf_variance_ret {A : Type} (a : A) (f : A -> R) : pmf_variance (pmf_ret a) f = 0.
 Proof. unfold pmf_variance. rewrite !pmf_expect_ret. ring_paths. Qed.
+
+Theorem pmf_variance_map {A B : Type} (h : A -> B) (p : Pmf A) (f : B -> R)
+  : pmf_variance (pmf_map h p) f = pmf_variance p (fun a => f (h a)).
+Proof. unfold pmf_variance. rewrite !pmf_expect_map. reflexivity. Qed.
+
+(** The law of total variance. *)
+Theorem pmf_variance_bind {A B : Type} (p : Pmf A) (k : A -> Pmf B) (f : B -> R)
+  : pmf_variance (pmf_bind p k) f
+    = pmf_expect p (fun a => pmf_variance (k a) f)
+      + pmf_variance p (fun a => pmf_expect (k a) f).
+Proof.
+  rewrite !pmf_variance_eq, !pmf_expect_bind.
+  rewrite (pmf_expect_ext p (fun a => pmf_variance (k a) f)
+    (fun a => pmf_expect (k a) (fun b => f b * f b) - pmf_expect (k a) f * pmf_expect (k a) f)
+    (fun a => pmf_variance_eq (k a) f)).
+  rewrite pmf_expect_minus. ring_paths.
+Qed.
 
 (** * 2. Total variance *)
 
