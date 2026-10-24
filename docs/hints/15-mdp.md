@@ -518,6 +518,32 @@ bound for a greedy rule, `‖V* - V^π‖ ≤ 2γ‖Q - Q*‖/(1-γ)`, would giv
 `β⁵` in place of `β³`; split theorem 2 so that a first batch states
 corollary 1 and lemma 10 without probability.
 
+**Landed (b4a)** (2026-10-24). `MDP/GreedyQLoss` and `RuleSimulation`.
+Corollary 1 (p. 9) is `‖Q̂^{π_k} - Q̂*‖ ≤ 2γᵏβ²` and the same for the
+values, `π_k` greedy for the `k`th iterate; the paper takes it from
+lemma 1 and Singh and Yee. `IsGreedyQ W σ` asks `σ s` to maximize
+`W (s, ·)`; `greedy_q_gap` (`amax_le`, `coord_le_sup_dist`) and
+`act_value_dist` give `d ≤ 2‖W - Q*‖ + γd` for `d = ‖V^σ - V*‖`, so
+`greedy_q_value` is `2‖W - Q*‖/(1 - γ)`, and `q_iterate_greedy_value`
+and `_q` instantiate `W` with `q_iterate` (`2γᵏBβ`, the paper's at
+`ρ = 1`). Lemma 10 (p. 15) is `RuleSimulation`: `kernel_dev W s a` is
+`E_u W - E_t W`, `pair_dev_split` moves the pair deviation from `V^σ_t`
+to `V*_t`, `ltv_sim_split` and `qvalue_sim_split` are the identities,
+and `ltv_sim_bound` and `qvalue_sim_bound` the two-sided bounds
+`γd/(1 - γ)` for `|kernel_dev (V^σ_t - V*_t)| ≤ d` at every pair; the
+Q-form's main term is `qsim_main`. The paper's statement writes
+`(P - P̂)` where the first line of its proof gives `(P̂ - P)`; the
+bounds after it are two-sided, so nothing depends on it. What remains
+of theorem 2: lemma 9 (a triangle inequality at `Q̂*` and `Q̂^{π_k}`),
+lemma 11 (Bernstein for the main term with the plug-in variance of
+`Q̂^{π_k}`, through lemmas 5 and 7), lemmas 12 and 13 (the kernel
+deviation of `V* - V^{π_k}`, which depends on the samples through
+`π_k`, hence Weissman et al.'s `L¹` bound, p. 16), and lemma 14 with
+theorem 2 (pp. 17–18). A route around lemma 12: a union bound over the
+finitely many rules, Hoeffding for each fixed `V* - V^σ` at each pair,
+at the price of `|X| log |A|` in place of `|X|` inside the logarithm;
+check first that the product of the action types is `Finite`.
+
 ## Policy gradient (b2a′)
 
 **Statements.** Mei, Xiao, Szepesvári and Schuurmans, "On the global
