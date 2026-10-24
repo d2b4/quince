@@ -331,6 +331,17 @@ of its own (for example `Topology/DependentChoice`, or wherever the
 planning session puts choice principles), since section 27's uniform
 boundedness, open mapping and closed graph rows will take it too.
 
+**Landed** (2026-10-24). `Hierarchy/DependentChoice` (`HasDependentChoice`,
+`dependent_choice_staged`, `nat_choice_of_dependent_choice`) and
+`Topology/Baire` (`closed_ball`, `IsDense`, `empty_interior`,
+`shrink_ball`, `nested_cauchy`, `nested_lim_in`, `baire`,
+`baire_nonempty`, `dense_complement`, `baire_closed`), with the
+statements above. `nested_lim_in` decides `d (u n) y ≤ r n` by
+`Rle_lt_dec` instead of `lim_dist_le`, so it takes no `Funext`; the
+staged relation sends a nonpositive radius anywhere, so it is entire.
+`Interior.interior` was not used, so no lemma relates it to
+`empty_interior`.
+
 **Checked against.** Axler, GTM 282 (2020), p. 185, the text and the
 rendered page; nLab "dependent choice" (text); Blair (1977) not read; the
 statements typechecked at `05b6a89`.

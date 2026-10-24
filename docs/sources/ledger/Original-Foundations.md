@@ -238,6 +238,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/NumberTheory/Thue.v` | original (a pigeonhole for maps `Fin n → Fin k`, `k < n`, through `Combinatorics/FinInjective` and the kernel's `leq_inj_finite`; Thue's lemma, `u ≡ xv (mod p)` with `\|u\|, \|v\| ≤ ⌊√p⌋`, not both `0`, by the pairs of `Fin (m + 1) × Fin (m + 1)` through `Combinatorics/FinArith`) |
 | `theories/NumberTheory/TwoSquares.v` | original (Fermat's two-squares theorem for a prime with `p/2` even, from a square root of `−1` by `LegendreEuler` and Thue's lemma; statement from Mathlib `Nat.Prime.sq_add_sq` in `NumberTheory.SumTwoSquares`, read at `56a00585`, whose proof through the Gaussian integers is not followed) |
 | `theories/SyntheticHomotopy/HomotopyLESGroups.v` | original (the connecting map of the long exact sequence of homotopy groups a homomorphism from `π_2` on, as `ploops_fun` of a map, and the sequence exact as groups at its inner places; Coq-HoTT's `PiLES` stops at pointed sets) |
+| `theories/Hierarchy/DependentChoice.v` | original [161] |
 
 Notes:
 
@@ -402,3 +403,4 @@ Notes:
 158. (an equalizer monic; the pullback of a monic monic; wide cospans and their limits, the cospan's limit a pullback, the intersection of monics monic into the codomain; facts Riehl's proof of Lemma 4.7.11 uses unproved; Adjoint functor theorems (c1), 2026-10-23)
 159. (coseparating families; well-powerings as families of monics, indexed in the hom universe, merely representing every monic; the intersection of all subobjects of the product of a coseparating family initial in a complete category, uniqueness by splitting the equalizer rather than Riehl's minimality, existence mere and then the centre; Adjoint functor theorems (c1), 2026-10-23)
 160. (monics under `d` those whose part in `C` is monic, preservation through the kernel pair taken under `d` by Lemma A.2 rather than through `G`'s image of it; the well-powering under `(c, f)` indexed by a representative and a factorisation of `f`; the coseparating family `(k j, f)` over every `f : d -> G (k j)`; the special adjoint functor theorem through the initial-object lemma under `d`, with no choice; Adjoint functor theorems (c2), 2026-10-23)
+161. (dependent choice as a hypothesis class over a carrier, as `HasTrChoice` is over its index in `Hierarchy/Projective`; its staged form from the class at `nat * A`, and countable choice from that; `Unit` an instance; the principle as the nLab page "dependent choice" (revision of 2025-12-10) states it; for section 12's Baire category theorem, 2026-10-24)
