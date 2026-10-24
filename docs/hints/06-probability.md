@@ -72,11 +72,11 @@ Theorem bernstein_mgf_sum (n : nat) (lam : R) (hl : Rabs lam * K < 3)
   : IsIntegrable (pmeasure P) (fun x => exp (lam * sum_range (fun k => f k x) n))
     * (expectation P (fun x => exp (lam * sum_range (fun k => f k x) n))
        ≤ exp (bernstein_g K lam * bernstein_variance n)).
-Theorem bernstein (n : nat) (v : R) (hv : 0 < v) (hs : bernstein_variance n ≤ v)
+Theorem bernstein_inequality (n : nat) (v : R) (hv : 0 < v) (hs : bernstein_variance n ≤ v)
   (t : R) (ht : 0 ≤ t)
   : P (ge_event (fun x => sum_range (fun k => f k x) n) t)
     ≤ exp (- (t * t / 2) / (v + K * t / 3)).
-Theorem bernstein_abs (n : nat) (v : R) (hv : 0 < v) (hs : bernstein_variance n ≤ v)
+Theorem bernstein_inequality_abs (n : nat) (v : R) (hv : 0 < v) (hs : bernstein_variance n ≤ v)
   (t : R) (ht : 0 ≤ t)
   : P (abs_ge_event (fun x => sum_range (fun k => f k x) n) t)
     ≤ 2 * exp (- (t * t / 2) / (v + K * t / 3)).
@@ -99,7 +99,11 @@ Theorem bernstein_abs (n : nat) (v : R) (hv : 0 < v) (hs : bernstein_variance n 
 **Obstacles.**
 
 - The file cannot be `Probability/Bernstein`: that name holds Bernstein
-  polynomials. `Probability/BernsteinInequality` is free.
+  polynomials. `Probability/BernsteinInequality` is free. The name
+  `bernstein` is taken too, by the Bernstein polynomial, so the tails
+  are `bernstein_inequality` and `bernstein_inequality_abs` (landed
+  2026-10-23). `AbsoluteSeries.infinite_sum_tail` drops a series' first
+  `N` terms; do not prove a second one.
 - Numerals: `k + 2` at `nat` does not parse in `hierarchy_scope` ("Could
   not find an instance for Plus nat"); write `S (S k)` or `(k + 2)%nat`
   outside the scope. Numerals above `4` are not available

@@ -138,6 +138,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/DerivativeBound.v` | original over `Analysis/MeanValue` and `ChainRule` [72] |
 | `theories/Analysis/LimitAtInfinity.v` | original over `Analysis/CauchyComplete` and `ImproperComparison` [73] |
 | `theories/Analysis/RealsUncountable.v` | original (Cantor's nested-interval argument, thirds chosen by the trichotomy of `R`, the point found by `completeness`; the uncountability of agda-unimath `set-theory.uncountable-sets` for the definition only; 2026-10-22) |
+| `theories/Analysis/ExpBernsteinBound.v` | original over `Analysis/ExpSeries`, `GeometricSeries`, `AbsoluteSeries` and `TaylorPoly` [77] |
 
 Notes:
 
@@ -217,3 +218,4 @@ Notes:
 74. (the integrand `tˣ⁻¹ (1 - t)ʸ⁻¹`, its mirror at `1 - t` and its split by `t + (1 - t) = 1`; `(1 - t)ʸ⁻¹` between `2^(-|y - 1|)` and `2^|y - 1|` on `(0, 1/2]`; `B (x, y)` as the sum of the heads of `b (x, y)` and `b (y, x)` over `(0, 1/2]`, since Quince's improper integrals have a singular left end only, so symmetric by definition and positive; Artin, *The Gamma Function* (transl. Butler, 1964), p. 18, eq. (2.12); 2026-10-23)
 75. (`tˣ (1 - t)ʸ` a primitive of `x b (x, y + 1) - y b (x + 1, y)` tending to `0` at `0`, so `x h (x, y + 1) - y h (x + 1, y) = 2^(-x) 2^(-y)` for each head `h`, whose boundary terms cancel in `x B (x, y + 1) = y B (x + 1, y)`; with `B (x, y) = B (x + 1, y) + B (x, y + 1)` this gives `B (x + 1, y) = x / (x + y) · B (x, y)`; `B (1, y) = 1 / y` from a primitive continuous at `0`; Artin, *The Gamma Function* (transl. Butler, 1964), p. 18, who integrates by parts once; 2026-10-23)
 76. (`B (x, y)` log-convex in `x`, each head's integrand the exponential of an affine function of `x`, by the convexity of `exp` as for `Γ`; `x ↦ B (x, y) Γ (x + y) / Γ y` positive, log-convex, `1` at `1` and `f (x + 1) = x f x`, so `Γ` by Bohr–Mollerup, giving `B (x, y) = Γ x Γ y / Γ (x + y)`, and `B (1/2, 1/2) = π`; Artin, *The Gamma Function* (transl. Butler, 1964), eq. (2.13), p. 19, and Theorem 1.9, p. 10, as read for the hint; 2026-10-23)
+77. (`k! ≥ 2 · 3^(k-2)` for `k ≥ 2`; `e^z ≤ 1 + z + (z²/2) / (1 - |z|/3)` for `|z| < 3`, the tail of the series of `exp` from `k = 2` against the geometric series in `|z|/3`; Vershynin, *High-Dimensional Probability*, 1st ed. (2018; the author's PDF of 2024-05-20), the hint to Exercise 2.8.5, p. 38; 2026-10-23)
