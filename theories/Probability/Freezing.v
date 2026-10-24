@@ -11,6 +11,8 @@
     [generated_select_independent]; [prod_measure_unique] extends this
     to the measurable sets of the product, MeasureAgree turns it into
     equal integrals, and Fubini integrates over [f j]'s law first.
+    Fubini in the other order gives
+    [E φ (W, f j) = E_w E_x φ (W x, f j w)] ([freeze_r]).
 
     Original; van Handel, Probability in High Dimension (APC 550 notes,
     Princeton, version of 2016-12-21), section 3.2, uses this step, the
@@ -20,6 +22,7 @@
     Contents:
     1. The law of the pair
     2. Freezing
+    3. Integrating the frozen term first
 
     Layer: Probability.
     Dependencies: Measure SigmaAlgebra, MeasurableMap, Borel,
@@ -126,5 +129,43 @@ Section Freezing.
     : expectation P (fun x => phi (W x, f j x))
       = expectation P (fun x => expectation P (fun w => phi (W x, f j w))).
   Proof. exact (freeze phi mphi iphi). Qed.
+
+  (** * 3. Integrating the frozen term first *)
+
+  (** The two iterated integrals agree, by Fubini on the product of the
+      laws, which the law of the pair makes integrable. *)
+  Theorem freeze_swap (phi : Y * R -> R) (mphi : IsMeasurableMap phi)
+    (iphi : IsIntegrable mu (fun x => phi (W x, f j x)))
+    : integral mu (fun x => integral mu (fun w => phi (W x, f j w)))
+      = integral mu (fun w => integral mu (fun x => phi (W x, f j w))).
+  Proof.
+    set (lw := epushforward W mu). set (lv := epushforward (f j) mu).
+    pose proof (integrable_pushforward freeze_pair mu phi (IsIntegrable0 := iphi)) as i1.
+    pose proof (integrable_agree _ _ freeze_law phi) as i2.
+    set (ew := exhaustion_finite lw (law_finite W ⊤)).
+    set (ev := exhaustion_finite lv (law_finite (f j) ⊤)).
+    pose proof (fubini_integrable_l lw lv ev phi) as i3.
+    pose proof (fubini_integrable_r lw ew lv ev phi) as i4.
+    assert (ms : forall y, IsMeasurableMap (fun z => phi (y, z)))
+      by (intros y V mV; exact (measurable_section_l _ (mphi V mV) y)).
+    assert (mr : forall z, IsMeasurableMap (fun y => phi (y, z)))
+      by (intros z V mV; exact (measurable_section_r _ (mphi V mV) z)).
+    transitivity (integral lw (fun y => integral lv (fun z => phi (y, z)))).
+    { refine (_ @ (integral_pushforward W mu (fun y => integral lv (fun z => phi (y, z))))^).
+      apply ap. apply path_forall. intros x.
+      exact (integral_pushforward (f j) mu (fun z => phi (W x, z)))^. }
+    refine (fubini lw ew lv ev phi @ _).
+    refine (integral_pushforward (f j) mu (fun z => integral lw (fun y => phi (y, z))) @ _).
+    apply ap. apply path_forall. intros w.
+    exact (integral_pushforward W mu (fun y => phi (y, f j w))).
+  Qed.
+
+  (** [E φ (W, f j) = E_w E_x φ (W x, f j w)]: the frozen term
+      integrated over last. *)
+  Corollary freeze_r (phi : Y * R -> R) (mphi : IsMeasurableMap phi)
+    (iphi : IsIntegrable mu (fun x => phi (W x, f j x)))
+    : integral mu (fun x => phi (W x, f j x))
+      = integral mu (fun w => integral mu (fun x => phi (W x, f j w))).
+  Proof. exact (freeze phi mphi iphi @ freeze_swap phi mphi iphi). Qed.
 
 End Freezing.
