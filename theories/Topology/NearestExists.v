@@ -29,7 +29,7 @@
     Layer: Topology.
     Dependencies: Space, Filter, FilterConstructions, FilterLimit,
     Metric, MetricLimit, Compact, CompleteMetric, ClosedLimit,
-    InnerNorm, Hilbert, Parallelogram, NearestPoint; LinearAlgebra
+    InnerNorm, Hilbert, Parallelogram, NearestPoint, DistSet; LinearAlgebra
     InnerProduct; Analysis Sequences, IntervalCover; Algebra Module,
     Convex; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
     Inequalities, Archimedean, Completeness; Hierarchy Operations,
@@ -49,25 +49,10 @@ From Quince.Analysis Require Import Sequences IntervalCover.
 From Quince.Numbers Require Import Linarith.
 From Quince.LinearAlgebra Require Import InnerProduct.
 From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Metric
-  MetricLimit Compact CompleteMetric ClosedLimit InnerNorm Hilbert Parallelogram NearestPoint.
+  MetricLimit Compact CompleteMetric ClosedLimit InnerNorm Hilbert Parallelogram NearestPoint
+  DistSet.
 
 Local Open Scope hierarchy_scope.
-
-(** Under excluded middle a proposition is equivalent to [Unit] or [Empty], so it has a
-    copy in the lowest universe; [dist_inf] uses it to apply the completeness axiom, whose
-    predicates live in one fixed universe, to sets of distances indexed by a large [V]. *)
-Definition resize_hprop `{ExcludedMiddle} (P : HProp) : HProp
-  := match LEM P _ with inl _ => Build_HProp Unit | inr _ => Build_HProp Empty end.
-
-Lemma resize_hprop_iff `{ExcludedMiddle} (P : HProp) : resize_hprop P <-> P.
-Proof.
-  unfold resize_hprop. destruct (LEM P _) as [p | n].
-  - exact (fun _ => p, fun _ => tt).
-  - exact (Empty_rec, fun p => n p).
-Qed.
-
-Example resize_hprop_unit `{ExcludedMiddle} : resize_hprop (Build_HProp Unit).
-Proof. exact (snd (resize_hprop_iff _) tt). Qed.
 
 (** * 1. Points near the infimum are near each other *)
 
@@ -147,32 +132,12 @@ Section Exists.
 
   #[local] Instance open_V : Open V := open_metric (inner_dist ip).
 
-  (** The distance from [x] to [C] is approached from above. The set of distances is
-      resized by [resize_hprop] before the completeness axiom is applied to it, so that
-      [V] may live in any universe, such as a quotient of function spaces. *)
-  Lemma dist_inf (C : V -> HProp) (x : V) (ne : merely {z : V & C z})
+  (** The distance from [x] to [C] is approached from above: DistSet's infimum at the
+      inner-product distance. *)
+  Definition dist_inf (C : V -> HProp) (x : V) (ne : merely {z : V & C z})
     : {rho : R & prod (prod (0 ≤ rho) (forall z, C z -> rho ≤ inner_dist ip x z))
-                 (forall e, 0 < e -> merely {z : V & prod (C z) (inner_dist ip x z < rho + e)})}.
-  Proof.
-    pose (E0 := fun r : R => Build_HProp (merely {z : V & prod (C z) (r = - inner_dist ip x z)})).
-    pose (E := fun r : R => resize_hprop (E0 r)).
-    assert (inE : forall z, C z -> E (- inner_dist ip x z)).
-    { intros z cz. exact (snd (resize_hprop_iff _) (tr (z; (cz, idpath)))). }
-    assert (ubE : is_upper_bound E 0).
-    { intros r hr. apply (fst (resize_hprop_iff _)) in hr.
-      strip_truncations. destruct hr as [z [_ e]]. rewrite e.
-      pose proof (dist_nonneg (inner_dist ip) x z). linarith. }
-    destruct (completeness E (tr (0; ubE))
-                (Trunc_functor (-1) (fun zc => (- inner_dist ip x zc.1; inE zc.1 zc.2)) ne))
-      as [m [ub least]].
-    refine (- m; ((_, _), _)).
-    - pose proof (least 0 ubE). linarith.
-    - intros z cz. pose proof (ub _ (inE z cz)). linarith.
-    - intros e he. pose proof (lub_approx E m e (ub, least) he) as a.
-      strip_truncations. destruct a as [r [er lr]]. apply (fst (resize_hprop_iff _)) in er.
-      strip_truncations. destruct er as [z [cz ez]]. refine (tr (z; (cz, _))).
-      rewrite ez in lr. linarith.
-  Qed.
+                 (forall e, 0 < e -> merely {z : V & prod (C z) (inner_dist ip x z < rho + e)})}
+    := dist_set_inf (inner_dist ip) C ne x.
 
   Theorem nearest_point (C : V -> HProp) (cC : IsConvex R C) (kC : closed C)
     (ne : merely {z : V & C z}) (x : V)

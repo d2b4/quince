@@ -804,6 +804,20 @@ topology and the uniform-limit lemma. Each is one batch.
 text and the rendered pages; Munkres not read; the choice analysis is
 this hint's; the statements typechecked at `05b6a89`.
 
+**Landed (a), 2026-10-24.** `Topology/RealContinuousMult`
+(`continuous_real_comp`, `_sq`, `_mult`, `_inv`, `_div`, by composing
+with maps of `R`, so no two-variable continuity), `DistSet` (step 1:
+`dist_set_inf`, `dist_set`, `dist_set_lipschitz`, `continuous_dist_set`,
+`dist_set_pos`, `dist_set_zero_iff`, `dist_set_point`; `resize_hprop`
+moved here, `NearestExists.dist_inf` its inner-product case), and
+`MetricUrysohn` (step 2: `dist_or_one`, the distance or `1` for an
+empty subset, so no case split; `urysohn_metric` with Badzioch's
+`A = f⁻¹(0)` and `B = f⁻¹(1)`, not only inclusions). Its statement
+differs from the shape above in the two `iff`s.
+The notes' URL is the author's course page at the `nsm.buffalo.edu`
+host (`~badzioch/MTH427/_static/mth427_notes.pdf`); the `acsu` host
+returns an HTML page. The map row is split into (a), (b) and Tietze.
+
 ## Stone's representation theorem
 
 **Statements.** Gehrke and van Gool, arXiv:2203.03286v5:
