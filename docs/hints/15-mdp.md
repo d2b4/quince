@@ -694,6 +694,28 @@ negative), so `Σ_z exp(-ct_z) ≥ exp(-cξ)(N - T/ξ)`, `N = fcard (S × A)`
 `exp(-cξ) ≤ 16δ/N`, so `T > N ln(N/(16δ))/(2c)` for every correct
 algorithm: theorem 3's form with constants of its own.
 
+**Landed (b5c2)** (2026-10-28). `MDP/HardChainBound`:
+`exp_count_lower` (`exp(-cξ)(1 - x/ξ) ≤ exp(-cx)`),
+`fsum_exp_count_lower`, and `hard_theorem3`: for `0 < δ ≤ 1/2` and
+`0 < N`, an algorithm with counts `t` fixed in advance, correct with
+probability `1 - δ` on every model, has
+`N ln(N/(16δ))/(2·1024ε²u³) ≤ Σ_z t_z`. The case `T = 0` is separate
+(every exponential is `1`, so `N ≤ 8δ` and the logarithm is negative);
+otherwise `ξ = 2T/N`. Theorem 3 is stated on printed p. 7 (rendered),
+with `T = ⌈β³N/(c₁ε²) log(N/(c₂δ))⌉`.
+
+Next, (b5c3): counts the algorithm chooses as it samples. A model: an
+algorithm is a decision tree whose node, after the draws so far, names
+the next pair to draw from, with `T` draws in all; its output reads the
+whole record. The reduction to (b5c1) is not the paper's footnote 8 (an
+informal independence remark): the standard route draws, for every
+pair, a stack of `T` draws in advance (a `pair_hist` with `t z = T`),
+and lets the algorithm read the top of pair `z`'s stack at its `k`-th
+visit to `z`; the averaged bound then needs the hits of the pairs it
+visits few times, whose number now depends on the draws. Check before
+planning whether Le Cam's bound in (b5a) extends to a stopping time,
+or whether a sub-row with a bound on `E[T_z]` is the honest statement.
+
 **Checked against.** Azar, Munos and Kappen (2013), authors'
 manuscript hal-00831875v1, pp. 18-24 (section 4.2, lemmas 15-17,
 text).

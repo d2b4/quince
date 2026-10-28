@@ -77,6 +77,15 @@ entry when the tool is fixed so that the trap is gone.
   seconds; restated with `100` and `ε/4` it took under a second. Keep
   numerals in ring and field steps small and scale afterwards
   (2026-10-24, `MDP/RuleSampleBudget`'s `loss_radius_le`).
+- A sum written in a lemma's statement and the same sum in a goal can
+  carry different commutative-monoid instance terms (one through
+  `iscommutativemonoid_isabgroup` of the ordered field, one through
+  `R_plus_commonoid`). They are convertible, but `ring_paths` and
+  `field_paths` then see two atoms and fail with "not a valid ring
+  equation", and `rewrite` finds no subterm. `set (s := fsum x)` folds
+  both, since `set` matches up to conversion; in place of `rewrite`,
+  chain with `Rle_trans _ _ _ (Rle_of_eq _ _ (lemma …)) _` (2026-10-28,
+  `MDP/HardChainBound`, `Probability/PairAverage`).
 
 ## Notations
 
@@ -495,6 +504,11 @@ entry when the tool is fixed so that the trap is gone.
   context), nor is a `pose proof` of `IsIntegrable rho (rind ⊤)`. Bind
   it by name and pass it as `(IsLp1 := lg)` or `(IsIntegrable0 := i)`
   (2026-10-24, `Measure/LebesgueDecompositionFinite`).
+- `fun _ => 1` passed where the type of the body is still open (for
+  example as the second argument of `fsum_ext` or `fprod_ext`) elaborates
+  `1` as the identity path, and the error says a term of type `?a = ?a`
+  was expected to be `R`. Write `(fun _ : X => (1 : R))` (2026-10-28,
+  `Probability/PairHistory`, `MDP/HardChainBound`).
 
 ## Wild categories
 
