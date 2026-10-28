@@ -876,7 +876,7 @@ source and rendered p. 19). The statements typechecked at `05b6a89`.
 (`huniq`). `SoftmaxLojasiewicz` and `SoftmaxRate` hold for any optimal
 rule.
 
-1. The optimal set: `opt_ind x a` is 1 when `Vσ x ≤ act_value Vσ x a`
+1. The optimal set: `opt_act_ind x a` is 1 when `Vσ x ≤ act_value Vσ x a`
    and 0 otherwise, decided by `Rle_lt_dec` as `adv_zero_ind` is.
    Under `hopt`, the first case means equality.
    `opt_weight θ x` is the summed weight of the listed optimal actions.
@@ -898,7 +898,7 @@ rule.
    theorem from it, so the rule may change from step to step.
 5. Lemma 9 for the summed weight: an action with limit advantage 0 is
    optimal (`q_lim_act` and `value_lim_rule`), so `adv_zero_ind ≤
-   opt_ind`, and `zero_share_lim` gives `opt_weight (θ_k) x → 1`,
+   opt_act_ind`, and `zero_share_lim` gives `opt_weight (θ_k) x → 1`,
    eventually above `1/2`. Earlier, `opt_weight ≥ π_k(σ x | x) > 0`.
    Then `nat_pos_lower` and `finite_pos_lower` combine the bounds over
    times and states, as `rule_weight_state` and `rule_weight_lower` do.
@@ -916,13 +916,13 @@ Theorem softmax_pseudo_rate_loj (θ1 : forall s, A s -> R) (m c : R) (hm : 0 < m
   : gap (th θ1 T) * (1 + rate_coef γ m c * INR T) ≤ / (1 - γ).
 
 (* MDP/SoftmaxOptimalWeight: the context of SoftmaxRuleWeight without huniq *)
-Definition opt_ind (x : X) (a : A x) : R
+Definition opt_act_ind (x : X) (a : A x) : R
   := match Rle_lt_dec (Vσ x) (act_value t reward γ Vσ x a) with inl _ => 1 | inr _ => 0 end.
-Lemma opt_ind_cases (x : X) (a : A x) (i : InList a (acts x))
-  : ((opt_ind x a = 1) * (act_value t reward γ Vσ x a = Vσ x))
-    + ((opt_ind x a = 0) * (act_value t reward γ Vσ x a < Vσ x)).
+Lemma opt_act_ind_cases (x : X) (a : A x) (i : InList a (acts x))
+  : ((opt_act_ind x a = 1) * (act_value t reward γ Vσ x a = Vσ x))
+    + ((opt_act_ind x a = 0) * (act_value t reward γ Vσ x a < Vσ x)).
 Definition opt_weight (θ : forall s, A s -> R) (x : X) : R
-  := list_sum (list_map (fun a => opt_ind x a * softmax_weight acts θ x a) (acts x)).
+  := list_sum (list_map (fun a => opt_act_ind x a * softmax_weight acts θ x a) (acts x)).
 Lemma ltv_optimal_rule (σ' : DecRule (A := A))
   (h : forall x, act_value t reward γ Vσ x (σ' x) = Vσ x)
   : ltv t reward σ' γ hγ0 hγ1 = Vσ.
@@ -987,3 +987,15 @@ come first and steps 5–6 follow.
 text and rendered page), p. 27 (lemma 8 with equation (260), rendered),
 pp. 28–30 (its proof, LaTeX source); the uniqueness assumption of lemma
 9 on p. 30 (text). The statements typechecked at `05b6a89`.
+
+**Landed** (2026-10-28), in two files: steps 1–3 in
+`MDP/SoftmaxOptimalSet` and steps 5–6 in `MDP/SoftmaxOptimalWeight`,
+as one file ran to 323 lines. `opt_ind` is named `opt_act_ind`, as
+`BanditShare` has an `opt_ind`. Added: `opt_act_ind_nonneg`,
+`rule_optimal`, `rule_le_opt_weight`, `length_le_total`,
+`total_ge_one` and `opt_weight_state`. `softmax_pseudo_rate_loj` omits
+`hσ`, which only `gap_sq_le` used. In `adv_zero_optimal`,
+`group_eq_of_op_inv` alone closes the goal after the rewrites. In
+`SoftmaxOptimalWeight` a local notation for `K` did not match the term
+in `total_ge_one`'s statement for `linarith`; `set (Kt := fsum _) in
+hK, hl` on the lemmas' own statements works.

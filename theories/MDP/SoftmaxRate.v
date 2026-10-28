@@ -8,8 +8,11 @@
     [a = η (m c)² (1 - γ) / (2 n)], and BanditAscent's recurrence gives
     [δ_T (1 + a T) ≤ 1/(1 - γ)] while [π_{θ_t}(σ x | x) ≥ c] for
     [t < T]: the [O(1/t)] rate of Mei et al.'s theorem 4, given the lower
-    bound [c] that their lemma 9 supplies. Examples: two iterates are
-    two updates; the coefficient is 0 for [m = 0].
+    bound [c] that their lemma 9 supplies. The proof assumes only the
+    squared Łojasiewicz inequality at each step
+    ([softmax_pseudo_rate_loj]), so SoftmaxOptimalWeight may apply it
+    with a rule that changes from step to step. Examples: two iterates
+    are two updates; the coefficient is 0 for [m = 0].
 
     Original, following Mei, Xiao, Szepesvári and Schuurmans, "On the
     global convergence rates of softmax policy gradient methods", arXiv
@@ -96,11 +99,14 @@ Section PseudoRate.
 
   Definition rate_coef (m c : R) : R := η / 2 * (m * c * (m * c)) * (1 - γ) * / n.
 
-  (** Mei et al.'s theorem 4, given the lower bound [c] on the optimal
-      actions' probabilities along the first [T] iterates. *)
-  Theorem softmax_pseudo_rate (θ1 : forall s, A s -> R) (m c : R) (hm : 0 < m) (hc : 0 < c)
-    (hm1 : m ≤ 1) (hc1 : c ≤ 1) (hμm : forall x, m ≤ μ x) (T : nat)
-    (hpc : forall k, (k < T)%nat -> forall x, c ≤ softmax_weight acts (softmax_iter θ1 k) x (σ x))
+  (** Mei et al.'s theorem 4, given the squared Łojasiewicz inequality
+      with constant [m c] along the first [T] iterates. *)
+  Theorem softmax_pseudo_rate_loj (θ1 : forall s, A s -> R) (m c : R) (hm : 0 < m)
+    (hc : 0 < c) (hm1 : m ≤ 1) (hc1 : c ≤ 1) (T : nat)
+    (hl : forall k, (k < T)%nat
+          -> (gap (softmax_iter θ1 k) * ((1 - γ) * (m * c)))
+             * (gap (softmax_iter θ1 k) * ((1 - γ) * (m * c)))
+             ≤ n * G (softmax_iter θ1 k))
     : gap (softmax_iter θ1 T) * (1 + rate_coef m c * INR T) ≤ ι.
   Proof.
     pose proof (Rlt_minus_pos _ _ hγ1) as hg. pose proof (Rinv_pos _ hg) as hi.
@@ -161,11 +167,9 @@ Section PseudoRate.
     { intros k p. unfold δ.
       change (softmax_iter θ1 (S k))
         with (softmax_update t reward acts ne γ hγ0 hγ1 μ η (softmax_iter θ1 k)).
+      pose proof (hl k p) as s2.
       set (θk := softmax_iter θ1 k) in *.
       pose proof (gap_step θk) as s1.
-      pose proof (@gap_sq_le _ X _ A t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ hμ1 σ hσ hopt θk
-                    m c hm hc hμm (hpc k p)) as s2.
-      rewrite <- er in s2.
       set (g0 := gap θk) in *.
       set (g1 := gap (softmax_update t reward acts ne γ hγ0 hγ1 μ η θk)) in *.
       set (GG := grad_sq t reward acts ne γ hγ0 hγ1 μ θk) in *.
@@ -191,6 +195,18 @@ Section PseudoRate.
     - transitivity ((/ r * r) * (gap (softmax_iter θ1 T) * (1 + a * INR T))); [ring_paths |].
       rewrite (Rinv_l_left r (Rlt_neq _ hg)). ring_paths.
     - ring_paths.
+  Qed.
+
+  (** Mei et al.'s theorem 4, given the lower bound [c] on the optimal
+      actions' probabilities along the first [T] iterates. *)
+  Theorem softmax_pseudo_rate (θ1 : forall s, A s -> R) (m c : R) (hm : 0 < m) (hc : 0 < c)
+    (hm1 : m ≤ 1) (hc1 : c ≤ 1) (hμm : forall x, m ≤ μ x) (T : nat)
+    (hpc : forall k, (k < T)%nat -> forall x, c ≤ softmax_weight acts (softmax_iter θ1 k) x (σ x))
+    : gap (softmax_iter θ1 T) * (1 + rate_coef m c * INR T) ≤ ι.
+  Proof.
+    apply (softmax_pseudo_rate_loj θ1 m c hm hc hm1 hc1 T). intros k p.
+    exact (@gap_sq_le _ X _ A t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ hμ1 σ hσ hopt
+             (softmax_iter θ1 k) m c hm hc hμm (hpc k p)).
   Qed.
 
 End PseudoRate.
