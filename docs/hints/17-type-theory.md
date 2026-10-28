@@ -272,6 +272,24 @@ the quotient of `{Γ & CtxWf Γ}` by `CtxEq` is a set of contexts, and
 the preservation rules (`te_pres`, `se_pres`, `me_pres`) make types,
 substitutions and terms depend only on the classes.
 
+(e3c1b) was split 2026-10-28 into (e3c1b1), the category and the types,
+and (e3c1b2), the terms and comprehension. (e3c1b1) landed 2026-10-28
+as `TypeTheory/CwFTermClasses`, `CwFTermCategory` and `CwFTermTypes`. Each sort is
+`PerQuot R` for a relation between raw syntax that asks for *some*
+member of each class of contexts (`SubRel X Y`, `TyRel X`), truncated,
+so it is a mere relation. `PIn x a` (a member of a class) is the whole
+interface: `pin_unique` and the sort's `*_path` lemma prove two classes
+equal from related members; `pin_rel` (members of one class are
+related) is where `Univalence` enters. Operations that need no choice of
+member are `pq_map2` (composition `tsub_comp`, `tty_sub`); the identity
+and `⟨⟩` need a member of the class of contexts, so they are
+`Hierarchy/UniqueChoice`'s `iota` on a membership property (`IsTSubId`). For (e3c1b2):
+define terms in `(X; A)` with a relation asking for `Γ` in `X`, `B` in
+`A` and `Γ ⊢ a = a' : B`, and define `tm_sub`, `q` and `⟨γ, a⟩` by
+`iota` too: their target types depend on a class, so
+`Quotient_ind` would leave transports along `qglue`. A transport of a
+class along a path of types keeps its members, by path induction.
+
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),
 pp. 40–41 (text); the statements typechecked at `05b6a89`.

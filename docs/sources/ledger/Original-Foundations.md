@@ -171,6 +171,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFFamiliesUniverseCodes.v` | original over `CwFFamiliesPi`, `CwFFamiliesSigma`, `CwFFamiliesUniverse` and `CwFUniverseSigma` [167] |
 | `theories/TypeTheory/CwFCalculus.v` | original [169] |
 | `theories/TypeTheory/CwFCalculusBoundary.v` | original over `CwFCalculus` [170] |
+| `theories/TypeTheory/CwFTermClasses.v` | original [171] |
+| `theories/TypeTheory/CwFTermCategory.v` | original over `CwFCalculusBoundary` and `CwFTermClasses` [172] |
+| `theories/TypeTheory/CwFTermTypes.v` | original over `CwFTermCategory` [173] |
 | `theories/TypeTheory/PresheafTypes.v` | original over `Categories/Presheaf` and `Elements` [116] |
 | `theories/TypeTheory/PresheafTerms.v` | original over `PresheafTypes` [117] |
 | `theories/TypeTheory/PresheafCwF.v` | original over `CwF` and `PresheafTerms` [118] |
@@ -422,3 +425,6 @@ Notes:
 168. (the same, page 13, rules U-Π and U-Π-Ty with Σ in place of Π: the page states no rule for Σ, so the rule is this file's analogue over a Σ-structure of `CwFSigma`; 2026-10-28)
 169. (Castellan, Clairambault and Dybjer, "Categories with families: unityped, simply typed, dependently typed", arXiv 1904.00827v2, section 5.1.2, pages 31-34: the raw syntax (p. 32), the per rules (p. 32), the preservation, congruence and conversion rules (p. 33) and the base type rule (p. 34), read in the rendered pages; restated: one constructor per rule in a mutual inductive family in Type0; 2026-10-28)
 170. (the same rules; the boundary lemmas, conversion and context inversion are this file's, the paper states none; 2026-10-28)
+171. (classes of a partial equivalence relation as a set quotient, with membership; no source states it; it serves the term model of Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 6, p. 34; 2026-10-28)
+172. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 6, p. 34: the objects `T_0` and the hom-sets `T([Γ], [Δ])` of the term model, read in the PDF text; restated: relations between classes ask for some member of each class, and the identity and `⟨⟩` are classes chosen by `Hierarchy/UniqueChoice`'s `iota`, since a member of a class is only merely given; 2026-10-28)
+173. (the same, p. 34: the types `Ty^T([Γ])` of the term model and their substitution; 2026-10-28)
