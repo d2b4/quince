@@ -166,6 +166,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFUniverse.v` | original over `CwFUnit` and `CwFWeaken` [113] |
 | `theories/TypeTheory/CwFUniverseHierarchy.v` | original over `CwFUniverse` [114] |
 | `theories/TypeTheory/CwFFamiliesUniverse.v` | original over `CwFFamiliesUnitId` and `CwFUniverseHierarchy` [115] |
+| `theories/TypeTheory/CwFUniverseCodes.v` | original over `CwFPi` and `CwFUniverse` [166] |
+| `theories/TypeTheory/CwFUniverseSigma.v` | original over `CwFSigma` and `CwFUniverseCodes` [168] |
+| `theories/TypeTheory/CwFFamiliesUniverseCodes.v` | original over `CwFFamiliesPi`, `CwFFamiliesSigma`, `CwFFamiliesUniverse` and `CwFUniverseSigma` [167] |
 | `theories/TypeTheory/PresheafTypes.v` | original over `Categories/Presheaf` and `Elements` [116] |
 | `theories/TypeTheory/PresheafTerms.v` | original over `PresheafTypes` [117] |
 | `theories/TypeTheory/PresheafCwF.v` | original over `CwF` and `PresheafTerms` [118] |
@@ -412,3 +415,6 @@ Notes:
 163. (bounded-lattice homomorphisms, which preserve complements between Boolean algebras; finite meets along a list, of which `Topology/CompactProductTop`'s meets of subsets are now the instance at `X -> HProp`; the Boolean prime ideal theorem as the hypothesis class `HasPrimeFilters`, a family with nonzero finite meets sent to `true` by a homomorphism into `Bool`, shared with section 27's Hahn–Banach (b); Gehrke and van Gool, arXiv:2203.03286v5, Lemma 3.9 and Theorem 3.10, p. 54, read on the rendered page; Stone's representation theorem (a), 2026-10-24; finite joins along a list, dually, of which `Topology/Ultrafilter`'s joins of subsets are now the instance, with Stone's representation theorem (b), 2026-10-24)
 164. (`for_all` across implication, pairs, concatenation and `list_map`, both ways; `pairs_map f xs ys` with `for_all` across it; `fin_list`, the entries of a `Fin m`-indexed family, last first, with `for_all` and membership read back; one copy of what `Numbers/FourierMotzkin`, `Optimization/ListBounds` and `Farkas`, `Combinatorics/ListConcat` and `Tensor/ExteriorWords` each kept, by the S14-5 fix, 2026-10-24)
 165. (products over a finite type in a commutative ring, as `fsum` in the multiplicative monoid: along equivalences, one factor split off, multiplicative; the distributive law `Σ_{m : ∀x, B x} Π_x f x (m x) = Π_x Σ_b f x b`, by induction over `Fin n` and precomposition with an enumeration; the shapes of Mathlib's `Finset.prod_mul_distrib` and `Finset.prod_univ_sum`; 2026-10-28)
+166. (Hofmann, "Syntax and semantics of dependent types" (1997), preprint of 54 pages, section 2.1.6, page 13: rule U-Π with its term formers λ̂ and Âpp (U-Π-I, U-Π-E, U-Π-C), and rule U-Π-Ty, El(Π̂(S, T)) = Π s : El(S). El(T); restated: U-Π-Ty as a path of types over a Π-structure of `CwFPi`, the term formers derived from it; the reading is the hint's of 2026-10-21, not rechecked on 2026-10-28; 2026-10-28)
+167. (the same, for the families model of Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, section 2.2, over a universe of sets; restated: the code formers on the universe enter as hypotheses, as in `CwFFamiliesPi`; 2026-10-28)
+168. (the same, page 13, rules U-Π and U-Π-Ty with Σ in place of Π: the page states no rule for Σ, so the rule is this file's analogue over a Σ-structure of `CwFSigma`; 2026-10-28)

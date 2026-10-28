@@ -13,6 +13,17 @@ of row (e1), which no row builds yet (see the Kan fibrations hint).
 
 ## Models of dependent type theory (d5)
 
+Landed 2026-10-28 as `TypeTheory/CwFUniverseCodes`,
+`CwFUniverseSigma` (split off for length) and
+`CwFFamiliesUniverseCodes`, with the names below, except that U-Π-I and
+U-Π-E are `univ_lam` (with `isequiv_univ_lam`) and `univ_app`, U-Π-C
+is `univ_beta`, and `univ_pi_el_subst` follows from the record's
+fields. Added: `univ_el_subst_ext`, `path_univ_pi` and
+`path_univ_sigma` (a closure is determined by its code former), the
+Σ term formers `univ_sig_pair`, `univ_sig_fst`, `univ_sig_snd` with
+`univ_sig_fst_pair` and `univ_sig_pair_eta` (`univ_pair` is taken by
+`NaturalModelUniverse`), and `fam_univ_sigma`.
+
 **Statements.** Hofmann, "Syntax and semantics of dependent types",
 preprint of 54 pages (1997), read in the author's PDF:
 

@@ -256,3 +256,9 @@ maintain status columns. Pitfalls met while proving are in
   Recht, "The Simulator" (COLT 2017), on lower bounds for adaptive
   sampling with a `log n` factor. Row (b), the far target over it,
   waits for it.
+- 2026-10-28: `TypeTheory/CwFUniverseCodes` and
+  `CwFFamiliesUniverseCodes` cite Hofmann, "Syntax and semantics of
+  dependent types" (1997), section 2.1.6, page 13, for U-Π and U-Π-Ty
+  as the section 17 hint records its reading; the PDF could not be
+  fetched on 2026-10-28 (the guessed LMU URLs return HTML). Add the
+  preprint to the daily library and check the rule names and page.
