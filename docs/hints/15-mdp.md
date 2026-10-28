@@ -632,6 +632,30 @@ Whether the chain is built as a Quince `Mdp` or its value is taken as
 the fixed point of the scalar equation `v = 1 + γ(p v)` is (b5b)'s
 first decision: lemma 16 needs only the two numbers `Q*`.
 
+**Landed (b5b)** (2026-10-28). `MDP/HardChain`: `pmf_two`, the class
+(`hc_state` = start states, then a rewarding and an absorbing state per
+pair; `hc_trans`, `hc_reward` paying `1` from a rewarding state),
+`hc_value_fixed` and `hc_opt_value` (by `opt_value_unique`), and
+`hc_opt_q` (`opt_q (hc_start s; a) = γ/(1 - γp(s, a))`, through
+`opt_q_act_value`). `MDP/HardChainRate`: `hard_p`, `hard_alpha`, for
+`1/2 ≤ γ < 1`, `0 < ε`, `256ε(1 - γ) ≤ 1`: `hard_gap`
+(`γ/(1 - γp₀) + 2ε < γ/(1 - γp₁)`, proved as the polynomial
+`γd - (γ + 2εd)v > 0` so that `field_paths` needs no hypothesis),
+`hard_rate_le` (`two_point_rate p₀ p₁ ≤ 256ε²(1 - γ)³`, from
+`α ≤ 18(1 - γ)²ε`, `1/p₀ ≤ 3/2` and `1 - p₁ ≥ (1 - γ)/4`) and
+`hard_lemma16` (lemma 16 for the class, with `opt_q` of the two chains,
+at `exp(-1024tε²(1 - γ)³)/4`). A local `nonzero` tactic closes
+`field_paths`' side conditions, where `4` reads as `2 * 2`.
+
+Next, (b5c): lemma 17 and theorem 3. It needs a model of a sampling
+algorithm: the order of the pairs it samples may depend on the draws
+so far, and its output on all of them. The paper's reduction to
+algorithms reading each pair's own draws is informal (footnote 8,
+p. 23); a non-adaptive allocation (the counts `T_z` fixed in advance,
+`Σ T_z ≤ T`) is the case that follows from (b5b) by independence of
+the pairs' histories, and is a first sub-row if the adaptive one is
+too large.
+
 **Checked against.** Azar, Munos and Kappen (2013), authors'
 manuscript hal-00831875v1, pp. 18-24 (section 4.2, lemmas 15-17,
 text).
