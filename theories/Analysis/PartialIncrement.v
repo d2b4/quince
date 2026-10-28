@@ -23,16 +23,16 @@
     Layer: Analysis.
     Dependencies: Gradient, DirectionalDerivative, MeanValue,
     ExtremeValue, Continuity, FunctionLimits, Derivatives; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs, AbsTriangle, Dist; Algebra
-    Module, FreeModule; LinearAlgebra DotProduct; Hierarchy Operations,
-    Notations, FinSets; Numbers Linarith; HoTT Basics, Types,
+    Derived, Ring, Order, Inequalities, Abs, AbsTriangle, Dist, MinMax;
+    Algebra Module, FreeModule; LinearAlgebra DotProduct; Hierarchy
+    Operations, Notations, FinSets; Numbers Linarith; HoTT Basics, Types,
     Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -47,6 +47,23 @@ Local Open Scope hierarchy_scope.
 Definition rpartial {n : nat} (f : fvec (R := R) n -> R) (y : fvec n) (j : Fin n) (l : R)
   : Type
   := derivable_pt_lim (fun t => f (y + scalar t (fbasis n j))) 0 l.
+
+(** Maps equal on a ball [dot k k < r] around [y] have the same
+    partials at [y]: the line [t ↦ y + t e_j] stays in the ball while
+    [|t| < min 1 r]. *)
+Lemma rpartial_local {n : nat} (f g : fvec (R := R) n -> R) (y : fvec n) (j : Fin n) (l r : R)
+  (pr : 0 < r) (h : forall k, dot k k < r -> f (y + k) = g (y + k))
+  : rpartial f y j l -> rpartial g y j l.
+Proof.
+  refine (derivable_pt_lim_local _ _ 0 l (Rmin 1 r) (Rmin_pos _ _ Rlt_0_1 pr) _).
+  intros t ht. apply h. rewrite dot_scalar_basis. rewrite Rdist_0_r in ht.
+  pose proof (Rlt_le_trans _ _ _ ht (Rmin_l _ _)) as h1.
+  pose proof (Rlt_le_trans _ _ _ ht (Rmin_r _ _)) as h2.
+  pose proof (Rmult_le_compat_l _ _ _ (Rabs_pos t) (Rlt_le_incl _ _ h1)) as h3.
+  assert (e : t * t = Rabs t * Rabs t)
+    by (rewrite <- Rabs_mult; exact (Rabs_pos_eq _ (Rle_0_sqr t))^).
+  rewrite Rmult_1_r in h3. rewrite e. exact (Rle_lt_trans _ _ _ h3 h2).
+Qed.
 
 Definition in_box {n : nat} (x h y : fvec (R := R) n) : Type
   := forall j, Rabs (y j - x j) ≤ Rabs (h j).

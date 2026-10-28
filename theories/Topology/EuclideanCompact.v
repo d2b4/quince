@@ -8,8 +8,10 @@
 
     and the two metrics have the same open sets ([open_sup_iff_inner]):
     a ball of either radius [r] holds the ball of the other of radius
-    [r / (n + 1)]. A topology with fewer open sets keeps every compact
-    subset compact ([compact_of_coarser]), so the two have the same
+    [r / (n + 1)]. They are also Analysis/FrechetDerivative's open sets,
+    given by squared balls [dot k k < r] ([isopenvec_iff_open]). A
+    topology with fewer open sets keeps every compact subset compact
+    ([compact_of_coarser]), so the two have the same
     compact and closed subsets, and CompactBox's Heine-Borel theorem
     holds for the Euclidean metric ([heine_borel_euclid]): a subset of
     [R]ⁿ is compact exactly when it is closed and bounded.
@@ -27,10 +29,10 @@
 
     Layer: Topology.
     Dependencies: Space, Metric, InnerNorm, Hilbert, SupMetric, Compact,
-    MetricCompact, CompactBox; LinearAlgebra DotProduct, EuclideanNorm,
-    InnerProduct; Algebra FreeModule; Combinatorics ListSum,
-    FiniteSumRing, FiniteTypes; Reals Axioms, Derived, Ring, Order,
-    Inequalities; Numbers Linarith; Hierarchy Operations, Notations,
+    MetricCompact, CompactBox; Analysis FrechetDerivative; LinearAlgebra
+    DotProduct, EuclideanNorm, InnerProduct; Algebra FreeModule;
+    Combinatorics ListSum, FiniteSumRing, FiniteTypes; Reals Axioms,
+    Derived, Ring, Order, Inequalities, MinMax; Numbers Linarith; Hierarchy Operations, Notations,
     Orders, OrderedRing, OrderedField, DecField, HPropLattice, Subsets,
     FinSets; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
@@ -39,10 +41,11 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
   OrderedRing OrderedField DecField HPropLattice Subsets.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSumRing.
 From Quince.Algebra Require Import FreeModule.
+From Quince.Analysis Require Import FrechetDerivative.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm InnerProduct.
 From Quince.Topology Require Import Space Metric InnerNorm Hilbert SupMetric Compact
   MetricCompact CompactBox.
@@ -106,6 +109,49 @@ Section Compare.
       intros [e [pe se]].
       refine (e / (of_nat n + 1); (_, subset_trans _ _ _ (sup_ball_in_inner_ball x e) se)).
       refine (Rdiv_pos _ _ pe _). pose proof (of_nat_nonneg (A := R) n). linarith.
+  Qed.
+
+  Lemma lt_of_mult_self_lt (a b : R) (ha : 0 ≤ a) (hb : 0 ≤ b) (h : a * a < b * b) : a < b.
+  Proof.
+    destruct (Rle_lt_dec b a) as [k | k]; [| exact k].
+    pose proof (Rmult_le_compat_l _ _ _ hb k) as k1.
+    pose proof (Rmult_le_compat_r _ _ _ ha k) as k2. linarith.
+  Qed.
+
+  (** Analysis/FrechetDerivative's open sets, around each point a ball
+      [dot k k < r], are the Euclidean metric's: a ball of radius [e]
+      holds the squared ball of radius [e * e], and a squared ball of
+      radius [r] holds the ball of radius [min 1 r]. *)
+  Theorem isopenvec_iff_open (U : fvec (R := R) n -> HProp)
+    : IsOpenVec U <-> @is_open _ (open_metric (inner_dist dot)) U.
+  Proof.
+    split; intro oU.
+    - apply (snd (open_metric_iff (inner_dist dot) U)). intros x u.
+      refine (Trunc_functor (-1) _ (oU x u)). intros [r [pr h]].
+      exists (Rmin 1 r). refine (Rmin_pos _ _ Rlt_0_1 pr, _).
+      intros y b. cbn in b.
+      assert (e : x + (y - x) = y).
+      { apply path_forall; intro i. change (x i + (y i - x i) = y i). ring_paths. }
+      refine (transport (fun z => U z) e (h (y - x) _)).
+      assert (eN : inner_norm dot (y - x) = inner_dist dot x y).
+      { unfold inner_dist. rewrite <- (minus_sym dot y x). exact (inner_norm_neg dot (x - y)). }
+      pose proof (inner_norm_square dot (y - x)) as sq.
+      pose proof (inner_norm_nonneg dot (y - x)) as N0.
+      rewrite eN in sq, N0. rewrite <- sq.
+      set (N := inner_dist dot x y) in *.
+      pose proof (Rlt_le_trans _ _ _ b (Rmin_l _ _)) as b1.
+      pose proof (Rlt_le_trans _ _ _ b (Rmin_r _ _)) as b2.
+      pose proof (Rmult_le_compat_l _ _ _ N0 (Rlt_le_incl _ _ b1)) as b3.
+      rewrite Rmult_1_r in b3. exact (Rle_lt_trans _ _ _ b3 b2).
+    - intros x u.
+      refine (Trunc_functor (-1) _ (fst (open_metric_iff (inner_dist dot) U) oU x u)).
+      intros [e [pe se]]. exists (e * e). refine (Rmult_lt_0_compat _ _ pe pe, _).
+      intros k hk. apply se. cbn.
+      assert (ek : x - (x + k) = - k).
+      { apply path_forall; intro i. change (x i - (x i + k i) = - k i). ring_paths. }
+      unfold inner_dist. rewrite ek, (inner_norm_neg dot k).
+      refine (lt_of_mult_self_lt _ _ (inner_norm_nonneg dot k) (Rlt_le_incl _ _ pe) _).
+      rewrite (inner_norm_square dot k). exact hk.
   Qed.
 
 End Compare.

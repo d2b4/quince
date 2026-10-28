@@ -8,7 +8,9 @@
     usual condition [|r h| ≤ ε' |h|]. Constant maps have derivative
     zero, a linear map is its own derivative, and derivatives add and
     scale. A map with a derivative at [x] is continuous there, by
-    Analysis/VectorBounds' bound [|L h|² ≤ K |h|²].
+    Analysis/VectorBounds' bound [|L h|² ≤ K |h|²]. A set is open when
+    each of its points is the centre of a ball [|k|² < r] inside it.
+    Example: the whole space is open.
 
     Original; Spivak, *Calculus on Manifolds*, chapter 2 (the
     derivative as a linear transformation, theorem 2-3), for the
@@ -19,6 +21,7 @@
     2. Constants and linear maps
     3. Sums and scalars
     4. Continuity
+    5. Open sets
 
     Layer: Analysis.
     Dependencies: VectorBounds; Reals Axioms, Derived, Ring, Order,
@@ -230,3 +233,21 @@ Section Derivative.
   Qed.
 
 End Derivative.
+
+(** * 5. Open sets *)
+
+(** [U] is open when each of its points is the centre of a ball
+    [dot k k < r] inside [U], with the squared radius used throughout
+    [Analysis/]. Topology/EuclideanCompact proves these the open sets of
+    the Euclidean metric. *)
+Definition IsOpenVec {n : nat} (U : fvec (R := R) n -> HProp) : Type
+  := forall y, U y -> merely {r : R & prod (0 < r) (forall k, dot k k < r -> U (y + k))}.
+
+Example isopenvec_at {n : nat} (U : fvec (R := R) n -> HProp)
+  : IsOpenVec U
+    = forall y, U y -> merely {r : R & prod (0 < r) (forall k, dot k k < r -> U (y + k))}
+  := idpath.
+
+(** The whole space is open. *)
+Lemma isopenvec_full {n : nat} : IsOpenVec (n := n) (fun _ => Build_HProp Unit).
+Proof. intros y _. apply tr. exists 1. exact (Rlt_0_1, fun _ _ => tt). Qed.

@@ -127,13 +127,6 @@ Section SecondOrder.
 
   Context `{em : ExcludedMiddle} `{fe : Funext}.
 
-  Lemma dot_scalar_basis {n : nat} (t : R) (j : Fin n)
-    : dot (scalar t (fbasis n j)) (scalar t (fbasis n j)) = t * t.
-  Proof.
-    rewrite dot_scalar_l, dot_scalar_r, dot_fbasis_r. unfold fbasis. rewrite kronecker_refl.
-    ring_paths.
-  Qed.
-
   Lemma quad_form_scalar {n : nat} (A : matrix (R := R) n n) (t : R) (v : fvec n)
     : quad_form A (scalar t v) = t * (t * quad_form A v).
   Proof.

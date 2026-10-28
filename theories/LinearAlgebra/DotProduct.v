@@ -108,6 +108,14 @@ Section Dot.
     - exact (ap (mult (u j)) (kronecker_refl n j) @ monoid_unit_r (op := mult) (u j)).
   Qed.
 
+  (** [⟨t e_j, t e_j⟩ = t²]. *)
+  Lemma dot_scalar_basis {n : nat} (t : R) (j : Fin n)
+    : dot (scalar t (fbasis n j)) (scalar t (fbasis n j)) = t * t.
+  Proof.
+    rewrite dot_scalar_l, dot_scalar_r, dot_fbasis_r. unfold fbasis. rewrite kronecker_refl.
+    cring_paths.
+  Qed.
+
   Theorem dot_matrix_apply {m n : nat} (A : matrix (R := R) m n) (v : fvec n) (w : fvec m)
     : dot (matrix_apply A v) w = dot v (matrix_apply (matrix_transpose A) w).
   Proof.

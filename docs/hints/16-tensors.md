@@ -218,3 +218,11 @@ and rendered pages; Spivak from memory, not cited; the statements
 typechecked at `05b6a89`, and the proofs of steps 5–6 compiled there
 from `rpartial_local` admitted; `near_of_ball` and
 `derivable_pt_lim_local` proved at `5e55066`.
+
+**Landed** (2026-10-28), as listed, plus `lt_of_mult_self_lt` in
+`Topology/EuclideanCompact` and the example
+`partials_array_symmetric_full`. (b)'s theorems were not rederived from
+(b′). The squared ball of radius `r` holds the metric ball of radius
+`min 1 r`, so no square root is needed; `minus_sym` takes the inner
+product explicitly (`minus_sym dot y x`). `PartialIncrement` now
+imports `Reals/MinMax`.

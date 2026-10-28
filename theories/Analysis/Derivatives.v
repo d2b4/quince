@@ -95,6 +95,20 @@ Proof.
   cbn in e. rewrite e, hx. reflexivity.
 Qed.
 
+(** A property on a ball around [x] holds near [x]. *)
+Lemma near_of_ball (x d : R) (pd : 0 < d) (P : R -> Type)
+  (h : forall y, Rdist y x < d -> P y) : near x P.
+Proof. apply tr. exists d. exact (pd, fun y _ hy => h y hy). Qed.
+
+(** Maps equal on a ball around [x] have the same derivatives there. *)
+Lemma derivable_pt_lim_local (f g : R -> R) (x l d : R) (pd : 0 < d)
+  (h : forall y, Rdist y x < d -> f y = g y)
+  : derivable_pt_lim f x l -> derivable_pt_lim g x l.
+Proof.
+  refine (derivable_pt_lim_near f g x l (h x _) (near_of_ball x d pd _ h)).
+  exact (Rlt_rewrite_l (Rdist_eq x)^ pd).
+Qed.
+
 (** * 3. Constants, identity, sums, opposites, differences, scalars *)
 
 Lemma derivable_pt_lim_const (c x : R) : derivable_pt_lim (fun _ => c) x 0.
