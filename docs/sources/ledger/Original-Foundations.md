@@ -24,6 +24,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Combinatorics/FiniteSum.v` | original [12] |
 | `theories/Combinatorics/FiniteSumRing.v` | original [13] |
 | `theories/Combinatorics/FiniteSumTypes.v` | original [69] |
+| `theories/Combinatorics/FiniteProduct.v` | original over `Combinatorics/FiniteSum` and `FiniteSumTypes`; statement shapes from Mathlib [165] |
 | `theories/Combinatorics/FinSearch.v` | original [70] |
 | `theories/Reals/Sum.v` | original [14] |
 | `theories/OrderTheory/KnasterTarski.v` | original [15] |
@@ -410,3 +411,4 @@ Notes:
 162. (a constructive ordered field with a decidable `<` an `IsOrderedField`: the apartness from zero decided through `<`, the inverse the reciprocal there and zero elsewhere, `≤` products from `PseudoOrderedRing.pseudo_mult_nonneg`, trichotomy by deciding both strict orders and tightness; under `ExcludedMiddle` every constructive ordered field; the converse of `Hierarchy/DecidablePseudoOrder`; for S2-13, 2026-10-24)
 163. (bounded-lattice homomorphisms, which preserve complements between Boolean algebras; finite meets along a list, of which `Topology/CompactProductTop`'s meets of subsets are now the instance at `X -> HProp`; the Boolean prime ideal theorem as the hypothesis class `HasPrimeFilters`, a family with nonzero finite meets sent to `true` by a homomorphism into `Bool`, shared with section 27's Hahn–Banach (b); Gehrke and van Gool, arXiv:2203.03286v5, Lemma 3.9 and Theorem 3.10, p. 54, read on the rendered page; Stone's representation theorem (a), 2026-10-24; finite joins along a list, dually, of which `Topology/Ultrafilter`'s joins of subsets are now the instance, with Stone's representation theorem (b), 2026-10-24)
 164. (`for_all` across implication, pairs, concatenation and `list_map`, both ways; `pairs_map f xs ys` with `for_all` across it; `fin_list`, the entries of a `Fin m`-indexed family, last first, with `for_all` and membership read back; one copy of what `Numbers/FourierMotzkin`, `Optimization/ListBounds` and `Farkas`, `Combinatorics/ListConcat` and `Tensor/ExteriorWords` each kept, by the S14-5 fix, 2026-10-24)
+165. (products over a finite type in a commutative ring, as `fsum` in the multiplicative monoid: along equivalences, one factor split off, multiplicative; the distributive law `Σ_{m : ∀x, B x} Π_x f x (m x) = Π_x Σ_b f x b`, by induction over `Fin n` and precomposition with an enumeration; the shapes of Mathlib's `Finset.prod_mul_distrib` and `Finset.prod_univ_sum`; 2026-10-28)

@@ -656,6 +656,44 @@ p. 23); a non-adaptive allocation (the counts `T_z` fixed in advance,
 the pairs' histories, and is a first sub-row if the adaptive one is
 too large.
 
+**Split of (b5c)** (2026-10-28). (b5c1) lemma 17 for counts fixed in
+advance, (b5c2) theorem 3 for them, (b5c3) adaptive counts. The paper's
+proof of lemma 17 has a gap besides footnote 8: lemma 16 gives, for each
+pair, one of `M₀`, `M₁` failing with probability `δ`, and which one may
+depend on the pair, while the product step needs one model for all of
+them. (b5c1) takes the `2^N` models that choose `p₀` or `p₀ + α` per
+pair (still MDP/HardChain's class, whose `p` is per pair) and averages
+over them, as in Assouad's lemma; the estimator may then read every
+pair's draws.
+
+**Landed (b5c1)** (2026-10-28). `Combinatorics/FiniteProduct`: `fprod`
+(`fsum` in the multiplicative monoid), `fprod_ext`, `fprod_equiv`,
+`fprod_unit`, `fprod_one`, `fprod_mult`, `fsum_fprod_fin` and
+`fsum_fprod` (the distributive law over the choice functions
+`∀x, B x`). `Probability/PairHistory`: `fprod_nonneg_R`, `fprod_le_R`,
+`exp_fsum`, `fprod_one_minus_le` (`Π(1 - x) ≤ exp(-Σx)`); `pair_hist t`,
+`pair_mass`, `pair_space t p₀ p₁ … m` under `model_law p₀ p₁ m`;
+`all_hit` (an `andb`-monoid `fsum`) with `all_hit_indicator`.
+`Probability/PairAverage`: `mass_max` and `mass_max_sum` (`Σ_v max(P₀ v, P₁ v) ≤ 2 - exp(-4sh)/2`,
+from `two_point_exp` at the event where `P₁` is larger); `pair_average_hit`
+(the average over the models of `P_m(all hit)`, with weight
+`fprod (λ _, /2)`, at most `Π_z (1 - exp(-4t_z h)/4)`: sum over the
+models first by `fsum_swap` and `fsum_fprod`, at most one law hits each
+pair, then `fsum_fprod` over the histories) and `pair_hit_bound`.
+`MDP/HardChainPairs`: `hard_model m`, `hard_target m z` (its `opt_q` at
+`hc_start`), and `hard_lemma17`: if every model has every pair hit
+with probability at least `1 - δ`, then
+`1 - δ ≤ exp(-Σ_z exp(-1024 t_z ε² u³)/4)`.
+
+Next, (b5c2). With `c = 1024ε²u³`, `exp(-ct) ≥ exp(-cξ)(1 - t/ξ)` for
+`t ≥ 0`, `ξ > 0` (for `t ≤ ξ` by monotonicity, else the right side is
+negative), so `Σ_z exp(-ct_z) ≥ exp(-cξ)(N - T/ξ)`, `N = fcard (S × A)`
+(by `fsum_const`), `T = Σ_z t_z`. If `T ≤ Nξ/2`, then
+`1 - δ ≤ exp(-N exp(-cξ)/8)`; with `-ln(1 - δ) ≤ 2δ` for `δ ≤ 1/2`
+(`Analysis/ProductBounds.ln_one_minus_bound` may serve) this gives
+`exp(-cξ) ≤ 16δ/N`, so `T > N ln(N/(16δ))/(2c)` for every correct
+algorithm: theorem 3's form with constants of its own.
+
 **Checked against.** Azar, Munos and Kappen (2013), authors'
 manuscript hal-00831875v1, pp. 18-24 (section 4.2, lemmas 15-17,
 text).
