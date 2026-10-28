@@ -3,7 +3,9 @@
     the fibres' cardinalities, so FiniteTypes' [finadd] over [Fin n] is
     [sum_fin]; the sum of a constant; a decidable proposition has
     cardinality its truth value, so the cardinality of a decidable
-    subset of [Fin n] is the [sum_fin] of its [indicator].
+    subset of [Fin n] is the [sum_fin] of its [indicator]; each term of
+    a sum of naturals is at most the sum, so finitely many naturals have
+    a common bound.
 
     Original. Combinatorics/FiniteTypes supplies [Finite], [fcard],
     [finadd] and the closure lemmas (sums, sigmas, decidable
@@ -14,15 +16,16 @@
     Contents:
     1. The cardinality of a sigma over [Fin n]
     2. Indicators and decidable subsets
-    3. Examples
+    3. A bound for finitely many naturals
+    4. Examples
 
     Layer: Combinatorics.
     Dependencies: ListSum, Hierarchy Operations, Notations, HoTT Basics,
-    Types, Spaces.Nat, Spaces.Finite.
+    Types, Truncations, Spaces.Nat, Spaces.Finite.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Spaces.Nat.Core.
+From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations.
 From Quince.Combinatorics Require Import FiniteTypes ListSum.
 Local Open Scope hierarchy_scope.
@@ -81,7 +84,29 @@ Proof.
   exact (fcard_decidable_hprop (P k)).
 Qed.
 
-(** * 3. Examples *)
+(** * 3. A bound for finitely many naturals *)
+
+Lemma sum_fin_nat_ge (n : nat) (f : Fin n -> nat) (i : Fin n) : (f i <= sum_fin n f)%nat.
+Proof.
+  induction n as [| n IH]; [exact (Empty_rec i) |].
+  destruct i as [i | []].
+  - exact (leq_trans (IH (fun j => f (inl j)) i) (leq_add_r _ _)).
+  - exact (leq_add_l _ _).
+Qed.
+
+(** The bound is the sum, which [fin_nat_bound_two] computes. *)
+Definition fin_nat_bound (n : nat) (f : Fin n -> nat) : {N : nat & forall i, (f i <= N)%nat}
+  := (sum_fin n f; sum_fin_nat_ge n f).
+
+Lemma finite_nat_bound {I : Type} `{Finite I} (f : I -> nat)
+  : merely {N : nat & forall i, (f i <= N)%nat}.
+Proof.
+  pose proof (merely_equiv_fin I) as e. strip_truncations. apply tr.
+  destruct (fin_nat_bound _ (fun k => f (e^-1 k))) as [N h]. exists N.
+  intros i. exact (transport (fun j => (f j <= N)%nat) (eissect e i) (h (e i))).
+Qed.
+
+(** * 4. Examples *)
 
 Example fcard_fin_three : fcard_fin 3 = idpath := idpath.
 
@@ -92,3 +117,7 @@ Example sum_fin_indicator_example
   : sum_fin 4 (indicator (fun k : Fin 4 => (fin_to_nat k < 2)%nat)) = 2 := idpath.
 
 Example sum_fin_const_example : sum_fin 3 (fun _ => 5%nat) = 15%nat := idpath.
+
+Example fin_nat_bound_two : (fin_nat_bound 2 (fun i => match i with inl _ => 3%nat | inr _ => 5%nat end)).1
+                            = 8%nat
+  := idpath.

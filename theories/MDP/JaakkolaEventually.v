@@ -23,7 +23,6 @@
     1. Tails of a uniformly convergent series of squares
     2. Step sizes at most 1 from [N] on
     3. Uniformly converging sums of squares
-    4. Examples
 
     Layer: MDP.
     Dependencies: JaakkolaUnbounded, TsitsiklisShift, TsitsiklisBeta,
@@ -35,8 +34,8 @@
     Analysis Sequences, AbsoluteSeries, ProductDivergent; Numbers
     Linarith; Reals Axioms, Ring, Order, Inequalities, Abs, Dist;
     Hierarchy Operations, Notations, Orders, RangeSum, Projective,
-    FinInduction, FinNat, FinSeq, FinSets; Combinatorics FiniteTypes;
-    HoTT Basics, Types, Truncations, ExcludedMiddle, Colimits.Quotient,
+    FinInduction, FinNat, FinSeq, FinSets; Combinatorics FiniteTypes,
+    Counting; HoTT Basics, Types, Truncations, ExcludedMiddle, Colimits.Quotient,
     Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
@@ -46,7 +45,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
   Operations Notations Orders RangeSum Projective.
-From Quince.Combinatorics Require Import FiniteTypes.
+From Quince.Combinatorics Require Import FiniteTypes Counting.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences AbsoluteSeries ProductDivergent.
@@ -86,21 +85,6 @@ Section UniformTails.
     rewrite et. linarith.
   Qed.
 End UniformTails.
-
-(** The sum of a [nat] for each coordinate, at least each of them. *)
-Fixpoint fin_nat_sum (m : nat) : (Fin m -> nat) -> nat
-  := match m with
-     | 0%nat => fun _ => 0%nat
-     | S m => fun f => (fin_nat_sum m (fun i => f (inl i)) + f (inr tt))%nat
-     end.
-
-Lemma fin_nat_sum_ge (m : nat) (f : Fin m -> nat) (i : Fin m) : (f i <= fin_nat_sum m f)%nat.
-Proof.
-  induction m as [| m IH]; [exact (Empty_rec i) |].
-  destruct i as [i | []].
-  - exact (leq_trans (IH (fun j => f (inl j)) i) (leq_add_r _ _)).
-  - exact (leq_add_l _ _).
-Qed.
 
 (** * 2. Step sizes at most 1 from [N] on *)
 
@@ -163,17 +147,13 @@ Section Eventually.
     pose (sa i := uniform_ae_sum_square_le_one (pmeasure P) (fun t z => alpha t i z)
                     (fun t => ae_mono _ _ _ (fun z h => h t i) ha0) (La i) (hLa i)).
     pose (sb i := uniform_ae_tail_le (pmeasure P) (fun t z => beta t i z) (Lb i) (hLb i)).
-    set (N := (fin_nat_sum n (fun i => (sa i).1) + fin_nat_sum n (fun i => (sb i).1))%nat).
-    refine (jaakkola_eventually N 1 _ (fun i => (sb i).2 N (leq_trans (fin_nat_sum_ge n _ i) (leq_add_l _ _)))).
+    set (N := ((fin_nat_bound n (fun i => (sa i).1)).1 + (fin_nat_bound n (fun i => (sb i).1)).1)%nat).
+    refine (jaakkola_eventually N 1 _ (fun i => (sb i).2 N (leq_trans ((fin_nat_bound n _).2 i) (leq_add_l _ _)))).
     refine (ae_countable (pmeasure P) (fun t z => forall i, (N <= t)%nat -> alpha t i z ≤ 1) (fun t => _)).
     refine (ae_forall_fin (pmeasure P) n _ (fun i => _)).
     destruct (dec (N <= t)%nat) as [ht | ht].
     - refine (ae_mono _ _ _ (fun z v _ => v) ((sa i).2 t _)).
-      exact (leq_trans (leq_trans (fin_nat_sum_ge n (fun i => (sa i).1) i) (leq_add_r _ _)) ht).
+      exact (leq_trans (leq_trans ((fin_nat_bound n (fun i => (sa i).1)).2 i) (leq_add_r _ _)) ht).
     - exact (ae_of_all _ _ (fun z ht' => Empty_rec (ht ht'))).
   Qed.
 End Eventually.
-
-(** * 4. Examples *)
-
-Example fin_nat_sum_two (f : Fin 2 -> nat) : fin_nat_sum 2 f = (0 + f (inl (inr tt)) + f (inr tt))%nat := idpath.

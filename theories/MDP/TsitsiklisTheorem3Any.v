@@ -28,7 +28,7 @@
     Analysis Sequences; Numbers Linarith; Reals Axioms, Derived, Ring,
     Order, Inequalities, Abs, Dist; Hierarchy Operations, Notations,
     Orders, RangeSum, Projective, FinInduction, FinNat, FinSeq, FinSets;
-    Combinatorics FiniteTypes; HoTT Basics, Types, Truncations,
+    Combinatorics FiniteTypes, Counting; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
@@ -38,7 +38,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Colimits.Quotient Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
   Operations Notations Orders RangeSum Projective.
-From Quince.Combinatorics Require Import FiniteTypes.
+From Quince.Combinatorics Require Import FiniteTypes Counting.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences ProductDivergent.

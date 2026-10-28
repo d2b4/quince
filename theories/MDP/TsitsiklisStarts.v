@@ -5,15 +5,14 @@
     [G] that rises between two times rises at a single step between
     them; so when a sequence [M] below [(1 + ε) G] diverges, [G] diverges
     too, and if [G] rises only to a value above the next [M], there are
-    arbitrarily late times [t₀] with [M_{t₀} ≤ G_{t₀}]. Example: a bound
-    on a function over [Fin 2].
+    arbitrarily late times [t₀] with [M_{t₀} ≤ G_{t₀}].
 
     Re-proved from FormalML QLearn/Tsitsiklis ([lemma3_pre0],
     [lemma3_pre1] and its [_beta] form; lines 2604-2824 read; the module
     names no author; IBM's FormalML project).
     Changes: any finite index set in place of vectors of length
-    [n + 1], the bound of a finite family by induction on [Fin n] in
-    place of [list_max]; one statement for the step sizes [α] and [β];
+    [n + 1], the bound of a finite family, Combinatorics/Counting's
+    [finite_nat_bound], in place of [list_max]; one statement for the step sizes [α] and [β];
     the rising step found by the decidable order of the reals, without
     [ExcludedMiddle] or [push_neg]; divergence as [cv_infty].
 
@@ -26,7 +25,7 @@
     Sequences; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs, Dist; Hierarchy Operations, Notations, Orders,
     Projective, FinInduction, FinNat, FinSeq, FinSets; Combinatorics
-    FiniteTypes; HoTT Basics, Types, Truncations, Spaces.Nat.
+    FiniteTypes, Counting; HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
@@ -35,7 +34,7 @@ From HoTT Require Import Basics Types Truncations.Core
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
   Operations Notations Orders Projective.
-From Quince.Combinatorics Require Import FiniteTypes.
+From Quince.Combinatorics Require Import FiniteTypes Counting.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences ProductDivergent.
@@ -44,27 +43,6 @@ From Quince.MDP Require Import TsitsiklisLemma2.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Uniform restarts over a finite index set *)
-
-Lemma fin_nat_bound (n : nat) (f : Fin n -> nat) : {N : nat & forall i, (f i <= N)%nat}.
-Proof.
-  induction n as [| n IH].
-  - exists 0%nat. intros [].
-  - destruct (IH (fun i => f (inl i))) as [N h]. exists (N + f (inr tt))%nat.
-    intros [i | []].
-    + exact (leq_trans (h i) (leq_add_r N _)).
-    + exact (leq_add_l _ N).
-Defined. (* data: the bound, which fin_nat_bound_two reduces *)
-
-Example fin_nat_bound_two : (fin_nat_bound 2 (fun i => match i with inl _ => 3%nat | inr _ => 5%nat end)).1
-                            = 8%nat
-  := idpath.
-
-Lemma finite_nat_bound {I : Type} `{Finite I} (f : I -> nat) : merely {N : nat & forall i, (f i <= N)%nat}.
-Proof.
-  pose proof (merely_equiv_fin I) as e. strip_truncations. apply tr.
-  destruct (fin_nat_bound _ (fun k => f (e^-1 k))) as [N h]. exists N.
-  intros i. exact (transport (fun j => (f j <= N)%nat) (eissect e i) (h (e i))).
-Qed.
 
 (** Lemma 2 for each index of a finite set, with one start [T] for all. *)
 Theorem tsitsiklis_lemma2_finite {I : Type} `{Finite I} (W : I -> nat -> nat -> R)

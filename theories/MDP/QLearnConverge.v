@@ -44,7 +44,7 @@
     LimitAlgebra, ProductDivergent; Numbers Linarith; Reals Axioms,
     Derived, Ring, Order, Inequalities, Abs, Dist; Hierarchy Operations,
     Notations, Orders, HPropLattice, Subsets, RangeSum, Projective,
-    FinInduction, FinNat, FinSeq, FinSets; Combinatorics FiniteTypes;
+    FinInduction, FinNat, FinSeq, FinSets; Combinatorics FiniteTypes, Counting;
     HoTT Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
@@ -54,7 +54,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
   Operations Notations Orders HPropLattice Subsets RangeSum Projective.
-From Quince.Combinatorics Require Import FiniteTypes.
+From Quince.Combinatorics Require Import FiniteTypes Counting.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra ProductDivergent.
@@ -230,10 +230,10 @@ Section Converge.
     : ae (pmeasure P) (fun z => forall sa, Un_cv (fun k => qlearn inh reward γ ns alpha Q0 k sa z) (Qs sa)).
   Proof.
     pose (u sa := uniform_ae_tail_le (pmeasure P) (fun k z => alpha k sa z) (L sa) (hU sa)).
-    set (N := fin_nat_sum n (fun i => (u (e^-1 i)).1)).
+    set (N := (fin_nat_bound n (fun i => (u (e^-1 i)).1)).1).
     refine (qlearn_converges_tails 1 N (fun sa => _)).
     assert (hN : ((u sa).1 <= N)%nat).
-    { pose proof (fin_nat_sum_ge n (fun i => (u (e^-1 i)).1) (e sa)) as l. cbn beta in l.
+    { pose proof ((fin_nat_bound n (fun i => (u (e^-1 i)).1)).2 (e sa)) as l. cbn beta in l.
       rewrite (eissect e sa) in l. exact l. }
     refine (ae_mono _ _ _ (fun z h M => _) ((u sa).2 N hN)).
     refine (transport (fun r => r ≤ 1) (ap (fun f => sum_range f M) (path_forall _ _ (fun k => _))) (h M)).
