@@ -10,7 +10,7 @@
     Re-proved from Coq-HoTT Sets.AC ([Choice_type], [WO_AC]); Dominik
     Kirst. Coq-HoTT's class [Choice] and its [Axiom AC] are not ported:
     [AxiomOfChoice] is [Choice_type], used as a hypothesis. Its
-    [InjectsInto X A] is the kernel's, from Spaces.Card, and its
+    [InjectsInto X A] is OrderTheory/Injection's, and its
     unique choice Hierarchy/UniqueChoice's [iota].
 
     Contents:
@@ -19,7 +19,7 @@
 
     Layer: OrderTheory.
     Dependencies: Ordinal, OrdinalTrichotomy, WellFounded, Hierarchy
-    Operations, Notations, Orders, UniqueChoice, Cardinal; HoTT Basics,
+    Operations, Notations, Orders, UniqueChoice, Injection; HoTT Basics,
     Types, Universes.TruncType, Truncations.Core, ExcludedMiddle.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
@@ -28,7 +28,7 @@
 From HoTT Require Import Basics Types Universes.TruncType Truncations.Core
   ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders UniqueChoice.
-From Quince.OrderTheory Require Import Cardinal WellFounded Ordinal
+From Quince.OrderTheory Require Import Injection WellFounded Ordinal
   OrdinalTrichotomy.
 Local Open Scope hierarchy_scope.
 

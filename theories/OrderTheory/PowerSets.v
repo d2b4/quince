@@ -11,15 +11,15 @@
     [infinite_power_iterated]); Dominik Kirst. Its [power_type A] is
     written [A -> HProp], and its [hset_power], the set-ness of the
     power type, is the kernel's instance for [HProp] under Univalence.
-    [Injection], [InjectsInto] and [infinite] are the kernel's, from
-    Spaces.Card.
+    [Injection], [InjectsInto] and [infinite] are
+    OrderTheory/Injection's, from Spaces.Card.
 
     Contents:
     1. A set in its power type
     2. Iterated powers
 
     Layer: OrderTheory.
-    Dependencies: Cardinal; Hierarchy Smallness; HoTT Basics, Types,
+    Dependencies: Injection; Hierarchy Smallness; HoTT Basics, Types,
     Universes.TruncType, Spaces.Nat.Core.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
@@ -27,7 +27,7 @@
 
 From HoTT Require Import Basics Types Universes.TruncType Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Smallness.
-From Quince.OrderTheory Require Import Cardinal.
+From Quince.OrderTheory Require Import Injection.
 
 (** * 1. A set in its power type *)
 

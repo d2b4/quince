@@ -12,7 +12,7 @@
     [path_unit_fun], [path_bool_prop], [path_bool_subsingleton],
     [path_pred_sum], [ran], [path_ran], [path_infinite_unit],
     [path_infinite_power]); Dominik Kirst. The paths are built from the
-    kernel's equivalences, [infinite] is the kernel's from Spaces.Card,
+    kernel's equivalences, [infinite] is OrderTheory/Injection's,
     and unique choice Hierarchy/UniqueChoice's [iota].
 
     Contents:
@@ -21,7 +21,7 @@
     3. Infinite sets
 
     Layer: OrderTheory.
-    Dependencies: Cardinal; Hierarchy UniqueChoice; HoTT Basics, Types,
+    Dependencies: Injection; Hierarchy UniqueChoice; HoTT Basics, Types,
     Universes.TruncType, Truncations.Core, ExcludedMiddle,
     Spaces.Nat.Core.
 
@@ -31,7 +31,7 @@
 From HoTT Require Import Basics Types Universes.TruncType Truncations.Core
   ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import UniqueChoice.
-From Quince.OrderTheory Require Import Cardinal.
+From Quince.OrderTheory Require Import Injection.
 
 Section Paths.
   Context `{Univalence}.

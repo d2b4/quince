@@ -30,7 +30,7 @@
 
     Layer: OrderTheory.
     Dependencies: PowerSets, GCH, Choice, Hartogs, CardinalEquivalences,
-    CantorVariants, Ordinal, Cardinal; HoTT Basics, Types,
+    CantorVariants, Ordinal, Injection; HoTT Basics, Types,
     Universes.TruncType, Truncations.Core, ExcludedMiddle,
     Spaces.Nat.Core.
 
@@ -39,7 +39,7 @@
 
 From HoTT Require Import Basics Types Universes.TruncType Truncations.Core
   ExcludedMiddle Spaces.Nat.Core.
-From Quince.OrderTheory Require Import Cardinal Ordinal PowerSets GCH Choice
+From Quince.OrderTheory Require Import Injection Ordinal PowerSets GCH Choice
   Hartogs CardinalEquivalences CantorVariants.
 
 (** * 1. Injections into sums *)

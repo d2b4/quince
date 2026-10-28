@@ -23,7 +23,7 @@
     3. GCH implies excluded middle
 
     Layer: OrderTheory.
-    Dependencies: Cardinal; Hierarchy Subsets, Smallness; HoTT Basics,
+    Dependencies: Injection; Hierarchy Subsets, Smallness; HoTT Basics,
     Types, Universes.TruncType, Truncations.Core, Spaces.Nat.Core.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
@@ -32,7 +32,7 @@
 From HoTT Require Import Basics Types Universes.TruncType Truncations.Core
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Subsets Smallness.
-From Quince.OrderTheory Require Import Cardinal.
+From Quince.OrderTheory Require Import Injection.
 
 (** * 1. Cantor's theorem for injections *)
 

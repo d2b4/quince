@@ -12,7 +12,7 @@
     [injective_power_inj], [power_morph], [injective_power_morph],
     [le_Cardinal_lt_Ordinal]) and Sets.Ordinals ([resize_ordinal],
     [resize_ordinal_iso]); Dominik Kirst. Coq-HoTT's
-    [card B ≤ card C] is OrderTheory/Cardinal's [InjectsInto B C], and [le_Cardinal_lt_Ordinal] the lemma
+    [card B ≤ card C] is OrderTheory/Injection's [InjectsInto B C], and [le_Cardinal_lt_Ordinal] the lemma
     [injects_lt_ordinal]; [resize_ordinal_iso] is
     [orderiso_resize_ordinal]. The relation of [resize_ordinal] is
     resized by [issmall_hprop] given explicitly, since instance search
@@ -26,7 +26,7 @@
     Layer: OrderTheory.
     Dependencies: Ordinal, Simulation, InitialSegment,
     OrdinalOfOrdinals, Hierarchy Operations, Notations, Orders,
-    Smallness, Cardinal; HoTT Basics, Types, Universes.TruncType,
+    Smallness, Injection; HoTT Basics, Types, Universes.TruncType,
     Truncations.Core.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
@@ -34,7 +34,7 @@
 
 From HoTT Require Import Basics Types Universes.TruncType Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Smallness.
-From Quince.OrderTheory Require Import Cardinal Ordinal Simulation
+From Quince.OrderTheory Require Import Injection Ordinal Simulation
   InitialSegment OrdinalOfOrdinals.
 Local Open Scope hierarchy_scope.
 

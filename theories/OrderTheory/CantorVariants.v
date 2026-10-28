@@ -17,7 +17,7 @@
     [InjectsInto_power_morph] [injectsinto_power],
     [Cantor_path_injection] [cantor_path_injection] and
     [Cantor_injects_injects] [cantor_injects_injects]. [InjectsInto]
-    and [Injection] are the kernel's, from Spaces.Card.
+    and [Injection] are OrderTheory/Injection's, from Spaces.Card.
 
     Contents:
     1. Cantor's theorem for maps and relations
@@ -25,7 +25,7 @@
     3. The power set of [X] injecting into [X + Y]
 
     Layer: OrderTheory.
-    Dependencies: CardinalEquivalences, Cardinal; Hierarchy Smallness;
+    Dependencies: CardinalEquivalences, Injection; Hierarchy Smallness;
     HoTT Basics, Types, Universes.TruncType, Truncations.Core.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
@@ -33,7 +33,7 @@
 
 From HoTT Require Import Basics Types Universes.TruncType Truncations.Core.
 From Quince.Hierarchy Require Import Smallness.
-From Quince.OrderTheory Require Import Cardinal CardinalEquivalences.
+From Quince.OrderTheory Require Import Injection CardinalEquivalences.
 
 (** * 1. Cantor's theorem for maps and relations *)
 

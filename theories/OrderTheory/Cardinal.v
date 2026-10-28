@@ -2,10 +2,10 @@
     truncation of the type of sets. Sums, products and exponentials of
     sets give the operations; with univalence the cardinals are a
     commutative semiring, exponentiation satisfies the laws of powers,
-    and the order "merely injects into" is a preorder. Injections, the
-    mere relation [InjectsInto] and infinite sets (those [nat] injects
-    into) are also stated on sets directly, without truncating to
-    cardinals.
+    and the order "merely injects into" is a preorder.
+    OrderTheory/Injection states injections, the mere relation
+    [InjectsInto] and infinite sets on sets directly, without
+    truncating to cardinals.
 
     Re-proved from Coq-HoTT (commit fd312335), module Spaces.Card; the
     Coq-HoTT contributors. The module is outside the closed core of
@@ -14,19 +14,17 @@
     Hierarchy/Ring's [IsSemiRing] with commutative multiplication
     [card_mult_comm] beside it, where upstream instantiates Classes'
     [IsSemiCRing], so both distributive and absorption laws are proved;
-    the order is Hierarchy/Orders' [IsPreOrder]; [InjectsInto_trans]
-    strips the truncations and uses [Injection_trans], where upstream
-    destructs them with Classes' [merely_destruct]. The other proofs
-    are upstream's, an algebraic law of cardinals being an equivalence
-    of sets.
+    the order is Hierarchy/Orders' [IsPreOrder]; upstream's sections
+    "Cardinality comparisons" and "Infinity" are OrderTheory/Injection.
+    The other proofs are upstream's, an algebraic law of cardinals
+    being an equivalence of sets.
 
     Contents:
     1. Cardinals and their operations
     2. The semiring of cardinals
     3. Exponentiation
     4. The order
-    5. Injections and infinite sets
-    6. Examples
+    5. Examples
 
     Layer: OrderTheory.
     Dependencies: HoTT Basics, Types, Truncations.Core,
@@ -205,45 +203,7 @@ Section CardSemiRing.
   Qed.
 End CardSemiRing.
 
-(** * 5. Injections and infinite sets *)
-
-(** Comparisons of sets directly, without truncating to cardinals. *)
-Definition Injection X Y :=
-  { f : X -> Y | IsInjective f }.
-
-Instance Injection_refl : Reflexive Injection.
-Proof.
-  intros X. exists (fun x => x). intros x x'. exact idmap.
-Qed.
-
-Lemma Injection_trans X Y Z
-  : Injection X Y -> Injection Y Z -> Injection X Z.
-Proof.
-  intros [f Hf] [g Hg]. exists (fun x => g (f x)).
-  intros x x' H. by apply Hf, Hg.
-Qed.
-
-Definition InjectsInto X Y :=
-  merely (Injection X Y).
-
-Instance InjectsInto_refl : Reflexive InjectsInto.
-Proof.
-  intros X. apply tr. reflexivity.
-Qed.
-
-Lemma InjectsInto_trans X Y Z
-  : InjectsInto X Y -> InjectsInto Y Z -> InjectsInto X Z.
-Proof.
-  intros H1 H2.
-  strip_truncations.
-  exact (tr (Injection_trans X Y Z H1 H2)).
-Qed.
-
-(** A set is infinite when [nat] injects into it. *)
-Definition infinite X :=
-  Injection nat X.
-
-(** * 6. Examples *)
+(** * 5. Examples *)
 
 Example card_plus_example
   : card Bool + card Unit = tr (Build_HSet (Bool + Unit)%type).
@@ -256,6 +216,3 @@ Proof. reflexivity. Qed.
 Example exp_card_example `{Funext}
   : exp_card (card Bool) (card Unit) = tr (Build_HSet (Bool -> Unit)).
 Proof. reflexivity. Qed.
-
-Example infinite_nat_example : infinite nat.
-Proof. exists idmap. exact (fun _ _ => idmap). Qed.

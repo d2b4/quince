@@ -29,7 +29,7 @@
     Layer: OrderTheory.
     Dependencies: PowerResizing, SegmentImages, Ordinal, Simulation,
     InitialSegment, OrdinalOfOrdinals, Hierarchy Operations, Notations,
-    Orders, Subsets, Smallness, Cardinal; HoTT Basics, Types,
+    Orders, Subsets, Smallness, Injection; HoTT Basics, Types,
     Universes.TruncType, Truncations.Core, ExcludedMiddle.
 
     License: BSD 2-clause (Coq-HoTT); the notice is kept verbatim in
@@ -38,7 +38,7 @@
 From HoTT Require Import Basics Types Universes.TruncType Truncations.Core
   ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Subsets Smallness.
-From Quince.OrderTheory Require Import Cardinal Ordinal Simulation
+From Quince.OrderTheory Require Import Injection Ordinal Simulation
   InitialSegment OrdinalOfOrdinals PowerResizing SegmentImages.
 Local Open Scope hierarchy_scope.
 
