@@ -779,7 +779,23 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None is open.
+- **S3-8** (review of section 3, 2026-10-28). `OrderTheory/Cardinal`,
+  re-proved from Coq-HoTT's `Spaces.Card` by Finite types (b) after the
+  last review, has 261 lines (guideline 250) and two subjects: the
+  cardinals `Card` with their operations, semiring, exponentiation
+  and order (its sections 1 to 4), and injections between sets
+  stated directly (section 5: `Injection`, `Injection_refl`,
+  `Injection_trans`, `InjectsInto` with its reflexivity and
+  transitivity, and `infinite`), which use none of the cardinals.
+  The eight Hartogs files (`PowerSets`, `GCH`, `Hartogs`, `GCHtoAC`,
+  `PowerResizing`, `CantorVariants`, `CardinalEquivalences`, `Choice`)
+  import `Cardinal` mostly for section 5; each later cardinal or
+  Hartogs row that adds to either subject makes the split larger.
+  Fix: move section 5 and the `infinite nat` example to a new
+  `OrderTheory/Injection.v` with its own header and a Coq-HoTT ledger
+  row (the same upstream module, split), keep every statement and name,
+  import it where a file uses those names, and import `Cardinal` only
+  where `Card` or its operations are used. One batch.
 
 S32-1, the finding of the review of section 32 (2026-10-24), was
 fixed on 2026-10-24: each of the three files over the line guideline
