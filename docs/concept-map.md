@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-28, when Sample complexity (b5c3a) landed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-28, when the review of section 4 recorded S4-12. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -783,6 +783,26 @@ inequality lemmas of `Analysis/` are now one call of it.
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
+
+- **S4-12** (review of section 4, 2026-10-28). A bound for finitely
+  many naturals is built twice outside `Combinatorics/`, each by its own
+  induction on `Fin n`, and the sum it takes is `sum_fin` under another
+  name. `MDP/TsitsiklisStarts` has `fin_nat_bound` (a bound `N` with
+  `f i <= N`, the sum, as a Σ-type) and `finite_nat_bound` (the same,
+  merely, over any `Finite` index type), used in `TsitsiklisContract` and
+  `TsitsiklisTheorem3Any`; `MDP/JaakkolaEventually` has the `Fixpoint`
+  `fin_nat_sum`, which is `Combinatorics/ListSum`'s `sum_fin` at `nat`
+  clause for clause, with `fin_nat_sum_ge` (`f i <= fin_nat_sum m f`),
+  used in `QLearnConverge`. Fixing it puts one bound in section 4, where
+  section 18's asymptotics and any later finite-index argument (the
+  Tsitsiklis and Jaakkola files take one per index set) find it. Fix in
+  one batch: prove `sum_fin_nat_ge : (f i <= sum_fin n f)%nat` and
+  `finite_nat_bound` in `Combinatorics/Counting` (beside
+  `sum_fin_const_nat`), with `fin_nat_bound` as `(sum_fin n f;
+  sum_fin_nat_ge f)`; delete `fin_nat_sum` and `fin_nat_sum_ge`, and
+  have the MDP files use `sum_fin` and the moved lemmas, keeping the
+  `Example` `fin_nat_bound_two` computing. `FinArith`'s `fin_card_sum`
+  is already defined as `sum_fin` and stays.
 
 S3-8, the finding of the review of section 3 (2026-10-28), was fixed
 on 2026-10-28: `OrderTheory/Cardinal` keeps the cardinals, their
