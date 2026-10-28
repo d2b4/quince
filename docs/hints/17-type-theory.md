@@ -253,10 +253,24 @@ Theorem tt_syntax_initial : IsInitialTT tt_syntax.
   category. That does not block initiality, but step 2 gets no
   decision procedure.
 
-**Split.** (e3c1) raw syntax, judgments and the term model with
-(d1)–(d3); (e3c2) partial interpretation and soundness; (e3c3)
-initiality; (e3c4) universes. Each is at least one batch; (e3c2) is
-likely several.
+**Split.** Done 2026-10-28 in the map: (e3c1a) raw syntax and the
+judgment pers of the cwf calculus with one base type, with boundary
+lemmas; (e3c1b) the term model of Theorem 6; (e3c1c) the type formers
+of (d1)–(d3) added to the calculus and the term model; (e3c2) partial
+interpretation and soundness, likely several batches; (e3c3)
+initiality; (e3c4) universes.
+
+(e3c1a) landed 2026-10-28 as `TypeTheory/CwFCalculus` and
+`CwFCalculusBoundary`. The raw syntax is the paper's (p. 32), with
+explicit substitution, and not `Binding`'s well-scoped terms: the
+paper's rules are written for it. `CtxEq`, `TyEq`, `SubEq` and `TmEq`
+are one mutual inductive family in `Type0`, a constructor per rule of
+pp. 32-34. Boundary lemmas: `ty_eq_ctx`, `sub_eq_ctx` (one mutual
+fixpoint), `tm_eq_ty`; derived `me_conv`, `se_conv`; context
+inversion `ctx_eq_head`, `ctx_ext_inv`, `ctx_one_ne_ext`. For (e3c1b):
+the quotient of `{Γ & CtxWf Γ}` by `CtxEq` is a set of contexts, and
+the preservation rules (`te_pres`, `se_pres`, `me_pres`) make types,
+substitutions and terms depend only on the classes.
 
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),

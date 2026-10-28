@@ -1,0 +1,147 @@
+(** The calculus of categories with families, with one base type. Raw
+    contexts, substitutions, types and terms are the operations of a
+    category with families written as syntax, with explicit
+    substitution: [1] and [Γ · A]; [γ ∘ δ], [id_Γ], [⟨⟩_Γ], [p_A] and
+    [⟨γ, a⟩_A]; the base type [o] and [A[γ]]; [a[γ]] and [q_A].
+    Derivability is given by four partial equivalence relations, one per
+    form of equality judgment, defined together:
+    [Γ = Γ' ⊢], [Γ ⊢ A = A'], [Δ ⊢ γ = γ' : Γ] and [Γ ⊢ a = a' : A].
+    The basic judgments are their reflexive instances, [Γ ⊢] being
+    [Γ = Γ ⊢], and so on. The rules are the per rules, the preservation
+    of judgments along equal contexts and types, a congruence rule for
+    each operator, the conversion rules, which are the equations of a
+    category with families, and the rule for the base type.
+
+    Original, following Castellan, Clairambault and Dybjer, "Categories
+    with families: unityped, simply typed, dependently typed", arXiv
+    1904.00827v2, section 5.1.2 (pages 31-34): the raw syntax (page 32),
+    the per rules (page 32), the preservation, congruence and conversion
+    rules (page 33), and the base type rule (page 34), each rule a
+    constructor here.
+
+    Contents:
+    1. Raw syntax
+    2. The judgments
+    3. Reflexive instances
+
+    Layer: TypeTheory.
+    Dependencies: HoTT Basics.
+
+    License: MIT (this repository's LICENSE). Original. *)
+
+From HoTT Require Import Basics.
+
+(** * 1. Raw syntax *)
+
+Inductive RCtx : Type0 :=
+| rc_one : RCtx
+| rc_ext : RCtx -> RTy -> RCtx
+with RSub : Type0 :=
+| rs_comp : RSub -> RSub -> RSub
+| rs_id : RCtx -> RSub
+| rs_bang : RCtx -> RSub
+| rs_p : RTy -> RSub
+| rs_pair : RSub -> RTm -> RTy -> RSub
+with RTy : Type0 :=
+| rt_base : RTy
+| rt_sub : RTy -> RSub -> RTy
+with RTm : Type0 :=
+| rm_sub : RTm -> RSub -> RTm
+| rm_q : RTy -> RTm.
+
+(** [1 · o]. *)
+Definition rc_one_base : RCtx := rc_ext rc_one rt_base.
+
+(** [p_o ∘ ⟨p_o, q_o⟩_o]; [rs_comp γ δ] is [γ ∘ δ], [δ] first. *)
+Example rs_p_pair_raw : RSub
+  := rs_comp (rs_p rt_base) (rs_pair (rs_p rt_base) (rm_q rt_base) rt_base).
+
+(** * 2. The judgments *)
+
+(** [CtxEq Γ Γ'] is [Γ = Γ' ⊢], [TyEq Γ A A'] is [Γ ⊢ A = A'],
+    [SubEq Δ γ γ' Γ] is [Δ ⊢ γ = γ' : Γ] and [TmEq Γ a a' A] is
+    [Γ ⊢ a = a' : A]. *)
+Inductive CtxEq : RCtx -> RCtx -> Type0 :=
+| ce_trans {Γ Γ' Γ''} : CtxEq Γ Γ' -> CtxEq Γ' Γ'' -> CtxEq Γ Γ''
+| ce_sym {Γ Γ'} : CtxEq Γ Γ' -> CtxEq Γ' Γ
+| ce_one : CtxEq rc_one rc_one
+| ce_ext {Γ Γ' A A'} : CtxEq Γ Γ' -> TyEq Γ A A' -> CtxEq (rc_ext Γ A) (rc_ext Γ' A')
+with TyEq : RCtx -> RTy -> RTy -> Type0 :=
+| te_trans {Γ A A' A''} : TyEq Γ A A' -> TyEq Γ A' A'' -> TyEq Γ A A''
+| te_sym {Γ A A'} : TyEq Γ A A' -> TyEq Γ A' A
+| te_pres {Γ Γ' A A'} : CtxEq Γ Γ' -> TyEq Γ A A' -> TyEq Γ' A A'
+| te_sub {Γ Δ A A' γ γ'} : TyEq Γ A A' -> SubEq Δ γ γ' Γ -> TyEq Δ (rt_sub A γ) (rt_sub A' γ')
+| te_comp {Γ Δ Θ A γ δ} : TyEq Γ A A -> SubEq Δ γ γ Γ -> SubEq Θ δ δ Δ ->
+    TyEq Θ (rt_sub A (rs_comp γ δ)) (rt_sub (rt_sub A γ) δ)
+| te_id {Γ A} : TyEq Γ A A -> TyEq Γ (rt_sub A (rs_id Γ)) A
+| te_base : TyEq rc_one rt_base rt_base
+with SubEq : RCtx -> RSub -> RSub -> RCtx -> Type0 :=
+| se_trans {Δ Γ γ γ' γ''} : SubEq Δ γ γ' Γ -> SubEq Δ γ' γ'' Γ -> SubEq Δ γ γ'' Γ
+| se_sym {Δ Γ γ γ'} : SubEq Δ γ γ' Γ -> SubEq Δ γ' γ Γ
+| se_pres {Γ Γ' Δ Δ' γ γ'} : CtxEq Γ Γ' -> CtxEq Δ Δ' -> SubEq Γ γ γ' Δ -> SubEq Γ' γ γ' Δ'
+| se_id {Γ Γ'} : CtxEq Γ Γ' -> SubEq Γ (rs_id Γ) (rs_id Γ') Γ
+| se_bang {Γ Γ'} : CtxEq Γ Γ' -> SubEq Γ (rs_bang Γ) (rs_bang Γ') rc_one
+| se_comp {Γ Δ Θ γ γ' δ δ'} : SubEq Γ δ δ' Δ -> SubEq Δ γ γ' Θ ->
+    SubEq Γ (rs_comp γ δ) (rs_comp γ' δ') Θ
+| se_p {Γ A A'} : TyEq Γ A A' -> SubEq (rc_ext Γ A) (rs_p A) (rs_p A') Γ
+| se_pair {Γ Δ A A' γ γ' a a'} : TyEq Γ A A' -> SubEq Δ γ γ' Γ -> TmEq Δ a a' (rt_sub A γ) ->
+    SubEq Δ (rs_pair γ a A) (rs_pair γ' a' A') (rc_ext Γ A)
+| se_assoc {Γ Δ Θ Ξ θ δ γ} : SubEq Δ θ θ Θ -> SubEq Γ δ δ Δ -> SubEq Ξ γ γ Γ ->
+    SubEq Ξ (rs_comp (rs_comp θ δ) γ) (rs_comp θ (rs_comp δ γ)) Θ
+| se_idl {Γ Δ γ} : SubEq Γ γ γ Δ -> SubEq Γ γ (rs_comp (rs_id Δ) γ) Δ
+| se_idr {Γ Δ γ} : SubEq Γ γ γ Δ -> SubEq Γ γ (rs_comp γ (rs_id Γ)) Δ
+| se_bang_eta {Γ γ} : SubEq Γ γ γ rc_one -> SubEq Γ γ (rs_bang Γ) rc_one
+| se_p_pair {Γ Δ A γ a} : TyEq Γ A A -> SubEq Δ γ γ Γ -> TmEq Δ a a (rt_sub A γ) ->
+    SubEq Δ (rs_comp (rs_p A) (rs_pair γ a A)) γ Γ
+| se_pair_eta {Γ Δ A γ} : SubEq Δ γ γ (rc_ext Γ A) ->
+    SubEq Δ γ (rs_pair (rs_comp (rs_p A) γ) (rm_sub (rm_q A) γ) A) (rc_ext Γ A)
+with TmEq : RCtx -> RTm -> RTm -> RTy -> Type0 :=
+| me_trans {Γ A a a' a''} : TmEq Γ a a' A -> TmEq Γ a' a'' A -> TmEq Γ a a'' A
+| me_sym {Γ A a a'} : TmEq Γ a a' A -> TmEq Γ a' a A
+| me_pres {Γ Γ' A A' a a'} : CtxEq Γ Γ' -> TyEq Γ A A' -> TmEq Γ a a' A -> TmEq Γ' a a' A'
+| me_sub {Γ Δ A a a' γ γ'} : TmEq Γ a a' A -> SubEq Δ γ γ' Γ ->
+    TmEq Δ (rm_sub a γ) (rm_sub a' γ') (rt_sub A γ)
+| me_q {Γ A A'} : TyEq Γ A A' -> TmEq (rc_ext Γ A) (rm_q A) (rm_q A') (rt_sub A (rs_p A))
+| me_comp {Γ Δ Θ A a γ δ} : TmEq Γ a a A -> SubEq Δ γ γ Γ -> SubEq Θ δ δ Δ ->
+    TmEq Θ (rm_sub a (rs_comp γ δ)) (rm_sub (rm_sub a γ) δ) (rt_sub (rt_sub A γ) δ)
+| me_id {Γ A a} : TmEq Γ a a A -> TmEq Γ (rm_sub a (rs_id Γ)) a A
+| me_q_pair {Γ Δ A γ a} : TyEq Γ A A -> SubEq Δ γ γ Γ -> TmEq Δ a a (rt_sub A γ) ->
+    TmEq Δ (rm_sub (rm_q A) (rs_pair γ a A)) a (rt_sub A γ).
+
+(** The basic judgments. *)
+Definition CtxWf (Γ : RCtx) : Type0 := CtxEq Γ Γ.
+Definition TyWf (Γ : RCtx) (A : RTy) : Type0 := TyEq Γ A A.
+Definition SubWf (Δ : RCtx) (γ : RSub) (Γ : RCtx) : Type0 := SubEq Δ γ γ Γ.
+Definition TmWf (Γ : RCtx) (a : RTm) (A : RTy) : Type0 := TmEq Γ a a A.
+
+Example ctx_wf_one_base : CtxWf rc_one_base := ce_ext ce_one te_base.
+
+Example rc_one_base_unfold : rc_one_base = rc_ext rc_one rt_base := idpath.
+
+(** [1 · o ⊢ q_o : o[p_o]]. *)
+Example tm_wf_q_base : TmWf rc_one_base (rm_q rt_base) (rt_sub rt_base (rs_p rt_base))
+  := me_q te_base.
+
+(** [1 · o ⊢ p_o ∘ ⟨p_o, q_o⟩_o = p_o : 1]. *)
+Example sub_eq_p_pair_base
+  : SubEq rc_one_base (rs_comp (rs_p rt_base) (rs_pair (rs_p rt_base) (rm_q rt_base) rt_base))
+      (rs_p rt_base) rc_one
+  := se_p_pair te_base (se_p te_base) (me_q te_base).
+
+(** * 3. Reflexive instances *)
+
+(** Each side of a derivable equality is well formed. *)
+Definition ctx_eq_wf_l {Γ Γ' : RCtx} (h : CtxEq Γ Γ') : CtxWf Γ := ce_trans h (ce_sym h).
+Definition ctx_eq_wf_r {Γ Γ' : RCtx} (h : CtxEq Γ Γ') : CtxWf Γ' := ce_trans (ce_sym h) h.
+Definition ty_eq_wf_l {Γ A A'} (h : TyEq Γ A A') : TyWf Γ A := te_trans h (te_sym h).
+Definition ty_eq_wf_r {Γ A A'} (h : TyEq Γ A A') : TyWf Γ A' := te_trans (te_sym h) h.
+Definition sub_eq_wf_l {Δ γ γ' Γ} (h : SubEq Δ γ γ' Γ) : SubWf Δ γ Γ := se_trans h (se_sym h).
+Definition sub_eq_wf_r {Δ γ γ' Γ} (h : SubEq Δ γ γ' Γ) : SubWf Δ γ' Γ := se_trans (se_sym h) h.
+Definition tm_eq_wf_l {Γ a a' A} (h : TmEq Γ a a' A) : TmWf Γ a A := me_trans h (me_sym h).
+Definition tm_eq_wf_r {Γ a a' A} (h : TmEq Γ a a' A) : TmWf Γ a' A := me_trans (me_sym h) h.
+
+Example ctx_eq_wf_l_one : ctx_eq_wf_l ce_one = ce_trans ce_one (ce_sym ce_one) := idpath.
+
+(** [Γ ⊢ A[id] = A[id]] from [Γ ⊢ A]. *)
+Example ty_wf_sub_id {Γ : RCtx} {A : RTy} (h : TyWf Γ A) : TyWf Γ (rt_sub A (rs_id Γ))
+  := ty_eq_wf_l (te_id h).

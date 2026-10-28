@@ -169,6 +169,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFUniverseCodes.v` | original over `CwFPi` and `CwFUniverse` [166] |
 | `theories/TypeTheory/CwFUniverseSigma.v` | original over `CwFSigma` and `CwFUniverseCodes` [168] |
 | `theories/TypeTheory/CwFFamiliesUniverseCodes.v` | original over `CwFFamiliesPi`, `CwFFamiliesSigma`, `CwFFamiliesUniverse` and `CwFUniverseSigma` [167] |
+| `theories/TypeTheory/CwFCalculus.v` | original [169] |
+| `theories/TypeTheory/CwFCalculusBoundary.v` | original over `CwFCalculus` [170] |
 | `theories/TypeTheory/PresheafTypes.v` | original over `Categories/Presheaf` and `Elements` [116] |
 | `theories/TypeTheory/PresheafTerms.v` | original over `PresheafTypes` [117] |
 | `theories/TypeTheory/PresheafCwF.v` | original over `CwF` and `PresheafTerms` [118] |
@@ -418,3 +420,5 @@ Notes:
 166. (Hofmann, "Syntax and semantics of dependent types" (1997), preprint of 54 pages, section 2.1.6, page 13: rule U-Π with its term formers λ̂ and Âpp (U-Π-I, U-Π-E, U-Π-C), and rule U-Π-Ty, El(Π̂(S, T)) = Π s : El(S). El(T); restated: U-Π-Ty as a path of types over a Π-structure of `CwFPi`, the term formers derived from it; the reading is the hint's of 2026-10-21, not rechecked on 2026-10-28; 2026-10-28)
 167. (the same, for the families model of Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, section 2.2, over a universe of sets; restated: the code formers on the universe enter as hypotheses, as in `CwFFamiliesPi`; 2026-10-28)
 168. (the same, page 13, rules U-Π and U-Π-Ty with Σ in place of Π: the page states no rule for Σ, so the rule is this file's analogue over a Σ-structure of `CwFSigma`; 2026-10-28)
+169. (Castellan, Clairambault and Dybjer, "Categories with families: unityped, simply typed, dependently typed", arXiv 1904.00827v2, section 5.1.2, pages 31-34: the raw syntax (p. 32), the per rules (p. 32), the preservation, congruence and conversion rules (p. 33) and the base type rule (p. 34), read in the rendered pages; restated: one constructor per rule in a mutual inductive family in Type0; 2026-10-28)
+170. (the same rules; the boundary lemmas, conversion and context inversion are this file's, the paper states none; 2026-10-28)
