@@ -1,6 +1,7 @@
 (** The harmonic series and its generalisation, the step sizes of
     stochastic approximation. The partial sums of [Σ 1/(k + 1)] are at
-    least [ln (n + 1)], so they diverge to [+∞]; so do the partial sums
+    least [ln (n + 1)], so they diverge to [+∞] (without their first
+    term they are at most [ln (n + 1)]); so do the partial sums
     of [Σ 1/(b + c (k + 1))] for [b ≥ 0] and [c > 0], which are at least
     [1/(b + c)] times the harmonic ones, and the sums of a sequence
     started at any index once its own sums diverge. The series
@@ -16,6 +17,9 @@
     [genharmonic_series2]; lines 1582-1911 read; Koundinya Vajjha,
     Avraham Shinnar, Barry Trager, Vasily Pestun, Nathan Fulton; IBM's
     FormalML project).
+    [ln_succ_lower] and [harmonic_ln_upper], the bound from above
+    [Σ_{k<n} 1/(k + 2) ≤ ln (n + 1)], are original, for the summed
+    gaps of MDP/BanditRegret.
     Changes: the harmonic sums bounded below by [ln (n + 1)], from
     [ln x ≤ x - 1], rather than by Cauchy condensation over powers of
     2; divergence as [cv_infty] rather than a limit in [Rbar]; one
@@ -69,6 +73,28 @@ Proof.
   - change (ln (1 + 0) ≤ 0). rewrite Rplus_0_r, ln_1. exact (Rle_refl _).
   - change (ln (INR (S (S n))) ≤ sum_range (fun k => / INR (S k)) n + / INR (S n)).
     pose proof (ln_succ_step n). linarith.
+Qed.
+
+(** From above: [ln (n + 2) - ln (n + 1) ≥ 1/(n + 2)], from
+    [ln x ≤ x - 1] at [(n + 1)/(n + 2)], so the harmonic sums without
+    their first term are at most [ln (n + 1)]. *)
+Lemma ln_succ_lower (n : nat) : / INR (S (S n)) ≤ ln (INR (S (S n))) - ln (INR (S n)).
+Proof.
+  pose proof (INR_S_pos n) as p. pose proof (INR_S_pos (S n)) as q.
+  pose proof (ln_le_sub1 _ (Rdiv_pos _ _ p q)) as h.
+  rewrite (ln_div _ _ p q) in h.
+  assert (e : INR (S n) / INR (S (S n)) - 1 = - / INR (S (S n))).
+  { change (INR (S (S n))) with (1 + INR (S n)) in *.
+    field_paths. exact (Rlt_Req_neq' _ q). }
+  rewrite e in h. linarith.
+Qed.
+
+Lemma harmonic_ln_upper (n : nat) : sum_range (fun k => / INR (S (S k))) n ≤ ln (INR (S n)).
+Proof.
+  induction n as [| n IH].
+  - change (0 ≤ ln (1 + 0)). rewrite Rplus_0_r, ln_1. exact (Rle_refl _).
+  - change (sum_range (fun k => / INR (S (S k))) n + / INR (S (S n)) ≤ ln (INR (S (S n)))).
+    pose proof (ln_succ_lower n). linarith.
 Qed.
 
 Theorem harmonic_series : cv_infty (sum_range (fun k => / INR (S k))).

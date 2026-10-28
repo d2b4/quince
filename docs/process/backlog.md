@@ -247,3 +247,12 @@ maintain status columns. Pitfalls met while proving are in
 - 2026-10-24: `Probability/FiniteLebesgue.measurable_sum_fin` repeats
   `Measure/LinearChange.measurable_sum_fin_real`, which sits in a lower
   layer; the Probability one could be its corollary.
+- 2026-10-28: MDP's Sample complexity (b5c3b), theorem 3's `ln N`
+  factor for adaptive algorithms, is blocked: no source read proves it
+  (docs/hints/15-mdp.md, "Next, (b5c3b)"), and the missing step, a
+  high-probability lower bound on `Σ_z min(post_z, 1 - post_z)` under
+  adaptive sampling, is research rather than a port. A candidate to
+  read, named from memory and unchecked: Simchowitz, Jamieson and
+  Recht, "The Simulator" (COLT 2017), on lower bounds for adaptive
+  sampling with a `log n` factor. Row (b), the far target over it,
+  waits for it.

@@ -846,6 +846,12 @@ Corollary bandit_regret_mei (T : nat)
 **Split.** One batch: `harmonic_ln_upper` in `Analysis/HarmonicSeries`,
 and `MDP/BanditRegret`.
 
+**Landed** (2026-10-28), as listed, plus `ln_succ_lower` in
+`HarmonicSeries`. The numerals are `5` and `2 / 5`, as in
+`bandit_rate_mei`; `fold_range_shift` on a real sum needs Hierarchy's
+`Monoid` and `Ring` imported, and `ltac:(linarith)` inside a term fails
+where an `assert ... by linarith` works.
+
 **Checked against.** Mei et al., arXiv 2005.06392v3, p. 4 (theorem 3
 and lemma 4, text and rendered page), pp. 14–15 and 19 (proofs, LaTeX
 source and rendered p. 19). The statements typechecked at `05b6a89`.
