@@ -22,14 +22,15 @@
     Layer: Algebra.
     Dependencies: Subgroup, SylowSet; Hierarchy Operations, Notations,
     Orders, Lattice, LatticeOrder, LatticeOfOrder, Monoid,
-    AlgebraStructures; Combinatorics FiniteTypes; HoTT Basics, Types.
+    AlgebraStructures; Combinatorics FiniteTypes,
+    FiniteSumTypes; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations Orders Lattice LatticeOrder LatticeOfOrder Monoid
   AlgebraStructures.
-From Quince.Combinatorics Require Import FiniteTypes.
+From Quince.Combinatorics Require Import FiniteTypes FiniteSumTypes.
 From Quince.Algebra Require Import Subgroup SylowSet.
 
 Local Open Scope hierarchy_scope.

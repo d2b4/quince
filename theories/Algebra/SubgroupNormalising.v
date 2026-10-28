@@ -23,7 +23,7 @@
     Layer: Algebra.
     Dependencies: Subgroup, NormalSubgroup, SylowSet, SubgroupLattice,
     NormalClosure, Normaliser, ConjugateSubgroup; Combinatorics
-    FiniteTypes; Hierarchy Operations, Notations, Orders, Lattice,
+    FiniteTypes, FiniteSumTypes; Hierarchy Operations, Notations, Orders, Lattice,
     LatticeOrder, Monoid, AlgebraStructures; HoTT Basics, Types,
     Truncations.
 
@@ -32,7 +32,7 @@
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Lattice LatticeOrder Monoid
   AlgebraStructures.
-From Quince.Combinatorics Require Import FiniteTypes.
+From Quince.Combinatorics Require Import FiniteTypes FiniteSumTypes.
 From Quince.Algebra Require Import Subgroup NormalSubgroup SylowSet SubgroupLattice NormalClosure
   Normaliser ConjugateSubgroup.
 

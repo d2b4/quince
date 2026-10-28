@@ -596,6 +596,46 @@ on `N` into the budget; here both stay hypotheses, and `L'` is of
 order `|X| log |A| + log(M/δ)`. What remains of (b): theorem 3, the
 lower bound (stated p. 7, proved from p. 18).
 
+**Split of theorem 3** (2026-10-28). (b5a) the two-point step for one
+pair, (b5b) the class of MDPs and lemma 16 at its parameters, (b5c)
+lemma 17 and theorem 3. The paper's lemma 15 bounds `P₀(E₂)` by
+Chernoff with `KL(p + ε‖p)` where the event is a lower deviation of the
+success count, and its lemma 17 reduces any algorithm to one reading
+each pair's own samples by an informal independence remark (footnote
+8, p. 23). So (b5a) replaces lemmas 15 and 16's likelihood ratio by Le
+Cam's two-point bound through the Hellinger affinity, which needs no
+concentration, and (b5c) must model the algorithm.
+
+**Landed (b5a)** (2026-10-28). `Probability/BernoulliHistory`: `hist t`
+(the `t`-fold product of `Bool`), `hist_mass p t`, `hist_space`, and
+`affinity p q = √(pq) + √((1-p)(1-q))` with `hist_affinity_sum` (the
+square roots of the mass products sum to `ρᵗ`). `Probability/TwoPointBound`:
+`two_point` (`ρᵗρᵗ ≤ 2 (P_p (not A) + P_q A)`, by `mean_sqrt_le` at
+`μ = 2`, `ν = ρᵗ` at each history, with no division),
+`affinity_lower` (`1 - two_point_rate p q ≤ ρ` for `0 < p ≤ q < 1`,
+from `2(1 - ρ) = (√q - √p)² + (√(1-p) - √(1-q))²`), `two_point_exp`
+(`exp (-4t h) ≤ 2 (…)` for `h = two_point_rate p q ≤ 1/2`, through
+`exp_neg_two_le`), `two_point_estimate` and `two_point_one_misses`
+(an estimator `f` of the histories, `miss f c ε` its misses by more
+than `ε`, one of the two laws with probability at least
+`exp (-4th)/4` when `c₀ + 2ε < c₁`). `Bool`'s `Finite` instance moved
+to `Combinatorics/FiniteSumTypes` with `fsum_bool`.
+
+Next, (b5b). With `p = (4γ - 1)/(3γ)` (so `1 - p = (1 - γ)/(3γ)`,
+`1 - γp = 4(1 - γ)/3`) and `α = 2(1 - γp)²ε/γ²`, the rate
+`α²(1/p + 1/(1 - p - α))/8` is of order `(1 - γ)³ε² = ε²/β³`, the
+paper's (30) with its own constants, once `ε` is small enough that
+`α ≤ (1 - p)/2`. The values `γ/(1 - γp)` are closed forms from the
+Bellman equation of the three-state chain; `γ/(1 - γ(p + α)) -
+γ/(1 - γp) = γ²α/((1 - γp)(1 - γp - γα)) > γ²α/(1 - γp)² = 2ε`.
+Whether the chain is built as a Quince `Mdp` or its value is taken as
+the fixed point of the scalar equation `v = 1 + γ(p v)` is (b5b)'s
+first decision: lemma 16 needs only the two numbers `Q*`.
+
+**Checked against.** Azar, Munos and Kappen (2013), authors'
+manuscript hal-00831875v1, pp. 18-24 (section 4.2, lemmas 15-17,
+text).
+
 ## Policy gradient (b2a′)
 
 **Statements.** Mei, Xiao, Szepesvári and Schuurmans, "On the global

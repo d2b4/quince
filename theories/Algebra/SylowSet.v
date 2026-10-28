@@ -23,13 +23,13 @@
     Layer: Algebra.
     Dependencies: Subgroup, NormalSubgroup, LeftCoset, Lagrange,
     GroupAction, Sylow, ConjugateSubgroup; Combinatorics ClassCount,
-    FiniteTypes; Hierarchy Operations, Notations, Monoid,
+    FiniteTypes, FiniteSumTypes; Hierarchy Operations, Notations, Monoid,
     AlgebraStructures; HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Combinatorics Require Import FiniteTypes NatDivision.
+From Quince.Combinatorics Require Import FiniteTypes FiniteSumTypes NatDivision.
 From Quince.Hierarchy Require Import Operations Notations Monoid AlgebraStructures.
 From Quince.Combinatorics Require Import ClassCount.
 From Quince.Algebra Require Import Subgroup NormalSubgroup LeftCoset Lagrange GroupAction Sylow
@@ -103,7 +103,6 @@ Section Subgroups.
     refine (decidable_iff (A := (b e = true)
                                 * (forall x y, b x = true -> b y = true -> b (op x y) = true)
                                 * (forall x, b x = true -> b (inv x) = true)) _ _).
-    2: pose (fun u v : Bool => finite_decidable_hprop (u = v)); exact (decidable_finite_hprop _).
     split.
     - intros [[u m] i]. exact (Build_IsSubgroup _ _ _ _ _ _ u m i).
     - intro s. exact (subgroup_unit (op := op) (inv := inv) (bool_pred b),
@@ -118,19 +117,6 @@ End Subgroups.
 Arguments bool_pred {A} b x.
 
 (** * 3. The finite set of Sylow subgroups *)
-
-(** [Bool] is [Unit + Unit]. *)
-Definition equiv_bool_unit_sum : Unit + Unit <~> Bool.
-Proof.
-  srapply (equiv_adjointify (fun u => match u with inl _ => true | inr _ => false end)
-                            (fun b : Bool => if b then inl tt else inr tt)).
-  - intros []; reflexivity.
-  - intros [[]|[]]; reflexivity.
-Defined. (* data: its value is computed with *)
-
-Global Instance finite_bool : Finite Bool := finite_equiv' _ equiv_bool_unit_sum _.
-
-Example fcard_bool : fcard Bool = 2 := idpath.
 
 Section SylowSet.
   Context {ua : Univalence} {A : Type} {op : A -> A -> A} {e : A} {inv : A -> A}

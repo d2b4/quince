@@ -30,7 +30,7 @@
     SubgroupLattice, SubgroupNormalising, MaximalNormal,
     CompositionSeries, JordanHolderGroup, SubgroupFactor; Hierarchy
     Operations, Notations, Monoid, AlgebraStructures, FinSets;
-    Combinatorics FiniteTypes; HoTT Basics, Types, Truncations,
+    Combinatorics FiniteTypes, FiniteSumTypes; HoTT Basics, Types, Truncations,
     Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
@@ -38,7 +38,7 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid
   AlgebraStructures.
-From Quince.Combinatorics Require Import FiniteTypes.
+From Quince.Combinatorics Require Import FiniteTypes FiniteSumTypes.
 From Quince.Algebra Require Import Subgroup NormalSubgroup NormalClosure SylowSet SubgroupLattice
   SubgroupNormalising MaximalNormal CompositionSeries JordanHolderGroup SubgroupFactor.
 

@@ -12,8 +12,11 @@
     PermSum on 2026-10-20, where they were proved over a commutative
     ring.
 
+    [Bool] is finite with two elements, and a sum over it is its two
+    terms.
+
     Contents:
-    1. Sums along equivalences, over sums and over products
+    1. Sums along equivalences, over sums, over products and over [Bool]
     2. One term picked out
 
     Layer: Combinatorics.
@@ -26,6 +29,20 @@ From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum.
 Local Open Scope hierarchy_scope.
+
+(** [Bool] is [Unit + Unit], so finite with two elements. Moved from
+    Algebra SylowSet on 2026-10-28. *)
+Definition equiv_bool_unit_sum : Unit + Unit <~> Bool.
+Proof.
+  srapply (equiv_adjointify (fun u => match u with inl _ => true | inr _ => false end)
+                            (fun b : Bool => if b then inl tt else inr tt)).
+  - intros []; reflexivity.
+  - intros [[]|[]]; reflexivity.
+Defined. (* data: its value is computed with *)
+
+#[global] Instance finite_bool : Finite Bool := finite_equiv' _ equiv_bool_unit_sum _.
+
+Example fcard_bool : fcard Bool = 2%nat := idpath.
 
 Section FiniteSumTypes.
 
@@ -98,6 +115,12 @@ Section FiniteSumTypes.
                  (fun y => match y with inl e => match e with end | inr tt => idpath end)
                  (fun x => path_contr _ x)).
     exact (fsum_enum 1 e f @ monoid_unit_l (op := plus) _).
+  Qed.
+
+  Lemma fsum_bool (f : Bool -> A) : fsum f = f true + f false.
+  Proof.
+    refine ((fsum_equiv equiv_bool_unit_sum f)^ @ fsum_sum _ @ _).
+    exact (ap011 plus (fsum_contr _) (fsum_contr _)).
   Qed.
 
   (** * 2. One term picked out *)
