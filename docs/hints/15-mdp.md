@@ -716,6 +716,43 @@ visits few times, whose number now depends on the draws. Check before
 planning whether Le Cam's bound in (b5a) extends to a stopping time,
 or whether a sub-row with a bound on `E[T_z]` is the honest statement.
 
+**Split of (b5c3)** (2026-10-28). (b5c3a) adaptive algorithms with
+the bound `T ≥ N ln(1/(4δ))/(2048ε²u³)`, (b5c3b) the `ln N` factor for
+them. Le Cam's bound of (b5a) does extend to a random number of draws,
+but through the expected count: the Hellinger affinity no longer
+multiplies, so (b5c3a) bounds it below by Jensen's inequality,
+`Σ_w P(w) exp(L(w)/2) ≥ exp(E_P[L]/2)`, `L` the record's log
+likelihood ratio, and `E_P[L] ≥ -χ² E_P[T_z]` draw by draw (from
+`ln x ≥ 1 - 1/x`). The per-pair bounds compare `m₀` (all pairs at
+`p₀`) with `m_z` (pair `z` alone moved), all under `m₀`, so the
+expected counts add up to `T`; Jensen over the pairs then gives
+`exp(-cT/N) ≤ 4δ`. The averaged product bound of (b5c1), which gives
+the `ln N`, needs the pairs' hits independent, and an adaptive
+algorithm's are not.
+
+**Landed (b5c3a)** (2026-10-28). `Probability/AdaptiveHistory`:
+`sampler Z` (`forall k, hist k -> Z`), `adapt_mass q sel t`,
+`adapt_space`, `visits sel z t w`, `mean_visits`, `visits_sum` and
+`mean_visits_sum` (both `INR t`). `Probability/MassTwoPoint`:
+`mass_two_point` (any two finite laws), `exp_mean_le` (Jensen, from
+`Exp.exp_tangent`), `chi2`, `draw_log_ratio`.
+`Probability/AdaptiveTwoPoint`: `log_ratio`, `chi_cost`,
+`mass_log_ratio`, `log_ratio_mean`, `adapt_affinity`,
+`adapt_two_point` and `adapt_two_point_estimate`.
+`MDP/HardChainAdaptive`: `all_low`, `only_high z`,
+`chi_cost_only_high`, `hard_chi2_le` (`χ² ≤ 8h ≤ 2048ε²u³`),
+`hard_target_eq`, `hard_adaptive_lemma16` and
+`hard_adaptive_theorem3`. Its hypothesis bounds each pair's miss
+by `δ`; correctness at every pair at once implies it.
+
+Next, (b5c3b), if it is to be attempted: under the uniform average over
+the `2^N` models the pairs stay independent a posteriori given the
+whole record, since the record's likelihood factors over the pairs'
+draws; `P(all hit) ≤ E[Π_z max(post_z, 1 - post_z)]`. What is missing
+is a lower bound on `Σ_z min(post_z, 1 - post_z)` that holds with high
+probability, not only in expectation (Jensen goes the wrong way for
+`E[exp(-X)]`). No source read so far proves it.
+
 **Checked against.** Azar, Munos and Kappen (2013), authors'
 manuscript hal-00831875v1, pp. 18-24 (section 4.2, lemmas 15-17,
 text).
