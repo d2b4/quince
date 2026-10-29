@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-28, when the review of section 7 recorded S7-11 and S7-12. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-28, when S7-11 was fixed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -801,15 +801,6 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S7-11** (review of section 7, 2026-10-28). The functor out of the
-  unit precategory picking an object is defined twice: `Categories/Under`'s
-  `functor_point` (2026-10-23, for (b) of the adjoint functor theorems)
-  repeats `Categories/CatPrecategory`'s `functor_from_unit`, with the same
-  object map, morphism map and laws. Fixing it gains one definition;
-  `under`, and through it `GeneralAdjoint` and `SpecialAdjoint`, build
-  on it. Fix, one batch: delete `functor_point`, define `under` as
-  `comma (functor_from_unit d) G` with `Under` importing
-  `CatPrecategory`, and update the hint's mentions of `functor_point`.
 - **S7-12** (review of section 7, 2026-10-28). The graph of a parallel
   pair is defined twice: `Categories/WeaklyInitial`'s `parallel_graph`
   and `SyntheticHomotopy/DiagramShapes`'s `parallel_pair_graph` are both

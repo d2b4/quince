@@ -22,8 +22,8 @@
 
     Layer: Categories.
     Dependencies: Category, Functor, Comma, Diagram, Chain, Continuity,
-    Terminal, Reflection; Combinatorics Graph; Hierarchy Operations,
-    Notations; HoTT Basics, Types.
+    Terminal, Reflection, CatPrecategory; Combinatorics Graph; Hierarchy
+    Operations, Notations; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -31,20 +31,12 @@ From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Combinatorics Require Import Graph.
 From Quince.Categories Require Import Category Functor Comma Diagram Chain Continuity Terminal
-  Reflection.
+  Reflection CatPrecategory.
 
 (** * 1. The category under an object *)
 
-(** The functor from the unit precategory picking out [d]. *)
-Definition functor_point {D : PreCategory} (d : D) : Functor unit_precategory D
-  := Build_Functor unit_precategory D (fun _ => d) (fun _ _ _ => cat_id d)
-       (fun _ => idpath) (fun _ _ _ _ _ => (id_left _)^).
-
-Example functor_point_fobj {D : PreCategory} (d : D) (u : unit_precategory)
-  : functor_point d u = d := idpath.
-
 Definition under {C D : PreCategory} (G : Functor C D) (d : D) : PreCategory
-  := comma (functor_point d) G.
+  := comma (functor_from_unit d) G.
 
 Definition under_ob {C D : PreCategory} (G : Functor C D) {d : D} {c : C} (f : hom d (G c))
   : under G d := (tt; (c; f)).
@@ -60,7 +52,7 @@ Example under_ob_arrow {C D : PreCategory} (G : Functor C D) {d : D} {c : C}
 
 (** The projection to [C]. *)
 Definition under_pr {C D : PreCategory} (G : Functor C D) (d : D) : Functor (under G d) C
-  := comma_pr2 (functor_point d) G.
+  := comma_pr2 (functor_from_unit d) G.
 
 Example under_pr_fobj {C D : PreCategory} (G : Functor C D) {d : D} {c : C} (f : hom d (G c))
   : under_pr G d (under_ob G f) = c := idpath.

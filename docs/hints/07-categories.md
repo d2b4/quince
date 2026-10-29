@@ -18,7 +18,7 @@ hint holds. The statements below typecheck, with their proofs
 `SyntheticHomotopy/Equalizer` declares `Equalizer`. `adj_left_pre` and
 `adj_right_post` already existed, in `Categories/AdjunctionMate`, with
 `adj_left_post` and `adj_right_pre`. Part (b), 2026-10-23:
-`Categories/Under` (`functor_point`, `under`, `under_ob`, `under_pr`,
+`Categories/Under` (`under`, `under_ob`, `under_pr`,
 `under_mor`, `isreflection_isinitial`, `reflection_of_initial`,
 `under_limit` and `haslimits_under`, both under `Funext`) and
 `Categories/GeneralAdjoint` (`SolutionSet`, `solution_family`,
@@ -115,9 +115,9 @@ the first edition):
    initiality becomes its centre. Riehl's proof of Lemma 4.7.5 instead
    chooses a map out of the family for every object; avoid it, since
    that is choice over a large type.
-4. The category under `d`. Define it as `comma (functor_point d) G`,
-   the comma of the functor from `unit_precategory` at `d`, rather
-   than as a new precategory. An initial object there is a reflection
+4. The category under `d`. Define it as `comma (functor_from_unit d) G`,
+   the comma of `CatPrecategory`'s functor from `unit_precategory` at
+   `d`, rather than as a new precategory. An initial object there is a reflection
    of `d` along `G`, and `Reflection.reflections_adjunction` turns
    reflections at every `d` into the left adjoint (Corollary 2.3.7).
 5. Limits under `d` (Lemma A.2). For a diagram in the category under
@@ -212,19 +212,16 @@ Theorem isinitial_limit_family {C : PreCategory} {I : Type} (s : I -> C) (w : Is
   : IsInitial (lim_ob L).
 
 (* (b) the category under d, and the general theorem *)
-Definition functor_point {D : PreCategory} (d : D) : Functor unit_precategory D
-  := Build_Functor unit_precategory D (fun _ => d) (fun _ _ _ => cat_id d)
-       (fun _ => idpath) (fun _ _ _ _ _ => (id_left _)^).                              (* proposed *)
 Definition under {C D : PreCategory} (G : Functor C D) (d : D) : PreCategory
-  := comma (functor_point d) G.                                                        (* proposed *)
+  := comma (functor_from_unit d) G.                                                    (* proposed *)
 Definition under_ob {C D : PreCategory} (G : Functor C D) {d : D} {c : C} (f : hom d (G c))
   : under G d := (tt; (c; f)).                                                         (* proposed *)
 Lemma isreflection_isinitial {C D : PreCategory} (G : Functor C D) {d : D} {c : C}
   (eta : hom d (G c)) : IsReflection G eta <-> IsInitial (under_ob G eta).
 Theorem under_limit {C D : PreCategory} (G : Functor C D) (d : D) {J : PreGraph}
   (Dg : Diagram J (under G d))
-  (L : Limit (map_diagram (comma_pr2 (functor_point d) G) Dg))
-  (pres : PreservesLimit G (map_diagram (comma_pr2 (functor_point d) G) Dg))
+  (L : Limit (map_diagram (comma_pr2 (functor_from_unit d) G) Dg))
+  (pres : PreservesLimit G (map_diagram (comma_pr2 (functor_from_unit d) G) Dg))
   : Limit Dg.
 
 Section GAFT.
@@ -358,7 +355,8 @@ Equalizer Comma Reflection Chain MonicEpi`.
   (limit cones are jointly monic), the key step of Lemma A.1.
 - `Chain.map_diagram`, the diagram half of `map_cone`.
 - `Comma.comma`, `comma_pr2` and `path_comma_mor`, for `under` and its
-  morphisms; `Category.unit_precategory` for `functor_point`;
+  morphisms; `CatPrecategory.functor_from_unit`, the functor out of
+  `Category.unit_precategory` at an object;
   `Category.induced_precategory` is the full subcategory whose
   underlying pregraph `family_graph` is.
 - `Terminal.IsInitial`; `Equalizer.IsEqualizer` and `IsPullback`;
@@ -423,7 +421,7 @@ Equalizer Comma Reflection Chain MonicEpi`.
 - (a) `Categories/Continuity`, with the two naturality lemmas in
   `Adjunction`, and `Categories/WeaklyInitial`, for the equalizer of a
   limit and Lemma A.1.
-- (b) `Categories/Under` (`functor_point`, `under`, Lemma A.2) and
+- (b) `Categories/Under` (`under`, Lemma A.2) and
   `Categories/AdjointFunctorGeneral`, needing (a).
 - (c) `Categories/Coseparator` (monics from limits, coseparating
   families, well-powerings, Lemma 4.7.11) and
