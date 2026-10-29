@@ -910,13 +910,20 @@ equations, `r' = dim_subst r h` and `φ' = ds_pull φ h`) and
 lives over `genel_restrict h y`, not over `wk (x h)`, so `pcoe_elv`
 compares coercions at maps whose points, values and last coordinates
 agree. The square's line is compared through `cl_genel_restrict`, its end
-through `de_genel_at`. For (d4d2): `coe_fib_comp` is a `kan_comp`, so it
-needs `kan_comp_restrict_elv`, the analogue of `kan_fill_restrict_elv`
-from `kan_comp_elv` and `kan_comp_uniform` (its values on the face, at
-`cap_sieve` proofs); the tube `fib_tube` is a join, so its values come
-piecewise, from `coe_ext_square_uniform` on `ψ` and `j = 1` and from
-`pcoe_elv` with `coe_ext_uniform` on `j = 0`; then read the composite
-at `end_sect ρ'` as `coe_ext_uniform` reads `Q` at `end_sect ρ`.
+through `de_genel_at`. **(d4d2) landed** the same day as `kan_comp_restrict_elv` in
+`KanFillValue` (from `kan_comp_elv` and `kan_comp_uniform`, with both
+ends given as equations), `CoeFibreUniform` (`cap_lift_holds`,
+`cap_wk_holds`, `ends_sieve_pull`, `fib_sieve_pull`, `fib_tube_uniform`,
+`coe_fib_comp_uniform`, `end_sect_wk_restrict`, `coe_fib_path_uniform`)
+and `CoeEquivStr` (`coe_equivstr : EquivStr (coe_map ℓ K ρ ρ')`).
+The tube's values come from `pfam_join_elv` twice, with the pieces named
+explicitly: given as `_`, the sieve of a membership proof is not yet known
+when the proof is elaborated. `CoeExtendUniform` now names the shared
+equations (`comp_wk_wk_restrict`, `wk_pull_restrict`,
+`cl_genel_wk_restrict`, `de_genel_wk_restrict`). For (d5), the
+equivalence `equivⁱ E(i/1−i)` of the Glue composite, from `E(i1)` to
+`E(i0)`, is a coercion from the end `r'` to the end `r`; `coe_equivstr`
+takes any two ends, so no reversed line is needed.
 
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the

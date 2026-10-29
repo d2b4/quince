@@ -17,7 +17,7 @@
     16, page 21.
 
     Contents:
-    1. Maps through a weakening
+    1. Restriction through a weakening
     2. The fill of the fibre path
     3. Coercions at related maps
     4. The square
@@ -48,20 +48,57 @@ Section CoeExtendUniform.
 
   Local Notation wk x := (genel_restrict (cube_wk _) x).
 
-  (** * 1. Maps through a weakening *)
+  (** * 1. Restriction through a weakening *)
 
   Lemma comp_lift_wk {m : cart_cube} {j n : nat} (h : hom (cube j) (cube n))
     (f : hom m (cube (S j)))
     : cat_comp (cat_comp f (cube_lift h)) (cube_wk n) = cat_comp (cat_comp f (cube_wk j)) h.
   Proof. exact ((assoc _ _ _)^ @ ap (cat_comp f) (cube_lift_wk h) @ assoc _ _ _). Qed.
 
+  (** [((f wk) wk) h = ((f h↑↑) wk) wk]. *)
+  Lemma comp_wk_wk_restrict {m : cart_cube} {j n : nat} (h : hom (cube j) (cube n))
+    (f : hom m (cube (S (S j))))
+    : cat_comp (cat_comp (cat_comp f (cube_wk (S j))) (cube_wk j)) h
+      = cat_comp (cat_comp (cat_comp f (cube_lift (cube_lift h))) (cube_wk (S n))) (cube_wk n).
+  Proof.
+    exact (ap (fun g => cat_comp g (cube_wk n)) (comp_lift_wk (cube_lift h) f)
+           @ comp_lift_wk h (cat_comp f (cube_wk (S j))))^.
+  Qed.
+
+  Lemma wk_pull_restrict {j n : nat} (h : hom (cube j) (cube n)) (ψ : DSieve (cube n))
+    : ds_pull (ds_pull ψ h) (cube_wk j) = ds_pull (ds_pull ψ (cube_wk n)) (cube_lift h).
+  Proof. apply path_dsieve. intros d g. exact (ap (ds_mem ψ) (comp_lift_wk h g)^). Qed.
+
   (** [ψ h ∧ z = 0] is [ψ ∧ z = 0] restricted along [h ↑]. *)
   Lemma sq_sieve_pull {j n : nat} (h : hom (cube j) (cube n)) (ψ : DSieve (cube n))
     : sq_sieve (ds_pull ψ h) = ds_pull (sq_sieve ψ) (cube_lift h).
   Proof.
     refine (_ @ (ds_pull_and _ _ (cube_lift h))^).
-    refine (ap011 ds_and _ (cap_sieve_pull h (inr false))^).
-    apply path_dsieve. intros d g. exact (ap (ds_mem ψ) (comp_lift_wk h g)^).
+    exact (ap011 ds_and (wk_pull_restrict h ψ) (cap_sieve_pull h (inr false))^).
+  Qed.
+
+  (** The line of [x h ∘ wk] has the points of the line of [x ∘ wk] at the
+      maps composed with [h ↑↑]. *)
+  Lemma cl_genel_wk_restrict {Γ Δ : Psh} (ℓ : CtxLine Γ Δ) {j n : nat}
+    (h : hom (cube j) (cube n)) (x : GenEl (Γ := Γ) (cube n)) (m : cart_cube)
+    (f : hom m (cube (S (S j))))
+    : cl_genel ℓ (wk (genel_restrict h x)) m f
+      = cl_genel ℓ (wk x) m (cat_comp f (cube_lift (cube_lift h))).
+  Proof.
+    refine (_ @ (cl_genel_restrict ℓ (cube_lift h) (wk x) m f)^).
+    exact (ap (fun g => @fmor _ _ Δ _ _ (dim_inst (rkl_ob m) (dim_lastof f))
+                          (cl_at ℓ (rkl_ob m) (x m g)))
+              (comp_lift_wk h (cat_comp f (cube_wk (S j))))^).
+  Qed.
+
+  (** The end [ρ] of the line of [x h ∘ wk] is that of [x ∘ wk] restricted. *)
+  Lemma de_genel_wk_restrict {Γ : Psh} (ρ : DimEnd Γ) {j n : nat} (h : hom (cube j) (cube n))
+    {x : GenEl (Γ := Γ) (cube n)} (xn : IsNaturalEl x)
+    : de_genel ρ (wk (genel_restrict h x)) = dim_subst (de_genel ρ (wk x)) (cube_lift h).
+  Proof.
+    refine (ap (fun g => de_at ρ (S j) (x (cube (S j)) g))
+              (ap (fun g => cat_comp g h) (id_left _) @ (cube_lift_wk h)^) @ _).
+    exact (de_genel_at ρ (isnaturalel_restrict _ xn) (cube_lift h)).
   Qed.
 
   (** * 2. The fill of the fibre path *)
@@ -124,25 +161,15 @@ Section CoeExtendUniform.
       = elv ((coe_ext_square ℓ K ρ ρ' xn b a ω e).1 m (cat_comp f (cube_lift (cube_lift h)))
                idpath).
   Proof.
-    (* [((f wk) wk) h = ((f h↑↑) wk) wk]. *)
-    pose (M := fun (m0 : cart_cube) (f0 : hom m0 (cube (S (S j))))
-      => (ap (fun g => cat_comp g (cube_wk n)) (comp_lift_wk (cube_lift h) f0)
-          @ comp_lift_wk h (cat_comp f0 (cube_wk (S j))))^).
-    refine (kan_fill_restrict_elv K (cube_lift h) _ _ _ _ _ _ _ _ _ _ _ _ _ m f _ _).
-    - intros m0 f0.
-      refine (_ @ (cl_genel_restrict ℓ (cube_lift h) (wk x) m0 f0)^).
-      exact (ap (fun g => @fmor _ _ Δ _ _ (dim_inst (rkl_ob m0) (dim_lastof f0))
-                            (cl_at ℓ (rkl_ob m0) (x m0 g)))
-                (comp_lift_wk h (cat_comp f0 (cube_wk (S j))))^).
-    - refine (ap (fun g => de_at ρ' (S j) (x (cube (S j)) g))
-                (ap (fun g => cat_comp g h) (id_left _) @ (cube_lift_wk h)^) @ _).
-      exact (de_genel_at ρ' (isnaturalel_restrict _ xn) (cube_lift h)).
+    refine (kan_fill_restrict_elv K (cube_lift h) _ _ _ _ _ _ _ _
+              (cl_genel_wk_restrict ℓ h x) (de_genel_wk_restrict ρ' h xn) _ _ _ m f _ _).
     - exact (sq_sieve_pull h ψ).
     - intros m0 f0 h0 h0'.
       refine (pcoe_elv ℓ K ρ (isnaturalel_restrict _ xn) (tube_const a)
                 (isnaturalel_restrict _ (isnaturalel_restrict h xn)) (tube_const a') _ f0 _ _
-                (ap (x m0) (M m0 f0)) _ idpath).
-      exact (ap elv (pa m0 _ (sq_sieve_incl _ _ _ h0') _) @ elv_pfam a (M m0 f0) _ _).
+                (ap (x m0) (comp_wk_wk_restrict h f0)) _ idpath).
+      exact (ap elv (pa m0 _ (sq_sieve_incl _ _ _ h0') _)
+             @ elv_pfam a (comp_wk_wk_restrict h f0) _ _).
     - intros m0 f0 h0 h0'.
       refine (elv_transport (fun w => cpsh_ob E (m0; w)) _ _ @ _).
       refine (_ @ (elv_transport (fun w => cpsh_ob E (m0; w)) _ _)^).
@@ -187,7 +214,11 @@ Section CoeExtendUniform.
 End CoeExtendUniform.
 
 Arguments comp_lift_wk {_ m j n} h f.
+Arguments comp_wk_wk_restrict {_ m j n} h f.
+Arguments wk_pull_restrict {_ j n} h ψ.
 Arguments sq_sieve_pull {_ j n} h ψ.
+Arguments cl_genel_wk_restrict {_ Γ Δ} ℓ {j n} h x m f.
+Arguments de_genel_wk_restrict {_ Γ} ρ {j n} h {x} xn.
 Arguments path_fill_uniform {_ U El Θ Z} KZ {j n} h {x} xn {ψ} b ω e1 b' ω' e1' pb pω m f.
 Arguments pcoe_elv {_ U El Γ Δ} ℓ {E} K ρ {c c' y} yn {φ} a {y'} yn' {φ'} a' {m} f f' hf hf'
   q ev el.
