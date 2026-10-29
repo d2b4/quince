@@ -1,7 +1,7 @@
 (** Σ-types on the term model, the type former and pairing. The
     instantiation [⟨id, a⟩] of [CwFWeaken] has the class of the raw
     [⟨id_Γ, a₀⟩] as a member. The classes of [Σ(A₀, B₀)] and of
-    [⟨a₀, b₀⟩], for members [A₀] of [A], [B₀] of [B], [a₀] of [a] and
+    [⟨a₀, b₀⟩_{B₀}], for members [A₀] of [A], [B₀] of [B], [a₀] of [a] and
     [b₀] of [b], are chosen as the unique classes with such members,
     and [Σ(A, B)[γ] = Σ(A[γ], B[γ⁺])] makes the type stable under
     substitution. [CwFTermProj] gives the projections and the
@@ -110,41 +110,45 @@ Section SigmaType.
   (** * 3. Pairing *)
 
   Lemma tsig_pair_rel {X : TCtx} {A : TTy X} {B : TTy (text X A)}
-    {x : sig_tm_pairs term_cwf A B} {a0 a1 b0 b1 : RTm} (ma : PIn x.1 a0) (ma' : PIn x.1 a1)
-    (mb : PIn x.2 b0) (mb' : PIn x.2 b1)
-    : merely (TmRel X (tsig A B) (rm_pair a0 b0) (rm_pair a1 b1)).
+    {x : sig_tm_pairs term_cwf A B} {B0 B1 : RTy} {a0 a1 b0 b1 : RTm} (mB : PIn B B0)
+    (mB' : PIn B B1) (ma : PIn x.1 a0) (ma' : PIn x.1 a1) (mb : PIn x.2 b0) (mb' : PIn x.2 b1)
+    : merely (TmRel X (tsig A B) (rm_pair B0 a0 b0) (rm_pair B1 a1 b1)).
   Proof.
-    pose proof (tty_rep A) as w. pose proof (pin_exists _ B) as wB. strip_truncations.
-    destruct w as [Γ [A0 [[m mA] _]]], wB as [B0 mB].
-    pose proof (tty_rel mB mB (cin_text m mA)) as f.
+    pose proof (tty_rep A) as w. strip_truncations.
+    destruct w as [Γ [A0 [[m mA] _]]].
+    pose proof (tty_rel mB mB' (cin_text m mA)) as f.
     pose proof (tm_rel_at m mA (pin_rel _ (tm_rel_sym _ _) (tm_rel_trans _ _) ma ma')) as e.
     pose proof (tm_rel_at m (pin_tty_sub mB (pin_tinst m mA ma))
                   (pin_rel _ (tm_rel_sym _ _) (tm_rel_trans _ _) mb mb')) as h.
     strip_truncations. exact (tr (tm_rel_in m (pin_tsig mA mB) (me_pair f e h))).
   Qed.
 
-  (** The class of [⟨a₀, b₀⟩], for members [a₀] of [a] and [b₀] of [b]. *)
+  (** The class of [⟨a₀, b₀⟩_{B₀}], for members [B₀] of [B], [a₀] of [a] and [b₀]
+      of [b]. *)
   Definition IsTSigPair {X : TCtx} {A : TTy X} {B : TTy (text X A)}
     (x : sig_tm_pairs term_cwf A B) (u : TTm X (tsig A B))
     : Type
-    := merely {a0 : RTm & {b0 : RTm & PIn x.1 a0 * PIn x.2 b0 * PIn u (rm_pair a0 b0)}}.
+    := merely {B0 : RTy & {a0 : RTm & {b0 : RTm &
+         PIn B B0 * PIn x.1 a0 * PIn x.2 b0 * PIn u (rm_pair B0 a0 b0)}}}.
 
   Lemma tsig_pair_unique {X : TCtx} {A : TTy X} {B : TTy (text X A)}
     (x : sig_tm_pairs term_cwf A B) (u u' : TTm X (tsig A B))
     : IsTSigPair x u -> IsTSigPair x u' -> u = u'.
   Proof.
     unfold IsTSigPair. intros i i'. strip_truncations.
-    destruct i as [a0 [b0 [[ma mb] mu]]], i' as [a1 [b1 [[ma' mb'] mu']]].
-    exact (pin_unique _ mu mu' (tsig_pair_rel ma ma' mb mb')).
+    destruct i as [B0 [a0 [b0 [[[mB ma] mb] mu]]]], i' as [B1 [a1 [b1 [[[mB' ma'] mb'] mu']]]].
+    exact (pin_unique _ mu mu' (tsig_pair_rel mB mB' ma ma' mb mb')).
   Qed.
 
   Lemma tsig_pair_exists {X : TCtx} {A : TTy X} {B : TTy (text X A)}
     (x : sig_tm_pairs term_cwf A B)
     : merely {u : TTm X (tsig A B) & IsTSigPair x u}.
   Proof.
-    pose proof (pin_exists _ x.1) as wa. pose proof (pin_exists _ x.2) as wb.
-    strip_truncations. destruct wa as [a0 ma], wb as [b0 mb].
-    exact (tr (pcl (rm_pair a0 b0) (tsig_pair_rel ma ma mb mb); tr (a0; (b0; ((ma, mb), pin_pcl _ _))))).
+    pose proof (pin_exists _ B) as wB. pose proof (pin_exists _ x.1) as wa.
+    pose proof (pin_exists _ x.2) as wb.
+    strip_truncations. destruct wB as [B0 mB], wa as [a0 ma], wb as [b0 mb].
+    exact (tr (pcl (rm_pair B0 a0 b0) (tsig_pair_rel mB mB ma ma mb mb);
+               tr (B0; (a0; (b0; (((mB, ma), mb), pin_pcl _ _)))))).
   Qed.
 
   (** [⟨a, b⟩]. *)
@@ -154,17 +158,20 @@ Section SigmaType.
     := (iota (IsTSigPair x) _ (tsig_pair_exists x, tsig_pair_unique x)).1.
 
   Lemma pin_tsig_pair {X : TCtx} {A : TTy X} {B : TTy (text X A)}
-    {x : sig_tm_pairs term_cwf A B} {a0 b0 : RTm} (ma : PIn x.1 a0) (mb : PIn x.2 b0)
-    : PIn (tsig_pair x) (rm_pair a0 b0).
+    {x : sig_tm_pairs term_cwf A B} {B0 : RTy} {a0 b0 : RTm} (mB : PIn B B0) (ma : PIn x.1 a0)
+    (mb : PIn x.2 b0)
+    : PIn (tsig_pair x) (rm_pair B0 a0 b0).
   Proof.
     pose proof (iota (IsTSigPair x) _ (tsig_pair_exists x, tsig_pair_unique x)).2 as i.
-    unfold IsTSigPair in i. strip_truncations. destruct i as [a1 [b1 [[ma' mb'] mu]]].
-    exact (pin_pres _ (tm_rel_sym _ _) (tm_rel_trans _ _) mu (tsig_pair_rel ma' ma mb' mb)).
+    unfold IsTSigPair in i. strip_truncations. destruct i as [B1 [a1 [b1 [[[mB' ma'] mb'] mu]]]].
+    exact (pin_pres _ (tm_rel_sym _ _) (tm_rel_trans _ _) mu
+             (tsig_pair_rel mB' mB ma' ma mb' mb)).
   Qed.
 
   Example pin_tsig_pair_mk {X : TCtx} {A : TTy X} {B : TTy (text X A)} {a : TTm X A}
-    {b : TTm X (tty_sub B (cwf_inst term_cwf a))} {a0 b0 : RTm} (ma : PIn a a0) (mb : PIn b b0)
-    : PIn (tsig_pair ((a; b) : sig_tm_pairs term_cwf A B)) (rm_pair a0 b0)
-    := pin_tsig_pair (x := (a; b)) ma mb.
+    {b : TTm X (tty_sub B (cwf_inst term_cwf a))} {B0 : RTy} {a0 b0 : RTm} (mB : PIn B B0)
+    (ma : PIn a a0) (mb : PIn b b0)
+    : PIn (tsig_pair ((a; b) : sig_tm_pairs term_cwf A B)) (rm_pair B0 a0 b0)
+    := pin_tsig_pair (x := (a; b)) mB ma mb.
 
 End SigmaType.

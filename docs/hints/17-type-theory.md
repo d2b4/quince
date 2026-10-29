@@ -343,6 +343,39 @@ presuppositions use `ctx_ext_wf_ty` and `me_fst` needs no premise
 and `term_sigma_str`. `pin_tsig_pair` does not infer its pair from
 the members: give `(x := ...)`.
 
+(e3c2) was split 2026-10-28 into (e3c2a) annotations, (e3c2b) the
+partial interpretation, (e3c2c) soundness for the cwf rules and
+(e3c2d) soundness for the type formers. The plan for (e3c2b):
+
+- Interpret into semantic telescopes, not objects: by recursion on
+  `n : nat`, `STele 0 = Unit` and `STele (S n) = {t : STele n & Ty
+  (obj t)}`, with `obj` the iterated `cwf_ext`; a context is
+  `{n & STele n}`. Types are sets (`cwf_ty` lands in `hset_precategory`),
+  so telescopes are a set even where the objects of `C` are not, and
+  every equation the interpretation checks is a proposition.
+- Partial values as `{P : HProp & P -> X}`. Types, substitutions and
+  terms are interpreted by one mutual `Fixpoint` on raw syntax, each
+  taking a telescope: a type gives `Ty (obj t)`; a substitution gives
+  its target telescope `u` and `hom (obj t) (obj u)` (`p` from
+  `(t; A)` targets `t`, `id` targets `t`, `⟨⟩` the empty telescope,
+  `⟨γ, a⟩_A` targets `(u; A)`, with `A` interpreted at `u`, after
+  checking that `a` has type `A[γ]`); a term
+  gives its type and a term of it. The annotations of `id_Γ`, `⟨⟩_Γ`,
+  `p_A` and `q_A` can be ignored, as the telescope supplies them;
+  `λ_A`, `λ⁻¹_B`, `⟨a, b⟩_B` and the projections' `A`, `B` cannot,
+  which is why (e3c2a) added them. Raw contexts are interpreted after,
+  by recursion on `RCtx`, not mutually.
+- Explicit substitution means soundness needs no substitution lemma:
+  each conversion rule is one equation of the cwf or of a structure,
+  and the preservation rules hold because the interpretation depends
+  on the context only through its telescope. The weakening `rs_weak`
+  and `rs_inst` must be shown to interpret as `CwFWeaken`'s
+  `cwf_weaken` and `cwf_inst`, up to transport.
+- Soundness is by a mutual `Fixpoint` over the four judgment families
+  (they are in `Type0`); for `Γ ⊢ a = a' : A` it states that `Γ`
+  and `A` are defined and that `a` and `a'` both infer `A` with equal
+  values.
+
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),
 pp. 40–41 (text); the statements typechecked at `05b6a89`.

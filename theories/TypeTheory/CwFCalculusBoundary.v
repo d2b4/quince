@@ -121,15 +121,17 @@ Proof.
   - exact (te_eq (tm_eq_ty _ _ _ _ h) (tm_eq_wf_l h) (tm_eq_wf_l h)).
   - exact (tm_eq_ty _ _ _ _ h1).
   - exact (tm_eq_ty _ _ _ _ h).
-  - exact (te_pi t (tm_eq_ty _ _ _ _ h)).
-  - exact t.
+  - exact (te_pi (ty_eq_wf_l t) (tm_eq_ty _ _ _ _ h)).
+  - exact (ty_eq_wf_l t).
   - exact (tm_eq_ty _ _ _ _ h).
   - exact (tm_eq_ty _ _ _ _ h).
   - exact (te_sub (te_pi t (tm_eq_ty _ _ _ _ h)) s).
-  - exact (te_sig (tm_eq_ty _ _ _ _ h1) t).
-  - exact (ctx_ext_wf_ty (ty_eq_ctx t)).
-  - pose proof (ctx_ext_wf_ty (ty_eq_ctx t)) as e. pose proof (ty_eq_ctx e) as w.
-    exact (te_sub t (se_pair e (se_id w) (me_pres w (te_sym (te_id e)) (me_fst t (tm_eq_wf_l h))))).
+  - exact (te_sig (tm_eq_ty _ _ _ _ h1) (ty_eq_wf_l t)).
+  - exact (ty_eq_wf_l t).
+  - pose proof (ty_eq_wf_l t) as e. pose proof (ty_eq_wf_l t0) as t1.
+    pose proof (ty_eq_ctx e) as w.
+    exact (te_sub t1 (se_pair e (se_id w)
+                        (me_pres w (te_sym (te_id e)) (me_fst e t1 (tm_eq_wf_l h))))).
   - exact (tm_eq_ty _ _ _ _ h1).
   - exact (tm_eq_ty _ _ _ _ h2).
   - exact (tm_eq_ty _ _ _ _ h).
@@ -152,7 +154,7 @@ Definition me_conv {Γ A A' a a'} (e : TyEq Γ A A') (h : TmEq Γ a a' A) : TmEq
 
 (** [1 ⊢ ⟨tt, tt⟩ : Σ(N₁, N₁)]. *)
 Example tm_wf_pair_tt
-  : TmWf rc_one (rm_pair rm_tt rm_tt) (rt_sig rt_unit rt_unit)
+  : TmWf rc_one (rm_pair rt_unit rm_tt rm_tt) (rt_sig rt_unit rt_unit)
   := me_pair (te_unit (ce_ext ce_one (te_unit ce_one))) (me_tt ce_one)
        (me_conv (te_sym (te_unit_sub (se_pair (te_unit ce_one) (se_id ce_one)
                                          (me_conv (te_sym (te_unit_sub (se_id ce_one)))

@@ -4,8 +4,13 @@
     substitution: [1] and [Γ · A]; [γ ∘ δ], [id_Γ], [⟨⟩_Γ], [p_A] and
     [⟨γ, a⟩_A]; the base type [o] and [A[γ]]; [a[γ]] and [q_A]; the
     unit type [N₁] and its term [tt]; the identity type [I_A(a, b)]
-    and [r(a)]; [Π(A, B)], [λ(b)] and its inverse [λ⁻¹(c)]; [Σ(A, B)],
-    [⟨a, b⟩], [fst c] and [snd c].
+    and [r(a)]; [Π(A, B)], [λ_A(b)] and its inverse [λ⁻¹_B(c)];
+    [Σ(A, B)], [⟨a, b⟩_B], [fst_{A,B} c] and [snd_{A,B} c]. The
+    annotations make every raw term determine its type from its
+    subterms in a given context, as an interpretation that infers the
+    type needs: without them [λ(b)] has no domain, and [fst c] no
+    [Σ(A, B)] to project from, since [Π] and [Σ] need not be injective
+    in a category with families.
     Derivability is given by four partial equivalence relations, one per
     form of equality judgment, defined together:
     [Γ = Γ' ⊢], [Γ ⊢ A = A'], [Δ ⊢ γ = γ' : Γ] and [Γ ⊢ a = a' : A].
@@ -73,11 +78,11 @@ with RTm : Type0 :=
 | rm_q : RTy -> RTm
 | rm_tt : RTm
 | rm_refl : RTm -> RTm
-| rm_lam : RTm -> RTm
-| rm_unlam : RTm -> RTm
-| rm_pair : RTm -> RTm -> RTm
-| rm_fst : RTm -> RTm
-| rm_snd : RTm -> RTm.
+| rm_lam : RTy -> RTm -> RTm
+| rm_unlam : RTy -> RTm -> RTm
+| rm_pair : RTy -> RTm -> RTm -> RTm
+| rm_fst : RTy -> RTy -> RTm -> RTm
+| rm_snd : RTy -> RTy -> RTm -> RTm.
 
 (** [1 · o]. *)
 Definition rc_one_base : RCtx := rc_ext rc_one rt_base.
@@ -170,30 +175,36 @@ with TmEq : RCtx -> RTm -> RTm -> RTy -> Type0 :=
 | me_reflect {Γ A a b c} : TmEq Γ a a A -> TmEq Γ b b A -> TmEq Γ c c (rt_eq A a b) ->
     TmEq Γ a b A
 | me_eq_uip {Γ A a b c} : TmEq Γ c c (rt_eq A a b) -> TmEq Γ c (rm_refl a) (rt_eq A a b)
-| me_lam {Γ A B b b'} : TyEq Γ A A -> TmEq (rc_ext Γ A) b b' B ->
-    TmEq Γ (rm_lam b) (rm_lam b') (rt_pi A B)
-| me_unlam {Γ A B c c'} : TyEq (rc_ext Γ A) B B -> TmEq Γ c c' (rt_pi A B) ->
-    TmEq (rc_ext Γ A) (rm_unlam c) (rm_unlam c') B
-| me_pi_beta {Γ A B b} : TmEq (rc_ext Γ A) b b B -> TmEq (rc_ext Γ A) (rm_unlam (rm_lam b)) b B
-| me_pi_eta {Γ A B c} : TmEq Γ c c (rt_pi A B) -> TmEq Γ (rm_lam (rm_unlam c)) c (rt_pi A B)
+| me_lam {Γ A A' B b b'} : TyEq Γ A A' -> TmEq (rc_ext Γ A) b b' B ->
+    TmEq Γ (rm_lam A b) (rm_lam A' b') (rt_pi A B)
+| me_unlam {Γ A B B' c c'} : TyEq (rc_ext Γ A) B B' -> TmEq Γ c c' (rt_pi A B) ->
+    TmEq (rc_ext Γ A) (rm_unlam B c) (rm_unlam B' c') B
+| me_pi_beta {Γ A B b} : TmEq (rc_ext Γ A) b b B ->
+    TmEq (rc_ext Γ A) (rm_unlam B (rm_lam A b)) b B
+| me_pi_eta {Γ A B c} : TmEq Γ c c (rt_pi A B) ->
+    TmEq Γ (rm_lam A (rm_unlam B c)) c (rt_pi A B)
 | me_lam_sub {Γ Δ A B b γ} : TyEq Γ A A -> TmEq (rc_ext Γ A) b b B -> SubEq Δ γ γ Γ ->
-    TmEq Δ (rm_sub (rm_lam b) γ) (rm_lam (rm_sub b (rs_weak γ A))) (rt_sub (rt_pi A B) γ)
-| me_pair {Γ A B a a' b b'} : TyEq (rc_ext Γ A) B B -> TmEq Γ a a' A ->
-    TmEq Γ b b' (rt_sub B (rs_inst Γ a A)) -> TmEq Γ (rm_pair a b) (rm_pair a' b') (rt_sig A B)
-| me_fst {Γ A B c c'} : TyEq (rc_ext Γ A) B B -> TmEq Γ c c' (rt_sig A B) ->
-    TmEq Γ (rm_fst c) (rm_fst c') A
-| me_snd {Γ A B c c'} : TyEq (rc_ext Γ A) B B -> TmEq Γ c c' (rt_sig A B) ->
-    TmEq Γ (rm_snd c) (rm_snd c') (rt_sub B (rs_inst Γ (rm_fst c) A))
+    TmEq Δ (rm_sub (rm_lam A b) γ) (rm_lam (rt_sub A γ) (rm_sub b (rs_weak γ A)))
+      (rt_sub (rt_pi A B) γ)
+| me_pair {Γ A B B' a a' b b'} : TyEq (rc_ext Γ A) B B' -> TmEq Γ a a' A ->
+    TmEq Γ b b' (rt_sub B (rs_inst Γ a A)) ->
+    TmEq Γ (rm_pair B a b) (rm_pair B' a' b') (rt_sig A B)
+| me_fst {Γ A A' B B' c c'} : TyEq Γ A A' -> TyEq (rc_ext Γ A) B B' ->
+    TmEq Γ c c' (rt_sig A B) -> TmEq Γ (rm_fst A B c) (rm_fst A' B' c') A
+| me_snd {Γ A A' B B' c c'} : TyEq Γ A A' -> TyEq (rc_ext Γ A) B B' ->
+    TmEq Γ c c' (rt_sig A B) ->
+    TmEq Γ (rm_snd A B c) (rm_snd A' B' c') (rt_sub B (rs_inst Γ (rm_fst A B c) A))
 | me_sig_fst_beta {Γ A B a b} : TyEq (rc_ext Γ A) B B -> TmEq Γ a a A ->
-    TmEq Γ b b (rt_sub B (rs_inst Γ a A)) -> TmEq Γ (rm_fst (rm_pair a b)) a A
+    TmEq Γ b b (rt_sub B (rs_inst Γ a A)) -> TmEq Γ (rm_fst A B (rm_pair B a b)) a A
 | me_sig_snd_beta {Γ A B a b} : TyEq (rc_ext Γ A) B B -> TmEq Γ a a A ->
     TmEq Γ b b (rt_sub B (rs_inst Γ a A)) ->
-    TmEq Γ (rm_snd (rm_pair a b)) b (rt_sub B (rs_inst Γ a A))
+    TmEq Γ (rm_snd A B (rm_pair B a b)) b (rt_sub B (rs_inst Γ a A))
 | me_sig_eta {Γ A B c} : TyEq (rc_ext Γ A) B B -> TmEq Γ c c (rt_sig A B) ->
-    TmEq Γ (rm_pair (rm_fst c) (rm_snd c)) c (rt_sig A B)
+    TmEq Γ (rm_pair B (rm_fst A B c) (rm_snd A B c)) c (rt_sig A B)
 | me_pair_sub {Γ Δ A B a b γ} : TyEq (rc_ext Γ A) B B -> TmEq Γ a a A ->
     TmEq Γ b b (rt_sub B (rs_inst Γ a A)) -> SubEq Δ γ γ Γ ->
-    TmEq Δ (rm_sub (rm_pair a b) γ) (rm_pair (rm_sub a γ) (rm_sub b γ)) (rt_sub (rt_sig A B) γ).
+    TmEq Δ (rm_sub (rm_pair B a b) γ)
+      (rm_pair (rt_sub B (rs_weak γ A)) (rm_sub a γ) (rm_sub b γ)) (rt_sub (rt_sig A B) γ).
 
 (** The basic judgments. *)
 Definition CtxWf (Γ : RCtx) : Type0 := CtxEq Γ Γ.
@@ -223,9 +234,9 @@ Example tm_wf_refl_tt
   : TmEq rc_one (rm_refl rm_tt) (rm_refl rm_tt) (rt_eq rt_unit rm_tt rm_tt)
   := me_refl (me_tt ce_one).
 
-(** [1 ⊢ λ(q_o) : Π(o, o[p_o])]. *)
+(** [1 ⊢ λ_o(q_o) : Π(o, o[p_o])]. *)
 Example tm_wf_lam_q
-  : TmEq rc_one (rm_lam (rm_q rt_base)) (rm_lam (rm_q rt_base))
+  : TmEq rc_one (rm_lam rt_base (rm_q rt_base)) (rm_lam rt_base (rm_q rt_base))
       (rt_pi rt_base (rt_sub rt_base (rs_p rt_base)))
   := me_lam te_base (me_q te_base).
 
