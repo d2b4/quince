@@ -37,7 +37,7 @@ headers cite the hint as their route's record.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-29, when S12-13 was fixed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-29, when Connectedness (c) landed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -423,7 +423,7 @@ The theory of the structures whose predicates section 1 defines.
 | Bar induction and the fan theorem: bars on lists, decidable and monotone bar induction, `nat`-graded uniform structures; the fan theorem gives uniform continuity of continuous maps | present | Coq-HoTT `Misc.BarInduction`, `FanTheorem`, `UStructures`, `Spaces.NatSeq.UStructure`, and `Misc.CompactTypes`' section `Uniform_Search` (`nat -> A` uniformly searchable for a searchable `A`); Quince `Topology/UStructure`, `BarInduction`, `BarInductionTypes`, `FanTheorem`, `UniformSearch` |
 | Connectedness (a): connected spaces; continuous images of connected spaces; intervals of `R` connected; path-connected spaces connected | present | Quince `Topology/Connected` (preconnected subsets, joins, images, maps to `Bool`), `IntervalConnected` (intervals by the intermediate value theorem; paths as maps `R -> X`); original, Mathlib `Topology.Connected.Basic`, `PathConnected` for the shapes; owner decision 2026-10-22 |
 | Connectedness (b): quotient topologies and their universal property; connected components | present | Quince `Topology/QuotientTopology` (coinduced and quotient topologies; quotients of preconnected spaces preconnected), `Components` (one universe up, no resizing; equal or disjoint; maps to discrete types factor through them; closedness waits for resizing); original, Mathlib `Topology.Order`, `Connected.Basic` for the shapes; owner decision 2026-10-22 |
-| Connectedness (c): products of connected spaces connected, binary (`ProductTopology`) and indexed (`PiTopology`) | absent | Mathlib `Topology.Connected.Basic` (`IsPreconnected.prod`, `isPreconnected_univ_pi`) for the shapes |
+| Connectedness (c): products of connected spaces connected, binary (`ProductTopology`) and indexed (`PiTopology`) | present | Quince `Topology/ProductConnected` (`preconnected_prod`, `connected_prod`, `preconnected_prod_top`; `preconnected_pi` and `connected_pi` over an index type with decidable paths, by updating one coordinate at a time), `PiTopology`'s `continuous_pi`; original, Mathlib `Topology.Connected.Basic` (`IsPreconnected.prod`, `isPreconnected_univ_pi`) for the shapes |
 
 ## 13. Measure theory (`theories/Measure/`)
 

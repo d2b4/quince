@@ -6,7 +6,9 @@
     generate is the product topology [open_pi]. The evaluations
     [fun f => f i] are continuous ([continuous_eval]), and a filter
     converges to [f] exactly when its image under each evaluation
-    converges to [f i] ([pi_lim_iff]).
+    converges to [f i] ([pi_lim_iff]). A map into the product is
+    continuous when its coordinates are ([continuous_pi]), under
+    [PropResizing].
     As with two factors (ProductTopology), continuity is proved point by
     point: Base's [continuous_base] would need the cylinders' index, a
     universe above the subsets, to fit their universe.
@@ -23,7 +25,7 @@
     4. Examples
 
     Layer: Topology.
-    Dependencies: Space, Base, CompactProductTop, Filter, FilterLimit;
+    Dependencies: Space, Base, Interior, CompactProductTop, Filter, FilterLimit;
     Hierarchy List, Operations, Notations, HPropLattice, Subsets, LatticeHom; HoTT
     Basics, Types, Truncations, Universes.TruncType.
 
@@ -31,7 +33,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType.
 From Quince.Hierarchy Require Import List Operations Notations HPropLattice Subsets LatticeHom.
-From Quince.Topology Require Import Space Base CompactProductTop Filter FilterLimit.
+From Quince.Topology Require Import Space Base Interior CompactProductTop Filter FilterLimit.
 
 Local Open Scope hierarchy_scope.
 
@@ -118,6 +120,23 @@ Section Pi.
   Qed.
 
 End Pi.
+
+(** A map into the product is continuous when its coordinates are. As
+    for two factors (ProductTopology's [continuous_pair]), the preimage
+    of an open is a neighbourhood of each of its points, through the
+    preimage of a meet of cylinders, and so open under [PropResizing]. *)
+
+Theorem continuous_pi `{PropResizing} `{Univalence} {I Z : Type} (X : I -> Type)
+  `{forall i, Open (X i)} `{IsTopology Z} (F : Z -> forall i, X i)
+  (cF : forall i, IsContinuous (fun z => F z i))
+  : @IsContinuous Z (forall i, X i) _ (open_pi X) F.
+Proof.
+  intros W oW. apply open_of_neighborhood. intros z w.
+  refine (Trunc_functor (-1) _ (oW (F z) w)). intros [l [c s]].
+  exists (preimage F (cylinder_meet X l)). refine (_, c, fun z' r => s (F z') r).
+  clear c s. induction l as [| [i [U oU]] l IH]; [exact open_top |].
+  exact (open_meet _ _ (continuous_preimage (IsContinuous := cF i) U oU) IH).
+Qed.
 
 
 (** * 4. Examples *)
