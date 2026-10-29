@@ -21,13 +21,14 @@
     4. Examples
 
     Layer: Measure.
-    Dependencies: VonNeumann, MeasurePlus, L2Inner, LpIntegrable,
-    IntegralLinear, Integrable, IntegralScaling, IndicatorReal,
-    MeasurableReal, Measure, MeasurableMap, Borel, ExtendedReal,
-    SigmaAlgebra; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle, Pow, Sum; Hierarchy Operations,
-    Notations, Orders, HPropLattice, Subsets; HoTT Basics, Types,
-    ExcludedMiddle; Stdlib Setoid, Morphisms, Ring (for [ring_paths]).
+    Dependencies: ExtendedArith, VonNeumann, MeasurePlus, L2Inner,
+    LpIntegrable, IntegralLinear, Integrable, IntegralScaling,
+    IndicatorReal, MeasurableReal, Measure, MeasurableMap, Borel,
+    ExtendedReal, SigmaAlgebra; Numbers Linarith; Reals Axioms, Derived,
+    Ring, Order, Inequalities, Abs, AbsTriangle, Pow, Sum; Hierarchy
+    Operations, Notations, Orders, HPropLattice, Subsets; HoTT Basics,
+    Types, ExcludedMiddle; Stdlib Setoid, Morphisms, Ring (for
+    [ring_paths]).
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -36,9 +37,9 @@ From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Su
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Pow
   Sum.
 From Quince.Numbers Require Import Linarith.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure
-  MeasurableReal IndicatorReal IntegralScaling Integrable IntegralLinear LpIntegrable L2Inner
-  MeasurePlus VonNeumann SimpleFunction.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
+  ExtendedReal Measure MeasurableReal IndicatorReal IntegralScaling Integrable
+  IntegralLinear LpIntegrable L2Inner MeasurePlus VonNeumann SimpleFunction.
 From Stdlib Require Import Setoid Morphisms Ring.
 
 Local Open Scope hierarchy_scope.

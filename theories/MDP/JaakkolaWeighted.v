@@ -29,17 +29,17 @@
 
     Layer: MDP.
     Dependencies: JaakkolaEventually, TsitsiklisNorm, DvoretzkyL2;
-    Probability Filtration, LebesgueExpectation, ProbabilityMeasure;
-    Measure UniformAE, CondExpPosFactor, IntegralScaling,
+    Probability Filtration, LebesgueExpectation, ProbabilityMeasure; Measure
+    ExtendedArith, UniformAE, CondExpPosFactor, IntegralScaling,
     ExtendedScaling, MeasurableExtended, LpSums, CondExpPos, CondExpL2,
     L2Hilbert, LpModule, LpSpace, LpIntegrable, AlmostEverywhere,
     MeasurableReal, Measure, ExtendedSeries, ExtendedReal, Borel,
     MeasurableMap, SigmaAlgebra; Analysis Sequences, LimitAlgebra,
-    ProductDivergent; Numbers Linarith; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs; Hierarchy Operations, Notations, Orders,
-    RangeSum, Projective, FinInduction, FinNat, FinSeq, FinSets;
-    Combinatorics FiniteTypes; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.
+    ProductDivergent; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
+    Inequalities, Abs; Hierarchy Operations, Notations, Orders, RangeSum,
+    Projective, FinInduction, FinNat, FinSeq, FinSets; Combinatorics
+    FiniteTypes; HoTT Basics, Types, Truncations, ExcludedMiddle,
+    Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
@@ -52,9 +52,10 @@ From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra ProductDivergent.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure
-  MeasurableReal AlmostEverywhere LpIntegrable LpSpace LpModule L2Hilbert CondExpL2 CondExpPos LpSums
-  IntegralScaling CondExpPosFactor UniformAE MeasurableExtended ExtendedScaling.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
+  ExtendedReal ExtendedSeries Measure MeasurableReal AlmostEverywhere LpIntegrable LpSpace
+  LpModule L2Hilbert CondExpL2 CondExpPos LpSums IntegralScaling CondExpPosFactor
+  UniformAE MeasurableExtended ExtendedScaling.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Filtration.
 From Quince.MDP Require Import DvoretzkyL2 TsitsiklisNorm JaakkolaEventually.
 

@@ -20,14 +20,13 @@
     4. Bounded functions on a finite measure
 
     Layer: Measure.
-    Dependencies: IntegralLinear, Integrable, IntegralScaling,
-    IntegralAdditive, Integral, SimpleIntegral, SimpleRep,
-    SimpleFunction, MeasurableReal, MeasurableExtended,
-    LebesgueHalfLine, Borel, Measure, SigmaAlgebra, MeasurableMap,
-    ExtendedReal, ExtendedSeries; Numbers Linarith; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs; Hierarchy Operations,
-    Notations, Orders, Subsets, List; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
+    Dependencies: ExtendedArith, IntegralLinear, Integrable,
+    IntegralScaling, IntegralAdditive, Integral, SimpleIntegral, SimpleRep,
+    SimpleFunction, MeasurableReal, MeasurableExtended, LebesgueHalfLine,
+    Borel, Measure, SigmaAlgebra, MeasurableMap, ExtendedReal,
+    ExtendedSeries; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
+    Inequalities, Abs; Hierarchy Operations, Notations, Orders, Subsets,
+    List; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -35,9 +34,10 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Orders Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries
-  Measure LebesgueHalfLine MeasurableReal MeasurableExtended SimpleFunction SimpleIntegral
-  SimpleRep Integral IntegralAdditive IntegralScaling Integrable IntegralLinear.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
+  ExtendedReal ExtendedSeries Measure LebesgueHalfLine MeasurableReal MeasurableExtended
+  SimpleFunction SimpleIntegral SimpleRep Integral IntegralAdditive IntegralScaling
+  Integrable IntegralLinear.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

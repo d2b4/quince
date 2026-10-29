@@ -22,13 +22,13 @@
     3. Examples
 
     Layer: Measure.
-    Dependencies: LebesgueBorel, LebesgueOuter, LebesgueInterval,
-    OuterMeasure, IntervalLength, Measure, Borel, SigmaAlgebra,
-    ExtendedReal, ExtendedSeries, ExtendedSup; Analysis Sequences,
-    AbsoluteSeries, RobbinsSiegmundPath; Topology Space, Metric, RealMetric;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Abs, Dist, Sum; Hierarchy Operations, Notations, Orders, Subsets,
-    Projective; HoTT Basics, Types, Truncations, ExcludedMiddle,
+    Dependencies: ExtendedArith, LebesgueBorel, LebesgueOuter,
+    LebesgueInterval, OuterMeasure, IntervalLength, Measure, Borel,
+    SigmaAlgebra, ExtendedReal, ExtendedSeries, ExtendedSup; Analysis
+    Sequences, AbsoluteSeries, RobbinsSiegmundPath; Topology Space, Metric,
+    RealMetric; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
+    Inequalities, Abs, Dist, Sum; Hierarchy Operations, Notations, Orders,
+    Subsets, Projective; HoTT Basics, Types, Truncations, ExcludedMiddle,
     Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
@@ -39,8 +39,9 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences AbsoluteSeries RobbinsSiegmundPath.
 From Quince.Topology Require Import Space Metric RealMetric.
-From Quince.Measure Require Import IntervalLength OuterMeasure ExtendedReal ExtendedSeries
-  ExtendedSup LebesgueOuter LebesgueInterval SigmaAlgebra Borel Measure LebesgueBorel.
+From Quince.Measure Require Import ExtendedArith IntervalLength OuterMeasure ExtendedReal
+  ExtendedSeries ExtendedSup LebesgueOuter LebesgueInterval SigmaAlgebra Borel Measure
+  LebesgueBorel.
 
 Local Open Scope hierarchy_scope.
 
@@ -85,12 +86,6 @@ End Unions.
 Section Approx.
 
   Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
-
-  (** A cancellation in [[0, ∞]]. *)
-  Lemma ennreal_le_cancel_fin (r e : R) (hr : 0 ≤ r) (he : 0 ≤ e) (hre : 0 ≤ r + e)
-    (x : ennreal) (h : fin r hr + x ≤ fin (r + e) hre)
-    : x ≤ fin e he.
-  Proof. destruct x as [[y hy] | []]; cbn in *. 1: linarith. destruct h. Qed.
 
   (** The union [G] of a cover of [A] by open intervals of total length
       at most [r + e], for [λ(A) = r], exceeds [A] by at most [e]. *)

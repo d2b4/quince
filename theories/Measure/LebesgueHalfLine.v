@@ -19,12 +19,12 @@
     3. Half-lines measurable
 
     Layer: Measure.
-    Dependencies: LebesgueOuter, Caratheodory, ExtendedSeries,
-    ExtendedSup, ExtendedReal, OuterMeasure, IntervalLength; Numbers
-    Linarith; Analysis Sequences; Reals Axioms, Derived, Ring, Order,
-    Inequalities, MinMax, Sum; Hierarchy Operations, Notations, Orders,
-    RangeSum, HPropLattice, CompleteLattice, Subsets, Projective; HoTT
-    Basics, Types, Truncations, Universes.TruncType, ExcludedMiddle.
+    Dependencies: ExtendedArith, LebesgueOuter, Caratheodory,
+    ExtendedSeries, ExtendedSup, ExtendedReal, OuterMeasure, IntervalLength;
+    Numbers Linarith; Analysis Sequences; Reals Axioms, Derived, Ring,
+    Order, Inequalities, MinMax, Sum; Hierarchy Operations, Notations,
+    Orders, RangeSum, HPropLattice, CompleteLattice, Subsets, Projective;
+    HoTT Basics, Types, Truncations, Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -34,8 +34,8 @@ From Quince.Hierarchy Require Import Operations Notations Orders RangeSum
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Sum.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
-From Quince.Measure Require Import IntervalLength OuterMeasure ExtendedReal ExtendedSup
-  ExtendedSeries Caratheodory LebesgueOuter.
+From Quince.Measure Require Import ExtendedArith IntervalLength OuterMeasure ExtendedReal
+  ExtendedSup ExtendedSeries Caratheodory LebesgueOuter.
 
 Local Open Scope hierarchy_scope.
 
@@ -47,23 +47,6 @@ Proof.
   - rewrite (Rmin_left _ _ p), (Rmax_right _ _ p). reflexivity.
   - pose proof (Rlt_le_incl _ _ p) as q.
     rewrite (Rmin_right _ _ q), (Rmax_left _ _ q). ring_paths.
-Qed.
-
-(** What is below [a] plus every positive real is below [a]. *)
-Lemma ennreal_le_of_le_plus (x : ennreal) (a : R) (ha : 0 ≤ a)
-  (h : forall eps, 0 < eps -> x ≤ of_real (a + eps + eps))
-  : x ≤ fin a ha.
-Proof.
-  assert (pos : forall eps, 0 < eps -> 0 ≤ a + eps + eps).
-  { intros eps pe. pose proof (Rlt_le_incl _ _ pe). linarith. }
-  destruct x as [[y hy] | []].
-  - change (y ≤ a). apply Rle_of_le_plus. intros eps pe.
-    pose proof (h (eps / 2) (Rhalf_pos _ pe)) as hl.
-    rewrite (of_real_fin _ (pos _ (Rhalf_pos _ pe))) in hl.
-    change (y ≤ a + eps / 2 + eps / 2) in hl.
-    refine (transport (fun w => y ≤ w) _ hl).
-    refine (_ @ ap (plus a) (Rhalf_sum eps)). ring_paths.
-  - pose proof (h 1 Rlt_0_1) as hl. rewrite (of_real_fin _ (pos _ Rlt_0_1)) in hl. destruct hl.
 Qed.
 
 Section HalfLine.

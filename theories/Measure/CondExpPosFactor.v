@@ -28,10 +28,10 @@
     3. The factor
 
     Layer: Measure.
-    Dependencies: CondExpPos, IteratedIntegral, AlmostEverywhere,
-    IntegralScaling, IntegralAdditive, Integral, SimpleStandard,
-    SimpleRep, SimpleApproximation, SimpleIntegral, SimpleFunction,
-    ExtendedSets, SigmaFinite, ExtendedSup, ExtendedSeries,
+    Dependencies: ExtendedArith, CondExpPos, IteratedIntegral,
+    AlmostEverywhere, IntegralScaling, IntegralAdditive, Integral,
+    SimpleStandard, SimpleRep, SimpleApproximation, SimpleIntegral,
+    SimpleFunction, ExtendedSets, SigmaFinite, ExtendedSup, ExtendedSeries,
     ExtendedScaling, MeasurableExtended, Measure, Borel, MeasurableMap,
     SigmaAlgebra, ExtendedReal; Reals Axioms; Hierarchy Operations,
     Notations, Orders, List; HoTT Basics, Types, Truncations,
@@ -43,9 +43,11 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Orders.
 From Quince.Reals Require Import Axioms.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure MeasurableExtended
-  SimpleFunction SimpleIntegral SimpleApproximation SimpleRep SimpleStandard Integral IntegralAdditive
-  IntegralScaling AlmostEverywhere ExtendedSup ExtendedSeries ExtendedScaling ExtendedSets SigmaFinite IteratedIntegral CondExpPos.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
+  ExtendedReal Measure MeasurableExtended SimpleFunction SimpleIntegral
+  SimpleApproximation SimpleRep SimpleStandard Integral IntegralAdditive IntegralScaling
+  AlmostEverywhere ExtendedSup ExtendedSeries ExtendedScaling ExtendedSets SigmaFinite
+  IteratedIntegral CondExpPos.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

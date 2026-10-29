@@ -19,13 +19,13 @@
     2. The monotone convergence theorem
 
     Layer: Measure.
-    Dependencies: SimpleRep, SimpleIntegral, ExtendedScaling,
+    Dependencies: ExtendedArith, SimpleRep, SimpleIntegral, ExtendedScaling,
     ExtendedSupSet, MeasurableExtended, MeasureLimits, Measure,
-    SigmaAlgebra, MeasurableMap, ExtendedReal, ExtendedSup,
-    ExtendedSeries; Numbers Linarith; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Archimedean; Hierarchy Operations, Notations,
-    Orders, HPropLattice, CompleteLattice, Subsets, List; HoTT Basics,
-    Types, Truncations, ExcludedMiddle.
+    SigmaAlgebra, MeasurableMap, ExtendedReal, ExtendedSup, ExtendedSeries;
+    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
+    Archimedean; Hierarchy Operations, Notations, Orders, HPropLattice,
+    CompleteLattice, Subsets, List; HoTT Basics, Types, Truncations,
+    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -34,7 +34,7 @@ From Quince.Hierarchy Require Import List Operations Notations Orders
   HPropLattice CompleteLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap ExtendedReal ExtendedSup
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap ExtendedReal ExtendedSup
   ExtendedSeries ExtendedSupSet ExtendedScaling Measure MeasureLimits MeasurableExtended
   SimpleIntegral SimpleRep.
 

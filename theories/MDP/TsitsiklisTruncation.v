@@ -29,19 +29,18 @@
     3. Examples
 
     Layer: MDP.
-    Dependencies: TsitsiklisLemma1, DvoretzkyAS, DvoretzkyL2;
-    Probability BelowLevel, Filtration, LebesgueExpectation,
-    ProbabilityMeasure; Measure CondExpPosExists, CondExpPos,
-    CondExpTower, CondExpL2, L2Hilbert, LpSpace, LpSums, LpIntegrable,
-    IntegrableFinite, IntegrableSets, IntegralLinear, IntegralScaling,
-    IndicatorReal, ExtendedSets, AELimit, AlmostEverywhere,
-    SimpleIntegral, MeasurableExtended, MeasurableReal, ExtendedSeries,
-    ExtendedReal, Measure, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    ProductDivergent, Sequences; Numbers Linarith; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs, MinMax; Hierarchy
-    Operations, Notations, Orders, HPropLattice, Subsets, RangeSum,
-    Projective; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Colimits.Quotient, Spaces.Nat.
+    Dependencies: TsitsiklisLemma1, DvoretzkyAS, DvoretzkyL2; Probability
+    BelowLevel, Filtration, LebesgueExpectation, ProbabilityMeasure; Measure
+    ExtendedArith, CondExpPosExists, CondExpPos, CondExpTower, CondExpL2,
+    L2Hilbert, LpSpace, LpSums, LpIntegrable, IntegrableFinite,
+    IntegrableSets, IntegralLinear, IntegralScaling, IndicatorReal,
+    ExtendedSets, AELimit, AlmostEverywhere, SimpleIntegral,
+    MeasurableExtended, MeasurableReal, ExtendedSeries, ExtendedReal,
+    Measure, Borel, MeasurableMap, SigmaAlgebra; Analysis ProductDivergent,
+    Sequences; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
+    Inequalities, Abs, MinMax; Hierarchy Operations, Notations, Orders,
+    HPropLattice, Subsets, RangeSum, Projective; HoTT Basics, Types,
+    Truncations, ExcludedMiddle, Colimits.Quotient, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
@@ -53,9 +52,10 @@ From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Su
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences ProductDivergent.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure
-  MeasurableReal MeasurableExtended SimpleIntegral AlmostEverywhere AELimit IndicatorReal LpIntegrable
-  LpSpace L2Hilbert CondExpL2 CondExpTower CondExpPos CondExpPosExists IntegrableSets LpSums ExtendedSets
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
+  ExtendedReal ExtendedSeries Measure MeasurableReal MeasurableExtended SimpleIntegral
+  AlmostEverywhere AELimit IndicatorReal LpIntegrable LpSpace L2Hilbert CondExpL2
+  CondExpTower CondExpPos CondExpPosExists IntegrableSets LpSums ExtendedSets
   IntegrableFinite IntegralScaling IntegralLinear.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Filtration BelowLevel.
 From Quince.MDP Require Import DvoretzkyL2 DvoretzkyAS TsitsiklisLemma1.

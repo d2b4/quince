@@ -117,6 +117,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Measure/SigmaFiniteWeight.v` | original over `Measure/SigmaFinite`, `DisjointDifferences` and `WithDensity` [109] |
 | `theories/Measure/RadonNikodym.v` | original over `Measure/LebesgueDecompositionFinite` and `SigmaFiniteWeight` [110] |
 | `theories/Measure/RadonNikodymUnique.v` | original over `Measure/WithDensity` and `IntegrableSets` [111] |
+| `theories/Measure/ExtendedArith.v` | original over `Measure/ExtendedReal` and `ExtendedSeries` [112] |
 
 Notes:
 
@@ -231,3 +232,4 @@ Notes:
 109. (a positive measurable weight constant on the disjoint differences of an exhaustion, `2⁻⁽ᵏ⁺¹⁾ / (1 + μ(D k))` on `D k`, with `∫ w dμ ≤ 1`; the piece of a point a function, its index type being a proposition; sets null for `w μ` null for `μ`; replaces the gluing in the σ-finite step of Axler (2020), 9.36, p. 273)
 110. (restated: Axler's 9.35 and 9.36 take a complex `ν`; here a finite positive `ν` and σ-finite `μ`; the decomposition from the finite one against `w μ`, the density `w h`; `abs_cont` and `mutually_singular` after Axler's 9.32 and 9.28, pp. 270 and 268)
 111. (two non-negative densities giving the same finite measure equal almost everywhere, through `ae_eq_of_sets`, without σ-finiteness; two decompositions of a finite `ν` with the same singular part, then the same density by cancelling it in `[0, ∞]`; Axler (2020), 9.34 and the uniqueness in 9.35, pp. 270–271, which subtract signed measures instead)
+112. (the order of `[0, ∞]` total; right-hand laws of `+` and `·`; cancelling a finite term; partial sums of a sum and of a constant multiple; `of_real` at `0` and `1`, on non-positive reals, reflecting the order, injective and scaling; below `a` plus every `ε > 0`; gathered on 2026-10-29 by the fix of S13-8 from `SimpleRep`, `SimpleIntegral`, `SimpleFunction`, `IntegralAE`, `IntegralScaling`, `ExtendedToReal`, `ExtendedScaling`, `ExtendedIncreasing`, `MeasurableExtended`, `MeasurePlus`, `MeasureScale`, `LebesgueHalfLine`, `HahnKolmogorov`, `HahnKolmogorovUnique`, `IntervalApprox` and `RadonNikodymUnique`, where each was first proved)

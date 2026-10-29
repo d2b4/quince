@@ -19,14 +19,14 @@
     2. Integrals against a measure with a density
 
     Layer: Measure.
-    Dependencies: ExtendedToReal, IndicatorReal, LebesgueHalfLine,
-    Integrable, IntegralScaling, IntegralAdditive, Integral,
-    SimpleStandard, SimpleRep, SimpleIntegral, SimpleFunction,
+    Dependencies: ExtendedArith, ExtendedToReal, IndicatorReal,
+    LebesgueHalfLine, Integrable, IntegralScaling, IntegralAdditive,
+    Integral, SimpleStandard, SimpleRep, SimpleIntegral, SimpleFunction,
     SimpleApproximation, MeasurableExtended, MeasurableReal, Measure,
     FiniteMeasure, Borel, SigmaAlgebra, MeasurableMap, ExtendedScaling,
-    ExtendedReal, ExtendedSup, ExtendedSeries; Analysis Sequences;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Abs, AbsTriangle; Hierarchy Operations, Notations, Orders, RangeSum,
+    ExtendedReal, ExtendedSup, ExtendedSeries; Analysis Sequences; Numbers
+    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
+    AbsTriangle; Hierarchy Operations, Notations, Orders, RangeSum,
     HPropLattice, CompleteLattice, Subsets, List; HoTT Basics, Types,
     Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
@@ -39,10 +39,11 @@ From Quince.Hierarchy Require Import List Operations Notations Orders RangeSum
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel FiniteMeasure ExtendedReal
-  ExtendedSup ExtendedSeries ExtendedScaling Measure MeasurableReal MeasurableExtended
-  SimpleFunction SimpleApproximation SimpleIntegral SimpleRep SimpleStandard Integral
-  IntegralAdditive IntegralScaling Integrable IndicatorReal LebesgueHalfLine ExtendedToReal.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
+  FiniteMeasure ExtendedReal ExtendedSup ExtendedSeries ExtendedScaling Measure
+  MeasurableReal MeasurableExtended SimpleFunction SimpleApproximation SimpleIntegral
+  SimpleRep SimpleStandard Integral IntegralAdditive IntegralScaling Integrable
+  IndicatorReal LebesgueHalfLine ExtendedToReal.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

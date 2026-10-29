@@ -14,12 +14,12 @@
     3. Scaling, restriction and concatenation
 
     Layer: Measure.
-    Dependencies: SimpleIntegral, SimpleApproximation, SimpleFunction,
-    MeasurableExtended, MeasurableReal, RealDense, SigmaAlgebra, Borel,
-    MeasurableMap, ExtendedReal, ExtendedSeries; Reals Axioms, Derived,
-    Order, Inequalities, MinMax; Hierarchy Operations, Notations,
-    Orders, HPropLattice, CompleteLattice, Subsets, List; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
+    Dependencies: ExtendedArith, SimpleIntegral, SimpleApproximation,
+    SimpleFunction, MeasurableExtended, MeasurableReal, RealDense,
+    SigmaAlgebra, Borel, MeasurableMap, ExtendedReal, ExtendedSeries; Reals
+    Axioms, Derived, Order, Inequalities, MinMax; Hierarchy Operations,
+    Notations, Orders, HPropLattice, CompleteLattice, Subsets, List; HoTT
+    Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -28,7 +28,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
 From Quince.Hierarchy Require Import List Operations Notations Orders
   HPropLattice CompleteLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax.
-From Quince.Measure Require Import SigmaAlgebra Borel MeasurableMap ExtendedReal
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra Borel MeasurableMap ExtendedReal
   ExtendedSeries RealDense MeasurableReal MeasurableExtended SimpleFunction
   SimpleApproximation SimpleIntegral.
 
@@ -108,21 +108,6 @@ Section Representations.
   Qed.
 
   (** * 2. Comparison sets *)
-
-  Lemma ennreal_not_le (a b : ennreal) (n : ~ (a ≤ b)) : b ≤ a.
-  Proof.
-    destruct a as [x | []], b as [y | []].
-    - destruct (Rle_lt_dec x.1 y.1) as [l | l]; [elim (n l) | exact (Rlt_le_incl _ _ l)].
-    - elim (n tt).
-    - exact tt.
-    - elim (n tt).
-  Qed.
-
-  Lemma of_real_nonpos (q : R) (p : q ≤ 0) : of_real q = 0.
-  Proof.
-    unfold of_real. destruct (Rle_lt_dec q 0) as [_ | l]; [reflexivity |].
-    elim (Rlt_not_le _ _ l p).
-  Qed.
 
   Lemma measurable_below_real (h : X -> ennreal) `{!IsMeasurableMap h} (q : R)
     : is_measurable (fun x => Build_HProp (~ (of_real q ≤ h x))).

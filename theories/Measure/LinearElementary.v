@@ -25,17 +25,16 @@
     4. Invertible matrices
 
     Layer: Measure.
-    Dependencies: LinearUpper, LinearChange, MeasureScale,
+    Dependencies: ExtendedArith, LinearUpper, LinearChange, MeasureScale,
     LebesgueVecInvariant, VecBoxUnique, LebesgueVec, VecSigma, Measure,
     MeasurableMap, ExtendedSeries, ExtendedReal, SigmaAlgebra; Topology
-    CompactBox; LinearAlgebra ElementaryFactor, ElementaryDet,
-    ClearColumn, RowSwitch, DetMult, LinearMap, BackSubstitution,
-    Determinant, PermSum; Algebra SymmetricGroup, FreeModule, Matrix,
-    MatrixRing; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
-    AbsTriangle;
-    Hierarchy Fin, FinNat, Operations, Notations, Subsets, Projective,
-    List; HoTT Basics, Types, ExcludedMiddle, Spaces.Nat.Core; Stdlib
-    Setoid, Morphisms, Ring, Field (for [field_paths]).
+    CompactBox; LinearAlgebra ElementaryFactor, ElementaryDet, ClearColumn,
+    RowSwitch, DetMult, LinearMap, BackSubstitution, Determinant, PermSum;
+    Algebra SymmetricGroup, FreeModule, Matrix, MatrixRing; Reals Axioms,
+    Derived, Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy Fin,
+    FinNat, Operations, Notations, Subsets, Projective, List; HoTT Basics,
+    Types, ExcludedMiddle, Spaces.Nat.Core; Stdlib Setoid, Morphisms, Ring,
+    Field (for [field_paths]).
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -46,9 +45,9 @@ From Quince.Algebra Require Import SymmetricGroup FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import PermSum Determinant BackSubstitution RowSwitch ClearColumn
   ElementaryDet ElementaryFactor DetMult LinearMap.
 From Quince.Topology Require Import CompactBox.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap ExtendedReal ExtendedSeries Measure
-  ChangeOfVariables VecSigma LebesgueVec VecBoxUnique LebesgueVecInvariant MeasureScale LinearChange
-  LinearUpper.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap ExtendedReal
+  ExtendedSeries Measure ChangeOfVariables VecSigma LebesgueVec VecBoxUnique
+  LebesgueVecInvariant MeasureScale LinearChange LinearUpper.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.

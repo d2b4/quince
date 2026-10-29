@@ -17,14 +17,14 @@
     4. A zero [Lᵖ] norm
 
     Layer: Measure.
-    Dependencies: AlmostEverywhere, LpIntegrable, Integrable,
-    IntegralScaling, Integral, SimpleRep, SimpleIntegral,
-    SimpleFunction, MeasurableExtended, MeasurableReal, MeasureLimits,
-    Measure, Borel, MeasurableMap, SigmaAlgebra, ExtendedReal,
-    ExtendedSeries; Analysis RealPower; Numbers Linarith; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs, Archimedean; Hierarchy
-    Operations, Notations, Orders, HPropLattice, CompleteLattice,
-    Subsets, List; HoTT Basics, Types, Truncations, ExcludedMiddle.
+    Dependencies: ExtendedArith, AlmostEverywhere, LpIntegrable, Integrable,
+    IntegralScaling, Integral, SimpleRep, SimpleIntegral, SimpleFunction,
+    MeasurableExtended, MeasurableReal, MeasureLimits, Measure, Borel,
+    MeasurableMap, SigmaAlgebra, ExtendedReal, ExtendedSeries; Analysis
+    RealPower; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
+    Inequalities, Abs, Archimedean; Hierarchy Operations, Notations, Orders,
+    HPropLattice, CompleteLattice, Subsets, List; HoTT Basics, Types,
+    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -34,37 +34,16 @@ From Quince.Hierarchy Require Import List Operations Notations Orders
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import RealPower.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries
-  Measure MeasureLimits MeasurableReal MeasurableExtended SimpleFunction SimpleIntegral SimpleRep
-  Integral IntegralScaling Integrable LpIntegrable AlmostEverywhere.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
+  ExtendedReal ExtendedSeries Measure MeasureLimits MeasurableReal MeasurableExtended
+  SimpleFunction SimpleIntegral SimpleRep Integral IntegralScaling Integrable LpIntegrable
+  AlmostEverywhere.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
-
-Lemma ennreal_le_of_not_le (a : ennreal) (t : nonneg_real) (n : ~ (a ≤ inl t)) : inl t ≤ a.
-Proof.
-  destruct a as [s | []].
-  - destruct (Rle_lt_dec s.1 t.1) as [l | l]; [destruct (n l) | exact (Rlt_le_incl _ _ l)].
-  - exact tt.
-Qed.
-
-Lemma ennreal_mult_pos_zero (t : nonneg_real) (ht : 0 < t.1) (a : ennreal) (h : inl t * a ≤ 0)
-  : a = 0.
-Proof.
-  destruct a as [[s hs] | []].
-  - destruct (Rle_lt_dec s 0) as [l | l].
-    + exact (path_fin s 0 hs _ (Rle_antisym _ _ l hs)).
-    + destruct (mult_pos_le_zero _ _ ht l h).
-  - cbn in h. unfold scale_infty in h. destruct (Rle_lt_dec t.1 0) as [l | l].
-    + destruct (Rlt_not_le _ _ ht l).
-    + destruct h.
-Qed.
-
-Lemma of_real_eq_zero (y : R) (hy : 0 ≤ y) (e : of_real y = 0) : y = 0.
-Proof. exact (fin_inj y 0 hy _ ((of_real_fin y hy)^ @ e)). Qed.
 
 Section IntegralAE.
 
@@ -91,7 +70,7 @@ Section IntegralAE.
     assert (hv : forall x, srep_value ((t, A) :: nil) x ≤ f x).
     { intros x. cbn [srep_value]. rewrite ennreal_plus_zero_r.
       destruct (LEM (A x) _) as [a | a].
-      - rewrite (indicator_in A x a), ennreal_mult_one_r. exact (ennreal_le_of_not_le _ _ a).
+      - rewrite (indicator_in A x a), ennreal_mult_one_r. exact (ennreal_not_le _ _ a).
       - rewrite (indicator_out A x a), ennreal_mult_zero_r. exact (zero_le _). }
     refine (transitivity _ (le_lintegral mu f ((t, A) :: nil) (mA, tt) hv)).
     unfold srep_integral. cbn [srep_integral_on]. rewrite ennreal_plus_zero_r.

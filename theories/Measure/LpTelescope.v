@@ -23,15 +23,16 @@
     2. The limit of a telescoping sequence
 
     Layer: Measure.
-    Dependencies: LpSums, AELimit, Minkowski, LpIntegrable, IntegralAE,
-    AlmostEverywhere, DominatedConvergence, Integrable, Integral,
-    MeasurableExtended, MeasurableReal, ExtendedSup, ExtendedSeries,
-    Measure, Borel, MeasurableMap, SigmaAlgebra, ExtendedReal; Analysis
-    RealPower, Sequences, CauchyComplete, LimitAlgebra, LimitOrder,
-    AbsoluteSeries, MonotoneConvergence; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, AbsTriangle, Dist, Completeness;
-    Hierarchy Operations, Notations, Orders, RangeSum; HoTT
-    Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.
+    Dependencies: ExtendedArith, LpSums, AELimit, Minkowski, LpIntegrable,
+    IntegralAE, AlmostEverywhere, DominatedConvergence, Integrable,
+    Integral, MeasurableExtended, MeasurableReal, ExtendedSup,
+    ExtendedSeries, Measure, Borel, MeasurableMap, SigmaAlgebra,
+    ExtendedReal; Analysis RealPower, Sequences, CauchyComplete,
+    LimitAlgebra, LimitOrder, AbsoluteSeries, MonotoneConvergence; Numbers
+    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
+    AbsTriangle, Dist, Completeness; Hierarchy Operations, Notations,
+    Orders, RangeSum; HoTT Basics, Types, Truncations, ExcludedMiddle,
+    Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
@@ -43,9 +44,10 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsT
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import RealPower Sequences CauchyComplete LimitAlgebra LimitOrder
   AbsoluteSeries MonotoneConvergence.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries
-  ExtendedSup Measure MeasurableReal MeasurableExtended Integral Integrable DominatedConvergence
-  LpIntegrable Minkowski AlmostEverywhere IntegralAE AELimit LpSums.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
+  ExtendedReal ExtendedSeries ExtendedSup Measure MeasurableReal MeasurableExtended
+  Integral Integrable DominatedConvergence LpIntegrable Minkowski AlmostEverywhere
+  IntegralAE AELimit LpSums.
 
 Local Open Scope hierarchy_scope.
 

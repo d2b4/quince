@@ -20,10 +20,10 @@
     4. Monotonicity in the value
 
     Layer: Measure.
-    Dependencies: Measure, SigmaAlgebra, ExtendedReal, ExtendedSeries;
-    Reals Axioms, Order; Hierarchy Operations, Notations, Orders,
-    Monoid, Lattice, HPropLattice, CompleteLattice, Subsets, List; HoTT
-    Basics, Types, Truncations, ExcludedMiddle.
+    Dependencies: ExtendedArith, Measure, SigmaAlgebra, ExtendedReal,
+    ExtendedSeries; Reals Axioms, Order; Hierarchy Operations, Notations,
+    Orders, Monoid, Lattice, HPropLattice, CompleteLattice, Subsets, List;
+    HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -31,7 +31,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations Lattice Orders
   Monoid HPropLattice CompleteLattice Subsets.
 From Quince.Reals Require Import Axioms Order.
-From Quince.Measure Require Import SigmaAlgebra ExtendedReal ExtendedSeries Measure.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra ExtendedReal ExtendedSeries Measure.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
@@ -96,22 +96,6 @@ Example srep_value_nil `{ExcludedMiddle} {X : Type} (x : X) : srep_value (nil : 
   := idpath.
 
 (** Rearrangements in [[0, ∞]]. *)
-
-Lemma ennreal_plus_zero_r (a : ennreal) : a + 0 = a.
-Proof. exact (ennreal_plus_comm _ _ @ ennreal_plus_zero_l a). Qed.
-
-Lemma ennreal_mult_zero_r (a : ennreal) : a * 0 = 0.
-Proof. exact (ennreal_mult_comm _ _ @ ennreal_mult_zero_l a). Qed.
-
-Lemma ennreal_mult_one_r (a : ennreal) : a * 1 = a.
-Proof. exact (ennreal_mult_comm _ _ @ ennreal_mult_one_l a). Qed.
-
-Lemma ennreal_mult_plus_distr_r (a b c : ennreal) : (a + b) * c = a * c + b * c.
-Proof.
-  rewrite ennreal_mult_comm, ennreal_mult_plus_distr_l, (ennreal_mult_comm c a),
-    (ennreal_mult_comm c b).
-  reflexivity.
-Qed.
 
 Lemma ennreal_split_mult (b m1 m2 s1 s2 : ennreal)
   : b * (m1 + m2) + (s1 + s2) = (b * m1 + s1) + (b * m2 + s2).

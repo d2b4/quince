@@ -18,14 +18,13 @@
     2. The real value of a finite element
 
     Layer: Measure.
-    Dependencies: IntegralAdditive, Integral, SimpleStandard, SimpleRep,
-    SimpleIntegral, SimpleApproximation, SimpleFunction, MeasurableReal,
-    MeasurableExtended, ExtendedScaling, Measure, SigmaAlgebra,
-    MeasurableMap, ExtendedReal, ExtendedSup, ExtendedSeries; Numbers
-    Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities; Hierarchy Operations,
-    Notations, Orders; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
+    Dependencies: ExtendedArith, IntegralAdditive, Integral, SimpleStandard,
+    SimpleRep, SimpleIntegral, SimpleApproximation, SimpleFunction,
+    MeasurableReal, MeasurableExtended, ExtendedScaling, Measure,
+    SigmaAlgebra, MeasurableMap, ExtendedReal, ExtendedSup, ExtendedSeries;
+    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities;
+    Hierarchy Operations, Notations, Orders; HoTT Basics, Types,
+    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -33,7 +32,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap ExtendedReal ExtendedSup
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap ExtendedReal ExtendedSup
   ExtendedSeries ExtendedScaling Measure MeasurableReal MeasurableExtended SimpleFunction
   SimpleApproximation SimpleIntegral SimpleRep SimpleStandard Integral IntegralAdditive.
 
@@ -42,17 +41,6 @@ Local Open Scope hierarchy_scope.
 #[local] Existing Instance measurable_ennreal.
 
 (** * 1. Finite multiples of the integral *)
-
-(** A finite multiple of [of_real y], for any real [y]. *)
-Lemma of_real_scale (c : nonneg_real) (y : R) : of_real (c.1 * y) = inl c * of_real y.
-Proof.
-  destruct c as [c hc]. destruct (Rle_lt_dec y 0) as [l | l].
-  - rewrite (of_real_nonpos y l), ennreal_mult_zero_r.
-    apply of_real_nonpos. cbn. assert (e : c * 0 = 0) by ring_paths.
-    rewrite <- e. exact (Rmult_le_compat_l _ _ _ hc l).
-  - rewrite (of_real_fin y (Rlt_le_incl _ _ l)).
-    exact (of_real_fin _ (Rmult_le_pos _ _ hc (Rlt_le_incl _ _ l))).
-Qed.
 
 Example of_real_scale_zero (c : nonneg_real) : of_real (c.1 * 0) = inl c * 0.
 Proof. rewrite (of_real_scale c 0). apply ap. exact of_real_zero. Qed.

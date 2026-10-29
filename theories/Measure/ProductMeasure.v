@@ -22,22 +22,23 @@
     3. Rectangles
 
     Layer: Measure.
-    Dependencies: SigmaAlgebra, SigmaGenerated, MeasurableMap, Borel,
-    FiniteMeasure, ExtendedReal, ExtendedSup, ExtendedSeries, Measure,
-    MeasurableExtended, SimpleIntegral, Integral, IntegralAdditive,
-    IntegralScaling, ExtendedToReal, WithDensity, ProductSigma,
-    SectionMeasure; Reals Axioms; Hierarchy Operations, Notations,
-    HPropLattice, Subsets, RangeSum; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
+    Dependencies: ExtendedArith, SigmaAlgebra, SigmaGenerated,
+    MeasurableMap, Borel, FiniteMeasure, ExtendedReal, ExtendedSup,
+    ExtendedSeries, Measure, MeasurableExtended, SimpleIntegral, Integral,
+    IntegralAdditive, IntegralScaling, ExtendedToReal, WithDensity,
+    ProductSigma, SectionMeasure; Reals Axioms; Hierarchy Operations,
+    Notations, HPropLattice, Subsets, RangeSum; HoTT Basics, Types,
+    Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets RangeSum.
 From Quince.Reals Require Import Axioms.
-From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Borel FiniteMeasure
-  ExtendedReal ExtendedSup ExtendedSeries Measure MeasurableExtended SimpleIntegral Integral
-  IntegralAdditive IntegralScaling ExtendedToReal WithDensity ProductSigma SectionMeasure.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra SigmaGenerated MeasurableMap
+  Borel FiniteMeasure ExtendedReal ExtendedSup ExtendedSeries Measure MeasurableExtended
+  SimpleIntegral Integral IntegralAdditive IntegralScaling ExtendedToReal WithDensity
+  ProductSigma SectionMeasure.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

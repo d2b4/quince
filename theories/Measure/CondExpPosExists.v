@@ -25,17 +25,17 @@
     3. Existence
 
     Layer: Measure.
-    Dependencies: ExtendedSets, CondExpL1Exists, SimpleApproximation,
-    LebesgueHalfLine, DominatedConvergence, IntegrableSets, CondExpSets,
-    IntegralAE, AlmostEverywhere, IndicatorReal, LpIntegrable, L2Inner,
-    LpSums, IntegralLinear, Integrable, IntegralScaling,
-    IntegralAdditive, Integral, ExtendedToReal, ExtendedScaling,
-    SimpleRep, SimpleIntegral, SimpleFunction, MeasurableExtended,
-    MeasurableReal, Measure, ExtendedSeries, Borel, MeasurableMap,
-    SigmaAlgebra, ExtendedSup, ExtendedReal; Numbers Linarith; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle,
-    MinMax; Hierarchy Operations, Notations, Orders, Projective; HoTT
-    Basics, Types, Truncations, ExcludedMiddle.
+    Dependencies: ExtendedArith, ExtendedSets, CondExpL1Exists,
+    SimpleApproximation, LebesgueHalfLine, DominatedConvergence,
+    IntegrableSets, CondExpSets, IntegralAE, AlmostEverywhere,
+    IndicatorReal, LpIntegrable, L2Inner, LpSums, IntegralLinear,
+    Integrable, IntegralScaling, IntegralAdditive, Integral, ExtendedToReal,
+    ExtendedScaling, SimpleRep, SimpleIntegral, SimpleFunction,
+    MeasurableExtended, MeasurableReal, Measure, ExtendedSeries, Borel,
+    MeasurableMap, SigmaAlgebra, ExtendedSup, ExtendedReal; Numbers
+    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
+    AbsTriangle, MinMax; Hierarchy Operations, Notations, Orders,
+    Projective; HoTT Basics, Types, Truncations, ExcludedMiddle.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
@@ -44,11 +44,12 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSup
-  ExtendedSeries Measure MeasurableReal MeasurableExtended SimpleFunction SimpleIntegral SimpleRep
-  ExtendedScaling ExtendedToReal Integral IntegralAdditive IntegralScaling LpSums L2Inner Integrable IntegralLinear LpIntegrable IndicatorReal AlmostEverywhere IntegralAE CondExpSets
-  IntegrableSets DominatedConvergence LebesgueHalfLine SimpleApproximation CondExpL1Exists
-  ExtendedSets.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
+  ExtendedReal ExtendedSup ExtendedSeries Measure MeasurableReal MeasurableExtended
+  SimpleFunction SimpleIntegral SimpleRep ExtendedScaling ExtendedToReal Integral
+  IntegralAdditive IntegralScaling LpSums L2Inner Integrable IntegralLinear LpIntegrable
+  IndicatorReal AlmostEverywhere IntegralAE CondExpSets IntegrableSets
+  DominatedConvergence LebesgueHalfLine SimpleApproximation CondExpL1Exists ExtendedSets.
 
 Local Open Scope hierarchy_scope.
 

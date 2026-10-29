@@ -15,12 +15,12 @@
     2. Finite measures from measures with finite values
 
     Layer: Measure.
-    Dependencies: ExtendedIncreasing, IndicatorReal, IntegralScaling,
-    SimpleIntegral, MeasurableReal, Measure, FiniteMeasure, Borel,
-    SigmaAlgebra, MeasurableMap, ExtendedReal, ExtendedSup,
+    Dependencies: ExtendedArith, ExtendedIncreasing, IndicatorReal,
+    IntegralScaling, SimpleIntegral, MeasurableReal, Measure, FiniteMeasure,
+    Borel, SigmaAlgebra, MeasurableMap, ExtendedReal, ExtendedSup,
     ExtendedSeries; Analysis Sequences; Numbers Linarith; Reals Axioms,
-    Derived, Order, Inequalities; Hierarchy Operations, Notations,
-    Orders, RangeSum, Subsets, List; HoTT Basics, Types, ExcludedMiddle.
+    Derived, Order, Inequalities; Hierarchy Operations, Notations, Orders,
+    RangeSum, Subsets, List; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -30,9 +30,9 @@ From Quince.Hierarchy Require Import List Operations Notations Orders RangeSum
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
 From Quince.Analysis Require Import Sequences.
 From Quince.Numbers Require Import Linarith.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel FiniteMeasure ExtendedReal
-  ExtendedSup ExtendedSeries Measure MeasurableReal SimpleIntegral IntegralScaling
-  ExtendedIncreasing IndicatorReal.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
+  FiniteMeasure ExtendedReal ExtendedSup ExtendedSeries Measure MeasurableReal
+  SimpleIntegral IntegralScaling ExtendedIncreasing IndicatorReal.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
@@ -40,9 +40,6 @@ Local Open Scope list_scope.
 #[local] Existing Instance measurable_R.
 
 (** * 1. Products and values of representations *)
-
-Lemma of_real_mult_nonneg (c y : R) (hc : 0 ≤ c) : of_real c * of_real y = of_real (c * y).
-Proof. rewrite (of_real_fin c hc). exact (of_real_scale (c; hc) y)^. Qed.
 
 Fixpoint srep_rvalue `{ExcludedMiddle} {X : Type} (l : srep X) (x : X) : R
   := match l with

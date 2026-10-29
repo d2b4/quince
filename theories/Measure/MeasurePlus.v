@@ -14,17 +14,17 @@
     proof of 9.36, p. 272, for the statements.
 
     Contents:
-    1. Sums in [[0, ∞]]
-    2. The sum of two measures
-    3. Integrals against the sum
-    4. Examples
+    1. The sum of two measures
+    2. Integrals against the sum
+    3. Examples
 
     Layer: Measure.
-    Dependencies: AlmostEverywhere, MeasurableExtended, Borel, Integrable, IntegralScaling,
-    IntegralAdditive, Integral, SimpleStandard, SimpleIntegral,
-    SimpleFunction, Measure, MeasurableMap, ExtendedSup, ExtendedSeries,
-    ExtendedReal, SigmaAlgebra; Reals Axioms, Derived, Ring, Abs; Hierarchy Operations,
-    Notations, RangeSum, HPropLattice, Subsets, List; HoTT Basics, Types, Truncations,
+    Dependencies: ExtendedArith, AlmostEverywhere, MeasurableExtended,
+    Borel, Integrable, IntegralScaling, IntegralAdditive, Integral,
+    SimpleStandard, SimpleIntegral, SimpleFunction, Measure, MeasurableMap,
+    ExtendedSup, ExtendedSeries, ExtendedReal, SigmaAlgebra; Reals Axioms,
+    Derived, Ring, Abs; Hierarchy Operations, Notations, RangeSum,
+    HPropLattice, Subsets, List; HoTT Basics, Types, Truncations,
     ExcludedMiddle; Stdlib Setoid, Morphisms, Ring (for [ring_paths]).
 
     License: MIT (this repository's LICENSE). Original. *)
@@ -32,7 +32,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import List Operations Notations RangeSum HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Abs.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap ExtendedReal ExtendedSup
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap ExtendedReal ExtendedSup
   ExtendedSeries Measure SimpleFunction SimpleIntegral SimpleStandard Integral
   IntegralAdditive IntegralScaling Integrable AlmostEverywhere MeasurableExtended Borel.
 From Stdlib Require Import Setoid Morphisms Ring.
@@ -42,30 +42,7 @@ Local Open Scope hierarchy_scope.
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_R.
 
-(** * 1. Sums in [[0, ∞]] *)
-
-Lemma ennreal_plus_swap (a b c d : ennreal) : (a + b) + (c + d) = (a + c) + (b + d).
-Proof.
-  rewrite <- !ennreal_plus_assoc. apply ap. rewrite !ennreal_plus_assoc.
-  apply (ap (fun w => w + d)). apply ennreal_plus_comm.
-Qed.
-
-Lemma sum_range_ennreal_plus (u v : nat -> ennreal) (k : nat)
-  : sum_range (fun n => u n + v n) k = sum_range u k + sum_range v k.
-Proof.
-  induction k as [| k IH]; [exact (ennreal_plus_zero_l 0)^ |].
-  change (sum_range (fun n => u n + v n) k + (u k + v k)
-          = (sum_range u k + u k) + (sum_range v k + v k)).
-  rewrite IH. apply ennreal_plus_swap.
-Qed.
-
-Lemma ennreal_plus_eq_zero_l (a b : ennreal) (e : a + b = 0) : a = 0.
-Proof. apply le_zero_eq. rewrite <- e. exact (ennreal_le_plus_r a b). Qed.
-
-Lemma ennreal_plus_eq_zero_r (a b : ennreal) (e : a + b = 0) : b = 0.
-Proof. rewrite ennreal_plus_comm in e. exact (ennreal_plus_eq_zero_l b a e). Qed.
-
-(** * 2. The sum of two measures *)
+(** * 1. The sum of two measures *)
 
 Definition measure_plus {X : Type} (mu nu : (X -> HProp) -> ennreal) (U : X -> HProp) : ennreal
   := mu U + nu U.
@@ -100,7 +77,7 @@ Section MeasurePlus.
     : measure_plus mu nu ⊤ <> infty.
   Proof. exact (finite_plus _ _ hmu hnu). Qed.
 
-  (** * 3. Integrals against the sum *)
+  (** * 2. Integrals against the sum *)
 
   Theorem lintegral_measure_plus (f : X -> ennreal) `{!IsMeasurableMap f}
     : lintegral (measure_plus mu nu) f = lintegral mu f + lintegral nu f.
@@ -165,7 +142,7 @@ Section MeasurePlus.
 
 End MeasurePlus.
 
-(** * 4. Examples *)
+(** * 3. Examples *)
 
 Example measure_plus_bot `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X}
   `{!IsSigmaAlgebra X} (mu nu : (X -> HProp) -> ennreal) `{!IsMeasure mu} `{!IsMeasure nu}

@@ -22,20 +22,19 @@
     the density is not stated in Axler's 9.36.
 
     Contents:
-    1. Cancellation in [[0, ∞]]
-    2. Densities on null sets and integrability
-    3. Uniqueness of the density
-    4. Uniqueness of the decomposition
-    5. Examples
+    1. Densities on null sets and integrability
+    2. Uniqueness of the density
+    3. Uniqueness of the decomposition
+    4. Examples
 
     Layer: Measure.
-    Dependencies: WithDensity, IntegrableSets, MeasurableExtended, AlmostEverywhere,
-    IndicatorReal, Integrable, Integral, IntegralScaling,
-    SimpleFunction, MeasurableReal, Measure, MeasurableMap, Borel,
-    ExtendedReal, SigmaAlgebra; Numbers Linarith; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs; Hierarchy Operations,
-    Notations, Orders, HPropLattice, Subsets; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
+    Dependencies: ExtendedArith, WithDensity, IntegrableSets,
+    MeasurableExtended, AlmostEverywhere, IndicatorReal, Integrable,
+    Integral, IntegralScaling, SimpleFunction, MeasurableReal, Measure,
+    MeasurableMap, Borel, ExtendedReal, SigmaAlgebra; Numbers Linarith;
+    Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Hierarchy
+    Operations, Notations, Orders, HPropLattice, Subsets; HoTT Basics,
+    Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -43,33 +42,21 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal IntegralScaling
-  SimpleFunction Measure MeasurableReal Integral Integrable AlmostEverywhere IndicatorReal
-  IntegrableSets WithDensity MeasurableExtended.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
+  ExtendedReal IntegralScaling SimpleFunction Measure MeasurableReal Integral Integrable
+  AlmostEverywhere IndicatorReal IntegrableSets WithDensity MeasurableExtended.
 
 Local Open Scope hierarchy_scope.
 
 #[local] Existing Instance measurable_ennreal.
 #[local] Existing Instance measurable_R.
 
-(** * 1. Cancellation in [[0, ∞]] *)
-
-Lemma ennreal_plus_cancel_r (a b c : ennreal) (hc : c <> infty) (e : a + c = b + c) : a = b.
-Proof.
-  destruct c as [[z hz] | []]; [| destruct (hc idpath)].
-  destruct a as [[x hx] | []], b as [[y hy] | []]; cbn in e.
-  - apply path_fin. pose proof (fin_inj _ _ _ _ e). linarith.
-  - destruct (inl_ne_inr _ _ e).
-  - destruct (inl_ne_inr _ _ e^).
-  - reflexivity.
-Qed.
-
 Section RadonNikodymUnique.
 
   Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}
     (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu}.
 
-  (** * 2. Densities on null sets and integrability *)
+  (** * 1. Densities on null sets and integrability *)
 
   Lemma with_density_null (h : X -> R) (V : X -> HProp) (mV : is_measurable V) (z : mu V = 0)
     : with_density mu h V = 0.
@@ -99,7 +86,7 @@ Section RadonNikodymUnique.
     rewrite (rind_in ⊤ x tt), (Rabs_pos_eq _ (h0 x)). apply ap. ring_paths.
   Qed.
 
-  (** * 3. Uniqueness of the density *)
+  (** * 2. Uniqueness of the density *)
 
   Theorem radon_nikodym_unique (h h' : X -> R) `{!IsMeasurableMap h} `{!IsMeasurableMap h'}
     (h0 : forall x, 0 ≤ h x) (h0' : forall x, 0 ≤ h' x)
@@ -130,7 +117,7 @@ Section RadonNikodymUnique.
     rewrite <- (e ⊤ measurable_top). exact hnu.
   Qed.
 
-  (** * 4. Uniqueness of the decomposition *)
+  (** * 3. Uniqueness of the decomposition *)
 
   Lemma singular_part_unique (B B' : X -> HProp) (mB : is_measurable B) (mB' : is_measurable B')
     (zB : mu B = 0) (zB' : mu B' = 0) (h h' : X -> R)
@@ -170,7 +157,7 @@ Section RadonNikodymUnique.
     - refine (finite_le _ _ _ hnu). rewrite (e ⊤ measurable_top). exact (ennreal_le_plus_r _ _).
   Qed.
 
-  (** * 5. Examples *)
+  (** * 4. Examples *)
 
   (** A density that gives the zero measure is zero almost everywhere. *)
   Example density_zero_ae (h : X -> R) `{!IsMeasurableMap h} (h0 : forall x, 0 ≤ h x)

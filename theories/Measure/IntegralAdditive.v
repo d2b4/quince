@@ -19,14 +19,13 @@
     3. Fatou's lemma
 
     Layer: Measure.
-    Dependencies: Integral, SimpleStandard, SimpleRep, SimpleIntegral,
-    SimpleApproximation, SimpleFunction, MeasurableExtended,
-    MeasurableReal, ExtendedSupSet, Measure, SigmaAlgebra,
-    MeasurableMap, ExtendedReal, ExtendedSup, ExtendedSeries; Numbers
-    Linarith; Reals Axioms, Derived, Order, Inequalities, Archimedean;
-    Hierarchy Operations, Notations, Orders, HPropLattice,
-    CompleteLattice, Subsets, List; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.Core.
+    Dependencies: ExtendedArith, Integral, SimpleStandard, SimpleRep,
+    SimpleIntegral, SimpleApproximation, SimpleFunction, MeasurableExtended,
+    MeasurableReal, ExtendedSupSet, Measure, SigmaAlgebra, MeasurableMap,
+    ExtendedReal, ExtendedSup, ExtendedSeries; Numbers Linarith; Reals
+    Axioms, Derived, Order, Inequalities, Archimedean; Hierarchy Operations,
+    Notations, Orders, HPropLattice, CompleteLattice, Subsets, List; HoTT
+    Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -36,7 +35,7 @@ From Quince.Hierarchy Require Import List Operations Notations Orders
   HPropLattice CompleteLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap ExtendedReal ExtendedSup
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap ExtendedReal ExtendedSup
   ExtendedSeries ExtendedSupSet Measure MeasurableReal MeasurableExtended SimpleFunction
   SimpleApproximation SimpleIntegral SimpleRep SimpleStandard Integral.
 

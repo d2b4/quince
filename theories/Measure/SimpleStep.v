@@ -17,13 +17,13 @@
     2. Examples
 
     Layer: Measure.
-    Dependencies: StepFunction, IntervalApprox, ExtendedToReal,
-    SimpleStandard, SimpleIntegral, SimpleFunction, LpIntegrable,
-    Integrable, Integral, IndicatorReal, LebesgueBorel, Measure,
-    MeasurableExtended, MeasurableReal, Borel, SigmaAlgebra,
+    Dependencies: ExtendedArith, StepFunction, IntervalApprox,
+    ExtendedToReal, SimpleStandard, SimpleIntegral, SimpleFunction,
+    LpIntegrable, Integrable, Integral, IndicatorReal, LebesgueBorel,
+    Measure, MeasurableExtended, MeasurableReal, Borel, SigmaAlgebra,
     ExtendedIncreasing, ExtendedSeries, ExtendedReal, IntervalLength;
-    Analysis Sequences, RealPower; Topology Space, Metric, RealMetric; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
+    Analysis Sequences, RealPower; Topology Space, Metric, RealMetric;
+    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
     AbsTriangle, Dist, MinMax; Hierarchy Operations, Notations, Orders,
     Subsets, Projective, List; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Spaces.Nat.Core.
@@ -37,10 +37,10 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsT
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences RealPower.
 From Quince.Topology Require Import Space Metric RealMetric.
-From Quince.Measure Require Import IntervalLength ExtendedReal ExtendedSeries SigmaAlgebra
-  Borel MeasurableReal Measure LebesgueBorel IndicatorReal Integrable Integral LpIntegrable
-  SimpleIntegral SimpleFunction SimpleStandard ExtendedIncreasing MeasurableExtended
-  ExtendedToReal IntervalApprox StepFunction.
+From Quince.Measure Require Import ExtendedArith IntervalLength ExtendedReal
+  ExtendedSeries SigmaAlgebra Borel MeasurableReal Measure LebesgueBorel IndicatorReal
+  Integrable Integral LpIntegrable SimpleIntegral SimpleFunction SimpleStandard
+  ExtendedIncreasing MeasurableExtended ExtendedToReal IntervalApprox StepFunction.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

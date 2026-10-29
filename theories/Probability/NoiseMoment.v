@@ -30,14 +30,14 @@
 
     Layer: Probability.
     Dependencies: LebesgueExpectation, ProbabilityMeasure; Measure
-    CondExpPosFactor, CondExpPos, ExtendedToReal, IntegralAdditive,
-    IntegralScaling, Integrable, Integral, AlmostEverywhere,
-    MeasurableExtended, MeasurableReal, ExtendedSeries, ExtendedReal,
-    Measure, Borel, MeasurableMap, SigmaAlgebra; Analysis
+    ExtendedArith, CondExpPosFactor, CondExpPos, ExtendedToReal,
+    IntegralAdditive, IntegralScaling, Integrable, Integral,
+    AlmostEverywhere, MeasurableExtended, MeasurableReal, ExtendedSeries,
+    ExtendedReal, Measure, Borel, MeasurableMap, SigmaAlgebra; Analysis
     InfiniteProduct; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle, MinMax; Hierarchy Operations,
-    Notations, Orders, HPropLattice, OrderedSquares; HoTT
-    Basics, Types, Truncations, ExcludedMiddle.
+    Inequalities, Abs, AbsTriangle, MinMax; Hierarchy Operations, Notations,
+    Orders, HPropLattice, OrderedSquares; HoTT Basics, Types, Truncations,
+    ExcludedMiddle.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
@@ -47,9 +47,10 @@ From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Or
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import InfiniteProduct.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure
-  MeasurableReal MeasurableExtended AlmostEverywhere Integral Integrable IntegralScaling IntegralAdditive
-  ExtendedToReal CondExpPos CondExpPosFactor.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
+  ExtendedReal ExtendedSeries Measure MeasurableReal MeasurableExtended AlmostEverywhere
+  Integral Integrable IntegralScaling IntegralAdditive ExtendedToReal CondExpPos
+  CondExpPosFactor.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation.
 
 Local Open Scope hierarchy_scope.

@@ -14,10 +14,10 @@
     2. Fractions below one
 
     Layer: Measure.
-    Dependencies: ExtendedReal, ExtendedSup, RealGrid; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Archimedean; Hierarchy
-    Operations, Notations, Orders; HoTT Basics, Types,
-    Truncations, ExcludedMiddle.
+    Dependencies: ExtendedArith, ExtendedReal, ExtendedSup, RealGrid;
+    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
+    Archimedean; Hierarchy Operations, Notations, Orders; HoTT Basics,
+    Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -25,14 +25,11 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
-From Quince.Measure Require Import ExtendedReal ExtendedSup RealGrid.
+From Quince.Measure Require Import ExtendedArith ExtendedReal ExtendedSup RealGrid.
 
 Local Open Scope hierarchy_scope.
 
 (** * 1. Scaling suprema *)
-
-Lemma ennreal_mult_le_compat_l (a b c : ennreal) (p : b ≤ c) : a * b ≤ a * c.
-Proof. rewrite !(ennreal_mult_comm a). exact (ennreal_mult_le_compat_r _ _ _ p). Qed.
 
 Section Scaling.
 

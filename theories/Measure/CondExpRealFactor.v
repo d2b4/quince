@@ -16,13 +16,13 @@
     2. The factor
 
     Layer: Measure.
-    Dependencies: CondExpPosFactor, CondExpPosExists, CondExpPos,
-    IntegrableSets, IndicatorReal, Integrable, IntegralAdditive,
+    Dependencies: ExtendedArith, CondExpPosFactor, CondExpPosExists,
+    CondExpPos, IntegrableSets, IndicatorReal, Integrable, IntegralAdditive,
     Integral, ExtendedToReal, SimpleRep, IntegralScaling, SimpleIntegral,
     MeasurableExtended, Measure, ExtendedSeries, ExtendedReal,
     MeasurableReal, Borel, MeasurableMap, SigmaAlgebra; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Hierarchy Operations,
-    Notations, Orders; HoTT Basics, Types, ExcludedMiddle.
+    Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Hierarchy
+    Operations, Notations, Orders; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -30,10 +30,10 @@ From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal ExtendedReal
-  ExtendedSeries Measure MeasurableExtended SimpleIntegral IntegralScaling SimpleRep ExtendedToReal
-  Integral IntegralAdditive Integrable IndicatorReal IntegrableSets CondExpPos CondExpPosExists
-  CondExpPosFactor.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
+  MeasurableReal ExtendedReal ExtendedSeries Measure MeasurableExtended SimpleIntegral
+  IntegralScaling SimpleRep ExtendedToReal Integral IntegralAdditive Integrable
+  IndicatorReal IntegrableSets CondExpPos CondExpPosExists CondExpPosFactor.
 
 Local Open Scope hierarchy_scope.
 

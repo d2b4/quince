@@ -26,12 +26,12 @@
     3. The extension
 
     Layer: Measure.
-    Dependencies: SetSemiring, HahnKolmogorov, SetAlgebra, Caratheodory,
-    CaratheodoryMeasure, SigmaGenerated, Measure, FiniteMeasure,
-    ExtendedSeries, ExtendedSup, ExtendedReal, SigmaAlgebra; Reals
-    Axioms; Hierarchy Operations, Notations, Orders, Projective,
-    HPropLattice, CompleteLattice, Subsets; HoTT Basics, Types,
-    Truncations, Universes.TruncType, ExcludedMiddle, Spaces.Nat.
+    Dependencies: ExtendedArith, SetSemiring, HahnKolmogorov, SetAlgebra,
+    Caratheodory, CaratheodoryMeasure, SigmaGenerated, Measure,
+    FiniteMeasure, ExtendedSeries, ExtendedSup, ExtendedReal, SigmaAlgebra;
+    Reals Axioms; Hierarchy Operations, Notations, Orders, Projective,
+    HPropLattice, CompleteLattice, Subsets; HoTT Basics, Types, Truncations,
+    Universes.TruncType, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -40,7 +40,7 @@ From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Exclu
 From Quince.Hierarchy Require Import Operations Notations Orders Projective HPropLattice
   CompleteLattice Subsets.
 From Quince.Reals Require Import Axioms.
-From Quince.Measure Require Import SigmaAlgebra FiniteMeasure ExtendedReal ExtendedSup
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra FiniteMeasure ExtendedReal ExtendedSup
   ExtendedSeries Measure SigmaGenerated Caratheodory CaratheodoryMeasure SetAlgebra
   HahnKolmogorov SetSemiring.
 

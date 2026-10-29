@@ -21,15 +21,14 @@
     3. Examples
 
     Layer: Measure.
-    Dependencies: LpIntegrable, DominatedConvergence, Integrable,
-    Integral, SimpleRep, SimpleApproximation, SimpleFunction,
-    ExtendedIncreasing, MeasurableExtended, MeasurableReal, Measure,
-    Borel, MeasurableMap, SigmaAlgebra, ExtendedReal, ExtendedSup,
-    ExtendedSeries; Analysis Sequences, LimitAlgebra, Continuity,
-    RealPower, PowerContinuity; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities, Abs, Dist; Hierarchy Operations,
-    Notations, Orders; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat.Core.
+    Dependencies: ExtendedArith, LpIntegrable, DominatedConvergence,
+    Integrable, Integral, SimpleRep, SimpleApproximation, SimpleFunction,
+    ExtendedIncreasing, MeasurableExtended, MeasurableReal, Measure, Borel,
+    MeasurableMap, SigmaAlgebra, ExtendedReal, ExtendedSup, ExtendedSeries;
+    Analysis Sequences, LimitAlgebra, Continuity, RealPower,
+    PowerContinuity; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
+    Inequalities, Abs, Dist; Hierarchy Operations, Notations, Orders; HoTT
+    Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -38,9 +37,10 @@ From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra Continuity RealPower PowerContinuity.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSup
-  ExtendedSeries ExtendedIncreasing Measure MeasurableReal MeasurableExtended SimpleFunction
-  SimpleApproximation SimpleRep Integral Integrable DominatedConvergence LpIntegrable.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
+  ExtendedReal ExtendedSup ExtendedSeries ExtendedIncreasing Measure MeasurableReal
+  MeasurableExtended SimpleFunction SimpleApproximation SimpleRep Integral Integrable
+  DominatedConvergence LpIntegrable.
 
 Local Open Scope hierarchy_scope.
 

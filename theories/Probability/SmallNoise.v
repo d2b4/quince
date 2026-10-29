@@ -21,15 +21,14 @@
 
     Layer: Probability.
     Dependencies: NullEvents, BorelCantelli, MarkovIntegral,
-    LebesgueExpectation, ProbabilityMeasure; Measure L2Inner,
-    LpIntegrable, AlmostEverywhere, SimpleFunction, MeasurableReal,
-    Measure, ExtendedReal, Borel, MeasurableMap, SigmaAlgebra; Analysis
-    SeriesThresholds, AbsoluteSeries, Series, Sequences,
-    InfiniteProduct, Sqrt; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations,
-    Orders, HPropLattice, Subsets, RangeSum,
-    OrderedSquares; HoTT Basics, Types, Truncations, ExcludedMiddle,
-    Spaces.Nat.
+    LebesgueExpectation, ProbabilityMeasure; Measure ExtendedArith, L2Inner,
+    LpIntegrable, AlmostEverywhere, SimpleFunction, MeasurableReal, Measure,
+    ExtendedReal, Borel, MeasurableMap, SigmaAlgebra; Analysis
+    SeriesThresholds, AbsoluteSeries, Series, Sequences, InfiniteProduct,
+    Sqrt; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
+    Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations, Orders,
+    HPropLattice, Subsets, RangeSum, OrderedSquares; HoTT Basics, Types,
+    Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
@@ -40,8 +39,9 @@ From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Su
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import InfiniteProduct Sqrt Sequences Series AbsoluteSeries SeriesThresholds.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal Measure MeasurableReal
-  SimpleFunction AlmostEverywhere LpIntegrable L2Inner.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
+  ExtendedReal Measure MeasurableReal SimpleFunction AlmostEverywhere LpIntegrable
+  L2Inner.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation MarkovIntegral
   BorelCantelli NullEvents.
 

@@ -1,7 +1,7 @@
 (** Increasing sequences of non-negative reals and their suprema in
     [[0, ∞]]. On non-negative reals [of_real] reflects the order and is
-    injective, so a statement about [of_real x] and [of_real y] is one
-    about [x] and [y]. An increasing sequence of non-negative reals
+    injective ([ExtendedArith]), so a statement about [of_real x] and
+    [of_real y] is one about [x] and [y]. An increasing sequence of non-negative reals
     converges to [l] exactly when [of_real l] is the supremum of its
     terms, the second direction under excluded middle. Through these, a
     law of a measure valued in [[0, ∞]] gives the same law of a finite
@@ -10,8 +10,7 @@
     Original; Folland, *Real Analysis*, section 2.2, for the statements.
 
     Contents:
-    1. Order reflection
-    2. Increasing real sequences
+    1. Increasing real sequences
 
     Layer: Measure.
     Dependencies: ExtendedReal, ExtendedSup, ExtendedSeries; Analysis
@@ -31,16 +30,7 @@ From Quince.Measure Require Import ExtendedReal ExtendedSup ExtendedSeries.
 
 Local Open Scope hierarchy_scope.
 
-(** * 1. Order reflection *)
-
-Lemma of_real_le_reflect (x y : R) (hx : 0 ≤ x) (hy : 0 ≤ y) (p : of_real x ≤ of_real y)
-  : x ≤ y.
-Proof. rewrite (of_real_fin x hx), (of_real_fin y hy) in p. exact p. Qed.
-
-Lemma of_real_inj (x y : R) (hx : 0 ≤ x) (hy : 0 ≤ y) (e : of_real x = of_real y) : x = y.
-Proof. rewrite (of_real_fin x hx), (of_real_fin y hy) in e. exact (fin_inj x y hx hy e). Qed.
-
-(** * 2. Increasing real sequences *)
+(** * 1. Increasing real sequences *)
 
 Section Increasing.
 

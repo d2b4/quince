@@ -37,14 +37,14 @@
     Layer: MDP.
     Dependencies: MDP JaakkolaCompare, JaakkolaClip, TsitsiklisNorm;
     Probability ProbabilityMeasure, LebesgueExpectation; Measure
-    AlmostEverywhere, IntegralAE, MeasureContinuity, MeasureMonotone,
-    FiniteMeasure, MeasurableReal, MeasurableMap, Borel, ExtendedReal,
-    Measure, SigmaAlgebra; Analysis Sequences, ProductDivergent,
-    InfiniteProduct; Numbers Linarith; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs, Dist, Pow; Hierarchy Operations,
-    Notations, Orders, RangeSum, HPropLattice, Subsets, FinInduction,
-    FinNat, FinSeq, FinSets; Combinatorics FiniteTypes; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
+    ExtendedArith, AlmostEverywhere, IntegralAE, MeasureContinuity,
+    MeasureMonotone, FiniteMeasure, MeasurableReal, MeasurableMap, Borel,
+    ExtendedReal, Measure, SigmaAlgebra; Analysis Sequences,
+    ProductDivergent, InfiniteProduct; Numbers Linarith; Reals Axioms,
+    Derived, Ring, Order, Inequalities, Abs, Dist, Pow; Hierarchy
+    Operations, Notations, Orders, RangeSum, HPropLattice, Subsets,
+    FinInduction, FinNat, FinSeq, FinSets; Combinatorics FiniteTypes; HoTT
+    Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
@@ -57,8 +57,9 @@ From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences ProductDivergent InfiniteProduct.
-From Quince.Measure Require Import SigmaAlgebra Borel MeasurableMap MeasurableReal FiniteMeasure MeasureMonotone
-  MeasureContinuity ExtendedReal Measure AlmostEverywhere IntegralAE.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra Borel MeasurableMap
+  MeasurableReal FiniteMeasure MeasureMonotone MeasureContinuity ExtendedReal Measure
+  AlmostEverywhere IntegralAE.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation.
 From Quince.MDP Require Import TsitsiklisNorm JaakkolaClip JaakkolaCompare.
 

@@ -24,14 +24,14 @@
     4. Examples
 
     Layer: Measure.
-    Dependencies: LebesgueDecompositionFinite, SigmaFiniteWeight,
-    WithDensity, IndicatorReal, Integral, MeasurableReal,
+    Dependencies: ExtendedArith, LebesgueDecompositionFinite,
+    SigmaFiniteWeight, WithDensity, IndicatorReal, Integral, MeasurableReal,
     MeasurableExtended, SigmaFinite, Measure, MeasurableMap, Borel,
     ExtendedToReal, ExtendedSeries, ExtendedReal, SigmaAlgebra; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities;
-    Hierarchy Operations, Notations, Orders, HPropLattice, Subsets,
-    Projective; HoTT Basics, Types, Truncations, ExcludedMiddle; Stdlib
-    Setoid, Morphisms, Ring (for [ring_paths]).
+    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities; Hierarchy
+    Operations, Notations, Orders, HPropLattice, Subsets, Projective; HoTT
+    Basics, Types, Truncations, ExcludedMiddle; Stdlib Setoid, Morphisms,
+    Ring (for [ring_paths]).
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -40,9 +40,10 @@ From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Su
   Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries
-  ExtendedToReal Measure SigmaFinite MeasurableReal MeasurableExtended Integral IndicatorReal
-  WithDensity SigmaFiniteWeight LebesgueDecompositionFinite.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
+  ExtendedReal ExtendedSeries ExtendedToReal Measure SigmaFinite MeasurableReal
+  MeasurableExtended Integral IndicatorReal WithDensity SigmaFiniteWeight
+  LebesgueDecompositionFinite.
 From Stdlib Require Import Setoid Morphisms Ring.
 
 Local Open Scope hierarchy_scope.

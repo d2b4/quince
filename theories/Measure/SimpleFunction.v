@@ -18,12 +18,12 @@
     3. Simple functions
 
     Layer: Measure.
-    Dependencies: MeasurableExtended, MeasurableReal, RealDense,
-    SigmaAlgebra, Borel, MeasurableMap, ExtendedReal, ExtendedSeries;
-    Numbers Linarith; Reals Axioms, Derived, Order, Inequalities, Archimedean,
-    MinMax; Hierarchy Operations, Notations, Orders, HPropLattice,
-    CompleteLattice, Subsets; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.Core.
+    Dependencies: ExtendedArith, MeasurableExtended, MeasurableReal,
+    RealDense, SigmaAlgebra, Borel, MeasurableMap, ExtendedReal,
+    ExtendedSeries; Numbers Linarith; Reals Axioms, Derived, Order,
+    Inequalities, Archimedean, MinMax; Hierarchy Operations, Notations,
+    Orders, HPropLattice, CompleteLattice, Subsets; HoTT Basics, Types,
+    Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -32,7 +32,7 @@ From Quince.Hierarchy Require Import Operations Notations Orders
  HPropLattice CompleteLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Measure Require Import SigmaAlgebra Borel MeasurableMap ExtendedReal
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra Borel MeasurableMap ExtendedReal
   ExtendedSeries RealDense MeasurableReal MeasurableExtended.
 
 Local Open Scope hierarchy_scope.
@@ -72,9 +72,6 @@ Example approx_zero (a : ennreal) : approx a 0 = step (grid_level 0) a := idpath
 Section Approximation.
 
   Context `{Univalence} `{ExcludedMiddle}.
-
-  Lemma of_real_zero : of_real 0 = 0.
-  Proof. exact (of_real_fin 0 (Rle_refl 0)). Qed.
 
   Lemma step_cases (r : R) (a : ennreal) : ((step r a = r) + (step r a = 0))%type.
   Proof.

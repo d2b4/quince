@@ -24,17 +24,17 @@
     3. The theorem
 
     Layer: Measure.
-    Dependencies: LinearChange, MeasureScale, VecBoxUnique,
-    LebesgueVec, VecSigma, ProductSigma, MeasurableExtended, IntegralDilate, SimpleIntegral, Integral,
-    ChangeOfVariables, LebesgueBorel, Measure, MeasurableMap, Borel,
-    ExtendedToReal, ExtendedSeries, ExtendedReal, SigmaAlgebra; Topology
-    CompactBox, CompactInterval; LinearAlgebra BackSubstitution,
-    DetInvertible, Determinant, PermSum; Algebra FreeModule, Matrix,
-    MatrixRing; Combinatorics ListSum; Numbers Linarith; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs, AbsTriangle; Hierarchy Fin,
-    Operations, Notations, Subsets, Projective, List; HoTT Basics, Types,
-    ExcludedMiddle; Stdlib Setoid, Morphisms, Ring, Field (for
-    [field_paths]).
+    Dependencies: ExtendedArith, LinearChange, MeasureScale, VecBoxUnique,
+    LebesgueVec, VecSigma, ProductSigma, MeasurableExtended, IntegralDilate,
+    SimpleIntegral, Integral, ChangeOfVariables, LebesgueBorel, Measure,
+    MeasurableMap, Borel, ExtendedToReal, ExtendedSeries, ExtendedReal,
+    SigmaAlgebra; Topology CompactBox, CompactInterval; LinearAlgebra
+    BackSubstitution, DetInvertible, Determinant, PermSum; Algebra
+    FreeModule, Matrix, MatrixRing; Combinatorics ListSum; Numbers Linarith;
+    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle;
+    Hierarchy Fin, Operations, Notations, Subsets, Projective, List; HoTT
+    Basics, Types, ExcludedMiddle; Stdlib Setoid, Morphisms, Ring, Field
+    (for [field_paths]).
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -46,9 +46,10 @@ From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import PermSum Determinant BackSubstitution DetInvertible.
 From Quince.Topology Require Import CompactInterval CompactBox.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries
-  ExtendedToReal Measure SimpleIntegral Integral ChangeOfVariables LebesgueBorel IntegralDilate
-  MeasurableExtended VecSigma ProductSigma LebesgueVec VecBoxUnique MeasureScale LinearChange.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
+  ExtendedReal ExtendedSeries ExtendedToReal Measure SimpleIntegral Integral
+  ChangeOfVariables LebesgueBorel IntegralDilate MeasurableExtended VecSigma ProductSigma
+  LebesgueVec VecBoxUnique MeasureScale LinearChange.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.

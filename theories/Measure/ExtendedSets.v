@@ -21,13 +21,13 @@
     2. Comparison by the integrals over the sets of [G]
 
     Layer: Measure.
-    Dependencies: AELimit, IntegralAE, AlmostEverywhere, Integral,
-    SimpleRep, SimpleIntegral, SimpleFunction, MeasurableExtended,
+    Dependencies: ExtendedArith, AELimit, IntegralAE, AlmostEverywhere,
+    Integral, SimpleRep, SimpleIntegral, SimpleFunction, MeasurableExtended,
     RealDense, MeasureLimits, Measure, MeasurableMap, SigmaAlgebra,
-    ExtendedSeries, ExtendedReal; Numbers Linarith; Reals Axioms,
-    Derived, Ring, Order, Inequalities, MinMax, Archimedean; Hierarchy
-    Operations, Notations, Orders, HPropLattice, CompleteLattice,
-    Subsets, List; HoTT Basics, Types, Truncations, ExcludedMiddle.
+    ExtendedSeries, ExtendedReal; Numbers Linarith; Reals Axioms, Derived,
+    Ring, Order, Inequalities, MinMax, Archimedean; Hierarchy Operations,
+    Notations, Orders, HPropLattice, CompleteLattice, Subsets, List; HoTT
+    Basics, Types, Truncations, ExcludedMiddle.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
@@ -37,9 +37,9 @@ From Quince.Hierarchy Require Import List Operations Notations Orders
   HPropLattice CompleteLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax Archimedean.
 From Quince.Numbers Require Import Linarith.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap ExtendedReal ExtendedSeries
-  Measure MeasureLimits RealDense MeasurableExtended SimpleFunction SimpleIntegral SimpleRep
-  Integral AlmostEverywhere IntegralAE AELimit.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap ExtendedReal
+  ExtendedSeries Measure MeasureLimits RealDense MeasurableExtended SimpleFunction
+  SimpleIntegral SimpleRep Integral AlmostEverywhere IntegralAE AELimit.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
@@ -138,7 +138,7 @@ Section ExtendedSets.
   Proof.
     pose (B := cmp_set g h i j). pose proof (cmp_set_sub g h mg mh i j) as gB.
     pose proof (lintegral_set_lower g B (sub B gB) (shift_nn i j)
-                  (fun x b => ennreal_le_of_not_le _ _ (snd b))) as lo.
+                  (fun x b => ennreal_not_le _ _ (snd b))) as lo.
     pose proof (lintegral_set_upper h B (sub B gB) (grid_nn i) (fun x b => fst b)) as up.
     pose proof (transitivity lo (transitivity (p B gB) up)) as le.
     pose proof (hfin B) as fB. change (mu B = 0). revert le fB. destruct (mu B) as [b | []].

@@ -22,14 +22,15 @@
     5. Examples
 
     Layer: Measure.
-    Dependencies: WithDensity, IntegralAE, IntegralScaling, Integral,
-    IndicatorReal, MeasurableExtended, DisjointDifferences, SigmaFinite, FiniteMeasure,
-    Measure, MeasurableMap, Borel, ExtendedSeries, ExtendedSup,
-    ExtendedToReal, ExtendedReal, SigmaAlgebra; Numbers Linarith;
-    Analysis HalfPow; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Pow; Hierarchy Operations, Notations, Orders, HPropLattice, Subsets,
-    RangeSum; HoTT Basics, Types, Truncations, ExcludedMiddle; Stdlib Setoid,
-    Morphisms, Ring, Field (for [ring_paths] and [field_paths]).
+    Dependencies: ExtendedArith, WithDensity, IntegralAE, IntegralScaling,
+    Integral, IndicatorReal, MeasurableExtended, DisjointDifferences,
+    SigmaFinite, FiniteMeasure, Measure, MeasurableMap, Borel,
+    ExtendedSeries, ExtendedSup, ExtendedToReal, ExtendedReal, SigmaAlgebra;
+    Numbers Linarith; Analysis HalfPow; Reals Axioms, Derived, Ring, Order,
+    Inequalities, Pow; Hierarchy Operations, Notations, Orders,
+    HPropLattice, Subsets, RangeSum; HoTT Basics, Types, Truncations,
+    ExcludedMiddle; Stdlib Setoid, Morphisms, Ring, Field (for [ring_paths]
+    and [field_paths]).
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -38,9 +39,10 @@ From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Su
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
 From Quince.Analysis Require Import HalfPow.
 From Quince.Numbers Require Import Linarith.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSup
-  ExtendedSeries ExtendedToReal Measure FiniteMeasure SigmaFinite DisjointDifferences
-  IndicatorReal Integral IntegralScaling IntegralAE WithDensity MeasurableExtended.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
+  ExtendedReal ExtendedSup ExtendedSeries ExtendedToReal Measure FiniteMeasure SigmaFinite
+  DisjointDifferences IndicatorReal Integral IntegralScaling IntegralAE WithDensity
+  MeasurableExtended.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.
@@ -74,16 +76,6 @@ Proof.
   change (sum_range (fun k => of_real (sf_half k)) n + of_real (sf_half n)
           = of_real (sum_range sf_half n + sf_half n)).
   rewrite IH. exact (of_real_plus _ _ (sf_half_sum_nonneg n) (Rlt_le_incl _ _ (sf_half_pos n)))^.
-Qed.
-
-Lemma sum_range_ennreal_le (u v : nat -> ennreal) (h : forall k, u k ≤ v k) (n : nat)
-  : sum_range u n ≤ sum_range v n.
-Proof.
-  induction n as [| n IH]; [exact (Rle_refl 0) |].
-  pose proof (ennreal_plus_le_compat_r _ _ (u n) IH) as a.
-  pose proof (ennreal_plus_le_compat_r _ _ (sum_range v n) (h n)) as b.
-  rewrite (ennreal_plus_comm (u n)), (ennreal_plus_comm (v n)) in b.
-  exact (Overture.transitivity a b).
 Qed.
 
 Lemma const_bound (h m : R) (h0 : 0 < h) (m0 : 0 ≤ m) : h * / (1 + m) * m ≤ h.
@@ -211,7 +203,7 @@ Section Weight.
                                            sf_piece measurable_sf_piece
                                            (disjoint_seq_diff _ (exh_increasing em)))).
       apply sup_seq_le. intros n.
-      refine (Overture.transitivity (sum_range_ennreal_le _ _ sf_weight_piece_le n) _).
+      refine (Overture.transitivity (sum_range_mono _ _ sf_weight_piece_le n) _).
       rewrite sum_range_of_real_half. exact (of_real_le _ _ (sf_half_sum_le n)).
     - rewrite (of_real_fin 1 (Rlt_le_incl _ _ Rlt_0_1)) in e. exact (inl_ne_inr _ _ e).
   Qed.

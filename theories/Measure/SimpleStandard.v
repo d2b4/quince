@@ -12,12 +12,12 @@
     2. Simple functions as representations
 
     Layer: Measure.
-    Dependencies: SimpleRep, SimpleIntegral, SimpleFunction,
+    Dependencies: ExtendedArith, SimpleRep, SimpleIntegral, SimpleFunction,
     MeasurableReal, SigmaAlgebra, Borel, MeasurableMap, ExtendedReal,
     ExtendedSeries; Reals Axioms, Derived, Order, Inequalities, MinMax;
-    Hierarchy Operations, Notations, Orders, HPropLattice,
-    CompleteLattice, Subsets, List; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.Core.
+    Hierarchy Operations, Notations, Orders, HPropLattice, CompleteLattice,
+    Subsets, List; HoTT Basics, Types, Truncations, ExcludedMiddle,
+    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -26,7 +26,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
 From Quince.Hierarchy Require Import List Operations Notations Orders
   HPropLattice CompleteLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax.
-From Quince.Measure Require Import SigmaAlgebra Borel MeasurableMap ExtendedReal
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra Borel MeasurableMap ExtendedReal
   ExtendedSeries MeasurableReal SimpleFunction SimpleIntegral SimpleRep.
 
 Local Open Scope hierarchy_scope.

@@ -19,12 +19,13 @@
     3. The integral
 
     Layer: Measure.
-    Dependencies: IntegralScaling, IntegralAdditive, Integral, SimpleRep,
-    SimpleFunction, SimpleIntegral, MeasurableReal, MeasurableExtended,
-    LebesgueHalfLine, Borel, Measure, SigmaAlgebra, MeasurableMap,
-    ExtendedReal, ExtendedSeries; Numbers Linarith; Reals Axioms, Derived, Ring,
-    Order, Inequalities, Abs, AbsTriangle, MinMax; Hierarchy Operations,
-    Notations, Orders; HoTT Basics, Types, ExcludedMiddle.
+    Dependencies: ExtendedArith, IntegralScaling, IntegralAdditive,
+    Integral, SimpleRep, SimpleFunction, SimpleIntegral, MeasurableReal,
+    MeasurableExtended, LebesgueHalfLine, Borel, Measure, SigmaAlgebra,
+    MeasurableMap, ExtendedReal, ExtendedSeries; Numbers Linarith; Reals
+    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle, MinMax;
+    Hierarchy Operations, Notations, Orders; HoTT Basics, Types,
+    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -32,9 +33,9 @@ From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries
-  Measure LebesgueHalfLine MeasurableReal MeasurableExtended SimpleFunction SimpleIntegral
-  SimpleRep Integral IntegralAdditive IntegralScaling.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
+  ExtendedReal ExtendedSeries Measure LebesgueHalfLine MeasurableReal MeasurableExtended
+  SimpleFunction SimpleIntegral SimpleRep Integral IntegralAdditive IntegralScaling.
 
 Local Open Scope hierarchy_scope.
 

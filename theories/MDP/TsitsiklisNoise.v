@@ -23,14 +23,14 @@
     2. The conditional second moment
 
     Layer: MDP.
-    Dependencies: DvoretzkyL2; Measure CondExpTower, CondExpPosFactor,
-    LpModule, CondExpPos, CondExpL2, L2Hilbert, LpSpace, LpIntegrable,
-    MeasurableExtended, ExtendedScaling, ExtendedSets, AlmostEverywhere,
-    Integral, SimpleIntegral, MeasurableReal, ExtendedToReal, Measure,
-    Borel, MeasurableMap, SigmaAlgebra, ExtendedSeries, ExtendedReal;
-    Reals Axioms, Ring, Order, Inequalities, Abs; Hierarchy Operations,
-    Notations, Orders, Projective; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Colimits.Quotient.
+    Dependencies: DvoretzkyL2; Measure ExtendedArith, CondExpTower,
+    CondExpPosFactor, LpModule, CondExpPos, CondExpL2, L2Hilbert, LpSpace,
+    LpIntegrable, MeasurableExtended, ExtendedScaling, ExtendedSets,
+    AlmostEverywhere, Integral, SimpleIntegral, MeasurableReal,
+    ExtendedToReal, Measure, Borel, MeasurableMap, SigmaAlgebra,
+    ExtendedSeries, ExtendedReal; Reals Axioms, Ring, Order, Inequalities,
+    Abs; Hierarchy Operations, Notations, Orders, Projective; HoTT Basics,
+    Types, Truncations, ExcludedMiddle, Colimits.Quotient.
 
     License: Apache-2.0; adapted from FormalML, notice in
     docs/sources/licenses/FormalML.md. *)
@@ -38,10 +38,10 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Colimits.Quotient.
 From Quince.Hierarchy Require Import Operations Notations Orders Projective.
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure
-  MeasurableReal MeasurableExtended SimpleIntegral Integral AlmostEverywhere
-  ExtendedToReal ExtendedScaling ExtendedSets LpIntegrable LpSpace L2Hilbert CondExpL2 CondExpPos CondExpPosFactor
-  CondExpTower.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
+  ExtendedReal ExtendedSeries Measure MeasurableReal MeasurableExtended SimpleIntegral
+  Integral AlmostEverywhere ExtendedToReal ExtendedScaling ExtendedSets LpIntegrable
+  LpSpace L2Hilbert CondExpL2 CondExpPos CondExpPosFactor CondExpTower.
 From Quince.MDP Require Import DvoretzkyL2.
 
 Local Open Scope hierarchy_scope.

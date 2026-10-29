@@ -16,12 +16,12 @@
     1. Sums of absolute values
 
     Layer: Measure.
-    Dependencies: Minkowski, LpIntegrable, DominatedConvergence,
-    Integrable, Integral, MeasurableExtended, MeasurableReal,
-    ExtendedSeries, Measure, Borel, MeasurableMap, SigmaAlgebra,
-    ExtendedReal; Analysis RealPower, AbsoluteSeries; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Hierarchy Operations,
-    Notations, Orders, RangeSum; HoTT Basics, Types,
+    Dependencies: ExtendedArith, Minkowski, LpIntegrable,
+    DominatedConvergence, Integrable, Integral, MeasurableExtended,
+    MeasurableReal, ExtendedSeries, Measure, Borel, MeasurableMap,
+    SigmaAlgebra, ExtendedReal; Analysis RealPower, AbsoluteSeries; Numbers
+    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs;
+    Hierarchy Operations, Notations, Orders, RangeSum; HoTT Basics, Types,
     Truncations, ExcludedMiddle.
 
     License: Apache-2.0; adapted from FormalML, notice in
@@ -34,9 +34,10 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsT
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import RealPower Sequences CauchyComplete LimitAlgebra LimitOrder
   AbsoluteSeries MonotoneConvergence.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries
-  ExtendedSup Measure MeasurableReal MeasurableExtended Integral Integrable DominatedConvergence
-  LpIntegrable Minkowski AlmostEverywhere IntegralAE AELimit.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
+  ExtendedReal ExtendedSeries ExtendedSup Measure MeasurableReal MeasurableExtended
+  Integral Integrable DominatedConvergence LpIntegrable Minkowski AlmostEverywhere
+  IntegralAE AELimit.
 
 Local Open Scope hierarchy_scope.
 

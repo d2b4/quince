@@ -15,9 +15,9 @@
     3. Real functions and suprema
 
     Layer: Measure.
-    Dependencies: SigmaAlgebra, SigmaGenerated, Borel, MeasurableMap,
-    ExtendedReal, ExtendedSup, ExtendedSeries; Reals Axioms, Derived, Order;
-    Hierarchy Operations, Notations, Orders, HPropLattice,
+    Dependencies: ExtendedArith, SigmaAlgebra, SigmaGenerated, Borel,
+    MeasurableMap, ExtendedReal, ExtendedSup, ExtendedSeries; Reals Axioms,
+    Derived, Order; Hierarchy Operations, Notations, Orders, HPropLattice,
     CompleteLattice, Subsets; HoTT Basics, Types, Truncations,
     ExcludedMiddle.
 
@@ -27,7 +27,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice
   CompleteLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Order.
-From Quince.Measure Require Import SigmaAlgebra SigmaGenerated Borel MeasurableMap
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra SigmaGenerated Borel MeasurableMap
   ExtendedReal ExtendedSup ExtendedSeries.
 
 Local Open Scope hierarchy_scope.
@@ -74,15 +74,6 @@ Section Extended.
   Proof. exact (measurable_preimage _ (measurable_ennreal_ray t)). Qed.
 
   (** * 3. Real functions and suprema *)
-
-  Lemma of_real_le_iff (y : R) (t : nonneg_real) : of_real y ≤ inl t <-> y ≤ t.1.
-  Proof.
-    unfold of_real. destruct (Rle_lt_dec y 0) as [l | l]; split; intros p.
-    - exact (Rle_trans _ _ _ l t.2).
-    - exact t.2.
-    - exact p.
-    - exact p.
-  Qed.
 
   Global Instance measurable_of_real (f : X -> R) `{!IsMeasurableMap f}
     : IsMeasurableMap (fun x => of_real (f x)).

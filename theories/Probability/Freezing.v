@@ -32,14 +32,13 @@
     4. Integrating the frozen term first
 
     Layer: Probability.
-    Dependencies: Measure SigmaAlgebra, MeasurableMap, Borel,
-    SigmaGenerated, ExtendedReal, ExtendedSeries, ExtendedToReal,
-    Measure, Integrable, SigmaFinite, ProductSigma, ProductMeasure,
-    ProductUnique, Fubini, ChangeOfVariables, MeasureAgree, SequenceSigma;
-    Probability
+    Dependencies: Measure ExtendedArith, SigmaAlgebra, MeasurableMap, Borel,
+    SigmaGenerated, ExtendedReal, ExtendedSeries, ExtendedToReal, Measure,
+    Integrable, SigmaFinite, ProductSigma, ProductMeasure, ProductUnique,
+    Fubini, ChangeOfVariables, MeasureAgree, SequenceSigma; Probability
     ProbabilityMeasure, LebesgueExpectation, Independence,
-    IndependentSelection; Reals Axioms; Hierarchy Operations,
-    Notations, Orders, HPropLattice, Subsets, Projective; HoTT Basics, Types,
+    IndependentSelection; Reals Axioms; Hierarchy Operations, Notations,
+    Orders, HPropLattice, Subsets, Projective; HoTT Basics, Types,
     Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
@@ -47,9 +46,10 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets Projective.
 From Quince.Reals Require Import Axioms.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel SigmaGenerated ExtendedReal
-  ExtendedSeries ExtendedToReal Measure Integrable SigmaFinite ProductSigma ProductMeasure
-  ProductUnique Fubini ChangeOfVariables MeasureAgree SequenceSigma.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
+  SigmaGenerated ExtendedReal ExtendedSeries ExtendedToReal Measure Integrable SigmaFinite
+  ProductSigma ProductMeasure ProductUnique Fubini ChangeOfVariables MeasureAgree
+  SequenceSigma.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
   IndependentSelection.
 

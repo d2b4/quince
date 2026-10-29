@@ -20,13 +20,13 @@
     3. Limits almost everywhere
 
     Layer: Measure.
-    Dependencies: AlmostEverywhere, IntegralAE, IndicatorReal,
-    MeasurableReal, MeasurableLimit, MeasurableExtended, MeasureLimits,
-    ExtendedSeries, Integral, Measure, Borel, MeasurableMap,
+    Dependencies: ExtendedArith, AlmostEverywhere, IntegralAE,
+    IndicatorReal, MeasurableReal, MeasurableLimit, MeasurableExtended,
+    MeasureLimits, ExtendedSeries, Integral, Measure, Borel, MeasurableMap,
     SigmaAlgebra, ExtendedReal; Analysis Sequences, CauchyComplete,
-    LimitAlgebra; Reals Axioms, Derived, Ring, Order, Inequalities; Hierarchy
-    Operations, Notations, Orders, HPropLattice, Subsets; HoTT Basics,
-    Types, Truncations, ExcludedMiddle.
+    LimitAlgebra; Reals Axioms, Derived, Ring, Order, Inequalities;
+    Hierarchy Operations, Notations, Orders, HPropLattice, Subsets; HoTT
+    Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -36,9 +36,9 @@ From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences CauchyComplete LimitAlgebra.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries
-  ExtendedScaling Measure MeasureLimits MeasurableReal MeasurableLimit MeasurableExtended Integral
-  AlmostEverywhere IntegralAE IndicatorReal.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
+  ExtendedReal ExtendedSeries ExtendedScaling Measure MeasureLimits MeasurableReal
+  MeasurableLimit MeasurableExtended Integral AlmostEverywhere IntegralAE IndicatorReal.
 
 Local Open Scope hierarchy_scope.
 

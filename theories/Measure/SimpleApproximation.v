@@ -15,20 +15,20 @@
     2. Sums of [[0, ∞]]-valued functions
 
     Layer: Measure.
-    Dependencies: SimpleFunction, MeasurableExtended, MeasurableReal,
-    RealDense, SigmaAlgebra, Borel, MeasurableMap, ExtendedReal, ExtendedSup,
-    ExtendedSeries; Reals Axioms, Derived,
-    Order, Inequalities, MinMax; Hierarchy
-    Operations, Notations, Orders; HoTT Basics, Types, Truncations,
-    ExcludedMiddle.
+    Dependencies: ExtendedArith, SimpleFunction, MeasurableExtended,
+    MeasurableReal, RealDense, SigmaAlgebra, Borel, MeasurableMap,
+    ExtendedReal, ExtendedSup, ExtendedSeries; Reals Axioms, Derived, Order,
+    Inequalities, MinMax; Hierarchy Operations, Notations, Orders; HoTT
+    Basics, Types, Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders.
 From Quince.Reals Require Import Axioms Derived Order Inequalities MinMax.
-From Quince.Measure Require Import SigmaAlgebra Borel MeasurableMap ExtendedReal ExtendedSup
-  ExtendedSeries RealDense MeasurableReal MeasurableExtended SimpleFunction.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra Borel MeasurableMap
+  ExtendedReal ExtendedSup ExtendedSeries RealDense MeasurableReal MeasurableExtended
+  SimpleFunction.
 
 Local Open Scope hierarchy_scope.
 

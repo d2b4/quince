@@ -24,15 +24,14 @@
     5. Examples
 
     Layer: Measure.
-    Dependencies: VecSigma, ChangeOfVariables, ProductMeasure,
-    ProductSigmaFinite, SigmaFinite, LebesgueBorel, Measure, Borel,
-    ProductSigma, MeasurableMap, SigmaAlgebra, ExtendedReal,
-    ExtendedSeries, ExtendedToReal; Topology CompactInterval,
-    CompactBox; LinearAlgebra PermSum; Numbers Linarith; Reals Axioms, Ring,
-    Derived, Inequalities, Archimedean; Hierarchy Fin, Operations,
-    Notations, Orders, HPropLattice, Subsets, OrderedSquares,
-    Projective; HoTT Basics,
-    Types, Truncations, ExcludedMiddle, Spaces.Nat.
+    Dependencies: ExtendedArith, VecSigma, ChangeOfVariables,
+    ProductMeasure, ProductSigmaFinite, SigmaFinite, LebesgueBorel, Measure,
+    Borel, ProductSigma, MeasurableMap, SigmaAlgebra, ExtendedReal,
+    ExtendedSeries, ExtendedToReal; Topology CompactInterval, CompactBox;
+    LinearAlgebra PermSum; Numbers Linarith; Reals Axioms, Ring, Derived,
+    Inequalities, Archimedean; Hierarchy Fin, Operations, Notations, Orders,
+    HPropLattice, Subsets, OrderedSquares, Projective; HoTT Basics, Types,
+    Truncations, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -43,9 +42,9 @@ From Quince.Reals Require Import Axioms Derived Ring Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.LinearAlgebra Require Import PermSum.
 From Quince.Topology Require Import CompactInterval CompactBox.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ProductSigma ExtendedReal
-  ExtendedSeries ExtendedToReal Measure SigmaFinite ProductMeasure ProductSigmaFinite
-  ChangeOfVariables LebesgueBorel VecSigma.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap Borel
+  ProductSigma ExtendedReal ExtendedSeries ExtendedToReal Measure SigmaFinite
+  ProductMeasure ProductSigmaFinite ChangeOfVariables LebesgueBorel VecSigma.
 
 Local Open Scope hierarchy_scope.
 

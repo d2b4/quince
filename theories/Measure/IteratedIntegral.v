@@ -24,20 +24,20 @@
     3. The iterated integral
 
     Layer: Measure.
-    Dependencies: SigmaAlgebra, MeasurableMap, ExtendedReal,
-    ExtendedSup, ExtendedSeries, ExtendedScaling, Measure,
-    MeasurableReal, MeasurableExtended, SimpleFunction,
-    SimpleApproximation, SimpleIntegral, SimpleRep, SimpleStandard,
-    Integral, IntegralAdditive, IntegralScaling; Reals Axioms, Derived, Order,
-    Inequalities; Hierarchy Operations, Notations, HPropLattice,
-    Subsets; HoTT Basics, Types, Truncations, ExcludedMiddle.
+    Dependencies: ExtendedArith, SigmaAlgebra, MeasurableMap, ExtendedReal,
+    ExtendedSup, ExtendedSeries, ExtendedScaling, Measure, MeasurableReal,
+    MeasurableExtended, SimpleFunction, SimpleApproximation, SimpleIntegral,
+    SimpleRep, SimpleStandard, Integral, IntegralAdditive, IntegralScaling;
+    Reals Axioms, Derived, Order, Inequalities; Hierarchy Operations,
+    Notations, HPropLattice, Subsets; HoTT Basics, Types, Truncations,
+    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Order Inequalities.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap ExtendedReal ExtendedSup
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra MeasurableMap ExtendedReal ExtendedSup
   ExtendedSeries ExtendedScaling Measure MeasurableReal MeasurableExtended SimpleFunction
   SimpleApproximation
   SimpleIntegral SimpleRep SimpleStandard Integral IntegralAdditive IntegralScaling.

@@ -21,8 +21,8 @@
     3. Integrals of almost everywhere related functions
 
     Layer: Measure.
-    Dependencies: Integral, SimpleRep, SimpleIntegral, Measure,
-    SigmaAlgebra, ExtendedReal; Hierarchy Operations, Notations,
+    Dependencies: ExtendedArith, Integral, SimpleRep, SimpleIntegral,
+    Measure, SigmaAlgebra, ExtendedReal; Hierarchy Operations, Notations,
     Orders, HPropLattice, Subsets; HoTT Basics, Types, Truncations,
     ExcludedMiddle.
 
@@ -30,8 +30,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets.
-From Quince.Measure Require Import SigmaAlgebra ExtendedReal Measure SimpleIntegral SimpleRep
-  Integral.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra ExtendedReal Measure
+  SimpleIntegral SimpleRep Integral.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

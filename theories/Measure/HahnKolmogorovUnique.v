@@ -25,13 +25,13 @@
     3. Uniqueness
 
     Layer: Measure.
-    Dependencies: HahnKolmogorov, SetAlgebra, Caratheodory,
-    CaratheodoryMeasure, SigmaGenerated, DisjointDifferences,
-    MeasureLimits, Measure, FiniteMeasure, ExtendedSeries, ExtendedReal,
-    SigmaAlgebra; Numbers Linarith; Reals Axioms, Derived; Hierarchy
-    Operations, Notations, Orders, RangeSum, HPropLattice,
-    CompleteLattice, Subsets, Projective; HoTT Basics, Types,
-    Truncations, Universes.TruncType, ExcludedMiddle.
+    Dependencies: ExtendedArith, HahnKolmogorov, SetAlgebra, Caratheodory,
+    CaratheodoryMeasure, SigmaGenerated, DisjointDifferences, MeasureLimits,
+    Measure, FiniteMeasure, ExtendedSeries, ExtendedReal, SigmaAlgebra;
+    Numbers Linarith; Reals Axioms, Derived; Hierarchy Operations,
+    Notations, Orders, RangeSum, HPropLattice, CompleteLattice, Subsets,
+    Projective; HoTT Basics, Types, Truncations, Universes.TruncType,
+    ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -40,22 +40,11 @@ From Quince.Hierarchy Require Import Operations Notations Orders RangeSum HPropL
   CompleteLattice Subsets Projective.
 From Quince.Reals Require Import Axioms Derived.
 From Quince.Numbers Require Import Linarith.
-From Quince.Measure Require Import SigmaAlgebra FiniteMeasure ExtendedReal ExtendedSeries Measure
-  MeasureLimits DisjointDifferences SigmaGenerated Caratheodory CaratheodoryMeasure SetAlgebra
-  HahnKolmogorov.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra FiniteMeasure ExtendedReal
+  ExtendedSeries Measure MeasureLimits DisjointDifferences SigmaGenerated Caratheodory
+  CaratheodoryMeasure SetAlgebra HahnKolmogorov.
 
 Local Open Scope hierarchy_scope.
-
-(** Two parts below two parts with the same finite sum are equal. *)
-Lemma ennreal_eq_of_le_plus (a a' b b' : ennreal) (p : a ≤ a') (q : b ≤ b')
-  (e : a + b = a' + b') (f : a' + b' <> infty)
-  : a = a'.
-Proof.
-  destruct a' as [[x' hx'] | []], b' as [[y' hy'] | []]; try (elim (f idpath)).
-  destruct a as [[x hx] | []], b as [[y hy] | []]; try solve [destruct p | destruct q].
-  apply path_fin. pose proof (fin_inj _ _ _ _ e) as e'. change (x + y = x' + y') in e'.
-  change (x ≤ x') in p. change (y ≤ y') in q. linarith.
-Qed.
 
 Section Unique.
 

@@ -25,14 +25,14 @@
     4. The extension
 
     Layer: Measure.
-    Dependencies: SetAlgebra, Caratheodory, CaratheodoryMeasure,
-    SigmaGenerated, LebesgueOuter, LebesgueHalfLine, SimpleRep, Measure,
-    FiniteMeasure, ExtendedSupSet, ExtendedSeries, ExtendedSup,
-    ExtendedReal, SigmaAlgebra; Numbers Linarith; Analysis HalfPow;
-    Reals Axioms, Derived, Order; Hierarchy Operations, Notations,
+    Dependencies: ExtendedArith, SetAlgebra, Caratheodory,
+    CaratheodoryMeasure, SigmaGenerated, LebesgueOuter, LebesgueHalfLine,
+    Measure, FiniteMeasure, ExtendedSupSet, ExtendedSeries,
+    ExtendedSup, ExtendedReal, SigmaAlgebra; Numbers Linarith; Analysis
+    HalfPow; Reals Axioms, Derived, Order; Hierarchy Operations, Notations,
     Orders, Monoid, RangeSum, DiagonalSum, HPropLattice, CompleteLattice,
-    Subsets, Projective; HoTT Basics, Types, Truncations, Universes.TruncType,
-    ExcludedMiddle, Spaces.Nat.
+    Subsets, Projective; HoTT Basics, Types, Truncations,
+    Universes.TruncType, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -43,32 +43,11 @@ From Quince.Hierarchy Require Import Operations Notations Orders Monoid RangeSum
 From Quince.Reals Require Import Axioms Derived Order.
 From Quince.Analysis Require Import HalfPow.
 From Quince.Numbers Require Import Linarith.
-From Quince.Measure Require Import SigmaAlgebra FiniteMeasure ExtendedReal ExtendedSup
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra FiniteMeasure ExtendedReal ExtendedSup
   ExtendedSeries ExtendedSupSet Measure SigmaGenerated Caratheodory CaratheodoryMeasure
-  LebesgueOuter LebesgueHalfLine SimpleRep SetAlgebra.
+  LebesgueOuter LebesgueHalfLine SetAlgebra.
 
 Local Open Scope hierarchy_scope.
-
-(** [x ≤ a + ε] for every [ε > 0] gives [x ≤ a], for finite [a]. *)
-Lemma ennreal_le_of_le_plus_eps (x a : ennreal) (fa : a <> infty)
-  (h : forall eps, 0 < eps -> x ≤ a + of_real eps)
-  : x ≤ a.
-Proof.
-  destruct a as [[r hr] | []]; [| elim (fa idpath)].
-  apply ennreal_le_of_le_plus. intros eps pe. pose proof (Rlt_le_incl _ _ pe) as pe'.
-  refine (transitivity (h eps pe) _).
-  change (fin r hr + of_real eps ≤ of_real (r + eps + eps)).
-  rewrite <- (of_real_fin r hr), <- (of_real_plus r eps hr pe').
-  apply of_real_le. linarith.
-Qed.
-
-Lemma ennreal_plus_eps_not_le (a : ennreal) (fa : a <> infty) (eps : R) (pe : 0 < eps)
-  (l : a + of_real eps ≤ a)
-  : Empty.
-Proof.
-  destruct a as [[r hr] | []]; [| elim (fa idpath)].
-  rewrite (of_real_fin eps (Rlt_le_incl _ _ pe)) in l. change (r + eps ≤ r) in l. linarith.
-Qed.
 
 Section Covers.
 

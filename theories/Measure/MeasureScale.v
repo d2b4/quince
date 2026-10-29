@@ -4,58 +4,34 @@
     by [sup_seq_mult_l]. The constant is any finite [c : ennreal], not
     only [inl] of a non-negative real, so that the statement shares the
     universes of the measure's values; stated with [inl], its universes
-    are minimised to those of [R] and it applies to fewer measures. With
-    [of_real 1 = 1] and [of_real (/ k) ⬝ (of_real k ⬝ x) = x] for [k > 0].
+    are minimised to those of [R] and it applies to fewer measures.
     Examples: [of_real 1] and the scaled measure of [∅].
 
     Original.
 
     Contents:
-    1. Arithmetic in [[0, ∞]]
-    2. Scaled measures
-    3. Examples
+    1. Scaled measures
+    2. Examples
 
     Layer: Measure.
-    Dependencies: Measure, ExtendedScaling, ExtendedSup, ExtendedSeries,
-    ExtendedToReal, ExtendedReal, SigmaAlgebra; Reals Axioms, Derived,
+    Dependencies: ExtendedArith, Measure, ExtendedScaling, ExtendedSup,
+    ExtendedSeries, ExtendedReal, SigmaAlgebra; Reals Axioms, Derived,
     Ring, Order, Inequalities; Hierarchy Operations, Notations, Subsets,
-    RangeSum; HoTT Basics, Types, ExcludedMiddle; Stdlib Setoid,
-    Morphisms, Ring, Field (for [field_paths]).
+    RangeSum; HoTT Basics, Types, ExcludedMiddle; Stdlib Setoid, Morphisms,
+    Ring.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Subsets RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
-From Quince.Measure Require Import SigmaAlgebra ExtendedReal ExtendedSeries ExtendedSup
-  ExtendedScaling ExtendedToReal Measure.
-From Stdlib Require Import Setoid Morphisms Ring Field.
+From Quince.Measure Require Import ExtendedArith SigmaAlgebra ExtendedReal ExtendedSeries
+  ExtendedSup ExtendedScaling Measure.
+From Stdlib Require Import Setoid Morphisms Ring.
 
 Local Open Scope hierarchy_scope.
 
-(** * 1. Arithmetic in [[0, ∞]] *)
-
-Lemma of_real_one : of_real 1 = 1.
-Proof. rewrite (of_real_fin 1 (Rlt_le_incl _ _ Rlt_0_1)). reflexivity. Qed.
-
-Lemma of_real_inv_cancel (k : R) (hk : 0 < k) (x : ennreal)
-  : of_real (/ k) * (of_real k * x) = x.
-Proof.
-  rewrite ennreal_mult_assoc, (of_real_mult_nonneg _ _ (Rlt_le_incl _ _ (Rinv_pos _ hk))).
-  assert (p : / k * k = 1) by (field_paths; exact (neq_not_Req _ _ (Rlt_neq _ hk))).
-  rewrite p, of_real_one. exact (ennreal_mult_one_l x).
-Qed.
-
-Lemma sum_range_ennreal_mult_l (c : ennreal) (u : nat -> ennreal) (k : nat)
-  : sum_range (fun n => c * u n) k = c * sum_range u k.
-Proof.
-  induction k as [|k IH].
-  - exact ((ennreal_mult_comm _ _) @ ennreal_mult_zero_l c)^.
-  - change (sum_range (fun n => c * u n) k + c * u k = c * (sum_range u k + u k)).
-    rewrite IH. exact (ennreal_mult_plus_distr_l _ _ _)^.
-Qed.
-
-(** * 2. Scaled measures *)
+(** * 1. Scaled measures *)
 
 Lemma ismeasure_scale `{Funext} `{ExcludedMiddle} {X : Type} `{Measurable X}
   (mu : (X -> HProp) -> ennreal) `{!IsMeasure mu} (c : ennreal) (hc : c <> infty)
@@ -71,7 +47,7 @@ Proof.
     exact (sup_exists _).2.
 Qed.
 
-(** * 3. Examples *)
+(** * 2. Examples *)
 
 Example of_real_one_at : of_real 1 = 1 := of_real_one.
 
