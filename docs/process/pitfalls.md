@@ -202,7 +202,7 @@ entry when the tool is fixed so that the trap is gone.
   each lemma's constraints on them stay with that lemma, so two lemmas
   can each check and a third that uses both fail with a universe
   inconsistency or a hang in instance search. In
-  `Probability/DoobMartingale` a measurable `g` on sequences, composed
+  `Probability/DoobProcess` a measurable `g` on sequences, composed
   with a map from `X`, set its σ-algebra's universe equal to `X`'s, and
   composed with a map from a product set it above; a lemma using both
   hung. Route every composite through one shape (there, the product) and
@@ -225,7 +225,7 @@ entry when the tool is fixed so that the trap is gone.
 - A measure used only to run Fubini still sets universes. Measuring
   `y ↦ ∫ F (y, w) dμ(w)` with `measurable_param_integral` and the law of
   a map from `X` as the first factor's measure ties that factor's
-  σ-algebra to `X`'s; in `Probability/DoobMartingale` it kept the past
+  σ-algebra to `X`'s; in `Probability/DoobProcess` it kept the past
   σ-algebra below `X`'s, so `IsMartingale` could not also take a step
   that needs the past inside `X`'s σ-algebra. The lemma's conclusion
   does not mention the measure: pass a point mass,
@@ -233,7 +233,7 @@ entry when the tool is fixed so that the trap is gone.
 - Beside `Freezing.freeze` on a past `W` measured for a generated
   σ-algebra, measuring `φ ∘ (W, f j)` or `x ↦ ∫ φ (W x, f j w)` for
   `X`'s own σ-algebra fails with a universe inconsistency
-  (`McDiarmidSharp.mgf_step`). Take integrability from an equal function
+  (`McDiarmidIncrement.mgf_step`). Take integrability from an equal function
   measured another way (moved along the pointwise equation), and to
   compare two integrals freeze their nonnegative difference and use
   `expectation_nonneg`, which needs no measurability (2026-10-23).

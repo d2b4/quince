@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-28, when S6-23 and S6-24 were fixed, after (e3c2d2) landed and the review of section 6 recorded S6-23 to S6-25. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-28, when S6-25 was fixed, after S6-23 and S6-24 were fixed and the review of section 6 recorded S6-23 to S6-25. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -222,8 +222,8 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Concentration (a): sub-Gaussian random variables; Hoeffding's lemma; Hoeffding's inequality for sums of independent bounded variables; the union bound | present | Quince `Analysis/HoeffdingBound`, `Probability/SubGaussian`, `IndependentSeqSimple`, `IndependentSeqNonneg`, `IndependentBlock`, `Hoeffding`, `Probability/UnionBound`; under `ExcludedMiddle`; original, Boucheron, Lugosi and Massart, *Concentration Inequalities* (2013), and Vershynin, *High-Dimensional Probability* (2018), chapter 2 |
 | Concentration (b1): the Azuma-Hoeffding inequality for martingales with bounded differences | present | `Probability/MartingaleDifference` (the conditional form of Hoeffding's lemma), `Probability/Azuma` (`Y n - Y 0` sub-Gaussian; the Azuma-Hoeffding and Azuma inequalities); under Univalence and `ExcludedMiddle`; original, following Williams, exercise E14.2 |
 | Concentration (b2a1): the freezing lemma: for `W` measurable for the σ-algebra of a selection of an independent sequence leaving out `f j`, the law of `(W, f j)` is the product of the laws, and `E φ (W, f j) = E_x E_w φ (W x, f j w)`; split 2026-10-23 | present | Quince `Measure/MeasureAgree`, `Probability/Freezing`; under `ExcludedMiddle` and `HasTrChoice 0 nat`; original, following van Handel's APC 550 notes (2016), section 3.2; [hint](hints/06-probability.md) |
-| Concentration (b2a2): McDiarmid's bounded-differences inequality with Azuma's constant `exp (-t² / (2 Σ cᵢ²))`, through the Doob martingale of a function of independent variables | present | Quince `Probability/DoobMartingale` (`ismartingale_doob`), `McDiarmid` (`mcdiarmid_azuma`, `cᵢ > 0`); under `ExcludedMiddle` and `HasTrChoice 0 nat`; original, following van Handel's APC 550 notes (2016-12-21), Theorem 3.11, p. 52; [hint](hints/06-probability.md) |
-| Concentration (b2b): McDiarmid's inequality with the sharp constant `exp (-2t² / Σ cᵢ²)`, through predictable bounds on the increments | present | Quince `Probability/McDiarmidSharp` (`mcdiarmid`, `mcdiarmid_subgaussian`, `cᵢ > 0`); under `ExcludedMiddle` and `HasTrChoice 0 nat`; original, following van Handel's APC 550 notes (2016-12-21), Corollary 3.9 and Theorem 3.11, p. 52; [hint](hints/06-probability.md) |
+| Concentration (b2a2): McDiarmid's bounded-differences inequality with Azuma's constant `exp (-t² / (2 Σ cᵢ²))`, through the Doob martingale of a function of independent variables | present | Quince `Probability/DoobProcess`, `DoobMartingale` (`ismartingale_doob`), `McDiarmid` (`mcdiarmid_azuma`, `cᵢ > 0`); under `ExcludedMiddle` and `HasTrChoice 0 nat`; original, following van Handel's APC 550 notes (2016-12-21), Theorem 3.11, p. 52; [hint](hints/06-probability.md) |
+| Concentration (b2b): McDiarmid's inequality with the sharp constant `exp (-2t² / Σ cᵢ²)`, through predictable bounds on the increments | present | Quince `Analysis/BoundedOscillation`, `Probability/McDiarmidIncrement` (`mgf_step`), `McDiarmidSharp` (`mcdiarmid`, `mcdiarmid_subgaussian`, `cᵢ > 0`); under `ExcludedMiddle` and `HasTrChoice 0 nat`; original, following van Handel's APC 550 notes (2016-12-21), Corollary 3.9 and Theorem 3.11, p. 52; [hint](hints/06-probability.md) |
 | Concentration (c): Bernstein's inequality for sums of independent bounded variables, through the sub-exponential moment bound | present | Quince `Analysis/ExpBernsteinBound`, `Probability/BernsteinInequality` (`bernstein_inequality`, `_abs`, for any `v > 0` with `Σ E Xᵢ² ≤ v`); under `ExcludedMiddle`; original, following Vershynin (2018), Theorem 2.8.4 and Exercises 2.8.5–2.8.6, p. 38; [hint](hints/06-probability.md) |
 | Convergence in distribution (a): weak convergence of laws on `R` against bounded continuous test functions; the continuous mapping theorem; distribution functions converge at continuity points of the limit | present | Quince `Probability/Ramp`, `WeakConvergence` (pointwise convergence gives convergence in distribution), `WeakDistribution`; under Univalence and `ExcludedMiddle`; original, Avigad, Hölzl and Serafin, arXiv 1405.7012v3, section 4.1, for the statements; split 2026-10-21 |
 | Convergence in distribution (b): the converse, from distribution functions at continuity points to bounded continuous test functions; convergence in probability; Slutsky's lemma | present | Quince `Analysis/MonotoneContinuity`, `Probability/StepApprox`, `WeakConverse`, `ConvergenceInProbability`, `Slutsky`; under Univalence and `ExcludedMiddle`; original, arXiv 1405.7012v3, section 4.1, and Mathlib, for the statements |
@@ -791,24 +791,19 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S6-25** (review of section 6, 2026-10-28). Two files of the section
-  are well over the line guideline and split by subject, as the backlog
-  noted on 2026-10-23. `Probability/DoobMartingale` has 496 lines (546 before S6-23 and S6-24):
-  sections 1 to 4 (splices, bounded differences, the martingale and its
-  measurability) and sections 5 and 6 (the step by freezing,
-  `ismartingale_doob`). `Probability/McDiarmidSharp` has 358 lines:
-  `oscillation_interval` (section 1) is a fact about the reals, and the
-  increment with `mgf_step` and the induction with the tail are two
-  subjects. `Probability/McDiarmid` and `McDiarmidSharp` import
-  `DoobMartingale`, and section 20's Rademacher complexity will import
-  McDiarmid's inequality. Fix in one batch, after S6-23 and S6-24 (which
-  take lines out of `DoobMartingale`): split `DoobMartingale` after
-  section 4, restating the section context and making the local
-  instances `measurable_doob_at` and `measurable_g_splice_prod` global
-  or proving them again; move `oscillation_interval` to an `Analysis/`
-  or `Reals/` file and split `McDiarmidSharp` after `mgf_step`; every
-  statement and name kept, and `ismartingale_doob`'s and `mgf_step`'s
-  universes checked after the split.
+None is open.
+
+S6-25, the third finding of the review of section 6 (2026-10-28), was
+fixed on 2026-10-28: the two files over the line guideline are split
+by subject. `Probability/DoobProcess` holds the splices, the bounded
+differences, the Doob martingale and its measurability, and
+`Probability/DoobMartingale` the step by freezing and
+`ismartingale_doob`; `oscillation_interval` is
+`Analysis/BoundedOscillation`, `Probability/McDiarmidIncrement` holds
+the increment for a fixed past and `mgf_step`, and
+`Probability/McDiarmidSharp` the induction and the tail. Every name and
+statement is kept, and `ismartingale_doob` and `mgf_step` check at
+their old call sites.
 
 S6-24, the second finding of the review of section 6 (2026-10-28),
 was fixed on 2026-10-28: that a bounded measurable real function is

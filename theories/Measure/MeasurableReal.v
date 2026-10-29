@@ -251,7 +251,7 @@ End Real.
     constant into [R] for a generated σ-algebra on the source takes
     [measurable_const_map], since [measurable_real_const]'s Borel
     universes clash with those of a map into sequences
-    (Probability/DoobMartingale). *)
+    (Probability/DoobProcess, DoobMartingale). *)
 
 (** A constant map is measurable for any σ-algebra on its source. *)
 Lemma measurable_const_map `{Univalence} `{ExcludedMiddle} {X Y : Type} `{IsSigmaAlgebra X}

@@ -80,9 +80,11 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Probability/IndependentSeqNonneg.v` | original over `Probability/IndependentSeqSimple` and `IndependentNonneg` [50] |
 | `theories/Probability/IndependentSelection.v` | original over `Measure/MeasureUnique` and `Probability/Independence` [51] |
 | `theories/Probability/Freezing.v` | original over `Probability/IndependentSelection`, `Measure/ProductUnique` (its choice-free `prod_measure_unique_sub`), `Fubini` (`fubini_l` only), `ChangeOfVariables` and `MeasureAgree`, under `ExcludedMiddle` and `HasTrChoice 0 nat` [56] |
-| `theories/Probability/DoobMartingale.v` | original over `Probability/IndependentSelection`, `Probability/Freezing`, `Martingale`, `Measure/Fubini`, `ProductSigmaFinite` and `SequenceSigma`, under `ExcludedMiddle` and `HasTrChoice 0 nat` [57] |
-| `theories/Probability/McDiarmid.v` | original over `Probability/DoobMartingale` and `Azuma`, under `ExcludedMiddle` and `HasTrChoice 0 nat` [58] |
-| `theories/Probability/McDiarmidSharp.v` | original over `Probability/DoobMartingale`, `Freezing`, `SubGaussian` (`hoeffding_lemma`) and `Reals/Completeness`, under `ExcludedMiddle` and `HasTrChoice 0 nat` [59] |
+| `theories/Probability/DoobProcess.v` | original over `Probability/IndependentSelection`, `Filtration`, `Measure/Fubini`, `ProductSigmaFinite` and `SequenceSigma`, under `ExcludedMiddle` and `HasTrChoice 0 nat` (sections 1 to 4 of `DoobMartingale`, split from it on 2026-10-28) [57] |
+| `theories/Probability/DoobMartingale.v` | original over `Probability/DoobProcess`, `Freezing` and `Martingale`, under `ExcludedMiddle` and `HasTrChoice 0 nat` (its sections 1 to 4 split to `DoobProcess` on 2026-10-28) [57] |
+| `theories/Probability/McDiarmid.v` | original over `Probability/DoobProcess`, `DoobMartingale` and `Azuma`, under `ExcludedMiddle` and `HasTrChoice 0 nat` [58] |
+| `theories/Probability/McDiarmidIncrement.v` | original over `Probability/DoobMartingale`, `Freezing`, `SubGaussian` (`hoeffding_lemma`) and `Analysis/BoundedOscillation`, under `ExcludedMiddle` and `HasTrChoice 0 nat` (sections 2 and 3 of `McDiarmidSharp`, split from it on 2026-10-28) [59] |
+| `theories/Probability/McDiarmidSharp.v` | original over `Probability/McDiarmidIncrement` and `SubGaussian`, under `ExcludedMiddle` and `HasTrChoice 0 nat` (its sections 1 to 3 moved to `Analysis/BoundedOscillation` and `McDiarmidIncrement` on 2026-10-28) [59] |
 | `theories/Probability/BernsteinInequality.v` | original over `Analysis/ExpBernsteinBound`, `Probability/SubGaussian` (`chernoff`) and `IndependentBlock`, under `ExcludedMiddle` [60] |
 | `theories/Probability/BernoulliHistory.v` | original over `Probability/FiniteSpace` [62] |
 | `theories/Probability/TwoPointBound.v` | original over `Probability/BernoulliHistory` [63] |

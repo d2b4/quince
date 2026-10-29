@@ -331,6 +331,15 @@ from `X` or from a product. A constant into `R` for a generated
 `measurable_const_at`), not `measurable_real_const`,
 whose Borel universes clash with `measurable_select_term`'s.
 
+**Split 2026-10-28 (S6-25).** Sections 1 to 4 of `DoobMartingale`
+above are now `Probability/DoobProcess`; `DoobMartingale` keeps the
+step and `ismartingale_doob`, taking `measurable_doob_at` and
+`integrable_doob` as local instances applied to the section
+variables. `oscillation_interval` is `Analysis/BoundedOscillation`;
+`McDiarmidSharp`'s increment and `mgf_step` are
+`Probability/McDiarmidIncrement`, and `McDiarmidSharp` keeps the
+induction and the tail. Names, statements and universes are unchanged.
+
 **Checked against.** Vershynin, 1st ed., p. 38, its text and the
 rendered page; the statements typechecked at `ade90e2`.
 

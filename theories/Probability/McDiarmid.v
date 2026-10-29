@@ -4,10 +4,10 @@
     coordinates below [n] and changes by at most [c i > 0] when
     coordinate [i] alone changes. Then
     [P (g (f ·) - E g (f ·) ≥ t) ≤ e^{-t² / (2 Σ_{i<n} c_i²)}]. The Doob
-    martingale of [g] ([DoobMartingale]) starts at [E g (f ·)], ends at
-    [g (f ·)], and has increments at most [c k], so Azuma's inequality
-    ([Azuma.azuma]) applies to it. The theorem's constant
-    [e^{-2t² / Σ c_i²}] needs the increments' predictable bounds
+    martingale of [g] ([DoobProcess], [DoobMartingale]) starts at
+    [E g (f ·)], ends at [g (f ·)], and has increments at most [c k],
+    so Azuma's inequality ([Azuma.azuma]) applies to it. The theorem's
+    constant [e^{-2t² / Σ c_i²}] needs the increments' predictable bounds
     (Concentration (b2b)); this is four times weaker in the exponent.
 
     Original, following van Handel, Probability in High Dimension (APC
@@ -19,7 +19,7 @@
     1. McDiarmid's inequality with Azuma's constant
 
     Layer: Probability.
-    Dependencies: DoobMartingale, Azuma, Martingale, Filtration,
+    Dependencies: DoobProcess, DoobMartingale, Azuma, Martingale, Filtration,
     IndependentSelection, Independence, MarkovIntegral,
     LebesgueExpectation, ProbabilityMeasure; Measure SequenceSigma,
     SigmaGenerated, MeasurableMap, Borel, SigmaAlgebra; Analysis Exp;
@@ -35,7 +35,8 @@ From Quince.Reals Require Import Axioms Derived Abs.
 From Quince.Analysis Require Import Exp.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel SigmaGenerated SequenceSigma.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation MarkovIntegral
-  Independence IndependentSelection Filtration Martingale Azuma DoobMartingale.
+  Independence IndependentSelection Filtration Martingale Azuma DoobProcess
+  DoobMartingale.
 
 Local Open Scope hierarchy_scope.
 
