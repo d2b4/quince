@@ -1230,7 +1230,18 @@ destructs it first; the decision on hom-sets is
 is outside the closed core and `Combinatorics/FiniteDecidable`'s does
 not compute);
 (b) the connections and de Morgan cube categories, with normal forms:
-one or two batches; (c) the universal property: one batch, optional.
+split 2026-10-29 into (b1), (b2) and (b3). (b1) landed 2026-10-29 as
+`TypeTheory/MonotoneBool` and `DedekindCube`: by Proposition 2 the
+lattice terms without reversal are represented by monotone functions
+`(Fin n -> Bool) -> Bool`, a normal form whose relative monad laws
+compute and whose equality decides by splitting on the last variable;
+the functor from `cart_cube` is `Categories/RelativeKleisliMor` on a
+morphism of relative monads. For (b2), the free de Morgan algebra on
+`n` names is the free bounded distributive lattice on `n + n` names
+(the names and their reversals), so the monotone functions in `n + n`
+variables with reversal `f ↦ ¬ f (¬ v ∘ swap)` are a candidate
+normal form; check that reading against a source before building.
+(b3) proves the disjunctive normal form; (c) the universal property: one batch, optional.
 
 **Checked against.** Buchholtz and Morehouse, arXiv 1701.08189v2,
 pp. 5–10 (source and text) and the rendered p. 6; Angiuli et al., MSCS
