@@ -829,3 +829,12 @@ entry when the tool is fixed so that the trap is gone.
   with the type of `t` left to inference ran out of memory; state
   the path with `assert` and give `t`'s type (2026-10-29,
   `TypeTheory/PresheafSigma`, `PresheafSigmaPair`).
+- A morphism of elements written `(u; idpath)` with a type ascription
+  `: hom ((I; γ) : elements Γ) (J; fmor Γ u γ)` does not elaborate
+  ("Cannot infer this placeholder of type ... -> Type"), and nor does
+  an element `(L; cat_id L)` of a representable; use
+  `PresheafPiData`'s `elem_mor K u γ`. For a morphism `(u; e)` out of
+  an element of a comprehension, `cbn in u, e. destruct e` works where
+  `destruct e` alone fails to abstract. Leaving a path of codes as an
+  evar for a later `refine` to unify took 25 s in one step; give it
+  explicitly (2026-10-29, `TypeTheory/PresheafPiLam`).

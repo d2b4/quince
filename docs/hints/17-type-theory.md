@@ -1476,7 +1476,11 @@ with the code hypotheses, split 2026-10-29 into (b1) Σ (landed
 `psh_weaken_eq`, and `psh_inst_val` with `psh_inst_val_eq`;
 `PresheafSigma`, `psh_sig_ty` and `psh_sig_ty_subst`; and
 `PresheafSigmaPair`, `psh_sig_str`, over hypotheses `sigc`, `El_sigc`
-as in `CwFFamiliesSigma`) and (b2) Π. For (b2): a code for the
+as in `CwFFamiliesSigma`) and (b2) Π (landed 2026-10-29 as
+`TypeTheory/PresheafPiData`, `PresheafPi`, `PresheafPiSubst`,
+`PresheafPiLam` and `PresheafPiStr`, `psh_pi_str`, over hypotheses
+`pshpic` and `El_pshpic` as planned below; application is
+`psh_pi_unlam_val`, the decoded term at `(id, x)`). For (b2): a code for the
 Π-fibre at `(I, γ)` cannot depend on `Γ`, `A` and `B` directly, or
 `pi_ty_subst` fails (the fibre at `σ γ` and the substituted one are
 different codes). Index the hypothesis by the representable instead:
