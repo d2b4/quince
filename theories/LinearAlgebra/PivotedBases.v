@@ -51,6 +51,8 @@ Section PivotedBases.
 
   Context `{Funext} {F : Type} `{IsDecField F} `{!DecidablePaths F}.
 
+  Local Instance isintegraldomain_F : IsIntegralDomain F := isintegraldomain_isdecfield.
+
   Lemma fin_snoc_eta {X : Type} {k : nat} (f : Fin (S k) -> X)
     : fin_snoc (fun j => f (inl j)) (f (inr tt)) = f.
   Proof. apply path_forall; intros [j | []]; reflexivity. Qed.
@@ -75,9 +77,6 @@ Section PivotedBases.
     intros c z. apply b. apply path_forall; intro j.
     exact (ap10 ((fvec_rec_ext0 us c)^ @ z) (inl j)).
   Qed.
-
-  Lemma mult_zero_nonzero (a b : F) (nb : b <> 0) (z : b * a = 0) : a = 0.
-  Proof. exact (decfield_div_unique b 0 a nb z @ ring_mult_0_l _). Qed.
 
   (** A pivoted matrix sends every vector into the rows above [p]. *)
   Lemma pivoted_apply_zero {m n : nat} (A : matrix (R := F) m n) (p : nat) `{!IsPivoted A p}
@@ -114,7 +113,7 @@ Section PivotedBases.
         (h : (y + scalar t col) r = 0) : t = 0.
       Proof.
         strip_truncations. destruct iy as [x iy]. destruct iy.
-        refine (mult_zero_nonzero t (U r (inr tt)) (fst lr) _).
+        refine (intdom_zero_product_l (U r (inr tt)) t (fst lr) _).
         refine ((monoid_unit_l (op := plus) _)^ @ _ @ h).
         exact (ap (fun a => a + _) (z x r (leq_refl _))^ @ ap (plus _) (cring_mult_comm _ _)).
       Qed.

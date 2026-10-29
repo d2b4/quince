@@ -16,7 +16,7 @@
     3. Clearings
 
     Layer: LinearAlgebra.
-    Dependencies: Determinant, RowSwitch, ClearColumn; Algebra
+    Dependencies: Determinant, Adjugate, RowSwitch, ClearColumn; Algebra
     SymmetricGroup, FreeModule, Matrix, CRingTactic; Hierarchy FinSets,
     Operations, Notations, Monoid, Ring; HoTT Basics, Types.
 
@@ -25,7 +25,7 @@
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
 From Quince.Algebra Require Import SymmetricGroup FreeModule Matrix CRingTactic.
-From Quince.LinearAlgebra Require Import Determinant RowSwitch ClearColumn.
+From Quince.LinearAlgebra Require Import Determinant Adjugate RowSwitch ClearColumn.
 
 Local Open Scope hierarchy_scope.
 
@@ -35,37 +35,24 @@ Section ElementaryDet.
 
   (** * 1. Replacing one row of the identity *)
 
-  (** The identity with row [k] replaced by [v]. *)
-  Definition replace_row {n : nat} (k : Fin n) (v : Fin n -> R) : matrix (R := R) n n
-    := fun i j => match dec_paths i k with inl _ => v j | inr _ => kronecker n i j end.
-
-  Example replace_row_at {n : nat} (k : Fin n) (v : Fin n -> R) : replace_row k v k = v.
-  Proof.
-    apply path_forall; intros j. unfold replace_row.
-    destruct (dec_paths k k) as [_ | ne]; [reflexivity | elim (ne idpath)].
-  Qed.
-
-  Lemma replace_row_other {n : nat} (k : Fin n) (v : Fin n -> R) (i : Fin n) (q : i <> k)
-    : replace_row k v i = identity_matrix n i.
-  Proof.
-    apply path_forall; intros j. unfold replace_row.
-    destruct (dec_paths i k) as [p | _]; [elim (q p) | reflexivity].
-  Qed.
-
-  Theorem det_row_replace {n : nat} (k : Fin n) (v : Fin n -> R) : det (replace_row k v) = v k.
+  (** [update_row (identity_matrix n) k v] is the identity with row [k]
+      replaced by [v]. *)
+  Theorem det_row_replace {n : nat} (k : Fin n) (v : Fin n -> R)
+    : det (update_row (identity_matrix n) k v) = v k.
   Proof.
     pose (w := fun j => v j - v k * kronecker n k j).
-    rewrite (det_row_plus (replace_row k v) (replace_row k (fun j => v k * kronecker n k j))
-               (replace_row k w) k).
-    2: { intros j. rewrite !replace_row_at. unfold w. cring_paths. }
-    2: { intros i q. rewrite !replace_row_other; [reflexivity | exact q | exact q]. }
-    2: { intros i q. rewrite !replace_row_other; [reflexivity | exact q | exact q]. }
+    rewrite (det_row_plus (update_row (identity_matrix n) k v)
+               (update_row (identity_matrix n) k (fun j => v k * kronecker n k j))
+               (update_row (identity_matrix n) k w) k).
+    2: { intros j. rewrite !update_row_at. unfold w. cring_paths. }
+    2: { intros i q. rewrite !update_row_other; [reflexivity | exact q | exact q]. }
+    2: { intros i q. rewrite !update_row_other; [reflexivity | exact q | exact q]. }
     rewrite (det_row_scale _ (identity_matrix n) k (v k)).
-    2: { intros j. rewrite replace_row_at. reflexivity. }
-    2: { intros i q. exact (replace_row_other k _ i q). }
+    2: { intros j. rewrite update_row_at. reflexivity. }
+    2: { intros i q. exact (update_row_other _ k _ i q). }
     rewrite det_identity.
-    assert (z : det (replace_row k w) = 0).
-    { refine ((det_transpose _)^ @ det_zero_row _ k _). intros j. unfold replace_row.
+    assert (z : det (update_row (identity_matrix n) k w) = 0).
+    { refine ((det_transpose _)^ @ det_zero_row _ k _). intros j. unfold update_row.
       destruct (dec_paths j k) as [p | q].
       - destruct p. unfold w. rewrite kronecker_refl. cring_paths.
       - exact (kronecker_neq n j k q). }
@@ -98,9 +85,10 @@ Section ElementaryDet.
     : det (clear_matrix c k) = 1.
   Proof.
     refine ((det_transpose _)^ @ _).
-    rewrite (det_row_plus _ (identity_matrix n) (replace_row k (fun j => - c j)) k).
+    rewrite (det_row_plus _ (identity_matrix n)
+               (update_row (identity_matrix n) k (fun j => - c j)) k).
     - rewrite det_identity, det_row_replace, h. cring_paths.
-    - intros j. rewrite replace_row_at. change (kronecker n j k - c j * kronecker n k k
+    - intros j. rewrite update_row_at. change (kronecker n j k - c j * kronecker n k k
                                                = kronecker n k j + - c j).
       rewrite kronecker_refl.
       destruct (dec_paths j k) as [p | q].
@@ -112,7 +100,7 @@ Section ElementaryDet.
       destruct (dec_paths i j) as [p | p'].
       + destruct p. rewrite kronecker_refl. cring_paths.
       + rewrite (kronecker_neq n j i (fun p => p' p^)), (kronecker_neq n i j p'). cring_paths.
-    - intros i q. rewrite (replace_row_other k _ i q). apply path_forall; intros j.
+    - intros i q. rewrite (update_row_other _ k _ i q). apply path_forall; intros j.
       change (kronecker n j i - c j * kronecker n k i = kronecker n i j).
       rewrite (kronecker_neq n k i (fun p => q p^)).
       destruct (dec_paths i j) as [p | p'].

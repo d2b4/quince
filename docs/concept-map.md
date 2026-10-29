@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-29, when S11-11 was fixed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-29, when S11-12 was fixed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -840,24 +840,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 Found by the fifth section 11 review (2026-10-29).
 
-- **S11-12. Special cases restated beside the general declaration.**
-  `LinearAlgebra/ElementaryDet`'s `replace_row k v` is
-  `Adjugate`'s `update_row (identity_matrix n) k v` (`identity_matrix`
-  is `kronecker`), and its `replace_row_at` and `replace_row_other` are
-  `update_row_at` and `update_row_other` there. `PivotedBases`'
-  `mult_zero_nonzero` (`b <> 0 -> b * a = 0 -> a = 0` in a field) is
-  `Hierarchy/Ring`'s `intdom_zero_product_l` at `Field`'s
-  `isintegraldomain_isdecfield`, as `Algebra/PolyRoots` and
-  `NumberTheory/GaussLemma` already use it. Fixing it gains one
-  row-replacement notion for determinants, where the next cofactor or
-  Cramer lemma will look. Builds on it: `det_row_replace` and
-  `det_clear_matrix` (`ElementaryDet`), `lead_last_zero`
-  (`PivotedBases`). Fix: import `Adjugate` into `ElementaryDet`, state
-  `det_row_replace` as `det (update_row (identity_matrix n) k v) = v k`
-  and delete `replace_row` and its two lemmas; in `PivotedBases`, a
-  local instance `isintegraldomain_isdecfield` and
-  `intdom_zero_product_l` in place of `mult_zero_nonzero`.
-
 - **S11-13. Hints for landed nodes are kept.** The
   [hints README](hints/README.md) says a batch that lands a node
   deletes the node's hint and that a hint file with no hints left is
@@ -879,7 +861,7 @@ Found by the fifth section 11 review (2026-10-29).
   the cited ones.
 
 - **S11-14. Two files over the line guideline.**
-  `LinearAlgebra/Dual` has 253 lines and `PivotedBases` 258, and the
+  `LinearAlgebra/Dual` has 253 lines and `PivotedBases` 257, and the
   standards script warns for both; each splits by subject. Fixing it
   gains files that keep to the standard before the next dual-space or
   rank lemma lands in them. Builds on it: `Annihilator`, `RankNullity`,
@@ -890,6 +872,15 @@ Found by the fifth section 11 review (2026-10-29).
   `fin_snoc_eta`, `fvec_rec_snoc`, `fvec_rec_ext0`, `lin_indep_ext0`),
   into its own file; keep every name and statement, and update the two
   map rows and the ledger.
+
+S11-12, a finding of the fifth review of section 11 (2026-10-29), was
+fixed on 2026-10-29: `LinearAlgebra/ElementaryDet` imports `Adjugate`,
+and `det_row_replace` states `det (update_row (identity_matrix n) k v)
+= v k`; `replace_row`, `replace_row_at` and `replace_row_other` are
+deleted for `update_row`, `update_row_at` and `update_row_other`.
+`PivotedBases`' `mult_zero_nonzero` is deleted: a local instance
+`isintegraldomain_isdecfield` gives `lead_last_zero`
+`intdom_zero_product_l`.
 
 S11-11, the first finding of the fifth review of section 11
 (2026-10-29), was fixed on 2026-10-29: `LinearAlgebra/Rayleigh` and
