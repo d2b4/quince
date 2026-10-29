@@ -1,17 +1,20 @@
 (** Uniqueness of the morphism out of the term model. Let [M] be a
     category with families whose objects form a set, with a unit type,
     extensional identity types, Π- and Σ-types and a closed base type
-    [o]. Two strict morphisms [term_cwf -> M] that preserve these
-    structures agree at every class of contexts, types, substitutions
+    [o]. Two strict morphisms [term_cwf_u u -> M] that preserve these
+    structures, at either value of the flag [u] of [CwFCalculus], agree at every class of contexts, types, substitutions
     and terms, in the sense of [CwFMorAgree]. The proof is one mutual
     [Fixpoint] over the four judgment families of [CwFCalculus], as in
     [CwFSoundness], whose motives are the agreements at members of
     [CwFTermAgree] with [AgreeCtxAll] of [CwFTermAgreeCtx] for every
     context: each rule goes to the lemma of its left side's head, or,
     where its right side is a premise's, moves that premise's agreement
-    along the derivation itself; the universe rules are refuted by
-    their premise [false = true]. That every such morphism agrees with
-    [term_cwf_mor] is in [CwFTermInitial].
+    along the derivation itself. The universe rules, whose premise is
+    [u = true], go to the closure [AgreeUnivAt] of [CwFTermAgreeUniv],
+    a hypothesis under that premise: at [false] it is
+    [agree_univ_at_false], and at [true] [CwFTermUniqueUniv] gives it
+    from morphisms preserving the universe and its codes. That every
+    such morphism agrees with [term_cwf_mor] is in [CwFTermInitial].
 
     Original, following Castellan, Clairambault and Dybjer, "Categories
     with families: unityped, simply typed, dependently typed", arXiv
@@ -30,7 +33,7 @@
     CwFTermTypes, CwFTermTerms, CwFTermModel, CwFTermUnitId, CwFTermLam,
     CwFTermProj, CwFMorAgree, CwFTermAgree, CwFTermAgreeSub,
     CwFTermAgreeUnitId, CwFTermAgreePi, CwFTermAgreeSigma,
-    CwFTermAgreeCtx; Categories Category, Functor; HoTT Basics, Types,
+    CwFTermAgreeCtx, CwFTermAgreeUniv; Categories Category, Functor; HoTT Basics, Types,
     Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
@@ -41,18 +44,19 @@ From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFUnit CwFIdentity Cw
   CwFMorphism CwFMorUnitId CwFMorPi CwFMorSigma CwFCalculus CwFCalculusBoundary CwFTermClasses
   CwFTermCategory CwFTermTypes CwFTermTerms CwFTermModel CwFTermUnitId CwFTermLam CwFTermProj
   CwFMorAgree CwFTermAgree CwFTermAgreeSub CwFTermAgreeUnitId CwFTermAgreePi CwFTermAgreeSigma
-  CwFTermAgreeCtx.
+  CwFTermAgreeCtx CwFTermAgreeUniv.
 
 Section Unique.
 
-  Context `{Univalence} {C : PreCategory} {M : CwF C} `{IsHSet (cat_ob C)}
+  Context {u : Bool} `{Univalence} {C : PreCategory} {M : CwF C} `{IsHSet (cat_ob C)}
     (U : UnitStr M) (J : IdStr M) (P : PiStr M) (S : SigmaStr M) (ob : cwf_ty M (cwf_empty M))
-    (G1 G2 : CwFMor term_cwf M)
-    (hb1 : PreservesBase G1 term_cwf_base ob) (hb2 : PreservesBase G2 term_cwf_base ob)
-    (hu1 : PreservesUnit G1 term_unit_str U) (hu2 : PreservesUnit G2 term_unit_str U)
-    (hi1 : PreservesId G1 term_id_str J) (hi2 : PreservesId G2 term_id_str J)
-    (hp1 : PreservesPi G1 term_pi_str P) (hp2 : PreservesPi G2 term_pi_str P)
-    (hs1 : PreservesSigma G1 term_sigma_str S) (hs2 : PreservesSigma G2 term_sigma_str S).
+    (G1 G2 : CwFMor (term_cwf_u u) M)
+    (hb1 : PreservesBase G1 (term_cwf_base_u u) ob) (hb2 : PreservesBase G2 (term_cwf_base_u u) ob)
+    (hu1 : PreservesUnit G1 (term_unit_str_u u) U) (hu2 : PreservesUnit G2 (term_unit_str_u u) U)
+    (hi1 : PreservesId G1 (term_id_str_u u) J) (hi2 : PreservesId G2 (term_id_str_u u) J)
+    (hp1 : PreservesPi G1 (term_pi_str_u u) P) (hp2 : PreservesPi G2 (term_pi_str_u u) P)
+    (hs1 : PreservesSigma G1 (term_sigma_str_u u) S) (hs2 : PreservesSigma G2 (term_sigma_str_u u) S)
+    (hU : u = true -> AgreeUnivAt G1 G2).
 
   Local Notation AC := (AgreeCtxAll G1 G2).
   Local Notation cat := (agree_ctx_all_at G1 G2).
@@ -74,14 +78,14 @@ Section Unique.
 
   (** * 1. The four judgment families *)
 
-  Fixpoint uniq_ctx {Γ Γ' : RCtx} (d : CtxEq Γ Γ') {struct d} : AC Γ
+  Fixpoint uniq_ctx {Γ Γ' : RCtx} (d : CtxEqU u Γ Γ') {struct d} : AC Γ
     := match d with
        | ce_trans _ _ _ d1 _ => uniq_ctx d1
        | ce_sym _ _ d1 => cmv d1 (uniq_ctx d1)
        | ce_one => tt
        | ce_ext _ _ _ _ _ d2 => uniq_ty d2
        end
-  with uniq_ty {Γ : RCtx} {A A' : RTy} (d : TyEq Γ A A') {struct d}
+  with uniq_ty {Γ : RCtx} {A A' : RTy} (d : TyEqU u Γ A A') {struct d}
     : AC Γ * AgreeTyAt G1 G2 Γ A
     := match d with
        | te_trans _ _ _ _ d1 _ => uniq_ty d1
@@ -113,11 +117,23 @@ Section Unique.
        | te_sig_sub _ _ _ _ _ d1 d2 =>
            let '((_, hA), hB) := uniq_ty d1 in let '(hΔ, hΓ, hγ) := uniq_sub d2 in
            (hΔ, ty_sub (te_sig (ctx_ext_wf_ty (ty_eq_ctx d1)) d1) d2 (cat hΓ) (ty_sig d1 hA hB) hγ)
-       | te_univ _ e _ | te_univ_sub _ _ _ e _ | te_el _ _ _ e _ _ | te_el_sub _ _ _ _ e _ _
-       | te_el_cunit _ e _ | te_el_cpi _ _ _ e _ _ _ | te_el_csig _ _ _ e _ _ _ =>
-           match false_ne_true e with end
+       | te_univ _ e d1 => (uniq_ctx d1, agu_univ (hU e) _)
+       | te_univ_sub _ _ _ e d1 => let '(hΔ, _, _) := uniq_sub d1 in
+           (hΔ, ty_eq (te_sym (te_univ_sub e d1)) (agu_univ (hU e) _))
+       | te_el _ _ _ e d1 d2 => (uniq_ctx d1, agu_el (hU e) (tml d2) (snd (uniq_tm d2)))
+       | te_el_sub _ _ _ _ e d1 d2 => let '(hΔ, hΓ, hγ) := uniq_sub d2 in
+           (hΔ, ty_sub (te_el e (tm_eq_ctx d1) d1) d2 (cat hΓ)
+                  (agu_el (hU e) d1 (snd (uniq_tm d1))) hγ)
+       | te_el_cunit _ e d1 =>
+           (uniq_ctx d1, agu_el (hU e) (me_cunit e d1) (agu_cunit (hU e) _))
+       | te_el_cpi _ _ _ e d1 d2 d3 =>
+           (uniq_ctx d1, agu_el (hU e) (me_cpi e d2 d3)
+                           (agu_cpi (hU e) d2 d3 (snd (uniq_tm d2)) (snd (uniq_tm d3))))
+       | te_el_csig _ _ _ e d1 d2 d3 =>
+           (uniq_ctx d1, agu_el (hU e) (me_csig e d2 d3)
+                           (agu_csig (hU e) d2 d3 (snd (uniq_tm d2)) (snd (uniq_tm d3))))
        end
-  with uniq_sub {Δ : RCtx} {γ γ' : RSub} {Γ : RCtx} (d : SubEq Δ γ γ' Γ) {struct d}
+  with uniq_sub {Δ : RCtx} {γ γ' : RSub} {Γ : RCtx} (d : SubEqU u Δ γ γ' Γ) {struct d}
     : AC Δ * AC Γ * AgreeSubAt G1 G2 Δ γ Γ
     := match d with
        | se_trans _ _ _ _ _ d1 _ => uniq_sub d1
@@ -147,7 +163,7 @@ Section Unique.
            (hΔ, hΓ, sub_eq (se_sym (se_p_pair d1 d2 d3)) hγ)
        | se_pair_eta _ _ _ _ d1 => uniq_sub d1
        end
-  with uniq_tm {Γ : RCtx} {a a' : RTm} {A : RTy} (d : TmEq Γ a a' A) {struct d}
+  with uniq_tm {Γ : RCtx} {a a' : RTm} {A : RTy} (d : TmEqU u Γ a a' A) {struct d}
     : AC Γ * AgreeTmAt G1 G2 Γ a A
     := match d with
        | me_trans _ _ _ _ _ d1 _ => uniq_tm d1
@@ -200,20 +216,32 @@ Section Unique.
            let '((hΓ, hA), hB) := uniq_ty d1 in let '(hΔ, _, hγ) := uniq_sub d4 in
            (hΔ, tm_sub (me_pair d1 d2 d3) d4 (cat hΓ)
                   (tm_pair d1 d2 d3 hA hB (snd (uniq_tm d2)) (snd (uniq_tm d3))) hγ)
-       | me_cunit _ e _ | me_cunit_sub _ _ _ e _ | me_cpi _ _ _ _ _ e _ _
-       | me_cpi_sub _ _ _ _ _ e _ _ _ | me_csig _ _ _ _ _ e _ _ | me_csig_sub _ _ _ _ _ e _ _ _ =>
-           match false_ne_true e with end
+       | me_cunit _ e d1 => (uniq_ctx d1, agu_cunit (hU e) _)
+       | me_cunit_sub _ _ _ e d1 => let '(hΔ, _, _) := uniq_sub d1 in
+           (hΔ, tm_eq (me_sym (me_cunit_sub e d1)) (agu_cunit (hU e) _))
+       | me_cpi _ _ _ _ _ e d1 d2 => let '(hΓ, ha) := uniq_tm d1 in
+           (hΓ, agu_cpi (hU e) (tml d1) (tml d2) ha (snd (uniq_tm d2)))
+       | me_cpi_sub _ _ _ _ _ e d1 d2 d3 => let '(hΔ, hΓ, hγ) := uniq_sub d3 in
+           (hΔ, agree_tm_at_conv G1 G2 (sub_eq_dom d3) (te_univ_sub e d3)
+                  (tm_sub (me_cpi e d1 d2) d3 (cat hΓ)
+                     (agu_cpi (hU e) d1 d2 (snd (uniq_tm d1)) (snd (uniq_tm d2))) hγ))
+       | me_csig _ _ _ _ _ e d1 d2 => let '(hΓ, ha) := uniq_tm d1 in
+           (hΓ, agu_csig (hU e) (tml d1) (tml d2) ha (snd (uniq_tm d2)))
+       | me_csig_sub _ _ _ _ _ e d1 d2 d3 => let '(hΔ, hΓ, hγ) := uniq_sub d3 in
+           (hΔ, agree_tm_at_conv G1 G2 (sub_eq_dom d3) (te_univ_sub e d3)
+                  (tm_sub (me_csig e d1 d2) d3 (cat hΓ)
+                     (agu_csig (hU e) d1 d2 (snd (uniq_tm d1)) (snd (uniq_tm d2))) hγ))
        end.
 
   (** * 2. Uniqueness *)
 
   (** The two morphisms agree at every class. *)
   Theorem term_cwf_mor_agree
-    : (forall X : TCtx, cm_fun G1 X = cm_fun G2 X)
-      * (forall (X : TCtx) (A : TTy X), AgreeTy G1 G2 A)
-      * (forall (Y X : TCtx) (s : TSub Y X), AgreeSub G1 G2 s)
-      * (forall (X : TCtx) (A : TTy X) (t : TTm X A),
-           AgreeTot G1 G2 ((A; t) : total_tm_ob term_cwf X)).
+    : (forall X : TCtxU u, cm_fun G1 X = cm_fun G2 X)
+      * (forall (X : TCtxU u) (A : TTy X), AgreeTy G1 G2 A)
+      * (forall (Y X : TCtxU u) (s : TSub Y X), AgreeSub G1 G2 s)
+      * (forall (X : TCtxU u) (A : TTy X) (t : TTm X A),
+           AgreeTot G1 G2 ((A; t) : total_tm_ob (term_cwf_u u) X)).
   Proof.
     refine (_, _, _, _).
     - intro X. pose proof (pin_exists _ X) as w. strip_truncations. destruct w as [Γ m].
@@ -228,8 +256,8 @@ Section Unique.
 
   (** The morphisms agree at the class of [1 · o]. *)
   Example term_cwf_mor_agree_one_base
-    : cm_fun G1 (tctx_cl rc_one_base ctx_wf_one_base)
-      = cm_fun G2 (tctx_cl rc_one_base ctx_wf_one_base)
+    : cm_fun G1 (tctx_cl rc_one_base (ce_ext ce_one te_base))
+      = cm_fun G2 (tctx_cl rc_one_base (ce_ext ce_one te_base))
     := fst (fst (fst term_cwf_mor_agree)) _.
 
 End Unique.

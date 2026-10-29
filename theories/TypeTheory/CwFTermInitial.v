@@ -23,7 +23,7 @@
     CwFTermCategory, CwFTermTypes, CwFTermTerms, CwFTermModel,
     CwFTermUnitId, CwFTermLam, CwFTermProj, CwFTermMor,
     CwFTermMorUnitId, CwFTermMorPi, CwFTermMorSigma, CwFMorAgree,
-    CwFTermUnique; Categories Category, Functor; HoTT Basics, Types.
+    CwFTermUnique, CwFTermAgreeUniv; Categories Category, Functor; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -32,7 +32,7 @@ From Quince.Categories Require Import Category Functor.
 From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFUnit CwFIdentity CwFPi CwFSigma
   CwFMorphism CwFMorUnitId CwFMorPi CwFMorSigma CwFTermCategory CwFTermTypes CwFTermTerms
   CwFTermModel CwFTermUnitId CwFTermLam CwFTermProj CwFTermMor CwFTermMorUnitId CwFTermMorPi
-  CwFTermMorSigma CwFMorAgree CwFTermUnique.
+  CwFTermMorSigma CwFMorAgree CwFTermUnique CwFTermAgreeUniv.
 
 Section Initial.
 
@@ -57,7 +57,8 @@ Section Initial.
   Proof.
     exact (term_cwf_mor_agree U J P S ob G F hb (term_cwf_mor_base M U J P S ob) hu
              (term_cwf_mor_unit M U J P S ob) hi (term_cwf_mor_id M U J P S ob) hp
-             (term_cwf_mor_pi M U J P S ob) hs (term_cwf_mor_sigma M U J P S ob)).
+             (term_cwf_mor_pi M U J P S ob) hs (term_cwf_mor_sigma M U J P S ob)
+             (agree_univ_at_false G F)).
   Qed.
 
 End Initial.

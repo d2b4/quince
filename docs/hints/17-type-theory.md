@@ -763,10 +763,29 @@ with `hv1 hv2 : PreservesUniv Gi term_univ_str V`, has
 agreement), `agree_tm_at_cunit`, `agree_tm_at_cpi` and
 `agree_tm_at_csig`, each by `pin_path` against `pin_tuniv`, `pin_tel`,
 `pin_tcpi` or `pin_tcsig` and the lemma of `CwFMorAgreeUniv` or
-`CwFMorAgreeUnivCodes`. For (e3c4e4), `CwFTermUnique` still refutes
-the universe rules by `false_ne_true`; at `true` they go to these
-lemmas, and the morphism of `CwFTermMorUniv` and `CwFTermMorUnivCodes`
-plays the part `term_cwf_mor` plays in `CwFTermInitial`.
+`CwFMorAgreeUnivCodes`.
+
+(e3c4e4) split 2026-10-28 into (e3c4e4a) uniqueness up to agreement
+at either flag and (e3c4e4b) the morphism of (e3c4e1) at `true`
+preserving the base, unit, identity, Π and Σ, then initiality at
+`true`. (e3c4e4a) landed 2026-10-28: `CwFTermAgreeUniv` has the record
+`AgreeUnivAt G1 G2` at either flag (`agu_univ`, `agu_el`, `agu_cunit`,
+`agu_cpi`, `agu_csig`), `agree_univ_at_false` refuting its premise and
+`agree_univ_at` building it at `true`. `CwFTermUnique` is a section
+over `u` with the last hypothesis `hU : u = true -> AgreeUnivAt G1 G2`,
+so `term_cwf_mor_agree` takes it last; each universe rule passes its
+premise `e` to `hU`, and `me_cpi_sub`, `me_csig_sub` move the
+agreement at `rt_sub rt_univ γ` to `rt_univ` with `agree_tm_at_conv`
+and `te_univ_sub`. `CwFTermUniqueUniv` states `term_cwf_mor_agree_univ`
+for a universe with codes `Uc : UnivCodesStr U P S`. For (e3c4e4b):
+`CwFTermMorUnitId`, `CwFTermMorPi` and `CwFTermMorSigma` are still at
+`false` through the notations `int_tty M N1 I P S ob` and
+`term_cwf_mor M N1 I P S ob`; generalize them as (e3c4e1) did
+`CwFTermMor` (sections over `V`, `u`, `wu`, names ending in `_u`, old
+names as notations), then pass `term_cwf_mor_univ` with
+`term_cwf_mor_pres_univ` and the code lemmas of `CwFTermMorUniv` and
+`CwFTermMorUnivCodes` to `term_cwf_mor_agree_univ`, as
+`CwFTermInitial` does at `false`.
 
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),

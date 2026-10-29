@@ -217,9 +217,10 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFTermAgreePi.v` | original over `CwFTermAgree`, `CwFMorAgreePi` and `CwFTermLam` [197], [210] |
 | `theories/TypeTheory/CwFTermAgreeSigma.v` | original over `CwFTermAgree`, `CwFMorAgreeSigma` and `CwFTermProj` [197], [210] |
 | `theories/TypeTheory/CwFTermAgreeCtx.v` | original over `CwFTermAgree` and `CwFCalculusBoundary` [198], [210] |
-| `theories/TypeTheory/CwFTermAgreeUniv.v` | original over `CwFTermAgree`, `CwFMorAgreeUniv`, `CwFMorAgreeUnivCodes` and `CwFTermUnivCodes` [210] |
-| `theories/TypeTheory/CwFTermUnique.v` | original over `CwFTermAgreeSub`, `CwFTermAgreeUnitId`, `CwFTermAgreePi`, `CwFTermAgreeSigma` and `CwFTermAgreeCtx`, mirroring `CwFSoundness` [198] |
-| `theories/TypeTheory/CwFTermInitial.v` | original over `CwFTermUnique`, `CwFTermMorUnitId`, `CwFTermMorPi` and `CwFTermMorSigma` [198] |
+| `theories/TypeTheory/CwFTermAgreeUniv.v` | original over `CwFTermAgree`, `CwFMorAgreeUniv`, `CwFMorAgreeUnivCodes` and `CwFTermUnivCodes` [210], [211] |
+| `theories/TypeTheory/CwFTermUnique.v` | original over `CwFTermAgreeSub`, `CwFTermAgreeUnitId`, `CwFTermAgreePi`, `CwFTermAgreeSigma` and `CwFTermAgreeCtx`, mirroring `CwFSoundness` [198], [211] |
+| `theories/TypeTheory/CwFTermInitial.v` | original over `CwFTermUnique`, `CwFTermMorUnitId`, `CwFTermMorPi` and `CwFTermMorSigma` [198], [211] |
+| `theories/TypeTheory/CwFTermUniqueUniv.v` | original over `CwFTermUnique` and `CwFTermAgreeUniv` [211] |
 | `theories/TypeTheory/CwFMorPath.v` | original over `CwFMorAgree` and `Categories/FunctorPath` [199] |
 | `theories/TypeTheory/CwFTermContr.v` | original over `CwFTermInitial` and `CwFMorPath` [199] |
 | `theories/TypeTheory/CwFMorUniv.v` | original over `CwFMorphism` and `CwFUniverse` [200] |
@@ -519,3 +520,4 @@ Notes:
 208. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43, as notes 189 and 190; here the maps on classes and the strict morphism from the term model, built at either value of the flag of note 202 from the soundness of note 207, so at `true` from the term model with a universe into a cwf with a universe with codes; the source builds them once, for its calculus; 2026-10-28)
 209. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43, as notes 191-193, with Hofmann, "Syntax and semantics of dependent types" (1997), section 2.1.6, pages 12-13, as note 202; here the strict morphism of note 208 at `true` preserves the universe, `El` and the codes of the unit, Π and Σ on the nose, in the sense of notes 200 and 201, each by the value of the partial interpretation at a member compared with the values of note 206; neither source states it; 2026-10-28)
 210. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43, as notes 196-198, with Hofmann, "Syntax and semantics of dependent types" (1997), section 2.1.6, pages 12-13, as note 202; here the agreement at members of notes 196-198 holds at either value of the universe flag, and at `true` the universe, `El` and the codes of the unit, Π and Σ agree where their parts do, for two strict morphisms preserving the universe and the codes in the sense of notes 200 and 201; neither source states it; 2026-10-28)
+211. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43, as note 198, with Hofmann, "Syntax and semantics of dependent types" (1997), section 2.1.6, pages 12-13, as note 202; here the uniqueness of note 198 holds at either value of the universe flag, the universe rules going to the closure of note 210 under their premise `u = true`, and at `true` two strict morphisms preserving the structures, the universe and its codes agree at every class; neither source states it; 2026-10-28)
