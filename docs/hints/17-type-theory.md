@@ -475,18 +475,23 @@ identity, and (e3c3b2b), Π and Σ. (e3c3b2a) landed 2026-10-28 as
 `preserves_id_refl`, the terms being forced) and `CwFTermMorUnitId`
 (`term_cwf_mor_base` by `transport_compose` and `int_tty_base`;
 `term_cwf_mor_unit` is `int_tty_unit`; `term_cwf_mor_id` by the value
-of `rt_eq`, with `pdef_pcheck M _ _`, which takes `M` alone). For
-(e3c3b2b), in a file `CwFMorPiSigma` and one for `term_cwf_mor` after
-it: carry `F B : Ty (F (Γ.A))` to `F Γ . F A` by `transport` along
-`cm_ext F Γ A`, and a term `F b` along `path_sigma' _ (cm_ext F Γ A)
-idpath` in `cwf_tm N`, then compare `pi_ty` and `pi_lam`. For the term
-model, move `pdef_int_tty (cin_text m mA) mB` to `sext` with
-`transport_pdef_ty (int_tctx_ext X A)` and `transport_compose`; terms
-need the same helper for `TmOf`. Σ's pairing takes `b` over
-`B[⟨id, a⟩]`, so first prove, for any strict `F`, that `F ⟨id, a⟩` is
-`⟨id, F a⟩` along `cm_ext` (from `cm_ext_pq` and `cwf_pair_unique`);
-then `F (B[⟨id, a⟩])` is the carried `F B` at `⟨id, F a⟩`. That lemma
-may be a batch of its own.
+of `rt_eq`, with `pdef_pcheck M _ _`, which takes `M` alone). (e3c3b2b) split 2026-10-28 into (e3c3b2b1), Π with λ, and
+(e3c3b2b2), Σ with pairing. (e3c3b2b1) landed 2026-10-28 as
+`TypeTheory/CwFMorPi` (`cm_ty_ext`, `F B` by `transport` along
+`cm_ext F Γ A`; `cm_tm_ext`, `F b` by `transportD`; the record
+`PreservesPi` with `pres_pi_ty`, `pres_pi_lam`; `preserves_pi_unlam` by
+`equiv_inj` of `pi_lam_equiv`) and `CwFTermMorPi` (`transport_sig_hset`,
+`transport_pdef_tm`, `term_cwf_mor_pi_ty`, `term_cwf_mor_lam`,
+`term_cwf_mor_pi`). In those proofs `pdef_pbind _ (pdef_pret _)` does
+not unify against the unfolded `int_ty`: `change` the goal to `pbind
+(iT B0 (sext ..)) (fun B' => pret ..)` and give `pdef_pbind` its `k`
+and `x`; and give `transport_sig_hset` its `P`. For (e3c3b2b2), in a
+file `CwFMorSigma` and one for `term_cwf_mor` after it: Σ's pairing
+takes `b` over `B[⟨id, a⟩]`, so first prove, for any strict `F`, that
+`F ⟨id, a⟩` is `⟨id, F a⟩` along `cm_ext` (from `cm_ext_pq`,
+`cm_tm_subst` and `cwf_pair_unique`; generalize the target of
+`cm_ext`'s path to destruct it); then `F (B[⟨id, a⟩])` is
+`cm_ty_ext F B` at `⟨id, F a⟩`. That lemma may be a batch of its own.
 
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),
