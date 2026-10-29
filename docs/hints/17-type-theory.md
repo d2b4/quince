@@ -786,6 +786,23 @@ unification picks the wrong line. For (d3), `⌜A⌝ρ` is `(A[pt ρ];
 kan_subst (pt ρ) A K)`, and `El ⌜A⌝ = A` with Kan structures is a
 comparison of values by the same lemmas.
 
+**(d3) split** on 2026-10-29 into (d3a), the codes and `El ⌜A⌝ = A`,
+and (d3b), `⌜El T⌝ = T`. **(d3a) landed** the same day as
+`TypeTheory/FibCode`: `fib_code_at c ρ := (hs_char_at A c ρ; kan_subst
+ŷρ A K)`, natural by `hs_char_natural` and `kan_psh_comp` at
+`code_elem_mor c ρ := (ŷρ; 1)`; `fib_code_el` as `fib_el_point` was
+proved; `fib_code_el_kan` by `path_kanstr` and values: strip the moved
+structure (`kan_transport_elv_fwd`, then `elv_pfam_line`,
+`kan_transport_elv`), and `X.2` is `kan_subst ŷ(x id) A K`, so
+`kan_comp_elv K` with `x m f = fmor Γ f (x id)` from `x`'s naturality
+closes it. Grab the transported family with `match goal with |- elv
+((transport _ ?P ?w).1 m f h) = _` and pass `P` and `w` explicitly: with
+holes, `refine (elv_pfam_line _ _ m f h @ _)` failed to unify. For
+(d3b), at `ρ` the point of `T ∘ ŷρ ∘ x` is `fib_mor (x id) (T ρ)`, whose
+structure is `kan_subst` of `(T ρ).2` along `y (x id)`, so the same
+comparison applies: first components by `fib_el_point` and
+`hs_char_unchar_at`, Kan structures by values.
+
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et
