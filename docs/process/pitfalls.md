@@ -997,3 +997,12 @@ entry when the tool is fixed so that the trap is gone.
   `genel_restrict h x` only pointwise needs no congruence lemmas: state
   the uniformity lemma at any `x'` with a pointwise path, then
   `path_forall` twice and `destruct` the path (`GlueWeakAt`).
+- `kan_comp_elv` (or `elv_pfam`) on a goal whose `elv` is typed in `A`
+  while the composite's values are typed in `A` restricted
+  (`psh_ty_mor (incl Γ φ) A`): `refine` fails to unify `cpsh_ob A
+  (m; _)` with `cpsh_ob (psh_ty_mor ...) (m; ?x m f)`, though the two
+  are convertible. Name the lines and the family (`kan_comp_elv (C :=
+  psh_ty_mor ...) (x := ...) (x' := ...)`), and ascribe a `Cap` or
+  `Tube` passed to `elv_pfam` as a `PFam` with its code family written
+  out (2026-10-29, `TypeTheory/KanAdjust`). A local notation in a file
+  may not share the name of a constant the same file declares.

@@ -723,6 +723,28 @@ at a point, `GlueEquivLift`) and a Glue family there is `T`'s
 (`pfam_join`) of `t` and `T`'s composite on `∀z.φ`; their agreement on
 `β ∧ ∀z.φ` is `kan_comp_tube` of `T`'s structure.
 
+**(c4) split** on 2026-10-29 into (c4a), `adjust_com` for any type, and
+(c4b), its application to Glue. **(c4a) landed** the same day as
+`TypeTheory/KanAdjustFill` and `KanAdjust`, after the source's section
+2.7, p. 443 (rendered). The partial structure is `KP : KanStr` on `A`
+restricted to `Γ, φ`; at `F` in `∀z.φ` along `x` (`ds_forall
+(cof_sieve φ xn)`) the line `x ∘ lift F` lifts by `cof_lift` and
+`adj_comp` composes the lifted problem from `r F` to any name. The
+filler `pfill` reads, at `g`, the composite at `g ∘ wk` to `g`'s last
+name at `line_at_name g` (`line_at_name_lift`: `line_at_name g ∘ lift
+(g ∘ wk) = g`), so no filling structure is needed. `kan_adjust φ K KP`
+composes in `K` with the tube `pfam_join t pfill`; `kan_adjust_subst :
+kan_subst (incl Γ φ) A (kan_adjust φ K KP) = KP`. Every comparison of
+composites at different lines goes through `kan_comp_elv`; give it the
+two lines (`x :=`, `x' :=`) and the code family (`C :=`) explicitly when
+the goal's values are typed in `A` rather than in `A` restricted, or
+unification fails. For (c4b): a path `psh_ty_mor (incl Γ φ) (glue_ty w)
+= T` by `PresheafUniverse.path_codepsh_pointwise`, the codes by
+`glue_code_at_true` and the actions by `glue_mor_at_true` (as
+`PresheafGlueTop.glue_ty_top_incl` does at `φ = 1`), then `kan_adjust φ
+(glue_kan w K E) (transport KanStr p^ KT)`, and its restriction to `Γ, φ`
+is `transport KanStr p^ KT` by `kan_adjust_subst`.
+
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et
