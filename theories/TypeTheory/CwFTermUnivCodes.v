@@ -6,7 +6,8 @@
     [Π(El t, El b)] and is stable under substitution, with [b]
     substituted along the weakening [s⁺] of [CwFUniverseCodes], which
     has the class of the raw weakening [γ⁺] as a member. [Σ̂(t, b)] is
-    the same with Σ.
+    the same with Σ. With the code of the unit type they make the
+    universe with codes of [CwFUniverseStr].
 
     Original, following Hofmann, "Syntax and semantics of dependent
     types" (1997), section 2.1.6, page 13, the rule U-Π and its
@@ -20,12 +21,14 @@
     1. Weakening along a decoded code
     2. The code of Π
     3. The code of Σ
+    4. The universe with codes
 
     Layer: TypeTheory.
     Dependencies: CwF, CwFWeaken, CwFUniverse, CwFUniverseCodes,
-    CwFUniverseSigma, CwFCalculus, CwFCalculusBoundary, CwFTermClasses,
-    CwFTermCategory, CwFTermTypes, CwFTermTerms, CwFTermModel,
-    CwFTermPi, CwFTermLam, CwFTermSigma, CwFTermProj, CwFTermUniv;
+    CwFUniverseSigma, CwFUniverseStr, CwFCalculus, CwFCalculusBoundary,
+    CwFTermClasses, CwFTermCategory, CwFTermTypes, CwFTermTerms,
+    CwFTermModel, CwFTermUnitId, CwFTermPi, CwFTermLam, CwFTermSigma,
+    CwFTermProj, CwFTermUniv;
     Hierarchy UniqueChoice; HoTT Basics, Types, Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
@@ -33,8 +36,9 @@
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import UniqueChoice.
 From Quince.TypeTheory Require Import CwF CwFWeaken CwFUniverse CwFUniverseCodes CwFUniverseSigma
-  CwFCalculus CwFCalculusBoundary CwFTermClasses CwFTermCategory CwFTermTypes CwFTermTerms
-  CwFTermModel CwFTermPi CwFTermLam CwFTermSigma CwFTermProj CwFTermUniv.
+  CwFUniverseStr CwFCalculus CwFCalculusBoundary CwFTermClasses CwFTermCategory CwFTermTypes
+  CwFTermTerms CwFTermModel CwFTermUnitId CwFTermPi CwFTermLam CwFTermSigma CwFTermProj
+  CwFTermUniv.
 
 Section UnivCodes.
 
@@ -238,5 +242,14 @@ Section UnivCodes.
   Example term_univ_sigma_code {X : TCtxU true} (t : UTm X) (b : UTm (text X (tel t)))
     : univ_sig term_univ_sigma t b = tcsig t b
     := idpath.
+
+  (** * 4. The universe with codes *)
+
+  (** The universe with codes on [T] at [true]. *)
+  Definition term_univ_codes
+    : UnivCodesStr (term_unit_str_u true) (term_pi_str_u true) (term_sigma_str_u true)
+    := Build_UnivCodesStr term_univ_str term_univ_unit term_univ_pi term_univ_sigma.
+
+  Example term_univ_codes_univ : ucs_univ term_univ_codes = term_univ_str := idpath.
 
 End UnivCodes.

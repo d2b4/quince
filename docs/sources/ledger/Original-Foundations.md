@@ -168,6 +168,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFFamiliesUniverse.v` | original over `CwFFamiliesUnitId` and `CwFUniverseHierarchy` [115] |
 | `theories/TypeTheory/CwFUniverseCodes.v` | original over `CwFPi` and `CwFUniverse` [166] |
 | `theories/TypeTheory/CwFUniverseSigma.v` | original over `CwFSigma` and `CwFUniverseCodes` [168] |
+| `theories/TypeTheory/CwFUniverseStr.v` | original over `CwFUniverse`, `CwFUniverseCodes` and `CwFUniverseSigma` [205] |
 | `theories/TypeTheory/CwFFamiliesUniverseCodes.v` | original over `CwFFamiliesPi`, `CwFFamiliesSigma`, `CwFFamiliesUniverse` and `CwFUniverseSigma` [167] |
 | `theories/TypeTheory/CwFCalculus.v` | original [169], [176], [178], [181], [184], [202] |
 | `theories/TypeTheory/CwFCalculusBoundary.v` | original over `CwFCalculus` [170], [202] |
@@ -182,7 +183,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFTermSigma.v` | original over `CwFSigma` and `CwFTermPi` [182], [184], [203] |
 | `theories/TypeTheory/CwFTermProj.v` | original over `CwFSigma`, `CwFTermPi` and `CwFTermSigma` [183], [184], [203] |
 | `theories/TypeTheory/CwFTelescope.v` | original over `CwF` [185] |
-| `theories/TypeTheory/CwFInterp.v` | original over `CwFCalculus`, `CwFTelescope` and the structures of `CwFUnit`, `CwFIdentity`, `CwFPi`, `CwFSigma` [185] |
+| `theories/TypeTheory/CwFInterp.v` | original over `CwFCalculus`, `CwFTelescope` and the structures of `CwFUnit`, `CwFIdentity`, `CwFPi`, `CwFSigma` and `CwFUniverseStr` [185], [205] |
 | `theories/TypeTheory/CwFSound.v` | original over `CwFInterp` [186] |
 | `theories/TypeTheory/CwFSoundSub.v` | original over `CwFSound`, `CwFWeaken` and `NaturalModelCwF` [186] |
 | `theories/TypeTheory/CwFSoundUnitId.v` | original over `CwFSoundSub` and the structures of `CwFUnit`, `CwFIdentity` [187] |
@@ -220,7 +221,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFMorUnivCodes.v` | original over `CwFMorUniv`, `CwFUniverseCodes` and `CwFUniverseSigma` [201] |
 | `theories/TypeTheory/CwFMorAgreeUnivCodes.v` | original over `CwFMorAgreeUniv` and `CwFMorUnivCodes` [201] |
 | `theories/TypeTheory/CwFTermUniv.v` | original over `CwFUniverse`, `CwFTermModel` and `CwFTermUnitId` [204] |
-| `theories/TypeTheory/CwFTermUnivCodes.v` | original over `CwFUniverseCodes`, `CwFUniverseSigma`, `CwFTermLam`, `CwFTermProj` and `CwFTermUniv` [204] |
+| `theories/TypeTheory/CwFTermUnivCodes.v` | original over `CwFUniverseCodes`, `CwFUniverseSigma`, `CwFTermLam`, `CwFTermProj` and `CwFTermUniv` [204], [205] |
 | `theories/TypeTheory/PresheafTypes.v` | original over `Categories/Presheaf` and `Elements` [116] |
 | `theories/TypeTheory/PresheafTerms.v` | original over `PresheafTypes` [117] |
 | `theories/TypeTheory/PresheafCwF.v` | original over `CwF` and `PresheafTerms` [118] |
@@ -506,3 +507,4 @@ Notes:
 202. (Hofmann, "Syntax and semantics of dependent types" (1997), section 2.1.6, pages 12-13, rules U-F, El-F and U-Π, as notes 113 and 166, and the analogue for Σ, as note 168; here those rules, with a code of the unit type, written as rules of the calculus of note 169 behind a flag whose value `false` gives that calculus unchanged; the source states them as rules of its calculus, without a flag; 2026-10-28)
 203. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 6, page 34, as notes 172-175, and the unit, identity, Π and Σ structures on it; here the term model built at either value of the flag of note 202, so at `true` over the calculus with a universe; the source builds it once, for its calculus; 2026-10-28)
 204. (Hofmann, "Syntax and semantics of dependent types" (1997), section 2.1.6, pages 12-13, rules U-F, El-F and U-Π and the analogues for the unit type and Σ, as note 202; on the term model of note 203 at `true`, Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 6, page 34; here `U` is the class of the raw universe, `El t` and the codes of Π and Σ are chosen by unique choice from the raw `El a`, `Π̂(a, b)` and `Σ̂(a, b)` of members, and each rule's premise `u = true` is `idpath`; neither source builds a universe on the term model; 2026-10-28)
+205. (Hofmann, "Syntax and semantics of dependent types" (1997), Theorem 3.35, as note 185, unchecked, and section 2.1.6, pages 12-13, rules U-F, El-F and U-Π and the analogues for the unit type and Σ, as note 202; here the partial interpretation of note 185 reads `U`, `El` and the codes from a universe with codes given as a partial value, and at the value defined nowhere is the interpretation of note 185 unchanged; the source interprets its calculus once, for a model with the structures it names; 2026-10-28)

@@ -636,6 +636,12 @@ entry when the tool is fixed so that the trap is gone.
   SCtx M". Give `pdef_pret` its value, and give a helper the raw syntax
   it is about explicitly (`pdef_ty_sub A γ`), since a value of `pret`
   does not determine it (2026-10-28, `TypeTheory/CwFSound`).
+- The same happens when the bound partial value is a variable `V` at
+  `pret U`: `pdef_pbind (pdef_pret U) (pdef_pret _)` for
+  `int_ty_u ... (pret U) rt_univ t` solved `_` as `U` and gave
+  `PDef (pbind (pret U) pret) U`. When every domain is `Unit` or a
+  guard, the domain witness and `idpath` are shorter:
+  `((tt; tt); idpath)` (2026-10-28, `TypeTheory/CwFInterp`).
 - In a `match` on a derivation of `CwFCalculus`, a constructor pattern
   needs an `_` for each implicit argument (`ce_trans _ _ _ d1 d2`):
   `ce_trans d1 d2` fails with "expected to be applied to 5 arguments".

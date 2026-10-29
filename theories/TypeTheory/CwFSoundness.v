@@ -155,6 +155,6 @@ Section Soundness.
 
   (** The derivation of [1 · o ⊢] interprets [1 · o] as [1] extended by [o]. *)
   Example sound_ctx_one_base : (sound_ctx ctx_wf_one_base).1 = sext (sempty M) ob
-    := pdef_unique (fst (sound_ctx ctx_wf_one_base).2) (pdef_int_ctx_one_base M N1 I P S ob).
+    := pdef_unique (fst (sound_ctx ctx_wf_one_base).2) (pdef_int_ctx_one_base M N1 I P S ob pnone).
 
 End Soundness.

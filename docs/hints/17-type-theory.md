@@ -670,6 +670,25 @@ section over `Univalence` alone. Every proof is the pattern of
 `CwFTermPi`: members by `pin_exists` or `tsub_rep`, well-formedness by
 `tm_wf_at`, the context premise of `te_el` by `tm_eq_ctx`.
 
+(e3c4d) split 2026-10-28 into (e3c4d1) the interpretation, (e3c4d2)
+the soundness lemmas over it and (e3c4d3) the universe rules and the
+soundness at `true`. (e3c4d1) landed 2026-10-28: `CwFUniverseStr`
+bundles `UnivStr`, `UnivUnit`, `UnivPi` and `UnivSigma` as
+`UnivCodesStr N1 P S` (`ucs_univ`, `ucs_unit`, `ucs_pi`, `ucs_sigma`);
+`CwFInterp`'s section takes `V : Partial (UnivCodesStr N1 P S)` after
+`ob`, and `int_ty_u` to `int_ctx_u` read `rt_univ`, `rt_el` and the
+codes by `pbind V`, checking each code's type `U` with `pcheck`. The
+old names are notations at `pnone`, `int_ty M N1 I P S ob`, so the
+soundness files' `Local Notation iT := (int_ty M N1 I P S ob)` lines
+are unchanged; only the Examples of `CwFInterp` gained `V`, so three
+call sites pass `pnone`. `CwFTermUnivCodes` gives `term_univ_codes`.
+For (e3c4d2), make `CwFSound` to `CwFSoundSigma` and `CwFValueSigma`
+sections that also take `V`, with `iT := (int_ty_u M N1 I P S ob V)`;
+a definedness proof at the universe cases is `pbind` on `V`'s value,
+and the Examples in `CwFInterp` section 4 show the shape
+(`((tt; tt); idpath)`, since `pdef_pbind (pdef_pret U) (pdef_pret _)`
+unifies the wrong way).
+
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),
 pp. 40–41 (text); the statements typechecked at `05b6a89`.

@@ -171,7 +171,7 @@ Section Interp.
   Proof.
     pose proof (pdef_int_tty (cin_cl rc_one ce_one)
                   (pin_pcl rt_base (tr (tr (rc_one; (cin_one, te_base)))))) as d.
-    exact (pdef_unique (transport_pdef_ty int_tctx_one d) (pdef_int_ty_base M N1 I P S ob)).
+    exact (pdef_unique (transport_pdef_ty int_tctx_one d) (pdef_int_ty_base M N1 I P S ob pnone)).
   Qed.
 
 End Interp.

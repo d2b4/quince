@@ -146,7 +146,7 @@ Section Sound.
 
   Example sctx_eq_one_base : SCtxEq rc_one_base rc_one_base
     := (sext (sempty M) ob;
-         (pdef_int_ctx_one_base M N1 I P S ob, pdef_int_ctx_one_base M N1 I P S ob)).
+         (pdef_int_ctx_one_base M N1 I P S ob pnone, pdef_int_ctx_one_base M N1 I P S ob pnone)).
 
   Example sty_eq_base : STyEq rc_one rt_base rt_base
     := (sempty M; (pdef_pret _, (ob; (pdef_pret _, pdef_pret _)))).
