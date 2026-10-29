@@ -305,74 +305,6 @@ it to the Π predicate with the hypotheses of `path_red_pi_pred`, so
 `red_weaken_pt` now a lemma of `ReducibilityPi`. `pres_pi_ty` and
 `pres_pi_lam` of `red_proj` are `idpath`.
 
-**(d4) split** on 2026-10-29 into (d4a) the coercion map, (d4b) the
-extension, (d4c) the fibre path and (d4d) uniformity and the
-`EquivStr` (Cohen et al., section 7.1, p. 15, read rendered). The
-source proves `transpⁱ E` an equivalence by contractible fibres and
-Lemma 7; `EquivStr` (c1) asks instead for the extension directly, and
-every composite here has a total cap, so nothing is composed on a
-sieve. Write `s = ρ γ`, `s' = ρ' γ`, `w = coe^{s→s'}`, and take `b` in
-`E(s')`, `a` on `ψ` in `E(s)` and `ω` on `ψ` from `w a` (`j = 0`) to `b`
-(`j = 1`). (1) `ω̃(j) := fill^{1→j}_{E(s')} b [ψ ↦ ω]`, total, `ω̃(1) =
-b`, `ω` on `ψ`. (2) `Q(i, j) := fill^{s'→i}_E ω̃(j) [ψ ∧ j = 0 ↦
-coe^{s→i} a]` over the two-dimensional line, the cap agreeing since
-`ω(0) = w a`. (3) `a' := Q(s, 0)`, which is `coe^{s→s} a = a` on `ψ`.
-(4) `ω'(j) := comp^{s→s'}_E Q(s, j) [ψ ↦ Q(·, j), j = 0 ↦ coe^{s→·} a',
-j = 1 ↦ Q(·, 1)]`, the three tubes joined by `KanJoin`; on `ψ ∧ j = 0`
-they agree because `a' = a` there and coercion is uniform. Then `ω'(0)
-= w a'`, `ω'(1) = Q(s', 1) = b` and `ω' = Q(s', ·) = ω` on `ψ`. `Q(·, 1)`
-needs no `j = 1` face in its tube: the `j = 0` tube is empty there.
-**(d4a) landed** the same day as `TypeTheory/LineEnds` (`CtxLine`,
-`DimEnd`, `cl_end_at`, `cl_end`, `cl_ty`, `cl_kan`) and `CoeMap`
-(`kan_coe_fill_elv`, `coe_at`, `coe_at_natural`, `coe_map`). The line
-is a map `ℓ : Γ(n) → Δ(n + 1)` with natural ends, not a type over `Γ ×
-I`, because (d5) needs the line `f ↦ cube_lift f` from `y[n], φ` to
-`y[n + 1], φ wk`. Naturality of `coe_map` is a chain of values:
-`kan_coe_fill_elv` moves to the restricted line, then
-`kan_coe_fill_uniform`, `elv_pfam` along `dim_inst_restrict`, and the
-filler's own naturality. Bind each presheaf of these files as an
-argument: declared by `Context`, every statement mentioning two of them
-took about 5 s (pitfalls, "Universes").
-
-**(d4b) split** the same day into (d4b1), the line of a generalised
-element and partial coercion, and (d4b2), steps (1)–(3) above, since
-the tube of `Q` on `ψ ∧ j = 0` is the coercion of the partial `a`,
-which no single composite gives (its cap would be partial). **(d4b1)
-landed** as `TypeTheory/LineGenEl` (`dim_lastof`, `dim_inst_lastof`,
-`cl_genel`, `isnaturalel_cl_genel`, `cl_genel_restrict`,
-`cl_genel_point`) and `CoePartial` (`elv_kan_coe_same`,
-`elv_kan_coe_point`, `pcoe_at_natural`, `pcoe`, `pcoe_end`,
-`pcoe_restrict`), with `CoeMap.kan_coe_point_natural`, the naturality
-of coercion at a point for any ends. For (d4b2): the composites of `ω̃`
-are in `cl_kan E ρ'` over `wk x`; `Q` is over the line `cl_genel ℓ (wk
-x)` at `[n + 2]` (base `[n + 1]` with `j`, last name `i`), with tube
-`pcoe` of `pfam_restrict (cube_wk n) a` on `ψ wk`, cut to `j = 0` by
-`pfam_mono`, and its cap `ω̃` moved to the face `i = ρ'` along
-`dim_lastof`: on that face the points of `cl_genel` differ from those
-of `E(ρ')` over `wk x` only in the last coordinate, so values move by
-`transport` along a path of dimension terms, compared through `elv`.
-
-**(d4b2) landed** the same day as `TypeTheory/LineGenElEnd`
-(`end_sect`, `end_sect_natural`, `end_point`, `pfam_end_sect`,
-`cl_genel_end`), `CoeSquare` (`pfam_repoint_on`, `de_genel`,
-`de_genel_face`, `cl_genel_face`, `sq_cap`, `sq_tube`, `sq_agree`,
-`coe_square`, `coe_square_tube`, `coe_square_cap`) and `CoeExtend`
-(`path_fill`, `sq_sieve`, `coe_fill_start`, `coe_ext_square`,
-`face0_point`, `coe_ext`, `coe_ext_agree`). The cap is not moved along
-`dim_lastof` by hand: `pfam_repoint_on` moves any family along points
-equal on its sieve, and on the face `z = ρ'(y id)` the points of `E(ρ')`
-at `y (f wk)` equal those of `cl_genel ℓ y` (`cl_genel_face`). `Q(ρ, ·)`
-is read by `cl_genel_end`, the values at `end_sect g = ⟨g, ρ (y g)⟩`,
-after restricting `Q` to the face `j = 0` and moving it to the line of
-`x` (`face0_point`). For (d4c): `ω'` composes in `K` over `cl_genel ℓ
-(wk x)` from `de_genel ρ (wk x)` to `de_genel ρ' (wk x)`, with cap `Q`
-cut to that face by `pfam_mono`, and tube the join (`KanJoin`) of `Q`
-on `ψ wk`, `pcoe` of `tube_const a'` on `j = 0` and `Q` on `j = 1`;
-the pieces agree on `ψ ∧ j = 0` by `coe_ext_agree` and on `ψ ∧ j = 1`
-trivially. `ω'` is then the composite read on the face `i = ρ'`:
-generalise `cl_genel_end` to a family on any sieve holding every
-`end_sect g`, since the composite is defined only on that face.
-
 **Checked against.** Altenkirch, Hofmann and Streicher (1995), p. 1
 (rendered); Fiore (2002), pp. 1, 9, 10 (rendered; its text layer
 does not extract); Coquand, arXiv 1810.09367v1, pp. 5–7 (text, source
@@ -941,6 +873,29 @@ the pieces agree on `ψ ∧ j = 0` by `coe_ext_agree` and on `ψ ∧ j = 1`
 trivially. `ω'` is then the composite read on the face `i = ρ'`:
 generalise `cl_genel_end` to a family on any sieve holding every
 `end_sect g`, since the composite is defined only on that face.
+
+**(d4c) landed** the same day as `TypeTheory/CoeFibreTube`
+(`fib_sieve`, `cap_sieve_disjoint`, `fib_tube_psi`, `fib_tube_0`,
+`fib_tube_1`, `fib_tube_ends`, `fib_tube`, `fib_cap`, `fib_tube_cap`)
+and `CoeFibrePath` (`coe_fib_comp`, `coe_fib_path`, `coe_fib_path_tube`,
+`coe_square_face`, `coe_fib_path_start`, `coe_fib_path_end`,
+`coe_fib_path_agree`, `coe_fib_path_fibre`), by that route, with
+`cl_genel_end_on` (a family on any sieve holding the maps
+`end_sect`), `end_sect_holds`, `end_sect_face` and `de_genel_at` in
+`LineGenElEnd`, and `face0_map` in `CoeExtend`. `pfam_join` and
+`pagree_join` need their sieves `S`, `S'` and `A := E` given: a `Tube`
+does not unify with the `PFam` on the pulled-back sieve. For (d4d), the
+`EquivStr` for `coe_map`: `eqv_el := coe_ext`, `eqv_path :=
+coe_fib_path`, `eqv_el_agree := coe_ext_agree`, `eqv_path_agree :=
+coe_fib_path_agree`, `eqv_path_fibre := coe_fib_path_fibre`; what is
+left is the two uniformity fields. They compare values (`elv`) of the
+restricted problem with the composed maps: `kan_fill_uniform` and
+`kan_comp_uniform` for the restricted fillers and composite, after
+showing that each restricted tube and cap (the `ω̃` of `path_fill`,
+`sq_tube` through `pcoe_restrict`, `sq_cap`, `fib_tube`) has the values
+of the problem built from `b'`, `a'`, `ω'`, which the hypotheses give
+only pointwise, so through `kan_comp_elv`, and a `kan_fill` analogue of
+it, rather than equalities of families.
 
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the

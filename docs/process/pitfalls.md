@@ -1029,3 +1029,12 @@ entry when the tool is fixed so that the trap is gone.
   and pass both; an agreement for `pfam_push` tubes needs a cast `(a :
   PAgree (A := E) (pfam_push ...) (pfam_push ...))` (2026-10-29,
   `TypeTheory/FibCode`).
+- A `Tube A x φ` or `Cap A x r` passed to `pfam_join`, `pagree_join`,
+  `pagree_join_l` or `pagree_join_r` does not unify with the `PFam A x
+  S` they expect, since `S` is the sieve pulled back along `cube_wk`:
+  give `(A := E) (S := ds_pull ...) (S' := ds_pull ...)` explicitly.
+  Likewise `elv_pfam _ q _ _` cannot infer the family under `pfam_push`;
+  name it. `check_standards.py` rejects a declaration name already used
+  in another file (`line_end`, `fib_comp` were taken): search the name
+  with the rocq-search skill before choosing it (2026-10-29,
+  `TypeTheory/CoeFibreTube`, `CoeExtend`).

@@ -23,7 +23,7 @@
     3. The square
 
     Layer: TypeTheory.
-    Dependencies: CoePartial, CoeMap, LineGenEl, LineEnds, GlueEquivStr,
+    Dependencies: LineGenElEnd, CoePartial, CoeMap, LineGenEl, LineEnds, GlueEquivStr,
     KanFill, KanSubst, KanCoe, KanPiApp, KanStructure, KanFamily,
     CubeCofibration, CubeSieve, CartesianCube, PresheafTypes; Categories
     Category, Functor, NaturalTransformation, Presheaf, Elements,
@@ -36,7 +36,7 @@ From Quince.Categories Require Import Category Functor NaturalTransformation Pre
   RelativeKleisli.
 From Quince.TypeTheory Require Import CartesianCube CubeSieve CubeCofibration PresheafTypes
   KanFamily KanStructure KanSubst KanFill KanCoe KanPiApp GlueEquivStr LineEnds CoeMap LineGenEl
-  CoePartial.
+  LineGenElEnd CoePartial.
 
 Section CoeSquare.
 
@@ -72,28 +72,6 @@ Section CoeSquare.
     := idpath.
 
   (** * 2. The tube and the cap of the square *)
-
-  (** The end [ρ] at the centre of [y], [ρ (y id)]. *)
-  Definition de_genel {Γ : Psh} (ρ : DimEnd Γ) {c : nat} (y : GenEl (Γ := Γ) (cube c))
-    : dim_term c
-    := de_at ρ c (y (cube c) (cat_id _)).
-
-  Example de_genel_point {Γ : Psh} (ρ : DimEnd Γ) {c : nat} (γ : Γ (cube c))
-    : de_genel ρ (genel_point γ) = de_at ρ c (@fmor _ _ Γ _ _ (cat_id _) γ)
-    := idpath.
-
-  (** On the face [z = ρ], the last coordinate of [f] is [ρ] at [y (f wk)]. *)
-  Lemma de_genel_face {Γ : Psh} (ρ : DimEnd Γ) {c : nat} {y : GenEl (Γ := Γ) (cube c)}
-    (yn : IsNaturalEl y) {m : cart_cube} (f : hom m (cube (S c)))
-    (h : ds_holds (cap_sieve c (de_genel ρ y)) f)
-    : de_at ρ (rkl_ob m) (y m (cat_comp f (cube_wk c))) = dim_lastof f.
-  Proof.
-    refine (ap (fun g => de_at ρ (rkl_ob m) (y m g)) (id_right _)^ @ _).
-    refine (ap (de_at ρ (rkl_ob m)) (yn _ _ _ (cat_id _))^ @ _).
-    refine (de_natural ρ _ _ @ _).
-    refine (dim_subst_comp _ f (cube_wk c) @ _).
-    exact (fst (ds_holds_eq _ _ f) h)^.
-  Qed.
 
   (** There the points of [E(ρ)] at [y] are those of the line of [y]. *)
   Definition cl_genel_face {Γ Δ : Psh} (ℓ : CtxLine Γ Δ) (ρ : DimEnd Γ) {c : nat}
@@ -197,8 +175,6 @@ Section CoeSquare.
 End CoeSquare.
 
 Arguments pfam_repoint_on {_ U El Θ C c x x' T} p t.
-Arguments de_genel {_ Γ} ρ {c} y.
-Arguments de_genel_face {_ Γ} ρ {c y} yn {m} f h.
 Arguments cl_genel_face {_ Γ Δ} ℓ ρ {c y} yn m f h.
 Arguments sq_cap {_ U El Γ Δ} ℓ {E} ρ' {c y} yn T.
 Arguments sq_tube {_ U El Γ Δ} ℓ {E} K ρ {c y} yn {φ φ0} i a.

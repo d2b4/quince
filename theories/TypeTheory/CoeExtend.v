@@ -157,6 +157,17 @@ Section CoeExtend.
                         (cl_at ℓ (rkl_ob m) (x m g)))
             ((assoc _ _ _)^ @ ap (cat_comp _) (dim_inst_wk n _) @ id_right _).
 
+  (** A map on the face [j = 0] is its restriction to [j = 0]. *)
+  Lemma face0_map {n : nat} {m : cart_cube} (f : hom m (cube (S n)))
+    (h0 : ds_holds (cap_sieve n (inr false)) f)
+    : f = cat_comp (cat_comp f (cube_wk n)) (dim_inst n (inr false)).
+  Proof.
+    refine ((dim_inst_lastof (k := rkl_ob m) f)^ @ _).
+    refine (_ @ (dim_inst_restrict (j := rkl_ob m) (cat_comp f (cube_wk n)) (inr false))^).
+    apply (ap (fun r => cat_comp (dim_inst (rkl_ob m) r) _)).
+    exact (fst (ds_holds_eq _ _ f) h0).
+  Qed.
+
   (** [a' = Q(ρ, 0)]. *)
   Definition coe_ext {Γ Δ : Psh} (ℓ : CtxLine Γ Δ) {E : CodePsh U El (elements Δ)}
     (K : KanStr E) (ρ ρ' : DimEnd Γ) {n : nat} {x : GenEl (Γ := Γ) (cube n)}
@@ -224,6 +235,7 @@ Arguments sq_sieve {_ n} ψ.
 Arguments sq_sieve_incl {_ n} ψ m f h.
 Arguments coe_fill_start {_ U El Γ Δ} ℓ {E} K ρ ρ' {n x} xn {ψ} b a ω e m g h0.
 Arguments face0_point {_ Γ Δ} ℓ {n} x m f.
+Arguments face0_map {_ n m} f h0.
 Arguments coe_ext_square {_ U El Γ Δ} ℓ {E} K ρ ρ' {n x} xn {ψ} b a ω e.
 Arguments coe_ext {_ U El Γ Δ} ℓ {E} K ρ ρ' {n x} xn {ψ} b a ω e.
 Arguments coe_ext_agree {_ U El Γ Δ} ℓ {E} K ρ ρ' {n x} xn {ψ} b a ω e _ _ _ _.
