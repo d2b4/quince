@@ -745,6 +745,15 @@ unification fails. For (c4b): a path `psh_ty_mor (incl Γ φ) (glue_ty w)
 (glue_kan w K E) (transport KanStr p^ KT)`, and its restriction to `Γ, φ`
 is `transport KanStr p^ KT` by `kan_adjust_subst`.
 
+**(c4b) landed** the same day as `TypeTheory/GlueRestrict`
+(`glue_restrict_code`, `glue_restrict : psh_ty_mor (incl Γ φ) (glue_ty
+w) = T`) and `GlueAligned` (`glue_kan_restr`, `glue_kan_aligned`,
+`glue_kan_aligned_restrict`), by the route above. Declare `w` as a
+binder of each declaration there: with `w` in a `Context` command,
+the statement `cpsh_ob GR e = cpsh_ob T e` alone did not elaborate in
+120 s (pitfalls, "Universes"). (d), the universe of small fibrant types,
+needs (a2) and (c4b); its source was not read in this batch.
+
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et

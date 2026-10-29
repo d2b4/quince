@@ -140,6 +140,9 @@ entry when the tool is fixed so that the trap is gone.
   command, as `GlueFamPartial` and `GlueWeakBase` do; then a `KanStr A`
   declared there also stops fixing `kan_comp`'s universes against a later
   definition's (2026-10-29, `TypeTheory/GlueWeakBase`).
+  The statement of a lemma about `psh_ty_mor (incl Γ φ) (glue_ty w)`
+  under such a `Context` did not elaborate in 120 s; with `w` a binder it
+  took 0.5 s (2026-10-29, `TypeTheory/GlueRestrict`).
 - `KanCapRead.cap_read`'s argument is a `PFam` with two universes
   identified, and `kan_comp`'s `Cap` over section variables does not fit
   it. Pass the composite through `pfam_mono (fun _ _ p => p)`, which
