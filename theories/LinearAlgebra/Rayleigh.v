@@ -25,7 +25,7 @@
     3. The identity matrix
 
     Layer: LinearAlgebra.
-    Dependencies: TraceBounds, Semidefinite, KernelNonzero, Symmetric,
+    Dependencies: TraceBounds, Semidefinite, KernelNonzero, Eigenvalues, Symmetric,
     DotProduct, EuclideanNorm, LinearMap; Reals Axioms, Derived, Order, Completeness;
     Algebra Module, ModuleHom, FreeModule, Matrix, MatrixRing,
     MatrixTranspose, CRingTactic; Combinatorics ListSum, FiniteSum,
@@ -43,7 +43,7 @@ From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing
   CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order Completeness.
 From Quince.LinearAlgebra Require Import LinearMap Symmetric DotProduct EuclideanNorm
-  Semidefinite TraceBounds KernelNonzero.
+  Semidefinite TraceBounds KernelNonzero Eigenvalues.
 
 Local Open Scope hierarchy_scope.
 
@@ -103,44 +103,31 @@ Section Rayleigh.
 
   (** * 2. The eigenvector *)
 
-  Lemma matrix_apply_shift {n : nat} (lam : R) (A : matrix (R := R) n n) (v : fvec n)
-    : matrix_apply (scalar lam (identity_matrix n) - A) v = scalar lam v - matrix_apply A v.
-  Proof.
-    apply path_forall; intro i.
-    refine (sum_fin_ext n _ (fun l => lam * (identity_matrix n i l * v l) + - (A i l * v l))
-              (fun l => _) @ _).
-    - change ((lam * identity_matrix n i l + - A i l) * v l
-              = lam * (identity_matrix n i l * v l) + - (A i l * v l)).
-      cring_paths.
-    - rewrite sum_fin_plus, sum_fin_neg, <- sum_fin_mult_l.
-      exact (ap (fun w => lam * w + - matrix_apply A v i) (ap10 (matrix_apply_identity v) i)).
-  Qed.
-
   Lemma quad_form_shift {n : nat} (lam : R) (A : matrix (R := R) n n) (v : fvec n)
-    : quad_form (scalar lam (identity_matrix n) - A) v = lam * dot v v - quad_form A v.
+    : quad_form (eigen_matrix A lam) v = lam * dot v v - quad_form A v.
   Proof.
-    unfold quad_form. rewrite matrix_apply_shift, dot_plus_r, dot_neg_r, dot_scalar_r.
+    unfold quad_form. rewrite eigen_matrix_apply, dot_plus_r, dot_neg_r, dot_scalar_r.
     reflexivity.
   Qed.
 
   Lemma shift_psd {n : nat} (A : matrix (R := R) (S n) (S n)) (hA : matrix_symmetric A)
-    : matrix_psd (scalar (rayleigh_sup A) (identity_matrix (S n)) - A).
+    : matrix_psd (eigen_matrix A (rayleigh_sup A)).
   Proof.
     split.
-    - apply symmetric_plus; [exact (symmetric_scalar _ _ (symmetric_identity _)) | exact (ap neg hA)].
+    - rewrite eigen_matrix_shift.
+      apply symmetric_plus; [exact (symmetric_scalar _ _ (symmetric_identity _)) | exact (ap neg hA)].
     - intro v. rewrite (quad_form_shift (rayleigh_sup A) A v).
       exact (sub_nonneg_of_le _ _ (quad_form_le_sup A v)).
   Qed.
 
   Theorem symmetric_top_eigen {n : nat} (A : matrix (R := R) (S n) (S n))
     (hA : matrix_symmetric A)
-    : {u : fvec (S n) & ((u <> 0) * (matrix_apply A u = scalar (rayleigh_sup A) u))%type}.
+    : eigenvector_nonzero A (rayleigh_sup A).
   Proof.
     pose proof (shift_psd A hA) as hB.
-    set (lam := rayleigh_sup A) in *. set (B := scalar lam (identity_matrix (S n)) - A) in *.
+    set (lam := rayleigh_sup A) in *. set (B := eigen_matrix A lam) in *.
     destruct (square_invertible_or_kernel B) as [[C e] | [u [z nu]]].
-    2: { exists u. refine (nu, _). unfold B in z. rewrite matrix_apply_shift in z.
-         exact (group_eq_of_op_inv (op := plus) _ _ z)^. }
+    2: { exists u. exact (snd (eigenvector_iff_kernel A lam u) z, nu). }
     (* [B] invertible: [|v|² ≤ K q_B(v)], so [λ - 1 / (K + 1)] bounds the quotients. *)
     apply Empty_rec.
     set (K := matrix_trace (gram C) * (1 + matrix_trace (gram B))).
@@ -182,7 +169,7 @@ Section Rayleigh.
   Qed.
 
   Corollary eigenvalue_le_rayleigh_sup {n : nat} (A : matrix (R := R) (S n) (S n))
-    (mu : R) (w : fvec (R := R) (S n)) (hw : w <> 0) (e : matrix_apply A w = scalar mu w)
+    (mu : R) (w : fvec (R := R) (S n)) (hw : w <> 0) (e : is_eigenvector A mu w)
     : mu ≤ rayleigh_sup A.
   Proof.
     pose proof (quad_form_le_sup A w) as h. unfold quad_form in h. rewrite e, dot_scalar_r in h.
@@ -197,7 +184,7 @@ Section Rayleigh.
     (hA : matrix_symmetric A)
     : {u : fvec (S n) & prod (0 < dot u u) (quad_form A u = rayleigh_sup A * dot u u)}.
   Proof.
-    destruct (symmetric_top_eigen A hA) as [u [nu e]].
+    destruct (symmetric_top_eigen A hA) as [u [e nu]].
     exists u. refine (dot_self_pos u nu, _).
     unfold quad_form. rewrite e. exact (dot_scalar_r _ _ _).
   Qed.
@@ -232,7 +219,7 @@ Section Identity.
     - refine (eigenvalue_le_rayleigh_sup _ 1 (fbasis (S n) (inr tt)) _ _).
       + intro z. apply (decfield_nontrivial (A := R)). refine (_ @ ap10 z (inr tt)).
         unfold fbasis. exact (kronecker_refl _ _)^.
-      + rewrite matrix_apply_identity. exact (scalar_one _)^.
+      + unfold is_eigenvector. rewrite matrix_apply_identity. exact (scalar_one _)^.
   Qed.
 
 End Identity.

@@ -23,7 +23,7 @@
     1. The spectral theorem
 
     Layer: LinearAlgebra.
-    Dependencies: BlockCorner, Householder, Rayleigh, TraceBounds,
+    Dependencies: BlockCorner, Householder, Rayleigh, Eigenvalues, TraceBounds,
     Invertible, PivotedBases, BackSubstitution, Symmetric, DotProduct,
     EuclideanNorm, VectorSpace, Dual; Reals Axioms, Derived, Order;
     Algebra Module, FreeModule, Matrix, MatrixRing, MatrixTranspose,
@@ -42,7 +42,7 @@ From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing MatrixTra
 From Quince.Reals Require Import Axioms Derived Order.
 From Quince.LinearAlgebra Require Import VectorSpace Dual Symmetric DotProduct
   EuclideanNorm BackSubstitution Invertible PivotedBases TraceBounds Rayleigh
-  Householder BlockCorner.
+  Householder BlockCorner Eigenvalues.
 
 Local Open Scope hierarchy_scope.
 
@@ -75,8 +75,9 @@ Section Spectral.
   Lemma orthogonal_diag_eigen {n : nat} (A Q : matrix (R := R) n n) (d : fvec n)
     (hQ : matrix_orthogonal Q)
     (e : matrix_mult (matrix_transpose Q) (matrix_mult A Q) = matrix_diag d) (j : Fin n)
-    : matrix_apply A (matrix_col Q j) = scalar (d j) (matrix_col Q j).
+    : is_eigenvector A (d j) (matrix_col Q j).
   Proof.
+    unfold is_eigenvector.
     pose proof (fst (left_inverse_invertible Q (matrix_transpose Q) hQ)) as hQ'.
     assert (eAQ : matrix_mult A Q = matrix_mult Q (matrix_diag d)).
     { rewrite <- e, matrix_mult_assoc, hQ'. exact (matrix_mult_identity_l _)^. }
@@ -101,7 +102,7 @@ Section Spectral.
       refine ((orthogonal_identity 0, _), fun i => Empty_rec i).
       apply path_forall; intros [].
     - (* A unit eigenvector [u1] for the largest eigenvalue [λ]. *)
-      destruct (symmetric_top_eigen A hA) as [u [nu eu]].
+      destruct (symmetric_top_eigen A hA) as [u [eu nu]].
       set (lam := rayleigh_sup A) in *.
       pose proof (dot_self_pos u nu) as hpos.
       pose proof (sqrt_square _ (dot_self_nonneg u)) as hs.
@@ -172,7 +173,7 @@ Section Spectral.
   Corollary spectral_eigenbasis {n : nat} (A : matrix (R := R) n n) (hA : matrix_symmetric A)
     : {Q : matrix n n & {d : fvec n &
         ((forall i j, dot (matrix_col Q i) (matrix_col Q j) = kronecker n i j)
-         * (forall j, matrix_apply A (matrix_col Q j) = scalar (d j) (matrix_col Q j)))%type}}.
+         * (forall j, is_eigenvector A (d j) (matrix_col Q j)))%type}}.
   Proof.
     destruct (spectral_symmetric A hA) as [Q [d [[hQ hd] _]]].
     exact (Q; (d; (orthogonal_col_dot Q hQ, orthogonal_diag_eigen A Q d hQ hd))).

@@ -77,6 +77,14 @@ Section Eigenvectors.
       exact (sum_fin_neg n _).
   Qed.
 
+  (** [c I − A] as a difference of matrices. *)
+  Lemma eigen_matrix_shift {n : nat} (A : matrix (R := R) n n) (c : R)
+    : eigen_matrix A c = scalar c (identity_matrix n) - A.
+  Proof.
+    apply path_forall; intro i; apply path_forall; intro j.
+    change (kronecker n i j * c - A i j = c * kronecker n i j - A i j). cring_paths.
+  Qed.
+
   Theorem eigenvector_iff_kernel {n : nat} (A : matrix (R := R) n n) (c : R) (v : fvec n)
     : is_eigenvector A c v <-> matrix_apply (eigen_matrix A c) v = 0.
   Proof.

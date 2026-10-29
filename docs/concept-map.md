@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-29, when the section 11 review recorded S11-11 to S11-14. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-29, when S11-11 was fixed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -840,33 +840,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 Found by the fifth section 11 review (2026-10-29).
 
-- **S11-11. Eigenvectors and the matrix `c I − A` are stated twice.**
-  `LinearAlgebra/Eigenvalues` defines `is_eigenvector A c v`
-  (`matrix_apply A v = scalar c v`), `eigenvector_nonzero A c` and
-  `eigen_matrix A c`, with `eigen_matrix_apply`: `matrix_apply
-  (eigen_matrix A c) v = scalar c v - matrix_apply A v`. `Rayleigh`
-  imports none of it: its `matrix_apply_shift` proves the same equation
-  again for its own `scalar lam (identity_matrix n) - A`, used by
-  `quad_form_shift` and `symmetric_top_eigen`; `symmetric_top_eigen`
-  returns `{u & (u <> 0) * (matrix_apply A u = scalar (rayleigh_sup A)
-  u)}`, which is `eigenvector_nonzero` with its factors swapped; and
-  `eigenvalue_le_rayleigh_sup` takes the equation where
-  `is_eigenvector` would do. `SpectralSymmetric`'s
-  `orthogonal_diag_eigen` and `spectral_eigenbasis` also state the
-  equation by hand. Fixing it gains one eigenvector notion for the
-  section, so that `Eigenvalues`' lemmas (eigenvectors of distinct
-  eigenvalues independent, eigenvalues the roots of `charpoly A`) apply
-  to the spectral theorem's eigenvectors without unfolding. Builds on
-  it: `SpectralSymmetric`, `SVD`, `SVDNorm`, `EckartYoung`. Fix: import
-  `Eigenvalues` into `Rayleigh` and `SpectralSymmetric` (no cycle:
-  `Eigenvalues` imports neither); state `symmetric_top_eigen` as
-  `eigenvector_nonzero A (rayleigh_sup A)`, `eigenvalue_le_rayleigh_sup`,
-  `orthogonal_diag_eigen` and `spectral_eigenbasis` with
-  `is_eigenvector`; and replace `scalar lam (identity_matrix n) - A`
-  and `matrix_apply_shift` by `eigen_matrix` and `eigen_matrix_apply`.
-  Over `R`, `eigenvector_nonzero` needs `R_decpaths`, which each of
-  these files already makes a local instance.
-
 - **S11-12. Special cases restated beside the general declaration.**
   `LinearAlgebra/ElementaryDet`'s `replace_row k v` is
   `Adjugate`'s `update_row (identity_matrix n) k v` (`identity_matrix`
@@ -917,6 +890,16 @@ Found by the fifth section 11 review (2026-10-29).
   `fin_snoc_eta`, `fvec_rec_snoc`, `fvec_rec_ext0`, `lin_indep_ext0`),
   into its own file; keep every name and statement, and update the two
   map rows and the ledger.
+
+S11-11, the first finding of the fifth review of section 11
+(2026-10-29), was fixed on 2026-10-29: `LinearAlgebra/Rayleigh` and
+`SpectralSymmetric` import `Eigenvalues`. `symmetric_top_eigen` gives
+`eigenvector_nonzero A (rayleigh_sup A)`, `eigenvalue_le_rayleigh_sup`,
+`orthogonal_diag_eigen` and `spectral_eigenbasis` take or give
+`is_eigenvector`, and `quad_form_shift` and `shift_psd` are about
+`eigen_matrix A λ`; `matrix_apply_shift` is deleted for
+`eigen_matrix_apply`, and `Eigenvalues`' new `eigen_matrix_shift`
+(`eigen_matrix A c = scalar c I - A`) gives `shift_psd` its symmetry.
 
 S11-10, a finding of the review of section 9 (2026-10-29), was fixed
 on 2026-10-29: `LinearAlgebra/ElementaryFactor`'s `matrix_product` is

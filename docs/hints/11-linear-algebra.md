@@ -578,7 +578,10 @@ batch.
 `LinearAlgebra/TraceBounds` (with `trace_gram_nonneg`, `dot_self_pos`,
 `div_le_of_le_mult` and `le_mult_of_div_le`), not into `Semidefinite`,
 and steps 3–5 into `LinearAlgebra/Rayleigh` (with `matrix_apply_shift`
-and `quad_form_shift`), each under 250 lines. `quad_form_le_trace`
+and `quad_form_shift`), each under 250 lines. Since S11-11's fix
+(2026-10-29), `B` is `Eigenvalues`' `eigen_matrix A λ`, read by
+`eigen_matrix_apply`, and `symmetric_top_eigen` gives an
+`eigenvector_nonzero`. `quad_form_le_trace`
 does not square both sides: `2 vᵀAv ≤ |v|² + |Av|²` from
 `0 ≤ |v - Av|²` is enough. `LinearAlgebra/` may not import `Numbers/`,
 so there is no `linarith`: each inequality is `le_of_sub_nonneg` and a
