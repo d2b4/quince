@@ -643,6 +643,18 @@ partial elements equal pointwise (`g`'s restriction along `g0` is `g` at
 values. Declare the problem's variables in one `Context` command
 (pitfalls, "Universes").
 
+**(c2b2) landed** the same day as `TypeTheory/GlueInMor` (`glue_in_mor`,
+`path_glue_in`, `glue_in_at_true`, `unglue_at_true`, `glue_ext`) and
+`GlueWeak` (`wg_eq`, `weak_glue`, `weak_glue_t`, `weak_glue_g`, `weak_glue_uniform`).
+For (c3): `weak_glue w K xn b ψ g gb t ω e gω` takes `ψ` for the source's
+`β ∨ s = s'` and `t`, `ω` from `EquivStr` (`eqv_el`, `eqv_path`) applied
+at the face `z = s'` to `b'`; `weak_glue_g` needs `PAgree g t`, and
+`weak_glue_uniform` takes value relations for `b`, `g`, `t` and `ω`, so the
+composite's uniformity reduces to `eqv_el_uniform`, `eqv_path_uniform`
+and `kan_fill_uniform` for `b'`. `glue_ext` compares Glue elements by
+`unglue` and their restrictions where `φ` holds, which (c4)'s agreement
+with `T`'s composition may also use.
+
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et
