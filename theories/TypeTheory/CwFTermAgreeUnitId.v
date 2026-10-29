@@ -31,8 +31,8 @@ From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFMorphism CwFUnit Cw
 
 Section AgreeUnitId.
 
-  Context `{Univalence} {C : PreCategory} {M : CwF C} `{IsHSet (cat_ob C)}
-    (G1 G2 : CwFMor term_cwf M).
+  Context {u : Bool} `{Univalence} {C : PreCategory} {M : CwF C} `{IsHSet (cat_ob C)}
+    (G1 G2 : CwFMor (term_cwf_u u) M).
 
   Local Notation AgreeTyAt := (AgreeTyAt G1 G2).
   Local Notation AgreeTmAt := (AgreeTmAt G1 G2).
@@ -41,8 +41,8 @@ Section AgreeUnitId.
 
   Section Unit.
 
-    Context {U : UnitStr M} (hu1 : PreservesUnit G1 term_unit_str U)
-      (hu2 : PreservesUnit G2 term_unit_str U).
+    Context {U : UnitStr M} (hu1 : PreservesUnit G1 (term_unit_str_u u) U)
+      (hu2 : PreservesUnit G2 (term_unit_str_u u) U).
 
     Lemma agree_ty_at_unit (Γ : RCtx) : AgreeTyAt Γ rt_unit.
     Proof.
@@ -63,11 +63,11 @@ Section AgreeUnitId.
 
   Section Id.
 
-    Context {J : IdStr M} (hi1 : PreservesId G1 term_id_str J)
-      (hi2 : PreservesId G2 term_id_str J).
+    Context {J : IdStr M} (hi1 : PreservesId G1 (term_id_str_u u) J)
+      (hi2 : PreservesId G2 (term_id_str_u u) J).
 
     (** [I_A(a, b)], for [Γ ⊢ a : A] and [Γ ⊢ b : A]. *)
-    Lemma agree_ty_at_id_ty {Γ : RCtx} {A : RTy} {a b : RTm} (da : TmWf Γ a A) (db : TmWf Γ b A)
+    Lemma agree_ty_at_id_ty {Γ : RCtx} {A : RTy} {a b : RTm} (da : TmWfU u Γ a A) (db : TmWfU u Γ b A)
       (ha : AgreeTmAt Γ a A) (hb : AgreeTmAt Γ b A)
       : AgreeTyAt Γ (rt_eq A a b).
     Proof.
@@ -78,7 +78,7 @@ Section AgreeUnitId.
     Qed.
 
     (** [r(a)], for [Γ ⊢ a : A]. *)
-    Lemma agree_tm_at_refl {Γ : RCtx} {A : RTy} {a : RTm} (da : TmWf Γ a A)
+    Lemma agree_tm_at_refl {Γ : RCtx} {A : RTy} {a : RTm} (da : TmWfU u Γ a A)
       (ha : AgreeTmAt Γ a A)
       : AgreeTmAt Γ (rm_refl a) (rt_eq A a a).
     Proof.

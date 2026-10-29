@@ -753,6 +753,21 @@ no set of objects is needed; `pdef_code_ext`;
 then add the universe cases at `true` from `CwFMorAgreeUniv` and
 `CwFMorAgreeUnivCodes`.
 
+(e3c4e3) landed 2026-10-28: `CwFTermAgree` to `CwFTermAgreeCtx` are
+sections over `Context {u : Bool}`, with `u` implicit and fixed by the
+morphisms `G1 G2 : CwFMor (term_cwf_u u) M`, so every call site is
+unchanged and no notation at `false` is needed; three `intros` names
+`u` in `CwFTermAgreeSub` became `r`. `CwFTermAgreeUniv`, at `true`
+with `hv1 hv2 : PreservesUniv Gi term_univ_str V`, has
+`agree_ty_at_univ`, `agree_ty_at_el` (from `Γ ⊢ a : U` and the code's
+agreement), `agree_tm_at_cunit`, `agree_tm_at_cpi` and
+`agree_tm_at_csig`, each by `pin_path` against `pin_tuniv`, `pin_tel`,
+`pin_tcpi` or `pin_tcsig` and the lemma of `CwFMorAgreeUniv` or
+`CwFMorAgreeUnivCodes`. For (e3c4e4), `CwFTermUnique` still refutes
+the universe rules by `false_ne_true`; at `true` they go to these
+lemmas, and the morphism of `CwFTermMorUniv` and `CwFTermMorUnivCodes`
+plays the part `term_cwf_mor` plays in `CwFTermInitial`.
+
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),
 pp. 40–41 (text); the statements typechecked at `05b6a89`.

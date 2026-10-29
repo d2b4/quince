@@ -29,9 +29,9 @@ From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFMorphism CwFPi CwFM
 
 Section AgreePi.
 
-  Context `{Univalence} {C : PreCategory} {M : CwF C} `{IsHSet (cat_ob C)}
-    (G1 G2 : CwFMor term_cwf M) {P : PiStr M} (h1 : PreservesPi G1 term_pi_str P)
-    (h2 : PreservesPi G2 term_pi_str P).
+  Context {u : Bool} `{Univalence} {C : PreCategory} {M : CwF C} `{IsHSet (cat_ob C)}
+    (G1 G2 : CwFMor (term_cwf_u u) M) {P : PiStr M} (h1 : PreservesPi G1 (term_pi_str_u u) P)
+    (h2 : PreservesPi G2 (term_pi_str_u u) P).
 
   Local Notation AgreeCtxAt := (AgreeCtxAt G1 G2).
   Local Notation AgreeTyAt := (AgreeTyAt G1 G2).
@@ -40,7 +40,7 @@ Section AgreePi.
   (** * 1. Π-types, λ and λ⁻¹ *)
 
   (** [Π(A, B)], for [Γ · A ⊢ B]. *)
-  Lemma agree_ty_at_pi {Γ : RCtx} {A B : RTy} (dB : TyWf (rc_ext Γ A) B)
+  Lemma agree_ty_at_pi {Γ : RCtx} {A B : RTy} (dB : TyWfU u (rc_ext Γ A) B)
     (hA : AgreeTyAt Γ A) (hB : AgreeTyAt (rc_ext Γ A) B)
     : AgreeTyAt Γ (rt_pi A B).
   Proof.
@@ -51,7 +51,7 @@ Section AgreePi.
   Qed.
 
   (** [λ_A(b)], for [Γ · A ⊢ b : B]. *)
-  Lemma agree_tm_at_lam {Γ : RCtx} {A B : RTy} {b : RTm} (db : TmWf (rc_ext Γ A) b B)
+  Lemma agree_tm_at_lam {Γ : RCtx} {A B : RTy} {b : RTm} (db : TmWfU u (rc_ext Γ A) b B)
     (hA : AgreeTyAt Γ A) (hb : AgreeTmAt (rc_ext Γ A) b B)
     : AgreeTmAt Γ (rm_lam A b) (rt_pi A B).
   Proof.
@@ -64,8 +64,8 @@ Section AgreePi.
   Qed.
 
   (** [λ⁻¹_B(c)], for [Γ · A ⊢ B] and [Γ ⊢ c : Π(A, B)]. *)
-  Lemma agree_tm_at_unlam {Γ : RCtx} {A B : RTy} {c : RTm} (dB : TyWf (rc_ext Γ A) B)
-    (dc : TmWf Γ c (rt_pi A B)) (hΓ : AgreeCtxAt Γ) (hA : AgreeTyAt Γ A)
+  Lemma agree_tm_at_unlam {Γ : RCtx} {A B : RTy} {c : RTm} (dB : TyWfU u (rc_ext Γ A) B)
+    (dc : TmWfU u Γ c (rt_pi A B)) (hΓ : AgreeCtxAt Γ) (hA : AgreeTyAt Γ A)
     (hB : AgreeTyAt (rc_ext Γ A) B) (hc : AgreeTmAt Γ c (rt_pi A B))
     : AgreeTmAt (rc_ext Γ A) (rm_unlam B c) B.
   Proof.

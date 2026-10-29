@@ -28,8 +28,8 @@ From Quince.TypeTheory Require Import CwF CwFMorphism CwFCalculus CwFCalculusBou
 
 Section AgreeCtx.
 
-  Context `{Univalence} {C : PreCategory} {M : CwF C} `{IsHSet (cat_ob C)}
-    (G1 G2 : CwFMor term_cwf M).
+  Context {u : Bool} `{Univalence} {C : PreCategory} {M : CwF C} `{IsHSet (cat_ob C)}
+    (G1 G2 : CwFMor (term_cwf_u u) M).
 
   (** * 1. Agreement of every type in a context *)
 
@@ -53,7 +53,7 @@ Section AgreeCtx.
     - exact (agree_ctx_at_ext G1 G2 (IH (fst h)) (snd h)).
   Qed.
 
-  Lemma agree_ctx_all_eq {Γ Γ' : RCtx} (d : CtxEq Γ Γ') (h : AgreeCtxAll Γ) : AgreeCtxAll Γ'.
+  Lemma agree_ctx_all_eq {Γ Γ' : RCtx} (d : CtxEqU u Γ Γ') (h : AgreeCtxAll Γ) : AgreeCtxAll Γ'.
   Proof.
     revert Γ' d. induction Γ as [| Γ IH A]; intros [| Γ' A'] d.
     - exact tt.

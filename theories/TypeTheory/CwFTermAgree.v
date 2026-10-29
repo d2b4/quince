@@ -1,7 +1,7 @@
 (** Agreement of two strict morphisms from the term model, at raw
-    members of classes. For [G1 G2 : CwFMor term_cwf M], a raw context
-    [Γ] agrees when every class containing it has [G1 X = G2 X]; a raw
-    type [A] in [Γ] agrees when every class of types containing it, in
+    members of classes. For [G1 G2 : CwFMor (term_cwf_u u) M], a raw
+    context [Γ] agrees when every class containing it has [G1 X = G2 X];
+    a raw type [A] in [Γ] agrees when every class of types containing it, in
     a class containing [Γ], agrees in the sense of [CwFMorAgree]; and
     likewise substitutions and terms with their types. These are the
     motives of the induction over the judgments of [CwFCalculus] that
@@ -11,6 +11,11 @@
     a type's agreement from a term's, and proves agreement for the
     contexts [1] and [Γ · A]. Substitutions, [o], [A[γ]], [a[γ]] and [q]
     are in [CwFTermAgreeSub].
+
+    Everything here, and in [CwFTermAgreeSub] to [CwFTermAgreeCtx],
+    holds at either value of the flag [u] of [CwFCalculus], in a section
+    over an implicit [u] that the morphisms fix. The universe and its
+    codes at [true] are in [CwFTermAgreeUniv].
 
     Original, toward the uniqueness half of Castellan, Clairambault and
     Dybjer, "Categories with families: unityped, simply typed,
@@ -41,54 +46,54 @@ From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFMorphism CwFCalculu
 
 Section Classes.
 
-  Context `{Univalence}.
+  Context {u : Bool} `{Univalence}.
 
   (** The class of [A], for [Γ ⊢ A] and [Γ] in [X]. *)
-  Definition tty_cl {X : TCtx} {Γ : RCtx} {A : RTy} (m : CIn X Γ) (d : TyWf Γ A) : TTy X
+  Definition tty_cl {X : TCtxU u} {Γ : RCtx} {A : RTy} (m : CIn X Γ) (d : TyWfU u Γ A) : TTy X
     := pcl A (tr (tr (Γ; (m, d)))).
 
-  Definition pin_tty_cl {X : TCtx} {Γ : RCtx} {A : RTy} (m : CIn X Γ) (d : TyWf Γ A)
+  Definition pin_tty_cl {X : TCtxU u} {Γ : RCtx} {A : RTy} (m : CIn X Γ) (d : TyWfU u Γ A)
     : PIn (tty_cl m d) A
     := pin_pcl _ _.
 
   (** The class of [γ], for [Δ ⊢ γ : Γ], [Δ] in [Y] and [Γ] in [X]. *)
-  Definition tsub_cl {Y X : TCtx} {Δ Γ : RCtx} {γ : RSub} (n : CIn Y Δ) (m : CIn X Γ)
-    (d : SubWf Δ γ Γ)
+  Definition tsub_cl {Y X : TCtxU u} {Δ Γ : RCtx} {γ : RSub} (n : CIn Y Δ) (m : CIn X Γ)
+    (d : SubWfU u Δ γ Γ)
     : TSub Y X
     := pcl γ (tr (sub_rel_in n m d)).
 
-  Definition pin_tsub_cl {Y X : TCtx} {Δ Γ : RCtx} {γ : RSub} (n : CIn Y Δ) (m : CIn X Γ)
-    (d : SubWf Δ γ Γ)
+  Definition pin_tsub_cl {Y X : TCtxU u} {Δ Γ : RCtx} {γ : RSub} (n : CIn Y Δ) (m : CIn X Γ)
+    (d : SubWfU u Δ γ Γ)
     : PIn (tsub_cl n m d) γ
     := pin_pcl _ _.
 
   (** The class of [a], for [Γ ⊢ a : B], [Γ] in [X] and [B] in [T]. *)
-  Definition ttm_cl {X : TCtx} {T : TTy X} {Γ : RCtx} {B : RTy} {a : RTm} (m : CIn X Γ)
-    (mT : PIn T B) (d : TmWf Γ a B)
+  Definition ttm_cl {X : TCtxU u} {T : TTy X} {Γ : RCtx} {B : RTy} {a : RTm} (m : CIn X Γ)
+    (mT : PIn T B) (d : TmWfU u Γ a B)
     : TTm X T
     := pcl a (tr (tm_rel_in m mT d)).
 
-  Definition pin_ttm_cl {X : TCtx} {T : TTy X} {Γ : RCtx} {B : RTy} {a : RTm} (m : CIn X Γ)
-    (mT : PIn T B) (d : TmWf Γ a B)
+  Definition pin_ttm_cl {X : TCtxU u} {T : TTy X} {Γ : RCtx} {B : RTy} {a : RTm} (m : CIn X Γ)
+    (mT : PIn T B) (d : TmWfU u Γ a B)
     : PIn (ttm_cl m mT d) a
     := pin_pcl _ _.
 
-  Example tty_cl_base : tty_cl cin_one te_base = tty_base := idpath.
+  Example tty_cl_base : tty_cl cin_one te_base = (tty_base_u u) := idpath.
 
-  Example tsub_cl_unfold {Y X : TCtx} {Δ Γ : RCtx} {γ : RSub} (n : CIn Y Δ) (m : CIn X Γ)
-    (d : SubWf Δ γ Γ)
+  Example tsub_cl_unfold {Y X : TCtxU u} {Δ Γ : RCtx} {γ : RSub} (n : CIn Y Δ) (m : CIn X Γ)
+    (d : SubWfU u Δ γ Γ)
     : tsub_cl n m d = pcl γ (tr (sub_rel_in n m d))
     := idpath.
 
-  Example ttm_cl_unfold {X : TCtx} {T : TTy X} {Γ : RCtx} {B : RTy} {a : RTm} (m : CIn X Γ)
-    (mT : PIn T B) (d : TmWf Γ a B)
+  Example ttm_cl_unfold {X : TCtxU u} {T : TTy X} {Γ : RCtx} {B : RTy} {a : RTm} (m : CIn X Γ)
+    (mT : PIn T B) (d : TmWfU u Γ a B)
     : ttm_cl m mT d = pcl a (tr (tm_rel_in m mT d))
     := idpath.
 
   (** A class containing [Γ · A] is the comprehension of the classes of
       [Γ] and [A]. *)
-  Lemma cin_ext_inv {Y : TCtx} {Γ : RCtx} {A : RTy} (n : CIn Y (rc_ext Γ A))
-    : merely {X : TCtx & {T : TTy X & CIn X Γ * PIn T A * (text X T = Y)}}.
+  Lemma cin_ext_inv {Y : TCtxU u} {Γ : RCtx} {A : RTy} (n : CIn Y (rc_ext Γ A))
+    : merely {X : TCtxU u & {T : TTy X & CIn X Γ * PIn T A * (text X T = Y)}}.
   Proof.
     pose proof n.1 as w. strip_truncations.
     destruct (ctx_ext_inv w) as [dΓ dA].
@@ -101,8 +106,8 @@ End Classes.
 
 Section Agree.
 
-  Context `{Univalence} {C : PreCategory} {M : CwF C} `{IsHSet (cat_ob C)}
-    (G1 G2 : CwFMor term_cwf M).
+  Context {u : Bool} `{Univalence} {C : PreCategory} {M : CwF C} `{IsHSet (cat_ob C)}
+    (G1 G2 : CwFMor (term_cwf_u u) M).
 
   Local Notation F1 := (cm_fun G1).
   Local Notation F2 := (cm_fun G2).
@@ -112,35 +117,35 @@ Section Agree.
 
   (** * 2. Agreement at members *)
 
-  Definition AgreeCtxAt (Γ : RCtx) : Type := forall X : TCtx, CIn X Γ -> F1 X = F2 X.
+  Definition AgreeCtxAt (Γ : RCtx) : Type := forall X : TCtxU u, CIn X Γ -> F1 X = F2 X.
 
   Definition AgreeTyAt (Γ : RCtx) (A : RTy) : Type
-    := forall (X : TCtx) (T : TTy X), CIn X Γ -> PIn T A -> AgreeTy T.
+    := forall (X : TCtxU u) (T : TTy X), CIn X Γ -> PIn T A -> AgreeTy T.
 
   Definition AgreeSubAt (Δ : RCtx) (γ : RSub) (Γ : RCtx) : Type
-    := forall (Y X : TCtx) (s : TSub Y X), CIn Y Δ -> CIn X Γ -> PIn s γ -> AgreeSub s.
+    := forall (Y X : TCtxU u) (s : TSub Y X), CIn Y Δ -> CIn X Γ -> PIn s γ -> AgreeSub s.
 
   Definition AgreeTmAt (Γ : RCtx) (a : RTm) (A : RTy) : Type
-    := forall (X : TCtx) (T : TTy X) (t : TTm X T), CIn X Γ -> PIn T A -> PIn t a
-         -> AgreeTot ((T; t) : total_tm_ob term_cwf X).
+    := forall (X : TCtxU u) (T : TTy X) (t : TTm X T), CIn X Γ -> PIn T A -> PIn t a
+         -> AgreeTot ((T; t) : total_tm_ob (term_cwf_u u) X).
 
   Example agree_ctx_at_unfold (Γ : RCtx)
-    : AgreeCtxAt Γ = forall X : TCtx, CIn X Γ -> F1 X = F2 X
+    : AgreeCtxAt Γ = forall X : TCtxU u, CIn X Γ -> F1 X = F2 X
     := idpath.
 
   Example agree_ty_at_unfold (Γ : RCtx) (A : RTy)
-    : AgreeTyAt Γ A = forall (X : TCtx) (T : TTy X), CIn X Γ -> PIn T A -> AgreeTy T
+    : AgreeTyAt Γ A = forall (X : TCtxU u) (T : TTy X), CIn X Γ -> PIn T A -> AgreeTy T
     := idpath.
 
   Example agree_sub_at_unfold (Δ : RCtx) (γ : RSub) (Γ : RCtx)
     : AgreeSubAt Δ γ Γ
-      = forall (Y X : TCtx) (s : TSub Y X), CIn Y Δ -> CIn X Γ -> PIn s γ -> AgreeSub s
+      = forall (Y X : TCtxU u) (s : TSub Y X), CIn Y Δ -> CIn X Γ -> PIn s γ -> AgreeSub s
     := idpath.
 
   Example agree_tm_at_unfold (Γ : RCtx) (a : RTm) (A : RTy)
     : AgreeTmAt Γ a A
-      = forall (X : TCtx) (T : TTy X) (t : TTm X T), CIn X Γ -> PIn T A -> PIn t a
-          -> AgreeTot ((T; t) : total_tm_ob term_cwf X)
+      = forall (X : TCtxU u) (T : TTy X) (t : TTm X T), CIn X Γ -> PIn T A -> PIn t a
+          -> AgreeTot ((T; t) : total_tm_ob (term_cwf_u u) X)
     := idpath.
 
   Global Instance ishprop_agree_ctx_at (Γ : RCtx) : IsHProp (AgreeCtxAt Γ).
@@ -157,7 +162,7 @@ Section Agree.
   Proof. unfold AgreeTmAt. exact _. Qed.
 
   (** A type agrees where a term of it does. *)
-  Lemma agree_ty_at_tm {Γ : RCtx} {a : RTm} {A : RTy} (d : TmWf Γ a A) (h : AgreeTmAt Γ a A)
+  Lemma agree_ty_at_tm {Γ : RCtx} {a : RTm} {A : RTy} (d : TmWfU u Γ a A) (h : AgreeTmAt Γ a A)
     : AgreeTyAt Γ A.
   Proof.
     intros X T m mT.
@@ -166,36 +171,36 @@ Section Agree.
 
   (** * 3. Along derivable equalities *)
 
-  Lemma cin_pres {X : TCtx} {Γ Γ' : RCtx} (d : CtxEq Γ Γ') (m : CIn X Γ') : CIn X Γ.
-  Proof. exact (pin_pres CtxEq (@ce_sym false) (@ce_trans false) m (tr (ce_sym d))). Qed.
+  Lemma cin_pres {X : TCtxU u} {Γ Γ' : RCtx} (d : CtxEqU u Γ Γ') (m : CIn X Γ') : CIn X Γ.
+  Proof. exact (pin_pres (CtxEqU u) (@ce_sym u) (@ce_trans u) m (tr (ce_sym d))). Qed.
 
-  Lemma agree_ctx_at_eq {Γ Γ' : RCtx} (d : CtxEq Γ Γ') (h : AgreeCtxAt Γ) : AgreeCtxAt Γ'.
+  Lemma agree_ctx_at_eq {Γ Γ' : RCtx} (d : CtxEqU u Γ Γ') (h : AgreeCtxAt Γ) : AgreeCtxAt Γ'.
   Proof. exact (fun X m => h X (cin_pres d m)). Qed.
 
-  Lemma agree_ty_at_eq {Γ : RCtx} {A A' : RTy} (d : TyEq Γ A A') (h : AgreeTyAt Γ A)
+  Lemma agree_ty_at_eq {Γ : RCtx} {A A' : RTy} (d : TyEqU u Γ A A') (h : AgreeTyAt Γ A)
     : AgreeTyAt Γ A'.
   Proof.
     intros X T m mT. apply (h X T m).
     exact (pin_pres _ (ty_rel_sym X) (ty_rel_trans X) mT (tr (tr (Γ; (m, te_sym d))))).
   Qed.
 
-  Lemma agree_ty_at_ctx {Γ Γ' : RCtx} {A : RTy} (d : CtxEq Γ Γ') (h : AgreeTyAt Γ A)
+  Lemma agree_ty_at_ctx {Γ Γ' : RCtx} {A : RTy} (d : CtxEqU u Γ Γ') (h : AgreeTyAt Γ A)
     : AgreeTyAt Γ' A.
   Proof. exact (fun X T m mT => h X T (cin_pres d m) mT). Qed.
 
-  Lemma agree_sub_at_eq {Δ Γ : RCtx} {γ γ' : RSub} (d : SubEq Δ γ γ' Γ) (h : AgreeSubAt Δ γ Γ)
+  Lemma agree_sub_at_eq {Δ Γ : RCtx} {γ γ' : RSub} (d : SubEqU u Δ γ γ' Γ) (h : AgreeSubAt Δ γ Γ)
     : AgreeSubAt Δ γ' Γ.
   Proof.
     intros Y X s n m ms. apply (h Y X s n m).
     exact (pin_pres _ (sub_rel_sym Y X) (sub_rel_trans Y X) ms (tr (sub_rel_in n m (se_sym d)))).
   Qed.
 
-  Lemma agree_sub_at_ctx {Δ Δ' Γ Γ' : RCtx} {γ : RSub} (dΔ : CtxEq Δ Δ') (dΓ : CtxEq Γ Γ')
+  Lemma agree_sub_at_ctx {Δ Δ' Γ Γ' : RCtx} {γ : RSub} (dΔ : CtxEqU u Δ Δ') (dΓ : CtxEqU u Γ Γ')
     (h : AgreeSubAt Δ γ Γ)
     : AgreeSubAt Δ' γ Γ'.
   Proof. exact (fun Y X s n m ms => h Y X s (cin_pres dΔ n) (cin_pres dΓ m) ms). Qed.
 
-  Lemma agree_tm_at_eq {Γ : RCtx} {a a' : RTm} {A : RTy} (d : TmEq Γ a a' A)
+  Lemma agree_tm_at_eq {Γ : RCtx} {a a' : RTm} {A : RTy} (d : TmEqU u Γ a a' A)
     (h : AgreeTmAt Γ a A)
     : AgreeTmAt Γ a' A.
   Proof.
@@ -204,8 +209,8 @@ Section Agree.
   Qed.
 
   (** Along equal contexts and types, as in the rule [me_pres]. *)
-  Lemma agree_tm_at_conv {Γ Γ' : RCtx} {a : RTm} {A A' : RTy} (dΓ : CtxEq Γ Γ')
-    (dA : TyEq Γ A A') (h : AgreeTmAt Γ a A)
+  Lemma agree_tm_at_conv {Γ Γ' : RCtx} {a : RTm} {A A' : RTy} (dΓ : CtxEqU u Γ Γ')
+    (dA : TyEqU u Γ A A') (h : AgreeTmAt Γ a A)
     : AgreeTmAt Γ' a A'.
   Proof.
     intros X T t m mT mt. pose proof (cin_pres dΓ m) as m0. refine (h X T t m0 _ mt).
