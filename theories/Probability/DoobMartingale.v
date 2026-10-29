@@ -21,7 +21,7 @@
     Layer: Probability.
     Dependencies: Measure SigmaAlgebra, MeasurableMap, Borel,
     SigmaGenerated, Integrable, IndicatorReal, ProductSigma,
-    SequenceSigma, MeasurableReal, IntegralLinear, IntegrableSets;
+    SequenceSigma, MeasurableConst, MeasurableReal, IntegralLinear, IntegrableSets;
     Probability ProbabilityMeasure, LebesgueExpectation, Independence,
     FiniteSelection, IndependentSelection, Filtration, Martingale, Freezing,
     IndependentComplements, DoobProcess; Reals Axioms, Derived, Ring,
@@ -36,7 +36,7 @@ From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Su
   Projective.
 From Quince.Reals Require Import Axioms Derived Ring Abs.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel SigmaGenerated Integrable
-  IndicatorReal ProductSigma SequenceSigma MeasurableReal IntegralLinear IntegrableSets.
+  IndicatorReal ProductSigma SequenceSigma MeasurableReal MeasurableConst IntegralLinear IntegrableSets.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
   FiniteSelection IndependentSelection Filtration Martingale Freezing IndependentComplements DoobProcess.
 

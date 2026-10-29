@@ -27,7 +27,7 @@
     Dependencies: DoobProcess, DoobMartingale, Freezing, SubGaussian,
     IndependentComplements, IndependentSelection, Independence,
     MarkovIntegral, LebesgueExpectation, ProbabilityMeasure; Measure
-    DominatedConvergence, IntegralLinear, Integrable, MeasurableReal, ProductSigma,
+    DominatedConvergence, IntegralLinear, Integrable, MeasurableConst, MeasurableReal, ProductSigma,
     SequenceSigma, SigmaGenerated, MeasurableMap, Borel, SigmaAlgebra;
     Analysis Exp, HoeffdingBound, BoundedOscillation; Numbers Linarith;
     Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Hierarchy
@@ -42,7 +42,7 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp HoeffdingBound BoundedOscillation.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel SigmaGenerated SequenceSigma
-  ProductSigma MeasurableReal Integrable IntegralLinear DominatedConvergence.
+  ProductSigma MeasurableReal MeasurableConst Integrable IntegralLinear DominatedConvergence.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation MarkovIntegral
   Independence IndependentSelection IndependentComplements Freezing SubGaussian DoobProcess
   DoobMartingale.

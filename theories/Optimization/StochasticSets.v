@@ -30,7 +30,7 @@
     StochasticUnbiased, ConvexVec, Smooth, GradientDescentLinear;
     Probability ProbabilityMeasure, LebesgueExpectation, FiniteLebesgue,
     Filtration, Martingale, RobbinsSiegmund; Measure SigmaAlgebra,
-    MeasurableMap, Borel, Measure, MeasurableReal, Integrable,
+    MeasurableMap, Borel, Measure, MeasurableConst, MeasurableReal, Integrable,
     IntegralLinear, LpIntegrable, IntegrableSets, IndicatorReal; Algebra
     Module, FreeModule; LinearAlgebra DotProduct, EuclideanNorm; Reals
     Axioms, Ring, Order, Inequalities; Numbers Linarith; Hierarchy
@@ -46,7 +46,7 @@ From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal Integrable
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal MeasurableConst Integrable
   IntegralLinear LpIntegrable IntegrableSets IndicatorReal.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation FiniteLebesgue
   Filtration Martingale RobbinsSiegmund.

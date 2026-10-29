@@ -33,7 +33,7 @@
     Dependencies: Measure SigmaAlgebra, MeasurableMap, Borel,
     SigmaGenerated, ExtendedReal, ExtendedSeries, Measure, Integrable, IndicatorReal,
     SigmaFinite, ProductSigma, ProductMeasure, ProductSigmaFinite,
-    Fubini, SequenceSigma, MeasurableReal; Probability
+    Fubini, SequenceSigma, MeasurableConst, MeasurableReal; Probability
     ProbabilityMeasure, LebesgueExpectation, Independence,
     FiniteSelection, IndependentSelection, Filtration; Numbers Linarith; Reals Axioms,
     Derived, Ring, Order, Abs, AbsTriangle; Hierarchy Operations,
@@ -49,7 +49,7 @@ From Quince.Reals Require Import Axioms Derived Ring Order Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel SigmaGenerated ExtendedReal
   ExtendedSeries Measure Integrable IndicatorReal SigmaFinite ProductSigma ProductMeasure ProductSigmaFinite
-  Fubini SequenceSigma MeasurableReal.
+  Fubini SequenceSigma MeasurableReal MeasurableConst.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence
   FiniteSelection IndependentSelection Filtration.
 

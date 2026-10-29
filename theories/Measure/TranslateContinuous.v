@@ -17,7 +17,7 @@
     2. Every [f] in [Lᵖ]
 
     Layer: Measure.
-    Dependencies: ContinuousDense, LpTranslate, IntegralTranslate, StepFunction, Minkowski,
+    Dependencies: ContinuousDense, LpTranslate, IntegralTranslate, StepFunction, LpIndicatorBound, Minkowski,
     LpIntegrable, IntegralLinear, IntegralScaling, Integrable,
     IndicatorReal, LebesgueIntervals, LebesgueBorel, MeasurableReal, MeasurableMap,
     Measure, Borel, SigmaAlgebra, ExtendedReal; Analysis Continuity,
@@ -35,7 +35,7 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity UniformContinuity RealPower.
 From Quince.Measure Require Import ExtendedReal SigmaAlgebra MeasurableMap Borel MeasurableReal Measure
   LebesgueBorel LebesgueIntervals IndicatorReal Integrable IntegralScaling IntegralLinear
-  LpIntegrable Minkowski StepFunction IntegralTranslate LpTranslate ContinuousDense.
+  LpIntegrable Minkowski StepFunction LpIndicatorBound IntegralTranslate LpTranslate ContinuousDense.
 
 Local Open Scope hierarchy_scope.
 

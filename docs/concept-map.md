@@ -37,7 +37,7 @@ headers cite the hint as their route's record.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-29, when S13-8 was fixed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-29, when S13-9 was fixed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -439,7 +439,7 @@ Long-run. Each node is split into sub-nodes before work starts.
 | Outer measures and Carathéodory's theorem: `[0, ∞]`-valued outer measures on a type; the Carathéodory measurable subsets a σ-algebra, on which the outer measure is a complete measure | present | Quince `Measure/Caratheodory`, `CaratheodoryMeasure`; the theorem under Univalence and `ExcludedMiddle`; original, Folland, section 1.4, for the statements; FormalML `ProbTheory/Measures` read for the shape |
 | Lebesgue measure on `R` (a): the Lebesgue outer measure an outer measure, countably subadditive; half-lines Carathéodory measurable | present | Quince `Hierarchy/DiagonalSum`, `Measure/LebesgueOuter`, `LebesgueHalfLine`; countable subadditivity under `ExcludedMiddle` and countable choice (`HasTrChoice 0 nat`), which it cannot do without; covers interleaved along an enumeration of `nat * nat` by diagonals; original, Folland, section 1.5, and Royden, chapter 2, for the statements |
 | Lebesgue measure on `R` (b): open subsets of `R` countable unions of intervals with rational endpoints, so the Borel subsets Carathéodory measurable; Lebesgue measure on them, the length on intervals | present | Quince `Measure/RealGrid`, `LebesgueBorel`; under `ExcludedMiddle` and `HasTrChoice 0 nat`; original, Folland, section 1.5, for the statements |
-| The Lebesgue integral (c): measurable functions into `R` and `[0, ∞]`, closed under sums, products and limits of sequences; simple functions, and the increasing simple approximation of non-negative maps | present | Quince `Measure/RealDense`, `MeasurableReal`, `MeasurableLimit`, `MeasurableExtended`, `SimpleFunction`, `SimpleApproximation`; under `ExcludedMiddle`; original, Folland, section 2.1; FormalML `ProbTheory/RealRandomVariable`, `FunctionsToReal`, `SimpleExpectation` not read |
+| The Lebesgue integral (c): measurable functions into `R` and `[0, ∞]`, closed under sums, products and sequential limits; simple functions, and increasing simple approximation of maps `≥ 0` | present | Quince `Measure/RealDense`, `MeasurableReal`, `MeasurableConst`, `MeasurableLimit`, `MeasurableExtended`, `SimpleFunction`, `SimpleApproximation`; under `ExcludedMiddle`; original, Folland, section 2.1; FormalML `ProbTheory/RealRandomVariable`, `FunctionsToReal`, `SimpleExpectation` not read |
 | The Lebesgue integral (d): the integral of non-negative simple and measurable functions; the monotone convergence theorem; additivity, Fatou's lemma | present | Quince `Measure/ExtendedSupSet`, `ExtendedScaling`, `SimpleIntegral`, `SimpleRep`, `SimpleStandard`, `Integral`, `IntegralAdditive`; the theorems under `ExcludedMiddle`; original, Folland, section 2.2, for the statements; FormalML `ProbTheory/RbarExpectation` not read |
 | The Lebesgue integral (e1): integrable functions and their integral into `R`, linear and monotone | present | Quince `Measure/IntegralScaling`, `Integrable`, `IntegralLinear`; the integral of `c f` by monotone convergence; `IsIntegrable` with the integral of the absolute value finite; `integral` the difference of the parts' integrals, read as reals by `to_real`; under `ExcludedMiddle`; original, Folland, section 2.3, for the statements; FormalML `ProbTheory/Expectation` not read |
 | The Lebesgue integral (e2): the dominated convergence theorem | present | Quince `Measure/ExtendedLimits`, `DominatedConvergence`; the limit integrable, and the integrals converging, by Fatou's lemma for `2 g` less the distance to the limit; under `ExcludedMiddle`; original, Folland, section 2.3 (Theorem 2.24), for the statement; FormalML `ProbTheory/Expectation` not read |
@@ -454,7 +454,7 @@ Long-run. Each node is split into sub-nodes before work starts.
 | Lebesgue measure on `R` (c2): Borel sets dilation invariant, and `∫ f(tx) dx = ∫ f / \|t\|` for `t ≠ 0` | present | Quince `Measure/IntegralDilate`, with the integral against `c μ` in `IntegralScaling` and `Integrable`; under `ExcludedMiddle` (the integral also `HasTrChoice 0 nat`); original, following Axler, *Measure, Integration & Real Analysis* (2020), Exercises 2B.8 and 3A.15(b) |
 | Density in `Lᵖ` (a): simple functions are dense in `Lᵖ (μ)`, `0 < p < ∞`, for any measure: differences of two simple functions in `Lᵖ` (split 2026-10-24) | present | Quince `Measure/SimpleDense`; under `ExcludedMiddle`; original, following Axler, *Measure, Integration & Real Analysis* (2020), 3.44 and Exercise 7A.17, by dominated convergence |
 | Density in `Lᵖ` (b1): a Borel subset of `R` of finite Lebesgue measure within any `ε` of a finite union of open intervals, `λ(A \ E) + λ(E \ A) ≤ ε` (split 2026-10-24) | present | Quince `Measure/IntervalApprox`; under `ExcludedMiddle` and `HasTrChoice 0 nat`; original, through the cover behind the outer measure, following Axler, *Measure, Integration & Real Analysis* (2020), proof of 3.47 |
-| Density in `Lᵖ` (b2): step functions, finite sums `Σ aₖ χ_(cₖ, dₖ)`, are dense in `Lᵖ` of Lebesgue measure on `R`, `0 < p < ∞` (split 2026-10-24) | present | Quince `Measure/StepFunction`, `SimpleStep`, `StepDense`, with indicator lemmas in `IndicatorReal`; open intervals only, every `0 < p` through `(a + b)ᵖ ≤ 2ᵖ (aᵖ + bᵖ)`; under `ExcludedMiddle` and `HasTrChoice 0 nat`; original, following Axler, *Measure, Integration & Real Analysis* (2020), 3.47 and Exercise 7A.18 |
+| Density in `Lᵖ` (b2): step functions, finite sums `Σ aₖ χ_(cₖ, dₖ)`, are dense in `Lᵖ` of Lebesgue measure on `R`, `0 < p < ∞` (split 2026-10-24) | present | Quince `Measure/StepFunction`, `LpIndicatorBound`, `SimpleStep`, `StepDense`, with indicator lemmas in `IndicatorReal`; open intervals only, every `0 < p` through `(a + b)ᵖ ≤ 2ᵖ (aᵖ + bᵖ)`; under `ExcludedMiddle` and `HasTrChoice 0 nat`; original, following Axler, *Measure, Integration & Real Analysis* (2020), 3.47 and Exercise 7A.18 |
 | Density in `Lᵖ` (c): continuous functions zero off a bounded set are dense in `Lᵖ` of Lebesgue measure, `0 < p < ∞`, on `R` and on an interval `(u, v)`, as the `f` zero off it (split 2026-10-24) | present | Quince `Measure/Tent`, `ContinuousDense`, with `lp_perturb` in `StepDense`; a step function's indicators replaced by tents; under `ExcludedMiddle` and `HasTrChoice 0 nat`; original, following Axler, *Measure, Integration & Real Analysis* (2020), 3.48 and Exercise 7A.19 |
 | Density in `Lᵖ` (d): translation is continuous in `Lᵖ (R)`, `1 ≤ p < ∞`: `t ↦ ‖f − f(· − t)‖ₚ` bounded and uniformly continuous (split 2026-10-24) | present | Quince `Measure/LpTranslate`, `TranslateContinuous`, with translates of Borel sets Borel at their own universe in `IntegralTranslate`; through (c) and Heine–Cantor; under `ExcludedMiddle` and `HasTrChoice 0 nat`; original, following Axler, *Measure, Integration & Real Analysis* (2020), Exercise 7A.23(a) |
 | The Carathéodory extension theorem (a): the Hahn–Kolmogorov theorem, a pre-measure on an algebra of sets extends to a measure on the σ-algebra it generates (split 2026-10-24) | present | Quince `Measure/SetAlgebra`, `HahnKolmogorov`; the outer measure of covers by members of the algebra; under `ExcludedMiddle` and `HasTrChoice 0 nat`; original, following Tao, *An Introduction to Measure Theory* (2011), Definition 1.7.7 and Theorem 1.7.8 |
@@ -467,7 +467,7 @@ Long-run. Each node is split into sub-nodes before work starts.
 | Integration on `R`ⁿ (a4a): an invertible matrix over a decidable field a product of row switches and clearings and an upper triangular one with non-zero diagonal; a switch's determinant `-1`, a clearing's `1` (split 2026-10-24) | present | Quince `LinearAlgebra/ElementaryFactor`, `ElementaryDet`; elimination tracked as a list of factors and of their inverses; original, following Tao (2011), Exercise 1.1.11 (3), for the route |
 | Integration on `R`ⁿ (a4b): `λⁿ(A⁻¹ E) = \|det A\|⁻¹ λⁿ(E)` and `λⁿ(A E) = \|det A\| λⁿ(E)` for invertible `A` (split 2026-10-24) | present | Quince `Measure/LinearChange`, `MeasureScale`, `LinearUpper`, `LinearElementary` (original, after Tao (2011), Ex. 1.2.21); upper triangular by induction on `n`, on boxes; then switches and clearings; needs (a3), (a4a) |
 | Integration on `R`ⁿ (a4c): `∫ f(A x) dx = (1 / \|det A\|) ∫ f` for invertible `A` and measurable `f ≥ 0` (split 2026-10-24) | present | Quince `Measure/LintegralCongr`, `LinearIntegral` (original, after Tao (2011), Ex. 1.3.16, p. 66); `lintegral_pushforward` along `A`, the pushforward `\|det A\|⁻¹ λⁿ` on measurable sets by (a4b), and `lintegral` reading a measure only there; also `∫ f(A⁻¹ x) dx = \|det A\| ∫ f`; needs (a4b) |
-| The Radon–Nikodym theorem and the Lebesgue decomposition (a): `μ + ν` a measure; for finite `μ`, `ν`, von Neumann's density by Riesz, and `ν(U) = ∫_U h dμ + ν(U ∩ B)`, `μ(B) = 0` (split 2026-10-24) | present | Quince `Measure/MeasurePlus`, `VonNeumann`, `VonNeumannNull`, `LebesgueDecompositionFinite`; `B = {g ≥ 1}`; under `ExcludedMiddle`, `HasTrChoice 0 nat`; original, following Axler (2020), 9.36–9.39 |
+| The Radon–Nikodym theorem and the Lebesgue decomposition (a): `μ + ν` a measure; for finite `μ`, `ν`, von Neumann's density by Riesz, and `ν(U) = ∫_U h dμ + ν(U ∩ B)`, `μ(B) = 0` (split 2026-10-24) | present | Quince `Measure/MeasurePlus`, `VonNeumann`, `VonNeumannNull`, `VonNeumannDensity`, `LebesgueDecompositionFinite`; `B = {g ≥ 1}`; under `ExcludedMiddle`, `HasTrChoice 0 nat`; original, following Axler (2020), 9.36–9.39 |
 | The Radon–Nikodym theorem and the Lebesgue decomposition (b1): σ-finite `μ`, finite `ν`: `ν = h μ + ν(· ∩ B)`, `μ(B) = 0`, the second part singular; the Radon–Nikodym theorem for `ν ≪ μ` (split 2026-10-24) | present | Quince `Measure/SigmaFiniteWeight`, `RadonNikodym`; (a) applied to `w μ` for a weight `w > 0` with `∫ w dμ ≤ 1`; under `ExcludedMiddle`, `HasTrChoice 0 nat`; original, following Axler (2020), 9.28–9.36 |
 | The Radon–Nikodym theorem and the Lebesgue decomposition (b2): the density unique almost everywhere, and the decomposition unique (split 2026-10-24) | present | Quince `Measure/RadonNikodymUnique`; densities of one finite measure equal a.e. by `ae_eq_of_sets`, without σ-finiteness; the singular parts equal, then cancelled; under `ExcludedMiddle`; original, following Axler (2020), 9.34–9.35, pp. 270–271 |
 
@@ -856,26 +856,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 Found by the third section 13 review (2026-10-29).
 
-- **S13-9. Three section 13 files over the line guideline split by
-  subject.** `Measure/LebesgueDecompositionFinite` (322 lines): section
-  1, the density `nu W = ∫_W g / (1 - g) dmu` through the test
-  functions `vn_test`, `vn_left`, `vn_right`, and section 2, the
-  decomposition. `StepFunction` (300): section 2's `power_rind_mult`,
-  `power_plus_le` and `islp_of_rind_bound` are `Lᵖ` bounds by a multiple
-  of an indicator, used by `SimpleStep`, `StepDense` and
-  `TranslateContinuous`, not facts about step functions. `MeasurableReal`
-  (276): section 4, constants into any σ-algebra and finite sums, added
-  by the S6-23 fix outside the file's `Real` section. Fixing it brings
-  the three under 250 lines with one subject each. Builds on it:
-  `RadonNikodym` and `RadonNikodymUnique`; the density rows of `Lᵖ`;
-  seven files that use `MeasurableReal`'s section 4. Fix: move
-  `LebesgueDecompositionFinite`'s section 1 to a new
-  `Measure/VonNeumannDensity`, `StepFunction`'s section 2 to a new
-  `Measure/LpIndicatorBound`, and `MeasurableReal`'s section 4 to a new
-  `Measure/MeasurableConst`, each with an Example and a ledger row,
-  statements unchanged. `Tent` (275, the tent and its sums, one route)
-  and `ExtendedSeries` (261) are one subject each and stay.
-
 - **S13-10. Permutation invariance of `λⁿ` is proved twice.**
   `Measure/LebesgueVecInvariant`'s `lebesgue_vec_permute` reads the
   map's measurability at a universe instance strictly ordered against the
@@ -893,6 +873,16 @@ Found by the third section 13 review (2026-10-29).
   (moving them below `LinearChange` if the import requires it, within
   the layer), delete `lebesgue_vec_permute_inst` for
   `lebesgue_vec_permute`, and keep the integral forms' statements.
+
+S13-9, a finding of the third review of section 13 (2026-10-29), was
+fixed on 2026-10-29: `Measure/VonNeumannDensity` holds von Neumann's
+density on `{0 ≤ g < 1}` (`vn_density_on`), from
+`LebesgueDecompositionFinite`; `Measure/LpIndicatorBound` holds the
+`Lᵖ` bounds by a multiple of an indicator (`power_rind_mult`,
+`power_plus_le`, `islp_of_rind_bound`), from `StepFunction`; and
+`Measure/MeasurableConst` holds `measurable_const_map` and
+`measurable_sum_fin_real`, from `MeasurableReal`. Statements unchanged;
+the three files are now 160, 250 and 245 lines.
 
 S13-8, a finding of the third review of section 13 (2026-10-29), was
 fixed on 2026-10-29: `Measure/ExtendedArith` holds the order,

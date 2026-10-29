@@ -4,7 +4,7 @@
     [cₖ > 0] ([simple_srep_finite]), since [cₖᵖ χ_(Aₖ) ≤ |s|ᵖ]
     ([srep_finite_of_le]). Each such [Aₖ] is within [δ] of a finite union
     [Eₖ] of open intervals (Measure/IntervalApprox), whose indicator is a
-    step function (Measure/StepFunction), so [Σ cₖ χ_(Eₖ)] is a step
+    step function (Measure/StepFunction, LpIndicatorBound), so [Σ cₖ χ_(Eₖ)] is a step
     function within [(Σ cₖ) χ_D] of the representation, for [D] the
     union of the [Aₖ Δ Eₖ], of measure at most [δ] ([srep_step_approx]).
 
@@ -40,7 +40,7 @@ From Quince.Topology Require Import Space Metric RealMetric.
 From Quince.Measure Require Import ExtendedArith IntervalLength ExtendedReal
   ExtendedSeries SigmaAlgebra Borel MeasurableReal Measure LebesgueBorel IndicatorReal
   Integrable Integral LpIntegrable SimpleIntegral SimpleFunction SimpleStandard
-  ExtendedIncreasing MeasurableExtended ExtendedToReal IntervalApprox StepFunction.
+  ExtendedIncreasing MeasurableExtended ExtendedToReal IntervalApprox StepFunction LpIndicatorBound.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

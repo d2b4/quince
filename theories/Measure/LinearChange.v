@@ -28,7 +28,7 @@
     VecSigma, IntegralDilate, Tonelli, ProductSigmaUnique,
     ProductSigmaFinite, ProductMeasure, ProductSigma, SequenceSigma,
     SigmaFinite, LebesgueBorel, ChangeOfVariables, IntegralScaling,
-    Integral, MeasurableReal, MeasurableExtended, ExtendedSeries, ExtendedReal, Measure,
+    Integral, MeasurableConst, MeasurableReal, MeasurableExtended, ExtendedSeries, ExtendedReal, Measure,
     Borel, MeasurableMap, SigmaGenerated, SigmaAlgebra; Topology
     CompactBox; LinearAlgebra PermSum; Algebra FreeModule, Matrix,
     MatrixRing; Combinatorics ListSum; Reals Axioms, Derived, Ring,
@@ -46,7 +46,7 @@ From Quince.Algebra Require Import FreeModule Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import PermSum.
 From Quince.Topology Require Import CompactBox.
 From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap Borel ExtendedReal
-  ExtendedSeries Measure MeasurableExtended MeasurableReal Integral IntegralScaling ChangeOfVariables LebesgueBorel
+  ExtendedSeries Measure MeasurableExtended MeasurableReal MeasurableConst Integral IntegralScaling ChangeOfVariables LebesgueBorel
   ProductSigma SequenceSigma ProductMeasure ProductSigmaFinite ProductSigmaUnique SigmaFinite
   Tonelli IntegralDilate VecSigma LebesgueVec IteratedVec LebesgueVecInvariant.
 From Stdlib Require Import Setoid Morphisms Ring Field.

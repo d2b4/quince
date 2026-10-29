@@ -20,7 +20,7 @@
     1. Density
 
     Layer: Measure.
-    Dependencies: SimpleStep, StepFunction, ExtendedToReal, SimpleDense, SimpleFunction,
+    Dependencies: SimpleStep, StepFunction, LpIndicatorBound, ExtendedToReal, SimpleDense, SimpleFunction,
     LpIntegrable, IntegralLinear, Integrable, IntegralScaling,
     IndicatorReal, LebesgueBorel, Measure, MeasurableExtended,
     MeasurableReal, Borel, SigmaAlgebra, ExtendedSeries, ExtendedReal;
@@ -41,7 +41,7 @@ From Quince.Analysis Require Import Sequences RealPower.
 From Quince.Topology Require Import Space Metric RealMetric.
 From Quince.Measure Require Import ExtendedReal ExtendedSeries SigmaAlgebra Borel
   MeasurableReal Measure LebesgueBorel IndicatorReal Integrable IntegralLinear IntegralScaling
-  LpIntegrable SimpleFunction SimpleDense MeasurableExtended ExtendedToReal StepFunction SimpleStep.
+  LpIntegrable SimpleFunction SimpleDense MeasurableExtended ExtendedToReal StepFunction LpIndicatorBound SimpleStep.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

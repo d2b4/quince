@@ -25,7 +25,7 @@
     LinearTDSample, LinearTDMean, StationaryNorm, ChainMixing, Pmf;
     LinearAlgebra DotProduct; Probability Filtration, FiniteLebesgue,
     LebesgueExpectation, ProbabilityMeasure; Measure MeasurableSelect,
-    Integrable, MeasurableReal, Measure, Borel, MeasurableMap,
+    Integrable, MeasurableConst, MeasurableReal, Measure, Borel, MeasurableMap,
     SigmaAlgebra; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
     Inequalities; Hierarchy Operations, Notations, Orders, HPropLattice,
     Subsets, FinInduction, FinNat, FinSeq, FinSets; Combinatorics
@@ -40,7 +40,7 @@ From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Numbers Require Import Linarith.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal Integrable
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal MeasurableConst Integrable
   MeasurableSelect.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation FiniteLebesgue Filtration.
 From Quince.MDP Require Import Pmf StationaryNorm ChainMixing LinearTDMean LinearTDSample LinearTDIterates

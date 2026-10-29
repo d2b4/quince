@@ -21,7 +21,7 @@
     PmfExpectation, Pmf; LinearAlgebra DotProduct, EuclideanNorm;
     Probability Filtration, FiniteLebesgue, FiniteSpace,
     LebesgueExpectation, ProbabilityMeasure; Measure MeasurableSelect,
-    CondExpPos, IndicatorReal, Integrable, MeasurableReal, Measure,
+    CondExpPos, IndicatorReal, Integrable, MeasurableConst, MeasurableReal, Measure,
     Borel, MeasurableMap, SigmaAlgebra; Combinatorics ListSum,
     FiniteSum, FiniteTypes; Numbers Linarith; Reals Axioms, Derived,
     Ring, Order, Inequalities, Abs; Hierarchy Operations, Notations,
@@ -35,7 +35,7 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum.
-From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal Integrable
+From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal MeasurableConst Integrable
   IndicatorReal MeasurableSelect CondExpPos.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation FiniteSpace FiniteLebesgue
   Filtration.

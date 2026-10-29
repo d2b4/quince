@@ -29,7 +29,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Measure/RealGrid.v` | original over `Hierarchy/DiagonalSum`, `Reals/Archimedean` and `Topology/RealMetric` [21] |
 | `theories/Measure/LebesgueBorel.v` | original over `Measure/LebesgueHalfLine`, `RealGrid`, `CaratheodoryMeasure` and `Borel` [22] |
 | `theories/Measure/RealDense.v` | original over `Measure/RealGrid` [23] |
-| `theories/Measure/MeasurableReal.v` | original over `Measure/Borel`, `MeasurableMap`, `RealGrid`, `RealDense` and section 5's `Continuity` [24] (`measurable_const_map` and `measurable_sum_fin_real` moved from `LinearChange` on 2026-10-28) |
+| `theories/Measure/MeasurableReal.v` | original over `Measure/Borel`, `MeasurableMap`, `RealGrid`, `RealDense` and section 5's `Continuity` [24] (`measurable_const_map` and `measurable_sum_fin_real` moved from `LinearChange` on 2026-10-28, and on to `MeasurableConst` on 2026-10-29) |
+| `theories/Measure/MeasurableConst.v` | original over `Measure/MeasurableReal` [114] |
 | `theories/Measure/MeasurableLimit.v` | original over `Measure/MeasurableReal` [71] (moved from `MeasurableReal` on 2026-10-20) |
 | `theories/Measure/MeasurableSelect.v` | original over `Measure/MeasurableReal` and section 5's `FiniteArgmax` [25] |
 | `theories/Measure/MeasurableExtended.v` | original over `Measure/SigmaGenerated`, `MeasurableMap` and `ExtendedSup` [26] |
@@ -84,6 +85,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Measure/SimpleDense.v` | original over `Measure/LpIntegrable`, `DominatedConvergence` and `SimpleFunction` [76] |
 | `theories/Measure/IntervalApprox.v` | original over `Measure/LebesgueBorel`, `LebesgueOuter` and `OuterMeasure` [77] |
 | `theories/Measure/StepFunction.v` | original over `Measure/IntervalApprox`, `IndicatorReal` and `LpIntegrable` [78] |
+| `theories/Measure/LpIndicatorBound.v` | original over `Measure/LpIntegrable`, `IndicatorReal`, `LebesgueIntervals` and section 6's `Analysis/RealPower` [115] |
 | `theories/Measure/SimpleStep.v` | original over `Measure/StepFunction`, `SimpleStandard` and `ExtendedToReal` [79] |
 | `theories/Measure/StepDense.v` | original over `Measure/SimpleStep` and `SimpleDense` [80] |
 | `theories/Measure/Tent.v` | original over `Measure/StepFunction`, `IndicatorReal` and `LebesgueBorel` [81] |
@@ -113,7 +115,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Measure/MeasurePlus.v` | original over `Measure/Measure`, `IntegralAdditive` and `Integrable` [105] |
 | `theories/Measure/VonNeumann.v` | original over `Measure/MeasurePlus`, `L2Hilbert` and `Topology/Riesz` [106] |
 | `theories/Measure/VonNeumannNull.v` | original over `Measure/VonNeumann` and `L2Inner` [108] |
-| `theories/Measure/LebesgueDecompositionFinite.v` | original over `Measure/VonNeumannNull`, `WithDensity`, `ExtendedIncreasing` and `MeasurableLimit` [107] |
+| `theories/Measure/VonNeumannDensity.v` | original over `Measure/VonNeumannNull` and `ExtendedIncreasing` [113] |
+| `theories/Measure/LebesgueDecompositionFinite.v` | original over `Measure/VonNeumannDensity`, `WithDensity` and `MeasurableLimit` [107] |
 | `theories/Measure/SigmaFiniteWeight.v` | original over `Measure/SigmaFinite`, `DisjointDifferences` and `WithDensity` [109] |
 | `theories/Measure/RadonNikodym.v` | original over `Measure/LebesgueDecompositionFinite` and `SigmaFiniteWeight` [110] |
 | `theories/Measure/RadonNikodymUnique.v` | original over `Measure/WithDensity` and `IntegrableSets` [111] |
@@ -227,9 +230,12 @@ Notes:
 104. (`∫ f(A x) dx = |det A|⁻¹ ∫ f` for invertible `A` and measurable `f ≥ 0`, and `∫ f(B x) dx = |det A| ∫ f` for the inverse `B`: `lintegral_pushforward` along `A`, the pushforward `|det A|⁻¹ λⁿ` on measurable sets by `lebesgue_vec_linear`, read through `measurable_vec_change`, and `lintegral_measure_scale`; Tao, *An Introduction to Measure Theory* (2011, preliminary version), Exercise 1.3.16, p. 66)
 105. (the sum `μ + ν` of two `[0, ∞]`-valued measures a measure, by `sup_seq_plus` on the partial sums; `∫ f d(μ + ν) = ∫ f dμ + ∫ f dν` through simple representations and `lintegral_approx`; integrability, integrals and null sets split; the measure `ν + μ` of Axler, *Measure, Integration & Real Analysis* (GTM 282, 2020), proof of 9.36, p. 272)
 106. (for finite `μ`, `ν`, `f ↦ ∫ f dν` on `L²(μ + ν)` descends to the quotient, is linear, and is bounded by `‖1‖` through `inner_abs_le_norm` where Axler uses Hölder; `riesz` gives `g` with `∫ f dν = ∫ f g d(μ + ν)`, so `∫ f (1 - g) dν = ∫ f g dμ`; Axler, 9.37–9.39, p. 272)
-107. (restated: Axler's 9.35 is for a complex `ν` and 9.36 for `ν ≪ μ`; here finite positive `μ`, `ν`, and the decomposition `ν(U) = ∫_U h dμ + ν(U ∩ B)`, `μ(B) = 0`, with `B = {g ≥ 1}` kept rather than moved by `ν ≪ μ`, as in Rudin's 6.10, recalled from memory; on `{0 ≤ g < 1}` the test functions `(1 + ⋯ + gⁿ) χ_W` and monotone convergence on both sides, Axler, pp. 272–273)
+107. (restated: Axler's 9.35 is for a complex `ν` and 9.36 for `ν ≪ μ`; here finite positive `μ`, `ν`, and the decomposition `ν(U) = ∫_U h dμ + ν(U ∩ B)`, `μ(B) = 0`, with `B = {g ≥ 1}` kept rather than moved by `ν ≪ μ`, as in Rudin's 6.10, recalled from memory; the density on `{0 ≤ g < 1}` in `VonNeumannDensity` since 2026-10-29)
 108. (a bounded measurable function in `L²` of a finite sum of measures; from von Neumann's identity, `μ{g ≥ 1} = 0` and `ν{g < 0} = 0` with indicators as test functions, without `ν ≪ μ`; bounds on `1 + x + ⋯ + xⁿ` for `0 ≤ x ≤ 1`; Axler (2020), proof of 9.36, pp. 272–273)
 109. (a positive measurable weight constant on the disjoint differences of an exhaustion, `2⁻⁽ᵏ⁺¹⁾ / (1 + μ(D k))` on `D k`, with `∫ w dμ ≤ 1`; the piece of a point a function, its index type being a proposition; sets null for `w μ` null for `μ`; replaces the gluing in the σ-finite step of Axler (2020), 9.36, p. 273)
 110. (restated: Axler's 9.35 and 9.36 take a complex `ν`; here a finite positive `ν` and σ-finite `μ`; the decomposition from the finite one against `w μ`, the density `w h`; `abs_cont` and `mutually_singular` after Axler's 9.32 and 9.28, pp. 270 and 268)
 111. (two non-negative densities giving the same finite measure equal almost everywhere, through `ae_eq_of_sets`, without σ-finiteness; two decompositions of a finite `ν` with the same singular part, then the same density by cancelling it in `[0, ∞]`; Axler (2020), 9.34 and the uniqueness in 9.35, pp. 270–271, which subtract signed measures instead)
 112. (the order of `[0, ∞]` total; right-hand laws of `+` and `·`; cancelling a finite term; partial sums of a sum and of a constant multiple; `of_real` at `0` and `1`, on non-positive reals, reflecting the order, injective and scaling; below `a` plus every `ε > 0`; gathered on 2026-10-29 by the fix of S13-8 from `SimpleRep`, `SimpleIntegral`, `SimpleFunction`, `IntegralAE`, `IntegralScaling`, `ExtendedToReal`, `ExtendedScaling`, `ExtendedIncreasing`, `MeasurableExtended`, `MeasurePlus`, `MeasureScale`, `LebesgueHalfLine`, `HahnKolmogorov`, `HahnKolmogorovUnique`, `IntervalApprox` and `RadonNikodymUnique`, where each was first proved)
+113. (`ν(W) = ∫_W g / (1 - g) dμ` on a measurable `W` where `0 ≤ g < 1`: the test functions `(1 + ⋯ + gⁿ) χ_W` and monotone convergence on both sides; Axler (2020), proof of 9.36, pp. 272–273; moved from `LebesgueDecompositionFinite` on 2026-10-29 by the fix of S13-9, statements unchanged)
+114. (a constant map measurable for any σ-algebra on its source, and a finite sum over `Fin n` of measurable real maps measurable, outside a section so that each has its own universes; moved from `MeasurableReal` on 2026-10-29 by the fix of S13-9, statements unchanged)
+115. (`(B χ_D)ᵖ = Bᵖ χ_D`; a measurable function bounded by a multiple of the indicator of a set of finite Lebesgue measure in `Lᵖ`; `(a + b)ᵖ ≤ 2ᵖ (aᵖ + bᵖ)`; moved from `StepFunction` on 2026-10-29 by the fix of S13-9, statements unchanged)

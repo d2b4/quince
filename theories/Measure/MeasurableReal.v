@@ -7,7 +7,8 @@
     functions of a measurable one; sums by the grid points between two
     reals (RealDense), so partial sums of a sequence, and products, as
     [f g = ((f + g)^2 - (f - g)^2) / 4]; and maxima and minima.
-    Pointwise limits are in Measure/MeasurableLimit.
+    Pointwise limits are in Measure/MeasurableLimit; constants into any
+    σ-algebra and finite sums over [Fin n] in Measure/MeasurableConst.
 
     Original; Folland, *Real Analysis*, section 2.1 (Propositions 2.3,
     2.6 and 2.7 for real-valued functions), for the statements.
@@ -16,7 +17,6 @@
     1. The ray criterion
     2. Constants, continuous images, maxima and minima
     3. Sums and products
-    4. Constants into any σ-algebra, and finite sums
 
     Layer: Measure.
     Dependencies: SigmaAlgebra, SigmaGenerated, Borel, MeasurableMap,
@@ -24,15 +24,14 @@
     Analysis Sequences, Continuity; Numbers Linarith; Reals Axioms, Derived,
     Ring, Order, Inequalities, Archimedean, Dist, MinMax; Hierarchy
     Operations, Notations, Orders, RangeSum, HPropLattice,
-    CompleteLattice, Subsets, Fin; Combinatorics ListSum; HoTT Basics, Types, Truncations,
+    CompleteLattice, Subsets; HoTT Basics, Types, Truncations,
     Spaces.Nat.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum
- HPropLattice CompleteLattice Subsets Fin.
-From Quince.Combinatorics Require Import ListSum.
+ HPropLattice CompleteLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Dist MinMax.
 From Quince.Analysis Require Import Sequences Continuity.
 From Quince.Numbers Require Import Linarith.
@@ -244,33 +243,3 @@ Section Real.
   Qed.
 
 End Real.
-
-(** * 4. Constants into any σ-algebra, and finite sums
-
-    Outside the section, so that each lemma has its own universes: a
-    constant into [R] for a generated σ-algebra on the source takes
-    [measurable_const_map], since [measurable_real_const]'s Borel
-    universes clash with those of a map into sequences
-    (Probability/DoobProcess, DoobMartingale). *)
-
-(** A constant map is measurable for any σ-algebra on its source. *)
-Lemma measurable_const_map `{Univalence} `{ExcludedMiddle} {X Y : Type} `{IsSigmaAlgebra X}
-  `{Measurable Y} (c : Y)
-  : IsMeasurableMap (fun _ : X => c).
-Proof.
-  intros V _. destruct (LEM (V c) _) as [h|h].
-  - exact (measurable_ext ⊤ _ (fun _ _ => h) (fun _ _ => tt) measurable_top).
-  - exact (measurable_ext ⊥ _ (fun _ w => Empty_rec w) (fun _ w => h w) measurable_bot).
-Qed.
-
-(** A finite sum of measurable real maps is measurable, by induction on
-    the number of terms over one source. *)
-Lemma measurable_sum_fin_real `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
-  (n : nat) (h : Fin n -> X -> R) (mh : forall l, IsMeasurableMap (h l))
-  : IsMeasurableMap (fun x => sum_fin n (fun l => h l x)).
-Proof.
-  induction n as [|n IH].
-  - exact (measurable_const_map 0).
-  - pose proof (IH (fun l => h (inl l)) (fun l => mh (inl l))). pose proof (mh (inr tt)).
-    exact (measurable_real_plus (fun x => sum_fin n (fun l => h (inl l) x)) (h (inr tt))).
-Qed.
