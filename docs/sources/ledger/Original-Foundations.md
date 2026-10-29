@@ -215,6 +215,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFTermInitial.v` | original over `CwFTermUnique`, `CwFTermMorUnitId`, `CwFTermMorPi` and `CwFTermMorSigma` [198] |
 | `theories/TypeTheory/CwFMorPath.v` | original over `CwFMorAgree` and `Categories/FunctorPath` [199] |
 | `theories/TypeTheory/CwFTermContr.v` | original over `CwFTermInitial` and `CwFMorPath` [199] |
+| `theories/TypeTheory/CwFMorUniv.v` | original over `CwFMorphism` and `CwFUniverse` [200] |
+| `theories/TypeTheory/CwFMorAgreeUniv.v` | original over `CwFMorAgree`, `CwFMorUniv` and `CwFUniverse` [200] |
 | `theories/TypeTheory/PresheafTypes.v` | original over `Categories/Presheaf` and `Elements` [116] |
 | `theories/TypeTheory/PresheafTerms.v` | original over `PresheafTypes` [117] |
 | `theories/TypeTheory/PresheafCwF.v` | original over `CwF` and `PresheafTerms` [118] |
@@ -495,3 +497,4 @@ Notes:
 197. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43, as note 194; here the agreement at members of note 196 closed under the unit, identity, Π and Σ types and their terms, for morphisms preserving the term model's structures; 2026-10-28)
 198. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43, as note 194; here the uniqueness half, up to agreement: two strict morphisms from the term model preserving the structures agree at every class of contexts, types, substitutions and terms, by one mutual induction over the judgments whose context motive carries the agreement of every type in the context; every such morphism agrees with `term_cwf_mor`; a path of strict morphisms is row (e3c3c4); 2026-10-28)
 199. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43, as note 194; here the uniqueness half as a path: two strict morphisms into a cwf whose objects form a set are equal when they agree at every object, type, substitution and term, the functors by `path_functor`; preserving each structure is a proposition; so the structure-preserving strict morphisms from the term model form a contractible type centred at `term_cwf_mor`, the term model initial; 2026-10-28)
+200. (Hofmann, "Syntax and semantics of dependent types" (1997), section 2.1.6, pages 12-13, rules U-F and El-F, as note 113; Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, pp. 35-36 and Theorem 10, p. 43, as notes 191 and 194; here a strict morphism preserving a Tarski universe on the nose, `U` and `El` of the moved code, which neither source states, and two such morphisms agreeing at `U` and at `El` of an agreeing code; 2026-10-28)

@@ -589,6 +589,29 @@ through `issig`) and `CwFTermContr` (`term_cwf_mor_path`,
 `AgreeTot` hypotheses quantify over every object path, so the proof
 needs only `idpath` after `destruct r`, not `ap_fobj_path_functor`.
 
+(e3c4) split 2026-10-28 into (e3c4a) preservation of a universe and
+agreement at it, (e3c4b) the same for the codes of (d4) and (d5),
+(e3c4c) the rules in the calculus and the term model's universe,
+(e3c4d) soundness for them and (e3c4e) initiality. (e3c4a) landed
+2026-10-28 as `TypeTheory/CwFMorUniv` (`PreservesUniv`, a record of
+`pres_univ_ty` and `pres_univ_el`, `El` of the code carried along
+`pres_univ_ty`) and `CwFMorAgreeUniv` (`agree_univ_ty`,
+`agree_univ_el`). For (e3c4b), `CwFUniverse.UnivUnit`,
+`CwFUniverseCodes.UnivPi` and `CwFUniverseSigma.UnivSigma` are the
+codes; a code's image is a term of `U`, so its preservation is a path
+of terms after `pres_univ_ty`, as `pres_pi_lam` is after `pres_pi_ty`.
+
+For (e3c4c), decide first how the calculus grows. Adding constructors
+to `CwFCalculus`'s four judgment families adds cases to every
+`Fixpoint` over them (`CwFCalculusBoundary`, `CwFSoundness`,
+`CwFTermUnique`) and makes soundness need a universe in every target,
+so (e3c3c4) would no longer state initiality for (d1)–(d3). A second
+calculus copies the first, a coherence defect. One way between them: a
+`Bool` parameter of the calculus that each universe rule takes `true`
+as a premise for, the existing theorems at `false`, their new cases
+refuted by the premise. Weigh it against the size of the edits before
+the plan is written.
+
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),
 pp. 40–41 (text); the statements typechecked at `05b6a89`.
