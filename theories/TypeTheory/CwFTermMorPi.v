@@ -31,17 +31,6 @@ From Quince.TypeTheory Require Import CwF CwFUnit CwFIdentity CwFPi CwFSigma CwF
   CwFTermModel CwFTermPi CwFTermLam CwFTermInterp CwFTermInterpSub CwFTermInterpLaws
   CwFTermMor.
 
-(** A path of pairs whose first components lie in a set moves the
-    second component along any path of the first. *)
-Lemma transport_sig_hset {X : Type} `{IsHSet X} {P : X -> Type} {x x' : X} {y : P x} {y' : P x'}
-  (h : x = x') (w : (x; y) = (x'; y') :> sig P)
-  : transport P h y = y'.
-Proof. refine (_ @ pr2_path w). exact (ap (fun e => transport P e y) (path_ishprop _ _)). Qed.
-
-Example transport_sig_hset_idpath : transport_sig_hset (P := fun _ : Bool => Bool) idpath
-  (idpath (true; false)) = idpath
-  := path_ishprop _ _.
-
 Section TermMorPi.
 
   Context `{Univalence} {C : PreCategory} (M : CwF C) (N1 : UnitStr M) (I : IdStr M)

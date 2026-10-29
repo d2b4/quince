@@ -19,7 +19,7 @@
     CwFTelescope, CwFInterp, CwFMorphism, CwFMorPi, CwFMorSigma,
     CwFTermCategory, CwFTermTypes, CwFTermTerms, CwFTermModel,
     CwFTermSigma, CwFTermProj, CwFTermInterp, CwFTermInterpSub,
-    CwFTermInterpLaws, CwFTermMor, CwFTermMorPi; Categories Category,
+    CwFTermInterpLaws, CwFTermMor; Categories Category,
     Functor, Elements; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
@@ -29,7 +29,7 @@ From Quince.Categories Require Import Category Functor Elements.
 From Quince.TypeTheory Require Import CwF CwFUnit CwFIdentity CwFPi CwFSigma CwFCalculus
   CwFWeaken CwFTelescope CwFInterp CwFMorphism CwFMorPi CwFMorSigma CwFTermCategory CwFTermTypes
   CwFTermTerms CwFTermModel CwFTermSigma CwFTermProj CwFTermInterp CwFTermInterpSub
-  CwFTermInterpLaws CwFTermMor CwFTermMorPi.
+  CwFTermInterpLaws CwFTermMor.
 
 Section TermMorSigma.
 

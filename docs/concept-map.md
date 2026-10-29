@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-28, when S17-4 was fixed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-28, when S17-5 was fixed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -796,18 +796,6 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S17-5** (review of section 17, 2026-10-28). One fact about
-  dependent pairs over a set is stated twice, in two files of the term
-  model. `TypeTheory/CwFTermMorPi`'s `transport_sig_hset` (a path
-  `(x; y) = (x'; y')` over a set moves `y` to `y'` along any path
-  `x = x'`) has `TypeTheory/CwFTermInterp`'s `path_pair_hset` as its
-  instance at `idpath`, proved again. Fixing it gains one statement;
-  `CwFTermInterpSub`, `CwFTermInterpLaws`, `CwFTermMor`,
-  `CwFTermMorPi` and `CwFTermMorSigma` use the two. Fix, one batch:
-  state `transport_sig_hset` once, in `CwFTermInterp` beside
-  `path_pair_hset`, and prove `path_pair_hset` from it, keeping its
-  statement for its users. A `Search` by shape found no third copy,
-  in Quince or Coq-HoTT.
 - **S17-6** (review of section 17, 2026-10-28). The (e3c) rows state
   no section hypothesis, while the rows before them say "under
   Funext" and row (c2b) "under Univalence". The term-model files of

@@ -453,8 +453,9 @@ contexts' values are telescopes, not objects of `C`: `SCtx M` is a set
 (`ishset_sctx`) for any `C`, so no hypothesis on `C` is needed, and
 the functor of (e3c3b) is `sobj ∘ int_tctx` on objects. The helpers
 `tyat_tctx`, `subat_tctx`, `tmat_tctx` move a soundness witness to the
-class's telescope; `path_pair_hset` takes the second component of a
-path of pairs over a set. For (e3c3b): composition from `rs_comp`'s
+class's telescope; `transport_sig_hset` moves the second component of
+a path of pairs over a set along any path of the first, and
+`path_pair_hset` is it at `idpath`. For (e3c3b): composition from `rs_comp`'s
 value, `cm_ext` from `cin_text` with the value of `rc_ext`, and each
 structure from the value of its rule's term, as `int_tty_unit` does.
 
@@ -480,9 +481,8 @@ of `rt_eq`, with `pdef_pcheck M _ _`, which takes `M` alone). (e3c3b2b) split 20
 `TypeTheory/CwFMorPi` (`cm_ty_ext`, `F B` by `transport` along
 `cm_ext F Γ A`; `cm_tm_ext`, `F b` by `transportD`; the record
 `PreservesPi` with `pres_pi_ty`, `pres_pi_lam`; `preserves_pi_unlam` by
-`equiv_inj` of `pi_lam_equiv`) and `CwFTermMorPi` (`transport_sig_hset`,
-`transport_pdef_tm`, `term_cwf_mor_pi_ty`, `term_cwf_mor_lam`,
-`term_cwf_mor_pi`). In those proofs `pdef_pbind _ (pdef_pret _)` does
+`equiv_inj` of `pi_lam_equiv`) and `CwFTermMorPi` (`transport_pdef_tm`,
+`term_cwf_mor_pi_ty`, `term_cwf_mor_lam`, `term_cwf_mor_pi`). In those proofs `pdef_pbind _ (pdef_pret _)` does
 not unify against the unfolded `int_ty`: `change` the goal to `pbind
 (iT B0 (sext ..)) (fun B' => pret ..)` and give `pdef_pbind` its `k`
 and `x`; and give `transport_sig_hset` its `P`. (e3c3b2b2) landed 2026-10-28 as

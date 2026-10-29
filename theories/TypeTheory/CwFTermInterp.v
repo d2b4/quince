@@ -41,14 +41,23 @@ From Quince.TypeTheory Require Import CwF CwFUnit CwFIdentity CwFPi CwFSigma CwF
 
 (** * 1. Values in a set *)
 
+(** A path of pairs whose first components lie in a set moves the
+    second component along any path of the first. *)
+Lemma transport_sig_hset {X : Type} `{IsHSet X} {P : X -> Type} {x x' : X} {y : P x} {y' : P x'}
+  (h : x = x') (w : (x; y) = (x'; y') :> sig P)
+  : transport P h y = y'.
+Proof. refine (_ @ pr2_path w). exact (ap (fun e => transport P e y) (path_ishprop _ _)). Qed.
+
+Example transport_sig_hset_idpath : transport_sig_hset (P := fun _ : Bool => Bool) idpath
+  (idpath (true; false)) = idpath
+  := path_ishprop _ _.
+
 (** Two pairs with one first component in a set have equal second
-    components. *)
+    components: [transport_sig_hset] at [idpath]. *)
 Lemma path_pair_hset {X : Type} `{IsHSet X} {P : X -> Type} {x : X} {y y' : P x}
   (p : (x; y) = (x; y') :> sig P)
   : y = y'.
-Proof.
-  refine (_ @ pr2_path p). rewrite (path_ishprop (pr1_path p) idpath). reflexivity.
-Qed.
+Proof. exact (transport_sig_hset idpath p). Qed.
 
 Example path_pair_hset_nat : path_pair_hset (P := fun _ : Bool => Bool) (idpath (true; false)) = idpath
   := path_ishprop _ _.
