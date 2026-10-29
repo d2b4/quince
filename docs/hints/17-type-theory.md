@@ -1048,6 +1048,23 @@ A[ξ x]) & El (P x t)}}, Γ.A, (x, t, _) ↦ cwf_pair (ξ x) t)`, with `p`
 `(pr1, cwf_p)` (square by `cwf_p_pair`) and `q` `(cwf_q, witness)`
 (`cwf_q_pair`); the equivalence of `cwf_ext_equiv` pairs a
 substitution with a term in both parts.
+(d2) landed on 2026-10-29 in `TypeTheory/ReducibilityCwF`, as planned
+above (Coquand, p. 4, and p. 5 for Theorem 3.1 and the projection,
+rendered): `red_ext_set`, `red_ext`, `red_p`, `red_q` (its witness
+moved along `red_q_tm`), the inverse `red_pair` (square by
+`path_cwf_pair` and `CwFWeaken`'s `cwf_pair_comp`), `red_ext_map_pair`,
+`red_pair_ext_map`, `isequiv_red_ext_map` (transparent, so
+`cwf_pair red_cwf` computes to `red_pair`), `red_cwf` with terminal
+object `glue_terminal (cwf_global M) 1`, and `red_proj : CwFMor red_cwf
+M`, every field of which is `idpath`. Transports of terms along a
+family of types go through `red_tm_transport_fam_fst` and
+`red_tm_transport_fam`; a chain of `transport El` back to the same code
+closes by `rewrite <- !transport_pp; apply transport_el_loop` after
+`cbn`. For (d3): `CwFPi`'s `PiStr M` and `CwFMorPi`'s `PreservesPi`
+are the targets; the predicate of `Π (A, P) (B, Q)` at `x` and a closed
+`w` holds, for each closed `u` of `A[ξ x]` and `u' : El (P x u)`, a
+witness of `Q` at `(x, u, u')` and `app(w, u)`, so it needs a code in
+`U` for a Π over `Tm` and `El`, a hypothesis on `(U, El)`.
 
 **Checked against.** Altenkirch, Hofmann and Streicher (1995), p. 1
 (rendered); Fiore (2002), pp. 1, 9, 10 (rendered; its text layer
