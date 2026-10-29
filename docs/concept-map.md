@@ -37,7 +37,7 @@ headers cite the hint as their route's record.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-29, when the third review of section 31 recorded S31-4, since fixed, and Glue types (d), (d3), (d4), (d4b), (d4d) and (d5) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2), (d4c), (d4d1), (d4d2), (d5a), (d5b) and (d5c) landed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-29, when the third review of section 31 recorded S31-4, since fixed, and Glue types (d), (d3), (d4), (d4b), (d4d) and (d5) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2), (d4c), (d4d1), (d4d2), (d5a), (d5b) and (d5c) landed, and the review of section 14 found nothing. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
