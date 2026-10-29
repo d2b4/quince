@@ -843,6 +843,15 @@ entry when the tool is fixed so that the trap is gone.
   PFam A x _`, `PAgree t b` for `t : Tube A x φ` fails with "expected
   to have type PFam ?A ...". Give it, `PAgree (A := A) t b`, or name it
   by a section-local notation (2026-10-29, `TypeTheory/KanStructure`).
+- The same holds for `cap_restrict`, `tube_restrict`, `pagree_tube_cap`
+  and `pfam_ap_value` inside a section whose context fixes `A`: the
+  error prints the same type twice with different universe lists and
+  `?A` in the second. Write `(A := A)` on each (2026-10-29,
+  `TypeTheory/KanFill`, `KanSigma`).
+- `ap (fun c => c.1 m g h) e` for `e` a path of partial families fails
+  when `h`'s sieve is only convertible to the family's: the lambda's
+  domain is inferred from `h`. Use `KanFill.pfam_ap_value e m g h`
+  (2026-10-29, `TypeTheory/KanFill`).
 - A lemma about `transport _ e` applied with `e` left to unification,
   or written out as `(cat_id a).2`, can elaborate with both ends of
   `e` set to one type and fail to match the goal. Take `e` from the

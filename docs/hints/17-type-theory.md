@@ -1510,8 +1510,22 @@ types (types `{A & P (Γ; A)}`, terms and comprehension those of `M`),
 then take `P (Γ; A) := KanStr A` with `kan_subst` moved along the path
 of the morphism of elements; its functor laws are `path_kanstr` with
 `transport_El_any`, since a transported composite has, at a point, the
-value of the composite at the same point up to a path of codes; (d) Π and Σ preserve Kan structures (one batch
-each); (e) path types (one batch); (f) the Orton–Pitts axioms checked,
+value of the composite at the same point up to a path of codes; (d) Π and Σ preserve Kan structures, split 2026-10-29 into (d1) Σ
+(landed 2026-10-29 as `TypeTheory/KanFill`, `pfam_repoint`,
+`kan_comp_shift`, the filler `kan_fill` with `kan_fill_tube`,
+`kan_fill_cap` and `kan_fill_uniform`, and `KanSigma`, `kan_sigma`) and
+(d2) Π. The filler is the composite from `r` to the line's own name
+`z`: weaken the problem along `cube_wk n` (the line becomes
+`genel_restrict (cube_lift (cube_wk n)) x`, whose last name `w` is the
+direction), compose to `dim_last n`, restrict along the diagonal
+`dim_inst (S n) (dim_last n)`, and move the values along the paths of
+points `fill_point`. Paths of lines are pointwise paths of points in a
+set, so composites along related problems are related by moving
+values (`kan_comp_shift`), and every remaining equation is between two
+moves of one value (`transport_point_any`). For (d2), Π at
+`(m, x f)` is a family over the representable, so the composite needs
+`kan_fill` run backwards from `r'`, as Orton and Pitts's (5.21) does,
+with `kan_fill_uniform` for each restriction `g : k -> m`; (e) path types (one batch); (f) the Orton–Pitts axioms checked,
 ax1 through cosiftedness (one batch).
 
 **Checked against.** Bezem, Coquand and Huber (2014), pp. 109–120
