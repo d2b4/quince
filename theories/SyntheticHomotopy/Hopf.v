@@ -22,7 +22,8 @@
     unit and Freudenthal's connectivity are SyntheticHomotopy/PointedSusp's;
     the join is SyntheticHomotopy/JoinCore's [JoinT], a pushout as
     upstream's [Join]; Pointed/pModality's [pequiv_O_inverts] (loaded,
-    not importable) is written out with [Trunc_functor].
+    not importable) is written out with Hierarchy/PointedTrunc's
+    [ptr_fmap].
 
     Contents:
     1. The Hopf construction

@@ -12,7 +12,7 @@
     lines 138–198; the Coq-HoTT contributors. Upstream's
     [emap psusp (equiv_path_inverse _ _)] is SyntheticHomotopy/JoinSusp's
     [equiv_functor_susp] of the inversion, and [fmap (pTr _)] is
-    [Trunc_functor] with its pointing path, as in
+    Hierarchy/PointedTrunc's [ptr_fmap], as in
     SyntheticHomotopy/PointedSusp; the fibre is Hierarchy/PointedFiber's
     [pfiber].
 

@@ -37,7 +37,7 @@ headers cite the hint as their route's record.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-29, when the third review of section 31 recorded S31-4 and Glue types (d), (d3), (d4) and (d4b) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2) and (d4c) landed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-29, when the third review of section 31 recorded S31-4, since fixed, and Glue types (d), (d3), (d4) and (d4b) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2) and (d4c) landed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -867,20 +867,13 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S31-4** (third review of section 31, 2026-10-29): the headers of
-  `SyntheticHomotopy/EMSpace` and `HopfCounit` still say upstream's
-  `fmap (pTr _)` "is [Trunc_functor] with its pointing path, as in
-  SyntheticHomotopy/PointedSusp", and `Hopf`'s says `pequiv_O_inverts`
-  "is written out with [Trunc_functor]". Since the fix of S31-3 all
-  four files (with `PointedSusp`) use `Hierarchy/PointedTrunc`'s
-  `ptr_fmap`, so the headers point a reader at a spelling the files no
-  longer have. Fixing it gains headers that name the map the proofs
-  use; nothing builds on header text, so waiting costs only the
-  misdirection. Fix (one small batch, comments only): reword the three
-  headers to name `ptr_fmap`, and check the other headers the S31-3
-  fix touched (`HomotopyGroup`, `HomotopyLES`,
-  `ClassifyingSpaceAdjoint`, `PointedSusp`; read on 2026-10-29 and
-  current).
+None is open.
+
+S31-4, the finding of the third review of section 31 (2026-10-29), was
+fixed on 2026-10-29: the headers of `SyntheticHomotopy/EMSpace`,
+`HopfCounit` and `Hopf` name `Hierarchy/PointedTrunc`'s `ptr_fmap`,
+the map their proofs use since the fix of S31-3, in place of
+`Trunc_functor`. Comments only.
 
 The sixth review of section 2 (2026-10-29) found nothing: since the
 fifth (2026-10-24) no section 2 row landed, and the fixes that touched

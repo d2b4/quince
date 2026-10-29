@@ -12,7 +12,7 @@
 
     Re-proved from Coq-HoTT (commit fd312335), module Homotopy.EMSpace,
     lines 1–110; the Coq-HoTT contributors. Upstream's [fmap (pTr _)] is
-    [Trunc_functor] with its pointing path, as in
+    Hierarchy/PointedTrunc's [ptr_fmap], as in
     SyntheticHomotopy/PointedSusp; [Pi n.+1 X] is
     SyntheticHomotopy/HomotopyGroup's [pi_group n X]; the abelian group
     is SyntheticHomotopy/ClassifyingSpaceHSpace's [group_of_abgroup];
