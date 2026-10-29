@@ -37,7 +37,7 @@ headers cite the hint as their route's record.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-29, when Glue types (b2b) was split and (b2b1) landed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-29, when the section 12 review recorded S12-10 to S12-13. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -848,7 +848,76 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None is open.
+Found by the fourth section 12 review (2026-10-29).
+
+- **S12-10. The sequence `1 / 2^n` is defined three times.**
+  `Topology/Dyadic`'s `half_pow n` (`half_pow (S n) = half_pow n / 2`,
+  with `half_pow_pos`, `half_pow_INR` and `half_pow_small`, some `n`
+  with `half_pow n < e`), `Measure/LebesgueOuter`'s `halves eps k`
+  (`eps / 2^(k+1)` by the same recursion, with `halves_pos`,
+  `sum_halves` and `sum_halves_le`) and `Measure/SigmaFiniteWeight`'s
+  `sf_half k` (`/ pow 2 (S k)`, with its own `pow_two_pos`, `sf_half_pos`,
+  `sf_half_sum`, `sf_half_sum_nonneg` and `sf_half_sum_le`) are one
+  sequence, and the partial sums `sum_{k<n} eps / 2^(k+1) ≤ eps` are
+  proved twice, `sf_half_sum_le` being `sum_halves_le` at `eps = 1`.
+  Fixing it gains one halving sequence with one set of lemmas
+  for every later `eps / 2^k` argument. Builds on it: `Topology/UrysohnStages`,
+  `Urysohn`, `Measure/HahnKolmogorov` and `SigmaFiniteWeight`'s
+  `sf_const`. Fix: a new `Reals/HalfPow` (imports `Reals/` and
+  `Hierarchy/RangeSum` only) takes `half_pow`, `half_pow_pos`,
+  `half_pow_INR`, `half_pow_small` and the sum `sum_range (fun k =>
+  half_pow (S k)) n + half_pow n = 1` with its bound; `halves eps k`
+  becomes `eps * half_pow (S k)` and `sf_half k` becomes
+  `half_pow (S k)`, keeping both names for their uses, and `pow_two_pos`,
+  `sf_half_sum` and the proofs of `sum_halves_le`, `sf_half_sum_le` come
+  from the new module.
+
+- **S12-11. Doubling on `nat` is defined twice.** `Topology/Dyadic`'s
+  `double` is `Numbers/BinNat`'s `nat_double`, the same `Fixpoint`, and
+  its `pow2 n` (`double_iter n 1`) is the kernel's `nat_pow 2 n`.
+  `Topology/` cannot import `Numbers/BinNat` (only `Numbers/Linarith`),
+  so the copy was made; `Combinatorics/GraphDelete`'s `nat_double_inj`
+  and `Algebra/BinNatInitial`'s `nat_double_plus` are lemmas about the
+  same doubling, stated once on `a + a` and once on `nat_double`.
+  Fixing it gains one doubling with its laws (`double_leq`,
+  `double_lt_inv`, `double_lt_odd_inv`, `nat_parity`, `nat_double_plus`,
+  `nat_double_inj`) in one place. Builds on it: `Dyadic`'s dyadic
+  rationals, `UrysohnStages`, `Urysohn`, `Numbers/BinNat` and the binary
+  naturals above it. Fix: a new `Combinatorics/NatDouble` (imported by
+  both `Numbers/` and `Topology/`) takes `nat_double` and the laws
+  above; `BinNat` and `Dyadic` import it and `Dyadic`'s `double` is
+  deleted for `nat_double`; `pow2` becomes `nat_pow 2`, if `dyadic_pow2`
+  and the Examples still compute by `idpath`, and otherwise stays with a
+  lemma equating the two.
+
+- **S12-12. "Infinitely often" is defined twice and written out once
+  more.** `Topology/CompleteTotallyBounded`'s `infinitely T` and
+  `Probability/Oscillation`'s `often P` are both `forall N, merely {n &
+  (N <= n) * P n}`, and `Analysis/MonotoneSubsequence` writes the same
+  formula for its peaks in the section hypothesis `hp` and in the
+  proof of `monotone_subsequence`. `CompleteTotallyBounded` is also over the line
+  guideline (256 lines), and its section 1 (`infinitely` and the infinite
+  pigeonhole `first_infinite`) is a subject of its own. Fixing it gains
+  one notion with its pigeonhole for every Bolzano-Weierstrass style
+  argument. Builds on it: `Topology/CompleteTotallyBounded`'s stages,
+  `Probability/Oscillation`, `UpcrossingCount` and the martingale
+  convergence theorem, `Analysis/MonotoneSubsequence`. Fix: a new module
+  below `Analysis/`, `Topology/` and `Probability/` (in `Hierarchy/` or
+  `Combinatorics/`) takes `infinitely` and `first_infinite`;
+  `CompleteTotallyBounded` drops its section 1, `often` becomes
+  `infinitely` (or a notation for it), and `MonotoneSubsequence` states
+  its peak hypothesis with it.
+
+- **S12-13. The Connectedness (a) row defers products to a node now
+  present, and no row takes them.** Its Sources cell says "products wait
+  for Tychonoff (a)'s product topology"; Tychonoff (a)
+  (`Topology/ProductTopology`) and (b) (`PiTopology`) have landed, but
+  no row, present or absent, holds products of connected spaces, so
+  the item is out of the selection order. Fixing it gains a tracked
+  node. Builds on it: nothing yet. Fix: drop the clause from the
+  Connectedness (a) row and add an absent row, Connectedness (c),
+  "products of connected spaces connected", after Connectedness (b),
+  with the Mathlib `Topology.Connected.Basic` shape as its source.
 
 S11-14, a finding of the fifth review of section 11 (2026-10-29), was
 fixed on 2026-10-29: the two files over the line guideline are split.
