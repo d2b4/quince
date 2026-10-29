@@ -1014,6 +1014,18 @@ and renaming; `reflect` of a neutral convertible to `t` is related to
 to `t` (η at arrows); the fundamental lemma relates `lsubst t σ` to
 `seval t γ` for related `σ`, `γ`; then `normalise_sound` and
 `decidablepaths_qtm` from `decidablepaths_nf`.
+(c3) landed on 2026-10-29 in `TypeTheory/SimpleNbESound`, following
+Abel's section 2.6 (printed pp. 15-16, rendered), as planned above:
+`Glued A t x` with `glued_conv` and `glued_ren` (the arrow case needs no
+induction, `lren_lren` and `ren_comp` agreeing), `glued_reflect_reify`
+(transparent, so `gluedsub_id_zero` computes), `GluedSub`,
+`gluedsub_id`, `glued_fund` (its λ case is a β-step, then
+`lren_lsubst` and `lsubst_lsubst`, with `lsubst_beta_sub` for the
+renamed substitution), `nbe_sound` (property (2)), `nbe_complete`,
+`decidable_lconv`, `normalise_sound`, `equiv_qtm_nf` and
+`decidablepaths_qtm`. The row's remaining sub-nodes are (d) and (e);
+product and unit types, which Fiore's free cartesian closed category
+needs, remain outside every row.
 
 **Checked against.** Altenkirch, Hofmann and Streicher (1995), p. 1
 (rendered); Fiore (2002), pp. 1, 9, 10 (rendered; its text layer
