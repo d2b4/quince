@@ -5,7 +5,10 @@
     For two, [p] and [q] agree once the context and the type agree,
     and a substitution [u] into [X.A] agrees when [u · p] and [q[u]]
     do, since [M]'s comprehension determines [u] by them
-    ([path_cwf_ext]).
+    ([path_cwf_ext]). A family over a comprehension moves along the
+    path [agree_ext] as along [cm_ext] and [ext_path]
+    ([agree_ext_fwd], [agree_ext_back]); [cm_tot_ext] reads [F]'s term
+    over [F X . F A] with its type.
 
     Original, toward the uniqueness half of Castellan, Clairambault and
     Dybjer, "Categories with families: unityped, simply typed,
@@ -16,10 +19,11 @@
     1. Along paths of contexts
     2. One morphism
     3. Two morphisms
+    4. Families over a comprehension
 
     Layer: TypeTheory.
     Dependencies: CwF, NaturalModelCwF, CwFWeaken, CwFMorphism,
-    CwFTransport, CwFMorSigma, CwFMorAgree; Categories Category,
+    CwFTransport, CwFMorPi, CwFMorSigma, CwFMorAgree; Categories Category,
     Functor, Elements; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
@@ -27,7 +31,7 @@
 From HoTT Require Import Basics Types.
 From Quince.Categories Require Import Category Functor Elements.
 From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFWeaken CwFMorphism CwFTransport
-  CwFMorSigma CwFMorAgree.
+  CwFMorPi CwFMorSigma CwFMorAgree.
 
 (** * 1. Along paths of contexts *)
 
@@ -95,6 +99,14 @@ Section Single.
              (cm_ext_pq G X A)).
   Qed.
 
+  (** [F b] over [F X . F A], with its type, is [F b] carried along
+      [cm_ext]. *)
+  Lemma cm_tot_ext {X : C0} {A : cwf_ty M0 X} (B : cwf_ty M0 (cwf_ext M0 X A))
+    (b : cwf_tm M0 (cwf_ext M0 X A; B))
+    : ((cm_ty_ext G B; cm_tm_ext G b) : total_tm_ob M _)
+      = transport (fun Z => total_tm_ob M Z) (cm_ext G X A) (cm_ty G B; cm_tm G b).
+  Proof. unfold cm_ty_ext, cm_tm_ext. destruct (cm_ext G X A). reflexivity. Qed.
+
 End Single.
 
 (** * 3. Two morphisms *)
@@ -117,7 +129,8 @@ Section Agree.
   Proof.
     intros e f. destruct (path_ishprop (agree_ext eX hA) e), (path_ishprop eX f).
     unfold agree_ext. refine (hom_transport_concat_l _ _ _ _ @ _).
-    refine (ap (transport (fun Z => hom Z (F2 X)) (cm_ext G2 X A)^) (ext_path_p M eX _ _ (hA eX) _ _ (cm_p_ext G1 X A)) @ _).
+    refine (ap (transport (fun Z => hom Z (F2 X)) (cm_ext G2 X A)^)
+              (ext_path_p M eX _ _ (hA eX) _ _ (cm_p_ext G1 X A)) @ _).
     exact (ap _ (cm_p_ext G2 X A)^ @ transport_Vp (fun Z => hom Z (F2 X)) _ _).
   Qed.
 
@@ -126,7 +139,8 @@ Section Agree.
   Proof.
     intro e. destruct (path_ishprop (agree_ext eX hA) e). unfold agree_ext.
     refine (transport_pp TT _ _ _ @ _).
-    refine (ap (transport TT (cm_ext G2 X A)^) (ext_path_q M eX _ _ (hA eX) _ _ (cm_q_ext G1 X A)) @ _).
+    refine (ap (transport TT (cm_ext G2 X A)^)
+              (ext_path_q M eX _ _ (hA eX) _ _ (cm_q_ext G1 X A)) @ _).
     exact (ap _ (cm_q_ext G2 X A)^ @ transport_Vp TT _ _).
   Qed.
 
@@ -146,6 +160,31 @@ Section Agree.
       exact (hp _ _ @ (cm_ext_hom_p G2 u)^).
     - refine (ext_hom_transport_tm _ _ _ _ _ @ ap (transport TT _) (cm_ext_tm G1 u) @ _).
       exact (hq _ @ (cm_ext_tm G2 u)^).
+  Qed.
+
+  (** * 4. Families over a comprehension *)
+
+  (** Along [agree_ext], a family over [C] moves as along [G1]'s path
+      [cm_ext], [ext_path] and back along [G2]'s. *)
+  Lemma agree_ext_fwd {X : C0} {A : cwf_ty M0 X} (P : C -> Type) (eX : F1 X = F2 X)
+    (hA : AgreeTy A) {x1 : P (F1 (cwf_ext M0 X A))} {x2 : P (F2 (cwf_ext M0 X A))}
+    (h : transport P (agree_ext eX hA) x1 = x2)
+    : transport P (ext_path M eX _ _ (hA eX)) (transport P (cm_ext G1 X A) x1)
+      = transport P (cm_ext G2 X A) x2.
+  Proof.
+    refine ((transport_pp P _ _ _)^ @ _).
+    refine ((transport_pV P (cm_ext G2 X A) _)^ @ ap _ _).
+    exact ((transport_pp P _ _ _)^ @ h).
+  Qed.
+
+  Lemma agree_ext_back {X : C0} {A : cwf_ty M0 X} (P : C -> Type) (eX : F1 X = F2 X)
+    (hA : AgreeTy A) {x1 : P (F1 (cwf_ext M0 X A))} {x2 : P (F2 (cwf_ext M0 X A))}
+    (h : transport P (ext_path M eX _ _ (hA eX)) (transport P (cm_ext G1 X A) x1)
+         = transport P (cm_ext G2 X A) x2)
+    : transport P (agree_ext eX hA) x1 = x2.
+  Proof.
+    refine (transport_pp P _ _ _ @ ap _ (transport_pp P _ _ _ @ h) @ _).
+    exact (transport_Vp P _ _).
   Qed.
 
 End Agree.

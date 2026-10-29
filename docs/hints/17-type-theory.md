@@ -515,13 +515,19 @@ their types, as `total_tm_ob`). Each proof first fixes the path with
 `destruct (path_ishprop (agree_ext eX hA) e)`, then moves it through
 `ext_path_p`, `ext_path_q` or `path_cwf_ext`.
 
-For (e3c3c2), one lemma per former in the same style: `PreservesPi`
-gives `G (Π A B)` with `cm_ty_ext B`, the transport along `cm_ext`. So
-`AgreeTy` of `B` at `agree_ext eX hA` gives `ext_path` of `cm_ty_ext`.
-Prove `transport e (pi_ty P A B) = pi_ty P (transport e A)
-(transport (ext_path ..) B)` by `destruct`. The unit's and identity's
-terms agree with no hypothesis: `preserves_unit_tt`,
-`preserves_id_refl`.
+(e3c3c2) landed 2026-10-28 as `TypeTheory/CwFMorAgreeUnitId`
+(`agree_tot_prop`, `agree_unit_ty`, `agree_tt`, `agree_id_ty`,
+`agree_refl`), `CwFMorAgreePi` (`agree_pi_ty`, `agree_lam`,
+`agree_unlam`) and `CwFMorAgreeSigma` (`agree_sig_ty`, `agree_pair`,
+`agree_unpair`, which gives `fst` and `snd` together). These need
+`agree_ext_fwd` and `agree_ext_back` in `CwFMorAgreeExt`. Each former
+has a lemma about one cwf, proved by `destruct` of the path of
+contexts, the type path and the path of `B`:
+`transport_pi_ty`/`_lam`/`_unlam`, `transport_sig_ty`/`_pair`/`_unpair`,
+`transport_id_ty`, `transport_tot_prop`. `λ⁻¹`, `fst` and `snd` come
+from the injectivity of `λ` and of pairing, not from `pi_eta`. In
+`transport_id_ty`, destruct the two term paths before changing the
+type path `ha..1` to `A = A2`, or `destruct` cannot abstract `A2`.
 
 For (e3c3c3), take motives on members, as `CwFSoundness` does on
 telescopes. `CtxEq Γ Γ'` gives `CIn X Γ -> G1 X = G2 X`. `TyEq Γ A A'`

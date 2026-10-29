@@ -9,7 +9,8 @@
     substitution into [1] agree; type and term substitution preserve
     agreement; and the base type agrees when both morphisms preserve
     it. [p], [q] and substitutions into a comprehension are in
-    [CwFMorAgreeExt].
+    [CwFMorAgreeExt]; the unit, identity, Π- and Σ-types in
+    [CwFMorAgreeUnitId], [CwFMorAgreePi] and [CwFMorAgreeSigma].
 
     Original, toward the uniqueness half of Castellan, Clairambault and
     Dybjer, "Categories with families: unityped, simply typed,
