@@ -811,3 +811,11 @@ entry when the tool is fixed so that the trap is gone.
   and `{u : Tm ...}` failed with "u is already used", while `fun u =>`
   still shadows silently. Pick section names no proof in the file binds
   (2026-10-28, (e3c4e1)).
+- `cbn` on a goal about morphisms of `cart_cube` (or any
+  `cube_cat_of`) unfolds `cat_comp` to `catcomp_hset ... (dim_bind g)`,
+  after which `rewrite assoc`, `rewrite cube_lift_comp` and a
+  `destruct` on `ds_mem φ (cat_comp g f)` no longer find their subterm.
+  Restate the goal with `change (... cat_comp g f ...)` instead of
+  `cbn`; a `Build_Functor` on `opposite cart_cube` with object map
+  `fun c => Build_HSet (DSieve c)` also leaves `IsHSet` as a goal, so
+  pass the instance explicitly (2026-10-29, `TypeTheory/CubeSieve`).

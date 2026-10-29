@@ -1463,7 +1463,13 @@ Definition kan_sigma {Γ : PSh} (A : cwf_ty M Γ) (B : cwf_ty M (cwf_ext M Γ A)
   between such data.
 
 **Split.** (a) cofibrations: decidable sieves, their operations and
-stability (one batch); (b) Π and Σ in the presheaf model of codes,
+stability (one batch; landed 2026-10-29 as `TypeTheory/CubeSieve`, the
+sieves, pullback, `cof_psh`, `ds_top`, `ds_bot`, `ds_or`, `ds_and`, and
+`CubeCofibration`, `ds_eq`, `cube_wk`, `cube_lift`, `dim_inst` and
+`ds_forall` with `ds_holds_forall`; `dim_subst r f` is `dim_bind f r`
+with `f : hom d (cube n)` for any object `d`, which is `cube (rkl_ob d)`
+by record eta, and `dim_inst_wk` and `dim_inst_lift_wk` are proved
+there for step 2); (b) Π and Σ in the presheaf model of codes,
 with the code hypotheses (one or two batches; strictly a sub-node of
 row (e1)); (c) `KanStr`, its stability, and the cwf of fibrant types
 (one or two batches); (d) Π and Σ preserve Kan structures (one batch
