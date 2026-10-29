@@ -529,6 +529,21 @@ along `cpsh_mor (PartTy φ _)`, as `psh_pi_app_nat` is; then define the
 action `glue_mor_at` on `glue_code_at w a b1 e1 -> glue_code_at w b' b2 e2`
 by cases, ruling out `true -> false` with `cof_at_mor`.
 
+**(b2b) split** on 2026-10-29 into (b2b1), the action and `glue_ty`, and
+(b2b2), `Glue(1) = T` as types and substitution. **(b2b1) landed** the
+same day as `TypeTheory/PresheafPartialMapNat` and `PresheafGlueAction`,
+by that route: `pi_map_restr` is the naturality for any `CpshMap` over
+`Γ.X`, and `glue_mor_at w f b1 e1 b2 e2` is defined by `destruct b1, b2`.
+Glued pairs are handled through `gp_in`, `gp_t`, `gp_y`, `gp_q`,
+`gp_eta` and `path_gp_in`. For (b2b2), `Glue(1, T, A, w) = T` should be
+`path_codepsh` with `idpath` on codes, against `T` restricted along
+`ρ ↦ (ρ, (El_cofc true)^-1 idpath)`, the inverse of `isequiv_restrict_top`;
+the actions agree by `path_elem_mor`. For substitution, restrict `T`
+along `psh_restrict_mor σ φ`, which computes, not `cwf_weaken`; the codes
+then agree by computation where `φσ` holds, and elsewhere need the codes
+of `[φσ] → T[σ]` and `[φ] → T` at `σ a` to agree, as in
+`psh_partial_ty_subst`.
+
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et

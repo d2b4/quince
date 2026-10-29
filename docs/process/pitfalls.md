@@ -349,6 +349,14 @@ entry when the tool is fixed so that the trap is gone.
   so a file of them hangs. The same statements with `{Γ} {φ} {T}` as
   binders of each declaration take 0.02 s. Declare `T` per declaration
   (`PresheafGlueFibre`, 2026-10-29). The cause was not found.
+- `PresheafGlueFibre`'s declarations carry 36 universe variables. A
+  composite path given whole by `exact (p @ ap _ q @ r^)` failed in
+  `glue_mor_at` on universe instances of `cpsh_mor` and `gp_t`; the same
+  path built by `refine (p @ _)`, `refine (ap _ q @ _)`, `exact r^`
+  checks. Likewise `refine (_ @ (ap elv (psh_pi_restr_value ...))^)`
+  failed to match the point `(L; g; x)`, while rewriting with
+  `psh_pi_restr_value` before `apply elv_inj` works (`pi_map_restr`,
+  2026-10-29).
 
 ## Instance search
 
