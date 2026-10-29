@@ -262,3 +262,9 @@ maintain status columns. Pitfalls met while proving are in
   boolean type, its eliminator and their stability. Add that as a row
   (a sub-node of (e), over the term model of (e3c1)) before (e) is
   planned.
+- 2026-10-29: check the locator of Hofmann, "Syntax and semantics of
+  dependent types" (1997), section 4.2, page 46 (Σ- and Π-types in
+  the presheaf model), cited by ledger note 231 and map rows (b1) and
+  (b2) of Kan fibrations of cubical sets. The preprint could not be
+  fetched that day; the locator is the one the section 17 hint
+  records.

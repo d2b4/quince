@@ -1470,8 +1470,24 @@ sieves, pullback, `cof_psh`, `ds_top`, `ds_bot`, `ds_or`, `ds_and`, and
 with `f : hom d (cube n)` for any object `d`, which is `cube (rkl_ob d)`
 by record eta, and `dim_inst_wk` and `dim_inst_lift_wk` are proved
 there for step 2); (b) Π and Σ in the presheaf model of codes,
-with the code hypotheses (one or two batches; strictly a sub-node of
-row (e1)); (c) `KanStr`, its stability, and the cwf of fibrant types
+with the code hypotheses, split 2026-10-29 into (b1) Σ (landed
+2026-10-29 as `TypeTheory/PresheafLift`, `psh_ext_el`, `psh_lift`,
+`cpsh_mor_ext_transport`, the computing weakening `psh_wk` with
+`psh_weaken_eq`, and `psh_inst_val` with `psh_inst_val_eq`;
+`PresheafSigma`, `psh_sig_ty` and `psh_sig_ty_subst`; and
+`PresheafSigmaPair`, `psh_sig_str`, over hypotheses `sigc`, `El_sigc`
+as in `CwFFamiliesSigma`) and (b2) Π. For (b2): a code for the
+Π-fibre at `(I, γ)` cannot depend on `Γ`, `A` and `B` directly, or
+`pi_ty_subst` fails (the fibre at `σ γ` and the substituted one are
+different codes). Index the hypothesis by the representable instead:
+`pshpic I A' B' : U` for `A'` a type over `yoneda_obj K I` and `B'`
+one over its comprehension, with `El (pshpic I A' B')` equivalent to
+the terms of `B'` (Hofmann's `Π(σ, τ)_I(γ)`), and take the fibre at
+`(I, γ)` at `A[ŷγ]`, `B[(ŷγ)⁺]`. Substitution is then `ap` of
+`pshpic I` along a path of pairs from `σ ∘ ŷδ = ŷ(σ δ)`; the pair
+path needs `ty_subst_comp` and a composition law for `psh_wk`. In the
+proofs reach every path of codes or of elements of `El u` with
+`path_ishprop`, as `transport_El_sigc` does. (c) `KanStr`, its stability, and the cwf of fibrant types
 (one or two batches); (d) Π and Σ preserve Kan structures (one batch
 each); (e) path types (one batch); (f) the Orton–Pitts axioms checked,
 ax1 through cosiftedness (one batch).

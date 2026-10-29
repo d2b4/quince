@@ -819,3 +819,13 @@ entry when the tool is fixed so that the trap is gone.
   `cbn`; a `Build_Functor` on `opposite cart_cube` with object map
   `fun c => Build_HSet (DSieve c)` also leaves `IsHSet` as a goal, so
   pass the instance explicitly (2026-10-29, `TypeTheory/CubeSieve`).
+- `snapply (Build_CodePsh ... (fun a b f w => (El_sigc _ _)^-1 ...))`
+  leaves the `IsEquiv` instance of the inverse as a goal and keeps
+  the binder names `a` and `w` in it, so a later `intros a w` fails
+  with "a is already used"; use `refine (Build_CodePsh ... _ _)`.
+  After `path_codepsh` with `idpath`, `apply ap` cannot see through
+  `transport ... 1`; `refine (ap (El_sigc _ _)^-1 _)` can. A `pose`
+  of `path_forall` over `fun t => cpsh_ob B (e.1; t e.1 (e.2; z))`
+  with the type of `t` left to inference ran out of memory; state
+  the path with `assert` and give `t`'s type (2026-10-29,
+  `TypeTheory/PresheafSigma`, `PresheafSigmaPair`).
