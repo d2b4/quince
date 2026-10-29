@@ -17,7 +17,7 @@
     2. The rules of Π
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFUnit, CwFIdentity, CwFPi, CwFSigma, CwFWeaken,
+    Dependencies: CwF, CwFUniverseStr, CwFUnit, CwFIdentity, CwFPi, CwFSigma, CwFWeaken,
     NaturalModelCwF, CwFCalculus, CwFTelescope, CwFInterp, CwFSound,
     CwFSoundSub; Categories Category, Functor, Elements; HoTT Basics,
     Types, Spaces.Nat.Core.
@@ -26,28 +26,29 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Categories Require Import Category Functor Elements.
-From Quince.TypeTheory Require Import CwF CwFUnit CwFIdentity CwFPi CwFSigma CwFWeaken
+From Quince.TypeTheory Require Import CwF CwFUniverseStr CwFUnit CwFIdentity CwFPi CwFSigma CwFWeaken
   NaturalModelCwF CwFCalculus CwFTelescope CwFInterp CwFSound CwFSoundSub.
 
 Section SoundPi.
 
   Context `{Funext} {C : PreCategory} (M : CwF C) (N1 : UnitStr M) (I : IdStr M)
-    (P : PiStr M) (S : SigmaStr M) (ob : cwf_ty M (cwf_empty M)).
+    (P : PiStr M) (S : SigmaStr M) (ob : cwf_ty M (cwf_empty M))
+    (V : Partial (UnivCodesStr N1 P S)).
 
   Local Notation Ty := (cwf_ty M).
   Local Notation Tm := (cwf_tm M).
-  Local Notation iT := (int_ty M N1 I P S ob).
-  Local Notation iS := (int_sub M N1 I P S ob).
-  Local Notation iM := (int_tm M N1 I P S ob).
-  Local Notation STyEq := (STyEq M N1 I P S ob).
-  Local Notation SSubEq := (SSubEq M N1 I P S ob).
-  Local Notation STmEq := (STmEq M N1 I P S ob).
-  Local Notation ty_at := (ty_at M N1 I P S ob).
-  Local Notation tm_at := (tm_at M N1 I P S ob).
-  Local Notation ctx_ext := (pdef_ctx_ext M N1 I P S ob).
-  Local Notation ctx_ext_inv := (pdef_ctx_ext_inv M N1 I P S ob).
-  Local Notation ty_sub := (pdef_ty_sub M N1 I P S ob).
-  Local Notation tm_sub := (pdef_tm_sub M N1 I P S ob).
+  Local Notation iT := (int_ty_u M N1 I P S ob V).
+  Local Notation iS := (int_sub_u M N1 I P S ob V).
+  Local Notation iM := (int_tm_u M N1 I P S ob V).
+  Local Notation STyEq := (STyEq M N1 I P S ob V).
+  Local Notation SSubEq := (SSubEq M N1 I P S ob V).
+  Local Notation STmEq := (STmEq M N1 I P S ob V).
+  Local Notation ty_at := (ty_at M N1 I P S ob V).
+  Local Notation tm_at := (tm_at M N1 I P S ob V).
+  Local Notation ctx_ext := (pdef_ctx_ext M N1 I P S ob V).
+  Local Notation ctx_ext_inv := (pdef_ctx_ext_inv M N1 I P S ob V).
+  Local Notation ty_sub := (pdef_ty_sub M N1 I P S ob V).
+  Local Notation tm_sub := (pdef_tm_sub M N1 I P S ob V).
 
   (** * 1. Values of the weakening and of Π *)
 
@@ -55,8 +56,8 @@ Section SoundPi.
   Definition pdef_sub_weak (γ : RSub) (A : RTy) {t u : SCtx M} {f : hom (sobj t) (sobj u)}
     {B : Ty (sobj u)} (hf : PDef (iS γ t) (u; f)) (hA : PDef (iT A u) B)
     : PDef (iS (rs_weak γ A) (sext t (ty_subst Ty f B))) (sext u B; cwf_weaken M f B)
-    := pdef_sub_pair M N1 I P S ob (rs_comp γ (rs_p (rt_sub A γ))) (rm_q (rt_sub A γ)) A
-         (pdef_sub_comp M N1 I P S ob γ (rs_p (rt_sub A γ)) (t := sext t (ty_subst Ty f B))
+    := pdef_sub_pair M N1 I P S ob V (rs_comp γ (rs_p (rt_sub A γ))) (rm_q (rt_sub A γ)) A
+         (pdef_sub_comp M N1 I P S ob V γ (rs_p (rt_sub A γ)) (t := sext t (ty_subst Ty f B))
             (pdef_pret (t; cwf_p M (sobj t) (ty_subst Ty f B))) hf) hA
          (pdef_pret (cwf_total_el M (sobj t) (ty_subst Ty f B)))
          (ty_subst_comp Ty (cwf_p M (sobj t) (ty_subst Ty f B)) f B)^.
@@ -71,7 +72,7 @@ Section SoundPi.
     : PDef (iT (rt_pi rt_base (rt_sub rt_base (rs_p rt_base))) (sempty M))
         (pi_ty P ob (ty_subst Ty (cwf_p M (cwf_empty M) ob) ob))
     := pdef_ty_pi rt_base _ (t := sempty M) (pdef_pret ob)
-         (pdef_ty_sub M N1 I P S ob rt_base (rs_p rt_base)
+         (pdef_ty_sub M N1 I P S ob V rt_base (rs_p rt_base)
            (t := sext (sempty M) ob) (pdef_pret (sempty M; cwf_p M (cwf_empty M) ob))
            (pdef_pret ob)).
 

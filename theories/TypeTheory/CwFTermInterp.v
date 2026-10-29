@@ -84,7 +84,7 @@ Section Interp.
   Proof.
     strip_truncations. destruct i as [Γ0 [m0 d0]].
     pose proof (cin_rel m0 m) as r. strip_truncations.
-    destruct (sound_ctx M N1 I P S ob r) as [t' [d1 d2]].
+    destruct (sound_ctx M N1 I P S ob pnone r) as [t' [d1 d2]].
     exact (transport (fun u => PDef (iC Γ) u) (pdef_unique d1 d0) d2).
   Qed.
 
@@ -98,7 +98,7 @@ Section Interp.
   Proof.
     pose proof (pin_exists _ X) as w. strip_truncations. destruct w as [Γ m].
     pose proof m.1 as r. strip_truncations.
-    destruct (sound_ctx M N1 I P S ob r) as [t [d _]].
+    destruct (sound_ctx M N1 I P S ob pnone r) as [t [d _]].
     exact (tr (t; tr (Γ; (m, d)))).
   Qed.
 
@@ -116,11 +116,11 @@ Section Interp.
   (** * 3. Types *)
 
   (** A sound equation of types at a member of [X] holds at its telescope. *)
-  Lemma tyat_tctx {X : TCtx} {Γ : RCtx} {B B' : RTy} (m : CIn X Γ) (e : STyEq M N1 I P S ob Γ B B')
-    : TyAt M N1 I P S ob (int_tctx X) B B'.
+  Lemma tyat_tctx {X : TCtx} {Γ : RCtx} {B B' : RTy} (m : CIn X Γ) (e : STyEq M N1 I P S ob pnone Γ B B')
+    : TyAt M N1 I P S ob pnone (int_tctx X) B B'.
   Proof.
     destruct e as [t [d a]].
-    exact (transport (fun u => TyAt M N1 I P S ob u B B') (pdef_unique d (pdef_int_tctx m)) a).
+    exact (transport (fun u => TyAt M N1 I P S ob pnone u B B') (pdef_unique d (pdef_int_tctx m)) a).
   Qed.
 
   (** A value of a type moves along a path of telescopes. *)
@@ -139,7 +139,7 @@ Section Interp.
   Proof.
     strip_truncations. destruct i as [Γ0 [B0 [[m0 mA0] d0]]].
     pose proof (tty_rel mA0 mA m0) as r. strip_truncations.
-    destruct (tyat_tctx m0 (sound_ty M N1 I P S ob r)) as [y [d1 d2]].
+    destruct (tyat_tctx m0 (sound_ty M N1 I P S ob pnone r)) as [y [d1 d2]].
     exact (transport (fun z => PDef (iT B (int_tctx X)) z) (pdef_unique d1 d0) d2).
   Qed.
 
@@ -153,7 +153,7 @@ Section Interp.
   Lemma ity_exists (X : TCtx) (A : TTy X) : merely {x : Ty (sobj (int_tctx X)) & IsITy X A x}.
   Proof.
     pose proof (tty_rep A) as w. strip_truncations. destruct w as [Γ [B [[m mA] e]]].
-    destruct (tyat_tctx m (sound_ty M N1 I P S ob e)) as [x [d _]].
+    destruct (tyat_tctx m (sound_ty M N1 I P S ob pnone e)) as [x [d _]].
     exact (tr (x; tr (Γ; (B; ((m, mA), d))))).
   Qed.
 

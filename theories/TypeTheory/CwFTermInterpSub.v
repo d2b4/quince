@@ -51,13 +51,13 @@ Section InterpSub.
   (** A sound equation of substitutions at members of [X] and [Y] holds
       at their telescopes. *)
   Lemma subat_tctx {X Y : TCtx} {Δ Γ : RCtx} {γ γ' : RSub} (m : CIn X Δ) (n : CIn Y Γ)
-    (e : SSubEq M N1 I P S ob Δ γ γ' Γ)
-    : SubAt M N1 I P S ob (int_tctx X) (int_tctx Y) γ γ'.
+    (e : SSubEq M N1 I P S ob pnone Δ γ γ' Γ)
+    : SubAt M N1 I P S ob pnone (int_tctx X) (int_tctx Y) γ γ'.
   Proof.
     destruct e as [t [u [[d d'] a]]].
-    pose proof (transport (fun v => SubAt M N1 I P S ob v u γ γ') (pdef_unique d (pdef_int_tctx m)) a)
+    pose proof (transport (fun v => SubAt M N1 I P S ob pnone v u γ γ') (pdef_unique d (pdef_int_tctx m)) a)
       as a'.
-    exact (transport (fun v => SubAt M N1 I P S ob (int_tctx X) v γ γ')
+    exact (transport (fun v => SubAt M N1 I P S ob pnone (int_tctx X) v γ γ')
              (pdef_unique d' (pdef_int_tctx n)) a').
   Qed.
 
@@ -75,7 +75,7 @@ Section InterpSub.
     strip_truncations. destruct i as [Δ0 [Γ0 [γ0 [[[m0 n0] ms0] d0]]]].
     pose proof (sub_rel_at m0 n0 (pin_rel _ (sub_rel_sym X Y) (sub_rel_trans X Y) ms0 ms)) as r.
     strip_truncations.
-    destruct (subat_tctx m0 n0 (sound_sub M N1 I P S ob r)) as [g [d1 d2]].
+    destruct (subat_tctx m0 n0 (sound_sub M N1 I P S ob pnone r)) as [g [d1 d2]].
     exact (transport (fun z => PDef (iS γ (int_tctx X)) z) (pdef_unique d1 d0) d2).
   Qed.
 
@@ -92,7 +92,7 @@ Section InterpSub.
     : merely {f : hom (sobj (int_tctx X)) (sobj (int_tctx Y)) & IsISub X Y s f}.
   Proof.
     pose proof (tsub_rep s) as w. strip_truncations. destruct w as [Δ [Γ [γ [[[m n] ms] e]]]].
-    destruct (subat_tctx m n (sound_sub M N1 I P S ob e)) as [f [d _]].
+    destruct (subat_tctx m n (sound_sub M N1 I P S ob pnone e)) as [f [d _]].
     exact (tr (f; tr (Δ; (Γ; (γ; (((m, n), ms), d)))))).
   Qed.
 
@@ -118,11 +118,11 @@ Section InterpSub.
 
   (** A sound equation of terms at a member of [X] holds at its telescope. *)
   Lemma tmat_tctx {X : TCtx} {Γ : RCtx} {a a' : RTm} {B : RTy} (m : CIn X Γ)
-    (e : STmEq M N1 I P S ob Γ a a' B)
-    : TmAt M N1 I P S ob (int_tctx X) a a' B.
+    (e : STmEq M N1 I P S ob pnone Γ a a' B)
+    : TmAt M N1 I P S ob pnone (int_tctx X) a a' B.
   Proof.
     destruct e as [t [d z]].
-    exact (transport (fun u => TmAt M N1 I P S ob u a a' B) (pdef_unique d (pdef_int_tctx m)) z).
+    exact (transport (fun u => TmAt M N1 I P S ob pnone u a a' B) (pdef_unique d (pdef_int_tctx m)) z).
   Qed.
 
   (** [u] is the value at some member of [t]. *)
@@ -139,7 +139,7 @@ Section InterpSub.
     strip_truncations. destruct i as [Γ0 [B0 [a0 [[[m0 mA0] mt0] d0]]]].
     pose proof (tm_rel_at m0 mA0 (pin_rel _ (tm_rel_sym X A) (tm_rel_trans X A) mt0 mt)) as r.
     strip_truncations.
-    destruct (tmat_tctx m0 (sound_tm M N1 I P S ob r)) as [z [_ [d1 d2]]].
+    destruct (tmat_tctx m0 (sound_tm M N1 I P S ob pnone r)) as [z [_ [d1 d2]]].
     exact (transport (fun w => PDef (iM a (int_tctx X)) w) (pdef_unique d1 d0) d2).
   Qed.
 
@@ -156,7 +156,7 @@ Section InterpSub.
     : merely {u : Tm (sobj (int_tctx X); int_tty A) & IsITm X A t u}.
   Proof.
     pose proof (ttm_rep t) as w. strip_truncations. destruct w as [Γ [B [a [[[m mA] mt] e]]]].
-    destruct (tmat_tctx m (sound_tm M N1 I P S ob e)) as [z [dB [da _]]].
+    destruct (tmat_tctx m (sound_tm M N1 I P S ob pnone e)) as [z [dB [da _]]].
     pose proof (pdef_unique dB (pdef_int_tty m mA)) as p.
     refine (tr (transport (fun A' => Tm (sobj (int_tctx X); A')) p z.2;
                 tr (Γ; (B; (a; (((m, mA), mt), _)))))).

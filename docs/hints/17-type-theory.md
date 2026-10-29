@@ -689,6 +689,21 @@ and the Examples in `CwFInterp` section 4 show the shape
 (`((tt; tt); idpath)`, since `pdef_pbind (pdef_pret U) (pdef_pret _)`
 unifies the wrong way).
 
+(e3c4d2) landed 2026-10-28: the seven files `CwFSound` to
+`CwFSoundness` take `V` after `ob` and read `int_*_u … V`, so every
+statement and `sound_*` lemma has `V` as an explicit argument after
+`ob`; no proof changed. `CwFTermInterp` and `CwFTermInterpSub` pass
+`pnone`. `CwFValueUniv` takes `U` and `hV : PDef V U` and gives
+`pdef_ty_univ`, `pdef_ty_el`, `pdef_ty_el_inv`, `pdef_tm_cunit`,
+`pdef_tm_cpi`, `pdef_tm_csig`, the forward ones by `pdef_pbind hV`
+and `pdef_pcheck_along M _ _ idpath`. In `pdef_ty_el_inv`, destruct
+`pdef_unique hV hU` (not `hU hV`, which eliminates the section's
+`U`) and `(pdef_pcheck_inv M (z := z) hx)^`. For (e3c4d3), a sound
+universe rule at `V` with value `U` is these values put into
+`STyEq`/`STmEq`, as `sty_eq_univ` does; the `_sub` rules need the
+substitution laws of `CwFUniverse` (`univ_ty_subst`, `univ_el_subst`)
+and of the codes.
+
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),
 pp. 40–41 (text); the statements typechecked at `05b6a89`.

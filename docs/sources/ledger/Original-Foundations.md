@@ -184,13 +184,14 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFTermProj.v` | original over `CwFSigma`, `CwFTermPi` and `CwFTermSigma` [183], [184], [203] |
 | `theories/TypeTheory/CwFTelescope.v` | original over `CwF` [185] |
 | `theories/TypeTheory/CwFInterp.v` | original over `CwFCalculus`, `CwFTelescope` and the structures of `CwFUnit`, `CwFIdentity`, `CwFPi`, `CwFSigma` and `CwFUniverseStr` [185], [205] |
-| `theories/TypeTheory/CwFSound.v` | original over `CwFInterp` [186] |
-| `theories/TypeTheory/CwFSoundSub.v` | original over `CwFSound`, `CwFWeaken` and `NaturalModelCwF` [186] |
-| `theories/TypeTheory/CwFSoundUnitId.v` | original over `CwFSoundSub` and the structures of `CwFUnit`, `CwFIdentity` [187] |
-| `theories/TypeTheory/CwFSoundPi.v` | original over `CwFSoundSub`, `CwFWeaken` and the structure of `CwFPi` [187] |
-| `theories/TypeTheory/CwFValueSigma.v` | original over `CwFSound`, `CwFWeaken` and the structure of `CwFSigma`; split from `CwFSoundSigma` 2026-10-28 (S17-4) [188] |
-| `theories/TypeTheory/CwFSoundSigma.v` | original over `CwFSoundPi`, `CwFValueSigma` and the structure of `CwFSigma` [188] |
-| `theories/TypeTheory/CwFSoundness.v` | original over `CwFSound`, `CwFSoundSub`, `CwFSoundUnitId`, `CwFSoundPi` and `CwFSoundSigma` [188] |
+| `theories/TypeTheory/CwFSound.v` | original over `CwFInterp` [186], [206] |
+| `theories/TypeTheory/CwFSoundSub.v` | original over `CwFSound`, `CwFWeaken` and `NaturalModelCwF` [186], [206] |
+| `theories/TypeTheory/CwFSoundUnitId.v` | original over `CwFSoundSub` and the structures of `CwFUnit`, `CwFIdentity` [187], [206] |
+| `theories/TypeTheory/CwFSoundPi.v` | original over `CwFSoundSub`, `CwFWeaken` and the structure of `CwFPi` [187], [206] |
+| `theories/TypeTheory/CwFValueSigma.v` | original over `CwFSound`, `CwFWeaken` and the structure of `CwFSigma`; split from `CwFSoundSigma` 2026-10-28 (S17-4) [188], [206] |
+| `theories/TypeTheory/CwFSoundSigma.v` | original over `CwFSoundPi`, `CwFValueSigma` and the structure of `CwFSigma` [188], [206] |
+| `theories/TypeTheory/CwFValueUniv.v` | original over `CwFSoundUnitId` and the structures of `CwFUniverseStr` [206] |
+| `theories/TypeTheory/CwFSoundness.v` | original over `CwFSound`, `CwFSoundSub`, `CwFSoundUnitId`, `CwFSoundPi` and `CwFSoundSigma` [188], [206] |
 | `theories/TypeTheory/CwFTermInterp.v` | original over `CwFSoundness`, `CwFTermTypes` and `Hierarchy/UniqueChoice` [189] |
 | `theories/TypeTheory/CwFTermInterpSub.v` | original over `CwFTermInterp`, `CwFTermTerms` and `CwFTermUnitId` [189] |
 | `theories/TypeTheory/CwFTermInterpLaws.v` | original over `CwFTermInterpSub` and `CwFTermModel` [190] |
@@ -508,3 +509,4 @@ Notes:
 203. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 6, page 34, as notes 172-175, and the unit, identity, Π and Σ structures on it; here the term model built at either value of the flag of note 202, so at `true` over the calculus with a universe; the source builds it once, for its calculus; 2026-10-28)
 204. (Hofmann, "Syntax and semantics of dependent types" (1997), section 2.1.6, pages 12-13, rules U-F, El-F and U-Π and the analogues for the unit type and Σ, as note 202; on the term model of note 203 at `true`, Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 6, page 34; here `U` is the class of the raw universe, `El t` and the codes of Π and Σ are chosen by unique choice from the raw `El a`, `Π̂(a, b)` and `Σ̂(a, b)` of members, and each rule's premise `u = true` is `idpath`; neither source builds a universe on the term model; 2026-10-28)
 205. (Hofmann, "Syntax and semantics of dependent types" (1997), Theorem 3.35, as note 185, unchecked, and section 2.1.6, pages 12-13, rules U-F, El-F and U-Π and the analogues for the unit type and Σ, as note 202; here the partial interpretation of note 185 reads `U`, `El` and the codes from a universe with codes given as a partial value, and at the value defined nowhere is the interpretation of note 185 unchanged; the source interprets its calculus once, for a model with the structures it names; 2026-10-28)
+206. (Hofmann, "Syntax and semantics of dependent types" (1997), Theorem 3.35, as note 185, unchecked, with the universe of section 2.1.6 as note 202; here the soundness statements and closure lemmas of notes 186-188 over the interpretation of note 205 at any partial universe with codes, and the values of `U`, `El a` and the codes where that universe is defined; the source proves soundness once, for its calculus; 2026-10-28)

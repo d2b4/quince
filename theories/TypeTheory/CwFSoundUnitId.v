@@ -18,7 +18,7 @@
     3. Identity types
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFUnit, CwFIdentity, CwFPi, CwFSigma,
+    Dependencies: CwF, CwFUniverseStr, CwFUnit, CwFIdentity, CwFPi, CwFSigma,
     NaturalModelCwF, CwFCalculus, CwFTelescope, CwFInterp, CwFSound,
     CwFSoundSub; Categories Category, Functor, Elements; HoTT Basics,
     Types, Spaces.Nat.Core.
@@ -27,23 +27,24 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Categories Require Import Category Functor Elements.
-From Quince.TypeTheory Require Import CwF CwFUnit CwFIdentity CwFPi CwFSigma
+From Quince.TypeTheory Require Import CwF CwFUniverseStr CwFUnit CwFIdentity CwFPi CwFSigma
   NaturalModelCwF CwFCalculus CwFTelescope CwFInterp CwFSound CwFSoundSub.
 
 Section SoundUnitId.
 
   Context `{Funext} {C : PreCategory} (M : CwF C) (N1 : UnitStr M) (I : IdStr M)
-    (P : PiStr M) (S : SigmaStr M) (ob : cwf_ty M (cwf_empty M)).
+    (P : PiStr M) (S : SigmaStr M) (ob : cwf_ty M (cwf_empty M))
+    (V : Partial (UnivCodesStr N1 P S)).
 
   Local Notation Ty := (cwf_ty M).
   Local Notation Tm := (cwf_tm M).
-  Local Notation iT := (int_ty M N1 I P S ob).
-  Local Notation iM := (int_tm M N1 I P S ob).
-  Local Notation SCtxEq := (SCtxEq M N1 I P S ob).
-  Local Notation STyEq := (STyEq M N1 I P S ob).
-  Local Notation SSubEq := (SSubEq M N1 I P S ob).
-  Local Notation STmEq := (STmEq M N1 I P S ob).
-  Local Notation tm_at := (tm_at M N1 I P S ob).
+  Local Notation iT := (int_ty_u M N1 I P S ob V).
+  Local Notation iM := (int_tm_u M N1 I P S ob V).
+  Local Notation SCtxEq := (SCtxEq M N1 I P S ob V).
+  Local Notation STyEq := (STyEq M N1 I P S ob V).
+  Local Notation SSubEq := (SSubEq M N1 I P S ob V).
+  Local Notation STmEq := (STmEq M N1 I P S ob V).
+  Local Notation tm_at := (tm_at M N1 I P S ob V).
 
   (** * 1. Values of identity types *)
 
@@ -88,7 +89,7 @@ Section SoundUnitId.
   Lemma sound_te_unit_sub {Δ γ Γ} : SSubEq Δ γ γ Γ -> STyEq Δ (rt_sub rt_unit γ) rt_unit.
   Proof.
     intros [t [u [[h _] [f [hf _]]]]]. refine (t; (h, (unit_ty N1 (sobj t); (_, pdef_pret _)))).
-    exact (pdef_path (pdef_ty_sub M N1 I P S ob rt_unit γ hf (pdef_pret (unit_ty N1 (sobj u))))
+    exact (pdef_path (pdef_ty_sub M N1 I P S ob V rt_unit γ hf (pdef_pret (unit_ty N1 (sobj u))))
       (unit_ty_subst N1 f)).
   Qed.
 
@@ -122,14 +123,14 @@ Section SoundUnitId.
     STyEq Δ (rt_sub (rt_eq A a b) γ) (rt_eq (rt_sub A γ) (rm_sub a γ) (rm_sub b γ)).
   Proof.
     intros k ma mb [t [u [[h hu] [f [hf _]]]]].
-    destruct (ty_at M N1 I P S ob hu k) as [B [hA _]].
+    destruct (ty_at M N1 I P S ob V hu k) as [B [hA _]].
     destruct (tm_at hu ma) as [[Za x] [hZa [ha _]]], (tm_at hu mb) as [[Zb y] [hZb [hb _]]].
     pose proof (pdef_unique (x := Za) hZa hA) as ea.
     pose proof (pdef_unique (x := Zb) hZb hA) as eb. destruct ea, eb.
-    refine (t; (h, (_; (pdef_path (pdef_ty_sub M N1 I P S ob _ γ hf (pdef_ty_eq A a b hA ha hb))
+    refine (t; (h, (_; (pdef_path (pdef_ty_sub M N1 I P S ob V _ γ hf (pdef_ty_eq A a b hA ha hb))
       (id_ty_subst I f _ x y), _)))).
-    exact (pdef_ty_eq _ _ _ (pdef_ty_sub M N1 I P S ob A γ hf hA)
-      (pdef_tm_sub M N1 I P S ob a γ hf ha) (pdef_tm_sub M N1 I P S ob b γ hf hb)).
+    exact (pdef_ty_eq _ _ _ (pdef_ty_sub M N1 I P S ob V A γ hf hA)
+      (pdef_tm_sub M N1 I P S ob V a γ hf ha) (pdef_tm_sub M N1 I P S ob V b γ hf hb)).
   Qed.
 
   Lemma sound_me_refl {Γ A a a'} : STmEq Γ a a' A -> STmEq Γ (rm_refl a) (rm_refl a') (rt_eq A a a).

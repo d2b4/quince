@@ -14,7 +14,7 @@
     types" (1997), Theorem 3.35, as [CwFSound] does.
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFUnit, CwFIdentity, CwFPi, CwFSigma, CwFWeaken,
+    Dependencies: CwF, CwFUniverseStr, CwFUnit, CwFIdentity, CwFPi, CwFSigma, CwFWeaken,
     NaturalModelCwF, CwFCalculus, CwFTelescope, CwFInterp, CwFSound,
     CwFSoundSub, CwFSoundPi, CwFValueSigma; Categories Category, Functor, Elements;
     HoTT Basics, Types, Spaces.Nat.Core.
@@ -23,35 +23,36 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Categories Require Import Category Functor Elements.
-From Quince.TypeTheory Require Import CwF CwFUnit CwFIdentity CwFPi CwFSigma CwFWeaken
+From Quince.TypeTheory Require Import CwF CwFUniverseStr CwFUnit CwFIdentity CwFPi CwFSigma CwFWeaken
   NaturalModelCwF CwFCalculus CwFTelescope CwFInterp CwFSound CwFSoundSub CwFSoundPi
   CwFValueSigma.
 
 Section SoundSigma.
 
   Context `{Funext} {C : PreCategory} (M : CwF C) (N1 : UnitStr M) (I : IdStr M)
-    (P : PiStr M) (S : SigmaStr M) (ob : cwf_ty M (cwf_empty M)).
+    (P : PiStr M) (S : SigmaStr M) (ob : cwf_ty M (cwf_empty M))
+    (V : Partial (UnivCodesStr N1 P S)).
 
   Local Notation Ty := (cwf_ty M).
   Local Notation Tm := (cwf_tm M).
-  Local Notation iT := (int_ty M N1 I P S ob).
-  Local Notation iS := (int_sub M N1 I P S ob).
-  Local Notation iM := (int_tm M N1 I P S ob).
-  Local Notation STyEq := (STyEq M N1 I P S ob).
-  Local Notation SSubEq := (SSubEq M N1 I P S ob).
-  Local Notation STmEq := (STmEq M N1 I P S ob).
-  Local Notation ty_at := (ty_at M N1 I P S ob).
-  Local Notation tm_at := (tm_at M N1 I P S ob).
-  Local Notation ctx_ext := (pdef_ctx_ext M N1 I P S ob).
-  Local Notation ctx_ext_inv := (pdef_ctx_ext_inv M N1 I P S ob).
-  Local Notation ty_sub := (pdef_ty_sub M N1 I P S ob).
-  Local Notation tm_sub := (pdef_tm_sub M N1 I P S ob).
-  Local Notation sub_weak := (pdef_sub_weak M N1 I P S ob).
-  Local Notation pdef_sub_inst := (pdef_sub_inst M N1 I P S ob).
-  Local Notation pdef_ty_sig := (pdef_ty_sig M N1 I P S ob).
-  Local Notation pdef_tm_pair := (pdef_tm_pair M N1 I P S ob).
-  Local Notation pdef_tm_fst := (pdef_tm_fst M N1 I P S ob).
-  Local Notation pdef_tm_snd := (pdef_tm_snd M N1 I P S ob).
+  Local Notation iT := (int_ty_u M N1 I P S ob V).
+  Local Notation iS := (int_sub_u M N1 I P S ob V).
+  Local Notation iM := (int_tm_u M N1 I P S ob V).
+  Local Notation STyEq := (STyEq M N1 I P S ob V).
+  Local Notation SSubEq := (SSubEq M N1 I P S ob V).
+  Local Notation STmEq := (STmEq M N1 I P S ob V).
+  Local Notation ty_at := (ty_at M N1 I P S ob V).
+  Local Notation tm_at := (tm_at M N1 I P S ob V).
+  Local Notation ctx_ext := (pdef_ctx_ext M N1 I P S ob V).
+  Local Notation ctx_ext_inv := (pdef_ctx_ext_inv M N1 I P S ob V).
+  Local Notation ty_sub := (pdef_ty_sub M N1 I P S ob V).
+  Local Notation tm_sub := (pdef_tm_sub M N1 I P S ob V).
+  Local Notation sub_weak := (pdef_sub_weak M N1 I P S ob V).
+  Local Notation pdef_sub_inst := (pdef_sub_inst M N1 I P S ob V).
+  Local Notation pdef_ty_sig := (pdef_ty_sig M N1 I P S ob V).
+  Local Notation pdef_tm_pair := (pdef_tm_pair M N1 I P S ob V).
+  Local Notation pdef_tm_fst := (pdef_tm_fst M N1 I P S ob V).
+  Local Notation pdef_tm_snd := (pdef_tm_snd M N1 I P S ob V).
   Local Notation tm_subst_transport := (tm_subst_transport M).
 
   (** * The rules of Σ *)
@@ -142,7 +143,7 @@ Section SoundSigma.
     STmEq Γ (rm_pair B (rm_fst A B c) (rm_snd A B c)) c (rt_sig A B).
   Proof.
     intros _ [t [h [z [hz [hc _]]]]].
-    destruct (pdef_ty_sig_inv M N1 I P S ob (Z := z.1) hz) as [X [Y [[hA hB] e]]].
+    destruct (pdef_ty_sig_inv M N1 I P S ob V (Z := z.1) hz) as [X [Y [[hA hB] e]]].
     refine (t; (h, (z; (hz, (_, hc))))).
     refine (pdef_path (pdef_tm_pair B _ _ (pdef_tm_fst A B c hA hB hc e^) hB
       (pdef_tm_snd A B c hA hB hc e^) idpath) _).

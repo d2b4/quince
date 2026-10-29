@@ -15,7 +15,11 @@
     the base type; [CwFSoundSub] has those of substitutions and terms.
     The derivations are a mutual inductive family, so the theorem that
     every derivable judgment is sound needs the rules of the type
-    formers too.
+    formers too. Every statement here and in the files after it is over
+    the interpretation at a partial universe with codes [V], as
+    [CwFInterp] gives it, so it holds whether or not the model has a
+    universe; at [pnone] it is the soundness of the calculus without
+    one.
 
     Original, following Hofmann, "Syntax and semantics of dependent
     types" (1997), Theorem 3.35, as the section 17 map row cites it:
@@ -30,7 +34,7 @@
     3. Contexts and types
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFUnit, CwFIdentity, CwFPi, CwFSigma, NaturalModelCwF,
+    Dependencies: CwF, CwFUniverseStr, CwFUnit, CwFIdentity, CwFPi, CwFSigma, NaturalModelCwF,
     CwFCalculus, CwFTelescope, CwFInterp; Categories Category, Functor,
     Elements; HoTT Basics, Types, Spaces.Nat.Core.
 
@@ -38,7 +42,7 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Categories Require Import Category Functor Elements.
-From Quince.TypeTheory Require Import CwF CwFUnit CwFIdentity CwFPi CwFSigma
+From Quince.TypeTheory Require Import CwF CwFUniverseStr CwFUnit CwFIdentity CwFPi CwFSigma
   NaturalModelCwF CwFCalculus CwFTelescope CwFInterp.
 
 (** * 1. Values *)
@@ -53,14 +57,15 @@ Example pdef_path_pret {X : Type} (x : X) : pdef_path (pdef_pret x) idpath = pde
 Section Sound.
 
   Context `{Funext} {C : PreCategory} (M : CwF C) (N1 : UnitStr M) (I : IdStr M)
-    (P : PiStr M) (S : SigmaStr M) (ob : cwf_ty M (cwf_empty M)).
+    (P : PiStr M) (S : SigmaStr M) (ob : cwf_ty M (cwf_empty M))
+    (V : Partial (UnivCodesStr N1 P S)).
 
   Local Notation Ty := (cwf_ty M).
   Local Notation Tm := (cwf_tm M).
-  Local Notation iC := (int_ctx M N1 I P S ob).
-  Local Notation iT := (int_ty M N1 I P S ob).
-  Local Notation iS := (int_sub M N1 I P S ob).
-  Local Notation iM := (int_tm M N1 I P S ob).
+  Local Notation iC := (int_ctx_u M N1 I P S ob V).
+  Local Notation iT := (int_ty_u M N1 I P S ob V).
+  Local Notation iS := (int_sub_u M N1 I P S ob V).
+  Local Notation iM := (int_tm_u M N1 I P S ob V).
 
   (** Two morphisms with one target, values of one substitution, are equal. *)
   Lemma sub_value_unique {t u : SCtx M} {p : Partial (SubOf M t)} {f g : hom (sobj t) (sobj u)}
@@ -146,7 +151,7 @@ Section Sound.
 
   Example sctx_eq_one_base : SCtxEq rc_one_base rc_one_base
     := (sext (sempty M) ob;
-         (pdef_int_ctx_one_base M N1 I P S ob pnone, pdef_int_ctx_one_base M N1 I P S ob pnone)).
+         (pdef_int_ctx_one_base M N1 I P S ob V, pdef_int_ctx_one_base M N1 I P S ob V)).
 
   Example sty_eq_base : STyEq rc_one rt_base rt_base
     := (sempty M; (pdef_pret _, (ob; (pdef_pret _, pdef_pret _)))).

@@ -13,7 +13,7 @@
     [CwFSoundSigma] on 2026-10-28 (S17-4).
 
     Layer: TypeTheory.
-    Dependencies: CwF, CwFUnit, CwFIdentity, CwFPi, CwFSigma, CwFWeaken,
+    Dependencies: CwF, CwFUniverseStr, CwFUnit, CwFIdentity, CwFPi, CwFSigma, CwFWeaken,
     NaturalModelCwF, CwFCalculus, CwFTelescope, CwFInterp, CwFSound;
     Categories Category, Functor, Elements; HoTT Basics, Types,
     Spaces.Nat.Core.
@@ -22,25 +22,26 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Categories Require Import Category Functor Elements.
-From Quince.TypeTheory Require Import CwF CwFUnit CwFIdentity CwFPi CwFSigma CwFWeaken
+From Quince.TypeTheory Require Import CwF CwFUniverseStr CwFUnit CwFIdentity CwFPi CwFSigma CwFWeaken
   NaturalModelCwF CwFCalculus CwFTelescope CwFInterp CwFSound.
 
 Section ValueSigma.
 
   Context `{Funext} {C : PreCategory} (M : CwF C) (N1 : UnitStr M) (I : IdStr M)
-    (P : PiStr M) (S : SigmaStr M) (ob : cwf_ty M (cwf_empty M)).
+    (P : PiStr M) (S : SigmaStr M) (ob : cwf_ty M (cwf_empty M))
+    (V : Partial (UnivCodesStr N1 P S)).
 
   Local Notation Ty := (cwf_ty M).
   Local Notation Tm := (cwf_tm M).
-  Local Notation iT := (int_ty M N1 I P S ob).
-  Local Notation iS := (int_sub M N1 I P S ob).
-  Local Notation iM := (int_tm M N1 I P S ob).
+  Local Notation iT := (int_ty_u M N1 I P S ob V).
+  Local Notation iS := (int_sub_u M N1 I P S ob V).
+  Local Notation iM := (int_tm_u M N1 I P S ob V).
 
   (** [⟨id, a⟩_A] at [t] is [cwf_inst x] into [t · B], where [A] is [B] and [a] is [x]. *)
   Definition pdef_sub_inst (Γ : RCtx) (a : RTm) (A : RTy) {t : SCtx M} {B : Ty (sobj t)}
     {x : Tm (sobj t; B)} (hA : PDef (iT A t) B) (ha : PDef (iM a t) (B; x))
     : PDef (iS (rs_inst Γ a A) t) (sext t B; cwf_inst M x)
-    := pdef_sub_pair M N1 I P S ob (rs_id Γ) a A (pdef_pret (t; cat_id (sobj t))) hA ha
+    := pdef_sub_pair M N1 I P S ob V (rs_id Γ) a A (pdef_pret (t; cat_id (sobj t))) hA ha
          (ty_subst_id Ty B)^.
 
   (** [⟨id, tt⟩] at [t] is [cwf_inst tt]. *)
@@ -59,7 +60,7 @@ Section ValueSigma.
     : PDef (iT (rt_sig rt_base (rt_sub rt_base (rs_p rt_base))) (sempty M))
         (sig_ty S ob (ty_subst Ty (cwf_p M (cwf_empty M) ob) ob))
     := pdef_ty_sig rt_base _ (t := sempty M) (pdef_pret ob)
-         (pdef_ty_sub M N1 I P S ob rt_base (rs_p rt_base)
+         (pdef_ty_sub M N1 I P S ob V rt_base (rs_p rt_base)
            (t := sext (sempty M) ob) (pdef_pret (sempty M; cwf_p M (cwf_empty M) ob))
            (pdef_pret ob)).
 
