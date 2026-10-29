@@ -567,6 +567,19 @@ needs `partial_map_at` and `partial_of_el` to commute with the Π-code
 transports; the actions agree by cases as in `glue_mor_at_comp`,
 comparing elements through `elv`.
 
+**(b2b2b) landed** on 2026-10-29 by that route, in three files.
+`TypeTheory/PresheafPartialSubst` has the Π law
+(`psh_partial_ty_subst_restr`) and `partial_value_subst`. The latter
+says an element moved along the law's codes has the same values (`elv`)
+at every point. It holds because `U` is a set, so the code path may be
+swapped for `ap pshpic` of the Π data path `partial_data_subst`, whose
+values `pitm_transport_value` gives.
+`PresheafPartialMapSubst` has `wσ` (`partial_map_subst`),
+`partial_map_at_subst` and `partial_of_el_subst`. `PresheafGlueSubst`
+has the Σ-code lemmas on `gp_code` (`gp_code_path`, `transport_gpc_in`,
+which hold for any path between the codes), `glue_code_subst_at`,
+`glue_mor_subst_at` and `glue_ty_subst`.
+
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et

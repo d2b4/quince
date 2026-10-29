@@ -89,6 +89,10 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Notations
 
+- 2026-10-29: `*)` ends a comment wherever it appears, so a header
+  writing a point as `[(ρ, *)]` closes the comment early and the build
+  fails with "Syntax error: illegal begin of vernac" at that line.
+  Write the point some other way (`TypeTheory/PresheafGlueTop`).
 - 2026-10-28: a notation must stand for one term. `Local Notation
   W e := (M N1 I P S ob V (w e).1 (w e).2)`, meant as the arguments of
   several lemmas, failed with "Illegal application": it parses as
