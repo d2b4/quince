@@ -212,18 +212,6 @@ maintain status columns. Pitfalls met while proving are in
   to `OrderTheory/Cardinal`. When switching a file off such a module,
   expect `Arguments` and instance differences, and write the relation
   as `(R := lt)`.
-- 2026-10-23: `Probability/DoobMartingale` has 553 lines (guideline
-  250). Split it by subject: sections 1 to 4 (splices, bounded
-  differences, the martingale and its measurability) and sections 5 to
-  6 (the step by freezing, `ismartingale_doob`). The second file needs
-  the first's section context restated and its local instances
-  (`measurable_doob_at`, `measurable_g_splice_prod`) made global or
-  re-proved; check the universes with `ismartingale_doob` after the split.
-- 2026-10-23: `Probability/McDiarmidSharp` has 358 lines (guideline
-  250). `oscillation_interval` (section 1) is a fact about the reals and
-  could move to a Reals or Analysis file; sections 2 and 3 (the
-  increment and `mgf_step`) and section 4 (the induction and the tail)
-  could be two files. Check `mgf_step`'s universes after a split.
 - 2026-10-23: `scripts/check_standards.py`'s duplicate-name check reads
   a comment line that begins with a declaration keyword as a
   declaration: `Lemma A.2, printed p. 172` in a header and `Theorem
