@@ -329,6 +329,20 @@ entry when the tool is fixed so that the trap is gone.
   `fvec n` is not found for one on `Fin n -> R`: annotate the map,
   `(fun x : Fin n -> R => (matrix_apply A x : Fin n -> R))`
   (2026-10-24).
+- In a section over `cart_cube`, hypotheses written out as
+  `pshpic : forall I : cart_cube, PiData U El cart_cube (yoneda_obj
+  cart_cube I) -> U` (and `El_pshpic`) give `cart_cube` universe
+  instances of their own; `psh_pi_ty ... A B` at a `Γ : Functor
+  (opposite cart_cube) hset_precategory` declared separately then never
+  finishes elaborating (`Check` times out; `A` alone is fine). Declare
+  `Γ`, `A`, `B` first and read the hypotheses' types off the Π-type by
+  `ltac`, as `TypeTheory/KanPiApp` and `KanPiValue` do with `pi_at`
+  (2026-10-29, Kan fibrations (d2b1)).
+- In the same files, generic lemmas over a `Θ : Psh` (`elv_pfam`,
+  `elv_cpsh_mor`) may fail to unify with `refine (lemma C ...)` at `B`
+  over the comprehension; give the presheaf explicitly,
+  `@elv_pfam _ U El Ext B ...`, `@elv_cpsh_mor _ U El Ext B (cube k)
+  (cube j) ...`, and they apply (2026-10-29).
 
 ## Instance search
 
@@ -564,6 +578,11 @@ entry when the tool is fixed so that the trap is gone.
 
 ## rocq-mcp
 
+- `rocq_step_multi` prints, for every candidate that succeeds, all its
+  goals with the whole context; in `KanPiValue` four successes printed
+  25 000 tokens. With many goals or a long context, try candidates one
+  at a time with `rocq_check`, wrapping each as `first [ tac | fail 0
+  "tag" ]` so a failure prints a short message (2026-10-29).
 - The `rocq-search` skill's `About name` answers "not a defined
   object" for a short name it has not loaded (`About cauchy_schwarz`),
   while `Search "cauchy_schwarz"` finds it; give `About` the qualified

@@ -1069,7 +1069,7 @@ section 3.1 (p. 4, rendered). It is over `P : PiStr M`, `pic : forall u,
 Tm (1; X)`; no decoding of `pic` is assumed yet. `ClSig` is the closed
 data `{X : Ty 1 & Ty (1.X)}`, `clsig_at A B g := (A[g]; B[g⁺])`, and
 `red_pi_pred S Pp Qp w` is `pic (tmc S.1) (c ↦ pic (Pp u) (v ↦ Qp u v
-(pi_app P w u)))` with `u := El_tmc _ c`; `path_red_pi_pred` moves it
+(psh_pi_app P w u)))` with `u := El_tmc _ c`; `path_red_pi_pred` moves it
 along a path of closed data by path induction, for predicates agreeing
 at terms equal with their types. `red_pi_ty T B` takes at `x` the data
 `clsig_at T.1 B.1 (ξ x)`, `T.2 x`, `B.2 (x; u; v)` read along
@@ -1518,7 +1518,14 @@ value of the composite at the same point up to a path of codes; (d) Π and Σ pr
 `TypeTheory/KanCoe`, the cap of a point `pt_cap` with `pt_cap_end` and
 `pt_cap_restrict`, `kan_coe_fill` with `kan_coe_fill_face`,
 `kan_coe_fill_end` and `kan_coe_fill_uniform`, and `kan_coe`) and (d2b)
-the Π composite. The filler is the composite from `r` to the line's own name
+the Π composite, split 2026-10-29 into (d2b1) the values (landed
+2026-10-29 as `TypeTheory/KanPiApp`, values compared in the total space
+by `elv`, `kan_comp_elv`, application at the identity `psh_pi_app` with
+`psh_pi_app_restr` and `psh_pi_app_nat`, `pfam_app` and `pagree_app`; and
+`KanPiValue`, `pi_value` for any problem over a line of `[k + 1]` and a
+point over its end `z = r'`, `pi_value_congr`, `pi_value_restrict`,
+`pi_value_tube`, `pi_value_cap` and `dim_inst_restrict`) and (d2b2)
+the composite as a family of terms. The filler is the composite from `r` to the line's own name
 `z`: weaken the problem along `cube_wk n` (the line becomes
 `genel_restrict (cube_lift (cube_wk n)) x`, whose last name `w` is the
 direction), compose to `dim_last n`, restrict along the diagonal
@@ -1537,7 +1544,18 @@ apply the tube's and the cap's terms to the coerced line, compose in
 the end, as Orton and Pitts's (5.21) does. Naturality in `(k, g, a)`
 is `kan_coe_fill_uniform` with `kan_comp_uniform` for `B` and
 `kan_comp_shift`; the term's values come from `PresheafPiData`'s
-`PiTm` through `El_pshpic`; (e) path types (one batch); (f) the Orton–Pitts axioms checked,
+`PiTm` through `El_pshpic`. For (d2b2): at `f` in the face `z = r'` and
+`(L, g, a)`, take `h := (g f) · wk`, the problem restricted along `h`
+(`genel_restrict (cube_lift h) x`, `tube_restrict h t`, `cap_restrict h
+b`), and `pi_value` at `a` moved to its end, which is `g f` by
+`dim_inst_restrict` and `cap_face_factor`. The term's naturality in
+`(L, g, a)` is `pi_value_restrict` followed by `pi_value_congr` (lines
+equal by `cube_lift_comp` and `assoc`); the family's naturality in `f`
+is `pi_value_congr` along `assoc`; the tube and cap laws are
+`pi_value_tube` and `pi_value_cap` with `psh_pi_app_restr`; uniformity is
+`pi_value_congr`. Make the term a value of `Π` with `El_pshpic^-1` and
+compare terms with `path_pshtm`; declare the code hypotheses as
+`KanPiValue` does; (e) path types (one batch); (f) the Orton–Pitts axioms checked,
 ax1 through cosiftedness (one batch).
 
 **Checked against.** Bezem, Coquand and Huber (2014), pp. 109–120
