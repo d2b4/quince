@@ -79,7 +79,7 @@ Section Model.
   Proof.
     pose proof (iota (IsTExt X A) _ (text_exists X A, text_unique X A)).2 as i.
     unfold IsTExt in i. strip_truncations. destruct i as [Γ' [B' [[m' mA'] n]]].
-    exact (pin_pres _ (@ce_sym) (@ce_trans) n (text_rel m' m mA' mA)).
+    exact (pin_pres _ (@ce_sym false) (@ce_trans false) n (text_rel m' m mA' mA)).
   Qed.
 
   (** * 2. The projections *)

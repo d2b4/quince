@@ -622,6 +622,30 @@ as a premise for, the existing theorems at `false`, their new cases
 refuted by the premise. Weigh it against the size of the edits before
 the plan is written.
 
+(e3c4c) split 2026-10-28 into (e3c4c1) the calculus under a flag,
+(e3c4c2) the term model at either flag and (e3c4c3) the universe on the
+term model. (e3c4c1) landed 2026-10-28 with the `Bool` parameter: the
+four families are `CtxEqU u` to `TmEqU u`, declared in a section over
+`Context {u : Bool}` so every constructor takes `u` implicitly and the
+existing constructor text is unchanged; `Arguments ... : clear
+implicits` makes `u` explicit on the families, and `CtxEq` to `TmWf`
+are notations at `false`. Raw syntax gained `rt_univ`, `rt_el`,
+`rm_cunit`, `rm_cpi`, `rm_csig` (no annotations: a code's type is
+always `U`); `int_ty` and `int_tm` send them to `pnone`. The rules
+`te_univ`, `te_univ_sub`, `te_el`, `te_el_sub`, `te_el_cunit`,
+`te_el_cpi`, `te_el_csig`, `me_cunit`, `me_cunit_sub`, `me_cpi`,
+`me_cpi_sub`, `me_csig`, `me_csig_sub` each have the premise
+`u = true`; `te_el` and the `te_el_c…` rules also take `Γ ⊢`, since
+`ty_eq_ctx` is not mutual with the term judgment. `CwFCalculusBoundary`
+holds at every flag (a section over `u`); `CwFSoundness` and
+`CwFTermUnique` refute the new cases by `false_ne_true`. Three uses of
+`@ce_sym` and `@ce_trans` as functions now pass `false`.
+For (e3c4c2), the term-model files (`CwFTermClasses` to
+`CwFTermProj`) state their judgments through the `false` notations;
+generalizing them is a section over `u` with `CtxEqU u` in place of
+`CtxEq`, and the `false` instances as abbreviations so
+`CwFTermInitial` keeps its statement.
+
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),
 pp. 40–41 (text); the statements typechecked at `05b6a89`.

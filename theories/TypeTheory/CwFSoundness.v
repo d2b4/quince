@@ -7,7 +7,9 @@
     proof is one mutual [Fixpoint] over the four judgment families,
     sending each rule to its closure lemma in [CwFSound], [CwFSoundSub],
     [CwFSoundUnitId], [CwFSoundPi] or [CwFSoundSigma]; explicit
-    substitution means no substitution lemma is needed.
+    substitution means no substitution lemma is needed. The judgments
+    are those without a universe, so each universe rule is refuted by
+    its premise [false = true].
 
     Original, following Hofmann, "Syntax and semantics of dependent
     types" (1997), Theorem 3.35, as [CwFSound] does.
@@ -19,11 +21,11 @@
     Layer: TypeTheory.
     Dependencies: CwF, CwFUnit, CwFIdentity, CwFPi, CwFSigma, CwFCalculus,
     CwFTelescope, CwFInterp, CwFSound, CwFSoundSub, CwFSoundUnitId,
-    CwFSoundPi, CwFSoundSigma; Categories Category, Functor; HoTT Basics.
+    CwFSoundPi, CwFSoundSigma; Categories Category, Functor; HoTT Basics, Types.Bool.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics.
+From HoTT Require Import Basics Types.Bool.
 From Quince.Categories Require Import Category Functor.
 From Quince.TypeTheory Require Import CwF CwFUnit CwFIdentity CwFPi CwFSigma CwFCalculus
   CwFTelescope CwFInterp CwFSound CwFSoundSub CwFSoundUnitId CwFSoundPi CwFSoundSigma.
@@ -68,6 +70,9 @@ Section Soundness.
        | te_sig _ _ _ _ _ d1 d2 => sound_te_sig M N1 I P S ob (sound_ty d1) (sound_ty d2)
        | te_sig_sub _ _ _ _ _ d1 d2 => sound_te_sig_sub M N1 I P S ob (sound_ty d1)
            (sound_sub d2)
+       | te_univ _ e _ | te_univ_sub _ _ _ e _ | te_el _ _ _ e _ _ | te_el_sub _ _ _ _ e _ _
+       | te_el_cunit _ e _ | te_el_cpi _ _ _ e _ _ _ | te_el_csig _ _ _ e _ _ _ =>
+           match false_ne_true e with end
        end
   with sound_sub {Δ : RCtx} {γ γ' : RSub} {Γ : RCtx} (d : SubEq Δ γ γ' Γ) {struct d}
     : SSubEq Δ γ γ' Γ
@@ -133,6 +138,9 @@ Section Soundness.
            (sound_tm d2)
        | me_pair_sub _ _ _ _ _ _ _ d1 d2 d3 d4 => sound_me_pair_sub M N1 I P S ob (sound_ty d1)
            (sound_tm d2) (sound_tm d3) (sound_sub d4)
+       | me_cunit _ e _ | me_cunit_sub _ _ _ e _ | me_cpi _ _ _ _ _ e _ _
+       | me_cpi_sub _ _ _ _ _ e _ _ _ | me_csig _ _ _ _ _ e _ _ | me_csig_sub _ _ _ _ _ e _ _ _ =>
+           match false_ne_true e with end
        end.
 
   (** * 2. Soundness *)

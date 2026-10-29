@@ -54,7 +54,7 @@ Section Term.
   Context `{Univalence}.
 
   Lemma cin_rel {X : TCtx} {Γ Γ' : RCtx} (m : CIn X Γ) (m' : CIn X Γ') : merely (CtxEq Γ Γ').
-  Proof. exact (pin_rel CtxEq (@ce_sym) (@ce_trans) m m'). Qed.
+  Proof. exact (pin_rel CtxEq (@ce_sym false) (@ce_trans false) m m'). Qed.
 
   (** * 2. Classes of substitutions *)
 

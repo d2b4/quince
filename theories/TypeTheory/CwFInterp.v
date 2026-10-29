@@ -12,7 +12,9 @@
     of its subterms are the ones its formation asks for: [⟨γ, a⟩_A]
     asks that [a] has type [A[γ]], [I_A(a, b)] that [a] and [b] have
     type [A], [λ⁻¹_B(c)] that [c] has type [Π(A, B)] for the last type
-    [A] of the telescope, and so on. Raw contexts are interpreted
+    [A] of the telescope, and so on. The universe [U], [El a] and the
+    codes are undefined, the model having no universe. Raw contexts are
+    interpreted
     after, as telescopes, by recursion on [RCtx].
 
     Original, following Hofmann, "Syntax and semantics of dependent
@@ -80,6 +82,7 @@ Section Interp.
            pbind (int_ty A t) (fun A' => pbind (int_ty B (sext t A')) (fun B' => pret (pi_ty P A' B')))
        | rt_sig A B =>
            pbind (int_ty A t) (fun A' => pbind (int_ty B (sext t A')) (fun B' => pret (sig_ty S A' B')))
+       | rt_univ | rt_el _ => pnone
        end
   with int_sub (γ : RSub) (t : SCtx M) {struct γ} : Partial (SubOf t)
     := match γ with
@@ -123,6 +126,7 @@ Section Interp.
            pbind (int_ty A t) (fun A' => pbind (int_ty B (sext t A')) (fun B' =>
            pbind (int_tm c t) (fun x => pbind (pcheck x (sig_ty S A' B')) (fun c' =>
            pret (ty_subst Ty (cwf_inst M (sig_fst S c')) B'; sig_snd S c')))))
+       | rm_cunit | rm_cpi _ _ | rm_csig _ _ => pnone
        end.
 
   (** [o] at [1]. *)

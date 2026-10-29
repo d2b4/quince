@@ -9,7 +9,8 @@
     [CwFTermAgree] with [AgreeCtxAll] of [CwFTermAgreeCtx] for every
     context: each rule goes to the lemma of its left side's head, or,
     where its right side is a premise's, moves that premise's agreement
-    along the derivation itself. That every such morphism agrees with
+    along the derivation itself; the universe rules are refuted by
+    their premise [false = true]. That every such morphism agrees with
     [term_cwf_mor] is in [CwFTermInitial].
 
     Original, following Castellan, Clairambault and Dybjer, "Categories
@@ -112,6 +113,9 @@ Section Unique.
        | te_sig_sub _ _ _ _ _ d1 d2 =>
            let '((_, hA), hB) := uniq_ty d1 in let '(hΔ, hΓ, hγ) := uniq_sub d2 in
            (hΔ, ty_sub (te_sig (ctx_ext_wf_ty (ty_eq_ctx d1)) d1) d2 (cat hΓ) (ty_sig d1 hA hB) hγ)
+       | te_univ _ e _ | te_univ_sub _ _ _ e _ | te_el _ _ _ e _ _ | te_el_sub _ _ _ _ e _ _
+       | te_el_cunit _ e _ | te_el_cpi _ _ _ e _ _ _ | te_el_csig _ _ _ e _ _ _ =>
+           match false_ne_true e with end
        end
   with uniq_sub {Δ : RCtx} {γ γ' : RSub} {Γ : RCtx} (d : SubEq Δ γ γ' Γ) {struct d}
     : AC Δ * AC Γ * AgreeSubAt G1 G2 Δ γ Γ
@@ -196,6 +200,9 @@ Section Unique.
            let '((hΓ, hA), hB) := uniq_ty d1 in let '(hΔ, _, hγ) := uniq_sub d4 in
            (hΔ, tm_sub (me_pair d1 d2 d3) d4 (cat hΓ)
                   (tm_pair d1 d2 d3 hA hB (snd (uniq_tm d2)) (snd (uniq_tm d3))) hγ)
+       | me_cunit _ e _ | me_cunit_sub _ _ _ e _ | me_cpi _ _ _ _ _ e _ _
+       | me_cpi_sub _ _ _ _ _ e _ _ _ | me_csig _ _ _ _ _ e _ _ | me_csig_sub _ _ _ _ _ e _ _ _ =>
+           match false_ne_true e with end
        end.
 
   (** * 2. Uniqueness *)

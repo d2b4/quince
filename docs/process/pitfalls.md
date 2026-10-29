@@ -607,6 +607,14 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Other tactics
 
+- A mutual inductive declared in a section over `Context {u : Bool}`
+  takes `u` implicitly on its families as well as its constructors, so
+  `CtxEqU false Γ Γ'` fails with "false has type Bool while it is
+  expected to have type RCtx". `Arguments CtxEqU u _ _.` only asserts
+  the names (warning `arguments-assert`); `Arguments CtxEqU u _ _ :
+  clear implicits.` makes `u` explicit on the family and leaves the
+  constructors' `u` implicit. A function passed as `@ce_sym` then needs
+  `@ce_sym false` (2026-10-28, `TypeTheory/CwFCalculus`).
 - `destruct (lemma h h')` on a path `x = y` substitutes nothing useful
   when an end is a projection such as `(Za; x).1`, the type of a
   hypothesis obtained from an intro pattern, and later terms fail to

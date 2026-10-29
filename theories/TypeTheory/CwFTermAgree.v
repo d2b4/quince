@@ -167,7 +167,7 @@ Section Agree.
   (** * 3. Along derivable equalities *)
 
   Lemma cin_pres {X : TCtx} {Γ Γ' : RCtx} (d : CtxEq Γ Γ') (m : CIn X Γ') : CIn X Γ.
-  Proof. exact (pin_pres CtxEq (@ce_sym) (@ce_trans) m (tr (ce_sym d))). Qed.
+  Proof. exact (pin_pres CtxEq (@ce_sym false) (@ce_trans false) m (tr (ce_sym d))). Qed.
 
   Lemma agree_ctx_at_eq {Γ Γ' : RCtx} (d : CtxEq Γ Γ') (h : AgreeCtxAt Γ) : AgreeCtxAt Γ'.
   Proof. exact (fun X m => h X (cin_pres d m)). Qed.

@@ -169,8 +169,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFUniverseCodes.v` | original over `CwFPi` and `CwFUniverse` [166] |
 | `theories/TypeTheory/CwFUniverseSigma.v` | original over `CwFSigma` and `CwFUniverseCodes` [168] |
 | `theories/TypeTheory/CwFFamiliesUniverseCodes.v` | original over `CwFFamiliesPi`, `CwFFamiliesSigma`, `CwFFamiliesUniverse` and `CwFUniverseSigma` [167] |
-| `theories/TypeTheory/CwFCalculus.v` | original [169], [176], [178], [181], [184] |
-| `theories/TypeTheory/CwFCalculusBoundary.v` | original over `CwFCalculus` [170] |
+| `theories/TypeTheory/CwFCalculus.v` | original [169], [176], [178], [181], [184], [202] |
+| `theories/TypeTheory/CwFCalculusBoundary.v` | original over `CwFCalculus` [170], [202] |
 | `theories/TypeTheory/CwFTermClasses.v` | original [171] |
 | `theories/TypeTheory/CwFTermCategory.v` | original over `CwFCalculusBoundary` and `CwFTermClasses` [172] |
 | `theories/TypeTheory/CwFTermTypes.v` | original over `CwFTermCategory` [173] |
@@ -501,3 +501,4 @@ Notes:
 199. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43, as note 194; here the uniqueness half as a path: two strict morphisms into a cwf whose objects form a set are equal when they agree at every object, type, substitution and term, the functors by `path_functor`; preserving each structure is a proposition; so the structure-preserving strict morphisms from the term model form a contractible type centred at `term_cwf_mor`, the term model initial; 2026-10-28)
 200. (Hofmann, "Syntax and semantics of dependent types" (1997), section 2.1.6, pages 12-13, rules U-F and El-F, as note 113; Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, pp. 35-36 and Theorem 10, p. 43, as notes 191 and 194; here a strict morphism preserving a Tarski universe on the nose, `U` and `El` of the moved code, which neither source states, and two such morphisms agreeing at `U` and at `El` of an agreeing code; 2026-10-28)
 201. (Hofmann, "Syntax and semantics of dependent types" (1997), section 2.1.6, page 13, rule U-Π, as note 166, and its analogue for Σ, as note 168, with the code of the unit type of `CwFUniverse` (note 113); Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, pp. 35-36 and Theorem 10, p. 43, as notes 191 and 194; here a strict morphism preserving the codes of the unit, Π and Σ on the nose, which neither source states, and two such morphisms agreeing at the unit code and at the Π and Σ codes of agreeing codes; 2026-10-28)
+202. (Hofmann, "Syntax and semantics of dependent types" (1997), section 2.1.6, pages 12-13, rules U-F, El-F and U-Π, as notes 113 and 166, and the analogue for Σ, as note 168; here those rules, with a code of the unit type, written as rules of the calculus of note 169 behind a flag whose value `false` gives that calculus unchanged; the source states them as rules of its calculus, without a flag; 2026-10-28)
