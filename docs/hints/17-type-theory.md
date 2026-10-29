@@ -600,6 +600,16 @@ agreement at it, (e3c4b) the same for the codes of (d4) and (d5),
 `CwFUniverseCodes.UnivPi` and `CwFUniverseSigma.UnivSigma` are the
 codes; a code's image is a term of `U`, so its preservation is a path
 of terms after `pres_univ_ty`, as `pres_pi_lam` is after `pres_pi_ty`.
+(e3c4b) landed 2026-10-28 as `TypeTheory/CwFMorUnivCodes` (`cm_code`,
+a code moved along `pres_univ_ty`; `cm_code_ext`, a code over
+`Γ.El a` moved further along `cm_ext` and `pres_univ_el`;
+`PreservesUnivUnit`, `PreservesUnivPi`, `PreservesUnivSigma`, plain
+`forall` definitions like `PreservesUnit`, so each `IsHProp` instance
+is `exact _` and no `issig` is needed) and `CwFMorAgreeUnivCodes`
+(`agree_code_fwd` and `agree_code_back` turn `AgreeTot` at a code into
+paths of moved codes; `agree_univ_unit`, `agree_univ_pi`,
+`agree_univ_sig`). Since objects form a set, the Π and Σ transport
+lemmas take any path of the comprehensions, not one built from `e`.
 
 For (e3c4c), decide first how the calculus grows. Adding constructors
 to `CwFCalculus`'s four judgment families adds cases to every
