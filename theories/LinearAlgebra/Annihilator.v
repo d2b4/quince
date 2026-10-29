@@ -31,7 +31,7 @@
 
     Layer: LinearAlgebra.
     Dependencies: VectorSpace, LinearMap, Solutions, LinearSystem,
-    DotProduct, Dimension, PivotedBases, RankNullity, Dual; Algebra
+    DotProduct, Dimension, FinSnoc, PivotedBases, RankNullity, Dual; Algebra
     KernelImage, Module, ModuleHom, Submodule, FreeModule,
     FreeModuleRec, Matrix, MatrixRing, MatrixTranspose, CRingTactic;
     Combinatorics ListSum, FiniteSum, FiniteSumRing, FiniteTypes;
@@ -48,7 +48,7 @@ From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing FiniteT
 From Quince.Algebra Require Import KernelImage Module ModuleHom Submodule FreeModule FreeModuleRec
   Matrix MatrixRing MatrixTranspose CRingTactic.
 From Quince.LinearAlgebra Require Import VectorSpace LinearMap Solutions LinearSystem DotProduct
-  Dimension PivotedBases RankNullity Dual.
+  Dimension FinSnoc PivotedBases RankNullity Dual.
 
 Local Open Scope hierarchy_scope.
 

@@ -341,7 +341,8 @@ Theorem annihilator_kernel {m n : nat} (A : matrix (R := F) m n) (a : fvec n)
   `dual_basis_coefficients`, `dual_basis_expand`, `dual_basis_indep`,
   `dual_map`, `ismodulehom_dual_map`, `dual_map_transpose`,
   `ismodulehom_sum_fin`, `double_dual_eval` and `double_dual`, with
-  the statements of the block above.
+  the statements of the block above. The last three moved to
+  `LinearAlgebra/DoubleDual` on 2026-10-29.
 
 **Obstacles.**
 

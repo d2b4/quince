@@ -6,26 +6,21 @@
     functional is the combination of the dual basis with its values on
     the columns as weights, and the dual basis is independent. The dual
     map of a matrix is precomposition with it, and on [dot w] it is
-    [dot (Aᵀ w)]. A map [Ψ] on functionals that is additive and
-    homogeneous on linear ones is evaluation at exactly one vector,
-    the double dual. The dual space is a carrier only: it gets no
-    module structure, and the double dual is stated through [Ψ]'s
-    linearity on linear functionals.
+    [dot (Aᵀ w)]. The dual space is a carrier only: it gets no module
+    structure. The double dual is in DoubleDual.
 
     Original over section 9's FreeModuleRec and section 11's
     DotProduct and LinearMap, by the route of
-    docs/hints/11-linear-algebra.md (dual spaces, steps 1-4); the
+    docs/hints/11-linear-algebra.md (dual spaces, steps 1-3); the
     statements are Axler, Linear Algebra Done Right, 4th ed. (2024),
     3.110 (p. 105), 3.112, 3.114 and 3.116 (pp. 106-107), 3.118
-    (p. 107), 3.132 (p. 113) and Exercise 3F.32 (p. 118), whose proofs
-    are not followed.
+    (p. 107) and 3.132 (p. 113), whose proofs are not followed.
 
     Contents:
     1. Functionals as dot products
     2. The dual basis
     3. The dual map
-    4. The double dual
-    5. Over the two-element field
+    4. Over the two-element field
 
     Layer: LinearAlgebra.
     Dependencies: VectorSpace, LinearMap, DotProduct; Algebra Module,
@@ -171,64 +166,9 @@ Section Dual.
     : dual_map A (dot w) = dot (matrix_apply (matrix_transpose A) w).
   Proof. apply path_forall; intro v. exact (dot_transpose_apply A w v)^. Qed.
 
-  (** * 4. The double dual *)
-
-  Global Instance ismodulehom_sum_fin {n : nat} (k : nat) (f : Fin k -> fvec (R := R) n -> R)
-    (hf : forall j, IsModuleHom (R := R) (f j))
-    : IsModuleHom (R := R) (fun v => sum_fin k (fun j => f j v)).
-  Proof.
-    snapply Build_IsModuleHom.
-    - intros u u'.
-      exact (sum_fin_ext k _ _ (fun j => modulehom_plus (f j) u u') @ sum_fin_plus k _ _).
-    - intros r u.
-      exact (sum_fin_ext k _ _ (fun j => modulehom_scalar (f j) r u) @ (sum_fin_mult_l r k _)^).
-  Qed.
-
-  Section DoubleDual.
-
-    Context {n : nat} (Psi : (fvec (R := R) n -> R) -> R)
-      (hplus : forall phi psi, IsModuleHom (R := R) phi -> IsModuleHom (R := R) psi
-               -> Psi (fun v => phi v + psi v) = Psi phi + Psi psi)
-      (hscal : forall r phi, IsModuleHom (R := R) phi -> Psi (fun v => r * phi v) = r * Psi phi).
-
-    Lemma double_dual_sum (k : nat) (f : Fin k -> fvec (R := R) n -> R)
-      (hf : forall j, IsModuleHom (R := R) (f j))
-      : Psi (fun v => sum_fin k (fun j => f j v)) = sum_fin k (fun j => Psi (f j)).
-    Proof.
-      induction k as [|k IH].
-      - refine (_ @ hscal 0 (dot 0) _ @ ring_mult_0_l _).
-        apply ap, path_forall; intro v. exact (ring_mult_0_l _)^.
-      - exact (hplus _ _ (ismodulehom_sum_fin k _ (fun j => hf (inl j))) (hf (inr tt))
-          @ ap (fun s => s + _) (IH _ (fun j => hf (inl j)))).
-    Qed.
-
-    (** [Ψ] is evaluation at the vector of its values on the
-        coordinate functionals. *)
-    Lemma double_dual_eval (phi : fvec (R := R) n -> R) `{!IsModuleHom (R := R) phi}
-      : Psi phi = phi (fun j => Psi (dot (fbasis n j))).
-    Proof.
-      transitivity (Psi (fun v => sum_fin n (fun j => phi (fbasis n j) * dot (fbasis n j) v))).
-      - apply ap, path_forall; intro v. refine (dual_hom_dot phi v @ _).
-        apply sum_fin_ext; intro j. exact (ap (mult _) (dot_comm _ _ @ dot_fbasis_r v j)^).
-      - refine (double_dual_sum n _ (fun j => _) @ _ @ (dual_hom_dot phi _)^).
-        apply sum_fin_ext; intro j. exact (hscal _ _ _).
-    Qed.
-
-    (** Axler, Exercise 3F.32: [Λ : V → V″] is an isomorphism. *)
-    Theorem double_dual
-      : Contr {v : fvec n & forall phi, IsModuleHom (R := R) phi -> Psi phi = phi v}.
-    Proof.
-      snapply Build_Contr.
-      - exact (_; fun phi h => double_dual_eval phi).
-      - intros [v h]. apply path_sigma_hprop, path_forall; intro j.
-        exact (h _ _ @ dot_comm _ _ @ dot_fbasis_r v j).
-    Defined. (* data: the centre is the vector *)
-
-  End DoubleDual.
-
 End Dual.
 
-(** * 5. Over the two-element field *)
+(** * 4. Over the two-element field *)
 
 Section Bool.
 

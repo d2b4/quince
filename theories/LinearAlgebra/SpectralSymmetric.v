@@ -24,7 +24,7 @@
 
     Layer: LinearAlgebra.
     Dependencies: BlockCorner, Householder, Rayleigh, Eigenvalues, TraceBounds,
-    Invertible, PivotedBases, BackSubstitution, Symmetric, DotProduct,
+    Invertible, FinSnoc, BackSubstitution, Symmetric, DotProduct,
     EuclideanNorm, VectorSpace, Dual; Reals Axioms, Derived, Order;
     Algebra Module, FreeModule, Matrix, MatrixRing, MatrixTranspose,
     CRingTactic; Combinatorics ListSum, FiniteSumRing; Hierarchy FinSets,
@@ -41,7 +41,7 @@ From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing MatrixTra
   CRingTactic.
 From Quince.Reals Require Import Axioms Derived Order.
 From Quince.LinearAlgebra Require Import VectorSpace Dual Symmetric DotProduct
-  EuclideanNorm BackSubstitution Invertible PivotedBases TraceBounds Rayleigh
+  EuclideanNorm BackSubstitution Invertible FinSnoc TraceBounds Rayleigh
   Householder BlockCorner Eigenvalues.
 
 Local Open Scope hierarchy_scope.

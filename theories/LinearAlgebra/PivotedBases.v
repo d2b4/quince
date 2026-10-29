@@ -15,13 +15,12 @@
     space and the null space from the echelon form, whose proofs (by
     pivot and free columns) are not followed.
     Contents:
-    1. Families on [Fin (S k)]
-    2. The last column
-    3. A leading last column
-    4. A free last column
-    5. The bases
+    1. The last column
+    2. A leading last column
+    3. A free last column
+    4. The bases
     Layer: LinearAlgebra.
-    Dependencies: VectorSpace, Echelon, LinearSystem, Dimension;
+    Dependencies: VectorSpace, FinSnoc, Echelon, LinearSystem, Dimension;
     Combinatorics FinSearch; Algebra KernelImage, Module, ModuleHom,
     FreeModule, FreeModuleRec, Matrix, MatrixRing, CRingTactic;
     Hierarchy Operations, Notations, Monoid, Group, Ring, Field,
@@ -35,17 +34,10 @@ From Quince.Hierarchy Require Import FinSets FinNat Operations Notations
 From Quince.Combinatorics Require Import FinSearch.
 From Quince.Algebra Require Import KernelImage Module ModuleHom FreeModule FreeModuleRec Matrix
   MatrixRing CRingTactic.
-From Quince.LinearAlgebra Require Import VectorSpace Echelon LinearSystem Dimension.
+From Quince.LinearAlgebra Require Import VectorSpace FinSnoc Echelon LinearSystem
+  Dimension.
 
 Local Open Scope hierarchy_scope.
-
-(** * 1. Families on [Fin (S k)] *)
-
-Definition fin_snoc {X : Type} {k : nat} (f : Fin k -> X) (x : X) : Fin (S k) -> X
-  := fun j => match j with inl j => f j | inr _ => x end.
-
-Example fin_snoc_last {X : Type} {k : nat} (f : Fin k -> X) (x : X)
-  : fin_snoc f x (inr tt) = x := idpath.
 
 Section PivotedBases.
 
@@ -53,30 +45,7 @@ Section PivotedBases.
 
   Local Instance isintegraldomain_F : IsIntegralDomain F := isintegraldomain_isdecfield.
 
-  Lemma fin_snoc_eta {X : Type} {k : nat} (f : Fin (S k) -> X)
-    : fin_snoc (fun j => f (inl j)) (f (inr tt)) = f.
-  Proof. apply path_forall; intros [j | []]; reflexivity. Qed.
-
-  Lemma fvec_rec_snoc {n k : nat} (f : Fin k -> fvec (R := F) n) (y : fvec n) (c : fvec (S k))
-    : fvec_rec (S k) (fin_snoc f y) c = fvec_rec k f (fun j => c (inl j)) + scalar (c (inr tt)) y.
-  Proof. reflexivity. Qed.
-
-  (** Extending vectors by [0] commutes with combining them. *)
-  Lemma fvec_rec_ext0 {n d : nat} (us : Fin d -> fvec (R := F) n) (c : fvec d)
-    : fvec_rec d (fun a => fin_snoc (us a) 0) c = fin_snoc (fvec_rec d us c) 0.
-  Proof.
-    refine ((matrix_apply_columns (fun i a => fin_snoc (us a) 0 i) c)^ @ _
-              @ ap (fun v => fin_snoc v 0) (matrix_apply_columns (fun i a => us a i) c)).
-    apply path_forall; intros [j | []]; [reflexivity |].
-    exact (sum_fin_vanish d _ (fun a => ring_mult_0_l _)).
-  Qed.
-
-  Lemma lin_indep_ext0 {n d : nat} (us : Fin d -> fvec (R := F) n) (b : lin_indep (R := F) us)
-    : lin_indep (R := F) (fun a => fin_snoc (us a) 0).
-  Proof.
-    intros c z. apply b. apply path_forall; intro j.
-    exact (ap10 ((fvec_rec_ext0 us c)^ @ z) (inl j)).
-  Qed.
+  (** * 1. The last column *)
 
   (** A pivoted matrix sends every vector into the rows above [p]. *)
   Lemma pivoted_apply_zero {m n : nat} (A : matrix (R := F) m n) (p : nat) `{!IsPivoted A p}
@@ -85,8 +54,6 @@ Section PivotedBases.
     apply sum_fin_vanish; intro l.
     exact (ap (fun y => y * x l) (pivoted_zero i q l) @ ring_mult_0_l _).
   Qed.
-
-  (** * 2. The last column *)
 
   Section LastColumn.
 
@@ -99,7 +66,7 @@ Section PivotedBases.
       : matrix_apply U v = matrix_apply U' (fun j => v (inl j)) + scalar (v (inr tt)) col.
     Proof. apply path_forall; intro i. exact (ap (plus _) (cring_mult_comm _ _)). Qed.
 
-    (** * 3. A leading last column *)
+    (** * 2. A leading last column *)
 
     Section Lead.
 
@@ -156,7 +123,7 @@ Section PivotedBases.
 
     End Lead.
 
-    (** * 4. A free last column *)
+    (** * 3. A free last column *)
 
     Section Free.
 
@@ -216,7 +183,7 @@ Section PivotedBases.
 
   End LastColumn.
 
-  (** * 5. The bases *)
+  (** * 4. The bases *)
 
   Record matrix_bases {m n : nat} (A : matrix (R := F) m n) := {
     mb_nullity : nat ;

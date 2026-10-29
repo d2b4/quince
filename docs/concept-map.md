@@ -37,7 +37,7 @@ headers cite the hint as their route's record.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-29, when S11-13 was fixed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-29, when S11-14 was fixed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -377,8 +377,8 @@ The theory of the structures whose predicates section 1 defines.
 | Least squares: the normal equations, the projection characterisation of the minimiser | present | Quince `LinearAlgebra/LeastSquares`; over any ordered field, the solution computed by elimination; original, textbook statements, Mathlib `orthogonalProjection_minimal` for the shape |
 | Symmetric and positive semidefinite matrices; a covariance matrix is positive semidefinite | present | Quince `LinearAlgebra/Symmetric`, `Semidefinite`; over any ordered field, the covariance of weighted points as `Dᵀ diag(w) D`; original, textbook statements, Mathlib `Matrix.PosSemidef` for the shape |
 | Dimension and rank–nullity (a): wide matrices have kernel vectors; Steinitz by elimination; bases of a subspace of `Fⁿ` have one length; (b) split off 2026-10-23 | present | Quince `LinearAlgebra/Dimension` (`kernel_nonzero_wide` computed, `lin_indep_le_span`, `has_dim_unique`, `has_dim_invertible`); original, following Axler, 4th ed. (2024), 2.22, 2.34, 3.26, and Treil (2017), ch. 2, Props. 3.1, 3.3; [hint](hints/11-linear-algebra.md) |
-| Dimension and rank–nullity (b): bases of the image and the kernel of a matrix read off its echelon form; the rank; `dim ker + rank = n` | present | Quince `LinearAlgebra/PivotedBases`, `RankNullity` (`bases` and `matrix_rank` computed, `rank_nullity`, `rank_mult_invertible`); original, following Axler, 4th ed., 3.21, and Treil, chapter 2, section 7; [hint](hints/11-linear-algebra.md) |
-| Dual spaces (a): `Fⁿ` its own dual through the dot product; the dual basis; the transpose as the dual map; the double dual of `Fⁿ`; (b) split off 2026-10-23 | present | Quince `LinearAlgebra/Dual` (`equiv_dual`, `dual_basis_expand`, `dual_basis_indep`, `dual_map_transpose`, `double_dual`); original over any commutative ring, following Axler, 4th ed. (2024), 3.110–3.118, 3.132 and exercise 3F.32; [hint](hints/11-linear-algebra.md) |
+| Dimension and rank–nullity (b): bases of the image and the kernel of a matrix read off its echelon form; the rank; `dim ker + rank = n` | present | Quince `LinearAlgebra/FinSnoc`, `PivotedBases`, `RankNullity` (`bases` and `matrix_rank` computed, `rank_nullity`, `rank_mult_invertible`); original, following Axler, 4th ed., 3.21, and Treil, chapter 2, section 7; [hint](hints/11-linear-algebra.md) |
+| Dual spaces (a): `Fⁿ` its own dual through the dot product; the dual basis; the transpose as the dual map; the double dual of `Fⁿ`; (b) split off 2026-10-23 | present | Quince `LinearAlgebra/Dual` (`equiv_dual`, `dual_basis_expand`, `dual_basis_indep`, `dual_map_transpose`), `DoubleDual` (`double_dual`); original over any commutative ring, following Axler, 4th ed. (2024), 3.110–3.118, 3.132 and exercise 3F.32; [hint](hints/11-linear-algebra.md) |
 | Dual spaces (b): annihilators; `dim U⁰ = n - dim U`; row rank equals column rank; `null Aᵀ = (range A)⁰`, `range Aᵀ = (null A)⁰` | present | Quince `LinearAlgebra/Annihilator` (`annihilator_image`, `rank_transpose`, `has_dim_sub_eq`, `has_dim_annihilator`, `annihilator_kernel`, `span_dec` computed); original, following Axler, 4th ed., 3.121–3.133, with the row rank by Steinitz; [hint](hints/11-linear-algebra.md) |
 | The spectral theorem for real symmetric matrices (a): the largest eigenvalue the maximum of the Rayleigh quotient, an eigenvalue; (b) split off 2026-10-23 | present | Quince `LinearAlgebra/TraceBounds` and `LinearAlgebra/Rayleigh` (`rayleigh_sup`, `symmetric_top_eigen`, `eigenvalue_le_rayleigh_sup`, `rayleigh_sup_attained`); original over `R`, following Axler, *MIRA*, 10.96 and 10.99, and Treil, 7.4.3; from completeness and elimination, without compactness; [hint](hints/11-linear-algebra.md) |
 | The spectral theorem for real symmetric matrices (b): an orthonormal basis of eigenvectors, by Householder deflation from (a) | present | Quince `LinearAlgebra/Householder` (`householder`, `orthogonal_with_col`, over any ordered field), `BlockCorner`, `SpectralSymmetric` (`spectral_symmetric`: `Qᵀ A Q = diag d`, `d` ascending; `spectral_eigenbasis`); original over `R`, following Axler, 4th ed., 7.29; the square root a section hypothesis; [hint](hints/11-linear-algebra.md) |
@@ -839,20 +839,18 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-Found by the fifth section 11 review (2026-10-29).
+None is open.
 
-- **S11-14. Two files over the line guideline.**
-  `LinearAlgebra/Dual` has 253 lines and `PivotedBases` 257, and the
-  standards script warns for both; each splits by subject. Fixing it
-  gains files that keep to the standard before the next dual-space or
-  rank lemma lands in them. Builds on it: `Annihilator`, `RankNullity`,
-  `SVDNorm`, `EckartYoung`. Fix: move `Dual`'s section 4, the double
-  dual (`double_dual_sum`, `double_dual_eval`, `double_dual`, about 55
-  lines), and its `Bool` Example into `LinearAlgebra/DoubleDual`; move
-  `PivotedBases`' section 1, families on `Fin (S k)` (`fin_snoc`,
-  `fin_snoc_eta`, `fvec_rec_snoc`, `fvec_rec_ext0`, `lin_indep_ext0`),
-  into its own file; keep every name and statement, and update the two
-  map rows and the ledger.
+S11-14, a finding of the fifth review of section 11 (2026-10-29), was
+fixed on 2026-10-29: the two files over the line guideline are split.
+`LinearAlgebra/DoubleDual` takes `Dual`'s double dual
+(`ismodulehom_sum_fin`, `double_dual_sum`, `double_dual_eval`,
+`double_dual`), with a `Bool` Example of its own; `LinearAlgebra/FinSnoc`
+takes `PivotedBases`' families on `Fin (S k)` (`fin_snoc`,
+`fin_snoc_eta`, `fvec_rec_snoc`, `fvec_rec_ext0`, `lin_indep_ext0`).
+Names and statements are unchanged; `Annihilator` and
+`SpectralSymmetric` import `FinSnoc`, and `BlockCorner` imports it in
+place of `PivotedBases`.
 
 S11-13, a finding of the fifth review of section 11 (2026-10-29), was
 fixed on 2026-10-29: the [hints README](hints/README.md) keeps a hint
