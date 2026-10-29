@@ -754,6 +754,23 @@ the statement `cpsh_ob GR e = cpsh_ob T e` alone did not elaborate in
 120 s (pitfalls, "Universes"). (d), the universe of small fibrant types,
 needs (a2) and (c4b); its source was not read in this batch.
 
+**(d) split** on 2026-10-29 into (d1) the presheaf of small fibrant
+types, (d2) the Kan structure of its generic family, (d3) codes of
+small fibrant types, (d4) the equivalence from a line and (d5) the
+universe's composition by Glue (Cohen et al., Def. 18, p. 21, and
+section 7.1, pp. 15–16, both read). **(d1) landed** the same day as
+`TypeTheory/FibUniverse`: `fib_ob c := {A : hs_ob c & KanStr A}`,
+`fib_mor f X := (hs_mor f X.1; kan_subst (yoneda_mor f) X.1 X.2)`,
+whose laws are `KanCwF.kan_psh_id` and `kan_psh_comp` at `(yoneda_mor
+f; idpath)` (`fib_elem_mor`); `fib_fst`, `fib_el` (`hs_el` along
+`fib_fst`), and `fib_univ_ty`, `fib_tm_equiv` over codes `uf`, `e_uf`.
+For (d2): a natural line `x` of `fib_presheaf` at `[n + 1]` has
+`X := x _ id`, and `x m f = fib_mor f X` by naturality; compose with
+`X.2` along the identity line of `y [n + 1]` (`genel_point`), moving
+the tube and cap along the paths `cpsh_ob (hs_mor f X.1) (m; id) =
+cpsh_ob X.1 (m; f)` of codes; uniformity is `X.2`'s at `cube_lift h`,
+with `x`'s naturality relating `X` for the restricted line.
+
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et
