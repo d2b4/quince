@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-28, when (e3c3b2b2) landed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-28, when the review of section 17 recorded S17-4 to S17-6. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -796,7 +796,45 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None is open.
+- **S17-4** (review of section 17, 2026-10-28). Two files of the
+  calculus of (e3c) are over the 250-line guideline, each with a
+  subject that belongs elsewhere. `TypeTheory/CwFSoundSigma` (282
+  lines) holds two subjects: section 1, the values of `⟨id, a⟩`, of Σ,
+  of pairing and of the projections (`pdef_sub_inst` to
+  `pdef_tm_snd`, about 110 lines), and section 2, the soundness of the
+  Σ rules (`sound_te_sig` to `sound_me_pair_sub`). `CwFCalculus` (259)
+  ends with section 3, the well-formedness of each side of a derivable
+  equality (`ctx_eq_wf_l` to `tm_eq_wf_r`), which is a boundary lemma
+  and is used only by `CwFCalculusBoundary` and `CwFTermCategory`, which
+  imports that file. Fixing it gains files under the guideline split by
+  subject; (e3c3c) and (e3c4) build on both. Fix, one batch: move
+  `CwFSoundSigma`'s section 1 into a new file that `CwFSoundSigma`
+  imports, and `CwFCalculus`'s section 3 into `CwFCalculusBoundary`,
+  keeping every name and statement; add the new file's ledger row and
+  update the (e3c2d2) row.
+- **S17-5** (review of section 17, 2026-10-28). One fact about
+  dependent pairs over a set is stated twice, in two files of the term
+  model. `TypeTheory/CwFTermMorPi`'s `transport_sig_hset` (a path
+  `(x; y) = (x'; y')` over a set moves `y` to `y'` along any path
+  `x = x'`) has `TypeTheory/CwFTermInterp`'s `path_pair_hset` as its
+  instance at `idpath`, proved again. Fixing it gains one statement;
+  `CwFTermInterpSub`, `CwFTermInterpLaws`, `CwFTermMor`,
+  `CwFTermMorPi` and `CwFTermMorSigma` use the two. Fix, one batch:
+  state `transport_sig_hset` once, in `CwFTermInterp` beside
+  `path_pair_hset`, and prove `path_pair_hset` from it, keeping its
+  statement for its users. A `Search` by shape found no third copy,
+  in Quince or Coq-HoTT.
+- **S17-6** (review of section 17, 2026-10-28). The (e3c) rows state
+  no section hypothesis, while the rows before them say "under
+  Funext" and row (c2b) "under Univalence". The term-model files of
+  rows (e3c1b1) to (e3c3b2b2) (`CwFTermClasses` onwards, set quotients
+  of the calculus) take `Univalence`; `CwFTelescope`, `CwFInterp`, the
+  `CwFSound` files, `CwFSoundness` and the `CwFMor` files take
+  `Funext`; only `CwFCalculus` and `CwFCalculusBoundary` take neither.
+  Fixing it gains rows that say what their theorems assume, which the
+  uniqueness row (e3c3c) will inherit. Fix, one batch, editing no
+  `.v` file: add "under Univalence" or "under Funext" to each (e3c)
+  row as its files take them.
 
 S6-25, the third finding of the review of section 6 (2026-10-28), was
 fixed on 2026-10-28: the two files over the line guideline are split
