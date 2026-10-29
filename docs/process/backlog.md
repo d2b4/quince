@@ -262,7 +262,7 @@ maintain status columns. Pitfalls met while proving are in
   as the section 17 hint records its reading; the PDF could not be
   fetched on 2026-10-28 (the guessed LMU URLs return HTML). Add the
   preprint to the daily library and check the rule names and page.
-  `TypeTheory/CwFTelescope`, `CwFInterp`, `CwFSound` and `CwFSoundSub`
+  `TypeTheory/CwFTelescope`, `CwFInterp` and the four `CwFSound` files
   cite its Theorem 3.35 for the partial interpretation and its
   soundness, from the map row, unread: check that number too (the hint
   gives page 41).

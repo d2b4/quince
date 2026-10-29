@@ -403,14 +403,32 @@ as, and do not compute (they transport along `pdef_unique`). The
 value helpers `pdef_ctx_ext`, `pdef_ctx_ext_inv`, `pdef_ty_sub`,
 `pdef_sub_comp`, `pdef_tm_sub`, `pdef_pcheck_along` and `pdef_sub_pair`
 take the raw syntax explicitly; `sound_pair_parts` unpacks the
-premises of `⟨γ, a⟩_A` with `z.1 = B[f]`. For (e3c2d): the rules of
-`te_pi_sub`, `te_sig_sub`, `me_lam_sub` and `me_pair_sub` need the
-value of `rs_weak γ A` at `sext t (B[f])` to be `CwFWeaken`'s
-`cwf_weaken f B`, and `me_pair`, `me_snd` and the Σ β rules that of
-`rs_inst Γ a A` to be `cwf_inst`, each up to the transport in
-`pdef_sub_pair`; prove these two first. If one batch cannot hold all,
-split as (e3c2d1) unit, identity and Π, and (e3c2d2) Σ and the
-theorem.
+premises of `⟨γ, a⟩_A` with `z.1 = B[f]`.
+
+(e3c2d) was split 2026-10-28 into (e3c2d1), unit, identity and Π, and
+(e3c2d2), Σ and the theorem. (e3c2d1) landed 2026-10-28 as
+`TypeTheory/CwFSoundUnitId` (`pdef_pcheck_inv`, `pdef_ty_eq`,
+`pdef_ty_eq_inv`, `sound_te_unit` to `sound_me_eq_uip`) and
+`CwFSoundPi` (`pdef_sub_weak`: the value of `rs_weak γ A` at
+`sext t (B[f])` is `(sext u B; cwf_weaken M f B)` by definition of
+both, the `pdef_sub_pair` path being `(ty_subst_comp ...)^`;
+`pdef_ty_pi`, `pdef_ty_pi_inv`, `pdef_tm_lam`, `pdef_tm_unlam`,
+`sound_te_pi` to `sound_me_lam_sub`). For (e3c2d2), in a file
+`CwFSoundSigma` and the theorem in one after it: the value of
+`rs_inst Γ a A` at `t`, for `a` the term `(B; x)`, is
+`(sext t B; cwf_inst M x)` along `(ty_subst_id Ty B)^`, as
+`CwFWeaken`'s `cwf_inst` is defined; `me_pair_sub` and `te_sig_sub`
+take `pdef_sub_weak` with `CwFSigma`'s `sig_ty_subst` and
+`sig_pair_subst` (over `sig_tm_pairs_subst`). Then
+`Fixpoint sound_ctx ... with sound_ty ... with sound_sub ... with
+sound_tm`, each constructor sent to its `sound_<rule>` on the
+recursive calls.
+
+Pitfalls met: give `pdef_unique` its values, `(x := Za)`, where a
+hypothesis's value is a projection such as `(Za; x).1`, or the path
+destructs into a term and later steps fail to unify; and give a
+`TmAt` value written as a pair its type, `(... : TmOf M t)`, since
+`_` there is not solved from the components.
 
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),

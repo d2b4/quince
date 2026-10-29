@@ -185,6 +185,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFInterp.v` | original over `CwFCalculus`, `CwFTelescope` and the structures of `CwFUnit`, `CwFIdentity`, `CwFPi`, `CwFSigma` [185] |
 | `theories/TypeTheory/CwFSound.v` | original over `CwFInterp` [186] |
 | `theories/TypeTheory/CwFSoundSub.v` | original over `CwFSound`, `CwFWeaken` and `NaturalModelCwF` [186] |
+| `theories/TypeTheory/CwFSoundUnitId.v` | original over `CwFSoundSub` and the structures of `CwFUnit`, `CwFIdentity` [187] |
+| `theories/TypeTheory/CwFSoundPi.v` | original over `CwFSoundSub`, `CwFWeaken` and the structure of `CwFPi` [187] |
 | `theories/TypeTheory/PresheafTypes.v` | original over `Categories/Presheaf` and `Elements` [116] |
 | `theories/TypeTheory/PresheafTerms.v` | original over `PresheafTypes` [117] |
 | `theories/TypeTheory/PresheafCwF.v` | original over `CwF` and `PresheafTerms` [118] |
@@ -452,3 +454,4 @@ Notes:
 184. (the same calculus, annotated: `λ_A(b)`, `λ⁻¹_B(c)`, `⟨a, b⟩_B`, `fst_{A,B} c` and `snd_{A,B} c`, so that each raw term determines its type, for the partial interpretation of row (e3c2b); the paper's raw syntax (p. 32) has no Π or Σ, and the annotations are this repository's; the term model's classes take members of the annotations too; 2026-10-28)
 185. (Hofmann, "Syntax and semantics of dependent types" (1997), Theorem 3.35, as the map row cites it, not read for this batch: the partial interpretation of raw syntax by recursion on it; here at semantic telescopes rather than objects, with terms inferring their types; 2026-10-28)
 186. (Hofmann, "Syntax and semantics of dependent types" (1997), Theorem 3.35, as the map row cites it, not read for this batch: soundness of the partial interpretation by induction on derivations; here one closure lemma per rule of a category with families, each from one equation of the cwf, with no substitution lemma, explicit substitution making each conversion rule one equation; the assembled theorem waits for the type formers' rules, row (e3c2d); 2026-10-28)
+187. (Hofmann, "Syntax and semantics of dependent types" (1997), Theorem 3.35, as the map row cites it, not read for this batch: soundness of the partial interpretation, for the rules of the unit, extensional identity and Π types; one closure lemma per rule, each from one equation of the structure, the weakening `γ⁺` having `cwf_weaken` as its value by definition; 2026-10-28)

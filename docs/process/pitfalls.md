@@ -607,6 +607,12 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Other tactics
 
+- `destruct (lemma h h')` on a path `x = y` substitutes nothing useful
+  when an end is a projection such as `(Za; x).1`, the type of a
+  hypothesis obtained from an intro pattern, and later terms fail to
+  unify `Za` with `B`. Give the ends, `pose proof (pdef_unique (x :=
+  Za) (y := B) h h') as e; destruct e`, so both are variables
+  (2026-10-28, `TypeTheory/CwFSoundUnitId`).
 - In `pdef_pbind h (pdef_pbind h' (pdef_pret _))` over a `pbind`
   whose continuation is an evar, the `_` of `pdef_pret` was solved by
   the last value in scope (a type `B`), not by the value the
