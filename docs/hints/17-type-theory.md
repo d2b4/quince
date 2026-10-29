@@ -503,6 +503,18 @@ hs_ob c` and `e_l0 a : El (l0 a) <~> El0 a`. The universe type is
 `hs_unchar_subst` follows from `hs_char_subst` and `hs_classify`'s two
 inverse laws, with no new path of codes.
 
+**(b) split** on 2026-10-29 into (b1), restricted contexts and partial
+elements, and (b2), semantic Glue. **(b1) landed** the same day as
+`TypeTheory/PresheafCofType`. Its route differs from the proposed
+`psh_restrict` above: `Γ, φ` is the comprehension of a type `[φ]`
+(`psh_cof_ty`, codes `cofc b` for `b = true`), so `T` over `Γ, φ` is a
+type of the model and Glue's partial elements `[φ] → T` are
+`PresheafPi`'s Π-type (`psh_partial_ty`), with substitution from
+`psh_pi_ty_subst`. For (b2), first prove that where `cof_at φ (c; ρ)` holds
+the fibre of `[φ] → T` at `ρ` is equivalent to `T` at `(ρ; x)`, by
+evaluation at the identity: the strictness `if` needs it. Then `gl_map`
+goes from `T` to `A` along `psh_restrict_incl`, natural in elements.
+
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et
