@@ -207,20 +207,6 @@ maintain status columns. Pitfalls met while proving are in
   A.1.5` in `Measure/MeasureUnique` both declared `A`. Skip text inside
   `(* ... *)` before matching keywords; until then, reflow such a
   comment so the keyword does not start its line.
-- 2026-10-24: the order of `[0, ∞]` is total, but its lemmas live in
-  integration files: `Measure/SimpleRep.ennreal_not_le` (`~ a ≤ b`
-  gives `b ≤ a`) and its special case
-  `IntegralAE.ennreal_le_of_not_le`. `Measure/HahnKolmogorov` imports
-  `SimpleRep` for the first. A review of section 13 should record it
-  as a defect, the fix one lemma in `Measure/ExtendedReal` that both
-  uses take.
-- 2026-10-24: `LebesgueVecInvariant.lebesgue_vec_translate` and
-  `lebesgue_vec_permute` relate two strictly ordered universe instances
-  (docs/process/pitfalls.md, Universes), so neither can be used with
-  both sides at one instance. Proving them with the map's measurability
-  read through `LinearChange.measurable_vec_map_change`, as
-  `LinearElementary.lebesgue_vec_permute_inst` is, would lift that and
-  make `lebesgue_vec_permute_inst` redundant.
 - 2026-10-28: MDP's Sample complexity (b5c3b), theorem 3's `ln N`
   factor for adaptive algorithms, is blocked: no source read proves it
   (docs/hints/15-mdp.md, "Next, (b5c3b)"), and the missing step, a

@@ -37,7 +37,7 @@ headers cite the hint as their route's record.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-29, when Glue types (c2a) landed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-29, when the section 13 review recorded S13-8 to S13-10. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -854,7 +854,79 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None is open.
+Found by the third section 13 review (2026-10-29).
+
+- **S13-8. `[0, ∞]` arithmetic is stated in the files that use it,
+  twice in places.** S13-7 moved the finiteness facts; the order and
+  arithmetic of `ennreal` and `of_real` are still scattered.
+  `Measure/SigmaFiniteWeight`'s `sum_range_ennreal_le` is
+  `ExtendedSeries`' `sum_range_mono`, the same statement;
+  `IntegralAE`'s `ennreal_le_of_not_le` is the case `b = inl t` of
+  `SimpleRep`'s `ennreal_not_le` (the order is total), which
+  `HahnKolmogorov` imports `SimpleRep` for (backlog line of
+  2026-10-24); `LebesgueHalfLine`'s `ennreal_le_of_le_plus` and
+  `HahnKolmogorov`'s `ennreal_le_of_le_plus_eps` are one fact, the
+  second proved from the first. Elsewhere, one each: `SimpleIntegral`'s
+  right-hand laws `ennreal_plus_zero_r`, `ennreal_mult_zero_r`,
+  `ennreal_mult_one_r`, `ennreal_mult_plus_distr_r`; `ExtendedScaling`'s
+  `ennreal_mult_le_compat_l`; `MeasurePlus`' `ennreal_plus_swap`,
+  `ennreal_plus_eq_zero_l`, `_r` and `sum_range_ennreal_plus`;
+  `MeasureScale`'s `sum_range_ennreal_mult_l`, `of_real_one` and
+  `of_real_inv_cancel`; `SimpleFunction`'s `of_real_zero`; `SimpleRep`'s
+  `of_real_nonpos`; `IntegralAE`'s `of_real_eq_zero` and
+  `ennreal_mult_pos_zero`; `ExtendedIncreasing`'s `of_real_le_reflect`
+  and `of_real_inj`; `MeasurableExtended`'s `of_real_le_iff`;
+  `RadonNikodymUnique`'s `ennreal_plus_cancel_r`;
+  `HahnKolmogorovUnique`'s `ennreal_eq_of_le_plus`; `IntervalApprox`'s
+  `ennreal_le_cancel_fin`; `HahnKolmogorov`'s `ennreal_plus_eps_not_le`.
+  Fixing it gains one place to find `[0, ∞]` facts, so the next
+  integration file does not prove a fourth copy, and takes
+  `HahnKolmogorov` under the line guideline (262 lines). Builds on it:
+  every integration file of section 13, and section 6's conditional
+  expectations. Fix: a new `Measure/ExtendedArith` over `ExtendedSeries`
+  takes the lemmas listed, each with only the section hypotheses it
+  needs; `sum_range_ennreal_le` and `ennreal_le_of_not_le` are deleted
+  for `sum_range_mono` and `ennreal_not_le`, and one statement of
+  "below `a` plus every `ε > 0`" stays, the other derived where it is
+  used or deleted; the files above import the new module in their place.
+
+- **S13-9. Three section 13 files over the line guideline split by
+  subject.** `Measure/LebesgueDecompositionFinite` (322 lines): section
+  1, the density `nu W = ∫_W g / (1 - g) dmu` through the test
+  functions `vn_test`, `vn_left`, `vn_right`, and section 2, the
+  decomposition. `StepFunction` (300): section 2's `power_rind_mult`,
+  `power_plus_le` and `islp_of_rind_bound` are `Lᵖ` bounds by a multiple
+  of an indicator, used by `SimpleStep`, `StepDense` and
+  `TranslateContinuous`, not facts about step functions. `MeasurableReal`
+  (276): section 4, constants into any σ-algebra and finite sums, added
+  by the S6-23 fix outside the file's `Real` section. Fixing it brings
+  the three under 250 lines with one subject each. Builds on it:
+  `RadonNikodym` and `RadonNikodymUnique`; the density rows of `Lᵖ`;
+  seven files that use `MeasurableReal`'s section 4. Fix: move
+  `LebesgueDecompositionFinite`'s section 1 to a new
+  `Measure/VonNeumannDensity`, `StepFunction`'s section 2 to a new
+  `Measure/LpIndicatorBound`, and `MeasurableReal`'s section 4 to a new
+  `Measure/MeasurableConst`, each with an Example and a ledger row,
+  statements unchanged. `Tent` (275, the tent and its sums, one route)
+  and `ExtendedSeries` (261) are one subject each and stay.
+
+- **S13-10. Permutation invariance of `λⁿ` is proved twice.**
+  `Measure/LebesgueVecInvariant`'s `lebesgue_vec_permute` reads the
+  map's measurability at a universe instance strictly ordered against the
+  measure's, so it cannot be used with both sides at one instance;
+  `LinearElementary`'s `lebesgue_vec_permute_inst` proves it again with
+  measurability read through `LinearChange`'s
+  `measurable_vec_map_change`, and `LinearElementary` uses only the
+  second. `lebesgue_vec_translate` has the same restriction (backlog
+  line of 2026-10-24). Fixing it gains one statement of each invariance,
+  usable at one instance. Builds on it: `LinearElementary`,
+  `LinearUpper`, `LinearIntegral`, and the integral forms
+  `lintegral_lebesgue_vec_permute`, `integral_lebesgue_vec_permute` and
+  their translation forms. Fix: prove `lebesgue_vec_permute` and
+  `lebesgue_vec_translate` the way `lebesgue_vec_permute_inst` is proved
+  (moving them below `LinearChange` if the import requires it, within
+  the layer), delete `lebesgue_vec_permute_inst` for
+  `lebesgue_vec_permute`, and keep the integral forms' statements.
 
 S12-13, a finding of the fourth review of section 12 (2026-10-29), was
 fixed on 2026-10-29: the Connectedness (a) row no longer defers
