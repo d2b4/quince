@@ -660,6 +660,16 @@ the class of `rt_univ` (a plain class, as `tunit`), `El` chosen by
 `rm_cunit`, `rm_cpi`, `rm_csig`; each rule's premise `u = true` is
 `idpath`.
 
+(e3c4c3) landed 2026-10-28 as `TypeTheory/CwFTermUniv` (`tuniv`,
+`tuniv_tm_sub` for `t[s]` moved along `tuniv_sub`, `tel`, `tel_sub`,
+`term_univ_str`; `tcunit`, `tel_cunit`, `term_univ_unit`) and
+`CwFTermUnivCodes` (`pin_tuniv_weaken`: `univ_weaken` has the member
+`rs_weak γ (rt_el a)`; `tcpi`, `tcsig`, their `tel_` and `_sub` lemmas,
+`term_univ_pi`, `term_univ_sigma`). Both files are at `true` only, in a
+section over `Univalence` alone. Every proof is the pattern of
+`CwFTermPi`: members by `pin_exists` or `tsub_rep`, well-formedness by
+`tm_wf_at`, the context premise of `te_el` by `tm_eq_ctx`.
+
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),
 pp. 40–41 (text); the statements typechecked at `05b6a89`.
