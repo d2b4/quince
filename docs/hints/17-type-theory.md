@@ -305,6 +305,35 @@ it to the Π predicate with the hypotheses of `path_red_pi_pred`, so
 `red_weaken_pt` now a lemma of `ReducibilityPi`. `pres_pi_ty` and
 `pres_pi_lam` of `red_proj` are `idpath`.
 
+**(d4) split** on 2026-10-29 into (d4a) the coercion map, (d4b) the
+extension, (d4c) the fibre path and (d4d) uniformity and the
+`EquivStr` (Cohen et al., section 7.1, p. 15, read rendered). The
+source proves `transpⁱ E` an equivalence by contractible fibres and
+Lemma 7; `EquivStr` (c1) asks instead for the extension directly, and
+every composite here has a total cap, so nothing is composed on a
+sieve. Write `s = ρ γ`, `s' = ρ' γ`, `w = coe^{s→s'}`, and take `b` in
+`E(s')`, `a` on `ψ` in `E(s)` and `ω` on `ψ` from `w a` (`j = 0`) to `b`
+(`j = 1`). (1) `ω̃(j) := fill^{1→j}_{E(s')} b [ψ ↦ ω]`, total, `ω̃(1) =
+b`, `ω` on `ψ`. (2) `Q(i, j) := fill^{s'→i}_E ω̃(j) [ψ ∧ j = 0 ↦
+coe^{s→i} a]` over the two-dimensional line, the cap agreeing since
+`ω(0) = w a`. (3) `a' := Q(s, 0)`, which is `coe^{s→s} a = a` on `ψ`.
+(4) `ω'(j) := comp^{s→s'}_E Q(s, j) [ψ ↦ Q(·, j), j = 0 ↦ coe^{s→·} a',
+j = 1 ↦ Q(·, 1)]`, the three tubes joined by `KanJoin`; on `ψ ∧ j = 0`
+they agree because `a' = a` there and coercion is uniform. Then `ω'(0)
+= w a'`, `ω'(1) = Q(s', 1) = b` and `ω' = Q(s', ·) = ω` on `ψ`. `Q(·, 1)`
+needs no `j = 1` face in its tube: the `j = 0` tube is empty there.
+**(d4a) landed** the same day as `TypeTheory/LineEnds` (`CtxLine`,
+`DimEnd`, `cl_end_at`, `cl_end`, `cl_ty`, `cl_kan`) and `CoeMap`
+(`kan_coe_fill_elv`, `coe_at`, `coe_at_natural`, `coe_map`). The line
+is a map `ℓ : Γ(n) → Δ(n + 1)` with natural ends, not a type over `Γ ×
+I`, because (d5) needs the line `f ↦ cube_lift f` from `y[n], φ` to
+`y[n + 1], φ wk`. Naturality of `coe_map` is a chain of values:
+`kan_coe_fill_elv` moves to the restricted line, then
+`kan_coe_fill_uniform`, `elv_pfam` along `dim_inst_restrict`, and the
+filler's own naturality. Bind each presheaf of these files as an
+argument: declared by `Context`, every statement mentioning two of them
+took about 5 s (pitfalls, "Universes").
+
 **Checked against.** Altenkirch, Hofmann and Streicher (1995), p. 1
 (rendered); Fiore (2002), pp. 1, 9, 10 (rendered; its text layer
 does not extract); Coquand, arXiv 1810.09367v1, pp. 5–7 (text, source
@@ -805,6 +834,35 @@ with `fib_point_comp_elv` along `Q : fib_mor (x id) (Tρ) = T(ρ · x id)`
 (naturality of `T`) and its first tube taken as the second moved along
 `ap pr1 Q`. (d4), the equivalence from a line of types, needs (c1)
 only; (e) needs (d3b).
+
+**(d4) split** on 2026-10-29 into (d4a) the coercion map, (d4b) the
+extension, (d4c) the fibre path and (d4d) uniformity and the
+`EquivStr` (Cohen et al., section 7.1, p. 15, read rendered). The
+source proves `transpⁱ E` an equivalence by contractible fibres and
+Lemma 7; `EquivStr` (c1) asks instead for the extension directly, and
+every composite here has a total cap, so nothing is composed on a
+sieve. Write `s = ρ γ`, `s' = ρ' γ`, `w = coe^{s→s'}`, and take `b` in
+`E(s')`, `a` on `ψ` in `E(s)` and `ω` on `ψ` from `w a` (`j = 0`) to `b`
+(`j = 1`). (1) `ω̃(j) := fill^{1→j}_{E(s')} b [ψ ↦ ω]`, total, `ω̃(1) =
+b`, `ω` on `ψ`. (2) `Q(i, j) := fill^{s'→i}_E ω̃(j) [ψ ∧ j = 0 ↦
+coe^{s→i} a]` over the two-dimensional line, the cap agreeing since
+`ω(0) = w a`. (3) `a' := Q(s, 0)`, which is `coe^{s→s} a = a` on `ψ`.
+(4) `ω'(j) := comp^{s→s'}_E Q(s, j) [ψ ↦ Q(·, j), j = 0 ↦ coe^{s→·} a',
+j = 1 ↦ Q(·, 1)]`, the three tubes joined by `KanJoin`; on `ψ ∧ j = 0`
+they agree because `a' = a` there and coercion is uniform. Then `ω'(0)
+= w a'`, `ω'(1) = Q(s', 1) = b` and `ω' = Q(s', ·) = ω` on `ψ`. `Q(·, 1)`
+needs no `j = 1` face in its tube: the `j = 0` tube is empty there.
+**(d4a) landed** the same day as `TypeTheory/LineEnds` (`CtxLine`,
+`DimEnd`, `cl_end_at`, `cl_end`, `cl_ty`, `cl_kan`) and `CoeMap`
+(`kan_coe_fill_elv`, `coe_at`, `coe_at_natural`, `coe_map`). The line
+is a map `ℓ : Γ(n) → Δ(n + 1)` with natural ends, not a type over `Γ ×
+I`, because (d5) needs the line `f ↦ cube_lift f` from `y[n], φ` to
+`y[n + 1], φ wk`. Naturality of `coe_map` is a chain of values:
+`kan_coe_fill_elv` moves to the restricted line, then
+`kan_coe_fill_uniform`, `elv_pfam` along `dim_inst_restrict`, and the
+filler's own naturality. Bind each presheaf of these files as an
+argument: declared by `Context`, every statement mentioning two of them
+took about 5 s (pitfalls, "Universes").
 
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the

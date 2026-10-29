@@ -398,6 +398,13 @@ entry when the tool is fixed so that the trap is gone.
   application in one definition and refer to the constant afterwards
   (2026-10-29).
 
+- Two presheaves declared in a section by `Context {Γ Δ : Psh}` (one
+  command or two) took about 5 s to compare: `Check Γ = Δ` and `Check
+  NatTrans Γ Δ` each took 4.8 s, and a file of six declarations using
+  both did not build in 120 s. With `Γ Δ` binders of each declaration
+  the same file built in under a second (2026-10-29,
+  `TypeTheory/LineEnds`).
+
 ## Instance search
 
 - `Could not find an instance for "FiniteType.Finite (Fin n)"` at
