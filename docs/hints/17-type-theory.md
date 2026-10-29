@@ -602,6 +602,22 @@ and get a natural family from it. For Glue, `w` is over `Restr Γ φ`: a
 generalised element of `Γ` lifts there only on the sieve where `φ`
 holds along it, so (c2) and (c3) need that sieve and the lift first.
 
+**(c2) split** on 2026-10-29 into (c2a), the pieces weak glueing needs,
+and (c2b), weak glueing. **(c2a) landed** the same day as
+`TypeTheory/GlueUnglueNat` (`unglue_mor_at`, `unglue_map`, `cof_sieve`,
+`glue_fam_val`) and `GlueFamPartial` (`glue_mor_at_true`,
+`glue_fam_tm`, `glue_fam_partial`, `glue_fam_partial_eval`,
+`glue_fam_partial_mor`). For (c2b), state the fibre data as Glue
+families, not `T` families over `Restr Γ φ`: on `cof_sieve φ xn` a
+Glue family is `T`'s (`glue_fam_val`), and `w` of it is `unglue`
+(`pfam_map (unglue_map w)`), so `t : PFam (glue_ty w) x (cof_sieve φ
+xn)` and a tube `ω` over `wk x` on that sieve from `unglue t` to `b`.
+The output at `f` is `t` where `φ` holds at `x f`, else `gp_in` of
+`glue_fam_partial f`, the composite `com^{1→0}` in `A` (tube
+`pfam_join` of `ω` and `unglue g`), and the equation from
+`kan_comp_tube` at `z = 0`; its naturality goes by cases on `φ` at
+both points, with `glue_fam_partial_mor` where it fails at both.
+
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et

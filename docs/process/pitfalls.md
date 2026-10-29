@@ -944,3 +944,13 @@ entry when the tool is fixed so that the trap is gone.
   `cpsh_mor_elem` from the goal, it picks the outer `cpsh_mor` of a
   precomposed presheaf; pass them explicitly (2026-10-29,
   `TypeTheory/PresheafUniverse`, `PresheafUniverseClassify`).
+- A code built as `(El_pshpic _ _)^-1` of a Π-term written inline with
+  `unshelve eexists` cannot be rewritten with `eisretr` after
+  `unfold`: a restriction proof by `change` to `psh_pi_restr`, then
+  `unfold` and `rewrite !eisretr`, hung the build, and its `unfold`
+  and `rewrite` step ran coq-lsp out of memory (4 GB). Define the
+  Π-term on its own (`glue_fam_tm`), the code as `(El_pshpic _ _)^-1`
+  of it, and use `eisretr _ (glue_fam_tm f)` through `ap`, never
+  unfolding the code (2026-10-29, `TypeTheory/GlueFamPartial`). For
+  `elv_transport`, pass the family (`fun r => cpsh_ob T (L; r)`):
+  left as `_`, unification picks the total-space family and fails.
