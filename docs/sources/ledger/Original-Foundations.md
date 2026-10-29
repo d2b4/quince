@@ -199,11 +199,11 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFTermInterpLaws.v` | original over `CwFTermInterpSub` and `CwFTermModel` [190], [208] |
 | `theories/TypeTheory/CwFTermMor.v` | original over `CwFTermInterpLaws` and `CwFMorphism` [190], [208] |
 | `theories/TypeTheory/CwFMorUnitId.v` | original over `CwFMorphism`, `CwFUnit` and `CwFIdentity` [191] |
-| `theories/TypeTheory/CwFTermMorUnitId.v` | original over `CwFTermMor`, `CwFMorUnitId` and `CwFTermUnitId` [191] |
+| `theories/TypeTheory/CwFTermMorUnitId.v` | original over `CwFTermMor`, `CwFMorUnitId` and `CwFTermUnitId` [191], [212] |
 | `theories/TypeTheory/CwFMorPi.v` | original over `CwFMorphism` and `CwFPi` [192] |
-| `theories/TypeTheory/CwFTermMorPi.v` | original over `CwFTermMor`, `CwFMorPi` and `CwFTermLam` [192] |
+| `theories/TypeTheory/CwFTermMorPi.v` | original over `CwFTermMor`, `CwFMorPi` and `CwFTermLam` [192], [212] |
 | `theories/TypeTheory/CwFMorSigma.v` | original over `CwFMorphism`, `CwFMorPi`, `CwFTransport`, `CwFWeaken` and `CwFSigma` [193] |
-| `theories/TypeTheory/CwFTermMorSigma.v` | original over `CwFTermMor`, `CwFMorSigma` and `CwFTermProj` [193] |
+| `theories/TypeTheory/CwFTermMorSigma.v` | original over `CwFTermMor`, `CwFMorSigma` and `CwFTermProj` [193], [212] |
 | `theories/TypeTheory/CwFTermMorUniv.v` | original over `CwFTermMor`, `CwFMorUniv`, `CwFMorUnivCodes`, `CwFValueUniv` and `CwFTermUniv` [209] |
 | `theories/TypeTheory/CwFTermMorUnivCodes.v` | original over `CwFTermMorUniv`, `CwFTermInterpLaws` and `CwFTermUnivCodes` [209] |
 | `theories/TypeTheory/CwFMorAgree.v` | original over `CwFMorphism`, `CwFTransport`, `CwFMorUnitId` and `CwFMorSigma` [194] |
@@ -223,6 +223,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFTermUniqueUniv.v` | original over `CwFTermUnique` and `CwFTermAgreeUniv` [211] |
 | `theories/TypeTheory/CwFMorPath.v` | original over `CwFMorAgree` and `Categories/FunctorPath` [199] |
 | `theories/TypeTheory/CwFTermContr.v` | original over `CwFTermInitial` and `CwFMorPath` [199] |
+| `theories/TypeTheory/CwFTermInitialUniv.v` | original over `CwFTermUniqueUniv`, `CwFTermMorUniv`, `CwFTermMorUnivCodes` and `CwFMorPath`, mirroring `CwFTermContr` [212] |
 | `theories/TypeTheory/CwFMorUniv.v` | original over `CwFMorphism` and `CwFUniverse` [200] |
 | `theories/TypeTheory/CwFMorAgreeUniv.v` | original over `CwFMorAgree`, `CwFMorUniv` and `CwFUniverse` [200] |
 | `theories/TypeTheory/CwFMorUnivCodes.v` | original over `CwFMorUniv`, `CwFUniverseCodes` and `CwFUniverseSigma` [201] |
@@ -521,3 +522,4 @@ Notes:
 209. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43, as notes 191-193, with Hofmann, "Syntax and semantics of dependent types" (1997), section 2.1.6, pages 12-13, as note 202; here the strict morphism of note 208 at `true` preserves the universe, `El` and the codes of the unit, Π and Σ on the nose, in the sense of notes 200 and 201, each by the value of the partial interpretation at a member compared with the values of note 206; neither source states it; 2026-10-28)
 210. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43, as notes 196-198, with Hofmann, "Syntax and semantics of dependent types" (1997), section 2.1.6, pages 12-13, as note 202; here the agreement at members of notes 196-198 holds at either value of the universe flag, and at `true` the universe, `El` and the codes of the unit, Π and Σ agree where their parts do, for two strict morphisms preserving the universe and the codes in the sense of notes 200 and 201; neither source states it; 2026-10-28)
 211. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43, as note 198, with Hofmann, "Syntax and semantics of dependent types" (1997), section 2.1.6, pages 12-13, as note 202; here the uniqueness of note 198 holds at either value of the universe flag, the universe rules going to the closure of note 210 under their premise `u = true`, and at `true` two strict morphisms preserving the structures, the universe and its codes agree at every class; neither source states it; 2026-10-28)
+212. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43, as notes 191-193 and 199, with Hofmann, "Syntax and semantics of dependent types" (1997), section 2.1.6, pages 12-13, as note 202; here the preservation of notes 191-193 holds at either value of the universe flag, and at `true` the strict morphism of note 208 preserving the structures, the universe and its codes (note 209) is, by note 211, the centre of a contractible type of such morphisms; neither source states it; 2026-10-28)

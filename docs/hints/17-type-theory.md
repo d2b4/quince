@@ -786,6 +786,17 @@ names as notations), then pass `term_cwf_mor_univ` with
 `term_cwf_mor_pres_univ` and the code lemmas of `CwFTermMorUniv` and
 `CwFTermMorUnivCodes` to `term_cwf_mor_agree_univ`, as
 `CwFTermInitial` does at `false`.
+(e3c4e4b) landed 2026-10-28: `CwFTermMorUnitId`, `CwFTermMorPi` and
+`CwFTermMorSigma` are sections over `V`, `u`, `wu` (`term_cwf_mor_base_u`
+to `term_cwf_mor_sigma_u`, and `transport_pdef_tm_u` over `V`), with the
+old names as notations at `false` and `pnone`. `CwFTermInitialUniv`
+collects the preservation at `true` as `PreservesTermUnivStr` (the five
+structures and `PreservesTermUniv`, a Σ over `PreservesUniv` of the three
+code preservations), with `term_cwf_mor_univ_preserves`, then
+`term_cwf_mor_unique_univ`, `term_cwf_mor_univ_path` and
+`term_cwf_univ_initial`, the contractibility, as `CwFTermContr` does at
+`false`. Each preservation is a proposition by the instances of
+`CwFMorPath`, `CwFMorUniv` and `CwFMorUnivCodes`.
 
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),
