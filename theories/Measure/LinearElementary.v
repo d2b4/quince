@@ -8,10 +8,9 @@
     after swapping the coordinates [k] and [n], the clearing of the last
     column: upper triangular, with ones on the diagonal. Both have
     [|det| = 1]. Permutation invariance is Measure/
-    LebesgueVecInvariant's [lebesgue_vec_permute] proved again with the
-    map's measurability read through LinearChange's
-    [measurable_vec_map_change], so that it holds with both sides at one
-    universe instance, as the induction over the factors needs.
+    LebesgueVecInvariant's [lebesgue_vec_permute], which holds with both
+    sides at one universe instance, as the induction over the factors
+    needs.
     Example: a switch of a coordinate with itself is the identity.
 
     Original; Tao, *An Introduction to Measure Theory* (2011, preliminary
@@ -54,21 +53,6 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. Permutations and switches *)
 
-(** Measure/LebesgueVecInvariant's [lebesgue_vec_permute], with both
-    sides at one universe instance. *)
-Theorem lebesgue_vec_permute_inst `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (n : nat)
-  (e : Fin n <~> Fin n) (E : (Fin n -> R) -> HProp) (mE : is_measurable E)
-  : lebesgue_vec n (preimage (fun x : Fin n -> R => fun i => x (e i)) E) = lebesgue_vec n E.
-Proof.
-  refine (measure_vec_unique n (epushforward (fun x : Fin n -> R => fun i => x (e i))
-                                  (lebesgue_vec n)) (IsMeasure0 := ismeasure_epushforward (fun x : Fin n -> R => fun i => x (e i)) (lebesgue_vec n)
-        (IsMeasure0 := ismeasure_lebesgue_vec n)
-        (IsMeasurableMap0 := measurable_vec_map_change _ _ _ (measurable_vec_permute n e))) _ E mE).
-  intros a b hab. unfold epushforward. rewrite vec_permute_box.
-  rewrite (lebesgue_vec_box n _ _ (fun j => hab (e^-1 j))), (lebesgue_vec_box n _ _ hab).
-  apply ap. exact (prod_fin_equiv n e^-1 (fun i => b i - a i)).
-Qed.
-
 Lemma switch_row_matrix_refl `{Funext} (n : nat) (r : Fin n)
   : switch_row_matrix (R := R) r r = identity_matrix n.
 Proof.
@@ -91,7 +75,7 @@ Proof.
     exact (ap10 (matrix_apply_identity x) (swap r1 r2 i)). }
   change (lebesgue_vec n (preimage (fun x : Fin n -> R => matrix_apply (switch_row_matrix r1 r2) x) E)
           = lebesgue_vec n E).
-  rewrite p. exact (lebesgue_vec_permute_inst n (swap r1 r2) E mE).
+  rewrite p. exact (lebesgue_vec_permute n (swap r1 r2) E mE).
 Qed.
 
 (** * 2. Clearings *)
@@ -135,12 +119,12 @@ Proof.
   rewrite p.
   pose proof (measurable_vec_permute n.+1 t _ mE) as m1.
   pose proof (measurable_vec_map_change _ _ _ (measurable_matrix_apply n.+1 (clear_matrix (fun i => c (t i)) fin_last)) _ m1) as m2.
-  refine (lebesgue_vec_permute_inst n.+1 t _ m2 @ _).
+  refine (lebesgue_vec_permute n.+1 t _ m2 @ _).
   refine (lebesgue_vec_upper n.+1 _ uC dC _ m1 @ _).
   rewrite (det_clear_matrix _ _ hc), (Rabs_pos_eq 1 (Rlt_le_incl _ _ Rlt_0_1)).
   assert (e1 : @paths R (/ 1) 1) by (field_paths; exact (neq_not_Req _ _ R1_neq_R0)).
   rewrite e1, of_real_one, ennreal_mult_one_l.
-  exact (lebesgue_vec_permute_inst n.+1 t E mE).
+  exact (lebesgue_vec_permute n.+1 t E mE).
 Qed.
 
 (** * 3. Products of switches and clearings *)

@@ -37,7 +37,7 @@ headers cite the hint as their route's record.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-29, when S13-9 was fixed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-29, when S13-10 was fixed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -854,25 +854,16 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-Found by the third section 13 review (2026-10-29).
+None is open.
 
-- **S13-10. Permutation invariance of `λⁿ` is proved twice.**
-  `Measure/LebesgueVecInvariant`'s `lebesgue_vec_permute` reads the
-  map's measurability at a universe instance strictly ordered against the
-  measure's, so it cannot be used with both sides at one instance;
-  `LinearElementary`'s `lebesgue_vec_permute_inst` proves it again with
-  measurability read through `LinearChange`'s
-  `measurable_vec_map_change`, and `LinearElementary` uses only the
-  second. `lebesgue_vec_translate` has the same restriction (backlog
-  line of 2026-10-24). Fixing it gains one statement of each invariance,
-  usable at one instance. Builds on it: `LinearElementary`,
-  `LinearUpper`, `LinearIntegral`, and the integral forms
-  `lintegral_lebesgue_vec_permute`, `integral_lebesgue_vec_permute` and
-  their translation forms. Fix: prove `lebesgue_vec_permute` and
-  `lebesgue_vec_translate` the way `lebesgue_vec_permute_inst` is proved
-  (moving them below `LinearChange` if the import requires it, within
-  the layer), delete `lebesgue_vec_permute_inst` for
-  `lebesgue_vec_permute`, and keep the integral forms' statements.
+S13-10, a finding of the third review of section 13 (2026-10-29), was
+fixed on 2026-10-29: `Measure/LebesgueVecInvariant`'s
+`lebesgue_vec_translate` and `lebesgue_vec_permute` read the map's
+measurability through `measurable_vec_map_change`, moved with
+`measurable_vec_change` from `LinearChange` to `VecSigma`, so both
+sides of each sit at one universe instance; `LinearElementary`'s
+`lebesgue_vec_permute_inst` is gone for `lebesgue_vec_permute`.
+Statements unchanged.
 
 S13-9, a finding of the third review of section 13 (2026-10-29), was
 fixed on 2026-10-29: `Measure/VonNeumannDensity` holds von Neumann's

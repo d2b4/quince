@@ -10,8 +10,12 @@
     rectangle of the first [n] coordinates' box and the last closed
     interval. Boxes are not measurable by induction on [n] through
     [vec_unsnoc]: the hypothesis and the step land at different
-    universes, so the meet is taken in one σ-algebra. Examples: the σ-algebra at a subset, a cylinder at a
-    coordinate, [vec_unsnoc] of a vector.
+    universes, so the meet is taken in one σ-algebra. Measurability of
+    a set, or of a map between vector spaces, read at one universe
+    instance of the resized σ-algebra gives it at another
+    ([measurable_vec_change], [measurable_vec_map_change]). Examples:
+    the σ-algebra at a subset, a cylinder at a coordinate,
+    [vec_unsnoc] of a vector.
 
     Original, as SequenceSigma is for sequences; Tao, *An Introduction
     to Measure Theory* (2011), Exercise 1.2.22 and Example 1.7.13, for
@@ -21,7 +25,8 @@
     1. Cylinders and the σ-algebra
     2. The last coordinate
     3. Boxes
-    4. Examples
+    4. Measurability at another universe instance
+    5. Examples
 
     Layer: Measure.
     Dependencies: SigmaAlgebra, SigmaGenerated, MeasurableMap, Borel,
@@ -166,7 +171,37 @@ Section Vectors.
 
 End Vectors.
 
-(** * 4. Examples *)
+(** * 4. Measurability at another universe instance
+
+    Outside the section: a section variable would fix the universes of
+    [LEM] for both lemmas, and the change of instance is their point. *)
+
+(** Measurability on [Fin n -> R] read at another universe instance: the
+    resized σ-algebra contains the cylinders, so it contains every set
+    they generate. *)
+Lemma measurable_vec_change `{Univalence} `{ExcludedMiddle} (n : nat)
+  (E : (Fin n -> R) -> HProp) (h : measurable_vec n E)
+  : measurable_vec n E.
+Proof.
+  pose proof (fst (measurable_vec_iff n E) h) as g.
+  refine (generated_least _ _ E g). intros V [i [U [mU p]]]. destruct p.
+  exact (measurable_vec_coord n i U mU).
+Qed.
+
+(** A measurable map between vector spaces read at other universe
+    instances of the two σ-algebras. [measurable_into_vec] gives a map
+    whose source sits above its target; through this lemma a pushforward
+    of [lebesgue_vec n] is a measure at the instance of [lebesgue_vec n]
+    itself, and the invariance theorems built on it hold with both sides
+    at one instance. *)
+Lemma measurable_vec_map_change `{Univalence} `{ExcludedMiddle} (m n : nat)
+  (f : (Fin m -> R) -> (Fin n -> R)) (h : IsMeasurableMap f)
+  : IsMeasurableMap f.
+Proof.
+  intros E mE. exact (measurable_vec_change _ _ (h E (measurable_vec_change _ _ mE))).
+Qed.
+
+(** * 5. Examples *)
 
 Example vec_generated_at (n : nat) (E : (Fin n -> R) -> HProp)
   : vec_generated n E = measurable_generated is_vec_cylinder E := idpath.

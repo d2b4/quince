@@ -1,9 +1,6 @@
 (** Toward the linear change of variables on [R]ⁿ: the pieces that hold
     without an induction on the dimension. A matrix acts measurably on
     [Fin n -> R], each coordinate a sum of scaled coordinates;
-    measurability of a set of vectors, or of a map between vector
-    spaces, read at one universe instance of the resized σ-algebra gives
-    it at another ([measurable_vec_change], [measurable_vec_map_change]);
     the measure of a set in [R]ⁿ⁺¹ is the integral over the last
     coordinate of the measures of its sections (Cavalieri's principle,
     [lebesgue_vec_sections]); and the integral of a non-negative
@@ -73,31 +70,6 @@ Example vec_scale_last_last {n : nat} (c : R) (x : Fin n.+1 -> R)
     with [vec_snoc]. *)
 
 (** * 1. Measurability on [Fin n -> R] *)
-
-(** Measurability on [Fin n -> R] read at another universe instance: the
-    resized σ-algebra contains the cylinders, so it contains every set
-    they generate. *)
-Lemma measurable_vec_change `{Univalence} `{ExcludedMiddle} (n : nat)
-  (E : (Fin n -> R) -> HProp) (h : measurable_vec n E)
-  : measurable_vec n E.
-Proof.
-  pose proof (fst (measurable_vec_iff n E) h) as g.
-  refine (generated_least _ _ E g). intros V [i [U [mU p]]]. destruct p.
-  exact (measurable_vec_coord n i U mU).
-Qed.
-
-(** A measurable map between vector spaces read at other universe
-    instances of the two σ-algebras. [measurable_into_vec] gives a map
-    whose source sits above its target; through this lemma a pushforward
-    of [lebesgue_vec n] is a measure at the instance of [lebesgue_vec n]
-    itself, and the invariance theorems built on it hold with both sides
-    at one instance. *)
-Lemma measurable_vec_map_change `{Univalence} `{ExcludedMiddle} (m n : nat)
-  (f : (Fin m -> R) -> (Fin n -> R)) (h : IsMeasurableMap f)
-  : IsMeasurableMap f.
-Proof.
-  intros E mE. exact (measurable_vec_change _ _ (h E (measurable_vec_change _ _ mE))).
-Qed.
 
 (** A linear form [x ↦ Σ aₗ xₗ] is measurable, a sum of coordinates
     scaled. An induction on [n] through [vec_unsnoc] and the product

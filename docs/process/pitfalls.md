@@ -309,16 +309,16 @@ entry when the tool is fixed so that the trap is gone.
   directly fails with a type mismatch between terms that print the
   same, and every instance printed differs only by fresh universes, so
   the search for a pinned universe finds nothing. Convert the hypothesis
-  with `LinearChange.measurable_vec_change` (2026-10-24, Integration on
+  with `VecSigma.measurable_vec_change` (2026-10-24, Integration on
   `R`ⁿ (a4c)).
 - A map into `Fin n -> R` proved measurable by `measurable_into_vec`
   has its source σ-algebra above its target, so an invariance theorem
   proved by pushing `lebesgue_vec` along it, as `LebesgueVecInvariant`'s
-  are, relates two strictly ordered instances and cannot be used with
+  were until 2026-10-29, relates two strictly ordered instances and cannot be used with
   both sides at one instance; an induction that chains such theorems
   then fails. Read the map's measurability through
-  `LinearChange.measurable_vec_map_change`, as
-  `LinearElementary.lebesgue_vec_permute_inst` does. A map proved
+  `VecSigma.measurable_vec_map_change`, as
+  `LebesgueVecInvariant.lebesgue_vec_permute` does. A map proved
   measurable through the product σ-algebra on `(Fin n -> R) * R` also
   fixes the Borel universe of its preimages to that of `R`; sum
   coordinates over one source instead (`measurable_sum_fin_real`)

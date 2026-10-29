@@ -7,8 +7,11 @@
     has the same side lengths, by [prod_fin_equiv] for the permutation.
     So the image of [lebesgue_vec n] gives every box its volume, and is
     [lebesgue_vec n] on the measurable sets by Measure/VecBoxUnique's
-    [measure_vec_unique]. The integrals follow by Measure/
-    ChangeOfVariables and Measure/MeasureAgree.
+    [measure_vec_unique]. The map's measurability is read through
+    VecSigma's [measurable_vec_map_change], so that the image is a
+    measure at the instance of [lebesgue_vec n] and the two sides of
+    each invariance sit at one universe instance. The integrals follow
+    by Measure/ChangeOfVariables and Measure/MeasureAgree.
 
     Original; Tao, *An Introduction to Measure Theory* (2011),
     Exercise 1.2.21 (the case of a translation or a permutation matrix,
@@ -85,18 +88,30 @@ Section LebesgueVecInvariant.
       split; linarith.
   Qed.
 
-  Theorem lebesgue_vec_translate (n : nat) (v : Fin n -> R) (E : (Fin n -> R) -> HProp)
-    (mE : is_measurable E)
-    : lebesgue_vec n (preimage (vec_shift v) E) = lebesgue_vec n E.
-  Proof.
-    pose proof (ismeasure_lebesgue_vec n).
-    pose proof (ismeasure_epushforward (vec_shift v) (lebesgue_vec n)).
-    refine (measure_vec_unique n (epushforward (vec_shift v) (lebesgue_vec n)) _ E mE).
-    intros a b hab. unfold epushforward. rewrite vec_shift_box.
-    assert (hab' : forall i, a i + v i ≤ b i + v i) by (intros i; pose proof (hab i); linarith).
-    rewrite (lebesgue_vec_box n _ _ hab'), (lebesgue_vec_box n _ _ hab).
-    apply ap, ap, path_forall. intros i. ring_paths.
-  Qed.
+End LebesgueVecInvariant.
+
+(** Outside a section, with [Univalence], [ExcludedMiddle] and
+    [HasTrChoice 0 nat] as its own arguments, as is
+    [lebesgue_vec_permute], in the form Measure/LinearElementary's
+    induction over the factors uses. *)
+Theorem lebesgue_vec_translate `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (n : nat)
+  (v : Fin n -> R) (E : (Fin n -> R) -> HProp) (mE : is_measurable E)
+  : lebesgue_vec n (preimage (vec_shift v) E) = lebesgue_vec n E.
+Proof.
+  refine (measure_vec_unique n (epushforward (vec_shift v) (lebesgue_vec n))
+            (IsMeasure0 := ismeasure_epushforward (vec_shift v) (lebesgue_vec n)
+               (IsMeasure0 := ismeasure_lebesgue_vec n)
+               (IsMeasurableMap0 := measurable_vec_map_change _ _ _ (measurable_vec_shift n v)))
+            _ E mE).
+  intros a b hab. unfold epushforward. rewrite vec_shift_box.
+  assert (hab' : forall i, a i + v i ≤ b i + v i) by (intros i; pose proof (hab i); linarith).
+  rewrite (lebesgue_vec_box n _ _ hab'), (lebesgue_vec_box n _ _ hab).
+  apply ap, ap, path_forall. intros i. ring_paths.
+Qed.
+
+Section TranslateIntegral.
+
+  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
 
   Theorem lintegral_lebesgue_vec_translate (n : nat) (v : Fin n -> R)
     (f : (Fin n -> R) -> ennreal) `{!IsMeasurableMap f}
@@ -116,7 +131,13 @@ Section LebesgueVecInvariant.
     exact (integral_agree _ _ (lebesgue_vec_translate n v) f).
   Qed.
 
-  (** * 3. Permutations of the coordinates *)
+End TranslateIntegral.
+
+(** * 3. Permutations of the coordinates *)
+
+Section Permute.
+
+  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
 
   Global Instance measurable_vec_permute (n : nat) (e : Fin n <~> Fin n)
     : IsMeasurableMap (fun x : Fin n -> R => fun i => x (e i)).
@@ -131,18 +152,26 @@ Section LebesgueVecInvariant.
     - intros i. pose proof (w (e i)) as h. cbn in h. rewrite (eissect e i) in h. exact h.
   Qed.
 
-  Theorem lebesgue_vec_permute (n : nat) (e : Fin n <~> Fin n) (E : (Fin n -> R) -> HProp)
-    (mE : is_measurable E)
-    : lebesgue_vec n (preimage (fun x : Fin n -> R => fun i => x (e i)) E) = lebesgue_vec n E.
-  Proof.
-    pose proof (ismeasure_lebesgue_vec n).
-    pose proof (ismeasure_epushforward (fun x : Fin n -> R => fun i => x (e i)) (lebesgue_vec n)).
-    refine (measure_vec_unique n (epushforward (fun x : Fin n -> R => fun i => x (e i))
-                                    (lebesgue_vec n)) _ E mE).
-    intros a b hab. unfold epushforward. rewrite vec_permute_box.
-    rewrite (lebesgue_vec_box n _ _ (fun j => hab (e^-1 j))), (lebesgue_vec_box n _ _ hab).
-    apply ap. exact (prod_fin_equiv n e^-1 (fun i => b i - a i)).
-  Qed.
+End Permute.
+
+Theorem lebesgue_vec_permute `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} (n : nat)
+  (e : Fin n <~> Fin n) (E : (Fin n -> R) -> HProp) (mE : is_measurable E)
+  : lebesgue_vec n (preimage (fun x : Fin n -> R => fun i => x (e i)) E) = lebesgue_vec n E.
+Proof.
+  refine (measure_vec_unique n (epushforward (fun x : Fin n -> R => fun i => x (e i))
+                                  (lebesgue_vec n))
+            (IsMeasure0 := ismeasure_epushforward (fun x : Fin n -> R => fun i => x (e i))
+               (lebesgue_vec n) (IsMeasure0 := ismeasure_lebesgue_vec n)
+               (IsMeasurableMap0 := measurable_vec_map_change _ _ _ (measurable_vec_permute n e)))
+            _ E mE).
+  intros a b hab. unfold epushforward. rewrite vec_permute_box.
+  rewrite (lebesgue_vec_box n _ _ (fun j => hab (e^-1 j))), (lebesgue_vec_box n _ _ hab).
+  apply ap. exact (prod_fin_equiv n e^-1 (fun i => b i - a i)).
+Qed.
+
+Section PermuteIntegral.
+
+  Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
 
   Theorem lintegral_lebesgue_vec_permute (n : nat) (e : Fin n <~> Fin n)
     (f : (Fin n -> R) -> ennreal) `{!IsMeasurableMap f}
@@ -164,4 +193,4 @@ Section LebesgueVecInvariant.
     exact (integral_agree _ _ (lebesgue_vec_permute n e) f).
   Qed.
 
-End LebesgueVecInvariant.
+End PermuteIntegral.
