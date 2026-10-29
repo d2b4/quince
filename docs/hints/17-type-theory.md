@@ -618,6 +618,31 @@ The output at `f` is `t` where `φ` holds at `x f`, else `gp_in` of
 `kan_comp_tube` at `z = 0`; its naturality goes by cases on `φ` at
 both points, with `glue_fam_partial_mor` where it fails at both.
 
+**(c2b) split** on 2026-10-29 into (c2b1), the composite in `A`, and
+(c2b2), the Glue element. **(c2b1) landed** the same day as
+`TypeTheory/KanCapRead` (`cap_read`, a cap of `x ∘ wk` read over `x` at
+`⟨f, s/z⟩`, `cap_read_agree`, `cap_read_uniform`, `pfam_join_elv`) and
+`GlueWeakBase` (`wg_tube`, `wg_cap`, `wg_comp`, `wg_base`, `wg_base_g`,
+`wg_base_t`, `wg_base_uniform`). Its inputs are `xn`, `b`, `ψ`, `g`
+with `gb : PAgree (pfam_map (unglue_map w) g) b`, `t` on `cof_sieve φ
+xn`, `ω` with `IsFibrePath (unglue_map w) b t ω`, and `gω`, `ω` constant
+at `unglue g` on `ψ`; (c2b2) adds `PAgree g t`. For (c2b2), take at `f`
+`glue_in w (m; x m f) (glue_fam_partial f) (wg_base f) q`: no case split,
+since `glue_in` at `φ = 1` is `partial_eval` of the partial element,
+which `glue_fam_partial_eval` makes `t`'s value. `q` is an equation of
+Π-terms (`path_pshtm` under `El_pshpic`): at `(L, g, y)` the left is `w`
+of `t` at `g f`, which `wg_base_t` makes `wg_base (g f)`, and the right
+`partial_of_el`'s `cpsh_mor A (g; idpath) (wg_base f)`, which is
+`wg_base (g f)` by naturality. Naturality wants a lemma `glue_mor_at` of
+`glue_in_at`, by cases: `φ` at both ends by `psh_pi_app_nat`
+(`KanPiApp`), only at the end by `gp_t_in`, at neither by `path_gp_in`.
+Agreement with `g` where `φ` fails: `gp_eta`, then `path_gp_in` with the
+partial elements equal pointwise (`g`'s restriction along `g0` is `g` at
+`g0 f`, which is `t` there by `PAgree g t`) and `gp_y` from `gb` and
+`wg_base_g`. Uniformity from `wg_base_uniform` and `glue_fam_partial`'s
+values. Declare the problem's variables in one `Context` command
+(pitfalls, "Universes").
+
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et

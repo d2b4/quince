@@ -132,6 +132,18 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Universes
 
+- In a section, a `Context` mentioning `glue_ty w` (section 17) in a
+  command after the one declaring `w` took about 106 seconds to
+  elaborate, each time; in the same `Context` command as `w`, or with `w`
+  as a binder of the definition, it took 0.04 seconds. Declare `w` and
+  every variable whose type mentions `glue_ty w` in one `Context`
+  command, as `GlueFamPartial` and `GlueWeakBase` do; then a `KanStr A`
+  declared there also stops fixing `kan_comp`'s universes against a later
+  definition's (2026-10-29, `TypeTheory/GlueWeakBase`).
+- `KanCapRead.cap_read`'s argument is a `PFam` with two universes
+  identified, and `kan_comp`'s `Cap` over section variables does not fit
+  it. Pass the composite through `pfam_mono (fun _ _ p => p)`, which
+  retypes it (2026-10-29, `GlueWeakBase.wg_base`).
 - A measurability proof of a map `R → R` must be built where it is
   used, by `borel_continuous_R` (target a universe above the source),
   not `measurable_real_continuous` and not one hypothesis shared
