@@ -1325,8 +1325,8 @@ Coquand and Huber (2014), p. 109 (text). The statements typechecked at
 6. The axioms. ax2 is `interval_end_ne`; ax5–ax8 are the cofibration
    operations of step 1 with their pullback laws. ax1 holds by Orton
    and Pitts's Theorem 8.2 if the Cartesian cube category is cosifted.
-   It is, because its opposite has finite coproducts; that step is
-   from memory, not from a source read here. Angiuli et al. (p. 433)
+   It is: "any category with finite products trivially has this
+   property" (p. 27, read in the rendered PDF). Angiuli et al. (p. 433)
    replace the connection axioms ax3 and ax4 with the axiom that the
    diagonal `r = r'` is a cofibration, which step 1 provides.
 
@@ -1603,7 +1603,12 @@ its ends are the composite at `path_point f` followed by
 restricted along `cube_lift h` up to the line
 (`cube_lift (cube_lift h) · π = π · cube_lift h`), so uniformity is
 `kan_comp_uniform` with `kan_comp_shift`, as for Σ; (f) the Orton–Pitts axioms checked,
-ax1 through cosiftedness (one batch).
+ax1 through cosiftedness (one batch; landed 2026-10-29 as
+`TypeTheory/CubeAxioms`: `ds_complemented` and `ds_connected` for ax1,
+proved directly by whether the identity is in the sieve, since
+`y[n] × I` is `y[n + 1]`; `ds_faces_disjoint` for ax2; the family
+`DFam`, `ds_dand`, `ds_holds_dand`, `ds_dand_total` and `ds_pull_dand`
+for ax7; ax9 is left to the Glue row).
 
 **Checked against.** Bezem, Coquand and Huber (2014), pp. 109–120
 (text), Theorems 4–7 checked by `grep`; Cohen et al., arXiv 1611.02108v1, pp. 7, 19–21 (text) and the
