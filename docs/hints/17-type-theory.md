@@ -890,7 +890,7 @@ Definition exponential_presheaf (A B : presheaf_precategory K)
   : Exponential presheaf_binproducts A B.
 Definition cartesian_closed_presheaf : CartesianClosed (presheaf_precategory K).
 
-(* (c) simply typed NbE, over B : HSet with DecidablePaths B; T := stype_hset B *)
+(* (c) simply typed NbE, over B : HSet; T := stype_hset B *)
 Inductive ne : list T -> T -> Type :=
 | ne_var {Γ : list T} {A : T} : fvar Γ A -> ne Γ A
 | ne_app {Γ : list T} {A A' : T} : ne Γ (tarr A A') -> nf Γ A -> ne Γ A'
@@ -977,6 +977,22 @@ curries, and `cartesian_closed_presheaf` uses `terminal_presheaf` and
 `isbinproduct_presheaf` is opaque, `bp_map` of presheaves does not
 compute; `bp_map_presheaf` gives it pointwise. `exp_lam` of
 `exponential_presheaf` computes (`exp_lam_presheaf`).
+(c) was split on 2026-10-29 into (c1), the normal forms, and (c2),
+the evaluation. (c1) landed the same day in `TypeTheory/SimpleNormal`:
+the mutual inductives `ne` and `nf` as sketched above, `ne_emb` and
+`nf_emb`, `ne_ren` and `nf_ren` with `_ext`, `_id`, `_ren` and
+`ne_emb_ren`/`nf_emb_ren` (embedding commutes with renaming), the
+erasure `ne_tree`/`nf_tree` to `Binding`'s `LamTree` through
+`fvar_index`, and `decidablepaths_nf`, `decidablepaths_ne`,
+`ishset_nf`, `ishset_ne`. No `DecidablePaths B` is needed: neutral
+terms infer their type (`ne_tree_inj` returns the path of types), so
+erasure is injective over any set of base types. `stype_encode` is in
+`SimpleTypes`. For (c2), the semantic arrow type should hold natural
+families (as `exp_presheaf`), so that `eval` is natural in the
+environment and η is sound; `Sem` must be a set, which the base case
+`ne Γ (tbase b)` now is. Renamings as functions (`Ren`) compose
+definitionally, so the functor laws of the arrow case reduce to the
+naturality proof, a proposition.
 
 **Checked against.** Altenkirch, Hofmann and Streicher (1995), p. 1
 (rendered); Fiore (2002), pp. 1, 9, 10 (rendered; its text layer

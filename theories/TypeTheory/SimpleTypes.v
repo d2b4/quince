@@ -65,6 +65,12 @@ Section Code.
        | tarr _ _, tbase _ => fun c => Empty_rec c
        end.
 
+  (** The code of a path: of two arrows, codes of their sources and targets. *)
+  Definition stype_encode {A A' : stype B} (q : A = A') : stype_code A A'
+    := transport (stype_code A) q (stype_code_refl A).
+
+  Example stype_encode_base (b : B) : stype_encode (idpath (tbase b)) = idpath := idpath.
+
   Global Instance ishprop_stype_code `{IsHSet B} (A A' : stype B) : IsHProp (stype_code A A').
   Proof.
     revert A'. induction A as [b | A1 IH1 A2 IH2]; intros [b' | A1' A2']; cbn; exact _.
