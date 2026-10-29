@@ -1246,7 +1246,9 @@ normal form. (b2) landed 2026-10-29 as `TypeTheory/DeMorganBool` and
 two valuations, `v` of the names and `w` of their reversals, so that
 reversal is `(v, w) ↦ ¬ t(¬ w, ¬ v)` and the substitution laws hold up
 to `negb (negb b) = b`.
-(b3) proves the disjunctive normal form; (c) the universal property: one batch, optional.
+(b3) landed 2026-10-29 as `TypeTheory/LatticeTerm`, by Shannon's
+expansion on the last name rather than the disjunctive normal form, since
+it is a structural recursion on `n` that computes; (c) the universal property: one batch, optional.
 
 **Checked against.** Buchholtz and Morehouse, arXiv 1701.08189v2,
 pp. 5–10 (source and text) and the rendered p. 6; Angiuli et al., MSCS
