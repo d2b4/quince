@@ -21,8 +21,8 @@
 
     Layer: LinearAlgebra.
     Dependencies: LinearMap, Echelon, ClearColumn, RowSwitch,
-    Elimination, BackSubstitution, Invertible; Algebra FreeModule,
-    Matrix, MatrixRing, CRingTactic; Hierarchy List, FinSets, FinNat,
+    Elimination, BackSubstitution, Invertible; Combinatorics ListSum;
+    Algebra FreeModule, Matrix, MatrixRing, CRingTactic; Hierarchy List, FinSets, FinNat,
     Operations,
     Notations, Monoid, Ring, Field; HoTT Basics, Types, Spaces.Nat.
 
@@ -30,6 +30,7 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets FinNat Operations Notations Monoid Ring Field.
+From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import FreeModule Matrix MatrixRing CRingTactic.
 From Quince.LinearAlgebra Require Import LinearMap Echelon ClearColumn RowSwitch Elimination
   BackSubstitution Invertible.
@@ -53,8 +54,9 @@ Section ElementaryFactor.
        | E :: l => (is_switch_or_clear E * all_switch_or_clear l)%type
        end.
 
+  (** The product of a list in [MatrixRing]'s ring of square matrices. *)
   Definition matrix_product {n : nat} (l : list (matrix (R := F) n n)) : matrix (R := F) n n
-    := fold_right matrix_mult (identity_matrix n) l.
+    := list_prod l.
 
   Example matrix_product_cons {n : nat} (E : matrix (R := F) n n) (l : list (matrix n n))
     : matrix_product (E :: l) = matrix_mult E (matrix_product l) := idpath.
@@ -66,13 +68,7 @@ Section ElementaryFactor.
 
   Lemma matrix_product_app {n : nat} (l1 l2 : list (matrix (R := F) n n))
     : matrix_product (app l1 l2) = matrix_mult (matrix_product l1) (matrix_product l2).
-  Proof.
-    induction l1 as [| E l1 IH].
-    - exact (matrix_mult_identity_l _)^.
-    - change (matrix_mult E (matrix_product (app l1 l2))
-              = matrix_mult (matrix_mult E (matrix_product l1)) (matrix_product l2)).
-      rewrite IH. exact (matrix_mult_assoc _ _ _).
-  Qed.
+  Proof. exact (fold_list_app (op := mult_matrix n) l1 l2). Qed.
 
   Lemma all_switch_or_clear_app {n : nat} (l1 l2 : list (matrix (R := F) n n))
     (a1 : all_switch_or_clear l1) (a2 : all_switch_or_clear l2)

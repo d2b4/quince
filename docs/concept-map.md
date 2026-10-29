@@ -817,20 +817,12 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S11-10** (review of section 9, 2026-10-29). The product of a list
-  of square matrices is a fold beside `Combinatorics/ListSum`'s:
-  `LinearAlgebra/ElementaryFactor`'s `matrix_product` is
-  `fold_right matrix_mult (identity_matrix n)`, which is `list_prod`
-  in `Algebra/MatrixRing`'s ring of matrices (`mult_matrix`,
-  `one_matrix`), and `matrix_product_app` re-proves `fold_list_app`
-  for it. Fixing it gains the list lemmas of `ListSum` for products
-  of matrices and removes one definition and one induction;
-  `ElementaryFactor`'s factorisation of an invertible matrix and
-  `Measure/LinearElementary` (31 uses together) build on it. Fix, one
-  batch: define `matrix_product` as `list_prod` (or replace it by
-  `list_prod` at `matrix n n`), prove `matrix_product_app` by
-  `fold_list_app` at `isring_matrix`'s monoid, and keep the name if
-  `Measure/LinearElementary` reads better with it.
+S11-10, a finding of the review of section 9 (2026-10-29), was fixed
+on 2026-10-29: `LinearAlgebra/ElementaryFactor`'s `matrix_product` is
+now `Combinatorics/ListSum`'s `list_prod` in `Algebra/MatrixRing`'s
+ring of matrices, and `matrix_product_app` is `fold_list_app` at that
+ring's multiplicative monoid. The name is kept for its 31 uses in
+`ElementaryFactor` and `Measure/LinearElementary`, which are unchanged.
 
 S15-11, a finding of the review of section 9 (2026-10-29), was fixed
 on 2026-10-29: the dot product on `Fin n -> R` is stated once, as
