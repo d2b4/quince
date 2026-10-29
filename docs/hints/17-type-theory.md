@@ -1026,6 +1026,28 @@ renamed substitution), `nbe_sound` (property (2)), `nbe_complete`,
 `decidablepaths_qtm`. The row's remaining sub-nodes are (d) and (e);
 product and unit types, which Fiore's free cartesian closed category
 needs, remain outside every row.
+(d) was split on 2026-10-29 into (d1) contexts, types and terms,
+(d2) comprehension and the projection, and (d3) Π; (d1) landed the
+same day in `TypeTheory/Reducibility`, after Coquand's section 3
+(p. 4, rendered). Over `M : CwF C` and `(U, El)`: `cwf_global` (`hom 1
+Γ`, acting by `cat_comp g s`), `red_ctx := glue_cat cwf_global` with
+`red_sq m y : ξ (f y) = cat_comp (η y) s`; `RedTy G` pairs `A : Ty Γ`
+with `forall x, Tm (1; A[ξ x]) -> U`, and `red_ty_fmor m` reads the
+predicate along `red_ty_sq` (`ty_subst_comp` and the square);
+`RedTm G T` pairs `a : Tm (Γ; A)` with `forall x, El (T.2 x
+(a[ξ x]))`, and `red_tm_sub` moves the witness by `transport El (ap
+_ (red_tm_sq ...))`. Every equation of closed terms goes through
+total terms (`path_tm_total`, `total_transport_fwd`,
+`total_tm_fmor_comp`), and every equation of witnesses through
+`transport El` along paths of codes, which are all equal since `U` is
+a set (`transport_el_path`, `transport_el_three`); a family `fun t =>
+El (F t)` does not match `El ?u` in Ltac, so the witnesses are
+transported along `El` itself from the start. For (d2): the
+comprehension of `(X, Γ, ξ)` by `(A, P)` is `({x : X & {t : Tm (1;
+A[ξ x]) & El (P x t)}}, Γ.A, (x, t, _) ↦ cwf_pair (ξ x) t)`, with `p`
+`(pr1, cwf_p)` (square by `cwf_p_pair`) and `q` `(cwf_q, witness)`
+(`cwf_q_pair`); the equivalence of `cwf_ext_equiv` pairs a
+substitution with a term in both parts.
 
 **Checked against.** Altenkirch, Hofmann and Streicher (1995), p. 1
 (rendered); Fiore (2002), pp. 1, 9, 10 (rendered; its text layer

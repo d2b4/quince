@@ -612,6 +612,13 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Other tactics
 
+- Over a universe `El : U -> HSet`, a goal's `El u` is the coercion
+  `trunctype_type (El u)`, so an Ltac pattern `transport (fun t => El
+  (@?F t)) ?p ?w` does not match it, and `transport_compose` with `F`
+  left to unification fails as well. Transport witnesses along `El`
+  itself, `transport El (ap F p) w`, from the definition on; then
+  chains of them close by `transport_pp El` and irrelevance of paths
+  in `U` (2026-10-29, `TypeTheory/Reducibility`).
 - A mutual inductive declared in a section over `Context {u : Bool}`
   takes `u` implicitly on its families as well as its constructors, so
   `CtxEqU false Γ Γ'` fails with "false has type Bool while it is
