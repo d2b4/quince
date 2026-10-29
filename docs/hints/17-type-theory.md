@@ -495,11 +495,41 @@ the record `PreservesSigma`, `preserves_sig_fst`) and
 `term_cwf_mor_sigma`). In `term_cwf_mor_pair`, name the continuation
 of `rt_sig`'s bind with `pose (k := ..)` and `change` the goal to it;
 the term of `b` moves to its checked type by `path_sigma' _
-(cm_inst_ty F a B) idpath`. For (e3c3c): a record bundling
-`PreservesBase`, `PreservesUnit`, `PreservesId`, `PreservesPi` and
-`PreservesSigma`, and for any `G` with them, `cm_fun G X = cm_fun
-term_cwf_mor X` by induction on members of `X`'s class, as in the
-proposed shape above.
+(cm_inst_ty F a B) idpath`. 
+
+(e3c3c) split 2026-10-28 into (e3c3c1), (e3c3c2) and (e3c3c3). The
+proof compares any two structure-preserving morphisms `G1 G2` from the
+term model, not `G` against the partial interpretation, so it never
+opens `CwFInterp`. Uniqueness assumes `IsHSet (cat_ob C)`: the paper's
+category of cwfs has "small cwfs" (p. 10). The point is the base case:
+`PreservesBase` gives `G1 o` and `G2 o` along the specific paths
+`cm_empty`, so they agree along any other path `G1 1 = G2 1` only when
+that path is the same one. With the target's objects a set, each
+agreement predicate quantifies over every path of contexts and is a
+proposition. (e3c3c1) landed 2026-10-28 as `TypeTheory/CwFMorAgree`
+(`AgreeTy`, `AgreeTot`, `AgreeSub`, `agree_empty`, `agree_ext`,
+`agree_id`, `agree_comp`, `agree_bang`, `agree_ty_sub`,
+`agree_tot_sub`, `agree_base`) and `CwFMorAgreeExt` (`cm_p_ext`,
+`cm_q_ext`, `agree_p`, `agree_q`, `agree_ext_hom`; terms agree with
+their types, as `total_tm_ob`). Each proof first fixes the path with
+`destruct (path_ishprop (agree_ext eX hA) e)`, then moves it through
+`ext_path_p`, `ext_path_q` or `path_cwf_ext`.
+
+For (e3c3c2), one lemma per former in the same style: `PreservesPi`
+gives `G (Π A B)` with `cm_ty_ext B`, the transport along `cm_ext`. So
+`AgreeTy` of `B` at `agree_ext eX hA` gives `ext_path` of `cm_ty_ext`.
+Prove `transport e (pi_ty P A B) = pi_ty P (transport e A)
+(transport (ext_path ..) B)` by `destruct`. The unit's and identity's
+terms agree with no hypothesis: `preserves_unit_tt`,
+`preserves_id_refl`.
+
+For (e3c3c3), take motives on members, as `CwFSoundness` does on
+telescopes. `CtxEq Γ Γ'` gives `CIn X Γ -> G1 X = G2 X`. `TyEq Γ A A'`
+gives `CIn X Γ -> PIn T A -> AgreeTy T`, and similarly for
+substitutions and terms. Write one closure lemma per rule, building
+classes from derivations with `pcl` and the `pin_*` lemmas, and then a
+mutual `Fixpoint`. `term_cwf_mor` meets the hypotheses by
+`term_cwf_mor_base`, `_unit`, `_id`, `_pi` and `_sigma`.
 
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),
