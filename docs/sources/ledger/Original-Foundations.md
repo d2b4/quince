@@ -213,6 +213,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFTermAgreeCtx.v` | original over `CwFTermAgree` and `CwFCalculusBoundary` [198] |
 | `theories/TypeTheory/CwFTermUnique.v` | original over `CwFTermAgreeSub`, `CwFTermAgreeUnitId`, `CwFTermAgreePi`, `CwFTermAgreeSigma` and `CwFTermAgreeCtx`, mirroring `CwFSoundness` [198] |
 | `theories/TypeTheory/CwFTermInitial.v` | original over `CwFTermUnique`, `CwFTermMorUnitId`, `CwFTermMorPi` and `CwFTermMorSigma` [198] |
+| `theories/TypeTheory/CwFMorPath.v` | original over `CwFMorAgree` and `Categories/FunctorPath` [199] |
+| `theories/TypeTheory/CwFTermContr.v` | original over `CwFTermInitial` and `CwFMorPath` [199] |
 | `theories/TypeTheory/PresheafTypes.v` | original over `Categories/Presheaf` and `Elements` [116] |
 | `theories/TypeTheory/PresheafTerms.v` | original over `PresheafTypes` [117] |
 | `theories/TypeTheory/PresheafCwF.v` | original over `CwF` and `PresheafTerms` [118] |
@@ -492,3 +494,4 @@ Notes:
 196. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43, as note 194; here agreement of two strict morphisms from the term model at raw members of classes, the motives of the induction over the judgments, moved along derivable equalities and closed under the operations of a cwf and the base type; 2026-10-28)
 197. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43, as note 194; here the agreement at members of note 196 closed under the unit, identity, Π and Σ types and their terms, for morphisms preserving the term model's structures; 2026-10-28)
 198. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43, as note 194; here the uniqueness half, up to agreement: two strict morphisms from the term model preserving the structures agree at every class of contexts, types, substitutions and terms, by one mutual induction over the judgments whose context motive carries the agreement of every type in the context; every such morphism agrees with `term_cwf_mor`; a path of strict morphisms is row (e3c3c4); 2026-10-28)
+199. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43, as note 194; here the uniqueness half as a path: two strict morphisms into a cwf whose objects form a set are equal when they agree at every object, type, substitution and term, the functors by `path_functor`; preserving each structure is a proposition; so the structure-preserving strict morphisms from the term model form a contractible type centred at `term_cwf_mor`, the term model initial; 2026-10-28)

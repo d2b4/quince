@@ -11,7 +11,8 @@
     with families: unityped, simply typed, dependently typed", arXiv
     1904.00827v2, Theorem 10 (page 43): the term model is initial among
     small cwfs with the structures. Here a morphism is unique up to
-    agreement on every class, not yet up to a path of strict morphisms.
+    agreement on every class; [CwFTermContr] makes the agreement a path
+    of strict morphisms.
 
     Contents:
     1. Initiality up to agreement

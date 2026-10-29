@@ -577,13 +577,17 @@ conversion rules whose right side is a premise's (`me_id`, `me_q_pair`,
 `me_comp`, the β and η rules, `se_p_pair`, `te_unit_sub`) move that
 agreement along `me_sym` of the rule itself.
 
-For (e3c3c4), turn the agreement of `term_cwf_mor_agree` into a path
-`G1 = G2` of `CwFMor`s: the functor part by `path_functor` of
-`Categories/FunctorPath` (its `q` from `AgreeSub`), then `cm_ty` and
-`cm_tm` along it from `AgreeTy` and `AgreeTot`; the remaining fields are
-paths in sets. Then the structure-preserving morphisms from the term
-model form a contractible type, centred at `term_cwf_mor`, provided each
-`Preserves…` is a proposition (`PreservesBase` is a path in a set).
+(e3c3c4) landed 2026-10-28 as `TypeTheory/CwFMorPath` (`path_cwfmor`:
+agreement at every object, type, substitution and term is a path of
+`CwFMor`s, the functor by `path_functor` with its squares from
+`AgreeSub` through `hom_transport_square`; then destructing both records
+and the functor path, `cm_ty` and `cm_tm` by funext and the other fields
+by `path_ishprop`; each `Preserves…` an `IsHProp` instance, the records
+through `issig`) and `CwFTermContr` (`term_cwf_mor_path`,
+`term_cwf_initial`: `Contr` of the strict morphisms with
+`PreservesTermStr`, centred at `term_cwf_mor`). The `AgreeTy` and
+`AgreeTot` hypotheses quantify over every object path, so the proof
+needs only `idpath` after `destruct r`, not `ap_fobj_path_functor`.
 
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),
