@@ -948,7 +948,22 @@ lifted along the face `j = 0`; that map lies on the square's cap face
 which is the fill `ω̃` at the matching map (`cl_genel_face`). The path
 is `coe_fib_comp` read at `i = ρ'`, a composite whose ends coincide, so
 `kan_comp_cap` gives its cap `Q(ρ, ·)`, the same face of the square.
-This route is a suggestion; no step of it was run.
+That route worked. **(d5b) landed** the same day as
+`TypeTheory/CoeSameEnds`: `de_agree_genel` (ends equal at the centre
+of a natural `x` agree at every point), `coe_map_same_at` (by
+`elv_kan_coe_same`), `coe_ext_same` (`end_sect ρ x m g` lifted along
+`j = 0` is `end_sect ρ' (wk x) m (g ∘ d0)`, by `cube_lift_comp`, then
+`coe_square_face` and `id_ext_value`) and `coe_fib_path_same` (the
+membership `end_sect_holds ρ'` moved to the face `de_genel ρ (wk x)`,
+then `kan_comp_cap` and `coe_square_face`), with Examples stating both
+as fields of `coe_equivstr` and `id_equivstr`. The hypothesis is
+pointwise, `de_at ρ (x g) = de_at ρ' (x g)` for every `g`. For (d5c):
+terms of the universe type over `Γ` are maps `Γ → fib_presheaf`
+(`FibUniverse.fib_tm_equiv`), and the elements of `Γ, φ` at `c` are
+the points where `φ` holds (`PresheafCofType.psh_restrict_equiv`); a
+partial element of the universe on a sieve `S` of `[n]` is such a map
+from `y[n], S`, read at each `f` in `S`, and (d2)'s decoding gives the
+type `E` with its Kan structure.
 
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
