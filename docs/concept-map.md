@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-28, when gluing (a) became present. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-29, when the review of section 9 recorded S15-11 and S11-10. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -817,7 +817,38 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None is open.
+- **S15-11** (review of section 9, 2026-10-29). The dot product on
+  `Fin n -> R` is defined twice: `MDP/LinearTDMean`'s `vdot` is
+  `LinearAlgebra/DotProduct`'s `dot` at the reals, the same
+  `sum_fin n (fun j => u j * v j)` over `Algebra/FreeModule`'s `fvec`
+  unfolded (`vdot u v = dot u v` holds by `idpath`). `MDP/FiniteSelect`
+  re-proves facts the dot product already has: `vdot_self_nonneg` is
+  `LinearAlgebra/EuclideanNorm`'s `dot_self_nonneg`, and `vdot_minus_r`
+  follows from `dot_plus_r` and `dot_neg_r`. Fixing it gains one dot
+  product, so the linear TD files get `DotProduct`'s lemmas (symmetry,
+  linearity, `dot_sum_fin_l`, `dot_matrix_apply`) instead of
+  re-proving them; the twelve `MDP/LinearTD*` files and
+  `FiniteSelect` (142 uses) build on `vdot`. Fix, one batch: delete
+  `vdot`, use `dot` in those files with `LinearTDMean` importing
+  `DotProduct` (MDP/ may import LinearAlgebra/, as `DvoretzkyL2`
+  does), drop `vdot_self_nonneg` and `vdot_minus_r` for the
+  `DotProduct` and `EuclideanNorm` lemmas, and restate `vdot_abs_le`,
+  `vdot_step`, `vdot_plus_sq_le` and `vdot_matrix_le` on `dot` under
+  their names with `vdot` replaced by `dot`.
+- **S11-10** (review of section 9, 2026-10-29). The product of a list
+  of square matrices is a fold beside `Combinatorics/ListSum`'s:
+  `LinearAlgebra/ElementaryFactor`'s `matrix_product` is
+  `fold_right matrix_mult (identity_matrix n)`, which is `list_prod`
+  in `Algebra/MatrixRing`'s ring of matrices (`mult_matrix`,
+  `one_matrix`), and `matrix_product_app` re-proves `fold_list_app`
+  for it. Fixing it gains the list lemmas of `ListSum` for products
+  of matrices and removes one definition and one induction;
+  `ElementaryFactor`'s factorisation of an invertible matrix and
+  `Measure/LinearElementary` (31 uses together) build on it. Fix, one
+  batch: define `matrix_product` as `list_prod` (or replace it by
+  `list_prod` at `matrix n n`), prove `matrix_product_app` by
+  `fold_list_app` at `isring_matrix`'s monoid, and keep the name if
+  `Measure/LinearElementary` reads better with it.
 
 S6-25, the third finding of the review of section 6 (2026-10-28), was
 fixed on 2026-10-28: the two files over the line guideline are split
