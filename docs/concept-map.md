@@ -37,7 +37,7 @@ headers cite the hint as their route's record.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-29, when Glue types (d) was split, (d1), (d2) and (d3a) landed, and (d3) was split. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-29, when Glue types (d) and (d3) were split and (d1), (d2), (d3a) and (d3b) landed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -724,9 +724,9 @@ Each node is split into sub-nodes before work starts.
 | Glue types and a univalent universe (d1): the presheaf of small fibrant types `U(I) = FTy₀(y I)`, restricted by substitution along `y f`; its generic small family; the universe as a type, with codes | present | Quince `TypeTheory/FibUniverse` (`fib_presheaf`, `fib_el`, `fib_univ_ty`, `fib_tm_equiv`); original, following Cohen et al., Def. 18, p. 21; needs (a2) and `TypeTheory/KanCwF`; split from (d) 2026-10-29 |
 | Glue types and a univalent universe (d2): decoding, a Kan structure on the generic family read from each element's own, so `El T` is fibrant | present | Quince `TypeTheory/FibDecodeComp` (`fib_el_point`, `fib_line_point`, `fib_comp`), `FibDecode` (`fib_comp_uniform`, `fib_el_kan`, `fib_decode_kan`); original, following Cohen et al., p. 21 (`(El T)ρ = (Tρ) id_I`, "likewise for the composition structure"); needs (d1); split from (d) 2026-10-29 |
 | Glue types and a univalent universe (d3a): codes `⌜A⌝ : Γ → U` of small fibrant types, and `El ⌜A⌝ = A` with Kan structures | present | Quince `TypeTheory/FibCode` (`fib_code`, `fib_code_el`, `fib_code_el_kan`, `fib_el_code`); original, following Cohen et al., p. 21 ("we get its code `⌜A⌝`"; "These operations satisfy `El⌜A⌝ = A` and `⌜El T⌝ = T`"); needs (d2); split from (d3) 2026-10-29 |
-| Glue types and a univalent universe (d3b): `⌜El T⌝ = T` for `T : Γ → U`, Kan structures included | absent | Original, following Cohen et al., p. 21; needs (d3a); split from (d3) 2026-10-29 |
+| Glue types and a univalent universe (d3b): `⌜El T⌝ = T` for `T : Γ → U`, Kan structures included | present | Quince `TypeTheory/FibCodeDecode` (`fib_decode_unchar`, `fib_decode_point_ty`, `fib_decode_point_kan`, `fib_code_decode`); original, following Cohen et al., p. 21 ("These operations satisfy `El⌜A⌝ = A` and `⌜El T⌝ = T`"); needs (d3a); split from (d3) 2026-10-29 |
 | Glue types and a univalent universe (d4): the equivalence structure of transport along a line of fibrant types | absent | Original, following Cohen et al., section 7.1, pp. 15–16 (`equivⁱ E`); needs (c1); split from (d) 2026-10-29 |
-| Glue types and a univalent universe (d5): the Kan structure of the fibrant universe, `compⁱ U [φ ↦ E] A₀ = Glue [φ ↦ (E(i1), equivⁱ E(i/1−i))] A₀` | absent | Original, following Cohen et al., section 7.1, p. 16, and p. 21; Licata, Orton, Pitts, Spitters (FSCD 2018), Thms. 3.1, 5.2; Orton, Pitts (2018), Thm. 8.4; needs (d3), (d4) and (c4b); split from (d) 2026-10-29; [hint](hints/17-type-theory.md) |
+| Glue types and a univalent universe (d5): the Kan structure of the fibrant universe, `compⁱ U [φ ↦ E] A₀ = Glue [φ ↦ (E(i1), equivⁱ E(i/1−i))] A₀` | absent | Original, following Cohen et al., section 7.1, p. 16, and p. 21; Licata, Orton, Pitts, Spitters (FSCD 2018), Thms. 3.1, 5.2; Orton, Pitts (2018), Thm. 8.4; needs (d3b), (d4) and (c4b); split from (d) 2026-10-29; [hint](hints/17-type-theory.md) |
 | Glue types and a univalent universe (e): the line `ua_line` in the fibrant universe from an equivalence, and transport along it | absent | Original, following Orton, Pitts (2018), Thm. 7.3; needs (d3b); split 2026-10-29; [hint](hints/17-type-theory.md) |
 | Glue types and a univalent universe (f): the univalence axiom for the fibrant universe | absent | Original, following Orton, Pitts (2018), Thm. 7.4; Cohen et al., Cor. 10; needs (e) and `TypeTheory/KanPath`; split 2026-10-29; [hint](hints/17-type-theory.md) |
 

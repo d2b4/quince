@@ -1014,3 +1014,11 @@ entry when the tool is fixed so that the trap is gone.
   `Tube` passed to `elv_pfam` as a `PFam` with its code family written
   out (2026-10-29, `TypeTheory/KanAdjust`). A local notation in a file
   may not share the name of a constant the same file declares.
+- `refine (elv_pfam_line _ _ m f h @ _)` against a goal whose
+  transported family is `pfam_push σ E xn (...)` failed to unify even
+  with the path or `(C := E)` given, since the goal's agreement proofs
+  are typed only up to conversion. Bind the path and the family with
+  `match goal with |- elv ((transport _ ?P ?w).1 m f h) = _ => ... end`
+  and pass both; an agreement for `pfam_push` tubes needs a cast `(a :
+  PAgree (A := E) (pfam_push ...) (pfam_push ...))` (2026-10-29,
+  `TypeTheory/FibCode`).

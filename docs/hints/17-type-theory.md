@@ -797,11 +797,14 @@ structure (`kan_transport_elv_fwd`, then `elv_pfam_line`,
 `kan_comp_elv K` with `x m f = fmor Γ f (x id)` from `x`'s naturality
 closes it. Grab the transported family with `match goal with |- elv
 ((transport _ ?P ?w).1 m f h) = _` and pass `P` and `w` explicitly: with
-holes, `refine (elv_pfam_line _ _ m f h @ _)` failed to unify. For
-(d3b), at `ρ` the point of `T ∘ ŷρ ∘ x` is `fib_mor (x id) (T ρ)`, whose
-structure is `kan_subst` of `(T ρ).2` along `y (x id)`, so the same
-comparison applies: first components by `fib_el_point` and
-`hs_char_unchar_at`, Kan structures by values.
+holes, `refine (elv_pfam_line _ _ m f h @ _)` failed to unify. **(d3b) landed**
+the same day as `TypeTheory/FibCodeDecode`: `fib_decode_unchar : El T =
+hs_unchar (fib_fst ∘ T)` as `fib_el_point` was proved, the types by
+`hs_char_unchar_at`, and the Kan structures by the same value chain,
+with `fib_point_comp_elv` along `Q : fib_mor (x id) (Tρ) = T(ρ · x id)`
+(naturality of `T`) and its first tube taken as the second moved along
+`ap pr1 Q`. (d4), the equivalence from a line of types, needs (c1)
+only; (e) needs (d3b).
 
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
