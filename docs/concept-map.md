@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-28, when (e3c1c1) landed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-28, when (e3c1c1) and (e3c1c2) landed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -644,7 +644,7 @@ Each node is split into sub-nodes before work starts.
 | Models of dependent type theory (e3c1b1): the term model's category: derivable contexts, substitutions and types, each up to derivable equality, as set quotients; a precategory with a terminal object, types a presheaf on it | present | Quince `TypeTheory/CwFTermClasses`, `CwFTermCategory`, `CwFTermTypes` (original; Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 6, p. 34); split from (e3c1b) 2026-10-28 |
 | Models of dependent type theory (e3c1b2): the term model's terms and comprehension: terms up to derivable equality, a functor on the elements of types; the category with families with base type `o`; its freeness as a far target | present | Quince `TypeTheory/CwFTermTerms`, `CwFTermModel` (original; Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 6, p. 34); freeness not proved; split from (e3c1b) 2026-10-28 |
 | Models of dependent type theory (e3c1c1): rules for the unit type and extensional identity types added to the calculus; the structures of (d1) on the term model | present | Quince `TypeTheory/CwFCalculus` (the rules), `CwFTermUnitId` (`term_unit_str`, `term_id_str`) (original; Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Definitions 24-25, Theorem 10 (p. 43)); rules written here; [hint](hints/17-type-theory.md) |
-| Models of dependent type theory (e3c1c2): rules for Π added to the calculus; the Π-structure of (d3) on the term model | absent | Original, following Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Definition 28 and Theorem 10 (p. 43); needs (e3c1c1); [hint](hints/17-type-theory.md) |
+| Models of dependent type theory (e3c1c2): rules for Π added to the calculus; the Π-structure of (d3) on the term model | present | Quince `TypeTheory/CwFCalculus` (the rules), `CwFTermPi`, `CwFTermLam` (`term_pi_str`) (original; Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Definition 28, Theorem 10 (p. 43)); rules written here; [hint](hints/17-type-theory.md) |
 | Models of dependent type theory (e3c1c3): rules for Σ added to the calculus; the Σ-structure of (d2) on the term model | absent | Original, following Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Definition 26 and Theorem 10 (p. 43); needs (e3c1c2); [hint](hints/17-type-theory.md) |
 | Models of dependent type theory (e3c2): the partial interpretation of raw syntax into any category with families with those structures; soundness, every derivable judgment defined, equal judgments equal | absent | Original, following Hofmann, "Syntax and semantics of dependent types" (1997), Theorem 3.35; needs (e3c1c3); [hint](hints/17-type-theory.md) |
 | Models of dependent type theory (e3c3): the syntax initial among categories with families with the type formers of (d1) to (d3), as a far target | absent | Original, following Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10 (p. 43); needs (e3c2) and (e3b); [hint](hints/17-type-theory.md) |

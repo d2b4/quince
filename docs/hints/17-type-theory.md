@@ -318,6 +318,20 @@ raw weakening `⟨γ ∘ p_{A[γ]}, q_{A[γ]}⟩_A`. Its class is a member of
 `pin_ttm_transport` and `pin_tq`; check `CwFWeaken.cwf_weaken`'s order
 of composition first.
 
+(e3c1c2) landed 2026-10-28: raw `rt_pi`, `rm_lam`, `rm_unlam` and the
+raw weakening `rs_weak γ A`; rules `te_pi`, `te_pi_sub`, `me_lam`,
+`me_unlam`, `me_pi_beta`, `me_pi_eta`, `me_lam_sub`.
+`TypeTheory/CwFTermPi` has `pin_tweaken` (the class of `rs_weak γ B`
+is a member of `cwf_weaken term_cwf s A`), `tpi` and `tpi_sub`;
+`CwFTermLam` has `tlam`, `tunlam` and `term_pi_str`, with
+`pi_unlam term_cwf term_pi_str c` computing to `tunlam c`. For
+(e3c1c3): Σ with `rm_pair a b`, `rm_fst c`, `rm_snd c`; `snd c` has
+type `B[⟨id, fst c⟩]`, the raw instantiation
+`rs_pair (rs_id Γ) a A`, whose class is a member of
+`cwf_inst term_cwf t` by `pin_tpair`, `pin_tsub_id` and
+`pin_ttm_transport`, as `pin_tweaken` is proved. `sig_pair_subst`
+needs a rule for `pair(a, b)[γ]`.
+
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),
 pp. 40–41 (text); the statements typechecked at `05b6a89`.

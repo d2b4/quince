@@ -10,7 +10,7 @@
     Original, for the rules of Castellan, Clairambault and Dybjer,
     "Categories with families: unityped, simply typed, dependently
     typed", arXiv 1904.00827v2, section 5.1.2 (pages 32-34), as
-    [CwFCalculus] gives them, with the unit and identity rules added
+    [CwFCalculus] gives them, with the unit, identity and Π rules added
     there; the paper states no boundary lemma.
 
     Contents:
@@ -42,6 +42,8 @@ Proof.
     + exact c.
     + exact (fst (sub_eq_ctx _ _ _ _ s)).
     + exact (ty_eq_ctx _ _ _ h).
+    + exact (fst (sub_eq_ctx _ _ _ _ s)).
+    + exact (ty_eq_ctx _ _ _ h1).
     + exact (fst (sub_eq_ctx _ _ _ _ s)).
   - destruct h.
     + exact (sub_eq_ctx _ _ _ _ h1).
@@ -77,6 +79,11 @@ Proof.
   - exact (te_eq (tm_eq_ty _ _ _ _ h) (tm_eq_wf_l h) (tm_eq_wf_l h)).
   - exact (tm_eq_ty _ _ _ _ h1).
   - exact (tm_eq_ty _ _ _ _ h).
+  - exact (te_pi t (tm_eq_ty _ _ _ _ h)).
+  - exact t.
+  - exact (tm_eq_ty _ _ _ _ h).
+  - exact (tm_eq_ty _ _ _ _ h).
+  - exact (te_sub (te_pi t (tm_eq_ty _ _ _ _ h)) s).
 Qed.
 
 Definition sub_eq_dom {Δ γ γ' Γ} (h : SubEq Δ γ γ' Γ) : CtxWf Δ := fst (sub_eq_ctx h).
