@@ -47,7 +47,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Measure/IntegralLinear.v` | original over `Measure/Integrable` [38] |
 | `theories/Measure/ExtendedLimits.v` | original over `Measure/ExtendedScaling` and section 5's `Sequences` [39] |
 | `theories/Measure/DominatedConvergence.v` | original over `Measure/IntegralLinear`, `ExtendedLimits` and Fatou's lemma in `IntegralAdditive` [40] |
-| `theories/Measure/IndicatorReal.v` | original over `Measure/Integrable` and `SimpleIntegral` [41] |
+| `theories/Measure/IndicatorReal.v` | original over `Measure/Integrable` and `SimpleIntegral` [41] (`integrable_bounded_finite` moved from `Probability/DoobMartingale` on 2026-10-28) |
 | `theories/Measure/LebesgueIntervals.v` | original over `Measure/LebesgueBorel` and `IndicatorReal` [42] |
 | `theories/Measure/LebesgueRiemann.v` | original over `Measure/LebesgueIntervals` and section 5's `DarbouxSums`, `Integral`, `ExtremeValue` [43] |
 | `theories/Measure/LebesgueContinuous.v` | original over `Measure/LebesgueRiemann` and section 5's `ExtremeValue`, `IntegralContinuous` [44] |
@@ -72,7 +72,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Measure/Tonelli.v` | original over `Measure/IteratedIntegral`, `ProductSigmaFinite` and `ProductSigmaUnique` [63] |
 | `theories/Measure/IntegrableFinite.v` | original over `Measure/IntegralAE`, `AELimit` and `Integrable` [64] |
 | `theories/Measure/IteratedIntegrable.v` | original over `Measure/IteratedIntegral` and `IntegrableFinite` [65] |
-| `theories/Measure/Fubini.v` | original over `Measure/IteratedIntegrable` and `Tonelli` [66] |
+| `theories/Measure/Fubini.v` | original over `Measure/IteratedIntegrable` and `Tonelli` [66] (`measurable_param_integral` moved from `Probability/DoobMartingale` on 2026-10-28) |
 | `theories/Measure/CondExpPosL2.v` | original over `Measure/CondExpSets` and `CondExpPosExists` [67] |
 | `theories/Measure/CondExpRealFactor.v` | original over `Measure/CondExpPosFactor` [68] |
 | `theories/Measure/DisjointDifferences.v` | original over `Measure/FiniteMeasure` [69] |

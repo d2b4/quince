@@ -265,7 +265,7 @@ selected events. `g` is bounded, by `Σ cᵢ` around `g 0`, so every
 **(b2a2), sections 1 to 4 of `Probability/DoobMartingale`:** splices, bounded differences, `doob_at k y` and
 `doob k x = doob_at k (sample x)` with `doob_zero`, `doob_end`,
 `doob_increment`, `doob_at_bounded`, `doob_at_agree`;
-`measurable_doob_at` (by `measurable_param_integral`, Fubini on the
+`measurable_doob_at` (by `Measure/Fubini`'s `measurable_param_integral`, Fubini on the
 product of a point mass and `mu`), the filtration `isfiltration_doob` of
 `past_sigma k`, `measurable_past`, `doob_past`, `measurable_doob_sigma`,
 and the ambient `measurable_doob` and `integrable_doob`. `Freezing` has

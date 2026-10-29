@@ -17,6 +17,7 @@
     1. The real indicator
     2. Measurability
     3. The integral of an indicator
+    4. Bounded functions on a finite measure
 
     Layer: Measure.
     Dependencies: IntegralLinear, Integrable, IntegralScaling,
@@ -212,3 +213,19 @@ Section Indicator.
   Qed.
 
 End Indicator.
+
+(** * 4. Bounded functions on a finite measure
+
+    Outside the section, so that the lemma has its own universes. *)
+
+(** A bounded measurable function is integrable against a finite
+    measure, as [rind ⊤ * F]. *)
+Lemma integrable_bounded_finite `{Univalence} `{ExcludedMiddle} {Y : Type} `{IsSigmaAlgebra Y}
+  (lam : (Y -> HProp) -> ennreal) `{!IsMeasure lam} (hl : lam ⊤ <> infty)
+  (F : Y -> R) `{!IsMeasurableMap F} (B : R) (hB : forall y, Rabs (F y) ≤ B)
+  : IsIntegrable lam F.
+Proof.
+  pose proof (integrable_rind_mult lam ⊤ measurable_top hl F B (fun y _ => hB y)) as i.
+  refine (transport (IsIntegrable lam) _ i). apply path_forall. intros y.
+  rewrite (rind_in ⊤ y tt). ring_paths.
+Qed.

@@ -151,36 +151,6 @@ End BoundedDifferences.
 
 (** * 3. The Doob martingale *)
 
-(** A bounded measurable function on a product of finite measures has a
-    measurable integral over the second factor. *)
-Lemma integrable_bounded_finite `{Univalence} `{ExcludedMiddle} {Y : Type} `{IsSigmaAlgebra Y}
-  (lam : (Y -> HProp) -> ennreal) `{!IsMeasure lam} (hl : lam ⊤ <> infty)
-  (F : Y -> R) `{!IsMeasurableMap F} (B : R) (hB : forall y, Rabs (F y) ≤ B)
-  : IsIntegrable lam F.
-Proof.
-  pose proof (integrable_rind_mult lam ⊤ measurable_top hl F B (fun y _ => hB y)) as i.
-  refine (transport (IsIntegrable lam) _ i). apply path_forall. intros y.
-  rewrite (rind_in ⊤ y tt). ring_paths.
-Qed.
-
-Lemma measurable_param_integral `{Univalence} `{ExcludedMiddle} {Y Z : Type} `{IsSigmaAlgebra Y}
-  `{IsSigmaAlgebra Z}
-  (lam : (Y -> HProp) -> ennreal) `{!IsMeasure lam} (hl : lam ⊤ <> infty)
-  (nu : (Z -> HProp) -> ennreal) `{!IsMeasure nu} (hn : nu ⊤ <> infty)
-  (F : Y * Z -> R) `{!IsMeasurableMap F} (B : R) (hB : forall p, Rabs (F p) ≤ B)
-  : IsMeasurableMap (fun y => integral nu (fun z => F (y, z))).
-Proof.
-  set (ez := exhaustion_finite nu hn).
-  pose proof (ismeasure_prod_measure_sf lam nu ez) as mp.
-  assert (ht : prod_measure lam nu ⊤ <> infty).
-  { assert (e : (⊤ : Y * Z -> HProp) = rect ⊤ ⊤).
-    { apply path_subset; intros p a; [exact (tt, tt) | exact tt]. }
-    rewrite e, (prod_measure_rect_sf lam nu ez ⊤ ⊤ measurable_top measurable_top).
-    exact (mult_ne_infty _ _ hl hn). }
-  pose proof (integrable_bounded_finite (prod_measure lam nu) ht F B hB) as i.
-  pose proof (fubini_integrable_l lam nu ez F) as j. exact _.
-Qed.
-
 Section Doob.
 
   Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat} {X : Type} `{IsSigmaAlgebra X}

@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-28, when S6-23 was fixed, after (e3c2d2) landed and the review of section 6 recorded S6-23 to S6-25. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-28, when S6-23 and S6-24 were fixed, after (e3c2d2) landed and the review of section 6 recorded S6-23 to S6-25. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -791,28 +791,9 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S6-24** (review of section 6, 2026-10-28). That a bounded
-  measurable real function is integrable is stated for probability
-  measures in `Probability/LebesgueExpectation` (`integrable_bounded`,
-  used in about twenty files of `Probability/` and `MDP/`) and for any
-  finite measure in `Probability/DoobMartingale`
-  (`integrable_bounded_finite`, by `Measure/IndicatorReal`'s
-  `integrable_rind_mult`); the first is the second at `pmeasure P`,
-  proved again from `integrable_dominated`. `DoobMartingale`'s
-  `measurable_param_integral` (a bounded function's integral over the
-  second factor is measurable, from `Measure/Fubini`) has no
-  probability in it either. Fixing it leaves one statement, in the
-  layer whose notion it is, for the bounded integrands that later
-  concentration and stochastic-approximation files take. Fix in one
-  batch: move `integrable_bounded_finite` to `Measure/IndicatorReal`
-  and `measurable_param_integral` to `Measure/Fubini` (or a new
-  `Measure/` file over both), names and statements kept; derive
-  `integrable_bounded` from `integrable_bounded_finite`, keeping its
-  statement for its users.
-
 - **S6-25** (review of section 6, 2026-10-28). Two files of the section
   are well over the line guideline and split by subject, as the backlog
-  noted on 2026-10-23. `Probability/DoobMartingale` has 546 lines:
+  noted on 2026-10-23. `Probability/DoobMartingale` has 496 lines (546 before S6-23 and S6-24):
   sections 1 to 4 (splices, bounded differences, the martingale and its
   measurability) and sections 5 and 6 (the step by freezing,
   `ismartingale_doob`). `Probability/McDiarmidSharp` has 358 lines:
@@ -828,6 +809,15 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   or `Reals/` file and split `McDiarmidSharp` after `mgf_step`; every
   statement and name kept, and `ismartingale_doob`'s and `mgf_step`'s
   universes checked after the split.
+
+S6-24, the second finding of the review of section 6 (2026-10-28),
+was fixed on 2026-10-28: that a bounded measurable real function is
+integrable against a finite measure is stated once, as
+`Measure/IndicatorReal`'s `integrable_bounded_finite`, and
+`Probability/LebesgueExpectation`'s `integrable_bounded` is its instance
+at `pmeasure P`, its statement kept for its users;
+`measurable_param_integral` moved from `Probability/DoobMartingale` to
+`Measure/Fubini`.
 
 S6-23, the first finding of the review of section 6 (2026-10-28), was
 fixed on 2026-10-28: `Measure/MeasurableReal` states that a constant

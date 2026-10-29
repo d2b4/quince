@@ -14,22 +14,23 @@
     Contents:
     1. Integrating over [Y] first
     2. Integrating over [X] first
+    3. Bounded integrands on finite measures
 
     Layer: Measure.
     Dependencies: SigmaAlgebra, MeasurableMap, ExtendedReal, Measure,
     Integrable, AlmostEverywhere, ProductSigma, ProductMeasure,
     SigmaFinite, ProductSigmaFinite, ProductSigmaUnique, Tonelli,
-    IteratedIntegrable; Reals Axioms; Hierarchy Operations, Notations,
-    Projective; HoTT Basics, Types, ExcludedMiddle.
+    IteratedIntegrable, Borel, IndicatorReal; Reals Axioms, Abs; Hierarchy
+    Operations, Notations, Orders, HPropLattice, Subsets, Projective; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations Projective.
-From Quince.Reals Require Import Axioms.
+From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets Projective.
+From Quince.Reals Require Import Axioms Abs.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap ExtendedReal Measure Integrable
   AlmostEverywhere ProductSigma ProductMeasure SigmaFinite ProductSigmaFinite ProductSigmaUnique
-  Tonelli IteratedIntegrable.
+  Tonelli IteratedIntegrable Borel IndicatorReal.
 
 Local Open Scope hierarchy_scope.
 
@@ -101,3 +102,30 @@ Section Fubini.
   Proof. exact (fubini_l @ fubini_r^). Qed.
 
 End Fubini.
+
+(** * 3. Bounded integrands on finite measures
+
+    Outside the section, so that the lemma has its own universes. *)
+
+#[local] Existing Instance measurable_R.
+#[local] Existing Instance issigmaalgebra_R.
+
+(** A bounded measurable function on a product of finite measures has a
+    measurable integral over the second factor. *)
+Lemma measurable_param_integral `{Univalence} `{ExcludedMiddle} {Y Z : Type} `{IsSigmaAlgebra Y}
+  `{IsSigmaAlgebra Z}
+  (lam : (Y -> HProp) -> ennreal) `{!IsMeasure lam} (hl : lam ⊤ <> infty)
+  (nu : (Z -> HProp) -> ennreal) `{!IsMeasure nu} (hn : nu ⊤ <> infty)
+  (F : Y * Z -> R) `{!IsMeasurableMap F} (B : R) (hB : forall p, Rabs (F p) ≤ B)
+  : IsMeasurableMap (fun y => integral nu (fun z => F (y, z))).
+Proof.
+  set (ez := exhaustion_finite nu hn).
+  pose proof (ismeasure_prod_measure_sf lam nu ez) as mp.
+  assert (ht : prod_measure lam nu ⊤ <> infty).
+  { assert (e : (⊤ : Y * Z -> HProp) = rect ⊤ ⊤).
+    { apply path_subset; intros p a; [exact (tt, tt) | exact tt]. }
+    rewrite e, (prod_measure_rect_sf lam nu ez ⊤ ⊤ measurable_top measurable_top).
+    exact (mult_ne_infty _ _ hl hn). }
+  pose proof (integrable_bounded_finite (prod_measure lam nu) ht F B hB) as i.
+  pose proof (fubini_integrable_l lam nu ez F) as j. exact _.
+Qed.
