@@ -737,6 +737,22 @@ and the codes of `CwFTermUniv` and `CwFTermUnivCodes`, give the fields
 of `PreservesUniv` and of `CwFMorUnivCodes`' predicates, as
 `CwFTermMorUnitId` does for the unit.
 
+(e3c4e2) landed 2026-10-28: `CwFTermMorUniv` (`term_cwf_mor_univ_ty`;
+`int_tcode t`, the image of a code moved along it, with
+`pdef_int_tcode`; `term_cwf_mor_univ_el`; `term_cwf_mor_pres_univ`,
+whose `cm_code` is `int_tcode` by `idpath`; `term_cwf_mor_univ_unit`)
+and `CwFTermMorUnivCodes` (`int_tctx_el`, the telescope of `Γ.El t`
+as `int_tctx_ext_u` then `term_cwf_mor_univ_el`; `ap_sobj_code_ext`,
+its `ap sobj` is `cm_code_ext_path`, by `ap_pp` and `ap_compose`, so
+no set of objects is needed; `pdef_code_ext`;
+`term_cwf_mor_univ_pi`, `term_cwf_mor_univ_sigma`). Each field is
+`path_pair_hset` of `pdef_unique` at a member against the values of
+`CwFValueUniv` at `pdef_pret U`. For (e3c4e3), `CwFTermAgree` to
+`CwFTermAgreeSigma` state agreement over `TCtx` at `false`; as for
+(e3c4c2), make them sections over `u` with the old names at `false`,
+then add the universe cases at `true` from `CwFMorAgreeUniv` and
+`CwFMorAgreeUnivCodes`.
+
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),
 pp. 40–41 (text); the statements typechecked at `05b6a89`.
