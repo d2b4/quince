@@ -981,6 +981,32 @@ r r'`, and the cap `B` is a `PFam` on `cap_sieve n r`, so `upart` of the
 cap is over `y[n + 1], cap_sieve n r`, to be pulled back to `y[n]`
 along `g ↦ g ⊕ 1` followed by the end `⟨r g/z⟩`.
 
+**(d5d) split** on 2026-10-29 into (d5d1) the type, (d5d2) the map
+and (d5d3) the equivalence structure. **(d5d1) landed** the same day
+as `TypeTheory/UnivCompType`, with the context `y[n], φ ∨ (r = r')`
+(`ds_cof (ds_or φ (ds_eq r r'))`), not a pullback of the cap: the
+tube and the cap are read at `r'` (`end_tube`, `end_cap`, by
+`pfam_restrict (dim_inst n r')`) and joined (`ucomp_fam`), then
+decoded (`ucomp_tm`, `ucomp_ty`, `ucomp_kan`); the base is
+`cap_end_tm`, `f ↦ b (f ⟨r⟩)`, over `y[n]`, with `cap_end_ty`,
+`cap_end_kan`. The comparisons are equalities of classifying maps,
+checked pointwise by `pagree_join_l`/`_r`, `pfam_ap` (a partial
+element of the universe at equal maps) and the map equalities
+`inst_lift` (`(r f)/z ∘ (f ⊕ 1) = f ⟨r⟩`) and `inst_eq`:
+`ucomp_tm_tube`, `ucomp_tm_cap`, `tube_end_tm_cap`, and as types
+`ucomp_ty_tube : (restr_mono in_l)* ucomp_ty = tube_end_ty r'`,
+`ucomp_ty_cap` and `tube_end_ty_cap : tube_end_ty r = (incl φ)*
+cap_end_ty`. For (d5d2): `EquivStr` depends on the two types and the
+map only, so `coe_map (cube_line φ) (upart_kan xn t) (de_term φ r')
+(de_term φ r)` and `coe_equivstr` can be carried along these paths by
+`transport`; on `r = r'` the map is the transport along `ucomp_ty_cap`.
+What is left is a join of maps (and, for (d5d3), of equivalence
+structures) over `Γ, φ ∨ ψ` from maps on `Γ, φ` and `Γ, ψ` (via
+`restr_mono`) agreeing where both hold; the agreement is (d5b)'s
+`coe_map_same_at`, read through the transports. In `cart_cube`'s
+opposite, `intros m k g` gives `g : hom m k` there; `change (hom (A
+:= cart_cube) k m) in g` before using `assoc` on it.
+
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et

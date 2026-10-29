@@ -565,6 +565,13 @@ entry when the tool is fixed so that the trap is gone.
   alone, applied by `exact`, rather than by `assoc` steps in the
   product (2026-10-22, `Categories/Profunctor`).
 
+- In a naturality goal of a `Build_NatTrans` between presheaves on
+  `cart_cube`, `intros m k g` gives `g : hom m k` in `opposite
+  cart_cube`, and `assoc g f _` reads `g` as a map from `m` ("The term
+  f ... is expected to have type hom k ?c"). Restate it first, `change
+  (hom (A := cart_cube) k m) in g`, and the point `f` likewise (2026-10-29,
+  `TypeTheory/UnivCompType`).
+
 - A hypothesis whose type is `filter_image f F P` passed to
   `filter_meet _ _` (or `filter_imply`) makes unification take the image
   filter as the class's `F`, and the result then fails to match a goal
