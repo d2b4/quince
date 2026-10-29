@@ -12,6 +12,9 @@
     GraphPaths.v takes its graphs; the unit and associativity laws are
     [idpath] by the eta rule for functions, where upstream proves them
     through [make_graph_mor_eq] with function extensionality.
+    [parallel_pair_graph] in section 4 is original: the one shape of
+    Categories/WeaklyInitial's equalizer diagrams and of
+    SyntheticHomotopy/DiagramShapes' parallel pairs of types.
 
     Contents:
     1. Pregraphs and graphs
@@ -116,3 +119,10 @@ Example negb_graph_mor_true : onvertex negb_graph_mor true = false := idpath.
 
 Example negb_graph_mor_involutive
   : onvertex (graph_mor_comp negb_graph_mor negb_graph_mor) true = true := idpath.
+
+(** The graph of a parallel pair: two vertices, [true] and [false], and
+    two edges, named by [Bool], from [true] to [false]. *)
+Definition parallel_pair_graph : PreGraph
+  := Build_PreGraph Bool (fun u v => if u then (if v then Empty else Bool) else Empty).
+
+Example parallel_pair_graph_edge : edge parallel_pair_graph true false = Bool := idpath.

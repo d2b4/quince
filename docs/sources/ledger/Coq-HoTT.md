@@ -380,7 +380,7 @@
 | HoTT.Diagrams.Cocone (lines 1–90: Cocone, path_cocone, cocone_postcompose, UniversalCocone) | `theories/SyntheticHomotopy/Cocone.v` | 258 | adapted [276] |
 | HoTT.Diagrams.Cocone (lines 93–258: section FunctorialityCocone) | `theories/SyntheticHomotopy/CoconeFunctor.v` | 258 | adapted [276] |
 | HoTT.Diagrams.Span | `theories/SyntheticHomotopy/DiagramShapes.v` | 35 | adapted [276] |
-| HoTT.Diagrams.ParallelPair | `theories/SyntheticHomotopy/DiagramShapes.v` | 34 | adapted [276] |
+| HoTT.Diagrams.ParallelPair (parallel_pair, the cocone; parallel_pair_graph covered by Combinatorics/Graph's `parallel_pair_graph`) | `theories/SyntheticHomotopy/DiagramShapes.v` | 34 | adapted [276] |
 | HoTT.Diagrams.Sequence (Sequence, Build_Sequence, equiv_sequence; sequence_graph covered by Categories/Chain's `nat_graph`) | `theories/SyntheticHomotopy/DiagramShapes.v` | 52 | adapted [276] |
 | HoTT.Diagrams.Cone (lines 1–95: Cone, path_cone, cone_precompose, UniversalCone) | `theories/SyntheticHomotopy/Cone.v` | 247 | adapted [277] |
 | HoTT.Diagrams.Cone (lines 97–247: section FunctorialityCone) | `theories/SyntheticHomotopy/ConeFunctor.v` | 247 | adapted [277] |

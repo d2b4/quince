@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-28, when S7-11 was fixed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-28, when S7-11 and S7-12 were fixed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -801,18 +801,7 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S7-12** (review of section 7, 2026-10-28). The graph of a parallel
-  pair is defined twice: `Categories/WeaklyInitial`'s `parallel_graph`
-  and `SyntheticHomotopy/DiagramShapes`'s `parallel_pair_graph` are both
-  `Bool` with the edges `if i then if j then Empty else Bool else
-  Empty`. Fixing it gains one shape for the two diagram notions (a
-  diagram in a precategory, a diagram of types); `parallel_diagram`,
-  `isequalizer_limit`, `GeneralAdjoint`, `SpecialInitial` and
-  `DiagramShapes`' `parallel_pair` with its coequalizers build on them.
-  Fix, one batch: state `parallel_pair_graph` once in
-  `Combinatorics/Graph`, beside `bool_discrete`, which both layers
-  already import, and use it in `WeaklyInitial` and `DiagramShapes`,
-  keeping `parallel_graph` only if a caller needs the name.
+None is open.
 
 S6-25, the third finding of the review of section 6 (2026-10-28), was
 fixed on 2026-10-28: the two files over the line guideline are split

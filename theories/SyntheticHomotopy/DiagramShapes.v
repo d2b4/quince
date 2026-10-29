@@ -12,8 +12,9 @@
     Coq-HoTT contributors. The modules are outside the closed core of
     Coq-HoTT (docs/standards/kernel.md), so they are re-proved here,
     over Combinatorics/Graph's [PreGraph]. Upstream's [sequence_graph]
-    is Categories/Chain's [nat_graph], the same graph, so it is not
-    defined again.
+    is Categories/Chain's [nat_graph], and its [parallel_pair_graph] is
+    Combinatorics/Graph's, the same graphs, so they are not defined
+    again.
 
     Contents:
     1. Spans
@@ -66,15 +67,6 @@ Example span_arr_false {A B C : Type} (f : A -> B) (g : A -> C) (a : A)
   := idpath.
 
 (** * 2. Parallel pairs *)
-
-(** The graph of a parallel pair: two edges, named by [Bool], from
-    [true] to [false]. *)
-Definition parallel_pair_graph : PreGraph.
-Proof.
-  snapply (Build_PreGraph Bool).
-  intros i j.
-  exact (if i then if j then Empty else Bool else Empty).
-Defined. (* data: a graph; its edges are computed with *)
 
 (** The parallel pair of [f] and [g]. *)
 Definition parallel_pair {A B : Type} (f g : A -> B)

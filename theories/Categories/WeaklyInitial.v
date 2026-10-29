@@ -46,13 +46,9 @@ Arguments eq_ob {C a b f g} _.
 Arguments eq_arrow {C a b f g} _.
 Arguments eq_is {C a b f g} _.
 
-(** Two vertices, [true] and [false], and two edges from [true] to [false]. *)
-Definition parallel_graph : PreGraph
-  := Build_PreGraph Bool (fun u v => if u then (if v then Empty else Bool) else Empty).
-
 Definition parallel_diagram {C : PreCategory} {a b : C} (f g : hom a b)
-  : Diagram parallel_graph C
-  := Build_Diagram parallel_graph C (fun u => if u then a else b)
+  : Diagram parallel_pair_graph C
+  := Build_Diagram parallel_pair_graph C (fun u => if u then a else b)
        (fun u v => match u, v with
                    | true, false => fun e => if e then f else g
                    | true, true => Empty_rec

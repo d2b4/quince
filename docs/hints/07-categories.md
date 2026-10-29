@@ -11,7 +11,8 @@ hint holds. The statements below typecheck, with their proofs
 `PreservesLimit`, `PreservesLimits`, `HasLimits`, `adj_left_cone`,
 `right_adjoint_preserves_limit` under `Funext`,
 `right_adjoint_preserveslimits`) and `Categories/WeaklyInitial`
-(`EqualizerOf`, `parallel_graph`, `parallel_diagram`, `parallel_cone`,
+(`EqualizerOf`, `parallel_diagram` over `Combinatorics/Graph`'s
+`parallel_pair_graph`, `parallel_cone`,
 `isequalizer_limit`, `equalizer_of_limit`, `IsWeaklyInitialFamily`,
 `family_graph`, `family_diagram`, `hom_limit_family_hprop`,
 `isinitial_limit_family`), with the shapes below, except that the record is `EqualizerOf`:
@@ -188,10 +189,8 @@ Theorem right_adjoint_preserves_limit {C D : PreCategory} {F : Functor C D} {G :
 (* (a) equalizers from limits, and the initial-object lemma *)
 Record Equalizer {C : PreCategory} {a b : C} (f g : hom a b) := {
   eq_ob : C ; eq_arrow : hom eq_ob a ; eq_is : IsEqualizer f g eq_arrow }.             (* proposed *)
-Definition parallel_graph : PreGraph
-  := Build_PreGraph Bool (fun u v => if u then (if v then Empty else Bool) else Empty). (* proposed *)
-Definition parallel_diagram {C : PreCategory} {a b : C} (f g : hom a b) : Diagram parallel_graph C
-  := Build_Diagram parallel_graph C (fun u => if u then a else b)
+Definition parallel_diagram {C : PreCategory} {a b : C} (f g : hom a b) : Diagram parallel_pair_graph C
+  := Build_Diagram parallel_pair_graph C (fun u => if u then a else b)
        (fun u v => match u, v with
                    | true, false => fun e => if e then f else g
                    | true, true => Empty_rec
