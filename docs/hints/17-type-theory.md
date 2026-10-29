@@ -352,6 +352,27 @@ x)` at `[n + 2]` (base `[n + 1]` with `j`, last name `i`), with tube
 of `E(ρ')` over `wk x` only in the last coordinate, so values move by
 `transport` along a path of dimension terms, compared through `elv`.
 
+**(d4b2) landed** the same day as `TypeTheory/LineGenElEnd`
+(`end_sect`, `end_sect_natural`, `end_point`, `pfam_end_sect`,
+`cl_genel_end`), `CoeSquare` (`pfam_repoint_on`, `de_genel`,
+`de_genel_face`, `cl_genel_face`, `sq_cap`, `sq_tube`, `sq_agree`,
+`coe_square`, `coe_square_tube`, `coe_square_cap`) and `CoeExtend`
+(`path_fill`, `sq_sieve`, `coe_fill_start`, `coe_ext_square`,
+`face0_point`, `coe_ext`, `coe_ext_agree`). The cap is not moved along
+`dim_lastof` by hand: `pfam_repoint_on` moves any family along points
+equal on its sieve, and on the face `z = ρ'(y id)` the points of `E(ρ')`
+at `y (f wk)` equal those of `cl_genel ℓ y` (`cl_genel_face`). `Q(ρ, ·)`
+is read by `cl_genel_end`, the values at `end_sect g = ⟨g, ρ (y g)⟩`,
+after restricting `Q` to the face `j = 0` and moving it to the line of
+`x` (`face0_point`). For (d4c): `ω'` composes in `K` over `cl_genel ℓ
+(wk x)` from `de_genel ρ (wk x)` to `de_genel ρ' (wk x)`, with cap `Q`
+cut to that face by `pfam_mono`, and tube the join (`KanJoin`) of `Q`
+on `ψ wk`, `pcoe` of `tube_const a'` on `j = 0` and `Q` on `j = 1`;
+the pieces agree on `ψ ∧ j = 0` by `coe_ext_agree` and on `ψ ∧ j = 1`
+trivially. `ω'` is then the composite read on the face `i = ρ'`:
+generalise `cl_genel_end` to a family on any sieve holding every
+`end_sect g`, since the composite is defined only on that face.
+
 **Checked against.** Altenkirch, Hofmann and Streicher (1995), p. 1
 (rendered); Fiore (2002), pp. 1, 9, 10 (rendered; its text layer
 does not extract); Coquand, arXiv 1810.09367v1, pp. 5–7 (text, source
@@ -899,6 +920,27 @@ x)` at `[n + 2]` (base `[n + 1]` with `j`, last name `i`), with tube
 `dim_lastof`: on that face the points of `cl_genel` differ from those
 of `E(ρ')` over `wk x` only in the last coordinate, so values move by
 `transport` along a path of dimension terms, compared through `elv`.
+
+**(d4b2) landed** the same day as `TypeTheory/LineGenElEnd`
+(`end_sect`, `end_sect_natural`, `end_point`, `pfam_end_sect`,
+`cl_genel_end`), `CoeSquare` (`pfam_repoint_on`, `de_genel`,
+`de_genel_face`, `cl_genel_face`, `sq_cap`, `sq_tube`, `sq_agree`,
+`coe_square`, `coe_square_tube`, `coe_square_cap`) and `CoeExtend`
+(`path_fill`, `sq_sieve`, `coe_fill_start`, `coe_ext_square`,
+`face0_point`, `coe_ext`, `coe_ext_agree`). The cap is not moved along
+`dim_lastof` by hand: `pfam_repoint_on` moves any family along points
+equal on its sieve, and on the face `z = ρ'(y id)` the points of `E(ρ')`
+at `y (f wk)` equal those of `cl_genel ℓ y` (`cl_genel_face`). `Q(ρ, ·)`
+is read by `cl_genel_end`, the values at `end_sect g = ⟨g, ρ (y g)⟩`,
+after restricting `Q` to the face `j = 0` and moving it to the line of
+`x` (`face0_point`). For (d4c): `ω'` composes in `K` over `cl_genel ℓ
+(wk x)` from `de_genel ρ (wk x)` to `de_genel ρ' (wk x)`, with cap `Q`
+cut to that face by `pfam_mono`, and tube the join (`KanJoin`) of `Q`
+on `ψ wk`, `pcoe` of `tube_const a'` on `j = 0` and `Q` on `j = 1`;
+the pieces agree on `ψ ∧ j = 0` by `coe_ext_agree` and on `ψ ∧ j = 1`
+trivially. `ω'` is then the composite read on the face `i = ρ'`:
+generalise `cl_genel_end` to a family on any sieve holding every
+`end_sect g`, since the composite is defined only on that face.
 
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
