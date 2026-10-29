@@ -704,6 +704,18 @@ universe rule at `V` with value `U` is these values put into
 substitution laws of `CwFUniverse` (`univ_ty_subst`, `univ_el_subst`)
 and of the codes.
 
+(e3c4d3) landed 2026-10-28: `CwFSoundUniv` (`tm_at_univ`, a term of
+type `U` as a code; `pdef_tm_sub_univ`, `a[γ]` as `univ_subst`; the
+rules of `U`, `El` and `N̂₁`) and `CwFSoundCodes`
+(`pdef_sub_weak_el`, `γ⁺` at `t · El(a[γ])` as `univ_weaken`, by
+transporting `pdef_sub_weak` along `univ_el_subst`; the rules of `Π̂`
+and `Σ̂`), each in a section over `U` and `hV : PDef V U`.
+`CwFSoundness`'s fixpoint is now `sound_ctx_u` … `sound_tm_u` at a
+flag `u`, given `w : u = true -> {U & PDef V U}`; `sound_ctx` …
+`sound_tm` are notations at `false` and `univ_at_false V`, so
+`CwFTermInterp` is unchanged. `cwf_soundness` is at `false` and any
+`V`; `cwf_soundness_univ U` at `true` and `pret U`.
+
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),
 pp. 40–41 (text); the statements typechecked at `05b6a89`.

@@ -248,7 +248,7 @@ maintain status columns. Pitfalls met while proving are in
   fetched on 2026-10-28 (the guessed LMU URLs return HTML). Add the
   preprint to the daily library and check the rule names and page.
   `TypeTheory/CwFTelescope`, `CwFInterp`, the five `CwFSound` files,
-  `CwFValueSigma`, `CwFValueUniv`, `CwFSoundness` and `CwFTermInterp` cite its Theorem 3.35 for the partial interpretation and its
+  `CwFValueSigma`, `CwFValueUniv`, `CwFSoundUniv`, `CwFSoundCodes`, `CwFSoundness` and `CwFTermInterp` cite its Theorem 3.35 for the partial interpretation and its
   soundness, from the map row, unread: check that number too (the hint
   gives page 41).
 - 2026-10-28: after the S6-25 split, `Probability/DoobProcess` (320

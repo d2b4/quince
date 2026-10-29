@@ -89,6 +89,11 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Notations
 
+- 2026-10-28: a notation must stand for one term. `Local Notation
+  W e := (M N1 I P S ob V (w e).1 (w e).2)`, meant as the arguments of
+  several lemmas, failed with "Illegal application": it parses as
+  `M` applied to the rest. Write the arguments out
+  (`TypeTheory/CwFSoundness`).
 - 2026-10-24: a section variable or binder named `S` hides the
   constructor `S` of `nat`, so `ap S e` or `tr (S n; u)` then fails
   with a type error about the family, not about the name. Name a family
@@ -648,6 +653,17 @@ entry when the tool is fixed so that the trap is gone.
   The recursive calls of a `Fixpoint` with `{...}` binders may omit
   them, but outside the body pass the functions as `@sound_ctx`
   (2026-10-28, `TypeTheory/CwFSoundness`).
+- With `x : Tm (sobj t; Z)` and `ha : PDef _ (Z; x)` in context,
+  `destruct (pdef_unique (pdef_ty_univ t) hZ)`, a path `UTy t = Z`,
+  rewrote `hZ` but left `x` at `Z`; `destruct (pdef_unique hZ
+  (pdef_ty_univ t))`, the path `Z = UTy t`, replaced `Z` everywhere.
+  When one direction fails, try the other before giving the ends
+  (2026-10-28, `TypeTheory/CwFSoundUniv`).
+- A goal `{z : TmOf M t & PDef _ z.1 * (PDef _ z * PDef _ z)}` built
+  as `(_; (h1, (h2, h3)))` failed with "cannot satisfy constraint"
+  when `h2` and `h3` gave the value up to unfolding a definition
+  (`univ_subst_ext`); writing the value as the first component
+  worked (2026-10-28, `TypeTheory/CwFSoundCodes`).
 - `ap _ p` and `(transport_pp _ _ _ _)^` over a family of terms
   `fun B' => Tm (sobj t; B')` failed to infer the family, `ap _`
   choosing a tuple and `transport_pp` choosing `trunctype_type`; give
