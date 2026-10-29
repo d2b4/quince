@@ -189,6 +189,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFSoundPi.v` | original over `CwFSoundSub`, `CwFWeaken` and the structure of `CwFPi` [187] |
 | `theories/TypeTheory/CwFSoundSigma.v` | original over `CwFSoundPi`, `CwFWeaken` and the structure of `CwFSigma` [188] |
 | `theories/TypeTheory/CwFSoundness.v` | original over `CwFSound`, `CwFSoundSub`, `CwFSoundUnitId`, `CwFSoundPi` and `CwFSoundSigma` [188] |
+| `theories/TypeTheory/CwFTermInterp.v` | original over `CwFSoundness`, `CwFTermTypes` and `Hierarchy/UniqueChoice` [189] |
+| `theories/TypeTheory/CwFTermInterpSub.v` | original over `CwFTermInterp`, `CwFTermTerms` and `CwFTermUnitId` [189] |
 | `theories/TypeTheory/PresheafTypes.v` | original over `Categories/Presheaf` and `Elements` [116] |
 | `theories/TypeTheory/PresheafTerms.v` | original over `PresheafTypes` [117] |
 | `theories/TypeTheory/PresheafCwF.v` | original over `CwF` and `PresheafTerms` [118] |
@@ -458,3 +460,4 @@ Notes:
 186. (Hofmann, "Syntax and semantics of dependent types" (1997), Theorem 3.35, as the map row cites it, not read for this batch: soundness of the partial interpretation by induction on derivations; here one closure lemma per rule of a category with families, each from one equation of the cwf, with no substitution lemma, explicit substitution making each conversion rule one equation; the assembled theorem waits for the type formers' rules, row (e3c2d); 2026-10-28)
 187. (Hofmann, "Syntax and semantics of dependent types" (1997), Theorem 3.35, as the map row cites it, not read for this batch: soundness of the partial interpretation, for the rules of the unit, extensional identity and Π types; one closure lemma per rule, each from one equation of the structure, the weakening `γ⁺` having `cwf_weaken` as its value by definition; 2026-10-28)
 188. (Hofmann, "Syntax and semantics of dependent types" (1997), Theorem 3.35, as the map row cites it, not read for this batch: soundness of the partial interpretation, for the rules of Σ-types, the instantiation `⟨id, a⟩` having `cwf_inst` as its value by definition; then the theorem that every derivable judgment is sound, by one mutual `Fixpoint` over the four judgment families sending each rule to its closure lemma; 2026-10-28)
+189. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43, as the section 17 hint records its reading: the term model initial among cwfs with the unit, extensional identity, Π and Σ structures; here its first step, the classes of the term model sent to telescopes, types, morphisms and terms of any such cwf, each the unique value of the partial interpretation at its members, by soundness and unique choice; Hofmann (1997), Theorem 3.35, for the route, not read; 2026-10-28)

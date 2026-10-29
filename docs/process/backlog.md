@@ -247,7 +247,12 @@ maintain status columns. Pitfalls met while proving are in
   as the section 17 hint records its reading; the PDF could not be
   fetched on 2026-10-28 (the guessed LMU URLs return HTML). Add the
   preprint to the daily library and check the rule names and page.
-  `TypeTheory/CwFTelescope`, `CwFInterp`, the five `CwFSound` files
-  and `CwFSoundness` cite its Theorem 3.35 for the partial interpretation and its
+  `TypeTheory/CwFTelescope`, `CwFInterp`, the five `CwFSound` files,
+  `CwFSoundness` and `CwFTermInterp` cite its Theorem 3.35 for the partial interpretation and its
   soundness, from the map row, unread: check that number too (the hint
   gives page 41).
+- 2026-10-28: after the S6-25 split, `Probability/DoobProcess` (320
+  lines) and `McDiarmidIncrement` (263) are still over the 250-line
+  guideline. `DoobProcess`'s section 4 (measurability, about 75 lines)
+  is the natural cut, but `DoobMartingale` would then import three
+  files of one subject; the next review of section 6 should decide.

@@ -442,6 +442,22 @@ destructs into a term and later steps fail to unify; and give a
 `TmAt` value written as a pair its type, `(... : TmOf M t)`, since
 `_` there is not solved from the components.
 
+**(e3c3) split 2026-10-28** into (e3c3a) the maps on classes, (e3c3b)
+the strict morphism and its preservation of `o` and the structures,
+and (e3c3c) uniqueness. (e3c3a) landed 2026-10-28 as
+`TypeTheory/CwFTermInterp` (`int_tctx`, `int_tty`) and
+`CwFTermInterpSub` (`int_tsub`, `int_ttm`), each by `iota` on "the value at some member", with
+`pdef_int_tctx`, `pdef_int_tty`, `pdef_int_tsub`, `pdef_int_ttm` (the
+value at every member) and `int_tsub_id`, `int_tty_unit`. The
+contexts' values are telescopes, not objects of `C`: `SCtx M` is a set
+(`ishset_sctx`) for any `C`, so no hypothesis on `C` is needed, and
+the functor of (e3c3b) is `sobj ∘ int_tctx` on objects. The helpers
+`tyat_tctx`, `subat_tctx`, `tmat_tctx` move a soundness witness to the
+class's telescope; `path_pair_hset` takes the second component of a
+path of pairs over a set. For (e3c3b): composition from `rs_comp`'s
+value, `cm_ext` from `cin_text` with the value of `rc_ext`, and each
+structure from the value of its rule's term, as `int_tty_unit` does.
+
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),
 pp. 40–41 (text); the statements typechecked at `05b6a89`.
