@@ -1,7 +1,7 @@
 (** Iterated partial derivatives on an open subset of [Rⁿ], and their
     symmetry: Tensor/IteratedPartials restated on an open set [U]. A
     set is open when each of its points is the centre of a ball
-    [dot k k < r] inside it (Analysis/FrechetDerivative's [IsOpenVec],
+    [dot k k < r] inside it (Analysis/OpenVec's [IsOpenVec],
     the Euclidean open sets by Topology/EuclideanCompact). Maps stay
     total on [Rⁿ], and the iterated partials and their continuity are
     asked only at points of [U]. Maps equal on a ball around [y] have
@@ -28,8 +28,8 @@
 
     Layer: Tensor.
     Dependencies: IteratedPartials, TensorArray, Shape; Analysis
-    SecondPartials, PartialIncrement, FrechetDerivative, Derivatives;
-    LinearAlgebra DotProduct; Algebra Module, FreeModule, Matrix,
+    SecondPartials, PartialIncrement, FrechetDerivative, OpenVec,
+    Derivatives; LinearAlgebra DotProduct; Algebra Module, FreeModule, Matrix,
     MatrixTranspose; Reals Axioms, Ring, Inequalities; Hierarchy
     Operations, Notations, Orders, List, ListTheory, FinSets; HoTT
     Basics, Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
@@ -42,8 +42,8 @@ From Quince.Hierarchy Require Import List ListTheory FinSets Operations
 From Quince.Reals Require Import Axioms Ring Inequalities.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixTranspose.
 From Quince.LinearAlgebra Require Import DotProduct.
-From Quince.Analysis Require Import Derivatives FrechetDerivative PartialIncrement
-  SecondPartials.
+From Quince.Analysis Require Import Derivatives FrechetDerivative OpenVec
+  PartialIncrement SecondPartials.
 From Quince.Tensor Require Import Shape TensorArray IteratedPartials.
 
 Local Open Scope hierarchy_scope.

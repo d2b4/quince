@@ -61,8 +61,9 @@ node's "smooth maps closed under composition". Sjamaar's "smooth" is
 
 **Route.**
 
-1. Open sets: `IsOpenVec` from section 16's (b′), with
-   `isopenvec_iff_open` there. Add the meet of two open sets and the
+1. Open sets: `IsOpenVec` from section 16's (b′), now in
+   `Analysis/OpenVec`, with `isopenvec_iff_open` in
+   `Topology/EuclideanCompact`. Add the meet of two open sets and the
    preimage of an open set under a map continuous at each point of an
    open set (`continuous_at_vec`), intersected with that set.
 2. Locality of the derivative: `HasDerivativeAt` already looks only near

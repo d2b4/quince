@@ -8,7 +8,7 @@
 
     and the two metrics have the same open sets ([open_sup_iff_inner]):
     a ball of either radius [r] holds the ball of the other of radius
-    [r / (n + 1)]. They are also Analysis/FrechetDerivative's open sets,
+    [r / (n + 1)]. They are also Analysis/OpenVec's open sets,
     given by squared balls [dot k k < r] ([isopenvec_iff_open]). A
     topology with fewer open sets keeps every compact subset compact
     ([compact_of_coarser]), so the two have the same
@@ -29,7 +29,7 @@
 
     Layer: Topology.
     Dependencies: Space, Metric, InnerNorm, Hilbert, SupMetric, Compact,
-    MetricCompact, CompactBox; Analysis FrechetDerivative; LinearAlgebra
+    MetricCompact, CompactBox; Analysis OpenVec; LinearAlgebra
     DotProduct, EuclideanNorm, InnerProduct; Algebra FreeModule;
     Combinatorics ListSum, FiniteSumRing, FiniteTypes; Reals Axioms,
     Derived, Ring, Order, Inequalities, MinMax; Numbers Linarith; Hierarchy Operations, Notations,
@@ -45,7 +45,7 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities MinMax.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSumRing.
 From Quince.Algebra Require Import FreeModule.
-From Quince.Analysis Require Import FrechetDerivative.
+From Quince.Analysis Require Import OpenVec.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm InnerProduct.
 From Quince.Topology Require Import Space Metric InnerNorm Hilbert SupMetric Compact
   MetricCompact CompactBox.
@@ -118,7 +118,7 @@ Section Compare.
     pose proof (Rmult_le_compat_r _ _ _ ha k) as k2. linarith.
   Qed.
 
-  (** Analysis/FrechetDerivative's open sets, around each point a ball
+  (** Analysis/OpenVec's open sets, around each point a ball
       [dot k k < r], are the Euclidean metric's: a ball of radius [e]
       holds the squared ball of radius [e * e], and a squared ball of
       radius [r] holds the ball of radius [min 1 r]. *)

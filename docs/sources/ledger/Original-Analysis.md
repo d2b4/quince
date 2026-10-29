@@ -76,6 +76,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/GaussianTail.v` | original (bounds and vanishing of the Gaussian and its first moment) |
 | `theories/Analysis/VectorBounds.v` | original over section 11's `DotProduct` and `EuclideanNorm` [23] |
 | `theories/Analysis/FrechetDerivative.v` | original over `Analysis/VectorBounds` [24] |
+| `theories/Analysis/OpenVec.v` | original (`IsOpenVec`, a squared ball `dot k k < r` inside the set around each of its points, with `isopenvec_at` and `isopenvec_full`; added to `FrechetDerivative` with section 16's (b′) [136 of `Original-Algebra.md`], moved here on 2026-10-28) |
 | `theories/Analysis/DirectionalDerivative.v` | original over `Analysis/FrechetDerivative` and section 5's `Derivatives` [25] |
 | `theories/Analysis/VecChainRule.v` | original over `Analysis/FrechetDerivative` [26] |
 | `theories/Analysis/Gradient.v` | original over `Analysis/FrechetDerivative`, `DirectionalDerivative` and `VecChainRule` [27] |

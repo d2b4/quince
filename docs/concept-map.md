@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-28, when the review of section 5 recorded S5-16 and S5-17. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-28, when S5-16 was fixed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -592,7 +592,7 @@ commutative ring unless a row says otherwise.
 | The top exterior power (c2): the `n`-th exterior power of `Fⁿ` is free of rank one, and the determinant is the induced map | present | Quince `Tensor/ExteriorWords`, `ExteriorLift`, `ExteriorPower`, `ExteriorTop` (original; Mathlib `ExteriorAlgebra.liftAlternating`, `exteriorPower` for the shapes); `Λⁿ(M)` the span of the `n`-fold products, with no grading; an alternating map lifted through words of the free algebra |
 | Tensor calculus on `R`ⁿ (a): the Jacobian and the Hessian as arrays; the chain rule, the Jacobian-vector and vector-Jacobian products as contractions; the Hessian symmetric under its transposition; second-order Taylor in array form | present | Quince `Tensor/JacobianArray`, `HessianArray` (original; Spivak, *Calculus on Manifolds*, chapter 2, for the statements); back-propagation through one map as a vector-Jacobian product; symmetry under `ExcludedMiddle` |
 | Tensor calculus on `R`ⁿ (b): iterated partials of order `k` along words of coordinates, unchanged by exchanging two adjacent letters for continuous partials; their array of shape `[n, ..., n]`, fixed by adjacent transpositions | present | Quince `Tensor/IteratedPartials` (original; Spivak, *Calculus on Manifolds*, chapter 2, for the statements); over all of `R`ⁿ, not an open subset; under `ExcludedMiddle` |
-| Tensor calculus on `R`ⁿ (b′): (b) restated on an open set, as Spivak states it, through maps equal near a point having equal derivatives there | present | Quince `Tensor/IteratedPartialsOpen`, with `IsOpenVec` (`Analysis/FrechetDerivative`, the Euclidean open sets by `Topology/EuclideanCompact`) and `rpartial_local` (`Analysis/PartialIncrement`); original; Lebl, *Basic Analysis II*, version 6.3, Proposition 8.6.2 and Exercise 8.6.3, for the statements; [hint](hints/16-tensors.md) |
+| Tensor calculus on `R`ⁿ (b′): (b) restated on an open set, as Spivak states it, through maps equal near a point having equal derivatives there | present | Quince `Tensor/IteratedPartialsOpen`, with `IsOpenVec` (`Analysis/OpenVec`, the Euclidean open sets by `Topology/EuclideanCompact`) and `rpartial_local` (`Analysis/PartialIncrement`); original; Lebl, *Basic Analysis II*, version 6.3, Proposition 8.6.2 and Exercise 8.6.3, for the statements; [hint](hints/16-tensors.md) |
 | Tensor calculus on `R`ⁿ (c): higher derivatives as symmetric multilinear maps: the `k`-linear form of an array of shape `[n, ..., n]`, fixed by its values at basis vectors; the derivative form of order `k`, unchanged by exchanging adjacent vectors; of order one the directional derivative | present | Quince `Tensor/ArrayForm`, `HigherDerivative` (original; Spivak, *Calculus on Manifolds*, chapter 2, for the statements); symmetry under `ExcludedMiddle` |
 | Tensor calculus on `R`ⁿ (d): the derivative form of order `k` as the iterated directional derivative along `v₁, ..., vₖ`, for continuous partials | present | Quince `Tensor/IteratedDirectional`, `ArrayForm` (original; Spivak, *Calculus on Manifolds*, chapter 2, for the statements); along a line, the derivative of the form of order `k` on `v, ..., v` the form of order `k + 1`; under `ExcludedMiddle` |
 | Reverse-mode automatic differentiation (a): scalar expressions over `R`ⁿ from coordinates, constants, sums, products and differentiable primitives; the backward pass propagating adjoints, linear in its seed, computing the gradient; the forward tangent, its transpose | present | Quince `Analysis/GradientProduct`, `Tensor/Backprop` (original; Certigrad, Selsam, Liang and Dill, ICML 2017, section 4.2, for the statement's shape) |
@@ -787,21 +787,6 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S5-16** (review of section 5, 2026-10-28). `Analysis/FrechetDerivative`
-  has 253 lines (guideline 250) and two subjects: the derivative of a
-  map `Rⁿ → Rᵐ` (sections 1 to 4) and, since the iterated partials of
-  section 16 (b′) landed on 2026-10-28, open sets of `Rⁿ` (section 5:
-  `IsOpenVec`, the `Example` `isopenvec_at` and `isopenvec_full`),
-  which nothing in the file uses. `Topology/EuclideanCompact` (the
-  agreement with the Euclidean metric's topology) and
-  `Tensor/IteratedPartialsOpen` use them. Fixing it brings the file
-  under the guideline and gives the open sets a module that later
-  files on open domains can import without the derivative. Fix in one batch: move section 5 to a
-  new `Analysis/OpenVec`, with its own header and ledger row, every
-  statement and name kept; drop the open-set sentences and Contents
-  item from `FrechetDerivative`'s header; import `OpenVec` in the two
-  users.
-
 - **S5-17** (review of section 5, 2026-10-28). The tail of a divergent
   sum is stated three times. `Analysis/HarmonicSeries` has
   `cv_infty_shift` (`f (j + n)`); `Analysis/DermanSacks` has
@@ -819,6 +804,12 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   `DermanSacks`' proof of `cv_infty_tail` (no `Funext`); delete
   `cv_infty_tail` and `TsitsiklisShift`'s copy, and switch the five
   users to `HarmonicSeries`' lemma.
+
+S5-16, the first finding of the review of section 5 (2026-10-28), was
+fixed on 2026-10-28: the open sets of `Rⁿ` (`IsOpenVec`, its `Example`
+`isopenvec_at` and `isopenvec_full`) moved from
+`Analysis/FrechetDerivative` to `Analysis/OpenVec`, which
+`Topology/EuclideanCompact` and `Tensor/IteratedPartialsOpen` import.
 
 S4-12, the finding of the review of section 4 (2026-10-28), was fixed
 on 2026-10-28: `Combinatorics/Counting` states the bound for finitely
