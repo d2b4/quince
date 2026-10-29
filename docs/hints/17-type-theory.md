@@ -993,6 +993,27 @@ environment and η is sound; `Sem` must be a set, which the base case
 `ne Γ (tbase b)` now is. Renamings as functions (`Ren`) compose
 definitionally, so the functor laws of the arrow case reduce to the
 naturality proof, a proposition.
+(c2) was split on 2026-10-29 into (c2), the model and the
+normaliser, and (c3), soundness and decidability. (c2) landed the same
+day, over `Funext`. `TypeTheory/SimpleNbEModel` has `sem A : RenSet` (a set
+in each context with an action of `Ren`), the arrow `exp_renset` of
+families satisfying `IsRenNatural`; `sren` with `sren_id`, `sren_comp`;
+`rr A : ReflectReify A` bundles `reflect`, `reify` and their naturality
+(`reflect_ren`, `reify_ren`), built by `rr_arr`. In `SimpleNbE`, `eval_nat` evaluates
+with its naturality `IsEnvNatural` (`eval_ren_env`); `eval_lren`,
+`eval_lsubst`, `eval_beta`, `eval_eta`, `eval_conv`; `seval t γ` is its value, `nbe t`
+reifies `seval t (env_id Γ)` and `normalise : qtm B Γ A -> nf B Γ A` is its
+lift (`normalise_beta` computes). `eval_ne`/`reify_eval_nf` evaluate
+embedded normal forms in `env_var ρ`, giving `normalise_nf`.
+`normalise_conv` is property (3). For (c3): a relation
+`R : ltm B Γ A -> Sem A Γ -> Type` by recursion on `A` (base:
+`lconv t (ne_emb n)`; arrow: for every renaming `ρ` and related `u`,
+`x`, `R (lapp (lren t ρ) u) (f.1 _ ρ x)`), closed under conversion
+and renaming; `reflect` of a neutral convertible to `t` is related to
+`t`, and a value related to `t` reifies to a normal form convertible
+to `t` (η at arrows); the fundamental lemma relates `lsubst t σ` to
+`seval t γ` for related `σ`, `γ`; then `normalise_sound` and
+`decidablepaths_qtm` from `decidablepaths_nf`.
 
 **Checked against.** Altenkirch, Hofmann and Streicher (1995), p. 1
 (rendered); Fiore (2002), pp. 1, 9, 10 (rendered; its text layer

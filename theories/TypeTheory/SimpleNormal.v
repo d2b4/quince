@@ -201,7 +201,8 @@ Section Normal.
        | lt_app _ _, lt_abs _ | lt_abs _, lt_var _ | lt_abs _, lt_app _ _ => inr idmap
        end.
 
-  Example lt_code_dec_apply : lt_code_dec (lt_app (lt_var 1) (lt_var 0)) (lt_abs (lt_var 0)) = inr idmap
+  Example lt_code_dec_apply
+    : lt_code_dec (lt_app (lt_var 1) (lt_var 0)) (lt_abs (lt_var 0)) = inr idmap
     := idpath.
 
   (** A variable is determined by its position, and determines its type. *)
