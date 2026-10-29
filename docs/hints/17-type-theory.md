@@ -529,12 +529,42 @@ from the injectivity of `λ` and of pairing, not from `pi_eta`. In
 `transport_id_ty`, destruct the two term paths before changing the
 type path `ha..1` to `A = A2`, or `destruct` cannot abstract `A2`.
 
-For (e3c3c3), take motives on members, as `CwFSoundness` does on
-telescopes. `CtxEq Γ Γ'` gives `CIn X Γ -> G1 X = G2 X`. `TyEq Γ A A'`
-gives `CIn X Γ -> PIn T A -> AgreeTy T`, and similarly for
-substitutions and terms. Write one closure lemma per rule, building
-classes from derivations with `pcl` and the `pin_*` lemmas, and then a
-mutual `Fixpoint`. `term_cwf_mor` meets the hypotheses by
+(e3c3c3) split 2026-10-28 into (e3c3c3a), the predicates at members
+and the operations of a cwf, (e3c3c3b), the unit, identity, Π and Σ,
+and (e3c3c3c), the `Fixpoint` and initiality. (e3c3c3a) landed
+2026-10-28 as `TypeTheory/CwFTermAgree` (`AgreeCtxAt Γ`, `AgreeTyAt Γ
+A`, `AgreeSubAt Δ γ Γ`, `AgreeTmAt Γ a A`: every class containing the
+raw member, in classes containing its contexts and type, agrees; all
+propositions. The class builders `tty_cl`, `tsub_cl`, `ttm_cl` with
+their `pin_*_cl`; `cin_ext_inv`, a class containing `Γ · A` is `text`
+of classes; `agree_ty_at_tm`; the moves `cin_pres`,
+`agree_ctx_at_eq`, `agree_ty_at_eq`, `agree_ty_at_ctx`,
+`agree_sub_at_eq`, `agree_sub_at_ctx`, `agree_tm_at_eq`,
+`agree_tm_at_conv`; `agree_ctx_at_one`, `agree_ctx_at_ext`) and
+`CwFTermAgreeSub` (`agree_sub_at_comp`, `_id`, `_one`, `_p`, `_pair`;
+`agree_ty_at_base`, `agree_ty_at_sub`; `agree_tm_at_sub`,
+`agree_tm_at_q`). The lemmas are per operator, not per rule: each
+takes the well-formedness of the parts it builds classes from and the
+agreement of the parts, finds the given class as the term model's
+operation on those classes by `destruct (pin_path _ (pin_… ) m)`, and
+applies the lemma of `CwFMorAgree`. Nothing needs `Γ ⊢` where a class
+containing `Γ · A` is given: `cin_ext_inv` inverts it under
+`strip_truncations`, the goal being a proposition.
+
+For (e3c3c3b), the same per-operator lemmas for `N₁`, `tt`,
+`I_A(a, b)`, `r(a)`, `Π`, `λ`, `λ⁻¹`, `Σ`, pairing, `fst` and `snd`,
+by `pin_tunit`, `pin_teq`, `pin_trefl`, `pin_tpi`, `pin_tlam`,
+`pin_tunlam`, `pin_tsig`, `pin_tsig_pair`, `pin_tsig_fst`,
+`pin_tsig_snd` and the lemmas of `CwFMorAgreeUnitId`, `CwFMorAgreePi`
+and `CwFMorAgreeSigma`. For (e3c3c3c), the motives are `AgreeCtxAt Γ`
+for `CtxEq Γ Γ'`, `AgreeCtxAt Γ * AgreeTyAt Γ A` for `TyEq Γ A A'`,
+`AgreeCtxAt Δ * AgreeCtxAt Γ * AgreeSubAt Δ γ Γ` for substitutions
+and `AgreeCtxAt Γ * AgreeTmAt Γ a A` for terms, on the left side
+only: symmetry and the right sides come from the moves along the
+derivation itself, and the wf premises of the operator lemmas from
+`CwFCalculusBoundary` (`ty_eq_wf_l`, `sub_eq_wf_l`, `tm_eq_wf_l`,
+`tm_eq_ty`). Each conversion rule is the operator lemma of its left
+side's head. `term_cwf_mor` meets the hypotheses by
 `term_cwf_mor_base`, `_unit`, `_id`, `_pi` and `_sigma`.
 
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv

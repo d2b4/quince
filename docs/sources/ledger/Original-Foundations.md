@@ -205,6 +205,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFMorAgreeUnitId.v` | original over `CwFMorAgree`, `CwFMorUnitId`, `CwFUnit` and `CwFIdentity` [195] |
 | `theories/TypeTheory/CwFMorAgreePi.v` | original over `CwFMorAgreeExt`, `CwFMorPi` and `CwFPi` [195] |
 | `theories/TypeTheory/CwFMorAgreeSigma.v` | original over `CwFMorAgreeExt`, `CwFMorSigma` and `CwFSigma` [195] |
+| `theories/TypeTheory/CwFTermAgree.v` | original over `CwFMorAgree`, `CwFTermModel` and `CwFCalculusBoundary` [196] |
+| `theories/TypeTheory/CwFTermAgreeSub.v` | original over `CwFTermAgree`, `CwFMorAgreeExt` and `CwFWeaken` [196] |
 | `theories/TypeTheory/PresheafTypes.v` | original over `Categories/Presheaf` and `Elements` [116] |
 | `theories/TypeTheory/PresheafTerms.v` | original over `PresheafTypes` [117] |
 | `theories/TypeTheory/PresheafCwF.v` | original over `CwF` and `PresheafTerms` [118] |
@@ -481,3 +483,4 @@ Notes:
 193. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, section 5, p. 36, after Definition 26: a strict cwf-morphism preserves a Σ-structure when it maps the source's structure to the target's on the nose; Theorem 10, p. 43; the page rendered and read; here Σ and pairing, the pair's second term carried along `F ⟨id, a⟩ = ⟨id, F a⟩`, proved for any strict morphism from `cm_ext_pq`, with `fst` then preserved; 2026-10-28)
 194. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, p. 10: "Small cwfs and strict cwfs-morphisms form a category", the page rendered and read; Theorem 10, p. 43, initiality, whose uniqueness half these files begin; here agreement of two strict morphisms into a cwf whose objects form a set, the reading of "small" taken, closed under the operations of a cwf and a preserved base type; 2026-10-28)
 195. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43, as note 194; here the agreement of two strict morphisms closed under the unit, identity, Π and Σ types and their terms, for morphisms preserving those structures in the sense of notes 191 to 193; `fst` and `snd` agree because pairing is injective; 2026-10-28)
+196. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43, as note 194; here agreement of two strict morphisms from the term model at raw members of classes, the motives of the induction over the judgments, moved along derivable equalities and closed under the operations of a cwf and the base type; 2026-10-28)
