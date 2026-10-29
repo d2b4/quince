@@ -21,7 +21,8 @@
     4. Decidable paths
 
     Layer: Numbers.
-    Dependencies: Hierarchy Operations, Notations; Numbers Nat; HoTT
+    Dependencies: Combinatorics NatDouble (for [nat_double]);
+    Hierarchy Operations, Notations; Numbers Nat; HoTT
     Basics, Types, Spaces.Nat.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
@@ -29,6 +30,7 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Combinatorics Require Import NatDouble.
 From Quince.Numbers Require Import Nat.
 Local Open Scope hierarchy_scope.
 
@@ -51,12 +53,6 @@ Fixpoint binnat_double (n : binnat) : binnat :=
   | bzero => bzero
   | double1 n' => double2 (binnat_double n')
   | double2 n' => double2 (binnat_succ (binnat_double n'))
-  end.
-
-Fixpoint nat_double (n : nat) : nat :=
-  match n with
-  | O => O
-  | S n' => S (S (nat_double n'))
   end.
 
 Fixpoint binnat_of_nat (n : nat) : binnat :=

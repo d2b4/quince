@@ -134,7 +134,7 @@ Section DyadicInf.
     destruct (Rle_lt_dec (dyadic_inf x) 1) as [le | lt]; [exact le |].
     assert (p : 0 < dyadic_inf x - 1) by linarith.
     pose proof (half_pow_small _ p) as h. strip_truncations. destruct h as [n hn].
-    pose proof (dyadic_inf_le x _ n (snd (gu n) (S (pow2 n)) x (leq_refl _))) as l.
+    pose proof (dyadic_inf_le x _ n (snd (gu n) (S (nat_pow 2 n)) x (leq_refl _))) as l.
     rewrite dyadic_S, dyadic_pow2 in l. linarith.
   Qed.
 
@@ -199,7 +199,7 @@ Section DyadicInf.
     pose proof (dyadic_pow2 0) as e1.
     destruct (Rle_lt_dec (dyadic k n) (dyadic 1 0)) as [le | lt].
     - elim (nv (dyadic_stage_mono k n 1 0 le x v)).
-    - change (dyadic 1 0) with (dyadic (pow2 0) 0) in lt. rewrite e1 in lt.
+    - change (dyadic 1 0) with (dyadic (nat_pow 2 0) 0) in lt. rewrite e1 in lt.
       exact (Rlt_le_incl _ _ lt).
   Qed.
 

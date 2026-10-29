@@ -21,7 +21,8 @@
     3. The sequence of stages
 
     Layer: Topology.
-    Dependencies: Space, Compact, Normal, Dyadic; Hierarchy Operations,
+    Dependencies: Space, Compact, Normal, Dyadic; Combinatorics
+    NatDouble; Hierarchy Operations,
     Notations, HPropLattice, Subsets, DependentChoice; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
@@ -30,6 +31,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets
   DependentChoice.
+From Quince.Combinatorics Require Import NatDouble.
 From Quince.Topology Require Import Space Compact Normal Dyadic.
 
 Local Open Scope hierarchy_scope.
@@ -68,11 +70,11 @@ Section Stages.
   (** At level [n] the opens are separated in turn and the whole space past [2^n]. *)
   Definition dyadic_stage_good (n : nat) (s : dyadic_stage X) : Type
     := (forall k, is_open (fst s k)) * (forall k, separates (snd s k) (fst s k) (fst s (S k)))
-       * (forall k x, (pow2 n < k)%nat -> fst s k x).
+       * (forall k x, (nat_pow 2 n < k)%nat -> fst s k x).
 
   (** [s'] keeps the opens of [s] at the even places. *)
   Definition dyadic_stage_refines (s s' : dyadic_stage X) : Type
-    := forall k x, fst s' (double k) x <-> fst s k x.
+    := forall k x, fst s' (nat_double k) x <-> fst s k x.
 
   Global Instance ishprop_stage_good (n : nat) (s : dyadic_stage X) : IsHProp (dyadic_stage_good n s).
   Proof. unfold dyadic_stage_good. exact _. Qed.
@@ -90,8 +92,8 @@ Section Stages.
       space from there on. *)
   Definition dyadic_stage_next (n : nat) (s : dyadic_stage X) (g : nat -> (X -> HProp) * (X -> HProp))
     : dyadic_stage X
-    := (interleave (fst s) (fun k => fst (below_or (pow2 n) (⊤, ⊥) g k)),
-        interleave (snd s) (fun k => snd (below_or (pow2 n) (⊤, ⊥) g k))).
+    := (interleave (fst s) (fun k => fst (below_or (nat_pow 2 n) (⊤, ⊥) g k)),
+        interleave (snd s) (fun k => snd (below_or (nat_pow 2 n) (⊤, ⊥) g k))).
 
   Example dyadic_stage_next_odd (s : dyadic_stage X) (g : nat -> (X -> HProp) * (X -> HProp))
     : (fst (dyadic_stage_next 0 s g) 1%nat, fst (dyadic_stage_next 0 s g) 3%nat) = (fst (g 0%nat), ⊤)
@@ -101,14 +103,14 @@ Section Stages.
 
     Context (n : nat) (s : dyadic_stage X) (hs : dyadic_stage_good n s)
       (g : nat -> (X -> HProp) * (X -> HProp))
-      (hg : forall k, (k < pow2 n)%nat -> interpolates s k (g k)).
+      (hg : forall k, (k < nat_pow 2 n)%nat -> interpolates s k (g k)).
 
     Lemma dyadic_stage_next_open (j : nat) : is_open (fst (dyadic_stage_next n s g) j).
     Proof.
       cbn [dyadic_stage_next fst]. destruct (nat_parity j) as [[k p] | [k p]]; rewrite p.
       - rewrite interleave_even. exact (fst (fst hs) k).
       - rewrite interleave_odd. unfold below_or.
-        destruct (leq_dichotomy (S k) (pow2 n)) as [l | l];
+        destruct (leq_dichotomy (S k) (nat_pow 2 n)) as [l | l];
           [exact (fst (fst (hg k l))) | exact open_top].
     Qed.
 
@@ -118,22 +120,23 @@ Section Stages.
     Proof.
       cbn [dyadic_stage_next fst snd]. destruct (nat_parity j) as [[k p] | [k p]]; rewrite p.
       - rewrite interleave_even, interleave_even, interleave_odd. unfold below_or.
-        destruct (leq_dichotomy (S k) (pow2 n)) as [l | l]; [exact (snd (fst (hg k l))) |].
+        destruct (leq_dichotomy (S k) (nat_pow 2 n)) as [l | l]; [exact (snd (fst (hg k l))) |].
         exact (separates_mono _ _ _ _ (snd (fst hs) k) (fun _ _ => tt)).
-      - change (S (S (double k))) with (double (S k)).
+      - change (S (S (nat_double k))) with (nat_double (S k)).
         rewrite interleave_odd, interleave_odd, interleave_even. unfold below_or.
-        destruct (leq_dichotomy (S k) (pow2 n)) as [l | l]; [exact (snd (hg k l)) |].
+        destruct (leq_dichotomy (S k) (nat_pow 2 n)) as [l | l]; [exact (snd (hg k l)) |].
         exact (separates_top _ _ (fun x => snd hs (S k) x l)).
     Qed.
 
-    Lemma dyadic_stage_next_top (j : nat) (x : X) (l : (pow2 (S n) < j)%nat)
+    Lemma dyadic_stage_next_top (j : nat) (x : X) (l : (nat_pow 2 (S n) < j)%nat)
       : fst (dyadic_stage_next n s g) j x.
     Proof.
-      cbn [dyadic_stage_next fst]. destruct (nat_parity j) as [[k p] | [k p]]; rewrite p in l |- *.
-      - rewrite interleave_even. exact (snd hs k x (double_lt_inv _ _ l)).
+      rewrite nat_pow_two_succ in l. cbn [dyadic_stage_next fst].
+      destruct (nat_parity j) as [[k p] | [k p]]; rewrite p in l |- *.
+      - rewrite interleave_even. exact (snd hs k x (nat_double_lt_inv _ _ l)).
       - rewrite interleave_odd. unfold below_or.
-        destruct (leq_dichotomy (S k) (pow2 n)) as [l' | l']; [| exact tt].
-        elim (lt_irrefl _ (lt_leq_lt_trans (double_lt_odd_inv _ _ l) l')).
+        destruct (leq_dichotomy (S k) (nat_pow 2 n)) as [l' | l']; [| exact tt].
+        elim (lt_irrefl _ (lt_leq_lt_trans (nat_double_lt_odd_inv _ _ l) l')).
     Qed.
 
     Lemma dyadic_stage_next_refines : dyadic_stage_refines s (dyadic_stage_next n s g).
@@ -152,7 +155,7 @@ Section Stages.
     { intros k. pose proof (normal_interpolate (snd s k) (fst s k) (fst s (S k))
                               (fst (fst hs) (S k)) (snd (fst hs) k)) as t.
       strip_truncations. destruct t as [M [W' q]]. exact (tr ((M, W'); q)). }
-    pose proof (choice_below (⊤, ⊥) (interpolates s) (pow2 n) (fun k _ => hq k)) as hg.
+    pose proof (choice_below (⊤, ⊥) (interpolates s) (nat_pow 2 n) (fun k _ => hq k)) as hg.
     strip_truncations. destruct hg as [g hg].
     exact (tr (dyadic_stage_next n s g; ((dyadic_stage_next_open n s hs g hg,
                                     dyadic_stage_next_separates n s hs g hg,

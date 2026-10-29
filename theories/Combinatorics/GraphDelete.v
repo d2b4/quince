@@ -16,7 +16,7 @@
     3. Subgraphs
 
     Layer: Combinatorics.
-    Dependencies: SimpleGraph, ListSum, FiniteSum, Hierarchy Operations,
+    Dependencies: SimpleGraph, ListSum, FiniteSum, NatDouble; Hierarchy Operations,
     Notations, Monoid; Hierarchy FinSets; HoTT Basics, Types,
     Spaces.Nat.
 
@@ -24,7 +24,7 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid.
-From Quince.Combinatorics Require Import ListSum FiniteSum SimpleGraph.
+From Quince.Combinatorics Require Import ListSum FiniteSum SimpleGraph NatDouble.
 
 (** The natural numbers as the carrier of the sums, as in
     [SimpleGraph]; Numbers/Nat registers them globally, one layer up. *)
@@ -162,22 +162,12 @@ Proof.
   exact (ap (plus _) (ap011 plus (sum_fin_point u) (sum_fin_point v))).
 Qed.
 
-Lemma nat_double_inj (a b : nat) : a + a = b + b -> a = b.
-Proof.
-  revert b; induction a as [| a IH]; intros [| b] h.
-  - reflexivity.
-  - elim (neq_nat_zero_succ _ h).
-  - elim (neq_nat_zero_succ _ h^).
-  - apply (ap S), IH.
-    rewrite !nat_add_succ_r in h. exact (path_nat_succ _ _ (path_nat_succ _ _ h)).
-Qed.
-
 (** Deleting an edge lowers the edge count by one. *)
 Theorem edges_delete_edge {n : nat} (G : SimpleGraph n) (u v : Fin n)
   (e : adj G u v = true)
   : edges G = S (edges (delete_edge G u v)).
 Proof.
-  apply nat_double_inj.
+  apply nat_double_inj. rewrite !nat_double_plus.
   refine ((handshake G)^ @ darts_delete_edge G u v e @ _).
   refine (ap (fun d => d + 2) (handshake (delete_edge G u v))
           @ nat_add_comm _ 2 @ _).

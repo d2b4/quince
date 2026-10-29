@@ -37,7 +37,7 @@ headers cite the hint as their route's record.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-29, when S12-10 was fixed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-29, when S12-11 was fixed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -850,24 +850,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 Found by the fourth section 12 review (2026-10-29).
 
-- **S12-11. Doubling on `nat` is defined twice.** `Topology/Dyadic`'s
-  `double` is `Numbers/BinNat`'s `nat_double`, the same `Fixpoint`, and
-  its `pow2 n` (`double_iter n 1`) is the kernel's `nat_pow 2 n`.
-  `Topology/` cannot import `Numbers/BinNat` (only `Numbers/Linarith`),
-  so the copy was made; `Combinatorics/GraphDelete`'s `nat_double_inj`
-  and `Algebra/BinNatInitial`'s `nat_double_plus` are lemmas about the
-  same doubling, stated once on `a + a` and once on `nat_double`.
-  Fixing it gains one doubling with its laws (`double_leq`,
-  `double_lt_inv`, `double_lt_odd_inv`, `nat_parity`, `nat_double_plus`,
-  `nat_double_inj`) in one place. Builds on it: `Dyadic`'s dyadic
-  rationals, `UrysohnStages`, `Urysohn`, `Numbers/BinNat` and the binary
-  naturals above it. Fix: a new `Combinatorics/NatDouble` (imported by
-  both `Numbers/` and `Topology/`) takes `nat_double` and the laws
-  above; `BinNat` and `Dyadic` import it and `Dyadic`'s `double` is
-  deleted for `nat_double`; `pow2` becomes `nat_pow 2`, if `dyadic_pow2`
-  and the Examples still compute by `idpath`, and otherwise stays with a
-  lemma equating the two.
-
 - **S12-12. "Infinitely often" is defined twice and written out once
   more.** `Topology/CompleteTotallyBounded`'s `infinitely T` and
   `Probability/Oscillation`'s `often P` are both `forall N, merely {n &
@@ -896,6 +878,17 @@ Found by the fourth section 12 review (2026-10-29).
   Connectedness (a) row and add an absent row, Connectedness (c),
   "products of connected spaces connected", after Connectedness (b),
   with the Mathlib `Topology.Connected.Basic` shape as its source.
+
+S12-11, a finding of the fourth review of section 12 (2026-10-29), was
+fixed on 2026-10-29: `Combinatorics/NatDouble` holds `nat_double`
+(moved from `Numbers/BinNat`, replacing `Topology/Dyadic`'s `double`)
+with `nat_double_plus` (from `Algebra/BinNatInitial`), `nat_double_inj`
+(from `Combinatorics/GraphDelete`, now stated on `nat_double`),
+`nat_parity`, `nat_double_leq`, `nat_double_lt_inv` and
+`nat_double_lt_odd_inv` (from `Dyadic`), and `nat_pow_two_succ`
+(`nat_pow 2 (S n) = nat_double (nat_pow 2 n)`). `Dyadic`'s `pow2` is
+deleted for the kernel's `nat_pow 2`; `dyadic_pow2` and the Examples
+still compute.
 
 S12-10, a finding of the fourth review of section 12 (2026-10-29), was
 fixed on 2026-10-29: `Analysis/HalfPow` holds the halving sequence

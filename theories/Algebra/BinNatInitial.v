@@ -23,7 +23,8 @@
     3. Uniqueness, and the equivalence with [nat] as semirings
 
     Layer: Algebra.
-    Dependencies: RingHom; Numbers BinNat, BinNatSemiRing, Nat; Hierarchy Operations,
+    Dependencies: RingHom; Numbers BinNat, BinNatSemiRing, Nat;
+    Combinatorics NatDouble; Hierarchy Operations,
     Notations, Monoid, Ring, OrderedRing; HoTT Basics, Types,
     Spaces.Nat.
 
@@ -32,6 +33,7 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring OrderedRing.
+From Quince.Combinatorics Require Import NatDouble.
 From Quince.Algebra Require Import RingHom.
 From Quince.Numbers Require Import Nat BinNat BinNatSemiRing.
 Local Open Scope hierarchy_scope.
@@ -48,13 +50,6 @@ Fixpoint of_binnat {A : Type} `{Plus A, Zero A, One A} (n : binnat) : A :=
 Example of_binnat_nat : of_binnat (A := nat) (binnat_of_nat 10) = 10 := idpath.
 
 (** * 2. It is [of_nat] after [nat_of_binnat] *)
-
-Lemma nat_double_plus (n : nat) : nat_double n = (n + n)%nat.
-Proof.
-  induction n as [| n IH].
-  - reflexivity.
-  - exact (ap (fun k => S (S k)) IH @ ap S (nat_add_succ_r n n)^).
-Qed.
 
 Section OfBinNat.
 
