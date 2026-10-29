@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-28, when (e3c3b2b1) landed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-28, when (e3c3b2b2) landed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -655,7 +655,7 @@ Each node is split into sub-nodes before work starts.
 | Models of dependent type theory (e3c3b1): those maps a strict morphism of cwfs from the term model | present | Quince `TypeTheory/CwFTermInterpLaws`, `CwFTermMor` (original; Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Definition 4, Theorem 10 (p. 43)); by the values at members of composites, substitutions and comprehensions; split from (e3c3b) 2026-10-28; [hint](hints/17-type-theory.md) |
 | Models of dependent type theory (e3c3b2a): that morphism preserving the base type, the unit and the identity types | present | Quince `TypeTheory/CwFMorUnitId`, `CwFTermMorUnitId` (original; Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, pp. 35–36, Theorem 10 (p. 43)); split from (e3c3b2) 2026-10-28; [hint](hints/17-type-theory.md) |
 | Models of dependent type theory (e3c3b2b1): that morphism preserving Π (with λ) | present | Quince `TypeTheory/CwFMorPi`, `CwFTermMorPi` (original; Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, section 5.3.1 (p. 40), Theorem 10 (p. 43)); split from (e3c3b2b) 2026-10-28; [hint](hints/17-type-theory.md) |
-| Models of dependent type theory (e3c3b2b2): that morphism preserving Σ (with pairing) | absent | Original, following Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Definition 26 and pp. 35–36, Theorem 10 (p. 43); needs (e3c3b2b1); split from (e3c3b2b) 2026-10-28; [hint](hints/17-type-theory.md) |
+| Models of dependent type theory (e3c3b2b2): that morphism preserving Σ (with pairing) | present | Quince `TypeTheory/CwFMorSigma`, `CwFTermMorSigma` (original; Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, p. 36 after Definition 26, Theorem 10 (p. 43)); split from (e3c3b2b) 2026-10-28; [hint](hints/17-type-theory.md) |
 | Models of dependent type theory (e3c3c): uniqueness of that morphism, so the syntax is initial among cwfs with those structures, as a far target | absent | Original, following Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10 (p. 43); needs (e3c3b2b2) and (e3b); split from (e3c3) 2026-10-28; [hint](hints/17-type-theory.md) |
 | Models of dependent type theory (e3c4): universes added, after (d4) and (d5); the source states no initiality with universes | absent | Original, following Hofmann (1997), section 2.1.6; needs (e3c3c); [hint](hints/17-type-theory.md) |
 | Gluing and normalisation by evaluation: Artin gluing, scones, free cartesian closed categories; simply typed normalisation, dependent canonicity | absent | Original, following Altenkirch, Hofmann, Streicher (CTCS 1995); Fiore (PPDP 2002), pp. 9–10; Coquand, arXiv 1810.09367v1, Thms. 3.1, 4.1; Kaposi, Huber, Sattler (FSCD 2019), §§5–7; needs section 7's comma, cartesian closed, presheaf rows, presheaf exponentials (no row), syntax and models rows; [hint](hints/17-type-theory.md) |

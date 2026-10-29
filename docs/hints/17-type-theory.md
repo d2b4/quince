@@ -485,13 +485,21 @@ of `rt_eq`, with `pdef_pcheck M _ _`, which takes `M` alone). (e3c3b2b) split 20
 `term_cwf_mor_pi`). In those proofs `pdef_pbind _ (pdef_pret _)` does
 not unify against the unfolded `int_ty`: `change` the goal to `pbind
 (iT B0 (sext ..)) (fun B' => pret ..)` and give `pdef_pbind` its `k`
-and `x`; and give `transport_sig_hset` its `P`. For (e3c3b2b2), in a
-file `CwFMorSigma` and one for `term_cwf_mor` after it: Σ's pairing
-takes `b` over `B[⟨id, a⟩]`, so first prove, for any strict `F`, that
-`F ⟨id, a⟩` is `⟨id, F a⟩` along `cm_ext` (from `cm_ext_pq`,
-`cm_tm_subst` and `cwf_pair_unique`; generalize the target of
-`cm_ext`'s path to destruct it); then `F (B[⟨id, a⟩])` is
-`cm_ty_ext F B` at `⟨id, F a⟩`. That lemma may be a batch of its own.
+and `x`; and give `transport_sig_hset` its `P`. (e3c3b2b2) landed 2026-10-28 as
+`TypeTheory/CwFMorSigma` (`cm_ext_hom`, `F u` along `cm_ext`;
+`cm_total`; `cm_ext_mor` from `cm_ext_pq` and
+`cwf_ext_map_transport`; `cm_ext_hom_p`, `cm_ext_tm`; `cm_inst`, `F
+⟨id, a⟩ = ⟨id, F a⟩`, by `path_cwf_ext`; `cm_inst_ty`, `cm_pairs`,
+the record `PreservesSigma`, `preserves_sig_fst`) and
+`CwFTermMorSigma` (`term_cwf_mor_sig_ty`, `term_cwf_mor_pair`,
+`term_cwf_mor_sigma`). In `term_cwf_mor_pair`, name the continuation
+of `rt_sig`'s bind with `pose (k := ..)` and `change` the goal to it;
+the term of `b` moves to its checked type by `path_sigma' _
+(cm_inst_ty F a B) idpath`. For (e3c3c): a record bundling
+`PreservesBase`, `PreservesUnit`, `PreservesId`, `PreservesPi` and
+`PreservesSigma`, and for any `G` with them, `cm_fun G X = cm_fun
+term_cwf_mor X` by induction on members of `X`'s class, as in the
+proposed shape above.
 
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),

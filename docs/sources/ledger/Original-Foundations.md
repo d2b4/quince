@@ -197,6 +197,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFTermMorUnitId.v` | original over `CwFTermMor`, `CwFMorUnitId` and `CwFTermUnitId` [191] |
 | `theories/TypeTheory/CwFMorPi.v` | original over `CwFMorphism` and `CwFPi` [192] |
 | `theories/TypeTheory/CwFTermMorPi.v` | original over `CwFTermMor`, `CwFMorPi` and `CwFTermLam` [192] |
+| `theories/TypeTheory/CwFMorSigma.v` | original over `CwFMorphism`, `CwFMorPi`, `CwFTransport`, `CwFWeaken` and `CwFSigma` [193] |
+| `theories/TypeTheory/CwFTermMorSigma.v` | original over `CwFTermMorPi`, `CwFMorSigma` and `CwFTermProj` [193] |
 | `theories/TypeTheory/PresheafTypes.v` | original over `Categories/Presheaf` and `Elements` [116] |
 | `theories/TypeTheory/PresheafTerms.v` | original over `PresheafTypes` [117] |
 | `theories/TypeTheory/PresheafCwF.v` | original over `CwF` and `PresheafTerms` [118] |
@@ -470,3 +472,4 @@ Notes:
 190. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43, as note 189, with Definition 4, pp. 9-10, the strict morphisms of `CwFMorphism`: the maps of note 189 commute with composition, substitution and comprehension, each by the value of the partial interpretation at a member of `γ ∘ δ`, `A[γ]`, `a[γ]` or `Γ.A`, and so form a strict morphism from the term model; its preservation of the structures is row (e3c3b2); 2026-10-28)
 191. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, pp. 35-36: a strict cwf-morphism preserves an `Iext`- or Σ-structure when it maps the source's components to the target's on the nose; Theorem 10, p. 43: the base type `o` preserved on the nose; read in the PDF's text layer; here the base type, unit and identity, with `tt` and `refl` then preserved as terms of a contractible type and of a proposition; 2026-10-28)
 192. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, section 5.3.1, p. 40, after Definition 28: a strict cwf-morphism preserves a Π-structure when it maps every component of the source's to the target's on the nose; Theorem 10, p. 43; the page rendered and read; here Π and λ along the morphism's path `F (Γ.A) = F Γ . F A`, with application then preserved since λ is an equivalence; 2026-10-28)
+193. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, section 5, p. 36, after Definition 26: a strict cwf-morphism preserves a Σ-structure when it maps the source's structure to the target's on the nose; Theorem 10, p. 43; the page rendered and read; here Σ and pairing, the pair's second term carried along `F ⟨id, a⟩ = ⟨id, F a⟩`, proved for any strict morphism from `cm_ext_pq`, with `fst` then preserved; 2026-10-28)
