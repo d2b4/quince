@@ -1497,7 +1497,8 @@ partial families `PFam` on a sieve over a generalised element `GenEl`,
 `PAgree`, `pfam_mono`, `pfam_restrict`; `KanStructure`, `Tube`, `Cap` on
 the face sieve `cap_sieve n r` (`z = r`), `KanStr`, `ishset_kanstr`,
 `path_kanstr`; and `KanSubst`, `kan_subst`) and (c2) the cwf of fibrant
-types. (c1) departs from the record above in two ways: a line is a
+types (landed 2026-10-29 as `TypeTheory/CwFStructured`, `str_cwf` and
+`str_proj`, and `KanCwF`, `kan_psh` and `fib_cwf`, as planned below). (c1) departs from the record above in two ways: a line is a
 generalised element with a separate naturality proof, not a
 `NatTrans`, and the cap and the composite are families on the faces
 `z = r` and `z = r'`, so the cap law is `PAgree b (kan_comp ...)` and no

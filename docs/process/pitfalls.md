@@ -843,3 +843,10 @@ entry when the tool is fixed so that the trap is gone.
   PFam A x _`, `PAgree t b` for `t : Tube A x φ` fails with "expected
   to have type PFam ?A ...". Give it, `PAgree (A := A) t b`, or name it
   by a section-local notation (2026-10-29, `TypeTheory/KanStructure`).
+- A lemma about `transport _ e` applied with `e` left to unification,
+  or written out as `(cat_id a).2`, can elaborate with both ends of
+  `e` set to one type and fail to match the goal. Take `e` from the
+  goal with `match goal with |- (transport _ ?e _).1 _ _ _ = _ => ...`,
+  or `rewrite` the lemma; and give a code path `idpath` through
+  `unshelve refine (lemma _ _ _ _ @ _); [exact idpath | ...]`
+  (2026-10-29, `TypeTheory/KanCwF`).
