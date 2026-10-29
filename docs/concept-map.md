@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-28, when (e3c1c1), (e3c1c2) and (e3c1c3) landed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-28, when the review of section 5 recorded S5-16 and S5-17. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -786,6 +786,39 @@ inequality lemmas of `Analysis/` are now one call of it.
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
+
+- **S5-16** (review of section 5, 2026-10-28). `Analysis/FrechetDerivative`
+  has 253 lines (guideline 250) and two subjects: the derivative of a
+  map `Rⁿ → Rᵐ` (sections 1 to 4) and, since the iterated partials of
+  section 16 (b′) landed on 2026-10-28, open sets of `Rⁿ` (section 5:
+  `IsOpenVec`, the `Example` `isopenvec_at` and `isopenvec_full`),
+  which nothing in the file uses. `Topology/EuclideanCompact` (the
+  agreement with the Euclidean metric's topology) and
+  `Tensor/IteratedPartialsOpen` use them. Fixing it brings the file
+  under the guideline and gives the open sets a module that later
+  files on open domains can import without the derivative. Fix in one batch: move section 5 to a
+  new `Analysis/OpenVec`, with its own header and ledger row, every
+  statement and name kept; drop the open-set sentences and Contents
+  item from `FrechetDerivative`'s header; import `OpenVec` in the two
+  users.
+
+- **S5-17** (review of section 5, 2026-10-28). The tail of a divergent
+  sum is stated three times. `Analysis/HarmonicSeries` has
+  `cv_infty_shift` (`f (j + n)`); `Analysis/DermanSacks` has
+  `cv_infty_tail` (`c (k + N)`), proved again by the same
+  `Trunc_functor` argument, used in `MDP/JaakkolaCompare` and
+  `TsitsiklisContract`; and `MDP/TsitsiklisShift` has
+  `cv_infty_shift_r` (`f (n + N)`), the same statement as
+  `cv_infty_tail`, derived from `cv_infty_shift` with `Funext`, used in
+  `MDP/JaakkolaEventually`, `TsitsiklisEventually` and
+  `JaakkolaBounded`. Fixing it leaves one statement per orientation
+  beside `cv_infty_le` and `cv_infty_scal`, and drops a `Funext` from
+  an MDP lemma; every later stochastic-approximation file takes a tail
+  of a divergent step-size sum. Fix in one batch: prove
+  `cv_infty_shift_r` in `HarmonicSeries`, beside `cv_infty_shift`, by
+  `DermanSacks`' proof of `cv_infty_tail` (no `Funext`); delete
+  `cv_infty_tail` and `TsitsiklisShift`'s copy, and switch the five
+  users to `HarmonicSeries`' lemma.
 
 S4-12, the finding of the review of section 4 (2026-10-28), was fixed
 on 2026-10-28: `Combinatorics/Counting` states the bound for finitely
