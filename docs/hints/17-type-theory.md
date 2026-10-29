@@ -1079,13 +1079,22 @@ and `w` along `pi_ty_subst`. `red_pi_ty_subst` is the law of
 `cwf_weaken_comp` (`(h · s)⁺ = h⁺ · s⁺` along `A[h · s] = A[s][h]`,
 through `transport_ext_*`, which carry substitutions out of `1.X`
 along paths of `X`) and `red_weaken_snd` (the second part of `m⁺` is
-`s⁺`). For (d3b): abstraction needs the decoding `El (pic u b) <~>
-forall x, El (b x)`, as `CwFFamiliesPi`'s `El_pic`. `λ (b, b')` is
-`(pi_lam P b, x ↦ code of u, u' ↦ b'(x, u, u')` moved along `pi_beta`
-at the closed instance`)`, and its inverse unlams the term and applies
-the witness. Then `pi_lam_subst` follows from `PiStr`'s own law with
-`path_redtm`, and `PreservesPi red_proj` holds with `pres_pi_ty` from
-`red_weaken_snd`.
+`s⁺`). (d3b) landed the same day in `TypeTheory/ReducibilityLam`,
+after section 3.1, pp. 4–5 (rendered), over the decoding `El_pic :
+El (pic u b) <~> forall x, El (b x)`, as `CwFFamiliesPi`'s. Its
+witness `red_lam_wit` is `red_pi_wit` (`El_pic⁻¹` twice) of `b'` read
+along `red_lam_pt` (`b[⟨g, u⟩] = app((λb)[g], u)`, from `red_app_tm`
+and `eissect`); `red_lam_wit_equiv` writes the same map as currying,
+`equiv_functor_forall_pb (El_tmc _)`, `El_pic⁻¹` twice and
+`equiv_transport`, so `isequiv_functor_sigma` makes `red_lam` an
+equivalence with no round-trip proof. Stability: `transport_el_pic`
+moves an `El_pic⁻¹` witness along any path of codes, given paths of
+the domain and family (path induction on the family's path, after
+`path_ishprop` replaces the given path); `transport_red_pi_wit` lifts
+it to the Π predicate with the hypotheses of `path_red_pi_pred`, so
+`red_lam_subst` reuses `red_pi_ty_subst`'s, with the point path
+`red_weaken_pt` now a lemma of `ReducibilityPi`. `pres_pi_ty` and
+`pres_pi_lam` of `red_proj` are `idpath`.
 
 **Checked against.** Altenkirch, Hofmann and Streicher (1995), p. 1
 (rendered); Fiore (2002), pp. 1, 9, 10 (rendered; its text layer

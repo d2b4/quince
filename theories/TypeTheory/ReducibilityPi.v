@@ -220,15 +220,38 @@ Section ReducibilityPi.
              (red_q M U El G' (red_ty_fmor M U m T))).
   Qed.
 
+  (** A point of [G.T] over [f y] is the image under [m⁺] of a point
+      over [y] whose term and witness agree with it. *)
+  Lemma red_weaken_pt {G G' : red_ctx M} (m : hom G' G) (T : RTy G) (y : G'.1)
+    (u : Tm (one; ty_subst Ty (G.2.2 (fst m.1 y)) T.1))
+    (u' : Tm (one; ty_subst Ty (G'.2.2 y) (ty_subst Ty (snd m.1) T.1)))
+    (eu : ((ty_subst Ty (G.2.2 (fst m.1 y)) T.1; u) : TT one)
+          = (ty_subst Ty (G'.2.2 y) (ty_subst Ty (snd m.1) T.1); u'))
+    (v : El (T.2 (fst m.1 y) u)) (v' : El ((ty_subst (red_ty M U) m T).2 y u'))
+    (l : T.2 (fst m.1 y) u = (ty_subst (red_ty M U) m T).2 y u') (hv : transport El l v = v')
+    : ((fst m.1 y; (u; v)) : red_ext_set M U El G T)
+      = fst (cwf_weaken (red_cwf M U El) m T).1 (y; (u'; v')).
+  Proof.
+    pose (E := red_ext M U El G' (red_ty_fmor M U m T)).
+    pose (eq := (ty_subst_comp (red_ty M U) (red_p M U El G' (red_ty_fmor M U m T)) m T)^).
+    pose (q := red_q M U El G' (red_ty_fmor M U m T)).
+    srefine (path_sigma' _ idpath (path_sigma' _ _ _)).
+    - apply path_tm_total. refine (eu @ _). symmetry.
+      refine (total_transport_fwd M _ _ @ _).
+      refine (ap (total_tm_fmor M (cwf_pair M ((G'.2).2 y) u'))
+                (red_tm_transport_fam_fst M U El (fun B0 : RTy E => B0) eq q) @ _).
+      exact ((cwf_ext_tm_subst M _)^ @ cwf_ext_tm_pair M _ _).
+    - refine (transport_compose El (T.2 (fst m.1 y)) _ _ @ _).
+      refine (_ @ ((red_tm_transport_fam M U El (fun B0 : RTy E => B0) eq q (y; u'; v')).2)^).
+      cbn. rewrite <- hv. rewrite <- !transport_pp. apply transport_el_path.
+  Qed.
+
   Theorem red_pi_ty_subst {G G' : red_ctx M} (m : hom G' G) (T : RTy G)
     (B : RTy (red_ext M U El G T))
     : ty_subst (red_ty M U) m (red_pi_ty T B)
       = red_pi_ty (ty_subst (red_ty M U) m T)
           (ty_subst (red_ty M U) (cwf_weaken (red_cwf M U El) m T) B).
   Proof.
-    pose (E := red_ext M U El G' (red_ty_fmor M U m T)).
-    pose (eq := (ty_subst_comp (red_ty M U) (red_p M U El G' (red_ty_fmor M U m T)) m T)^).
-    pose (q := red_q M U El G' (red_ty_fmor M U m T)).
     srefine (path_redty M U _ _ _ _).
     - exact (pi_ty_subst M P _ _ (snd m.1) T.1 B.1
              @ ap (fun k => pi_ty P (ty_subst Ty (snd m.1) T.1) (ty_subst Ty k B.1))
@@ -240,17 +263,9 @@ Section ReducibilityPi.
       + intros u u' eu. cbn beta. apply (ap (T.2 (fst m.1 y))). apply path_tm_total.
         exact (eu @ (total_transport_fwd M _ _)^).
       + intros u u' eu v v' hv t0 t0' ht. cbn beta.
-        srefine (red_ty_ap B (path_sigma' _ idpath (path_sigma' _ _ _)) _ _ _).
-        * apply path_tm_total. refine (eu @ _). symmetry.
-          refine (total_transport_fwd M _ _ @ _).
-          refine (ap (total_tm_fmor M (cwf_pair M ((G'.2).2 y) u'))
-                    (red_tm_transport_fam_fst M U El (fun B0 : RTy E => B0) eq q) @ _).
-          exact ((cwf_ext_tm_subst M _)^ @ cwf_ext_tm_pair M _ _).
-        * refine (transport_compose El (T.2 (fst m.1 y)) _ _ @ _).
-          refine (_ @ ((red_tm_transport_fam M U El (fun B0 : RTy E => B0) eq q (y; u'; v')).2)^).
-          cbn. rewrite <- hv. rewrite <- !transport_pp. apply transport_el_path.
-        * refine (total_transport_fwd M _ _ @ ht @ _). symmetry.
-          exact (total_transport_fwd M _ _ @ total_transport_fwd M _ _).
+        srefine (red_ty_ap B (red_weaken_pt m T y u u' eu v v' _ hv) _ _ _).
+        refine (total_transport_fwd M _ _ @ ht @ _). symmetry.
+        exact (total_transport_fwd M _ _ @ total_transport_fwd M _ _).
       + exact (total_transport_fwd M _ _ @ total_transport_fwd M _ _ @ e
                @ (total_transport_fwd M _ _)^).
   Qed.
