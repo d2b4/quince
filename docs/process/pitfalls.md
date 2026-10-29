@@ -838,3 +838,8 @@ entry when the tool is fixed so that the trap is gone.
   `destruct e` alone fails to abstract. Leaving a path of codes as an
   evar for a later `refine` to unify took 25 s in one step; give it
   explicitly (2026-10-29, `TypeTheory/PresheafPiLam`).
+- An implicit argument is not inferred through a definition that
+  unfolds to the type it is read from: with `Tube A x φ :=
+  PFam A x _`, `PAgree t b` for `t : Tube A x φ` fails with "expected
+  to have type PFam ?A ...". Give it, `PAgree (A := A) t b`, or name it
+  by a section-local notation (2026-10-29, `TypeTheory/KanStructure`).

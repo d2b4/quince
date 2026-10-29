@@ -1491,8 +1491,25 @@ the terms of `B'` (Hofmann's `Π(σ, τ)_I(γ)`), and take the fibre at
 `pshpic I` along a path of pairs from `σ ∘ ŷδ = ŷ(σ δ)`; the pair
 path needs `ty_subst_comp` and a composition law for `psh_wk`. In the
 proofs reach every path of codes or of elements of `El u` with
-`path_ishprop`, as `transport_El_sigc` does. (c) `KanStr`, its stability, and the cwf of fibrant types
-(one or two batches); (d) Π and Σ preserve Kan structures (one batch
+`path_ishprop`, as `transport_El_sigc` does. (c) `KanStr`, its stability, and the cwf of fibrant types,
+split 2026-10-29 into (c1) (landed 2026-10-29 as `TypeTheory/KanFamily`,
+partial families `PFam` on a sieve over a generalised element `GenEl`,
+`PAgree`, `pfam_mono`, `pfam_restrict`; `KanStructure`, `Tube`, `Cap` on
+the face sieve `cap_sieve n r` (`z = r`), `KanStr`, `ishset_kanstr`,
+`path_kanstr`; and `KanSubst`, `kan_subst`) and (c2) the cwf of fibrant
+types. (c1) departs from the record above in two ways: a line is a
+generalised element with a separate naturality proof, not a
+`NatTrans`, and the cap and the composite are families on the faces
+`z = r` and `z = r'`, so the cap law is `PAgree b (kan_comp ...)` and no
+statement has a transport. A family's naturality quantifies over every
+path of points, so `kan_subst`'s composite is `K`'s along `σ ∘ x` with
+the same values. For (c2): build a cwf from any cwf `M` and a functor
+`P : Functor (elements (cwf_ty M)) hset_precategory` of structures on
+types (types `{A & P (Γ; A)}`, terms and comprehension those of `M`),
+then take `P (Γ; A) := KanStr A` with `kan_subst` moved along the path
+of the morphism of elements; its functor laws are `path_kanstr` with
+`transport_El_any`, since a transported composite has, at a point, the
+value of the composite at the same point up to a path of codes; (d) Π and Σ preserve Kan structures (one batch
 each); (e) path types (one batch); (f) the Orton–Pitts axioms checked,
 ax1 through cosiftedness (one batch).
 
