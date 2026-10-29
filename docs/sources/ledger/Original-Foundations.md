@@ -193,6 +193,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFTermInterpSub.v` | original over `CwFTermInterp`, `CwFTermTerms` and `CwFTermUnitId` [189] |
 | `theories/TypeTheory/CwFTermInterpLaws.v` | original over `CwFTermInterpSub` and `CwFTermModel` [190] |
 | `theories/TypeTheory/CwFTermMor.v` | original over `CwFTermInterpLaws` and `CwFMorphism` [190] |
+| `theories/TypeTheory/CwFMorUnitId.v` | original over `CwFMorphism`, `CwFUnit` and `CwFIdentity` [191] |
+| `theories/TypeTheory/CwFTermMorUnitId.v` | original over `CwFTermMor`, `CwFMorUnitId` and `CwFTermUnitId` [191] |
 | `theories/TypeTheory/PresheafTypes.v` | original over `Categories/Presheaf` and `Elements` [116] |
 | `theories/TypeTheory/PresheafTerms.v` | original over `PresheafTypes` [117] |
 | `theories/TypeTheory/PresheafCwF.v` | original over `CwF` and `PresheafTerms` [118] |
@@ -464,3 +466,4 @@ Notes:
 188. (Hofmann, "Syntax and semantics of dependent types" (1997), Theorem 3.35, as the map row cites it, not read for this batch: soundness of the partial interpretation, for the rules of Σ-types, the instantiation `⟨id, a⟩` having `cwf_inst` as its value by definition; then the theorem that every derivable judgment is sound, by one mutual `Fixpoint` over the four judgment families sending each rule to its closure lemma; 2026-10-28)
 189. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43, as the section 17 hint records its reading: the term model initial among cwfs with the unit, extensional identity, Π and Σ structures; here its first step, the classes of the term model sent to telescopes, types, morphisms and terms of any such cwf, each the unique value of the partial interpretation at its members, by soundness and unique choice; Hofmann (1997), Theorem 3.35, for the route, not read; 2026-10-28)
 190. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43, as note 189, with Definition 4, pp. 9-10, the strict morphisms of `CwFMorphism`: the maps of note 189 commute with composition, substitution and comprehension, each by the value of the partial interpretation at a member of `γ ∘ δ`, `A[γ]`, `a[γ]` or `Γ.A`, and so form a strict morphism from the term model; its preservation of the structures is row (e3c3b2); 2026-10-28)
+191. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, pp. 35-36: a strict cwf-morphism preserves an `Iext`- or Σ-structure when it maps the source's components to the target's on the nose; Theorem 10, p. 43: the base type `o` preserved on the nose; read in the PDF's text layer; here the base type, unit and identity, with `tt` and `refl` then preserved as terms of a contractible type and of a proposition; 2026-10-28)

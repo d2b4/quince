@@ -468,17 +468,25 @@ last `pdef_pret` given its value and type, as `SubOf M t` or
 `cm_empty` is `ap sobj int_tctx_one`, `cm_ext` is `ap sobj
 int_tctx_ext`, and `cm_ext_pq` is `int_tpq`, from `pq_at`, which
 inducts on `e : u = sext t x` with `revert u e; snapply paths_ind_r`).
-For (e3c3b2): no preservation predicate for dependent structures
-exists yet (`LambdaCwFInitial` has the simply typed one). State it for
-any `F : CwFMor M N` in its own file: `cm_ty F (unit_ty Γ)` is the unit
-type, `cm_ty F (id_ty a a')` is `id_ty (F a) (F a')`, and for Π and Σ
-the image of `B` over `F (Γ.A)` is carried to `F Γ . F A` along
-`cm_ext F Γ A` before `pi_ty`, `pi_lam`, `sig_ty` and `sig_pair` are
-compared; the base type along `cm_empty`. The unit's and identity's
-terms are then determined (both are propositions in `M`). For
-`term_cwf_mor`, each is `pdef_unique` at a member of the type former's
-class, as `int_tty_unit` does, with `int_tctx_ext` for the extended
-context.
+(e3c3b2) split 2026-10-28 into (e3c3b2a), the base type, unit and
+identity, and (e3c3b2b), Π and Σ. (e3c3b2a) landed 2026-10-28 as
+`TypeTheory/CwFMorUnitId` (`PreservesBase`, along `cm_empty`;
+`PreservesUnit`; `PreservesId`; `preserves_unit_tt` and
+`preserves_id_refl`, the terms being forced) and `CwFTermMorUnitId`
+(`term_cwf_mor_base` by `transport_compose` and `int_tty_base`;
+`term_cwf_mor_unit` is `int_tty_unit`; `term_cwf_mor_id` by the value
+of `rt_eq`, with `pdef_pcheck M _ _`, which takes `M` alone). For
+(e3c3b2b), in a file `CwFMorPiSigma` and one for `term_cwf_mor` after
+it: carry `F B : Ty (F (Γ.A))` to `F Γ . F A` by `transport` along
+`cm_ext F Γ A`, and a term `F b` along `path_sigma' _ (cm_ext F Γ A)
+idpath` in `cwf_tm N`, then compare `pi_ty` and `pi_lam`. For the term
+model, move `pdef_int_tty (cin_text m mA) mB` to `sext` with
+`transport_pdef_ty (int_tctx_ext X A)` and `transport_compose`; terms
+need the same helper for `TmOf`. Σ's pairing takes `b` over
+`B[⟨id, a⟩]`, so first prove, for any strict `F`, that `F ⟨id, a⟩` is
+`⟨id, F a⟩` along `cm_ext` (from `cm_ext_pq` and `cwf_pair_unique`);
+then `F (B[⟨id, a⟩])` is the carried `F B` at `⟨id, F a⟩`. That lemma
+may be a batch of its own.
 
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),
