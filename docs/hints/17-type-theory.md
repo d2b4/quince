@@ -963,7 +963,23 @@ terms of the universe type over `Γ` are maps `Γ → fib_presheaf`
 the points where `φ` holds (`PresheafCofType.psh_restrict_equiv`); a
 partial element of the universe on a sieve `S` of `[n]` is such a map
 from `y[n], S`, read at each `f` in `S`, and (d2)'s decoding gives the
-type `E` with its Kan structure.
+type `E` with its Kan structure. **(d5c) landed** the same day as
+`TypeTheory/UnivPartial`: `ds_cof S : NatTrans (y c) cof_psh` (`f ↦
+ds_pull S f`), `cof_holds` and `cof_point` (a point of `y c, S` is a
+map in `S`, through `ds_cof_at`, which costs an `id_left`), `upart xn t
+: NatTrans (y c, S) F` from any `t : PFam (fib_univ_ty Γ) x S` over a
+natural `x` (naturality is `t.2` at `xn`, then `eisretr`, as in
+`fib_tm_nat`), `upart_ty` and `upart_kan` (`fib_decode_kan` along it),
+`cube_line φ` (`z ↦ cof_point (cube_lift z.1) _`; naturality by
+`apply path_sigma_hprop`, not `exact (path_sigma_hprop _ _ _)`, whose
+first components do not unify), `de_term φ r` (`z ↦ dim_subst r z.1`;
+give `Build_DimEnd` its `Γ` and the type of `z`), and `tube_end_ty`,
+`tube_end_kan`, `E(r)` for a tube. For (d5d): the context is `y[n],
+ds_cof φ` and the coercion `coe_map (cube_line φ) (upart_kan xn t)
+(de_term φ r') (de_term φ r)`; the other face is `CubeCofibration.ds_eq
+r r'`, and the cap `B` is a `PFam` on `cap_sieve n r`, so `upart` of the
+cap is over `y[n + 1], cap_sieve n r`, to be pulled back to `y[n]`
+along `g ↦ g ⊕ 1` followed by the end `⟨r g/z⟩`.
 
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
