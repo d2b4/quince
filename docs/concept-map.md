@@ -859,6 +859,12 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 None is open.
 
+The sixth review of section 2 (2026-10-29) found nothing: since the
+fifth (2026-10-24) no section 2 row landed, and the fixes that touched
+its files (S2-13, S14-5, S32-1, S1-10, S12-11) left no duplicate,
+oversized file or stale row. The next review waits for ten qualifying
+commits.
+
 S13-10, a finding of the third review of section 13 (2026-10-29), was
 fixed on 2026-10-29: `Measure/LebesgueVecInvariant`'s
 `lebesgue_vec_translate` and `lebesgue_vec_permute` read the map's
