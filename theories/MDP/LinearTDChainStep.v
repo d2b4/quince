@@ -29,10 +29,10 @@
     Layer: MDP.
     Dependencies: LinearTDPoisson, ChainPoissonFinite, LinearTDSample,
     LinearTDMean, FiniteSelect, ChainMixing, StationaryNorm, Pmf,
-    PmfExpectation; Probability FiniteSpace; Combinatorics ListSum,
-    FiniteSum, FiniteSumRing, FiniteTypes; Reals Axioms, Ring, Order;
-    Hierarchy Operations, Notations, Orders, FinInduction, FinNat,
-    FinSeq, FinSets; HoTT Basics, Spaces.Nat.
+    PmfExpectation; LinearAlgebra DotProduct; Probability FiniteSpace;
+    Combinatorics ListSum, FiniteSum, FiniteSumRing, FiniteTypes; Reals
+    Axioms, Ring, Order; Hierarchy Operations, Notations, Orders,
+    FinInduction, FinNat, FinSeq, FinSets; HoTT Basics, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -42,17 +42,18 @@ From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
 From Quince.Reals Require Import Axioms Ring Order.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
   FiniteSumRing.
+From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Probability Require Import FiniteSpace.
 From Quince.MDP Require Import Pmf PmfExpectation StationaryNorm ChainMixing ChainPoissonFinite
   LinearTDMean FiniteSelect LinearTDSample LinearTDPoisson.
 
 Local Open Scope hierarchy_scope.
 
-Lemma chain_expect_vdot {X : Type} (t : X -> Pmf X) {n : nat} (u : Fin n -> R)
+Lemma chain_expect_dot {X : Type} (t : X -> Pmf X) {n : nat} (u : Fin n -> R)
   (f : X -> Fin n -> R) (x : X)
-  : chain_expect t (fun y => vdot u (f y)) x = vdot u (fun j => chain_expect t (fun y => f y j) x).
+  : chain_expect t (fun y => dot u (f y)) x = dot u (fun j => chain_expect t (fun y => f y j) x).
 Proof.
-  unfold chain_expect, vdot. rewrite pmf_expect_sum_fin. apply sum_fin_ext. intro j.
+  unfold chain_expect, dot. rewrite pmf_expect_sum_fin. apply sum_fin_ext. intro j.
   exact (pmf_expect_scal _ _ _).
 Qed.
 
@@ -74,11 +75,11 @@ Section ChainStep.
     := fun i => θ i + α * dir θ (x, y) i.
 
   (** [H(θ, x) = (θ - θs)ᵀ Ĝ(θ, x)]. *)
-  Definition td_H (θ : Fin n -> R) (x : X) : R := vdot (err θ) (G θ x).
+  Definition td_H (θ : Fin n -> R) (x : X) : R := dot (err θ) (G θ x).
 
   (** The update less its mean given the state. *)
   Definition td_M1 (θ : Fin n -> R) (x y : X) : R
-    := vdot (err θ) (fun j => dir θ (x, y) j - td_cond t r γ φ θ x j).
+    := dot (err θ) (fun j => dir θ (x, y) j - td_cond t r γ φ θ x j).
 
   (** The perturbation at the next state less its mean given the state. *)
   Definition td_M2 (θ : Fin n -> R) (x y : X) : R := td_H θ y - chain_expect t (td_H θ) x.
@@ -97,14 +98,14 @@ Section ChainStep.
 
   Theorem td_M1_mean (θ : Fin n -> R) (x : X) : chain_expect t (td_M1 θ x) x = 0.
   Proof.
-    unfold td_M1. rewrite chain_expect_vdot.
-    transitivity (vdot (err θ) (fun _ => 0)).
+    unfold td_M1. rewrite chain_expect_dot.
+    transitivity (dot (err θ) (fun _ => 0)).
     - apply ap. apply path_forall. intro j.
       change (pmf_expect (t x) (fun y => dir θ (x, y) j - td_cond t r γ φ θ x j) = 0).
       rewrite pmf_expect_minus, pmf_expect_const.
       change (chain_expect t (fun y => dir θ (x, y) j) x - td_cond t r γ φ θ x j = 0).
       rewrite chain_expect_dir. ring_paths.
-    - unfold vdot. transitivity (sum_fin n (fun _ : Fin n => 0)); [| exact (sum_fin_zero n)].
+    - unfold dot. transitivity (sum_fin n (fun _ : Fin n => 0)); [| exact (sum_fin_zero n)].
       apply sum_fin_ext. intro j. ring_paths.
   Qed.
 
@@ -120,11 +121,11 @@ Section ChainStep.
   (** [eᵀ td_cond θ x = eᵀ td_mean θ + H(θ, x) - (P H(θ, ·))(x)], by the
       Poisson equation. *)
   Lemma td_inner_cond (θ : Fin n -> R) (x : X)
-    : vdot (err θ) (td_cond t r γ φ θ x)
-      = vdot (err θ) (td_mean d t r γ φ θ) + td_H θ x - chain_expect t (td_H θ) x.
+    : dot (err θ) (td_cond t r γ φ θ x)
+      = dot (err θ) (td_mean d t r γ φ θ) + td_H θ x - chain_expect t (td_H θ) x.
   Proof.
-    unfold td_H. rewrite chain_expect_vdot.
-    unfold vdot. rewrite <- sum_fin_plus, sum_fin_minus. apply sum_fin_ext. intro j.
+    unfold td_H. rewrite chain_expect_dot.
+    unfold dot. rewrite <- sum_fin_plus, sum_fin_minus. apply sum_fin_ext. intro j.
     pose proof (td_poisson_equation t hd hm hδ hδ1 d hst r γ φ θ x j) as e.
     assert (e' : td_cond t r γ φ θ x j
                  = td_mean d t r γ φ θ j + (G θ x j - chain_expect t (fun y => G θ y j) x))
@@ -133,16 +134,16 @@ Section ChainStep.
   Qed.
 
   Theorem td_chain_step (α α' : R) (θ : Fin n -> R) (x y : X)
-    : vdot (err (td_next α θ x y)) (err (td_next α θ x y)) + 2 * α' * td_H (td_next α θ x y) y
-      = vdot (err θ) (err θ) + 2 * α * td_H θ x + 2 * α * (td_M1 θ x y + td_M2 θ x y)
-        + 2 * α * vdot (err θ) (td_mean d t r γ φ θ) + α * α * vdot (dir θ (x, y)) (dir θ (x, y))
+    : dot (err (td_next α θ x y)) (err (td_next α θ x y)) + 2 * α' * td_H (td_next α θ x y) y
+      = dot (err θ) (err θ) + 2 * α * td_H θ x + 2 * α * (td_M1 θ x y + td_M2 θ x y)
+        + 2 * α * dot (err θ) (td_mean d t r γ φ θ) + α * α * dot (dir θ (x, y)) (dir θ (x, y))
         + 2 * (α' * td_H (td_next α θ x y) y - α * td_H θ y).
   Proof.
     assert (e0 : err (td_next α θ x y) = fun i => err θ i + α * dir θ (x, y) i).
     { apply path_forall. intro i. unfold td_next. ring_paths. }
-    rewrite e0, vdot_step.
-    assert (e1 : vdot (err θ) (dir θ (x, y)) = td_M1 θ x y + vdot (err θ) (td_cond t r γ φ θ x)).
-    { unfold td_M1. rewrite vdot_minus_r. ring_paths. }
+    rewrite e0, dot_step.
+    assert (e1 : dot (err θ) (dir θ (x, y)) = td_M1 θ x y + dot (err θ) (td_cond t r γ φ θ x)).
+    { unfold td_M1. rewrite dot_minus_r. ring_paths. }
     rewrite e1, td_inner_cond. unfold td_M2. ring_paths.
   Qed.
 
@@ -151,7 +152,7 @@ End ChainStep.
 (** * 4. Examples *)
 
 (** With no features the dot product, and so the noise [M₁], vanish. *)
-Example vdot_fin_zero (u v : Fin 0 -> R) : vdot u v = 0 := idpath.
+Example dot_fin_zero (u v : Fin 0 -> R) : dot u v = 0 := idpath.
 
 (** A step of size zero stays put. *)
 Example td_next_zero `{Funext} {X : Type} (r : X -> R) (γ : R) {n : nat} (φ : X -> Fin n -> R)

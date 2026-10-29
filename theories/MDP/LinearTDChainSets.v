@@ -30,14 +30,15 @@
     Dependencies: LinearTDChainNoise, LinearTDChainIterates,
     LinearTDChainBound, LinearTDChainStep, ChainProcess,
     LinearTDIterates, LinearTDSample, LinearTDMean, FiniteSelect,
-    StationaryNorm, ChainMixing, Pmf; Probability Martingale,
-    Filtration, FiniteLebesgue, LebesgueExpectation, ProbabilityMeasure;
-    Measure IntegrableSets, IntegralLinear, IndicatorReal, Integrable,
-    MeasurableReal, Measure, Borel, MeasurableMap, SigmaAlgebra; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs;
-    Hierarchy Operations, Notations, Orders, HPropLattice, Subsets,
-    RangeSum, FinInduction, FinNat, FinSeq, FinSets; Combinatorics
-    FiniteTypes; HoTT Basics, Types, ExcludedMiddle, Spaces.Nat.
+    StationaryNorm, ChainMixing, Pmf; LinearAlgebra DotProduct,
+    EuclideanNorm; Probability Martingale, Filtration, FiniteLebesgue,
+    LebesgueExpectation, ProbabilityMeasure; Measure IntegrableSets,
+    IntegralLinear, IndicatorReal, Integrable, MeasurableReal, Measure,
+    Borel, MeasurableMap, SigmaAlgebra; Numbers Linarith; Reals Axioms,
+    Derived, Ring, Order, Inequalities, Abs; Hierarchy Operations,
+    Notations, Orders, HPropLattice, Subsets, RangeSum, FinInduction,
+    FinNat, FinSeq, FinSets; Combinatorics FiniteTypes; HoTT Basics,
+    Types, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -46,6 +47,7 @@ From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
   Operations Notations Orders HPropLattice Subsets RangeSum.
 From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal Integrable
   IndicatorReal IntegralLinear IntegrableSets.
@@ -73,7 +75,7 @@ Section ChainSets.
 
   Local Notation HH := (td_H t hd hm hδ hδ1 d hst r γ φ θs).
   Local Notation θ := (td_iter r γ φ (chain_pair s) alpha θ0).
-  Local Notation V k z := (vdot (fun i => θ k z i - θs i) (fun i => θ k z i - θs i)).
+  Local Notation V k z := (dot (fun i => θ k z i - θs i) (fun i => θ k z i - θs i)).
   Local Notation N := (td_chain_noise t hd hm hδ hδ1 d hst r γ φ θs s alpha θ0).
   Local Notation K0 := (td_K0 r γ φ θs).
   Local Notation K1 := (td_K1 γ φ).
@@ -102,7 +104,7 @@ Section ChainSets.
 
   (** * 2. One step, pointwise *)
 
-  Context (hγ : 0 ≤ γ) (hγ1 : γ ≤ 1) (c : R) (hc : forall u, c * vdot u u ≤ wnorm2 d (feat φ u))
+  Context (hγ : 0 ≤ γ) (hγ1 : γ ≤ 1) (c : R) (hc : forall u, c * dot u u ≤ wnorm2 d (feat φ u))
     (hfix : is_td_fixed d t r γ φ θs).
 
   Theorem td_chain_pointwise (k : nat) (z : Ω)
@@ -119,12 +121,12 @@ Section ChainSets.
     change (θ (S k) z) with (td_next r γ φ (alpha k) (θ k z) (s k z) (s (S k) z)).
     rewrite e.
     pose proof (td_K0_nonneg r γ φ θs) as k0. pose proof (td_K1_nonneg γ φ) as k1.
-    pose proof (ha0 k) as a0. pose proof (vdot_self_nonneg (fun i => θ k z i - θs i)) as v0.
+    pose proof (ha0 k) as a0. pose proof (dot_self_nonneg (fun i => θ k z i - θs i)) as v0.
     (** Short names for the atoms, which the equations below use. *)
     set (a := alpha k) in *. set (a' := alpha (S k)) in *.
     set (Vk := V k z) in *.
-    set (D := vdot (fun i => θ k z i - θs i) (td_mean d t r γ φ (θ k z))) in *.
-    set (G2 := vdot (td_dir r γ φ (θ k z) (s k z, s (S k) z)) (td_dir r γ φ (θ k z) (s k z, s (S k) z))) in *.
+    set (D := dot (fun i => θ k z i - θs i) (td_mean d t r γ φ (θ k z))) in *.
+    set (G2 := dot (td_dir r γ φ (θ k z) (s k z, s (S k) z)) (td_dir r γ φ (θ k z) (s k z, s (S k) z))) in *.
     set (Rm := a' * HH (td_next r γ φ a (θ k z) (s k z) (s (S k) z)) (s (S k) z)
                - a * HH (θ k z) (s (S k) z)) in *.
     set (M := td_M1 t r γ φ θs (θ k z) (s k z) (s (S k) z)
@@ -238,7 +240,7 @@ Section Examples.
   (** At the start the perturbed function is [|θ₀ - θs|² + 2α₀ H(θ₀, s₀)]. *)
   Example td_chain_W_start {Ω : Type} (s : nat -> Ω -> X) (alpha : nat -> R) (θ0 : Fin n -> R) (z : Ω)
     : td_chain_W t hd hm hδ hδ1 d hst r γ φ θs s alpha θ0 0 z
-      = vdot (fun i => θ0 i - θs i) (fun i => θ0 i - θs i)
+      = dot (fun i => θ0 i - θs i) (fun i => θ0 i - θs i)
         + 2 * alpha 0%nat * td_H t hd hm hδ hδ1 d hst r γ φ θs θ0 (s 0%nat z)
     := idpath.
 

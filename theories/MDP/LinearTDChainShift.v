@@ -25,15 +25,15 @@
     Dependencies: LinearTDChainSets, LinearTDChainIterates,
     LinearTDChainBound, LinearTDChainStep, ChainProcess,
     LinearTDIterates, LinearTDSample, LinearTDMean, FiniteSelect,
-    StationaryNorm, ChainMixing, Pmf; Probability RobbinsSiegmund,
-    Martingale, Filtration, LebesgueExpectation, ProbabilityMeasure;
-    Measure MeasurableSelect, IntegrableSets, IntegralLinear,
-    IndicatorReal, Integrable, MeasurableReal, Measure, Borel,
-    MeasurableMap, SigmaAlgebra; Numbers Linarith; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs; Hierarchy Operations,
-    Notations, Orders, HPropLattice, Subsets, RangeSum, FinInduction,
-    FinNat, FinSeq, FinSets; Combinatorics FiniteTypes; HoTT Basics,
-    Types, ExcludedMiddle, Spaces.Nat.
+    StationaryNorm, ChainMixing, Pmf; LinearAlgebra DotProduct,
+    EuclideanNorm; Probability RobbinsSiegmund, Martingale, Filtration,
+    LebesgueExpectation, ProbabilityMeasure; Measure MeasurableSelect,
+    IntegrableSets, IntegralLinear, IndicatorReal, Integrable,
+    MeasurableReal, Measure, Borel, MeasurableMap, SigmaAlgebra; Numbers
+    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs;
+    Hierarchy Operations, Notations, Orders, HPropLattice, Subsets,
+    RangeSum, FinInduction, FinNat, FinSeq, FinSets; Combinatorics
+    FiniteTypes; HoTT Basics, Types, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -42,6 +42,7 @@ From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
   Operations Notations Orders HPropLattice Subsets RangeSum.
 From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal Integrable
   IndicatorReal IntegralLinear IntegrableSets MeasurableSelect.
@@ -70,7 +71,7 @@ Section ChainShift.
 
   Local Notation HH := (td_H t hd hm hδ hδ1 d hst r γ φ θs).
   Local Notation θ := (td_iter r γ φ (chain_pair s) alpha θ0).
-  Local Notation V k z := (vdot (fun i => θ k z i - θs i) (fun i => θ k z i - θs i)).
+  Local Notation V k z := (dot (fun i => θ k z i - θs i) (fun i => θ k z i - θs i)).
   Local Notation W := (td_chain_W t hd hm hδ hδ1 d hst r γ φ θs s alpha θ0).
   Local Notation β := (td_chain_beta t hd hm hδ hδ1 d hst r γ φ θs alpha).
   Local Notation KH := (td_KH t hd hm hδ hδ1 d hst r γ φ θs).
@@ -105,7 +106,7 @@ Section ChainShift.
   Lemma td_chain_U_bounds (k : nat) (z : Ω) : V k z ≤ 2 * U k z /\ U k z ≤ 2 * V k z + 4 * KH * alpha k.
   Proof.
     pose proof (td_H_bound t hd hm hδ hδ1 d hst r γ φ θs (θ k z) (s k z)) as hb.
-    pose proof (vdot_self_nonneg (fun i => θ k z i - θs i)) as v0.
+    pose proof (dot_self_nonneg (fun i => θ k z i - θs i)) as v0.
     pose proof (td_KH_nonneg t hd hm hδ hδ1 d hst r γ φ θs) as kh0.
     pose proof (ha0 k) as a0. pose proof (hsmall k) as hk.
     unfold td_chain_U, td_chain_W.
@@ -129,7 +130,7 @@ Section ChainShift.
 
   Lemma td_chain_U_nonneg (k : nat) (z : Ω) : 0 ≤ U k z.
   Proof.
-    pose proof (vdot_self_nonneg (fun i => θ k z i - θs i)). pose proof (fst (td_chain_U_bounds k z)).
+    pose proof (dot_self_nonneg (fun i => θ k z i - θs i)). pose proof (fst (td_chain_U_bounds k z)).
     linarith.
   Qed.
 
@@ -164,7 +165,7 @@ Section ChainShift.
 
   (** * 2. One step, on the sets of the past *)
 
-  Context (hγ : 0 ≤ γ) (hγ1 : γ < 1) (c : R) (hc : forall u, c * vdot u u ≤ wnorm2 d (feat φ u))
+  Context (hγ : 0 ≤ γ) (hγ1 : γ < 1) (c : R) (hc : forall u, c * dot u u ≤ wnorm2 d (feat φ u))
     (hfix : is_td_fixed d t r γ φ θs).
 
   (** On every set of [F k],
@@ -193,7 +194,7 @@ Section ChainShift.
     { pose proof (integrable_mult_rind mu (fun z => f z + e) A mA).
       pose proof (integrable_mult_rind mu (fun z => U k z - alpha k * ((1 - γ) * c) * V k z + b) A mA).
       refine (integral_mono mu _ _ (fun z => Rmult_le_compat_r _ _ _ (rind_nonneg A z) _)).
-      pose proof (vdot_self_nonneg (fun i => θ k z i - θs i)) as v0.
+      pose proof (dot_self_nonneg (fun i => θ k z i - θs i)) as v0.
       pose proof (Rmult_le_compat_r _ _ _ v0 hb) as q1.
       pose proof (td_KH_nonneg t hd hm hδ hδ1 d hst r γ φ θs) as kh0.
       pose proof (Rmult_le_compat_l _ _ _ kh0 (hmon k)) as q2.

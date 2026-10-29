@@ -18,20 +18,21 @@
 
     Layer: MDP.
     Dependencies: LinearTDSample, LinearTDMean, FiniteSelect, PmfSelect,
-    PmfExpectation, Pmf; Probability Filtration, FiniteLebesgue,
-    FiniteSpace, LebesgueExpectation, ProbabilityMeasure; Measure
-    MeasurableSelect, CondExpPos, IndicatorReal, Integrable,
-    MeasurableReal, Measure, Borel, MeasurableMap, SigmaAlgebra;
-    Combinatorics ListSum, FiniteSum, FiniteTypes; Numbers Linarith;
-    Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Hierarchy
-    Operations, Notations, Orders, FinSets; HoTT Basics, Types,
-    ExcludedMiddle, Spaces.Nat.
+    PmfExpectation, Pmf; LinearAlgebra DotProduct, EuclideanNorm;
+    Probability Filtration, FiniteLebesgue, FiniteSpace,
+    LebesgueExpectation, ProbabilityMeasure; Measure MeasurableSelect,
+    CondExpPos, IndicatorReal, Integrable, MeasurableReal, Measure,
+    Borel, MeasurableMap, SigmaAlgebra; Combinatorics ListSum,
+    FiniteSum, FiniteTypes; Numbers Linarith; Reals Axioms, Derived,
+    Ring, Order, Inequalities, Abs; Hierarchy Operations, Notations,
+    Orders, FinSets; HoTT Basics, Types, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal Integrable
@@ -63,7 +64,7 @@ Section Measurability.
   Qed.
 
   Lemma measurable_td_dist (θs : Fin n -> R)
-    : IsMeasurableMap (fun z => vdot (fun i => Θ z i - θs i) (fun i => Θ z i - θs i)).
+    : IsMeasurableMap (fun z => dot (fun i => Θ z i - θs i) (fun i => Θ z i - θs i)).
   Proof.
     exact (measurable_sum_fin_real n (fun j z => (Θ z j - θs j) * (Θ z j - θs j)) (fun j => _)).
   Qed.
@@ -121,26 +122,26 @@ Section Iterates.
 
   Context (θs : Fin n -> R) (ha0 : forall k, 0 ≤ alpha k).
 
-  Local Notation V k z := (vdot (fun i => td_iter k z i - θs i) (fun i => td_iter k z i - θs i)).
+  Local Notation V k z := (dot (fun i => td_iter k z i - θs i) (fun i => td_iter k z i - θs i)).
   Local Notation K0 := (td_K0 r γ φ θs).
   Local Notation K1 := (td_K1 γ φ).
 
   (** The squared distance to [θs] after a step. *)
   Lemma td_dist_step (k : nat) (z : Ω)
     : V (S k) z = V k z + (alpha k + alpha k) * td_inner r γ φ θs (td_iter k z) (smp k z)
-                  + alpha k * alpha k * vdot (td_dir r γ φ (td_iter k z) (smp k z))
+                  + alpha k * alpha k * dot (td_dir r γ φ (td_iter k z) (smp k z))
                                              (td_dir r γ φ (td_iter k z) (smp k z)).
   Proof.
     assert (e : (fun i => td_iter (S k) z i - θs i)
                 = fun i => (td_iter k z i - θs i) + alpha k * td_dir r γ φ (td_iter k z) (smp k z) i).
     { apply path_forall. intro i. cbn. ring_paths. }
-    rewrite e. exact (vdot_step _ _ _).
+    rewrite e. exact (dot_step _ _ _).
   Qed.
 
   (** A deterministic bound on the squared distance. *)
   Fixpoint td_bound (k : nat) : R
     := match k with
-       | O => vdot (fun i => θ0 i - θs i) (fun i => θ0 i - θs i)
+       | O => dot (fun i => θ0 i - θs i) (fun i => θ0 i - θs i)
        | S k => td_bound k + (alpha k + alpha k) * (K0 + (1 + K1) * td_bound k)
                 + alpha k * alpha k * (K0 + K1 * td_bound k)
        end.
@@ -158,7 +159,7 @@ Section Iterates.
       pose proof (Rmult_le_compat_l _ _ _ p1 IH) as q1. pose proof (Rmult_le_compat_l _ _ _ k1 IH) as q2.
       assert (aa : 0 ≤ alpha k + alpha k) by linarith.
       assert (h4 : td_inner r γ φ θs (td_iter k z) (smp k z) ≤ K0 + (1 + K1) * td_bound k) by linarith.
-      assert (h5 : vdot (td_dir r γ φ (td_iter k z) (smp k z)) (td_dir r γ φ (td_iter k z) (smp k z))
+      assert (h5 : dot (td_dir r γ φ (td_iter k z) (smp k z)) (td_dir r γ φ (td_iter k z) (smp k z))
                    ≤ K0 + K1 * td_bound k) by linarith.
       pose proof (Rmult_le_compat_l _ _ _ aa h4).
       pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ a0 a0) h5).
@@ -171,7 +172,7 @@ Section Iterates.
   Proof.
     pose proof (measurable_td_dist (fun z => td_iter k z) (td_iter_measurable_all k) θs).
     refine (integrable_bounded P _ (td_bound k) (fun z => _)).
-    rewrite (Rabs_pos_eq _ (vdot_self_nonneg _)). exact (td_bound_ge k z).
+    rewrite (Rabs_pos_eq _ (dot_self_nonneg _)). exact (td_bound_ge k z).
   Qed.
 
 End Iterates.
@@ -196,5 +197,5 @@ Example td_event_at `{Univalence} {X : Type} `{Finite X} {Ω : Type} (smp : nat 
 
 Example td_bound_zero {X : Type} `{Finite X} (r : X -> R) (γ : R) {n : nat} (φ : X -> Fin n -> R)
   (alpha : nat -> R) (θ0 θs : Fin n -> R)
-  : td_bound r γ φ alpha θ0 θs 0 = vdot (fun i => θ0 i - θs i) (fun i => θ0 i - θs i)
+  : td_bound r γ φ alpha θ0 θs 0 = dot (fun i => θ0 i - θs i) (fun i => θ0 i - θs i)
   := idpath.

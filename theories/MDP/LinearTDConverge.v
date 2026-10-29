@@ -30,11 +30,12 @@
     Filtration, FiniteLebesgue, FiniteSpace, LebesgueExpectation,
     ProbabilityMeasure; Measure AlmostEverywhere, IntegrableSets,
     IndicatorReal, IntegralLinear, Integrable, MeasurableReal, Measure,
-    Borel, MeasurableMap, SigmaAlgebra; Analysis ProductDivergent,
-    Sequences; Combinatorics ListSum, FiniteSum, FiniteSumRing,
-    FiniteTypes; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities; Hierarchy Operations, Notations, Orders, HPropLattice,
-    Subsets, RangeSum, FinSets; HoTT Basics, Types, ExcludedMiddle.
+    Borel, MeasurableMap, SigmaAlgebra; LinearAlgebra DotProduct,
+    EuclideanNorm; Analysis ProductDivergent, Sequences; Combinatorics
+    ListSum, FiniteSum, FiniteSumRing, FiniteTypes; Numbers Linarith;
+    Reals Axioms, Derived, Ring, Order, Inequalities; Hierarchy
+    Operations, Notations, Orders, HPropLattice, Subsets, RangeSum,
+    FinSets; HoTT Basics, Types, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -42,6 +43,7 @@ From HoTT Require Import Basics Types ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
   HPropLattice Subsets RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
   FiniteSumRing.
@@ -72,7 +74,7 @@ Section Converge.
   Local Notation td_noise_sets := (td_noise_sets r γ φ P F smp alpha θ0 hsm θs hind).
   Local Notation td_dist_step := (td_dist_step r γ φ smp alpha θ0 θs).
   Local Notation td_iter_measurable := (td_iter_measurable r γ φ F smp alpha θ0 hsm).
-  Local Notation V k z := (vdot (fun i => td_iter k z i - θs i) (fun i => td_iter k z i - θs i)).
+  Local Notation V k z := (dot (fun i => td_iter k z i - θs i) (fun i => td_iter k z i - θs i)).
   Local Notation K0 := (td_K0 r γ φ θs).
   Local Notation K1 := (td_K1 γ φ).
   Local Notation mu := (pmeasure P).
@@ -88,16 +90,16 @@ Section Converge.
   Context (d : Pmf X) (t : X -> Pmf X)
     (hdist : forall k xy, P (td_event k xy) = pmf_expect (td_pair d t) (fun w => point_ind w xy))
     (hst : is_stationary d t) (hγ : 0 ≤ γ) (hγ1 : γ < 1)
-    (c : R) (hc : forall u, c * vdot u u ≤ wnorm2 d (feat φ u))
+    (c : R) (hc : forall u, c * dot u u ≤ wnorm2 d (feat φ u))
     (hfix : is_td_fixed d t r γ φ θs) (hsmall : forall k, alpha k * K1 ≤ (1 - γ) * c).
 
   (** [(θₖ - θs) · Gₖ] is the noise plus [(θₖ - θs) · td_mean θₖ]. *)
   Lemma td_inner_split (k : nat) (z : Ω)
     : td_inner r γ φ θs (td_iter k z) (smp k z)
       = fsum (fun xy => td_noise k xy z)
-        + vdot (fun i => td_iter k z i - θs i) (td_mean d t r γ φ (td_iter k z)).
+        + dot (fun i => td_iter k z i - θs i) (td_mean d t r γ φ (td_iter k z)).
   Proof.
-    rewrite (vdot_td_mean_pair d t r γ φ θs (td_iter k z)), pmf_expect_fselect,
+    rewrite (dot_td_mean_pair d t r γ φ θs (td_iter k z)), pmf_expect_fselect,
       (fsum_select (td_inner r γ φ θs (td_iter k z)) (smp k z)), <- fsum_plus.
     apply fsum_ext. intro xy. unfold td_noise. rewrite (hdist k xy).
     assert (e : rind (td_event k xy) z = point_ind (smp k z) xy).
@@ -114,11 +116,11 @@ Section Converge.
     rewrite td_dist_step, td_inner_split.
     pose proof (td_drift d t r γ φ hst hγ (Rlt_le_incl _ _ hγ1) c hc θs hfix (td_iter k z)) as hd.
     pose proof (td_dir_bound r γ φ θs (td_iter k z) (smp k z)) as hb.
-    pose proof (vdot_self_nonneg (fun i => td_iter k z i - θs i)) as v0.
+    pose proof (dot_self_nonneg (fun i => td_iter k z i - θs i)) as v0.
     pose proof (ha0 k) as a0. pose proof (hsmall k) as hs.
     set (Vk := V k z) in *. set (N := fsum (fun xy => td_noise k xy z)) in *.
-    set (D := vdot (fun i => td_iter k z i - θs i) (td_mean d t r γ φ (td_iter k z))) in *.
-    set (G2 := vdot (td_dir r γ φ (td_iter k z) (smp k z)) (td_dir r γ φ (td_iter k z) (smp k z))) in *.
+    set (D := dot (fun i => td_iter k z i - θs i) (td_mean d t r γ φ (td_iter k z))) in *.
+    set (G2 := dot (td_dir r γ φ (td_iter k z) (smp k z)) (td_dir r γ φ (td_iter k z) (smp k z))) in *.
     set (a := alpha k) in *. set (κ := (1 - γ) * c) in *. set (k0 := K0) in *. set (k1 := K1) in *.
     assert (aa : 0 ≤ a + a) by linarith.
     pose proof (Rmult_le_compat_l _ _ _ aa hd) as q1.
@@ -196,7 +198,7 @@ Section Converge.
     { intros T. rewrite <- (sum_range_mult_r K0 (fun k => alpha k * alpha k) T).
       exact (Rmult_le_compat_r _ _ _ k0 (hS2 T)). }
     exact (robbins_siegmund_zero P F (fun k z => V k z) (fun k z => alpha k * ((1 - γ) * c) * V k z)
-             (fun k z => vdot_self_nonneg _) (fun k z => Rmult_le_pos _ _ (ha k) (vdot_self_nonneg _))
+             (fun k z => dot_self_nonneg _) (fun k z => Rmult_le_pos _ _ (ha k) (dot_self_nonneg _))
              (fun k => alpha k * alpha k * K0)
              (fun k => Rmult_le_pos _ _ (Rmult_le_pos _ _ (ha0 k) (ha0 k)) k0) (S2 * K0) hcs
              (fun k A a => td_step_sets k A a)

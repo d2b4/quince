@@ -29,13 +29,14 @@
     RobbinsSiegmund, Martingale, Filtration, LebesgueExpectation,
     ProbabilityMeasure; Measure AlmostEverywhere, IntegrableSets,
     IntegralLinear, IndicatorReal, Integrable, MeasurableReal, Measure,
-    Borel, MeasurableMap, SigmaAlgebra; Analysis RobbinsSiegmundPath,
-    LimitOrder, LimitAlgebra, ProductDivergent, Sequences, Series;
-    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
-    Abs, Sum; Hierarchy Operations, Notations, Orders, HPropLattice,
-    Subsets, RangeSum, FinInduction, FinNat, FinSeq, FinSets;
-    Combinatorics FiniteTypes; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.
+    Borel, MeasurableMap, SigmaAlgebra; LinearAlgebra DotProduct,
+    EuclideanNorm; Analysis RobbinsSiegmundPath, LimitOrder,
+    LimitAlgebra, ProductDivergent, Sequences, Series; Numbers Linarith;
+    Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Sum;
+    Hierarchy Operations, Notations, Orders, HPropLattice, Subsets,
+    RangeSum, FinInduction, FinNat, FinSeq, FinSets; Combinatorics
+    FiniteTypes; HoTT Basics, Types, Truncations, ExcludedMiddle,
+    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -46,6 +47,7 @@ From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
   Operations Notations Orders HPropLattice Subsets RangeSum.
 From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Sum.
+From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences Series LimitAlgebra LimitOrder ProductDivergent
   RobbinsSiegmundPath.
@@ -76,7 +78,7 @@ Section ChainConverge.
 
   Local Notation HH := (td_H t hd hm hδ hδ1 d hst r γ φ θs).
   Local Notation θ := (td_iter r γ φ (chain_pair s) alpha θ0).
-  Local Notation V k z := (vdot (fun i => θ k z i - θs i) (fun i => θ k z i - θs i)).
+  Local Notation V k z := (dot (fun i => θ k z i - θs i) (fun i => θ k z i - θs i)).
   Local Notation W := (td_chain_W t hd hm hδ hδ1 d hst r γ φ θs s alpha θ0).
   Local Notation β := (td_chain_beta t hd hm hδ hδ1 d hst r γ φ θs alpha).
   Local Notation KH := (td_KH t hd hm hδ hδ1 d hst r γ φ θs).
@@ -85,7 +87,7 @@ Section ChainConverge.
   Local Notation U := (td_chain_U t hd hm hδ hδ1 d hst r γ φ θs s alpha θ0).
 
   Context (hsmall : forall k, 4 * KH * alpha k ≤ 1)
-    (hγ : 0 ≤ γ) (hγ1 : γ < 1) (c : R) (hc : forall u, c * vdot u u ≤ wnorm2 d (feat φ u))
+    (hγ : 0 ≤ γ) (hγ1 : γ < 1) (c : R) (hc : forall u, c * dot u u ≤ wnorm2 d (feat φ u))
     (hfix : is_td_fixed d t r γ φ θs)
     (hc0 : 0 < c) (S2 : R) (hS2 : forall T, sum_range (fun k => alpha k * alpha k) T ≤ S2)
     (hdiv : cv_infty (sum_range alpha)).
@@ -116,7 +118,7 @@ Section ChainConverge.
     { constructor; [| intros k; exact _]. intros k.
       exact (@measurable_real_scal _ _ Ω (F k) (filtration_sigma k) (alpha k * κ) _ (td_chain_V_adapted k)). }
     assert (hZ : forall k z, 0 ≤ alpha k * κ * V k z).
-    { intros k z. exact (Rmult_le_pos _ _ (Rmult_le_pos _ _ (ha0 k) (Rlt_le_incl _ _ hκ)) (vdot_self_nonneg _)). }
+    { intros k z. exact (Rmult_le_pos _ _ (Rmult_le_pos _ _ (ha0 k) (Rlt_le_incl _ _ hκ)) (dot_self_nonneg _)). }
     pose proof (robbins_siegmund P F U (fun k z => alpha k * κ * V k z) td_chain_U_nonneg hZ β
                   (td_chain_beta_nonneg t hd hm hδ hδ1 d hst r γ φ θs alpha ha0 hmon) _ (td_chain_beta_sum t hd hm hδ hδ1 d hst r γ φ θs alpha ha0 hmon hγ
                                             (Rlt_le_incl _ _ hγ1) S2 hS2)
@@ -157,7 +159,7 @@ Section ChainConverge.
                (cv_infty_sum_scal alpha κ hκ hdiv)). }
     rewrite hl0 in hl.
     refine (Un_cv_squeeze (fun _ => 0) _ (fun k => 2 * U k z) 0 (Un_cv_const 0) _
-              (fun k => vdot_self_nonneg _) (fun k => fst (td_chain_U_bounds k z))).
+              (fun k => dot_self_nonneg _) (fun k => fst (td_chain_U_bounds k z))).
     pose proof (CV_scal 2 _ _ hl) as h2. assert (e0 : 2 * 0 = 0) by ring_paths. rewrite e0 in h2.
     exact h2.
   Qed.

@@ -21,11 +21,12 @@
 
     Layer: MDP.
     Dependencies: FiniteSelect, LinearTDMean, StationaryNorm, PmfSelect,
-    PmfFunctor, PmfExpectation, Pmf; Probability FiniteSpace; Analysis
-    VectorBounds; Combinatorics ListSum, FiniteSum, FiniteSumRing,
-    FiniteTypes; Numbers Linarith; Reals Axioms, Ring, Order,
-    Inequalities, Abs; Hierarchy Operations, Notations, Orders,
-    OrderedSquares, FinSets; HoTT Basics, Types, Truncations.
+    PmfFunctor, PmfExpectation, Pmf; Probability FiniteSpace;
+    LinearAlgebra DotProduct, EuclideanNorm; Analysis VectorBounds;
+    Combinatorics ListSum, FiniteSum, FiniteSumRing, FiniteTypes;
+    Numbers Linarith; Reals Axioms, Ring, Order, Inequalities, Abs;
+    Hierarchy Operations, Notations, Orders, OrderedSquares, FinSets;
+    HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -35,6 +36,7 @@ From Quince.Hierarchy Require Import FinSets Operations Notations Orders
 From Quince.Reals Require Import Axioms Ring Order Inequalities Abs.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
   FiniteSumRing.
+From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import VectorBounds.
 From Quince.Probability Require Import FiniteSpace.
@@ -75,12 +77,12 @@ Section Sample.
 
   (** [(θ - θs) · G] at a transition. *)
   Definition td_inner (θs θ : Fin n -> R) (xy : X * X) : R
-    := vdot (fun i => θ i - θs i) (td_dir θ xy).
+    := dot (fun i => θ i - θs i) (td_dir θ xy).
 
-  Lemma vdot_td_mean_pair (θs θ : Fin n -> R)
-    : vdot (fun i => θ i - θs i) (td_mean d t r γ φ θ) = pmf_expect td_pair (td_inner θs θ).
+  Lemma dot_td_mean_pair (θs θ : Fin n -> R)
+    : dot (fun i => θ i - θs i) (td_mean d t r γ φ θ) = pmf_expect td_pair (td_inner θs θ).
   Proof.
-    unfold td_inner, vdot. rewrite pmf_expect_sum_fin. apply sum_fin_ext. intro j.
+    unfold td_inner, dot. rewrite pmf_expect_sum_fin. apply sum_fin_ext. intro j.
     rewrite td_mean_pair. exact (pmf_expect_scal _ _ _)^.
   Qed.
 
@@ -88,30 +90,30 @@ Section Sample.
 
   (** At a TD fixed point [θs], [(θ - θs) · td_mean θ ≤ -(1 - γ) c |θ - θs|²]. *)
   Theorem td_drift (hst : is_stationary d t) (hγ : 0 ≤ γ) (hγ1 : γ ≤ 1)
-    (c : R) (hc : forall u, c * vdot u u ≤ wnorm2 d (Φ u))
+    (c : R) (hc : forall u, c * dot u u ≤ wnorm2 d (Φ u))
     (θs : Fin n -> R) (hfix : is_td_fixed d t r γ φ θs) (θ : Fin n -> R)
-    : vdot (fun i => θ i - θs i) (td_mean d t r γ φ θ)
-      ≤ - ((1 - γ) * c * vdot (fun i => θ i - θs i) (fun i => θ i - θs i)).
+    : dot (fun i => θ i - θs i) (td_mean d t r γ φ θ)
+      ≤ - ((1 - γ) * c * dot (fun i => θ i - θs i) (fun i => θ i - θs i)).
   Proof.
     pose proof (td_mean_strongly_monotone d t r γ φ hst hγ hγ1 c hc θ θs) as h.
-    assert (e : vdot (fun i => θ i - θs i) (fun j => td_mean d t r γ φ θ j - td_mean d t r γ φ θs j)
-                = vdot (fun i => θ i - θs i) (td_mean d t r γ φ θ)).
-    { unfold vdot. apply sum_fin_ext. intro j. rewrite (hfix j). ring_paths. }
+    assert (e : dot (fun i => θ i - θs i) (fun j => td_mean d t r γ φ θ j - td_mean d t r γ φ θs j)
+                = dot (fun i => θ i - θs i) (td_mean d t r γ φ θ)).
+    { unfold dot. apply sum_fin_ext. intro j. rewrite (hfix j). ring_paths. }
     rewrite e in h. exact h.
   Qed.
 
   (** * 3. The bound on the sampled update *)
 
-  Definition feat_bound : R := fsum (fun x => vdot (φ x) (φ x)).
+  Definition feat_bound : R := fsum (fun x => dot (φ x) (φ x)).
 
   Definition error_bound (θs : Fin n -> R) : R := fsum (fun xy => td_error θs xy * td_error θs xy).
 
-  Lemma feat_bound_ge (x : X) : vdot (φ x) (φ x) ≤ feat_bound.
-  Proof. exact (fsum_term_le (fun x => vdot (φ x) (φ x)) (fun x => vdot_self_nonneg (φ x)) x). Qed.
+  Lemma feat_bound_ge (x : X) : dot (φ x) (φ x) ≤ feat_bound.
+  Proof. exact (fsum_term_le (fun x => dot (φ x) (φ x)) (fun x => dot_self_nonneg (φ x)) x). Qed.
 
   Lemma feat_bound_nonneg : 0 ≤ feat_bound.
   Proof.
-    unfold feat_bound. rewrite <- (fsum_zero (X := X)). apply fsum_le. intro x. exact (vdot_self_nonneg _).
+    unfold feat_bound. rewrite <- (fsum_zero (X := X)). apply fsum_le. intro x. exact (dot_self_nonneg _).
   Qed.
 
   Lemma error_bound_ge (θs : Fin n -> R) (xy : X * X)
@@ -124,25 +126,25 @@ Section Sample.
 
   (** [|G|² ≤ K₀ + K₁ |θ - θs|²], by Cauchy-Schwarz for [(Φw)(s)]. *)
   Theorem td_dir_bound (θs θ : Fin n -> R) (xy : X * X)
-    : vdot (td_dir θ xy) (td_dir θ xy)
-      ≤ td_K0 θs + td_K1 * vdot (fun i => θ i - θs i) (fun i => θ i - θs i).
+    : dot (td_dir θ xy) (td_dir θ xy)
+      ≤ td_K0 θs + td_K1 * dot (fun i => θ i - θs i) (fun i => θ i - θs i).
   Proof.
     set (w := fun i => θ i - θs i). destruct xy as [x y].
     pose proof (feat_bound_ge x) as bx. pose proof (feat_bound_ge y) as bY.
     pose proof (error_bound_ge θs (x, y)) as be. pose proof feat_bound_nonneg as fb0.
     pose proof (sum_fin_cauchy_schwarz n (φ x) w) as cx.
-    change (Φ w x * Φ w x ≤ vdot (φ x) (φ x) * vdot w w) in cx.
+    change (Φ w x * Φ w x ≤ dot (φ x) (φ x) * dot w w) in cx.
     pose proof (sum_fin_cauchy_schwarz n (φ y) w) as cy.
-    change (Φ w y * Φ w y ≤ vdot (φ y) (φ y) * vdot w w) in cy.
-    assert (e1 : vdot (td_dir θ (x, y)) (td_dir θ (x, y))
-                 = td_error θ (x, y) * td_error θ (x, y) * vdot (φ x) (φ x)).
-    { unfold vdot, td_dir. cbn. rewrite sum_fin_mult_l. apply sum_fin_ext. intro j. ring_paths. }
+    change (Φ w y * Φ w y ≤ dot (φ y) (φ y) * dot w w) in cy.
+    assert (e1 : dot (td_dir θ (x, y)) (td_dir θ (x, y))
+                 = td_error θ (x, y) * td_error θ (x, y) * dot (φ x) (φ x)).
+    { unfold dot, td_dir. cbn. rewrite sum_fin_mult_l. apply sum_fin_ext. intro j. ring_paths. }
     assert (e2 : td_error θ (x, y) = td_error θs (x, y) + (γ * Φ w y - Φ w x)).
     { unfold td_error. cbn. rewrite <- (feat_minus φ θ θs y), <- (feat_minus φ θ θs x). ring_paths. }
     rewrite e1, e2. clear e1 e2. unfold td_K0, td_K1.
-    pose proof (vdot_self_nonneg (φ x)) as nx0. pose proof (vdot_self_nonneg w) as v0.
+    pose proof (dot_self_nonneg (φ x)) as nx0. pose proof (dot_self_nonneg w) as v0.
     set (es := td_error θs (x, y)) in *. set (a := Φ w y) in *. set (b := Φ w x) in *.
-    set (Nx := vdot (φ x) (φ x)) in *. set (Ny := vdot (φ y) (φ y)) in *. set (V := vdot w w) in *.
+    set (Nx := dot (φ x) (φ x)) in *. set (Ny := dot (φ y) (φ y)) in *. set (V := dot w w) in *.
     set (Fb := feat_bound) in *. set (Eb := error_bound θs) in *. set (g := γ) in *.
     assert (q1 : (es + (g * a - b)) * (es + (g * a - b))
                  ≤ 2 * (es * es) + 4 * (g * g * (a * a)) + 4 * (b * b)).
@@ -186,13 +188,13 @@ Section Sample.
   (** [|(θ - θs) · G| ≤ K₀ + (1 + K₁) |θ - θs|²]. *)
   Corollary td_inner_abs_le (θs θ : Fin n -> R) (xy : X * X)
     : Rabs (td_inner θs θ xy)
-      ≤ td_K0 θs + (1 + td_K1) * vdot (fun i => θ i - θs i) (fun i => θ i - θs i).
+      ≤ td_K0 θs + (1 + td_K1) * dot (fun i => θ i - θs i) (fun i => θ i - θs i).
   Proof.
-    pose proof (vdot_abs_le (fun i => θ i - θs i) (td_dir θ xy)) as h.
+    pose proof (dot_abs_le (fun i => θ i - θs i) (td_dir θ xy)) as h.
     pose proof (td_dir_bound θs θ xy). unfold td_inner.
-    assert (e : (1 + td_K1) * vdot (fun i => θ i - θs i) (fun i => θ i - θs i)
-                = vdot (fun i => θ i - θs i) (fun i => θ i - θs i)
-                  + td_K1 * vdot (fun i => θ i - θs i) (fun i => θ i - θs i)) by ring_paths.
+    assert (e : (1 + td_K1) * dot (fun i => θ i - θs i) (fun i => θ i - θs i)
+                = dot (fun i => θ i - θs i) (fun i => θ i - θs i)
+                  + td_K1 * dot (fun i => θ i - θs i) (fun i => θ i - θs i)) by ring_paths.
     rewrite e. linarith.
   Qed.
 
@@ -212,7 +214,7 @@ Example td_dir_one {X : Type} (r : X -> R) (γ : R) (θ : Fin 1 -> R) (x y : X) 
 
 Example td_inner_unfold {X : Type} (r : X -> R) (γ : R) {n : nat} (φ : X -> Fin n -> R)
   (θs θ : Fin n -> R) (xy : X * X)
-  : td_inner r γ φ θs θ xy = vdot (fun i => θ i - θs i) (td_dir r γ φ θ xy)
+  : td_inner r γ φ θs θ xy = dot (fun i => θ i - θs i) (td_dir r γ φ θ xy)
   := idpath.
 
 (** From a point mass and a deterministic chain the transition is [(x, y)]. *)
@@ -224,7 +226,7 @@ Proof.
 Qed.
 
 Example td_K1_unfold {X : Type} `{Finite X} (γ : R) {n : nat} (φ : X -> Fin n -> R)
-  : td_K1 γ φ = 4 * (γ * γ + 1) * fsum (fun x => vdot (φ x) (φ x)) * fsum (fun x => vdot (φ x) (φ x))
+  : td_K1 γ φ = 4 * (γ * γ + 1) * fsum (fun x => dot (φ x) (φ x)) * fsum (fun x => dot (φ x) (φ x))
   := idpath.
 
 Example td_K0_unfold {X : Type} `{Finite X} (r : X -> R) (γ : R) {n : nat} (φ : X -> Fin n -> R)

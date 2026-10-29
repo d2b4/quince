@@ -23,13 +23,13 @@
     Dependencies: LinearTDChainBound, LinearTDChainStep,
     LinearTDPoisson, ChainPoissonFinite, ChainProcess, LinearTDIterates,
     LinearTDSample, LinearTDMean, StationaryNorm, ChainMixing, Pmf;
-    Probability Filtration, FiniteLebesgue, LebesgueExpectation,
-    ProbabilityMeasure; Measure MeasurableSelect, Integrable,
-    MeasurableReal, Measure, Borel, MeasurableMap, SigmaAlgebra; Numbers
-    Linarith; Reals Axioms, Derived, Ring, Order, Inequalities;
-    Hierarchy Operations, Notations, Orders, HPropLattice, Subsets,
-    FinInduction, FinNat, FinSeq, FinSets; Combinatorics FiniteTypes;
-    HoTT Basics, Types, ExcludedMiddle, Spaces.Nat.
+    LinearAlgebra DotProduct; Probability Filtration, FiniteLebesgue,
+    LebesgueExpectation, ProbabilityMeasure; Measure MeasurableSelect,
+    Integrable, MeasurableReal, Measure, Borel, MeasurableMap,
+    SigmaAlgebra; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
+    Inequalities; Hierarchy Operations, Notations, Orders, HPropLattice,
+    Subsets, FinInduction, FinNat, FinSeq, FinSets; Combinatorics
+    FiniteTypes; HoTT Basics, Types, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -38,6 +38,7 @@ From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
   Operations Notations Orders HPropLattice Subsets.
 From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal Integrable
   MeasurableSelect.
@@ -64,7 +65,7 @@ Section Measurability.
     pose proof (fun j => measurable_sum_fin_real n
                   (fun i z => poisson_centred t hd hm hδ hδ1 d hst (td_coef_A t γ φ j i) y * Θ z i)
                   (fun i => _)) as h.
-    unfold td_H, td_poisson, vdot.
+    unfold td_H, td_poisson, dot.
     exact (measurable_sum_fin_real n _ (fun j => _)).
   Qed.
 

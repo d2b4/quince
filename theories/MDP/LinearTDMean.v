@@ -24,11 +24,12 @@
     4. Examples
 
     Layer: MDP.
-    Dependencies: StationaryNorm, Pmf, PmfExpectation; Analysis Taylor2,
-    VectorBounds; Probability FiniteSpace; Combinatorics ListSum,
-    FiniteSum, FiniteSumRing; Numbers Linarith; Reals Axioms, Derived,
-    Ring, Order, Inequalities; Hierarchy Operations, Notations, Orders,
-    OrderedSquares, FinSets; HoTT Basics, Types.
+    Dependencies: StationaryNorm, Pmf, PmfExpectation; LinearAlgebra
+    DotProduct; Analysis Taylor2, VectorBounds; Probability FiniteSpace;
+    Combinatorics ListSum, FiniteSum, FiniteSumRing; Numbers Linarith;
+    Reals Axioms, Derived, Ring, Order, Inequalities; Hierarchy
+    Operations, Notations, Orders, OrderedSquares, FinSets; HoTT Basics,
+    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -37,6 +38,7 @@ From Quince.Hierarchy Require Import FinSets Operations Notations Orders
   OrderedSquares.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
+From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Taylor2 VectorBounds.
 From Quince.Probability Require Import FiniteSpace.
@@ -49,8 +51,6 @@ Local Open Scope hierarchy_scope.
 (** [(Φθ) s]. *)
 Definition feat {X : Type} {n : nat} (φ : X -> Fin n -> R) (θ : Fin n -> R) (s : X) : R
   := sum_fin n (fun j => φ s j * θ j).
-
-Definition vdot {n : nat} (u v : Fin n -> R) : R := sum_fin n (fun j => u j * v j).
 
 Definition td_mean {X : Type} (d : Pmf X) (t : X -> Pmf X) (r : X -> R) (γ : R) {n : nat}
   (φ : X -> Fin n -> R) (θ : Fin n -> R) (j : Fin n) : R
@@ -90,15 +90,15 @@ Section TDMean.
     rewrite e. ring_paths.
   Qed.
 
-  Lemma vdot_td_mean (θ θ' : Fin n -> R)
-    : vdot (fun i => θ i - θ' i) (fun j => g θ j - g θ' j)
+  Lemma dot_td_mean (θ θ' : Fin n -> R)
+    : dot (fun i => θ i - θ' i) (fun j => g θ j - g θ' j)
       = γ * pmf_expect d (fun s => Φ (fun i => θ i - θ' i) s
                                    * chain_expect t (Φ (fun i => θ i - θ' i)) s)
         - wnorm2 d (Φ (fun i => θ i - θ' i)).
   Proof.
     set (u := fun i => θ i - θ' i).
     set (G := fun s => γ * chain_expect t (Φ u) s - Φ u s).
-    unfold vdot. rewrite (sum_fin_ext n _ (fun j => pmf_expect d (fun s => u j * (G s * φ s j)))).
+    unfold dot. rewrite (sum_fin_ext n _ (fun j => pmf_expect d (fun s => u j * (G s * φ s j)))).
     2:{ intro j. rewrite td_mean_minus. exact (pmf_expect_scal d (u j) _)^. }
     rewrite <- pmf_expect_sum_fin. unfold wnorm2.
     rewrite <- pmf_expect_scal, <- pmf_expect_minus. apply pmf_expect_ext. intro s.
@@ -110,10 +110,10 @@ Section TDMean.
   (** * 3. Monotonicity; uniqueness of the fixed point *)
 
   Theorem td_mean_monotone (hst : is_stationary d t) (hγ : 0 ≤ γ) (θ θ' : Fin n -> R)
-    : vdot (fun i => θ i - θ' i) (fun j => g θ j - g θ' j)
+    : dot (fun i => θ i - θ' i) (fun j => g θ j - g θ' j)
       ≤ - ((1 - γ) * wnorm2 d (Φ (fun i => θ i - θ' i))).
   Proof.
-    rewrite vdot_td_mean.
+    rewrite dot_td_mean.
     pose proof (Rmult_le_compat_l _ _ _ hγ (wdot_chain_le d t hst (Φ (fun i => θ i - θ' i)))) as h.
     assert (e : - ((1 - γ) * wnorm2 d (Φ (fun i => θ i - θ' i)))
                 = γ * wnorm2 d (Φ (fun i => θ i - θ' i)) - wnorm2 d (Φ (fun i => θ i - θ' i)))
@@ -123,15 +123,15 @@ Section TDMean.
 
   (** With [c ‖u‖² ≤ ‖Φu‖²_d] for every [u]. *)
   Theorem td_mean_strongly_monotone (hst : is_stationary d t) (hγ : 0 ≤ γ) (hγ1 : γ ≤ 1)
-    (c : R) (hc : forall u, c * vdot u u ≤ wnorm2 d (Φ u)) (θ θ' : Fin n -> R)
-    : vdot (fun i => θ i - θ' i) (fun j => g θ j - g θ' j)
-      ≤ - ((1 - γ) * c * vdot (fun i => θ i - θ' i) (fun i => θ i - θ' i)).
+    (c : R) (hc : forall u, c * dot u u ≤ wnorm2 d (Φ u)) (θ θ' : Fin n -> R)
+    : dot (fun i => θ i - θ' i) (fun j => g θ j - g θ' j)
+      ≤ - ((1 - γ) * c * dot (fun i => θ i - θ' i) (fun i => θ i - θ' i)).
   Proof.
     pose proof (td_mean_monotone hst hγ θ θ') as h.
     assert (h1 : 0 ≤ 1 - γ) by linarith.
     pose proof (Rmult_le_compat_l _ _ _ h1 (hc (fun i => θ i - θ' i))) as h2.
-    assert (e : (1 - γ) * c * vdot (fun i => θ i - θ' i) (fun i => θ i - θ' i)
-                = (1 - γ) * (c * vdot (fun i => θ i - θ' i) (fun i => θ i - θ' i)))
+    assert (e : (1 - γ) * c * dot (fun i => θ i - θ' i) (fun i => θ i - θ' i)
+                = (1 - γ) * (c * dot (fun i => θ i - θ' i) (fun i => θ i - θ' i)))
       by ring_paths.
     rewrite e. linarith.
   Qed.
@@ -139,23 +139,23 @@ Section TDMean.
   Context `{Funext}.
 
   Theorem td_fixed_unique (hst : is_stationary d t) (hγ : 0 ≤ γ) (hγ1 : γ < 1)
-    (c : R) (hc0 : 0 < c) (hc : forall u, c * vdot u u ≤ wnorm2 d (Φ u))
+    (c : R) (hc0 : 0 < c) (hc : forall u, c * dot u u ≤ wnorm2 d (Φ u))
     (θ θ' : Fin n -> R) (h : is_td_fixed d t r γ φ θ) (h' : is_td_fixed d t r γ φ θ')
     : θ = θ'.
   Proof.
     set (u := fun i => θ i - θ' i).
     pose proof (td_mean_strongly_monotone hst hγ (Rlt_le_incl _ _ hγ1) c hc θ θ') as m.
-    assert (z : vdot u (fun j => g θ j - g θ' j) = 0).
-    { unfold vdot. rewrite (sum_fin_ext n _ (fun _ => 0)).
+    assert (z : dot u (fun j => g θ j - g θ' j) = 0).
+    { unfold dot. rewrite (sum_fin_ext n _ (fun _ => 0)).
       - exact (sum_fin_zero n).
       - intro j. rewrite (h j), (h' j). ring_paths. }
     fold u in m. rewrite z in m.
     assert (hp : 0 < (1 - γ) * c) by (apply Rmult_lt_0_compat; linarith).
-    assert (hs : vdot u u ≤ 0).
-    { assert (e : - ((1 - γ) * c * vdot u u) = ((1 - γ) * c) * (- vdot u u)) by ring_paths.
+    assert (hs : dot u u ≤ 0).
+    { assert (e : - ((1 - γ) * c * dot u u) = ((1 - γ) * c) * (- dot u u)) by ring_paths.
       rewrite e in m. pose proof (nonneg_of_mult_pos_l _ _ hp m). linarith. }
     apply path_forall. intro j.
-    pose proof (coord_sq_le u j) as hj. change (u j * u j ≤ vdot u u) in hj.
+    pose proof (coord_sq_le u j) as hj. change (u j * u j ≤ dot u u) in hj.
     assert (e : u j = 0).
     { apply square_zero. exact (Rle_antisym _ _ (Rle_trans _ _ _ hj hs) (Rle_0_sqr _)). }
     unfold u in e.
@@ -172,7 +172,7 @@ Example feat_one {X : Type} (θ : Fin 1 -> R) (s : X)
   : feat (fun _ _ => 1) θ s = 0 + 1 * θ (inr tt)
   := idpath.
 
-Example vdot_one (u v : Fin 1 -> R) : vdot u v = 0 + u (inr tt) * v (inr tt)
+Example dot_one (u v : Fin 1 -> R) : dot u v = 0 + u (inr tt) * v (inr tt)
   := idpath.
 
 Example td_mean_unfold {X : Type} (d : Pmf X) (t : X -> Pmf X) (r : X -> R) (γ : R)

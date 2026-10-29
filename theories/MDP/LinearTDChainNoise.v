@@ -29,9 +29,9 @@
     LinearTDChainStep, LinearTDPoisson, ChainPoissonFinite,
     ChainStepNoise, ChainProcess, LinearTDIterates, LinearTDSample,
     LinearTDMean, FiniteSelect, PmfExpectation, StationaryNorm,
-    ChainMixing, Pmf; Probability Martingale, Filtration,
-    FiniteLebesgue, LebesgueExpectation, ProbabilityMeasure; Measure
-    CondExpRealFactor, CondExpPos, IndicatorReal, Integrable,
+    ChainMixing, Pmf; LinearAlgebra DotProduct; Probability Martingale,
+    Filtration, FiniteLebesgue, LebesgueExpectation, ProbabilityMeasure;
+    Measure CondExpRealFactor, CondExpPos, IndicatorReal, Integrable,
     MeasurableReal, Measure, Borel, MeasurableMap, SigmaAlgebra;
     Combinatorics FiniteSum, FiniteSumRing, FiniteTypes; Numbers
     Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
@@ -45,6 +45,7 @@ From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
   Operations Notations Orders HPropLattice Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
+From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import FiniteTypes FiniteSum FiniteSumRing.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel Measure MeasurableReal Integrable
@@ -93,12 +94,12 @@ Section ChainNoise.
     : td_M1 t r γ φ θs th x y + td_M2 t hd hm hδ hδ1 d hst r γ φ θs th x y
       = td_chain_q th x y - chain_expect t (td_chain_q th x) x.
   Proof.
-    set (c1 := vdot (fun i => th i - θs i) (td_cond t r γ φ th x)).
+    set (c1 := dot (fun i => th i - θs i) (td_cond t r γ φ th x)).
     set (c2 := chain_expect t (HH th) x).
     set (M1 := td_M1 t r γ φ θs th x). set (M2 := td_M2 t hd hm hδ hδ1 d hst r γ φ θs th x).
     assert (e : td_chain_q th x = fun y' => M1 y' + M2 y' + (c1 + c2)).
     { apply path_forall. intro y'. unfold M1, M2, td_chain_q, td_M2, td_M1, td_inner.
-      rewrite vdot_minus_r. unfold c1, c2. ring_paths. }
+      rewrite dot_minus_r. unfold c1, c2. ring_paths. }
     pose proof (td_M1_mean t r γ φ θs th x) as h1.
     pose proof (td_M2_mean t hd hm hδ hδ1 d hst r γ φ θs th x) as h2.
     fold M1 in h1. fold M2 in h2.
@@ -136,7 +137,7 @@ Section ChainNoise.
     pose proof (td_KH_nonneg t hd hm hδ hδ1 d hst r γ φ θs) as kh.
     set (KH := td_KH t hd hm hδ hδ1 d hst r γ φ θs) in *.
     set (HV := HH (θ k z) y) in *.
-    set (V := vdot (fun i => θ k z i - θs i) (fun i => θ k z i - θs i)) in *.
+    set (V := dot (fun i => θ k z i - θs i) (fun i => θ k z i - θs i)) in *.
     set (B := td_bound r γ φ alpha θ0 θs k) in *.
     set (K1 := td_K1 γ φ) in *.
     assert (p1 : 0 ≤ 1 + K1) by linarith.

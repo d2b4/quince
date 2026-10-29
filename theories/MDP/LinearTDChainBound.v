@@ -24,12 +24,13 @@
     Layer: MDP.
     Dependencies: LinearTDChainStep, LinearTDPoisson,
     ChainPoissonFinite, LinearTDSample, LinearTDMean, FiniteSelect,
-    ChainMixing, StationaryNorm, Pmf; Analysis VectorBounds; Probability
-    FiniteSpace; Combinatorics ListSum, FiniteSum, FiniteSumRing,
-    FiniteTypes; Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations,
-    Orders, Ring, OrderedRing, FinInduction, FinNat, FinSeq, FinSets;
-    HoTT Basics, Spaces.Nat.
+    ChainMixing, StationaryNorm, Pmf; LinearAlgebra DotProduct,
+    EuclideanNorm; Analysis VectorBounds; Probability FiniteSpace;
+    Combinatorics ListSum, FiniteSum, FiniteSumRing, FiniteTypes;
+    Numbers Linarith; Reals Axioms, Derived, Ring, Order, Inequalities,
+    Abs, AbsTriangle; Hierarchy Operations, Notations, Orders, Ring,
+    OrderedRing, FinInduction, FinNat, FinSeq, FinSets; HoTT Basics,
+    Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -39,6 +40,7 @@ From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
   FiniteSumRing.
+From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import VectorBounds.
 From Quince.Probability Require Import FiniteSpace.
@@ -58,7 +60,7 @@ Section Bounds.
   Local Notation HH := (td_H t hd hm hδ hδ1 d hst r γ φ θs).
   Local Notation dir := (td_dir r γ φ).
   Local Notation err θ := (fun i => θ i - θs i).
-  Local Notation V θ := (vdot (err θ) (err θ)).
+  Local Notation V θ := (dot (err θ) (err θ)).
 
   (** * 1. The size of the perturbation *)
 
@@ -66,20 +68,20 @@ Section Bounds.
   Definition td_Amat (x : X) : Fin n -> Fin n -> R
     := fun j i => poisson_centred t hd hm hδ hδ1 d hst (td_coef_A t γ φ j i) x.
 
-  Definition td_KG : R := fsum (fun x => vdot (G θs x) (G θs x)).
+  Definition td_KG : R := fsum (fun x => dot (G θs x) (G θs x)).
 
   Definition td_KA : R := fsum (fun x => matrix_bound (td_Amat x)).
 
   Definition td_KH : R := 1 + 3 * td_KA + 3 * td_KG.
 
-  Lemma td_KG_ge (x : X) : vdot (G θs x) (G θs x) ≤ td_KG.
-  Proof. exact (fsum_term_le (fun y => vdot (G θs y) (G θs y)) (fun y => vdot_self_nonneg _) x). Qed.
+  Lemma td_KG_ge (x : X) : dot (G θs x) (G θs x) ≤ td_KG.
+  Proof. exact (fsum_term_le (fun y => dot (G θs y) (G θs y)) (fun y => dot_self_nonneg _) x). Qed.
 
   Lemma td_KA_ge (x : X) : matrix_bound (td_Amat x) ≤ td_KA.
   Proof. exact (fsum_term_le (fun y => matrix_bound (td_Amat y)) (fun y => matrix_bound_nonneg _) x). Qed.
 
   Lemma td_KG_nonneg : 0 ≤ td_KG.
-  Proof. exact (fsum_nonneg _ (fun y => vdot_self_nonneg _)). Qed.
+  Proof. exact (fsum_nonneg _ (fun y => dot_self_nonneg _)). Qed.
 
   Lemma td_KA_nonneg : 0 ≤ td_KA.
   Proof. exact (fsum_nonneg _ (fun y => matrix_bound_nonneg _)). Qed.
@@ -95,19 +97,22 @@ Section Bounds.
   Qed.
 
   Theorem td_G_bound (θ : Fin n -> R) (x : X)
-    : vdot (G θ x) (G θ x) ≤ 3 * td_KG + 3 * (td_KA * V θ).
+    : dot (G θ x) (G θ x) ≤ 3 * td_KG + 3 * (td_KA * V θ).
   Proof.
     rewrite (td_G_split θ x).
-    refine (Rle_trans _ _ _ (vdot_plus_sq_le _ _) _).
-    pose proof (vdot_matrix_le (td_Amat x) (err θ)) as h1.
-    pose proof (Rmult_le_compat_r _ _ _ (vdot_self_nonneg (err θ)) (td_KA_ge x)) as h2.
+    refine (Rle_trans _ _ _ (dot_plus_sq_le _ _) _).
+    pose proof (matrix_apply_bound (td_Amat x) (err θ)) as h1.
+    change (dot (fun j => sum_fin n (fun i => td_Amat x j i * err θ i))
+              (fun j => sum_fin n (fun i => td_Amat x j i * err θ i))
+            ≤ matrix_bound (td_Amat x) * dot (err θ) (err θ)) in h1.
+    pose proof (Rmult_le_compat_r _ _ _ (dot_self_nonneg (err θ)) (td_KA_ge x)) as h2.
     pose proof (td_KG_ge x). cbv beta in h1. linarith.
   Qed.
 
   Theorem td_H_bound (θ : Fin n -> R) (x : X) : Rabs (HH θ x) ≤ td_KH * (1 + V θ).
   Proof.
-    unfold td_H. refine (Rle_trans _ _ _ (vdot_abs_le _ _) _).
-    pose proof (td_G_bound θ x) as h1. pose proof (vdot_self_nonneg (err θ)) as v0.
+    unfold td_H. refine (Rle_trans _ _ _ (dot_abs_le _ _) _).
+    pose proof (td_G_bound θ x) as h1. pose proof (dot_self_nonneg (err θ)) as v0.
     pose proof td_KA_nonneg as a0. pose proof td_KG_nonneg as g0.
     pose proof (Rmult_le_pos _ _ g0 v0) as p0.
     assert (e : td_KH * (1 + V θ) = V θ + 3 * td_KG + 3 * (td_KA * V θ)
@@ -126,8 +131,8 @@ Section Bounds.
   (** [H(θ', y) - H(θ, y) = α dᵀ Ĝ(θ, y) + α (θ' - θs)ᵀ Â(y) d]. *)
   Lemma td_H_step (α : R) (θ : Fin n -> R) (x y : X)
     : HH (td_next r γ φ α θ x y) y - HH θ y
-      = α * vdot (dir θ (x, y)) (G θ y)
-        + α * vdot (err (td_next r γ φ α θ x y))
+      = α * dot (dir θ (x, y)) (G θ y)
+        + α * dot (err (td_next r γ φ α θ x y))
                    (fun j => sum_fin n (fun i => td_Amat y j i * dir θ (x, y) i)).
   Proof.
     set (θ' := td_next r γ φ α θ x y).
@@ -137,7 +142,7 @@ Section Bounds.
       rewrite sum_fin_mult_l.
       transitivity (G θ y j + (G θ' y j - G θ y j)); [ring_paths |].
       rewrite e. apply ap. apply sum_fin_ext. intro i. unfold θ', td_next, td_Amat. ring_paths. }
-    unfold td_H, vdot. rewrite !sum_fin_mult_l, sum_fin_minus, <- sum_fin_plus.
+    unfold td_H, dot. rewrite !sum_fin_mult_l, sum_fin_minus, <- sum_fin_plus.
     apply sum_fin_ext. intro j. rewrite eG. unfold θ', td_next. ring_paths.
   Qed.
 
@@ -148,21 +153,21 @@ Section Bounds.
     set (dd := dir θ (x, y)).
     set (Ad := fun j => sum_fin n (fun i => td_Amat y j i * dd i)).
     set (e' := err (td_next r γ φ α θ x y)).
-    pose proof (td_dir_bound r γ φ θs θ (x, y)) as hD. change (vdot dd dd ≤ K0 + K1 * V θ) in hD.
+    pose proof (td_dir_bound r γ φ θs θ (x, y)) as hD. change (dot dd dd ≤ K0 + K1 * V θ) in hD.
     pose proof (td_G_bound θ y) as hG.
-    pose proof (vdot_abs_le dd (G θ y)) as h1.
-    pose proof (vdot_abs_le e' Ad) as h2.
-    pose proof (vdot_matrix_le (td_Amat y) dd) as h3.
-    change (vdot Ad Ad ≤ matrix_bound (td_Amat y) * vdot dd dd) in h3.
-    pose proof (Rmult_le_compat_r _ _ _ (vdot_self_nonneg dd) (td_KA_ge y)) as h4.
-    pose proof (vdot_self_nonneg dd) as d0. pose proof (vdot_self_nonneg (err θ)) as v0.
+    pose proof (dot_abs_le dd (G θ y)) as h1.
+    pose proof (dot_abs_le e' Ad) as h2.
+    pose proof (matrix_apply_bound (td_Amat y) dd) as h3.
+    change (dot Ad Ad ≤ matrix_bound (td_Amat y) * dot dd dd) in h3.
+    pose proof (Rmult_le_compat_r _ _ _ (dot_self_nonneg dd) (td_KA_ge y)) as h4.
+    pose proof (dot_self_nonneg dd) as d0. pose proof (dot_self_nonneg (err θ)) as v0.
     (* [|θ' - θs|² ≤ 3 V + 3 |d|²] *)
-    assert (h5 : vdot e' e' ≤ 3 * V θ + 3 * vdot dd dd).
+    assert (h5 : dot e' e' ≤ 3 * V θ + 3 * dot dd dd).
     { assert (ee : e' = fun i => err θ i + α * dd i)
         by (apply path_forall; intro i; unfold e', dd, td_next; ring_paths).
-      rewrite ee, vdot_step.
-      pose proof (vdot_abs_le (err θ) dd) as h6. pose proof (Rle_abs (vdot (err θ) dd)) as h7.
-      pose proof (Rabs_pos (vdot (err θ) dd)) as h8.
+      rewrite ee, dot_step.
+      pose proof (dot_abs_le (err θ) dd) as h6. pose proof (Rle_abs (dot (err θ) dd)) as h7.
+      pose proof (Rabs_pos (dot (err θ) dd)) as h8.
       assert (aa : 0 ≤ α + α) by linarith.
       pose proof (Rmult_le_compat_l _ _ _ aa h7) as h9.
       assert (a2 : α + α ≤ 2) by linarith.
@@ -171,7 +176,7 @@ Section Bounds.
       { pose proof (Rmult_le_compat_l _ _ _ hα0 hα1) as q.
         assert (e1 : α * 1 = α) by ring_paths. rewrite e1 in q. linarith. }
       pose proof (Rmult_le_compat_r _ _ _ d0 a3) as h11.
-      assert (e12 : 1 * vdot dd dd = vdot dd dd) by ring_paths. rewrite e12 in h11.
+      assert (e12 : 1 * dot dd dd = dot dd dd) by ring_paths. rewrite e12 in h11.
       linarith. }
     refine (Rle_trans _ _ _ (Rabs_triang _ _) _).
     rewrite !Rabs_mult, (Rabs_pos_eq α hα0).
@@ -180,7 +185,7 @@ Section Bounds.
     pose proof (Rmult_le_compat_l _ _ _ ka hD) as h6.
     assert (e6 : td_KA * (K0 + K1 * V θ) = td_KA * K0 + td_KA * K1 * V θ) by ring_paths.
     rewrite e6 in h6.
-    assert (hS : Rabs (vdot dd (G θ y)) + Rabs (vdot e' Ad)
+    assert (hS : Rabs (dot dd (G θ y)) + Rabs (dot e' Ad)
                  ≤ 4 * K0 + 4 * (K1 * V θ) + 3 * td_KG + 3 * (td_KA * V θ) + 3 * V θ
                    + td_KA * K0 + td_KA * K1 * V θ) by linarith.
     assert (e : td_KR * (1 + V θ)
@@ -192,9 +197,9 @@ Section Bounds.
     { apply Rmult_le_pos; [| exact v0]. pose proof (Rmult_le_pos _ _ ka k0). linarith. }
     assert (p2 : 0 ≤ 4 * K1 + 3 * td_KA + 3 + td_KA * K1)
       by (pose proof (Rmult_le_pos _ _ ka k1); linarith).
-    assert (hT : Rabs (vdot dd (G θ y)) + Rabs (vdot e' Ad) ≤ td_KR * (1 + V θ))
+    assert (hT : Rabs (dot dd (G θ y)) + Rabs (dot e' Ad) ≤ td_KR * (1 + V θ))
       by (rewrite e; linarith).
-    transitivity (α * (Rabs (vdot dd (G θ y)) + Rabs (vdot e' Ad))); [right; ring_paths |].
+    transitivity (α * (Rabs (dot dd (G θ y)) + Rabs (dot e' Ad))); [right; ring_paths |].
     exact (Rmult_le_compat_l _ _ _ hα0 hT).
   Qed.
 
@@ -229,7 +234,7 @@ Example td_H_at_fixed `{Funext} {X : Type} `{Finite X} (t : X -> Pmf X) {m : nat
   (θs : Fin n -> R) (x : X)
   : td_H t hd hm hδ hδ1 d hst r γ φ θs θs x = 0.
 Proof.
-  unfold td_H, vdot. transitivity (sum_fin n (fun _ : Fin n => 0)); [| exact (sum_fin_zero n)].
+  unfold td_H, dot. transitivity (sum_fin n (fun _ : Fin n => 0)); [| exact (sum_fin_zero n)].
   apply sum_fin_ext. intro j. ring_paths.
 Qed.
 
