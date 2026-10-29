@@ -1060,11 +1060,32 @@ M`, every field of which is `idpath`. Transports of terms along a
 family of types go through `red_tm_transport_fam_fst` and
 `red_tm_transport_fam`; a chain of `transport El` back to the same code
 closes by `rewrite <- !transport_pp; apply transport_el_loop` after
-`cbn`. For (d3): `CwFPi`'s `PiStr M` and `CwFMorPi`'s `PreservesPi`
-are the targets; the predicate of `Π (A, P) (B, Q)` at `x` and a closed
-`w` holds, for each closed `u` of `A[ξ x]` and `u' : El (P x u)`, a
-witness of `Q` at `(x, u, u')` and `app(w, u)`, so it needs a code in
-`U` for a Π over `Tm` and `El`, a hypothesis on `(U, El)`.
+`cbn`.
+(d3) was split on 2026-10-29 into (d3a), the Π type and its
+substitution law, and (d3b), abstraction and the Π-structure; (d3a)
+landed the same day in `TypeTheory/ReducibilityPi`, after Coquand's
+section 3.1 (p. 4, rendered). It is over `P : PiStr M`, `pic : forall u,
+(El u -> U) -> U` and `tmc : Ty 1 -> U` with `El_tmc X : El (tmc X) <~>
+Tm (1; X)`; no decoding of `pic` is assumed yet. `ClSig` is the closed
+data `{X : Ty 1 & Ty (1.X)}`, `clsig_at A B g := (A[g]; B[g⁺])`, and
+`red_pi_pred S Pp Qp w` is `pic (tmc S.1) (c ↦ pic (Pp u) (v ↦ Qp u v
+(pi_app P w u)))` with `u := El_tmc _ c`; `path_red_pi_pred` moves it
+along a path of closed data by path induction, for predicates agreeing
+at terms equal with their types. `red_pi_ty T B` takes at `x` the data
+`clsig_at T.1 B.1 (ξ x)`, `T.2 x`, `B.2 (x; u; v)` read along
+`red_inst_ty` (`B[g⁺][⟨id, u⟩] = B[⟨g, u⟩]`, from `cwf_inst_weaken`)
+and `w` along `pi_ty_subst`. `red_pi_ty_subst` is the law of
+`pi_ty_subst` for `red_cwf`: its path of data is `path_clsig`, from
+`cwf_weaken_comp` (`(h · s)⁺ = h⁺ · s⁺` along `A[h · s] = A[s][h]`,
+through `transport_ext_*`, which carry substitutions out of `1.X`
+along paths of `X`) and `red_weaken_snd` (the second part of `m⁺` is
+`s⁺`). For (d3b): abstraction needs the decoding `El (pic u b) <~>
+forall x, El (b x)`, as `CwFFamiliesPi`'s `El_pic`. `λ (b, b')` is
+`(pi_lam P b, x ↦ code of u, u' ↦ b'(x, u, u')` moved along `pi_beta`
+at the closed instance`)`, and its inverse unlams the term and applies
+the witness. Then `pi_lam_subst` follows from `PiStr`'s own law with
+`path_redtm`, and `PreservesPi red_proj` holds with `pres_pi_ty` from
+`red_weaken_snd`.
 
 **Checked against.** Altenkirch, Hofmann and Streicher (1995), p. 1
 (rendered); Fiore (2002), pp. 1, 9, 10 (rendered; its text layer

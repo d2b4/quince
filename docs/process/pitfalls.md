@@ -619,6 +619,12 @@ entry when the tool is fixed so that the trap is gone.
   itself, `transport El (ap F p) w`, from the definition on; then
   chains of them close by `transport_pp El` and irrelevance of paths
   in `U` (2026-10-29, `TypeTheory/Reducibility`).
+- `destruct e` on a path `e : x = t` whose free variable `x` is on the
+  left and whose right side `t` is not a variable does not substitute
+  `x`: the goal keeps `x` and the step after fails with an unrelated
+  unification error. State such hypotheses of a lemma as `t = x`, with
+  the variable on the right, and pass `p^` at the call site (2026-10-29,
+  `TypeTheory/ReducibilityPi`'s `path_clsig`).
 - A mutual inductive declared in a section over `Context {u : Bool}`
   takes `u` implicitly on its families as well as its constructors, so
   `CtxEqU false Γ Γ'` fails with "false has type Bool while it is
