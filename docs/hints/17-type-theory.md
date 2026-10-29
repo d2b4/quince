@@ -1248,7 +1248,13 @@ reversal is `(v, w) ↦ ¬ t(¬ w, ¬ v)` and the substitution laws hold up
 to `negb (negb b) = b`.
 (b3) landed 2026-10-29 as `TypeTheory/LatticeTerm`, by Shannon's
 expansion on the last name rather than the disjunctive normal form, since
-it is a structural recursion on `n` that computes; (c) the universal property: one batch, optional.
+it is a structural recursion on `n` that computes; (c) the universal property: one batch, optional;
+landed 2026-10-29 as `Categories/ObjectPower` and `TypeTheory/CubeUniversal`. The
+reading of `[n]` is the power `I^n = (… (1 × I) …) × I`, so `[1]` reads as
+`1 × I`, not `I`, and the endpoint law is stated after the last projection.
+Uniqueness is up to isomorphism, for functors sending each cube's projections to
+a power of `G [1]`; deriving that from preservation of binary products needs
+`[n + 1]` and `[S n]`, which are equal only propositionally, and is left out.
 
 **Checked against.** Buchholtz and Morehouse, arXiv 1701.08189v2,
 pp. 5–10 (source and text) and the rendered p. 6; Angiuli et al., MSCS
