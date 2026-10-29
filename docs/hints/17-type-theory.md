@@ -1572,7 +1572,13 @@ join and the problem (landed 2026-10-29 as `TypeTheory/KanJoin`,
 `pfam_term`, `path_end`, `pagree_end_read`, `pagree_ends`; and
 `KanPathProblem`, `path_line`, `path_cof`, `path_ends`, `path_tube`,
 `path_cap`, `path_agree`, `path_point` with `path_point_line`) and (e2b)
-the composite and `kan_path`. For (e2): compose
+the composite and `kan_path` (landed 2026-10-29 as `TypeTheory/KanPathPoint`,
+`path_point_comp`, `path_point_holds`, `path_point_tube`, `path_point_end`
+and the moves `transport_term`, `transport_loop`, `cpsh_mor_idarrow`,
+`path_at_transport`; `KanPathComp`, `path_comp_A`, `path_comp_line`,
+`path_comp_end`, `path_comp_line_nat`, `path_comp`, `path_read_point`,
+`path_comp_tube`, `path_comp_cap`; and `KanPath`, `path_tube_restrict`,
+`path_cap_restrict`, `path_comp_uniform` and `kan_path`). For (e2): compose
 in `A` at dimension `n + 1`, the names `(old, j, z)` of `[n + 2]` with the
 path name `j` the penultimate one, over the line `s ∘ x` restricted along
 `π := cube_lift (cube_wk n)` (which forgets `j`), from `dim_subst r

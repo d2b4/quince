@@ -902,3 +902,8 @@ entry when the tool is fixed so that the trap is gone.
 - A sieve variable named `S` in a binder shadows the successor, so a
   later `cube (S (S n))` in the same binder list fails with "Illegal
   application"; name it `T` (2026-10-29, `TypeTheory/KanPathProblem`).
+- `pagree_join_l` and `pagree_join_r` cannot infer the sieves `S` and
+  `S'` when the join's sieve is written another way, such as
+  `ds_pull (path_cof φ) (cube_wk _)` for a `ds_or`, or when the join is
+  behind a definition such as `path_tube`: unfold the definition and
+  pass `(S := ...) (S' := ...)` (2026-10-29, `TypeTheory/KanPath`).
