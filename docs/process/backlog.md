@@ -256,3 +256,9 @@ maintain status columns. Pitfalls met while proving are in
   guideline. `DoobProcess`'s section 4 (measurability, about 75 lines)
   is the natural cut, but `DoobMartingale` would then import three
   files of one subject; the next review of section 6 should decide.
+- 2026-10-29: gluing (e), dependent canonicity (section 17), is
+  blocked: Coquand's Thm. 4.1 (arXiv 1810.09367v1) is stated for a
+  syntax with booleans, and no map row defines a term model with a
+  boolean type, its eliminator and their stability. Add that as a row
+  (a sub-node of (e), over the term model of (e3c1)) before (e) is
+  planned.

@@ -1221,7 +1221,14 @@ Definition dm_relmonad : RelMonad fin_functor.          (* Cohen et al.'s cubes 
   own.
 
 **Split.** (a) dimension terms, the Cartesian cube category, faces,
-degeneracies, diagonals, finite products, the interval: one batch;
+degeneracies, diagonals, finite products, the interval: one batch
+(landed 2026-10-29 as `TypeTheory/CartesianCube` and `CubicalSet`;
+faces and degeneracies go through `fin_punch` and `fin_skip`, which
+reduce only once `n` is a successor, so a law at a variable `n`
+destructs it first; the decision on hom-sets is
+`decidablepaths_fin_fun`, by induction, since the kernel's `Finite`
+is outside the closed core and `Combinatorics/FiniteDecidable`'s does
+not compute);
 (b) the connections and de Morgan cube categories, with normal forms:
 one or two batches; (c) the universal property: one batch, optional.
 
