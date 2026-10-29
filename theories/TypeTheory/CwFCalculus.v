@@ -2,7 +2,9 @@
     contexts, substitutions, types and terms are the operations of a
     category with families written as syntax, with explicit
     substitution: [1] and [Γ · A]; [γ ∘ δ], [id_Γ], [⟨⟩_Γ], [p_A] and
-    [⟨γ, a⟩_A]; the base type [o] and [A[γ]]; [a[γ]] and [q_A].
+    [⟨γ, a⟩_A]; the base type [o] and [A[γ]]; [a[γ]] and [q_A]; the
+    unit type [N₁] and its term [tt]; the identity type [I_A(a, b)]
+    and [r(a)].
     Derivability is given by four partial equivalence relations, one per
     form of equality judgment, defined together:
     [Γ = Γ' ⊢], [Γ ⊢ A = A'], [Δ ⊢ γ = γ' : Γ] and [Γ ⊢ a = a' : A].
@@ -10,14 +12,22 @@
     [Γ = Γ ⊢], and so on. The rules are the per rules, the preservation
     of judgments along equal contexts and types, a congruence rule for
     each operator, the conversion rules, which are the equations of a
-    category with families, and the rule for the base type.
+    category with families, and the rule for the base type. Then the
+    rules of the unit type and of extensional identity types: [N₁] and
+    [I_A(a, b)] formed in every context and stable under substitution;
+    [tt] the only term of [N₁]; [r(a)] a term of [I_A(a, a)], and a term
+    [c] of [I_A(a, b)] forcing [a = b] (reflection) and [c = r(a)].
 
     Original, following Castellan, Clairambault and Dybjer, "Categories
     with families: unityped, simply typed, dependently typed", arXiv
     1904.00827v2, section 5.1.2 (pages 31-34): the raw syntax (page 32),
     the per rules (page 32), the preservation, congruence and conversion
     rules (page 33), and the base type rule (page 34), each rule a
-    constructor here.
+    constructor here. The paper's Theorem 10 (page 43) adds rules for
+    the unit and identity types without displaying them, referring to
+    the authors' earlier paper; the rules here are written to give the
+    structures of its Definitions 24 and 25 (pages 35-36) on the term
+    model, with premises enough to derive each judgment's presuppositions.
 
     Contents:
     1. Raw syntax
@@ -45,9 +55,13 @@ with RSub : Type0 :=
 with RTy : Type0 :=
 | rt_base : RTy
 | rt_sub : RTy -> RSub -> RTy
+| rt_unit : RTy
+| rt_eq : RTy -> RTm -> RTm -> RTy
 with RTm : Type0 :=
 | rm_sub : RTm -> RSub -> RTm
-| rm_q : RTy -> RTm.
+| rm_q : RTy -> RTm
+| rm_tt : RTm
+| rm_refl : RTm -> RTm.
 
 (** [1 · o]. *)
 Definition rc_one_base : RCtx := rc_ext rc_one rt_base.
@@ -75,6 +89,12 @@ with TyEq : RCtx -> RTy -> RTy -> Type0 :=
     TyEq Θ (rt_sub A (rs_comp γ δ)) (rt_sub (rt_sub A γ) δ)
 | te_id {Γ A} : TyEq Γ A A -> TyEq Γ (rt_sub A (rs_id Γ)) A
 | te_base : TyEq rc_one rt_base rt_base
+| te_unit {Γ} : CtxEq Γ Γ -> TyEq Γ rt_unit rt_unit
+| te_unit_sub {Δ γ Γ} : SubEq Δ γ γ Γ -> TyEq Δ (rt_sub rt_unit γ) rt_unit
+| te_eq {Γ A A' a a' b b'} : TyEq Γ A A' -> TmEq Γ a a' A -> TmEq Γ b b' A ->
+    TyEq Γ (rt_eq A a b) (rt_eq A' a' b')
+| te_eq_sub {Γ Δ A a b γ} : TyEq Γ A A -> TmEq Γ a a A -> TmEq Γ b b A -> SubEq Δ γ γ Γ ->
+    TyEq Δ (rt_sub (rt_eq A a b) γ) (rt_eq (rt_sub A γ) (rm_sub a γ) (rm_sub b γ))
 with SubEq : RCtx -> RSub -> RSub -> RCtx -> Type0 :=
 | se_trans {Δ Γ γ γ' γ''} : SubEq Δ γ γ' Γ -> SubEq Δ γ' γ'' Γ -> SubEq Δ γ γ'' Γ
 | se_sym {Δ Γ γ γ'} : SubEq Δ γ γ' Γ -> SubEq Δ γ' γ Γ
@@ -106,7 +126,13 @@ with TmEq : RCtx -> RTm -> RTm -> RTy -> Type0 :=
     TmEq Θ (rm_sub a (rs_comp γ δ)) (rm_sub (rm_sub a γ) δ) (rt_sub (rt_sub A γ) δ)
 | me_id {Γ A a} : TmEq Γ a a A -> TmEq Γ (rm_sub a (rs_id Γ)) a A
 | me_q_pair {Γ Δ A γ a} : TyEq Γ A A -> SubEq Δ γ γ Γ -> TmEq Δ a a (rt_sub A γ) ->
-    TmEq Δ (rm_sub (rm_q A) (rs_pair γ a A)) a (rt_sub A γ).
+    TmEq Δ (rm_sub (rm_q A) (rs_pair γ a A)) a (rt_sub A γ)
+| me_tt {Γ} : CtxEq Γ Γ -> TmEq Γ rm_tt rm_tt rt_unit
+| me_unit_eta {Γ a} : TmEq Γ a a rt_unit -> TmEq Γ a rm_tt rt_unit
+| me_refl {Γ A a a'} : TmEq Γ a a' A -> TmEq Γ (rm_refl a) (rm_refl a') (rt_eq A a a)
+| me_reflect {Γ A a b c} : TmEq Γ a a A -> TmEq Γ b b A -> TmEq Γ c c (rt_eq A a b) ->
+    TmEq Γ a b A
+| me_eq_uip {Γ A a b c} : TmEq Γ c c (rt_eq A a b) -> TmEq Γ c (rm_refl a) (rt_eq A a b).
 
 (** The basic judgments. *)
 Definition CtxWf (Γ : RCtx) : Type0 := CtxEq Γ Γ.
@@ -127,6 +153,14 @@ Example sub_eq_p_pair_base
   : SubEq rc_one_base (rs_comp (rs_p rt_base) (rs_pair (rs_p rt_base) (rm_q rt_base) rt_base))
       (rs_p rt_base) rc_one
   := se_p_pair te_base (se_p te_base) (me_q te_base).
+
+(** [1 ⊢ tt : N₁]. *)
+Example tm_wf_tt_one : TmEq rc_one rm_tt rm_tt rt_unit := me_tt ce_one.
+
+(** [1 ⊢ r(tt) : I_{N₁}(tt, tt)]. *)
+Example tm_wf_refl_tt
+  : TmEq rc_one (rm_refl rm_tt) (rm_refl rm_tt) (rt_eq rt_unit rm_tt rm_tt)
+  := me_refl (me_tt ce_one).
 
 (** * 3. Reflexive instances *)
 

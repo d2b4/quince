@@ -169,13 +169,14 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFUniverseCodes.v` | original over `CwFPi` and `CwFUniverse` [166] |
 | `theories/TypeTheory/CwFUniverseSigma.v` | original over `CwFSigma` and `CwFUniverseCodes` [168] |
 | `theories/TypeTheory/CwFFamiliesUniverseCodes.v` | original over `CwFFamiliesPi`, `CwFFamiliesSigma`, `CwFFamiliesUniverse` and `CwFUniverseSigma` [167] |
-| `theories/TypeTheory/CwFCalculus.v` | original [169] |
+| `theories/TypeTheory/CwFCalculus.v` | original [169], [176] |
 | `theories/TypeTheory/CwFCalculusBoundary.v` | original over `CwFCalculus` [170] |
 | `theories/TypeTheory/CwFTermClasses.v` | original [171] |
 | `theories/TypeTheory/CwFTermCategory.v` | original over `CwFCalculusBoundary` and `CwFTermClasses` [172] |
 | `theories/TypeTheory/CwFTermTypes.v` | original over `CwFTermCategory` [173] |
 | `theories/TypeTheory/CwFTermTerms.v` | original over `CwFTermTypes` [174] |
 | `theories/TypeTheory/CwFTermModel.v` | original over `CwF` and `CwFTermTerms` [175] |
+| `theories/TypeTheory/CwFTermUnitId.v` | original over `CwFUnit`, `CwFIdentity` and `CwFTermModel` [177] |
 | `theories/TypeTheory/PresheafTypes.v` | original over `Categories/Presheaf` and `Elements` [116] |
 | `theories/TypeTheory/PresheafTerms.v` | original over `PresheafTypes` [117] |
 | `theories/TypeTheory/PresheafCwF.v` | original over `CwF` and `PresheafTerms` [118] |
@@ -432,3 +433,5 @@ Notes:
 173. (the same, p. 34: the types `Ty^T([Γ])` of the term model and their substitution; 2026-10-28)
 174. (the same, p. 34: the terms `Tm^T([Γ], [A])` of the term model; restated: substitution in a class of terms is chosen by `iota`, since its type is a class; 2026-10-28)
 175. (the same, p. 34: the cwf `T`, with the base type; the freeness the theorem also states, with its proof referred to the authors' earlier papers, is not proved; 2026-10-28)
+176. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43: rules for the unit type and extensional identity types added to the calculus; the paper does not display them and refers to the authors' earlier paper, so the rules are this file's, written for the structures of Definitions 24-25, pp. 35-36; 2026-10-28)
+177. (the same, Theorem 10, p. 43, with Definitions 24-25, pp. 35-36: the `N₁`- and `Iₑₓₜ`-structures on the cwf `T` of Theorem 6; restated: the identity type and reflexivity are classes chosen by `iota`; 2026-10-28)

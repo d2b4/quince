@@ -300,6 +300,24 @@ authors' earlier papers. For (e3c1c): a new rule is a constructor of
 `CwFCalculusBoundary` use, and each new structure on `term_cwf` is
 again a class chosen by `iota` from its rule's representatives.
 
+(e3c1c) was split 2026-10-28 into (e3c1c1) unit and identity, (e3c1c2)
+Π and (e3c1c3) Σ, each adding its rules to `CwFCalculus` with the
+structure that uses them. (e3c1c1) landed 2026-10-28: rules `te_unit`,
+`te_unit_sub`, `me_tt`, `me_unit_eta`, `te_eq`, `te_eq_sub`,
+`me_refl`, `me_reflect`, `me_eq_uip`, appended to each block so the
+earlier `destruct` branches of `CwFCalculusBoundary` keep their order;
+each rule carries the premises its presuppositions need, as there is
+no inversion of type judgments. `TypeTheory/CwFTermUnitId` gives
+`term_unit_str` and `term_id_str`; `teq` and `trefl` are chosen by
+`iota`, `tunit` and `ttt` are plain classes. For (e3c1c2): Π with
+`rm_lam` and an inverse `rm_unlam` (Π as `CwFPi`'s isomorphism, so the
+term model's inverse is the class of `rm_unlam c`, with no
+`B[p⁺][⟨id, q⟩] = B` to derive), and a type substitution rule with the
+raw weakening `⟨γ ∘ p_{A[γ]}, q_{A[γ]}⟩_A`. Its class is a member of
+`cwf_weaken term_cwf s A` by `pin_tpair`, `pin_tsub_comp`, `pin_tp`,
+`pin_ttm_transport` and `pin_tq`; check `CwFWeaken.cwf_weaken`'s order
+of composition first.
+
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),
 pp. 40–41 (text); the statements typechecked at `05b6a89`.
