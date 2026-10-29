@@ -703,6 +703,26 @@ congruence forms at pointwise equal lines (as `GlueEquivCongr` does for
 `EquivStr`), or move the problem along the path of lines. `ic_wg` takes
 31 s to elaborate; mention it, not its unfolding, in statements.
 
+**(c3c) landed** the same day as `TypeTheory/GlueWeakAt`
+(`weak_glue_ge_uniform`: `weak_glue_uniform` with `ge_t_uniform` and
+`ge_tube_uniform` at any natural line `x'` with `x m (f h) = x' m f` and
+any cofibration equal to `ds_pull ψ h`, by funext and path induction on
+`x'`) and `GlueKan` (`end_lift_path`, `ic_psi_pull`, `ic_b_uniform`,
+`ic_g_uniform`, `icom_uniform`, `glue_kan : KanStr (glue_ty w)`). The
+general lemma made congruence forms of `weak_glue` and `ge_t`
+unnecessary. Pass `weak_glue_ge_uniform` its inputs as `_` and let the
+value lemmas (`ic_b_uniform`, `ic_g_uniform`) fix them: naming the
+`ic_*` inputs explicitly took 23 s to elaborate, the holes 0.02 s.
+For (c4), source p. 449: `com_Glue := icom_G [β ↦ z.t, ∀z.α ↦
+z'.com_T^{z→z'} (β ↦ z.t)(b)] (b)`, `adjust_com` of section 2.7 applied
+to `glue_kan` and `T`'s structure under `∀z.α`. `CubeCofibration` has
+`ds_forall`, `ds_pull_forall` and `ds_holds_forall`; where the line's
+`∀z.φ` holds the line factors through `Restr Γ φ` (as `cof_lift` does
+at a point, `GlueEquivLift`) and a Glue family there is `T`'s
+(`glue_fam_val`). The tube of the aligned problem is the join
+(`pfam_join`) of `t` and `T`'s composite on `∀z.φ`; their agreement on
+`β ∧ ∀z.φ` is `kan_comp_tube` of `T`'s structure.
+
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et

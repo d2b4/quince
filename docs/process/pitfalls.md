@@ -988,3 +988,12 @@ entry when the tool is fixed so that the trap is gone.
   unfolding the code (2026-10-29, `TypeTheory/GlueFamPartial`). For
   `elv_transport`, pass the family (`fun r => cpsh_ob T (L; r)`):
   left as `_`, unification picks the total-space family and fails.
+- Applying a lemma about a large composite (`weak_glue` with the
+  `ge_*` inputs) to a goal that names the composite by a constant
+  (`ic_wg`): writing every input out (`ic_b ...`, `ic_gb ...`) took
+  23 s to elaborate; leaving the inputs as `_` and passing only the
+  value lemmas whose types fix them took 0.02 s (2026-10-29,
+  `TypeTheory/GlueKan`'s `icom_uniform`). A line equal to
+  `genel_restrict h x` only pointwise needs no congruence lemmas: state
+  the uniformity lemma at any `x'` with a pointwise path, then
+  `path_forall` twice and `destruct` the path (`GlueWeakAt`).
