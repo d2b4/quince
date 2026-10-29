@@ -848,6 +848,11 @@ entry when the tool is fixed so that the trap is gone.
   error prints the same type twice with different universe lists and
   `?A` in the second. Write `(A := A)` on each (2026-10-29,
   `TypeTheory/KanFill`, `KanSigma`).
+- In a section's `Context`, `(x : GenEl (cube (S n)))` fails with
+  "Cannot infer the implicit parameter Γ of IsNaturalEl": a context
+  binder is elaborated alone. Write `GenEl (Γ := Γ) _`; in a lemma's
+  binders the later `Tube A x φ` fixes `Γ` (2026-10-29,
+  `TypeTheory/KanCoe`).
 - `ap (fun c => c.1 m g h) e` for `e` a path of partial families fails
   when `h`'s sieve is only convertible to the family's: the lambda's
   domain is inferred from `h`. Use `KanFill.pfam_ap_value e m g h`

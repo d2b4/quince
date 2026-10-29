@@ -1514,7 +1514,11 @@ value of the composite at the same point up to a path of codes; (d) Π and Σ pr
 (landed 2026-10-29 as `TypeTheory/KanFill`, `pfam_repoint`,
 `kan_comp_shift`, the filler `kan_fill` with `kan_fill_tube`,
 `kan_fill_cap` and `kan_fill_uniform`, and `KanSigma`, `kan_sigma`) and
-(d2) Π. The filler is the composite from `r` to the line's own name
+(d2) Π, split 2026-10-29 into (d2a) coercion (landed 2026-10-29 as
+`TypeTheory/KanCoe`, the cap of a point `pt_cap` with `pt_cap_end` and
+`pt_cap_restrict`, `kan_coe_fill` with `kan_coe_fill_face`,
+`kan_coe_fill_end` and `kan_coe_fill_uniform`, and `kan_coe`) and (d2b)
+the Π composite. The filler is the composite from `r` to the line's own name
 `z`: weaken the problem along `cube_wk n` (the line becomes
 `genel_restrict (cube_lift (cube_wk n)) x`, whose last name `w` is the
 direction), compose to `dim_last n`, restrict along the diagonal
@@ -1522,10 +1526,18 @@ direction), compose to `dim_last n`, restrict along the diagonal
 points `fill_point`. Paths of lines are pointwise paths of points in a
 set, so composites along related problems are related by moving
 values (`kan_comp_shift`), and every remaining equation is between two
-moves of one value (`transport_point_any`). For (d2), Π at
-`(m, x f)` is a family over the representable, so the composite needs
-`kan_fill` run backwards from `r'`, as Orton and Pitts's (5.21) does,
-with `kan_fill_uniform` for each restriction `g : k -> m`; (e) path types (one batch); (f) the Orton–Pitts axioms checked,
+moves of one value (`transport_point_any`). For (d2b), the Π
+fibre at `(m, x f)` is a term over the representable `y m`, so the
+composite at `f` on the face `z = r'` is, at each `g : k -> m` and
+`a` over `x (g f)`: coerce `a` from `r'` over the line
+`genel_restrict (cube_lift (g f · wk)) x` (`kan_coe_fill`, with `a`
+moved to the end point, which equals `x (g f)` by `cap_face_factor`),
+apply the tube's and the cap's terms to the coerced line, compose in
+`B` from `r` to `r'` over `(line, coerced line)` and read the result at
+the end, as Orton and Pitts's (5.21) does. Naturality in `(k, g, a)`
+is `kan_coe_fill_uniform` with `kan_comp_uniform` for `B` and
+`kan_comp_shift`; the term's values come from `PresheafPiData`'s
+`PiTm` through `El_pshpic`; (e) path types (one batch); (f) the Orton–Pitts axioms checked,
 ax1 through cosiftedness (one batch).
 
 **Checked against.** Bezem, Coquand and Huber (2014), pp. 109–120
