@@ -883,3 +883,10 @@ entry when the tool is fixed so that the trap is gone.
   or `rewrite` the lemma; and give a code path `idpath` through
   `unshelve refine (lemma _ _ _ _ @ _); [exact idpath | ...]`
   (2026-10-29, `TypeTheory/KanCwF`).
+- One `exact (p^ @ ap F (t.2 _ _ _ _ _ h _ e q) @ (lemma _ _ _ _ _ _ _ _ v hv)^)`
+  through a restricted tube fails: the holes of `lemma` (the restricted
+  problem) and the proof hole of `t.2` are left to the unifier together,
+  and it matches the wrong subterm. Split the chain with `refine (_ @ _)`
+  and give the restricted problem (`genel_restrict (cube_lift h) x`,
+  `tube_restrict h t`, ...) to `lemma` explicitly; the proof hole of
+  `t.2` is then solved (2026-10-29, `TypeTheory/KanPi`).

@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-29, when Kan fibrations (d2b1) landed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-29, when Kan fibrations (d2b2) landed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -698,7 +698,7 @@ Each node is split into sub-nodes before work starts.
 | Kan fibrations of cubical sets (d1): fibrations closed under Σ; filling from composition, uniform | present | Quince `TypeTheory/KanFill` (`kan_fill`), `KanSigma` (`kan_sigma`); original, following Orton, Pitts, Lemma 5.10, p. 11, Thm. 5.11, p. 12; Bezem, Coquand, Huber (TYPES 2013), Thm. 6, p. 120; needs (b1), (c1); split 2026-10-29; [hint](hints/17-type-theory.md) |
 | Kan fibrations of cubical sets (d2a): coercion, a point at one end of a line moved over the whole line, uniformly | present | Quince `TypeTheory/KanCoe` (`kan_coe_fill`, `kan_coe`); original, following Orton, Pitts, Thm. 5.12, (5.21), p. 13; Angiuli et al. (2021), Def. 1, p. 431; needs (d1); split 2026-10-29; [hint](hints/17-type-theory.md) |
 | Kan fibrations of cubical sets (d2b1): Π-families applied over the line of pairs; the Π composite's value at a point over the end, its congruence, restriction, and value at the tube and cap | present | Quince `TypeTheory/KanPiApp` (`psh_pi_app`, `pfam_app`), `KanPiValue` (`pi_value`, `pi_value_restrict`); original, following Orton, Pitts, Thm. 5.12, (5.21)–(5.23), p. 13; Bezem, Coquand, Huber (TYPES 2013), Thm. 5, p. 118; needs (b2), (d2a); split 2026-10-29; [hint](hints/17-type-theory.md) |
-| Kan fibrations of cubical sets (d2b2): fibrations closed under Π, the composite a family of terms built from (d2b1)'s values | absent | Original, following Orton, Pitts, Thm. 5.12, pp. 12–13; Bezem, Coquand, Huber (TYPES 2013), Thm. 5, p. 118; needs (d2b1); split 2026-10-29; [hint](hints/17-type-theory.md) |
+| Kan fibrations of cubical sets (d2b2): fibrations closed under Π, the composite a family of terms built from (d2b1)'s values | present | Quince `TypeTheory/KanPiTerm` (`pi_value_at`, `pi_term`), `KanPi` (`pi_comp`, `kan_pi`); original, following Orton, Pitts, Thm. 5.12, (5.21)–(5.23), p. 13; Bezem, Coquand, Huber (TYPES 2013), Thm. 5, p. 118; needs (d2b1); split 2026-10-29; [hint](hints/17-type-theory.md) |
 | Kan fibrations of cubical sets (e): path types of fibrant types | absent | Original, following Orton, Pitts, Thm. 5.15, p. 14; needs (c2); split 2026-10-29; [hint](hints/17-type-theory.md) |
 | Kan fibrations of cubical sets (f): Orton and Pitts's axioms checked for cubical sets | absent | Original, following Orton, Pitts, ax1-ax9, p. 4, and Thm. 8.2, p. 27; Angiuli et al. (2021), p. 433; needs (a), (c1); split 2026-10-29; [hint](hints/17-type-theory.md) |
 | Glue types and a univalent universe: Glue along partial equivalences; a universe of fibrant types, from Hofmann and Streicher's lifting of a universe to presheaves; univalence of that universe | absent | Original, following Cohen et al. (TYPES 2015), Defs. 15, 16, 18, Thm. 17; Licata, Orton, Pitts, Spitters (FSCD 2018), Thms. 3.1, 5.2; Hofmann, Streicher, "Lifting Grothendieck universes" (1997 note); Orton, Pitts (2018), Thm. 8.4; needs the Kan fibrations row; [hint](hints/17-type-theory.md) |

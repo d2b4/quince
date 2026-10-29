@@ -1525,7 +1525,11 @@ by `elv`, `kan_comp_elv`, application at the identity `psh_pi_app` with
 `KanPiValue`, `pi_value` for any problem over a line of `[k + 1]` and a
 point over its end `z = r'`, `pi_value_congr`, `pi_value_restrict`,
 `pi_value_tube`, `pi_value_cap` and `dim_inst_restrict`) and (d2b2)
-the composite as a family of terms. The filler is the composite from `r` to the line's own name
+the composite as a family of terms (landed 2026-10-29 as
+`TypeTheory/KanPiTerm`, `pi_value_at` along `h` with
+`pi_value_at_congr`, `pi_value_at_comp` and `pi_value_at_act`, and the
+term `pi_term`; and `KanPi`, `pi_comp` with `pi_comp_tube`,
+`pi_comp_cap`, `pi_comp_uniform`, and `kan_pi`). The filler is the composite from `r` to the line's own name
 `z`: weaken the problem along `cube_wk n` (the line becomes
 `genel_restrict (cube_lift (cube_wk n)) x`, whose last name `w` is the
 direction), compose to `dim_last n`, restrict along the diagonal
