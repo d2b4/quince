@@ -1240,7 +1240,12 @@ morphism of relative monads. For (b2), the free de Morgan algebra on
 `n` names is the free bounded distributive lattice on `n + n` names
 (the names and their reversals), so the monotone functions in `n + n`
 variables with reversal `f ↦ ¬ f (¬ v ∘ swap)` are a candidate
-normal form; check that reading against a source before building.
+normal form. (b2) landed 2026-10-29 as `TypeTheory/DeMorganBool` and
+`DeMorganCube`, on that reading, which Cohen et al., arXiv
+1611.02108v1, section 3, p. 3 states: the variables are split into
+two valuations, `v` of the names and `w` of their reversals, so that
+reversal is `(v, w) ↦ ¬ t(¬ w, ¬ v)` and the substitution laws hold up
+to `negb (negb b) = b`.
 (b3) proves the disjunctive normal form; (c) the universal property: one batch, optional.
 
 **Checked against.** Buchholtz and Morehouse, arXiv 1701.08189v2,
