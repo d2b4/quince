@@ -925,6 +925,31 @@ equivalence `equivⁱ E(i/1−i)` of the Glue composite, from `E(i1)` to
 `E(i0)`, is a coercion from the end `r'` to the end `r`; `coe_equivstr`
 takes any two ends, so no reversed line is needed.
 
+**(d5) split** on 2026-10-29 into (d5a)–(d5f), following Angiuli et
+al. (MSCS 2021), section 2.12, p. 450 (rendered): in the Cartesian
+setting the composite from `r` to `r'` must be the cap where `r = r'`,
+so the universe composes to `Glue [φ ↦ (E(r'), coe^{r'→r}), r = r' ↦
+(B, id)] B`, and the two equivalence structures must agree on `φ ∧ r =
+r'`. The source gets that by transporting the identity's structure
+along the line; here both are built from the same fill and compared by
+values. **(d5a) landed** the same day as `TypeTheory/IdEquivStr`:
+`cpshmap_id`, `id_ext KZ xn b ω e1 := cap_read x (inr false)` of
+`path_fill KZ xn b ω e1` (a total family, cut to the face by
+`pfam_mono`), `id_ext_agree`, `id_path_fibre` (the face `j = 0` by
+`face0_map`), `id_ext_uniform` (`cap_read_uniform` of
+`path_fill_uniform`; give both caps explicitly, with holes the
+expected type does not unify) and `id_equivstr`. The extension depends
+only on `b`, `ω` and the end `snd e`, not on `a`, so (d5b) can compare
+`coe_ext ℓ K ρ ρ' xn b a ω e` with `id_ext (cl_kan ℓ E ρ' K) xn b ω (snd
+e)` directly. For (d5b), where `ρ` and `ρ'` agree along `x`: by
+`coe_ext_value` the extension is `coe_ext_square` at `end_sect ρ x m g`
+lifted along the face `j = 0`; that map lies on the square's cap face
+`de_genel ρ' (wk x)`, so `kan_fill_cap` gives the value of `sq_cap`,
+which is the fill `ω̃` at the matching map (`cl_genel_face`). The path
+is `coe_fib_comp` read at `i = ρ'`, a composite whose ends coincide, so
+`kan_comp_cap` gives its cap `Q(ρ, ·)`, the same face of the square.
+This route is a suggestion; no step of it was run.
+
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et
