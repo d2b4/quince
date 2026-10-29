@@ -544,6 +544,29 @@ then agree by computation where `φσ` holds, and elsewhere need the codes
 of `[φσ] → T[σ]` and `[φ] → T` at `σ a` to agree, as in
 `psh_partial_ty_subst`.
 
+**(b2b2) split** on 2026-10-29 into (b2b2a), `Glue(1) = T`, and
+(b2b2b), substitution. **(b2b2a) landed** the same day as
+`TypeTheory/PresheafGlueTop`, by the route above: `restrict_top_sec`,
+its two inverse laws, `glue_ty_top` by `path_codepsh` with `idpath`, and
+`glue_ty_top_incl` from it by `ty_subst_comp` and `ty_subst_id`. For
+(b2b2b), with `Ts := T[psh_restrict_mor s φ]`, `As := A[s]`: the codes
+of `cof_at (nattrans_comp s φ) a` and `cof_at φ (s a)` agree by
+computation, so the code path at `a` can be built for every `b` and
+`e : cof_at φ (s a) = b` at once; at `true` it is `idpath`. At `false`
+it is a path of glued pairs' codes. A first lemma: the Π type law
+`([φ] → B)[s] = [φσ] → B[psh_restrict_mor s φ]` for any `B` over
+`Γ, φ`, from `psh_pi_ty_subst_wk`, `psh_pi_ty_transport` with
+`psh_cof_ty_subst`, and `transport_ext_ty_subst`; the transported
+`psh_wk` has the components of `psh_restrict_mor`, since the loop it
+moves along on codes lies in a set. Its instances `B = T` and
+`B = A[incl]` give the two Π-code paths; the second also needs
+`A[incl][psh_restrict_mor] = As[incl]` from `psh_restrict_mor_incl`. A
+generic Σ-code lemma over `sigc uP (λ t, sigc uA (λ y, idc uQ (m t) (o
+y)))`, with free `uP'`, `uQ'` so the paths can be destructed, then
+needs `partial_map_at` and `partial_of_el` to commute with the Π-code
+transports; the actions agree by cases as in `glue_mor_at_comp`,
+comparing elements through `elv`.
+
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et
