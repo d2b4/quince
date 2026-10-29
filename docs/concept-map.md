@@ -37,7 +37,7 @@ headers cite the hint as their route's record.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-29, when S12-12 was fixed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-29, when S12-13 was fixed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -421,8 +421,9 @@ The theory of the structures whose predicates section 1 defines.
 | Premetric spaces (b): products and function spaces; nonexpanding, Lipschitz, uniformly continuous and continuous maps and their compositions | present | Quince `Numbers/PremetricProd`, `PremetricMaps`, `QPos`'s `qpos_div`; re-proved from Coq-HoTT `Classes.theory.premetric` (sections close_prod, close_arrow, closeness, compositions); inventory node 3 |
 | Premetric spaces (c): currying, pairs, `map2`, intervals; the absolute value on `Q`, and `Q`'s operations nonexpanding or Lipschitz; limits of Lipschitz maps | present | Quince `Numbers/QAbs`, `PremetricPairs`, `PremetricInterval` (every subspace), `PremetricQOps`, `PremetricMaps`' `lipschitz_lim`; re-proved from Coq-HoTT `Classes.theory.premetric` (the rest), `Classes.theory.rationals` (the absolute value); inventory node 3 |
 | Bar induction and the fan theorem: bars on lists, decidable and monotone bar induction, `nat`-graded uniform structures; the fan theorem gives uniform continuity of continuous maps | present | Coq-HoTT `Misc.BarInduction`, `FanTheorem`, `UStructures`, `Spaces.NatSeq.UStructure`, and `Misc.CompactTypes`' section `Uniform_Search` (`nat -> A` uniformly searchable for a searchable `A`); Quince `Topology/UStructure`, `BarInduction`, `BarInductionTypes`, `FanTheorem`, `UniformSearch` |
-| Connectedness (a): connected spaces; continuous images of connected spaces; intervals of `R` connected; path-connected spaces connected | present | Quince `Topology/Connected` (preconnected subsets, joins, images, maps to `Bool`), `IntervalConnected` (intervals by the intermediate value theorem; paths as maps `R -> X`); original, Mathlib `Topology.Connected.Basic`, `PathConnected` for the shapes; products wait for Tychonoff (a)'s product topology; owner decision 2026-10-22 |
+| Connectedness (a): connected spaces; continuous images of connected spaces; intervals of `R` connected; path-connected spaces connected | present | Quince `Topology/Connected` (preconnected subsets, joins, images, maps to `Bool`), `IntervalConnected` (intervals by the intermediate value theorem; paths as maps `R -> X`); original, Mathlib `Topology.Connected.Basic`, `PathConnected` for the shapes; owner decision 2026-10-22 |
 | Connectedness (b): quotient topologies and their universal property; connected components | present | Quince `Topology/QuotientTopology` (coinduced and quotient topologies; quotients of preconnected spaces preconnected), `Components` (one universe up, no resizing; equal or disjoint; maps to discrete types factor through them; closedness waits for resizing); original, Mathlib `Topology.Order`, `Connected.Basic` for the shapes; owner decision 2026-10-22 |
+| Connectedness (c): products of connected spaces connected, binary (`ProductTopology`) and indexed (`PiTopology`) | absent | Mathlib `Topology.Connected.Basic` (`IsPreconnected.prod`, `isPreconnected_univ_pi`) for the shapes |
 
 ## 13. Measure theory (`theories/Measure/`)
 
@@ -848,18 +849,13 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-Found by the fourth section 12 review (2026-10-29).
+None is open.
 
-- **S12-13. The Connectedness (a) row defers products to a node now
-  present, and no row takes them.** Its Sources cell says "products wait
-  for Tychonoff (a)'s product topology"; Tychonoff (a)
-  (`Topology/ProductTopology`) and (b) (`PiTopology`) have landed, but
-  no row, present or absent, holds products of connected spaces, so
-  the item is out of the selection order. Fixing it gains a tracked
-  node. Builds on it: nothing yet. Fix: drop the clause from the
-  Connectedness (a) row and add an absent row, Connectedness (c),
-  "products of connected spaces connected", after Connectedness (b),
-  with the Mathlib `Topology.Connected.Basic` shape as its source.
+S12-13, a finding of the fourth review of section 12 (2026-10-29), was
+fixed on 2026-10-29: the Connectedness (a) row no longer defers
+products to Tychonoff (a), and the absent row Connectedness (c) takes
+products of connected spaces, binary and indexed, with Mathlib
+`Topology.Connected.Basic` as the source of its shapes.
 
 S12-12, a finding of the fourth review of section 12 (2026-10-29), was
 fixed on 2026-10-29: `Combinatorics/InfinitelyOften` holds `infinitely`
