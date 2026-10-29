@@ -332,6 +332,17 @@ type `B[⟨id, fst c⟩]`, the raw instantiation
 `pin_ttm_transport`, as `pin_tweaken` is proved. `sig_pair_subst`
 needs a rule for `pair(a, b)[γ]`.
 
+(e3c1c3) landed 2026-10-28: raw `rt_sig`, `rm_pair`, `rm_fst`,
+`rm_snd` and the raw instantiation `rs_inst Γ a A = ⟨id_Γ, a⟩_A`;
+rules `te_sig`, `te_sig_sub`, `me_pair`, `me_fst`, `me_snd`,
+`me_sig_fst_beta`, `me_sig_snd_beta`, `me_sig_eta`, `me_pair_sub`.
+`CwFCalculusBoundary` now inverts context equality first, so the
+presuppositions use `ctx_ext_wf_ty` and `me_fst` needs no premise
+`Γ ⊢ A`. `TypeTheory/CwFTermSigma` has `pin_tinst`, `tsig`,
+`tsig_sub` and `tsig_pair`; `CwFTermProj` has `tsig_fst`, `tsig_snd`
+and `term_sigma_str`. `pin_tsig_pair` does not infer its pair from
+the members: give `(x := ...)`.
+
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),
 pp. 40–41 (text); the statements typechecked at `05b6a89`.

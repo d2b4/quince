@@ -4,7 +4,8 @@
     substitution: [1] and [Γ · A]; [γ ∘ δ], [id_Γ], [⟨⟩_Γ], [p_A] and
     [⟨γ, a⟩_A]; the base type [o] and [A[γ]]; [a[γ]] and [q_A]; the
     unit type [N₁] and its term [tt]; the identity type [I_A(a, b)]
-    and [r(a)]; [Π(A, B)], [λ(b)] and its inverse [λ⁻¹(c)].
+    and [r(a)]; [Π(A, B)], [λ(b)] and its inverse [λ⁻¹(c)]; [Σ(A, B)],
+    [⟨a, b⟩], [fst c] and [snd c].
     Derivability is given by four partial equivalence relations, one per
     form of equality judgment, defined together:
     [Γ = Γ' ⊢], [Γ ⊢ A = A'], [Δ ⊢ γ = γ' : Γ] and [Γ ⊢ a = a' : A].
@@ -21,7 +22,10 @@
     substituted along the weakening [γ⁺]; [λ] a bijection from terms
     of [B] in [Γ · A] to terms of [Π(A, B)], with inverse [λ⁻¹], stable
     under substitution. Application is [λ⁻¹(c)[⟨id, a⟩]], as in
-    [CwFPi].
+    [CwFPi]. Then those of Σ: [Σ(A, B)] stable under substitution as
+    [Π(A, B)] is; pairing [⟨a, b⟩] of [a : A] and [b : B[⟨id, a⟩]], the
+    projections [fst] and [snd], their β and η rules, and pairing stable
+    under substitution.
 
     Original, following Castellan, Clairambault and Dybjer, "Categories
     with families: unityped, simply typed, dependently typed", arXiv
@@ -31,7 +35,7 @@
     constructor here. The paper's Theorem 10 (page 43) adds rules for
     the unit and identity types without displaying them, referring to
     the authors' earlier paper; the rules here are written to give the
-    structures of its Definitions 24, 25 and 28 (pages 35-40) on the term
+    structures of its Definitions 24, 25, 26 and 28 (pages 35-40) on the term
     model, with premises enough to derive each judgment's presuppositions.
 
     Contents:
@@ -63,13 +67,17 @@ with RTy : Type0 :=
 | rt_unit : RTy
 | rt_eq : RTy -> RTm -> RTm -> RTy
 | rt_pi : RTy -> RTy -> RTy
+| rt_sig : RTy -> RTy -> RTy
 with RTm : Type0 :=
 | rm_sub : RTm -> RSub -> RTm
 | rm_q : RTy -> RTm
 | rm_tt : RTm
 | rm_refl : RTm -> RTm
 | rm_lam : RTm -> RTm
-| rm_unlam : RTm -> RTm.
+| rm_unlam : RTm -> RTm
+| rm_pair : RTm -> RTm -> RTm
+| rm_fst : RTm -> RTm
+| rm_snd : RTm -> RTm.
 
 (** [1 · o]. *)
 Definition rc_one_base : RCtx := rc_ext rc_one rt_base.
@@ -84,6 +92,12 @@ Definition rs_weak (γ : RSub) (A : RTy) : RSub
 
 Example rs_weak_unfold (γ : RSub) (A : RTy)
   : rs_weak γ A = rs_pair (rs_comp γ (rs_p (rt_sub A γ))) (rm_q (rt_sub A γ)) A
+  := idpath.
+
+(** [⟨id_Γ, a⟩_A : Γ -> Γ · A]. *)
+Definition rs_inst (Γ : RCtx) (a : RTm) (A : RTy) : RSub := rs_pair (rs_id Γ) a A.
+
+Example rs_inst_unfold (Γ : RCtx) (a : RTm) (A : RTy) : rs_inst Γ a A = rs_pair (rs_id Γ) a A
   := idpath.
 
 (** * 2. The judgments *)
@@ -114,6 +128,10 @@ with TyEq : RCtx -> RTy -> RTy -> Type0 :=
 | te_pi {Γ A A' B B'} : TyEq Γ A A' -> TyEq (rc_ext Γ A) B B' -> TyEq Γ (rt_pi A B) (rt_pi A' B')
 | te_pi_sub {Γ Δ A B γ} : TyEq (rc_ext Γ A) B B -> SubEq Δ γ γ Γ ->
     TyEq Δ (rt_sub (rt_pi A B) γ) (rt_pi (rt_sub A γ) (rt_sub B (rs_weak γ A)))
+| te_sig {Γ A A' B B'} : TyEq Γ A A' -> TyEq (rc_ext Γ A) B B' ->
+    TyEq Γ (rt_sig A B) (rt_sig A' B')
+| te_sig_sub {Γ Δ A B γ} : TyEq (rc_ext Γ A) B B -> SubEq Δ γ γ Γ ->
+    TyEq Δ (rt_sub (rt_sig A B) γ) (rt_sig (rt_sub A γ) (rt_sub B (rs_weak γ A)))
 with SubEq : RCtx -> RSub -> RSub -> RCtx -> Type0 :=
 | se_trans {Δ Γ γ γ' γ''} : SubEq Δ γ γ' Γ -> SubEq Δ γ' γ'' Γ -> SubEq Δ γ γ'' Γ
 | se_sym {Δ Γ γ γ'} : SubEq Δ γ γ' Γ -> SubEq Δ γ' γ Γ
@@ -159,7 +177,23 @@ with TmEq : RCtx -> RTm -> RTm -> RTy -> Type0 :=
 | me_pi_beta {Γ A B b} : TmEq (rc_ext Γ A) b b B -> TmEq (rc_ext Γ A) (rm_unlam (rm_lam b)) b B
 | me_pi_eta {Γ A B c} : TmEq Γ c c (rt_pi A B) -> TmEq Γ (rm_lam (rm_unlam c)) c (rt_pi A B)
 | me_lam_sub {Γ Δ A B b γ} : TyEq Γ A A -> TmEq (rc_ext Γ A) b b B -> SubEq Δ γ γ Γ ->
-    TmEq Δ (rm_sub (rm_lam b) γ) (rm_lam (rm_sub b (rs_weak γ A))) (rt_sub (rt_pi A B) γ).
+    TmEq Δ (rm_sub (rm_lam b) γ) (rm_lam (rm_sub b (rs_weak γ A))) (rt_sub (rt_pi A B) γ)
+| me_pair {Γ A B a a' b b'} : TyEq (rc_ext Γ A) B B -> TmEq Γ a a' A ->
+    TmEq Γ b b' (rt_sub B (rs_inst Γ a A)) -> TmEq Γ (rm_pair a b) (rm_pair a' b') (rt_sig A B)
+| me_fst {Γ A B c c'} : TyEq (rc_ext Γ A) B B -> TmEq Γ c c' (rt_sig A B) ->
+    TmEq Γ (rm_fst c) (rm_fst c') A
+| me_snd {Γ A B c c'} : TyEq (rc_ext Γ A) B B -> TmEq Γ c c' (rt_sig A B) ->
+    TmEq Γ (rm_snd c) (rm_snd c') (rt_sub B (rs_inst Γ (rm_fst c) A))
+| me_sig_fst_beta {Γ A B a b} : TyEq (rc_ext Γ A) B B -> TmEq Γ a a A ->
+    TmEq Γ b b (rt_sub B (rs_inst Γ a A)) -> TmEq Γ (rm_fst (rm_pair a b)) a A
+| me_sig_snd_beta {Γ A B a b} : TyEq (rc_ext Γ A) B B -> TmEq Γ a a A ->
+    TmEq Γ b b (rt_sub B (rs_inst Γ a A)) ->
+    TmEq Γ (rm_snd (rm_pair a b)) b (rt_sub B (rs_inst Γ a A))
+| me_sig_eta {Γ A B c} : TyEq (rc_ext Γ A) B B -> TmEq Γ c c (rt_sig A B) ->
+    TmEq Γ (rm_pair (rm_fst c) (rm_snd c)) c (rt_sig A B)
+| me_pair_sub {Γ Δ A B a b γ} : TyEq (rc_ext Γ A) B B -> TmEq Γ a a A ->
+    TmEq Γ b b (rt_sub B (rs_inst Γ a A)) -> SubEq Δ γ γ Γ ->
+    TmEq Δ (rm_sub (rm_pair a b) γ) (rm_pair (rm_sub a γ) (rm_sub b γ)) (rt_sub (rt_sig A B) γ).
 
 (** The basic judgments. *)
 Definition CtxWf (Γ : RCtx) : Type0 := CtxEq Γ Γ.

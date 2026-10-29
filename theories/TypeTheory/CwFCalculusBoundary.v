@@ -2,21 +2,21 @@
     derivable judgment presupposes the well-formedness of what it
     mentions: [Γ ⊢ A = A'] presupposes [Γ ⊢]; [Δ ⊢ γ = γ' : Γ]
     presupposes [Δ ⊢] and [Γ ⊢]; and [Γ ⊢ a = a' : A] presupposes
-    [Γ ⊢ A]. Each is one induction over the rules. With them, a term
-    converts along an equality of types in its own context, and a
-    context equality inverts: [Γ · A = Γ' · A' ⊢] gives [Γ = Γ' ⊢] and
-    [Γ ⊢ A = A'], and [1] equals no extension.
+    [Γ ⊢ A]. Each is one induction over the rules, after a context
+    equality inverts: [Γ · A = Γ' · A' ⊢] gives [Γ = Γ' ⊢] and
+    [Γ ⊢ A = A'], and [1] equals no extension. With them, a term
+    converts along an equality of types in its own context.
 
     Original, for the rules of Castellan, Clairambault and Dybjer,
     "Categories with families: unityped, simply typed, dependently
     typed", arXiv 1904.00827v2, section 5.1.2 (pages 32-34), as
-    [CwFCalculus] gives them, with the unit, identity and Π rules added
+    [CwFCalculus] gives them, with the unit, identity, Π and Σ rules added
     there; the paper states no boundary lemma.
 
     Contents:
-    1. Presuppositions
-    2. Conversion
-    3. Inverting context equality
+    1. Inverting context equality
+    2. Presuppositions
+    3. Conversion
 
     Layer: TypeTheory.
     Dependencies: CwFCalculus; HoTT Basics.
@@ -26,7 +26,47 @@
 From HoTT Require Import Basics.
 From Quince.TypeTheory Require Import CwFCalculus.
 
-(** * 1. Presuppositions *)
+(** * 1. Inverting context equality *)
+
+(** What [Γ = Γ' ⊢] says of the outermost constructors. *)
+Definition CtxEqHead (Γ Γ' : RCtx) : Type0
+  := match Γ, Γ' with
+     | rc_one, rc_one => Unit
+     | rc_ext Γ0 A, rc_ext Γ0' A' => CtxEq Γ0 Γ0' * TyEq Γ0 A A'
+     | _, _ => Empty
+     end.
+
+Example ctx_eq_head_one : CtxEqHead rc_one rc_one = Unit := idpath.
+
+Fixpoint ctx_eq_head {Γ Γ'} (h : CtxEq Γ Γ') {struct h} : CtxEqHead Γ Γ'.
+Proof.
+  destruct h.
+  - pose proof (ctx_eq_head _ _ h1) as k1. pose proof (ctx_eq_head _ _ h2) as k2.
+    destruct Γ as [|Γ0 A], Γ' as [|Γ1 A1], Γ'' as [|Γ2 A2]; cbn in *;
+      try exact tt; try contradiction.
+    exact (ce_trans (fst k1) (fst k2),
+           te_trans (snd k1) (te_pres (ce_sym (fst k1)) (snd k2))).
+  - pose proof (ctx_eq_head _ _ h) as k.
+    destruct Γ as [|Γ0 A], Γ' as [|Γ1 A1]; cbn in *; try exact tt; try contradiction.
+    exact (ce_sym (fst k), te_pres (fst k) (te_sym (snd k))).
+  - exact tt.
+  - exact (h, t).
+Qed.
+
+(** [Γ · A = Γ' · A' ⊢] gives [Γ = Γ' ⊢] and [Γ ⊢ A = A']. *)
+Definition ctx_ext_inv {Γ Γ' A A'} (h : CtxEq (rc_ext Γ A) (rc_ext Γ' A'))
+  : CtxEq Γ Γ' * TyEq Γ A A'
+  := ctx_eq_head h.
+
+(** [Γ · A ⊢] gives [Γ ⊢ A]. *)
+Definition ctx_ext_wf_ty {Γ A} (h : CtxWf (rc_ext Γ A)) : TyWf Γ A := snd (ctx_ext_inv h).
+
+Theorem ctx_one_ne_ext {Γ A} (h : CtxEq rc_one (rc_ext Γ A)) : Empty.
+Proof. exact (ctx_eq_head h). Qed.
+
+Example ctx_ext_wf_ty_base : TyWf rc_one rt_base := ctx_ext_wf_ty ctx_wf_one_base.
+
+(** * 2. Presuppositions *)
 
 Fixpoint ty_eq_ctx {Γ A A'} (h : TyEq Γ A A') {struct h} : CtxWf Γ
 with sub_eq_ctx {Δ γ γ' Γ} (h : SubEq Δ γ γ' Γ) {struct h} : CtxWf Δ * CtxWf Γ.
@@ -42,6 +82,8 @@ Proof.
     + exact c.
     + exact (fst (sub_eq_ctx _ _ _ _ s)).
     + exact (ty_eq_ctx _ _ _ h).
+    + exact (fst (sub_eq_ctx _ _ _ _ s)).
+    + exact (ty_eq_ctx _ _ _ h1).
     + exact (fst (sub_eq_ctx _ _ _ _ s)).
     + exact (ty_eq_ctx _ _ _ h1).
     + exact (fst (sub_eq_ctx _ _ _ _ s)).
@@ -84,6 +126,14 @@ Proof.
   - exact (tm_eq_ty _ _ _ _ h).
   - exact (tm_eq_ty _ _ _ _ h).
   - exact (te_sub (te_pi t (tm_eq_ty _ _ _ _ h)) s).
+  - exact (te_sig (tm_eq_ty _ _ _ _ h1) t).
+  - exact (ctx_ext_wf_ty (ty_eq_ctx t)).
+  - pose proof (ctx_ext_wf_ty (ty_eq_ctx t)) as e. pose proof (ty_eq_ctx e) as w.
+    exact (te_sub t (se_pair e (se_id w) (me_pres w (te_sym (te_id e)) (me_fst t (tm_eq_wf_l h))))).
+  - exact (tm_eq_ty _ _ _ _ h1).
+  - exact (tm_eq_ty _ _ _ _ h2).
+  - exact (tm_eq_ty _ _ _ _ h).
+  - exact (te_sub (te_sig (tm_eq_ty _ _ _ _ h1) t) s).
 Qed.
 
 Definition sub_eq_dom {Δ γ γ' Γ} (h : SubEq Δ γ γ' Γ) : CtxWf Δ := fst (sub_eq_ctx h).
@@ -94,11 +144,20 @@ Definition tm_eq_ctx {Γ a a' A} (h : TmEq Γ a a' A) : CtxWf Γ := ty_eq_ctx (t
 
 Example tm_eq_ctx_q_base : CtxWf rc_one_base := tm_eq_ctx (me_q te_base).
 
-(** * 2. Conversion *)
+(** * 3. Conversion *)
 
 (** [Γ ⊢ a = a' : A] and [Γ ⊢ A = A'] give [Γ ⊢ a = a' : A']. *)
 Definition me_conv {Γ A A' a a'} (e : TyEq Γ A A') (h : TmEq Γ a a' A) : TmEq Γ a a' A'
   := me_pres (ty_eq_ctx e) e h.
+
+(** [1 ⊢ ⟨tt, tt⟩ : Σ(N₁, N₁)]. *)
+Example tm_wf_pair_tt
+  : TmWf rc_one (rm_pair rm_tt rm_tt) (rt_sig rt_unit rt_unit)
+  := me_pair (te_unit (ce_ext ce_one (te_unit ce_one))) (me_tt ce_one)
+       (me_conv (te_sym (te_unit_sub (se_pair (te_unit ce_one) (se_id ce_one)
+                                         (me_conv (te_sym (te_unit_sub (se_id ce_one)))
+                                            (me_tt ce_one)))))
+          (me_tt ce_one)).
 
 (** [Δ ⊢ γ = γ' : Γ] and [Γ = Γ' ⊢] give [Δ ⊢ γ = γ' : Γ']. *)
 Definition se_conv {Δ Γ Γ' γ γ'} (e : CtxEq Γ Γ') (h : SubEq Δ γ γ' Γ) : SubEq Δ γ γ' Γ'
@@ -109,43 +168,3 @@ Example me_conv_q_base
   : TmWf rc_one_base (rm_q rt_base)
       (rt_sub (rt_sub rt_base (rs_p rt_base)) (rs_id rc_one_base))
   := me_conv (te_sym (te_id (tm_eq_ty (me_q te_base)))) (me_q te_base).
-
-(** * 3. Inverting context equality *)
-
-(** What [Γ = Γ' ⊢] says of the outermost constructors. *)
-Definition CtxEqHead (Γ Γ' : RCtx) : Type0
-  := match Γ, Γ' with
-     | rc_one, rc_one => Unit
-     | rc_ext Γ0 A, rc_ext Γ0' A' => CtxEq Γ0 Γ0' * TyEq Γ0 A A'
-     | _, _ => Empty
-     end.
-
-Example ctx_eq_head_one : CtxEqHead rc_one rc_one = Unit := idpath.
-
-Fixpoint ctx_eq_head {Γ Γ'} (h : CtxEq Γ Γ') {struct h} : CtxEqHead Γ Γ'.
-Proof.
-  destruct h.
-  - pose proof (ctx_eq_head _ _ h1) as k1. pose proof (ctx_eq_head _ _ h2) as k2.
-    destruct Γ as [|Γ0 A], Γ' as [|Γ1 A1], Γ'' as [|Γ2 A2]; cbn in *;
-      try exact tt; try contradiction.
-    exact (ce_trans (fst k1) (fst k2),
-           te_trans (snd k1) (te_pres (ce_sym (fst k1)) (snd k2))).
-  - pose proof (ctx_eq_head _ _ h) as k.
-    destruct Γ as [|Γ0 A], Γ' as [|Γ1 A1]; cbn in *; try exact tt; try contradiction.
-    exact (ce_sym (fst k), te_pres (fst k) (te_sym (snd k))).
-  - exact tt.
-  - exact (h, t).
-Qed.
-
-(** [Γ · A = Γ' · A' ⊢] gives [Γ = Γ' ⊢] and [Γ ⊢ A = A']. *)
-Definition ctx_ext_inv {Γ Γ' A A'} (h : CtxEq (rc_ext Γ A) (rc_ext Γ' A'))
-  : CtxEq Γ Γ' * TyEq Γ A A'
-  := ctx_eq_head h.
-
-(** [Γ · A ⊢] gives [Γ ⊢ A]. *)
-Definition ctx_ext_wf_ty {Γ A} (h : CtxWf (rc_ext Γ A)) : TyWf Γ A := snd (ctx_ext_inv h).
-
-Theorem ctx_one_ne_ext {Γ A} (h : CtxEq rc_one (rc_ext Γ A)) : Empty.
-Proof. exact (ctx_eq_head h). Qed.
-
-Example ctx_ext_wf_ty_base : TyWf rc_one rt_base := ctx_ext_wf_ty ctx_wf_one_base.
