@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-29, when Kan fibrations (e2a) landed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-29, when the section 11 review recorded S11-11 to S11-14. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -837,6 +837,86 @@ inequality lemmas of `Analysis/` are now one call of it.
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
+
+Found by the fifth section 11 review (2026-10-29).
+
+- **S11-11. Eigenvectors and the matrix `c I − A` are stated twice.**
+  `LinearAlgebra/Eigenvalues` defines `is_eigenvector A c v`
+  (`matrix_apply A v = scalar c v`), `eigenvector_nonzero A c` and
+  `eigen_matrix A c`, with `eigen_matrix_apply`: `matrix_apply
+  (eigen_matrix A c) v = scalar c v - matrix_apply A v`. `Rayleigh`
+  imports none of it: its `matrix_apply_shift` proves the same equation
+  again for its own `scalar lam (identity_matrix n) - A`, used by
+  `quad_form_shift` and `symmetric_top_eigen`; `symmetric_top_eigen`
+  returns `{u & (u <> 0) * (matrix_apply A u = scalar (rayleigh_sup A)
+  u)}`, which is `eigenvector_nonzero` with its factors swapped; and
+  `eigenvalue_le_rayleigh_sup` takes the equation where
+  `is_eigenvector` would do. `SpectralSymmetric`'s
+  `orthogonal_diag_eigen` and `spectral_eigenbasis` also state the
+  equation by hand. Fixing it gains one eigenvector notion for the
+  section, so that `Eigenvalues`' lemmas (eigenvectors of distinct
+  eigenvalues independent, eigenvalues the roots of `charpoly A`) apply
+  to the spectral theorem's eigenvectors without unfolding. Builds on
+  it: `SpectralSymmetric`, `SVD`, `SVDNorm`, `EckartYoung`. Fix: import
+  `Eigenvalues` into `Rayleigh` and `SpectralSymmetric` (no cycle:
+  `Eigenvalues` imports neither); state `symmetric_top_eigen` as
+  `eigenvector_nonzero A (rayleigh_sup A)`, `eigenvalue_le_rayleigh_sup`,
+  `orthogonal_diag_eigen` and `spectral_eigenbasis` with
+  `is_eigenvector`; and replace `scalar lam (identity_matrix n) - A`
+  and `matrix_apply_shift` by `eigen_matrix` and `eigen_matrix_apply`.
+  Over `R`, `eigenvector_nonzero` needs `R_decpaths`, which each of
+  these files already makes a local instance.
+
+- **S11-12. Special cases restated beside the general declaration.**
+  `LinearAlgebra/ElementaryDet`'s `replace_row k v` is
+  `Adjugate`'s `update_row (identity_matrix n) k v` (`identity_matrix`
+  is `kronecker`), and its `replace_row_at` and `replace_row_other` are
+  `update_row_at` and `update_row_other` there. `PivotedBases`'
+  `mult_zero_nonzero` (`b <> 0 -> b * a = 0 -> a = 0` in a field) is
+  `Hierarchy/Ring`'s `intdom_zero_product_l` at `Field`'s
+  `isintegraldomain_isdecfield`, as `Algebra/PolyRoots` and
+  `NumberTheory/GaussLemma` already use it. Fixing it gains one
+  row-replacement notion for determinants, where the next cofactor or
+  Cramer lemma will look. Builds on it: `det_row_replace` and
+  `det_clear_matrix` (`ElementaryDet`), `lead_last_zero`
+  (`PivotedBases`). Fix: import `Adjugate` into `ElementaryDet`, state
+  `det_row_replace` as `det (update_row (identity_matrix n) k v) = v k`
+  and delete `replace_row` and its two lemmas; in `PivotedBases`, a
+  local instance `isintegraldomain_isdecfield` and
+  `intdom_zero_product_l` in place of `mult_zero_nonzero`.
+
+- **S11-13. Hints for landed nodes are kept.** The
+  [hints README](hints/README.md) says a batch that lands a node
+  deletes the node's hint and that a hint file with no hints left is
+  removed. No batch has: every row that links
+  `hints/05-analysis.md`, `06-probability.md`, `07-categories.md`,
+  `11-linear-algebra.md`, `12-topology.md`, `13-measure.md` or
+  `16-tensors.md` is present (3912 lines in all), and
+  `15-mdp.md` and `17-type-theory.md` keep the blocks of their present
+  rows. The rule cannot simply be applied: ten `LinearAlgebra` headers
+  and seven `MDP` headers credit their route to `hints/11` or
+  `hints/15` ("by the route of docs/hints/11-linear-algebra.md"), and
+  `docs/sources/ledger/Original-Algebra.md` cites `hints/11`. Fixing it
+  gains hint files that list only open work, which is what planning
+  reads them for. Builds on it: every planning step that reads a hint.
+  Fix, docs only: amend the README so that a hint a header or ledger
+  row cites stays, marked as the route's record of a landed node; delete
+  the uncited files (05, 06, 07, 12, 13, 16), the links to them in the
+  map's rows, and the uncited blocks of present rows in 15 and 17; mark
+  the cited ones.
+
+- **S11-14. Two files over the line guideline.**
+  `LinearAlgebra/Dual` has 253 lines and `PivotedBases` 258, and the
+  standards script warns for both; each splits by subject. Fixing it
+  gains files that keep to the standard before the next dual-space or
+  rank lemma lands in them. Builds on it: `Annihilator`, `RankNullity`,
+  `SVDNorm`, `EckartYoung`. Fix: move `Dual`'s section 4, the double
+  dual (`double_dual_sum`, `double_dual_eval`, `double_dual`, about 55
+  lines), and its `Bool` Example into `LinearAlgebra/DoubleDual`; move
+  `PivotedBases`' section 1, families on `Fin (S k)` (`fin_snoc`,
+  `fin_snoc_eta`, `fvec_rec_snoc`, `fvec_rec_ext0`, `lin_indep_ext0`),
+  into its own file; keep every name and statement, and update the two
+  map rows and the ledger.
 
 S11-10, a finding of the review of section 9 (2026-10-29), was fixed
 on 2026-10-29: `LinearAlgebra/ElementaryFactor`'s `matrix_product` is
