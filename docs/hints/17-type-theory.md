@@ -458,6 +458,28 @@ path of pairs over a set. For (e3c3b): composition from `rs_comp`'s
 value, `cm_ext` from `cin_text` with the value of `rc_ext`, and each
 structure from the value of its rule's term, as `int_tty_unit` does.
 
+(e3c3b) split 2026-10-28 into (e3c3b1), the strict morphism, and
+(e3c3b2), its preservation of `o` and the structures. (e3c3b1) landed
+2026-10-28 as `TypeTheory/CwFTermInterpLaws` (`int_tsub_comp`,
+`int_tty_sub`, `int_ttm_sub`, `int_tctx_ext`: each `pdef_unique` of
+the composite's member against `pdef_pbind` of the parts' values, the
+last `pdef_pret` given its value and type, as `SubOf M t` or
+`TmOf M t`) and `CwFTermMor` (`term_int_functor`, `term_cwf_mor`;
+`cm_empty` is `ap sobj int_tctx_one`, `cm_ext` is `ap sobj
+int_tctx_ext`, and `cm_ext_pq` is `int_tpq`, from `pq_at`, which
+inducts on `e : u = sext t x` with `revert u e; snapply paths_ind_r`).
+For (e3c3b2): no preservation predicate for dependent structures
+exists yet (`LambdaCwFInitial` has the simply typed one). State it for
+any `F : CwFMor M N` in its own file: `cm_ty F (unit_ty Γ)` is the unit
+type, `cm_ty F (id_ty a a')` is `id_ty (F a) (F a')`, and for Π and Σ
+the image of `B` over `F (Γ.A)` is carried to `F Γ . F A` along
+`cm_ext F Γ A` before `pi_ty`, `pi_lam`, `sig_ty` and `sig_pair` are
+compared; the base type along `cm_empty`. The unit's and identity's
+terms are then determined (both are propositions in `M`). For
+`term_cwf_mor`, each is `pdef_unique` at a member of the type former's
+class, as `int_tty_unit` does, with `int_tctx_ext` for the extended
+context.
+
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),
 pp. 40–41 (text); the statements typechecked at `05b6a89`.
