@@ -343,6 +343,12 @@ entry when the tool is fixed so that the trap is gone.
   over the comprehension; give the presheaf explicitly,
   `@elv_pfam _ U El Ext B ...`, `@elv_cpsh_mor _ U El Ext B (cube k)
   (cube j) ...`, and they apply (2026-10-29).
+- Over the Cartesian cubes, a type `T : Ty (Restr Γ φ)` declared by a
+  section `Context` makes every use of `psh_partial_ty ... φ T` slow:
+  `Check` of a term mentioning it took 50 s, and one `Definition` 69 s,
+  so a file of them hangs. The same statements with `{Γ} {φ} {T}` as
+  binders of each declaration take 0.02 s. Declare `T` per declaration
+  (`PresheafGlueFibre`, 2026-10-29). The cause was not found.
 
 ## Instance search
 
@@ -583,6 +589,13 @@ entry when the tool is fixed so that the trap is gone.
   25 000 tokens. With many goals or a long context, try candidates one
   at a time with `rocq_check`, wrapping each as `first [ tac | fail 0
   "tag" ]` so a failure prints a short message (2026-10-29).
+- `rocq_start` refuses a file or workspace outside the repository, so a
+  truncated copy to step through cannot sit in `/tmp`. Put it in
+  `_scratch/` at the root, which dune skips as it skips every directory
+  starting with `_`, and delete the directory before committing. Each
+  successful `rocq_check` also prints every command since the state's
+  `rocq_start`; after a dozen definitions in one chain, write them to
+  the copy and start again from its end (2026-10-29).
 - The `rocq-search` skill's `About name` answers "not a defined
   object" for a short name it has not loaded (`About cauchy_schwarz`),
   while `Search "cauchy_schwarz"` finds it; give `About` the qualified

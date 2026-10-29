@@ -515,6 +515,20 @@ the fibre of `[φ] → T` at `ρ` is equivalent to `T` at `(ρ; x)`, by
 evaluation at the identity: the strictness `if` needs it. Then `gl_map`
 goes from `T` to `A` along `psh_restrict_incl`, natural in elements.
 
+**(b2) split** on 2026-10-29 into (b2a), the fibre at each element, and
+(b2b), its action and Glue as a type. **(b2a) landed** the same day as
+`TypeTheory/PresheafPartialMap` and `PresheafGlueFibre`. `partial_total`
+is the evaluation at the identity (`KanPiApp.psh_pi_app`), inverse to
+`partial_ext_tm`, which restricts. `w` is a `CpshMap` from `T` to
+`A[incl]`, not a term of a function type; `partial_map_at` applies it to
+a partial element and `partial_of_el` restricts an element of `A`. The
+fibre is `glue_code_at w a b e`, a `match` on `b` with `e : cof_at φ a =
+b`, applied to `idpath`; the glued pairs are coded by `sigc` and `idc`.
+For (b2b), first prove `partial_map_at` and `partial_of_el` natural
+along `cpsh_mor (PartTy φ _)`, as `psh_pi_app_nat` is; then define the
+action `glue_mor_at` on `glue_code_at w a b1 e1 -> glue_code_at w b' b2 e2`
+by cases, ruling out `true -> false` with `cof_at_mor`.
+
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et
