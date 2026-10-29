@@ -792,3 +792,9 @@ entry when the tool is fixed so that the trap is gone.
   changed to `Hierarchy/Subsets` in place of `PowerSets`. Write
   `irreflexivity (R := lt) x`, which works under either set of
   imports (2026-10-23, the S3-6 fix).
+- A section variable's name may not be reused by `destruct ... as`,
+  `pose proof ... as` or a lemma's own binder: after `CwFTermInterpSub`
+  gained `Context (u : Bool) (wu : ...)`, `destruct e as [t [u ...]]`
+  and `{u : Tm ...}` failed with "u is already used", while `fun u =>`
+  still shadows silently. Pick section names no proof in the file binds
+  (2026-10-28, (e3c4e1)).

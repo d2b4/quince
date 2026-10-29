@@ -716,6 +716,27 @@ flag `u`, given `w : u = true -> {U & PDef V U}`; `sound_ctx` …
 `CwFTermInterp` is unchanged. `cwf_soundness` is at `false` and any
 `V`; `cwf_soundness_univ U` at `true` and `pret U`.
 
+(e3c4e) split 2026-10-28 into (e3c4e1) the maps on classes and the
+strict morphism at either flag, (e3c4e2) that morphism at `true`
+preserving the universe and the codes, (e3c4e3) agreement at members
+closed under them, and (e3c4e4) uniqueness and initiality at `true`.
+(e3c4e1) landed 2026-10-28: `CwFTermInterp`, `CwFTermInterpSub`,
+`CwFTermInterpLaws` and `CwFTermMor` are sections over `V`, `u` and
+`wu : u = true -> {U & PDef V U}`, as `CwFSoundness` is; the names the
+files after them use end in `_u` (`int_tctx_u` … `term_cwf_mor_u`,
+arguments `M N1 I P S ob V u wu`; `transport_pdef_ty_u` takes `V`
+alone), and the old names are notations at `pnone`, `false` and
+`univ_at_false pnone`, so `CwFTermMorUnitId` to `CwFTermContr` are
+unchanged. `term_cwf_mor_univ U` is the morphism at `pret U` and
+`true`. A section variable `u` or `wu` makes a local binder or
+`as` name `u`/`w` an error (`u is already used`); three were renamed.
+For (e3c4e2), the values `pdef_ty_univ`, `pdef_ty_el` and the code
+values of `CwFValueUniv` at `hV := pdef_pret U`, compared by
+`pdef_unique` with `pdef_int_tty_u` at the members of `tuniv`, `tel`
+and the codes of `CwFTermUniv` and `CwFTermUnivCodes`, give the fields
+of `PreservesUniv` and of `CwFMorUnivCodes`' predicates, as
+`CwFTermMorUnitId` does for the unit.
+
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),
 pp. 40–41 (text); the statements typechecked at `05b6a89`.

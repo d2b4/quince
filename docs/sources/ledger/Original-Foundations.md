@@ -194,10 +194,10 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFSoundUniv.v` | original over `CwFValueUniv` and the structures of `CwFUniverseStr` [207] |
 | `theories/TypeTheory/CwFSoundCodes.v` | original over `CwFSoundPi`, `CwFValueSigma`, `CwFSoundUniv` and the codes of `CwFUniverseCodes`, `CwFUniverseSigma` [207] |
 | `theories/TypeTheory/CwFSoundness.v` | original over `CwFSound`, `CwFSoundSub`, `CwFSoundUnitId`, `CwFSoundPi`, `CwFSoundSigma`, `CwFSoundUniv` and `CwFSoundCodes` [188], [206], [207] |
-| `theories/TypeTheory/CwFTermInterp.v` | original over `CwFSoundness`, `CwFTermTypes` and `Hierarchy/UniqueChoice` [189] |
-| `theories/TypeTheory/CwFTermInterpSub.v` | original over `CwFTermInterp`, `CwFTermTerms` and `CwFTermUnitId` [189] |
-| `theories/TypeTheory/CwFTermInterpLaws.v` | original over `CwFTermInterpSub` and `CwFTermModel` [190] |
-| `theories/TypeTheory/CwFTermMor.v` | original over `CwFTermInterpLaws` and `CwFMorphism` [190] |
+| `theories/TypeTheory/CwFTermInterp.v` | original over `CwFSoundness`, `CwFTermTypes` and `Hierarchy/UniqueChoice` [189], [208] |
+| `theories/TypeTheory/CwFTermInterpSub.v` | original over `CwFTermInterp`, `CwFTermTerms` and `CwFTermUnitId` [189], [208] |
+| `theories/TypeTheory/CwFTermInterpLaws.v` | original over `CwFTermInterpSub` and `CwFTermModel` [190], [208] |
+| `theories/TypeTheory/CwFTermMor.v` | original over `CwFTermInterpLaws` and `CwFMorphism` [190], [208] |
 | `theories/TypeTheory/CwFMorUnitId.v` | original over `CwFMorphism`, `CwFUnit` and `CwFIdentity` [191] |
 | `theories/TypeTheory/CwFTermMorUnitId.v` | original over `CwFTermMor`, `CwFMorUnitId` and `CwFTermUnitId` [191] |
 | `theories/TypeTheory/CwFMorPi.v` | original over `CwFMorphism` and `CwFPi` [192] |
@@ -513,3 +513,4 @@ Notes:
 205. (Hofmann, "Syntax and semantics of dependent types" (1997), Theorem 3.35, as note 185, unchecked, and section 2.1.6, pages 12-13, rules U-F, El-F and U-Π and the analogues for the unit type and Σ, as note 202; here the partial interpretation of note 185 reads `U`, `El` and the codes from a universe with codes given as a partial value, and at the value defined nowhere is the interpretation of note 185 unchanged; the source interprets its calculus once, for a model with the structures it names; 2026-10-28)
 206. (Hofmann, "Syntax and semantics of dependent types" (1997), Theorem 3.35, as note 185, unchecked, with the universe of section 2.1.6 as note 202; here the soundness statements and closure lemmas of notes 186-188 over the interpretation of note 205 at any partial universe with codes, and the values of `U`, `El a` and the codes where that universe is defined; the source proves soundness once, for its calculus; 2026-10-28)
 207. (Hofmann, "Syntax and semantics of dependent types" (1997), Theorem 3.35, as note 185, unchecked, and section 2.1.6, pages 12-13, rules U-F, El-F and U-Π and the analogues for the unit type and Σ, as note 202; here each universe rule of note 202 is sound where the partial universe of note 205 has a value, and the soundness theorem of note 188 is one fixpoint at either value of the flag, sound at `true` in a model with a universe with codes; the source proves soundness once, for its calculus; 2026-10-28)
+208. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43, as notes 189 and 190; here the maps on classes and the strict morphism from the term model, built at either value of the flag of note 202 from the soundness of note 207, so at `true` from the term model with a universe into a cwf with a universe with codes; the source builds them once, for its calculus; 2026-10-28)
