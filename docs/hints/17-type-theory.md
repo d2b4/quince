@@ -646,6 +646,20 @@ generalizing them is a section over `u` with `CtxEqU u` in place of
 `CtxEq`, and the `false` instances as abbreviations so
 `CwFTermInitial` keeps its statement.
 
+(e3c4c2) landed 2026-10-28: `CwFTermCategory` to `CwFTermProj` are
+sections over `Context {u : Bool} `{Univalence}`, so a lemma's `u` is
+implicit and fixed by its class of contexts. The constants no argument
+fixes take `u` explicitly and keep their old names as notations at
+`false`: `TCtxU`, `tctx_one_u`, `tctx_precategory_u`, `tty_base_u`,
+`tty_functor_u`, `ttm_functor_u`, `term_cwf_u`, `term_cwf_base_u`,
+`term_unit_str_u`, `term_id_str_u`, `term_pi_str_u`,
+`term_sigma_str_u`. The files after `CwFTermProj` are unchanged and
+stay at `false`. For (e3c4c3): a new file over `TCtxU true`, with `U`
+the class of `rt_univ` (a plain class, as `tunit`), `El` chosen by
+`iota` from `rt_el a` as `tpi` is, and the codes as classes of
+`rm_cunit`, `rm_cpi`, `rm_csig`; each rule's premise `u = true` is
+`idpath`.
+
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),
 pp. 40–41 (text); the statements typechecked at `05b6a89`.

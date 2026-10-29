@@ -615,6 +615,14 @@ entry when the tool is fixed so that the trap is gone.
   clear implicits.` makes `u` explicit on the family and leaves the
   constructors' `u` implicit. A function passed as `@ce_sym` then needs
   `@ce_sym false` (2026-10-28, `TypeTheory/CwFCalculus`).
+- Adding `Context {u : Bool}` to a section whose lemmas already bind a
+  term named `u` makes each such `Lemma` fail with "u is already used",
+  though a `Definition` with the same binder is accepted and shadows the
+  flag. Rename the term binders first (`v`, `v'`), including `{u : T &
+  ...}` in a statement and `intros ... u` in a proof. A section over
+  `{u : Bool} `{Univalence}` also adds an argument to every `@name _ X`
+  in it, which becomes `@name _ _ X` (2026-10-28,
+  `TypeTheory/CwFTermCategory` to `CwFTermProj`).
 - `destruct (lemma h h')` on a path `x = y` substitutes nothing useful
   when an end is a projection such as `(Za; x).1`, the type of a
   hypothesis obtained from an intro pattern, and later terms fail to

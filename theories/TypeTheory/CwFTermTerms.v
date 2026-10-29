@@ -11,6 +11,13 @@
     types, whose laws are the conversion rules [a[id] = a] and
     [a[γ ∘ δ] = a[γ][δ]].
 
+    Everything here holds at either value of the flag [u] of
+    [CwFCalculus], in a section over [u]: at [false] the calculus
+    without a universe, at [true] the calculus with one. Where [u] is
+    implicit, a class of contexts fixes it. [ttm_functor_u] takes [u]
+    explicitly, since no argument fixes it; [ttm_functor] is its
+    instance at [false], as a notation.
+
     Original, following Castellan, Clairambault and Dybjer, "Categories
     with families: unityped, simply typed, dependently typed", arXiv
     1904.00827v2, Theorem 6 (page 34): the terms [Tm^T([Γ], [A])] of the
@@ -36,39 +43,39 @@ From Quince.TypeTheory Require Import CwFCalculus CwFCalculusBoundary CwFTermCla
 
 Section Terms.
 
-  Context `{Univalence}.
+  Context {u : Bool} `{Univalence}.
 
   (** * 1. Classes of terms *)
 
-  Lemma tty_rel {X : TCtx} {A : TTy X} {B B' : RTy} (mA : PIn A B) (mA' : PIn A B')
+  Lemma tty_rel {X : TCtxU u} {A : TTy X} {B B' : RTy} (mA : PIn A B) (mA' : PIn A B')
     {Γ : RCtx} (m : CIn X Γ)
-    : merely (TyEq Γ B B').
+    : merely (TyEqU u Γ B B').
   Proof. exact (ty_rel_at m (pin_rel _ (ty_rel_sym X) (ty_rel_trans X) mA mA')). Qed.
 
   (** [Γ ⊢ a = a' : B] for some [Γ] in [X] and [B] in [A]. *)
-  Definition TmRel (X : TCtx) (A : TTy X) (a a' : RTm) : Type
-    := merely {Γ : RCtx & {B : RTy & CIn X Γ * PIn A B * TmEq Γ a a' B}}.
+  Definition TmRel (X : TCtxU u) (A : TTy X) (a a' : RTm) : Type
+    := merely {Γ : RCtx & {B : RTy & CIn X Γ * PIn A B * TmEqU u Γ a a' B}}.
 
-  Definition tm_rel_in {X : TCtx} {A : TTy X} {Γ : RCtx} {B : RTy} {a a' : RTm} (m : CIn X Γ)
-    (mA : PIn A B) (e : TmEq Γ a a' B)
+  Definition tm_rel_in {X : TCtxU u} {A : TTy X} {Γ : RCtx} {B : RTy} {a a' : RTm} (m : CIn X Γ)
+    (mA : PIn A B) (e : TmEqU u Γ a a' B)
     : TmRel X A a a'
     := tr (Γ; (B; ((m, mA), e))).
 
-  Lemma tm_rel_at {X : TCtx} {A : TTy X} {Γ : RCtx} {B : RTy} {a a' : RTm} (m : CIn X Γ)
+  Lemma tm_rel_at {X : TCtxU u} {A : TTy X} {Γ : RCtx} {B : RTy} {a a' : RTm} (m : CIn X Γ)
     (mA : PIn A B) (r : merely (TmRel X A a a'))
-    : merely (TmEq Γ a a' B).
+    : merely (TmEqU u Γ a a' B).
   Proof.
     strip_truncations. destruct r as [Γ' [B' [[m' mA'] e]]].
     pose proof (cin_rel m' m) as c. pose proof (tty_rel mA' mA m') as f. strip_truncations.
     exact (tr (me_pres c f e)).
   Qed.
 
-  Lemma tm_rel_sym (X : TCtx) (A : TTy X) (a a' : RTm) : TmRel X A a a' -> TmRel X A a' a.
+  Lemma tm_rel_sym (X : TCtxU u) (A : TTy X) (a a' : RTm) : TmRel X A a a' -> TmRel X A a' a.
   Proof.
     apply (Trunc_functor (-1)). intros [Γ [B [[m mA] e]]]. exact (Γ; (B; ((m, mA), me_sym e))).
   Qed.
 
-  Lemma tm_rel_trans (X : TCtx) (A : TTy X) (a a' a'' : RTm)
+  Lemma tm_rel_trans (X : TCtxU u) (A : TTy X) (a a' a'' : RTm)
     : TmRel X A a a' -> TmRel X A a' a'' -> TmRel X A a a''.
   Proof.
     intros r r'. pose proof r as r0. strip_truncations. destruct r0 as [Γ [B [[m mA] e]]].
@@ -77,27 +84,27 @@ Section Terms.
   Qed.
 
   (** [Tm([Γ], [A])]: terms [Γ ⊢ a : A] up to derivable equality. *)
-  Definition TTm (X : TCtx) (A : TTy X) : Type := PerQuot (TmRel X A).
+  Definition TTm (X : TCtxU u) (A : TTy X) : Type := PerQuot (TmRel X A).
 
-  Lemma ttm_path {X : TCtx} {A : TTy X} {t t' : TTm X A} {a a' : RTm} (mt : PIn t a)
-    (mt' : PIn t' a') {Γ : RCtx} {B : RTy} (m : CIn X Γ) (mA : PIn A B) (e : TmEq Γ a a' B)
+  Lemma ttm_path {X : TCtxU u} {A : TTy X} {t t' : TTm X A} {a a' : RTm} (mt : PIn t a)
+    (mt' : PIn t' a') {Γ : RCtx} {B : RTy} (m : CIn X Γ) (mA : PIn A B) (e : TmEqU u Γ a a' B)
     : t = t'.
   Proof. exact (pin_unique _ mt mt' (tr (tm_rel_in m mA e))). Qed.
 
-  Definition tm_wf_at {X : TCtx} {A : TTy X} {t : TTm X A} {a : RTm} (mt : PIn t a) {Γ : RCtx}
+  Definition tm_wf_at {X : TCtxU u} {A : TTy X} {t : TTm X A} {a : RTm} (mt : PIn t a) {Γ : RCtx}
     {B : RTy} (m : CIn X Γ) (mA : PIn A B)
-    : merely (TmWf Γ a B)
+    : merely (TmWfU u Γ a B)
     := tm_rel_at m mA mt.1.
 
   (** A transport along a path of types keeps the members. *)
-  Lemma pin_ttm_transport {X : TCtx} {A A' : TTy X} (e : A = A') {t : TTm X A} {a : RTm}
+  Lemma pin_ttm_transport {X : TCtxU u} {A A' : TTy X} (e : A = A') {t : TTm X A} {a : RTm}
     (mt : PIn t a)
     : PIn (transport (TTm X) e t) a.
   Proof. destruct e. exact mt. Qed.
 
   (** * 2. Substitution *)
 
-  Lemma tm_sub_rel {X Y : TCtx} {s : TSub Y X} {A : TTy X} {t : TTm X A} {γ γ' : RSub}
+  Lemma tm_sub_rel {X Y : TCtxU u} {s : TSub Y X} {A : TTy X} {t : TTm X A} {γ γ' : RSub}
     {a a' : RTm} (ms : PIn s γ) (ms' : PIn s γ') (mt : PIn t a) (mt' : PIn t a')
     : merely (TmRel Y (tty_sub A s) (rm_sub a γ) (rm_sub a' γ')).
   Proof.
@@ -109,22 +116,22 @@ Section Terms.
   Qed.
 
   (** The class of [a[γ]], for members [γ] of [s] and [a] of [t]. *)
-  Definition IsTmSub {X Y : TCtx} (s : TSub Y X) {A : TTy X} (t : TTm X A)
-    (u : TTm Y (tty_sub A s))
+  Definition IsTmSub {X Y : TCtxU u} (s : TSub Y X) {A : TTy X} (t : TTm X A)
+    (v : TTm Y (tty_sub A s))
     : Type
-    := merely {γ : RSub & {a : RTm & PIn s γ * PIn t a * PIn u (rm_sub a γ)}}.
+    := merely {γ : RSub & {a : RTm & PIn s γ * PIn t a * PIn v (rm_sub a γ)}}.
 
-  Lemma tm_sub_unique {X Y : TCtx} (s : TSub Y X) {A : TTy X} (t : TTm X A)
-    (u u' : TTm Y (tty_sub A s))
-    : IsTmSub s t u -> IsTmSub s t u' -> u = u'.
+  Lemma tm_sub_unique {X Y : TCtxU u} (s : TSub Y X) {A : TTy X} (t : TTm X A)
+    (v v' : TTm Y (tty_sub A s))
+    : IsTmSub s t v -> IsTmSub s t v' -> v = v'.
   Proof.
     unfold IsTmSub. intros i i'. strip_truncations.
     destruct i as [γ [a [[ms mt] mu]]], i' as [γ' [a' [[ms' mt'] mu']]].
     exact (pin_unique _ mu mu' (tm_sub_rel ms ms' mt mt')).
   Qed.
 
-  Lemma tm_sub_exists {X Y : TCtx} (s : TSub Y X) {A : TTy X} (t : TTm X A)
-    : merely {u : TTm Y (tty_sub A s) & IsTmSub s t u}.
+  Lemma tm_sub_exists {X Y : TCtxU u} (s : TSub Y X) {A : TTy X} (t : TTm X A)
+    : merely {v : TTm Y (tty_sub A s) & IsTmSub s t v}.
   Proof.
     pose proof (pin_exists _ s) as ws. pose proof (pin_exists _ t) as wt. strip_truncations.
     destruct ws as [γ ms], wt as [a mt].
@@ -132,10 +139,10 @@ Section Terms.
   Qed.
 
   (** [t[s]]. *)
-  Definition ttm_sub {X Y : TCtx} (s : TSub Y X) {A : TTy X} (t : TTm X A) : TTm Y (tty_sub A s)
+  Definition ttm_sub {X Y : TCtxU u} (s : TSub Y X) {A : TTy X} (t : TTm X A) : TTm Y (tty_sub A s)
     := (iota (IsTmSub s t) _ (tm_sub_exists s t, tm_sub_unique s t)).1.
 
-  Lemma pin_ttm_sub {X Y : TCtx} {s : TSub Y X} {A : TTy X} {t : TTm X A} {γ : RSub} {a : RTm}
+  Lemma pin_ttm_sub {X Y : TCtxU u} {s : TSub Y X} {A : TTy X} {t : TTm X A} {γ : RSub} {a : RTm}
     (ms : PIn s γ) (mt : PIn t a)
     : PIn (ttm_sub s t) (rm_sub a γ).
   Proof.
@@ -145,14 +152,14 @@ Section Terms.
   Qed.
 
   (** [q_o[id]], in [[1 · o]]. *)
-  Example pin_ttm_sub_id {X : TCtx} {Γ : RCtx} (m : CIn X Γ) {A : TTy X} {t : TTm X A}
+  Example pin_ttm_sub_id {X : TCtxU u} {Γ : RCtx} (m : CIn X Γ) {A : TTy X} {t : TTm X A}
     {a : RTm} (mt : PIn t a)
     : PIn (ttm_sub (tsub_id X) t) (rm_sub a (rs_id Γ))
     := pin_ttm_sub (pin_tsub_id m) mt.
 
   (** Every term has a member, at members of its context and type. *)
-  Lemma ttm_rep {X : TCtx} {A : TTy X} (t : TTm X A)
-    : merely {Γ : RCtx & {B : RTy & {a : RTm & CIn X Γ * PIn A B * PIn t a * TmWf Γ a B}}}.
+  Lemma ttm_rep {X : TCtxU u} {A : TTy X} (t : TTm X A)
+    : merely {Γ : RCtx & {B : RTy & {a : RTm & CIn X Γ * PIn A B * PIn t a * TmWfU u Γ a B}}}.
   Proof.
     pose proof (pin_exists _ t) as w. pose proof (tty_rep A) as wA. strip_truncations.
     destruct w as [a mt], wA as [Γ [B [[m mA] _]]].
@@ -162,12 +169,12 @@ Section Terms.
 
   (** * 3. The functor of terms *)
 
-  Definition ttm_fmor {x y : elements tty_functor} (f : hom x y) : TTm x.1 x.2 -> TTm y.1 y.2
+  Definition ttm_fmor {x y : elements (tty_functor_u u)} (f : hom x y) : TTm x.1 x.2 -> TTm y.1 y.2
     := fun t => transport (TTm y.1) f.2 (ttm_sub f.1 t).
 
-  Definition ttm_functor : Functor (elements tty_functor) hset_precategory.
+  Definition ttm_functor_u : Functor (elements (tty_functor_u u)) hset_precategory.
   Proof.
-    srefine (Build_Functor (elements tty_functor) hset_precategory
+    srefine (Build_Functor (elements (tty_functor_u u)) hset_precategory
                (fun x => Build_HSet (TTm x.1 x.2)) (@ttm_fmor) _ _).
     - intros [X A]. apply path_forall. intro t. pose proof (ttm_rep t) as w. strip_truncations.
       destruct w as [Γ [B [a [[[m mA] mt] e]]]].
@@ -186,8 +193,16 @@ Section Terms.
                 (me_comp f (se_pres (sub_eq_dom g) c g) (se_pres (sub_eq_dom g') c' g'))).
   Defined. (* data: substitution in classes of terms *)
 
-  Example ttm_functor_fmor {x y : elements tty_functor} (f : hom x y) (t : TTm x.1 x.2)
-    : fmor ttm_functor f t = transport (TTm y.1) f.2 (ttm_sub f.1 t)
+  Example ttm_functor_fmor {x y : elements (tty_functor_u u)} (f : hom x y) (t : TTm x.1 x.2)
+    : fmor ttm_functor_u f t = transport (TTm y.1) f.2 (ttm_sub f.1 t)
     := idpath.
 
 End Terms.
+
+Arguments ttm_functor_u u {_}.
+Notation ttm_functor := (ttm_functor_u false).
+
+Example ttm_functor_fmor_true `{Univalence} {x y : elements (tty_functor_u true)} (f : hom x y)
+  (t : TTm x.1 x.2)
+  : fmor (ttm_functor_u true) f t = transport (TTm y.1) f.2 (ttm_sub f.1 t)
+  := idpath.

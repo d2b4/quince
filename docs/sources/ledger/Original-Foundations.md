@@ -172,15 +172,15 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFCalculus.v` | original [169], [176], [178], [181], [184], [202] |
 | `theories/TypeTheory/CwFCalculusBoundary.v` | original over `CwFCalculus` [170], [202] |
 | `theories/TypeTheory/CwFTermClasses.v` | original [171] |
-| `theories/TypeTheory/CwFTermCategory.v` | original over `CwFCalculusBoundary` and `CwFTermClasses` [172] |
-| `theories/TypeTheory/CwFTermTypes.v` | original over `CwFTermCategory` [173] |
-| `theories/TypeTheory/CwFTermTerms.v` | original over `CwFTermTypes` [174] |
-| `theories/TypeTheory/CwFTermModel.v` | original over `CwF` and `CwFTermTerms` [175] |
-| `theories/TypeTheory/CwFTermUnitId.v` | original over `CwFUnit`, `CwFIdentity` and `CwFTermModel` [177] |
-| `theories/TypeTheory/CwFTermPi.v` | original over `CwFWeaken` and `CwFTermModel` [179] |
-| `theories/TypeTheory/CwFTermLam.v` | original over `CwFPi` and `CwFTermPi` [180], [184] |
-| `theories/TypeTheory/CwFTermSigma.v` | original over `CwFSigma` and `CwFTermPi` [182], [184] |
-| `theories/TypeTheory/CwFTermProj.v` | original over `CwFSigma`, `CwFTermPi` and `CwFTermSigma` [183], [184] |
+| `theories/TypeTheory/CwFTermCategory.v` | original over `CwFCalculusBoundary` and `CwFTermClasses` [172], [203] |
+| `theories/TypeTheory/CwFTermTypes.v` | original over `CwFTermCategory` [173], [203] |
+| `theories/TypeTheory/CwFTermTerms.v` | original over `CwFTermTypes` [174], [203] |
+| `theories/TypeTheory/CwFTermModel.v` | original over `CwF` and `CwFTermTerms` [175], [203] |
+| `theories/TypeTheory/CwFTermUnitId.v` | original over `CwFUnit`, `CwFIdentity` and `CwFTermModel` [177], [203] |
+| `theories/TypeTheory/CwFTermPi.v` | original over `CwFWeaken` and `CwFTermModel` [179], [203] |
+| `theories/TypeTheory/CwFTermLam.v` | original over `CwFPi` and `CwFTermPi` [180], [184], [203] |
+| `theories/TypeTheory/CwFTermSigma.v` | original over `CwFSigma` and `CwFTermPi` [182], [184], [203] |
+| `theories/TypeTheory/CwFTermProj.v` | original over `CwFSigma`, `CwFTermPi` and `CwFTermSigma` [183], [184], [203] |
 | `theories/TypeTheory/CwFTelescope.v` | original over `CwF` [185] |
 | `theories/TypeTheory/CwFInterp.v` | original over `CwFCalculus`, `CwFTelescope` and the structures of `CwFUnit`, `CwFIdentity`, `CwFPi`, `CwFSigma` [185] |
 | `theories/TypeTheory/CwFSound.v` | original over `CwFInterp` [186] |
@@ -502,3 +502,4 @@ Notes:
 200. (Hofmann, "Syntax and semantics of dependent types" (1997), section 2.1.6, pages 12-13, rules U-F and El-F, as note 113; Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, pp. 35-36 and Theorem 10, p. 43, as notes 191 and 194; here a strict morphism preserving a Tarski universe on the nose, `U` and `El` of the moved code, which neither source states, and two such morphisms agreeing at `U` and at `El` of an agreeing code; 2026-10-28)
 201. (Hofmann, "Syntax and semantics of dependent types" (1997), section 2.1.6, page 13, rule U-Π, as note 166, and its analogue for Σ, as note 168, with the code of the unit type of `CwFUniverse` (note 113); Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, pp. 35-36 and Theorem 10, p. 43, as notes 191 and 194; here a strict morphism preserving the codes of the unit, Π and Σ on the nose, which neither source states, and two such morphisms agreeing at the unit code and at the Π and Σ codes of agreeing codes; 2026-10-28)
 202. (Hofmann, "Syntax and semantics of dependent types" (1997), section 2.1.6, pages 12-13, rules U-F, El-F and U-Π, as notes 113 and 166, and the analogue for Σ, as note 168; here those rules, with a code of the unit type, written as rules of the calculus of note 169 behind a flag whose value `false` gives that calculus unchanged; the source states them as rules of its calculus, without a flag; 2026-10-28)
+203. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 6, page 34, as notes 172-175, and the unit, identity, Π and Σ structures on it; here the term model built at either value of the flag of note 202, so at `true` over the calculus with a universe; the source builds it once, for its calculus; 2026-10-28)
