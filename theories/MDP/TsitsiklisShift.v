@@ -81,13 +81,6 @@ Proof.
   rewrite e. linarith.
 Qed.
 
-Lemma cv_infty_shift_r `{Funext} (f : nat -> R) (N : nat)
-  : cv_infty (sum_range f) -> cv_infty (sum_range (fun n => f (n + N)%nat)).
-Proof.
-  intros h. refine (transport (fun g => cv_infty (sum_range g)) _ (cv_infty_shift f N h)).
-  exact (path_forall _ _ (fun k => ap f (nat_add_comm N k))).
-Qed.
-
 (** * 2. Tsitsiklis's lemma 1 started late *)
 
 Section Shift.

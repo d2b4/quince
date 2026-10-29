@@ -43,7 +43,7 @@
     LpIntegrable, AELimit, AlmostEverywhere, Integrable, MeasurableReal,
     Measure, ExtendedSeries, ExtendedReal, Borel, MeasurableMap,
     SigmaAlgebra; Analysis Sequences, LimitAlgebra, InfiniteProduct,
-    ProductDivergent; Numbers Linarith; Reals Axioms, Derived, Ring,
+    ProductDivergent, HarmonicSeries; Numbers Linarith; Reals Axioms, Derived, Ring,
     Order, Inequalities, Abs, MinMax, Dist; Hierarchy Operations,
     Notations, Orders, RangeSum, OrderedSquares, Projective,
     FinInduction, FinNat, FinSeq, FinSets; Combinatorics FiniteTypes;
@@ -60,7 +60,8 @@ From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
 From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax Dist.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Sequences LimitAlgebra InfiniteProduct ProductDivergent.
+From Quince.Analysis Require Import Sequences LimitAlgebra InfiniteProduct ProductDivergent
+  HarmonicSeries.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSeries Measure
   MeasurableReal Integrable AlmostEverywhere AELimit LpIntegrable LpSpace L2Hilbert CondExpL2 CondExpPos
   CondExpVector.

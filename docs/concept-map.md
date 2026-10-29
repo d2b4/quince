@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-28, when S5-16 was fixed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-28, when S5-16 and S5-17 were fixed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -787,23 +787,14 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S5-17** (review of section 5, 2026-10-28). The tail of a divergent
-  sum is stated three times. `Analysis/HarmonicSeries` has
-  `cv_infty_shift` (`f (j + n)`); `Analysis/DermanSacks` has
-  `cv_infty_tail` (`c (k + N)`), proved again by the same
-  `Trunc_functor` argument, used in `MDP/JaakkolaCompare` and
-  `TsitsiklisContract`; and `MDP/TsitsiklisShift` has
-  `cv_infty_shift_r` (`f (n + N)`), the same statement as
-  `cv_infty_tail`, derived from `cv_infty_shift` with `Funext`, used in
-  `MDP/JaakkolaEventually`, `TsitsiklisEventually` and
-  `JaakkolaBounded`. Fixing it leaves one statement per orientation
-  beside `cv_infty_le` and `cv_infty_scal`, and drops a `Funext` from
-  an MDP lemma; every later stochastic-approximation file takes a tail
-  of a divergent step-size sum. Fix in one batch: prove
-  `cv_infty_shift_r` in `HarmonicSeries`, beside `cv_infty_shift`, by
-  `DermanSacks`' proof of `cv_infty_tail` (no `Funext`); delete
-  `cv_infty_tail` and `TsitsiklisShift`'s copy, and switch the five
-  users to `HarmonicSeries`' lemma.
+None is open.
+
+S5-17, the second finding of the review of section 5 (2026-10-28),
+was fixed on 2026-10-28: `Analysis/HarmonicSeries` states the tail of
+a divergent sum in each orientation, `cv_infty_shift` (`f (j + n)`)
+and `cv_infty_shift_r` (`f (n + N)`, without `Funext`), in place of
+`Analysis/DermanSacks`' `cv_infty_tail` and `MDP/TsitsiklisShift`'s
+copy; `DermanSacks` and five MDP files use it.
 
 S5-16, the first finding of the review of section 5 (2026-10-28), was
 fixed on 2026-10-28: the open sets of `Rⁿ` (`IsOpenVec`, its `Example`

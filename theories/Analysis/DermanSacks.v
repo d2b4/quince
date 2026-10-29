@@ -130,15 +130,6 @@ End Divide.
 
 (** * 2. From some index on *)
 
-(** The sums of [c] started at [N] diverge once those of [c] do. *)
-Lemma cv_infty_tail (c : nat -> R) (N : nat)
-  : cv_infty (sum_range c) -> cv_infty (sum_range (fun k => c (k + N)%nat)).
-Proof.
-  intros hc M. refine (Trunc_functor (-1) _ (hc (M + sum_range c N))). intros [K hK]. exists K.
-  intros n hn. pose proof (hK (n + N)%nat (leq_trans hn (leq_add_r n N))) as h.
-  rewrite sum_range_add_tail in h. linarith.
-Qed.
-
 (** The lemma of Derman and Sacks. *)
 Theorem derman_sacks (a b c delta zeta : nat -> R) (ha0 : forall n, 0 ≤ a n)
   (hb0 : forall n, 0 ≤ b n) (hc0 : forall n, 0 ≤ c n) (hz0 : forall n, 0 ≤ zeta n)
@@ -151,7 +142,7 @@ Proof.
             (fun n => c (n + N0)%nat) (fun n => delta (n + N0)%nat) (fun n => zeta (n + N0)%nat)
             (fun n => ha0 _) (fun n => hb0 _) (fun n => hc0 _) (fun n => hz0 _) (Un_cv_shift _ _ N0 ha)
             _ (infinite_sum_tail b lb hb N0) _ (infinite_sum_tail delta ld hdl N0)
-            (cv_infty_tail c N0 hc) (fun n => hrec _ (leq_add_l N0 n)))).
+            (cv_infty_shift_r c N0 hc) (fun n => hrec _ (leq_add_l N0 n)))).
 Qed.
 
 (** * 3. Examples *)

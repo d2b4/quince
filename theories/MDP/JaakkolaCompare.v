@@ -27,7 +27,7 @@
     Layer: MDP.
     Dependencies: MDP JaakkolaClip, TsitsiklisNorm,
     TsitsiklisTheorem3Any; Analysis Sequences, LimitAlgebra,
-    ProductDivergent, AveragingLimit, DermanSacks; Numbers Linarith;
+    ProductDivergent, AveragingLimit, DermanSacks, HarmonicSeries; Numbers Linarith;
     Reals Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle,
     Dist; Hierarchy Operations, Notations, Orders, RangeSum,
     FinInduction, FinNat, FinSeq, FinSets; Combinatorics FiniteTypes;
@@ -42,7 +42,8 @@ From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
 From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Sequences LimitAlgebra ProductDivergent AveragingLimit DermanSacks.
+From Quince.Analysis Require Import Sequences LimitAlgebra ProductDivergent AveragingLimit DermanSacks
+  HarmonicSeries.
 From Quince.MDP Require Import TsitsiklisNorm TsitsiklisTheorem3Any JaakkolaClip.
 
 Local Open Scope hierarchy_scope.
@@ -76,7 +77,7 @@ Section Compare.
   Proof.
     refine (averaging_cv (fun m => alpha (m + k)%nat i) (fun m => avg_bound k c m i) (g * c) (fun m => idpath)
               (fun m => ha0 _ i) (fun m => ha1 _ i) _).
-    exact (cv_infty_tail (fun t => alpha t i) k (hd i)).
+    exact (cv_infty_shift_r (fun t => alpha t i) k (hd i)).
   Qed.
 
   (** * 3. The comparison and the eventual tail bound *)

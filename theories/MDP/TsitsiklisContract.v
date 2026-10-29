@@ -28,7 +28,7 @@
     Layer: MDP.
     Dependencies: TsitsiklisLemma2, TsitsiklisSandwich,
     TsitsiklisStarts; Analysis Sequences, LimitAlgebra, PowLimit,
-    ProductDivergent, DermanSacks; Numbers Linarith; Reals Axioms,
+    ProductDivergent, DermanSacks, HarmonicSeries; Numbers Linarith; Reals Axioms,
     Derived, Ring, Order, Inequalities, Abs, Dist, MinMax, Pow;
     Hierarchy Operations, Notations, Orders, RangeSum, Projective,
     FinInduction, FinNat, FinSeq, FinSets; Combinatorics FiniteTypes, Counting;
@@ -44,7 +44,8 @@ From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
 From Quince.Combinatorics Require Import FiniteTypes Counting.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax Pow.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Sequences LimitAlgebra PowLimit ProductDivergent DermanSacks.
+From Quince.Analysis Require Import Sequences LimitAlgebra PowLimit ProductDivergent DermanSacks
+  HarmonicSeries.
 From Quince.MDP Require Import TsitsiklisLemma2 TsitsiklisSandwich TsitsiklisStarts.
 
 Local Open Scope hierarchy_scope.
@@ -121,7 +122,7 @@ Section Contract.
                 (fun t => W i t tau) (fun t => alpha (t + tau)%nat i) (fun t => beta (t + tau)%nat i)
                 (fun t => w (t + tau)%nat i) rho D idpath (hW0 i tau) (fun t => ha1 _ i)
                 (fun t => hW i tau t) (fun t => idpath) (hN tau i (leq_add_r N T))
-                (fun t => ha0 _ i) (fun t => hba _ i) (cv_infty_tail _ tau (hdiv i)) _ _ hr0 hD eps he _).
+                (fun t => ha0 _ i) (fun t => hba _ i) (cv_infty_shift_r _ tau (hdiv i)) _ _ hr0 hD eps he _).
       - intros t. change (x (S (t + tau)) i ≤ (1 - alpha (t + tau)%nat i) * x (t + tau)%nat i
                            + beta (t + tau)%nat i * (rho * D + w (t + tau)%nat i)).
         rewrite hx. pose proof (Rle_abs (Fx (t + tau)%nat i)).

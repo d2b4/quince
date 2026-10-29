@@ -24,8 +24,8 @@
     [ln x ≤ x - 1], rather than by Cauchy condensation over powers of
     2; divergence as [cv_infty] rather than a limit in [Rbar]; one
     statement for [b ≥ 0], upstream's [b > 0] forms and the scaled
-    harmonic series being instances; the shifted sums start at [j + n]
-    rather than [n + j]; the squared series over [InverseSquares]
+    harmonic series being instances; the shifted sums in both
+    orientations, [j + n] and [n + N]; the squared series over [InverseSquares]
     rather than Stdlib's [sum_inv_sqr_bounded]; the terms tending to
     zero by squeezing, not through the series.
 
@@ -127,6 +127,15 @@ Proof.
   intros hu M. refine (Trunc_functor (-1) _ (hu (M + sum_range f j))). intros [N hN]. exists N.
   intros n hn. pose proof (hN (j + n)%nat (leq_trans hn (leq_add_l n j))) as h.
   rewrite sum_range_add in h. linarith.
+Qed.
+
+(** So do those of [f (n + N)], the same tail indexed on the right. *)
+Lemma cv_infty_shift_r (f : nat -> R) (N : nat)
+  : cv_infty (sum_range f) -> cv_infty (sum_range (fun n => f (n + N)%nat)).
+Proof.
+  intros hu M. refine (Trunc_functor (-1) _ (hu (M + sum_range f N))). intros [K hK]. exists K.
+  intros n hn. pose proof (hK (n + N)%nat (leq_trans hn (leq_add_r n N))) as h.
+  rewrite sum_range_add_tail in h. linarith.
 Qed.
 
 (** * 3. The generalised harmonic series *)
