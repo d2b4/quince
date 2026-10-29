@@ -99,29 +99,6 @@ Proof.
   intros E mE. exact (measurable_vec_change _ _ (h E (measurable_vec_change _ _ mE))).
 Qed.
 
-(** A constant map is measurable for any σ-algebra on its source. *)
-Lemma measurable_const_map `{Univalence} `{ExcludedMiddle} {X Y : Type} `{IsSigmaAlgebra X}
-  `{Measurable Y} (c : Y)
-  : IsMeasurableMap (fun _ : X => c).
-Proof.
-  intros V _. destruct (LEM (V c) _) as [h|h].
-  - exact (measurable_ext ⊤ _ (fun _ _ => h) (fun _ _ => tt) measurable_top).
-  - exact (measurable_ext ⊥ _ (fun _ w => Empty_rec w) (fun _ w => h w) measurable_bot).
-Qed.
-
-(** A finite sum of measurable real maps is measurable, by induction on
-    the number of terms over one source. Probability/FiniteLebesgue has
-    the same lemma in a higher layer. *)
-Lemma measurable_sum_fin_real `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}
-  (n : nat) (h : Fin n -> X -> R) (mh : forall l, IsMeasurableMap (h l))
-  : IsMeasurableMap (fun x => sum_fin n (fun l => h l x)).
-Proof.
-  induction n as [|n IH].
-  - exact (measurable_const_map 0).
-  - pose proof (IH (fun l => h (inl l)) (fun l => mh (inl l))). pose proof (mh (inr tt)).
-    exact (measurable_real_plus (fun x => sum_fin n (fun l => h (inl l) x)) (h (inr tt))).
-Qed.
-
 (** A linear form [x ↦ Σ aₗ xₗ] is measurable, a sum of coordinates
     scaled. An induction on [n] through [vec_unsnoc] and the product
     σ-algebra also proves it, but fixes the universe of the Borel sets

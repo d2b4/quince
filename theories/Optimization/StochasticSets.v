@@ -69,7 +69,7 @@ Section Measurability.
     : IsMeasurableMap (fun w => dot (Y w) (Y w)).
   Proof.
     unfold dot.
-    exact (measurable_sum_fin n (fun i w => Y w i * Y w i)
+    exact (measurable_sum_fin_real n (fun i w => Y w i * Y w i)
              (fun i => measurable_real_mult _ _ (IsMeasurableMap0 := hY i) (IsMeasurableMap1 := hY i))).
   Qed.
 

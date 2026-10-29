@@ -111,26 +111,6 @@ Local Instance measurable_const_seq `{Univalence} `{ExcludedMiddle} {Z : Type} `
   (y : nat -> R) : IsMeasurableMap (fun _ : Z => y)
   := measurable_into_seq _ (fun k => measurable_real_const (y k)).
 
-(** A constant is measurable for any σ-algebra, at its universes. *)
-Lemma measurable_const_at `{Univalence} `{ExcludedMiddle} {Z : Type} `{IsSigmaAlgebra Z}
-  (c : R) : IsMeasurableMap (fun _ : Z => c).
-Proof.
-  intros V mV. destruct (LEM (V c) _) as [v | v].
-  - exact (measurable_ext ⊤ _ (fun _ _ => v) (fun _ _ => tt) measurable_top).
-  - refine (measurable_ext ⊥ _ (fun _ e => Empty_rec e) _ measurable_bot).
-    intros x w. exact (v w).
-Qed.
-
-(** A constant into any σ-algebra, at its universes. *)
-Lemma measurable_const_any `{Univalence} `{ExcludedMiddle} {Z A : Type} `{IsSigmaAlgebra Z}
-  `{Measurable A} (a : A) : IsMeasurableMap (fun _ : Z => a).
-Proof.
-  intros V mV. destruct (LEM (V a) _) as [v | v].
-  - exact (measurable_ext ⊤ _ (fun _ _ => v) (fun _ _ => tt) measurable_top).
-  - refine (measurable_ext ⊥ _ (fun _ e => Empty_rec e) _ measurable_bot).
-    intros x w. exact (v w).
-Qed.
-
 (** * 2. Bounded differences *)
 
 Section BoundedDifferences.
@@ -240,7 +220,7 @@ Section Doob.
   Local Instance measurable_g_splice (y : nat -> R) (k : nat)
     : IsMeasurableMap (fun w => g (splice y (sample w) k)).
   Proof.
-    pose proof (measurable_pair (fun _ : X => y) idmap (IsMeasurableMap0 := measurable_const_any y)
+    pose proof (measurable_pair (fun _ : X => y) idmap (IsMeasurableMap0 := measurable_const_map y)
                   (IsMeasurableMap1 := measurable_idmap)) as mp.
     exact (measurable_compose (fun w => (y, w)) _ (IsMeasurableMap0 := mp)
              (IsMeasurableMap1 := measurable_g_splice_prod k)).
@@ -351,7 +331,7 @@ Section Doob.
     refine (@measurable_into_seq R _ X (past_sigma k) sG (first_terms k) _). intros j.
     unfold first_terms, splice. destruct (dec (j < k)%nat) as [l | _].
     - exact (measurable_select_term f (fun _ => true) k j l idpath).
-    - exact (@measurable_const_at _ _ X (past_sigma k) sG 0).
+    - exact (@measurable_const_map _ _ X R (past_sigma k) sG _ 0).
   Qed.
 
   Lemma doob_past (k : nat) (x : X) : doob k x = doob_at k (first_terms k x).
@@ -415,9 +395,9 @@ Section Doob.
       pose proof (issigmaalgebra_generated (select_event f (sel_drop (fun _ => true) k) n)) as sG.
       refine (@measurable_into_seq R _ X _ sG others _). intros j.
       unfold others. destruct (dec (j < n)%nat) as [l | _]; [destruct (dec (j = k)) as [_ | q] |].
-      - exact (@measurable_const_at _ _ X _ sG 0).
+      - exact (@measurable_const_map _ _ X R _ sG _ 0).
       - exact (measurable_select_term f _ n j l (sel_drop_ne _ k j q)).
-      - exact (@measurable_const_at _ _ X _ sG 0).
+      - exact (@measurable_const_map _ _ X R _ sG _ 0).
     Qed.
 
     (** [g] with [y] below [k], [u] at [k] and [z] above. *)
@@ -434,7 +414,7 @@ Section Doob.
       { apply measurable_into_seq. intros j. unfold splice, seq_update.
         destruct (dec (j < S k)%nat); [destruct (dec (j = k)) |].
         - exact measurable_snd.
-        - exact (measurable_const_any (y j)).
+        - exact (measurable_const_map (y j)).
         - exact (measurable_compose fst (fun h : nat -> R => h j)
                    (IsMeasurableMap0 := measurable_fst) (IsMeasurableMap1 := measurable_coord j)). }
       exact (measurable_compose _ g (IsMeasurableMap0 := ms) (IsMeasurableMap1 := mg)).
@@ -524,7 +504,7 @@ Section Doob.
       apply ap. apply path_forall. intros x. unfold phi; cbn.
       rewrite (doob_past k x), (doob_at_step (first_terms k x)).
       pose proof (measurable_pair (fun _ : X => first_terms k x) (f k)
-                    (IsMeasurableMap0 := measurable_const_any (first_terms k x))
+                    (IsMeasurableMap0 := measurable_const_map (first_terms k x))
                     (IsMeasurableMap1 := hm k)) as mq.
       pose proof (measurable_compose (fun v => (first_terms k x, f k v)) doob_next
                     (IsMeasurableMap0 := mq) (IsMeasurableMap1 := measurable_doob_next)) as mv.

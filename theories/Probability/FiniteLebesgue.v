@@ -90,15 +90,6 @@ Section FiniteSums.
       exact (integrable_plus mu _ _).
   Qed.
 
-  Lemma measurable_sum_fin (n : nat) (h : Fin n -> X -> R) (hm : forall k, IsMeasurableMap (h k))
-    : IsMeasurableMap (fun x => sum_fin n (fun k => h k x)).
-  Proof.
-    induction n as [| n IH].
-    - exact (measurable_real_const 0).
-    - pose proof (IH (fun k => h (inl k)) (fun k => hm (inl k))). pose proof (hm (inr tt)).
-      exact (measurable_real_plus (fun x => sum_fin n (fun k => h (inl k) x)) (h (inr tt))).
-  Qed.
-
   Lemma integral_zero : integral mu (fun _ : X => 0) = 0.
   Proof.
     assert (z : (0 : R) = 0 * 0) by ring_paths.

@@ -61,11 +61,11 @@ Section Measurability.
 
   Lemma measurable_td_H (y : X) : IsMeasurableMap (fun z => td_H t hd hm hδ hδ1 d hst r γ φ θs (Θ z) y).
   Proof.
-    pose proof (fun j => measurable_sum_fin n
+    pose proof (fun j => measurable_sum_fin_real n
                   (fun i z => poisson_centred t hd hm hδ hδ1 d hst (td_coef_A t γ φ j i) y * Θ z i)
                   (fun i => _)) as h.
     unfold td_H, td_poisson, vdot.
-    exact (measurable_sum_fin n _ (fun j => _)).
+    exact (measurable_sum_fin_real n _ (fun j => _)).
   Qed.
 
 End Measurability.

@@ -134,7 +134,7 @@ Section Sharp.
     Local Instance measurable_next_at (y : nat -> R) : IsMeasurableMap (fun w => next (y, f k w))
       := measurable_compose (fun w => (y, f k w)) next
            (IsMeasurableMap0 := measurable_pair (fun _ : X => y) (f k)
-                                  (IsMeasurableMap0 := measurable_const_any y)
+                                  (IsMeasurableMap0 := measurable_const_map y)
                                   (IsMeasurableMap1 := hm k)).
 
     Local Instance integrable_next_at (y : nat -> R) : IsIntegrable mu (fun w => next (y, f k w))

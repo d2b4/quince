@@ -53,7 +53,7 @@ Section Measurability.
     (Θ : Ω -> Fin n -> R) (mΘ : forall j, IsMeasurableMap (fun z => Θ z j)).
 
   Lemma measurable_feat (x : X) : IsMeasurableMap (fun z => feat φ (Θ z) x).
-  Proof. exact (measurable_sum_fin n (fun j z => φ x j * Θ z j) (fun j => _)). Qed.
+  Proof. exact (measurable_sum_fin_real n (fun j z => φ x j * Θ z j) (fun j => _)). Qed.
 
   Lemma measurable_td_dir (xy : X * X) (j : Fin n)
     : IsMeasurableMap (fun z => td_dir r γ φ (Θ z) xy j).
@@ -65,14 +65,14 @@ Section Measurability.
   Lemma measurable_td_dist (θs : Fin n -> R)
     : IsMeasurableMap (fun z => vdot (fun i => Θ z i - θs i) (fun i => Θ z i - θs i)).
   Proof.
-    exact (measurable_sum_fin n (fun j z => (Θ z j - θs j) * (Θ z j - θs j)) (fun j => _)).
+    exact (measurable_sum_fin_real n (fun j z => (Θ z j - θs j) * (Θ z j - θs j)) (fun j => _)).
   Qed.
 
   Lemma measurable_td_inner (θs : Fin n -> R) (xy : X * X)
     : IsMeasurableMap (fun z => td_inner r γ φ θs (Θ z) xy).
   Proof.
     pose proof (measurable_td_dir xy).
-    exact (measurable_sum_fin n (fun j z => (Θ z j - θs j) * td_dir r γ φ (Θ z) xy j) (fun j => _)).
+    exact (measurable_sum_fin_real n (fun j z => (Θ z j - θs j) * td_dir r γ φ (Θ z) xy j) (fun j => _)).
   Qed.
 
 End Measurability.

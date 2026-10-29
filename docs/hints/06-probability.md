@@ -327,7 +327,8 @@ with `measurable_seq` into itself cannot be stated (the generated
 σ-algebra on the target must sit a universe above the source's, and
 `Measurable` is invariant), so every map into sequences here starts
 from `X` or from a product. A constant into `R` for a generated
-σ-algebra takes `measurable_const_at`, not `measurable_real_const`,
+σ-algebra takes `MeasurableReal.measurable_const_map` (until 2026-10-28
+`measurable_const_at`), not `measurable_real_const`,
 whose Borel universes clash with `measurable_select_term`'s.
 
 **Checked against.** Vershynin, 1st ed., p. 38, its text and the

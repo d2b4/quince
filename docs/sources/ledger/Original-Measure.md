@@ -29,7 +29,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Measure/RealGrid.v` | original over `Hierarchy/DiagonalSum`, `Reals/Archimedean` and `Topology/RealMetric` [21] |
 | `theories/Measure/LebesgueBorel.v` | original over `Measure/LebesgueHalfLine`, `RealGrid`, `CaratheodoryMeasure` and `Borel` [22] |
 | `theories/Measure/RealDense.v` | original over `Measure/RealGrid` [23] |
-| `theories/Measure/MeasurableReal.v` | original over `Measure/Borel`, `MeasurableMap`, `RealGrid`, `RealDense` and section 5's `Continuity` [24] |
+| `theories/Measure/MeasurableReal.v` | original over `Measure/Borel`, `MeasurableMap`, `RealGrid`, `RealDense` and section 5's `Continuity` [24] (`measurable_const_map` and `measurable_sum_fin_real` moved from `LinearChange` on 2026-10-28) |
 | `theories/Measure/MeasurableLimit.v` | original over `Measure/MeasurableReal` [71] (moved from `MeasurableReal` on 2026-10-20) |
 | `theories/Measure/MeasurableSelect.v` | original over `Measure/MeasurableReal` and section 5's `FiniteArgmax` [25] |
 | `theories/Measure/MeasurableExtended.v` | original over `Measure/SigmaGenerated`, `MeasurableMap` and `ExtendedSup` [26] |

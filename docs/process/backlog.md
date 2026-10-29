@@ -232,9 +232,6 @@ maintain status columns. Pitfalls met while proving are in
   read through `LinearChange.measurable_vec_map_change`, as
   `LinearElementary.lebesgue_vec_permute_inst` is, would lift that and
   make `lebesgue_vec_permute_inst` redundant.
-- 2026-10-24: `Probability/FiniteLebesgue.measurable_sum_fin` repeats
-  `Measure/LinearChange.measurable_sum_fin_real`, which sits in a lower
-  layer; the Probability one could be its corollary.
 - 2026-10-28: MDP's Sample complexity (b5c3b), theorem 3's `ln N`
   factor for adaptive algorithms, is blocked: no source read proves it
   (docs/hints/15-mdp.md, "Next, (b5c3b)"), and the missing step, a

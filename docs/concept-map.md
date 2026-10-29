@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-28, when (e3c2d2) landed and the review of section 6 recorded S6-23 to S6-25. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-28, when S6-23 was fixed, after (e3c2d2) landed and the review of section 6 recorded S6-23 to S6-25. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -791,30 +791,6 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S6-23** (review of section 6, 2026-10-28). Two measurability
-  facts about real maps are stated twice, once in `Measure/` and once
-  in `Probability/`. A constant map from any σ-algebra is measurable:
-  `Measure/LinearChange`'s `measurable_const_map` and
-  `Probability/DoobMartingale`'s `measurable_const_any` are the same
-  statement with the same proof, and `DoobMartingale`'s
-  `measurable_const_at` is its instance at `R`, proved a third time (its
-  comment says "at its universes", beside `Measure/MeasurableReal`'s
-  instance `measurable_real_const`). A finite sum of measurable real
-  maps is measurable: `LinearChange`'s `measurable_sum_fin_real` and
-  `Probability/FiniteLebesgue`'s `measurable_sum_fin` are one statement,
-  as `LinearChange`'s own comment says. `DoobMartingale`,
-  `McDiarmidSharp`, `Optimization/StochasticSets`, `MDP/LinearTDIterates`
-  and `MDP/LinearTDChainIterates` use the `Probability/` copies. Fixing
-  it puts both facts beside `measurable_real_const` and
-  `measurable_real_plus`, where a measure-theory file finds them without
-  importing a linear change of variables or a probability file. Fix in
-  one batch: state `measurable_const_map` and `measurable_sum_fin_real`
-  once in `Measure/MeasurableReal` (or a new `Measure/` file over it),
-  delete the copies in `LinearChange`, `DoobMartingale` and
-  `FiniteLebesgue`, and switch the users; check with `Print Assumptions`
-  and the build that `measurable_const_at`'s callers still find their
-  universes.
-
 - **S6-24** (review of section 6, 2026-10-28). That a bounded
   measurable real function is integrable is stated for probability
   measures in `Probability/LebesgueExpectation` (`integrable_bounded`,
@@ -852,6 +828,16 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   or `Reals/` file and split `McDiarmidSharp` after `mgf_step`; every
   statement and name kept, and `ismartingale_doob`'s and `mgf_step`'s
   universes checked after the split.
+
+S6-23, the first finding of the review of section 6 (2026-10-28), was
+fixed on 2026-10-28: `Measure/MeasurableReal` states that a constant
+map from any σ-algebra is measurable (`measurable_const_map`) and that
+a finite sum of measurable real maps is (`measurable_sum_fin_real`)
+once, in place of `Measure/LinearChange`'s copies,
+`Probability/DoobMartingale`'s `measurable_const_at` and
+`measurable_const_any`, and `Probability/FiniteLebesgue`'s
+`measurable_sum_fin`; `DoobMartingale`, `McDiarmidSharp`,
+`Optimization/StochasticSets` and two MDP files use them.
 
 S5-17, the second finding of the review of section 5 (2026-10-28),
 was fixed on 2026-10-28: `Analysis/HarmonicSeries` states the tail of
