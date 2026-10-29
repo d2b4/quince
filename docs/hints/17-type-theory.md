@@ -494,6 +494,15 @@ along `hs_slice_mor u : (c; id) → (d; id ∘ u)`; `hs_unchar` is `hs_el`
 along `τ`, and `hs_char_subst` is the naturality in `Γ`, which (a2)
 should use for `univ_ty_subst` and `univ_el_subst`.
 
+**(a2) landed** on 2026-10-29 as `TypeTheory/PresheafUniverseStr`,
+with the proposed hypotheses as equivalences: `e_uu c : El (uu c) <~>
+hs_ob c` and `e_l0 a : El (l0 a) <~> El0 a`. The universe type is
+`hs_codes`, the lifted presheaf carried to `uu`, along
+`elements_forget`; its terms are the maps into `hs_presheaf`
+(`hs_tm_equiv`), and `univ_el` is `codepsh_lift (hs_unchar τ)`.
+`hs_unchar_subst` follows from `hs_char_subst` and `hs_classify`'s two
+inverse laws, with no new path of codes.
+
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et
