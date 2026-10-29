@@ -174,6 +174,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFTermClasses.v` | original [171] |
 | `theories/TypeTheory/CwFTermCategory.v` | original over `CwFCalculusBoundary` and `CwFTermClasses` [172] |
 | `theories/TypeTheory/CwFTermTypes.v` | original over `CwFTermCategory` [173] |
+| `theories/TypeTheory/CwFTermTerms.v` | original over `CwFTermTypes` [174] |
+| `theories/TypeTheory/CwFTermModel.v` | original over `CwF` and `CwFTermTerms` [175] |
 | `theories/TypeTheory/PresheafTypes.v` | original over `Categories/Presheaf` and `Elements` [116] |
 | `theories/TypeTheory/PresheafTerms.v` | original over `PresheafTypes` [117] |
 | `theories/TypeTheory/PresheafCwF.v` | original over `CwF` and `PresheafTerms` [118] |
@@ -428,3 +430,5 @@ Notes:
 171. (classes of a partial equivalence relation as a set quotient, with membership; no source states it; it serves the term model of Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 6, p. 34; 2026-10-28)
 172. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 6, p. 34: the objects `T_0` and the hom-sets `T([Γ], [Δ])` of the term model, read in the PDF text; restated: relations between classes ask for some member of each class, and the identity and `⟨⟩` are classes chosen by `Hierarchy/UniqueChoice`'s `iota`, since a member of a class is only merely given; 2026-10-28)
 173. (the same, p. 34: the types `Ty^T([Γ])` of the term model and their substitution; 2026-10-28)
+174. (the same, p. 34: the terms `Tm^T([Γ], [A])` of the term model; restated: substitution in a class of terms is chosen by `iota`, since its type is a class; 2026-10-28)
+175. (the same, p. 34: the cwf `T`, with the base type; the freeness the theorem also states, with its proof referred to the authors' earlier papers, is not proved; 2026-10-28)

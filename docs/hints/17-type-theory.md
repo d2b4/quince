@@ -290,6 +290,16 @@ define terms in `(X; A)` with a relation asking for `Γ` in `X`, `B` in
 `Quotient_ind` would leave transports along `qglue`. A transport of a
 class along a path of types keeps its members, by path induction.
 
+(e3c1b2) landed 2026-10-28 as `TypeTheory/CwFTermTerms` and
+`CwFTermModel`: `ttm_sub`, `text`, `tp`, `tq` and `tpair` by `iota`,
+each with a `pin_*` lemma giving its member from members of its
+arguments; `term_cwf : CwF tctx_precategory` and `term_cwf_base`. The
+freeness of Theorem 6 is not proved; the paper refers it to the
+authors' earlier papers. For (e3c1c): a new rule is a constructor of
+`CwFCalculus`'s judgments, which renames the hypotheses the proofs of
+`CwFCalculusBoundary` use, and each new structure on `term_cwf` is
+again a class chosen by `iota` from its rule's representatives.
+
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),
 pp. 40–41 (text); the statements typechecked at `05b6a89`.
