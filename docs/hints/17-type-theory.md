@@ -968,6 +968,15 @@ the sketch above has it, and over sets the pairing `fpair` into
 computing), `glue_exponentials` over `ES : Exponentials PS`, and
 `glue_cartesian_closed CS F hF`. For (c), `glue_cat F` is built over
 any precategory, so the renamings only need to form one.
+(b) landed on 2026-10-29 in `Categories/PresheafExponential`: the
+exponential `exp_presheaf A B` holds at `c` the natural families
+`hom d c -> A d -> B d` (`exp_presheaf_set`, `IsNaturalFamily`),
+`eval_presheaf` applies a family at the identity, `lam_presheaf`
+curries, and `cartesian_closed_presheaf` uses `terminal_presheaf` and
+`presheaf_binproducts := binproduct_presheaf C`. Since
+`isbinproduct_presheaf` is opaque, `bp_map` of presheaves does not
+compute; `bp_map_presheaf` gives it pointwise. `exp_lam` of
+`exponential_presheaf` computes (`exp_lam_presheaf`).
 
 **Checked against.** Altenkirch, Hofmann and Streicher (1995), p. 1
 (rendered); Fiore (2002), pp. 1, 9, 10 (rendered; its text layer
