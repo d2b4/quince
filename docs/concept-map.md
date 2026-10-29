@@ -36,7 +36,7 @@ declarations to reuse.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-28, when the review of section 17 recorded S17-4 to S17-6. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-28, when S17-4 was fixed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -650,7 +650,7 @@ Each node is split into sub-nodes before work starts.
 | Models of dependent type theory (e3c2b): the partial interpretation of raw types, substitutions and terms into any cwf with the structures of (d1)–(d3), at semantic telescopes, terms inferring their types; raw contexts by it | present | Quince `TypeTheory/CwFTelescope`, `CwFInterp` (original, following Hofmann (1997), Theorem 3.35, unchecked); [hint](hints/17-type-theory.md) |
 | Models of dependent type theory (e3c2c): soundness for the rules of (e3c1a): the four judgments sound when their contexts and both sides are defined with equal values, and closed under every rule of a category with families and the base type, one lemma per rule | present | Quince `TypeTheory/CwFSound`, `CwFSoundSub` (original, following Hofmann (1997), Theorem 3.35, unchecked); [hint](hints/17-type-theory.md) |
 | Models of dependent type theory (e3c2d1): closure of soundness under the rules of the unit, identity and Π types, the weakening `γ⁺` interpreted as `cwf_weaken` | present | Quince `TypeTheory/CwFSoundUnitId`, `CwFSoundPi` (original, following Hofmann (1997), Theorem 3.35, unchecked); [hint](hints/17-type-theory.md) |
-| Models of dependent type theory (e3c2d2): closure under the rules of Σ, the instantiation `⟨id, a⟩` interpreted as `cwf_inst`; then every derivable judgment sound, by one mutual `Fixpoint` over the four judgment families from the closure lemmas | present | Quince `TypeTheory/CwFSoundSigma`, `CwFSoundness` (`cwf_soundness`; original, following Hofmann (1997), Theorem 3.35, unchecked); [hint](hints/17-type-theory.md) |
+| Models of dependent type theory (e3c2d2): closure under the rules of Σ, the instantiation `⟨id, a⟩` interpreted as `cwf_inst`; then every derivable judgment sound, by one mutual `Fixpoint` over the four judgment families from the closure lemmas | present | Quince `TypeTheory/CwFValueSigma`, `CwFSoundSigma`, `CwFSoundness` (`cwf_soundness`; original, following Hofmann (1997), Theorem 3.35, unchecked); [hint](hints/17-type-theory.md) |
 | Models of dependent type theory (e3c3a): the term model's classes sent into any cwf with the structures of (d1)–(d3) and a base type, each the one value of the partial interpretation at its members | present | Quince `TypeTheory/CwFTermInterp`, `CwFTermInterpSub` (original; Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10 (p. 43)); by soundness and unique choice; split from (e3c3) 2026-10-28; [hint](hints/17-type-theory.md) |
 | Models of dependent type theory (e3c3b1): those maps a strict morphism of cwfs from the term model | present | Quince `TypeTheory/CwFTermInterpLaws`, `CwFTermMor` (original; Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Definition 4, Theorem 10 (p. 43)); by the values at members of composites, substitutions and comprehensions; split from (e3c3b) 2026-10-28; [hint](hints/17-type-theory.md) |
 | Models of dependent type theory (e3c3b2a): that morphism preserving the base type, the unit and the identity types | present | Quince `TypeTheory/CwFMorUnitId`, `CwFTermMorUnitId` (original; Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, pp. 35–36, Theorem 10 (p. 43)); split from (e3c3b2) 2026-10-28; [hint](hints/17-type-theory.md) |
@@ -796,22 +796,6 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S17-4** (review of section 17, 2026-10-28). Two files of the
-  calculus of (e3c) are over the 250-line guideline, each with a
-  subject that belongs elsewhere. `TypeTheory/CwFSoundSigma` (282
-  lines) holds two subjects: section 1, the values of `⟨id, a⟩`, of Σ,
-  of pairing and of the projections (`pdef_sub_inst` to
-  `pdef_tm_snd`, about 110 lines), and section 2, the soundness of the
-  Σ rules (`sound_te_sig` to `sound_me_pair_sub`). `CwFCalculus` (259)
-  ends with section 3, the well-formedness of each side of a derivable
-  equality (`ctx_eq_wf_l` to `tm_eq_wf_r`), which is a boundary lemma
-  and is used only by `CwFCalculusBoundary` and `CwFTermCategory`, which
-  imports that file. Fixing it gains files under the guideline split by
-  subject; (e3c3c) and (e3c4) build on both. Fix, one batch: move
-  `CwFSoundSigma`'s section 1 into a new file that `CwFSoundSigma`
-  imports, and `CwFCalculus`'s section 3 into `CwFCalculusBoundary`,
-  keeping every name and statement; add the new file's ledger row and
-  update the (e3c2d2) row.
 - **S17-5** (review of section 17, 2026-10-28). One fact about
   dependent pairs over a set is stated twice, in two files of the term
   model. `TypeTheory/CwFTermMorPi`'s `transport_sig_hset` (a path

@@ -187,7 +187,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFSoundSub.v` | original over `CwFSound`, `CwFWeaken` and `NaturalModelCwF` [186] |
 | `theories/TypeTheory/CwFSoundUnitId.v` | original over `CwFSoundSub` and the structures of `CwFUnit`, `CwFIdentity` [187] |
 | `theories/TypeTheory/CwFSoundPi.v` | original over `CwFSoundSub`, `CwFWeaken` and the structure of `CwFPi` [187] |
-| `theories/TypeTheory/CwFSoundSigma.v` | original over `CwFSoundPi`, `CwFWeaken` and the structure of `CwFSigma` [188] |
+| `theories/TypeTheory/CwFValueSigma.v` | original over `CwFSound`, `CwFWeaken` and the structure of `CwFSigma`; split from `CwFSoundSigma` 2026-10-28 (S17-4) [188] |
+| `theories/TypeTheory/CwFSoundSigma.v` | original over `CwFSoundPi`, `CwFValueSigma` and the structure of `CwFSigma` [188] |
 | `theories/TypeTheory/CwFSoundness.v` | original over `CwFSound`, `CwFSoundSub`, `CwFSoundUnitId`, `CwFSoundPi` and `CwFSoundSigma` [188] |
 | `theories/TypeTheory/CwFTermInterp.v` | original over `CwFSoundness`, `CwFTermTypes` and `Hierarchy/UniqueChoice` [189] |
 | `theories/TypeTheory/CwFTermInterpSub.v` | original over `CwFTermInterp`, `CwFTermTerms` and `CwFTermUnitId` [189] |

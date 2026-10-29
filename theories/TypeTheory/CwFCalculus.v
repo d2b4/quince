@@ -46,7 +46,6 @@
     Contents:
     1. Raw syntax
     2. The judgments
-    3. Reflexive instances
 
     Layer: TypeTheory.
     Dependencies: HoTT Basics.
@@ -239,21 +238,3 @@ Example tm_wf_lam_q
   : TmEq rc_one (rm_lam rt_base (rm_q rt_base)) (rm_lam rt_base (rm_q rt_base))
       (rt_pi rt_base (rt_sub rt_base (rs_p rt_base)))
   := me_lam te_base (me_q te_base).
-
-(** * 3. Reflexive instances *)
-
-(** Each side of a derivable equality is well formed. *)
-Definition ctx_eq_wf_l {Γ Γ' : RCtx} (h : CtxEq Γ Γ') : CtxWf Γ := ce_trans h (ce_sym h).
-Definition ctx_eq_wf_r {Γ Γ' : RCtx} (h : CtxEq Γ Γ') : CtxWf Γ' := ce_trans (ce_sym h) h.
-Definition ty_eq_wf_l {Γ A A'} (h : TyEq Γ A A') : TyWf Γ A := te_trans h (te_sym h).
-Definition ty_eq_wf_r {Γ A A'} (h : TyEq Γ A A') : TyWf Γ A' := te_trans (te_sym h) h.
-Definition sub_eq_wf_l {Δ γ γ' Γ} (h : SubEq Δ γ γ' Γ) : SubWf Δ γ Γ := se_trans h (se_sym h).
-Definition sub_eq_wf_r {Δ γ γ' Γ} (h : SubEq Δ γ γ' Γ) : SubWf Δ γ' Γ := se_trans (se_sym h) h.
-Definition tm_eq_wf_l {Γ a a' A} (h : TmEq Γ a a' A) : TmWf Γ a A := me_trans h (me_sym h).
-Definition tm_eq_wf_r {Γ a a' A} (h : TmEq Γ a a' A) : TmWf Γ a' A := me_trans (me_sym h) h.
-
-Example ctx_eq_wf_l_one : ctx_eq_wf_l ce_one = ce_trans ce_one (ce_sym ce_one) := idpath.
-
-(** [Γ ⊢ A[id] = A[id]] from [Γ ⊢ A]. *)
-Example ty_wf_sub_id {Γ : RCtx} {A : RTy} (h : TyWf Γ A) : TyWf Γ (rt_sub A (rs_id Γ))
-  := ty_eq_wf_l (te_id h).
