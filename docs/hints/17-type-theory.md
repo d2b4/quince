@@ -956,6 +956,19 @@ typed NbE for arrow types, one or two batches; (d) the reducibility
 model as a cwf with Π and its projection, one batch; (e) canonicity,
 after (e3c).
 
+Split 2026-10-28 into rows (a) to (e) as above; (a) landed the same
+day. `Categories/Glue` has `glue_cat F := comma (functor_identity M) F`
+over any `F : Functor S M`, `glue_forget`, `glue_terminal t` and
+`isterminal_glue`. `GlueProducts` defines `PreservesBinProducts F PS`
+for a chosen `PS : BinProducts S`, not for a cartesian closed record as
+the sketch above has it, and over sets the pairing `fpair` into
+`F (a × b)` with `fpair_pr1`, `fpair_pr2`, `fpair_ext` and `fpair_map`;
+`glue_binproducts` pairs pointwise (`glue_pair`, computing).
+`GlueExponential` has `glue_exp_set`, `glue_eval`, `glue_curry` (both
+computing), `glue_exponentials` over `ES : Exponentials PS`, and
+`glue_cartesian_closed CS F hF`. For (c), `glue_cat F` is built over
+any precategory, so the renamings only need to form one.
+
 **Checked against.** Altenkirch, Hofmann and Streicher (1995), p. 1
 (rendered); Fiore (2002), pp. 1, 9, 10 (rendered; its text layer
 does not extract); Coquand, arXiv 1810.09367v1, pp. 5–7 (text, source
