@@ -424,6 +424,18 @@ take `pdef_sub_weak` with `CwFSigma`'s `sig_ty_subst` and
 sound_tm`, each constructor sent to its `sound_<rule>` on the
 recursive calls.
 
+(e3c2d2) landed 2026-10-28 as `TypeTheory/CwFSoundSigma`
+(`pdef_sub_inst`, the value of `rs_inst Γ a A` at `t` being
+`(sext t B; cwf_inst M x)` by definition; `pdef_ty_sig`,
+`pdef_ty_sig_inv`, `pdef_tm_pair`, `pdef_tm_fst`, `pdef_tm_snd`,
+`tm_subst_transport`, `sound_te_sig` to `sound_me_pair_sub`) and
+`CwFSoundness` (`sound_ctx`, `sound_ty`, `sound_sub`, `sound_tm`, one
+mutual `Fixpoint`, and `cwf_soundness`, the four as one statement). The
+`Fixpoint` takes about 25 seconds to check. The β rules of Σ come from
+`eissect` of `sig_pair_equiv`, η from `sig_pair_eta`; `me_pair_sub`
+from `sig_ty_subst` and `sig_pair_subst`, with the type path of `b[γ]`
+being `ap (ty_subst f) e @ cwf_inst_subst_ty M f x Y`.
+
 Pitfalls met: give `pdef_unique` its values, `(x := Za)`, where a
 hypothesis's value is a projection such as `(Za; x).1`, or the path
 destructs into a term and later steps fail to unify; and give a

@@ -187,6 +187,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFSoundSub.v` | original over `CwFSound`, `CwFWeaken` and `NaturalModelCwF` [186] |
 | `theories/TypeTheory/CwFSoundUnitId.v` | original over `CwFSoundSub` and the structures of `CwFUnit`, `CwFIdentity` [187] |
 | `theories/TypeTheory/CwFSoundPi.v` | original over `CwFSoundSub`, `CwFWeaken` and the structure of `CwFPi` [187] |
+| `theories/TypeTheory/CwFSoundSigma.v` | original over `CwFSoundPi`, `CwFWeaken` and the structure of `CwFSigma` [188] |
+| `theories/TypeTheory/CwFSoundness.v` | original over `CwFSound`, `CwFSoundSub`, `CwFSoundUnitId`, `CwFSoundPi` and `CwFSoundSigma` [188] |
 | `theories/TypeTheory/PresheafTypes.v` | original over `Categories/Presheaf` and `Elements` [116] |
 | `theories/TypeTheory/PresheafTerms.v` | original over `PresheafTypes` [117] |
 | `theories/TypeTheory/PresheafCwF.v` | original over `CwF` and `PresheafTerms` [118] |
@@ -455,3 +457,4 @@ Notes:
 185. (Hofmann, "Syntax and semantics of dependent types" (1997), Theorem 3.35, as the map row cites it, not read for this batch: the partial interpretation of raw syntax by recursion on it; here at semantic telescopes rather than objects, with terms inferring their types; 2026-10-28)
 186. (Hofmann, "Syntax and semantics of dependent types" (1997), Theorem 3.35, as the map row cites it, not read for this batch: soundness of the partial interpretation by induction on derivations; here one closure lemma per rule of a category with families, each from one equation of the cwf, with no substitution lemma, explicit substitution making each conversion rule one equation; the assembled theorem waits for the type formers' rules, row (e3c2d); 2026-10-28)
 187. (Hofmann, "Syntax and semantics of dependent types" (1997), Theorem 3.35, as the map row cites it, not read for this batch: soundness of the partial interpretation, for the rules of the unit, extensional identity and Π types; one closure lemma per rule, each from one equation of the structure, the weakening `γ⁺` having `cwf_weaken` as its value by definition; 2026-10-28)
+188. (Hofmann, "Syntax and semantics of dependent types" (1997), Theorem 3.35, as the map row cites it, not read for this batch: soundness of the partial interpretation, for the rules of Σ-types, the instantiation `⟨id, a⟩` having `cwf_inst` as its value by definition; then the theorem that every derivable judgment is sound, by one mutual `Fixpoint` over the four judgment families sending each rule to its closure lemma; 2026-10-28)

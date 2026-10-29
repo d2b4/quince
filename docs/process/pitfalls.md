@@ -620,6 +620,16 @@ entry when the tool is fixed so that the trap is gone.
   SCtx M". Give `pdef_pret` its value, and give a helper the raw syntax
   it is about explicitly (`pdef_ty_sub A γ`), since a value of `pret`
   does not determine it (2026-10-28, `TypeTheory/CwFSound`).
+- In a `match` on a derivation of `CwFCalculus`, a constructor pattern
+  needs an `_` for each implicit argument (`ce_trans _ _ _ d1 d2`):
+  `ce_trans d1 d2` fails with "expected to be applied to 5 arguments".
+  The recursive calls of a `Fixpoint` with `{...}` binders may omit
+  them, but outside the body pass the functions as `@sound_ctx`
+  (2026-10-28, `TypeTheory/CwFSoundness`).
+- `ap _ p` and `(transport_pp _ _ _ _)^` over a family of terms
+  `fun B' => Tm (sobj t; B')` failed to infer the family, `ap _`
+  choosing a tuple and `transport_pp` choosing `trunctype_type`; give
+  both the family (2026-10-28, `TypeTheory/CwFSoundSigma`).
 - Passing a hypothesis `hω : ~ E δ ω`, with `E` a definition that
   unfolds to a lemma's event at its parameters, straight to that lemma
   in `pose proof (lemma ... ω hω ...)` did not finish within 45
