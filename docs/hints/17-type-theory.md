@@ -655,6 +655,32 @@ and `kan_fill_uniform` for `b'`. `glue_ext` compares Glue elements by
 `unglue` and their restrictions where `φ` holds, which (c4)'s agreement
 with `T`'s composition may also use.
 
+**(c3) split** on 2026-10-29 into (c3a), the equivalence structure
+applied over the sieve where `φ` holds, (c3b), the composite `icom` with
+its tube and cap laws, and (c3c), its uniformity and the `KanStr` on
+Glue. **(c3a) landed** the same day as `TypeTheory/GlueEquivCongr`
+(`eqv_el_elv`, `eqv_el_shift` and their path forms: outputs depend only
+on input values, and uniformity at any element equal to `x h`),
+`GlueEquivLift` (`cof_lift`, `pfam_lift`, `pfam_glue_lift`,
+`elv_cpsh_mor_incl`), `GlueEquivSieve` (`ge_el`, `ge_path` at each map
+of `cof_sieve φ xn`, `ge_el_shift`, `ge_path_shift`), `GlueEquivFam`
+(`ge_t`, `ge_tube`, `line_at_name`) and `GlueEquivLaws` (`ge_t_g`,
+`ge_tube_g`, `ge_fibre_path`, `ge_t_uniform`, `ge_tube_uniform`). The
+structure is `EquivStr (w : CpshMap U El T (psh_ty_mor U El cart_cube
+(incl Γ φ) A))`. `ge_t w E xn b ψ g gb`, `ge_tube ...`,
+`ge_fibre_path`, `ge_tube_g` and `ge_t_g` are `weak_glue`'s `t`, `ω`,
+`e`, `gω` and `gt`. For (c3b), a problem `x xn r r' β u v a` in Glue:
+unglue `u`, `v` (`pfam_map (ungl w)`), compose in `A` from `r` to `r'`
+(`kan_comp K`), and read the composite over `x' := x ∘ dim_inst n r'`
+(restrict along `dim_inst n r'`, as `cap_read` does for `x ∘ wk`); take
+`ψ := ds_or β (ds_eq r r')` and `g` the join (`pfam_join`) of `u` and
+`v` read over `x'`, `gb` from `kan_comp_tube` and `kan_comp_cap`; then
+`weak_glue w K xn' b' ψ g gb (ge_t ...) (ge_tube ...) ...`, read back on
+the face `z = r'` along `KanCoe.cap_face_factor`, the factorisation of a
+map of the face through `dim_inst`. Its tube and cap laws are `weak_glue_g` on the
+two parts of `ψ`. (c3c) then combines `weak_glue_uniform`,
+`ge_t_uniform`, `ge_tube_uniform` and `kan_comp_uniform`.
+
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et

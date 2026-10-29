@@ -373,6 +373,16 @@ entry when the tool is fixed so that the trap is gone.
   failed to match the point `(L; g; x)`, while rewriting with
   `psh_pi_restr_value` before `apply elv_inj` works (`pi_map_restr`,
   2026-10-29).
+- `ap elv q` for `q` a path in `El (cpsh_ob T _)` can elaborate `elv`
+  at a `default_TruncType` universe of the type itself, not at the codes
+  `U`, and then fails to compose with the other `elv` paths. Write
+  `ap (elv (U := U) (El := El) (u := cpsh_ob T _)) q` (`GlueEquivFam`,
+  2026-10-29).
+- `elv_cpsh_mor C P Q f f' idpath ey` fails when `f` is a `restr_lift`
+  or an arrow of a precomposed presheaf and `f'` a pair `(g0; e)`, though
+  their first components are both `g0`: pass `_` for the arrow equation
+  and close the goal with `1: reflexivity` after the `refine`
+  (`GlueEquivFam`, `GlueEquivLift`, 2026-10-29).
 
 ## Instance search
 
@@ -665,6 +675,12 @@ entry when the tool is fixed so that the trap is gone.
   arguments, read its `Context` and the variables its statement and
   proof use (a section drops the unused ones), or build a call with
   dune and read the error (2026-10-24).
+- A module's declarations are found by `About` in the `rocq-search`
+  skill only by a qualified name (`About GlueEquivSieve.ge_b`): the skill
+  requires modules without importing them, and a bare name answers "not
+  a defined object". To read a section lemma's arguments in full,
+  compile a scratch file of `About` commands in a temporary directory
+  (2026-10-29).
 
 ## Other tactics
 

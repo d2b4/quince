@@ -243,3 +243,8 @@ maintain status columns. Pitfalls met while proving are in
   (b2) of Kan fibrations of cubical sets. The preprint could not be
   fetched that day; the locator is the one the section 17 hint
   records.
+- 2026-10-29: `scripts/check_standards.py`'s duplicate-name check cuts a
+  declaration's name at its first non-ASCII letter, so `ge_ω`, `ge_ω0`
+  and `ge_ω_val` in three files were all reported as `ge_` declared
+  more than once. The batch renamed them to ASCII (`ge_tube`); the
+  script should read Unicode identifiers whole.
