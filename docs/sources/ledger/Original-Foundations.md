@@ -344,6 +344,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CoeExtend.v` | original over `CoeSquare`, `LineGenElEnd` and `GlueEquivStr`, following Cohen et al., arXiv 1611.02108v1 [266] |
 | `theories/TypeTheory/CoeFibreTube.v` | original over `CoeExtend` and `KanJoin`, following Cohen et al., arXiv 1611.02108v1 [267] |
 | `theories/TypeTheory/CoeFibrePath.v` | original over `CoeFibreTube` and `LineGenElEnd`, following Cohen et al., arXiv 1611.02108v1 [267] |
+| `theories/TypeTheory/KanFillValue.v` | original over `KanFill` and `KanPiApp`, following Orton and Pitts (2018) [235] |
+| `theories/TypeTheory/CoeExtendUniform.v` | original over `CoeExtend` and `KanFillValue`, following Cohen et al., arXiv 1611.02108v1 [266], [251] |
 | `theories/TypeTheory/LambdaCwF.v` | original over `SimpleLambdaQuot` and `CwFArrow` [135] |
 | `theories/TypeTheory/CwFArrowLaws.v` | original over `CwFArrow` and `CwFWeaken` [136] |
 | `theories/TypeTheory/LambdaInterp.v` | original over `CwFArrowLaws`, `SimplyTypedTuples` and `SimpleConversion` [137] |

@@ -897,6 +897,27 @@ of the problem built from `b'`, `a'`, `ω'`, which the hypotheses give
 only pointwise, so through `kan_comp_elv`, and a `kan_fill` analogue of
 it, rather than equalities of families.
 
+**(d4d) split** on 2026-10-29 into (d4d1), the uniformity of `coe_ext`,
+and (d4d2), that of `coe_fib_path` and the `EquivStr`. **(d4d1) landed**
+the same day as `TypeTheory/KanFillValue` (`kan_fill_elv`,
+`kan_fill_restrict_elv`: with `kan_fill_uniform`, a problem whose line,
+tube and cap have the values of another at the maps composed with `h ↑`
+has the values of its filler there; the end and the sieve are given as
+equations, `r' = dim_subst r h` and `φ' = ds_pull φ h`) and
+`CoeExtendUniform` (`comp_lift_wk`, `sq_sieve_pull`,
+`path_fill_uniform`, `pcoe_elv`, `coe_ext_square_uniform`,
+`coe_ext_uniform`). `pcoe_restrict` did not apply: its restricted family
+lives over `genel_restrict h y`, not over `wk (x h)`, so `pcoe_elv`
+compares coercions at maps whose points, values and last coordinates
+agree. The square's line is compared through `cl_genel_restrict`, its end
+through `de_genel_at`. For (d4d2): `coe_fib_comp` is a `kan_comp`, so it
+needs `kan_comp_restrict_elv`, the analogue of `kan_fill_restrict_elv`
+from `kan_comp_elv` and `kan_comp_uniform` (its values on the face, at
+`cap_sieve` proofs); the tube `fib_tube` is a join, so its values come
+piecewise, from `coe_ext_square_uniform` on `ψ` and `j = 1` and from
+`pcoe_elv` with `coe_ext_uniform` on `j = 0`; then read the composite
+at `end_sect ρ'` as `coe_ext_uniform` reads `Q` at `end_sect ρ`.
+
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et
