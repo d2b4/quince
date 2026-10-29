@@ -580,6 +580,28 @@ has the Σ-code lemmas on `gp_code` (`gp_code_path`, `transport_gpc_in`,
 which hold for any path between the codes), `glue_code_subst_at`,
 `glue_mor_subst_at` and `glue_ty_subst`.
 
+**(c) split** on 2026-10-29 into (c1) the equivalence structure, (c2)
+weak glueing, (c3) the incoherent composition and (c4) aligning, after
+Angiuli et al., "Syntax and models of Cartesian cubical type theory",
+MSCS 31(4) (2021), section 2.11, pp. 448–449 (rendered): `wglue`, then
+`icom` from a filler of `unglue` in `A` and the equivalence structure at
+the face `z = s'` on `β ∨ (s = s')`, then `adjust_com` with `∀z.α`
+(`CubeCofibration.ds_forall`) and `T`'s composition. Quince's
+`KanStr` is their Definition 1 (diagonal, `r` to `r'`), so their route
+fits it better than Cohen et al.'s 0-to-1 proof of Theorem 17.
+
+**(c1) landed** on 2026-10-29 as `TypeTheory/GlueEquivStr` and
+`GlueEquivSubst`. `EquivStr w` is Cohen et al.'s Definition 16 as an
+extension operation, not contractible fibres, for any `CpshMap X Y`
+over a cubical set, at natural generalised elements of `[n]`. A path is
+a `Tube` over `wk x` with ends by `TubeEnd`; `IsFibrePath b a ω` says it
+runs from `pfam_map w a` to `b`. Uniformity is relational (inputs with
+the values of others at `f ∘ h` give outputs with those values, through
+`elv` for paths), so (c3) can apply the structure at each map of a sieve
+and get a natural family from it. For Glue, `w` is over `Restr Γ φ`: a
+generalised element of `Γ` lifts there only on the sieve where `φ`
+holds along it, so (c2) and (c3) need that sieve and the lift first.
+
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et
