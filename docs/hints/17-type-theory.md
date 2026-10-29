@@ -551,20 +551,34 @@ applies the lemma of `CwFMorAgree`. Nothing needs `Γ ⊢` where a class
 containing `Γ · A` is given: `cin_ext_inv` inverts it under
 `strip_truncations`, the goal being a proposition.
 
-For (e3c3c3b), the same per-operator lemmas for `N₁`, `tt`,
-`I_A(a, b)`, `r(a)`, `Π`, `λ`, `λ⁻¹`, `Σ`, pairing, `fst` and `snd`,
-by `pin_tunit`, `pin_teq`, `pin_trefl`, `pin_tpi`, `pin_tlam`,
-`pin_tunlam`, `pin_tsig`, `pin_tsig_pair`, `pin_tsig_fst`,
-`pin_tsig_snd` and the lemmas of `CwFMorAgreeUnitId`, `CwFMorAgreePi`
-and `CwFMorAgreeSigma`. For (e3c3c3c), the motives are `AgreeCtxAt Γ`
-for `CtxEq Γ Γ'`, `AgreeCtxAt Γ * AgreeTyAt Γ A` for `TyEq Γ A A'`,
-`AgreeCtxAt Δ * AgreeCtxAt Γ * AgreeSubAt Δ γ Γ` for substitutions
-and `AgreeCtxAt Γ * AgreeTmAt Γ a A` for terms, on the left side
-only: symmetry and the right sides come from the moves along the
+(e3c3c3b) landed 2026-10-28 as `TypeTheory/CwFTermAgreeUnitId`
+(`agree_ty_at_unit`, `agree_tm_at_tt`, `agree_ty_at_id_ty`,
+`agree_tm_at_refl`), `CwFTermAgreePi` (`agree_ty_at_pi`,
+`agree_tm_at_lam`, `agree_tm_at_unlam`) and `CwFTermAgreeSigma`
+(`agree_ty_at_sig`, `agree_tm_at_pair`, `agree_tm_at_fst`,
+`agree_tm_at_snd`). A premise `Γ · A ⊢ B` gives the class of `A` by
+`ctx_ext_wf_ty (ty_eq_ctx dB)`, so no lemma takes `Γ ⊢ A`. In
+`agree_tm_at_pair`, give `agree_pair` its pair `(x := x)`.
+
+For (e3c3c3c), the context part of every motive must carry the
+agreement of each type in the context, not only `AgreeCtxAt`: the
+premises of `me_unlam` (`Γ · A ⊢ B = B'`, `Γ ⊢ c = c' : Π(A, B)`) give
+no `AgreeTyAt Γ A` otherwise, and comprehension is not injective on
+types. Define it by recursion on the raw context (`1` gives `Unit`,
+`Γ · A` gives the predicate at `Γ` and `AgreeTyAt Γ A`), prove that it
+gives `AgreeCtxAt` by `agree_ctx_at_one` and `agree_ctx_at_ext`, and
+that it moves along `CtxEq` by `ctx_eq_head` (and `ctx_one_ne_ext`).
+The motives are that predicate at `Γ` for `CtxEq Γ Γ'`, with
+`AgreeTyAt Γ A` for `TyEq Γ A A'`, with `AgreeSubAt Δ γ Γ` (and the
+predicate at both ends) for substitutions and with `AgreeTmAt Γ a A`
+for terms, on the left side only: symmetry and the right sides come from the moves along the
 derivation itself, and the wf premises of the operator lemmas from
 `CwFCalculusBoundary` (`ty_eq_wf_l`, `sub_eq_wf_l`, `tm_eq_wf_l`,
-`tm_eq_ty`). Each conversion rule is the operator lemma of its left
-side's head. `term_cwf_mor` meets the hypotheses by
+`tm_eq_ty`). A conversion rule whose right side is a premise's left side
+(`me_pi_beta`, `me_pi_eta`, `me_sig_eta`, `me_sig_fst_beta`, `te_id`
+and the like) moves that premise's agreement along the derivation
+itself (`agree_tm_at_eq (me_sym d)`); the others use the operator
+lemma of their left side's head. `term_cwf_mor` meets the hypotheses by
 `term_cwf_mor_base`, `_unit`, `_id`, `_pi` and `_sigma`.
 
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv

@@ -33,8 +33,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Categories Require Import Category Functor.
-From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFMorphism CwFCalculus CwFCalculusBoundary
-  CwFTermClasses CwFTermCategory CwFTermTypes CwFTermTerms CwFTermModel CwFMorAgree.
+From Quince.TypeTheory Require Import CwF NaturalModelCwF CwFMorphism CwFCalculus
+  CwFCalculusBoundary CwFTermClasses CwFTermCategory CwFTermTypes CwFTermTerms CwFTermModel
+  CwFMorAgree.
 
 (** * 1. Classes from derivations *)
 
