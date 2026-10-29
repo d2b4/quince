@@ -181,6 +181,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFTermLam.v` | original over `CwFPi` and `CwFTermPi` [180], [184] |
 | `theories/TypeTheory/CwFTermSigma.v` | original over `CwFSigma` and `CwFTermPi` [182], [184] |
 | `theories/TypeTheory/CwFTermProj.v` | original over `CwFSigma`, `CwFTermPi` and `CwFTermSigma` [183], [184] |
+| `theories/TypeTheory/CwFTelescope.v` | original over `CwF` [185] |
+| `theories/TypeTheory/CwFInterp.v` | original over `CwFCalculus`, `CwFTelescope` and the structures of `CwFUnit`, `CwFIdentity`, `CwFPi`, `CwFSigma` [185] |
 | `theories/TypeTheory/PresheafTypes.v` | original over `Categories/Presheaf` and `Elements` [116] |
 | `theories/TypeTheory/PresheafTerms.v` | original over `PresheafTypes` [117] |
 | `theories/TypeTheory/PresheafCwF.v` | original over `CwF` and `PresheafTerms` [118] |
@@ -446,3 +448,4 @@ Notes:
 182. (the same, Theorem 10, p. 43, with Definition 26, p. 36: the instantiation `⟨id, a⟩` on the cwf `T` of Theorem 6, the type former `Σ`, stable under substitution along the weakening, and pairing; restated: `Σ` and pairing are classes chosen by `iota`; 2026-10-28)
 183. (the same: the projections and the Σ-structure on `T`; restated: `fst` and `snd` are classes chosen by `iota`; 2026-10-28)
 184. (the same calculus, annotated: `λ_A(b)`, `λ⁻¹_B(c)`, `⟨a, b⟩_B`, `fst_{A,B} c` and `snd_{A,B} c`, so that each raw term determines its type, for the partial interpretation of row (e3c2b); the paper's raw syntax (p. 32) has no Π or Σ, and the annotations are this repository's; the term model's classes take members of the annotations too; 2026-10-28)
+185. (Hofmann, "Syntax and semantics of dependent types" (1997), Theorem 3.35, as the map row cites it, not read for this batch: the partial interpretation of raw syntax by recursion on it; here at semantic telescopes rather than objects, with terms inferring their types; 2026-10-28)

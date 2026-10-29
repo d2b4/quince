@@ -376,6 +376,18 @@ partial interpretation, (e3c2c) soundness for the cwf rules and
   and `A` are defined and that `a` and `a'` both infer `A` with equal
   values.
 
+(e3c2a) landed 2026-10-28 (`f474645`). (e3c2b) landed 2026-10-28 as
+`TypeTheory/CwFTelescope` (`Partial`, `pret`, `pbind`, `pguard`,
+`PDef` with `pdef_pbind`, `pdef_pbind_inv`, `pdef_unique`; `Tele`,
+`SCtx`, `sobj`, `sempty`, `sext`, `on_empty`, `on_ext`) and
+`CwFInterp` (`pcheck`, `int_ty`, `int_sub`, `int_tm`, `int_ctx`, over
+`M` with `N1`, `I`, `P`, `S` and a base type `ob`; `o` is a reserved
+token). For (e3c2c): state soundness with `PDef`, and peel each
+`pbind` with `pdef_pbind_inv`; the values reduce by `cbn` once the
+telescope is `sext t A` or `sempty M`, as the Examples there show.
+Where unification fails on a nested `pdef_pbind`, give the proof of
+definedness as a tuple, as `pdef_int_sub_bang_id` does.
+
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),
 pp. 40–41 (text); the statements typechecked at `05b6a89`.
