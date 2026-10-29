@@ -2,7 +2,7 @@
     numerators doubled by [double] and [double_iter], so that
     [dyadic (2k) (n + 1) = dyadic k n] ([dyadic_double]). Two dyadics
     at one level compare as their numerators ([dyadic_le_nat]);
-    [1 / 2^n] falls below every positive real ([half_pow_small]), and
+    [1 / 2^n] is Analysis/HalfPow's [half_pow], and
     above any [a ≥ 0] there is a dyadic within [1 / 2^n]
     ([dyadic_above]). [interleave e f] is the sequence
     [e 0, f 0, e 1, f 1, ...], with [e k] at [2k] and [f k] at [2k + 1]
@@ -16,15 +16,17 @@
     2. Interleaving two sequences
 
     Layer: Topology.
-    Dependencies: Numbers Linarith; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Archimedean; Hierarchy Operations, Notations; HoTT
-    Basics, Types, Truncations, Spaces.Nat.Core.
+    Dependencies: Analysis HalfPow; Numbers Linarith; Reals Axioms,
+    Derived, Ring, Order, Inequalities, Archimedean; Hierarchy
+    Operations, Notations; HoTT Basics, Types, Truncations,
+    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
+From Quince.Analysis Require Import HalfPow.
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
@@ -40,10 +42,6 @@ Fixpoint double_iter (j k : nat) : nat
 
 Definition pow2 (n : nat) : nat := double_iter n 1.
 
-(** [half_pow n] is [1 / 2^n]. *)
-Fixpoint half_pow (n : nat) : R
-  := match n with 0%nat => 1 | S n => half_pow n / 2 end.
-
 Definition dyadic (k n : nat) : R := INR k * half_pow n.
 
 Example double_three : double 3 = 6%nat := idpath.
@@ -58,9 +56,6 @@ Proof.
   - cbn. ring_paths.
   - change (1 + (1 + INR (double k)) = 2 * (1 + INR k)). rewrite IH. ring_paths.
 Qed.
-
-Lemma half_pow_pos (n : nat) : 0 < half_pow n.
-Proof. induction n as [| n IH]; [exact Rlt_0_1 | cbn; linarith]. Qed.
 
 Lemma dyadic_double (k n : nat) : dyadic (double k) (S n) = dyadic k n.
 Proof.
@@ -91,28 +86,6 @@ Proof.
   destruct (leq_dichotomy k k') as [l | g]; [exact l |].
   pose proof (Rmult_lt_compat_r _ _ _ (half_pow_pos n) (INR_lt _ _ g)).
   unfold dyadic in h. linarith.
-Qed.
-
-(** [half_pow n] is at most [1 / (n + 1)]. *)
-Lemma half_pow_INR (n : nat) : ((half_pow n * INR (S n) ≤ 1) * (half_pow n ≤ 1))%type.
-Proof.
-  induction n as [| n [IH1 IH2]].
-  - cbn. split; [assert (e : 1 * (1 + 0) = 1) by ring_paths; rewrite e |]; exact (Rle_refl _).
-  - assert (e : half_pow (S n) * INR (S (S n)) = (half_pow n + half_pow n * INR (S n)) / 2)
-      by (cbn; field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).
-    rewrite e. cbn. split; linarith.
-Qed.
-
-Lemma half_pow_small (e : R) (he : 0 < e) : merely {n : nat & half_pow n < e}.
-Proof.
-  pose proof (archimedes (/ e)) as h. strip_truncations. destruct h as [N hN].
-  refine (tr (N; _)). pose proof (half_pow_pos N) as p. pose proof (fst (half_pow_INR N)) as b.
-  assert (l : half_pow N * / e < half_pow N * INR (S N))
-    by (apply Rmult_lt_compat_l; [exact p | cbn; linarith]).
-  pose proof (Rmult_lt_compat_r _ _ _ he (Rlt_le_trans _ _ _ l b)) as c.
-  assert (r : half_pow N * / e * e = half_pow N)
-    by (field_paths; exact (Rlt_Req_neq' _ he)).
-  rewrite r in c. linarith.
 Qed.
 
 (** The least numerator above [a] at level [n], found below a numerator above it. *)

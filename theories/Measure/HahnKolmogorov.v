@@ -28,10 +28,10 @@
     Dependencies: SetAlgebra, Caratheodory, CaratheodoryMeasure,
     SigmaGenerated, LebesgueOuter, LebesgueHalfLine, SimpleRep, Measure,
     FiniteMeasure, ExtendedSupSet, ExtendedSeries, ExtendedSup,
-    ExtendedReal, SigmaAlgebra; Numbers Linarith; Reals Axioms, Derived,
-    Order; Hierarchy Operations, Notations, Orders, Monoid, RangeSum,
-    DiagonalSum, HPropLattice, CompleteLattice, Subsets, Projective;
-    HoTT Basics, Types, Truncations, Universes.TruncType,
+    ExtendedReal, SigmaAlgebra; Numbers Linarith; Analysis HalfPow;
+    Reals Axioms, Derived, Order; Hierarchy Operations, Notations,
+    Orders, Monoid, RangeSum, DiagonalSum, HPropLattice, CompleteLattice,
+    Subsets, Projective; HoTT Basics, Types, Truncations, Universes.TruncType,
     ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
@@ -41,6 +41,7 @@ From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Exclu
 From Quince.Hierarchy Require Import Operations Notations Orders Monoid RangeSum DiagonalSum
   HPropLattice CompleteLattice Subsets Projective.
 From Quince.Reals Require Import Axioms Derived Order.
+From Quince.Analysis Require Import HalfPow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra FiniteMeasure ExtendedReal ExtendedSup
   ExtendedSeries ExtendedSupSet Measure SigmaGenerated Caratheodory CaratheodoryMeasure

@@ -25,10 +25,10 @@
     Dependencies: WithDensity, IntegralAE, IntegralScaling, Integral,
     IndicatorReal, MeasurableExtended, DisjointDifferences, SigmaFinite, FiniteMeasure,
     Measure, MeasurableMap, Borel, ExtendedSeries, ExtendedSup,
-    ExtendedToReal, ExtendedReal, SigmaAlgebra; Numbers Linarith; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Pow; Hierarchy
-    Operations, Notations, Orders, HPropLattice, Subsets, RangeSum; HoTT
-    Basics, Types, Truncations, ExcludedMiddle; Stdlib Setoid,
+    ExtendedToReal, ExtendedReal, SigmaAlgebra; Numbers Linarith;
+    Analysis HalfPow; Reals Axioms, Derived, Ring, Order, Inequalities,
+    Pow; Hierarchy Operations, Notations, Orders, HPropLattice, Subsets,
+    RangeSum; HoTT Basics, Types, Truncations, ExcludedMiddle; Stdlib Setoid,
     Morphisms, Ring, Field (for [ring_paths] and [field_paths]).
 
     License: MIT (this repository's LICENSE). Original. *)
@@ -36,6 +36,7 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
+From Quince.Analysis Require Import HalfPow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSup
   ExtendedSeries ExtendedToReal Measure FiniteMeasure SigmaFinite DisjointDifferences
@@ -49,26 +50,13 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. Partial sums of [2⁻⁽ᵏ⁺¹⁾] *)
 
-Definition sf_half (k : nat) : R := / pow 2 (S k).
-
-Lemma pow_two_pos (k : nat) : 0 < pow 2 k.
-Proof. apply pow_lt. linarith. Qed.
+Definition sf_half (k : nat) : R := half_pow (S k).
 
 Lemma sf_half_pos (k : nat) : 0 < sf_half k.
-Proof. exact (Rinv_pos _ (pow_two_pos (S k))). Qed.
+Proof. exact (half_pow_pos (S k)). Qed.
 
 Lemma sf_half_sum (n : nat) : sum_range sf_half n + / pow 2 n = 1.
-Proof.
-  induction n as [| n IH].
-  - change (0 + / pow 2 0 = 1). rewrite pow_0.
-    pose proof (Rinv_l 1 (Rlt_neq _ Rlt_0_1)) as e. refine (_ @ e). ring_paths.
-  - change (sum_range sf_half n + / pow 2 (S n) + / pow 2 (S n) = 1).
-    assert (h : / pow 2 (S n) + / pow 2 (S n) = / pow 2 n).
-    { rewrite pow_S. pose proof (pow_two_pos n) as p. field_paths.
-      split; [exact (neq_not_Req _ _ (Rlt_neq _ p)) |].
-      refine (neq_not_Req _ _ (Rlt_neq _ _)). change (0 < 1 + 1). linarith. }
-    refine (_ @ IH). rewrite <- h. ring_paths.
-Qed.
+Proof. rewrite <- half_pow_inv. exact (half_pow_sum n). Qed.
 
 Lemma sf_half_sum_nonneg (n : nat) : 0 ≤ sum_range sf_half n.
 Proof.
@@ -77,9 +65,7 @@ Proof.
 Qed.
 
 Lemma sf_half_sum_le (n : nat) : sum_range sf_half n ≤ 1.
-Proof.
-  pose proof (sf_half_sum n). pose proof (Rinv_pos _ (pow_two_pos n)). linarith.
-Qed.
+Proof. exact (half_pow_sum_le n). Qed.
 
 Lemma sum_range_of_real_half (n : nat)
   : sum_range (fun k => of_real (sf_half k)) n = of_real (sum_range sf_half n).

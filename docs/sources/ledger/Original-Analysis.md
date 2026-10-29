@@ -141,6 +141,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/RealsUncountable.v` | original (Cantor's nested-interval argument, thirds chosen by the trichotomy of `R`, the point found by `completeness`; the uncountability of agda-unimath `set-theory.uncountable-sets` for the definition only; 2026-10-22) |
 | `theories/Analysis/ExpBernsteinBound.v` | original over `Analysis/ExpSeries`, `GeometricSeries`, `AbsoluteSeries` and `TaylorPoly` [77] |
 | `theories/Analysis/BoundedOscillation.v` | original (a real function bounded above with values within `c` of each other takes them in some `[a, a + c]`, by the least upper bound; moved from `Probability/McDiarmidSharp` on 2026-10-28) |
+| `theories/Analysis/HalfPow.v` | original (the halving sequence `1 / 2^n`, its partial sums and the tolerances `eps / 2^(k+1)`; moved from `Topology/Dyadic` and `Measure/LebesgueOuter` on 2026-10-29, replacing `Measure/SigmaFiniteWeight`'s copy, fixing S12-10) |
 
 Notes:
 

@@ -16,15 +16,14 @@
     for the statements.
 
     Contents:
-    1. Halving tolerances
-    2. Finite values and outer bounds
-    3. Countable subadditivity
-    4. An outer measure
+    1. Finite values and outer bounds
+    2. Countable subadditivity
+    3. An outer measure
 
     Layer: Measure.
     Dependencies: Caratheodory, ExtendedSeries, ExtendedSup,
     ExtendedReal, OuterMeasure, IntervalLength; Numbers Linarith;
-    Analysis Sequences; Reals Axioms, Derived, Ring, Order,
+    Analysis Sequences, HalfPow; Reals Axioms, Derived, Ring, Order,
     Inequalities, Sum; Hierarchy Operations, Notations, Orders, Ring,
     Monoid, RangeSum, DiagonalSum, HPropLattice, CompleteLattice,
     Subsets, Projective; HoTT Basics, Types, Truncations,
@@ -37,7 +36,7 @@ From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Exclu
 From Quince.Hierarchy Require Import Operations Notations Orders Ring Monoid RangeSum
  DiagonalSum HPropLattice CompleteLattice Subsets OrderedSquares Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Sum.
-From Quince.Analysis Require Import Sequences.
+From Quince.Analysis Require Import Sequences HalfPow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import IntervalLength OuterMeasure ExtendedReal ExtendedSup
   ExtendedSeries Caratheodory.
@@ -47,36 +46,7 @@ Local Open Scope hierarchy_scope.
 #[local] Instance iscommutativemonoid_plus_lebesgue : IsCommutativeMonoid (A := R) plus zero
   := semiring_plus_monoid (IsSemiRing := issemiring_isring (A := R)).
 
-(** * 1. Halving tolerances *)
-
-(** [eps / 2], [eps / 4], [eps / 8], ... *)
-Fixpoint halves (eps : R) (k : nat) : R
-  := match k with O => eps / 2 | S k => halves eps k / 2 end.
-
-Example halves_one (eps : R) : halves eps 1 = eps / 2 / 2 := idpath.
-
-Lemma halves_pos (eps : R) (pe : 0 < eps) (k : nat) : 0 < halves eps k.
-Proof. induction k as [| k IH]; [exact (Rhalf_pos _ pe) | exact (Rhalf_pos _ IH)]. Qed.
-
-Lemma sum_halves (eps : R) (n : nat)
-  : sum_range (halves eps) n + (halves eps n + halves eps n) = eps.
-Proof.
-  induction n as [| n IH].
-  - refine (_ @ Rhalf_sum eps). change (0 + (eps / 2 + eps / 2) = eps / 2 + eps / 2). ring_paths.
-  - refine (_ @ IH). change (sum_range (halves eps) n + halves eps n
-                              + (halves eps n / 2 + halves eps n / 2)
-                             = sum_range (halves eps) n + (halves eps n + halves eps n)).
-    rewrite (Rhalf_sum (halves eps n)). ring_paths.
-Qed.
-
-Lemma sum_halves_le (eps : R) (pe : 0 < eps) (n : nat) : sum_range (halves eps) n ≤ eps.
-Proof.
-  pose proof (halves_pos eps pe n) as hp.
-  refine (transport (fun w => sum_range (halves eps) n ≤ w) (sum_halves eps n) _).
-  exact (Rle_plus_nonneg _ _ (Rlt_le_incl _ _ (Rplus_lt_0_compat _ _ hp hp))).
-Qed.
-
-(** * 2. Finite values and outer bounds *)
+(** * 1. Finite values and outer bounds *)
 
 Definition ennreal_finite (a : ennreal) (y : R) (hy : 0 ≤ y) (p : a ≤ fin y hy)
   : {r : R & {hr : 0 ≤ r & a = fin r hr}}
@@ -124,7 +94,7 @@ Section Subadditive.
     exact hn.
   Qed.
 
-  (** * 3. Countable subadditivity *)
+  (** * 2. Countable subadditivity *)
 
   (** Covers [I k] of the [U k], listed along [diag_pair], cover the
       union; their first [tri (S N)] lengths sum to rows of the [I k]. *)
@@ -173,7 +143,7 @@ Section Subadditive.
     exact (Rplus_le_compat _ _ _ _ (sr (S N)) (sum_halves_le eps pe (S N))).
   Qed.
 
-  (** * 4. An outer measure *)
+  (** * 3. An outer measure *)
 
   Global Instance isoutermeasure_lebesgue : IsOuterMeasure lebesgue_outer.
   Proof.

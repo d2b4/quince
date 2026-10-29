@@ -24,7 +24,7 @@
     Dependencies: Space, Compact, Metric, RealMetric, DistSet, Normal,
     Dyadic, UrysohnStages, RealSpace; Numbers Linarith; Reals Axioms, Derived,
     Ring, Order, Inequalities, Abs, Dist, Completeness; Analysis
-    IntervalCover; Hierarchy Operations, Notations, HPropLattice,
+    IntervalCover, HalfPow; Hierarchy Operations, Notations, HPropLattice,
     Subsets, DependentChoice; HoTT Basics, Types, Truncations,
     ExcludedMiddle, Spaces.Nat.Core.
 
@@ -35,7 +35,7 @@ From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets
   DependentChoice.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist Completeness.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import IntervalCover.
+From Quince.Analysis Require Import IntervalCover HalfPow.
 From Quince.Topology Require Import Space Compact Metric RealMetric DistSet Normal Dyadic
   UrysohnStages RealSpace.
 

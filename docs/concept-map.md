@@ -37,7 +37,7 @@ headers cite the hint as their route's record.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-29, when the section 12 review recorded S12-10 to S12-13. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-29, when S12-10 was fixed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -412,7 +412,7 @@ The theory of the structures whose predicates section 1 defines.
 | Tychonoff's theorem (a): finite products of compact spaces compact | present | Quince `Topology/ProductTopology` (rectangles of opens; pairs continuous under `PropResizing`), `CompactProductTop` (the tube lemma; two and finitely many factors, without choice), `ProductMetric` (the max metric's opens, so `CompactProduct.compact_prod` is a corollary); original, following Badzioch, MTH 427/527 notes (2018), 15.5–15.6 (Munkres, section 26, not read) |
 | Tychonoff's theorem (b): arbitrary products, with the axiom of choice as a hypothesis; Hausdorff products under the Boolean prime ideal theorem | present | Quince `Topology/Ultrafilter`, `UltrafilterCompact`, `PiTopology`, `Tychonoff` (`ExcludedMiddle`, `HasUltrafilters` and, unless the factors are Hausdorff, `HasTrChoice 0 I`); implies choice over ZF (Kelley, 1950); original, after Badzioch, 17.1, and nLab, "Tychonoff theorem" |
 | Urysohn's lemma (a): for metric spaces, by distance functions | present | Quince `Topology/RealContinuousMult` (products and reciprocals), `DistSet` (the distance to a subset), `MetricUrysohn` (`A = f⁻¹(0)`, `B = f⁻¹(1)`); under `ExcludedMiddle`; original, following Badzioch, 9.16–9.19, pp. 63–64 |
-| Urysohn's lemma (b): for normal spaces, by dyadic open sets | present | Quince `Topology/Normal` (`IsNormal` through opens, `separates`, `normal_interpolate`, `isnormal_metric`), `Dyadic`, `UrysohnStages` (dyadic stages by dependent choice on `nat * dyadic_stage X`), `Urysohn` (`urysohn`, `f` the infimum of the stages' dyadics); under `ExcludedMiddle`; original, following Badzioch, 10.1–10.3, pp. 66–68 (Munkres, section 33, not read) |
+| Urysohn's lemma (b): for normal spaces, by dyadic open sets | present | Quince `Topology/Normal` (`IsNormal` through opens, `separates`, `normal_interpolate`, `isnormal_metric`), `Dyadic` (over `Analysis/HalfPow`), `UrysohnStages` (dyadic stages by dependent choice on `nat * dyadic_stage X`), `Urysohn` (`urysohn`, `f` the infimum of the stages' dyadics); under `ExcludedMiddle`; original, following Badzioch, 10.1–10.3, pp. 66–68 (Munkres, section 33, not read) |
 | The Tietze extension theorem (a): bounded, `f : A -> [-1, 1]` on a closed subset of a normal space | present | Quince `Topology/Subspace` (by neighbourhoods; `PropResizing`), `RealSpace` (real functions on any space), `TietzeStep` (11.7), `Tietze` (`tietze_bounded`, dependent choice on `nat * (X -> R)`); under `ExcludedMiddle`; original, following Badzioch, 11.1, 11.6, 11.7, pp. 71–73 (Munkres, section 35, not read) |
 | The Tietze extension theorem (b): unbounded, `f : A -> R` | present | Quince `Topology/RealSpaceMult` (products and quotients on any space), `TietzeUnbounded` (`squash t = t / (1 + \|t\|)`, `tietze`); hypotheses as (a); original, following Badzioch, 11.8, p. 73 |
 | Stone's representation theorem (a): the Stone space of a Boolean algebra, Hausdorff; with the Boolean prime ideal theorem as a hypothesis, `a ↦ â` injective and the space compact | present | Quince `Hierarchy/LatticeHom` (`HasPrimeFilters`, shared with section 27's Hahn–Banach (b)), `Topology/Stone`; under `ExcludedMiddle`; original, following Gehrke and van Gool, *Topological Duality for Distributive Lattices*, arXiv:2203.03286v5, 3.9, 3.10, 3.40, 3.41 |
@@ -850,28 +850,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 Found by the fourth section 12 review (2026-10-29).
 
-- **S12-10. The sequence `1 / 2^n` is defined three times.**
-  `Topology/Dyadic`'s `half_pow n` (`half_pow (S n) = half_pow n / 2`,
-  with `half_pow_pos`, `half_pow_INR` and `half_pow_small`, some `n`
-  with `half_pow n < e`), `Measure/LebesgueOuter`'s `halves eps k`
-  (`eps / 2^(k+1)` by the same recursion, with `halves_pos`,
-  `sum_halves` and `sum_halves_le`) and `Measure/SigmaFiniteWeight`'s
-  `sf_half k` (`/ pow 2 (S k)`, with its own `pow_two_pos`, `sf_half_pos`,
-  `sf_half_sum`, `sf_half_sum_nonneg` and `sf_half_sum_le`) are one
-  sequence, and the partial sums `sum_{k<n} eps / 2^(k+1) ≤ eps` are
-  proved twice, `sf_half_sum_le` being `sum_halves_le` at `eps = 1`.
-  Fixing it gains one halving sequence with one set of lemmas
-  for every later `eps / 2^k` argument. Builds on it: `Topology/UrysohnStages`,
-  `Urysohn`, `Measure/HahnKolmogorov` and `SigmaFiniteWeight`'s
-  `sf_const`. Fix: a new `Reals/HalfPow` (imports `Reals/` and
-  `Hierarchy/RangeSum` only) takes `half_pow`, `half_pow_pos`,
-  `half_pow_INR`, `half_pow_small` and the sum `sum_range (fun k =>
-  half_pow (S k)) n + half_pow n = 1` with its bound; `halves eps k`
-  becomes `eps * half_pow (S k)` and `sf_half k` becomes
-  `half_pow (S k)`, keeping both names for their uses, and `pow_two_pos`,
-  `sf_half_sum` and the proofs of `sum_halves_le`, `sf_half_sum_le` come
-  from the new module.
-
 - **S12-11. Doubling on `nat` is defined twice.** `Topology/Dyadic`'s
   `double` is `Numbers/BinNat`'s `nat_double`, the same `Fixpoint`, and
   its `pow2 n` (`double_iter n 1`) is the kernel's `nat_pow 2 n`.
@@ -918,6 +896,17 @@ Found by the fourth section 12 review (2026-10-29).
   Connectedness (a) row and add an absent row, Connectedness (c),
   "products of connected spaces connected", after Connectedness (b),
   with the Mathlib `Topology.Connected.Basic` shape as its source.
+
+S12-10, a finding of the fourth review of section 12 (2026-10-29), was
+fixed on 2026-10-29: `Analysis/HalfPow` holds the halving sequence
+`half_pow` with `half_pow_pos`, `half_pow_INR` and `half_pow_small`
+(moved from `Topology/Dyadic`), `half_pow_halves`, `half_pow_inv`
+(`half_pow n = / pow 2 n`), the partial sums `half_pow_sum` and
+`half_pow_sum_le`, and `halves` with `halves_pos`, `sum_halves` and
+`sum_halves_le` (moved from `Measure/LebesgueOuter`). `halves eps k` is
+now `eps * half_pow (S k)` and `SigmaFiniteWeight`'s `sf_half k` is
+`half_pow (S k)`; `SigmaFiniteWeight`'s `pow_two_pos` is deleted, and
+its sum lemmas keep their statements, proved from `HalfPow`.
 
 S11-14, a finding of the fifth review of section 11 (2026-10-29), was
 fixed on 2026-10-29: the two files over the line guideline are split.
