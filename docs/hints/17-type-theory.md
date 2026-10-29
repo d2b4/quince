@@ -771,6 +771,21 @@ the tube and cap along the paths `cpsh_ob (hs_mor f X.1) (m; id) =
 cpsh_ob X.1 (m; f)` of codes; uniformity is `X.2`'s at `cube_lift h`,
 with `x`'s naturality relating `X` for the restricted line.
 
+**(d2) landed** the same day as `TypeTheory/FibDecodeComp` and
+`FibDecode`, by that route: `fib_comp` moves the problem along
+`fib_line_point : genel_push (pt X) (id_line _) = x` and composes in
+`fib_point_kan X`, `X.2` moved along `fib_el_point : E[pt X] = X.1`.
+`fib_comp_uniform` goes through values (`elv`): `kan_transport_elv`
+strips the moved structure, `fib_point_comp_elv` replaces the
+restricted point by `fib_mor (cube_lift h) X` (a path `Q` from `xn`),
+whose structure is `kan_subst` and so `X.2` on the line
+`genel_restrict (cube_lift h) (id_line _)`, and `kan_comp_uniform` of
+`fib_point_kan X` closes it. Give `elv_pfam_code` and `elv_pfam_line`
+their family explicitly when it sits under `pfam_pull`; with holes
+unification picks the wrong line. For (d3), `⌜A⌝ρ` is `(A[pt ρ];
+kan_subst (pt ρ) A K)`, and `El ⌜A⌝ = A` with Kan structures is a
+comparison of values by the same lemmas.
+
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et

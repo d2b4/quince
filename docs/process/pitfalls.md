@@ -89,6 +89,11 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Notations
 
+- 2026-10-29: an abbreviation `Local Notation f := (M.f U0 El0)`, used
+  to call a split-off file's declarations without their section
+  arguments, works applied (`f x xn ...`, implicit arguments still
+  inserted) but not under `@`: `@f n` read `n` as the next explicit
+  argument. Write `@M.f _ U0 El0 n` there (`TypeTheory/FibDecode`).
 - 2026-10-29: `*)` ends a comment wherever it appears, so a header
   writing a point as `[(ρ, *)]` closes the comment early and the build
   fails with "Syntax error: illegal begin of vernac" at that line.
