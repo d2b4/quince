@@ -383,6 +383,12 @@ entry when the tool is fixed so that the trap is gone.
   their first components are both `g0`: pass `_` for the arrow equation
   and close the goal with `1: reflexivity` after the `refine`
   (`GlueEquivFam`, `GlueEquivLift`, 2026-10-29).
+- `GlueIcom`'s `ic_wg`, a `weak_glue` applied to `GlueEquivFam`'s
+  `ge_t` and `ge_tube` at the end of a line, takes 31 s to elaborate
+  (`rocq compile -time`); defining `ge_t` and `ge_tube` there first as
+  constants of their own took 47 s and 54 s more. Keep such an
+  application in one definition and refer to the constant afterwards
+  (2026-10-29).
 
 ## Instance search
 

@@ -681,6 +681,28 @@ map of the face through `dim_inst`. Its tube and cap laws are `weak_glue_g` on t
 two parts of `ψ`. (c3c) then combines `weak_glue_uniform`,
 `ge_t_uniform`, `ge_tube_uniform` and `kan_comp_uniform`.
 
+**(c3b) landed** the same day as `TypeTheory/GlueIcomProblem`
+(`eq_face_holds`, `end_tube_holds`, `ic_comp`, `ic_b`, `ic_u`, `ic_v`,
+`ic_g`, `ic_gb`) and `GlueIcom` (`ic_wg`, `ic_wg_g`, `icom_val`,
+`icom_mor`, `icom`, `icom_tube`, `icom_cap`), by the route above; `b'`
+is the composite itself read at the end, as `KanStr` composes from `r`
+to `r'` directly. For (c3c): build `KanStr (glue_ty w)` with
+`kan_comp := icom w K E`, `kan_comp_tube := icom_tube`, `kan_comp_cap
+:= icom_cap`; uniformity is `icom`'s values at the restricted problem
+(`tube_restrict h u`, `cap_restrict h v`, line `genel_restrict
+(cube_lift h) x`) equal to its values at the lifted maps. Reduce it by
+`elv` to `ic_wg` at the end: `weak_glue_uniform` with `hb` from
+`kan_comp_uniform` (through `kan_comp_elv`, as `wg_base_uniform` does),
+`hg` from `pfam_join_elv`, `ht` from `ge_t_uniform` and `hω` from
+`ge_tube_uniform`. The two ends differ: the restricted end is `x ∘
+lift h ∘ ⟨r'h/z⟩`, the restriction of `x ∘ ⟨r'/z⟩` along `h` by
+`dim_inst_lift_subst`, so the restricted inputs live at a line only
+pointwise equal to `genel_restrict h xe`; `weak_glue_uniform` and
+`ge_t_uniform` want exactly `genel_restrict h xe`, so first prove
+congruence forms at pointwise equal lines (as `GlueEquivCongr` does for
+`EquivStr`), or move the problem along the path of lines. `ic_wg` takes
+31 s to elaborate; mention it, not its unfolding, in statements.
+
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et
