@@ -607,6 +607,13 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Other tactics
 
+- In `pdef_pbind h (pdef_pbind h' (pdef_pret _))` over a `pbind`
+  whose continuation is an evar, the `_` of `pdef_pret` was solved by
+  the last value in scope (a type `B`), not by the value the
+  continuation returns, and the term failed with "cannot unify ... and
+  SCtx M". Give `pdef_pret` its value, and give a helper the raw syntax
+  it is about explicitly (`pdef_ty_sub A γ`), since a value of `pret`
+  does not determine it (2026-10-28, `TypeTheory/CwFSound`).
 - Passing a hypothesis `hω : ~ E δ ω`, with `E` a definition that
   unfolds to a lemma's event at its parameters, straight to that lemma
   in `pose proof (lemma ... ω hω ...)` did not finish within 45

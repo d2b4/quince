@@ -388,6 +388,30 @@ telescope is `sext t A` or `sempty M`, as the Examples there show.
 Where unification fails on a nested `pdef_pbind`, give the proof of
 definedness as a tuple, as `pdef_int_sub_bang_id` does.
 
+(e3c2c) landed 2026-10-28 as `TypeTheory/CwFSound` and `CwFSoundSub`.
+A mutual `Fixpoint` over the judgments must cover every constructor,
+so the batch proves one closure lemma per cwf rule, `sound_<rule>`
+(`sound_ce_ext`, `sound_te_comp`, `sound_se_pair_eta`,
+`sound_me_q_pair`, ...), from the soundness of the premises, and
+(e3c2d) adds the type formers' and assembles the theorem: each
+constructor of `CtxEq`, `TyEq`, `SubEq`, `TmEq` maps to its
+`sound_<rule>` applied to the recursive calls. The statements are
+`SCtxEq`, `STyEq`, `SSubEq`, `STmEq` (a telescope with `PDef` of
+the context, then `TyAt`, `SubAt` or `TmAt` there); `ty_at`, `sub_at`
+and `tm_at` move a statement to any telescope its context is defined
+as, and do not compute (they transport along `pdef_unique`). The
+value helpers `pdef_ctx_ext`, `pdef_ctx_ext_inv`, `pdef_ty_sub`,
+`pdef_sub_comp`, `pdef_tm_sub`, `pdef_pcheck_along` and `pdef_sub_pair`
+take the raw syntax explicitly; `sound_pair_parts` unpacks the
+premises of `⟨γ, a⟩_A` with `z.1 = B[f]`. For (e3c2d): the rules of
+`te_pi_sub`, `te_sig_sub`, `me_lam_sub` and `me_pair_sub` need the
+value of `rs_weak γ A` at `sext t (B[f])` to be `CwFWeaken`'s
+`cwf_weaken f B`, and `me_pair`, `me_snd` and the Σ β rules that of
+`rs_inst Γ a A` to be `cwf_inst`, each up to the transport in
+`pdef_sub_pair`; prove these two first. If one batch cannot hold all,
+split as (e3c2d1) unit, identity and Π, and (e3c2d2) Σ and the
+theorem.
+
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),
 pp. 40–41 (text); the statements typechecked at `05b6a89`.
