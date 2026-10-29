@@ -334,6 +334,24 @@ filler's own naturality. Bind each presheaf of these files as an
 argument: declared by `Context`, every statement mentioning two of them
 took about 5 s (pitfalls, "Universes").
 
+**(d4b) split** the same day into (d4b1), the line of a generalised
+element and partial coercion, and (d4b2), steps (1)–(3) above, since
+the tube of `Q` on `ψ ∧ j = 0` is the coercion of the partial `a`,
+which no single composite gives (its cap would be partial). **(d4b1)
+landed** as `TypeTheory/LineGenEl` (`dim_lastof`, `dim_inst_lastof`,
+`cl_genel`, `isnaturalel_cl_genel`, `cl_genel_restrict`,
+`cl_genel_point`) and `CoePartial` (`elv_kan_coe_same`,
+`elv_kan_coe_point`, `pcoe_at_natural`, `pcoe`, `pcoe_end`,
+`pcoe_restrict`), with `CoeMap.kan_coe_point_natural`, the naturality
+of coercion at a point for any ends. For (d4b2): the composites of `ω̃`
+are in `cl_kan E ρ'` over `wk x`; `Q` is over the line `cl_genel ℓ (wk
+x)` at `[n + 2]` (base `[n + 1]` with `j`, last name `i`), with tube
+`pcoe` of `pfam_restrict (cube_wk n) a` on `ψ wk`, cut to `j = 0` by
+`pfam_mono`, and its cap `ω̃` moved to the face `i = ρ'` along
+`dim_lastof`: on that face the points of `cl_genel` differ from those
+of `E(ρ')` over `wk x` only in the last coordinate, so values move by
+`transport` along a path of dimension terms, compared through `elv`.
+
 **Checked against.** Altenkirch, Hofmann and Streicher (1995), p. 1
 (rendered); Fiore (2002), pp. 1, 9, 10 (rendered; its text layer
 does not extract); Coquand, arXiv 1810.09367v1, pp. 5–7 (text, source
@@ -863,6 +881,24 @@ I`, because (d5) needs the line `f ↦ cube_lift f` from `y[n], φ` to
 filler's own naturality. Bind each presheaf of these files as an
 argument: declared by `Context`, every statement mentioning two of them
 took about 5 s (pitfalls, "Universes").
+
+**(d4b) split** the same day into (d4b1), the line of a generalised
+element and partial coercion, and (d4b2), steps (1)–(3) above, since
+the tube of `Q` on `ψ ∧ j = 0` is the coercion of the partial `a`,
+which no single composite gives (its cap would be partial). **(d4b1)
+landed** as `TypeTheory/LineGenEl` (`dim_lastof`, `dim_inst_lastof`,
+`cl_genel`, `isnaturalel_cl_genel`, `cl_genel_restrict`,
+`cl_genel_point`) and `CoePartial` (`elv_kan_coe_same`,
+`elv_kan_coe_point`, `pcoe_at_natural`, `pcoe`, `pcoe_end`,
+`pcoe_restrict`), with `CoeMap.kan_coe_point_natural`, the naturality
+of coercion at a point for any ends. For (d4b2): the composites of `ω̃`
+are in `cl_kan E ρ'` over `wk x`; `Q` is over the line `cl_genel ℓ (wk
+x)` at `[n + 2]` (base `[n + 1]` with `j`, last name `i`), with tube
+`pcoe` of `pfam_restrict (cube_wk n) a` on `ψ wk`, cut to `j = 0` by
+`pfam_mono`, and its cap `ω̃` moved to the face `i = ρ'` along
+`dim_lastof`: on that face the points of `cl_genel` differ from those
+of `E(ρ')` over `wk x` only in the last coordinate, so values move by
+`transport` along a path of dimension terms, compared through `elv`.
 
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the

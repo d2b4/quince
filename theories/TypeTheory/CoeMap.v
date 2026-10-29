@@ -16,7 +16,7 @@
 
     Contents:
     1. Coercion along lines with the same points
-    2. Coercion at a point and its naturality
+    2. Coercion at a point and its naturality, for any ends
     3. The natural map
 
     Layer: TypeTheory.
@@ -57,7 +57,7 @@ Section CoeMap.
     exact (ap (fun z => elv ((kan_coe_fill K x xn s v).1 m f z)) (path_ishprop u u')).
   Qed.
 
-  (** * 2. Coercion at a point and its naturality *)
+  (** * 2. Coercion at a point and its naturality, for any ends *)
 
   (** [u] moved along [ℓ γ] from [ρ γ] to [ρ' γ]. *)
   Definition coe_at {Γ Δ : Psh} (ℓ : CtxLine Γ Δ) {E : CodePsh U El (elements Δ)}
@@ -74,6 +74,48 @@ Section CoeMap.
     : coe_at ℓ K ρ ρ n γ u = u
     := kan_coe_fill_end K _ _ _ u idpath.
 
+  (** Coercion along a line [P] from [s] to [s'], then restricted along
+      [h], is coercion along [P] restricted, from [s h] to [s' h]. *)
+  Lemma kan_coe_point_natural {Δ : Psh} {E : CodePsh U El (elements Δ)} (K : KanStr E)
+    {k n : nat} (h : hom (cube k) (cube n)) (P : Δ (cube (S n))) (P1 : Δ (cube (S k)))
+    (eP : P1 = @fmor _ _ Δ _ _ (cube_lift h) P) {s s' : dim_term n} {s1 s1' : dim_term k}
+    (es : s1 = dim_subst s h) (es' : s1' = dim_subst s' h)
+    (u : El (cpsh_ob E (cube n; @fmor _ _ Δ _ _ (dim_inst n s) P)))
+    (e : @fmor _ _ Δ (cube n) (cube k) h (@fmor _ _ Δ _ _ (dim_inst n s) P)
+         = @fmor _ _ Δ _ _ (dim_inst k s1) P1)
+    (e' : @fmor _ _ Δ (cube n) (cube k) h (@fmor _ _ Δ _ _ (dim_inst n s') P)
+          = @fmor _ _ Δ _ _ (dim_inst k s1') P1)
+    : kan_coe K (genel_point P1) (isnaturalel_point P1) s1
+        (cpsh_mor E (a := (cube n; _)) (b := (cube k; _)) (h; e) u) s1'
+      = cpsh_mor E (a := (cube n; _)) (b := (cube k; _)) (h; e')
+          (kan_coe K (genel_point P) (isnaturalel_point P) s u s').
+  Proof.
+    apply elv_inj. unfold kan_coe.
+    pose (e2 := isnaturalel_point P (cube n) (cube k) h (dim_inst n s)
+                @ ap (genel_point P (cube k)) (dim_inst_restrict h s)).
+    pose (v2 := cpsh_mor E (a := (cube n; _)) (b := (cube k; _)) (h; e2) u).
+    (* The restricted point's line is the line restricted. *)
+    refine (kan_coe_fill_elv K (isnaturalel_point _)
+              (isnaturalel_restrict (cube_lift h) (isnaturalel_point P)) _
+              es _ v2 _ _ _ idpath idpath @ _).
+    - intros m f. unfold genel_restrict, genel_point.
+      refine (ap (@fmor _ _ Δ _ _ f) eP @ _).
+      exact (isnaturalel_point P _ _ f (cube_lift h)).
+    - exact (elv_cpsh_mor E idpath (e^ @ e2) (h; e) (h; e2) idpath idpath).
+    - (* Uniformity, then the filler's naturality at the end [s']. *)
+      refine (ap elv (kan_coe_fill_uniform K h (genel_point P) (isnaturalel_point P)
+                        s u v2 e2 idpath (cube k) (dim_inst k s1') idpath idpath) @ _).
+      refine (elv_pfam (kan_coe_fill K (genel_point P) (isnaturalel_point P) s u)
+                (f' := cat_comp h (dim_inst n s'))
+                (ap (fun r => cat_comp (dim_inst k r) (cube_lift h)) es'
+                 @ (dim_inst_restrict h s')^) idpath idpath @ _).
+      pose (e3 := isnaturalel_point P (cube n) (cube k) h (dim_inst n s')).
+      refine (ap elv ((kan_coe_fill K (genel_point P) (isnaturalel_point P) s u).2
+                        (cube n) (cube k) h (dim_inst n s') _ idpath idpath e3
+                        idpath)^ @ _).
+      exact (elv_cpsh_mor E idpath (e3^ @ e') (h; e3) (h; e') idpath idpath).
+  Qed.
+
   Lemma coe_at_natural {Γ Δ : Psh} (ℓ : CtxLine Γ Δ) {E : CodePsh U El (elements Δ)}
     (K : KanStr E) (ρ ρ' : DimEnd Γ) {k n : nat} (h : hom (cube k) (cube n))
     (γ : Γ (cube n)) (u : El (cpsh_ob E (cube n; cl_end_at ℓ ρ n γ)))
@@ -85,32 +127,8 @@ Section CoeMap.
         (cpsh_mor E (a := (cube n; _)) (b := (cube k; _)) (h; e) u)
       = cpsh_mor E (a := (cube n; _)) (b := (cube k; _)) (h; e') (coe_at ℓ K ρ ρ' n γ u).
   Proof.
-    apply elv_inj. unfold coe_at, kan_coe.
-    pose (P := cl_at ℓ n γ).
-    pose (e2 := isnaturalel_point P (cube n) (cube k) h (dim_inst n (de_at ρ n γ))
-                @ ap (genel_point P (cube k)) (dim_inst_restrict h (de_at ρ n γ))).
-    pose (v2 := cpsh_mor E (a := (cube n; _)) (b := (cube k; _)) (h; e2) u).
-    (* The restricted point's line is the line restricted. *)
-    refine (kan_coe_fill_elv K (isnaturalel_point _)
-              (isnaturalel_restrict (cube_lift h) (isnaturalel_point P)) _
-              (de_natural ρ h γ) _ v2 _ _ _ idpath idpath @ _).
-    - intros m f. unfold genel_restrict, genel_point.
-      refine (ap (@fmor _ _ Δ _ _ f) (cl_natural ℓ h γ) @ _).
-      exact (isnaturalel_point P _ _ f (cube_lift h)).
-    - exact (elv_cpsh_mor E idpath (e^ @ e2) (h; e) (h; e2) idpath idpath).
-    - (* Uniformity, then the filler's naturality at the end [ρ']. *)
-      refine (ap elv (kan_coe_fill_uniform K h (genel_point P) (isnaturalel_point P)
-                        (de_at ρ n γ) u v2 e2 idpath (cube k) (dim_inst k (de_at ρ' k _))
-                        idpath idpath) @ _).
-      refine (elv_pfam (kan_coe_fill K (genel_point P) (isnaturalel_point P) (de_at ρ n γ) u)
-                (f' := cat_comp h (dim_inst n (de_at ρ' n γ)))
-                (ap (fun r => cat_comp (dim_inst k r) (cube_lift h)) (de_natural ρ' h γ)
-                 @ (dim_inst_restrict h (de_at ρ' n γ))^) idpath idpath @ _).
-      pose (e3 := isnaturalel_point P (cube n) (cube k) h (dim_inst n (de_at ρ' n γ))).
-      refine (ap elv ((kan_coe_fill K (genel_point P) (isnaturalel_point P) (de_at ρ n γ) u).2
-                        (cube n) (cube k) h (dim_inst n (de_at ρ' n γ)) _ idpath idpath e3
-                        idpath)^ @ _).
-      exact (elv_cpsh_mor E idpath (e3^ @ e') (h; e3) (h; e') idpath idpath).
+    exact (kan_coe_point_natural K h (cl_at ℓ n γ) (cl_at ℓ k _) (cl_natural ℓ h γ)
+             (de_natural ρ h γ) (de_natural ρ' h γ) u e e').
   Qed.
 
   (** The same, at any point equal to the restricted one. *)
@@ -154,6 +172,7 @@ End CoeMap.
 
 Arguments kan_coe_fill_elv {_ U El Θ C} K {n x x'} xn xn' p {s s'} es v v' ev m f u u'.
 Arguments coe_at {_ U El Γ Δ} ℓ {E} K ρ ρ' n γ u.
+Arguments kan_coe_point_natural {_ U El Δ E} K {k n} h P P1 eP {s s' s1 s1'} es es' u e e'.
 Arguments coe_at_natural {_ U El Γ Δ} ℓ {E} K ρ ρ' {k n} h γ u e e'.
 Arguments coe_at_natural_at {_ U El Γ Δ} ℓ {E} K ρ ρ' {k n} h γ δ p u e e'.
 Arguments coe_map {_ U El Γ Δ} ℓ {E} K ρ ρ'.
