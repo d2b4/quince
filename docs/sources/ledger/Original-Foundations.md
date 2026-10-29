@@ -210,6 +210,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CwFTermAgreeUnitId.v` | original over `CwFTermAgree`, `CwFMorAgreeUnitId` and `CwFTermUnitId` [197] |
 | `theories/TypeTheory/CwFTermAgreePi.v` | original over `CwFTermAgree`, `CwFMorAgreePi` and `CwFTermLam` [197] |
 | `theories/TypeTheory/CwFTermAgreeSigma.v` | original over `CwFTermAgree`, `CwFMorAgreeSigma` and `CwFTermProj` [197] |
+| `theories/TypeTheory/CwFTermAgreeCtx.v` | original over `CwFTermAgree` and `CwFCalculusBoundary` [198] |
+| `theories/TypeTheory/CwFTermUnique.v` | original over `CwFTermAgreeSub`, `CwFTermAgreeUnitId`, `CwFTermAgreePi`, `CwFTermAgreeSigma` and `CwFTermAgreeCtx`, mirroring `CwFSoundness` [198] |
+| `theories/TypeTheory/CwFTermInitial.v` | original over `CwFTermUnique`, `CwFTermMorUnitId`, `CwFTermMorPi` and `CwFTermMorSigma` [198] |
 | `theories/TypeTheory/PresheafTypes.v` | original over `Categories/Presheaf` and `Elements` [116] |
 | `theories/TypeTheory/PresheafTerms.v` | original over `PresheafTypes` [117] |
 | `theories/TypeTheory/PresheafCwF.v` | original over `CwF` and `PresheafTerms` [118] |
@@ -488,3 +491,4 @@ Notes:
 195. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43, as note 194; here the agreement of two strict morphisms closed under the unit, identity, Π and Σ types and their terms, for morphisms preserving those structures in the sense of notes 191 to 193; `fst` and `snd` agree because pairing is injective; 2026-10-28)
 196. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43, as note 194; here agreement of two strict morphisms from the term model at raw members of classes, the motives of the induction over the judgments, moved along derivable equalities and closed under the operations of a cwf and the base type; 2026-10-28)
 197. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43, as note 194; here the agreement at members of note 196 closed under the unit, identity, Π and Σ types and their terms, for morphisms preserving the term model's structures; 2026-10-28)
+198. (Castellan, Clairambault and Dybjer, arXiv 1904.00827v2, Theorem 10, p. 43, as note 194; here the uniqueness half, up to agreement: two strict morphisms from the term model preserving the structures agree at every class of contexts, types, substitutions and terms, by one mutual induction over the judgments whose context motive carries the agreement of every type in the context; every such morphism agrees with `term_cwf_mor`; a path of strict morphisms is row (e3c3c4); 2026-10-28)

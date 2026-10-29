@@ -560,26 +560,30 @@ containing `Γ · A` is given: `cin_ext_inv` inverts it under
 `ctx_ext_wf_ty (ty_eq_ctx dB)`, so no lemma takes `Γ ⊢ A`. In
 `agree_tm_at_pair`, give `agree_pair` its pair `(x := x)`.
 
-For (e3c3c3c), the context part of every motive must carry the
-agreement of each type in the context, not only `AgreeCtxAt`: the
-premises of `me_unlam` (`Γ · A ⊢ B = B'`, `Γ ⊢ c = c' : Π(A, B)`) give
-no `AgreeTyAt Γ A` otherwise, and comprehension is not injective on
-types. Define it by recursion on the raw context (`1` gives `Unit`,
-`Γ · A` gives the predicate at `Γ` and `AgreeTyAt Γ A`), prove that it
-gives `AgreeCtxAt` by `agree_ctx_at_one` and `agree_ctx_at_ext`, and
-that it moves along `CtxEq` by `ctx_eq_head` (and `ctx_one_ne_ext`).
-The motives are that predicate at `Γ` for `CtxEq Γ Γ'`, with
-`AgreeTyAt Γ A` for `TyEq Γ A A'`, with `AgreeSubAt Δ γ Γ` (and the
-predicate at both ends) for substitutions and with `AgreeTmAt Γ a A`
-for terms, on the left side only: symmetry and the right sides come from the moves along the
-derivation itself, and the wf premises of the operator lemmas from
-`CwFCalculusBoundary` (`ty_eq_wf_l`, `sub_eq_wf_l`, `tm_eq_wf_l`,
-`tm_eq_ty`). A conversion rule whose right side is a premise's left side
-(`me_pi_beta`, `me_pi_eta`, `me_sig_eta`, `me_sig_fst_beta`, `te_id`
-and the like) moves that premise's agreement along the derivation
-itself (`agree_tm_at_eq (me_sym d)`); the others use the operator
-lemma of their left side's head. `term_cwf_mor` meets the hypotheses by
-`term_cwf_mor_base`, `_unit`, `_id`, `_pi` and `_sigma`.
+(e3c3c3c) landed 2026-10-28 as `TypeTheory/CwFTermAgreeCtx`
+(`AgreeCtxAll`, by recursion on the raw context: `1` gives `Unit`,
+`Γ · A` the predicate at `Γ` and `AgreeTyAt Γ A`; `agree_ctx_all_at`,
+`agree_ctx_all_eq` by `ctx_ext_inv` and `ctx_one_ne_ext`),
+`CwFTermUnique` (the mutual `Fixpoint` `uniq_ctx`, `uniq_ty`,
+`uniq_sub`, `uniq_tm`, whose motives pair `AgreeCtxAll` of each context
+with the agreement at the left side; `term_cwf_mor_agree`, every class
+by `pin_exists`, `tty_rep`, `tsub_rep`, `ttm_rep`) and `CwFTermInitial`
+(`term_cwf_mor_unique`). The context motive must carry each type's
+agreement: `me_unlam`'s premises give no `AgreeTyAt Γ A` otherwise.
+Because `AgreeCtxAll (Γ · A)` is `AgreeCtxAll Γ * AgreeTyAt Γ A` by
+computation, `let '((hΓ, hA), hB) := uniq_ty d1` reads both off a
+premise `Γ · A ⊢ B`, and `ce_ext` is `uniq_ty` of its type premise. The
+conversion rules whose right side is a premise's (`me_id`, `me_q_pair`,
+`me_comp`, the β and η rules, `se_p_pair`, `te_unit_sub`) move that
+agreement along `me_sym` of the rule itself.
+
+For (e3c3c4), turn the agreement of `term_cwf_mor_agree` into a path
+`G1 = G2` of `CwFMor`s: the functor part by `path_functor` of
+`Categories/FunctorPath` (its `q` from `AgreeSub`), then `cm_ty` and
+`cm_tm` along it from `AgreeTy` and `AgreeTot`; the remaining fields are
+paths in sets. Then the structure-preserving morphisms from the term
+model form a contractible type, centred at `term_cwf_mor`, provided each
+`Preserves…` is a proposition (`PreservesBase` is a path in a set).
 
 **Checked against.** Castellan, Clairambault and Dybjer, arXiv
 1904.00827v2, pp. 34–44 (text) and the rendered p. 43; Hofmann (1997),
