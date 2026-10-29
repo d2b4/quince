@@ -1565,7 +1565,14 @@ point weakened to `[c + 1]`, `line_at` and `line_end`, `line_el_mor`
 with `line_end_mor`, the fibre `path_fib` and its code `path_code` over a
 hypothesis `pathc`, `path_act`, `psh_path_ty s a0 a1` over any
 `s : Δ -> Γ` and terms of `A[s]`, `psh_path_ty_subst`, and the instance
-`psh_path_aa` over `Γ.A.A`) and (e2) its Kan structure. For (e2): compose
+`psh_path_aa` over `Γ.A.A`) and (e2) its Kan structure, split 2026-10-29 into (e2a) the
+join and the problem (landed 2026-10-29 as `TypeTheory/KanJoin`,
+`pfam_join` with `pagree_join_l`, `pagree_join_r`, `pagree_join` and
+`pagree_sym`; `KanPathRead`, `path_at`, `path_at_end`, `path_read`,
+`pfam_term`, `path_end`, `pagree_end_read`, `pagree_ends`; and
+`KanPathProblem`, `path_line`, `path_cof`, `path_ends`, `path_tube`,
+`path_cap`, `path_agree`, `path_point` with `path_point_line`) and (e2b)
+the composite and `kan_path`. For (e2): compose
 in `A` at dimension `n + 1`, the names `(old, j, z)` of `[n + 2]` with the
 path name `j` the penultimate one, over the line `s ∘ x` restricted along
 `π := cube_lift (cube_wk n)` (which forgets `j`), from `dim_subst r
@@ -1579,8 +1586,17 @@ cap is the cap's path read the same way. The composite's path at `f`
 in the face `z = r'` is its value at `cube_lift f` followed by the swap
 of the last two names of `[n + 2]`, whose composite with `π` is
 `cube_wk · f`, moved to `line_el`. Its ends are the tube's values on
-`j = 0` and `j = 1`. (e2) may need two batches: the join and the
-problem, then the composite and `kan_path`; (f) the Orton–Pitts axioms checked,
+`j = 0` and `j = 1`. For (e2b): the composite `kan_comp K (path_line x)
+(isnaturalel_path_line s x xn) (dim_subst r (cube_wk n)) (dim_subst r'
+(cube_wk n)) (path_cof φ) (path_tube ...) (path_cap ...) (path_agree ...)`
+at `path_point f` lies over `s (x (cube_wk · f))` (`path_point_line`),
+which `xn` and the naturality of `s` move to `(line_el (m; s (x f))).2`;
+its ends are the composite at `path_point f` followed by
+`⟨id, b⟩`, a map where `j = b`, so `kan_comp_tube` and `path_ends` give
+`a0` and `a1`. The problem restricted along `h` is (e2a)'s problem
+restricted along `cube_lift h` up to the line
+(`cube_lift (cube_lift h) · π = π · cube_lift h`), so uniformity is
+`kan_comp_uniform` with `kan_comp_shift`, as for Σ; (f) the Orton–Pitts axioms checked,
 ax1 through cosiftedness (one batch).
 
 **Checked against.** Bezem, Coquand and Huber (2014), pp. 109–120

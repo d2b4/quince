@@ -890,3 +890,15 @@ entry when the tool is fixed so that the trap is gone.
   and give the restricted problem (`genel_restrict (cube_lift h) x`,
   `tube_restrict h t`, ...) to `lemma` explicitly; the proof hole of
   `t.2` is then solved (2026-10-29, `TypeTheory/KanPi`).
+- `apply pagree_join` (or `refine (pagree_join _ _ _ _ _)`) fails on a
+  goal `PAgree t u` whose `t` was defined as a join but typed on a sieve
+  only convertible to the join's (`ds_pull (ds_or φ ψ) h` against
+  `ds_or (ds_pull φ h) (ds_pull ψ h)`): unification does not unfold the
+  sieve. Apply the agreement to points, `intros m f h h'; exact
+  (pagree_join _ _ _ a b m f h h')`. The same goes for a `pagree_mono`
+  whose inclusion is a proof inside another definition: state the
+  agreement as a lemma on that definition, as `KanPathProblem`'s
+  `pagree_end_tube` does (2026-10-29, `TypeTheory/KanPathProblem`).
+- A sieve variable named `S` in a binder shadows the successor, so a
+  later `cube (S (S n))` in the same binder list fails with "Illegal
+  application"; name it `T` (2026-10-29, `TypeTheory/KanPathProblem`).
