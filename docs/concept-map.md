@@ -37,7 +37,7 @@ headers cite the hint as their route's record.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-29, when S12-11 was fixed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-29, when S12-12 was fixed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -850,24 +850,6 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
 
 Found by the fourth section 12 review (2026-10-29).
 
-- **S12-12. "Infinitely often" is defined twice and written out once
-  more.** `Topology/CompleteTotallyBounded`'s `infinitely T` and
-  `Probability/Oscillation`'s `often P` are both `forall N, merely {n &
-  (N <= n) * P n}`, and `Analysis/MonotoneSubsequence` writes the same
-  formula for its peaks in the section hypothesis `hp` and in the
-  proof of `monotone_subsequence`. `CompleteTotallyBounded` is also over the line
-  guideline (256 lines), and its section 1 (`infinitely` and the infinite
-  pigeonhole `first_infinite`) is a subject of its own. Fixing it gains
-  one notion with its pigeonhole for every Bolzano-Weierstrass style
-  argument. Builds on it: `Topology/CompleteTotallyBounded`'s stages,
-  `Probability/Oscillation`, `UpcrossingCount` and the martingale
-  convergence theorem, `Analysis/MonotoneSubsequence`. Fix: a new module
-  below `Analysis/`, `Topology/` and `Probability/` (in `Hierarchy/` or
-  `Combinatorics/`) takes `infinitely` and `first_infinite`;
-  `CompleteTotallyBounded` drops its section 1, `often` becomes
-  `infinitely` (or a notation for it), and `MonotoneSubsequence` states
-  its peak hypothesis with it.
-
 - **S12-13. The Connectedness (a) row defers products to a node now
   present, and no row takes them.** Its Sources cell says "products wait
   for Tychonoff (a)'s product topology"; Tychonoff (a)
@@ -878,6 +860,15 @@ Found by the fourth section 12 review (2026-10-29).
   Connectedness (a) row and add an absent row, Connectedness (c),
   "products of connected spaces connected", after Connectedness (b),
   with the Mathlib `Topology.Connected.Basic` shape as its source.
+
+S12-12, a finding of the fourth review of section 12 (2026-10-29), was
+fixed on 2026-10-29: `Combinatorics/InfinitelyOften` holds `infinitely`
+and the infinite pigeonhole `first_infinite` (moved from
+`Topology/CompleteTotallyBounded`, now 206 lines) and
+`infinitely_of_not_eventually` (moved from `Probability/Oscillation`).
+`Oscillation`'s `often` is deleted for `infinitely`, in it and in
+`MartingaleConvergence`, and `Analysis/MonotoneSubsequence` states its
+peak hypothesis as `infinitely (is_peak u)`.
 
 S12-11, a finding of the fourth review of section 12 (2026-10-29), was
 fixed on 2026-10-29: `Combinatorics/NatDouble` holds `nat_double`

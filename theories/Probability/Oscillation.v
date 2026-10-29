@@ -2,7 +2,8 @@
     [y] crosses [[a, b]] often when, after every index, it is at most [a]
     at one index and at least [b] at a later one. If [y] crosses no
     interval between two grid points of Measure/RealDense often, and is
-    infinitely often in [[-M, M]], then it converges: its limit is the
+    infinitely often in [[-M, M]] (Combinatorics/InfinitelyOften's
+    [infinitely]), then it converges: its limit is the
     least upper bound of the reals it is eventually above, its lower
     limit. Below that bound [y] is eventually above every real; were it
     infinitely often above the bound by [ε], it would cross often an
@@ -19,14 +20,14 @@
     by the grid points of Measure/RealDense.
 
     Contents:
-    1. Infinitely often
-    2. Crossing often
-    3. The limit
+    1. Crossing often
+    2. The limit
 
     Layer: Probability.
     Dependencies: Reals Axioms, Derived, Ring, Order, Inequalities, Abs, Dist,
     Completeness; Analysis Sequences, CauchyComplete, AbsoluteSeries;
-    Measure RealDense; Numbers Linarith; Hierarchy Operations, Notations,
+    Measure RealDense; Numbers Linarith; Combinatorics InfinitelyOften;
+    Hierarchy Operations, Notations,
     Orders; HoTT Basics, Types, Truncations, ExcludedMiddle,
     Spaces.Nat.
 
@@ -39,6 +40,7 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist
 From Quince.Analysis Require Import Sequences CauchyComplete AbsoluteSeries.
 From Quince.Numbers Require Import Linarith.
 From Quince.Measure Require Import RealDense.
+From Quince.Combinatorics Require Import InfinitelyOften.
 
 Local Open Scope hierarchy_scope.
 
@@ -46,32 +48,15 @@ Section Oscillation.
 
   Context `{ExcludedMiddle}.
 
-  (** * 1. Infinitely often *)
-
-  Definition often (P : nat -> Type) : Type
-    := forall N : nat, merely {n : nat & ((N <= n)%nat * P n)%type}.
-
-  Example often_true : often (fun _ => Unit) := fun N => tr (N; (leq_refl N, tt)).
-
-  (** What does not hold eventually fails infinitely often. *)
-  Lemma often_of_not_eventually (P Q : nat -> Type) (hPQ : forall n, ~ Q n -> P n)
-    (ne : ~ merely {N : nat & forall n : nat, (N <= n)%nat -> P n})
-    : often Q.
-  Proof.
-    intros N. destruct (LEM (merely {n : nat & ((N <= n)%nat * Q n)%type}) _) as [t | f];
-      [exact t |].
-    apply Empty_rec, ne, tr. exists N. intros n hn. apply hPQ. intros q. exact (f (tr (n; (hn, q)))).
-  Qed.
-
-  (** * 2. Crossing often *)
+  (** * 1. Crossing often *)
 
   Definition crosses_often (y : nat -> R) (a b : R) : Type
     := forall N : nat,
        merely {n : nat & {n' : nat
          & ((N <= n)%nat * (n < n')%nat * (y n ≤ a) * (b ≤ y n'))%type}}.
 
-  Lemma crosses_of_often (y : nat -> R) (a b : R) (h1 : often (fun n => y n ≤ a))
-    (h2 : often (fun n => b ≤ y n))
+  Lemma crosses_of_often (y : nat -> R) (a b : R) (h1 : infinitely (fun n => y n ≤ a))
+    (h2 : infinitely (fun n => b ≤ y n))
     : crosses_often y a b.
   Proof.
     intros N. pose proof (h1 N) as t1. strip_truncations. destruct t1 as [n [hn la]].
@@ -93,7 +78,7 @@ Section Oscillation.
   (** A sequence crossing no grid interval often is not infinitely often
       at most [l] and infinitely often at least [L > l]. *)
   Lemma no_alternation (y : nat -> R) (hc : no_grid_crossing y) (l L : R) (p : l < L)
-    (h1 : often (fun n => y n ≤ l)) (h2 : often (fun n => L ≤ y n))
+    (h1 : infinitely (fun n => y n ≤ l)) (h2 : infinitely (fun n => L ≤ y n))
     : Empty.
   Proof.
     pose proof (grid_point_between l L p) as gi. strip_truncations. destruct gi as [i [li iL]].
@@ -104,12 +89,12 @@ Section Oscillation.
     - refine (Trunc_functor (-1) _ (h2 N)). intros [n [hn q]]. exists n. split; [exact hn | linarith].
   Qed.
 
-  (** * 3. The limit *)
+  (** * 2. The limit *)
 
   Section Limit.
 
     Context (y : nat -> R) (hc : no_grid_crossing y) (M : R)
-      (hM : often (fun n => Rabs (y n) ≤ M)).
+      (hM : infinitely (fun n => Rabs (y n) ≤ M)).
 
     Lemma osc_bound : bound (eventually_below y).
     Proof.
@@ -123,7 +108,7 @@ Section Oscillation.
       destruct (LEM (eventually_below y (- M - 1)) _) as [e | ne]; [exact e |].
       apply Empty_rec. refine (no_alternation y hc (- M - 1) (- M) _ _ _).
       - linarith.
-      - refine (often_of_not_eventually (fun n => - M - 1 < y n) _ _ ne). intros n q.
+      - refine (infinitely_of_not_eventually (fun n => - M - 1 < y n) _ _ ne). intros n q.
         destruct (Rle_lt_dec (y n) (- M - 1)) as [l | l]; [destruct (q l) | exact l].
       - intros N. refine (Trunc_functor (-1) _ (hM N)). intros [n [hn q]]. exists n.
         split; [exact hn |]. pose proof (Rle_abs (- y n)). rewrite Rabs_Ropp in X. linarith.
@@ -144,11 +129,11 @@ Section Oscillation.
           as [t | f]; [exact t |].
         apply Empty_rec. refine (no_alternation y hc (l + eps / 2) (l + eps) _ _ _).
         - linarith.
-        - refine (often_of_not_eventually (fun n => l + eps / 2 < y n) _ _ _).
+        - refine (infinitely_of_not_eventually (fun n => l + eps / 2 < y n) _ _ _).
           + intros n q. destruct (Rle_lt_dec (y n) (l + eps / 2)) as [a | a];
               [destruct (q a) | exact a].
           + intros e. pose proof (ub _ e). linarith.
-        - refine (often_of_not_eventually (fun n => y n < l + eps) _ _ f). intros n q.
+        - refine (infinitely_of_not_eventually (fun n => y n < l + eps) _ _ f). intros n q.
           destruct (Rle_lt_dec (l + eps) (y n)) as [a | a]; [destruct (q a) | exact a]. }
       strip_truncations. destruct t1 as [x [ex lx]]. strip_truncations.
       destruct ex as [N1 h1]. destruct t2 as [N2 h2]. apply tr. exists (nat_max N1 N2).
@@ -172,7 +157,7 @@ Section Oscillation.
   End Limit.
 
   Theorem cauchy_of_no_crossing (y : nat -> R) (hc : no_grid_crossing y) (M : R)
-    (hM : often (fun n => Rabs (y n) ≤ M))
+    (hM : infinitely (fun n => Rabs (y n) ≤ M))
     : Cauchy_crit y.
   Proof. exact (cv_cauchy y _ (osc_cv y hc M hM)). Qed.
 

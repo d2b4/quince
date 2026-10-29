@@ -2,8 +2,9 @@
     [u ∘ φ] for a strictly increasing [φ : nat -> nat]; such [φ]
     compose, and [k ≤ φ k]. Every real sequence has a monotone
     subsequence: call [n] a peak when [u m ≤ u n] for every [m ≥ n]. If
-    there are peaks beyond every [N], the peaks in increasing order give
-    a decreasing subsequence. Otherwise past some [N] no index is a
+    there are peaks beyond every [N] (Combinatorics/InfinitelyOften's
+    [infinitely]), the peaks in increasing order give a decreasing
+    subsequence. Otherwise past some [N] no index is a
     peak, so each [n ≥ N] has a later [m] with [u n < u m], and these
     give an increasing subsequence. Which case holds is decided by
     excluded middle; the indices are found by search, since the order of
@@ -19,7 +20,7 @@
 
     Layer: Analysis.
     Dependencies: Reals Axioms, Derived, Order; Analysis MonotoneConvergence;
-    Combinatorics BoundedSearch; Hierarchy Operations, Notations; HoTT
+    Combinatorics BoundedSearch, InfinitelyOften; Hierarchy Operations, Notations; HoTT
     Basics, Types, Truncations.Core, Spaces.Nat.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
@@ -27,7 +28,7 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived Order.
-From Quince.Combinatorics Require Import BoundedSearch.
+From Quince.Combinatorics Require Import BoundedSearch InfinitelyOften.
 From Quince.Analysis Require Import MonotoneConvergence.
 
 Local Open Scope hierarchy_scope.
@@ -85,7 +86,7 @@ Section Monotone.
   (** With peaks beyond every [N], the peaks in order decrease. *)
   Section ManyPeaks.
 
-    Context (hp : forall N : nat, merely {n : nat & (N <= n)%nat * is_peak u n}).
+    Context (hp : infinitely (is_peak u)).
 
     Definition next_peak (N : nat) : {n : nat & (N <= n)%nat * is_peak u n}
       := minimal_n _ (fun n => LEM _ _) (hp N).
@@ -173,7 +174,7 @@ Section Monotone.
     : {φ : nat -> nat & increasing_index φ
                         * (Un_growing (fun k => u (φ k)) + Un_decreasing (fun k => u (φ k)))}.
   Proof.
-    destruct (LEM (forall N : nat, merely {n : nat & (N <= n)%nat * is_peak u n}) _)
+    destruct (LEM (infinitely (is_peak u)) _)
       as [hp | hp].
     - exact (peak_index hp; (peak_index_increasing hp, inr (peak_index_decreasing hp))).
     - pose (P N := ~ merely {n : nat & (N <= n)%nat * is_peak u n}).

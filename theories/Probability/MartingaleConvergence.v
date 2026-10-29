@@ -31,7 +31,7 @@
     Dependencies: Reals Axioms, Derived,
     Ring, Order, Inequalities, Abs; Analysis
     Sequences, CauchyComplete, AbsoluteSeries, LimitAlgebra; Numbers
-    Linarith; Measure SigmaAlgebra, MeasurableMap, Borel, ExtendedReal,
+    Linarith; Combinatorics InfinitelyOften; Measure SigmaAlgebra, MeasurableMap, Borel, ExtendedReal,
     ExtendedSup, ExtendedSupSet, ExtendedSeries, Measure,
     MeasurableExtended, Integral, IntegralAdditive, IntegralAE,
     IntegralScaling, Integrable, IntegralLinear, AlmostEverywhere,
@@ -49,6 +49,7 @@ From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Su
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Analysis Require Import Sequences CauchyComplete AbsoluteSeries LimitAlgebra.
 From Quince.Numbers Require Import Linarith.
+From Quince.Combinatorics Require Import InfinitelyOften.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal ExtendedSup
   ExtendedSupSet ExtendedSeries Measure MeasurableExtended Integral IntegralAdditive IntegralAE IntegralScaling
   Integrable IntegralLinear AlmostEverywhere AELimit ExtendedLimits LebesgueHalfLine RealDense.
@@ -172,7 +173,7 @@ Section MartingaleConvergence.
     exact (transitivity (inf_e_le _ O) (lintegral_abs_le (O + N))).
   Qed.
 
-  Lemma ae_often_bounded : ae mu (fun x => merely {M : R & often (fun n => Rabs (Y n x) ≤ M)}).
+  Lemma ae_often_bounded : ae mu (fun x => merely {M : R & infinitely (fun n => Rabs (Y n x) ≤ M)}).
   Proof.
     refine (ae_mono mu _ _ _ (ae_finite_of_lintegral mu abs_liminf
                                 (finite_le _ _ lintegral_abs_liminf (of_real_ne_infty K)))).

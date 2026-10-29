@@ -333,6 +333,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Categories/GlueExponential.v` | original over `Categories/GlueProducts` and `CartesianClosed` [213] |
 | `theories/Categories/PresheafExponential.v` | original over `Categories/Presheaf` and `CartesianClosed`, following Leinster, *Basic Category Theory*, arXiv:1612.09375v2, Theorem 6.3.20, printed p. 166 [214] |
 | `theories/Combinatorics/SimpleGraph.v` | original (simple graphs on `Fin n`, the handshake lemma; statements after Mathlib `Combinatorics.SimpleGraph.DegreeSum`) |
+| `theories/Combinatorics/InfinitelyOften.v` | original (infinitely many indices and the infinite pigeonhole; moved from `Topology/CompleteTotallyBounded` and `Probability/Oscillation` on 2026-10-29, fixing S12-12) |
 | `theories/Combinatorics/NatDouble.v` | original (doubling on `nat` and its order laws; moved from `Numbers/BinNat`, `Algebra/BinNatInitial`, `Combinatorics/GraphDelete` and `Topology/Dyadic` on 2026-10-29, fixing S12-11; `nat_double` is Coq-HoTT `binary_naturals`'s `Double`) |
 | `theories/Combinatorics/GraphDelete.v` | original (deleting an edge; statements after Mathlib `Combinatorics.SimpleGraph.DeleteEdges`) |
 | `theories/Combinatorics/GraphReach.v` | original over `Combinatorics/GraphPaths` (reachability, decidable by induction on edges) |

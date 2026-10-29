@@ -8,8 +8,9 @@
     are chosen once, by [HasTrChoice 0 nat]. Stage [0] holds every
     index; stage [k + 1] keeps the indices of stage [k] whose terms lie
     within [1 / (k + 1)] of the first point of the [k]-th net that has
-    infinitely many of them ([first_infinite], a pigeonhole that takes
-    [ExcludedMiddle] to say which point is first). These points, the
+    infinitely many of them (Combinatorics/InfinitelyOften's
+    [first_infinite], a pigeonhole that takes [ExcludedMiddle] to say
+    which point is first). These points, the
     centers, are a Cauchy sequence of points of [K]; their limit is in
     [K] because [K] is closed, and it is a cluster point of [u]
     ([totally_bounded_cluster]), from which [Topology/SeqCompact]'s
@@ -28,15 +29,15 @@
     rearranged to produce a cluster point.
 
     Contents:
-    1. Infinitely many indices and the pigeonhole
-    2. Stages and their centers
-    3. Closed and totally bounded subsets of a complete space
-    4. Examples
+    1. Stages and their centers
+    2. Closed and totally bounded subsets of a complete space
+    3. Examples
 
     Layer: Topology.
     Dependencies: Space, Filter, FilterConstructions, FilterLimit, Metric,
     MetricLimit, Compact, MetricCompact, CompleteMetric, ClosedLimit,
     CompactMetric, SeqCompact, SeqCompactCompact; Analysis Sequences;
+    Combinatorics InfinitelyOften;
     Numbers Linarith;
     Reals Axioms, Derived, Order, Inequalities, Archimedean; Hierarchy
     List, ListTheory, ListPaths, Operations, Notations, Orders, HPropLattice,
@@ -51,6 +52,7 @@ From Quince.Hierarchy Require Import List ListTheory ListPaths Operations Notati
   HPropLattice Subsets Projective.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
+From Quince.Combinatorics Require Import InfinitelyOften.
 From Quince.Analysis Require Import Sequences.
 From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Metric MetricLimit
   Compact MetricCompact CompleteMetric ClosedLimit CompactMetric SeqCompact SeqCompactCompact.
@@ -58,56 +60,7 @@ From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** * 1. Infinitely many indices and the pigeonhole *)
-
-(** Beyond every index there is an index in [T]. *)
-Definition infinitely (T : nat -> Type) : Type
-  := forall M : nat, merely {n : nat & ((M <= n)%nat * T n)%type}.
-
-Section Pigeonhole.
-
-  Context `{Funext} `{ExcludedMiddle}.
-
-  (** If infinitely many indices of [T] are each covered by an entry of
-      [l], the first entry of [l] that covers infinitely many of them.
-      Past an entry that covers only finitely many, the indices of [T]
-      it does not cover are still infinitely many. *)
-  Definition first_infinite {A : Type} (P : A -> nat -> Type) (l : list A)
-    : forall (T : nat -> Type), infinitely T
-      -> (forall n, T n -> merely {a : A & (InList a l * P a n)%type})
-      -> {a : A & (InList a l * infinitely (fun n => (T n * P a n)%type))%type}.
-  Proof.
-    induction l as [| a l IH]; intros T hT cov.
-    - apply Empty_rec. pose proof (hT 0%nat) as h. strip_truncations. destruct h as [n [_ t]].
-      pose proof (cov n t) as c. strip_truncations. exact (fst c.2).
-    - destruct (LEM (infinitely (fun n => (T n * P a n)%type)) _) as [i | ni].
-      + exact (a; (inl idpath, i)).
-      + assert (hT' : infinitely (fun n => (T n * ~ P a n)%type)).
-        { assert (b : merely {M0 : nat & forall n, (M0 <= n)%nat -> T n -> ~ P a n}).
-          { destruct (LEM (merely {M0 : nat & forall n, (M0 <= n)%nat -> T n -> ~ P a n}) _)
-              as [b | nb]; [exact b |].
-            elim ni. intros M.
-            destruct (LEM (merely {n : nat & ((M <= n)%nat * (T n * P a n))%type}) _)
-              as [c | nc]; [exact c |].
-            elim nb. exact (tr (M; fun n hn t q => nc (tr (n; (hn, (t, q)))))). }
-          intros M. strip_truncations. destruct b as [M0 b].
-          refine (Trunc_functor (-1) _ (hT (nat_max M M0))). intros [n [hn t]].
-          exact (n; (leq_trans (leq_nat_max_l M M0) hn,
-                     (t, b n (leq_trans (leq_nat_max_r M M0) hn) t))). }
-        assert (cov' : forall n, (T n * ~ P a n)%type
-                                 -> merely {a' : A & (InList a' l * P a' n)%type}).
-        { intros n [t np]. refine (Trunc_functor (-1) _ (cov n t)).
-          intros [a' [[q | h] p]].
-          - destruct q. exact (Empty_rec (np p)).
-          - exact (a'; (h, p)). }
-        destruct (IH _ hT' cov') as [a' [h i]].
-        refine (a'; (inr h, fun M => Trunc_functor (-1) _ (i M))).
-        intros [n [hn [[t _] p]]]. exact (n; (hn, (t, p))).
-  Defined. (* computes: a search along the list, each test decided by [LEM] *)
-
-End Pigeonhole.
-
-(** * 2. Stages and their centers *)
+(** * 1. Stages and their centers *)
 
 Section Stages.
 
@@ -186,7 +139,7 @@ Section Stages.
 
 End Stages.
 
-(** * 3. Closed and totally bounded subsets of a complete space *)
+(** * 2. Closed and totally bounded subsets of a complete space *)
 
 Section CompleteTotallyBounded.
 
@@ -234,7 +187,7 @@ Section CompleteTotallyBounded.
 
 End CompleteTotallyBounded.
 
-(** * 4. Examples *)
+(** * 3. Examples *)
 
 (** Stage [0] holds every index. *)
 Example stage_zero `{Funext} `{ExcludedMiddle} {X : Type} (d : X -> X -> R) `{!IsMetric d}
@@ -251,6 +204,3 @@ Example stage_one `{Funext} `{ExcludedMiddle} {X : Type} (d : X -> X -> R) `{!Is
   : (stage d K u hu net net_cov 1).1 n
     = (Unit * (d (center d K u hu net net_cov 0) (u n) < / INR 1))%type
   := idpath.
-
-Example infinitely_at (T : nat -> Type)
-  : infinitely T = forall M : nat, merely {n : nat & ((M <= n)%nat * T n)%type} := idpath.
