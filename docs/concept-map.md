@@ -37,7 +37,7 @@ headers cite the hint as their route's record.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-29, when S11-14 was fixed. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-29, when the Glue types row was split and (a1) landed. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -704,7 +704,13 @@ Each node is split into sub-nodes before work starts.
 | Kan fibrations of cubical sets (e2a): joins of agreeing partial families; paths read at a name; the problem in `A` that a path problem gives, its tube joined with the ends | present | Quince `TypeTheory/KanJoin` (`pfam_join`), `KanPathRead` (`path_read`), `KanPathProblem` (`path_tube`, `path_agree`); original, following Orton, Pitts, Thm. 5.15, (5.26), p. 14, (5.29), p. 15, and Def. 5.3, p. 7; needs (e1), (c1); split from (e2) 2026-10-29 |
 | Kan fibrations of cubical sets (e2b): path types of fibrant types are fibrant, the composite of (e2a)'s problem read at `path_point`, its ends, tube, cap and uniformity laws, `kan_path` | present | Quince `TypeTheory/KanPathPoint`, `KanPathComp` (`path_comp`), `KanPath` (`path_comp_uniform`, `kan_path`); original, following Orton, Pitts, Thm. 5.15, (5.26), p. 14, and its proof, (5.29), p. 15; needs (e2a), (d1); split from (e2) 2026-10-29 |
 | Kan fibrations of cubical sets (f): Orton and Pitts's axioms for cubical sets: ax1 for complemented decidable sieves, the faces `z = 0` and `z = 1` disjoint, dependent conjunction (ax7); ax5, ax6, ax8 and the diagonal from (a) | present | Quince `TypeTheory/CubeAxioms` (`ds_connected`, `ds_faces_disjoint`, `ds_dand`); original, following Orton, Pitts, ax1-ax9, p. 4, and Thm. 8.2, p. 27; Angiuli et al. (2021), pp. 433-434; needs (a), (c1); split 2026-10-29 |
-| Glue types and a univalent universe: Glue along partial equivalences; a universe of fibrant types, from Hofmann and Streicher's lifting of a universe to presheaves; univalence of that universe | absent | Original, following Cohen et al. (TYPES 2015), Defs. 15, 16, 18, Thm. 17; Licata, Orton, Pitts, Spitters (FSCD 2018), Thms. 3.1, 5.2; Hofmann, Streicher, "Lifting Grothendieck universes" (1997 note); Orton, Pitts (2018), Thm. 8.4; needs the Kan fibrations row; [hint](hints/17-type-theory.md) |
+| Glue types and a univalent universe (a1): the Hofmann–Streicher lifted presheaf, its generic family, and small families over `Γ` classified by maps `Γ → U`, naturally in `Γ`; codes in a set `U0`, not small sets, a groupoid | present | Quince `TypeTheory/PresheafUniverse` (`hs_presheaf`, `hs_el`), `PresheafUniverseClassify` (`hs_classify`, `hs_char_subst`); original, following Hofmann and Streicher (1997 note), p. 2; Funext; split 2026-10-29 |
+| Glue types and a univalent universe (a2): the lifted universe as a universe structure `hs_univ` on the presheaf cwf, given codes in `U` for the lifted sets and a decoding of small codes | absent | Original, following Hofmann and Streicher (1997 note), p. 2; needs (a1); split 2026-10-29; [hint](hints/17-type-theory.md) |
+| Glue types and a univalent universe (b): restricted contexts `Γ, φ` and semantic Glue along a partial map, strict where `φ` holds | absent | Original, following Cohen et al. (TYPES 2015), Def. 15 and equations (3); needs the Kan fibrations row; split 2026-10-29; [hint](hints/17-type-theory.md) |
+| Glue types and a univalent universe (c): the equivalence structure, and composition for Glue | absent | Original, following Cohen et al., Def. 16, Thm. 17; Orton, Pitts (2018), Thm. 6.8; needs (b); split 2026-10-29; [hint](hints/17-type-theory.md) |
+| Glue types and a univalent universe (d): the universe of small fibrant types and its Kan structure | absent | Original, following Cohen et al., Def. 18; Licata, Orton, Pitts, Spitters (FSCD 2018), Thms. 3.1, 5.2; Orton, Pitts (2018), Thm. 8.4; needs (a2) and (c); split 2026-10-29; [hint](hints/17-type-theory.md) |
+| Glue types and a univalent universe (e): the line `ua_line` in the fibrant universe from an equivalence, and transport along it | absent | Original, following Orton, Pitts (2018), Thm. 7.3; needs (d); split 2026-10-29; [hint](hints/17-type-theory.md) |
+| Glue types and a univalent universe (f): the univalence axiom for the fibrant universe | absent | Original, following Orton, Pitts (2018), Thm. 7.4; Cohen et al., Cor. 10; needs (e) and `TypeTheory/KanPath`; split 2026-10-29; [hint](hints/17-type-theory.md) |
 
 ## 18. Computational complexity (`theories/Complexity/`)
 

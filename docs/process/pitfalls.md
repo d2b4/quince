@@ -907,3 +907,15 @@ entry when the tool is fixed so that the trap is gone.
   `ds_pull (path_cof φ) (cube_wk _)` for a `ds_or`, or when the join is
   behind a definition such as `path_tube`: unfold the definition and
   pass `(S := ...) (S' := ...)` (2026-10-29, `TypeTheory/KanPath`).
+- In the elements of `yoneda_obj K c`, a pair `(d; g)` or a morphism
+  `(u; p)` with `c d : K` fails with "cannot satisfy constraint
+  `cat_hom K c c0 == cat_hom K c0 c`": take `c d : opposite K` and
+  `u : hom c d`, and write `@id_left K _ _ _ _ d c u` for the laws of
+  `K`. A composite `p @ q` of `ap` paths passed inline to
+  `path_codepsh_pointwise` fails ("Unable to unify `cat_idm ...` with
+  `e.2`"), since unification compares `cpsh_ob` arguments before
+  unfolding `hs_mor`; state the path as a lemma of its own and pass
+  its name. Where `match goal` takes the morphisms of a
+  `cpsh_mor_elem` from the goal, it picks the outer `cpsh_mor` of a
+  precomposed presheaf; pass them explicitly (2026-10-29,
+  `TypeTheory/PresheafUniverse`, `PresheafUniverseClassify`).

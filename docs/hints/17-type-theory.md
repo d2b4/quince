@@ -344,9 +344,11 @@ typechecked at `05b6a89`.
   does. Section 6 (p. 22:13) lists what remains: the universe fibrant,
   and univalent.
 
-**Route.** The backlog's notes of 2026-10-20 apply: build the universe
-on presheaves directly, as Hofmann and Streicher do, and record how
-the first sub-node handles the groupoid of small sets.
+**Route.** Build the universe on presheaves directly, as Hofmann and
+Streicher do (Licata et al.'s Theorem 3.1 rules out an internal
+universe). The first sub-node, (a1), recorded how the groupoid of small
+sets is avoided: codes in a set `U0`, in `TypeTheory/PresheafUniverse`'s
+header.
 
 1. The lifted universe, for codes. Quince's presheaf model is relative
    to a universe of codes `(U, El)`, which already resolves the second
@@ -451,11 +453,10 @@ Theorem ua_line {Γ : Psh} (A B : CodePsh U0 El0 (elements Γ)) (α : KanStr U0 
 
 **Obstacles.**
 
-- The backlog's two notes (2026-10-20) bind this row. Licata et al.'s
-  Theorem 3.1 rules out an internal universe, so build on presheaves
-  directly. The groupoid of small sets is avoided by working with
-  codes. The cost is that every type former needs codes in `U`; record
-  that decision in the first sub-node, as the notes ask.
+- Licata et al.'s Theorem 3.1 rules out an internal universe, so build
+  on presheaves directly. The groupoid of small sets is avoided by
+  working with codes. The cost is that every type former needs codes
+  in `U`; (a1) records that decision.
 - `hs_mor` composes `codepsh_pre` along `elements_on_nattrans`, whose
   functor laws hold only up to `path_codepsh`. `hs_mor_id` and
   `hs_mor_comp` are therefore real lemmas. `PresheafTypes.psh_ty`
@@ -474,12 +475,24 @@ Theorem ua_line {Γ : Psh} (A B : CodePsh U0 El0 (elements Γ)) (α : KanStr U0 
   inside the model. `ua_line` is the part statable before them.
 
 **Split.** (a) the Hofmann–Streicher lifting for codes:
-`hs_presheaf`, `hs_classify`, `hs_univ`, and the recorded decision
-(one batch); (b) restricted contexts and semantic glueing with
+`hs_presheaf`, `hs_classify`, `hs_univ`, and the recorded decision,
+split on 2026-10-29 into (a1), `hs_presheaf` and `hs_classify`, and
+(a2), `hs_univ`; (b) restricted contexts and semantic glueing with
 strictness (one batch); (c) the equivalence structure and composition
 for Glue (two batches); (d) the fibrant universe and its Kan structure
 (one or two batches); (e) `ua_line` and transport along it (one
 batch); (f) the univalence axiom, after path types (one batch).
+
+**(a1) landed** on 2026-10-29 as `TypeTheory/PresheafUniverse` and
+`PresheafUniverseClassify`, with the statements above for `hs_ob`,
+`hs_mor`, `hs_mor_id`, `hs_mor_comp`, `hs_presheaf` and
+`hs_classify`. The functor laws did not reuse `psh_ty`'s pattern:
+codes form a set, so `cpsh_mor_elem` and `cpsh_mor_elem_eq` move an
+action along any path of codes, and `path_codepsh_pointwise` takes
+the codes' agreement pointwise. The generic family is `hs_el`, acting
+along `hs_slice_mor u : (c; id) → (d; id ∘ u)`; `hs_unchar` is `hs_el`
+along `τ`, and `hs_char_subst` is the naturality in `Γ`, which (a2)
+should use for `univ_ty_subst` and `univ_el_subst`.
 
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
