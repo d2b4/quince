@@ -1559,7 +1559,28 @@ is `pi_value_congr` along `assoc`; the tube and cap laws are
 `pi_value_tube` and `pi_value_cap` with `psh_pi_app_restr`; uniformity is
 `pi_value_congr`. Make the term a value of `Π` with `El_pshpic^-1` and
 compare terms with `path_pshtm`; declare the code hypotheses as
-`KanPiValue` does; (e) path types (one batch); (f) the Orton–Pitts axioms checked,
+`KanPiValue` does; (e) path types, split 2026-10-29 into (e1) the type
+former (landed 2026-10-29 as `TypeTheory/PresheafPath`: `line_el`, the
+point weakened to `[c + 1]`, `line_at` and `line_end`, `line_el_mor`
+with `line_end_mor`, the fibre `path_fib` and its code `path_code` over a
+hypothesis `pathc`, `path_act`, `psh_path_ty s a0 a1` over any
+`s : Δ -> Γ` and terms of `A[s]`, `psh_path_ty_subst`, and the instance
+`psh_path_aa` over `Γ.A.A`) and (e2) its Kan structure. For (e2): compose
+in `A` at dimension `n + 1`, the names `(old, j, z)` of `[n + 2]` with the
+path name `j` the penultimate one, over the line `s ∘ x` restricted along
+`π := cube_lift (cube_wk n)` (which forgets `j`), from `dim_subst r
+(cube_wk n)` to `dim_subst r' (cube_wk n)`, with the cofibration
+`ds_or (ds_pull φ (cube_wk n)) (ds_or (j = 0) (j = 1))`. The tube joins
+three families, so (e2) first needs the join of two agreeing families
+on `ds_or`, by cases on `ds_mem`: on `φ` the tube's path at `g · π`
+read at `line_at _ (g j)`, on `j = 0` and `j = 1` the terms `a0` and
+`a1` at `x (g · π)`; they agree by the paths' end conditions. The
+cap is the cap's path read the same way. The composite's path at `f`
+in the face `z = r'` is its value at `cube_lift f` followed by the swap
+of the last two names of `[n + 2]`, whose composite with `π` is
+`cube_wk · f`, moved to `line_el`. Its ends are the tube's values on
+`j = 0` and `j = 1`. (e2) may need two batches: the join and the
+problem, then the composite and `kan_path`; (f) the Orton–Pitts axioms checked,
 ax1 through cosiftedness (one batch).
 
 **Checked against.** Bezem, Coquand and Huber (2014), pp. 109–120
