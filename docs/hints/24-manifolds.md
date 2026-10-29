@@ -5,16 +5,18 @@ Hints for the absent original nodes of section 24 of the
 says what a hint holds. The statements below typecheck, with their
 proofs `Admitted`, against `05b6a89`.
 
-The section builds on three hints that are not yet landed, and reuses
-their proposed shapes instead of proposing others: section 16's
-[tensor calculus (b′)](16-tensors.md) (`IsOpenVec`,
-`IsIteratedPartialsOn`, `PartialsContinuousOn`), section 13's
-[integration on `R`ⁿ (a)](13-measure.md) (`measurable_vec`,
-`lebesgue_vec`, `lintegral_linear`, `measure_unique_sf`, the box and
-permutation lemmas) and section 12's
-[compact metric spaces](12-topology.md) (`lebesgue_number`). The scratch
-files stated those shapes as definitions or admitted lemmas, exactly as
-their hints give them. Everything below marked "proposed" is new here.
+The section builds on three nodes that were hints when it was written
+and have since landed, and reuses their shapes: section 16's tensor
+calculus (b′) (`Analysis/OpenVec`'s `IsOpenVec`,
+`Tensor/IteratedPartialsOpen`'s `IsIteratedPartialsOn` and
+`PartialsContinuousOn`), section 13's integration on `R`ⁿ (a)
+(`Measure/LebesgueVec`'s `lebesgue_vec`, `LinearIntegral`'s
+`lintegral_linear`, `SigmaFiniteUnique`'s `measure_unique_sf`, the
+box and permutation lemmas) and section 12's compact metric spaces
+(`Topology/CompactMetric`'s `lebesgue_number`). The scratch files
+stated those shapes as definitions or admitted lemmas, as the hints
+gave them; a landed name or statement may differ, and wins.
+Everything below marked "proposed" is new here.
 
 Three conventions run through the section and should be fixed by the
 first batch:

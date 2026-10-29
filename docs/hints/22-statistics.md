@@ -1021,7 +1021,8 @@ section 14's convexity (`Analysis/ConvexFunction`,
   `cramer_lower`'s `ha1` excludes that case, and `cramer_upper` is
   stated per `λ`, so it needs no supremum.
 - The measurability of `exp (λ f)` is built at each use
-  (`measurable_exp_scal`, as the Bernstein hint of section 6 says).
+  (`measurable_exp_scal`, as section 6's former Bernstein hint
+  (`git show 298414b:docs/hints/06-probability.md`) said).
 
 **Split.** (a) steps 1–2, one batch; (b) steps 3–5, one batch.
 

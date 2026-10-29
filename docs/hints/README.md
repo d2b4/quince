@@ -38,8 +38,16 @@ decide which node comes next.
 A batch may depart from its hint. When it does, it updates the hint in
 the same commit and says why in the commit message, so the next reader
 does not repeat the dead end. A batch that lands a node deletes the
-node's hint, since the files and their headers now hold the route; a
-hint file with no hints left is removed.
+node's hint, since the files and their headers now hold the route,
+and removes the link to it from the node's map row; a hint file with
+no hints left is removed.
+
+One exception: a hint that a file header or a ledger row cites for its
+route ("by the route of docs/hints/...") stays, since deleting it would
+leave the citation pointing at nothing. Its heading then carries
+"(landed: route record)", and the map rows of its node keep their link.
+Planning skips such a hint; a batch that departs from it does not
+update it, and the batch's own headers say what differs.
 
 Hints follow the [licensing standard](../standards/licensing.md): a
 route is described in the hint's own words, whatever the source's

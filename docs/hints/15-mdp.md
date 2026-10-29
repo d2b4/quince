@@ -5,7 +5,11 @@ Hints for the absent original nodes of section 15 of the
 hint holds. The statements below typecheck, with their proofs
 `Admitted`, against `05b6a89`.
 
-## The total-variance lemma
+## The total-variance lemma (landed: route record)
+
+All its rows are present. It stays because `MDP/TotalVariance`,
+`ReturnLaw`, `ReturnVariance` and `DiscountedTelescope` cite its steps
+for their route ([README.md](README.md)).
 
 **Statements.** Azar, Munos and Kappen, "Minimax PAC bounds on the
 sample complexity of reinforcement learning with a generative model",
@@ -236,6 +240,11 @@ needs neither `bellman_iter_ltv` nor a reward bound:
 
 ## Sample complexity (b)
 
+Rows (b5c3b) and (b) are absent. The steps for the present rows stay
+as their route record, since `MDP/SampleComplexityBernstein`,
+`SampleComplexityBernsteinUnion` and `OptimalVarianceBound` cite
+steps 1–5.
+
 **Statements.** Azar, Munos and Kappen (2013), authors' manuscript
 (hal-00831875v1), with rewards in `[0, 1]`, `N` state-action pairs,
 `n` samples of each, and `T = nN`:
@@ -343,8 +352,9 @@ is the batch's choice, so it is not stated here.
 
 **Obstacles.**
 
-- Bernstein's inequality is absent: section 6's Concentration (c) has a
-  hint in [06-probability.md](06-probability.md). Its proposed
+- Bernstein's inequality, section 6's Concentration (c), has since
+  landed in `Probability/BernsteinInequality` and `Bernstein`; this
+  bullet records what the node asked of it. Its hint's proposed
   `bernstein` takes the exact variance sum and requires it positive.
   Here the variance can be 0, as at a deterministic transition, so
   this node wants Bernstein with any `v ≥ Σ E Xᵢ²`, `v > 0`. The
@@ -756,246 +766,3 @@ probability, not only in expectation (Jensen goes the wrong way for
 **Checked against.** Azar, Munos and Kappen (2013), authors'
 manuscript hal-00831875v1, pp. 18-24 (section 4.2, lemmas 15-17,
 text).
-
-## Policy gradient (b2a′)
-
-**Statements.** Mei, Xiao, Szepesvári and Schuurmans, "On the global
-convergence rates of softmax policy gradient methods", arXiv
-2005.06392v3:
-
-- Theorem 3, p. 4 (proved on p. 19): with update 1 at `η = 2/5` and
-  uniform `π_{θ₁}`, for `t ≥ 1`, `(π* - π_{θ_t})ᵀ r ≤ 5K²/t`, and
-  `Σ_{t=1}^T (π* - π_{θ_t})ᵀ r ≤ min {K √(5T), 5K² log T + 1}`.
-- Lemma 4, p. 4 (proved on pp. 14–15), second part: the same sum is at
-  most `min {√(5T)/c_T, (5 log T)/c_T² + 1}`. The `log` part sums the
-  per-step rate. The `√` part sums `δ_t² ≤ (5/c_T²)(δ_t - δ_{t+1})`,
-  telescopes, and applies Cauchy–Schwarz.
-
-**Route.** Quince's iterates start at index 0, so the paper's `t` is
-`s + 1`, and `bandit_rate_mei` is the paper's first inequality
-`δ_s (s + 1) ≤ 5K²`. Quince's start ranks an optimal arm first, which
-includes the uniform start.
-
-1. Per step: `bandit_gap_step` with `1 ≤ K π_s(a⋆)`
-   (`bandit_iter_pi_lower`) gives `c δ_s² ≤ K² (δ_s - δ_{s+1})` for
-   `c = ascent_coef η`.
-2. Sum and telescope (`sum_range_telescope`), with `δ_0 ≤ 1` and
-   `δ_T ≥ 0` (`bandit_gap_bounds`): `c Σ_{s<T} δ_s² ≤ K²`.
-3. Cauchy–Schwarz (`sum_square_le`): `c (Σ_{s<T} δ_s)² ≤ K² T`. At
-   `η = 2/5`, `c = 8/25`, so `(Σ δ_s)² ≤ (25/8) K² T ≤ 5K² T`, and
-   `abs_le_sqrt` gives `Σ δ_s ≤ K √(5T)`. Quince's smoothness constant 1
-   (for the paper's `5/2`) makes the factor `25/8`, not `5`.
-4. The harmonic sum from above, new in `Analysis/HarmonicSeries`:
-   `1/(k + 2) ≤ ln(k + 2) - ln(k + 1)`, from `ln_le_sub1` at
-   `(k + 1)/(k + 2)`, so `Σ_{k<n} 1/(k + 2) ≤ ln(n + 1)`.
-5. The `log` bound over the paper's `T = S T'` terms: split off
-   `δ_0 ≤ 1` (this term is why the paper's bound ends in `+ 1`), bound
-   `δ_{k+1} ≤ 5K²/(k + 2)` by `bandit_rate_mei`, and apply step 4.
-6. `Rmin_glb` joins steps 3 and 5.
-
-**Lemmas in build order.**
-
-```coq
-(* Analysis/HarmonicSeries *)
-Lemma harmonic_ln_upper (n : nat)
-  : sum_range (fun k => / INR (S (S k))) n ≤ ln (INR (S n)).
-
-(* MDP/BanditRegret: the context of BanditRanked's section Ranked *)
-Local Notation δ s := (bandit_gap l r astar (bandit_iter l r η θ1 s)).
-Local Notation K := (INR (length l)).
-Lemma bandit_gap_step_ranked (s : nat)
-  : ascent_coef η * (δ s * δ s) ≤ K * K * (δ s - δ (S s)).
-Theorem bandit_gap_sq_sum (T : nat)
-  : ascent_coef η * sum_range (fun s => δ s * δ s) T ≤ K * K.
-Theorem bandit_regret_sq (T : nat)
-  : ascent_coef η * (sum_range (fun s => δ s) T * sum_range (fun s => δ s) T)
-    ≤ K * K * INR T.
-
-(* at η = 2 / (4 + 1), the context of bandit_rate_mei *)
-Theorem bandit_regret_sqrt (T : nat)
-  : sum_range (fun s => δ s) T ≤ K * sqrt ((4 + 1) * INR T).
-Theorem bandit_regret_log (T : nat)
-  : sum_range (fun s => δ s) (S T) ≤ (4 + 1) * (K * K) * ln (INR (S T)) + 1.
-Corollary bandit_regret_mei (T : nat)
-  : sum_range (fun s => δ s) (S T)
-    ≤ Rmin (K * sqrt ((4 + 1) * INR (S T))) ((4 + 1) * (K * K) * ln (INR (S T)) + 1).
-```
-
-**Already in Quince.**
-
-- `BanditAscent`: `bandit_gap_step`, `bandit_gap_bounds`,
-  `ascent_coef`, `ascent_coef_bounds`, `bandit_iter`, `bandit_update`.
-- `BanditRanked`: `bandit_iter_pi_lower`, `bandit_arms_ge_one`,
-  `bandit_rate_ranked`, `bandit_rate_mei`.
-- `Analysis/SquareSums.sum_square_le` (Cauchy–Schwarz for
-  `sum_range`), `AbelSummation.sum_range_telescope`,
-  `RangeSum.sum_range_le`, `fold_range_shift`.
-- `Analysis/HarmonicSeries.harmonic_ln` (the lower bound) and
-  `ln_succ_step`; `Analysis/Ln` (`ln_le_sub1`, `ln_div`, `ln_1`);
-  `Analysis/Sqrt.abs_le_sqrt`; `Reals/MinMax.Rmin_glb`.
-
-**Obstacles.**
-
-- Numerals: `5` is `4 + 1`, and `2/5` is `2 / (4 + 1)`, as in
-  `bandit_rate_mei`. `25/8` need not appear: compare `c (Σδ)²` with
-  `K² T` and multiply out.
-- `ExcludedMiddle` and `Funext` come with `BanditAscent`'s section.
-- `T = 0`: the `√` bound reads `0 ≤ 0`, and the `log` bound is stated
-  over `S T` terms, so `ln (INR (S T))` is never `ln 0`.
-
-**Split.** One batch: `harmonic_ln_upper` in `Analysis/HarmonicSeries`,
-and `MDP/BanditRegret`.
-
-**Landed** (2026-10-28), as listed, plus `ln_succ_lower` in
-`HarmonicSeries`. The numerals are `5` and `2 / 5`, as in
-`bandit_rate_mei`; `fold_range_shift` on a real sum needs Hierarchy's
-`Monoid` and `Ring` imported, and `ltac:(linarith)` inside a term fails
-where an `assert ... by linarith` works.
-
-**Checked against.** Mei et al., arXiv 2005.06392v3, p. 4 (theorem 3
-and lemma 4, text and rendered page), pp. 14–15 and 19 (proofs, LaTeX
-source and rendered p. 19). The statements typechecked at `05b6a89`.
-
-## Policy gradient (b2c2c′)
-
-**Statements.** Mei et al., arXiv 2005.06392v3:
-
-- p. 5, "Non-unique optimal actions": with several optimal actions,
-  the arguments use `Σ_{a* ∈ A*} π_θ(a*)`, the optimal actions' summed
-  probability, in place of `π_θ(a*)`.
-- Lemma 8, third inequality (equation (260), p. 27; proved on pp.
-  28–30): `‖∂V^{π_θ}(μ)/∂θ‖₂ ≥ (SA)^{-1/2} ‖d_ρ^{π*_θ}/d_μ^{π_θ}‖_∞^{-1}
-  [min_s Σ_{a ∈ A*(s)} π_θ(a|s)] (V*(ρ) - V^{π_θ}(ρ))`. Here `A*(s)`
-  holds the actions attaining `Q*(s, ·)`'s maximum, and `π*_θ` is
-  `π_θ` restricted to `A*(s)` and renormalised. The front note says
-  version 3 added this generalisation.
-- The paper proves lemma 9 and theorem 4 for a unique `a*(s)` only;
-  for the summed weight, this node's form of lemma 9 is new.
-
-**Route.** Of (b2c2c)'s files, only `SoftmaxRuleWeight` uses uniqueness
-(`huniq`). `SoftmaxLojasiewicz` and `SoftmaxRate` hold for any optimal
-rule.
-
-1. The optimal set: `opt_act_ind x a` is 1 when `Vσ x ≤ act_value Vσ x a`
-   and 0 otherwise, decided by `Rle_lt_dec` as `adv_zero_ind` is.
-   Under `hopt`, the first case means equality.
-   `opt_weight θ x` is the summed weight of the listed optimal actions.
-2. Any rule choosing optimal actions has value `Vσ`: `Vσ` is a fixed
-   point of its Bellman operator (`bellman_op_act_value`), so
-   `bellman_fixed_unique` applies. Hence its `softmax_gap` equals
-   `σ`'s.
-3. Choose the rule with θ. At each `x`, `list_least` (with `f = -π`)
-   picks the heaviest optimal listed action. Its weight is at least
-   `opt_weight θ x / |acts x|`, by `list_sum_map_le_const`. Applying
-   `gap_sq_le` to that rule, with `c / Kt` and
-   `Kt = Σ_x |acts x|`, gives the squared Łojasiewicz inequality for
-   the summed weight. This replaces the paper's `π*_θ`, so no
-   performance difference for stochastic policies is needed. The
-   constant is worse than the paper's `1/√(SA)` by up to `√(SA)`.
-4. Refactor `SoftmaxRate.softmax_pseudo_rate`: its proof uses `hpc` only
-   to call `gap_sq_le`. Make the per-step squared inequality the
-   hypothesis (`softmax_pseudo_rate_loj`) and derive the existing
-   theorem from it, so the rule may change from step to step.
-5. Lemma 9 for the summed weight: an action with limit advantage 0 is
-   optimal (`q_lim_act` and `value_lim_rule`), so `adv_zero_ind ≤
-   opt_act_ind`, and `zero_share_lim` gives `opt_weight (θ_k) x → 1`,
-   eventually above `1/2`. Earlier, `opt_weight ≥ π_k(σ x | x) > 0`.
-   Then `nat_pos_lower` and `finite_pos_lower` combine the bounds over
-   times and states, as `rule_weight_state` and `rule_weight_lower` do.
-6. Theorem 4 from any start: steps 3–5 with `rate_coef γ m (c / Kt)`.
-
-**Lemmas in build order.**
-
-```coq
-(* MDP/SoftmaxRate, refactored: the context of section PseudoRate *)
-Theorem softmax_pseudo_rate_loj (θ1 : forall s, A s -> R) (m c : R) (hm : 0 < m) (hc : 0 < c)
-  (hm1 : m ≤ 1) (hc1 : c ≤ 1) (T : nat)
-  (hl : forall k, (k < T)%nat
-        -> (gap (th θ1 k) * ((1 - γ) * (m * c))) * (gap (th θ1 k) * ((1 - γ) * (m * c)))
-           ≤ n * G (th θ1 k))
-  : gap (th θ1 T) * (1 + rate_coef γ m c * INR T) ≤ / (1 - γ).
-
-(* MDP/SoftmaxOptimalWeight: the context of SoftmaxRuleWeight without huniq *)
-Definition opt_act_ind (x : X) (a : A x) : R
-  := match Rle_lt_dec (Vσ x) (act_value t reward γ Vσ x a) with inl _ => 1 | inr _ => 0 end.
-Lemma opt_act_ind_cases (x : X) (a : A x) (i : InList a (acts x))
-  : ((opt_act_ind x a = 1) * (act_value t reward γ Vσ x a = Vσ x))
-    + ((opt_act_ind x a = 0) * (act_value t reward γ Vσ x a < Vσ x)).
-Definition opt_weight (θ : forall s, A s -> R) (x : X) : R
-  := list_sum (list_map (fun a => opt_act_ind x a * softmax_weight acts θ x a) (acts x)).
-Lemma ltv_optimal_rule (σ' : DecRule (A := A))
-  (h : forall x, act_value t reward γ Vσ x (σ' x) = Vσ x)
-  : ltv t reward σ' γ hγ0 hγ1 = Vσ.
-Lemma softmax_gap_rule (σ' : DecRule (A := A))
-  (h : forall x, act_value t reward γ Vσ x (σ' x) = Vσ x) (θ : forall s, A s -> R)
-  : softmax_gap t reward acts ne γ hγ0 hγ1 μ σ' θ = gap θ.
-Lemma heaviest_optimal (θ : forall s, A s -> R) (x : X)
-  : {a : A x & prod (prod (InList a (acts x)) (act_value t reward γ Vσ x a = Vσ x))
-                 (opt_weight θ x ≤ INR (length (acts x)) * softmax_weight acts θ x a)}.
-(* Kt := fsum (fun x => INR (length (acts x))) *)
-Theorem gap_sq_le_weight (θ : forall s, A s -> R) (m c : R) (hm : 0 < m) (hc : 0 < c)
-  (hμm : forall x, m ≤ μ x) (hpc : forall x, c ≤ opt_weight θ x)
-  : (gap θ * ((1 - γ) * (m * (c / Kt)))) * (gap θ * ((1 - γ) * (m * (c / Kt))))
-    ≤ n * G θ.
-Lemma adv_zero_optimal (x : X) (a : A x) (i : InList a (acts x)) (h : Al x a = 0)
-  : act_value t reward γ Vσ x a = Vσ x.
-Theorem opt_weight_eventually (x : X)
-  : merely {K : nat & forall k, (K <= k)%nat -> / 2 ≤ opt_weight (th k) x}.
-Theorem opt_weight_lower
-  : merely {c : R & ((0 < c) * (c ≤ 1) * (forall k x, c ≤ opt_weight (th k) x))%type}.
-Theorem softmax_rate_any_weight (m : R) (hm : 0 < m) (hm1 : m ≤ 1) (hμm : forall x, m ≤ μ x)
-  : merely {c : R & prod (0 < c)
-                     (forall T, gap (th T) * (1 + rate_coef γ m c * INR T) ≤ / (1 - γ))}.
-```
-
-Here `Vσ`, `gap`, `G`, `n`, `th` and `Al` are the local notations of
-`SoftmaxRuleWeight` and `SoftmaxRate`.
-
-**Already in Quince.**
-
-- `SoftmaxLojasiewicz.gap_sq_le` and `advantage_le_grad`, for any
-  optimal rule on listed actions.
-- `SoftmaxRate.softmax_pseudo_rate`, `rate_coef`, `gap_step`,
-  `softmax_iter`; `BanditAscent.quadratic_recurrence_rate`.
-- `SoftmaxVanish.adv_zero_ind`, `adv_zero_cases`, `zero_share_lim`;
-  `SoftmaxLimits.adv_lim`; `SoftmaxOptimal.q_lim_act`,
-  `value_lim_rule`.
-- `SoftmaxRuleWeight.finite_pos_lower`, and `rule_weight_state` and
-  `rule_weight_lower` as the models for step 5; `BanditLists`'
-  `list_least`, `list_sum_map_le_const`, `nat_pos_lower`.
-- `BellmanPolicy.bellman_fixed_unique`,
-  `BellmanOptimal.bellman_op_act_value`.
-
-**Obstacles.**
-
-- The optimal set is decided by `Rle_lt_dec`, under the section's
-  `ExcludedMiddle`.
-- Step 4 edits a present file. `SoftmaxRuleWeight.softmax_rate_any`
-  calls `softmax_pseudo_rate` and must still compile.
-- Combining merely-bounds over a finite type uses finite choice, which
-  `rule_weight_lower` already does; copy its pattern.
-- The constants differ from the paper's: `Kt` for `√(SA)`, and Quince's
-  `1/μ(x)` weighting in place of the distribution-mismatch coefficient.
-  Theorem 4's `16S/(c²(1 - γ)⁶ t)` is not reproduced, as in (b2b).
-- `/ 2` and `c / Kt` are fine numerals.
-
-**Split.** One batch: the refactor of `SoftmaxRate`, and
-`MDP/SoftmaxOptimalWeight` with steps 1–6. If it runs long, steps 1–4
-come first and steps 5–6 follow.
-
-**Checked against.** Mei et al., arXiv 2005.06392v3, p. 5 (the remark,
-text and rendered page), p. 27 (lemma 8 with equation (260), rendered),
-pp. 28–30 (its proof, LaTeX source); the uniqueness assumption of lemma
-9 on p. 30 (text). The statements typechecked at `05b6a89`.
-
-**Landed** (2026-10-28), in two files: steps 1–3 in
-`MDP/SoftmaxOptimalSet` and steps 5–6 in `MDP/SoftmaxOptimalWeight`,
-as one file ran to 323 lines. `opt_ind` is named `opt_act_ind`, as
-`BanditShare` has an `opt_ind`. Added: `opt_act_ind_nonneg`,
-`rule_optimal`, `rule_le_opt_weight`, `length_le_total`,
-`total_ge_one` and `opt_weight_state`. `softmax_pseudo_rate_loj` omits
-`hσ`, which only `gap_sq_le` used. In `adv_zero_optimal`,
-`group_eq_of_op_inv` alone closes the goal after the rewrites. In
-`SoftmaxOptimalWeight` a local notation for `K` did not match the term
-in `total_ge_one`'s statement for `linarith`; `set (Kt := fsum _) in
-hK, hl` on the lemmas' own statements works.

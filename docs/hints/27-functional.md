@@ -677,8 +677,9 @@ Theorem hahn_banach_prime
   prerequisite. Section 12's hint already asks that the class be defined
   once where both rows can import it.
 - The family is indexed by `list V`, an index type the class quantifies
-  over; section 12's hint asks to check such instantiations, and this
-  is one.
+  over; section 12's former hint (`git show
+  298414b:docs/hints/12-topology.md`) asked to check such
+  instantiations, and this is one.
 - `Univalence` enters through `isbooleanalgebra_subset`; step 5 needs
   only `h`'s preservation of meets and complements.
 - The complex case (Axler 6.69, second half) applies this to the real
@@ -812,7 +813,7 @@ Theorem closed_graph `{HasDependentChoice (nat * V)%type}
   graph theorem applies the bounded inverse theorem to two norms on `V`,
   so it takes both at `V`.
 - Uniform boundedness for a separable `V` should need no choice
-  (section 12's hint remarks the same for Baire, from memory); not
+  (section 12's former hint remarked the same for Baire, from memory); not
   pursued.
 - Step 1's "some level set has interior" comes from the negation
   `baire_closed` gives, through `ExcludedMiddle`.

@@ -1,8 +1,10 @@
 # Hints: 11. Linear algebra
 
-Hints for the absent original nodes of section 11 of the
+Hints for the original nodes of section 11 of the
 [concept map](../concept-map.md); [README.md](README.md) says what a
-hint holds. The statements below typecheck, with their proofs
+hint holds. Every node below has landed: the file stays because the
+headers and ledger rows of `LinearAlgebra/` cite its routes, and
+planning skips it. The statements below typecheck, with their proofs
 `Admitted`, against `05b6a89`. A declaration marked "proposed" does not
 exist yet; a later node's block restates an earlier node's proposed
 declarations only to typecheck.
@@ -11,7 +13,7 @@ The works cited are under NonCommercial terms (Axler's two books CC
 BY-NC 4.0, Treil's CC BY-NC-ND 3.0), so they give statements only: the
 routes below are this file's own, and nothing is ported from them.
 
-## Dimension and rank–nullity
+## Dimension and rank–nullity (landed: route record)
 
 **Statements.** Axler, *Linear Algebra Done Right*, 4th ed. (Springer,
 2024), read in the author's open-access PDF of that edition (dated
@@ -193,7 +195,7 @@ and `image_basis`, `kernel_basis` the record's fields `mb_image_basis`,
 rendered); Treil, pp. 48–49 and 59–64 (text; p. 64 rendered); the
 statements typechecked at `05b6a89`.
 
-## Dual spaces
+## Dual spaces (landed: route record)
 
 **Statements.** Axler, 4th ed., section 3F, read in the same PDF:
 
@@ -376,7 +378,7 @@ the basis by `lin_indep_snoc`.
 pp. 107 and 111 rendered); Treil, p. 64 (rendered) for step 6; the
 statements typechecked at `05b6a89`.
 
-## The spectral theorem for real symmetric matrices
+## The spectral theorem for real symmetric matrices (landed: route record)
 
 **Statements.** Axler, 4th ed.:
 
@@ -607,7 +609,7 @@ Integration & Real Analysis*, pp. 326–329 (text; p. 326 rendered).
 Steps 2 and 4 are this hint's argument, not from a text. The statements
 typechecked at `05b6a89`.
 
-## The singular value decomposition
+## The singular value decomposition (landed: route record)
 
 **Statements.** Axler, 4th ed., sections 7E and 7F:
 
