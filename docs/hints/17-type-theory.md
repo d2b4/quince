@@ -1507,3 +1507,21 @@ re-sieved by `pfam_mono`; `elv_tube_lift` reads its values as `ω`'s, so
 and `GlueEquivLaws` with `ue_el`, `ue_path` for `ge_el`, `ge_path`;
 `ge_tube_g` becomes "equal to `ω` on `ψ`", from `ue_path_ω` and
 `elv_tube_lift`.
+
+**(f2b) landed** as `TypeTheory/UnglueEquivFam` (`ue_t`, `ue_tube`)
+and `TypeTheory/UnglueEquivLaws` (`ue_t_g`, `ue_tube_ω`,
+`ue_fibre_path`, `ue_inputs_elv`, `ue_t_uniform`, `ue_tube_uniform`),
+`GlueEquivFam`'s and `GlueEquivLaws`'s proofs with `ue_el`, `ue_path`
+and `tube_lift` in place of `ge_el`, `ge_path` and `ge_path0`;
+`line_at_name` and `elv_glue_fibre_inv` are reused from `GlueEquivFam`.
+`ue_tube_ω` is `PAgree ω ue_tube`: `ue_path_ω`'s `eqv_path_agree`,
+`elv_tube_lift`, then `elv_pfam ω` along
+`KanAdjustFill.line_at_name_lift` (`line_at_name f1 ∘ (f1 ∘ wk)↑ = f1`).
+Uniformity takes `hω`, `ω'` against `ω` at `f1 ∘ h↑` in `elv`
+form, since `wk (x h)` at `f1` is not `wk x` at `f1 ∘ h↑` by
+conversion; the tube bullet of `ue_inputs_elv` is two `elv_tube_lift`,
+`hω`, and `elv_pfam ω` along `(f ∘ h)↑ = f↑ ∘ h↑` (`cube_lift_comp`).
+For (f2c), the composite in `A` takes `ue_tube` on `φ` and `ω` on `ψ`,
+which agree where both hold by `ue_tube_ω`; `GlueIcom` and `GlueWeak`
+are the pattern for a constant `ω`, with `ge_tube_g` there in place of
+`ue_tube_ω`.
