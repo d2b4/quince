@@ -1073,3 +1073,14 @@ entry when the tool is fixed so that the trap is gone.
   category as `cart_cube` rather than `opposite cart_cube`. Use `ap10
   (apD10 (ap (@nt_component _ _ _ _) P) m) z` (2026-10-29,
   `TypeTheory/UnivCompCap`).
+- `ap elv` of a value transported along a path of types, `transport
+  (fun B => El (cpsh_ob B d)) e y`, infers `elv`'s `El` as a coercion
+  (`default_TruncType`), and a lemma stated with `elv y` then fails to
+  compose with it. Write `ap (elv (El := El))` (2026-10-30,
+  `TypeTheory/KanAdjustSubst`).
+- `pagree_join_l`/`_r` with holes for the families fail when the
+  membership proof is typed `ds_holds (ds_pull (ds_or β S) wk) f`: `?S'`
+  does not unify with the pulled-back join. Give the type and every
+  family (`pagree_join_l (A := A) t pf pft m f p h`), or destruct
+  `ds_holds_or (ds_pull β wk) (ds_pull S wk) f` first (2026-10-30,
+  `TypeTheory/KanAdjustSubst`).
