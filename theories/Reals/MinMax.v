@@ -180,6 +180,13 @@ Proof.
   - exact (Rle_trans _ _ _ IH (Rmax_l _ _)).
 Qed.
 
+(** The fold starts at [0], so it is nonnegative. *)
+Lemma fold_range_Rmax_nonneg (f : nat -> R) (n : nat) : 0 ≤ fold_range Rmax 0 f n.
+Proof.
+  induction n as [| n IH]; [exact (Rle_refl _) |].
+  rewrite fold_range_succ. exact (Rle_trans _ _ _ IH (Rmax_l _ _)).
+Qed.
+
 (** * 6. Clamping to an interval *)
 
 (** [y] moved into [[lo, hi]]. *)

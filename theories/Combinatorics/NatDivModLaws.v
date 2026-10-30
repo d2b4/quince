@@ -2,15 +2,15 @@
     the right, injectivity of multiplication by a positive number,
     division distributing over a sum of multiples, monotonicity, the
     remainder by [0] and [1], a quotient by [b ≥ 2] below a positive
-    dividend, and divisibility as a zero remainder, which makes
-    divisibility decidable.
+    dividend, [n < b (n / b + 1)], and divisibility as a zero remainder,
+    which makes divisibility decidable.
 
     Re-proved from Coq-HoTT (commit fd312335), module
     Spaces.Nat.Division, lines 343–505; the Coq-HoTT contributors. The
     module is outside the closed core of Coq-HoTT
     (docs/standards/kernel.md); its proofs are upstream's, over the
-    kernel's Spaces.Nat.Core, except [nat_div_lt_self], which is
-    original. Combinatorics/NatDivision re-exports the whole module.
+    kernel's Spaces.Nat.Core, except [nat_div_lt_self] and
+    [nat_lt_mul_div_succ], which are original. Combinatorics/NatDivision re-exports the whole module.
 
     Contents:
     1. Distribution, monotonicity and remainders
@@ -132,6 +132,14 @@ Proof.
   cbn in h. rewrite nat_add_zero_r in h.
   pose proof (nat_add_l_strictly_monotone n hn) as h2. rewrite nat_add_zero_r in h2.
   contradiction (lt_irrefl _ (lt_leq_lt_trans h h2)).
+Qed.
+
+(** [n < b (n / b + 1)] for [b ≥ 1]. Original, not from upstream. *)
+Lemma nat_lt_mul_div_succ (b n : nat) (hb : 0 < b) : n < b * (n / b + 1).
+Proof.
+  rewrite nat_dist_l, nat_mul_one_r.
+  refine (transport (fun x => x < b * (n / b) + b) (nat_div_mod_spec n b)^ _).
+  exact (nat_add_l_strictly_monotone _ (nat_mod_lt_r n b hb)).
 Qed.
 
 (** [0] modulo [n] is [0]. *)

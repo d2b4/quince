@@ -382,6 +382,18 @@ carry the same names (`nat_div_div_l`, `nat_leq_mul_div_l`,
 `n^e = o(n^(e+ε))` (`power_little_o`) and `big_o_little_o_trans`
 absorbs the first term.
 
+**(a2) landed** on 2026-10-30 as `Complexity/MasterTheorem`, by a
+shorter route than the one above: neither `master_unfold` nor
+`pow_digits_theta` is used. `T ≥ 0` by strong induction gives
+`g (S n) ≤ T (S n)`; for the upper bound, past a threshold `N ≥ 1`
+where `g > 0` and the regularity condition hold, strong induction
+gives `T n ≤ K g n` with `K = 1 + 1/(1 - c) + a M S`, where `M` is the
+`fold_range Rmax` of `T` below `N` and `S` that of `1 / g` below `b N`
+(`n / b < N` gives `n < b N` by `NatDivModLaws.nat_lt_mul_div_succ`).
+The `Ω` hypothesis only makes `g` eventually positive
+(`master_case3_pos` takes that directly). `g ≥ 0` and `T 0 ≥ 0` are
+hypotheses. (a3) needs `master_unfold` and the geometric sums.
+
 ## Cost semantics and amortisation
 
 **Statements.**

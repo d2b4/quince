@@ -706,7 +706,10 @@ entry when the tool is fixed so that the trap is gone.
   the library at `-j8`; under the session cap one such build was killed
   ("Command got signal KILL" on `theories/dune`) after 163 s, and the
   second run of `scripts/verify.py` finished from what dune had kept
-  (2026-10-30). Run it once more before looking for a hang.
+  (2026-10-30). Run it once more before looking for a hang. Later the
+  same day a change to `Reals/MinMax` was killed twice in a row while
+  this session's `pet` held 600 MB; with that `pet` stopped by its PID,
+  the third run passed.
 
 - After a change to `.v` files, `_build/default/audit/Assumptions.out`
   can keep an mtime older than the change though the audit re-ran: dune's
