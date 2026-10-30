@@ -1434,4 +1434,24 @@ reversed, then `ap (fun X => fib_code X.1 X.2)` of `path_sigma` from
 `ua_line_ends`) over one universe `U`, `El` with the Glue type formers,
 not a separate `U0`: `P`'s code needs `P` small. `line_ty_end` and
 `line_kan_end` take the ten universe arguments explicitly, then `A B w`
-(and `α β w E`); `path_sigma'` pairs them. The file builds in seconds.
+(and `α β w E`); `path_sigma'` pairs them. The file takes about two minutes to build
+(`ua_line` alone 93 s, measured 2026-10-30), since `A B w` are a
+section `Context`; see the backlog.
+**(e6) split** on 2026-10-30 into (e6a), `coerce`, and (e6b), the path
+`w ~ coerce`. Orton and Pitts, Theorem 7.4 (p. 25), compute `coerce`
+through the Glue composite; (e6b) avoids that computation: `H := unglue
+∘ coe^{0→i}` is a natural map `A[pr1] → B[pr1]` over `Γ × I`, where
+`coe^{0→i}` is `CoeMap.coe_map` along the line `(γ, i) ↦ (γ wk, z)`
+from `Γ × I` to `Γ × I` (`int_line` after `pr1`), from the constant
+end `0` to the end `i`. At `(γ, 0)` the coercion is the identity
+(`coe_map_same`) and `unglue` on the side `0` is `w`; at `(γ, 1)` the
+coercion is `coerce`'s (`elv_coerce`, same line, same ends) and
+`unglue` on the side `1` is the identity. State its ends pointwise,
+`H.1 (c; ctx_end Γ e c γ) a = ...`, where `sub pr1 A` at `ctx_end`
+is `A` by conversion. The (e6a)-(e6b) plan is this hint's suggestion.
+**(e6a) landed** as `TypeTheory/UaCoerce` (`int_line`, `int_line_end`,
+`int_coe`, `coerce`, `elv_coerce`). Every declaration binds `Γ`, `A`,
+`B`, `w` itself: with them a section `Context`, `Check (line_ty A B
+w)` took 75 s, as a binder 0.03 s (pitfalls, "Universes"); the file
+builds in about a second. `elv_cpshmap_transport` needs `X`, `X'` and
+`D` named when its points are not yet determined.

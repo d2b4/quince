@@ -148,6 +148,9 @@ entry when the tool is fixed so that the trap is gone.
   The statement of a lemma about `psh_ty_mor (incl Γ φ) (glue_ty w)`
   under such a `Context` did not elaborate in 120 s; with `w` a binder it
   took 0.5 s (2026-10-29, `TypeTheory/GlueRestrict`).
+  The same holds for a term: with `A B w` a section `Context`, `Check
+  (line_ty A B w)` took 75 s; as binders of the declaration, 0.03 s
+  (2026-10-30, `TypeTheory/UaCoerce`).
 - A statement naming both `UnivCompType.ucomp_tm` of a problem (`t`,
   `b`, `a` in the universe `fib_univ_ty U0 El0 U El uf e_uf Γ`) and of
   its restriction along `h` failed with a universe inconsistency on `b`
@@ -677,6 +680,14 @@ entry when the tool is fixed so that the trap is gone.
   types, as `SyntheticHomotopy/SmashFunctor` does (2026-10-23).
 
 ## rocq-mcp
+
+- The assumption audit in `make verify` loads every module in one
+  `rocq repl`, which peaked near 5.6 GB at 2269 theorems. Under a 6 GB
+  session cap it was killed by the OOM killer twice ("Command got signal
+  KILL" on `audit/dune`) while the server's `pet` held 256 MB; with that
+  `pet` stopped by its PID it passed (2026-10-30). Stop this session's
+  `pet` before `make verify` when memory is capped; the backlog has the
+  fix.
 
 - `rocq_step_multi` prints, for every candidate that succeeds, all its
   goals with the whole context; in `KanPiValue` four successes printed
