@@ -1067,6 +1067,28 @@ structure on `r = r'`) and `UnivCompEquiv` (`ucomp_strs_agree`,
 `ucomp_equivstr : EquivStr ucomp_map`). For (d5e): Glue over `φ ∨ (r =
 r')` with `ucomp_map` and `ucomp_equivstr`, base the cap's type; its
 aligned Kan structure is (c4b)'s.
+**(d5e) landed** the same day as `TypeTheory/FibCodeSubst`
+(`fib_decode T := (T* El; fib_decode_kan T)`, `fib_decode_comp` by
+`ty_subst_comp` of `KanCwF.fib_cwf`, and `fib_code_subst : fib_code
+(A[σ]) (kan_subst σ A K) = σ ; fib_code A K`, by injectivity of
+decoding through `fib_code_decode` and `fib_el_code`) and
+`TypeTheory/UnivCompGlue` (`ucomp_glue`, `ucomp_glue_kan` =
+`glue_kan_aligned ucomp_map cap_end_kan ucomp_equivstr ucomp_kan`,
+`ucomp_code := fib_code ucomp_glue ucomp_glue_kan : y[n] → F`,
+`ucomp_code_restrict` (= `ucomp_tm` on `φ ∨ (r = r')`, from
+`fib_code_subst`, `glue_restrict`, `glue_kan_aligned_restrict` and
+`fib_code_decode`), `ucomp_code_tube`, `ucomp_code_cap`). Pass
+`glue_kan_aligned` the Glue parameters by name (`(pshpic := pshpic)`
+and so on); the code's comparisons are of natural transformations,
+with `restr_l`/`restr_r` of `CpshMapJoin` and `path_nattrans` for the
+composite inclusions. For (d5f): the composite's cap at `r'` is
+`f ↦ ucomp_code (f ; wk)`-shaped, read along `cube_wk n`; its tube
+and cap fields come from `ucomp_code_tube` and `ucomp_code_cap` at
+the points where `f` lies on `φ` or `r = r'`. Uniformity needs the
+Glue type, `glue_kan_aligned` and `ucomp_equivstr` of the data
+restricted along `h : [k] → [n]` to be those restricted, which no
+lemma states yet; compare codes, where `fib_code_subst` turns a
+restriction of `ucomp_code` into the code of the restricted type.
 
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
