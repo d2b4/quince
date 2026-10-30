@@ -154,6 +154,11 @@ Section SumSemiRing.
     : sum_range f (n + d)%nat = sum_range f n + sum_range (fun i => f (n + i)%nat) d.
   Proof. exact (fold_range_add f n d). Qed.
 
+  (** Peeling the first term. *)
+  Lemma sum_range_shift (f : nat -> A) (n : nat)
+    : sum_range f (S n) = f O + sum_range (fun i => f (S i)) n.
+  Proof. exact (fold_range_shift f n). Qed.
+
   (** The same with the first [n] terms written last in the length. *)
   Lemma sum_range_add_tail (f : nat -> A) (d n : nat)
     : sum_range f (d + n)%nat = sum_range f n + sum_range (fun i => f (i + n)%nat) d.

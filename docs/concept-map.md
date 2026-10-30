@@ -37,7 +37,7 @@ headers cite the hint as their route's record.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-29, when the third review of section 31 recorded S31-4, since fixed, and Glue types (d), (d3), (d4), (d4b), (d4d), (d5), (d5d), (d5d3), (d5f), (d5f2), (d5f2b) and (d5f2b2) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2), (d4c), (d4d1), (d4d2), (d5a), (d5b), (d5c), (d5d1), (d5d2), (d5d3a), (d5d3b), (d5e), (d5f1), (d5f2a), (d5f2b1), (d5f2b2a) and (d5f2b2b) landed, the review of section 14 found nothing, and the fifth review of section 15 recorded S15-12, since fixed, and S15-13 (first numbered S15-11 and S15-12, reusing S15-11). Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-29, when the third review of section 31 recorded S31-4, since fixed, and Glue types (d), (d3), (d4), (d4b), (d4d), (d5), (d5d), (d5d3), (d5f), (d5f2), (d5f2b) and (d5f2b2) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2), (d4c), (d4d1), (d4d2), (d5a), (d5b), (d5c), (d5d1), (d5d2), (d5d3a), (d5d3b), (d5e), (d5f1), (d5f2a), (d5f2b1), (d5f2b2a) and (d5f2b2b) landed, the review of section 14 found nothing, and the fifth review of section 15 recorded S15-12 and S15-13, both since fixed (first numbered S15-11 and S15-12, reusing S15-11). Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -882,21 +882,17 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S15-13** (fifth review of section 15, 2026-10-29):
-  `MDP/ReturnLaw` proves `sum_range_scal_l`, `sum_range (fun k => c *
-  f k) n = c * sum_range f n` over `R`, which is
-  `Hierarchy/RangeSum`'s `sum_range_mult_l` (over any semiring) read
-  backwards, and `sum_range_succ_l`, `sum_range f (S n) = f 0 +
-  sum_range (fun k => f (S k)) n`, which is `sum_range_add` at `n = 1`
-  over `R`. The naming standard's "one name, one statement" asks a
-  file to use the generic lemma it instantiates, not prove a copy.
-  Fixing it gains one statement of each law; only `ReturnLaw`'s
-  `return_mean_succ` (lines 122-123) uses them. Fix (one small batch):
-  rewrite with `sum_range_mult_l` there and either state
-  `sum_range_succ_l` once in `RangeSum`'s semiring section, the
-  first-term split its header already lists, or use `sum_range_add`;
-  delete the two copies, and look for other `R`-specialised copies of
-  `RangeSum`'s laws across `theories/`.
+None is open.
+
+S15-13, a finding of the fifth review of section 15 (2026-10-29), was
+fixed on 2026-10-29: `Hierarchy/RangeSum` states the first-term split
+once, as `sum_range_shift` over any semiring (from `fold_range_shift`),
+and `MDP/ReturnLaw`'s `return_mean_sum` rewrites with it and with
+`sum_range_mult_l`, in place of its `R` copies `sum_range_succ_l` and
+`sum_range_scal_l`, now deleted. No other file proves an `R` copy of a
+`RangeSum` law; `Measure/ExtendedArith`'s `sum_range_ennreal_plus` and
+`sum_range_ennreal_mult_l` are over `ennreal`, which has no semiring
+instance.
 
 S15-12, a finding of the fifth review of section 15 (2026-10-29), was
 fixed on 2026-10-29: `MDP/HardChainParams` holds lemma 16's parameters

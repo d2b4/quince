@@ -95,20 +95,6 @@ Section ReturnLaw.
 
 End ReturnLaw.
 
-Lemma sum_range_scal_l (c : R) (f : nat -> R) (n : nat)
-  : sum_range (fun k => c * f k) n = c * sum_range f n.
-Proof.
-  induction n as [| n IH]; [cbn; ring_paths |].
-  unfold sum_range in *. rewrite !fold_range_succ, IH. ring_paths.
-Qed.
-
-Lemma sum_range_succ_l (f : nat -> R) (n : nat)
-  : sum_range f (S n) = f 0%nat + sum_range (fun k => f (S k)) n.
-Proof.
-  induction n as [| n IH]; [cbn; ring_paths |].
-  unfold sum_range in *. rewrite fold_range_succ, IH, fold_range_succ. ring_paths.
-Qed.
-
 (** The mean of the [n]-step return is the [n]-th partial sum of the
     series that defines [ltv]. *)
 Lemma return_mean_sum {X : Type} {A : X -> Type} (t : forall s, A s -> Pmf X)
@@ -119,8 +105,8 @@ Proof.
   - rewrite return_mean_0. reflexivity.
   - rewrite return_mean_succ,
       (pmf_expect_ext _ _ _ (fun y => ap (fun v => reward s (σ s) y + γ * v) (IH y))).
-    rewrite pmf_expect_plus, pmf_expect_scal, pmf_expect_sum_range, sum_range_succ_l.
-    rewrite <- sum_range_scal_l, expt_reward_0, pow_0.
+    rewrite pmf_expect_plus, pmf_expect_scal, pmf_expect_sum_range, sum_range_shift.
+    rewrite sum_range_mult_l, expt_reward_0, pow_0.
     refine (ap011 plus _ _).
     + unfold step_reward. ring_paths.
     + unfold sum_range. apply fold_range_ext. intros k _.
