@@ -1133,3 +1133,8 @@ entry when the tool is fixed so that the trap is gone.
   the projection hides the variable `T'`. `simpl in pT` first, then
   `destruct pT`, then `simpl` and `destruct` the second component
   (2026-10-29, `TypeTheory/GlueAlignedPath`).
+- `ap (fun T : NatTrans _ _ => T m g) p` fails with "Illegal application
+  (Non-functional construction)": with the presheaves left as holes,
+  `T m` is a morphism of `hset_precategory`, not yet a function. Name
+  them, as in `fun T : NatTrans (y (cube k)) (fib_presheaf U0 El0) => T m g`
+  (2026-10-29, `TypeTheory/UnivCodeSubst`).

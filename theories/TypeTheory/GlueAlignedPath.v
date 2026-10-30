@@ -26,7 +26,7 @@
     Layer: TypeTheory.
     Dependencies: GlueAligned, KanCwF, GlueEquivStr, PresheafGlueAction,
     PresheafPartialMap, PresheafCofType, KanPiApp, KanStructure,
-    KanFamily, CubeSieve, CartesianCube, PresheafPiData, PresheafCwF,
+    KanFamily, CubeCofibration, CubeSieve, CartesianCube, PresheafPiData, PresheafCwF,
     PresheafTypes, CwF; Categories Category, Functor,
     NaturalTransformation, Presheaf, Elements, Yoneda; HoTT Basics,
     Types.
@@ -37,8 +37,8 @@ From HoTT Require Import Basics Types.
 From Quince.Categories Require Import Category Functor NaturalTransformation Presheaf Elements
   Yoneda.
 From Quince.TypeTheory Require Import CwF PresheafTypes PresheafCwF PresheafPiData CartesianCube
-  CubeSieve CubeCofibration KanFamily KanStructure KanPiApp PresheafCofType PresheafPartialMap PresheafGlueAction
-  GlueEquivStr GlueAligned KanCwF.
+  CubeSieve CubeCofibration KanFamily KanStructure KanPiApp PresheafCofType PresheafPartialMap
+  PresheafGlueAction GlueEquivStr GlueAligned KanCwF.
 
 Section GlueAlignedPath.
 

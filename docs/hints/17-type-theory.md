@@ -1303,6 +1303,17 @@ abstracting the second component is ill-typed. For (d5f3d2): `pφ` is
 `cof_point`; the structures from `glue_ucomp_equivstr_subst_el`/`_path`.
 `ucomp_cap` along `h` then follows by `path_pfam`, `code_pfam`'s values
 and `cube_lift_wk`.
+**(d5f3d2) landed** as `TypeTheory/UnivCodeSubst` (`ucomp_cof_subst`,
+`restr_cast_ucomp`, `ucomp_ty_cast_subst`, `ucomp_map_cast_subst`,
+`ucomp_code_subst`, `ucomp_cap_subst`), as planned above; each piece
+was stated as its own lemma in the hypothesis shape of
+`glue_aligned_path`, and the file builds in about 2 s. `fib_code_subst`
+takes `U0` and `El0` implicitly. Read a path of codes at a point with
+`ap (fun T : NatTrans (y (cube k)) (fib_presheaf U0 El0) => T m g)`: with
+`NatTrans _ _`, `T m` is a morphism of `hset_precategory` and is not
+applied. For (d5f3e): `ucomp_cap_subst` is `kan_comp_uniform` for the
+universe's composite, with `ucomp_cap_tube` and `ucomp_cap_cap` for the
+agreements.
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et
