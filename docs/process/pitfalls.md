@@ -110,6 +110,11 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Notations
 
+- 2026-10-30: with `Truncations.Core` imported, a bare `0` as the first
+  component of a dependent pair whose type is not yet known, as in
+  `exact (0; (nil; ...))` against `{N : nat & ...}`, is read as a
+  `trunc_index` ("cannot unify trunc_index and nat"). Write `0%nat`
+  (`Logic/HenkinExtension`).
 - 2026-10-30: under `hierarchy_scope`, `n / b` and `n.+1` in a tactic
   or in a statement over `R` read as the field's division and as
   `trunc_index`'s successor ("Could not find an instance ... Inv nat",

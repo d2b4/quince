@@ -366,6 +366,17 @@ symbols of `hsig Sg`; closed formulas of `hsig Sg` are
   `∀` clause can strip the merely existing index of `φ`; consistency
   is then `merely` derivability. Only the `→, ∧, ∀, ⊥` fragment
   (`neg_fragment`): a maximal theory need not decide `∨` or `∃`.
+**Landed** (2026-10-30): (b3), as `Logic/NdcTheoryLaws`, `HenkinStep`
+and `HenkinExtension`; `cenum` (closed formulas) is in `HenkinEnum`. `omega_thy fe pe T` is `merely {k & omega_n k φ}`
+over `hsig Sg` at scope 0, with `omega_n 0 = henkin_thy` (the embedded
+`thy_emb T` and the Henkin axioms) and `omega_n (S k)` adding
+`cenum k` under `cons_keep`. Clause (1) is `omega_consistent`
+(`merely (NdcTheory Ω ⊥) -> merely (NdcTheory (thy_emb T) ⊥)`); the
+term clauses `omega_imp`, `omega_and`, `omega_all` are `<->` over
+closed terms `term (hsig Sg) 0`; `omega_theory` puts `femb ψ` in `Ω`.
+In this file a bare `0` in `(0; _)` reads as a `trunc_index`: write
+`0%nat` (pitfalls, "Notations").
+
 - (b4): `nd_unhenkin` turns `femb T ⊢ ⊥` over `hsig Sg` into
   `ctx_shift T ⊢ ⊥` over `Sg` at scope 1, not scope 0. Scoped
   derivations at scope 0 allow empty domains (`TValid` at scope 0

@@ -6,7 +6,8 @@
     [fst (diag_pair n)] gives when its constants lie below [n], and [⊥]
     otherwise, so a formula listed at [k] appears again at
     [pair_code k j] for every [j], and some [j] makes room for its
-    constants.
+    constants. [cenum] enumerates the closed formulas, for the maximal
+    step of [Logic/HenkinExtension].
 
     Original, following Forster, Kirst and Wehr, "Completeness theorems
     for first-order logic analysed in constructive type theory
@@ -164,6 +165,15 @@ Section Fresh.
     - exact tt.
   Defined. (* data: the bound *)
 
+  (** The [k]-th closed formula of the extended signature. *)
+  Definition cenum (k : nat) : form (hsig Sg) 0
+    := match fenum (hsig_fdec fe) pe (m := 0) k with
+       | inl φ => φ
+       | inr _ => fbot
+       end.
+
+  Example cenum_zero : cenum 0 = fbot := idpath.
+
   Context `{Funext} (hfe : forall f, Hits fe f) (hpe : forall P, Hits pe P).
 
   (** Every formula with one free variable is some [henum n]. *)
@@ -177,6 +187,13 @@ Section Fresh.
     - reflexivity.
     - apply Empty_rec, nl.
       exact (leq_trans (leq_add_l _ k) (leq_trans (tri_ge _) (leq_add_l _ k))).
+  Qed.
+
+  Lemma cenum_hits (φ : form (hsig Sg) 0) : merely {k : nat & cenum k = φ}.
+  Proof.
+    pose proof (fenum_hits (hsig_fdec fe) pe (hsig_fdec_hits fe hfe) hpe φ) as h.
+    strip_truncations. destruct h as [k p]. apply tr.
+    exists k. unfold cenum. rewrite p. reflexivity.
   Qed.
 
 End Fresh.
