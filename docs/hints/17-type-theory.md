@@ -1208,6 +1208,21 @@ the naturality proofs `kan_fill_subst`/`path_fill_subst` produce
 compared here, then (d5f3c3) cases on `φh` and `rh = r'h` as
 `ucomp_map_subst_at` does, through `join_el_l`/`join_el_r` and
 `elv_glue_eqv_subst_el`.
+**(d5f3c2) landed** as `TypeTheory/CoeFibPathDecode`
+(`coe_fib_path_decode_elv`, with `fib_tube_decode_elv` and
+`fib_tube_0_decode_elv`), under the hypotheses of
+`coe_ext_decode_elv`. `CoeExtDecode` now exports the square
+comparison `coe_ext_square_decode_elv`, which both use, and
+`KanCapRead.pfam_join_elv_ty` compares joins over two code presheaves
+(`pfam_join_elv` is its case of one). `coe_fib_comp` in a decoded type
+is `kan_comp fib_el_kan` along the pushed line by conversion
+(`kan_subst_value`), so `kan_comp_elv` takes it once its tubes, caps
+and agreement proofs are given explicitly. Name `C` in `elv_pfam` and
+`A1`/`A2` with the sieves in `pfam_join_elv_ty`: a `Cap` or `Tube`
+does not unify with `PFam ?C`. For (d5f3c3), on `φh` the two fields of
+`ucomp_str_l` are now compared by `coe_ext_decode_elv` and
+`coe_fib_path_decode_elv`, with `pc`, `pr`, `pr'` from
+`ucomp_coe_subst`'s line path.
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et

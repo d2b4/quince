@@ -115,9 +115,33 @@ Section KanCapRead.
 
   (** * 3. Joins with the same values *)
 
-  (** Two joins have the same values at [f1] and [f2] when their parts do
-      and each part of the first holds at [f1] only where the matching
-      part of the second holds at [f2]. *)
+  (** Two joins, over two code presheaves, have the same values at [f1]
+      and [f2] when their parts do and each part of the first holds at
+      [f1] only where the matching part of the second holds at [f2]. *)
+  Lemma pfam_join_elv_ty {Γ1 Γ2 : Psh} {A1 : CodePsh U El (elements Γ1)}
+    {A2 : CodePsh U El (elements Γ2)} {c1 c2 : cart_cube} {x1 : GenEl (Γ := Γ1) c1}
+    {x2 : GenEl (Γ := Γ2) c2} {S1 S1' : DSieve c1} {S2 S2' : DSieve c2} (t1 : PFam A1 x1 S1)
+    (t1' : PFam A1 x1 S1') (a1 : PAgree (A := A1) t1 t1') (t2 : PFam A2 x2 S2)
+    (t2' : PFam A2 x2 S2') (a2 : PAgree (A := A2) t2 t2') {m : cart_cube} (f1 : hom m c1)
+    (f2 : hom m c2)
+    (i : ds_holds S1 f1 -> ds_holds S2 f2) (i' : ds_holds S1' f1 -> ds_holds S2' f2)
+    (e : forall p q, elv (t1.1 m f1 p) = elv (t2.1 m f2 q))
+    (e' : forall p q, elv (t1'.1 m f1 p) = elv (t2'.1 m f2 q))
+    (h1 : ds_holds (ds_or S1 S1') f1) (h2 : ds_holds (ds_or S2 S2') f2)
+    : elv ((pfam_join (A := A1) t1 t1' a1).1 m f1 h1)
+      = elv ((pfam_join (A := A2) t2 t2' a2).1 m f2 h2).
+  Proof.
+    change (elv (pfam_join_value U El A1 t1 t1' m f1 h1)
+            = elv (pfam_join_value U El A2 t2 t2' m f2 h2)).
+    unfold pfam_join_value.
+    destruct (orb_case _ _ h1) as [p|p], (orb_case _ _ h2) as [q|q].
+    - exact (e p q).
+    - exact (e p (i p) @ ap elv (a2 m f2 (i p) q)).
+    - exact (e' p (i' p) @ ap elv (a2 m f2 q (i' p))^).
+    - exact (e' p q).
+  Qed.
+
+  (** The case of one code presheaf. *)
   Lemma pfam_join_elv {c1 c2 : cart_cube} {x1 : GenEl c1} {x2 : GenEl c2}
     {S1 S1' : DSieve c1} {S2 S2' : DSieve c2} (t1 : PFam A x1 S1) (t1' : PFam A x1 S1')
     (a1 : PAgree (A := A) t1 t1') (t2 : PFam A x2 S2) (t2' : PFam A x2 S2')
@@ -128,16 +152,7 @@ Section KanCapRead.
     (h1 : ds_holds (ds_or S1 S1') f1) (h2 : ds_holds (ds_or S2 S2') f2)
     : elv ((pfam_join (A := A) t1 t1' a1).1 m f1 h1)
       = elv ((pfam_join (A := A) t2 t2' a2).1 m f2 h2).
-  Proof.
-    change (elv (pfam_join_value U El A t1 t1' m f1 h1)
-            = elv (pfam_join_value U El A t2 t2' m f2 h2)).
-    unfold pfam_join_value.
-    destruct (orb_case _ _ h1) as [p|p], (orb_case _ _ h2) as [q|q].
-    - exact (e p q).
-    - exact (e p (i p) @ ap elv (a2 m f2 (i p) q)).
-    - exact (e' p (i' p) @ ap elv (a2 m f2 q (i' p))^).
-    - exact (e' p q).
-  Qed.
+  Proof. exact (pfam_join_elv_ty t1 t1' a1 t2 t2' a2 f1 f2 i i' e e' h1 h2). Qed.
 
 End KanCapRead.
 
@@ -146,5 +161,7 @@ Arguments cap_read_holds {_ n} s {m} f.
 Arguments cap_read {_ U El Γ A n} x s c.
 Arguments cap_read_agree {_ U El Γ A n} x s c {S} u a _ _ _ _.
 Arguments cap_read_uniform {_ U El Γ A j n} h x s c c' hc m f u u'.
+Arguments pfam_join_elv_ty {_ U El Γ1 Γ2 A1 A2 c1 c2 x1 x2 S1 S1' S2 S2'} t1 t1' a1 t2 t2' a2
+  {m} f1 f2 i i' e e' h1 h2.
 Arguments pfam_join_elv {_ U El Γ A c1 c2 x1 x2 S1 S1' S2 S2'} t1 t1' a1 t2 t2' a2 {m} f1 f2
   i i' e e' h1 h2.

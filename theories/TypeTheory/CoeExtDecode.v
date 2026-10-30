@@ -3,11 +3,12 @@
     composites with the lines have the same points, the extension
     [CoeExtend.coe_ext] of a fibre of coercion in [c]'s decoded type
     has the values of that in [c']'s, from inputs with the same values
-    ([coe_ext_decode_elv]). The extension is a filler of the square
+    ([coe_ext_decode_elv]). The extension is read from the square
     [coe_ext_square], whose tube is coercion and whose cap is a filler
-    in the end of the line; every one of the three is a filler of the
-    universe's [fib_el] ([KanFillSubst]), along lines with the same
-    points ([KanFillValue.kan_fill_elv]).
+    in the end of the line, and the squares have the same values
+    ([coe_ext_square_decode_elv]); every one of the three is a filler
+    of the universe's [fib_el] ([KanFillSubst]), along lines with the
+    same points ([KanFillValue.kan_fill_elv]).
 
     Original over CoeExtend, CoeSquare, CoePartial and KanFillSubst,
     following Angiuli, Brunerie, Coquand, Harper, Hou and Licata,
@@ -20,7 +21,7 @@
     Contents:
     1. The points of the lines
     2. The tube and the cap of the square
-    3. The extension
+    3. The square and the extension
 
     Layer: TypeTheory.
     Dependencies: UnivCompMapSubst, CoeExtend, CoeSquare, CoePartial,
@@ -189,7 +190,73 @@ Section CoeExtDecode.
              pb pω m f u u').
   Qed.
 
-  (** * 3. The extension *)
+  (** * 3. The square and the extension *)
+
+  (** Along lines whose points agree under [c] and [c'], with the same
+      ends, the squares of inputs with the same values have the same
+      values. *)
+  Lemma coe_ext_square_decode_elv (U0 : HSet) (El0 : U0 -> HSet) {Γ Δ Γ' Δ' : Psh}
+    (ℓ : CtxLine Γ Δ) (ℓ' : CtxLine Γ' Δ') (c : NatTrans Δ (fib_presheaf U0 El0))
+    (c' : NatTrans Δ' (fib_presheaf U0 El0)) (ρ ρ' : DimEnd Γ) (ρ2 ρ2' : DimEnd Γ') {n : nat}
+    {x : GenEl (Γ := Γ) (cube n)} (xn : IsNaturalEl x)
+    {x' : GenEl (Γ := Γ') (cube n)} (xn' : IsNaturalEl x')
+    (pc : forall (m : cart_cube) (g : hom m (cube n)),
+        c _ (cl_at ℓ (rkl_ob m) (x m g)) = c' _ (cl_at ℓ' (rkl_ob m) (x' m g)))
+    (pr : forall (m : cart_cube) (g : hom m (cube n)),
+        de_at ρ (rkl_ob m) (x m g) = de_at ρ2 (rkl_ob m) (x' m g))
+    (pr' : forall (m : cart_cube) (g : hom m (cube n)),
+        de_at ρ' (rkl_ob m) (x m g) = de_at ρ2' (rkl_ob m) (x' m g))
+    {ψ : DSieve (cube n)}
+    (b : PFam (cl_ty ℓ (psh_ty_mor U0 El0 cart_cube c (fib_el U0 El0)) ρ') x (ds_top (cube n)))
+    (a : PFam (cl_ty ℓ (psh_ty_mor U0 El0 cart_cube c (fib_el U0 El0)) ρ) x ψ)
+    (ω : Tube (cl_ty ℓ (psh_ty_mor U0 El0 cart_cube c (fib_el U0 El0)) ρ') (wk x) ψ)
+    (e : IsFibrePath (coe_map ℓ (fib_decode_kan U0 El0 c) ρ ρ') b a ω)
+    (b' : PFam (cl_ty ℓ' (psh_ty_mor U0 El0 cart_cube c' (fib_el U0 El0)) ρ2') x'
+            (ds_top (cube n)))
+    (a' : PFam (cl_ty ℓ' (psh_ty_mor U0 El0 cart_cube c' (fib_el U0 El0)) ρ2) x' ψ)
+    (ω' : Tube (cl_ty ℓ' (psh_ty_mor U0 El0 cart_cube c' (fib_el U0 El0)) ρ2') (wk x') ψ)
+    (e' : IsFibrePath (coe_map ℓ' (fib_decode_kan U0 El0 c') ρ2 ρ2') b' a' ω')
+    (pb : forall m f h h', elv (b'.1 m f h') = elv (b.1 m f h))
+    (pa : forall m f h h', elv (a'.1 m f h') = elv (a.1 m f h))
+    (pω : forall m f h h', elv (ω'.1 m f h') = elv (ω.1 m f h))
+    (m : cart_cube) (F : hom m (cube (S (S n)))) (u u' : ds_holds (ds_top (cube (S (S n)))) F)
+    : elv ((coe_ext_square ℓ' (fib_decode_kan U0 El0 c') ρ2 ρ2' xn' b' a' ω' e').1 m F u')
+      = elv ((coe_ext_square ℓ (fib_decode_kan U0 El0 c) ρ ρ' xn b a ω e).1 m F u).
+  Proof.
+    pose (E := psh_ty_mor U0 El0 cart_cube c (fib_el U0 El0)).
+    pose (E' := psh_ty_mor U0 El0 cart_cube c' (fib_el U0 El0)).
+    pose (K := fib_decode_kan U0 El0 c). pose (K' := fib_decode_kan U0 El0 c').
+    pose (wxn := isnaturalel_restrict (cube_wk n) xn).
+    pose (wxn' := isnaturalel_restrict (cube_wk n) xn').
+    (* Both squares are fillers of [fib_el]. *)
+    refine (kan_fill_subst c' (fib_el U0 El0) (fib_el_kan U0 El0) (cl_genel ℓ' (wk x'))
+              (isnaturalel_cl_genel ℓ' wxn') (de_genel ρ2' (wk x')) (sq_sieve ψ)
+              (sq_tube ℓ' K' ρ2 wxn' (sq_sieve_incl ψ) (tube_const a'))
+              (sq_cap ℓ' ρ2' wxn' (path_fill (cl_kan ℓ' E' ρ2' K') xn' b' ω' (snd e')))
+              (sq_agree ℓ' K' ρ2 ρ2' _ _ _ _ (coe_fill_start ℓ' K' ρ2 ρ2' xn' b' a' ω' e'))
+              m F u' @ _
+            @ (kan_fill_subst c (fib_el U0 El0) (fib_el_kan U0 El0) (cl_genel ℓ (wk x))
+                 (isnaturalel_cl_genel ℓ wxn) (de_genel ρ' (wk x)) (sq_sieve ψ)
+                 (sq_tube ℓ K ρ wxn (sq_sieve_incl ψ) (tube_const a))
+                 (sq_cap ℓ ρ' wxn (path_fill (cl_kan ℓ E ρ' K) xn b ω (snd e)))
+                 (sq_agree ℓ K ρ ρ' _ _ _ _ (coe_fill_start ℓ K ρ ρ' xn b a ω e)) m F u)^).
+    pose (pcw := fun m0 g0 => pc m0 (cat_comp g0 (cube_wk n))).
+    pose (prw := fun m0 g0 => pr m0 (cat_comp g0 (cube_wk n))).
+    pose (prw' := fun m0 g0 => pr' m0 (cat_comp g0 (cube_wk n))).
+    unshelve refine (kan_fill_elv (fib_el_kan U0 El0)
+                       (isnaturalel_push c (isnaturalel_cl_genel ℓ wxn))
+                       (isnaturalel_push c' (isnaturalel_cl_genel ℓ' wxn'))
+                       (decode_cl_genel U0 El0 ℓ ℓ' c c' (wk x) (wk x') pcw) _ idpath
+                       _ _ _ _ _ _ _ _ m F u u').
+    - exact (prw' (cube n.+1) (cat_id _)).
+    - intros m0 f h h'.
+      exact (sq_tube_decode_elv U0 El0 ℓ ℓ' c c' ρ ρ2 wxn wxn' pcw prw (sq_sieve_incl ψ)
+               (tube_const a) (tube_const a') (fun m1 f1 h1 h1' => pa m1 _ _ _) m0 f h h').
+    - intros m0 f h h'.
+      exact (sq_cap_decode_elv U0 El0 ℓ ℓ' c c' ρ' ρ2' wxn wxn' _ _
+               (path_fill_cl_decode_elv U0 El0 ℓ ℓ' c c' ρ' ρ2' xn xn' pc pr' b ω (snd e)
+                  b' ω' (snd e') pb pω) m0 f h h').
+  Qed.
 
   (** Along lines whose points agree under [c] and [c'], with the same
       ends, extensions of inputs with the same values have the same
@@ -229,40 +296,8 @@ Section CoeExtDecode.
                  = cat_comp (end_sect ρ x m g) (cube_lift (dim_inst n (inr false)))).
     { unfold end_sect. rewrite (pr m g). reflexivity. }
     refine (elv_pfam (S := ds_top _) _ qF _ idpath @ _).
-    pose (F := cat_comp (end_sect ρ x m g) (cube_lift (dim_inst n (inr false)))).
-    pose (E := psh_ty_mor U0 El0 cart_cube c (fib_el U0 El0)).
-    pose (E' := psh_ty_mor U0 El0 cart_cube c' (fib_el U0 El0)).
-    pose (K := fib_decode_kan U0 El0 c). pose (K' := fib_decode_kan U0 El0 c').
-    pose (wxn := isnaturalel_restrict (cube_wk n) xn).
-    pose (wxn' := isnaturalel_restrict (cube_wk n) xn').
-    (* Both squares are fillers of [fib_el]. *)
-    refine (kan_fill_subst c' (fib_el U0 El0) (fib_el_kan U0 El0) (cl_genel ℓ' (wk x'))
-              (isnaturalel_cl_genel ℓ' wxn') (de_genel ρ2' (wk x')) (sq_sieve ψ)
-              (sq_tube ℓ' K' ρ2 wxn' (sq_sieve_incl ψ) (tube_const a'))
-              (sq_cap ℓ' ρ2' wxn' (path_fill (cl_kan ℓ' E' ρ2' K') xn' b' ω' (snd e')))
-              (sq_agree ℓ' K' ρ2 ρ2' _ _ _ _ (coe_fill_start ℓ' K' ρ2 ρ2' xn' b' a' ω' e'))
-              m F idpath @ _
-            @ (kan_fill_subst c (fib_el U0 El0) (fib_el_kan U0 El0) (cl_genel ℓ (wk x))
-                 (isnaturalel_cl_genel ℓ wxn) (de_genel ρ' (wk x)) (sq_sieve ψ)
-                 (sq_tube ℓ K ρ wxn (sq_sieve_incl ψ) (tube_const a))
-                 (sq_cap ℓ ρ' wxn (path_fill (cl_kan ℓ E ρ' K) xn b ω (snd e)))
-                 (sq_agree ℓ K ρ ρ' _ _ _ _ (coe_fill_start ℓ K ρ ρ' xn b a ω e)) m F idpath)^).
-    pose (pcw := fun m0 g0 => pc m0 (cat_comp g0 (cube_wk n))).
-    pose (prw := fun m0 g0 => pr m0 (cat_comp g0 (cube_wk n))).
-    pose (prw' := fun m0 g0 => pr' m0 (cat_comp g0 (cube_wk n))).
-    unshelve refine (kan_fill_elv (fib_el_kan U0 El0)
-                       (isnaturalel_push c (isnaturalel_cl_genel ℓ wxn))
-                       (isnaturalel_push c' (isnaturalel_cl_genel ℓ' wxn'))
-                       (decode_cl_genel U0 El0 ℓ ℓ' c c' (wk x) (wk x') pcw) _ idpath
-                       _ _ _ _ _ _ _ _ m F idpath idpath).
-    - exact (prw' (cube n.+1) (cat_id _)).
-    - intros m0 f h h'.
-      exact (sq_tube_decode_elv U0 El0 ℓ ℓ' c c' ρ ρ2 wxn wxn' pcw prw (sq_sieve_incl ψ)
-               (tube_const a) (tube_const a') (fun m1 f1 h1 h1' => pa m1 _ _ _) m0 f h h').
-    - intros m0 f h h'.
-      exact (sq_cap_decode_elv U0 El0 ℓ ℓ' c c' ρ' ρ2' wxn wxn' _ _
-               (path_fill_cl_decode_elv U0 El0 ℓ ℓ' c c' ρ' ρ2' xn xn' pc pr' b ω (snd e)
-                  b' ω' (snd e') pb pω) m0 f h h').
+    exact (coe_ext_square_decode_elv U0 El0 ℓ ℓ' c c' ρ ρ' ρ2 ρ2' xn xn' pc pr pr' b a ω e
+             b' a' ω' e' pb pa pω m _ idpath idpath).
   Qed.
 
 End CoeExtDecode.
