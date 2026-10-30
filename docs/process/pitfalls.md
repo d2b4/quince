@@ -697,6 +697,14 @@ entry when the tool is fixed so that the trap is gone.
   grows past the cap, raise `SHARDS` in `scripts/check_assumptions.py`
   and name the new files in `audit/dune`.
 
+- After a change to `.v` files, `_build/default/audit/Assumptions.out`
+  can keep an mtime older than the change though the audit re-ran: dune's
+  shared cache stores outputs by content, so an output identical to an
+  earlier one is a hard link to that file. Ask `dune build -j1
+  audit/Assumptions.out` instead of reading the mtime; one part loads in
+  about 2 s, so a `make verify` of about 10 s after a full build has run
+  the audit (2026-10-30).
+
 - `rocq_step_multi` prints, for every candidate that succeeds, all its
   goals with the whole context; in `KanPiValue` four successes printed
   25 000 tokens. With many goals or a long context, try candidates one
