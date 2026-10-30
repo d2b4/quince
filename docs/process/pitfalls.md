@@ -640,6 +640,13 @@ entry when the tool is fixed so that the trap is gone.
   alone, applied by `exact`, rather than by `assoc` steps in the
   product (2026-10-22, `Categories/Profunctor`).
 
+- `cat_comp` is a Hierarchy operation over the class `CatComp`, not a
+  field of `PreCategory`, so `cat_comp (C := hset_precategory) f g`
+  fails with "Wrong argument name C". Name the precategory through the
+  objects, `@cat_comp hset_precategory _ _ A B Z f g`, as
+  `Category.hset_precategory_comp` does (2026-10-30,
+  `Logic/RegularEpi`).
+
 - In a naturality goal of a `Build_NatTrans` between presheaves on
   `cart_cube`, `intros m k g` gives `g : hom m k` in `opposite
   cart_cube`, and `assoc g f _` reads `g` as a map from `m` ("The term
