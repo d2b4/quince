@@ -1171,6 +1171,23 @@ S (f h)`, while the restricted problem's is `ds_cof S'` with `S' = φh ∨
 `rmor (yoneda_mor h) (ds_cof S)` and `ucomp_restr` differ by a
 transport along that path of cofibrations; compare the Glue data across
 it as one Σ-type, by path induction on the cofibration.
+**(d5f3b) landed** as `TypeTheory/UnivCompMapSubst`
+(`kan_coe_decode_elv`, `ucomp_coe_subst`, `ucomp_map_subst_at`), by
+values (`elv`), at points `cof_point S' f hf` against `cof_point S (f h)
+hf'`, so no path of cofibrations was needed. Coercion in a decoded type
+is a filler of `fib_el` (`kan_fill_subst`), so `kan_fill_elv` compares
+two of them along lines with the same points. Unifying
+`kan_fill_subst _ … _` against the unfolded coercion timed out (over 90
+s); stating the general lemma `kan_coe_decode_elv` over any two maps
+into the universe, with every argument given, elaborates at once. For
+(d5f3c): `ucomp_equivstr` is `EquivStrJoin.equivstr_join` of
+`ucomp_str_l` (coercion's structure) and `ucomp_str_r` (the identity's);
+`UnivCompEquiv.ucomp_strs_agree` reads its `eqv_el` and `eqv_path`
+values through `elv_sub_el`, `eqv_el_map_path`, `elv_eqv_el_transport`,
+`coe_ext_same` and `coe_fib_path_same` down to `id_ext` and
+`path_fill` of decoded types, so compare them along `h` by
+`KanFillSubst.id_ext_subst`, `path_fill_subst` and the `_line` lemmas, as
+that proof does, with `ucomp_coe_subst`'s path of lines.
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et
