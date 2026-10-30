@@ -163,6 +163,8 @@
 | UniMath.OrderTheory.DCPOs.Examples.IdealCompletion (sections 1-3) | `theories/OrderTheory/AbstractBasis.v` | 745 | adapted [74] |
 | UniMath.OrderTheory.DCPOs.Examples.IdealCompletion (section 4) | `theories/OrderTheory/IdealCompletion.v` | 745 | adapted [75] |
 | UniMath.OrderTheory.DCPOs.Examples.IdealCompletion (sections 5, 6) | `theories/OrderTheory/IdealCompletionAlgebraic.v` | 745 | adapted (the compact basis laws as the fields of the record `compact_basis`; Hausdorff separation through `is_hausdorff_separated_iff_basis`) |
+| UniMath.CategoryTheory.Subobjects (sections 1, 2) | `theories/Logic/Subobject.v` | 391 | adapted [76] |
+| UniMath.CategoryTheory.Subobjects (`PullbackSubobject`, section 3) | `theories/Logic/SubobjectPullback.v` | 391 | adapted [76] (the functor laws re-proved as equivalences in the preorder, through `sub_le_pull_iff`) |
 
 Notes:
 
@@ -284,3 +286,4 @@ instances live in the file of each class.
 73. (restated: over a functor rather than a displayed category, the functor into the arrow category unpacked into extension, projection and maps so that it lies over the fibration by definition, and its cartesian squares asked to be pullbacks; fullness and the codomain example, after Jacobs (1999), Definition 10.4.2, p. 613, checked against the book (S17-3), added; 2026-10-21)
 74. (restated: the basis laws as the property class `IsAbstractBasis` over an explicit carrier and relation, an ideal as the record `IsBasisIdeal`; the preorder basis a named definition, not an instance)
 75. (no propositional resizing: an ideal is a predicate `B -> HProp`, one universe above `B`, and the completion the sub-DCPO of `subtype_pdcpo B`, as in de Jong's thesis, section 4.10; the basis carries the small relation `ideal_basis_wb`, equivalent to way-below by upstream's characterisation `way_below_ideal_iff`)
+76. (no quotient: subobjects are the monics into `c` with the factorisation order, a preorder whose equivalent elements have isomorphic domains (`sub_equiv_iso`), not UniMath's set quotient `SubObj`, which needs set quotients and Funext for the functor; the order is the factorisation itself, a proposition because the target is monic, not its truncation; chosen pullbacks the record `PullbackOf`; meets by pullback, preservation of the top and meets, and inverse images in sets original, following Jacobs, *Categorical Logic and Type Theory* (1999), section 1.3 (p. 43), p. 184 and Examples 1.8.3 (iii) (p. 81), read as rendered pages; 2026-10-30)
