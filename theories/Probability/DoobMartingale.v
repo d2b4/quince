@@ -24,10 +24,10 @@
     SequenceSigma, MeasurableConst, MeasurableReal, IntegralLinear, IntegrableSets;
     Probability ProbabilityMeasure, LebesgueExpectation, Independence,
     FiniteSelection, IndependentSelection, Filtration, Martingale, Freezing,
-    IndependentComplements, DoobProcess; Reals Axioms, Derived, Ring,
-    Abs; Hierarchy Operations, Notations, Orders, HPropLattice,
-    Subsets, RangeSum, Projective; HoTT Basics, Types, Truncations,
-    ExcludedMiddle, Spaces.Nat.Core.
+    IndependentComplements, DoobProcess; Analysis BoundedDifferences;
+    Reals Axioms, Derived, Ring, Abs; Hierarchy Operations, Notations,
+    Orders, HPropLattice, Subsets, RangeSum, Projective; HoTT Basics,
+    Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -35,6 +35,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat
 From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Subsets RangeSum
   Projective.
 From Quince.Reals Require Import Axioms Derived Ring Abs.
+From Quince.Analysis Require Import BoundedDifferences.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel SigmaGenerated Integrable
   IndicatorReal ProductSigma SequenceSigma MeasurableReal MeasurableConst IntegralLinear IntegrableSets.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation Independence

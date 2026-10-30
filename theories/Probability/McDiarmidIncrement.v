@@ -29,7 +29,7 @@
     MarkovIntegral, LebesgueExpectation, ProbabilityMeasure; Measure
     DominatedConvergence, IntegralLinear, Integrable, MeasurableConst, MeasurableReal, ProductSigma,
     SequenceSigma, SigmaGenerated, MeasurableMap, Borel, SigmaAlgebra;
-    Analysis Exp, HoeffdingBound, BoundedOscillation; Numbers Linarith;
+    Analysis Exp, HoeffdingBound, BoundedOscillation, BoundedDifferences; Numbers Linarith;
     Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Hierarchy
     Operations, Notations, Orders, RangeSum, Projective; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
@@ -40,7 +40,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Exp HoeffdingBound BoundedOscillation.
+From Quince.Analysis Require Import Exp HoeffdingBound BoundedOscillation BoundedDifferences.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel SigmaGenerated SequenceSigma
   ProductSigma MeasurableReal MeasurableConst Integrable IntegralLinear DominatedConvergence.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation MarkovIntegral

@@ -1,12 +1,13 @@
-(** The Doob martingale of a function of independent variables, its
-    bounded differences and its measurability. Let
+(** The Doob martingale of a function of independent variables and
+    its measurability. Let
     [f] be an independent sequence of random variables and
     [g : (nat -> R) -> R] a measurable function that reads only the
     coordinates below [n] and changes by at most [c i] when coordinate
     [i] alone changes. The Doob martingale takes the first [k] variables
     from the sample and integrates out the rest:
     [Z_k x = E_w g (splice (f · x) (f · w) k)], the sequence [splice y y' k]
-    agreeing with [y] below [k] and with [y'] from [k] on. No conditional
+    agreeing with [y] below [k] and with [y'] from [k] on
+    (Analysis/BoundedDifferences, with the bounds on [g]). No conditional
     expectation is needed: [Z_0] is the constant [E g (f ·)], [Z_n] is
     [g (f ·)], and [|Z_{k+1} - Z_k| ≤ c k] pointwise, since the two
     splices differ only at [k]. [Z_k] is a function of the first [k]
@@ -24,16 +25,15 @@
     conditional expectations.
 
     Contents:
-    1. Splices
-    2. Bounded differences
-    3. The Doob martingale
-    4. Measurability
+    1. The Doob martingale
+    2. Measurability
 
     Layer: Probability.
     Dependencies: Measure SigmaAlgebra, MeasurableMap, Borel,
     SigmaGenerated, ExtendedReal, ExtendedSeries, Measure, Integrable, IndicatorReal,
     SigmaFinite, ProductSigma, ProductMeasure, ProductSigmaFinite,
-    Fubini, SequenceSigma, MeasurableConst, MeasurableReal; Probability
+    Fubini, SequenceSigma, MeasurableConst, MeasurableReal; Analysis
+    BoundedDifferences; Probability
     ProbabilityMeasure, LebesgueExpectation, Independence,
     FiniteSelection, IndependentSelection, Filtration; Numbers Linarith; Reals Axioms,
     Derived, Ring, Order, Abs, AbsTriangle; Hierarchy Operations,
@@ -47,6 +47,7 @@ From Quince.Hierarchy Require Import Operations Notations Orders HPropLattice Su
   Projective.
 From Quince.Reals Require Import Axioms Derived Ring Order Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
+From Quince.Analysis Require Import BoundedDifferences.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel SigmaGenerated ExtendedReal
   ExtendedSeries Measure Integrable IndicatorReal SigmaFinite ProductSigma ProductMeasure ProductSigmaFinite
   Fubini SequenceSigma MeasurableReal MeasurableConst.
@@ -54,42 +55,6 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
   FiniteSelection IndependentSelection Filtration.
 
 Local Open Scope hierarchy_scope.
-
-(** * 1. Splices *)
-
-(** [y] below [k], [y'] from [k] on. *)
-Definition splice {A : Type} (y y' : nat -> A) (k : nat) : nat -> A
-  := fun j => if dec (j < k)%nat then y j else y' j.
-
-Example splice_example : splice (fun _ => 1%nat) (fun _ => 0%nat) 2 1 = 1%nat := idpath.
-
-Section Splices.
-
-  Context {A : Type} (y y' : nat -> A).
-
-  Lemma splice_below (k j : nat) (l : (j < k)%nat) : splice y y' k j = y j.
-  Proof. unfold splice. destruct (dec (j < k)%nat) as [_ | q]; [reflexivity | destruct (q l)]. Qed.
-
-  Lemma splice_above (k j : nat) (l : (k <= j)%nat) : splice y y' k j = y' j.
-  Proof.
-    unfold splice. destruct (dec (j < k)%nat) as [q | _]; [| reflexivity].
-    destruct (lt_irrefl j (leq_trans q l)).
-  Qed.
-
-  Lemma splice_zero `{Funext} : splice y y' 0 = y'.
-  Proof. apply path_forall. intros j. exact (splice_above 0 j (leq_zero_l j)). Qed.
-
-  (** [splice y y' (S k)] and [splice y y' k] differ only at [k]. *)
-  Lemma splice_succ_ne (k j : nat) (q : j <> k) : splice y y' (S k) j = splice y y' k j.
-  Proof.
-    destruct (dec (j < k)%nat) as [l | l].
-    - rewrite (splice_below k j l). exact (splice_below (S k) j (leq_succ_r l)).
-    - assert (le : (k <= j)%nat) by exact (fst geq_iff_not_lt l).
-      rewrite (splice_above k j le). apply splice_above.
-      destruct (equiv_leq_lt_or_eq le) as [lt | e]; [exact lt | destruct (q e^)].
-  Qed.
-
-End Splices.
 
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
@@ -104,45 +69,7 @@ Local Instance measurable_const_seq `{Univalence} `{ExcludedMiddle} {Z : Type} `
   (y : nat -> R) : IsMeasurableMap (fun _ : Z => y)
   := measurable_into_seq _ (fun k => measurable_real_const (y k)).
 
-(** * 2. Bounded differences *)
-
-Section BoundedDifferences.
-
-  Context (n : nat) (c : nat -> R) (g : (nat -> R) -> R)
-    (gn : forall y y', (forall j, (j < n)%nat -> y j = y' j) -> g y = g y')
-    (gc : forall i y y', (forall j, j <> i -> y j = y' j) -> Rabs (g y - g y') ≤ c i).
-
-  Lemma bounded_splice `{Funext} (m : nat) (y y' : nat -> R)
-    : Rabs (g (splice y y' m) - g y') ≤ sum_range c m.
-  Proof.
-    induction m as [| m IH].
-    - rewrite (splice_zero y y'). assert (e : g y' - g y' = 0) by ring_paths.
-      rewrite e, Rabs_R0. exact (Rle_refl _).
-    - pose proof (gc m _ _ (splice_succ_ne y y' m)) as h.
-      pose proof (Rabs_triang (g (splice y y' (S m)) - g (splice y y' m))
-                    (g (splice y y' m) - g y')) as t.
-      assert (e : g (splice y y' (S m)) - g (splice y y' m) + (g (splice y y' m) - g y')
-                  = g (splice y y' (S m)) - g y') by ring_paths.
-      rewrite e in t. change (sum_range c (S m)) with (sum_range c m + c m). linarith.
-  Qed.
-
-  Lemma bounded_diff `{Funext} (y y' : nat -> R) : Rabs (g y - g y') ≤ sum_range c n.
-  Proof.
-    rewrite (gn y (splice y y' n) (fun j l => (splice_below y y' n j l)^)).
-    exact (bounded_splice n y y').
-  Qed.
-
-  Lemma bounded_abs `{Funext} (y : nat -> R) : Rabs (g y) ≤ Rabs (g (fun _ => 0)) + sum_range c n.
-  Proof.
-    pose proof (bounded_diff y (fun _ => 0)) as d.
-    pose proof (Rabs_triang (g y - g (fun _ => 0)) (g (fun _ => 0))) as t.
-    assert (e : g y - g (fun _ => 0) + g (fun _ => 0) = g y) by ring_paths.
-    rewrite e in t. linarith.
-  Qed.
-
-End BoundedDifferences.
-
-(** * 3. The Doob martingale *)
+(** * 1. The Doob martingale *)
 
 Section Doob.
 
@@ -241,7 +168,7 @@ Section Doob.
     unfold splice. destruct (dec (j < k)%nat) as [l | _]; [exact (h j l) | reflexivity].
   Qed.
 
-  (** * 4. Measurability *)
+  (** * 2. Measurability *)
 
   (** The integral over the second factor is measurable for any finite
       measure on the first; a point mass keeps the σ-algebra of the
