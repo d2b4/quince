@@ -328,6 +328,45 @@ and concludes stability for the whole language through `ggn`
 fresh for `φ_n`; in scoped syntax the hint below proposes `ℕ`
 constants added to the signature.
 
+**Split** (2026-10-30): Tarski semantics (b) into (b1) Henkin
+constants, (b2) an enumeration of formulas with fresh constants, (b3)
+the extension lemma (Lemma 11 for `ϕ⊥ := ⊥`) and (b4) the syntactic
+model and completeness.
+
+**Landed** (2026-10-30): Tarski semantics (b1), as `Logic/HenkinSig`
+and `HenkinNd`. `hsig Sg` adds the constant `hconst k` (`inr k`) for
+each `k : nat`; `fcsub F φ κ σ` sends constants by `κ` and variables
+by `σ` into any signature that `F : SigMap Sg Sg2` receives `Sg` in
+(`sigmap_hsig`, `sigmap_id`); `fbound N φ` says every constant of `φ`
+is below `N`. `nd_gen_const`, `henkin_elim` and `nd_unhenkin` take a
+context and formula of any scope. Plan for the rest:
+
+- (b2): from surjections `nat -> maybe` onto `fol_func Sg` and
+  `fol_pred Sg` (stripped from `Combinatorics/Countable`'s
+  `IsCountable` inside a truncated goal), a surjection onto
+  `form (hsig Sg) n`, through terms of bounded height; then
+  `φ_n := e k` when `n = diag_index (k, j)` and `e k` is bounded by
+  `n`, else `fbot`, so the `n`-th formula's constants are below `n`
+  and every formula still appears (take `j` past its bound). A bound
+  for each formula (`{N & fbound N φ}`) needs a maximum over `Fin k`.
+- (b3): `H := femb T ∪ {henkin_ax φ_n n}`; removing the Henkin axioms
+  of a finite context takes the largest index first, whose constant is
+  above every other member's bound (`henkin_elim`); embedded members
+  are bounded by 0 (`fbound_femb`). The maximal step adds `φ_n` when
+  `Ωₙ, φ_n ⊢ ⊥ → Ωₙ ⊢ ⊥`. Membership of `Ω` should be an HProp, so the
+  `∀` clause can strip the merely existing index of `φ`; consistency
+  is then `merely` derivability. Only the `→, ∧, ∀, ⊥` fragment
+  (`neg_fragment`): a maximal theory need not decide `∨` or `∃`.
+- (b4): `nd_unhenkin` turns `femb T ⊢ ⊥` over `hsig Sg` into
+  `ctx_shift T ⊢ ⊥` over `Sg` at scope 1, not scope 0. Scoped
+  derivations at scope 0 allow empty domains (`TValid` at scope 0
+  includes structures on an empty `D`), while the syntactic model's
+  domain, the closed terms of `hsig Sg`, is inhabited. State model
+  existence and completeness, as the paper's `ρ : ℕ → D` does, for
+  inhabited structures, with conclusions at scope `S n`, or for
+  formulas at scope `S n`; completeness at scope 0 for possibly empty
+  structures is a separate question, not in the paper.
+
 **Statements.** Forster, Kirst and Wehr, arXiv 2006.04399v2, section
 3.4, pp. 17–20, for the `→, ∀, ⊥` fragment:
 
