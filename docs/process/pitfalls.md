@@ -822,6 +822,10 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Other tactics
 
+- Over a mediating morphism defined as `pb_lift P _ _ e` with `e` a
+  local lemma, a term `pb_lift_pr1 P _ _ _` left the build with "Stack
+  overflow" while unifying the equation's hole. Name the equation,
+  `pb_lift_pr1 P _ _ e`, as `Logic/KernelPair` does (2026-10-30).
 - To transport along a path `F x = x` built by recursion on `x` (such as
   `pty_term : pty_interp A = A`), do not `generalize (F x)` and
   destruct: after `cbn`, `F x` sits unfolded as a `fix` in implicit
