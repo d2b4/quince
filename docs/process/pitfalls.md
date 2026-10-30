@@ -810,6 +810,16 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Other tactics
 
+- A bare `cbn` on a decoder applied to a built code, such as
+  `tdec (S d) (S (nat_double c))`, also unfolds `nat_split` and
+  `nat_double` of the symbolic code into nested matches, so a following
+  `rewrite (snd (nat_split_double _))` finds no subterm. Restrict it,
+  `cbn [tdec]`, or prove the unfolding once as an equation
+  (`FormEnum.fdec_node`); a depth `S e + d` needs `change` to
+  `S (e + d)` first (2026-10-30, `Logic/FormEnum`).
+- In a file that opens `nat_scope`, `{d : nat & A * B}` parses `*` as
+  multiplication ("has type Type while it is expected to have type
+  nat"); write `(A * B)%type` (2026-10-30, `Logic/FormEnum`).
 - Over a universe `El : U -> HSet`, a goal's `El u` is the coercion
   `trunctype_type (El u)`, so an Ltac pattern `transport (fun t => El
   (@?F t)) ?p ?w` does not match it, and `transport_compose` with `F`

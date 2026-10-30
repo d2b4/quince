@@ -349,7 +349,16 @@ context and formula of any scope. Plan for the rest:
   `n`, else `fbot`, so the `n`-th formula's constants are below `n`
   and every formula still appears (take `j` past its bound). A bound
   for each formula (`{N & fbound N φ}`) needs a maximum over `Fin k`.
-- (b3): `H := femb T ∪ {henkin_ax φ_n n}`; removing the Henkin axioms
+**Landed** (2026-10-30): (b2), as `Logic/FormEnum` and `HenkinEnum`,
+as planned: the symbol codes are section hypotheses `fe`, `pe` with
+`Hits fe f` for every `f` (an `IsSurjection` onto `maybe` gives them
+by `center`, as `countable_form` does); `hsig_fdec fe` codes the
+symbols of `hsig Sg`; closed formulas of `hsig Sg` are
+`fenum (hsig_fdec fe) pe (m := 0)`. In proofs about the decoders use
+`cbn [tdec]`, `cbn [fdec]` or `fdec_node`: a bare `cbn` unfolds
+`nat_split` of a symbolic code and blocks the rewrites.
+
+- (b3): `H := femb T ∪ {henkin_ax (henum n) n}`; removing the Henkin axioms
   of a finite context takes the largest index first, whose constant is
   above every other member's bound (`henkin_elim`); embedded members
   are bounded by 0 (`fbound_femb`). The maximal step adds `φ_n` when
