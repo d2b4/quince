@@ -1,6 +1,6 @@
 (** Lemma 17 of Azar, Munos and Kappen for draws counted in advance.
     The class of MDP/HardChain with each pair [z = (s, a)] at [p₀] or
-    at [p₀ + α] (the parameters of MDP/HardChainRate) is indexed by the
+    at [p₀ + α] (the parameters of MDP/HardChainParams) is indexed by the
     models [m : S * A -> Bool]. An algorithm draws [t z] transitions from
     each pair's rewarding state, the counts fixed in advance, and
     returns an estimate [f w z] of every pair's optimal Q-value from the
@@ -22,8 +22,8 @@
     2. Examples
 
     Layer: MDP.
-    Dependencies: HardChain, HardChainRate, QValues, Pmf; Probability
-    FiniteSpace, BernoulliHistory, TwoPointBound, PairHistory,
+    Dependencies: HardChain, HardChainParams, HardChainRate, QValues,
+    Pmf; Probability FiniteSpace, BernoulliHistory, TwoPointBound, PairHistory,
     PairAverage; Analysis
     Exp; Combinatorics FiniteTypes, FiniteClosure, FiniteSum,
     FiniteSumRing; Reals Axioms, Derived, Ring, Order, Inequalities;
@@ -40,7 +40,7 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp.
 From Quince.Probability Require Import FiniteSpace BernoulliHistory TwoPointBound PairHistory
   PairAverage.
-From Quince.MDP Require Import Pmf QValues HardChain HardChainRate.
+From Quince.MDP Require Import Pmf QValues HardChain HardChainParams HardChainRate.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Lemma 17 for counts fixed in advance *)

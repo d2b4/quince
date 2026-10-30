@@ -37,7 +37,7 @@ headers cite the hint as their route's record.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-29, when the third review of section 31 recorded S31-4, since fixed, and Glue types (d), (d3), (d4), (d4b), (d4d), (d5), (d5d), (d5d3), (d5f), (d5f2), (d5f2b) and (d5f2b2) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2), (d4c), (d4d1), (d4d2), (d5a), (d5b), (d5c), (d5d1), (d5d2), (d5d3a), (d5d3b), (d5e), (d5f1), (d5f2a), (d5f2b1), (d5f2b2a) and (d5f2b2b) landed, the review of section 14 found nothing, and the fifth review of section 15 recorded S15-11 and S15-12. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-29, when the third review of section 31 recorded S31-4, since fixed, and Glue types (d), (d3), (d4), (d4b), (d4d), (d5), (d5d), (d5d3), (d5f), (d5f2), (d5f2b) and (d5f2b2) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2), (d4c), (d4d1), (d4d2), (d5a), (d5b), (d5c), (d5d1), (d5d2), (d5d3a), (d5d3b), (d5e), (d5f1), (d5f2a), (d5f2b1), (d5f2b2a) and (d5f2b2b) landed, the review of section 14 found nothing, and the fifth review of section 15 recorded S15-12, since fixed, and S15-13 (first numbered S15-11 and S15-12, reusing S15-11). Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -553,10 +553,10 @@ Long-run. Each node is split into sub-nodes before work starts.
 | Sample complexity (b3d): theorem 1 for policy iteration: for rules each greedy for the value of the one before, `‖V^{σ_k} - V*‖ ≤ 2γᵏB` (lemma 1), the Q-values within `2γ^{k+1}B` of `Q*`, and so, on (b3c)'s event, policy iteration on the plug-in model with Q-values within `3ε` of the true `Q*` | present | Quince `MDP/SampleBudgetPolicyIteration`; original, after Azar, Munos and Kappen (2013), theorem 1, lemma 1; [hint](hints/15-mdp.md) |
 | Sample complexity (b4a): theorem 2's steps without probability: for a rule greedy for a Q-function `W`, `‖V^σ - V*‖ ≤ 2‖W - Q*‖/(1 - γ)`, so corollary 1 for Q-value iteration; lemma 10, one rule's values and Q-values under two models compared at `V*` up to `γd/(1 - γ)` for kernel deviations of `V^σ - V*` at most `d` | present | Quince `MDP/GreedyQLoss`, `RuleSimulation`; original, after Azar, Munos and Kappen (2013), corollary 1, lemma 10; [hint](hints/15-mdp.md) |
 | Sample complexity (b4b): lemma 13 by a union over the rules: for every rule and pair, Hoeffding for the plug-in mean of `V^σ - V*` puts it within `τ‖V^σ - V*‖` except with probability `2exp(-Nτ²/2)`, and off the union (b4a)'s lemma 10 holds for every rule, the random ones included | present | Quince `MDP/RuleDevUnion`; original, after Azar, Munos and Kappen (2013), lemma 13; [hint](hints/15-mdp.md) |
-| Sample complexity (b4c): lemmas 11 and 14 in values: for any rule `σ`, the main term of lemma 10 within (b2a)'s Bernstein bound with `e₂ = ‖V^σ_u - V*_u‖ + τ/(1 - γ)`, and off the union of (b2b)'s and (b4b)'s events `‖V^σ_t - V*_t‖ ≤ (c + g + e)/(1 - γk/(1 - γ))`, for the rule greedy for the plug-in iterates with corollary 1's `g` | present | Quince `MDP/RuleLossBound`, `OptimalSampleComplexity`; original, after Azar, Munos and Kappen (2013), lemmas 11, 14; [hint](hints/15-mdp.md) |
-| Sample complexity (b4d): theorem 2 in values and Q-values: with probability `1 - δ`, every rule greedy for the `m`th plug-in iterate within `2ε` of the optimum once `N ≥ β³L`, `N ≥ 8γ²β²L'` and `100ρ²β³L ≤ (ε/4)²N`, `L = ln(12M/δ)`, `L' = ln(4K/δ)` over rules and pairs, and `m ≥ ln(12ρβ²/ε)/ln(1/γ)` | present | Quince `MDP/RuleSampleBudget`; original, after Azar, Munos and Kappen (2013), theorem 2; [hint](hints/15-mdp.md) |
+| Sample complexity (b4c): lemmas 11 and 14 in values: for any rule `σ`, the main term of lemma 10 within (b2a)'s Bernstein bound with `e₂ = ‖V^σ_u - V*_u‖ + τ/(1 - γ)`, and off the union of (b2b)'s and (b4b)'s events `‖V^σ_t - V*_t‖ ≤ (c + g + e)/(1 - γk/(1 - γ))`, for the rule greedy for the plug-in iterates with corollary 1's `g` | present | Quince `MDP/RuleLossBound`, `PluginRuleLoss`; original, after Azar, Munos and Kappen (2013), lemmas 11, 14; [hint](hints/15-mdp.md) |
+| Sample complexity (b4d): theorem 2 in values and Q-values: with probability `1 - δ`, every rule greedy for the `m`th plug-in iterate within `2ε` of the optimum once `N ≥ β³L`, `N ≥ 8γ²β²L'` and `100ρ²β³L ≤ (ε/4)²N`, `L = ln(12M/δ)`, `L' = ln(4K/δ)` over rules and pairs, and `m ≥ ln(12ρβ²/ε)/ln(1/γ)` | present | Quince `MDP/RuleBudgetParams`, `RuleSampleBudget`; original, after Azar, Munos and Kappen (2013), theorem 2; [hint](hints/15-mdp.md) |
 | Sample complexity (b5a): lemma 16 for one pair: Bernoulli histories, Le Cam's bound `P_p (not A) + P_q A ≥ ρ^{2t}/2` in the Hellinger affinity `ρ`, `1 - ρ ≤ (q - p)²(1/p + 1/(1-q))/8`, so an estimator misses by more than `ε` with probability `≥ exp(-4th)/4` under one of two laws with targets `2ε` apart | present | Quince `Probability/BernoulliHistory`, `TwoPointBound`; original, after Azar, Munos and Kappen (2013), lemma 16; [hint](hints/15-mdp.md) |
-| Sample complexity (b5b): theorem 3's class of MDPs: a pair leads to a rewarding state that stays with probability `p`, else is absorbed, `Q* = γ/(1 - γp)`; at `p₀ = (4γ - 1)/(3γ)` and `α = 2(1 - γp₀)²ε/γ²` the values are `2ε` apart and (b5a)'s rate at most `256ε²(1 - γ)³`, so lemma 16 at `exp(-1024tε²(1 - γ)³)/4` | present | Quince `MDP/HardChain`, `HardChainRate`; original, after Azar, Munos and Kappen (2013), section 4.2; [hint](hints/15-mdp.md) |
+| Sample complexity (b5b): theorem 3's class of MDPs: a pair leads to a rewarding state that stays with probability `p`, else is absorbed, `Q* = γ/(1 - γp)`; at `p₀ = (4γ - 1)/(3γ)` and `α = 2(1 - γp₀)²ε/γ²` the values are `2ε` apart and (b5a)'s rate at most `256ε²(1 - γ)³`, so lemma 16 at `exp(-1024tε²(1 - γ)³)/4` | present | Quince `MDP/HardChain`, `HardChainParams`, `HardChainRate`; original, after Azar, Munos and Kappen (2013), section 4.2; [hint](hints/15-mdp.md) |
 | Sample complexity (b5c1): lemma 17, counts fixed in advance: `Σ_m Π_x f x (m x) = Π_x Σ_b f x b`; averaged over the `2^N` models choosing `p₀` or `p₀ + α` per pair, all pairs are hit within `ε` with probability at most `Π_z (1 - exp(-4t_z h)/4)`, so `1 - δ ≤ exp(-Σ_z exp(-1024t_z ε²(1 - γ)³)/4)` | present | Quince `Combinatorics/FiniteProduct`, `Probability/PairHistory`, `PairAverage`, `MDP/HardChainPairs`; original, after Azar, Munos and Kappen (2013), lemma 17; [hint](hints/15-mdp.md) |
 | Sample complexity (b5c2): theorem 3 for counts fixed in advance: `exp(-cξ)(1 - t/ξ) ≤ exp(-ct)`, so `Σ_z exp(-ct_z) ≥ exp(-cξ)(N - T/ξ)`, and an algorithm correct with probability `1 - δ` on every model, `0 < δ ≤ 1/2`, draws `T ≥ N ln(N/(16δ))/(2048ε²(1 - γ)³)` in all | present | Quince `MDP/HardChainBound`; original, after Azar, Munos and Kappen (2013), theorem 3 (p. 7) and lemma 17 (pp. 23-24); [hint](hints/15-mdp.md) |
 | Sample complexity (b5c3a): lemma 16 and a theorem 3 for algorithms choosing each pair from the draws so far (footnote 8): `exp(-E₀[C]) ≤ 2(P₀(miss) + P₁(miss))`, `C` the record's chi-square cost; missing each pair with probability `≤ δ` on every model needs `T ≥ N ln(1/(4δ))/(2048ε²(1 - γ)³)` | present | Quince `Probability/AdaptiveHistory`, `MassTwoPoint`, `AdaptiveTwoPoint`, `MDP/HardChainAdaptive`; original, after Azar, Munos and Kappen (2013), pp. 7, 21-23; [hint](hints/15-mdp.md) |
@@ -882,32 +882,7 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S15-11** (fifth review of section 15, 2026-10-29): three MDP/
-  files are well over the 250-line guideline and each splits by
-  subject. `MDP/RuleSampleBudget` (478 lines) holds the real-number
-  bounds on theorem 2's parameters (`half_lt_one` and section
-  `Arithmetic`, lines 71-210: `beta_ge_one`, `shift_le`,
-  `rule_factor_le`, `half_factor_le`, `loss_radius_le`), the rules'
-  level and the union event with its probability (`rule_level` to
-  `prob_rule_budget_event`, lines 214-394), and theorem 2 itself
-  (`greedy_iterate_budget` and its count corollary, lines 395-478).
-  `MDP/RuleLossBound` (330) holds lemmas 11 and 14 for any two models
-  (section `RuleLoss`, lines 75-192) and their plug-in instance off
-  the union of events (section `PluginRuleLoss`, lines 197-322).
-  `MDP/HardChainRate` (300) holds the parameters of lemma 16 with the
-  gap between the two values (`hard_p` to `hard_gap`, lines 56-200)
-  and the rate with lemma 16 for the class (`hard_rate_le` to
-  `hard_lemma16`, lines 202-293). Fixing it gains files a reader can
-  take in one subject at a time, under the guideline the standards
-  script warns on. `RuleSampleBudget` imports `RuleLossBound`, and
-  `HardChainAdaptive`, `HardChainPairs` and `HardChainBound` import
-  `HardChainRate`; Sample complexity (b5c3b) would build on both
-  chains, so each file added on them adds an import to move. Fix (one
-  batch, statements unchanged): split `RuleSampleBudget` into three
-  files along those ranges, `RuleLossBound` into two along its
-  sections, and `HardChainRate` into two, the importers taking the
-  new files; update the rows that name them and the ledger rows.
-- **S15-12** (fifth review of section 15, 2026-10-29):
+- **S15-13** (fifth review of section 15, 2026-10-29):
   `MDP/ReturnLaw` proves `sum_range_scal_l`, `sum_range (fun k => c *
   f k) n = c * sum_range f n` over `R`, which is
   `Hierarchy/RangeSum`'s `sum_range_mult_l` (over any semiring) read
@@ -922,6 +897,17 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   first-term split its header already lists, or use `sum_range_add`;
   delete the two copies, and look for other `R`-specialised copies of
   `RangeSum`'s laws across `theories/`.
+
+S15-12, a finding of the fifth review of section 15 (2026-10-29), was
+fixed on 2026-10-29: `MDP/HardChainParams` holds lemma 16's parameters
+and the gap between the two values, split from `HardChainRate`;
+`MDP/PluginRuleLoss` holds lemma 14 for the plug-in model off the union
+of events, split from `RuleLossBound`; and `MDP/RuleBudgetParams` holds
+the bounds on theorem 2's parameters and the rules' level, split from
+`RuleSampleBudget`. Statements unchanged. `RuleSampleBudget`, now 278
+lines, stays one file: its union event and theorem 2 share one section
+context. The review commit numbered this finding S15-11, an ID the
+section 9 review had used.
 
 S31-4, the finding of the third review of section 31 (2026-10-29), was
 fixed on 2026-10-29: the headers of `SyntheticHomotopy/EMSpace`,

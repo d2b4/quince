@@ -647,7 +647,9 @@ first decision: lemma 16 needs only the two numbers `Q*`.
 pair; `hc_trans`, `hc_reward` paying `1` from a rewarding state),
 `hc_value_fixed` and `hc_opt_value` (by `opt_value_unique`), and
 `hc_opt_q` (`opt_q (hc_start s; a) = γ/(1 - γp(s, a))`, through
-`opt_q_act_value`). `MDP/HardChainRate`: `hard_p`, `hard_alpha`, for
+`opt_q_act_value`). `MDP/HardChainRate` (since 2026-10-29 its
+parameters and `hard_gap` are `MDP/HardChainParams`): `hard_p`,
+`hard_alpha`, for
 `1/2 ≤ γ < 1`, `0 < ε`, `256ε(1 - γ) ≤ 1`: `hard_gap`
 (`γ/(1 - γp₀) + 2ε < γ/(1 - γp₁)`, proved as the polynomial
 `γd - (γ + 2εd)v > 0` so that `field_paths` needs no hypothesis),

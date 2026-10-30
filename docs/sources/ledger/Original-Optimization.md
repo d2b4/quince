@@ -108,11 +108,14 @@ Their history is in `Original.md`; the conventions are in
 | `theories/MDP/GreedyQLoss.v` | original over `MDP/SampleBudgetQIterates` and `QValues` [97] |
 | `theories/MDP/RuleSimulation.v` | original over `MDP/OptimalSimulation`, `BellmanResidual` and `QValues` [97] |
 | `theories/MDP/RuleDevUnion.v` | original over `MDP/RuleSimulation`, `PluginMean` and `Probability/FiniteUnion` [98] |
-| `theories/MDP/RuleLossBound.v` | original over `MDP/RuleDevUnion`, `OptimalVarianceBound`, `OptimalSampleComplexity` and `GreedyQLoss` [99] |
-| `theories/MDP/RuleSampleBudget.v` | original over `MDP/RuleLossBound`, `OptimalSampleBudget` and `SampleBudgetIterates` [100] |
+| `theories/MDP/RuleLossBound.v` | original over `MDP/RuleSimulation`, `OptimalVarianceBound` and `GreedyQLoss` [99] (the plug-in instance moved to `PluginRuleLoss` on 2026-10-29) |
+| `theories/MDP/PluginRuleLoss.v` | original over `MDP/RuleLossBound`, `RuleDevUnion` and `OptimalSampleComplexity` [109] |
+| `theories/MDP/RuleBudgetParams.v` | original over `MDP/RuleLossBound` and `SampleBudgetBound` [110] |
+| `theories/MDP/RuleSampleBudget.v` | original over `MDP/PluginRuleLoss`, `RuleBudgetParams`, `OptimalSampleBudget` and `SampleBudgetIterates` [100] (the parameters' bounds and the rules' level moved to `RuleBudgetParams` on 2026-10-29) |
 | `theories/MDP/HardChain.v` | original over `MDP/QValues` (`opt_q_unique` through `opt_value_unique`) [101] |
-| `theories/MDP/HardChainRate.v` | original over `MDP/HardChain` and `Probability/TwoPointBound` [102] |
-| `theories/MDP/HardChainPairs.v` | original over `MDP/HardChainRate` and `Probability/PairAverage` [103] |
+| `theories/MDP/HardChainParams.v` | original [108] |
+| `theories/MDP/HardChainRate.v` | original over `MDP/HardChainParams`, `HardChain` and `Probability/TwoPointBound` [102] (the parameters and the gap moved to `HardChainParams` on 2026-10-29) |
+| `theories/MDP/HardChainPairs.v` | original over `MDP/HardChainParams`, `HardChainRate` and `Probability/PairAverage` [103] |
 | `theories/MDP/HardChainBound.v` | original over `MDP/HardChainPairs` [104] |
 | `theories/MDP/HardChainAdaptive.v` | original over `MDP/HardChainPairs` and `Probability/AdaptiveTwoPoint` [105] |
 | `theories/Optimization/LinearCone.v` | original over section 11's `DotProduct` [82] |
@@ -232,3 +235,6 @@ Notes:
 105. (lemma 16 and a theorem 3 for adaptive algorithms, Azar, Munos and Kappen (2013), authors' manuscript hal-00831875v1, theorem 3 (p. 7), lemma 16 and footnote 8 (pp. 21-23): against the model with every pair at `p₀` and the one moving pair `z` alone, the record's chi-square cost is `χ²(p₀, p₀ + α) E₀[T_z]` with `χ² ≤ 2048 ε²(1 - γ)³`; an algorithm missing each pair with probability at most `δ` under every model draws `T ≥ N ln (1/(4δ))/(2048 ε²(1 - γ)³)` in all, by Jensen's inequality over the pairs; the paper's `ln N` factor for adaptive algorithms is not covered; 2026-10-28)
 106. (theorem 3's bound on the sum of the gaps, Mei, Xiao, Szepesvári and Schuurmans, arXiv 2005.06392v3, theorem 3 (p. 4) and lemma 4's second part (pp. 14-15 and 19): `c δ_s² ≤ K² (δ_s - δ_{s+1})` from 52's `K π_s(a⋆) ≥ 1`, summed and telescoped, then Cauchy–Schwarz, `Σ_{s<T} δ_s ≤ K √(5T)` at `η = 2/5`, where the constant is `25/8` for Quince's smoothness constant `1`; the `log` bound sums 52's rate over `s ≥ 1` with `Σ_{k<n} 1/(k + 2) ≤ ln (n + 1)`, new in `Analysis/HarmonicSeries` (original there); their `t` is `s + 1`; 2026-10-28)
 107. (Mei, Xiao, Szepesvári and Schuurmans, arXiv 2005.06392v3, the remark "Non-unique optimal actions" (p. 5) and lemma 8's third inequality (equation (260), p. 27): the optimal actions' summed weight `w_θ(x)` in place of `π_θ(a*(x) | x)`; the paper's `π*_θ`, `π_θ` renormalised on the optimal actions, is replaced by the rule choosing the heaviest optimal action, whose weight is at least `w_θ(x) / n_x`, so no performance difference for stochastic policies is needed and the constant is `c / K` with `K = Σ_x n_x` for their `c / √(SA)`; lemma 9 and theorem 4 for the summed weight are new, as the paper proves them for a unique optimal action only (lemma 9's proof, p. 30); 2026-10-28)
+108. (lemma 16's parameters for 102: `p₀ = (4γ - 1)/(3γ)` and `α = 2(1 - γp₀)²ε/γ²` in `(0, 1)` with their bounds, and the two values `γ/(1 - γp)` more than `2ε` apart; Azar, Munos and Kappen (2013), authors' manuscript hal-00831875v1, pp. 21-23; moved from `HardChainRate` on 2026-10-29 by the fix of S15-12, statements unchanged)
+109. (99's lemma 14 for the plug-in model, off the union of the events of `MDP/OptimalSampleComplexity` and `MDP/RuleDevUnion`, with the union's probability; Azar, Munos and Kappen (2013), authors' manuscript hal-00831875v1, lemma 14 (p. 17); moved from `RuleLossBound` on 2026-10-29 by the fix of S15-12, statements unchanged)
+110. (the bounds on theorem 2's parameters for 100, `N ≥ β³L` and `N ≥ 8γ²β²L'` making lemma 14's shift and factor at most `2`, and the rules' level `ln(4K/δ)`; Azar, Munos and Kappen (2013), authors' manuscript hal-00831875v1, p. 18; moved from `RuleSampleBudget` on 2026-10-29 by the fix of S15-12, statements unchanged)

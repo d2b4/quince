@@ -1,6 +1,6 @@
 (** Lemma 16 and a theorem 3 of Azar, Munos and Kappen for algorithms
     that choose the pair they sample from the samples so far. On the
-    class of MDP/HardChain at the parameters of MDP/HardChainRate, an
+    class of MDP/HardChain at the parameters of MDP/HardChainParams, an
     algorithm [sel] (Probability/AdaptiveHistory) draws [T] transitions
     in all, each from the rewarding state of the pair it names after
     the draws before, and returns an estimate [f w z] of every pair's
@@ -36,8 +36,8 @@
     4. Examples
 
     Layer: MDP.
-    Dependencies: HardChainPairs, HardChainRate, HardChain, QValues,
-    Pmf; Probability FiniteSpace, BernoulliHistory, TwoPointBound,
+    Dependencies: HardChainPairs, HardChainParams, HardChainRate,
+    HardChain, QValues, Pmf; Probability FiniteSpace, BernoulliHistory, TwoPointBound,
     PairHistory, AdaptiveHistory, MassTwoPoint, AdaptiveTwoPoint;
     Analysis Exp, Ln; Combinatorics FiniteTypes, FiniteDecidable, FiniteSum,
     FiniteSumRing; Reals Axioms, Derived, Ring, Order, Inequalities,
@@ -54,7 +54,7 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln.
 From Quince.Probability Require Import FiniteSpace BernoulliHistory TwoPointBound PairHistory
   AdaptiveHistory MassTwoPoint AdaptiveTwoPoint.
-From Quince.MDP Require Import Pmf QValues HardChain HardChainRate HardChainPairs.
+From Quince.MDP Require Import Pmf QValues HardChain HardChainParams HardChainRate HardChainPairs.
 Local Open Scope hierarchy_scope.
 
 (** The side conditions of [field_paths] here: positive by the context,

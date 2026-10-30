@@ -1,6 +1,6 @@
 (** Theorem 3 of Azar, Munos and Kappen for draws counted in advance:
     the lower bound on the sample count. On the class of MDP/HardChain
-    at the parameters of MDP/HardChainRate, with [N] pairs and [t z]
+    at the parameters of MDP/HardChainParams, with [N] pairs and [t z]
     draws from pair [z], [T = Σ_z t z] in all, an algorithm whose
     estimates are within [ε] of every pair's optimal Q-value with
     probability at least [1 - δ] under every model, for
@@ -27,7 +27,7 @@
     3. Examples
 
     Layer: MDP.
-    Dependencies: HardChainPairs, HardChainRate, HardChain; Probability
+    Dependencies: HardChainPairs, HardChainParams, HardChain; Probability
     FiniteSpace, PairHistory; Analysis Exp, Ln, ProductBounds;
     Combinatorics FiniteTypes, FiniteSum, FiniteSumRing; Reals Axioms,
     Derived, Ring, Order, Inequalities; Numbers Linarith; Hierarchy
@@ -42,7 +42,7 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp Ln ProductBounds.
 From Quince.Probability Require Import FiniteSpace PairHistory.
-From Quince.MDP Require Import HardChain HardChainRate HardChainPairs.
+From Quince.MDP Require Import HardChain HardChainParams HardChainPairs.
 Local Open Scope hierarchy_scope.
 
 (** The side conditions of [field_paths] here: a small numeral, where
