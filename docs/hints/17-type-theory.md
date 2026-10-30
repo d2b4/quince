@@ -1556,3 +1556,26 @@ does not match; unfold `uf_fill` first. `unglue_eqv` takes `w`, `K`,
 `E` as binders: under a section `Context` its statement alone took 78
 seconds (pitfalls, "Universes"). (f3), Corollary 10, is next and is to
 be split before work.
+
+**(f3) split** on 2026-10-30 into (f3a) to (f3e). Cohen et al.'s proof
+of Corollary 10 (p. 16) uses that `isEquiv X A f.1` is a proposition,
+which needs `Equiv` as a type of the model; their footnote 11 (p. 32)
+says the proof of Theorem 9 can extend `f.2` instead. Here Corollary 10
+is that form, Lemma 5's operation with footnote 3 (p. 12): a partial
+`(T, w, E)` on `φ` extends, by Glue, to a total `(G, unglue,
+unglue_eqv)` equal to it on `φ` and stable under substitution. (f3a)
+is `unglue` on `φ`, (f3b) and (f3c) `unglue_eqv` on `φ`, (f3d) along a
+substitution, (f3e) the statement over the universe's codes, with
+`UnivCompGlue.ucomp_code_restrict` as the pattern for the code on `φ`.
+
+**(f3a) landed** as `TypeTheory/UnglueRestrict` (`unglue_restr`,
+`unglue_restrict`). It needs no Kan structure: `path_sigma_hprop` and
+two `path_forall`, `elv_cpshmap_transport` with the element moved back
+along `glue_restrict_code`, then `GlueInMor.unglue_at_true` at
+`El_cofc _ q` and `elv_cpshmap` along `eissect (El_cofc _) q`. For
+(f3b): `eqv_subst (incl Γ φ)` of `unglue_eqv` reads `ug_glue` and
+`uf_path` at `incl ∘ x`, where `φ` holds at every point, so the sieve of
+`UnglueEquivSieve` is the whole cube; `ug_glue` there is
+`glue_in_at_true` of `ue_t` (`ug_glue_t`), `uf_path` the fill's tube
+`ue_tube` (`uf_path_β`), and these are `E`'s outputs at lifted inputs,
+compared with `E` at `x` by `eqv_el_uniform` and `eqv_path_uniform`.
