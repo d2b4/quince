@@ -1363,3 +1363,14 @@ restricted context are identified (`z.1 = z'.1`, the rest is a
 proposition), since it takes one point for both maps.
 **Checked against.** Cohen et al., arXiv 1611.02108v1, p. 21 (text).
 The (d5f3f2)-(d5f3f4) plan is this hint's suggestion.
+**(d5f3f4) landed** as `TypeTheory/UnivKanSubst` (`ucomp_code_val`,
+`univ_kan_subst`, `univ_fib_ty_subst`), as planned above. For `pw`,
+both points are moved to `cof_point _ z.1 (cof_holds _ z)` by
+`path_sigma_hprop` and `UnivCodeSubst.elv_fam_path`; `pT` is
+`ty_subst_id` followed by `ucomp_decode_val`, since `restr_cast idpath`
+is the identity. In `univ_kan_subst`, after `kan_transport_value` and
+`transport_El_code` with `l := idpath`, both sides are `ucomp_code`
+read along the weakening and `ap` of `ucomp_code_val` closes the goal
+by conversion. Pass the path to `transport_El_code` explicitly: left
+implicit, `B1` is inferred wrong. `univ_push_val` and
+`cap_end_decode_val` take no `cofc`, `El_cofc`.
