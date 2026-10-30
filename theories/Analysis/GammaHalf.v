@@ -42,9 +42,6 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. The square root as a power *)
 
-Lemma Rinv_2_pos : 0 < / (2 : R).
-Proof. pose proof Rlt_0_2. linarith. Qed.
-
 Lemma Rpower_half_sq (t : R) (ht : 0 < t) : Rpower t (/ 2) * Rpower t (/ 2) = t.
 Proof.
   rewrite <- Rpower_plus.
@@ -88,7 +85,7 @@ Section GammaHalf.
     : RiemannInt (euler_integrand (/ 2)) c b pr
       = 2 * (gauss_G (Rpower b (/ 2)) - gauss_G (Rpower c (/ 2))).
   Proof.
-    pose proof (Rpower_le_base c b (/ 2) (Rlt_le_incl _ _ Rinv_2_pos) hc cb) as le.
+    pose proof (Rpower_le_base c b (/ 2) (Rlt_le_incl _ _ (Rinv_pos 2 Rlt_0_2)) hc cb) as le.
     pose (q := continuity_implies_RiemannInt _ c b cb
                  (fun t h _ => continuity_euler_half_subst t (Rlt_le_trans _ _ _ hc h))).
     pose proof (RiemannInt_substitution_le gauss continuity_gauss (fun t => Rpower t (/ 2))
@@ -116,7 +113,7 @@ Section GammaHalf.
     refine (fun c h1 h2 => euler_integrable _ c 1 h1 h2, fun eps he => _).
     pose proof Rlt_0_2.
     pose proof (continuity_pt_full _ 0 continuity_gauss_G_0 (eps / 2) ltac:(linarith)) as w1.
-    pose proof (Rpower_small (/ 2) Rinv_2_pos) as w2.
+    pose proof (Rpower_small (/ 2) (Rinv_pos 2 Rlt_0_2)) as w2.
     strip_truncations. destruct w1 as [d1 [hd1 hG]].
     refine (Trunc_functor (-1) _ (w2 d1 hd1)). clear w2.
     intros [d [hd hp]]. refine (d; (hd, fun c pr hc cd => _)).
@@ -140,7 +137,7 @@ Section GammaHalf.
     exists (Rmax 1 B * Rmax 1 B). intros b pr hb.
     pose proof (integrable_le _ _ _ pr) as b1.
     rewrite (RiemannInt_euler_half 1 b Rlt_0_1 b1 pr), Rpower_base_1.
-    pose proof (Rpower_le_base _ b (/ 2) (Rlt_le_incl _ _ Rinv_2_pos) (Rmult_lt_0_compat _ _ M0 M0) hb) as hM.
+    pose proof (Rpower_le_base _ b (/ 2) (Rlt_le_incl _ _ (Rinv_pos 2 Rlt_0_2)) (Rmult_lt_0_compat _ _ M0 M0) hb) as hM.
     rewrite (Rpower_half_of_sq _ M0) in hM.
     pose proof (Rdist_lt_bounds _ _ _ (hB _ (Rle_trans _ _ _ (Rmax_r 1 B) hM))) as [c1 c2].
     refine (Rdist_lt_of_bounds _ _ _ _ _); linarith.

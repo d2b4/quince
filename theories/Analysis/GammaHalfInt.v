@@ -35,7 +35,7 @@ From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
 Lemma INR_half_pos (n : nat) : 0 < INR n + / 2.
-Proof. pose proof (INR_nonneg n). pose proof Rinv_2_pos. linarith. Qed.
+Proof. pose proof (INR_nonneg n). pose proof (Rinv_pos 2 Rlt_0_2). linarith. Qed.
 
 Section HalfIntegers.
 
@@ -61,7 +61,7 @@ Section HalfIntegers.
 
   Lemma gamma_half_int_0 : gamma_half_int 0 = sqrt pi.
   Proof.
-    unfold gamma_half_int. refine (gamma_path _ _ _ Rinv_2_pos _ @ gamma_half _).
+    unfold gamma_half_int. refine (gamma_path _ _ _ (Rinv_pos 2 Rlt_0_2) _ @ gamma_half _).
     change (INR 0) with (0 : R). ring_paths.
   Qed.
 
@@ -94,7 +94,7 @@ Section HalfIntegers.
   Lemma gamma_mid_sq (x y : R) (hx : 0 < x) (hy : 0 < y) (hz : 0 < / 2 * x + (1 - / 2) * y)
     : gamma _ hz * gamma _ hz ≤ gamma x hx * gamma y hy.
   Proof.
-    pose proof (gamma_log_convex x y (/ 2) hx hy (Rlt_le_incl _ _ Rinv_2_pos)) as c.
+    pose proof (gamma_log_convex x y (/ 2) hx hy (Rlt_le_incl _ _ (Rinv_pos 2 Rlt_0_2))) as c.
     assert (h1 : / 2 ≤ (1 : R)) by linarith.
     specialize (c h1 hz).
     assert (e : 1 - / 2 = (/ 2 : R)) by (field_paths; exact (Rlt_Req_neq' _ Rlt_0_2)).

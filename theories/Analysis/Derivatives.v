@@ -58,10 +58,6 @@ Qed.
 Lemma limit_value (f : R -> R) (x0 l m : R) : l = m -> limit_pt f x0 l -> limit_pt f x0 m.
 Proof. intro p. exact (transport (limit_pt f x0) p). Qed.
 
-(** h / h = 1 off zero. *)
-Lemma Rdiv_self (h : R) : h <> 0 -> h / h = 1.
-Proof. exact (Rinv_l h). Qed.
-
 (** * 2. [derivable_pt_lim]; extensionality, local agreement and uniqueness *)
 
 Definition derivable_pt_lim (f : R -> R) (x l : R) : Type
@@ -120,7 +116,7 @@ Example derivable_pt_lim_const_example : derivable_pt_lim (fun _ => 1) 0 0
 Lemma derivable_pt_lim_id (x : R) : derivable_pt_lim (fun y => y) x 1.
 Proof.
   refine (limit_ext_off (fun _ => 1) _ 0 1 (fun h n => _) (limit_const 1 0)).
-  refine ((Rdiv_self h n)^ @ _). ring_paths.
+  refine ((Rinv_l h n)^ @ _). ring_paths.
 Qed.
 
 Lemma derivable_pt_lim_plus (f g : R -> R) (x l m : R)
@@ -162,7 +158,7 @@ Proof.
   refine (limit_ext_off (fun h => f x + h * ((f (x + h) - f x) / h)) _ 0 _ (fun h n => _)
             (limit_plus _ _ 0 _ _ (limit_const (f x) 0) (limit_mult _ _ 0 0 l (limit_id 0) Hf))).
   transitivity (f x + (f (x + h) - f x) * (h / h)); [ring_paths |].
-  rewrite (Rdiv_self h n). ring_paths.
+  rewrite (Rinv_l h n). ring_paths.
 Qed.
 
 (** Moving the point of a limit. *)
@@ -202,7 +198,7 @@ Lemma quotient_error (f : R -> R) (x l k : R) (n : k <> 0)
 Proof.
   refine ((Rabs_mult _ _)^ @ ap Rabs _).
   transitivity ((f (x + k) - f x) * (k / k) - l * k); [ring_paths |].
-  rewrite (Rdiv_self k n). ring_paths.
+  rewrite (Rinv_l k n). ring_paths.
 Qed.
 
 Lemma derivable_pt_lim_quadratic (f : R -> R) (x l r K : R) (hr : 0 < r) (hK : 0 ≤ K)

@@ -86,7 +86,7 @@ Proof.
   - assert (p : f x + (f (x + h) - f x) = f (x + h)) by ring_paths.
     rewrite p.
     transitivity ((g (f (x + h)) - g (f x)) / h * ((f (x + h) - f x) / (f (x + h) - f x)));
-      [rewrite (Rdiv_self _ n); ring_paths | ring_paths].
+      [rewrite (Rinv_l _ n); ring_paths | ring_paths].
 Qed.
 
 (** * 3. The chain rule *)

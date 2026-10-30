@@ -139,7 +139,7 @@ Section Lojasiewicz.
     refine (transport (fun z => z ≤ _) _
               (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hmp)) k)).
     transitivity (a * ((μ x * p x (σ x)) * / (μ x * p x (σ x)))); [ring_paths |].
-    rewrite (Rdiv_self _ (Rlt_neq _ hmp)). ring_paths.
+    rewrite (Rinv_l _ (Rlt_neq _ hmp)). ring_paths.
   Qed.
 
   Context (m c : R) (hm : 0 < m) (hc : 0 < c) (hμm : forall x, m ≤ μ x)

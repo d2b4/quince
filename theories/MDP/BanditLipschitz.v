@@ -140,7 +140,7 @@ Section Lipschitz.
     pose proof (Rmult_le_compat_l ρ _ _ (Rlt_le_incl _ _ hρ) h) as k.
     assert (e : forall z, ρ * (/ ρ * z) = z).
     { intros z. transitivity ((ρ * / ρ) * z); [ring_paths |].
-      rewrite (Rdiv_self _ (Rlt_neq _ hρ)). ring_paths. }
+      rewrite (Rinv_l _ (Rlt_neq _ hρ)). ring_paths. }
     assert (e2 : ρ * (/ ρ * bandit_value l r θ + / ρ * G - S / 2)
                  = bandit_value l r θ + G - ρ * S / 2).
     { transitivity (ρ * (/ ρ * (bandit_value l r θ + G)) - ρ * S / 2); [ring_paths |].

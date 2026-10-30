@@ -162,7 +162,7 @@ Section PseudoRate.
       pose proof (snd (softmax_gap_bounds t reward hr0 hr1 acts ne γ hγ0 hγ1 μ hμ hμ1 σ hopt θ1))
         as k.
       rewrite <- er in k. pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hg) k) as k'.
-      rewrite (Rdiv_self _ (Rlt_neq _ hg)) in k'. exact k'. }
+      rewrite (Rinv_l _ (Rlt_neq _ hg)) in k'. exact k'. }
     assert (hs : forall k, (k < T)%nat -> δ (S k) ≤ δ k - a * (δ k * δ k)).
     { intros k p. unfold δ.
       change (softmax_iter θ1 (S k))

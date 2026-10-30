@@ -42,9 +42,6 @@ Qed.
 Lemma Rminus_half_lt (c d : R) : 0 < d -> c - d < c - d / 2.
 Proof. intro. linarith. Qed.
 
-Lemma Rminus_lt_self (c d : R) : 0 < d -> c - d < c.
-Proof. intro. linarith. Qed.
-
 (** * 2. The theorem at zero *)
 
 Theorem ivt_zero (f : R -> R) (a b : R) (hab : a ≤ b) (hc : continuous_on f a b)
