@@ -356,7 +356,8 @@ End Linear.
 
 **Split.** (a) master theorem cases 1–3 with the floor, steps 1–5, one
 or two batches (unfolding and case 3, then cases 1 and 2). The map
-splits it as (a1) steps 1–3, (a2) case 3, (a3) cases 1 and 2.
+splits it as (a1) steps 1–3, (a2) case 3, (a3a) case 1 and (a3b)
+case 2 ((a3) was split on 2026-10-30).
 (b) linear recurrences, step 7, one batch. (c) Akra–Bazzi, step 6, far,
 after section 5's integration and the IVT are in use here.
 
@@ -393,6 +394,23 @@ gives `T n ≤ K g n` with `K = 1 + 1/(1 - c) + a M S`, where `M` is the
 The `Ω` hypothesis only makes `g` eventually positive
 (`master_case3_pos` takes that directly). `g ≥ 0` and `T 0 ≥ 0` are
 hypotheses. (a3) needs `master_unfold` and the geometric sums.
+
+**(a3a) landed** on 2026-10-30 as `Complexity/MasterCase1`, again
+without `master_unfold` or `GP_finite`: the substitution method in
+digit form. With `L = digits b n` and `g (S m) ≤ C r^L` for all `m`
+(`0 < r < a`), strong induction gives `T (S m) ≤ K a^L - D r^L` with
+`D (a - r) = C r` (`master_digits_upper`); `digits_div` makes the floor
+exact, and the case `S m / b = 0` fixes `K = T 0 + (C + D) r / a`.
+`master_lower` gives `a^L T 0 ≤ T n` for `g ≥ 0`. The book's
+`O(n^(e - ε))` becomes `O(r^L)` for `r = exp (ln a - ε ln b)`, since
+`crit_exp r b = e - ε` and `pow_digits_theta` at `r`; the `n` below the
+`O`'s threshold join `C` through `fold_range Rmax` of `g n / r^L`.
+For (a3b), the same digit form should serve: with `g (S m) ≤ C a^L L^k`
+(natural `k`; `ln n` is within `ln b` of `L ln b`), the invariant
+`T n ≤ K a^L L^(k+1)` closes with `K ≥ C` and `T 0`, as
+`(L - 1)^(k+1) ≤ L^(k+1) - L^k`. The lower bound holds only past the
+`Θ`'s threshold, so it needs `T ≥ 0` and an invariant that starts at
+the threshold's digit count.
 
 ## Cost semantics and amortisation
 
