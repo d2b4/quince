@@ -148,6 +148,10 @@ entry when the tool is fixed so that the trap is gone.
   The statement of a lemma about `psh_ty_mor (incl Γ φ) (glue_ty w)`
   under such a `Context` did not elaborate in 120 s; with `w` a binder it
   took 0.5 s (2026-10-29, `TypeTheory/GlueRestrict`).
+  A statement about `wg_base (partial_map_subst σ w) (kan_subst σ A K)`
+  under one `Context` declaring `σ`, `w`, `K` and the inputs did not
+  elaborate in 300 s; with every variable a binder it took well under a
+  second (2026-10-29, `TypeTheory/GlueWeakSubst`).
 - `KanCapRead.cap_read`'s argument is a `PFam` with two universes
   identified, and `kan_comp`'s `Cap` over section variables does not fit
   it. Pass the composite through `pfam_mono (fun _ _ p => p)`, which

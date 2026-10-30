@@ -1118,6 +1118,19 @@ theorem with `glue_eqv_subst σ w E` and `kan_subst σ A K`; along a
 line `x` of `Δ` the lifted lines of `GlueEquivLift.cof_lift` for `φσ`,
 pushed along `σ⁺`, equal those for `φ` along `σ ∘ x` by
 `path_sigma_hprop`, which gives `elv_glue_eqv_subst_el`'s `Q`.
+(d5f2b2) was split the same day into (d5f2b2a), Glue's extension and
+weak glueing along `σ`, and (d5f2b2b), `glue_kan` along `σ`.
+**(d5f2b2a) landed** as `TypeTheory/GlueWeakSubst` (`ge_t_subst`,
+`ge_tube_subst`, `wg_base_subst`, `weak_glue_subst`,
+`weak_glue_ge_subst`). For (d5f2b2b), `glue_kan`'s composite is
+`icom`, whose value at `f1` is `ic_wg` at `f1 ∘ wk` (`icom_value`), so
+after `path_kanstr`, `elv_inj` and `elv_kan_transport` the goal is
+`weak_glue_ge_subst` at the end line `x ∘ ⟨r'/z⟩`, with `Q` by funext
+and `hb`, `hg` the values of `ic_b` (`kan_comp_elv K`, as in
+`GlueKan.ic_b_uniform`) and of the join `ic_g` (`pagree_join_l`/`_r`
+case by case, as in `wg_base_subst`). State such lemmas with every
+variable a binder, not under a section `Context` (pitfalls,
+"Universes").
 
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
