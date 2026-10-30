@@ -1115,6 +1115,19 @@ verifier by `polytime_compose`. The certificate bound becomes
 `nphard_polyreduces` is `polyreduces_trans`. `strip_truncations` also
 opens every `poly_bounded` hypothesis in context; give it back as `tr`.
 
+**(c)'s (b) landed** on 2026-10-30 as `Complexity/NPHardness`:
+`lam_map_fst` is `λz. z (λab. (λu. λc. c u b) ((λ s_g) a))`, and
+`lcomputable_map_fst` runs it in `5 + T` steps for a monotone `T`;
+`polytime_map_fst`, `inNP_polyreduces` (Lemma 7.1), `NPHard`,
+`NPComplete`, `nphard_polyreduces` (Lemma 7.2),
+`npcomplete_polyreduces` and `nphard_inP`. Substitution under two
+binders computes (`subst_abs2` is `idpath`), and a weakened closed term
+is fixed by every substitution (`subst_wk0_any`). In a run, give
+`lstep_beta_abs` its body explicitly when the redex is an `inst` that
+has not been unfolded, or unification fails on a scope. The next
+section 18 row is Cook-Levin, which needs a Turing machine model and a
+compiler to L-terms that no row defines.
+
 **Checked against.** Forster, Kunze and Roth, arXiv 1902.07515v1,
 pp. 2–3 and 6 (LaTeX source and text, and the rendered p. 2); Gäher
 and Kunze (ITP 2021), pp. 5–6 and 14 (text, and the rendered p. 5);
