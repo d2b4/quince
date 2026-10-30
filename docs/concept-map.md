@@ -37,7 +37,7 @@ headers cite the hint as their route's record.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-30, when S3-9 was fixed, the sixth review of section 3 recorded S3-9 and S3-10, (f2) was split and (f2a) landed, (f) was split and Glue types (f1) landed, (e6b) and (e6a) landed, Glue types (e5) landed, S1-12 was fixed, the sixth review of section 1 recorded S1-12, Glue types (e4) landed, (e3) and (e2) landed, (e) was split and (e1) landed, (d5f3f4) landed, the fifth review of section 16 recorded S16-7, since fixed, Glue types (d5f3f3) and (d5f3f2) landed, (d5f3d2) landed, (d5f3d) was split and (d5f3d1) landed, (d5f3c3c) and (d5f3c3b) landed, (d5f3c3) was split and (d5f3c3a) landed, (d5f3c2) landed, (d5f3c) was split and (d5f3c1) landed, the third review of section 32 found nothing, the third review of section 31 recorded S31-4, since fixed, and Glue types (d), (d3), (d4), (d4b), (d4d), (d5), (d5d), (d5d3), (d5f), (d5f2), (d5f2b), (d5f2b2) and (d5f3) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2), (d4c), (d4d1), (d4d2), (d5a), (d5b), (d5c), (d5d1), (d5d2), (d5d3a), (d5d3b), (d5e), (d5f1), (d5f2a), (d5f2b1), (d5f2b2a), (d5f2b2b), (d5f2c), (d5f3a) and (d5f3b) landed, the review of section 14 found nothing, and the fifth review of section 15 recorded S15-12 and S15-13, both since fixed (first numbered S15-11 and S15-12, reusing S15-11). Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-30, when S3-10 and S3-9 were fixed, the sixth review of section 3 recorded S3-9 and S3-10, (f2) was split and (f2a) landed, (f) was split and Glue types (f1) landed, (e6b) and (e6a) landed, Glue types (e5) landed, S1-12 was fixed, the sixth review of section 1 recorded S1-12, Glue types (e4) landed, (e3) and (e2) landed, (e) was split and (e1) landed, (d5f3f4) landed, the fifth review of section 16 recorded S16-7, since fixed, Glue types (d5f3f3) and (d5f3f2) landed, (d5f3d2) landed, (d5f3d) was split and (d5f3d1) landed, (d5f3c3c) and (d5f3c3b) landed, (d5f3c3) was split and (d5f3c3a) landed, (d5f3c2) landed, (d5f3c) was split and (d5f3c1) landed, the third review of section 32 found nothing, the third review of section 31 recorded S31-4, since fixed, and Glue types (d), (d3), (d4), (d4b), (d4d), (d5), (d5d), (d5d3), (d5f), (d5f2), (d5f2b), (d5f2b2) and (d5f3) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2), (d4c), (d4d1), (d4d2), (d5a), (d5b), (d5c), (d5d1), (d5d2), (d5d3a), (d5d3b), (d5e), (d5f1), (d5f2a), (d5f2b1), (d5f2b2a), (d5f2b2b), (d5f2c), (d5f3a) and (d5f3b) landed, the review of section 14 found nothing, and the fifth review of section 15 recorded S15-12 and S15-13, both since fixed (first numbered S15-11 and S15-12, reusing S15-11). Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -906,15 +906,15 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S3-10** (sixth review of section 3, 2026-10-30): the backlog line
-  of 2026-10-23 on the kernel's `Spaces/Card` changing `irreflexivity`'s
-  arguments (naming `OrderTheory/Choice` and `OrderTheory/Cardinal`) is
-  a pitfall, not open work: the backlog's header sends pitfalls to
-  `pitfalls.md`, which already records the lesson (write
-  `irreflexivity (R := lt) x`, from the S3-6 fix), and no file under
-  `theories/` imports the kernel's `Spaces/Card` any more. Fix (one
-  batch, no `.v` file): delete the line, after checking that the
-  pitfall's entry under "Other tactics" covers what it says.
+None is open.
+
+S3-10, the second finding of the sixth review of section 3
+(2026-10-30), was fixed on 2026-10-30: the backlog line of 2026-10-23
+on the kernel's `Spaces/Card` changing `irreflexivity`'s arguments was
+a pitfall, not open work; it is deleted, and its general lesson (a
+kernel module that loads `Classes` changes core `Arguments`) is folded
+into the `irreflexivity (R := lt)` entry under "Other tactics" in
+`pitfalls.md`. No file under `theories/` imports `Spaces/Card`.
 
 S3-9, the finding of the sixth review of section 3 (2026-10-30), was
 fixed on 2026-10-30: `TypeTheory/MonotoneBool` drops `bool_le` for

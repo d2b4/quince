@@ -193,14 +193,6 @@ maintain status columns. Pitfalls met while proving are in
   `Hierarchy/` beside `PointedFiber` and `ObjectClassifier`, leaving
   the loop and truncation lemmas in `SyntheticHomotopy/`; it needs a
   plan of its own (or an owner decision on the layer table).
-- 2026-10-23: a kernel module that loads Coq-HoTT's `Classes` changes
-  global settings of the core in every file that imports it, even
-  without importing `Classes`: the kernel's `Spaces/Card` made
-  `irreflexivity`'s relation explicit, so `OrderTheory/Choice` wrote
-  `irreflexivity lt x`, which failed once Finite types (c) switched it
-  to `OrderTheory/Cardinal`. When switching a file off such a module,
-  expect `Arguments` and instance differences, and write the relation
-  as `(R := lt)`.
 - 2026-10-23: `scripts/check_standards.py`'s duplicate-name check reads
   a comment line that begins with a declaration keyword as a
   declaration: `Lemma A.2, printed p. 172` in a header and `Theorem

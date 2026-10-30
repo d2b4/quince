@@ -947,7 +947,13 @@ entry when the tool is fixed so that the trap is gone.
   elaborating ("of type Empty cannot be applied") when the imports
   changed to `Hierarchy/Subsets` in place of `PowerSets`. Write
   `irreflexivity (R := lt) x`, which works under either set of
-  imports (2026-10-23, the S3-6 fix).
+  imports (2026-10-23, the S3-6 fix). The cause is that a kernel module
+  which loads Coq-HoTT's `Classes` (the kernel's `Spaces/Card` did)
+  changes core settings such as `Arguments` in every file importing it,
+  even one that does not import `Classes`: `OrderTheory/Choice`'s
+  `irreflexivity lt x` broke when it moved to `OrderTheory/Cardinal`.
+  When switching a file off such a module, expect `Arguments` and
+  instance differences.
 - A section variable's name may not be reused by `destruct ... as`,
   `pose proof ... as` or a lemma's own binder: after `CwFTermInterpSub`
   gained `Context (u : Bool) (wu : ...)`, `destruct e as [t [u ...]]`
