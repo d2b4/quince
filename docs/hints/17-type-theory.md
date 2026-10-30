@@ -1414,3 +1414,19 @@ structure `GlueAligned.glue_kan_aligned sides_map (kan_subst pr1 B β)
 sides_equivstr sides_kan`; `glue_kan_aligned_restrict` gives `(C, γ)`
 on `(Γ × I)|Φ`, and `IntervalCof.ctx_end_restr_incl` with
 `IntervalSides.sides_ty_end` and `sides_kan_end` gives the ends.
+**(e4) landed** as `TypeTheory/IntervalGlue` (`line_ty`, `line_kan`,
+`line_ty_end`, `line_kan_end`). The ends are stated along
+`IntervalCof.ctx_end`; the proof goes through morphisms of `elements
+Ty` (`@hom (elements Ty) _ (_; X) (Δ; Y)`, `Hom` is the class): the
+inclusion with `glue_restrict` and `ctx_end_restr` with
+`sides_ty_end`, composed by `KanCwF.kan_psh_comp`, then moved to
+`ctx_end` along `ctx_end_restr_incl` by `destruct` in a lemma over
+any path of substitutions. `glue_kan_aligned`, `glue_restrict` and
+`glue_kan_aligned_restrict` take `U`, `El`, ... implicitly: the file
+fixes them with `@` notations. `ctx_int` and `ctx_end` take only `Γ`;
+`end_kan` takes no `cofc`. `line_ty` at an end computes to `A` or `B`
+(`line_ty_ob_end` is `idpath`).
+For (e5): `L := FibCode.fib_code line_ty line_kan`, over small codes
+`U0`, `El0`; each end is `FibCodeSubst.fib_code_subst (ctx_end Γ e)`
+reversed, then `ap (fun X => fib_code X.1 X.2)` of `path_sigma` from
+`line_ty_end e` and `line_kan_end e`.
