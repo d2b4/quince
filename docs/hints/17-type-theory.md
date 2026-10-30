@@ -1347,5 +1347,10 @@ explicitly, unifies.
 For (d5f3f2): follow `UnivCompMapSubst.ucomp_map_subst_at`, with
 `upart_decode_val` for the coercion's type in place of the restricted
 one; `ucomp_map_tube` and `ucomp_map_cap` give each side's values.
+**(d5f3f2) landed** as `TypeTheory/UnivCompMapVal`. The point is
+the same on both sides, so only the type's paths are needed: the
+`e` of `ucomp_map_subst_at` is still `path_ishprop hf _` followed by
+`ucomp_ty_tube`, since `ucomp_map_tube` takes its input at the
+restricted point. `ucomp_map_val` needs no hypothesis on the caps.
 **Checked against.** Cohen et al., arXiv 1611.02108v1, p. 21 (text).
 The (d5f3f2)-(d5f3f4) plan is this hint's suggestion.
