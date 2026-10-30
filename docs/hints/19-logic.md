@@ -870,6 +870,17 @@ existing files and is the largest.
 `pinst_pwk`. The embedding of section 17's calculus, `ptype_of_stype`
 and `ptm_of_ltm`, moves to (b) with `pconv_of_lconv`.
 
+**Landed** (2026-10-30): (b), as `Logic/ProductConversion` (`pconv`
+with constructors `pc_*`, `pconv_ren`, `pconv_subst`,
+`pconv_subst_pointwise`, `pconv_inst`), `ProductLambdaQuot` (`pqtm`,
+`pqcl`, `pqpair`, `pqfst`, `pqlam`, `pqapp`, `pqren`, `pqinst`,
+`pqbeta`, `pqeta`, the projection and pairing laws, `pqunit_eta`) and
+`ProductEmbedding` (`ptype_of_stype`, `fvar_map`, `ptm_of_ltm`,
+`ptm_of_ltm_subst`, `pconv_of_lconv`, `pqtm_of_qtm`). Substitution of
+a whole substitution of classes, section 17's `qsubst`, is not built;
+the term model in (d) has one-variable contexts, where `pqinst`-style
+recursion on one class suffices.
+
 **Checked against.** Abramsky and Tzevelekos, arXiv 1102.1313v1,
 pp. 66–73, text, p. 70 rendered; Lambek and Scott not read (closed);
 the statements typechecked at `05b6a89`.
