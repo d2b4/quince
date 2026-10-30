@@ -1109,6 +1109,15 @@ agree when their `unglue` agree and they agree where `φ` holds
 `ic_b` (`K`'s composite) and its value where `φ` holds is `ge_t` (`E`'s
 extension, `eqv_subst_value`). (d5f2c) then needs only `transport
 KanStr e (kan_adjust ..)` along a path of types, by `destruct e`.
+(d5f2b) was split the same day into (d5f2b1), Glue's data along `σ`,
+and (d5f2b2), `glue_kan` along `σ`. **(d5f2b1) landed** as
+`TypeTheory/GlueDataSubst` (`elv_eqv_el_line`,
+`partial_map_subst_path`, `glue_eqv_subst`, `elv_glue_eqv_subst_el`,
+`unglue_subst_at`, `unglue_glue_ty_subst`). For (d5f2b2), state the
+theorem with `glue_eqv_subst σ w E` and `kan_subst σ A K`; along a
+line `x` of `Δ` the lifted lines of `GlueEquivLift.cof_lift` for `φσ`,
+pushed along `σ⁺`, equal those for `φ` along `σ ∘ x` by
+`path_sigma_hprop`, which gives `elv_glue_eqv_subst_el`'s `Q`.
 
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
