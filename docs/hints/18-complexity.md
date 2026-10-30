@@ -364,7 +364,9 @@ splits it (2026-10-30) as (c1) the exponent `p`, (c2) Leighton's
 Lemma 1, (c3) his Theorem 1 over the reals, (c4) his Theorem 2 with
 floors (far); (c4) is split (2026-10-30) as (c4a) Theorem 2 from
 conditions on `x₀`, (c4b) those conditions from the bound on `hᵢ`, and
-(c4c) floors and ceilings over the naturals.
+(c4c) floors and ceilings over the naturals; (c4b) is split again as
+(c4b1) the correction past a threshold and (c4b2) the theorem as
+stated.
 
 **Checked against.** Lehman, Leighton and Meyer (2018), pp. 1004–1006,
 1013 and 1015 (text, and the rendered pp. 1013 and 1015); Leighton
@@ -508,6 +510,22 @@ length lies between `(1 - β') x` and `(1 - β) x`. With `φ ≤ 1/2`,
 `ln^(-1-ε/2)` beats the loss `ln^(-1-ε)`. The upper condition is the
 mirror image. `T` bounded on `[x₁, x₀']` for the new `x₀'` follows
 from the recurrence by the same induction on `n`.
+
+**(c4b1) landed** on 2026-10-30 as `Complexity/AkraBazziCorrection`,
+by the plan above: `ln_one_plus_abs`, `one_plus_pow_bounds` (the upper
+bound as `(1 + t)^p (1 - s) ≤ 1`, from `exp_tangent` at `0`, so no
+division), `phi_gap` (from `exp_tangent` and `ln_le_sub1`),
+`ab_phi_step` at one `x` and `ab_phi_conditions` with an explicit `X`.
+(c4b) is split (2026-10-30): (c4b2) is Leighton's Theorem 2 as stated.
+For it, `ab_phi_conditions` needs `β < bᵢ < β'`; take
+`β = min bᵢ / 2`, `β' = (1 + max bᵢ) / 2` (`range_bounds`), then
+`x₁ = X` and `x₀ ≥ max (X / β, 1 / (1 - β'))` for
+`AkraBazziPerturbed`, whose `poly_growth β` is a hypothesis Leighton's
+condition 3 does not give for `x < x₀`. `T` bounded on `[x₁, x₀]` needs
+the arguments to stay at or above `1` past Leighton's `x₀` and below
+`x - 1`, both from the window once `x` is large, and an induction on
+`n` as in `AkraBazzi.below_some_level`; `k ≥ 1` follows from
+`ab_sum k a b p = 1`.
 
 ## Cost semantics and amortisation
 

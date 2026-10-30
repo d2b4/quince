@@ -7,6 +7,18 @@ entry when the tool is fixed so that the trap is gone.
 
 ## linarith
 
+- `linarith` reads every hypothesis in the context, and a proof that has
+  gathered fifty or so order facts and products can make one call run
+  out of memory: `dune build` was killed and coq-lsp passed its 4 GB cap
+  on `Complexity/AkraBazziCorrection.ab_phi_step`, while the same steps
+  closed in 8 s after `clear - h1 h2 ...` kept the dozen they need.
+  Before the closing steps of a long proof, clear what they do not use;
+  inside a large context, prefer `Rle_trans` chains to `ltac:(linarith)`,
+  which timed out there for `φ ≤ c ≤ 1/2` (2026-10-30).
+- When a file has such a proof, coq-lsp cannot open any state in it
+  (`rocq_start` reports `memory_exhausted`, since it checks the whole
+  file). Copy the file to the repository root under a scratch name with
+  that proof `Admitted`, start there, and delete the copy (2026-10-30).
 - In `exact (lemma _ _ ltac:(linarith))`, `ltac:` runs before the
   holes are unified, so a side goal over an evar (`0 ≤ ?y`) fails with
   "no certificate". Give the arguments, or `apply lemma; [.. | linarith]`
