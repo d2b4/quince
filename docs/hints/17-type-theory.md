@@ -1320,3 +1320,17 @@ rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et
 al., arXiv 1801.07664v4, pp. 22:7, 22:11–22:13 (text) and the rendered
 p. 22:11. Step 1's handling of the groupoid of small sets is this
 hint's suggestion. The statements typechecked at `05b6a89`.
+
+**(d5f3e) landed** as `TypeTheory/UnivKan` (`univ_kan`, `univ_fib_ty`):
+`Build_KanStr` from `ucomp_cap`, `ucomp_cap_tube`, `ucomp_cap_cap` and
+`ucomp_cap_subst`, each eta-expanded over `KanStr`'s binders (the
+uniformity takes `h` last). `univ_fib_ty` pairs it with
+`fib_univ_ty` as a type of `fib_cwf U El`. For (d5f3f): state
+`transport KanStr (fib_univ_ty_subst σ) (kan_subst σ _ (univ_kan Γ)) =
+univ_kan Δ` and prove it with `KanStructure.path_kanstr`, reading the
+transported composite's values through `KanCwF`'s transport lemmas
+(`tube_transport_value`, `cap_transport_value`) and comparing the
+codes by `ucomp_code` at the pushed line.
+**Checked against.** Cohen et al., arXiv 1611.02108v1, p. 21 (text),
+after Definition 18. The (d5f3f) plan is this hint's suggestion; its
+statement has not been typechecked.
