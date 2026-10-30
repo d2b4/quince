@@ -1,7 +1,7 @@
 (** Ring homomorphisms. A ring homomorphism preserves addition,
     multiplication and one. It is a homomorphism of the additive
     groups, so it preserves zero and negation, and it preserves
-    powers by Hierarchy/Power's npow_map. Identities and
+    powers by Hierarchy/Power's npow_map, and finite sums. Identities and
     composites are ring homomorphisms, and so is the inverse of a
     bijective one. Being a ring homomorphism into a set is a
     proposition under Funext.
@@ -10,22 +10,22 @@
     [rng_homo_id], [rng_homo_compose], [grp_homo_rng_homo],
     [rng_iso_inverse]; the module names no author) onto the Quince
     tower: a class over the operation classes rather than a record of
-    bundled rings.
+    bundled rings. [ringhom_sum_range] is original.
 
     Contents:
     1. Ring homomorphisms
-    2. Zero, negation and powers
+    2. Zero, negation, finite sums and powers
     3. Identities, composites and inverses
 
     Layer: Algebra.
     Dependencies: GroupHom; Numbers Int; Hierarchy Operations,
-    Notations, Monoid, Ring, Power; HoTT Basics, Types, Spaces.Int.
+    Notations, Monoid, Ring, Power, RangeSum; HoTT Basics, Types, Spaces.Int.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Spaces.Int.
-From Quince.Hierarchy Require Import Operations Notations Monoid Ring Power.
+From Quince.Hierarchy Require Import Operations Notations Monoid Ring Power RangeSum.
 From Quince.Numbers Require Import Int.
 From Quince.Algebra Require Import GroupHom.
 
@@ -53,7 +53,7 @@ Global Instance isgrouphom_ringhom {A B : Type} `{Plus A, Mult A, One A} `{Plus 
   (f : A -> B) `{!IsRingHom f} : IsGroupHom (A := A) (B := B) plus plus f
   := Build_IsGroupHom _ _ plus plus f (ringhom_plus f).
 
-(** * 2. Zero, negation and powers *)
+(** * 2. Zero, negation, finite sums and powers *)
 
 Section ZeroNeg.
 
@@ -64,6 +64,14 @@ Section ZeroNeg.
 
   Lemma ringhom_neg (x : A) : f (- x) = - f x.
   Proof. exact (grouphom_inv (opA := plus) (eA := zero) (eB := zero) f x). Qed.
+
+  Lemma ringhom_sum_range (u : nat -> A) (n : nat)
+    : f (sum_range u n) = sum_range (fun i => f (u i)) n.
+  Proof.
+    induction n as [| n IH].
+    - exact ringhom_zero.
+    - exact (ringhom_plus f _ _ @ ap (fun w => w + f (u n)) IH).
+  Qed.
 
 End ZeroNeg.
 

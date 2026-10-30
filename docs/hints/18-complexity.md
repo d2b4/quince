@@ -422,6 +422,20 @@ is `a^L (L - L0)^(k+1) ≤ (k + 1) M T n` from `L0 = digits b N` on, by
 `L ≤ 2 (L - L0)`. The digit and `ln` lemmas went into
 `Complexity/DivideConquer`, `big_o_pow` into `Complexity/Asymptotic`.
 
+**(b) landed** on 2026-10-30 as `Complexity/LinearRecurrence`, with
+the statements above and `linrec_ext`, `linrec_zero`, `linrec_sum`,
+`eval_linrec_charpoly` and `linrec_sum_roots` (`Σ_j s j (r j)^n` for roots
+`r j`); `linrec_pow_iff` is the hint's `linrec_root_pow` with its
+converse. The ring map's sum lemma, `ringhom_sum_range`, went into
+`Algebra/RingHom`. A section-level `Local Instance` of `IsSemiRing A`
+from `issemiring_isring` lets `sum_range_mult_l` find its class under
+a commutative ring `Context`. Repeated roots (`n rⁿ` for a double
+root, through the formal derivative) and the closed form for distinct
+roots (Vandermonde, section 11) are not done. The examples over `Int`
+compute `eval` of `linrec_charpoly` by `idpath`. `charpoly` and
+`eval_charpoly` were taken by `LinearAlgebra/CharPoly`, so the
+hint's names gained the `linrec_` prefix.
+
 ## Cost semantics and amortisation
 
 **Statements.**
