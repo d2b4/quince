@@ -37,7 +37,7 @@ headers cite the hint as their route's record.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-30, when asymptotic notation was split and (a) landed, Glue types (f3e) landed, S5-18 was fixed, the sixth review of section 5 recorded S5-18, Glue types (f3d4), (f3d3) and (f3d2) landed, (f3d) was split and (f3d1) landed, (f3c) landed, S4-14 and S4-13 were fixed, the sixth review of section 4 recorded S4-13 and S4-14, Glue types (f3b) landed, (f3) was split and (f3a) landed, Glue types (f2d), (f2c) and (f2b) landed, S3-10 and S3-9 were fixed, the sixth review of section 3 recorded S3-9 and S3-10, (f2) was split and (f2a) landed, (f) was split and Glue types (f1) landed, (e6b) and (e6a) landed, Glue types (e5) landed, S1-12 was fixed, the sixth review of section 1 recorded S1-12, Glue types (e4) landed, (e3) and (e2) landed, (e) was split and (e1) landed, (d5f3f4) landed, the fifth review of section 16 recorded S16-7, since fixed, Glue types (d5f3f3) and (d5f3f2) landed, (d5f3d2) landed, (d5f3d) was split and (d5f3d1) landed, (d5f3c3c) and (d5f3c3b) landed, (d5f3c3) was split and (d5f3c3a) landed, (d5f3c2) landed, (d5f3c) was split and (d5f3c1) landed, the third review of section 32 found nothing, the third review of section 31 recorded S31-4, since fixed, and Glue types (d), (d3), (d4), (d4b), (d4d), (d5), (d5d), (d5d3), (d5f), (d5f2), (d5f2b), (d5f2b2) and (d5f3) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2), (d4c), (d4d1), (d4d2), (d5a), (d5b), (d5c), (d5d1), (d5d2), (d5d3a), (d5d3b), (d5e), (d5f1), (d5f2a), (d5f2b1), (d5f2b2a), (d5f2b2b), (d5f2c), (d5f3a) and (d5f3b) landed, the review of section 14 found nothing, and the fifth review of section 15 recorded S15-12 and S15-13, both since fixed (first numbered S15-11 and S15-12, reusing S15-11). Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-30, when the second review of section 18 recorded S18-2 and S18-3, Recurrences was split and (a1) landed, asymptotic notation (b) landed, asymptotic notation was split and (a) landed, Glue types (f3e) landed, S5-18 was fixed, the sixth review of section 5 recorded S5-18, Glue types (f3d4), (f3d3) and (f3d2) landed, (f3d) was split and (f3d1) landed, (f3c) landed, S4-14 and S4-13 were fixed, the sixth review of section 4 recorded S4-13 and S4-14, Glue types (f3b) landed, (f3) was split and (f3a) landed, Glue types (f2d), (f2c) and (f2b) landed, S3-10 and S3-9 were fixed, the sixth review of section 3 recorded S3-9 and S3-10, (f2) was split and (f2a) landed, (f) was split and Glue types (f1) landed, (e6b) and (e6a) landed, Glue types (e5) landed, S1-12 was fixed, the sixth review of section 1 recorded S1-12, Glue types (e4) landed, (e3) and (e2) landed, (e) was split and (e1) landed, (d5f3f4) landed, the fifth review of section 16 recorded S16-7, since fixed, Glue types (d5f3f3) and (d5f3f2) landed, (d5f3d2) landed, (d5f3d) was split and (d5f3d1) landed, (d5f3c3c) and (d5f3c3b) landed, (d5f3c3) was split and (d5f3c3a) landed, (d5f3c2) landed, (d5f3c) was split and (d5f3c1) landed, the third review of section 32 found nothing, the third review of section 31 recorded S31-4, since fixed, and Glue types (d), (d3), (d4), (d4b), (d4d), (d5), (d5d), (d5d3), (d5f), (d5f2), (d5f2b), (d5f2b2) and (d5f3) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2), (d4c), (d4d1), (d4d2), (d5a), (d5b), (d5c), (d5d1), (d5d2), (d5d3a), (d5d3b), (d5e), (d5f1), (d5f2a), (d5f2b1), (d5f2b2a), (d5f2b2b), (d5f2c), (d5f3a) and (d5f3b) landed, the review of section 14 found nothing, and the fifth review of section 15 recorded S15-12 and S15-13, both since fixed (first numbered S15-11 and S15-12, reusing S15-11). Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -917,6 +917,35 @@ inequality lemmas of `Analysis/` are now one call of it.
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
+
+- **S18-2** (second review of section 18, 2026-10-30): three
+  lemmas of `Complexity/Asymptotic` reprove, for `eventually` alone, the
+  filter laws that `Topology/FilterConstructions.isfilter_eventually`
+  already gives. `eventually_map` is `Topology/Filter.filter_imply`,
+  `eventually_map2` is `filter_meet` followed by `filter_imply`, and
+  `eventually_always` is `filter_top` followed by `filter_imply`; each
+  opens the truncation and takes `nat_max` by hand. They are used in
+  `AsymptoticSmall`, `GrowthScale` and `PolyBound`, and every later
+  section 18 row (Recurrences (a2), (a3), lower bounds) builds on them.
+  Fix (one batch): prove the three from `isfilter_eventually` through
+  `filter_prefilter`, keeping their statements, so that `eventually` in
+  `Complexity/` rests on the filter structure, as in `Topology/`.
+- **S18-3** (second review of section 18, 2026-10-30): four facts about
+  `nat` and `INR` that mention nothing of their own file's subject sit
+  in higher layers, where `Reals/` and `Combinatorics/` files, and every
+  layer below `Complexity/`, cannot reach them.
+  `Analysis/SquareSums.INR_mul_nat` (`INR (n * m) = INR n * INR m`, used
+  in five files) is the partner of `Reals/Axioms.INR_add`;
+  `Complexity/DivideConquer.INR_nat_pow` (`INR (nat_pow b k) = pow (INR
+  b) k`) and `Complexity/AsymptoticSmall.INR_le_inv` (`INR n ≤ INR m ->
+  n <= m`, the converse of `Reals/Archimedean.INR_le`) are about `INR`
+  alone; and `DivideConquer.nat_div_lt_self` (`n / b < n` for `b ≥ 2`,
+  `n ≥ 1`) is a law of `Combinatorics/NatDivModLaws`. Fix (one batch):
+  move the three `INR` lemmas to `Reals/Archimedean` (which may import
+  `Reals/Pow`; neither imports the other now) and `nat_div_lt_self` to
+  `Combinatorics/NatDivModLaws`, keeping every statement and adding the
+  imports their users need. `ExpBinomial.INR_split`, a one-file helper,
+  is not part of the defect.
 
 S5-18, the finding of the sixth review of section 5 (2026-10-30), was
 fixed on 2026-10-30: `Analysis/Derivatives.Rdiv_self` is deleted for
