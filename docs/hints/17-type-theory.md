@@ -1596,3 +1596,13 @@ or unification takes it from the line and fails. For (f3c): `E'` :=
 reading the transports with `EquivStrTransport.elv_eqv_el_transport`
 and `elv_eqv_path_transport`, then this file's lemmas with `pa` from
 `elv_pfam_ty`.
+
+**(f3c) landed** as `TypeTheory/UnglueEquivRestrict`
+(`unglue_eqv_restrict`), in that plan with no new definition: after
+`path_equivstr` and `elv_inj`, `eqv_el_map_path` (its `fst` or `snd`)
+takes off the transport along `unglue_restrict`,
+`elv_eqv_el_transport` (or `elv_eqv_path_transport`) the one along
+`glue_restrict`, and `unglue_eqv_extends_el` (or `_path`) closes it
+with `a' := a`, `e' := e` and `pa` from `elv_pfam` and `elv_pfam_ty`.
+The file compiles in about a second. (f3d), `unglue_eqv` along a
+substitution, is next and is to be split before work.
