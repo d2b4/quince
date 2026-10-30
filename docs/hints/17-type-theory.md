@@ -1630,3 +1630,16 @@ For (f3d3): `KanFillSubst.kan_fill_subst` for the fill, and
 `weak_glue_subst`'s use of `GlueInMor.glue_ext` for `ug_glue` across
 `glue_ty_subst`. For (f3d4): `UnglueEquivRestrict` with
 `unglue_subst` for `unglue_restrict`.
+
+**(f3d2) landed** as `TypeTheory/UnglueEquivFamSubst` (`tube_lift_subst`,
+`ue_t_subst`, `ue_tube_subst`), in `GlueWeakSubst.ge_t_subst`'s
+proof with `tube_lift_subst` (two `elv_tube_lift` around `hω`) for the
+tube input. The hypotheses are a section `Context`: `destruct Q`
+inside a proof then removes `x'`, so a section lemma that depends on
+`x'` (here `tube_lift_subst`) has to be `pose proof`'d before the
+`destruct`. The file needs a local `IsHProp (El (cofc b))` instance, as
+`GlueWeakSubst` has, and compiles in about two seconds. For (f3d3):
+the inputs of `uf_fill` are `uf_tube` (a join of `ue_tube` and `ω`) and
+the cap `b`; compare them with `ue_tube_subst` and `hω` as
+`UnglueEquivUniform.uf_fill_uniform` does with `ue_tube_uniform`, and
+the fills by `KanFillSubst.kan_fill_subst`.
