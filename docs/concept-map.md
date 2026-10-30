@@ -37,7 +37,7 @@ headers cite the hint as their route's record.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-30, when Glue types (f3d4), (f3d3) and (f3d2) landed, (f3d) was split and (f3d1) landed, (f3c) landed, S4-14 and S4-13 were fixed, the sixth review of section 4 recorded S4-13 and S4-14, Glue types (f3b) landed, (f3) was split and (f3a) landed, Glue types (f2d), (f2c) and (f2b) landed, S3-10 and S3-9 were fixed, the sixth review of section 3 recorded S3-9 and S3-10, (f2) was split and (f2a) landed, (f) was split and Glue types (f1) landed, (e6b) and (e6a) landed, Glue types (e5) landed, S1-12 was fixed, the sixth review of section 1 recorded S1-12, Glue types (e4) landed, (e3) and (e2) landed, (e) was split and (e1) landed, (d5f3f4) landed, the fifth review of section 16 recorded S16-7, since fixed, Glue types (d5f3f3) and (d5f3f2) landed, (d5f3d2) landed, (d5f3d) was split and (d5f3d1) landed, (d5f3c3c) and (d5f3c3b) landed, (d5f3c3) was split and (d5f3c3a) landed, (d5f3c2) landed, (d5f3c) was split and (d5f3c1) landed, the third review of section 32 found nothing, the third review of section 31 recorded S31-4, since fixed, and Glue types (d), (d3), (d4), (d4b), (d4d), (d5), (d5d), (d5d3), (d5f), (d5f2), (d5f2b), (d5f2b2) and (d5f3) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2), (d4c), (d4d1), (d4d2), (d5a), (d5b), (d5c), (d5d1), (d5d2), (d5d3a), (d5d3b), (d5e), (d5f1), (d5f2a), (d5f2b1), (d5f2b2a), (d5f2b2b), (d5f2c), (d5f3a) and (d5f3b) landed, the review of section 14 found nothing, and the fifth review of section 15 recorded S15-12 and S15-13, both since fixed (first numbered S15-11 and S15-12, reusing S15-11). Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-30, when the sixth review of section 5 recorded S5-18, Glue types (f3d4), (f3d3) and (f3d2) landed, (f3d) was split and (f3d1) landed, (f3c) landed, S4-14 and S4-13 were fixed, the sixth review of section 4 recorded S4-13 and S4-14, Glue types (f3b) landed, (f3) was split and (f3a) landed, Glue types (f2d), (f2c) and (f2b) landed, S3-10 and S3-9 were fixed, the sixth review of section 3 recorded S3-9 and S3-10, (f2) was split and (f2a) landed, (f) was split and Glue types (f1) landed, (e6b) and (e6a) landed, Glue types (e5) landed, S1-12 was fixed, the sixth review of section 1 recorded S1-12, Glue types (e4) landed, (e3) and (e2) landed, (e) was split and (e1) landed, (d5f3f4) landed, the fifth review of section 16 recorded S16-7, since fixed, Glue types (d5f3f3) and (d5f3f2) landed, (d5f3d2) landed, (d5f3d) was split and (d5f3d1) landed, (d5f3c3c) and (d5f3c3b) landed, (d5f3c3) was split and (d5f3c3a) landed, (d5f3c2) landed, (d5f3c) was split and (d5f3c1) landed, the third review of section 32 found nothing, the third review of section 31 recorded S31-4, since fixed, and Glue types (d), (d3), (d4), (d4b), (d4d), (d5), (d5d), (d5d3), (d5f), (d5f2), (d5f2b), (d5f2b2) and (d5f3) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2), (d4c), (d4d1), (d4d2), (d5a), (d5b), (d5c), (d5d1), (d5d2), (d5d3a), (d5d3b), (d5e), (d5f1), (d5f2a), (d5f2b1), (d5f2b2a), (d5f2b2b), (d5f2c), (d5f3a) and (d5f3b) landed, the review of section 14 found nothing, and the fifth review of section 15 recorded S15-12 and S15-13, both since fixed (first numbered S15-11 and S15-12, reusing S15-11). Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -912,6 +912,26 @@ inequality lemmas of `Analysis/` are now one call of it.
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
+
+- **S5-18** (sixth review of section 5, 2026-10-30): three facts about
+  the reals are stated in `Analysis/` files although `Reals/` already
+  has them or their partner. `Analysis/Derivatives.Rdiv_self`
+  (`h <> 0 -> h / h = 1`) is `Reals/Axioms.Rinv_l` under a second name,
+  used in `Analysis/ChainRule` and `MDP/SoftmaxRate`,
+  `SoftmaxDomination`, `SoftmaxLojasiewicz` and `BanditLipschitz`;
+  `Analysis/GammaHalf.Rinv_2_pos` (`0 < / 2`) is
+  `Reals/Inequalities.Rinv_pos 2 Rlt_0_2`, used in `GammaHalfInt`; and
+  `Analysis/IntermediateValue.Rminus_lt_self` (`0 < d -> c - d < c`),
+  used in `MonotoneInverse`, `ParamDerivative` and `IntegralPiecewise`,
+  is the strict partner of `Reals/Inequalities.Rminus_le_self` and
+  belongs beside it. A search for either fact by its type finds two
+  names, and a file outside `Analysis/` must import an analysis file for
+  an order fact. Fix (one batch): use `Rinv_l` for `Rdiv_self` and
+  `Rinv_pos 2 Rlt_0_2` for `Rinv_2_pos`, deleting both, and move
+  `Rminus_lt_self` to `Reals/Inequalities`; keep every other statement.
+  The one-line `linarith` helpers local to one file
+  (`IntermediateValue.Rle_minus_0`, `MonotoneInverse.Rle_minus_swap`,
+  `ImproperLine.Ropp_le_swap`, `Pi.Rlt_0_4`) are not part of the defect.
 
 S4-14, the second finding of the sixth review of section 4
 (2026-10-30), was fixed on 2026-10-30: the even/odd split of `nat` is
