@@ -870,6 +870,20 @@ Theorem ln_fact_theta : big_theta (fun n => ln (Rfact n)) (fun n => INR n * ln (
 **Split.** (a) `Complexity/DecisionTree`, steps 1–3, one batch. (b)
 `Complexity/SortingBound`, steps 4–5, one batch.
 
+**(a) landed** on 2026-10-30 as `Complexity/DecisionTree`, by the path
+route of step 2: `dpath t k x : Fin k -> Bool` (the newest coordinate
+`inr tt` holds the root's answer), `dpath_deval`, then
+`isembedding_isinj_hset` (from `Universes.HSet`), `leq_inj_finite`,
+`fcard_arrow`, `fcard_bool` (`Combinatorics/FiniteSumTypes`) and
+`fcard_fin` (`Combinatorics/Counting`); `dtree_count` takes `Funext`.
+The lemmas named above are in `Combinatorics/FiniteClosure`
+(`fcard_aut`, `finite_aut`, `fcard_arrow`) and
+`Combinatorics/FiniteInjSurj` (`leq_inj_finite`), not
+`FiniteTypes`. The worst case uses a new `finite_argmax_nat`
+(`FiniteArgmax` has only the real-valued one) and takes `merely X`
+in place of `0 < fcard X`: for (b), `tr equiv_idmap` inhabits
+`Fin n <~> Fin n`.
+
 **Checked against.** Morin, *Open Data Structures (in Java)*, edition
 0.1G, pp. 235–237 (text, and the rendered p. 237); Knuth, volume 3, and
 CLRS section 8.1 not read. The statements typechecked at `05b6a89`.
