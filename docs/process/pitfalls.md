@@ -1267,7 +1267,10 @@ entry when the tool is fixed so that the trap is gone.
   at an unknown list. Give membership as `inlist_here _ _` or
   `inlist_there b h` (`Logic/NaturalDeduction`), whose types name the
   list, or `apply` the constructor and close the hypothesis with
-  `exact` (2026-10-30, `Logic/SequentG3`).
+  `exact` (2026-10-30, `Logic/SequentG3`). For natural deduction,
+  `Logic/NdNegation` has `nd_h1` to `nd_h3` (the hypotheses at
+  positions 1 to 3, typed by the list) and the tactic `nd_hyp`
+  (2026-10-30, `Logic/NdNegation`).
 - A `match` pattern on a constructor of an indexed inductive must give
   every argument after the parameters, implicit or not: with
   `Arguments g3_ax {Sg n Γ} P ts _`, the pattern `g3_ax _ _ _` fails

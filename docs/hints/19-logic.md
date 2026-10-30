@@ -275,6 +275,17 @@ Corollary 53 is `cmodel_force_iff`; Fact 54 is
 row Kripke semantics (d), after Negative translations, since Fact 55
 uses a negative translation.
 
+**Landed** (2026-10-30): Negative translations, as `Logic/NdNegation`
+(derived ND rules in either mode: `nd_h1` to `nd_h3`, `nd_comp`, the
+`_mono` rules, `nd_neg_stable`, Lemma 1 (1)-(4) as `nd_dn_*`),
+`NegativeTranslation` (`gg`, `gg_fsubst`, `NdStable`, `gg_stable`,
+`gg_sound`) and `Glivenko` (`nd_ctx_cut`, `gg_equiv_clas`,
+`gg_correct`, `forall_free`, `gg_forall_free_dneg`, `glivenko`).
+`glivenko` takes a `∀`-free context, not only `nil`. The tactic
+`nd_hyp` (in `NdNegation`) closes a goal that is a member of the
+context; under `refine` with an unknown context use `nd_h1` to
+`nd_h3`, since `nd_ax (inr (inl idpath))` does not elaborate there.
+
 **Statements.** Forster, Kirst and Wehr, arXiv 2006.04399v2, section
 3.4, pp. 17–20, for the `→, ∀, ⊥` fragment:
 
