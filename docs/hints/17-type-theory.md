@@ -1095,6 +1095,20 @@ Glue type, `glue_kan_aligned` and `ucomp_equivstr` of the data
 restricted along `h : [k] → [n]` to be those restricted, which no
 lemma states yet; compare codes, where `fib_code_subst` turns a
 restriction of `ucomp_code` into the code of the restricted type.
+(d5f2) was split on 2026-10-29 into (d5f2a), `kan_adjust` along `σ`;
+(d5f2b), `glue_kan` along `σ`; and (d5f2c), `glue_kan_aligned` along
+`σ`. **(d5f2a) landed** as `TypeTheory/KanAdjustSubst`
+(`kan_restr_subst`, `kan_adjust_subst_along`, and the helpers
+`elv_transport_code`, `elv_kan_transport`). Its proof compares the
+composites with `kan_comp_elv`, case by case on the joined tube
+(`pagree_join_l`/`_r` with every argument given, since `?S'` does not
+unify with a pulled-back `ds_or`). For (d5f2b), compare `icom`'s
+values as code-element pairs across `glue_ty_subst`: two Glue elements
+agree when their `unglue` agree and they agree where `φ` holds
+(`GlueInMor.glue_ext`, used in `GlueWeak`); `unglue` of `icom` is
+`ic_b` (`K`'s composite) and its value where `φ` holds is `ge_t` (`E`'s
+extension, `eqv_subst_value`). (d5f2c) then needs only `transport
+KanStr e (kan_adjust ..)` along a path of types, by `destruct e`.
 
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
