@@ -176,3 +176,4 @@ The rows are in one file per group of top-level directories:
 - `Original-Probability.md`: probability and statistics.
 - `Original-Algebra.md`: algebra, linear algebra, tensors and topology.
 - `Original-Optimization.md`: optimisation and Markov decision processes.
+- `Original-Logic.md`: logic (since 2026-10-30).

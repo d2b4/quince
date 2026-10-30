@@ -40,6 +40,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | `ledger/Original-Probability.md` | original files of `Probability/` and `Statistics/` |
 | `ledger/Original-Algebra.md` | original files of `Algebra/`, `LinearAlgebra/`, `Tensor/` and `Topology/` |
 | `ledger/Original-Optimization.md` | original files of `Optimization/` and `MDP/` |
+| `ledger/Original-Logic.md` | original files of `Logic/` |
 
 ## Where a new row goes
 

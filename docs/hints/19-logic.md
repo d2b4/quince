@@ -293,6 +293,19 @@ lemmas, G3 and `g3i_nd`; (b) Heyting and Boolean semantics, Lindenbaum
 algebras, propositional soundness and completeness. ND to G3 moves to
 the cut-elimination node.
 
+**(a) landed** on 2026-10-30 as `Logic/Syntax`, `NaturalDeduction`
+and `SequentG3`, with the new layer `Logic/` (README, layer row,
+`LAYER_IMPORTS`). Added to the statements above: `fsubst_fsubst_ext`,
+`fsubst_fshift`, `fsubst_finst`, `finst_lift_fshift` (which `g3i_id`'s
+quantifier cases need), `ctx_shift_fsubst`, `ctx_subst`, `FormShape`
+and `form_shape` (a readback for Examples), the signature `rel_sig`
+of one binary predicate, and `inlist_here`/`inlist_there`. A bare
+`inl idpath` or `inr h` as a hypothesis of `nd_ax`, `g3_impL` and the
+like fails to elaborate ("expected to have type InList ?φ ?Γ"), since
+the argument is checked before the conclusion is unified; use
+`inlist_here`/`inlist_there`, or `apply` and then `exact`. `qfree`
+was left for (b), which uses it. All three files compile in seconds.
+
 **Checked against.** Forster, Kirst and Wehr, arXiv 2006.04399v2,
 pp. 4–6, 23–26, 37–38 (text; pp. 10, 19, 25 rendered); Pfenning,
 15-317 Lectures 9 and 10 (2017), text; Troelstra and Schwichtenberg and

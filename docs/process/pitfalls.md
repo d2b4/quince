@@ -1249,3 +1249,12 @@ entry when the tool is fixed so that the trap is gone.
   point as `_` elaborates but does not unify when `y`'s type is
   `cpsh_ob` of the pulled-back family only up to conversion (2026-10-30,
   S17-7, `TypeTheory/GlueWeakSubst`).
+- `exact (nd_ax (inl idpath))`, or any constructor of an inductive
+  relation given a bare `inl idpath` or `inr h` for an `InList`
+  hypothesis, fails with "`inl 1` has type `(?a = ?a) + ?B` while it is
+  expected to have type `InList ?φ ?Γ`": the argument is elaborated
+  before the conclusion fixes the list, and `InList` does not unfold
+  at an unknown list. Give membership as `inlist_here _ _` or
+  `inlist_there b h` (`Logic/NaturalDeduction`), whose types name the
+  list, or `apply` the constructor and close the hypothesis with
+  `exact` (2026-10-30, `Logic/SequentG3`).

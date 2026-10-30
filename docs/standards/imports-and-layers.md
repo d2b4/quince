@@ -65,6 +65,7 @@ except `StatsBook/`.
 | `SyntheticHomotopy/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/`, `Categories/`, `SyntheticHomotopy/` |
 | `AnalyticCombinatorics/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/`, `NumberTheory/`, `Reals/`, `Analysis/`, `LinearAlgebra/`, `Topology/`, `Probability/`, `Complex/`, `AnalyticCombinatorics/` |
 | `Complexity/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Reals/`, `Analysis/`, `Algebra/`, `Topology/`, `Categories/`, `TypeTheory/`, `Complexity/` |
+| `Logic/` | HoTT, `Hierarchy/`, `Combinatorics/`, `OrderTheory/`, `Categories/`, `TypeTheory/`, `Logic/` |
 | `Experiments/` | anything; nothing imports `Experiments/` |
 
 `Complexity/` (since 2026-10-30) imports the numbers, reals and
@@ -72,6 +73,11 @@ analysis for asymptotic bounds, `Topology/` for the `eventually` filter,
 `Categories/` for the cost monad, and `TypeTheory/` for the machine
 model's syntax with binding. No layer imports `Complexity/`, so the row
 makes no cycle.
+
+`Logic/` (since 2026-10-30) imports `TypeTheory/` for the terms of a
+first-order signature, which are section 17's syntax with binding, and
+the layers `TypeTheory/` may import, for the categorical logic of
+section 19. No layer imports `Logic/`, so the row makes no cycle.
 
 `Algebra/` may import `Categories/` (since 2026-10-22) so that the
 precategory of a signature's algebras, and later the wild categories
