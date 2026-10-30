@@ -6,8 +6,9 @@
     [1 / 2^n] is Analysis/HalfPow's [half_pow], and
     above any [a ≥ 0] there is a dyadic within [1 / 2^n]
     ([dyadic_above]). [interleave e f] is the sequence
-    [e 0, f 0, e 1, f 1, ...], with [e k] at [2k] and [f k] at [2k + 1]
-    ([interleave_even], [interleave_odd]). They index the stages of
+    [e 0, f 0, e 1, f 1, ...], read through NatDouble's [nat_split], with
+    [e k] at [2k] and [f k] at [2k + 1] ([interleave_even],
+    [interleave_odd]). They index the stages of
     Urysohn's lemma (Topology/UrysohnStages).
 
     Original.
@@ -110,19 +111,15 @@ Qed.
 
 (** * 2. Interleaving two sequences *)
 
-(** [interleave e f] is [e 0, f 0, e 1, f 1, ...]. *)
-Fixpoint interleave {Y : Type} (e f : nat -> Y) (j : nat) : Y
-  := match j with
-     | 0%nat => e 0%nat
-     | S 0%nat => f 0%nat
-     | S (S j) => interleave (fun k => e (S k)) (fun k => f (S k)) j
-     end.
+(** [interleave e f] is [e 0, f 0, e 1, f 1, ...]: [e] on the evens and [f] on the
+    odds of [nat_split]. *)
+Definition interleave {Y : Type} (e f : nat -> Y) : nat -> Y := sum_rec Y e f o nat_split.
 
 Example interleave_three : interleave idmap (fun k => (10 + k)%nat) 3 = 11%nat := idpath.
 
 Lemma interleave_even {Y : Type} (e f : nat -> Y) (k : nat) : interleave e f (nat_double k) = e k.
-Proof. revert e f. induction k as [| k IH]; intros e f; [reflexivity | exact (IH _ _)]. Qed.
+Proof. exact (ap (sum_rec Y e f) (fst (nat_split_double k))). Qed.
 
 Lemma interleave_odd {Y : Type} (e f : nat -> Y) (k : nat)
   : interleave e f (S (nat_double k)) = f k.
-Proof. revert e f. induction k as [| k IH]; intros e f; [reflexivity | exact (IH _ _)]. Qed.
+Proof. exact (ap (sum_rec Y e f) (snd (nat_split_double k))). Qed.

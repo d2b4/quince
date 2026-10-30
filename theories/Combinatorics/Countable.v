@@ -18,7 +18,8 @@
     [is-countable-decidable-subset-is-countable]); Egbert Rijke, Fredrik Bakke and the agda-unimath
     contributors. Upstream's [map-ℕ-to-ℕ×ℕ] is an equivalence; here the
     pairing is the surjection [diag_pair], and [nat + nat] is the image
-    of [nat] under [nat_split], even numbers left and odd right.
+    of [nat] under NatDouble's [nat_split], even numbers left and odd
+    right.
 
     Contents:
     1. Countable types
@@ -28,7 +29,7 @@
     5. Decidable subtypes
 
     Layer: Combinatorics.
-    Dependencies: Maybe, KFiniteTypes; Hierarchy DiagonalSum, FinSets;
+    Dependencies: Maybe, KFiniteTypes, NatDouble; Hierarchy DiagonalSum, FinSets;
     HoTT Basics, Types, Truncations.Core, Truncations.Connectedness,
     Spaces.Nat.Core.
 
@@ -38,7 +39,7 @@
 From HoTT Require Import Basics Types Truncations.Core
   Truncations.Connectedness Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets DiagonalSum.
-From Quince.Combinatorics Require Import Maybe KFiniteTypes.
+From Quince.Combinatorics Require Import Maybe KFiniteTypes NatDouble.
 Local Open Scope nat_scope.
 
 (** * 1. Countable types *)
@@ -121,29 +122,11 @@ Qed.
 
 (** * 4. Sums and products *)
 
-(** Even numbers to the left, odd numbers to the right. *)
-Fixpoint nat_split (n : nat) : nat + nat
-  := match n with
-     | O => inl O
-     | S O => inr O
-     | S (S n) => functor_sum S S (nat_split n)
-     end.
-
-Example nat_split_example : (nat_split 4, nat_split 7) = (inl 2, inr 3)
-  := idpath.
-
-Lemma nat_split_double (k : nat)
-  : nat_split (k + k) = inl k /\ nat_split (S (k + k)) = inr k.
-Proof.
-  induction k as [|k [IHl IHr]]; [exact (idpath, idpath) |].
-  rewrite nat_add_succ_r. exact (ap (functor_sum S S) IHl, ap (functor_sum S S) IHr).
-Qed.
-
 Global Instance issurj_nat_split : IsSurjection nat_split.
 Proof.
   apply BuildIsSurjection. intros [k | k].
-  - exact (tr (k + k; fst (nat_split_double k))).
-  - exact (tr (S (k + k); snd (nat_split_double k))).
+  - exact (tr (nat_double k; fst (nat_split_double k))).
+  - exact (tr (S (nat_double k); snd (nat_split_double k))).
 Qed.
 
 Global Instance issurj_diag_pair : IsSurjection diag_pair.

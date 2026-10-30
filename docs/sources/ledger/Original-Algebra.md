@@ -137,7 +137,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Topology/DistSet.v` | original over `Topology/RealContinuous`; `resize_hprop` and the infimum moved from `NearestExists` [119] |
 | `theories/Topology/MetricUrysohn.v` | original over `Topology/DistSet` and `RealContinuousMult` [120] |
 | `theories/Topology/Normal.v` | original over `Topology/Space` and `MetricUrysohn` [121] |
-| `theories/Topology/Dyadic.v` | original [123] |
+| `theories/Topology/Dyadic.v` | original [123] (`interleave` read through `Combinatorics/NatDouble`'s `nat_split` since 2026-10-30, fixing S4-14) |
 | `theories/Topology/UrysohnStages.v` | original over `Topology/Normal`, `Dyadic` and `Hierarchy/DependentChoice` [124] |
 | `theories/Topology/Urysohn.v` | original over `Topology/UrysohnStages` and `DistSet` [122] |
 | `theories/Topology/RealSpace.v` | original over `Topology/RealContinuous`; `continuous_of_level_sets` moved from `Urysohn` [125] |

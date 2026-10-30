@@ -2,15 +2,20 @@
     ([nat_double_plus]), and [nat_pow 2 (n + 1)] is the double of
     [nat_pow 2 n] ([nat_pow_two_succ]). Doubling is injective
     ([nat_double_inj]), monotone ([nat_double_leq]) and reflects the
-    order ([nat_double_lt_inv], [nat_double_lt_odd_inv]); every natural
-    is even or odd ([nat_parity]). Numbers/BinNat's binary naturals
-    unfold to [nat] through it, and Topology/Dyadic doubles the
-    numerators of dyadic rationals with it.
+    order ([nat_double_lt_inv], [nat_double_lt_odd_inv]). [nat_split]
+    sends [2k] to [inl k] and [2k + 1] to [inr k] ([nat_split_double]),
+    and [nat_unsplit] undoes it ([nat_split_inv]), so every natural is
+    even or odd ([nat_parity]). Numbers/BinNat's binary naturals unfold
+    to [nat] through it; Topology/Dyadic doubles the numerators of
+    dyadic rationals with it and interleaves two sequences by
+    [nat_split]; Combinatorics/Countable counts [nat + nat] by
+    [nat_split].
 
     Original. [nat_double] is the doubling Coq-HoTT's
     Classes.implementations.binary_naturals calls [Double]; the laws
     were Topology/Dyadic's, Algebra/BinNatInitial's and
-    Combinatorics/GraphDelete's.
+    Combinatorics/GraphDelete's, and [nat_split] was
+    Combinatorics/Countable's.
 
     Contents:
     1. Doubling
@@ -57,12 +62,43 @@ Proof.
   - exact (ap S (IH b (path_nat_succ _ _ (path_nat_succ _ _ h)))).
 Qed.
 
+(** Even numbers to the left, odd numbers to the right. *)
+Fixpoint nat_split (n : nat) : nat + nat
+  := match n with
+     | O => inl O
+     | S O => inr O
+     | S (S n) => functor_sum S S (nat_split n)
+     end.
+
+Example nat_split_example : (nat_split 4, nat_split 7) = (inl 2, inr 3)
+  := idpath.
+
+Lemma nat_split_double (k : nat)
+  : nat_split (nat_double k) = inl k /\ nat_split (S (nat_double k)) = inr k.
+Proof.
+  induction k as [| k [IHl IHr]]; [exact (idpath, idpath) |].
+  exact (ap (functor_sum S S) IHl, ap (functor_sum S S) IHr).
+Qed.
+
+(** [nat_split] is undone by doubling on the left and doubling plus one on the right. *)
+Definition nat_unsplit : nat + nat -> nat := sum_rec nat nat_double (fun k => S (nat_double k)).
+
+Example nat_unsplit_example : (nat_unsplit (inl 2), nat_unsplit (inr 3)) = (4, 7)
+  := idpath.
+
+Lemma nat_split_inv (j : nat) : nat_unsplit (nat_split j) = j.
+Proof.
+  enough (h : forall j, (nat_unsplit (nat_split j) = j) * (nat_unsplit (nat_split (S j)) = S j))
+    by exact (fst (h j)).
+  clear j. intro j. induction j as [| j [IH IHS]]; [exact (idpath, idpath) |].
+  refine (IHS, _). cbn. destruct (nat_split j); exact (ap (fun n => S (S n)) IH).
+Qed.
+
 Lemma nat_parity (j : nat) : {k : nat & j = nat_double k} + {k : nat & j = S (nat_double k)}.
 Proof.
-  induction j as [| j [[k p] | [k p]]].
-  - exact (inl (0; idpath)).
-  - exact (inr (k; ap S p)).
-  - exact (inl (S k; ap S p)).
+  generalize (nat_split_inv j). destruct (nat_split j) as [k | k]; intro p.
+  - exact (inl (k; p^)).
+  - exact (inr (k; p^)).
 Qed.
 
 (** * 2. Doubling and the order *)
