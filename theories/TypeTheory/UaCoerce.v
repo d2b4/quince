@@ -79,7 +79,8 @@ Section UaCoerce.
     := Build_CtxLine (int_line_at Γ) (int_line_natural Γ).
 
   Example int_line_value (Γ : Psh) (n : nat) (γ : Γ (cube n))
-    : cl_at (int_line Γ) n γ = (@fmor _ _ Γ (cube n) (cube (S n)) (cube_wk n) γ, fun _ => dim_last n)
+    : cl_at (int_line Γ) n γ
+      = (@fmor _ _ Γ (cube n) (cube (S n)) (cube_wk n) γ, fun _ => dim_last n)
     := idpath.
 
   (** Its end [e] is [⟨id, e⟩]. *)
@@ -141,7 +142,8 @@ Section UaCoerce.
   Proof.
     refine (elv_cpshmap_transport U El (X := sub (ctx_end Γ false) (line_ty A B w)) (X' := A)
               _ _ _ (cube n; γ) a
-              (transport (fun Z : CodePsh U El (elements Γ) => El (cpsh_ob Z (cube n; γ))) (line_ty_end A B w false)^ a)
+              (transport (fun Z : CodePsh U El (elements Γ) => El (cpsh_ob Z (cube n; γ)))
+                 (line_ty_end A B w false)^ a)
               (elv_transport_ty U El _ _ a)^ @ _).
     refine (elv_int_coe _ _ n γ _ u _).
     exact (elv_transport_ty U El (line_ty_end A B w false)^ (cube n; γ) a @ eu).

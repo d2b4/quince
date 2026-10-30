@@ -1455,3 +1455,14 @@ is `A` by conversion. The (e6a)-(e6b) plan is this hint's suggestion.
 w)` took 75 s, as a binder 0.03 s (pitfalls, "Universes"); the file
 builds in about a second. `elv_cpshmap_transport` needs `X`, `X'` and
 `D` named when its points are not yet determined.
+**(e6b) landed** as `TypeTheory/UaCoercePath` (`int_end`, `int_line_pr1`,
+`coe_from0`, `ua_htpy`, `ua_htpy_start`, `ua_htpy_end`), as planned
+above. `unglue` of `sides_map_partial` at `ctx_end Γ e` is `w` or the
+identity by `idpath`, and `de_at (int_end Γ) n (ctx_end Γ e _ γ)` is
+`inr e` by `idpath`, so `ua_htpy_end` closes by `reflexivity` after the
+two `elv_cpshmap_transport` steps. In `ua_htpy_start`, `ap elv` picks the
+wrong `elv` for an element whose type is a `pose`d β-redex: write `ap
+(@elv U El _)`, and pass `kan_coe_fill_end` its line and start `s`
+exactly as the goal has them (`de_at (de_const _ false) n _`), not
+`inr false`. For (f), `ua_htpy` is the path `w ∼ coerce` as a map over
+`Γ × I`; a path in a path type of the model needs `TypeTheory/KanPath`.
