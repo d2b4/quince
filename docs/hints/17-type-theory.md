@@ -1152,6 +1152,25 @@ same types, and `path_ishprop` makes the paths equal, `Ty` being a set
 gives the Kan structure on `ucomp_glue` restricted along `h` once its
 `w`, `E` and `KT` restricted along `h` are shown to be those of the
 restricted problem; that comparison is the part no lemma states yet.
+(d5f3) was split on 2026-10-29 into (d5f3a), the classifying maps
+along `h`; (d5f3b), `ucomp_map` along `h`; (d5f3c), `ucomp_equivstr`
+along `h`; (d5f3d), `ucomp_code` along `h` and `ucomp_cap` uniform;
+and (d5f3e), the universe's Kan structure. **(d5f3a) landed** as
+`TypeTheory/UnivCompTypeSubst` (`restr_along`, `ucomp_sieve_pull`,
+`ucomp_restr`, `ucomp_tm_subst`, `cap_end_tm_subst`,
+`ucomp_decode_subst`, `cap_end_decode_subst`). Its lemmas over
+`fib_univ_ty` failed with a universe inconsistency under a section
+`Context` for `U`, `El`, `uf`, `e_uf` and the problem; as binders they
+elaborate. In `ucomp_tm_subst`, `pagree_join_l`/`_r` need their
+`end_tube`, `end_cap` and the map `cat_comp z.1 h` given, since the
+proof's type names `z.1` only. For (d5f3b): `glue_ty_subst σ w` is over
+the cofibration `nattrans_comp σ (ds_cof S)`, at `f` the sieve `ds_pull
+S (f h)`, while the restricted problem's is `ds_cof S'` with `S' = φh ∨
+(rh = r'h)`, at `f` the sieve `ds_pull S' f`. They are equal
+(`ds_pull_comp`, then `ucomp_sieve_pull`), not by conversion, so
+`rmor (yoneda_mor h) (ds_cof S)` and `ucomp_restr` differ by a
+transport along that path of cofibrations; compare the Glue data across
+it as one Σ-type, by path induction on the cofibration.
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et

@@ -148,6 +148,12 @@ entry when the tool is fixed so that the trap is gone.
   The statement of a lemma about `psh_ty_mor (incl Γ φ) (glue_ty w)`
   under such a `Context` did not elaborate in 120 s; with `w` a binder it
   took 0.5 s (2026-10-29, `TypeTheory/GlueRestrict`).
+- A statement naming both `UnivCompType.ucomp_tm` of a problem (`t`,
+  `b`, `a` in the universe `fib_univ_ty U0 El0 U El uf e_uf Γ`) and of
+  its restriction along `h` failed with a universe inconsistency on `b`
+  when `U`, `El`, `uf`, `e_uf` and the problem were a section `Context`;
+  as binders of the theorem it elaborated (2026-10-29,
+  `TypeTheory/UnivCompTypeSubst`).
   A statement about `wg_base (partial_map_subst σ w) (kan_subst σ A K)`
   under one `Context` declaring `σ`, `w`, `K` and the inputs did not
   elaborate in 300 s; with every variable a binder it took well under a
