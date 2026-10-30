@@ -1030,6 +1030,31 @@ hold, which is (d5b)'s `coe_ext_same` and `coe_fib_path_same`. Declare
 the types and maps of a join as binders of each declaration, not by
 section `Context`: `join_at` under a `Context` of `T`, `Y`, `w1`, `w2`
 took 56 s, as binders 4 s.
+**(d5d3) split** on 2026-10-29 into (d5d3a), the join, and (d5d3b),
+the two structures of the universe's composite. **(d5d3a) landed** the
+same day as `TypeTheory/EquivStrSubst` (`sub_el`, `sub_path`: a
+structure of `subw σ w` read over `x` along `P : genel_push σ x' = x`,
+inputs by `KanSubst.pfam_pull` of their transports, outputs by
+`pfam_push`; `elv_sub_el`, `fibre_pull`, and `eqv_el_uniform_elv`,
+uniformity for inputs over any `x2` with `genel_restrict h x = x2`),
+`EquivStrSides` (`genel_l xn p`, `f ↦ cof_point S (x f).1 _`, and
+`genel_l_path`; `jl_el`, `jr_el`, `StrsAgree` as equalities of `jl_el`
+and `jr_el` and of the paths, `join_el` by `orb_case` at `x id`,
+`join_el_l`/`_r`) and `EquivStrJoin` (`equivstr_join E1 E2 ag :
+EquivStr w` for `E1 : EquivStr (subw rl w)`, `E2 : EquivStr (subw rr
+w)`). For (d5d3b): `E1` and `E2` must be structures of `subw rl
+ucomp_map` and `subw rr ucomp_map`, not of `ucomp_map_l`, `_r`;
+these maps are equal (`path_sigma_hprop`, values by `elv_join_l`,
+`_r`), so carry `coe_equivstr` along `ucomp_ty_tube` and that path.
+For `r = r'`, `id_equivstr` with `kan_subst rr ucomp_kan` may serve
+better than the cap's Kan structure. The agreement is by values: at
+`genel_l`, `coe_ext_same` gives `id_ext (tube_end_kan r')`, so what is
+left is that `id_ext` of two Kan structures `kan_subst τ fib_el_kan`
+(`FibDecode.fib_decode_kan`) have the same values where `genel_push τ`
+of the two elements agree in `F` (`ucomp_tm_tube`, `ucomp_tm_cap`):
+`kan_subst`'s composite is `fib_el_kan`'s at the pushed element
+(`kan_subst_value`), so a lemma that `kan_comp` respects a path of
+elements and inputs equal by values should carry it.
 
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the

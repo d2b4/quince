@@ -377,6 +377,14 @@ entry when the tool is fixed so that the trap is gone.
   S ∨ S'` declared in one `Context` with `T`, `Y`: `join_at` took 56 s
   there and 4 s with `T Y w1 w2` as binders (2026-10-29,
   `TypeTheory/CpshMapJoin`).
+  The sieves themselves count: with `{c} {S S'}` in a section
+  `Context`, any type mentioning both `restr_l` and `restr_r` (such as
+  `EquivStr (subw rl w) * EquivStr (subw rr w)`) took 7 s to elaborate,
+  each one alone 0.01 s, and with `c S S'` as binders 0.02 s
+  (`rocq compile -time`; 2026-10-29, `TypeTheory/EquivStrSides`).
+- Where a sieve is bound as `S`, `cube (S n)` applies the sieve, not
+  the successor; write `cube n.+1` (2026-10-29,
+  `TypeTheory/EquivStrJoin`).
 - `PresheafGlueFibre`'s declarations carry 36 universe variables. A
   composite path given whole by `exact (p @ ap _ q @ r^)` failed in
   `glue_mor_at` on universe instances of `cpsh_mor` and `gp_t`; the same
