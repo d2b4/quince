@@ -1,6 +1,7 @@
 (** A Borel subset of [R] of finite Lebesgue measure is close to a
     finite union of open intervals. The union of the open intervals
-    [I 0], ..., [I N] is [interval_union I N], open and so Borel. For a
+    [I 0], ..., [I N] is [interval_union I N], their [union_upto], so
+    Borel. For a
     Borel [A] with [λ(A) = r < ∞] and [ε > 0], a cover of [A] by open
     intervals [I n] with lengths summing to at most [r + ε/2] has a union
     [G] with [λ(G) ≤ r + ε/2], so [λ(G \ A) ≤ ε/2]
@@ -53,7 +54,7 @@ Local Open Scope hierarchy_scope.
 
 (** The union of the open intervals [I 0], ..., [I N]. *)
 Definition interval_union (I : nat -> R * R) (N : nat) : R -> HProp
-  := sup (fun k : {n : nat & (n <= N)%nat} => open_interval (fst (I k.1)) (snd (I k.1))).
+  := union_upto (fun n => open_interval (fst (I n)) (snd (I n))) N.
 
 (** The union of all the open intervals [I n]. *)
 Definition interval_cover_union (I : nat -> R * R) : R -> HProp
@@ -68,8 +69,7 @@ Section Unions.
   Lemma measurable_interval_union (I : nat -> R * R) (N : nat)
     : is_measurable (interval_union I N).
   Proof.
-    apply borel_open, open_sup.
-    intro k. exact (open_open_interval _ _).
+    apply measurable_union_upto. intro n. apply borel_open. exact (open_open_interval _ _).
   Qed.
 
   Lemma measurable_interval_cover_union (I : nat -> R * R)
@@ -116,7 +116,7 @@ Section Approx.
     refine (tr ((fun i => I (S (N + i))); ((fun i => fst cI _, _), bt))).
     intros x [a ne]. pose proof (snd cI x a) as w. strip_truncations. destruct w as [n w].
     destruct (dec (n <= N)%nat) as [l | l].
-    - destruct (ne (tr ((n; l); w))).
+    - destruct (ne (union_upto_mono _ n N l x (subset_union_upto_in _ n x w))).
     - pose proof (nat_add_sub_r_cancel (fst gt_iff_not_leq l)) as q.
       refine (tr ((n - S N)%nat; _)).
       exact (transport (fun k => open_interval (fst (I k)) (snd (I k)) x) q^ w).
@@ -156,7 +156,7 @@ Section Approx.
       refine (emeasure_mono lebesgue _ _ (measurable_diff _ _ (measurable_interval_union I N) mA)
                 (measurable_diff _ _ (measurable_interval_cover_union I) mA) _).
       intros x [w na]. split. 2: exact na.
-      strip_truncations. destruct w as [k w]. exact (tr (k.1; w)). }
+      exact (subset_union_upto_sup _ N x w). }
     rewrite (of_real_fin eps (Rlt_le_incl _ _ he)).
     refine (transitivity (ennreal_plus_le_compat _ _ _ _ t1 t2) _).
     cbn. unfold e. linarith.
@@ -169,7 +169,7 @@ End Approx.
 Example interval_union_in (I : nat -> R * R) (N n : nat) (l : (n <= N)%nat) (x : R)
   (w : open_interval (fst (I n)) (snd (I n)) x)
   : interval_union I N x
-  := tr ((n; l); w).
+  := union_upto_mono _ n N l x (subset_union_upto_in _ n x w).
 
 Example interval_cover_union_in (I : nat -> R * R) (n : nat) (x : R)
   (w : open_interval (fst (I n)) (snd (I n)) x)

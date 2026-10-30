@@ -97,9 +97,6 @@ Section Step.
       exact _.
   Qed.
 
-  Lemma leq_succ_not_leq (n N : nat) (l : (n <= S N)%nat) (nl : ~ (n <= N)%nat) : n = S N.
-  Proof. exact (leq_antisym l (fst gt_iff_not_leq nl)). Qed.
-
   (** The indicator of a finite union of open intervals is a step
       function: [interval_union I (S N)] is [interval_union I N] joined
       with [I (S N)], and their meet the union of the intervals
@@ -109,46 +106,33 @@ Section Step.
   Proof.
     revert I. induction N as [| N IH]; intro I.
     - refine ([(1, I 0%nat)]; fun x => _).
-      change (rind (interval_union I 0) x
+      change (rind (open_interval (fst (I 0%nat)) (snd (I 0%nat))) x
               = 1 * rind (open_interval (fst (I 0%nat)) (snd (I 0%nat))) x + 0).
-      rewrite Rmult_1_l, Rplus_0_r. apply rind_ext.
-      + intro w. strip_truncations. destruct w as [[n l] w].
-        destruct n as [| n]. 2: destruct (not_lt_zero_r _ l).
-        exact w.
-      + intro w. exact (tr ((0%nat; leq_refl 0); w)).
+      ring_paths.
     - destruct (IH I) as [lA eA].
       pose (J := fun n => (Rmax (fst (I n)) (fst (I (S N))), Rmin (snd (I n)) (snd (I (S N))))).
       destruct (IH J) as [lB eB].
       refine (app lA ((1, I (S N)) :: step_scale (-1) lB); fun x => _).
       rewrite step_fun_app.
-      change (rind (interval_union I (S N)) x
+      change (rind (interval_union I N ⊔ open_interval (fst (I (S N))) (snd (I (S N)))) x
               = step_fun lA x + (1 * rind (open_interval (fst (I (S N))) (snd (I (S N)))) x
                                  + step_fun (step_scale (-1) lB) x)).
-      rewrite step_fun_scale, <- eA, <- eB.
-      rewrite (rind_ext (interval_union I (S N))
-                 (interval_union I N ⊔ open_interval (fst (I (S N))) (snd (I (S N)))) x).
-      1: rewrite rind_join.
-      1: rewrite (rind_ext (interval_union I N ⊓ open_interval (fst (I (S N))) (snd (I (S N))))
-                   (interval_union J N) x).
+      rewrite step_fun_scale, <- eA, <- eB, rind_join.
+      rewrite (rind_ext (interval_union I N ⊓ open_interval (fst (I (S N))) (snd (I (S N))))
+                 (interval_union J N) x).
       1: ring_paths.
-      + intros [u [w1 w2]]. strip_truncations. destruct u as [[n l] [v1 v2]].
-        exact (tr ((n; l); (Rmax_lub_lt _ _ _ v1 w1, Rmin_glb_lt _ _ _ v2 w2))).
-      + intro u. strip_truncations. destruct u as [[n l] [v1 v2]]. cbn in v1, v2.
+      + intros [u [w1 w2]]. pose proof (union_upto_member _ N x u) as m. strip_truncations.
+        destruct m as [n [l [v1 v2]]].
+        refine (union_upto_mono _ n N l x (subset_union_upto_in _ n x _)).
+        exact (Rmax_lub_lt _ _ _ v1 w1, Rmin_glb_lt _ _ _ v2 w2).
+      + intro u. pose proof (union_upto_member _ N x u) as m. strip_truncations.
+        destruct m as [n [l [v1 v2]]]. cbn in v1, v2.
         pose proof (Rmax_l (fst (I n)) (fst (I (S N)))).
         pose proof (Rmax_r (fst (I n)) (fst (I (S N)))).
         pose proof (Rmin_l (snd (I n)) (snd (I (S N)))).
         pose proof (Rmin_r (snd (I n)) (snd (I (S N)))).
-        split. 1: refine (tr ((n; l); _)).
+        split. 1: refine (union_upto_mono _ n N l x (subset_union_upto_in _ n x _)).
         all: split; linarith.
-      + intro u. strip_truncations. destruct u as [[n l] w].
-        destruct (dec (n <= N)%nat) as [l' | l'].
-        * exact (tr (inl (tr ((n; l'); w)))).
-        * refine (tr (inr _)).
-          exact (transport (fun k => open_interval (fst (I k)) (snd (I k)) x)
-                   (leq_succ_not_leq n N l l') w).
-      + intro u. strip_truncations. destruct u as [u | w].
-        * strip_truncations. destruct u as [[n l] w]. exact (tr ((n; leq_succ_r l); w)).
-        * exact (tr ((S N; leq_refl _); w)).
   Qed.
 
 End Step.

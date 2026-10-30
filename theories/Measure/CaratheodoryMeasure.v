@@ -47,16 +47,6 @@ Section CaratheodoryTheorem.
 
   (** * 1. Finite unions of a disjoint sequence *)
 
-  Lemma union_upto_member (E : nat -> X -> HProp) (n : nat) (x : X) (w : union_upto E n x)
-    : merely {k : nat & ((k <= n)%nat * E k x)%type}.
-  Proof.
-    revert w. induction n as [| n IH]; intro w.
-    - exact (tr (0%nat; (leq_refl 0, w))).
-    - cbn in w. strip_truncations. destruct w as [w | e].
-      + exact (Trunc_functor (-1) (fun s => (s.1; (leq_succ_r (fst s.2), snd s.2))) (IH w)).
-      + exact (tr (S n; (leq_refl _, e))).
-  Qed.
-
   Lemma caratheodory_union_upto (E : nat -> X -> HProp) (mE : forall n, caratheodory nu (E n))
     (n : nat)
     : caratheodory nu (union_upto E n).

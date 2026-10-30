@@ -31,11 +31,12 @@
     Layer: Hierarchy.
     Dependencies: Operations, Notations, Lattice, LatticeOrder,
     BoundedLattice, DistributiveLattice, HPropLattice, CompleteLattice;
-    HoTT Basics, Types, Truncations, Universes.TruncType.
+    HoTT Basics, Types, Truncations, Universes.TruncType,
+    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types Truncations.Core Universes.TruncType.
+From HoTT Require Import Basics Types Truncations.Core Universes.TruncType Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Lattice LatticeOrder BoundedLattice
   DistributiveLattice HPropLattice CompleteLattice.
 
@@ -131,6 +132,23 @@ Section Operations.
   Proof.
     induction n as [| n IH]; intros x w; [exact (tr (O; w)) |].
     strip_truncations. destruct w as [w | u]; [exact (IH x w) | exact (tr (S n; u))].
+  Qed.
+
+  (** A point of [union_upto U n] lies in some [U k] with [k <= n]. *)
+  Lemma union_upto_member (U : nat -> X -> HProp) (n : nat) (x : X) (w : union_upto U n x)
+    : merely {k : nat & ((k <= n)%nat * U k x)%type}.
+  Proof.
+    revert w. induction n as [| n IH]; intro w.
+    - exact (tr (0%nat; (leq_refl 0, w))).
+    - cbn in w. strip_truncations. destruct w as [w | u].
+      + exact (Trunc_functor (-1) (fun s => (s.1; (leq_succ_r (fst s.2), snd s.2))) (IH w)).
+      + exact (tr (S n; (leq_refl _, u))).
+  Qed.
+
+  Lemma union_upto_mono (U : nat -> X -> HProp) (n N : nat) (l : (n <= N)%nat)
+    : subset (union_upto U n) (union_upto U N).
+  Proof.
+    induction l as [| N l IH]; intros x w; [exact w | exact (tr (inl (IH x w)))].
   Qed.
 
   (** * 3. Extensionality *)
