@@ -1545,3 +1545,14 @@ conversion), with the tube's values by `pfam_join_elv` and
 `ue_tube_uniform`, as in `GlueWeakBase.wg_base_uniform`; `uf_base`'s
 from that by `cap_read_uniform`; `ug_glue`'s as
 `GlueWeak.weak_glue_uniform` with `ue_t_uniform`.
+
+**(f2d) landed** as `TypeTheory/UnglueEquivUniform` (`uf_fill_uniform`,
+`uf_path_uniform`, `uf_base_uniform`, `ug_glue_uniform`) and
+`TypeTheory/UnglueEquiv` (`unglue_eqv : EquivStr (ungl w)` from `w`,
+`K : KanStr A` and `E`), so (f2), Theorem 9, is present. Give
+`kan_fill_restrict_elv` `x`, `x'`, `r`, `r'` by name (`(x := wk x)
+(x' := wk (genel_restrict h x))`), or `x'` is taken from `px`'s type and
+does not match; unfold `uf_fill` first. `unglue_eqv` takes `w`, `K`,
+`E` as binders: under a section `Context` its statement alone took 78
+seconds (pitfalls, "Universes"). (f3), Corollary 10, is next and is to
+be split before work.

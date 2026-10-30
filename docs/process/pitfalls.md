@@ -151,6 +151,10 @@ entry when the tool is fixed so that the trap is gone.
   The same holds for a term: with `A B w` a section `Context`, `Check
   (line_ty A B w)` took 75 s; as binders of the declaration, 0.03 s
   (2026-10-30, `TypeTheory/UaCoerce`).
+  So does a statement: `EquivStr (ungl w)` with `w`, `K`, `E` a section
+  `Context` took 78 s, and over 120 s with `ungl w` ascribed its type;
+  as binders, 0.04 s. A build that hangs on a `Definition` line is this
+  case (2026-10-30, `TypeTheory/UnglueEquiv`).
 - A statement naming both `UnivCompType.ucomp_tm` of a problem (`t`,
   `b`, `a` in the universe `fib_univ_ty U0 El0 U El uf e_uf Γ`) and of
   its restriction along `h` failed with a universe inconsistency on `b`
