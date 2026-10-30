@@ -42,10 +42,19 @@ only 0) and `g3i_no_lem`; `SubformulaClosed` (a record for the hint's
 **Landed (c), 2026-10-30.** `Logic/NormalDeduction`: `nf_up` and
 `ne_down` as below, proved over by mutual `Fixpoint`s (`nf_weaken`,
 `nf_subst`, `nf_hsubst`, the last substituting a use for each
-hypothesis, `ctx_uses`); `g3i_nf_up` is route step 8 with
+hypothesis, `ctx_uses`); `Logic/NormalForm`: `g3i_nf_up` is route step 8 with
 `nf_up_use` for the left rules, and `nf_up_g3i` is the converse
 (a use of `φ` turns `g3i (φ :: Γ) χ` into `g3i Γ χ`), so
-`nf_up_iff_g3i`. What remains is (d).
+`nf_up_iff_g3i`.
+
+**Landed (d), 2026-10-30.** `Logic/ClassicalG3`, `ClassicalCut` and
+`ClassicalNd`: `g3c` with every
+rule persistent on both sides (Pfenning p. L9.10; `∨R₁`, `∨R₂`, not
+one `∨R`), `g3c_weaken`, `g3c_subst`, `g3c_id`, `g3c_cut` by (a)'s
+method (outer induction on the derivation with the cut formula on the
+right, which first cuts it out of a principal right rule's premises,
+`crdata`), `nd_g3c`, and `g3c_nd` through `g3c_nd_bot` (`Γ ⇒ Δ` gives
+`⊥` from `Γ` and the negations of `Δ`). The node is complete.
 
 **Statements.** Pfenning, 15-317 (2017): Lecture 9, p. L9.7, Theorem 4
 (weakening) and Theorem 5 (contraction), each "with a structurally

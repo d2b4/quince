@@ -1267,3 +1267,8 @@ entry when the tool is fixed so that the trap is gone.
 - `fun _ i => i` does not give `forall x, InList x nil -> Q x`: the
   checker unfolds `InList x nil` to `Empty` but not `Q x` to it. Write
   `fun _ i => Empty_rec i` (2026-10-30, `Logic/G3Properties`).
+- `fun _ i => match i with end` as an argument fails with "matching
+  with no clauses on a term unknown to have an empty inductive type":
+  the type of `i` is still an evar. Annotate it,
+  `fun ψ (i : InList ψ nil) => Empty_rec i` (2026-10-30,
+  `Logic/ClassicalNd`).
