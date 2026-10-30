@@ -3,8 +3,8 @@
     consecutive squares. A sum of terms at most [B] is at most [n B]; a sum over [m < a] is a sum over any longer range of
     the terms with [m < a]. The finite Cauchy-Schwarz bound
     [(Σ_{i < m} aᵢ)² ≤ m Σ_{i < m} aᵢ²] follows by induction from
-    [2 b aᵢ ≤ aᵢ² + b²]. [INR] carries products and sums of naturals to
-    products and sums of reals.
+    [2 b aᵢ ≤ aᵢ² + b²]. ([INR] of a product is
+    Reals/Archimedean.INR_mul_nat.)
 
     Original.
 
@@ -22,9 +22,6 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsT
 From Quince.Numbers Require Import Linarith.
 
 Local Open Scope hierarchy_scope.
-
-Lemma INR_mul_nat (n m : nat) : INR (n * m) = INR n * INR m.
-Proof. rewrite !INR_of_nat. exact (of_nat_mul n m). Qed.
 
 Lemma square_decomposition (n : nat)
   : {K : nat & {d : nat & prod (n = K * K + d)%nat (d <= K + K)%nat}}.

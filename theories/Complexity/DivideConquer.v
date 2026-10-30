@@ -25,7 +25,7 @@
 
     Layer: Complexity.
     Dependencies: Complexity Asymptotic; Analysis Exp, Ln, Rpower,
-    RealPower, SquareSums, ExpPolyDecay; Numbers Linarith; Reals Axioms,
+    RealPower, ExpPolyDecay; Numbers Linarith; Reals Axioms,
     Derived, Ring, Order, Inequalities, Abs, AbsTriangle, Archimedean,
     Pow; Hierarchy Operations, Notations, RangeSum; Combinatorics
     NatDivMod, NatDivModLaws, NatDivModCancel; HoTT Basics, Types,
@@ -39,23 +39,12 @@ From Quince.Hierarchy Require Import Operations Notations RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle
   Archimedean Pow.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Exp Ln Rpower RealPower SquareSums ExpPolyDecay.
+From Quince.Analysis Require Import Exp Ln Rpower RealPower ExpPolyDecay.
 From Quince.Complexity Require Import Asymptotic.
 
 Local Open Scope hierarchy_scope.
 
 (** * 1. Base-[b] digits *)
-
-(** [n / b < n] for [n ≥ 1] and [b ≥ 2]. *)
-Lemma nat_div_lt_self (b n : nat) (hb : (2 <= b)%nat) (hn : (0 < n)%nat) : (n / b < n)%nat.
-Proof.
-  destruct (leq_dichotomy n (n / b)) as [l | l]; [| exact l].
-  pose proof (leq_trans (nat_mul_monotone hb l) (nat_leq_mul_div_l b n)) as h.
-  (* [2 n ≤ n] with [n ≥ 1]. *)
-  cbn in h. rewrite nat_add_zero_r in h.
-  pose proof (nat_add_l_strictly_monotone n hn) as h2. rewrite nat_add_zero_r in h2.
-  contradiction (lt_irrefl _ (lt_leq_lt_trans h h2)).
-Qed.
 
 (** The digit count with [fuel] steps of division; [n] steps suffice. *)
 Fixpoint digits_fuel (b fuel n : nat) : nat
@@ -125,15 +114,6 @@ Proof.
 Qed.
 
 (** * 2. The unfolding *)
-
-(** [INR] turns powers in [nat] into powers in [R]. *)
-Lemma INR_nat_pow (b k : nat) : INR (nat_pow b k) = pow (INR b) k.
-Proof.
-  induction k as [| k IH].
-  - cbn. ring_paths.
-  - change (INR (b * nat_pow b k) = INR b * pow (INR b) k).
-    rewrite INR_mul_nat, IH. reflexivity.
-Qed.
 
 (** [T n = a^L T 0 + Σ_{j<L} a^j g (n / b^j)] with [L = digits b n]. *)
 Lemma master_unfold (a : R) (b : nat) (hb : (2 <= b)%nat) (g T : nat -> R)

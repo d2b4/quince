@@ -25,7 +25,7 @@
 
     Layer: Complexity.
     Dependencies: Complexity Asymptotic; Topology FilterConstructions;
-    Analysis Sequences, SquareSums; Numbers Linarith; Reals Axioms,
+    Analysis Sequences; Numbers Linarith; Reals Axioms,
     Derived, Ring, Order, Inequalities, Abs, AbsTriangle, Dist,
     Archimedean; Hierarchy Operations, Notations; HoTT Basics, Types,
     Truncations, Spaces.Nat.Core.
@@ -37,7 +37,7 @@ From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
   Archimedean.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import Sequences SquareSums.
+From Quince.Analysis Require Import Sequences.
 From Quince.Topology Require Import FilterConstructions.
 From Quince.Complexity Require Import Asymptotic.
 
@@ -92,13 +92,6 @@ Definition big_o_nat (f g : nat -> nat) : HProp
 
 (** A bound in [nat] gives [big_o_nat]. *)
 Example big_o_nat_id (f : nat -> nat) : big_o_nat f f := big_o_refl _.
-
-(** Order in [nat] is reflected by [INR]. *)
-Lemma INR_le_inv (n m : nat) : INR n ≤ INR m -> (n <= m)%nat.
-Proof.
-  intro h. destruct (leq_dichotomy n m) as [l | l]; [exact l |].
-  pose proof (INR_lt m n l). linarith.
-Qed.
 
 (** [big_o_nat f g] iff eventually [f n ≤ c g n] for one [c : nat]. *)
 Lemma big_o_nat_iff (f g : nat -> nat)

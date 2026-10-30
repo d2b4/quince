@@ -1,15 +1,16 @@
 (** Laws of division of natural numbers: cancelling an added multiple on
     the right, injectivity of multiplication by a positive number,
     division distributing over a sum of multiples, monotonicity, the
-    remainder by [0] and [1], and divisibility as a zero remainder,
-    which makes divisibility decidable.
+    remainder by [0] and [1], a quotient by [b ≥ 2] below a positive
+    dividend, and divisibility as a zero remainder, which makes
+    divisibility decidable.
 
     Re-proved from Coq-HoTT (commit fd312335), module
     Spaces.Nat.Division, lines 343–505; the Coq-HoTT contributors. The
     module is outside the closed core of Coq-HoTT
     (docs/standards/kernel.md); its proofs are upstream's, over the
-    kernel's Spaces.Nat.Core. Combinatorics/NatDivision re-exports the
-    whole module.
+    kernel's Spaces.Nat.Core, except [nat_div_lt_self], which is
+    original. Combinatorics/NatDivision re-exports the whole module.
 
     Contents:
     1. Distribution, monotonicity and remainders
@@ -120,6 +121,17 @@ Proof.
   napply (leq_trans (y:=k * (n / k))).
   - rapply nat_mul_l_monotone.
   - apply nat_leq_mul_div_l.
+Qed.
+
+(** [n / b < n] for [n ≥ 1] and [b ≥ 2]. Original, not from upstream. *)
+Lemma nat_div_lt_self (b n : nat) (hb : 2 <= b) (hn : 0 < n) : n / b < n.
+Proof.
+  destruct (leq_dichotomy n (n / b)) as [l | l]; [| exact l].
+  pose proof (leq_trans (nat_mul_monotone hb l) (nat_leq_mul_div_l b n)) as h.
+  (* [2 n ≤ n] with [n ≥ 1]. *)
+  cbn in h. rewrite nat_add_zero_r in h.
+  pose proof (nat_add_l_strictly_monotone n hn) as h2. rewrite nat_add_zero_r in h2.
+  contradiction (lt_irrefl _ (lt_leq_lt_trans h h2)).
 Qed.
 
 (** [0] modulo [n] is [0]. *)

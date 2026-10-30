@@ -94,7 +94,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Reals/AbsTriangle.v` | original (the triangle inequalities; Stdlib `Rbasic_fun` names) |
 | `theories/Reals/Dist.v` | original (`Rdist x y := Rabs (x - y)`; Stdlib `Rfunctions` names; two half steps, `Rdist_halves`, since S5-7) |
 | `theories/Reals/Completeness.v` | original [51] |
-| `theories/Reals/Archimedean.v` | original (the terms `/ INR (S n)` eventually below any positive `eps`; Stdlib `RIneq`, `Rlimit` names) |
+| `theories/Reals/Archimedean.v` | original (the terms `/ INR (S n)` eventually below any positive `eps`; Stdlib `RIneq`, `Rlimit` names; `INR_le_inv`, `INR_mul_nat` and `INR_nat_pow` moved in by the fix of S18-3, 2026-10-30) |
 | `theories/Reals/Ring.v` | original (axiom-free since 2026-10-17: `Req` by decidable cases) |
 | `theories/Numbers/IntAbs.v` | original (`int_abs : Int -> nat` and its laws; statement list from Stdlib `Z.abs_nat`, `Zabs2Nat`) |
 | `theories/NumberTheory/IntDivides.v` | original [52] |

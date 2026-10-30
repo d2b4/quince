@@ -57,8 +57,8 @@ latter under composition with no monotonicity hypothesis.
 5. The `nat -> nat` form is `O` through `INR`. Its agreement with a
    `nat` constant (Balbach's form) takes `c < INR N` from
    `archimedes`, `INR_mul_nat`, and the order reflection
-   `INR n ≤ INR m -> n ≤ m`, which Quince lacks; derive it from
-   `INR_lt` and the trichotomy of `nat`.
+   `INR_le_inv` (`INR n ≤ INR m -> n ≤ m`), all three in
+   `Reals/Archimedean` since S18-3.
 6. The growth scale. Powers: `n^a / n^b = n^(-(b-a))`, below `ε` once
    `n ≥ ε^(-1/(b-a))`, by the `power` lemmas. Logarithms: write
    `ln n = (2/ε) ln (n^(ε/2)) ≤ (2/ε) n^(ε/2)` by `ln_Rpower` and
@@ -127,7 +127,7 @@ Lemma little_o_iff_cv (f g : nat -> R) (hg : forall n, 0 < Rabs (g n))
   `Rabs_mult`), `Reals/MinMax` (`Rmax`, `Rmax_l`, `Rmax_r`,
   `Rmax_lub`).
 - `Reals/Axioms`: `archimedes`, `INR_add`; `Reals/Archimedean`:
-  `INR_le`, `INR_lt`; `Analysis/SquareSums`: `INR_mul_nat`.
+  `INR_le`, `INR_lt`, `INR_le_inv`, `INR_mul_nat`, `INR_nat_pow`.
 - `Analysis/Ln` (`ln_le_sub1`, `ln_le`, `ln_pow`),
   `Analysis/Rpower` (`ln_Rpower`), `Analysis/RealPower` (`power`,
   `power_plus`, `power_le_base`, `power_pos`),
@@ -171,7 +171,7 @@ The statements typechecked at `05b6a89`.
 `LAYER_IMPORTS`; the statements above, plus `eventually_map`,
 `eventually_map2`, `big_o_intro`, `big_o_abs_const` (the constant may
 be taken nonnegative), `big_theta_refl`, `big_theta_trans`,
-`big_o_scal_l` and `INR_le_inv`. `strip_truncations` opens every
+`big_o_scal_l` and `INR_le_inv` (now in `Reals/Archimedean`). `strip_truncations` opens every
 truncated hypothesis, `eventually` ones included, so a hypothesis
 stripped as a side effect has to be given back as `tr e`. `field_paths`
 leaves a `Logic.and` of `Req` disequalities, each closed by
@@ -369,9 +369,11 @@ read. The statements typechecked at `05b6a89`.
 **(a1) landed** on 2026-10-30 as `Complexity/DivideConquer`:
 `digits b n` by fuel (`digits_fuel_enough`, `digits_div`),
 `digits_pow_bounds` stated for `n.+1` with `L - 1` written as
-`digits b (n.+1 / b)`, `INR_nat_pow`, `master_unfold`, `crit_exp`,
+`digits b (n.+1 / b)`, `master_unfold`, `crit_exp`,
 `pow_digits_exp` (`a^L = n^e exp (s ln a)` with `s ∈ [0, 1]`) and
-`pow_digits_theta`; `nat_div_lt_self` (`n / b < n`) is there too. The
+`pow_digits_theta`; since S18-3, `INR_nat_pow` is in
+`Reals/Archimedean` and `nat_div_lt_self` (`n / b < n`) in
+`Combinatorics/NatDivModLaws`. The
 kernel's `Spaces.Nat.Division` is above the kernel line: import
 `Combinatorics/NatDivMod`, `NatDivModLaws`, `NatDivModCancel`, which
 carry the same names (`nat_div_div_l`, `nat_leq_mul_div_l`,

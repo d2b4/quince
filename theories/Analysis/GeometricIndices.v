@@ -13,7 +13,7 @@
     numbers", 1981, for the use of geometric indices.
 
     Layer: Analysis.
-    Dependencies: Analysis SquareSums; Numbers Linarith; Reals Axioms, Derived,
+    Dependencies: Numbers Linarith; Reals Axioms, Derived,
     Ring, Order, Inequalities, Abs, Archimedean; Hierarchy Operations,
     Notations, Orders, RangeSum; HoTT Basics,
     Types, Spaces.Nat.Core; Combinatorics NatDivision.
@@ -25,7 +25,6 @@ From Quince.Combinatorics Require Import NatDivision.
 From Quince.Hierarchy Require Import Operations Notations Orders RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
-From Quince.Analysis Require Import SquareSums.
 
 Local Open Scope hierarchy_scope.
 

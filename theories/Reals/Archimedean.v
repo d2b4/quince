@@ -1,7 +1,8 @@
 (** The Archimedean property of the axiomatic reals in the forms the
-    limits of Analysis/ use: [INR] is monotone, the inverse reverses the
-    order on positives, and for every positive [eps] the terms
-    [/ INR (S n)] are eventually below it.
+    limits of Analysis/ use: [INR] is monotone and reflects the order,
+    turns products and powers in [nat] into those in [R], the inverse
+    reverses the order on positives, and for every positive [eps] the
+    terms [/ INR (S n)] are eventually below it.
 
     Original. The statements follow Rocq Stdlib's RIneq.v and
     Rlimit.v in name where a name exists there; nothing is copied,
@@ -9,24 +10,25 @@
     projection of the structure axiom.
 
     Contents:
-    1. [INR] is monotone
+    1. [INR] is monotone, reflects order, and keeps products and powers
     2. The inverse on positives
     3. Archimedean bounds
 
     Layer: Reals.
-    Dependencies: Axioms, Derived, Ring, Order, Inequalities, Hierarchy
+    Dependencies: Axioms, Derived, Ring, Order, Inequalities, Pow,
+    Hierarchy
     Operations and Notations, HoTT Basics, Types, Truncations,
     Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
+From Quince.Hierarchy Require Import Operations Notations OrderedRing.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Pow.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
 
-(** * 1. [INR] is monotone *)
+(** * 1. [INR] is monotone, reflects order, and keeps products and powers *)
 
 Lemma INR_le (n m : nat) : (n <= m)%nat -> INR n ≤ INR m.
 Proof.
@@ -42,6 +44,25 @@ Proof.
   intro p.
   refine (Rlt_le_trans _ (INR (S n)) _ _ (INR_le (S n) m p)).
   refine (Rlt_rewrite_r _ (Rlt_plus_pos (INR n) 1 Rlt_0_1)). cbn. ring_paths.
+Qed.
+
+(** Order in [nat] is reflected by [INR]. *)
+Lemma INR_le_inv (n m : nat) : INR n ≤ INR m -> (n <= m)%nat.
+Proof.
+  intro h. destruct (leq_dichotomy n m) as [l | l]; [exact l |].
+  exact (Empty_rec (Rlt_irrefl _ (Rle_lt_trans _ _ _ h (INR_lt m n l)))).
+Qed.
+
+Lemma INR_mul_nat (n m : nat) : INR (n * m) = INR n * INR m.
+Proof. rewrite !INR_of_nat. exact (of_nat_mul n m). Qed.
+
+(** [INR] turns powers in [nat] into powers in [R]. *)
+Lemma INR_nat_pow (b k : nat) : INR (nat_pow b k) = pow (INR b) k.
+Proof.
+  induction k as [| k IH].
+  - cbn. ring_paths.
+  - change (INR (b * nat_pow b k) = INR b * pow (INR b) k).
+    rewrite INR_mul_nat, IH. reflexivity.
 Qed.
 
 (** * 2. The inverse on positives *)

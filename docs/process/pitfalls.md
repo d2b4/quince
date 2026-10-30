@@ -702,6 +702,11 @@ entry when the tool is fixed so that the trap is gone.
   action of `audit/dune` (about 2.2 GB peak, 2026-10-30). If a part
   grows past the cap, raise `SHARDS` in `scripts/check_assumptions.py`
   and name the new files in `audit/dune`.
+- A change to a low file such as `Reals/Archimedean` rebuilds most of
+  the library at `-j8`; under the session cap one such build was killed
+  ("Command got signal KILL" on `theories/dune`) after 163 s, and the
+  second run of `scripts/verify.py` finished from what dune had kept
+  (2026-10-30). Run it once more before looking for a hang.
 
 - After a change to `.v` files, `_build/default/audit/Assumptions.out`
   can keep an mtime older than the change though the audit re-ran: dune's
