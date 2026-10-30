@@ -1643,3 +1643,22 @@ the inputs of `uf_fill` are `uf_tube` (a join of `ue_tube` and `ω`) and
 the cap `b`; compare them with `ue_tube_subst` and `hω` as
 `UnglueEquivUniform.uf_fill_uniform` does with `ue_tube_uniform`, and
 the fills by `KanFillSubst.kan_fill_subst`.
+
+**(f3d3) landed** as `TypeTheory/UnglueEquivFillSubst` (`uf_fill_subst`,
+`uf_path_subst`, `uf_base_subst`, `ug_glue_subst`), in the same section
+`Context` as (f3d2) with `K` added. The fill: `pose proof` of
+`ue_tube_subst`, `destruct Q`, then `KanFillSubst.kan_fill_subst`
+followed by `KanFillValue.kan_fill_elv` with the line path `fun _ _ =>
+idpath`; the sieve goal is `path_dsieve` and `reflexivity`, the cap goal
+`hb`, and the tube goal `KanCapRead.pfam_join_elv_ty` (two code
+presheaves), its parts given with type ascriptions as in
+`UnglueEquivUniform.uf_fill_uniform`. The base: `elv_transport` on both
+sides, then `uf_fill_subst`; no `destruct Q` is needed. The glued
+element: `weak_glue_subst`'s proof with `ug_glue_t` for
+`weak_glue_t`, and `GlueWeakSubst.elv_pfam_mor` and
+`elv_cpsh_mor_transport` take no explicit `U El` outside that file. The
+file compiles in about two seconds. For (f3d4):
+`UnglueEquivRestrict.unglue_eqv_restrict`'s plan, with
+`UnglueSubst.unglue_subst` for `unglue_restrict`, and this file's
+`ug_glue_subst` and `uf_path_subst` for (f3b)'s `unglue_eqv_extends_el`
+and `_path`.
