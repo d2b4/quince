@@ -37,7 +37,15 @@ premises (`rdata`) instead of the derivation. `g3i_bot_r` is
 (from atomic hypotheses a derivation ends in a right rule) gives
 `g3i_consistent`, `g3i_disjunction`, `g3i_existence` (at any scope, not
 only 0) and `g3i_no_lem`; `SubformulaClosed` (a record for the hint's
-`sf_closed`), `g3i_all`, `g3i_subformula`. What remains is (c) and (d).
+`sf_closed`), `g3i_all`, `g3i_subformula`.
+
+**Landed (c), 2026-10-30.** `Logic/NormalDeduction`: `nf_up` and
+`ne_down` as below, proved over by mutual `Fixpoint`s (`nf_weaken`,
+`nf_subst`, `nf_hsubst`, the last substituting a use for each
+hypothesis, `ctx_uses`); `g3i_nf_up` is route step 8 with
+`nf_up_use` for the left rules, and `nf_up_g3i` is the converse
+(a use of `φ` turns `g3i (φ :: Γ) χ` into `g3i Γ χ`), so
+`nf_up_iff_g3i`. What remains is (d).
 
 **Statements.** Pfenning, 15-317 (2017): Lecture 9, p. L9.7, Theorem 4
 (weakening) and Theorem 5 (contraction), each "with a structurally
