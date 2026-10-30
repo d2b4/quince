@@ -1055,6 +1055,18 @@ of the two elements agree in `F` (`ucomp_tm_tube`, `ucomp_tm_cap`):
 `kan_subst`'s composite is `fib_el_kan`'s at the pushed element
 (`kan_subst_value`), so a lemma that `kan_comp` respects a path of
 elements and inputs equal by values should carry it.
+**(d5d3b) landed** the same day as `TypeTheory/KanFillSubst`
+(`kan_fill_subst`, `path_fill_subst`, `id_ext_subst`: fillers of
+`kan_subst σ A K` are `K`'s at the pushed element; `path_fill_line`,
+`id_ext_line`: along a pointwise path of elements and inputs equal by
+values), `EquivStrTransport` (`equivstr_transport` along paths of
+types, `eqv_el_map_path` along a path of maps, `elv_pfam_ty`),
+`UnivCompStrs` (`ucomp_map_sub_l`, `_r`; `ucomp_str_l` from
+`coe_equivstr`, `ucomp_str_r` from `id_equivstr` of the cap's Kan
+structure on `r = r'`) and `UnivCompEquiv` (`ucomp_strs_agree`,
+`ucomp_equivstr : EquivStr ucomp_map`). For (d5e): Glue over `φ ∨ (r =
+r')` with `ucomp_map` and `ucomp_equivstr`, base the cap's type; its
+aligned Kan structure is (c4b)'s.
 
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the

@@ -1057,3 +1057,12 @@ entry when the tool is fixed so that the trap is gone.
   in another file (`line_end`, `fib_comp` were taken): search the name
   with the rocq-search skill before choosing it (2026-10-29,
   `TypeTheory/CoeFibreTube`, `CoeExtend`).
+- A section `Context` holding the variables of `UnivCompMap` (the
+  universe, `Γ`, `xn`, `φ`, `r`, `r'`, `t`, `b`, `a`) made applying
+  `ucomp_map_l` to them run past 100 s; with the same variables as
+  binders of each declaration it took 0.05 s. A lemma's arguments that
+  are pointwise paths, or `elv` equalities of transported inputs, given
+  inline to `id_ext_line` or `coe_ext_same` fail to unify (`?ρ`, the
+  code family); leave them as named holes (`?[pb]`) and fill each after
+  the `refine` with `exact` of a term `pose`d beforehand, which then
+  checks by conversion (2026-10-29, `TypeTheory/UnivCompEquiv`).
