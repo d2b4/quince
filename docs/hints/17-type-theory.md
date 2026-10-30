@@ -1430,3 +1430,8 @@ For (e5): `L := FibCode.fib_code line_ty line_kan`, over small codes
 `U0`, `El0`; each end is `FibCodeSubst.fib_code_subst (ctx_end Γ e)`
 reversed, then `ap (fun X => fib_code X.1 X.2)` of `path_sigma` from
 `line_ty_end e` and `line_kan_end e`.
+**(e5) landed** as `TypeTheory/UaLine` (`ua_line`, `ua_line_end`,
+`ua_line_ends`) over one universe `U`, `El` with the Glue type formers,
+not a separate `U0`: `P`'s code needs `P` small. `line_ty_end` and
+`line_kan_end` take the ten universe arguments explicitly, then `A B w`
+(and `α β w E`); `path_sigma'` pairs them. The file builds in seconds.
