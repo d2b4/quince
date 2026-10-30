@@ -27,16 +27,16 @@
     4. Cut and the classical mode
 
     Layer: Logic.
-    Dependencies: Logic Syntax; TypeTheory Binding, Substitution;
-    Hierarchy FinSets, List, ListLength; HoTT Basics, Types,
-    Spaces.Nat.Core.
+    Dependencies: Logic Syntax, ContextIncl; TypeTheory Binding,
+    Substitution; Hierarchy FinSets, List, ListLength; HoTT Basics,
+    Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets List ListLength.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Logic Require Import Syntax.
+From Quince.Logic Require Import Syntax ContextIncl.
 
 Local Open Scope list_scope.
 
@@ -94,35 +94,11 @@ Proof.
   apply nd_impI, nd_ax. exact (inl idpath).
 Defined. (* data: a derivation *)
 
-Definition ctx_incl {Sg : FolSig} {n : nat} (Γ Δ : list (form Sg n)) : Type
-  := forall φ, InList φ Γ -> InList φ Δ.
-
 (** * 2. Weakening *)
 
 Section Weakening.
 
   Context {Sg : FolSig}.
-
-  Lemma ctx_incl_cons {n : nat} (φ : form Sg n) {Γ Δ : list (form Sg n)}
-    (h : ctx_incl Γ Δ) : ctx_incl (φ :: Γ) (φ :: Δ).
-  Proof.
-    intros ψ [p | i].
-    - exact (inl p).
-    - exact (inr (h ψ i)).
-  Defined. (* data: membership is proof-relevant *)
-
-  Lemma ctx_incl_tl {n : nat} (φ : form Sg n) (Γ : list (form Sg n)) : ctx_incl Γ (φ :: Γ).
-  Proof.
-    intros ψ i. exact (inr i).
-  Defined. (* data: membership is proof-relevant *)
-
-  Lemma ctx_incl_shift {n : nat} {Γ Δ : list (form Sg n)} (h : ctx_incl Γ Δ)
-    : ctx_incl (ctx_shift Γ) (ctx_shift Δ).
-  Proof.
-    intros ψ i.
-    destruct (inlist_map' fshift Γ ψ i) as [φ [p j]].
-    destruct p. exact (inlist_map fshift Δ φ (h φ j)).
-  Defined. (* data: membership is proof-relevant *)
 
   Theorem nd_weaken (m : ndmode) {n : nat} {Γ : list (form Sg n)} {φ : form Sg n}
     (d : nd m Γ φ) : forall Δ, ctx_incl Γ Δ -> nd m Δ φ.

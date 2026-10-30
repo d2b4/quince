@@ -23,16 +23,16 @@
     3. Identity
 
     Layer: Logic.
-    Dependencies: Logic Syntax, NaturalDeduction, G3Structural;
-    TypeTheory Binding, Substitution; Hierarchy FinSets, List,
-    ListLength; HoTT Basics, Types, Spaces.Nat.Core.
+    Dependencies: Logic Syntax, ContextIncl, NaturalDeduction,
+    G3Structural; TypeTheory Binding, Substitution; Hierarchy FinSets,
+    List, ListLength; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets List ListLength.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Logic Require Import Syntax NaturalDeduction G3Structural.
+From Quince.Logic Require Import Syntax ContextIncl NaturalDeduction G3Structural.
 
 Local Open Scope list_scope.
 
@@ -96,9 +96,6 @@ Defined. (* data: a derivation *)
 Section Weakening.
 
   Context {Sg : FolSig}.
-
-  Definition ctx_incl_refl {n : nat} (Γ : list (form Sg n)) : ctx_incl Γ Γ
-    := fun _ i => i.
 
   Theorem g3c_weaken {n : nat} {Γ Δ : list (form Sg n)} (d : g3c Γ Δ)
     : forall Γ' Δ', ctx_incl Γ Γ' -> ctx_incl Δ Δ' -> g3c Γ' Δ'.

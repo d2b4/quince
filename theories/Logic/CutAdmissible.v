@@ -30,16 +30,16 @@
     3. From natural deduction to G3
 
     Layer: Logic.
-    Dependencies: Logic Syntax, NaturalDeduction, SequentG3,
-    G3Structural; TypeTheory Binding, Substitution; Hierarchy FinSets,
-    List, ListLength; HoTT Basics, Types, Spaces.Nat.Core.
+    Dependencies: Logic Syntax, ContextIncl, NaturalDeduction,
+    SequentG3, G3Structural; TypeTheory Binding, Substitution; Hierarchy
+    FinSets, List, ListLength; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets List ListLength.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Logic Require Import Syntax NaturalDeduction SequentG3 G3Structural.
+From Quince.Logic Require Import Syntax ContextIncl NaturalDeduction SequentG3 G3Structural.
 
 Local Open Scope list_scope.
 

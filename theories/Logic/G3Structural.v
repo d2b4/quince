@@ -1,6 +1,6 @@
 (** The structural rules of the intuitionistic sequent calculus G3 of
     [Logic/SequentG3]: weakening along an inclusion of hypothesis lists
-    ([ctx_incl]), with the inclusions it needs, contraction, and
+    ([ctx_incl], with its laws in [Logic/ContextIncl]), contraction, and
     substitution of terms for the free variables, with shifting and
     instantiation as its cases. Substitution keeps a formula's shape
     ([shape_fsubst]), which the induction for cut in
@@ -17,16 +17,16 @@
     2. Substitution
 
     Layer: Logic.
-    Dependencies: Logic Syntax, NaturalDeduction, SequentG3; TypeTheory
-    Binding, Substitution; Hierarchy FinSets, List, ListLength; HoTT
-    Basics, Types, Spaces.Nat.Core.
+    Dependencies: Logic Syntax, ContextIncl, NaturalDeduction,
+    SequentG3; TypeTheory Binding, Substitution; Hierarchy FinSets,
+    List, ListLength; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets List ListLength.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Logic Require Import Syntax NaturalDeduction SequentG3.
+From Quince.Logic Require Import Syntax ContextIncl NaturalDeduction SequentG3.
 
 Local Open Scope list_scope.
 
@@ -57,41 +57,6 @@ Section Weakening.
     - exact (g3_exR t (IH Δ h)).
     - exact (g3_exL (h _ i) (IH _ (ctx_incl_cons φ (ctx_incl_shift h)))).
   Defined. (* data: a derivation is data, and the weakened one is the result *)
-
-  Lemma ctx_incl_trans {n : nat} {Γ Δ Θ : list (form Sg n)}
-    (h : ctx_incl Γ Δ) (k : ctx_incl Δ Θ) : ctx_incl Γ Θ.
-  Proof.
-    intros ψ i. exact (k ψ (h ψ i)).
-  Defined. (* data: membership is proof-relevant *)
-
-  (** A hypothesis already in the list may be dropped from its head. *)
-  Lemma ctx_incl_absorb {n : nat} {φ : form Sg n} {Γ : list (form Sg n)} (i : InList φ Γ)
-    : ctx_incl (φ :: Γ) Γ.
-  Proof.
-    intros ψ [p | j].
-    - exact (transport (fun x => InList x Γ) p i).
-    - exact j.
-  Defined. (* data: membership is proof-relevant *)
-
-  (** A hypothesis added under the head. *)
-  Lemma ctx_incl_under {n : nat} (φ : form Sg n) {A : form Sg n} {Δ Γ : list (form Sg n)}
-    (h : ctx_incl Δ (A :: Γ)) : ctx_incl (φ :: Δ) (A :: φ :: Γ).
-  Proof.
-    intros ψ [p | i].
-    - exact (inr (inl p)).
-    - destruct (h ψ i) as [q | j].
-      + exact (inl q).
-      + exact (inr (inr j)).
-  Defined. (* data: membership is proof-relevant *)
-
-  Lemma ctx_incl_swap {n : nat} (φ ψ : form Sg n) (Γ : list (form Sg n))
-    : ctx_incl (φ :: ψ :: Γ) (ψ :: φ :: Γ).
-  Proof.
-    intros χ [p | [p | i]].
-    - exact (inr (inl p)).
-    - exact (inl p).
-    - exact (inr (inr i)).
-  Defined. (* data: membership is proof-relevant *)
 
   Corollary g3i_contract {n : nat} {Γ : list (form Sg n)} {φ χ : form Sg n}
     (d : g3i (φ :: φ :: Γ) χ) : g3i (φ :: Γ) χ.

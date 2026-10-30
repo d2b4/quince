@@ -30,19 +30,19 @@
     4. Normalisation and cut
 
     Layer: Logic.
-    Dependencies: Logic Syntax, Fragments, NaturalDeduction, SequentG3,
-    G3Structural, KripkeModel, KripkeSound, UniversalModel; TypeTheory
-    Binding, Substitution; Hierarchy Operations, Notations, Orders,
-    FinSets, List, ListLength; HoTT Basics, Types, Truncations.Core,
-    Spaces.Nat.Core.
+    Dependencies: Logic Syntax, ContextIncl, Fragments,
+    NaturalDeduction, SequentG3, G3Structural, KripkeModel, KripkeSound,
+    UniversalModel; TypeTheory Binding, Substitution; Hierarchy
+    Operations, Notations, Orders, FinSets, List, ListLength; HoTT
+    Basics, Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders FinSets List ListLength.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Logic Require Import Syntax Fragments NaturalDeduction SequentG3 G3Structural
-  KripkeModel KripkeSound UniversalModel.
+From Quince.Logic Require Import Syntax ContextIncl Fragments NaturalDeduction SequentG3
+  G3Structural KripkeModel KripkeSound UniversalModel.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
@@ -181,7 +181,7 @@ Section Completeness.
     - intro f.
       pose (v := (S w.1; ctx_shift w.2) : uworld Sg).
       pose (h := exist (fun p : leq w.1 v.1 => merely (ctx_incl (ctx_lift p w.2) v.2))
-                   (leq_succ_r (leq_refl w.1)) (tr (fun ψ i => i)) : w ≤ v).
+                   (leq_succ_r (leq_refl w.1)) (tr (ctx_incl_refl _)) : w ≤ v).
       refine (Trunc_functor (-1) (fun d => g3_allR (transport (g3i v.2) _ d))
                 (fst (IH v _) (f v h (tvar var0)))).
       apply fsubst_ext. intros [y | []].

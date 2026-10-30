@@ -18,14 +18,15 @@
     3. The deduction theorem
 
     Layer: Logic.
-    Dependencies: Logic Syntax, NaturalDeduction, NdNegation,
-    TarskiSound; Hierarchy List, ListLength; HoTT Basics, Types.
+    Dependencies: Logic Syntax, ContextIncl, NaturalDeduction,
+    NdNegation, TarskiSound; Hierarchy List, ListLength; HoTT Basics,
+    Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List ListLength.
-From Quince.Logic Require Import Syntax NaturalDeduction NdNegation TarskiSound.
+From Quince.Logic Require Import Syntax ContextIncl NaturalDeduction NdNegation TarskiSound.
 
 Local Open Scope list_scope.
 
@@ -106,18 +107,14 @@ Section NdcTheoryLaws.
     : {Δ : list (form Sg n) & (forall ψ, InList ψ Δ -> A ψ) * ctx_incl Γ (φ :: Δ)}.
   Proof.
     induction Γ as [|χ Γ IH].
-    - exact (nil; (fun ψ i => Empty_rec i, fun ψ i => Empty_rec i)).
+    - exact (nil; (fun ψ i => Empty_rec i, ctx_incl_nil _)).
     - destruct (IH (fun ψ i => h ψ (inlist_there χ i))) as [Δ [hΔ inc]].
       destruct (h χ (inlist_here χ Γ)) as [a | p].
       + exists (χ :: Δ). split.
         * intros ψ [p | i].
           -- exact (transport A p a).
           -- exact (hΔ ψ i).
-        * intros ψ [p | i].
-          -- exact (inr (inl p)).
-          -- destruct (inc ψ i) as [q | j].
-             ++ exact (inl q).
-             ++ exact (inr (inr j)).
+        * exact (ctx_incl_under χ inc).
       + exists Δ. split.
         * exact hΔ.
         * intros ψ [q | i].

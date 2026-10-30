@@ -18,16 +18,16 @@
     3. Double negation
 
     Layer: Logic.
-    Dependencies: Logic Syntax, NaturalDeduction; TypeTheory Binding,
-    Substitution; Hierarchy FinSets, List, ListLength; HoTT Basics,
-    Types, Spaces.Nat.Core.
+    Dependencies: Logic Syntax, ContextIncl, NaturalDeduction;
+    TypeTheory Binding, Substitution; Hierarchy FinSets, List,
+    ListLength; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets List ListLength.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Logic Require Import Syntax NaturalDeduction.
+From Quince.Logic Require Import Syntax ContextIncl NaturalDeduction.
 
 Local Open Scope list_scope.
 

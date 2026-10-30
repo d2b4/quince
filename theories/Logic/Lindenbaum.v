@@ -29,12 +29,12 @@
     4. Completeness
 
     Layer: Logic.
-    Dependencies: Logic Syntax, Fragments, NaturalDeduction,
-    HeytingSemantics; OrderTheory PreorderLattice, PreorderHeyting;
-    Hierarchy Operations, Notations, FinSets, List, Lattice,
-    LatticeOrder, BoundedLattice, Complement, DistributiveLattice,
-    BooleanAlgebra, Exponential, Heyting; HoTT Basics, Types,
-    Truncations.Core, Spaces.Nat.Core.
+    Dependencies: Logic Syntax, ContextIncl, Fragments,
+    NaturalDeduction, HeytingSemantics; OrderTheory PreorderLattice,
+    PreorderHeyting; Hierarchy Operations, Notations, FinSets, List,
+    Lattice, LatticeOrder, BoundedLattice, Complement,
+    DistributiveLattice, BooleanAlgebra, Exponential, Heyting; HoTT
+    Basics, Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -42,7 +42,7 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations FinSets List Lattice LatticeOrder
   BoundedLattice Complement DistributiveLattice BooleanAlgebra Exponential Heyting.
 From Quince.OrderTheory Require Import PreorderLattice PreorderHeyting.
-From Quince.Logic Require Import Syntax Fragments NaturalDeduction HeytingSemantics.
+From Quince.Logic Require Import Syntax ContextIncl Fragments NaturalDeduction HeytingSemantics.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
@@ -51,8 +51,6 @@ Local Open Scope list_scope.
 Section Derived.
 
   Context {Sg : FolSig} (m : ndmode) {n : nat}.
-
-  Definition ctx_incl_nil (Γ : list (form Sg n)) : ctx_incl nil Γ := fun _ e => Empty_rec e.
 
   (** A derivation from one hypothesis, used under [k] more. *)
   Definition nd_under1 {φ ψ : form Sg n} (k : list (form Sg n)) (d : nd m (φ :: nil) ψ)

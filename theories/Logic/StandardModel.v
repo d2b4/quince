@@ -18,8 +18,8 @@
     3. Usable formulas
 
     Layer: Logic.
-    Dependencies: Logic Syntax, NaturalDeduction, SequentG3,
-    G3Structural, KripkeModel, KripkeSound, UniversalModel,
+    Dependencies: Logic Syntax, ContextIncl, NaturalDeduction,
+    SequentG3, G3Structural, KripkeModel, KripkeSound, UniversalModel,
     KripkeComplete; TypeTheory Binding, Substitution; Hierarchy
     Operations, Notations, Orders, FinSets, List, ListLength; HoTT
     Basics, Types, Truncations.Core, Spaces.Nat.Core.
@@ -29,8 +29,8 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders FinSets List ListLength.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Logic Require Import Syntax NaturalDeduction SequentG3 G3Structural KripkeModel
-  KripkeSound UniversalModel KripkeComplete.
+From Quince.Logic Require Import Syntax ContextIncl NaturalDeduction SequentG3 G3Structural
+  KripkeModel KripkeSound UniversalModel KripkeComplete.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 

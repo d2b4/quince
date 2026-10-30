@@ -23,11 +23,12 @@
     4. Completeness for open formulas
 
     Layer: Logic.
-    Dependencies: Logic Syntax, Fragments, NaturalDeduction,
-    KripkeModel, KripkeComplete, KripkeStability, TarskiModel,
-    TarskiSound, HenkinSig, FormEnum, SyntacticModel, TarskiComplete;
-    Combinatorics Maybe; TypeTheory Binding, Substitution; Hierarchy
-    FinSets, List; HoTT Basics, Types, Truncations.Core.
+    Dependencies: Logic Syntax, ContextIncl, Fragments,
+    NaturalDeduction, KripkeModel, KripkeComplete, KripkeStability,
+    TarskiModel, TarskiSound, HenkinSig, FormEnum, SyntacticModel,
+    TarskiComplete; Combinatorics Maybe; TypeTheory Binding,
+    Substitution; Hierarchy FinSets, List; HoTT Basics, Types,
+    Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -35,8 +36,9 @@ From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets List.
 From Quince.Combinatorics Require Import Maybe.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Logic Require Import Syntax Fragments NaturalDeduction KripkeModel KripkeComplete
-  KripkeStability TarskiModel TarskiSound HenkinSig FormEnum SyntacticModel TarskiComplete.
+From Quince.Logic Require Import Syntax ContextIncl Fragments NaturalDeduction KripkeModel
+  KripkeComplete KripkeStability TarskiModel TarskiSound HenkinSig FormEnum SyntacticModel
+  TarskiComplete.
 
 Local Open Scope list_scope.
 
@@ -162,7 +164,7 @@ Section TarskiOpen.
   Proof.
     pose proof (nd_subst mo d (fun _ => tvar var0 : term Sg (S n))) as d1.
     pose proof (transport (nd mo nil) (fsubst_fsubst _ _ _) d1) as d2.
-    pose proof (nd_weaken mo d2 (ctx_shift Γ) (fun χ i => Empty_rec i)) as d3.
+    pose proof (nd_weaken mo d2 (ctx_shift Γ) (ctx_incl_nil _)) as d3.
     pose proof (nd_fall_close mo _ _ d3 (fun x => tvar (fin_incl x))) as d4.
     refine (nd_fimps mo (ctx_shift Γ) (transport (nd mo _) (fsubst_fimps _ _ _) d4) _).
     intros ψ i. exact (nd_ax i).

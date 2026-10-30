@@ -23,16 +23,17 @@
     4. Glivenko's theorem
 
     Layer: Logic.
-    Dependencies: Logic Syntax, NaturalDeduction, NdNegation,
-    NegativeTranslation; TypeTheory Binding, Substitution; Hierarchy
-    FinSets, List, ListLength; HoTT Basics, Types, Spaces.Nat.Core.
+    Dependencies: Logic Syntax, ContextIncl, NaturalDeduction,
+    NdNegation, NegativeTranslation; TypeTheory Binding, Substitution;
+    Hierarchy FinSets, List, ListLength; HoTT Basics, Types,
+    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets List ListLength.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Logic Require Import Syntax NaturalDeduction NdNegation NegativeTranslation.
+From Quince.Logic Require Import Syntax ContextIncl NaturalDeduction NdNegation NegativeTranslation.
 
 Local Open Scope list_scope.
 
@@ -62,7 +63,7 @@ Section Glivenko.
     (h : forall ψ, InList ψ Δ -> nd m Γ ψ) {φ : form Sg n} (d : nd m Δ φ) : nd m Γ φ.
   Proof.
     revert φ d h. induction Δ as [|δ Δ IH]; intros φ d h.
-    - exact (nd_weaken m d Γ (fun _ e => Empty_rec e)).
+    - exact (nd_weaken m d Γ (ctx_incl_nil Γ)).
     - exact (nd_impE (IH _ (nd_impI d) (fun ψ i => h ψ (inr i))) (h δ (inl idpath))).
   Defined. (* data: the derivation is the result *)
 

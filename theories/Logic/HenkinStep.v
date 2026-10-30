@@ -20,10 +20,10 @@
     2. The Henkin step
 
     Layer: Logic.
-    Dependencies: Logic Syntax, NaturalDeduction, TarskiSound,
-    HenkinSig, HenkinNd, HenkinEnum; TypeTheory Binding, Substitution;
-    Combinatorics Maybe; Hierarchy FinSets, List, ListLength; HoTT
-    Basics, Types, Spaces.Nat.Core.
+    Dependencies: Logic Syntax, ContextIncl, NaturalDeduction,
+    TarskiSound, HenkinSig, HenkinNd, HenkinEnum; TypeTheory Binding,
+    Substitution; Combinatorics Maybe; Hierarchy FinSets, List,
+    ListLength; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -31,7 +31,8 @@ From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets List ListLength.
 From Quince.Combinatorics Require Import Maybe.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Logic Require Import Syntax NaturalDeduction TarskiSound HenkinSig HenkinNd HenkinEnum.
+From Quince.Logic Require Import Syntax ContextIncl NaturalDeduction TarskiSound HenkinSig HenkinNd
+  HenkinEnum.
 
 Local Open Scope list_scope.
 
@@ -184,7 +185,7 @@ Section HenkinStep.
         (forall ψ, InList ψ Δ -> thy_emb ψ) * ctx_incl Γ (hax_upto N ++ Δ)}}.
   Proof.
     induction Γ as [|χ Γ IH].
-    - exact (0%nat; (nil; (fun ψ i => Empty_rec i, fun ψ i => Empty_rec i))).
+    - exact (0%nat; (nil; (fun ψ i => Empty_rec i, ctx_incl_nil _))).
     - destruct (IH (fun ψ i => h ψ (inlist_there χ i))) as [N [Δ [hΔ inc]]].
       destruct (h χ (inlist_here χ Γ)) as [e | [k p]].
       + exists N, (χ :: Δ). split.
