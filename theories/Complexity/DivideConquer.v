@@ -7,7 +7,8 @@
     / b^(j+1)]. The first term is [Θ(n^e)] for the critical exponent [e
     = ln a / ln b] and [a > 0]: [a^L = exp (L ln a)], and [L] is within
     [1] of [ln n / ln b], so [a^L / n^e] lies between [exp (-|ln a|)]
-    and [exp |ln a|].
+    and [exp |ln a|]. In the same way [ln n = Θ(L)], since
+    [(L - 1) ln b ≤ ln n ≤ L ln b].
 
     Original, following Lehman, Leighton and Meyer, "Mathematics for
     Computer Science" (revised 2018-06-06), section 22.4.4, Theorem
@@ -113,6 +114,35 @@ Proof.
       exact (nat_add_l_strictly_monotone _ r).
 Qed.
 
+(** [n < b^L] for [L = digits b n]. *)
+Lemma digits_lt_pow (b : nat) (hb : (2 <= b)%nat) (n : nat) : (n < nat_pow b (digits b n))%nat.
+Proof.
+  destruct n as [| m]; [exact _ |].
+  exact (snd (digits_pow_bounds b hb m)).
+Qed.
+
+(** Fewer digits means a smaller number. *)
+Lemma digits_lt (b : nat) (hb : (2 <= b)%nat) (N n : nat) (h : (digits b N < digits b n)%nat)
+  : (N < n)%nat.
+Proof.
+  destruct n as [| m]; [contradiction (not_lt_zero_r _ h) |].
+  rewrite (digits_div b hb m) in h.
+  destruct b as [| b']; [contradiction (not_lt_zero_r 1 hb) |].
+  refine (lt_lt_leq_trans (digits_lt_pow _ hb N) (leq_trans (nat_pow_l_monotone b' (leq_pred' h)) _)).
+  exact (fst (digits_pow_bounds _ hb m)).
+Qed.
+
+(** [b^j ≤ n] gives more than [j] digits. *)
+Lemma digits_pow_lt (b : nat) (hb : (2 <= b)%nat) (j n : nat) (h : (nat_pow b j <= n)%nat)
+  : (j < digits b n)%nat.
+Proof.
+  destruct (leq_dichotomy (S j) (digits b n)) as [l | l]; [exact l |].
+  destruct b as [| b']; [contradiction (not_lt_zero_r 1 hb) |].
+  pose proof (lt_lt_leq_trans (digits_lt_pow _ hb n)
+                (leq_trans (nat_pow_l_monotone b' (leq_pred' l)) h)) as c.
+  contradiction (lt_irrefl _ c).
+Qed.
+
 (** * 2. The unfolding *)
 
 (** [T n = a^L T 0 + Σ_{j<L} a^j g (n / b^j)] with [L = digits b n]. *)
@@ -208,4 +238,70 @@ Proof.
     assert (h3 : 1 ≤ exp (Rabs (ln a)) * exp (s * ln a)) by (pose proof (snd (hs s h0 h1)); linarith).
     pose proof (Rmult_le_compat_l _ _ _ (power_nonneg (INR m.+1) (crit_exp a b)) h3) as h4.
     rewrite Rmult_1_r in h4. refine (Rle_trans _ _ _ h4 (Rle_of_eq _ _ _)). ring_paths.
+Qed.
+
+(** [ln b > 0] for [b ≥ 2]. *)
+Lemma ln_base_pos (b : nat) (hb : (2 <= b)%nat) : 0 < ln (INR b).
+Proof.
+  assert (hb1 : 1 < INR b).
+  { pose proof (INR_le _ _ hb) as h. assert (e2 : INR 2 = 1 + 1) by (cbn; ring_paths).
+    rewrite e2 in h. linarith. }
+  rewrite <- ln_1. exact (ln_increasing _ _ Rlt_0_1 hb1).
+Qed.
+
+(** [(L - 1) ln b ≤ ln n ≤ L ln b] for [n ≥ 1], with [L - 1] written as
+    [digits b (n / b)]. *)
+Lemma ln_digits (b : nat) (hb : (2 <= b)%nat) (m : nat)
+  : prod (INR (digits b (S m / b)%nat) * ln (INR b) ≤ ln (INR (S m)))
+         (ln (INR (S m)) ≤ (INR (digits b (S m / b)%nat) + 1) * ln (INR b)).
+Proof.
+  destruct (digits_pow_bounds b hb m) as [lo hi].
+  rewrite (digits_div b hb m) in hi.
+  set (L := digits b (m.+1 / b)) in *.
+  assert (hx : 0 < INR m.+1) by exact (INR_S_pos m).
+  assert (hB : 0 < INR b).
+  { pose proof (INR_le _ _ hb) as h. assert (e2 : INR 2 = 1 + 1) by (cbn; ring_paths).
+    rewrite e2 in h. linarith. }
+  pose proof (INR_le _ _ lo) as h1. rewrite INR_nat_pow in h1.
+  pose proof (INR_lt _ _ hi) as h2. rewrite INR_nat_pow in h2.
+  pose proof (ln_le _ _ (pow_lt _ L hB) h1) as h3. rewrite (ln_pow _ _ hB) in h3.
+  pose proof (ln_le _ _ hx (Rlt_le_incl _ _ h2)) as h4. rewrite (ln_pow _ _ hB) in h4.
+  assert (eL : INR L.+1 = INR L + 1).
+  { change (INR (1 + L)%nat = INR L + 1). rewrite INR_add. cbn. ring_paths. }
+  rewrite eL in h4.
+  exact (h3, h4).
+Qed.
+
+(** [ln n = Θ(L)]: [ln n ≤ L ln b], and [L ≤ 2 (L - 1) ≤ 2 ln n / ln b]
+    once [n ≥ b]. *)
+Lemma ln_digits_theta (b : nat) (hb : (2 <= b)%nat)
+  : big_theta (fun n => ln (INR n)) (fun n => INR (digits b n)).
+Proof.
+  pose proof (ln_base_pos b hb) as hlb.
+  assert (hln : forall m, 0 ≤ ln (INR (S m))).
+  { intros m. rewrite <- ln_1. refine (ln_le _ _ Rlt_0_1 _).
+    change (INR (S m)) with (INR (1 + m)%nat). rewrite INR_add. cbn.
+    pose proof (INR_le 0 m (leq_zero_l m)). cbn in *. linarith. }
+  split.
+  - refine (big_o_intro _ _ (ln (INR b)) 1 (fun n hn => _)).
+    destruct n as [| m]; [contradiction (not_lt_zero_r _ hn) |].
+    destruct (ln_digits b hb m) as [_ h1].
+    rewrite (Rabs_pos_eq _ (hln m)), (Rabs_pos_eq _ (INR_le 0 _ (leq_zero_l _))), (digits_div b hb m).
+    change (INR (S (digits b (S m / b)%nat))) with (INR (1 + digits b (S m / b)%nat)%nat).
+    rewrite INR_add. cbn. cbn in h1. linarith.
+  - refine (big_o_intro _ _ (2 * / ln (INR b)) (nat_pow b 1) (fun n hn => _)).
+    pose proof (digits_pow_lt b hb 1 n hn) as hL.
+    destruct n as [| m]; [contradiction (not_lt_zero_r _ hL) |].
+    destruct (ln_digits b hb m) as [h1 _].
+    rewrite (Rabs_pos_eq _ (hln m)), (Rabs_pos_eq _ (INR_le 0 _ (leq_zero_l _))).
+    rewrite (digits_div b hb m) in hL |- *.
+    pose proof (INR_le 1 _ (leq_pred' hL)) as h2.
+    change (INR (S (digits b (S m / b)%nat))) with (INR (1 + digits b (S m / b)%nat)%nat).
+    rewrite INR_add.
+    pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hlb)) h1) as h3.
+    assert (e : / ln (INR b) * (INR (digits b (S m / b)%nat) * ln (INR b))
+                = INR (digits b (S m / b)%nat))
+      by (field_paths; exact (Rlt_Req_neq' _ hlb)).
+    rewrite e in h3.
+    linarith.
 Qed.

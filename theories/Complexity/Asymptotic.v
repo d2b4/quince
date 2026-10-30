@@ -5,7 +5,7 @@
     0]. "Eventually" is section 12's filter
     [FilterConstructions.eventually]. Absolute values on both sides make
     [big_o] a preorder with no sign hypothesis on [f] or [g]. It is
-    closed under constant multiples, sums and products, the maximum of
+    closed under constant multiples, sums, products and powers, the maximum of
     two absolute values is [Θ] of their sum, and composing on the inside
     with any [h : nat -> nat] that tends to infinity keeps a bound.
 
@@ -25,7 +25,7 @@
 
     Layer: Complexity.
     Dependencies: Topology Filter, FilterConstructions; Numbers Linarith; Reals
-    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle, MinMax;
+    Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle, MinMax, Pow;
     Hierarchy Operations, Notations; HoTT Basics, Types, Truncations,
     Spaces.Nat.Core.
 
@@ -33,7 +33,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax Pow.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Filter FilterConstructions.
 
@@ -183,6 +183,15 @@ Proof.
   - assert (e : c1 * Rabs (g1 n) * (c2 * Rabs (g2 n))
                 = c1 * c2 * (Rabs (g1 n) * Rabs (g2 n))) by ring_paths.
     rewrite e. exact (Rle_refl _).
+Qed.
+
+(** [O] passes to [k]-th powers. *)
+Lemma big_o_pow (f g : nat -> R) (k : nat) (h : big_o f g)
+  : big_o (fun n => pow (f n) k) (fun n => pow (g n) k).
+Proof.
+  induction k as [| k IH].
+  - exact (big_o_refl (fun _ => 1)).
+  - exact (big_o_mult _ _ _ _ h IH).
 Qed.
 
 (** [max(|f|, |g|) = Θ(|f| + |g|)]: the maximum lies between half the

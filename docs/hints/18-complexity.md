@@ -412,6 +412,16 @@ For (a3b), the same digit form should serve: with `g (S m) ≤ C a^L L^k`
 `Θ`'s threshold, so it needs `T ≥ 0` and an invariant that starts at
 the threshold's digit count.
 
+**(a3b) landed** on 2026-10-30 as `Complexity/MasterCase2`, for a
+natural `k` (the book's `k ≥ 0` is real; a real `k` needs `power` in
+place of `pow` throughout). As planned above: `ln_digits_theta` and
+`big_o_pow` turn the `Θ` hypothesis into `g = Θ(a^L L^k)`
+(`scale_theta`); the upper invariant has `K = T 0 + C`; the lower one
+is `a^L (L - L0)^(k+1) ≤ (k + 1) M T n` from `L0 = digits b N` on, by
+`pow_succ_step`, and `L ≥ 2 L0` (for `n ≥ b^(2 L0)`) gives
+`L ≤ 2 (L - L0)`. The digit and `ln` lemmas went into
+`Complexity/DivideConquer`, `big_o_pow` into `Complexity/Asymptotic`.
+
 ## Cost semantics and amortisation
 
 **Statements.**
