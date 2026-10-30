@@ -21,21 +21,4 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-Subobjects and regular logic (c2), `docs/concept-map.md` section 19,
-absent. Planned 2026-10-30.
-
-- Files: `theories/Logic/FinitePowers.v` (binary products as chosen
-  pullbacks over the terminal object, finite powers `X^n` bracketed to
-  the left, tuples and projections with their laws, the diagonal as a
-  subobject; Beck-Chevalley transferred to any commuting square that the
-  chosen pullback maps into) and `theories/Logic/RegularSemantics.v`
-  (interpretations of a signature on an object of a regular category,
-  terms as morphisms, regular formulas as subobjects, the substitution
-  lemma for an arbitrary substitution, and Butz's Lemmas 3.3 and 3.4 as
-  its weakening and instantiation cases).
-- Sources: Butz, "Regular categories and regular logic" (BRICS LS-98-2,
-  October 1998), Remark 3.1 (p. 12), (T1)-(F4) (p. 13), Lemma 2.9
-  (p. 10), Lemmas 3.3-3.4 (pp. 14-15), read as rendered pages; original
-  file, MIT, no upstream commit.
-- Why: the next absent row in map order, after (c1); no review, defect
-  or foundation gap is due.
+(none)
