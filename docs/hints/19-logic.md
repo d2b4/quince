@@ -235,7 +235,8 @@ the statements typechecked at `05b6a89`.
 (models, forcing, soundness: route steps 1-3), (b) (the universal
 model and completeness for exploding models: steps 4-6), (c)
 (standard models: step 7), Negative translations (step 8), Kripke
-semantics (d) (Fact 55 and Theorem 56, added when (c) landed) and
+semantics (d) (Fact 55 and Theorem 56, added when (c) landed; its
+`MP_L` part split off as (e) when (d) landed) and
 Tarski semantics (the sub-node called (d) under Obstacles).
 
 **Landed** (2026-10-30): (a), as `Logic/KripkeModel` and
@@ -285,6 +286,24 @@ uses a negative translation.
 `nd_hyp` (in `NdNegation`) closes a goal that is a member of the
 context; under `refine` with an unknown context use `nd_h1` to
 `nd_h3`, since `nd_ax (inr (inl idpath))` does not elaborate there.
+
+**Landed** (2026-10-30): (d), as `Logic/NegativeFragment` (`ggn`,
+the Gödel-Gentzen translation with `∨` as `¬(¬A ∧ ¬B)` and `∃` as
+`¬∀¬`, so it lands in `neg_fragment`; `ggn_gg`, its intuitionistic
+equivalence with `gg`; `ggn_stable`, `ggn_correct`;
+`ishprop_neg_fragment`) and `KripkeStability` (Fact 55 as
+`standard_complete_stable_clas` from G3 completeness and
+`standard_complete_nd_stable_clas` from ND completeness, Lemma 60 as
+`stable_intu_stable_clas`, Theorem 56 (3) as `theory_complete_lem`,
+(2) as `enum_theory_complete_mp`, both through `bot_theory_stable`).
+Completeness is assumed only in the fragment, while stability of
+classical ND follows for the whole language. Theories are predicates on
+closed formulas (`NdTheory`, `SValidT`); the theory `bot_theory P`
+holds `⊥` merely when `P` does, truncated so that its membership is a
+proposition (the enumeration lemma strips it). The `MP_L` equivalence
+of Theorem 56 (1) is the row Kripke semantics (e): it needs Lemma 61
+(`L`'s halting problem reduces to `⊢c` through PCP) and Lemma 63 (`⊢`
+is `L`-enumerable), pp. 21-22.
 
 **Statements.** Forster, Kirst and Wehr, arXiv 2006.04399v2, section
 3.4, pp. 17–20, for the `→, ∀, ⊥` fragment:
