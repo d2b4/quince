@@ -397,6 +397,17 @@ the conclusions are `merely (nd clas (ctx_shift Γ) (fshift φ))`. For
 (c), open formulas, close them with Henkin constants and take `T` as
 the closed theory of the context.
 
+**Landed** (2026-10-30): (c), as `Logic/TarskiOpen` and `TarskiFull`.
+A finite context needs no Henkin constants: `fall_close n (fimps Γ φ)`
+closes the sequent within `Sg`, and `nd_close` instantiates the closure
+back at the variables. The whole language goes through `ggn` (not the
+paper's de Morgan translation), whose satisfaction agrees with the
+original's in a standard structure under `ExcludedMiddle` (`tsat_ggn`);
+excluded middle also makes every structure classical, so
+`tarski_complete_full` takes the library's `TValid`. Open: completeness
+for infinite theories with free variables (Lemma 26 proper), and for
+`TValid` at scope 0 itself, where the domain may be empty.
+
 **Statements.** Forster, Kirst and Wehr, arXiv 2006.04399v2, section
 3.4, pp. 17–20, for the `→, ∀, ⊥` fragment:
 
