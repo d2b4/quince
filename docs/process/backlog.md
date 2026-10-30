@@ -218,11 +218,6 @@ maintain status columns. Pitfalls met while proving are in
   `CwFValueSigma`, `CwFValueUniv`, `CwFSoundUniv`, `CwFSoundCodes`, `CwFSoundness` and `CwFTermInterp` cite its Theorem 3.35 for the partial interpretation and its
   soundness, from the map row, unread: check that number too (the hint
   gives page 41).
-- 2026-10-28: after the S6-25 split, `Probability/DoobProcess` (320
-  lines) and `McDiarmidIncrement` (263) are still over the 250-line
-  guideline. `DoobProcess`'s section 4 (measurability, about 75 lines)
-  is the natural cut, but `DoobMartingale` would then import three
-  files of one subject; the next review of section 6 should decide.
 - 2026-10-29: gluing (e), dependent canonicity (section 17), is
   blocked: Coquand's Thm. 4.1 (arXiv 1810.09367v1) is stated for a
   syntax with booleans, and no map row defines a term model with a
