@@ -466,6 +466,19 @@ side condition is `1 ≠ 0` needs `field_paths; exact Req_1_neq_0`. For
 `∫₁ˣ` split at `bᵢ x` (`Analysis/IntegralAdditive`) and the same
 integrability hypothesis on `[1, x]`.
 
+**(c3) landed** on 2026-10-30 as `Complexity/AkraBazzi`:
+`akra_bazzi_bounds` (`c₅ x^p (1 + G x) ≤ T x ≤ c₆ x^p (1 + G x)` for
+`x ≥ 1`) and `akra_bazzi_theta` (`Θ` along `INR n`). Leighton's
+intervals became an induction on `n` for `x ≤ x₀ + n`, with
+`archimedes` eliminated into the bound, an HProp (`below_some_level`).
+Section variables that `linarith` sees become arguments of every lemma
+whose proof calls it, so a lemma used outside its section takes a long
+positional list; the theorem stays in the section, and Lemma 1's
+constants are lemma arguments, not a second `Context`. For (c4), the
+perturbed arguments `b i x + h i x` break the identity
+`(b i x)^p = b i^p x^p` that `ab_bound_shift` uses; Leighton's
+conditions 4(a)-(d), p. 5, replace it.
+
 ## Cost semantics and amortisation
 
 **Statements.**

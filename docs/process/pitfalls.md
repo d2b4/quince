@@ -87,6 +87,15 @@ entry when the tool is fixed so that the trap is gone.
   chain with `Rle_trans _ _ _ (Rle_of_eq _ _ (lemma …)) _` (2026-10-28,
   `MDP/HardChainBound`, `Probability/PairAverage`).
 
+- `field_paths` states its nonzero side goals with `R1` for `1`
+  (`Logic.not (Req (R1 + G x0) 0)`), and `solve_nonzero`, so
+  `field_lra`, leaves them when the term is not a hypothesis's: `R1`
+  itself, `1 + G x0`, `Rmax 1 y`. Close each with
+  `apply Rlt_Req_neq'` and a positivity proof; `linarith` does not read
+  `R1` as `1`, so give it the converted goal,
+  `exact (ltac:(linarith) : 0 < 1 + G x0)`, and `R1 ≠ 0` is
+  `Req_1_neq_0` (2026-10-30).
+
 ## Notations
 
 - 2026-10-30: under `hierarchy_scope`, `n / b` and `n.+1` in a tactic
