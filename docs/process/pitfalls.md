@@ -1323,3 +1323,8 @@ entry when the tool is fixed so that the trap is gone.
   the type of `i` is still an evar. Annotate it,
   `fun ψ (i : InList ψ nil) => Empty_rec i` (2026-10-30,
   `Logic/ClassicalNd`).
+- A morphism into a chosen pullback in sets, `pb_lift` over
+  `hset_pullbacks`, is the center of an opaque contractibility proof, so
+  an Example about its value does not hold by `idpath`. State it after a
+  projection, through `pb_lift_pr1` and `ap10`, as `pbpair_hset` in
+  `Logic/FinitePowers` does (2026-10-30).
