@@ -86,6 +86,12 @@ and the second's `S2-4` to `S2-6`; the sequence of a section whose
 earlier findings carried no ID starts after the count its review
 commits give. A commit that fixes a defect cites the ID in its subject,
 as `(fixes S2-5)`.
+Take the next number from every ID the map and `git log` mention,
+`grep -o 'S15-[0-9]*'` over both: a section's ID may be given by
+another section's review, and a fix's subject may not cite it (S15-11
+came from the section 9 review, so the fifth section 15 review's
+findings, first numbered S15-11 and S15-12, became S15-12 and S15-13;
+2026-10-29).
 
 ## Fixing a finding
 
