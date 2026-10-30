@@ -21,17 +21,4 @@ In this repository, repeatedly fill gaps in docs/concept-map.md until no gap can
 
 ## Current batch
 
-- Node: Kripke semantics (b) (section 19), absent.
-- Files: `theories/Logic/UniversalModel.v` (`fin_lift`, worlds as
-  scoped contexts ordered by inclusion along a scope extension, the
-  universal model with atoms and `⊥` as merely cut-free derivability,
-  its instance, `umodel_exploding`) and `theories/Logic/KripkeComplete.v`
-  (`neg_fragment`, reify and reflect as Lemma 47 in G3 form, without
-  cut; completeness for exploding models; cut admissibility from it).
-  Also `Logic/KripkeModel`: `∃` is forced at a world forcing `⊥`, so a
-  world with an empty domain can explode.
-- Sources: Forster, Kirst and Wehr, arXiv 2006.04399v2, Definition 46,
-  Lemma 47, Corollary 48, Fact 49, Lemma 50, pp. 18-19 (rendered);
-  original, no pinned commit; ledger file `Original-Logic.md`.
-- Why: the next absent row in map order; its prerequisites, (a) and
-  Cut elimination (a), are present.
+(none)

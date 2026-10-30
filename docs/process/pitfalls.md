@@ -936,6 +936,16 @@ entry when the tool is fixed so that the trap is gone.
   eps, 0 < eps -> eventually _`), rather than a truncation itself:
   `intros eps he` first, then strip (2026-10-30,
   `Complexity/GrowthScale`).
+- `strip_truncations` also fails to progress, or leaves a hypothesis
+  truncated, when the hypothesis is a `pose`d local definition (use
+  `pose proof ... as b`, or `clearbody b`) or when another hypothesis's
+  type mentions it, as `d : g3i (fsubst φ (ulift (p; hp) σ) :: _) χ`
+  mentions `hp`: `change` that type to drop the dependency first
+  (2026-10-30, `Logic/KripkeComplete`).
+- A pair cast to a relation, `pose (h := (p; tr x) : w ≤ v)`, fails
+  with "Cannot infer the implicit parameter n of tr": the cast does not
+  unfold `≤` to the Σ-type. Write `exist (fun p => ...) p (tr x)`
+  (2026-10-30, `Logic/KripkeComplete`).
 - `refine (lemma _ _ a idpath)` for a transport lemma whose path is a
   large term (from `path_codepsh` or `path_nattrans`) fails to unify,
   while `match goal with |- (transport _ ?p ?N).1 a = _ => exact (lemma
