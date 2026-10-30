@@ -1487,3 +1487,23 @@ to any `e : elements Γ` as `(rkl_ob e.1) e.2`, by eta for `RKlOb`.
 For (f2): Theorem 9's `b̃` is weak glueing (`GlueWeak`) of `cof_lift`
 (c3a) and a composite in `A`, the pieces (c3b)'s `icom` already
 assembles; read `GlueIcom` before writing new composites.
+
+**(f2) split** on 2026-10-30. Cohen et al.'s proof of Theorem 9
+composes in `A` along `[φ ↦ β, ψ ↦ α]` with `α` the given path, not a
+constant one, so `GlueEquivSieve`, `GlueEquivFam`, `GlueEquivLaws` and
+`GlueWeakBase` (built for weak glueing, where the path on `ψ` is
+constant at `unglue g`) are redone for a general `ω`: (f2a) the
+structure's outputs, (f2b) the family and tube, (f2c) the composite,
+`b̃` and `α̃`, (f2d) uniformity and the `EquivStr`.
+
+**(f2a) landed** as `TypeTheory/UnglueEquivSieve`. `tube_lift ω f p`
+is `pfam_lift` of `ω` (over `x ∘ wk`) along `f↑` with `cof_lift_wk`,
+moved by `pfam_repoint` along `lift_wk_path` (`f↑ ∘ wk = wk ∘ f`) and
+re-sieved by `pfam_mono`; `elv_tube_lift` reads its values as `ω`'s, so
+`ue_fibre` and `tube_lift_shift` are `elv` chains with `elv_pfam` (give
+`ω` its `PFam` type, `ω : PFam A (wk x) (ds_pull ψ (cube_wk n))`, or
+`elv_pfam` does not unify). The shifts are `GlueEquivSieve`'s with
+`tube_lift_shift` as the last bullet. For (f2b), copy `GlueEquivFam`
+and `GlueEquivLaws` with `ue_el`, `ue_path` for `ge_el`, `ge_path`;
+`ge_tube_g` becomes "equal to `ω` on `ψ`", from `ue_path_ω` and
+`elv_tube_lift`.
