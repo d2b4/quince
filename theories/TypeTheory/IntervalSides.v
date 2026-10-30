@@ -2,7 +2,8 @@
     [(Γ × I)|Φ], [Φ = (i = 0) ∨ (i = 1)], it is [A] on the side [0]
     and [B] on the side [1] ([sides_ty]), the type by cases of
     [TypeTheory/KanCase] on [IntervalCof.int_side], for [A] and [B]
-    over [Γ] pulled back along the projection ([int_proj]). From Kan
+    over [Γ] pulled back to [Γ × I] and restricted to [(Γ × I)|Φ],
+    so that on the side [1] it is the type [B] of the Glue type. From Kan
     structures [α] on [A] and [β] on [B] it has the Kan structure by
     cases ([sides_kan]); at the end [0] it is [(A, α)] and at [1] it is
     [(B, β)] ([sides_ty_end], [sides_kan_end]).
@@ -41,25 +42,22 @@ Section IntervalSides.
   Local Notation Restr := (psh_restrict U El cofc El_cofc).
   Local Notation I := (cube_interval : Psh).
   Local Notation sub := (psh_ty_mor U El cart_cube).
+  Local Notation incl := (psh_restrict_incl U El cofc El_cofc).
   Local Notation side := (fun c z => int_side U El cofc El_cofc (c := c) z).
   Local Notation side_mor
     := (fun c d u z => int_side_mor U El cofc El_cofc (c := c) (d := d) u z).
 
   Context {Γ : Psh} (A B : CodePsh U El (elements Γ)) (α : KanStr A) (β : KanStr B).
 
+  (** [X] over [Γ] pulled back to [Γ × I] and restricted to [(Γ × I)|Φ]. *)
+  Local Notation pull X
+    := (sub (incl (ctx_int Γ) (int_cof Γ)) (sub (presheaf_pr1 cart_cube Γ I) X)).
+
   (** * 1. The type *)
-
-  (** [(Γ × I)|Φ → Γ]. *)
-  Definition int_proj : NatTrans (Restr (ctx_int Γ) (int_cof Γ)) Γ
-    := nattrans_comp (psh_restrict_incl U El cofc El_cofc _ (int_cof Γ))
-         (presheaf_pr1 cart_cube Γ I).
-
-  Example int_proj_value (c : cart_cube) (z : Restr (ctx_int Γ) (int_cof Γ) c)
-    : int_proj c z = fst z.1 := idpath.
 
   (** [C]: [A] on the side [0], [B] on [1]. *)
   Definition sides_ty : CodePsh U El (elements (Restr (ctx_int Γ) (int_cof Γ)))
-    := case_ty U El side side_mor (sub int_proj A) (sub int_proj B).
+    := case_ty U El side side_mor (pull A) (pull B).
 
   Example sides_ty_ob_end (c : cart_cube) (ρ : Γ c)
     : (cpsh_ob sides_ty (c; ctx_end_restr U El cofc El_cofc Γ false c ρ)
@@ -71,10 +69,10 @@ Section IntervalSides.
   (** * 2. The Kan structure *)
 
   Definition sides_side_kan (b : Bool)
-    : KanStr (side_ty U El (sub int_proj A) (sub int_proj B) b)
+    : KanStr (side_ty U El (pull A) (pull B) b)
     := match b with
-       | false => kan_subst int_proj A α
-       | true => kan_subst int_proj B β
+       | false => kan_subst _ _ (kan_subst (presheaf_pr1 cart_cube Γ I) A α)
+       | true => kan_subst _ _ (kan_subst (presheaf_pr1 cart_cube Γ I) B β)
        end.
 
   Definition sides_kan : KanStr sides_ty
@@ -91,7 +89,7 @@ Section IntervalSides.
 
   (** Along [ρ ↦ ((ρ, e), ∗)], [A] pulled back to [(Γ × I)|Φ] is [A]. *)
   Lemma sub_end_proj (e : Bool) (X : CodePsh U El (elements Γ))
-    : sub (ctx_end_restr U El cofc El_cofc Γ e) (sub int_proj X) = X.
+    : sub (ctx_end_restr U El cofc El_cofc Γ e) (pull X) = X.
   Proof.
     snapply path_codepsh; [reflexivity|]. intros a a' f y. cbn.
     apply (ap (fun h => cpsh_mor X h y)). apply path_elem_mor. reflexivity.
@@ -115,15 +113,15 @@ Section IntervalSides.
       [(Γ × I)|Φ] is itself. *)
   Lemma kan_end_proj (e : Bool) {X : CodePsh U El (elements Γ)} (κ : KanStr X)
     : transport KanStr (sub_end_proj e X)
-        (kan_subst (ctx_end_restr U El cofc El_cofc Γ e) (sub int_proj X)
-           (kan_subst int_proj X κ))
+        (kan_subst (ctx_end_restr U El cofc El_cofc Γ e) (pull X)
+           (kan_subst _ _ (kan_subst (presheaf_pr1 cart_cube Γ I) X κ)))
       = κ.
   Proof.
     apply path_kanstr. intros n x xn r r' φ t b a m f p.
     refine (kan_transport_value U El (sub_end_proj e X) _ x xn r r' φ t b a
               (pagree_transport U El _ a) m f p @ _).
     refine (transport_El_code U El (sub_end_proj e X) (m; x m f) idpath _ @ _). cbn.
-    (* [int_proj ∘ ctx_end_restr] is the identity on points. *)
+    (* The projection after [ctx_end_restr] is the identity on points. *)
     refine (ap (fun c => c.1 m f p) (kan_comp_congr κ x _ xn r r' φ _ _ _ a));
       apply path_pfam; intros m' f' h'.
     - exact (tube_transport_value U El (sub_end_proj e X)^ t m' f' h'

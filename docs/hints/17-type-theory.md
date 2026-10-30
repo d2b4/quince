@@ -1400,10 +1400,17 @@ reads the composite with any proof that the line is on a side. Pass
 `side` explicitly to `kan_case_subst` and `case_ty_subst`: left to
 unification it becomes the constant function. In `destruct (path_ishprop
 p q)` put the path to replace second (`path_ishprop idpath p13`).
-For (e3): a map out of `case_ty` by cases, a `PresheafPartialMap.CpshMap`
-from `side_ty b` for each `b` into one type `Y`, transported along
-`side_hom` as `case_ty`'s map is, and its `GlueEquivStr.EquivStr` by
-cases from `E` and `IdEquivStr.id_equivstr`, as `kan_case` is built.
-Its target `B` over `Γ × I` restricted to `(Γ × I)|Φ` is
-`B[int_proj]` only up to a path of substitutions
-(`UnivCompType.psh_ty_mor_comp` is the pattern).
+**(e3) landed** as `TypeTheory/CaseMap` (`case_map`, the map out of
+`case_ty` from one `CpshMap` per side), `CaseEquivStr`
+(`case_equivstr`, built as `kan_case` is) and `IntervalSidesMap`
+(`sides_map`, `sides_equivstr`). `IntervalSides` now pulls `A` and `B`
+back through `Γ × I` and restricts them (`sub incl (sub pr1 X)`), so
+the side `1` is `sides_map`'s target `B[pr1]` restricted, with no path
+of substitutions. `sides_map` is stated as a `CpshMap`: `EquivStr`
+does not see through `PshPartialMap` (`sides_map_partial` is the cast).
+`eqv_el`, `eqv_path` and their laws take `n` implicitly.
+For (e4): `P` is `glue_ty sides_map` over `Γ × I` with the Kan
+structure `GlueAligned.glue_kan_aligned sides_map (kan_subst pr1 B β)
+sides_equivstr sides_kan`; `glue_kan_aligned_restrict` gives `(C, γ)`
+on `(Γ × I)|Φ`, and `IntervalCof.ctx_end_restr_incl` with
+`IntervalSides.sides_ty_end` and `sides_kan_end` gives the ends.

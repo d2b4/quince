@@ -1146,3 +1146,11 @@ entry when the tool is fixed so that the trap is gone.
 - HoTT's `snrapply` is deprecated (renamed `snapply`) and warns at
   build time; write `snapply` in new files (2026-10-29,
   `TypeTheory/UnivKan`).
+- `destruct (path_ishprop p idpath)` generalizes every `idpath` of
+  that type in the goal, not `p`: write `destruct (path_ishprop idpath
+  p)` to replace `p` by `idpath` (2026-10-29, `TypeTheory/KanCase`).
+- A lemma over a side function `s` applied with `s` left to
+  unification against a goal where `s` is already evaluated at a
+  point (`s c (σ c ρ) = e`, with `int_side_end` holding by `idpath`)
+  can solve `s := fun _ _ => e`; pass `s` explicitly (2026-10-29,
+  `TypeTheory/IntervalSides`).
