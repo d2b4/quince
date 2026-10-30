@@ -453,6 +453,19 @@ signs are given as hypotheses (`Rmult_le_pos` on differences), and
 reads `/ 4` as a constant. Leighton's Lemma 1 (c2) needs
 `x^p = Rpower x p` against section 5's integral over `[bᵢ x, x]`.
 
+**(c2) landed** on 2026-10-30 as `Complexity/LeightonLemma`:
+`poly_growth b c1 c2 g` for one ratio, `Rpower_window` (`u^q` on
+`[b x, x]` between `x^q min (1, b^q)` and `x^q max (1, b^q)`, by cases
+on the sign of `q`), `leighton_lemma1` from `RiemannInt_bounds` with the
+integrability of `g u / Rpower u (p + 1)` on `[b x, x]` as a hypothesis
+(polynomial growth does not give it), and `leighton_lemma1_uniform` over
+`i < k` by `range_bounds`. `field_lra` closes the constant algebra once
+`Rpower x (p + 1)` is rewritten to `Rpower x p * x`; a goal whose only
+side condition is `1 ≠ 0` needs `field_paths; exact Req_1_neq_0`. For
+(c3), Leighton's induction over `(x₀ + j - 1, x₀ + j]` needs
+`∫₁ˣ` split at `bᵢ x` (`Analysis/IntegralAdditive`) and the same
+integrability hypothesis on `[1, x]`.
+
 ## Cost semantics and amortisation
 
 **Statements.**
