@@ -897,6 +897,24 @@ equal to a term's class read through `pctx_interp (cons A nil)`
 `= 1 × A`, so the term model's hom from `1 × A` must be related to
 terms in context `[A]` by the projection `bp_pr2`.
 
+**Split again** (2026-10-30): (d) into (d1) the term model and its
+cartesian closed structure, (d2) completeness (Route step 6), (d3)
+Heyting algebras as thin CCCs (step 7), which needs only (c).
+
+**Landed** (2026-10-30): (d1), as `Logic/ProductTermModel`: one-variable
+substitution `psub1`, `psubst1 t u` (`t[u/x]`) with `psubst1_var` and
+`psubst1_psubst1`, on classes `pqsubst1`; `pterm_cat`, whose hom from
+`A` to `A'` is `pqtm B (cons A nil) A'` and whose `cat_comp f g` is
+`pqsubst1 g f`; `isterminal_pterm`, `pterm_pr1`, `pterm_pr2`,
+`pterm_prods`, `pterm_eval`, `pterm_curry`, `pterm_exps`, `pterm_ccc`.
+`bp_pair` and `exp_lam` compute to `pqpair` and `pterm_curry` (the
+contractions are `Defined`), so for (d2) the interpretation of a term
+in `pterm_ccc` reduces on representatives. No Funext. For (d2):
+`pty_interp pterm_ccc pbase A` is `A` only up to a path built by
+induction on `A`, and `pctx_interp [A]` is `pprod punit A`; plan the
+statement so that transport along that path is avoided or confined to
+one lemma.
+
 **Checked against.** Abramsky and Tzevelekos, arXiv 1102.1313v1,
 pp. 66–73, text, p. 70 rendered; Lambek and Scott not read (closed);
 the statements typechecked at `05b6a89`.
