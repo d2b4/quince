@@ -1352,5 +1352,14 @@ the same on both sides, so only the type's paths are needed: the
 `e` of `ucomp_map_subst_at` is still `path_ishprop hf _` followed by
 `ucomp_ty_tube`, since `ucomp_map_tube` takes its input at the
 restricted point. `ucomp_map_val` needs no hypothesis on the caps.
+**(d5f3f3) landed** as `TypeTheory/UnivStrLVal`, `UnivStrRVal` and
+`UnivEquivStrVal`, each the `...Subst` file without `h`: the lines
+`z`, `z'` lie over one context, with `pz : (z m g).1 = (z' m g).1`,
+the orientation of `glue_aligned_path`'s `pz`. A sieve variable
+named `S` shadows the successor in `cube (S j)`; the files use `ψ`.
+For (d5f3f4): `ucomp_equivstr_val_el` and `_path` give `pel` and
+`ppath`; `ucomp_map_val` gives `pw` once the two points of the
+restricted context are identified (`z.1 = z'.1`, the rest is a
+proposition), since it takes one point for both maps.
 **Checked against.** Cohen et al., arXiv 1611.02108v1, p. 21 (text).
 The (d5f3f2)-(d5f3f4) plan is this hint's suggestion.
