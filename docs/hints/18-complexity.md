@@ -547,6 +547,22 @@ lies in `[1, x - 1]` past `x₀`. Next, (c4c): the ceiling
 minimum of `x / ln^t x` over `x > 1` is `(e/t)^t`, at least `1` when
 `t ≤ e`; take `ε` small, or `x₀` large.
 
+**(c4c) landed** on 2026-10-30 as `Analysis/NatRound`,
+`Complexity/AkraBazziNatSteps` and `Complexity/AkraBazziNat`. The
+ceiling and floor of a real are `minimal_n` over the decidable
+`x ≤ INR n` (Archimedes gives the witness merely). The theorem takes a
+rounding `r` within `1` of the identity on `[0, ∞)` and `T : nat → R`;
+`ab_extend N` is `T ⌈x⌉` up to `N` and the recurrence past it, so the
+real recurrence holds past `N` with `hᵢ x = r(bᵢ x) - bᵢ x`, and it
+agrees with `T` at naturals `n ≥ 1`. `ε = 1` needs no threshold:
+`ln L ≤ L / 2` (through `√L`) gives `x / ln² x ≥ 1` for every `x > 1`.
+`N` is any natural past `2 / min bᵢ + 2 / min (1 - bᵢ) + n₀ + 2`, so
+past it every argument lies in `(1, x - 1)`; up to it
+`nat_recurrence_bounded` bounds `T`. Condition 3 is asked for real
+`x > n₀` on `[r(bᵢ x), x]`, since `g` is real. The next absent row of
+section 18 in map order is Cost semantics and amortisation; its
+statements are under the next heading.
+
 ## Cost semantics and amortisation
 
 **Statements.**
