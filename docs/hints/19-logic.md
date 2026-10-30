@@ -231,11 +231,12 @@ the statements typechecked at `05b6a89`.
 
 ## Kripke semantics and translations
 
-**Split** (2026-10-30) into five map rows: Kripke semantics (a)
+**Split** (2026-10-30) into six map rows: Kripke semantics (a)
 (models, forcing, soundness: route steps 1-3), (b) (the universal
 model and completeness for exploding models: steps 4-6), (c)
-(standard models: step 7), Negative translations (step 8) and Tarski
-semantics (the sub-node called (d) under Obstacles).
+(standard models: step 7), Negative translations (step 8), Kripke
+semantics (d) (Fact 55 and Theorem 56, added when (c) landed) and
+Tarski semantics (the sub-node called (d) under Obstacles).
 
 **Landed** (2026-10-30): (a), as `Logic/KripkeModel` and
 `KripkeSound`. The record and class are as proposed below, with
@@ -258,6 +259,21 @@ built with `exist (fun p => ...) p (tr _)` (a cast `: w ≤ v` on a pair
 leaves `tr`'s index unsolved), or with `assert` when only `h.1 : leq
 n n` matters. Fact 49 (2), the minimal fragment for all models, is not
 in (b).
+
+**Landed** (2026-10-30): (c), as `Logic/StandardModel` (the model,
+`CUsable`) and `StandardComplete`. Worlds are
+`cworld`, a scoped context with a proof that it does not derive `⊥`,
+ordered as their underlying `uworld`; `CUsable` is `Usable` with `¬¬`
+on the conclusion and later worlds consistent, and a `Usable` formula
+is `CUsable` (`usable_cusable`). The `→` and `∀` cases of reify get the
+consistency of the extended context from the negated goal, with
+`g3i_cut` against `g3_botL`, so there is no case split on consistency.
+Corollary 53 is `cmodel_force_iff`; Fact 54 is
+`kripke_complete_standard` (G3 stable) and
+`kripke_complete_standard_nd` (ND stable), both over
+`kripke_complete_standard_dneg`. Fact 55 and Theorem 56 are the new
+row Kripke semantics (d), after Negative translations, since Fact 55
+uses a negative translation.
 
 **Statements.** Forster, Kirst and Wehr, arXiv 2006.04399v2, section
 3.4, pp. 17–20, for the `→, ∀, ⊥` fragment:
