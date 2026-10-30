@@ -116,14 +116,12 @@ Section Sets.
 
   Context `{Funext}.
 
-  Definition hset_prods : BinProducts hset_precategory := binproduct_hset.
-
   Lemma bp_map_hset {A A' B B' : HSet} (f : A -> A') (g : B -> B')
-    : bp_map hset_prods (a := A) (b := B) f g = fun x => (f (fst x), g (snd x)).
+    : bp_map binproducts_hset (a := A) (b := B) f g = fun x => (f (fst x), g (snd x)).
   Proof.
     apply (bp_unique (binproduct_hset A' B')).
-    - exact (bp_map_pr1 hset_prods (a := A) (b := B) f g).
-    - exact (bp_map_pr2 hset_prods (a := A) (b := B) f g).
+    - exact (bp_map_pr1 binproducts_hset (a := A) (b := B) f g).
+    - exact (bp_map_pr2 binproducts_hset (a := A) (b := B) f g).
   Qed.
 
   Definition fun_hset (A B : HSet) : HSet := Build_HSet (A -> B).
@@ -133,7 +131,7 @@ Section Sets.
   Example eval_hset_pair (A B : HSet) (h : A -> B) (x : A) : eval_hset A B (h, x) = h x := idpath.
 
   Lemma isexponential_hset (A B : HSet)
-    : IsExponential hset_prods (a := A) (b := B) (e := fun_hset A B) (eval_hset A B).
+    : IsExponential binproducts_hset (a := A) (b := B) (e := fun_hset A B) (eval_hset A B).
   Proof.
     intros c f.
     refine (contr_equiv' {h : c -> A -> B & equiv_uncurry c A B h = f} _).
@@ -142,13 +140,13 @@ Section Sets.
               (bp_map_hset (B := A) h (cat_id A))).
   Defined. (* data: the exponential, whose transpose exp_lam_hset reduces *)
 
-  Definition exponential_hset (A B : HSet) : Exponential hset_prods A B
-    := Build_Exponential hset_prods A B (fun_hset A B) (eval_hset A B) (isexponential_hset A B).
+  Definition exponential_hset (A B : HSet) : Exponential binproducts_hset A B
+    := Build_Exponential binproducts_hset A B (fun_hset A B) (eval_hset A B) (isexponential_hset A B).
 
   Example exp_lam_hset (A B c : HSet) (f : c * A -> B) (x : c) (y : A)
     : exp_lam (exponential_hset A B) (c := c) f x y = f (x, y) := idpath.
 
   Definition cartesian_closed_hset : CartesianClosed hset_precategory
-    := Build_CartesianClosed hset_precategory unit_hset isterminal_unit hset_prods exponential_hset.
+    := Build_CartesianClosed hset_precategory unit_hset isterminal_unit binproducts_hset exponential_hset.
 
 End Sets.

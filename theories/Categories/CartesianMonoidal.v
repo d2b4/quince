@@ -108,7 +108,7 @@ End Cartesian.
 (** * 3. Sets *)
 
 Definition set_cartesian_monoidal `{Funext} : Monoidal hset_precategory
-  := cartesian_monoidal (C := hset_precategory) binproduct_hset unit_hset isterminal_unit.
+  := cartesian_monoidal (C := hset_precategory) binproducts_hset unit_hset isterminal_unit.
 
 Example set_cartesian_monoidal_lunitor `{Funext} (A : HSet)
   : lunitor set_cartesian_monoidal A = (snd : Unit * A -> A) := idpath.

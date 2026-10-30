@@ -6,7 +6,8 @@
     The factor is the currying [λ f]; it satisfies the beta and eta laws
     and [g · λ f = λ ((g × 1) · f)], [λ ev] is the identity, being an
     exponential is a proposition under Funext, and two exponentials of
-    the same objects are isomorphic.
+    the same objects are isomorphic. The binary products of sets, the
+    choice every file over sets uses, are [binproducts_hset].
 
     Translated from UniMath CategoryTheory.Exponentials ([exp],
     [exp_eval], [exp_lam], [exp_beta], [exp_eta], [exp_lam_natural];
@@ -34,6 +35,18 @@ From Quince.Categories Require Import Category Iso Functor BinProduct.
 
 (** A choice of binary products of all pairs of objects. *)
 Definition BinProducts (C : PreCategory) : Type := forall a b : C, BinProduct a b.
+
+(** The binary products of sets, the cartesian products. *)
+Section Sets.
+
+  Context `{Funext}.
+
+  Definition binproducts_hset : BinProducts hset_precategory := binproduct_hset.
+
+  Example binproducts_hset_ob (A B : HSet) : bp_ob (binproducts_hset A B) = prod_hset A B
+    := idpath.
+
+End Sets.
 
 Section Exponentials.
 

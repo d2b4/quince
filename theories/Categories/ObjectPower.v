@@ -114,11 +114,6 @@ Section Sets.
 
   Context `{Funext}.
 
-  Definition binproducts_hset : BinProducts hset_precategory := binproduct_hset.
-
-  Example binproducts_hset_ob (A B : HSet) : bp_ob (binproducts_hset A B) = prod_hset A B
-    := idpath.
-
   Example ipow_hset_two
     : ipow binproducts_hset unit_hset (Build_HSet Bool) 2
       = prod_hset (prod_hset unit_hset (Build_HSet Bool)) (Build_HSet Bool)
