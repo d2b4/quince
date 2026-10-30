@@ -728,6 +728,10 @@ entry when the tool is fixed so that the trap is gone.
 
 ## rocq-mcp
 
+- `rocq_start` by file and theorem on `Logic/KernelPair`, while a proof
+  further down overflowed the stack in the build, timed out twice (30 s,
+  then 180 s); a preamble start with the file's imports and section
+  context answered at once (2026-10-30).
 - The assumption audit in `make verify` loads every module in one
   `rocq repl`, which peaked near 5.6 GB at 2269 theorems. Under a 6 GB
   session cap it was killed by the OOM killer twice ("Command got signal
