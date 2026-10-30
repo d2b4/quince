@@ -62,6 +62,11 @@ def cases():
            ["  reals: 1", "  completeness: 1", "  funext: 1", "  Foo.stuck_lemma: 1", "  none: 1"])
     yield ("the audit file requires each module once",
            c.audit_text([("A.B", ["t", "u"])]).count("From Quince Require A.B."), 1)
+    mods = [(f"M{i}", ["t"]) for i in range(25)]
+    yield ("the shards keep every module once, in order",
+           [m for part in c.shards(mods) for m in part], mods)
+    yield ("the shards are nearly equal",
+           sorted({len(part) for part in c.shards(mods)}), [2, 3])
 
 
 def main():

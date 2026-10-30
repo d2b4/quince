@@ -690,8 +690,12 @@ entry when the tool is fixed so that the trap is gone.
   session cap it was killed by the OOM killer twice ("Command got signal
   KILL" on `audit/dune`) while the server's `pet` held 256 MB; with that
   `pet` stopped by its PID it passed (2026-10-30). Stop this session's
-  `pet` before `make verify` when memory is capped; the backlog has the
-  fix.
+  `pet` before `make verify` when memory is capped. At 2276 theorems the
+  one repl was killed even with `pet` stopped (5.9 GB peak), so the
+  audit is now twelve files loaded in turn, each by its own repl, in one
+  action of `audit/dune` (about 2.2 GB peak, 2026-10-30). If a part
+  grows past the cap, raise `SHARDS` in `scripts/check_assumptions.py`
+  and name the new files in `audit/dune`.
 
 - `rocq_step_multi` prints, for every candidate that succeeds, all its
   goals with the whole context; in `KanPiValue` four successes printed

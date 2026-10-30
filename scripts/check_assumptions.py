@@ -2,9 +2,12 @@
 """The assumption audit (standards: proofs.md, "Axioms").
 
 Every `Theorem` declared in theories/ is audited. audit/dune generates
-audit/Assumptions.v in the build, one `Print Assumptions` for each
-Theorem in file order (this script with --generate), and loads it
-against the compiled theories. The check builds the output and fails
+audit/Assumptions0.v to Assumptions11.v in the build, together one
+`Print Assumptions` for each Theorem in file order (this script with
+--generate), and loads them one after another against the compiled
+theories, each by its own `rocq repl`: one repl over the whole library
+peaked near 5.9 GB, over the 6 GB cap of a capped session, and one
+over a twelfth of the modules at about 2.2 GB (2026-10-30). The check builds the output and fails
 when an audited theorem rests on an assumption that
 audit/allowed-axioms.txt does not list: an `Admitted` reached, or an
 axiom outside the trust base. The allowlist changes only when the trust
@@ -17,7 +20,8 @@ last line, on stdout, counts the theorems checked. Standard library
 only.
 
 Usage: check_assumptions.py [ROOT]
-       check_assumptions.py --generate THEORIES   (the audit file, on stdout)
+       check_assumptions.py --generate THEORIES   (the audit files, in the
+                                                   current directory)
 """
 
 import os
@@ -27,6 +31,9 @@ import sys
 
 AUDIT_OUT = os.path.join("audit", "Assumptions.out")
 ALLOWED = os.path.join("audit", "allowed-axioms.txt")
+
+# The number of audit files; audit/dune names each of them.
+SHARDS = 12
 
 # Axioms that travel together; the summary counts the theorems resting
 # on any member of each group. Names are as Print Assumptions
@@ -46,9 +53,10 @@ GROUPS = [
 ]
 
 AUDIT_HEADER = """\
-(** The assumption audit: one [Print Assumptions] for every [Theorem]
-    of [theories/], in file order. Generated in the build by
-    [scripts/check_assumptions.py --generate]; never committed. *)
+(** One part of the assumption audit: one [Print Assumptions] for every
+    [Theorem] of some modules of [theories/], in file order. Generated
+    in the build by [scripts/check_assumptions.py --generate]; never
+    committed. *)
 """
 
 THEOREM_RE = re.compile(r"^[ \t]*Theorem[ \t\n]+([A-Za-z_][\w']*)", re.M)
@@ -108,6 +116,13 @@ def audit_text(modules):
     return "".join(parts)
 
 
+def shards(modules, k=SHARDS):
+    """modules cut into k consecutive runs of nearly equal length, so
+    that the outputs read in turn follow file order."""
+    n = len(modules)
+    return [modules[i * n // k:(i + 1) * n // k] for i in range(k)]
+
+
 def parse_output(text):
     """The assumption sets printed by successive Print Assumptions
     commands."""
@@ -162,7 +177,9 @@ def build_output(root):
 
 def main(argv):
     if argv[:1] == ["--generate"]:
-        sys.stdout.write(audit_text(theorems_of(argv[1])))
+        for i, part in enumerate(shards(theorems_of(argv[1]))):
+            with open(f"Assumptions{i}.v", "w", encoding="utf-8") as h:
+                h.write(audit_text(part))
         return 0
     root = os.path.abspath(argv[0] if argv else os.path.join(os.path.dirname(__file__), ".."))
     modules = theorems_of(os.path.join(root, "theories"))

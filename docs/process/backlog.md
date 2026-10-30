@@ -245,8 +245,3 @@ maintain status columns. Pitfalls met while proving are in
   `w` are a section `Context` and each mention of `line_ty A B w` then
   takes over a minute to elaborate (pitfalls, "Universes"). Bind them
   per declaration, as `TypeTheory/UaCoerce` does; statements unchanged.
-- 2026-10-30: the assumption audit (`audit/dune`, one `rocq repl` over
-  every `Print Assumptions`) peaks near 5.6 GB and grows with the
-  library; under a 6 GB cap it was OOM-killed until coq-lsp's `pet` was
-  stopped. Split `Assumptions.v` into several files, each loaded by its
-  own `rocq repl`, in `scripts/check_assumptions.py` and `audit/dune`.
