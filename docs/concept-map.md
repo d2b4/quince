@@ -37,7 +37,7 @@ headers cite the hint as their route's record.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-30, when the sixth review of section 4 recorded S4-13 and S4-14, Glue types (f3b) landed, (f3) was split and (f3a) landed, Glue types (f2d), (f2c) and (f2b) landed, S3-10 and S3-9 were fixed, the sixth review of section 3 recorded S3-9 and S3-10, (f2) was split and (f2a) landed, (f) was split and Glue types (f1) landed, (e6b) and (e6a) landed, Glue types (e5) landed, S1-12 was fixed, the sixth review of section 1 recorded S1-12, Glue types (e4) landed, (e3) and (e2) landed, (e) was split and (e1) landed, (d5f3f4) landed, the fifth review of section 16 recorded S16-7, since fixed, Glue types (d5f3f3) and (d5f3f2) landed, (d5f3d2) landed, (d5f3d) was split and (d5f3d1) landed, (d5f3c3c) and (d5f3c3b) landed, (d5f3c3) was split and (d5f3c3a) landed, (d5f3c2) landed, (d5f3c) was split and (d5f3c1) landed, the third review of section 32 found nothing, the third review of section 31 recorded S31-4, since fixed, and Glue types (d), (d3), (d4), (d4b), (d4d), (d5), (d5d), (d5d3), (d5f), (d5f2), (d5f2b), (d5f2b2) and (d5f3) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2), (d4c), (d4d1), (d4d2), (d5a), (d5b), (d5c), (d5d1), (d5d2), (d5d3a), (d5d3b), (d5e), (d5f1), (d5f2a), (d5f2b1), (d5f2b2a), (d5f2b2b), (d5f2c), (d5f3a) and (d5f3b) landed, the review of section 14 found nothing, and the fifth review of section 15 recorded S15-12 and S15-13, both since fixed (first numbered S15-11 and S15-12, reusing S15-11). Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-30, when S4-13 was fixed, the sixth review of section 4 recorded S4-13 and S4-14, Glue types (f3b) landed, (f3) was split and (f3a) landed, Glue types (f2d), (f2c) and (f2b) landed, S3-10 and S3-9 were fixed, the sixth review of section 3 recorded S3-9 and S3-10, (f2) was split and (f2a) landed, (f) was split and Glue types (f1) landed, (e6b) and (e6a) landed, Glue types (e5) landed, S1-12 was fixed, the sixth review of section 1 recorded S1-12, Glue types (e4) landed, (e3) and (e2) landed, (e) was split and (e1) landed, (d5f3f4) landed, the fifth review of section 16 recorded S16-7, since fixed, Glue types (d5f3f3) and (d5f3f2) landed, (d5f3d2) landed, (d5f3d) was split and (d5f3d1) landed, (d5f3c3c) and (d5f3c3b) landed, (d5f3c3) was split and (d5f3c3a) landed, (d5f3c2) landed, (d5f3c) was split and (d5f3c1) landed, the third review of section 32 found nothing, the third review of section 31 recorded S31-4, since fixed, and Glue types (d), (d3), (d4), (d4b), (d4d), (d5), (d5d), (d5d3), (d5f), (d5f2), (d5f2b), (d5f2b2) and (d5f3) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2), (d4c), (d4d1), (d4d2), (d5a), (d5b), (d5c), (d5d1), (d5d2), (d5d3a), (d5d3b), (d5e), (d5f1), (d5f2a), (d5f2b1), (d5f2b2a), (d5f2b2b), (d5f2c), (d5f3a) and (d5f3b) landed, the review of section 14 found nothing, and the fifth review of section 15 recorded S15-12 and S15-13, both since fixed (first numbered S15-11 and S15-12, reusing S15-11). Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -118,7 +118,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Option type, decidable sets, bounded search | present | UniMath `Combinatorics.Maybe`, `DecSet`, `BoundedSearch`; Quince `Combinatorics/Maybe`, `DecSet`, `BoundedSearch`; `FinSearch`, `FinInjective` (original, search over `Fin m`, injectivity of maps of `Fin n` decided) |
 | Lists: induction, maps, folds, membership, permutations | present | Quince `Hierarchy/List`, `ListTheory` (section 32), `Combinatorics/Permutation`, `PermutationCons`, `ListNoDup`, `ListConcat`, `ListMap2`; original, statement list of Rocq Stdlib `Lists.Permutation`; UniMath `Combinatorics.Lists` is vector-encoded and has no permutations, not followed |
 | Finite sums and products over lists and finite types | present | Quince `Hierarchy/RangeSum`, `Combinatorics/ListSum`, `ListSumMap`, `FiniteSum`, `FinSumPermute`, `FiniteSumTypes`, `FiniteSumRing`, `Reals/Sum` (Stdlib `PartSum` names for the StatProofBook route); shapes from Mathlib `Algebra.BigOperators`; UniMath `Combinatorics.FiniteSequences` builds on `stn` and was not followed |
-| Finite types, cardinality, counting | present | Quince `Hierarchy/FinSets`, `Combinatorics/FiniteTypes`, `Factorial`, `BinomialCoefficient` (section 32's re-proofs of the kernel's `Spaces.Finite` and `Spaces.Nat`), `Hierarchy/Power` (`Reals/Pow` its facade at `R`), `Combinatorics/Binomial`, `Counting`; original, shapes from Mathlib; UniMath `Combinatorics.StandardFiniteSets` is covered by `Hierarchy/Fin` and not followed |
+| Finite types, cardinality, counting | present | Quince `Hierarchy/FinSets`, `Combinatorics/FiniteTypes`, `Factorial`, `BinomialCoefficient` (section 32's re-proofs of the kernel's `Spaces.Finite` and `Spaces.Nat`), `Hierarchy/Power` (`Reals/Pow` its facade at `R`), `Combinatorics/Binomial`, `Counting`, `NatDouble`, `InfinitelyOften`; original, shapes from Mathlib; UniMath `Combinatorics.StandardFiniteSets` is covered by `Hierarchy/Fin` and not followed |
 | Graphs: graphs as types of vertices and edges, morphisms of graphs, metric trees | present | Quince `Combinatorics/Graph`, `MetricTree`, `Numbers/NatTree`; UniMath `Combinatorics.Graph`, `MetricTree` (the latter over `Numbers/Nat`'s distance) |
 | Kuratowski-finite types and subtypes, and their closure properties | present | Quince `Combinatorics/FinArith`, `KFiniteTypes`, `KFiniteDecidable`, `KFiniteSubtypes`; UniMath `Combinatorics.KFiniteTypes`, `KFiniteSubtypes`; finite choice is the kernel's `Spaces.Finite` `finite_choice` |
 | Compact and searchable types: a type compact when every decidable family over it has a decidable Σ-type; closure under finite products and sums; the finite types compact | present | Coq-HoTT `Misc.CompactTypes` without `Uniform_Search` (inventory node 30); Quince `Combinatorics/CompactTypes`, `CompactClosure`, `CompactImages`; `Fin n` through `FinSearch`; a `Finite` type, unenumerated, decides only quantifiers over propositions |
@@ -910,18 +910,6 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S4-13** (sixth review of section 4, 2026-10-30): no map row names
-  `Combinatorics/InfinitelyOften` or `Combinatorics/NatDouble`, the files
-  the S12-12 and S12-11 fixes created on 2026-10-29; every other file of
-  `Combinatorics/` is named in a row, as the S4-7 fix required. A
-  planning session looking for "infinitely often", the infinite
-  pigeonhole `first_infinite` or doubling on `nat` cannot find them from
-  the map. Nothing builds on the omission, but every row edited around
-  it makes it easier to miss. Fix (one batch, no `.v` file): name
-  `NatDouble` in section 4's "Finite types, cardinality, counting" row
-  (or section 2's row for `nat`, where `nat_double` came from) and
-  `InfinitelyOften` in the row its infinite pigeonhole belongs to, each
-  with "original"; check that the rows stay under 500 characters.
 - **S4-14** (sixth review of section 4, 2026-10-30): the split of `nat`
   into even and odd numbers is built three times.
   `Combinatorics/Countable.nat_split : nat -> nat + nat`, with
@@ -941,6 +929,12 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   as `sum_rec e f o nat_split` (keeping its Example) and prove
   `interleave_even` and `interleave_odd` by `nat_split_double`; update
   headers and ledger rows.
+
+S4-13, the first finding of the sixth review of section 4 (2026-10-30),
+was fixed on 2026-10-30: section 4's "Finite types, cardinality,
+counting" row names `Combinatorics/NatDouble` and
+`Combinatorics/InfinitelyOften`, which the S12-11 and S12-12 fixes
+created, so every file of `Combinatorics/` is named in a row again.
 
 S3-10, the second finding of the sixth review of section 3
 (2026-10-30), was fixed on 2026-10-30: the backlog line of 2026-10-23
