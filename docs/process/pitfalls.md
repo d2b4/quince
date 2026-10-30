@@ -1099,3 +1099,10 @@ entry when the tool is fixed so that the trap is gone.
   family (`pagree_join_l (A := A) t pf pft m f p h`), or destruct
   `ds_holds_or (ds_pull β wk) (ds_pull S wk) f` first (2026-10-29,
   `TypeTheory/KanAdjustSubst`).
+- `refine (kan_fill_subst _ _ _ _ _ _ _ _ _ _ _ _ _ @ _)` against an
+  unfolded coercion (`coe_map`, `kan_coe`, `kan_coe_fill` and
+  `upart_kan` unfolded) timed out after 90 s in coq-lsp, and an
+  `rocq_step_multi` call on it restarted the server. Stated over two
+  arbitrary maps into the universe, with every argument of
+  `kan_fill_subst` given, the same step elaborates at once
+  (`UnivCompMapSubst.kan_coe_decode_elv`, 2026-10-29).
