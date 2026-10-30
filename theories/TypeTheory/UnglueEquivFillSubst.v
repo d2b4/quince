@@ -23,7 +23,7 @@
 
     Layer: TypeTheory.
     Dependencies: UnglueEquivFamSubst, UnglueEquivGlue, UnglueEquivFill,
-    UnglueEquivFam, GlueWeakSubst, KanFillSubst, KanFillValue,
+    UnglueEquivFam, GlueWeakSubst, GlueValueSubst, KanFillSubst, KanFillValue,
     KanAdjustSubst, KanCapRead, KanFill, GlueInMor, GlueFamPartial,
     PresheafGlueSubst, PresheafPartialMapSubst, PresheafPartialSubst, GlueDataSubst,
     GlueEquivSubst, GlueEquivStr, GlueUnglueNat, PresheafGlueAction,
@@ -43,7 +43,7 @@ From Quince.TypeTheory Require Import CwF PresheafTypes PresheafCwF PresheafPiDa
   KanCapRead KanAdjustSubst KanFillSubst PresheafCofType PresheafPartialMap PresheafGlueFibre
   PresheafGlueAction GlueUnglueNat GlueEquivStr GlueEquivSubst PresheafPartialSubst
   PresheafPartialMapSubst PresheafGlueSubst GlueDataSubst GlueFamPartial GlueInMor GlueWeakSubst
-  UnglueEquivFam UnglueEquivFill UnglueEquivGlue UnglueEquivFamSubst.
+  GlueValueSubst UnglueEquivFam UnglueEquivFill UnglueEquivGlue UnglueEquivFamSubst.
 
 Section UnglueEquivFillSubst.
 

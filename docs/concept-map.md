@@ -37,7 +37,7 @@ headers cite the hint as their route's record.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-30, when S17-7 was fixed, the review of section 17 recorded S17-7 and S17-8, Recurrences (c4b2) landed, Recurrences (c4b) was split and (c4b1) landed, (c4) was split and (c4a) landed, Recurrences (c3) and (c2) landed, S6-26 was fixed, the sixth review of section 6 recorded S6-26, Recurrences (c1) and (b) landed, Recurrences (a3b) landed, (a3) was split and (a3a) landed, (a2) landed, S18-3 and S18-2 were fixed, the second review of section 18 recorded S18-2 and S18-3, Recurrences was split and (a1) landed, asymptotic notation (b) landed, asymptotic notation was split and (a) landed, Glue types (f3e) landed, S5-18 was fixed, the sixth review of section 5 recorded S5-18, Glue types (f3d4), (f3d3) and (f3d2) landed, (f3d) was split and (f3d1) landed, (f3c) landed, S4-14 and S4-13 were fixed, the sixth review of section 4 recorded S4-13 and S4-14, Glue types (f3b) landed, (f3) was split and (f3a) landed, Glue types (f2d), (f2c) and (f2b) landed, S3-10 and S3-9 were fixed, the sixth review of section 3 recorded S3-9 and S3-10, (f2) was split and (f2a) landed, (f) was split and Glue types (f1) landed, (e6b) and (e6a) landed, Glue types (e5) landed, S1-12 was fixed, the sixth review of section 1 recorded S1-12, Glue types (e4) landed, (e3) and (e2) landed, (e) was split and (e1) landed, (d5f3f4) landed, the fifth review of section 16 recorded S16-7, since fixed, Glue types (d5f3f3) and (d5f3f2) landed, (d5f3d2) landed, (d5f3d) was split and (d5f3d1) landed, (d5f3c3c) and (d5f3c3b) landed, (d5f3c3) was split and (d5f3c3a) landed, (d5f3c2) landed, (d5f3c) was split and (d5f3c1) landed, the third review of section 32 found nothing, the third review of section 31 recorded S31-4, since fixed, and Glue types (d), (d3), (d4), (d4b), (d4d), (d5), (d5d), (d5d3), (d5f), (d5f2), (d5f2b), (d5f2b2) and (d5f3) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2), (d4c), (d4d1), (d4d2), (d5a), (d5b), (d5c), (d5d1), (d5d2), (d5d3a), (d5d3b), (d5e), (d5f1), (d5f2a), (d5f2b1), (d5f2b2a), (d5f2b2b), (d5f2c), (d5f3a) and (d5f3b) landed, the review of section 14 found nothing, and the fifth review of section 15 recorded S15-12 and S15-13, both since fixed (first numbered S15-11 and S15-12, reusing S15-11). Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-30, when S17-8 and S17-7 were fixed, the review of section 17 recorded S17-7 and S17-8, Recurrences (c4b2) landed, Recurrences (c4b) was split and (c4b1) landed, (c4) was split and (c4a) landed, Recurrences (c3) and (c2) landed, S6-26 was fixed, the sixth review of section 6 recorded S6-26, Recurrences (c1) and (b) landed, Recurrences (a3b) landed, (a3) was split and (a3a) landed, (a2) landed, S18-3 and S18-2 were fixed, the second review of section 18 recorded S18-2 and S18-3, Recurrences was split and (a1) landed, asymptotic notation (b) landed, asymptotic notation was split and (a) landed, Glue types (f3e) landed, S5-18 was fixed, the sixth review of section 5 recorded S5-18, Glue types (f3d4), (f3d3) and (f3d2) landed, (f3d) was split and (f3d1) landed, (f3c) landed, S4-14 and S4-13 were fixed, the sixth review of section 4 recorded S4-13 and S4-14, Glue types (f3b) landed, (f3) was split and (f3a) landed, Glue types (f2d), (f2c) and (f2b) landed, S3-10 and S3-9 were fixed, the sixth review of section 3 recorded S3-9 and S3-10, (f2) was split and (f2a) landed, (f) was split and Glue types (f1) landed, (e6b) and (e6a) landed, Glue types (e5) landed, S1-12 was fixed, the sixth review of section 1 recorded S1-12, Glue types (e4) landed, (e3) and (e2) landed, (e) was split and (e1) landed, (d5f3f4) landed, the fifth review of section 16 recorded S16-7, since fixed, Glue types (d5f3f3) and (d5f3f2) landed, (d5f3d2) landed, (d5f3d) was split and (d5f3d1) landed, (d5f3c3c) and (d5f3c3b) landed, (d5f3c3) was split and (d5f3c3a) landed, (d5f3c2) landed, (d5f3c) was split and (d5f3c1) landed, the third review of section 32 found nothing, the third review of section 31 recorded S31-4, since fixed, and Glue types (d), (d3), (d4), (d4b), (d4d), (d5), (d5d), (d5d3), (d5f), (d5f2), (d5f2b), (d5f2b2) and (d5f3) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2), (d4c), (d4d1), (d4d2), (d5a), (d5b), (d5c), (d5d1), (d5d2), (d5d3a), (d5d3b), (d5e), (d5f1), (d5f2a), (d5f2b1), (d5f2b2a), (d5f2b2b), (d5f2c), (d5f3a) and (d5f3b) landed, the review of section 14 found nothing, and the fifth review of section 15 recorded S15-12 and S15-13, both since fixed (first numbered S15-11 and S15-12, reusing S15-11). Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -925,21 +925,17 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S17-8** (review of section 17, 2026-10-30).
-  `TypeTheory/GlueWeakSubst` (404 lines, the longest file of the
-  section) holds two subjects. Sections 1 to 3 (`elv_eqv_path_line`,
-  `elv_pfam_mor`, `elv_cpsh_mor_transport`, `elv_glue_eqv_subst_path`,
-  `elv_unglue_subst`, about 130 lines) are the values along `σ` of
-  equivalence structures and of `unglue`; sections 4 and 5
-  (`ge_t_subst` to `weak_glue_ge_subst`) are weak glueing along `σ`.
-  `UnglueSubst` and `UnglueEquivFamSubst` import the file for one
-  lemma each of sections 1 to 3. Fixing it gains two files near the
-  guideline, split by subject, and lighter imports for those two.
-  (f3d1) to (f3d4), (f3e) and `GlueKanSubst` build on it. Fix, one
-  batch: move sections 1 to 3 into a new file that `GlueWeakSubst`
-  imports, keeping every name and statement; point `UnglueSubst` and
-  `UnglueEquivFamSubst` at the new file; add its ledger row and update
-  the row that names `GlueWeakSubst`.
+None open.
+
+S17-8, the second finding of the review of section 17 (2026-10-30),
+was fixed on 2026-10-30: sections 1 to 3 of `TypeTheory/GlueWeakSubst`
+(`elv_eqv_path_line`, `elv_pfam_mor`, `elv_cpsh_mor_transport`,
+`elv_glue_eqv_subst_path`, `elv_unglue_subst`), the values along `σ`
+of equivalence structures and of `unglue`, are in the new
+`TypeTheory/GlueValueSubst` (187 lines) with every name and statement
+kept; `GlueWeakSubst` (now 293 lines, weak glueing along `σ`),
+`GlueKanSubst` and `UnglueEquivFillSubst` import it, and `UnglueSubst`
+and `UnglueEquivFamSubst` import it in place of `GlueWeakSubst`.
 
 S17-7, the first finding of the review of section 17 (2026-10-30),
 was fixed on 2026-10-30: `elv_pfam_ty` (the values of a partial family

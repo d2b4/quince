@@ -6,7 +6,7 @@
     equivalence structure along the lift of the line where [φ] holds,
     and [w[σ]]'s structure there is [E]'s
     ([GlueDataSubst.elv_glue_eqv_subst_el],
-    [GlueWeakSubst.elv_glue_eqv_subst_path]).
+    [GlueValueSubst.elv_glue_eqv_subst_path]).
 
     Original, following Cohen, Coquand, Huber and Mörtberg, "Cubical type
     theory", TYPES 2015 (LIPIcs 69, 2018), arXiv 1611.02108v1, section
@@ -17,7 +17,7 @@
     1. The family and the tube along the substitution
 
     Layer: TypeTheory.
-    Dependencies: UnglueEquivFam, UnglueEquivSieve, GlueWeakSubst,
+    Dependencies: UnglueEquivFam, UnglueEquivSieve, GlueValueSubst,
     GlueDataSubst, GlueEquivFam, GlueEquivSieve, GlueEquivLift,
     PresheafGlueSubst, PresheafPartialMapSubst, PresheafPartialSubst,
     GlueEquivSubst, GlueEquivStr, GlueUnglueNat, PresheafGlueAction,
@@ -36,7 +36,7 @@ From Quince.TypeTheory Require Import CwF PresheafTypes PresheafCwF PresheafPiDa
   CubeSieve CubeCofibration KanFamily KanStructure KanSubst KanPiApp PresheafCofType
   PresheafPartialMap PresheafGlueFibre PresheafGlueAction GlueUnglueNat GlueEquivStr GlueEquivSubst
   PresheafPartialSubst PresheafPartialMapSubst PresheafGlueSubst GlueDataSubst GlueEquivLift
-  GlueEquivSieve GlueEquivFam GlueWeakSubst UnglueEquivSieve UnglueEquivFam.
+  GlueEquivSieve GlueEquivFam GlueValueSubst UnglueEquivSieve UnglueEquivFam.
 
 Section UnglueEquivFamSubst.
 

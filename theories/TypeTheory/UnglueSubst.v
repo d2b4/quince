@@ -4,7 +4,7 @@
     restricted [unglue] map is [unglue] of [w[σ]]. At a point of [Δ]
     both read the same element: where [φ] holds they are [w] of it, and
     elsewhere the glued pair's element of [A]
-    ([GlueWeakSubst.elv_unglue_subst]).
+    ([GlueValueSubst.elv_unglue_subst]).
 
     Original, following Cohen, Coquand, Huber and Mörtberg, "Cubical type
     theory", TYPES 2015 (LIPIcs 69, 2018), arXiv 1611.02108v1, section
@@ -17,7 +17,7 @@
     1. The substituted map
 
     Layer: TypeTheory.
-    Dependencies: GlueWeakSubst, KanAdjustSubst, PresheafGlueSubst, GlueUnglueNat,
+    Dependencies: GlueValueSubst, KanAdjustSubst, PresheafGlueSubst, GlueUnglueNat,
     PresheafPartialMapSubst, CpshMapJoin, PresheafGlueAction,
     PresheafGlueFibre, PresheafPartialMap, PresheafCofType, KanPiApp,
     CubeSieve, CartesianCube, PresheafPiData, PresheafCwF,
@@ -33,7 +33,7 @@ From Quince.Categories Require Import Category Functor NaturalTransformation Pre
 From Quince.TypeTheory Require Import CwF PresheafTypes PresheafCwF PresheafPiData
   CartesianCube CubeSieve KanPiApp PresheafCofType PresheafPartialMap PresheafGlueFibre
   PresheafGlueAction GlueUnglueNat CpshMapJoin PresheafPartialMapSubst PresheafGlueSubst
-  KanAdjustSubst GlueWeakSubst.
+  KanAdjustSubst GlueValueSubst.
 
 Section UnglueSubst.
 

@@ -1621,7 +1621,7 @@ values instead, as `UnglueEquivUniform` compares it along a cube map.
 **(f3d1) landed** as `TypeTheory/UnglueSubst` (`unglue_subst_map`,
 `unglue_subst`): `path_sigma_hprop`, two `path_forall`, then the value
 `unglue_subst_map_value` (`elv_cpshmap_transport`) and
-`GlueWeakSubst.elv_unglue_subst`, with the path given to
+`GlueValueSubst.elv_unglue_subst`, with the path given to
 `KanPiApp.elv_transport (fun B => cpsh_ob B a)` by name
 (`(glue_ty_subst σ w)^`);
 left as `_` it does not unify. The file compiles in about a second.
@@ -1658,7 +1658,7 @@ presheaves), its parts given with type ascriptions as in
 `UnglueEquivUniform.uf_fill_uniform`. The base: `elv_transport` on both
 sides, then `uf_fill_subst`; no `destruct Q` is needed. The glued
 element: `weak_glue_subst`'s proof with `ug_glue_t` for
-`weak_glue_t`, and `GlueWeakSubst.elv_pfam_mor` and
+`weak_glue_t`, and `GlueValueSubst.elv_pfam_mor` and
 `elv_cpsh_mor_transport` take no explicit `U El` outside that file. The
 file compiles in about two seconds. For (f3d4):
 `UnglueEquivRestrict.unglue_eqv_restrict`'s plan, with

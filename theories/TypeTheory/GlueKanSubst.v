@@ -20,7 +20,7 @@
     2. The Kan structure along the substitution
 
     Layer: TypeTheory.
-    Dependencies: GlueWeakSubst, KanAdjustSubst, GlueKan, GlueIcom,
+    Dependencies: GlueWeakSubst, GlueValueSubst, KanAdjustSubst, GlueKan, GlueIcom,
     GlueIcomProblem, GlueWeak, GlueEquivLaws, GlueEquivFam,
     GlueDataSubst, PresheafGlueSubst, PresheafPartialMapSubst,
     GlueEquivStr, GlueUnglueNat, PresheafGlueAction, PresheafPartialMap,
@@ -39,7 +39,8 @@ From Quince.TypeTheory Require Import CwF PresheafTypes PresheafCwF PresheafPiDa
   CubeSieve CubeCofibration KanFamily KanStructure KanSubst KanPiApp KanCwF KanJoin KanFill
   KanCapRead PresheafCofType PresheafPartialMap PresheafGlueAction GlueUnglueNat GlueEquivStr
   PresheafPartialMapSubst PresheafGlueSubst GlueDataSubst GlueEquivFam GlueEquivLaws GlueWeak
-  GlueIcomProblem GlueIcom GlueKan KanAdjustSubst GlueWeakSubst.
+  GlueIcomProblem GlueIcom GlueKan KanAdjustSubst GlueWeakSubst
+  GlueValueSubst.
 
 Section GlueKanSubst.
 
@@ -68,7 +69,7 @@ Section GlueKanSubst.
 
   (** * 1. [unglue_map] across the substitution *)
 
-  (** [GlueWeakSubst.elv_unglue_subst], read through [unglue_map]. *)
+  (** [GlueValueSubst.elv_unglue_subst], read through [unglue_map]. *)
   Lemma elv_ungl_subst {Γ Δ : Psh} (σ : NatTrans Δ Γ) {φ : NatTrans Γ cof_psh}
     {T : Ty (Restr Γ φ)} {A : Ty Γ} (w : PshPartialMap φ T A) (a : elements Δ)
     (u : El (cpsh_ob (glue_ty (partial_map_subst σ w)) a))
