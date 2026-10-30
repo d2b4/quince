@@ -37,7 +37,7 @@ headers cite the hint as their route's record.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-29, when Glue types (d5f3f3) and (d5f3f2) landed, (d5f3d2) landed, (d5f3d) was split and (d5f3d1) landed, (d5f3c3c) and (d5f3c3b) landed, (d5f3c3) was split and (d5f3c3a) landed, (d5f3c2) landed, (d5f3c) was split and (d5f3c1) landed, the third review of section 32 found nothing, the third review of section 31 recorded S31-4, since fixed, and Glue types (d), (d3), (d4), (d4b), (d4d), (d5), (d5d), (d5d3), (d5f), (d5f2), (d5f2b), (d5f2b2) and (d5f3) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2), (d4c), (d4d1), (d4d2), (d5a), (d5b), (d5c), (d5d1), (d5d2), (d5d3a), (d5d3b), (d5e), (d5f1), (d5f2a), (d5f2b1), (d5f2b2a), (d5f2b2b), (d5f2c), (d5f3a) and (d5f3b) landed, the review of section 14 found nothing, and the fifth review of section 15 recorded S15-12 and S15-13, both since fixed (first numbered S15-11 and S15-12, reusing S15-11). Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-29, when the fifth review of section 16 recorded S16-7, Glue types (d5f3f3) and (d5f3f2) landed, (d5f3d2) landed, (d5f3d) was split and (d5f3d1) landed, (d5f3c3c) and (d5f3c3b) landed, (d5f3c3) was split and (d5f3c3a) landed, (d5f3c2) landed, (d5f3c) was split and (d5f3c1) landed, the third review of section 32 found nothing, the third review of section 31 recorded S31-4, since fixed, and Glue types (d), (d3), (d4), (d4b), (d4d), (d5), (d5d), (d5d3), (d5f), (d5f2), (d5f2b), (d5f2b2) and (d5f3) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2), (d4c), (d4d1), (d4d2), (d5a), (d5b), (d5c), (d5d1), (d5d2), (d5d3a), (d5d3b), (d5e), (d5f1), (d5f2a), (d5f2b1), (d5f2b2a), (d5f2b2b), (d5f2c), (d5f3a) and (d5f3b) landed, the review of section 14 found nothing, and the fifth review of section 15 recorded S15-12 and S15-13, both since fixed (first numbered S15-11 and S15-12, reusing S15-11). Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -895,7 +895,26 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None is open.
+- **S16-7** (fifth review of section 16, 2026-10-29):
+  `Tensor/IteratedPartials` proves `partials_swap`,
+  `partials_array_at_symmetric` and `partials_array_symmetric` over all
+  of `R`ⁿ, and `Tensor/IteratedPartialsOpen`, landed since the last
+  review, proves the same three on an open set `U`
+  (`partials_swap_on`, `partials_array_at_symmetric_on`,
+  `partials_array_symmetric_on`) by the same induction and the same
+  reindexing; its Example `partials_array_symmetric_full` already gets
+  the whole-space statement from the open one through
+  `isopenvec_full`, `isiteratedpartials_on_full` and
+  `partialscontinuous_on_full`. Two proofs of Schwarz's theorem along a
+  word are kept in step by hand. Fixing it gains one proof of each.
+  `Tensor/HigherDerivative` uses `partials_swap`; `ArrayForm` and
+  `IteratedDirectional` import `IteratedPartials` for its definitions. Fix (one batch, statements
+  unchanged): state the three whole-space theorems in
+  `IteratedPartialsOpen` as corollaries of the `_on` ones at the full
+  set, the Example becoming `partials_array_symmetric`; delete the
+  proofs from `IteratedPartials`, which keeps its predicates, arrays
+  and `length_swap`; `HigherDerivative` imports `IteratedPartialsOpen`;
+  update both headers, row (b)'s Sources and the ledger rows.
 
 The third review of section 32 (2026-10-29) found nothing: since the
 second (2026-10-24) no section 32 row landed, and the fixes that touched
