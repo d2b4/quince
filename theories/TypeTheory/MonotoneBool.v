@@ -1,6 +1,8 @@
 (** Monotone Boolean functions. A function [(Fin n -> Bool) -> Bool]
     is monotone when it preserves the pointwise order, [false] below
-    [true]. The monotone functions in [n] variables contain the
+    [true]: OrderTheory/PartialOrder's [bool_rel], so that a monotone
+    function is a map monotone for [depfun_partial_order] and
+    [bool_partial_order] ([ismonobool_is_monotone_po]). The monotone functions in [n] variables contain the
     projections and the constants and are closed under conjunction and
     disjunction, so they hold the term functions of the theory of
     bounded distributive lattices on [2] in [n] names; substituting
@@ -23,21 +25,30 @@
     4. Decidable paths
 
     Layer: TypeTheory.
-    Dependencies: Hierarchy FinSets; HoTT Basics, Types.
+    Dependencies: Hierarchy FinSets; OrderTheory PartialOrder,
+    MonotoneMaps; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets.
+From Quince.OrderTheory Require Import PartialOrder MonotoneMaps.
 
 (** * 1. The order on Booleans and monotone functions *)
 
-Definition bool_le (a b : Bool) : Type := a = true -> b = true.
-
-Global Instance ishprop_bool_le `{Funext} (a b : Bool) : IsHProp (bool_le a b) := _.
+(** The order is [bool_rel], the relation of [bool_partial_order]. *)
+Global Instance ishprop_bool_rel (a b : Bool) : IsHProp (bool_rel a b)
+  := po_mere bool_partial_order a b.
 
 Definition IsMonoBool {n : nat} (f : (Fin n -> Bool) -> Bool) : Type
-  := forall v w : Fin n -> Bool, (forall i, bool_le (v i) (w i)) -> bool_le (f v) (f w).
+  := forall v w : Fin n -> Bool, (forall i, bool_rel (v i) (w i)) -> bool_rel (f v) (f w).
+
+(** Monotone for the pointwise order and the order on [Bool]. *)
+Lemma ismonobool_is_monotone_po `{Funext} {n : nat} (f : (Fin n -> Bool) -> Bool)
+  : IsMonoBool f
+    = is_monotone_po (depfun_partial_order (fun _ : Fin n => bool_partial_order))
+        bool_partial_order f.
+Proof. reflexivity. Qed.
 
 Global Instance ishprop_ismonobool `{Funext} {n : nat} (f : (Fin n -> Bool) -> Bool)
   : IsHProp (IsMonoBool f) := _.
@@ -55,33 +66,21 @@ Definition path_mono_bool `{Funext} {n : nat} (f g : mono_bool n) (p : forall v,
 
 Definition mbf_var {n : nat} (i : Fin n) : mono_bool n := (fun v => v i; fun v w h => h i).
 
-Definition mbf_const {n : nat} (b : Bool) : mono_bool n := (fun _ => b; fun _ _ _ => idmap).
+Definition mbf_const {n : nat} (b : Bool) : mono_bool n := (fun _ => b; fun _ _ _ => po_refl bool_partial_order b).
 
-Lemma bool_le_andb (a a' b b' : Bool) (p : bool_le a a') (q : bool_le b b')
-  : bool_le (andb a b) (andb a' b').
-Proof.
-  destruct a, b; cbn; intro r.
-  - rewrite (p idpath), (q idpath). reflexivity.
-  - destruct (false_ne_true r).
-  - destruct (false_ne_true r).
-  - destruct (false_ne_true r).
-Qed.
+Lemma bool_rel_andb (a a' b b' : Bool) (p : bool_rel a a') (q : bool_rel b b')
+  : bool_rel (andb a b) (andb a' b').
+Proof. destruct a, a', b, b'; cbn in *; solve [exact tt | destruct p | destruct q]. Qed.
 
-Lemma bool_le_orb (a a' b b' : Bool) (p : bool_le a a') (q : bool_le b b')
-  : bool_le (orb a b) (orb a' b').
-Proof.
-  destruct a, b; cbn; intro r.
-  - rewrite (p idpath). reflexivity.
-  - rewrite (p idpath). reflexivity.
-  - rewrite (q idpath). destruct a'; reflexivity.
-  - destruct (false_ne_true r).
-Qed.
+Lemma bool_rel_orb (a a' b b' : Bool) (p : bool_rel a a') (q : bool_rel b b')
+  : bool_rel (orb a b) (orb a' b').
+Proof. destruct a, a', b, b'; cbn in *; solve [exact tt | destruct p | destruct q]. Qed.
 
 Definition mbf_meet {n : nat} (f g : mono_bool n) : mono_bool n
-  := (fun v => andb (f.1 v) (g.1 v); fun v w h => bool_le_andb _ _ _ _ (f.2 v w h) (g.2 v w h)).
+  := (fun v => andb (f.1 v) (g.1 v); fun v w h => bool_rel_andb _ _ _ _ (f.2 v w h) (g.2 v w h)).
 
 Definition mbf_join {n : nat} (f g : mono_bool n) : mono_bool n
-  := (fun v => orb (f.1 v) (g.1 v); fun v w h => bool_le_orb _ _ _ _ (f.2 v w h) (g.2 v w h)).
+  := (fun v => orb (f.1 v) (g.1 v); fun v w h => bool_rel_orb _ _ _ _ (f.2 v w h) (g.2 v w h)).
 
 (** The meet of the two variables is [true] only where both are. *)
 Example mbf_meet_eval

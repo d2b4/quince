@@ -260,7 +260,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/TypeTheory/CartesianCube.v` | original over `SyntaxMonad`, `RelativeKleisli` and `FinArith`, following Buchholtz and Morehouse, arXiv 1701.08189v2 [222] |
 | `theories/TypeTheory/CubicalSet.v` | original over `CartesianCube`, `Presheaf` and `Yoneda`, following Buchholtz and Morehouse, arXiv 1701.08189v2 [223] |
 | `theories/Categories/RelativeKleisliMor.v` | original over `RelativeMonadMor` and `RelativeKleisli`, following Altenkirch, Chapman and Uustalu, arXiv 1412.7148v2 [224] |
-| `theories/TypeTheory/MonotoneBool.v` | original over `Hierarchy/FinSets`, following Buchholtz and Morehouse, arXiv 1701.08189v2 [225] |
+| `theories/TypeTheory/MonotoneBool.v` | original over `Hierarchy/FinSets` and `OrderTheory/PartialOrder`'s `bool_partial_order` (since the S3-9 fix, 2026-10-30), following Buchholtz and Morehouse, arXiv 1701.08189v2 [225] |
 | `theories/TypeTheory/DedekindCube.v` | original over `MonotoneBool`, `CubicalSet` and `RelativeKleisliMor`, following Buchholtz and Morehouse, arXiv 1701.08189v2 [225] |
 | `theories/TypeTheory/DeMorganBool.v` | original over `MonotoneBool`, following Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1 [226] |
 | `theories/TypeTheory/DeMorganCube.v` | original over `DeMorganBool`, `DedekindCube` and `RelativeKleisliMor`, following Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, and Buchholtz and Morehouse, arXiv 1701.08189v2 [227] |

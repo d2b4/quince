@@ -33,12 +33,14 @@
     6. The lattice terms included
 
     Layer: TypeTheory.
-    Dependencies: MonotoneBool; Hierarchy FinSets; HoTT Basics, Types.
+    Dependencies: MonotoneBool; OrderTheory PartialOrder; Hierarchy
+    FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets.
+From Quince.OrderTheory Require Import PartialOrder.
 From Quince.TypeTheory Require Import MonotoneBool.
 
 (** * 1. Monotone functions of names and reversals *)
@@ -47,8 +49,8 @@ From Quince.TypeTheory Require Import MonotoneBool.
     of their reversals. *)
 Definition IsMonoDM {n : nat} (f : (Fin n -> Bool) -> (Fin n -> Bool) -> Bool) : Type
   := forall v v' w w' : Fin n -> Bool,
-       (forall i, bool_le (v i) (v' i)) -> (forall i, bool_le (w i) (w' i))
-       -> bool_le (f v w) (f v' w').
+       (forall i, bool_rel (v i) (v' i)) -> (forall i, bool_rel (w i) (w' i))
+       -> bool_rel (f v w) (f v' w').
 
 Global Instance ishprop_ismonodm `{Funext} {n : nat}
   (f : (Fin n -> Bool) -> (Fin n -> Bool) -> Bool)
@@ -75,32 +77,26 @@ Definition dm_covar {n : nat} (i : Fin n) : dm_bool n
   := (fun v w => w i; fun v v' w w' hv hw => hw i).
 
 Definition dm_const {n : nat} (b : Bool) : dm_bool n
-  := (fun _ _ => b; fun _ _ _ _ _ _ => idmap).
+  := (fun _ _ => b; fun _ _ _ _ _ _ => po_refl bool_partial_order b).
 
 Definition dm_meet {n : nat} (f g : dm_bool n) : dm_bool n
   := (fun v w => andb (f.1 v w) (g.1 v w);
-      fun v v' w w' hv hw => bool_le_andb _ _ _ _ (f.2 v v' w w' hv hw) (g.2 v v' w w' hv hw)).
+      fun v v' w w' hv hw => bool_rel_andb _ _ _ _ (f.2 v v' w w' hv hw) (g.2 v v' w w' hv hw)).
 
 Definition dm_join {n : nat} (f g : dm_bool n) : dm_bool n
   := (fun v w => orb (f.1 v w) (g.1 v w);
-      fun v v' w w' hv hw => bool_le_orb _ _ _ _ (f.2 v v' w w' hv hw) (g.2 v v' w w' hv hw)).
+      fun v v' w w' hv hw => bool_rel_orb _ _ _ _ (f.2 v v' w w' hv hw) (g.2 v v' w w' hv hw)).
 
-Lemma bool_le_negb (a b : Bool) (p : bool_le a b) : bool_le (negb b) (negb a).
-Proof.
-  destruct a, b; cbn; intro r.
-  - destruct (false_ne_true r).
-  - destruct (false_ne_true (p idpath)).
-  - destruct (false_ne_true r).
-  - reflexivity.
-Qed.
+Lemma bool_rel_negb (a b : Bool) (p : bool_rel a b) : bool_rel (negb b) (negb a).
+Proof. destruct a, b; cbn in *; solve [exact tt | destruct p]. Qed.
 
 (** The reversal [1 - t]: exchange and negate the valuations, then
     negate the value. *)
 Definition dm_rev {n : nat} (t : dm_bool n) : dm_bool n
   := (fun v w => negb (t.1 (fun i => negb (w i)) (fun i => negb (v i)));
       fun v v' w w' hv hw
-        => bool_le_negb _ _ (t.2 _ _ _ _ (fun i => bool_le_negb _ _ (hw i))
-                                         (fun i => bool_le_negb _ _ (hv i)))).
+        => bool_rel_negb _ _ (t.2 _ _ _ _ (fun i => bool_rel_negb _ _ (hw i))
+                                         (fun i => bool_rel_negb _ _ (hv i)))).
 
 (** A name meets its reversal at the point where both are [true]. *)
 Example dm_meet_rev_eval

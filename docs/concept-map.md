@@ -37,7 +37,7 @@ headers cite the hint as their route's record.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-30, when the sixth review of section 3 recorded S3-9 and S3-10, (f2) was split and (f2a) landed, (f) was split and Glue types (f1) landed, (e6b) and (e6a) landed, Glue types (e5) landed, S1-12 was fixed, the sixth review of section 1 recorded S1-12, Glue types (e4) landed, (e3) and (e2) landed, (e) was split and (e1) landed, (d5f3f4) landed, the fifth review of section 16 recorded S16-7, since fixed, Glue types (d5f3f3) and (d5f3f2) landed, (d5f3d2) landed, (d5f3d) was split and (d5f3d1) landed, (d5f3c3c) and (d5f3c3b) landed, (d5f3c3) was split and (d5f3c3a) landed, (d5f3c2) landed, (d5f3c) was split and (d5f3c1) landed, the third review of section 32 found nothing, the third review of section 31 recorded S31-4, since fixed, and Glue types (d), (d3), (d4), (d4b), (d4d), (d5), (d5d), (d5d3), (d5f), (d5f2), (d5f2b), (d5f2b2) and (d5f3) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2), (d4c), (d4d1), (d4d2), (d5a), (d5b), (d5c), (d5d1), (d5d2), (d5d3a), (d5d3b), (d5e), (d5f1), (d5f2a), (d5f2b1), (d5f2b2a), (d5f2b2b), (d5f2c), (d5f3a) and (d5f3b) landed, the review of section 14 found nothing, and the fifth review of section 15 recorded S15-12 and S15-13, both since fixed (first numbered S15-11 and S15-12, reusing S15-11). Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-30, when S3-9 was fixed, the sixth review of section 3 recorded S3-9 and S3-10, (f2) was split and (f2a) landed, (f) was split and Glue types (f1) landed, (e6b) and (e6a) landed, Glue types (e5) landed, S1-12 was fixed, the sixth review of section 1 recorded S1-12, Glue types (e4) landed, (e3) and (e2) landed, (e) was split and (e1) landed, (d5f3f4) landed, the fifth review of section 16 recorded S16-7, since fixed, Glue types (d5f3f3) and (d5f3f2) landed, (d5f3d2) landed, (d5f3d) was split and (d5f3d1) landed, (d5f3c3c) and (d5f3c3b) landed, (d5f3c3) was split and (d5f3c3a) landed, (d5f3c2) landed, (d5f3c) was split and (d5f3c1) landed, the third review of section 32 found nothing, the third review of section 31 recorded S31-4, since fixed, and Glue types (d), (d3), (d4), (d4b), (d4d), (d5), (d5d), (d5d3), (d5f), (d5f2), (d5f2b), (d5f2b2) and (d5f3) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2), (d4c), (d4d1), (d4d2), (d5a), (d5b), (d5c), (d5d1), (d5d2), (d5d3a), (d5d3b), (d5e), (d5f1), (d5f2a), (d5f2b1), (d5f2b2a), (d5f2b2b), (d5f2c), (d5f3a) and (d5f3b) landed, the review of section 14 found nothing, and the fifth review of section 15 recorded S15-12 and S15-13, both since fixed (first numbered S15-11 and S15-12, reusing S15-11). Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -906,28 +906,6 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S3-9** (sixth review of section 3, 2026-10-30):
-  `TypeTheory/MonotoneBool` (landed 2026-10-29, after section 17's last
-  review) defines a second order on `Bool`, `bool_le a b := a = true ->
-  b = true`, beside `OrderTheory/PartialOrder.bool_rel`, the relation of
-  `bool_partial_order`, and a second monotonicity predicate,
-  `IsMonoBool f`, the pointwise order on `Fin n -> Bool` carried to
-  `bool_le`, beside `OrderTheory/MonotoneMaps.is_monotone_po` over
-  `depfun_partial_order`. The copy costs a `Funext` hypothesis on
-  `ishprop_bool_le`, where `bool_rel` is an hProp by cases, and keeps
-  `bool_le_andb`, `bool_le_orb` and `DeMorganBool.bool_le_negb` from
-  being facts about `bool_partial_order` that `OrderTheory/` can use.
-  `LatticeTerm` and `DeMorganBool` use `bool_le` (15 lines of the three
-  files name `bool_le` or `IsMonoBool`); `DedekindCube` and `DeMorganCube` build on them, and the
-  cube files of section 17's Glue types may grow further. Fix (one
-  batch, statements unchanged up to the order on `Bool`): define
-  `bool_le` away in favour of `bool_rel` (or as it, by `idpath`),
-  re-prove those lines by cases where `a = true -> b = true` was used
-  as a function, drop `Funext` from the hProp instance, and prove under
-  `Funext` that `IsMonoBool f` is `is_monotone_po (depfun_partial_order
-  (fun _ => bool_partial_order)) bool_partial_order f`, so that
-  `mono_bool n` is the data of a `MonotoneMap`; update the headers and
-  ledger rows.
 - **S3-10** (sixth review of section 3, 2026-10-30): the backlog line
   of 2026-10-23 on the kernel's `Spaces/Card` changing `irreflexivity`'s
   arguments (naming `OrderTheory/Choice` and `OrderTheory/Cardinal`) is
@@ -937,6 +915,17 @@ IDs are stable ([reviewing.md](process/reviewing.md)).
   `theories/` imports the kernel's `Spaces/Card` any more. Fix (one
   batch, no `.v` file): delete the line, after checking that the
   pitfall's entry under "Other tactics" covers what it says.
+
+S3-9, the finding of the sixth review of section 3 (2026-10-30), was
+fixed on 2026-10-30: `TypeTheory/MonotoneBool` drops `bool_le` for
+`OrderTheory/PartialOrder.bool_rel`, the relation of
+`bool_partial_order`, whose hProp instance `ishprop_bool_rel` needs no
+`Funext`; `bool_le_andb`, `bool_le_orb` and `DeMorganBool.bool_le_negb`
+are `bool_rel_andb`, `bool_rel_orb` and `bool_rel_negb`; and
+`ismonobool_is_monotone_po` shows by conversion that `IsMonoBool f` is
+`is_monotone_po` for `depfun_partial_order` and `bool_partial_order`.
+`LatticeTerm` and `DeMorganBool` import `PartialOrder`. Statements
+unchanged up to the order on `Bool`.
 
 S1-12, the finding of the sixth review of section 1 (2026-10-29), was
 fixed on 2026-10-29: `Measure/IntervalApprox.interval_union I N` is

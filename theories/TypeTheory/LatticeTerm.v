@@ -25,12 +25,13 @@
 
     Layer: TypeTheory.
     Dependencies: MonotoneBool, DedekindCube; Categories Category;
-    Hierarchy FinSets; HoTT Basics, Types.
+    OrderTheory PartialOrder; Hierarchy FinSets; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets.
+From Quince.OrderTheory Require Import PartialOrder.
 From Quince.Categories Require Import Category.
 From Quince.TypeTheory Require Import MonotoneBool DedekindCube.
 
@@ -114,8 +115,8 @@ Proof. apply path_mono_bool. exact (lt_eval_bind_pt σ t). Qed.
 (** Set the last name to [b]. *)
 Definition mbf_restrict {n : nat} (f : mono_bool (S n)) (b : Bool) : mono_bool n
   := (fun w => f.1 (bvec_snoc w b);
-      fun w w' h => f.2 _ _ (fun i => match i return bool_le (bvec_snoc w b i) (bvec_snoc w' b i)
-                                    with inl j => h j | inr _ => idmap end)).
+      fun w w' h => f.2 _ _ (fun i => match i return bool_rel (bvec_snoc w b i) (bvec_snoc w' b i)
+                                    with inl j => h j | inr _ => po_refl bool_partial_order b end)).
 
 (** Shannon's expansion on the last name. *)
 Fixpoint mbf_nf (n : nat) : mono_bool n -> lat_term n
@@ -153,13 +154,13 @@ Section NormalForm.
       { intros w b. cbn [mbf_nf lt_eval mbf_join mbf_meet pr1].
         rewrite !lt_eval_bind_pt, !IH. cbn.
         pose proof (f.2 (bvec_snoc w false) (bvec_snoc w true)
-          (fun i => match i return bool_le (bvec_snoc w false i) (bvec_snoc w true i) with
-                    | inl j => idmap | inr _ => fun _ => idpath end)) as mono.
+          (fun i => match i return bool_rel (bvec_snoc w false i) (bvec_snoc w true i) with
+                    | inl j => po_refl bool_partial_order (w j) | inr _ => tt end)) as mono.
         revert mono. destruct b; cbn.
         all: change (fun i : Fin n => w i) with w.
         all: destruct (f.1 (bvec_snoc w false)), (f.1 (bvec_snoc w true)); intro mono;
           try reflexivity.
-        destruct (false_ne_true (mono idpath)). }
+        destruct mono. }
       exact (ap (lt_eval (mbf_nf n.+1 f)).1 (bvec_snoc_eta v)^ @ step _ _
              @ ap f.1 (bvec_snoc_eta v)).
   Qed.
