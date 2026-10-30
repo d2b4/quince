@@ -4,7 +4,9 @@
     along [σ], and [KP] restricted along [σ⁺ : Δ, φσ → Γ, φ] and carried
     along [Aι[σ⁺] = (Aσ)ι]. Along a line [x] of [Δ] both are [K]'s
     composite along [σ ∘ x], their tubes extended on [∀z. φ] by [KP]'s
-    composites along the same lines of [Γ, φ].
+    composites along the same lines of [Γ, φ]. A transport along a
+    path of types moves inside [kan_subst] ([kan_subst_transport]) and
+    [kan_adjust] ([kan_adjust_transport]).
 
     Original, following Angiuli, Brunerie, Coquand, Harper, Hou and
     Licata, "Syntax and models of Cartesian cubical type theory", MSCS
@@ -85,6 +87,21 @@ Section KanAdjustSubst.
       = kan_subst (rmor σ φ) _ KP
     := transport_Vp KanStr _ _.
 
+  (** [kan_subst] along a path of types. *)
+  Lemma kan_subst_transport {Γ Δ : Psh} (σ : NatTrans Δ Γ) {B1 B2 : Ty Γ} (e : B1 = B2)
+    (K : KanStr B1)
+    : kan_subst σ B2 (transport KanStr e K)
+      = transport KanStr (ap (psh_ty_mor U El cart_cube σ) e) (kan_subst σ B1 K).
+  Proof. destruct e. reflexivity. Qed.
+
+  (** [kan_adjust] along a path of types. *)
+  Lemma kan_adjust_transport {Δ : Psh} (ψ : NatTrans Δ cof_psh) {B1 B2 : Ty Δ} (e : B1 = B2)
+    (K : KanStr B1) (KP : KanStr (psh_ty_mor U El cart_cube (incl Δ ψ) B1))
+    : transport KanStr e (kan_adjust ψ K KP)
+      = kan_adjust ψ (transport KanStr e K)
+          (transport KanStr (ap (psh_ty_mor U El cart_cube (incl Δ ψ)) e) KP).
+  Proof. destruct e. reflexivity. Qed.
+
   (** * 2. The adjusted structure along a substitution *)
 
   Theorem kan_adjust_subst_along {Γ Δ : Psh} (σ : NatTrans Δ Γ) (φ : NatTrans Γ cof_psh)
@@ -143,3 +160,5 @@ End KanAdjustSubst.
 
 Arguments kan_restr_subst {_ U El cofc El_cofc Γ Δ} σ φ {A} KP.
 Arguments kan_adjust_subst_along {_ U El cofc El_cofc Γ Δ} σ φ {A} K KP.
+Arguments kan_subst_transport {_ U El Γ Δ} σ {B1 B2} e K.
+Arguments kan_adjust_transport {_ U El cofc El_cofc Δ} ψ {B1 B2} e K KP.

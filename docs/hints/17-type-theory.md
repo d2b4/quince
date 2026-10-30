@@ -1142,6 +1142,16 @@ with `glue_kan_subst`, and carry `kan_adjust` along the path of types
 `GlueAligned.glue_kan_restr w KT` along `σ`, compared with
 `kan_restr_subst` of it: no lemma states that yet.
 
+**(d5f2c) landed** as `TypeTheory/GlueAlignedSubst`
+(`glue_kan_restr_subst`, `glue_kan_aligned_subst`), with
+`KanAdjustSubst.kan_subst_transport` and `kan_adjust_transport`
+(`destruct` on the path of types). No generalised path was needed:
+`glue_kan_restr_subst` compares two transports of `KT[σ⁺]` between the
+same types, and `path_ishprop` makes the paths equal, `Ty` being a set
+(`PresheafTypes.ishset_codepsh`). For (d5f3), `glue_kan_aligned_subst`
+gives the Kan structure on `ucomp_glue` restricted along `h` once its
+`w`, `E` and `KT` restricted along `h` are shown to be those of the
+restricted problem; that comparison is the part no lemma states yet.
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et
