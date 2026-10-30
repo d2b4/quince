@@ -863,6 +863,13 @@ interpretation, substitution lemma, soundness; (d) term model,
 completeness, Heyting algebras as thin CCCs. (a) is a port of three
 existing files and is the largest.
 
+**Landed** (2026-10-30): (a), as `Logic/ProductLambda` and
+`ProductLambdaSubst`, named as proposed above except that renamings are
+`PRen` and the weakening renaming `pwk_ren`; `pwk t` is
+`pren t (pwk_ren Γ A'')`. Beyond the proposal: `psubst_pwk` and
+`pinst_pwk`. The embedding of section 17's calculus, `ptype_of_stype`
+and `ptm_of_ltm`, moves to (b) with `pconv_of_lconv`.
+
 **Checked against.** Abramsky and Tzevelekos, arXiv 1102.1313v1,
 pp. 66–73, text, p. 70 rendered; Lambek and Scott not read (closed);
 the statements typechecked at `05b6a89`.
