@@ -89,6 +89,12 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Notations
 
+- 2026-10-30: under `hierarchy_scope`, `n / b` and `n.+1` in a tactic
+  or in a statement over `R` read as the field's division and as
+  `trunc_index`'s successor ("Could not find an instance ... Inv nat",
+  "has type trunc_index"). Write `(n.+1 / b)%nat` in `set` and
+  `assert`, and `S n` in a hypothesis such as `T (S n) = a * T (S n /
+  b)%nat + g (S n)` (`Complexity/DivideConquer`).
 - 2026-10-29: an abbreviation `Local Notation f := (M.f U0 El0)`, used
   to call a split-off file's declarations without their section
   arguments, works applied (`f x xn ...`, implicit arguments still
@@ -947,6 +953,10 @@ entry when the tool is fixed so that the trap is gone.
   built with `-noinit`); `set (ab := t) in h` and work with `fst ab`,
   `snd ab`, or keep the path by hand (2026-10-22,
   `NumberTheory/Thue`).
+- `destruct (p : n = 0)`, with `p` from `path_zero_leq_zero_r`, replaces
+  every `0` in the goal by `n`, not `n` by `0`; destruct `n` itself
+  first, and refute the successor case with `not_lt_zero_r`
+  (2026-10-30, `Complexity/DivideConquer`).
 - A `Fixpoint` whose branch names its recursive call more than once
   (`if dec (f k ...) then S (f k) else f k`) makes an `idpath` Example
   exponential: conversion unfolds each copy. Pass the call once to a

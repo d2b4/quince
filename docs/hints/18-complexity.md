@@ -179,7 +179,8 @@ leaves a `Logic.and` of `Req` disequalities, each closed by
 `Ring.Rinv_l_left`. Both files compile in a few seconds. For (b), route
 steps 6–7.
 
-**(b) landed** on 2026-10-30 as `Complexity/GrowthScale`, with
+**(b) landed** on 2026-10-30 as `Complexity/GrowthScale` and
+`PolyBound` (split off for length), with
 `big_o_little_o_trans`, `little_o_big_o_trans` and `little_o_scal`
 added to `AsymptoticSmall`, through which every growth fact goes: `ln`
 is `O(n^(ε/2))`, and `n^k` is `o(n^(k+1))` with `n^(k+1) = O(aⁿ)` by
@@ -354,7 +355,8 @@ End Linear.
   invertibility from section 11 and is not in the lemmas above.
 
 **Split.** (a) master theorem cases 1–3 with the floor, steps 1–5, one
-or two batches (unfolding and case 3, then cases 1 and 2).
+or two batches (unfolding and case 3, then cases 1 and 2). The map
+splits it as (a1) steps 1–3, (a2) case 3, (a3) cases 1 and 2.
 (b) linear recurrences, step 7, one batch. (c) Akra–Bazzi, step 6, far,
 after section 5's integration and the IVT are in use here.
 
@@ -363,6 +365,20 @@ after section 5's integration and the IVT are in use here.
 (1996), pp. 2–6 (text, and the rendered p. 3); Eberl, AFP
 `Akra_Bazzi`, sections 4–5 (text); CLRS chapter 4 and Eberl (2017) not
 read. The statements typechecked at `05b6a89`.
+
+**(a1) landed** on 2026-10-30 as `Complexity/DivideConquer`:
+`digits b n` by fuel (`digits_fuel_enough`, `digits_div`),
+`digits_pow_bounds` stated for `n.+1` with `L - 1` written as
+`digits b (n.+1 / b)`, `INR_nat_pow`, `master_unfold`, `crit_exp`,
+`pow_digits_exp` (`a^L = n^e exp (s ln a)` with `s ∈ [0, 1]`) and
+`pow_digits_theta`; `nat_div_lt_self` (`n / b < n`) is there too. The
+kernel's `Spaces.Nat.Division` is above the kernel line: import
+`Combinatorics/NatDivMod`, `NatDivModLaws`, `NatDivModCancel`, which
+carry the same names (`nat_div_div_l`, `nat_leq_mul_div_l`,
+`nat_div_mod_spec`). For (a2), case 3 starts from `master_unfold`: the
+`j = 0` term gives `T ≥ g` for `n ≥ 1`, and `pow_digits_theta` with
+`n^e = o(n^(e+ε))` (`power_little_o`) and `big_o_little_o_trans`
+absorbs the first term.
 
 ## Cost semantics and amortisation
 
