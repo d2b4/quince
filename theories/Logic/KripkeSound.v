@@ -122,12 +122,14 @@ Section Soundness.
       intros [y | []].
       + exact (kdom_map_id w _ (ρ y)).
       + reflexivity.
-    - refine (tr (keval K t ρ; _)).
+    - refine (tr (inr (tr (keval K t ρ; _)))).
       refine (kforce_ext K φ w _ _ _ (fst (kforce_fsubst K φ _ w ρ) (IH w ρ c))).
       intros [y | []]; reflexivity.
-    - refine (Trunc_rec _ (IH1 w ρ c)). intros [a e].
+    - refine (Trunc_rec _ (IH1 w ρ c)). intros [b | e].
+      { exact (hK _ ψ w ρ b). }
+      refine (Trunc_rec _ e). intros [a e'].
       exact (fst (kforce_fsubst K ψ _ w _)
-               (IH2 w _ (kforce_ctx_cons e (kforce_ctx_shift a c)))).
+               (IH2 w _ (kforce_ctx_cons e' (kforce_ctx_shift a c)))).
     - contradiction (transport (fun m => match m with intu => Unit | clas => Empty end) p tt).
   Qed.
 

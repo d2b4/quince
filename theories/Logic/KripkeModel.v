@@ -9,7 +9,11 @@
     [ρ : Fin m -> kdom K w]. An implication and a universal quantifier
     quantify over later worlds, the quantifier also over the later
     world's domain; a disjunction and an existential quantifier are
-    truncated, so that forcing is a proposition. Forcing is monotone
+    truncated, so that forcing is a proposition. An existential is also
+    forced at a world that forces [⊥], whose domain may be empty, so
+    that such a world of an exploding model forces every formula (the
+    universal model of [Logic/UniversalModel] needs this at scope 0).
+    Forcing is monotone
     along the order and depends on a substitution only through the
     values of its terms.
 
@@ -105,7 +109,8 @@ Section Forcing.
        | @forr _ _ φ ψ => fun w ρ => hor (kforce φ w ρ) (kforce ψ w ρ)
        | @fall _ _ φ => fun w ρ => forall (v : W) (h : w ≤ v) (d : kdom K v),
            kforce φ v (kenv_cons (fun x => kdom_map K h (ρ x)) d)
-       | @fex _ _ φ => fun w ρ => hexists (fun d : kdom K w => kforce φ w (kenv_cons ρ d))
+       | @fex _ _ φ => fun w ρ =>
+           hor (kbot K w) (hexists (fun d : kdom K w => kforce φ w (kenv_cons ρ d)))
        end.
 
   Example kforce_fand {m : nat} (φ ψ : form Sg m) (w : W) (ρ : Fin m -> kdom K w)
@@ -173,8 +178,8 @@ Section Forcing.
       intros [y | []].
       + exact (kdom_map_comp w v u h g (ρ y))^.
       + reflexivity.
-    - refine (Trunc_functor (-1) _). intros [d p].
-      exists (kdom_map K h d).
+    - refine (Trunc_functor (-1) (functor_sum (kbot_mono _ _ h) (Trunc_functor (-1) _))).
+      intros [d p]. exists (kdom_map K h d).
       refine (kforce_ext φ v _ _ _ (IH _ _ h _ p)).
       intros [y | []]; reflexivity.
   Qed.
@@ -236,7 +241,8 @@ Section Forcing.
       split; intros f v h d.
       + exact (kforce_ext φ v _ _ (e v h d) (fst (IH _ _ v _) (f v h d))).
       + exact (snd (IH _ _ v _) (kforce_ext φ v _ _ (fun x => (e v h d x)^) (f v h d))).
-    - split; refine (Trunc_functor (-1) _); intros [d p]; exists d.
+    - split; refine (Trunc_functor (-1) (functor_sum idmap (Trunc_functor (-1) _)));
+        intros [d p]; exists d.
       + exact (kforce_ext φ w _ _ (keval_lift_sub σ ρ d) (fst (IH _ _ w _) p)).
       + exact (snd (IH _ _ w _) (kforce_ext φ w _ _ (fun x => (keval_lift_sub σ ρ d x)^) p)).
   Qed.

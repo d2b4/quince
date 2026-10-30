@@ -244,6 +244,21 @@ semantics (the sub-node called (d) under Obstacles).
 `kenv_cons ρ d` extends an assignment by the new index 0;
 `kforce_ext` moves forcing along pointwise equal assignments.
 
+**Landed** (2026-10-30): (b), as `Logic/UniversalModel` and
+`KripkeComplete`. Departures from the plan below: `∃` is also forced
+at a world forcing `⊥` (`KripkeModel`), since the universal model's
+domain at scope 0 may be empty and must still explode; the assignment
+in reify and reflect is the substitution `σ` itself (evaluation in the
+universal model is substitution, `keval_umodel`), so there is no
+`uassign`; reflect's hypothesis is `Usable φ w σ`. The instance
+`iskripkemodel_umodel` is opaque, so its projections do not reduce:
+use `tlift_refl` and `tlift_tlift`, not `kdom_map_id` and
+`kdom_map_comp`, at the universal model. A world below another is
+built with `exist (fun p => ...) p (tr _)` (a cast `: w ≤ v` on a pair
+leaves `tr`'s index unsolved), or with `assert` when only `h.1 : leq
+n n` matters. Fact 49 (2), the minimal fragment for all models, is not
+in (b).
+
 **Statements.** Forster, Kirst and Wehr, arXiv 2006.04399v2, section
 3.4, pp. 17–20, for the `→, ∀, ⊥` fragment:
 
