@@ -1106,3 +1106,10 @@ entry when the tool is fixed so that the trap is gone.
   arbitrary maps into the universe, with every argument of
   `kan_fill_subst` given, the same step elaborates at once
   (`UnivCompMapSubst.kan_coe_decode_elv`, 2026-10-29).
+- `path_fill_line (fib_el_kan U0 El0) _ _ p _ _ _ _ _ _ pb pω …` after
+  two `path_fill_subst` steps failed to unify `pb`: its families are
+  record projections of `pfam_push`es whose naturality proofs differ
+  in form. Give the families explicitly, with the proofs the
+  `path_fill_subst` steps produce, `isnaturalel_restrict (cube_wk n)
+  (isnaturalel_push σ xn)` rather than `isnaturalel_push σ
+  (isnaturalel_restrict _ xn)` (2026-10-29, `TypeTheory/CoeExtDecode`).

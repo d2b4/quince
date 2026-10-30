@@ -1188,6 +1188,26 @@ values through `elv_sub_el`, `eqv_el_map_path`, `elv_eqv_el_transport`,
 `path_fill` of decoded types, so compare them along `h` by
 `KanFillSubst.id_ext_subst`, `path_fill_subst` and the `_line` lemmas, as
 that proof does, with `ucomp_coe_subst`'s path of lines.
+**(d5f3c) split, and (d5f3c1) landed** as `TypeTheory/CoeExtDecode`
+(`coe_ext_decode_elv`, with `decode_cl_genel`, `decode_cl_end`,
+`sq_tube_decode_elv`, `sq_cap_decode_elv`, `path_fill_cl_decode_elv`).
+`ucomp_str_l`'s fields are `coe_ext` and `coe_fib_path` of the line
+`cube_line φ`, three and more nested fillers, so (d5f3c) became (c1)
+`coe_ext`, (c2) `coe_fib_path` and (c3) the join along `h`. The
+hypotheses are on the line's points under the two maps (`pc`, at
+`cl_at` of the line's points) and on the ends (`pr`, `pr'`), so the
+restricted problem's line meets them through `ucomp_coe_subst`'s path
+`pfam_ap … (cube_lift_comp f h)`. Each subgoal of `kan_fill_elv` went
+into its own lemma: in the main proof a failed step printed some 8k
+tokens of context. Give `path_fill_line` its families explicitly, with
+the naturality proofs `kan_fill_subst`/`path_fill_subst` produce
+(`isnaturalel_restrict _ (isnaturalel_push σ xn)`, not
+`isnaturalel_push σ (isnaturalel_restrict _ xn)`); left to unification
+`pb` does not match. For (d5f3c2): `CoeFibrePath.coe_fib_path` is
+`coe_fib_comp` read at the end `ρ'`; compare it as `coe_ext_value` was
+compared here, then (d5f3c3) cases on `φh` and `rh = r'h` as
+`ucomp_map_subst_at` does, through `join_el_l`/`join_el_r` and
+`elv_glue_eqv_subst_el`.
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et
