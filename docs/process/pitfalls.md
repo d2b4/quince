@@ -1066,3 +1066,10 @@ entry when the tool is fixed so that the trap is gone.
   code family); leave them as named holes (`?[pb]`) and fill each after
   the `refine` with `exact` of a term `pose`d beforehand, which then
   checks by conversion (2026-10-29, `TypeTheory/UnivCompEquiv`).
+- To read a path `P : s = s'` of natural transformations between
+  presheaves on `cart_cube` at an object `m` and a point `z`, `ap (fun
+  s => nt_component s m) P` fails: the component is a `hom` of
+  `hset_precategory`, not a function, and unification takes the
+  category as `cart_cube` rather than `opposite cart_cube`. Use `ap10
+  (apD10 (ap (@nt_component _ _ _ _) P) m) z` (2026-10-29,
+  `TypeTheory/UnivCompCap`).
