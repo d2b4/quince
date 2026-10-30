@@ -1113,3 +1113,8 @@ entry when the tool is fixed so that the trap is gone.
   `path_fill_subst` steps produce, `isnaturalel_restrict (cube_wk n)
   (isnaturalel_push σ xn)` rather than `isnaturalel_push σ
   (isnaturalel_restrict _ xn)` (2026-10-29, `TypeTheory/CoeExtDecode`).
+- To read a path `p : T = T'` of natural transformations at a point,
+  annotate the binder: `ap (fun T : NatTrans X Y => T m w) p`. Without
+  it, `ap (fun T => T m) p` and `ap10` expect a path of functions and
+  fail on `@paths (NatTrans …)`; `components_of` is not a name here
+  (2026-10-29, `TypeTheory/UnivStrRSubst`).

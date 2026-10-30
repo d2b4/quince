@@ -1242,6 +1242,22 @@ along the inclusion), carried along `ucomp_ty_cap`, `cap_sub_r` and
 as `UnivCompEquiv.ucomp_strs_agree` does, with `cap_end_tm_subst`
 (d5f3a) for the points. (c3c) then reads `ucomp_equivstr` through
 `join_el_l`/`join_el_r` on each face and `elv_glue_eqv_subst_el`.
+**(d5f3c3b) landed** as `TypeTheory/IdDecodePush`
+(`path_fill_decode_push_elv`, `id_ext_decode_push_elv`) and
+`TypeTheory/UnivStrRSubst` (`ucomp_str_r_subst_el`, `_path`, in the
+statement shape of (c3a); `pa` is unused, since `id_ext` does not read
+`aa`). The decoded types are `σ*(c*El)` with `σ` the inclusion
+`psh_restrict_incl` and `c` the cap's code `cap_end_tm`, so
+`path_fill_subst` twice on each side reaches `fib_el_kan`, where
+`path_fill_line` needs only `c (σ z') = c' (σ' z)`
+(`cap_end_incl_subst`, from `cap_end_tm_subst` and `pz`). Read a path
+of natural transformations at a point with
+`ap (fun T : NatTrans _ _ => T m w)`: without the annotation `ap`
+expects a path of functions. Again the comparison is stated over
+variable inputs first (`id_ext_cap_end_subst`,
+`path_fill_cap_end_subst`), with `eqv_el` of `id_equivstr` in the
+conclusion, so that `refine` against the carried inputs unifies at
+once; the file builds in 3 s. (c3c) is next.
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et
