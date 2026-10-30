@@ -885,6 +885,11 @@ entry when the tool is fixed so that the trap is gone.
   quotient (both are truncations); revert them, or the quotient
   induction after it, before stripping a `merely` hypothesis
   (2026-10-20).
+- `strip_truncations` fails with "Failed to progress" when the goal is
+  a dependent product of truncations, such as `little_o f g` (`forall
+  eps, 0 < eps -> eventually _`), rather than a truncation itself:
+  `intros eps he` first, then strip (2026-10-30,
+  `Complexity/GrowthScale`).
 - `refine (lemma _ _ a idpath)` for a transport lemma whose path is a
   large term (from `path_codepsh` or `path_nattrans`) fails to unify,
   while `match goal with |- (transport _ ?p ?N).1 a = _ => exact (lemma

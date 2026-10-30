@@ -179,6 +179,20 @@ leaves a `Logic.and` of `Req` disequalities, each closed by
 `Ring.Rinv_l_left`. Both files compile in a few seconds. For (b), route
 steps 6–7.
 
+**(b) landed** on 2026-10-30 as `Complexity/GrowthScale`, with
+`big_o_little_o_trans`, `little_o_big_o_trans` and `little_o_scal`
+added to `AsymptoticSmall`, through which every growth fact goes: `ln`
+is `O(n^(ε/2))`, and `n^k` is `o(n^(k+1))` with `n^(k+1) = O(aⁿ)` by
+`exp_ge_pow`. `power_little_o` needs no `0 ≤ a`, and
+`log_little_o_power` no `a > 1`. Polynomial bounds pass through
+`poly_bounded_offset` (`f n ≤ b + c n^d` everywhere, `b` from
+`max_below`), as Balbach's proof does. Pitfalls met: `strip_truncations`
+fails with "Failed to progress" when the goal is `little_o`, a product
+of truncations rather than one, so introduce `eps` first; `cbn` unfolds
+`pow x (S k)` into `x * pow x k`; `INR 1 = 1` is `cbn; ring_paths`;
+`Rle_of_eq` takes both sides explicitly. The file compiles in a few
+seconds.
+
 ## Recurrences
 
 **Statements.**

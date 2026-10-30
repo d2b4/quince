@@ -4,11 +4,13 @@
     ≤ |g| / 2]. For [f g : nat -> nat], [big_o_nat] is [big_o] through
     [INR], and it agrees with the form with a constant in [nat] and no
     absolute values: [f n ≤ c g n] eventually. When [g] is never zero,
-    [f = o(g)] says exactly that [f / g] tends to [0].
+    [f = o(g)] says exactly that [f / g] tends to [0]. [O] then [o],
+    or [o] then [O], gives [o], so a multiple of [o(g)] is [o(g)].
 
     Original, following Lehman, Leighton and Meyer, "Mathematics for
     Computer Science" (revised 2018-06-06), section 14.7: Definition
-    14.7.1 ([f = o(g)] iff [lim f(x)/g(x) = 0], page 630), Lemma 14.7.7
+    14.7.1 ([f = o(g)] iff [lim f(x)/g(x) = 0], page 630), Lemma 14.7.2
+    ((14.29), [c · f = o(g)], read in the rendered page 630), Lemma 14.7.7
     ([o] implies [O], page 631) and Lemma 14.7.8 ("If [f = o(g)], then
     it is not true that [g = O(f)]", read in the rendered page 632); and
     Balbach, "The Cook-Levin theorem" (Archive of Formal Proofs, release
@@ -19,6 +21,7 @@
     1. Little [o] against big [O]
     2. The form over [nat]
     3. Little [o] as a limit
+    4. Little [o] and big [O] in sequence
 
     Layer: Complexity.
     Dependencies: Complexity Asymptotic; Topology FilterConstructions;
@@ -149,3 +152,44 @@ Proof.
     rewrite <- (ev n).
     exact (Rmult_le_compat_r _ _ _ (Rabs_pos _) (Rlt_le_incl _ _ (e n hn))).
 Qed.
+
+(** * 4. Little [o] and big [O] in sequence *)
+
+(** [f = O(g)] and [g = o(h)] give [f = o(h)]: run [g = o(h)] at
+    [ε / (c + 1)]. *)
+Lemma big_o_little_o_trans (f g h : nat -> R) : big_o f g -> little_o g h -> little_o f h.
+Proof.
+  intros b l eps he. pose proof (big_o_abs_const f g b) as a. clear b. strip_truncations.
+  destruct a as [c [hc e]].
+  assert (hd : 0 < c + 1) by linarith.
+  assert (hed : 0 < eps * / (c + 1)) by exact (Rmult_lt_0_compat _ _ he (Rinv_pos _ hd)).
+  assert (r : (c + 1) * (eps * / (c + 1)) = eps).
+  { field_paths. exact (Rlt_Req_neq' _ hd). }
+  refine (eventually_map2 _ _ _ (fun n h1 h2 => _) e (l _ hed)); cbn in h1, h2 |- *.
+  refine (Rle_trans _ _ _ h1 _).
+  refine (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ (Rabs_pos _) (_ : c ≤ c + 1)) _); [linarith |].
+  refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hd) h2) _).
+  rewrite Rmult_assoc, r. exact (Rle_refl _).
+Qed.
+
+(** [f = o(g)] and [g = O(h)] give [f = o(h)]. *)
+Lemma little_o_big_o_trans (f g h : nat -> R) : little_o f g -> big_o g h -> little_o f h.
+Proof.
+  intros l b eps he. pose proof (big_o_abs_const g h b) as a. clear b. strip_truncations.
+  destruct a as [c [hc e]].
+  assert (hd : 0 < c + 1) by linarith.
+  assert (hed : 0 < eps * / (c + 1)) by exact (Rmult_lt_0_compat _ _ he (Rinv_pos _ hd)).
+  assert (r : eps * / (c + 1) * (c + 1) = eps).
+  { field_paths. exact (Rlt_Req_neq' _ hd). }
+  refine (eventually_map2 _ _ _ (fun n h1 h2 => _) (l _ hed) e); cbn in h1, h2 |- *.
+  refine (Rle_trans _ _ _ h1 _).
+  refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hed) h2) _).
+  refine (Rle_trans _ _ _ (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ hed)
+                             (Rmult_le_compat_r _ _ _ (Rabs_pos _) (_ : c ≤ c + 1))) _);
+    [linarith |].
+  rewrite Rmult_assoc, r. exact (Rle_refl _).
+Qed.
+
+(** A multiple of [o(g)] is [o(g)] (Lemma 14.7.2, (14.29)). *)
+Lemma little_o_scal (c : R) (f g : nat -> R) : little_o f g -> little_o (fun n => c * f n) g.
+Proof. exact (big_o_little_o_trans _ _ _ (big_o_scal_l c f)). Qed.
