@@ -373,6 +373,10 @@ entry when the tool is fixed so that the trap is gone.
   so a file of them hangs. The same statements with `{Γ} {φ} {T}` as
   binders of each declaration take 0.02 s. Declare `T` per declaration
   (`PresheafGlueFibre`, 2026-10-29). The cause was not found.
+  The same held for maps `w1 : CpshMap (sub_l T) (sub_l Y)` over `y c,
+  S ∨ S'` declared in one `Context` with `T`, `Y`: `join_at` took 56 s
+  there and 4 s with `T Y w1 w2` as binders (2026-10-29,
+  `TypeTheory/CpshMapJoin`).
 - `PresheafGlueFibre`'s declarations carry 36 universe variables. A
   composite path given whole by `exact (p @ ap _ q @ r^)` failed in
   `glue_mor_at` on universe instances of `cpsh_mor` and `gp_t`; the same

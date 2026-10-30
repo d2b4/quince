@@ -1006,6 +1006,30 @@ structures) over `Γ, φ ∨ ψ` from maps on `Γ, φ` and `Γ, ψ` (via
 `coe_map_same_at`, read through the transports. In `cart_cube`'s
 opposite, `intros m k g` gives `g : hom m k` there; `change (hom (A
 := cart_cube) k m) in g` before using `assoc` on it.
+**(d5d2) landed** the same day as `TypeTheory/CpshMapJoin`
+(`restr_l`, `restr_r`, `MapsAgree`, `join_at`, `elv_join_l`/`_r`,
+`join_natural`, `cpshmap_join`, with `tr_map`, `cpshmap_transport` and
+`elv_cpshmap_transport`) and `TypeTheory/UnivCompMap` (`ucomp_map_l`,
+coercion carried by `cpshmap_transport` along `ucomp_ty_tube` and
+`tube_end_ty_cap @ cap_sub_l^`; `ucomp_map_r`, `cpshmap_id` along
+`ucomp_ty_cap`; `ucomp_maps_agree` by `coe_map_same_at` at `(m;
+cof_point φ f p)` with `(fst (ds_holds_eq r r' f) p')^`; `ucomp_map :
+PshPartialMap (ds_cof (ds_or φ ψ)) ucomp_ty cap_end_ty`;
+`ucomp_map_tube`, `ucomp_map_cap`). Values are compared by `elv`, so
+every transport between points over the same map, or along a path of
+types, drops out (`elv_transport`, `elv_transport_ty`). For (d5d3):
+`EquivStr` depends only on `X`, `Y`, `w`, so `coe_equivstr` and
+`id_equivstr` (with `kan_subst (incl ψ) cap_end_kan` for `KZ`) carry
+along the same paths by `transport`, as `cpshmap_transport` does. What
+is left is a join of equivalence structures over `y c, S ∨ S'`: at a
+natural `x : GenEl (cube k)` take the first where `S` holds at `x id`
+(then everywhere on `x`), else the second; the uniformity fields,
+between a point where `S` fails and a restriction where it holds, need
+the two structures' `eqv_el` and `eqv_path` values to agree where both
+hold, which is (d5b)'s `coe_ext_same` and `coe_fib_path_same`. Declare
+the types and maps of a join as binders of each declaration, not by
+section `Context`: `join_at` under a `Context` of `T`, `Y`, `w1`, `w2`
+took 56 s, as binders 4 s.
 
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
