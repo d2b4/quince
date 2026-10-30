@@ -1525,3 +1525,23 @@ For (f2c), the composite in `A` takes `ue_tube` on `φ` and `ω` on `ψ`,
 which agree where both hold by `ue_tube_ω`; `GlueIcom` and `GlueWeak`
 are the pattern for a constant `ω`, with `ge_tube_g` there in place of
 `ue_tube_ω`.
+
+**(f2c) landed** as `TypeTheory/UnglueEquivFill` (`uf_tube`,
+`uf_fill`, `uf_path`, `uf_base`, `uf_path_base`, `uf_path_end`,
+`uf_path_β`, `uf_path_ω`, `uf_base_t`, `uf_base_g`) and
+`TypeTheory/UnglueEquivGlue` (`ug_eq`, `ug_glue`, `ug_unglue`,
+`ug_glue_t`, `ug_glue_g`, `ug_fibre_path`). `ã` is not a separate
+`kan_comp`: it is `cap_read` of `kan_fill`'s value at `z = 0`, so
+`uf_path_base` (`α̃` at `z = 0` is `ã`) is `elv_transport` and
+`elv_pfam` along `KanCoe.cap_face_factor`, with no comparison of the
+composite and the fill. The cap is `GlueWeakBase.wg_cap b`, and
+`uf_agree` is `pagree_join` of the two fibre paths' `snd`.
+`UnglueEquivGlue` is `GlueWeak` with `uf_base` for `wg_base` and
+`ue_t_g` for `gt`. For (f2d), the `EquivStr` record's fields are
+`ug_glue`, `uf_path`, `ug_glue_g`, `uf_path_ω`, `ug_fibre_path` and two
+uniformity laws: `uf_path`'s from `KanFillValue.kan_fill_restrict_elv`
+(the line `wk (x h)` is not `(wk x)` along `cube_lift h` by
+conversion), with the tube's values by `pfam_join_elv` and
+`ue_tube_uniform`, as in `GlueWeakBase.wg_base_uniform`; `uf_base`'s
+from that by `cap_read_uniform`; `ug_glue`'s as
+`GlueWeak.weak_glue_uniform` with `ue_t_uniform`.
