@@ -1118,3 +1118,12 @@ entry when the tool is fixed so that the trap is gone.
   it, `ap (fun T => T m) p` and `ap10` expect a path of functions and
   fail on `@paths (NatTrans …)`; `components_of` is not a name here
   (2026-10-29, `TypeTheory/UnivStrRSubst`).
+- `refine (L … _ _ …)^`, where `L`'s conclusion reads a structure `E`
+  at a pushed line, against a goal `eqv_el (eqv_subst σ E) x …` whose
+  inputs are carried along a path of types, ran past 190 s: the
+  unifier must unfold `eqv_subst` and `pfam_pull` with evars for the
+  inputs. State the `eqv_subst σ E` form as its own lemma over variable
+  inputs, giving the pushed inputs (`pfam_push σ _ xn b`,
+  `isfibrepath_push σ xn e`) explicitly; it checks at once, and the
+  holes then unify against the carried inputs (2026-10-29,
+  `TypeTheory/UnivGlueEqvSubst`).

@@ -1258,6 +1258,30 @@ variable inputs first (`id_ext_cap_end_subst`,
 `path_fill_cap_end_subst`), with `eqv_el` of `id_equivstr` in the
 conclusion, so that `refine` against the carried inputs unifies at
 once; the file builds in 3 s. (c3c) is next.
+**(d5f3c3c) landed** as `TypeTheory/UnivEquivStrSubst`
+(`ucomp_equivstr_subst_el`, `_path`: the two joined structures at `z`
+and `z'` with `(z' m g).1 = (z m g).1 h`) and
+`TypeTheory/UnivGlueEqvSubst` (`glue_ucomp_equivstr_subst_el`, `_path`:
+`glue_eqv_subst (yoneda_mor h)` of the original's structure at `x0`
+with `(x0 m g).1 = (z m g).1`, against the restricted problem's at
+`z`). Case on `ds_holds_or` at `z`'s centre; on the left the point
+under `h` holds `φ` by `transport (ds_holds φ) (pz _ _)^`, on the right
+first `transport` along `(ds_pull_eq r r' h)^`. `join_el_l`/`_r` take
+the agreement proof `ucomp_strs_agree` explicitly, `elv_sub_el`
+reaches `eqv_el` at `genel_l`/`genel_r`, and the (c3a)/(c3b) theorems
+take the carried inputs as `_`, their values read by `elv_pfam_line`
+and `elv_tube_line`. `isfibrepath_push σ xn e` takes only those three
+explicitly. Applying `ucomp_equivstr_subst_el` straight to the goal
+`glue_eqv_subst` leaves (after `eqv_el_map_path` and
+`elv_eqv_el_transport`) timed out at 190 s: the goal is `eqv_el
+(eqv_subst σ E) x0 …`, which must unfold to `E` at the pushed line. The
+same step stated over variable inputs (`eqv_subst_ucomp_equivstr_el`,
+any `σ` with `σ x0 = z h`) takes the pushed inputs explicitly and is
+instant; the glue theorems' `Qed` then takes about 9 s each, and the
+file 40 s. For (d5f3d): `UnivCompGlue.ucomp_code` is `fib_code` of
+`ucomp_glue` with its Kan structure `ucomp_glue_kan`, so along `h` it
+needs `ucomp_map_subst_at` (d5f3b) for the Glue map and these theorems
+for the structure, with (d5f2c) for the Kan structure.
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et

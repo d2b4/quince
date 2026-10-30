@@ -82,8 +82,7 @@ Section UnivStrRSubst.
 
   (** The identity's extension in the two caps' types, from inputs with
       the same values. *)
-  Lemma id_ext_cap_end_subst
-    (U0 : HSet) (El0 : U0 -> HSet)
+  Lemma id_ext_cap_end_subst (U0 : HSet) (El0 : U0 -> HSet)
     (cofc : Bool -> U0) (El_cofc : forall b : Bool, El0 (cofc b) <~> (b = true))
     (U : HSet) (El : U -> HSet) (uf : cart_cube -> U)
     (e_uf : forall c : cart_cube, El (uf c) <~> fib_ob U0 El0 c)
@@ -99,13 +98,15 @@ Section UnivStrRSubst.
     (bb : PFam _ z (ds_top (cube j))) (aa : PFam _ z χ)
     (ωω : Tube _ (genel_restrict (cube_wk j) z) χ)
     (ee : IsFibrePath (cpshmap_id
-             (psh_ty_mor U0 El0 cart_cube (psh_restrict_incl U0 El0 cofc El_cofc (y (cube k)) (ds_cof Sk))
+             (psh_ty_mor U0 El0 cart_cube
+                (psh_restrict_incl U0 El0 cofc El_cofc (y (cube k)) (ds_cof Sk))
                  (cap_end_ty U0 El0 U El uf e_uf (isnaturalel_restrict (cube_lift h) xn)
                     (dim_subst r h) (cap_restrict h b)))) bb aa ωω)
     (bb' : PFam _ z' (ds_top (cube j))) (aa' : PFam _ z' χ)
     (ωω' : Tube _ (genel_restrict (cube_wk j) z') χ)
     (ee' : IsFibrePath (cpshmap_id
-              (psh_ty_mor U0 El0 cart_cube (psh_restrict_incl U0 El0 cofc El_cofc (y (cube n)) (ds_cof Sn))
+              (psh_ty_mor U0 El0 cart_cube
+                 (psh_restrict_incl U0 El0 cofc El_cofc (y (cube n)) (ds_cof Sn))
                   (cap_end_ty U0 El0 U El uf e_uf xn r b))) bb' aa' ωω')
     (pb : forall m f q q', elv (bb.1 m f q) = elv (bb'.1 m f q'))
     (pω : forall m f q q', elv (ωω.1 m f q) = elv (ωω'.1 m f q'))
@@ -119,7 +120,8 @@ Section UnivStrRSubst.
               z zn χ bb aa ωω ee).1 m f u)
       = elv ((eqv_el (id_equivstr
                    (kan_subst (psh_restrict_incl U0 El0 cofc El_cofc (y (cube n)) (ds_cof Sn))
-                    (cap_end_ty U0 El0 U El uf e_uf xn r b) (cap_end_kan U0 El0 U El uf e_uf xn r b)))
+                    (cap_end_ty U0 El0 U El uf e_uf xn r b)
+                    (cap_end_kan U0 El0 U El uf e_uf xn r b)))
                 z' zn' χ bb' aa' ωω' ee').1 m f u').
   Proof.
     exact (id_ext_decode_push_elv U0 El0 _ _ _ _ zn' zn
@@ -129,8 +131,7 @@ Section UnivStrRSubst.
   Qed.
 
   (** The same for the filler. *)
-  Lemma path_fill_cap_end_subst
-    (U0 : HSet) (El0 : U0 -> HSet)
+  Lemma path_fill_cap_end_subst (U0 : HSet) (El0 : U0 -> HSet)
     (cofc : Bool -> U0) (El_cofc : forall b : Bool, El0 (cofc b) <~> (b = true))
     (U : HSet) (El : U -> HSet) (uf : cart_cube -> U)
     (e_uf : forall c : cart_cube, El (uf c) <~> fib_ob U0 El0 c)
@@ -146,17 +147,20 @@ Section UnivStrRSubst.
     (bb : PFam _ z (ds_top (cube j))) (aa : PFam _ z χ)
     (ωω : Tube _ (genel_restrict (cube_wk j) z) χ)
     (ee : IsFibrePath (cpshmap_id
-             (psh_ty_mor U0 El0 cart_cube (psh_restrict_incl U0 El0 cofc El_cofc (y (cube k)) (ds_cof Sk))
+             (psh_ty_mor U0 El0 cart_cube
+                (psh_restrict_incl U0 El0 cofc El_cofc (y (cube k)) (ds_cof Sk))
                  (cap_end_ty U0 El0 U El uf e_uf (isnaturalel_restrict (cube_lift h) xn)
                     (dim_subst r h) (cap_restrict h b)))) bb aa ωω)
     (bb' : PFam _ z' (ds_top (cube j))) (aa' : PFam _ z' χ)
     (ωω' : Tube _ (genel_restrict (cube_wk j) z') χ)
     (ee' : IsFibrePath (cpshmap_id
-              (psh_ty_mor U0 El0 cart_cube (psh_restrict_incl U0 El0 cofc El_cofc (y (cube n)) (ds_cof Sn))
+              (psh_ty_mor U0 El0 cart_cube
+                 (psh_restrict_incl U0 El0 cofc El_cofc (y (cube n)) (ds_cof Sn))
                   (cap_end_ty U0 El0 U El uf e_uf xn r b))) bb' aa' ωω')
     (pb : forall m f q q', elv (bb.1 m f q) = elv (bb'.1 m f q'))
     (pω : forall m f q q', elv (ωω.1 m f q) = elv (ωω'.1 m f q'))
-    (m : cart_cube) (f : hom m (cube (S j))) (u u' : ds_holds (ds_pull (ds_top (cube j)) (cube_wk j)) f)
+    (m : cart_cube) (f : hom m (cube (S j)))
+    (u u' : ds_holds (ds_pull (ds_top (cube j)) (cube_wk j)) f)
     : elv ((eqv_path (id_equivstr
                  (kan_subst (psh_restrict_incl U0 El0 cofc El_cofc (y (cube k)) (ds_cof Sk))
                   (cap_end_ty U0 El0 U El uf e_uf (isnaturalel_restrict (cube_lift h) xn)
@@ -166,7 +170,8 @@ Section UnivStrRSubst.
               z zn χ bb aa ωω ee).1 m f u)
       = elv ((eqv_path (id_equivstr
                    (kan_subst (psh_restrict_incl U0 El0 cofc El_cofc (y (cube n)) (ds_cof Sn))
-                    (cap_end_ty U0 El0 U El uf e_uf xn r b) (cap_end_kan U0 El0 U El uf e_uf xn r b)))
+                    (cap_end_ty U0 El0 U El uf e_uf xn r b)
+                    (cap_end_kan U0 El0 U El uf e_uf xn r b)))
                 z' zn' χ bb' aa' ωω' ee').1 m f u').
   Proof.
     exact (path_fill_decode_push_elv U0 El0 _ _ _ _ zn' zn
