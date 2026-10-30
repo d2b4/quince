@@ -34,7 +34,7 @@
     4. The substitution lemma
 
     Layer: Logic.
-    Dependencies: FinitePowers, RegularCategory, RegularSyntax, Syntax,
+    Dependencies: FinitePowers, ExtensionSquare, RegularCategory, RegularSyntax, Syntax,
     Subobject, SubobjectPullback, SubobjectExists, SubobjectStable;
     TypeTheory Binding, Substitution; Categories Category, Terminal;
     Hierarchy FinSets, Notations, Orders; HoTT Basics, Types.
@@ -46,7 +46,7 @@ From Quince.Hierarchy Require Import FinSets Notations Orders.
 From Quince.TypeTheory Require Import Binding Substitution.
 From Quince.Categories Require Import Category Terminal.
 From Quince.Logic Require Import Syntax RegularSyntax Subobject SubobjectPullback SubobjectImage
-  SubobjectExists SubobjectStable RegularCategory FinitePowers.
+  SubobjectExists SubobjectStable RegularCategory FinitePowers ExtensionSquare.
 
 Local Open Scope hierarchy_scope.
 

@@ -1328,3 +1328,8 @@ entry when the tool is fixed so that the trap is gone.
   an Example about its value does not hold by `idpath`. State it after a
   projection, through `pb_lift_pr1` and `ap10`, as `pbpair_hset` in
   `Logic/FinitePowers` does (2026-10-30).
+- Under `Local Open Scope hierarchy_scope`, `A * B` between types
+  elaborates to the hierarchy's `mult` and fails with an unresolved
+  `Mult Type` instance; write `prod A B`. A bare numeral argument there
+  may also not reduce a `match` on `nat`; write `2%nat`
+  (2026-10-30, `Logic/RegularSoundness`).
