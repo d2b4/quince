@@ -1127,3 +1127,9 @@ entry when the tool is fixed so that the trap is gone.
   `isfibrepath_push σ xn e`) explicitly; it checks at once, and the
   holes then unify against the carried inputs (2026-10-29,
   `TypeTheory/UnivGlueEqvSubst`).
+- `destruct pT` for `pT : (T; KT).1 = (T'; KT').1`, from
+  `(equiv_path_sigma _ _ _)^-1` of a path of pairs, fails with
+  "Abstracting over the terms … leads to a term … which is ill-typed":
+  the projection hides the variable `T'`. `simpl in pT` first, then
+  `destruct pT`, then `simpl` and `destruct` the second component
+  (2026-10-29, `TypeTheory/GlueAlignedPath`).

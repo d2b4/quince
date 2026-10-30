@@ -1154,7 +1154,8 @@ gives the Kan structure on `ucomp_glue` restricted along `h` once its
 restricted problem; that comparison is the part no lemma states yet.
 (d5f3) was split on 2026-10-29 into (d5f3a), the classifying maps
 along `h`; (d5f3b), `ucomp_map` along `h`; (d5f3c), `ucomp_equivstr`
-along `h`; (d5f3d), `ucomp_code` along `h` and `ucomp_cap` uniform;
+along `h`; (d5f3d), `ucomp_code` along `h` and `ucomp_cap` uniform
+(since split into (d5f3d1) and (d5f3d2));
 and (d5f3e), the universe's Kan structure. **(d5f3a) landed** as
 `TypeTheory/UnivCompTypeSubst` (`restr_along`, `ucomp_sieve_pull`,
 `ucomp_restr`, `ucomp_tm_subst`, `cap_end_tm_subst`,
@@ -1282,6 +1283,26 @@ file 40 s. For (d5f3d): `UnivCompGlue.ucomp_code` is `fib_code` of
 `ucomp_glue` with its Kan structure `ucomp_glue_kan`, so along `h` it
 needs `ucomp_map_subst_at` (d5f3b) for the Glue map and these theorems
 for the structure, with (d5f2c) for the Kan structure.
+**(d5f3d) split, and (d5f3d1) landed** as `TypeTheory/GlueAlignedPath`
+(`restr_cast`, `path_equivstr`, `glue_aligned_path`). The original's
+Glue data along `y h` (after `fib_code_subst`, `glue_ty_subst` and
+`glue_kan_aligned_subst`) lie over `nattrans_comp (y h) (ds_cof S)`,
+the restricted problem's over `ds_cof S'`; `glue_aligned_path` equates
+the two fibrant Glue types from a path `pφ` of cofibrations,
+`ty_subst FTy (restr_cast pφ)` of `(T, K_T)` against `(T', K_T')`,
+`(A, K) = (A', K')`, the maps' values at points with the same point
+of `Γ`, and the structures' values in the hypothesis shape of
+`glue_ucomp_equivstr_subst_el`/`_path`. Its proof is path induction:
+`destruct` a path of pairs only after `simpl` on its projections, or
+abstracting the second component is ill-typed. For (d5f3d2): `pφ` is
+`path_nattrans` of `ds_pull_comp` then `ap ds_cof (ucomp_sieve_pull …)`;
+`(T, K_T)` comes from `ucomp_decode_subst` once `nattrans_comp
+(restr_cast pφ) (rmor (y h) (ds_cof S))` is shown to be `ucomp_restr`
+(pointwise by `restr_cast_point` and `path_sigma_hprop`); `(A, K)` from
+`cap_end_decode_subst`; the maps from `ucomp_map_subst_at` at the points
+`cof_point`; the structures from `glue_ucomp_equivstr_subst_el`/`_path`.
+`ucomp_cap` along `h` then follows by `path_pfam`, `code_pfam`'s values
+and `cube_lift_wk`.
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et
