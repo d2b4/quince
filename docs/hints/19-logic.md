@@ -387,6 +387,16 @@ In this file a bare `0` in `(0; _)` reads as a `trunc_index`: write
   formulas at scope `S n`; completeness at scope 0 for possibly empty
   structures is a separate question, not in the paper.
 
+**Landed** (2026-10-30): (b4), as `Logic/SyntacticModel` and
+`TarskiComplete`. Validity there is `TValidE` (exploding) or `TValidSF`
+(standard), over structures with an inhabited domain that satisfy
+`IsClassicalFrag`, Peirce's law for `neg_fragment` only: Peirce's law
+for `∨` and `∃`, read as truncations, fails in a syntactic model
+constructively. Contexts and formulas are closed and in the fragment;
+the conclusions are `merely (nd clas (ctx_shift Γ) (fshift φ))`. For
+(c), open formulas, close them with Henkin constants and take `T` as
+the closed theory of the context.
+
 **Statements.** Forster, Kirst and Wehr, arXiv 2006.04399v2, section
 3.4, pp. 17–20, for the `→, ∀, ⊥` fragment:
 
