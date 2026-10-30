@@ -1,6 +1,7 @@
-# Original: analysis
+# Original: analysis and complexity
 
-Rows for the original files (no upstream proof) under `theories/Analysis/`.
+Rows for the original files (no upstream proof) under `theories/Analysis/`
+and `theories/Complexity/`.
 Their history is in `Original.md`; the conventions are in
 `docs/sources/ledger.md`.
 
@@ -142,6 +143,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/ExpBernsteinBound.v` | original over `Analysis/ExpSeries`, `GeometricSeries`, `AbsoluteSeries` and `TaylorPoly` [77] |
 | `theories/Analysis/BoundedOscillation.v` | original (a real function bounded above with values within `c` of each other takes them in some `[a, a + c]`, by the least upper bound; moved from `Probability/McDiarmidSharp` on 2026-10-28) |
 | `theories/Analysis/HalfPow.v` | original (the halving sequence `1 / 2^n`, its partial sums and the tolerances `eps / 2^(k+1)`; moved from `Topology/Dyadic` and `Measure/LebesgueOuter` on 2026-10-29, replacing `Measure/SigmaFiniteWeight`'s copy, fixing S12-10) |
+| `theories/Complexity/Asymptotic.v` | original; statements after Lehman, Leighton and Meyer (2018) [78] |
+| `theories/Complexity/AsymptoticSmall.v` | original; statements after Lehman, Leighton and Meyer (2018) and Balbach [79] |
 
 Notes:
 
@@ -222,3 +225,5 @@ Notes:
 75. (`tˣ (1 - t)ʸ` a primitive of `x b (x, y + 1) - y b (x + 1, y)` tending to `0` at `0`, so `x h (x, y + 1) - y h (x + 1, y) = 2^(-x) 2^(-y)` for each head `h`, whose boundary terms cancel in `x B (x, y + 1) = y B (x + 1, y)`; with `B (x, y) = B (x + 1, y) + B (x, y + 1)` this gives `B (x + 1, y) = x / (x + y) · B (x, y)`; `B (1, y) = 1 / y` from a primitive continuous at `0`; Artin, *The Gamma Function* (transl. Butler, 1964), p. 18, who integrates by parts once; 2026-10-23)
 76. (`B (x, y)` log-convex in `x`, each head's integrand the exponential of an affine function of `x`, by the convexity of `exp` as for `Γ`; `x ↦ B (x, y) Γ (x + y) / Γ y` positive, log-convex, `1` at `1` and `f (x + 1) = x f x`, so `Γ` by Bohr–Mollerup, giving `B (x, y) = Γ x Γ y / Γ (x + y)`, and `B (1/2, 1/2) = π`; Artin, *The Gamma Function* (transl. Butler, 1964), eq. (2.13), p. 19, and Theorem 1.9, p. 10, as read for the hint; 2026-10-23)
 77. (`k! ≥ 2 · 3^(k-2)` for `k ≥ 2`; `e^z ≤ 1 + z + (z²/2) / (1 - |z|/3)` for `|z| < 3`, the tail of the series of `exp` from `k = 2` against the geometric series in `|z|/3`; Vershynin, *High-Dimensional Probability*, 1st ed. (2018; the author's PDF of 2024-05-20), the hint to Exercise 2.8.5, p. 38; 2026-10-23)
+78. (Lehman, Leighton and Meyer, *Mathematics for Computer Science*, revised 2018-06-06, section 14.7, Definitions 14.7.9, 14.7.13 and 14.7.15, read in the rendered page 632 on 2026-10-30; CC BY-SA, statements only, no proof text.) `big_o f g` is eventually `|f n| ≤ c |g n|` over section 12's `eventually`, with absolute values on both sides so that it is a preorder with no sign hypothesis; `big_omega`, `big_theta` and `little_o` follow, with closure under multiples, sums, products, maxima and inner composition.
+79. (The same, Definition 14.7.1, p. 630, and Lemmas 14.7.7 and 14.7.8, p. 632, the latter read in the rendered page; Balbach, *The Cook-Levin theorem*, Archive of Formal Proofs, release 2026-02-06, section 2.1.4, BSD, statements only.) `little_o_big_o`, `little_o_not_big_o` (for `g` eventually nonzero), `big_o_nat_iff` (the `nat` form with a `nat` constant, through `archimedes` and `INR_le_inv`) and `little_o_iff_cv` (`o` as `f / g → 0` for `g` never zero).

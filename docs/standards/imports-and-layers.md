@@ -64,7 +64,14 @@ except `StatsBook/`.
 | `Synthetic/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/`, `Categories/`, `Synthetic/` |
 | `SyntheticHomotopy/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/`, `Categories/`, `SyntheticHomotopy/` |
 | `AnalyticCombinatorics/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Algebra/`, `NumberTheory/`, `Reals/`, `Analysis/`, `LinearAlgebra/`, `Topology/`, `Probability/`, `Complex/`, `AnalyticCombinatorics/` |
+| `Complexity/` | HoTT, `Hierarchy/`, `Combinatorics/`, `Numbers/`, `Reals/`, `Analysis/`, `Algebra/`, `Topology/`, `Categories/`, `TypeTheory/`, `Complexity/` |
 | `Experiments/` | anything; nothing imports `Experiments/` |
+
+`Complexity/` (since 2026-10-30) imports the numbers, reals and
+analysis for asymptotic bounds, `Topology/` for the `eventually` filter,
+`Categories/` for the cost monad, and `TypeTheory/` for the machine
+model's syntax with binding. No layer imports `Complexity/`, so the row
+makes no cycle.
 
 `Algebra/` may import `Categories/` (since 2026-10-22) so that the
 precategory of a signature's algebras, and later the wild categories

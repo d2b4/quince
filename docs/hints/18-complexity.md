@@ -166,6 +166,19 @@ text and the rendered pp. 630 and 632; Balbach, AFP `Cook_Levin`,
 section 2.1.4 (text); Knuth (1976) and *Concrete Mathematics* not read.
 The statements typechecked at `05b6a89`.
 
+**(a) landed** on 2026-10-30 as `Complexity/Asymptotic` and
+`Complexity/AsymptoticSmall`, with the layer row, the README and
+`LAYER_IMPORTS`; the statements above, plus `eventually_map`,
+`eventually_map2`, `big_o_intro`, `big_o_abs_const` (the constant may
+be taken nonnegative), `big_theta_refl`, `big_theta_trans`,
+`big_o_scal_l` and `INR_le_inv`. `strip_truncations` opens every
+truncated hypothesis, `eventually` ones included, so a hypothesis
+stripped as a side effect has to be given back as `tr e`. `field_paths`
+leaves a `Logic.and` of `Req` disequalities, each closed by
+`Rlt_Req_neq'`. `Rinv_l` is `x * / x = 1`; the other order is
+`Ring.Rinv_l_left`. Both files compile in a few seconds. For (b), route
+steps 6–7.
+
 ## Recurrences
 
 **Statements.**

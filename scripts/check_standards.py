@@ -59,6 +59,7 @@ LAYER_IMPORTS = {
     "Synthetic": "Combinatorics Numbers Algebra Categories",
     "SyntheticHomotopy": "Combinatorics Numbers Algebra Categories",
     "AnalyticCombinatorics": "Combinatorics Numbers Algebra NumberTheory Reals Analysis LinearAlgebra Topology Probability Complex",
+    "Complexity": "Combinatorics Numbers Reals Analysis Algebra Topology Categories TypeTheory",
 }
 
 # Kernel line (standards: kernel.md): the top-level directories, or root
