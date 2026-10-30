@@ -90,24 +90,15 @@ Proof.
     + refine (Rle_trans _ _ _ _ (Rmax_l _ _)). rewrite <- exp_0. refine (exp_le _ _ _). linarith.
 Qed.
 
-Section AkraBazzi.
-  Context (k : nat) (a b : nat -> R) (p : R) (g T G : R -> R) (x0 c1 c2 m0 M0 : R)
-    (ha : forall i, (i < k)%nat -> 0 < a i)
-    (hb0 : forall i, (i < k)%nat -> 0 < b i) (hb1 : forall i, (i < k)%nat -> b i < 1)
-    (hp : ab_sum k a b p = 1)
-    (hg0 : forall x, 1 ≤ x -> 0 ≤ g x) (hc1 : 0 < c1) (hc2 : 0 < c2)
-    (hg : forall i, (i < k)%nat -> poly_growth (b i) c1 c2 g)
+(** * 2. The integral [G] *)
+
+Section Integral.
+  Context (p : R) (g G : R -> R) (hg0 : forall x, 1 ≤ x -> 0 ≤ g x)
     (hint : forall x, 1 ≤ x -> Riemann_integrable (ab_integrand g p) 1 x)
     (hG : forall x (h : Riemann_integrable (ab_integrand g p) 1 x),
-      G x = RiemannInt _ 1 x h)
-    (hx0 : 1 ≤ x0) (hx0b : forall i, (i < k)%nat -> 1 ≤ b i * x0)
-    (hx01 : forall i, (i < k)%nat -> 1 ≤ (1 - b i) * x0)
-    (hm0 : 0 < m0) (hbase : forall x, 1 ≤ x -> x ≤ x0 -> prod (m0 ≤ T x) (T x ≤ M0))
-    (hrec : forall x, x0 < x -> T x = sum_range (fun i => a i * T (b i * x)) k + g x).
+      G x = RiemannInt _ 1 x h).
 
   Local Notation F := (ab_integrand g p).
-
-  (** * 2. The integral [G] *)
 
   Lemma ab_integral_nonneg (x y : R) (h : Riemann_integrable F x y) (hx : 1 ≤ x)
     : 0 ≤ RiemannInt F x y h.
@@ -138,7 +129,7 @@ Section AkraBazzi.
     rewrite (ab_G_split x y hy hyx h). pose proof (ab_integral_nonneg y x h hy). linarith.
   Qed.
 
-  Lemma ab_bound_base (x : R) (h1 : 1 ≤ x) (h2 : x ≤ x0)
+  Lemma ab_bound_base (x0 x : R) (h1 : 1 ≤ x) (h2 : x ≤ x0)
     : prod (Rmin 1 (Rpower x0 p) ≤ ab_bound p G x)
         (ab_bound p G x ≤ Rmax 1 (Rpower x0 p) * (1 + G x0)).
   Proof.
@@ -153,6 +144,34 @@ Section AkraBazzi.
                (ltac:(linarith) : 1 + G x ≤ 1 + G x0)) _).
       exact (Rmult_le_compat_r _ _ _ (ltac:(linarith) : 0 ≤ 1 + G x0) u).
   Qed.
+
+End Integral.
+
+(** Every [x] lies below [x₀ + n] for some [n]; a bound that is a
+    proposition may take that [n]. *)
+Lemma below_some_level (l x0 : R) (P : R -> Type) (hP : forall x, IsHProp (P x))
+  (h : forall n x, l ≤ x -> x ≤ x0 + INR n -> P x) (x : R) (hx : l ≤ x) : P x.
+Proof.
+  refine (Trunc_rec _ (archimedes (x - x0))). intros [n hn].
+  exact (h n x hx ltac:(linarith)).
+Qed.
+
+Section AkraBazzi.
+  Context (k : nat) (a b : nat -> R) (p : R) (g T G : R -> R) (x0 c1 c2 m0 M0 : R)
+    (ha : forall i, (i < k)%nat -> 0 < a i)
+    (hb0 : forall i, (i < k)%nat -> 0 < b i) (hb1 : forall i, (i < k)%nat -> b i < 1)
+    (hp : ab_sum k a b p = 1)
+    (hg0 : forall x, 1 ≤ x -> 0 ≤ g x) (hc1 : 0 < c1) (hc2 : 0 < c2)
+    (hg : forall i, (i < k)%nat -> poly_growth (b i) c1 c2 g)
+    (hint : forall x, 1 ≤ x -> Riemann_integrable (ab_integrand g p) 1 x)
+    (hG : forall x (h : Riemann_integrable (ab_integrand g p) 1 x),
+      G x = RiemannInt _ 1 x h)
+    (hx0 : 1 ≤ x0) (hx0b : forall i, (i < k)%nat -> 1 ≤ b i * x0)
+    (hx01 : forall i, (i < k)%nat -> 1 ≤ (1 - b i) * x0)
+    (hm0 : 0 < m0) (hbase : forall x, 1 ≤ x -> x ≤ x0 -> prod (m0 ≤ T x) (T x ≤ M0))
+    (hrec : forall x, x0 < x -> T x = sum_range (fun i => a i * T (b i * x)) k + g x).
+
+  Local Notation F := (ab_integrand g p).
 
   (** * 3. One step of the induction *)
 
@@ -177,7 +196,7 @@ Section AkraBazzi.
     destruct (step_range x hx i hi) as [r1 r2].
     unfold ab_bound.
     rewrite (Rpower_mult_base (b i) x p (hb0 i hi) ltac:(linarith)),
-      (ab_G_split x (b i * x) r1 ltac:(linarith) h).
+      (ab_G_split p g G hint hG x (b i * x) r1 ltac:(linarith) h).
     ring_paths.
   Qed.
 
@@ -263,15 +282,6 @@ Section AkraBazzi.
 
   (** * 4. The induction *)
 
-  (** Every [x ≥ 1] lies below [x₀ + n] for some [n]; a bound that is
-      a proposition may take that [n]. *)
-  Lemma below_some_level (P : R -> Type) (hP : forall x, IsHProp (P x))
-    (h : forall n x, 1 ≤ x -> x ≤ x0 + INR n -> P x) (x : R) (hx : 1 ≤ x) : P x.
-  Proof.
-    refine (Trunc_rec _ (archimedes (x - x0))). intros [n hn].
-    exact (h n x hx ltac:(linarith)).
-  Qed.
-
   Lemma lower_all (c4 : R)
     (hL : forall i x (hi : (i < k)%nat) (hx : 1 ≤ x) (pr : Riemann_integrable F (b i * x) x),
       Rpower x p * RiemannInt _ _ _ pr ≤ c4 * g x)
@@ -279,7 +289,7 @@ Section AkraBazzi.
     (hb : forall x, 1 ≤ x -> x ≤ x0 -> c5 * ab_bound p G x ≤ T x)
     (x : R) (hx : 1 ≤ x) : c5 * ab_bound p G x ≤ T x.
   Proof.
-    refine (below_some_level (fun y => c5 * ab_bound p G y ≤ T y) _ _ x hx). clear x hx.
+    refine (below_some_level 1 x0 (fun y => c5 * ab_bound p G y ≤ T y) _ _ x hx). clear x hx.
     intro n; induction n as [|n IH]; intros x h1 h2;
       (destruct (Rle_lt_dec x x0) as [l | l]; [exact (hb x h1 l) |]).
     - cbn [INR] in h2. linarith.
@@ -295,7 +305,7 @@ Section AkraBazzi.
     (hb : forall x, 1 ≤ x -> x ≤ x0 -> T x ≤ c6 * ab_bound p G x)
     (x : R) (hx : 1 ≤ x) : T x ≤ c6 * ab_bound p G x.
   Proof.
-    refine (below_some_level (fun y => T y ≤ c6 * ab_bound p G y) _ _ x hx). clear x hx.
+    refine (below_some_level 1 x0 (fun y => T y ≤ c6 * ab_bound p G y) _ _ x hx). clear x hx.
     intro n; induction n as [|n IH]; intros x h1 h2;
       (destruct (Rle_lt_dec x x0) as [l | l]; [exact (hb x h1 l) |]).
     - cbn [INR] in h2. linarith.
@@ -314,7 +324,7 @@ Section AkraBazzi.
   Proof.
     destruct (leighton_lemma1_uniform k b p c1 c2 g hb0 hb1 hc1 hc2 hg0 hg)
       as [c3 [c4 [[hc3 hc4] hL]]].
-    pose proof (ab_G_nonneg x0 hx0) as hG0.
+    pose proof (ab_G_nonneg p g G hg0 hint hG x0 hx0) as hG0.
     assert (hBu : 0 < Rmax 1 (Rpower x0 p) * (1 + G x0))
       by exact (Rmult_lt_0_compat _ _ (Rmax_1_Rpower_pos _ _) (ltac:(linarith) : 0 < 1 + G x0)).
     pose proof (Rmin_1_Rpower_pos x0 p) as hBl.
@@ -335,20 +345,20 @@ Section AkraBazzi.
     exists c5, c6. refine ((h5, h6), fun x hx => (_, _)).
     - refine (lower_all c4 (fun i y hi hy pr => snd (hL i y hi hy pr)) c5
                (Rlt_le_incl _ _ h5) h54 (fun y h1 h2 => _) x hx).
-      destruct (ab_bound_base y h1 h2) as [_ u].
+      destruct (ab_bound_base p g G hg0 hint hG x0 y h1 h2) as [_ u].
       destruct (hbase y h1 h2) as [l _].
       refine (Rle_trans _ _ _ _ l).
       refine (Rle_trans _ ((m0 / (Rmax 1 (Rpower x0 p) * (1 + G x0)))
                           * (Rmax 1 (Rpower x0 p) * (1 + G x0))) _ _ (Rle_of_eq _ _ _)).
       + refine (Rle_trans _ _ _ (Rmult_le_compat_r _ _ _ _ (Rmin_r _ _)) _).
-        * pose proof (Rpower_pos y p). pose proof (ab_G_nonneg y h1).
+        * pose proof (Rpower_pos y p). pose proof (ab_G_nonneg p g G hg0 hint hG y h1).
           unfold ab_bound.
           exact (Rmult_le_pos _ _ (ltac:(linarith) : 0 ≤ Rpower y p) (ltac:(linarith) : 0 ≤ 1 + G y)).
         * exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rdiv_pos _ _ hm0 hBu)) u).
       + field_paths. split; apply Rlt_Req_neq'; [exact (ltac:(linarith) : 0 < 1 + G x0) | exact (Rmax_1_Rpower_pos _ _)].
     - refine (upper_all c3 (fun i y hi hy pr => fst (hL i y hi hy pr)) c6
                (Rlt_le_incl _ _ h6) h63 (fun y h1 h2 => _) x hx).
-      destruct (ab_bound_base y h1 h2) as [l _].
+      destruct (ab_bound_base p g G hg0 hint hG x0 y h1 h2) as [l _].
       destruct (hbase y h1 h2) as [_ u].
       assert (hM0 : 0 ≤ M0 / Rmin 1 (Rpower x0 p))
         by exact (Rmult_le_pos _ _ (ltac:(linarith) : 0 ≤ M0) (Rlt_le_incl _ _ (Rinv_pos _ hBl))).
@@ -371,7 +381,7 @@ Section AkraBazzi.
       -> prod (1 ≤ INR n) (prod (0 < ab_bound p G (INR n)) (0 < T (INR n)))).
     { intros n hn. pose proof (INR_le _ _ hn) as h1. cbn [INR] in h1.
       assert (hn1 : 1 ≤ INR n) by linarith.
-      pose proof (ab_G_nonneg _ hn1).
+      pose proof (ab_G_nonneg p g G hg0 hint hG _ hn1).
       assert (hb : 0 < ab_bound p G (INR n))
         by exact (Rmult_lt_0_compat _ _ (Rpower_pos _ _) (ltac:(linarith) : 0 < 1 + G (INR n))).
       pose proof (Rmult_lt_0_compat _ _ h5 hb). pose proof (fst (hB _ hn1)).

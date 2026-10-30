@@ -362,7 +362,9 @@ case 2 ((a3) was split on 2026-10-30).
 after section 5's integration and the IVT are in use here; the map
 splits it (2026-10-30) as (c1) the exponent `p`, (c2) Leighton's
 Lemma 1, (c3) his Theorem 1 over the reals, (c4) his Theorem 2 with
-floors (far).
+floors (far); (c4) is split (2026-10-30) as (c4a) Theorem 2 from
+conditions on `x₀`, (c4b) those conditions from the bound on `hᵢ`, and
+(c4c) floors and ceilings over the naturals.
 
 **Checked against.** Lehman, Leighton and Meyer (2018), pp. 1004–1006,
 1013 and 1015 (text, and the rendered pp. 1013 and 1015); Leighton
@@ -478,6 +480,34 @@ constants are lemma arguments, not a second `Context`. For (c4), the
 perturbed arguments `b i x + h i x` break the identity
 `(b i x)^p = b i^p x^p` that `ab_bound_shift` uses; Leighton's
 conditions 4(a)-(d), p. 5, replace it.
+
+**(c4a) landed** on 2026-10-30 as `Complexity/AkraBazziPerturbed`,
+with `AkraBazzi`'s facts about `G` moved to a section of their own
+(`ab_G_nonneg`, `ab_G_split`, `ab_G_le`, `ab_bound_base` take
+`p g G hg0 hint hG`, `ab_G_split` without `hg0`) and
+`below_some_level` lifted out with a lower bound `l` in place of `1`.
+Two flaws in the notes' proof shape the statement. Their 4(a) bounds
+`(bᵢ x + hᵢ x)^p` below by `bᵢ^p x^p (1 - 1/(bᵢ log^(1+ε) x))^p`,
+true for `p ≥ 0` only (for `p < 0` the minimum is at `1 + ...`). And
+the stronger hypothesis `T x ≥ c₅ x^p (1 + φ x) (1 + G x)` with
+`φ = 1/log^(ε/2) x` fails near `x = 1`, where `φ` is unbounded, so the
+base case cannot be `[1, x₀]`. The file takes any `φ ∈ [0, 1/2]` on
+`[x₁, ∞)` and the two inequalities the step needs (`h4a`, `h4b`) as
+hypotheses, the arguments in `[β x, β' x]`, and `T` bounded on
+`[x₁, x₀]`; `x₁ ≤ β x₀` keeps every argument at or above `x₁`. Lemma 2
+needs no new integral facts: the window `[y, x]` sits inside
+`[β x, x]`, so `integrand_window` at `β` bounds the integrand and the
+length lies between `(1 - β') x` and `(1 - β) x`. With `φ ≤ 1/2`,
+`2 c₅ c₄ ≤ 1` and `c₆ c₃ ≥ 2` absorb `g x`. For (c4b): with
+`φ = 1/ln^(ε/2) x` (`Rpower (ln x) (-(ε/2))`) and
+`|hᵢ x| ≤ x / ln^(1+ε) x`, take `y = bᵢ x (1 + t)`,
+`|t| ≤ 1/(bᵢ ln^(1+ε) x)`; `(1 + t)^p ≥ 1 - 2|p||t|` for `|t| ≤ 1/2`
+(by `exp z ≥ 1 + z` and `|ln (1 + t)| ≤ 2|t|`), while
+`φ y - φ x ≥ c / ln^(1+ε/2) x` for some `c > 0`, since
+`ln y ≤ ln x - δ` with `δ > 0` once `y ≤ β' x`; the gain
+`ln^(-1-ε/2)` beats the loss `ln^(-1-ε)`. The upper condition is the
+mirror image. `T` bounded on `[x₁, x₀']` for the new `x₀'` follows
+from the recurrence by the same induction on `n`.
 
 ## Cost semantics and amortisation
 
