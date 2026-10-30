@@ -926,6 +926,16 @@ path induction over a generic `X = A` and applied at `pty_term A`;
 generalizing `pty_interp A` in the goal fails, because `cbn` leaves it
 unfolded inside implicit arguments. No Funext. (d3) remains.
 
+**Landed** (2026-10-30): (d3), as `Logic/ProductHeyting`: for any
+preorder with a greatest element, meets and an exponential,
+`thin_isterminal`, `thin_binproduct`, `thin_prods`, `thin_exponential`
+and `thin_ccc`; `heyting_preorder`, `heyting_ccc` (top, `⊓`, `himp`),
+`ptm_heyting_le` as proposed, and `ptm_heyting_valid` (a closed term of
+`A` gives `⟦A⟧ = ⊤`); in `Bool`, `true → false` has no closed term
+(`ptm_heyting_unprovable`). Source: A–T, the example after
+Definition 78, p. 55, which states it for Boolean algebras. No Funext.
+The node is complete.
+
 **Checked against.** Abramsky and Tzevelekos, arXiv 1102.1313v1,
 pp. 66–73, text, p. 70 rendered; Lambek and Scott not read (closed);
 the statements typechecked at `05b6a89`.
