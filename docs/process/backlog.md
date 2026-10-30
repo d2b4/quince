@@ -240,3 +240,9 @@ maintain status columns. Pitfalls met while proving are in
   `w` are a section `Context` and each mention of `line_ty A B w` then
   takes over a minute to elaborate (pitfalls, "Universes"). Bind them
   per declaration, as `TypeTheory/UaCoerce` does; statements unchanged.
+- 2026-10-30: `Logic/ProductInterp` proves two general laws of binary
+  products, `bp_pair_precomp` (`h · ⟨f, g⟩ = ⟨h · f, h · g⟩`) and
+  `bp_pair_bp_map` (`⟨f, g⟩ · (h × k) = ⟨f · h, g · k⟩`), because
+  `Categories/BinProduct` and `Exponential` lack them; they belong
+  there, which rebuilds most of the library. Move them in a batch that
+  edits those files anyway, and point `ProductInterp` at them.

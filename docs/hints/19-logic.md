@@ -883,6 +883,20 @@ a whole substitution of classes, section 17's `qsubst`, is not built;
 the term model in (d) has one-variable contexts, where `pqinst`-style
 recursion on one class suffices.
 
+**Landed** (2026-10-30): (c), as `Logic/ProductInterp` (`pty_interp`,
+`pctx_interp`, `pbang`, `pvar_interp`, `ptm_interp`, `psub_interp`,
+`pren_interp`, `psub_interp_post`, `psub_interp_id`,
+`pren_interp_pwk`, `ptm_interp_pren`, `ptm_interp_pwk`,
+`ptm_interp_psubst`) and `ProductSound` (`ptm_interp_pinst`,
+`ccc_sound`, `pqtm_interp`). The substitution lemma is stated with the
+reading of the substitution, `cat_comp (psub_interp σ) (ptm_interp t)`,
+not the proposed Σ-type. `ProductInterp` also proves the product laws
+`bp_pair_precomp` and `bp_pair_bp_map`, which `Categories/` lacks. No
+Funext. For (d), `ccc_complete` needs `ptm_interp` in the term model
+equal to a term's class read through `pctx_interp (cons A nil)`
+`= 1 × A`, so the term model's hom from `1 × A` must be related to
+terms in context `[A]` by the projection `bp_pr2`.
+
 **Checked against.** Abramsky and Tzevelekos, arXiv 1102.1313v1,
 pp. 66–73, text, p. 70 rendered; Lambek and Scott not read (closed);
 the statements typechecked at `05b6a89`.
