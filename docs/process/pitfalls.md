@@ -1231,3 +1231,10 @@ entry when the tool is fixed so that the trap is gone.
   point (`s c (σ c ρ) = e`, with `int_side_end` holding by `idpath`)
   can solve `s := fun _ _ => e`; pass `s` explicitly (2026-10-29,
   `TypeTheory/IntervalSides`).
+- `KanPiApp.elv_transport (fun B => cpsh_ob B (m; x m f)) e y` fails
+  with "`(m; x m f)` has type `{x : _ & ?P x}` while it is expected to
+  have type `cat_ob ?D`": the function is elaborated before `B`'s type
+  is known. Annotate the binder, `fun B : Ty Δ => ...`. Leaving the
+  point as `_` elaborates but does not unify when `y`'s type is
+  `cpsh_ob` of the pulled-back family only up to conversion (2026-10-30,
+  S17-7, `TypeTheory/GlueWeakSubst`).

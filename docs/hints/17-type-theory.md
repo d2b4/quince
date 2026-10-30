@@ -780,7 +780,7 @@ strips the moved structure, `fib_point_comp_elv` replaces the
 restricted point by `fib_mor (cube_lift h) X` (a path `Q` from `xn`),
 whose structure is `kan_subst` and so `X.2` on the line
 `genel_restrict (cube_lift h) (id_line _)`, and `kan_comp_uniform` of
-`fib_point_kan X` closes it. Give `elv_pfam_code` and `elv_pfam_line`
+`fib_point_kan X` closes it. Give `elv_pfam_ty` and `elv_pfam_line`
 their family explicitly when it sits under `pfam_pull`; with holes
 unification picks the wrong line. For (d3), `⌜A⌝ρ` is `(A[pt ρ];
 kan_subst (pt ρ) A K)`, and `El ⌜A⌝ = A` with Kan structures is a
@@ -1060,7 +1060,8 @@ elements and inputs equal by values should carry it.
 `kan_subst σ A K` are `K`'s at the pushed element; `path_fill_line`,
 `id_ext_line`: along a pointwise path of elements and inputs equal by
 values), `EquivStrTransport` (`equivstr_transport` along paths of
-types, `eqv_el_map_path` along a path of maps, `elv_pfam_ty`),
+types, `eqv_el_map_path` along a path of maps; `elv_pfam_ty` is in
+`KanPiApp`),
 `UnivCompStrs` (`ucomp_map_sub_l`, `_r`; `ucomp_str_l` from
 `coe_equivstr`, `ucomp_str_r` from `id_equivstr` of the cap's Kan
 structure on `r = r'`) and `UnivCompEquiv` (`ucomp_strs_agree`,
@@ -1099,7 +1100,8 @@ restriction of `ucomp_code` into the code of the restricted type.
 (d5f2b), `glue_kan` along `σ`; and (d5f2c), `glue_kan_aligned` along
 `σ`. **(d5f2a) landed** as `TypeTheory/KanAdjustSubst`
 (`kan_restr_subst`, `kan_adjust_subst_along`, and the helpers
-`elv_transport_code`, `elv_kan_transport`). Its proof compares the
+`elv_kan_transport`; `KanPiApp.elv_transport` at
+`fun B => cpsh_ob B d` carries a value along a path of types). Its proof compares the
 composites with `kan_comp_elv`, case by case on the joined tube
 (`pagree_join_l`/`_r` with every argument given, since `?S'` does not
 unify with a pulled-back `ds_or`). For (d5f2b), compare `icom`'s
@@ -1620,7 +1622,8 @@ values instead, as `UnglueEquivUniform` compares it along a cube map.
 `unglue_subst`): `path_sigma_hprop`, two `path_forall`, then the value
 `unglue_subst_map_value` (`elv_cpshmap_transport`) and
 `GlueWeakSubst.elv_unglue_subst`, with the path given to
-`KanAdjustSubst.elv_transport_code` by name (`(glue_ty_subst σ w)^`);
+`KanPiApp.elv_transport (fun B => cpsh_ob B a)` by name
+(`(glue_ty_subst σ w)^`);
 left as `_` it does not unify. The file compiles in about a second.
 For (f3d2): `GlueWeakSubst.ge_t_subst` and `ge_tube_subst` are the
 pattern, with `UnglueEquivFam.elv_ue_t_val` and `ue_tube_val` for

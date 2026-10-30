@@ -181,7 +181,7 @@ Section GlueWeakSubst.
                (elements_on_nattrans σ a) u').
   Proof.
     assert (P : transport (fun B => El (cpsh_ob B a)) (glue_ty_subst σ w) u' = u).
-    { apply elv_inj. exact (elv_transport_code U El (glue_ty_subst σ w) a u' @ q^). }
+    { apply elv_inj. exact (elv_transport (fun B => cpsh_ob B a) (glue_ty_subst σ w) u' @ q^). }
     destruct P. exact (ap elv (unglue_glue_ty_subst σ w a u')).
   Qed.
 
@@ -330,7 +330,8 @@ Section GlueWeakSubst.
     destruct Q.
     pose (G := weak_glue (partial_map_subst σ w) (kan_subst σ A K) xn b ψ g gb t ω e gω).
     pose (G' := weak_glue w K xn' b' ψ g' gb' t' ω' e' gω').
-    refine (_ @ elv_transport_code U El (glue_ty_subst σ w) (m; x m f) (G'.1 m f u')).
+    refine (_ @ elv_transport (fun B : Ty Δ => cpsh_ob B (m; x m f)) (glue_ty_subst σ w)
+                                (G'.1 m f u')).
     apply ap. apply (glue_ext (partial_map_subst σ w) (m; x m f)).
     - (* [unglue]: the composites in [A] *)
       refine (_ @ (unglue_glue_ty_subst σ w (m; x m f) (G'.1 m f u'))^).

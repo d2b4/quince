@@ -39,12 +39,6 @@ Section EquivStrTransport.
 
   (** * 1. Along paths of types *)
 
-  Lemma elv_pfam_ty {Θ : Psh} {Z Z' : CodePsh U0 El0 (elements Θ)} (eZ : Z = Z') {c : cart_cube}
-    {x : GenEl (Γ := Θ) c} {S : DSieve c} (t : PFam Z x S) (m : cart_cube) (f : hom m c)
-    (h : ds_holds S f)
-    : elv ((transport (fun W => PFam W x S) eZ t).1 m f h) = elv (t.1 m f h).
-  Proof. destruct eZ. reflexivity. Qed.
-
   Lemma fibre_tr {Δ : Psh} {X X' Y Y' : CodePsh U0 El0 (elements Δ)} (eX : X = X') (eY : Y = Y')
     (w : CpshMap U0 El0 X Y) {n : nat} {x : GenEl (cube n)} {ψ : DSieve (cube n)}
     (b : PFam Y' x (ds_top (cube n))) (a : PFam X' x ψ) (ω : Tube Y' (wk x) ψ)

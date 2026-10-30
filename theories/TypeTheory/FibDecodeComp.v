@@ -101,12 +101,6 @@ Section FibDecodeComp.
     : elv ((transport (fun z => PFam C z S) P t).1 m f h) = elv (t.1 m f h).
   Proof. destruct P. reflexivity. Qed.
 
-  Lemma elv_pfam_code {Θ : Psh} {C C' : CodePsh U0 El0 (elements Θ)} (e : C = C')
-    {c : cart_cube} {x : GenEl (Γ := Θ) c} {S : DSieve c} (t : PFam C x S) (m : cart_cube)
-    (f : hom m c) (h : ds_holds S f)
-    : elv ((transport (fun B => PFam B x S) e t).1 m f h) = elv (t.1 m f h).
-  Proof. destruct e. reflexivity. Qed.
-
   Lemma pagree_code {Θ : Psh} {C C' : CodePsh U0 El0 (elements Θ)} (e : C = C')
     {c : cart_cube} {x : GenEl (Γ := Θ) c} {S S' : DSieve c} {t : PFam C x S}
     {b : PFam C x S'} (a : PAgree t b)

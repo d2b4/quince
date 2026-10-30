@@ -80,7 +80,7 @@ Section UnglueSubst.
     : elv ((unglue_subst_map σ w).1 a u)
       = elv ((ungl w).1 (elements_on_nattrans σ a)
                (transport (fun B => El (cpsh_ob B a)) (glue_ty_subst σ w)^ u))
-    := elv_cpshmap_transport U El _ _ _ _ u _ (elv_transport_code U El _ a u)^.
+    := elv_cpshmap_transport U El _ _ _ _ u _ (elv_transport (fun B => cpsh_ob B a) _ u)^.
 
   (** [(unglue(φ, w))σ = unglue(φσ, wσ)]. *)
   Theorem unglue_subst {Γ Δ : Psh} (σ : NatTrans Δ Γ) {φ : NatTrans Γ cof_psh}
@@ -91,7 +91,7 @@ Section UnglueSubst.
     apply elv_inj.
     refine (unglue_subst_map_value σ w a u @ _).
     symmetry. apply elv_unglue_subst.
-    exact (elv_transport_code U El (glue_ty_subst σ w)^ a u)^.
+    exact (elv_transport (fun B => cpsh_ob B a) (glue_ty_subst σ w)^ u)^.
   Qed.
 
 End UnglueSubst.

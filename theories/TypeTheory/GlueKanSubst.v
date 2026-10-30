@@ -106,14 +106,14 @@ Section GlueKanSubst.
                     = elv (El := El) ((transport (fun B => Tube B x β) e^ t).1 m1 f1 h1)).
         { refine (ap (fun z => elv (El := El) (t.1 m1 f1 z)) (path_ishprop h1' h1) @ _).
           refine (_ @ (ap (elv (El := El)) (tube_transport_value U El e^ t m1 f1 h1))^).
-          exact (elv_transport_code U El e^ (m1; x m1 f1) (t.1 m1 f1 h1))^. }
+          exact (elv_transport (fun B => cpsh_ob B _) e^ (t.1 m1 f1 h1))^. }
         exact (elv_ungl_subst σ w _ _ _ q).
       + intros m1 f1 h1 h1'. cbn [pfam_push pfam_map pr1].
         assert (q : elv (El := El) (b.1 m1 f1 h1')
                     = elv (El := El) ((transport (fun B => Cap B x r) e^ b).1 m1 f1 h1)).
         { refine (ap (fun z => elv (El := El) (b.1 m1 f1 z)) (path_ishprop h1' h1) @ _).
           refine (_ @ (ap (elv (El := El)) (cap_transport_value U El e^ b m1 f1 h1))^).
-          exact (elv_transport_code U El e^ (m1; x m1 f1) (b.1 m1 f1 h1))^. }
+          exact (elv_transport (fun B => cpsh_ob B _) e^ (b.1 m1 f1 h1))^. }
         exact (elv_ungl_subst σ w _ _ _ q).
     - (* the joins of tube and cap, case by case *)
       unfold ic_g. destruct (fst (ds_holds_or β (ds_eq r r') f0) p) as [q|q].
@@ -126,7 +126,7 @@ Section GlueKanSubst.
                            m0 f0 q p')).
         cbn [ic_u pfam_mono pfam_restrict pfam_push pr1].
         refine (_ @ (ap (elv (El := El)) (tube_transport_value U El e^ t m0 _ _)
-                     @ elv_transport_code U El e^ _ _)^).
+                     @ elv_transport (fun B => cpsh_ob B _) e^ _)^).
         exact (ap (fun z => elv (El := El) (t.1 m0 _ z)) (path_ishprop _ _)).
       + refine ((ap (elv (El := El))
                    (pagree_join_r (A := glue_ty (partial_map_subst σ w))
@@ -137,7 +137,7 @@ Section GlueKanSubst.
                            m0 f0 q p')).
         cbn [ic_v pfam_mono pfam_restrict pfam_push pr1].
         refine (_ @ (ap (elv (El := El)) (cap_transport_value U El e^ b m0 _ _)
-                     @ elv_transport_code U El e^ _ _)^).
+                     @ elv_transport (fun B => cpsh_ob B _) e^ _)^).
         exact (ap (fun z => elv (El := El) (b.1 m0 _ z)) (path_ishprop _ _)).
   Qed.
 

@@ -102,6 +102,13 @@ Section KanPiApp.
     : elv (t.1 m f h) = elv (t.1 m f' h').
   Proof. destruct q. exact (ap (fun z => elv (t.1 m f z)) (path_ishprop h h')). Qed.
 
+  (** The values of a family carried along a path of presheaves of codes. *)
+  Lemma elv_pfam_ty {Θ : Psh} {Z Z' : CodePsh U El (elements Θ)} (eZ : Z = Z') {c : cart_cube}
+    {x : GenEl (Γ := Θ) c} {S : DSieve c} (t : PFam Z x S) (m : cart_cube) (f : hom m c)
+    (h : ds_holds S f)
+    : elv ((transport (fun W => PFam W x S) eZ t).1 m f h) = elv (t.1 m f h).
+  Proof. destruct eZ. reflexivity. Qed.
+
   (** Composites of problems over equal lines, with the same ends and
       cofibration, whose tubes and caps have equal values. *)
   Lemma kan_comp_elv {Θ : Psh} {C : CodePsh U El (elements Θ)} (K : KanStr C) {n : nat}

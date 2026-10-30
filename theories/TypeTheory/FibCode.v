@@ -159,13 +159,13 @@ Section FibCode.
                        idpath idpath idpath t b a _ _ _ _ _ m f h h).
     all: intros m0 f0 h0 h'; cbn [pfam_push pfam_pull pr1];
       match goal with |- elv ((transport _ ?e ?w).1 m0 f0 h') = _ =>
-        refine (elv_pfam_code U0 El0 e w m0 f0 h' @ _) end;
+        refine (elv_pfam_ty U0 El0 e w m0 f0 h' @ _) end;
       cbn [pfam_pull pr1];
       match goal with |- elv ((transport _ ?P ?w).1 m0 f0 h') = _ =>
         refine (elv_pfam_line U0 El0 (C := E) P w m0 f0 h' @ _) end;
       cbn [pfam_push pr1];
       match goal with |- elv ((transport _ ?e ?w).1 m0 f0 h') = _ =>
-        refine (elv_pfam_code U0 El0 e w m0 f0 h' @ _) end;
+        refine (elv_pfam_ty U0 El0 e w m0 f0 h' @ _) end;
       exact (ap (fun z => elv (_ z)) (path_ishprop h' h0)).
   Qed.
 

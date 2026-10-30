@@ -50,12 +50,6 @@ Section KanAdjustSubst.
 
   (** * 1. The partial structure along a substitution *)
 
-  (** A value carried along a path of types keeps its code and element. *)
-  Lemma elv_transport_code {Θ : Psh} {B1 B2 : CodePsh U El (elements Θ)} (e : B1 = B2)
-    (d : elements Θ) (y : El (cpsh_ob B1 d))
-    : elv (El := El) (transport (fun B => El (cpsh_ob B d)) e y) = elv y.
-  Proof. destruct e. reflexivity. Qed.
-
   (** A composite of a structure carried along [e] is the composite of
       the inputs carried back. *)
   Lemma elv_kan_transport {Θ : Psh} {B1 B2 : CodePsh U El (elements Θ)} (e : B1 = B2)
@@ -149,10 +143,12 @@ Section KanAdjustSubst.
       unshelve refine (kan_comp_elv KP _ _ _ idpath idpath idpath _ _ _ _ _ _ _ _ _ _ _ _).
       + intros l g. apply path_sigma_hprop. reflexivity.
       + intros l g q q'.
-        refine (_ @ (ap (elv (El := El)) (tube_transport_value U El e^ _ _ _ _) @ elv_transport_code _ _ _)^).
+        refine (_ @ (ap (elv (El := El)) (tube_transport_value U El e^ _ _ _ _)
+                     @ elv_transport (fun B => cpsh_ob B _) _ _)^).
         exact (ap (fun z => elv (t.1 l _ z)) (path_ishprop _ _)).
       + intros l g q q'.
-        refine (_ @ (ap (elv (El := El)) (cap_transport_value U El e^ _ _ _ _) @ elv_transport_code _ _ _)^).
+        refine (_ @ (ap (elv (El := El)) (cap_transport_value U El e^ _ _ _ _)
+                     @ elv_transport (fun B => cpsh_ob B _) _ _)^).
         exact (ap (fun z => elv (b.1 l _ z)) (path_ishprop _ _)).
   Qed.
 

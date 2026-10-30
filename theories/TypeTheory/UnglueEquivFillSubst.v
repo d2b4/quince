@@ -158,7 +158,8 @@ Section UnglueEquivFillSubst.
       destruct Q.
       pose (G := ug_glue wσ Kσ Eσ xn b ψ g ω e).
       pose (G' := ug_glue w K E xn' b' ψ g' ω' e').
-      refine (_ @ elv_transport_code U El (glue_ty_subst σ w) (m; x m f) (G'.1 m f u')).
+      refine (_ @ elv_transport (fun B : Ty Δ => cpsh_ob B (m; x m f)) (glue_ty_subst σ w)
+                                (G'.1 m f u')).
       apply ap. apply (glue_ext wσ (m; x m f)).
       - (* [unglue]: the bases [ã] *)
         refine (_ @ (unglue_glue_ty_subst σ w (m; x m f) (G'.1 m f u'))^).

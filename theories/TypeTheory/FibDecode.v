@@ -45,7 +45,7 @@ Section FibDecode.
   Local Notation fib_line_point := (FibDecodeComp.fib_line_point U0 El0).
   Local Notation pagree_line := (FibDecodeComp.pagree_line U0 El0).
   Local Notation elv_pfam_line := (FibDecodeComp.elv_pfam_line U0 El0).
-  Local Notation elv_pfam_code := (FibDecodeComp.elv_pfam_code U0 El0).
+  Local Notation elv_pfam_ty := (KanPiApp.elv_pfam_ty U0 El0).
   Local Notation pagree_code := (FibDecodeComp.pagree_code U0 El0).
   Local Notation elv_pull_moved := (FibDecodeComp.elv_pull_moved U0 El0).
   Local Notation kan_transport_elv := (FibDecodeComp.kan_transport_elv U0 El0).
@@ -94,12 +94,12 @@ Section FibDecode.
     unshelve refine (fib_point_comp_elv Q _ _ _ T1 B1 A1 _ _ _ _ _ m f p @ _).
     1: { intros m0 f0 h0 h'. refine (elv_pull_moved _ _ _ _ m0 f0 h' @ _).
          subst T1. cbn [pfam_pull pr1].
-         refine (_ @ (elv_pfam_code (fib_el_point Xn) (tube_restrict h tPn) m0 f0 h0)^).
+         refine (_ @ (elv_pfam_ty (fib_el_point Xn) (tube_restrict h tPn) m0 f0 h0)^).
          refine (ap (fun z => elv ((tube_restrict h t).1 m0 f0 z)) (path_ishprop h' h0) @ _).
          exact (elv_pfam_line (fib_line_point x xn)^ t m0 _ _)^. }
     1: { intros m0 f0 h0 h'. refine (elv_pull_moved _ _ _ _ m0 f0 h' @ _).
          subst B1. cbn [pfam_pull pr1].
-         refine (_ @ (elv_pfam_code (fib_el_point Xn) (cap_restrict h bPn) m0 f0 h0)^).
+         refine (_ @ (elv_pfam_ty (fib_el_point Xn) (cap_restrict h bPn) m0 f0 h0)^).
          refine (ap (fun z => elv ((cap_restrict h b).1 m0 f0 z)) (path_ishprop h' h0) @ _).
          exact (elv_pfam_line (fib_line_point x xn)^ b m0 _ _)^. }
     pose (A2 := pagree_code (fib_el_point Xn) (pagree_tube_cap h aPn)

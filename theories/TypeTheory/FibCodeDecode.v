@@ -115,7 +115,7 @@ Section FibCodeDecode.
                          (transport (fun B => Tube B (id_line _) φ) (ap pr1 Q)^ t2)
                          (transport (fun B => Cap B (id_line _) r) (ap pr1 Q)^ b2)
                          (pagree_code U0 El0 (ap pr1 Q)^ a2) t2 b2 a2 _ _ m f h @ _) end.
-    1, 2: intros m0 f0 h0 h'; refine (_ @ (elv_pfam_code U0 El0 _ _ m0 f0 h0)^);
+    1, 2: intros m0 f0 h0 h'; refine (_ @ (elv_pfam_ty U0 El0 _ _ m0 f0 h0)^);
       exact (ap (fun z => elv (_ z)) (path_ishprop _ _)).
     unshelve refine (kan_comp_elv (T c ρ).2 (x := x) xn
                        (isnaturalel_push (yoneda_mor cart_cube u) (isnaturalel_id_line _))
@@ -124,7 +124,7 @@ Section FibCodeDecode.
     all: intros m0 f0 h0 h';
       repeat (cbn [pfam_push pfam_pull pr1]; first
         [ match goal with |- elv ((transport _ ?e ?w).1 m0 f0 h') = _ =>
-            refine (elv_pfam_code U0 El0 e w m0 f0 h' @ _) end
+            refine (elv_pfam_ty U0 El0 e w m0 f0 h' @ _) end
         | match goal with |- elv ((transport _ ?P ?w).1 m0 f0 h') = _ =>
             refine (elv_pfam_line U0 El0 (C := E) P w m0 f0 h' @ _) end ]);
       exact (ap (fun z => elv (_ z)) (path_ishprop h' h0)).
