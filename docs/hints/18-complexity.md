@@ -1095,6 +1095,26 @@ the reductions take `enc_list`, `enc_bool` and `length`;
 monotone and the result size bounded, which Definition 2's last clause
 gives.
 
+**(c) split, its (a) landed** on 2026-10-30 as
+`Complexity/ComplexityClasses`, with section 3 of `Complexity/PolyBound`
+(`poly_bound c d n = c (n + 1)^d`, monotone; `poly_bounded_of_le`,
+`poly_bounded_le_poly_bound`, `poly_bounded_le`, `poly_bounded_id`,
+`poly_bounded_add`). The map row is now "Complexity classes (a)" and
+"(b)". The classes are propositions (`merely`), so a monotone bound can
+be chosen inside a proof; `IsPolyTime` is Gäher and Kunze's Definition
+2 and `polytime_compose` raises `f`'s bounds to `poly_bound`s before
+`lcomputable_compose_bounded`. NP's verifier decides on Scott pairs
+`enc_pair (x, y) = λc. c ⌜x⌝ ⌜y⌝` measured by `pair_size`, so no bit
+string pairing is needed; `lcomputable_fst` (four steps) gives
+`inP_inNP`. For (b): `inNP_polyreduces` needs a program for
+`(x, y) ↦ (g x, y)` given `g`'s program `λ s_g`, e.g.
+`λz. z (λab. (λu. λc. c u b) ((λ s_g) a))` with `s_g` weakened by
+`wk0`, run inside an argument by `lsteps_appr`; then compose with the
+verifier by `polytime_compose`. The certificate bound becomes
+`b_q ∘ r_g` after raising `b_q` to a `poly_bound`.
+`nphard_polyreduces` is `polyreduces_trans`. `strip_truncations` also
+opens every `poly_bounded` hypothesis in context; give it back as `tr`.
+
 **Checked against.** Forster, Kunze and Roth, arXiv 1902.07515v1,
 pp. 2–3 and 6 (LaTeX source and text, and the rendered p. 2); Gäher
 and Kunze (ITP 2021), pp. 5–6 and 14 (text, and the rendered p. 5);

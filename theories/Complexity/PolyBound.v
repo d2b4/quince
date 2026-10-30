@@ -2,16 +2,21 @@
     [f = O(n^d)] for some [d]. Then [f n ≤ b + c n^d] for every [n],
     with [b] the largest value of [f] below the start of the bound, and
     polynomial bounds compose: [g (f n) ≤ b + c₂ (c₁ n^d₁)^d₂], which is
-    [O(n^(d₁ d₂))]. No monotonicity of [f] or [g] is needed.
+    [O(n^(d₁ d₂))]. No monotonicity of [f] or [g] is needed. Every
+    polynomial bound is one by a monotone polynomial [c (n + 1)^d], and
+    polynomial bounds are closed under sums and lower functions.
 
     Original, following Balbach, "The Cook-Levin theorem" (Archive of
     Formal Proofs, release 2026-02-06), section 2.1.4, [big-oh-poly],
     [big-oh-poly-offset] and [big-oh-poly-composition]. Statements
-    only; the proofs are written here.
+    only; the proofs are written here. The monotone bound of section 3
+    is the form of Gäher and Kunze, "Mechanising complexity theory: the
+    Cook-Levin theorem in Coq", ITP 2021, Definition 1 (p. 5).
 
     Contents:
     1. The largest value below a bound
     2. Polynomial bounds
+    3. Bounds by a monotone polynomial
 
     Layer: Complexity.
     Dependencies: Complexity Asymptotic, AsymptoticSmall; Hierarchy
@@ -93,4 +98,71 @@ Proof.
   refine (leq_trans (nat_add_l_monotone b (nat_mul_l_monotone c2 h3)) _).
   rewrite nat_mul_assoc, nat_dist_r.
   exact (nat_add_r_monotone _ (leq_mul_r b P 0 hP)).
+Qed.
+
+(** * 3. Bounds by a monotone polynomial *)
+
+(** [c (n + 1)^d], monotone in [n] and positive at [0]. *)
+Definition poly_bound (c d n : nat) : nat := (c * nat_pow (S n) d)%nat.
+
+Example poly_bound_2_1_3 : poly_bound 2 1 3 = 8%nat := idpath.
+
+Lemma poly_bound_monotone (c d : nat) {n m : nat} (h : (n <= m)%nat)
+  : (poly_bound c d n <= poly_bound c d m)%nat.
+Proof.
+  exact (nat_mul_l_monotone c (nat_pow_r_monotone d (leq_succ h))).
+Qed.
+
+(** A function below [c (n + 1)^d] is polynomially bounded: for
+    [n ≥ 1], [(n + 1)^d ≤ 2^d n^d]. *)
+Lemma poly_bounded_of_le (f : nat -> nat) (c d : nat)
+  (h : forall n, (f n <= poly_bound c d n)%nat) : poly_bounded f.
+Proof.
+  refine (tr (d; snd (big_o_nat_iff _ _) (tr (c * nat_pow 2 d; tr (1%nat; fun n hn => _)))))%nat.
+  cbn. refine (leq_trans (h n) _).
+  unfold poly_bound. rewrite <- nat_mul_assoc. refine (nat_mul_l_monotone c _).
+  rewrite <- nat_pow_mul_l. refine (nat_pow_r_monotone d _).
+  cbn. rewrite nat_add_zero_r. exact (nat_add_r_monotone n hn).
+Qed.
+
+Lemma poly_bounded_poly_bound (c d : nat) : poly_bounded (poly_bound c d).
+Proof. exact (poly_bounded_of_le _ c d (fun n => leq_refl _)). Qed.
+
+(** Every polynomial bound is one by a monotone polynomial (Gäher and
+    Kunze's form of Definition 1). *)
+Lemma poly_bounded_le_poly_bound (f : nat -> nat)
+  : poly_bounded f -> merely {c : nat & {d : nat & forall n, (f n <= poly_bound c d n)%nat}}.
+Proof.
+  intro p. pose proof (poly_bounded_offset f p) as q. clear p. strip_truncations.
+  destruct q as [b [c [d q]]]. refine (tr (b + c; d; fun n => leq_trans (q n) _))%nat.
+  unfold poly_bound. rewrite nat_dist_r.
+  assert (h1 : (1 <= nat_pow (S n) d)%nat).
+  { rewrite <- (nat_pow_one_l d). exact (nat_pow_r_monotone d (leq_succ (leq_zero_l n))). }
+  exact (nat_add_monotone (leq_mul_r b _ 0 h1)
+           (nat_mul_l_monotone c (nat_pow_r_monotone d (leq_succ_r (leq_refl n))))).
+Qed.
+
+Lemma poly_bounded_le (f g : nat -> nat) (h : forall n, (f n <= g n)%nat)
+  : poly_bounded g -> poly_bounded f.
+Proof.
+  intro p. pose proof (poly_bounded_le_poly_bound g p) as q. clear p. strip_truncations.
+  destruct q as [c [d q]]. exact (poly_bounded_of_le f c d (fun n => leq_trans (h n) (q n))).
+Qed.
+
+Lemma poly_bounded_id : poly_bounded idmap.
+Proof.
+  refine (poly_bounded_of_le _ 1 1 (fun n => _)).
+  unfold poly_bound. rewrite nat_mul_one_l, nat_pow_one_r. exact (leq_succ_r (leq_refl n)).
+Qed.
+
+Lemma poly_bounded_add (f g : nat -> nat)
+  : poly_bounded f -> poly_bounded g -> poly_bounded (fun n => f n + g n)%nat.
+Proof.
+  intros pf pg. pose proof (poly_bounded_le_poly_bound f pf) as qf.
+  pose proof (poly_bounded_le_poly_bound g pg) as qg. clear pf pg. strip_truncations.
+  destruct qf as [c1 [d1 qf]], qg as [c2 [d2 qg]].
+  refine (poly_bounded_of_le _ (c1 + c2) (d1 + d2) (fun n => _)).
+  refine (leq_trans (nat_add_monotone (qf n) (qg n)) _). unfold poly_bound. rewrite nat_dist_r.
+  refine (nat_add_monotone (nat_mul_l_monotone c1 (nat_pow_l_monotone _ (leq_add_r _ _)))
+            (nat_mul_l_monotone c2 (nat_pow_l_monotone _ (leq_add_l _ _)))).
 Qed.
