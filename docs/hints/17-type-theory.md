@@ -1677,3 +1677,17 @@ partial element. `GlueKanSubst.glue_kan_subst` was not needed. The file
 compiles in about two seconds. (f3e), Corollary 10, is next: (f3c)
 gives the structure on `φ`, this file its stability along `σ`, and
 `UnivCompGlue.ucomp_code_restrict` the pattern for the code on `φ`.
+
+**(f3e) landed** as `TypeTheory/GlueEquivExtension` (`EqvPart`,
+`glue_part`, `glue_part_restrict`, `glue_part_subst`, `glue_fib_code`,
+`glue_fib_code_restrict`, `glue_fib_code_subst`) with no new proof work:
+an element of `(X : U) × Equiv X A` is read by its parts, a Σ of a Kan
+type, a map to `A` and an `EquivStr`, and `path_eqv_part` (four
+`destruct`s) turns the four landed paths into one path of triples. Give
+`path_eqv_part` its parts with `simple refine (path_eqv_part _ _ _ _ _
+_)` and one `exact` each: passed inline, `glue_restrict w` is
+elaborated before the triples are known and fails to unify. The codes
+follow from the triples by `ap` and `FibCodeSubst.fib_code_subst`. The
+file compiles in about a second. Section 17 has no absent node left
+that this hint plans; Corollary 11 (univalence) would need `Equiv` and
+`Path U` as types of the model.
