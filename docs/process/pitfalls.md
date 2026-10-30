@@ -152,6 +152,11 @@ entry when the tool is fixed so that the trap is gone.
   under one `Context` declaring `σ`, `w`, `K` and the inputs did not
   elaborate in 300 s; with every variable a binder it took well under a
   second (2026-10-29, `TypeTheory/GlueWeakSubst`).
+- `exact` of a lemma about `PresheafGlueFibre.unglue` on a goal stated
+  with `(unglue_map w).1` (as `pfam_map (ungl w)` reduces to) timed out
+  at 30 s even with every argument given; the same lemma restated with
+  `(ungl w).1` and proved by `exact` of the first closes the goal at once
+  (2026-10-29, `TypeTheory/GlueKanSubst.elv_ungl_subst`).
 - `KanCapRead.cap_read`'s argument is a `PFam` with two universes
   identified, and `kan_comp`'s `Cap` over section variables does not fit
   it. Pass the composite through `pfam_mono (fun _ _ p => p)`, which
