@@ -1466,3 +1466,24 @@ wrong `elv` for an element whose type is a `pose`d β-redex: write `ap
 exactly as the goal has them (`de_at (de_const _ false) n _`), not
 `inr false`. For (f), `ua_htpy` is the path `w ∼ coerce` as a map over
 `Γ × I`; a path in a path type of the model needs `TypeTheory/KanPath`.
+
+**(f) split** on 2026-10-30 into (f1), Orton and Pitts's Theorem 7.4
+as a term of the model's path type; (f2), Cohen et al.'s Theorem 9
+(p. 16), an `EquivStr` on `unglue_map`; and (f3), Corollary 10
+(p. 16), contractibility of `(X : U) × Equiv X A`, to be split before
+work: it needs `Equiv` as a type of the model, not only the external
+`EquivStr`, and their Lemma 5 (contractible from extensions).
+
+**(f1) landed** as `TypeTheory/UaPath` (`map_tm`, `int_line_el`,
+`htpy_line`, `htpy_path`, `ua_path`, `ua_path_line`). The path is
+pointwise, over `Γ.A` from `map_tm w` to `map_tm coerce`; the paper's
+path in the function type needs a function type and funext in the
+model, which nothing yet asks for. `htpy_path` takes any natural map
+over `Γ × I` with its two ends; its naturality is `path_path_fib`
+after `ap (El_path_code ...)^-1`, `eisretr`, `htpy_line_mor` and
+`psh_q`'s naturality. In that file `pr1` is a local notation, so write
+`ap (fun P => P.1)`, not `ap pr1`. `ua_htpy_start` at `cube n` applies
+to any `e : elements Γ` as `(rkl_ob e.1) e.2`, by eta for `RKlOb`.
+For (f2): Theorem 9's `b̃` is weak glueing (`GlueWeak`) of `cof_lift`
+(c3a) and a composite in `A`, the pieces (c3b)'s `icom` already
+assembles; read `GlueIcom` before writing new composites.
