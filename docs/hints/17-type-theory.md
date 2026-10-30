@@ -1606,3 +1606,27 @@ takes off the transport along `unglue_restrict`,
 with `a' := a`, `e' := e` and `pa` from `elv_pfam` and `elv_pfam_ty`.
 The file compiles in about a second. (f3d), `unglue_eqv` along a
 substitution, is next and is to be split before work.
+
+**(f3d) split** on 2026-10-30 into (f3d1) to (f3d4), the plan of
+(f3a) to (f3c) with a general `σ : Δ → Γ` for `incl Γ φ`: (f3d1)
+`unglue` along `σ`, (f3d2) `ue_t` and `ue_tube` along `σ`, (f3d3) the
+fill and the glued element along `σ`, (f3d4) the equation of
+equivalence structures. On `Γ, φ` the sieve where `φ` holds was the
+whole cube, so (f3b) reduced `unglue_eqv` to `E`; along a general `σ`
+it is not, and every layer of Theorem 9's construction is compared by
+values instead, as `UnglueEquivUniform` compares it along a cube map.
+
+**(f3d1) landed** as `TypeTheory/UnglueSubst` (`unglue_subst_map`,
+`unglue_subst`): `path_sigma_hprop`, two `path_forall`, then the value
+`unglue_subst_map_value` (`elv_cpshmap_transport`) and
+`GlueWeakSubst.elv_unglue_subst`, with the path given to
+`KanAdjustSubst.elv_transport_code` by name (`(glue_ty_subst σ w)^`);
+left as `_` it does not unify. The file compiles in about a second.
+For (f3d2): `GlueWeakSubst.ge_t_subst` and `ge_tube_subst` are the
+pattern, with `UnglueEquivFam.elv_ue_t_val` and `ue_tube_val` for
+`ge_t_val`; `ue_el` reads `E` at `tube_lift`, so the inputs `pb`,
+`pa`, `pω` of `elv_glue_eqv_subst_el` come from those of `ue_fibre`.
+For (f3d3): `KanFillSubst.kan_fill_subst` for the fill, and
+`weak_glue_subst`'s use of `GlueInMor.glue_ext` for `ug_glue` across
+`glue_ty_subst`. For (f3d4): `UnglueEquivRestrict` with
+`unglue_subst` for `unglue_restrict`.
