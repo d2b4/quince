@@ -1258,3 +1258,12 @@ entry when the tool is fixed so that the trap is gone.
   `inlist_there b h` (`Logic/NaturalDeduction`), whose types name the
   list, or `apply` the constructor and close the hypothesis with
   `exact` (2026-10-30, `Logic/SequentG3`).
+- A `match` pattern on a constructor of an indexed inductive must give
+  every argument after the parameters, implicit or not: with
+  `Arguments g3_ax {Sg n Γ} P ts _`, the pattern `g3_ax _ _ _` fails
+  with "expected to be applied to 5 arguments". Write `g3_ax _ _ _ _ _`,
+  one `_` for each of `n Γ P ts` and the membership (2026-10-30,
+  `Logic/G3Properties`, `g3i_all`).
+- `fun _ i => i` does not give `forall x, InList x nil -> Q x`: the
+  checker unfolds `InList x nil` to `Empty` but not `Q x` to it. Write
+  `fun _ i => Empty_rec i` (2026-10-30, `Logic/G3Properties`).

@@ -31,7 +31,13 @@ replaces it.
 the cut formula (`shape_fsubst` keeps it under substitution), then on
 the left derivation, then on the right one, carrying the left rule's
 premises (`rdata`) instead of the derivation. `g3i_bot_r` is
-`g3i_cut d (g3_botL (inlist_here _ _))`. What remains is (b)-(d).
+`g3i_cut d (g3_botL (inlist_here _ _))`.
+
+**Landed (b), 2026-10-30.** `Logic/G3Properties`: `g3i_atoms_rdata`
+(from atomic hypotheses a derivation ends in a right rule) gives
+`g3i_consistent`, `g3i_disjunction`, `g3i_existence` (at any scope, not
+only 0) and `g3i_no_lem`; `SubformulaClosed` (a record for the hint's
+`sf_closed`), `g3i_all`, `g3i_subformula`. What remains is (c) and (d).
 
 **Statements.** Pfenning, 15-317 (2017): Lecture 9, p. L9.7, Theorem 4
 (weakening) and Theorem 5 (contraction), each "with a structurally
