@@ -24,7 +24,7 @@
     5. Composition on the inside
 
     Layer: Complexity.
-    Dependencies: Topology FilterConstructions; Numbers Linarith; Reals
+    Dependencies: Topology Filter, FilterConstructions; Numbers Linarith; Reals
     Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle, MinMax;
     Hierarchy Operations, Notations; HoTT Basics, Types, Truncations,
     Spaces.Nat.Core.
@@ -35,32 +35,34 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle MinMax.
 From Quince.Numbers Require Import Linarith.
-From Quince.Topology Require Import FilterConstructions.
+From Quince.Topology Require Import Filter FilterConstructions.
 
 Local Open Scope hierarchy_scope.
 
 (** * 1. Eventually, two at a time *)
 
+(** The filter laws of [eventually], read off [isfilter_eventually]. *)
+Definition isprefilter_eventually : IsPreFilter eventually
+  := @filter_prefilter _ _ isfilter_eventually.
+
 (** What holds eventually holds eventually of a weaker property. *)
 Lemma eventually_map (P Q : nat -> HProp) (h : forall n, P n -> Q n)
   : eventually P -> eventually Q.
-Proof.
-  intro p. strip_truncations. exact (tr (p.1; fun n hn => h n (p.2 n hn))).
-Qed.
+Proof. exact (@filter_imply _ _ isprefilter_eventually P Q h). Qed.
 
-(** Two eventual facts hold together from the later of their starts. *)
+(** Two eventual facts hold together. *)
 Lemma eventually_map2 (P Q S : nat -> HProp) (h : forall n, P n -> Q n -> S n)
   : eventually P -> eventually Q -> eventually S.
 Proof.
-  intros p q. strip_truncations. destruct p as [M p], q as [N q].
-  refine (tr (nat_max M N; fun n hn => h n (p n _) (q n _))).
-  - exact (leq_trans (leq_nat_max_l M N) hn).
-  - exact (leq_trans (leq_nat_max_r M N) hn).
+  intros p q.
+  exact (@filter_imply _ _ isprefilter_eventually _ _ (fun n hn => h n (fst hn) (snd hn))
+           (@filter_meet _ _ isprefilter_eventually P Q p q)).
 Qed.
 
 (** What holds everywhere holds eventually. *)
 Definition eventually_always (P : nat -> HProp) (h : forall n, P n) : eventually P
-  := tr (0%nat; fun n _ => h n).
+  := @filter_imply _ _ isprefilter_eventually _ _ (fun n _ => h n)
+       (@filter_top _ _ isprefilter_eventually).
 
 (** * 2. The relations *)
 
