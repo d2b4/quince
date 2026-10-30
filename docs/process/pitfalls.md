@@ -161,6 +161,10 @@ entry when the tool is fixed so that the trap is gone.
   SigmaAlgebra's; write `SigmaAlgebra.measurable_join _ _ mU mV` and
   `@SigmaAlgebra.measurable_bot R _ _` (2026-10-24,
   `Measure/StepFunction`).
+- Under `Local Open Scope nat_scope`, `(n = h + h) + (n = S (h + h))`
+  parses the outer `+` as `nat_add` ("has type Type while it is
+  expected to have type nat"); write `sum (...) (...)`, and `prod`
+  for `*` (2026-10-30, `Complexity/SortingBound`).
 
 ## Universes
 
