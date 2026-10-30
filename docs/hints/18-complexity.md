@@ -359,7 +359,10 @@ or two batches (unfolding and case 3, then cases 1 and 2). The map
 splits it as (a1) steps 1–3, (a2) case 3, (a3a) case 1 and (a3b)
 case 2 ((a3) was split on 2026-10-30).
 (b) linear recurrences, step 7, one batch. (c) Akra–Bazzi, step 6, far,
-after section 5's integration and the IVT are in use here.
+after section 5's integration and the IVT are in use here; the map
+splits it (2026-10-30) as (c1) the exponent `p`, (c2) Leighton's
+Lemma 1, (c3) his Theorem 1 over the reals, (c4) his Theorem 2 with
+floors (far).
 
 **Checked against.** Lehman, Leighton and Meyer (2018), pp. 1004–1006,
 1013 and 1015 (text, and the rendered pp. 1013 and 1015); Leighton
@@ -435,6 +438,20 @@ roots (Vandermonde, section 11) are not done. The examples over `Int`
 compute `eval` of `linrec_charpoly` by `idpath`. `charpoly` and
 `eval_charpoly` were taken by `LinearAlgebra/CharPoly`, so the
 hint's names gained the `linrec_` prefix.
+
+**(c1) landed** on 2026-10-30 as `Complexity/AkraBazziExponent`:
+`ab_sum k a b p = Σ_{i<k} a i Rpower (b i) p`, continuous
+(`continuity_ab_sum`, by `continuity_exp`) and strictly decreasing
+(`ab_sum_lt`, from `ln (b i) < 0`); at least `1` at
+`ab_lo = - ln (a 0) / ln (b 0)` and at most `1` at
+`ab_hi = Σ_i |- ln A / ln (b i)|`, `A = Σ a`; `ab_exponent` by
+`ivt_value_rev` on `[min ab_lo ab_hi, ab_hi]`, `contr_ab_exponent` by
+`ab_sum_inj`. `Rpower` (`exp (p ln b)`) rather than `power` keeps the
+sum continuous in `p` without a case on `b i > 0`; `ab_sum_power`
+converts. `linarith` closes the steps with products once the products'
+signs are given as hypotheses (`Rmult_le_pos` on differences), and
+reads `/ 4` as a constant. Leighton's Lemma 1 (c2) needs
+`x^p = Rpower x p` against section 5's integral over `[bᵢ x, x]`.
 
 ## Cost semantics and amortisation
 

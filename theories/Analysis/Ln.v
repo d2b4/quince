@@ -133,3 +133,9 @@ Proof.
   intros Hx H.
   exact (transport (fun w => ln x ≤ w) ln_1 (ln_le x 1 Hx H)).
 Qed.
+
+Lemma ln_lt_0 (x : R) : 0 < x -> x < 1 -> ln x < 0.
+Proof.
+  intros Hx H.
+  exact (transport (fun w => ln x < w) ln_1 (ln_increasing x 1 Hx H)).
+Qed.
