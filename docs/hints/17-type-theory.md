@@ -1390,3 +1390,20 @@ is `false` and `B` there otherwise; the Kan structure at a line `x`
 cases on `int_side (x _ (cat_id _))`, rewriting the tube and cap with
 `int_side_line`. The ends are `ty_subst` along `ctx_end_restr`.
 The (e1)-(e6) plan is this hint's suggestion.
+**(e2) landed** as `TypeTheory/KanCase` (the type by cases on any side
+`s : Δ → Bool` kept by restriction, `case_ty`, `kan_case`),
+`KanCaseSubst` (along a map onto one side) and `IntervalSides`
+(`sides_ty`, `sides_kan`, the ends `sides_ty_end`, `sides_kan_end`).
+`case_ty`'s map moves along `side_hom`; tubes and caps go to a side
+with `pfam_to_side` and back with `pfam_of_side`; `case_comp_value`
+reads the composite with any proof that the line is on a side. Pass
+`side` explicitly to `kan_case_subst` and `case_ty_subst`: left to
+unification it becomes the constant function. In `destruct (path_ishprop
+p q)` put the path to replace second (`path_ishprop idpath p13`).
+For (e3): a map out of `case_ty` by cases, a `PresheafPartialMap.CpshMap`
+from `side_ty b` for each `b` into one type `Y`, transported along
+`side_hom` as `case_ty`'s map is, and its `GlueEquivStr.EquivStr` by
+cases from `E` and `IdEquivStr.id_equivstr`, as `kan_case` is built.
+Its target `B` over `Γ × I` restricted to `(Γ × I)|Φ` is
+`B[int_proj]` only up to a path of substitutions
+(`UnivCompType.psh_ty_mor_comp` is the pattern).
