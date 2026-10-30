@@ -37,7 +37,7 @@ From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import Derivatives FrechetDerivative DirectionalDerivative
   PartialIncrement Gradient.
 From Quince.Tensor Require Import Shape TensorArray Multilinear MultilinearExpand ArrayForm
-  IteratedPartials.
+  IteratedPartials IteratedPartialsOpen.
 
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

@@ -37,7 +37,7 @@ headers cite the hint as their route's record.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-29, when the fifth review of section 16 recorded S16-7, Glue types (d5f3f3) and (d5f3f2) landed, (d5f3d2) landed, (d5f3d) was split and (d5f3d1) landed, (d5f3c3c) and (d5f3c3b) landed, (d5f3c3) was split and (d5f3c3a) landed, (d5f3c2) landed, (d5f3c) was split and (d5f3c1) landed, the third review of section 32 found nothing, the third review of section 31 recorded S31-4, since fixed, and Glue types (d), (d3), (d4), (d4b), (d4d), (d5), (d5d), (d5d3), (d5f), (d5f2), (d5f2b), (d5f2b2) and (d5f3) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2), (d4c), (d4d1), (d4d2), (d5a), (d5b), (d5c), (d5d1), (d5d2), (d5d3a), (d5d3b), (d5e), (d5f1), (d5f2a), (d5f2b1), (d5f2b2a), (d5f2b2b), (d5f2c), (d5f3a) and (d5f3b) landed, the review of section 14 found nothing, and the fifth review of section 15 recorded S15-12 and S15-13, both since fixed (first numbered S15-11 and S15-12, reusing S15-11). Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-29, when the fifth review of section 16 recorded S16-7, since fixed, Glue types (d5f3f3) and (d5f3f2) landed, (d5f3d2) landed, (d5f3d) was split and (d5f3d1) landed, (d5f3c3c) and (d5f3c3b) landed, (d5f3c3) was split and (d5f3c3a) landed, (d5f3c2) landed, (d5f3c) was split and (d5f3c1) landed, the third review of section 32 found nothing, the third review of section 31 recorded S31-4, since fixed, and Glue types (d), (d3), (d4), (d4b), (d4d), (d5), (d5d), (d5d3), (d5f), (d5f2), (d5f2b), (d5f2b2) and (d5f3) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2), (d4c), (d4d1), (d4d2), (d5a), (d5b), (d5c), (d5d1), (d5d2), (d5d3a), (d5d3b), (d5e), (d5f1), (d5f2a), (d5f2b1), (d5f2b2a), (d5f2b2b), (d5f2c), (d5f3a) and (d5f3b) landed, the review of section 14 found nothing, and the fifth review of section 15 recorded S15-12 and S15-13, both since fixed (first numbered S15-11 and S15-12, reusing S15-11). Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -593,7 +593,7 @@ commutative ring unless a row says otherwise.
 | The top exterior power (c1): the product `ι v₁ ⋯ ι vₙ` in `Λ(M)` is multilinear and alternating, so in `Λ(Fⁿ)` it is `det v` times `ι e₁ ⋯ ι eₙ` | present | Quince `Tensor/ExteriorWedge` (original; Mathlib `ExteriorAlgebra.ιMulti` for the shape); over any commutative ring; `fjoin` of `Tensor/MultilinearExpand` over any type of entries |
 | The top exterior power (c2): the `n`-th exterior power of `Fⁿ` is free of rank one, and the determinant is the induced map | present | Quince `Tensor/ExteriorWords`, `ExteriorLift`, `ExteriorPower`, `ExteriorTop` (original; Mathlib `ExteriorAlgebra.liftAlternating`, `exteriorPower` for the shapes); `Λⁿ(M)` the span of the `n`-fold products, with no grading; an alternating map lifted through words of the free algebra |
 | Tensor calculus on `R`ⁿ (a): the Jacobian and the Hessian as arrays; the chain rule, the Jacobian-vector and vector-Jacobian products as contractions; the Hessian symmetric under its transposition; second-order Taylor in array form | present | Quince `Tensor/JacobianArray`, `HessianArray` (original; Spivak, *Calculus on Manifolds*, chapter 2, for the statements); back-propagation through one map as a vector-Jacobian product; symmetry under `ExcludedMiddle` |
-| Tensor calculus on `R`ⁿ (b): iterated partials of order `k` along words of coordinates, unchanged by exchanging two adjacent letters for continuous partials; their array of shape `[n, ..., n]`, fixed by adjacent transpositions | present | Quince `Tensor/IteratedPartials` (original; Spivak, *Calculus on Manifolds*, chapter 2, for the statements); over all of `R`ⁿ, not an open subset; under `ExcludedMiddle` |
+| Tensor calculus on `R`ⁿ (b): iterated partials of order `k` along words of coordinates, unchanged by exchanging two adjacent letters for continuous partials; their array of shape `[n, ..., n]`, fixed by adjacent transpositions | present | Quince `Tensor/IteratedPartials`, the theorems in `IteratedPartialsOpen` (original; Spivak, *Calculus on Manifolds*, chapter 2, for the statements); over all of `R`ⁿ, not an open subset; under `ExcludedMiddle` |
 | Tensor calculus on `R`ⁿ (b′): (b) restated on an open set, as Spivak states it, through maps equal near a point having equal derivatives there | present | Quince `Tensor/IteratedPartialsOpen`, with `IsOpenVec` (`Analysis/OpenVec`, the Euclidean open sets by `Topology/EuclideanCompact`) and `rpartial_local` (`Analysis/PartialIncrement`); original; Lebl, *Basic Analysis II*, version 6.3, Proposition 8.6.2 and Exercise 8.6.3, for the statements |
 | Tensor calculus on `R`ⁿ (c): higher derivatives as symmetric multilinear maps: the `k`-linear form of an array of shape `[n, ..., n]`, fixed by its values at basis vectors; the derivative form of order `k`, unchanged by exchanging adjacent vectors; of order one the directional derivative | present | Quince `Tensor/ArrayForm`, `HigherDerivative` (original; Spivak, *Calculus on Manifolds*, chapter 2, for the statements); symmetry under `ExcludedMiddle` |
 | Tensor calculus on `R`ⁿ (d): the derivative form of order `k` as the iterated directional derivative along `v₁, ..., vₖ`, for continuous partials | present | Quince `Tensor/IteratedDirectional`, `ArrayForm` (original; Spivak, *Calculus on Manifolds*, chapter 2, for the statements); along a line, the derivative of the form of order `k` on `v, ..., v` the form of order `k + 1`; under `ExcludedMiddle` |
@@ -895,26 +895,15 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S16-7** (fifth review of section 16, 2026-10-29):
-  `Tensor/IteratedPartials` proves `partials_swap`,
-  `partials_array_at_symmetric` and `partials_array_symmetric` over all
-  of `R`ⁿ, and `Tensor/IteratedPartialsOpen`, landed since the last
-  review, proves the same three on an open set `U`
-  (`partials_swap_on`, `partials_array_at_symmetric_on`,
-  `partials_array_symmetric_on`) by the same induction and the same
-  reindexing; its Example `partials_array_symmetric_full` already gets
-  the whole-space statement from the open one through
-  `isopenvec_full`, `isiteratedpartials_on_full` and
-  `partialscontinuous_on_full`. Two proofs of Schwarz's theorem along a
-  word are kept in step by hand. Fixing it gains one proof of each.
-  `Tensor/HigherDerivative` uses `partials_swap`; `ArrayForm` and
-  `IteratedDirectional` import `IteratedPartials` for its definitions. Fix (one batch, statements
-  unchanged): state the three whole-space theorems in
-  `IteratedPartialsOpen` as corollaries of the `_on` ones at the full
-  set, the Example becoming `partials_array_symmetric`; delete the
-  proofs from `IteratedPartials`, which keeps its predicates, arrays
-  and `length_swap`; `HigherDerivative` imports `IteratedPartialsOpen`;
-  update both headers, row (b)'s Sources and the ledger rows.
+None is open.
+
+S16-7, the finding of the fifth review of section 16 (2026-10-29), was
+fixed on 2026-10-29: `Tensor/IteratedPartialsOpen` states
+`partials_swap`, `partials_array_at_symmetric` and
+`partials_array_symmetric` over all of `R`ⁿ as corollaries of its `_on`
+theorems at the full set, and `Tensor/IteratedPartials` keeps only the
+predicates, `length_swap` and the arrays; `HigherDerivative` imports
+the open file. Statements unchanged.
 
 The third review of section 32 (2026-10-29) found nothing: since the
 second (2026-10-24) no section 32 row landed, and the fixes that touched

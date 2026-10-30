@@ -14,8 +14,10 @@
     equal on that ball. So the array of partials of order [k] at a
     point of [U] is fixed by the transposition of any two adjacent
     indices. Over the whole space these are Tensor/IteratedPartials'
-    hypotheses. Examples: the two predicates unfold to their
-    statements; the whole space carries (b)'s partials.
+    hypotheses, so section 5 gets row (b)'s whole-space theorems
+    ([partials_swap], [partials_array_at_symmetric],
+    [partials_array_symmetric]) from the ones on [U]. Examples: the two
+    predicates unfold to their statements.
 
     Original; Lebl, *Basic Analysis II*, version 6.3, Proposition 8.6.2
     and Exercise 8.6.3 (pages 60 to 62), for the statements.
@@ -25,6 +27,7 @@
     2. The partials on [U] are fixed by the map on [U]
     3. Exchanging two adjacent letters
     4. The array of partials of order [k]
+    5. Over the whole space
 
     Layer: Tensor.
     Dependencies: IteratedPartials, TensorArray, Shape; Analysis
@@ -189,15 +192,48 @@ Section Symmetric.
       = partials_array P (S (S k)) y.
   Proof. exact (partials_array_at_symmetric_on U oU K f P hP hc 0 k hl y u). Qed.
 
-  (** Over the whole space this is Tensor/IteratedPartials' theorem. *)
-  Example partials_array_symmetric_full {n : nat} (K : nat) (f : fvec (R := R) n -> R)
+End Symmetric.
+
+(** * 5. Over the whole space *)
+
+(** The theorems of row (b), over all of [Rⁿ]: the open set is the
+    whole space, at which Tensor/IteratedPartials' hypotheses are the
+    ones on [U]. *)
+Section Full.
+
+  Context `{em : ExcludedMiddle} `{fe : Funext}.
+
+  Theorem partials_swap {n : nat} (K : nat) (f : fvec (R := R) n -> R)
+    (P : list (Fin n) -> fvec (R := R) n -> R) (hP : IsIteratedPartials K f P)
+    (hc : PartialsContinuous K P)
+    : forall u i j w, (length (u ++ i :: j :: w) <= K)%nat
+      -> forall y, P (u ++ i :: j :: w) y = P (u ++ j :: i :: w) y.
+  Proof.
+    intros u i j w hl y.
+    exact (partials_swap_on _ isopenvec_full K f P (isiteratedpartials_on_full K f P hP)
+             (partialscontinuous_on_full K P hc) u i j w hl y tt).
+  Qed.
+
+  (** The array of partials of order [p + 2 + k ≤ K] is fixed by the
+      transposition of its indices [p] and [p + 1]. *)
+  Theorem partials_array_at_symmetric {n : nat} (K : nat) (f : fvec (R := R) n -> R)
+    (P : list (Fin n) -> fvec (R := R) n -> R) (hP : IsIteratedPartials K f P)
+    (hc : PartialsContinuous K P) (p k : nat) (hl : (p + S (S k) <= K)%nat) (y : fvec n)
+    : array_transpose_at n n (shape_repeat k n) (shape_repeat p n) (partials_array_at P p k y)
+      = partials_array_at P p k y.
+  Proof.
+    exact (partials_array_at_symmetric_on _ isopenvec_full K f P
+             (isiteratedpartials_on_full K f P hP) (partialscontinuous_on_full K P hc)
+             p k hl y tt).
+  Qed.
+
+  (** At the front: the array of partials of order [k + 2 ≤ K] is fixed
+      by transposing its first two indices. *)
+  Corollary partials_array_symmetric {n : nat} (K : nat) (f : fvec (R := R) n -> R)
     (P : list (Fin n) -> fvec (R := R) n -> R) (hP : IsIteratedPartials K f P)
     (hc : PartialsContinuous K P) (k : nat) (hl : (S (S k) <= K)%nat) (y : fvec n)
     : array_transpose_at n n (shape_repeat k n) nil (partials_array P (S (S k)) y)
       = partials_array P (S (S k)) y.
-  Proof.
-    exact (partials_array_symmetric_on _ isopenvec_full K f P (isiteratedpartials_on_full K f P hP)
-             (partialscontinuous_on_full K P hc) k hl y tt).
-  Qed.
+  Proof. exact (partials_array_at_symmetric K f P hP hc 0 k hl y). Qed.
 
-End Symmetric.
+End Full.
