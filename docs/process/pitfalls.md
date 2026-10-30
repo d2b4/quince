@@ -813,6 +813,11 @@ entry when the tool is fixed so that the trap is gone.
   itself, `transport El (ap F p) w`, from the definition on; then
   chains of them close by `transport_pp El` and irrelevance of paths
   in `U` (2026-10-29, `TypeTheory/Reducibility`).
+- `induction l` on a `Hierarchy/List` list fails when the goal is a
+  `nat` inequality `_ <= _`: it warns "Cannot remove l" and leaves `l`
+  in both cases, with an induction hypothesis about `l` itself.
+  `simple_list_induction l h t IH` from `Hierarchy/List` works
+  (2026-10-30, `Complexity/Amortised`).
 - `destruct e` on a path `e : x = t` whose free variable `x` is on the
   left and whose right side `t` is not a variable does not substitute
   `x`: the goal keeps `x` and the step after fails with an unrelated

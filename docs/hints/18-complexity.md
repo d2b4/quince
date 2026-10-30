@@ -722,6 +722,18 @@ Theorem counter_cost (n : nat) : (cost (run (fun _ => incr) n nil) <= 2 * n)%nat
 and 22 (text); Erickson, lecture 9 (Fall 2013), pp. 1–4 (text); Tarjan
 (1985) not read. The statements typechecked at `05b6a89`.
 
+
+**Landed** on 2026-10-30 as `Complexity/Cost` and
+`Complexity/Amortised`, along the route above. The writer functor's
+`Build_Functor` leaves the `IsHSet (M × X)` goal first (`exact _`, as
+`maybe_functor`); `rkl` takes only `C`, so a Kleisli `Example` names
+`rkl (C := hset_precategory) X`. `cret`, `cbind` and the cost monad's
+bind are the writer's by `idpath`. `induction` on a `list` fails when
+the goal is a `<=` (it cannot generalise the list; "Cannot remove");
+`simple_list_induction` from `Hierarchy/List` works. No `lia` exists
+for `nat`: rearrange with `nat_add_assoc`, `nat_add_comm`,
+`nat_add_succ_r` and `nat_add_monotone`. The next absent row of
+section 18 is Lower bounds by counting.
 ## Lower bounds by counting
 
 **Statements.** Knuth's volume 3 and CLRS section 8.1 were not read
