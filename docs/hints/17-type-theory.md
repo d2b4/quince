@@ -1662,3 +1662,18 @@ file compiles in about two seconds. For (f3d4):
 `UnglueSubst.unglue_subst` for `unglue_restrict`, and this file's
 `ug_glue_subst` and `uf_path_subst` for (f3b)'s `unglue_eqv_extends_el`
 and `_path`.
+
+**(f3d4) landed** as `TypeTheory/UnglueEquivSubst` (`unglue_eqv_subst`),
+in `UnglueEquivRestrict.unglue_eqv_restrict`'s proof with no new
+definition: `path_equivstr`, `eqv_el_map_path` along
+`UnglueSubst.unglue_subst`, `elv_eqv_el_transport` (or
+`elv_eqv_path_transport`) along `glue_ty_subst`, then `cbn [eqv_el
+eqv_subst unglue_eqv pfam_pull pr1]` and `UnglueEquivFillSubst`'s
+`ug_glue_subst` (or `uf_path_subst`) with `Q := idpath`. The three
+input goals, after `cbn [pfam_push pr1]`, are `ap elv (ap (b.1 m0 f0)
+(path_ishprop p p'))` for the cap and the tube and `elv_pfam` with
+`elv_pfam_ty` along `(glue_ty_subst σ w)^`, given by name, for the
+partial element. `GlueKanSubst.glue_kan_subst` was not needed. The file
+compiles in about two seconds. (f3e), Corollary 10, is next: (f3c)
+gives the structure on `φ`, this file its stability along `σ`, and
+`UnivCompGlue.ucomp_code_restrict` the pattern for the code on `φ`.
