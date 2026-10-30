@@ -1223,6 +1223,25 @@ does not unify with `PFam ?C`. For (d5f3c3), on `φh` the two fields of
 `ucomp_str_l` are now compared by `coe_ext_decode_elv` and
 `coe_fib_path_decode_elv`, with `pc`, `pr`, `pr'` from
 `ucomp_coe_subst`'s line path.
+**(d5f3c3) split, and (d5f3c3a) landed** as `TypeTheory/UpartCoeSubst`
+(`upart_line_subst`, `coe_ext_upart_subst`, `coe_fib_path_upart_subst`)
+and `TypeTheory/UnivStrLSubst` (`ucomp_str_l_subst_el`, `_path`). The
+row became (c3a) `ucomp_str_l` along `h`, (c3b) `ucomp_str_r` along
+`h`, (c3c) the join `ucomp_equivstr` with `glue_eqv_subst`. The lines
+are related by `pz : (z' m g).1 = cat_comp (z m g).1 h`; the inputs'
+types are left as `_`, fixed by the conclusion. `unfold ucomp_str_l`,
+`rewrite (fst (eqv_el_map_path …))` on each side and
+`elv_eqv_el_transport` reach `coe_ext` of the carried inputs; there
+`coe_ext_decode_elv` with `_` for the inputs took 21 s, then timed
+out, while the same lemma over variable inputs (`coe_ext_upart_subst`)
+takes them at once. For (c3b), do the same for `ucomp_str_r`: it is
+`id_equivstr` of `cap_end_kan` restricted to `r = r'` (`kan_subst`
+along the inclusion), carried along `ucomp_ty_cap`, `cap_sub_r` and
+`ucomp_map_sub_r` (`UnivCompStrs`); compare `id_ext` and its path by
+`KanFillSubst.id_ext_subst`, `path_fill_subst` and the `_line` lemmas,
+as `UnivCompEquiv.ucomp_strs_agree` does, with `cap_end_tm_subst`
+(d5f3a) for the points. (c3c) then reads `ucomp_equivstr` through
+`join_el_l`/`join_el_r` on each face and `elv_glue_eqv_subst_el`.
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
 rendered p. 21; Orton and Pitts (2018), pp. 19–28 (text); Licata et
