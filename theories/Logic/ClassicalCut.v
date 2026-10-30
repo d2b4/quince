@@ -21,16 +21,17 @@
     2. Cut
 
     Layer: Logic.
-    Dependencies: Logic Syntax, NaturalDeduction, CutAdmissible,
-    ClassicalG3; TypeTheory Binding, Substitution; Hierarchy FinSets,
-    List, ListLength; HoTT Basics, Types, Spaces.Nat.Core.
+    Dependencies: Logic Syntax, NaturalDeduction, G3Structural,
+    CutAdmissible, ClassicalG3; TypeTheory Binding, Substitution;
+    Hierarchy FinSets, List, ListLength; HoTT Basics, Types,
+    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets List ListLength.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Logic Require Import Syntax NaturalDeduction CutAdmissible ClassicalG3.
+From Quince.Logic Require Import Syntax NaturalDeduction G3Structural CutAdmissible ClassicalG3.
 
 Local Open Scope list_scope.
 

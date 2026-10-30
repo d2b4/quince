@@ -37,7 +37,7 @@ headers cite the hint as their route's record.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-30, when S19-1 was fixed, the review of section 19 recorded S19-1 to S19-4, section 19's rows from Propositional and first-order logic (a) to Proofs as morphisms (b) landed, Complexity classes (b) landed, Complexity classes was split and its (a) landed, A reasonable machine model (b) landed, S7-13 was fixed, the review of section 7 recorded S7-13, A reasonable machine model and complexity classes was split and its (a) landed, Cost semantics and amortisation and Recurrences (c4c) landed, S17-8 and S17-7 were fixed, the review of section 17 recorded S17-7 and S17-8, Recurrences (c4b2) landed, Recurrences (c4b) was split and (c4b1) landed, (c4) was split and (c4a) landed, Recurrences (c3) and (c2) landed, S6-26 was fixed, the sixth review of section 6 recorded S6-26, Recurrences (c1) and (b) landed, Recurrences (a3b) landed, (a3) was split and (a3a) landed, (a2) landed, S18-3 and S18-2 were fixed, the second review of section 18 recorded S18-2 and S18-3, Recurrences was split and (a1) landed, asymptotic notation (b) landed, asymptotic notation was split and (a) landed, Glue types (f3e) landed, S5-18 was fixed, the sixth review of section 5 recorded S5-18, Glue types (f3d4), (f3d3) and (f3d2) landed, (f3d) was split and (f3d1) landed, (f3c) landed, S4-14 and S4-13 were fixed, the sixth review of section 4 recorded S4-13 and S4-14, Glue types (f3b) landed, (f3) was split and (f3a) landed, Glue types (f2d), (f2c) and (f2b) landed, S3-10 and S3-9 were fixed, the sixth review of section 3 recorded S3-9 and S3-10, (f2) was split and (f2a) landed, (f) was split and Glue types (f1) landed, (e6b) and (e6a) landed, Glue types (e5) landed, S1-12 was fixed, the sixth review of section 1 recorded S1-12, Glue types (e4) landed, (e3) and (e2) landed, (e) was split and (e1) landed, (d5f3f4) landed, the fifth review of section 16 recorded S16-7, since fixed, Glue types (d5f3f3) and (d5f3f2) landed, (d5f3d2) landed, (d5f3d) was split and (d5f3d1) landed, (d5f3c3c) and (d5f3c3b) landed, (d5f3c3) was split and (d5f3c3a) landed, (d5f3c2) landed, (d5f3c) was split and (d5f3c1) landed, the third review of section 32 found nothing, the third review of section 31 recorded S31-4, since fixed, and Glue types (d), (d3), (d4), (d4b), (d4d), (d5), (d5d), (d5d3), (d5f), (d5f2), (d5f2b), (d5f2b2) and (d5f3) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2), (d4c), (d4d1), (d4d2), (d5a), (d5b), (d5c), (d5d1), (d5d2), (d5d3a), (d5d3b), (d5e), (d5f1), (d5f2a), (d5f2b1), (d5f2b2a), (d5f2b2b), (d5f2c), (d5f3a) and (d5f3b) landed, the review of section 14 found nothing, and the fifth review of section 15 recorded S15-12 and S15-13, both since fixed (first numbered S15-11 and S15-12, reusing S15-11). Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-30, when S19-2 and S19-1 were fixed, the review of section 19 recorded S19-1 to S19-4, section 19's rows from Propositional and first-order logic (a) to Proofs as morphisms (b) landed, Complexity classes (b) landed, Complexity classes was split and its (a) landed, A reasonable machine model (b) landed, S7-13 was fixed, the review of section 7 recorded S7-13, A reasonable machine model and complexity classes was split and its (a) landed, Cost semantics and amortisation and Recurrences (c4c) landed, S17-8 and S17-7 were fixed, the review of section 17 recorded S17-7 and S17-8, Recurrences (c4b2) landed, Recurrences (c4b) was split and (c4b1) landed, (c4) was split and (c4a) landed, Recurrences (c3) and (c2) landed, S6-26 was fixed, the sixth review of section 6 recorded S6-26, Recurrences (c1) and (b) landed, Recurrences (a3b) landed, (a3) was split and (a3a) landed, (a2) landed, S18-3 and S18-2 were fixed, the second review of section 18 recorded S18-2 and S18-3, Recurrences was split and (a1) landed, asymptotic notation (b) landed, asymptotic notation was split and (a) landed, Glue types (f3e) landed, S5-18 was fixed, the sixth review of section 5 recorded S5-18, Glue types (f3d4), (f3d3) and (f3d2) landed, (f3d) was split and (f3d1) landed, (f3c) landed, S4-14 and S4-13 were fixed, the sixth review of section 4 recorded S4-13 and S4-14, Glue types (f3b) landed, (f3) was split and (f3a) landed, Glue types (f2d), (f2c) and (f2b) landed, S3-10 and S3-9 were fixed, the sixth review of section 3 recorded S3-9 and S3-10, (f2) was split and (f2a) landed, (f) was split and Glue types (f1) landed, (e6b) and (e6a) landed, Glue types (e5) landed, S1-12 was fixed, the sixth review of section 1 recorded S1-12, Glue types (e4) landed, (e3) and (e2) landed, (e) was split and (e1) landed, (d5f3f4) landed, the fifth review of section 16 recorded S16-7, since fixed, Glue types (d5f3f3) and (d5f3f2) landed, (d5f3d2) landed, (d5f3d) was split and (d5f3d1) landed, (d5f3c3c) and (d5f3c3b) landed, (d5f3c3) was split and (d5f3c3a) landed, (d5f3c2) landed, (d5f3c) was split and (d5f3c1) landed, the third review of section 32 found nothing, the third review of section 31 recorded S31-4, since fixed, and Glue types (d), (d3), (d4), (d4b), (d4d), (d5), (d5d), (d5d3), (d5f), (d5f2), (d5f2b), (d5f2b2) and (d5f3) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2), (d4c), (d4d1), (d4d2), (d5a), (d5b), (d5c), (d5d1), (d5d2), (d5d3a), (d5d3b), (d5e), (d5f1), (d5f2a), (d5f2b1), (d5f2b2a), (d5f2b2b), (d5f2c), (d5f3a) and (d5f3b) landed, the review of section 14 found nothing, and the fifth review of section 15 recorded S15-12 and S15-13, both since fixed (first numbered S15-11 and S15-12, reusing S15-11). Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -819,7 +819,7 @@ Intuitionistic logic comes first; a classical result takes
 | --- | --- | --- |
 | Propositional and first-order logic (a): scoped formulas over section 17's terms, substitution laws; intuitionistic and classical ND with weakening, substitution, cut; G3, identity, G3 into ND | present | Quince `Logic/Syntax`, `NaturalDeduction` (`nd_subst`, `nd_dne`), `SequentG3` (`g3i_id`, `g3i_nd`); original, following Forster, Kirst and Wehr, arXiv 2006.04399v2, and Pfenning, 15-317 (2017); needs section 17's syntax with binding (a); split 2026-10-30 |
 | Propositional and first-order logic (b): Heyting and Boolean semantics; Lindenbaum-Tarski algebras; propositional soundness and completeness for Heyting and Boolean algebras | present | Quince `OrderTheory/PreorderLattice`, `PreorderHeyting`, `Logic/HeytingSemantics` (`heyting_sound`, `boolean_sound`), `Lindenbaum` (`heyting_complete`, `boolean_complete`); original, following Forster, Kirst and Wehr, arXiv 2006.04399v2, section 4; needs (a) and section 1's Heyting and Boolean row |
-| Cut elimination (a): weakening, contraction, substitution and cut admissible in first-order G3; natural deduction into G3 | present | Quince `Logic/CutAdmissible` (`g3i_weaken`, `g3i_contract`, `g3i_subst`, `g3i_cut`, `nd_g3i`, `nd_iff_g3i`); original, following Pfenning, 15-317 Lectures 9-10 (2017), Theorems 4-5 (p. L9.7), Theorem 1 (p. L10.2), Theorem 2 (p. L10.6); needs "Propositional and first-order logic" (a); split 2026-10-30; [hint](hints/19-logic.md) |
+| Cut elimination (a): weakening, contraction, substitution and cut admissible in first-order G3; natural deduction into G3 | present | Quince `Logic/G3Structural` (`g3i_weaken`, `g3i_contract`, `g3i_subst`), `CutAdmissible` (`g3i_cut`, `nd_g3i`, `nd_iff_g3i`); original, following Pfenning, 15-317 Lectures 9-10 (2017), Theorems 4-5 (p. L9.7), Theorem 1 (p. L10.2), Theorem 2 (p. L10.6); needs "Propositional and first-order logic" (a); split 2026-10-30; [hint](hints/19-logic.md) |
 | Cut elimination (b): consistency, disjunction and existence properties; subformula property | present | Quince `Logic/G3Properties` (`g3i_consistent`, `g3i_disjunction`, `g3i_existence`, `g3i_no_lem`, `nd_disjunction`, `nd_existence`, `g3i_subformula`); original, following Pfenning, 15-317 Lecture 9 (2017), Theorems 1-2 (p. L9.6); needs (a); split 2026-10-30; [hint](hints/19-logic.md) |
 | Cut elimination (c): normal natural deductions (verifications and uses); G3 into them, so every natural deduction has a normal form | present | Quince `Logic/NormalDeduction` (`nf_up`, `ne_down`, `nf_hsubst`), `NormalForm` (`g3i_nf_up`, `nd_normalise`, `nf_up_g3i`, `nf_up_iff_g3i`); original, following Pfenning, 15-317 Lecture 9 (2017), section 2 (pp. L9.2-L9.5); needs (a); section 17's abstract rewriting only for strong normalisation; split 2026-10-30; [hint](hints/19-logic.md) |
 | Cut elimination (d): classical G3 with multiple succedents, cut there, equivalent to classical natural deduction | present | Quince `Logic/ClassicalG3` (`g3c`, `g3c_weaken`, `g3c_subst`, `g3c_id`), `ClassicalCut` (`g3c_cut`), `ClassicalNd` (`nd_g3c`, `g3c_nd`, `nd_iff_g3c`); original, following Pfenning, 15-317 Lecture 9 (2017), section 5 (p. L9.10), with the cut of (a); needs (a); split 2026-10-30; [hint](hints/19-logic.md) |
@@ -948,44 +948,27 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S19-2, the second finding of the review of section 19 (2026-10-30):
-`Logic/CutAdmissible` has 449 lines, against the 250-line guideline,
-in five sections on three subjects. The structural rules of G3
-(weakening, contraction, the `ctx_incl` lemmas, substitution, `g3i_shift`, `g3i_inst`, `shape_fsubst`;
-sections 1 and 2, lines 51-202) come first. Cut (`rdata`, `CutAt`,
-`cut_right`, `cut_left`, `g3i_cut`; sections 3 and 4) is next, then
-`nd_g3i` and `nd_iff_g3i` (section 5). Fixing it gives each subject a
-file within the guideline, and the files that need only weakening or
-substitution stop importing cut. What builds on it: `G3Properties`,
-`NormalForm`, `ClassicalG3`, `ClassicalCut`, `ClassicalNd`,
-`UniversalModel`, `StandardModel`, `KripkeComplete`,
-`StandardComplete` and `KripkeStability`. Fix, one batch: move
-sections 1 and 2, with every name and statement kept, into a new
-`Logic/G3Structural` (about 160 lines), which `CutAdmissible` imports.
-Then add `G3Structural` to the imports of each file above that uses
-a moved name.
-
 S19-3, the third finding of the review of section 19 (2026-10-30):
 the inclusion of contexts `ctx_incl` is defined in
 `Logic/NaturalDeduction` with `ctx_incl_cons`, `ctx_incl_tl` and
 `ctx_incl_shift`, but its reflexivity is `ClassicalG3.ctx_incl_refl`,
 its least element `Lindenbaum.ctx_incl_nil` and its transitivity
-`CutAdmissible.ctx_incl_trans`. Each is also written out inline
+`G3Structural.ctx_incl_trans`. Each is also written out inline
 elsewhere: reflexivity as `fun ψ i => i` in `KripkeComplete` (line
-200) and `StandardComplete` (line 109), the empty context as
+184) and `StandardComplete` (line 110), the empty context as
 `fun _ e => Empty_rec e` in `Glivenko` (lines 65 and 164), and
 transitivity in `NdcTheoryLaws` (line 69). Fixing it gives the
 preorder's laws one place beside its definition, and the files that
 need them no longer import `ClassicalG3`, `Lindenbaum` or
-`CutAdmissible` for them. What builds on it: every Logic file that
+`G3Structural` for them. What builds on it: every Logic file that
 weakens a derivation, the later rows of section 19 included. Fix, one
 batch: a new `Logic/ContextIncl` over `Logic/Syntax` holding `ctx_incl` and
 every `ctx_incl_*` lemma of `NaturalDeduction`, `ClassicalG3`,
-`Lindenbaum` and `CutAdmissible` (`_refl`, `_nil`, `_trans`, `_cons`,
+`Lindenbaum` and `G3Structural` (`_refl`, `_nil`, `_trans`, `_cons`,
 `_tl`, `_shift`, `_absorb`, `_under`, `_swap`), with names and
 statements kept. `NaturalDeduction` imports it, which also brings that
 file, at 255 lines, under the guideline. Replace the inline copies by
-the lemmas. Take it after S19-2, which moves `CutAdmissible`'s copies.
+the lemmas.
 
 S19-4, the fourth finding of the review of section 19 (2026-10-30):
 two laws of the algebras in `Hierarchy/` are proved in

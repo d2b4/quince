@@ -19,17 +19,17 @@
 
     Layer: Logic.
     Dependencies: Logic Syntax, NaturalDeduction, SequentG3,
-    CutAdmissible, KripkeModel, KripkeSound, UniversalModel,
-    KripkeComplete; TypeTheory Binding, Substitution; Hierarchy Operations, Notations, Orders,
-    FinSets, List, ListLength; HoTT Basics, Types, Truncations.Core,
-    Spaces.Nat.Core.
+    G3Structural, KripkeModel, KripkeSound, UniversalModel,
+    KripkeComplete; TypeTheory Binding, Substitution; Hierarchy
+    Operations, Notations, Orders, FinSets, List, ListLength; HoTT
+    Basics, Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders FinSets List ListLength.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Logic Require Import Syntax NaturalDeduction SequentG3 CutAdmissible KripkeModel
+From Quince.Logic Require Import Syntax NaturalDeduction SequentG3 G3Structural KripkeModel
   KripkeSound UniversalModel KripkeComplete.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.

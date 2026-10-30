@@ -25,9 +25,9 @@ replaces it.
 
 ## Cut elimination
 
-**Landed (a), 2026-10-30.** `Logic/CutAdmissible` has `g3i_weaken`,
-`g3i_contract`, `g3i_subst`, `g3i_shift`, `g3i_inst`, `g3i_cut` and
-`nd_g3i`, with route steps 1-5 below done another way: there is no
+**Landed (a), 2026-10-30.** `Logic/G3Structural` has `g3i_weaken`,
+`g3i_contract`, `g3i_subst`, `g3i_shift` and `g3i_inst`, and
+`Logic/CutAdmissible` has `g3i_cut` and `nd_g3i`, with route steps 1-5 below done another way: there is no
 `g3i_height` and no `fsize`. Cut is by induction on `form_shape` of
 the cut formula (`shape_fsubst` keeps it under substitution), then on
 the left derivation, then on the right one, carrying the left rule's

@@ -21,7 +21,7 @@
     2. From G3 to classical natural deduction
 
     Layer: Logic.
-    Dependencies: Logic Syntax, NaturalDeduction, CutAdmissible,
+    Dependencies: Logic Syntax, NaturalDeduction, G3Structural,
     ClassicalG3, ClassicalCut; TypeTheory Binding, Substitution;
     Hierarchy FinSets, List, ListLength; HoTT Basics, Types,
     Spaces.Nat.Core.
@@ -31,7 +31,7 @@
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets List ListLength.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Logic Require Import Syntax NaturalDeduction CutAdmissible ClassicalG3 ClassicalCut.
+From Quince.Logic Require Import Syntax NaturalDeduction G3Structural ClassicalG3 ClassicalCut.
 
 Local Open Scope list_scope.
 

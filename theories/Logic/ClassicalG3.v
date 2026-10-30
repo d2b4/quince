@@ -23,7 +23,7 @@
     3. Identity
 
     Layer: Logic.
-    Dependencies: Logic Syntax, NaturalDeduction, CutAdmissible;
+    Dependencies: Logic Syntax, NaturalDeduction, G3Structural;
     TypeTheory Binding, Substitution; Hierarchy FinSets, List,
     ListLength; HoTT Basics, Types, Spaces.Nat.Core.
 
@@ -32,7 +32,7 @@
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets List ListLength.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Logic Require Import Syntax NaturalDeduction CutAdmissible.
+From Quince.Logic Require Import Syntax NaturalDeduction G3Structural.
 
 Local Open Scope list_scope.
 
