@@ -8,9 +8,10 @@ commit, so every definition marked "proposed" is a shape for the first
 batch to adopt or change, typechecked over Quince's hierarchy. Since
 2026-10-30 the first node, propositional and first-order logic, is in
 `theories/Logic/` (`Syntax`, `NaturalDeduction`, `SequentG3`,
-`HeytingSemantics`, `Lindenbaum`), and its hint is deleted; where a hint
-below proposes `FolSig`, `form`, `fsubst`, `nd`, `g3i`, `prop_sig`,
-`heval` or `qfree`, those files' declarations are the ones to use.
+`HeytingSemantics`, `Lindenbaum`, and `Fragments` for `qfree` and
+`neg_fragment`), and its hint is deleted; where a hint below proposes
+`FolSig`, `form`, `fsubst`, `nd`, `g3i`, `prop_sig`, `heval`, `qfree`
+or `neg_fragment`, those files' declarations are the ones to use.
 
 The hints share one design choice, made in `Logic/Syntax`: formulas use
 well-scoped de Bruijn syntax, indexed by the number of free variables,

@@ -50,22 +50,6 @@ Definition prop_sig (A : Type) : FolSig
 Definition patom {A : Type} {n : nat} (P : A) : form (prop_sig A) n
   := fatom (P : fol_pred (prop_sig A)) (fun i : Fin 0 => Empty_rec i).
 
-(** Quantifier-free formulas. *)
-Fixpoint qfree {Sg : FolSig} {n : nat} (φ : form Sg n) : Type
-  := match φ with
-     | @fbot _ _ => Unit
-     | @fatom _ _ _ _ => Unit
-     | @fimp _ _ φ ψ => (qfree φ * qfree ψ)%type
-     | @fand _ _ φ ψ => (qfree φ * qfree ψ)%type
-     | @forr _ _ φ ψ => (qfree φ * qfree ψ)%type
-     | @fall _ _ _ => Empty
-     | @fex _ _ _ => Empty
-     end.
-
-Example qfree_peirce {A : Type} (P Q : A)
-  : qfree (fimp (fimp (fimp (patom (n := 0) P) (patom Q)) (patom P)) (patom P))
-  := ((tt, tt, tt), tt).
-
 (** * 2. Evaluation *)
 
 Section Eval.

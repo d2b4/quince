@@ -28,8 +28,8 @@
     3. The subformula property
 
     Layer: Logic.
-    Dependencies: Logic Syntax, NaturalDeduction, SequentG3,
-    CutAdmissible, HeytingSemantics; TypeTheory Binding, Substitution;
+    Dependencies: Logic Syntax, Fragments, NaturalDeduction, SequentG3,
+    CutAdmissible; TypeTheory Binding, Substitution;
     Hierarchy FinSets, List, ListLength; HoTT Basics, Types,
     Spaces.Nat.Core.
 
@@ -38,8 +38,8 @@
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets List ListLength.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Logic Require Import Syntax NaturalDeduction SequentG3 CutAdmissible
-  HeytingSemantics.
+From Quince.Logic Require Import Syntax Fragments NaturalDeduction SequentG3
+  CutAdmissible.
 
 Local Open Scope list_scope.
 
@@ -256,17 +256,6 @@ Section Subformula.
   Defined. (* data: the predicate's witnesses on every sequent are the result *)
 
   (** The worked case: quantifier-free formulas. *)
-  Lemma qfree_fsubst {m : nat} (φ : form Sg m) {n : nat} (σ : Fin m -> term Sg n)
-    : qfree φ -> qfree (fsubst φ σ).
-  Proof.
-    revert n σ.
-    induction φ as [m | m P ts | m φ IHφ ψ IHψ | m φ IHφ ψ IHψ | m φ IHφ ψ IHψ
-                   | m φ IH | m φ IH]; intros n σ; cbn.
-    1, 2: exact idmap.
-    1, 2, 3: intros [h k]; exact (IHφ _ σ h, IHψ _ σ k).
-    1, 2: exact idmap.
-  Defined. (* data: the witness is the result *)
-
   Definition qfree_closed : SubformulaClosed (fun n φ => qfree (Sg := Sg) (n := n) φ).
   Proof.
     srapply Build_SubformulaClosed; cbn.

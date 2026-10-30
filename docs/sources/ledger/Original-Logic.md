@@ -7,6 +7,7 @@ Their history is in `Original.md`; the conventions are in
 | Quince file | Note |
 | --- | --- |
 | `theories/Logic/Syntax.v` | original; after Forster, Kirst and Wehr, arXiv 2006.04399v2, Definitions 1-2, pp. 4-5 [1] |
+| `theories/Logic/Fragments.v` | original over `Logic/Syntax`: `neg_fragment`, `qfree` and `qfree_fsubst`, moved from `KripkeComplete`, `HeytingSemantics` and `G3Properties` on 2026-10-30 |
 | `theories/Logic/NaturalDeduction.v` | original; after the same, Definitions 90-91 and Lemma 3, pp. 5, 37-38 [2] |
 | `theories/Logic/SequentG3.v` | original; after Pfenning, 15-317 Lectures 9-10 (2017), pp. L9.9, L10.9 [3] |
 | `theories/Logic/HeytingSemantics.v` | original; after Forster, Kirst and Wehr, arXiv 2006.04399v2, Corollary 71, Fact 75, p. 25 [4] |

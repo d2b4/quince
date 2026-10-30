@@ -28,7 +28,7 @@
     2. Theories
 
     Layer: Logic.
-    Dependencies: Logic Syntax, NaturalDeduction, SequentG3,
+    Dependencies: Logic Syntax, Fragments, NaturalDeduction, SequentG3,
     CutAdmissible, G3Properties, KripkeModel, KripkeSound,
     KripkeComplete, StandardComplete, NegativeFragment; Hierarchy
     Operations, Orders, FinSets, List, ListLength; HoTT Basics, Types,
@@ -38,8 +38,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Orders FinSets List ListLength.
-From Quince.Logic Require Import Syntax NaturalDeduction SequentG3 CutAdmissible G3Properties
-  KripkeModel KripkeSound KripkeComplete StandardComplete NegativeFragment.
+From Quince.Logic Require Import Syntax Fragments NaturalDeduction SequentG3 CutAdmissible
+  G3Properties KripkeModel KripkeSound KripkeComplete StandardComplete NegativeFragment.
 
 Local Open Scope list_scope.
 

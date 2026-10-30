@@ -29,11 +29,12 @@
     4. Explosion, Peirce's law and the theory
 
     Layer: Logic.
-    Dependencies: Logic Syntax, NaturalDeduction, KripkeModel,
-    KripkeComplete, TarskiModel, TarskiSound, NdcTheoryLaws, HenkinSig,
-    HenkinNd, FormEnum, HenkinEnum, HenkinStep, HenkinExtension;
-    TypeTheory Binding, Substitution; Combinatorics Maybe; Hierarchy
-    FinSets, List; HoTT Basics, Types, Truncations.Core.
+    Dependencies: Logic Syntax, Fragments, NaturalDeduction,
+    KripkeModel, KripkeComplete, TarskiModel, TarskiSound,
+    NdcTheoryLaws, HenkinSig, HenkinNd, FormEnum, HenkinEnum,
+    HenkinStep, HenkinExtension; TypeTheory Binding, Substitution;
+    Combinatorics Maybe; Hierarchy FinSets, List; HoTT Basics, Types,
+    Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -41,8 +42,9 @@ From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets List.
 From Quince.Combinatorics Require Import Maybe.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Logic Require Import Syntax NaturalDeduction KripkeModel KripkeComplete TarskiModel
-  TarskiSound NdcTheoryLaws HenkinSig HenkinNd FormEnum HenkinEnum HenkinStep HenkinExtension.
+From Quince.Logic Require Import Syntax Fragments NaturalDeduction KripkeModel KripkeComplete
+  TarskiModel TarskiSound NdcTheoryLaws HenkinSig HenkinNd FormEnum HenkinEnum HenkinStep
+  HenkinExtension.
 
 Local Open Scope list_scope.
 

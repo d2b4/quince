@@ -1,7 +1,8 @@
 (** Completeness of cut-free intuitionistic G3 for exploding Kripke
-    models, in the fragment of [⊥], atoms, [→], [∧] and [∀]. In the
-    universal model, forcing [φ] at [(n; Γ)] under a substitution [σ]
-    gives a derivation of [φ[σ]] from [Γ] (reify), and [φ] is forced
+    models, in the fragment of [⊥], atoms, [→], [∧] and [∀]
+    ([neg_fragment] of [Logic/Fragments]). In the universal model,
+    forcing [φ] at [(n; Γ)] under a substitution [σ] gives a derivation
+    of [φ[σ]] from [Γ] (reify), and [φ] is forced
     when [φ[σ]] is usable in every later world, that is, when adding it
     to the context of a later world derives nothing new (reflect). The
     two go by one induction on [φ]; neither uses cut.
@@ -23,14 +24,13 @@
     left rules keep their principal formula.
 
     Contents:
-    1. The fragment
-    2. Usable formulas
-    3. Reify and reflect
-    4. Completeness
-    5. Normalisation and cut
+    1. Usable formulas
+    2. Reify and reflect
+    3. Completeness
+    4. Normalisation and cut
 
     Layer: Logic.
-    Dependencies: Logic Syntax, NaturalDeduction, SequentG3,
+    Dependencies: Logic Syntax, Fragments, NaturalDeduction, SequentG3,
     CutAdmissible, KripkeModel, KripkeSound, UniversalModel; TypeTheory
     Binding, Substitution; Hierarchy Operations, Notations, Orders,
     FinSets, List, ListLength; HoTT Basics, Types, Truncations.Core,
@@ -41,32 +41,16 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders FinSets List ListLength.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Logic Require Import Syntax NaturalDeduction SequentG3 CutAdmissible KripkeModel
-  KripkeSound UniversalModel.
+From Quince.Logic Require Import Syntax Fragments NaturalDeduction SequentG3 CutAdmissible
+  KripkeModel KripkeSound UniversalModel.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
-
-(** * 1. The fragment *)
-
-(** Formulas built from [⊥] and atoms by [→], [∧] and [∀]. *)
-Fixpoint neg_fragment {Sg : FolSig} {n : nat} (φ : form Sg n) : Type
-  := match φ with
-     | @fbot _ _ => Unit
-     | @fatom _ _ _ _ => Unit
-     | @fimp _ _ φ ψ => (neg_fragment φ * neg_fragment ψ)%type
-     | @fand _ _ φ ψ => (neg_fragment φ * neg_fragment ψ)%type
-     | @forr _ _ _ _ => Empty
-     | @fall _ _ φ => neg_fragment φ
-     | @fex _ _ _ => Empty
-     end.
-
-Example neg_fragment_rel_total : neg_fragment rel_total = Empty := idpath.
 
 Section Completeness.
 
   Context `{Funext} {Sg : FolSig}.
 
-  (** * 2. Usable formulas *)
+  (** * 1. Usable formulas *)
 
   (** A substitution into the scope of [w], carried to a later world. *)
   Definition ulift {w v : uworld Sg} (h : w ≤ v) {m : nat} (σ : Fin m -> term Sg w.1)
@@ -129,7 +113,7 @@ Section Completeness.
     exact (ctx_incl_trans (ctx_incl_cons _ (ctx_incl_tl _ _)) (ctx_incl_tl _ _)).
   Qed.
 
-  (** * 3. Reify and reflect *)
+  (** * 2. Reify and reflect *)
 
   Definition ReifyReflect {m : nat} (φ : form Sg m) : Type
     := forall (w : uworld Sg) (σ : Fin m -> term Sg w.1),
@@ -228,7 +212,7 @@ Section Completeness.
     - exact (Empty_rec hφ).
   Qed.
 
-  (** * 4. Completeness *)
+  (** * 3. Completeness *)
 
   (** Forced in every exploding model wherever the context is. *)
   Definition KValid {n : nat} (Γ : list (form Sg n)) (φ : form Sg n) : Type
@@ -257,7 +241,7 @@ Section Completeness.
     exact (transport (fun χ => merely (g3i Γ χ)) (fsubst_var φ) f).
   Qed.
 
-  (** * 5. Normalisation and cut *)
+  (** * 4. Normalisation and cut *)
 
   (** Natural deductions merely have cut-free G3 derivations. *)
   Corollary nd_g3i_semantic {n : nat} {Γ : list (form Sg n)} {φ : form Sg n}

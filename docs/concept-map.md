@@ -37,7 +37,7 @@ headers cite the hint as their route's record.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-30, when the review of section 19 recorded S19-1 to S19-4, section 19's rows from Propositional and first-order logic (a) to Proofs as morphisms (b) landed, Complexity classes (b) landed, Complexity classes was split and its (a) landed, A reasonable machine model (b) landed, S7-13 was fixed, the review of section 7 recorded S7-13, A reasonable machine model and complexity classes was split and its (a) landed, Cost semantics and amortisation and Recurrences (c4c) landed, S17-8 and S17-7 were fixed, the review of section 17 recorded S17-7 and S17-8, Recurrences (c4b2) landed, Recurrences (c4b) was split and (c4b1) landed, (c4) was split and (c4a) landed, Recurrences (c3) and (c2) landed, S6-26 was fixed, the sixth review of section 6 recorded S6-26, Recurrences (c1) and (b) landed, Recurrences (a3b) landed, (a3) was split and (a3a) landed, (a2) landed, S18-3 and S18-2 were fixed, the second review of section 18 recorded S18-2 and S18-3, Recurrences was split and (a1) landed, asymptotic notation (b) landed, asymptotic notation was split and (a) landed, Glue types (f3e) landed, S5-18 was fixed, the sixth review of section 5 recorded S5-18, Glue types (f3d4), (f3d3) and (f3d2) landed, (f3d) was split and (f3d1) landed, (f3c) landed, S4-14 and S4-13 were fixed, the sixth review of section 4 recorded S4-13 and S4-14, Glue types (f3b) landed, (f3) was split and (f3a) landed, Glue types (f2d), (f2c) and (f2b) landed, S3-10 and S3-9 were fixed, the sixth review of section 3 recorded S3-9 and S3-10, (f2) was split and (f2a) landed, (f) was split and Glue types (f1) landed, (e6b) and (e6a) landed, Glue types (e5) landed, S1-12 was fixed, the sixth review of section 1 recorded S1-12, Glue types (e4) landed, (e3) and (e2) landed, (e) was split and (e1) landed, (d5f3f4) landed, the fifth review of section 16 recorded S16-7, since fixed, Glue types (d5f3f3) and (d5f3f2) landed, (d5f3d2) landed, (d5f3d) was split and (d5f3d1) landed, (d5f3c3c) and (d5f3c3b) landed, (d5f3c3) was split and (d5f3c3a) landed, (d5f3c2) landed, (d5f3c) was split and (d5f3c1) landed, the third review of section 32 found nothing, the third review of section 31 recorded S31-4, since fixed, and Glue types (d), (d3), (d4), (d4b), (d4d), (d5), (d5d), (d5d3), (d5f), (d5f2), (d5f2b), (d5f2b2) and (d5f3) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2), (d4c), (d4d1), (d4d2), (d5a), (d5b), (d5c), (d5d1), (d5d2), (d5d3a), (d5d3b), (d5e), (d5f1), (d5f2a), (d5f2b1), (d5f2b2a), (d5f2b2b), (d5f2c), (d5f3a) and (d5f3b) landed, the review of section 14 found nothing, and the fifth review of section 15 recorded S15-12 and S15-13, both since fixed (first numbered S15-11 and S15-12, reusing S15-11). Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-30, when S19-1 was fixed, the review of section 19 recorded S19-1 to S19-4, section 19's rows from Propositional and first-order logic (a) to Proofs as morphisms (b) landed, Complexity classes (b) landed, Complexity classes was split and its (a) landed, A reasonable machine model (b) landed, S7-13 was fixed, the review of section 7 recorded S7-13, A reasonable machine model and complexity classes was split and its (a) landed, Cost semantics and amortisation and Recurrences (c4c) landed, S17-8 and S17-7 were fixed, the review of section 17 recorded S17-7 and S17-8, Recurrences (c4b2) landed, Recurrences (c4b) was split and (c4b1) landed, (c4) was split and (c4a) landed, Recurrences (c3) and (c2) landed, S6-26 was fixed, the sixth review of section 6 recorded S6-26, Recurrences (c1) and (b) landed, Recurrences (a3b) landed, (a3) was split and (a3a) landed, (a2) landed, S18-3 and S18-2 were fixed, the second review of section 18 recorded S18-2 and S18-3, Recurrences was split and (a1) landed, asymptotic notation (b) landed, asymptotic notation was split and (a) landed, Glue types (f3e) landed, S5-18 was fixed, the sixth review of section 5 recorded S5-18, Glue types (f3d4), (f3d3) and (f3d2) landed, (f3d) was split and (f3d1) landed, (f3c) landed, S4-14 and S4-13 were fixed, the sixth review of section 4 recorded S4-13 and S4-14, Glue types (f3b) landed, (f3) was split and (f3a) landed, Glue types (f2d), (f2c) and (f2b) landed, S3-10 and S3-9 were fixed, the sixth review of section 3 recorded S3-9 and S3-10, (f2) was split and (f2a) landed, (f) was split and Glue types (f1) landed, (e6b) and (e6a) landed, Glue types (e5) landed, S1-12 was fixed, the sixth review of section 1 recorded S1-12, Glue types (e4) landed, (e3) and (e2) landed, (e) was split and (e1) landed, (d5f3f4) landed, the fifth review of section 16 recorded S16-7, since fixed, Glue types (d5f3f3) and (d5f3f2) landed, (d5f3d2) landed, (d5f3d) was split and (d5f3d1) landed, (d5f3c3c) and (d5f3c3b) landed, (d5f3c3) was split and (d5f3c3a) landed, (d5f3c2) landed, (d5f3c) was split and (d5f3c1) landed, the third review of section 32 found nothing, the third review of section 31 recorded S31-4, since fixed, and Glue types (d), (d3), (d4), (d4b), (d4d), (d5), (d5d), (d5d3), (d5f), (d5f2), (d5f2b), (d5f2b2) and (d5f3) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2), (d4c), (d4d1), (d4d2), (d5a), (d5b), (d5c), (d5d1), (d5d2), (d5d3a), (d5d3b), (d5e), (d5f1), (d5f2a), (d5f2b1), (d5f2b2a), (d5f2b2b), (d5f2c), (d5f3a) and (d5f3b) landed, the review of section 14 found nothing, and the fifth review of section 15 recorded S15-12 and S15-13, both since fixed (first numbered S15-11 and S15-12, reusing S15-11). Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -947,28 +947,6 @@ inequality lemmas of `Analysis/` are now one call of it.
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-S19-1, the first finding of the review of section 19 (2026-10-30):
-two syntactic fragments are defined in semantics files, so syntactic
-files import semantics for them. `neg_fragment` (formulas over `⊥`,
-atoms, `→`, `∧`, `∀`) is in `Logic/KripkeComplete`, and
-`Logic/NegativeFragment`, the translation `ggn`, imports
-`KripkeComplete`, and with it `SequentG3`, `CutAdmissible`,
-`KripkeModel`, `KripkeSound` and `UniversalModel`, for that name
-alone. `qfree` (quantifier-free formulas) is in
-`Logic/HeytingSemantics`, and `Logic/G3Properties` imports
-`HeytingSemantics` for `qfree` alone. Fixing it puts the
-negative-translation and cut-elimination files under the syntax only,
-so they no longer rebuild when a semantics file changes. What builds
-on it: `NegativeFragment`, `KripkeStability`, `G3Properties`,
-`Lindenbaum`, and the Tarski files `TarskiSound`, `SyntacticModel`,
-`TarskiComplete`, `TarskiOpen` and `TarskiFull`, which use
-`neg_fragment`. Fix, one batch: a new `Logic/Fragments` over
-`Logic/Syntax` holding `qfree`, `neg_fragment`, their Examples
-restated over `rel_sig` where they use `patom`, and `G3Properties`'
-`qfree_fsubst`. `HeytingSemantics`, `KripkeComplete` and
-`G3Properties` import it; `NegativeFragment` imports it in place of
-`KripkeComplete`, and `G3Properties` in place of `HeytingSemantics`.
 
 S19-2, the second finding of the review of section 19 (2026-10-30):
 `Logic/CutAdmissible` has 449 lines, against the 250-line guideline,

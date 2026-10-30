@@ -24,18 +24,18 @@
     4. Stability and correctness
 
     Layer: Logic.
-    Dependencies: Logic Syntax, NaturalDeduction, NdNegation,
-    NegativeTranslation, Glivenko, KripkeComplete; TypeTheory Binding,
-    Substitution; Hierarchy FinSets, List, ListLength; HoTT Basics,
-    Types, Spaces.Nat.Core.
+    Dependencies: Logic Syntax, Fragments, NaturalDeduction, NdNegation,
+    NegativeTranslation, Glivenko; TypeTheory Binding, Substitution;
+    Hierarchy FinSets, List, ListLength; HoTT Basics, Types,
+    Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets List ListLength.
 From Quince.TypeTheory Require Import Binding Substitution.
-From Quince.Logic Require Import Syntax NaturalDeduction NdNegation NegativeTranslation Glivenko
-  KripkeComplete.
+From Quince.Logic Require Import Syntax Fragments NaturalDeduction NdNegation NegativeTranslation
+  Glivenko.
 
 Local Open Scope list_scope.
 

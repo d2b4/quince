@@ -27,7 +27,7 @@
     3. Theories
 
     Layer: Logic.
-    Dependencies: Logic Syntax, NaturalDeduction, NdNegation,
+    Dependencies: Logic Syntax, Fragments, NaturalDeduction, NdNegation,
     NegativeTranslation, Glivenko, G3Properties, KripkeModel,
     KripkeSound, KripkeComplete, NegativeFragment, KripkeStability,
     TarskiModel; Hierarchy FinSets, List, ListLength; HoTT Basics,
@@ -37,8 +37,9 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets List ListLength.
-From Quince.Logic Require Import Syntax NaturalDeduction NdNegation NegativeTranslation Glivenko
-  G3Properties KripkeModel KripkeSound KripkeComplete NegativeFragment KripkeStability TarskiModel.
+From Quince.Logic Require Import Syntax Fragments NaturalDeduction NdNegation NegativeTranslation
+  Glivenko G3Properties KripkeModel KripkeSound KripkeComplete NegativeFragment KripkeStability
+  TarskiModel.
 
 Local Open Scope list_scope.
 

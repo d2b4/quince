@@ -29,11 +29,12 @@
     4. Completeness
 
     Layer: Logic.
-    Dependencies: Logic Syntax, NaturalDeduction, HeytingSemantics;
-    OrderTheory PreorderLattice, PreorderHeyting; Hierarchy Operations,
-    Notations, FinSets, List, Lattice, LatticeOrder, BoundedLattice,
-    Complement, DistributiveLattice, BooleanAlgebra, Exponential,
-    Heyting; HoTT Basics, Types, Truncations.Core, Spaces.Nat.Core.
+    Dependencies: Logic Syntax, Fragments, NaturalDeduction,
+    HeytingSemantics; OrderTheory PreorderLattice, PreorderHeyting;
+    Hierarchy Operations, Notations, FinSets, List, Lattice,
+    LatticeOrder, BoundedLattice, Complement, DistributiveLattice,
+    BooleanAlgebra, Exponential, Heyting; HoTT Basics, Types,
+    Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -41,7 +42,7 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations FinSets List Lattice LatticeOrder
   BoundedLattice Complement DistributiveLattice BooleanAlgebra Exponential Heyting.
 From Quince.OrderTheory Require Import PreorderLattice PreorderHeyting.
-From Quince.Logic Require Import Syntax NaturalDeduction HeytingSemantics.
+From Quince.Logic Require Import Syntax Fragments NaturalDeduction HeytingSemantics.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
