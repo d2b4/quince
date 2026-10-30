@@ -49,7 +49,7 @@
 | UniMath.OrderTheory.DCPOs.Examples.Fixpoints | `theories/OrderTheory/FixpointDCPO.v` | 60 | mechanical |
 | UniMath.OrderTheory.DCPOs.FixpointTheorems.LeastFixpoint (sections 1-2) | `theories/OrderTheory/LeastFixpoint.v` | 251 | mechanical (section 3 needs the unported exponentials of DCPOs) |
 | UniMath.OrderTheory.Lattice.Heyting (the exponential structure) | `theories/Hierarchy/Exponential.v` | 30 | adapted (`Exponential` record over `IsLattice`; uniqueness added) |
-| UniMath.OrderTheory.Lattice.Heyting (as a class) | `theories/Hierarchy/Heyting.v` | 30 | reproved (`IsHeytingAlgebra` class with derived `himp`; Bool and Boolean-algebra instances original) |
+| UniMath.OrderTheory.Lattice.Heyting (as a class) | `theories/Hierarchy/Heyting.v` | 30 | reproved (`IsHeytingAlgebra` class with derived `himp`; Bool and Boolean-algebra instances original; `heyting_join_elim`, `boolean_peirce_le` and `boolean_peirce` original, moved from `Logic/HeytingSemantics` on 2026-10-30) |
 | UniMath.OrderTheory.DCPOs.Examples.Discrete | `theories/OrderTheory/DiscreteDCPO.v` | 323 | adapted |
 | UniMath.OrderTheory.DCPOs.Examples.Equalizers | `theories/OrderTheory/EqualizerDCPO.v` | 216 | reproved (as a sub-DCPO) |
 | UniMath.OrderTheory.DCPOs.Examples.BinaryProducts (sections 1-7) | `theories/OrderTheory/ProductDCPO.v` | 939 | adapted (sections 8, 9, 10 are in ProductDCPOBasis.v, ProductScottOpen.v, ProductMaximal.v) |

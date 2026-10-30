@@ -105,17 +105,6 @@ Section Eval.
       + exact (transitivity (meet_le_l _ _) (IH i)).
   Qed.
 
-  (** Disjunction elimination in a Heyting algebra. *)
-  Lemma heyting_join_elim {z x y c : H} (h : z ≤ x ⊔ y) (hx : z ⊓ x ≤ c) (hy : z ⊓ y ≤ c)
-    : z ≤ c.
-  Proof.
-    assert (k : z ≤ himp z c).
-    { refine (transitivity h (join_le_case _ _ _ _ _)); apply himp_adjoint_r.
-      - exact (transport (fun w => w ≤ c) (meet_comm z x) hx).
-      - exact (transport (fun w => w ≤ c) (meet_comm z y) hy). }
-    exact (transport (fun w => w ≤ c) (meet_idem z) (himp_adjoint_l k)).
-  Qed.
-
   (** * 3. Soundness for Heyting algebras *)
 
   (** Every rule is sound; Peirce's law is sound where the algebra
@@ -171,28 +160,6 @@ Defined. (* data: an Example on booleans *)
 Section Boolean.
 
   Context {H : Type} `{IsBooleanAlgebra H}.
-
-  Local Notation bimp := (@himp _ _ _ _ _ isheytingalgebra_of_boolean).
-
-  (** Peirce's law: [(x → y) → x ≤ x]. *)
-  Lemma boolean_peirce_le (x y : H) : bimp (bimp x y) x ≤ x.
-  Proof.
-    set (w := bimp (bimp x y) x).
-    assert (k : w ⊓ compl x ≤ ⊥).
-    { refine (transport (fun u => _ ≤ u) (meet_compl x) (meet_le_case _ _ _ _ (meet_le_r _ _))).
-      refine (transitivity (meet_le_case _ _ _ (meet_le_l _ _) _) (himp_eval (bimp x y) x)).
-      exact (transitivity (meet_le_r _ _) (join_le_l (compl x) y)). }
-    assert (p : (w ⊓ x) ⊔ (w ⊓ compl x) = w).
-    { exact ((meet_join_distr_l w x (compl x))^ @ ap (meet w) (join_compl x) @ meet_top_r w). }
-    refine (transport (fun u => u ≤ x) p (join_le_case _ _ _ (meet_le_r _ _) _)).
-    exact (transitivity k (bot_le x)).
-  Qed.
-
-  Lemma boolean_peirce (x y z : H) : z ≤ bimp (bimp (bimp x y) x) x.
-  Proof.
-    apply himp_adjoint_r.
-    exact (transitivity (meet_le_r _ _) (boolean_peirce_le x y)).
-  Qed.
 
   Theorem boolean_sound {A : Type} (v : A -> H) {n : nat} {Γ : list (form (prop_sig A) n)}
     {φ : form (prop_sig A) n} (d : nd clas Γ φ)
