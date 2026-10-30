@@ -24,6 +24,15 @@ replaces it.
 
 ## Cut elimination
 
+**Landed (a), 2026-10-30.** `Logic/CutAdmissible` has `g3i_weaken`,
+`g3i_contract`, `g3i_subst`, `g3i_shift`, `g3i_inst`, `g3i_cut` and
+`nd_g3i`, with route steps 1-5 below done another way: there is no
+`g3i_height` and no `fsize`. Cut is by induction on `form_shape` of
+the cut formula (`shape_fsubst` keeps it under substitution), then on
+the left derivation, then on the right one, carrying the left rule's
+premises (`rdata`) instead of the derivation. `g3i_bot_r` is
+`g3i_cut d (g3_botL (inlist_here _ _))`. What remains is (b)-(d).
+
 **Statements.** Pfenning, 15-317 (2017): Lecture 9, p. L9.7, Theorem 4
 (weakening) and Theorem 5 (contraction), each "with a structurally
 identical deduction"; p. L9.6, Theorem 1 (consistency: not `⇒ ⊥`) and
