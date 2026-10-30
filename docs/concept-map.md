@@ -37,7 +37,7 @@ headers cite the hint as their route's record.
 "Known defects" lists open defects only. A fix deletes its entry, and
 its commit message records what was fixed.
 
-Last revised 2026-10-29, when the third review of section 31 recorded S31-4, since fixed, and Glue types (d), (d3), (d4), (d4b), (d4d), (d5), (d5d), (d5d3), (d5f), (d5f2), (d5f2b) and (d5f2b2) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2), (d4c), (d4d1), (d4d2), (d5a), (d5b), (d5c), (d5d1), (d5d2), (d5d3a), (d5d3b), (d5e), (d5f1), (d5f2a), (d5f2b1), (d5f2b2a) and (d5f2b2b) landed, and the review of section 14 found nothing. Revise the map when a node changes state, not on a schedule: update this date
+Last revised 2026-10-29, when the third review of section 31 recorded S31-4, since fixed, and Glue types (d), (d3), (d4), (d4b), (d4d), (d5), (d5d), (d5d3), (d5f), (d5f2), (d5f2b) and (d5f2b2) were split and (d1), (d2), (d3a), (d3b), (d4a), (d4b1), (d4b2), (d4c), (d4d1), (d4d2), (d5a), (d5b), (d5c), (d5d1), (d5d2), (d5d3a), (d5d3b), (d5e), (d5f1), (d5f2a), (d5f2b1), (d5f2b2a) and (d5f2b2b) landed, the review of section 14 found nothing, and the fifth review of section 15 recorded S15-11 and S15-12. Revise the map when a node changes state, not on a schedule: update this date
 and the node's row. The batch's commit message records what changed.
 
 ## 0. Kernel (imported, not built)
@@ -882,7 +882,46 @@ inequality lemmas of `Analysis/` are now one call of it.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None is open.
+- **S15-11** (fifth review of section 15, 2026-10-29): three MDP/
+  files are well over the 250-line guideline and each splits by
+  subject. `MDP/RuleSampleBudget` (478 lines) holds the real-number
+  bounds on theorem 2's parameters (`half_lt_one` and section
+  `Arithmetic`, lines 71-210: `beta_ge_one`, `shift_le`,
+  `rule_factor_le`, `half_factor_le`, `loss_radius_le`), the rules'
+  level and the union event with its probability (`rule_level` to
+  `prob_rule_budget_event`, lines 214-394), and theorem 2 itself
+  (`greedy_iterate_budget` and its count corollary, lines 395-478).
+  `MDP/RuleLossBound` (330) holds lemmas 11 and 14 for any two models
+  (section `RuleLoss`, lines 75-192) and their plug-in instance off
+  the union of events (section `PluginRuleLoss`, lines 197-322).
+  `MDP/HardChainRate` (300) holds the parameters of lemma 16 with the
+  gap between the two values (`hard_p` to `hard_gap`, lines 56-200)
+  and the rate with lemma 16 for the class (`hard_rate_le` to
+  `hard_lemma16`, lines 202-293). Fixing it gains files a reader can
+  take in one subject at a time, under the guideline the standards
+  script warns on. `RuleSampleBudget` imports `RuleLossBound`, and
+  `HardChainAdaptive`, `HardChainPairs` and `HardChainBound` import
+  `HardChainRate`; Sample complexity (b5c3b) would build on both
+  chains, so each file added on them adds an import to move. Fix (one
+  batch, statements unchanged): split `RuleSampleBudget` into three
+  files along those ranges, `RuleLossBound` into two along its
+  sections, and `HardChainRate` into two, the importers taking the
+  new files; update the rows that name them and the ledger rows.
+- **S15-12** (fifth review of section 15, 2026-10-29):
+  `MDP/ReturnLaw` proves `sum_range_scal_l`, `sum_range (fun k => c *
+  f k) n = c * sum_range f n` over `R`, which is
+  `Hierarchy/RangeSum`'s `sum_range_mult_l` (over any semiring) read
+  backwards, and `sum_range_succ_l`, `sum_range f (S n) = f 0 +
+  sum_range (fun k => f (S k)) n`, which is `sum_range_add` at `n = 1`
+  over `R`. The naming standard's "one name, one statement" asks a
+  file to use the generic lemma it instantiates, not prove a copy.
+  Fixing it gains one statement of each law; only `ReturnLaw`'s
+  `return_mean_succ` (lines 122-123) uses them. Fix (one small batch):
+  rewrite with `sum_range_mult_l` there and either state
+  `sum_range_succ_l` once in `RangeSum`'s semiring section, the
+  first-term split its header already lists, or use `sum_range_add`;
+  delete the two copies, and look for other `R`-specialised copies of
+  `RangeSum`'s laws across `theories/`.
 
 S31-4, the finding of the third review of section 31 (2026-10-29), was
 fixed on 2026-10-29: the headers of `SyntheticHomotopy/EMSpace`,
