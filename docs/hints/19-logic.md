@@ -915,6 +915,17 @@ induction on `A`, and `pctx_interp [A]` is `pprod punit A`; plan the
 statement so that transport along that path is avoided or confined to
 one lemma.
 
+**Landed** (2026-10-30): (d2), as `Logic/ProductComplete`: `pqsubst`
+(a class under a term substitution) with its laws; in `pterm_ccc` with
+`I := pbase`, `pty_term : pty_interp A = A` by induction; `ptuple Γ`,
+the tuple of `Γ`'s variables; the readback `pread`, transport along
+`pty_term` then substitution of `ptuple`; `pread_interp : pread
+(ptm_interp t) = pqcl t` for every context; `ccc_complete` and, with
+soundness, `ccc_complete_iff`. Transport lemmas `tr_*` are proved by
+path induction over a generic `X = A` and applied at `pty_term A`;
+generalizing `pty_interp A` in the goal fails, because `cbn` leaves it
+unfolded inside implicit arguments. No Funext. (d3) remains.
+
 **Checked against.** Abramsky and Tzevelekos, arXiv 1102.1313v1,
 pp. 66–73, text, p. 70 rendered; Lambek and Scott not read (closed);
 the statements typechecked at `05b6a89`.

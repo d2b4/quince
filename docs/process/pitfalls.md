@@ -815,6 +815,14 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Other tactics
 
+- To transport along a path `F x = x` built by recursion on `x` (such as
+  `pty_term : pty_interp A = A`), do not `generalize (F x)` and
+  destruct: after `cbn`, `F x` sits unfolded as a `fix` in implicit
+  arguments that `generalize` misses, and the result is ill-typed.
+  State each transport lemma over a generic path `e : X = A`, prove it
+  by `destruct e`, and apply it at the recursive path, with `cbn [f]`
+  restricted to the functions to unfold (2026-10-30,
+  `Logic/ProductComplete`).
 - A bare `cbn` on a decoder applied to a built code, such as
   `tdec (S d) (S (nat_double c))`, also unfolds `nat_split` and
   `nat_double` of the symbolic code into nested matches, so a following
