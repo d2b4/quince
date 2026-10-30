@@ -1081,10 +1081,16 @@ decoding through `fib_code_decode` and `fib_el_code`) and
 `glue_kan_aligned` the Glue parameters by name (`(pshpic := pshpic)`
 and so on); the code's comparisons are of natural transformations,
 with `restr_l`/`restr_r` of `CpshMapJoin` and `path_nattrans` for the
-composite inclusions. For (d5f): the composite's cap at `r'` is
-`f ↦ ucomp_code (f ; wk)`-shaped, read along `cube_wk n`; its tube
-and cap fields come from `ucomp_code_tube` and `ucomp_code_cap` at
-the points where `f` lies on `φ` or `r = r'`. Uniformity needs the
+composite inclusions.
+**(d5f) split** on 2026-10-29 into (d5f1) the composite as a cap,
+(d5f2) Glue's aligned Kan structure under substitution and (d5f3)
+uniformity. **(d5f1) landed** the same day as `TypeTheory/UnivCompCap`
+(`caps_eq_holds`, `code_pfam` (a map `y[n] → U` read along `cube_wk
+n`, over any line and sieve), `ucomp_cap`, `ucomp_cap_tube`,
+`ucomp_cap_cap`). A path of natural transformations is read at a
+point with `ap10 (apD10 (ap (@nt_component _ _ _ _) P) m) z`; plain
+`ap (fun s => nt_component s m)` fails to unify `opposite cart_cube`
+with `cart_cube`. For (d5f2) and (d5f3): uniformity needs the
 Glue type, `glue_kan_aligned` and `ucomp_equivstr` of the data
 restricted along `h : [k] → [n]` to be those restricted, which no
 lemma states yet; compare codes, where `fib_code_subst` turns a
