@@ -1058,6 +1058,23 @@ encodings and computability, step 4, one batch. (c)
 target needing a Turing machine node and a term compiler, several
 batches; add a row for it when (c) lands.
 
+**(a) landed** on 2026-10-30 as `Complexity/WeakCbv` (the step) and
+`WeakCbvMeasures` (time and space), with
+`gpaths_of_length_concat` added to `Combinatorics/GraphPaths`; the map
+also has rows (b), (c) and (d) now. `lstep_functional` needs no
+Funext: `lam_app_inj` and `lam_abs_inj` are `ap` of read-back
+functions (`app_left`, `app_right`, `abs_body`), and induction on the
+first step runs over an equation of sources (`lstep_functional_at`).
+Progress, and so `lstep_normal_abs`, takes `Funext`: an operation's
+arguments are a function, equal to the one `lam_app` builds only
+pointwise (`top_true_eta`, `top_false_eta`); the induction over `Tm`
+uses a motive that asks nothing of terms in scope `S n`. Size is
+`ltsize (lam_tree t)`; `path_space` is the maximum along a path, and
+`space_bs_unique` follows from `time_bs_unique` and
+`path_space_unique`. For (b): `lsteps_appl`, `lsteps_appr` and
+`lsteps_app_beta` compose step sequences, with lengths `k + (l + 1)`.
+Under `nat_scope`, `A + B` and `A * B` between types need `%type`.
+
 **Checked against.** Forster, Kunze and Roth, arXiv 1902.07515v1,
 pp. 2–3 and 6 (LaTeX source and text, and the rendered p. 2); Gäher
 and Kunze (ITP 2021), pp. 5–6 and 14 (text, and the rendered p. 5);

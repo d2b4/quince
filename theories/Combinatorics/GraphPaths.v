@@ -6,7 +6,8 @@
     A graph has a vertex type V and an edge type E : V -> V -> Type.
     We define paths (finite sequences of composable edges), an induction
     principle, concatenation, reversal, and the symmetric closure of
-    an edge relation.
+    an edge relation. The concatenation of paths of fixed length,
+    [gpaths_of_length_concat], is an original addition.
 
     Layer: Combinatorics (self-contained).
     Dependencies: HoTT Basics, Types.
@@ -29,6 +30,20 @@ Fixpoint gpaths_of_length {V : Type} (E : V -> V -> Type)
   | O => v = w
   | S n' => { u : V & prod (E v u) (gpaths_of_length E u w n') }
   end.
+
+(** Paths of lengths [m] and [n] join to one of length [m + n]. *)
+Fixpoint gpaths_of_length_concat {V : Type} {E : V -> V -> Type} {u v w : V} {m n : nat}
+  : gpaths_of_length E u v m -> gpaths_of_length E v w n -> gpaths_of_length E u w (m + n)
+  := match m with
+     | O => fun p q => transport (fun x => gpaths_of_length E x w n) p^ q
+     | S m => fun p q => (p.1; (fst p.2, gpaths_of_length_concat (snd p.2) q))
+     end.
+
+Example gpaths_of_length_concat_edges {V : Type} {E : V -> V -> Type} {u v w : V}
+  (e : E u v) (e' : E v w)
+  : gpaths_of_length_concat (m := 1) (n := 1) (v; (e, idpath)) (w; (e', idpath))
+    = (v; (e, (w; (e', idpath))))
+  := idpath.
 
 (** * Graph paths (existentially quantified length) *)
 
