@@ -527,6 +527,26 @@ the arguments to stay at or above `1` past Leighton's `x₀` and below
 `n` as in `AkraBazzi.below_some_level`; `k ≥ 1` follows from
 `ab_sum k a b p = 1`.
 
+**(c4b2) landed** on 2026-10-30 as `Complexity/AkraBazziTheorem2`.
+`AkraBazziPerturbed` now takes Leighton's condition 3 on
+`[bᵢ x + hᵢ(x), x]` for `x > x₀` in place of `poly_growth β`, through
+`leighton_lemma2`'s growth on `[y, x]` alone and the new
+`LeightonLemma.integrand_window_at`; that settles the open point, since
+condition 3 gives growth on `[y, x]` only. The ratios avoid `k ≥ 1`:
+`β = min (min bᵢ / 2) (1/4)` and `β' = max (1 - min (1 - bᵢ) / 2)
+(3/4)` (two calls of `range_bounds`; its upper bound is at least `1`,
+so it cannot give `β'`), and `Σ aᵢ > 0` comes from
+`1 = Σ aᵢ bᵢ^p ≤ (Σ aᵢ) max bᵢ^p`. `T` bounded on `[1, x₀ + n]`
+(`recurrence_bounded`) needs `g` bounded on a compact, which
+`ab_g_bounded` reads off an upper Darboux sum of `g / u^(p+1)`
+(`DarbouxSums.upper_sum_bound`). Both `n` and that bound are merely
+given, so the theorem is the `Θ` (a proposition), not the constants.
+Condition 1 (`T` well defined) is the hypothesis that every argument
+lies in `[1, x - 1]` past `x₀`. Next, (c4c): the ceiling
+`hᵢ(x) = ⌈bᵢ x⌉ - bᵢ x` has `|hᵢ| < 1`, and with `t = 1 + ε` the
+minimum of `x / ln^t x` over `x > 1` is `(e/t)^t`, at least `1` when
+`t ≤ e`; take `ε` small, or `x₀` large.
+
 ## Cost semantics and amortisation
 
 **Statements.**

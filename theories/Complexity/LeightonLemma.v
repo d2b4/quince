@@ -123,15 +123,16 @@ Proof.
       rewrite ex. refine (exp_le _ _ _). linarith.
 Qed.
 
-(** The integrand [g u / u^(p+1)] on the window, between constants. *)
-Lemma integrand_window (g : R -> R) (b p c1 c2 x u : R) (hb : 0 < b) (hx : 1 ≤ x)
-  (hc1 : 0 ≤ c1) (hgx : 0 ≤ g x) (hg : poly_growth b c1 c2 g) (hl : b * x ≤ u) (hr : u ≤ x)
+(** The integrand [g u / u^(p+1)] at one point [u] of the window,
+    between constants, from the growth bounds at [u] alone. *)
+Lemma integrand_window_at (g : R -> R) (b p c1 c2 x u : R) (hb : 0 < b) (hx : 1 ≤ x)
+  (hc1 : 0 ≤ c1) (hgx : 0 ≤ g x) (g1 : c1 * g x ≤ g u) (g2 : g u ≤ c2 * g x)
+  (hl : b * x ≤ u) (hr : u ≤ x)
   : prod (c1 * g x / (Rpower x (p + 1) * Rmax 1 (Rpower b (p + 1))) ≤ g u / Rpower u (p + 1))
       (g u / Rpower u (p + 1) ≤ c2 * g x / (Rpower x (p + 1) * Rmin 1 (Rpower b (p + 1)))).
 Proof.
   assert (hx0 : 0 < x) by linarith.
   destruct (Rpower_window b x u (p + 1) hb hx0 hl hr) as [w1 w2].
-  destruct (hg x u hx hl hr) as [g1 g2].
   pose proof (Rpower_pos x (p + 1)) as hX. pose proof (Rpower_pos u (p + 1)) as hU.
   pose proof (Rmult_lt_0_compat _ _ hX (Rmin_1_Rpower_pos b (p + 1))) as hXm.
   pose proof (Rmult_lt_0_compat _ _ hX (Rmax_1_Rpower_pos b (p + 1))) as hXM.
@@ -144,6 +145,16 @@ Proof.
   - refine (Rle_trans _ (g u / (Rpower x (p + 1) * Rmin 1 (Rpower b (p + 1)))) _ _ _).
     + exact (Rmult_le_compat_l _ _ _ hgu (Rinv_le_contravar _ _ hXm w1)).
     + exact (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ hXm)) g2).
+Qed.
+
+(** The integrand [g u / u^(p+1)] on the window, between constants. *)
+Lemma integrand_window (g : R -> R) (b p c1 c2 x u : R) (hb : 0 < b) (hx : 1 ≤ x)
+  (hc1 : 0 ≤ c1) (hgx : 0 ≤ g x) (hg : poly_growth b c1 c2 g) (hl : b * x ≤ u) (hr : u ≤ x)
+  : prod (c1 * g x / (Rpower x (p + 1) * Rmax 1 (Rpower b (p + 1))) ≤ g u / Rpower u (p + 1))
+      (g u / Rpower u (p + 1) ≤ c2 * g x / (Rpower x (p + 1) * Rmin 1 (Rpower b (p + 1)))).
+Proof.
+  destruct (hg x u hx hl hr) as [g1 g2].
+  exact (integrand_window_at g b p c1 c2 x u hb hx hc1 hgx g1 g2 hl hr).
 Qed.
 
 (** * 3. Lemma 1 *)

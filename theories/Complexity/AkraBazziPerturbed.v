@@ -3,7 +3,8 @@
     [a i > 0], the exponent [p] with [Σ_{i<k} a i b i^p = 1], and
     [T x = Σ_{i<k} a i T (b i x + h i x) + g x] for [x > x₀], where
     every argument [y = b i x + h i x] lies in [[β x, β' x]] with
-    [0 < β ≤ β' < 1], and [g ≥ 0] has polynomial growth for [β]. With
+    [0 < β ≤ β' < 1], and [g ≥ 0] meets Leighton's condition 3:
+    [c₁ g x ≤ g u ≤ c₂ g x] for [u ∈ [b i x + h i x, x]], [x > x₀]. With
     [G x = ∫₁ˣ g(u) / u^(p+1) du] and [T] between positive constants on
     [[x₁, x₀]], where [1 ≤ x₁ ≤ β x₀] and [(1 - β') x₀ ≥ 1]: if a
     correction [φ] with [0 ≤ φ ≤ 1/2] on [[x₁, ∞)] satisfies, for
@@ -37,8 +38,8 @@
     [x = 1], where [1 / log^(ε/2) x] is unbounded, so the induction
     starts at [x₁], where [φ ≤ 1/2] (their 4(c) and 4(d)), and every
     argument must land at or above [x₁]. The window [[β x, β' x]]
-    replaces the bound on [h i]; polynomial growth for [β] replaces
-    condition 3 on [[b i x + h i x, x]], which it implies. Indices run
+    replaces the bound on [h i]; condition 3 is needed for [x > x₀]
+    only. Indices run
     over [0, ..., k-1]; the integrability of [g(u) / u^(p+1)] on each
     [[1, x]] is a hypothesis, as in [Complexity/AkraBazzi]. That [φ]
     exists for [|h i x| ≤ x / ln^(1+ε) x] is section 18's
@@ -76,7 +77,8 @@ Local Open Scope hierarchy_scope.
 (** Leighton's Lemma 2 for one window [[y, x]] with [β x ≤ y ≤ β' x],
     with its explicit constants. *)
 Theorem leighton_lemma2 (g : R -> R) (beta beta' p c1 c2 x y : R) (hb : 0 < beta)
-  (hc1 : 0 ≤ c1) (hgx : 0 ≤ g x) (hg : poly_growth beta c1 c2 g) (hx : 1 ≤ x)
+  (hc1 : 0 ≤ c1) (hgx : 0 ≤ g x)
+  (hg : forall u, y ≤ u -> u ≤ x -> prod (c1 * g x ≤ g u) (g u ≤ c2 * g x)) (hx : 1 ≤ x)
   (hl : beta * x ≤ y) (hr : y ≤ beta' * x) (hyx : y ≤ x)
   (pr : Riemann_integrable (fun u => g u / Rpower u (p + 1)) y x)
   : prod ((1 - beta') * c1 / Rmax 1 (Rpower beta (p + 1)) * g x ≤ Rpower x p * RiemannInt _ _ _ pr)
@@ -88,12 +90,14 @@ Proof.
   pose proof (Rmin_1_Rpower_pos beta (p + 1)) as hm.
   pose proof (Rmax_1_Rpower_pos beta (p + 1)) as hM.
   destruct (RiemannInt_bounds _ _ _ _ _ pr
-    (fun u hl' hr' => fst (integrand_window g beta p c1 c2 x u hb hx hc1 hgx hg
+    (fun u hl' hr' => fst (integrand_window_at g beta p c1 c2 x u hb hx hc1 hgx
+                             (fst (hg u hl' hr')) (snd (hg u hl' hr'))
                              (Rle_trans _ _ _ hl hl') hr'))
-    (fun u hl' hr' => snd (integrand_window g beta p c1 c2 x u hb hx hc1 hgx hg
+    (fun u hl' hr' => snd (integrand_window_at g beta p c1 c2 x u hb hx hc1 hgx
+                             (fst (hg u hl' hr')) (snd (hg u hl' hr'))
                              (Rle_trans _ _ _ hl hl') hr'))) as [lo hi].
   assert (hbx : beta * x ≤ x) by linarith.
-  pose proof (snd (hg x x hx hbx (Rle_refl x))) as hc2g.
+  pose proof (snd (hg x hyx (Rle_refl x))) as hc2g.
   pose proof (Rmult_le_pos _ _ hc1 hgx) as hcg.
   assert (hcg2 : 0 ≤ c2 * g x) by linarith.
   assert (w1 : (1 - beta') * x ≤ x - y)
@@ -123,7 +127,8 @@ Section Perturbed.
     (hp : ab_sum k a b p = 1)
     (hg0 : forall x, 1 ≤ x -> 0 ≤ g x) (hc1 : 0 < c1) (hc2 : 0 < c2)
     (hbeta : 0 < beta) (hbb : beta ≤ beta') (hbeta' : beta' < 1)
-    (hg : poly_growth beta c1 c2 g)
+    (hg : forall x i u, x0 < x -> (i < k)%nat -> b i * x + h i x ≤ u -> u ≤ x
+      -> prod (c1 * g x ≤ g u) (g u ≤ c2 * g x))
     (hint : forall x, 1 ≤ x -> Riemann_integrable (ab_integrand g p) 1 x)
     (hG : forall x (h : Riemann_integrable (ab_integrand g p) 1 x),
       G x = RiemannInt _ 1 x h)
@@ -192,7 +197,7 @@ Section Perturbed.
     destruct (hwin x i hx hi) as [w1 w2].
     assert (hx1' : 1 ≤ x) by linarith.
     exact (leighton_lemma2 g beta beta' p c1 c2 x (y i x) hbeta (Rlt_le_incl _ _ hc1)
-             (hg0 x hx1') hg hx1' w1 w2 ltac:(linarith) pr).
+             (hg0 x hx1') (fun u => hg x i u hx hi) hx1' w1 w2 ltac:(linarith) pr).
   Qed.
 
   (** The upper half of Lemma 2, with [2 c₅ c₄ ≤ 1], carries
