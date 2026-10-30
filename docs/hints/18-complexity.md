@@ -1075,6 +1075,26 @@ uses a motive that asks nothing of terms in scope `S n`. Size is
 `lsteps_app_beta` compose step sequences, with lengths `k + (l + 1)`.
 Under `nat_scope`, `A + B` and `A * B` between types need `%type`.
 
+**(b) landed** on 2026-10-30 as `Complexity/ScottEncoding` (the
+encodings at every scope, `enc_bool_at` and `enc_list_at`; their
+trees, decoding and injectivity; the size bounds
+`length x <= tsize (enc_list x) <= 9 * length x + 4`; under Funext,
+`subst_lam_app`, `subst_enc_list_at` and `subst_wk0`) and
+`Complexity/LComputable` (`IsLComputableIn` with the program an
+abstraction `λ s`, so composition is a run inside an argument and needs
+no decomposition of a run; `lcomputable_id`, `lcomputable_mono`,
+`lcomputable_compose`, `lcomputable_compose_bounded`, and the worked
+programs `lcomputable_negb` and `lcomputable_is_nil`). A concrete run
+is a nested `(_; (step, ...))` ending in `idpath`: substitution into
+an abstraction computes, into an application it does not (the
+arguments are a function), so each step whose target needs it is
+`lstep_to` along `inst_app2` or `subst_lam_app`, with the target given
+as `t' :=` so unification does not face an evar. For (c): `InP` and
+the reductions take `enc_list`, `enc_bool` and `length`;
+`lcomputable_compose_bounded` should give `polyreduces_trans` once `T_f` is
+monotone and the result size bounded, which Definition 2's last clause
+gives.
+
 **Checked against.** Forster, Kunze and Roth, arXiv 1902.07515v1,
 pp. 2–3 and 6 (LaTeX source and text, and the rendered p. 2); Gäher
 and Kunze (ITP 2021), pp. 5–6 and 14 (text, and the rendered p. 5);

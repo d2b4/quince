@@ -821,7 +821,9 @@ entry when the tool is fixed so that the trap is gone.
   `nat` inequality `_ <= _`: it warns "Cannot remove l" and leaves `l`
   in both cases, with an induction hypothesis about `l` itself.
   `simple_list_induction l h t IH` from `Hierarchy/List` works
-  (2026-10-30, `Complexity/Amortised`).
+  (2026-10-30, `Complexity/Amortised`), and so does
+  `induction l as [| h t IH] using list_rect` (2026-10-30,
+  `Complexity/ScottEncoding`).
 - `destruct e` on a path `e : x = t` whose free variable `x` is on the
   left and whose right side `t` is not a variable does not substitute
   `x`: the goal keeps `x` and the step after fails with an unrelated
