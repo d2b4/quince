@@ -1374,3 +1374,19 @@ read along the weakening and `ap` of `ucomp_code_val` closes the goal
 by conversion. Pass the path to `transport_El_code` explicitly: left
 implicit, `B1` is inferred wrong. `univ_push_val` and
 `cap_end_decode_val` take no `cofc`, `El_cofc`.
+
+**(e) split** into (e1)-(e6) on 2026-10-29, following Orton and Pitts,
+arXiv 1712.04864v4, Theorems 7.3 (p. 24) and 7.4 (p. 25), in place of
+the `ua_line` statement above. That statement is (e5); the fibrant
+type `P` over `Γ × I` comes first (e4), since `glue_kan_aligned` works
+over any context. The joins `CpshMapJoin` and `EquivStrJoin` are over
+representables `y c` only, so (e2) and (e3) go by cases on
+`IntervalCof.int_side`, which a natural line keeps (`int_side_line`).
+**(e1) landed** as `TypeTheory/IntervalCof`. In `ctx_end_restr`,
+`snapply Build_NatTrans` with `(El_cofc b)^-1` inside leaves the
+`IsEquiv` instance as a goal: close it with `1: exact _`.
+For (e2): `C` at `(c; z)` is `A` at `(c; fst z.1.1)` when `int_side z`
+is `false` and `B` there otherwise; the Kan structure at a line `x`
+cases on `int_side (x _ (cat_id _))`, rewriting the tube and cap with
+`int_side_line`. The ends are `ty_subst` along `ctx_end_restr`.
+The (e1)-(e6) plan is this hint's suggestion.
