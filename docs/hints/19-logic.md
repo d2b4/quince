@@ -231,6 +231,19 @@ the statements typechecked at `05b6a89`.
 
 ## Kripke semantics and translations
 
+**Split** (2026-10-30) into five map rows: Kripke semantics (a)
+(models, forcing, soundness: route steps 1-3), (b) (the universal
+model and completeness for exploding models: steps 4-6), (c)
+(standard models: step 7), Negative translations (step 8) and Tarski
+semantics (the sub-node called (d) under Obstacles).
+
+**Landed** (2026-10-30): (a), as `Logic/KripkeModel` and
+`KripkeSound`. The record and class are as proposed below, with
+`kforce_ctx` a function on membership rather than a fixpoint, and
+`keval` taking the term before the assignment (`keval K t ρ`).
+`kenv_cons ρ d` extends an assignment by the new index 0;
+`kforce_ext` moves forcing along pointwise equal assignments.
+
 **Statements.** Forster, Kirst and Wehr, arXiv 2006.04399v2, section
 3.4, pp. 17–20, for the `→, ∀, ⊥` fragment:
 
