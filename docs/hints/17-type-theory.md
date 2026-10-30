@@ -1579,3 +1579,20 @@ along `glue_restrict_code`, then `GlueInMor.unglue_at_true` at
 `glue_in_at_true` of `ue_t` (`ug_glue_t`), `uf_path` the fill's tube
 `ue_tube` (`uf_path_β`), and these are `E`'s outputs at lifted inputs,
 compared with `E` at `x` by `eqv_el_uniform` and `eqv_path_uniform`.
+
+**(f3b) landed** as `TypeTheory/UnglueEquivExtends`
+(`unglue_eqv_extends_el`, `unglue_eqv_extends_path`): at `x0` in `Γ,
+φ`, for inputs `b`, `a` (Glue), `ω`, `e` of `eqv_subst (incl Γ φ)
+(unglue_eqv w K E)` and `a'` (in `T`), `e'` of `E` with `elv a' = elv
+a`, the outputs have equal `elv`. The point where `φ` holds is `El_cofc
+_ (x0 m f).2`; then `ug_glue_t` (or `uf_path_β`), `elv_ue_t_val` (or
+`elv_transport` of `ue_tube_val`), and `eqv_el_shift` (or
+`eqv_path_shift` at `line_at_name f`, closed by `line_at_name_lift`).
+Give `eqv_path_shift` its `x'` by name, the `cof_lift` along `f ∘ wk`,
+or unification takes it from the line and fails. For (f3c): `E'` :=
+`transport EquivStr (UnglueRestrict.unglue_restrict w)
+(equivstr_transport (glue_restrict w) idpath (eqv_subst (incl Γ φ)
+(unglue_eqv w K E)))`, and `E' = E` by `GlueAlignedPath.path_equivstr`,
+reading the transports with `EquivStrTransport.elv_eqv_el_transport`
+and `elv_eqv_path_transport`, then this file's lemmas with `pa` from
+`elv_pfam_ty`.
