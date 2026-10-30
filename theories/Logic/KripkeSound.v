@@ -3,7 +3,8 @@
     standard if [⊥] is forced at no world; a standard model is
     exploding. Every intuitionistic derivation of [φ] from [Γ] gives,
     in every exploding model, that [φ] is forced wherever [Γ] is, under
-    the same assignment.
+    the same assignment; so does a classical derivation, in a model
+    that forces every instance of Peirce's law ([kripke_sound_mode]).
 
     The two-world model on [false ≤ true], with one element at each
     world and an atom forced only at [true], is standard and forces
@@ -95,8 +96,13 @@ Section Soundness.
 
   (** * 3. Soundness *)
 
-  Theorem kripke_sound (hK : IsExploding) {m : nat} {Γ : list (form Sg m)} {φ : form Sg m}
-    (d : nd intu Γ φ) : forall w ρ, kforce_ctx K Γ w ρ -> kforce K φ w ρ.
+  (** Natural deduction in either mode, where Peirce's law is forced
+      if the mode is classical. *)
+  Theorem kripke_sound_mode {md : ndmode} (hK : IsExploding)
+    (hP : md = clas -> forall (n : nat) (φ ψ : form Sg n) (w : W) (ρ : Fin n -> kdom K w),
+            kforce K (fimp (fimp (fimp φ ψ) φ) φ) w ρ)
+    {m : nat} {Γ : list (form Sg m)} {φ : form Sg m}
+    (d : nd md Γ φ) : forall w ρ, kforce_ctx K Γ w ρ -> kforce K φ w ρ.
   Proof.
     induction d as [n Γ φ i | n Γ φ ψ d IH | n Γ φ ψ d1 IH1 d2 IH2 | n Γ φ d IH
                    | n Γ φ ψ d1 IH1 d2 IH2 | n Γ φ ψ d IH | n Γ φ ψ d IH
@@ -130,7 +136,14 @@ Section Soundness.
       refine (Trunc_rec _ e). intros [a e'].
       exact (fst (kforce_fsubst K ψ _ w _)
                (IH2 w _ (kforce_ctx_cons e' (kforce_ctx_shift a c)))).
-    - contradiction (transport (fun m => match m with intu => Unit | clas => Empty end) p tt).
+    - exact (hP p _ φ ψ w ρ).
+  Qed.
+
+  Theorem kripke_sound (hK : IsExploding) {m : nat} {Γ : list (form Sg m)} {φ : form Sg m}
+    (d : nd intu Γ φ) : forall w ρ, kforce_ctx K Γ w ρ -> kforce K φ w ρ.
+  Proof.
+    refine (kripke_sound_mode hK _ d). intro p.
+    contradiction (transport (fun m => match m with intu => Unit | clas => Empty end) p tt).
   Qed.
 
 End Soundness.

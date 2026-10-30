@@ -237,7 +237,10 @@ model and completeness for exploding models: steps 4-6), (c)
 (standard models: step 7), Negative translations (step 8), Kripke
 semantics (d) (Fact 55 and Theorem 56, added when (c) landed; its
 `MP_L` part split off as (e) when (d) landed) and
-Tarski semantics (the sub-node called (d) under Obstacles).
+Tarski semantics (the sub-node called (d) under Obstacles), itself
+split on 2026-10-30 into (a) (soundness, completeness to stability,
+theories), (b) (the Henkin extension and model existence) and (c)
+(section 3.2: full syntax and free variables).
 
 **Landed** (2026-10-30): (a), as `Logic/KripkeModel` and
 `KripkeSound`. The record and class are as proposed below, with
@@ -304,6 +307,26 @@ proposition (the enumeration lemma strips it). The `MP_L` equivalence
 of Theorem 56 (1) is the row Kripke semantics (e): it needs Lemma 61
 (`L`'s halting problem reduces to `⊢c` through PCP) and Lemma 63 (`⊢`
 is `L`-enumerable), pp. 21-22.
+
+**Landed** (2026-10-30): Tarski semantics (a), as
+`Logic/TarskiModel` and `TarskiSound`. Departures from the proposed
+statements under Obstacles: a structure is `TarskiStructure` with
+`sfunc` and `spred`, and satisfaction `tsat M A φ ρ` reads `⊥` as an
+HProp `A`; `tarski_kripke M A` is the same structure as a Kripke model
+on `Unit` (order `le_one`, steps the identity), `teval` is its
+`keval`, and `tsat_kforce` says satisfaction is forcing there for
+exploding `A` (`TExploding`). Soundness (`tarski_sound`, any exploding
+`A`, classical structures `IsClassicalStructure`) is
+`KripkeSound.kripke_sound_mode`, `kripke_sound` generalised to either
+mode under forced Peirce. `TValid` takes standard `A` (`A -> Empty`)
+in place of the proposed `Bool` flag. Fact 14's half
+`tarski_complete_stable_clas` assumes completeness in `neg_fragment`
+and concludes stability for the whole language through `ggn`
+(`ggn_equiv_clas`, `ggn_clas_back`); Theorem 15 (2)-(3) halves reuse
+`KripkeStability.bot_theory` and `bot_enum`. For (b), Lemma 11 (pp.
+7-9) builds `Ω` in three steps over an enumeration `φ_n` with `n`
+fresh for `φ_n`; in scoped syntax the hint below proposes `ℕ`
+constants added to the signature.
 
 **Statements.** Forster, Kirst and Wehr, arXiv 2006.04399v2, section
 3.4, pp. 17–20, for the `→, ∀, ⊥` fragment:
