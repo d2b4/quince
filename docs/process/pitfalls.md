@@ -431,6 +431,11 @@ entry when the tool is fixed so that the trap is gone.
   both did not build in 120 s. With `Γ Δ` binders of each declaration
   the same file built in under a second (2026-10-29,
   `TypeTheory/LineEnds`).
+- A transport lemma stated by a local `assert` inside a proof fixes
+  its universe instances there, and `refine (gen _ _ @ _)` then failed
+  to unify with a goal mentioning `fib_univ_ty_subst`. State it as a
+  top-level lemma and pass the path explicitly (2026-10-29,
+  `TypeTheory/UnivCompTypeVal.pfam_transport_value`).
 
 ## Instance search
 

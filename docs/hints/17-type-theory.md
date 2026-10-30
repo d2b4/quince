@@ -1325,12 +1325,27 @@ hint's suggestion. The statements typechecked at `05b6a89`.
 `Build_KanStr` from `ucomp_cap`, `ucomp_cap_tube`, `ucomp_cap_cap` and
 `ucomp_cap_subst`, each eta-expanded over `KanStr`'s binders (the
 uniformity takes `h` last). `univ_fib_ty` pairs it with
-`fib_univ_ty` as a type of `fib_cwf U El`. For (d5f3f): state
-`transport KanStr (fib_univ_ty_subst σ) (kan_subst σ _ (univ_kan Γ)) =
-univ_kan Δ` and prove it with `KanStructure.path_kanstr`, reading the
-transported composite's values through `KanCwF`'s transport lemmas
-(`tube_transport_value`, `cap_transport_value`) and comparing the
-codes by `ucomp_code` at the pushed line.
+`fib_univ_ty` as a type of `fib_cwf U El`. For (d5f3f): see below.
 **Checked against.** Cohen et al., arXiv 1611.02108v1, p. 21 (text),
-after Definition 18. The (d5f3f) plan is this hint's suggestion; its
-statement has not been typechecked.
+after Definition 18.
+
+**(d5f3f) split** into (d5f3f1)-(d5f3f4) on 2026-10-29. Along `σ`,
+`KanCwF.kan_transport_value` reads the transported, substituted
+`univ_kan` at a problem over `Δ` as `ucomp_cap` of the pushed problem
+over `Γ` at `genel_push σ x`, whose tube and cap are `pfam_push` of
+the originals moved back along `fib_univ_ty_subst`. So the whole
+comparison is between two problems over different contexts with the
+same values, the h-comparisons (d5f3a)-(d5f3d2) without `h`. Step
+(d5f3f4) applies `glue_aligned_path` with `pφ := idpath`, so
+`restr_cast` is the identity on points.
+**(d5f3f1) landed** as `TypeTheory/UnivCompTypeVal`. `ucomp_tm_val`
+needs `unfold ucomp_fam, pfam_join, pfam_join_value` before
+`destruct (orb_case _ _ _)`: both sides then branch on the same
+proof. A local `assert` of the transport lemma failed on universe
+instances; the top-level `pfam_transport_value`, with the path given
+explicitly, unifies.
+For (d5f3f2): follow `UnivCompMapSubst.ucomp_map_subst_at`, with
+`upart_decode_val` for the coercion's type in place of the restricted
+one; `ucomp_map_tube` and `ucomp_map_cap` give each side's values.
+**Checked against.** Cohen et al., arXiv 1611.02108v1, p. 21 (text).
+The (d5f3f2)-(d5f3f4) plan is this hint's suggestion.
