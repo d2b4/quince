@@ -1131,6 +1131,16 @@ and `hb`, `hg` the values of `ic_b` (`kan_comp_elv K`, as in
 case by case, as in `wg_base_subst`). State such lemmas with every
 variable a binder, not under a section `Context` (pitfalls,
 "Universes").
+**(d5f2b2b) landed** as `TypeTheory/GlueKanSubst` (`glue_kan_subst`,
+with `elv_ungl_subst`, `elv_unglue_subst` read through `unglue_map`:
+applying `elv_unglue_subst` to a goal stated with `(ungl w).1` timed
+out, the restated lemma did not). For (d5f2c), `glue_kan_aligned w K E`
+is `kan_adjust` of `glue_kan w K E` and the structure on the restriction
+to `φ` carried from `T`'s; along `σ` combine `kan_adjust_subst_along`
+with `glue_kan_subst`, and carry `kan_adjust` along the path of types
+`glue_ty_subst` by `destruct` on a generalised path. It also needs
+`GlueAligned.glue_kan_restr w KT` along `σ`, compared with
+`kan_restr_subst` of it: no lemma states that yet.
 
 **Checked against.** Hofmann and Streicher (1997), p. 2 (text);
 Cohen et al., arXiv 1611.02108v1, pp. 16, 20–21 (text) and the
