@@ -93,36 +93,26 @@ Section ArrayForm.
   Global Instance ismultilinear_array_form (k : nat) (A : tensor_array (R := R) (shape_repeat k n))
     : IsMultilinear (R := R) (M := fun _ => V) (array_form k A).
   Proof.
-    revert A; induction k as [| k IH]; intro A; constructor.
-    - intros v [].
-    - intros v [].
-    - assert (hp : forall (w : Fin k -> V) z l x y,
-          array_form k.+1 A (update (fin_snoc w z) l (x + y))
-          = array_form k.+1 A (update (fin_snoc w z) l x) + array_form k.+1 A (update (fin_snoc w z) l y)).
-      { intros w z [l | []] x y.
-        - rewrite <- !fin_snoc_update_init.
-          refine (_ @ sum_fin_plus n _ _). apply sum_fin_ext; intro i.
-          change (z i * array_form k (fun a => A (i, a)) (update w l (x + y))
-                  = z i * array_form k (fun a => A (i, a)) (update w l x)
-                    + z i * array_form k (fun a => A (i, a)) (update w l y)).
-          rewrite (multilinear_plus (f := array_form k (fun a => A (i, a))) w l x y).
-          cring_paths.
-        - rewrite <- !fin_snoc_update_last. exact (array_form_last_plus k A w x y). }
-      intros v l x y. rewrite <- (fin_snoc_eta v). apply hp.
-    - assert (hs : forall (w : Fin k -> V) z l r x,
-          array_form k.+1 A (update (fin_snoc w z) l (scalar r x))
-          = r * array_form k.+1 A (update (fin_snoc w z) l x)).
-      { intros w z [l | []] r x.
-        - rewrite <- !fin_snoc_update_init.
-          refine (_ @ (sum_fin_mult_l r n _)^). apply sum_fin_ext; intro i.
-          change (z i * array_form k (fun a => A (i, a)) (update w l (scalar r x))
-                  = r * (z i * array_form k (fun a => A (i, a)) (update w l x))).
-          rewrite (multilinear_scalar (f := array_form k (fun a => A (i, a))) w l r x).
-          change (z i * (r * array_form k (fun a => A (i, a)) (update w l x))
-                  = r * (z i * array_form k (fun a => A (i, a)) (update w l x))).
-          cring_paths.
-        - rewrite <- !fin_snoc_update_last. exact (array_form_last_scalar k A w r x). }
-      intros v l r x. rewrite <- (fin_snoc_eta v). apply hs.
+    revert A; induction k as [| k IH]; intro A.
+    - constructor; intros v [].
+    - refine (ismultilinear_of_fin_snoc _ (fun z => _) (fun w => _)); constructor.
+      + intros w l x y.
+        refine (_ @ sum_fin_plus n _ _). apply sum_fin_ext; intro i.
+        change (z i * array_form k (fun a => A (i, a)) (update w l (x + y))
+                = z i * array_form k (fun a => A (i, a)) (update w l x)
+                  + z i * array_form k (fun a => A (i, a)) (update w l y)).
+        rewrite (multilinear_plus (f := array_form k (fun a => A (i, a))) w l x y).
+        cring_paths.
+      + intros w l r x.
+        refine (_ @ (sum_fin_mult_l r n _)^). apply sum_fin_ext; intro i.
+        change (z i * array_form k (fun a => A (i, a)) (update w l (scalar r x))
+                = r * (z i * array_form k (fun a => A (i, a)) (update w l x))).
+        rewrite (multilinear_scalar (f := array_form k (fun a => A (i, a))) w l r x).
+        change (z i * (r * array_form k (fun a => A (i, a)) (update w l x))
+                = r * (z i * array_form k (fun a => A (i, a)) (update w l x))).
+        cring_paths.
+      + exact (array_form_last_plus k A w).
+      + exact (array_form_last_scalar k A w).
   Qed.
 
   (** * 3. Values at basis vectors *)

@@ -65,17 +65,15 @@ Section Wedge.
   Proof.
     induction n as [| n IH].
     - constructor; intros v [].
-    - constructor.
-      + intros v [i | []] x y; rewrite <- (fin_snoc_eta v).
-        * rewrite <- !fin_snoc_update_init, !ealg_wedge_fin_snoc.
-          exact (ap (fun z => z * _) (multilinear_plus _ i x y) @ ring_distr_r _ _ _).
-        * rewrite <- !(fin_snoc_update_last (fun i => v (inl i))), !ealg_wedge_fin_snoc.
-          exact (ap (mult _) (modulehom_plus iota x y) @ ring_distr_l _ _ _).
-      + intros v [i | []] r x; rewrite <- (fin_snoc_eta v).
-        * rewrite <- !fin_snoc_update_init, !ealg_wedge_fin_snoc.
-          exact (ap (fun z => z * _) (multilinear_scalar _ i r x) @ (algebra_scalar_mult_l r _ _)^).
-        * rewrite <- !(fin_snoc_update_last (fun i => v (inl i))), !ealg_wedge_fin_snoc.
-          exact (ap (mult _) (modulehom_scalar iota r x) @ (algebra_scalar_mult_r r _ _)^).
+    - refine (ismultilinear_of_fin_snoc _ (fun x => _) (fun w => _)); constructor.
+      + intros w i y z. rewrite !ealg_wedge_fin_snoc.
+        exact (ap (fun u => u * _) (multilinear_plus _ i y z) @ ring_distr_r _ _ _).
+      + intros w i r y. rewrite !ealg_wedge_fin_snoc.
+        exact (ap (fun u => u * _) (multilinear_scalar _ i r y) @ (algebra_scalar_mult_l r _ _)^).
+      + intros x y. rewrite !ealg_wedge_fin_snoc.
+        exact (ap (mult _) (modulehom_plus iota x y) @ ring_distr_l _ _ _).
+      + intros r x. rewrite !ealg_wedge_fin_snoc.
+        exact (ap (mult _) (modulehom_scalar iota r x) @ (algebra_scalar_mult_r r _ _)^).
   Qed.
 
   (** * 3. A repeated letter, and the product alternating *)

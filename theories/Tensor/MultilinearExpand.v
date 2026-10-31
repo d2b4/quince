@@ -13,7 +13,9 @@
     Contents:
     1. Sums in a module
     2. The last vector and the others: Hierarchy/FinSnoc's [fin_snoc],
-       over any type of entries, and its instances over any module
+       over any type of entries, and its instances over any module;
+       multilinear from linear in the last and multilinear in the
+       others ([ismultilinear_of_fin_snoc])
     3. The expansion
 
     Layer: Tensor.
@@ -116,6 +118,32 @@ Section LastVector.
   Qed.
 
 End LastVector.
+
+(** The converse: a map multilinear in the others for each last vector
+    and linear in the last for each choice of the others is
+    multilinear. Maps on [k + 1] vectors defined by recursion on [k]
+    are multilinear by it. *)
+Section FromLastVector.
+
+  Context `{Funext} {R N V : Type} `{Plus N, Scalar R N} `{Plus V, Scalar R V}.
+
+  Lemma ismultilinear_of_fin_snoc {k : nat} (f : (Fin k.+1 -> V) -> N)
+    (hi : forall x, IsMultilinear (R := R) (M := fun _ => V) (fun w => f (fin_snoc w x)))
+    (hl : forall w, IsModuleHom (R := R) (fun x => f (fin_snoc w x)))
+    : IsMultilinear (R := R) (M := fun _ => V) f.
+  Proof.
+    constructor.
+    - intros v [i | []] x y; rewrite <- (fin_snoc_eta v).
+      + rewrite <- !fin_snoc_update_init.
+        exact (multilinear_plus (f := fun w => f (fin_snoc w (v (inr tt)))) _ i x y).
+      + rewrite <- !(fin_snoc_update_last (fun i => v (inl i))). exact (modulehom_plus _ x y).
+    - intros v [i | []] r x; rewrite <- (fin_snoc_eta v).
+      + rewrite <- !fin_snoc_update_init.
+        exact (multilinear_scalar (f := fun w => f (fin_snoc w (v (inr tt)))) _ i r x).
+      + rewrite <- !(fin_snoc_update_last (fun i => v (inl i))). exact (modulehom_scalar _ r x).
+  Qed.
+
+End FromLastVector.
 
 Section Expansion.
 
