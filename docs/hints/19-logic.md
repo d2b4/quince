@@ -1033,7 +1033,9 @@ of `PA_ω`, and the embedding of PA (`PA_Consistent`).
 **Lemmas in build order.**
 
 ```coq
-(* proposed: Logic/Synthetic *)
+(* landed 2026-10-31 as Logic/SyntheticComputability and
+   Logic/FormalSystem, row (a); the Theorem 12 there also takes an
+   extension prv' sound for P *)
 Definition semi_decider {X : Type} (P : X -> Type) (f : X -> nat -> Bool) : Type
   := forall x, P x <-> hexists (fun k => f x k = true).
 Definition decider {X : Type} (P : X -> Type) (d : X -> Bool) : Type := forall x, P x <-> d x = true.

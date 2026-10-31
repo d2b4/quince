@@ -219,6 +219,13 @@ maintain status columns. Pitfalls met while proving are in
   antisymmetric and sets, under which, with entailment a proposition,
   `ps_class` should be an equivalence (unchecked), so every class has a
   chosen representative.
+- 2026-10-31: Elementary toposes (c2), falsity and disjunction on Ω,
+  is blocked: it needs an initial object and images in a topos, and no
+  row provides either. UniMath's `SubobjectClassifier.Operations`
+  (sections 1 and 3) takes a strict initial object and a regular
+  category as hypotheses. A row that would unblock it: finite colimits
+  of a topos (Paré's theorem, from memory and unchecked) or images of a
+  topos, or a decision to state (c2) under those hypotheses.
 - 2026-10-28: `TypeTheory/CwFUniverseCodes` and
   `CwFFamiliesUniverseCodes` cite Hofmann, "Syntax and semantics of
   dependent types" (1997), section 2.1.6, page 13, for U-Π and U-Π-Ty

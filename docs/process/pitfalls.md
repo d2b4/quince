@@ -1142,7 +1142,9 @@ entry when the tool is fixed so that the trap is gone.
 - `destruct t as [a b] eqn:e` is a syntax error here (the library is
   built with `-noinit`); `set (ab := t) in h` and work with `fst ab`,
   `snd ab`, or keep the path by hand (2026-10-22,
-  `NumberTheory/Thue`).
+  `NumberTheory/Thue`). For a boolean test, `recall (f x k) as b eqn:E.
+  rewrite E. destruct b.` keeps `E : f x k = b` (2026-10-31,
+  `Logic/SyntheticComputability`).
 - `destruct (p : n = 0)`, with `p` from `path_zero_leq_zero_r`, replaces
   every `0` in the goal by `n`, not `n` by `0`; destruct `n` itself
   first, and refute the successor case with `not_lt_zero_r`
