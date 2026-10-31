@@ -141,8 +141,8 @@ existing `multiples_of` in a commutative ring, and the four
 (`NatDivides`, `nat_gcd`, `nat_bezout`, imported and not re-proved)
 through the natural absolute value, with Rocq Stdlib 9.1.0
 `ZArith.Znumtheory` as the statement list only. The primes row
-(`PrimeDivides`, `InfinitePrimes`, `PrimeFactorization`, with
-`Combinatorics/PermutationCons`) uses the kernel's `IsPrime`, `Prime`,
+(`PrimeDivides`, `PrimeFactorization`, with `Combinatorics/InfinitePrimes`
+and `PermutationCons`) uses the kernel's `IsPrime`, `Prime`,
 `nat_divides_prime_l`, `exists_prime_divisor` and `prime_factorization`
 the same way, and proves the uniqueness the kernel leaves open.
 `IntMod`, `IntModUnits` and `IntModField` are the integers modulo `n`

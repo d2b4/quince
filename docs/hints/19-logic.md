@@ -1902,6 +1902,20 @@ with `n + 1` registers since `nsl` adds register `0`; the starting code
 is `p 1 · q 0^0 · q 1^{x_1} ⋯`, so `mf_regs` of `vcons 0 v` over `S n`
 needs a lemma relating it to the paper's `p₁q₁^x₁⋯qₙ^xₙ`.
 
+**Landed** (2026-10-31): (e4e4b), as `Logic/MinskyFractranHalt`
+(`mf_p`, `mf_q`, `mf_p_inj`, `mf_q_inj`, `mf_p_q`, `mf_regs_vcons`,
+`mm_fractran`). `NumberTheory/InfinitePrimes` moved to
+`Combinatorics/InfinitePrimes`: `prime_gt` now refutes `p | 1` by
+`leq_divides` and `gt_one_isprime`, without `PrimeDivides`; it gained
+`prime_seq` (`prime_gt` iterated from `0`: 2, 3, 7, then 71),
+`prime_seq_lt` and `prime_seq_inj`. `mf_p i` and `mf_q j` are its
+terms `2i` and `2j + 1`; disjointness is `nat_split_double`
+(`Combinatorics/NatDouble`). The theorem's start is
+`mf_p 1 * mf_regs (fun j => mf_q (S j)) n v`; `mf_q 1` is 71, so
+examples past `mf_q 0` do not compute in reasonable time. For (e4e5):
+the start is a product of constant primes and powers, as
+Proposition 8.1 needs.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce

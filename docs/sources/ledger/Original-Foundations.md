@@ -105,7 +105,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/NumberTheory/IntBezout.v` | original [53] |
 | `theories/Combinatorics/PermutationCons.v` | original [54] |
 | `theories/NumberTheory/PrimeDivides.v` | original [55] |
-| `theories/NumberTheory/InfinitePrimes.v` | original [56] |
+| `theories/Combinatorics/InfinitePrimes.v` | original [56] |
 | `theories/NumberTheory/PrimeFactorization.v` | original (the kernel's existence of factorisations over `list_prod`, uniqueness up to `Permutation`, axiom-free) |
 | `theories/NumberTheory/IntMod.v` | original [57] |
 | `theories/NumberTheory/IntModUnits.v` | original (units of `zmod n` are the classes coprime to `n`; shape from Mathlib `ZMod.isUnit_iff_coprime`) |
@@ -559,7 +559,7 @@ Notes:
 53. (Bézout from the kernel's `nat_bezout`, computing; Gauss's lemma; statement list from Stdlib `Zis_gcd_bezout`, `rel_prime_bezout`, `Gauss`, `rel_prime_mult`)
 54. (a member's other elements and the permutation onto them, computing; statement from Stdlib `Permutation_cons_app` with `in_split`)
 55. (Euclid's lemma for list products; statement list from Stdlib `prime_mult`, `prime_rel_prime`, `rel_prime_prime`, `prime_div_prime`)
-56. (`prime_gt` a prime above every natural by a prime divisor of `n! + 1`, computing; `primes_unbounded`; Euclid, Elements IX.20)
+56. (`prime_gt` a prime above every natural by a prime divisor of `n! + 1`, computing; `primes_unbounded`; Euclid, Elements IX.20; `prime_seq`, the increasing sequence of primes by `prime_gt` from `0`, added 2026-10-31, when the file moved from `NumberTheory/` and `prime_gt` stopped needing `PrimeDivides`)
 57. (`zmod n` the quotient ring by `multiples_of n`, its operations named for inference; paths decided by a Boolean test descended by `Quotient_rec2`, without Univalence; its additive group is `Algebra/Cyclic`'s `cyclic n`; shapes from Mathlib `ZMod.intCast_eq_intCast_iff_dvd_sub`)
 58. (inverses by Bézout, well defined on classes; a decidable field for a prime modulus, a field under Funext for the apartness `x <> y`; inverses compute)
 59. (`zmod n` equivalent to `Fin n` by residues, its cardinality by computation, its units finite; statement list from Mathlib `ZMod.card`)
