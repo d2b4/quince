@@ -1665,6 +1665,26 @@ are computed. `u₂` is eliminated, and `r⁴ ∣ u′` is `∃ t, u′ = r⁴t`
 `eqn:` in `destruct` needs Stdlib's `eq`; use `nat_add_sub_r_cancel`
 and `set` to name a predecessor instead.
 
+**Landed** (2026-10-31): (e4d3e), as `Combinatorics/BaseSquare`
+(`digit_trunc`, `digit_trunc_bound`, `base_val_trunc`,
+`base_val_split`, `base_digits_exist`, `digit_diag`,
+`digit_diag_double`, `digit_diag_cases`, `base_val_sq`,
+`nat_meet_digit_one`, `nat_meet_one_lt`) and
+`Combinatorics/CipherOnesUnique` (`cipher_digits_forced`,
+`all_ones_unique`, `base_val_meet_ones`, `cipher_sys_digits`,
+`cipher_sys_shift`, `cipher_one_unique`, `cipher_pow_bound`,
+`cipher_one_unique_pow`). No convolution is needed: for 0-1 digits,
+`base_val_sq` gives `x²` the digits `Dₚ + 2Eₚ` with `D` the diagonal
+(`dᵢ` at `2i`) and `Eₚ ≤ N`, so with `2N + 1 < r` masking by `w` keeps
+`D`. The converse holds for every `r = 2ᵏ` with `2(2ⁿ⁺¹ + 1) + 1 < r`
+and for `n = 0`, and does not use `u² = u′ + (u² & 2w)`: `u′ = u² & w`,
+the shift and `r⁴ ∣ u′` already force the digits. For (e4d3f), the
+`Drel` may therefore leave that equation out; `cipher_one_unique_pow`
+and `cipher_one_sq_meet`, `cipher_one_shift`, `cipher_one'_div` with
+`all_ones_eq` are the two directions. In a `{x : nat & …}` under
+`Local Open Scope nat_scope`, `*` and `+` between types need `%type`
+on the whole and `%nat` on equations inside, as before.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
