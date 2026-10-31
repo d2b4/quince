@@ -79,6 +79,7 @@ ledger before any file is written:
 | agda-unimath | MIT | Gate passed 2026-10-22 at commit `75518656`; no `NOTICE`, no share-alike. Adapted files stay MIT; the notice is kept verbatim in `docs/sources/licenses/agda-unimath.md` and each header names it and the upstream modules. |
 | Mathlib | Apache-2.0 | Gate passed 2026-10-22 at commit `56a00585`; no `NOTICE`, no share-alike. Adapted files stay Apache-2.0 under the rule above, notice in `docs/sources/licenses/Mathlib.md`; files that take only statements from it and prove them afresh are original and MIT. |
 | MathComp-Analysis | CeCILL-C | Not on the allow-list (owner decision, Dan Blick, 2026-10-21). Read for statement shapes and proof plans only, as the Rocq Stdlib is: proofs are written fresh, nothing is copied, and none is translated line by line. CeCILL-C counts translations and adaptations as modifications that stay under CeCILL-C (Article 1, "Integrated Contribution"; Article 5.3.2). |
+| Coq Library of Undecidability | MPL-2.0 | Not on the allow-list. Read at commit `11c41e06` (2026-10-31) for statement shapes only, as the Rocq Stdlib is: `Combinatorics/CipherOnes` takes the system of `seqs_of_ones_dio` in `theories/H10/Matija/cipher.v` and proves it fresh; nothing is copied or translated. MPL-2.0 keeps modified files under MPL-2.0 (section 3.1), so a port would need an owner decision first. |
 
 ## Why
 

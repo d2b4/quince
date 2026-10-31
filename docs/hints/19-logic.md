@@ -1634,6 +1634,37 @@ for `r = 2^(4q)`. In a statement under `Local Open Scope nat_scope`,
 types with `%type` and the equations inside with `%nat`. For (e4d3d),
 `u` is `cipher r vec_one n` and `u′` is `cipher r vec_one' (S n)`.
 
+**Split again** (2026-10-31): (e4d3d) into (e4d3d), `u` and `u′`
+satisfy the system; (e4d3e), the system has no other solutions;
+(e4d3f), `u` and `u′` as `Drel`. Matiyasevich (1997) is still unread.
+The system is the one in the authors' Coq library of undecidability
+(MPL-2.0, not on the allow-list; read at commit `11c41e06` for
+statements only, see `docs/standards/licensing.md`):
+`seqs_of_ones_dio` in `theories/H10/Matija/cipher.v` says that, for `0
+< l` and `l + 1 < q`, `r = 2^(4q)`, the pair `(u, u′)` is the pair of
+ciphers exactly when some `w`, `u₂` give `1 + (r − 1)w = r · r^(2^(l+1))`,
+`u² = u′ + u₂`, `u′ = u² & w`, `u₂ = u² & 2w`, `r² + u′ = u + r^(2^(l+1))`
+and `r⁴ ∣ u′`. Its converse (`const_1_cs`, about 200 lines over a sums
+library) runs: `u′ ≼ w` makes `u′ = Σ_{i ≤ m} r^(kᵢ)` with `kᵢ`
+increasing; `r⁴ ∣ u′` gives `k₀ ≥ 4`; the shift equation gives `u = r²
++ Σ_{i < m} r^(kᵢ)` and `k_m = 2^(l+1)`; squaring `u` and masking by
+`w` keeps a prefix `Σ_{i < d} r^(2fᵢ)` (`const_u1_prefix`), and
+uniqueness of base-`r` digits gives `k₀ = 4`, `kᵢ₊₁ = 2kᵢ`, so `kᵢ =
+2^(i+2)` and `m + 1 = l`. That needs the digits of the square of an
+arbitrary 0-1 number, the convolution this repository has avoided so
+far.
+
+**Landed** (2026-10-31): (e4d3d), as `Combinatorics/CipherOnes`
+(`digit_shift_plus`, `digit_shift_scale`, `digit_shift_shift`,
+`all_ones_eq`, `cipher_one_sq`, `cipher_one_sq_meet`,
+`cipher_one_shift`, `cipher_one'_div`). `cipher_one_sq` gives the
+digits of `u²` as `u′ₚ + 2Eₚ` with `Eₚ ≤ 1`, by induction on `n` from
+`(u + R)² = u² + R(u + (u + R))`; then `& w` and `& 2w` act digit by
+digit (`base_val_meet`, `r = 2ᵏ`, `k ≥ 2`) and the four small digits
+are computed. `u₂` is eliminated, and `r⁴ ∣ u′` is `∃ t, u′ = r⁴t`.
+`eqn:` in `destruct` needs Stdlib's `eq`; use `nat_add_sub_r_cancel`
+and `set` to name a predecessor instead.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
