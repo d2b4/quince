@@ -1319,6 +1319,18 @@ goal `C` and a derivation of `x = ī ⇒ C` for each `i ≤ n`. For
 merge needs `Q ⊢ (∃x∃y φ) ↔ ∃z ψ(z)` at open scope, with `z := x + y`
 and the witnesses `k := y`, then `k := x`, both by `qd_refl`.
 
+**Landed** (2026-10-31): (e3b2b), as `Logic/RobinsonMerge`
+(`merge_sub`, `fmerge`, `sub_xy`, `delta1_fmerge`, `qd_fbex_l_intro`,
+`qd_fbex_r_intro`, `qd_fmerge_intro`, `qd_fmerge_fwd`, `qd_fmerge_bwd`)
+and `SigmaPrefix` (`qequiv`, `qd_fex_mono`, `qequiv_fexs`,
+`sigma1_prefix`, `sigma1_fex`, `tprv_sigma1_fex`). `qd_fmerge_intro`
+states the forward direction for any substitution `τ` and witnesses
+`a`, `b`, which keeps the shifts of the two `nd_exE` steps out of the
+proof. For (e5): `fbex_l` and `fbex_r` add only `∃`, `∧` and
+equations, so `fmerge φ` is `fpositive` when `φ` is, and
+`sigma1_complete_positive` then applies to `fex (fmerge φ)`; that
+lemma is not yet stated.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce

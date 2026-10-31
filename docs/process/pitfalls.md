@@ -781,6 +781,10 @@ entry when the tool is fixed so that the trap is gone.
   `Logic/RegularBlock` printed several hundred universe names per
   declaration (8 000 characters for four). Ask `Check` for the type, or
   `About` on one name at a time.
+- 2026-10-31: `rocq_query` with several commands stops at the first
+  that fails (an unknown name, say) and returns only that error, not
+  the answers to the commands before it. Query names you are unsure of
+  in a call of their own.
 - `rocq_start` by file and theorem on `Logic/KernelPair`, while a proof
   further down overflowed the stack in the build, timed out twice (30 s,
   then 180 s); a preamble start with the file's imports and section
