@@ -1331,6 +1331,38 @@ equations, so `fmerge φ` is `fpositive` when `φ` is, and
 `sigma1_complete_positive` then applies to `fex (fmerge φ)`; that
 lemma is not yet stated.
 
+**Split again** (2026-10-31): (e4) into (e4a), Diophantine equations
+weakly Σ₁-representable in Q (Kirst and Hermes, J. Autom. Reason.
+67:13 (2023), sections 4 and 5); (e4b), Diophantine relations and
+functions and their closure (Larchey-Wendling and Forster, LMCS 18:1
+(2022), Propositions 2.2 to 2.6, section 4); (e4c), exponentiation
+Diophantine (Theorem 2.7, section 5.1); (e4d), bounded universal
+quantification (Theorem 2.8, section 5.2); (e4e), DPRM for Minsky
+machines through FRACTRAN (sections 6 to 8, Theorem 8.3); (e4f),
+µ-recursive algorithms compiled to Minsky machines (section 10). (e5)
+needs (e4a) and (e4f). Read in text: Larchey-Wendling and Forster,
+the abstract, section headings and section 8 (pp. 35:20-35:21);
+Kirst and Hermes, pp. 9-13, p. 12 rendered.
+
+**Landed** (2026-10-31): (e4a), as `Logic/RobinsonFriedman`
+(`nat_fmodel`, `fmodel_texploding`, `fdn`, `tsat_fggn_q_axiom`,
+`robinson_sound_friedman`, `fggn_positive`, `sigma1_sound_positive`)
+and `Diophantine` (`dpoly`, `dp_eval`, `dp_term`, `teval_dp_term`,
+`dio_solvable`, `dio_form`, `nums`, `fpositive_fsubst`,
+`fpositive_fexs`, `fin_app_compose`, `dio_weak_repr`,
+`IsDiophantine`, `diophantine_weak_repr`). The Friedman translation
+needs no new syntax: `tsat`'s second argument reads `⊥` as `A`, and
+reading equations as `x = y ∨ A` makes the model exploding, so
+`tarski_sound_intu` and `ggn_correct` apply unchanged. So a positive
+sentence Q derives is true in ℕ, the converse of
+`sigma1_complete_positive`. For (e5): the last step of Fact 34 is
+`sigma1_sound_positive` applied to `fex (fmerge φ)`, once `fmerge`
+keeps `fpositive`. For (e4b): `IsDiophantine` takes one equation of
+`dpoly`s; Larchey-Wendling and Forster's `Drel` is closed under `∧`,
+`∨` and `∃` by Diophantine logic formulas first (section 4 turns a
+formula into one equation), so (e4b) may define its own formulas and
+reach `IsDiophantine` at the end.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
