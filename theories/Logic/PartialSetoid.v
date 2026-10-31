@@ -1,9 +1,9 @@
 (** Partial equivalence relations in a first-order hyperdoctrine. A
     relation on [X] is a predicate [ρ] over [X × X]; at generalized
     elements [u v : A -> X] it is read as [ρ(u, v) = ⟨u, v⟩^* ρ]
-    ([per_at]). It is a partial equivalence relation ([IsPer]) when it
-    is symmetric over [X × X] and transitive over [(X × X) × X], at the
-    generic elements; then it is symmetric and transitive at every
+    ([per_at]), as is a relation from [X] to [Y] over [X × Y]. It is a
+    partial equivalence relation ([IsPer]) when it is symmetric over
+    [X × X] and transitive over [(X × X) × X], at the generic elements; then it is symmetric and transitive at every
     context ([per_sym], [per_trans]), and [u ~ v] gives [u ~ u] and
     [v ~ v] ([per_refl_l], [per_refl_r]). A partial setoid
     ([PartialSetoid]) is an object with one. Equality,
@@ -83,16 +83,17 @@ Section PartialSetoids.
 
   (** * 1. Partial equivalence relations *)
 
-  (** A relation [ρ] on [X] at the generalized elements [u v : A -> X]:
-      [ρ(u, v) = ⟨u, v⟩^* ρ]. *)
-  Definition per_at {X A : C} (ρ : P (prod X X)) (u v : hom A X) : P A := rx (pair u v) ρ.
+  (** A relation [ρ] from [X] to [Y] at the generalized elements
+      [u : A -> X] and [v : A -> Y]: [ρ(u, v) = ⟨u, v⟩^* ρ]. *)
+  Definition per_at {X Y A : C} (ρ : P (prod X Y)) (u : hom A X) (v : hom A Y) : P A
+    := rx (pair u v) ρ.
 
-  Lemma per_at_path {X A : C} (ρ : P (prod X X)) {u u' v v' : hom A X}
+  Lemma per_at_path {X Y A : C} (ρ : P (prod X Y)) {u u' : hom A X} {v v' : hom A Y}
     (eu : u = u') (ev : v = v') : per_at ρ u v ≤ per_at ρ u' v'.
   Proof. destruct eu, ev. exact (le_refl _). Qed.
 
   (** Reindexing [ρ(u, v)] along [f] is [ρ(f · u, f · v)]. *)
-  Lemma per_at_rx {X A' A : C} (ρ : P (prod X X)) (f : hom A' A) (u v : hom A X)
+  Lemma per_at_rx {X Y A' A : C} (ρ : P (prod X Y)) (f : hom A' A) (u : hom A X) (v : hom A Y)
     : (rx f (per_at ρ u v) ≤ per_at ρ (cat_comp f u) (cat_comp f v))
       * (per_at ρ (cat_comp f u) (cat_comp f v) ≤ rx f (per_at ρ u v)).
   Proof.
