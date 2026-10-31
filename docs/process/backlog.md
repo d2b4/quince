@@ -208,6 +208,17 @@ maintain status columns. Pitfalls met while proving are in
   Recht, "The Simulator" (COLT 2017), on lower bounds for adaptive
   sampling with a `log n` factor. Row (b), the far target over it,
   waits for it.
+- 2026-10-31: Hyperdoctrines (g2h2), the tripos-to-topos construction,
+  is blocked: `Topos` asks for `Pullbacks` of every cospan of classes
+  in `partial_setoid_precategory`, and `ps_pullback` of
+  `Logic/PartialSetoidPullback` is built from representatives. A class
+  of `Logic/PartialSetoidCategory` cannot be eliminated into
+  `PullbackOf`, which is not a set. UniMath's hyperdoctrines have
+  posets as fibres, where a morphism is its relation. A foundation row
+  that would unblock it: first-order hyperdoctrines whose fibres are
+  antisymmetric and sets, under which, with entailment a proposition,
+  `ps_class` should be an equivalence (unchecked), so every class has a
+  chosen representative.
 - 2026-10-28: `TypeTheory/CwFUniverseCodes` and
   `CwFFamiliesUniverseCodes` cite Hofmann, "Syntax and semantics of
   dependent types" (1997), section 2.1.6, page 13, for U-Π and U-Π-Ty
