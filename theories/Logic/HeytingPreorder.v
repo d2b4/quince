@@ -2,7 +2,9 @@
     implication right adjoint to meeting ([IsHeytingPreorder]), the
     fibres of a first-order hyperdoctrine ([Logic/Hyperdoctrine]).
     Meeting is monotone and commutative up to the order
-    ([hpo_meet_mono], [hpo_meet_swap]), and the implication's
+    ([hpo_meet_mono], [hpo_meet_swap]), joining is monotone
+    ([hpo_join_mono]), implication is antitone in its first argument
+    and monotone in its second ([hpo_imp_mono]), and the implication's
     adjunction holds both ways ([hpo_imp_adj]). Every Heyting algebra
     is one under its lattice order ([isheytingpreorder_heyting]).
 
@@ -71,6 +73,21 @@ Section HeytingPreorder.
     split.
     - intro p. exact (hpo_trans (hpo_meet_mono p (hpo_refl x)) (hpo_imp_elim x y)).
     - exact (hpo_imp_intro x y z).
+  Qed.
+
+  Lemma hpo_join_mono {x x' y y' : A} : x ≤ x' -> y ≤ y' -> x ⊔ y ≤ x' ⊔ y'.
+  Proof.
+    intros p q. apply hpo_join_elim.
+    - exact (hpo_trans p (hpo_join_l x' y')).
+    - exact (hpo_trans q (hpo_join_r x' y')).
+  Qed.
+
+  (** Implication is antitone in its first argument. *)
+  Lemma hpo_imp_mono {x x' y y' : A} : x' ≤ x -> y ≤ y' -> imp x y ≤ imp x' y'.
+  Proof.
+    intros p q. apply hpo_imp_intro.
+    refine (hpo_trans (hpo_meet_mono (hpo_refl _) p) _).
+    exact (hpo_trans (hpo_imp_elim x y) q).
   Qed.
 
 End HeytingPreorder.

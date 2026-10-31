@@ -3,14 +3,15 @@
     category ([RegStructure]) gives each function symbol of arity [k] a
     morphism [X^k -> X] and each predicate symbol a subobject of [X^k],
     with the powers of [Logic/FinitePowers]. A term in scope [n] is a
-    morphism [X^n -> X] ([rinterp_term]), and a regular formula a
+    morphism [X^n -> X] ([rinterp_term], from [Logic/TermInterp]), and
+    a regular formula a
     subobject of [X^n] ([rinterp]): [s = t] is the pullback of the
     diagonal along the pair of [s] and [t], an atom the pullback of its
     predicate along the tuple of its terms, [∧] the meet, and [∃φ] the
     image of [φ] under the projection [X^(n+1) -> X^n].
 
     Substituting [σ : Fin m -> term n] in a term composes with the
-    tuple [⟦σ⟧ : X^n -> X^m] of its terms ([rinterp_term_subst]), and in
+    tuple [⟦σ⟧ : X^n -> X^m] of its terms ([interp_term_subst]), and in
     a formula pulls back along it ([rinterp_rsubst]), both ways in the
     preorder of subobjects; under [∃] the tuple becomes [⟦σ⟧ × 1]
     ([ftuple_lift]) and the case is [fext_beck_chevalley]. Weakening
@@ -34,7 +35,7 @@
     4. The substitution lemma
 
     Layer: Logic.
-    Dependencies: FinitePowers, ExtensionSquare, RegularCategory, RegularSyntax, Syntax,
+    Dependencies: TermInterp, FinitePowers, ExtensionSquare, RegularCategory, RegularSyntax, Syntax,
     Subobject, SubobjectPullback, SubobjectExists, SubobjectStable;
     TypeTheory Binding, Substitution; Categories Category, Terminal;
     Hierarchy FinSets, Notations, Orders; HoTT Basics, Types.
@@ -46,7 +47,7 @@ From Quince.Hierarchy Require Import FinSets Notations Orders.
 From Quince.TypeTheory Require Import Binding Substitution.
 From Quince.Categories Require Import Category Terminal.
 From Quince.Logic Require Import Syntax RegularSyntax Subobject SubobjectPullback SubobjectImage
-  SubobjectExists SubobjectStable RegularCategory FinitePowers ExtensionSquare.
+  SubobjectExists SubobjectStable RegularCategory FinitePowers ExtensionSquare TermInterp.
 
 Local Open Scope hierarchy_scope.
 
@@ -89,11 +90,9 @@ Section Interpretation.
   Local Notation X := (rs_carrier M).
   Local Notation pw := (fpow tz PB X).
 
-  Fixpoint rinterp_term {n : nat} (t : term Sg n) : hom (pw n) X
-    := match t in Tm _ n return hom (pw n) X with
-       | @tvar _ _ x => fpow_proj tz PB X x
-       | @top _ _ f ts => cat_comp (ftuple tz PB X (fun i => rinterp_term (ts i))) (rs_func M f)
-       end.
+  (** The terms of [Logic/TermInterp]. *)
+  Definition rinterp_term {n : nat} (t : term Sg n) : hom (pw n) X
+    := tinterp_term tz PB X (rs_func M) t.
 
   Fixpoint rinterp {n : nat} (φ : rform Sg n) : Subobject (pw n)
     := match φ in rform _ n return Subobject (pw n) with
@@ -106,7 +105,7 @@ Section Interpretation.
 
   (** The tuple of a substitution's terms. *)
   Definition rinterp_sub {m n : nat} (σ : Fin m -> term Sg n) : hom (pw n) (pw m)
-    := ftuple tz PB X (fun x => rinterp_term (σ x)).
+    := tinterp_sub tz PB X (rs_func M) σ.
 
 End Interpretation.
 
@@ -151,30 +150,16 @@ Section Substitution.
 
   Theorem interp_term_subst {m : nat} (t : term Sg m) {n : nat} (σ : Fin m -> term Sg n)
     : rinterp_term M (subst t σ) = cat_comp (rinterp_sub M σ) (rinterp_term M t).
-  Proof.
-    revert n σ. induction t as [m x | m f ts IH]; intros n σ.
-    - exact (ftuple_proj tz PB X _ x)^.
-    - refine (_ @ (assoc _ _ _)^).
-      refine (ap (fun w => cat_comp w (rs_func M f)) _).
-      refine (_ @ (ftuple_comp tz PB X _ _)^).
-      apply ftuple_ext. intro i. exact (IH i n σ).
-  Qed.
+  Proof. exact (tinterp_term_subst tz PB X (rs_func M) t σ). Qed.
 
   Lemma interp_term_rename_incl {n : nat} (t : term Sg n)
     : rinterp_term M (rename t fin_incl) = cat_comp (pbpr1 tz PB) (rinterp_term M t).
-  Proof.
-    refine (ap (rinterp_term M) (rename_as_subst t fin_incl) @ interp_term_subst _ _ @ _).
-    exact (ap (fun w => cat_comp w _) (ftuple_fproj_incl tz PB X)).
-  Qed.
+  Proof. exact (tinterp_term_rename_incl tz PB X (rs_func M) t). Qed.
 
   (** A lifted substitution is [⟦σ⟧ × 1]. *)
   Lemma ftuple_lift {m n : nat} (σ : Fin m -> term Sg n)
     : rinterp_sub M (lift_sub 1 σ) = fext tz PB X (rinterp_sub M σ).
-  Proof.
-    refine (ap (fun w => pbpair tz PB w _) _).
-    refine (_ @ (ftuple_comp tz PB X _ _)^).
-    apply ftuple_ext. intro x. exact (interp_term_rename_incl (σ x)).
-  Qed.
+  Proof. exact (tinterp_sub_lift tz PB X (rs_func M) σ). Qed.
 
 End Substitution.
 

@@ -3,7 +3,8 @@
     adjoints, and Frobenius reciprocity.
 
     Reindexing along equal morphisms, and around a commuting square,
-    agrees up to the order ([hd_rx_path], [hd_rx_square]); it preserves
+    agrees up to the order ([hd_rx_path], [hd_rx_square],
+    [hd_rx_path_comp]); it preserves
     meets, joins and implication in the direction the structure does
     not assume ([hd_rx_meet_le], [hd_rx_le_join], [hd_rx_imp_le]). The
     units and counits of [∃ ⊣ π^* ⊣ ∀] and [Eq ⊣ δ^*] make the three
@@ -81,6 +82,15 @@ Section Derived.
     refine (le_trans (ipo_le_comp (hd_indexed D) f g x) _).
     refine (le_trans (hd_rx_path e x) _).
     exact (ipo_comp_le (hd_indexed D) f' g' x).
+  Qed.
+
+  (** Reindexing along [h = g ∘ f] is [f^* g^*], both ways. *)
+  Lemma hd_rx_path_comp {a b c : C} {h : hom a c} {f : hom a b} {g : hom b c}
+    (e : h = cat_comp f g) (x : P c)
+    : (rx h x ≤ rx f (rx g x)) * (rx f (rx g x) ≤ rx h x).
+  Proof.
+    exact (le_trans (hd_rx_path e x) (ipo_comp_le (hd_indexed D) f g x),
+           le_trans (ipo_le_comp (hd_indexed D) f g x) (hd_rx_path e^ x)).
   Qed.
 
   Lemma hd_rx_meet_le {a b : C} (f : hom a b) (x y : P b) : rx f (x ⊓ y) ≤ rx f x ⊓ rx f y.

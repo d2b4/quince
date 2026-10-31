@@ -1370,3 +1370,12 @@ entry when the tool is fixed so that the trap is gone.
   `isbinproduct_hset` ends in `Qed`. Prove the pointwise path with
   `path_prod` of `ap10 (bp_pair_pr1 ...)` and transport along it
   (`hset_pair_apply` in `Logic/PowersetHyperdoctrine`, 2026-10-30).
+- 2026-10-30: a section's generalized instance binders (`` `{forall c,
+  Le (P c), forall c, Meet (P c), ...} ``) become parameters of a
+  definition only if its body uses them, so `@hinterp` in
+  `Logic/HyperdoctrineSemantics` takes no `Le` argument and a
+  positional `@`-application that passes one is off by one. Read the
+  parameters with `About` before writing the application.
+- 2026-10-30: a `rocq-mcp` state started after `dune build` of a changed
+  dependency still saw its old `.vo` (`hpo_join_mono` not found); start
+  again with `force_restart`, or check the proof with `dune build`.
