@@ -4,6 +4,15 @@ Open work, dated when added. Remove a line when it lands; do not
 maintain status columns. Pitfalls met while proving are in
 [pitfalls.md](pitfalls.md), not here.
 
+- 2026-10-31: owner request, relayed by another session: the concept
+  map's "Last revised" line has grown back into a changelog. Delete
+  it, keeping "Revise the map when a node changes state, not on a
+  schedule."; add to `docs/process/reviewing.md` that a review that
+  finds nothing edits no file and commits with `git commit
+  --allow-empty`; make `scripts/check_standards.py` fail on a map line
+  starting "Last revised" and on "was fixed" or "Closed on" in the
+  map's "Known defects" or "Open foundation gaps", with a test case
+  for each. One batch, before any new node.
 - 2026-10-22: the rocq MCP server's `rocq_start` by theorem fails for a
   theorem inside a `Section` whose `Context` it uses ("The reference X
   was not found"), and by position returned no goals in

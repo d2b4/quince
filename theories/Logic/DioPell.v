@@ -7,7 +7,9 @@
     v] is one unknown ([drel_divides]). [Drel]'s [∨] and [∃] are
     truncated, so the system is restated with truncations ([mat_rel]),
     and since the relation it characterises is a proposition the two
-    are equivalent ([mat_rel_iff]).
+    are equivalent ([mat_rel_iff]). The tactic [dio_rel_with] builds a
+    [Drel] from the shape of such a relation, and [drel_pell_at] puts
+    [drel_pell] at any four variables, for [Logic/DioPow].
 
     Original, following the statement of Mathlib's [matiyasevic] in
     [Mathlib/NumberTheory/PellMatiyasevic.lean] (Apache-2.0, at commit
@@ -125,25 +127,29 @@ Qed.
 (** * 3. The Pell relations *)
 
 (** A [Dfun] for a polynomial in variables and constants. *)
-Local Ltac dio_fun :=
+Ltac dio_fun :=
   first [ exact (dfun_var _) | exact (dfun_cst _)
         | refine (dfun_add _ _); dio_fun | refine (dfun_mul _ _); dio_fun ].
 
 (** A [Drel] for a relation built from [×], [∨], [∃], equations, [<],
-    [≤], congruences and divisibility, each over polynomials. *)
-Local Ltac dio_rel :=
+    [≤], congruences and divisibility, each over polynomials; [atom] is
+    tried first on each part. *)
+Ltac dio_rel_with atom :=
   cbv beta;
-  first [ refine (drel_and _ _); dio_rel
-        | refine (drel_or _ _); dio_rel
+  first [ atom
+        | refine (drel_and _ _); dio_rel_with atom
+        | refine (drel_or _ _); dio_rel_with atom
         | lazymatch goal with
           | |- Drel (fun ν => trunctype_type (hexists (@?T ν))) =>
-              refine (drel_ex (fun u ν => T ν u) _); dio_rel
+              refine (drel_ex (fun u ν => T ν u) _); dio_rel_with atom
           end
         | refine (drel_cong _ _ _); dio_fun
         | refine (drel_divides _ _); dio_fun
         | refine (drel_lt _ _); dio_fun
         | refine (drel_le _ _); dio_fun
         | refine (drel_feq _ _); dio_fun ].
+
+Ltac dio_rel := dio_rel_with fail.
 
 (** Variables: [a] is [0], [k] is [1], [x] is [2], [y] is [3]. *)
 Theorem drel_pell
@@ -167,3 +173,11 @@ Proof.
     pose (ρ := fun i => match i with 0 => 1 | 1 => 2 | 2 => 0 | i => i end).
     exact (drel_ren ρ drel_pell).
 Defined. (* data: the formula is built *)
+
+(** [drel_pell] at any four variables. *)
+Definition drel_pell_at (i j l m : nat)
+  : Drel (fun ν => prod (1 < ν i) (prod (pell_x (ν i) (ν j) = ν l) (pell_y (ν i) (ν j) = ν m)))
+  := drel_ren (fun p => match p with 0 => i | 1 => j | 2 => l | _ => m end) drel_pell.
+
+Example drel_pell_at_formula : (drel_pell_at 0 1 2 3).1 = df_ren
+  (fun p => match p with 0 => 0 | 1 => 1 | 2 => 2 | _ => 3 end) drel_pell.1 := idpath.

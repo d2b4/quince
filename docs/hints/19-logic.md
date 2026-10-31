@@ -1512,6 +1512,16 @@ must name the coercion, `trunctype_type (hexists (@?T ν))`, and a
 same `k`, which `drel_pell` gives; `drel_isdiophantine` then turns the
 result into `IsDiophantine`.
 
+**Landed** (2026-10-31): (e4c5), as `Logic/DioPow` (`nat_pow_pos`,
+`nat_pow_lt_base`, `nat_pow_le_exp`, `nat_le_pow`, `pow_gap`,
+`pow_rel`, `pow_rel_iff`, `drel_pow`, `dfun_pow`), with `DioPell`'s
+tactic exported as `dio_rel_with atom` (`atom` tried first, here
+`exact (drel_pell_at _ _ _ _)`) and `drel_pell_at`. Mathlib's
+`2an − n² − 1` is `t` with `2an = t + (n² + 1)`; `pow_gap` gives it and
+`a ≤ t`, so `nᵏ < a ≤ t`, and `t` is unique by cancellation. `w = n +
+k` replaces `max n k`. `drel_pow` and `dfun_pow` carry about 700
+universe variables, from the nested `hexists`.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
