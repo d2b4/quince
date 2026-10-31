@@ -1614,6 +1614,26 @@ on `k` with `nat_parity`. For (e4d3c), `(r − 1)` in base `r = 2ᵏ` is
 the digit with all `k` bits set, so masking by it keeps a digit below
 `r` whole (`nat_meet x (2ᵏ − 1) = x` for `x < 2ᵏ`, not yet proved).
 
+**Landed** (2026-10-31): (e4d3c), as `Combinatorics/SparseCipher`
+(`digit_shift`, `digit_unit`, `base_val_shift`, `base_val_extend`,
+`base_val_scale`, `sparse`, `cipher`, `sparse_at`, `sparse_cases`,
+`cipher_succ`, `cipher_mul_digits`, `cipher_add_iff`, `vec_one`,
+`vec_one'`, `nat_meet_ones`, `cipher_mask_iff`, `cipher_mask_iff_pow`).
+`sparse b n` adds `b (S n)` at the place `2ⁿ⁺¹` to `sparse b n` with
+`digit_shift`, so no decidable equality enters the definition;
+`sparse_cases` (by `dec` on the place) says every place is some `2ⁱ`
+or holds `0`. `cipher_mul_digits` builds the product's digit family by
+induction on `n`, from `(X + βR)(Y + γR) = XY + R(γX + β(Y + γR))`
+with `R = r^(2ⁿ⁺¹)`: the new digits sit at the places above `2ⁿ⁺¹`,
+where the old family is `0`. It keeps only the bound below `r`, the
+zeros above `2ⁿ⁺¹` and the digit `bᵢcᵢ` at `2ⁱ⁺¹`, so the cross terms
+of (C.1) and (C.2) are never computed. The mask theorem takes `r = 2ᵏ`
+and the hypothesis `bᵢcⱼ + bⱼcᵢ < r`; `cipher_mask_iff_pow` meets it
+for `r = 2^(4q)`. In a statement under `Local Open Scope nat_scope`,
+`A * B` between types is multiplication: close sums and products of
+types with `%type` and the equations inside with `%nat`. For (e4d3d),
+`u` is `cipher r vec_one n` and `u′` is `cipher r vec_one' (S n)`.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
