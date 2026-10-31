@@ -1146,7 +1146,11 @@ Theorem robinson_essentially_incomplete_enum (T : theory)
 Definition epf_of_ctq (ct : CTQ) : EPF.
 Theorem robinson_consistent : tprv robinson fbot -> Empty.
 
-(* proposed: Logic/CantorNormalForm *)
+(* landed 2026-10-31 as Logic/CantorNormalForm and
+   Logic/CantorWellFounded, row (d): cnf_lt is cnf_ltb a b = true;
+   cnf_LT_accessible needs no normal-form hypothesis, since a term out
+   of normal form has nothing below it; also not_iswellfounded_cnf_lt
+   and the transfinite induction cnf_nf_ind *)
 Inductive cnf : Type :=
 | cnf_zero : cnf
 | cnf_cons : cnf -> nat -> cnf -> cnf.   (* ω^a · (n+1) + b *)
@@ -1157,7 +1161,7 @@ Definition cnf_LT (a b : cnf) : Type := (cnf_nf a = true) * cnf_lt a b * (cnf_nf
 Global Instance ishset_cnf : IsHSet cnf.
 Lemma cnf_lt_trans (a b c : cnf) : cnf_lt a b -> cnf_lt b c -> cnf_lt a c.
 Lemma cnf_lt_not_wf : {f : nat -> cnf & forall k, cnf_lt (f (S k)) (f k)}.
-Theorem cnf_LT_accessible (a : cnf) : cnf_nf a = true -> Accessible cnf_LT a.
+Theorem cnf_LT_accessible (a : cnf) : Accessible cnf_LT a.
 Global Instance iswellfounded_cnf_LT : IsWellFounded cnf_LT.
 
 (* far target; (peano : theory) holds Q's axioms and the induction schema *)
@@ -1223,6 +1227,13 @@ and (c2), enumerating derivations, `Σ₁` and Fact 25; (d) ordinal
 notations below ε₀, well-founded; (e) far: CTQ from µ-recursive
 functions; (f) far: Gentzen's consistency proof. (d) is independent of
 the rest and can go first.
+
+**Landed** (2026-10-31): (d), as `Logic/CantorNormalForm` (`cnf`,
+`decpaths_cnf`, `cnf_ltb`, `cnf_nf`, `cnf_LT`) and `CantorWellFounded`
+(`cnf_lt_trans`, `cnf_lt_not_wf`, `cnf_cons_accessible`,
+`cnf_LT_accessible`, `iswellfounded_cnf_LT`, `cnf_nf_ind`). Not yet:
+ordinal arithmetic on notations, and `cnf` in normal form as an
+`IsOrdinal`; (f) needs at least the first.
 
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 p. 30:11 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
