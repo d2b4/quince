@@ -55,7 +55,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
 From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
   Operations Notations Orders HPropLattice Subsets RangeSum Projective.
 From Quince.Combinatorics Require Import FiniteTypes Counting.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences LimitAlgebra ProductDivergent.
 From Quince.Topology Require Import Contraction SupMetric.
@@ -142,7 +142,7 @@ Section Converge.
     refine (tr (B + vmax_abs n (fun j => Qs (e^-1 j)); fun k i => _)).
     pose proof (qlearn_abs_le inh reward γ ns alpha Q0 Rm B hγ hR hQ0 hB ha k (e^-1 i) z) as h1.
     pose proof (vmax_abs_ge n (fun j => Qs (e^-1 j)) i) as h2. cbn beta in h2.
-    destruct (abs_le_bounds _ _ h1) as [l1 u1]. destruct (abs_le_bounds _ _ h2) as [l2 u2].
+    destruct (Rabs_le_bounds _ _ h1) as [l1 u1]. destruct (Rabs_le_bounds _ _ h2) as [l2 u2].
     apply Rabs_le; linarith.
   Qed.
 

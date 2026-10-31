@@ -85,7 +85,6 @@ not depend on `y` this is Azar et al.'s `σ`. The node splits in two.
 
 ```coq
 (* (a), in MDP/TotalVariance; context X finite, t, reward, 0 ≤ γ < 1, σ *)
-Lemma disc_sq_nonneg (γ : R) : 0 ≤ γ * γ.
 Lemma disc_sq_lt_1 (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) : γ * γ < 1.
 Lemma disc_expect_telescope (s : X) (W : X -> R)
   : disc_expect t γ hγ0 hγ1 σ s (fun x => W x - γ * pmf_expect (t x (σ x)) W) = W s.
@@ -105,15 +104,15 @@ Lemma step_var_eq (s : X)
                                                 * (reward s (σ s) y + γ * V y))
                  - V s * V s.
 Definition total_var : X -> R
-  := ltv t (fun s _ _ => step_var s) σ (γ * γ) (disc_sq_nonneg γ) (disc_sq_lt_1 γ hγ0 hγ1).
+  := ltv t (fun s _ _ => step_var s) σ (γ * γ) (Rle_0_sqr γ) (disc_sq_lt_1 γ hγ0 hγ1).
 Theorem total_var_bellman (s : X)                                    (* lemma 6 *)
   : total_var s = step_var s + γ * γ * pmf_expect (t s (σ s)) total_var.
 Lemma total_var_disc (s : X)
-  : total_var s = disc_expect t (γ * γ) (disc_sq_nonneg γ) (disc_sq_lt_1 γ hγ0 hγ1) σ s step_var.
+  : total_var s = disc_expect t (γ * γ) (Rle_0_sqr γ) (disc_sq_lt_1 γ hγ0 hγ1) σ s step_var.
 Lemma total_var_nonneg (s : X) : 0 ≤ total_var s.
 Lemma total_var_eq (s : X)
   : total_var s
-    = disc_expect t (γ * γ) (disc_sq_nonneg γ) (disc_sq_lt_1 γ hγ0 hγ1) σ s
+    = disc_expect t (γ * γ) (Rle_0_sqr γ) (disc_sq_lt_1 γ hγ0 hγ1) σ s
         (fun x => pmf_expect (t x (σ x))
                     (fun y => reward x (σ x) y * reward x (σ x) y
                               + 2 * γ * (reward x (σ x) y * V y)))
@@ -168,7 +167,7 @@ Theorem return_var_limit (s : X)                                         (* lemm
   `_const`, `_abs_bound`, `occ_expect`, `occ_expect_const`,
   `ltv_disc_expect` and `bellman_residual`. These are all stated at a
   discount given as an argument, so discount `γ * γ` needs only the two
-  bounds `disc_sq_nonneg` and `disc_sq_lt_1`.
+  bounds `Rle_0_sqr` and `disc_sq_lt_1`.
 - `PmfVariance`: `pmf_variance`, `_nonneg`, `_eq`, `_shift`, `_scal`,
   `_ret`. `PmfExpectation`: `pmf_expect_bind`, `pmf_expect_map`.
 - `PerformanceDifference.ltv_abs_bound` and `backup_target_bound` give
@@ -196,7 +195,7 @@ Theorem return_var_limit (s : X)                                         (* lemm
   reward's variance. The paper's footnote 3 says its results extend to
   stochastic rewards.
 - `ltv` takes the bound proofs as arguments: use the lemma terms
-  `disc_sq_nonneg γ` and `disc_sq_lt_1 γ hγ0 hγ1` everywhere, so that
+  `Rle_0_sqr γ` and `disc_sq_lt_1 γ hγ0 hγ1` everywhere, so that
   statements match syntactically.
 - No `ExcludedMiddle` or choice is needed in either part.
 - Numerals: `2 * γ` is fine; nothing above `4` occurs.
@@ -218,7 +217,8 @@ The telescoping and square-root lemmas, with `disc_sq_nonneg`,
 `MDP/DiscountedTelescope`, so that `MDP/TotalVariance` stays under the
 line guideline; `disc_sq_lt_1` takes `hγ0` and `hγ1` explicitly, so
 the discount `γ * γ` is written `disc_sq_nonneg γ` and
-`disc_sq_lt_1 γ hγ0 hγ1`. `TotalVariance`
+`disc_sq_lt_1 γ hγ0 hγ1` (since the S15-14 fix, `Reals/Inequalities`'
+`Rle_0_sqr γ` in place of `disc_sq_nonneg γ`). `TotalVariance`
 adds `step_reward_step_var`, `value_abs_bound` (the bound
 `PerformanceDifference.ltv_abs_bound` states inside a section that also
 takes a second model), and the examples `step_var_ret` and

@@ -60,7 +60,7 @@ Section TotalVariance.
 
   Local Notation V := (ltv t reward σ γ hγ0 hγ1).
   Local Notation D := (disc_expect t γ hγ0 hγ1 σ).
-  Local Notation D2 := (disc_expect t (γ * γ) (disc_sq_nonneg γ)
+  Local Notation D2 := (disc_expect t (γ * γ) (Rle_0_sqr γ)
                           (disc_sq_lt_1 γ hγ0 hγ1) σ).
 
   (** The variance of the backup target over the next state. *)
@@ -84,7 +84,7 @@ Section TotalVariance.
 
   (** The discounted sum, at discount [γ²], of the one-step variances. *)
   Definition total_var : X -> R
-    := ltv t (fun s _ _ => step_var s) σ (γ * γ) (disc_sq_nonneg γ)
+    := ltv t (fun s _ _ => step_var s) σ (γ * γ) (Rle_0_sqr γ)
          (disc_sq_lt_1 γ hγ0 hγ1).
 
   Lemma step_reward_step_var (s : X)
@@ -117,7 +117,7 @@ Section TotalVariance.
         - V s * V s.
   Proof.
     rewrite total_var_disc.
-    rewrite <- (disc_expect_telescope t (γ * γ) (disc_sq_nonneg γ)
+    rewrite <- (disc_expect_telescope t (γ * γ) (Rle_0_sqr γ)
                   (disc_sq_lt_1 γ hγ0 hγ1) σ s (fun x => V x * V x)).
     rewrite <- disc_expect_minus. apply disc_expect_ext. intros x.
     rewrite step_var_eq.
@@ -162,7 +162,7 @@ Section TotalVariance.
         exact (mult_le_both _ _ _ _ (Rabs_pos _) (Rabs_pos _) hr hv). }
       pose proof (Rmult_le_compat_l _ _ _ (Rmult_le_pos _ _ (Rlt_le_incl _ _ Rlt_0_2) hγ0) h2).
       linarith. }
-    pose proof (disc_expect_le t (γ * γ) (disc_sq_nonneg γ) (disc_sq_lt_1 γ hγ0 hγ1) σ s
+    pose proof (disc_expect_le t (γ * γ) (Rle_0_sqr γ) (disc_sq_lt_1 γ hγ0 hγ1) σ s
                   _ _ hle) as h.
     rewrite disc_expect_const in h.
     assert (e : (ρ * ρ + 2 * γ * (ρ * B)) * / (1 - γ * γ) = B * B).

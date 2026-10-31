@@ -34,10 +34,6 @@ From Quince.Topology Require Import Space Compact RealMetric Normal UrysohnStage
 
 Local Open Scope hierarchy_scope.
 
-(** [|x| ≤ c] as two bounds. *)
-Lemma Rabs_le_bounds (x c : R) (h : Rabs x ≤ c) : ((- c ≤ x) * (x ≤ c))%type.
-Proof. pose proof (Rle_abs x). pose proof (Rabs_opp_le x). split; linarith. Qed.
-
 (** A multiple of [t] in [[0, 1]] by [c ≥ 0] lies in [[0, c]]. *)
 Lemma mult_unit_bounds (c t : R) (hc : 0 ≤ c) (t0 : 0 ≤ t) (t1 : t ≤ 1)
   : ((0 ≤ c * t) * (c * t ≤ c))%type.

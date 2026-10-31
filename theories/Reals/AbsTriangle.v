@@ -60,6 +60,12 @@ Proof.
            (Rle_rewrite_l (ap Ropp (Rabs_Ropp a)) (Ropp_le_contravar _ _ (Rle_abs (- a))))).
 Qed.
 
+(** [|x| ≤ c] as two bounds; the converse is [Rabs_le]. *)
+Lemma Rabs_le_bounds (x c : R) (h : Rabs x ≤ c) : ((- c ≤ x) * (x ≤ c))%type.
+Proof.
+  exact (Rle_trans _ _ _ (Ropp_le_contravar _ _ h) (Rabs_opp_le x), Rle_trans _ _ _ (Rle_abs x) h).
+Qed.
+
 Lemma Rabs_triang (a b : R) : Rabs (a + b) ≤ Rabs a + Rabs b.
 Proof.
   apply Rabs_le.

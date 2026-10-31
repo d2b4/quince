@@ -44,7 +44,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle
 From Quince.Hierarchy Require Import FinSets FinNat FinInduction FinSeq
   Operations Notations Orders.
 From Quince.Combinatorics Require Import FiniteTypes.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import FiniteArgmax.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal MeasurableSelect.
@@ -77,12 +77,6 @@ Section Iterates.
 
   (** * 2. The bound *)
 
-  Lemma abs_le_bounds (x b : R) (h : Rabs x ≤ b) : (- b ≤ x) * (x ≤ b).
-  Proof.
-    pose proof (Rle_abs x). pose proof (Rle_abs (- x)) as l. rewrite Rabs_Ropp in l.
-    split; linarith.
-  Qed.
-
   Context (Rm B : R) (hγ : 0 ≤ γ) (hR : forall s a x, Rabs (reward s a x) ≤ Rm)
     (hQ0 : forall sa, Rabs (Q0 sa) ≤ B) (hB : Rm + γ * B ≤ B)
     (ha : forall k sa z, (0 ≤ alpha k sa z) * (alpha k sa z ≤ 1)).
@@ -101,7 +95,7 @@ Section Iterates.
     : (- B ≤ qtarget Q sa x) * (qtarget Q sa x ≤ B).
   Proof.
     destruct (qmax_bounds Q hQ x) as [q0 q1].
-    destruct (abs_le_bounds _ _ (hR sa.1 sa.2 x)) as [r0 r1].
+    destruct (Rabs_le_bounds _ _ (hR sa.1 sa.2 x)) as [r0 r1].
     pose proof (Rmult_le_compat_l _ _ _ hγ q1) as u1.
     pose proof (Rmult_le_compat_l _ _ _ hγ q0) as u0.
     assert (e : γ * - B = - (γ * B)) by ring_paths. rewrite e in u0.
@@ -112,7 +106,7 @@ Section Iterates.
     : (- B ≤ qlearn k sa z) * (qlearn k sa z ≤ B).
   Proof.
     revert sa. induction k as [| k IH]; intros sa.
-    - exact (abs_le_bounds _ _ (hQ0 sa)).
+    - exact (Rabs_le_bounds _ _ (hQ0 sa)).
     - cbn. destruct (IH sa) as [q0 q1].
       destruct (qtarget_bounds (fun sa' => qlearn k sa' z) IH sa (ns k sa z)) as [t0 t1].
       destruct (ha k sa z) as [a0 a1].

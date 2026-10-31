@@ -188,7 +188,7 @@ Section Limit.
       rewrite (ltac:(unfold δ; ring_paths)
                 : 2 * K0 * (2 * K1 + K0) * pow γ n = 2 * (δ * (2 * K1 + K0))).
       linarith. }
-    assert (hg : 0 ≤ γ * γ) by exact (disc_sq_nonneg γ).
+    assert (hg : 0 ≤ γ * γ) by exact (Rle_0_sqr γ).
     assert (hge : 0 ≤ γ * γ * return_var_err n).
     { assert (h : 0 * return_var_err n ≤ γ * γ * return_var_err n)
         by (apply Rmult_le_compat_r; assumption).
@@ -225,7 +225,7 @@ Section Limit.
               (fun n => fmax_ge (fun s => Rabs (return_var t reward γ σ n s - Σ s)) s) _).
     set (G := (1 + γ * γ) * / 2). set (C := 2 * K0 * (2 * K1 + K0)).
     assert (hG2 : G + G = 1 + γ * γ) by exact (Rhalf_sum _).
-    pose proof (disc_sq_lt_1 γ hγ0 hγ1) as hg1. pose proof (disc_sq_nonneg γ) as hg0.
+    pose proof (disc_sq_lt_1 γ hγ0 hγ1) as hg1. pose proof (Rle_0_sqr γ) as hg0.
     pose proof (fmax_nonneg (fun s => Rabs (V s))) as hK0.
     pose proof (fmax_nonneg (fun s => fmax (fun y => Rabs (reward s (σ s) y + γ * V y)))) as hK1.
     assert (hC : 0 ≤ C).

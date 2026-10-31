@@ -35,9 +35,6 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. The squared discount *)
 
-Lemma disc_sq_nonneg (γ : R) : 0 ≤ γ * γ.
-Proof. exact (Rle_0_sqr γ). Qed.
-
 Lemma disc_sq_lt_1 (γ : R) (hγ0 : 0 ≤ γ) (hγ1 : γ < 1) : γ * γ < 1.
 Proof.
   pose proof (Rmult_le_compat_l γ γ 1 hγ0 (Rlt_le_incl _ _ hγ1)). linarith.
