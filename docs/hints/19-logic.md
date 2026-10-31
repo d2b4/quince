@@ -1522,6 +1522,35 @@ tactic exported as `dio_rel_with atom` (`atom` tried first, here
 k` replaces `max n k`. `drel_pow` and `dfun_pow` carry about 700
 universe variables, from the nested `hexists`.
 
+**Split again** (2026-10-31): (e4d) into (e4d1), Lucas's theorem
+modulo 2 and the digit-wise order; (e4d2), the binomial coefficient
+`Drel` as the `a`-th digit of `(1 + q)ᵇ` in base `q = 2^(b+1)` (p.
+35:16), so `a ≼ b` is `Drel` through `nat_choose_odd_iff`; (e4d3),
+projection (digit-wise AND) and sparse ciphers `a₁r² + a₂r⁴ + ⋯ +
+aₙr^(2ⁿ)`, `r = 2^(4q)`, with `+` and `×` acting on the encoded
+vectors and the ciphers of `[1; …; 1]` obtained by masking `u²` (p.
+35:16, Appendix C on p. 35:38 for the overflows); (e4d4), Theorem 2.8
+over a conjunction of elementary constraints (Theorem 3.1's
+normal form, p. 35:16). The source only sketches (e4d3) and (e4d4) and
+defers to Matiyasevich (1997), which this repository has not read; a
+session that reaches (e4d3) reads that paper or the authors' Coq
+library (`H10/Dio/dio_bounded.v`, licence to check) first. The LaTeX
+source at v5 holds, after `\end{document}`, unpublished notes: `x ⊥ y
+↔ x ≼ x + y`, and `a = b & c` iff there are `x`, `y` with `b = a + x`,
+`c = a + y`, `a ≼ b`, `a ≼ c` and `x ⊥ y`; they are not part of the
+work, so check them before use.
+
+**Landed** (2026-10-31): (e4d1), as `Combinatorics/BinomialParity`
+(`nat_choose_cong_two_step`, `nat_choose_two_even_even`,
+`nat_choose_two_even_odd`, `nat_choose_two_odd_even`,
+`nat_choose_two_odd_odd`, `nat_bitle_upto`, `nat_bitle`,
+`nat_bitle_zero_l`, `nat_bitle_step`, `nat_choose_odd_iff`). Only
+`p = 2`: Pascal's rule twice gives `C(n + 2, m + 2) ≡ C(n, m) + C(n, m
++ 2)`, and induction on `n` gives the four cases, with no factorials.
+`nat_bitle a b` is `∀ k, nat_bitle_upto k a b`, digits peeled by
+`NatDouble`'s `nat_split`, so the halving laws hold by unfolding and
+no division is needed; odd is `nat_cong 2 x 1`, one equation.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
