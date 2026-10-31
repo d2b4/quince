@@ -25,43 +25,20 @@
 
     Layer: Logic.
     Dependencies: Logic DioLogic, DioFun, DioPell, Pell, PellSolutions,
-    PellDivides, PellCongruence, Matiyasevic; Combinatorics NatDivides,
+    PellDivides, PellCongruence, Matiyasevic; Combinatorics NatPow, NatDivides,
     NatNormalize, NatCongruence; HoTT Basics, Types, Truncations.Core,
     Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Combinatorics Require Import NatDivides NatNormalize NatCongruence.
+From Quince.Combinatorics Require Import NatPow NatDivides NatNormalize NatCongruence.
 From Quince.Logic Require Import DioLogic DioFun Pell PellSolutions PellDivides
   PellCongruence Matiyasevic DioPell.
 
 Local Open Scope nat_scope.
 
 (** * 1. Bounds on powers *)
-
-Lemma nat_pow_pos (n k : nat) (hn : 0 < n) : 0 < nat_pow n k.
-Proof.
-  induction k as [|k IH]; [exact (leq_refl 1) | exact (nat_mul_pos hn IH)].
-Qed.
-
-Lemma nat_pow_lt_base (n m k : nat) (h : n < m) : nat_pow n (S k) < nat_pow m (S k).
-Proof.
-  refine (lt_leq_lt_trans (nat_mul_l_monotone n (nat_pow_r_monotone k (leq_succ_l h))) _).
-  exact (nat_mul_r_strictly_monotone _ (nat_pow_pos m k (lt_leq_lt_trans (leq_zero_l n) h)) h).
-Qed.
-
-Lemma nat_pow_le_exp (n k w : nat) (hn : 0 < n) (h : k <= w) : nat_pow n k <= nat_pow n w.
-Proof.
-  destruct n as [|n]; [destruct (not_lt_zero_r _ hn) |].
-  exact (nat_pow_l_monotone n h).
-Qed.
-
-Lemma nat_le_pow (n k : nat) (hk : 0 < k) : n <= nat_pow n k.
-Proof.
-  destruct n as [|n]; [exact (leq_zero_l _) |].
-  refine (leq_trans _ (nat_pow_le_exp (S n) 1 k (leq_succ (leq_zero_l n)) hk)).
-Qed.
 
 (** For [0 < n < a], [2an = t + (n² + 1)] has a solution, and [a ≤ t]. *)
 Lemma pow_gap (n a : nat) (hn : 0 < n) (hna : n < a)

@@ -37,14 +37,14 @@
     3. The system has only [u] and [u′] as solutions
 
     Layer: Combinatorics.
-    Dependencies: Combinatorics BaseSquare, CipherOnes, SparseCipher,
+    Dependencies: Combinatorics NatPow, BaseSquare, CipherOnes, SparseCipher,
     BaseDigits, BinaryMeet, NatDouble, NatDivModLaws, NatNormalize; HoTT
     Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Combinatorics Require Import BaseSquare CipherOnes SparseCipher BaseDigits
+From Quince.Combinatorics Require Import NatPow BaseSquare CipherOnes SparseCipher BaseDigits
   BinaryMeet NatDouble NatDivModLaws NatNormalize.
 
 Local Open Scope nat_scope.

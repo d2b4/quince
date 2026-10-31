@@ -450,6 +450,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Combinatorics/SimpleGraph.v` | original (simple graphs on `Fin n`, the handshake lemma; statements after Mathlib `Combinatorics.SimpleGraph.DegreeSum`) |
 | `theories/Combinatorics/InfinitelyOften.v` | original (infinitely many indices and the infinite pigeonhole; moved from `Topology/CompleteTotallyBounded` and `Probability/Oscillation` on 2026-10-29, fixing S12-12) |
 | `theories/Combinatorics/NatDouble.v` | original (doubling on `nat` and its order laws; moved from `Numbers/BinNat`, `Algebra/BinNatInitial`, `Combinatorics/GraphDelete` and `Topology/Dyadic` on 2026-10-29, fixing S12-11; the even/odd split `nat_split` moved from `Combinatorics/Countable` on 2026-10-30, fixing S4-14; `nat_double` is Coq-HoTT `binary_naturals`'s `Double`) |
+| `theories/Combinatorics/NatPow.v` | original (`nat_pow` and the order: positivity, monotonicity in the exponent and the base, `k < n^k`, and their base-2 instances; moved from `Logic/DioPow`, `Combinatorics/SparseCipher` and `CipherNat` on 2026-10-31, fixing S4-15) |
 | `theories/Combinatorics/GraphDelete.v` | original (deleting an edge; statements after Mathlib `Combinatorics.SimpleGraph.DeleteEdges`) |
 | `theories/Combinatorics/GraphReach.v` | original over `Combinatorics/GraphPaths` (reachability, decidable by induction on edges) |
 | `theories/Combinatorics/GraphComponents.v` | original (components counted by least vertices, not Mathlib's quotient) |

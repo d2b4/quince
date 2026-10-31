@@ -26,7 +26,7 @@
     5. The system is Diophantine; Theorem 2.8
 
     Layer: Logic.
-    Dependencies: Combinatorics SparseCipher, CipherCode, CipherNat,
+    Dependencies: Combinatorics NatPow, SparseCipher, CipherCode, CipherNat,
     ChoiceBelow;
     Logic DioLogic, DioFun, DioElem, DioElemNormal, DioCipher,
     DioCipherCode, DioCipherNat, DioMany, DioCipherElem; Hierarchy List;
@@ -36,7 +36,8 @@
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List.
-From Quince.Combinatorics Require Import SparseCipher CipherCode CipherNat BinaryMeet ChoiceBelow.
+From Quince.Combinatorics Require Import NatPow SparseCipher CipherCode CipherNat BinaryMeet
+  ChoiceBelow.
 From Quince.Logic Require Import DioLogic DioFun DioElem DioElemNormal DioCipher DioCipherCode
   DioCipherNat DioMany DioCipherElem.
 

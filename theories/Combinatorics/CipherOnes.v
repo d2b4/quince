@@ -27,13 +27,13 @@
     4. The equations for [u] and [u′]
 
     Layer: Combinatorics.
-    Dependencies: Combinatorics SparseCipher, BaseDigits, BinaryMeet,
+    Dependencies: Combinatorics NatPow, SparseCipher, BaseDigits, BinaryMeet,
     NatDouble, NatNormalize; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Combinatorics Require Import SparseCipher BaseDigits BinaryMeet NatDouble
+From Quince.Combinatorics Require Import NatPow SparseCipher BaseDigits BinaryMeet NatDouble
   NatNormalize.
 
 Local Open Scope nat_scope.

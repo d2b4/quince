@@ -27,13 +27,13 @@
     4. Parallel sum and product
 
     Layer: Combinatorics.
-    Dependencies: Combinatorics BaseDigits, BinaryMeet, NatDouble,
+    Dependencies: Combinatorics NatPow, BaseDigits, BinaryMeet, NatDouble,
     NatNormalize; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Combinatorics Require Import BaseDigits BinaryMeet NatDouble NatNormalize.
+From Quince.Combinatorics Require Import NatPow BaseDigits BinaryMeet NatDouble NatNormalize.
 
 Local Open Scope nat_scope.
 
@@ -121,15 +121,6 @@ Proof.
 Qed.
 
 (** * 2. Sparse ciphers *)
-
-Lemma nat_pow_two_pos (n : nat) : 0 < nat_pow 2 n.
-Proof. exact (nat_pow_l_monotone 1 (leq_zero_l n)). Qed.
-
-Lemma nat_pow_two_lt {i j : nat} (h : i < j) : nat_pow 2 i < nat_pow 2 j.
-Proof.
-  refine (lt_lt_leq_trans _ (nat_pow_l_monotone 1 h)).
-  exact (transport (fun t => _ < t) (nat_pow_two_succ i)^ (nat_half_lt (nat_pow_two_pos i))).
-Qed.
 
 Lemma nat_lt_neq {m n : nat} (h : m < n) : m <> n.
 Proof. intro e; destruct e; exact (lt_irrefl _ h). Qed.

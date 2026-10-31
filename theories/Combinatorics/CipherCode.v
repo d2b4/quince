@@ -23,13 +23,13 @@
     3. Addition
 
     Layer: Combinatorics.
-    Dependencies: Combinatorics SparseCipher, BaseDigits, BaseSquare,
+    Dependencies: Combinatorics NatPow, SparseCipher, BaseDigits, BaseSquare,
     BinaryMeet; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Combinatorics Require Import SparseCipher BaseDigits BaseSquare BinaryMeet.
+From Quince.Combinatorics Require Import NatPow SparseCipher BaseDigits BaseSquare BinaryMeet.
 
 Local Open Scope nat_scope.
 

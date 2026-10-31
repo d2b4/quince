@@ -23,15 +23,15 @@
     3. The cipher of [[0; 1; …; n − 1]]
 
     Layer: Combinatorics.
-    Dependencies: Combinatorics SparseCipher, CipherCode, BaseDigits,
+    Dependencies: Combinatorics NatPow, SparseCipher, CipherCode, BaseDigits,
     BaseSquare, BinaryMeet, NatNormalize; HoTT Basics, Types,
     Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Combinatorics Require Import SparseCipher CipherCode BaseDigits BaseSquare BinaryMeet
-  NatNormalize.
+From Quince.Combinatorics Require Import NatPow SparseCipher CipherCode BaseDigits BaseSquare
+  BinaryMeet NatNormalize.
 
 Local Open Scope nat_scope.
 
@@ -61,16 +61,6 @@ Proof. unfold vec_set. destruct (dec (i = m)) as [e | _]; [destruct (h e) | refl
 
 Lemma vec_pred_le (i : nat) : vec_pred i <= i.
 Proof. destruct i as [| i]; [exact (leq_refl 0) | exact (leq_succ_r (leq_refl i))]. Qed.
-
-Lemma nat_lt_pow_two (n : nat) : n < nat_pow 2 n.
-Proof.
-  induction n as [| n IH]; [exact (leq_refl 1) |].
-  refine (leq_trans (leq_succ IH) _). change (nat_pow 2 (S n)) with (2 * nat_pow 2 n).
-  pose proof (nat_pow_two_pos n) as hp.
-  destruct (nat_pow 2 n) as [| m]; [destruct (not_lt_zero_r _ hp) |].
-  assert (e : 2 * S m = S (S (m + m))) by nat_norm.
-  rewrite e. exact (leq_succ (leq_succ (leq_add_r m m))).
-Qed.
 
 Lemma cipher_ext (r n : nat) (b c : nat -> nat) (h : forall i, 0 < i -> i <= n -> b i = c i)
   : cipher r b n = cipher r c n.

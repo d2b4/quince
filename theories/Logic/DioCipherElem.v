@@ -32,7 +32,7 @@
     4. The tests are Diophantine
 
     Layer: Logic.
-    Dependencies: Combinatorics SparseCipher, CipherCode, CipherNat;
+    Dependencies: Combinatorics NatPow, SparseCipher, CipherCode, CipherNat;
     Logic DioLogic, DioFun, DioPell, DioPow, DioMeet, DioElem,
     DioCipher, DioCipherCode; Hierarchy List; HoTT Basics, Types,
     Spaces.Nat.Core.
@@ -41,7 +41,7 @@
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List.
-From Quince.Combinatorics Require Import SparseCipher CipherCode CipherNat BinaryMeet.
+From Quince.Combinatorics Require Import NatPow SparseCipher CipherCode CipherNat BinaryMeet.
 From Quince.Logic Require Import DioLogic DioFun DioPell DioPow DioMeet DioElem DioCipher
   DioCipherCode.
 

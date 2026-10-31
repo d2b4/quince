@@ -121,7 +121,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Option type, decidable sets, bounded search | present | UniMath `Combinatorics.Maybe`, `DecSet`, `BoundedSearch`; Quince `Combinatorics/Maybe`, `DecSet`, `BoundedSearch`; `FinSearch`, `FinInjective` (original, search over `Fin m`, injectivity of maps of `Fin n` decided) |
 | Lists: induction, maps, folds, membership, permutations | present | Quince `Hierarchy/List`, `ListTheory` (section 32), `Combinatorics/Permutation`, `PermutationCons`, `ListNoDup`, `ListConcat`, `ListMap2`; original, statement list of Rocq Stdlib `Lists.Permutation`; UniMath `Combinatorics.Lists` is vector-encoded and has no permutations, not followed |
 | Finite sums and products over lists and finite types | present | Quince `Hierarchy/RangeSum`, `Combinatorics/ListSum`, `ListSumMap`, `FiniteSum`, `FinSumPermute`, `FiniteSumTypes`, `FiniteSumRing`, `Reals/Sum` (Stdlib `PartSum` names for the StatProofBook route); shapes from Mathlib `Algebra.BigOperators`; UniMath `Combinatorics.FiniteSequences` builds on `stn` and was not followed |
-| Finite types, cardinality, counting | present | Quince `Hierarchy/FinSets`, `Combinatorics/FiniteTypes`, `Factorial`, `BinomialCoefficient` (section 32's re-proofs of the kernel's `Spaces.Finite` and `Spaces.Nat`), `Hierarchy/Power` (`Reals/Pow` its facade at `R`), `Combinatorics/Binomial`, `Counting`, `NatDouble`, `InfinitelyOften`; original, shapes from Mathlib; UniMath `Combinatorics.StandardFiniteSets` is covered by `Hierarchy/Fin` and not followed |
+| Finite types, cardinality, counting | present | Quince `Hierarchy/FinSets`, `Combinatorics/FiniteTypes`, `Factorial`, `BinomialCoefficient` (section 32's re-proofs of the kernel's `Spaces.Finite` and `Spaces.Nat`), `Hierarchy/Power` (`Reals/Pow` its facade at `R`), `Combinatorics/Binomial`, `Counting`, `NatDouble`, `NatPow`, `InfinitelyOften`; original, shapes from Mathlib; UniMath `Combinatorics.StandardFiniteSets` is covered by `Hierarchy/Fin` and not followed |
 | Graphs: graphs as types of vertices and edges, morphisms of graphs, metric trees | present | Quince `Combinatorics/Graph`, `MetricTree`, `Numbers/NatTree`; UniMath `Combinatorics.Graph`, `MetricTree` (the latter over `Numbers/Nat`'s distance) |
 | Kuratowski-finite types and subtypes, and their closure properties | present | Quince `Combinatorics/FinArith`, `KFiniteTypes`, `KFiniteDecidable`, `KFiniteSubtypes`; UniMath `Combinatorics.KFiniteTypes`, `KFiniteSubtypes`; finite choice is the kernel's `Spaces.Finite` `finite_choice` |
 | Compact and searchable types: a type compact when every decidable family over it has a decidable Σ-type; closure under finite products and sums; the finite types compact | present | Coq-HoTT `Misc.CompactTypes` without `Uniform_Search` (inventory node 30); Quince `Combinatorics/CompactTypes`, `CompactClosure`, `CompactImages`; `Fin n` through `FinSearch`; a `Finite` type, unenumerated, decides only quantifiers over propositions |
@@ -1028,19 +1028,6 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S4-15** (seventh review of section 4, 2026-10-31): the order facts
-  of `nat_pow` that the kernel lacks are proved in `Logic/DioPow`
-  (`nat_pow_pos`, `nat_pow_lt_base`, `nat_pow_le_exp`, `nat_le_pow`),
-  a layer `Combinatorics/` cannot import, so `Combinatorics/SparseCipher`
-  proves base-2 copies (`nat_pow_two_pos`, `nat_pow_two_lt`), and
-  `CipherCode.nat_pow_two_le_cipher` and `CipherNat.nat_lt_pow_two`
-  are instances of `nat_pow_le_exp` and of `n < b^n` for `1 < b`. Ten
-  files of `Combinatorics/` and `Logic/` use the base-2 copies, and each
-  new cipher or FRACTRAN file adds uses. Fix (one batch): a file
-  `Combinatorics/NatPow` with the general lemmas, including the strict
-  `nat_pow_lt_exp` and `nat_lt_pow` (`k < n^k`) for `1 < n`; `DioPow` imports it and drops its
-  copies; the base-2 lemmas go, their uses taking the general ones with
-  the base given.
 - **S4-16** (seventh review of section 4, 2026-10-31): the arithmetic of
   `nat_double` is spread over the subject files that needed it:
   `BinaryMeet` proves `nat_le_double`, `nat_half_le`, `nat_double_zero_iff`,

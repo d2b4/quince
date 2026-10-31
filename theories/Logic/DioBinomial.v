@@ -24,14 +24,14 @@
 
     Layer: Logic.
     Dependencies: Logic DioLogic, DioFun, DioPell, DioPow; Combinatorics
-    BinomialCoefficient, BinomialParity, NatDouble, NatNormalize,
+    NatPow, BinomialCoefficient, BinomialParity, NatDouble, NatNormalize,
     NatCongruence; HoTT Basics, Types, Truncations.Core,
     Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Combinatorics Require Import BinomialCoefficient BinomialParity NatDouble
+From Quince.Combinatorics Require Import NatPow BinomialCoefficient BinomialParity NatDouble
   NatNormalize NatCongruence.
 From Quince.Logic Require Import DioLogic DioFun DioPell DioPow.
 

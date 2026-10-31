@@ -1513,7 +1513,9 @@ same `k`, which `drel_pell` gives; `drel_isdiophantine` then turns the
 result into `IsDiophantine`.
 
 **Landed** (2026-10-31): (e4c5), as `Logic/DioPow` (`nat_pow_pos`,
-`nat_pow_lt_base`, `nat_pow_le_exp`, `nat_le_pow`, `pow_gap`,
+`nat_pow_lt_base`, `nat_pow_le_exp`, `nat_le_pow`, since the S4-15 fix
+in `Combinatorics/NatPow` with the base-2 `nat_pow_two_pos`,
+`nat_pow_two_lt` and `nat_lt_pow_two`; `pow_gap`,
 `pow_rel`, `pow_rel_iff`, `drel_pow`, `dfun_pow`), with `DioPell`'s
 tactic exported as `dio_rel_with atom` (`atom` tried first, here
 `exact (drel_pell_at _ _ _ _)`) and `drel_pell_at`. Mathlib's
