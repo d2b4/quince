@@ -1235,6 +1235,33 @@ the rest and can go first.
 ordinal arithmetic on notations, and `cnf` in normal form as an
 `IsOrdinal`; (f) needs at least the first.
 
+**Split again** (2026-10-31): (e) into (e1) µ-recursive algorithms and
+`EPFµ` with algorithms as codes; (e2) an enumeration of algorithms, so
+`Θµ` indexed by numbers and `EPF` from `EPFµ`; (e3) Lemma 32 and
+Fact 33; (e4) far: DPRM and the Diophantine-to-Q reduction; (e5)
+Fact 34. Kirst and Peters, section 6, pp. 30:11-30:13, read in text.
+Fact 33's proof (p. 30:12) derives a contradiction from `Q ⊢ ¬ψ(n)` and
+`ℕ ⊨ ψ(n)` by soundness. Quince's `tprv` is classical and reaches the
+model only through `ggn` (`robinson_sound_ggn`), and `ℕ ⊨ ψ` does not
+give `ℕ ⊨ ggn ψ` constructively for every `ψ`. So (e3) needs the
+matrix's truth stable, which holds for formulas built from equations
+with bounded quantifiers. The iterated form needs no Lemma 32: take the
+witnesses one quantifier at a time.
+
+**Landed** (2026-10-31): (e1), as `Logic/MuRecursive` (`mualg`,
+`mu_rel`, `mu_eval`, `mu_add`), `MuRecursiveSteps` (`mu_seq_some`,
+`mu_search_sound`, `mu_search_complete`, `mu_fuel_below`) and
+`MuRecursiveEval` (`mu_eval_mono`, `mu_eval_sound`, `mu_eval_complete`,
+`mu_rel_functional`, `mu_theta`, `mu_theta_returns`, `EPF_mu`), after
+Larchey-Wendling and Forster, arXiv 2003.04604v5, Figure 2, p. 35:24
+(rendered). Arguments are `Fin k -> nat`, a new one last; the
+evaluator spends one unit of fuel per constructor and searches the
+first `c` candidates when minimising. Completeness uses Funext through
+`mu_seq_all`. For (e2): `mualg` is an indexed inductive with a
+function argument in `mu_comp`, so its enumeration goes by an encoding
+into `nat` (or a list of tokens) and a decoder that may fail, not by
+an equivalence.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 p. 30:11 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
