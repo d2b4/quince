@@ -1694,6 +1694,35 @@ no subtraction (`1 + rw = rᴸ + w`) and no successor (`n + 1 < q`, `L =
 and `drel_lt` over it as atoms. The cipher relation keeps `S n` and
 `2ⁿ⁺¹`, which are `nat_pow 2 (S n) = 2 · nat_pow 2 n` by conversion.
 
+**Split again** (2026-10-31): (e4d4) into (e4d4a), elementary
+constraints and Theorem 3.1 (section 3, pp. 35:11-35:12); (e4d4b),
+ciphers recognised by `Drel` (a vector below `2^q` as `a = a & (2^q −
+1)u`, a constant vector as `x·u`, the product through the mask of
+`cipher_mask_iff_pow`); (e4d4c), the cipher of `[0; 1; …; n − 1]`;
+(e4d4d), Theorem 2.8. The authors' Coq library (MPL-2.0, commit
+`11c41e06`, statements only) names these `Code`, `Const`, `Code_mult`
+and `CodeNat` in `theories/H10/Matija/cipher.v`. Its `CodeNat` system:
+with `z` the cipher of `[1; …; n]`, `y + n·r^(2^(n+1)) = (z·u) &
+((r − 1)u′)` and `y + u′ + r² = z + r^(2^(n+1))`, so the product mask
+moves each digit of `z` up one place. Quince's ciphers start at place
+`1`, so `∀ i < n` reads place `i + 1`; the ciphers for `n = 0` are all
+`0`.
+
+**Landed** (2026-10-31): (e4d4a), as `Logic/DioElem` (`dcstr`,
+`dc_sem`, `dcs_sem`, `dcs_sem_app`, `dc_ren`, `dcs_sem_ren`, `dc_open`,
+`dcs_sem_open`, `il`, `il_even`, `il_odd`, `dshift_l`, `dshift_r`,
+`dc_merge`, `dcs_sem_merge`, `dcs_sem_unmerge`, `dcs_sem_ext`,
+`dc_bound`, `dcs_bound`, `dcs_sem_bound`) and `Logic/DioElemNormal`
+(`drep`, `nat_add_eq_zero`, `nat_mul_eq_zero`, `drep_eq`, `drep_cst`,
+`drep_eqv`, `drep_add`, `drep_mul`, `drep_and`, `drep_or`, `drep_ex`,
+`df_rep`, `df_elem`, `drel_elem`). Constraints have two sorts of
+variable, existential (`φ`) and parameter (`ν`), so the existential
+needs only `dc_open`, and the two sides of `∧` and `∨` go to the odd
+and even variables, which avoids the inequalities this repository has
+no `lia` for. A truncated hypothesis cannot be stripped into a goal
+that is not a proposition (`R ν * S ν`): map it through
+`Trunc_functor` into the `hexists` of the other side's `spec`.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
