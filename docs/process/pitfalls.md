@@ -835,6 +835,13 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Other tactics
 
+- In a `refine (p @ _ @ q)` chain, the terminal-uniqueness path
+  `@path_contr _ (tz _) _ _` with both endpoints left as holes made
+  `dune build` fail with "Stack overflow" at a later `assoc' _ _ _`,
+  and every rocq-mcp start on the file timed out. Give one endpoint
+  (`@path_contr _ (tz _) _ (cat_comp pr2 (bang b))`), as
+  `Logic/PowerObject`'s `cp_name_unname` does; to step through such a
+  proof, replace it by `admit` first so the file checks (2026-10-30).
 - `intros [v [q _]]` on a pair inside a sigma whose second component
   the goal mentions fails with "This variable is used in conclusion":
   `_` clears the variable. Name it (`[v [q q2]]`), as
