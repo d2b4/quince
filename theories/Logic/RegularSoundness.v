@@ -12,7 +12,8 @@
     by the tuple of its terms factors through the predicate
     ([factors_ratom]). The rule for [∃] is the adjunction [∃ ⊣ π^*]
     with Lemma 3.3, [rinterp_rshift], and the substitution rule is
-    [rinterp_rsubst]. In sets ([hset_regular]) the relation symbol read
+    [rinterp_rsubst]. The Frobenius rule is [regular_frobenius], again
+    with Lemma 3.3. In sets ([hset_regular]) the relation symbol read
     as equality is a model of the axiom [R(x₁, x₀) ⊢ x₁ = x₀]
     ([hset_eq_model]).
 
@@ -142,6 +143,9 @@ Section Soundness.
       exact (sub_le_trans IHd (fst (rinterp_rshift M p))).
     - refine (sub_le_trans _ (snd (rinterp_rshift M p))).
       exact (fst (sub_exists_adj PB IM _ _ _) IHd).
+    - refine (sub_le_trans (fst (regular_frobenius R _ _ _)) _).
+      apply (sub_exists_mono IM).
+      exact (sub_meet_mono PB (sub_le_refl _) (snd (rinterp_rshift M p))).
     - apply (snd (factors_req M _ t t)). reflexivity.
     - apply (snd (factors_req M _ t s)).
       exact (fst (factors_req M _ s t) (sub_le_refl _))^.

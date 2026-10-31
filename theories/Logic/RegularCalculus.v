@@ -4,7 +4,8 @@
     by the theory's sequents and the rules of Butz's calculus: identity
     and cut; substitution along any [σ : Fin m -> term n]; [⊤]; the
     conjunction rules; the existential rule in both directions,
-    [∃ψ ⊢_n p] exactly when [ψ ⊢_{n+1} ↑p]; and reflexivity, symmetry
+    [∃ψ ⊢_n p] exactly when [ψ ⊢_{n+1} ↑p]; the Frobenius rule
+    [∃ψ ∧ p ⊢_n ∃(ψ ∧ ↑p)]; and reflexivity, symmetry
     and transitivity of equality, with its congruence for function
     symbols and its substitution into atoms.
 
@@ -21,6 +22,20 @@
     [rd_subst] along a substitution gives both, and renaming. The
     equality rules 3.1 to 3.5, stated there for variables, are stated
     for terms, which [rd_subst] makes equivalent.
+
+    The Frobenius rule [rd_frob] is not among Butz's rules, and does not
+    follow from them: his rule 2.3 has no side formula. Reading
+    formulas in scope [n] as maps [A^n -> L] into a complete lattice,
+    with [∃] as a join over [A] and [s = t] as [⊤] or [⊥], satisfies
+    every rule 1.1 to 3.5 in any complete lattice, but Frobenius only in
+    a distributive one; in the diamond [M₃] with atoms [a, b, c], [A]
+    with two points, [P] read as [a, b] and a nullary [Q] as [c], the
+    sequent [∃P ∧ Q ⊢_0 ∃(P ∧ ↑Q)] fails. Butz's Lemma 4.2 (i), left
+    there as an exercise, needs it. The rule is the one Jacobs, *Categorical
+    Logic and Type Theory* (Elsevier, 1999), builds into the
+    elimination of [∃] by its side context [Ξ] (Fig. 4.1, p. 225; p. 195:
+    "The Frobenius property is thus a result of the parametrised
+    formulation of this rule involving a proposition context").
 
     Contents:
     1. Theories and derivations
@@ -71,6 +86,9 @@ Section Calculus.
     : rderiv ψ (rshift p) -> rderiv (rex ψ) p
   | rd_ex_inv {n : nat} (ψ : rform Sg (S n)) (p : rform Sg n)
     : rderiv (rex ψ) p -> rderiv ψ (rshift p)
+  (* Frobenius, from Jacobs's side context [Ξ] *)
+  | rd_frob {n : nat} (ψ : rform Sg (S n)) (p : rform Sg n)
+    : rderiv (rand (rex ψ) p) (rex (rand ψ (rshift p)))
   (* 3.1 to 3.5 *)
   | rd_eq_refl {n : nat} (t : term Sg n) : rderiv rtop (req t t)
   | rd_eq_sym {n : nat} (s t : term Sg n) : rderiv (req s t) (req t s)
