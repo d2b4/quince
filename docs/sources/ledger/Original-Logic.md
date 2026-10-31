@@ -146,6 +146,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Logic/DioFinite.v` | original over `Logic/DioSingle` and `Diophantine`; after the same, Proposition 4.5, p. 35:13 [77] |
 | `theories/Logic/Pell.v` | original; after the statements of Mathlib `Mathlib/NumberTheory/PellMatiyasevic.lean` (Apache-2.0, commit `56a005855ea1`, 931 lines), and Larchey-Wendling and Forster, LMCS 18:1 (2022), section 5.1, p. 35:15 [78] |
 | `theories/Logic/PellSolutions.v` | original over `Logic/Pell`; after the statement of Mathlib's `eq_pell` in the same file [78] |
+| `theories/Logic/PellDivides.v` | original over `Logic/Pell` and `Combinatorics/NatCongruence`; after the statements of Mathlib's `xy_coprime`, `y_mul_dvd`, `y_dvd_iff`, `yn_modEq_a_sub_one`, `yn_modEq_two` in `PellMatiyasevic.lean` [78] |
+| `theories/Logic/PellSquare.v` | original over `Logic/PellDivides`; after the statements of Mathlib's `xy_modEq_yn`, `ysq_dvd_yy`, `dvd_of_ysq_dvd` in the same file, the congruences at `k + 1` [78] |
 
 1. (Read in the text and the rendered p. 37 on 2026-10-30.) restated: the paper's formulas use unscoped de Bruijn indices; here a formula's type is indexed by its scope, and terms are `TypeTheory/Binding`'s terms over a signature whose operations bind nothing, so term substitution and its laws are reused. `FormShape` reads a formula back as a first-order tree for the Examples.
 2. restated: one inductive `nd m` with a mode `intu | clas` replaces the paper's two systems; Peirce's law asks for `m = clas`. Weakening is along inclusion of hypothesis lists. `inlist_here` and `inlist_there` give membership with the list in the type, so hypotheses are found by unification.

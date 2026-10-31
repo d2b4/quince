@@ -1442,6 +1442,28 @@ unfold it first. For (e4c2): divisibility is `NatDivides` from
 lemmas need a subtraction law (`yz_sub`), which over ℕ is best
 stated as `y_{m+n}`-form addition, not with `−`.
 
+**Landed** (2026-10-31): (e4c2), as `Combinatorics/NatCongruence`
+(`nat_cong`, `nat_cong_trans`, `nat_cong_add`, `nat_cong_mul`,
+`nat_cong_pow`, `nat_cong_scale`, `nat_cong_divisor`,
+`nat_cong_zero_iff`, `nat_cong_unit_divides`), `Logic/PellDivides`
+(`pell_xy_coprime`, `pell_x_sq_cong`, `pell_y_mul_dvd`,
+`pell_y_zero_iff`, `pell_y_dvd_iff`, `pell_cong_pred`,
+`pell_y_cong_two`) and `PellSquare` (`pell_mul_cong`, `pell_ysq_dvd`,
+`pell_dvd_of_ysq_dvd`). Congruence is `nat_cong k u v`, witnesses
+`i`, `j` with `u + k·i = v + k·j`: one polynomial equation, so (e4c4)
+can turn each congruence of `matiyasevic` into a `Drel` directly.
+Coprimality is never needed for cancelling: `x_n² ≡ 1` modulo any
+divisor of `y_n` (`pell_x_sq_cong`), so `nat_cong_unit_divides`
+cancels `x_n` and its powers. `pell_mul_cong` is Mathlib's
+`xy_modEq_yn` at `k + 1`. For (e4c3): Mathlib's `x_sub_y_dvd_pow`
+and `xn_modEq_x2n_sub` subtract; restate each with the subtracted
+term moved to the other side of a `nat_cong`, and the bound lemma
+`eq_of_xn_modEq` needs a new `nat_cong` law: congruent numbers below
+the modulus are equal. In HoTT's `nat`, `destruct ... eqn:` is not
+available; use a `nat_case` lemma, as in `PellSquare`. A `_` of type
+`(n | m)` or `n < m` in `refine` is often filled by instance search,
+so the goal count differs from what the tactic expects.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce

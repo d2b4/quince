@@ -883,6 +883,10 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Other tactics
 
+- 2026-10-31: `rewrite (_ : P) by tac` fails with "Cannot infer this
+  placeholder"; write `assert (E : P) by tac; rewrite E; clear E`
+  (`Logic/PellSolutions`). And `nat_norm` reads a `set` variable as an
+  atom, so `unfold` it before an identity that needs its body.
 - 2026-10-31: the partial-setoid files name the terminal object `z`
   (`{z : C} (tz : IsTerminal z)`), so a lemma in such a section with a
   term argument `z`, say of a partial setoid `Z`, fails with "z is
