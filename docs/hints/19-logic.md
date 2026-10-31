@@ -1928,6 +1928,34 @@ factors past `n`, `q^0`, are dropped. Read rendered: pp. 35:20-35:21.
 For (e4f): its input is `mm_recognisable` (`Logic/Minsky`), and
 `dprm` turns a machine into an equation.
 
+**Split again** (2026-10-31): (e4f) into (e4f1), Minsky machines in
+pieces (determinism, a program inside a larger one, halting of the
+larger one from a label of the piece); (e4f2), gadgets (jump, clear,
+move, copy); (e4f3), Definition 10.3 and the compiled constants, zero,
+successor and projections; (e4f4), composition; (e4f5), primitive
+recursion; (e4f6), minimisation; (e4f7), Theorems 10.4 and 10.5 and
+the graph of a µ-recursive function as `Drel`. Read rendered: p.
+35:26; text: pp. 35:24-35:25. The paper gives only the invariant
+(Definition 10.3) and says the details follow Forster and
+Larchey-Wendling, CPP 2019, which was not read: the gadgets and the
+loops are to be written fresh. `mu_rec` recurses on the last argument
+(`mu_last`), not the first as in the paper. Completeness in
+Definition 10.3 has `∃x`; with `mu_rel` a type family, state it as
+`hexists`, since `mm_halts` is truncated. For (e4f7): Theorem 10.5's
+output is only halting, so a machine for the graph `f v = x` is the
+compiled `µ y. |f v - x|`, which diverges unless the distance is `0`.
+
+**Landed** (2026-10-31): (e4f1), as `Logic/MinskySubcode`
+(`mm_step_det`, `mm_halts_forward`, `mm_sub`, `mm_sub_refl`,
+`mm_sub_app_r`, `mm_sub_app_l`, `mm_sub_trans`, `mm_sub_at`,
+`mm_sub_out`, `mm_sub_step`, `mm_sub_steps`, `mm_sub_halts`). Runs are
+`gpaths (mm_step s P)`, which is not an inductive type: induct with
+`gpaths_ind`, whose end point is fixed. For (e4f2): a gadget's run is a
+`gpaths` of its own code, lifted into the whole machine by
+`mm_sub_steps`; completeness of a sequence of pieces is
+`mm_sub_halts` on the first piece, then `mm_halts_forward` along its
+run to the next.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
