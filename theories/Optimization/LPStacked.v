@@ -21,12 +21,12 @@
     BlockVector; Numbers Linarith; Algebra Module, FreeModule, Matrix,
     MatrixRing, MatrixTranspose, CRingTactic; Hierarchy Operations,
     Notations, Orders, Monoid, Ring, Field, DecField, OrderedRing,
-    OrderedField, FinSets; HoTT Basics, Types, Spaces.Nat.
+    OrderedField, FinSets, FinBlocks; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders
+From Quince.Hierarchy Require Import FinSets FinBlocks Operations Notations Orders
   Monoid Ring Field DecField OrderedRing OrderedField.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing MatrixTranspose
