@@ -122,6 +122,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Lists: induction, maps, folds, membership, permutations | present | Quince `Hierarchy/List`, `ListTheory` (section 32), `Combinatorics/Permutation`, `PermutationCons`, `ListNoDup`, `ListConcat`, `ListMap2`; original, statement list of Rocq Stdlib `Lists.Permutation`; UniMath `Combinatorics.Lists` is vector-encoded and has no permutations, not followed |
 | Finite sums and products over lists and finite types | present | Quince `Hierarchy/RangeSum`, `Combinatorics/ListSum`, `ListSumMap`, `FiniteSum`, `FinSumPermute`, `FiniteSumTypes`, `FiniteSumRing`, `Reals/Sum` (Stdlib `PartSum` names for the StatProofBook route); shapes from Mathlib `Algebra.BigOperators`; UniMath `Combinatorics.FiniteSequences` builds on `stn` and was not followed |
 | Finite types, cardinality, counting | present | Quince `Hierarchy/FinSets`, `Combinatorics/FiniteTypes`, `Factorial`, `BinomialCoefficient` (section 32's re-proofs of the kernel's `Spaces.Finite` and `Spaces.Nat`), `Hierarchy/Power` (`Reals/Pow` its facade at `R`), `Combinatorics/Binomial`, `Counting`, `NatDouble`, `NatPow`, `InfinitelyOften`; original, shapes from Mathlib; UniMath `Combinatorics.StandardFiniteSets` is covered by `Hierarchy/Fin` and not followed |
+| Semiring normalisation over `nat`: an expression's sorted list of monomials keeps its value, so the tactic `nat_norm` proves every commutative-semiring identity in `nat` by computation | present | Quince `Combinatorics/NatNormalize` (original; the shape of `Algebra/CRingNormal` without negatives, for the layers that cannot import it or use `ring`) |
 | Graphs: graphs as types of vertices and edges, morphisms of graphs, metric trees | present | Quince `Combinatorics/Graph`, `MetricTree`, `Numbers/NatTree`; UniMath `Combinatorics.Graph`, `MetricTree` (the latter over `Numbers/Nat`'s distance) |
 | Kuratowski-finite types and subtypes, and their closure properties | present | Quince `Combinatorics/FinArith`, `KFiniteTypes`, `KFiniteDecidable`, `KFiniteSubtypes`; UniMath `Combinatorics.KFiniteTypes`, `KFiniteSubtypes`; finite choice is the kernel's `Spaces.Finite` `finite_choice` |
 | Compact and searchable types: a type compact when every decidable family over it has a decidable Σ-type; closure under finite products and sums; the finite types compact | present | Coq-HoTT `Misc.CompactTypes` without `Uniform_Search` (inventory node 30); Quince `Combinatorics/CompactTypes`, `CompactClosure`, `CompactImages`; `Fin n` through `FinSearch`; a `Finite` type, unenumerated, decides only quantifiers over propositions |
@@ -1028,10 +1029,4 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S4-18** (seventh review of section 4, 2026-10-31): no map row names
-  `Combinatorics/NatNormalize`, the `nat_norm` normaliser of the
-  2026-10-31 foundation gap; every other file of `Combinatorics/` is
-  named in a row, as the S4-7 and S4-13 fixes required. Fix (one
-  batch, no `.v` file): name it, with "original", in a section 4 row or
-  a new row for semiring normalisation over `nat`, under 500
-  characters.
+None open.
