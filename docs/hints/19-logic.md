@@ -1877,6 +1877,29 @@ run. For (e4e4): Lemma 6.2 needs `mm_no_self_loops 1 P`; the step
 `mm_step` is a function of the state (`mm_exec`), so the backward
 simulation can use `fr_step_det` against it.
 
+**Split again** (2026-10-31): (e4e4) into (e4e4a), Lemma 6.2 over any
+two injective sequences of primes with disjoint values, and (e4e4b),
+the concrete sequences and Theorem 6.3. `Logic/` cannot import
+`NumberTheory/InfinitePrimes` (`prime_gt`), but every step of its proof
+is in `Combinatorics/`: `exists_prime_divisor` (`NatComposite`),
+`Factorial`, and `nat_divides_add_r`; only `prime_not_divides_one`
+(`NumberTheory/PrimeDivides`) is above, and it is two lines.
+
+**Landed** (2026-10-31): (e4e4a), as `Logic/MinskyFractran`
+(`mf_regs`, `mf_enc`, `mf_instr`, `mf_code`, `fr_regular_mf_code`,
+`fr_step_app_l`, `fr_step_app_r`, `fr_stop_app`, `mf_regs_pred`,
+`mf_regs_succ`, `mf_instr_stop`, `mf_instr_step`, `mf_code_step`,
+`mf_code_stop`, `mf_halts_iff`). The primes are `p q : nat -> Prime`
+with hypotheses `hp`, `hq` (injective on values) and `hpq` (disjoint);
+`mf_regs q n v` is the product over registers below `n`, a fixpoint
+whose step needs `change` rather than `cbn` (which unfolds the
+fixpoint into its body). `mf_halts_iff` holds for any start `s` and
+state. For (e4e4b): Theorem 6.3 is `mf_halts_iff` at `s = 1` composed
+with `nsl_halts_iff` and `mm_remove_self_loops` (`Logic/MinskySelfLoop`),
+with `n + 1` registers since `nsl` adds register `0`; the starting code
+is `p 1 · q 0^0 · q 1^{x_1} ⋯`, so `mf_regs` of `vcons 0 v` over `S n`
+needs a lemma relating it to the paper's `p₁q₁^x₁⋯qₙ^xₙ`.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
