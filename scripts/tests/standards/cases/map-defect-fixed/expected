@@ -1,0 +1,2 @@
+standards: docs/concept-map.md:9 says what was fixed or closed; delete the entry instead, and let the commit message record it
+exit 1

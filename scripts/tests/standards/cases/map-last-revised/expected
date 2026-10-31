@@ -1,0 +1,2 @@
+standards: docs/concept-map.md:3 a "Last revised" line keeps the map's history, which git log holds
+exit 1

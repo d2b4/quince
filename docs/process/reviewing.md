@@ -73,7 +73,8 @@ fix, importing `Combinatorics/Cantor` into `OrderTheory/`, could not be
 taken as written (2026-10-23). The commit's subject is
 `Review: section N (<title>)`, and its body lists the findings, or says
 nothing was found. A review that finds nothing still counts as the
-section's review.
+section's review; it edits no file, the map included, and commits with
+`git commit --allow-empty`, so that `git log` alone records it.
 
 ## Defect IDs
 

@@ -521,8 +521,20 @@ class Checker:
             self.check_map_file(md)
 
     def check_map_file(self, md):
+        # The map holds current state only (docs/concept-map.md, preamble):
+        # a line starting "Last revised" fails, as does "was fixed" or
+        # "Closed on" under "Known defects" or "Open foundation gaps", since
+        # what changed belongs in commit messages (owner, 2026-10-31).
         lines, _ = self.read_lines(md)
+        section = ""
         for nr, row in enumerate(lines, 1):
+            if row.startswith("## "):
+                section = row
+            if row.startswith("Last revised"):
+                self.report(f"{md}:{nr} a \"Last revised\" line keeps the map's history, which git log holds")
+            if (("Known defects" in section or "Open foundation gaps" in section)
+                    and ("was fixed" in row or "Closed on" in row)):
+                self.report(f"{md}:{nr} says what was fixed or closed; delete the entry instead, and let the commit message record it")
             if not row.startswith("| ") or row.startswith("| -"):
                 continue
             if len(row) > MAX_MAP_ROW:
