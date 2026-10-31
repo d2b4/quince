@@ -1477,3 +1477,12 @@ entry when the tool is fixed so that the trap is gone.
   meet's other side open. State the bound: inside
   `lazymatch goal with |- ?L ≤ _ => assert (h : L ≤ ...) by exact ... end`,
   as `Logic/PartialSetoidExpComm`'s `ps_exp_comm_elim` does.
+
+- 2026-10-31: in `partial_setoid_precategory`, a path between
+  `ps_hom_exp_comm h` and `@cat_comp PSC _ _ _ _ _ (bp_map BP 1 h) ev`
+  proved by `exact (ap (fun w => @cat_comp PSC ... w ev) p)` without
+  unfolding type-checks but fails at `Qed` with "Case analysis on
+  private inductive Core.Trunc.Trunc": the conversion unfolds into the
+  quotient. `unfold ps_hom_exp_comm, bp_map` first and compose with
+  `ps_hom_comp tz PB D`, as `Logic/PartialSetoidExponential`'s
+  `ps_hom_exp_comm_bp` does.
