@@ -93,7 +93,7 @@ Section LastVector.
 
   Context {k : nat} (f : (Fin k.+1 -> V) -> N) `{!IsMultilinear (R := R) (M := fun _ => V) f}.
 
-  Global Instance ismodulehom_fjoin_last (w : Fin k -> V)
+  Global Instance ismodulehom_fin_snoc_last (w : Fin k -> V)
     : IsModuleHom (R := R) (fun x => f (fin_snoc w x)).
   Proof.
     constructor.
@@ -104,7 +104,7 @@ Section LastVector.
       exact (multilinear_scalar (fin_snoc w 0) (inr tt) r x).
   Qed.
 
-  Global Instance ismultilinear_fjoin_init (x : V)
+  Global Instance ismultilinear_fin_snoc_init (x : V)
     : IsMultilinear (R := R) (M := fun _ => V) (fun w => f (fin_snoc w x)).
   Proof.
     constructor.

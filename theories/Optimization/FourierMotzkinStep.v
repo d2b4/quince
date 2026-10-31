@@ -57,10 +57,7 @@ Section Step.
   Example row_restrict_extend {n : nat} (r : RowF n) : row_restrict (row_extend r) = r
     := idpath.
 
-  Example vec_extend_last {n : nat} (x : fvec n) (t : F) : fin_snoc x t (inr tt) = t
-    := idpath.
-
-  Definition dot_vec_extend {n : nat} (a : fvec (S n)) (x : fvec n) (t : F)
+  Definition dot_fin_snoc {n : nat} (a : fvec (S n)) (x : fvec n) (t : F)
     : dot a (fin_snoc x t) = dot (fun j => a (inl j)) x + a (inr tt) * t := idpath.
 
   (** * 2. The elimination step *)

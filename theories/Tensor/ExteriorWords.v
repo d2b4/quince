@@ -92,7 +92,7 @@ Section Words.
       try exact (monoid_unit_l 0)^.
     - rewrite <- wapp_plus. apply wapp_ext. intro w.
       exact (modulehom_plus (fun x => g (fin_snoc w x)) u v).
-    - exact (IH n _ (ismultilinear_fjoin_init g x)).
+    - exact (IH n _ (ismultilinear_fin_snoc_init g x)).
   Qed.
 
   Lemma wapp_scalar_at (n : nat) (g : (Fin n -> M) -> N)
@@ -103,10 +103,10 @@ Section Words.
       try exact (scalar_zero_r r)^.
     - rewrite <- wapp_scalar. apply wapp_ext. intro w.
       exact (modulehom_scalar (fun x => g (fin_snoc w x)) r u).
-    - exact (IH n _ (ismultilinear_fjoin_init g x)).
+    - exact (IH n _ (ismultilinear_fin_snoc_init g x)).
   Qed.
 
-  Lemma isalternating_fjoin_init {k : nat} (g : (Fin k.+1 -> M) -> N) `{!IsAlternating g} (x : M)
+  Lemma isalternating_fin_snoc_init {k : nat} (g : (Fin k.+1 -> M) -> N) `{!IsAlternating g} (x : M)
     : IsAlternating (fun w : Fin k -> M => g (fin_snoc w x)).
   Proof.
     intros w a b nab p.
@@ -122,7 +122,7 @@ Section Words.
     - destruct n as [| n]; [reflexivity |]. cbn [wapp app].
       refine (wapp_ext _ _ (fun _ => 0) _ q @ wapp_zero n q). intro w.
       exact (alternating_eq g (fin_snoc (fin_snoc w u) u) (inl (inr tt)) (inr tt) (inl_ne_inr _ _) idpath).
-    - exact (IH n _ (isalternating_fjoin_init g x)).
+    - exact (IH n _ (isalternating_fin_snoc_init g x)).
   Qed.
 
 End Words.

@@ -64,7 +64,7 @@ Section Tape.
   (** * 2. The gradient through an appended coordinate *)
 
   (** [v ↦ fin_snoc v (g · v)] is linear. *)
-  Local Instance ismodulehom_fjoin_dot {k : nat} (g : fvec (R := R) k)
+  Local Instance ismodulehom_fin_snoc_dot {k : nat} (g : fvec (R := R) k)
     : IsModuleHom (R := R) (fun v : fvec (R := R) k => fin_snoc v (dot g v)).
   Proof.
     constructor.
@@ -79,7 +79,7 @@ Section Tape.
   (** If [φ] has gradient [g] at [x] and [F] has gradient [G] at
       [fin_snoc x (φ x)], then [y ↦ F (fin_snoc y (φ y))] has gradient
       [Gⱼ + G_last gⱼ]. *)
-  Theorem grad_fjoin_compose {k : nat} (phi : fvec (R := R) k -> R)
+  Theorem grad_fin_snoc_compose {k : nat} (phi : fvec (R := R) k -> R)
     (F : fvec (R := R) k.+1 -> R) (x g : fvec (R := R) k) (G : fvec (R := R) k.+1)
     (hp : HasGradientAt phi x g) (hF : HasGradientAt F (fin_snoc x (phi x)) G)
     : HasGradientAt (fun y => F (fin_snoc y (phi y))) x (fun j => G (inl j) + G (inr tt) * g j).
@@ -180,7 +180,7 @@ Section Tape.
     - refine (grad_gradient_ext _ x _ _ (fun j => _) (grad_coord i x)).
       change (fbasis k i j = 1 * fbasis k i j). ring_paths.
     - refine (grad_gradient_ext _ x _ _ (fun j => _)
-                (grad_fjoin_compose _ _ x _ _ (sexpr_gradient_correct s x) (IH _))).
+                (grad_fin_snoc_compose _ _ x _ _ (sexpr_gradient_correct s x) (IH _))).
       set (y := fin_snoc x (sexpr_eval s x)).
       change (tape_gradient t' y (inl j) + tape_gradient t' y (inr tt) * sexpr_gradient s x j
               = tape_gradient t' y (inl j) + sexpr_backward s x (tape_gradient t' y (inr tt)) j).
