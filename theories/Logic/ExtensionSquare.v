@@ -8,7 +8,9 @@
     [Logic/FinitePowers], and the square of [h × 1] over [h] through the
     first projections is such a square: the chosen pullback of [h] and
     the first projection maps into it by the pair of its first leg and
-    the second coordinate of its second ([fext_beck_chevalley]).
+    the second coordinate of its second ([fext_beck_chevalley]). The
+    chosen product is a binary product ([pbprod_binproduct]), and
+    [h × 1] is its pairing of [π₁ h] and [π₂].
 
     Original, following Butz, "Regular categories and regular logic"
     (BRICS Lecture Series LS-98-2, October 1998), Lemma 2.9 (p. 10),
@@ -22,13 +24,14 @@
     Layer: Logic.
     Dependencies: FinitePowers, Subobject, SubobjectPullback,
     SubobjectImage, SubobjectExists, SubobjectStable; Categories
-    Category, Terminal; Hierarchy Notations, Orders; HoTT Basics.
+    Category, Terminal, BinProduct; Hierarchy Notations, Orders; HoTT
+    Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics.
+From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import Notations Orders.
-From Quince.Categories Require Import Category Terminal.
+From Quince.Categories Require Import Category Terminal BinProduct.
 From Quince.Logic Require Import Subobject SubobjectPullback SubobjectImage SubobjectExists
   SubobjectStable FinitePowers.
 
@@ -78,6 +81,22 @@ End Square.
 
 (** * 2. Extension by one coordinate *)
 
+(** The chosen pullback of the morphisms to the terminal object is a
+    product. *)
+Definition isbinproduct_pbprod {C : PreCategory} {z : C} (tz : IsTerminal z) (PB : Pullbacks C)
+  (a b : C)
+  : IsBinProduct (pbpr1 tz PB (a := a) (b := b)) (pbpr2 tz PB).
+Proof.
+  intros c f g.
+  refine (Build_Contr _ (pbpair tz PB f g; (pbpair_pr1 tz PB f g, pbpair_pr2 tz PB f g)) _).
+  intros [h [e1 e2]]. apply path_sigma_hprop. cbn.
+  apply pbprod_hom_unique; [exact (pbpair_pr1 tz PB f g @ e1^) | exact (pbpair_pr2 tz PB f g @ e2^)].
+Defined. (* data: the pairing *)
+
+Definition pbprod_binproduct {C : PreCategory} {z : C} (tz : IsTerminal z) (PB : Pullbacks C)
+  (a b : C) : BinProduct a b
+  := Build_BinProduct C a b (pbprod_ob tz PB a b) _ _ (isbinproduct_pbprod tz PB a b).
+
 Section Extension.
 
   Context {C : PreCategory} {z : C} (tz : IsTerminal z) (PB : Pullbacks C) (IM : Images C)
@@ -119,3 +138,9 @@ End Extension.
 Example fext_mor {C : PreCategory} {z : C} (tz : IsTerminal z) (PB : Pullbacks C) (X : C)
   {c d : C} (h : hom c d)
   : fext tz PB X h = pbpair tz PB (cat_comp (pbpr1 tz PB) h) (pbpr2 tz PB) := idpath.
+
+(** [h × 1] is the pairing of the chosen binary product. *)
+Example fext_bp_pair {C : PreCategory} {z : C} (tz : IsTerminal z) (PB : Pullbacks C) (X : C)
+  {c d : C} (h : hom c d)
+  : fext tz PB X h = bp_pair (pbprod_binproduct tz PB d X) (cat_comp (pbpr1 tz PB) h) (pbpr2 tz PB)
+  := idpath.

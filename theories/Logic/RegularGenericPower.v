@@ -11,7 +11,7 @@
     between binary products that is an iso on one factor and the
     identity on the other is an iso ([isiso_binproduct_map]); a
     chosen pullback over the terminal object is a product
-    ([isbinproduct_pbprod]).
+    ([isbinproduct_pbprod] of [Logic/ExtensionSquare]).
 
     Original, following Butz, "Regular categories and regular logic"
     (BRICS Lecture Series LS-98-2, October 1998), section 6, p. 29:
@@ -27,7 +27,7 @@
 
     Layer: Logic.
     Dependencies: Syntax, RegularSyntax, RegularCalculus, Subobject,
-    SubobjectPullback, RegularCategory, FinitePowers, RegularSynCat, RegularTerminal,
+    SubobjectPullback, RegularCategory, FinitePowers, ExtensionSquare, RegularSynCat, RegularTerminal,
     RegularTuples; Categories Category, BinProduct, Iso, Terminal;
     Hierarchy FinSets; HoTT Basics, Types.
 
@@ -37,25 +37,9 @@ From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets.
 From Quince.Categories Require Import Category BinProduct Iso Terminal.
 From Quince.Logic Require Import Syntax RegularSyntax RegularCalculus Subobject SubobjectPullback RegularCategory
-  FinitePowers RegularSynCat RegularTerminal RegularTuples.
+  FinitePowers ExtensionSquare RegularSynCat RegularTerminal RegularTuples.
 
 (** * 1. Products and isos *)
-
-(** The chosen pullback of the morphisms to the terminal object is a
-    product. *)
-Definition isbinproduct_pbprod {C : PreCategory} {z : C} (tz : IsTerminal z) (PB : Pullbacks C)
-  (a b : C)
-  : IsBinProduct (pbpr1 tz PB (a := a) (b := b)) (pbpr2 tz PB).
-Proof.
-  intros c f g.
-  refine (Build_Contr _ (pbpair tz PB f g; (pbpair_pr1 tz PB f g, pbpair_pr2 tz PB f g)) _).
-  intros [h [e1 e2]]. apply path_sigma_hprop. cbn.
-  apply pbprod_hom_unique; [exact (pbpair_pr1 tz PB f g @ e1^) | exact (pbpair_pr2 tz PB f g @ e2^)].
-Defined. (* data: the pairing *)
-
-Definition pbprod_binproduct {C : PreCategory} {z : C} (tz : IsTerminal z) (PB : Pullbacks C)
-  (a b : C) : BinProduct a b
-  := Build_BinProduct C a b (pbprod_ob tz PB a b) _ _ (isbinproduct_pbprod tz PB a b).
 
 (** A morphism of products that is an iso [α] on the first factor and
     the identity on the second is an iso. *)
