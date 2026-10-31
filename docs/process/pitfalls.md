@@ -883,6 +883,11 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Other tactics
 
+- 2026-10-31: `destruct p` for a path `p : k = 0` from a variable to a
+  closed term generalizes the right end, so every `0` in the goal
+  becomes `k`, not the reverse. Destruct `p^ : 0 = k` to put `0` for
+  `k`. The same holds for `destruct ex` with `ex : x = 1`; use `rewrite`
+  there.
 - 2026-10-31: `rewrite (_ : P) by tac` fails with "Cannot infer this
   placeholder"; write `assert (E : P) by tac; rewrite E; clear E`
   (`Logic/PellSolutions`). And `nat_norm` reads a `set` variable as an

@@ -1482,6 +1482,22 @@ For (e4c4): `matiyasevic` also needs the Chinese remainder theorem for
 coprime `u` and `4y` to choose `b`, and `pell_solution_iff` for the
 converse; `Logic/PellSquare`'s `pell_dvd_of_ysq_dvd` gives `y_i ∣ n`.
 
+**Split** (2026-10-31): (e4c4) into (e4c4a), the characterisation as an
+equivalence over ℕ, and (e4c4b), the relation as a `Drel`.
+**Landed** (2026-10-31): (e4c4a), as `Logic/Matiyasevic` (`mat_witness`,
+a record of `u, v, s, t, b` and the ten conditions; `mat_cond`;
+`mat_backward`, `mat_forward`, `matiyasevic_iff`). No Chinese remainder
+theorem is needed: with `d v² + 1 = u²`, `(d v²)² ≡ 1 (mod u)`, and
+`(d v²)² = 4y·z` for `z = d²·v·f²·e` where `v = 2f = e·y`, so
+`b = 4yz(a − 1) + 1` is `≡ 1 (mod 4y)` and `≡ a (mod u)`. For (e4c4b):
+each field of `mat_witness` is an equation once `pell_d a` is named by
+`d + 1 = a·a` (with `a > 0`), `1 < b` and `0 < v` are `b = c + 2` and
+`v = c + 1`, `y² ∣ v` is `c·y·y = v`, and each `nat_cong` is already one
+equation; `Logic/DioLogic` closes `Drel` under `∧`, `∨`, `∃` and
+equivalence (Proposition 2.2), whose `∨` and `∃` are truncated while
+`mat_cond`'s `+` and fields are not, so state the target relation with
+truncations or as a proposition about `y = y_k(a)`.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
