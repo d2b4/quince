@@ -1,9 +1,9 @@
 (** A countable family of open intervals of the reals that every open
     subset is the union of. The interval [grid i] has endpoints
     [(a - 1) / (n + 1)] and [(a + 1) / (n + 1)] for an integer
-    [a = k - N], with [(k, N, n)] listed along [diag_pair]; a floor in
-    [nat] is found by search over the decidable order, so each point lies
-    in grid intervals as short as wanted. An open [U] is the union of the
+    [a = k - N], with [(k, N, n)] listed along [diag_pair]; the floor
+    [Analysis/NatRound.floor_nat] gives each real an integer floor, so
+    each point lies in grid intervals as short as wanted. An open [U] is the union of the
     pieces [grid_piece U i], each the [i]-th grid interval when that lies
     inside [U] and empty otherwise.
 
@@ -12,7 +12,7 @@
     chapter 1, for the statements.
 
     Contents:
-    1. A floor in [nat]
+    1. An integer floor
     2. The grid intervals
     3. Grid intervals near a point
     4. Open subsets as unions of grid intervals
@@ -21,7 +21,7 @@
     Dependencies: Hierarchy Operations, Notations, Orders, Subsets,
     DiagonalSum;
     Reals Axioms, Derived, Ring, Order, Inequalities, Archimedean, Dist;
-    Analysis Sequences; Numbers Linarith;
+    Analysis Sequences, NatRound; Numbers Linarith;
     Topology Space, Metric, RealMetric; Measure IntervalLength; HoTT Basics,
     Types, Truncations, Spaces.Nat.Core.
 
@@ -30,27 +30,14 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations Orders Subsets DiagonalSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean Dist.
-From Quince.Analysis Require Import Sequences.
+From Quince.Analysis Require Import Sequences NatRound.
 From Quince.Numbers Require Import Linarith.
 From Quince.Topology Require Import Space Metric RealMetric.
 From Quince.Measure Require Import IntervalLength.
 
 Local Open Scope hierarchy_scope.
 
-(** * 1. A floor in [nat] *)
-
-Definition nat_floor (M : nat) : forall y : R, 0 ≤ y -> y < INR M ->
-  {k : nat & prod (INR k ≤ y) (y < 1 + INR k)}.
-Proof.
-  induction M as [| M IH]; intros y hy hM.
-  - apply Empty_rec. exact (Rlt_irrefl 0 (Rle_lt_trans _ _ _ hy hM)).
-  - destruct (Rle_lt_dec (INR M) y) as [le | lt].
-    + exact (M; (le, hM)).
-    + exact (IH y hy lt).
-Defined. (* data: its value is computed with *)
-
-Example nat_floor_le (M : nat) (y : R) (hy : 0 ≤ y) (hM : y < INR M)
-  : INR (nat_floor M y hy hM).1 ≤ y := fst (nat_floor M y hy hM).2.
+(** * 1. An integer floor *)
 
 (** Every real lies in some [[k - N, k - N + 1)]. *)
 Lemma int_floor (y : R)
@@ -58,10 +45,9 @@ Lemma int_floor (y : R)
             & prod (INR (fst kN) - INR (snd kN) ≤ y) (y < INR (fst kN) - INR (snd kN) + 1)}.
 Proof.
   pose proof (archimedes (- y)) as aN. strip_truncations. destruct aN as [N hN].
-  pose proof (archimedes (y + INR N)) as aM. strip_truncations. destruct aM as [M hM].
   assert (hy : 0 ≤ y + INR N) by linarith.
-  destruct (nat_floor M (y + INR N) hy hM) as [k [lk uk]].
-  refine (tr ((k, N); (_, _))); cbn; linarith.
+  pose proof (floor_nat_le _ hy). pose proof (floor_nat_lt (y + INR N)).
+  refine (tr ((floor_nat (y + INR N), N); (_, _))); cbn; linarith.
 Qed.
 
 (** * 2. The grid intervals *)

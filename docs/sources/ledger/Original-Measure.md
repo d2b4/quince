@@ -26,7 +26,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Measure/CaratheodoryMeasure.v` | original over `Measure/Caratheodory`, `MeasureLimits` and `MeasureContinuity` [18] |
 | `theories/Measure/LebesgueOuter.v` | original over `Measure/Caratheodory`, `ExtendedSeries`, `ExtendedSup` and `Hierarchy/DiagonalSum` [19] |
 | `theories/Measure/LebesgueHalfLine.v` | original over `Measure/LebesgueOuter` and section 2's `MinMax` [20] |
-| `theories/Measure/RealGrid.v` | original over `Hierarchy/DiagonalSum`, `Reals/Archimedean` and `Topology/RealMetric` [21] |
+| `theories/Measure/RealGrid.v` | original over `Hierarchy/DiagonalSum`, `Reals/Archimedean`, `Analysis/NatRound` and `Topology/RealMetric` [21] |
 | `theories/Measure/LebesgueBorel.v` | original over `Measure/LebesgueHalfLine`, `RealGrid`, `CaratheodoryMeasure` and `Borel` [22] |
 | `theories/Measure/RealDense.v` | original over `Measure/RealGrid` [23] |
 | `theories/Measure/MeasurableReal.v` | original over `Measure/Borel`, `MeasurableMap`, `RealGrid`, `RealDense` and section 5's `Continuity` [24] (`measurable_const_map` and `measurable_sum_fin_real` moved from `LinearChange` on 2026-10-28, and on to `MeasurableConst` on 2026-10-29) |
@@ -143,7 +143,7 @@ Notes:
 18. (partial sums over the finite unions of a disjoint sequence; countable unions measurable; the Carathéodory subsets a σ-algebra and the outer measure a measure on them, complete; Folland, theorem 1.11)
 19. (tolerances `eps / 2^(k+1)`; `lebesgue_outer` bounded through outer bounds; countable subadditivity under `ExcludedMiddle` and `HasTrChoice 0 nat`, covers of the terms listed along `diag_pair`; `lebesgue_outer` an `IsOuterMeasure`; Folland, section 1.5, and Royden, chapter 2)
 20. (`of_real` monotone; the outer measure of an open interval at most its length; covers cut at a point, the two pieces summing to the length; the half-lines `t < x` and `x ≤ t` Carathéodory measurable for `lebesgue_outer`; Folland, section 1.5, and Royden, chapter 2)
-21. (a floor in `nat` by search over the decidable order; grid intervals with endpoints `(k - N ± 1) / (n + 1)` listed along `diag_pair`; every open subset of `R` the union of the grid intervals inside it; Folland, section 1.5, and Royden, chapter 1)
+21. (an integer floor from `Analysis/NatRound.floor_nat`, which replaced a bounded floor of this file's own on 2026-10-31 (S5-19); grid intervals with endpoints `(k - N ± 1) / (n + 1)` listed along `diag_pair`; every open subset of `R` the union of the grid intervals inside it; Folland, section 1.5, and Royden, chapter 1)
 22. (open rays unions of closed rays; open intervals, opens and so Borel subsets Carathéodory measurable for `lebesgue_outer`; `lebesgue` a measure on `measurable_R`; the measure of `[a, b]` and of `(a, b)` is `b - a`; Folland, section 1.5)
 23. (grid points `(k - N) / (n + 1)` listed along `diag_pair`; a grid point between any two reals and above any real; Folland, section 2.1)
 24. (the ray criterion for Borel measurability of `f : X -> R`; constants, continuous images, maxima, minima (since S5-6), sums through grid points, partial sums of a sequence (since S6-10), products through squares; pointwise limits moved to `MeasurableLimit`; Folland, section 2.1; FormalML not read)

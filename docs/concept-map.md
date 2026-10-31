@@ -1035,19 +1035,6 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S5-19** (seventh review of section 5, 2026-10-31): the floor of a
-  real number in `nat` is defined twice. `Measure/RealGrid.nat_floor`
-  (with its `Example nat_floor_le`) finds, for `0 ≤ y < INR M`, a `k`
-  with `INR k ≤ y < 1 + INR k` by recursion on the bound `M`; since
-  2026-10-30 `Analysis/NatRound.floor_nat`, with `floor_nat_le` and
-  `floor_nat_lt`, gives the same floor of any `y ≥ 0` without a bound.
-  `nat_floor`'s one use is `RealGrid.int_floor`, which first takes an
-  Archimedean bound `M` only to feed it. A search for a floor finds two,
-  and `int_floor` carries a bound it does not need. Builds on it: the
-  grid intervals, and so `Measure/LebesgueBorel`, `MeasurableReal`,
-  `RealDense`, `VecGrid` and `ExtendedScaling`. Fix (one batch): prove `int_floor` from `floor_nat`
-  (`RealGrid` already imports `Analysis/`), delete `nat_floor` and
-  `nat_floor_le`, and keep `int_floor`'s statement.
 - **S5-20** (seventh review of section 5, 2026-10-31):
   `Analysis/NatRound.INR_lt_inv` (`INR n < INR m -> n < m`), used in
   `Complexity/AkraBazziNat`, is a fact about `INR` alone, the strict
