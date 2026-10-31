@@ -40,7 +40,7 @@ its paragraph; what was fixed or closed, a review that found nothing,
 and the map's revision history are recorded in commit messages, which
 `git log` reads.
 
-Last revised 2026-10-30, when Elementary toposes (b) landed and (b2) was split from it, when Elementary toposes (a) landed and the row was split into (a) to (c), when Hyperdoctrines (f) landed, when (e) landed, when (d2) landed, when S11-15 was fixed, after the review of section 11 recorded it, after Hyperdoctrines (d1) landed, after (a) to (c) landed, after Subobjects and regular logic (e3e) landed, after S18-4 was fixed, after S10-8 was fixed, after the review of section 10 recorded S10-8 and S18-4, after Subobjects and regular logic (e2) was split and its (e2a) landed, after (e1b) landed, after (e) was split and its (e1a) landed, after (d5d) landed, after (d5c2) landed, after (d5c1) landed, after (d5c) was split, after (d5b) landed, after (d5) was split and its (d5a) landed, after (d4b) landed, after (d4) was split and its (d4a) landed, after (d3d) landed, after (d3c) landed, after (d3b) landed, after (d3) was split and its (d3a) landed, after (d2c) landed, after (d2b) landed, after (d2) was split and its (d2a) landed, after S9-8 was fixed, after the review of section 9 recorded it, after Subobjects and regular logic (d) was split and its (d1) landed. Revise the map when a node changes state, not
+Last revised 2026-10-30, when the review of section 12 recorded S12-14, when Elementary toposes (b) landed and (b2) was split from it, when Elementary toposes (a) landed and the row was split into (a) to (c), when Hyperdoctrines (f) landed, when (e) landed, when (d2) landed, when S11-15 was fixed, after the review of section 11 recorded it, after Hyperdoctrines (d1) landed, after (a) to (c) landed, after Subobjects and regular logic (e3e) landed, after S18-4 was fixed, after S10-8 was fixed, after the review of section 10 recorded S10-8 and S18-4, after Subobjects and regular logic (e2) was split and its (e2a) landed, after (e1b) landed, after (e) was split and its (e1a) landed, after (d5d) landed, after (d5c2) landed, after (d5c1) landed, after (d5c) was split, after (d5b) landed, after (d5) was split and its (d5a) landed, after (d4b) landed, after (d4) was split and its (d4a) landed, after (d3d) landed, after (d3c) landed, after (d3b) landed, after (d3) was split and its (d3a) landed, after (d2c) landed, after (d2b) landed, after (d2) was split and its (d2a) landed, after S9-8 was fixed, after the review of section 9 recorded it, after Subobjects and regular logic (d) was split and its (d1) landed. Revise the map when a node changes state, not
 on a schedule: update this date and the node's row. The batch's commit
 message records what changed.
 
@@ -962,4 +962,23 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+S12-14, found by the review of section 12 (2026-10-30): updating a
+dependent function at one point of a type with decidable paths,
+`fun j => match dec_paths i j with inl p => transport X p a | inr _ => f j end`,
+is defined twice: `update` in `Topology/ProductConnected` (with
+`update_same`, `update_cases`, `update_self`), generic in the index
+type, and `fupdate` in `Tensor/Multilinear` (with `fupdate_same`,
+`fupdate_other`, `fupdate_eta`), its instance at `Fin n`, used by
+`Alternating`, `MultilinearExpand` and `ArrayForm`. Two non-dependent
+special cases have their own names: `seq_update` on `nat`
+(`Probability/IndependentComplements`, used in four more files,
+testing `m = k` rather than `k = m`) and `update_row` on the rows of a
+matrix (`LinearAlgebra/Adjugate`, used by `ElementaryDet` and
+`CharmatrixAdjugate`). The lemmas of one copy serve none of the others,
+and the next file that changes one coordinate of a family adds another.
+Every user may import `Hierarchy/`. Fix, one batch: move `update` and
+its three lemmas, with an `update_other` for distinct points, to a new
+`Hierarchy/` file; make `fupdate` that definition at `Fin n`, or
+replace it, keeping `fupdate_*`'s statements; restate `seq_update` and
+`update_row` through it with a constant family, checking that their
+computing Examples still reduce, or record why one stays apart.
