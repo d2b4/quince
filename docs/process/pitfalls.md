@@ -690,6 +690,14 @@ entry when the tool is fixed so that the trap is gone.
   `(update (fst p) k (snd p) : nat -> R)`, as `Probability/DoobMartingale`
   does. `apply update_other` fails to unify for the same reason; give
   the family, `apply (update_other (fun _ => R))`.
+- 2026-10-31: a Bool `Example` over a partial-setoid definition that
+  takes `imp0` but not the hyperdoctrine `D` (such as `ps_char_rel`)
+  does not compute when `imp0` is given as `fun _ => Heyting.himp`:
+  the instances of `himp` are left for search, which finds others, and
+  `idpath` fails. Give them as `const_hyperdoctrine_bool`'s type has
+  them, `fun _ => @Heyting.himp Bool meet_bool join_bool top_bool
+  bot_bool Heyting.isheytingalgebra_bool`, as
+  `Logic/PartialSetoidCharacteristic` does.
 
 ## Wild categories
 
