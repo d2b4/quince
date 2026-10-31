@@ -1061,6 +1061,11 @@ Lemma partial_decider
 Theorem complete_decidable : fs_complete -> {d : S -> Bool & decider prv d}.
 Theorem weak_incompleteness {X : Type} (P : X -> HProp) (r : X -> S)
   (hr : forall x, P x <-> prv (r x)) : fs_complete -> {d : X -> Bool & decider P d}.
+(* landed 2026-10-31 as Logic/Undecidability, row (b): self_halt and
+   self_halt_val take the enumeration theta as an argument; Facts 15
+   and 19 and Theorems 16 and 20 conclude hexists, since EPF's code is
+   hexists, and the *_at lemmas give the point at a given code; Theorems
+   20 and 21 take strongly_separates neg prv P Q r generically *)
 (* in a section with `{EPF} *)
 Definition self_halt (x : nat) : HProp := hexists (fun y => pf_returns (epf_theta x) x y).
 Definition self_halt_val (b : nat) (x : nat) : HProp := pf_returns (epf_theta x) x b.
