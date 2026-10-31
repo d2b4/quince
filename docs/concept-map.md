@@ -1028,4 +1028,42 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+- **S4-15** (seventh review of section 4, 2026-10-31): the order facts
+  of `nat_pow` that the kernel lacks are proved in `Logic/DioPow`
+  (`nat_pow_pos`, `nat_pow_lt_base`, `nat_pow_le_exp`, `nat_le_pow`),
+  a layer `Combinatorics/` cannot import, so `Combinatorics/SparseCipher`
+  proves base-2 copies (`nat_pow_two_pos`, `nat_pow_two_lt`), and
+  `CipherCode.nat_pow_two_le_cipher` and `CipherNat.nat_lt_pow_two`
+  are instances of `nat_pow_le_exp` and of `n < b^n` for `1 < b`. Ten
+  files of `Combinatorics/` and `Logic/` use the base-2 copies, and each
+  new cipher or FRACTRAN file adds uses. Fix (one batch): a file
+  `Combinatorics/NatPow` with the general lemmas, including the strict
+  `nat_pow_lt_exp` and `nat_lt_pow` (`k < n^k`) for `1 < n`; `DioPow` imports it and drops its
+  copies; the base-2 lemmas go, their uses taking the general ones with
+  the base given.
+- **S4-16** (seventh review of section 4, 2026-10-31): the arithmetic of
+  `nat_double` is spread over the subject files that needed it:
+  `BinaryMeet` proves `nat_le_double`, `nat_half_le`, `nat_double_zero_iff`,
+  `nat_half_lt` and `nat_double_add_ee`, `_eo`, `_oe`, `_oo`;
+  `BinomialParity` proves `nat_double_succ`; `BaseDigits` proves
+  `nat_double_lt_odd`. `NatDouble`, the S4-13 home of the notion, has the
+  rest (`nat_double_inj`, `nat_double_lt_inv`, `nat_double_lt_odd_inv`).
+  No copy exists yet, but a later file that imports only `NatDouble`
+  will not see them. Fix (one batch, statements unchanged): move each
+  to `NatDouble` and import it where they were.
+- **S4-17** (seventh review of section 4, 2026-10-31):
+  `Combinatorics/SparseCipher` has 462 lines, near twice the guideline,
+  in four subjects: shifted digit families with `base_val` lemmas (§1),
+  sparse ciphers (§2), the digits of a product (§3), and the masks
+  `cipher_mask_iff` and `cipher_mask_iff_pow` (§4). Its users are the
+  `Cipher*` files and `Logic/DioCipher*`. Fix (one batch, statements
+  unchanged): §1 into a new `Combinatorics/DigitShift`, §4 into a new
+  `Combinatorics/CipherMask`, §2–§3 stay; ledger rows and map rows
+  follow. Take it after S4-15, which removes §1's power lemmas.
+- **S4-18** (seventh review of section 4, 2026-10-31): no map row names
+  `Combinatorics/NatNormalize`, the `nat_norm` normaliser of the
+  2026-10-31 foundation gap; every other file of `Combinatorics/` is
+  named in a row, as the S4-7 and S4-13 fixes required. Fix (one
+  batch, no `.v` file): name it, with "original", in a section 4 row or
+  a new row for semiring normalisation over `nat`, under 500
+  characters.
