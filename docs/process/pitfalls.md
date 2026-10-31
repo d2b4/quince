@@ -110,6 +110,11 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Notations
 
+- 2026-10-30: a file importing only HoTT's `Basics` and `Types` has no
+  `+` on `nat`: `(k + n)%nat` fails with "The term k has type nat while
+  it is expected to have type Type", since `+` is then only the sum of
+  types. `Fin (k + m)` still parses, through `Fin`'s argument scope.
+  Import `Spaces.Nat.Core` for `nat_scope`'s `+`.
 - 2026-10-30: with `Truncations.Core` imported, a bare `0` as the first
   component of a dependent pair whose type is not yet known, as in
   `exact (0; (nil; ...))` against `{N : nat & ...}`, is read as a
@@ -728,6 +733,10 @@ entry when the tool is fixed so that the trap is gone.
 
 ## rocq-mcp
 
+- 2026-10-30: `rocq_query` with `About` on a declaration of
+  `Logic/RegularBlock` printed several hundred universe names per
+  declaration (8 000 characters for four). Ask `Check` for the type, or
+  `About` on one name at a time.
 - `rocq_start` by file and theorem on `Logic/KernelPair`, while a proof
   further down overflowed the stack in the build, timed out twice (30 s,
   then 180 s); a preamble start with the file's imports and section
