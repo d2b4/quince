@@ -67,11 +67,7 @@ Section ZeroNeg.
 
   Lemma ringhom_sum_range (u : nat -> A) (n : nat)
     : f (sum_range u n) = sum_range (fun i => f (u i)) n.
-  Proof.
-    induction n as [| n IH].
-    - exact ringhom_zero.
-    - exact (ringhom_plus f _ _ @ ap (fun w => w + f (u n)) IH).
-  Qed.
+  Proof. exact (fold_range_hom _ _ _ _ f ringhom_zero (ringhom_plus f) u n). Qed.
 
 End ZeroNeg.
 

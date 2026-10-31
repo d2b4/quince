@@ -40,7 +40,7 @@ its paragraph; what was fixed or closed, a review that found nothing,
 and the map's revision history are recorded in commit messages, which
 `git log` reads.
 
-Last revised 2026-10-30, when the review of section 9 recorded S9-8, after Subobjects and regular logic (d) was split and its (d1) landed. Revise the map when a node changes state, not
+Last revised 2026-10-30, when S9-8 was fixed, after the review of section 9 recorded it, after Subobjects and regular logic (d) was split and its (d1) landed. Revise the map when a node changes state, not
 on a schedule: update this date and the node's row. The batch's commit
 message records what changed.
 
@@ -931,21 +931,4 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S9-8, the finding of the review of section 9 (2026-10-30): four
-lemmas each prove by induction that a map preserving a unit and an
-operation commutes with `fold_range`, and `Hierarchy/RangeSum` has no
-general statement of it, as `Combinatorics/ListSum` has `sum_fin_hom`
-for `sum_fin`. They are `ringhom_sum_range` in `Algebra/RingHom`
-(added by d4456bf for `Complexity/LinearRecurrence`), `Re_sum_range`
-and `Im_sum_range` in `Analysis/ComplexSeries`, and `exp_sum_range` in
-`Analysis/InfiniteProduct`, which carries sums to products. Fixing it
-gains one lemma for the next map over a range sum or product, where
-each new one so far wrote its own induction. Built on: the four are
-used in `Analysis/ComplexSeries`, `PowerProduct`, `ProductLogSum`,
-`ProductBounds`, `Probability/Hoeffding`, `BernsteinInequality` and
-`Complexity/LinearRecurrence`, under their own names, so callers need
-not change. Fix, one batch: add `fold_range_hom` (for `g` with
-`g unit = unit'` and `g (op x y) = op' (g x) (g y)`,
-`g (fold_range op unit f n) = fold_range op' unit' (g ∘ f) n`) to
-`Hierarchy/RangeSum`, and prove the four from it, keeping their
-statements.
+None open.

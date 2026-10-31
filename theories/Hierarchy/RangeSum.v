@@ -2,7 +2,8 @@
     unit f n] is [f 0] through [f (n - 1)] folded through a binary
     operation, [sum_range] and [prod_range] its instances at [plus],
     [zero] and [mult], [one]. The laws are those of Mathlib's
-    [Finset.sum_range_*]: extension, the unit, shifting the index,
+    [Finset.sum_range_*]: extension, maps preserving the operation,
+    the unit, shifting the index,
     pointwise operations under a commutative monoid; distributivity,
     splitting after the first terms, the constant sum and negation under
     the semiring and ring classes, and subtracting a constant from each
@@ -57,6 +58,18 @@ Proof.
   induction n as [| n IH].
   - reflexivity.
   - exact (ap011 op (IH (fun i p => h i (leq_succ_r p))) (h n (leq_refl _))).
+Qed.
+
+(** A map carrying [unit] to [unit'] and [op] to [op'] carries a fold
+    to the fold of its images, as Mathlib's [map_sum] and [map_prod]. *)
+Lemma fold_range_hom {A B : Type} (op : A -> A -> A) (unit : A) (op' : B -> B -> B) (unit' : B)
+  (g : A -> B) (hunit : g unit = unit') (hop : forall x y, g (op x y) = op' (g x) (g y))
+  (f : nat -> A) (n : nat)
+  : g (fold_range op unit f n) = fold_range op' unit' (fun i => g (f i)) n.
+Proof.
+  induction n as [| n IH].
+  - exact hunit.
+  - exact (hop _ _ @ ap (fun w => op' w (g (f n))) IH).
 Qed.
 
 (** * 2. Laws under the monoid classes *)
@@ -248,5 +261,14 @@ Section Examples.
   Example prod_range_ones : prod_range (fun _ => true) 2 = true := idpath.
   Example prod_range_zero_term
     : prod_range (fun i => match i with S O => false | _ => true end) 3 = false := idpath.
+
+  (** De Morgan through [fold_range_hom]: [negb] carries [andb] and
+      [true] to [orb] and [false]. *)
+  Example negb_prod_range (u : nat -> Bool) (n : nat)
+    : negb (prod_range u n) = fold_range orb false (fun i => negb (u i)) n.
+  Proof.
+    refine (fold_range_hom _ _ _ _ negb idpath _ u n).
+    intros [|] [|]; reflexivity.
+  Qed.
 
 End Examples.

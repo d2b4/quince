@@ -42,11 +42,11 @@ Definition Csum (f : nat -> C) (N : nat) : C := sum_range f (S N).
 
 Lemma Re_sum_range (f : nat -> C) (n : nat)
   : Re (sum_range f n) = sum_range (fun i => Re (f i)) n.
-Proof. induction n as [| n IH]; [reflexivity | exact (ap (fun x => x + Re (f n)) IH)]. Qed.
+Proof. exact (fold_range_hom _ _ _ _ Re idpath (fun _ _ => idpath) f n). Qed.
 
 Lemma Im_sum_range (f : nat -> C) (n : nat)
   : Im (sum_range f n) = sum_range (fun i => Im (f i)) n.
-Proof. induction n as [| n IH]; [reflexivity | exact (ap (fun x => x + Im (f n)) IH)]. Qed.
+Proof. exact (fold_range_hom _ _ _ _ Im idpath (fun _ _ => idpath) f n). Qed.
 
 Example Csum_0 (f : nat -> C) : Csum f 0 = 0 + f 0%nat.
 Proof. reflexivity. Qed.

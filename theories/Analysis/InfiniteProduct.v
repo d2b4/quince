@@ -144,11 +144,7 @@ Qed.
 
 Lemma exp_sum_range (a : nat -> R) (n : nat)
   : exp (sum_range a n) = prod_range (fun k => exp (a k)) n.
-Proof.
-  induction n as [| n IH]; [exact exp_0 |].
-  change (exp (sum_range a n + a n) = prod_range (fun k => exp (a k)) n * exp (a n)).
-  rewrite exp_plus, IH. reflexivity.
-Qed.
+Proof. exact (fold_range_hom _ _ _ _ exp exp_0 exp_plus a n). Qed.
 
 Lemma ln_prod_range (a : nat -> R) (h : forall k, 0 < a k) (n : nat)
   : ln (prod_range a n) = sum_range (fun k => ln (a k)) n.
