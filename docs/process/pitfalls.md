@@ -842,6 +842,16 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Other tactics
 
+- `Colimits.Quotient` is not effective for free: from
+  `class_of R a = class_of R b`, Coq-HoTT's `related_quotient_paths`
+  gives `R a b` only under `Univalence`, for a mere, symmetric,
+  transitive, reflexive `R`. The partial setoid hom-sets
+  (`Logic/PartialSetoidCategory`'s `ps_hom`) quotient by inclusion,
+  which is not a mere relation; `Logic/PartialSetoidEqualizer`'s
+  `ps_class_path_le` gives `merely` the inclusion, through a
+  recursion into `HProp` (instance `isset_HProp`, from
+  `Universes.TruncType`), with `Univalence` a section hypothesis
+  (2026-10-31).
 - In a `refine (p @ _ @ q)` chain, the terminal-uniqueness path
   `@path_contr _ (tz _) _ _` with both endpoints left as holes made
   `dune build` fail with "Stack overflow" at a later `assoc' _ _ _`,
