@@ -1845,6 +1845,19 @@ final state of `drel_rt_closure` (FRACTRAN's step) and Lemma 7.2;
 Lemma 7.1's equivalence has an `∨`, which `drel_or` reads as `hor`, so
 its `Drel` goes through `drel_equiv`.
 
+**Landed** (2026-10-31): (e4e2), as `Logic/Fractran` (`fr_step`,
+`fr_divides`, `ishprop_fr_step`, `fr_regular`, `fr_step_det`,
+`fr_stop`, `fr_stop_nil`, `fr_stop_cons_iff`, `fr_halts`) and
+`Logic/DioFractran` (`drel_fr_step`, `drel_fr_stop`,
+`drel_fr_halts`). `fr_step` is a fixpoint on the program, a sum of the
+paper's two rules; it is a proposition (`ishprop_fr_step`, needs
+`Funext`), which lets Lemma 7.1 read `drel_or`'s `hor` back. A regular
+program has every denominator positive (`fr_regular`), and is then
+deterministic. Programs are `list (nat * nat)`, a pair `(p, q)` for
+`p/q`. `gcons` needs its relation given (`@gcons _ (fr_step Q)`) in
+examples. For (e4e4): Lemma 6.2's backward simulation uses
+`fr_step_det`.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
