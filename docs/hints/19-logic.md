@@ -226,6 +226,15 @@ Theorem g3c_nd {n : nat} {Γ : list (form Sg n)} {φ : form Sg n} : g3c Γ (cons
 disjunction, existence, subformula property; (c) normal natural
 deductions; (d) classical `g3c`. (a) is the large batch.
 
+**Landed** (2026-10-31): (e2), as `Logic/MuRecursiveEnum` (`mudec`,
+`muenum`, `mudec_hits`, `muenum_hits`, `mu_Theta`, `mu_Theta_det`,
+`EPF_mu_nat`, `EPF_mu_nat_iff`, `epf_of_epf_mu`). The decoder reuses
+`FormEnum`'s `fin_dec`, `vec_dec`, `node_code` and `fin_common_depth`;
+a code decoding to no unary algorithm returns nothing, as does
+`mu_loop`, the minimisation of a successor, which stands for such a
+code in `EPF_mu_nat_iff`. Definition 31
+rendered (p. 30:12).
+
 **Checked against.** Pfenning, 15-317 Lectures 9 and 10 (2017), text;
 Herbelin and Lee (WoLLIC 2009), pp. 6–8, text, p. 8 rendered;
 Troelstra and Schwichtenberg and Negri and von Plato not read (closed);
