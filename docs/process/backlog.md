@@ -286,3 +286,10 @@ maintain status columns. Pitfalls met while proving are in
   is syntax only; moving `Numbers/Monomial`'s ring-free part down to
   `Combinatorics/` would let both share it (check whether
   `Numbers/Monomial`'s order and NatNormalize's agree first).
+- 2026-10-31: `scripts/check_standards.py` let the bundled
+  `Record LatticePreorder X` (S3-11, fixed in fb9baf2) through: its
+  carrier was a parameter, so the packed-carrier check saw no type
+  field, and no other record had the same fields. Extend the check to a
+  `Record` over a parameter carrier whose fields mix operations on that
+  carrier (`X -> X -> X`, `X`) with laws, which belong in an `IsX`
+  class; list the deliberate exceptions as `packed_carriers.txt` does.
