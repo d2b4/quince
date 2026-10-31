@@ -180,13 +180,14 @@ End Pairing.
 
 Section Triangles.
 
-  Context {Sg : FolSig} (T : RegTheory Sg) `{Funext} {l m k : nat} {p : rform Sg m}
-    {q : rform Sg k}.
+  (** Over any object formula [P(x̄, ȳ)], not only [p ∧ q]: pullbacks
+      use them too. *)
+  Context {Sg : FolSig} (T : RegTheory Sg) `{Funext} {l m k : nat} {P : rform Sg (k + m)%nat}.
 
-  (** [∃x̄ȳ (φ(z̄, x̄) ∧ γ(z̄, ȳ) ∧ p(x̄) ∧ q(ȳ) ∧ x̄ = x̄') ⊢ φ(z̄, x̄')],
+  (** [∃x̄ȳ (φ(z̄, x̄) ∧ γ(z̄, ȳ) ∧ P(x̄, ȳ) ∧ x̄ = x̄') ⊢ φ(z̄, x̄')],
       by replacement. *)
   Definition rd_pair_pr1 (φ : rform Sg (m + l)%nat) (γ : rform Sg (k + l)%nat)
-    : rderiv T (rcomp (rpair φ γ) (rgraph (rprod_form p q) (ovar k m))) φ.
+    : rderiv T (rcomp (rpair φ γ) (rgraph (P) (ovar k m))) φ.
   Proof.
     refine (rd_exs_elim T (k + m) _ φ (transport (rderiv T _) (rwk_blk φ)^ _)).
     refine (transport (fun ψ => rderiv T ψ _) (ap011 rand (rpair_at φ γ _ _) (rgraph_at _ _ _ _))^ _).
@@ -196,7 +197,7 @@ Section Triangles.
   Defined. (* data: a derivation, which the triangle in R(T) uses *)
 
   Definition rd_pair_pr2 (φ : rform Sg (m + l)%nat) (γ : rform Sg (k + l)%nat)
-    : rderiv T (rcomp (rpair φ γ) (rgraph (rprod_form p q) (bvar k m))) γ.
+    : rderiv T (rcomp (rpair φ γ) (rgraph (P) (bvar k m))) γ.
   Proof.
     refine (rd_exs_elim T (k + m) _ γ (transport (rderiv T _) (rwk_blk γ)^ _)).
     refine (transport (fun ψ => rderiv T ψ _) (ap011 rand (rpair_at φ γ _ _) (rgraph_at _ _ _ _))^ _).
@@ -218,11 +219,11 @@ Section Triangles.
   Qed.
 
   Context {r : rform Sg l} {h : rform Sg ((k + m) + l)%nat}
-    (fh : RFunctional T r (rprod_form p q) h).
+    (fh : RFunctional T r (P) h).
 
   (** [h(z̄, w̄) ⊢ (h ; G)(z̄, t̄(w̄))] for the graph [G] of [t̄]. *)
   Definition rd_pair_eta_part {c : nat} (t : Fin c -> term Sg (k + m)%nat)
-    : rderiv T h (rsubst (rcomp h (rgraph (rprod_form p q) t))
+    : rderiv T h (rsubst (rcomp h (rgraph (P) t))
                     (fin_app c l (fun i => subst (t i) (bvar (k + m) l)) (ovar (k + m) l))).
   Proof.
     refine (rd_cut _ _ _ _ (rd_exs_intro_at T (k + m) _ (bvar (k + m) l) _)).
@@ -233,8 +234,8 @@ Section Triangles.
 
   (** [h ⊢ ⟨h ; π₁, h ; π₂⟩]. *)
   Definition rd_pair_eta
-    : rderiv T h (rpair (rcomp h (rgraph (rprod_form p q) (ovar k m)))
-                    (rcomp h (rgraph (rprod_form p q) (bvar k m))))
+    : rderiv T h (rpair (rcomp h (rgraph (P) (ovar k m)))
+                    (rcomp h (rgraph (P) (bvar k m))))
     := rd_and_intro T _ _ _ (rd_pair_eta_part (ovar k m)) (rd_pair_eta_part (bvar k m)).
 
 End Triangles.

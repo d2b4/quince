@@ -1347,6 +1347,8 @@ entry when the tool is fixed so that the trap is gone.
   `rfun_equiv` is `Type`-valued, so the quotient is not effective. Prove
   a uniqueness through an η-equation on classes, as `rt_pair_eta` does,
   and an equation from one derivation with `rt_eq_of_deriv`
-  (2026-10-30, `Logic/RegularProduct`).
+  (2026-10-30, `Logic/RegularProduct`). Under Univalence,
+  `rt_class_path_deriv` (`Logic/RegularPullback`) gives the derivation
+  merely, enough inside a proof of a proposition (2026-10-30).
 - In a section over `rt_ob`, `(b.1 + a.1)` with no scope parses as a
   sum of types; write `(b.1 + a.1)%nat` (2026-10-30, `Logic/RegularProduct`).

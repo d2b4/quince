@@ -40,7 +40,7 @@ its paragraph; what was fixed or closed, a review that found nothing,
 and the map's revision history are recorded in commit messages, which
 `git log` reads.
 
-Last revised 2026-10-30, when Subobjects and regular logic (d3b) landed, after (d3) was split and its (d3a) landed, after (d2c) landed, after (d2b) landed, after (d2) was split and its (d2a) landed, after S9-8 was fixed, after the review of section 9 recorded it, after Subobjects and regular logic (d) was split and its (d1) landed. Revise the map when a node changes state, not
+Last revised 2026-10-30, when Subobjects and regular logic (d3c) landed, after (d3b) landed, after (d3) was split and its (d3a) landed, after (d2c) landed, after (d2b) landed, after (d2) was split and its (d2a) landed, after S9-8 was fixed, after the review of section 9 recorded it, after Subobjects and regular logic (d) was split and its (d1) landed. Revise the map when a node changes state, not
 on a schedule: update this date and the node's row. The batch's commit
 message records what changed.
 
@@ -859,7 +859,7 @@ Intuitionistic logic comes first; a classical result takes
 | Subobjects and regular logic (d2c): the syntactic category R(T): formulas in context, provably functional formulas up to provable equivalence (a set quotient), the category laws | present | Quince `Logic/RegularLaws` (`rd_rcomp_id_l`, `rd_rcomp_assoc`), `RegularSynCat` (`rt_cat`); original, following Butz (BRICS LS-98-2, 1998), section 6, pp. 26-27; needs (d2b); split 2026-10-30 |
 | Subobjects and regular logic (d3a): the terminal object of R(T); one derivation between functional formulas with the same ends is an equation | present | Quince `Logic/RegularTerminal` (`rd_rfun_converse`, `isterminal_rt_top`); original, following Butz (BRICS LS-98-2, 1998), Lemma 6.1 (i) and its proof (pp. 26-27); needs (d2c); split 2026-10-30 |
 | Subobjects and regular logic (d3b): binary products in R(T), `{(x̄, ȳ) \| p ∧ q}` with its projections | present | Quince `Logic/RegularProduct` (`rgraph_functional`, `isbinproduct_rt_prod`); original, following Butz (BRICS LS-98-2, 1998), Lemma 6.1 (ii) and its proof (pp. 27-28); needs (d3a); split 2026-10-30 |
-| Subobjects and regular logic (d3c): pullbacks in R(T), `{(x̄, ȳ) \| ∃z̄ (φ(x̄, z̄) ∧ γ(ȳ, z̄))}` with its projections | absent | Original, following Butz (BRICS LS-98-2, 1998), Lemma 6.1 (iv) (p. 27); needs (d3b); split 2026-10-30 |
+| Subobjects and regular logic (d3c): pullbacks in R(T), `{(x̄, ȳ) \| ∃z̄ (φ(x̄, z̄) ∧ γ(ȳ, z̄))}` with its projections | present | Quince `Logic/RegularPullback` (`rd_pb_mediate`, `ispullback_rt_pb`); original, following Butz (BRICS LS-98-2, 1998), Lemma 6.1 (iv) (p. 27); Univalence; needs (d3b); split 2026-10-30 |
 | Subobjects and regular logic (d3d): equalisers in R(T), `{x̄ \| ∃ȳ (γ ∧ γ')}` | absent | Original, following Butz (BRICS LS-98-2, 1998), Lemma 6.1 (iii) (p. 27), left as Exercise E.10; needs (d3a); split 2026-10-30 |
 | Subobjects and regular logic (d3e): monics and regular epis of R(T) characterised by derivability | absent | Original, following Butz (BRICS LS-98-2, 1998), Lemma 6.2 (p. 28), left as an exercise; needs (d3c); split 2026-10-30 |
 | Subobjects and regular logic (d4): R(T) regular, regular epis pullback-stable by Frobenius | absent | Original, following Butz (BRICS LS-98-2, 1998), Proposition 6.3 (p. 29); needs (d3c), (d3e), (b2b2); split 2026-10-30 |
