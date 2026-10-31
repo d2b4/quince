@@ -706,6 +706,12 @@ entry when the tool is fixed so that the trap is gone.
   `Logic/PartialSetoidExpPer` does. To fix the objects of `pbpr1` or
   `pbpr2`, ascribe a type, `(pr2 : hom (prod A B) B)`: their implicit
   arguments are not named `a` and `b`.
+- 2026-10-31: `hd_times_pr1 _ _ _` and `hd_times_pr2 _ _ _` under `^` or
+  `ap` inside a path between `pbpair` terms fail to unify: the build
+  reports a type mismatch at `?BP ?b0 ?s`, because `hd_prod` and
+  `pbprod_ob` are only convertible. Give all three arguments,
+  `hd_times_pr1 (pbprod_binproduct tz PB) XY s`, as
+  `Logic/PartialSetoidLamImage`'s `ps_lam_image_in` does.
 
 ## Wild categories
 
@@ -857,6 +863,12 @@ entry when the tool is fixed so that the trap is gone.
   (2026-10-29).
 
 ## Other tactics
+
+- 2026-10-31: the partial-setoid files name the terminal object `z`
+  (`{z : C} (tz : IsTerminal z)`), so a lemma in such a section with a
+  term argument `z`, say of a partial setoid `Z`, fails with "z is
+  already used". Rename the terminal object in that file, `{z0 : C}`,
+  as `Logic/PartialSetoidLam` and `PartialSetoidLamImage` do.
 
 - 2026-10-31: partial setoids built on one object of the base, such as
   `Logic/PartialSetoidFormula`'s `ps_restrict X δ`, share `ps_ob`, so
