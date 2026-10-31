@@ -1342,3 +1342,11 @@ entry when the tool is fixed so that the trap is gone.
   `Mult Type` instance; write `prod A B`. A bare numeral argument there
   may also not reduce a `match` on `nat`; write `2%nat`
   (2026-10-30, `Logic/RegularSoundness`).
+- In R(T) (`Logic/RegularSynCat`) an equation of morphism classes
+  `class_of _ f = class_of _ g` does not give `rderiv T f.1 g.1` back:
+  `rfun_equiv` is `Type`-valued, so the quotient is not effective. Prove
+  a uniqueness through an η-equation on classes, as `rt_pair_eta` does,
+  and an equation from one derivation with `rt_eq_of_deriv`
+  (2026-10-30, `Logic/RegularProduct`).
+- In a section over `rt_ob`, `(b.1 + a.1)` with no scope parses as a
+  sum of types; write `(b.1 + a.1)%nat` (2026-10-30, `Logic/RegularProduct`).
