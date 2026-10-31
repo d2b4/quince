@@ -1992,6 +1992,24 @@ truncation of each piece's completeness, run that piece by its
 soundness, and pass halting to the next piece with
 `mm_sub_run_halts`, then `mm_sub_halts`.
 
+**Landed** (2026-10-31): (e4f4), as `Logic/MuCompileComp`
+(`mu_compiles f C`, Theorem 10.4's form: `C i p r m` compiles `f`
+under its constraints, for every label and register choice;
+`mm_clears i a k z`, clearing `a` to `k + a - 1` from the top, with
+`mm_clears_run`; `mu_args_code`, recursing on `k` with the last
+argument after the others, `mu_args_last`, `mu_args_run`,
+`mu_args_halts`; `mu_comp_code`, `mu_compiled_comp`). Intermediate
+states are given by what they agree with (`σ u = ρ u` below `m` and
+from `k + m` on) and what they hold, not as iterated `update`s; the
+final valuation is checked by `path_forall` and `leq_dichotomy` on
+`m` and `k + m`. In a `%type` sigma body, write a label sum as
+`(... + i)%nat`. `strip_truncations` strips every truncated
+hypothesis, the halting one too: use `refine (Trunc_rec _ h)` on the
+one to strip. `apply update_other` fails to unify the family;
+`refine (update_other _ σ a u x _)`. For (e4f5) and (e4f6): a loop
+needs a jump back through a zero register (`mm_jump`), and its run is
+an induction on the counter, as in `mm_clear_run`.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce

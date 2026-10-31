@@ -161,6 +161,10 @@ entry when the tool is fixed so that the trap is gone.
   `(7%nat; isprime_7) : Prime`, `p <> 2%nat` and `legendre p 2%int`,
   and keep `*` between ring elements out of a `%type` scope (write
   `prod A B` there) (2026-10-22, `NumberTheory/Legendre`).
+- In `{x : A & (B * C)%type}`, a `+` between naturals inside `B` or
+  `C` reads as a sum type ("has type nat while it is expected to have
+  type Type"), as `length P + i` did in a run's end label: write
+  `(length P + i)%nat` (2026-10-31, `Logic/MuCompileComp`).
 - A product over `Fin n` is `@sum_fin A mult one n f`; give
   `sum_fin_plus` and `sum_fin_ext` their `A`, `mult`, `one` and both
   integrands explicitly, since unifying `?f k * ?g k` with a class of
@@ -1116,6 +1120,11 @@ entry when the tool is fixed so that the trap is gone.
   type mentions it, as `d : g3i (fsubst φ (ulift (p; hp) σ) :: _) χ`
   mentions `hp`: `change` that type to drop the dependency first
   (2026-10-30, `Logic/KripkeComplete`).
+- `strip_truncations` strips every truncated hypothesis, not only the
+  one meant: stripping `hw : hexists _` also unpacked a halting
+  hypothesis `hh : mm_halts _ _ _` still needed whole. Strip the one
+  hypothesis with `refine (Trunc_rec _ hw). clear hw. intros [w hw].`
+  (2026-10-31, `Logic/MuCompileComp`).
 - A pair cast to a relation, `pose (h := (p; tr x) : w ≤ v)`, fails
   with "Cannot infer the implicit parameter n of tr": the cast does not
   unfold `≤` to the Σ-type. Write `exist (fun p => ...) p (tr x)`
