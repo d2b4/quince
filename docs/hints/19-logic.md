@@ -1086,6 +1086,13 @@ Theorem essential_undecidability (r : nat -> S) (hr : strongly_separates r)
   (prv' : S -> HProp) `{!IsFormalSystem S neg prv'} (ext : forall φ, prv φ -> prv' φ)
   (d : S -> Bool) : decider prv' d -> Empty.
 
+(* landed 2026-10-31 as Logic/Robinson and Logic/RobinsonIncompleteness,
+   row (c1): numerals num are polymorphic in the scope, so wk0 is not
+   needed; tprv is merely NdcTheory of Logic/TarskiSound; CTQ drops
+   sigma1 (unused, so the hypothesis is weaker) and EPF is assumed
+   beside it; Theorem 29 takes a semi-decidable tprv T, where the
+   statement below takes an enumerable T, which is row (c2); Theorem 30
+   needs neither. Robinson.v's Q axioms recur on the first argument *)
 (* proposed: Logic/Robinson, over the first node's syntax *)
 Inductive pa_func := pa_zero | pa_succ | pa_plus | pa_mult.
 Inductive pa_pred := pa_eq.
@@ -1188,7 +1195,9 @@ Theorem pa_consistent : tprv peano fbot -> Empty.
 **Split.** (a) synthetic computability and the abstract theorems
 without Church's thesis (Lemma 9 to Theorem 12); (b) under `EPF`,
 Facts 15 and 19, Theorems 20 and 21; (c) Robinson arithmetic and its
-essential incompleteness and undecidability under `CTQ`; (d) ordinal
+essential incompleteness and undecidability under `CTQ`, split on
+2026-10-31 into (c1), for theories with semi-decidable derivability,
+and (c2), enumerating derivations, `Σ₁` and Fact 25; (d) ordinal
 notations below ε₀, well-founded; (e) far: CTQ from µ-recursive
 functions; (f) far: Gentzen's consistency proof. (d) is independent of
 the rest and can go first.
