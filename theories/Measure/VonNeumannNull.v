@@ -180,12 +180,6 @@ Section Decomposition.
     : m A <> infty.
   Proof. exact (finite_le _ _ (emeasure_mono m A ⊤ mA measurable_top (fun _ _ => tt)) hm). Qed.
 
-  Lemma to_real_le_zero (a : ennreal) (fa : a <> infty) (l : to_real a ≤ 0) : a = 0.
-  Proof.
-    rewrite <- (of_real_to_real a fa).
-    rewrite (Rle_antisym _ _ l (to_real_nonneg a)). exact of_real_zero.
-  Qed.
-
   Theorem vn_big_null : mu vn_big = 0.
   Proof.
     pose proof (islp_rind_rho vn_big measurable_vn_big).

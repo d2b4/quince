@@ -8,7 +8,8 @@
     convergence gives the integral of [c f] as [c] times the integral of
     [f]. Scaling the measure instead scales the integral the same way
     ([lintegral_measure_scale]). The real value [to_real a] of [a] is [0] at [∞]; on finite
-    elements it is additive, homogeneous and monotone.
+    elements it is additive, homogeneous and monotone, [of_real (to_real a)]
+    is at most [a], and only [0] has real value at most [0].
 
     Original; Folland, *Real Analysis*, section 2.2 (Proposition 2.14
     for the multiples), for the statements.
@@ -149,4 +150,19 @@ Lemma to_real_mono (a b : ennreal) (p : a ≤ b) (hb : b <> infty) : to_real a �
 Proof.
   destruct b as [y | []]; [| destruct (hb idpath)].
   destruct a as [x | []]; [exact p | destruct p].
+Qed.
+
+(** [to_real a] is at most [a]. *)
+Lemma of_real_to_real_le (a : ennreal) : of_real (to_real a) ≤ a.
+Proof.
+  destruct a as [[s hs] | []].
+  - rewrite (of_real_to_real (inl (s; hs)) (fun e => inl_ne_inr _ _ e)). exact (Rle_refl s).
+  - exact (le_infty _).
+Qed.
+
+(** A finite element with real value at most [0] is [0]. *)
+Lemma to_real_le_zero (a : ennreal) (fa : a <> infty) (l : to_real a ≤ 0) : a = 0.
+Proof.
+  rewrite <- (of_real_to_real a fa).
+  rewrite (Rle_antisym _ _ l (to_real_nonneg a)). exact of_real_zero.
 Qed.

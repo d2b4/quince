@@ -36,14 +36,6 @@ Local Open Scope hierarchy_scope.
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance measurable_ennreal.
 
-(** [to_real a] is at most [a]. *)
-Lemma of_real_to_real_le (a : ennreal) : of_real (to_real a) ≤ a.
-Proof.
-  destruct a as [[s hs] | []].
-  - rewrite (of_real_to_real (inl (s; hs)) (fun e => inl_ne_inr _ _ e)). exact (Rle_refl s).
-  - exact (le_infty _).
-Qed.
-
 Section IntegrableFinite.
 
   Context `{Univalence} `{ExcludedMiddle} {X : Type} `{Measurable X} `{!IsSigmaAlgebra X}.
