@@ -2010,6 +2010,25 @@ one to strip. `apply update_other` fails to unify the family;
 needs a jump back through a zero register (`mm_jump`), and its run is
 an induction on the counter, as in `mm_clear_run`.
 
+**Landed** (2026-10-31): (e4f5), as `Logic/MinskyLoop` (`mm_loop L D z
+B`: `DEC D` to the end at `length B + (2 + L)`, the body from `S L`,
+`mm_jump z L`; `mm_loop_exit`, `mm_loop_dec`, `mm_loop_iter`) and
+`Logic/MuCompileRec` (`mu_rec_state b σ j d y`, the value, round and
+rounds left at `b`, `1 + b`, `2 + b` as updates of `σ`, the state
+after the copies; `mu_rec_g`, `mu_rec_round`, `mu_rec_round_halts`,
+`mu_rec_code`, `mu_compiled_rec`; the Example compiles `mu_add`). The
+base arguments are copied by `mu_args_code` with projections
+(`mu_rec_prj`), reusing `mu_args_run`. Soundness inducts on the round
+`j` with `j + d = n`, consuming the derivation of `mu_rec_rel` from its
+last step, so no functionality is needed; completeness inducts on `d`.
+The local tactic `mu_cases` splits a value built from updates and
+refutes `x + b = y + b` for numerals `x <> y` (`mu_refute`, through
+`mu_add_r_inj`); it cannot refute `k + m = k + p`, so compute such
+values by `update_other` first. For (e4f6): `mm_loop` tests a counter;
+a search loop instead tests `f`'s result, which needs its own loop, but
+`mu_rec_state`'s style (a few registers as updates over a fixed state)
+and the round lemmas carry over.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce

@@ -1125,6 +1125,22 @@ entry when the tool is fixed so that the trap is gone.
   hypothesis `hh : mm_halts _ _ _` still needed whole. Strip the one
   hypothesis with `refine (Trunc_rec _ hw). clear hw. intros [w hw].`
   (2026-10-31, `Logic/MuCompileComp`).
+- `rewrite !mu_app_len`, with the pattern `length (?P ++ ?Q) + ?i`,
+  matched through local definitions made by `set`: with
+  `C := mm_copy ...` in the context it also rewrote the append inside
+  `mm_copy`'s body, and the label no longer matched the run's. Assert
+  the equation for the named pieces and rewrite each instance by its
+  arguments, `rewrite (mu_app_len i A), (mu_app_len _ F)`
+  (2026-10-31, `Logic/MuCompileRec`).
+- `ltac:(tac)` in an argument runs before the term around it is
+  unified, so `rewrite (update_other _ _ b _ _ ltac:(mu_ne))` failed
+  with "No matching clauses for match": the goal `b <> ?j` still had an
+  evar. Give the register, `update_other _ _ b (4 + b) _ ltac:(mu_ne)`
+  (2026-10-31, `Logic/MuCompileRec`).
+- In a section with `Context `{Funext}`, `rewrite update_update in h1`
+  left a second goal `Funext`; naming the arguments,
+  `rewrite (update_update _ _ (2 + b) (S d) d) in h1`, did not
+  (2026-10-31, `Logic/MuCompileRec`).
 - A pair cast to a relation, `pose (h := (p; tr x) : w ≤ v)`, fails
   with "Cannot infer the implicit parameter n of tr": the cast does not
   unfold `≤` to the Σ-type. Write `exist (fun p => ...) p (tr x)`
