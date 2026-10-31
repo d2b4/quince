@@ -7,8 +7,8 @@
     ([isepi_coequalizer]). In sets a surjection coequalizes its kernel
     pair, the pairs it identifies ([iscoequalizer_hset_surj]): the
     factoring map is defined on a point of the codomain from any of its
-    preimages, which [merely_rec_hset] permits since the codomain is a
-    set.
+    preimages, by [MerelyRecHSet]'s [surjective_factor_aux], which
+    applies since the codomain is a set.
 
     Translated from UniMath CategoryTheory.Limits.Coequalizers
     ([isCoequalizer], [CoequalizerOut], [CoequalizerCommutes],
@@ -80,16 +80,16 @@ Section Sets.
 
   Context {A B : HSet} (f : A -> B) (surj : forall y : B, merely (hfiber f y)).
 
-  (** On a point of [B], the value of [h] at any of its preimages. *)
+  (** On a point of [B], the value of [h] at any of its preimages:
+      [surjective_factor_aux] of [MerelyRecHSet] at the given preimage. *)
   Definition surj_out {Z : HSet} (h : A -> Z)
     (p : forall x x' : A, f x = f x' -> h x = h x') : B -> Z
-    := fun y => merely_rec_hset (X := hfiber f y) (fun xq => h xq.1)
-                  (wc := fun xq xq' => p xq.1 xq'.1 (xq.2 @ xq'.2^)) (surj y).
+    := fun y => surjective_factor_aux h f p y (surj y).
 
   Lemma surj_out_comm {Z : HSet} (h : A -> Z) (p : forall x x' : A, f x = f x' -> h x = h x')
     (x : A) : surj_out h p (f x) = h x.
   Proof.
-    unfold surj_out. rewrite (path_ishprop (surj (f x)) (tr (x; idpath))). reflexivity.
+    exact (ap (surjective_factor_aux h f p (f x)) (path_ishprop (surj (f x)) (tr (x; idpath)))).
   Qed.
 
   Lemma iscoequalizer_hset_surj
