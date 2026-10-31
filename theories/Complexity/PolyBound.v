@@ -19,37 +19,22 @@
     3. Bounds by a monotone polynomial
 
     Layer: Complexity.
-    Dependencies: Complexity Asymptotic, AsymptoticSmall; Hierarchy
-    Operations, Notations; HoTT Basics, Types, Truncations,
-    Spaces.Nat.Core.
+    Dependencies: Combinatorics ChoiceBelow; Complexity Asymptotic,
+    AsymptoticSmall; Hierarchy Operations, Notations; HoTT Basics,
+    Types, Truncations, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations.
+From Quince.Combinatorics Require Import ChoiceBelow.
 From Quince.Complexity Require Import Asymptotic AsymptoticSmall.
 
 Local Open Scope hierarchy_scope.
 
-(** * 1. The largest value below a bound *)
+(** * 1. The largest value below a bound
 
-(** The largest of [f 0], ..., [f (m - 1)], and [0] for [m = 0]. *)
-Fixpoint max_below (f : nat -> nat) (m : nat) : nat
-  := match m with
-     | O => O
-     | S m => nat_max (max_below f m) (f m)
-     end.
-
-Example max_below_id : max_below (fun n => n) 3 = 2%nat := idpath.
-
-Lemma le_max_below (f : nat -> nat) (m n : nat) : (n < m)%nat -> (f n <= max_below f m)%nat.
-Proof.
-  induction m as [|m IH]; intro h.
-  - contradiction (not_lt_zero_r _ h).
-  - cbn. destruct (leq_succ_dichotomy h) as [p | l].
-    + rewrite (ap nat_pred p : n = m). exact (leq_nat_max_r _ _).
-    + exact (leq_trans (IH l) (leq_nat_max_l _ _)).
-Qed.
+    [max_below] and [le_max_below] are in [Combinatorics/ChoiceBelow]. *)
 
 (** * 2. Polynomial bounds *)
 

@@ -148,7 +148,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Complexity/Asymptotic.v` | original; statements after Lehman, Leighton and Meyer (2018) [78] |
 | `theories/Complexity/AsymptoticSmall.v` | original; statements after Lehman, Leighton and Meyer (2018) and Balbach [79] |
 | `theories/Complexity/GrowthScale.v` | original; statements after Lehman, Leighton and Meyer (2018) [80] |
-| `theories/Complexity/PolyBound.v` | original; statements after Balbach [81]; section 3's monotone bound after Gäher and Kunze (ITP 2021), Definition 1 [101] |
+| `theories/Complexity/PolyBound.v` | original; statements after Balbach [81]; section 3's monotone bound after Gäher and Kunze (ITP 2021), Definition 1 [101]; `max_below` and `le_max_below` moved to `Combinatorics/ChoiceBelow` on 2026-10-31 |
 | `theories/Complexity/DivideConquer.v` | original; statement after Lehman, Leighton and Meyer (2018) [82] |
 | `theories/Complexity/MasterTheorem.v` | original; statement after Lehman, Leighton and Meyer (2018) [83] |
 | `theories/Complexity/MasterCase1.v` | original; statement after Lehman, Leighton and Meyer (2018) [84] |

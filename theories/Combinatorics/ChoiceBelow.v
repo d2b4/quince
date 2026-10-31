@@ -10,8 +10,13 @@
     for that file's proof of Urysohn's lemma, whose source is in its
     header.
 
+    The largest value below a bound ([max_below], [le_max_below]) was
+    moved here on 2026-10-31 from [Complexity/PolyBound], so that
+    [Logic/DioBoundedAll] can bound the entries it codes.
+
     Contents:
     1. Choices below a bound
+    2. The largest value below a bound
 
     Layer: Combinatorics.
     Dependencies: HoTT Basics, Types, Truncations.Core, Spaces.Nat.Core.
@@ -40,4 +45,24 @@ Proof.
     refine (tr (below_or m y g; fun k l => _)). unfold below_or.
     destruct (leq_dichotomy (S k) m) as [l' | g']; [exact (hg k l') |].
     exact (transport (fun j => P j y) (leq_antisym (leq_pred' g') (leq_pred' l)) hy).
+Qed.
+
+(** * 2. The largest value below a bound *)
+
+(** The largest of [f 0], ..., [f (m - 1)], and [0] for [m = 0]. *)
+Fixpoint max_below (f : nat -> nat) (m : nat) : nat
+  := match m with
+     | O => O
+     | S m => nat_max (max_below f m) (f m)
+     end.
+
+Example max_below_id : max_below (fun n => n) 3 = 2%nat := idpath.
+
+Lemma le_max_below (f : nat -> nat) (m n : nat) : (n < m)%nat -> (f n <= max_below f m)%nat.
+Proof.
+  induction m as [|m IH]; intro h.
+  - contradiction (not_lt_zero_r _ h).
+  - cbn. destruct (leq_succ_dichotomy h) as [p | l].
+    + rewrite (ap nat_pred p : n = m). exact (leq_nat_max_r _ _).
+    + exact (leq_trans (IH l) (leq_nat_max_l _ _)).
 Qed.

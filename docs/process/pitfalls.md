@@ -885,6 +885,14 @@ entry when the tool is fixed so that the trap is gone.
   a defined object". To read a section lemma's arguments in full,
   compile a scratch file of `About` commands in a temporary directory
   (2026-10-29).
+- A `Drel` assembled with `drel_and` from transparent (`Defined`)
+  parts, checked against a statement that names a `Definition` of the
+  relation (`ba_sys`), took more than 4 GB, in coq-lsp and in `rocq
+  compile`; the same parts ending in `Qed`, an explicit unfolded
+  statement and `drel_equiv` with an `idmap` iff took 2 GB. Files over
+  `DioMeet` and `DioCipher` already take about 2 GB, so a `rocq compile`
+  under a 2 GB cap is killed for any of them (2026-10-31,
+  `Logic/DioBoundedAll`).
 
 ## Other tactics
 

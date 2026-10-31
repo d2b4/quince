@@ -1799,6 +1799,23 @@ bounded only on places). `drel_dcs_ctest` takes the positions of `C`
 so it fits `drel_ex_many`'s `vapp K C ρ` with `σ = idmap` and
 `vapp_lt`.
 
+**Landed** (2026-10-31): (e4d4d3), Theorem 2.8, as
+`Logic/DioBoundedAll` (`dc_ctest_ext`, `dcs_ctest_ext`, `dc_max`, `dcs_max`, `dcs_small_max`, `nat_clip`,
+`nat_clip_lt`, `nat_clip_eq`, `ba_sys`, `ba_sys_ext`, `ba_sys_iff`,
+`bounded_all_iff`, `bounded_all_vapp_iff`, `drel_ba_ones`,
+`drel_ba_codes`, `drel_ba_ctest`, `drel_ba_parts`, `drel_ba_sys`,
+`drel_bounded_all`). `ba_sys l w c` reads `y`, `u`, `u′`, `q`, `n` at
+`c 0` to `c 4`, the order of `drel_cipher_nat`, so that part needs no
+renaming, and the cipher of variable `x` at `c (5 + x)`; the whole
+relation is `∃ c` over `5 + K` places by `drel_ex_many`, with the
+parameters from `5 + K` on. Completeness takes `q = n + M + 2`, with
+`M` above every entry (`max_below`, moved with `le_max_below` from
+`Complexity/PolyBound` to `Combinatorics/ChoiceBelow`), constant and
+parameter (`dcs_max`); `nat_clip` keeps the digits below `2^q` everywhere, as
+`dcs_ctest_iff` asks. Soundness reads the digits of each code through
+`dec (x < K)`. The `Drel` parts end in `Qed`: with `Defined` the file
+took more than 4 GB to compile (pitfall under rocq-mcp).
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
