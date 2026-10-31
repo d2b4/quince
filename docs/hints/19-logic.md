@@ -1498,6 +1498,20 @@ equivalence (Proposition 2.2), whose `∨` and `∃` are truncated while
 `mat_cond`'s `+` and fields are not, so state the target relation with
 truncations or as a proposition about `y = y_k(a)`.
 
+**Landed** (2026-10-31): (e4c4b), as `Logic/DioPell` (`drel_cong`,
+`drel_divides`, `pell_eq_poly`, `mat_rel`, `mat_rel_iff`, `drel_pell`
+on `a, k, x, y`, `drel_pell_y` on `a, k, y`). The Pell equation is
+`x·x + y·y = a·a·y·y + 1`, so `d` needs no unknown; `mat_rel` is
+`mat_cond` with every `∨`, `∃` and witness truncated, equivalent to
+`1 < a ∧ x = x_k(a) ∧ y = y_k(a)` since that is a proposition. The local
+tactic `dio_rel` builds a `Drel` for any nest of `×`, `hor`, `hexists`,
+`=`, `<`, `≤`, `nat_cong` and `∣` over polynomials; its `∃` pattern
+must name the coercion, `trunctype_type (hexists (@?T ν))`, and a
+`mat_rel` written with `*` reads as `nat_mul`, so it uses `prod`. For
+(e4c5): Mathlib's `eq_pow_of_pell` needs `x_k(a)` and `y_k(a)` at the
+same `k`, which `drel_pell` gives; `drel_isdiophantine` then turns the
+result into `IsDiophantine`.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
