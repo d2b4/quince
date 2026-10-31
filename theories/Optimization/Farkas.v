@@ -26,13 +26,13 @@
     FourierMotzkinExtend; Numbers Linarith; LinearAlgebra DotProduct;
     Algebra Module, FreeModule, Matrix, MatrixRing, MatrixTranspose,
     CRingTactic; Hierarchy ListPairs, Operations, Notations, Orders,
-    Monoid, Ring, Field, DecField, OrderedRing, OrderedField, FinSets,
+    Monoid, Ring, Field, DecField, OrderedRing, OrderedField, FinSets, FinSnoc,
     List; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List ListTheory FinSets Operations
+From Quince.Hierarchy Require Import List ListTheory FinSets FinSnoc Operations
   Notations Orders Monoid Ring Field DecField OrderedRing OrderedField
   ListPairs.
 From Quince.Numbers Require Import Linarith.
@@ -82,7 +82,7 @@ Section Farkas.
           refine (transport (in_cone _) _ (cone_of_mem _ r (inl idpath))).
           apply path_row; [intros [] | reflexivity].
     - destruct (IH (fm_step L)) as [[x hx] | [c [kc hc]]].
-      + left. destruct (fm_step_extend L x hx) as [t ht]. exact (vec_extend x t; ht).
+      + left. destruct (fm_step_extend L x hx) as [t ht]. exact (fin_snoc x t; ht).
       + right. refine (c; (kc, _)).
         refine (transport (in_cone _) _
                   (cone_map row_extend (row_extend_trivial n) row_extend_comb _ _

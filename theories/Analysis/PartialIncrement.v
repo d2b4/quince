@@ -25,13 +25,13 @@
     ExtremeValue, Continuity, FunctionLimits, Derivatives; Reals Axioms,
     Derived, Ring, Order, Inequalities, Abs, AbsTriangle, Dist, MinMax;
     Algebra Module, FreeModule; LinearAlgebra DotProduct; Hierarchy
-    Operations, Notations, FinSets; Numbers Linarith; HoTT Basics, Types,
+    Operations, Notations, FinSets, FinSnoc; Numbers Linarith; HoTT Basics, Types,
     Truncations, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
+From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist MinMax.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module FreeModule.
@@ -134,7 +134,7 @@ Section Increment.
   (** * 3. Embedding the first [n] coordinates *)
 
   Definition embed {n : nat} (y : fvec (R := R) n) : fvec (R := R) n.+1
-    := fun i => match i with inl j => y j | inr _ => 0 end.
+    := fin_snoc y 0.
 
   Lemma embed_plus {n : nat} (u v : fvec (R := R) n) : embed (u + v) = embed u + embed v.
   Proof. apply path_forall; intros [j | []]; [reflexivity | change (0 = 0 + 0 :> R); ring_paths]. Qed.

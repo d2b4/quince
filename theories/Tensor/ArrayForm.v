@@ -2,7 +2,7 @@
     with [k] entries (Tensor/Shape) acts on [k] vectors of [Rⁿ] by
     contracting each of its indices with one of them:
     [A(v) = Σ A_{i₁ ⋯ iₖ} v_k(i₁) ⋯ v_1(iₖ)], the first index paired with
-    the last vector, as [fjoin] of Tensor/MultilinearExpand adds vectors
+    the last vector, as [fin_snoc] of Tensor/MultilinearExpand adds vectors
     at the end. The form is multilinear, and its value at basis vectors
     is the entry of [A] they index, so the form determines the array.
     It is linear in the array as well as in each vector.
@@ -26,12 +26,12 @@
     Dependencies: MultilinearExpand, Multilinear, TensorArray, Shape;
     Algebra CRingTactic, CRingNormal, FreeModule, Module; Combinatorics
     ListSum, FiniteSum, FiniteSumRing; Hierarchy Operations, Notations,
-    Monoid, Ring, List, FinSets; HoTT Basics, Types, Spaces.Nat.Core.
+    Monoid, Ring, List, FinSets, FinSnoc; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List FinSets Operations Notations Monoid
+From Quince.Hierarchy Require Import List FinSets FinSnoc Operations Notations Monoid
   Ring.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import CRingNormal CRingTactic Module FreeModule.
@@ -61,7 +61,7 @@ Section ArrayForm.
 
   Example array_form_join (k : nat) (A : tensor_array (R := R) (shape_repeat k.+1 n))
     (w : Fin k -> V) (x : V)
-    : array_form k.+1 A (fjoin w x) = sum_fin n (fun i => x i * array_form k (fun a => A (i, a)) w)
+    : array_form k.+1 A (fin_snoc w x) = sum_fin n (fun i => x i * array_form k (fun a => A (i, a)) w)
     := idpath.
 
   Example word_array_at (Q : list (Fin n) -> R) (i j : Fin n)
@@ -72,7 +72,7 @@ Section ArrayForm.
 
   Lemma array_form_last_plus (k : nat) (A : tensor_array (R := R) (shape_repeat k.+1 n))
     (w : Fin k -> V) (x y : V)
-    : array_form k.+1 A (fjoin w (x + y)) = array_form k.+1 A (fjoin w x) + array_form k.+1 A (fjoin w y).
+    : array_form k.+1 A (fin_snoc w (x + y)) = array_form k.+1 A (fin_snoc w x) + array_form k.+1 A (fin_snoc w y).
   Proof.
     refine (_ @ sum_fin_plus n _ _). apply sum_fin_ext; intro i.
     change ((x i + y i) * array_form k (fun a => A (i, a)) w
@@ -82,7 +82,7 @@ Section ArrayForm.
 
   Lemma array_form_last_scalar (k : nat) (A : tensor_array (R := R) (shape_repeat k.+1 n))
     (w : Fin k -> V) (r : R) (x : V)
-    : array_form k.+1 A (fjoin w (scalar r x)) = r * array_form k.+1 A (fjoin w x).
+    : array_form k.+1 A (fin_snoc w (scalar r x)) = r * array_form k.+1 A (fin_snoc w x).
   Proof.
     refine (_ @ (sum_fin_mult_l r n _)^). apply sum_fin_ext; intro i.
     change ((r * x i) * array_form k (fun a => A (i, a)) w
@@ -97,23 +97,23 @@ Section ArrayForm.
     - intros v [].
     - intros v [].
     - assert (hp : forall (w : Fin k -> V) z l x y,
-          array_form k.+1 A (fupdate (fjoin w z) l (x + y))
-          = array_form k.+1 A (fupdate (fjoin w z) l x) + array_form k.+1 A (fupdate (fjoin w z) l y)).
+          array_form k.+1 A (fupdate (fin_snoc w z) l (x + y))
+          = array_form k.+1 A (fupdate (fin_snoc w z) l x) + array_form k.+1 A (fupdate (fin_snoc w z) l y)).
       { intros w z [l | []] x y.
-        - rewrite <- !fjoin_update_init.
+        - rewrite <- !fin_snoc_update_init.
           refine (_ @ sum_fin_plus n _ _). apply sum_fin_ext; intro i.
           change (z i * array_form k (fun a => A (i, a)) (fupdate w l (x + y))
                   = z i * array_form k (fun a => A (i, a)) (fupdate w l x)
                     + z i * array_form k (fun a => A (i, a)) (fupdate w l y)).
           rewrite (multilinear_plus (f := array_form k (fun a => A (i, a))) w l x y).
           cring_paths.
-        - rewrite <- !fjoin_update_last. exact (array_form_last_plus k A w x y). }
-      intros v l x y. rewrite <- (fjoin_eta v). apply hp.
+        - rewrite <- !fin_snoc_update_last. exact (array_form_last_plus k A w x y). }
+      intros v l x y. rewrite <- (fin_snoc_eta v). apply hp.
     - assert (hs : forall (w : Fin k -> V) z l r x,
-          array_form k.+1 A (fupdate (fjoin w z) l (scalar r x))
-          = r * array_form k.+1 A (fupdate (fjoin w z) l x)).
+          array_form k.+1 A (fupdate (fin_snoc w z) l (scalar r x))
+          = r * array_form k.+1 A (fupdate (fin_snoc w z) l x)).
       { intros w z [l | []] r x.
-        - rewrite <- !fjoin_update_init.
+        - rewrite <- !fin_snoc_update_init.
           refine (_ @ (sum_fin_mult_l r n _)^). apply sum_fin_ext; intro i.
           change (z i * array_form k (fun a => A (i, a)) (fupdate w l (scalar r x))
                   = r * (z i * array_form k (fun a => A (i, a)) (fupdate w l x))).
@@ -121,8 +121,8 @@ Section ArrayForm.
           change (z i * (r * array_form k (fun a => A (i, a)) (fupdate w l x))
                   = r * (z i * array_form k (fun a => A (i, a)) (fupdate w l x))).
           cring_paths.
-        - rewrite <- !fjoin_update_last. exact (array_form_last_scalar k A w r x). }
-      intros v l r x. rewrite <- (fjoin_eta v). apply hs.
+        - rewrite <- !fin_snoc_update_last. exact (array_form_last_scalar k A w r x). }
+      intros v l r x. rewrite <- (fin_snoc_eta v). apply hs.
   Qed.
 
   (** * 3. Values at basis vectors *)
@@ -131,7 +131,7 @@ Section ArrayForm.
   Fixpoint idx_basis (k : nat) : idx (shape_repeat k n) -> Fin k -> V :=
     match k with
     | O => fun _ l => match l with end
-    | S k => fun a => fjoin (idx_basis k (snd a)) (fbasis n (fst a))
+    | S k => fun a => fin_snoc (idx_basis k (snd a)) (fbasis n (fst a))
     end.
 
   Theorem array_form_basis (k : nat) (A : tensor_array (R := R) (shape_repeat k n))
@@ -162,10 +162,10 @@ Section ArrayForm.
   (** Exchange the vectors paired with the indices [p] and [p + 1]. *)
   Fixpoint swap_at (p : nat) {k : nat} : (Fin (p + S (S k))%nat -> V) -> Fin (p + S (S k))%nat -> V :=
     match p return (Fin (p + S (S k))%nat -> V) -> Fin (p + S (S k))%nat -> V with
-    | O => fun v => fjoin (fjoin (fun l : Fin k => v (inl (inl l) : Fin (S (S k))))
+    | O => fun v => fin_snoc (fin_snoc (fun l : Fin k => v (inl (inl l) : Fin (S (S k))))
                                  (v (inr tt : Fin (S (S k)))))
                           (v (inl (inr tt) : Fin (S (S k))))
-    | S p => fun v => fjoin (swap_at p (k := k) (fun l => v (inl l : Fin (S (p + S (S k)))%nat)))
+    | S p => fun v => fin_snoc (swap_at p (k := k) (fun l => v (inl l : Fin (S (p + S (S k)))%nat)))
                             (v (inr tt : Fin (S (p + S (S k)))%nat))
     end.
 

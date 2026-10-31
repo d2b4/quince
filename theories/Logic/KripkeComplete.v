@@ -33,13 +33,13 @@
     Dependencies: Logic Syntax, ContextIncl, Fragments,
     NaturalDeduction, SequentG3, G3Structural, KripkeModel, KripkeSound,
     UniversalModel; TypeTheory Binding, Substitution; Hierarchy
-    Operations, Notations, Orders, FinSets, List, ListLength; HoTT
+    Operations, Notations, Orders, FinSets, FinSnoc, List, ListLength; HoTT
     Basics, Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders FinSets List ListLength.
+From Quince.Hierarchy Require Import Operations Notations Orders FinSets FinSnoc List ListLength.
 From Quince.TypeTheory Require Import Binding Substitution.
 From Quince.Logic Require Import Syntax ContextIncl Fragments NaturalDeduction SequentG3
   G3Structural KripkeModel KripkeSound UniversalModel.
@@ -166,7 +166,7 @@ Section Completeness.
   (** Instantiating [φ] lifted under the binder at [t]. *)
   Lemma finst_lift_sub {l m : nat} (φ : form Sg (S l)) (τ : Fin l -> term Sg m)
     (t : term Sg m)
-    : finst (fsubst φ (lift_sub 1 τ)) t = fsubst φ (kenv_cons τ t).
+    : finst (fsubst φ (lift_sub 1 τ)) t = fsubst φ (fin_snoc τ t).
   Proof.
     refine (fsubst_fsubst _ _ _ @ fsubst_ext φ _ _ _).
     intros [y | []].

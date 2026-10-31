@@ -27,13 +27,13 @@
 
     Layer: Logic.
     Dependencies: Logic Syntax, KripkeModel; TypeTheory Binding;
-    Hierarchy Operations, Orders, FinSets; HoTT Basics, Types,
+    Hierarchy Operations, Orders, FinSets, FinSnoc; HoTT Basics, Types,
     Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Orders FinSets.
+From Quince.Hierarchy Require Import Operations Orders FinSets FinSnoc.
 From Quince.TypeTheory Require Import Binding.
 From Quince.Logic Require Import Syntax KripkeModel.
 
@@ -91,8 +91,8 @@ Section Satisfaction.
        | @fimp _ _ φ ψ => fun ρ => tsat φ ρ -> tsat ψ ρ
        | @fand _ _ φ ψ => fun ρ => (tsat φ ρ * tsat ψ ρ)%type
        | @forr _ _ φ ψ => fun ρ => hor (tsat φ ρ) (tsat ψ ρ)
-       | @fall _ _ φ => fun ρ => forall d : D, tsat φ (kenv_cons ρ d)
-       | @fex _ _ φ => fun ρ => hexists (fun d : D => tsat φ (kenv_cons ρ d))
+       | @fall _ _ φ => fun ρ => forall d : D, tsat φ (fin_snoc ρ d)
+       | @fex _ _ φ => fun ρ => hexists (fun d : D => tsat φ (fin_snoc ρ d))
        end.
 
   Example tsat_fneg {m : nat} (φ : form Sg m) (ρ : Fin m -> D)

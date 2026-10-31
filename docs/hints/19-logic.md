@@ -248,7 +248,8 @@ theories), (b) (the Henkin extension and model existence) and (c)
 `KripkeSound`. The record and class are as proposed below, with
 `kforce_ctx` a function on membership rather than a fixpoint, and
 `keval` taking the term before the assignment (`keval K t ρ`).
-`kenv_cons ρ d` extends an assignment by the new index 0;
+`fin_snoc ρ d` (Hierarchy/FinSnoc) extends an assignment by the new
+index 0;
 `kforce_ext` moves forcing along pointwise equal assignments.
 
 **Landed** (2026-10-30): (b), as `Logic/UniversalModel` and

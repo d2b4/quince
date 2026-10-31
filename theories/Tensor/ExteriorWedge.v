@@ -21,13 +21,13 @@
     Dependencies: ExteriorAlgebra, AlternatingDet, Alternating,
     MultilinearExpand, Multilinear; LinearAlgebra PermSum, Determinant;
     Algebra AlgebraOver, SymmetricGroup, Module, ModuleHom, FreeModule;
-    Hierarchy Operations, Notations, Monoid, Ring, FinSets; HoTT Basics,
+    Hierarchy Operations, Notations, Monoid, Ring, FinSets, FinSnoc; HoTT Basics,
     Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid
+From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations Monoid
   Group Ring.
 From Quince.Algebra Require Import Module ModuleHom FreeModule AlgebraOver SymmetricGroup.
 From Quince.LinearAlgebra Require Import PermSum Determinant.
@@ -54,8 +54,8 @@ Section Wedge.
        | S n => fun v => ealg_wedge n (fun i => v (inl i)) * iota (v (inr tt))
        end.
 
-  Lemma ealg_wedge_fjoin {n : nat} (w : Fin n -> M) (x : M)
-    : ealg_wedge n.+1 (fjoin w x) = ealg_wedge n w * iota x.
+  Lemma ealg_wedge_fin_snoc {n : nat} (w : Fin n -> M) (x : M)
+    : ealg_wedge n.+1 (fin_snoc w x) = ealg_wedge n w * iota x.
   Proof. reflexivity. Qed.
 
   (** * 2. Multilinearity *)
@@ -66,15 +66,15 @@ Section Wedge.
     induction n as [| n IH].
     - constructor; intros v [].
     - constructor.
-      + intros v [i | []] x y; rewrite <- (fjoin_eta v).
-        * rewrite <- !fjoin_update_init, !ealg_wedge_fjoin.
+      + intros v [i | []] x y; rewrite <- (fin_snoc_eta v).
+        * rewrite <- !fin_snoc_update_init, !ealg_wedge_fin_snoc.
           exact (ap (fun z => z * _) (multilinear_plus _ i x y) @ ring_distr_r _ _ _).
-        * rewrite <- !(fjoin_update_last (fun i => v (inl i))), !ealg_wedge_fjoin.
+        * rewrite <- !(fin_snoc_update_last (fun i => v (inl i))), !ealg_wedge_fin_snoc.
           exact (ap (mult _) (modulehom_plus iota x y) @ ring_distr_l _ _ _).
-      + intros v [i | []] r x; rewrite <- (fjoin_eta v).
-        * rewrite <- !fjoin_update_init, !ealg_wedge_fjoin.
+      + intros v [i | []] r x; rewrite <- (fin_snoc_eta v).
+        * rewrite <- !fin_snoc_update_init, !ealg_wedge_fin_snoc.
           exact (ap (fun z => z * _) (multilinear_scalar _ i r x) @ (algebra_scalar_mult_l r _ _)^).
-        * rewrite <- !(fjoin_update_last (fun i => v (inl i))), !ealg_wedge_fjoin.
+        * rewrite <- !(fin_snoc_update_last (fun i => v (inl i))), !ealg_wedge_fin_snoc.
           exact (ap (mult _) (modulehom_scalar iota r x) @ (algebra_scalar_mult_r r _ _)^).
   Qed.
 

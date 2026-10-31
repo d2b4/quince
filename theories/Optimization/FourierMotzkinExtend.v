@@ -18,12 +18,12 @@
     FourierMotzkinStep; Numbers Linarith; LinearAlgebra DotProduct;
     Algebra Module, FreeModule; Hierarchy ListPairs, Operations,
     Notations, Orders, Monoid, Ring, Field, DecField, OrderedRing,
-    OrderedField, FinSets, List; HoTT Basics, Types.
+    OrderedField, FinSets, FinSnoc, List; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List ListTheory FinSets Operations
+From Quince.Hierarchy Require Import List ListTheory FinSets FinSnoc Operations
   Notations Orders Monoid Ring Field DecField OrderedRing OrderedField
   ListPairs.
 From Quince.Numbers Require Import Linarith.
@@ -87,11 +87,11 @@ Section Extend.
     (hz : for_all (row_holds x) (fm_zero L))
     (hl : for_all (fun l => l ≤ t) (list_map (fm_bound x) (fm_neg L)))
     (hu : for_all (fun u => t ≤ u) (list_map (fm_bound x) (fm_pos L)))
-    : for_all (row_holds (vec_extend x t)) L.
+    : for_all (row_holds (fin_snoc x t)) L.
   Proof.
     induction L as [| r L IH]; cbn in *; [exact tt |].
     destruct (ordered_field_trichotomy (row_last r) 0) as [[k | k] | k]; cbn in *;
-      change (row_holds (vec_extend x t) r) with
+      change (row_holds (fin_snoc x t) r) with
         (dot (fun j => fst r (inl j)) x + row_last r * t ≤ snd r).
     - destruct hl as [l hl]. refine (_, IH hz hl hu).
       pose proof (fm_bound_mult x r (ne_of_lt _ _ k)) as e.
@@ -112,7 +112,7 @@ Section Extend.
 
   Theorem fm_step_extend {n : nat} (L : list (RowF (S n))) (x : fvec n)
     (h : for_all (row_holds x) (fm_step L))
-    : {t : F & for_all (row_holds (vec_extend x t)) L}.
+    : {t : F & for_all (row_holds (fin_snoc x t)) L}.
   Proof.
     destruct (for_all_app_split _ _ _ h) as [hz hc].
     pose proof (for_all_pairs_map_inv _ _ _ _ hc) as hc'.

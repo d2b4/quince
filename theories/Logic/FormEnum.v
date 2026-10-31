@@ -21,14 +21,14 @@
 
     Layer: Logic.
     Dependencies: Logic Syntax; TypeTheory Binding; Combinatorics Maybe,
-    NatDouble, Countable; Hierarchy FinSets, DiagonalSum; HoTT Basics,
+    NatDouble, Countable; Hierarchy FinSets, FinSnoc, DiagonalSum; HoTT Basics,
     Types, Truncations.Core, Truncations.Connectedness, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Truncations.Connectedness
   Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets DiagonalSum.
+From Quince.Hierarchy Require Import FinSets FinSnoc DiagonalSum.
 From Quince.Combinatorics Require Import Maybe NatDouble Countable.
 From Quince.TypeTheory Require Import Binding.
 From Quince.Logic Require Import Syntax.
@@ -68,15 +68,11 @@ Proof.
     + exact (O; idpath).
 Defined. (* data: the code is the result *)
 
-(** A vector extended by one last entry. *)
-Definition args_snoc {X : Type} {k : nat} (v : Fin k -> X) (x : X) : Fin (S k) -> X
-  := fun i => match i with inl i => v i | inr _ => x end.
-
 (** A vector of [k] entries, each decoded by [e]. *)
 Fixpoint vec_dec {X : Type} (e : nat -> maybe X) (k : nat) (c : nat) : maybe (Fin k -> X)
   := match k with
      | O => just (fun i => Empty_rec i)
-     | S k => flatmap (fun v => flatmap (fun x => just (args_snoc v x)) (e (snd (diag_pair c))))
+     | S k => flatmap (fun v => flatmap (fun x => just (fin_snoc v x)) (e (snd (diag_pair c))))
                       (vec_dec e k (fst (diag_pair c)))
      end.
 

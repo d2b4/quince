@@ -36,14 +36,14 @@
     CompactProduct; Reals Axioms, Derived, Ring, Order, MinMax, Dist;
     Numbers Linarith;
     Hierarchy Operations, Notations, Orders, HPropLattice, Subsets,
-    FinSets; Combinatorics FiniteTypes; HoTT Basics, Types, Truncations,
+    FinSets, FinSnoc; Combinatorics FiniteTypes; HoTT Basics, Types, Truncations,
     Universes.TruncType, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType
   ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Orders
+From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations Orders
   HPropLattice Subsets.
 From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Reals Require Import Axioms Derived Ring Order MinMax Dist.
@@ -78,7 +78,7 @@ Section Box.
     := fun x => Build_HProp (forall i, (a i ≤ x i) * (x i ≤ b i)).
 
   Definition vec_snoc {n : nat} (p : (Fin n -> R) * R) : Fin n.+1 -> R
-    := fun i => match i with inl i => fst p i | inr _ => snd p end.
+    := fin_snoc (fst p) (snd p).
 
   Lemma sup_dist_snoc {n : nat} (p q : (Fin n -> R) * R)
     : sup_dist (vec_snoc p) (vec_snoc q) ≤ max_dist sup_dist Rdist p q.

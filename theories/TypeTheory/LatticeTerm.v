@@ -25,12 +25,12 @@
 
     Layer: TypeTheory.
     Dependencies: MonotoneBool, DedekindCube; Categories Category;
-    OrderTheory PartialOrder; Hierarchy FinSets; HoTT Basics, Types.
+    OrderTheory PartialOrder; Hierarchy FinSets, FinSnoc; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets.
+From Quince.Hierarchy Require Import FinSets FinSnoc.
 From Quince.OrderTheory Require Import PartialOrder.
 From Quince.Categories Require Import Category.
 From Quince.TypeTheory Require Import MonotoneBool DedekindCube.
@@ -114,8 +114,8 @@ Proof. apply path_mono_bool. exact (lt_eval_bind_pt σ t). Qed.
 
 (** Set the last name to [b]. *)
 Definition mbf_restrict {n : nat} (f : mono_bool (S n)) (b : Bool) : mono_bool n
-  := (fun w => f.1 (bvec_snoc w b);
-      fun w w' h => f.2 _ _ (fun i => match i return bool_rel (bvec_snoc w b i) (bvec_snoc w' b i)
+  := (fun w => f.1 (fin_snoc w b);
+      fun w w' h => f.2 _ _ (fun i => match i return bool_rel (fin_snoc w b i) (fin_snoc w' b i)
                                     with inl j => h j | inr _ => po_refl bool_partial_order b end)).
 
 (** Shannon's expansion on the last name. *)
@@ -150,19 +150,19 @@ Section NormalForm.
       destruct p. destruct (f.1 _); reflexivity.
     - (* [f₀ ≤ f₁], so [f₀ ∨ (b ∧ f₁)] is [f₀] at [b = 0] and [f₁] at [b = 1]. *)
       assert (step : forall (w : Fin n -> Bool) (b : Bool),
-                 (lt_eval (mbf_nf n.+1 f)).1 (bvec_snoc w b) = f.1 (bvec_snoc w b)).
+                 (lt_eval (mbf_nf n.+1 f)).1 (fin_snoc w b) = f.1 (fin_snoc w b)).
       { intros w b. cbn [mbf_nf lt_eval mbf_join mbf_meet pr1].
         rewrite !lt_eval_bind_pt, !IH. cbn.
-        pose proof (f.2 (bvec_snoc w false) (bvec_snoc w true)
-          (fun i => match i return bool_rel (bvec_snoc w false i) (bvec_snoc w true i) with
+        pose proof (f.2 (fin_snoc w false) (fin_snoc w true)
+          (fun i => match i return bool_rel (fin_snoc w false i) (fin_snoc w true i) with
                     | inl j => po_refl bool_partial_order (w j) | inr _ => tt end)) as mono.
         revert mono. destruct b; cbn.
         all: change (fun i : Fin n => w i) with w.
-        all: destruct (f.1 (bvec_snoc w false)), (f.1 (bvec_snoc w true)); intro mono;
+        all: destruct (f.1 (fin_snoc w false)), (f.1 (fin_snoc w true)); intro mono;
           try reflexivity.
         destruct mono. }
-      exact (ap (lt_eval (mbf_nf n.+1 f)).1 (bvec_snoc_eta v)^ @ step _ _
-             @ ap f.1 (bvec_snoc_eta v)).
+      exact (ap (lt_eval (mbf_nf n.+1 f)).1 (fin_snoc_eta v)^ @ step _ _
+             @ ap f.1 (fin_snoc_eta v)).
   Qed.
 
   (** Every monotone function is the evaluation of a term. *)

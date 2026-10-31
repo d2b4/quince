@@ -597,7 +597,7 @@ Theorem pullback_ext_deriv {n m k : nat} (U : fvec (R := R) n -> HProp) (oU : Is
   `FiniteSumTypes.fsum_equiv` (the reindexing in steps 2–3, as `det`'s
   proofs use it); `Combinatorics/FinArith.equiv_fin_add`.
 - `Analysis/TaylorPoly.Rfact`.
-- `Tensor/MultilinearExpand.fjoin` and `multilinear_expand`, if a batch
+- `Hierarchy/FinSnoc.fin_snoc` and `multilinear_expand`, if a batch
   wants the `dx_I` basis.
 - (b′)'s `partials_swap_on`, for steps 6 and 8.
 

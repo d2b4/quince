@@ -17,13 +17,13 @@
     Layer: Combinatorics.
     Dependencies: Ramsey, FinSubsets, SimpleGraph, GraphDelete,
     GraphWalks, EulerParity, ListSum, FiniteSum, FinSearch, Hierarchy
-    Operations, Notations, Monoid; Hierarchy FinSets; HoTT Basics,
+    Operations, Notations, Monoid; Hierarchy FinSets, FinSnoc; HoTT Basics,
     Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid.
+From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations Monoid.
 From Quince.Combinatorics Require Import ListSum FiniteSum FinSearch
   SimpleGraph GraphDelete GraphWalks EulerParity FinSubsets Ramsey.
 
@@ -34,8 +34,8 @@ Local Open Scope nat_scope.
 Fixpoint all_subsets (m : nat) : ((Fin m -> Bool) -> Bool) -> Bool
   := match m with
      | O => fun p => p (fun x => Empty_rec x)
-     | S m => fun p => andb (all_subsets m (fun A => p (subset_extend A true)))
-                            (all_subsets m (fun A => p (subset_extend A false)))
+     | S m => fun p => andb (all_subsets m (fun A => p (fin_snoc A true)))
+                            (all_subsets m (fun A => p (fin_snoc A false)))
      end.
 
 Example all_subsets_values
@@ -53,11 +53,11 @@ Proof.
   induction m as [| m IH].
   - exact (e A _ (fun x => Empty_rec x) @ h).
   - cbn in h.
-    refine ((e A (subset_extend (fun x => A (inl x)) (A (inr tt))) _)
+    refine ((e A (fin_snoc (fun x => A (inl x)) (A (inr tt))) _)
             @ _); [intros [x | []]; reflexivity |].
-    pose proof (fun b => IH (fun B => p (subset_extend B b))
-                  (fun B C k => e _ _ (subset_extend_ext B C b k))) as IHb.
-    remember (all_subsets m (fun B => p (subset_extend B true))) as u eqn:t.
+    pose proof (fun b => IH (fun B => p (fin_snoc B b))
+                  (fun B C k => e _ _ (fin_snoc_ext B C b k))) as IHb.
+    remember (all_subsets m (fun B => p (fin_snoc B true))) as u eqn:t.
     destruct u.
     + destruct (A (inr tt)); [exact (IHb true t _) | exact (IHb false h _)].
     + elim (false_ne_true h).

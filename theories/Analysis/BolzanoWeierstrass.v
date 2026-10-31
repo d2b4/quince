@@ -22,14 +22,14 @@
     Dependencies: Reals Axioms, Derived, Order, Inequalities, Abs,
     Completeness; Algebra FreeModule; Analysis Sequences, LimitAlgebra,
     MonotoneConvergence, MonotoneSubsequence; Hierarchy Operations,
-    Notations, FinSets; HoTT Basics, Types, Truncations.Core,
+    Notations, FinSets, FinSnoc; HoTT Basics, Types, Truncations.Core,
     Spaces.Nat.Core, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core
   ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
+From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations.
 From Quince.Reals Require Import Axioms Derived Order Inequalities Abs Completeness.
 From Quince.Algebra Require Import FreeModule.
 From Quince.Analysis Require Import Sequences LimitAlgebra MonotoneConvergence
@@ -81,7 +81,7 @@ Proof.
     destruct (bolzano_weierstrass (fun k => w (φ k) (inr tt)) M (fun k => hb _ _))
       as [ψ [hψ [a ha]]].
     exists (fun k => φ (ψ k)). split; [exact (increasing_index_compose φ ψ hφ hψ) |].
-    exists (fun i => match i with inl i => l i | inr _ => a end). intros [i | []].
+    exists (fin_snoc l a). intros [i | []].
     + exact (Un_cv_subseq _ _ ψ (increasing_index_ge ψ hψ) (hl i)).
     + exact ha.
 Qed.

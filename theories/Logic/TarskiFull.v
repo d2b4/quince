@@ -28,13 +28,13 @@
     KripkeComplete, KripkeStability, NegativeFragment, TarskiModel,
     TarskiSound, HenkinSig, FormEnum, SyntacticModel, TarskiComplete,
     TarskiOpen; Combinatorics Maybe; TypeTheory Binding; Hierarchy
-    FinSets, List, ListLength; HoTT Basics, Types, Truncations.Core,
+    FinSets, FinSnoc, List, ListLength; HoTT Basics, Types, Truncations.Core,
     ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
-From Quince.Hierarchy Require Import FinSets List ListLength.
+From Quince.Hierarchy Require Import FinSets FinSnoc List ListLength.
 From Quince.Combinatorics Require Import Maybe.
 From Quince.TypeTheory Require Import Binding.
 From Quince.Logic Require Import Syntax Fragments NaturalDeduction KripkeModel KripkeComplete
@@ -111,7 +111,7 @@ Section TarskiFull.
         * exact (nb (snd (IHψ ρ) b)).
     - exact (fun f d => fst (IH _) (f d), fun f d => snd (IH _) (f d)).
     - split.
-      + intro k. destruct (LEM (hexists (fun d => tsat M A φ (kenv_cons ρ d))) _) as [e | ne].
+      + intro k. destruct (LEM (hexists (fun d => tsat M A φ (fin_snoc ρ d))) _) as [e | ne].
         * exact e.
         * apply Empty_rec, hS, k. intros d a. exact (Empty_rec (ne (tr (d; fst (IH _) a)))).
       + intros e k. strip_truncations. destruct e as [d a]. exact (k d (snd (IH _) a)).

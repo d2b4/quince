@@ -32,14 +32,14 @@
     BackSubstitution, DetInvertible, Determinant, PermSum; Algebra
     FreeModule, Matrix, MatrixRing; Combinatorics ListSum; Numbers Linarith;
     Reals Axioms, Derived, Ring, Order, Inequalities, Abs, AbsTriangle;
-    Hierarchy Fin, Operations, Notations, Subsets, Projective, List; HoTT
+    Hierarchy Fin, FinSnoc, Operations, Notations, Subsets, Projective, List; HoTT
     Basics, Types, ExcludedMiddle; Stdlib Setoid, Morphisms, Ring, Field
     (for [field_paths]).
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle.
-From Quince.Hierarchy Require Import Fin Operations Notations Subsets Projective List.
+From Quince.Hierarchy Require Import Fin FinSnoc Operations Notations Subsets Projective List.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Numbers Require Import Linarith.
 From Quince.Combinatorics Require Import ListSum.
@@ -118,10 +118,10 @@ Proof.
                       (vec_box (fun i => a (inl i) - U (inl i) (inr tt) * t) (fun i => b (inl i) - U (inl i) (inr tt) * t)))).
       { apply ap. apply path_subset; intros y q.
         - unfold preimage in q |- *. rewrite (upper_apply_snoc n U u) in q.
-          intros i. destruct (q (inl i)) as [l r]. cbn [fst snd vec_snoc] in l, r. split; linarith.
+          intros i. destruct (q (inl i)) as [l r]. cbn [fst snd vec_snoc fin_snoc] in l, r. split; linarith.
         - unfold preimage in q |- *. rewrite (upper_apply_snoc n U u).
           intros [i|[]].
-          + destruct (q i) as [l r]. cbn [fst snd vec_snoc]. split; linarith.
+          + destruct (q i) as [l r]. cbn [fst snd vec_snoc fin_snoc]. split; linarith.
           + exact h. }
       rewrite (IH _ (measurable_vec_box _ _ _)).
       assert (hab' : forall i, a (inl i) - U (inl i) (inr tt) * t ≤ b (inl i) - U (inl i) (inr tt) * t).

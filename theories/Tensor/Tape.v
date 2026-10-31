@@ -6,13 +6,13 @@
     shares intermediates that an expression tree would repeat.
 
     Evaluation runs the steps forward, extending the vector of slots by
-    [fjoin]. The reverse sweep runs them backward: after the later steps
+    [fin_snoc]. The reverse sweep runs them backward: after the later steps
     the slots carry adjoints, and a step pushes the adjoint of its own
     slot through its expression's backward pass onto the earlier slots,
     adding it to what they already carry, so a slot read twice collects
     both contributions. The sweep is linear in its seed, and at seed [1]
     it is the gradient of the evaluation: a step composes the rest of
-    the tape with [y ↦ fjoin y (s y)], whose gradient rule is section 2.
+    the tape with [y ↦ fin_snoc y (s y)], whose gradient rule is section 2.
     Substituting each step's expression for its slot inlines a tape into
     one expression with the same value, so by uniqueness of gradients
     the backward pass of the inlined tree agrees with the sweep.
@@ -33,12 +33,12 @@
     Dependencies: Backprop, MultilinearExpand; Analysis GradientProduct,
     Gradient, VecChainRule, FrechetDerivative, Exp; LinearAlgebra
     DotProduct; Algebra Module, ModuleHom, FreeModule; Reals Axioms,
-    Ring; Hierarchy Operations, Notations, FinSets; HoTT Basics, Types.
+    Ring; Hierarchy Operations, Notations, FinSets, FinSnoc; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets Operations Notations.
+From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Algebra Require Import Module ModuleHom FreeModule.
 From Quince.LinearAlgebra Require Import DotProduct.
@@ -63,9 +63,9 @@ Section Tape.
 
   (** * 2. The gradient through an appended coordinate *)
 
-  (** [v ↦ fjoin v (g · v)] is linear. *)
+  (** [v ↦ fin_snoc v (g · v)] is linear. *)
   Local Instance ismodulehom_fjoin_dot {k : nat} (g : fvec (R := R) k)
-    : IsModuleHom (R := R) (fun v : fvec (R := R) k => fjoin v (dot g v)).
+    : IsModuleHom (R := R) (fun v : fvec (R := R) k => fin_snoc v (dot g v)).
   Proof.
     constructor.
     - intros u v. apply path_forall; intros [j | []].
@@ -77,15 +77,15 @@ Section Tape.
   Qed.
 
   (** If [φ] has gradient [g] at [x] and [F] has gradient [G] at
-      [fjoin x (φ x)], then [y ↦ F (fjoin y (φ y))] has gradient
+      [fin_snoc x (φ x)], then [y ↦ F (fin_snoc y (φ y))] has gradient
       [Gⱼ + G_last gⱼ]. *)
   Theorem grad_fjoin_compose {k : nat} (phi : fvec (R := R) k -> R)
     (F : fvec (R := R) k.+1 -> R) (x g : fvec (R := R) k) (G : fvec (R := R) k.+1)
-    (hp : HasGradientAt phi x g) (hF : HasGradientAt F (fjoin x (phi x)) G)
-    : HasGradientAt (fun y => F (fjoin y (phi y))) x (fun j => G (inl j) + G (inr tt) * g j).
+    (hp : HasGradientAt phi x g) (hF : HasGradientAt F (fin_snoc x (phi x)) G)
+    : HasGradientAt (fun y => F (fin_snoc y (phi y))) x (fun j => G (inl j) + G (inr tt) * g j).
   Proof.
-    (* [y ↦ fjoin y (φ y)] is [y ↦ fjoin y 0] plus [φ] placed in the last slot *)
-    set (L := fun w : fvec (R := R) 1 => fjoin (0 : fvec (R := R) k) (w fin_last)).
+    (* [y ↦ fin_snoc y (φ y)] is [y ↦ fin_snoc y 0] plus [φ] placed in the last slot *)
+    set (L := fun w : fvec (R := R) 1 => fin_snoc (0 : fvec (R := R) k) (w fin_last)).
     assert (hL : IsModuleHom (R := R) L).
     { constructor.
       - intros u w. apply path_forall; intros [j | []]; cbn.
@@ -95,8 +95,8 @@ Section Tape.
         + change (0 = r * 0 :> R). ring_paths.
         + reflexivity. }
     pose proof (deriv_compose _ L x _ _ hp (deriv_linear L _)) as d2.
-    pose proof (deriv_plus _ _ x _ _ (deriv_linear (fun v => fjoin v (dot 0 v)) x) d2) as d3.
-    assert (hE : HasDerivativeAt (fun y => fjoin y (phi y)) x (fun v => fjoin v (dot g v))).
+    pose proof (deriv_plus _ _ x _ _ (deriv_linear (fun v => fin_snoc v (dot 0 v)) x) d2) as d3.
+    assert (hE : HasDerivativeAt (fun y => fin_snoc y (phi y)) x (fun v => fin_snoc v (dot g v))).
     { refine (transport (fun f => HasDerivativeAt f x _) _ (transport (HasDerivativeAt _ x) _ d3)).
       - apply path_forall; intro y; apply path_forall; intros [j | []]; cbn.
         + change (y j + 0 = y j). ring_paths.
@@ -118,7 +118,7 @@ Section Tape.
   Fixpoint tape_eval {k : nat} (t : tape k) : fvec (R := R) k -> R :=
     match t with
     | tp_out i => fun x => x i
-    | tp_step s t' => fun x => tape_eval t' (fjoin x (sexpr_eval s x))
+    | tp_step s t' => fun x => tape_eval t' (fin_snoc x (sexpr_eval s x))
     end.
 
   (** The adjoints of the slots, given the adjoint [a] of the output: a
@@ -128,7 +128,7 @@ Section Tape.
     match t with
     | tp_out i => fun x a => scalar a (fbasis _ i)
     | tp_step s t' => fun x a =>
-        let b := tape_backward t' (fjoin x (sexpr_eval s x)) a in
+        let b := tape_backward t' (fin_snoc x (sexpr_eval s x)) a in
         (fun j => b (inl j)) + sexpr_backward s x (b (inr tt))
     end.
 
@@ -153,8 +153,8 @@ Section Tape.
       adjoints the earlier slots already carry. *)
   Example tape_backward_step {k : nat} (s : sexpr k) (t' : tape k.+1) (x : fvec (R := R) k) (a : R)
     : tape_backward (tp_step s t') x a
-      = (fun j => tape_backward t' (fjoin x (sexpr_eval s x)) a (inl j))
-        + sexpr_backward s x (tape_backward t' (fjoin x (sexpr_eval s x)) a (inr tt))
+      = (fun j => tape_backward t' (fin_snoc x (sexpr_eval s x)) a (inl j))
+        + sexpr_backward s x (tape_backward t' (fin_snoc x (sexpr_eval s x)) a (inr tt))
     := idpath.
 
   (** * 4. The sweep computes the gradient *)
@@ -165,7 +165,7 @@ Section Tape.
     unfold tape_gradient. revert x a j.
     induction t as [k i | k s t' IH]; intros x a j.
     - change (a * fbasis k i j = a * (1 * fbasis k i j)). ring_paths.
-    - set (y := fjoin x (sexpr_eval s x)).
+    - set (y := fin_snoc x (sexpr_eval s x)).
       change (tape_backward t' y a (inl j) + sexpr_backward s x (tape_backward t' y a (inr tt)) j
               = a * (tape_backward t' y 1 (inl j)
                      + sexpr_backward s x (tape_backward t' y 1 (inr tt)) j)).
@@ -181,7 +181,7 @@ Section Tape.
       change (fbasis k i j = 1 * fbasis k i j). ring_paths.
     - refine (grad_gradient_ext _ x _ _ (fun j => _)
                 (grad_fjoin_compose _ _ x _ _ (sexpr_gradient_correct s x) (IH _))).
-      set (y := fjoin x (sexpr_eval s x)).
+      set (y := fin_snoc x (sexpr_eval s x)).
       change (tape_gradient t' y (inl j) + tape_gradient t' y (inr tt) * sexpr_gradient s x j
               = tape_gradient t' y (inl j) + sexpr_backward s x (tape_gradient t' y (inr tt)) j).
       rewrite (sexpr_backward_seed s x). reflexivity.
@@ -192,7 +192,7 @@ Section Tape.
   Fixpoint tape_inline {k : nat} (t : tape k) : sexpr k :=
     match t with
     | tp_out i => sx_var i
-    | tp_step s t' => sexpr_subst (tape_inline t') (fjoin sx_var s)
+    | tp_step s t' => sexpr_subst (tape_inline t') (fin_snoc sx_var s)
     end.
 
   Example tape_inline_shared {k : nat} (i j : Fin k)

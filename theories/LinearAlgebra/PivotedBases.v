@@ -24,12 +24,12 @@
     Combinatorics FinSearch; Algebra KernelImage, Module, ModuleHom,
     FreeModule, FreeModuleRec, Matrix, MatrixRing, CRingTactic;
     Hierarchy Operations, Notations, Monoid, Group, Ring, Field,
-    DecField, FinNat, FinSets; HoTT Basics, Types, Truncations,
+    DecField, FinNat, FinSets, FinSnoc; HoTT Basics, Types, Truncations,
     Spaces.Nat.
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat Operations Notations
+From Quince.Hierarchy Require Import FinSets FinSnoc FinNat Operations Notations
   Monoid Group Ring Field DecField.
 From Quince.Combinatorics Require Import FinSearch.
 From Quince.Algebra Require Import KernelImage Module ModuleHom FreeModule FreeModuleRec Matrix

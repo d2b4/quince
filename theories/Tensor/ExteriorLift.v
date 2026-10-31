@@ -29,13 +29,13 @@
     Alternating, MultilinearExpand, Multilinear; Algebra AlgebraOver,
     IdealGenerated, SubgroupGenerated, QuotientModule, QuotientRing,
     KernelImage, Module, ModuleHom, RingHom; Hierarchy Operations,
-    Notations, Monoid, Ring, FinSets, List, ListPairs; HoTT Basics, Types,
+    Notations, Monoid, Ring, FinSets, FinSnoc, List, ListPairs; HoTT Basics, Types,
     Truncations, Colimits.Quotient.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Colimits.Quotient.
-From Quince.Hierarchy Require Import List ListTheory FinSets Operations
+From Quince.Hierarchy Require Import List ListTheory FinSets FinSnoc Operations
   Notations Monoid Ring ListPairs.
 From Quince.Algebra Require Import Module ModuleHom RingHom KernelImage SubgroupGenerated IdealGenerated
   QuotientRing QuotientModule AlgebraOver.
@@ -176,7 +176,7 @@ Section Examples.
   (** The lift on a product of two letters. *)
   Example ealg_lift_two (u v : M)
     : ealg_lift 2 g (1 * ealg_iota M u * ealg_iota M v)
-      = g (fjoin (fjoin (fun i : Fin 0 => match i with end) u) v)
+      = g (fin_snoc (fin_snoc (fun i : Fin 0 => match i with end) u) v)
     := ealg_lift_wedge 2 g _.
 
 End Examples.

@@ -1,23 +1,24 @@
-(** Families on [Fin (S k)]: a family on [Fin k] extended by one last
-    member, and vectors of [Fⁿ] extended by a last entry [0]. A
-    combination of a family with one more member is the combination of
+(** Families of vectors on [Fin (S k)]: a family on [Fin k] extended
+    by one last member (Hierarchy/FinSnoc's [fin_snoc]), and vectors of
+    [Fⁿ] extended by a last entry [0]. A combination of a family with one more member is the combination of
     the first ones plus the last coefficient times the last member;
     extending by [0] commutes with combining, and keeps a family
     independent. PivotedBases peels the last column of a matrix with
     them.
     Original over section 11's VectorSpace and section 9's
-    FreeModuleRec.
+    FreeModuleRec. [fin_snoc] and [fin_snoc_eta] moved to
+    Hierarchy/FinSnoc on 2026-10-30.
     Contents:
     1. Extending a family
     2. Extending vectors by zero
     Layer: LinearAlgebra.
     Dependencies: VectorSpace; Algebra Module, FreeModule,
     FreeModuleRec; Hierarchy Operations, Notations, Monoid, Group, Ring,
-    Field, DecField, FinSets; HoTT Basics, Types.
+    Field, DecField, FinSets, FinSnoc; HoTT Basics, Types.
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Group Ring Field
+From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations Monoid Group Ring Field
   DecField.
 From Quince.Algebra Require Import Module FreeModule FreeModuleRec.
 From Quince.LinearAlgebra Require Import VectorSpace.
@@ -26,19 +27,9 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. Extending a family *)
 
-Definition fin_snoc {X : Type} {k : nat} (f : Fin k -> X) (x : X) : Fin (S k) -> X
-  := fun j => match j with inl j => f j | inr _ => x end.
-
-Example fin_snoc_last {X : Type} {k : nat} (f : Fin k -> X) (x : X)
-  : fin_snoc f x (inr tt) = x := idpath.
-
 Section FinSnoc.
 
   Context `{Funext} {F : Type} `{IsDecField F} `{!DecidablePaths F}.
-
-  Lemma fin_snoc_eta {X : Type} {k : nat} (f : Fin (S k) -> X)
-    : fin_snoc (fun j => f (inl j)) (f (inr tt)) = f.
-  Proof. apply path_forall; intros [j | []]; reflexivity. Qed.
 
   Lemma fvec_rec_snoc {n k : nat} (f : Fin k -> fvec (R := F) n) (y : fvec n) (c : fvec (S k))
     : fvec_rec (S k) (fin_snoc f y) c = fvec_rec k f (fun j => c (inl j)) + scalar (c (inr tt)) y.

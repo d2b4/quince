@@ -24,13 +24,13 @@
     Dependencies: Echelon, Elimination, BackSubstitution, Solutions;
     Combinatorics FinSearch; Algebra PairSums, FreeModule, Matrix,
     MatrixRing, CRingTactic; Hierarchy Operations, Notations, Monoid,
-    Ring, Field, DecField, FinNat, FinSets; HoTT Basics, Types,
+    Ring, Field, DecField, FinNat, FinSets, FinSnoc; HoTT Basics, Types,
     Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat Operations Notations
+From Quince.Hierarchy Require Import FinSets FinSnoc FinNat Operations Notations
   Monoid Ring Field DecField.
 From Quince.Combinatorics Require Import FinSearch.
 From Quince.Algebra Require Import PairSums FreeModule Matrix MatrixRing CRingTactic.
@@ -135,13 +135,13 @@ Section LinearSystem.
           - destruct (fin_to_nat_inj r i s). change (c r - U r (inr tt) * (c r / U r (inr tt)) = 0).
             rewrite (decfield_div_cancel _ _ (fst lr)). exact (group_inv_r (op := plus) _). }
         destruct (IH (matrix_init U) (fin_to_nat r) (pivoted_init_last U p r lr) c' z') as [v e].
-        exists (fun j => match j with inl j => v j | inr _ => x end).
+        exists (fin_snoc v x).
         apply path_forall; intro i.
         change (matrix_apply (matrix_init U) v i + U i (inr tt) * x = c i).
         refine (ap (fun w => w + _) (ap10 e i) @ _). clearbody x.
         change ((c i - U i (inr tt) * x) + U i (inr tt) * x = c i). cring_paths.
       + destruct (IH (matrix_init U) p (pivoted_init_nolast U p nl) c z) as [v e].
-        exists (fun j => match j with inl j => v j | inr _ => 0 end).
+        exists (fin_snoc v 0).
         apply path_forall; intro i.
         change (matrix_apply (matrix_init U) v i + U i (inr tt) * 0 = c i).
         rewrite (ap10 e i), ring_mult_0_r. exact (monoid_unit_r (op := plus) _).

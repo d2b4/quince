@@ -21,13 +21,13 @@
     Dependencies: Optimization LinearCone, ListBounds; Numbers Linarith;
     LinearAlgebra DotProduct; Algebra Module, FreeModule, CRingTactic;
     Hierarchy ListPairs, Operations, Notations, Orders, Monoid, Ring,
-    Field, DecField, OrderedRing, OrderedField, FinSets, List; HoTT Basics,
+    Field, DecField, OrderedRing, OrderedField, FinSets, FinSnoc, List; HoTT Basics,
     Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List ListTheory FinSets Operations
+From Quince.Hierarchy Require Import List ListTheory FinSets FinSnoc Operations
   Notations Orders Monoid Ring Field DecField OrderedRing OrderedField
   ListPairs.
 From Quince.Numbers Require Import Linarith.
@@ -52,19 +52,16 @@ Section Step.
   Definition row_extend {n : nat} (r : RowF n) : RowF (S n)
     := (fun i => match i with inl j => fst r j | inr _ => 0 end, snd r).
 
-  Definition vec_extend {n : nat} (x : fvec (R := F) n) (t : F) : fvec (S n)
-    := fun i => match i with inl j => x j | inr _ => t end.
-
   Example row_last_extend {n : nat} (r : RowF n) : row_last (row_extend r) = 0 := idpath.
 
   Example row_restrict_extend {n : nat} (r : RowF n) : row_restrict (row_extend r) = r
     := idpath.
 
-  Example vec_extend_last {n : nat} (x : fvec n) (t : F) : vec_extend x t (inr tt) = t
+  Example vec_extend_last {n : nat} (x : fvec n) (t : F) : fin_snoc x t (inr tt) = t
     := idpath.
 
   Definition dot_vec_extend {n : nat} (a : fvec (S n)) (x : fvec n) (t : F)
-    : dot a (vec_extend x t) = dot (fun j => a (inl j)) x + a (inr tt) * t := idpath.
+    : dot a (fin_snoc x t) = dot (fun j => a (inl j)) x + a (inr tt) * t := idpath.
 
   (** * 2. The elimination step *)
 

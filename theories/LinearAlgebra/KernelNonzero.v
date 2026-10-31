@@ -26,12 +26,12 @@
     Dependencies: LinearMap, Echelon, Invertible, LinearSystem,
     Determinant, DetInvertible; Combinatorics FinSearch; Algebra Module,
     ModuleHom, FreeModule, Matrix, MatrixRing; Hierarchy Operations,
-    Notations, Monoid, Group, Ring, Field, DecField, FinNat, FinSets;
+    Notations, Monoid, Group, Ring, Field, DecField, FinNat, FinSets, FinSnoc;
     HoTT Basics, Types, Spaces.Nat.
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat Operations Notations
+From Quince.Hierarchy Require Import FinSets FinSnoc FinNat Operations Notations
   Monoid Group Ring Field DecField.
 From Quince.Combinatorics Require Import FinSearch.
 From Quince.Algebra Require Import Module ModuleHom FreeModule Matrix MatrixRing.
@@ -59,7 +59,7 @@ Section KernelNonzero.
       + pose proof (lt_lt_leq_trans (pivoted_lead_lt U p r _ lr) (leq_pred' h)) as hr.
         destruct (IH (matrix_init U) (fin_to_nat r) (pivoted_init_last U p r lr) hr)
           as [v [e nv]].
-        exists (fun j => match j with inl j => v j | inr _ => 0 end). split.
+        exists (fin_snoc v 0). split.
         * apply path_forall; intro i.
           change (matrix_apply (matrix_init U) v i + U i (inr tt) * 0 = 0).
           rewrite (ap10 e i), ring_mult_0_r. exact (monoid_unit_r (op := plus) _).
@@ -69,7 +69,7 @@ Section KernelNonzero.
                     (fun i q => ap neg (pivoted_zero (A := U) i q (inr tt))
                                   @ group_inv_unit (op := plus)))
           as [w e].
-        exists (fun j => match j with inl j => w j | inr _ => 1 end). split.
+        exists (fin_snoc w 1). split.
         * apply path_forall; intro i.
           change (matrix_apply (matrix_init U) w i + U i (inr tt) * 1 = 0).
           rewrite (ap10 e i), (monoid_unit_r (op := mult)). exact (group_inv_l (op := plus) _).

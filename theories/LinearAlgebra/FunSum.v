@@ -19,13 +19,13 @@
     Layer: LinearAlgebra.
     Dependencies: PermSum; Algebra PairSums, Matrix; Combinatorics
     ListSum, FiniteSum, FiniteSumTypes, FiniteSumRing, FinInjective,
-    FiniteTypes; Hierarchy Operations, Notations, Monoid, Ring, FinSets;
+    FiniteTypes; Hierarchy Operations, Notations, Monoid, Ring, FinSets, FinSnoc;
     HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
+From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations Monoid Ring.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
   FiniteSumTypes FiniteSumRing FinInjective.
 From Quince.Algebra Require Import PairSums Matrix.
@@ -38,15 +38,6 @@ Section FunSum.
   Context `{Funext} {R : Type} `{IsCommutativeRing R}.
 
   (** * 1. A product of sums *)
-
-  Definition equiv_fun_succ (n : nat) (Y : Type) : (Fin n -> Y) * Y <~> (Fin (S n) -> Y).
-  Proof.
-    snapply equiv_adjointify.
-    - intros [g y] [i | _]; [exact (g i) | exact y].
-    - intro f. exact (fun i => f (inl i), f (inr tt)).
-    - intro f. apply path_forall. intros [i | []]; reflexivity.
-    - intros [g y]. reflexivity.
-  Defined. (* data: its value is computed with *)
 
   Theorem prod_fsum {n : nat} {Y : Type} {fY : Finite Y} {fF : Finite (Fin n -> Y)}
     (g : Fin n -> Y -> R)

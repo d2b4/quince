@@ -284,8 +284,8 @@ typechecked at `05b6a89`, and section 23's eight scratch files over them.
    Their norm is a supremum by `completeness`, as for `op_norm`, and
    `BoundedMultilinear k` is a normed space, complete when `F` is.
 2. Currying takes the last argument, because `Tensor/MultilinearExpand`'s
-   `fjoin vs x` puts `x` last and section 23's derivative towers use it:
-   `ml_curry Q x vs = Q (fjoin vs x)`. Wang curries the first argument;
+   `fin_snoc vs x` puts `x` last and section 23's derivative towers use it:
+   `ml_curry Q x vs = Q (fin_snoc vs x)`. Wang curries the first argument;
    the two differ by a permutation of the arguments, and the last is
    cheaper here.
 3. The curried map is bounded linear into `BoundedMultilinear k` with
@@ -352,9 +352,8 @@ Global Instance isnormedmodule_bml `{Funext} {k : nat}
 Theorem iscomplete_bml `{Funext} {k : nat} `{!IsComplete (norm_dist nF)}
   : IsComplete (norm_dist (bml_norm (k := k))).
 
-(* with Funext, which fjoin takes *)
 Definition ml_curry {k : nat} (Q : (Fin (S k) -> E) -> F) (x : E) : (Fin k -> E) -> F
-  := fun vs => Q (fjoin vs x).
+  := fun vs => Q (fin_snoc vs x).
 Global Instance isboundedmultilinear_curry {k : nat} (Q : (Fin (S k) -> E) -> F)
   `{!IsBoundedMultilinear nE nF Q} (x : E) : IsBoundedMultilinear nE nF (ml_curry Q x).
 Definition bml_curry {k : nat} (Q : BoundedMultilinear (S k)) (x : E) : BoundedMultilinear k
@@ -402,7 +401,7 @@ Theorem isboundedlinear_finite_dim (A : V -> W) `{!IsModuleHom (R := R) A}
 **Already in Quince.**
 
 - `Tensor/Multilinear`: `IsMultilinear`, `fupdate`, `multilinear_zero`;
-  `Tensor/MultilinearExpand`: `fjoin`, `fjoin_eta`;
+  `Hierarchy/FinSnoc`: `fin_snoc`, `fin_snoc_eta`;
   `LinearAlgebra/PermSum.prod_fin`.
 - `Topology/EuclideanCompact.heine_borel_euclid` (under `Funext` and
   `ExcludedMiddle`) and `inner_dist_le_sup`; `Topology/Compact.IsCompact`;
@@ -424,7 +423,8 @@ Theorem isboundedlinear_finite_dim (A : V -> W) `{!IsModuleHom (R := R) A}
 - `heine_borel_euclid` takes `ExcludedMiddle`, so norm equivalence does
   too; Bishop's school proves it constructively, but that route is not
   read here.
-- `fjoin` takes `Funext`, so the currying statements sit under it.
+- `fin_snoc` (Hierarchy/FinSnoc) takes no `Funext`; its eta law
+  `fin_snoc_eta` does.
 - The dependency on section 16 is `IsMultilinear` over a constant family
   of modules `M := fun _ => E`; Wang's spaces may differ (`E₁, …, E_k`),
   which section 23 does not need. State the general family only if a

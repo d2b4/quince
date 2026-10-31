@@ -15,13 +15,13 @@
     Layer: LinearAlgebra.
     Dependencies: Symmetric, BackSubstitution, FinSnoc; Algebra
     FreeModule, Matrix, MatrixTranspose, CRingTactic; Combinatorics
-    ListSum, FiniteSum; Hierarchy FinSets, Operations, Notations, Monoid,
+    ListSum, FiniteSum; Hierarchy FinSets, FinSnoc, Operations, Notations, Monoid,
     Ring; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
+From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations Monoid Ring.
 From Quince.Combinatorics Require Import ListSum FiniteSum.
 From Quince.Algebra Require Import FreeModule Matrix MatrixTranspose CRingTactic.
 From Quince.LinearAlgebra Require Import Symmetric BackSubstitution FinSnoc.

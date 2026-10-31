@@ -1,7 +1,7 @@
 (** Words of letters of [M] read into a map of [n] vectors of [M]: a
     word of [n] letters goes to the map's value at them, any other word
     to [0]. The word is read from its head into the last place, through
-    [fjoin], so a list built by appending on the right is read after
+    [fin_snoc], so a list built by appending on the right is read after
     reversing it. Multilinearity of the map makes the reading additive
     and homogeneous in each letter of a word, and the map alternating
     makes a word with a letter repeated in adjacent places read as [0]:
@@ -18,12 +18,12 @@
     Layer: Tensor.
     Dependencies: MultilinearExpand, Alternating, Multilinear; Algebra
     Module, ModuleHom; Hierarchy Operations, Notations, Monoid, Ring,
-    FinSets, List, ListPairs; HoTT Basics, Types.
+    FinSets, FinSnoc, List, ListPairs; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List ListTheory FinSets Operations
+From Quince.Hierarchy Require Import List ListTheory FinSets FinSnoc Operations
   Notations Monoid Ring ListPairs.
 From Quince.Algebra Require Import Module ModuleHom.
 From Quince.Tensor Require Import Multilinear Alternating MultilinearExpand.
@@ -44,7 +44,7 @@ Section Words.
   Fixpoint wapp (n : nat) : ((Fin n -> M) -> N) -> list M -> N
     := match n with
        | O => fun g l => match l with nil => g (fun i : Fin 0 => match i with end) | _ :: _ => 0 end
-       | S n => fun g l => match l with nil => 0 | x :: l => wapp n (fun w => g (fjoin w x)) l end
+       | S n => fun g l => match l with nil => 0 | x :: l => wapp n (fun w => g (fin_snoc w x)) l end
        end.
 
   Lemma wapp_ext (n : nat) (g g' : (Fin n -> M) -> N) (h : forall w, g w = g' w) (l : list M)
@@ -79,7 +79,7 @@ Section Words.
   Proof.
     revert g v; induction n as [| n IH]; intros g v.
     - exact (ap g (path_forall _ _ (fun i : Fin 0 => match i with end))).
-    - cbn. exact (IH _ (fun i => v (inl i)) @ ap g (fjoin_eta v)).
+    - cbn. exact (IH _ (fun i => v (inl i)) @ ap g (fin_snoc_eta v)).
   Qed.
 
   (** * 2. Multilinearity and a repeated letter *)
@@ -91,7 +91,7 @@ Section Words.
     revert n g hg; induction p as [| x p IH]; intros [| n] g hg; cbn [wapp app];
       try exact (monoid_unit_l 0)^.
     - rewrite <- wapp_plus. apply wapp_ext. intro w.
-      exact (modulehom_plus (fun x => g (fjoin w x)) u v).
+      exact (modulehom_plus (fun x => g (fin_snoc w x)) u v).
     - exact (IH n _ (ismultilinear_fjoin_init g x)).
   Qed.
 
@@ -102,15 +102,15 @@ Section Words.
     revert n g hg; induction p as [| x p IH]; intros [| n] g hg; cbn [wapp app];
       try exact (scalar_zero_r r)^.
     - rewrite <- wapp_scalar. apply wapp_ext. intro w.
-      exact (modulehom_scalar (fun x => g (fjoin w x)) r u).
+      exact (modulehom_scalar (fun x => g (fin_snoc w x)) r u).
     - exact (IH n _ (ismultilinear_fjoin_init g x)).
   Qed.
 
   Lemma isalternating_fjoin_init {k : nat} (g : (Fin k.+1 -> M) -> N) `{!IsAlternating g} (x : M)
-    : IsAlternating (fun w : Fin k -> M => g (fjoin w x)).
+    : IsAlternating (fun w : Fin k -> M => g (fin_snoc w x)).
   Proof.
     intros w a b nab p.
-    exact (alternating_eq g (fjoin w x) (inl a) (inl b) (fun q => nab (path_sum_inl _ q)) p).
+    exact (alternating_eq g (fin_snoc w x) (inl a) (inl b) (fun q => nab (path_sum_inl _ q)) p).
   Qed.
 
   (** A letter repeated in adjacent places gives [0]. *)
@@ -121,7 +121,7 @@ Section Words.
     revert n g hg; induction p as [| x p IH]; intros [| n] g hg; try reflexivity.
     - destruct n as [| n]; [reflexivity |]. cbn [wapp app].
       refine (wapp_ext _ _ (fun _ => 0) _ q @ wapp_zero n q). intro w.
-      exact (alternating_eq g (fjoin (fjoin w u) u) (inl (inr tt)) (inr tt) (inl_ne_inr _ _) idpath).
+      exact (alternating_eq g (fin_snoc (fin_snoc w u) u) (inl (inr tt)) (inr tt) (inl_ne_inr _ _) idpath).
     - exact (IH n _ (isalternating_fjoin_init g x)).
   Qed.
 
@@ -137,7 +137,7 @@ Section Examples.
 
   (** One letter read into a map of one vector. *)
   Example wapp_one (g : (Fin 1 -> M) -> N) (x : M)
-    : wapp 1 g [x] = g (fjoin (fun i : Fin 0 => match i with end) x)
+    : wapp 1 g [x] = g (fin_snoc (fun i : Fin 0 => match i with end) x)
     := idpath.
 
   (** A word of the wrong length reads as [0]. *)

@@ -35,13 +35,13 @@
 
     Layer: Logic.
     Dependencies: Logic Syntax; TypeTheory Binding, Substitution;
-    Hierarchy Operations, Notations, Orders, FinSets, List; HoTT Basics,
+    Hierarchy Operations, Notations, Orders, FinSets, FinSnoc, List; HoTT Basics,
     Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders FinSets List.
+From Quince.Hierarchy Require Import Operations Notations Orders FinSets FinSnoc List.
 From Quince.TypeTheory Require Import Binding Substitution.
 From Quince.Logic Require Import Syntax.
 Local Open Scope hierarchy_scope.
@@ -72,13 +72,10 @@ Class IsKripkeModel (Sg : FolSig) (W : Type) `{Le W} (K : KripkeInterp Sg W) := 
       kpred K w P xs -> kpred K v P (fun i => kdom_map K h (xs i)) ;
   kbot_mono : forall (w v : W) (h : w ≤ v), kbot K w -> kbot K v }.
 
-(** An assignment in scope [S m]: [d] for the new index 0, [ρ] for the
-    others. *)
-Definition kenv_cons {A : Type} {m : nat} (ρ : Fin m -> A) (d : A) : Fin (S m) -> A
-  := fun x => match x with inl y => ρ y | inr _ => d end.
-
+(** An assignment in scope [S m] is Hierarchy/FinSnoc's [fin_snoc ρ d]:
+    [d] for the new index 0, [ρ] for the others. *)
 Example env_cons_var0 {A : Type} {m : nat} (ρ : Fin m -> A) (d : A)
-  : kenv_cons ρ d var0 = d
+  : fin_snoc ρ d var0 = d
   := idpath.
 
 (** * 2. Evaluation of terms *)
@@ -108,9 +105,9 @@ Section Forcing.
        | @fand _ _ φ ψ => fun w ρ => (kforce φ w ρ * kforce ψ w ρ)%type
        | @forr _ _ φ ψ => fun w ρ => hor (kforce φ w ρ) (kforce ψ w ρ)
        | @fall _ _ φ => fun w ρ => forall (v : W) (h : w ≤ v) (d : kdom K v),
-           kforce φ v (kenv_cons (fun x => kdom_map K h (ρ x)) d)
+           kforce φ v (fin_snoc (fun x => kdom_map K h (ρ x)) d)
        | @fex _ _ φ => fun w ρ =>
-           hor (kbot K w) (hexists (fun d : kdom K w => kforce φ w (kenv_cons ρ d)))
+           hor (kbot K w) (hexists (fun d : kdom K w => kforce φ w (fin_snoc ρ d)))
        end.
 
   Example kforce_fand {m : nat} (φ ψ : form Sg m) (w : W) (ρ : Fin m -> kdom K w)
@@ -205,7 +202,7 @@ Section Forcing.
   (** [σ] lifted under a binder, evaluated in an extended assignment. *)
   Lemma keval_lift_sub {w : W} {l m : nat} (σ : Fin l -> term Sg m) (ρ : Fin m -> kdom K w)
     (d : kdom K w) (x : Fin (S l))
-    : keval (lift_sub 1 σ x) (kenv_cons ρ d) = kenv_cons (fun y => keval (σ y) ρ) d x.
+    : keval (lift_sub 1 σ x) (fin_snoc ρ d) = fin_snoc (fun y => keval (σ y) ρ) d x.
   Proof.
     destruct x as [y | []].
     - exact (keval_rename (σ y) fin_incl _).
@@ -233,8 +230,8 @@ Section Forcing.
     - exact (Trunc_functor (-1) (functor_sum (fst (IHφ _ σ w ρ)) (fst (IHψ _ σ w ρ))),
              Trunc_functor (-1) (functor_sum (snd (IHφ _ σ w ρ)) (snd (IHψ _ σ w ρ)))).
     - assert (e : forall v (h : w ≤ v) d x,
-                 keval (lift_sub 1 σ x) (kenv_cons (fun y => kdom_map K h (ρ y)) d)
-                 = kenv_cons (fun y => kdom_map K h (keval (σ y) ρ)) d x).
+                 keval (lift_sub 1 σ x) (fin_snoc (fun y => kdom_map K h (ρ y)) d)
+                 = fin_snoc (fun y => kdom_map K h (keval (σ y) ρ)) d x).
       { intros v h d [y | []].
         - exact (keval_rename (σ y) fin_incl _ @ (keval_map h (σ y) ρ)^).
         - reflexivity. }

@@ -494,7 +494,7 @@ contents are cited from memory.
    and `D (k + 1) x` the derivative of `D k` for `k < n`. `D 1` is the
    Fréchet derivative (`derivtower_one`), and fixing the last argument
    shifts a tower down by one (`derivtower_shift`). The new argument goes
-   last, through `Tensor/MultilinearExpand.fjoin`.
+   last, through `Hierarchy/FinSnoc.fin_snoc`.
 3. Schwarz, by this hint's route: apply the mean value inequality of
    the mean value row to `s ↦ f (x + su + tv) - f (x + su)` and compare with
    `D 2 x (u, v)`, then exchange the roles of `u` and `v`. The second
@@ -528,7 +528,7 @@ Definition HasFDerivML {k : nat} (P : E -> (Fin k -> E) -> F) (x : E)
   := prod (IsBoundedMultilinear nE nF Q)
        (forall eps : R, 0 < eps -> merely {d : R & prod (0 < d)
           (forall h, nE h < d -> forall vs : Fin k -> E,
-             nF (P (x + h) vs - P x vs - Q (fjoin vs h))
+             nF (P (x + h) vs - P x vs - Q (fin_snoc vs h))
                ≤ eps * nE h * prod_fin k (fun i => nE (vs i)))}).
 Definition IsDerivTower (n : nat) (f : E -> F) (D : forall k : nat, E -> (Fin k -> E) -> F)
   : Type
@@ -539,9 +539,9 @@ Lemma derivtower_one (f : E -> F) (D : forall k : nat, E -> (Fin k -> E) -> F) (
   : HasFDerivAt nE nF f x (fun v => D 1%nat x (fun _ => v)).
 Lemma derivtower_shift (f : E -> F) (D : forall k : nat, E -> (Fin k -> E) -> F) (n : nat)
   (hD : IsDerivTower (S n) f D) (vs0 : E)
-  : IsDerivTower n (fun x => D 1%nat x (fun _ => vs0)) (fun k x vs => D (S k) x (fjoin vs vs0)).
+  : IsDerivTower n (fun x => D 1%nat x (fun _ => vs0)) (fun k x vs => D (S k) x (fin_snoc vs vs0)).
 Definition swap_last {k : nat} (vs : Fin (S (S k)) -> E) : Fin (S (S k)) -> E
-  := fjoin (fjoin (fun l => vs (inl (inl l))) (vs (inr tt))) (vs (inl (inr tt))).
+  := fin_snoc (fin_snoc (fun l => vs (inl (inl l))) (vs (inr tt))) (vs (inl (inr tt))).
 Theorem schwarz (f : E -> F) (D : forall k : nat, E -> (Fin k -> E) -> F)
   (hD : IsDerivTower 2 f D) (x : E) (vs : Fin 2 -> E)
   : D 2%nat x (swap_last vs) = D 2%nat x vs.
@@ -572,10 +572,10 @@ Theorem taylor_integral (f : E -> R) (D : forall k : nat, E -> (Fin k -> E) -> R
 **Already in Quince.**
 
 - `Tensor/Multilinear` (`IsMultilinear`, `fupdate`, `multilinear_zero`)
-  and `Tensor/MultilinearExpand` (`fjoin`, `fjoin_eta`,
-  `fjoin_update_last`).
+  `Hierarchy/FinSnoc` (`fin_snoc`, `fin_snoc_eta`) and
+  `Tensor/MultilinearExpand` (`fin_snoc_update_last`).
 - `Tensor/ArrayForm.swap_at` exchanges adjacent arguments, but only on
-  `fvec n`. Generalise it to any type of entries (it uses only `fjoin`)
+  `fvec n`. Generalise it to any type of entries (it uses only `fin_snoc`)
   rather than keep `swap_last` as a copy.
 - `Tensor/HigherDerivative` (`derivative_form`,
   `derivative_form_symmetric`), `Tensor/IteratedDirectional` and
@@ -596,7 +596,8 @@ Theorem taylor_integral (f : E -> R) (D : forall k : nat, E -> (Fin k -> E) -> R
   node for this integral. It is reported to the lead rather than added
   here; until it exists, the integral remainder is stated for real
   values.
-- `fjoin` needs `Funext`, so every statement on towers does too.
+- `fin_snoc` needs no `Funext`, but `fin_snoc_eta` does, so the
+  statements on towers that use it do too.
 - `ExcludedMiddle` enters only in step 6, through section 5's integral
   (`continuity_implies_RiemannInt`, `FTC_Riemann`).
 - `taylor_sum` scales by `/ Rfact (S m)`; `Rfact` is `INR (factorial k)`,
@@ -647,7 +648,7 @@ does not state it in that form; the restatement is this hint's.
    blocks, `7` of a 4-set). The two `Example`s below check this by
    `idpath`.
 2. `sp_blocks p b` lists block `b`'s elements. The new element is
-   `inr tt`, the last place, matching `fjoin`.
+   `inr tt`, the last place, matching `fin_snoc`.
 3. The formula's term for `p` applies `D^k g (f x)` to the `k` vectors
    `D^{|B|} f x (vs restricted to B)`. Restriction is `list_map vs`
    followed by `list_to_fun`, so the arguments of a block come in list
@@ -704,7 +705,7 @@ Fixpoint sp_blocks {n k : nat} (p : SetPart n k) : Fin k -> list (Fin n)
 Fixpoint list_to_fun {E : Type} `{Funext} (l : list E) : Fin (length l) -> E
   := match l with
      | nil => fun j => Empty_rec j
-     | x :: l' => fjoin (list_to_fun l') x
+     | x :: l' => fin_snoc (list_to_fun l') x
      end.
 Definition apply_list {E F : Type} `{Funext} (P : forall k : nat, (Fin k -> E) -> F) (l : list E) : F
   := P (length l) (list_to_fun l).
@@ -734,7 +735,7 @@ Theorem faa_di_bruno (f : E -> F) (g : F -> G) (n : nat)
 - `Combinatorics/ListSum.list_sum`, `Combinatorics/ListConcat.list_concat`
   and `list_concat_cons`; `Hierarchy/List` for `list_map`
   and `length`.
-- `Tensor/MultilinearExpand.fjoin` for `list_to_fun`.
+- `Hierarchy/FinSnoc.fin_snoc` for `list_to_fun`.
 - The higher-derivative row's towers, and the Fréchet row's chain and
   product rules.
 

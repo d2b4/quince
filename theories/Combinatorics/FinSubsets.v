@@ -24,12 +24,12 @@
     Layer: Combinatorics.
     Dependencies: ListSum, FiniteSum, FinSearch, SimpleGraph,
     GraphDelete, GraphWalks, Hierarchy Operations, Notations, Monoid;
-    Hierarchy FinSets; HoTT Basics, Types, Spaces.Nat.
+    Hierarchy FinSets, FinSnoc; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid.
+From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations Monoid.
 From Quince.Combinatorics Require Import ListSum FiniteSum FinSearch
   SimpleGraph GraphDelete GraphWalks.
 
@@ -202,15 +202,8 @@ Qed.
 
 (** * 3. Searching all subsets *)
 
-(** A subset of [Fin (S m)] from one of [Fin m] and the last member. *)
-Definition subset_extend {m : nat} (A : Fin m -> Bool) (b : Bool)
-  : Fin (S m) -> Bool
-  := fun x => match x with inl x => A x | inr _ => b end.
-
-Lemma subset_extend_ext {m : nat} (A B : Fin m -> Bool) (b : Bool)
-  (h : forall x, A x = B x) (x : Fin (S m))
-  : subset_extend A b x = subset_extend B b x.
-Proof. destruct x as [x | []]; [exact (h x) | reflexivity]. Qed.
+(** A subset of [Fin (S m)] from one of [Fin m] and the last member
+    is Hierarchy/FinSnoc's [fin_snoc]. *)
 
 Definition search_subsets (m : nat) (P : (Fin m -> Bool) -> Type)
   (d : forall A, Decidable (P A))
@@ -221,12 +214,12 @@ Proof.
   - destruct (d (fun x => Empty_rec x)) as [y | n].
     + exact (inl (_; y)).
     + right. intros A y. exact (n (e A _ (fun x => Empty_rec x) y)).
-  - pose (search b := IH (fun A => P (subset_extend A b)) (fun A => d _)
-                         (fun A B h => e _ _ (subset_extend_ext A B b h))).
+  - pose (search b := IH (fun A => P (fin_snoc A b)) (fun A => d _)
+                         (fun A B h => e _ _ (fin_snoc_ext A B b h))).
     destruct (search true) as [[A y] | n1]; [exact (inl (_; y)) |].
     destruct (search false) as [[A y] | n0]; [exact (inl (_; y)) |].
     right. intros A y.
-    refine (_ (e A (subset_extend (fun x => A (inl x)) (A (inr tt))) _ y)).
+    refine (_ (e A (fin_snoc (fun x => A (inl x)) (A (inr tt))) _ y)).
     + destruct (A (inr tt)); [exact (n1 _) | exact (n0 _)].
     + intros [x | []]; reflexivity.
 Defined. (* data: the subset found *)

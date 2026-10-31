@@ -27,13 +27,13 @@
     NaturalDeduction, KripkeModel, KripkeComplete, KripkeStability,
     TarskiModel, TarskiSound, HenkinSig, FormEnum, SyntacticModel,
     TarskiComplete; Combinatorics Maybe; TypeTheory Binding,
-    Substitution; Hierarchy FinSets, List; HoTT Basics, Types,
+    Substitution; Hierarchy FinSets, FinSnoc, List; HoTT Basics, Types,
     Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import FinSets List.
+From Quince.Hierarchy Require Import FinSets FinSnoc List.
 From Quince.Combinatorics Require Import Maybe.
 From Quince.TypeTheory Require Import Binding Substitution.
 From Quince.Logic Require Import Syntax ContextIncl Fragments NaturalDeduction KripkeModel
@@ -106,7 +106,7 @@ Section TarskiOpen.
   Proof.
     revert φ h. induction n as [|n IH]; intros φ h.
     - exact (h ρ0).
-    - apply IH. intros ρ d. exact (h (kenv_cons ρ d)).
+    - apply IH. intros ρ d. exact (h (fin_snoc ρ d)).
   Qed.
 
   Lemma tvalide_close {n : nat} {Γ : list (form Sg n)} {φ : form Sg n} (v : TValidE Γ φ)

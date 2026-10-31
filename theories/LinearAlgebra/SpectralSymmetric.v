@@ -27,14 +27,14 @@
     Invertible, FinSnoc, BackSubstitution, Symmetric, DotProduct,
     EuclideanNorm, VectorSpace, Dual; Reals Axioms, Derived, Order;
     Algebra Module, FreeModule, Matrix, MatrixRing, MatrixTranspose,
-    CRingTactic; Combinatorics ListSum, FiniteSumRing; Hierarchy FinSets,
+    CRingTactic; Combinatorics ListSum, FiniteSumRing; Hierarchy FinSets, FinSnoc,
     FinNat, Operations, Notations, Monoid, Ring, Field, OrderedRing,
     OrderedField; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinNat Operations Notations
+From Quince.Hierarchy Require Import FinSets FinSnoc FinNat Operations Notations
   Monoid Ring Field OrderedRing OrderedField.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing MatrixTranspose

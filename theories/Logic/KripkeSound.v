@@ -27,13 +27,13 @@
     Layer: Logic.
     Dependencies: Logic Syntax, NaturalDeduction, KripkeModel;
     TypeTheory Binding, Substitution; Hierarchy Operations, Notations,
-    Orders, FinSets, List, ListLength; HoTT Basics, Types,
+    Orders, FinSets, FinSnoc, List, ListLength; HoTT Basics, Types,
     Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders FinSets List ListLength.
+From Quince.Hierarchy Require Import Operations Notations Orders FinSets FinSnoc List ListLength.
 From Quince.TypeTheory Require Import Binding Substitution.
 From Quince.Logic Require Import Syntax NaturalDeduction KripkeModel.
 Local Open Scope hierarchy_scope.
@@ -80,11 +80,11 @@ Section Soundness.
       value. *)
   Lemma kforce_ctx_shift {m : nat} {Γ : list (form Sg m)} {w : W} {ρ : Fin m -> kdom K w}
     (d : kdom K w) (c : kforce_ctx K Γ w ρ)
-    : kforce_ctx K (ctx_shift Γ) w (kenv_cons ρ d).
+    : kforce_ctx K (ctx_shift Γ) w (fin_snoc ρ d).
   Proof.
     intros ψ i. destruct (inlist_map' fshift Γ ψ i) as [φ [p j]].
     destruct p.
-    exact (snd (kforce_fsubst K φ (fun x => tvar (fin_incl x)) w (kenv_cons ρ d)) (c φ j)).
+    exact (snd (kforce_fsubst K φ (fun x => tvar (fin_incl x)) w (fin_snoc ρ d)) (c φ j)).
   Qed.
 
   (** Forcing at [w] along the reflexive step. *)

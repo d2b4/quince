@@ -25,13 +25,13 @@
     4. Decidable paths
 
     Layer: TypeTheory.
-    Dependencies: Hierarchy FinSets; OrderTheory PartialOrder,
+    Dependencies: Hierarchy FinSets, FinSnoc; OrderTheory PartialOrder,
     MonotoneMaps; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets.
+From Quince.Hierarchy Require Import FinSets FinSnoc.
 From Quince.OrderTheory Require Import PartialOrder MonotoneMaps.
 
 (** * 1. The order on Booleans and monotone functions *)
@@ -119,16 +119,9 @@ End Substitution.
 
 (** * 4. Decidable paths *)
 
-(** Extend a valuation of [n] variables by a value for the last one. *)
-Definition bvec_snoc {n : nat} (w : Fin n -> Bool) (b : Bool) : Fin (S n) -> Bool
-  := fun i => match i with inl j => w j | inr _ => b end.
-
 Section Decide.
 
   Context `{Funext}.
-
-  Lemma bvec_snoc_eta {n : nat} (v : Fin (S n) -> Bool) : bvec_snoc (v o inl) (v (inr tt)) = v.
-  Proof. apply path_forall. intros [j|[]]; reflexivity. Qed.
 
   (** Functions of [n] Boolean variables into a type with decidable
       paths, by induction on [n], so that the decision computes. *)
@@ -143,17 +136,17 @@ Section Decide.
         * apply path_forall. intros [].
         * apply path_forall. intros [].
       + right. intro r. exact (np (ap10 r c)).
-    - destruct (IH (fun w => f (bvec_snoc w false)) (fun w => g (bvec_snoc w false)))
+    - destruct (IH (fun w => f (fin_snoc w false)) (fun w => g (fin_snoc w false)))
         as [p0|np0].
-      + destruct (IH (fun w => f (bvec_snoc w true)) (fun w => g (bvec_snoc w true)))
+      + destruct (IH (fun w => f (fin_snoc w true)) (fun w => g (fin_snoc w true)))
           as [p1|np1].
         * left. apply path_forall. intro v.
-          refine (ap f (bvec_snoc_eta v)^ @ _ @ ap g (bvec_snoc_eta v)).
+          refine (ap f (fin_snoc_eta v)^ @ _ @ ap g (fin_snoc_eta v)).
           destruct (v (inr tt)).
           -- exact (ap10 p1 (v o inl)).
           -- exact (ap10 p0 (v o inl)).
-        * right. intro r. exact (np1 (ap (fun h w => h (bvec_snoc w true)) r)).
-      + right. intro r. exact (np0 (ap (fun h w => h (bvec_snoc w false)) r)).
+        * right. intro r. exact (np1 (ap (fun h w => h (fin_snoc w true)) r)).
+      + right. intro r. exact (np0 (ap (fun h w => h (fin_snoc w false)) r)).
   Defined. (* data: the decision, which Examples run *)
 
   Global Instance decidablepaths_mono_bool (n : nat) : DecidablePaths (mono_bool n).
