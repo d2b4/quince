@@ -842,6 +842,13 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Other tactics
 
+- 2026-10-31: partial setoids built on one object of the base, such as
+  `Logic/PartialSetoidFormula`'s `ps_restrict X δ`, share `ps_ob`, so
+  in `Build_PsMorphism tz PB _ _ ρ h` unification fills the two
+  holes from the type of `ρ`, with the wrong partial setoids, and the
+  law `h` then fails to typecheck. Write the domain and codomain out,
+  and name `(X := …)` when a lemma's implicit partial setoids are
+  determined only through `ps_ob`.
 - `Colimits.Quotient` is not effective for free: from
   `class_of R a = class_of R b`, Coq-HoTT's `related_quotient_paths`
   gives `R a b` only under `Univalence`, for a mere, symmetric,
