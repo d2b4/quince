@@ -1486,3 +1486,12 @@ entry when the tool is fixed so that the trap is gone.
   quotient. `unfold ps_hom_exp_comm, bp_map` first and compose with
   `ps_hom_comp tz PB D`, as `Logic/PartialSetoidExponential`'s
   `ps_hom_exp_comm_bp` does.
+- 2026-10-31: in `Logic/OmegaImplication`'s `omega_imp_delta`, the
+  one-term proof `refine (assoc _ _ _ @ ap (fun w => cat_comp w _) _)`
+  then `exact (bp_pair_precomp _ _ _ _ @ ap (bp_pair (P Ω Ω) _) (bp_pair_pr1 _ _ _))`,
+  with the goal stated through the notation `and := omega_and O P`,
+  ran the compile out of memory (status 137) instead of failing: the
+  hole had to be unified against `omega_and φ ψ`, whose body is a
+  characteristic map, the centre of a contraction. `unfold` the
+  composites first, close the `ap` step separately, and name the
+  hole's value (`ap (bp_pair (P Ω Ω) (and φ ψ))`).
