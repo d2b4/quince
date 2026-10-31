@@ -1723,6 +1723,22 @@ no `lia` for. A truncated hypothesis cannot be stripped into a goal
 that is not a proposition (`R ν * S ν`): map it through
 `Trunc_functor` into the `hexists` of the other side's `spec`.
 
+**Landed** (2026-10-31): (e4d4b), as `Combinatorics/CipherCode`
+(`digit_shift_unit_scale`, `sparse_scale_one`, `cipher_const`,
+`nat_meet_le_r`, `nat_pred_lt`, `nat_le_four_mul`,
+`nat_pow_two_le_cipher`, `cipher_code_iff`, `cipher_add_iff_pow`) and
+`Logic/DioCipherCode` (`pred_ex_iff`, `drel_cipher_code` with `a`,
+`q`, `u` as variables `0` to `2`, `drel_cipher_mul` with `a`, `b`,
+`c`, `u`, `u′`, `q` as `0` to `5`). `u` and `u′` are variables of the
+tests, not quantified inside them, so (e4d4d) fixes them once with
+`drel_cipher_ones` and places each test with `drel_ren`. The product
+test on ciphers is `cipher_mask_iff_pow` itself. `nat_meet_le_r` comes
+from `nat_meet_iff` (`b = (a & b) + y`); there is no commutativity
+lemma for `nat_meet`. For (e4d4c), the cipher of `[0; 1; …; n − 1]` at
+places `1` to `n`: by `cipher_mul_digits`, `(z·u) & (r − 1)u′` is the
+cipher of `z` moved up one place, so the library's two equations carry
+over with `cipher r vec_one' (S n)` as `u′`.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
