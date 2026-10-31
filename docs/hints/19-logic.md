@@ -1685,6 +1685,15 @@ and `cipher_one_sq_meet`, `cipher_one_shift`, `cipher_one'_div` with
 `Local Open Scope nat_scope`, `*` and `+` between types need `%type`
 on the whole and `%nat` on equations inside, as before.
 
+**Landed** (2026-10-31): (e4d3f), as `Logic/DioCipher` (`cipher_ones`,
+`cipher_sys`, `cipher_ones_iff`, `drel_cipher_ones`; variables `u` is
+`0`, `u′` is `1`, `q` is `2`, `n` is `3`). The system is written with
+no subtraction (`1 + rw = rᴸ + w`) and no successor (`n + 1 < q`, `L =
+2·2ⁿ + 1`), since `dio_fun` has neither; a local `dio_fun_meet` adds
+`dfun_pow` and `dfun_meet` to it, and `dio_rel_with` takes `drel_feq`
+and `drel_lt` over it as atoms. The cipher relation keeps `S n` and
+`2ⁿ⁺¹`, which are `nat_pow 2 (S n) = 2 · nat_pow 2 n` by conversion.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
