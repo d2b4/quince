@@ -1551,6 +1551,22 @@ work, so check them before use.
 `NatDouble`'s `nat_split`, so the halving laws hold by unfolding and
 no division is needed; odd is `nat_cong 2 x 1`, one equation.
 
+**Landed** (2026-10-31): (e4d2), as `Logic/DioBinomial`
+(`binom_low`, `binom_low_succ`, `binom_expand`, `nat_choose_le_pow`,
+`nat_choose_lt_pow`, `digit_bound`, `digit_unique`, `binom_digit`,
+`choose_rel`, `choose_rel_iff`, `drel_choose`, `dfun_choose`,
+`nat_cong_two_stable`, `drel_bitle`). No sums library: `binom_low b q
+a` is `Σ_{i < a} C(b, i)qⁱ` by recursion on `a`, and `binom_expand`
+gives `(1 + q)ᵇ = binom_low b q a + h·qᵃ` for every `a` by induction on
+`b`, using Pascal's rule summed (`binom_low_succ`). The digit is one
+equation with bounds, `(1 + q)ᵇ = L + c·Q + h·(q·Q)`, `L < Q = qᵃ`, `c
+< q`; uniqueness is `nat_cong_lt_eq` twice. In `choose_rel` the
+exponent is `1 + b`, which reduces to `S b`, not `b + 1`.
+`dio_rel_with` takes powers through the atom `refine (drel_feq _ _);
+dio_fun_pow`. `drel_bitle` removes the truncation of `merely (nat_cong
+2 x 1)` by parity (`nat_parity`), so needs no `IsHProp (nat_bitle a
+b)`.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
