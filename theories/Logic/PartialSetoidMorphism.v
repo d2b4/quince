@@ -90,7 +90,7 @@ Section Morphisms.
 
   (** A relation read at generic terms [a], [b] over [G], reindexed
       along [t : A -> G], is the relation read at [t · a], [t · b]. *)
-  Local Lemma per_at_along {X Y G A : C} (ρ : P (prod X Y)) (t : hom A G)
+  Lemma per_at_along {X Y G A : C} (ρ : P (prod X Y)) (t : hom A G)
     {a : hom G X} {b : hom G Y} {u : hom A X} {v : hom A Y}
     (eu : cat_comp t a = u) (ev : cat_comp t b = v)
     : (rx t (per_at ρ a b) ≤ per_at ρ u v) * (per_at ρ u v ≤ rx t (per_at ρ a b)).
@@ -101,7 +101,7 @@ Section Morphisms.
   Qed.
 
   (** A relation over [X × Y] is itself read at the two projections. *)
-  Local Lemma per_at_pr {X Y : C} (ρ : P (prod X Y))
+  Lemma per_at_pr {X Y : C} (ρ : P (prod X Y))
     : (ρ ≤ per_at ρ pr1 pr2) * (per_at ρ pr1 pr2 ≤ ρ).
   Proof.
     pose (e := ap011 pair (id_left _)^ (id_left _)^ @ pbpair_eta tz PB (cat_id (prod X Y))).
