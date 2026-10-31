@@ -49,9 +49,6 @@ Proof.
   - exact (leq_succ (nat_double_leq _ _ (IH _ (leq_succ (nat_le_double a')) b'))).
 Qed.
 
-Lemma nat_double_lt_odd {a b : nat} (l : S (nat_double a) < nat_double b) : a < b.
-Proof. exact (nat_double_lt_inv _ _ (leq_succ_l l)). Qed.
-
 Local Ltac nat_double_eq := rewrite ?nat_double_plus; nat_norm.
 
 Lemma nat_double_block_even (a P y : nat)

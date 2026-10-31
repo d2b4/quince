@@ -25,13 +25,13 @@
     3. Splitting a pair through its AND
 
     Layer: Combinatorics.
-    Dependencies: Combinatorics BinomialParity, NatDouble, NatNormalize;
+    Dependencies: Combinatorics BinomialParity, NatDouble;
     HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Combinatorics Require Import BinomialParity NatDouble NatNormalize.
+From Quince.Combinatorics Require Import BinomialParity NatDouble.
 
 Local Open Scope nat_scope.
 
@@ -69,16 +69,6 @@ Proof.
 Qed.
 
 Definition nat_meet_zero_l (b : nat) : nat_meet 0 b = 0 := idpath.
-
-Lemma nat_le_double (c : nat) : c <= nat_double c.
-Proof. rewrite nat_double_plus. exact (leq_add_r _ _). Qed.
-
-Lemma nat_half_le {a n : nat} : nat_double a <= S n -> a <= n.
-Proof.
-  destruct a as [| c]; intro h; [exact _ |].
-  cbn in h. apply leq_pred' in h.
-  exact (leq_trans (leq_succ (nat_le_double c)) h).
-Qed.
 
 (** Fuel beyond [a] changes nothing. *)
 Lemma nat_meet_fuel_stable (n m a b : nat) (hn : a <= n) (hm : a <= m)
@@ -127,34 +117,8 @@ Proof. nat_meet_step_tac a b. Qed.
 
 (** * 2. Orthogonality *)
 
-Lemma nat_double_zero_iff (m : nat) : nat_double m = 0 <-> m = 0.
-Proof.
-  split; intro e; [exact (nat_double_inj m 0 e) | exact (ap nat_double e)].
-Qed.
-
-Lemma nat_half_lt {c : nat} (h : 0 < c) : c < nat_double c.
-Proof.
-  destruct c as [| c]; [destruct (not_lt_zero_r _ h) |].
-  cbn. apply leq_succ. exact (leq_succ (nat_le_double c)).
-Qed.
-
 (** [1010₂ ⊥ 101₂]. *)
 Example nat_orth_example : nat_meet 10 5 = 0 := idpath.
-
-Local Ltac nat_double_eq := rewrite ?nat_double_plus; nat_norm.
-
-Lemma nat_double_add_ee (a b : nat) : nat_double a + nat_double b = nat_double (a + b).
-Proof. nat_double_eq. Qed.
-
-Lemma nat_double_add_eo (a b : nat) : nat_double a + S (nat_double b) = S (nat_double (a + b)).
-Proof. nat_double_eq. Qed.
-
-Lemma nat_double_add_oe (a b : nat) : S (nat_double a) + nat_double b = S (nat_double (a + b)).
-Proof. nat_double_eq. Qed.
-
-Lemma nat_double_add_oo (a b : nat)
-  : S (nat_double a) + S (nat_double b) = nat_double (S (a + b)).
-Proof. nat_double_eq. Qed.
 
 (** [x ⊥ y] exactly when adding them carries nothing, that is [x ≼ x + y]. *)
 Theorem nat_orth_iff (x y : nat) : nat_meet x y = 0 <-> nat_bitle x (x + y).

@@ -54,11 +54,6 @@ Proof.
   nat_norm.
 Qed.
 
-Lemma nat_double_succ (n : nat) : nat_double (S n) = S (S (nat_double n)).
-Proof.
-  reflexivity.
-Qed.
-
 (** The even rows: [C(2n, 2m) ≡ C(n, m)] and [C(2n, 2m + 1) ≡ 0]. *)
 Lemma nat_choose_two_even (n : nat)
   : (forall m, nat_cong 2 (nat_choose (nat_double n) (nat_double m)) (nat_choose n m))

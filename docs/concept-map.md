@@ -1028,16 +1028,6 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S4-16** (seventh review of section 4, 2026-10-31): the arithmetic of
-  `nat_double` is spread over the subject files that needed it:
-  `BinaryMeet` proves `nat_le_double`, `nat_half_le`, `nat_double_zero_iff`,
-  `nat_half_lt` and `nat_double_add_ee`, `_eo`, `_oe`, `_oo`;
-  `BinomialParity` proves `nat_double_succ`; `BaseDigits` proves
-  `nat_double_lt_odd`. `NatDouble`, the S4-13 home of the notion, has the
-  rest (`nat_double_inj`, `nat_double_lt_inv`, `nat_double_lt_odd_inv`).
-  No copy exists yet, but a later file that imports only `NatDouble`
-  will not see them. Fix (one batch, statements unchanged): move each
-  to `NatDouble` and import it where they were.
 - **S4-17** (seventh review of section 4, 2026-10-31):
   `Combinatorics/SparseCipher` has 462 lines, near twice the guideline,
   in four subjects: shifted digit families with `base_val` lemmas (§1),
