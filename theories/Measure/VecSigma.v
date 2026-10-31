@@ -5,7 +5,8 @@
     soon as each of its coordinates is. Splitting off the last
     coordinate, [vec_unsnoc], and its inverse, CompactBox's
     [vec_snoc], are measurable to and from the product σ-algebra on
-    [(Fin n -> R) * R]. A box [vec_box a b] is the meet of [n]
+    [(Fin n -> R) * R]; that they are inverse is Hierarchy/FinSnoc's
+    [equiv_fun_succ n R] and [fin_snoc_eta]. A box [vec_box a b] is the meet of [n]
     cylinders, so measurable, and its preimage under [vec_snoc] is the
     rectangle of the first [n] coordinates' box and the last closed
     interval. Boxes are not measurable by induction on [n] through
@@ -111,12 +112,6 @@ Section Vectors.
 
   Definition vec_unsnoc {n : nat} (x : Fin n.+1 -> R) : (Fin n -> R) * R
     := (fun i => x (inl i), x (inr tt)).
-
-  Lemma vec_unsnoc_snoc (n : nat) (p : (Fin n -> R) * R) : vec_unsnoc (vec_snoc p) = p.
-  Proof. destruct p as [y t]. reflexivity. Qed.
-
-  Lemma vec_snoc_unsnoc (n : nat) (x : Fin n.+1 -> R) : vec_snoc (vec_unsnoc x) = x.
-  Proof. apply path_forall. intros [i | []]; reflexivity. Qed.
 
   Global Instance measurable_vec_snoc (n : nat) : IsMeasurableMap (@vec_snoc n).
   Proof.

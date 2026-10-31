@@ -57,9 +57,9 @@ Section Funext.
   Definition equiv_fun_succ (n : nat) (Y : Type) : (Fin n -> Y) * Y <~> (Fin (S n) -> Y).
   Proof.
     snapply equiv_adjointify.
-    - intros [g y] [i | _]; [exact (g i) | exact y].
+    - exact (fun p => fin_snoc (fst p) (snd p)).
     - intro f. exact (fun i => f (inl i), f (inr tt)).
-    - intro f. apply path_forall. intros [i | []]; reflexivity.
+    - exact fin_snoc_eta.
     - intros [g y]. reflexivity.
   Defined. (* data: its value is computed with *)
 
