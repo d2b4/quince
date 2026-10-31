@@ -1567,6 +1567,32 @@ dio_fun_pow`. `drel_bitle` removes the truncation of `merely (nat_cong
 2 x 1)` by parity (`nat_parity`), so needs no `IsHProp (nat_bitle a
 b)`.
 
+**Split again** (2026-10-31): (e4d3) into (e4d3a), the digit-wise AND
+and orthogonality Diophantine (p. 35:15 says only that the bitwise
+operators come from `≼` and `+`); (e4d3b), sparse ciphers in base `r =
+2^(4q)`, with AND commuting with base-`r` digits at distinct places
+(Appendix C's displayed identity, `xᵢ < r`, `mᵢ < r`, `φ` injective)
+and `+`, `×` on encoded vectors, `×` by `au & (r − 1)u′ = bc & (r −
+1)u′` (Appendix C, equation 40 of Matiyasevich); (e4d3c), `u` and `u′`
+Diophantine by masking `u²` with `w` and `2w` (p. 35:16). Appendix C
+says the source skips how `u` and `u′` are encoded; Matiyasevich
+(1997) spends a quarter of the paper on it, so a session that reaches
+(e4d3c) reads that paper or the authors' Coq library first.
+
+**Landed** (2026-10-31): (e4d3a), as `Combinatorics/BinaryMeet`
+(`nat_meet_fuel`, `nat_meet`, `nat_meet_fuel_stable`,
+`nat_meet_even_even`, `nat_meet_even_odd`, `nat_meet_odd_even`,
+`nat_meet_odd_odd`, `nat_orth_iff`, `nat_meet_split`,
+`nat_meet_orth_add`, `nat_meet_iff`) and `Logic/DioMeet`
+(`drel_bitle_fun`, `drel_orth`, `meet_rel`, `meet_rel_iff`,
+`drel_meet`, `dfun_meet`). `nat_meet a b` peels digits with
+`nat_split` under fuel `a`; the four parity equations are its whole
+API, and every proof after them is `nat_ind_strong` on the first
+argument with `nat_parity` on each number, the even case split at
+`0`. The notes after `\end{document}` hold: `x ⊥ y ↔ x ≼ x + y` is
+`nat_orth_iff`, and `c = a & b` is `nat_meet_iff`. For (e4d3b), `x &
+m` is `nat_meet`, and `nat_meet_orth_add` adds orthogonal parts.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
