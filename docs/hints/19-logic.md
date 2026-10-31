@@ -1124,6 +1124,21 @@ Theorem robinson_essentially_undecidable (ct : CTQ) (T : theory)
   (hQ : forall φ, robinson φ -> T φ) (hcons : tprv T fbot -> Empty)
   (d : form pa_sig 0 -> Bool) : decider (tprv T) d -> Empty.
 
+(* landed 2026-10-31 as Logic/FormDec, Logic/NdCheck, Logic/NdEnum
+   and Logic/RobinsonEnum, row (c2): chk d c Γ φ is a fuelled checker whose
+   code names a rule, the codes of the derivations above it and
+   FormEnum codes of the formulas and term the rule leaves open;
+   semi_decider_ndctheory takes as hypotheses the first N outputs of
+   the theory's enumerator. Row (c3) needs Q consistent: nd is
+   classical, so soundness in nat needs tarski_sound's exploding
+   structures or a negative translation, not plain truth in nat. *)
+Theorem semi_decider_ndctheory (T : form Sg n -> Type) (e : nat -> option (form Sg n))
+  (he : enumerator T e) : semi_decider (fun φ => merely (NdcTheory T φ)) (ndc_semi fe pe T e).
+Theorem robinson_essentially_incomplete_enum (T : theory)
+  (hQ : forall φ, robinson φ -> T φ) (hcons : tprv T fbot -> Empty)
+  (e : nat -> option (form pa_sig 0)) (he : enumerator (fun φ => T φ) e)
+  : hexists (fun φ => fs_independent fneg (tprv T) φ).
+
 (* proposed: Logic/CantorNormalForm *)
 Inductive cnf : Type :=
 | cnf_zero : cnf
