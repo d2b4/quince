@@ -698,6 +698,14 @@ entry when the tool is fixed so that the trap is gone.
   them, `fun _ => @Heyting.himp Bool meet_bool join_bool top_bool
   bot_bool Heyting.isheytingalgebra_bool`, as
   `Logic/PartialSetoidCharacteristic` does.
+- 2026-10-31: in a file over `Logic/PartialSetoid`, a definition that
+  takes `imp0`, `ex0` or `all0` but not `D` (such as `ps_fun_law`)
+  leaves them as unsolved existentials when named from another file:
+  the build reports "Could not find an instance for ?imp0". Give them
+  by name, `(imp0 := imp0) (ex0 := ex0) (all0 := all0)`, as
+  `Logic/PartialSetoidExpPer` does. To fix the objects of `pbpr1` or
+  `pbpr2`, ascribe a type, `(pr2 : hom (prod A B) B)`: their implicit
+  arguments are not named `a` and `b`.
 
 ## Wild categories
 
