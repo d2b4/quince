@@ -70,8 +70,8 @@ Notes on the shape:
   is definable without choice: `Reals/Completeness`'s `completeness`
   returns the least upper bound of `{‖A v‖ : ‖v‖ ≤ 1}` as data, and
   `bounded_const` gives the bound it asks for (merely).
-- `prod_fin` is `LinearAlgebra/PermSum`'s, and `IsMultilinear` and
-  `fupdate` are `Tensor/Multilinear`'s, so the bounded multilinear maps
+- `prod_fin` is `LinearAlgebra/PermSum`'s, and `IsMultilinear` is
+  `Tensor/Multilinear`'s, over `Hierarchy/Update`'s `update`, so the bounded multilinear maps
   refine section 16's multilinear maps.
 
 ## The Fréchet derivative between normed spaces
@@ -571,7 +571,7 @@ Theorem taylor_integral (f : E -> R) (D : forall k : nat, E -> (Fin k -> E) -> R
 
 **Already in Quince.**
 
-- `Tensor/Multilinear` (`IsMultilinear`, `fupdate`, `multilinear_zero`)
+- `Tensor/Multilinear` (`IsMultilinear`, `multilinear_zero`) and `Hierarchy/Update` (`update`)
   `Hierarchy/FinSnoc` (`fin_snoc`, `fin_snoc_eta`) and
   `Tensor/MultilinearExpand` (`fin_snoc_update_last`).
 - `Tensor/ArrayForm.swap_at` exchanges adjacent arguments, but only on

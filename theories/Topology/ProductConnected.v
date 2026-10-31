@@ -25,12 +25,12 @@
     4. Examples
     Layer: Topology.
     Dependencies: Space, Connected, ProductTopology, PiTopology;
-    Hierarchy Operations, Notations, HPropLattice, Subsets; HoTT Basics,
+    Hierarchy Operations, Notations, HPropLattice, Subsets, Update; HoTT Basics,
     Types, Truncations.
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import List Operations Notations HPropLattice Subsets.
+From Quince.Hierarchy Require Import List Operations Notations HPropLattice Subsets Update.
 From Quince.Topology Require Import Space Connected ProductTopology PiTopology.
 
 Local Open Scope hierarchy_scope.
@@ -90,36 +90,11 @@ Section Update.
   Definition pi_subset (S : forall i, X i -> HProp) : (forall i, X i) -> HProp
     := fun f => Build_HProp (forall i, S i (f i)).
 
-  Definition update (f : forall i, X i) (i : I) (a : X i) : forall j, X j
-    := fun j => match dec_paths i j with
-                | inl p => transport X p a
-                | inr _ => f j
-                end.
-
-  Lemma update_same (f : forall i, X i) (i : I) (a : X i) : update f i a i = a.
-  Proof.
-    unfold update. destruct (dec_paths i i) as [p | n]; [| elim (n idpath)].
-    exact (ap (fun q => transport X q a) (path_ishprop p idpath)).
-  Qed.
-
-  Lemma update_cases (f : forall i, X i) (i : I) (a : X i) (j : I)
-    : (update f i a j = f j) + {p : i = j & update f i a j = transport X p a}.
-  Proof.
-    unfold update. destruct (dec_paths i j) as [p | n]; [right; exact (p; idpath) | left].
-    reflexivity.
-  Qed.
-
-  Lemma update_self (f : forall i, X i) (i : I) : update f i (f i) = f.
-  Proof.
-    apply path_forall. intro j.
-    destruct (update_cases f i (f i) j) as [e | [p e]]; [exact e | exact (e @ apD f p)].
-  Qed.
-
   Lemma update_pi_subset (S : forall i, X i -> HProp) (f : forall i, X i)
     (sf : pi_subset S f) (i : I) (a : X i) (sa : S i a)
     : pi_subset S (update f i a).
   Proof.
-    intro j. destruct (update_cases f i a j) as [e | [p e]].
+    intro j. destruct (update_cases X f i a j) as [e | [p e]].
     - exact (transport (S j) e^ (sf j)).
     - destruct p. exact (transport (S i) e^ sa).
   Qed.
@@ -141,7 +116,7 @@ Section Update.
   Proof.
     induction l as [| [j [W oW]] l IH]; [exact tt |].
     refine (_, IH (snd ck) (snd cg)). cbn.
-    destruct (update_cases k i (g i) j) as [e | [p e]].
+    destruct (update_cases X k i (g i) j) as [e | [p e]].
     - exact (transport W e^ (fst ck)).
     - destruct p. exact (transport W e^ (fst cg)).
   Qed.
@@ -152,7 +127,7 @@ Section Update.
   Proof.
     induction l as [| [j [W oW]] l IH]; [exact tt |].
     refine (_, update_keep _ g j l (IH (snd c)) (snd c)). cbn.
-    exact (transport W (update_same _ j (g j))^ (fst c)).
+    exact (transport W (update_same X _ j (g j))^ (fst c)).
   Qed.
 
   Lemma merge_pi_subset (S : forall i, X i -> HProp) (f g : forall i, X i)
@@ -173,7 +148,7 @@ Section Pi.
     `{forall i, Open (X i)} `{forall i, IsTopology (X i)}.
 
   Lemma continuous_update (f : forall i, X i) (i : I)
-    : @IsContinuous (X i) (forall j, X j) _ (open_pi X) (update X f i).
+    : @IsContinuous (X i) (forall j, X j) _ (open_pi X) (update (X := X) f i).
   Proof.
     refine (continuous_pi X _ _). intro j. unfold update. destruct (dec_paths i j) as [p | n].
     - destruct p. exact continuous_idmap.
@@ -189,11 +164,11 @@ Section Pi.
   (** Within a split, changing one coordinate stays on the same side. *)
   Lemma preconnected_update (f : forall i, X i) (sf : pi_subset X S f) (u : U f)
     (i : I) (a : X i) (sa : S i a)
-    : U (update X f i a).
+    : U (update (X := X) f i a).
   Proof.
     pose proof (continuous_update f i) as c.
-    refine (preconnected_in (S i) (cS i) (preimage (update X f i) U)
-              (preimage (update X f i) V) (continuous_preimage U oU)
+    refine (preconnected_in (S i) (cS i) (preimage (update (X := X) f i) U)
+              (preimage (update (X := X) f i) V) (continuous_preimage U oU)
               (continuous_preimage V oV) _ _ (f i) a (sf i) sa _).
     - exact (fun b sb => cov _ (update_pi_subset X S f sf i b sb)).
     - exact (fun b sb => disj _ (update_pi_subset X S f sf i b sb)).
@@ -236,12 +211,6 @@ Proof. exact (n, preconnected_pi X S cS). Qed.
 Example pi_subset_at `{Funext} {I : Type} (X : I -> Type) (S : forall i, X i -> HProp)
   (f : forall i, X i)
   : pi_subset X S f = Build_HProp (forall i, S i (f i))
-  := idpath.
-
-Example update_bool_at : update (fun _ : Bool => nat) (fun _ => 0%nat) true 5%nat true = 5%nat
-  := idpath.
-
-Example update_bool_other : update (fun _ : Bool => nat) (fun _ => 0%nat) true 5%nat false = 0%nat
   := idpath.
 
 Example merge_nil {I : Type} `{DecidablePaths I} (X : I -> Type) `{forall i, Open (X i)}

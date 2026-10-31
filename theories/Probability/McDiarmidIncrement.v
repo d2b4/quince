@@ -31,13 +31,13 @@
     SequenceSigma, SigmaGenerated, MeasurableMap, Borel, SigmaAlgebra;
     Analysis Exp, HoeffdingBound, BoundedOscillation, BoundedDifferences; Numbers Linarith;
     Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Hierarchy
-    Operations, Notations, Orders, RangeSum, Projective; HoTT Basics,
+    Operations, Notations, Orders, RangeSum, Projective, Update; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Projective.
+From Quince.Hierarchy Require Import Operations Notations Orders RangeSum Projective Update.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Exp HoeffdingBound BoundedOscillation BoundedDifferences.
@@ -89,10 +89,10 @@ Section Increment.
     (** [Z_{k+1}] from the past and the [k]-th variable. *)
     Lemma next_sample (x : X) : Z (S k) x = next (first_terms f k x, f k x).
     Proof.
-      unfold doob_next; cbn. apply doob_at_agree. intros j l. unfold sample, seq_update.
-      destruct (dec (j = k)) as [e | e]; [exact (ap (fun i => f i x) e) |].
+      unfold doob_next; cbn. apply doob_at_agree. intros j l. unfold sample, update.
+      destruct (dec_paths k j) as [e | e]; [destruct e; reflexivity |].
       unfold first_terms. rewrite splice_below; [reflexivity |].
-      destruct (equiv_leq_lt_or_eq (leq_pred' l)) as [l' | l']; [exact l' | destruct (e l')].
+      destruct (equiv_leq_lt_or_eq (leq_pred' l)) as [l' | l']; [exact l' | destruct (e l'^)].
     Qed.
 
     Local Instance measurable_next_at (y : nat -> R) : IsMeasurableMap (fun w => next (y, f k w))
@@ -109,7 +109,7 @@ Section Increment.
     Definition increment_at (y : nat -> R) (w : X) : R := next (y, f k w) - doob_at P f g k y.
 
     Example increment_at_def (y : nat -> R) (w : X)
-      : increment_at y w = doob_at P f g (S k) (seq_update y k (f k w)) - doob_at P f g k y
+      : increment_at y w = doob_at P f g (S k) (update y k (f k w)) - doob_at P f g k y
       := idpath.
 
     Local Instance measurable_increment_at (y : nat -> R) : IsMeasurableMap (increment_at y).
@@ -131,9 +131,9 @@ Section Increment.
                 (IsIntegrable0 := integrable_g_splice P f hm n c g mg gn gc _ (S k))
                 (IsIntegrable1 := integrable_g_splice P f hm n c g mg gn gc _ (S k))
                 (IsIntegrable2 := integrable_const _ _) _) _).
-      - intros w. apply gc. intros j q. unfold splice, seq_update.
+      - intros w. apply gc. intros j q. unfold splice, update.
         destruct (dec (j < S k)%nat); [| reflexivity].
-        destruct (dec (j = k)) as [e | _]; [destruct (q e) | reflexivity].
+        destruct (dec_paths k j) as [e | _]; [destruct (q e^) | reflexivity].
       - rewrite (expectation_const P). exact (Rle_refl _).
     Qed.
 
@@ -163,7 +163,7 @@ Section Increment.
     Definition mgf_phi (lam : R) (p : (nat -> R) * R) : R := exp (lam * (next p - EZ)).
 
     Example mgf_phi_at (lam : R) (y : nat -> R) (u : R)
-      : mgf_phi lam (y, u) = exp (lam * (doob_at P f g (S k) (seq_update y k u) - EZ)) := idpath.
+      : mgf_phi lam (y, u) = exp (lam * (doob_at P f g (S k) (update y k u) - EZ)) := idpath.
 
     Local Instance measurable_mgf_phi (lam : R) : IsMeasurableMap (mgf_phi lam)
       := measurable_exp_scal lam (fun p : (nat -> R) * R => next p - EZ).

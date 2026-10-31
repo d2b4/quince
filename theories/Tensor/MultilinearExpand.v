@@ -20,13 +20,13 @@
     Dependencies: Multilinear; LinearAlgebra FunSum, PermSum; Algebra
     FreeModuleRec, FreeModule, IntPower, GroupHom, Module, ModuleHom;
     Combinatorics FiniteSumTypes, FiniteSum, ListSum, FiniteTypes;
-    Hierarchy Operations, Notations, Monoid, Ring, FinSets, FinSnoc; HoTT Basics,
+    Hierarchy Operations, Notations, Monoid, Ring, FinSets, FinSnoc, Update; HoTT Basics,
     Types, Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core.
-From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations Monoid Ring.
+From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations Monoid Ring Update.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
   FiniteSumTypes.
 From Quince.Algebra Require Import GroupHom IntPower Module ModuleHom FreeModule FreeModuleRec.
@@ -60,27 +60,27 @@ Section Join.
   Context `{Funext} {V : Type}.
 
   Lemma fin_snoc_update_last {k : nat} (w : Fin k -> V) (x x0 : V)
-    : fin_snoc w x = fupdate (M := fun _ => V) (fin_snoc w x0) (inr tt) x.
+    : fin_snoc w x = update (X := fun _ => V) (fin_snoc w x0) (inr tt) x.
   Proof.
     apply path_forall. intros [i | []].
-    - rewrite (fupdate_other (fun _ => V) (fin_snoc w x0) (fin_last : Fin k.+1) (inl i) x
+    - rewrite (update_other (fun _ => V) (fin_snoc w x0) (fin_last : Fin k.+1) (inl i) x
                  (fun p => inl_ne_inr _ _ p^)).
       reflexivity.
-    - exact (fupdate_same (fun _ => V) (fin_snoc w x0) (fin_last : Fin k.+1) x)^.
+    - exact (update_same (fun _ => V) (fin_snoc w x0) (fin_last : Fin k.+1) x)^.
   Qed.
 
   Lemma fin_snoc_update_init {k : nat} (w : Fin k -> V) (i : Fin k) (y x : V)
-    : fin_snoc (fupdate (M := fun _ => V) w i y) x = fupdate (M := fun _ => V) (fin_snoc w x) (inl i) y.
+    : fin_snoc (update (X := fun _ => V) w i y) x = update (X := fun _ => V) (fin_snoc w x) (inl i) y.
   Proof.
     apply path_forall. intros [j | []].
-    - change (fupdate (M := fun _ => V) w i y j
-              = fupdate (M := fun _ => V) (fin_snoc w x) (inl i : Fin k.+1) y (inl j)).
+    - change (update (X := fun _ => V) w i y j
+              = update (X := fun _ => V) (fin_snoc w x) (inl i : Fin k.+1) y (inl j)).
       destruct (dec_paths i j) as [p | q].
-      + destruct p. rewrite !fupdate_same. reflexivity.
-      + rewrite (fupdate_other _ w i j y q), (fupdate_other (fun _ => V) (fin_snoc w x) (inl i : Fin k.+1)
+      + destruct p. rewrite !update_same. reflexivity.
+      + rewrite (update_other _ w i j y q), (update_other (fun _ => V) (fin_snoc w x) (inl i : Fin k.+1)
                                                 (inl j) y (fun p => q (path_sum_inl _ p))).
         reflexivity.
-    - exact (fupdate_other (fun _ => V) (fin_snoc w x) (inl i : Fin k.+1) fin_last y (inl_ne_inr _ _))^.
+    - exact (update_other (fun _ => V) (fin_snoc w x) (inl i : Fin k.+1) fin_last y (inl_ne_inr _ _))^.
   Qed.
 
 End Join.

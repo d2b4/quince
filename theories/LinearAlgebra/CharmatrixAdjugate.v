@@ -29,12 +29,12 @@
     RingHom, Polynomial, PolyRing, PolyDegree, PolyRoots, CRingTactic;
     Combinatorics ListSum, FiniteSum, FiniteSumRing, SimpleGraph,
     FinSubsets, FiniteTypes; Hierarchy Operations, Notations, Monoid,
-    Ring, FinSets; HoTT Basics, Types, Spaces.Nat.
+    Ring, FinSets, Update; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring Update.
 From Quince.Combinatorics Require Import FiniteTypes ListSum FiniteSum
   FiniteSumRing SimpleGraph FinSubsets.
 From Quince.Algebra Require Import SymmetricGroup Sign Module FreeModule Matrix RingHom Polynomial
@@ -80,8 +80,8 @@ Section CharmatrixAdjugate.
   Theorem deg_lt_adjugate_charmatrix {n : nat} (A : matrix (R := R) n n) (i j : Fin n)
     : deg_lt (adjugate (charmatrix A) i j) (S n).
   Proof.
-    apply deg_lt_det_linear. intros k l. unfold update_row.
-    destruct (dec_paths k j); [apply deg_lt_kronecker_poly | apply deg_lt_charmatrix].
+    apply deg_lt_det_linear. intros k l. unfold update_row, update.
+    destruct (dec_paths j k) as [p | _]; [destruct p |]; [apply deg_lt_kronecker_poly | apply deg_lt_charmatrix].
   Qed.
 
   (** * 2. The coefficient matrices *)

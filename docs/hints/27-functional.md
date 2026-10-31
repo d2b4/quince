@@ -400,7 +400,7 @@ Theorem isboundedlinear_finite_dim (A : V -> W) `{!IsModuleHom (R := R) A}
 
 **Already in Quince.**
 
-- `Tensor/Multilinear`: `IsMultilinear`, `fupdate`, `multilinear_zero`;
+- `Tensor/Multilinear`: `IsMultilinear`, `multilinear_zero`, over `Hierarchy/Update`'s `update`;
   `Hierarchy/FinSnoc`: `fin_snoc`, `fin_snoc_eta`;
   `LinearAlgebra/PermSum.prod_fin`.
 - `Topology/EuclideanCompact.heine_borel_euclid` (under `Funext` and

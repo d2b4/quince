@@ -18,64 +18,30 @@
     [Function.update]) read for the statement shapes.
 
     Contents:
-    1. Updating one coordinate
-    2. Multilinear maps
-    3. Two coordinates: bilinear maps
-    4. Examples
+    1. Multilinear maps
+    2. Two coordinates: bilinear maps
+    3. Examples
 
     Layer: Tensor.
     Dependencies: Algebra Bilinear, ModuleHom, Module; Hierarchy
-    Operations, Notations, Monoid, Ring, FinSets; HoTT Basics, Types.
+    Operations, Notations, Monoid, Ring, FinSets, Update; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring Update.
 From Quince.Algebra Require Import Module ModuleHom Bilinear.
 
 Local Open Scope hierarchy_scope.
 
-(** * 1. Updating one coordinate *)
-
-Section Update.
-
-  Context {n : nat} (M : Fin n -> Type).
-
-  Definition fupdate (v : forall i, M i) (i : Fin n) (x : M i) : forall j, M j
-    := fun j => match dec_paths i j with inl p => transport M p x | inr _ => v j end.
-
-  Lemma fupdate_same (v : forall i, M i) (i : Fin n) (x : M i) : fupdate v i x i = x.
-  Proof.
-    unfold fupdate. destruct (dec_paths i i) as [p | q].
-    - exact (ap (fun p => transport M p x) (path_ishprop p idpath)).
-    - exact (Empty_rec (q idpath)).
-  Qed.
-
-  Lemma fupdate_other (v : forall i, M i) (i j : Fin n) (x : M i) (q : i <> j) : fupdate v i x j = v j.
-  Proof.
-    unfold fupdate. destruct (dec_paths i j) as [p | q'].
-    - exact (Empty_rec (q p)).
-    - reflexivity.
-  Qed.
-
-  Lemma fupdate_eta `{Funext} (v : forall i, M i) (i : Fin n) : fupdate v i (v i) = v.
-  Proof.
-    apply path_forall. intros j. unfold fupdate. destruct (dec_paths i j) as [p | q].
-    - destruct p. reflexivity.
-    - reflexivity.
-  Qed.
-End Update.
-
-Arguments fupdate {n M} v i x j.
-
-(** * 2. Multilinear maps *)
+(** * 1. Multilinear maps *)
 
 Class IsMultilinear {R : Type} {n : nat} {M : Fin n -> Type} `{forall i, Plus (M i)}
   `{forall i, Scalar R (M i)} {P : Type} `{Plus P, Scalar R P} (f : (forall i, M i) -> P) := {
   multilinear_plus : forall (v : forall i, M i) (i : Fin n) (x y : M i),
-      f (fupdate v i (x + y)) = f (fupdate v i x) + f (fupdate v i y) ;
+      f (update v i (x + y)) = f (update v i x) + f (update v i y) ;
   multilinear_scalar : forall (v : forall i, M i) (i : Fin n) (r : R) (x : M i),
-      f (fupdate v i (scalar r x)) = scalar r (f (fupdate v i x)) }.
+      f (update v i (scalar r x)) = scalar r (f (update v i x)) }.
 
 Section Multilinear.
 
@@ -87,15 +53,15 @@ Section Multilinear.
 
   (** In each coordinate, the others fixed, a multilinear map is a homomorphism. *)
   Global Instance ismodulehom_multilinear (v : forall i, M i) (i : Fin n)
-    : IsModuleHom (R := R) (fun x : M i => f (fupdate v i x)).
+    : IsModuleHom (R := R) (fun x : M i => f (update v i x)).
   Proof.
     constructor; [exact (multilinear_plus v i) | exact (fun r x => multilinear_scalar v i r x)].
   Qed.
 
   Theorem multilinear_zero `{Funext} (v : forall i, M i) (i : Fin n) (h : v i = 0) : f v = 0.
   Proof.
-    refine (ap f (fupdate_eta M v i)^ @ _). rewrite h.
-    exact (modulehom_zero (R := R) (fun x : M i => f (fupdate v i x))).
+    refine (ap f (update_self M v i)^ @ _). rewrite h.
+    exact (modulehom_zero (R := R) (fun x : M i => f (update v i x))).
   Qed.
 
   Global Instance ismultilinear_compose {L : Type} `{Plus L, Scalar R L} (g : P -> L)
@@ -107,7 +73,7 @@ Section Multilinear.
   Qed.
 End Multilinear.
 
-(** * 3. Two coordinates: bilinear maps *)
+(** * 2. Two coordinates: bilinear maps *)
 
 (** [Fin 2] is [(Empty + Unit) + Unit]; its first element [inl (inr tt)]
     carries [M], its last [inr tt] carries [N]. *)
@@ -165,7 +131,7 @@ Section FinTwo.
 
 End FinTwo.
 
-(** * 4. Examples *)
+(** * 3. Examples *)
 
 Section Examples.
 
@@ -177,15 +143,15 @@ Section Examples.
   Global Instance ismultilinear_fin_one (g : M (inr tt) -> P) `{!IsModuleHom (R := R) g}
     : IsMultilinear (R := R) (fun v => g (v (inr tt))).
   Proof.
-    constructor; intros v [[] | []]; intros; rewrite !fupdate_same.
+    constructor; intros v [[] | []]; intros; rewrite !update_same.
     - exact (modulehom_plus g _ _).
     - exact (modulehom_scalar g _ _).
   Qed.
 
-  Example fupdate_at (v : forall i, M i) (i j : Fin 1) (x : M i)
-    : fupdate v i x j = match dec_paths i j with inl p => transport M p x | inr _ => v j end
+  Example update_fin_at (v : forall i, M i) (i j : Fin 1) (x : M i)
+    : update v i x j = match dec_paths i j with inl p => transport M p x | inr _ => v j end
     := idpath.
 
-  Example fupdate_fin_one (v : forall i, M i) (x : M (inr tt)) : fupdate v (inr tt) x (inr tt) = x
-    := fupdate_same M v (inr tt) x.
+  Example update_fin_one (v : forall i, M i) (x : M (inr tt)) : update v (inr tt) x (inr tt) = x
+    := update_same M v (inr tt) x.
 End Examples.

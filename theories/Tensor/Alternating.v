@@ -24,13 +24,13 @@
     Dependencies: Multilinear; LinearAlgebra Determinant, PermSum;
     Algebra Transpositions, SubgroupGenerated, Subgroup, SymmetricGroup,
     Sign, Matrix, FreeModule, Module; Hierarchy Operations, Notations,
-    Monoid, Ring, FinSets; HoTT Basics, Types.
+    Monoid, Ring, FinSets, Update; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets Operations Notations Monoid
-  Group Ring.
+  Group Ring Update.
 From Quince.Algebra Require Import Module SymmetricGroup Sign Subgroup SubgroupGenerated Transpositions
   FreeModule Matrix.
 From Quince.LinearAlgebra Require Import PermSum Determinant.
@@ -55,29 +55,20 @@ Section Alternating.
 
   (** * 2. Exchanging two entries *)
 
-  Lemma fupdate_comm (v : Fin n -> M) (a b : Fin n) (nab : a <> b) (x y : M)
-    : fupdate (M := fun _ => M) (fupdate (M := fun _ => M) v a x) b y
-      = fupdate (M := fun _ => M) (fupdate (M := fun _ => M) v b y) a x.
-  Proof.
-    apply path_forall. intro j. unfold fupdate.
-    destruct (dec_paths b j) as [p | nb], (dec_paths a j) as [q | na]; try reflexivity.
-    destruct p, q. exact (Empty_rec (nab idpath)).
-  Qed.
-
   (** [v] with its entries at [a] and [b] replaced by [x] and [y]. *)
   Local Notation upd2 v a b x y
-    := (fupdate (M := fun _ => M) (fupdate (M := fun _ => M) v a x) b y).
+    := (update (X := fun _ => M) (update (X := fun _ => M) v a x) b y).
 
   Lemma upd2_eta (v : Fin n -> M) (a b : Fin n) : upd2 v a b (v a) (v b) = v.
-  Proof. rewrite (fupdate_eta (fun _ => M) v a). exact (fupdate_eta (fun _ => M) v b). Qed.
+  Proof. rewrite (update_self (fun _ => M) v a). exact (update_self (fun _ => M) v b). Qed.
 
   Lemma upd2_swap (v : Fin n -> M) (a b : Fin n) : upd2 v a b (v b) (v a) = fun i => v (swap a b i).
   Proof.
     apply path_forall. intro j. destruct (dec_paths b j) as [p | nb].
-    - destruct p. rewrite fupdate_same, swap_r. reflexivity.
-    - rewrite (fupdate_other _ _ b j _ nb). destruct (dec_paths a j) as [q | na].
-      + destruct q. rewrite fupdate_same, swap_l. reflexivity.
-      + rewrite (fupdate_other _ _ a j _ na), (swap_other a b j (fun p => na p^) (fun p => nb p^)).
+    - destruct p. rewrite update_same, swap_r. reflexivity.
+    - rewrite (update_other _ _ b j _ nb). destruct (dec_paths a j) as [q | na].
+      + destruct q. rewrite update_same, swap_l. reflexivity.
+      + rewrite (update_other _ _ a j _ na), (swap_other a b j (fun p => na p^) (fun p => nb p^)).
         reflexivity.
   Qed.
 
@@ -85,7 +76,7 @@ Section Alternating.
     : f (upd2 v a b x x) = 0.
   Proof.
     apply (alternating_eq f _ a b nab).
-    rewrite (fupdate_other _ _ b a _ (fun p => nab p^)), !fupdate_same. reflexivity.
+    rewrite (update_other _ _ b a _ (fun p => nab p^)), !update_same. reflexivity.
   Qed.
 
   (** Bilinear in the two entries and zero on the diagonal. *)
@@ -93,7 +84,7 @@ Section Alternating.
     : f (upd2 v a b x y) + f (upd2 v a b y x) = 0.
   Proof.
     pose proof (alternating_upd2_diag v a b nab (x + y)) as z.
-    rewrite (fupdate_comm _ a b nab), (multilinear_plus _ a x y), <- !(fupdate_comm _ a b nab),
+    rewrite (update_comm _ _ a b nab), (multilinear_plus _ a x y), <- !(update_comm _ _ a b nab),
       !(multilinear_plus _ b), !(alternating_upd2_diag v a b nab) in z.
     rewrite (monoid_unit_l (op := plus) (unit := zero)), (monoid_unit_r (op := plus) (unit := zero)) in z.
     exact z.
@@ -163,12 +154,12 @@ Section Determinant.
   Proof.
     constructor.
     - intros v i x y. refine (det_row_plus _ _ _ i _ _ _).
-      + intro j. rewrite !fupdate_same. reflexivity.
-      + intros k nk. rewrite !(fupdate_other _ _ i k _ (fun p => nk p^)). reflexivity.
-      + intros k nk. rewrite !(fupdate_other _ _ i k _ (fun p => nk p^)). reflexivity.
+      + intro j. rewrite !update_same. reflexivity.
+      + intros k nk. rewrite !(update_other _ _ i k _ (fun p => nk p^)). reflexivity.
+      + intros k nk. rewrite !(update_other _ _ i k _ (fun p => nk p^)). reflexivity.
     - intros v i r x. refine (det_row_scale _ _ i r _ _).
-      + intro j. rewrite !fupdate_same. reflexivity.
-      + intros k nk. rewrite !(fupdate_other _ _ i k _ (fun p => nk p^)). reflexivity.
+      + intro j. rewrite !update_same. reflexivity.
+      + intros k nk. rewrite !(update_other _ _ i k _ (fun p => nk p^)). reflexivity.
   Qed.
 
   Global Instance isalternating_det : IsAlternating (det (R := R) (n := n)).

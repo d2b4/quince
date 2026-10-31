@@ -587,7 +587,7 @@ Theorem pullback_ext_deriv {n m k : nat} (U : fvec (R := R) n -> HProp) (oU : Is
 
 **Already in Quince.**
 
-- `Tensor/Multilinear`: `IsMultilinear`, `fupdate`, `multilinear_zero`;
+- `Tensor/Multilinear`: `IsMultilinear`, `multilinear_zero`, over `Hierarchy/Update`'s `update`;
   `Tensor/Alternating`: `IsAlternating`, `alternating_swap`,
   `alternating_perm`; `Tensor/AlternatingDet.alternating_det` (a top
   form at a point is `det` times its value at the basis: Sjamaar's

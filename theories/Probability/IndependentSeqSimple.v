@@ -26,14 +26,14 @@
     MeasurableReal, MeasurableMap, Borel, SigmaAlgebra, ExtendedReal;
     Analysis InfiniteProduct; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs, AbsTriangle; Hierarchy Operations, Notations,
-    Orders, HPropLattice, Subsets, RangeSum, List; HoTT Basics, Types,
+    Orders, HPropLattice, Subsets, RangeSum, List, Update; HoTT Basics, Types,
     ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Operations Notations Orders
-  HPropLattice Subsets RangeSum.
+  HPropLattice Subsets RangeSum Update.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle.
 From Quince.Analysis Require Import InfiniteProduct.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel ExtendedReal MeasurableReal
@@ -194,11 +194,11 @@ Section SeqSimple.
       { intros k l ne. destruct (dec (n < k)%nat) as [q | q]; [exact q |].
         destruct (ne (leq_antisym (fst leq_iff_not_gt q) l)). }
       destruct mL as [mB mL].
-      set (phi1 := seq_update phi n (rind B)). set (phi2 := seq_update phi n (srep_rvalue L)).
-      assert (e1 : phi1 n = rind B) by exact (update_eq phi n _).
-      assert (e2 : phi2 n = srep_rvalue L) by exact (update_eq phi n _).
-      assert (o1 : forall k, k <> n -> phi1 k = phi k) by (intros k ne; exact (update_ne phi n k _ ne)).
-      assert (o2 : forall k, k <> n -> phi2 k = phi k) by (intros k ne; exact (update_ne phi n k _ ne)).
+      set (phi1 := update phi n (rind B)). set (phi2 := update phi n (srep_rvalue L)).
+      assert (e1 : phi1 n = rind B) by exact (update_same _ phi n _).
+      assert (e2 : phi2 n = srep_rvalue L) by exact (update_same _ phi n _).
+      assert (o1 : forall k, k <> n -> phi1 k = phi k) by (intros k ne; exact (update_other _ phi n k _ (fun p => ne p^))).
+      assert (o2 : forall k, k <> n -> phi2 k = phi k) by (intros k ne; exact (update_other _ phi n k _ (fun p => ne p^))).
       assert (hn : forall y, phi n y = c.1 * phi1 n y + 1 * phi2 n y).
       { intros y. rewrite e1, e2, eL. cbn [srep_rvalue]. ring_paths. }
       assert (hs1 : forall k, (k < N)%nat -> IsSrep (phi1 k)).

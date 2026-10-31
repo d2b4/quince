@@ -47,7 +47,7 @@
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations BoundedLattice HPropLattice Subsets RangeSum
-  Projective.
+  Projective Update.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable
   FiniteMeasure PiLambda SigmaGenerated MeasureUnique.
@@ -139,14 +139,14 @@ Section Selection.
     : P (U ⊓ preimage (f j) B) = P (preimage (f j) B) * P U.
   Proof.
     destruct b as [A [mA e]].
-    set (A' := seq_update A j B).
+    set (A' := update A j B).
     assert (mA' : forall k, is_measurable (A' k)).
-    { intros k. unfold A', seq_update. destruct (dec (k = j)); [exact mB | exact (mA k)]. }
+    { intros k. unfold A', update. destruct (dec_paths j k) as [q | _]; [destruct q; exact mB | exact (mA k)]. }
     assert (lj : (j < n + S j)%nat) by exact (leq_add_l (S j) n).
     assert (agree : forall k, (k < n + S j)%nat -> sel_drop (sel_with s n j) j k = true
                     -> preimage (f k) (A' k) = preimage (f k) (A k)).
-    { intros k _ t. unfold A'. rewrite update_ne; [reflexivity |].
-      intros q. rewrite q in t. unfold sel_drop in t.
+    { intros k _ t. unfold A'. rewrite update_other; [reflexivity |].
+      intros q. rewrite <- q in t. unfold sel_drop in t.
       destruct (dec (j = j)) as [_ | c]; [exact (false_ne_true t) | exact (c idpath)]. }
     pose proof (hi A' mA' (sel_with s n j) (n + S j)%nat) as M1.
     pose proof (hi A mA (sel_drop (sel_with s n j) j) (n + S j)%nat) as M0.
@@ -157,7 +157,7 @@ Section Selection.
                (fun k l t => ap P (agree k l t))) in M1.
     rewrite <- M0 in M1.
     rewrite (sel_with_drop _ s n j _ hj (leq_add_r n (S j))), <- e in M1.
-    unfold A' in M1. rewrite update_eq in M1.
+    unfold A' in M1. rewrite update_same in M1.
     rewrite M1. apply Rmult_comm.
   Qed.
 
@@ -185,14 +185,14 @@ Section Selection.
     : @IsMeasurableMap X R (measurable_generated (select_event f s n)) _ (f k).
   Proof.
     intros A mA. apply generated_base.
-    set (A' := seq_update (fun _ : nat => ⊤) k A).
+    set (A' := update (fun _ : nat => ⊤) k A).
     refine (A'; (_, _)).
-    - intros j. unfold A', seq_update. destruct (dec (j = k)); [exact mA | exact measurable_top].
+    - intros j. unfold A', update. destruct (dec_paths k j) as [q | _]; [destruct q; exact mA | exact measurable_top].
     - apply path_subset; intros x a.
-      + apply (snd (sel_inter_iff _ _ n x)). intros j _ _. unfold A', seq_update.
-        destruct (dec (j = k)) as [q | q]; [destruct q; exact a | exact tt].
+      + apply (snd (sel_inter_iff _ _ n x)). intros j _ _. unfold A', update.
+        destruct (dec_paths k j) as [q | q]; [destruct q; exact a | exact tt].
       + pose proof (fst (sel_inter_iff _ _ n x) a k lk sk) as w. cbn in w.
-        unfold A' in w. rewrite update_eq in w. exact w.
+        unfold A' in w. rewrite update_same in w. exact w.
   Qed.
 
 End Selection.

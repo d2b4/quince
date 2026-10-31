@@ -25,13 +25,13 @@
 
     Layer: LinearAlgebra.
     Dependencies: Determinant; Algebra FreeModule, Matrix; Combinatorics
-    ListSum; Hierarchy Operations, Notations, Monoid, Ring, FinSets;
+    ListSum; Hierarchy Operations, Notations, Monoid, Ring, FinSets, Update;
     HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring Update.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import FreeModule Matrix.
 From Quince.LinearAlgebra Require Import Determinant.
@@ -46,20 +46,18 @@ Section Adjugate.
 
   Definition update_row {n : nat} (A : matrix (R := R) n n) (r : Fin n) (v : Fin n -> R)
     : matrix (R := R) n n
-    := fun i => match dec_paths i r with inl _ => v | inr _ => A i end.
+    := update A r v.
 
   Lemma update_row_at {n : nat} (A : matrix (R := R) n n) (r : Fin n) (v : Fin n -> R)
     : update_row A r v r = v.
-  Proof. unfold update_row. destruct (dec_paths r r) as [_ | ne]; [reflexivity | elim (ne idpath)]. Qed.
+  Proof. exact (update_same _ A r v). Qed.
 
   Lemma update_row_other {n : nat} (A : matrix (R := R) n n) (r : Fin n) (v : Fin n -> R)
     (i : Fin n) (q : i <> r) : update_row A r v i = A i.
-  Proof. unfold update_row. destruct (dec_paths i r) as [e | _]; [elim (q e) | reflexivity]. Qed.
+  Proof. exact (update_other _ A r i v (fun e => q e^)). Qed.
 
   Lemma update_row_self {n : nat} (A : matrix (R := R) n n) (r : Fin n) : update_row A r (A r) = A.
-  Proof.
-    funext i. unfold update_row. destruct (dec_paths i r) as [e | _]; [exact (ap A e^) | reflexivity].
-  Qed.
+  Proof. exact (update_self _ A r). Qed.
 
   Theorem det_update_row_sum {n : nat} (A : matrix (R := R) n n) (r : Fin n) (m : nat)
     (f : Fin m -> Fin n -> R)

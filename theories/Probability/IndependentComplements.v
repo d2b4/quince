@@ -20,22 +20,18 @@
     Dependencies: Independence, FiniteSelection, ProbabilityMeasure;
     Measure SigmaAlgebra, FiniteMeasure, MeasureMonotone; Reals
     Axioms, Ring; Hierarchy Operations, Notations, BoundedLattice,
-    HPropLattice, Subsets; HoTT Basics, Types, Universes.TruncType,
+    HPropLattice, Subsets, Update; HoTT Basics, Types, Universes.TruncType,
     ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Universes.TruncType ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations BoundedLattice HPropLattice Subsets.
+From Quince.Hierarchy Require Import Operations Notations BoundedLattice HPropLattice Subsets Update.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Measure Require Import SigmaAlgebra FiniteMeasure MeasureMonotone.
 From Quince.Probability Require Import FiniteSelection ProbabilityMeasure Independence.
 
 Local Open Scope hierarchy_scope.
-
-(** The sequence [U] with [U k] replaced by [V]. *)
-Definition seq_update {A : Type} (U : nat -> A) (k : nat) (V : A) : nat -> A
-  := fun m => match dec (m = k) with inl _ => V | inr _ => U m end.
 
 (** The events [U 0, ..., U n], intersected, and the product of [p 0, ..., p n]. *)
 Fixpoint inter_upto {X : Type} (U : nat -> X -> HProp) (n : nat) : X -> HProp
@@ -43,8 +39,6 @@ Fixpoint inter_upto {X : Type} (U : nat -> X -> HProp) (n : nat) : X -> HProp
 
 Fixpoint prod_upto (p : nat -> R) (n : nat) : R
   := match n with O => p 0%nat | S n' => prod_upto p n' * p (S n') end.
-
-Example seq_update_at {A : Type} (U : nat -> A) (V : A) : seq_update U 2 V 2 = V := idpath.
 
 Example inter_upto_one {X : Type} (U : nat -> X -> HProp)
   : inter_upto U 1 = U 0%nat ⊓ U 1%nat := idpath.
@@ -97,13 +91,6 @@ Section Complements.
 
   (** * 2. Complements *)
 
-  Lemma update_eq {A : Type} (U : nat -> A) (k : nat) (V : A) : seq_update U k V k = V.
-  Proof. unfold seq_update. destruct (dec (k = k)) as [_ | n]; [reflexivity | destruct (n idpath)]. Qed.
-
-  Lemma update_ne {A : Type} (U : nat -> A) (k m : nat) (V : A) (ne : m <> k)
-    : seq_update U k V m = U m.
-  Proof. unfold seq_update. destruct (dec (m = k)) as [e | _]; [destruct (ne e) | reflexivity]. Qed.
-
   Lemma mutual_congr (U V : nat -> X -> HProp) (e : forall k, U k = V k)
     (h : MutuallyIndependent P U)
     : MutuallyIndependent P V.
@@ -111,15 +98,15 @@ Section Complements.
 
   Theorem mutual_update_compl (U : nat -> X -> HProp) (mU : forall k, is_measurable (U k))
     (h : MutuallyIndependent P U) (k : nat)
-    : MutuallyIndependent P (seq_update U k (complement (U k))).
+    : MutuallyIndependent P (update U k (complement (U k))).
   Proof.
-    intros s N. set (U' := seq_update U k (complement (U k))).
+    intros s N. set (U' := update U k (complement (U k))).
     (* a selection without [k] sees [U] *)
     assert (bad : (forall m, (m < N)%nat -> s m = true -> m <> k)
                   -> P (sel_inter U' s N) = sel_prod (fun j => P (U' j)) s N).
     { intro nk.
       assert (c : forall m, (m < N)%nat -> s m = true -> U m = U' m)
-        by (intros m l e; exact (update_ne U k m _ (nk m l e))^).
+        by (intros m l e; exact (update_other _ U k m _ (fun p => nk m l e p^))^).
       rewrite <- (sel_inter_congr U U' s N c),
         <- (sel_prod_congr _ _ s N (fun m l e => ap P (c m l e))).
       exact (h s N). }
@@ -128,13 +115,13 @@ Section Complements.
     2: exact (bad (fun m l e p => nsk (transport (fun w => s w = true) p e))).
     (* otherwise [P (A ⊓ U kᶜ) = P A - P (A ⊓ U k)] with [A] the rest of the selection *)
     assert (d : forall m, (m < N)%nat -> sel_drop s k m = true -> U m = U' m).
-    { intros m _ e. refine (update_ne U k m _ _)^. intro p. destruct p^.
+    { intros m _ e. refine (update_other _ U k m _ _)^. intro p. destruct p.
       unfold sel_drop in e.
       destruct (dec (k = k)) as [_ | n]; [destruct (false_ne_true e) | destruct (n idpath)]. }
     rewrite (sel_inter_drop U' s k N sk lt), (sel_prod_drop _ s k N sk lt).
     rewrite <- (sel_inter_congr U U' _ N d),
       <- (sel_prod_congr _ _ _ N (fun m l e => ap P (d m l e))).
-    unfold U'. rewrite update_eq.
+    unfold U'. rewrite update_same.
     pose proof (measurable_sel_inter U mU (sel_drop s k) N) as mA.
     set (A := sel_inter U (sel_drop s k) N) in *.
     pose proof (measure_split P (U k) A (mU k) mA) as sp.
@@ -160,10 +147,10 @@ Section Complements.
         destruct (dec (j < 0)%nat) as [l | _]; [destruct (not_lt_zero_r _ l) | reflexivity].
       - refine (mutual_congr _ _ (fun j => _) (mutual_update_compl (C M) (mC M) IH M)).
         destruct (dec (j = M)) as [p | ne].
-        + destruct p^. rewrite update_eq. unfold C.
+        + destruct p^. rewrite update_same. unfold C.
           destruct (dec (M < M)%nat) as [l | _]; [destruct (lt_irrefl _ l) |].
           destruct (dec (M < M.+1)%nat) as [_ | n]; [reflexivity | destruct (n (leq_refl _))].
-        + rewrite (update_ne _ M j _ ne). unfold C.
+        + rewrite (update_other _ _ M j _ (fun p => ne p^)). unfold C.
           destruct (dec (j < M)%nat) as [l | nl]; destruct (dec (j < M.+1)%nat) as [l' | nl'].
           * reflexivity.
           * destruct (nl' (leq_succ_r l)).

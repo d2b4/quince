@@ -17,13 +17,13 @@
 
     Layer: LinearAlgebra.
     Dependencies: Determinant, Adjugate, RowSwitch, ClearColumn; Algebra
-    SymmetricGroup, FreeModule, Matrix, CRingTactic; Hierarchy FinSets,
+    SymmetricGroup, FreeModule, Matrix, CRingTactic; Hierarchy FinSets, Update,
     Operations, Notations, Monoid, Ring; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring.
+From Quince.Hierarchy Require Import FinSets Operations Notations Monoid Ring Update.
 From Quince.Algebra Require Import SymmetricGroup FreeModule Matrix CRingTactic.
 From Quince.LinearAlgebra Require Import Determinant Adjugate RowSwitch ClearColumn.
 
@@ -52,10 +52,10 @@ Section ElementaryDet.
     2: { intros i q. exact (update_row_other _ k _ i q). }
     rewrite det_identity.
     assert (z : det (update_row (identity_matrix n) k w) = 0).
-    { refine ((det_transpose _)^ @ det_zero_row _ k _). intros j. unfold update_row.
-      destruct (dec_paths j k) as [p | q].
-      - destruct p. unfold w. rewrite kronecker_refl. cring_paths.
-      - exact (kronecker_neq n j k q). }
+    { refine ((det_transpose _)^ @ det_zero_row _ k _). intros j. unfold update_row, update.
+      destruct (dec_paths k j) as [p | q].
+      - rewrite transport_const. unfold w. rewrite kronecker_refl. cring_paths.
+      - exact (kronecker_neq n j k (fun p => q p^)). }
     rewrite z. cring_paths.
   Qed.
 

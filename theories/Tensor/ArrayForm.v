@@ -26,13 +26,13 @@
     Dependencies: MultilinearExpand, Multilinear, TensorArray, Shape;
     Algebra CRingTactic, CRingNormal, FreeModule, Module; Combinatorics
     ListSum, FiniteSum, FiniteSumRing; Hierarchy Operations, Notations,
-    Monoid, Ring, List, FinSets, FinSnoc; HoTT Basics, Types, Spaces.Nat.Core.
+    Monoid, Ring, List, FinSets, FinSnoc, Update; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List FinSets FinSnoc Operations Notations Monoid
-  Ring.
+  Ring Update.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.Algebra Require Import CRingNormal CRingTactic Module FreeModule.
 From Quince.Tensor Require Import Shape TensorArray Multilinear MultilinearExpand.
@@ -97,29 +97,29 @@ Section ArrayForm.
     - intros v [].
     - intros v [].
     - assert (hp : forall (w : Fin k -> V) z l x y,
-          array_form k.+1 A (fupdate (fin_snoc w z) l (x + y))
-          = array_form k.+1 A (fupdate (fin_snoc w z) l x) + array_form k.+1 A (fupdate (fin_snoc w z) l y)).
+          array_form k.+1 A (update (fin_snoc w z) l (x + y))
+          = array_form k.+1 A (update (fin_snoc w z) l x) + array_form k.+1 A (update (fin_snoc w z) l y)).
       { intros w z [l | []] x y.
         - rewrite <- !fin_snoc_update_init.
           refine (_ @ sum_fin_plus n _ _). apply sum_fin_ext; intro i.
-          change (z i * array_form k (fun a => A (i, a)) (fupdate w l (x + y))
-                  = z i * array_form k (fun a => A (i, a)) (fupdate w l x)
-                    + z i * array_form k (fun a => A (i, a)) (fupdate w l y)).
+          change (z i * array_form k (fun a => A (i, a)) (update w l (x + y))
+                  = z i * array_form k (fun a => A (i, a)) (update w l x)
+                    + z i * array_form k (fun a => A (i, a)) (update w l y)).
           rewrite (multilinear_plus (f := array_form k (fun a => A (i, a))) w l x y).
           cring_paths.
         - rewrite <- !fin_snoc_update_last. exact (array_form_last_plus k A w x y). }
       intros v l x y. rewrite <- (fin_snoc_eta v). apply hp.
     - assert (hs : forall (w : Fin k -> V) z l r x,
-          array_form k.+1 A (fupdate (fin_snoc w z) l (scalar r x))
-          = r * array_form k.+1 A (fupdate (fin_snoc w z) l x)).
+          array_form k.+1 A (update (fin_snoc w z) l (scalar r x))
+          = r * array_form k.+1 A (update (fin_snoc w z) l x)).
       { intros w z [l | []] r x.
         - rewrite <- !fin_snoc_update_init.
           refine (_ @ (sum_fin_mult_l r n _)^). apply sum_fin_ext; intro i.
-          change (z i * array_form k (fun a => A (i, a)) (fupdate w l (scalar r x))
-                  = r * (z i * array_form k (fun a => A (i, a)) (fupdate w l x))).
+          change (z i * array_form k (fun a => A (i, a)) (update w l (scalar r x))
+                  = r * (z i * array_form k (fun a => A (i, a)) (update w l x))).
           rewrite (multilinear_scalar (f := array_form k (fun a => A (i, a))) w l r x).
-          change (z i * (r * array_form k (fun a => A (i, a)) (fupdate w l x))
-                  = r * (z i * array_form k (fun a => A (i, a)) (fupdate w l x))).
+          change (z i * (r * array_form k (fun a => A (i, a)) (update w l x))
+                  = r * (z i * array_form k (fun a => A (i, a)) (update w l x))).
           cring_paths.
         - rewrite <- !fin_snoc_update_last. exact (array_form_last_scalar k A w r x). }
       intros v l r x. rewrite <- (fin_snoc_eta v). apply hs.
