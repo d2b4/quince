@@ -5,7 +5,8 @@
     ([dyadic_stage_good]). The next level keeps [V k] at [2k] and puts
     an open between each two neighbours below [2^n]
     ([dyadic_stage_next]), by Normal's [normal_interpolate], Badzioch's
-    Lemma 10.3; these are finitely many choices ([choice_below]).
+    Lemma 10.3; these are finitely many choices
+    ([Combinatorics/ChoiceBelow], [choice_below]).
     Dependent choice on [nat * dyadic_stage X] then gives a whole
     sequence of stages, starting from an open around [A] separated from
     the complement of [B] ([dyadic_stage_sequence]). Badzioch instead
@@ -16,13 +17,12 @@
     of Theorem 10.1 (p. 68).
 
     Contents:
-    1. Choices below a bound
-    2. The stages
-    3. The sequence of stages
+    1. The stages
+    2. The sequence of stages
 
     Layer: Topology.
     Dependencies: Space, Compact, Normal, Dyadic; Combinatorics
-    NatDouble; Hierarchy Operations,
+    NatDouble, ChoiceBelow; Hierarchy Operations,
     Notations, HPropLattice, Subsets, DependentChoice; HoTT Basics,
     Types, Truncations, ExcludedMiddle, Spaces.Nat.Core.
 
@@ -31,34 +31,12 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations HPropLattice Subsets
   DependentChoice.
-From Quince.Combinatorics Require Import NatDouble.
+From Quince.Combinatorics Require Import NatDouble ChoiceBelow.
 From Quince.Topology Require Import Space Compact Normal Dyadic.
 
 Local Open Scope hierarchy_scope.
 
-(** * 1. Choices below a bound *)
-
-(** [g k] below [m], and [y] from [m] on. *)
-Definition below_or {Y : Type} (m : nat) (y : Y) (g : nat -> Y) (k : nat) : Y
-  := match leq_dichotomy (S k) m with inl _ => g k | inr _ => y end.
-
-Example below_or_two : (below_or 2 0%nat S 1, below_or 2 0%nat S 2) = (2%nat, 0%nat) := idpath.
-
-(** Finitely many mere choices give merely a choice function. *)
-Lemma choice_below {Y : Type} (y0 : Y) (P : nat -> Y -> Type) (m : nat)
-  (h : forall k, (k < m)%nat -> merely {y : Y & P k y})
-  : merely {g : nat -> Y & forall k, (k < m)%nat -> P k (g k)}.
-Proof.
-  induction m as [| m IH].
-  - exact (tr (fun _ => y0; fun k l => Empty_rec (not_lt_zero_r k l))).
-  - pose proof (IH (fun k l => h k (leq_succ_r l))) as hg. pose proof (h m (leq_refl _)) as hy.
-    strip_truncations. destruct hg as [g hg], hy as [y hy].
-    refine (tr (below_or m y g; fun k l => _)). unfold below_or.
-    destruct (leq_dichotomy (S k) m) as [l' | g']; [exact (hg k l') |].
-    exact (transport (fun j => P j y) (leq_antisym (leq_pred' g') (leq_pred' l)) hy).
-Qed.
-
-(** * 2. The stages *)
+(** * 1. The stages *)
 
 (** A dyadic_stage: the opens [V k], and opens [W k] separating [V k] from [V (k + 1)]. *)
 Definition dyadic_stage (X : Type) : Type := (nat -> X -> HProp) * (nat -> X -> HProp).
@@ -164,7 +142,7 @@ Section Stages.
 
 End Stages.
 
-(** * 3. The sequence of stages *)
+(** * 2. The sequence of stages *)
 
 Section Sequence.
 

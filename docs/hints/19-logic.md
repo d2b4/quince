@@ -1755,6 +1755,31 @@ vector bounded only on places `1` to `n` by one bounded everywhere, as
 variable. For (e4d4d): `cipher_eq_iff` reads entries off equal
 ciphers, `cipher_ext` goes back.
 
+**Split again** (2026-10-31): (e4d4d) into (e4d4d1), the logical
+tools; (e4d4d2), each elementary constraint as a test on ciphers; and
+(e4d4d3), Theorem 2.8 (p. 35:10: for `Dfun f` and `Drel (λν. T (ν 0)
+(λi. ν (1 + i)))`, `Drel (λν. ∀u, u < f ν → T u ν)`). Plan for (e4d4d2),
+over `drel_elem`'s list `l` with `K = dcs_bound l`: one cipher `c_x`
+per `x < K`, each a code (`drel_cipher_code`); `dc_cst x m` as `c_x =
+m·u` with `m < 2^q`; `dc_eq` as `c_x = c_y`; `dc_par x 0` (the bound
+variable) as `c_x = y` from `drel_cipher_nat`; `dc_par x (S j)` as `c_x
+= ν(j)·u` with `ν(j) < 2^q`; `dc_add` by `cipher_add_iff_pow`;
+`dc_mul` by `cipher_mask_iff_pow`. Each is sound entry by entry for
+codes (`cipher_eq_iff`, `cipher_bounded`) and complete for `q` above
+every entry, constant and parameter. Entry `i < n` sits at place `i +
+1`.
+
+**Landed** (2026-10-31): (e4d4d1), as `Combinatorics/ChoiceBelow`
+(`below_or`, `choice_below`, moved from `Topology/UrysohnStages`, since
+`Logic/` may not import `Topology/`) and `Logic/DioMany` (`drel_ext`,
+`drel_all_below` over `DioFun`'s `drel_true`, `drel_for_all`, `vapp`, `vapp_ge`,
+`vapp_lt`, `vapp_ext`, `below_or_lt`, `below_or_eq`, `drel_ex_many`,
+`hexists_below_iff`). `vapp K c ν` puts `c 0, …, c (K − 1)` ahead of
+`ν`, so `drel_ex_many` quantifies a whole function `c` and only its
+values below `K` count. A `Drel` relation need not be a proposition:
+`hexists (fun c => T ν) → T ν` does not hold, so the case `K = 0` goes
+through `drel_ex` and `drel_ren S`, not `strip_truncations`.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
