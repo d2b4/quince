@@ -11,39 +11,29 @@
     tenth problem in Coq (extended version)", LMCS 18:1 (2022),
     section 4, Proposition 4.1, pp. 35:12-35:13. The source proves it
     in its Appendix D, not read here; these proofs write the larger
-    side as the smaller plus a gap and expand by hand, since [Logic/]
-    has no [ring] tactic.
+    side as the smaller plus a gap and expand with [nat_norm].
 
     Contents:
     1. Sums of squares
     2. Products
 
     Layer: Logic.
-    Dependencies: Combinatorics NatDivModLaws; HoTT Basics, Types,
-    Spaces.Nat.Core.
+    Dependencies: Combinatorics NatNormalize, NatDivModLaws; HoTT
+    Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Combinatorics Require Import NatDivModLaws.
+From Quince.Combinatorics Require Import NatNormalize NatDivModLaws.
 
 Local Open Scope nat_scope.
 
 (** * 1. Sums of squares *)
 
-Local Lemma nat_add_sq_aux (a b c : nat)
-  : a + ((a + b) + (b + c)) = ((a + b) + (a + b)) + c.
-Proof.
-  rewrite (nat_add_assoc a), (nat_add_assoc _ b c), (nat_add_assoc (a + b) a b).
-  rewrite (nat_add_comm (a + b) a). reflexivity.
-Qed.
-
 (** [p² + (p + d)² = 2p(p + d) + d²]. *)
 Lemma nat_sq_gap (p d : nat)
   : p * p + (p + d) * (p + d) = (p * (p + d) + p * (p + d)) + d * d.
-Proof.
-  rewrite nat_dist_r, !nat_dist_l, (nat_mul_comm d p). apply nat_add_sq_aux.
-Qed.
+Proof. nat_norm. Qed.
 
 Example nat_sq_gap_two_five : 2 * 2 + 5 * 5 = (2 * 5 + 2 * 5) + 3 * 3 := nat_sq_gap 2 3.
 

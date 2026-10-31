@@ -1400,6 +1400,17 @@ apply `drel_isdiophantine` (it needs `Funext`); `fin_to_nat` numbers
 is variable `0` (example `isdiophantine_ndivides`). Non-divisibility
 is `~ NatDivides u v`, from `Combinatorics/NatDivides`.
 
+For (e4c) to (e4e): `Combinatorics/NatNormalize`'s tactic `nat_norm`
+(landed 2026-10-31) proves any commutative-semiring identity `a = b`
+in `nat`, treating every other subterm (`-`, `/`, `^`, function
+applications) as an atom; it fails with "the sides differ as
+polynomials" otherwise. Mathlib's `NumberTheory/PellMatiyasevic.lean`
+(Apache-2.0; 931 lines) is the closest formal source for (e4c): the
+Pell sequences `xn`, `yn` for `a > 1`, `d = a² - 1`, their addition
+laws, `y_dvd_iff`, the congruences, `matiyasevic` and
+`eq_pow_of_pell`. It works in `ℤ√d`; over `nat` the Pell equation reads
+`x·x = d·y·y + 1`. Split (e4c) before building.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
