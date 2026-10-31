@@ -1593,6 +1593,27 @@ argument with `nat_parity` on each number, the even case split at
 `nat_orth_iff`, and `c = a & b` is `nat_meet_iff`. For (e4d3b), `x &
 m` is `nat_meet`, and `nat_meet_orth_add` adds orthogonal parts.
 
+**Split again** (2026-10-31): (e4d3b) into (e4d3b), base-`r` digits
+with AND and `+` acting digit by digit (Appendix C's identity, pp.
+35:39-35:40); (e4d3c), sparse ciphers and the product mask `au & (r −
+1)u′ = bc & (r − 1)u′` with `r = 2^(4q)`; (e4d3d), `u` and `u′`
+Diophantine (the former (e4d3c)).
+
+**Landed** (2026-10-31): (e4d3b), as `Combinatorics/BaseDigits`
+(`nat_meet_le_l`, `nat_meet_block`, `base_val`, `base_val_lt`,
+`base_val_ext`, `base_val_add`, `base_val_meet`, `base_digit_unique`,
+`base_val_unique`, `base_val_add_iff`, `base_val_meet_iff`). A number
+is a digit family `d : nat → nat` and a length `N`, `base_val r d N =
+d 0 + r · base_val r (d ∘ S) (N − 1)`, so no sums library is needed;
+the source's injective places `φ(i)` become the places `0, …, N − 1`
+with `0` in the unused ones, so a sparse cipher is `base_val` of a
+family that is `0` off the places `2ⁱ`. Every bound is stated for all
+`i`, not only `i < N`. `nat_meet_block` is the whole content: `(x +
+2ᵏy) & (m + 2ᵏn) = (x & m) + 2ᵏ(y & n)` for `x, m < 2ᵏ`, by induction
+on `k` with `nat_parity`. For (e4d3c), `(r − 1)` in base `r = 2ᵏ` is
+the digit with all `k` bits set, so masking by it keeps a digit below
+`r` whole (`nat_meet x (2ᵏ − 1) = x` for `x < 2ᵏ`, not yet proved).
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
