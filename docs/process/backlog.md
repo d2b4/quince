@@ -254,3 +254,7 @@ maintain status columns. Pitfalls met while proving are in
   The same file proves `hd_times_id` and `hd_times_comp` (`s ↦ s × 1`
   is a functor), which belong in `Logic/Hyperdoctrine` beside
   `hd_times`; move them with the `ProductInterp` laws above.
+- 2026-10-31: `Logic/PartialSetoid` likewise cites Pitts (2002),
+  Definition 3.1, for partial equivalence relations only as UniMath's
+  `PERs.v` header cites it; check it in the same reading as the line
+  above and fix the header and ledger note 83.
