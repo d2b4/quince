@@ -1858,6 +1858,25 @@ deterministic. Programs are `list (nat * nat)`, a pair `(p, q)` for
 examples. For (e4e4): Lemma 6.2's backward simulation uses
 `fr_step_det`.
 
+**Landed** (2026-10-31): (e4e3), as `Logic/Minsky` (`mm_instr`,
+`mm_at`, `mm_at_cases`, `mm_at_app`, `mm_at_lt`, `mm_out`,
+`mm_out_iff`, `mm_exec`, `mm_step`, `mm_halts`, `mm_halts_at`,
+`mm_no_self_loops`, `mm_regs`, `vpad`, `mm_recognisable`) and
+`Logic/MinskySelfLoop` (`nsl`, `nsl_at`, `nsl_rel`, `nsl_forward`,
+`nsl_backward`, `nsl_halts_iff`, `nsl_no_self_loops`, `nsl_regs`,
+`mm_remove_self_loops`). Registers are a valuation `nat -> nat`, as
+for `Drel`, written with `update` from `Hierarchy/Update`, so a state
+is `nat * (nat -> nat)` and moving register `0` in front is `vcons`;
+`update_vcons` (needs `Funext`) commutes the two. `mm_at s P i` is a
+fixpoint on `P` that compares `s` with `i` by `dec_paths`, so it
+computes in examples, and a general start `s` is kept for (e4e4)'s
+encoding by induction on the code. With `-noinit`, `destruct ... eqn:`
+is unavailable: `mm_at_cases` and `mm_nat_cases` give the lookup or
+the number with its path. Both simulations are `gfoldr` over the
+run. For (e4e4): Lemma 6.2 needs `mm_no_self_loops 1 P`; the step
+`mm_step` is a function of the state (`mm_exec`), so the backward
+simulation can use `fr_step_det` against it.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
