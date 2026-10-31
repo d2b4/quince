@@ -226,30 +226,6 @@ Theorem g3c_nd {n : nat} {Γ : list (form Sg n)} {φ : form Sg n} : g3c Γ (cons
 disjunction, existence, subformula property; (c) normal natural
 deductions; (d) classical `g3c`. (a) is the large batch.
 
-**Landed** (2026-10-31): (e2), as `Logic/MuRecursiveEnum` (`mudec`,
-`muenum`, `mudec_hits`, `muenum_hits`, `mu_Theta`, `mu_Theta_det`,
-`EPF_mu_nat`, `EPF_mu_nat_iff`, `epf_of_epf_mu`). The decoder reuses
-`FormEnum`'s `fin_dec`, `vec_dec`, `node_code` and `fin_common_depth`;
-a code decoding to no unary algorithm returns nothing, as does
-`mu_loop`, the minimisation of a successor, which stands for such a
-code in `EPF_mu_nat_iff`. Definition 31
-rendered (p. 30:12).
-
-**Split again** (2026-10-31): (e3) into (e3a), Fact 33 in iterated
-form for stable matrices, and (e3b), Lemma 32. Fact 33 rendered
-(p. 30:12).
-
-**Landed** (2026-10-31): (e3a), as `Logic/SigmaCompleteness` (`nsat`,
-`nsat_fsubst`, `nat_stable`, `fpositive`, `nat_stable_positive`,
-`nsat_fexs`, `tprv_exI`, `tprv_fexs`, `sigma1_complete`,
-`sigma1_complete_positive`). `nat_stable ψ` says that truth of `ψ` in
-ℕ implies truth of `ggn ψ`; formulas built from ⊥, atoms, ∧, ∨ and ∃
-are stable, so a Diophantine matrix (an equation) is. `nsat_fsubst`
-comes from `tsat_kforce` and `kforce_fsubst`. For (e5): the matrix
-must also be `Δ₁`, which for an equation of closed terms needs Q to
-evaluate closed terms to numerals and refute distinct numerals; that
-is not yet in the library (only `q_refl` and `q_succ_neq_zero`).
-
 **Checked against.** Pfenning, 15-317 Lectures 9 and 10 (2017), text;
 Herbelin and Lee (WoLLIC 2009), pp. 6–8, text, p. 8 rendered;
 Troelstra and Schwichtenberg and Negri and von Plato not read (closed);
@@ -1286,8 +1262,48 @@ function argument in `mu_comp`, so its enumeration goes by an encoding
 into `nat` (or a list of tokens) and a decoder that may fail, not by
 an equivalence.
 
+**Landed** (2026-10-31): (e2), as `Logic/MuRecursiveEnum` (`mudec`,
+`muenum`, `mudec_hits`, `muenum_hits`, `mu_Theta`, `mu_Theta_det`,
+`EPF_mu_nat`, `EPF_mu_nat_iff`, `epf_of_epf_mu`). The decoder reuses
+`FormEnum`'s `fin_dec`, `vec_dec`, `node_code` and `fin_common_depth`;
+a code decoding to no unary algorithm returns nothing, as does
+`mu_loop`, the minimisation of a successor, which stands for such a
+code in `EPF_mu_nat_iff`. Definition 31
+rendered (p. 30:12).
+
+**Split again** (2026-10-31): (e3) into (e3a), Fact 33 in iterated
+form for stable matrices, and (e3b), Lemma 32. Fact 33 rendered
+(p. 30:12).
+
+**Landed** (2026-10-31): (e3a), as `Logic/SigmaCompleteness` (`nsat`,
+`nsat_fsubst`, `nat_stable`, `fpositive`, `nat_stable_positive`,
+`nsat_fexs`, `tprv_exI`, `tprv_fexs`, `sigma1_complete`,
+`sigma1_complete_positive`). `nat_stable ψ` says that truth of `ψ` in
+ℕ implies truth of `ggn ψ`; formulas built from ⊥, atoms, ∧, ∨ and ∃
+are stable, so a Diophantine matrix (an equation) is. `nsat_fsubst`
+comes from `tsat_kforce` and `kforce_fsubst`. For (e5): the matrix
+must also be `Δ₁`, which for an equation of closed terms needs Q to
+evaluate closed terms to numerals and refute distinct numerals; that
+is not yet in the library (only `q_refl` and `q_succ_neq_zero`).
+
+**Split again** (2026-10-31): (e3b) into (e3b1), Q on open formulas
+and closed equations `Δ₁`, and (e3b2), Lemma 32 itself.
+
+**Landed** (2026-10-31): (e3b1), as `Logic/RobinsonOpen` (`qctx`,
+`qin`, `qin_shift`, `tprv_of_nd`, `qd_sym` to `qd_cases`) and
+`RobinsonLeibniz` (`qd_term_cong`, `qd_fsubst_imp`, `qd_finst`,
+`qd_num_plus`, `qd_num_mult`, `qd_teval_closed`, `qd_num_neq`,
+`q_decide_feq`, `delta1_feq`, `delta1_fand` and the other
+connectives). Derivations are `nd clas Γ φ` at any scope from a
+context `Γ` with `qin Γ`, so hypotheses and binders need no closure;
+`qin_cons` and `qin_shift` carry `qin` under them, and `nd_shift_feq`
+shifts an equation. For (e3b2): addition recurs on its first argument,
+so `∃k. n̄ = k + y` gives `y ≤ n` by cases on `k` (`qd_cases`), and
+`∃k. n̄ = x + k` by cases on `x`; an equation `n̄ = t` comes from
+`qd_teval_closed`, and a bound `x = ī` is substituted with `qd_finst`.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
-p. 30:11 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
+pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
 and Goré, arXiv 2603.00487v1, LaTeX source (sections listed above);
 Swan and Uemura, arXiv 1905.03014, abstract; the statements typechecked
