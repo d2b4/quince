@@ -69,6 +69,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Logic/RegularDerived.v` | original over `Logic/RegularCalculus`; after Butz, "Regular categories and regular logic" (BRICS LS-98-2, October 1998), Lemma 4.2, p. 22, and Jacobs (1999), Fig. 4.1, p. 225 [35] |
 | `theories/Logic/RegularBlock.v` | original over `Logic/RegularDerived` and `Hierarchy/FinBlocks`; after Butz, "Regular categories and regular logic" (BRICS LS-98-2, October 1998), section 6, pp. 26-27 [36] |
 | `theories/Logic/RegularFunctional.v` | original over `Logic/RegularBlock`; after the same, section 6, p. 26 [36] |
+| `theories/Logic/RegularCompose.v` | original over `Logic/RegularFunctional`; after Butz, "Regular categories and regular logic" (BRICS LS-98-2, October 1998), section 6, p. 26, the exercise that composition is well defined [36] |
 
 1. (Read in the text and the rendered p. 37 on 2026-10-30.) restated: the paper's formulas use unscoped de Bruijn indices; here a formula's type is indexed by its scope, and terms are `TypeTheory/Binding`'s terms over a signature whose operations bind nothing, so term substitution and its laws are reused. `FormShape` reads a formula back as a first-order tree for the Examples.
 2. restated: one inductive `nd m` with a mode `intu | clas` replaces the paper's two systems; Peirce's law asks for `m = clas`. Weakening is along inclusion of hypothesis lists. `inlist_here` and `inlist_there` give membership with the list in the type, so hypotheses are found by unification.
