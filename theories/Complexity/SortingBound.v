@@ -22,14 +22,14 @@
 
     Layer: Complexity.
     Dependencies: Complexity DecisionTree; Combinatorics FiniteType,
-    FiniteClosure, Factorial, Counting; Hierarchy Fin; HoTT Basics,
+    FiniteClosure, Factorial, Counting, NatDouble; Hierarchy Fin; HoTT Basics,
     Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Fin.
-From Quince.Combinatorics Require Import FiniteType FiniteClosure Factorial Counting.
+From Quince.Combinatorics Require Import FiniteType FiniteClosure Factorial Counting NatDouble.
 From Quince.Complexity Require Import DecisionTree.
 
 Local Open Scope nat_scope.
@@ -134,22 +134,15 @@ Proof.
     exact (nat_mul_monotone (leq_succ (leq_add_r a m)) IH).
 Qed.
 
-(** Every [n] is [h + h] or [h + h + 1]. *)
-Lemma nat_half_split (n : nat) : {h : nat & sum (n = h + h) (n = S (h + h))}.
-Proof.
-  induction n as [|n [h [e|e]]].
-  - exact (0; inl idpath).
-  - exact (h; inr (ap S e)).
-  - exists (S h). left. exact (ap S e @ (nat_add_succ_r (S h) h)^).
-Defined. (* data: the half, which nat_half_split_example computes *)
-
-Example nat_half_split_example : (nat_half_split 7).1 = 3 := idpath.
-
 (** [nⁿ ≤ (n!)⁴]: with [n = h + m], [m] the upper half, [(h + 1)^m ≤
     n!], [n ≤ (h + 1)²] and [n ≤ 2 m]. *)
 Lemma pow_le_factorial_pow4 (n : nat) : nat_pow n n <= nat_pow (factorial n) 4.
 Proof.
-  destruct (nat_half_split n) as [h e].
+  assert (s : {h : nat & sum (n = h + h) (n = S (h + h))}).
+  { destruct (nat_parity n) as [[h e]|[h e]]; exists h; rewrite <- nat_double_plus.
+    - exact (inl e).
+    - exact (inr e). }
+  destruct s as [h e].
   assert (hh : h <= h * S h) by exact (leq_mul_r h (S h) 0 _).
   assert (hm : {m : nat & prod (prod (h + m = n) (n <= m + m)) (n <= S h * S h)}).
   { destruct e as [e|e].

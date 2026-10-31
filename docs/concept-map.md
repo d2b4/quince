@@ -40,7 +40,7 @@ its paragraph; what was fixed or closed, a review that found nothing,
 and the map's revision history are recorded in commit messages, which
 `git log` reads.
 
-Last revised 2026-10-30, when S10-8 was fixed, after the review of section 10 recorded S10-8 and S18-4, after Subobjects and regular logic (e2) was split and its (e2a) landed, after (e1b) landed, after (e) was split and its (e1a) landed, after (d5d) landed, after (d5c2) landed, after (d5c1) landed, after (d5c) was split, after (d5b) landed, after (d5) was split and its (d5a) landed, after (d4b) landed, after (d4) was split and its (d4a) landed, after (d3d) landed, after (d3c) landed, after (d3b) landed, after (d3) was split and its (d3a) landed, after (d2c) landed, after (d2b) landed, after (d2) was split and its (d2a) landed, after S9-8 was fixed, after the review of section 9 recorded it, after Subobjects and regular logic (d) was split and its (d1) landed. Revise the map when a node changes state, not
+Last revised 2026-10-30, when S18-4 was fixed, after S10-8 was fixed, after the review of section 10 recorded S10-8 and S18-4, after Subobjects and regular logic (e2) was split and its (e2a) landed, after (e1b) landed, after (e) was split and its (e1a) landed, after (d5d) landed, after (d5c2) landed, after (d5c1) landed, after (d5c) was split, after (d5b) landed, after (d5) was split and its (d5a) landed, after (d4b) landed, after (d4) was split and its (d4a) landed, after (d3d) landed, after (d3c) landed, after (d3b) landed, after (d3) was split and its (d3a) landed, after (d2c) landed, after (d2b) landed, after (d2) was split and its (d2a) landed, after S9-8 was fixed, after the review of section 9 recorded it, after Subobjects and regular logic (d) was split and its (d1) landed. Revise the map when a node changes state, not
 on a schedule: update this date and the node's row. The batch's commit
 message records what changed.
 
@@ -952,14 +952,4 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S18-4, found by the review of section 10 (2026-10-30):
-`Complexity/SortingBound`'s `nat_half_split n : {h & (n = h + h) +
-(n = S (h + h))}` and its Example are a fourth even/odd split of `nat`,
-added (49a8d4e) seven hours after the S4-14 fix made
-`Combinatorics/NatDouble`'s `nat_split`, with `nat_parity j :
-{k & j = nat_double k} + {k & j = S (nat_double k)}`, the one split.
-Fixing it keeps S4-14's class closed. Built on: only
-`pow_le_factorial_pow4` in the same file. Fix, one batch: case on
-`nat_parity n` and rewrite with `nat_double_plus`, then delete
-`nat_half_split` and its Example; check that `Complexity/` may import
-`Combinatorics/` (it may, by the layer table).
+None open.

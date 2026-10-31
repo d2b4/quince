@@ -887,7 +887,7 @@ in place of `0 < fcard X`: for (b), `tr equiv_idmap` inhabits
 **(b) landed** on 2026-10-30 as `Complexity/SortingBound` and
 `Complexity/LogFactorial`. Step 5 went another way: in place of
 `(n - n/2)^(n/2) ≤ n!` with real halves, `nⁿ ≤ (n!)⁴` over `nat`
-(`pow_le_factorial_pow4`), through `nat_half_split` (`n = h + h` or
+(`pow_le_factorial_pow4`), through `NatDouble`'s `nat_parity` (`n = h + h` or
 `h + h + 1`, no division), `pow_succ_le_factorial` (`(a+1)^m a! ≤
 (a+m)!`), `nat_pow_mul_l` and `nat_pow_add_r`; then `ln_pow` on both
 sides gives `n ln n ≤ 4 ln n!`, and `ln_fact_theta` takes `N = 1`.
