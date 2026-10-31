@@ -712,6 +712,13 @@ entry when the tool is fixed so that the trap is gone.
   `pbprod_ob` are only convertible. Give all three arguments,
   `hd_times_pr1 (pbprod_binproduct tz PB) XY s`, as
   `Logic/PartialSetoidLamImage`'s `ps_lam_image_in` does.
+- 2026-10-31: `ps_pair_at tz PB D _ _ u v` with the two factors left as
+  holes fails: `u : hom A (prod (ob X) (ob Z))` does not unify with
+  `hom ?A (ob ?W)`, since `ob (prod_partial_setoid ..)` reduces to the
+  product only once `?W` is known. Name the factors, as
+  `Logic/PartialSetoidExpComm`'s local notations `M1` and `M2` do.
+  Outside `Logic/PartialSetoidProduct`, `@cat_comp PSC` finds no
+  `CatComp` instance; compose classes with `ps_hom_comp tz PB D`.
 
 ## Wild categories
 
@@ -1465,3 +1472,8 @@ entry when the tool is fixed so that the trap is gone.
 - 2026-10-30: a `rocq-mcp` state started after `dune build` of a changed
   dependency still saw its old `.vo` (`hpo_join_mono` not found); start
   again with `force_restart`, or check the proof with `dune build`.
+- 2026-10-31: `pose (h := le_trans meet_r (fst ...))` fails with
+  "Cannot infer this placeholder": the notation `meet_r` leaves the
+  meet's other side open. State the bound: inside
+  `lazymatch goal with |- ?L ≤ _ => assert (h : L ≤ ...) by exact ... end`,
+  as `Logic/PartialSetoidExpComm`'s `ps_exp_comm_elim` does.
