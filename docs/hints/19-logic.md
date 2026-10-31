@@ -1972,6 +1972,26 @@ its halting after each gadget. Labels are written `k + i`, which
 computes to `S (... i)`; `mm_sub_app_l` gives `i + length L`, so
 transport along `nat_add_comm`, as `mm_copy_run` does.
 
+**Landed** (2026-10-31): (e4f3), as `Logic/MuCompile` (`mu_compiled`,
+Definition 10.3, with arguments `Fin k -> nat` at registers
+`fin_to_nat q + p`, result register `r` since `o` is a notation, and
+completeness as `hexists`; `mm_read` and `mm_read_run`;
+`mu_compiled_cst`, `mu_compiled_zero`, `mu_compiled_succ`,
+`mu_compiled_prj`, under Theorem 10.4's constraints `r < m`,
+`~ ((p <= r) * (r < k + p))` and `k + p <= m`; `mu_arg_apart` gives an
+argument register apart from `r` and below `m`). The base programs
+use `m` as the spare and `S m` as the zero register; `MinskyGadgets`
+gained `mm_app_run` (runs of `P` then `Q` as a run of `P ++ Q`, ends
+written `length P + i`) and `mm_incs`. For (e4f4): compile each `g q`
+with its result in the spare `m + fin_to_nat q` and spares from
+`m + k`, then `f` with arguments from `m`, then clear `m` to
+`m + k - 1`; the code for all `q` is built by recursion on `k`
+through `fin_snoc`, and each piece's run joins the next by
+`mm_app_run`. Completeness: the goal is `hexists`, so strip the
+truncation of each piece's completeness, run that piece by its
+soundness, and pass halting to the next piece with
+`mm_sub_run_halts`, then `mm_sub_halts`.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce

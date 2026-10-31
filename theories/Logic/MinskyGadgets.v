@@ -3,14 +3,16 @@
     where it ends with the registers an [update] of [ρ]. They need a
     register [z] that holds [0], through which [DEC z p] jumps to [p]
     ([mm_jump]); clearing a register [α] is a loop that takes one from
-    it until it is [0] ([mm_clear]); moving [α] into [β], or into both
-    [β] and [γ], adds it there and leaves [α] at [0] ([mm_move],
-    [mm_move2]); and copying [α] into [β] moves it into [β] and a
+    it until it is [0] ([mm_clear]); [n] increments add [n]
+    ([mm_incs]); moving [α] into [β], or into both [β] and [γ], adds it
+    there and leaves [α] at [0] ([mm_move], [mm_move2]); and copying [α] into [β] moves it into [β] and a
     spare register [t] that holds [0], then moves [t] back into [α]
     ([mm_copy]). Every register a gadget does not write keeps its
     value, as the invariant of the compiler of µ-recursive algorithms
     asks. Placed inside a larger program, a gadget's run does not
-    change whether that program halts ([mm_sub_run_halts]).
+    change whether that program halts ([mm_sub_run_halts]), and runs
+    of two programs one after the other are a run of the two together
+    ([mm_app_run]).
 
     Original, following the invariant of Larchey-Wendling and Forster,
     "Hilbert's tenth problem in Coq (extended version)", LMCS 18:1
@@ -22,7 +24,7 @@
 
     Contents:
     1. Steps, labels and runs
-    2. Jump and clear
+    2. Jump, clear and increments
     3. Move
     4. Copy
 
@@ -87,6 +89,21 @@ Proof.
   - exact (mm_halts_back (mm_sub_steps h x y p)).
 Qed.
 
+(** A run of [P] from its first label to its end, then a run of [Q]
+    from there to its end, is a run of [P ++ Q]. *)
+Lemma mm_app_run {i : nat} {P Q : list mm_instr} {v w u : nat -> nat}
+  (hp : gpaths (mm_step i P) (i, v) (length P + i, w))
+  (hq : gpaths (mm_step (length P + i) Q) (length P + i, w) (length Q + (length P + i), u))
+  : gpaths (mm_step i (P ++ Q)) (i, v) (length (P ++ Q) + i, u).
+Proof.
+  assert (e : length Q + (length P + i) = length (P ++ Q) + i).
+  { rewrite length_app, nat_add_assoc, (nat_add_comm (length Q)). reflexivity. }
+  rewrite <- e.
+  exact (gconcat (mm_sub_steps (mm_sub_app_r i P Q) _ _ hp)
+    (mm_sub_steps (transport (fun l => mm_sub l Q i (P ++ Q)) (nat_add_comm i (length P))
+      (mm_sub_app_l i P Q)) _ _ hq)).
+Qed.
+
 (** A path of valuations built from updates, checked at each register
     by the cases of each update; a case that makes two distinct
     registers equal is dropped. *)
@@ -95,7 +112,7 @@ Local Ltac mm_upd := apply path_forall; let j := fresh "j" in intro j; rewrite ?
     let p := fresh "p" in destruct (dec_paths a b) as [p | p]; [destruct p |] end);
   try (match goal with n : ?a <> ?a |- _ => elim (n idpath) end).
 
-(** * 2. Jump and clear *)
+(** * 2. Jump, clear and increments *)
 
 (** [DEC z p] jumps to [p] when [z] holds [0]. *)
 Definition mm_jump (z p : nat) : list mm_instr := mm_dec z p :: nil.
@@ -130,6 +147,22 @@ Proof.
     + cbn. rewrite (update_other _ v α z k (fun p => n p^)), hz. reflexivity.
     + exact (update_same _ v α k).
     + rewrite (update_other _ v α z k (fun p => n p^)). exact hz.
+Qed.
+
+(** [n] times [INC α]. *)
+Fixpoint mm_incs (α n : nat) : list mm_instr
+  := match n with 0 => nil | S n => mm_inc α :: mm_incs α n end.
+
+Example mm_incs_example : mm_incs 2 2 = mm_inc 2 :: mm_inc 2 :: nil := idpath.
+
+Lemma mm_incs_run `{Funext} (i α n : nat) (v : nat -> nat)
+  : gpaths (mm_step i (mm_incs α n)) (i, v) (length (mm_incs α n) + i, update v α (n + v α)).
+Proof.
+  revert i v; induction n as [| n IH]; intros i v.
+  - cbn. rewrite (update_self _ v α). exact (gnil _).
+  - refine (transport (fun u => gpaths _ (i, v) (_, u)) _
+      (mm_app_run (P := mm_inc α :: nil) (mm_run_step (mm_at_head _ _ _) idpath (gnil _)) (IH (S i) _))).
+    rewrite (update_update _ v α), (update_same _ v α), nat_add_succ_r. reflexivity.
 Qed.
 
 (** * 3. Move *)
@@ -235,11 +268,8 @@ Proof.
   { unfold u. rewrite (update_other _ _ t z _ (fun p => nzt p^)),
       (update_other _ _ β z _ (fun p => nzb p^)), (update_other _ _ α z _ (fun p => nza p^)).
     exact hz. }
-  assert (h2 : mm_sub (4 + i) (mm_move (4 + i) t α z) i (mm_copy i α β t z)).
-  { exact (transport (fun l => mm_sub l _ i _) (nat_add_comm i 4)
-      (mm_sub_app_l i (mm_move2 i α β t z) (mm_move (4 + i) t α z))). }
   refine (transport (fun w => gpaths _ (i, v) (7 + i, w)) _
-    (gconcat (mm_sub_steps (mm_sub_app_r i _ _) _ _ (mm_move2_run i α β t z nab nta nbt nza nzb nzt v hz))
-      (mm_sub_steps h2 _ _ (mm_move_run (4 + i) t α z (fun p => nta p^) nzt nza u uz)))).
+    (mm_app_run (mm_move2_run i α β t z nab nta nbt nza nzb nzt v hz)
+      (mm_move_run (4 + i) t α z (fun p => nta p^) nzt nza u uz))).
   rewrite ua, ut. unfold u. mm_upd; trivial. exact ht^.
 Qed.
