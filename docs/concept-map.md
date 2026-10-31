@@ -1023,30 +1023,4 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S3-11** (seventh review of section 3, 2026-10-31):
-  `OrderTheory/PreorderLattice` (landed 2026-10-30, after section 3's
-  last review) defines `Record LatticePreorder X`, sixteen fields that
-  bundle an order `lp_le`, its hProp, reflexivity and transitivity laws,
-  the operations `lp_meet`, `lp_join`, `lp_top`, `lp_bot`, and their
-  universal properties. The hierarchy standard bundles only a carrier
-  with operation classes and an `IsX` proof ("Nothing else bundles"),
-  and the first four fields restate `Hierarchy/Orders.IsPreOrder`, which
-  `Logic/KripkeSound` already uses. The file's example also restates
-  the kernel's `implb` as a local `bool_le a b := if a then b else
-  true`. The duplicate-structure check misses it: no other record has
-  the same fields, and the carrier is a parameter. While it stays,
-  nothing proved about lattice preorders applies to an `IsPreOrder`
-  with greatest lower and least upper bounds. Built on it:
-  `OrderTheory/PreorderHeyting` (`lp_imp_quot`,
-  `isheytingalgebra_lp_quot`, `isbooleanalgebra_lp_quot`) and
-  `Logic/Lindenbaum` (`nd_preorder` and its quotient `lindenbaum`, for
-  each logic `m` and context `n`). Fix (one batch, statements unchanged
-  up to the structure's form): a property class `IsLatticePreorder`
-  whose operations are explicit arguments, since a formula type carries
-  one order for each `m` and `n` (the standard's rule for a structure a
-  carrier carries twice): `IsLatticePreorder le meet join top bot`, with
-  `@IsPreOrder X le` as a `::` field and the eight bound laws. `lp_quot`
-  and the lemmas of both OrderTheory files then take the operations and
-  an instance. `nd_preorder` becomes an instance over `nd_le`, and the
-  Bool example uses `implb`. Update the three files' headers, their ledger
-  rows and note 316 in `docs/sources/ledger/Original-Foundations.md`.
+None open.

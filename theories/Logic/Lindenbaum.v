@@ -31,15 +31,15 @@
     Layer: Logic.
     Dependencies: Logic Syntax, ContextIncl, Fragments,
     NaturalDeduction, HeytingSemantics; OrderTheory PreorderLattice,
-    PreorderHeyting; Hierarchy Operations, Notations, FinSets, List,
-    Lattice, LatticeOrder, BoundedLattice, Complement,
+    PreorderHeyting; Hierarchy Operations, Notations, Orders, FinSets,
+    List, Lattice, LatticeOrder, BoundedLattice, Complement,
     DistributiveLattice, BooleanAlgebra, Exponential, Heyting; HoTT
     Basics, Types, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Operations Notations FinSets List Lattice LatticeOrder
+From Quince.Hierarchy Require Import Operations Notations Orders FinSets List Lattice LatticeOrder
   BoundedLattice Complement DistributiveLattice BooleanAlgebra Exponential Heyting.
 From Quince.OrderTheory Require Import PreorderLattice PreorderHeyting.
 From Quince.Logic Require Import Syntax ContextIncl Fragments NaturalDeduction HeytingSemantics.
@@ -90,13 +90,14 @@ Section Preorder.
   Local Notation here := (inlist_here _ _).
   Local Notation there := (inlist_there _ (inlist_here _ _)).
 
-  Definition nd_preorder : LatticePreorder F.
+  Global Instance islatticepreorder_nd : IsLatticePreorder nd_le fand forr (fimp fbot fbot) fbot.
   Proof.
-    snapply (Build_LatticePreorder F nd_le _ _ _ fand forr (fimp fbot fbot) fbot).
-    - exact _.
-    - intro φ. exact (tr (nd_ax here)).
-    - intros φ ψ χ d e. strip_truncations. apply tr.
-      exact (nd_cut m d (nd_under1 m _ e here)).
+    snapply Build_IsLatticePreorder.
+    - snapply Build_IsPreOrder.
+      + exact _.
+      + intro φ. exact (tr (nd_ax here)).
+      + intros φ ψ χ d e. strip_truncations. apply tr.
+        exact (nd_cut m d (nd_under1 m _ e here)).
     - intros φ ψ. exact (tr (nd_andE1 (nd_ax here))).
     - intros φ ψ. exact (tr (nd_andE2 (nd_ax here))).
     - intros φ ψ χ d e. strip_truncations. exact (tr (nd_andI d e)).
@@ -106,7 +107,7 @@ Section Preorder.
       exact (nd_orE (nd_ax here) (nd_under1 m _ d here) (nd_under1 m _ e here)).
     - intro φ. exact (tr (nd_top m _)).
     - intro φ. exact (tr (nd_botE (nd_ax here))).
-  Defined. (* data: the preorder and its operations *)
+  Qed.
 
   Lemma nd_imp_intro (φ ψ χ : F) : nd_le (fand χ φ) ψ -> nd_le χ (fimp φ ψ).
   Proof.
@@ -142,10 +143,10 @@ Qed.
 (** * 3. The Lindenbaum algebras *)
 
 Definition lindenbaum {Sg : FolSig} (m : ndmode) (n : nat) : Type
-  := lp_quot (nd_preorder (Sg := Sg) m n).
+  := lp_quot (nd_le (Sg := Sg) m n) fand forr (fimp fbot fbot) fbot.
 
 Definition lclass {Sg : FolSig} {m : ndmode} {n : nat} (φ : form Sg n) : lindenbaum m n
-  := lp_qclass (P := nd_preorder m n) φ.
+  := lp_qclass φ.
 
 Global Instance meet_lindenbaum {Sg : FolSig} m n : Meet (lindenbaum (Sg := Sg) m n) := _.
 Global Instance join_lindenbaum {Sg : FolSig} m n : Join (lindenbaum (Sg := Sg) m n) := _.
@@ -154,11 +155,11 @@ Global Instance bot_lindenbaum {Sg : FolSig} m n : Bot (lindenbaum (Sg := Sg) m 
 
 Global Instance isheytingalgebra_lindenbaum `{Funext} {Sg : FolSig} (m : ndmode) (n : nat)
   : IsHeytingAlgebra (lindenbaum (Sg := Sg) m n)
-  := isheytingalgebra_lp_quot (nd_preorder m n) fimp (nd_imp_intro m n) (nd_imp_elim m n).
+  := isheytingalgebra_lp_quot fimp (nd_imp_intro m n) (nd_imp_elim m n).
 
 Global Instance isbooleanalgebra_lindenbaum {Sg : FolSig} (n : nat)
   : IsBooleanAlgebra (lindenbaum (Sg := Sg) clas n)
-  := isbooleanalgebra_lp_quot (nd_preorder clas n) (nd_distr clas n) fneg
+  := isbooleanalgebra_lp_quot (nd_distr clas n) fneg
        (nd_compl_top n) (nd_compl_bot clas n).
 
 Section Classes.
@@ -175,15 +176,15 @@ Section Classes.
   Lemma lclass_le_of_nd {φ ψ : form Sg n} (d : nd m (φ :: nil) ψ)
     : lclass (m := m) φ ≤ lclass ψ.
   Proof.
-    exact (lp_qclass_le (nd_preorder m n) (x := φ) (y := ψ) (tr d)).
+    exact (lp_qclass_le (R := nd_le m n) (x := φ) (y := ψ) (tr d)).
   Qed.
 
   Lemma lclass_le `{Univalence} (φ ψ : form Sg n)
     : lclass (m := m) φ ≤ lclass ψ <-> merely (nd m (φ :: nil) ψ).
   Proof.
     split.
-    - exact (lp_le_of_qclass_le (nd_preorder m n)).
-    - exact (lp_qclass_le (nd_preorder m n)).
+    - exact (lp_le_of_qclass_le (R := nd_le m n)).
+    - exact (lp_qclass_le (R := nd_le m n)).
   Qed.
 
 End Classes.
