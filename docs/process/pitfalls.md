@@ -1360,3 +1360,13 @@ entry when the tool is fixed so that the trap is gone.
   instance is named `H`, so `intros c H` fails with "H is already used".
 - In a section over `rt_ob`, `(b.1 + a.1)` with no scope parses as a
   sum of types; write `(b.1 + a.1)%nat` (2026-10-30, `Logic/RegularProduct`).
+- A section variable declared `Context {rx : forall {a b : C}, hom a b -> P b -> P a}`
+  loses the implicit binders of its type: `rx f x` fails with "`f` has
+  type `hom a b` while it is expected to have type `cat_ob C`". A
+  `Record` parameter of the same type keeps them. In a section, bind the
+  variable with explicit arguments (`rx0 : forall a b : C, ...`) and add
+  `Local Notation rx := (rx0 _ _)` (2026-10-30, `Logic/HyperdoctrineLaws`).
+- `bp_pair (binproducts_hset A B) f g x` does not reduce to `(f x, g x)`:
+  `isbinproduct_hset` ends in `Qed`. Prove the pointwise path with
+  `path_prod` of `ap10 (bp_pair_pr1 ...)` and transport along it
+  (`hset_pair_apply` in `Logic/PowersetHyperdoctrine`, 2026-10-30).
