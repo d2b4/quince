@@ -219,19 +219,24 @@ Section Compose.
   (** * 3. The composite is functional *)
 
   Context {m k l : nat} {p : rform Sg m} {q : rform Sg k} {r : rform Sg l}
-    {γ : rform Sg (k + m)%nat} {χ : rform Sg (l + k)%nat}
-    (fg : RFunctional T p q γ) (fx : RFunctional T q r χ).
+    {γ : rform Sg (k + m)%nat} {χ : rform Sg (l + k)%nat}.
 
-  Definition rd_rcomp_dom : rderiv T (rcomp γ χ) (rand (rwk l p) (rsubst r (bvar l m)))
+  (** The domain and totality of the composite need only the domains
+      and totality of the factors, not their single-valuedness. *)
+  Definition rd_rcomp_dom (dg : rderiv T γ (rand (rwk k p) (rsubst q (bvar k m))))
+    (dx : rderiv T χ (rand (rwk l q) (rsubst r (bvar l k))))
+    : rderiv T (rcomp γ χ) (rand (rwk l p) (rsubst r (bvar l m)))
     := rd_exs_elim T k _ (rand (rwk l p) (rsubst r (bvar l m))) (rd_and_mono T
          (transport (rderiv T _) (rcomp_wk_dom p)
-            (rd_cut _ _ _ (rd_subst _ _ _ (rf_dom T _ _ _ fg)) (rd_and_fst T _ _)))
+            (rd_cut _ _ _ (rd_subst _ _ _ dg) (rd_and_fst T _ _)))
          (transport (rderiv T _) (rcomp_wk_cod r)
-            (rd_cut _ _ _ (rd_subst _ _ _ (rf_dom T _ _ _ fx)) (rd_and_snd T _ _)))).
+            (rd_cut _ _ _ (rd_subst _ _ _ dx) (rd_and_snd T _ _)))).
 
-  Definition rd_rcomp_total : rderiv T p (rexs l (rcomp γ χ)).
+  Definition rd_rcomp_total (dg : rderiv T γ (rand (rwk k p) (rsubst q (bvar k m))))
+    (tg : rderiv T p (rexs k γ)) (tx : rderiv T q (rexs l χ))
+    : rderiv T p (rexs l (rcomp γ χ)).
   Proof.
-    refine (rd_cut _ _ _ (rf_total T _ _ _ fg) (rd_exs_elim T k γ _ _)).
+    refine (rd_cut _ _ _ tg (rd_exs_elim T k γ _ _)).
     refine (transport (rderiv T γ) (rsubst_rexs l _ _ @ ap (rexs l) (rsubst_rexs k _ _))^ _).
     refine (rd_cut _ _ _ _ (rd_exs_mono T l (rd_exs_intro T k _ (blk2 l k m)))).
     refine (transport (fun φ => rderiv T γ (rexs l φ))
@@ -239,33 +244,22 @@ Section Compose.
     refine (rd_cut _ _ _ _ (rd_cut _ _ _ (rd_exs_frob T l _ γ) (rd_exs_mono T l (rd_and_comm T _ _)))).
     refine (rd_and_intro T _ _ _ _ (rd_refl _)).
     exact (transport (rderiv T γ) (rsubst_rexs l χ (bvar k m))
-             (rd_cut _ _ _ (rd_cut _ _ _ (rf_dom T _ _ _ fg) (rd_and_snd T _ _))
-                (rd_subst _ _ (bvar k m) (rf_total T _ _ _ fx)))).
+             (rd_cut _ _ _ (rd_cut _ _ _ dg (rd_and_snd T _ _))
+                (rd_subst _ _ (bvar k m) tx))).
   Defined. (* data: a derivation, which the category's composition uses *)
 
-  (** [γ(x̄, ȳ₂) ∧ χ(ȳ₂, z̄₂) ∧ γ(x̄, ȳ₁) ∧ χ(ȳ₁, z̄₁) ⊢ z̄₁ = z̄₂]:
-      [ȳ₂ = ȳ₁] by [γ], so [χ(ȳ₁, z̄₂)] by replacement, and then
-      [z̄₁ = z̄₂] by [χ]. *)
-  Definition rd_rcomp_core
-    : rderiv T (rand (rand (rsubst γ (fin_app k m (blk1 k k _) (sv_x m k l)))
-                        (rsubst χ (fin_app l k (sv_z2 m k l) (blk1 k k _))))
-                  (rand (rsubst γ (fin_app k m (blk2 k k _) (sv_x m k l)))
-                        (rsubst χ (fin_app l k (sv_z1 m k l) (blk2 k k _)))))
-        (reqs (sv_z1 m k l) (sv_z2 m k l)).
-  Proof.
-    refine (rd_cut _ _ _ (rd_and_intro T _ _ _ (rd_cut _ _ _ (rd_and_snd T _ _) (rd_and_snd T _ _)) _)
-              (rd_single_at (rf_single T _ _ _ fx) (sv_z2 m k l) (sv_z1 m k l) (blk2 k k _))).
-    refine (rd_cut _ _ _ (rd_and_intro T _ _ _ (rd_reqs_app (rd_reqs_refl (sv_z2 m k l)) _)
-                            (rd_cut _ _ _ (rd_and_fst T _ _) (rd_and_snd T _ _)))
-              (rd_replace T χ (fin_app l k (sv_z2 m k l) (blk1 k k _))
-                 (fin_app l k (sv_z2 m k l) (blk2 k k _)))).
-    exact (rd_cut _ _ _ (rd_and_mono T (rd_and_fst T _ _) (rd_and_fst T _ _))
-             (rd_single_at (rf_single T _ _ _ fg) (blk2 k k _) (blk1 k k _) (sv_x m k l))).
-  Defined. (* data: a derivation, which single-valuedness composes *)
+  (** The core of single-valuedness, over two witnesses [ȳ₂], [ȳ₁]. *)
+  Definition RCompCore : Type
+    := rderiv T (rand (rand (rsubst γ (fin_app k m (blk1 k k _) (sv_x m k l)))
+                         (rsubst χ (fin_app l k (sv_z2 m k l) (blk1 k k _))))
+                   (rand (rsubst γ (fin_app k m (blk2 k k _) (sv_x m k l)))
+                         (rsubst χ (fin_app l k (sv_z1 m k l) (blk2 k k _)))))
+         (reqs (sv_z1 m k l) (sv_z2 m k l)).
 
-  (** Single-valuedness: Frobenius twice opens both copies of the
-      composite, and two eliminations close them around the core. *)
-  Definition rd_rcomp_single
+  (** Single-valuedness from its core: Frobenius twice opens both
+      copies of the composite, and two eliminations close them around
+      the core. *)
+  Definition rd_rcomp_single (core : RCompCore)
     : rderiv T (rand (rsubst (rcomp γ χ) (fin_app l m (blk2 l l m) (blk3 l l m)))
                   (rsubst (rcomp γ χ) (fin_app l m (blk1 l l m) (blk3 l l m))))
         (reqs (blk2 l l m) (blk1 l l m)).
@@ -279,11 +273,31 @@ Section Compose.
     refine (transport (fun φ => rderiv T φ _)
               (ap011 rand (ap011 rand (rcomp_single_gB γ) (rcomp_single_xB χ))
                  (ap011 rand (rcomp_single_gA γ) (rcomp_single_xA χ)))^ _).
-    exact (transport (rderiv T _) rcomp_single_eqs^ rd_rcomp_core).
+    exact (transport (rderiv T _) rcomp_single_eqs^ core).
   Defined. (* data: a derivation, which the category's composition uses *)
 
+  Context (fg : RFunctional T p q γ) (fx : RFunctional T q r χ).
+
+  (** [γ(x̄, ȳ₂) ∧ χ(ȳ₂, z̄₂) ∧ γ(x̄, ȳ₁) ∧ χ(ȳ₁, z̄₁) ⊢ z̄₁ = z̄₂]:
+      [ȳ₂ = ȳ₁] by [γ], so [χ(ȳ₁, z̄₂)] by replacement, and then
+      [z̄₁ = z̄₂] by [χ]. *)
+  Definition rd_rcomp_core : RCompCore.
+  Proof.
+    unfold RCompCore.
+    refine (rd_cut _ _ _ (rd_and_intro T _ _ _ (rd_cut _ _ _ (rd_and_snd T _ _) (rd_and_snd T _ _)) _)
+              (rd_single_at (rf_single T _ _ _ fx) (sv_z2 m k l) (sv_z1 m k l) (blk2 k k _))).
+    refine (rd_cut _ _ _ (rd_and_intro T _ _ _ (rd_reqs_app (rd_reqs_refl (sv_z2 m k l)) _)
+                            (rd_cut _ _ _ (rd_and_fst T _ _) (rd_and_snd T _ _)))
+              (rd_replace T χ (fin_app l k (sv_z2 m k l) (blk1 k k _))
+                 (fin_app l k (sv_z2 m k l) (blk2 k k _)))).
+    exact (rd_cut _ _ _ (rd_and_mono T (rd_and_fst T _ _) (rd_and_fst T _ _))
+             (rd_single_at (rf_single T _ _ _ fg) (blk2 k k _) (blk1 k k _) (sv_x m k l))).
+  Defined. (* data: a derivation, which single-valuedness composes *)
+
   Definition rcomp_functional : RFunctional T p r (rcomp γ χ)
-    := Build_RFunctional T _ _ p r (rcomp γ χ) rd_rcomp_dom rd_rcomp_total rd_rcomp_single.
+    := Build_RFunctional T _ _ p r (rcomp γ χ) (rd_rcomp_dom (rf_dom T _ _ _ fg) (rf_dom T _ _ _ fx))
+         (rd_rcomp_total (rf_dom T _ _ _ fg) (rf_total T _ _ _ fg) (rf_total T _ _ _ fx))
+         (rd_rcomp_single rd_rcomp_core).
 
 End Compose.
 
@@ -352,7 +366,9 @@ Example rcomp_functional_parts `{Funext} {Sg : FolSig} (T : RegTheory Sg) {m k l
   {χ : rform Sg (l + k)%nat} (fg : RFunctional T p q γ) (fx : RFunctional T q r χ)
   : (rf_dom T _ _ _ (rcomp_functional T fg fx), rf_total T _ _ _ (rcomp_functional T fg fx),
      rf_single T _ _ _ (rcomp_functional T fg fx))
-    = (rd_rcomp_dom T fg fx, rd_rcomp_total T fg fx, rd_rcomp_single T fg fx)
+    = (rd_rcomp_dom T (rf_dom T _ _ _ fg) (rf_dom T _ _ _ fx),
+       rd_rcomp_total T (rf_dom T _ _ _ fg) (rf_total T _ _ _ fg) (rf_total T _ _ _ fx),
+       rd_rcomp_single T (rd_rcomp_core T fg fx))
   := idpath.
 
 Example rf_equiv_dom `{Funext} {Sg : FolSig} (T : RegTheory Sg) {m k : nat} {p : rform Sg m}

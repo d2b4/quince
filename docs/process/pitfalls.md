@@ -1350,5 +1350,13 @@ entry when the tool is fixed so that the trap is gone.
   (2026-10-30, `Logic/RegularProduct`). Under Univalence,
   `rt_class_path_deriv` (`Logic/RegularPullback`) gives the derivation
   merely, enough inside a proof of a proposition (2026-10-30).
+- A lemma about composites in R(T) that needs only the domains or
+  totality of the factors should take those derivations, not
+  `RFunctional` records: a converse `rconv φ` is a factor of the
+  mediating map of a coequalizer but is not single-valued.
+  `rd_rcomp_dom`, `rd_rcomp_total` and `rd_rcomp_single` (from an
+  `RCompCore`) in `Logic/RegularCompose` take them so (2026-10-30,
+  `Logic/RegularCover`). In a section with `` `{Univalence} `` the
+  instance is named `H`, so `intros c H` fails with "H is already used".
 - In a section over `rt_ob`, `(b.1 + a.1)` with no scope parses as a
   sum of types; write `(b.1 + a.1)%nat` (2026-10-30, `Logic/RegularProduct`).
