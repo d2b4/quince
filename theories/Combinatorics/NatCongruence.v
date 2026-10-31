@@ -9,6 +9,7 @@
     sides ([nat_cong_scale]), and [u ≡ 0] says [k ∣ u]
     ([nat_cong_zero_iff]). A number whose square is [1] modulo [k] can
     be cancelled from a multiple of [k] ([nat_cong_unit_divides]).
+    Congruent numbers below the modulus are equal ([nat_cong_lt_eq]).
 
     Original: the congruence laws of any textbook of elementary number
     theory, stated additively for ℕ. Written for the Pell sequences of
@@ -19,6 +20,7 @@
     1. The relation
     2. Arithmetic
     3. Divisibility
+    4. Below the modulus
 
     Layer: Combinatorics.
     Dependencies: Combinatorics NatDivides, NatNormalize; HoTT Basics,
@@ -140,3 +142,23 @@ Proof.
   assert (E : x * (x * z) = x * x * z) by nat_norm; rewrite E; clear E.
   exact (transport (nat_cong k (x * x * z)) (nat_mul_one_l z) (nat_cong_mul_r z c)).
 Defined. (* data: the witnesses [i], [j] *)
+
+(** * 4. Below the modulus *)
+
+Lemma nat_cong_lt_le {k u v i j : nat} (e : u + k * i = v + k * j) (hv : v < k) : i <= j.
+Proof.
+  destruct (leq_dichotomy i j) as [l | l]; [exact l |].
+  destruct (equiv_leq_add _ _ l) as [m em]. destruct em.
+  assert (E : v = u + k * m + k).
+  { apply (isinj_nat_add_r (k * j)). refine (e^ @ _). nat_norm. }
+  destruct (lt_irrefl _ (lt_lt_leq_trans hv (transport (fun s => k <= s) E^
+    ((equiv_leq_add k _)^-1 (u + k * m; idpath))))).
+Qed.
+
+(** Mathlib's [Nat.ModEq] reduced by [Nat.mod_eq_of_lt] on both sides. *)
+Theorem nat_cong_lt_eq {k u v : nat} (c : nat_cong k u v) (hu : u < k) (hv : v < k) : u = v.
+Proof.
+  destruct c as [i [j e]].
+  assert (E : i = j) by exact (leq_antisym (nat_cong_lt_le e hv) (nat_cong_lt_le e^ hu)).
+  destruct E. exact (isinj_nat_add_r _ _ _ e).
+Qed.

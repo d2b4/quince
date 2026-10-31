@@ -1464,6 +1464,24 @@ available; use a `nat_case` lemma, as in `PellSquare`. A `_` of type
 `(n | m)` or `n < m` in `refine` is often filled by instance search,
 so the goal count differs from what the tactic expects.
 
+**Landed** (2026-10-31): (e4c3), as `Logic/PellCongruence`
+(`pell_x_add_sub`, `pell_x_reflect`, `pell_x_anti`, `pell_x_period`,
+`pell_x_period_mul`, `pell_x_reflect4`, `pell_cong_of_cong`,
+`pell_x_sub_y_cong`), `PellResidue` (`pell_x_inj`, `pell_x_mono`,
+`pell_x_two_lt`, `pell_x_cong_eq`, `pell_x_cong_eq4`,
+`pell_x_cong_index`) and `nat_cong_lt_eq` in
+`Combinatorics/NatCongruence`. The reflection rests on
+`x_i + x_{i+2k} = 2·x_k·x_{i+k}`, so Mathlib's `x_{2n−j}` becomes a
+hypothesis `i + j = n + n`. `x_sub_y_dvd_pow` is stated with `y + c = a`
+and `2ay = t + (y² + 1)`, the form `eq_pow_of_pell` uses (`ta`).
+Mathlib's `eq_of_xn_modEq` lemmas compare `%` remainders and carry an
+exception at `a = 2, n = 1`; with `0 < i ≤ n` assumed, as
+`matiyasevic` has it, the exception never arises, and the one hard case
+(`x_n = x_i + x_m`, `i, m < n`) fails because `x_{n'+1} > 2x_{n'}`.
+For (e4c4): `matiyasevic` also needs the Chinese remainder theorem for
+coprime `u` and `4y` to choose `b`, and `pell_solution_iff` for the
+converse; `Logic/PellSquare`'s `pell_dvd_of_ysq_dvd` gives `y_i ∣ n`.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
