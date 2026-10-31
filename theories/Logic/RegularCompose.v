@@ -14,8 +14,9 @@
     Original, following Butz, "Regular categories and regular logic"
     (BRICS Lecture Series LS-98-2, October 1998), section 6, p. 26,
     which defines the composite and leaves "as an exercise to show
-    that this is indeed well-defined": that exercise is this file. Scope [k + (l + m)] holds [ȳ], [z̄], [x̄] as the blocks
-    [blk1], [blk2], [blk3] of Logic/RegularFunctional.v.
+    that this is indeed well-defined": that exercise is this file and
+    Logic/RegularLaws.v. Scope [k + (l + m)] holds [ȳ], [z̄], [x̄] as
+    the blocks [blk1], [blk2], [blk3] of Logic/RegularFunctional.v.
 
     Contents:
     1. Substitutions through blocks, pointwise
@@ -40,13 +41,15 @@ From Quince.Logic Require Import Syntax RegularSyntax RegularCalculus RegularDer
 
 (** * 1. Substitutions through blocks, pointwise *)
 
-(** A pointwise goal over a scope [a + b]: split the variable into
-    the two blocks, and compute pairs of tuples and lifted
-    substitutions at each. *)
-Local Ltac blk_pw := refine (fin_split_ind _ _ _ _ _); intro;
+(** A pointwise goal: compute pairs of tuples and lifted
+    substitutions at a variable of either block; [blk_pw] first splits
+    a variable of a scope [a + b] into the two blocks. *)
+Ltac blk_simp :=
   repeat (first [rewrite fin_app_l | rewrite fin_app_r | rewrite lift_sub_fin_l
                 | rewrite lift_sub_fin_r | progress (unfold blk1, blk2, blk3, bvar, ovar; cbn)]);
   reflexivity.
+
+Ltac blk_pw := refine (fin_split_ind _ _ _ _ _); intro; blk_simp.
 
 Section Pointwise.
 
