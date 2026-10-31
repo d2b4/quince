@@ -1035,11 +1035,4 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S5-20** (seventh review of section 5, 2026-10-31):
-  `Analysis/NatRound.INR_lt_inv` (`INR n < INR m -> n < m`), used in
-  `Complexity/AkraBazziNat`, is a fact about `INR` alone, the strict
-  partner of `Reals/Archimedean.INR_le_inv`, but sits in an analysis
-  file, so a file below `Analysis/` that needs it must import a rounding
-  file or prove it again (S18-3 moved the other `INR` lemmas down for
-  that reason). Fix (one batch): move it to `Reals/Archimedean` beside
-  `INR_le_inv`, keeping its statement and name.
+None open.

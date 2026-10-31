@@ -143,7 +143,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/ExpBernsteinBound.v` | original over `Analysis/ExpSeries`, `GeometricSeries`, `AbsoluteSeries` and `TaylorPoly` [77] |
 | `theories/Analysis/BoundedOscillation.v` | original (a real function bounded above with values within `c` of each other takes them in some `[a, a + c]`, by the least upper bound; moved from `Probability/McDiarmidSharp` on 2026-10-28) |
 | `theories/Analysis/BoundedDifferences.v` | original (splices of sequences, and a function of sequences with bounded coordinate differences bounded by telescoping along them; sections 1 and 2 of `Probability/DoobProcess`, moved from it on 2026-10-30) |
-| `theories/Analysis/NatRound.v` | original (the ceiling and the floor of a real as naturals, the least witnesses of `Combinatorics/BoundedSearch`'s `minimal_n`; added 2026-10-30) |
+| `theories/Analysis/NatRound.v` | original (the ceiling and the floor of a real as naturals, the least witnesses of `Combinatorics/BoundedSearch`'s `minimal_n`; added 2026-10-30; `INR_lt_inv` moved to `Reals/Archimedean` by the fix of S5-20, 2026-10-31) |
 | `theories/Analysis/HalfPow.v` | original (the halving sequence `1 / 2^n`, its partial sums and the tolerances `eps / 2^(k+1)`; moved from `Topology/Dyadic` and `Measure/LebesgueOuter` on 2026-10-29, replacing `Measure/SigmaFiniteWeight`'s copy, fixing S12-10) |
 | `theories/Complexity/Asymptotic.v` | original; statements after Lehman, Leighton and Meyer (2018) [78] |
 | `theories/Complexity/AsymptoticSmall.v` | original; statements after Lehman, Leighton and Meyer (2018) and Balbach [79] |

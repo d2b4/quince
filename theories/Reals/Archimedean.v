@@ -53,6 +53,11 @@ Proof.
   exact (Empty_rec (Rlt_irrefl _ (Rle_lt_trans _ _ _ h (INR_lt m n l)))).
 Qed.
 
+Lemma INR_lt_inv (n m : nat) (h : INR n < INR m) : (n < m)%nat.
+Proof.
+  destruct (leq_dichotomy m n) as [l | l]; [destruct (Rlt_not_le _ _ h (INR_le _ _ l)) | exact l].
+Qed.
+
 Lemma INR_mul_nat (n m : nat) : INR (n * m) = INR n * INR m.
 Proof. rewrite !INR_of_nat. exact (of_nat_mul n m). Qed.
 

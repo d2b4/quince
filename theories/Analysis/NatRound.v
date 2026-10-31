@@ -32,12 +32,6 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. The ceiling *)
 
-(** The order of [nat] read off that of [R]. *)
-Lemma INR_lt_inv (n m : nat) (h : INR n < INR m) : (n < m)%nat.
-Proof.
-  destruct (leq_dichotomy m n) as [l | l]; [destruct (Rlt_not_le _ _ h (INR_le _ _ l)) | exact l].
-Qed.
-
 Lemma ceil_exists (x : R) : hexists (fun n : nat => x ≤ INR n).
 Proof.
   refine (Trunc_functor (-1) _ (archimedes x)). intros [n h]. exact (n; Rlt_le_incl _ _ h).
