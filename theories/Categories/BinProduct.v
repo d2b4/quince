@@ -3,9 +3,10 @@
     into [a] and [b], the morphisms into [p] composing to them form a
     contractible type; injections make a coproduct dually. Both are
     propositions under Funext. A product determines its pairing, any
-    two products of the same objects are isomorphic, and in the
-    precategory of sets the cartesian product and the sum are a product
-    and a coproduct.
+    two products of the same objects are isomorphic, an object
+    isomorphic to a product is one ([isbinproduct_iso], original), and
+    in the precategory of sets the cartesian product and the sum are a
+    product and a coproduct.
 
     Translated from UniMath CategoryTheory.Limits.BinProducts
     ([isBinProduct], [BinProduct], [BinProductArrow]; Benedikt Ahrens,
@@ -79,6 +80,33 @@ Section Pairing.
 End Pairing.
 
 (** * 2. Uniqueness up to isomorphism *)
+
+(** An object isomorphic to a product is a product, with the
+    projections composed with the isomorphism. *)
+Lemma isbinproduct_iso {C : PreCategory} {a b p q : C} {p1 : hom p a} {p2 : hom p b}
+  (hp : IsBinProduct p1 p2) (i : hom q p) (hi : IsIso i)
+  : IsBinProduct (cat_comp i p1) (cat_comp i p2).
+Proof.
+  intros c f g.
+  pose (j := iso_inv hi).
+  (* [k · i] is a cone over [p] whenever [k] is one over [q]. *)
+  pose (cone := fun (k : hom c q) (e1 : cat_comp k (cat_comp i p1) = f)
+                  (e2 : cat_comp k (cat_comp i p2) = g)
+                => (cat_comp k i; (assoc' _ _ _ @ e1, assoc' _ _ _ @ e2))
+                   : {h : hom c p & prod (cat_comp h p1 = f) (cat_comp h p2 = g)}).
+  (* [h · j · i = h]. *)
+  assert (ji : forall h : hom c p, cat_comp (cat_comp h j) i = h).
+  { intro h. exact (assoc' _ _ _ @ ap (cat_comp h) (iso_retr hi) @ id_right h). }
+  pose (h := @center _ (hp c f g)).
+  snapply Build_Contr.
+  - exists (cat_comp h.1 j). split.
+    + exact (assoc _ _ _ @ ap (fun w => cat_comp w p1) (ji h.1) @ fst h.2).
+    + exact (assoc _ _ _ @ ap (fun w => cat_comp w p2) (ji h.1) @ snd h.2).
+  - intros [k [e1 e2]].
+    apply path_sigma_hprop. cbn.
+    refine (ap (fun w => cat_comp w j) (ap pr1 (contr (cone k e1 e2))) @ _).
+    exact (assoc' _ _ _ @ ap (cat_comp k) (iso_sect hi) @ id_right k).
+Qed.
 
 Definition iso_binproduct {C : PreCategory} {a b : C} (P Q : BinProduct a b)
   : Iso (bp_ob P) (bp_ob Q).

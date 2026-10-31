@@ -262,8 +262,3 @@ maintain status columns. Pitfalls met while proving are in
   "Realizability: an introduction to its categorical side", section
   2.2, both from UniMath's `PERMorphisms.v` header and unread; check
   them and fix its header and ledger note 84.
-- 2026-10-31: the map has no row for UniMath's constant object
-  functor from the base to partial setoids (`PartialEqRels.PERConstantObjects`);
-  section 4 of `PERTerminal` and section 6 of `PERBinProducts`, its
-  preservation of terminal objects and binary products, wait for one.
-  Add the row under section 19's Hyperdoctrines (g2) rows.
