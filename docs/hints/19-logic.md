@@ -1780,6 +1780,25 @@ values below `K` count. A `Drel` relation need not be a proposition:
 `hexists (fun c => T ν) → T ν` does not hold, so the case `K = 0` goes
 through `drel_ex` and `drel_ren S`, not `strip_truncations`.
 
+**Landed** (2026-10-31): (e4d4d2), as `Logic/DioCipherElem`
+(`cipher_const_iff`, `cipher_pred_iff`, `dc_ctest`, `dc_small`,
+`dcs_ctest`, `dcs_small`, `dc_ctest_iff`, `dcs_ctest_iff`,
+`drel_dc_ctest`, `drel_dcs_ctest`). `dc_ctest c C y u u′ q ν` reads
+the cipher of variable `x` as `C x`, the bound variable's as `y`, the
+other parameters in `ν` (`dc_par x (S j)` reads `ν j`). The side
+conditions `m < 2^q` and `ν j < 2^q` sit inside the test, so
+`dcs_ctest_iff` reads: test `↔ dcs_small l q ν × ∀ i ∈ [1, n],
+dcs_sem l (λx. b x i) (vcons (vec_pred i) ν)`, given `cipher_ones q n
+u u′`, `y` the cipher of `vec_pred`, digits `b x i < 2^q` everywhere,
+and `C x` the cipher of `b x` for `x < dcs_bound l`. For (e4d4d3):
+soundness needs no bound on `q` beyond `cipher_ones`; completeness
+picks `q` above `n + 1`, every entry, constant and parameter, and
+reads the digits of a bounded `b` from `cipher_bounded` (entries are
+bounded only on places). `drel_dcs_ctest` takes the positions of `C`
+(`σ`), `y`, `u`, `u′`, `q` and the parameters (`τ`) in the valuation,
+so it fits `drel_ex_many`'s `vapp K C ρ` with `σ = idmap` and
+`vapp_lt`.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
