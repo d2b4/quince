@@ -40,7 +40,7 @@ its paragraph; what was fixed or closed, a review that found nothing,
 and the map's revision history are recorded in commit messages, which
 `git log` reads.
 
-Last revised 2026-10-30, when Hyperdoctrines (d1) landed, after (a) to (c) landed, after Subobjects and regular logic (e3e) landed, after S18-4 was fixed, after S10-8 was fixed, after the review of section 10 recorded S10-8 and S18-4, after Subobjects and regular logic (e2) was split and its (e2a) landed, after (e1b) landed, after (e) was split and its (e1a) landed, after (d5d) landed, after (d5c2) landed, after (d5c1) landed, after (d5c) was split, after (d5b) landed, after (d5) was split and its (d5a) landed, after (d4b) landed, after (d4) was split and its (d4a) landed, after (d3d) landed, after (d3c) landed, after (d3b) landed, after (d3) was split and its (d3a) landed, after (d2c) landed, after (d2b) landed, after (d2) was split and its (d2a) landed, after S9-8 was fixed, after the review of section 9 recorded it, after Subobjects and regular logic (d) was split and its (d1) landed. Revise the map when a node changes state, not
+Last revised 2026-10-30, when the review of section 11 recorded S11-15, after Hyperdoctrines (d1) landed, after (a) to (c) landed, after Subobjects and regular logic (e3e) landed, after S18-4 was fixed, after S10-8 was fixed, after the review of section 10 recorded S10-8 and S18-4, after Subobjects and regular logic (e2) was split and its (e2a) landed, after (e1b) landed, after (e) was split and its (e1a) landed, after (d5d) landed, after (d5c2) landed, after (d5c1) landed, after (d5c) was split, after (d5b) landed, after (d5) was split and its (d5a) landed, after (d4b) landed, after (d4) was split and its (d4a) landed, after (d3d) landed, after (d3c) landed, after (d3b) landed, after (d3) was split and its (d3a) landed, after (d2c) landed, after (d2b) landed, after (d2) was split and its (d2a) landed, after S9-8 was fixed, after the review of section 9 recorded it, after Subobjects and regular logic (d) was split and its (d1) landed. Revise the map when a node changes state, not
 on a schedule: update this date and the node's row. The batch's commit
 message records what changed.
 
@@ -959,4 +959,26 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+S11-15, found by the review of section 11 (2026-10-30): the snoc of a
+family on `Fin`, `fun i => match i with inl j => f j | inr _ => x end
+: Fin (S k) -> X`, is defined eight times. `LinearAlgebra/FinSnoc` has
+it as `fin_snoc`, generic in `X`. The other seven definitions are
+`kenv_cons` (`Logic/KripkeModel`, used in six files), `args_snoc`
+(`Logic/FormEnum`), `bvec_snoc` (`TypeTheory/MonotoneBool`),
+`subset_extend` (`Combinatorics/FinSubsets`), `vec_extend`
+(`Optimization/FourierMotzkinStep`), `embed` at `0`
+(`Analysis/PartialIncrement`), and `vec_snoc`, uncurried
+(`Topology/CompactBox`, used by `Measure/VecSigma`). `fjoin`
+(`Tensor/MultilinearExpand`) is `LinearAlgebra/FunSum`'s
+`equiv_fun_succ`, whose section takes a commutative ring that it does
+not use. The same match is also written inline in `LinearSystem`,
+`KernelNonzero` and `Analysis/BolzanoWeierstrass`. A lemma about one
+copy (`subset_extend_ext`, `fin_snoc_eta`, `vec_unsnoc_snoc`) serves
+none of the others, and the next file that extends a family on `Fin`
+adds a ninth copy. All of these definitions live in layers that may
+import `Hierarchy/`. Fix, one batch: move `fin_snoc`, `fin_snoc_eta`
+and `equiv_fun_succ` (under `Funext` alone) to a new `Hierarchy/FinSnoc`.
+Delete `kenv_cons`, `args_snoc`, `bvec_snoc`, `subset_extend`,
+`vec_extend` and `embed`, and replace their uses by `fin_snoc`; all of
+them are convertible to it. Define `vec_snoc` and `fjoin` through it,
+and keep every other statement unchanged.
