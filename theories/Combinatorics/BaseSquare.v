@@ -28,15 +28,15 @@
     4. The square of a 0-1 number
 
     Layer: Combinatorics.
-    Dependencies: Combinatorics SparseCipher, BaseDigits, BinaryMeet,
-    NatDouble, NatDivMod, NatNormalize; HoTT Basics, Types,
+    Dependencies: Combinatorics SparseCipher, DigitShift, BaseDigits,
+    BinaryMeet, NatDouble, NatDivMod, NatNormalize; HoTT Basics, Types,
     Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Combinatorics Require Import SparseCipher BaseDigits BinaryMeet NatDouble
-  NatDivMod NatNormalize.
+From Quince.Combinatorics Require Import SparseCipher DigitShift BaseDigits BinaryMeet
+  NatDouble NatDivMod NatNormalize.
 
 Local Open Scope nat_scope.
 

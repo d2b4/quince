@@ -940,7 +940,7 @@ Intuitionistic logic comes first; a classical result takes
 | Incompleteness and ordinal analysis (e4d2): the binomial coefficient Diophantine, `C(b, a)` as a digit of `(1 + q)ᵇ` in base `q = 2^(b+1)`, so `a ≼ b` is `Drel` (split 2026-10-31) | present | Quince `Logic/DioBinomial` (`binom_expand`, `digit_unique`, `choose_rel_iff`, `drel_choose`, `dfun_choose`, `drel_bitle`); original, following Larchey-Wendling and Forster (2022), section 5.2 (p. 35:16) and Lemma 2.9 (p. 35:10); [hint](hints/19-logic.md) |
 | Incompleteness and ordinal analysis (e4d3a): digit-wise AND ("projection") and orthogonality Diophantine: `x ⊥ y ↔ x ≼ x + y`, and `c = a & b` through `a = c + x`, `b = c + y`, `c ≼ a`, `c ≼ b`, `x ⊥ y` (split 2026-10-31) | present | Quince `Combinatorics/BinaryMeet` (`nat_meet`, `nat_orth_iff`, `nat_meet_iff`), `Logic/DioMeet` (`drel_orth`, `drel_meet`, `dfun_meet`); original, following Larchey-Wendling and Forster (2022), section 5.2 (p. 35:15); [hint](hints/19-logic.md) |
 | Incompleteness and ordinal analysis (e4d3b): numbers from base-`r` digits; in base `2ᵏ` the AND acts digit by digit on digits below `2ᵏ`, `+` always does, and digits below `r` are unique (split 2026-10-31) | present | Quince `Combinatorics/BaseDigits` (`base_val`, `nat_meet_block`, `base_val_meet`, `base_val_unique`, `base_val_add_iff`, `base_val_meet_iff`); original, following Larchey-Wendling and Forster (2022), Appendix C (pp. 35:39-35:40); [hint](hints/19-logic.md) |
-| Incompleteness and ordinal analysis (e4d3c): sparse ciphers `a₁r² + ⋯ + aₙr^(2ⁿ)` in base `r`: `+` acts on encoded vectors, and `au & (r − 1)u′ = bc & (r − 1)u′ ↔ ∀ i, aᵢ = bᵢcᵢ` for `r = 2^(4q)`, digits below `2^q` (split 2026-10-31) | present | Quince `Combinatorics/SparseCipher` (`cipher`, `cipher_mul_digits`, `cipher_add_iff`, `cipher_mask_iff`, `cipher_mask_iff_pow`); original, following Larchey-Wendling and Forster (2022), Appendix C (pp. 35:38-35:40); [hint](hints/19-logic.md) |
+| Incompleteness and ordinal analysis (e4d3c): sparse ciphers `a₁r² + ⋯ + aₙr^(2ⁿ)` in base `r`: `+` acts on encoded vectors, and `au & (r − 1)u′ = bc & (r − 1)u′ ↔ ∀ i, aᵢ = bᵢcᵢ` for `r = 2^(4q)`, digits below `2^q` (split 2026-10-31) | present | Quince `Combinatorics/SparseCipher`, `CipherMask`, `DigitShift`; original, following Larchey-Wendling and Forster (2022), Appendix C (pp. 35:38-35:40); [hint](hints/19-logic.md) |
 | Incompleteness and ordinal analysis (e4d3d): the ciphers `u` of `[1; …; 1]` and `u′` of `[0; 1; …; 1]` satisfy `1 + (r − 1)w = r^(2ⁿ⁺¹+1)`, `u² & w = u′`, `u² = u′ + (u² & 2w)`, `r² + u′ = u + r^(2ⁿ⁺¹)` and `r⁴ ∣ u′` (split 2026-10-31) | present | Quince `Combinatorics/CipherOnes` (`all_ones_eq`, `cipher_one_sq`, `cipher_one_sq_meet`, `cipher_one_shift`, `cipher_one'_div`); original, following Larchey-Wendling and Forster (2022), p. 35:16; [hint](hints/19-logic.md) |
 | Incompleteness and ordinal analysis (e4d3e): the system of (e4d3d), with `r = 2^(4q)` and `n + 1 < q`, has only `u` and `u′` as solutions (split 2026-10-31) | present | Quince `Combinatorics/BaseSquare` (`base_val_sq`, `base_digits_exist`) and `Combinatorics/CipherOnesUnique` (`cipher_digits_forced`, `cipher_one_unique`, `cipher_one_unique_pow`); original, after the statement of `seqs_of_ones_dio` (statement only); [hint](hints/19-logic.md) |
 | Incompleteness and ordinal analysis (e4d3f): `u` and `u′` as `Drel` in `q` and `n`, from (e4d3e) and `drel_meet` (split 2026-10-31) | present | Quince `Logic/DioCipher` (`cipher_ones`, `cipher_sys`, `cipher_ones_iff`, `drel_cipher_ones`); original, following Larchey-Wendling and Forster (2022), p. 35:16; [hint](hints/19-logic.md) |
@@ -1028,15 +1028,6 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S4-17** (seventh review of section 4, 2026-10-31):
-  `Combinatorics/SparseCipher` has 462 lines, near twice the guideline,
-  in four subjects: shifted digit families with `base_val` lemmas (§1),
-  sparse ciphers (§2), the digits of a product (§3), and the masks
-  `cipher_mask_iff` and `cipher_mask_iff_pow` (§4). Its users are the
-  `Cipher*` files and `Logic/DioCipher*`. Fix (one batch, statements
-  unchanged): §1 into a new `Combinatorics/DigitShift`, §4 into a new
-  `Combinatorics/CipherMask`, §2–§3 stay; ledger rows and map rows
-  follow. Take it after S4-15, which removes §1's power lemmas.
 - **S4-18** (seventh review of section 4, 2026-10-31): no map row names
   `Combinatorics/NatNormalize`, the `nat_norm` normaliser of the
   2026-10-31 foundation gap; every other file of `Combinatorics/` is

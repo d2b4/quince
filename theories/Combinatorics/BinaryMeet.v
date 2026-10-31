@@ -70,6 +70,13 @@ Qed.
 
 Definition nat_meet_zero_l (b : nat) : nat_meet 0 b = 0 := idpath.
 
+Lemma nat_meet_zero_r (x : nat) : nat_meet x 0 = 0.
+Proof.
+  unfold nat_meet. generalize x at 1 as k. intro k. revert x.
+  induction k as [| k IH]; intro a; [reflexivity |].
+  cbn; destruct (nat_split a); rewrite IH; reflexivity.
+Qed.
+
 (** Fuel beyond [a] changes nothing. *)
 Lemma nat_meet_fuel_stable (n m a b : nat) (hn : a <= n) (hm : a <= m)
   : nat_meet_fuel n a b = nat_meet_fuel m a b.

@@ -3,11 +3,9 @@
     [r]. With no carries, [+] of ciphers is [+] of vectors
     ([cipher_add_iff]). The product of two ciphers has [bᵢcᵢ] at the
     place [2ⁱ⁺¹] and the cross terms [bᵢcⱼ + bⱼcᵢ] at the places [2ⁱ +
-    2ʲ], [i < j] ([cipher_mul_digits]); masking by [(r − 1)u′], where
-    [u′] is the cipher of [[0; 1; …; 1]], keeps the first and erases
-    the second, so [au & (r − 1)u′ = bc & (r − 1)u′] holds exactly when
-    [aᵢ = bᵢcᵢ] for every [i] ([cipher_mask_iff], [cipher_mask_iff_pow]
-    for [r = 2^(4q)] and digits below [2^q]).
+    2ʲ], [i < j] ([cipher_mul_digits]); Combinatorics/CipherMask masks
+    the cross terms away. The shifted digit families the product is
+    built from are Combinatorics/DigitShift's.
 
     Original, following Larchey-Wendling and Forster, "Hilbert's tenth
     problem in Coq (extended version)", LMCS 18:1 (2022), arXiv
@@ -18,109 +16,27 @@
     induction on [n], and the cross terms are never named: the mask
     needs only that every digit is below [r] and that the digit at
     [2ⁱ⁺¹] is [bᵢcᵢ]. The bound on the digits is a hypothesis
-    ([bᵢcⱼ + bⱼcᵢ < r]), which [r = 2^(4q)] meets.
+    ([bᵢcⱼ + bⱼcᵢ < r]), which [r = 2^(4q)] meets. The shifted digit
+    families moved to DigitShift and the masks to CipherMask on
+    2026-10-31 (S4-17).
 
     Contents:
-    1. Shifted digit families
-    2. Sparse ciphers
-    3. The digits of a product
-    4. Parallel sum and product
+    1. Sparse ciphers
+    2. The digits of a product
+    3. Parallel sum
 
     Layer: Combinatorics.
-    Dependencies: Combinatorics NatPow, BaseDigits, BinaryMeet, NatDouble,
-    NatNormalize; HoTT Basics, Types, Spaces.Nat.Core.
+    Dependencies: Combinatorics NatPow, BaseDigits, DigitShift,
+    NatDouble, NatNormalize; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Combinatorics Require Import NatPow BaseDigits BinaryMeet NatDouble NatNormalize.
+From Quince.Combinatorics Require Import NatPow BaseDigits NatDouble NatNormalize DigitShift.
 
 Local Open Scope nat_scope.
 
-(** * 1. Shifted digit families *)
-
-(** [digit_shift K e]: the family [e] moved up [K] places, [0] below. *)
-Fixpoint digit_shift (K : nat) (e : nat -> nat) : nat -> nat
-  := match K with
-     | O => e
-     | S K => fun p => match p with O => O | S p => digit_shift K e p end
-     end.
-
-(** [digit_unit x]: the digit [x] at place [0] and nothing else. *)
-Definition digit_unit (x p : nat) : nat := match p with O => x | S _ => O end.
-
-Example digit_shift_example
-  : (base_val 10 (digit_shift 2 S) 4, digit_unit 7 0, digit_unit 7 3) = (2100, 7, 0)
-  := idpath.
-
-Lemma digit_shift_lt (K : nat) (e : nat -> nat) (p : nat) (h : p < K) : digit_shift K e p = 0.
-Proof.
-  revert p h; induction K as [| K IH]; intros p h; [destruct (not_lt_zero_r _ h) |].
-  destruct p as [| p]; [reflexivity |]. exact (IH p (leq_pred' h)).
-Qed.
-
-Lemma digit_shift_ge (K : nat) (e : nat -> nat) (p : nat) (h : K <= p)
-  : digit_shift K e p = e (p - K).
-Proof.
-  revert p h; induction K as [| K IH]; intros p h; [cbn; rewrite nat_sub_zero_r; reflexivity |].
-  destruct p as [| p]; [destruct (not_lt_zero_r _ h) |]. exact (IH p (leq_pred' h)).
-Qed.
-
-Lemma digit_shift_unit_ne (K x p : nat) (h : p <> K) : digit_shift K (digit_unit x) p = 0.
-Proof.
-  revert p h; induction K as [| K IH]; intros p h; destruct p as [| p].
-  - destruct (h idpath).
-  - reflexivity.
-  - reflexivity.
-  - exact (IH p (fun e => h (ap S e))).
-Qed.
-
-Lemma digit_shift_unit_eq (K x : nat) : digit_shift K (digit_unit x) K = x.
-Proof. induction K as [| K IH]; [reflexivity | exact IH]. Qed.
-
-Lemma base_val_zero (r N : nat) (d : nat -> nat) (h : forall i, d i = 0) : base_val r d N = 0.
-Proof.
-  revert d h; induction N as [| N IH]; intros d h; [reflexivity |].
-  cbn [base_val]. rewrite (h 0), (IH _ (fun i => h (S i))). nat_norm.
-Qed.
-
-(** Multiplying by [rᴷ] shifts the digits up [K] places. *)
-Lemma base_val_shift (r K N : nat) (e : nat -> nat)
-  : nat_pow r K * base_val r e N = base_val r (digit_shift K e) (K + N).
-Proof.
-  induction K as [| K IH]; [cbn; nat_norm |].
-  cbn [base_val digit_shift nat_add]. rewrite <- IH.
-  change (nat_pow r (S K)) with (r * nat_pow r K). nat_norm.
-Qed.
-
-Lemma base_val_shift_unit (r K N x : nat) (h : K < N)
-  : base_val r (digit_shift K (digit_unit x)) N = x * nat_pow r K.
-Proof.
-  revert N h; induction K as [| K IH]; intros N h; (destruct N as [| N];
-    [destruct (not_lt_zero_r _ h) |]); cbn [base_val digit_shift].
-  - rewrite (base_val_zero r N (fun i => digit_unit x (S i)) (fun i => idpath)).
-    change (nat_pow r 0) with 1. cbn [digit_unit]. nat_norm.
-  - rewrite (IH N (leq_pred' h)). change (nat_pow r (S K)) with (r * nat_pow r K). nat_norm.
-Qed.
-
-(** Zero digits past [N] change nothing. *)
-Lemma base_val_extend (r N M : nat) (d : nat -> nat) (h : forall p, N <= p -> d p = 0)
-  : base_val r d (N + M) = base_val r d N.
-Proof.
-  revert d h; induction N as [| N IH]; intros d h.
-  - exact (base_val_zero r M d (fun p => h p (leq_zero_l p))).
-  - cbn [base_val nat_add].
-    rewrite (IH (fun i => d (S i)) (fun p hp => h (S p) (leq_succ hp))). reflexivity.
-Qed.
-
-Lemma base_val_scale (r N c : nat) (d : nat -> nat)
-  : c * base_val r d N = base_val r (fun i => c * d i) N.
-Proof.
-  revert d; induction N as [| N IH]; intro d; [cbn; nat_norm |].
-  cbn [base_val]. rewrite <- (IH (fun i => d (S i))). nat_norm.
-Qed.
-
-(** * 2. Sparse ciphers *)
+(** * 1. Sparse ciphers *)
 
 Lemma nat_lt_neq {m n : nat} (h : m < n) : m <> n.
 Proof. intro e; destruct e; exact (lt_irrefl _ h). Qed.
@@ -204,7 +120,7 @@ Proof.
   rewrite (base_val_shift_unit r _ _ _ (leq_refl _)). reflexivity.
 Qed.
 
-(** * 3. The digits of a product *)
+(** * 2. The digits of a product *)
 
 (** The product of two ciphers has a digit family below [r] with
     [bᵢcᵢ] at the place [2ⁱ⁺¹], provided the cross sums [bᵢcⱼ + bⱼcᵢ]
@@ -279,7 +195,7 @@ Proof.
         exact (hDi i hi l).
 Qed.
 
-(** * 4. Parallel sum and product *)
+(** * 3. Parallel sum *)
 
 (** Parallel sum: with no carries, [a = b + c] component by component. *)
 Theorem cipher_add_iff (r n : nat) (a b c : nat -> nat) (ha : forall i, a i < r)
@@ -300,154 +216,3 @@ Proof.
     + rewrite !z. reflexivity.
     + destruct e^. rewrite !(sparse_at _ n i hi hin). exact (h i hi hin).
 Qed.
-
-(** The vectors [[1; …; 1]] and [[0; 1; …; 1]], read from place [1]. *)
-Definition vec_one (i : nat) : nat := 1.
-
-Definition vec_one' (i : nat) : nat
-  := match i with O | S O => O | S (S _) => 1 end.
-
-(** [u′] for [n = 1] in base [4] is [0·4² + 1·4⁴]. *)
-Example vec_one_example : (cipher 4 vec_one 2, cipher 4 vec_one' 2) = (272, 256) := idpath.
-
-Lemma mask_digit_lt (k s : nat) (hs : s < 2) : (nat_pow 2 k - 1) * s < nat_pow 2 k.
-Proof.
-  pose proof (nat_pow_two_pos k) as hp.
-  destruct s as [| [| s]].
-  - rewrite nat_mul_zero_r. exact hp.
-  - rewrite nat_mul_one_r. destruct (nat_pow 2 k) as [| m]; [destruct (not_lt_zero_r _ hp) |].
-    cbn. rewrite nat_sub_zero_r. exact (leq_refl _).
-  - destruct (not_lt_zero_r _ (leq_pred' (leq_pred' hs))).
-Qed.
-
-Lemma nat_meet_zero_r (x : nat) : nat_meet x 0 = 0.
-Proof.
-  unfold nat_meet. generalize x at 1 as k. intro k. revert x.
-  induction k as [| k IH]; intro a; [reflexivity |].
-  cbn; destruct (nat_split a); rewrite IH; reflexivity.
-Qed.
-
-(** [2ᵏ − 1] has all [k] binary digits set, so it keeps any [x < 2ᵏ]. *)
-Lemma nat_meet_ones (k x : nat) (h : x < nat_pow 2 k) : nat_meet x (nat_pow 2 k - 1) = x.
-Proof.
-  revert x h; induction k as [| k IH]; intros x h.
-  - destruct x as [| x]; [reflexivity | destruct (not_lt_zero_r _ (leq_pred' h))].
-  - assert (e : nat_pow 2 (S k) - 1 = S (nat_double (nat_pow 2 k - 1))).
-    { pose proof (nat_pow_two_pos k) as hp. rewrite nat_pow_two_succ.
-      destruct (nat_pow 2 k) as [| m]; [destruct (not_lt_zero_r _ hp) |].
-      cbn. rewrite nat_sub_zero_r. reflexivity. }
-    rewrite e, nat_pow_two_succ in *. clear e.
-    destruct (nat_parity x) as [[a ea] | [a ea]]; destruct ea^.
-    + rewrite nat_meet_even_odd, (IH a (nat_double_lt_inv _ _ h)). reflexivity.
-    + rewrite nat_meet_odd_odd, (IH a (nat_double_lt_odd h)). reflexivity.
-Qed.
-
-Example nat_meet_ones_example : (nat_meet 5 (nat_pow 2 3 - 1), nat_meet 9 0) = (5, 0) := idpath.
-
-Lemma mask_digit_meet (k x s : nat) (hx : x < nat_pow 2 k) (hs : s < 2)
-  : nat_meet x ((nat_pow 2 k - 1) * s) = x * s.
-Proof.
-  destruct s as [| [| s]].
-  - rewrite !nat_mul_zero_r. exact (nat_meet_zero_r x).
-  - rewrite !nat_mul_one_r. exact (nat_meet_ones k x hx).
-  - destruct (not_lt_zero_r _ (leq_pred' (leq_pred' hs))).
-Qed.
-
-(** Parallel product (Matiyasevich's equation (40) as (C.3)): masking
-    by [(r − 1)u′] reads off [aᵢ = bᵢcᵢ], for [r = 2ᵏ] and digits whose
-    cross sums stay below [r]. *)
-Theorem cipher_mask_iff (k n : nat) (a b c : nat -> nat)
-  (ha : forall i j, a i + a j < nat_pow 2 k)
-  (hbc : forall i j, b i * c j + b j * c i < nat_pow 2 k)
-  : nat_meet (cipher (nat_pow 2 k) a n * cipher (nat_pow 2 k) vec_one n)
-      ((nat_pow 2 k - 1) * cipher (nat_pow 2 k) vec_one' (S n))
-    = nat_meet (cipher (nat_pow 2 k) b n * cipher (nat_pow 2 k) c n)
-        ((nat_pow 2 k - 1) * cipher (nat_pow 2 k) vec_one' (S n))
-    <-> (forall i, 0 < i -> i <= n -> a i = b i * c i).
-Proof.
-  assert (ha' : forall i j, a i * vec_one j + a j * vec_one i < nat_pow 2 k).
-  { intros i j. unfold vec_one. rewrite !nat_mul_one_r. exact (ha i j). }
-  destruct (cipher_mul_digits _ n a vec_one ha') as [Da [[[eA hA] _] hAi]].
-  destruct (cipher_mul_digits _ n b c hbc) as [Db [[[eB hB] _] hBi]].
-  assert (hv : forall p, sparse vec_one' (S n) p < 2).
-  { refine (sparse_lt _ _ _ _ _). intros [| [| i]]; exact _. }
-  assert (hm : forall p, (nat_pow 2 k - 1) * sparse vec_one' (S n) p < nat_pow 2 k)
-    by exact (fun p => mask_digit_lt k _ (hv p)).
-  rewrite eA, eB. unfold cipher. rewrite base_val_scale.
-  rewrite (base_val_meet k _ _ _ hA hm), (base_val_meet k _ _ _ hB hm).
-  rewrite (base_val_ext _ _ (fun p => nat_meet (Da p) _) (fun p => Da p * sparse vec_one' (S n) p)
-             (fun p _ => mask_digit_meet k _ _ (hA p) (hv p))).
-  rewrite (base_val_ext _ _ (fun p => nat_meet (Db p) _) (fun p => Db p * sparse vec_one' (S n) p)
-             (fun p _ => mask_digit_meet k _ _ (hB p) (hv p))).
-  assert (hlt : forall x s, x < nat_pow 2 k -> s < 2 -> x * s < nat_pow 2 k).
-  { intros x [| [| s]] hx hs.
-    - rewrite nat_mul_zero_r. exact (lt_leq_lt_trans (leq_zero_l x) hx).
-    - rewrite nat_mul_one_r. exact hx.
-    - destruct (not_lt_zero_r _ (leq_pred' (leq_pred' hs))). }
-  split.
-  - intros e i hi hin.
-    pose proof (base_val_unique _ _ _ _ (fun p => hlt _ _ (hA p) (hv p))
-                  (fun p => hlt _ _ (hB p) (hv p)) e
-                  (nat_pow 2 (S i)) (leq_succ (nat_pow_l_monotone 1 (leq_succ hin)))) as h.
-    cbn beta in h.
-    rewrite (sparse_at _ (S n) (S i) (leq_succ (leq_zero_l _)) (leq_succ hin)) in h.
-    destruct i as [| i]; [destruct (not_lt_zero_r _ hi) |].
-    cbn [vec_one'] in h. rewrite !nat_mul_one_r, (hAi _ hi hin), (hBi _ hi hin) in h.
-    unfold vec_one in h. rewrite nat_mul_one_r in h. exact h.
-  - intro h. apply base_val_ext. intros p hp.
-    destruct (sparse_cases (S n) p) as [z | [j [[hj hjn] e]]].
-    + rewrite !z, !nat_mul_zero_r. reflexivity.
-    + destruct e^. rewrite (sparse_at _ (S n) j hj hjn).
-      destruct j as [| [| j]];
-        [destruct (not_lt_zero_r _ hj) | cbn [vec_one']; rewrite !nat_mul_zero_r; reflexivity |].
-      assert (hj' : 0 < S j) by exact (leq_succ (leq_zero_l _)).
-      cbn [vec_one']. rewrite !nat_mul_one_r, (hAi _ hj' (leq_pred' hjn)), (hBi _ hj' (leq_pred' hjn)).
-      unfold vec_one. rewrite nat_mul_one_r. exact (h _ hj' (leq_pred' hjn)).
-Qed.
-
-(** For [x, y, z, w < 2^q] with [q ≥ 1], [xy + zw < 2^(2q+1) ≤ 2^(4q)]. *)
-Lemma digit_cross_lt (q x y z w : nat) (hq : 0 < q) (hx : x < nat_pow 2 q)
-  (hy : y < nat_pow 2 q) (hz : z < nat_pow 2 q) (hw : w < nat_pow 2 q)
-  : x * y + z * w < nat_pow 2 (4 * q).
-Proof.
-  assert (hm : forall u v, u < nat_pow 2 q -> v < nat_pow 2 q
-                           -> u * v < nat_pow 2 q * nat_pow 2 q).
-  { intros u v hu hv.
-    assert (e : S u * S v = S (u * v + u + v)) by nat_norm.
-    refine (leq_trans _ (leq_trans (nat_mul_r_monotone (S v) hu) (nat_mul_l_monotone _ hv))).
-    rewrite e. exact (leq_succ (leq_trans (leq_add_r _ u) (leq_add_r _ v))). }
-  refine (leq_trans (nat_add_r_monotone (z * w) (hm x y hx hy)) _).
-  refine (leq_trans (nat_add_l_monotone _ (leq_succ_l (hm z w hz hw))) _).
-  destruct q as [| q]; [destruct (not_lt_zero_r _ hq) |].
-  assert (e : nat_pow 2 (S q) * nat_pow 2 (S q) + nat_pow 2 (S q) * nat_pow 2 (S q)
-              = nat_pow 2 (S (S q + S q))).
-  { rewrite (nat_pow_two_succ (S q + S q)), nat_double_plus, nat_pow_add_r. reflexivity. }
-  rewrite e. refine (nat_pow_l_monotone 1 _).
-  assert (e4 : 4 * S q = S (S q + S q) + S (q + q)) by nat_norm.
-  rewrite e4. exact (leq_add_r _ _).
-Qed.
-
-(** The source's choice (Appendix C): [r = 2^(4q)], every component
-    below [2^q], [q ≥ 1]. *)
-Theorem cipher_mask_iff_pow (q n : nat) (hq : 0 < q) (a b c : nat -> nat)
-  (ha : forall i, a i < nat_pow 2 q) (hb : forall i, b i < nat_pow 2 q)
-  (hc : forall i, c i < nat_pow 2 q)
-  : nat_meet (cipher (nat_pow 2 (4 * q)) a n * cipher (nat_pow 2 (4 * q)) vec_one n)
-      ((nat_pow 2 (4 * q) - 1) * cipher (nat_pow 2 (4 * q)) vec_one' (S n))
-    = nat_meet (cipher (nat_pow 2 (4 * q)) b n * cipher (nat_pow 2 (4 * q)) c n)
-        ((nat_pow 2 (4 * q) - 1) * cipher (nat_pow 2 (4 * q)) vec_one' (S n))
-    <-> (forall i, 0 < i -> i <= n -> a i = b i * c i).
-Proof.
-  assert (h1 : 1 < nat_pow 2 q) by exact (nat_pow_two_lt (i := 0) hq).
-  refine (cipher_mask_iff _ n a b c _ _).
-  - intros i j. rewrite <- (nat_mul_one_r (a i)), <- (nat_mul_one_r (a j)).
-    exact (digit_cross_lt q _ _ _ _ hq (ha i) h1 (ha j) h1).
-  - intros i j. exact (digit_cross_lt q _ _ _ _ hq (hb i) (hc j) (hb j) (hc i)).
-Qed.
-
-(** In base [4], [[1]]: [au & 3u′ = 256 = bc & 3u′] for [b = c = [1]]. *)
-Example cipher_mask_example
-  : (nat_meet (cipher 4 vec_one 1 * cipher 4 vec_one 1) (3 * cipher 4 vec_one' 2),
-     nat_meet (cipher 4 (fun _ => 2) 1 * cipher 4 vec_one 1) (3 * cipher 4 vec_one' 2))
-    = (256, 512)
-  := idpath.

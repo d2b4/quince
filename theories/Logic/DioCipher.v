@@ -28,14 +28,14 @@
     Layer: Logic.
     Dependencies: Logic DioLogic, DioFun, DioPell, DioPow, DioMeet;
     Combinatorics NatPow, CipherOnesUnique, CipherOnes, SparseCipher,
-    BaseDigits, BinaryMeet, NatNormalize; HoTT Basics, Types,
+    CipherMask, BaseDigits, BinaryMeet, NatNormalize; HoTT Basics, Types,
     Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Combinatorics Require Import NatPow CipherOnesUnique CipherOnes SparseCipher BaseDigits
-  BinaryMeet NatNormalize.
+From Quince.Combinatorics Require Import NatPow CipherOnesUnique CipherOnes SparseCipher CipherMask
+  BaseDigits BinaryMeet NatNormalize.
 From Quince.Logic Require Import DioLogic DioFun DioPell DioPow DioMeet.
 
 Local Open Scope nat_scope.
