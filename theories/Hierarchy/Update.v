@@ -5,14 +5,16 @@
     ([update_same]) and [f j] at any [j] apart from [i]
     ([update_other]); updating by the value already there changes
     nothing ([update_self]); updates at two distinct points commute
-    ([update_comm]). For a constant family the transport drops out
+    ([update_comm]); a second update at the same point overrides the
+    first ([update_update]). For a constant family the transport drops out
     ([update_const]). Products of connected subsets, multilinear maps,
     the rows of a matrix and sequences of events all change one
     coordinate through it.
 
     Original; the statement shapes are Mathlib's [Function.update],
     [Function.update_self], [Function.update_of_ne],
-    [Function.update_eq_self], [Function.update_comm] and
+    [Function.update_eq_self], [Function.update_comm],
+    [Function.update_idem] and
     [Function.update_apply] (Mathlib, commit
     56a005855ea17e0b0958f73ec801ae140b0a1679,
     [Logic.Function.Basic]), with decidable paths in place of
@@ -73,6 +75,12 @@ Section Update.
     apply path_forall. intro k. unfold update.
     destruct (dec_paths j k) as [p | _], (dec_paths i k) as [p' | _]; try reflexivity.
     destruct p, p'. elim (q idpath).
+  Qed.
+
+  Lemma update_update `{Funext} (f : forall i, X i) (i : I) (a b : X i)
+    : update (update f i a) i b = update f i b.
+  Proof.
+    apply path_forall. intro j. unfold update. destruct (dec_paths i j); reflexivity.
   Qed.
 
 End Update.

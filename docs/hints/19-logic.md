@@ -1956,6 +1956,22 @@ compiled `µ y. |f v - x|`, which diverges unless the distance is `0`.
 `mm_sub_halts` on the first piece, then `mm_halts_forward` along its
 run to the next.
 
+**Landed** (2026-10-31): (e4f2), as `Logic/MinskyGadgets`
+(`mm_jump`, `mm_clear`, `mm_move`, `mm_move2`, `mm_copy`, each placed
+at a label `i` with its `_run` from `(i, ρ)` to `k + i`, `k` the
+gadget's length, ending in an `update` of `ρ`; `mm_halts_back`,
+`mm_sub_run_halts`). Every gadget needs a register `z` holding `0` to
+jump through; `mm_copy` also needs a spare `t` holding `0`, and
+returns it to `0`. The local tactic `mm_upd` proves a path of
+valuations built from updates register by register, dropping cases
+that make two distinct registers equal. For (e4f3): a compiled
+algorithm writes its output `o` as `ρ{o ← x}`, so clear `o` first
+(`mm_clear_run`), then add into it (`mm_move_run`, `mm_copy_run`);
+`mm_sub_run_halts` turns the whole machine's halting from `i` into
+its halting after each gadget. Labels are written `k + i`, which
+computes to `S (... i)`; `mm_sub_app_l` gives `i + length L`, so
+transport along `nat_add_comm`, as `mm_copy_run` does.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
