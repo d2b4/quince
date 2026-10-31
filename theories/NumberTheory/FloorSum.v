@@ -22,10 +22,10 @@
     4. The lattice-point count
 
     Layer: NumberTheory.
-    Dependencies: Totient; Combinatorics Counting, ListSum, FiniteSum;
-    Numbers Nat, Int, IntAbs; Algebra CRingTactic; Hierarchy Operations,
-    Notations, Monoid, Ring, FinNat, FinSets; HoTT Basics, Types,
-    Spaces.Nat, Spaces.Int.
+    Dependencies: Totient; Combinatorics NatDivision, Counting, ListSum,
+    FiniteSum; Numbers Nat, Int, IntAbs; Algebra CRingTactic; Hierarchy
+    Operations, Notations, Monoid, Ring, FinNat, FinSets; HoTT Basics,
+    Types, Spaces.Nat, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -62,32 +62,23 @@ Qed.
 
 (** * 2. A floor as a count *)
 
-Lemma mul_div_le (c d : nat) : (d * (c / d) <= c)%nat.
-Proof.
-  exact (transport (fun w => (d * (c / d) <= w)%nat) (nat_div_mod_spec c d)^ (leq_add_r _ _)).
-Qed.
-
-Lemma lt_mul_succ_div (c d : nat) (hd : (0 < d)%nat) : (c < d * S (c / d))%nat.
-Proof.
-  refine (transport (fun w => (w < d * S (c / d))%nat) (nat_div_mod_spec c d)^ _).
-  rewrite nat_mul_succ_r. exact (nat_add_l_strictly_monotone _ (nat_mod_lt_r c d hd)).
-Qed.
-
 (** [d(j + 1) ≤ c] exactly when [j < ⌊c/d⌋]. *)
 Lemma mul_succ_le_iff (c d j : nat) (hd : (0 < d)%nat)
   : (d * S j <= c)%nat <-> (j < c / d)%nat.
 Proof.
+  assert (hlt : (c < d * S (c / d))%nat).
+  { refine (transport (fun w => (c < d * w)%nat) _ (nat_lt_mul_div_succ d c hd)).
+    exact (nat_add_succ_r _ 0 @ ap S (nat_add_zero_r _)). }
   split.
   - intro l. apply gt_iff_not_leq. intro l'.
-    exact (lt_irrefl _ (lt_leq_lt_trans (leq_trans (nat_mul_l_monotone d (leq_succ l')) l)
-                                         (lt_mul_succ_div c d hd))).
-  - intro l. exact (leq_trans (nat_mul_l_monotone d l) (mul_div_le c d)).
+    exact (lt_irrefl _ (lt_leq_lt_trans (leq_trans (nat_mul_l_monotone d (leq_succ l')) l) hlt)).
+  - intro l. exact (leq_trans (nat_mul_l_monotone d l) (nat_leq_mul_div_l d c)).
 Qed.
 
 Lemma div_le_of_lt (x d g : nat) (l : (x < d * S g)%nat) : (x / d <= g)%nat.
 Proof.
   apply leq_iff_not_gt. intro c.
-  exact (lt_irrefl _ (lt_leq_lt_trans (leq_trans (nat_mul_l_monotone d c) (mul_div_le x d)) l)).
+  exact (lt_irrefl _ (lt_leq_lt_trans (leq_trans (nat_mul_l_monotone d c) (nat_leq_mul_div_l d x)) l)).
 Qed.
 
 (** When [⌊c/d⌋ ≤ g], it is the number of [j] in [1, …, g] with

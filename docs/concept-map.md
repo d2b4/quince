@@ -40,7 +40,7 @@ its paragraph; what was fixed or closed, a review that found nothing,
 and the map's revision history are recorded in commit messages, which
 `git log` reads.
 
-Last revised 2026-10-30, when the review of section 10 recorded S10-8 and S18-4, after Subobjects and regular logic (e2) was split and its (e2a) landed, after (e1b) landed, after (e) was split and its (e1a) landed, after (d5d) landed, after (d5c2) landed, after (d5c1) landed, after (d5c) was split, after (d5b) landed, after (d5) was split and its (d5a) landed, after (d4b) landed, after (d4) was split and its (d4a) landed, after (d3d) landed, after (d3c) landed, after (d3b) landed, after (d3) was split and its (d3a) landed, after (d2c) landed, after (d2b) landed, after (d2) was split and its (d2a) landed, after S9-8 was fixed, after the review of section 9 recorded it, after Subobjects and regular logic (d) was split and its (d1) landed. Revise the map when a node changes state, not
+Last revised 2026-10-30, when S10-8 was fixed, after the review of section 10 recorded S10-8 and S18-4, after Subobjects and regular logic (e2) was split and its (e2a) landed, after (e1b) landed, after (e) was split and its (e1a) landed, after (d5d) landed, after (d5c2) landed, after (d5c1) landed, after (d5c) was split, after (d5b) landed, after (d5) was split and its (d5a) landed, after (d4b) landed, after (d4) was split and its (d4a) landed, after (d3d) landed, after (d3c) landed, after (d3b) landed, after (d3) was split and its (d3a) landed, after (d2c) landed, after (d2b) landed, after (d2) was split and its (d2a) landed, after S9-8 was fixed, after the review of section 9 recorded it, after Subobjects and regular logic (d) was split and its (d1) landed. Revise the map when a node changes state, not
 on a schedule: update this date and the node's row. The batch's commit
 message records what changed.
 
@@ -951,21 +951,6 @@ None open.
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-S10-8, found by the review of section 10 (2026-10-30):
-`NumberTheory/FloorSum` re-proves two division bounds that
-`Combinatorics/NatDivModLaws` has, and imports through
-`Combinatorics/NatDivision`: `mul_div_le c d : d * (c / d) <= c` is
-`nat_leq_mul_div_l d c`, and `lt_mul_succ_div c d : 0 < d -> c < d *
-S (c / d)` is `nat_lt_mul_div_succ d c` with `S (c / d)` for `c / d +
-1` (added by the S18-3 fix, 5011eb7, which missed this copy). Fixing it
-leaves one statement of each for the next file that bounds a quotient.
-Built on: only `FloorSum` itself uses the two, in `mul_succ_le_iff` and
-`div_le_of_lt`; `Eisenstein` and `Reciprocity` use those, not the
-copies. Fix, one batch: prove the two callers from the
-`NatDivModLaws` lemmas (rewriting `c / d + 1` to `S (c / d)` with
-the kernel's `nat_add_succ_r` and `nat_add_zero_r`) and delete the
-copies.
 
 S18-4, found by the review of section 10 (2026-10-30):
 `Complexity/SortingBound`'s `nat_half_split n : {h & (n = h + h) +
