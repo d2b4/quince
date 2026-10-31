@@ -1409,7 +1409,38 @@ polynomials" otherwise. Mathlib's `NumberTheory/PellMatiyasevic.lean`
 Pell sequences `xn`, `yn` for `a > 1`, `d = a² - 1`, their addition
 laws, `y_dvd_iff`, the congruences, `matiyasevic` and
 `eq_pow_of_pell`. It works in `ℤ√d`; over `nat` the Pell equation reads
-`x·x = d·y·y + 1`. Split (e4c) before building.
+`x·x = d·y·y + 1`.
+
+**Split again** (2026-10-31): (e4c) into (e4c1), the Pell sequences,
+their equation, addition laws, recurrences and growth, and every
+solution a Pell pair; (e4c2), divisibility (`y_dvd_iff`,
+`dvd_of_ysq_dvd`, `xy_coprime`, `yn_modEq_a_sub_one`, `yn_modEq_two`);
+(e4c3), the congruences (`xn_modEq_x4n_add`, `eq_of_xn_modEq`,
+`x_sub_y_dvd_pow`, `xy_modEq_of_modEq`); (e4c4), `matiyasevic` as a
+`Drel`; (e4c5), `eq_pow_of_pell` and Theorem 2.7. Each follows
+Mathlib's statements with fresh proofs over ℕ, so the files are
+original. Read: the Lean statements of `PellMatiyasevic.lean`; the
+rendered p. 35:15 of Larchey-Wendling and Forster, whose own route
+(`x² − bxy + y² = 1`, the sequence `α_b`) is not followed.
+
+**Landed** (2026-10-31): (e4c1), as `Logic/Pell` (`pell_d`, `pell`,
+`pell_x`, `pell_y`, `pell_d_succ`, `pell_step_norm`, `pell_eq`,
+`pell_add`, `pell_x_rec`, `pell_y_rec`, `pell_x_pos`, `pell_pow_le`,
+`pell_y_strict`, `pell_x_strict`, `pell_y_ge`, `pell_x_gt`) and
+`PellSolutions` (`nat_sq_le`, `nat_sq_lt`, `pell_solution`,
+`pell_solution_iff`). The method: destruct `a` as `S b` and rewrite
+`pell_d_succ` (`pell_d (S b) = b + b * S b`), so `a² = d + 1` is a
+polynomial identity and `nat_norm` proves every step; an identity
+with `x² − d·y²` is stated with both sides added, then cancelled by
+`isinj_nat_add_r`. Truncated subtraction appears only in `pell_d`;
+the descent takes each difference as an `equiv_leq_add` witness.
+`rewrite (_ : P) by tac` does not work here: `assert (E : P) by tac;
+rewrite E`. Inside a `set` variable, `nat_norm` sees an atom, so
+unfold it first. For (e4c2): divisibility is `NatDivides` from
+`Combinatorics/NatDivides`; Mathlib's `y_dvd_iff` needs
+`pell_add` and the strict growth of `y`, and its `xn_modEq`
+lemmas need a subtraction law (`yz_sub`), which over ℕ is best
+stated as `y_{m+n}`-form addition, not with `−`.
 
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
