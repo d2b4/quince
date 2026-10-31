@@ -683,6 +683,13 @@ entry when the tool is fixed so that the trap is gone.
   `1` as the identity path, and the error says a term of type `?a = ?a`
   was expected to be `R`. Write `(fun _ : X => (1 : R))` (2026-10-28,
   `Probability/PairHistory`, `MDP/HardChainBound`).
+- 2026-10-31: `Hierarchy/Update`'s `update U k V` at a constant family
+  has type `forall j, (fun _ => R) j`, and instance search does not see
+  it as `nat -> R` (`Could not find an instance for "Measurable (forall
+  j : nat, (fun _ : nat => R) j)"`). Cast the map's body,
+  `(update (fst p) k (snd p) : nat -> R)`, as `Probability/DoobMartingale`
+  does. `apply update_other` fails to unify for the same reason; give
+  the family, `apply (update_other (fun _ => R))`.
 
 ## Wild categories
 
