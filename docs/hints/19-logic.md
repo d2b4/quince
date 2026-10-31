@@ -1302,6 +1302,23 @@ so `∃k. n̄ = k + y` gives `y ≤ n` by cases on `k` (`qd_cases`), and
 `∃k. n̄ = x + k` by cases on `x`; an equation `n̄ = t` comes from
 `qd_teval_closed`, and a bound `x = ī` is substituted with `qd_finst`.
 
+**Split again** (2026-10-31): (e3b2) into (e3b2a), bounded
+existentials `Δ₁`, and (e3b2b), the merge of two existentials and
+Lemma 32 over a whole prefix.
+
+**Landed** (2026-10-31): (e3b2a), as `Logic/RobinsonBounded`
+(`nd_of_tprv`, `qd_closed`, `qd_bound_l`, `qd_bound_r`,
+`hor_bounded_search`, `delta1_fsubst`, `fbex_l`, `fbex_r`,
+`delta1_fbex_l`, `delta1_fbex_r`). `fbex_l t χ` is
+`∃x. (∃k. t = x + k) ∧ χ(x)` and `fbex_r t χ` the same with `k + x`;
+`t` sits under both binders as `tsh2 t`, and `fsubst_fbex_l` pushes a
+substitution inside. No disjunction is built: `qd_bound_l` takes a
+goal `C` and a derivation of `x = ī ⇒ C` for each `i ≤ n`. For
+(e3b2b): Kirst and Peters' `ψ(z)` is `fbex_l v0 (fbex_r v1 φ')`, with
+`φ'` the matrix renamed past `z` (`delta1_fsubst` keeps it `Δ₁`); the
+merge needs `Q ⊢ (∃x∃y φ) ↔ ∃z ψ(z)` at open scope, with `z := x + y`
+and the witnesses `k := y`, then `k := x`, both by `qd_refl`.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
