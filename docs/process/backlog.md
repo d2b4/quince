@@ -246,3 +246,11 @@ maintain status columns. Pitfalls met while proving are in
   `Categories/BinProduct` and `Exponential` lack them; they belong
   there, which rebuilds most of the library. Move them in a batch that
   edits those files anyway, and point `ProductInterp` at them.
+- 2026-10-30: `Logic/Tripos` cites Pitts, "Tripos theory in
+  retrospect" (Math. Struct. in Comp. Science 12, 2002), Axiom 4.1 for
+  the axiom (CA), as UniMath's `Tripos.v` cites it; the paper was not
+  read (the author's page did not serve it). Check the axiom's number
+  and form against the paper and fix the header and ledger note 59.
+  The same file proves `hd_times_id` and `hd_times_comp` (`s ↦ s × 1`
+  is a functor), which belong in `Logic/Hyperdoctrine` beside
+  `hd_times`; move them with the `ProductInterp` laws above.

@@ -835,6 +835,14 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Other tactics
 
+- A term of a record whose parameters are a category and a family
+  over it, such as `GenericPredicate` over `hset_precategory`, did not
+  elaborate as `{| gp_code Γ φ := φ ; ... |}` or as
+  `@Build_GenericPredicate _ _ _ _ _ _ ...` against its stated type:
+  the field `fun Γ φ => φ` was typed before the parameters were known
+  ("`hom Γ ?S`" against "`?X -> ?H`"). Build it in proof mode with
+  `snapply Build_GenericPredicate` and one `exact` per field, as
+  `Logic/SetTripos` does (2026-10-30).
 - Over a mediating morphism defined as `pb_lift P _ _ e` with `e` a
   local lemma, a term `pb_lift_pr1 P _ _ _` left the build with "Stack
   overflow" while unifying the equation's hole. Name the equation,
