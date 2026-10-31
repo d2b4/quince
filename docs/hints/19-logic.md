@@ -1400,7 +1400,7 @@ apply `drel_isdiophantine` (it needs `Funext`); `fin_to_nat` numbers
 is variable `0` (example `isdiophantine_ndivides`). Non-divisibility
 is `~ NatDivides u v`, from `Combinatorics/NatDivides`.
 
-For (e4c) to (e4e): `Combinatorics/NatNormalize`'s tactic `nat_norm`
+For (e4c) to (e4e5): `Combinatorics/NatNormalize`'s tactic `nat_norm`
 (landed 2026-10-31) proves any commutative-semiring identity `a = b`
 in `nat`, treating every other subterm (`-`, `/`, `^`, function
 applications) as an atom; it fails with "the sides differ as
@@ -1815,6 +1815,35 @@ parameter (`dcs_max`); `nat_clip` keeps the digits below `2^q` everywhere, as
 `dcs_ctest_iff` asks. Soundness reads the digits of each code through
 `dec (x < K)`. The `Drel` parts end in `Qed`: with `Defined` the file
 took more than 4 GB to compile (pitfall under rocq-mcp).
+
+**Split again** (2026-10-31): (e4e) into (e4e1), the iterates and
+the reflexive-transitive closure of a Diophantine relation (section
+2.4, Lemma 2.9 and Theorem 2.10, p. 35:10); (e4e2), FRACTRAN and its
+one-step, stopped and halting relations as `Drel` (sections 6.2 and 7,
+Lemmas 7.1, 7.2, Theorem 7.3); (e4e3), Minsky machines and self-loop
+removal (section 6.1, Theorem 6.1); (e4e4), Minsky machines without
+self loops as regular FRACTRAN programs (Lemma 6.2, Theorem 6.3);
+(e4e5), the DPRM theorem (section 8, Proposition 8.1, Lemma 8.2,
+Theorem 8.3). Read in text: pp. 35:17-35:21; p. 35:10 rendered. For
+(e4e4): the Gödel encoding needs two disjoint sequences of primes;
+`Logic/` may import `Combinatorics/` (`Combinatorics/NatPrime`) but
+not `NumberTheory/`, so check what `NatPrime` offers before planning.
+For (e4e5): Proposition 8.1 is `dfun_pow` and `dfun_mul` by induction
+on `n`, with the primes as constants.
+
+**Landed** (2026-10-31): (e4e1), as `Logic/DioIterate` (`is_digit`,
+`is_digit_unique`, `base_val_digit`, `nat_chain`,
+`gpaths_of_length_chain`, `is_seq`, `chain_digits_iff`,
+`drel_is_digit`, `drel_is_seq`, `drel_iterate`, `drel_rt_closure`),
+with `base_val_split` from `Combinatorics/BaseSquare`. `Rⁱ` and `R*` are
+`gpaths_of_length R u v i` and `gpaths R u v` from
+`Combinatorics/GraphPaths`, under `merely`, since `Drel` holds only
+of relations equivalent to propositions. `drel_iterate` and
+`drel_rt_closure` take `Drel (fun ν => R (ν 1) (ν 0))`, as the paper
+does, and end in `Qed`. For (e4e2): Theorem 7.3 is `drel_ex` over the
+final state of `drel_rt_closure` (FRACTRAN's step) and Lemma 7.2;
+Lemma 7.1's equivalence has an `∨`, which `drel_or` reads as `hor`, so
+its `Drel` goes through `drel_equiv`.
 
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
