@@ -1916,6 +1916,18 @@ examples past `mf_q 0` do not compute in reasonable time. For (e4e5):
 the start is a product of constant primes and powers, as
 Proposition 8.1 needs.
 
+**Landed** (2026-10-31): (e4e5), as `Logic/DioMinsky`
+(`dfun_mf_regs`, Proposition 8.1, for any primes `q`;
+`drel_mf_halts`, Lemma 8.2; `mm_bound`, `mm_regs_bound`,
+`mm_regs_leq`, `vpad_lt`, `vpad_geq`, `mf_regs_vpad`;
+`drel_mm_recognisable` and `dprm`, Theorem 8.3, the latter as
+`IsDiophantine` on `Fin n` through `drel_isdiophantine`).
+`mm_recognisable` does not bound the registers a machine names, so
+`mm_fractran` is applied with `n + mm_bound P` registers and the
+factors past `n`, `q^0`, are dropped. Read rendered: pp. 35:20-35:21.
+For (e4f): its input is `mm_recognisable` (`Logic/Minsky`), and
+`dprm` turns a machine into an equation.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
