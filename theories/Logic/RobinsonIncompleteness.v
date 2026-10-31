@@ -13,9 +13,9 @@
 
     [CTQ] is taken without the paper's condition that the capturing
     formula be [Σ₁], which no theorem here uses; the hypothesis is
-    weaker for it. [EPF] is assumed beside it, where the paper derives
-    it from [CTQ] (Fact 25) by enumerating Q's derivations. Both are
-    hypotheses, never axioms.
+    weaker for it. [EPF] is assumed beside it here; [RobinsonChurch]
+    derives it from [CTQ] (Fact 25) by enumerating Q's derivations.
+    Both are hypotheses, never axioms.
 
     Original, following Kirst and Peters, "Gödel's theorem without
     tears: essential incompleteness in synthetic computability", CSL

@@ -6,7 +6,7 @@
     independent sentence ([robinson_essentially_incomplete_enum]); Q's
     finitely many axioms are enumerable ([robinson_enumerator]), so Q
     itself, if consistent, is incomplete ([robinson_incomplete]).
-    Consistency of Q is a hypothesis here.
+    Consistency of Q is a hypothesis here; [RobinsonModel] proves it.
 
     Original, following Kirst and Peters, "Gödel's theorem without
     tears: essential incompleteness in synthetic computability", CSL

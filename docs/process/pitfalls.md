@@ -175,6 +175,14 @@ entry when the tool is fixed so that the trap is gone.
   parses the outer `+` as `nat_add` ("has type Type while it is
   expected to have type nat"); write `sum (...) (...)`, and `prod`
   for `*` (2026-10-30, `Complexity/SortingBound`).
+- A file that writes `Tm Sg (sig_bind c i + n)` (or any `+` on `nat`
+  inside a type argument) must import HoTT's `Spaces.Nat.Core`
+  itself: without it `+` is the sum type even under `%nat`, and the
+  error is "has type nat while it is expected to have type Type"
+  (2026-10-31, `Logic/FormDec`).
+- `o` is HoTT's composition notation, so a binder named `o`, as in
+  `(o : option A)`, is a syntax error, "[name] expected after '('"
+  (2026-10-31, `Logic/NdEnum`).
 
 ## Universes
 

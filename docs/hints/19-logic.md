@@ -1139,6 +1139,13 @@ Theorem robinson_essentially_incomplete_enum (T : theory)
   (e : nat -> option (form pa_sig 0)) (he : enumerator (fun φ => T φ) e)
   : hexists (fun φ => fs_independent fneg (tprv T) φ).
 
+(* landed 2026-10-31 as Logic/RobinsonModel and Logic/RobinsonChurch,
+   row (c3): Q consistent by ggn and tarski_sound_intu in nat_model;
+   ctq_theta deterministic by robinson_num_eq; sigma1 is data
+   (quantifier count, Delta1 matrix); CTQ_sigma1 gives CTQ. *)
+Definition epf_of_ctq (ct : CTQ) : EPF.
+Theorem robinson_consistent : tprv robinson fbot -> Empty.
+
 (* proposed: Logic/CantorNormalForm *)
 Inductive cnf : Type :=
 | cnf_zero : cnf
