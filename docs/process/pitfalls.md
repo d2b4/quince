@@ -777,6 +777,11 @@ entry when the tool is fixed so that the trap is gone.
 
 ## rocq-mcp
 
+- 2026-10-31: an `Example ... := idpath` on `cipher 16 _ 2 * cipher 16
+  _ 2` (numbers near `16⁸` in unary `nat`) made `rocq_start` on the
+  file exhaust the server's 4 GB, before the theorem asked for; `dune
+  build` had not reached it. Keep cipher Examples to base `4` and two
+  places, as `Combinatorics/CipherNat` does.
 - 2026-10-30: `rocq_query` with `About` on a declaration of
   `Logic/RegularBlock` printed several hundred universe names per
   declaration (8 000 characters for four). Ask `Check` for the type, or

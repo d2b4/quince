@@ -1739,6 +1739,22 @@ places `1` to `n`: by `cipher_mul_digits`, `(z·u) & (r − 1)u′` is the
 cipher of `z` moved up one place, so the library's two equations carry
 over with `cipher r vec_one' (S n)` as `u′`.
 
+**Landed** (2026-10-31): (e4d4c), as `Combinatorics/CipherNat`
+(`vec_pred`, `vec_up`, `vec_set`, `vec_set_eq`, `vec_set_ne`,
+`vec_pred_le`, `nat_lt_pow_two`, `cipher_ext`, `cipher_eq_iff`,
+`cipher_bounded`, `cipher_set_succ`, `cipher_mask_up`,
+`nat_pow_two_double_lt`, `cipher_nat_digits`, `cipher_nat_iff`) and
+`Logic/DioCipherNat` (`cipher_nat_sys_iff`, `drel_cipher_nat` with `y`,
+`u`, `u′`, `q`, `n` as variables `0` to `4`, `cipher_ones` included).
+The library's second unknown `z` (the cipher of `[1; …; n]`) is `y +
+u`, so its second equation is dropped. `vec_pred` is a `match`, not `i
+− 1`: `S i − 1` reduces only to `i − 0`, which is stuck for a variable `i`,
+since `nat_sub` matches its first argument first. `cipher_bounded` replaces a
+vector bounded only on places `1` to `n` by one bounded everywhere, as
+`cipher_code_iff` needs; (e4d4d) needs it for every existential
+variable. For (e4d4d): `cipher_eq_iff` reads entries off equal
+ciphers, `cipher_ext` goes back.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
