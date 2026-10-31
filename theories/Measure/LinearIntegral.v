@@ -5,10 +5,10 @@
     The integral of [f ∘ A] is that of [f] against the pushforward of
     [λⁿ] along [A] (Measure/ChangeOfVariables' [lintegral_pushforward]),
     which on measurable sets is [|det A|⁻¹ λⁿ] (Measure/LinearElementary's
-    [lebesgue_vec_linear]); Measure/LintegralCongr's
-    [lintegral_measure_congr] replaces one by the other, and
-    Measure/IntegralScaling's [lintegral_measure_scale] takes the
-    constant out. The hypothesis [lintegral_measure_congr] gives is
+    [lebesgue_vec_linear]); Measure/MeasureAgree's [lintegral_agree]
+    replaces one by the other, and Measure/IntegralScaling's
+    [lintegral_measure_scale] takes the constant out. The hypothesis
+    [lintegral_agree] gives is
     measurability at the σ-algebra of [lintegral]'s instance, which
     [lebesgue_vec_linear] reads at its own through
     [measurable_vec_change]; without it the step fails with a type
@@ -23,7 +23,7 @@
     2. The change of variables
 
     Layer: Measure.
-    Dependencies: LinearElementary, LinearChange, LintegralCongr,
+    Dependencies: LinearElementary, LinearChange, MeasureAgree,
     IntegralScaling, Integral, ChangeOfVariables, LebesgueVec, VecSigma,
     Measure, MeasurableExtended, ExtendedSeries, ExtendedReal, MeasurableMap,
     SigmaAlgebra;
@@ -43,7 +43,7 @@ From Quince.Algebra Require Import Matrix MatrixRing.
 From Quince.LinearAlgebra Require Import Determinant DetMult LinearMap.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap ExtendedReal ExtendedSeries Measure
   MeasurableExtended Integral IntegralScaling ChangeOfVariables VecSigma LebesgueVec LinearChange LinearElementary
-  LintegralCongr.
+  MeasureAgree.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 
 Local Open Scope hierarchy_scope.
@@ -79,7 +79,7 @@ Proof.
              (lebesgue_vec n) f (IsMeasure0 := ismeasure_lebesgue_vec n)
              (IsMeasurableMap0 := measurable_vec_map_change _ _ _ (measurable_matrix_apply n A))
              (IsMeasurableMap1 := mf)).
-  - exact (lintegral_measure_congr _ _
+  - exact (lintegral_agree _ _
              (fun E mE => lebesgue_vec_linear n A B inv E (measurable_vec_change _ _ mE)) f).
   - pose proof (Rlt_le_incl _ _ (Rinv_pos _ (abs_det_invertible_pos A B inv))) as hc.
     rewrite (of_real_fin _ hc).

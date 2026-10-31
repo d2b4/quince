@@ -386,7 +386,7 @@ entry when the tool is fixed so that the trap is gone.
   compare the instances position by position (2026-10-24, Integration
   on `R`ⁿ (a4b)).
 - A hypothesis `forall E, is_measurable E -> ...` that a lemma passes
-  on (`LintegralCongr.lintegral_measure_congr`'s agreement of two
+  on (`MeasureAgree.lintegral_agree`'s agreement of two
   measures) gives `is_measurable` at the σ-algebra instance of that
   lemma's own `lintegral`. Feeding it to a lemma on `lebesgue_vec`
   directly fails with a type mismatch between terms that print the

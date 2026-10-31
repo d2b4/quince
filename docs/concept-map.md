@@ -40,7 +40,7 @@ its paragraph; what was fixed or closed, a review that found nothing,
 and the map's revision history are recorded in commit messages, which
 `git log` reads.
 
-Last revised 2026-10-31, when the review of section 13 recorded S13-11 to S13-13, when Hyperdoctrines (g) was split and its (g1) landed, when Elementary toposes (b2b) landed, when (b2) was split and its (b2a) landed, when S12-14 was fixed, when the review of section 12 recorded S12-14, when Elementary toposes (b) landed and (b2) was split from it, when Elementary toposes (a) landed and the row was split into (a) to (c), when Hyperdoctrines (f) landed, when (e) landed, when (d2) landed, when S11-15 was fixed, after the review of section 11 recorded it, after Hyperdoctrines (d1) landed, after (a) to (c) landed, after Subobjects and regular logic (e3e) landed, after S18-4 was fixed, after S10-8 was fixed, after the review of section 10 recorded S10-8 and S18-4, after Subobjects and regular logic (e2) was split and its (e2a) landed, after (e1b) landed, after (e) was split and its (e1a) landed, after (d5d) landed, after (d5c2) landed, after (d5c1) landed, after (d5c) was split, after (d5b) landed, after (d5) was split and its (d5a) landed, after (d4b) landed, after (d4) was split and its (d4a) landed, after (d3d) landed, after (d3c) landed, after (d3b) landed, after (d3) was split and its (d3a) landed, after (d2c) landed, after (d2b) landed, after (d2) was split and its (d2a) landed, after S9-8 was fixed, after the review of section 9 recorded it, after Subobjects and regular logic (d) was split and its (d1) landed. Revise the map when a node changes state, not
+Last revised 2026-10-31, when S13-11 was fixed, when the review of section 13 recorded S13-11 to S13-13, when Hyperdoctrines (g) was split and its (g1) landed, when Elementary toposes (b2b) landed, when (b2) was split and its (b2a) landed, when S12-14 was fixed, when the review of section 12 recorded S12-14, when Elementary toposes (b) landed and (b2) was split from it, when Elementary toposes (a) landed and the row was split into (a) to (c), when Hyperdoctrines (f) landed, when (e) landed, when (d2) landed, when S11-15 was fixed, after the review of section 11 recorded it, after Hyperdoctrines (d1) landed, after (a) to (c) landed, after Subobjects and regular logic (e3e) landed, after S18-4 was fixed, after S10-8 was fixed, after the review of section 10 recorded S10-8 and S18-4, after Subobjects and regular logic (e2) was split and its (e2a) landed, after (e1b) landed, after (e) was split and its (e1a) landed, after (d5d) landed, after (d5c2) landed, after (d5c1) landed, after (d5c) was split, after (d5b) landed, after (d5) was split and its (d5a) landed, after (d4b) landed, after (d4) was split and its (d4a) landed, after (d3d) landed, after (d3c) landed, after (d3b) landed, after (d3) was split and its (d3a) landed, after (d2c) landed, after (d2b) landed, after (d2) was split and its (d2a) landed, after S9-8 was fixed, after the review of section 9 recorded it, after Subobjects and regular logic (d) was split and its (d1) landed. Revise the map when a node changes state, not
 on a schedule: update this date and the node's row. The batch's commit
 message records what changed.
 
@@ -470,7 +470,7 @@ Long-run. Each node is split into sub-nodes before work starts.
 | Integration on `R`ⁿ (a3): `λ` on `R` invariant under translation and reflection; two measures agreeing on boxes agree; `λⁿ` invariant under translations and permutations of coordinates (split 2026-10-24) | present | Quince `Measure/SigmaFiniteUnique`, `VecBoxUnique`, `LebesgueVecInvariant`; boxes a π-system generating the σ-algebra; sets and integrals invariant; under `ExcludedMiddle`, `HasTrChoice 0 nat`; original, following Tao (2011), Exercises 1.2.21–1.2.22, Example 1.7.13 |
 | Integration on `R`ⁿ (a4a): an invertible matrix over a decidable field a product of row switches and clearings and an upper triangular one with non-zero diagonal; a switch's determinant `-1`, a clearing's `1` (split 2026-10-24) | present | Quince `LinearAlgebra/ElementaryFactor`, `ElementaryDet`; elimination tracked as a list of factors and of their inverses; original, following Tao (2011), Exercise 1.1.11 (3), for the route |
 | Integration on `R`ⁿ (a4b): `λⁿ(A⁻¹ E) = \|det A\|⁻¹ λⁿ(E)` and `λⁿ(A E) = \|det A\| λⁿ(E)` for invertible `A` (split 2026-10-24) | present | Quince `Measure/LinearChange`, `MeasureScale`, `LinearUpper`, `LinearElementary` (original, after Tao (2011), Ex. 1.2.21); upper triangular by induction on `n`, on boxes; then switches and clearings; needs (a3), (a4a) |
-| Integration on `R`ⁿ (a4c): `∫ f(A x) dx = (1 / \|det A\|) ∫ f` for invertible `A` and measurable `f ≥ 0` (split 2026-10-24) | present | Quince `Measure/LintegralCongr`, `LinearIntegral` (original, after Tao (2011), Ex. 1.3.16, p. 66); `lintegral_pushforward` along `A`, the pushforward `\|det A\|⁻¹ λⁿ` on measurable sets by (a4b), and `lintegral` reading a measure only there; also `∫ f(A⁻¹ x) dx = \|det A\| ∫ f`; needs (a4b) |
+| Integration on `R`ⁿ (a4c): `∫ f(A x) dx = (1 / \|det A\|) ∫ f` for invertible `A` and measurable `f ≥ 0` (split 2026-10-24) | present | Quince `Measure/LinearIntegral`, with `MeasureAgree`'s `lintegral_agree` (original, after Tao (2011), Ex. 1.3.16, p. 66); `lintegral_pushforward` along `A`, the pushforward `\|det A\|⁻¹ λⁿ` on measurable sets by (a4b), and `lintegral` reading a measure only there; also `∫ f(A⁻¹ x) dx = \|det A\| ∫ f`; needs (a4b) |
 | The Radon–Nikodym theorem and the Lebesgue decomposition (a): `μ + ν` a measure; for finite `μ`, `ν`, von Neumann's density by Riesz, and `ν(U) = ∫_U h dμ + ν(U ∩ B)`, `μ(B) = 0` (split 2026-10-24) | present | Quince `Measure/MeasurePlus`, `VonNeumann`, `VonNeumannNull`, `VonNeumannDensity`, `LebesgueDecompositionFinite`; `B = {g ≥ 1}`; under `ExcludedMiddle`, `HasTrChoice 0 nat`; original, following Axler (2020), 9.36–9.39 |
 | The Radon–Nikodym theorem and the Lebesgue decomposition (b1): σ-finite `μ`, finite `ν`: `ν = h μ + ν(· ∩ B)`, `μ(B) = 0`, the second part singular; the Radon–Nikodym theorem for `ν ≪ μ` (split 2026-10-24) | present | Quince `Measure/SigmaFiniteWeight`, `RadonNikodym`; (a) applied to `w μ` for a weight `w > 0` with `∫ w dμ ≤ 1`; under `ExcludedMiddle`, `HasTrChoice 0 nat`; original, following Axler (2020), 9.28–9.36 |
 | The Radon–Nikodym theorem and the Lebesgue decomposition (b2): the density unique almost everywhere, and the decomposition unique (split 2026-10-24) | present | Quince `Measure/RadonNikodymUnique`; densities of one finite measure equal a.e. by `ae_eq_of_sets`, without σ-finiteness; the singular parts equal, then cancelled; under `ExcludedMiddle`; original, following Axler (2020), 9.34–9.35, pp. 270–271 |
@@ -963,24 +963,6 @@ None open.
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-S13-11, found by the review of section 13 (2026-10-31): two
-set functions that agree on measurable sets give every map the same
-`[0, ∞]` integral, proved twice with the same statements and the same
-proofs: `Measure/LintegralCongr`'s `srep_integral_congr` and
-`lintegral_measure_congr`, and `Measure/MeasureAgree`'s
-`srep_integral_agree` and `lintegral_agree` (which goes on to
-`integrable_agree` and `integral_agree`). `LintegralCongr` is used only
-by `Measure/LinearIntegral` (`lintegral_measure_congr`, once);
-`MeasureAgree` by `LebesgueVecInvariant` and `Probability/Freezing`.
-The next file needing the fact may cite either, and a lemma added to
-one does not reach the other's users. Fix, one batch: delete
-`LintegralCongr.v`; `LinearIntegral` imports `MeasureAgree` and cites
-`lintegral_agree` (no import cycle: `MeasureAgree` needs neither file);
-move `LintegralCongr`'s header remark (neither `f` measurable nor the
-set functions measures) into `MeasureAgree`'s; the (a4c) row of
-section 13 and the ledger rows of both files (`Original-Measure`, notes
-103 and 104) name `MeasureAgree`.
 
 S13-12, found by the review of section 13 (2026-10-31): two facts about
 `to_real : ennreal -> R` live outside `Measure/IntegralScaling`, which

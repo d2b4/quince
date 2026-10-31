@@ -7,7 +7,10 @@
     measurable sets ([srep_integral_agree]), so the integrals, as
     suprema of simple integrals, agree ([lintegral_agree]), and so do
     integrability and the integral of a real function
-    ([integrable_agree], [integral_agree]).
+    ([integrable_agree], [integral_agree]). None of these needs [f]
+    measurable, nor either set function a measure, so they apply where
+    a measure is known only on measurable sets, as in
+    Measure/LinearIntegral's change of variables.
 
     Original.
 
