@@ -849,6 +849,21 @@ entry when the tool is fixed so that the trap is gone.
   law `h` then fails to typecheck. Write the domain and codomain out,
   and name `(X := …)` when a lemma's implicit partial setoids are
   determined only through `ps_ob`.
+- A section variable that a declaration's statement and proof never
+  use is not one of its arguments once the section closes:
+  `Logic/PartialSetoidFormula`'s `ps_restrict_at` takes no `hδ`, and
+  `Logic/PartialSetoidPoint`'s `ps_point_rel` no `D`, though both sit
+  in sections that declare them. A call that passes one fails with a
+  type mismatch at the next argument; read the arguments with `About`
+  before writing the call (2026-10-31).
+- The fibres' order `≤` of `Logic/Hyperdoctrine` is not assumed
+  propositional, so an entailment read off an equation of partial
+  setoid morphisms comes `merely` (`ps_class_path_le`,
+  `Logic/PartialSetoidPoint`'s `ps_mono_eq`). To use one inside a law
+  that must hold outright, as `Logic/PartialSetoidMonoFormula`'s
+  converse does, assume `forall c (x y : P c), IsHProp (x ≤ y)` and
+  eliminate with `Trunc_rec (IsTrunc0 := hle _ _ _) idmap`
+  (2026-10-31).
 - `Colimits.Quotient` is not effective for free: from
   `class_of R a = class_of R b`, Coq-HoTT's `related_quotient_paths`
   gives `R a b` only under `Univalence`, for a mere, symmetric,

@@ -105,7 +105,7 @@ Section Point.
 
   (** The relation of the partial setoid of a formula, at generalized
       elements: [u = v ⊓ Δ(u)]. *)
-  Local Definition formula_at {Γ A : C} (Δ : P Γ) (u v : hom A Γ)
+  Lemma ps_formula_at {Γ A : C} (Δ : P Γ) (u v : hom A Γ)
     : (per_at (rel (F Δ)) u v ≤ eqm u v ⊓ rx u Δ) * (eqm u v ⊓ rx u Δ ≤ per_at (rel (F Δ)) u v).
   Proof.
     pose (R := ps_restrict_at tz PB D (E Γ) Δ u v).
@@ -163,12 +163,12 @@ Section Point.
     Proof.
       apply (ispsm_of_at tz PB D).
       - intros A u v.
-        refine (le_trans (fst (ps_point_at u v)) (le_trans _ (snd (formula_at Δ u u)))).
+        refine (le_trans (fst (ps_point_at u v)) (le_trans _ (snd (ps_formula_at Δ u u)))).
         exact (hpo_meet_intro _ _ _ (le_trans (hpo_top _) (hd_eqm_refl tz PB D u)) meet_l).
       - intros A u v.
         exact (le_trans (fst (ps_point_at u v)) (le_trans meet_r (per_refl_l tz PB D hρ _ _))).
       - intros A u1 u2 v1 v2.
-        refine (le_trans (hpo_meet_mono (hpo_meet_mono (fst (formula_at Δ u1 u2)) (le_refl _))
+        refine (le_trans (hpo_meet_mono (hpo_meet_mono (fst (ps_formula_at Δ u1 u2)) (le_refl _))
                             (fst (ps_point_at u1 v1))) _).
         refine (le_trans _ (snd (ps_point_at u2 v2))).
         apply hpo_meet_intro.
@@ -190,7 +190,7 @@ Section Point.
                  (le_trans meet_r (le_trans meet_r (per_sym tz PB D hρ _ _)))).
       - intros A u.
         refine (le_trans _ (ex_intro_at tz PB D _ u (cat_comp u t))).
-        refine (le_trans (fst (formula_at Δ u u)) (le_trans _ (snd (ps_point_at u _)))).
+        refine (le_trans (fst (ps_formula_at Δ u u)) (le_trans _ (snd (ps_point_at u _)))).
         exact (hpo_meet_intro _ _ _ meet_r (le_trans meet_r (point_defined u))).
     Qed.
 
@@ -297,14 +297,14 @@ Section Point.
       refine (le_trans _ (le_trans (hd_rx_mono D (pair (cat_id Γ1) s) h) _)).
       - refine (le_trans _ (ps_comp_intro tz PB D _ _ (cat_id Γ1) (cat_id Γ1) s)).
         apply hpo_meet_intro.
-        + refine (le_trans _ (snd (formula_at Δ _ _))).
+        + refine (le_trans _ (snd (ps_formula_at Δ _ _))).
           exact (hpo_meet_intro _ _ _ (le_trans (hpo_top _) (hd_eqm_refl tz PB D _))
                    (ipo_le_id (hd_indexed D) Δ)).
         + refine (le_trans (le_trans (hpo_top _) (hd_eqm_refl tz PB D s)) _).
           refine (le_trans _ (snd (ps_term_at tz PB D s (cat_id Γ1) s))).
           exact (transport (fun k => eqm s s ≤ eqm k s) (id_left s)^ (le_refl _)).
       - apply (ps_comp_elim' tz PB D).
-        refine (le_trans meet_r (le_trans (fst (formula_at φ _ _)) _)).
+        refine (le_trans meet_r (le_trans (fst (ps_formula_at φ _ _)) _)).
         refine (le_trans (hd_eqm_subst tz PB D φ _ _) _).
         exact (fst (hd_rx_path_comp D idpath φ)).
     Qed.
