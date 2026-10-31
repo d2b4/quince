@@ -1363,6 +1363,27 @@ keeps `fpositive`. For (e4b): `IsDiophantine` takes one equation of
 formula into one equation), so (e4b) may define its own formulas and
 reach `IsDiophantine` at the end.
 
+**Split again** (2026-10-31): (e4b) into (e4b1), Diophantine logic
+with Propositions 2.2, 2.4 and 2.5, and (e4b2), the reduction to one
+equation (sections 3 and 4) and Proposition 2.6.
+
+**Landed** (2026-10-31): (e4b1), as `Logic/DioLogic` (`dform`,
+`vcons`, `df_sem`, `df_sem_ext`, `vlift`, `df_ren`, `df_sem_ren`,
+`Drel`, `drel_and`, `drel_or`, `drel_ex`, `drel_equiv`, `drel_ren`)
+and `DioFun` (`Dfun`, `dfun_var`, `dfun_cst`, `dfun_ren`, `dfun_bin`,
+`dfun_add`, `dfun_mul`, `drel_feq`, `drel_true`, `drel_false`,
+`drel_le`, `drel_lt`, `drel_neq`). Valuations are `nat -> nat`, as in
+the source, not `Fin n -> nat` as in `Diophantine`. A new shape goes
+through `drel_equiv` to a relation built from the maps; `drel_ex`'s
+`T` must be given explicitly, as in `drel_le`. The closures are
+`Defined`, so `.1` computes the formula. `Logic/` may not use the
+`ring` tactic (no Stdlib import, no `Numbers/`), so (e4b2)'s
+sums-of-squares identities need hand proofs over `Spaces.Nat.Core`;
+`equiv_leq_add` and `neq_iff_lt_or_gt` are there. For (e4b2):
+`IsDiophantine` fixes `n` parameters, so a `dform` whose free
+variables are below `n` gives an `IsDiophantine` relation on
+`Fin n -> nat` by extending a valuation by zero.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
