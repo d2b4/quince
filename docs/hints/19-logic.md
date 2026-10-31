@@ -235,6 +235,21 @@ a code decoding to no unary algorithm returns nothing, as does
 code in `EPF_mu_nat_iff`. Definition 31
 rendered (p. 30:12).
 
+**Split again** (2026-10-31): (e3) into (e3a), Fact 33 in iterated
+form for stable matrices, and (e3b), Lemma 32. Fact 33 rendered
+(p. 30:12).
+
+**Landed** (2026-10-31): (e3a), as `Logic/SigmaCompleteness` (`nsat`,
+`nsat_fsubst`, `nat_stable`, `fpositive`, `nat_stable_positive`,
+`nsat_fexs`, `tprv_exI`, `tprv_fexs`, `sigma1_complete`,
+`sigma1_complete_positive`). `nat_stable ψ` says that truth of `ψ` in
+ℕ implies truth of `ggn ψ`; formulas built from ⊥, atoms, ∧, ∨ and ∃
+are stable, so a Diophantine matrix (an equation) is. `nsat_fsubst`
+comes from `tsat_kforce` and `kforce_fsubst`. For (e5): the matrix
+must also be `Δ₁`, which for an equation of closed terms needs Q to
+evaluate closed terms to numerals and refute distinct numerals; that
+is not yet in the library (only `q_refl` and `q_succ_neq_zero`).
+
 **Checked against.** Pfenning, 15-317 Lectures 9 and 10 (2017), text;
 Herbelin and Lee (WoLLIC 2009), pp. 6–8, text, p. 8 rendered;
 Troelstra and Schwichtenberg and Negri and von Plato not read (closed);
