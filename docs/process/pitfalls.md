@@ -835,6 +835,10 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Other tactics
 
+- `intros [v [q _]]` on a pair inside a sigma whose second component
+  the goal mentions fails with "This variable is used in conclusion":
+  `_` clears the variable. Name it (`[v [q q2]]`), as
+  `Logic/SubobjectClassifier` does (2026-10-30).
 - A term of a record whose parameters are a category and a family
   over it, such as `GenericPredicate` over `hset_precategory`, did not
   elaborate as `{| gp_code Γ φ := φ ; ... |}` or as
