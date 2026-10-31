@@ -2,26 +2,30 @@
     [0], is a Diophantine relation ([Dfun]). Variables, constants,
     [+], [×] and renaming are Diophantine functions, and an equation
     between two is a Diophantine relation (Proposition 2.4); so are
-    truth, falsity, [≤], [<] and [≠] (Proposition 2.5). [+] and [×]
+    truth, falsity, [≤], [<] and [≠] (Proposition 2.5), and
+    non-divisibility (Proposition 2.6), through Euclidean division. [+] and [×]
     come from one construction ([dfun_bin]): the value is the atom's
     operation on two new variables, each the value of an argument.
 
     Original, following Larchey-Wendling and Forster, "Hilbert's
     tenth problem in Coq (extended version)", LMCS 18:1 (2022),
-    section 2.2, Definition 2.3, Propositions 2.4 and 2.5, pp.
+    section 2.2, Definition 2.3, Propositions 2.4 to 2.6, pp.
     35:7-35:9.
 
     Contents:
     1. Diophantine functions (Proposition 2.4)
     2. Order and disequality (Proposition 2.5)
+    3. Non-divisibility (Proposition 2.6)
 
     Layer: Logic.
-    Dependencies: Logic DioLogic; HoTT Basics, Types,
+    Dependencies: Logic DioLogic; Combinatorics NatDivides,
+    NatDivMod; HoTT Basics, Types,
     Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
+From Quince.Combinatorics Require Import NatDivides NatDivMod.
 From Quince.Logic Require Import DioLogic.
 
 Local Open Scope nat_scope.
@@ -146,6 +150,46 @@ Section Arith.
     intro ν. split.
     - intro n. exact (tr (fst neq_iff_lt_or_gt n)).
     - intro s. strip_truncations. exact (snd neq_iff_lt_or_gt s).
+  Defined. (* data: the formula is built *)
+
+  (** * 3. Non-divisibility (Proposition 2.6) *)
+
+  (** [u ∤ v] exactly when [u = 0 ≠ v] or [v = au + b] with [0 < b < u]. *)
+  Lemma nat_ndivides_iff (u v : nat)
+    : ~ NatDivides u v
+      <-> hor (prod (u = 0) (v <> 0))
+            (hexists (fun a => hexists (fun b => prod (v = a * u + b) (prod (0 < b) (b < u))))).
+  Proof.
+    split.
+    - intro nd. apply tr. destruct u as [|u].
+      + left. split; [reflexivity |]. intro e. apply nd. exists 0. exact e^.
+      + right. apply tr. exists (v / u.+1). apply tr. exists (v mod u.+1).
+        refine (_, (_, nat_mod_lt_r v u.+1 _)).
+        * refine (nat_div_mod_spec v u.+1 @ _). apply (ap (fun x => x + _)). apply nat_mul_comm.
+        * destruct (dec_paths (v mod u.+1) 0) as [hb | hb].
+          { apply Empty_rec, nd. exists (v / u.+1).
+            refine (_ @ (nat_div_mod_spec v u.+1)^). rewrite hb, nat_add_zero_r.
+            apply nat_mul_comm. }
+          destruct (fst neq_iff_lt_or_gt hb) as [l | l]; [destruct (not_lt_zero_r _ l) | exact l].
+    - intros s [k hk]. strip_truncations. destruct s as [[z n] | s].
+      + destruct z^. apply n. exact (hk^ @ nat_mul_zero_r k).
+      + strip_truncations. destruct s as [a s]. strip_truncations.
+        destruct s as [b [e [pb lb]]].
+        pose (m1 := nat_mod_unique v u a b lb (ap (fun x => x + b) (nat_mul_comm u a) @ e^)).
+        pose (m0 := nat_mod_unique v u k 0 (lt_trans pb lb)
+                      (nat_add_zero_r _ @ nat_mul_comm u k @ hk)).
+        exact (lt_irrefl 0 (transport (fun x => 0 < x) (m1^ @ m0) pb)).
+  Qed.
+
+  Lemma drel_ndivides {f g : (nat -> nat) -> nat} (hf : Dfun f) (hg : Dfun g)
+    : Drel (fun ν => ~ NatDivides (f ν) (g ν)).
+  Proof.
+    refine (drel_equiv (fun ν => nat_ndivides_iff (f ν) (g ν)) _).
+    refine (drel_or (drel_and (drel_feq hf (dfun_cst 0)) (drel_neq hg (dfun_cst 0))) _).
+    pose (hf2 := dfun_ren (fun i => i.+2) hf). pose (hg2 := dfun_ren (fun i => i.+2) hg).
+    refine (drel_ex (fun a ν => hexists (fun b => _)) (drel_ex (fun b ν => _) _)).
+    exact (drel_and (drel_feq hg2 (dfun_add (dfun_mul (dfun_var 1) hf2) (dfun_var 0)))
+             (drel_and (drel_lt (dfun_cst 0) (dfun_var 0)) (drel_lt (dfun_var 0) hf2))).
   Defined. (* data: the formula is built *)
 
 End Arith.

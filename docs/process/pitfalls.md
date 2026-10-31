@@ -1509,3 +1509,14 @@ entry when the tool is fixed so that the trap is gone.
   characteristic map, the centre of a contraction. `unfold` the
   composites first, close the `ap` step separately, and name the
   hole's value (`ap (bp_pair (P Ω Ω) (and φ ψ))`).
+
+## check_standards
+
+- 2026-10-31: `scripts/check_standards.py` rejects a name declared in
+  two files, `Local` or not, even when the files never meet (here
+  `fin_of_nat` in `LinearAlgebra/Invertible` and `ds_and` in
+  `TypeTheory/CubeSieve`), and reports only the first kind of failure,
+  so a fix can surface the next one only after another four-minute
+  `make verify`. Before it, grep every new declaration name over
+  `theories/` (`grep -rlE "(Lemma|Definition|...) name\b"`) and rename
+  clashes at once.

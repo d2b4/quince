@@ -1384,6 +1384,22 @@ sums-of-squares identities need hand proofs over `Spaces.Nat.Core`;
 variables are below `n` gives an `IsDiophantine` relation on
 `Fin n -> nat` by extending a valuation by zero.
 
+**Landed** (2026-10-31): (e4b2), as `Logic/DioConvex` (`nat_sq_gap`,
+`nat_sq_split`, `nat_sq_and`, `nat_prod_or`), `DioSingle` (`upoly`,
+`up_eval`, `up_subst`, `up_l`, `up_r`, `dsingle`, `ds_sem`, `dsingle_and`,
+`dsingle_or`, `dsingle_ex`, `df_single`, `df_single_spec`, `drel_single`),
+`DioFinite` (`fin_of_nat_opt`, `vext`, `up_to_dp`, `ds_isdiophantine`,
+`drel_isdiophantine`) and, in `DioFun`, `nat_ndivides_iff` and
+`drel_ndivides`. The reduction skips section 3's elementary
+constraints: unknowns are `Fin m`, and `∧`, `∨` put the two halves'
+unknowns in the blocks of `Fin (m₁ + m₂)` (`fin_app`), so no renaming
+is needed. To get `IsDiophantine R` for `R` on `Fin n -> nat`, prove
+`Drel (fun ν => R (fun i => ν (fin_to_nat i)))` with the closures and
+apply `drel_isdiophantine` (it needs `Funext`); `fin_to_nat` numbers
+`inr tt : Fin (S n)` as `n`, so in `Fin 2` the parameter `inl (inr tt)`
+is variable `0` (example `isdiophantine_ndivides`). Non-divisibility
+is `~ NatDivides u v`, from `Combinatorics/NatDivides`.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
