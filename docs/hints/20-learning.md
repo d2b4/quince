@@ -848,6 +848,17 @@ copy, pp. 379–383 (text, and the rendered pp. 380, 382); Sonoda et al.,
 arXiv 2503.19605v5, section 5 (LaTeX source); the statements
 typechecked at `05b6a89`.
 
+**Landed (b), 2026-10-31.** `Learning/RademacherMassart` has
+`rad_fin` (with `fmax`, so `R(A ∪ {0})`), `bound_of_lam` (the choice of
+`λ`, generic), `massart_lam` and `massart`, with `ln (N + 1)` and
+`0 < fcard I`. `Learning/RademacherLinear` has `rad_count` (the
+supremum in `[0, ∞]`, for (a) to reuse), `to_real_sup_le_of`,
+`expect_sum_fin`, `sign_square`, `expect_sqrt_le`, `signed_point`,
+`sign_orthogonal`, `signed_sum_dot` and `linear_rademacher`. The
+vectors are `fvec d` with `dot`, so no norm instance was needed.
+`sqrt_mult` wants both factors positive; with `c = 0` allowed, use
+`sqrt_mult_nonneg`. Lemma 26.6 and the centred form are not built.
+
 ## Online learning and bandits (a)
 
 **Statements.** Lattimore and Szepesvári, *Bandit Algorithms*
