@@ -501,6 +501,13 @@ entry when the tool is fixed so that the trap is gone.
   to unify with a goal mentioning `fib_univ_ty_subst`. State it as a
   top-level lemma and pass the path explicitly (2026-10-29,
   `TypeTheory/UnivCompTypeVal.pfam_transport_value`).
+- 2026-10-31: two laws on a generated σ-algebra (such as
+  `measurable_seq`) proved equal with `measure_unique_pi` cannot then be
+  fed to `integral_agree`: the build fails with "universe inconsistency"
+  on `is_measurable`, since `measure_unique_pi` reads the generated
+  σ-algebra a universe above the one the change of variables asks for.
+  Use `measure_unique_choice` under `HasTrChoice 0 nat`
+  (`Probability/SampleExchange.law_permuted`).
 
 ## Instance search
 
