@@ -1050,4 +1050,14 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+- **S17-9** (review of section 17, 2026-10-31): the S17-8 fix
+  (`a153be4`) moved the values along `σ` of equivalence structures and
+  of `unglue` (`elv_glue_eqv_subst_path`, `elv_unglue_subst`) from
+  `TypeTheory/GlueWeakSubst` into a new `TypeTheory/GlueValueSubst`,
+  but no map row names `GlueValueSubst`, and rows (f3d1) and (f3d2)
+  still say they need `GlueWeakSubst`, which `UnglueSubst` and
+  `UnglueEquivFamSubst` no longer import. Fixing it lets the map find
+  the file that (d5f2b2b), (f3d1), (f3d2) and (f3d3) build on. Fix (one
+  batch, map only): add `GlueValueSubst` with its two theorems to row
+  (d5f2b2a)'s Sources cell, and replace `GlueWeakSubst` by
+  `GlueValueSubst` in the "needs" of rows (f3d1) and (f3d2).
