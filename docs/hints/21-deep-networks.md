@@ -1272,6 +1272,28 @@ twice and `sum_fin_swap`; `hit` is `lift_supp`'s body, so
 `stage_K_after` and `lift_supp_witness`. `ring_paths` treats `st_idx X
 s k` and `s.2.1 k` as different atoms: `unfold st_idx` first.
 
+**Split again** 2026-11-01: the map splits (c3d) into (c3d1), the
+discrete calculus of `log∘ᵏ` behind eq. 82 and the `τ` bound before
+eq. 69; (c3d2), the reciprocal products of `h_m` (eqs. 81, 84-85) and
+`ψ_m` (eqs. 91-92); (c3d3), Lemma 14 itself (eqs. 86-93 and the cases
+of pp. 34-38); (c3d4), Theorem 13's assembly (eqs. 62, 68-76) through
+`ResidualBound.residual_bounded_kappa`. The paper states eq. 82, eq. 85
+and the `τ` bound without proof.
+
+**Landed (c3d1)** 2026-11-01: `Analysis/IteratedLogStep`. Every lemma
+takes `hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x`, which
+`IteratedLog.iter_ln_threshold` gives from `iter_exp M ≤ x`, and
+`k ≤ M + 1`. `iter_ln_step_abs` is eq. 82's scalar part for
+`ŵ_m log∘ᵐ t`: `q̇`'s first term `ŵ_m / (t ∏_{r=1}^{m-1} log∘ʳ t)` is
+`ŵ_m / iter_ln_prod m t` (the product starts at `ln∘⁰ t = t`), with
+error `step_const m / t²`. `iter_ln_step_le_ln` is stated at `2 + i`.
+For (c3d2): `ḣ_m` appears only in the first term of eq. 87, so take
+`ḣ_m(t) := h_m(t+1) - h_m(t)` exactly; eq. 82's error is then only
+that of the `ŵ_m log∘ᵐ t` terms, and (c3d2) needs only eq. 85's bound
+on `h_m(t+1) - h_m(t)`, which `iter_ln_prod_step`'s argument (each
+level grows by at most `1/∏_{r<k} ln∘ʳ x`) adapts to products from
+`r = k ≥ 1`.
+
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),
 Theorem 3 and eq. 4 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's
