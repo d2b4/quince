@@ -1352,6 +1352,21 @@ stages. On `S_m`, use eq. 67 (`StageDecomp.w_hat_eq67`) to split
 `StageGamma.level_sq_series` and Lemma 16. Eq. 82's `q` step is
 `IteratedLogStep.iter_ln_step_abs`; eq. 85's is `StageH.h_stage_step`.
 
+**Landed (c3d3b2a)** 2026-11-01: `DeepLearning/StageResidual`; the map
+splits (c3d3b2) into (c3d3b2a), Lemma 14's frame, (c3d3b2b), the
+margins of the stages at the data, and (c3d3b2c), Lemma 14. Quince
+stage `m` carries `ŵ_m ln∘ᵐ⁺¹ τ` and `/iter_ln_prod (S m) τ`.
+`stage_res t = w t - q_stage (INR t)` with `w = gd_iter L (loss_grad X
+dl) w0`; `stage_res_inner_le` needs the levels `r ≤ Ms` at least `1` at
+`INR t`, and leaves `grad_part t = ⟨-∇L(w t)/L - q_lin (INR t),
+r t⟩`. `kappa1_series` sums `κ₁` along `a + INR (S t)`, as
+`StageH.h_stage_step_series` does, so (c3d4) runs Lemma 15 on
+`t ↦ stage_res (T₀ + S t)` with `a = INR T₀`. For (c3d3b2c): expand
+`grad_part` by `LossRisk.dot_loss_grad` into `Σᵢ -ℓ'(xᵢᵀw) xᵢᵀr / L`
+and `q_lin` by eq. 67 (`StageDecomp.w_hat_eq67`), which needs
+`η = 1/L` in `w̃`; then per point (c3d3b1) with `u = xᵢᵀw(t)`,
+`z = xᵢᵀr(t)`, `u - z = xᵢᵀq(t)`, whose value on `S_m` is (c3d3b2b)'s.
+
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),
 Theorem 3 and eq. 4 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's
