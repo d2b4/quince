@@ -758,6 +758,12 @@ entry when the tool is fixed so that the trap is gone.
   `Logic/PartialSetoidExpComm`'s local notations `M1` and `M2` do.
   Outside `Logic/PartialSetoidProduct`, `@cat_comp PSC` finds no
   `CatComp` instance; compose classes with `ps_hom_comp tz PB D`.
+- `rewrite (expectation_scal P c f)` ran until the 30 s timeout when
+  the only hypothesis was `IsIntegrable (pmeasure P) f'`, with `f'` equal
+  to `f` up to unfolding a local `pose`: the search for `f`'s
+  `IsMeasurableMap` instance unfolds without end. Assert the instance
+  first (`assert (IsMeasurableMap f) by (unfold G; exact _)`)
+  (`Learning/PACBayesLinear`, 2026-11-01).
 
 ## Wild categories
 

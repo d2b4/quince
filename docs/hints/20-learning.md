@@ -1302,6 +1302,22 @@ Theorem pac_bayes_mcallester (m : nat) (hm : (1 < m)%nat) (delta : R) (hd : 0 < 
 (b) the layer-cake lemma and `exp_square_tail`; (c) McAllester's form
 with `Δ₊`. Three batches.
 
+**Landed (a), 2026-11-01.** The map row is split into (a)-(c).
+`Probability/FiniteKL` has `kl_fin` over `sum_range` (indices `i < n`,
+not the `sum_f_R0` above), `kl_term_lower`, `kl_fin_nonneg`,
+`tilt_pos` (`Σ q_i e^{g_i} > 0`) and `donsker_varadhan`.
+`Learning/PACBayesLinear` takes `FiniteAgnostic`'s context and its
+`risk`, `emp_risk`; it has `IsPmf N p` (on `i < N`), `risk_gap`,
+`scaled_gap` (`m Δ_i` is minus `centred_sum`), `gap_subgaussian`
+(`m Δ_i` sub-Gaussian with proxy `m/4`, which is `gap_mgf` at every
+`λ` with its integrability) and `pac_bayes_linear` with `N` hypotheses
+and the exceptional set `ge_event W (e^{λ² m/8}/δ)`. For (c), the
+same `W` with `2(m-1)Δ₊²` in the exponent replaces the linear one, and
+(b)'s `exp_square_tail` replaces `gap_subgaussian`. `rewrite
+expectation_scal` timed out when the measurability instance had to be
+found through an integrability hypothesis of a different shape: assert
+`IsMeasurableMap (fun x => exp (G i x))` first (`unfold G; exact _`).
+
 **Checked against.** Shalev-Shwartz and Ben-David, authors' online
 copy, pp. 415–417 (text, and the rendered pp. 416, 417); McAllester,
 arXiv 1307.2118v1, section 3 (LaTeX source); McAllester (1999) not
