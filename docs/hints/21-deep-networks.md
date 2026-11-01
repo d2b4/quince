@@ -1191,6 +1191,26 @@ list it with `sub_enum` to apply Lemma 17 (c3c1, points as `Fin N` with
 `α > 0`), with `α` from `MaxMarginStage.dual_pos_all`. The blocks of
 (c3c3a) take `T = st_T (mm_stage (m-1))` and `T' = st_T (mm_stage m)`.
 
+**Split again** 2026-11-01: the map splits (c3c3c) into (c3c3c1), one
+stage of eqs. 63-64 for any positive weights; (c3c3c2), `w̃_m` over all
+stages with the weights of eq. 63; (c3c3c3), `w̌_{k,m}` and eq. 67.
+
+**Landed (c3c3c1)** 2026-11-01: `DeepLearning/StageTilde` works in
+`MaxMarginStep`'s context (`idx`, `T`, `ŵ`, `hwh`), so `P̄_{m-1}` is
+`cproj X T`, `P̄_m` is `cproj X next_T` and `S_m` is `s_supp` of the
+stage points. `TildeCond w` is eq. 64, and `tilde_cond_of_span`,
+`tilde_span_of` make it equivalent to `span (mask Y S) w`;
+`lift_supp_of`, `lift_supp_witness` move between `S` over `Fin K` and
+`lift_supp` over `Fin N`. `tilde_comb β w` is eq. 63's left side with
+the raw `⟨x_{ι k}, w⟩`; on `TildeCond` it is `exp_comb (mask Y S) β w`
+(`tilde_comb_exp_comb`). `stage_tilde` (under `ExcludedMiddle`) and
+`stage_tilde_unique` take any `β > 0`. For (c3c3c2): stage `m - 1` is
+`mm_stage (m-1)`, and its `β` is `η exp(-Σ_{l<m} ⟨x_{ι k}, w̃_l⟩)`, so
+the recursion carries the running sum `Σ_{l<m} w̃_l` in its state; the
+stages' `StageState` is a Σ-type, so `stage_tilde`'s arguments come
+from its projections (`st_idx`, `st_T`, `st_wh`, and `s.2.2.2.2` for
+`hwh`).
+
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),
 Theorem 3 and eq. 4 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's

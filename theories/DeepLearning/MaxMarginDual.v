@@ -191,7 +191,8 @@ Section Dual.
     - apply path_forall. intro j. rewrite fvec_rec_coord.
       rewrite (sum_fin_ext N _ (fun i => / (1 + s) * (a0 i * X i j + g i * X i j))).
       2: { intro i. ring_paths. }
-      rewrite <- sum_fin_mult_l, sum_fin_plus, <- (fvec_rec_coord X a0 j), <- (fvec_rec_coord X g j).
+      rewrite <- sum_fin_mult_l, sum_fin_plus, <- (fvec_rec_coord X a0 j),
+        <- (fvec_rec_coord X g j).
       rewrite hg, <- (snd ha0). field_paths. exact (Rlt_Req_neq' _ h1s).
     - pose proof (fst (fst ha0) n). apply Rmult_lt_0_compat; [exact hi | linarith].
   Qed.
