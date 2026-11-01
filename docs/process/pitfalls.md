@@ -1246,6 +1246,9 @@ entry when the tool is fixed so that the trap is gone.
   type be inferred from the lemma it applies, or give a section only
   `Univalence` so every `Funext` comes from it (2026-10-22,
   `Algebra/PGroup`, `CauchyRotation`, `Cauchy`).
+  A `rewrite` across such a mismatch can time out instead of failing
+  (`npatterns_fcard` against `finite_sigma`); `fcard_equiv' equiv_idmap`
+  also bridges (2026-10-31, `Learning/GrowthDeviation`).
 - `o` is the kernel's composition notation, so `as [o|m]` or `as o`
   is a syntax error; name the hypothesis otherwise (2026-10-22,
   `Algebra/PGroup`).

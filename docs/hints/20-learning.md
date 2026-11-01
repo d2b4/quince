@@ -458,6 +458,21 @@ patterns, counted by the growth function from `Learning/VcDimension`,
 then combine with `symmetrisation_ghost` and `ghost_signed`, and
 apply `markov`.
 
+**Landed (b3), 2026-10-31.** `Learning/GrowthDeviation` has
+`err_bool` (the class as maps to `Bool`, by `LEM`), `points`,
+`labelling`, `realised_on`, `gap_vec`, `GrowthBound err n T` (the
+growth on `n` points bounded by a real `T`, so that `growth_of_vcdim`
+and `growth_of_vcdim_pow` both feed it: `growth_bound_of_le`,
+`growth_bound_of_vcdim`), `signed_growth` (the fixed-sample sign
+average, the shape below's `signed_dev_bound`, with `T` real and no
+`0 < t`), `expected_dev_growth`, `uc_growth`, `erm_growth`, and the
+corollaries `uc_vcdim`, `erm_vcdim` for `0 < d <= 2m`. Two `Finite`
+instances on `{u & A u = true}` (`finite_sigma` and the one in
+`npatterns_fcard`) give unequal-looking `fcard`s; `rewrite` timed out,
+and `fcard_equiv' equiv_idmap` bridges them. The book's
+Theorem 6.7 equivalences beyond "finite VC dimension gives uniform
+convergence and ERM" (the no-free-lunch direction) are not built.
+
 **Statements.** Shalev-Shwartz and Ben-David (2014), authors' online
 copy:
 
