@@ -966,6 +966,12 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Other tactics
 
+- 2026-11-01: `rewrite exp_Ropp` (any lemma with one argument
+  pattern `exp (- ?x)`) rewrites the first match, which may be a term
+  other than the one meant, and a later `exp_ln` then finds nothing;
+  give the argument, `exp_Ropp (ln t)`. `rewrite (e : (2 : R) = 1 + 1)`
+  fails with "subgoal identical to the original goal": `2` is
+  `1 + 1` already, so `exact (exp_ineq1_le 1)` proves `2 ≤ exp 1`.
 - 2026-11-01: `cbn` on `ffnet_eval relu N v` for a concrete network
   `N` leaves the vector sums of `affine` (`matrix_apply W x + b` on
   `fvec`) unreduced, and `ring_paths` then fails with "not a valid ring

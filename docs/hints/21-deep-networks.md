@@ -1003,6 +1003,19 @@ the term is at most `y q (p - y/(1+y))`, which is `≤ 0` unless
 term is `≤ 0` for `z ≤ 0` and at most `2 a τ^(-m)` for `z > 0` once
 `τ ≥ a e^(max(u₊,0))`. All are summable by `PSeries.p_series_le`.
 
+**Landed (c2b)** 2026-11-01: `DeepLearning/TailResidual` follows that
+plan. The tails are section hypotheses `htp : forall u, up < u ->
+- dl u ≤ (1 + exp (- (mup * u))) * exp (- u)` and `htm` likewise, with
+`a = c = 1`; the thresholds are `exp (Rabs up + ln aᵢ) < τ` and
+`aᵢ ≤ δ τ`, with `δ` from `slope_below` at `M = Rabs um + / mum`
+(then `u > M` gives `e^(-μ₋u) ≤ e^(-1) ≤ 1/2`), and `t₁` from
+`Axioms.archimedes` of their sum. The real-number lemmas take
+`u = z + ln τ - ln a` additively, so no `ln` of a product is needed
+(`Analysis/Ln` has none); `exp_margin` turns it into
+`e^(-u) = (a/τ) e^(-z)`. `LogisticResidual.exp_support_pos_le` is the
+`a E / τ` bound both files use. `rewrite exp_Ropp` rewrites the first
+`exp (- _)` it finds, so name its argument, e.g. `exp_Ropp (ln t)`.
+
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),
 Theorem 3 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's

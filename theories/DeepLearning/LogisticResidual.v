@@ -12,7 +12,9 @@
     [c = ln (τ+1) - ln τ]. Since [exp(-uᵢ) = aᵢ τ^(-⟨xᵢ, ŵ⟩) e^(-zᵢ)]
     ([gd_margin_split]), a support point's term is at most
     [(aᵢ + aᵢ³)/τ²] once [τ ≥ 2 aᵢ] ([support_term_le], by the sign
-    of [zᵢ]: [support_pos_le], [support_neg_le]), and another point's
+    of [zᵢ]: [support_pos_le], through [exp_support_pos_le], which
+    DeepLearning TailResidual shares, and [support_neg_le]), and
+    another point's
     at most [aᵢ τ^(-⟨xᵢ, ŵ⟩)] ([nonsupport_term_le], as
     [z e^(-z) ≤ 1]). Both are summable in [t] (InverseSquares and
     Analysis PSeries), which is eq. 27 from some [t₁] on; the
@@ -79,34 +81,28 @@ Proof.
   change (0 < exp u + 1). pose proof Rlt_0_1. linarith.
 Qed.
 
-(** A support point with [z ≥ 0]: [(aE/(τ + aE) - c a) z ≤ a/τ²] for
+(** A support point with [z ≥ 0]: [(aE/τ - c a) z ≤ a/τ²] for
     [E = e^(-z)] and [c ≥ 1/(τ + 1)]. *)
-Lemma support_pos_le (a t c z : R) (ha : 0 < a) (ht : 1 ≤ t) (hc : / (t + 1) ≤ c) (hz : 0 ≤ z)
-  (E : R) (hE : E = exp (- z))
-  : (a * E * / (t + a * E) - c * a) * z ≤ a * / (t * t).
+Lemma exp_support_pos_le (a t c z : R) (ha : 0 < a) (ht : 1 ≤ t) (hc : / (t + 1) ≤ c)
+  (hz : 0 ≤ z) (E : R) (hE : E = exp (- z))
+  : (a * E * / t - c * a) * z ≤ a * / (t * t).
 Proof.
   assert (t0 : 0 < t) by (pose proof Rlt_0_1; linarith).
   assert (t1 : 0 < t + 1) by (pose proof Rlt_0_1; linarith).
   assert (z1 : 0 < 1 + z) by (pose proof Rlt_0_1; linarith).
-  assert (E0 : 0 < E) by (rewrite hE; apply exp_pos).
   assert (E1 : E * (1 + z) ≤ 1).
   { pose proof (exp_ineq1_le z) as k. rewrite hE.
     pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (exp_pos (- z))) k) as m.
     rewrite <- exp_plus, Rplus_opp_l, exp_0 in m. exact m. }
-  assert (s1 : / (t + a * E) ≤ / t).
-  { apply Rinv_le_contravar; [exact t0|].
-    pose proof (Rmult_lt_0_compat _ _ ha E0). linarith. }
   assert (s3 : E ≤ / (1 + z)).
   { pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ z1)) E1) as m.
     assert (e : E * (1 + z) * / (1 + z) = E) by (field_paths; exact (Rlt_Req_neq' _ z1)).
     assert (e2 : 1 * / (1 + z) = / (1 + z)) by ring_paths. rewrite e, e2 in m. exact m. }
   assert (s2 : a * / (t + 1) ≤ c * a)
     by (rewrite (Rmult_comm c a); exact (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ ha) hc)).
-  assert (aE0 : 0 ≤ a * E) by exact (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ ha E0)).
-  pose proof (Rmult_le_compat_l _ _ _ aE0 s1) as m1.
   pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ ha) s3) as m3.
   pose proof (Rmult_le_compat_r _ _ _ (Rlt_le_incl _ _ (Rinv_pos _ t0)) m3) as m4.
-  assert (k : a * E * / (t + a * E) - c * a ≤ a * / (1 + z) * / t - a * / (t + 1)) by linarith.
+  assert (k : a * E * / t - c * a ≤ a * / (1 + z) * / t - a * / (t + 1)) by linarith.
   pose proof (Rmult_le_compat_r _ _ _ hz k) as m5.
   assert (e : / (t * t) - (z * / (t * (1 + z)) - z * / (t + 1))
               = (t * t * z * z + t + 1 + z) * / (t * t * (1 + z) * (t + 1)))
@@ -123,6 +119,22 @@ Proof.
                = a * (z * / (t * (1 + z)) - z * / (t + 1)))
     by (field_paths; repeat split; apply Rlt_Req_neq'; assumption).
   rewrite e3 in m5. linarith.
+Qed.
+
+(** The same with [aE/(τ + aE)], at most [aE/τ]. *)
+Lemma support_pos_le (a t c z : R) (ha : 0 < a) (ht : 1 ≤ t) (hc : / (t + 1) ≤ c) (hz : 0 ≤ z)
+  (E : R) (hE : E = exp (- z))
+  : (a * E * / (t + a * E) - c * a) * z ≤ a * / (t * t).
+Proof.
+  assert (t0 : 0 < t) by (pose proof Rlt_0_1; linarith).
+  assert (E0 : 0 < E) by (rewrite hE; apply exp_pos).
+  assert (s1 : / (t + a * E) ≤ / t).
+  { apply Rinv_le_contravar; [exact t0|].
+    pose proof (Rmult_lt_0_compat _ _ ha E0). linarith. }
+  pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ ha E0)) s1) as m1.
+  assert (k : a * E * / (t + a * E) - c * a ≤ a * E * / t - c * a) by linarith.
+  pose proof (Rmult_le_compat_r _ _ _ hz k) as m.
+  pose proof (exp_support_pos_le a t c z ha ht hc hz E hE). linarith.
 Qed.
 
 (** A support point with [z < 0]: [(aE/(τ + aE) - c a) z ≤ a³/τ²] for
