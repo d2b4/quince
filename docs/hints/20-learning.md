@@ -23,8 +23,7 @@ repeat them only in their scratch files.
 **Landed, 2026-10-31.** `Probability/IndependentSample` has
 `IndependentSeq`, `IdenticalLaws`, `independent_seq_map`,
 `independent_seq_real` (the hint's `independent_seq_compose`) and
-`prob_sample_all`; `expectation_identical` was not needed and is not
-there. `Learning/FiniteRealizable` has the shapes below, without the
+`prob_sample_all`, and since (b) `expectation_identical`. `Learning/FiniteRealizable` has the shapes below, without the
 `0 ≤ eps` hypotheses, plus `prob_consistent_realizable` and
 `erm_realizable`, Corollary 2.3 for an ERM rule `erm : X -> nat` that is
 consistent whenever some hypothesis is. `consistent` uses `sel_inter`.
@@ -159,6 +158,18 @@ CPP 2021, sections 3 and 8 (text), for why the exceptional-set form;
 the statements typechecked at `05b6a89`.
 
 ## PAC learning (b)
+
+**Landed, 2026-10-31.** `Learning/FiniteAgnostic` has `risk`,
+`emp_sum`, `emp_risk`, `centred_sum_loss`,
+`uniform_convergence_finite`, `erm_of_representative` (with `<` in
+place of `≤` in its hypothesis), `agnostic_finite`, and Corollary 4.6's
+two sample sizes, `uniform_convergence_sample_complexity` and
+`agnostic_sample_complexity`. `expectation_identical` needed
+`Measure/MeasureAgree.integral_agree`: `IdenticalLaws` speaks of
+measurable sets only, while a measure here is a function on all sets,
+so the two pushforwards are not equal as functions. Constants are
+written `1 + 1`; `Rlt_0_2` discharges `field_paths` side conditions on
+it, which `linarith` cannot read in their `Rplus R1 R1` form.
 
 **Statements.** Shalev-Shwartz and Ben-David (2014), authors' online
 copy, chapter 4:

@@ -68,6 +68,11 @@ entry when the tool is fixed so that the trap is gone.
 
 ## ring_paths and field_paths
 
+- `field_paths` leaves its side conditions in the Stdlib form
+  `Logic.not (Req (Rplus R1 R1) 0)`; after `apply Rlt_Req_neq'` the goal
+  `0 < Rplus R1 R1` defeated `linarith` with `Rlt_0_1` in context, while
+  `exact (Rlt_Req_neq' _ Rlt_0_2)` closes it (2026-10-31,
+  `Learning/FiniteAgnostic`).
 - `ring_paths` reported "not a valid ring equation" for
   `b i - U i k * t - (a i - U i k * t) = b i - a i` with `U` a
   `matrix (R := R)`, while `linarith` proved it (2026-10-24,
@@ -1582,6 +1587,12 @@ entry when the tool is fixed so that the trap is gone.
 
 ## check_standards
 
+- A general lemma written for a batch may already exist under the same
+  name: `integral_agree` and `lintegral_agree` were rewritten in a new
+  `Measure/IntegralAgree` although `Measure/MeasureAgree` had them, and
+  only the duplicate-name check caught it (2026-10-31). Search the
+  name with the rocq-search skill before writing a lemma outside the
+  node's subject.
 - 2026-10-31: `scripts/check_standards.py` rejects a name declared in
   two files, `Local` or not, even when the files never meet (here
   `fin_of_nat` in `LinearAlgebra/Invertible` and `ds_and` in
