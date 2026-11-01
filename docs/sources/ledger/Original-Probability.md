@@ -139,6 +139,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/DeepLearning/LogisticSeparable.v` | original over `DeepLearning/Sigmoidal` and `Analysis/GradientProduct` [103] |
 | `theories/DeepLearning/LogisticSmooth.v` | original over `DeepLearning/LogisticSeparable`, `Analysis/DerivativeBound` and `Optimization/Smooth` [104] |
 | `theories/DeepLearning/LogisticDescent.v` | original over `DeepLearning/LogisticSmooth` and `Optimization/GradientDescent` [105] |
+| `theories/DeepLearning/MaxMargin.v` | original over `DeepLearning/LogisticSeparable` and `Topology/NearestExists` [106] |
 
 Notes:
 

@@ -860,6 +860,25 @@ not fold into hypotheses produced later by lemmas (`logistic_sum_sq_le`,
 `emp_loss_le_logistic_sum`): restate them with `change`. For (b),
 `max_margin_exists` needs section 12's `NearestExists.nearest_point`.
 
+**Split again** 2026-11-01: the map splits (b) into (b1) step 4, the
+separator; (b2) step 6, the direction from a bounded residual; (b3)
+step 5, Theorem 9's bounded residual.
+
+**Landed (b1)** 2026-11-01: `DeepLearning/MaxMargin` has `margin_set`
+(an `HProp` over `Funext`), `convex_margin_set`, `closed_margin_set`
+(under `ExcludedMiddle` and `HasTrChoice 0 nat`, through
+`ClosedLimit.closed_of_lim` and `InnerNorm.inner_abs_le_norm`; the
+topology is `NearestExists.open_V dot`) and `margin_set_inhabited`
+(the separator scaled by `Σᵢ 1/⟨xᵢ, w*⟩`). `IsMaxMargin` is the
+hint's shape with `dot (X i) wh`, point first; `max_margin_nearest`
+turns it into `IsNearest dot margin_set 0`, by `norm_le_iff_dot`.
+`max_margin_exists` and `max_margin_unique` follow, the second with no
+excluded middle. `max_margin_optimal` gives `γ² ‖ŵ‖² ≤ ‖w‖²` for any
+`w` with margins `≥ γ > 0`, and `max_margin_pos` gives `0 < ⟨ŵ, ŵ⟩`
+from one point. The file needs `#[local] Existing Instance
+isinnerproduct_dot`, as `Topology/Hilbert` does. `0 - v = - v` on
+`fvec` is pointwise `Rplus_0_l` through `path_forall`.
+
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),
 Theorem 3 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's
