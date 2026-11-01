@@ -125,6 +125,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/DeepLearning/PiecewiseLinear.v` | original [89] |
 | `theories/DeepLearning/ReluPiecewiseLinear.v` | original over `DeepLearning/PiecewiseLinear` and `Reals/Parts` [90] |
 | `theories/DeepLearning/NetworkPiecewiseLinear.v` | original over `DeepLearning/ReluPiecewiseLinear` and `Feedforward` [91] |
+| `theories/DeepLearning/ReluRepresent.v` | original over `DeepLearning/NetworkPiecewiseLinear` and `ReluPiecewiseLinear` [92] |
 
 Notes:
 
@@ -219,3 +220,4 @@ Notes:
 89. (piecewise linearity on `[a, b]` by the chord identity on intervals free of a knot list, unsorted and with repeats allowed; closure under affine maps, sums, finite sums and scalars; Bach, *Learning Theory from First Principles*, PDF of May 26, 2025, section 9.3.1, p. 256, for the notion)
 90. (`relu ∘ f` piecewise linear with the chord zeros of every pair of points of `a :: b :: l` as further knots; the nearest points of a list on either side chosen by the decidable order)
 91. (every coordinate of every layer of a ReLU network piecewise linear, by induction on `ffnet`; so a network from `R` to `R` of any depth; Bach, section 9.3.1, p. 256, states it for one hidden layer)
+92. (a sum of neurons `x ↦ c · relu (w x + t)` piecewise linear on every interval; a function piecewise linear on `[a, b]` with knot list `l` equal there to at most `length l + 1` neurons plus a constant, by removing one knot at a time: at a knot inside `(a, b)` the slopes to the nearest points of the list on either side differ by `c`, and `f - c · relu (x - t)` is affine across `t`; with no knot left `f` is affine; so a one-variable ReLU network of any depth equals a shallow one on `[a, b]`; Bach, *Learning Theory from First Principles*, PDF of May 26, 2025, section 9.3.1, p. 256, as recorded in the hint, adds neurons left to right)

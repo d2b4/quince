@@ -16,19 +16,15 @@ The layer `DeepLearning` and the row "Feedforward networks" landed on
 `DeepLearning/FeedforwardGradient`. The rows below import them, and a
 scratch copy of their shapes below is replaced by the import.
 
-## ReLU networks in one dimension (b)
+## ReLU networks in one dimension (b2)
 
-Row (a) landed on 2026-11-01: `DeepLearning/PiecewiseLinear`
-(`knot_free`, `IsPwlOn`, `pwl_affine`, `pwl_id`, `pwl_const`,
-`pwl_weaken`, `pwl_plus`, `pwl_plus_app`, `pwl_scal`, `pwl_sum_fin`),
-`DeepLearning/ReluPiecewiseLinear` (`chord_zero`, `pair_zeros`,
-`list_max_below`, `list_min_above`, `pwl_relu_comp`) and
-`DeepLearning/NetworkPiecewiseLinear` (`IsPwlVecOn`, `ffnet_pwl_vec`,
-`net1`, `net1_pwl`). It departs from steps 1-4 below: the ReLU knots
-are the chord zeros of every pair of points of `a :: b :: l`
-(`pair_zeros`), not of successive points, so no `next_knot` and no
-`ExcludedMiddle` are needed (the order is decidable, `Rle_lt_dec`), and
-`net1_pwl` is a sigma type, not `merely`. Steps 5 and 6 are this row.
+Row (b1) landed on 2026-11-01 as `DeepLearning/ReluRepresent`:
+`relu_sum` (a neuron `((c, w), t)` is `x ↦ c · relu (w x + t)`),
+`relu_sum_pwl`, `pwl_ext`, `pwl_relu_shift`, `pwl_drop_knot`,
+`list_max_lt`, `list_min_gt`, `chord_solve`, `chord_solve_l`,
+`pwl_remove_knot`, `pwl_nil_affine`, `pwl_relu_represent` (a sigma
+type, not `merely`: the order is decidable) and `net1_shallow`. Step 5
+below is that row; step 6 is this one.
 
 **Statements.** Bach, *Learning Theory from First Principles* (MIT
 Press; the author's PDF of May 26, 2025), section 9.3.1, pp. 256–257
@@ -52,8 +48,9 @@ stating the characterisation.
 
 **Route.**
 
-1.-4. Landed as row (a); see above.
-5. Representation: remove the knots one at a time (Bach adds neurons
+1.-4. Landed as row (a), in `DeepLearning/PiecewiseLinear`,
+   `ReluPiecewiseLinear` and `NetworkPiecewiseLinear`.
+5. Landed as row (b1). Representation: remove the knots one at a time (Bach adds neurons
    left to right; removing knots avoids sorting them). At an interior
    knot `t`, the slopes to its left and right differ by some `c`, and
    `f - c · relu (x - t)` has no knot at `t` (`pwl_remove_knot`). With
@@ -68,24 +65,7 @@ stating the characterisation.
 **Lemmas in build order.**
 
 ```coq
-(* proposed shapes *)
-Fixpoint relu_sum (ns : list (R * R * R)) (x : R) : R
-  := match ns with
-     | nil => 0
-     | ((c, w), t) :: ns' => c * relu (w * x + t) + relu_sum ns' x
-     end.
-
-Theorem relu_sum_pwl (ns : list (R * R * R)) (a b : R)
-  : merely {l : list R & IsPwlOn (relu_sum ns) a b l}.
-Theorem pwl_remove_knot (f : R -> R) (a b t : R) (l : list R) (ht : a < t) (hb : t < b)
-  (hf : IsPwlOn f a b (t :: l))
-  : {c : R & IsPwlOn (fun x => f x - c * relu (x - t)) a b l}.
-Lemma pwl_nil_affine (f : R -> R) (a b : R) (hab : a < b) (hf : IsPwlOn f a b nil)
-  : {c : R & {d : R & forall x, a ≤ x -> x ≤ b -> f x = c * x + d}}.
-Theorem pwl_relu_represent (f : R -> R) (a b : R) (hab : a < b) (l : list R)
-  (hf : IsPwlOn f a b l)
-  : merely {ns : list (R * R * R) & {d : R & prod (length ns <= S (length l))%nat
-      (forall x, a ≤ x -> x ≤ b -> f x = relu_sum ns x + d)}}.
+(* proposed shapes; relu_sum and pwl_relu_represent are in ReluRepresent *)
 Theorem pwl_interpolant (f : R -> R) (a b : R) (hab : a < b) (hc : continuous_on f a b)
   (eps : R) (he : 0 < eps)
   : merely {g : R -> R & {l : list R & prod (IsPwlOn g a b l)
@@ -102,7 +82,8 @@ Theorem relu_universal_1d (f : R -> R) (a b : R) (hab : a < b) (hc : continuous_
   closed interval) and `Analysis/ExtremeValue.continuous_on`.
 - `Reals/MinMax.Rmax`, `Rmin`; the HoTT list library's `InList`,
   `fold_right`, `app`.
-- The feedforward row's `relu`, `ffnet` and `ffnet_eval`.
+- The feedforward row's `relu`, `ffnet` and `ffnet_eval`; row (b1)'s
+  `relu_sum` and `pwl_relu_represent`.
 
 **Obstacles.**
 
@@ -120,8 +101,8 @@ Theorem relu_universal_1d (f : R -> R) (a b : R) (hab : a < b) (hc : continuous_
   choosing a grid mesh both go through `ExcludedMiddle` and
   `Archimedean`.
 
-**Split.** (a) steps 1–4 landed (see above); (b) steps 5–6:
-representation and density, in `DeepLearning/ReluOneDim`.
+**Split.** (a) steps 1–4 and (b1) step 5 landed (see above); (b2)
+step 6, density, in `DeepLearning/ReluDensity`.
 
 **Checked against.** Bach, section 9.3.1, PDF of May 26, 2025, p. 256
 (rendered) and p. 257 (text); Telgarsky's notes, section 5.2,
