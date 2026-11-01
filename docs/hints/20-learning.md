@@ -1019,6 +1019,20 @@ threshold `Δ`, bounds `Σ_{Δ_i < Δ} Δ_i T_i(n) ≤ n Δ`, and takes
 `Δ = √(16 k ln n / n)` (p. 108, rendered page read 2026-11-01); its
 `k` is the number of arms, `S k` here.
 
+**Landed (b5), 2026-11-01.** `Learning/UCBGapFree` has
+`expect_counts_sum` (`Σ_i E T_i(n) = n`, through
+`FiniteLebesgue.integral_sum_fin`, as `expectation` unfolds to
+`integral (pmeasure P)`), `ucb_arm_threshold` (for any `D > 0`,
+`Δ_i E T_i(n) ≤ D E T_i(n) + 3 Δ_i + 16 ln n / D`, by cases on
+`D ≤ Δ_i`), `ucb_regret_threshold` (the book's middle line,
+`n D + 16 K ln n / D + 3 Σ Δ_i`) and `ucb_regret_gap_free`, Theorem 7.2
+for the pseudo-regret with `K = INR (S k)`. The book's
+`Δ = √(16 K ln n / n)` is taken as `4 s / n` with `s = √(n K ln n)`,
+so that `field_paths` and `sqrt_sqrt` close both halves without a
+square root of a quotient. `rewrite sum_fin_plus` without its function
+arguments also splits `gap mu best i`, which unfolds to a sum: give the
+first function explicitly.
+
 **Statements.** Lattimore and Szepesvári (2020), free online edition:
 
 - Definition 5.2, p. 77: `X` is `σ`-subgaussian when

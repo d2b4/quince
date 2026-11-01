@@ -1616,6 +1616,11 @@ entry when the tool is fixed so that the trap is gone.
   implicit argument still takes it as a pattern: `| mu_prj q => ...`
   fails with "expected to be applied to 2 arguments"; write
   `| @mu_prj _ q => ...` (`Logic/MuCompiler`, 2026-10-31).
+- `rewrite sum_fin_plus` with no arguments matches a summand that only
+  unfolds to a sum, such as `gap mu best i` (`mu best - mu i`), and
+  splits it too; name the first function,
+  `rewrite (sum_fin_plus _ (fun i => D * E i))` (`Learning/UCBGapFree`,
+  2026-11-01).
 
 ## check_standards
 
