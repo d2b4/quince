@@ -1077,9 +1077,9 @@ orthogonality form) and proves uniqueness
 span) and `exp_term_lower` bound the sublevel set, `compact_span_ball`
 with `Topology/CompactMin.compact_attains_min` gives the minimum, and
 `LineDerivative.line_deriv` with `Rolle.deriv_local_min` along the
-gradient makes it vanish. `CompactMin` also has closed level sets,
-`closed_forall`, `closed_imp`, `closed_and`, and
-`continuous_of_gradient`, which together make any set cut out by
+gradient makes it vanish. `MetricClosed`'s closed level sets,
+`closed_forall`, `closed_imp` and `closed_and`, with `CompactMin`'s
+`continuous_of_gradient`, together make any set cut out by
 `dot` conditions compact once bounded (`heine_borel_euclid`). For
 (c3c2): Lemma 18's system is linear, so the same route works with the
 potential `½ ⟨w, A w⟩ - ⟨b, w⟩` on the range of `Q_k`.

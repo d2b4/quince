@@ -1041,7 +1041,7 @@ in Rocq.
 | Implicit bias (c2b): Theorem 9 for losses whose `-ℓ'` has a tight exponential tail (Assumption 3), with the genericity as hypotheses (split 2026-11-01) | present | Quince `DeepLearning/TailResidual` (`tail_support_pos_le`, `tail_support_neg_le`, `tail_nonsupport_le`, `tail_term_le`, `tail_residual_bounded`, `tail_direction`); original, following Soudry et al., JMLR 2018, Theorem 9, Definition 2, Assumption 3 and eqs. 39-41; [hint](hints/21-deep-networks.md) |
 | Implicit bias (c3a): Lemma 15, a discrete Grönwall bound; Theorem 13's closing step: square-summable increments and `⟨r(t+1) - r(t), r(t)⟩ ≤ κ₁ ‖r‖ + κ₂`, `κ` summable, bound the residual (split 2026-11-01) | present | Quince `Analysis/DiscreteGronwall` (`gronwall_exp`, `discrete_gronwall`), `DeepLearning/ResidualBound` (`residual_sq_le_kappa`, `residual_bounded_kappa`); original, following Soudry et al., JMLR 2018, Appendix C.2 and C.6, Lemma 15; [hint](hints/21-deep-networks.md) |
 | Implicit bias (c3b): Lemma 16, `t^(-ν₁) (log t)^(-ν₂) ⋯ (log∘ᴹ t)^(-ν_{M+1})` summable when the first `ν` not equal to `1` exceeds `1` (split 2026-11-01) | present | Quince `Analysis/IteratedLog` (`iter_ln`, `iter_ln_step_lower`), `IteratedLogSeries` (`iter_ln_series_le`), `IteratedLogTerm` (`iter_log_term`, `iter_log_series`); original, following Soudry et al., JMLR 2018, Appendix C.3, Lemma 16; [hint](hints/21-deep-networks.md) |
-| Implicit bias (c3c1): Lemma 17, for points `xₙ`, `βₙ > 0` and `ŵ = Σ αₙ xₙ` with `αₙ > 0`, a unique `w̃` in their span with `Σ βₙ xₙ exp(-xₙᵀ w̃) = ŵ` (split 2026-11-01) | present | Quince `DeepLearning/ExpSystem` (`fvec_rec_coord`, `exp_comb_unique`), `ExpPotential`, `ExpSystemExists` (`lemma17`), `Topology/CompactMin` (`compact_attains_min`); original, following Soudry et al., JMLR 2018, Appendix C.4, Lemma 17; [hint](hints/21-deep-networks.md) |
+| Implicit bias (c3c1): Lemma 17, for points `xₙ`, `βₙ > 0` and `ŵ = Σ αₙ xₙ` with `αₙ > 0`, a unique `w̃` in their span with `Σ βₙ xₙ exp(-xₙᵀ w̃) = ŵ` (split 2026-11-01) | present | Quince `DeepLearning/ExpSystem` (`fvec_rec_coord`, `exp_comb_unique`), `ExpPotential`, `ExpSystemExists` (`lemma17`), `Topology/CompactMin` (`compact_attains_min`), `MetricClosed`; original, following Soudry et al., JMLR 2018, Appendix C.4, Lemma 17; [hint](hints/21-deep-networks.md) |
 | Implicit bias (c3c2): Lemma 18 for one block: for an orthogonal projection `Q` whose range the `Q xₙ` span (eq. 116) and `βₙ > 0`, a unique `w = Q w` with `Q Σ βₙ ⟨xₙ, w⟩ xₙ = Q r` (split 2026-11-01) | present | Quince `DeepLearning/QuadSystem` (`quad_system` by least squares, `lemma18`, `lemma18_exp`); original, following Soudry et al., JMLR 2018, Appendix C.5, Lemma 18 (pp. 41-42); [hint](hints/21-deep-networks.md) |
 | Implicit bias (c3c3a): the projections `P̄_T` onto the complement of the span of `{xₙ : n ∈ T}`, eq. 61 corrected, the blocks `Q = P̄_T - P̄_{T'}` (eq. 114) with eq. 116's rank condition, so Lemma 18 per block under eq. 113 (split 2026-11-01) | present | Quince `DeepLearning/BlockProjection` (`cproj`, `cproj_step`, `bproj`, `bproj_rank`, `block_lemma18`, `block_constraints`); original, following Soudry et al., JMLR 2018, eqs. 61 and 113-116 (pp. 26, 41); [hint](hints/21-deep-networks.md) |
 | Implicit bias (c3c3b1): the KKT conditions of the hard-margin problem: `α ≥ 0`, zero off `{i : ⟨xᵢ, ŵ⟩ = 1}`, with `ŵ = Σ αᵢ xᵢ`, the dual solutions of eq. 60; Farkas's lemma in conic form (split 2026-11-01) | present | Quince `DeepLearning/MaxMarginKKT` (`max_margin_first_order`, `max_margin_kkt`), `Optimization/ConeFarkas` (`cone_alternative`); original, following Soudry et al., JMLR 2018, eq. 4 and eqs. 59-60 (pp. 4, 26); [hint](hints/21-deep-networks.md) |
@@ -1084,28 +1084,9 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S12-15, found by the review of section 12 (2026-11-01):
-`Topology/CompactMin` has 257 lines, over the 250-line guideline, and
-holds three subjects: the minimum of a continuous function on a compact
-set (`list_argmin`, `IsMinOn`, `compact_attains_min`,
-`compact_pos_lower`), closed sets in a metric space (`closed_of_ball`,
-the local `closed_ball`, `closed_iff`, `closed_level_eq`,
-`closed_sublevel`, `closed_forall`, `closed_imp`, `closed_and`), and the
-continuity of a function with a gradient (`continuous_of_gradient`).
-The closed-set lemmas are general facts that a reader looking for them
-would not find under "compact minimum", and a file that needs them now
-imports `Analysis/FrechetDerivative` and `Topology/Hilbert` with them.
-Users: `DeepLearning/ExpSystemExists` (all three subjects). S12-16
-builds on the moved lemmas. Fix, one batch: move section 3 to a new
-`Topology/MetricClosed`, importing only what it uses (`Space`,
-`Metric`, `Compact`, `RealContinuous` and the `Reals` files), and rename the local
-`closed_ball`, which `Topology/Baire`'s `closed_ball` (the closed ball)
-already names, to `closed_ball_out`; `CompactMin` and
-`ExpSystemExists` import the new file; statements unchanged.
-
 S12-16, found by the review of section 12 (2026-11-01): three closed
 sets are proved closed by hand, though each is an instance of a
-level-set lemma that S12-15 moves to `Topology/MetricClosed`:
+level-set lemma of `Topology/MetricClosed`:
 `Topology/LinearFunctional`'s `closed_kernel` (the level set `{f = 0}`
 of a bounded functional, which `continuous_of_bounded` makes
 continuous: `closed_level_eq`), `Measure/Borel`'s `closed_ray_le`
@@ -1119,7 +1100,6 @@ route does not need (`max_margin_exists` keeps it, for
 `NearestExists`). Each further level set proved closed by hand adds
 another such proof. Users: `Topology/Riesz` (`closed_kernel`),
 `Measure/MeasurableReal` and `Borel`'s `borel_ray_le`
-(`closed_ray_le`), `MaxMargin`'s `max_margin_exists`. Fix, one batch,
-after S12-15: add `closed_superlevel` beside `closed_sublevel`, and
-prove the three from the level-set lemmas, keeping their statements but
+(`closed_ray_le`), `MaxMargin`'s `max_margin_exists`. Fix, one batch:
+add `closed_superlevel` beside `closed_sublevel`, and prove the three from the level-set lemmas, keeping their statements but
 dropping `closed_margin_set`'s choice hypothesis.

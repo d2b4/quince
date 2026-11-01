@@ -7,12 +7,8 @@
     [K], and lying in none of them. A continuous function positive on
     a compact set is so bounded away from [0] ([compact_pos_lower]).
 
-    The level sets [{f = c}] and [{f ≤ c}] of a continuous function are
-    closed ([closed_level_eq], [closed_sublevel]), and closed sets are
-    closed under arbitrary intersections ([closed_forall]), binary ones
-    ([closed_and]) and implications from a proposition ([closed_imp]),
-    and a predicate equivalent to a closed one is closed
-    ([closed_iff]): each point outside has a ball outside.
+    The closed level sets and intersections that go with it are in
+    [MetricClosed].
 
     A real function on [fvec n] with a gradient at every point is
     continuous for the Euclidean metric ([continuous_of_gradient]):
@@ -26,9 +22,8 @@
     Contents:
     1. A lowest point of a list
     2. The minimum on a compact set
-    3. Closed sets from continuous functions
-    4. Functions with a gradient are continuous
-    5. Examples
+    3. Functions with a gradient are continuous
+    4. Examples
 
     Layer: Topology.
     Dependencies: Space, Metric, MetricLimit, RealMetric, Compact,
@@ -117,95 +112,9 @@ Section CompactMin.
     - refine (tr (1; (Rlt_0_1, fun x k => _))). apply Empty_rec, n, tr. exact (x; k).
   Qed.
 
-  (** * 3. Closed sets from continuous functions *)
-
-  (** A point outside a closed set has a ball outside it. *)
-  Local Lemma closed_ball (K : X -> HProp) (cK : closed K) (x : X) (nk : ~ K x)
-    : merely {e : R & (0 < e) * (forall y, d x y < e -> ~ K y)}%type.
-  Proof.
-    pose proof (fst (open_metric_iff d (complement K)) cK x nk) as b. strip_truncations.
-    destruct b as [e [he b]]. exact (tr (e; (he, fun y q => b y q))).
-  Qed.
-
-  Local Lemma closed_of_ball (K : X -> HProp)
-    (h : forall x, ~ K x -> merely {e : R & (0 < e) * (forall y, d x y < e -> ~ K y)}%type)
-    : closed K.
-  Proof.
-    apply (snd (open_metric_iff d (complement K))). intros x nk.
-    pose proof (h x nk) as b. strip_truncations. destruct b as [e [he b]].
-    exact (tr (e; (he, fun y q => b y q))).
-  Qed.
-
-  (** A predicate equivalent to a closed one is closed. *)
-  Lemma closed_iff (K L : X -> HProp) (cK : closed K) (h : forall x, K x <-> L x)
-    : closed L.
-  Proof.
-    apply closed_of_ball. intros x nl.
-    pose proof (closed_ball K cK x (fun k => nl (fst (h x) k))) as b. strip_truncations.
-    destruct b as [e [he b]]. exact (tr (e; (he, fun y q l => b y q (snd (h y) l)))).
-  Qed.
-
-  Lemma closed_level_eq (f : X -> R) (cf : IsContinuous f) (c : R)
-    : closed (fun x => Build_HProp (f x = c)).
-  Proof.
-    apply closed_of_ball. intros x nx.
-    assert (ne : f x - c <> 0) by (intro p; apply nx; linarith).
-    pose proof (fst (continuous_real_iff d f) cf x _ (Rabs_pos_lt _ ne)) as h.
-    strip_truncations. destruct h as [r [hr h]]. refine (tr (r; (hr, fun y q p => _))).
-    pose proof (h y q) as a. cbn in p. rewrite p in a.
-    rewrite (Rabs_minus_sym c (f x)) in a. exact (Rlt_irrefl _ a).
-  Qed.
-
-  Lemma closed_sublevel (f : X -> R) (cf : IsContinuous f) (c : R)
-    : closed (fun x => Build_HProp (f x ≤ c)).
-  Proof.
-    apply closed_of_ball. intros x nx.
-    destruct (Rle_lt_dec (f x) c) as [k | k]; [exact (Empty_rec (nx k)) |].
-    assert (he : 0 < f x - c) by linarith.
-    pose proof (fst (continuous_real_iff d f) cf x _ he) as h.
-    strip_truncations. destruct h as [r [hr h]]. refine (tr (r; (hr, fun y q p => _))).
-    pose proof (h y q) as a. destruct (Rabs_def2 _ _ a) as [a1 a2]. cbn in p. linarith.
-  Qed.
-
-  Lemma closed_forall {I : Type} (K : I -> X -> HProp) (cK : forall i, closed (K i))
-    : closed (fun x => Build_HProp (forall i, K i x)).
-  Proof.
-    apply closed_of_ball. intros x nx.
-    destruct (LEM (merely {i : I & ~ K i x}) _) as [m | n].
-    - strip_truncations. destruct m as [i ni].
-      pose proof (closed_ball (K i) (cK i) x ni) as b. strip_truncations.
-      destruct b as [e [he b]]. exact (tr (e; (he, fun y q a => b y q (a i)))).
-    - apply Empty_rec, nx. intro i.
-      destruct (LEM (K i x) _) as [k | k]; [exact k |].
-      exact (Empty_rec (n (tr (i; k)))).
-  Qed.
-
-  Lemma closed_imp (P : HProp) (K : X -> HProp) (cK : closed K)
-    : closed (fun x => Build_HProp (P -> K x)).
-  Proof.
-    apply closed_of_ball. intros x nx.
-    destruct (LEM P _) as [p | np].
-    - assert (nk : ~ K x) by (intro k; exact (nx (fun _ => k))).
-      pose proof (closed_ball K cK x nk) as b. strip_truncations.
-      destruct b as [e [he b]]. exact (tr (e; (he, fun y q a => b y q (a p)))).
-    - apply Empty_rec, nx. intro p. exact (Empty_rec (np p)).
-  Qed.
-
-  Lemma closed_and (K L : X -> HProp) (cK : closed K) (cL : closed L)
-    : closed (fun x => Build_HProp (K x * L x)).
-  Proof.
-    apply closed_of_ball. intros x nx.
-    destruct (LEM (K x) _) as [k | k].
-    - assert (nl : ~ L x) by (intro l; exact (nx (k, l))).
-      pose proof (closed_ball L cL x nl) as b. strip_truncations.
-      destruct b as [e [he b]]. exact (tr (e; (he, fun y q a => b y q (snd a)))).
-    - pose proof (closed_ball K cK x k) as b. strip_truncations.
-      destruct b as [e [he b]]. exact (tr (e; (he, fun y q a => b y q (fst a)))).
-  Qed.
-
 End CompactMin.
 
-(** * 4. Functions with a gradient are continuous *)
+(** * 3. Functions with a gradient are continuous *)
 
 #[local] Existing Instance isinnerproduct_dot.
 
@@ -246,7 +155,7 @@ Proof.
   linarith.
 Qed.
 
-(** * 5. Examples *)
+(** * 4. Examples *)
 
 Example list_argmin_single (a : R)
   : (list_argmin (fun x : R => x) a nil).1 = a

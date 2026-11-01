@@ -37,7 +37,7 @@
 
     Layer: DeepLearning.
     Dependencies: DeepLearning ExpSystem, ExpPotential; Topology Space, Metric,
-    RealMetric, Compact, InnerNorm, Hilbert, EuclideanCompact, CompactMin; Analysis
+    RealMetric, Compact, InnerNorm, Hilbert, EuclideanCompact, CompactMin, MetricClosed; Analysis
     Exp, Gradient, LineDerivative, Rolle; LinearAlgebra DotProduct, EuclideanNorm,
     VectorSpace, OrthogonalProjection; Combinatorics ListSum, FiniteSum,
     FiniteSumRing; Algebra Subgroup, Module, Submodule, FreeModule, FreeModuleRec; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
@@ -57,7 +57,7 @@ From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm VectorSpace
   OrthogonalProjection.
 From Quince.Analysis Require Import Exp Gradient LineDerivative Rolle.
 From Quince.Topology Require Import Space Metric RealMetric Compact InnerNorm Hilbert
-  EuclideanCompact CompactMin.
+  EuclideanCompact CompactMin MetricClosed.
 From Quince.DeepLearning Require Import ExpSystem ExpPotential.
 
 Local Open Scope hierarchy_scope.
