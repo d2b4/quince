@@ -957,6 +957,12 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Other tactics
 
+- 2026-11-01: `cbn` on `ffnet_eval relu N v` for a concrete network
+  `N` leaves the vector sums of `affine` (`matrix_apply W x + b` on
+  `fvec`) unreduced, and `ring_paths` then fails with "not a valid ring
+  equation". `change` the goal to the written real sum
+  (`0 + 1 * x + 0 = x`), which holds by conversion
+  (`DeepLearning/Triangle`'s `tri_net_eval`).
 - 2026-11-01: `apply expectation_mono` (or any lemma ending in `≤` on
   `R`) against a goal `expectation P f ≤ expectation P g` fails with a
   page-long universe dump: `apply` unfolds `≤` to its `<`-or-`=`

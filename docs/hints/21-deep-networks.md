@@ -444,7 +444,24 @@ Theorem depth_separation_l1 (w L k : nat)
   the ReLU case.
 
 **Split.** (a) steps 1–5, the sup form, in `DeepLearning/Triangle` and
-`DeepLearning/DepthSeparation`; (b) step 6, the `L¹` form.
+`DeepLearning/DepthSeparation`; (b) step 6, the `L¹` form. On
+2026-11-01 the map split (a) into (a1), steps 1–3, and (a2), steps 4–5.
+
+**Landed (a1)** 2026-11-01: `DeepLearning/Triangle` has `tri` (renamed
+`tri_map`, since `Hierarchy/DiagonalSum` has a `tri`), `tri_left`, `tri_right`, `tri_unit` and `tri_iter` as proposed, and
+`tri_iter_succ` (`Δᵏ⁺¹ = Δᵏ ∘ Δ`), which the grid induction uses. The
+grid lemmas take real hypotheses and points in place of `nat` ones:
+`tri_iter_even k j : 2 * INR j ≤ pow 2 k -> tri_iter k (2 * INR j /
+pow 2 k) = 0`, and `tri_iter_odd` at `(2 * INR j + 1) / pow 2 k`; both
+come from `tri_grid`, which states them for any `x` with
+`x * pow 2 k` equal to the numerator, so the induction divides by
+nothing. `Archimedean.INR_le`, `INR_le_inv` and `INR_nat_pow` convert
+to `nat` for the pigeonhole of (a2). `ffnet_width_le` is in
+`Feedforward`, with `ffnet_pre_width` and `ffnet_comp_width`.
+`tri_iter_net` (under `Funext`) composes `ffnet_comp tri_net N`, with
+`tri_net` first, so the depth `nat_add 2 (S k)` reduces to
+`S (S (S k))`. Evaluating a concrete network needs `change` to the
+written sum: `cbn` leaves the vector `+` of `affine` unreduced.
 
 **Checked against.** Telgarsky, COLT 2016, Theorem 1.1, p. 2
 (rendered), and Lemmas 3.8, 3.10, 3.11 and Theorem 3.12, pp. 8–10

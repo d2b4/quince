@@ -7,7 +7,8 @@
     the second, so the depth of the composite is the sum of the depths
     less one. A network of one hidden layer with one output is a sum of
     neurons [aⱼ σ(wⱼ · x + bⱼ) + c], and the sum of two such networks is
-    one, with the hidden units of both. ReLU is the positive part
+    one, with the hidden units of both. A bound on the width of every
+    hidden layer passes to composites. ReLU is the positive part
     [max(z, 0)] of Reals/Parts; it is positively homogeneous and
     1-Lipschitz, and the identity passes through a ReLU layer of twice
     the width, as [z = relu z - relu (-z)].
@@ -109,6 +110,18 @@ Fixpoint ffnet_hidden {n m : nat} (N : ffnet n m) : nat
      | @ffnet_layer _ h _ _ _ N' => nat_add h (ffnet_hidden N')
      end.
 
+(** Every hidden layer has at most [w] units. *)
+Fixpoint ffnet_width_le {n m : nat} (N : ffnet n m) (w : nat) : Type
+  := match N with
+     | @ffnet_affine _ _ _ _ => Unit
+     | @ffnet_layer _ h _ _ _ N' => ((h <= w)%nat * ffnet_width_le N' w)%type
+     end.
+
+Example ffnet_width_le_two {n h m : nat} (W : matrix (R := R) h n) (b : fvec (R := R) h)
+  (V : matrix (R := R) m h) (c : fvec (R := R) m) (w : nat)
+  : ffnet_width_le (ffnet_layer W b (ffnet_affine V c)) w = ((h <= w)%nat * Unit)%type
+  := idpath.
+
 Example ffnet_depth_hidden_two {n h m : nat} (W : matrix (R := R) h n) (b : fvec (R := R) h)
   (V : matrix (R := R) m h) (c : fvec (R := R) m)
   : (ffnet_depth (ffnet_layer W b (ffnet_affine V c)),
@@ -158,6 +171,21 @@ Proof.
   induction N1 as [n k W b | n h k W b N1 IH].
   - exact (ap S (ffnet_pre_depth W b N2)).
   - exact (ap S (IH N2)).
+Qed.
+
+Lemma ffnet_pre_width {n k m : nat} (W1 : matrix (R := R) k n) (b1 : fvec (R := R) k)
+  (N2 : ffnet k m) (w : nat) (h2 : ffnet_width_le N2 w)
+  : ffnet_width_le (ffnet_pre W1 b1 N2) w.
+Proof. destruct N2; exact h2. Qed.
+
+(** The composite's hidden layers are those of its parts. *)
+Theorem ffnet_comp_width {n k m : nat} (N1 : ffnet n k) (N2 : ffnet k m) (w : nat)
+  (h1 : ffnet_width_le N1 w) (h2 : ffnet_width_le N2 w)
+  : ffnet_width_le (ffnet_comp N1 N2) w.
+Proof.
+  induction N1 as [n k W b | n h k W b N1 IH].
+  - exact (ffnet_pre_width W b N2 w h2).
+  - exact (fst h1, IH N2 (snd h1) h2).
 Qed.
 
 Section Networks.
