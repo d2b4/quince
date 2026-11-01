@@ -246,6 +246,38 @@ typechecked at `05b6a89`.
 
 ## VC dimension (a)
 
+**Landed (a1), 2026-10-31.** The map row is split into (a1) and (a2).
+(a1) is in three files: `Combinatorics/PatternCount` (`npatterns`,
+`npatterns_le`, `npatterns_ext`, `npatterns_or_and`,
+`npatterns_fcard`, `pattern_all`, `pattern_any` with their intro and
+elim lemmas), `SubsetsBySize` (`size_is`, `size_le`, `count_size`,
+`count_size_le`) and `Shattering` (`agree_on`, `agreeb`, `shatters`,
+`shattersb`, `decidable_shatters`, `nshattered`, `pajor`,
+`sauer_shelah`). Departures from the plan below:
+- `npatterns m A` is a recursion on `m` through `fin_snoc` (last point
+  `false`, then `true`), not `fcard`; `npatterns_fcard` proves them
+  equal. The recursion makes `|A| = |Y0| + |Y1|` definitional up to
+  `npatterns_or_and`, and lets the Examples compute.
+- Shattering is decided by `shattersb`, a boolean search over all
+  patterns, with `shattersb_shatters` and `shatters_shattersb`; so
+  `decidable_shatters` needs only `Funext`, and `nshattered` needs no
+  decidability hypothesis. `CompactClosure` was not needed.
+- `size` is `FinSubsets.subset_size`. `count_size` counts the boolean
+  test `size_is i`, not `fcard {B & size B = i}`.
+- `sauer_shelah` has no `Decidable` argument.
+- `finite_bool` already exists, in `FiniteSumTypes`; the obstacle
+  below is wrong.
+
+For (a2): `realised`, `VCdimLe`, `GrowthLe`, `growth_of_vcdim` and
+`sum_choose_le_pow` remain. For `growth_of_vcdim`, a set `A` of
+realised labellings has no subset of more than `d` points shattered.
+That needs a shattered `B` of size `k` to give a labelling family on
+`Fin k` (the points of `B` in order) all of whose labellings are
+realised. Building `Fin k ≃ {j & B j = true}` is the work; `FinSubsetsCard`
+gives the size as `fcard`, and the kernel's `Finite` gives an
+equivalence with `Fin (fcard _)` only merely, which suffices since the
+goal `subset_size B <= d` is a proposition.
+
 **Statements.** Shalev-Shwartz and Ben-David (2014), authors' online
 copy, chapter 6:
 
