@@ -845,6 +845,21 @@ side goals; `0 < 4` closes by `pose proof Rlt_0_1; linarith`.
 `IsSmoothVec L` that (a3)'s `GradientDescent.gd_decrease` (which
 needs `0 < L`) and `Smooth.descent_lemma` take.
 
+**Landed (a3)** 2026-11-01: `DeepLearning/LogisticDescent` proves
+Lemma 1 with no limit of the gradients: `gd_grad_small` finds one
+iterate with `‖∇L‖² < η` (a search over `T`, `Derived.Rle_lt_dec`
+deciding each step, and `Axioms.archimedes` for `T`), and
+`gd_loss_to_zero` turns it into a risk below `ε` there by
+`logistic_sum_sq_le` (constant `sep_const`, `Σᵢ 1/⟨xᵢ, w*⟩`) and
+`emp_loss_le_logistic_sum`, then keeps it by
+`GradientDescent.gd_iter_antitone`. The statements are
+`merely {T & forall t, (T <= t)%nat -> …}` with the margin
+`dot (X i) (gd_iter L (emp_grad X) w0 t)`; `gd_norm_diverges` needs a
+point `i0` and bounds the squared norm. The proof's `set` names do
+not fold into hypotheses produced later by lemmas (`logistic_sum_sq_le`,
+`emp_loss_le_logistic_sum`): restate them with `change`. For (b),
+`max_margin_exists` needs section 12's `NearestExists.nearest_point`.
+
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),
 Theorem 3 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's

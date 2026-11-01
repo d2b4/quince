@@ -5,7 +5,10 @@
     convex [f], supported by its gradient, one step gives
     [f x⁺ - f xs ≤ L/2 (|x - xs|² - |x⁺ - xs|²)] for every point [xs];
     summed by induction against the decrease, it gives the rate
-    [f x_t - f xs ≤ L |x_0 - xs|² / 2t].
+    [f x_t - f xs ≤ L |x_0 - xs|² / 2t]. With no convexity the
+    decreases telescope: [Σ_{t<T} |g x_t|² + 2L f x_T ≤ 2L f x_0]
+    ([gd_grad_sum]), so the gradients are square-summable when [f] is
+    bounded below.
 
     Original; Garrigos and Gower, *Handbook of Convergence Theorems for
     (Stochastic) Gradient Methods*, arXiv 2301.11235, Theorem 3.4, and
@@ -23,14 +26,14 @@
     FrechetDerivative, Gradient; LinearAlgebra DotProduct,
     EuclideanNorm; Algebra Module, FreeModule, Convex; Numbers Linarith;
     Reals Axioms, Derived, Ring, Order, Inequalities; Hierarchy
-    Operations, Notations, Orders, HPropLattice, Subsets, FinSets; HoTT
-    Basics, Types, ExcludedMiddle.
+    Operations, Notations, Orders, HPropLattice, Subsets, FinSets,
+    RangeSum; HoTT Basics, Types, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types ExcludedMiddle.
+From HoTT Require Import Basics Types ExcludedMiddle Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
-  HPropLattice Subsets.
+  HPropLattice Subsets RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule Convex.
@@ -93,6 +96,36 @@ Section GradientDescent.
     pose proof (Rmult_le_pos _ _ (Rlt_le_incl _ _ (Rdiv_pos _ _ (Rinv_pos _ hL) Rlt_0_2))
                   (dot_self_nonneg (g (gd_iter L g x0 k)))) as q.
     cbn [gd_iter]. linarith.
+  Qed.
+
+  Corollary gd_iter_antitone {n : nat} (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
+    (g : fvec n -> fvec n) (hf : IsSmoothVec L f g) (x0 : fvec n) (s t : nat)
+    (hst : (s <= t)%nat)
+    : f (gd_iter L g x0 t) ≤ f (gd_iter L g x0 s).
+  Proof.
+    induction hst as [| t _ IH].
+    - apply Rle_refl.
+    - exact (Rle_trans _ _ _ (gd_iter_decrease L hL f g hf x0 t) IH).
+  Qed.
+
+  (** The decreases telescope: [Σ_{t<T} |g x_t|² + 2L f x_T ≤ 2L f x_0]. *)
+  Theorem gd_grad_sum {n : nat} (L : R) (hL : 0 < L) (f : fvec (R := R) n -> R)
+    (g : fvec n -> fvec n) (hf : IsSmoothVec L f g) (x0 : fvec n) (T : nat)
+    : sum_range (fun t => dot (g (gd_iter L g x0 t)) (g (gd_iter L g x0 t))) T
+      + 2 * L * f (gd_iter L g x0 T) ≤ 2 * L * f x0.
+  Proof.
+    induction T as [| T IH].
+    - change (0 + 2 * L * f x0 ≤ 2 * L * f x0). linarith.
+    - set (G := fun t => dot (g (gd_iter L g x0 t)) (g (gd_iter L g x0 t))) in *.
+      change (sum_range G T + G T + 2 * L * f (gd_iter L g x0 T.+1) ≤ 2 * L * f x0).
+      pose proof (gd_decrease L hL f g hf (gd_iter L g x0 T)) as h.
+      change (f (gd_iter L g x0 T.+1) ≤ f (gd_iter L g x0 T) - / L / 2 * G T) in h.
+      pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (Rmult_lt_0_compat _ _ Rlt_0_2 hL))
+                    h) as k.
+      assert (e : 2 * L * (f (gd_iter L g x0 T) - / L / 2 * G T)
+                  = 2 * L * f (gd_iter L g x0 T) - G T).
+      { field_paths. exact (Logic.conj (Rlt_Req_neq' _ Rlt_0_2) (Rlt_Req_neq' _ hL)). }
+      rewrite e in k. linarith.
   Qed.
 
   (** * 3. The rate for smooth convex functions *)
