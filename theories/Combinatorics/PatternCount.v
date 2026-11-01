@@ -17,13 +17,13 @@
 
     Layer: Combinatorics.
     Dependencies: SimpleGraph, FiniteType, FiniteClosure, FiniteSubset,
-    FiniteSumTypes, Hierarchy FinSets, FinSnoc, Operations, Notations;
-    HoTT Basics, Types, Spaces.Nat.
+    FiniteSumTypes, Hierarchy FinSets, FinSnoc, Operations, Notations,
+    Lattice; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations.
+From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations Lattice.
 From Quince.Combinatorics Require Import SimpleGraph FiniteType FiniteClosure
   FiniteSubset FiniteSumTypes.
 
@@ -157,18 +157,6 @@ Example pattern_all_any_values
     = (false, true)
   := idpath.
 
-Lemma andb_true_split (a b : Bool) (h : andb a b = true)
-  : (a = true) * (b = true).
-Proof.
-  destruct a, b; try exact (idpath, idpath); elim (false_ne_true h).
-Qed.
-
-Definition orb_true_split (a b : Bool) (h : orb a b = true)
-  : (a = true) + (b = true).
-Proof.
-  destruct a; [exact (inl idpath) | exact (inr h)].
-Defined. (* data: which side holds *)
-
 Lemma pattern_all_intro (m : nat) (p : (Fin m -> Bool) -> Bool)
   (h : forall v, p v = true)
   : pattern_all m p = true.
@@ -184,7 +172,7 @@ Proof.
   induction m as [| m IH].
   - refine (ap p _ @ h). apply path_forall. intros [].
   - refine ((ap p (fin_snoc_eta v))^ @ _).
-    destruct (andb_true_split _ _ h) as [h0 h1].
+    destruct (andb_true _ _ h) as [h0 h1].
     destruct (v (inr tt)); [exact (IH _ h1 _) | exact (IH _ h0 _)].
 Qed.
 
@@ -193,7 +181,7 @@ Definition pattern_any_witness (m : nat) (p : (Fin m -> Bool) -> Bool)
   : {v : Fin m -> Bool & p v = true}.
 Proof.
   induction m as [| m IH]; [exact (_; h) |].
-  destruct (orb_true_split _ _ h) as [h0 | h1].
+  destruct (orb_case _ _ h) as [h0 | h1].
   - exact (fin_snoc (IH _ h0).1 false; (IH _ h0).2).
   - exact (fin_snoc (IH _ h1).1 true; (IH _ h1).2).
 Defined. (* data: the pattern found *)

@@ -20,14 +20,14 @@
     Layer: Combinatorics.
     Dependencies: PatternCount, SubsetsBySize, FinSubsets,
     BinomialCoefficient, Hierarchy FinSets, FinSnoc, Operations,
-    Notations, Monoid, RangeSum; HoTT Basics, Types, Truncations,
+    Notations, Monoid, RangeSum, Lattice; HoTT Basics, Types, Truncations,
     Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets FinSnoc Operations Notations Monoid
-  RangeSum.
+  RangeSum Lattice.
 From Quince.Combinatorics Require Import FinSubsets BinomialCoefficient
   PatternCount SubsetsBySize.
 
@@ -67,7 +67,7 @@ Section Shattering.
     remember (fin_any m (fun j => andb (B j) (xorb (u j) (v j)))) as t eqn:e.
     destruct t; [| reflexivity].
     destruct (fin_any_witness _ _ e) as [j k].
-    destruct (andb_true_split _ _ k) as [k1 k2].
+    destruct (andb_true _ _ k) as [k1 k2].
     rewrite (h j k1) in k2. destruct (v j); elim (false_ne_true k2).
   Qed.
 
@@ -91,7 +91,7 @@ Section Shattering.
   Proof.
     intros v.
     destruct (pattern_any_witness _ _ (pattern_all_elim _ _ h v)) as [u k].
-    destruct (andb_true_split _ _ k) as [k1 k2].
+    destruct (andb_true _ _ k) as [k1 k2].
     exact (tr (u; (k1, agreeb_agree_on _ _ _ k2))).
   Qed.
 
@@ -141,7 +141,7 @@ Lemma shatters_snoc_false {m : nat} (A : (Fin (S m) -> Bool) -> Bool)
 Proof.
   intros v. pose proof (h (fun j => v (inl j))) as t. strip_truncations.
   destruct t as [w [k1 k2]]. apply tr.
-  destruct (orb_true_split _ _ k1) as [k | k];
+  destruct (orb_case _ _ k1) as [k | k];
     [exists (fin_snoc w false) | exists (fin_snoc w true)];
     refine (k, _); intros [j | []] hj;
     solve [exact (k2 j hj) | elim (false_ne_true hj)].
@@ -153,7 +153,7 @@ Lemma shatters_snoc_true {m : nat} (A : (Fin (S m) -> Bool) -> Bool)
   : shatters A (fin_snoc B true).
 Proof.
   intros v. pose proof (h (fun j => v (inl j))) as t. strip_truncations.
-  destruct t as [w [k1 k2]]. destruct (andb_true_split _ _ k1) as [kf kt].
+  destruct t as [w [k1 k2]]. destruct (andb_true _ _ k1) as [kf kt].
   apply tr. exists (fin_snoc w (v (inr tt))). refine (_, _).
   - destruct (v (inr tt)); assumption.
   - intros [j | []] hj; [exact (k2 j hj) | reflexivity].

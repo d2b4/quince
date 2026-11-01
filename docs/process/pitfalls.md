@@ -822,6 +822,11 @@ entry when the tool is fixed so that the trap is gone.
   same day a change to `Reals/MinMax` was killed twice in a row while
   this session's `pet` held 600 MB; with that `pet` stopped by its PID,
   the third run passed.
+  A change to `Hierarchy/Lattice` timed out `scripts/verify.py` twice
+  (status 124 at 570 s, with no compile error in the log): the rebuild
+  was only slow. A direct `timeout 540 opam exec --switch=. -- dune
+  build -j8` then finished it, and `verify.py` passed in 12 s. Before
+  calling a second timeout a hang, run that build once (2026-10-31).
 
 - After a change to `.v` files, `_build/default/audit/Assumptions.out`
   can keep an mtime older than the change though the audit re-ran: dune's

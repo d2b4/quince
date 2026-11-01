@@ -13,16 +13,17 @@
     path.
 
     Contents:
-    1. Cases of a disjunction
-    2. The join and its agreement
+    1. The join and its agreement
 
     Layer: TypeTheory.
     Dependencies: KanFamily, CubeSieve, CartesianCube, PresheafTypes;
-    Categories Category, Functor, Presheaf, Elements; HoTT Basics, Types.
+    Categories Category, Functor, Presheaf, Elements; Hierarchy Lattice
+    ([orb_case]); HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import Lattice.
 From Quince.Categories Require Import Category Functor Presheaf Elements.
 From Quince.TypeTheory Require Import CartesianCube CubeSieve PresheafTypes KanFamily.
 
@@ -32,21 +33,9 @@ Section KanJoin.
 
   Local Notation Psh := (Functor (opposite cart_cube) hset_precategory).
 
-  (** * 1. Cases of a disjunction *)
-
-  (** The first disjunct when it holds, else the second. *)
-  Definition orb_case (b b' : Bool) : orb b b' = true -> (b = true) + (b' = true)
-    := match b as b0 return (orb b0 b' = true -> (b0 = true) + (b' = true)) with
-       | true => fun _ => inl idpath
-       | false => fun h => inr h
-       end.
-
-  Example orb_case_true (b' : Bool) (h : orb true b' = true) : orb_case true b' h = inl idpath
-    := idpath.
-
   Context {Γ : Psh} (A : CodePsh U El (elements Γ)).
 
-  (** * 2. The join and its agreement *)
+  (** * 1. The join and its agreement *)
 
   Section Join.
 

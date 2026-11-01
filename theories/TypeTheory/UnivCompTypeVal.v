@@ -31,11 +31,12 @@
     FibUniverse, KanCwF, CwF, KanSubst, KanStructure, KanFamily, PresheafCofType,
     PresheafTypes, CubeCofibration, CubeSieve, CartesianCube;
     Categories Category, Functor, NaturalTransformation, Presheaf,
-    Elements, Yoneda; HoTT Basics, Types.
+    Elements, Yoneda; Hierarchy Lattice; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import Lattice.
 From Quince.Categories Require Import Category Functor NaturalTransformation Presheaf Elements
   Yoneda.
 From Quince.TypeTheory Require Import CartesianCube CubeSieve CubeCofibration PresheafTypes

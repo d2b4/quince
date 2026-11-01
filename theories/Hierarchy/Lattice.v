@@ -15,7 +15,8 @@
     2. Lattices [IsLattice] and the absorption-only constructor
     3. The classes are propositions
     4. Duality: swapping meet and join
-    5. Bool is a lattice; its meet [andb] is [true] when both sides are
+    5. Bool is a lattice; its meet [andb] is [true] when both sides are,
+       and its join [orb] when one side is [orb_case]
 
     Layer: Hierarchy.
     Dependencies: Operations, Notations, HoTT Basics, Types.
@@ -66,16 +67,6 @@ Section AbsorbConstructor.
   Proof.
     exact (ap (meet x) (jabsorb x x)^ @ mabsorb x (x ⊓ x)).
   Defined. (* computes: islattice_bool_computes reduces through it *)
-
-(** The meet of two Booleans is [true] exactly when both are. *)
-Lemma andb_true (a b : Bool) (e : andb a b = true) : (a = true) * (b = true).
-Proof. destruct a; [exact (idpath, e) | elim (false_ne_true e)]. Qed.
-
-Lemma andb_true_iff (a b : Bool) : andb a b = true <-> (a = true) * (b = true).
-Proof.
-  split; [exact (andb_true a b) |].
-  intros [p q]. exact (ap011 andb p q).
-Qed.
 
   Lemma join_idem_of_absorb (x : A) : x ⊔ x = x.
   Proof.
@@ -166,4 +157,26 @@ Example islattice_bool_computes : meet_idem (A := Bool) true = idpath
 
 Example islattice_dual_bool_computes
   : @meet_absorb Bool join meet islattice_dual true false = idpath
+  := idpath.
+
+(** The meet of two Booleans is [true] exactly when both are. *)
+Lemma andb_true (a b : Bool) (e : andb a b = true) : (a = true) * (b = true).
+Proof. destruct a; [exact (idpath, e) | elim (false_ne_true e)]. Qed.
+
+Lemma andb_true_iff (a b : Bool) : andb a b = true <-> (a = true) * (b = true).
+Proof.
+  split; [exact (andb_true a b) |].
+  intros [p q]. exact (ap011 andb p q).
+Qed.
+
+(** The join of two Booleans is [true] when one side is: the first side
+    when it holds, else the second. *)
+Definition orb_case (b b' : Bool) : orb b b' = true -> (b = true) + (b' = true)
+  := match b as b0 return (orb b0 b' = true -> (b0 = true) + (b' = true)) with
+     | true => fun _ => inl idpath
+     | false => fun h => inr h
+     end.
+
+Example orb_case_true (b' : Bool) (h : orb true b' = true)
+  : orb_case true b' h = inl idpath
   := idpath.

@@ -24,11 +24,12 @@
     PresheafCofType, CubeCofibration, CubeSieve, CartesianCube,
     PresheafPiData, PresheafCwF, PresheafTypes, CwF; Categories
     Category, Functor, NaturalTransformation, Presheaf, Elements, Yoneda;
-    HoTT Basics, Types.
+    Hierarchy Lattice; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import Lattice.
 From Quince.Categories Require Import Category Functor NaturalTransformation Presheaf Elements
   Yoneda.
 From Quince.TypeTheory Require Import CwF PresheafTypes PresheafCwF PresheafPiData

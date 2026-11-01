@@ -1046,16 +1046,6 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S20-2** (first review of section 20, 2026-10-31): the splitting of
-  a true `andb` and of a true `orb` is stated twice each.
-  `Combinatorics/PatternCount.andb_true_split` is
-  `Hierarchy/Lattice.andb_true`, and `PatternCount.orb_true_split` is
-  `TypeTheory/KanJoin.orb_case`, which `Combinatorics/` cannot import.
-  Seven `TypeTheory/` files and `Combinatorics/Shattering` use them.
-  Fix (one batch): move `orb_case`, transparent and with its Example,
-  into `Hierarchy/Lattice` beside `andb_true`; drop PatternCount's two
-  copies, and point `Shattering`, `PatternCount` and the `TypeTheory/`
-  files at the Hierarchy lemmas.
 - **S20-3** (first review of section 20, 2026-10-31): `x^k ≤ x^i` for
   `0 ≤ x ≤ 1` and `i ≤ k` is `Learning/SauerPolynomial.pow_le_pow_le_one`,
   and its case `k = i + 1` is `Measure/VonNeumannNull.pow_succ_le`, used

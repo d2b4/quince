@@ -26,11 +26,12 @@
     Dependencies: KanJoin, KanPathRead, KanPiApp, KanFill, KanCoe,
     KanStructure, KanFamily, CubeCofibration, CubeSieve, CartesianCube,
     PresheafTypes; Categories Category, Functor, Presheaf, Elements;
-    HoTT Basics, Types.
+    Hierarchy Lattice; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
+From Quince.Hierarchy Require Import Lattice.
 From Quince.Categories Require Import Category Functor Presheaf Elements.
 From Quince.TypeTheory Require Import CartesianCube CubeSieve CubeCofibration PresheafTypes
   KanFamily KanStructure KanFill KanCoe KanPiApp KanPathRead KanJoin.
