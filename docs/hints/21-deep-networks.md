@@ -1367,6 +1367,18 @@ and `q_lin` by eq. 67 (`StageDecomp.w_hat_eq67`), which needs
 `η = 1/L` in `w̃`; then per point (c3d3b1) with `u = xᵢᵀw(t)`,
 `z = xᵢᵀr(t)`, `u - z = xᵢᵀq(t)`, whose value on `S_m` is (c3d3b2b)'s.
 
+**Landed (c3d3b2b)** 2026-11-01: `DeepLearning/StageMargins`. A data
+point `i` is listed at stage `m` (`Alive m i`, a `k` with `st_idx k =
+i`) or leaves there (`Leaves m i b`: `stage_supp m i` for `b = true`,
+`stage_plus m i` for `false`). `wh_orth` comes from eq. 63 at `η = 1`;
+`dot_point_wh` turns a data margin into the stage point's.
+`leave_exists` takes the stopping stage `M` with `st_K = 0`
+(`MaxMarginStages.stop_stage`); `leave_unique` uses
+`StageDecomp.stage_idx_inj`. For (c3d3b2c): `⟨xₙ, w̌_{k,l}⟩ = 0` on
+`S_m` for `m < k` should follow from `StageChecks.w_check_cond` as
+`wh_orth` does from eq. 63; rewrite `Σᵢ` over the data as
+`Σ_{m<M} Σᵢ [Leaves m i b]` by `leave_exists` and `leave_unique`.
+
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),
 Theorem 3 and eq. 4 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's
