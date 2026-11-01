@@ -1155,6 +1155,28 @@ For (c3c3b2), separability of the projected `S̄_m` points
 The dual solution positive on all of `S_m` is the average of one
 solution for each `k ∈ S_m`.
 
+**Landed (c3c3b2)** 2026-11-01: `DeepLearning/MaxMarginDual` and
+`MaxMarginStage`, for points `X : Fin N -> fvec d`, all constrained.
+`dual_pos_alternative` decides `S_m` without `ExcludedMiddle`:
+`cone_alternative` on the support points other than `n` and `-ŵ`
+(`alt_gen : Fin N.+1 -> _`, using `Fin N.+1 = Fin N + Unit`), target
+`-xₙ`; the solution branch gives `(α⁰ + eₙ + β)/(1 + s)`, with no case
+on `s`. `s_bar_separable` gives `V` with `cproj X s_supp V = V`,
+`⟨ŵ, V⟩ = 0` and `⟨P̄ xₙ, V⟩ ≥ 1` on `S̄`. `dual_pos_all` averages over
+`Fin N` with weight `1/(1 + Σ 1)`, so `N = 0` needs no case.
+
+For (c3c3b3), the stage takes every point as a constraint, while eq. 59
+constrains only `S̄_{m-1}`. Either reindex `S̄_{m-1}` by an enumeration
+`ι : Fin K -> Fin N` of a `Bool` subset (no such enumeration is in the
+library yet) and apply the stage to `fun k => cproj X T (X (ι k))`, or
+give `MaxMargin`, `MaxMarginKKT` and the two new files a mask. With
+points `y = P̄_T x`, `cproj y S (y n) = cproj X (T ∪ S) (x n)` is
+`BlockProjection.cproj_step` read through `mask`. `S̄_m` strictly
+smaller than `S̄_{m-1}` (it drops `S_m`, nonempty when `ŵ_m ≠ 0`) gives
+the stopping stage `M ≤ N`. In a `Definition` over `R`, `{_ & _ * _}`
+needs `%type`, and a `Proof`-built family is easier to use through
+`(pick i).1` with `change` than through `set`.
+
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),
 Theorem 3 and eq. 4 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's
