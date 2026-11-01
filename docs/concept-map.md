@@ -1058,22 +1058,6 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S21-1** (review of section 21, 2026-11-01): four lemmas pick the
-  largest or smallest element of a list of reals on one side of a
-  point, each by the same 25-line induction, differing only in whether
-  the bound is strict: `list_max_below` and `list_min_above` (`≤`) in
-  `DeepLearning/ReluPiecewiseLinear`, and `list_max_lt` and
-  `list_min_gt` (`<`) in `DeepLearning/ReluRepresent`. One statement
-  over a decidable predicate (the largest element of `P` satisfying
-  `Q`, or none satisfies it, and its mirror for the smallest) gives
-  all four. Fixing it removes about 50 lines and brings
-  `ReluRepresent` (285 lines) and `ReluPiecewiseLinear` (273) under
-  the 250-line guideline; the next knot argument (depth separation's
-  sawtooth) would otherwise copy them a third time. Fix (one batch):
-  `list_max_such` and `list_min_such` in `DeepLearning/PiecewiseLinear`,
-  which both files import; the four lemmas become instances or are
-  deleted and their two uses rewritten. `pwl_relu_comp` and
-  `pwl_remove_knot` keep their statements.
 - **S21-2** (review of section 21, 2026-11-01): three lemmas of section
   21 restate laws the library already has. `nonneg_of_mul_nonneg`
   (`ReluPiecewiseLinear`) is `Hierarchy/OrderedSquares`'s

@@ -92,62 +92,6 @@ Proof.
   - exact (k t' ht' hx hy).
 Qed.
 
-(** The greatest point of [P] below [x], unless every point is at least [x]. *)
-Lemma list_max_lt (P : list R) (x : R)
-  : ({s : R & InList s P * (s < x) * (forall k, InList k P -> k < x -> k ≤ s)}
-     + (forall k, InList k P -> x ≤ k))%type.
-Proof.
-  induction P as [|p P IH].
-  - right. intros k [].
-  - destruct (Rle_lt_dec x p) as [hp | hp].
-    + destruct IH as [[s [[hs hsx] hmax]] | hall].
-      * left. refine (s; ((inr hs, hsx), _)). intros k [e | hk] hkx.
-        -- destruct e. destruct (Rlt_not_le _ _ hkx hp).
-        -- exact (hmax k hk hkx).
-      * right. intros k [e | hk].
-        -- destruct e. exact hp.
-        -- exact (hall k hk).
-    + left. destruct IH as [[s [[hs hsx] hmax]] | hall].
-      * destruct (Rle_lt_dec p s) as [hps | hsp].
-        -- refine (s; ((inr hs, hsx), _)). intros k [e | hk] hkx.
-           ++ destruct e. exact hps.
-           ++ exact (hmax k hk hkx).
-        -- refine (p; ((inl idpath, hp), _)). intros k [e | hk] hkx.
-           ++ destruct e. exact (Rle_refl _).
-           ++ exact (Rle_trans _ _ _ (hmax k hk hkx) (Rlt_le_incl _ _ hsp)).
-      * refine (p; ((inl idpath, hp), _)). intros k [e | hk] hkx.
-        -- destruct e. exact (Rle_refl _).
-        -- destruct (Rlt_not_le _ _ hkx (hall k hk)).
-Qed.
-
-(** The least point of [P] above [y], unless every point is at most [y]. *)
-Lemma list_min_gt (P : list R) (y : R)
-  : ({u : R & InList u P * (y < u) * (forall k, InList k P -> y < k -> u ≤ k)}
-     + (forall k, InList k P -> k ≤ y))%type.
-Proof.
-  induction P as [|p P IH].
-  - right. intros k [].
-  - destruct (Rle_lt_dec p y) as [hp | hp].
-    + destruct IH as [[u [[hu hyu] hmin]] | hall].
-      * left. refine (u; ((inr hu, hyu), _)). intros k [e | hk] hyk.
-        -- destruct e. destruct (Rlt_not_le _ _ hyk hp).
-        -- exact (hmin k hk hyk).
-      * right. intros k [e | hk].
-        -- destruct e. exact hp.
-        -- exact (hall k hk).
-    + left. destruct IH as [[u [[hu hyu] hmin]] | hall].
-      * destruct (Rle_lt_dec u p) as [hup | hpu].
-        -- refine (u; ((inr hu, hyu), _)). intros k [e | hk] hyk.
-           ++ destruct e. exact hup.
-           ++ exact (hmin k hk hyk).
-        -- refine (p; ((inl idpath, hp), _)). intros k [e | hk] hyk.
-           ++ destruct e. exact (Rle_refl _).
-           ++ exact (Rle_trans _ _ _ (Rlt_le_incl _ _ hpu) (hmin k hk hyk)).
-      * refine (p; ((inl idpath, hp), _)). intros k [e | hk] hyk.
-        -- destruct e. exact (Rle_refl _).
-        -- destruct (Rlt_not_le _ _ hyk (hall k hk)).
-Qed.
-
 (** The chord identity on [[p, q]] solved for the middle value, from
     either end. *)
 Lemma chord_solve (p q w fp fq fw : R) (h : p < q)
@@ -175,9 +119,13 @@ Theorem pwl_remove_knot (f : R -> R) (a b t : R) (l : list R) (ha : a < t) (hb :
   : {c : R & IsPwlOn (fun x => f x - c * relu (x - t)) a b l}.
 Proof.
   (* The nearest points [s < t < u] of the list on either side of [t]. *)
-  destruct (list_max_lt (a :: l) t) as [[s [[hs hst] hmax]] | hall];
+  destruct (list_max_such (fun k => k < t) (fun k => t ≤ k)
+             (fun k => equiv_sum_symm _ _ (Rle_lt_dec t k))
+             (fun k h h' => Rlt_not_le _ _ h h') (a :: l)) as [[s [[hs hst] hmax]] | hall];
     [| destruct (Rlt_not_le _ _ ha (hall a (inl idpath)))].
-  destruct (list_min_gt (b :: l) t) as [[u [[hu htu] hmin]] | hall];
+  destruct (list_min_such (fun k => t < k) (fun k => k ≤ t)
+             (fun k => equiv_sum_symm _ _ (Rle_lt_dec k t))
+             (fun k h h' => Rlt_not_le _ _ h h') (b :: l)) as [[u [[hu htu] hmin]] | hall];
     [| destruct (Rlt_not_le _ _ hb (hall b (inl idpath)))].
   pose proof (hmax a (inl idpath) ha) as has.
   pose proof (hmin b (inl idpath) hb) as hub.

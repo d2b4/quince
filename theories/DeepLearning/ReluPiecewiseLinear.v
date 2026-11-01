@@ -6,7 +6,8 @@
     or [0] there, or the chord between the points of the list nearest
     [[x, y]] on either side, over which [f] is affine, has its zero
     strictly inside [(x, y)], which is a knot. The order of the reals
-    is decidable ([Rle_lt_dec]), so those nearest points are chosen
+    is decidable ([Rle_lt_dec]), so those nearest points are chosen,
+    by PiecewiseLinear's [list_max_such] and [list_min_such],
     without choice.
 
     Original; Bach, *Learning Theory from First Principles* (author's
@@ -14,7 +15,7 @@
     a neuron [x ↦ (w x + b)₊] is continuous piecewise affine.
 
     Contents:
-    1. Chord zeros and the nearest points of a list
+    1. Chord zeros
     2. ReLU after a piecewise-linear function
 
     Layer: DeepLearning.
@@ -33,7 +34,7 @@ From Quince.DeepLearning Require Import Feedforward PiecewiseLinear.
 Local Open Scope hierarchy_scope.
 Local Open Scope list_scope.
 
-(** * 1. Chord zeros and the nearest points of a list *)
+(** * 1. Chord zeros *)
 
 (** The zero of the chord through [(s, f s)] and [(t, f t)]; a junk value
     when [f s = f t]. *)
@@ -149,62 +150,6 @@ Proof.
       pose proof (pos_of_mul_neg _ _ hD hp). linarith.
 Qed.
 
-(** The greatest point of [P] at most [x], unless every point exceeds [x]. *)
-Lemma list_max_below (P : list R) (x : R)
-  : ({s : R & InList s P * (s ≤ x) * (forall k, InList k P -> k ≤ x -> k ≤ s)}
-     + (forall k, InList k P -> x < k))%type.
-Proof.
-  induction P as [|p P IH].
-  - right. intros k [].
-  - destruct (Rle_lt_dec p x) as [hp | hp].
-    + left. destruct IH as [[s [[hs hsx] hmax]] | hall].
-      * destruct (Rle_lt_dec p s) as [hps | hsp].
-        -- refine (s; ((inr hs, hsx), _)). intros k [e | hk] hkx.
-           ++ destruct e. exact hps.
-           ++ exact (hmax k hk hkx).
-        -- refine (p; ((inl idpath, hp), _)). intros k [e | hk] hkx.
-           ++ destruct e. exact (Rle_refl _).
-           ++ exact (Rle_trans _ _ _ (hmax k hk hkx) (Rlt_le_incl _ _ hsp)).
-      * refine (p; ((inl idpath, hp), _)). intros k [e | hk] hkx.
-        -- destruct e. exact (Rle_refl _).
-        -- destruct (Rlt_not_le _ _ (hall k hk) hkx).
-    + destruct IH as [[s [[hs hsx] hmax]] | hall].
-      * left. refine (s; ((inr hs, hsx), _)). intros k [e | hk] hkx.
-        -- destruct e. destruct (Rlt_not_le _ _ hp hkx).
-        -- exact (hmax k hk hkx).
-      * right. intros k [e | hk].
-        -- destruct e. exact hp.
-        -- exact (hall k hk).
-Qed.
-
-(** The least point of [P] at least [y], unless every point is below [y]. *)
-Lemma list_min_above (P : list R) (y : R)
-  : ({t : R & InList t P * (y ≤ t) * (forall k, InList k P -> y ≤ k -> t ≤ k)}
-     + (forall k, InList k P -> k < y))%type.
-Proof.
-  induction P as [|p P IH].
-  - right. intros k [].
-  - destruct (Rle_lt_dec y p) as [hp | hp].
-    + left. destruct IH as [[t [[ht hyt] hmin]] | hall].
-      * destruct (Rle_lt_dec t p) as [htp | hpt].
-        -- refine (t; ((inr ht, hyt), _)). intros k [e | hk] hyk.
-           ++ destruct e. exact htp.
-           ++ exact (hmin k hk hyk).
-        -- refine (p; ((inl idpath, hp), _)). intros k [e | hk] hyk.
-           ++ destruct e. exact (Rle_refl _).
-           ++ exact (Rle_trans _ _ _ (Rlt_le_incl _ _ hpt) (hmin k hk hyk)).
-      * refine (p; ((inl idpath, hp), _)). intros k [e | hk] hyk.
-        -- destruct e. exact (Rle_refl _).
-        -- destruct (Rlt_not_le _ _ (hall k hk) hyk).
-    + destruct IH as [[t [[ht hyt] hmin]] | hall].
-      * left. refine (t; ((inr ht, hyt), _)). intros k [e | hk] hyk.
-        -- destruct e. destruct (Rlt_not_le _ _ hp hyk).
-        -- exact (hmin k hk hyk).
-      * right. intros k [e | hk].
-        -- destruct e. exact hp.
-        -- exact (hall k hk).
-Qed.
-
 (** * 2. ReLU after a piecewise-linear function *)
 
 Theorem pwl_relu_comp (f : R -> R) (a b : R) (l : list R) (hf : IsPwlOn f a b l)
@@ -223,9 +168,11 @@ Proof.
   (* A sign change between [x] and [y] puts a chord zero in [(x, y)]. *)
   assert (cross : ((f x < 0) * (0 < f y) + (f y < 0) * (0 < f x))%type -> Empty).
   { intro hc.
-    destruct (list_max_below P x) as [[s [[hs hsx] hmax]] | hall];
+    destruct (list_max_such (fun k => k ≤ x) (fun k => x < k) (fun k => Rle_lt_dec k x)
+               (fun k h h' => Rlt_not_le _ _ h' h) P) as [[s [[hs hsx] hmax]] | hall];
       [| exact (Rlt_not_le _ _ (hall a (inl idpath)) hax)].
-    destruct (list_min_above P y) as [[t [[ht hyt] hmin]] | hall];
+    destruct (list_min_such (fun k => y ≤ k) (fun k => k < y) (fun k => Rle_lt_dec y k)
+               (fun k h h' => Rlt_not_le _ _ h' h) P) as [[t [[ht hyt] hmin]] | hall];
       [| exact (Rlt_not_le _ _ (hall b (inr (inl idpath))) hyb)].
     pose proof (hmax a (inl idpath) hax) as has.
     pose proof (hmin b (inr (inl idpath)) hyb) as htb.

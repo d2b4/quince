@@ -14,9 +14,10 @@
     Contents:
     1. Piecewise linearity
     2. Closure under affine maps, sums and scalars
+    3. The nearest point of a list on one side
 
     Layer: DeepLearning.
-    Dependencies: Combinatorics ListSum; Reals Axioms, Ring; Hierarchy
+    Dependencies: Combinatorics ListSum; Reals Axioms, Derived, Ring; Hierarchy
     List, ListLength, FinSets, Operations, Notations; HoTT Basics,
     Types.
 
@@ -24,7 +25,7 @@
 
 From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import List ListLength FinSets Operations Notations.
-From Quince.Reals Require Import Axioms Ring.
+From Quince.Reals Require Import Axioms Derived Ring.
 From Quince.Combinatorics Require Import ListSum.
 
 Local Open Scope hierarchy_scope.
@@ -98,4 +99,67 @@ Proof.
   induction k as [|k IH].
   - intros x z y _ _ _ _ _. cbn. ring_paths.
   - exact (pwl_plus _ _ a b l (IH (fun i => f (inl i)) (fun i => hf (inl i))) (hf (inr tt))).
+Qed.
+
+(** * 3. The nearest point of a list on one side *)
+
+(** The greatest point of [P] satisfying [Q], unless every point
+    satisfies [Q'], where each point satisfies exactly one of the two.
+    With [Q k := k ≤ x] it is the nearest point of [P] at or below [x]. *)
+Lemma list_max_such (Q Q' : R -> Type) (dQ : forall k, Q k + Q' k)
+  (nQ : forall k, Q k -> Q' k -> Empty) (P : list R)
+  : ({s : R & InList s P * Q s * (forall k, InList k P -> Q k -> k ≤ s)}
+     + (forall k, InList k P -> Q' k))%type.
+Proof.
+  induction P as [|p P IH].
+  - right. intros k [].
+  - destruct (dQ p) as [hp | hp].
+    + left. destruct IH as [[s [[hs hsQ] hmax]] | hall].
+      * destruct (Rle_lt_dec p s) as [hps | hsp].
+        -- refine (s; ((inr hs, hsQ), _)). intros k [e | hk] hk'.
+           ++ destruct e. exact hps.
+           ++ exact (hmax k hk hk').
+        -- refine (p; ((inl idpath, hp), _)). intros k [e | hk] hk'.
+           ++ destruct e. exact (Rle_refl _).
+           ++ exact (Rle_trans _ _ _ (hmax k hk hk') (Rlt_le_incl _ _ hsp)).
+      * refine (p; ((inl idpath, hp), _)). intros k [e | hk] hk'.
+        -- destruct e. exact (Rle_refl _).
+        -- destruct (nQ k hk' (hall k hk)).
+    + destruct IH as [[s [[hs hsQ] hmax]] | hall].
+      * left. refine (s; ((inr hs, hsQ), _)). intros k [e | hk] hk'.
+        -- destruct e. destruct (nQ _ hk' hp).
+        -- exact (hmax k hk hk').
+      * right. intros k [e | hk].
+        -- destruct e. exact hp.
+        -- exact (hall k hk).
+Qed.
+
+(** The least point of [P] satisfying [Q], unless every point satisfies
+    [Q']. *)
+Lemma list_min_such (Q Q' : R -> Type) (dQ : forall k, Q k + Q' k)
+  (nQ : forall k, Q k -> Q' k -> Empty) (P : list R)
+  : ({u : R & InList u P * Q u * (forall k, InList k P -> Q k -> u ≤ k)}
+     + (forall k, InList k P -> Q' k))%type.
+Proof.
+  induction P as [|p P IH].
+  - right. intros k [].
+  - destruct (dQ p) as [hp | hp].
+    + left. destruct IH as [[u [[hu huQ] hmin]] | hall].
+      * destruct (Rle_lt_dec u p) as [hup | hpu].
+        -- refine (u; ((inr hu, huQ), _)). intros k [e | hk] hk'.
+           ++ destruct e. exact hup.
+           ++ exact (hmin k hk hk').
+        -- refine (p; ((inl idpath, hp), _)). intros k [e | hk] hk'.
+           ++ destruct e. exact (Rle_refl _).
+           ++ exact (Rle_trans _ _ _ (Rlt_le_incl _ _ hpu) (hmin k hk hk')).
+      * refine (p; ((inl idpath, hp), _)). intros k [e | hk] hk'.
+        -- destruct e. exact (Rle_refl _).
+        -- destruct (nQ k hk' (hall k hk)).
+    + destruct IH as [[u [[hu huQ] hmin]] | hall].
+      * left. refine (u; ((inr hu, huQ), _)). intros k [e | hk] hk'.
+        -- destruct e. destruct (nQ _ hk' hp).
+        -- exact (hmin k hk hk').
+      * right. intros k [e | hk].
+        -- destruct e. exact hp.
+        -- exact (hall k hk).
 Qed.

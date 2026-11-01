@@ -385,8 +385,9 @@ Theorem depth_separation_l1 (w L k : nat)
   `succ_zeros`. A batch for this row first proves `pwl_relu_comp` again
   with `succ_zeros`, where `next_knot` chooses by `Rle_lt_dec` and needs
   no `ExcludedMiddle`: on a knot-free `[x, y]` with a sign change, the
-  point `list_min_above` gives is the successor of the one
-  `list_max_below` gives (`ReluPiecewiseLinear`), since no point of the
+  point `list_min_such` gives for `y ≤ k` is the successor of the one
+  `list_max_such` gives for `k ≤ x` (`PiecewiseLinear`, as
+  `pwl_relu_comp` uses them), since no point of the
   list lies strictly between them.
 - The uniform-width count is too weak for Theorem 5.1's parameters.
   Theorem 5.1 bounds total nodes (`≤ 2^L`) and layers (`≤ L`); one
