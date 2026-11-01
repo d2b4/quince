@@ -1081,6 +1081,18 @@ gradient makes it vanish. `CompactMin` also has closed level sets,
 (c3c2): Lemma 18's system is linear, so the same route works with the
 potential `½ ⟨w, A w⟩ - ⟨b, w⟩` on the range of `Q_k`.
 
+**Landed (c3c2)** 2026-11-01: `DeepLearning/QuadSystem` takes the
+normal equations instead of the potential: with rows `√βₙ xₙ`,
+`LeastSquares.least_squares_exists` solves `Σ βₙ ⟨xₙ, x⟩ xₙ = Σ αₙ xₙ`,
+and `orth_proj` of `x` onto the points keeps every `⟨xₙ, x⟩` while
+landing in `InDataSpan` (`quad_system`). `lemma18` takes `Q` as a map
+with `⟨Q u, v⟩ = ⟨u, Q v⟩` and `Q ∘ Q = Q`, never as a matrix: every
+step goes through `dot`, so no linearity of `Q` over sums is needed,
+and `eq_of_dot_all` turns equal products into equal vectors. For
+(c3c3): the projections `P_m`, `P̄_m`, `Q_k` must be built as such
+maps, and eq. 116's rank condition proved for them, before eq. 112 is
+summed from the blocks.
+
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),
 Theorem 3 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's
