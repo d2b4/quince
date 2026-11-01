@@ -1076,4 +1076,19 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+S10-9, found by the review of section 10 (2026-11-01):
+`Logic/MinskyFractran`'s `mf_prime_divides_prime (r s : Prime) : (r |
+s) -> nat_of_prime r = s` re-proves `NumberTheory/PrimeDivides`'
+`prime_divides_prime` with the same statement, since `Logic/` may not
+import `NumberTheory/`; `Combinatorics/InfinitePrimes`' `prime_gt`
+likewise refutes `p | 1` inline in place of `prime_not_divides_one`
+(both moved there or written 2026-10-31, after the last review).
+Fixing it leaves one statement of each, below both layers that use
+them. Built on: `mf_prime_divides_pow` and three steps of
+`MinskyFractran` use the copy; `PrimeFactorization`, `IntModField` and
+`Reciprocity` use the originals. Fix, one batch: move
+`prime_not_divides_one` and `prime_divides_prime` from
+`NumberTheory/PrimeDivides` to a new MIT file under `Combinatorics/`
+(not `NatPrime`, a BSD port of Coq-HoTT), import it in
+`PrimeDivides`, `InfinitePrimes` and `MinskyFractran`, and delete
+`mf_prime_divides_prime`.
