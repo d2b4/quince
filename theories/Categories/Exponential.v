@@ -1,6 +1,6 @@
 (** Exponential objects. Over a choice of binary products, morphisms
-    [f : a -> a'] and [g : b -> b'] give [f × g] on the products, and
-    [c ↦ c × a] is a functor. An exponential of [b] by [a] is an object
+    [f : a -> a'] and [g : b -> b'] give [f × g] on the products, with
+    [⟨f, g⟩ · (h × k) = ⟨f · h, g · k⟩], and [c ↦ c × a] is a functor. An exponential of [b] by [a] is an object
     [e] with an evaluation [e × a -> b] through which every
     [f : c × a -> b] factors as [(h × 1) · ev] for a unique [h : c -> e].
     The factor is the currying [λ f]; it satisfies the beta and eta laws
@@ -13,7 +13,7 @@
     [exp_eval], [exp_lam], [exp_beta], [exp_eta], [exp_lam_natural];
     Anders Mörtberg, Ralph Matthes) and CategoryTheory.Limits.BinProducts
     ([BinProductOfArrows], [BinProductOfArrows_comp],
-    [BinProductOfArrows_id]) into the Coq-HoTT foundation; reproved with
+    [BinProductOfArrows_id], [postcompWithBinProductArrow]) into the Coq-HoTT foundation; reproved with
     the exponential given by its universal property rather than as a
     left adjoint, the adjunction following in CartesianClosed.
 
@@ -90,6 +90,17 @@ Section Exponentials.
              @ assoc' _ _ _ @ ap (cat_comp _) (bp_map_pr1 f' g')^ @ assoc _ _ _).
     - exact (bp_map_pr2 _ _ @ assoc _ _ _ @ ap (fun w => cat_comp w g') (bp_map_pr2 f g)^
              @ assoc' _ _ _ @ ap (cat_comp _) (bp_map_pr2 f' g')^ @ assoc _ _ _).
+  Qed.
+
+  (** [⟨f, g⟩ · (h × k) = ⟨f · h, g · k⟩]; UniMath's [postcompWithBinProductArrow]. *)
+  Lemma bp_pair_bp_map {a a' b b' c : C} (f : hom c a) (g : hom c b) (h : hom a a') (k : hom b b')
+    : cat_comp (bp_pair (P a b) f g) (bp_map h k) = bp_pair (P a' b') (cat_comp f h) (cat_comp g k).
+  Proof.
+    apply bp_unique.
+    - refine (assoc' _ _ _ @ ap (cat_comp _) (bp_map_pr1 h k) @ _ @ (bp_pair_pr1 _ _ _)^).
+      exact (assoc _ _ _ @ ap (fun w => cat_comp w h) (bp_pair_pr1 _ f g)).
+    - refine (assoc' _ _ _ @ ap (cat_comp _) (bp_map_pr2 h k) @ _ @ (bp_pair_pr2 _ _ _)^).
+      exact (assoc _ _ _ @ ap (fun w => cat_comp w k) (bp_pair_pr2 _ f g)).
   Qed.
 
   (** The functor [c ↦ c × a]. *)

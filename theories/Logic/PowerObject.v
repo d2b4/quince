@@ -86,13 +86,7 @@ Section Interchange.
   (** [⟨f · n, g⟩ = ⟨f, g⟩ · (n × 1)]. *)
   Lemma bp_pair_map_l {c a a' b : C} (f : hom c a) (n : hom a a') (g : hom c b)
     : bp_pair (P a' b) (cat_comp f n) g = cat_comp (bp_pair (P a b) f g) (bp_map P n (cat_id b)).
-  Proof.
-    apply (bp_unique (P a' b)).
-    - exact (bp_pair_pr1 _ _ _ @ ap (fun w => cat_comp w n) (bp_pair_pr1 _ f g)^ @ assoc' _ _ _
-             @ (ap (cat_comp _) (bp_map_pr1 P n _))^ @ assoc _ _ _).
-    - exact (bp_pair_pr2 _ _ _ @ (bp_pair_pr2 _ f g)^ @ (id_right _)^ @ assoc' _ _ _
-             @ (ap (cat_comp _) (bp_map_pr2 P n _))^ @ assoc _ _ _).
-  Qed.
+  Proof. exact (ap (bp_pair (P a' b) _) (id_right g)^ @ (bp_pair_bp_map P f g n (cat_id b))^). Qed.
 
 End Interchange.
 

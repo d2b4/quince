@@ -848,7 +848,9 @@ entry when the tool is fixed so that the trap is gone.
   (status 124 at 570 s, with no compile error in the log): the rebuild
   was only slow. A direct `timeout 540 opam exec --switch=. -- dune
   build -j8` then finished it, and `verify.py` passed in 12 s. Before
-  calling a second timeout a hang, run that build once (2026-10-31).
+  calling a second timeout a hang, run that build once (2026-10-31). A change to
+  `Categories/BinProduct` and `Exponential` did the same, and the
+  direct build finished in under 400 s (2026-11-01).
 
 - After a change to `.v` files, `_build/default/audit/Assumptions.out`
   can keep an mtime older than the change though the audit re-ran: dune's

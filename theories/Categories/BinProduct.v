@@ -2,14 +2,15 @@
     [p2 : p -> b] make [p] a product when, for every pair of morphisms
     into [a] and [b], the morphisms into [p] composing to them form a
     contractible type; injections make a coproduct dually. Both are
-    propositions under Funext. A product determines its pairing, any
-    two products of the same objects are isomorphic, an object
+    propositions under Funext. A product determines its pairing, which
+    commutes with precomposition, any two products of the same objects are isomorphic, an object
     isomorphic to a product is one ([isbinproduct_iso], original), and
     in the precategory of sets the cartesian product and the sum are a
     product and a coproduct.
 
     Translated from UniMath CategoryTheory.Limits.BinProducts
-    ([isBinProduct], [BinProduct], [BinProductArrow]; Benedikt Ahrens,
+    ([isBinProduct], [BinProduct], [BinProductArrow],
+    [precompWithBinProductArrow]; Benedikt Ahrens,
     Ralph Matthes, Anders Mörtberg, Tomi Pannila, Langston Barrett),
     CategoryTheory.Limits.BinCoproducts ([isBinCoproduct]; the same
     authors and Kobe Wullaert) and CategoryTheory.Categories.HSET.Limits,
@@ -75,6 +76,15 @@ Section Pairing.
   Proof.
     intros e1 e2.
     exact (ap pr1 (@path_contr _ (bp_is P c _ _) (h; (e1, e2)) (h'; (idpath, idpath)))).
+  Qed.
+
+  (** [h · ⟨f, g⟩ = ⟨h · f, h · g⟩]; UniMath's [precompWithBinProductArrow]. *)
+  Lemma bp_pair_precomp {c d : C} (h : hom d c) (f : hom c a) (g : hom c b)
+    : cat_comp h (bp_pair f g) = bp_pair (cat_comp h f) (cat_comp h g).
+  Proof.
+    apply bp_unique.
+    - exact (assoc' _ _ _ @ ap (cat_comp h) (bp_pair_pr1 f g) @ (bp_pair_pr1 _ _)^).
+    - exact (assoc' _ _ _ @ ap (cat_comp h) (bp_pair_pr2 f g) @ (bp_pair_pr2 _ _)^).
   Qed.
 
 End Pairing.

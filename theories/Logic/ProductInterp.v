@@ -22,11 +22,10 @@
     is added.
 
     Contents:
-    1. Two laws of products
-    2. Types, contexts, variables and terms
-    3. Renamings and substitutions
-    4. The renaming lemma
-    5. The substitution lemma
+    1. Types, contexts, variables and terms
+    2. Renamings and substitutions
+    3. The renaming lemma
+    4. The substitution lemma
 
     Layer: Logic.
     Dependencies: ProductLambda, ProductLambdaSubst; TypeTheory FreeSCwF;
@@ -41,30 +40,6 @@ From Quince.Categories Require Import Category Terminal BinProduct Exponential C
 From Quince.TypeTheory Require Import FreeSCwF.
 From Quince.Logic Require Import ProductLambda ProductLambdaSubst.
 
-(** * 1. Two laws of products *)
-
-(** [h · ⟨f, g⟩ = ⟨h · f, h · g⟩]. *)
-Lemma bp_pair_precomp {C : PreCategory} {a b : C} (P : BinProduct a b) {c d : C}
-  (h : hom d c) (f : hom c a) (g : hom c b)
-  : cat_comp h (bp_pair P f g) = bp_pair P (cat_comp h f) (cat_comp h g).
-Proof.
-  apply bp_unique.
-  - exact (assoc' _ _ _ @ ap (cat_comp h) (bp_pair_pr1 P f g) @ (bp_pair_pr1 P _ _)^).
-  - exact (assoc' _ _ _ @ ap (cat_comp h) (bp_pair_pr2 P f g) @ (bp_pair_pr2 P _ _)^).
-Qed.
-
-(** [⟨f, g⟩ · (h × k) = ⟨f · h, g · k⟩]. *)
-Lemma bp_pair_bp_map {C : PreCategory} (P : BinProducts C) {a a' b b' c : C}
-  (f : hom c a) (g : hom c b) (h : hom a a') (k : hom b b')
-  : cat_comp (bp_pair (P a b) f g) (bp_map P h k) = bp_pair (P a' b') (cat_comp f h) (cat_comp g k).
-Proof.
-  apply bp_unique.
-  - refine (assoc' _ _ _ @ ap (cat_comp _) (bp_map_pr1 P h k) @ _ @ (bp_pair_pr1 _ _ _)^).
-    exact (assoc _ _ _ @ ap (fun w => cat_comp w h) (bp_pair_pr1 _ f g)).
-  - refine (assoc' _ _ _ @ ap (cat_comp _) (bp_map_pr2 P h k) @ _ @ (bp_pair_pr2 _ _ _)^).
-    exact (assoc _ _ _ @ ap (fun w => cat_comp w k) (bp_pair_pr2 _ f g)).
-Qed.
-
 Section Interp.
 
   Context {B : HSet} {C : PreCategory} (X : CartesianClosed C) (I : B -> C).
@@ -74,7 +49,7 @@ Section Interp.
   Local Notation P := (ccc_prods C X).
   Local Notation E := (ccc_exps C X).
 
-  (** * 2. Types, contexts, variables and terms *)
+  (** * 1. Types, contexts, variables and terms *)
 
   Fixpoint pty_interp (A : ptype B) : C
     := match A with
@@ -138,7 +113,7 @@ Section Interp.
                                          (cat_comp (bp_pr2 (P _ _)) (bp_pr1 (P _ _))))
     := idpath.
 
-  (** * 3. Renamings and substitutions *)
+  (** * 2. Renamings and substitutions *)
 
   (** A substitution from [Γ] to [Δ] read as a morphism from [Δ] to [Γ]. *)
   Fixpoint psub_interp {Γ Δ : list T} {struct Γ}
@@ -203,7 +178,7 @@ Section Interp.
     exact (ap (cat_comp _) (psub_interp_id Γ) @ id_right _).
   Qed.
 
-  (** * 4. The renaming lemma *)
+  (** * 3. The renaming lemma *)
 
   Lemma pren_interp_lift {Γ Δ : list T} (ρ : PRen Γ Δ) (A'' : T)
     : pren_interp (plift_ren ρ A'') = bp_map P (pren_interp ρ) (cat_id (pty_interp A'')).
@@ -237,7 +212,7 @@ Section Interp.
     : ptm_interp (@pwk B Γ A A'' t) = cat_comp (bp_pr1 (P _ _)) (ptm_interp t).
   Proof. exact (ptm_interp_pren t _ @ ap (fun w => cat_comp w _) (pren_interp_pwk Γ A'')). Qed.
 
-  (** * 5. The substitution lemma *)
+  (** * 4. The substitution lemma *)
 
   Lemma psub_interp_lift {Γ Δ : list T} (σ : PSub Γ Δ) (A'' : T)
     : psub_interp (plift_sub σ A'') = bp_map P (psub_interp σ) (cat_id (pty_interp A'')).

@@ -63,13 +63,7 @@ Section Singleton.
   Definition kronecker_delta (b : C) : hom (prod_ob P b b) (sc_ob O) := sc_char O (diag_sub b).
 
   Lemma bp_pair_diag {b c : C} (x : hom c b) : bp_pair (P b b) x x = cat_comp x (bp_diag b).
-  Proof.
-    apply bp_unique.
-    - exact (bp_pair_pr1 _ _ _ @ (id_right x)^ @ ap (cat_comp x) (bp_pair_pr1 _ _ _)^
-             @ assoc _ _ _).
-    - exact (bp_pair_pr2 _ _ _ @ (id_right x)^ @ ap (cat_comp x) (bp_pair_pr2 _ _ _)^
-             @ assoc _ _ _).
-  Qed.
+  Proof. exact (ap011 (bp_pair (P b b)) (id_right x)^ (id_right x)^ @ (bp_pair_precomp _ x _ _)^). Qed.
 
   Lemma kronecker_delta_refl {b c : C} (x : hom c b)
     : cat_comp (bp_pair (P b b) x x) (kronecker_delta b) = cat_comp (bang c) (sc_true O).
