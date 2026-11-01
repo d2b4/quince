@@ -895,10 +895,38 @@ it with `exact isinnerproduct_dot`. A pointwise identity closes by
 (b3), Theorem 9's bounded residual, goes in a new file; its conclusion
 feeds `gd_direction`'s `hC` once `w̃` is absorbed into `C`.
 
+**Split again** 2026-11-01: the map splits (b3) into (b3a), A.2's
+assembly (eqs. 30-36), and (b3b), Lemma 11's eq. 27 for the logistic
+loss (Appendix A.5, pp. 20-25, five pages of asymptotics).
+
+**Landed (b3a)** 2026-11-01: `DeepLearning/ResidualBound` takes eq. 27
+as a hypothesis in summable form, `hin : forall t,
+dot (r (S t) - r t) (r t) ≤ f t` with `hf : forall T, sum_range f T ≤ F`,
+and needs no genericity: `ŵ` enters only through `IsMaxMargin` and `w̃`
+is arbitrary. `gd_residual X L w0 wh wt t` is
+`w(t+1) - (ŵ ln (t+1) + w̃)`, shifted so `ln` is at `t + 1 ≥ 1`.
+`residual_sq_le` telescopes eq. 30 for any sequence; eq. 31 is
+`gd_residual_inc_le`, from `HarmonicSeries.ln_succ_step` and
+`ln_succ_lower` and `⟨ŵ, ∇L⟩ ≤ 0` (`dot_wh_grad_nonpos`); eq. 34 is
+`gd_residual_inc_sum`, from `gd_grad_sum` at `S T` with
+`sum_range_shift` and `InverseSquares.inverse_squares_summable` through
+`AbsoluteSeries.sum_range_le_lim`. `gd_residual_bounded` has the
+hint's conclusion shape (a `{C & …}`, not `merely`), and
+`gd_direction_of_inner` feeds `gd_direction`. For (b3b): Lemma 11's
+bound holds only for `t > t₁`, so take `f t` to be the inner product
+itself below `t₁`; the exponent `min(θ, 1 + 1.5μ₊, 1 + 0.5μ₋)` needs
+partial sums of `t^(-ν)`, `ν > 1` real, bounded, which no lemma in
+`Analysis` states yet (`InverseSquares` has only `ν = 2`). For the
+logistic loss `-ℓ'(u) = σ(-u) ≤ e^(-u)` and
+`σ(-u) ≥ e^(-u) (1 - e^(-u))`, so eqs. 39-40 hold with `μ₋ = 1` and
+any `μ₊`.
+
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),
 Theorem 3 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's
-genericity (p. 15, rendered), Lemma 10 (p. 17, text); the statements
+genericity (p. 15, rendered), Lemma 10 (p. 17, text), A.1-A.2 with
+eqs. 21-36 (pp. 16-18, rendered), A.5's opening with eqs. 39-42
+(pp. 20-21, rendered); the statements
 typechecked at `05b6a89`.
 
 ## Far targets

@@ -292,3 +292,8 @@ maintain status columns. Pitfalls met while proving are in
   the Doob process and the freezing lemma (`Probability/Freezing`,
   `IndependentSelection`, `IndependentLeaveOut`) over any measurable
   space, about eight files; plan it as its own row in section 6.
+- 2026-11-01: `scripts/check_standards.py` does not check that each
+  `[n]` cited in a ledger file's table has a note `n.` under "Notes:";
+  rows [106] and [107] of `docs/sources/ledger/Original-Probability.md`
+  landed without notes and were given them a batch later. Add the check
+  with a test in `scripts/test_check_standards.py`.
