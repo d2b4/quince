@@ -1,5 +1,6 @@
 (** The absolute value of a product is the product of the absolute
-    values, and of an inverse the inverse; the triangle inequality and
+    values, and of an inverse the inverse; bounds on the factors bound
+    the product; the triangle inequality and
     its two inverse forms; a square bounded below through the absolute
     value, and [|a b| ≤ a² + b²].
 
@@ -50,6 +51,13 @@ Proof.
   pose proof (ap Rabs (Rinv_l_left x hx)) as f. rewrite Rabs_mult, Rabs_R1 in f.
   refine (_ @ ap (fun t => t * / Rabs x) f @ _); [| ring_paths].
   refine (_ @ ap (fun t => Rabs (/ x) * t) e^ @ _); ring_paths.
+Qed.
+
+Lemma Rabs_mult_le (p q P Q : R) (hp : Rabs p ≤ P) (hq : Rabs q ≤ Q) : Rabs (p * q) ≤ P * Q.
+Proof.
+  rewrite Rabs_mult. apply (Rle_trans _ (P * Rabs q)).
+  - apply Rmult_le_compat_r; [apply Rabs_pos | exact hp].
+  - apply Rmult_le_compat_l; [exact (Rle_trans _ _ _ (Rabs_pos p) hp) | exact hq].
 Qed.
 
 (** * 2. The triangle inequalities *)

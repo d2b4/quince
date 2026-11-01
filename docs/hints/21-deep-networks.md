@@ -127,6 +127,15 @@ Theorem sigmoidal_approximation (sigma : R -> R) (hs : IsSigmoidal sigma)
 
 **Split.** One batch, in `DeepLearning/Sigmoidal`.
 
+**Landed** 2026-11-01, in `DeepLearning/Sigmoidal` (the activations,
+`sigmoidal_step` with one steepness in place of all `w ≥ w0`, the
+logistic function without its derivative) and `SigmoidalDensity`
+(`cs_net` on `ReluDensity.unif_grid` with the step `h` as a parameter,
+`cs_error`, `sigmoidal_approximation` with `N + 1` cells, and the
+`shallow` form). `unif_part_locate` and `cs_telescope` were not needed:
+the error bound is an induction over the terms with three cases for
+`x` against the last node.
+
 **Checked against.** The AFP entry *Sigmoid_Universal_Approximation*,
 p. 25 (rendered); arXiv 2512.03635v1, Lemma 6.1 and Theorem 6.2, p. 7
 (rendered); Costarelli and Spigler not read (closed); the statements
@@ -250,6 +259,10 @@ Theorem universal_approximation (sigma : R -> R) (hu : IsUniversal1 sigma)
   interface and either row discharges it.
 - `DeepLearning/ReluDensity.relu_universal_1d_shallow` concludes in
   `IsUniversal1 relu`'s body, so `relu_universal1` is that corollary.
+  `DeepLearning/SigmoidalDensity.sigmoidal_universal_1d_shallow`
+  (landed 2026-11-01) concludes in `IsUniversal1 sigma`'s body, from
+  `Sigmoidal.IsSigmoidal` and `IsBoundedFun`, so `sigmoidal_universal1`
+  is that corollary.
 - The theorem is on a box, not an arbitrary compact set; Telgarsky's
   Theorem 2.3 is on compact sets. A compact set lies in a box, so the
   general form follows once compact sets of `R`ᵈ are bounded, which a
