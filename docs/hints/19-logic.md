@@ -2065,6 +2065,29 @@ as `merely (mu_rel g (fun j => w (inl j)) (w mu_last))`; `mu_theta_returns`
 states returning with `(fun _ => x)`, so match the two by
 `isdiophantine_equiv`.
 
+**Split again** (2026-10-31): (e5) into (e5a), Q's order against a
+numeral; (e5b), the refinement of a weak representation `∃k. ψ` to a
+capture; (e5c), Fact 34 assembled. Read rendered: p. 30:13; text:
+p. 30:12.
+
+**Landed** (2026-10-31): (e5a), as `Logic/RobinsonOrder` (`fle a b`,
+`∃d. b = a + d`; `fsubst_fle`, `fshift_fle`, `qd_fle_intro`,
+`qd_fle_cong`, `qd_fle_total`, `qd_fle_sum_cases`). After `nd_exE`,
+rewrite the goal with `fshift_fle` and `rename_num` first, then name the
+new hypothesis by `match goal with |- nd clas (?A :: ?G) _`, so its
+form and the context's agree. For (e5b): with `ψ : form pa_sig 3`
+over `x`, `y`, `k`, set `φ'(x, y, k) := ψ ∧ ∀y'k'. fle (y' + k') (y + k)
+→ ψ(x, y', k') → y' = y` and `φ := ∃k. φ'`. Given `R x y`: a numeral
+witness `k` with `Q ⊢ ψ(x̄, ȳ, k̄)` comes from `sigma1_sound_positive`
+and `Δ₁` (or `sigma1_complete_stable`); the bounded part is
+`qd_fle_sum_cases` at `N := y + k` after `qd_num_plus`, and in each case
+`i = y` is `qd_refl`, while `i <> y` refutes `ψ(x̄, ī, j̄)` by `Δ₁`,
+since `Q ⊢ ψ(x̄, ī, j̄)` would give `R x i` and so `i = y`. For
+`φ(x̄, y') → y' = ȳ`, split by `qd_fle_total` at `y + k` and
+`qd_fle_cong` with `qd_num_plus`; one case uses `φ'(x̄, ȳ, k̄)`, the
+other the hypothesis `φ'(x̄, y', k')`. Target `CTQ`
+(`RobinsonIncompleteness`), which needs no `Σ₁`.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
