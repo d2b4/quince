@@ -1320,13 +1320,30 @@ two-sided `exp(∓C/ln∘ᵐ t)` is proved, not `ψ_m ≤ 1`. For (c3d3): eq. 90
 multiplies by `ψ_m`, which is positive; check, on pp. 34-38, every
 later use of eq. 92 against the two-sided bound.
 
+**Landed (c3d3a)** 2026-11-01: `DeepLearning/StageGamma`; the map
+splits (c3d3) into (c3d3a), the scalar core, and (c3d3b), Lemma 14's
+assembly. Pp. 34-38 (rendered) use `ψ_m ≤ 1` in eq. 94 and in eq. 97
+and case 1(b). Eq. 94 needs only a bound `G` on its nonnegative factor
+(`eq94_term_le`). Eq. 97 needs `ψ_m ≤ 1` itself: with only
+`ψ_m ≤ 1 + C/log∘ᵐ⁻¹ t` its step (4) fails, since `C₀t^{-μ₊/2}` falls
+faster than `C/log∘ᵐ⁻¹ t`. `exp_shift_mul_le` replaces the four cases
+of `Γ_{m,n}`: `(a e^{-x} - 1) x ≤ 2ε²` for `a = γₙψ_m ≥ 1/4`,
+`a ≤ 1 + ε` when `x = xₙᵀr ≥ 0`, `a ≥ 1 - ε` when `-3 ≤ x ≤ 0`.
+`gamma_psi_eps` gives `ε = 3(δ + c)` from `|γₙ - 1| ≤ δ` and
+`psi_stage_bounds`' `c`, and `level_sq_series` sums
+`(C/ln∘ᴷ)²/∏_{r≤K} ln∘ʳ`. For (c3d3b): bound `δ` by
+`exp(-μ (w(t)ᵀxₙ))`. When `x ≥ 0`, `wᵀxₙ ≥ qᵀxₙ`; when `-3 ≤ x`,
+`wᵀxₙ ≥ qᵀxₙ - 3`. For `n ∈ S_m`, `qᵀxₙ ≥ Σ_{l≤m} log∘ˡ t - C`, so
+`δ = O(t^{-μ})`. `a ≥ 1/4` follows from `γₙ, ψ_m ≥ 1/2` for large `t`,
+as on p. 37. `δ²/t` is summable by Analysis/PSeries.
+
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),
 Theorem 3 and eq. 4 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's
 genericity (p. 15, rendered), Lemma 10 (p. 17, text), A.1-A.2 with
 eqs. 21-36 (pp. 16-18, rendered), A.5's opening with eqs. 39-42
 (pp. 20-21, rendered), Appendix C's opening, eqs. 59-67 and Theorem 13
-(pp. 26-28, text; pp. 26-28 rendered), C.2 with Lemmas 14-16 (pp. 28-29, rendered), eqs. 79-87 and 90-93 (pp. 31, 33, rendered), C.3's proof of
+(pp. 26-28, text; pp. 26-28 rendered), C.2 with Lemmas 14-16 (pp. 28-29, rendered), eqs. 79-87 and 90-93 (pp. 31, 33, rendered), eqs. 88-100 (pp. 32-38, rendered), C.3's proof of
 Lemma 16 (p. 30, rendered), C.4-C.5 with Lemmas 17-18 (pp. 38-42,
 rendered), C.6
 (pp. 42-43, rendered); the statements
