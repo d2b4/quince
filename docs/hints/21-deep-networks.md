@@ -248,11 +248,8 @@ Theorem universal_approximation (sigma : R -> R) (hu : IsUniversal1 sigma)
 - The row's prerequisite "(a)" is too narrow: ReLU networks need the
   ReLU row's `relu_universal_1d` instead, so `IsUniversal1` is the
   interface and either row discharges it.
-- `DeepLearning/ReluDensity.relu_universal_1d` (landed 2026-11-01)
-  states density for `ReluRepresent.relu_sum`, a list of neurons
-  `((c, w), t)`, not for `Feedforward.shallow`; discharging
-  `IsUniversal1 relu` needs a lemma turning a list of `m` neurons into
-  `u`, `w` and `t` of width `m` with the same value.
+- `DeepLearning/ReluDensity.relu_universal_1d_shallow` concludes in
+  `IsUniversal1 relu`'s body, so `relu_universal1` is that corollary.
 - The theorem is on a box, not an arbitrary compact set; Telgarsky's
   Theorem 2.3 is on compact sets. A compact set lies in a box, so the
   general form follows once compact sets of `R`ᵈ are bounded, which a

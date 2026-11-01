@@ -1020,8 +1020,8 @@ in Rocq.
 | --- | --- | --- |
 | Feedforward networks: layers, activations and networks as composites of affine maps, over section 16's tensor rows | present | Quince `DeepLearning/Feedforward`, `FeedforwardGradient` (`ffnet_comp_eval`, `shallow_plus`, `relu_identity_layer`, `ffnet_grad_weights`); original, following Telgarsky's notes (v. 2021-10-27), eq. (1), p. 4 |
 | ReLU networks in one dimension (a): every one-variable ReLU network, of any depth, piecewise linear on `[a, b]`, with knot lists closed under affine maps, sums, scalars and ReLU (split 2026-11-01) | present | Quince `DeepLearning/PiecewiseLinear`, `ReluPiecewiseLinear`, `NetworkPiecewiseLinear` (`pwl_relu_comp`, `net1_pwl`); original, following Bach, section 9.3.1, p. 256 |
-| ReLU networks in one dimension (b1): piecewise linear on `[a, b]` with `k` knots is at most `k + 1` neurons plus a constant there, and conversely; so a deep one-variable ReLU network is shallow on `[a, b]` (split 2026-11-01) | present | Quince `DeepLearning/ReluRepresent` (`relu_sum`, `relu_sum_pwl`, `pwl_remove_knot`, `pwl_nil_affine`, `pwl_relu_represent`, `net1_shallow`); original, following Bach, section 9.3.1, p. 256 |
-| ReLU networks in one dimension (b2): shallow ReLU networks dense in the continuous functions on `[a, b]`, through the piecewise-linear interpolant on a grid (split from (b) 2026-11-01) | present | Quince `DeepLearning/ReluDensity` (`interp_net`, `interp_net_spec`, `relu_universal_1d`, `pwl_interpolant`); original, following Bach, section 9.3.1, p. 257 |
+| ReLU networks in one dimension (b1): piecewise linear on `[a, b]` with `k` knots is at most `k + 1` neurons plus a constant there, and conversely; so a deep one-variable ReLU network is shallow on `[a, b]` (split 2026-11-01) | present | Quince `DeepLearning/ReluRepresent` (`relu_sum`, `relu_sum_pwl`, `pwl_remove_knot`, `pwl_nil_affine`, `pwl_relu_represent`, `net1_shallow`, `relu_sum_shallow`, `net1_shallow_relu`); original, following Bach, section 9.3.1, p. 256 |
+| ReLU networks in one dimension (b2): shallow ReLU networks dense in the continuous functions on `[a, b]`, through the piecewise-linear interpolant on a grid (split from (b) 2026-11-01) | present | Quince `DeepLearning/ReluDensity` (`interp_net`, `interp_net_spec`, `relu_universal_1d`, `relu_universal_1d_shallow`, `pwl_interpolant`); original, following Bach, section 9.3.1, p. 257 |
 | Universal approximation (a): sigmoidal networks on an interval, constructively | absent | Original, following Costarelli and Spigler, Anal. Theory Appl. 29 (2013); the AFP entry Sigmoid_Universal_Approximation (BSD), arXiv 2512.03635, Theorem 6.2, for statement shapes; needs the feedforward row; [hint](hints/21-deep-networks.md) |
 | Universal approximation (b): several variables, through the Stone-Weierstrass theorem | absent | Original, following Telgarsky's notes, section 2.2 (Lemma 2.3, Theorem 2.3); Bach, chapter 9; TorchLean, arXiv 2602.22631, Theorem F.1, for statement shapes; needs (a) or the ReLU row (b2), and section 12's Stone-Weierstrass row (b); [hint](hints/21-deep-networks.md) |
 | Depth separation: a function computed by a deep ReLU network that shallow networks of subexponential width cannot approximate | absent | Original, following Telgarsky, COLT 2016, Theorem 1.1, in the ReLU case of Telgarsky's notes, Theorem 5.1; needs the ReLU row (a); [hint](hints/21-deep-networks.md) |
@@ -1058,17 +1058,4 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S21-3** (review of section 21, 2026-11-01): `relu_sum`
-  (`DeepLearning/ReluRepresent`), a list of neurons `((c, w), t)`, is a
-  second encoding of a one-variable shallow ReLU network beside
-  `Feedforward.shallow`, and nothing relates the two. So row (b1)'s
-  `net1_shallow`, which the row describes as "a deep one-variable ReLU
-  network is shallow", and row (b2)'s `relu_universal_1d` conclude in
-  `relu_sum`, not in `shallow relu`; Universal approximation (b), whose
-  hint records the gap, cannot use either as stated. Fixing it makes
-  both rows' results statements about the feedforward row's networks.
-  Fix (one batch): a lemma `relu_sum_shallow` giving, for a list `ns`
-  of length `m`, the `a`, `W` and `b` of width `m` with `shallow relu a
-  W b d (fun _ => x) = relu_sum ns x + d`, and corollaries of
-  `net1_shallow` and `relu_universal_1d` stated with `shallow relu`;
-  the hint's note in "Universal approximation (b)" removed.
+None open.

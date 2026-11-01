@@ -11,7 +11,9 @@
     is continuous, the converse shows that the chord identity of
     [IsPwlOn] already forces continuity at the knots. With
     [NetworkPiecewiseLinear.net1_pwl], a one-variable ReLU network of
-    any depth equals a shallow one on [[a, b]].
+    any depth equals a shallow one on [[a, b]]. A list of [m] neurons is
+    [Feedforward.shallow] of width [m], so both results also hold with
+    the feedforward row's networks.
 
     Original; Bach, *Learning Theory from First Principles* (author's
     PDF of May 26, 2025), section 9.3.1, p. 256, for the statement that
@@ -26,15 +28,16 @@
     Layer: DeepLearning.
     Dependencies: ReluPiecewiseLinear, NetworkPiecewiseLinear,
     PiecewiseLinear, Feedforward; Reals Axioms, Derived, Ring, Order,
-    Inequalities, Parts; Numbers Linarith; Hierarchy List, ListLength,
-    Operations, Notations; HoTT Basics, Types, Spaces.Nat.Core.
+    Inequalities, Parts; Numbers Linarith; Algebra FreeModule, Matrix;
+    Hierarchy List, ListLength, FinBlocks, Operations, Notations; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List ListLength Operations Notations.
+From Quince.Hierarchy Require Import List ListLength FinBlocks Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Parts.
 From Quince.Numbers Require Import Linarith.
+From Quince.Algebra Require Import FreeModule Matrix.
 From Quince.DeepLearning Require Import Feedforward PiecewiseLinear ReluPiecewiseLinear
   NetworkPiecewiseLinear.
 
@@ -53,6 +56,28 @@ Fixpoint relu_sum (ns : list (R * R * R)) (x : R) : R
 Example relu_sum_one (c w t x : R)
   : relu_sum (((c, w), t) :: nil) x = c * relu (w * x + t) + 0
   := idpath.
+
+(** A list of [m] neurons is [Feedforward.shallow] of width [m]: the
+    head neuron is the first block of one unit, joined by [fin_app]. *)
+Lemma relu_sum_shallow (ns : list (R * R * R))
+  : {u : fvec (R := R) (length ns) & {w : matrix (R := R) (length ns) 1 &
+      {t : fvec (R := R) (length ns) &
+      forall c x, shallow relu u w t c (fun _ => x) = relu_sum ns x + c}}}.
+Proof.
+  induction ns as [|[[c0 w0] t0] ns [u [w [t e]]]].
+  - exists (fun i : Empty => match i with end), (fun i : Empty => match i with end),
+      (fun i : Empty => match i with end).
+    intros c x. reflexivity.
+  - set (u' := fin_app 1 (length ns) (fun _ => c0) u).
+    set (w' := fin_app 1 (length ns) (fun _ _ => w0) w).
+    set (t' := fin_app 1 (length ns) (fun _ => t0) t).
+    exists u', w', t'. intros c x.
+    transitivity (shallow relu u' w' t' (0 + c) (fun _ => x)).
+    { apply (ap (fun c' => shallow relu u' w' t' c' (fun _ => x))). ring_paths. }
+    unfold u', w', t'.
+    rewrite shallow_plus, e. unfold shallow. cbn.
+    assert (z : 0 + w0 * x + t0 = w0 * x + t0) by ring_paths. rewrite z. ring_paths.
+Qed.
 
 Lemma pwl_ext (f g : R -> R) (a b : R) (l : list R) (e : forall x, f x = g x)
   (hf : IsPwlOn f a b l)
@@ -230,4 +255,14 @@ Proof.
   destruct (net1_pwl N a b) as [l hl].
   destruct (pwl_relu_represent (net1 N) a b hab l hl) as [ns [d [_ e]]].
   exact (ns; (d; e)).
+Qed.
+
+(** The same, with the shallow network of [Feedforward]. *)
+Corollary net1_shallow_relu (N : ffnet 1 1) (a b : R) (hab : a < b)
+  : {m : nat & {u : fvec (R := R) m & {w : matrix (R := R) m 1 & {t : fvec (R := R) m &
+      {c : R & forall x, a ≤ x -> x ≤ b -> net1 N x = shallow relu u w t c (fun _ => x)}}}}}.
+Proof.
+  destruct (net1_shallow N a b hab) as [ns [d e]].
+  destruct (relu_sum_shallow ns) as [u [w [t es]]].
+  exact (length ns; (u; (w; (t; (d; fun x h1 h2 => e x h1 h2 @ (es d x)^))))).
 Qed.

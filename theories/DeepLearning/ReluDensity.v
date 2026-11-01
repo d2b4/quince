@@ -10,7 +10,8 @@
     interpolates; so on each cell the interpolant is a convex
     combination of the values of [f] at the cell's ends, within [ε] of
     [f]. The interpolant is a sum of neurons, hence piecewise linear by
-    [ReluRepresent.relu_sum_pwl].
+    [ReluRepresent.relu_sum_pwl], and the shallow network of
+    [Feedforward] of the same width by [ReluRepresent.relu_sum_shallow].
 
     Original; Bach, *Learning Theory from First Principles* (author's
     PDF of May 26, 2025), section 9.3.1, p. 257, for the approximation
@@ -22,9 +23,10 @@
 
     Layer: DeepLearning.
     Dependencies: ReluRepresent, ReluPiecewiseLinear, PiecewiseLinear,
-    Feedforward; Analysis UniformContinuity, ExtremeValue; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Parts, Abs, Dist, Archimedean; Numbers
-    Linarith; Hierarchy List, Operations, Notations, OrderedSquares; HoTT Basics, Types,
+    Feedforward; Algebra FreeModule, Matrix; Analysis UniformContinuity,
+    ExtremeValue; Reals Axioms, Derived, Ring, Order, Inequalities,
+    Parts, Abs, Dist, Archimedean; Numbers Linarith; Hierarchy List,
+    Operations, Notations, OrderedSquares; HoTT Basics, Types,
     Truncations.Core, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
@@ -35,6 +37,7 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Parts Ab
   Archimedean.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import ExtremeValue UniformContinuity.
+From Quince.Algebra Require Import FreeModule Matrix.
 From Quince.DeepLearning Require Import Feedforward PiecewiseLinear ReluPiecewiseLinear
   ReluRepresent.
 
@@ -191,6 +194,18 @@ Proof.
     apply Rdist_lt_of_bounds; linarith.
   - apply (hmod (unif_grid a h (S k)) y); try linarith.
     apply Rdist_lt_of_bounds; linarith.
+Qed.
+
+(** The same, with the shallow network of [Feedforward]. *)
+Corollary relu_universal_1d_shallow `{ExcludedMiddle} (f : R -> R) (a b : R) (hab : a < b)
+  (hc : continuous_on f a b) (eps : R) (he : 0 < eps)
+  : merely {m : nat & {u : fvec (R := R) m & {w : matrix (R := R) m 1 & {t : fvec (R := R) m &
+      {c : R & forall x, a ≤ x -> x ≤ b -> Rabs (shallow relu u w t c (fun _ => x) - f x) < eps}}}}}.
+Proof.
+  refine (Trunc_functor (-1) _ (relu_universal_1d f a b hab hc eps he)).
+  intros [ns [d e]]. destruct (relu_sum_shallow ns) as [u [w [t es]]].
+  refine (length ns; (u; (w; (t; (d; fun x h1 h2 => _))))).
+  rewrite (es d x). exact (e x h1 h2).
 Qed.
 
 Corollary pwl_interpolant `{ExcludedMiddle} (f : R -> R) (a b : R) (hab : a < b)
