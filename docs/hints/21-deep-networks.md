@@ -1224,6 +1224,28 @@ up to `stop_stage`'s `M` (`w_tilde_total_stop`). For (c3c3c3), eq. 65's
 `T = st_T (mm_stage (m-1))`. The definitions rest on the opaque
 `stage_tilde`, so use the theorems, not unfolding.
 
+**Split again** 2026-11-01: (c3c3c3) becomes (c3c3c3a), the blocks of
+the stages; (c3c3c3b), `w̌_{k,m}` by back-substitution; (c3c3c3c),
+eq. 67. Appendix C.5 (p. 41) solves eq. 112 block by block, keeping on
+the right of `Q_k`'s equation only the term of `S_k`; but for
+`n ∈ S_l`, `l > k`, `Q_k xₙ` need not be `0`, so the projected system
+is block-triangular (ledger note 121).
+
+**Landed (c3c3c3a)** 2026-11-01: `DeepLearning/StageBlocks`. Stage
+`j`'s block `stage_block j` is the paper's `Q_{j+1}`, its support
+`stage_supp j` the paper's `S_{j+1}`, and `T_{j+1} = T_j ∪ S_{j+1}`
+(`stage_T_succ`, by destructing the state: `mm_stage j.+1` does not
+reduce). `blocks_upto m v` is `Σ_{j<m} Q_j v`, and `blocks_decomp` is
+eq. 114. For (c3c3c3b), at stage `m` (the paper's `m + 1`) with
+`r = Σ_{n ∈ S_{m+1}} βₙ (xₙ - P̄_{T_m} xₙ)`: solve block `j = m - 1`
+first, then each `j` with `r - Σ_{j<l<m} quad_comb (mask X (stage_supp
+l)) β w̌_l`, by `stage_block_lemma18`; `stage_block_supp` kills the
+blocks `l < j`, and `blocks_decomp` with `cproj_stage_block` shows a
+vector with every `Q_j` part and its `P̄_{T_m}` part zero is zero.
+Uniqueness runs the same order with `stage_block_unique`. Rewriting
+with `cproj_minus` needs its vectors given: unification also matches
+`cproj T u` itself, which unfolds to `u - orth_proj _ u`.
+
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),
 Theorem 3 and eq. 4 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's
