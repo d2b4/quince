@@ -1053,4 +1053,23 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+S7-15, the finding of the review of section 7 (2026-11-01): two
+general laws of binary products are proved in a section 19 file, and
+special cases of them again beside it. `Logic/ProductInterp` proves
+`bp_pair_precomp` (`h · ⟨f, g⟩ = ⟨h · f, h · g⟩`) and `bp_pair_bp_map`
+(`⟨f, g⟩ · (h × k) = ⟨f · h, g · k⟩`) because `Categories/BinProduct`
+and `Exponential` lack them (backlog line of 2026-10-30, which this
+entry replaces; two later batches edited both files without moving
+them). `Logic/PowerObject`'s `bp_pair_map_l`
+(`⟨f · n, g⟩ = ⟨f, g⟩ · (n × 1)`) is `bp_pair_bp_map` at `k = 1`, and
+`Logic/SingletonMap`'s `bp_pair_diag` (`⟨x, x⟩ = x · Δ`) is
+`bp_pair_precomp` at `f = g = 1`; each is proved again from
+`bp_unique`. Fixing it puts the laws where every file over products
+finds them, so the next file does not prove a third copy. What builds
+on it: `ProductInterp`, `ProductSound`, `OmegaConjunction`,
+`OmegaImplication` (the general laws), `PowerObject` and `SingletonMap`
+(the special cases). Fix, one batch: move `bp_pair_precomp` to
+`Categories/BinProduct` and `bp_pair_bp_map` to `Categories/Exponential`
+(which declares `bp_map`), drop them from `ProductInterp`, and prove
+`bp_pair_map_l` and `bp_pair_diag` from them in one line each, or
+replace their uses.
