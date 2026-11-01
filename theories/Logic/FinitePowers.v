@@ -1,6 +1,8 @@
 (** Finite powers of an object in a category with a terminal object
     and chosen pullbacks. A binary product [a × b] is the chosen
-    pullback of the two morphisms to the terminal object ([pbprod]);
+    pullback of the two morphisms to the terminal object ([pbprod]),
+    with the pairing laws [pbpair_pr1_comp] and [pbpair_pr2_comp] that
+    the partial setoid files use;
     the power [X^n] is bracketed to the left, [X^0] the terminal object
     and [X^(n+1) = X^n × X] ([fpow]), so that the projection
     [fpow_proj] of [Fin (S n) = Fin n + Unit] sends the last index to
@@ -63,6 +65,15 @@ Section Products.
 
   Definition pbpair_pr2 {a b c : C} (f : hom c a) (g : hom c b) : cat_comp (pbpair f g) pbpr2 = g
     := pb_lift_pr2 _ _ _ _.
+
+  (** [⟨f, g⟩ · (π₁ · h) = f · h], and likewise for [π₂]. *)
+  Definition pbpair_pr1_comp {a b c e : C} (f : hom c a) (g : hom c b) (h : hom a e)
+    : cat_comp (pbpair f g) (cat_comp pbpr1 h) = cat_comp f h
+    := assoc _ _ _ @ ap (fun k => cat_comp k h) (pbpair_pr1 f g).
+
+  Definition pbpair_pr2_comp {a b c e : C} (f : hom c a) (g : hom c b) (h : hom b e)
+    : cat_comp (pbpair f g) (cat_comp pbpr2 h) = cat_comp g h
+    := assoc _ _ _ @ ap (fun k => cat_comp k h) (pbpair_pr2 f g).
 
   Lemma pbprod_hom_unique {a b c : C} (u v : hom c (pbprod_ob a b))
     : cat_comp u pbpr1 = cat_comp v pbpr1 -> cat_comp u pbpr2 = cat_comp v pbpr2 -> u = v.

@@ -103,8 +103,7 @@ Section Constant.
   Proof. destruct eu, ev. exact (le_refl _). Qed.
 
   (** Every term is equal to itself, under any formula. *)
-  Local Lemma eqm_top {A B : C} (u : hom A B) (x : P A) : x ≤ eqm u u.
-  Proof. exact (le_trans (hpo_top _) (hd_eqm_refl tz PB D u)). Qed.
+  Local Notation eqm_top := (hd_eqm_top tz PB D).
 
   (** * 1. Every morphism of the base a morphism of partial setoids *)
 
@@ -117,7 +116,7 @@ Section Constant.
       * (eqm (cat_comp u t) v ≤ per_at (ps_term_rel t) u v).
   Proof.
     exact (hd_eqm_rx tz PB D (pair u v)
-             (assoc _ _ _ @ ap (fun h => cat_comp h t) (pbpair_pr1 tz PB u v))
+             (pbpair_pr1_comp tz PB u v t)
              (pbpair_pr2 tz PB u v)).
   Qed.
 

@@ -187,7 +187,7 @@ Section Omega.
       refine (le_trans (hpo_top _) (le_trans (gp_le_code G ⊤) _)).
       refine (le_trans (snd (ps_true_at u t)) _).
       exact (snd (along ps_true_rel (pair (cat_id A) t)
-                    (assoc _ _ _ @ ap (fun h => cat_comp h u) (pbpair_pr1 tz PB _ _)
+                    (pbpair_pr1_comp tz PB _ _ u
                      @ id_left u)
                     (pbpair_pr2 tz PB _ _))).
   Qed.

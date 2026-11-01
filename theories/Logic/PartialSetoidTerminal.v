@@ -121,7 +121,7 @@ Section Terminal.
         refine (le_trans _ (ex_intro tz PB D _ (term_mor tz A))).
         refine (le_trans (snd (ps_to_terminal_at X u (term_mor tz A))) _).
         exact (snd (along τ (pair (cat_id A) (term_mor tz A))
-                      (assoc _ _ _ @ ap (fun h => cat_comp h u) (pbpair_pr1 tz PB _ _)
+                      (pbpair_pr1_comp tz PB _ _ u
                        @ id_left u)
                       (pbpair_pr2 tz PB _ _))).
     Qed.

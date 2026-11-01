@@ -211,7 +211,7 @@ Section CharPullback.
           refine (le_trans _ (fst (hd_rx_path_comp D idpath _))).
           refine (le_trans _ (ex_intro_along tz PB D _ (cat_comp pr1 pr1) pr2)).
           refine (le_trans _ (snd (along _ (pair (cat_comp pr1 pr1) pr2)
-                                     (assoc _ _ _ @ ap (fun h => cat_comp h w) (pbpair_pr1 tz PB _ _))
+                                     (pbpair_pr1_comp tz PB _ _ w)
                                      (pbpair_pr2 tz PB _ _)))).
           refine (le_trans _ (ps_gap_intro _ _ (cat_comp pr1 pr2))).
           apply hpo_meet_intro; [| exact meet_r].

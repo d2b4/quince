@@ -214,7 +214,7 @@ Section Characteristic.
       pose (t := gp_code G (rx y ps_im)).
       refine (le_trans _ (ex_intro tz PB D _ t)).
       refine (le_trans _ (snd (along ps_char_rel (pair (cat_id A) t)
-                                 (assoc _ _ _ @ ap (fun h => cat_comp h y) (pbpair_pr1 tz PB _ _)
+                                 (pbpair_pr1_comp tz PB _ _ y
                                   @ id_left y)
                                  (pbpair_pr2 tz PB _ _)))).
       refine (le_trans _ (snd (ps_char_at y t))).

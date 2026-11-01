@@ -10,8 +10,9 @@
     is read through morphisms: for [u v : A -> B], [hd_eqm u v] is
     [⟨⟨!, u⟩, v⟩^*(Eq(⊤))] with [Eq] over the terminal object, so that
     [⟦s = t⟧] is [hd_eqm ⟦s⟧ ⟦t⟧]. Reflexivity is the unit of
-    [Eq ⊣ δ^*] ([hd_eqm_refl]). Beck-Chevalley along [! × 1] moves
-    [hd_eqm u v] below [⟨⟨1, u⟩, v⟩^*(Eq_A(⊤))], with [Eq] over the
+    [Eq ⊣ δ^*] ([hd_eqm_refl]; under any formula, [hd_eqm_top]).
+    Beck-Chevalley along [! × 1] moves [hd_eqm u v] below
+    [⟨⟨1, u⟩, v⟩^*(Eq_A(⊤))], with [Eq] over the
     context [A] ([hd_eqm_le_ctx]), and there [Eq_A(⊤)] lies below the
     implication [π₁₂^*θ ⊃ π₁₃^*θ] for each predicate [θ] over [A × B],
     since its reindexing along [δ] is [θ ⊃ θ]. That gives the Leibniz
@@ -107,6 +108,10 @@ Section Soundness.
     exact (snd (hd_rx_path_comp D e _)).
   Qed.
 
+  (** Every term is equal to itself, under any formula. *)
+  Lemma hd_eqm_top {A B : C} (u : hom A B) (x : P A) : x ≤ hd_eqm u u.
+  Proof. exact (le_trans (hpo_top _) (hd_eqm_refl u)). Qed.
+
   (** By Beck-Chevalley along [! × 1], [Eq] over the terminal object
       reindexed to [A] lies below [Eq] over [A]. *)
   Lemma hd_eqm_le_ctx {A B : C} (u v : hom A B)
@@ -166,7 +171,7 @@ Section Soundness.
   (** [⟨1, u⟩] followed by [π₁] and by [π₂]. *)
   Local Definition pair_id_pr1 {A B D' : C} (u : hom A B) (f : hom A D')
     : cat_comp (pair (cat_id A) u) (cat_comp pr1 f) = f
-    := assoc _ _ _ @ ap (fun h => cat_comp h f) (pbpair_pr1 tz PB _ _) @ id_left f.
+    := pbpair_pr1_comp tz PB _ _ f @ id_left f.
 
   Local Definition pair_id_pr2 {A B : C} (u : hom A B)
     : cat_comp (pair (cat_id A) u) pr2 = u

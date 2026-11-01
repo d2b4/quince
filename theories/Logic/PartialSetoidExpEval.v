@@ -77,9 +77,7 @@ Section ExpEval.
   Local Notation meet_l := (hpo_meet_l (imp := imp0 _) _ _).
   Local Notation meet_r := (hpo_meet_r (imp := imp0 _) _ _).
 
-  Local Definition pair_pr1_comp_ee {A B B' E : C} (u : hom A B) (v : hom A B') (g : hom B E)
-    : cat_comp (pair u v) (cat_comp pr1 g) = cat_comp u g
-    := assoc _ _ _ @ ap (fun h => cat_comp h g) (pbpair_pr1 tz PB u v).
+  Local Notation pair_pr1_comp := (pbpair_pr1_comp tz PB).
 
   Context (T : PowerObjects (pbprod_binproduct tz PB) rx0) (X Y : PS).
 
@@ -106,8 +104,8 @@ Section ExpEval.
          ≤ per_at ps_eval_rel u y).
   Proof.
     pose (t := pair u y).
-    pose (ef := pair_pr1_comp_ee u y pr2).
-    pose (ex1 := pair_pr1_comp_ee u y pr1).
+    pose (ef := pair_pr1_comp u y pr2).
+    pose (ex1 := pair_pr1_comp u y pr1).
     pose (ey := pbpair_pr2 tz PB u y).
     pose (el := hd_rx_path_comp D ef^ law).
     split.

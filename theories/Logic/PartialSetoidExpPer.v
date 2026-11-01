@@ -80,13 +80,8 @@ Section ExpPer.
   Local Notation meet_l := (hpo_meet_l (imp := imp0 _) _ _).
   Local Notation meet_r := (hpo_meet_r (imp := imp0 _) _ _).
 
-  Local Definition pair_pr1_comp_ep {A B B' E : C} (u : hom A B) (v : hom A B') (g : hom B E)
-    : cat_comp (pair u v) (cat_comp pr1 g) = cat_comp u g
-    := assoc _ _ _ @ ap (fun h => cat_comp h g) (pbpair_pr1 tz PB u v).
-
-  Local Definition pair_pr2_comp_ep {A B B' E : C} (u : hom A B) (v : hom A B') (g : hom B' E)
-    : cat_comp (pair u v) (cat_comp pr2 g) = cat_comp v g
-    := assoc _ _ _ @ ap (fun h => cat_comp h g) (pbpair_pr2 tz PB u v).
+  Local Notation pair_pr1_comp := (pbpair_pr1_comp tz PB).
+  Local Notation pair_pr2_comp := (pbpair_pr2_comp tz PB).
 
   Context (T : PowerObjects (pbprod_binproduct tz PB) rx0) (X Y : PS).
 
@@ -110,10 +105,10 @@ Section ExpPer.
     : per_at ps_exp_eq f g ≤ iff (mem f x y) (mem g x y).
   Proof.
     pose (s := pair (pair f g) (pair x y)).
-    pose (ex1 := pair_pr2_comp_ep (pair f g) (pair x y) pr1 @ pbpair_pr1 tz PB x y).
-    pose (ey := pair_pr2_comp_ep (pair f g) (pair x y) pr2 @ pbpair_pr2 tz PB x y).
-    pose (ef := pair_pr1_comp_ep (pair f g) (pair x y) pr1 @ pbpair_pr1 tz PB f g).
-    pose (eg := pair_pr1_comp_ep (pair f g) (pair x y) pr2 @ pbpair_pr2 tz PB f g).
+    pose (ex1 := pair_pr2_comp (pair f g) (pair x y) pr1 @ pbpair_pr1 tz PB x y).
+    pose (ey := pair_pr2_comp (pair f g) (pair x y) pr2 @ pbpair_pr2 tz PB x y).
+    pose (ef := pair_pr1_comp (pair f g) (pair x y) pr1 @ pbpair_pr1 tz PB f g).
+    pose (eg := pair_pr1_comp (pair f g) (pair x y) pr2 @ pbpair_pr2 tz PB f g).
     refine (le_trans (all_elim_along tz PB D _ (pair f g) (pair x y)) (le_trans (fst (hd_rx_iff D s _ _)) _)).
     apply hpo_meet_mono; apply hpo_imp_mono.
     - exact (snd (memA s ef ex1 ey)).
@@ -143,11 +138,11 @@ Section ExpPer.
     pose (p1 := pr1 : hom (prod A XY) A).
     pose (p2 := pr2 : hom (prod A XY) XY).
     pose (s := pair (cat_comp p1 (pair f g)) p2).
-    pose (ex1 := pair_pr2_comp_ep (cat_comp p1 (pair f g)) p2 (pr1 : hom XY (ob X))).
-    pose (ey := pair_pr2_comp_ep (cat_comp p1 (pair f g)) p2 (pr2 : hom XY (ob Y))).
-    pose (ef := pair_pr1_comp_ep (cat_comp p1 (pair f g)) p2 (pr1 : hom (prod Pw Pw) Pw) @ (assoc _ _ _)^
+    pose (ex1 := pair_pr2_comp (cat_comp p1 (pair f g)) p2 (pr1 : hom XY (ob X))).
+    pose (ey := pair_pr2_comp (cat_comp p1 (pair f g)) p2 (pr2 : hom XY (ob Y))).
+    pose (ef := pair_pr1_comp (cat_comp p1 (pair f g)) p2 (pr1 : hom (prod Pw Pw) Pw) @ (assoc _ _ _)^
                 @ ap (cat_comp p1) (pbpair_pr1 tz PB f g)).
-    pose (eg := pair_pr1_comp_ep (cat_comp p1 (pair f g)) p2 (pr2 : hom (prod Pw Pw) Pw) @ (assoc _ _ _)^
+    pose (eg := pair_pr1_comp (cat_comp p1 (pair f g)) p2 (pr2 : hom (prod Pw Pw) Pw) @ (assoc _ _ _)^
                 @ ap (cat_comp p1) (pbpair_pr2 tz PB f g)).
     refine (le_trans _ (snd (hd_rx_iff D s _ _))).
     apply hpo_meet_intro; apply hpo_imp_adj.

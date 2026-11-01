@@ -1056,27 +1056,6 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S19-5** (review of section 19, 2026-11-01): two laws of the
-  pairing into a product built from pullbacks are proved again as
-  local definitions in ten partial setoid files. `pair_pr1_comp`
-  (`⟨u, v⟩ · (π₁ · f) = u · f`) is a `Local Definition` in
-  `Logic/PartialSetoid`, `PartialSetoidCategory`, `PartialSetoidCompose`,
-  `PartialSetoidMorphism`, `PartialSetoidProduct` and
-  `PartialSetoidFunRel`, and again as `pair_pr1_comp_ep`, `_lm` and
-  `_ee` in `PartialSetoidExpPer`, `PartialSetoidLam` and
-  `PartialSetoidExpEval`; `pair_pr2_comp` (`⟨u, v⟩ · (π₂ · f) = v · f`)
-  is a local definition in eight files: the six above but
-  `PartialSetoidCategory`, and, as `_ep`, `_lm` and `_li`, `PartialSetoidExpPer`,
-  `PartialSetoidLam` and `PartialSetoidLamImage`: seventeen copies,
-  each a one-line consequence of `pbpair_pr1` or `pbpair_pr2`
-  of `Logic/FinitePowers`. `eqm_top` (`x ≤ eqm u u`) is a `Local Lemma`
-  in both `PartialSetoidConstant` and `PartialSetoidMonoFormula`, from
-  `hd_eqm_refl` of `Logic/HyperdoctrineSoundness`. Fixing it states each
-  law once, so that the next partial setoid file, the blocked (g2h2)
-  among them, uses it instead of copying it again. Fix (one batch): `pbpair_pr1_comp` and `pbpair_pr2_comp` in
-  `FinitePowers`, section Products, beside `pbpair_pr1`; `hd_eqm_top`
-  beside `hd_eqm_refl`; the nineteen local copies deleted and their uses
-  renamed. No statement of a non-local declaration changes.
 - **S19-6** (review of section 19, 2026-11-01): `hd_times_bp_map`
   (`s × 1` is `bp_map s 1`), `hd_times_id` and `hd_times_comp` (`s ↦
   s × 1` is a functor) are laws of `hd_times` alone, but are proved in

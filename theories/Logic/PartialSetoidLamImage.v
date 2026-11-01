@@ -77,9 +77,7 @@ Section LamImage.
   Local Notation meet_l := (hpo_meet_l (imp := imp0 _) _ _).
   Local Notation meet_r := (hpo_meet_r (imp := imp0 _) _ _).
 
-  Local Definition pair_pr2_comp_li {A B B' E : C} (u : hom A B) (v : hom A B') (g : hom B' E)
-    : cat_comp (pair u v) (cat_comp pr2 g) = cat_comp v g
-    := assoc _ _ _ @ ap (fun h => cat_comp h g) (pbpair_pr2 tz PB u v).
+  Local Notation pair_pr2_comp := (pbpair_pr2_comp tz PB).
 
   (** * 1. Products at pairs *)
 
@@ -137,8 +135,8 @@ Section LamImage.
                @ assoc _ _ _). }
     assert (ea : cat_comp t (pair (cat_comp pr2 pr1) pr1) = pair x z).
     { exact (pbpair_comp tz PB t _ _
-             @ ap011 pair (pair_pr2_comp_li z _ pr1 @ pbpair_pr1 tz PB x y) (pbpair_pr1 tz PB z _)). }
-    pose (ey := pair_pr2_comp_li z (pair x y) pr2 @ pbpair_pr2 tz PB x y).
+             @ ap011 pair (pair_pr2_comp z _ pr1 @ pbpair_pr1 tz PB x y) (pbpair_pr1 tz PB z _)). }
+    pose (ey := pair_pr2_comp z (pair x y) pr2 @ pbpair_pr2 tz PB x y).
     pose (ec := hd_rx_path_comp D e (tp_mem T XY)).
     split.
     - refine (le_trans (snd (along _ t ea ey)) _).

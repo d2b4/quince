@@ -108,8 +108,7 @@ Section MonoFormula.
   Local Notation meet_l := (hpo_meet_l (imp := imp0 _) _ _).
   Local Notation meet_r := (hpo_meet_r (imp := imp0 _) _ _).
 
-  Local Lemma eqm_top {A B : C} (u : hom A B) (x : P A) : x ≤ eqm u u.
-  Proof. exact (le_trans (hpo_top _) (hd_eqm_refl tz PB D u)). Qed.
+  Local Notation eqm_top := (hd_eqm_top tz PB D).
 
   Context {A : C} {X : PS} (f : PsMor X (E A)).
 

@@ -85,13 +85,8 @@ Section Lam.
   Local Notation meet_l := (hpo_meet_l (imp := imp0 _) _ _).
   Local Notation meet_r := (hpo_meet_r (imp := imp0 _) _ _).
 
-  Local Definition pair_pr1_comp_lm {A B B' E : C} (u : hom A B) (v : hom A B') (g : hom B E)
-    : cat_comp (pair u v) (cat_comp pr1 g) = cat_comp u g
-    := assoc _ _ _ @ ap (fun h => cat_comp h g) (pbpair_pr1 tz PB u v).
-
-  Local Definition pair_pr2_comp_lm {A B B' E : C} (u : hom A B) (v : hom A B') (g : hom B' E)
-    : cat_comp (pair u v) (cat_comp pr2 g) = cat_comp v g
-    := assoc _ _ _ @ ap (fun h => cat_comp h g) (pbpair_pr2 tz PB u v).
+  Local Notation pair_pr1_comp := (pbpair_pr1_comp tz PB).
+  Local Notation pair_pr2_comp := (pbpair_pr2_comp tz PB).
 
   Context (T : PowerObjects (pbprod_binproduct tz PB) rx0) (X Y Z : PS)
     (φ : PsMor (prod_partial_setoid tz PB D X Z) Y).
@@ -121,10 +116,10 @@ Section Lam.
     : per_at ps_lam_eq z f ≤ iff (φa (pair x z) y) (mem f x y).
   Proof.
     pose (s := pair (pair z f) (pair x y)).
-    pose (ex1 := pair_pr2_comp_lm (pair z f) (pair x y) pr1 @ pbpair_pr1 tz PB x y).
-    pose (ey := pair_pr2_comp_lm (pair z f) (pair x y) pr2 @ pbpair_pr2 tz PB x y).
-    pose (ez := pair_pr1_comp_lm (pair z f) (pair x y) pr1 @ pbpair_pr1 tz PB z f).
-    pose (ef := pair_pr1_comp_lm (pair z f) (pair x y) pr2 @ pbpair_pr2 tz PB z f).
+    pose (ex1 := pair_pr2_comp (pair z f) (pair x y) pr1 @ pbpair_pr1 tz PB x y).
+    pose (ey := pair_pr2_comp (pair z f) (pair x y) pr2 @ pbpair_pr2 tz PB x y).
+    pose (ez := pair_pr1_comp (pair z f) (pair x y) pr1 @ pbpair_pr1 tz PB z f).
+    pose (ef := pair_pr1_comp (pair z f) (pair x y) pr2 @ pbpair_pr2 tz PB z f).
     pose (exz := pbpair_comp tz PB s _ _ @ ap011 pair ex1 ez).
     refine (le_trans (all_elim_along tz PB D _ (pair z f) (pair x y))
               (le_trans (fst (hd_rx_iff D s _ _)) _)).
@@ -156,11 +151,11 @@ Section Lam.
     pose (p1 := pr1 : hom (prod A XY) A).
     pose (p2 := pr2 : hom (prod A XY) XY).
     pose (s := pair (cat_comp p1 (pair z f)) p2).
-    pose (ex1 := pair_pr2_comp_lm (cat_comp p1 (pair z f)) p2 (pr1 : hom XY (ob X))).
-    pose (ey := pair_pr2_comp_lm (cat_comp p1 (pair z f)) p2 (pr2 : hom XY (ob Y))).
-    pose (ez := pair_pr1_comp_lm (cat_comp p1 (pair z f)) p2 (pr1 : hom (prod (ob Z) Pw) (ob Z))
+    pose (ex1 := pair_pr2_comp (cat_comp p1 (pair z f)) p2 (pr1 : hom XY (ob X))).
+    pose (ey := pair_pr2_comp (cat_comp p1 (pair z f)) p2 (pr2 : hom XY (ob Y))).
+    pose (ez := pair_pr1_comp (cat_comp p1 (pair z f)) p2 (pr1 : hom (prod (ob Z) Pw) (ob Z))
                 @ (assoc _ _ _)^ @ ap (cat_comp p1) (pbpair_pr1 tz PB z f)).
-    pose (ef := pair_pr1_comp_lm (cat_comp p1 (pair z f)) p2 (pr2 : hom (prod (ob Z) Pw) Pw)
+    pose (ef := pair_pr1_comp (cat_comp p1 (pair z f)) p2 (pr2 : hom (prod (ob Z) Pw) Pw)
                 @ (assoc _ _ _)^ @ ap (cat_comp p1) (pbpair_pr2 tz PB z f)).
     pose (exz := pbpair_comp tz PB s _ _ @ ap011 pair ex1 ez).
     refine (le_trans _ (snd (hd_rx_iff D s _ _))).

@@ -99,13 +99,8 @@ Section Product.
   Local Notation meet_l := (hpo_meet_l (imp := imp0 _) _ _).
   Local Notation meet_r := (hpo_meet_r (imp := imp0 _) _ _).
 
-  Local Definition pair_pr1_comp {A B B' E : C} (u : hom A B) (v : hom A B') (f : hom B E)
-    : cat_comp (pair u v) (cat_comp pr1 f) = cat_comp u f
-    := assoc _ _ _ @ ap (fun h => cat_comp h f) (pbpair_pr1 tz PB u v).
-
-  Local Definition pair_pr2_comp {A B B' E : C} (u : hom A B) (v : hom A B') (f : hom B' E)
-    : cat_comp (pair u v) (cat_comp pr2 f) = cat_comp v f
-    := assoc _ _ _ @ ap (fun h => cat_comp h f) (pbpair_pr2 tz PB u v).
+  Local Notation pair_pr1_comp := (pbpair_pr1_comp tz PB).
+  Local Notation pair_pr2_comp := (pbpair_pr2_comp tz PB).
 
   (** * 1. Existentials introduced at terms *)
 
