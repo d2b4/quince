@@ -1084,4 +1084,42 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+S12-15, found by the review of section 12 (2026-11-01):
+`Topology/CompactMin` has 257 lines, over the 250-line guideline, and
+holds three subjects: the minimum of a continuous function on a compact
+set (`list_argmin`, `IsMinOn`, `compact_attains_min`,
+`compact_pos_lower`), closed sets in a metric space (`closed_of_ball`,
+the local `closed_ball`, `closed_iff`, `closed_level_eq`,
+`closed_sublevel`, `closed_forall`, `closed_imp`, `closed_and`), and the
+continuity of a function with a gradient (`continuous_of_gradient`).
+The closed-set lemmas are general facts that a reader looking for them
+would not find under "compact minimum", and a file that needs them now
+imports `Analysis/FrechetDerivative` and `Topology/Hilbert` with them.
+Users: `DeepLearning/ExpSystemExists` (all three subjects). S12-16
+builds on the moved lemmas. Fix, one batch: move section 3 to a new
+`Topology/MetricClosed`, importing only what it uses (`Space`,
+`Metric`, `Compact`, `RealContinuous` and the `Reals` files), and rename the local
+`closed_ball`, which `Topology/Baire`'s `closed_ball` (the closed ball)
+already names, to `closed_ball_out`; `CompactMin` and
+`ExpSystemExists` import the new file; statements unchanged.
+
+S12-16, found by the review of section 12 (2026-11-01): three closed
+sets are proved closed by hand, though each is an instance of a
+level-set lemma that S12-15 moves to `Topology/MetricClosed`:
+`Topology/LinearFunctional`'s `closed_kernel` (the level set `{f = 0}`
+of a bounded functional, which `continuous_of_bounded` makes
+continuous: `closed_level_eq`), `Measure/Borel`'s `closed_ray_le`
+(`{x ≤ t}` in `R`: `closed_sublevel` at the identity), and
+`DeepLearning/MaxMargin`'s `closed_margin_set` (`∀ i, 1 ≤ ⟨xᵢ, w⟩`:
+`closed_forall` over superlevel sets of `ExpSystemExists`'s
+`continuous_dot_r`, or of a continuity lemma for `dot (X i)` stated
+where `MaxMargin` can import it). `closed_margin_set` is 22 lines by
+limits of sequences and takes `HasTrChoice 0 nat`, which the level-set
+route does not need (`max_margin_exists` keeps it, for
+`NearestExists`). Each further level set proved closed by hand adds
+another such proof. Users: `Topology/Riesz` (`closed_kernel`),
+`Measure/MeasurableReal` and `Borel`'s `borel_ray_le`
+(`closed_ray_le`), `MaxMargin`'s `max_margin_exists`. Fix, one batch,
+after S12-15: add `closed_superlevel` beside `closed_sublevel`, and
+prove the three from the level-set lemmas, keeping their statements but
+dropping `closed_margin_set`'s choice hypothesis.
