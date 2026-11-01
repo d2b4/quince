@@ -136,6 +136,29 @@ logistic function without its derivative) and `SigmoidalDensity`
 the error bound is an induction over the terms with three cases for
 `x` against the last node.
 
+**Split again** 2026-11-01: the map splits (c3d3b2c) into (c3d3b2c1),
+`q(t)` at the data; (c3d3b2c2), `G(t)` regrouped by the points (eq. 93);
+(c3d3b2c3), `G(t) ≤ κ₂(t)` past a threshold; (c3d3b2c4), `κ₂` summable
+and Lemma 14.
+
+**Landed (c3d3b2c1)** 2026-11-01: `DeepLearning/StageQPoint`.
+`check_orth` is eq. 66 (`w̌` lies in `Q_j`, and `Q_j` is self-adjoint and
+kills `T_j`). `supp_q_margin` needs only `m < Ms`, not the stopping
+stage: `dot_tilde_acc_after` moves `tilde_acc Ms` to `tilde_acc m.+1`.
+`s_point Ms m i t` is `Σ_{q < Ms - S m} xᵢᵀw̌_{S m + q, m} /
+iter_ln_seg (S m) (S q) t` and `k_point m i t = tilde_beta i /
+iter_ln_prod (S m) t`; `supp_q_exp` needs `0 < ln∘ʳ t` for `r ≤ m`.
+`sum_range_tri` swaps `Σ_{l<n} Σ_{j<l}` into `Σ_{j<n} Σ_{q<n-S j}` at
+`l = S j + q`; `sum_range_stop` cuts a sum whose tail vanishes. A
+`sum_range` is not syntactically a `fold_range`, so rewrite with
+`fold_range_ext` fails: `apply fold_range_ext` to an asserted equation.
+For (c3d3b2c2): `⟨q_lin(t), v⟩ = Σ_m ŵ_mᵀv / iter_ln_prod (S m) t`;
+expand `ŵ_m` by `StageDecomp.w_hat_eq67` and `check_sum` by
+`QuadSystem.dot_quad_comb`, swap with `sum_range_tri`, and split
+`iter_ln_prod (S (S j + q))` by `IteratedLogRecip.iter_ln_prod_seg`
+into `iter_ln_prod (S j)` times `iter_ln_seg (S j) (S q)`, which gives
+`Kₙ(1 - sₙ)`. Sum over the data with `StageDecomp.sum_hit`.
+
 **Checked against.** The AFP entry *Sigmoid_Universal_Approximation*,
 p. 25 (rendered); arXiv 2512.03635v1, Lemma 6.1 and Theorem 6.2, p. 7
 (rendered); Costarelli and Spigler not read (closed); the statements
