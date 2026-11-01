@@ -65,6 +65,10 @@ entry when the tool is fixed so that the trap is gone.
 - `linarith` finds "no certificate" from `c.2 : 0 ≤ c.1` for
   `c : nonneg_real`; use it in a term, as `Rplus_le_0_compat _ _ c.2 IH`
   or `Rmult_le_pos _ _ c.2 _` (2026-10-24, `Measure/SimpleStep`).
+- After `set (y := e)`, a hypothesis proved later still names `e`, and
+  `linarith` takes `y` and `e` for different atoms ("no certificate");
+  `fold y in h` can miss it too. Restate it, `change (... y ...) in h`
+  (2026-11-01, `DeepLearning/StageGradLarge`).
 
 ## ring_paths and field_paths
 

@@ -210,6 +210,24 @@ integer `t ≥ exp∘^{Ms+1}(a)`. `linarith` handled `(a + b) * u` against
 `a * u + b * u` here; `/ x ≤ 1` is `Archimedean.Rinv_le_contravar` and
 `decfield_inv_one`.
 
+**Landed (c3d3b2c3b2)** 2026-11-01: `DeepLearning/StageGradLarge`.
+`grad_part_le_large`: `G(t) ≤ κ₂(t)` at every integer `t` with
+`exp∘^{Ms+1}(a) ≤ INR t`, `a = grad_level M μ₊ μ₋ δ`; it adds `0 < δ`
+to `grad_part_le`'s hypotheses. The level is `1 + Σ_m Σ_n` of
+`12 aₙ + (3/2)β̃ₙ/δ`, with `aₙ = q_level A m n` for
+`A = M + 4 + 24(1/μ₊ + 1/μ₋)`: `aₙ` bounds both `w̌` numerators
+(`checks_le_level`), so one target serves `sₙ`, `cₙ` and `δₙ`
+(`e^{-y}·24 ≤ 1` for `y ≥ 24`, `exp_neg_small`). `iter_exp_start_le`
+(the tower increases with its start) turns `aₙ ≤ a` into
+`q_point_large`'s hypothesis. `linarith` reads `3 / 2`, `/ 2` and
+`/ 12` as constants, but not a `set` name against its body: restate a
+hypothesis with `change` before `linarith`, since `fold` misses it. For
+(c3d3b2c4): `κ₂(INR t)` is summable over `t` past the tower, from
+`Kₙ = β̃ₙ/∏_{r≤m} ln∘ʳ t`, `sₙ² ≤ (Σ|xₙᵀw̌|)²/(ln∘ᵐ⁺¹ t)²`,
+`cₙ² ≤ (Σ|xₙᵀw̌|)²/(ln∘ᵐ t)²`, `δₙ ≤ 2e^{-μ(ln t - Bₙ - 3)}` on `S_m`
+(`supp_q_lower`), and `e^{-xₙᵀq} ≤ e^{Cₙ ln∘ᵐ⁺² t + Dₙ}/ln∘ᵐ t` on
+`S_m⁺` (`plus_q_lower`), by `StageGamma.level_sq_series` and Lemma 16.
+
 **Checked against.** The AFP entry *Sigmoid_Universal_Approximation*,
 p. 25 (rendered); arXiv 2512.03635v1, Lemma 6.1 and Theorem 6.2, p. 7
 (rendered); Costarelli and Spigler not read (closed); the statements
