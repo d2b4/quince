@@ -2048,6 +2048,23 @@ round of length `0` would leave the search value unchanged. For
 on `mualg` choosing the code family, with `mu_compiles` as its
 invariant; the composition case needs the family for every `g q`.
 
+**Landed** (2026-10-31): (e4f7), as `Logic/MuCompiler` (`mu_code`, a
+`Fixpoint` on `mualg` whose composition case is
+`mu_comp_code (mu_code f) (fun q => mu_code (g q))`; `mu_code_compiles`
+by `induction f`, each case one constructor compiler; `mu_machine f :=
+mu_code f 1 0 k (S k)`; `mu_recognisable`, Theorem 10.5, with
+`vpad_lt` and `vpad_geq` for the two register conditions;
+`mu_dom_diophantine` by `dprm`) and `Logic/MuGraph` (`mu_pred`,
+`mu_sub`, `mu_dist` with `_rel` lemmas stated as `<->` an equation,
+each by induction on the recursion argument after `cbn`; `mu_graph f`,
+`mu_graph_halts`, `mu_graph_diophantine`). In `match f` the
+constructors with implicit indices need all their arguments as
+patterns (`@mu_prj _ q`, `@mu_comp _ _ f g`). For (e5): the graph of
+`g : mualg 1` from `mu_graph_diophantine` is over `w : Fin 2 -> nat`,
+as `merely (mu_rel g (fun j => w (inl j)) (w mu_last))`; `mu_theta_returns`
+states returning with `(fun _ => x)`, so match the two by
+`isdiophantine_equiv`.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce

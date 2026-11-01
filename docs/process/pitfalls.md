@@ -1564,6 +1564,10 @@ entry when the tool is fixed so that the trap is gone.
   characteristic map, the centre of a contraction. `unfold` the
   composites first, close the `ap` step separately, and name the
   hole's value (`ap (bp_pair (P Ω Ω) (and φ ψ))`).
+- In a `match` on an inductive family, a constructor whose index is an
+  implicit argument still takes it as a pattern: `| mu_prj q => ...`
+  fails with "expected to be applied to 2 arguments"; write
+  `| @mu_prj _ q => ...` (`Logic/MuCompiler`, 2026-10-31).
 
 ## check_standards
 
