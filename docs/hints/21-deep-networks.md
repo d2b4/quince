@@ -1211,6 +1211,19 @@ stages' `StageState` is a Σ-type, so `stage_tilde`'s arguments come
 from its projections (`st_idx`, `st_T`, `st_wh`, and `s.2.2.2.2` for
 `hwh`).
 
+**Landed (c3c3c2)** 2026-11-01: `DeepLearning/StageTildes` takes
+`η > 0` and the separable data. `tilde_acc m` is `Σ_{l<m} w̃_l` and
+`w_tilde m` is stage `m`'s vector (the paper's `w̃_{m+1}`), at the
+weights `stage_weights s a = η exp(-⟨x_{ι k}, a⟩)`. `w_tilde_eq63`
+states eq. 63 with `tilde_acc m.+1` in the exponent over
+`supp_pts s`, the mask `tilde_comb` uses; `w_tilde_cond` is eq. 64,
+in `StageTilde.TildeCond`. A stage without points has `w̃ = 0`
+(`tilde_step_empty`), so `w_tilde_total = tilde_acc N` equals the sum
+up to `stop_stage`'s `M` (`w_tilde_total_stop`). For (c3c3c3), eq. 65's
+`exp(-w̃ᵀxₙ)` is `exp(-⟨xₙ, w_tilde_total⟩)`, and the blocks take
+`T = st_T (mm_stage (m-1))`. The definitions rest on the opaque
+`stage_tilde`, so use the theorems, not unfolding.
+
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),
 Theorem 3 and eq. 4 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's
