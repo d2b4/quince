@@ -963,9 +963,9 @@ the Split below asks. `Probability/SubGaussian` has `subgaussian_scal`.
 `Learning/ExploreCommit` has `ind`, `explore_mean`, `commit`,
 `etc_action`, `etc_count`, `gap`, `explore_gap_subgaussian`,
 `prob_commit_le`, `etc_count_split`, `expect_etc_count`, `etc_regret`
-(any measurable argmax `c`), `fin_argmax_succ`, `measurable_iff`,
-`measurable_forall_fin`, `measurable_fin_argmax` and
-`etc_regret_fin_argmax`. The schedule is a parameter `arm` with the
+(any measurable argmax `c`), `fin_argmax_succ`, `measurable_fin_argmax`
+and `etc_regret_fin_argmax`; `measurable_iff` and `measurable_fin_meet`
+are `Measure/SigmaAlgebra`'s (since the 2026-11-01 fix of S13-14). The schedule is a parameter `arm` with the
 hypothesis that each arm has `m` plays among the first `m (k + 1)`
 rounds; the round robin `t mod (k + 1)` is not built as an instance
 (`nat_mod_unique` would give its count). `explore_mean` sums

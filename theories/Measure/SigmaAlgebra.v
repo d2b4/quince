@@ -10,9 +10,10 @@
     the complement of a measurable subset, and under Univalence so are
     binary unions, the finite unions [union_upto U n] of measurable
     subsets, the unions of the sequences [U, V, ⊥, ⊥, ...], and
-    any subset with the same members as a measurable one. Under
-    [ExcludedMiddle] countable and binary intersections and differences
-    of measurable subsets are measurable. Every type carries
+    any subset with the same members as a measurable one
+    ([measurable_ext], [measurable_iff]). Under [ExcludedMiddle]
+    countable, binary and finite intersections and differences of
+    measurable subsets are measurable. Every type carries
     the discrete σ-algebra, in which every subset is measurable.
 
     Original; Folland, *Real Analysis*, section 1.2, for the statements.
@@ -27,14 +28,14 @@
     4. The discrete σ-algebra
 
     Layer: Measure.
-    Dependencies: Hierarchy Operations, Notations, HPropLattice,
+    Dependencies: Hierarchy Fin, Operations, Notations, HPropLattice,
     CompleteLattice, Subsets; HoTT Basics, Types, Truncations,
     Universes.TruncType, ExcludedMiddle.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
-From Quince.Hierarchy Require Import Operations Notations HPropLattice CompleteLattice Subsets.
+From Quince.Hierarchy Require Import Fin Operations Notations HPropLattice CompleteLattice Subsets.
 
 Local Open Scope hierarchy_scope.
 
@@ -116,6 +117,11 @@ Section Laws.
     : is_measurable V.
   Proof. exact (transport is_measurable (path_subset U V p q) mU). Qed.
 
+  (** A set with the same points as a measurable set is measurable. *)
+  Lemma measurable_iff (U V : X -> HProp) (mU : is_measurable U) (h : forall x, U x <-> V x)
+    : is_measurable V.
+  Proof. exact (measurable_ext U V (fun x => fst (h x)) (fun x => snd (h x)) mU). Qed.
+
   Lemma measurable_join (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
     : is_measurable (U ⊔ V).
   Proof.
@@ -161,6 +167,20 @@ Section Laws.
   Lemma measurable_diff (U V : X -> HProp) (mU : is_measurable U) (mV : is_measurable V)
     : is_measurable (U ⊓ complement V).
   Proof. exact (measurable_meet U _ mU (measurable_compl V mV)). Qed.
+
+  (** A meet of finitely many measurable subsets is measurable. *)
+  Lemma measurable_fin_meet (k : nat) (V : Fin k -> X -> HProp)
+    (mV : forall i, is_measurable (V i))
+    : is_measurable (fun x => Build_HProp (forall i, V i x)).
+  Proof.
+    induction k as [| k IH].
+    - refine (measurable_ext ⊤ _ _ (fun _ _ => tt) measurable_top).
+      intros x _ i. destruct i.
+    - refine (measurable_ext ((fun x => Build_HProp (forall i, V (inl i) x)) ⊓ V (inr tt)) _ _ _
+                (measurable_meet _ _ (IH (fun i => V (inl i)) (fun i => mV (inl i))) (mV (inr tt)))).
+      + intros x [h k'] [i | []]; [exact (h i) | exact k'].
+      + intros x h. exact ((fun i => h (inl i)), h (inr tt)).
+  Qed.
 
 End Laws.
 

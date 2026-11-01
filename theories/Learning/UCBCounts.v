@@ -145,7 +145,7 @@ Section Counts.
     (* [W]: the arm [zz] has been played, so every arm has. *)
     set (W := fun x => Build_HProp (forall b, ~ ((zz x = b) * (c x b = 0%nat)))).
     assert (mW : is_measurable W).
-    { refine (measurable_iff _ _ (measurable_forall_fin (S k)
+    { refine (measurable_iff _ _ (measurable_fin_meet (S k)
                 (fun b x => Build_HProp (~ ((zz x = b) * (c x b = 0%nat)))) _) _).
       - intro b. refine (measurable_complement_of _ _ (measurable_meet _ _ (mzz b) (hl b 0%nat)) _).
         intro x. reflexivity.

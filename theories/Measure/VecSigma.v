@@ -143,20 +143,6 @@ Section Vectors.
     - intros [y t] [h k] [i | []]; [exact (h i) | exact k].
   Qed.
 
-  (** A meet of finitely many measurable subsets is measurable. *)
-  Lemma measurable_fin_meet {X : Type} `{IsSigmaAlgebra X} (k : nat) (V : Fin k -> X -> HProp)
-    (mV : forall i, is_measurable (V i))
-    : is_measurable (fun x => Build_HProp (forall i, V i x)).
-  Proof.
-    induction k as [| k IH].
-    - refine (measurable_ext ⊤ _ _ (fun _ _ => tt) measurable_top).
-      intros x _ i. destruct i.
-    - refine (measurable_ext ((fun x => Build_HProp (forall i, V (inl i) x)) ⊓ V (inr tt)) _ _ _
-                (measurable_meet _ _ (IH (fun i => V (inl i)) (fun i => mV (inl i))) (mV (inr tt)))).
-      + intros x [h k'] [i | []]; [exact (h i) | exact k'].
-      + intros x h. exact ((fun i => h (inl i)), h (inr tt)).
-  Qed.
-
   (** A box is the meet of [n] cylinders. *)
   Theorem measurable_vec_box (n : nat) (a b : Fin n -> R) : is_measurable (vec_box a b).
   Proof.

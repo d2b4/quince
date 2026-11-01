@@ -350,31 +350,6 @@ Section FinArgmax.
 
   Context `{Univalence} `{ExcludedMiddle} {X : Type} `{IsSigmaAlgebra X}.
 
-  (** A set with the same points as a measurable set is measurable. *)
-  Lemma measurable_iff (U V : X -> HProp) (mU : is_measurable U) (h : forall x, U x <-> V x)
-    : is_measurable V.
-  Proof.
-    assert (e : U = V).
-    { apply path_forall; intro x. exact (TruncType.path_iff_hprop_uncurried (h x)). }
-    rewrite <- e. exact mU.
-  Qed.
-
-  (** Points where every one of finitely many measurable sets holds. *)
-  Lemma measurable_forall_fin (n : nat) (U : Fin n -> X -> HProp)
-    (mU : forall j, is_measurable (U j))
-    : is_measurable (fun x => Build_HProp (forall j, U j x)).
-  Proof.
-    induction n as [| n IH].
-    - refine (measurable_complement_of _ _ measurable_bot _). intro x. split.
-      + intros _ b. exact b.
-      + intros _ [].
-    - pose proof (measurable_meet _ _ (IH (fun j => U (inl j)) (fun j => mU (inl j)))
-                    (mU (inr tt))) as hm.
-      refine (measurable_iff _ _ hm _). intro x. cbn. split.
-      + intros [a b] [j | []]; [exact (a j) | exact b].
-      + intro a. exact (fun j => a (inl j), a (inr tt)).
-  Qed.
-
   (** The arm [fin_argmax] picks is a measurable function of measurable values. *)
   Lemma measurable_fin_argmax (n : nat) (g : Fin (S n) -> X -> R)
     (mg : forall j, IsMeasurableMap (g j)) (i : Fin (S n))
@@ -414,7 +389,7 @@ Section FinArgmax.
           -- pose proof (path_sum_inl _ e) as e'. refine (e', _). intro u.
              rewrite e' in l'. linarith.
       + (* The last arm wins: it is at least every other. *)
-        pose proof (measurable_forall_fin (S n) _ (fun j => md (inl j) (inr tt))) as hm.
+        pose proof (measurable_fin_meet (S n) _ (fun j => md (inl j) (inr tt))) as hm.
         refine (measurable_iff _ _ hm _). intro x.
         change ((forall j, 0 ≤ g (inr tt) x - g (inl j) x)
                 <-> (fin_argmax n.+1 (fun j0 => g j0 x)).1 = inr tt).
