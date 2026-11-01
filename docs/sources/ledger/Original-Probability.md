@@ -126,6 +126,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/DeepLearning/ReluPiecewiseLinear.v` | original over `DeepLearning/PiecewiseLinear` and `Reals/Parts` [90] |
 | `theories/DeepLearning/NetworkPiecewiseLinear.v` | original over `DeepLearning/ReluPiecewiseLinear` and `Feedforward` [91] |
 | `theories/DeepLearning/ReluRepresent.v` | original over `DeepLearning/NetworkPiecewiseLinear` and `ReluPiecewiseLinear` [92] |
+| `theories/DeepLearning/ReluDensity.v` | original over `DeepLearning/ReluRepresent` and `Analysis/UniformContinuity` [93] |
 
 Notes:
 
@@ -221,3 +222,4 @@ Notes:
 90. (`relu ∘ f` piecewise linear with the chord zeros of every pair of points of `a :: b :: l` as further knots; the nearest points of a list on either side chosen by the decidable order)
 91. (every coordinate of every layer of a ReLU network piecewise linear, by induction on `ffnet`; so a network from `R` to `R` of any depth; Bach, section 9.3.1, p. 256, states it for one hidden layer)
 92. (a sum of neurons `x ↦ c · relu (w x + t)` piecewise linear on every interval; a function piecewise linear on `[a, b]` with knot list `l` equal there to at most `length l + 1` neurons plus a constant, by removing one knot at a time: at a knot inside `(a, b)` the slopes to the nearest points of the list on either side differ by `c`, and `f - c · relu (x - t)` is affine across `t`; with no knot left `f` is affine; so a one-variable ReLU network of any depth equals a shallow one on `[a, b]`; Bach, *Learning Theory from First Principles*, PDF of May 26, 2025, section 9.3.1, p. 256, as recorded in the hint, adds neurons left to right)
+93. (shallow ReLU networks dense in the continuous functions on `[a, b]`: the uniform grid of `N + 1` cells with mesh below the modulus `Heine_cor2` gives, `N` by `archimedes`; the interpolant built cell by cell, each cell adding the ramp `m (relu (x - t_k) - relu (x - t_{k+1}))`, two neurons; on each cell a convex combination of the values at its ends, so within `ε` of `f`; the interpolant piecewise linear by `relu_sum_pwl`; Bach, *Learning Theory from First Principles*, PDF of May 26, 2025, section 9.3.1, p. 257, as recorded in the hint)

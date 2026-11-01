@@ -16,99 +16,6 @@ The layer `DeepLearning` and the row "Feedforward networks" landed on
 `DeepLearning/FeedforwardGradient`. The rows below import them, and a
 scratch copy of their shapes below is replaced by the import.
 
-## ReLU networks in one dimension (b2)
-
-Row (b1) landed on 2026-11-01 as `DeepLearning/ReluRepresent`:
-`relu_sum` (a neuron `((c, w), t)` is `x ↦ c · relu (w x + t)`),
-`relu_sum_pwl`, `pwl_ext`, `pwl_relu_shift`, `pwl_drop_knot`,
-`list_max_lt`, `list_min_gt`, `chord_solve`, `chord_solve_l`,
-`pwl_remove_knot`, `pwl_nil_affine`, `pwl_relu_represent` (a sigma
-type, not `merely`: the order is decidable) and `net1_shallow`. Step 5
-below is that row; step 6 is this one.
-
-**Statements.** Bach, *Learning Theory from First Principles* (MIT
-Press; the author's PDF of May 26, 2025), section 9.3.1, pp. 256–257
-(rendered p. 256): a one-hidden-layer ReLU network is continuous and
-piecewise affine, and every continuous piecewise-affine function with
-`m - 2` kinks in `(-R, R)` is `m` neurons on `[-R, R]`, built left to
-right by adding one neuron per kink; p. 257 (text) then approximates a
-continuous function by its piecewise-affine interpolant. The node's
-two halves are:
-
-- every one-variable ReLU network, of any depth, is continuous and
-  piecewise linear on `[a, b]`;
-- every continuous piecewise-linear function on `[a, b]` with `k`
-  interior knots is `k + 1` neurons plus a constant, so shallow ReLU
-  networks are dense in the continuous functions on `[a, b]`.
-
-Bach states the first half for one hidden layer; the deep case is
-this hint's extension, and Telgarsky's notes count the affine pieces
-of deep networks (Definition 5.1, Lemma 5.1, pp. 36–37) without
-stating the characterisation.
-
-**Route.**
-
-1.-4. Landed as row (a), in `DeepLearning/PiecewiseLinear`,
-   `ReluPiecewiseLinear` and `NetworkPiecewiseLinear`.
-5. Landed as row (b1). Representation: remove the knots one at a time (Bach adds neurons
-   left to right; removing knots avoids sorting them). At an interior
-   knot `t`, the slopes to its left and right differ by some `c`, and
-   `f - c · relu (x - t)` has no knot at `t` (`pwl_remove_knot`). With
-   no knots left, `f` is affine on `[a, b]` (`pwl_nil_affine`), and an
-   affine function is one neuron plus a constant on `[a, b]`
-   (`c x + d = c · relu (x - a) + (c a + d)`).
-6. Density: by `UniformContinuity.Heine_cor2`, pick a grid of mesh `δ`;
-   the interpolant at the grid is piecewise linear with the grid as
-   knots, and its error at `x` is at most the oscillation of `f` on a
-   cell. Step 5 makes it a network.
-
-**Lemmas in build order.**
-
-```coq
-(* proposed shapes; relu_sum and pwl_relu_represent are in ReluRepresent *)
-Theorem pwl_interpolant (f : R -> R) (a b : R) (hab : a < b) (hc : continuous_on f a b)
-  (eps : R) (he : 0 < eps)
-  : merely {g : R -> R & {l : list R & prod (IsPwlOn g a b l)
-      (forall x, a ≤ x -> x ≤ b -> Rabs (g x - f x) < eps)}}.
-Theorem relu_universal_1d (f : R -> R) (a b : R) (hab : a < b) (hc : continuous_on f a b)
-  (eps : R) (he : 0 < eps)
-  : merely {ns : list (R * R * R) & {d : R &
-      forall x, a ≤ x -> x ≤ b -> Rabs (relu_sum ns x + d - f x) < eps}}.
-```
-
-**Already in Quince.**
-
-- `Analysis/UniformContinuity.Heine_cor2` (uniform continuity on a
-  closed interval) and `Analysis/ExtremeValue.continuous_on`.
-- `Reals/MinMax.Rmax`, `Rmin`; the HoTT list library's `InList`,
-  `fold_right`, `app`.
-- The feedforward row's `relu`, `ffnet` and `ffnet_eval`; row (b1)'s
-  `relu_sum` and `pwl_relu_represent`.
-
-**Obstacles.**
-
-- The statement "exactly the continuous piecewise-linear functions"
-  needs continuity as well as piecewise linearity: `IsPwlOn` on
-  knot-free intervals with closed ends already forces continuity at the
-  knots, since the intervals `[x, t]` and `[t, y]` meet at `t`. A batch
-  should prove that remark as a lemma, not assume it.
-- `relu_sum` with `w = 0` is a constant neuron; `pwl_relu_shift` needs
-  `w ≠ 0` and the `w = 0` case goes through `pwl_affine`.
-- The chord zero `s - f s (t - s) / (f t - f s)` is junk when
-  `f t = f s`; the knot it adds is then harmless, but each proof must
-  allow it. A chord zero outside `(s, t)` is likewise harmless.
-- `merely` in the conclusions: locating a point among the knots and
-  choosing a grid mesh both go through `ExcludedMiddle` and
-  `Archimedean`.
-
-**Split.** (a) steps 1–4 and (b1) step 5 landed (see above); (b2)
-step 6, density, in `DeepLearning/ReluDensity`.
-
-**Checked against.** Bach, section 9.3.1, PDF of May 26, 2025, p. 256
-(rendered) and p. 257 (text); Telgarsky's notes, section 5.2,
-Definition 5.1 and Lemma 5.1, pp. 36–37 (text); the statements
-typechecked at `05b6a89`.
-
 ## Universal approximation (a)
 
 **Statements.** Costarelli and Spigler, "Constructive approximation by
@@ -265,7 +172,7 @@ the node's Stone-Weierstrass route is Telgarsky's.
 **Lemmas in build order.**
 
 ```coq
-(* proposed shape: one-variable density, which row (a) and the ReLU row prove *)
+(* proposed shape: one-variable density, which row (a) and the ReLU row (b2) prove *)
 Definition IsUniversal1 (sigma : R -> R) : Type
   := forall (f : R -> R) (a b : R), a < b -> continuous_on f a b -> forall eps, 0 < eps ->
      merely {m : nat & {u : fvec (R := R) m & {w : matrix (R := R) m 1 & {t : fvec (R := R) m &
@@ -341,6 +248,11 @@ Theorem universal_approximation (sigma : R -> R) (hu : IsUniversal1 sigma)
 - The row's prerequisite "(a)" is too narrow: ReLU networks need the
   ReLU row's `relu_universal_1d` instead, so `IsUniversal1` is the
   interface and either row discharges it.
+- `DeepLearning/ReluDensity.relu_universal_1d` (landed 2026-11-01)
+  states density for `ReluRepresent.relu_sum`, a list of neurons
+  `((c, w), t)`, not for `Feedforward.shallow`; discharging
+  `IsUniversal1 relu` needs a lemma turning a list of `m` neurons into
+  `u`, `w` and `t` of width `m` with the same value.
 - The theorem is on a box, not an arbitrary compact set; Telgarsky's
   Theorem 2.3 is on compact sets. A compact set lies in a box, so the
   general form follows once compact sets of `R`ᵈ are bounded, which a
