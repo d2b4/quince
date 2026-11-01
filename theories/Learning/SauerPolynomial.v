@@ -48,16 +48,6 @@ Example INR_sum_nat_three
   : INR (@sum_range nat nat_add O (fun i => i) 3) = INR 3
   := idpath.
 
-Lemma pow_le_pow_le_one (x : R) (i k : nat) (h0 : 0 ≤ x) (h1 : x ≤ 1)
-  (hik : (i <= k)%nat)
-  : pow x k ≤ pow x i.
-Proof.
-  induction hik as [| k hik IH]; [exact (Rle_refl _) |].
-  rewrite pow_S. refine (Rle_trans _ _ _ _ IH).
-  refine (Rle_trans _ (1 * pow x k) _ (Rmult_le_compat_r _ _ _ (pow_le _ _ h0) h1) _).
-  rewrite Rmult_1_l. exact (Rle_refl _).
-Qed.
-
 (** The binomial theorem with second term [1]. *)
 Lemma sum_choose_pow (x : R) (m : nat)
   : sum_range (fun i => INR (nat_choose m i) * pow x i) (S m) = pow (x + 1) m.

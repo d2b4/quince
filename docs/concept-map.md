@@ -1046,11 +1046,4 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S20-3** (first review of section 20, 2026-10-31): `x^k ≤ x^i` for
-  `0 ≤ x ≤ 1` and `i ≤ k` is `Learning/SauerPolynomial.pow_le_pow_le_one`,
-  and its case `k = i + 1` is `Measure/VonNeumannNull.pow_succ_le`, used
-  by `Measure/VonNeumannDensity`. Both are general facts about
-  `Reals/Pow.pow`, which has `pow_incr` but no monotonicity in the
-  exponent. Fix (one batch): state the general lemma in `Reals/Pow`,
-  derive `pow_succ_le` from it or replace its use, and drop the
-  SauerPolynomial copy.
+None open.

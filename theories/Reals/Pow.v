@@ -3,8 +3,9 @@
     where one exists, each a projection of the Power lemma at the
     ordered field of reals; then the laws that need the order and the
     absolute value of the reals: powers of a product, of an absolute
-    value, monotonicity in the base, and Bernoulli's inequality. No
-    notation: HoTT reserves the symbol ^ for path inversion.
+    value, monotonicity in the base and, between [0] and [1], in the
+    exponent, and Bernoulli's inequality. No notation: HoTT reserves
+    the symbol ^ for path inversion.
 
     Contents:
     1. The facade over [npow]
@@ -80,6 +81,20 @@ Proof.
   - refine (Rle_trans _ (1 * pow x n) _ (Rle_rewrite_r (Rmult_1_l _)^ IH) _).
     exact (Rmult_le_compat_r (pow x n) 1 x (Rle_trans _ _ _ (Rlt_le_incl _ _ Rlt_0_1) IH) Hx).
 Qed.
+
+(** Between [0] and [1], a power shrinks as the exponent grows. *)
+Lemma pow_le_pow_le_one (x : R) (i k : nat) (h0 : 0 ≤ x) (h1 : x ≤ 1)
+  (hik : (i <= k)%nat)
+  : pow x k ≤ pow x i.
+Proof.
+  induction hik as [| k hik IH]; [exact (Rle_refl _) |].
+  rewrite pow_S. refine (Rle_trans _ _ _ _ IH).
+  refine (Rle_trans _ (1 * pow x k) _ (Rmult_le_compat_r _ _ _ (pow_le _ _ h0) h1) _).
+  rewrite Rmult_1_l. exact (Rle_refl _).
+Qed.
+
+Lemma pow_succ_le (x : R) (n : nat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : pow x (S n) ≤ pow x n.
+Proof. exact (pow_le_pow_le_one x n (S n) h0 h1 (leq_succ_r (leq_refl n))). Qed.
 
 (** Bernoulli's inequality. *)
 Lemma pow_bernoulli (h : R) (n : nat) : 0 ≤ h -> 1 + INR n * h ≤ pow (1 + h) n.

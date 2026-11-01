@@ -51,12 +51,6 @@ Local Open Scope hierarchy_scope.
 Lemma pow_le_one (x : R) (n : nat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : pow x n ≤ 1.
 Proof. rewrite <- (pow_1_l n). exact (pow_incr x 1 n h0 h1). Qed.
 
-Lemma pow_succ_le (x : R) (n : nat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : pow x (S n) ≤ pow x n.
-Proof.
-  rewrite pow_S. pose proof (pow_le x n h0) as p.
-  pose proof (Rmult_le_compat_r _ _ _ p h1) as q. rewrite Rmult_1_l in q. exact q.
-Qed.
-
 Lemma sum_pow_nonneg (x : R) (n : nat) (h0 : 0 ≤ x) : 0 ≤ sum_f_R0 (fun i => pow x i) n.
 Proof.
   induction n as [| n IH].
