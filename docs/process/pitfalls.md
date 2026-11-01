@@ -980,6 +980,11 @@ entry when the tool is fixed so that the trap is gone.
   turn a `1` into `exp 0` rewrites every `1`, including the ones inside
   the numeral `2`; assert `exp t < exp 0` and `rewrite exp_0 in` it
   (`Probability/ExpSquareTail`).
+- 2026-11-01: a section variable named `S` (a support set, say) shadows
+  the successor inside the section, so `w (S t)` applies the set to `t`
+  and fails with "The term t has type nat while it is expected to have
+  type Fin N". Name such a variable otherwise (`supp` in
+  `DeepLearning/LogisticResidual`).
 - 2026-10-31: under `-noinit`, `destruct (f x) eqn:e` is a syntax error
   and `rewrite <- p at 1` fails with "Setoid library not loaded". Use
   HoTT's `recall (f x) as c eqn:e. rewrite e. destruct c`, and

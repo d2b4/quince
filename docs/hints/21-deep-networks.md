@@ -921,6 +921,24 @@ logistic loss `-ℓ'(u) = σ(-u) ≤ e^(-u)` and
 `σ(-u) ≥ e^(-u) (1 - e^(-u))`, so eqs. 39-40 hold with `μ₋ = 1` and
 any `μ₊`.
 
+**Landed (b3b)** 2026-11-01: `DeepLearning/LogisticResidual` proves
+Theorem 9 for the logistic loss without A.5's tail analysis or the
+projection `P₁`: with `ŵ = Σᵢ βᵢ xᵢ` (`hKKT`, `βᵢ = kkt_mult i`) and
+`aᵢ = exp(-⟨xᵢ, w̃⟩) = L αᵢ` on `S`, eq. 41 is a sum over the points
+(`gd_inner_sum`), and `exp(-uᵢ) = aᵢ τ^(-⟨xᵢ, ŵ⟩) e^(-zᵢ)`
+(`gd_margin_split`). A support point's term is at most `(a + a³)/τ²`
+once `τ ≥ 2a`, by the sign of `z` (`support_pos_le` clears
+denominators to `t²z² + t + 1 + z ≥ 0`; `support_neg_le` uses
+`e^y ≥ 1 + y` and `(y - a)² ≥ 0`); another point's is at most
+`a τ^(-m)` since `z e^(-z) ≤ 1` (`nonsupport_term_le`), summable by the
+new `Analysis/PSeries.p_series_le`. The time `t₁` with `τ ≥ 2 Σᵢ aᵢ`
+comes from `Axioms.archimedes`, so the conclusions are `merely`; the
+start is handled by `residual_sq_le_from`, which adds the squares
+before `t₁`. The support set is named `supp`: a section variable `S`
+shadows the successor. HoTT has no `destruct … eqn:`; use
+`recall (supp i) as b eqn:si. rewrite si. destruct b.` (c), Theorem 3
+for general exponential tails, remains.
+
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),
 Theorem 3 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's
