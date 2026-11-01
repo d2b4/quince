@@ -900,6 +900,17 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Other tactics
 
+- 2026-10-31: under `-noinit`, `destruct (f x) eqn:e` is a syntax error
+  and `rewrite <- p at 1` fails with "Setoid library not loaded". Use
+  HoTT's `recall (f x) as c eqn:e. rewrite e. destruct c`, and
+  `transport (fun w => ...) p` for one occurrence
+  (`Logic/CantorArith`).
+- 2026-10-31: `subst` of a term of `Logic/Syntax` over a constant
+  (`tzero`) is not convertible to the constant: the `Fin 0` argument
+  function is rebuilt, and nothing reduces `Empty_rec`. An `idpath`
+  `Example` about an instantiated formula keeps constants out, or a
+  `refine` leaves the substituted term to unification
+  (`Logic/ArithNnf`, `Logic/PAOmega`).
 - 2026-10-31: `destruct p` for a path `p : k = 0` from a variable to a
   closed term generalizes the right end, so every `0` in the goal
   becomes `k`, not the reverse. Destruct `p^ : 0 = k` to put `0` for

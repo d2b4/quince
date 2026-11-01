@@ -2145,6 +2145,22 @@ total on all terms, so none of the monotonicity lemmas asks for normal
 forms; only the `cnf_nf_*` lemmas do. Not proved: left monotonicity
 of addition and associativity, which (f3) and (f4) may need.
 
+**Landed** (2026-10-31): (f2), as `Logic/ArithNnf` (`nform` with
+`nlit b s t`, `nand`, `nor`, `nall`, `nex`; `nneg`, `nneg_nneg`,
+`nrank`, `nrank_nneg`, `nsubst`, `nsubst_nneg`, `ninst A k` with
+`ninst_nneg`, `nrank_ninst`; `nlit_true`, decidable, and
+`nlit_true_negb`) and `Logic/PAOmega` (`seq_incl`, `pw ρ α Γ` with
+`pw_lit`, `pw_and`, `pw_orl`, `pw_orr`, `pw_all` taking heights
+`β : nat → cnf`, `pw_ex`, `pw_cut` on `nrank C < ρ`; `pw_weaken`,
+`pw_weaken_cons`, `pw_raise`, `pw_cut_bound`). A closed constant term
+under `subst` is not convertible to itself (its `Fin 0` argument
+function is rebuilt), so an `Example` about `ninst` should keep
+constants out, or leave the term to unification with `refine`, as
+`pw_ex_ne_zero` does. For (f3): inversion of `nand`, `nall` and false
+literals is by induction on `pw`, the main formula found by
+`InList`; the reduction lemma needs `nneg` of a cut formula's
+instances, which `ninst_nneg` gives.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
