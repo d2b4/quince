@@ -159,6 +159,21 @@ expand `ŵ_m` by `StageDecomp.w_hat_eq67` and `check_sum` by
 into `iter_ln_prod (S j)` times `iter_ln_seg (S j) (S q)`, which gives
 `Kₙ(1 - sₙ)`. Sum over the data with `StageDecomp.sum_hit`.
 
+**Landed (c3d3b2c2)** 2026-11-01: `DeepLearning/StageGradSplit`.
+`q_lin_points` takes `0 < ln∘ʳ t` for `r < Ms`; `sum_partition` and
+`grad_part_points` take the stopping stage as `Ms` itself
+(`st_K X (mm_stage X sep Ms) = 0`), and `grad_part_points` takes
+`/ L = eta`. The terms are `if stage_supp m i then … else 0` inside
+`sum_fin N`, summed by `sum_range` over `m < Ms`; `sum_range_fin_swap`
+exchanges the two sums. For (c3d3b2c3): bound each `S_m` term by
+`StagePoint.stage_point_le` with `g = -ℓ'(u)`, `u = xᵢᵀw(t)`,
+`z = xᵢᵀr(t)`, `K = k_point`, `s = s_point`, `ψ = psi_stage`; its
+`hu` is `StageQPoint.supp_q_exp` with `u = xᵢᵀq(t) + z` (`stage_res`
+is `w - q`). Each `S_m⁺` term goes to `plus_point_le` with
+`v = xᵢᵀq(t)` from `StageQPoint.plus_q_margin`, which needs `v ≥ 0`
+past a threshold. Under `if`, `destruct (stage_supp …)` and then
+`ring_paths` close the pointwise goals.
+
 **Checked against.** The AFP entry *Sigmoid_Universal_Approximation*,
 p. 25 (rendered); arXiv 2512.03635v1, Lemma 6.1 and Theorem 6.2, p. 7
 (rendered); Costarelli and Spigler not read (closed); the statements
