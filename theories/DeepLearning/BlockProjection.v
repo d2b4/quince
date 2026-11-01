@@ -43,9 +43,9 @@
     Layer: DeepLearning.
     Dependencies: DeepLearning ExpSystem, QuadSystem; LinearAlgebra
     DotProduct, VectorSpace, OrthogonalProjection; Algebra Module,
-    FreeModule; Combinatorics ListSum, FiniteSum; Reals Axioms, Derived,
-    Ring, Order; Numbers Linarith; Hierarchy FinSets, Operations,
-    Notations; HoTT Basics, Types, Truncations.Core.
+    FreeModule; Combinatorics ListSum, FiniteSum, FinSubsetEnum; Reals
+    Axioms, Derived, Ring, Order; Numbers Linarith; Hierarchy FinSets,
+    Operations, Notations; HoTT Basics, Types, Truncations.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -54,14 +54,11 @@ From Quince.Hierarchy Require Import FinSets Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
-From Quince.Combinatorics Require Import ListSum FiniteSum.
+From Quince.Combinatorics Require Import ListSum FiniteSum FinSubsetEnum.
 From Quince.LinearAlgebra Require Import DotProduct VectorSpace OrthogonalProjection.
 From Quince.DeepLearning Require Import ExpSystem QuadSystem.
 
 Local Open Scope hierarchy_scope.
-
-Lemma bool_cases (b : Bool) : ((b = true) + (b = false))%type.
-Proof. destruct b; [left | right]; reflexivity. Qed.
 
 (** * 1. The projection onto the complement of a span *)
 

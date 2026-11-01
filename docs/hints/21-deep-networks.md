@@ -1165,17 +1165,28 @@ on `s`. `s_bar_separable` gives `V` with `cproj X s_supp V = V`,
 `⟨ŵ, V⟩ = 0` and `⟨P̄ xₙ, V⟩ ≥ 1` on `S̄`. `dual_pos_all` averages over
 `Fin N` with weight `1/(1 + Σ 1)`, so `N = 0` needs no case.
 
-For (c3c3b3), the stage takes every point as a constraint, while eq. 59
-constrains only `S̄_{m-1}`. Either reindex `S̄_{m-1}` by an enumeration
-`ι : Fin K -> Fin N` of a `Bool` subset (no such enumeration is in the
-library yet) and apply the stage to `fun k => cproj X T (X (ι k))`, or
-give `MaxMargin`, `MaxMarginKKT` and the two new files a mask. With
-points `y = P̄_T x`, `cproj y S (y n) = cproj X (T ∪ S) (x n)` is
-`BlockProjection.cproj_step` read through `mask`. `S̄_m` strictly
-smaller than `S̄_{m-1}` (it drops `S_m`, nonempty when `ŵ_m ≠ 0`) gives
-the stopping stage `M ≤ N`. In a `Definition` over `R`, `{_ & _ * _}`
-needs `%type`, and a `Proof`-built family is easier to use through
-`(pick i).1` with `change` than through `set`.
+In a `Definition` over `R`, `{_ & _ * _}` needs `%type`, and a
+`Proof`-built family is easier to use through `(pick i).1` with
+`change` than through `set`.
+
+**Landed (c3c3b3)** 2026-11-01: a stage keeps its points as indices
+`ι : Fin K -> Fin N` with the spanned set `T`, its points
+`MaxMarginStep.stage_pts X ι T k = P̄_T x_{ι k}`. The members of `S̄`
+are listed by `Combinatorics/FinSubsetEnum.sub_enum` over
+`Fin (sub_count K _)`, and `S` is lifted to `Fin N` with `fin_any`
+(`lift_supp`). `next_pts` rests on `orth_proj_same_perp`: two families
+with the same orthogonal complement project alike. `MaxMarginStages`
+iterates the step (`mm_stage`, a Σ-type state, since the hierarchy
+standard allows no new records) under `ExcludedMiddle` and
+`HasTrChoice 0 nat`, and `stop_stage` gives the least `M ≤ N` with no
+points, by `Combinatorics/BoundedSearch.minimal_n`. Stage `m` holds
+`S̄_m`, and its separator is `ŵ_{m+1}`. Avoid `cbn` on a goal with
+`_ + _` over `nat`: it unfolds to `nat_iter`; use `change`.
+
+For (c3c3c), `S_m` of stage `m - 1` is `s_supp` over its `Fin K`;
+list it with `sub_enum` to apply Lemma 17 (c3c1, points as `Fin N` with
+`α > 0`), with `α` from `MaxMarginStage.dual_pos_all`. The blocks of
+(c3c3a) take `T = st_T (mm_stage (m-1))` and `T' = st_T (mm_stage m)`.
 
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),

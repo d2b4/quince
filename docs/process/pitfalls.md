@@ -978,6 +978,11 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Other tactics
 
+- 2026-11-01: `cbn` on a goal or hypothesis with `n + m` over `nat`
+  (HoTT's `nat_add`) unfolds it to `nat_iter n S m`, which
+  `nat_add_succ_r` and the `leq` lemmas no longer match ("Found no
+  subterm matching"). Leave `cbn` out and `change` the goal to the
+  written sum.
 - 2026-11-01: `rewrite exp_Ropp` (any lemma with one argument
   pattern `exp (- ?x)`) rewrites the first match, which may be a term
   other than the one meant, and a later `exp_ln` then finds nothing;

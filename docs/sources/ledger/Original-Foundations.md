@@ -465,6 +465,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Combinatorics/EulerTrail.v` | original (a trail from the parity of the degrees, closed trails in even graphs; Hierholzer) |
 | `theories/Combinatorics/Eulerian.v` | original (Euler's theorem, the converse Mathlib's `Trails` leaves as a TODO; Hierholzer's splicing) |
 | `theories/Combinatorics/FinSubsets.v` | original (subsets of `Fin k` as maps to `Bool`: sizes, unions and intersections, splits by a test, search over all subsets; after Mathlib `Data.Finset.Card`) |
+| `theories/Combinatorics/FinSubsetEnum.v` | original (the members of a subset of `Fin k`, given as a map to `Bool`, listed in order by `Fin` of their count: members, every member, injective, the count as `subset_size`; `bool_cases`, formerly in `DeepLearning/BlockProjection`; after Mathlib `Finset.orderEmbOfFin` in `Data/Finset/Sort.lean`) |
 | `theories/Combinatorics/FinSubsetsCard.v` | original (the size of a Boolean subset of `Fin k` as the kernel's `fcard` of its members, through `Counting`'s `indicator`; shape of Mathlib `Finset.card_eq_sum_ones`) |
 | `theories/Combinatorics/HallCondition.v` | original (neighbourhoods, Hall's condition, decided; systems of distinct representatives give it) |
 | `theories/Combinatorics/HallRemove.v` | original (one of two members of a set can be removed keeping Hall's condition, by submodularity of the neighbourhood sizes) |

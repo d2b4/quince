@@ -37,7 +37,8 @@
     Layer: DeepLearning.
     Dependencies: DeepLearning MaxMargin, MaxMarginDual, ExpSystem,
     BlockProjection; LinearAlgebra DotProduct; Algebra Module,
-    FreeModule; Combinatorics ListSum, FiniteSum, FiniteSumRing; Reals
+    FreeModule; Combinatorics ListSum, FiniteSum, FiniteSumRing,
+    FinSubsetEnum; Reals
     Axioms, Derived, Ring, Order, Inequalities; Numbers Linarith;
     Hierarchy FinSets, Operations, Notations, Orders; HoTT Basics,
     Types.
@@ -49,7 +50,7 @@ From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
-From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
+From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing FinSubsetEnum.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.DeepLearning Require Import MaxMargin MaxMarginDual ExpSystem BlockProjection.
 
