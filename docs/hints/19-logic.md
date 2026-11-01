@@ -2191,6 +2191,26 @@ here; write `nil`. For (f5): `⊢ ¬A, A` by induction on `nrank A` (or on
 numeral substitution goes in by induction on the `nd` derivation, the
 cut bound from the ranks of the cut formulas used.
 
+**Split** (2026-10-31): (f5) into (f5a), excluded middle with closed
+terms of equal value interchanged (Bryce and Goré, section 2.5,
+Theorem 9), and (f5b), the embedding of `nd` (section 2.6).
+
+**Landed** (2026-10-31): (f5a), as `Logic/PAOmegaLem` (`nsubst_ext`,
+`nsubst_var`, `nsubst_nsubst`, `subst_lift_inst`, `tval_subst_ext`,
+`nlit_true_or`, `tval_lift_inst`, `lem_ht`, `pw_lem_gen`, `pw_lem`,
+`pw_lem_term`), in a section under `Funext`, which `subst_ext` and
+`keval_subst` need. `pw_lem_gen` inducts on `A : nform n` over two
+closing substitutions `σ`, `τ` of equal values, the bound `r` on the
+rank destructed in each connective case; the quantifier case composes
+`ninst` with the substitution (`nsubst_nsubst`). A rule's `InList`
+argument written as `inr (inl idpath)` needs the sequent's shape
+given, as `pw_lit (Γ := _ :: _ :: _)`, or unification fails. For
+(f5b): an `nd` derivation of `φ` from `Γ` at `n` free variables, under
+each closing numeral substitution, as a `pw` derivation of `¬Γ, φ`
+after translating `form pa_sig` into `nform` by pushing negation
+inward; `∀`-elimination at a closed term `t` goes through
+`pw_lem_term` at `num (tval t)`.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
