@@ -16,7 +16,19 @@ The layer `DeepLearning` and the row "Feedforward networks" landed on
 `DeepLearning/FeedforwardGradient`. The rows below import them, and a
 scratch copy of their shapes below is replaced by the import.
 
-## ReLU networks in one dimension
+## ReLU networks in one dimension (b)
+
+Row (a) landed on 2026-11-01: `DeepLearning/PiecewiseLinear`
+(`knot_free`, `IsPwlOn`, `pwl_affine`, `pwl_id`, `pwl_const`,
+`pwl_weaken`, `pwl_plus`, `pwl_plus_app`, `pwl_scal`, `pwl_sum_fin`),
+`DeepLearning/ReluPiecewiseLinear` (`chord_zero`, `pair_zeros`,
+`list_max_below`, `list_min_above`, `pwl_relu_comp`) and
+`DeepLearning/NetworkPiecewiseLinear` (`IsPwlVecOn`, `ffnet_pwl_vec`,
+`net1`, `net1_pwl`). It departs from steps 1-4 below: the ReLU knots
+are the chord zeros of every pair of points of `a :: b :: l`
+(`pair_zeros`), not of successive points, so no `next_knot` and no
+`ExcludedMiddle` are needed (the order is decidable, `Rle_lt_dec`), and
+`net1_pwl` is a sigma type, not `merely`. Steps 5 and 6 are this row.
 
 **Statements.** Bach, *Learning Theory from First Principles* (MIT
 Press; the author's PDF of May 26, 2025), section 9.3.1, pp. 256–257
@@ -40,22 +52,7 @@ stating the characterisation.
 
 **Route.**
 
-1. Piecewise linearity without sorting. `IsPwlOn f a b l` says that
-   `f` satisfies the chord identity on any `x ≤ z ≤ y` in `[a, b]`
-   with no knot of `l` strictly between `x` and `y`. A knot list need
-   not be sorted or duplicate-free, so sums concatenate lists and no
-   sorting of real lists is needed.
-2. Closure: affine maps (`nil`), one neuron (`- t / w`), weakening,
-   sums (`l1 ++ l2`), scalars.
-3. `relu ∘ f` for piecewise linear `f`. On each knot-free interval `f`
-   is affine, so `relu ∘ f` gains at most the zero of that piece. The
-   new knots are, for each point `s` of `a :: b :: l`, the zero of the
-   chord from `s` to the next point (`succ_zeros`); under
-   `ExcludedMiddle` the next point is a minimum over the list. This
-   adds at most `length l + 2` knots.
-4. Networks of any depth: induction on `ffnet`, each hidden unit an
-   affine combination of the previous layer's units (step 2) passed
-   through step 3.
+1.-4. Landed as row (a); see above.
 5. Representation: remove the knots one at a time (Bach adds neurons
    left to right; removing knots avoids sorting them). At an interior
    knot `t`, the slopes to its left and right differ by some `c`, and
@@ -72,48 +69,12 @@ stating the characterisation.
 
 ```coq
 (* proposed shapes *)
-Definition net1 (N : ffnet 1 1) (x : R) : R := ffnet_eval relu N (fun _ => x) fin_zero.
-
-Definition knot_free (l : list R) (x y : R) : Type
-  := forall t, InList t l -> x < t -> t < y -> Empty.
-
-Definition IsPwlOn (f : R -> R) (a b : R) (l : list R) : Type
-  := forall x y z, a ≤ x -> x ≤ z -> z ≤ y -> y ≤ b -> knot_free l x y
-     -> (y - x) * f z = (y - z) * f x + (z - x) * f y.
-
 Fixpoint relu_sum (ns : list (R * R * R)) (x : R) : R
   := match ns with
      | nil => 0
      | ((c, w), t) :: ns' => c * relu (w * x + t) + relu_sum ns' x
      end.
 
-Lemma pwl_affine (a b c d : R) (l : list R) : IsPwlOn (fun x => c * x + d) a b l.
-Lemma pwl_relu_shift (a b w t : R) (hw : w <> 0)
-  : IsPwlOn (fun x => relu (w * x + t)) a b ((- t / w) :: nil).
-Lemma pwl_weaken (f : R -> R) (a b : R) (l l' : list R) (h : forall t, InList t l -> InList t l')
-  : IsPwlOn f a b l -> IsPwlOn f a b l'.
-Lemma pwl_plus (f g : R -> R) (a b : R) (l1 l2 : list R)
-  : IsPwlOn f a b l1 -> IsPwlOn g a b l2 -> IsPwlOn (fun x => f x + g x) a b (l1 ++ l2).
-Lemma pwl_scal (c : R) (f : R -> R) (a b : R) (l : list R)
-  : IsPwlOn f a b l -> IsPwlOn (fun x => c * f x) a b l.
-
-(* in a section over `{ExcludedMiddle} *)
-Definition next_knot (ps : list R) (s : R) : option R
-  := fold_right (fun t acc => if dec (s < t) then
-                               match acc with
-                               | None => Some t
-                               | Some u => Some (Rmin t u)
-                               end
-                             else acc) None ps.
-
-Definition succ_zeros (f : R -> R) (ps : list R) : list R
-  := fold_right (fun s acc => match next_knot ps s with
-                             | Some t => (s - f s * (t - s) / (f t - f s)) :: acc
-                             | None => acc
-                             end) nil ps.
-
-Theorem pwl_relu_comp (f : R -> R) (a b : R) (l : list R) (hf : IsPwlOn f a b l)
-  : IsPwlOn (fun x => relu (f x)) a b (l ++ succ_zeros f (a :: b :: l)).
 Theorem relu_sum_pwl (ns : list (R * R * R)) (a b : R)
   : merely {l : list R & IsPwlOn (relu_sum ns) a b l}.
 Theorem pwl_remove_knot (f : R -> R) (a b t : R) (l : list R) (ht : a < t) (hb : t < b)
@@ -125,7 +86,6 @@ Theorem pwl_relu_represent (f : R -> R) (a b : R) (hab : a < b) (l : list R)
   (hf : IsPwlOn f a b l)
   : merely {ns : list (R * R * R) & {d : R & prod (length ns <= S (length l))%nat
       (forall x, a ≤ x -> x ≤ b -> f x = relu_sum ns x + d)}}.
-Theorem ffnet_pwl (N : ffnet 1 1) (a b : R) : merely {l : list R & IsPwlOn (net1 N) a b l}.
 Theorem pwl_interpolant (f : R -> R) (a b : R) (hab : a < b) (hc : continuous_on f a b)
   (eps : R) (he : 0 < eps)
   : merely {g : R -> R & {l : list R & prod (IsPwlOn g a b l)
@@ -160,9 +120,8 @@ Theorem relu_universal_1d (f : R -> R) (a b : R) (hab : a < b) (hc : continuous_
   choosing a grid mesh both go through `ExcludedMiddle` and
   `Archimedean`.
 
-**Split.** (a) steps 1–4: closure and networks are piecewise linear,
-in `DeepLearning/PiecewiseLinear`; (b) steps 5–6: representation and
-density, in `DeepLearning/ReluOneDim`.
+**Split.** (a) steps 1–4 landed (see above); (b) steps 5–6:
+representation and density, in `DeepLearning/ReluOneDim`.
 
 **Checked against.** Bach, section 9.3.1, PDF of May 26, 2025, p. 256
 (rendered) and p. 257 (text); Telgarsky's notes, section 5.2,
@@ -491,7 +450,7 @@ Theorem tri_iter_net (k : nat)
   : {N : ffnet 1 1 & (ffnet_depth N = S k) * ffnet_width_le N 3
                      * forall x, net1 N x = tri_iter k x}%type.
 
-(* in a section over `{ExcludedMiddle}; next_knot, succ_zeros from the ReLU row *)
+(* next_knot, succ_zeros: a refinement of row (a)'s pwl_relu_comp; see Obstacles *)
 Lemma length_succ_zeros (f : R -> R) (ps : list R) : (length (succ_zeros f ps) <= length ps)%nat.
 Theorem ffnet_knots (w L : nat) (N : ffnet 1 1) (hw : ffnet_width_le N w)
   (hL : (ffnet_depth N <= S L)%nat) (a b : R)
@@ -527,10 +486,15 @@ Theorem depth_separation_l1 (w L k : nat)
 
 **Obstacles.**
 
-- The ReLU row's `pwl_relu_comp` adds the chord zeros of every pair of
-  points, which grows quadratically if each pair is used; the depth
-  count needs the successor-only list `succ_zeros`, which is why the
-  ReLU row is stated with it.
+- The ReLU row's `pwl_relu_comp`, as landed in row (a), adds the chord
+  zeros of every pair of points (`pair_zeros`), which grows
+  quadratically; the depth count needs the successor-only list
+  `succ_zeros`. A batch for this row first proves `pwl_relu_comp` again
+  with `succ_zeros`, where `next_knot` chooses by `Rle_lt_dec` and needs
+  no `ExcludedMiddle`: on a knot-free `[x, y]` with a sign change, the
+  point `list_min_above` gives is the successor of the one
+  `list_max_below` gives (`ReluPiecewiseLinear`), since no point of the
+  list lies strictly between them.
 - The uniform-width count is too weak for Theorem 5.1's parameters.
   Theorem 5.1 bounds total nodes (`≤ 2^L`) and layers (`≤ L`); one
   layer may then have width `2^L`, and `(2 · 2^L + 2)^{L+1}` exceeds

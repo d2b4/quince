@@ -122,6 +122,9 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Learning/PACBayesMcAllester.v` | original over `Learning/PACBayesLinear`, `Probability/ExpSquareTail` and `Probability/FiniteKL` [86] |
 | `theories/DeepLearning/Feedforward.v` | original over `Tensor/AffineLayer`, `Reals/Parts` and `Hierarchy/FinBlocks` [87] |
 | `theories/DeepLearning/FeedforwardGradient.v` | original over `DeepLearning/Feedforward` and `Tensor/VectorJacobian` [88] |
+| `theories/DeepLearning/PiecewiseLinear.v` | original [89] |
+| `theories/DeepLearning/ReluPiecewiseLinear.v` | original over `DeepLearning/PiecewiseLinear` and `Reals/Parts` [90] |
+| `theories/DeepLearning/NetworkPiecewiseLinear.v` | original over `DeepLearning/ReluPiecewiseLinear` and `Feedforward` [91] |
 
 Notes:
 
@@ -213,3 +216,6 @@ Notes:
 86. (McAllester's PAC-Bayes bound for a finite class with losses in `[0, 1]`, `m > 1` and a prior `q > 0`: outside an event of probability at most `δ`, every posterior `p` has `Σ p_i L_D(h_i) ≤ Σ p_i L_S(h_i) + √((D(p‖q) + ln(m/δ))/(2(m - 1)))`; the statement and proof route are Shalev-Shwartz and Ben-David, *Understanding Machine Learning* (2014), authors' online copy, Theorem 31.1 and its proof, pp. 416-417, as recorded in the hint (not re-read this session). Repaired: the book applies Exercise 31.1 to the two-sided gap `Δ`, whose Hoeffding tail is one-sided; the proof here runs on `Δ₊ = max(0, Δ)`, with the tail `e^{-2mε²}` by Chernoff at `λ = 4ε` on `m Δ`, then Markov on `Σ q_i e^{2(m-1)Δ₊²}`, Donsker-Varadhan, Jensen `(Σ p Δ₊)² ≤ Σ p Δ₊²` and `Δ ≤ Δ₊`; the statement is unchanged.)
 87. (networks of Telgarsky's deep learning theory lecture notes, version 2021-10-27 v0.0-e7150f2d, eq. (1), p. 4, the last activation the identity: an inductive family by input and output width, evaluation, depth and hidden width; composition merging the boundary affine maps, its evaluation and depth; shallow networks and their sums through `fin_app`; ReLU as `pos_part`, homogeneous and 1-Lipschitz, and the identity through a ReLU layer of width `2n`)
 88. (a network over a differentiable primitive as a vector expression of `Tensor/VectorBackprop`, computing it; the backward pass through a network fed by an expression; the gradient in the input as the backward pass, by `vexpr_backward_correct`; the gradient in the first layer's weights as `δ xᵀ` by `affine_grad_weights`)
+89. (piecewise linearity on `[a, b]` by the chord identity on intervals free of a knot list, unsorted and with repeats allowed; closure under affine maps, sums, finite sums and scalars; Bach, *Learning Theory from First Principles*, PDF of May 26, 2025, section 9.3.1, p. 256, for the notion)
+90. (`relu ∘ f` piecewise linear with the chord zeros of every pair of points of `a :: b :: l` as further knots; the nearest points of a list on either side chosen by the decidable order)
+91. (every coordinate of every layer of a ReLU network piecewise linear, by induction on `ffnet`; so a network from `R` to `R` of any depth; Bach, section 9.3.1, p. 256, states it for one hidden layer)
