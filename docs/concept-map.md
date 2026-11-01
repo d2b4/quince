@@ -1037,4 +1037,51 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+- **S18-5** (third review of section 18, 2026-10-31): Leighton's
+  Theorem 1 is proved twice. `Complexity/AkraBazzi`'s sections 3 to 5
+  (`step_range`, `ab_bound_shift`, `lower_step`, `upper_step`,
+  `lower_all`, `upper_all`, `akra_bazzi_bounds`, `akra_bazzi_theta`,
+  about 240 lines) run the same induction as
+  `Complexity/AkraBazziPerturbed` (`perturbed_range`, `perturbed_shift`,
+  `perturbed_lower_step` to `perturbed_upper_all`,
+  `akra_bazzi_perturbed_bounds`, `akra_bazzi_perturbed_theta`), whose
+  case `h i := 0`, `φ := 0` it is. No file uses `akra_bazzi_bounds` or
+  `akra_bazzi_theta`; `AkraBazziTheorem2` and `AkraBazziNat` build on
+  the perturbed theorem. Fixing it removes the copy and brings
+  `AkraBazzi` (402 lines) under the 250-line guideline. Fix (one batch):
+  keep `AkraBazzi`'s sections 1 and 2 and `below_some_level`; prove the
+  two Theorem 1 statements, unchanged, in a new file after
+  `AkraBazziPerturbed`, as its instance with `h i := 0`, `φ := 0`,
+  `x₁ := 1`, `β := 1 / x₀` and `β' := 1 - 1 / x₀`. Theorem 1's
+  hypotheses `1 ≤ b i x₀` and `1 ≤ (1 - b i) x₀` give `β ≤ b i ≤ β'`,
+  `x₁ ≤ β x₀` and `1 ≤ (1 - β') x₀`, and with `k ≥ 1` (from
+  `ab_sum k a b p = 1`) they give `2 ≤ x₀`, so `β ≤ β'`;
+  `poly_growth` gives condition 3; and the two conditions on `φ` hold
+  with equality by `Rpower_mult`. Then update row (c3)'s Sources cell.
+- **S18-6** (third review of section 18, 2026-10-31):
+  `Complexity/DecisionTree.fin_argmax_nat` and `finite_argmax_nat`
+  repeat, step for step, `Analysis/FiniteArgmax.fin_argmax` and
+  `argmax_merely` for `nat` in place of `R` (`leq_dichotomy` for
+  `Rle_lt_dec`). Only `dtree_worst` uses them; `MDP/OptimalPolicy` and
+  `FiniteArgmax`'s own `amax` use the `R` form. The `nat` form is
+  `Defined` as data, and its comment names an example,
+  `fin_argmax_nat_example`, that does not exist. Fix (one batch): state the argmax once, for
+  a relation with reflexivity, transitivity and a dichotomy
+  `le x y + le y x`, over `Fin (S m)` and over a finite inhabited type,
+  in `Combinatorics/` beside `FiniteTypes` (a layer both `Analysis/`
+  and `Complexity/` import), and make the four lemmas its instances,
+  their statements kept, and add the missing example or drop the
+  comment's reference to it.
+- **S18-7** (third review of section 18, 2026-10-31):
+  `Complexity/DivideConquer` (307 lines, over the 250-line guideline)
+  holds two subjects: section 1, base-`b` digit counts (`digits_fuel`,
+  `digits`, `digits_fuel_enough`, `digits_div`, `digits_pow_bounds`,
+  `digits_lt_pow`, `digits_lt`, `digits_pow_lt`, about 100 lines), is
+  arithmetic in `nat` alone, and sections 2 and 3 are the recurrence
+  and its first term over `R`. `MasterCase1` and `MasterCase2` use the
+  digit counts. In `Complexity/` they are out of reach of
+  `Combinatorics/`, `Numbers/` and `Logic/`, whose `BaseDigits`,
+  `DigitShift` and `DioIterate` work with base-`b` expansions. Fix (one
+  batch): move section 1 to a new `Combinatorics/` file (it needs only
+  `NatDivMod`, `NatDivModLaws` and the kernel's `nat`), import it where
+  `digits` is used, and name the file in row (a1).
