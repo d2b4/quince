@@ -228,6 +228,26 @@ hypothesis with `change` before `linarith`, since `fold` misses it. For
 (`supp_q_lower`), and `e^{-xₙᵀq} ≤ e^{Cₙ ln∘ᵐ⁺² t + Dₙ}/ln∘ᵐ t` on
 `S_m⁺` (`plus_q_lower`), by `StageGamma.level_sq_series` and Lemma 16.
 
+**Split again** 2026-11-01: the map splits (c3d3b2c4) into (c3d3b2c4a),
+the `S_m` terms of `κ₂` summable; (c3d3b2c4b), the `S_m⁺` terms; and
+(c3d3b2c4c), Lemma 14 assembled.
+
+**Landed (c3d3b2c4a)** 2026-11-01: `DeepLearning/StageSuppSeries`.
+`supp_series`: from `a` with its levels `r ≤ Ms` at least `1`,
+`Σ_{t<T} supp_bound m i (a + INR (S t)) ≤ supp_series_bound m i a`.
+`StageGradLarge.s_abs_le` is `|sₙ| ≤ Sₙ/ln∘ᵐ⁺¹ t`, taken out of
+`s_small`. The tails use `iter_ln_series_le 0 (2μ)`, with
+`iter_ln_prod 0 t` and `iter_ln 0 t` reducing to `1` and `t` by
+`change`. A `linarith` over the four-term sum with `set` functions of
+`t` was killed by the memory cap; `Rplus_le_compat` three deep and
+`Rmult_le_compat_l` per term check at once. For (c3d3b2c4b): on
+`S_m⁺`, `plus_q_margin` keeps `Σ_{l<m} ln∘ˡ⁺¹ t`, which
+`plus_q_lower` drops; with `θₙ = xₙᵀŵ_m > 1` (`plus_margin`),
+`e^{-xₙᵀq(t)} ≤ e^{Dₙ} · iter_log_term ν (m + 2) t` for `ν_r = 1`
+(`r < m`), `ν_m = θₙ`, `ν_{m+1} = -Cₙ`, since `Rpower x (-ν) =
+exp(-ν ln x)`; then `IteratedLogTerm.iter_log_series` with `m₀ = m`,
+`L = 1`, from `a ≥ iter_exp (m + 1)`.
+
 **Checked against.** The AFP entry *Sigmoid_Universal_Approximation*,
 p. 25 (rendered); arXiv 2512.03635v1, Lemma 6.1 and Theorem 6.2, p. 7
 (rendered); Costarelli and Spigler not read (closed); the statements

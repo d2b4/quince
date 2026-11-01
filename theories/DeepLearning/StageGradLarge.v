@@ -217,6 +217,27 @@ Section Large.
     unfold q_level, supp_shift. split; linarith.
   Qed.
 
+  (** [|sₙ| ≤ Σ_{l>m} |xₙᵀw̌_{l,m}| / ln∘ᵐ⁺¹ t] while the levels are at least [1]. *)
+  Lemma s_abs_le (m : nat) (hm : (m < Ms)%nat) (i : Fin N) (t : R)
+    (hx : forall r, (r <= Ms)%nat -> 1 ≤ iter_ln r t)
+    : Rabs (s m i t)
+      ≤ sum_range (fun q => Rabs (dot (X i) (wc (S m + q)%nat m))) (Ms - S m)
+        * / iter_ln (S m) t.
+  Proof.
+    unfold s_point. refine (Rle_trans _ _ _ (Rabs_sum_range_le _ _) _).
+    rewrite sum_range_mult_r.
+    apply sum_range_le. intros q0 hq.
+    assert (hn : (S m + S q0 <= S Ms)%nat).
+    { rewrite nat_add_succ_r. apply leq_succ.
+      pose proof (nat_add_l_strictly_monotone (S m) hq) as l.
+      rewrite (nat_add_sub_r_cancel hm) in l. exact (leq_succ_l l). }
+    destruct (iter_ln_seg_recip_le_factor Ms t hx (S m) (S q0) hn 0%nat
+                (leq_succ (leq_zero_l q0))) as [g0 g1].
+    rewrite nat_add_zero_r in g1.
+    rewrite Rabs_mult, (Rabs_pos_eq _ (Rlt_le_incl _ _ g0)).
+    exact (Rmult_le_compat_l _ _ _ (Rabs_pos _) g1).
+  Qed.
+
   Section Past.
 
   Context (t : R) (ht : nat_iter (S Ms) exp a ≤ t).
@@ -252,7 +273,7 @@ Section Large.
     unfold grad_target in *. linarith.
   Qed.
 
-  (** [|sₙ| ≤ 1/2] on [S_m]: [|sₙ| ≤ Σ|xₙᵀw̌_{l,m}| / ln∘ᵐ⁺¹ t]. *)
+  (** [|sₙ| ≤ 1/2] on [S_m]. *)
   Lemma s_small (m : nat) (hm : (m < Ms)%nat) (i : Fin N) : Rabs (s m i t) ≤ / 2.
   Proof.
     set (Ss := sum_range (fun q => Rabs (dot (X i) (wc (S m + q)%nat m))) (Ms - S m)).
@@ -260,21 +281,9 @@ Section Large.
       by (intros r hr; exact (levels_ge_1 r (leq_succ_r hr))).
     pose proof (level_le (S m) (leq_succ_r hm)) as l1.
     pose proof (hx (S m) hm) as l2.
+    pose proof (s_abs_le m hm i t hx) as hs. fold Ss in hs.
     set (ell := iter_ln (S m) t) in *.
     assert (l0 : 0 < ell) by linarith.
-    assert (hs : Rabs (s m i t) ≤ Ss * / ell).
-    { unfold s_point. refine (Rle_trans _ _ _ (Rabs_sum_range_le _ _) _).
-      unfold Ss. rewrite sum_range_mult_r.
-      apply sum_range_le. intros q0 hq.
-      assert (hn : (S m + S q0 <= S Ms)%nat).
-      { rewrite nat_add_succ_r. apply leq_succ.
-        pose proof (nat_add_l_strictly_monotone (S m) hq) as l.
-        rewrite (nat_add_sub_r_cancel hm) in l. exact (leq_succ_l l). }
-      destruct (iter_ln_seg_recip_le_factor Ms t hx (S m) (S q0) hn 0%nat
-                  (leq_succ (leq_zero_l q0))) as [g0 g1].
-      rewrite nat_add_zero_r in g1.
-      rewrite Rabs_mult, (Rabs_pos_eq _ (Rlt_le_incl _ _ g0)).
-      exact (Rmult_le_compat_l _ _ _ (Rabs_pos _) g1). }
     pose proof (snd (checks_le_level m i)) as c1.
     change (Ss ≤ q_level X sep eta heta Ms A m i) in c1.
     pose proof (point_le_level m hm i) as c2. pose proof (beta_part_nonneg i).
