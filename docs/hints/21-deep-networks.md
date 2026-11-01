@@ -1058,6 +1058,29 @@ Lemma 16 with `ν` from `0` (`ν₀` on `t`), `m₀` the first index with
 sums of such terms, so `iter_log_series` and
 `ResidualBound.residual_sq_le_kappa` are its two ends.
 
+**Split again** 2026-11-01: the map splits (c3c) into (c3c1), Lemma
+17 (C.4, pp. 38-40); (c3c2), Lemma 18 (C.5, pp. 41-42); (c3c3), the
+recursion of eqs. 59-61 and the solutions of eqs. 63-67 (C.1, pp.
+26-27). Lemma 17 needs no pseudo-inverse: its span condition is the
+paper's "`zᵀ X = 0 ⇒ w̃ᵀ z = 0`".
+
+**Landed (c3c1)** 2026-11-01: `DeepLearning/ExpSystem` states the
+span condition as `InDataSpan X w` and proves uniqueness
+(`exp_comb_unique`) by pairing the difference of two solutions with
+`w₁ - w₂`: each term `βₙ (e^(-aₙ) - e^(-bₙ))(aₙ - bₙ)` is `≤ 0`.
+`ExpSystemExists.lemma17` gets existence by minimising
+`ExpPotential.exp_pot = Σ βₙ e^(-zₙ) + αₙ zₙ` over the span: `span_quad_lower`
+(`Σ zₙ² ≥ c ⟨w, w⟩` on the span, from the compact unit sphere of the
+span) and `exp_term_lower` bound the sublevel set, `compact_span_ball`
+with `Topology/CompactMin.compact_attains_min` gives the minimum, and
+`LineDerivative.line_deriv` with `Rolle.deriv_local_min` along the
+gradient makes it vanish. `CompactMin` also has closed level sets,
+`closed_forall`, `closed_imp`, `closed_and`, and
+`continuous_of_gradient`, which together make any set cut out by
+`dot` conditions compact once bounded (`heine_borel_euclid`). For
+(c3c2): Lemma 18's system is linear, so the same route works with the
+potential `½ ⟨w, A w⟩ - ⟨b, w⟩` on the range of `Q_k`.
+
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),
 Theorem 3 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's
@@ -1065,7 +1088,8 @@ genericity (p. 15, rendered), Lemma 10 (p. 17, text), A.1-A.2 with
 eqs. 21-36 (pp. 16-18, rendered), A.5's opening with eqs. 39-42
 (pp. 20-21, rendered), Appendix C's opening, eqs. 59-66 and Theorem 13
 (pp. 26-27, text), C.2 with Lemmas 14-16 (pp. 28-29, rendered), C.3's proof of
-Lemma 16 (p. 30, rendered), C.6
+Lemma 16 (p. 30, rendered), C.4-C.5 with Lemmas 17-18 (pp. 38-42,
+rendered), C.6
 (pp. 42-43, rendered); the statements
 typechecked at `05b6a89`.
 
