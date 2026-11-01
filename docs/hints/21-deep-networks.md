@@ -174,6 +174,28 @@ is `w - q`). Each `S_m⁺` term goes to `plus_point_le` with
 past a threshold. Under `if`, `destruct (stage_supp …)` and then
 `ring_paths` close the pointwise goals.
 
+**Split again** 2026-11-01: (c3d3b2c3) becomes (c3d3b2c3a), the bound at
+a time where each point's conditions hold, and (c3d3b2c3b), those
+conditions past a threshold.
+
+**Landed (c3d3b2c3a)** 2026-11-01: `DeepLearning/StageGradBound`.
+`grad_part_le` takes the loss as `TailResidual` does (`hneg`, `htp`,
+`htm`), one threshold `M` with `up, um ≤ M`, `0 ≤ M`,
+`e^{-μ₋M} ≤ 1/2` and `δ ≤ -ℓ'(u)` on `u ≤ M`, and at each point
+`M < xₙᵀq(t)`; on `S_m` also `|sₙ| ≤ 1/2`, `(3/2)Kₙ ≤ δ` and
+`3(δₙ + cₙ) ≤ 1/2`, with `c_point` and `d_point` as defined there
+(`δₙ` uses `xₙᵀq - 3`, since `zₙ ≥ -3` is where `stage_point_le` needs
+the lower tail). `psi_stage_bounds` is used with `Mx = Ms`. For
+(c3d3b2c3b): `k_point ≤ tilde_beta / t` and `c_point ≤ C / ln∘ᵐ t` by
+`iter_ln_prod_ge_1`-style bounds; `|s_point| ≤ Σ |xₙᵀw̌| / ln∘ᵐ⁺¹ t`
+as in `StageH.psi_exponent_abs`; `xₙᵀq(t) → ∞` from `supp_q_margin`
+on `S_m` and from `plus_q_margin` with `StageMargins.plus_margin` on
+`S_m⁺`, where the later stages' `ln∘ˡ⁺¹ t`, `l > m`, are dominated by
+`(xₙᵀŵ_m) ln∘ᵐ⁺¹ t` and `xₙᵀh_l` is bounded (`StageH.h_stage_bounded`).
+A `pose proof` of `stage_point_le` with `ltac:(linarith)` arguments
+timed out; state each side condition with
+`assert` first.
+
 **Checked against.** The AFP entry *Sigmoid_Universal_Approximation*,
 p. 25 (rendered); arXiv 2512.03635v1, Lemma 6.1 and Theorem 6.2, p. 7
 (rendered); Costarelli and Spigler not read (closed); the statements
