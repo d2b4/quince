@@ -939,6 +939,38 @@ shadows the successor. HoTT has no `destruct … eqn:`; use
 `recall (supp i) as b eqn:si. rewrite si. destruct b.` (c), Theorem 3
 for general exponential tails, remains.
 
+**Split again** 2026-11-01: the map splits (c) into (c1), Lemma 1 for
+any loss under Assumption 2; (c2), Theorem 9 for losses whose `-ℓ'`
+has a tight exponential tail (Definition 2, Assumption 3), the
+genericity still as hypotheses; (c3), Theorem 3 for every separable
+dataset, Appendix C's `O(log log t)` residual (pp. 26-43, Theorem 13
+and Lemmas 14-15), a far target.
+
+**Landed (c1)** 2026-11-01: `DeepLearning/LossRisk` has
+`loss_risk X l` and `loss_grad X dl`, with the logistic risk and
+gradient the case `l = logistic_loss`, `dl = fun u => - logistic (- u)`
+by `idpath` (`loss_risk_logistic`, `loss_grad_logistic`);
+`loss_risk_smooth` gives `IsSmoothVec L` for `L ≥ β data_sq X` when
+`dl` is `β`-Lipschitz in the form
+`Rabs (dl u - dl v) ≤ beta * Rabs (u - v)`. Assumption 2's
+`lim sup ℓ' < 0` is the hypothesis `hsup : merely {u0 & {d0 &
+((0 < d0) * (forall u, u ≤ u0 -> d0 ≤ - dl u))%type}}`, and
+`slope_below` extends it to every `(-∞, M]` by
+`ExtremeValue.continuity_ab_min` (`continuity_pt_of_lipschitz` gives
+the continuity). `DeepLearning/LossDescent` proves Lemma 1 with
+section hypotheses `hd`, `hpos`, `hneg`, `hlim` (`ℓ → 0` as
+`merely {M & l M < eps}`) and `hlip`, `hsup`; `ℓ` antitone comes from
+`MeanValue.increment_le_of_deriv`. For (c2): `ResidualBound` and
+`LogisticResidual` are stated over `emp_grad X`; the general proof
+needs them over `loss_grad X dl`, where `emp_grad X` is the case above
+by conversion but not by unification (`?dl (dot (X i) w)` is not a
+pattern), so pass `dl` explicitly. `gd_residual_inc_le` uses only
+`⟨ŵ, ∇L⟩ ≤ 0`, which holds for any `dl ≤ 0`. Definition 2 with
+`a = c = 1` (the paper's normalisation, p. 3) gives
+`-ℓ'(u) ≤ (1 + e^(-μ₊u)) e^(-u)` above `u₊` and
+`≥ (1 - e^(-μ₋u)) e^(-u)` above `u₋`, in place of
+`LogisticResidual.logistic_neg_exp`.
+
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),
 Theorem 3 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's

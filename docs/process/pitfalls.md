@@ -1221,6 +1221,11 @@ entry when the tool is fixed so that the trap is gone.
   hypothesis `hh : mm_halts _ _ _` still needed whole. Strip the one
   hypothesis with `refine (Trunc_rec _ hw). clear hw. intros [w hw].`
   (2026-10-31, `Logic/MuCompileComp`).
+  When the stripped hypothesis is a section variable (a `merely`
+  hypothesis in `Context`), a later call in the proof to a lemma of the
+  same section that uses it fails with "depends on the variable hsup
+  which is not declared". Strip with `revert h. apply Trunc_rec.
+  intros [x hx].` instead (2026-11-01, `DeepLearning/LossDescent`).
 - `rewrite !mu_app_len`, with the pattern `length (?P ++ ?Q) + ?i`,
   matched through local definitions made by `set`: with
   `C := mm_copy ...` in the context it also rewrote the append inside
