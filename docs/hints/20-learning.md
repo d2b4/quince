@@ -958,6 +958,23 @@ constants of step 5 computed here; the statements typechecked at
 
 ## Online learning and bandits (b)
 
+**Landed (b1), 2026-11-01.** The map row is split into (b1)-(b4), as
+the Split below asks. `Probability/SubGaussian` has `subgaussian_scal`.
+`Learning/ExploreCommit` has `ind`, `explore_mean`, `commit`,
+`etc_action`, `etc_count`, `gap`, `explore_gap_subgaussian`,
+`prob_commit_le`, `etc_count_split`, `expect_etc_count`, `etc_regret`
+(any measurable argmax `c`), `fin_argmax_succ`, `measurable_iff`,
+`measurable_forall_fin`, `measurable_fin_argmax` and
+`etc_regret_fin_argmax`. The schedule is a parameter `arm` with the
+hypothesis that each arm has `m` plays among the first `m (k + 1)`
+rounds; the round robin `t mod (k + 1)` is not built as an instance
+(`nat_mod_unique` would give its count). `explore_mean` sums
+`ind (arm t = i) * f t x` over all of those rounds, so the gap is one
+`sum_range` of `c_t (f t - μ_{arm t})` and `subgaussian_sum` applies
+directly. For (b2)-(b3), `fin_argmax_succ` unfolds one step of
+`fin_argmax` in terms of `Rle_lt_dec`; `cbn` on `fin_argmax` prints its
+whole `nat_rect`, so rewrite with it and then `change` the goal.
+
 **Statements.** Lattimore and Szepesvári (2020), free online edition:
 
 - Definition 5.2, p. 77: `X` is `σ`-subgaussian when

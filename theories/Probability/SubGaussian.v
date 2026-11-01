@@ -13,7 +13,8 @@
     Original, following Boucheron, Lugosi and Massart, *Concentration
     Inequalities* (2013), section 2.3 and Lemma 2.2, and Vershynin,
     *High-Dimensional Probability* (2018), section 2.5, for the
-    statements.
+    statements; the scaling lemma [subgaussian_scal] follows
+    Lattimore and Szepesvári, *Bandit Algorithms* (2020), Lemma 5.4.
 
     Contents:
     1. Sub-Gaussian random variables
@@ -80,6 +81,19 @@ Section SubGaussian.
     assert (q : (fun x => exp (- lam * f x)) = (fun x => exp (lam * - f x))).
     { apply path_forall. intros x. apply ap. ring_paths. }
     assert (r : - lam * - lam * s2 / 2 = lam * lam * s2 / 2) by ring_paths.
+    rewrite q, r in *. exact (i, e).
+  Qed.
+
+  (** [c f] is sub-Gaussian with proxy [c² σ²]: substitute [λ c] for
+      [λ] (Lattimore and Szepesvári, Bandit Algorithms (2020), Lemma
+      5.4 (b), p. 78). *)
+  Lemma subgaussian_scal (f : X -> R) (s2 c : R) (h : SubGaussian P f s2)
+    : SubGaussian P (fun x => c * f x) (c * c * s2).
+  Proof.
+    intros lam. destruct (h (lam * c)) as [i e].
+    assert (q : (fun x => exp (lam * c * f x)) = (fun x => exp (lam * (c * f x)))).
+    { apply path_forall. intros x. apply ap. ring_paths. }
+    assert (r : lam * c * (lam * c) * s2 / 2 = lam * lam * (c * c * s2) / 2) by ring_paths.
     rewrite q, r in *. exact (i, e).
   Qed.
 
