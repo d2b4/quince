@@ -788,6 +788,11 @@ entry when the tool is fixed so that the trap is gone.
   `IsMeasurableMap` instance unfolds without end. Assert the instance
   first (`assert (IsMeasurableMap f) by (unfold G; exact _)`)
   (`Learning/PACBayesLinear`, 2026-11-01).
+- 2026-11-01: `rewrite inner_norm_zero` (or `inner_norm_scalar`) on a
+  goal about `inner_norm (V := fvec d) dot` leaves `IsInnerProduct vec dot`
+  as a second goal even with `isinnerproduct_dot` a local instance, and
+  the next tactic fails with "2 goals are focused". Name the inner
+  product: `rewrite (inner_norm_zero dot)` (`DeepLearning/StageH`).
 
 ## Wild categories
 

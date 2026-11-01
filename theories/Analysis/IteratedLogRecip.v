@@ -10,7 +10,8 @@
     [n/(∏_{r<k+n-1} ln∘ʳ x · (ln∘ᵏ⁺ⁿ⁻¹ x)²)] ([iter_ln_seg_recip_step],
     [iter_ln_seg_recip_abs]); and the partial sums of that bound along
     [x = a + 1, a + 2, …] are at most [n/ln∘ᵏ⁺ⁿ⁻¹ a]
-    ([iter_ln_seg_bound_series]), by Analysis IteratedLogSeries.
+    ([iter_ln_seg_bound_series], and [iter_ln_level_series] without
+    the factor [n]), by Analysis IteratedLogSeries.
 
     These are the scalar parts of [h_m] in the proof of Lemma 14 of
     Soudry et al.: the terms [w̌_{k,m}/∏_{r=k}^{m-1} log∘ʳ t] of eq. 81,
@@ -260,35 +261,45 @@ Qed.
 
 (** * 4. The series of the bound *)
 
+(** [Σ_{t<T} 1/(∏_{r≤K} ln∘ʳ y_t · ln∘ᴷ y_t) ≤ 1/ln∘ᴷ a] for
+    [y_t = a + t + 1], when the levels [r ≤ K] at [a] are at least [1]:
+    the terms are [1/∏_{r<K} ln∘ʳ y_t · (ln∘ᴷ y_t)⁻²], Analysis
+    IteratedLogSeries's series at [ε = 1]. *)
+Lemma iter_ln_level_series (K : nat) (a : R) (ha : forall r, (r <= K)%nat -> 1 ≤ iter_ln r a)
+  (T : nat)
+  : sum_range (fun t => / (iter_ln_prod (S K) (a + INR (S t)) * iter_ln K (a + INR (S t)))) T
+    ≤ / iter_ln K a.
+Proof.
+  pose proof (iter_ln_series_le K 1 Rlt_0_1 a ha T) as s.
+  pose proof (ha K (leq_refl _)) as a1.
+  rewrite (rpower_neg_one (iter_ln K a) ltac:(linarith)), decfield_inv_one in s.
+  assert (e : 1 * / iter_ln K a = / iter_ln K a) by ring_paths.
+  rewrite e in s.
+  refine (Rle_trans _ _ _ (Rle_of_eq _ _ _) s).
+  apply fold_range_ext. intros t _.
+  set (y := a + INR (S t)).
+  assert (y1 : forall r, (r <= K)%nat -> 1 ≤ iter_ln r y).
+  { intros r hr. pose proof (ha r hr). pose proof (INR_S_pos t).
+    pose proof (iter_ln_mono K a y ha ltac:(unfold y; linarith) r hr). linarith. }
+  pose proof (y1 K (leq_refl _)) as L1.
+  pose proof (iter_ln_prod_ge_1 K y (fun r hr => y1 r (leq_succ_l hr))) as P1.
+  assert (e2 : - (1 + 1) = - 1 + - 1) by ring_paths.
+  rewrite e2, Rpower_plus, (rpower_neg_one (iter_ln K y) ltac:(linarith)).
+  change (iter_ln_prod (S K) y) with (iter_ln_prod K y * iter_ln K y).
+  field_paths. repeat split; apply Rlt_Req_neq'; linarith.
+Qed.
+
 (** [Σ_{t<T} (n+1)/(∏_{r<k+n+1} ln∘ʳ y_t · ln∘ᵏ⁺ⁿ y_t) ≤ (n+1)/ln∘ᵏ⁺ⁿ a]
     for [y_t = a + t + 1], when the levels [r ≤ k + n] at [a] are at
-    least [1]: the terms are [(n+1)/∏_{r<k+n} ln∘ʳ y_t · (ln∘ᵏ⁺ⁿ y_t)⁻²],
-    Analysis IteratedLogSeries's series at [ε = 1]. *)
+    least [1]: [iter_ln_level_series] at [K = k + n], times [n + 1]. *)
 Theorem iter_ln_seg_bound_series (k n : nat) (a : R)
   (ha : forall r, (r <= k + n)%nat -> 1 ≤ iter_ln r a) (T : nat)
   : sum_range (fun t => INR (S n) / (iter_ln_prod (k + S n) (a + INR (S t))
                                      * iter_ln (k + n) (a + INR (S t)))) T
     ≤ INR (S n) / iter_ln (k + n) a.
 Proof.
-  pose proof (iter_ln_series_le (k + n) 1 Rlt_0_1 a ha T) as s.
-  pose proof (ha (k + n)%nat (leq_refl _)) as a1.
-  rewrite (rpower_neg_one (iter_ln (k + n) a) ltac:(linarith)), decfield_inv_one in s.
-  pose proof (INR_S_pos n) as N0.
-  pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ N0) s) as m.
+  pose proof (iter_ln_level_series (k + n) a ha T) as s.
+  pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (INR_S_pos n)) s) as m.
   rewrite sum_range_mult_l in m.
-  assert (e : 1 * / iter_ln (k + n) a = / iter_ln (k + n) a) by ring_paths.
-  rewrite e in m.
-  refine (Rle_trans _ _ _ (Rle_of_eq _ _ _) m).
-  apply fold_range_ext. intros t _.
-  set (y := a + INR (S t)).
-  assert (y1 : forall r, (r <= k + n)%nat -> 1 ≤ iter_ln r y).
-  { intros r hr. pose proof (ha r hr). pose proof (INR_S_pos t).
-    pose proof (iter_ln_mono (k + n) a y ha ltac:(unfold y; linarith) r hr). linarith. }
-  pose proof (y1 (k + n)%nat (leq_refl _)) as L1.
-  pose proof (iter_ln_prod_ge_1 (k + n) y (fun r hr => y1 r (leq_succ_l hr))) as P1.
-  assert (e2 : - (1 + 1) = - 1 + - 1) by ring_paths.
-  rewrite e2, Rpower_plus, (rpower_neg_one (iter_ln (k + n) y) ltac:(linarith)).
-  rewrite nat_add_succ_r.
-  change (iter_ln_prod (S (k + n)) y) with (iter_ln_prod (k + n) y * iter_ln (k + n) y).
-  field_paths. repeat split; apply Rlt_Req_neq'; linarith.
+  rewrite nat_add_succ_r. exact m.
 Qed.

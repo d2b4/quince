@@ -1310,6 +1310,16 @@ lower bound, but the upper bound `ψ_m ≤ 1` needs the exponent's sign,
 which the paper does not justify on p. 33; check whether eq. 90 needs
 it before stating it, and otherwise prove `ψ_m ≤ exp(C/log∘ᵐ⁻¹ t)`.
 
+**Landed (c3d2b)** 2026-11-01: `DeepLearning/StageH`. `h_stage m` is
+the paper's `h_{m+1}`; the bounds are proved for `h_comb` over any
+vectors and specialised. Eq. 85's majorant is
+`C'_h / (iter_ln_prod (S m) t · ln∘ᵐ t)`, summable by
+`IteratedLogRecip.iter_ln_level_series`. `psi_stage Ms m i t` takes the
+number of stages `Ms` as a parameter (the paper's `l ≤ M`); only the
+two-sided `exp(∓C/ln∘ᵐ t)` is proved, not `ψ_m ≤ 1`. For (c3d3): eq. 90
+multiplies by `ψ_m`, which is positive; check, on pp. 34-38, every
+later use of eq. 92 against the two-sided bound.
+
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),
 Theorem 3 and eq. 4 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's
