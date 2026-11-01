@@ -975,6 +975,26 @@ directly. For (b2)-(b3), `fin_argmax_succ` unfolds one step of
 `fin_argmax` in terms of `Rle_lt_dec`; `cbn` on `fin_argmax` prints its
 whole `nat_rect`, so rewrite with it and then `change` the goal.
 
+**Landed (b2), 2026-11-01.** `Learning/UCB` has `stack_mean`,
+`ucb_index` (with `δ` a section variable, so `ucb_index delta y i s`),
+`unplayed`, `ucb_choice`, `bump`, `ucb_counts`, `ucb_arm`,
+`sum_fin_bump`, `ucb_counts_sum`, `ucb_counts_le`,
+`ucb_choice_unplayed`, `ucb_choice_played` and `ucb_good_event`. The
+book's index `∞` at count `0` is the rule "play an unplayed arm first":
+`ucb_choice` takes `z`, the `fin_argmax` of `unplayed c` (`1` at count
+`0`), and plays `z` if its count is `0`, else the `fin_argmax` of the
+index. `ucb_good_event` takes `mu_best : R` and states `h1`, `h2` with
+`ucb_index`, where the lemma list below takes `mu` and spells the index
+out. For (b3): the counts are
+`ucb_counts delta (table x) t i`, by recursion on `t`, with
+`ucb_counts (S t) = bump (ucb_counts t) (ucb_arm t)` by `cbn
+[ucb_counts]`; measurability of the count goes through `ucb_choice`,
+which compares the measurable `unplayed` indicator and the indices
+through two `fin_argmax`, so `ExploreCommit.measurable_fin_argmax`
+applies to each. A real `/ 1 = 1`
+and `INR 1 ≠ 0` go through `field_paths` with `Rlt_Req_neq'` and
+`INR_S_pos 0`.
+
 **Statements.** Lattimore and Szepesvári (2020), free online edition:
 
 - Definition 5.2, p. 77: `X` is `σ`-subgaussian when
