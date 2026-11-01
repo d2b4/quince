@@ -65,7 +65,7 @@ Section Powers.
   Lemma pow_succ_bounds (k : nat) : (0 ≤ pow y (S k)) * (pow y (S k) ≤ y).
   Proof.
     refine (pow_le _ _ hy0, _). rewrite pow_S.
-    pose proof (pow_incr y 1 k hy0 (ltac:(linarith))) as p. rewrite pow_1_l in p.
+    pose proof (pow_le_one y k hy0 (ltac:(linarith))) as p.
     pose proof (Rmult_le_compat_l _ _ _ hy0 p) as q. assert (e : y * 1 = y) by ring_paths. rewrite e in q. exact q.
   Qed.
 

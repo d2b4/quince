@@ -153,7 +153,7 @@ Section Gamma.
       refine (improper_left_of_integrable _ 0 1 1 p01 (Rlt_le_incl _ _ Rlt_0_1) (fun y h1 h2 => _)).
       pose proof (gamma_integrand_nonneg n y h1).
       pose proof (Rmult_le_compat_l _ _ _ (pow_le y n h1) (exp_decay_le_1 y h1)).
-      pose proof (Rle_rewrite_r (pow_1_l n) (pow_incr y 1 n h1 h2)).
+      pose proof (pow_le_one y n h1 h2).
       unfold gamma_integrand in *. split; linarith.
     - refine (improper_from_ext_on _ _ 1 _ (fun b h => euler_integrable _ 1 b Rlt_0_1 h)
                 (fun y h => euler_integrand_nat n y ltac:(linarith)) _).

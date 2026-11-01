@@ -48,9 +48,6 @@ Local Open Scope hierarchy_scope.
 
 (** * 1. Powers and partial sums *)
 
-Lemma pow_le_one (x : R) (n : nat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : pow x n ≤ 1.
-Proof. rewrite <- (pow_1_l n). exact (pow_incr x 1 n h0 h1). Qed.
-
 Lemma sum_pow_nonneg (x : R) (n : nat) (h0 : 0 ≤ x) : 0 ≤ sum_f_R0 (fun i => pow x i) n.
 Proof.
   induction n as [| n IH].

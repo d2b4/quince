@@ -1096,15 +1096,5 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S2-14, found by the review of section 2 (2026-11-01): `Reals/Pow` has no
-lemma for `xⁿ ≤ 1` when `0 ≤ x ≤ 1`, so the fact is proved three times
-from `pow_incr` and `pow_1_l`: as `Measure/VonNeumannNull`'s
-`pow_le_one`, and inline in `Analysis/PowerProduct` (line 68) and
-`Analysis/GammaReal` (line 156). It is also `Reals/Pow`'s
-`pow_le_pow_le_one` at `i = 0`. A file below `Measure/` cannot reach the
-lemma, and the next one needing it proves it again. Users of
-`pow_le_one`: `VonNeumannNull`'s `sum_pow_le` and `Measure/VonNeumannDensity`.
-Fix, one batch: state `pow_le_one` in `Reals/Pow` beside
-`pow_le_pow_le_one`, delete `VonNeumannNull`'s copy, and use it at the
-two inline sites; statements unchanged.
+None open.
 

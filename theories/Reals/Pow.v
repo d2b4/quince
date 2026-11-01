@@ -93,6 +93,10 @@ Proof.
   rewrite Rmult_1_l. exact (Rle_refl _).
 Qed.
 
+(** Between [0] and [1], every power is at most [1]. *)
+Lemma pow_le_one (x : R) (n : nat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : pow x n ≤ 1.
+Proof. exact (pow_le_pow_le_one x 0 n h0 h1 (leq_zero_l n)). Qed.
+
 Lemma pow_succ_le (x : R) (n : nat) (h0 : 0 ≤ x) (h1 : x ≤ 1) : pow x (S n) ≤ pow x n.
 Proof. exact (pow_le_pow_le_one x n (S n) h0 h1 (leq_succ_r (leq_refl n))). Qed.
 
