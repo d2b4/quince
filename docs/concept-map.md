@@ -1090,4 +1090,43 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+S13-14, found by the review of section 13 (2026-11-01):
+`Learning/ExploreCommit` proves two σ-algebra facts that `Measure/`
+already has. Its `measurable_forall_fin` (the points where each of
+finitely many measurable sets holds) has the statement of
+`Measure/VecSigma`'s `measurable_fin_meet`, and its `measurable_iff` (a
+set with the same points as a measurable one is measurable) is
+`Measure/SigmaAlgebra`'s `measurable_ext` with the two inclusions given
+as one iff. `ExploreCommit` could not reach `measurable_fin_meet`
+without importing `VecSigma`'s product and sequence σ-algebras, so it
+proved it again; the next file needing either fact meets the same
+choice. Users: `ExploreCommit`'s `measurable_fin_argmax` and
+`Learning/UCBCounts` (seven uses of `measurable_iff`, one of
+`measurable_forall_fin`). Fix, one batch: move `measurable_fin_meet` to
+`SigmaAlgebra` (importing the `Fin` it needs) and state
+`measurable_iff` there beside `measurable_ext`, proved from it; delete
+`ExploreCommit`'s copies and point their uses at the moved lemmas;
+statements unchanged.
+
+S4-19, found by the review of section 13 (2026-11-01): the instance
+`Finite (FinNat n)`, `finite_equiv'` along `Hierarchy/FinNat`'s
+`equiv_fin_finnat`, is declared four times: locally as
+`Algebra/ElementOrder`'s `finite_finnat`, `Probability/FiniteCylinders`'
+`finite_finnat` and `Algebra/PrimeCyclic`'s `finite_finnat_p`, and
+globally as `Algebra/CauchyTuples`' `finite_finnat_tuple`, so whether a
+file has the instance depends on whether it happens to import
+`CauchyTuples`. S13-15 needs it in `Learning/`. Fix, one batch: one
+global instance `finite_finnat` in `Combinatorics/FiniteType`, which
+then imports `Hierarchy/FinNat`; delete the four copies; statements
+unchanged.
+
+S13-15, found by the review of section 13 (2026-11-01):
+`Learning/UCBCounts`' `measurable_at_level` (`x ↦ h (f x) x` is
+measurable for a bounded `f : X -> nat` with measurable levels and
+measurable `h v`) is `Measure/MeasurableSelect`'s `measurable_select` at
+the finite type `FinNat (S N)`, through `x ↦ (f x; _)`; it is proved again
+in 16 lines by a sum of indicators. Users: `UCBCounts`' `measurable_ucb_arm`
+and `measurable_count`. Fix, one batch, after S4-19: derive
+`measurable_at_level` from `measurable_select`, the levels of
+`(f x; _)` being those of `f` since `_ < _` is a proposition; statement
+unchanged.
