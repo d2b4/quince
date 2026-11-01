@@ -125,6 +125,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Optimization/Farkas.v` | original over `Optimization/FourierMotzkinExtend` and section 9's `MatrixTranspose` [85] |
 | `theories/Optimization/LPStacked.v` | original over `Optimization/LinearCone` and section 11's `BlockVector` [86] |
 | `theories/Optimization/LPDuality.v` | original over `Optimization/Farkas` and `LPStacked` [86] |
+| `theories/Optimization/ConeFarkas.v` | original over `Optimization/Farkas` and `LinearCone` [111] |
 
 Notes:
 
@@ -238,3 +239,4 @@ Notes:
 108. (lemma 16's parameters for 102: `p₀ = (4γ - 1)/(3γ)` and `α = 2(1 - γp₀)²ε/γ²` in `(0, 1)` with their bounds, and the two values `γ/(1 - γp)` more than `2ε` apart; Azar, Munos and Kappen (2013), authors' manuscript hal-00831875v1, pp. 21-23; moved from `HardChainRate` on 2026-10-29 by the fix of S15-12, statements unchanged)
 109. (99's lemma 14 for the plug-in model, off the union of the events of `MDP/OptimalSampleComplexity` and `MDP/RuleDevUnion`, with the union's probability; Azar, Munos and Kappen (2013), authors' manuscript hal-00831875v1, lemma 14 (p. 17); moved from `RuleLossBound` on 2026-10-29 by the fix of S15-12, statements unchanged)
 110. (the bounds on theorem 2's parameters for 100, `N ≥ β³L` and `N ≥ 8γ²β²L'` making lemma 14's shift and factor at most `2`, and the rules' level `ln(4K/δ)`; Azar, Munos and Kappen (2013), authors' manuscript hal-00831875v1, p. 18; moved from `RuleSampleBudget` on 2026-10-29 by the fix of S15-12, statements unchanged)
+111. (Farkas's lemma in conic form: for `a₁, …, a_K` and `b` in `Fⁿ`, either `b = Σ αᵢ aᵢ` with `α ≥ 0`, or some `v` has `⟨aᵢ, v⟩ ≥ 0` for every `i` and `⟨b, v⟩ < 0`. It comes from `fm_alternative` on the rows `Σ αᵢ aᵢⱼ ≤ bⱼ`, `-Σ αᵢ aᵢⱼ ≤ -bⱼ` and `-αᵢ ≤ 0`, by induction on their cone. Written 2026-11-01 for the KKT multipliers of `DeepLearning/MaxMarginKKT`.)

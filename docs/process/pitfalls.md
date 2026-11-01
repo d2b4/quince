@@ -115,6 +115,12 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Notations
 
+- 2026-11-01: inside `{x : A & P * Q}` over `R`, `*` parses as the
+  ring's multiplication unless the statement ends in `%type`. When `P`
+  or `Q` itself contains a product of reals, such as `alpha i * a i j`,
+  then `%type` breaks that product instead. Write `prod P Q` there.
+  The identifier `o` is HoTT's composition, so `pose proof ... as o`
+  is a syntax error.
 - 2026-10-30: a file importing only HoTT's `Basics` and `Types` has no
   `+` on `nat`: `(k + n)%nat` fails with "The term k has type nat while
   it is expected to have type Type", since `+` is then only the sum of
@@ -1692,6 +1698,11 @@ entry when the tool is fixed so that the trap is gone.
 
 ## check_standards
 
+- An `Optimization` file may not import `Combinatorics`, so
+  `ListSum.sum_fin` is out of reach there (2026-11-01,
+  `Optimization/ConeFarkas`). Write a sum over `Fin K` as `dot`: by
+  definition `dot u v` is `sum_fin K (fun i => u i * v i)`, so a caller
+  in a higher layer can use the statement by conversion.
 - A general lemma written for a batch may already exist under the same
   name: `integral_agree` and `lintegral_agree` were rewritten in a new
   `Measure/IntegralAgree` although `Measure/MeasureAgree` had them, and

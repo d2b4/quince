@@ -1121,9 +1121,43 @@ without saying so. `S_m` asks for some dual solution with `αₙ > 0`,
 which is an `HProp` once truncated, so it becomes a `Bool` only under
 `ExcludedMiddle`, as `max_margin_exists` already assumes.
 
+**Split again** 2026-11-01: the map splits (c3c3b) into (c3c3b1), the
+KKT multipliers; (c3c3b2), one stage of eq. 60; and (c3c3b3), the
+recursion and `M`. `MaxMargin` had no dual solutions, and eq. 60's
+`S_m` quantifies over them.
+
+**Landed (c3c3b1)** 2026-11-01: `DeepLearning/MaxMarginKKT.max_margin_kkt`
+gives `α ≥ 0`, zero off `{i : ⟨xᵢ, ŵ⟩ = 1}`, with
+`ŵ = ExpSystem.lin_comb X α`. `max_margin_first_order` takes the
+explicit step `s = 1/(1 + Σ slack_step + ‖v‖²/(-G))`, with no limit
+argument. `Optimization/ConeFarkas.cone_alternative` is Farkas's lemma
+for cones, obtained from `Farkas.fm_alternative` by induction on
+`in_cone`. The rows live in Quince's `Hierarchy.List`, not HoTT's, so
+use `ListLength.equiv_inlist_app` and `ListPairs.for_all_app_split`.
+In a statement over `R`, `*` between two `Type`s inside `{_ & _}`
+parses as the ring's `*` unless the statement is closed with `%type`
+or written with `prod`. `o` is HoTT's composition, so it cannot name a
+hypothesis.
+
+For (c3c3b2), separability of the projected `S̄_m` points
+(`x̄ = P̄_{m-1} x`):
+- For `n ∈ S̄_m`, the program "maximise `αₙ` over the dual solutions"
+  has value `0`. Its LP dual (`LPDuality.strong_duality`, or
+  `cone_alternative` with `b = ŵ` and an extra row) gives `v` with
+  `⟨v, ŵ⟩ = 0`, `⟨v, x̄ₖ⟩ ≥ 0` on `S_m⁼` and `⟨v, x̄ₙ⟩ ≥ 1`.
+- `ŵ = Σ αₖ x̄ₖ` with every `αₖ > 0` on `S_m` then forces `⟨v, x̄ₖ⟩ = 0`
+  on `S_m`.
+- Summing over `n` gives `V`. Then `P̄_m V = P̄_{m-1} V`, since
+  `P̄_{m-1} V` is orthogonal to the `x̄ₖ`, `k ∈ S_m`
+  (`BlockProjection.cproj_step`). So
+  `⟨P̄_m xₙ, P̄_m V⟩ = ⟨x̄ₙ, V⟩ ≥ 1`.
+
+The dual solution positive on all of `S_m` is the average of one
+solution for each `k ∈ S_m`.
+
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),
-Theorem 3 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's
+Theorem 3 and eq. 4 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's
 genericity (p. 15, rendered), Lemma 10 (p. 17, text), A.1-A.2 with
 eqs. 21-36 (pp. 16-18, rendered), A.5's opening with eqs. 39-42
 (pp. 20-21, rendered), Appendix C's opening, eqs. 59-66 and Theorem 13
