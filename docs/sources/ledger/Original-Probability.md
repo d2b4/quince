@@ -98,6 +98,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Learning/FiniteAgnostic.v` | original over `Probability/Hoeffding` and `IndependentSample` [71] |
 | `theories/Learning/VcDimension.v` | original over `Combinatorics/Shattering` [72] |
 | `theories/Learning/SauerPolynomial.v` | original over `Learning/VcDimension`, `Combinatorics/Binomial` and `Analysis/Exp` [72] |
+| `theories/Learning/SignAverage.v` | original over `Probability/Expectation` and `Analysis/HoeffdingBound` [73] |
+| `theories/Learning/SignMassart.v` | original over `Learning/SignAverage` and `Analysis/FiniteMax` [73] |
 
 Notes:
 
@@ -173,3 +175,4 @@ Notes:
 70. (risk as the probability of an error set, consistency with a sample, the union bound over misleading samples, Corollary 2.3 and its form for an ERM rule; Shalev-Shwartz and Ben-David (2014), authors' online copy, section 2.3.1, pp. 38-41, read on the rendered pp. 40-41; 2026-10-31)
 71. (risk and empirical risk of a loss in `[0, 1]`; uniform convergence over hypotheses `0, ..., n` by `hoeffding_union`; Lemma 4.2; agnostic learning by ERM; Corollary 4.6's two sample sizes; Shalev-Shwartz and Ben-David (2014), authors' online copy, chapter 4, pp. 54-57, read on the rendered pp. 54 and 57; 2026-10-31)
 72. (realised labellings, `VCdimLe` and `GrowthLe` as bounds in place of the maxima of Definitions 6.5 and 6.9; Lemma 6.10 for a class, both bounds; Lemma A.5 for `0 < d <= m`; Shalev-Shwartz and Ben-David (2014), authors' online copy, pp. 69-70, 74 and 420, read on the rendered pp. 69, 74 and 420; 2026-10-31) restated: Lemma A.5 is proved by the binomial theorem and `1 + x <= e^x` rather than the book's induction on `d`, and so holds for `d <= m`, not only `d <= m - 2`. A shattered subset `B` of `m` points is re-indexed by `Fin |B|` through the kernel's `merely_equiv_fin`, which suffices since the goal `|B| <= d` is a proposition.
+73. (the uniform sign space on `Fin m -> Bool`, signed sums, the exponential moment `E_σ e^{λ Σ σ_j a_j} ≤ e^{λ² Σ a_j² / 2}` through `hoeffding_real` at `p = 1/2`, Jensen's inequality for `exp` on a finite space; Massart's inequality for the maximum of `N` absolute signed sums, `r √(2 ln (2N))`, and its form `c √(2 m ln (2N))` for entries bounded by `c`; Shalev-Shwartz and Ben-David (2014), authors' online copy, proof of Lemma 26.8, p. 380, read on the rendered page; 2026-10-31) restated: the book's lemma centres the vectors and bounds the maximum of signed sums; here the vectors `± a_i` give the maximum of absolute values, without centring, and the maximum is `FiniteMax.fmax`, a maximum with `0`.

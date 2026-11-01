@@ -401,6 +401,16 @@ typechecked at `05b6a89`.
 
 ## VC dimension (b)
 
+**Landed (b1), 2026-10-31.** `Learning/SignAverage` has `rsign` (named
+so because `Algebra/Sign` declares `sign`, the sign of a permutation),
+`signed_sum`, `sign_ext`, `equiv_sign_ext`, `sign_mass` (`pow (/ 2) m`,
+not `/ pow 2 m`), `sign_space`, `expect_sign_succ`, `cosh_le_exp`
+(needs `ExcludedMiddle`, through `hoeffding_real`), `sign_mgf`,
+`exp_expect_le` and `expect_fsum`. `Learning/SignMassart` has
+`exp_abs_le`, `massart_abs_lam`, `massart_abs` (Lemma 26.8 for the
+vectors `± a_i`, `r ≥ 0`, with `ln (2N)`) and `sign_max_abs` as below.
+(b2) and (b3) remain; the shapes below say `sign`, read `rsign`.
+
 **Statements.** Shalev-Shwartz and Ben-David (2014), authors' online
 copy:
 
@@ -765,8 +775,11 @@ Theorem linear_rademacher (m d : nat) (hm : (0 < m)%nat) (x : Fin m -> fvec (R :
 - `ln` and `exp` are axioms until defect S5-8 is fixed.
 
 **Split.** One batch after VC dimension (b1): the definitions,
-`massart` (if (b1) did not), and the linear class, in
-`Learning/RademacherBounds`.
+`massart` (the uncentred form for signed sums without absolute values;
+(b1) proved `SignMassart.massart_abs`, whose proof it follows), and the
+linear class, in `Learning/RademacherBounds`. `cosh_le_exp`,
+`sign_mgf`, `exp_expect_le` and `expect_fsum` are in
+`Learning/SignAverage`.
 
 **Checked against.** Shalev-Shwartz and Ben-David, authors' online
 copy, pp. 379–383 (text, and the rendered pp. 380, 382); Sonoda et al.,
