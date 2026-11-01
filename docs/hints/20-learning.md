@@ -995,6 +995,30 @@ applies to each. A real `/ 1 = 1`
 and `INR 1 ≠ 0` go through `field_paths` with `Rlt_Req_neq'` and
 `INR_S_pos 0`.
 
+**Landed (b3), 2026-11-01.** In three files. `Learning/UCBCounts`
+has `table` (`table x i s = rw i s x`), `measurable_at_level` (a
+bounded `nat`-valued `f` with measurable levels makes
+`x ↦ h (f x) x` measurable, through `sum_range_ind_eq`),
+`measurable_index`, `measurable_ucb_arm`, `measurable_counts` (the
+levels `{T_j(t) = v}`, by induction on `t`) and `measurable_count`.
+`Learning/UCBTails` has `stack_mean_subgaussian` (proxy `/ INR s`),
+`prob_index_low`, `prob_index_high` and `expect_count_le`, which is
+(7.9) for any `δ ∈ (0, 1]`, `u ≥ 1` and `ε ≥ 0` with
+`√(2 ln (1/δ)/u) ≤ Δ_i - ε`. `Learning/UCBRegret` has
+`ucb_arm_regret` and `ucb_regret`, the statement proposed below with
+`gap mu best i` for `mu best - mu i`. The arms' sequences `rw i` are
+each `IndependentRVSeq`; independence across arms is not assumed.
+`sum_range_const` and `sum_range_minus_const` state `of_nat`, which
+`INR_of_nat` turns into `INR`; `INR 1` is `1 + 0` by `change`, not
+`1`. For (b4): the expected counts are
+`expectation P (fun x => INR (ucb_counts delta (table k rw x) n i))`.
+The book's Theorem 7.2 (p. 108), the gap-free bound
+`R_n ≤ 8 √(n k log n) + 3 Σ Δ_i`, follows from `ucb_arm_regret` and
+`ucb_counts_sum`: map row (b5). Its proof splits the arms at a
+threshold `Δ`, bounds `Σ_{Δ_i < Δ} Δ_i T_i(n) ≤ n Δ`, and takes
+`Δ = √(16 k ln n / n)` (p. 108, rendered page read 2026-11-01); its
+`k` is the number of arms, `S k` here.
+
 **Statements.** Lattimore and Szepesvári (2020), free online edition:
 
 - Definition 5.2, p. 77: `X` is `σ`-subgaussian when
