@@ -51,9 +51,6 @@ Section Involution.
   Context (N : nat) (pi : nat -> nat) (hpi : forall k, (k < N)%nat -> (pi k < N)%nat)
     (inv : forall k, (k < N)%nat -> pi (pi k) = k).
 
-  #[local] Instance finite_finnat : Finite (FinNat N)
-    := finite_equiv' (Fin N) (equiv_fin_finnat N) _.
-
   (** [pi] on the places below [N]. *)
   Definition finnat_inv (u : FinNat N) : FinNat N := (pi u.1; hpi u.1 u.2).
 

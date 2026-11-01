@@ -3,10 +3,10 @@
     canonical finite sets of different cardinalities are not
     equivalent, so the cardinality [fcard X] is well defined.
     Finiteness passes along equivalences, which preserve the
-    cardinality; canonical finite sets, the empty, unit and
-    contractible types, decidable propositions, truncations of finite
-    types, path types in finite types and successors [X + Unit] are
-    finite.
+    cardinality; canonical finite sets, the numbers [FinNat n] below
+    [n] (Quince's addition), the empty, unit and contractible types,
+    decidable propositions, truncations of finite types, path types in
+    finite types and successors [X + Unit] are finite.
 
     Re-proved from Coq-HoTT (commit fd312335), module
     Spaces.Finite.Finite, lines 1–147; the Coq-HoTT contributors. The
@@ -23,13 +23,13 @@
 
     Layer: Combinatorics.
     Dependencies: HoTT Basics, Types, Truncations.Core, Spaces.Nat.Core;
-    Hierarchy Fin, FinEquiv.
+    Hierarchy Fin, FinEquiv, FinNat.
 
     License: BSD 2-clause; derived from Coq-HoTT, whose notice is kept
     verbatim in docs/sources/licenses/Coq-HoTT.md. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Fin FinEquiv.
+From Quince.Hierarchy Require Import Fin FinEquiv FinNat.
 
 Local Open Scope path_scope.
 Local Open Scope nat_scope.
@@ -103,6 +103,11 @@ Definition fcard_equiv' {X Y} (e : X <~> Y)
 Instance finite_fin n : Finite (Fin n)
   := Build_Finite _ n (tr (equiv_idmap _)).
 
+(** The numbers below [n] form a finite type, along
+    [equiv_fin_finnat]; Quince's addition, not upstream's. *)
+Instance finite_finnat n : Finite (FinNat n)
+  := finite_equiv' _ (equiv_fin_finnat n) _.
+
 Instance finite_empty : Finite Empty
   := finite_fin 0.
 
@@ -167,6 +172,9 @@ Definition fcard_succ X `{Finite X}
 (** * 4. Examples *)
 
 Example fcard_fin_example : fcard (Fin 3) = 3.
+Proof. reflexivity. Qed.
+
+Example fcard_finnat_example : fcard (FinNat 4) = 4.
 Proof. reflexivity. Qed.
 
 Example fcard_unit_example : fcard Unit = 1.

@@ -224,8 +224,6 @@ Section Tuples.
 
   Context `{Finite A}.
 
-  Global Instance finite_finnat_tuple : Finite (FinNat p) := finite_equiv' _ (equiv_fin_finnat p) _.
-
   Lemma fcard_finnat_tuple : fcard (FinNat p) = p.
   Proof. exact (fcard_equiv' (equiv_fin_finnat p))^. Qed.
 

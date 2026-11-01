@@ -110,8 +110,6 @@ Section PrimeCyclic.
   Definition equiv_power_of : FinNat p <~> subgroup_carrier (powers c)
     := Build_Equiv _ _ power_of isequiv_power_of.
 
-  Local Instance finite_finnat_p : Finite (FinNat p) := finite_equiv' _ (equiv_fin_finnat p) _.
-
   Global Instance finite_powers : Finite (subgroup_carrier (powers c))
     := finite_equiv' _ equiv_power_of _.
 

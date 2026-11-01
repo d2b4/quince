@@ -173,9 +173,6 @@ Section ElementOrder.
     apply (pow_cancel_l g i). exact (q @ ap (pow g) (nat_add_sub_r_cancel (leq_succ_l l))^).
   Qed.
 
-  Local Instance finite_finnat (n : nat) : Finite (FinNat n)
-    := finite_equiv' _ (equiv_fin_finnat n) _.
-
   (** If every element is a power [gⁱ] with [i] below the order of [g],
       the order is the number of elements. *)
   Theorem elem_order_generator (g : A)

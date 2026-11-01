@@ -1090,25 +1090,13 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S4-19, found by the review of section 13 (2026-11-01): the instance
-`Finite (FinNat n)`, `finite_equiv'` along `Hierarchy/FinNat`'s
-`equiv_fin_finnat`, is declared four times: locally as
-`Algebra/ElementOrder`'s `finite_finnat`, `Probability/FiniteCylinders`'
-`finite_finnat` and `Algebra/PrimeCyclic`'s `finite_finnat_p`, and
-globally as `Algebra/CauchyTuples`' `finite_finnat_tuple`, so whether a
-file has the instance depends on whether it happens to import
-`CauchyTuples`. S13-15 needs it in `Learning/`. Fix, one batch: one
-global instance `finite_finnat` in `Combinatorics/FiniteType`, which
-then imports `Hierarchy/FinNat`; delete the four copies; statements
-unchanged.
-
 S13-15, found by the review of section 13 (2026-11-01):
 `Learning/UCBCounts`' `measurable_at_level` (`x ↦ h (f x) x` is
 measurable for a bounded `f : X -> nat` with measurable levels and
 measurable `h v`) is `Measure/MeasurableSelect`'s `measurable_select` at
 the finite type `FinNat (S N)`, through `x ↦ (f x; _)`; it is proved again
 in 16 lines by a sum of indicators. Users: `UCBCounts`' `measurable_ucb_arm`
-and `measurable_count`. Fix, one batch, after S4-19: derive
+and `measurable_count`. Fix, one batch: derive
 `measurable_at_level` from `measurable_select`, the levels of
 `(f x; _)` being those of `f` since `_ < _` is a proposition; statement
 unchanged.
