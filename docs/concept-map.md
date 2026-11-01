@@ -799,7 +799,7 @@ Future work. Each node is split into sub-nodes before work starts.
 | Recurrences (b): linear recurrences over a commutative ring; solutions closed under linear combinations, fixed by their first `d` values; `rⁿ` a solution iff `r` a root of the characteristic polynomial | present | Quince `Complexity/LinearRecurrence`, with `ringhom_sum_range` in `Algebra/RingHom`; original, following Lehman et al. (2018), Theorem 22.3.1, p. 1004, and 22.3.2, p. 1006; needs section 9's polynomials; split 2026-10-30; [hint](hints/18-complexity.md) |
 | Recurrences (c1): the Akra-Bazzi exponent: for `k ≥ 1`, `aᵢ > 0`, `bᵢ ∈ (0, 1)`, `p ↦ Σ aᵢ bᵢ^p` continuous and strictly decreasing, and the `p` with `Σ aᵢ bᵢ^p = 1` exists and is unique (a contractible type) | present | Quince `Complexity/AkraBazziExponent`, with `ln_lt_0` in `Analysis/Ln`; original, following Leighton, "Notes on better master theorems" (1996), Theorem 1, p. 2; needs section 5's intermediate value theorem; split from (c) 2026-10-30; [hint](hints/18-complexity.md) |
 | Recurrences (c2): Leighton's Lemma 1: for `g` of polynomial growth, `x^p ∫_{bᵢx}^x g(u) / u^(p+1) du` between constant multiples of `g x` | present | Quince `Complexity/LeightonLemma`; original, following Leighton (1996), Lemma 1, p. 3; the integral's existence a hypothesis; needs (c1), section 5's integration; split from (c) 2026-10-30; [hint](hints/18-complexity.md) |
-| Recurrences (c3): Akra-Bazzi over the reals, Leighton's Theorem 1: `T(x) = Θ(x^p (1 + ∫₁ˣ g(u) / u^(p+1) du))` | present | Quince `Complexity/AkraBazzi`: the bounds for every `x ≥ 1`, and `Θ` along the naturals; original, following Leighton (1996), Theorem 1, pp. 2-4; needs (c1), (c2), (a1)'s asymptotic notation; split from (c) 2026-10-30; [hint](hints/18-complexity.md) |
+| Recurrences (c3): Akra-Bazzi over the reals, Leighton's Theorem 1: `T(x) = Θ(x^p (1 + ∫₁ˣ g(u) / u^(p+1) du))` | present | Quince `Complexity/AkraBazzi` (`ab_bound`, `G`), `AkraBazziTheorem1`: the bounds for every `x ≥ 1`, and `Θ` along the naturals, as (c4a) with `h = 0`, `φ = 0`; original, following Leighton (1996), Theorem 1, pp. 2-4; needs (c1), (c2), (a1)'s asymptotic notation; split from (c) 2026-10-30; [hint](hints/18-complexity.md) |
 | Recurrences (c4a): Leighton's Lemma 2 and Theorem 2 from conditions on `x₀`: `T x = Σ aᵢ T(bᵢ x + hᵢ(x)) + g x` past `x₀`, arguments in `[β x, β' x]`, a correction `φ ∈ [0, 1/2]` meeting corrected 4(a), 4(b): `T = Θ(x^p (1 + G x))` | present | Quince `Complexity/AkraBazziPerturbed`; original, following Leighton (1996), Lemma 2 and Theorem 2, pp. 5-7; needs (c3); split from (c4) 2026-10-30; [hint](hints/18-complexity.md) |
 | Recurrences (c4b1): Leighton's correction `φ = 1 / ln^(ε/2) x`: for `β < bᵢ < β'` and `\|hᵢ(x)\| ≤ x / ln^(1+ε) x`, past an explicit `X` the arguments lie in `[β x, β' x]`, `0 ≤ φ ≤ 1/2`, and (c4a)'s two conditions hold (the notes' footnote 2) | present | Quince `Complexity/AkraBazziCorrection`; original, following Leighton (1996), conditions 4(a)-(d), p. 5; needs (c4a), section 5's `Rpower`, `ln`; split from (c4b) 2026-10-30; [hint](hints/18-complexity.md) |
 | Recurrences (c4b2): Leighton's Theorem 2 as stated: `T` `Θ(1)` on `[1, x₀]`, the arguments in `[1, x - 1]` past `x₀`, `\|hᵢ(x)\| ≤ x / ln^(1+ε) x` and condition 3 give `T = Θ(x^p (1 + G x))` | present | Quince `Complexity/AkraBazziTheorem2`; original, following Leighton (1996), Theorem 2, pp. 5-6; needs (c4b1); split from (c4b) 2026-10-30; [hint](hints/18-complexity.md) |
@@ -1037,27 +1037,6 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S18-5** (third review of section 18, 2026-10-31): Leighton's
-  Theorem 1 is proved twice. `Complexity/AkraBazzi`'s sections 3 to 5
-  (`step_range`, `ab_bound_shift`, `lower_step`, `upper_step`,
-  `lower_all`, `upper_all`, `akra_bazzi_bounds`, `akra_bazzi_theta`,
-  about 240 lines) run the same induction as
-  `Complexity/AkraBazziPerturbed` (`perturbed_range`, `perturbed_shift`,
-  `perturbed_lower_step` to `perturbed_upper_all`,
-  `akra_bazzi_perturbed_bounds`, `akra_bazzi_perturbed_theta`), whose
-  case `h i := 0`, `φ := 0` it is. No file uses `akra_bazzi_bounds` or
-  `akra_bazzi_theta`; `AkraBazziTheorem2` and `AkraBazziNat` build on
-  the perturbed theorem. Fixing it removes the copy and brings
-  `AkraBazzi` (402 lines) under the 250-line guideline. Fix (one batch):
-  keep `AkraBazzi`'s sections 1 and 2 and `below_some_level`; prove the
-  two Theorem 1 statements, unchanged, in a new file after
-  `AkraBazziPerturbed`, as its instance with `h i := 0`, `φ := 0`,
-  `x₁ := 1`, `β := 1 / x₀` and `β' := 1 - 1 / x₀`. Theorem 1's
-  hypotheses `1 ≤ b i x₀` and `1 ≤ (1 - b i) x₀` give `β ≤ b i ≤ β'`,
-  `x₁ ≤ β x₀` and `1 ≤ (1 - β') x₀`, and with `k ≥ 1` (from
-  `ab_sum k a b p = 1`) they give `2 ≤ x₀`, so `β ≤ β'`;
-  `poly_growth` gives condition 3; and the two conditions on `φ` hold
-  with equality by `Rpower_mult`. Then update row (c3)'s Sources cell.
 - **S18-6** (third review of section 18, 2026-10-31):
   `Complexity/DecisionTree.fin_argmax_nat` and `finite_argmax_nat`
   repeat, step for step, `Analysis/FiniteArgmax.fin_argmax` and

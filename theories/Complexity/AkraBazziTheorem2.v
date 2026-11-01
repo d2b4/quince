@@ -27,7 +27,7 @@
     in the rendered pages. Condition 1 refers to Section 2, whose [x₀]
     makes [T] well defined; for Equation 2 that is the hypothesis that
     every argument lies in [[1, x - 1]] past [x₀], which for [h i = 0]
-    is [Complexity/AkraBazzi]'s [b i x₀ ≥ 1] and [(1 - b i) x₀ ≥ 1].
+    is [Complexity/AkraBazziTheorem1]'s [b i x₀ ≥ 1] and [(1 - b i) x₀ ≥ 1].
     Condition 4 is not a hypothesis: the notes choose [x₀] large enough
     for it, and here [Complexity/AkraBazziCorrection] finds such a
     threshold. Here [log] is [ln]; condition 3 is needed for [x > x₀]

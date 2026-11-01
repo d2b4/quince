@@ -488,6 +488,16 @@ with `AkraBazzi`'s facts about `G` moved to a section of their own
 (`ab_G_nonneg`, `ab_G_split`, `ab_G_le`, `ab_bound_base` take
 `p g G hg0 hint hG`, `ab_G_split` without `hg0`) and
 `below_some_level` lifted out with a lower bound `l` in place of `1`.
+
+**S18-5 fixed** on 2026-10-31: (c3)'s own induction in `AkraBazzi` was
+(c4a)'s with `h = 0`, `φ = 0`, so `akra_bazzi_bounds` and
+`akra_bazzi_theta` moved to `Complexity/AkraBazziTheorem1` as instances
+of `akra_bazzi_perturbed_bounds` and `_theta`, with `x₁ = 1`,
+`β = 1 / x₀` and `β' = 1 - 1 / x₀` (`b i x₀ ≥ 1` and `(1 - b i) x₀ ≥ 1`
+are `β ≤ b i ≤ β'`); `AkraBazzi` keeps `ab_bound`, `G`,
+`below_some_level` and `ab_sum_scale`. `b i < 1` dropped out as a
+hypothesis. Passing named section lemmas as the side conditions lets
+the theorem and its corollary share them in one `exact` each.
 Two flaws in the notes' proof shape the statement. Their 4(a) bounds
 `(bᵢ x + hᵢ x)^p` below by `bᵢ^p x^p (1 - 1/(bᵢ log^(1+ε) x))^p`,
 true for `p ≥ 0` only (for `p < 0` the minimum is at `1 + ...`). And

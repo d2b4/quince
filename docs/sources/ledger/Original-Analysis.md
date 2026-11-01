@@ -156,7 +156,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Complexity/LinearRecurrence.v` | original; statements after Lehman, Leighton and Meyer (2018) [86] |
 | `theories/Complexity/AkraBazziExponent.v` | original; statement after Leighton (1996) [87] |
 | `theories/Complexity/LeightonLemma.v` | original; statement and proof plan after Leighton (1996) [88] |
-| `theories/Complexity/AkraBazzi.v` | original; statement and proof plan after Leighton (1996) [89] |
+| `theories/Complexity/AkraBazzi.v` | original; the bound and the integral of Leighton (1996) [89] (Theorem 1 itself in `AkraBazziTheorem1.v` since 2026-10-31) |
+| `theories/Complexity/AkraBazziTheorem1.v` | original; statement after Leighton (1996) [89]; until 2026-10-31 proved in `AkraBazzi.v` (S18-5) |
 | `theories/Complexity/AkraBazziPerturbed.v` | original; statement and proof plan after Leighton (1996) [90] |
 | `theories/Complexity/AkraBazziCorrection.v` | original; statement after Leighton (1996) [91] |
 | `theories/Complexity/AkraBazziTheorem2.v` | original; statement after Leighton (1996) [92] |
