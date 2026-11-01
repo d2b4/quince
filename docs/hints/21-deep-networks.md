@@ -1294,13 +1294,29 @@ on `h_m(t+1) - h_m(t)`, which `iter_ln_prod_step`'s argument (each
 level grows by at most `1/∏_{r<k} ln∘ʳ x`) adapts to products from
 `r = k ≥ 1`.
 
+**Landed (c3d2a)** 2026-11-01: `Analysis/IteratedLogRecip`. The
+product `∏_{r=k}^{m-1} log∘ʳ t` of eq. 81 is `iter_ln_seg k (m - k) t`
+(factors `ln∘ᵏ⁺ʲ`, `j < n`); `iter_ln_prod_seg` joins it to
+`iter_ln_prod k`. `iter_ln_seg_recip_abs` is eq. 85's scalar bound,
+stated at `n + 1` factors as `(n+1)/(iter_ln_prod (k + S n) x ·
+ln∘ᵏ⁺ⁿ x)`, and `iter_ln_seg_bound_series` bounds its partial sums
+along `a + t + 1` by `(n+1)/ln∘ᵏ⁺ⁿ a`. The proof uses
+`1 - A/B ≤ ln B - ln A`, not the telescoping of `iter_ln_prod_step`,
+and needs no `k ≥ 1`. For (c3d2b), `ψ_m` (eq. 91): each term's product
+`∏_{r=k}^{l-1}`, `k ≤ m - 1 < l`, has `ln∘ᵐ⁻¹ t` as a factor, so
+`iter_ln_seg_recip_le_factor` bounds the exponent by
+`M maxₙ ‖xₙ‖ C_h / log∘ᵐ⁻¹ t` in absolute value. That gives eq. 92's
+lower bound, but the upper bound `ψ_m ≤ 1` needs the exponent's sign,
+which the paper does not justify on p. 33; check whether eq. 90 needs
+it before stating it, and otherwise prove `ψ_m ≤ exp(C/log∘ᵐ⁻¹ t)`.
+
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),
 Theorem 3 and eq. 4 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's
 genericity (p. 15, rendered), Lemma 10 (p. 17, text), A.1-A.2 with
 eqs. 21-36 (pp. 16-18, rendered), A.5's opening with eqs. 39-42
 (pp. 20-21, rendered), Appendix C's opening, eqs. 59-67 and Theorem 13
-(pp. 26-28, text; pp. 26-28 rendered), C.2 with Lemmas 14-16 (pp. 28-29, rendered), C.3's proof of
+(pp. 26-28, text; pp. 26-28 rendered), C.2 with Lemmas 14-16 (pp. 28-29, rendered), eqs. 79-87 and 90-93 (pp. 31, 33, rendered), C.3's proof of
 Lemma 16 (p. 30, rendered), C.4-C.5 with Lemmas 17-18 (pp. 38-42,
 rendered), C.6
 (pp. 42-43, rendered); the statements
