@@ -1885,7 +1885,9 @@ the concrete sequences and Theorem 6.3. `Logic/` cannot import
 `NumberTheory/InfinitePrimes` (`prime_gt`), but every step of its proof
 is in `Combinatorics/`: `exists_prime_divisor` (`NatComposite`),
 `Factorial`, and `nat_divides_add_r`; only `prime_not_divides_one`
-(`NumberTheory/PrimeDivides`) is above, and it is two lines.
+(`NumberTheory/PrimeDivides`) is above, and it is two lines. (Since
+2026-11-01 it and `prime_divides_prime` are in
+`Combinatorics/PrimeDividesPrime`, fixing S10-9.)
 
 **Landed** (2026-10-31): (e4e4a), as `Logic/MinskyFractran`
 (`mf_regs`, `mf_enc`, `mf_instr`, `mf_code`, `fr_regular_mf_code`,

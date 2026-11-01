@@ -7,7 +7,8 @@
 
     Original (Euclid, Elements IX.20, in the factorial form), with Rocq
     Stdlib ZArith.Znumtheory ([prime]) for the vocabulary only, over
-    Combinatorics/NatDivision ([exists_prime_divisor]) and
+    Combinatorics/NatDivision ([exists_prime_divisor]),
+    Combinatorics/PrimeDividesPrime ([prime_not_divides_one]) and
     Combinatorics/Factorial
     ([nat_divides_factorial_factor]). It sat in [NumberTheory/] until
     2026-10-31 and moved here so that [Logic/] can import it.
@@ -18,12 +19,12 @@
     3. An increasing sequence of primes
 
     Layer: Combinatorics.
-    Dependencies: NatDivision, NatDivides, Factorial; HoTT Basics, Types, Spaces.Nat.
+    Dependencies: NatDivision, NatDivides, PrimeDividesPrime, Factorial; HoTT Basics, Types, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core.
-From Quince.Combinatorics Require Import NatDivision NatDivides.
+From Quince.Combinatorics Require Import NatDivision NatDivides PrimeDividesPrime.
 From Quince.Combinatorics Require Import Factorial.
 
 Local Open Scope nat_scope.
@@ -39,8 +40,8 @@ Definition prime_gt (n : nat) : {p : Prime & n < p}.
 Proof.
   destruct (exists_prime_divisor (factorial n + 1) (one_lt_factorial_add_one n)) as [p d].
   exists p. destruct (dec (n < p)) as [l | nl]; [exact l |].
-  apply Empty_rec, (lt_irrefl 1), (lt_lt_leq_trans (gt_one_isprime (n := p))).
-  refine (leq_divides _ _ _ (nat_divides_add_r _ (factorial n) 1 _ d)).
+  apply Empty_rec, (prime_not_divides_one p).
+  refine (nat_divides_add_r _ (factorial n) 1 _ d).
   exact (nat_divides_factorial_factor p n _ (fst leq_iff_not_gt nl)).
 Defined. (* data: its value is computed with *)
 

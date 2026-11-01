@@ -30,27 +30,22 @@
 
     Layer: Logic.
     Dependencies: Hierarchy List, Update; Combinatorics GraphPaths,
-    NatDivides, NatDivModLaws, NatPrime; Logic Minsky, MinskySelfLoop, Fractran; HoTT Basics, Types,
+    NatDivides, NatDivModLaws, NatPrime, PrimeDividesPrime; Logic
+    Minsky, MinskySelfLoop, Fractran; HoTT Basics, Types,
     Types.Option, Truncations.Core, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Types.Option Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List Update.
-From Quince.Combinatorics Require Import GraphPaths NatDivides NatDivModLaws NatPrime.
+From Quince.Combinatorics Require Import GraphPaths NatDivides NatDivModLaws NatPrime
+  PrimeDividesPrime.
 From Quince.Logic Require Import Minsky MinskySelfLoop Fractran.
 
 Local Open Scope nat_scope.
 Local Open Scope list_scope.
 
 (** * 1. Prime factors *)
-
-(** A prime that divides a prime is that prime. *)
-Lemma mf_prime_divides_prime (r s : Prime) (d : (r | s)) : nat_of_prime r = s.
-Proof.
-  destruct (isprime (n := s) r d) as [e | e]; [| exact e].
-  elim (lt_irrefl 1 (transport (fun m => 1 < m) e gt_one_isprime)).
-Qed.
 
 (** A prime that divides a power of a prime is that prime. *)
 Lemma mf_prime_divides_pow (r s : Prime) (e : nat) (d : (r | nat_pow s e))
@@ -59,7 +54,7 @@ Proof.
   induction e as [| e IH].
   - elim (lt_irrefl 1 (lt_lt_leq_trans gt_one_isprime (leq_divides _ _ _ d))).
   - destruct (nat_divides_prime_l r s (nat_pow s e) d) as [d' | d'];
-      [exact (mf_prime_divides_prime r s d') | exact (IH d')].
+      [exact (prime_divides_prime r s d') | exact (IH d')].
 Qed.
 
 Lemma mf_mul_pos (a b : nat) (ha : 0 < a) (hb : 0 < b) : 0 < a * b.
@@ -240,7 +235,7 @@ Section Simulation.
     intro d. unfold mf_enc in d; cbn in d.
     destruct (nat_divides_prime_l (p k) _ _ d) as [d' | d']; [exact (ha d') |].
     destruct (nat_divides_prime_l (p k) _ _ d') as [d'' | d''].
-    - exact (ni (hp _ _ (mf_prime_divides_prime (p k) (p i) d''))).
+    - exact (ni (hp _ _ (prime_divides_prime (p k) (p i) d''))).
     - exact (mf_p_regs k v d'').
   Qed.
 
@@ -250,7 +245,7 @@ Section Simulation.
     (nsl : forall α, ι <> mm_dec α k) (v : nat -> nat)
     : fr_stop (mf_instr p q k ι) (enc (i, v)).
   Proof.
-    pose (nk := fun (s : Prime) (d : (p k | s)) => mf_prime_divides_prime (p k) s d).
+    pose (nk := fun (s : Prime) (d : (p k | s)) => prime_divides_prime (p k) s d).
     assert (hS : ~ (p k | p (S k))) by exact (fun d => neq_nat_succ' k (hp _ _ (nk _ d))).
     assert (hQ : forall α, ~ (p k | q α)) by exact (fun α d => hpq k α (nk _ d)).
     assert (den : forall a b, ~ (p k | a) -> ~ (p k * b | a)).
@@ -278,7 +273,7 @@ Section Simulation.
         pose proof (isinj_nat_mul_l _ (lt_zero_prime (p i)) _ _ d) as d'.
         destruct (nat_divides_prime_l (q α) _ _ ((k; d') : (q α | p (S i) * regs v)))
           as [d'' | d''].
-        * exact (hpq _ _ (mf_prime_divides_prime (q α) (p (S i)) d'')^).
+        * exact (hpq _ _ (prime_divides_prime (q α) (p (S i)) d'')^).
         * pose proof (mf_q_regs α v d'') as w. rewrite z in w. exact (not_lt_zero_r _ w).
       + left. rewrite (mf_regs_pred α x v l z), (mf_swap (p i) (q α)).
         rewrite <- (nat_mul_assoc (p i) (q α)). cbn [fst snd].

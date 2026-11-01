@@ -20,14 +20,15 @@
     Layer: NumberTheory.
     Dependencies: Eisenstein, FloorSum, GaussFold, Legendre,
     LegendreEuler, IntDivides, PrimeDivides, IntMod; Algebra
-    IdealGenerated, CRingTactic; Numbers Nat, Int, IntAbs; Hierarchy
+    IdealGenerated, CRingTactic; Combinatorics PrimeDividesPrime;
+    Numbers Nat, Int, IntAbs; Hierarchy
     Operations, Notations, Monoid, Ring, Power; HoTT Basics, Types,
     Spaces.Nat, Spaces.Int.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Spaces.Nat.Core Spaces.Int.
-From Quince.Combinatorics Require Import NatDivision.
+From Quince.Combinatorics Require Import NatDivision PrimeDividesPrime.
 From Quince.Hierarchy Require Import Operations Notations Monoid Ring Power.
 From Quince.Numbers Require Import Nat Int IntAbs.
 From Quince.Algebra Require Import IdealGenerated CRingTactic.
