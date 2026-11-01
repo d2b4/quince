@@ -2211,6 +2211,32 @@ after translating `form pa_sig` into `nform` by pushing negation
 inward; `∀`-elimination at a closed term `t` goes through
 `pw_lem_term` at `num (tval t)`.
 
+**Split** (2026-10-31): (f5b) into (f5b1), the translation and the
+derived rules, and (f5b2), the induction on `nd` (section 2.6, pp.
+20-21: Theorem 11 and Definition 19).
+
+**Landed** (2026-10-31): (f5b1), as `Logic/PAOmegaRules` (`ntr`,
+`ntr_fsubst`, `tval_num`, `nfalse_neq`, `fin_ht`, `fin_ht_le`,
+`fin_ht_lt`, `lem_ht_fin`, `pw_up`, `seq_incl_absorb`, `pw_ax`,
+`pw_or_elim`, `pw_mp`, `pw_all_elim`, `pw_ex_term`, `pw_ex_elim`,
+`pw_peirce`). `ntr` sends `⊥` to `0 ≠ 0` and `φ → ψ` to
+`nor (nneg (ntr φ)) (ntr ψ)`. Every rule takes a sequent `Δ` that
+holds its conclusion and premises on `Δ` plus one formula, so (f5b2)
+can state the embedding as: for every closing `σ` and every `Δ`
+holding `ntr φ[σ]` and the negations `nneg (ntr ψ[σ])` of the
+hypotheses, `pw ρ (fin_ht h) Δ`, with `ρ`, `h` chosen before `σ`
+(a `{ρ & {h & ...}}` by induction on `nd`); the heights stay finite.
+A rule's argument whose type `pw_and`'s unifier must unfold shows
+`nneg` as a raw `fix`, after which `rewrite nneg_nneg` finds nothing:
+give `pw_and` its two formulas explicitly, and move along
+`nneg_nneg` with `transport`. For (f5b2): `∀`-elimination rewrites
+`ntr (finst φ t)[σ]` to `nsubst A (inst_sub (subst t σ))` with
+`A = nsubst (ntr φ) (lift_sub 1 σ)` by `ntr_fsubst`, `nsubst_nsubst`
+and `nsubst_ext`; the hypotheses of `ctx_shift Γ` under `σ` extended
+by `num k` are those of `Γ` under `σ` (`subst_lift_inst`);
+`∧`-elimination is `pw_inv_andl` then `seq_incl_absorb`; `⊥`-elimination
+is `pw_inv_false` with `nfalse_neq`.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
