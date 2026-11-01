@@ -411,6 +411,21 @@ not `/ pow 2 m`), `sign_space`, `expect_sign_succ`, `cosh_le_exp`
 vectors `± a_i`, `r ≥ 0`, with `ln (2N)`) and `sign_max_abs` as below.
 (b2) and (b3) remain; the shapes below say `sign`, read `rsign`.
 
+**Landed (b2a), 2026-10-31.** Step 3 of the route below:
+`Probability/FiniteCylinders` (`IsFiniteCylinder`, a π-system
+generating `measurable_seq`; `sel_prod_involution`),
+`Probability/SampleExchange` (`law_permuted`, `expectation_permuted`
+for any involution of the first `N0` places fixing the rest) and
+`Probability/SampleSwap` (`swap_halves`, the hint's `flip`, renamed
+because `Algebra/FreeGroupWords` declares `flip`; and `exchange`, for
+any measurable `G`, no bound needed). All need `HasTrChoice 0 nat`:
+`measure_unique_pi` reads the generated σ-algebra one universe above
+the one `integral_agree` asks for, and `measure_unique_choice` does
+not. (b2b), steps 2 and the sign average of `ghost_dev`, remains; the
+freezing lemma (`Probability/Freezing`) freezes one real variable, not
+a block of `m` points, so step 2 needs a block form of it or the
+product route.
+
 **Statements.** Shalev-Shwartz and Ben-David (2014), authors' online
 copy:
 
