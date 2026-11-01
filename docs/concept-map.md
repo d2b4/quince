@@ -792,7 +792,7 @@ Future work. Each node is split into sub-nodes before work starts.
 | --- | --- | --- |
 | Asymptotic notation (a): `O`, `Ω`, `Θ` and `o` for `nat -> R` over `eventually`: a preorder; closure under multiples, sums, products, maxima and inner composition; `o` gives `O` and excludes `Ω`; the `nat -> nat` form with a `nat` constant; `o` as a limit | present | Quince `Complexity/Asymptotic`, `AsymptoticSmall`; original, following Lehman et al. (2018), 14.7; split 2026-10-30; [hint](hints/18-complexity.md) |
 | Asymptotic notation (b): logarithms below powers below exponentials; polynomial bounds closed under composition | present | Quince `Complexity/GrowthScale`, `PolyBound`, with `big_o_little_o_trans`, `little_o_big_o_trans`, `little_o_scal` in `AsymptoticSmall`; original, following Lehman et al. (2018), Lemmas 14.7.2-14.7.3, Cor. 14.7.4, Balbach, AFP `Cook_Levin`, 2.1.4; needs (a), section 5's `power`, `ln`, `exp_ge_pow`; split 2026-10-30; [hint](hints/18-complexity.md) |
-| Recurrences (a1): `T (S n) = a T (S n / b) + g (S n)` with the floor: base-`b` digits `L`, `b^(L-1) ≤ n < b^L`; `T n = a^L T 0 + Σ_{j<L} a^j g (n / b^j)`; `a^L = Θ(n^(log_b a))` | present | Quince `Complexity/DivideConquer`; original, following Lehman et al., *Mathematics for Computer Science* (2018), Theorem 22.4.2, p. 1015; needs the two rows above, section 5's `power`, `ln`; split 2026-10-30; [hint](hints/18-complexity.md) |
+| Recurrences (a1): `T (S n) = a T (S n / b) + g (S n)` with the floor: base-`b` digits `L`, `b^(L-1) ≤ n < b^L`; `T n = a^L T 0 + Σ_{j<L} a^j g (n / b^j)`; `a^L = Θ(n^(log_b a))` | present | Quince `Combinatorics/DigitCount`, `Complexity/DivideConquer`; original, following Lehman et al., *Mathematics for Computer Science* (2018), Theorem 22.4.2, p. 1015; needs the two rows above, section 5's `power`, `ln`; split 2026-10-30; [hint](hints/18-complexity.md) |
 | Recurrences (a2): the master theorem's case 3, `g = Ω(n^(log_b a + ε))` with `a g(n/b) ≤ c g(n)` eventually gives `T = Θ(g)` | present | Quince `Complexity/MasterTheorem`; original, following Lehman et al. (2018), Theorem 22.4.2, p. 1015; needs (a1); split 2026-10-30; [hint](hints/18-complexity.md) |
 | Recurrences (a3a): the master theorem's case 1, `g = O(n^(log_b a - ε))` with `ε > 0` gives `T = Θ(n^(log_b a))` | present | Quince `Complexity/MasterCase1`; original, following Lehman et al. (2018), Theorem 22.4.2, p. 1015; needs (a1); split 2026-10-30; [hint](hints/18-complexity.md) |
 | Recurrences (a3b): the master theorem's case 2, `g = Θ(n^(log_b a) log^k n)` gives `T = Θ(n^(log_b a) log^(k+1) n)`, for a natural `k` | present | Quince `Complexity/MasterCase2`; original, following Lehman et al. (2018), Theorem 22.4.2, p. 1015; needs (a1); split 2026-10-30; [hint](hints/18-complexity.md) |
@@ -1037,16 +1037,4 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S18-7** (third review of section 18, 2026-10-31):
-  `Complexity/DivideConquer` (307 lines, over the 250-line guideline)
-  holds two subjects: section 1, base-`b` digit counts (`digits_fuel`,
-  `digits`, `digits_fuel_enough`, `digits_div`, `digits_pow_bounds`,
-  `digits_lt_pow`, `digits_lt`, `digits_pow_lt`, about 100 lines), is
-  arithmetic in `nat` alone, and sections 2 and 3 are the recurrence
-  and its first term over `R`. `MasterCase1` and `MasterCase2` use the
-  digit counts. In `Complexity/` they are out of reach of
-  `Combinatorics/`, `Numbers/` and `Logic/`, whose `BaseDigits`,
-  `DigitShift` and `DioIterate` work with base-`b` expansions. Fix (one
-  batch): move section 1 to a new `Combinatorics/` file (it needs only
-  `NatDivMod`, `NatDivModLaws` and the kernel's `nat`), import it where
-  `digits` is used, and name the file in row (a1).
+None open.

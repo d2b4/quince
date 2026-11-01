@@ -379,7 +379,8 @@ read. The statements typechecked at `05b6a89`.
 `digits_pow_bounds` stated for `n.+1` with `L - 1` written as
 `digits b (n.+1 / b)`, `master_unfold`, `crit_exp`,
 `pow_digits_exp` (`a^L = n^e exp (s ln a)` with `s ∈ [0, 1]`) and
-`pow_digits_theta`; since S18-3, `INR_nat_pow` is in
+`pow_digits_theta`; since S18-7 (2026-10-31) the digit counts are in
+`Combinatorics/DigitCount`; since S18-3, `INR_nat_pow` is in
 `Reals/Archimedean` and `nat_div_lt_self` (`n / b < n`) in
 `Combinatorics/NatDivModLaws`. The
 kernel's `Spaces.Nat.Division` is above the kernel line: import

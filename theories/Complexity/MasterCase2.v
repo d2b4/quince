@@ -30,13 +30,13 @@
     Topology FilterConstructions; Analysis Exp, Ln, RealPower; Numbers
     Linarith; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
     MinMax, Archimedean, Pow; Hierarchy Operations, Notations,
-    RangeSum; Combinatorics NatDivMod, NatDivModLaws; HoTT Basics,
+    RangeSum; Combinatorics NatDivMod, NatDivModLaws, DigitCount; HoTT Basics,
     Types, Truncations, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Combinatorics Require Import NatDivMod NatDivModLaws.
+From Quince.Combinatorics Require Import NatDivMod NatDivModLaws DigitCount.
 From Quince.Hierarchy Require Import Operations Notations RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs MinMax Archimedean Pow.
 From Quince.Numbers Require Import Linarith.
