@@ -2178,6 +2178,19 @@ heights `ω^β` and `ω^γ` from the induction and needs `ω^β + ω^γ` and
 `ω^γ + ω^β` below `ω^α`, which `cnf_omega_pow_add_lt` gives for both,
 so `pw_reduce` applies with `δ := ω^α`.
 
+**Landed** (2026-10-31): (f4), as `Logic/PAOmegaCutElim`
+(`pw_elim_step`, `cnf_tower`, `pw_elim`, `pw_cutfree_empty`,
+`pw_consistent`, `pw_no_false_seq`, `pw_zero_ne_one`,
+`pw_no_contradiction`). The step needed no case split on the cut's
+rank: `nrank C < S ρ` gives `nrank C <= ρ` (`leq_pred'`), so every cut
+goes through `pw_reduce`. A cut-free derivation of `nil` is refuted by
+`destruct` after generalizing the sequent to one with no members, since
+`destruct` on `pw 0 α nil` forgets the index. `[]` is not a notation
+here; write `nil`. For (f5): `⊢ ¬A, A` by induction on `nrank A` (or on
+`A`), with heights from the rank as `cnf_fin`; `nd` under a closed
+numeral substitution goes in by induction on the `nd` derivation, the
+cut bound from the ranks of the cut formulas used.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
