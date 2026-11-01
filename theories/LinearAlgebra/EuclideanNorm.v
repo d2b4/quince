@@ -1,7 +1,8 @@
 (** Cauchy-Schwarz and the Euclidean norm over an ordered field. A sum
     of non-negative elements is non-negative and vanishes only when
     every term does (Combinatorics/FiniteSumRing), so [dot v v] is non-negative and vanishes only at
-    [v = 0], and the dot product is an inner product (InnerProduct's
+    [v = 0]; so two vectors with the same products with every vector
+    are equal ([eq_of_dot_all]). The dot product is an inner product (InnerProduct's
     [IsInnerProduct]). Cauchy-Schwarz in squared form,
     [dot u v · dot u v ≤ dot u u · dot v v], is InnerProduct's
     [inner_cauchy_schwarz] at the dot product. Given a
@@ -56,6 +57,19 @@ Section Positivity.
   Proof.
     apply path_forall; intro i.
     exact (square_zero _ (sum_fin_nonneg_zero n _ (fun i => square_nonneg (v i)) e i)).
+  Qed.
+
+  (** Two vectors with the same products with every vector are equal. *)
+  Lemma eq_of_dot_all `{Funext} {n : nat} (u v : fvec (R := F) n)
+    (h : forall z, dot u z = dot v z)
+    : u = v.
+  Proof.
+    assert (e : dot (u - v) (u - v) = 0).
+    { refine (dot_plus_l _ _ _ @ _). rewrite (dot_neg_l v), (h (u - v)).
+      exact (group_inv_r (op := plus) _). }
+    pose proof (dot_self_zero _ e) as z. apply path_forall; intro j.
+    refine (_ @ ap (fun w => w + v j) (ap (fun f => f j) z) @ monoid_unit_l (op := plus) _).
+    change (u j = (u j - v j) + v j). cring_paths.
   Qed.
 
   (** * 2. The dot product as an inner product; Cauchy-Schwarz *)

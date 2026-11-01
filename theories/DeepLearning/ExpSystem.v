@@ -4,11 +4,12 @@
 
       [Σₙ βₙ exp(-⟨xₙ, w̃⟩) xₙ = ŵ]                     (eq. 103)
 
-    and [⟨w̃, z⟩ = 0] for every [z] orthogonal to all the [xₙ]
-    ([InDataSpan], the paper's "for all [z] with [zᵀ X = 0]"). Every
-    combination [Σ aₙ xₙ] meets that condition ([in_span_lin_comb]),
-    and a vector meeting it and orthogonal to every [xₙ] is [0]
-    ([in_span_orth_zero]: take [z] the vector itself).
+    and [⟨w̃, z⟩ = 0] for every [z] orthogonal to all the [xₙ], the
+    paper's "for all [z] with [zᵀ X = 0]": [w̃] lies in the [span] of
+    the points ([OrthogonalProjection.perp_of_span] and
+    [span_of_perp]). Every combination [Σ aₙ xₙ] does
+    ([in_span_lin_comb]), and a vector of the span orthogonal to every
+    [xₙ] is [0] ([OrthogonalProjection.span_orth_zero]).
 
     The solution is unique ([exp_comb_unique]) for positive [β]: if
     [w₁], [w₂] both meet the span condition and give the same left
@@ -34,21 +35,22 @@
 
     Layer: DeepLearning.
     Dependencies: Analysis Exp; LinearAlgebra DotProduct,
-    EuclideanNorm; Combinatorics ListSum, FiniteSum,
-    FiniteSumRing; Algebra
-    Module, FreeModule; Reals Axioms, Derived, Ring, Order,
+    EuclideanNorm, VectorSpace, OrthogonalProjection; Combinatorics
+    ListSum, FiniteSum, FiniteSumRing; Algebra Subgroup, Module, Submodule,
+    FreeModule, FreeModuleRec; Reals Axioms, Derived, Ring, Order,
     Inequalities; Numbers Linarith; Hierarchy FinSets, Operations,
-    Notations; HoTT Basics, Types.
+    Notations; HoTT Basics, Types, Truncations.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import Module FreeModule.
+From Quince.Algebra Require Import Subgroup Module Submodule FreeModule FreeModuleRec.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
-From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
+From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm VectorSpace
+  OrthogonalProjection.
 From Quince.Analysis Require Import Exp.
 
 Local Open Scope hierarchy_scope.
@@ -80,37 +82,15 @@ Section ExpSystem.
 
   (** * 2. The span condition *)
 
-  (** [w] is orthogonal to every [z] orthogonal to all the points: [w]
-      lies in their span. *)
-  Definition InDataSpan (w : fvec (R := R) d) : Type
-    := forall z, (forall i, dot (X i) z = 0) -> dot w z = 0.
-
-  Lemma in_span_lin_comb (a : Fin N -> R) : InDataSpan (lin_comb a).
+  (** [Σₙ aₙ xₙ] is [fvec_rec] of the points at [a]. *)
+  Lemma lin_comb_fvec_rec (a : Fin N -> R) : lin_comb a = fvec_rec N X a.
   Proof.
-    intros z hz. rewrite dot_comm, dot_lin_comb.
-    rewrite (sum_fin_ext N _ (fun _ => 0)).
-    - exact (sum_fin_zero N).
-    - intro i. rewrite dot_comm, hz. ring_paths.
+    apply eq_of_dot_all. intro z. rewrite dot_fvec_rec_l, dot_comm, dot_lin_comb.
+    apply sum_fin_ext. intro i. rewrite dot_comm. reflexivity.
   Qed.
 
-  Lemma in_span_plus (v w : fvec (R := R) d) (hv : InDataSpan v) (hw : InDataSpan w)
-    : InDataSpan (v + w).
-  Proof. intros z hz. rewrite dot_plus_l, (hv z hz), (hw z hz). ring_paths. Qed.
-
-  Lemma in_span_scalar (c : R) (w : fvec (R := R) d) (hw : InDataSpan w)
-    : InDataSpan (scalar c w).
-  Proof. intros z hz. rewrite dot_scalar_l, (hw z hz). ring_paths. Qed.
-
-  Lemma in_span_neg (w : fvec (R := R) d) (hw : InDataSpan w) : InDataSpan (- w).
-  Proof. intros z hz. rewrite dot_neg_l, (hw z hz). ring_paths. Qed.
-
-  Lemma in_span_zero : InDataSpan 0.
-  Proof. intros z hz. exact (dot_zero_l z). Qed.
-
-  Lemma in_span_orth_zero (w : fvec (R := R) d) (hw : InDataSpan w)
-    (ho : forall i, dot (X i) w = 0)
-    : w = 0.
-  Proof. exact (dot_self_zero w (hw w ho)). Qed.
+  Lemma in_span_lin_comb (a : Fin N -> R) : span X (lin_comb a).
+  Proof. rewrite lin_comb_fvec_rec. exact (tr (a; idpath)). Qed.
 
   (** * 3. Uniqueness *)
 
@@ -157,12 +137,12 @@ Section ExpSystem.
   Qed.
 
   Theorem exp_comb_unique (beta : Fin N -> R) (hb : forall i, 0 < beta i)
-    (w1 w2 : fvec (R := R) d) (h1 : InDataSpan w1) (h2 : InDataSpan w2)
+    (w1 w2 : fvec (R := R) d) (h1 : span X w1) (h2 : span X w2)
     (e : exp_comb beta w1 = exp_comb beta w2)
     : w1 = w2.
   Proof.
     set (v := w1 + - w2).
-    assert (hv : InDataSpan v) by exact (in_span_plus _ _ h1 (in_span_neg _ h2)).
+    assert (hv : span X v) by exact (subgroup_op_inv (op := plus) (span X) w1 w2 h1 h2).
     set (t := fun i => beta i * ((exp (- dot (X i) w1) - exp (- dot (X i) w2))
                                    * (dot (X i) w1 - dot (X i) w2))).
     assert (st : sum_fin N t = 0).
@@ -193,7 +173,7 @@ Section ExpSystem.
         rewrite p, bg. ring_paths. }
       pose proof (exp_gap_zero _ _ g) as q. unfold v.
       rewrite dot_plus_r, dot_neg_r, q. ring_paths. }
-    pose proof (in_span_orth_zero v hv ho) as v0.
+    pose proof (span_orth_zero X v hv ho) as v0.
     apply path_forall; intro j. pose proof (ap10 v0 j) as vj.
     change (w1 j + - w2 j = 0) in vj. linarith.
   Qed.
@@ -210,9 +190,4 @@ Example lin_comb_at `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
 Example exp_comb_at `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
   (beta : Fin N -> R) (w : fvec (R := R) d) (j : Fin d)
   : exp_comb X beta w j = sum_fin N (fun i => beta i * exp (- dot (X i) w) * X i j)
-  := idpath.
-
-Example in_data_span_at `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
-  (w : fvec (R := R) d)
-  : InDataSpan X w = forall z, (forall i, dot (X i) z = 0) -> dot w z = 0
   := idpath.

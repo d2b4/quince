@@ -1,6 +1,6 @@
 (** Existence for the exponential system of Lemma 17. For points [xₙ],
     weights [βₙ > 0] and [ŵ = Σ αₙ xₙ] with [αₙ > 0], some [w̃] in the
-    span of the points ([ExpSystem.InDataSpan]) solves
+    [span] of the points solves
 
       [Σₙ βₙ exp(-⟨xₙ, w̃⟩) xₙ = ŵ]                     (eq. 103)
 
@@ -38,9 +38,9 @@
     Layer: DeepLearning.
     Dependencies: DeepLearning ExpSystem, ExpPotential; Topology Space, Metric,
     RealMetric, Compact, InnerNorm, Hilbert, EuclideanCompact, CompactMin; Analysis
-    Exp, Gradient, LineDerivative, Rolle; LinearAlgebra DotProduct, EuclideanNorm;
-    Combinatorics ListSum, FiniteSum, FiniteSumRing; Algebra Module,
-    FreeModule; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
+    Exp, Gradient, LineDerivative, Rolle; LinearAlgebra DotProduct, EuclideanNorm,
+    VectorSpace, OrthogonalProjection; Combinatorics ListSum, FiniteSum,
+    FiniteSumRing; Algebra Subgroup, Module, Submodule, FreeModule; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
     Dist; Numbers Linarith; Hierarchy FinSets, Operations, Notations,
     Orders, OrderedSquares, Subsets; HoTT Basics, Types, Truncations.Core,
     ExcludedMiddle.
@@ -51,9 +51,10 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders OrderedSquares Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import Module FreeModule.
+From Quince.Algebra Require Import Subgroup Module Submodule FreeModule.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
-From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
+From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm VectorSpace
+  OrthogonalProjection.
 From Quince.Analysis Require Import Exp Gradient LineDerivative Rolle.
 From Quince.Topology Require Import Space Metric RealMetric Compact InnerNorm Hilbert
   EuclideanCompact CompactMin.
@@ -84,12 +85,18 @@ Section Existence.
   Lemma continuous_dot_self : IsContinuous (fun w : fvec (R := R) d => dot w w).
   Proof. exact (continuous_of_gradient _ _ (fun w => grad_sq w)). Qed.
 
-  Lemma closed_span : closed (fun w => Build_HProp (InDataSpan X w)).
+  #[local] Existing Instance R_decpaths.
+
+  (** The span is the set of vectors orthogonal to every [z] orthogonal
+      to the points, an intersection of closed sets. *)
+  Lemma closed_span : closed (fun w => Build_HProp (span X w)).
   Proof.
-    exact (closed_forall (inner_dist dot)
-             (fun z w => Build_HProp ((forall i, dot (X i) z = 0) -> dot w z = 0))
-             (fun z => closed_imp (inner_dist dot) (Build_HProp (forall i, dot (X i) z = 0)) _
-                         (closed_level_eq (inner_dist dot) _ (continuous_dot_r z) 0))).
+    refine (closed_iff (inner_dist dot) _ _
+              (closed_forall (inner_dist dot)
+                 (fun z w => Build_HProp ((forall i, dot (X i) z = 0) -> dot w z = 0))
+                 (fun z => closed_imp (inner_dist dot) (Build_HProp (forall i, dot (X i) z = 0)) _
+                             (closed_level_eq (inner_dist dot) _ (continuous_dot_r z) 0)))
+              (fun w => (span_of_perp X w, perp_of_span X w))).
   Qed.
 
   (** A vector with [⟨w, w⟩ ≤ r] lies in the ball of radius [|r| + 1]. *)
@@ -111,7 +118,7 @@ Section Existence.
   Qed.
 
   Lemma compact_span_ball (r : R)
-    : IsCompact (fun w => Build_HProp (InDataSpan X w * (dot w w ≤ r))).
+    : IsCompact (fun w => Build_HProp (span X w * (dot w w ≤ r))).
   Proof.
     apply (snd (heine_borel_euclid d _)). split.
     - exact (closed_and (inner_dist dot) _ _ closed_span
@@ -120,9 +127,9 @@ Section Existence.
   Qed.
 
   Theorem span_quad_lower
-    : merely {c : R & (0 < c) * (forall w, InDataSpan X w -> c * dot w w ≤ data_quad X w)}%type.
+    : merely {c : R & (0 < c) * (forall w, span X w -> c * dot w w ≤ data_quad X w)}%type.
   Proof.
-    set (S := fun w => Build_HProp (InDataSpan X w * (dot w w = 1))).
+    set (S := fun w => Build_HProp (span X w * (dot w w = 1))).
     assert (cS : IsCompact S).
     { apply (snd (heine_borel_euclid d _)). split.
       - exact (closed_and (inner_dist dot) _ _ closed_span
@@ -139,7 +146,7 @@ Section Existence.
       assert (q0 : data_quad X w = 0) by (apply Rle_antisym; [exact k | exact (qn w)]).
       pose proof (sum_fin_nonneg_zero N _ (fun i => Rle_0_sqr _) q0) as z.
       assert (w0 : w = 0)
-        by (apply (in_span_orth_zero X w sw); intro i; exact (square_zero _ (z i))).
+        by (apply (span_orth_zero X w sw); intro i; exact (square_zero _ (z i))).
       rewrite w0, dot_zero_l in w1. exact (Rlt_irrefl _ (Rlt_rewrite_l w1 Rlt_0_1)). }
     pose proof (compact_pos_lower (inner_dist dot) (data_quad X) cq S cS pos) as e.
     strip_truncations. destruct e as [c [hc lc]]. refine (tr (c; (hc, fun w sw => _))).
@@ -158,7 +165,7 @@ Section Existence.
     pose proof (Rlt_Req_neq' _ np) as nz.
     set (v := scalar (/ n) w).
     assert (sv : S v).
-    { split; [exact (in_span_scalar X _ _ sw) |].
+    { split; [exact (submodule_scalar (span X) _ _ sw) |].
       unfold v. rewrite dot_scalar_l, dot_scalar_r, <- sq. field_paths. exact nz. }
     pose proof (lc v sv) as cv.
     assert (qv : data_quad X v = / n * / n * data_quad X w).
@@ -174,7 +181,7 @@ Section Existence.
   (** * 2. Sublevel sets are bounded *)
 
   Theorem pot_sublevel_bounded
-    : merely {r : R & forall w, InDataSpan X w -> exp_pot X alpha beta w ≤ exp_pot X alpha beta 0
+    : merely {r : R & forall w, span X w -> exp_pot X alpha beta w ≤ exp_pot X alpha beta 0
                               -> dot w w ≤ r}.
   Proof.
     pose proof span_quad_lower as e. strip_truncations. destruct e as [c [hc lc]].
@@ -216,15 +223,15 @@ Section Existence.
   (** * 3. The minimum and Lemma 17 *)
 
   Theorem pot_min_exists
-    : merely {m : fvec (R := R) d & InDataSpan X m
-                * (forall w, InDataSpan X w -> exp_pot X alpha beta m ≤ exp_pot X alpha beta w)}%type.
+    : merely {m : fvec (R := R) d & span X m
+                * (forall w, span X w -> exp_pot X alpha beta m ≤ exp_pot X alpha beta w)}%type.
   Proof.
     pose proof pot_sublevel_bounded as e. strip_truncations. destruct e as [r hr].
-    set (K := fun w => Build_HProp (InDataSpan X w * (dot w w ≤ Rabs r))).
+    set (K := fun w => Build_HProp (span X w * (dot w w ≤ Rabs r))).
     assert (cF : IsContinuous (exp_pot X alpha beta))
       by exact (continuous_of_gradient _ _ (exp_pot_gradient X alpha beta)).
     assert (k0 : K 0).
-    { split; [exact (in_span_zero X) |]. rewrite dot_zero_l. exact (Rabs_pos r). }
+    { split; [exact (subgroup_unit (span X)) |]. rewrite dot_zero_l. exact (Rabs_pos r). }
     pose proof (compact_attains_min (inner_dist dot) (exp_pot X alpha beta) cF K
                   (compact_span_ball (Rabs r)) (tr (exist K 0 k0))) as e.
     strip_truncations. destruct e as [m [km lm]].
@@ -235,12 +242,12 @@ Section Existence.
     - pose proof (lm 0 k0) as l0. linarith.
   Qed.
 
-  Theorem pot_min_grad (m : fvec (R := R) d) (hm : InDataSpan X m)
-    (hmin : forall w, InDataSpan X w -> exp_pot X alpha beta m ≤ exp_pot X alpha beta w)
+  Theorem pot_min_grad (m : fvec (R := R) d) (hm : span X m)
+    (hmin : forall w, span X w -> exp_pot X alpha beta m ≤ exp_pot X alpha beta w)
     : exp_pot_grad X alpha beta m = 0.
   Proof.
     set (g := exp_pot_grad X alpha beta m).
-    assert (sg : InDataSpan X g) by exact (in_span_lin_comb X _).
+    assert (sg : span X g) by exact (in_span_lin_comb X _).
     assert (l0 : line_point m g 0 = m)
       by (apply path_forall; intro j; change (m j + 0 * g j = m j); ring_paths).
     pose proof (line_deriv (exp_pot X alpha beta) m g _ 0
@@ -250,16 +257,17 @@ Section Existence.
     assert (gg : dot g g = 0).
     { refine (deriv_local_min _ 0 _ 1 h Rlt_0_1 (fun y _ => _)).
       change (exp_pot X alpha beta (line_point m g 0) ≤ exp_pot X alpha beta (line_point m g y)).
-      rewrite l0. apply hmin. exact (in_span_plus X _ _ hm (in_span_scalar X _ _ sg)). }
+      rewrite l0. apply hmin.
+      exact (subgroup_op (span X) _ _ hm (submodule_scalar (span X) _ _ sg)). }
     exact (dot_self_zero g gg).
   Qed.
 
   (** Lemma 17: for [ŵ = Σ αₙ xₙ] with every [αₙ > 0], exactly one [w̃]
       in the span of the points solves eq. 103. *)
   Theorem lemma17 (wh : fvec (R := R) d) (hw : wh = lin_comb X alpha)
-    : {w : fvec (R := R) d & InDataSpan X w * (exp_comb X beta w = wh)}%type.
+    : {w : fvec (R := R) d & span X w * (exp_comb X beta w = wh)}%type.
   Proof.
-    assert (hp : IsHProp {w : fvec (R := R) d & InDataSpan X w * (exp_comb X beta w = wh)}%type).
+    assert (hp : IsHProp {w : fvec (R := R) d & span X w * (exp_comb X beta w = wh)}%type).
     { apply hprop_allpath. intros [w1 [s1 e1]] [w2 [s2 e2]].
       apply path_sigma_hprop. exact (exp_comb_unique X beta hb w1 w2 s1 s2 (e1 @ e2^)). }
     refine (Trunc_rec _ pot_min_exists). intros [m [sm hmin]].

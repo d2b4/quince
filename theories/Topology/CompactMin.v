@@ -10,8 +10,9 @@
     The level sets [{f = c}] and [{f ≤ c}] of a continuous function are
     closed ([closed_level_eq], [closed_sublevel]), and closed sets are
     closed under arbitrary intersections ([closed_forall]), binary ones
-    ([closed_and]) and implications from a proposition ([closed_imp]):
-    each point outside has a ball outside.
+    ([closed_and]) and implications from a proposition ([closed_imp]),
+    and a predicate equivalent to a closed one is closed
+    ([closed_iff]): each point outside has a ball outside.
 
     A real function on [fvec n] with a gradient at every point is
     continuous for the Euclidean metric ([continuous_of_gradient]):
@@ -133,6 +134,15 @@ Section CompactMin.
     apply (snd (open_metric_iff d (complement K))). intros x nk.
     pose proof (h x nk) as b. strip_truncations. destruct b as [e [he b]].
     exact (tr (e; (he, fun y q => b y q))).
+  Qed.
+
+  (** A predicate equivalent to a closed one is closed. *)
+  Lemma closed_iff (K L : X -> HProp) (cK : closed K) (h : forall x, K x <-> L x)
+    : closed L.
+  Proof.
+    apply closed_of_ball. intros x nl.
+    pose proof (closed_ball K cK x (fun k => nl (fst (h x) k))) as b. strip_truncations.
+    destruct b as [e [he b]]. exact (tr (e; (he, fun y q l => b y q (snd (h y) l)))).
   Qed.
 
   Lemma closed_level_eq (f : X -> R) (cf : IsContinuous f) (c : R)

@@ -42,8 +42,8 @@
 
     Layer: DeepLearning.
     Dependencies: DeepLearning ExpSystem, QuadSystem; LinearAlgebra
-    DotProduct, VectorSpace, OrthogonalProjection; Algebra Module,
-    FreeModule; Combinatorics ListSum, FiniteSum, FinSubsetEnum; Reals
+    DotProduct, EuclideanNorm, VectorSpace, OrthogonalProjection;
+    Algebra Module, FreeModule; Combinatorics ListSum, FiniteSum, FinSubsetEnum; Reals
     Axioms, Derived, Ring, Order; Numbers Linarith; Hierarchy FinSets,
     Operations, Notations; HoTT Basics, Types, Truncations.Core.
 
@@ -55,7 +55,8 @@ From Quince.Reals Require Import Axioms Derived Ring Order.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Combinatorics Require Import ListSum FiniteSum FinSubsetEnum.
-From Quince.LinearAlgebra Require Import DotProduct VectorSpace OrthogonalProjection.
+From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm VectorSpace
+  OrthogonalProjection.
 From Quince.DeepLearning Require Import ExpSystem QuadSystem.
 
 Local Open Scope hierarchy_scope.
@@ -109,24 +110,24 @@ Section Complement.
   (** [P̄_T x] is the only [p] with [x - p] in the span and [p]
       orthogonal to it. *)
   Lemma cproj_unique (T : Fin N -> Bool) (x p : fvec (R := R) d)
-    (hs : InDataSpan (mask T) (x - p)) (ho : forall i, dot (mask T i) p = 0)
+    (hs : span (mask T) (x - p)) (ho : forall i, dot (mask T i) p = 0)
     : cproj T x = p.
   Proof.
     set (v := cproj T x - p).
-    assert (sv : InDataSpan (mask T) v).
-    { intros z hz. unfold v. rewrite dot_plus_l, dot_neg_l, dot_cproj_l.
-      pose proof (hs z hz) as h1. rewrite dot_plus_l, dot_neg_l in h1.
-      pose proof (in_span_orth_proj (mask T) x z hz) as h2. linarith. }
+    assert (sv : span (mask T) v).
+    { apply span_of_perp. intros z hz. unfold v. rewrite dot_plus_l, dot_neg_l, dot_cproj_l.
+      pose proof (perp_of_span _ _ hs z hz) as h1. rewrite dot_plus_l, dot_neg_l in h1.
+      pose proof (perp_of_span (mask T) _ (orth_proj_span (mask T) x) z hz) as h2. linarith. }
     assert (ov : forall i, dot (mask T i) v = 0).
     { intro i. unfold v. rewrite dot_plus_r, dot_neg_r, mask_cproj, ho. ring_paths. }
-    pose proof (in_span_orth_zero (mask T) v sv ov) as v0.
+    pose proof (span_orth_zero (mask T) v sv ov) as v0.
     apply path_forall; intro j. pose proof (ap10 v0 j) as vj.
     change (cproj T x j + - p j = 0) in vj. linarith.
   Qed.
 
   Lemma in_span_sub_self (T : Fin N -> Bool) (z : fvec (R := R) d)
-    : InDataSpan (mask T) (z - z).
-  Proof. intros w hw. rewrite dot_plus_l, dot_neg_l. ring_paths. Qed.
+    : span (mask T) (z - z).
+  Proof. apply span_of_perp. intros w hw. rewrite dot_plus_l, dot_neg_l. ring_paths. Qed.
 
   (** [P̄_T] fixes the vectors orthogonal to the points of [T]. *)
   Lemma cproj_fix (T : Fin N -> Bool) (z : fvec (R := R) d)
@@ -136,21 +137,22 @@ Section Complement.
 
   (** [P̄_T] kills their span. *)
   Lemma cproj_zero (T : Fin N -> Bool) (z : fvec (R := R) d)
-    (hs : InDataSpan (mask T) z)
+    (hs : span (mask T) z)
     : cproj T z = 0.
   Proof.
     apply cproj_unique.
-    - intros w hw. rewrite dot_plus_l, dot_neg_l, dot_zero_l, (hs w hw). ring_paths.
+    - apply span_of_perp. intros w hw.
+      rewrite dot_plus_l, dot_neg_l, dot_zero_l, (perp_of_span _ _ hs w hw). ring_paths.
     - intro i. exact (dot_zero_r _).
   Qed.
 
   Lemma in_span_of_cproj_zero (T : Fin N -> Bool) (z : fvec (R := R) d)
     (h0 : cproj T z = 0)
-    : InDataSpan (mask T) z.
+    : span (mask T) z.
   Proof.
-    intros w hw. pose proof (ap (fun v => dot v w) h0) as e. cbn beta in e.
+    apply span_of_perp. intros w hw. pose proof (ap (fun v => dot v w) h0) as e. cbn beta in e.
     rewrite dot_cproj_l, dot_zero_l in e.
-    pose proof (in_span_orth_proj (mask T) z w hw). linarith.
+    pose proof (perp_of_span (mask T) _ (orth_proj_span (mask T) z) w hw). linarith.
   Qed.
 
   Lemma cproj_idem (T : Fin N -> Bool) (u : fvec (R := R) d)
@@ -161,9 +163,9 @@ Section Complement.
     : dot (cproj T u) v = dot u (cproj T v).
   Proof.
     assert (h1 : dot (orth_proj (mask T) u) (cproj T v) = 0).
-    { exact (in_span_orth_proj (mask T) u _ (mask_cproj T v)). }
+    { exact (perp_of_span (mask T) _ (orth_proj_span (mask T) u) _ (mask_cproj T v)). }
     assert (h2 : dot (orth_proj (mask T) v) (cproj T u) = 0).
-    { exact (in_span_orth_proj (mask T) v _ (mask_cproj T u)). }
+    { exact (perp_of_span (mask T) _ (orth_proj_span (mask T) v) _ (mask_cproj T u)). }
     unfold cproj in h1, h2 |- *.
     rewrite dot_plus_r, dot_neg_r in h1, h2. rewrite dot_plus_l, dot_neg_l, dot_plus_r, dot_neg_r.
     rewrite (dot_comm (orth_proj (mask T) v) (orth_proj (mask T) u)),
@@ -186,10 +188,10 @@ Section Complement.
   Definition SubIdx (T T' : Fin N -> Bool) : Type := forall i, T i = true -> T' i = true.
 
   Lemma in_span_mask_mono (T T' : Fin N -> Bool) (h : SubIdx T T') (w : fvec (R := R) d)
-    (hw : InDataSpan (mask T) w)
-    : InDataSpan (mask T') w.
+    (hw : span (mask T) w)
+    : span (mask T') w.
   Proof.
-    intros z hz. apply hw. apply mask_orth. intros i e.
+    apply span_of_perp. intros z hz. apply (perp_of_span _ _ hw). apply mask_orth. intros i e.
     rewrite <- (mask_true T' i (h i e)). exact (hz i).
   Qed.
 
@@ -221,15 +223,15 @@ Section Complement.
     { intros i e. unfold TS. rewrite e. reflexivity. }
     (* the projection onto the projected points is orthogonal to [T] *)
     assert (pT : forall i, dot (mask T i) (orth_proj Y v) = 0).
-    { intro i. rewrite dot_comm. apply (in_span_orth_proj Y v). intro j.
+    { intro i. rewrite dot_comm. apply (perp_of_span Y _ (orth_proj_span Y v)). intro j.
       unfold Y. rewrite cproj_self_adj, (cproj_zero T (mask T i)).
       - exact (dot_zero_r _).
-      - intros z hz. exact (hz i). }
+      - exact (span_in (mask T) i). }
     assert (qT : forall i, dot (mask T i) q = 0).
     { intro i. unfold q. rewrite dot_plus_r, dot_neg_r, (pT i). unfold v. rewrite mask_cproj.
       ring_paths. }
     apply cproj_unique.
-    - intros z hz.
+    - apply span_of_perp. intros z hz.
       assert (zT : forall i, dot (mask T i) z = 0).
       { apply mask_orth. intros i e. rewrite <- (mask_true TS i (hT i e)). exact (hz i). }
       assert (zS : forall j, dot (Y j) z = 0).
@@ -237,8 +239,8 @@ Section Complement.
         apply mask_orth. intros i e. rewrite <- (mask_true TS i).
         - exact (hz i).
         - unfold TS. rewrite e. destruct (T i); reflexivity. }
-      pose proof (in_span_orth_proj Y v z zS) as h1.
-      pose proof (in_span_orth_proj (mask T) u z zT) as h2.
+      pose proof (perp_of_span Y _ (orth_proj_span Y v) z zS) as h1.
+      pose proof (perp_of_span (mask T) _ (orth_proj_span (mask T) u) z zT) as h2.
       unfold q, v. rewrite !dot_plus_l, !dot_neg_l, dot_plus_l, dot_neg_l, dot_cproj_l.
       rewrite h1, h2. ring_paths.
     - intro i. destruct (bool_cases (T i)) as [e | e].
@@ -291,10 +293,10 @@ Section Complement.
       (ho : forall i, dot (bproj T T' (mask D i)) z = 0)
       : z = 0.
     Proof.
-      assert (s : InDataSpan (mask T') z).
+      assert (s : span (mask T') z).
       { apply in_span_of_cproj_zero. rewrite <- hz. exact (cproj'_bproj z). }
       assert (f : cproj T z = z) by (rewrite <- hz; exact (cproj_bproj z)).
-      apply (in_span_orth_zero (mask T') z s). apply mask_orth. intros i e.
+      apply (span_orth_zero (mask T') z s). apply mask_orth. intros i e.
       destruct (hD i e) as [a | a].
       - rewrite <- f. exact (cproj_orth T z i a).
       - rewrite <- (mask_true D i a), <- hz, <- bproj_self_adj. exact (ho i).

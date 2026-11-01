@@ -1041,7 +1041,7 @@ in Rocq.
 | Implicit bias (c2b): Theorem 9 for losses whose `-ℓ'` has a tight exponential tail (Assumption 3), with the genericity as hypotheses (split 2026-11-01) | present | Quince `DeepLearning/TailResidual` (`tail_support_pos_le`, `tail_support_neg_le`, `tail_nonsupport_le`, `tail_term_le`, `tail_residual_bounded`, `tail_direction`); original, following Soudry et al., JMLR 2018, Theorem 9, Definition 2, Assumption 3 and eqs. 39-41; [hint](hints/21-deep-networks.md) |
 | Implicit bias (c3a): Lemma 15, a discrete Grönwall bound; Theorem 13's closing step: square-summable increments and `⟨r(t+1) - r(t), r(t)⟩ ≤ κ₁ ‖r‖ + κ₂`, `κ` summable, bound the residual (split 2026-11-01) | present | Quince `Analysis/DiscreteGronwall` (`gronwall_exp`, `discrete_gronwall`), `DeepLearning/ResidualBound` (`residual_sq_le_kappa`, `residual_bounded_kappa`); original, following Soudry et al., JMLR 2018, Appendix C.2 and C.6, Lemma 15; [hint](hints/21-deep-networks.md) |
 | Implicit bias (c3b): Lemma 16, `t^(-ν₁) (log t)^(-ν₂) ⋯ (log∘ᴹ t)^(-ν_{M+1})` summable when the first `ν` not equal to `1` exceeds `1` (split 2026-11-01) | present | Quince `Analysis/IteratedLog` (`iter_ln`, `iter_ln_step_lower`), `IteratedLogSeries` (`iter_ln_series_le`), `IteratedLogTerm` (`iter_log_term`, `iter_log_series`); original, following Soudry et al., JMLR 2018, Appendix C.3, Lemma 16; [hint](hints/21-deep-networks.md) |
-| Implicit bias (c3c1): Lemma 17, for points `xₙ`, `βₙ > 0` and `ŵ = Σ αₙ xₙ` with `αₙ > 0`, a unique `w̃` in their span with `Σ βₙ xₙ exp(-xₙᵀ w̃) = ŵ` (split 2026-11-01) | present | Quince `DeepLearning/ExpSystem` (`InDataSpan`, `exp_comb_unique`), `ExpPotential`, `ExpSystemExists` (`lemma17`), `Topology/CompactMin` (`compact_attains_min`); original, following Soudry et al., JMLR 2018, Appendix C.4, Lemma 17; [hint](hints/21-deep-networks.md) |
+| Implicit bias (c3c1): Lemma 17, for points `xₙ`, `βₙ > 0` and `ŵ = Σ αₙ xₙ` with `αₙ > 0`, a unique `w̃` in their span with `Σ βₙ xₙ exp(-xₙᵀ w̃) = ŵ` (split 2026-11-01) | present | Quince `DeepLearning/ExpSystem` (`in_span_lin_comb`, `exp_comb_unique`), `ExpPotential`, `ExpSystemExists` (`lemma17`), `Topology/CompactMin` (`compact_attains_min`); original, following Soudry et al., JMLR 2018, Appendix C.4, Lemma 17; [hint](hints/21-deep-networks.md) |
 | Implicit bias (c3c2): Lemma 18 for one block: for an orthogonal projection `Q` whose range the `Q xₙ` span (eq. 116) and `βₙ > 0`, a unique `w = Q w` with `Q Σ βₙ ⟨xₙ, w⟩ xₙ = Q r` (split 2026-11-01) | present | Quince `DeepLearning/QuadSystem` (`quad_system` by least squares, `lemma18`, `lemma18_exp`); original, following Soudry et al., JMLR 2018, Appendix C.5, Lemma 18 (pp. 41-42); [hint](hints/21-deep-networks.md) |
 | Implicit bias (c3c3a): the projections `P̄_T` onto the complement of the span of `{xₙ : n ∈ T}`, eq. 61 corrected, the blocks `Q = P̄_T - P̄_{T'}` (eq. 114) with eq. 116's rank condition, so Lemma 18 per block under eq. 113 (split 2026-11-01) | present | Quince `DeepLearning/BlockProjection` (`cproj`, `cproj_step`, `bproj`, `bproj_rank`, `block_lemma18`, `block_constraints`); original, following Soudry et al., JMLR 2018, eqs. 61 and 113-116 (pp. 26, 41); [hint](hints/21-deep-networks.md) |
 | Implicit bias (c3c3b1): the KKT conditions of the hard-margin problem: `α ≥ 0`, zero off `{i : ⟨xᵢ, ŵ⟩ = 1}`, with `ŵ = Σ αᵢ xᵢ`, the dual solutions of eq. 60; Farkas's lemma in conic form (split 2026-11-01) | present | Quince `DeepLearning/MaxMarginKKT` (`max_margin_first_order`, `max_margin_kkt`), `Optimization/ConeFarkas` (`cone_alternative`); original, following Soudry et al., JMLR 2018, eq. 4 and eqs. 59-60 (pp. 4, 26); [hint](hints/21-deep-networks.md) |
@@ -1079,30 +1079,6 @@ None open.
 ## Known defects, in the order the process takes them
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
-
-S11-16, found by the review of section 11 (2026-11-01): the span of a
-family of vectors is defined twice. `LinearAlgebra/VectorSpace` has
-`span vs`, the image of `fvec_rec`, a subgroup, and
-`LinearAlgebra/OrthogonalProjection`'s `orth_proj` lands in it.
-`DeepLearning/ExpSystem` defines `InDataSpan X w`, "orthogonal to every
-vector orthogonal to the points", and re-proves for it the closure
-`span` already has (`in_span_lin_comb`, `in_span_plus`,
-`in_span_scalar`, `in_span_neg`, `in_span_zero`), with
-`in_span_orth_zero`. `DeepLearning/QuadSystem` adds `in_span_orth_proj`
-and `eq_of_dot_all`, a fact of `fvec` alone; `ExpSystemExists`,
-`BlockProjection` (`cproj_unique`, `cproj_zero`,
-`in_span_of_cproj_zero`) and `MaxMarginStep` (`orth_proj_same_perp`)
-are stated with it. No lemma relates the two, though over an ordered
-field with decidable paths they agree: `dot_span_zero` gives one
-direction, and `orth_proj_residual` with `dot_self_zero` the other. So
-no result of rows (c3c1) to (c3c3b3) about the data span can be used
-with section 11's spans, bases or dimension, and (c3c3c), next in map
-order, would add more on the copy. Fix, one batch: prove both
-directions in `OrthogonalProjection` and `eq_of_dot_all` beside
-`dot_self_zero` in `EuclideanNorm`, over the ordered field; delete
-`InDataSpan` and its closure lemmas, and state the DeepLearning lemmas
-with `span X`, keeping their content; update row (c3c1)'s Sources cell,
-which names `InDataSpan`.
 
 S11-17, found by the review of section 11 (2026-11-01): a linear
 combination of the points is written three ways. `fvec_rec k ws c`

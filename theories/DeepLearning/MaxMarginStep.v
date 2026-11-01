@@ -31,8 +31,9 @@
     Layer: DeepLearning.
     Dependencies: DeepLearning MaxMargin, MaxMarginKKT, MaxMarginDual,
     MaxMarginStage, BlockProjection, ExpSystem, QuadSystem,
-    LogisticSeparable; LinearAlgebra DotProduct, OrthogonalProjection;
-    Algebra Module, FreeModule; Combinatorics ListSum, FiniteSum, FinSubsets,
+    LogisticSeparable; LinearAlgebra DotProduct, VectorSpace,
+    OrthogonalProjection; Algebra Subgroup, Module, Submodule,
+    FreeModule; Combinatorics ListSum, FiniteSum, FinSubsets,
     FinSubsetEnum; Reals Axioms, Derived, Ring, Order; Numbers
     Linarith; Hierarchy FinSets, Operations, Notations, Orders; HoTT
     Basics, Types, Spaces.Nat.
@@ -43,9 +44,9 @@ From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
 From Quince.Reals Require Import Axioms Derived Ring Order.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import Module FreeModule.
+From Quince.Algebra Require Import Subgroup Module Submodule FreeModule.
 From Quince.Combinatorics Require Import ListSum FiniteSum FinSubsets FinSubsetEnum.
-From Quince.LinearAlgebra Require Import DotProduct OrthogonalProjection.
+From Quince.LinearAlgebra Require Import DotProduct VectorSpace OrthogonalProjection.
 From Quince.DeepLearning Require Import LogisticSeparable MaxMargin MaxMarginKKT MaxMarginDual
   MaxMarginStage BlockProjection ExpSystem QuadSystem.
 
@@ -67,17 +68,18 @@ Section Step.
     : orth_proj F x = orth_proj G x.
   Proof.
     set (v := orth_proj F x - orth_proj G x).
-    assert (sF : InDataSpan G (orth_proj F x)).
-    { intros z hz. exact (in_span_orth_proj F x z (hGF z hz)). }
-    assert (sv : InDataSpan G v)
-      by exact (in_span_plus G _ _ sF (in_span_neg G _ (in_span_orth_proj G x))).
+    assert (sF : span G (orth_proj F x)).
+    { apply span_of_perp. intros z hz.
+      exact (perp_of_span F _ (orth_proj_span F x) z (hGF z hz)). }
+    assert (sv : span G v)
+      by exact (subgroup_op_inv (op := plus) (span G) _ _ sF (orth_proj_span G x)).
     assert (rF : forall j, dot (G j) (x - orth_proj F x) = 0).
     { apply hFG. intro i. rewrite dot_comm. exact (orth_proj_residual F x i). }
     assert (ov : forall j, dot (G j) v = 0).
     { intro j. pose proof (rF j) as a. pose proof (orth_proj_residual G x j) as b.
       rewrite dot_comm in b. unfold v. rewrite dot_plus_r, dot_neg_r.
       rewrite dot_plus_r, dot_neg_r in a, b. linarith. }
-    pose proof (in_span_orth_zero G v sv ov) as v0.
+    pose proof (span_orth_zero G v sv ov) as v0.
     apply path_forall; intro j. pose proof (ap10 v0 j) as vj.
     change (orth_proj F x j + - orth_proj G x j = 0) in vj. linarith.
   Qed.
@@ -122,7 +124,7 @@ Section Step.
           [| destruct (false_ne_true hk)].
         destruct (dec (idx k = i)) as [p | _]; [| destruct (false_ne_true hk)].
         pose proof (hz k) as q. rewrite (mask_true Y _ k s) in q. destruct p. exact q.
-      + rewrite (mask_false X lift_supp i f), (cproj_zero X T 0 (in_span_zero _)).
+      + rewrite (mask_false X lift_supp i f), (cproj_zero X T 0 (subgroup_unit (span _))).
         exact (dot_zero_l _).
     - intros z hz k. destruct (bool_cases (s_supp Y wh hwh k)) as [t | f].
       + rewrite (mask_true Y _ k t).

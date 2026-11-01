@@ -8,7 +8,10 @@
     every [vs j]. These two properties determine it: a second point of
     the span with residual orthogonal to [vs] differs from it by a
     vector of the span orthogonal to itself, hence zero. In particular
-    the projection fixes the span.
+    the projection fixes the span. The span is also the set of vectors
+    orthogonal to every vector orthogonal to the family
+    ([perp_of_span], [span_of_perp]): the residual of such a vector is
+    orthogonal to itself.
 
     The span lemmas and the projection's membership of the span hold
     over any field with decidable paths; the rest needs the order.
@@ -95,6 +98,13 @@ Section Spans.
     exact (sum_fin_vanish k _ (fun j => ap (mult (c j)) (dot_comm _ _ @ h j) @ ring_mult_0_r _)).
   Qed.
 
+  (** A vector of the span is orthogonal to every vector orthogonal to
+      the family. *)
+  Lemma perp_of_span {n k : nat} (vs : Fin k -> fvec (R := F) n) (x : fvec n) (sx : span vs x)
+    (z : fvec n) (hz : forall j, dot (vs j) z = 0)
+    : dot x z = 0.
+  Proof. exact (dot_comm _ _ @ dot_span_zero vs z (fun j => dot_comm _ _ @ hz j) x sx). Qed.
+
   (** * 3. The orthogonal projection *)
 
   Definition orth_proj {n k : nat} (vs : Fin k -> fvec (R := F) n) (x : fvec n) : fvec n
@@ -143,6 +153,32 @@ Section Projection.
     assert (z : x - x = (0 : fvec n)).
     { apply path_forall; intro i. change (x i - x i = zero). cring_paths. }
     rewrite z. exact (dot_zero_l (vs j)).
+  Qed.
+
+  (** A vector of the span orthogonal to the family is zero. *)
+  Lemma span_orth_zero {n k : nat} (vs : Fin k -> fvec (R := F) n) (x : fvec n)
+    (sx : span vs x) (hx : forall j, dot (vs j) x = 0)
+    : x = 0.
+  Proof. exact (dot_self_zero x (perp_of_span vs x sx x hx)). Qed.
+
+  (** A vector orthogonal to every vector orthogonal to the family lies
+      in its span: its residual is orthogonal to itself. *)
+  Theorem span_of_perp {n k : nat} (vs : Fin k -> fvec (R := F) n) (x : fvec n)
+    (h : forall z, (forall j, dot (vs j) z = 0) -> dot x z = 0)
+    : span vs x.
+  Proof.
+    set (r := x - orth_proj vs x).
+    assert (hr : forall j, dot (vs j) r = 0)
+      by (intro j; exact (dot_comm _ _ @ orth_proj_residual vs x j)).
+    assert (e : dot r r = 0).
+    { refine (dot_plus_l _ _ _ @ _). rewrite (dot_neg_l (orth_proj vs x)), (h r hr),
+        (perp_of_span vs _ (orth_proj_span vs x) r hr).
+      exact (group_inv_r (op := plus) 0). }
+    pose proof (dot_self_zero r e) as z.
+    refine (transport (span vs) (path_forall _ _ (fun i => _)) (orth_proj_span vs x)).
+    refine ((monoid_unit_l (op := plus) _)^ @ ap (fun w => w + orth_proj vs x i)
+              (ap (fun f => f i) z)^ @ _).
+    change ((x i - orth_proj vs x i) + orth_proj vs x i = x i). cring_paths.
   Qed.
 
 End Projection.

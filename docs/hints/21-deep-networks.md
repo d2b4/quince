@@ -1065,7 +1065,9 @@ recursion of eqs. 59-61 and the solutions of eqs. 63-67 (C.1, pp.
 paper's "`zᵀ X = 0 ⇒ w̃ᵀ z = 0`".
 
 **Landed (c3c1)** 2026-11-01: `DeepLearning/ExpSystem` states the
-span condition as `InDataSpan X w` and proves uniqueness
+span condition as `InDataSpan X w` (since the S11-16 fix, `span X w`,
+with `OrthogonalProjection.span_of_perp` and `perp_of_span` for the
+orthogonality form) and proves uniqueness
 (`exp_comb_unique`) by pairing the difference of two solutions with
 `w₁ - w₂`: each term `βₙ (e^(-aₙ) - e^(-bₙ))(aₙ - bₙ)` is `≤ 0`.
 `ExpSystemExists.lemma17` gets existence by minimising
@@ -1085,7 +1087,7 @@ potential `½ ⟨w, A w⟩ - ⟨b, w⟩` on the range of `Q_k`.
 normal equations instead of the potential: with rows `√βₙ xₙ`,
 `LeastSquares.least_squares_exists` solves `Σ βₙ ⟨xₙ, x⟩ xₙ = Σ αₙ xₙ`,
 and `orth_proj` of `x` onto the points keeps every `⟨xₙ, x⟩` while
-landing in `InDataSpan` (`quad_system`). `lemma18` takes `Q` as a map
+landing in the span (`quad_system`). `lemma18` takes `Q` as a map
 with `⟨Q u, v⟩ = ⟨u, Q v⟩` and `Q ∘ Q = Q`, never as a matrix: every
 step goes through `dot`, so no linearity of `Q` over sums is needed,
 and `eq_of_dot_all` turns equal products into equal vectors. For
