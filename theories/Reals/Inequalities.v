@@ -136,6 +136,12 @@ Proof. exact (transport (fun r => 0 ≤ r) (INR_of_nat n)^ (of_nat_nonneg n)). Q
 Lemma INR_S_pos (n : nat) : 0 < INR (S n).
 Proof. exact (transport (fun r => 0 < r) (INR_of_nat (S n))^ (of_nat_pos n)). Qed.
 
+(** A positive natural is a positive real. *)
+Lemma INR_pos (n : nat) : (0 < n)%nat -> 0 < INR n.
+Proof.
+  intro h. destruct n as [| n]; [elim (not_lt_zero_r _ h) | exact (INR_S_pos n)].
+Qed.
+
 (** * Rewriting along paths in a non-strict inequality *)
 
 Lemma Rle_rewrite_l {x x' y : R} (p : x = x') : x ≤ y -> x' ≤ y.

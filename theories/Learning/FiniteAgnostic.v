@@ -25,12 +25,11 @@
 
     Layer: Learning.
     Dependencies: Probability ProbabilityMeasure, LebesgueExpectation,
-    Independence, MarkovIntegral, SubGaussian, Hoeffding,
-    IndependentSample; Measure
-    SigmaAlgebra, MeasurableMap, Borel, Integrable; Analysis Exp, Ln; Reals Axioms,
-    Derived, Ring, Order, Inequalities, Abs; Numbers Linarith; Hierarchy
-    Operations, Notations, HPropLattice, Subsets, RangeSum; HoTT Basics,
-    Types, ExcludedMiddle, Spaces.Nat.
+    Independence, MarkovIntegral, SubGaussian, Hoeffding, IndependentSample;
+    Measure SigmaAlgebra, MeasurableMap, Borel, Integrable; Analysis Exp,
+    Ln; Reals Axioms, Derived, Ring, Order, Inequalities, Abs; Numbers
+    Linarith; Hierarchy Operations, Notations, HPropLattice, Subsets,
+    RangeSum; HoTT Basics, Types, ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
@@ -45,14 +44,6 @@ From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation In
 
 Local Open Scope hierarchy_scope.
 #[local] Existing Instance measurable_R.
-
-(** A positive count of draws is a positive real. *)
-Lemma INR_pos_of_lt (m : nat) (hm : (0 < m)%nat) : 0 < INR m.
-Proof.
-  destruct m as [| m].
-  - destruct (not_lt_zero_r _ hm).
-  - exact (INR_S_pos m).
-Qed.
 
 (** If [ln (2 N / δ) ≤ a], then [N · 2 e^{-a} ≤ δ]: the step from a
     union bound to a sample size. *)
@@ -118,7 +109,7 @@ Section Agnostic.
           (forall (x : X) (i : nat), (i <= n)%nat -> ~ B x
            -> Rabs (emp_risk i m x - risk i) < eps))}.
   Proof.
-    pose proof (INR_pos_of_lt m hm) as hm0.
+    pose proof (INR_pos m hm) as hm0.
     pose (F := fun i k x => loss i (z k x)).
     assert (mF : forall i k, IsMeasurableMap (F i k))
       by (intros i k; pose proof (mz k); pose proof (mloss i);

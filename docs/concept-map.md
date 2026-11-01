@@ -1046,17 +1046,6 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S20-1** (first review of section 20, 2026-10-31): `0 < n` gives
-  `0 < INR n` in three files: `StatsBook/StatsLibRange.INR_pos`,
-  `Learning/FiniteAgnostic.INR_pos_of_lt` and
-  `Learning/SauerPolynomial.INR_pos_lt`, each a two-line proof from
-  `Reals/Inequalities.INR_S_pos` or `Reals/Archimedean.INR_lt`. Every
-  later file over `R` that divides by a sample size needs it, and
-  `Learning/` cannot import `StatsBook/`. Fixing it brings
-  `FiniteAgnostic` (259 lines) under the 250-line guideline. Fix (one
-  batch): state it once in `Reals/Inequalities`, beside `INR_S_pos`,
-  and replace the three copies and their uses (`StatsBook/Anova2Means`
-  uses `INR_pos`).
 - **S20-2** (first review of section 20, 2026-10-31): the splitting of
   a true `andb` and of a true `orb` is stated twice each.
   `Combinatorics/PatternCount.andb_true_split` is

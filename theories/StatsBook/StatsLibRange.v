@@ -9,7 +9,7 @@
     Layer: StatsBook.
     Dependencies: Hierarchy/RangeSum; Combinatorics/ListSum;
     StatsBook/StatsLibList; Reals/Axioms, Ring, Order,
-    Inequalities, Archimedean.
+    Inequalities.
     License: CC BY-SA 4.0. This file is an adaptation (a formal proof of
     the stated theorem); see the LICENSE file in this directory and
     docs/sources/licenses/StatProofBook.md. *)
@@ -18,7 +18,7 @@ From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListTheory Operations Notations
   Monoid Ring OrderedRing RangeSum.
 From Quince.Combinatorics Require Import ListSum.
-From Quince.Reals Require Import Axioms Ring Order Inequalities Archimedean.
+From Quince.Reals Require Import Axioms Ring Order Inequalities.
 From Quince.StatsBook Require Import StatsLibList.
 Local Open Scope hierarchy_scope.
 
@@ -57,9 +57,6 @@ Qed.
 Lemma range_sse_sum (c : R) (f : nat -> R) (n : nat)
   : range_sse c f n = sum_range (fun k => (f k - c) * (f k - c)) n.
 Proof. exact (sum_range_list_map (fun x => (x - c) * (x - c)) f n)^. Qed.
-
-Lemma INR_pos (n : nat) : (0 < n)%nat -> 0 < INR n.
-Proof. exact (INR_lt O n). Qed.
 
 (** * 2. Centred sums *)
 

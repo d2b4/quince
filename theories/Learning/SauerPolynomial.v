@@ -58,11 +58,6 @@ Proof.
   rewrite Rmult_1_l. exact (Rle_refl _).
 Qed.
 
-Lemma INR_pos_lt (d : nat) (hd : (0 < d)%nat) : 0 < INR d.
-Proof.
-  destruct d as [| d]; [elim (not_lt_zero_r _ hd) | exact (INR_S_pos d)].
-Qed.
-
 (** The binomial theorem with second term [1]. *)
 Lemma sum_choose_pow (x : R) (m : nat)
   : sum_range (fun i => INR (nat_choose m i) * pow x i) (S m) = pow (x + 1) m.
@@ -79,8 +74,8 @@ Theorem sum_choose_le_pow (m d : nat) (hd : (0 < d)%nat) (hm : (d <= m)%nat)
   : INR (@sum_range nat nat_add O (nat_choose m) (S d))
     ≤ pow (exp 1 * INR m / INR d) d.
 Proof.
-  pose proof (INR_pos_lt d hd) as hd0.
-  pose proof (INR_pos_lt m (leq_trans hd hm)) as hm0.
+  pose proof (INR_pos d hd) as hd0.
+  pose proof (INR_pos m (leq_trans hd hm)) as hm0.
   pose (x := INR d / INR m).
   assert (hx0 : 0 < x) by exact (Rdiv_pos _ _ hd0 hm0).
   assert (hx1 : x ≤ 1).
