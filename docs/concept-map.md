@@ -1046,4 +1046,32 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+- **S20-1** (first review of section 20, 2026-10-31): `0 < n` gives
+  `0 < INR n` in three files: `StatsBook/StatsLibRange.INR_pos`,
+  `Learning/FiniteAgnostic.INR_pos_of_lt` and
+  `Learning/SauerPolynomial.INR_pos_lt`, each a two-line proof from
+  `Reals/Inequalities.INR_S_pos` or `Reals/Archimedean.INR_lt`. Every
+  later file over `R` that divides by a sample size needs it, and
+  `Learning/` cannot import `StatsBook/`. Fixing it brings
+  `FiniteAgnostic` (259 lines) under the 250-line guideline. Fix (one
+  batch): state it once in `Reals/Inequalities`, beside `INR_S_pos`,
+  and replace the three copies and their uses (`StatsBook/Anova2Means`
+  uses `INR_pos`).
+- **S20-2** (first review of section 20, 2026-10-31): the splitting of
+  a true `andb` and of a true `orb` is stated twice each.
+  `Combinatorics/PatternCount.andb_true_split` is
+  `Hierarchy/Lattice.andb_true`, and `PatternCount.orb_true_split` is
+  `TypeTheory/KanJoin.orb_case`, which `Combinatorics/` cannot import.
+  Seven `TypeTheory/` files and `Combinatorics/Shattering` use them.
+  Fix (one batch): move `orb_case`, transparent and with its Example,
+  into `Hierarchy/Lattice` beside `andb_true`; drop PatternCount's two
+  copies, and point `Shattering`, `PatternCount` and the `TypeTheory/`
+  files at the Hierarchy lemmas.
+- **S20-3** (first review of section 20, 2026-10-31): `x^k ≤ x^i` for
+  `0 ≤ x ≤ 1` and `i ≤ k` is `Learning/SauerPolynomial.pow_le_pow_le_one`,
+  and its case `k = i + 1` is `Measure/VonNeumannNull.pow_succ_le`, used
+  by `Measure/VonNeumannDensity`. Both are general facts about
+  `Reals/Pow.pow`, which has `pow_incr` but no monotonicity in the
+  exponent. Fix (one batch): state the general lemma in `Reals/Pow`,
+  derive `pow_succ_le` from it or replace its use, and drop the
+  SauerPolynomial copy.
