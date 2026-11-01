@@ -4,7 +4,8 @@
     odd points [(2j + 1) / 2ᵏ] ([tri_iter_even], [tri_iter_odd]): since
     [Δᵏ⁺¹ = Δᵏ ∘ Δ], and [Δ] maps the point [m / 2ᵏ⁺¹] to [m / 2ᵏ] on
     the left half and to [(2ᵏ⁺¹ - m) / 2ᵏ], of the same parity, on the
-    right half. [Δᵏ] is a ReLU network of depth [k + 1] whose hidden
+    right half. Between them it is linear, rising on [[2j, 2j + 1] / 2ᵏ]
+    and falling on [[2j + 1, 2j + 2] / 2ᵏ] ([tri_cell]). [Δᵏ] is a ReLU network of depth [k + 1] whose hidden
     layers have width [3] ([tri_iter_net]), by composing [k] copies of
     the network of [Δ].
 
@@ -152,6 +153,80 @@ Proof.
         pose proof (ap INR ej) as ej'. rewrite INR_add, eN in ej'.
         change (INR (S j)) with (1 + INR j) in ej'.
         apply (IHo j'); [linarith|].
+        transitivity (2 * p - x * (2 * p)); [ring_paths|].
+        rewrite hx. apply Rle_antisym; linarith.
+Qed.
+
+(** Inside a cell: [Δᵏ] rises from [0] to [1] over [[2j, 2j + 1] / 2ᵏ]
+    and falls back over [[2j + 1, 2j + 2] / 2ᵏ], linearly. *)
+Lemma tri_cell (k : nat)
+  : prod (forall (j : nat) (s x : R), 0 ≤ s -> s ≤ 1 -> 2 * INR j + s ≤ pow 2 k
+           -> x * pow 2 k = 2 * INR j + s -> tri_iter k x = s)
+      (forall (j : nat) (s x : R), 0 ≤ s -> s ≤ 1 -> 2 * INR j + 1 + s ≤ pow 2 k
+           -> x * pow 2 k = 2 * INR j + 1 + s -> tri_iter k x = 1 - s).
+Proof.
+  induction k as [|k [IHe IHo]].
+  - change (pow 2 0) with (1 : R). split; intros j s x hs0 hs1 hj hx; cbn [tri_iter].
+    + assert (e : x * 1 = x) by ring_paths. rewrite e in hx.
+      destruct j as [|j].
+      * rewrite hx. change (2 * (0 : R) + s = s). ring_paths.
+      * change (INR (S j)) with (1 + INR j) in hj. pose proof (INR_nonneg j).
+        assert (c : Empty) by (apply (Rlt_not_le _ _ (Rlt_0_1)); linarith). destruct c.
+    + assert (e : x * 1 = x) by ring_paths. rewrite e in hx.
+      pose proof (INR_nonneg j). apply Rle_antisym; linarith.
+  - pose proof (pow_lt 2 k Rlt_0_2) as hp.
+    set (p := pow 2 k) in *.
+    assert (ep : pow 2 (S k) = 2 * p) by exact (pow_S 2 k).
+    assert (eN : INR (nat_pow 2 k) = p).
+    { rewrite INR_nat_pow. apply (ap (fun y => pow y k)). cbn. ring_paths. }
+    assert (h2p : 0 < 2 * p) by linarith.
+    split; intros j s x hs0 hs1 hj hx; rewrite ep in hj, hx; rewrite tri_iter_succ;
+      pose proof (INR_nonneg j) as hj0.
+    + assert (h0 : 0 ≤ x)
+        by (apply (le_of_mult_le_r 0 x (2 * p) h2p); rewrite hx; linarith).
+      assert (h1 : x ≤ 1)
+        by (apply (le_of_mult_le_r x 1 (2 * p) h2p); rewrite hx; linarith).
+      destruct (Rle_lt_dec x (/ 2)) as [hx2 | hx2].
+      * rewrite (tri_left x h0 hx2).
+        pose proof (Rmult_le_compat_r (2 * p) x (/ 2) (Rlt_le_incl _ _ h2p) hx2) as k1.
+        apply (IHe j); [exact hs0 | exact hs1 | linarith |].
+        transitivity (x * (2 * p)); [ring_paths | exact hx].
+      * rewrite (tri_right x (Rlt_le_incl _ _ hx2) h1).
+        pose proof (Rmult_le_compat_r (2 * p) (/ 2) x (Rlt_le_incl _ _ h2p)
+                      (Rlt_le_incl _ _ hx2)) as k1.
+        destruct (leq_dichotomy (nat_pow 2 k) j) as [hNj | hjN].
+        { (* the last point, [x = 1] *)
+          pose proof (INR_le _ _ hNj) as c. rewrite eN in c.
+          assert (es : s = 0) by (apply Rle_antisym; linarith).
+          rewrite es. apply (IHe 0%nat 0); [exact (Rle_refl 0) | linarith | cbn [INR]; linarith |].
+          cbn [INR]. transitivity (2 * p - x * (2 * p)); [ring_paths|].
+          rewrite hx. apply Rle_antisym; linarith. }
+        destruct (equiv_leq_add (S j) (nat_pow 2 k) hjN) as [j' ej].
+        pose proof (ap INR ej) as ej'. rewrite INR_add, eN in ej'.
+        change (INR (S j)) with (1 + INR j) in ej'.
+        assert (es : s = 1 - (1 - s)) by ring_paths. rewrite es.
+        apply (IHo j' (1 - s)); [linarith | linarith | linarith |].
+        transitivity (2 * p - x * (2 * p)); [ring_paths|].
+        rewrite hx. apply Rle_antisym; linarith.
+    + assert (h0 : 0 ≤ x)
+        by (apply (le_of_mult_le_r 0 x (2 * p) h2p); rewrite hx; linarith).
+      assert (h1 : x ≤ 1)
+        by (apply (le_of_mult_le_r x 1 (2 * p) h2p); rewrite hx; linarith).
+      destruct (Rle_lt_dec x (/ 2)) as [hx2 | hx2].
+      * rewrite (tri_left x h0 hx2).
+        pose proof (Rmult_le_compat_r (2 * p) x (/ 2) (Rlt_le_incl _ _ h2p) hx2) as k1.
+        apply (IHo j); [exact hs0 | exact hs1 | linarith |].
+        transitivity (x * (2 * p)); [ring_paths | exact hx].
+      * rewrite (tri_right x (Rlt_le_incl _ _ hx2) h1).
+        pose proof (Rmult_le_compat_r (2 * p) (/ 2) x (Rlt_le_incl _ _ h2p)
+                      (Rlt_le_incl _ _ hx2)) as k1.
+        destruct (leq_dichotomy (nat_pow 2 k) j) as [hNj | hjN].
+        { pose proof (INR_le _ _ hNj) as c. rewrite eN in c.
+          assert (c' : Empty) by (apply (Rlt_not_le _ _ (Rlt_0_1)); linarith). destruct c'. }
+        destruct (equiv_leq_add (S j) (nat_pow 2 k) hjN) as [j' ej].
+        pose proof (ap INR ej) as ej'. rewrite INR_add, eN in ej'.
+        change (INR (S j)) with (1 + INR j) in ej'.
+        apply (IHe j' (1 - s)); [linarith | linarith | linarith |].
         transitivity (2 * p - x * (2 * p)); [ring_paths|].
         rewrite hx. apply Rle_antisym; linarith.
 Qed.

@@ -479,6 +479,23 @@ the three values (`2 v = u + w`), `depth_separation_sup` under
 `knots_miss_cell` and the comparison from `affine_misses_peak`; it
 still has to count the knot-free cells, not find one.
 
+**Landed (b)** 2026-11-01: `DeepLearning/DepthSeparationL1.depth_separation_l1`
+proves `/ 64 ≤ ∫₀¹ |net1 N - Δᵏ⁺¹|` (written `/ (2 * 2 * 2 * 2 * 2 * 2)`)
+under `4 (w + 1)ᴸ ≤ 2ᵏ`, for every integrability proof; the constant is
+not Theorem 5.1's `1/32`, since the widths are bounded uniformly and
+each knot-free cell of width `8d` carries `d/4` (`CellIntegral.cell_bound`,
+by cases on the affine piece at the ends of the middle quarter and of
+the cell, with no change of variables). `CellIntegral.cells_integral`
+counts the cells by the bisection of `knots_miss_cell`, its cell
+hypothesis taking the ends as equations (`x = c + j d`, `y = x + d`)
+so that no integrability proof is transported. `Triangle.tri_cell` gives
+`Δᵏ` inside a cell (`x 2ᵏ = 2j + s` gives `s`, `2j + 1 + s` gives `1 - s`),
+with `2j + s ≤ 2ᵏ` in place of `2j + 1 ≤ 2ᵏ` so that the induction
+covers `x = 1`. Integrability is discharged with no `ExcludedMiddle`:
+`PwlIntegral.pwl_integrable` splits a piecewise-linear function at its
+knots, and `|f| = 2 relu f - f` keeps it piecewise linear
+(`depth_separation_integrable`).
+
 **Checked against.** Telgarsky, COLT 2016, Theorem 1.1, p. 2
 (rendered), and Lemmas 3.8, 3.10, 3.11 and Theorem 3.12, pp. 8–10
 (text); Telgarsky's notes, Proposition 5.1, p. 34 (text), Theorem 5.1,
