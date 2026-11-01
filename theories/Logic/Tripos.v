@@ -10,8 +10,7 @@
     "Tripos theory in retrospect" (2002), Axiom 4.1, as UniMath's
     [Tripos] cites it (that paper was not read here), the weak form
     stated in the logic of the fibres ([tripos_weak]): in context
-    [Γ], [∃ p : PX. ∀ x : X. (x ∈ p ⇔ R(γ, x))] holds. On the way,
-    [s ↦ s × 1] is a functor ([hd_times_id], [hd_times_comp]).
+    [Γ], [∃ p : PX. ∀ x : X. (x ∈ p ⇔ R(γ, x))] holds.
     Generic predicates are in [Logic/GenericPredicate], and the
     triposes of families and of subsets in [Logic/SetTripos].
 
@@ -30,20 +29,19 @@
 
     Contents:
     1. Power objects
-    2. [s × 1] as a functor
-    3. The weak form of power objects
-    4. Examples
+    2. The weak form of power objects
+    3. Examples
 
     Layer: Logic.
     Dependencies: Hyperdoctrine, HyperdoctrineLaws, HeytingPreorder;
-    Categories Category, BinProduct, Exponential; Hierarchy Operations,
+    Categories Category, BinProduct; Hierarchy Operations,
     Notations, Orders; HoTT Basics.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Categories Require Import Category BinProduct Exponential.
+From Quince.Categories Require Import Category BinProduct.
 From Quince.Logic Require Import HeytingPreorder Hyperdoctrine HyperdoctrineLaws.
 
 Local Open Scope hierarchy_scope.
@@ -74,30 +72,7 @@ Arguments tp_compr {C BP P _ rx} _ {Γ X} R.
 Arguments tp_le_compr {C BP P _ rx} _ {Γ X} R.
 Arguments tp_compr_le {C BP P _ rx} _ {Γ X} R.
 
-(** * 2. [s × 1] as a functor *)
-
-Section Times.
-
-  Context {C : PreCategory} (BP : forall a b : C, BinProduct a b).
-
-  Lemma hd_times_bp_map (b : C) {c a : C} (s : hom c a)
-    : hd_times BP b s = bp_map BP s (cat_id b).
-  Proof. exact (ap (bp_pair (BP a b) _) (id_right _)^). Qed.
-
-  Lemma hd_times_id (a b : C) : hd_times BP b (cat_id a) = cat_id (hd_prod BP a b).
-  Proof. exact (hd_times_bp_map b _ @ bp_map_id BP a b). Qed.
-
-  Lemma hd_times_comp (b : C) {c d a : C} (s : hom c d) (t : hom d a)
-    : hd_times BP b (cat_comp s t) = cat_comp (hd_times BP b s) (hd_times BP b t).
-  Proof.
-    refine (hd_times_bp_map b _ @ _ @ bp_map_comp BP s t _ _
-            @ ap011 cat_comp (hd_times_bp_map b s)^ (hd_times_bp_map b t)^).
-    exact (ap (bp_map BP _) (id_left _)^).
-  Qed.
-
-End Times.
-
-(** * 3. The weak form of power objects *)
+(** * 2. The weak form of power objects *)
 
 Section Weak.
 
@@ -187,7 +162,7 @@ Section Weak.
 
 End Weak.
 
-(** * 4. Examples *)
+(** * 3. Examples *)
 
 Section Examples.
 

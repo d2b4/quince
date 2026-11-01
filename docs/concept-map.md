@@ -880,7 +880,7 @@ Intuitionistic logic comes first; a classical result takes
 | Subobjects and regular logic (e3c): first-order formulas (`→`, `∀`) and their substitution laws; the first-order sequent calculus, distributivity and Frobenius derived; coherent derivations as first-order ones | present | Quince `Logic/FirstOrderSyntax` (`foform`, `fosubst_fosubst`, `foform_of_cform`), `FirstOrderCalculus` (`foderiv`, `fod_distr`, `fod_frob`, `foderiv_of_cderiv`); original, following Jacobs (1999), Fig. 4.1 (p. 225), Lemma 4.1.8 (p. 230); needs (e2a) |
 | Subobjects and regular logic (e3d): interpretation of first-order formulas in a Heyting category, `→` as `⊃` and `∀` as `∀_π`; the substitution lemma | present | Quince `Logic/FirstOrderSemantics` (`fointerp`, `fointerp_fosubst`, `fointerp_foshift`, `fointerp_foform_inst`, `fointerp_foform_of_cform`); original, following Jacobs (1999), Theorem 4.5.5, pp. 267-268; needs (e3a), (e3c), (e2b) |
 | Subobjects and regular logic (e3e): soundness of first-order logic for models of a theory in a Heyting category; sets as an instance | present | Quince `Logic/FirstOrderSoundness` (`FoModel`, `fo_soundness`, `fo_model_of_coh`, `hset_eq_foall`); original, following Jacobs (1999), Lemma 4.3.3, p. 249, and Theorem 4.5.5, pp. 267-268; needs (e3d), (e3b), (e2c); split from (e3) 2026-10-30 |
-| Hyperdoctrines (a): indexed preorders; first-order hyperdoctrines: Heyting preorder fibres, `∃ ⊣ π^* ⊣ ∀` and `Eq ⊣ δ^*` with Beck-Chevalley along `s × 1`; Frobenius derived; the constant one | present | Quince `Logic/HeytingPreorder`, `Hyperdoctrine` (`IsIndexedPreorder`, `IsFoHyperdoctrine`), `HyperdoctrineLaws` (`hd_frobenius`, `const_hyperdoctrine`); original, following Jacobs (1999), Def. 4.2.1 (p. 233); split 2026-10-30 |
+| Hyperdoctrines (a): indexed preorders; first-order hyperdoctrines: Heyting preorder fibres, `∃ ⊣ π^* ⊣ ∀` and `Eq ⊣ δ^*` with Beck-Chevalley along `s × 1`; Frobenius derived; the constant one | present | Quince `Logic/HeytingPreorder`, `Hyperdoctrine` (`IsIndexedPreorder`, `IsFoHyperdoctrine`, `hd_times_comp`), `HyperdoctrineLaws` (`hd_frobenius`, `const_hyperdoctrine`); original, following Jacobs (1999), Def. 4.2.1 (p. 233); split 2026-10-30 |
 | Hyperdoctrines (b): the powerset hyperdoctrine on sets, predicates `X -> HProp`, `∃` the truncated sum, `∀` the product, equality the path type | present | Quince `Logic/PowersetHyperdoctrine` (`pow_ex`, `pow_all`, `pow_eq`, `pow_hyperdoctrine`); original, following Jacobs, *Categorical Logic and Type Theory* (1999), Example 4.2.3 (pp. 235-236) |
 | Hyperdoctrines (c): the subobject hyperdoctrine of a Heyting category: `Sub(-)` under pullback, `∃` the image, `∀` from `SubForalls`, equality the image along the diagonal | present | Quince `Logic/SubobjectHyperdoctrine` (`isheytingpreorder_subobject`, `sub_hd_eq`, `sub_diag_beck_chevalley`, `sub_hyperdoctrine`), over the chosen products `pbprod_binproduct` of `Logic/ExtensionSquare`; original, following Jacobs, *Categorical Logic and Type Theory* (1999), Theorem 4.5.5 (pp. 267-268) |
 | Hyperdoctrines (d1): first-order formulas with equality interpreted in a first-order hyperdoctrine over a base with a terminal object and pullbacks; the substitution lemma | present | Quince `Logic/HyperdoctrineSemantics` (`HdStructure`, `hinterp`, `hinterp_fosubst`, `hinterp_foshift`, `hinterp_foform_inst`), terms from `Logic/TermInterp`; original, following Jacobs, *Categorical Logic and Type Theory* (1999), section 4.3 (pp. 246-247) and Notation 3.4.2 (p. 191) |
@@ -1056,20 +1056,6 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S19-6** (review of section 19, 2026-11-01): `hd_times_bp_map`
-  (`s × 1` is `bp_map s 1`), `hd_times_id` and `hd_times_comp` (`s ↦
-  s × 1` is a functor) are laws of `hd_times` alone, but are proved in
-  `Logic/Tripos`, section 2, not in `Logic/Hyperdoctrine` beside
-  `hd_times`, `hd_times_pr1` and `hd_times_pr2`; `Logic/GenericPredicate`
-  uses `hd_times_bp_map`. The backlog line of 2026-10-30 on `Tripos`
-  asks for the move "with the `ProductInterp` laws above", which the
-  S7-15 fix (`1ccfa51`) has since moved, so that half of the line is
-  stale. Fixing it puts the functor laws where every hyperdoctrine file
-  (`HyperdoctrineLaws`, `HyperdoctrineSoundness`, the partial setoid
-  files) can use them without importing triposes. Fix (one batch): move
-  the three lemmas into `Hyperdoctrine`, which then imports
-  `Categories/Exponential` for `bp_map`; drop `Tripos`'s section 2;
-  update both headers and the backlog line, keeping its Pitts half.
 - **S19-7** (review of section 19, 2026-11-01): four files that
   defect fixes split off are named in no map row: `Logic/ContextIncl`
   (`ctx_incl` and its laws, from the S19-3 fix `614ce99`) and

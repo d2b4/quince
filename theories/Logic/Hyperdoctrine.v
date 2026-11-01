@@ -11,8 +11,8 @@
     connectives, and which has, for the projection [π : Γ × A -> Γ],
     adjoints [∃ ⊣ π^* ⊣ ∀] and, for the contraction
     [δ : Γ × A -> (Γ × A) × A] ([hd_diag]), a left adjoint [Eq ⊣ δ^*],
-    each stable under reindexing along [s × 1] ([hd_times]),
-    Beck-Chevalley. Each law is stated in the half that does not hold
+    each stable under reindexing along [s × 1] ([hd_times], a functor
+    in [s]: [hd_times_id], [hd_times_comp]), Beck-Chevalley. Each law is stated in the half that does not hold
     always; [Logic/HyperdoctrineLaws] derives the other halves and
     Frobenius.
 
@@ -36,14 +36,15 @@
     4. Examples
 
     Layer: Logic.
-    Dependencies: HeytingPreorder; Categories Category, BinProduct;
+    Dependencies: HeytingPreorder; Categories Category, BinProduct,
+    Exponential;
     Hierarchy Operations, Notations, Orders; HoTT Basics.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics.
 From Quince.Hierarchy Require Import Operations Notations Orders.
-From Quince.Categories Require Import Category BinProduct.
+From Quince.Categories Require Import Category BinProduct Exponential.
 From Quince.Logic Require Import HeytingPreorder.
 
 Local Open Scope hierarchy_scope.
@@ -115,6 +116,22 @@ Section Products.
       refine (_ @ assoc _ _ _).
       refine (_ @ (ap (cat_comp _) (hd_times_pr2 b _))^).
       exact (bp_pair_pr2 _ _ _)^.
+  Qed.
+
+  (** [s × 1] is [bp_map s 1], so [s ↦ s × 1] is a functor. *)
+  Lemma hd_times_bp_map (b : C) {c a : C} (s : hom c a)
+    : hd_times b s = bp_map BP s (cat_id b).
+  Proof. exact (ap (bp_pair (BP a b) _) (id_right _)^). Qed.
+
+  Lemma hd_times_id (a b : C) : hd_times b (cat_id a) = cat_id (hd_prod a b).
+  Proof. exact (hd_times_bp_map b _ @ bp_map_id BP a b). Qed.
+
+  Lemma hd_times_comp (b : C) {c d a : C} (s : hom c d) (t : hom d a)
+    : hd_times b (cat_comp s t) = cat_comp (hd_times b s) (hd_times b t).
+  Proof.
+    refine (hd_times_bp_map b _ @ _ @ bp_map_comp BP s t _ _
+            @ ap011 cat_comp (hd_times_bp_map b s)^ (hd_times_bp_map b t)^).
+    exact (ap (bp_map BP _) (id_left _)^).
   Qed.
 
 End Products.
