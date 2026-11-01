@@ -828,6 +828,23 @@ point's loss by the risk, for (a3)'s margins. (a2) needs `σ`
 `logistic_pos`, `logistic_lt_1`, `logistic_mult`), and a
 Cauchy-Schwarz over `sum_fin` for `‖Σᵢ cᵢ xᵢ‖² ≤ (Σᵢ cᵢ²)(Σᵢ ‖xᵢ‖²)`.
 
+**Landed (a2)** 2026-11-01: `DeepLearning/LogisticSmooth` has
+`logistic_deriv` (`σ' = σ (1 - σ)`, by `Reciprocal.derivable_pt_lim_inv`),
+`logistic_deriv_bound` (`≤ 1/4`, constructive) and, under
+`ExcludedMiddle`, `logistic_lipschitz` from
+`DerivativeBound.abs_increment_le` and `logistic_lipschitz_sq`, its
+square with no `Rabs`. The Cauchy-Schwarz is `sum_scalar_sq_le`, for
+the vector `fun j => Σᵢ cᵢ * X i j`: coordinate `j` is `dot c` of the
+column, and `FiniteSum.sum_fin_swap` exchanges the sums. `data_sq`
+(under `Funext` only) and `emp_grad_sub` need no excluded middle;
+`emp_grad_lipschitz` and `emp_loss_smooth` (constant `data_sq / 4`)
+do. The numeral `4` unfolds to `(1 + 1) * (1 + 1)` in `field_paths`
+side goals; `0 < 4` closes by `pose proof Rlt_0_1; linarith`.
+`Smooth.issmoothvec_mono` (added) raises the constant, and
+`emp_loss_smooth_le L (hL : data_sq / 4 ≤ L)` gives the
+`IsSmoothVec L` that (a3)'s `GradientDescent.gd_decrease` (which
+needs `0 < L`) and `Smooth.descent_lemma` take.
+
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),
 Theorem 3 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's

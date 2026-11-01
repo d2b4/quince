@@ -63,6 +63,20 @@ Example issmoothvec_at {n : nat} (L : R) (f : fvec (R := R) n -> R) (g : fvec n 
   : IsSmoothVec L f g = ((forall x, HasGradientAt f x (g x)) * IsLipschitzVec L g)
   := idpath.
 
+(** A Lipschitz or smoothness constant may be raised. *)
+Lemma islipschitzvec_mono {n : nat} (L L' : R) (g : fvec (R := R) n -> fvec n)
+  (h0 : 0 ≤ L) (hL : L ≤ L') (hg : IsLipschitzVec L g) : IsLipschitzVec L' g.
+Proof.
+  intros x y. refine (Rle_trans _ _ _ (hg x y) _).
+  apply Rmult_le_compat_r; [apply dot_self_nonneg|].
+  refine (Rle_trans _ (L * L') _ (Rmult_le_compat_l _ _ _ h0 hL) (Rmult_le_compat_r _ _ _ _ hL)).
+  exact (Rle_trans _ _ _ h0 hL).
+Qed.
+
+Lemma issmoothvec_mono {n : nat} (L L' : R) (f : fvec (R := R) n -> R) (g : fvec n -> fvec n)
+  (h0 : 0 ≤ L) (hL : L ≤ L') (hf : IsSmoothVec L f g) : IsSmoothVec L' f g.
+Proof. exact (fst hf, islipschitzvec_mono L L' g h0 hL (snd hf)). Qed.
+
 Section Smooth.
 
   Context `{Funext}.
