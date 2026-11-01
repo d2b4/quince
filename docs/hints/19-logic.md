@@ -2105,6 +2105,15 @@ gives `CTQ`'s condition for `pf_returns f`, once the graph's weak
 representation is brought to the form `fsubst (fex ψ) (sub2 x̄ ȳ)`
 with `ψ` positive and `Δ₁`.
 
+**Landed** (2026-10-31): (e5c), as `Logic/RobinsonFact34` (`fmerges`,
+`positive_prefix`, `tprv_qequiv`, `ctq_of_epf_mu`, and
+`robinson_essentially_incomplete_mu` and
+`robinson_essentially_undecidable_mu` with `epf_of_epf_mu`). The graph
+`mu_graph_diophantine g` at `v x y := fun i => match i with inl _ => x
+| inr _ => y end` is `pf_returns (mu_theta g) x y` by
+`mu_theta_returns`, with no `isdiophantine_equiv`, and `nums (v x y)`
+is `sub2 (num x) (num y)` pointwise.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
