@@ -2088,6 +2088,23 @@ since `Q ⊢ ψ(x̄, ī, j̄)` would give `R x i` and so `i = y`. For
 other the hypothesis `φ'(x̄, y', k')`. Target `CTQ`
 (`RobinsonIncompleteness`), which needs no `Σ₁`.
 
+**Landed** (2026-10-31): (e5b), as `Logic/RobinsonRosser` (`rosser_tail
+ψ a b c`, the bounded universal at terms `a`, `b`, `c`; `rosser_body`,
+`rosser`; `qd_rosser_tail_inst`, `qd_rosser_tail_num`,
+`qd_rosser_capture`; `rosser_captures`, for any `R : nat -> nat -> Type`
+deterministic with `R x y <-> tprv robinson (fsubst (fex ψ) (sub2 (num
+x) (num y)))`, `ψ : form pa_sig 3` positive and `Δ₁`). The tail is
+stated at arbitrary terms so that `fsubst_rosser_tail` commutes it with
+substitution, and closed facts move into an open context by `qd_closed`
+with `fclose_sub3_num` and `fclose_sub2_num`. The finitely many
+refutations of `ψ(x̄, ī, j̄)` are chosen at once by
+`merely_forall_leq`, from `hor_bounded_search`. Import
+`RobinsonModel` for `teval_num` and `RobinsonMerge` for
+`subst_tsh2_inst` and `subst_rename_inst`. For (e5c): `rosser_captures`
+gives `CTQ`'s condition for `pf_returns f`, once the graph's weak
+representation is brought to the form `fsubst (fex ψ) (sub2 x̄ ȳ)`
+with `ψ` positive and `Δ₁`.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
