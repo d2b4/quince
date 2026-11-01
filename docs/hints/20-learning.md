@@ -1318,6 +1318,19 @@ expectation_scal` timed out when the measurability instance had to be
 found through an integrability hypothesis of a different shape: assert
 `IsMeasurableMap (fun x => exp (G i x))` first (`unfold G; exact _`).
 
+**Landed (b), 2026-11-01.** `Probability/ExpSquareTail` avoids step
+5's Tonelli and Lebesgue measure: a discrete layer cake on the grid
+`u_k = k/K` in `Z = Y²`. `layer_grid` is the pointwise bound
+`e^{aZ} ≤ 1 + layer_sum`, `layer_sum = Σ_{k<K} (e^{a u_{k+1}} - e^{a u_k}) 1{Z ≥ u_k}`;
+the tail `e^{-(a+2)u}` makes each expected term `(e^{a/K} - 1) e^{-2k/K}`,
+and `exp_geometric` sums them. `grid_ratio` bounds the result by `a/2`
+when `(a + 2)/K ≤ 1/16`, from `1 + x ≤ e^x` and `exp_two_le`
+(`e² ≤ 16`); the continuous bound's slack `e^{-2}` is what the grid
+spends. `exp_tail_mgf` (`E e^{aZ} ≤ 1 + a/2`, `K` from
+`archimedes_inv`) gives `exp_square_tail` with `Y ≥ 0`, `Y ≤ 1`
+added, as (c) needs for `Δ₊`. The layer-cake formula itself is still
+absent from Quince.
+
 **Checked against.** Shalev-Shwartz and Ben-David, authors' online
 copy, pp. 415–417 (text, and the rendered pp. 416, 417); McAllester,
 arXiv 1307.2118v1, section 3 (LaTeX source); McAllester (1999) not

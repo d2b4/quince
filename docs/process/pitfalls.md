@@ -940,6 +940,14 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Other tactics
 
+- 2026-11-01: `apply expectation_mono` (or any lemma ending in `≤` on
+  `R`) against a goal `expectation P f ≤ expectation P g` fails with a
+  page-long universe dump: `apply` unfolds `≤` to its `<`-or-`=`
+  definition and tries to unify the disjunction. Use
+  `refine (expectation_mono P _ _ _)`. Likewise `rewrite <- exp_0` to
+  turn a `1` into `exp 0` rewrites every `1`, including the ones inside
+  the numeral `2`; assert `exp t < exp 0` and `rewrite exp_0 in` it
+  (`Probability/ExpSquareTail`).
 - 2026-10-31: under `-noinit`, `destruct (f x) eqn:e` is a syntax error
   and `rewrite <- p at 1` fails with "Setoid library not loaded". Use
   HoTT's `recall (f x) as c eqn:e. rewrite e. destruct c`, and
