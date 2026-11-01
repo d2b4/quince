@@ -808,6 +808,26 @@ Theorem gd_direction (i0 : Fin N) (L : R) (hL : data_sq / 4 ≤ L) (h0 : 0 < L)
 explicit genericity, in `DeepLearning/ImplicitBias`; (c) a later node
 for Theorem 3's general exponential-tailed losses.
 
+**Split again** 2026-11-01: the map splits (a) into (a1) steps 1–2
+without smoothness, (a2) the smoothness constant, and (a3) Lemma 1.
+
+**Landed (a1)** 2026-11-01: `DeepLearning/LogisticSeparable` has
+`logistic_loss` with `logistic_loss_pos`, `logistic_loss_decreasing`,
+`logistic_loss_tail` (for every `u`, from `ln_le_sub1`) and
+`logistic_loss_deriv`; in a section over `Funext` and
+`X : Fin N -> fvec d`, `emp_loss` and `emp_grad` take `dot (X i) w`
+(the point first, as `Gradient.grad_dot` gives the gradient of
+`dot a`), and `emp_loss_gradient` is one term:
+`GradientProduct.grad_sum_fin` over `Gradient.grad_compose`, the
+pointwise `emp_grad` converting with `scalar`. `IsSeparable` takes
+`0 < dot (X i) ws`. `emp_grad_descent_dir` needs a point `i0`, since
+with `N = 0` the gradient is `0`; `dot_emp_grad` moves `dot v` inside
+the sum by `sum_fin_hom_pointwise`. `emp_loss_term_le` bounds each
+point's loss by the risk, for (a3)'s margins. (a2) needs `σ`
+`1/4`-Lipschitz, which no lemma states yet (`Sigmoidal` has only
+`logistic_pos`, `logistic_lt_1`, `logistic_mult`), and a
+Cauchy-Schwarz over `sum_fin` for `‖Σᵢ cᵢ xᵢ‖² ≤ (Σᵢ cᵢ²)(Σᵢ ‖xᵢ‖²)`.
+
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),
 Theorem 3 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's

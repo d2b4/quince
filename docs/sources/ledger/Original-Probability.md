@@ -136,6 +136,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/DeepLearning/PwlIntegral.v` | original over `DeepLearning/PiecewiseLinear`, `ReluPiecewiseLinear` and `Analysis/LipschitzIntegrable` [100] |
 | `theories/DeepLearning/CellIntegral.v` | original over `DeepLearning/DepthSeparation` and `Analysis/IntegralAdditive` [101] |
 | `theories/DeepLearning/DepthSeparationL1.v` | original over `DeepLearning/CellIntegral`, `PwlIntegral`, `DepthSeparation` and `Triangle` [102] |
+| `theories/DeepLearning/LogisticSeparable.v` | original over `DeepLearning/Sigmoidal` and `Analysis/GradientProduct` [103] |
 
 Notes:
 
@@ -241,3 +242,4 @@ Notes:
 100. (a function piecewise linear on `[a, b]` Riemann integrable there, by splitting at a knot inside and dropping the others, an affine piece being Lipschitz; `|f| = 2 relu f - f` piecewise linear when `f` is, and every iterate `Δᵏ`; no excluded middle; written for row [102]; 2026-11-01)
 101. (on a cell of width `8d` where `g` is affine and `T` is at most `1/4` on the outer eighths and at least `3/4` on the middle quarter, `∫ |g - T| ≥ d/4`, by cases on `g` at the ends of the middle quarter and of the cell; of `2ᵏ` cells, those with no point of `l` inside carry at least `(2ᵏ - length l) κ` of a nonnegative integral when each carries `κ`, by the bisection of `knots_miss_cell`; Telgarsky, *Deep learning theory lecture notes*, version 2021-10-27 v0.0-e7150f2d, section 5.2, p. 35, for the plan; 2026-11-01)
 102. (if `4 (w + 1)ᴸ ≤ 2ᵏ`, a one-variable ReLU network of width at most `w` and depth at most `L + 1` is at `L¹` distance at least `1/64` from `Δᵏ⁺¹` on `[0, 1]`: fewer than `2ᵏ⁻¹` knots leave half of the `2ᵏ` cells free, on each of which `Δᵏ⁺¹` is a tent of height `1` (`Triangle.tri_cell`, added for this row) and the bound of row [101] gives `2⁻ᵏ/32`; Telgarsky, *Deep learning theory lecture notes*, version 2021-10-27 v0.0-e7150f2d, section 5.2, Theorem 5.1, p. 35 (rendered), read 2026-11-01, which has `1/32` for networks of at most `2ᴸ` nodes and `L` layers; 2026-11-01)
+103. (the logistic loss `ln (1 + e⁻ᵘ)`, positive, decreasing, with derivative `-σ(-u)` and tail `≤ e⁻ᵘ`; the empirical risk over points carrying their labels and its gradient `-Σᵢ σ(-⟨xᵢ, w⟩) xᵢ`; on separable data with a point, a separator has negative inner product with every gradient; Soudry, Hoffer, Nacson, Gunasekar and Srebro, JMLR 19 (2018), arXiv 1710.10345v7, eq. (1) and Assumptions 1–2, p. 2 (rendered), read 2026-11-01; 2026-11-01)
