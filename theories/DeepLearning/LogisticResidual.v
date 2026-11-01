@@ -37,7 +37,7 @@
 
     Layer: DeepLearning.
     Dependencies: DeepLearning Sigmoidal, LogisticSeparable,
-    LogisticSmooth, MaxMargin, ImplicitBias, ResidualBound;
+    LogisticSmooth, LossRisk, MaxMargin, ImplicitBias, ResidualBound;
     Optimization GradientDescent; Topology InnerNorm; Analysis Sqrt,
     Exp, Ln, Rpower, Series, AbsoluteSeries, HarmonicSeries, InverseSquares,
     PSeries;
@@ -61,8 +61,8 @@ From Quince.Analysis Require Import Sqrt Exp Ln Rpower Series AbsoluteSeries Har
   InverseSquares PSeries.
 From Quince.Topology Require Import InnerNorm.
 From Quince.Optimization Require Import GradientDescent.
-From Quince.DeepLearning Require Import Sigmoidal LogisticSeparable LogisticSmooth MaxMargin
-  ImplicitBias ResidualBound.
+From Quince.DeepLearning Require Import Sigmoidal LogisticSeparable LogisticSmooth LossRisk
+  MaxMargin ImplicitBias ResidualBound.
 
 Local Open Scope hierarchy_scope.
 
@@ -339,12 +339,7 @@ Section Descent.
   Lemma gd_margin_split (t : nat) (i : Fin N)
     : dot (X i) (w (S t)) = dot (X i) (r t) + ln (INR (S t)) * dot (X i) wh + dot (X i) wt.
   Proof.
-    assert (e : w (S t) = r t + scalar (ln (INR (S t))) wh + wt).
-    { apply path_forall; intro j.
-      change (w (S t) j
-              = w (S t) j - (ln (INR (S t)) * wh j + wt j) + ln (INR (S t)) * wh j + wt j).
-      ring_paths. }
-    rewrite e, !dot_plus_r, dot_scalar_r. reflexivity.
+    exact (loss_margin_split X (fun u => - logistic (- u)) L w0 wh wt t i).
   Qed.
 
   (** [⟨ŵ, v⟩ = Σᵢ βᵢ ⟨xᵢ, v⟩] when [ŵ = Σᵢ βᵢ xᵢ]. *)
@@ -352,7 +347,7 @@ Section Descent.
     (v : fvec (R := R) d)
     : dot wh v = sum_fin N (fun i => kkt_mult i * dot (X i) v).
   Proof.
-    rewrite hKKT, dot_sum_fin_l. apply ap. apply path_forall; intro i. apply dot_scalar_l.
+    exact (dot_wh_comb X wh kkt_mult hKKT v).
   Qed.
 
   (** Eq. 41: [⟨r(t+1) - r(t), r(t)⟩] point by point. *)
@@ -361,16 +356,11 @@ Section Descent.
       = sum_fin N (fun i => / L * logistic (- dot (X i) (w (S t))) * dot (X i) (r t)
           + - (ln (INR (S (S t))) - ln (INR (S t))) * (kkt_mult i * dot (X i) (r t))).
   Proof.
-    rewrite gd_residual_step, dot_plus_l, !dot_scalar_l, (dot_comm _ (r t)), dot_emp_grad,
-      (dot_wh_kkt hKKT), sum_fin_plus, <- !sum_fin_mult_l.
-    assert (e : sum_fin N (fun i => logistic (- dot (X i) (w (S t))) * dot (r t) (X i))
-                = sum_fin N (fun i => logistic (- dot (X i) (w (S t))) * dot (X i) (r t))).
-    { apply ap. apply path_forall; intro i. rewrite (dot_comm (r t) (X i)). reflexivity. }
-    rewrite e.
-    assert (e2 : sum_fin N (fun i => / L * logistic (- dot (X i) (w (S t))) * dot (X i) (r t))
-                 = / L * sum_fin N (fun i => logistic (- dot (X i) (w (S t))) * dot (X i) (r t))).
-    { rewrite sum_fin_mult_l. apply ap. apply path_forall; intro i. ring_paths. }
-    rewrite e2. ring_paths.
+    change (gd_residual X L w0 wh wt)
+      with (loss_residual X (fun u => - logistic (- u)) L w0 wh wt).
+    rewrite (loss_inner_sum X _ L w0 wh wt kkt_mult hKKT t).
+    apply sum_fin_ext. intro i.
+    change (loss_grad X (fun u => - logistic (- u))) with (emp_grad X). ring_paths.
   Qed.
 
   (** The bound on point [i]'s term at time [t]. *)

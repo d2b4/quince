@@ -971,6 +971,38 @@ pattern), so pass `dl` explicitly. `gd_residual_inc_le` uses only
 `≥ (1 - e^(-μ₋u)) e^(-u)` above `u₋`, in place of
 `LogisticResidual.logistic_neg_exp`.
 
+**Split again** 2026-11-01: the map splits (c2) into (c2a), Theorem
+9's assembly over `loss_grad X dl`, and (c2b), the tight-tail bounds
+on each point's term and Theorem 9 itself.
+
+**Landed (c2a)** 2026-11-01: `DeepLearning/ResidualBound` now states
+sections 2-3 for any `dl` with `hdl : forall u, dl u ≤ 0`:
+`loss_residual X dl L w0 wh wt`, `loss_residual_step`,
+`loss_residual_inc_le`, `loss_residual_inc_sum` (for any `f` with
+`IsSmoothVec L f (loss_grad X dl)` and `f ≥ 0`, e.g. `loss_risk X l`
+through `LossRisk.loss_risk_smooth`), `loss_residual_bounded`,
+`loss_direction_of_bounded` (straight from
+`direction_of_bounded_residual`), `loss_direction_of_inner`,
+`loss_margin_split`, `dot_wh_comb` and `loss_inner_sum` (eq. 41 for
+`ŵ = Σᵢ βᵢ xᵢ`, terms `- / L * dl uᵢ * zᵢ + - c * (βᵢ * zᵢ)`).
+`gd_residual` is `loss_residual X (fun u => - logistic (- u))`, and
+the logistic lemmas, with `LogisticResidual`'s `gd_margin_split`,
+`dot_wh_kkt` and `gd_inner_sum`, are instances; `- - σ` is not
+convertible with `σ`, so `gd_inner_sum` rewrites `loss_inner_sum`, then
+`change (loss_grad X (fun u => - logistic (- u))) with (emp_grad X)`
+before `ring_paths`. For (c2b), with `g = -ℓ'`, `q = e^(-u) =
+(a/τ) e^(-z)` on `S` and the tails of eqs. 39-40 (p. 21) as
+hypotheses over `u ≥ u₊`, `u ≥ u₋`: a support point with `z ≥ 0` has
+`u ≥ ln τ - ln a ≥ u₊` for `τ ≥ a e^(u₊)`, and its term is at most
+`a/τ²` (the bound of `support_pos_le` with `1/τ` for `1/(τ + aE)`)
+plus `a^(1+μ₊) τ^(-1-μ₊)`; with `z = -y < 0`, take `M` with
+`e^(-μ₋M) ≤ 1/2` and `δ` from `LossRisk.slope_below M`: if `u ≤ M`
+the term is `≤ 0` once `τ ≥ a/δ`; else, with `p = e^(-μ₋u) ≤ 1/2`,
+the term is at most `y q (p - y/(1+y))`, which is `≤ 0` unless
+`y < 2p < 1`, and then at most `2 e a K² τ^(-1-2μ₋)`; another point's
+term is `≤ 0` for `z ≤ 0` and at most `2 a τ^(-m)` for `z > 0` once
+`τ ≥ a e^(max(u₊,0))`. All are summable by `PSeries.p_series_le`.
+
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),
 Theorem 3 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's
