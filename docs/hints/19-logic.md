@@ -2161,10 +2161,28 @@ literals is by induction on `pw`, the main formula found by
 `InList`; the reduction lemma needs `nneg` of a cut formula's
 instances, which `ninst_nneg` gives.
 
+**Landed** (2026-10-31): (f3), as `Logic/PAOmegaInversion`
+(`seq_within`, `seq_within_cons`, `seq_within_head`, `nfalse`;
+`pw_inv_and_gen` with `pw_inv_andl`, `pw_inv_andr`; `pw_inv_all_gen`
+with `pw_inv_all`; `pw_inv_false_gen` with `pw_inv_false`) and
+`Logic/PAOmegaReduce` (`npos`, `npos_or_neg`, `cnf_lt_self_add`,
+`pw_reduce_pos` at `α + β`, `pw_reduce` at any height bounding `α + β`
+and `β + α`). No decidable equality on `nform` was needed: the general
+inversions take `Δ` with every formula either the inverted one or in
+`Γ` (`seq_within`), and constructors are told apart by transporting
+`is_nand`, `is_nall` or `npos`, and split by `nform_left`,
+`nform_right`, `nform_body` with a default. A `match` on an `nform 0`
+whose return type needs closed terms goes through the index with a
+path (`nfalse_at A : n = 0 -> Type`). For (f4): the cut case gets
+heights `ω^β` and `ω^γ` from the induction and needs `ω^β + ω^γ` and
+`ω^γ + ω^β` below `ω^α`, which `cnf_omega_pow_add_lt` gives for both,
+so `pw_reduce` applies with `δ := ω^α`.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
 and Goré, arXiv 2603.00487v1, LaTeX source (sections listed above)
-and the PDF's table of contents, p. 2 (text);
+and the PDF's table of contents, p. 2 (text), pp. 24, 28 and 30
+rendered;
 Swan and Uemura, arXiv 1905.03014, abstract; the statements typechecked
 at `05b6a89`.
