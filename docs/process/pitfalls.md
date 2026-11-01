@@ -814,6 +814,11 @@ entry when the tool is fixed so that the trap is gone.
 
 ## rocq-mcp
 
+- 2026-11-01: after `dune build` made the first module of a new
+  directory (`theories/DeepLearning/`), `rocq_start` with a preamble
+  importing it reported success, but the module's names were unbound
+  (`Locate` found nothing): the running server did not see the new
+  directory. `rocq_start` with `force_restart` loaded it.
 - 2026-10-31: an `Example ... := idpath` on `cipher 16 _ 2 * cipher 16
   _ 2` (numbers near `16⁸` in unary `nat`) made `rocq_start` on the
   file exhaust the server's 4 GB, before the theorem asked for; `dune
