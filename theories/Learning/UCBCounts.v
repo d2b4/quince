@@ -3,9 +3,10 @@
     [table x] is the table of their values at [x]. By induction on the
     round, each level [{T_j(t) = v}] of each count is measurable: the
     arm played next is chosen by two [fin_argmax] over values that are
-    finite sums, over the levels of the counts, of measurable functions
-    ([measurable_at_level]). So [T_i(n)] is a measurable real function
-    and has an expectation.
+    measurable functions taken at the levels of the counts
+    ([measurable_at_level], Measure/MeasurableSelect's
+    [measurable_select] at [FinNat (S N)]). So [T_i(n)] is a measurable
+    real function and has an expectation.
 
     Original, following Lattimore and Szepesvári, Bandit Algorithms
     (Cambridge University Press, 2020), authors' free online edition:
@@ -19,23 +20,25 @@
     2. The counts are measurable
 
     Layer: Learning.
-    Dependencies: UCB, ExploreCommit; Measure IndicatorReal,
+    Dependencies: UCB, ExploreCommit; Measure MeasurableSelect,
     MeasurableReal, Borel, MeasurableMap, SigmaAlgebra; Analysis
     FiniteArgmax, Ln, Sqrt; Reals Axioms, Derived, Ring, Order,
-    Inequalities; Numbers Linarith; Hierarchy FinSets, RangeSum,
-    Operations, Notations, HPropLattice, Subsets; HoTT Basics, Types,
-    Truncations, ExcludedMiddle, Spaces.Nat.
+    Inequalities; Numbers Linarith; Combinatorics FiniteTypes;
+    Hierarchy FinSets, FinNat, RangeSum, Operations, Notations,
+    HPropLattice, Subsets; HoTT Basics, Types, Truncations,
+    ExcludedMiddle, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import FinSets RangeSum Operations Notations HPropLattice
+From Quince.Hierarchy Require Import FinSets FinNat RangeSum Operations Notations HPropLattice
   Subsets.
+From Quince.Combinatorics Require Import FiniteTypes.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Ln Sqrt FiniteArgmax.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal
-  IndicatorReal.
+  MeasurableSelect.
 From Quince.Learning Require Import ExploreCommit UCB.
 
 Local Open Scope hierarchy_scope.
@@ -43,34 +46,6 @@ Local Open Scope hierarchy_scope.
 #[local] Existing Instance measurable_R.
 
 (** * 1. A value at a bounded level *)
-
-(** Only the term at [v = w] survives. *)
-Lemma sum_range_ind_out (h : nat -> R) (w n : nat) (hw : (n <= w)%nat)
-  : sum_range (fun v => ind (w = v) * h v) n = 0.
-Proof.
-  induction n as [| n IH]; [reflexivity |].
-  change (sum_range (fun v => ind (w = v) * h v) n + ind (w = n) * h n = 0).
-  rewrite (IH (leq_trans (leq_succ_r (leq_refl n)) hw)).
-  rewrite (ind_out (w = n)); [ring_paths |].
-  intro e. rewrite e in hw. exact (lt_irrefl n hw).
-Qed.
-
-Lemma sum_range_ind_eq (h : nat -> R) (w n : nat) (hw : (w < n)%nat)
-  : sum_range (fun v => ind (w = v) * h v) n = h w.
-Proof.
-  induction n as [| n IH]; [elim (not_lt_zero_r _ hw) |].
-  change (sum_range (fun v => ind (w = v) * h v) n + ind (w = n) * h n = h w).
-  destruct (dec (w = n)) as [e | ne].
-  - rewrite (sum_range_ind_out h w n (transport (fun z => (n <= z)%nat) e^ (leq_refl n))).
-    rewrite (ind_in _ e), e. ring_paths.
-  - assert (hl : (w < n)%nat).
-    { pose proof (leq_pred' hw) as l.
-      destruct l as [| n l]; [elim (ne idpath) | exact (leq_succ l)]. }
-    rewrite (IH hl), (ind_out _ ne). ring_paths.
-Qed.
-
-Example sum_range_ind_eq_two : sum_range (fun v => ind (1%nat = v) * INR v) 2 = INR 1
-  := sum_range_ind_eq INR 1 2 _.
 
 Section Level.
 
@@ -83,17 +58,11 @@ Section Level.
     (h : nat -> X -> R) (mh : forall v, IsMeasurableMap (h v))
     : IsMeasurableMap (fun x => h (f x) x).
   Proof.
-    set (L := fun v x => Build_HProp (f x = v)) in mf.
-    assert (mr : forall v, IsMeasurableMap (fun x => rind (L v) x * h v x)).
-    { intro v. pose proof (measurable_rind _ (mf v)). pose proof (mh v). exact _. }
-    assert (e : (fun x => h (f x) x) = fun x => sum_range (fun v => rind (L v) x * h v x) (S N)).
-    { apply path_forall; intro x. symmetry.
-      refine (_ @ sum_range_ind_eq (fun v => h v x) (f x) (S N) (leq_succ (hf x))).
-      apply fold_range_ext. intros v _. apply (ap (fun r => r * h v x)).
-      destruct (dec (f x = v)) as [p | p].
-      - rewrite (ind_in _ p). exact (rind_in (L v) _ p).
-      - rewrite (ind_out _ p). exact (rind_out (L v) _ p). }
-    rewrite e. exact (measurable_sum_range (fun v x => rind (L v) x * h v x) mr (S N)).
+    refine (measurable_select (D := FinNat (S N)) (fun x => (f x; leq_succ (hf x))) _
+              (fun d => h d.1) (fun d => mh d.1)).
+    intro d. refine (measurable_iff _ _ (mf d.1) _). intro x. split.
+    - intro p. exact (path_sigma_hprop (_; _) d p).
+    - intro p. exact (ap pr1 p).
   Qed.
 
 End Level.

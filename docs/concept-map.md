@@ -1090,13 +1090,5 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S13-15, found by the review of section 13 (2026-11-01):
-`Learning/UCBCounts`' `measurable_at_level` (`x ↦ h (f x) x` is
-measurable for a bounded `f : X -> nat` with measurable levels and
-measurable `h v`) is `Measure/MeasurableSelect`'s `measurable_select` at
-the finite type `FinNat (S N)`, through `x ↦ (f x; _)`; it is proved again
-in 16 lines by a sum of indicators. Users: `UCBCounts`' `measurable_ucb_arm`
-and `measurable_count`. Fix, one batch: derive
-`measurable_at_level` from `measurable_select`, the levels of
-`(f x; _)` being those of `f` since `_ < _` is a proposition; statement
-unchanged.
+None open.
+

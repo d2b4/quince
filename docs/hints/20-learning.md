@@ -998,7 +998,9 @@ and `INR 1 ≠ 0` go through `field_paths` with `Rlt_Req_neq'` and
 **Landed (b3), 2026-11-01.** In three files. `Learning/UCBCounts`
 has `table` (`table x i s = rw i s x`), `measurable_at_level` (a
 bounded `nat`-valued `f` with measurable levels makes
-`x ↦ h (f x) x` measurable, through `sum_range_ind_eq`),
+`x ↦ h (f x) x` measurable; since the 2026-11-01 fix of S13-15 it is
+`Measure/MeasurableSelect`'s `measurable_select` at `FinNat (S N)`, and
+`sum_range_ind_eq` is gone),
 `measurable_index`, `measurable_ucb_arm`, `measurable_counts` (the
 levels `{T_j(t) = v}`, by induction on `t`) and `measurable_count`.
 `Learning/UCBTails` has `stack_mean_subgaussian` (proxy `/ INR s`),
