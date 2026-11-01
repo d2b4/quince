@@ -1058,4 +1058,48 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+- **S21-1** (review of section 21, 2026-11-01): four lemmas pick the
+  largest or smallest element of a list of reals on one side of a
+  point, each by the same 25-line induction, differing only in whether
+  the bound is strict: `list_max_below` and `list_min_above` (`≤`) in
+  `DeepLearning/ReluPiecewiseLinear`, and `list_max_lt` and
+  `list_min_gt` (`<`) in `DeepLearning/ReluRepresent`. One statement
+  over a decidable predicate (the largest element of `P` satisfying
+  `Q`, or none satisfies it, and its mirror for the smallest) gives
+  all four. Fixing it removes about 50 lines and brings
+  `ReluRepresent` (285 lines) and `ReluPiecewiseLinear` (273) under
+  the 250-line guideline; the next knot argument (depth separation's
+  sawtooth) would otherwise copy them a third time. Fix (one batch):
+  `list_max_such` and `list_min_such` in `DeepLearning/PiecewiseLinear`,
+  which both files import; the four lemmas become instances or are
+  deleted and their two uses rewritten. `pwl_relu_comp` and
+  `pwl_remove_knot` keep their statements.
+- **S21-2** (review of section 21, 2026-11-01): three lemmas of section
+  21 restate laws the library already has. `nonneg_of_mul_nonneg`
+  (`ReluPiecewiseLinear`) is `Hierarchy/OrderedSquares`'s
+  `nonneg_of_mult_pos_l` at `R`; `sum_kronecker_l` (`Feedforward`) is
+  `FreeModule.sum_kronecker` with the product commuted; and
+  `fvec_plus_zero` (`FeedforwardGradient`) is `monoid_unit_r` through
+  `isleftmodule_fvec`. Beside them, `pos_of_mul_pos` and
+  `pos_of_mul_neg` (`ReluPiecewiseLinear`, used there and in
+  `ReluDensity`) are ordered-field facts proved at `R`, the strict
+  forms of `nonneg_of_mult_pos_l`. Fixing it keeps the sign lemmas in
+  one place, where the order steps of later rows will look for them.
+  Fix (one batch): `pos_of_mult_pos_l` (and its negative form) over
+  `IsOrderedField` in `OrderedSquares` beside `nonneg_of_mult_pos_l`;
+  the five local lemmas deleted and their uses renamed. No statement of
+  a row's main theorem changes.
+- **S21-3** (review of section 21, 2026-11-01): `relu_sum`
+  (`DeepLearning/ReluRepresent`), a list of neurons `((c, w), t)`, is a
+  second encoding of a one-variable shallow ReLU network beside
+  `Feedforward.shallow`, and nothing relates the two. So row (b1)'s
+  `net1_shallow`, which the row describes as "a deep one-variable ReLU
+  network is shallow", and row (b2)'s `relu_universal_1d` conclude in
+  `relu_sum`, not in `shallow relu`; Universal approximation (b), whose
+  hint records the gap, cannot use either as stated. Fixing it makes
+  both rows' results statements about the feedforward row's networks.
+  Fix (one batch): a lemma `relu_sum_shallow` giving, for a list `ns`
+  of length `m`, the `a`, `W` and `b` of width `m` with `shallow relu a
+  W b d (fun _ => x) = relu_sum ns x + d`, and corollaries of
+  `net1_shallow` and `relu_universal_1d` stated with `shallow relu`;
+  the hint's note in "Universal approximation (b)" removed.
