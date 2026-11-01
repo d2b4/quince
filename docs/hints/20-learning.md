@@ -20,6 +20,17 @@ repeat them only in their scratch files.
 
 ## PAC learning (a)
 
+**Landed, 2026-10-31.** `Probability/IndependentSample` has
+`IndependentSeq`, `IdenticalLaws`, `independent_seq_map`,
+`independent_seq_real` (the hint's `independent_seq_compose`) and
+`prob_sample_all`; `expectation_identical` was not needed and is not
+there. `Learning/FiniteRealizable` has the shapes below, without the
+`0 ≤ eps` hypotheses, plus `prob_consistent_realizable` and
+`erm_realizable`, Corollary 2.3 for an ERM rule `erm : X -> nat` that is
+consistent whenever some hypothesis is. `consistent` uses `sel_inter`.
+On the reals, `Rle_lt_dec` decides `x ≤ y` or `y < x`; `not_lt_le_flip`
+finds no `IsFullPseudoOrder R` instance.
+
 **Statements.** Shalev-Shwartz and Ben-David, *Understanding Machine
 Learning* (Cambridge University Press, 2014), read in the authors'
 online copy (its page numbers differ from print, its section numbers

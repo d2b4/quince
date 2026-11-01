@@ -37,7 +37,7 @@ moved here on 2026-10-16 under the `Quince` namespace.
 | `ledger/Original-Foundations.md` | original files of `Hierarchy/`, `Numbers/`, `Reals/`, `OrderTheory/`, `Combinatorics/`, `NumberTheory/`, `Categories/`, `TypeTheory/`, `SyntheticHomotopy/`, `Experiments/` and `Smoke.v` |
 | `ledger/Original-Analysis.md` | original files of `Analysis/` and `Complexity/` |
 | `ledger/Original-Measure.md` | original files of `Measure/` |
-| `ledger/Original-Probability.md` | original files of `Probability/` and `Statistics/` |
+| `ledger/Original-Probability.md` | original files of `Probability/`, `Statistics/` and `Learning/` |
 | `ledger/Original-Algebra.md` | original files of `Algebra/`, `LinearAlgebra/`, `Tensor/` and `Topology/` |
 | `ledger/Original-Optimization.md` | original files of `Optimization/` and `MDP/` |
 | `ledger/Original-Logic.md` | original files of `Logic/` |

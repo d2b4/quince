@@ -1,6 +1,6 @@
 # Original: probability and statistics
 
-Rows for the original files (no upstream proof) under `theories/Probability/`, `theories/Statistics/`.
+Rows for the original files (no upstream proof) under `theories/Probability/`, `theories/Statistics/`, `theories/Learning/`.
 Their history is in `Original.md`; the conventions are in
 `docs/sources/ledger.md`.
 
@@ -93,6 +93,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Probability/AdaptiveHistory.v` | original over `Probability/BernoulliHistory` [66] |
 | `theories/Probability/MassTwoPoint.v` | original over `Probability/TwoPointBound` [67] |
 | `theories/Probability/AdaptiveTwoPoint.v` | original over `Probability/AdaptiveHistory` and `MassTwoPoint` [68] |
+| `theories/Probability/IndependentSample.v` | original (samples of random elements of any measurable space) [69] |
+| `theories/Learning/FiniteRealizable.v` | original over `Probability/IndependentSample` [70] |
 
 Notes:
 
@@ -164,3 +166,5 @@ Notes:
 66. (an adaptive sampling algorithm naming the pair of each draw from the draws before; the law of its record of `t` draws under a model `q` of the pairs' success probabilities as a finite probability space; the visits to each pair, adding up to `t` on every record and in expectation; the algorithms of Azar, Munos and Kappen (2013), authors' manuscript hal-00831875v1, footnote 8 (p. 23); 2026-10-28)
 67. (the two-point bound `B² ≤ 2 (P (not A) + Q A)` for any two finite laws, `B` their affinity, as in 63; Jensen's inequality for `exp` from the tangent at the mean; `ln x ≥ 1 - 1/x`, so one draw at `p` lowers the expected log ratio by at most `χ²(p, q)`; for lemma 16 of Azar, Munos and Kappen (2013), authors' manuscript hal-00831875v1, pp. 21-23, at a random number of draws; 2026-10-28)
 68. (for two models read by the same adaptive algorithm of 66, the record's likelihood ratio, the affinity of the record laws at least `exp (-E_P[C]/2)`, `C` the records' chi-square cost, by 67; an estimator missing `c₀` under one or `c₁` under the other by more than `ε` with probabilities summing to at least `exp (-E_P[C])/2`; lemma 16 of Azar, Munos and Kappen (2013), pp. 21-23, for adaptive algorithms (footnote 8), with Jensen's inequality in place of the paper's Chernoff event; 2026-10-28)
+69. (independence and equal laws of a sequence of random elements of any measurable space, generalising `IndependentRVSeq`; the probability that the first `m` points lie in one set is the `m`-th power; Shalev-Shwartz and Ben-David, *Understanding Machine Learning* (2014), authors' online copy, section 2.3.1, eq. (2.8), p. 40; 2026-10-31)
+70. (risk as the probability of an error set, consistency with a sample, the union bound over misleading samples, Corollary 2.3 and its form for an ERM rule; Shalev-Shwartz and Ben-David (2014), authors' online copy, section 2.3.1, pp. 38-41, read on the rendered pp. 40-41; 2026-10-31)
