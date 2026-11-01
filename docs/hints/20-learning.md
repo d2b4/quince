@@ -861,6 +861,16 @@ vectors are `fvec d` with `dot`, so no norm instance was needed.
 
 ## Online learning and bandits (a)
 
+**Landed, 2026-11-01.** `Learning/Hedge` has `hoeffding_weights`, the
+definitions `cum`, `potential`, `hedge_weight` and `hedge_reward` over
+`Fin k`, and `potential_pos`, `hedge_weight_nonneg`, `hedge_weight_sum`,
+`potential_step`, `ln_potential_le`, `cum_le_ln_potential`,
+`hedge_regret` and `hedge_regret_tuned`, as planned below. Step 3 needs
+no centring: the chord on `[0, 1]` and then `hoeffding_chord` on
+`[-μ, 1 - μ]`. `field_paths` states its side conditions on unfolded
+numerals, so `0 < 2 * 4` from `linarith` does not discharge them; pass
+`Rmult_lt_0_compat _ _ Rlt_0_2 (Rmult_lt_0_compat _ _ Rlt_0_2 Rlt_0_2)`.
+
 **Statements.** Lattimore and Szepesvári, *Bandit Algorithms*
 (Cambridge University Press, 2020), read in the authors' free online
 edition (same content, page numbers differ from print):
