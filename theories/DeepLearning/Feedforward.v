@@ -255,26 +255,24 @@ Example relu_id_out_at (n : nat) (i k : Fin n)
     = (kronecker n i k, - kronecker n i k).
 Proof. unfold relu_id_out. rewrite fin_app_l, fin_app_r. reflexivity. Qed.
 
-Lemma sum_kronecker_l {n : nat} (v : fvec (R := R) n) (k : Fin n)
-  : sum_fin n (fun l => kronecker n k l * v l) = v k.
-Proof. refine (_ @ sum_kronecker n v k). apply sum_fin_ext; intro l. ring_paths. Qed.
-
 Theorem relu_identity_layer `{Funext} {n : nat} (x : fvec (R := R) n)
   : matrix_apply (relu_id_out n) (act_vec relu (matrix_apply (relu_id_in n) x)) = x.
 Proof.
   apply path_forall; intro i. unfold matrix_apply. rewrite sum_fin_split.
   rewrite (sum_fin_ext n (fun k => relu_id_out n i (fin_l n n k) * _)
-             (fun k => kronecker n i k * relu (x k))).
+             (fun k => relu (x k) * kronecker n i k)).
   2:{ intro k. unfold relu_id_out, act_vec, relu_id_in. rewrite !fin_app_l.
-      apply ap, ap. exact (sum_kronecker_l x k). }
+      rewrite (sum_fin_ext n _ (fun l => x l * kronecker n k l)).
+      2:{ intro l. exact (Rmult_comm _ _). }
+      rewrite (sum_kronecker n x k). exact (Rmult_comm _ _). }
   rewrite (sum_fin_ext n (fun k => relu_id_out n i (fin_r n n k) * _)
-             (fun k => kronecker n i k * (- relu (- x k)))).
+             (fun k => - relu (- x k) * kronecker n i k)).
   2:{ intro k. unfold relu_id_out, act_vec, relu_id_in. rewrite !fin_app_r.
-      rewrite (sum_fin_ext n _ (fun l => kronecker n k l * (- x l))).
-      2:{ intro l. change (- kronecker n k l * x l = kronecker n k l * (- x l)). ring_paths. }
-      rewrite (sum_kronecker_l (fun l => - x l) k).
-      change (- kronecker n i k * relu (- x k) = kronecker n i k * (- relu (- x k))).
+      rewrite (sum_fin_ext n _ (fun l => - x l * kronecker n k l)).
+      2:{ intro l. change (- kronecker n k l * x l = - x l * kronecker n k l). ring_paths. }
+      rewrite (sum_kronecker n (fun l => - x l) k).
+      change (- kronecker n i k * relu (- x k) = - relu (- x k) * kronecker n i k).
       ring_paths. }
-  rewrite (sum_kronecker_l (fun k => relu (x k)) i), (sum_kronecker_l (fun k => - relu (- x k)) i).
+  rewrite (sum_kronecker n (fun k => relu (x k)) i), (sum_kronecker n (fun k => - relu (- x k)) i).
   exact (relu_sub_opp (x i)).
 Qed.

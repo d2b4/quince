@@ -24,13 +24,13 @@
     Dependencies: ReluRepresent, ReluPiecewiseLinear, PiecewiseLinear,
     Feedforward; Analysis UniformContinuity, ExtremeValue; Reals Axioms,
     Derived, Ring, Order, Inequalities, Parts, Abs, Dist, Archimedean; Numbers
-    Linarith; Hierarchy List, Operations, Notations; HoTT Basics, Types,
+    Linarith; Hierarchy List, Operations, Notations, OrderedSquares; HoTT Basics, Types,
     Truncations.Core, ExcludedMiddle, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle Spaces.Nat.Core.
-From Quince.Hierarchy Require Import List Operations Notations.
+From Quince.Hierarchy Require Import List Operations Notations OrderedSquares.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Parts Abs Dist
   Archimedean.
 From Quince.Numbers Require Import Linarith.
@@ -83,14 +83,14 @@ Proof.
   { unfold u. field_paths. exact (Rlt_Req_neq' _ hh). }
   apply Rabs_def1.
   - assert (k : 0 < eps - u).
-    { apply (pos_of_mul_pos h); [exact hh|].
+    { apply (pos_of_mult_pos_l h); [exact hh|].
       assert (e' : h * (eps - u)
                    = (p + h - x) * (eps - (fp - fx)) + (x - p) * (eps - (fq - fx))).
       { transitivity (h * eps - h * u). { ring_paths. } rewrite e. ring_paths. }
       rewrite e'. apply comb_pos; linarith. }
     linarith.
   - assert (k : 0 < u - - eps).
-    { apply (pos_of_mul_pos h); [exact hh|].
+    { apply (pos_of_mult_pos_l h); [exact hh|].
       assert (e' : h * (u - - eps)
                    = (p + h - x) * ((fp - fx) - - eps) + (x - p) * ((fq - fx) - - eps)).
       { transitivity (h * u + h * eps). { ring_paths. } rewrite e. ring_paths. }
@@ -170,7 +170,7 @@ Proof.
       split; [exact (Rlt_Req_neq' _ hdel)|]. exact (Rlt_Req_neq' _ hS). }
     pose proof (Rmult_lt_compat_l del _ _ hdel hN).
     assert (0 < del - h); [|linarith].
-    apply (pos_of_mul_pos (INR (S N))); [exact hS|]. rewrite e. linarith. }
+    apply (pos_of_mult_pos_l (INR (S N))); [exact hS|]. rewrite e. linarith. }
   assert (ga : forall k, a ≤ unif_grid a h k).
   { intro k. unfold unif_grid.
     assert (0 ≤ INR k * h) by (apply Rmult_le_pos; [apply INR_nonneg | linarith]).

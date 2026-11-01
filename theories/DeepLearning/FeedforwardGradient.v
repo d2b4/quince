@@ -30,12 +30,12 @@
     Gradient, GradientProduct; LinearAlgebra DotProduct; Algebra
     Module, FreeModule, Matrix, MatrixRing; Combinatorics ListSum;
     Reals Axioms, Ring; Hierarchy List, FinSets, Operations,
-    Notations; HoTT Basics, Types.
+    Notations, Monoid; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List FinSets Operations Notations.
+From Quince.Hierarchy Require Import List FinSets Operations Notations Monoid.
 From Quince.Reals Require Import Axioms Ring.
 From Quince.Combinatorics Require Import ListSum.
 From Quince.Algebra Require Import Module FreeModule Matrix MatrixRing.
@@ -86,9 +86,6 @@ Section Gradients.
 
   Context `{Funext}.
 
-  Lemma fvec_plus_zero {k : nat} (v : fvec (R := R) k) : v + 0 = v.
-  Proof. apply path_forall; intro i. change (v i + 0 = v i). ring_paths. Qed.
-
   (** The backward pass through a network fed by [u] is [u]'s backward
       pass at the network's own. *)
   Lemma ffnet_vexpr_on_backward (p : Primitive) {n k m : nat} (N : ffnet k m)
@@ -98,10 +95,12 @@ Section Gradients.
   Proof.
     revert n u x a.
     induction N as [k m W b | k h m W b N IH]; intros n u x a.
-    - cbn. rewrite !fvec_plus_zero. reflexivity.
+    - cbn. rewrite (monoid_unit_r (A := fvec n) (op := plus)), (monoid_unit_r (A := fvec k) (op := plus)).
+      reflexivity.
     - cbn. rewrite (IH _ _ _ _). unfold ffnet_vexpr. cbn.
       rewrite (IH _ (vx_map p (vx_add (vx_matvec W vx_input) (vx_const b)))). cbn.
-      rewrite !fvec_plus_zero. reflexivity.
+      rewrite (monoid_unit_r (A := fvec n) (op := plus)), (monoid_unit_r (A := fvec k) (op := plus)).
+      reflexivity.
   Qed.
 
   (** * 2. The gradient in the input *)

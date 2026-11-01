@@ -5,7 +5,9 @@
     an ordered field a square is non-negative, vanishes only at zero,
     and a non-negative element bounds every element whose square its
     square bounds, so non-negative square roots are unique;
-    multiplication by a positive element reflects non-negativity. The
+    multiplication by a positive element reflects non-negativity and
+    positivity, and a negative product with a negative factor has a
+    positive other factor. The
     inner products of section 11 use these for Cauchy-Schwarz and the
     Euclidean norm.
 
@@ -13,7 +15,9 @@
     ([sub_nonneg], [mul_le_mul_of_nonneg_left], [mul_le_mul], [mul_self_le_mul_self],
     [add_eq_zero_iff_of_nonneg],
     [mul_self_nonneg], [mul_self_eq_zero], [abs_le_of_sq_le_sq],
-    [mul_self_inj], [nonneg_of_mul_nonneg_right]); the
+    [mul_self_inj], [nonneg_of_mul_nonneg_right]), with the strict forms
+    from Algebra.Order.GroupWithZero.Basic ([pos_of_mul_pos_right]) and
+    Algebra.Order.Ring.Unbundled.Basic ([pos_of_mul_neg_right]); the
     proofs use only the fields of Hierarchy/OrderedRing and the lemmas
     of Hierarchy/OrderedField. No type in this
     layer carries an ordered ring, so the lemmas have no example here;
@@ -145,6 +149,23 @@ Section OrderedFieldSquares.
     refine (ap (fun w => w * x) (cring_mult_comm (/ a) a @ decfield_mult_inv a _) @ _).
     - exact (fun e => ne_of_lt 0 a ha e^).
     - exact (monoid_unit_l (op := mult) x).
+  Qed.
+
+  (** Multiplying by a positive element reflects positivity. *)
+  Lemma pos_of_mult_pos_l (a x : A) (ha : 0 < a) (p : 0 < a * x) : 0 < x.
+  Proof.
+    refine (transport (fun w => 0 < w) _ (strict_ordered_ring_mult_pos (/ a) (a * x) (inv_pos a ha) p)).
+    refine (sg_assoc (op := mult) _ _ _ @ _).
+    refine (ap (fun w => w * x) (cring_mult_comm (/ a) a @ decfield_mult_inv a _) @ _).
+    - exact (fun e => ne_of_lt 0 a ha e^).
+    - exact (monoid_unit_l (op := mult) x).
+  Qed.
+
+  (** A negative product with a negative element has a positive factor. *)
+  Lemma pos_of_mult_neg_l (a x : A) (ha : a < 0) (p : a * x < 0) : 0 < x.
+  Proof.
+    refine (pos_of_mult_pos_l (- a) x (neg_pos_of_neg a ha) _).
+    exact (transport (fun w => 0 < w) (ring_neg_mult_l a x)^ (neg_pos_of_neg _ p)).
   Qed.
 
   (** A non-negative square root is unique. *)

@@ -1058,21 +1058,6 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S21-2** (review of section 21, 2026-11-01): three lemmas of section
-  21 restate laws the library already has. `nonneg_of_mul_nonneg`
-  (`ReluPiecewiseLinear`) is `Hierarchy/OrderedSquares`'s
-  `nonneg_of_mult_pos_l` at `R`; `sum_kronecker_l` (`Feedforward`) is
-  `FreeModule.sum_kronecker` with the product commuted; and
-  `fvec_plus_zero` (`FeedforwardGradient`) is `monoid_unit_r` through
-  `isleftmodule_fvec`. Beside them, `pos_of_mul_pos` and
-  `pos_of_mul_neg` (`ReluPiecewiseLinear`, used there and in
-  `ReluDensity`) are ordered-field facts proved at `R`, the strict
-  forms of `nonneg_of_mult_pos_l`. Fixing it keeps the sign lemmas in
-  one place, where the order steps of later rows will look for them.
-  Fix (one batch): `pos_of_mult_pos_l` (and its negative form) over
-  `IsOrderedField` in `OrderedSquares` beside `nonneg_of_mult_pos_l`;
-  the five local lemmas deleted and their uses renamed. No statement of
-  a row's main theorem changes.
 - **S21-3** (review of section 21, 2026-11-01): `relu_sum`
   (`DeepLearning/ReluRepresent`), a list of neurons `((c, w), t)`, is a
   second encoding of a one-variable shallow ReLU network beside

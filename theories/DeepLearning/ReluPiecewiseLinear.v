@@ -21,12 +21,12 @@
     Layer: DeepLearning.
     Dependencies: PiecewiseLinear, Feedforward; Reals Axioms, Derived,
     Ring, Order, Inequalities, Parts; Numbers Linarith; Hierarchy List,
-    ListLength, Operations, Notations; HoTT Basics, Types.
+    ListLength, Operations, Notations, OrderedSquares; HoTT Basics, Types.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types.
-From Quince.Hierarchy Require Import List ListLength Operations Notations.
+From Quince.Hierarchy Require Import List ListLength Operations Notations OrderedSquares.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Parts.
 From Quince.Numbers Require Import Linarith.
 From Quince.DeepLearning Require Import Feedforward PiecewiseLinear.
@@ -72,25 +72,6 @@ Proof.
   rewrite (Rinv_l _ hD). ring_paths.
 Qed.
 
-Lemma pos_of_mul_pos (a u : R) (ha : 0 < a) (h : 0 < a * u) : 0 < u.
-Proof.
-  apply (Rmult_lt_reg_l a 0 u ha).
-  assert (e : a * 0 = 0) by ring_paths. rewrite e. exact h.
-Qed.
-
-Lemma pos_of_mul_neg (a u : R) (ha : a < 0) (h : a * u < 0) : 0 < u.
-Proof.
-  apply (pos_of_mul_pos (- a) u); [linarith|].
-  assert (e : - a * u = - (a * u)) by ring_paths. rewrite e. linarith.
-Qed.
-
-Lemma nonneg_of_mul_nonneg (a u : R) (ha : 0 < a) (h : 0 ≤ a * u) : 0 ≤ u.
-Proof.
-  destruct (Rle_lt_dec 0 u) as [hu | hu]; [exact hu|].
-  assert (hp : 0 < a * (- u)) by (apply Rmult_lt_0_compat; [exact ha | linarith]).
-  assert (e : a * (- u) = - (a * u)) by ring_paths. rewrite e in hp. linarith.
-Qed.
-
 (** If [f] is affine on [[s, t]] and changes sign between [x < y] inside
     it, the zero of the chord over [[s, t]] lies strictly between. *)
 Lemma pwl_cross (f : R -> R) (s x y t : R) (hsx : s ≤ x) (hxy : x < y) (hyt : y ≤ t)
@@ -116,15 +97,15 @@ Proof.
     rewrite <- ey. ring_paths. }
   destruct hc as [[h1 h2] | [h1 h2]].
   - assert (hD : 0 < f t - f s).
-    { apply (pos_of_mul_pos (y - x)); [exact hyx|]. rewrite e1.
+    { apply (pos_of_mult_pos_l (y - x)); [exact hyx|]. rewrite e1.
       apply Rmult_lt_0_compat; [exact hts | linarith]. }
     assert (hD0 : f t - f s <> 0) by exact (fun e => Rlt_not_le _ _ hD (Rle_of_eq _ _ e)).
     split.
     + assert (hfx : 0 < - f x) by linarith.
       pose proof (Rmult_lt_0_compat _ _ hts hfx) as hp. rewrite <- (ex' hD0) in hp.
-      pose proof (pos_of_mul_pos _ _ hD hp). linarith.
+      pose proof (pos_of_mult_pos_l _ _ hD hp). linarith.
     + pose proof (Rmult_lt_0_compat _ _ hts h2) as hp. rewrite <- (ey' hD0) in hp.
-      pose proof (pos_of_mul_pos _ _ hD hp). linarith.
+      pose proof (pos_of_mult_pos_l _ _ hD hp). linarith.
   - assert (hD : f t - f s < 0).
     { assert (hn : (y - x) * (f t - f s) < 0).
       { rewrite e1. assert (e : (t - s) * (f y - f x) = - ((t - s) * (f x - f y))) by ring_paths.
@@ -133,7 +114,7 @@ Proof.
         linarith. }
       assert (e : (y - x) * (f t - f s) = - ((y - x) * (- (f t - f s)))) by ring_paths.
       rewrite e in hn. assert (0 < - (f t - f s)).
-      { apply (pos_of_mul_pos (y - x)); [exact hyx | linarith]. }
+      { apply (pos_of_mult_pos_l (y - x)); [exact hyx | linarith]. }
       linarith. }
     assert (hD0 : f t - f s <> 0) by exact (fun e => Rlt_not_le _ _ hD (Rle_of_eq _ _ e^)).
     split.
@@ -141,13 +122,13 @@ Proof.
       { rewrite (ex' hD0). assert (e : (t - s) * - f x = - ((t - s) * f x)) by ring_paths.
         rewrite e. assert (0 < (t - s) * f x) by exact (Rmult_lt_0_compat _ _ hts h2).
         linarith. }
-      pose proof (pos_of_mul_neg _ _ hD hp). linarith.
+      pose proof (pos_of_mult_neg_l _ _ hD hp). linarith.
     + assert (hp : (f t - f s) * (y - chord_zero f s t) < 0).
       { rewrite (ey' hD0). assert (e : (t - s) * f y = - ((t - s) * (- f y))) by ring_paths.
         rewrite e.
         assert (0 < (t - s) * (- f y)) by (apply Rmult_lt_0_compat; [exact hts | linarith]).
         linarith. }
-      pose proof (pos_of_mul_neg _ _ hD hp). linarith.
+      pose proof (pos_of_mult_neg_l _ _ hD hp). linarith.
 Qed.
 
 (** * 2. ReLU after a piecewise-linear function *)
@@ -198,13 +179,13 @@ Proof.
         { transitivity (- ((y - x) * f z)). { ring_paths. } rewrite ez. ring_paths. }
         rewrite e. assert (0 ≤ (y - z) * (- f x)) by (apply Rmult_le_pos; linarith).
         assert (0 ≤ (z - x) * (- f y)) by (apply Rmult_le_pos; linarith). linarith. }
-      pose proof (nonneg_of_mul_nonneg _ _ hyx h). linarith. }
+      pose proof (nonneg_of_mult_pos_l _ _ hyx h). linarith. }
     unfold relu.
     rewrite (pos_part_of_nonpos _ h1), (pos_part_of_nonpos _ h2), (pos_part_of_nonpos _ hz).
     ring_paths. }
   destruct (Rle_lt_dec 0 (f x)) as [h0x | hx0]; destruct (Rle_lt_dec 0 (f y)) as [h0y | hy0].
   - assert (hz : 0 ≤ f z).
-    { apply (nonneg_of_mul_nonneg (y - x)); [exact hyx|]. rewrite ez.
+    { apply (nonneg_of_mult_pos_l (y - x)); [exact hyx|]. rewrite ez.
       assert (0 ≤ (y - z) * f x) by (apply Rmult_le_pos; linarith).
       assert (0 ≤ (z - x) * f y) by (apply Rmult_le_pos; linarith). linarith. }
     unfold relu.
