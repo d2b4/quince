@@ -440,15 +440,23 @@ hand on each set `C` of the block (`ec_ghost`, `ec_adev`), extends to
 finite maxima by splitting `C` (`ec_vmax`) and to the supremum by
 `lintegral_sup_seq` (`sup_vmax`).
 
-For (b2b2), `ghost_signed`: the swap `SampleSwap.exchange` needs `G`
-measurable on `measurable_seq`, so state the ghost gap as a function
-of the sequence (`fun y => to_real (sup_seq ...)` with `y k` for
-`z k x`), prove it measurable with `measurable_sup_seq` and
-`measurable_coord`, and average `exchange` over `s` in `sign_space m`
-(a finite sum of expectations, `expectation_sum_range` or
-`integral_sum_fin`). Then `ghost_dev` composed with `swap_halves m s`
-is `signed_dev` at the signs `s` (pointwise, by `swap_halves_lo` and
-`swap_halves_hi`).
+**Landed (b2b2), 2026-10-31.** `Learning/GhostSigns` has the ghost
+gap of a sequence `seq_gap err m y`, measurable on `measurable_seq`,
+the signed gap `seq_signed err m t y` (`signed_sum t` over `Fin m`,
+divided by `m`), `sign_seq t` (signs extended by `false` past `m`),
+`swap_gap` (`seq_gap` after `swap_halves m (sign_seq t)` is
+`seq_signed`), `signed_dev z err m t x`, `expectation_fsum_sign` and
+`ghost_signed P z mz hi hl err merr m hm : expectation P (ghost_dev z
+err m) = expectation P (fun x => expect (sign_space m) (fun t =>
+signed_dev m t x))`. Under `HasTrChoice 0 nat`, as `exchange` is.
+
+For (b3): for fixed `x`, each term of `signed_dev m t x` is
+`|signed_sum t a_i| / m` with `a_i j ∈ [-1, 1]`, and only the patterns
+of the class on the `2m` points differ; bound the `E_σ` of the
+supremum by `SignMassart.sign_max_abs` (or `massart_abs`) over those
+patterns, counted by the growth function from `Learning/VcDimension`,
+then combine with `symmetrisation_ghost` and `ghost_signed`, and
+apply `markov`.
 
 **Statements.** Shalev-Shwartz and Ben-David (2014), authors' online
 copy:
