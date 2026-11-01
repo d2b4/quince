@@ -508,6 +508,21 @@ entry when the tool is fixed so that the trap is gone.
   σ-algebra a universe above the one the change of variables asks for.
   Use `measure_unique_choice` under `HasTrChoice 0 nat`
   (`Probability/SampleExchange.law_permuted`).
+- 2026-10-31: `cond_exp mu G sG sub` (Measure/CondExpL2) cannot take as
+  `G` a generated σ-algebra shown inside `X`'s by `generated_least`
+  (for instance `measurable_generated (block_event z m)` with
+  `generated_least _ (measurable_block_event z mz m)`): the `Lp` space it
+  works in is then at a lifted instance `@is_measurable X H1`, and
+  `lp_class` of an `LpFun` on `X` does not typecheck against it
+  ("Cannot enforce u = v"). Stating the lemmas for an abstract `G` in a
+  section and instantiating later fails the same way once they have
+  proofs: the proofs fix `G` at or below `X`'s universe. A further
+  trap: one `Qed` of this kind inside a section leaves constraints on
+  the section's universes, and a later lemma of the section then fails
+  where the same term typechecks in a fresh section. For a statement
+  about expectations on `X`, condition by hand on the sets of the
+  generated σ-algebra, by independence
+  (`Learning/Symmetrisation.ec_ghost`, `ec_adev`).
 
 ## Instance search
 

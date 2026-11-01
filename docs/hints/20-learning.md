@@ -421,10 +421,34 @@ because `Algebra/FreeGroupWords` declares `flip`; and `exchange`, for
 any measurable `G`, no bound needed). All need `HasTrChoice 0 nat`:
 `measure_unique_pi` reads the generated σ-algebra one universe above
 the one `integral_agree` asks for, and `measure_unique_choice` does
-not. (b2b), steps 2 and the sign average of `ghost_dev`, remains; the
-freezing lemma (`Probability/Freezing`) freezes one real variable, not
-a block of `m` points, so step 2 needs a block form of it or the
-product route.
+not. (b2b), steps 2 and the sign average of `ghost_dev`, remained;
+step 2 landed as (b2b1), below, without the freezing lemma.
+
+**Landed (b2b1), 2026-10-31.** Step 2 of the route below, with the
+row (b2b) split into (b2b1), present, and (b2b2), the sign average,
+absent. `Probability/SampleBlock` has `block_event` (the first `n`
+points' events, any measurable `Z`), `block_independent` and
+`measurable_block_term`. `Learning/Symmetrisation` has `loss01 err`
+(error sets `err : nat -> Z -> HProp`, not `Bool`), `ghost_risk z err`,
+`unif_dev P z err`, `ghost_dev z err` (the hint's shapes, with
+FiniteAgnostic's `risk` and `emp_risk` at `loss01 err`), their bounds
+in `[0, 1]` and measurability, and `symmetrisation_ghost P z mz hi hl
+err merr m hm`. The proof does not use a conditional expectation: an
+`L²` one on the first block's generated σ-algebra does not fit the
+universe of `X`'s (pitfalls, Universes, 2026-10-31). It conditions by
+hand on each set `C` of the block (`ec_ghost`, `ec_adev`), extends to
+finite maxima by splitting `C` (`ec_vmax`) and to the supremum by
+`lintegral_sup_seq` (`sup_vmax`).
+
+For (b2b2), `ghost_signed`: the swap `SampleSwap.exchange` needs `G`
+measurable on `measurable_seq`, so state the ghost gap as a function
+of the sequence (`fun y => to_real (sup_seq ...)` with `y k` for
+`z k x`), prove it measurable with `measurable_sup_seq` and
+`measurable_coord`, and average `exchange` over `s` in `sign_space m`
+(a finite sum of expectations, `expectation_sum_range` or
+`integral_sum_fin`). Then `ghost_dev` composed with `swap_halves m s`
+is `signed_dev` at the signs `s` (pointwise, by `swap_halves_lo` and
+`swap_halves_hi`).
 
 **Statements.** Shalev-Shwartz and Ben-David (2014), authors' online
 copy:
