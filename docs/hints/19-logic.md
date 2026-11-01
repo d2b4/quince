@@ -2274,6 +2274,17 @@ whose left conjunct is `nneg (nneg A)`: move along `nneg_nneg`.
 `pw_nalls` is stated at `fin_ht` heights; the parameters' ω-rules over
 a derivation at height `ω + k` need a version at any `cnf`.
 
+**Landed** (2026-10-31): (f6b), as `Logic/PAOmegaPA` (`ind_ht`,
+`pw_ind_iterate`, `pw_induction`, `nalls_ht`, `pw_nalls_cnf`,
+`succ_sub`, `pa_ind`, `peano`, `pw_pa_ind`, `pw_peano_axiom`,
+`peano_consistent_pw`), as planned above: no cut, the iterate at
+height `ind_ht (nrank A) m`, the instance at `ind_top` (`ω + 4`). The
+translated instance under `σ` is brought to `pw_induction`'s form by
+`rewrite <- ntr_fsubst` and a `change` to the computed `fsubst`, then
+`nsubst_ext` pointwise (`subst_lift_inst`, `subst_tzero`). In
+`pw_ax` and `pw_lit`, give `InList` proofs after unification
+(`refine (pw_ax X _ _); [exact ...|exact ...]`), not as arguments.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
