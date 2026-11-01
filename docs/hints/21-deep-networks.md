@@ -879,6 +879,22 @@ from one point. The file needs `#[local] Existing Instance
 isinnerproduct_dot`, as `Topology/Hilbert` does. `0 - v = - v` on
 `fvec` is pointwise `Rplus_0_l` through `path_forall`.
 
+**Landed (b2)** 2026-11-01: `DeepLearning/ImplicitBias` proves
+`direction_of_bounded_residual` for any sequence `w : nat -> fvec d`
+with `inner_norm dot (w t - scalar (ln (INR t)) wh) ≤ C` for
+`(1 <= t)%nat` and `0 < inner_norm dot wh`, through
+`norm_sub_abs_le` (reverse triangle), `unit_sub_le`
+(`‖x‖ ‖x/‖x‖ - y/‖y‖‖ ≤ 2‖x - y‖`) and `unit_scalar`; `T` comes from
+`Axioms.archimedes (exp K)` and `Ln.ln_increasing`. `gd_direction` is
+the hint's shape without `hL` and `h0`, which it does not use; it
+states `norm sqrt`, convertible with `inner_norm dot`. On `fvec`,
+`rewrite inner_norm_neg` (and `inner_norm_scalar`) leave an
+`IsInnerProduct (fvec d) dot` goal even with the local instance; close
+it with `exact isinnerproduct_dot`. A pointwise identity closes by
+`apply path_forall; intro j; change (<coordinates>); ring_paths`.
+(b3), Theorem 9's bounded residual, goes in a new file; its conclusion
+feeds `gd_direction`'s `hC` once `w̃` is absorbed into `C`.
+
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),
 Theorem 3 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's
