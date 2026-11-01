@@ -1056,4 +1056,53 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+- **S19-5** (review of section 19, 2026-11-01): two laws of the
+  pairing into a product built from pullbacks are proved again as
+  local definitions in ten partial setoid files. `pair_pr1_comp`
+  (`⟨u, v⟩ · (π₁ · f) = u · f`) is a `Local Definition` in
+  `Logic/PartialSetoid`, `PartialSetoidCategory`, `PartialSetoidCompose`,
+  `PartialSetoidMorphism`, `PartialSetoidProduct` and
+  `PartialSetoidFunRel`, and again as `pair_pr1_comp_ep`, `_lm` and
+  `_ee` in `PartialSetoidExpPer`, `PartialSetoidLam` and
+  `PartialSetoidExpEval`; `pair_pr2_comp` (`⟨u, v⟩ · (π₂ · f) = v · f`)
+  is a local definition in eight files: the six above but
+  `PartialSetoidCategory`, and, as `_ep`, `_lm` and `_li`, `PartialSetoidExpPer`,
+  `PartialSetoidLam` and `PartialSetoidLamImage`: seventeen copies,
+  each a one-line consequence of `pbpair_pr1` or `pbpair_pr2`
+  of `Logic/FinitePowers`. `eqm_top` (`x ≤ eqm u u`) is a `Local Lemma`
+  in both `PartialSetoidConstant` and `PartialSetoidMonoFormula`, from
+  `hd_eqm_refl` of `Logic/HyperdoctrineSoundness`. Fixing it states each
+  law once, so that the next partial setoid file, the blocked (g2h2)
+  among them, uses it instead of copying it again. Fix (one batch): `pbpair_pr1_comp` and `pbpair_pr2_comp` in
+  `FinitePowers`, section Products, beside `pbpair_pr1`; `hd_eqm_top`
+  beside `hd_eqm_refl`; the nineteen local copies deleted and their uses
+  renamed. No statement of a non-local declaration changes.
+- **S19-6** (review of section 19, 2026-11-01): `hd_times_bp_map`
+  (`s × 1` is `bp_map s 1`), `hd_times_id` and `hd_times_comp` (`s ↦
+  s × 1` is a functor) are laws of `hd_times` alone, but are proved in
+  `Logic/Tripos`, section 2, not in `Logic/Hyperdoctrine` beside
+  `hd_times`, `hd_times_pr1` and `hd_times_pr2`; `Logic/GenericPredicate`
+  uses `hd_times_bp_map`. The backlog line of 2026-10-30 on `Tripos`
+  asks for the move "with the `ProductInterp` laws above", which the
+  S7-15 fix (`1ccfa51`) has since moved, so that half of the line is
+  stale. Fixing it puts the functor laws where every hyperdoctrine file
+  (`HyperdoctrineLaws`, `HyperdoctrineSoundness`, the partial setoid
+  files) can use them without importing triposes. Fix (one batch): move
+  the three lemmas into `Hyperdoctrine`, which then imports
+  `Categories/Exponential` for `bp_map`; drop `Tripos`'s section 2;
+  update both headers and the backlog line, keeping its Pitts half.
+- **S19-7** (review of section 19, 2026-11-01): four files that
+  defect fixes split off are named in no map row: `Logic/ContextIncl`
+  (`ctx_incl` and its laws, from the S19-3 fix `614ce99`) and
+  `Logic/Fragments` (`neg_fragment`, `qfree`, `qfree_fsubst`, from the
+  S19-1 fix `58c20ea`), and, outside the section, `Hierarchy/ListPairs`
+  (the S14-5 fix `63989eb`) and `Hierarchy/Update` (the S12-14 fix
+  `31dcf24`). Fixing it lets the map find the files that rows in
+  several sections build on, as S17-9's fix did for
+  `TypeTheory/GlueValueSubst`. Fix (one batch, map only): add
+  `ContextIncl` and `Fragments`, with their main declarations, to the
+  Sources cell of section 19's row "Propositional and first-order logic
+  (a)"; `ListPairs` to section 2's "Linear arithmetic (c)", whose
+  `Numbers/FourierMotzkin` imports it; `Update` to section 12's
+  "Connectedness (c)", whose `Topology/ProductConnected` was its first
+  user.
