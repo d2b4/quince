@@ -86,7 +86,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Ring and field tactic bridge | present | Quince `Reals/Ring` (axiom-free since 2026-10-17: the Prop-valued equality has its carrier as a parameter, so it eliminates into paths); Stdlib `Ring`, `Field` through the allow-list |
 | Linear arithmetic (a): the rationals into any ordered field: `of_Q` an injective, order-preserving and order-reflecting ring map, agreeing with `of_nat` and `of_int` | present | Quince `Numbers/OfInt`, `OfQ`, `OfQOrder`, over `Hierarchy/OrderedField` and `Numbers/DecFieldTactic`; original, Coq-HoTT `Classes.theory.rationals`, `Classes.orders.fields` for the statement list only |
 | Linear arithmetic (b): linear forms: a reified syntax of linear terms with rational coefficients, its denotation in an ordered field, normalisation to a coefficient list, and soundness of normalisation | present | Quince `Numbers/LinearForm`, `LinearTerm`; original, Rocq Stdlib `micromega/RingMicromega`, `EnvRing` for the shape only |
-| Linear arithmetic (c): Fourier-Motzkin elimination on systems of linear forms, computed in Gallina over `Q`, sound: a refutation it finds is a non-negative combination of the hypotheses that denotes `0 < 0` | present | Quince `Numbers/LinearConstraint`, `FourierMotzkin`; soundness only, no completeness; original, Rocq Stdlib `micromega/Fourier`, `RingMicromega` for the certificate idea only |
+| Linear arithmetic (c): Fourier-Motzkin elimination on systems of linear forms, computed in Gallina over `Q`, sound: a refutation it finds is a non-negative combination of the hypotheses that denotes `0 < 0` | present | Quince `Numbers/LinearConstraint`, `FourierMotzkin`, over `Hierarchy/ListPairs` (`pairs_map`, `for_all_pairs_map`, `for_all_app`); soundness only, no completeness; original, Rocq Stdlib `micromega/Fourier`, `RingMicromega` for the certificate idea only |
 | Linear arithmetic (d): the tactic: Ltac reification of the goal and hypotheses over any `IsOrderedField`, negation of the goal, a call to (c), products distributed over sums; tested by re-proving ten lemmas of `Reals/Order` and `Reals/Inequalities` with it | present | Quince `Numbers/LinarithSound`, `LinarithAtoms`, `LinarithPoly`, `LinarithPolyCheck`, `Monomial`, `Linarith`, `LinarithTests`, `Numbers/RationalsReduce`; original, Rocq Stdlib `Lra` for the user interface only; no plugin |
 | Number-system interfaces (a): the integers as the initial ring, with `Numbers/Int` as an instance and any two models equivalent; the integers' order and absolute value | present | Quince `Algebra/IntInitial`, `Integers`, `IntegersOrder`, `IntegersInduction`, `IntegersAbs`, `Numbers/IntAbs`; re-proved from Coq-HoTT `Classes.interfaces.integers`, `Classes.orders.integers`, `nat_int`, `naturals`, `Classes.theory.integers`, `int_abs`, `Algebra.Rings.Z` |
 | Number-system interfaces (b): the rationals as the initial field of characteristic zero, with `Numbers/Rationals` as an instance and any two models equivalent; rounding | present | Quince `Algebra/RationalsToField`, `RationalsInterface`, `RationalsInterfaceOrder`; re-proved from Coq-HoTT `Classes.interfaces.rationals`, `round`, `Classes.theory.rationals` (its `Q+` and absolute-value lemmas go with the premetric spaces of section 12) |
@@ -427,7 +427,7 @@ The theory of the structures whose predicates section 1 defines.
 | Bar induction and the fan theorem: bars on lists, decidable and monotone bar induction, `nat`-graded uniform structures; the fan theorem gives uniform continuity of continuous maps | present | Coq-HoTT `Misc.BarInduction`, `FanTheorem`, `UStructures`, `Spaces.NatSeq.UStructure`, and `Misc.CompactTypes`' section `Uniform_Search` (`nat -> A` uniformly searchable for a searchable `A`); Quince `Topology/UStructure`, `BarInduction`, `BarInductionTypes`, `FanTheorem`, `UniformSearch` |
 | Connectedness (a): connected spaces; continuous images of connected spaces; intervals of `R` connected; path-connected spaces connected | present | Quince `Topology/Connected` (preconnected subsets, joins, images, maps to `Bool`), `IntervalConnected` (intervals by the intermediate value theorem; paths as maps `R -> X`); original, Mathlib `Topology.Connected.Basic`, `PathConnected` for the shapes; owner decision 2026-10-22 |
 | Connectedness (b): quotient topologies and their universal property; connected components | present | Quince `Topology/QuotientTopology` (coinduced and quotient topologies; quotients of preconnected spaces preconnected), `Components` (one universe up, no resizing; equal or disjoint; maps to discrete types factor through them; closedness waits for resizing); original, Mathlib `Topology.Order`, `Connected.Basic` for the shapes; owner decision 2026-10-22 |
-| Connectedness (c): products of connected spaces connected, binary (`ProductTopology`) and indexed (`PiTopology`) | present | Quince `Topology/ProductConnected` (`preconnected_prod`, `connected_prod`, `preconnected_prod_top`; `preconnected_pi` and `connected_pi` over an index type with decidable paths, by updating one coordinate at a time), `PiTopology`'s `continuous_pi`; original, Mathlib `Topology.Connected.Basic` (`IsPreconnected.prod`, `isPreconnected_univ_pi`) for the shapes |
+| Connectedness (c): products of connected spaces connected, binary (`ProductTopology`) and indexed (`PiTopology`) | present | Quince `Topology/ProductConnected` (`preconnected_prod`, `connected_prod`, `preconnected_prod_top`; `preconnected_pi` and `connected_pi` for an index with decidable paths, updating one coordinate at a time (`Hierarchy/Update`)), `PiTopology`'s `continuous_pi`; original, Mathlib `Topology.Connected.Basic` (`IsPreconnected.prod`, `isPreconnected_univ_pi`) for the shapes |
 
 ## 13. Measure theory (`theories/Measure/`)
 
@@ -821,7 +821,7 @@ Intuitionistic logic comes first; a classical result takes
 
 | Node | State | Sources |
 | --- | --- | --- |
-| Propositional and first-order logic (a): scoped formulas over section 17's terms, substitution laws; intuitionistic and classical ND with weakening, substitution, cut; G3, identity, G3 into ND | present | Quince `Logic/Syntax`, `NaturalDeduction` (`nd_subst`, `nd_dne`), `SequentG3` (`g3i_id`, `g3i_nd`); original, following Forster, Kirst and Wehr, arXiv 2006.04399v2, and Pfenning, 15-317 (2017); needs section 17's syntax with binding (a); split 2026-10-30 |
+| Propositional and first-order logic (a): scoped formulas over section 17's terms, substitution laws; intuitionistic and classical ND with weakening, substitution, cut; G3, identity, G3 into ND | present | Quince `Logic/Syntax`, `ContextIncl`, `Fragments`, `NaturalDeduction` (`nd_subst`, `nd_dne`), `SequentG3` (`g3i_id`, `g3i_nd`); original, following Forster, Kirst and Wehr, arXiv 2006.04399v2, and Pfenning, 15-317 (2017); needs section 17's syntax with binding (a); split 2026-10-30 |
 | Propositional and first-order logic (b): Heyting and Boolean semantics; Lindenbaum-Tarski algebras; propositional soundness and completeness for Heyting and Boolean algebras | present | Quince `OrderTheory/PreorderLattice`, `PreorderHeyting`, `Logic/HeytingSemantics` (`heyting_sound`, `boolean_sound`), `Lindenbaum` (`heyting_complete`, `boolean_complete`); original, following Forster, Kirst and Wehr, arXiv 2006.04399v2, section 4; needs (a) and section 1's Heyting and Boolean row |
 | Cut elimination (a): weakening, contraction, substitution and cut admissible in first-order G3; natural deduction into G3 | present | Quince `Logic/G3Structural` (`g3i_weaken`, `g3i_contract`, `g3i_subst`), `CutAdmissible` (`g3i_cut`, `nd_g3i`, `nd_iff_g3i`); original, following Pfenning, 15-317 Lectures 9-10 (2017), Theorems 4-5 (p. L9.7), Theorem 1 (p. L10.2), Theorem 2 (p. L10.6); needs "Propositional and first-order logic" (a); split 2026-10-30; [hint](hints/19-logic.md) |
 | Cut elimination (b): consistency, disjunction and existence properties; subformula property | present | Quince `Logic/G3Properties` (`g3i_consistent`, `g3i_disjunction`, `g3i_existence`, `g3i_no_lem`, `nd_disjunction`, `nd_existence`, `g3i_subformula`); original, following Pfenning, 15-317 Lecture 9 (2017), Theorems 1-2 (p. L9.6); needs (a); split 2026-10-30; [hint](hints/19-logic.md) |
@@ -1056,18 +1056,4 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S19-7** (review of section 19, 2026-11-01): four files that
-  defect fixes split off are named in no map row: `Logic/ContextIncl`
-  (`ctx_incl` and its laws, from the S19-3 fix `614ce99`) and
-  `Logic/Fragments` (`neg_fragment`, `qfree`, `qfree_fsubst`, from the
-  S19-1 fix `58c20ea`), and, outside the section, `Hierarchy/ListPairs`
-  (the S14-5 fix `63989eb`) and `Hierarchy/Update` (the S12-14 fix
-  `31dcf24`). Fixing it lets the map find the files that rows in
-  several sections build on, as S17-9's fix did for
-  `TypeTheory/GlueValueSubst`. Fix (one batch, map only): add
-  `ContextIncl` and `Fragments`, with their main declarations, to the
-  Sources cell of section 19's row "Propositional and first-order logic
-  (a)"; `ListPairs` to section 2's "Linear arithmetic (c)", whose
-  `Numbers/FourierMotzkin` imports it; `Update` to section 12's
-  "Connectedness (c)", whose `Topology/ProductConnected` was its first
-  user.
+None open.
