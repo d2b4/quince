@@ -1337,6 +1337,21 @@ of `Γ_{m,n}`: `(a e^{-x} - 1) x ≤ 2ε²` for `a = γₙψ_m ≥ 1/4`,
 `δ = O(t^{-μ})`. `a ≥ 1/4` follows from `γₙ, ψ_m ≥ 1/2` for large `t`,
 as on p. 37. `δ²/t` is summable by Analysis/PSeries.
 
+**Landed (c3d3b1)** 2026-11-01: `DeepLearning/StagePoint`; the map
+splits (c3d3b) into (c3d3b1), one point's term, and (c3d3b2), Lemma
+14's assembly. For `n ∈ S_m` (Quince stage `m - 1`), `stage_point_le`
+takes reals tied by hypotheses: `e^{-u} = Kψ e^{-s} e^{-z}`,
+`z = xₙᵀr(t)`, `u = xₙᵀw(t)`, `K = e^{-xₙᵀw̃}/∏_{r<m} ln∘ʳ t`. It
+bounds `g z - K(1 - s) z` by `K(4s² + 3ε²)`, `ε = 3(δ + c)`.
+Below the tail threshold `M` it needs `-ℓ' ≥ δ ≥ (3/2)K`, the
+`tail_support_low` route; the paper uses `w(t)ᵀxₙ → ∞` there.
+`plus_point_le` is eq. 88's `g z ≤ 2e^{-v}`, with `v = xₙᵀq(t) ≥ 0`.
+For (c3d3b2): sum eq. 41's form of `⟨r(t+1) - r(t), r(t)⟩` over the
+stages. On `S_m`, use eq. 67 (`StageDecomp.w_hat_eq67`) to split
+`ŵ_mᵀr` into the points' `-K(1 - s)z`. Then sum the bounds with
+`StageGamma.level_sq_series` and Lemma 16. Eq. 82's `q` step is
+`IteratedLogStep.iter_ln_step_abs`; eq. 85's is `StageH.h_stage_step`.
+
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),
 Theorem 3 and eq. 4 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's
