@@ -2114,9 +2114,41 @@ with `ψ` positive and `Δ₁`.
 `mu_theta_returns`, with no `isdiophantine_equiv`, and `nums (v x y)`
 is `sub2 (num x) (num y)` pointwise.
 
+**Split again** (2026-10-31): (f) into (f1) ordinal arithmetic on
+notations; (f2) `PA_ω`, its formulas and derivations; (f3) inversion
+and the reduction lemma; (f4) cut elimination and the consistency of
+`PA_ω`; (f5) excluded middle and the embedding of `nd`; (f6) PA and
+its consistency. Bryce and Goré's sections (numbers from the PDF's
+contents, v1): 2.1 Hilbert calculus for PA, 2.2 ordinals (p. 7), 2.3
+and 2.4 `PA_ω` and its derivations, 2.5 excluded middle with a bound,
+2.6 PA into `PA_ω`, 3.1 inversion, 3.2 Gödel's method, 3.3 cut
+elimination, 3.4 consistency of `PA_ω`, 3.5 PA and `PA_ω`, appendix A
+the FOL axioms. Planned departures, each recorded where it lands:
+their derivations carry exact heights (`ord_succ (ord_max α₁ α₂)`,
+with `ord_up` to raise one) and binary disjunctions for side formulas;
+here a sequent is a list, the main formula stays in it (Tait style, so
+contraction and exchange are not rules), and a height `α` only bounds
+its premises' heights from above. Their cut elimination lowers the
+degree at height `2^α` (`cut_elim_aux`); here `ω^α`, through a
+reduction lemma at height `α + β`, so (f1) needs ordinal addition and
+`ω^a` but not `2^a`. The quantifier rules range over numerals; a
+closed term enters through (f5)'s interchange of terms of equal value
+(their `LEM_term`). PA is Quince's `nd` with Q's axioms and the
+induction schema, not their Hilbert calculus.
+
+**Landed** (2026-10-31): (f1), as `Logic/CantorArith`
+(`cnf_trichotomy`, `cnf_le`, `cnf_add` with `cnf_add_cons_lt`,
+`cnf_add_cons_eq`, `cnf_add_cons_gt` for its three cases,
+`cnf_omega_pow`, `cnf_succ`, `cnf_max`, `cnf_nf_add`, `cnf_lt_add_r`,
+`cnf_le_add_r`, `cnf_lt_succ`, `cnf_omega_pow_add_lt`). The order is
+total on all terms, so none of the monotonicity lemmas asks for normal
+forms; only the `cnf_nf_*` lemmas do. Not proved: left monotonicity
+of addition and associativity, which (f3) and (f4) may need.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
-and Goré, arXiv 2603.00487v1, LaTeX source (sections listed above);
+and Goré, arXiv 2603.00487v1, LaTeX source (sections listed above)
+and the PDF's table of contents, p. 2 (text);
 Swan and Uemura, arXiv 1905.03014, abstract; the statements typechecked
 at `05b6a89`.
