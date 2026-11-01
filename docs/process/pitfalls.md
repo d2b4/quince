@@ -826,6 +826,15 @@ entry when the tool is fixed so that the trap is gone.
 
 ## rocq-mcp
 
+- 2026-11-01: after editing `DeepLearning/Triangle` and building only
+  `Triangle.vo`, a preamble `rocq_start` importing
+  `DeepLearning/DepthSeparation`, which depends on it, reported
+  success, yet every name of the preamble's last `Require` line was
+  unbound. Running that line with `rocq_check` showed the error the
+  preamble had swallowed: "Compiled library ... makes inconsistent
+  assumptions over library ...". Build every module the preamble
+  imports with `dune build` (not only the edited one) before starting
+  the state.
 - 2026-11-01: after `dune build` made the first module of a new
   directory (`theories/DeepLearning/`), `rocq_start` with a preamble
   importing it reported success, but the module's names were unbound
