@@ -1,14 +1,16 @@
 (** ReLU after a piecewise-linear function is piecewise linear. If [f]
     is piecewise linear on [[a, b]] with knots [l], then [relu ∘ f] is,
-    with the further knots the zeros of the chords through every pair
-    of points of [a :: b :: l]. On an interval [[x, y]] free of all of
-    them, either [f(x)] and [f(y)] have one sign, and [relu ∘ f] is [f]
-    or [0] there, or the chord between the points of the list nearest
-    [[x, y]] on either side, over which [f] is affine, has its zero
-    strictly inside [(x, y)], which is a knot. The order of the reals
-    is decidable ([Rle_lt_dec]), so those nearest points are chosen,
-    by PiecewiseLinear's [list_max_such] and [list_min_such],
-    without choice.
+    with the further knots the zeros of the chords from each point of
+    [P = a :: b :: l] to the next point of [P] above it ([succ_zeros]),
+    one per point, so [length l + 2] of them. On an interval [[x, y]]
+    free of all of them, either [f(x)] and [f(y)] have one sign, and
+    [relu ∘ f] is [f] or [0] there, or the chord from the nearest point
+    [s] of [P] at or below [x] to the next point of [P], which lies at
+    or above [y] and over which [f] is affine, has its zero strictly
+    inside [(x, y)], which is a knot. The order of the reals is
+    decidable ([Rle_lt_dec]), so those points are chosen, by
+    PiecewiseLinear's [list_max_such] and [list_min_such], without
+    choice.
 
     Original; Bach, *Learning Theory from First Principles* (author's
     PDF of May 26, 2025), section 9.3.1, p. 256, for the statement that
@@ -44,24 +46,52 @@ Example chord_zero_unfold (f : R -> R) (s t : R)
   : chord_zero f s t = s - f s * (t - s) * inv (f t - f s)
   := idpath.
 
-(** The chord zeros of every pair of points of [P]. *)
-Definition pair_zeros (f : R -> R) (P : list R) : list R
-  := fold_right (fun s acc => list_map (chord_zero f s) P ++ acc) nil P.
+(** The least point of [P] above [s], or [s] when there is none. *)
+Definition next_knot (P : list R) (s : R) : R
+  := match list_min_such (fun k => s < k) (fun k => k ≤ s)
+             (fun k => match Rle_lt_dec k s with inl h => inr h | inr h => inl h end)
+             (fun k h h' => Rlt_not_le _ _ h h') P with
+     | inl u => u.1
+     | inr _ => s
+     end.
 
-Example pair_zeros_one (f : R -> R) (s : R)
-  : pair_zeros f (s :: nil) = chord_zero f s s :: nil
+Example next_knot_unfold (P : list R) (s : R)
+  : next_knot P s
+    = match list_min_such (fun k => s < k) (fun k => k ≤ s)
+              (fun k => match Rle_lt_dec k s with inl h => inr h | inr h => inl h end)
+              (fun k h h' => Rlt_not_le _ _ h h') P with
+      | inl u => u.1
+      | inr _ => s
+      end
   := idpath.
 
-Lemma inlist_pair_zeros (f : R -> R) (P : list R) (s t : R)
-  (hs : InList s P) (ht : InList t P)
-  : InList (chord_zero f s t) (pair_zeros f P).
+Lemma next_knot_spec (P : list R) (s t : R) (ht : InList t P) (hst : s < t)
+  : (InList (next_knot P s) P * (s < next_knot P s)
+     * (forall k, InList k P -> s < k -> next_knot P s ≤ k))%type.
 Proof.
-  unfold pair_zeros. set (Q := P) in ht |- * at 1. clearbody Q.
-  induction P as [|p P IH]; [destruct hs|].
-  cbn. apply equiv_inlist_app. destruct hs as [e | hs].
-  - left. destruct e. exact (inlist_map _ _ _ ht).
-  - right. exact (IH hs).
+  unfold next_knot.
+  destruct (list_min_such (fun k => s < k) (fun k => k ≤ s)
+              (fun k => match Rle_lt_dec k s with inl h => inr h | inr h => inl h end)
+              (fun k h h' => Rlt_not_le _ _ h h') P) as [[u [[hu hsu] hmin]] | hall].
+  - exact ((hu, hsu), hmin).
+  - destruct (Rlt_not_le _ _ hst (hall t ht)).
 Qed.
+
+(** The chord zero from each point of [P] to the next one, one per
+    point of [P]. *)
+Definition succ_zeros (f : R -> R) (P : list R) : list R
+  := list_map (fun s => chord_zero f s (next_knot P s)) P.
+
+Example succ_zeros_unfold (f : R -> R) (P : list R)
+  : succ_zeros f P = list_map (fun s => chord_zero f s (next_knot P s)) P
+  := idpath.
+
+Lemma length_succ_zeros (f : R -> R) (P : list R) : length (succ_zeros f P) = length P.
+Proof. exact (length_list_map _ P). Qed.
+
+Lemma inlist_succ_zeros (f : R -> R) (P : list R) (s : R) (hs : InList s P)
+  : InList (chord_zero f s (next_knot P s)) (succ_zeros f P).
+Proof. exact (inlist_map _ P s hs). Qed.
 
 Lemma chord_zero_mul (f : R -> R) (s t x : R) (hD : f t - f s <> 0)
   : (f t - f s) * (chord_zero f s t - x) = (f t - f s) * (s - x) - f s * (t - s).
@@ -134,7 +164,7 @@ Qed.
 (** * 2. ReLU after a piecewise-linear function *)
 
 Theorem pwl_relu_comp (f : R -> R) (a b : R) (l : list R) (hf : IsPwlOn f a b l)
-  : IsPwlOn (fun x => relu (f x)) a b (l ++ pair_zeros f (a :: b :: l)).
+  : IsPwlOn (fun x => relu (f x)) a b (l ++ succ_zeros f (a :: b :: l)).
 Proof.
   intros x z y hax hxz hzy hyb hk.
   set (P := a :: b :: l).
@@ -152,24 +182,34 @@ Proof.
     destruct (list_max_such (fun k => k ≤ x) (fun k => x < k) (fun k => Rle_lt_dec k x)
                (fun k h h' => Rlt_not_le _ _ h' h) P) as [[s [[hs hsx] hmax]] | hall];
       [| exact (Rlt_not_le _ _ (hall a (inl idpath)) hax)].
-    destruct (list_min_such (fun k => y ≤ k) (fun k => k < y) (fun k => Rle_lt_dec y k)
-               (fun k h h' => Rlt_not_le _ _ h' h) P) as [[t [[ht hyt] hmin]] | hall];
-      [| exact (Rlt_not_le _ _ (hall b (inr (inl idpath))) hyb)].
     pose proof (hmax a (inl idpath) hax) as has.
-    pose proof (hmin b (inr (inl idpath)) hyb) as htb.
+    assert (hsb : s < b) by linarith.
+    destruct (next_knot_spec P s b (inr (inl idpath)) hsb) as [[ht hst] hmin].
+    set (t := next_knot P s) in *.
+    pose proof (hmin b (inr (inl idpath)) hsb) as htb.
+    (* No point of [P] lies in [(s, y)]: one in [(s, x]] would beat [s],
+       and one in [(x, y)] would be a knot or [a] or [b]. *)
+    assert (hyt : y ≤ t).
+    { destruct (Rle_lt_dec y t) as [h | hty]; [exact h|].
+      destruct (Rle_lt_dec t x) as [htx | hxt'].
+      { destruct (Rlt_not_le _ _ hst (hmax t ht htx)). }
+      destruct ht as [e | [e | ht']].
+      - destruct e. destruct (Rlt_not_le _ _ hxt' hax).
+      - destruct e. destruct (Rlt_not_le _ _ hty hyb).
+      - destruct (hkl t ht' hxt' hty). }
     assert (hkst : knot_free l s t).
     { intros k hk' hsk hkt.
       destruct (Rle_lt_dec k x) as [hkx | hxk].
       { exact (Rlt_not_le _ _ hsk (hmax k (inr (inr hk')) hkx)). }
       destruct (Rle_lt_dec y k) as [hyk | hky].
-      { exact (Rlt_not_le _ _ hkt (hmin k (inr (inr hk')) hyk)). }
+      { exact (Rlt_not_le _ _ hkt (hmin k (inr (inr hk')) hsk)). }
       exact (hkl k hk' hxk hky). }
     assert (hxt : x ≤ t) by linarith.
     assert (hsy : s ≤ y) by linarith.
     pose proof (hf s x t has hsx hxt htb hkst) as ex.
     pose proof (hf s y t has hsy hyt htb hkst) as ey.
     destruct (pwl_cross f s x y t hsx hxy hyt ex ey hc) as [h1 h2].
-    exact (hk _ (equiv_inlist_app l _ _ (inr (inlist_pair_zeros f P s t hs ht))) h1 h2). }
+    exact (hk _ (equiv_inlist_app l _ _ (inr (inlist_succ_zeros f P s hs))) h1 h2). }
   assert (nonpos : f x ≤ 0 -> f y ≤ 0
             -> (y - x) * relu (f z) = (y - z) * relu (f x) + (z - x) * relu (f y)).
   { intros h1 h2.

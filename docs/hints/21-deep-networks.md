@@ -463,6 +463,22 @@ to `nat` for the pigeonhole of (a2). `ffnet_width_le` is in
 `S (S (S k))`. Evaluating a concrete network needs `change` to the
 written sum: `cbn` leaves the vector `+` of `affine` unreduced.
 
+**Landed (a2)** 2026-11-01: `ReluPiecewiseLinear.pwl_relu_comp` now
+adds `succ_zeros f (a :: b :: l)` (with `next_knot`, `next_knot_spec`,
+`length_succ_zeros`); `pair_zeros` is gone. `NetworkPiecewiseLinear.pwl_relu_vec`
+states its list, `l ++ fin_concat h (fun i => succ_zeros ...)`, with
+`length_fin_concat`. `DepthSeparation` has `ffnet_knots_vec`
+(`length l' + 2 ≤ (w + 1)^(depth - 1) (length l + 2)`, proved through
+`INR_le_inv` and `linarith` in place of `nat` arithmetic), `ffnet_knots`
+(`length l + 2 ≤ 2 (w + 1)ᴸ`, sharper than the proposed `(2w + 2)^{L+1}`),
+`knots_miss_cell` (a `sig`, not `merely`, for cells `c + j d` of any
+width `d`, by bisection with `list_split_at`), `affine_misses_peak` on
+the three values (`2 v = u + w`), `depth_separation_sup` under
+`2 (w + 1)ᴸ ≤ 2ᵏ`, and `depth_separation`, which packs the witness
+`tri_iter_net (S k)`. Row (b) can take the knot-free cell from
+`knots_miss_cell` and the comparison from `affine_misses_peak`; it
+still has to count the knot-free cells, not find one.
+
 **Checked against.** Telgarsky, COLT 2016, Theorem 1.1, p. 2
 (rendered), and Lemmas 3.8, 3.10, 3.11 and Theorem 3.12, pp. 8–10
 (text); Telgarsky's notes, Proposition 5.1, p. 34 (text), Theorem 5.1,

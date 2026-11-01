@@ -2,7 +2,8 @@
     induction on the network, every coordinate of every layer is
     piecewise linear on [[a, b]]: an affine map keeps the knots of its
     inputs, and ReLU adds chord zeros (DeepLearning/ReluPiecewiseLinear),
-    the knots of the coordinates appended into one list.
+    the input knots kept once and each coordinate's chord zeros
+    appended to them.
 
     Original; Bach, *Learning Theory from First Principles* (author's
     PDF of May 26, 2025), section 9.3.1, p. 256, for the statement in
@@ -18,11 +19,11 @@
     Dependencies: ReluPiecewiseLinear, PiecewiseLinear, Feedforward;
     Tensor AffineLayer; Algebra FreeModule, Matrix, MatrixRing;
     Combinatorics ListSum; Reals Axioms; Hierarchy List, ListLength,
-    FinSets, Operations, Notations; HoTT Basics, Types.
+    FinSets, Operations, Notations; HoTT Basics, Types, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
-From HoTT Require Import Basics Types.
+From HoTT Require Import Basics Types Spaces.Nat.Core.
 From Quince.Hierarchy Require Import List ListLength FinSets Operations Notations.
 From Quince.Reals Require Import Axioms.
 From Quince.Combinatorics Require Import ListSum.
@@ -73,13 +74,25 @@ Proof.
   apply (pwl_sum_fin n (fun j x => W i j * X x j)). intro j. exact (pwl_scal _ _ a b l (hX j)).
 Qed.
 
+Lemma length_fin_concat (h c : nat) (L : Fin h -> list R) (hL : forall i, length (L i) = c)
+  : length (fin_concat h L) = nat_mul h c.
+Proof.
+  induction h as [|h IH]; [reflexivity|].
+  cbn. rewrite length_app, (IH (fun i => L (inl i)) (fun i => hL (inl i)) ), (hL (inr tt)).
+  apply nat_add_comm.
+Qed.
+
+(** ReLU on each coordinate keeps the knots [l] and adds each
+    coordinate's [succ_zeros]. *)
 Lemma pwl_relu_vec {h : nat} (Y : R -> fvec (R := R) h) (a b : R) (l : list R)
   (hY : IsPwlVecOn Y a b l)
-  : {l' : list R & IsPwlVecOn (fun x => act_vec relu (Y x)) a b l'}.
+  : IsPwlVecOn (fun x => act_vec relu (Y x)) a b
+      (l ++ fin_concat h (fun i => succ_zeros (fun x => Y x i) (a :: b :: l))).
 Proof.
-  exists (fin_concat h (fun i => l ++ pair_zeros (fun x => Y x i) (a :: b :: l))).
   intro i. refine (pwl_weaken _ a b _ _ _ (pwl_relu_comp (fun x => Y x i) a b l (hY i))).
-  intros t ht. exact (inlist_fin_concat h (fun i => l ++ pair_zeros (fun x => Y x i) (a :: b :: l)) i t ht).
+  intros t ht. apply equiv_inlist_app. destruct ((equiv_inlist_app _ _ t)^-1 ht) as [h1 | h2].
+  - exact (inl h1).
+  - right. exact (inlist_fin_concat h (fun i => succ_zeros (fun x => Y x i) (a :: b :: l)) i t h2).
 Qed.
 
 (** * 2. Networks *)
@@ -91,8 +104,7 @@ Theorem ffnet_pwl_vec {n m : nat} (N : ffnet n m) (X : R -> fvec (R := R) n) (a 
 Proof.
   revert X l hX. induction N as [n m W c | n h m W c N IH]; intros X l hX.
   - exact (l; pwl_affine_vec W c X a b l hX).
-  - destruct (pwl_relu_vec _ a b l (pwl_affine_vec W c X a b l hX)) as [l' hl'].
-    exact (IH _ l' hl').
+  - exact (IH _ _ (pwl_relu_vec _ a b l (pwl_affine_vec W c X a b l hX))).
 Qed.
 
 (** A network from [R] to [R], read at a real. *)
