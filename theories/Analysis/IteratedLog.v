@@ -1,6 +1,8 @@
 (** The iterated logarithm [ln∘ᵏ] ([iter_ln]) and the tower
     [exp∘ʲ(1)] ([iter_exp]). From [x ≥ exp∘ᴹ(1)] every level
-    [ln∘ʳ x], [r ≤ M], is at least [1] ([iter_ln_threshold]); while
+    [ln∘ʳ x], [r ≤ M], is at least [1] ([iter_ln_threshold]), and from
+    [x ≥ exp∘ᴹ(a)] every such level is at least [a]
+    ([iter_ln_from_all]); while
     they are, the levels increase with [x] ([iter_ln_mono]) and
     decrease with [r] ([iter_ln_level_le]), and the increment has the
     lower bound [ln∘ᵏ(x+1) - ln∘ᵏ(x) ≥ 1/∏_{r<k} ln∘ʳ(x+1)]
@@ -88,6 +90,31 @@ Proof.
   apply (iter_ln_tower r 0%nat x). rewrite nat_add_zero_r.
   exact (Rle_trans _ _ _ (iter_exp_mono _ _ hr) h).
 Qed.
+
+(** [a ≤ ln∘ʳ x] when [exp∘ʳ(a) ≤ x], from any start [a]. *)
+Lemma iter_ln_from (r : nat) (a x : R) (h : nat_iter r exp a ≤ x) : a ≤ iter_ln r x.
+Proof.
+  revert a h. induction r as [|r IH]; intros a h.
+  - exact h.
+  - rewrite nat_iter_succ_r in h. pose proof (IH (exp a) h) as k.
+    change (a ≤ ln (iter_ln r x)).
+    rewrite <- (ln_exp a). exact (ln_le _ _ (exp_pos _) k).
+Qed.
+
+(** The tower [exp∘ʳ(a)] increases with [r], since [a ≤ exp a]. *)
+Lemma iter_exp_from_mono (a : R) (r M : nat) (h : (r <= M)%nat)
+  : nat_iter r exp a ≤ nat_iter M exp a.
+Proof.
+  induction h as [| M h IH]; [exact (Rle_refl _) |].
+  refine (Rle_trans _ _ _ IH _). change (nat_iter M exp a ≤ exp (nat_iter M exp a)).
+  pose proof (exp_ineq1_le (nat_iter M exp a)). linarith.
+Qed.
+
+(** From [x ≥ exp∘ᴹ(a)], every level [r ≤ M] is at least [a]. *)
+Lemma iter_ln_from_all (M : nat) (a x : R) (h : nat_iter M exp a ≤ x) (r : nat)
+  (hr : (r <= M)%nat)
+  : a ≤ iter_ln r x.
+Proof. exact (iter_ln_from r a x (Rle_trans _ _ _ (iter_exp_from_mono a r M hr) h)). Qed.
 
 (** While the levels at [x] are at least [1], they increase with [x]. *)
 Lemma iter_ln_mono (M : nat) (x y : R) (hx : forall r, (r <= M)%nat -> 1 ≤ iter_ln r x)

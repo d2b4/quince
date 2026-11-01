@@ -196,6 +196,20 @@ A `pose proof` of `stage_point_le` with `ltac:(linarith)` arguments
 timed out; state each side condition with
 `assert` first.
 
+**Landed (c3d3b2c3b1)** 2026-11-01: `DeepLearning/StageQLarge`.
+`q_point_large`: at a point of `S_m` or `S_m⁺`, `A ≤ xₙᵀq(t)` once
+`exp∘^{Ms+1}(q_level A m n) ≤ t`; `IteratedLog.iter_ln_from_all` turns
+that into `q_level ≤ ln∘ʳ t` for every `r ≤ Ms + 1`. For (c3d3b2c3b2):
+take one level `a` above every `q_level` (a `sum_range` over `m` and a
+`sum_fin` over the points of the nonnegative levels; `sum_fin_term_le`),
+above `M + 3 + B`, where `e^{-μB} ≤ 1/24` (`exp(-y) ≤ 1/(1+y)`), and
+above `Ms`-indexed bounds for `sₙ` and `cₙ` (`|sₙ| ≤ Σ|xₙᵀw̌| / ln∘ᵐ⁺¹ t`
+by `iter_ln_seg_recip_le_factor`, `cₙ`'s numerator over `ln∘ᵐ t`), and
+`Kₙ ≤ β̃ₙ / t` by `iter_ln_prod_ge_x`; then `grad_part_le` at every
+integer `t ≥ exp∘^{Ms+1}(a)`. `linarith` handled `(a + b) * u` against
+`a * u + b * u` here; `/ x ≤ 1` is `Archimedean.Rinv_le_contravar` and
+`decfield_inv_one`.
+
 **Checked against.** The AFP entry *Sigmoid_Universal_Approximation*,
 p. 25 (rendered); arXiv 2512.03635v1, Lemma 6.1 and Theorem 6.2, p. 7
 (rendered); Costarelli and Spigler not read (closed); the statements
