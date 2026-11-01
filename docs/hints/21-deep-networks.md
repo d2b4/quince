@@ -1093,13 +1093,41 @@ and `eq_of_dot_all` turns equal products into equal vectors. For
 maps, and eq. 116's rank condition proved for them, before eq. 112 is
 summed from the blocks.
 
+**Split again** 2026-11-01: the map splits (c3c3) into (c3c3a), the
+projections and blocks (eqs. 61, 113-116); (c3c3b), the recursion of
+eqs. 59-60; (c3c3c), the solutions of eqs. 63-67.
+
+**Landed (c3c3a)** 2026-11-01: `DeepLearning/BlockProjection` takes an
+index set as `T : Fin N -> Bool` and the points outside it as `0`
+(`mask`), so `orth_proj (mask X T)` projects onto the span of
+`{xₙ : n ∈ T}` with no reindexing, and `cproj X T x = x - Π_T x` is
+`P̄_T`. Every law goes through `dot` and `eq_of_dot_all`, and
+`cproj_unique` (`x - p` in the span, `p` orthogonal to it) proves the
+rest. Eq. 61 as printed multiplies `P̄_{m-1}` by the projection onto
+the span of the raw points `X_{S_m}`; the two need not commute, so the
+product need not be a projection. `cproj_step` proves the form eq. 114
+uses: `P̄_{T∪S} = P̄_T (I - Π)`, with `Π` onto the span of the
+projected points `P̄_T xₙ`. `bproj T T' = P̄_T - P̄_{T'}` is `Q_k`;
+`block_lemma18` is `QuadSystem.lemma18` with the rank condition
+discharged for the points of any `D` with `T' ⊆ T ∪ D`, and
+`block_constraints` is eq. 113. `destruct (b) eqn:e` does not parse
+here; split a `Bool` with `bool_cases`. For (c3c3b): `MaxMargin` takes
+every point as a constraint, but eq. 59 constrains only `n ∈ S̄_{m-1}`,
+and a masked `0` would break `⟨w, 0⟩ ≥ 1`. So either `margin_set`
+takes a mask, or the points of `S̄_{m-1}` are reindexed by `Fin k`.
+Before stating `ŵ_m`, check whether the projected points
+`P̄_{m-1} xₙ`, `n ∈ S̄_{m-1}`, are separable: the paper uses this
+without saying so. `S_m` asks for some dual solution with `αₙ > 0`,
+which is an `HProp` once truncated, so it becomes a `Bool` only under
+`ExcludedMiddle`, as `max_margin_exists` already assumes.
+
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),
 Theorem 3 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's
 genericity (p. 15, rendered), Lemma 10 (p. 17, text), A.1-A.2 with
 eqs. 21-36 (pp. 16-18, rendered), A.5's opening with eqs. 39-42
 (pp. 20-21, rendered), Appendix C's opening, eqs. 59-66 and Theorem 13
-(pp. 26-27, text), C.2 with Lemmas 14-16 (pp. 28-29, rendered), C.3's proof of
+(pp. 26-27, text; pp. 26-28 rendered), C.2 with Lemmas 14-16 (pp. 28-29, rendered), C.3's proof of
 Lemma 16 (p. 30, rendered), C.4-C.5 with Lemmas 17-18 (pp. 38-42,
 rendered), C.6
 (pp. 42-43, rendered); the statements
