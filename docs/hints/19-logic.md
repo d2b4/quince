@@ -2237,6 +2237,18 @@ by `num k` are those of `Γ` under `σ` (`subst_lift_inst`);
 `∧`-elimination is `pw_inv_andl` then `seq_incl_absorb`; `⊥`-elimination
 is `pw_inv_false` with `nfalse_neq`.
 
+**Landed** (2026-10-31): (f5b2), as `Logic/PAOmegaEmbed` (`hyps_in`,
+`hyps_tl`, `hyps_cons`, `ntr_shift_inst`, `ntr_finst`, `hyps_shift`,
+`pw_embed`, `pw_embed_closed`, `nd_consistent_pw`). The induction
+hypothesis's sequent must be given its shape, `F σ (_ :: _) (inl
+idpath) ...`, and `hyps_cons` its `Δ` (and `φ` where the head is a
+transported path), or unification fails. For (f6): PA's axioms enter as
+hypotheses through `pw_embed_closed`, `⊢ ntr φ, ¬ntr Γ`; each axiom
+derived in `PA_ω` is cut against its negation, the induction schema by
+a chain of cuts over the numerals at height below `ω·2`, which
+`fin_ht` does not reach: it needs a limit height such as `cnf_omega`
+plus finite.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
