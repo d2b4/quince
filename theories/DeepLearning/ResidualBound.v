@@ -3,7 +3,11 @@
     [‖r(t+1)‖² = ‖r(t+1) - r(t)‖² + 2 ⟨r(t+1) - r(t), r(t)⟩ + ‖r(t)‖²]
     ([dot_sq_step]) telescopes ([residual_sq_sum]), so [‖r(t)‖²] is
     bounded once the squared increments and the inner products have
-    bounded partial sums ([residual_sq_le]). For the gradient-descent
+    bounded partial sums ([residual_sq_le]). Theorem 13's weaker form
+    [⟨r(t+1) - r(t), r(t)⟩ ≤ κ₁(t) ‖r(t)‖ + κ₂(t)], with [κ₁, κ₂ ≥ 0]
+    summable, also bounds it, by the discrete Grönwall bound (Analysis
+    DiscreteGronwall) ([residual_sq_le_kappa],
+    [residual_bounded_kappa]). For the gradient-descent
     iterates [w(t)] of the risk of any loss with derivative [ℓ' ≤ 0]
     (DeepLearning LossRisk), the maximum-margin separator [ŵ] and any
     [w̃], the residual is [r(t) = w(t+1) - ŵ ln (t+1) - w̃]
@@ -29,7 +33,8 @@
     (2018), arXiv 1710.10345v7: Theorem 9 (p. 15) and its proof in
     Appendix A.2, eqs. 30-36 (pp. 17-18), and eq. 41 of Appendix A.5
     (p. 21), with Lemma 11's eq. 27 taken as a hypothesis in summable
-    form; there for any step [η < 2 β⁻¹ σ_max⁻²(X)] and residual
+    form, and Appendix C.2's closing step, eqs. 69 and 73-76 (pp.
+    28-29), with Lemma 14's eq. 74 taken as a hypothesis; there for any step [η < 2 β⁻¹ σ_max⁻²(X)] and residual
     [w(t) - ŵ log t - w̃], here for step [1/L] and the index shifted by
     one so that [ln] is taken at [t + 1 ≥ 1].
 
@@ -42,11 +47,12 @@
     Layer: DeepLearning.
     Dependencies: DeepLearning Sigmoidal, LogisticSeparable,
     LogisticSmooth, LossRisk, MaxMargin, ImplicitBias; Optimization
-    Smooth, GradientDescent; Topology InnerNorm; Analysis Sqrt, Ln,
-    Series, AbsoluteSeries, HarmonicSeries, InverseSquares; LinearAlgebra
-    DotProduct, EuclideanNorm, InnerProduct; Combinatorics ListSum,
-    FiniteSum, FiniteSumRing; Algebra Module, FreeModule; Reals Axioms,
-    Derived, Ring, Order, Inequalities; Numbers Linarith; Hierarchy
+    Smooth, GradientDescent; Topology InnerNorm; Analysis Sqrt, Exp, Ln,
+    Series, AbsoluteSeries, HarmonicSeries, InverseSquares,
+    DiscreteGronwall; LinearAlgebra DotProduct, EuclideanNorm,
+    InnerProduct; Combinatorics ListSum, FiniteSum, FiniteSumRing;
+    Algebra Module, FreeModule; Reals Axioms, Derived, Ring, Order,
+    Inequalities; Numbers Linarith; Hierarchy
     FinSets, Operations, Notations, Orders, OrderedSquares, RangeSum; HoTT
     Basics, Types, ExcludedMiddle, Truncations.Core, Spaces.Nat.Core.
 
@@ -59,7 +65,8 @@ From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm InnerProduct.
-From Quince.Analysis Require Import Sqrt Ln Series AbsoluteSeries HarmonicSeries InverseSquares.
+From Quince.Analysis Require Import Sqrt Exp Ln Series AbsoluteSeries HarmonicSeries InverseSquares
+  DiscreteGronwall.
 From Quince.Topology Require Import InnerNorm.
 From Quince.Optimization Require Import Smooth GradientDescent.
 From Quince.DeepLearning Require Import Sigmoidal LogisticSeparable LogisticSmooth LossRisk
@@ -123,6 +130,64 @@ Section Residual.
     pose proof (Rle_0_sqr (x - 1)) as q.
     assert (e : (x - 1) * (x - 1) = x * x - 2 * x + 1) by ring_paths.
     rewrite e in q. linarith.
+  Qed.
+
+  (** Theorem 13's closing step (Appendix C.2, eqs. 69 and 73-76): if
+      the squared increments sum to at most [C₀] and
+      [⟨r(t+1) - r(t), r(t)⟩ ≤ κ₁(t) ‖r(t)‖ + κ₂(t)] with
+      [κ₁, κ₂ ≥ 0] of partial sums at most [C₁], [C₂] (Lemma 14's
+      form), then [‖r(T)‖² ≤ e^{2C₁} (‖r(0)‖² + 2C₁ + C₀ + 2C₂)], by
+      Lemma 15 ([discrete_gronwall]) with [φ = ‖r‖], [h = 2κ₁] and
+      [z = ‖r(t+1) - r(t)‖² + 2κ₂]. *)
+  Lemma residual_sq_le_kappa (r : nat -> fvec (R := R) d) (k1 k2 : nat -> R) (C0 C1 C2 : R)
+    (hk1 : forall t, 0 ≤ k1 t) (hk2 : forall t, 0 ≤ k2 t)
+    (hinc : forall T, sum_range (fun t => dot (r (S t) - r t) (r (S t) - r t)) T ≤ C0)
+    (hs1 : forall T, sum_range k1 T ≤ C1) (hs2 : forall T, sum_range k2 T ≤ C2)
+    (hin : forall t, dot (r (S t) - r t) (r t) ≤ k1 t * norm sqrt (r t) + k2 t) (T : nat)
+    : dot (r T) (r T) ≤ exp (2 * C1) * (dot (r 0%nat) (r 0%nat) + 2 * C1 + (C0 + 2 * C2)).
+  Proof.
+    set (phi := fun t => inner_norm dot (r t)).
+    assert (sq : forall t, phi t * phi t = dot (r t) (r t))
+      by (intro t; exact (inner_norm_square dot (r t))).
+    set (k0 := fun t => dot (r (S t) - r t) (r (S t) - r t)) in hinc.
+    assert (k00 : forall t, 0 ≤ k0 t)
+      by (intro t; unfold k0; rewrite <- (inner_norm_square dot); apply Rle_0_sqr).
+    pose proof (discrete_gronwall phi (fun t => 2 * k1 t) (fun t => k0 t + 2 * k2 t)
+      (fun t => ltac:(pose proof (hk1 t); linarith))
+      (fun t => ltac:(pose proof (hk2 t); pose proof (k00 t); linarith))) as g.
+    assert (st : forall t, phi (S t) * phi (S t)
+                           ≤ (k0 t + 2 * k2 t) + 2 * k1 t * phi t + phi t * phi t).
+    { intro t. rewrite !sq. pose proof (dot_sq_step (r t) (r (S t))) as e.
+      pose proof (hin t) as i. change (norm sqrt (r t)) with (phi t) in i.
+      unfold k0. assert (e2 : 2 * k1 t * phi t = 2 * (k1 t * phi t)) by ring_paths.
+      rewrite e2. linarith. }
+    assert (s1 : forall n, sum_range (fun t => 2 * k1 t) n ≤ 2 * C1).
+    { intro n. rewrite <- (sum_range_mult_l 2 k1 n). pose proof (hs1 n). linarith. }
+    pose proof (g st (2 * C1) s1 T) as b.
+    rewrite !sq in b.
+    assert (e3 : sum_range (fun t => k0 t + 2 * k2 t) T
+                 = sum_range k0 T + sum_range (fun t => 2 * k2 t) T)
+      by exact (fold_range_op k0 (fun t => 2 * k2 t) T).
+    rewrite e3, <- (sum_range_mult_l 2 k2 T) in b.
+    pose proof (hinc T). pose proof (hs2 T).
+    assert (m : dot (r 0%nat) (r 0%nat) + 2 * C1 + (sum_range k0 T + 2 * sum_range k2 T)
+                ≤ dot (r 0%nat) (r 0%nat) + 2 * C1 + (C0 + 2 * C2)) by linarith.
+    pose proof (Rmult_le_compat_l _ _ _ (Rlt_le_incl _ _ (exp_pos (2 * C1))) m).
+    linarith.
+  Qed.
+
+  (** The same hypotheses bound [‖r(t)‖]: Theorem 13's bounded
+      residual from Lemma 14's form. *)
+  Lemma residual_bounded_kappa (r : nat -> fvec (R := R) d) (k1 k2 : nat -> R) (C0 C1 C2 : R)
+    (hk1 : forall t, 0 ≤ k1 t) (hk2 : forall t, 0 ≤ k2 t)
+    (hinc : forall T, sum_range (fun t => dot (r (S t) - r t) (r (S t) - r t)) T ≤ C0)
+    (hs1 : forall T, sum_range k1 T ≤ C1) (hs2 : forall T, sum_range k2 T ≤ C2)
+    (hin : forall t, dot (r (S t) - r t) (r t) ≤ k1 t * norm sqrt (r t) + k2 t)
+    : {C : R & forall T, norm sqrt (r T) ≤ C}.
+  Proof.
+    exists (1 + exp (2 * C1) * (dot (r 0%nat) (r 0%nat) + 2 * C1 + (C0 + 2 * C2))).
+    intro T. apply norm_le_of_sq_le.
+    exact (residual_sq_le_kappa r k1 k2 C0 C1 C2 hk1 hk2 hinc hs1 hs2 hin T).
   Qed.
 
 End Residual.

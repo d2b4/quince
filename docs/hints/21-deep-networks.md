@@ -1016,12 +1016,40 @@ plan. The tails are section hypotheses `htp : forall u, up < u ->
 `a E / τ` bound both files use. `rewrite exp_Ropp` rewrites the first
 `exp (- _)` it finds, so name its argument, e.g. `exp_Ropp (ln t)`.
 
+**Split again** 2026-11-01: the map splits (c3) into (c3a), Lemma 15
+and Theorem 13's closing step (C.2, eqs. 69 and 73-76; C.6); (c3b),
+Lemma 16, the iterated-log series (C.3, p. 29); (c3c), the recursive
+decomposition of eqs. 59-67 with the max-margin predictors `ŵ_m` of
+the projected zero-coefficient support vectors, `P̄_m` through the
+pseudo-inverse (eq. 61), and `w̃_m`, `w̌_{k,m}` (C.4-C.5, Lemmas
+17-18, pp. 38-42); (c3d), Lemma 14 (C.3, pp. 30-38) and Theorem 13
+(eq. 62, p. 27). (c3c) and (c3d) are far targets: no `Analysis` or
+`LinearAlgebra` file has the Moore-Penrose pseudo-inverse or ranks of
+`fvec` matrices, and Lemma 14 is nine pages of case analysis over
+`τ(t) = Σ_{m≥2} ŵ_m log∘ᵐ t + Σ w̌_{k,m}/∏ log∘ʳ t`.
+
+**Landed (c3a)** 2026-11-01: `Analysis/DiscreteGronwall` proves Lemma
+15 as `discrete_gronwall phi h z C`, `φ(T)² ≤ e^C (φ(0)² + C + Σ z)`,
+for any real `φ`: the step `hφ ≤ h(1 + φ²)` needs only `h ≥ 0`
+(`gronwall_step`), and the paper's product `∏ (1 + h)` is replaced by
+`e^{Σ h}` inside the induction (`gronwall_exp`), so no `prod_range`
+lemma is needed. `ResidualBound.residual_sq_le_kappa` is C.2's closing
+step with `φ = ‖r‖`, `h = 2κ₁`, `z = ‖r(t+1) - r(t)‖² + 2κ₂`;
+`κ₁, κ₂ ≥ 0` are hypotheses (the paper's `κ ∈ L1`, so a caller passes
+`|κ|`). `sum_range_mult_l c f n` reads `c * sum_range f n = …`, so
+rewrite it right to left. For (c3b): Lemma 16 (p. 29) is proved by the
+integral test; `PSeries.p_series_le` already does the case `M = 0`
+by telescoping, and the same telescoping with `F(t) = (log∘ᵏ t)^(1-ν)`
+needs `log∘ᵏ` and its derivative bound, not integrals.
+
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),
 Theorem 3 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's
 genericity (p. 15, rendered), Lemma 10 (p. 17, text), A.1-A.2 with
 eqs. 21-36 (pp. 16-18, rendered), A.5's opening with eqs. 39-42
-(pp. 20-21, rendered); the statements
+(pp. 20-21, rendered), Appendix C's opening, eqs. 59-66 and Theorem 13
+(pp. 26-27, text), C.2 with Lemmas 14-16 (pp. 28-29, rendered), C.6
+(pp. 42-43, rendered); the statements
 typechecked at `05b6a89`.
 
 ## Far targets
