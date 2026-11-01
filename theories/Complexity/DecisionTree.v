@@ -21,7 +21,7 @@
 
     Layer: Complexity.
     Dependencies: Combinatorics FiniteType, FiniteClosure,
-    FiniteInjSurj, FiniteSumTypes, Counting; Hierarchy Fin; HoTT Basics,
+    FiniteInjSurj, FiniteSumTypes, Counting, FinArgmax; Hierarchy Fin; HoTT Basics,
     Types, Truncations.Core, Universes.HSet, Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). *)
@@ -30,7 +30,7 @@ From HoTT Require Import Basics Types Truncations.Core Universes.HSet
   Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Fin.
 From Quince.Combinatorics Require Import FiniteType FiniteClosure
-  FiniteInjSurj FiniteSumTypes Counting.
+  FiniteInjSurj FiniteSumTypes Counting FinArgmax.
 
 Local Open Scope nat_scope.
 
@@ -140,38 +140,18 @@ Qed.
 (** * 4. The worst case *)
 
 (** A function on a nonempty [Fin] into [nat] attains its maximum. *)
-Lemma fin_argmax_nat (m : nat) (g : Fin (S m) -> nat)
-  : {k : Fin (S m) & forall j, g j <= g k}.
-Proof.
-  induction m as [|m IH].
-  - exists (inr tt). intros [[]|[]]. exact _.
-  - destruct (IH (g o inl)) as [k hk].
-    destruct (leq_dichotomy (g (inl k)) (g (inr tt))) as [hle | hlt].
-    + exists (inr tt). intros [j|[]].
-      * exact (leq_trans (hk j) hle).
-      * exact _.
-    + exists (inl k). intros [j|[]].
-      * exact (hk j).
-      * exact (leq_lt hlt).
-Defined. (* data: the maximiser, which fin_argmax_nat_example computes *)
+Definition fin_argmax_nat (m : nat) (g : Fin (S m) -> nat)
+  : {k : Fin (S m) & forall j, g j <= g k}
+  := fin_argmax_by leq (fun x => leq_refl x) (fun x y z => @leq_trans x y z)
+       leq_dich m g.
 
 (** On a finite inhabited type, a function into [nat] merely attains
     its maximum. *)
 Lemma finite_argmax_nat {X : Type} `{Finite X} (g : X -> nat) (x0 : merely X)
   : merely {x : X & forall y, g y <= g x}.
 Proof.
-  pose proof (merely_equiv_fin X) as e0.
-  strip_truncations.
-  apply tr.
-  revert e0.
-  generalize (fcard X).
-  intros [|m] e.
-  - destruct (e x0).
-  - destruct (fin_argmax_nat m (g o e^-1)) as [k hk].
-    exists (e^-1 k).
-    intro y.
-    pose proof (hk (e y)) as hy; cbn in hy.
-    rewrite eissect in hy. exact hy.
+  exact (argmax_merely_by leq (fun x => leq_refl x) (fun x y z => @leq_trans x y z)
+           leq_dich g x0).
 Qed.
 
 (** Some input needs at least [log₂ |X|] queries. *)

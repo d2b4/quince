@@ -889,8 +889,9 @@ route of step 2: `dpath t k x : Fin k -> Bool` (the newest coordinate
 The lemmas named above are in `Combinatorics/FiniteClosure`
 (`fcard_aut`, `finite_aut`, `fcard_arrow`) and
 `Combinatorics/FiniteInjSurj` (`leq_inj_finite`), not
-`FiniteTypes`. The worst case uses a new `finite_argmax_nat`
-(`FiniteArgmax` has only the real-valued one) and takes `merely X`
+`FiniteTypes`. The worst case uses `finite_argmax_nat`, since
+2026-10-31 an instance of `Combinatorics/FinArgmax.argmax_merely_by`
+(as `FiniteArgmax`'s real-valued one is), and takes `merely X`
 in place of `0 < fcard X`: for (b), `tr equiv_idmap` inhabits
 `Fin n <~> Fin n`.
 

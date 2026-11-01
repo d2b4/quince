@@ -1,7 +1,7 @@
 (** The maximum of a real family over a merely inhabited finite type,
     and its argmax. Along an enumeration [Fin (S m)] a point where a
     real family is largest is found by comparing, with the decidable
-    order of the reals; so on a finite type [X] that is merely
+    order of the reals (Combinatorics/FinArgmax, for that order); so on a finite type [X] that is merely
     inhabited an argmax merely exists. Any two argmaxes carry the same
     value, so the kernel's [merely_rec_hset] turns the merely given
     argmax into one real [amax g x0], with no choice. It is at least
@@ -21,7 +21,7 @@
     Layer: Analysis.
     Dependencies: Numbers Linarith; Reals Axioms, Derived, Ring, Order,
     Inequalities, Abs, Dist, MinMax; Hierarchy Operations, Notations,
-    Orders, FinSets; Combinatorics FiniteTypes; HoTT Basics, Types,
+    Orders, FinSets; Combinatorics FiniteTypes, FinArgmax; HoTT Basics, Types,
     Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
@@ -29,31 +29,23 @@
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
   MerelyRecHSet.
-From Quince.Combinatorics Require Import FiniteTypes.
+From Quince.Combinatorics Require Import FiniteTypes FinArgmax.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist MinMax.
 From Quince.Numbers Require Import Linarith.
 Local Open Scope hierarchy_scope.
 
 (** * 1. Argmax along an enumeration *)
 
+Local Definition Rle_dich (x y : R) : (x ≤ y) + (y ≤ x)
+  := match Rle_lt_dec x y with inl l => inl l | inr l => inr (Rlt_le_incl _ _ l) end.
+
 Definition fin_argmax (m : nat) (g : Fin (S m) -> R)
-  : {k : Fin (S m) & forall j, g j ≤ g k}.
-Proof.
-  induction m as [| m IH].
-  - exists (inr tt). intros [[] | []]. exact (Rle_refl _).
-  - destruct (IH (fun j => g (inl j))) as [k hk].
-    destruct (Rle_lt_dec (g (inl k)) (g (inr tt))) as [l | l].
-    + exists (inr tt). intros [j | []].
-      * exact (Rle_trans _ _ _ (hk j) l).
-      * exact (Rle_refl _).
-    + exists (inl k). intros [j | []].
-      * exact (hk j).
-      * exact (Rlt_le_incl _ _ l).
-Defined. (* data: its value is computed with *)
+  : {k : Fin (S m) & forall j, g j ≤ g k}
+  := fin_argmax_by Rle Rle_refl Rle_trans Rle_dich m g.
 
 Definition fin_argmax_at (n : nat) (k0 : Fin n) (g : Fin n -> R)
-  : {k : Fin n & forall j, g j ≤ g k}.
-Proof. destruct n as [| n]; [destruct k0 | exact (fin_argmax n g)]. Defined. (* data: its value is computed with *)
+  : {k : Fin n & forall j, g j ≤ g k}
+  := fin_argmax_at_by Rle Rle_refl Rle_trans Rle_dich n k0 g.
 
 (** * 2. Argmax and maximum over a finite type *)
 
@@ -64,12 +56,7 @@ Section Argmax.
   Definition IsArgmax (g : X -> R) (a : X) : Type := forall a', g a' ≤ g a.
 
   Lemma argmax_merely (g : X -> R) (x0 : merely X) : merely {a : X & IsArgmax g a}.
-  Proof.
-    pose proof (merely_equiv_fin X) as e. strip_truncations.
-    destruct (fin_argmax_at _ (e x0) (fun k => g (e^-1 k))) as [k hk].
-    refine (tr (e^-1 k; fun a' => _)).
-    exact (transport (fun y => g y ≤ _) (eissect e a') (hk (e a'))).
-  Qed.
+  Proof. exact (argmax_merely_by Rle Rle_refl Rle_trans Rle_dich g x0). Qed.
 
   Definition argmax_value (g : X -> R) (p : {a : X & IsArgmax g a}) : R := g p.1.
 

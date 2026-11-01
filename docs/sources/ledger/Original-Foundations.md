@@ -28,6 +28,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Combinatorics/FiniteSumRing.v` | original [13] |
 | `theories/Combinatorics/FiniteSumTypes.v` | original [69] |
 | `theories/Combinatorics/FiniteProduct.v` | original over `Combinatorics/FiniteSum` and `FiniteSumTypes`; statement shapes from Mathlib [165] |
+| `theories/Combinatorics/FinArgmax.v` | original; the argmax of `Analysis/FiniteArgmax` and `Complexity/DecisionTree`, stated once for any reflexive, transitive order with a dichotomy (the fix of S18-6) |
 | `theories/Combinatorics/FinSearch.v` | original [70] |
 | `theories/Reals/Sum.v` | original [14] |
 | `theories/OrderTheory/KnasterTarski.v` | original [15] |

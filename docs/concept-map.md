@@ -121,7 +121,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Option type, decidable sets, bounded search | present | UniMath `Combinatorics.Maybe`, `DecSet`, `BoundedSearch`; Quince `Combinatorics/Maybe`, `DecSet`, `BoundedSearch`; `FinSearch`, `FinInjective` (original, search over `Fin m`, injectivity of maps of `Fin n` decided) |
 | Lists: induction, maps, folds, membership, permutations | present | Quince `Hierarchy/List`, `ListTheory` (section 32), `Combinatorics/Permutation`, `PermutationCons`, `ListNoDup`, `ListConcat`, `ListMap2`; original, statement list of Rocq Stdlib `Lists.Permutation`; UniMath `Combinatorics.Lists` is vector-encoded and has no permutations, not followed |
 | Finite sums and products over lists and finite types | present | Quince `Hierarchy/RangeSum`, `Combinatorics/ListSum`, `ListSumMap`, `FiniteSum`, `FinSumPermute`, `FiniteSumTypes`, `FiniteSumRing`, `Reals/Sum` (Stdlib `PartSum` names for the StatProofBook route); shapes from Mathlib `Algebra.BigOperators`; UniMath `Combinatorics.FiniteSequences` builds on `stn` and was not followed |
-| Finite types, cardinality, counting | present | Quince `Hierarchy/FinSets`, `Combinatorics/FiniteTypes`, `Factorial`, `BinomialCoefficient` (section 32's re-proofs of the kernel's `Spaces.Finite` and `Spaces.Nat`), `Hierarchy/Power` (`Reals/Pow` its facade at `R`), `Combinatorics/Binomial`, `Counting`, `NatDouble`, `NatPow`, `InfinitelyOften`; original, shapes from Mathlib; UniMath `Combinatorics.StandardFiniteSets` is covered by `Hierarchy/Fin` and not followed |
+| Finite types, cardinality, counting | present | Quince `Hierarchy/FinSets`, `Combinatorics/FiniteTypes`, `Factorial`, `BinomialCoefficient` (section 32's re-proofs of the kernel's `Spaces.Finite` and `Spaces.Nat`), `Hierarchy/Power` (`Reals/Pow` its facade at `R`), `Combinatorics/Binomial`, `Counting`, `NatDouble`, `NatPow`, `InfinitelyOften`, `FinArgmax`; original, shapes from Mathlib; UniMath `Combinatorics.StandardFiniteSets` is covered by `Hierarchy/Fin` and not followed |
 | Semiring normalisation over `nat`: an expression's sorted list of monomials keeps its value, so the tactic `nat_norm` proves every commutative-semiring identity in `nat` by computation | present | Quince `Combinatorics/NatNormalize` (original; the shape of `Algebra/CRingNormal` without negatives, for the layers that cannot import it or use `ring`) |
 | Graphs: graphs as types of vertices and edges, morphisms of graphs, metric trees | present | Quince `Combinatorics/Graph`, `MetricTree`, `Numbers/NatTree`; UniMath `Combinatorics.Graph`, `MetricTree` (the latter over `Numbers/Nat`'s distance) |
 | Kuratowski-finite types and subtypes, and their closure properties | present | Quince `Combinatorics/FinArith`, `KFiniteTypes`, `KFiniteDecidable`, `KFiniteSubtypes`; UniMath `Combinatorics.KFiniteTypes`, `KFiniteSubtypes`; finite choice is the kernel's `Spaces.Finite` `finite_choice` |
@@ -1037,20 +1037,6 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-- **S18-6** (third review of section 18, 2026-10-31):
-  `Complexity/DecisionTree.fin_argmax_nat` and `finite_argmax_nat`
-  repeat, step for step, `Analysis/FiniteArgmax.fin_argmax` and
-  `argmax_merely` for `nat` in place of `R` (`leq_dichotomy` for
-  `Rle_lt_dec`). Only `dtree_worst` uses them; `MDP/OptimalPolicy` and
-  `FiniteArgmax`'s own `amax` use the `R` form. The `nat` form is
-  `Defined` as data, and its comment names an example,
-  `fin_argmax_nat_example`, that does not exist. Fix (one batch): state the argmax once, for
-  a relation with reflexivity, transitivity and a dichotomy
-  `le x y + le y x`, over `Fin (S m)` and over a finite inhabited type,
-  in `Combinatorics/` beside `FiniteTypes` (a layer both `Analysis/`
-  and `Complexity/` import), and make the four lemmas its instances,
-  their statements kept, and add the missing example or drop the
-  comment's reference to it.
 - **S18-7** (third review of section 18, 2026-10-31):
   `Complexity/DivideConquer` (307 lines, over the 250-line guideline)
   holds two subjects: section 1, base-`b` digit counts (`digits_fuel`,
