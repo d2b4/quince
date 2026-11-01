@@ -2249,6 +2249,31 @@ a chain of cuts over the numerals at height below `ω·2`, which
 `fin_ht` does not reach: it needs a limit height such as `cnf_omega`
 plus finite.
 
+**Split** (2026-10-31): (f6) into (f6a), Q's axioms in `PA_ω` and the
+consistency of any theory whose axioms are derivable there, and (f6b),
+the induction schema and PA (Bryce and Goré, section 3.5, pp. 33-38).
+
+**Landed** (2026-10-31): (f6a), as `Logic/PAOmegaQ` (`nalls`,
+`pw_nalls`, `pw_q_axiom`, `pw_cut_max`, `pw_discharge`,
+`pw_theory_consistent`, `robinson_consistent_pw`). `ntr` of a closed
+`fall (fall φ)` is `nalls 2 (ntr φ)` by conversion, and `pw_nalls`
+closes it from every `nsubst (ntr φ) σ`; `cbn -[fin_ht]` then shows the
+instance's literals, while a plain `cbn` unfolds `fin_ht` into
+`cnf_cons` and the helper rules stop unifying. Give `pw_lit_hd` its
+truth after unification (`refine (pw_lit_hd _ _ _ _); exact p`): as an
+argument, `nlit_true` with unknown terms does not unify. For (f6b): a
+`peano` theory, `robinson` or the universal closure (`nalls`) of an
+induction instance over `form pa_sig (S n)`, and `pw_theory_consistent`
+applied to it. Here the ω-rule ranges over numerals, so the inductive
+iterate needs no chain of cuts (their Definition 23's cut with
+`LEM_term`): `⊢ A(m), ¬A(0), ∃x.(A(x) ∧ ¬A(Sx))` by induction on `m`,
+cut-free at a finite height linear in `m` (`pw_ex` at the witness `m`,
+`pw_and` over the induction hypothesis and `pw_ax`), then the ω-rule at
+`cnf_omega`. The negated step formula is `nneg` of `nor (nneg A) A'`,
+whose left conjunct is `nneg (nneg A)`: move along `nneg_nneg`.
+`pw_nalls` is stated at `fin_ht` heights; the parameters' ω-rules over
+a derivation at height `ω + k` need a version at any `cnf`.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce
