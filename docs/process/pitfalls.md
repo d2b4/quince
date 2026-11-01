@@ -1137,6 +1137,14 @@ entry when the tool is fixed so that the trap is gone.
   with "No matching clauses for match": the goal `b <> ?j` still had an
   evar. Give the register, `update_other _ _ b (4 + b) _ ltac:(mu_ne)`
   (2026-10-31, `Logic/MuCompileRec`).
+- Under `%type`, `+` is the sum type: `{N' : nat & ((N' + n = N) * T)%type}`
+  failed with "N' has type nat while it is expected to have type
+  Type". Write `prod (N' + n = N) T` instead (2026-10-31,
+  `Logic/MuCompileMin`).
+- An Example that computes a component of a lemma's result needs the
+  lemma closed with `Defined`: `(mm_run_rest ...).1 = 0 := idpath`
+  failed while `mm_run_rest` ended in `Qed` (2026-10-31,
+  `Logic/MuCompileMin`).
 - In a section with `Context `{Funext}`, `rewrite update_update in h1`
   left a second goal `Funext`; naming the arguments,
   `rewrite (update_update _ _ (2 + b) (S d) d) in h1`, did not

@@ -2029,6 +2029,25 @@ a search loop instead tests `f`'s result, which needs its own loop, but
 `mu_rec_state`'s style (a few registers as updates over a fixed state)
 and the round lemmas carry over.
 
+**Landed** (2026-10-31): (e4f6), as `Logic/MuCompileMin`
+(`mm_run_rest`: after a run `q` from the start of a run of length `N`
+to a label outside the code, the rest has length `N'` with
+`N' + q.1 = N`; `mu_min_body`, `mu_min_f`, `mu_min_round`,
+`mu_min_round_halts`, `mu_min_code`, `mu_compiled_min`). It reuses
+`mm_loop` with `f`'s result at `2 + (k + m)` as the counter: `f` runs
+once before the loop and again at the end of each round, after the
+search value at `k + m` goes up by one; the state is
+`mu_rec_state (k + m) σ 0 w y` and the exit is `mu_rec_exit_run`,
+whose tactics `mu_cases`, `mu_upd` and `mu_ne` `Logic/MuCompileRec`
+now exports. Completeness strips the halting run to a
+`gpaths_of_length` and inducts on its length by `nat_ind_strong`; a
+round of length `0` would leave the search value unchanged. For
+(e4f7): all six constructors now have compilers (`mu_compiled_cst`,
+`_zero`, `_succ`, `_prj` in `MuCompile`, `mu_compiled_comp`,
+`mu_compiled_rec`, `mu_compiled_min`), so Theorem 10.4 is a recursion
+on `mualg` choosing the code family, with `mu_compiles` as its
+invariant; the composition case needs the family for every `g q`.
+
 **Checked against.** Kirst and Peters, CSL 2023, pp. 30:4–30:12, text,
 pp. 30:11 and 30:12 rendered; O'Connor, arXiv cs/0505034v2, LaTeX source; Castéran
 et al., *Hydras & Co.* (2024), pp. 73–89, text, p. 89 rendered; Bryce

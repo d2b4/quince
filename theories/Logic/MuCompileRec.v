@@ -61,7 +61,7 @@ Proof.
 Qed.
 
 (** Refute [x + b = y + b] for distinct numerals [x] and [y]. *)
-Local Ltac mu_refute e :=
+Ltac mu_refute e :=
   match type of e with
   | ?x + ?b = ?y + ?b => apply mu_add_r_inj in e
   | ?b = ?y + ?b => apply (mu_add_r_inj 0 y b) in e
@@ -72,14 +72,14 @@ Local Ltac mu_refute e :=
 
 (** Split a value built from updates by the cases of each update,
     dropping a case that makes [x + b] and [y + b] equal. *)
-Local Ltac mu_cases := rewrite ?update_const;
+Ltac mu_cases := rewrite ?update_const;
   repeat (match goal with |- context [dec_paths ?a ?b] =>
     let p := fresh "p" in destruct (dec_paths a b) as [p | p];
       [first [mu_refute p | destruct p | clear p] | try (elim (p idpath))] end).
 
-Local Ltac mu_upd := apply path_forall; let u := fresh "u" in intro u; mu_cases.
+Ltac mu_upd := apply path_forall; let u := fresh "u" in intro u; mu_cases.
 
-Local Ltac mu_ne := let e := fresh "e" in intro e; mu_refute e.
+Ltac mu_ne := let e := fresh "e" in intro e; mu_refute e.
 
 (** The loop's registers over [σ]: the value [y] at [b], the round
     [j] at [1 + b] and the rounds left [d] at [2 + b]. *)
@@ -227,6 +227,63 @@ Example mu_rec_exit_example
       :: mm_dec 2 7 :: mm_dec 6 5 :: mm_dec 1 9 :: mm_dec 6 7 :: nil
   := idpath.
 
+(** The exit, from a state of the loop with no rounds left, ends at
+    the starting registers with the value in [r]. *)
+Lemma mu_rec_exit_run `{Funext} (k m r E : nat) (hr : r < m) (ρ σ : nat -> nat)
+  (hz : forall u, m <= u -> ρ u = 0) (ag : forall u, (u < m) + (k + m <= u) -> σ u = ρ u)
+  (j x : nat)
+  : gpaths (mm_step E (mu_rec_exit E r m k)) (E, mu_rec_state (k + m) σ j 0 x)
+      (length (mu_rec_exit E r m k) + E, update ρ r x).
+Proof.
+  set (b := k + m).
+  assert (hmb : m <= b) by exact (leq_add_l m k).
+  assert (hrb : r < b) by exact (lt_lt_leq_trans hr hmb).
+  assert (hzσ : forall u, b <= u -> σ u = 0).
+  { intros u hu. rewrite (ag u (inr hu)). exact (hz u (leq_trans hmb hu)). }
+  set (Λ := mu_rec_state b σ j 0 x).
+  assert (hZ : Λ (5 + b) = 0).
+  { unfold Λ. rewrite (mu_rec_state_out b σ j 0 x (5 + b) (inr (leq_add_l (3 + b) 2))).
+    exact (hzσ _ (leq_add_l b 5)). }
+  set (w := update Λ r 0).
+  assert (hZw : w (5 + b) = 0).
+  { unfold w. rewrite (update_other _ _ r _ _ (mu_below 5 hrb)). exact hZ. }
+  pose proof (mm_move_run (2 + E) b r (5 + b) (fun e => mu_below 0 hrb e^) ltac:(mu_ne)
+    (fun e => mu_below 5 hrb e^) w hZw) as runM.
+  assert (wr : w r = 0) by exact (update_same _ _ _ _).
+  assert (wb : w b = x).
+  { unfold w. rewrite (update_other _ _ r b _ (mu_below 0 hrb)). unfold Λ, mu_rec_state. mu_cases.
+    reflexivity. }
+  rewrite wr, wb in runM.
+  set (w2 := update (update w b 0) r x) in runM.
+  assert (hZ2 : w2 (5 + b) = 0).
+  { unfold w2. rewrite (update_other _ _ r _ _ (mu_below 5 hrb)),
+      (update_other _ _ b (5 + b) _ ltac:(mu_ne)). exact hZw. }
+  destruct (mm_clears_run m (5 + b) (2 + k) (3 + (2 + E)) w2 (inr (leq_add_l _ 3)) hZ2)
+    as [τ [[runZ agZ] zrZ]].
+  pose proof (mm_app_run (mm_clear_run E r (5 + b) (fun e => mu_below 5 hrb e^) Λ hZ)
+    (mm_app_run runM runZ)) as runX.
+  refine (transport (fun u => gpaths (mm_step E (mu_rec_exit E r m k)) (E, Λ)
+    (length (mu_rec_exit E r m k) + E, u)) _ runX).
+  apply path_forall. intro u. destruct (leq_dichotomy m u) as [l1 | l1].
+  + assert (nru : r <> u) by exact (mu_lt_ne (lt_lt_leq_trans hr l1)).
+    rewrite (update_other _ ρ r u x nru). destruct (leq_dichotomy (2 + b) u) as [l2 | l2].
+    * rewrite (agZ u (inr l2)). unfold w2, w.
+      rewrite (update_other _ _ r u _ nru), (update_other _ _ b u _ (mu_lt_ne (leq_trans
+        (leq_add_l (S b) 1) l2))), (update_other _ _ r u _ nru).
+      destruct (leq_dichotomy (3 + b) u) as [l3 | l3].
+      -- unfold Λ. rewrite (mu_rec_state_out _ _ _ _ _ _ (inr l3)). exact (ag u (inr (leq_trans
+           (leq_add_l b 3) l3))).
+      -- rewrite (leq_antisym (leq_pred' l3) l2). unfold Λ, mu_rec_state.
+         rewrite update_same. exact (hz _ (leq_trans hmb (leq_add_l b 2)))^.
+    * rewrite (zrZ u l1 l2). exact (hz u l1)^.
+  + rewrite (agZ u (inl l1)). unfold w2, w. destruct (dec_paths r u) as [e | nru].
+    * destruct e. rewrite !update_same. reflexivity.
+    * unfold Λ. rewrite (update_other _ _ r u x nru), (update_other _ ρ r u x nru),
+        (update_other _ _ b u _ (fun e => mu_lt_ne (lt_lt_leq_trans l1 hmb) e^)),
+        (update_other _ _ r u _ nru), (mu_rec_state_out _ _ _ _ _ _ (inl (lt_lt_leq_trans l1 hmb))).
+      exact (ag u (inl l1)).
+Qed.
+
 Definition mu_rec_code {k : nat} (Cf Cg : nat -> nat -> nat -> nat -> list mm_instr)
   (i p r m : nat) : list mm_instr
   := let A := mu_args_code k mu_rec_prj i p m (4 + (k + m)) in
@@ -259,7 +316,6 @@ Proof.
   change (mu_rec_code (k := k) Cf Cg i p r m) with (A ++ F ++ C ++ Lp ++ X).
   assert (hkp : k + p < m) by exact hm.
   assert (hmb : m <= b) by exact (leq_add_l m k).
-  assert (hrb : r < b) by exact (lt_lt_leq_trans hr hmb).
   destruct (mu_args_run v' p m (4 + b) (leq_trans (leq_succ_r (leq_refl _)) hm) ρ hz
     (fun q => hv (inl q)) k (leq_add_l b 4) mu_prj mu_rec_prj
     (fun q i' p' r' m' hr' hn' hm' => mu_compiled_prj q i' p' r' m' hr' hn' hm') i v'
@@ -322,53 +378,11 @@ Proof.
         exact (mu_rec_round g Cg hg v' m σ hzσ vlA L j d y' y hgy). }
     pose proof (gconcat (loop n x hx 0 (nat_add_zero_r n))
       (mm_sub_steps hL _ _ (mm_loop_exit _ _ _ _ _ (update_same _ _ _ _)))) as runL.
-    set (Λ := mu_rec_state b σ n 0 x) in runL.
-    set (E := length Lp + L) in hX, runL.
-    assert (hZ : Λ (5 + b) = 0).
-    { unfold Λ. rewrite (mu_rec_state_out b σ n 0 x (5 + b) (inr (leq_add_l (3 + b) 2))).
-      exact (hzσ _ (leq_add_l b 5)). }
-    set (w := update Λ r 0).
-    assert (hZw : w (5 + b) = 0).
-    { unfold w. rewrite (update_other _ _ r _ _ (mu_below 5 hrb)). exact hZ. }
-    pose proof (mm_move_run (2 + E) b r (5 + b) (fun e => mu_below 0 hrb e^) ltac:(mu_ne)
-      (fun e => mu_below 5 hrb e^) w hZw) as runM.
-    assert (wr : w r = 0) by exact (update_same _ _ _ _).
-    assert (wb : w b = x).
-    { unfold w. rewrite (update_other _ _ r b _ (mu_below 0 hrb)). unfold Λ, mu_rec_state. mu_cases.
-      reflexivity. }
-    rewrite wr, wb in runM.
-    set (w2 := update (update w b 0) r x) in runM.
-    assert (hZ2 : w2 (5 + b) = 0).
-    { unfold w2. rewrite (update_other _ _ r _ _ (mu_below 5 hrb)),
-        (update_other _ _ b (5 + b) _ ltac:(mu_ne)). exact hZw. }
-    destruct (mm_clears_run m (5 + b) (2 + k) (3 + (2 + E)) w2 (inr (leq_add_l _ 3)) hZ2)
-      as [τ [[runZ agZ] zrZ]].
-    pose proof (mm_app_run (mm_clear_run E r (5 + b) (fun e => mu_below 5 hrb e^) Λ hZ)
-      (mm_app_run runM runZ)) as runX.
-    assert (eE : length (A ++ F ++ C ++ Lp ++ X) + i = length X + E).
+    assert (eE : length (A ++ F ++ C ++ Lp ++ X) + i = length X + (length Lp + L)).
     { rewrite (mu_app_len i A), (mu_app_len _ F), (mu_app_len _ C), (mu_app_len _ Lp).
       reflexivity. }
     rewrite eE.
-    refine (transport (fun u => gpaths _ (i, ρ) (length X + E, u)) _
-      (gconcat runL (mm_sub_steps hX (E, Λ) (length X + E, τ) runX))).
-    apply path_forall. intro u. destruct (leq_dichotomy m u) as [l1 | l1].
-    + assert (nru : r <> u) by exact (mu_lt_ne (lt_lt_leq_trans hr l1)).
-      rewrite (update_other _ ρ r u x nru). destruct (leq_dichotomy (2 + b) u) as [l2 | l2].
-      * rewrite (agZ u (inr l2)). unfold w2, w.
-        rewrite (update_other _ _ r u _ nru), (update_other _ _ b u _ (mu_lt_ne (leq_trans
-          (leq_add_l (S b) 1) l2))), (update_other _ _ r u _ nru).
-        destruct (leq_dichotomy (3 + b) u) as [l3 | l3].
-        -- unfold Λ. rewrite (mu_rec_state_out _ _ _ _ _ _ (inr l3)). exact (agA u (inr (leq_trans
-             (leq_add_l b 3) l3))).
-        -- rewrite (leq_antisym (leq_pred' l3) l2). unfold Λ, mu_rec_state.
-           rewrite update_same. exact (hz _ (leq_trans hmb (leq_add_l b 2)))^.
-      * rewrite (zrZ u l1 l2). exact (hz u l1)^.
-    + rewrite (agZ u (inl l1)). unfold w2, w. destruct (dec_paths r u) as [e | nru].
-      * destruct e. rewrite !update_same. reflexivity.
-      * unfold Λ. rewrite (update_other _ _ r u x nru), (update_other _ ρ r u x nru),
-          (update_other _ _ b u _ (fun e => mu_lt_ne (lt_lt_leq_trans l1 hmb) e^)),
-          (update_other _ _ r u _ nru), (mu_rec_state_out _ _ _ _ _ _ (inl (lt_lt_leq_trans l1 hmb))).
-        exact (agA u (inl l1)).
+    exact (gconcat runL (mm_sub_steps hX _ _ (mu_rec_exit_run k m r (length Lp + L) hr ρ σ hz agA n x))).
   - intro hh.
     pose proof (fst (mm_sub_run_halts hA runA) hh) as h1.
     refine (Trunc_rec _ (snd hfσ (mm_sub_halts hF _ h1))). intros [y0 hy0].
