@@ -1331,6 +1331,18 @@ spends. `exp_tail_mgf` (`E e^{aZ} ≤ 1 + a/2`, `K` from
 added, as (c) needs for `Δ₊`. The layer-cake formula itself is still
 absent from Quince.
 
+**Landed (c), 2026-11-01.** `Learning/PACBayesMcAllester` takes
+`PACBayesLinear`'s context. `gap_pos i m = Rmax 0 (risk_gap …)`;
+`gap_pos_bounds` (`0 ≤ Δ₊ ≤ 1`, for `m > 0`) and `gap_pos_tail`
+(Chernoff at `λ = 4ε` on `gap_subgaussian`; `ε = 0` separately, where
+the bound is `1`) feed `exp_square_tail`. `jensen_pmf` is Jensen for
+a square on `sum_range`, proved from `0 ≤ Σ p (y - μ)²` because
+`Optimization/Jensen.jensen_square` is over `sum_f_R0`.
+`pac_bayes_mcallester` has the exceptional set `ge_event W (m/δ)` and
+finishes with `Sqrt.abs_le_sqrt` and `Rle_abs`. With (a)-(c) present
+the node is done for finite classes; a general `H` still needs
+posteriors as measures and `dQ/dP`.
+
 **Checked against.** Shalev-Shwartz and Ben-David, authors' online
 copy, pp. 415–417 (text, and the rendered pp. 416, 417); McAllester,
 arXiv 1307.2118v1, section 3 (LaTeX source); McAllester (1999) not
