@@ -285,6 +285,22 @@ coordinate). `continuous_dot` there is step 5's continuity of `a · x`;
 `stone_weierstrass` the compactness term inline (see the universes
 pitfall of 2026-11-01).
 
+**Landed (b2)** 2026-11-01, as the map's row (b2):
+`DeepLearning/UniversalApproximation` has `IsUniversal1` as proposed,
+with `sigmoidal_universal1`, `logistic_universal1` and `relu_universal1`
+as corollaries; `dot_box_bound` bounds by
+`box_radius a = Σᵢ |aᵢ| (|loᵢ| + |hiᵢ|)` in place of `Rmax`, through
+`dot_vec_bound` on any vectors; `shallow_ridge` takes the one-input
+weight at `fin_last`. In place of the precision `ε / (2 Σ |c|)`, each
+term `c e^{a · x}` is approximated as a whole by a network of `c e^t`
+on `[-B - 1, B + 1]` (`ridge_exp_approx`), and `exp_sum_approx` halves
+the precision at each term of the list, through `shallow_approx` (the
+theorem's conclusion as a predicate), `shallow_approx_zero` and
+`shallow_approx_plus`. Telgarsky's Theorem 2.3 (p. 14) is stated for
+`[0, 1]`ᵈ (Definition 2.1 and Remark 2.4, p. 12, reduce compact sets to
+it by rescaling); the form on an arbitrary compact set of `R`ᵈ is not
+proved.
+
 **Checked against.** Telgarsky's notes, Theorem 2.2 (p. 13, text),
 Lemma 2.3 and Theorem 2.3 (pp. 13–14, rendered p. 14); Bach, section
 9.3.1 (rendered p. 256), for the different route; TorchLean,
