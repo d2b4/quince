@@ -31,7 +31,7 @@
     Layer: DeepLearning.
     Dependencies: DeepLearning MaxMargin, ExpSystem; Optimization
     ConeFarkas; LinearAlgebra DotProduct, EuclideanNorm; Algebra
-    Module, FreeModule; Combinatorics ListSum, FiniteSum,
+    Module, FreeModule, FreeModuleRec; Combinatorics ListSum, FiniteSum,
     FiniteSumRing; Reals Axioms, Derived, Ring, Order, Inequalities;
     Numbers Linarith; Hierarchy FinSets, Operations, Notations, Orders,
     OrderedSquares; HoTT Basics, Types, Truncations.Core.
@@ -42,7 +42,7 @@ From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders OrderedSquares.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import Module FreeModule.
+From Quince.Algebra Require Import Module FreeModule FreeModuleRec.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm.
 From Quince.Optimization Require Import ConeFarkas.
@@ -172,7 +172,7 @@ Section KKT.
     : {alpha : Fin N -> R
        & (forall i, 0 ≤ alpha i)
          * (forall i, ~ (dot (X i) wh = 1) -> alpha i = 0)
-         * (wh = lin_comb X alpha)}%type.
+         * (wh = fvec_rec N X alpha)}%type.
   Proof.
     destruct (cone_alternative support_points wh) as [[a [ha e]] | [v [hv k]]].
     - set (alpha := fun i => match dec (dot (X i) wh = 1) with
@@ -183,7 +183,7 @@ Section KKT.
       + unfold alpha. destruct (dec (dot (X i) wh = 1)); [exact (ha i) | exact (Rle_refl 0)].
       + unfold alpha. destruct (dec (dot (X i) wh = 1)) as [p | _]; [destruct (n p) |].
         reflexivity.
-      + apply path_forall; intro j. refine ((e j)^ @ _). unfold lin_comb.
+      + apply path_forall; intro j. refine ((e j)^ @ _). rewrite fvec_rec_coord.
         apply sum_fin_ext. intro i. unfold alpha, support_points.
         destruct (dec (dot (X i) wh = 1)); [reflexivity |].
         change (a i * 0 = 0 * X i j). ring_paths.

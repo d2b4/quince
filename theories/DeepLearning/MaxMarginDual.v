@@ -32,7 +32,7 @@
     Layer: DeepLearning.
     Dependencies: DeepLearning MaxMargin, MaxMarginKKT, ExpSystem;
     Optimization ConeFarkas; LinearAlgebra DotProduct; Algebra Module,
-    FreeModule; Combinatorics ListSum, FiniteSum, FiniteSumRing; Reals
+    FreeModule, FreeModuleRec; Combinatorics ListSum, FiniteSum, FiniteSumRing; Reals
     Axioms, Derived, Ring, Order, Inequalities; Numbers Linarith;
     Hierarchy FinSets, Operations, Notations, Orders; HoTT Basics,
     Types.
@@ -43,7 +43,7 @@ From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import Module FreeModule.
+From Quince.Algebra Require Import Module FreeModule FreeModuleRec.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Optimization Require Import ConeFarkas.
@@ -62,7 +62,7 @@ Section Dual.
 
   Definition IsDualSol (alpha : Fin N -> R) : Type
     := (forall i, 0 ≤ alpha i) * (forall i, ~ (dot (X i) wh = 1) -> alpha i = 0)
-       * (wh = lin_comb X alpha).
+       * (wh = fvec_rec N X alpha).
 
   Definition dual_sol0 : {alpha : Fin N -> R & IsDualSol alpha} := max_margin_kkt X wh hwh.
 
@@ -70,8 +70,7 @@ Section Dual.
   Lemma dot_wh_dual (alpha : Fin N -> R) (ha : IsDualSol alpha) (u : fvec (R := R) d)
     : dot wh u = sum_fin N (fun i => alpha i * dot (X i) u).
   Proof.
-    rewrite (snd ha), dot_comm, dot_lin_comb. apply sum_fin_ext. intro i.
-    rewrite (dot_comm u (X i)). reflexivity.
+    rewrite (snd ha). exact (dot_fvec_rec_l N X alpha u).
   Qed.
 
   (** A direction nonnegative on the support set. *)
@@ -153,7 +152,7 @@ Section Dual.
                         | _, _ => 0
                         end).
     set (g := fun i => (if dec (i = n) then 1 else 0) + b' i).
-    assert (hg : forall j, lin_comb X g j = s * wh j).
+    assert (hg : forall j, fvec_rec N X g j = s * wh j).
     { intro j. pose proof (e j) as ej.
       change (sum_fin N (fun k => beta (inl k) * supp_others n k j) + s * (- wh j) = - X n j) in ej.
       assert (e1 : sum_fin N (fun k => beta (inl k) * supp_others n k j)
@@ -166,7 +165,7 @@ Section Dual.
       { rewrite (sum_fin_single N _ n).
         - destruct (dec (n = n)) as [_ | c]; [ring_paths | destruct (c idpath)].
         - intros k c. destruct (dec (k = n)) as [p | _]; [destruct (c p) | ring_paths]. }
-      unfold lin_comb, g.
+      rewrite fvec_rec_coord. unfold g.
       rewrite (sum_fin_ext N _ (fun k => (if dec (k = n) then 1 else 0) * X k j + b' k * X k j)).
       2: { intro k. ring_paths. }
       rewrite sum_fin_plus, e2, <- e1. linarith. }
@@ -189,11 +188,10 @@ Section Dual.
     refine (fun i => / (1 + s) * (a0 i + g i); (((fun i => _, fun i c => _), _), _)); cbn beta.
     - pose proof (fst (fst ha0) i). pose proof (hg0 i). apply Rmult_le_pos; linarith.
     - rewrite (snd (fst ha0) i c), (goff i c). ring_paths.
-    - apply path_forall. intro j. unfold lin_comb.
+    - apply path_forall. intro j. rewrite fvec_rec_coord.
       rewrite (sum_fin_ext N _ (fun i => / (1 + s) * (a0 i * X i j + g i * X i j))).
       2: { intro i. ring_paths. }
-      rewrite <- sum_fin_mult_l, sum_fin_plus.
-      change (wh j = / (1 + s) * (lin_comb X a0 j + lin_comb X g j)).
+      rewrite <- sum_fin_mult_l, sum_fin_plus, <- (fvec_rec_coord X a0 j), <- (fvec_rec_coord X g j).
       rewrite hg, <- (snd ha0). field_paths. exact (Rlt_Req_neq' _ h1s).
     - pose proof (fst (fst ha0) n). apply Rmult_lt_0_compat; [exact hi | linarith].
   Qed.
@@ -212,7 +210,7 @@ Section Examples.
   Example is_dual_sol_at (alpha : Fin N -> R)
     : IsDualSol X wh alpha
       = ((forall i, 0 ≤ alpha i) * (forall i, ~ (dot (X i) wh = 1) -> alpha i = 0)
-         * (wh = lin_comb X alpha))%type
+         * (wh = fvec_rec N X alpha))%type
     := idpath.
 
   Example dual_sol0_nonneg (i : Fin N) : 0 ≤ (dual_sol0 X wh hwh).1 i

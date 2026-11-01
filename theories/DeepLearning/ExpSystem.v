@@ -7,8 +7,8 @@
     and [⟨w̃, z⟩ = 0] for every [z] orthogonal to all the [xₙ], the
     paper's "for all [z] with [zᵀ X = 0]": [w̃] lies in the [span] of
     the points ([OrthogonalProjection.perp_of_span] and
-    [span_of_perp]). Every combination [Σ aₙ xₙ] does
-    ([in_span_lin_comb]), and a vector of the span orthogonal to every
+    [span_of_perp]). Every combination [Σ aₙ xₙ], [fvec_rec N X a],
+    does by definition, and a vector of the span orthogonal to every
     [xₙ] is [0] ([OrthogonalProjection.span_orth_zero]).
 
     The solution is unique ([exp_comb_unique]) for positive [β]: if
@@ -29,9 +29,8 @@
 
     Contents:
     1. Combinations of the points
-    2. The span condition
-    3. Uniqueness
-    4. Examples
+    2. Uniqueness
+    3. Examples
 
     Layer: DeepLearning.
     Dependencies: Analysis Exp; LinearAlgebra DotProduct,
@@ -61,38 +60,19 @@ Section ExpSystem.
 
   Context `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d).
 
-  (** [Σₙ aₙ xₙ]. *)
-  Definition lin_comb (a : Fin N -> R) : fvec (R := R) d
-    := fun j => sum_fin N (fun i => a i * X i j).
-
-  Lemma dot_lin_comb (v : fvec (R := R) d) (a : Fin N -> R)
-    : dot v (lin_comb a) = sum_fin N (fun i => a i * dot v (X i)).
+  (** [Σₙ aₙ xₙ] is [fvec_rec N X a]; its [j]-th coordinate is
+      [Σₙ aₙ xₙⱼ]. *)
+  Lemma fvec_rec_coord (a : Fin N -> R) (j : Fin d)
+    : fvec_rec N X a j = sum_fin N (fun i => a i * X i j).
   Proof.
-    unfold lin_comb.
-    rewrite (sum_fin_hom_pointwise (dot v) (dot_zero_r v) (fun f g => dot_plus_r v f g) N
-               (fun i j => a i * X i j)).
-    apply sum_fin_ext. intro i.
-    change (fun j => a i * X i j) with (scalar (a i) (X i)).
-    exact (dot_scalar_r _ _ _).
+    exact (sum_fin_hom (fun v : fvec (R := R) d => v j) idpath (fun _ _ => idpath) N _).
   Qed.
 
   (** The left side of eq. 103, [Σₙ βₙ exp(-⟨xₙ, w⟩) xₙ]. *)
   Definition exp_comb (beta : Fin N -> R) (w : fvec (R := R) d) : fvec (R := R) d
-    := lin_comb (fun i => beta i * exp (- dot (X i) w)).
+    := fvec_rec N X (fun i => beta i * exp (- dot (X i) w)).
 
-  (** * 2. The span condition *)
-
-  (** [Σₙ aₙ xₙ] is [fvec_rec] of the points at [a]. *)
-  Lemma lin_comb_fvec_rec (a : Fin N -> R) : lin_comb a = fvec_rec N X a.
-  Proof.
-    apply eq_of_dot_all. intro z. rewrite dot_fvec_rec_l, dot_comm, dot_lin_comb.
-    apply sum_fin_ext. intro i. rewrite dot_comm. reflexivity.
-  Qed.
-
-  Lemma in_span_lin_comb (a : Fin N -> R) : span X (lin_comb a).
-  Proof. rewrite lin_comb_fvec_rec. exact (tr (a; idpath)). Qed.
-
-  (** * 3. Uniqueness *)
+  (** * 2. Uniqueness *)
 
   (** [exp] increases, so [(e^(-a) - e^(-b)) (a - b) ≤ 0], with
       equality only at [a = b]. *)
@@ -147,9 +127,9 @@ Section ExpSystem.
                                    * (dot (X i) w1 - dot (X i) w2))).
     assert (st : sum_fin N t = 0).
     { assert (p : dot v (exp_comb beta w1) - dot v (exp_comb beta w2) = sum_fin N t).
-      { unfold exp_comb. rewrite !dot_lin_comb, <- sum_fin_neg, <- sum_fin_plus.
+      { unfold exp_comb. rewrite !(dot_comm v), !dot_fvec_rec_l, <- sum_fin_neg, <- sum_fin_plus.
         apply sum_fin_ext. intro i. unfold t, v.
-        rewrite (dot_comm (w1 + - w2)), dot_plus_r, dot_neg_r. ring_paths. }
+        rewrite dot_plus_r, dot_neg_r. ring_paths. }
       rewrite <- p, e. ring_paths. }
     assert (nt : forall i, 0 ≤ - t i).
     { intro i. unfold t. pose proof (exp_gap_nonpos (dot (X i) w1) (dot (X i) w2)) as g.
@@ -180,14 +160,9 @@ Section ExpSystem.
 
 End ExpSystem.
 
-(** * 4. Examples *)
-
-Example lin_comb_at `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
-  (a : Fin N -> R) (j : Fin d)
-  : lin_comb X a j = sum_fin N (fun i => a i * X i j)
-  := idpath.
+(** * 3. Examples *)
 
 Example exp_comb_at `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
   (beta : Fin N -> R) (w : fvec (R := R) d) (j : Fin d)
   : exp_comb X beta w j = sum_fin N (fun i => beta i * exp (- dot (X i) w) * X i j)
-  := idpath.
+  := fvec_rec_coord X _ j.

@@ -40,7 +40,7 @@
     RealMetric, Compact, InnerNorm, Hilbert, EuclideanCompact, CompactMin; Analysis
     Exp, Gradient, LineDerivative, Rolle; LinearAlgebra DotProduct, EuclideanNorm,
     VectorSpace, OrthogonalProjection; Combinatorics ListSum, FiniteSum,
-    FiniteSumRing; Algebra Subgroup, Module, Submodule, FreeModule; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
+    FiniteSumRing; Algebra Subgroup, Module, Submodule, FreeModule, FreeModuleRec; Reals Axioms, Derived, Ring, Order, Inequalities, Abs,
     Dist; Numbers Linarith; Hierarchy FinSets, Operations, Notations,
     Orders, OrderedSquares, Subsets; HoTT Basics, Types, Truncations.Core,
     ExcludedMiddle.
@@ -51,7 +51,7 @@ From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders OrderedSquares Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Dist.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import Subgroup Module Submodule FreeModule.
+From Quince.Algebra Require Import Subgroup Module Submodule FreeModule FreeModuleRec.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm VectorSpace
   OrthogonalProjection.
@@ -247,7 +247,7 @@ Section Existence.
     : exp_pot_grad X alpha beta m = 0.
   Proof.
     set (g := exp_pot_grad X alpha beta m).
-    assert (sg : span X g) by exact (in_span_lin_comb X _).
+    assert (sg : span X g) by exact (tr (_; idpath)).
     assert (l0 : line_point m g 0 = m)
       by (apply path_forall; intro j; change (m j + 0 * g j = m j); ring_paths).
     pose proof (line_deriv (exp_pot X alpha beta) m g _ 0
@@ -264,7 +264,7 @@ Section Existence.
 
   (** Lemma 17: for [ŵ = Σ αₙ xₙ] with every [αₙ > 0], exactly one [w̃]
       in the span of the points solves eq. 103. *)
-  Theorem lemma17 (wh : fvec (R := R) d) (hw : wh = lin_comb X alpha)
+  Theorem lemma17 (wh : fvec (R := R) d) (hw : wh = fvec_rec N X alpha)
     : {w : fvec (R := R) d & span X w * (exp_comb X beta w = wh)}%type.
   Proof.
     assert (hp : IsHProp {w : fvec (R := R) d & span X w * (exp_comb X beta w = wh)}%type).
@@ -274,7 +274,7 @@ Section Existence.
     exists m. split; [exact sm |].
     pose proof (pot_min_grad m sm hmin) as g0. rewrite exp_pot_grad_split in g0.
     rewrite hw. apply path_forall; intro j. pose proof (ap10 g0 j) as gj.
-    change (lin_comb X alpha j + - exp_comb X beta m j = 0) in gj. linarith.
+    change (fvec_rec N X alpha j + - exp_comb X beta m j = 0) in gj. linarith.
   Qed.
 
 End Existence.

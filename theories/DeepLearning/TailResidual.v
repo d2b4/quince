@@ -42,7 +42,7 @@
     Derivatives, Sqrt, Exp, Ln, Rpower, Series, AbsoluteSeries,
     HarmonicSeries, InverseSquares, PSeries; LinearAlgebra DotProduct,
     EuclideanNorm, InnerProduct; Combinatorics ListSum, FiniteSum,
-    FiniteSumRing; Algebra Module, FreeModule; Reals Axioms, Derived,
+    FiniteSumRing; Algebra Module, FreeModule, FreeModuleRec; Reals Axioms, Derived,
     Ring, Order, Inequalities, Abs, Archimedean; Numbers Linarith;
     Hierarchy FinSets, Operations, Notations, Orders, RangeSum; HoTT
     Basics, Types, ExcludedMiddle, Truncations.Core, Spaces.Nat.Core.
@@ -53,7 +53,7 @@ From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core Spaces.Nat
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs Archimedean.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import Module FreeModule.
+From Quince.Algebra Require Import Module FreeModule FreeModuleRec.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm InnerProduct.
 From Quince.Analysis Require Import Derivatives Sqrt Exp Ln Rpower Series AbsoluteSeries
@@ -317,7 +317,7 @@ Section Descent.
     (htm : forall u, um < u -> (1 - exp (- (mum * u))) * exp (- u) ≤ - dl u)
     (hS : forall i, (supp i = true -> dot (X i) wh = 1)
                    * (supp i = false -> 1 < dot (X i) wh))
-    (hKKT : wh = sum_fin N (fun i => scalar (kkt_mult supp alpha i) (X i)))
+    (hKKT : wh = fvec_rec N X (kkt_mult supp alpha))
     (hwt : forall i, supp i = true -> / L * kw i = alpha i).
 
   (** Each point's term is at most [tail_bound] once

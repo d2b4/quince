@@ -28,7 +28,7 @@
     Dependencies: DeepLearning ExpSystem; Analysis Exp, Ln,
     Derivatives, ExpDerivative, Gradient, GradientProduct;
     LinearAlgebra DotProduct; Combinatorics ListSum, FiniteSum,
-    FiniteSumRing; Algebra Module, FreeModule; Reals Axioms, Derived,
+    FiniteSumRing; Algebra Module, FreeModule, FreeModuleRec; Reals Axioms, Derived,
     Ring, Order, Inequalities, Abs; Numbers Linarith; Hierarchy
     FinSets, Operations, Notations; HoTT Basics, Types.
 
@@ -38,7 +38,7 @@ From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import Module FreeModule.
+From Quince.Algebra Require Import Module FreeModule FreeModuleRec.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.Analysis Require Import Exp Ln Derivatives ExpDerivative Gradient GradientProduct.
@@ -57,7 +57,7 @@ Section Potential.
     := sum_fin N (fun i => beta i * exp (- dot (X i) w) + alpha i * dot (X i) w).
 
   Definition exp_pot_grad (w : fvec (R := R) d) : fvec (R := R) d
-    := lin_comb X (fun i => alpha i - beta i * exp (- dot (X i) w)).
+    := fvec_rec N X (fun i => alpha i - beta i * exp (- dot (X i) w)).
 
   Theorem exp_pot_gradient (w : fvec (R := R) d)
     : HasGradientAt exp_pot w (exp_pot_grad w).
@@ -72,6 +72,7 @@ Section Potential.
       assert (e : beta i * (exp (- u) * - 1) + alpha i * 1 = alpha i - beta i * exp (- u))
         by ring_paths.
       rewrite e in h. exact h. }
+    unfold exp_pot_grad. rewrite (path_forall _ _ (fvec_rec_coord X _)).
     exact (grad_sum_fin N (fun i y => beta i * exp (- dot (X i) y) + alpha i * dot (X i) y) w
              (fun i => scalar (alpha i - beta i * exp (- dot (X i) w)) (X i))
              (fun i => grad_compose (fun y => beta i * exp (- y) + alpha i * y) (dot (X i)) w
@@ -83,13 +84,14 @@ Section Potential.
     := sum_fin N (fun i => dot (X i) w * dot (X i) w).
 
   Theorem data_quad_gradient (w : fvec (R := R) d)
-    : HasGradientAt data_quad w (lin_comb X (fun i => 2 * dot (X i) w)).
+    : HasGradientAt data_quad w (fvec_rec N X (fun i => 2 * dot (X i) w)).
   Proof.
     assert (dphi : forall u, derivable_pt_lim (fun y => y * y) u (2 * u)).
     { intro u.
       pose proof (derivable_pt_lim_mult _ _ u _ _ (derivable_pt_lim_id u) (derivable_pt_lim_id u))
         as h.
       assert (e : 1 * u + u * 1 = 2 * u) by ring_paths. rewrite e in h. exact h. }
+    rewrite (path_forall _ _ (fvec_rec_coord X _)).
     exact (grad_sum_fin N (fun i y => dot (X i) y * dot (X i) y) w
              (fun i => scalar (2 * dot (X i) w) (X i))
              (fun i => grad_compose (fun y => y * y) (dot (X i)) w (X i) _ (grad_dot (X i) w)
@@ -98,13 +100,13 @@ Section Potential.
 
   (** The gradient is [ŵ] less the left side of eq. 103. *)
   Lemma exp_pot_grad_split (w : fvec (R := R) d)
-    : exp_pot_grad w = lin_comb X alpha + - exp_comb X beta w.
+    : exp_pot_grad w = fvec_rec N X alpha + - exp_comb X beta w.
   Proof.
-    apply path_forall; intro j. unfold exp_pot_grad, exp_comb, lin_comb.
-    change (sum_fin N (fun i => (alpha i - beta i * exp (- dot (X i) w)) * X i j)
-            = sum_fin N (fun i => alpha i * X i j)
-              + - sum_fin N (fun i => beta i * exp (- dot (X i) w) * X i j)).
-    rewrite <- sum_fin_neg, <- sum_fin_plus. apply sum_fin_ext. intro i. ring_paths.
+    apply path_forall; intro j. unfold exp_pot_grad, exp_comb.
+    change (fvec_rec N X (fun i => alpha i - beta i * exp (- dot (X i) w)) j
+            = fvec_rec N X alpha j
+              + - fvec_rec N X (fun i => beta i * exp (- dot (X i) w)) j).
+    rewrite !fvec_rec_coord, <- sum_fin_neg, <- sum_fin_plus. apply sum_fin_ext. intro i. ring_paths.
   Qed.
 
 End Potential.
@@ -153,7 +155,7 @@ Example exp_pot_grad_at `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
   (alpha beta : Fin N -> R) (w : fvec (R := R) d) (j : Fin d)
   : exp_pot_grad X alpha beta w j
     = sum_fin N (fun i => (alpha i - beta i * exp (- dot (X i) w)) * X i j)
-  := idpath.
+  := fvec_rec_coord X _ j.
 
 Example data_quad_at `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d) (w : fvec (R := R) d)
   : data_quad X w = sum_fin N (fun i => dot (X i) w * dot (X i) w)

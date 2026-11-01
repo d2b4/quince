@@ -43,7 +43,7 @@
     LinearAlgebra DotProduct, EuclideanNorm, VectorSpace,
     OrthogonalProjection, LeastSquares; Combinatorics ListSum,
     FiniteSum, FiniteSumRing; Algebra Subgroup, Module, Submodule,
-    FreeModule, Matrix, MatrixRing, MatrixTranspose; Reals Axioms,
+    FreeModule, FreeModuleRec, Matrix, MatrixRing, MatrixTranspose; Reals Axioms,
     Derived, Ring, Order, Inequalities; Numbers Linarith; Hierarchy FinSets, Operations,
     Notations, OrderedSquares; HoTT Basics, Types, Truncations.Core.
 
@@ -53,7 +53,7 @@ From HoTT Require Import Basics Types Truncations.Core.
 From Quince.Hierarchy Require Import FinSets Operations Notations OrderedSquares.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import Subgroup Module Submodule FreeModule Matrix MatrixRing
+From Quince.Algebra Require Import Subgroup Module Submodule FreeModule FreeModuleRec Matrix MatrixRing
   MatrixTranspose.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm VectorSpace
@@ -71,13 +71,13 @@ Section QuadSystem.
 
   (** [Σₙ βₙ ⟨xₙ, w⟩ xₙ]. *)
   Definition quad_comb (beta : Fin N -> R) (w : fvec (R := R) d) : fvec (R := R) d
-    := lin_comb X (fun i => beta i * dot (X i) w).
+    := fvec_rec N X (fun i => beta i * dot (X i) w).
 
   Lemma dot_quad_comb (beta : Fin N -> R) (v w : fvec (R := R) d)
     : dot v (quad_comb beta w) = sum_fin N (fun i => beta i * dot (X i) w * dot (X i) v).
   Proof.
-    unfold quad_comb. rewrite dot_lin_comb. apply sum_fin_ext. intro i.
-    rewrite (dot_comm v). reflexivity.
+    unfold quad_comb. rewrite dot_comm, dot_fvec_rec_l. apply sum_fin_ext. intro i.
+    rewrite (dot_comm _ v). reflexivity.
   Qed.
 
   Theorem quad_comb_unique (beta : Fin N -> R) (hb : forall i, 0 < beta i)
@@ -120,7 +120,7 @@ Section QuadSystem.
   Qed.
 
   Theorem quad_comb_exists (beta alpha : Fin N -> R) (hb : forall i, 0 < beta i)
-    : {w : fvec (R := R) d & span X w * (quad_comb beta w = lin_comb X alpha)}%type.
+    : {w : fvec (R := R) d & span X w * (quad_comb beta w = fvec_rec N X alpha)}%type.
   Proof.
     set (s := fun i => sqrt (beta i)).
     assert (hs : forall i, 0 < s i) by (intro i; exact (sqrt_lt_pos _ (hb i))).
@@ -128,13 +128,13 @@ Section QuadSystem.
     set (c := (fun i => alpha i / s i) : fvec (R := R) N).
     destruct (least_squares_exists Z c) as [x hx].
     pose proof (fst (least_squares_iff_normal Z c x) hx) as ne. unfold normal_equations in ne.
-    assert (tr : forall v, matrix_apply (matrix_transpose Z) v = lin_comb X (fun i => s i * v i)).
-    { intro v. apply path_forall; intro j. unfold matrix_apply, matrix_transpose, lin_comb, Z.
-      apply sum_fin_ext. intro i. ring_paths. }
+    assert (tr : forall v, matrix_apply (matrix_transpose Z) v = fvec_rec N X (fun i => s i * v i)).
+    { intro v. apply path_forall; intro j. rewrite fvec_rec_coord.
+      unfold matrix_apply, matrix_transpose, Z. apply sum_fin_ext. intro i. ring_paths. }
     assert (az : matrix_apply Z x = fun i => s i * dot (X i) x).
     { apply path_forall; intro i. unfold matrix_apply, Z, dot. rewrite sum_fin_mult_l.
       apply sum_fin_ext. intro j. ring_paths. }
-    assert (hq : quad_comb beta x = lin_comb X alpha).
+    assert (hq : quad_comb beta x = fvec_rec N X alpha).
     { refine (_ @ (tr _)^ @ ap _ az^ @ ne @ tr c @ _).
       - unfold quad_comb. apply ap, path_forall; intro i.
         rewrite <- (sqrt_sqrt (beta i) (Rlt_le_incl _ _ (hb i))). unfold s. ring_paths.
@@ -145,14 +145,6 @@ Section QuadSystem.
     rewrite dot_orth_proj. reflexivity.
   Qed.
 
-  (** A vector in the span is a combination of the points. *)
-  Lemma in_span_lin_comb_merely (b : fvec (R := R) d) (hb : span X b)
-    : merely {alpha : Fin N -> R & b = lin_comb X alpha}.
-  Proof.
-    strip_truncations. destruct hb as [a e]. apply tr. exists a.
-    exact (e^ @ (lin_comb_fvec_rec X a)^).
-  Qed.
-
   (** Exactly one [w] in the span solves [Σₙ βₙ ⟨xₙ, w⟩ xₙ = b]. *)
   Theorem quad_system (beta : Fin N -> R) (hb : forall i, 0 < beta i)
     (b : fvec (R := R) d) (hs : span X b)
@@ -161,8 +153,8 @@ Section QuadSystem.
     assert (hp : IsHProp {w : fvec (R := R) d & span X w * (quad_comb beta w = b)}%type).
     { apply hprop_allpath. intros [w1 [s1 e1]] [w2 [s2 e2]].
       apply path_sigma_hprop. exact (quad_comb_unique beta hb w1 w2 s1 s2 (e1 @ e2^)). }
-    refine (Trunc_rec _ (in_span_lin_comb_merely b hs)). intros [a e].
-    rewrite e. exact (quad_comb_exists beta a hb).
+    refine (Trunc_rec _ hs). intros [a e].
+    rewrite <- e. exact (quad_comb_exists beta a hb).
   Qed.
 
 End QuadSystem.
@@ -241,7 +233,7 @@ End Lemma18.
 Example quad_comb_at `{Funext} {d N : nat} (X : Fin N -> fvec (R := R) d)
   (beta : Fin N -> R) (w : fvec (R := R) d) (j : Fin d)
   : quad_comb X beta w j = sum_fin N (fun i => beta i * dot (X i) w * X i j)
-  := idpath.
+  := fvec_rec_coord X _ j.
 
 (** With no points, the span is [0] and so is every [quad_comb]. *)
 Example quad_comb_no_points `{Funext} {d : nat} (X : Fin 0 -> fvec (R := R) d)

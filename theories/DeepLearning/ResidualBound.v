@@ -51,7 +51,7 @@
     Series, AbsoluteSeries, HarmonicSeries, InverseSquares,
     DiscreteGronwall; LinearAlgebra DotProduct, EuclideanNorm,
     InnerProduct; Combinatorics ListSum, FiniteSum, FiniteSumRing;
-    Algebra Module, FreeModule; Reals Axioms, Derived, Ring, Order,
+    Algebra Module, FreeModule, FreeModuleRec; Reals Axioms, Derived, Ring, Order,
     Inequalities; Numbers Linarith; Hierarchy
     FinSets, Operations, Notations, Orders, OrderedSquares, RangeSum; HoTT
     Basics, Types, ExcludedMiddle, Truncations.Core, Spaces.Nat.Core.
@@ -62,7 +62,7 @@ From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core Spaces.Nat
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders OrderedSquares RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import Module FreeModule.
+From Quince.Algebra Require Import Module FreeModule FreeModuleRec.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm InnerProduct.
 From Quince.Analysis Require Import Sqrt Exp Ln Series AbsoluteSeries HarmonicSeries InverseSquares
@@ -394,22 +394,15 @@ Section Points.
     rewrite e, !dot_plus_r, dot_scalar_r. reflexivity.
   Qed.
 
-  (** [⟨ŵ, v⟩ = Σᵢ βᵢ ⟨xᵢ, v⟩] when [ŵ = Σᵢ βᵢ xᵢ]. *)
-  Lemma dot_wh_comb (hb : wh = sum_fin N (fun i => scalar (beta i) (X i))) (v : fvec (R := R) d)
-    : dot wh v = sum_fin N (fun i => beta i * dot (X i) v).
-  Proof.
-    rewrite hb, dot_sum_fin_l. apply ap. apply path_forall; intro i. apply dot_scalar_l.
-  Qed.
-
   (** Eq. 41: when [ŵ = Σᵢ βᵢ xᵢ], [⟨r(t+1) - r(t), r(t)⟩] is a sum
       over the points. *)
-  Lemma loss_inner_sum (hb : wh = sum_fin N (fun i => scalar (beta i) (X i))) (t : nat)
+  Lemma loss_inner_sum (hb : wh = fvec_rec N X beta) (t : nat)
     : dot (r (S t) - r t) (r t)
       = sum_fin N (fun i => - / L * dl (dot (X i) (w (S t))) * dot (X i) (r t)
           + - (ln (INR (S (S t))) - ln (INR (S t))) * (beta i * dot (X i) (r t))).
   Proof.
     rewrite loss_residual_step, dot_plus_l, !dot_scalar_l, (dot_comm _ (r t)), dot_loss_grad,
-      (dot_wh_comb hb), sum_fin_plus, <- !sum_fin_mult_l.
+      (ap (fun u => dot u (r t)) hb : dot wh (r t) = _), dot_fvec_rec_l, sum_fin_plus, <- !sum_fin_mult_l.
     assert (e : sum_fin N (fun i => - / L * dl (dot (X i) (w (S t))) * dot (X i) (r t))
                 = - / L * sum_fin N (fun i => dl (dot (X i) (w (S t))) * dot (r t) (X i))).
     { rewrite sum_fin_mult_l. apply ap. apply path_forall; intro i.

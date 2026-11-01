@@ -37,7 +37,7 @@
     Layer: DeepLearning.
     Dependencies: DeepLearning MaxMargin, MaxMarginDual, ExpSystem,
     BlockProjection; LinearAlgebra DotProduct; Algebra Module,
-    FreeModule; Combinatorics ListSum, FiniteSum, FiniteSumRing,
+    FreeModule, FreeModuleRec; Combinatorics ListSum, FiniteSum, FiniteSumRing,
     FinSubsetEnum; Reals
     Axioms, Derived, Ring, Order, Inequalities; Numbers Linarith;
     Hierarchy FinSets, Operations, Notations, Orders; HoTT Basics,
@@ -49,7 +49,7 @@ From HoTT Require Import Basics Types.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import Module FreeModule.
+From Quince.Algebra Require Import Module FreeModule FreeModuleRec.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing FinSubsetEnum.
 From Quince.LinearAlgebra Require Import DotProduct.
 From Quince.DeepLearning Require Import MaxMargin MaxMarginDual ExpSystem BlockProjection.
@@ -168,12 +168,13 @@ Section Stage.
     - rewrite (snd (fst ha0) i c).
       rewrite (sum_fin_ext N _ (fun _ => 0)); [rewrite sum_fin_zero; ring_paths |].
       intro j. exact (snd (fst (fst (pick j).2)) i c).
-    - apply path_forall. intro k. unfold lin_comb.
+    - apply path_forall. intro k. rewrite fvec_rec_coord.
       rewrite (sum_fin_ext N _ (fun i => / (1 + M) * (a0 i * X i k
                                                       + sum_fin N (fun j => p j i * X i k)))).
       2: { intro i. rewrite <- sum_fin_mult_r. ring_paths. }
       rewrite <- sum_fin_mult_l, sum_fin_plus, (sum_fin_swap N N (fun i j => p j i * X i k)).
-      change (wh k = / (1 + M) * (lin_comb X a0 k + sum_fin N (fun j => lin_comb X (p j) k))).
+      rewrite <- (fvec_rec_coord X a0 k),
+        <- (sum_fin_ext N (fun j => fvec_rec N X (p j) k) _ (fun j => fvec_rec_coord X (p j) k)).
       rewrite (sum_fin_ext N _ (fun _ => 1 * wh k)).
       2: { intro j. rewrite <- (snd (fst (pick j).2)). ring_paths. }
       rewrite <- sum_fin_mult_r, <- (snd ha0).
@@ -219,9 +220,10 @@ Section Stage.
         + exact (dot_zero_r _). }
     (* their sum *)
     set (Y := fun i => (pick i).1).
-    set (V := lin_comb Y (fun _ => 1)).
+    set (V := fvec_rec N Y (fun _ => 1)).
     assert (dV : forall z, dot z V = sum_fin N (fun i => 1 * dot z (Y i)))
-      by (intro z; exact (dot_lin_comb Y z _)).
+      by (intro z; rewrite dot_comm, dot_fvec_rec_l; apply sum_fin_ext; intro i;
+          rewrite dot_comm; reflexivity).
     assert (hV : NonnegSupp X wh V).
     { intros k ek. rewrite dV. apply sum_fin_nonneg. intro i.
       pose proof (fst (fst (pick i).2) k ek). change (0 ≤ 1 * dot (X k) (pick i).1). linarith. }

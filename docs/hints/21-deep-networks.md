@@ -983,11 +983,12 @@ sections 2-3 for any `dl` with `hdl : forall u, dl u ≤ 0`:
 through `LossRisk.loss_risk_smooth`), `loss_residual_bounded`,
 `loss_direction_of_bounded` (straight from
 `direction_of_bounded_residual`), `loss_direction_of_inner`,
-`loss_margin_split`, `dot_wh_comb` and `loss_inner_sum` (eq. 41 for
-`ŵ = Σᵢ βᵢ xᵢ`, terms `- / L * dl uᵢ * zᵢ + - c * (βᵢ * zᵢ)`).
+`loss_margin_split` and `loss_inner_sum` (eq. 41 for
+`ŵ = fvec_rec N X β`, by `DotProduct.dot_fvec_rec_l`; terms
+`- / L * dl uᵢ * zᵢ + - c * (βᵢ * zᵢ)`).
 `gd_residual` is `loss_residual X (fun u => - logistic (- u))`, and
-the logistic lemmas, with `LogisticResidual`'s `gd_margin_split`,
-`dot_wh_kkt` and `gd_inner_sum`, are instances; `- - σ` is not
+the logistic lemmas, with `LogisticResidual`'s `gd_margin_split`
+and `gd_inner_sum`, are instances; `- - σ` is not
 convertible with `σ`, so `gd_inner_sum` rewrites `loss_inner_sum`, then
 `change (loss_grad X (fun u => - logistic (- u))) with (emp_grad X)`
 before `ring_paths`. For (c2b), with `g = -ℓ'`, `q = e^(-u) =
@@ -1130,7 +1131,7 @@ recursion and `M`. `MaxMargin` had no dual solutions, and eq. 60's
 
 **Landed (c3c3b1)** 2026-11-01: `DeepLearning/MaxMarginKKT.max_margin_kkt`
 gives `α ≥ 0`, zero off `{i : ⟨xᵢ, ŵ⟩ = 1}`, with
-`ŵ = ExpSystem.lin_comb X α`. `max_margin_first_order` takes the
+`ŵ = fvec_rec N X α`. `max_margin_first_order` takes the
 explicit step `s = 1/(1 + Σ slack_step + ‖v‖²/(-G))`, with no limit
 argument. `Optimization/ConeFarkas.cone_alternative` is Farkas's lemma
 for cones, obtained from `Farkas.fm_alternative` by induction on

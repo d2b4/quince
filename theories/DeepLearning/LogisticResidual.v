@@ -44,7 +44,7 @@
     Exp, Ln, Rpower, Series, AbsoluteSeries, HarmonicSeries, InverseSquares,
     PSeries;
     LinearAlgebra DotProduct, EuclideanNorm, InnerProduct; Combinatorics
-    ListSum, FiniteSum, FiniteSumRing; Algebra Module, FreeModule; Reals
+    ListSum, FiniteSum, FiniteSumRing; Algebra Module, FreeModule, FreeModuleRec; Reals
     Axioms, Derived, Ring, Order, Inequalities, Archimedean; Numbers
     Linarith; Hierarchy FinSets, Operations, Notations, Orders, RangeSum;
     HoTT Basics, Types, ExcludedMiddle, Truncations.Core,
@@ -56,7 +56,7 @@ From HoTT Require Import Basics Types ExcludedMiddle Truncations.Core Spaces.Nat
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders RangeSum.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Archimedean.
 From Quince.Numbers Require Import Linarith.
-From Quince.Algebra Require Import Module FreeModule.
+From Quince.Algebra Require Import Module FreeModule FreeModuleRec.
 From Quince.Combinatorics Require Import ListSum FiniteSum FiniteSumRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm InnerProduct.
 From Quince.Analysis Require Import Sqrt Exp Ln Rpower Series AbsoluteSeries HarmonicSeries
@@ -354,16 +354,8 @@ Section Descent.
     exact (loss_margin_split X (fun u => - logistic (- u)) L w0 wh wt t i).
   Qed.
 
-  (** [⟨ŵ, v⟩ = Σᵢ βᵢ ⟨xᵢ, v⟩] when [ŵ = Σᵢ βᵢ xᵢ]. *)
-  Lemma dot_wh_kkt (hKKT : wh = sum_fin N (fun i => scalar (kkt_mult i) (X i)))
-    (v : fvec (R := R) d)
-    : dot wh v = sum_fin N (fun i => kkt_mult i * dot (X i) v).
-  Proof.
-    exact (dot_wh_comb X wh kkt_mult hKKT v).
-  Qed.
-
   (** Eq. 41: [⟨r(t+1) - r(t), r(t)⟩] point by point. *)
-  Lemma gd_inner_sum (hKKT : wh = sum_fin N (fun i => scalar (kkt_mult i) (X i))) (t : nat)
+  Lemma gd_inner_sum (hKKT : wh = fvec_rec N X kkt_mult) (t : nat)
     : dot (r (S t) - r t) (r t)
       = sum_fin N (fun i => / L * logistic (- dot (X i) (w (S t))) * dot (X i) (r t)
           + - (ln (INR (S (S t))) - ln (INR (S t))) * (kkt_mult i * dot (X i) (r t))).
@@ -401,7 +393,7 @@ Section Descent.
 
   Context (hS : forall i, (supp i = true -> dot (X i) wh = 1)
                          * (supp i = false -> 1 < dot (X i) wh))
-    (hKKT : wh = sum_fin N (fun i => scalar (kkt_mult i) (X i)))
+    (hKKT : wh = fvec_rec N X kkt_mult)
     (hwt : forall i, supp i = true -> / L * kkt_weight i = alpha i).
 
   (** Each point's term is at most [kkt_bound] once [τ ≥ 2 aᵢ]. *)
