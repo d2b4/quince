@@ -56,6 +56,7 @@ except `StatsBook/`.
 | `MDP/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Optimization/`, `MDP/` |
 | `Learning/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Optimization/`, `Learning/` |
 | `Tensor/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Tensor/` |
+| `DeepLearning/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Optimization/`, `Learning/`, `Tensor/`, `DeepLearning/` |
 | `TypeTheory/` | HoTT, `Hierarchy/`, `Combinatorics/`, `OrderTheory/`, `Categories/`, `TypeTheory/` |
 | `Complex/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Complex/` |
 | `Functional/` | HoTT, Stdlib allow-list, `Hierarchy/`, `Combinatorics/`, `Reals/`, `Analysis/`, `Algebra/`, `LinearAlgebra/`, `Topology/`, `Measure/`, `Probability/`, `Tensor/`, `Complex/`, `Functional/` |
@@ -172,10 +173,15 @@ can reach the axiomatic reals; it imports `Numbers/` whole, for
 section 2's constructed reals, which section 29's row (0) shows are not
 a Kock-Lawvere line.
 
+`DeepLearning/` was added on 2026-11-01 with section 21's first row. It
+sits above `Learning/` and `Tensor/`, for networks over section 16's
+arrays and section 20's generalisation bounds; neither imports it, so
+it makes no cycle.
+
 `Analysis/`, and every layer that may import `Analysis/` (`Topology/`,
 `Measure/`, `Probability/`, `Statistics/`, `Optimization/`, `MDP/`,
-`Tensor/`, `Complex/`, `Functional/`, `Differential/`, `Fourier/`,
-`PDE/`, `AnalyticCombinatorics/`), may also
+`Tensor/`, `DeepLearning/`, `Complex/`, `Functional/`, `Differential/`,
+`Fourier/`, `PDE/`, `AnalyticCombinatorics/`), may also
 import `Numbers/Linarith` and no other file of `Numbers/` (since
 2026-10-18), so that the tactic `linarith` proves the linear
 inequalities over `R`. `Linarith` depends only on `Hierarchy/`, the

@@ -51,6 +51,7 @@ LAYER_IMPORTS = {
     "MDP": "Combinatorics Reals Analysis LinearAlgebra Topology Measure Probability Optimization",
     "Learning": "Combinatorics Reals Analysis Algebra LinearAlgebra Topology Measure Probability Optimization",
     "Tensor": "Combinatorics Reals Analysis Algebra LinearAlgebra",
+    "DeepLearning": "Combinatorics Reals Analysis Algebra LinearAlgebra Topology Measure Probability Optimization Learning Tensor",
     "TypeTheory": "Combinatorics OrderTheory Categories",
     "Complex": "Combinatorics Reals Analysis Algebra LinearAlgebra Topology",
     "Functional": "Combinatorics Reals Analysis Algebra LinearAlgebra Topology Measure Probability Tensor Complex",

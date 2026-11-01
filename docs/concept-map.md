@@ -1018,7 +1018,7 @@ in Rocq.
 
 | Node | State | Sources |
 | --- | --- | --- |
-| Feedforward networks: layers, activations and networks as composites of affine maps, over section 16's tensor rows | absent | Original, following Telgarsky's notes (v. 2021-10-27), eq. (1); needs section 16's tensors as arrays and reverse-mode automatic differentiation (c1)–(c2); [hint](hints/21-deep-networks.md) |
+| Feedforward networks: layers, activations and networks as composites of affine maps, over section 16's tensor rows | present | Quince `DeepLearning/Feedforward`, `FeedforwardGradient` (`ffnet_comp_eval`, `shallow_plus`, `relu_identity_layer`, `ffnet_grad_weights`); original, following Telgarsky's notes (v. 2021-10-27), eq. (1), p. 4 |
 | ReLU networks in one dimension: exactly the continuous piecewise-linear functions; dense in the continuous functions on an interval | absent | Original, following Bach, section 9.3.1, and Telgarsky's notes, Definition 5.1 and Lemma 5.1; needs the row above; [hint](hints/21-deep-networks.md) |
 | Universal approximation (a): sigmoidal networks on an interval, constructively | absent | Original, following Costarelli and Spigler, Anal. Theory Appl. 29 (2013); the AFP entry Sigmoid_Universal_Approximation (BSD), arXiv 2512.03635, Theorem 6.2, for statement shapes; needs the feedforward row; [hint](hints/21-deep-networks.md) |
 | Universal approximation (b): several variables, through the Stone-Weierstrass theorem | absent | Original, following Telgarsky's notes, section 2.2 (Lemma 2.3, Theorem 2.3); Bach, chapter 9; TorchLean, arXiv 2602.22631, Theorem F.1, for statement shapes; needs (a) or the ReLU row, and section 12's Stone-Weierstrass row (b); [hint](hints/21-deep-networks.md) |

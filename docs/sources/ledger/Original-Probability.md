@@ -1,6 +1,6 @@
 # Original: probability and statistics
 
-Rows for the original files (no upstream proof) under `theories/Probability/`, `theories/Statistics/`, `theories/Learning/`.
+Rows for the original files (no upstream proof) under `theories/Probability/`, `theories/Statistics/`, `theories/Learning/`, `theories/DeepLearning/`.
 Their history is in `Original.md`; the conventions are in
 `docs/sources/ledger.md`.
 
@@ -120,6 +120,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Learning/PACBayesLinear.v` | original over `Probability/FiniteKL`, `Probability/Hoeffding`, `Probability/MarkovIntegral` and `Learning/FiniteAgnostic` [84] |
 | `theories/Probability/ExpSquareTail.v` | original over `Probability/MarkovIntegral`, `Probability/LebesgueExpectation` and `Analysis/Exp` [85] |
 | `theories/Learning/PACBayesMcAllester.v` | original over `Learning/PACBayesLinear`, `Probability/ExpSquareTail` and `Probability/FiniteKL` [86] |
+| `theories/DeepLearning/Feedforward.v` | original over `Tensor/AffineLayer`, `Reals/Parts` and `Hierarchy/FinBlocks` [87] |
+| `theories/DeepLearning/FeedforwardGradient.v` | original over `DeepLearning/Feedforward` and `Tensor/VectorJacobian` [88] |
 
 Notes:
 
@@ -209,3 +211,5 @@ Notes:
 84. (the Kullback-Leibler divergence of mass functions on `{0, …, n - 1}`, zeros allowed in the posterior; Gibbs' inequality summed from `p - q ≤ p ln (p/q)`, which is `ln x ≤ x - 1`; the Donsker-Varadhan change of measure `Σ p_i g_i - D(p‖q) ≤ ln Σ q_i e^{g_i}`, by Gibbs against the tilted `q_i e^{g_i}/Z`; for a finite class with losses in `[0, 1]`, `m (L_D(h_i) - L_S(h_i))` sub-Gaussian with proxy `m/4` by Hoeffding's lemma; then Markov on `W = Σ q_i e^{λ m Δ_i}` gives, outside an event of probability at most `δ`, `Σ p_i L_D(h_i) ≤ Σ p_i L_S(h_i) + (D(p‖q) + ln(1/δ))/(λ m) + λ/8` for every posterior `p`; the route of Shalev-Shwartz and Ben-David, *Understanding Machine Learning* (2014), authors' online copy, the proof of Theorem 31.1, pp. 416-417, as recorded in the hint (not re-read this session), with the linear exponent of McAllester, arXiv 1307.2118v1, section 3. Restated: a fixed `λ` and a linear exponent, not the book's `2(m-1)Δ²`; the book's form is map rows PAC-Bayes (b) and (c).)
 85. (a squared-exponential moment from a Gaussian tail: for `Z` in `[0, 1]` with `P(Z ≥ u) ≤ e^{-(a+2)u}` and `a ≥ 0`, `E e^{aZ} ≤ 1 + a/2`, and so for `Y` in `[0, 1]` with `P(Y ≥ ε) ≤ e^{-2mε²}`, `E e^{2(m-1)Y²} ≤ m`; the statement is Shalev-Shwartz and Ben-David, *Understanding Machine Learning* (2014), authors' online copy, Exercise 31.1, p. 417, as recorded in the hint (not re-read this session), with `0 ≤ Y ≤ 1` added. Reproved: in place of the exercise's layer-cake integral on `P ⊗` Lebesgue measure, a discrete layer cake on the grid `u_k = k/K` (`layer_grid`), whose expected sum the tail makes geometric (`exp_geometric`); it is at most `a/2` once `K ≥ 16(a + 2)` (`grid_ratio`), from `1 + x ≤ e^x` and `e² ≤ 16`.)
 86. (McAllester's PAC-Bayes bound for a finite class with losses in `[0, 1]`, `m > 1` and a prior `q > 0`: outside an event of probability at most `δ`, every posterior `p` has `Σ p_i L_D(h_i) ≤ Σ p_i L_S(h_i) + √((D(p‖q) + ln(m/δ))/(2(m - 1)))`; the statement and proof route are Shalev-Shwartz and Ben-David, *Understanding Machine Learning* (2014), authors' online copy, Theorem 31.1 and its proof, pp. 416-417, as recorded in the hint (not re-read this session). Repaired: the book applies Exercise 31.1 to the two-sided gap `Δ`, whose Hoeffding tail is one-sided; the proof here runs on `Δ₊ = max(0, Δ)`, with the tail `e^{-2mε²}` by Chernoff at `λ = 4ε` on `m Δ`, then Markov on `Σ q_i e^{2(m-1)Δ₊²}`, Donsker-Varadhan, Jensen `(Σ p Δ₊)² ≤ Σ p Δ₊²` and `Δ ≤ Δ₊`; the statement is unchanged.)
+87. (networks of Telgarsky's deep learning theory lecture notes, version 2021-10-27 v0.0-e7150f2d, eq. (1), p. 4, the last activation the identity: an inductive family by input and output width, evaluation, depth and hidden width; composition merging the boundary affine maps, its evaluation and depth; shallow networks and their sums through `fin_app`; ReLU as `pos_part`, homogeneous and 1-Lipschitz, and the identity through a ReLU layer of width `2n`)
+88. (a network over a differentiable primitive as a vector expression of `Tensor/VectorBackprop`, computing it; the backward pass through a network fed by an expression; the gradient in the input as the backward pass, by `vexpr_backward_correct`; the gradient in the first layer's weights as `δ xᵀ` by `affine_grad_weights`)
