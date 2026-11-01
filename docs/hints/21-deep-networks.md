@@ -1246,6 +1246,21 @@ Uniqueness runs the same order with `stage_block_unique`. Rewriting
 with `cproj_minus` needs its vectors given: unification also matches
 `cproj T u` itself, which unfolds to `u - orth_proj _ u`.
 
+**Landed (c3c3c3b)** 2026-11-01: `DeepLearning/StageChecks`. At
+stage `m`, `check_sum m w` is `Σ_{j<m} quad_comb (mask X (stage_supp
+j)) β (w j)` with `w : nat -> fvec d`, and `check_rhs m` is `P_{T_m}
+(Σ_{n ∈ S_{m+1}} βₙ xₙ)`. `check_exists` (any `r` with `cproj X (T_m)
+r = 0`, any `β > 0`) inducts on `m`: Lemma 18 for the top block, then
+`r - A_{m-1} w_{m-1}` lies in the span of `T_{m-1}`, since `P̄_{T_{m-1}}
+= Q_{m-1} + P̄_{T_m}`; the new `w` is `w` updated at `m - 1` by `dec`.
+`check_unique` applies `Q_{m-1}` (`stage_block_of_cproj` kills
+`check_sum (m-1)`, by `cproj_check_sum`). `w_check m` takes `β =
+tilde_beta`, `exp(-⟨xₙ, w_tilde_total⟩)`. For (c3c3c3c): eq. 67 needs
+`⟨xₙ, w̃⟩ = Σ_{l ≤ m} ⟨xₙ, w̃_l⟩` on `S_{m+1}`, from `w_tilde_cond`
+(the later `w̃_l` lie in the range of `P̄_{T_l}`, which kills `xₙ`) and
+`w_tilde_total_stop`. `cproj_plus` and `cproj_vzero` live in
+`StageChecks`, not `BlockProjection`.
+
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),
 Theorem 3 and eq. 4 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's
