@@ -531,6 +531,12 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Instance search
 
+- 2026-11-01: `fold_range_add` over a product of reals
+  (`prod_range` unfolded to `fold_range mult 1`) fails with "Could not
+  find an instance for `Monoid.IsMonoid mult 1`"; pass it by name,
+  `fold_range_add (IsMonoid0 := R_mult_monoid) _ n d`
+  (`Analysis/IteratedLogTerm.iter_log_term_le`). `Rinv_1` does not
+  exist; `/ 1 = 1` is `DecField.decfield_inv_one`.
 - 2026-11-01: `IsContinuous g` has no `IsHProp` instance by itself, so
   `Trunc_rec` cannot take a `merely` hypothesis to it, and
   `strip_truncations` reports only "Failed to progress". In a metric

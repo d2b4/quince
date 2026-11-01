@@ -1042,13 +1042,30 @@ integral test; `PSeries.p_series_le` already does the case `M = 0`
 by telescoping, and the same telescoping with `F(t) = (log∘ᵏ t)^(1-ν)`
 needs `log∘ᵏ` and its derivative bound, not integrals.
 
+**Landed (c3b)** 2026-11-01: Lemma 16 without integrals.
+`Analysis/IteratedLog` has `iter_ln k x = nat_iter k ln x`,
+`iter_ln_prod k x = ∏_{r<k} ln∘ʳ x` and the tower `iter_exp j`; from
+`x ≥ exp∘ᴹ(1)` every level `r ≤ M` is `≥ 1` (`iter_ln_threshold`), and
+then `ln∘ᵏ(x+1) - ln∘ᵏ(x) ≥ 1/∏_{r<k} ln∘ʳ(x+1)` for `k ≤ M + 1`
+(`iter_ln_step_lower`, by `ln b - ln a ≥ (b - a)/b`).
+`IteratedLogSeries.iter_ln_series_le` telescopes `(ln∘ᵏ x)^(-ε)` with
+`s^(-ε) - y^(-ε) ≥ ε y^(-ε) (ln y - ln s)`, which needs no sign of `s`
+or `y` since `Rpower s e = exp (e * ln s)`. `IteratedLogTerm` states
+Lemma 16 with `ν` from `0` (`ν₀` on `t`), `m₀` the first index with
+`ν ≠ 1` and `L` factors after it, summed along `a + 1, a + 2, …` from
+`a ≥ exp∘^(m₀+L)(1)`; the case `L = 0` needs its own branch, as
+`ln G > 0` is not available there. For (c3d): Lemma 14's `κ`'s are
+sums of such terms, so `iter_log_series` and
+`ResidualBound.residual_sq_le_kappa` are its two ends.
+
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),
 Theorem 3 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's
 genericity (p. 15, rendered), Lemma 10 (p. 17, text), A.1-A.2 with
 eqs. 21-36 (pp. 16-18, rendered), A.5's opening with eqs. 39-42
 (pp. 20-21, rendered), Appendix C's opening, eqs. 59-66 and Theorem 13
-(pp. 26-27, text), C.2 with Lemmas 14-16 (pp. 28-29, rendered), C.6
+(pp. 26-27, text), C.2 with Lemmas 14-16 (pp. 28-29, rendered), C.3's proof of
+Lemma 16 (p. 30, rendered), C.6
 (pp. 42-43, rendered); the statements
 typechecked at `05b6a89`.
 
