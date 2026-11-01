@@ -866,9 +866,9 @@ step 5, Theorem 9's bounded residual.
 
 **Landed (b1)** 2026-11-01: `DeepLearning/MaxMargin` has `margin_set`
 (an `HProp` over `Funext`), `convex_margin_set`, `closed_margin_set`
-(under `ExcludedMiddle` and `HasTrChoice 0 nat`, through
-`ClosedLimit.closed_of_lim` and `InnerNorm.inner_abs_le_norm`; the
-topology is `NearestExists.open_V dot`) and `margin_set_inhabited`
+(under `ExcludedMiddle`; the topology is `NearestExists.open_V dot`;
+since the S12-16 fix, 2026-11-01, `MetricClosed.closed_forall` over the
+`closed_superlevel` sets of `LinearFunctional`'s bounded `dot (X i)`) and `margin_set_inhabited`
 (the separator scaled by `Σᵢ 1/⟨xᵢ, w*⟩`). `IsMaxMargin` is the
 hint's shape with `dot (X i) wh`, point first; `max_margin_nearest`
 turns it into `IsNearest dot margin_set 0`, by `norm_le_iff_dot`.

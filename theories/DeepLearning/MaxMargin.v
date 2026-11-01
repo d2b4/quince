@@ -1,8 +1,8 @@
 (** The maximum-margin separator of separable data. For points
     [xᵢ] (labels folded in), the hard-margin problem minimises [‖w‖²]
     over the set [{w : ⟨xᵢ, w⟩ ≥ 1 ∀ i}] ([margin_set]). That set is
-    convex, closed (a limit of points with [⟨xᵢ, u n⟩ ≥ 1] has
-    [⟨xᵢ, y⟩ ≥ 1], by [|⟨xᵢ, y - u n⟩| ≤ ‖xᵢ‖ ‖y - u n‖]), and, for
+    convex, closed (an intersection of the superlevel sets
+    [{⟨xᵢ, w⟩ ≥ 1}] of the bounded functionals [⟨xᵢ, -⟩]), and, for
     separable data, inhabited: a separator [w*] scaled by
     [Σᵢ 1/⟨xᵢ, w*⟩]. So its nearest point to [0], from section 12's
     [NearestExists.nearest_point], is the solution [ŵ]
@@ -19,12 +19,11 @@
 
     Layer: DeepLearning.
     Dependencies: DeepLearning LogisticSeparable; Topology Space,
-    Filter, FilterConstructions, FilterLimit, Metric, MetricLimit,
-    Compact, ClosedLimit, InnerNorm, Hilbert, NearestPoint,
-    NearestExists; LinearAlgebra DotProduct, EuclideanNorm,
+    Metric, Compact, InnerNorm, Hilbert, NearestPoint, NearestExists,
+    LinearFunctional, MetricClosed; LinearAlgebra DotProduct, EuclideanNorm,
     InnerProduct; Combinatorics ListSum, FiniteSumRing;
     Algebra Module, FreeModule, Convex; Reals Axioms, Derived, Ring,
-    Order, Inequalities, AbsTriangle; Numbers Linarith; Hierarchy
+    Order, Inequalities; Numbers Linarith; Hierarchy
     FinSets, Operations, Notations, Orders, OrderedSquares,
     Projective; HoTT Basics, Types, Truncations.Core, ExcludedMiddle.
 
@@ -33,14 +32,13 @@
 From HoTT Require Import Basics Types Truncations.Core ExcludedMiddle.
 From Quince.Hierarchy Require Import FinSets Operations Notations Orders
   OrderedSquares Projective.
-From Quince.Reals Require Import Axioms Derived Ring Order Inequalities AbsTriangle.
+From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Algebra Require Import Module FreeModule Convex.
 From Quince.Combinatorics Require Import ListSum FiniteSumRing.
 From Quince.LinearAlgebra Require Import DotProduct EuclideanNorm InnerProduct.
-From Quince.Topology Require Import Space Filter FilterConstructions FilterLimit Metric MetricLimit
-  Compact ClosedLimit InnerNorm Hilbert NearestPoint
-  NearestExists.
+From Quince.Topology Require Import Space Metric Compact InnerNorm Hilbert NearestPoint
+  NearestExists LinearFunctional MetricClosed.
 From Quince.DeepLearning Require Import LogisticSeparable.
 
 Local Open Scope hierarchy_scope.
@@ -68,28 +66,11 @@ Section MaxMargin.
     rewrite !Rmult_1_r in k1, k2. linarith.
   Qed.
 
-  Lemma closed_margin_set `{ExcludedMiddle} `{HasTrChoice 0 nat}
-    : closed (H0 := open_V dot) margin_set.
+  Lemma closed_margin_set `{ExcludedMiddle} : closed (H0 := open_V dot) margin_set.
   Proof.
-    apply (closed_of_lim (inner_dist dot)). intros u y hu hl i. cbn.
-    destruct (Rle_lt_dec 1 (dot (X i) y)) as [k|k]; [exact k|]. apply Empty_rec.
-    set (a := X i) in *. pose proof (inner_norm_nonneg dot a) as na.
-    assert (hp : 0 < inner_norm dot a + 1) by (pose proof Rlt_0_1; linarith).
-    set (e := (1 - dot a y) / (inner_norm dot a + 1)).
-    assert (he : 0 < e) by (apply Rdiv_pos; linarith).
-    assert (ee : (inner_norm dot a + 1) * e = 1 - dot a y)
-      by (unfold e; field_paths; exact (Rlt_Req_neq' _ hp)).
-    pose proof (fst (is_lim_sequence_metric_iff (inner_dist dot) u y) hl e he) as hM.
-    strip_truncations. destruct hM as [M hM].
-    pose proof (hM M (Nat.Core.leq_refl M)) as hd. pose proof (hu M i) as hm.
-    change (1 ≤ dot a (u M)) in hm.
-    change (inner_dist dot y (u M)) with (inner_norm dot (y + - u M)) in hd.
-    pose proof (inner_abs_le_norm dot a (y + - u M)) as cs.
-    rewrite dot_plus_r, dot_neg_r in cs. pose proof (fst (Rabs_le_bounds _ _ cs)) as lo.
-    assert (k2 : inner_norm dot a * inner_norm dot (y - u M) ≤ inner_norm dot a * e)
-      by (apply Rmult_le_compat_l; [exact na | exact (Rlt_le_incl _ _ hd)]).
-    assert (ee2 : inner_norm dot a * e + e = 1 - dot a y) by (rewrite <- ee; ring_paths).
-    linarith.
+    exact (closed_forall (inner_dist dot) (fun i w => Build_HProp (1 ≤ dot (X i) w))
+             (fun i => closed_superlevel (inner_dist dot) _
+                         (continuous_of_bounded dot (dot (X i)) (isbounded_inner dot (X i))) 1)).
   Qed.
 
   (** A separator [w*] scaled by [Σᵢ 1/⟨xᵢ, w*⟩] has every margin at

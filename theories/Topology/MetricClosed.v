@@ -1,8 +1,9 @@
 (** Closed subsets of a metric space. A point outside a closed set has
     a ball outside it ([closed_ball_out]), and a set is closed when
     each point outside has such a ball ([closed_of_ball]). From this:
-    the level sets [{f = c}] and [{f ≤ c}] of a continuous real
-    function are closed ([closed_level_eq], [closed_sublevel]); closed
+    the level sets [{f = c}], [{f ≤ c}] and [{c ≤ f}] of a continuous
+    real function are closed ([closed_level_eq], [closed_sublevel],
+    [closed_superlevel]); closed
     sets are closed under arbitrary intersections ([closed_forall]),
     binary ones ([closed_and]) and implications from a proposition
     ([closed_imp]); and a predicate equivalent to a closed one is
@@ -96,6 +97,17 @@ Section MetricClosed.
     pose proof (h y q) as a. destruct (Rabs_def2 _ _ a) as [a1 a2]. cbn in p. linarith.
   Qed.
 
+  Lemma closed_superlevel (f : X -> R) (cf : IsContinuous f) (c : R)
+    : closed (fun x => Build_HProp (c ≤ f x)).
+  Proof.
+    apply closed_of_ball. intros x nx.
+    destruct (Rle_lt_dec c (f x)) as [k | k]; [exact (Empty_rec (nx k)) |].
+    assert (he : 0 < c - f x) by linarith.
+    pose proof (fst (continuous_real_iff d f) cf x _ he) as h.
+    strip_truncations. destruct h as [r [hr h]]. refine (tr (r; (hr, fun y q p => _))).
+    pose proof (h y q) as a. destruct (Rabs_def2 _ _ a) as [a1 a2]. cbn in p. linarith.
+  Qed.
+
   Lemma closed_forall {I : Type} (K : I -> X -> HProp) (cK : forall i, closed (K i))
     : closed (fun x => Build_HProp (forall i, K i x)).
   Proof.
@@ -139,3 +151,7 @@ End MetricClosed.
 Example closed_sublevel_R `{Funext} (c : R)
   : closed (H0 := open_R) (fun x : R => Build_HProp (x ≤ c))
   := closed_sublevel Rdist idmap continuous_idmap c.
+
+Example closed_superlevel_R `{Funext} (c : R)
+  : closed (H0 := open_R) (fun x : R => Build_HProp (c ≤ x))
+  := closed_superlevel Rdist idmap continuous_idmap c.

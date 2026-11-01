@@ -25,7 +25,8 @@
 
     Layer: Topology.
     Dependencies: Space, FilterLimit, Metric, MetricLimit, RealMetric,
-    Compact, InnerNorm, Parallelogram; LinearAlgebra InnerProduct;
+    Compact, InnerNorm, Parallelogram, MetricClosed; LinearAlgebra
+    InnerProduct;
     Algebra Subgroup, KernelImage, Module, ModuleHom, Submodule; Numbers
     Linarith; Reals Axioms, Derived,
     Ring, Order, Inequalities, Abs, AbsTriangle,
@@ -42,7 +43,8 @@ From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsT
 From Quince.Algebra Require Import Subgroup KernelImage Module ModuleHom Submodule.
 From Quince.Numbers Require Import Linarith.
 From Quince.LinearAlgebra Require Import InnerProduct.
-From Quince.Topology Require Import Space FilterLimit Metric MetricLimit RealMetric Compact InnerNorm Parallelogram.
+From Quince.Topology Require Import Space FilterLimit Metric MetricLimit RealMetric Compact InnerNorm Parallelogram
+  MetricClosed.
 
 Local Open Scope hierarchy_scope.
 
@@ -149,17 +151,7 @@ Section Functional.
   (** * 4. The kernel is closed *)
 
   Theorem closed_kernel (b : IsBounded f) : closed (kernel_hprop f).
-  Proof.
-    apply (snd (open_metric_iff (inner_dist ip) _)). intros x nx.
-    pose proof (Rabs_pos_lt (f x) nx) as ha.
-    strip_truncations. destruct b as [c [hc hb]].
-    refine (tr (Rabs (f x) / (c + 1); (Rdiv_pos _ _ ha (ltac:(linarith) : 0 < c + 1), fun y hy fy => _))).
-    pose proof (Rle_lt_trans _ _ _ (functional_dist c hb x y) (mult_lt_of_lt_div c _ _ hc ha hy))
-      as h.
-    unfold Rdist in h. rewrite (fy : f y = 0) in h.
-    assert (e : f x - 0 = f x) by ring_paths. rewrite e in h.
-    exact (Rlt_irrefl _ h).
-  Qed.
+  Proof. exact (closed_level_eq (inner_dist ip) f (continuous_of_bounded b) 0). Qed.
 
 End Functional.
 

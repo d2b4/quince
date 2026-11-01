@@ -1084,22 +1084,4 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S12-16, found by the review of section 12 (2026-11-01): three closed
-sets are proved closed by hand, though each is an instance of a
-level-set lemma of `Topology/MetricClosed`:
-`Topology/LinearFunctional`'s `closed_kernel` (the level set `{f = 0}`
-of a bounded functional, which `continuous_of_bounded` makes
-continuous: `closed_level_eq`), `Measure/Borel`'s `closed_ray_le`
-(`{x ≤ t}` in `R`: `closed_sublevel` at the identity), and
-`DeepLearning/MaxMargin`'s `closed_margin_set` (`∀ i, 1 ≤ ⟨xᵢ, w⟩`:
-`closed_forall` over superlevel sets of `ExpSystemExists`'s
-`continuous_dot_r`, or of a continuity lemma for `dot (X i)` stated
-where `MaxMargin` can import it). `closed_margin_set` is 22 lines by
-limits of sequences and takes `HasTrChoice 0 nat`, which the level-set
-route does not need (`max_margin_exists` keeps it, for
-`NearestExists`). Each further level set proved closed by hand adds
-another such proof. Users: `Topology/Riesz` (`closed_kernel`),
-`Measure/MeasurableReal` and `Borel`'s `borel_ray_le`
-(`closed_ray_le`), `MaxMargin`'s `max_margin_exists`. Fix, one batch:
-add `closed_superlevel` beside `closed_sublevel`, and prove the three from the level-set lemmas, keeping their statements but
-dropping `closed_margin_set`'s choice hypothesis.
+None open.

@@ -9,7 +9,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Measure/SigmaAlgebra.v` | original over `Hierarchy/Subsets` [1] |
 | `theories/Measure/SigmaGenerated.v` | original over `Measure/SigmaAlgebra` [2] |
 | `theories/Measure/MeasurableMap.v` | original over `Measure/SigmaGenerated` [3] |
-| `theories/Measure/Borel.v` | original over `Measure/MeasurableMap` and section 12's `Topology/Space`, `Compact`, `CompactInterval` [4] |
+| `theories/Measure/Borel.v` | original over `Measure/MeasurableMap` and section 12's `Topology/Space`, `Compact`, `CompactInterval`, `MetricClosed` [4] |
 | `theories/Measure/FiniteMeasure.v` | original over `Measure/SigmaAlgebra` and section 5's `Sequences`, `LimitAlgebra` [5] |
 | `theories/Measure/MeasureMonotone.v` | original over `Measure/Measure` and `ExtendedIncreasing` [6] |
 | `theories/Measure/MeasureContinuity.v` | original over `Measure/MeasureMonotone` and `MeasureLimits` [7] |

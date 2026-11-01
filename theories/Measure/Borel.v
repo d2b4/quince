@@ -16,7 +16,8 @@
 
     Layer: Measure.
     Dependencies: SigmaAlgebra, SigmaGenerated, MeasurableMap; Topology
-    Space, Metric, Compact, RealMetric, CompactInterval; Reals Axioms, Derived,
+    Space, Metric, Compact, RealMetric, CompactInterval, RealContinuous,
+    MetricClosed; Reals Axioms, Derived,
     Ring, Inequalities, Dist; Hierarchy Operations, Notations, Subsets; HoTT
     Basics, Types, Truncations, Universes.TruncType, ExcludedMiddle.
 
@@ -25,7 +26,8 @@
 From HoTT Require Import Basics Types Truncations.Core Universes.TruncType ExcludedMiddle.
 From Quince.Hierarchy Require Import Operations Notations Subsets.
 From Quince.Reals Require Import Axioms Derived Ring Inequalities Dist.
-From Quince.Topology Require Import Space Metric Compact RealMetric CompactInterval.
+From Quince.Topology Require Import Space Metric Compact RealMetric CompactInterval
+  RealContinuous MetricClosed.
 From Quince.Measure Require Import SigmaAlgebra SigmaGenerated MeasurableMap.
 
 Local Open Scope hierarchy_scope.
@@ -87,13 +89,7 @@ Definition ray_le (t : R) : R -> HProp := fun x => Build_HProp (x ≤ t).
 Example ray_le_at (t x : R) : ray_le t x = Build_HProp (x ≤ t) := idpath.
 
 Lemma closed_ray_le `{Funext} (t : R) : closed (ray_le t).
-Proof.
-  apply (snd (open_metric_iff Rdist _)). intros x nle.
-  destruct (Rle_lt_dec x t) as [le | lt]; [destruct (nle le) |].
-  refine (tr (x - t; (Rlt_minus_pos _ _ lt, _))). intros y b yle.
-  pose proof (fst (Rdist_lt_bounds y x (x - t) (Rlt_rewrite_l (Rdist_sym x y) b))) as c.
-  refine (Rlt_not_le _ _ (Rlt_rewrite_l _ c) yle). ring_paths.
-Qed.
+Proof. exact (closed_sublevel Rdist idmap continuous_idmap t). Qed.
 
 Lemma borel_ray_le `{ExcludedMiddle} `{Funext} (t : R) : measurable_R (ray_le t).
 Proof. exact (borel_closed _ (closed_ray_le t)). Qed.
