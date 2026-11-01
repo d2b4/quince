@@ -8,10 +8,10 @@
     most [sum_{i <= d} C(m, i)] members.
 
     Original, following Shalev-Shwartz and Ben-David, Understanding
-    Machine Learning (2014), authors' online copy: Definition 6.3 (p. 69), read here for a set of patterns;
-    the claim (6.3) and its proof by induction on the points, through
-    the sets [Y0] and [Y1] (pp. 74-75); and the first bound of Lemma
-    6.10 (p. 74).
+    Machine Learning (2014), authors' online copy: Definition 6.3
+    (p. 69), read here for a set of patterns; the claim (6.3) and its
+    proof by induction on the points, through the sets [Y0] and [Y1]
+    (pp. 74-75); and the first bound of Lemma 6.10 (p. 74).
 
     Contents:
     1. Shattering

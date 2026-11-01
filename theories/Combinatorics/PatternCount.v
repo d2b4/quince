@@ -7,8 +7,9 @@
     pattern that passes is found.
 
     Original, following Shalev-Shwartz and Ben-David, Understanding
-    Machine Learning (2014), authors' online copy: the sets [H_C] of Definition 6.2 (p. 69) and the counts in
-    the proof of Lemma 6.10 (pp. 74-75); Shattering states the lemma.
+    Machine Learning (2014), authors' online copy: the sets [H_C] of
+    Definition 6.2 (p. 69) and the counts in the proof of Lemma 6.10
+    (pp. 74-75); Shattering states the lemma.
 
     Contents:
     1. Counting patterns

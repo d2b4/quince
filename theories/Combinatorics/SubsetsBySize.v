@@ -3,8 +3,8 @@
     number [sum_{i <= d} C(m, i)].
 
     Original, following Shalev-Shwartz and Ben-David, Understanding
-    Machine Learning (2014), authors' online copy: the count of the subsets of size at most [d] in the proof of
-    Lemma 6.10 (p. 74).
+    Machine Learning (2014), authors' online copy: the count of the
+    subsets of size at most [d] in the proof of Lemma 6.10 (p. 74).
 
     Contents:
     1. Subsets by size

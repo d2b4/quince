@@ -268,15 +268,12 @@ elim lemmas), `SubsetsBySize` (`size_is`, `size_le`, `count_size`,
 - `finite_bool` already exists, in `FiniteSumTypes`; the obstacle
   below is wrong.
 
-For (a2): `realised`, `VCdimLe`, `GrowthLe`, `growth_of_vcdim` and
-`sum_choose_le_pow` remain. For `growth_of_vcdim`, a set `A` of
-realised labellings has no subset of more than `d` points shattered.
-That needs a shattered `B` of size `k` to give a labelling family on
-`Fin k` (the points of `B` in order) all of whose labellings are
-realised. Building `Fin k ≃ {j & B j = true}` is the work; `FinSubsetsCard`
-gives the size as `fcard`, and the kernel's `Finite` gives an
-equivalence with `Fin (fcard _)` only merely, which suffices since the
-goal `subset_size B <= d` is a proposition.
+**Landed (a2), 2026-10-31.** `Learning/VcDimension` has `realised`,
+`VCdimLe`, `GrowthLe` as in the shapes below, `shattered_realised_le`
+(a shattered `B` re-indexed by `Fin |B|` through `merely_equiv_fin`)
+and `growth_of_vcdim`. `Learning/SauerPolynomial` has
+`sum_choose_le_pow`, proved by step 5 below, and `growth_of_vcdim_pow`,
+the second bound of Lemma 6.10 for `0 < d <= m`.
 
 **Statements.** Shalev-Shwartz and Ben-David (2014), authors' online
 copy, chapter 6:
