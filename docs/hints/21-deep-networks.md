@@ -1261,13 +1261,24 @@ tilde_beta`, `exp(-⟨xₙ, w_tilde_total⟩)`. For (c3c3c3c): eq. 67 needs
 `w_tilde_total_stop`. `cproj_plus` and `cproj_vzero` live in
 `StageChecks`, not `BlockProjection`.
 
+**Landed (c3c3c3c)** 2026-11-01: `DeepLearning/StageDecomp`.
+`w_hat_eq67` compares both sides by `eq_of_dot_all`, so the reindexing
+is of real sums: `sum_hit` moves `Σ_{k : Fin K} [S k] g (ι k)` to
+`Σ_{n : Fin N} [hit n] g n` for an injective `ι` by `sum_fin_single`
+twice and `sum_fin_swap`; `hit` is `lift_supp`'s body, so
+`stage_supp m` converts to it. `stage_idx_inj` destructs the state
+(`step_idx_inj`) and uses `sub_enum_inj`. `dot_tilde_total` uses
+`w_tilde_total_stop`; a nonempty stage `m` has `m < M` by
+`stage_K_after` and `lift_supp_witness`. `ring_paths` treats `st_idx X
+s k` and `s.2.1 k` as different atoms: `unfold st_idx` first.
+
 **Checked against.** Soudry et al., arXiv 1710.10345v7, Assumptions
 1–2 (p. 2, text), Lemma 1, Definition 2 and Assumption 3 (p. 3, text),
 Theorem 3 and eq. 4 (p. 4, rendered), Theorem 9 with eq. 19 and Lemma 12's
 genericity (p. 15, rendered), Lemma 10 (p. 17, text), A.1-A.2 with
 eqs. 21-36 (pp. 16-18, rendered), A.5's opening with eqs. 39-42
-(pp. 20-21, rendered), Appendix C's opening, eqs. 59-66 and Theorem 13
-(pp. 26-27, text; pp. 26-28 rendered), C.2 with Lemmas 14-16 (pp. 28-29, rendered), C.3's proof of
+(pp. 20-21, rendered), Appendix C's opening, eqs. 59-67 and Theorem 13
+(pp. 26-28, text; pp. 26-28 rendered), C.2 with Lemmas 14-16 (pp. 28-29, rendered), C.3's proof of
 Lemma 16 (p. 30, rendered), C.4-C.5 with Lemmas 17-18 (pp. 38-42,
 rendered), C.6
 (pp. 42-43, rendered); the statements
