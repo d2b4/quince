@@ -1080,4 +1080,47 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+S11-16, found by the review of section 11 (2026-11-01): the span of a
+family of vectors is defined twice. `LinearAlgebra/VectorSpace` has
+`span vs`, the image of `fvec_rec`, a subgroup, and
+`LinearAlgebra/OrthogonalProjection`'s `orth_proj` lands in it.
+`DeepLearning/ExpSystem` defines `InDataSpan X w`, "orthogonal to every
+vector orthogonal to the points", and re-proves for it the closure
+`span` already has (`in_span_lin_comb`, `in_span_plus`,
+`in_span_scalar`, `in_span_neg`, `in_span_zero`), with
+`in_span_orth_zero`. `DeepLearning/QuadSystem` adds `in_span_orth_proj`
+and `eq_of_dot_all`, a fact of `fvec` alone; `ExpSystemExists`,
+`BlockProjection` (`cproj_unique`, `cproj_zero`,
+`in_span_of_cproj_zero`) and `MaxMarginStep` (`orth_proj_same_perp`)
+are stated with it. No lemma relates the two, though over an ordered
+field with decidable paths they agree: `dot_span_zero` gives one
+direction, and `orth_proj_residual` with `dot_self_zero` the other. So
+no result of rows (c3c1) to (c3c3b3) about the data span can be used
+with section 11's spans, bases or dimension, and (c3c3c), next in map
+order, would add more on the copy. Fix, one batch: prove both
+directions in `OrthogonalProjection` and `eq_of_dot_all` beside
+`dot_self_zero` in `EuclideanNorm`, over the ordered field; delete
+`InDataSpan` and its closure lemmas, and state the DeepLearning lemmas
+with `span X`, keeping their content; update row (c3c1)'s Sources cell,
+which names `InDataSpan`.
+
+S11-17, found by the review of section 11 (2026-11-01): a linear
+combination of the points is written three ways. `fvec_rec k ws c`
+(`Algebra/FreeModuleRec`) is `Σ cⱼ wsⱼ`, and `LinearAlgebra/DotProduct`'s
+`dot_fvec_rec_l` expands its products. `DeepLearning/ExpSystem`
+defines `lin_comb X a` pointwise, `fun j => Σᵢ aᵢ Xᵢ j`, and
+`dot_lin_comb` re-proves `dot_fvec_rec_l` with the product commuted; it
+is used in `ExpSystemExists`, `ExpPotential`, `QuadSystem`,
+`MaxMarginKKT`, `MaxMarginDual` and `MaxMarginStage`.
+`LogisticResidual`, `ResidualBound` and `TailResidual` write the
+unfolded `fvec_rec`, `sum_fin N (fun i => scalar (βᵢ) (X i))`, inline
+in their `hKKT` hypotheses, and `ResidualBound`'s `dot_wh_comb`, with
+its wrapper `dot_wh_kkt` in `LogisticResidual`, re-proves
+`dot_fvec_rec_l` again. So `MaxMarginKKT.max_margin_kkt` concludes
+`wh = lin_comb X alpha`, which is not the form of the `hKKT` that
+Theorem 9's residual bounds take; its own proof converts by unfolding
+`lin_comb`. Row (c3d), Theorem 3 for every separable dataset, joins the
+two. Fix, one batch: replace `lin_comb X` by `fvec_rec N X`, delete
+`dot_lin_comb`, `dot_wh_comb` and `dot_wh_kkt` for `dot_fvec_rec_l`,
+and state each `hKKT` as `wh = fvec_rec N X β`, convertible to its
+present form, keeping every other statement.
