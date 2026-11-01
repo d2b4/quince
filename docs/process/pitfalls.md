@@ -195,6 +195,11 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Universes
 
+- 2026-11-01: a lemma `IsCompact (⊤ : box -> HProp)` on a subtype
+  `box`, proved by `CompactSubspace.compact_subspace`, did not unify
+  with `stone_weierstrass`'s compactness argument (the universes of
+  `merely` and `box` differed), while the same proof term given inline
+  did (`DeepLearning/ExpSpan.exp_span_dense`).
 - In a section, a `Context` mentioning `glue_ty w` (section 17) in a
   command after the one declaring `w` took about 106 seconds to
   elaborate, each time; in the same `Context` command as `w`, or with `w`
@@ -526,6 +531,13 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Instance search
 
+- 2026-11-01: `IsContinuous g` has no `IsHProp` instance by itself, so
+  `Trunc_rec` cannot take a `merely` hypothesis to it, and
+  `strip_truncations` reports only "Failed to progress". In a metric
+  space, `rewrite (open_metric_at d U); exact _` proves
+  `IsHProp (is_open U)`, and then `unfold IsContinuous; exact _` works
+  (`DeepLearning/ExpSpan.exp_span_continuous`);
+  `ContinuousMap.ishprop_iscontinuous` needs `IsTopology` instances.
 - `Could not find an instance for "FiniteType.Finite (Fin n)"` at
   `open_metric sup_dist` means only that `Combinatorics/FiniteTypes` is
   not imported (2026-10-24, `Measure/VecGrid`).

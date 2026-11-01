@@ -273,6 +273,18 @@ density (steps 1–4), in `Topology/CompactSubspace` and
 `DeepLearning/ExpSpan`; (b) the theorem (step 5), in
 `DeepLearning/UniversalApproximation`.
 
+**Landed (b1)** 2026-11-01, as the map's row (b1): `Topology/CompactSubspace`
+states the subspace for any compact subset of any metric space
+(`sub_dist`, `ismetric_sub_dist`, `compact_subspace`), and
+`DeepLearning/ExpSpan` takes `box_space lo hi` and `box_dist` as that
+subspace of `vec_box lo hi` (steps 1-4 as proposed, with
+`exp_scale` in place of `list_map` inside `exp_pairs`, and separation
+by `e^{(x - y) · z}` through `EuclideanNorm.dot_self_zero` in place of a
+coordinate). `continuous_dot` there is step 5's continuity of `a · x`;
+`dot_box_bound`, `shallow_ridge` and the theorem are row (b2). Give
+`stone_weierstrass` the compactness term inline (see the universes
+pitfall of 2026-11-01).
+
 **Checked against.** Telgarsky's notes, Theorem 2.2 (p. 13, text),
 Lemma 2.3 and Theorem 2.3 (pp. 13–14, rendered p. 14); Bach, section
 9.3.1 (rendered p. 256), for the different route; TorchLean,
