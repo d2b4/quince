@@ -576,6 +576,21 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Instance search
 
+- 2026-11-02: `exact _` for `IsMeasurableMap` of a real expression
+  containing `/ e w` ran a file build out of memory: no instance covers
+  the reciprocal, and the search does not fail. Build the map step by
+  step with `measurable_real_plus`, `measurable_real_mult` and
+  `Measure/MeasurableInverse.measurable_real_inv`
+  (`Statistics/MLELocal.measurable_mle_factor`).
+- 2026-11-02: a lemma whose statement has a weak limit
+  `dprob (normal_density 0 1 Rlt_0_1)` and an instance argument
+  `IsProbabilityMeasure Q0` (`weak_conv_of_close`,
+  `weak_conv_mult_one`) runs past every timeout when
+  `IsMeasurableMap (dens (normal_density 0 1 Rlt_0_1))` is not in
+  scope: the search for it never fails. Add
+  `#[local] Existing Instance measurable_std_normal_density.`
+  (`Probability/CentralLimitWeak`) to the section, as
+  `Probability/LindebergLevy` and `Statistics/MLENormal` do.
 - 2026-11-01: `fold_range_add` over a product of reals
   (`prod_range` unfolded to `fold_range mult 1`) fails with "Could not
   find an instance for `Monoid.IsMonoid mult 1`"; pass it by name,
@@ -882,6 +897,11 @@ entry when the tool is fixed so that the trap is gone.
 
 ## rocq-mcp
 
+- 2026-11-02: `rocq_start` by theorem name fails with "The reference
+  th0 was not found" for a lemma in a `Section` whose statement uses
+  `Context` variables, and by position it returned no goals there;
+  develop such a proof from a preamble with the variables as explicit
+  arguments, or by capped compiles of a scratch copy.
 - 2026-11-01: a `Definition` placed in `rocq_start`'s preamble, after
   the imports and a `Section`/`Context`, was not in the returned state:
   the next `rocq_check` reported it unbound. Put only imports, scopes,

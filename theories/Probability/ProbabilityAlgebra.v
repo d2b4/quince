@@ -3,7 +3,8 @@
     [|f n - g n|] is at most [c |f' n - g' n|], then [f n] and [g n]
     are close in probability when [f' n] and [g' n] are, since
     [|f n - g n| > η] lies in [B n] or in [|f' n - g' n| > η / c]. From
-    it: sums of sequences tending to [0] in probability tend to [0]
+    it: sequences equal off such events are close ([close_off_eq]);
+    sums of sequences tending to [0] in probability tend to [0]
     ([converges_in_probability_plus_zero]); a sequence tending to [0]
     times one tending to a constant [b₀] tends to [0], off
     [|b n - b₀| > 1] ([converges_in_probability_mult_zero]); and, with
@@ -131,6 +132,23 @@ Section ProbabilityAlgebra.
           assert (e1 : c * (eta / c) = (c / c) * eta) by ring_paths.
           rewrite e1, (Rinv_l c cz). ring_paths. }
         rewrite e. exact (Rlt_le_trans _ _ _ hx k).
+  Qed.
+
+  (** Sequences equal off events of vanishing probability are close. *)
+  Corollary close_off_eq (f g : nat -> X -> R) `{forall n, IsMeasurableMap (f n)}
+    `{forall n, IsMeasurableMap (g n)}
+    (B : nat -> X -> HProp) (mB : forall n, is_measurable (B n)) (pB : Un_cv (fun n => P (B n)) 0)
+    (heq : forall n x, ~ B n x -> f n x = g n x)
+    : close_in_probability P f g.
+  Proof.
+    intros eta he.
+    refine (Un_cv_squeeze _ _ _ 0 (Un_cv_const 0) pB _ _).
+    - intro n. exact (measure_nonneg _ (measurable_far _ _ _ _ eta)).
+    - intro n. refine (measure_mono P _ _ (measurable_far _ _ _ _ eta) (mB n) _).
+      intros x hx. destruct (LEM (B n x) _) as [b | b]; [exact b |].
+      change (eta < Rdist (f n x) (g n x)) in hx. rewrite (heq n x b) in hx.
+      unfold Rdist in hx. assert (z : g n x - g n x = 0) by ring_paths.
+      rewrite z, Rabs_R0 in hx. exact (Empty_rec (Rlt_irrefl 0 (Rlt_trans _ _ _ he hx))).
   Qed.
 
   (** * 3. Sums, products and the clipped inverse *)

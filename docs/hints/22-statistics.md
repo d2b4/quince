@@ -1159,6 +1159,17 @@ not as a Lagrange point.
   `Independence.mutual_pairwise`; `E_θ₀ ℓ'' = - I` as a hypothesis
   (Quince has no second information identity).
 
+**Landed (b2b2)** 2026-11-02: `Statistics/MLELocal` (`mle_factor`,
+`mle_factor_mult`, `mle_factor_dist`, `measurable_mle_factor`,
+`pairwise_of_independent_seq`, `score_sum_taylor`) and
+`Statistics/MLENormal` (`mle_asymptotic_normal`), by the route above;
+`ProbabilityAlgebra` gained `close_off_eq`. The theorem assumes
+`E_θ₀ ℓ''(θ₀) = - I`, `0 < δ`, the all-subsets form of identical laws
+and the measurability of `θ̂ₙ`, `ℓ''(θ₀, ·)` and `M`. Still open: the
+second information identity `E ℓ'' = - I` from differentiation under
+the integral (`Measure/DerivableIntegral`), which would remove that
+hypothesis.
+
 ## The Neyman–Pearson lemma
 
 **Statements.** Gentle, Theorem 7.1 (p. 518; no proof in the draft):

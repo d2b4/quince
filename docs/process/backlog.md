@@ -305,3 +305,10 @@ maintain status columns. Pitfalls met while proving are in
   (1949), Lemma 7, through Cassese's quotation (arXiv 1401.7895v1,
   p. 1); the paper itself was not read (Project Euclid refused the
   download). Read it and cite it directly.
+- 2026-11-02: `Statistics/MLENormal.mle_asymptotic_normal` assumes the
+  second information identity `E_θ₀ ℓ''(θ₀) = - I(θ₀)`. Derive it from
+  differentiation under the integral twice
+  (`Measure/DerivableIntegral`), as `FisherInformation.score_mean`
+  does once, and drop the hypothesis. `MLENormal` and `ScoreNormal`
+  also cite Balakrishnan's 36-705 Lecture 19 through hint 22 without
+  re-reading it; read the notes and cite the page.
