@@ -1404,6 +1404,17 @@ integral), `Statistics/GammaLaw` (`gamma_dens`, `gamma_dens_formula`,
 `x · dens(a, b) = (a / b) · dens(a + 1, b)`, with no second integral.
 Gentle p. 841 re-read (rendered page).
 
+**Landed (a2)** 2026-11-02: `Probability/HalfLineCdf`
+(`lintegral_half_line_le`: a map continuous and non-negative on
+`]0, ∞[` with improper integral `l` on `]0, t]`, cut to `]0, t]`, has
+Lebesgue integral `l`) and `Statistics/ChiSquaredNormal` (`std_Phi`,
+`sq_cdf`, `sq_dens`, `improper_sq_dens`, `chi2_one_dens`,
+`normal_sq_le`, `chi2_one_law`). No substitution was needed: both
+distribution functions are `Φ(√t) - Φ(-√t)`, the χ² side by
+differentiating it. `chi2_one_law` compares distribution functions; the
+equality of the two laws on every Borel set would need a uniqueness
+theorem for measures with one distribution function.
+
 **Checked against.** Gentle pp. 57, 186, 430–432 and 841 (text; pp. 430
 and 841 rendered); step 4's route is this hint's; Casella and Berger
 not read; the statements typechecked at `05b6a89`.
