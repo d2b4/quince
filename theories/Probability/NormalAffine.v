@@ -59,7 +59,8 @@ Section Affine.
 
   Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
 
-  #[local] Instance measurable_normal_density (m s : R) (hs : 0 < s)
+  (** Every normal density is continuous, so Borel measurable. *)
+  #[export] Instance measurable_normal_density (m s : R) (hs : 0 < s)
     : IsMeasurableMap (dens (normal_density m s hs))
     := @borel_continuous_R _ _ (iscontinuous_of_pt _ (continuity_normal m s hs)).
 

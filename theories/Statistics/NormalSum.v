@@ -53,10 +53,6 @@ Section NormalSum.
 
   Context `{Univalence} `{ExcludedMiddle} `{HasTrChoice 0 nat}.
 
-  #[local] Instance measurable_normal (m s : R) (hs : 0 < s)
-    : IsMeasurableMap (dens (normal_density m s hs))
-    := @borel_continuous_R _ _ (iscontinuous_of_pt _ (continuity_normal m s hs)).
-
   Local Notation N := (dprob (normal_density 0 1 Rlt_0_1)).
 
   (** * 1. The characteristic function of [N(m, s²)] *)

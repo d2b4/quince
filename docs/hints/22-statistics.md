@@ -1436,7 +1436,22 @@ improper Riemann substitution) and `Statistics/NormalSum`
 `normal_add`), as step 3 and the proposed statement. Gentle's Table 1.1
 (p. 59, rendered) states the sum rule.
 
-**Checked against.** Gentle pp. 57, 59, 186, 430–432 and 841 (text; pp. 59, 430
+**Landed (d1)** 2026-11-02: the row (d) was split into (d1) linear
+forms, (d2) the law and density of `N_d(μ, Σ)`, (d3) Cochran's Theorem
+5.13 and (d4) the t and F densities. (d1) is `Statistics/CharFnAffine`
+(`char_fn_scale`, `phase`, `char_fn_shift`) and
+`Statistics/GaussianLinear` (`linear_form`, `linear_form_measurable`,
+`indep_next`, `char_fn_scaled_normal`, `char_fn_linear_form`,
+`linear_form_normal`), over an independent sequence `Z : nat -> X -> R`
+with `law P (Z k) = N(0, 1)`. For (d2), the coordinates of `μ + A Z` are
+such forms, so each is normal; the joint law on `Fin d -> R` and its
+density need section 13's `LinearIntegral` (`∫ f(A x) dx`) and the
+product of `d` standard normal densities. Gentle's (1.130)–(1.131), p. 60
+(rendered), derive the F density from two χ² laws, the route for (d4).
+`Probability/NormalAffine`'s `measurable_normal_density` is now an
+exported instance.
+
+**Checked against.** Gentle pp. 57, 59, 60, 186, 430–432 and 841 (text; pp. 59, 60, 430
 and 841 rendered); step 4's route is this hint's; Casella and Berger
 not read; the statements typechecked at `05b6a89`.
 
