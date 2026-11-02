@@ -815,6 +815,26 @@ sequence is a limit only by choosing a bad point for each `n`
 **Checked against.** Gentle pp. 43, 168 and 234 (text); Lehmann and
 Casella not read; the statements typechecked at `05b6a89`.
 
+**Landed (b)** 2026-11-02: `Statistics/FisherInformation`
+(`IsRegularModel`, `score`, `model_expect`, `fisher_info`,
+`quadratic_cauchy_schwarz`, `integrable_weighted_cross`,
+`weighted_cauchy_schwarz`, `score_times`, `integral_derivative_zero`,
+`score_mean`, `score_covariance`, `cramer_rao`). Steps 2–5 held, with
+three changes to the lemma list. `IsRegularModel` drops
+`regular_measurable`, which `regular_integrable` gives. The covariance
+identity cannot follow from a bare `he : derivable_pt_lim … e`: it needs
+local domination of `p'` (by `g`) and of `T p'` (by `g_T`) to
+differentiate under the integral, so `score_covariance` takes those and
+concludes the derivative, and `cramer_rao` takes them beside `he`,
+identified with it by `uniqueness_limite`. Cauchy–Schwarz is not
+Hölder: `0 ≤ ∫ (u - l v)² w` for all `l` and the discriminant
+(`quadratic_cauchy_schwarz`, cases `B = 0` and `B > 0`), with `|u v w|`
+dominated by `u² w + v² w`. Integrability of `(T - E T)² p` comes from
+`T² p` and `p` by domination with `2 T² p + 2 m² p`. Rewriting
+`integral_plus` and `integral_scal` without their function arguments
+leaves instance goals; name the functions. Gentle's Theorem 3.7 is on
+p. 234 of the ©2000–2025 PDF (rendered 2026-11-02).
+
 ## Maximum likelihood (a)
 
 **Statements.** Wellner, Statistics 581, "Revision of Section 4.4:
