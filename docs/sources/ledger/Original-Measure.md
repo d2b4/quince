@@ -52,6 +52,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Measure/LebesgueIntervals.v` | original over `Measure/LebesgueBorel` and `IndicatorReal` [42] |
 | `theories/Measure/LebesgueRiemann.v` | original over `Measure/LebesgueIntervals` and section 5's `DarbouxSums`, `Integral`, `ExtremeValue` [43] |
 | `theories/Measure/LebesgueContinuous.v` | original over `Measure/LebesgueRiemann` and section 5's `ExtremeValue`, `IntegralContinuous` [44] |
+| `theories/Measure/RiemannBoundedConvergence.v` | original over `Measure/LebesgueContinuous` and `DominatedConvergence`; bounded convergence for Riemann integrals of continuous functions on `R` (for `Statistics/CharFnTight`); Folland, *Real Analysis*, Theorems 2.24 and 2.28 a, for the statements |
 | `theories/Measure/ChangeOfVariables.v` | original over `Measure/IntegralAdditive`, `Integrable` and `Pushforward` [45] |
 | `theories/Measure/ExtendedToReal.v` | original over `Measure/ExtendedLimits`, `IndicatorReal` and `IntegralScaling` [46] |
 | `theories/Measure/WithDensity.v` | original over `Measure/ExtendedToReal`, `IntegralAdditive` and `IntegralScaling` [47] |

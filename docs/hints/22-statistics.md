@@ -318,6 +318,25 @@ which takes `HasTrChoice 0 nat`) and apply
 interval. Then `truncation_bound` gives `Qₖ (|x| > 2/u) < ε` for `k ≥ K`,
 and `tail_small` the finitely many `k < K`, taking the largest `M`.
 
+**Landed (c3b)** 2026-11-01: `Measure/RiemannBoundedConvergence`
+(`riemann_bounded_convergence`) and `Statistics/CharFnTight` (`tight`,
+`tail_mono`, `tail_small_finite`, `tight_of_char_fn`). The plan above
+held. `tight` is `forall ε > 0, merely {M & forall n, Q n (|x| > M) < ε}`
+with `level_gt`, as `Slutsky` and `tail_small` state tails, not the
+lemma list's `1 - ε < Q n (|x| ≤ M)`. `tight_of_char_fn` takes the limit
+as `Re (char_fn Q0 t)` for a probability measure `Q0`, so that the
+limit's integral exists by continuity; Mathlib's form, a limit only
+continuous at `0`, would need the Lebesgue integral of the limit. It
+needs `HasTrChoice 0 nat`, through `lebesgue_riemann_continuous`. For
+(c4): `WeakConverse.weak_conv_iff_distribution` reduces weak convergence
+to distribution functions at continuity points of `F₀`; `helly_selection`
+gives a subsequence and a limit `G`; tightness gives `G`'s limits `0` and
+`1` along `± INR n`, so `quantile_law_distribution` makes `G` a law `Q'`;
+`char_fn_weak` and `levy_uniqueness` make `Q'`'s distribution function
+`F₀`. The step from "every subsequence has a further subsequence
+converging to `F₀ t`" to convergence of `Fₙ t` is not in the library
+(`Sequences.Un_cv_subseq` is the converse); it needs `LEM`.
+
 **Checked against.** AHS arXiv 1405.7012v3, pp. 26–31 (LaTeX source
 and PDF text; p. 30 rendered); Gentle p. 88 (text);
 steps 3, 4 and 6 are this hint's routes; step 7's bound was checked
