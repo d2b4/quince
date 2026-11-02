@@ -941,6 +941,25 @@ Frobenius-bounded `W` to one row of norm `R`. For (b3): peel `D`
 layers with (b2), then Jensen (`exp (λ E sup) ≤ E sup exp`) puts the
 Rademacher complexity under eq. (9), and `grs_tail` ends it.
 
+**Landed (b2a)** 2026-11-01: `Learning/RademacherConvex` (`convex_chord_le`,
+`two_point_maj`, `two_point_maj_any`, `two_point_pairs`, `two_point_sign`,
+`gcorr_set`, `IsGRad`, `gurad_le_of`, `gurad_unique`, `gurad_exists`,
+`gurad_coord_step`, `gurad_compare`, `gurad_contract`). Row (b2) is split
+into (b2a) this and (b2b) Lemma 1 itself. `IsGRad idmap V r` is
+`IsURad V r` by `idpath`. The two-point inequality needs four pairs,
+not only the two cross pairs (a random search over convex
+nondecreasing `G` finds counterexamples with the cross pairs alone): for `|p| ≤ |x|`, `|q| ≤ |y|`, `|p - q| ≤ |x - y|`,
+`G (a + p) + G (b - q)` is at most one of `G (a + x) + G (b - y)`,
+`G (a - x) + G (b + y)`, `G (a + x) + G (a - x)`, `G (b + y) + G (b - y)`,
+by cases on the signs of `x`, `y`, `x - y` and two-point weak
+majorisation; all four pairs are bounded by the suprema of the paired
+sign vectors, so `φᵢ(0) = 0` is needed (it gives `|p| ≤ |x|`). The
+case proof takes about 15 seconds to check. For (b2b): with
+`G = exp (c ·)` (`Young.convex_exp` composed with scaling), the step
+`g(|z|) ≤ g(z) + g(-z)` and the sign flip (`RademacherSet.expect_sign_flip`)
+give the factor 2, and positive homogeneity reduces `‖W‖_F ≤ R` to one
+row; `gurad_contract` then removes `σ`.
+
 **Checked against.** Bartlett and Mendelson, Theorem 12, p. 469
 (rendered), and Theorem 18, p. 474 (text); Telgarsky's notes,
 Theorem 14.1 and Lemma 14.1, pp. 99–100 (rendered p. 100); Golowich,
