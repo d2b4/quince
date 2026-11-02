@@ -982,6 +982,20 @@ inhabiting it by `layer_set_zero`; `ffnet_eval` uses
 away, and its last layer is affine without `σ` (a 1 × h matrix, whose
 Frobenius norm is the row's norm, so Cauchy-Schwarz replaces the peel).
 
+**Landed (b3)** 2026-11-01: `DeepLearning/FrobeniusNetwork`
+(`hidden_class`, `frob_outputs`, `mprod`, `mprod_nonneg`,
+`hidden_bounded`, `hidden_inhabited`, `convex_exp_scale`,
+`sigma_hom_abs_le`, `hidden_peel`, `urad_frob_outputs`). The widths are a
+sequence `wd : nat -> nat`, so the class at layer `k` lives in
+`Fin n -> fvec (wd k)`; layer `0` is the sample and layer `k + 1` is
+`FrobeniusPeel.layer_set` of layer `k`. `frob_outputs k` adds a last
+row `w` with `‖w‖ ≤ M_k`; the bound is
+`URad ≤ mprod Mf (k + 1) (√(2 ln 2 (k + 1)) + 1) √(Σ ‖xᵢ‖²)`. The
+peel gives `2^k`, and `grs_tail` is called with `D = k + 1`, so the
+`ln 2` term is `k + 1` where `k` would do. Not done: the statement for
+`Feedforward.ffnet` (zero biases, `ffnet_eval` through `affine`), as for
+row (a3).
+
 **Checked against.** Bartlett and Mendelson, Theorem 12, p. 469
 (rendered), and Theorem 18, p. 474 (text); Telgarsky's notes,
 Theorem 14.1 and Lemma 14.1, pp. 99–100 (rendered p. 100); Golowich,
