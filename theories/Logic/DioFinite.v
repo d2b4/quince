@@ -23,27 +23,19 @@
     Layer: Logic.
     Dependencies: Logic DioSingle, DioFun, DioLogic, Diophantine;
     Combinatorics NatDivides; Hierarchy
-    Fin, FinBlocks; HoTT Basics, Types, Truncations.Core,
+    Fin, FinBlocks, FinNat; HoTT Basics, Types, Truncations.Core,
     Spaces.Nat.Core.
 
     License: MIT (this repository's LICENSE). Original. *)
 
 From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
-From Quince.Hierarchy Require Import Fin FinBlocks.
+From Quince.Hierarchy Require Import Fin FinBlocks FinNat.
 From Quince.Combinatorics Require Import NatDivides.
 From Quince.Logic Require Import DioLogic DioFun Diophantine DioSingle.
 
 Local Open Scope nat_scope.
 
 (** * 1. Extending a finite valuation *)
-
-Lemma fin_to_nat_lt {n : nat} (i : Fin n) : fin_to_nat i < n.
-Proof.
-  induction n as [|n IH]; [destruct i |].
-  destruct i as [i | []]; cbn.
-  - exact (leq_succ_r (IH i)).
-  - exact (leq_refl _).
-Qed.
 
 (** [j] as an element of [Fin n], when [j < n]. *)
 Fixpoint fin_of_nat_opt (n j : nat) : Fin n + Unit
@@ -63,7 +55,7 @@ Proof.
     else functor_sum inl idmap (fin_of_nat_opt n (fin_to_nat i)) : Fin n.+1 + Unit).
   destruct i as [i | []].
   - destruct (dec_paths (fin_to_nat (inl i : Fin n.+1)) n) as [e | _].
-    + exact (Empty_rec (lt_irrefl n (transport (fun k => k < n) e (fin_to_nat_lt i)))).
+    + exact (Empty_rec (lt_irrefl n (transport (fun k => k < n) e (is_bounded_fin_to_nat i)))).
     + change (functor_sum inl idmap (fin_of_nat_opt n (fin_to_nat i))
               = inl (inl i) :> (Fin n.+1 + Unit)).
       rewrite IH. reflexivity.

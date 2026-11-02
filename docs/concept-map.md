@@ -1108,11 +1108,5 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S32-2, found by the review of section 32 (2026-11-02): a fact about
-`Fin` that a later file restates under its own name.
-`Logic/DioFinite`'s `fin_to_nat_lt` (`fin_to_nat i < n` for
-`i : Fin n`) re-proves `Hierarchy/FinNat`'s `is_bounded_fin_to_nat`,
-the same statement, which 24 files already use. Its one user is
-`DioFinite` itself. Fixing it gives one name for the fact: delete
-`fin_to_nat_lt` and call `is_bounded_fin_to_nat`. One batch.
+None open.
 
