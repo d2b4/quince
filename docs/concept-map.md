@@ -1105,5 +1105,19 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-None open.
+S14-7, found by the review of section 14 (2026-11-01): two results
+that section 21's implicit-bias rows added to `Optimization/` are not
+indexed in section 14's rows. `Optimization/ConeFarkas`
+(`cone_alternative`, Farkas's lemma in conic form, over
+`Farkas.fm_alternative`) is named only in section 21's row (c3c3b1),
+and `GradientDescent.gd_grad_sum` (the telescoped decreases, so the
+gradients are square-summable for `f` bounded below, with
+`gd_iter_antitone`) only in row (a3). Section 14's rows
+Linear inequalities (a) and Gradient descent (a) do not name them, so a
+search of the section for a conic Farkas lemma or a gradient-sum bound
+finds nothing. Users: `DeepLearning/MaxMarginKKT`, `MaxMarginDual`,
+`LogisticDescent`, `LossDescent`, `ResidualBound`, `StageKappa0`. Fix,
+one batch, no `.v` file: add `ConeFarkas` (`cone_alternative`) to Linear
+inequalities (a) and `gd_grad_sum` to Gradient descent (a), each row
+kept under 500 characters.
 
