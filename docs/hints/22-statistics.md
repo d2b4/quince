@@ -257,6 +257,14 @@ for); the continuity of `max` and `min` at a point was not found in
 `Analysis/Continuity`, which has `continuity_pt_minus`, and `max a b =
 (a + b + |a - b|) / 2` may be the way.
 
+**Landed (b3)** 2026-11-01: `Statistics/LevyUniqueness`
+(`plateau`, `distribution_le_shift`, `levy_uniqueness`). The plan above
+held, with the plateau built from `Probability/Ramp`'s `ramp` (which has
+`continuity_pt_ramp`, `ramp_left`, `ramp_right`), so no continuity of
+`max` or `min` was needed; `expectation_mono` bounds `E r` by the
+indicators, and `LimitOrder.Un_cv_ge_const` passes to the limit along
+`distribution_right_continuous`.
+
 **Checked against.** AHS arXiv 1405.7012v3, pp. 26–31 (LaTeX source
 and PDF text; p. 30 rendered); Gentle p. 88 (text);
 steps 3, 4 and 6 are this hint's routes, and step 7's bound is from
