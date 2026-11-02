@@ -1114,6 +1114,23 @@ and `IdenticalLaws` (measurable sets only); assume both forms, or
 bridge them first (not checked whether Quince has the bridge). `Slutsky`
 has `slutsky_plus` and `slutsky_mult` for step 4.
 
+**Landed (b2a)** 2026-11-02: `Probability/SlutskyLaw`
+(`weak_conv_mult_one`, `converges_in_probability_of_as`). `slutsky_mult`
+and `slutsky_plus` take a limit `law P f0`, which `score_clt`'s `dprob`
+is not; `weak_conv_mult_one` takes any law `Q0` but only multipliers
+`g n → 1`, so (b2b) should normalise the denominator to tend to `1`
+(divide by `I`), and use `weak_conv_of_close` for additive terms that
+tend to `0` in probability, including the difference off the event
+`{score sum at θ̂ₙ = 0, |θ̂ₙ - θ₀| < δ}`.
+
+For (b2b), still needed: a second-order Taylor bound on an interval,
+`|S(θ) - S(θ₀) - (θ - θ₀) S'(θ₀)| ≤ (θ - θ₀)² Σ M / 2` for
+`|θ - θ₀| < δ`. `DerivativeBound.taylor1_bound` assumes the bound on
+all of `R`; `Taylor.taylor_lagrange` goes through `derivs_upto`. The
+measurability of the remainder at `θ̂ₙ` is another obstacle: keep it as
+`S(θ̂ₙ) - S(θ₀) - (θ̂ₙ - θ₀) S'(θ₀)`, a combination of measurable maps,
+not as a Lagrange point.
+
 ## The Neyman–Pearson lemma
 
 **Statements.** Gentle, Theorem 7.1 (p. 518; no proof in the draft):
