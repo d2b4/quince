@@ -866,6 +866,29 @@ Theorem urad_frobenius (sigma : R -> R) (hs0 : forall c y, 0 ≤ c -> sigma (c *
 Theorem 14.1, in `DeepLearning/NetworkRademacher`; (b) step 4, GRS
 Theorem 1.
 
+**Landed (a1)** 2026-11-01: `Learning/RademacherSet` (`sign_flip`,
+`expect_sign_flip`, `expect_signed_sum`, `corr_set`, `IsURad`,
+`urad_le_of`, `urad_ge_of`, `urad_exists`, `urad_mono`, `urad_unique`,
+`urad_nonneg`) and `Learning/RademacherSetOps` (`image_set`,
+`urad_neg`, `urad_shift`, `urad_scale`, `l1_hull`, `urad_l1_hull`). The
+row is split into (a1) these, (a2) the contraction lemma, (a3)
+Theorem 14.1 and (b) GRS Theorem 1. `IsURad` is the stand-in of step 1
+with the signs of `Learning/SignAverage` (`Fin n -> Bool`, `rsign`,
+`signed_sum`, `sign_space`) in place of `Fin 2` and `sign_val`, so it
+agrees with `RademacherMassart.rad_fin` on finite sets up to the
+factor `n` and the `0` that `fmax` adds; the files sit in `Learning/`
+because section 20's row (a) will need the same definition. The hull
+bound is proved directly, not through Lemma 14.1 (3) and (4): a
+combination's correlation is at most `B (S(σ) + S(-σ))`, and
+`expect_sign_flip` averages `S(-σ)` to `URad(V)`. For (a2): peel one
+coordinate at a time, pairing each sign vector with the one that
+differs at that coordinate (an equivalence of `Fin n -> Bool`, so
+`FiniteSumTypes.fsum_equiv` applies as in `expect_sign_flip`); for a
+fixed pairing, `sup (A + φ(u_k)) + sup (A - φ(u'_k))` is at most
+`sup (A + ρ u_k) + sup (A - ρ u'_k)` by `|φ y - φ z| ≤ ρ |y - z|` and
+the symmetry of the pair. Telgarsky's notes were read at version
+2021-10-27 v0.0-e7150f2d, Lemma 14.1 on p. 100 (rendered).
+
 **Checked against.** Bartlett and Mendelson, Theorem 12, p. 469
 (rendered), and Theorem 18, p. 474 (text); Telgarsky's notes,
 Theorem 14.1 and Lemma 14.1, pp. 99–100 (rendered p. 100); Golowich,

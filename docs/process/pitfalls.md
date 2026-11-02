@@ -7,6 +7,11 @@ entry when the tool is fixed so that the trap is gone.
 
 ## linarith
 
+- 2026-11-01: `linarith` took `expect (sign_space n) (fun s :
+  fp_outcome (sign_space n) => g s)` and the same term with binder type
+  `Fin n -> Bool` for two atoms, though they are convertible, and found
+  no certificate. `set (x := ...) in *` on one spelling, then `change`
+  on the hypothesis written with the other, made them one atom.
 - `linarith` reads every hypothesis in the context, and a proof that has
   gathered fifty or so order facts and products can make one call run
   out of memory: `dune build` was killed and coq-lsp passed its 4 GB cap
@@ -851,6 +856,11 @@ entry when the tool is fixed so that the trap is gone.
 
 ## rocq-mcp
 
+- 2026-11-01: a `Definition` placed in `rocq_start`'s preamble, after
+  the imports and a `Section`/`Context`, was not in the returned state:
+  the next `rocq_check` reported it unbound. Put only imports, scopes,
+  `Section` and `Context` in the preamble and run definitions with
+  `rocq_check`.
 - 2026-11-01: after editing `DeepLearning/Triangle` and building only
   `Triangle.vo`, a preamble `rocq_start` importing
   `DeepLearning/DepthSeparation`, which depends on it, reported

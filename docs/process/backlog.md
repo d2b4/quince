@@ -301,3 +301,8 @@ maintain status columns. Pitfalls met while proving are in
   (`x * exp (- x) ≤ 1`) and `TailResidual.exp_mul_le_1`
   (`exp (- z) * z ≤ 1`). Move one to `Analysis/Exp` and have both files
   use it.
+- 2026-11-01: section 21's row (a2) cites Shalev-Shwartz and Ben-David,
+  Lemma 26.9, for the contraction lemma from memory: the authors' host
+  refused the download of the online copy (an error page in place of
+  the PDF). Check the lemma number and its statement on the rendered
+  page before (a2) is built.
