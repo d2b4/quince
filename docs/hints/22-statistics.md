@@ -280,6 +280,20 @@ as for `Urysohn.dyadic_inf`. The theorem also gives `|G| ≤ M` and
 right-continuity of `G` (ε–δ, under `merely`), which (c2) and (c4)
 need; the `F n` need not be right-continuous.
 
+**Landed (c2)** 2026-11-01: `Probability/UnitUniform` (`unit_uniform`,
+`unit_uniform_squeeze`) and `Statistics/QuantileLaw` (`quantile`,
+`quantile_le`, `le_of_quantile_le`, `measurable_quantile`,
+`quantile_law_distribution`). The uniform law is `SigmaFinite.restrict
+lebesgue (open_interval 0 1)` read as reals, not `dprob (uniform 0 1 _)`:
+nothing links `dprob` to interval probabilities, while Lebesgue measure
+is monotone on every set (`lebesgue_outer_mono`), so a set between
+`(0, c)` and `[0, c]` has measure `c` with no measurability argument.
+The quantile is `0` off `(0, 1)`, by `LEM` as in `rind`. `G`'s
+hypotheses are those of `DistributionFunction` (right-continuity along
+`t + 1/(n+1)`, limits along `± INR n`), so (c4) can pass a Helly limit
+once its tails are shown. The law needs `HasTrChoice 0 nat`, through
+`ismeasure_lebesgue`.
+
 **Checked against.** AHS arXiv 1405.7012v3, pp. 26–31 (LaTeX source
 and PDF text; p. 30 rendered); Gentle p. 88 (text);
 steps 3, 4 and 6 are this hint's routes, and step 7's bound is from

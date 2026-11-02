@@ -14,6 +14,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Probability/WeakLaw.v` | original (the weak law of large numbers for Bernoulli trials) |
 | `theories/Probability/Density.v` | original (densities, distribution functions, expectation and variance as relations with uniqueness) |
 | `theories/Probability/UniformDensity.v` | original (the uniform density, its distribution function, mean and variance) |
+| `theories/Probability/UnitUniform.v` | original over `Measure/SigmaFinite`'s restriction and `Measure/LebesgueBorel`; the uniform law on `(0, 1)` as Lebesgue measure restricted, a probability measure, and the measure `c` of any set between `(0, c)` and `(0, c]` inside `(0, 1)` |
 | `theories/Probability/ExponentialDensity.v` | original (the exponential density, its distribution function, mean and variance) |
 | `theories/Probability/DiffEntropy.v` | original; Cover and Thomas, *Elements of Information Theory*, chapter 8, statements only |
 | `theories/Probability/NormalDensity.v` | original (the normal density, total mass from `gaussian_integral`, mean and variance) |
@@ -186,6 +187,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Statistics/CharFnCompact.v` | original over `Statistics/CharFnInterval`, `CharFnPolynomial` and `CharFnContinuity`; equal characteristic functions give equal expectations of continuous `g` vanishing outside an interval, the second step of Lévy's uniqueness theorem after Avigad, Hölzl and Serafin, arXiv 1405.7012v3 [144] |
 | `theories/Statistics/LevyUniqueness.v` | original over `Statistics/CharFnCompact`, `Probability/Ramp` and `DistributionFunction`; Lévy's uniqueness theorem after Avigad, Hölzl and Serafin, arXiv 1405.7012v3 [145] |
 | `theories/Statistics/HellySelection.v` | original over `Analysis/DiagonalSubsequence` and `Measure/RealDense`; Helly's selection theorem after Avigad, Hölzl and Serafin, arXiv 1405.7012v3 [146] |
+| `theories/Statistics/QuantileLaw.v` | original over `Probability/UnitUniform` and `DistributionFunction`; for `G` nondecreasing and right-continuous with limits `0` and `1`, the quantile `inf {t : u ≤ G t}` is measurable and its law under the uniform law has distribution function `G` (hint step 6 for Lévy's continuity theorem) |
 
 Notes:
 
