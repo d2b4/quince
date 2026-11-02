@@ -1415,6 +1415,18 @@ differentiating it. `chi2_one_law` compares distribution functions; the
 equality of the two laws on every Borel set would need a uniqueness
 theorem for measures with one distribution function.
 
+**Landed (b)** 2026-11-02: `LinearAlgebra/SymmetricIdempotent`
+(`idempotent`, `dot_apply_symmetric`, `matrix_ext_apply`,
+`quad_form_idempotent`, `idempotent_contract`, `idempotent_of_cube`)
+and `Statistics/Cochran` (`cochran_orthogonal`,
+`cochran_idempotent_sum`, `cochran_idempotent_terms`, `cochran_one`),
+over the reals, with the sum `A = A₁ + ⋯ + A_k` stated entrywise. Step
+4's route needed one change: for idempotent `A ≠ I`, `|Aᵢ z|²` sums to
+`zᵀAz = |Az|²`, which is at most `|z|²` by `idempotent_contract`.
+Gentle's (a), (c) ⇒ (b) uses `A^{p+1} = A^p ⇒ A² = A`, which needs
+diagonalisation in general; for symmetric `A` with `A³ = A²`,
+`|A²x - Ax|² = 0` (`idempotent_of_cube`).
+
 **Checked against.** Gentle pp. 57, 186, 430–432 and 841 (text; pp. 430
 and 841 rendered); step 4's route is this hint's; Casella and Berger
 not read; the statements typechecked at `05b6a89`.
