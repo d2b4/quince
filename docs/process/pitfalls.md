@@ -214,6 +214,31 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Universes
 
+- 2026-11-02: an induction on `n` whose hypothesis mentions
+  `lebesgue_vec n` (`Statistics/ProductDensity.with_density_vec_box`)
+  cannot step through `IteratedVec.lintegral_lebesgue_vec_S`, nor
+  through a separately stated lemma relating `lebesgue_vec n.+1` and
+  `lebesgue_vec n`: the `lebesgue_vec n` they produce sits at universe
+  instances that neither the hypothesis nor a measurability proof built
+  with `measurable_real_mult` on `Fin n -> R` can meet ("The term X has
+  type T while it is expected to have type T", or "Could not find an
+  instance" with the instance in context). Unfold `λⁿ⁺¹` instead:
+  `lintegral_pushforward (H1 := measurable_prod) vec_snoc
+  (prod_measure (lebesgue_vec n) lebesgue)`, rewrite the integrand as a
+  function of `fst p` and `snd p`, and apply `tonelli_l`, whose
+  `lebesgue_vec n` is then the hypothesis's own; build the product-space
+  measurability from `measurable_fst`, `measurable_snd`,
+  `measurable_compose` and `measurable_real_mult`, not through
+  `vec_snoc`. Prove the successor case before the base case (`2:{ … }`
+  first): the base case's lemmas fixed the statement's universes so
+  that the successor case then failed.
+- 2026-11-02: a map `y ↦ Π_{i<n} fᵢ(yᵢ)` on `Fin n -> R` proved
+  measurable by induction through `vec_init` fixes the vector
+  σ-algebra's universes apart from `lebesgue_vec`'s. Prove it as a
+  product over `Fin n` of maps on the one space `Fin n -> R`, each a map
+  on `R` composed with `measurable_vec_coord`
+  (`Statistics/ProductDensity.measurable_prod_fin_real`, as
+  `Measure/LinearChange.measurable_linear_form` does for sums).
 - 2026-11-02: `Probability/Lindeberg.lindeberg_clt`, and so
   `LindebergLevy.lindeberg_clt_weak`, refuses a proof of
   `forall m k, IsMeasurableMap (F m k)` built by `measurable_real_mult`
@@ -576,6 +601,11 @@ entry when the tool is fixed so that the trap is gone.
 
 ## Instance search
 
+- 2026-11-02: `IsMeasurableMap (fun x => of_real (g x))` on
+  `Fin n -> R` fails with "Could not find an instance", even given
+  `IsMeasurableMap g`, when `Measure/MeasurableExtended` (the σ-algebra
+  of `ennreal` and `measurable_of_real`) is not imported; the message
+  does not name the missing module (`Statistics/ProductDensity`).
 - 2026-11-02: `exact _` for `IsMeasurableMap` of a real expression
   containing `/ e w` ran a file build out of memory: no instance covers
   the reciprocal, and the search does not fail. Build the map step by

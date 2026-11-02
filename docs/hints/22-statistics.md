@@ -1451,7 +1451,24 @@ product of `d` standard normal densities. Gentle's (1.130)–(1.131), p. 60
 `Probability/NormalAffine`'s `measurable_normal_density` is now an
 exported instance.
 
-**Checked against.** Gentle pp. 57, 59, 60, 186, 430–432 and 841 (text; pp. 59, 60, 430
+**Landed (d2a)** 2026-11-02: the row (d2) was split into (d2a), the
+joint density of independent variables, and (d2b), the law of `μ + A Z`.
+(d2a) is `Statistics/ProductDensity` (`vec_density f n y = Π fᵢ(yᵢ)`,
+`measurable_vec_density`, `with_density_vec_box`) and
+`Statistics/JointDensity` (`rv_vec Z n x i = Z (fin_to_nat i) x`,
+`prob_rv_vec_box`, `joint_density`): for measurable `E ⊆ Fin n -> R`,
+`pmeasure P (preimage (rv_vec Z n) E) = with_density (lebesgue_vec n)
+(vec_density (fun k => dens (dd k)) n) E`, from `IndependentRVSeq P Z`
+and `law P (Z k) = dprob (dd k)`. For (d2b): `P(μ + A Z ∈ E)` is that
+integral over the preimage `{x : μ + A x ∈ E}`; `LinearIntegral`'s
+`lintegral_linear` and the translation invariance in
+`LebesgueVecInvariant` move it to `E`, giving the density
+`|det A|⁻¹ φ_d(A⁻¹(x - μ))`; then `Σ = A Aᵀ` gives `|A⁻¹ v|² = vᵀΣ⁻¹v`
+and `|det A| = |det Σ|^{1/2}`, and `Π φ(yᵢ) = (2π)^{-d/2} e^{-|y|²/2}`.
+The universe pitfalls of 2026-11-02 under "Universes" in
+docs/process/pitfalls.md apply to every integral over `lebesgue_vec`.
+
+**Checked against.** Gentle pp. 24, 57, 59, 60, 186, 430–432 and 841 (text; pp. 24, 59, 60, 430
 and 841 rendered); step 4's route is this hint's; Casella and Berger
 not read; the statements typechecked at `05b6a89`.
 
