@@ -222,8 +222,9 @@ integral step. With `Analysis/Complex` imported, a bare `2 * 1 = 2`
 elaborates in `C`; write `(2 : R)`.
 
 **Landed (b1)** 2026-11-01: `Statistics/CharFnPolynomial`
-(`cosine_sum`, `cosine_sum_mult`, `polyfun_cosine_sum`, `expectation_cosine_sum`,
-`char_fn_eq_polyfun_cos`). Row (b) is split: (b1) this, (b2) compactly
+(`expectation_cosine_sum`, `char_fn_eq_polyfun_cos`) over
+`Analysis/CosineSum` (`cosine_sum`, `cosine_sum_mult`,
+`polyfun_cosine_sum`, moved there 2026-11-01, S22-3). Row (b) is split: (b1) this, (b2) compactly
 supported `g`, (b3) distribution functions. Real frequencies in the
 `(a, k)` lists make products closed without `|k - j|`. Plan for (b2),
 replacing step 4's circle: for `g` continuous, `|g| ≤ B`, `g = 0`

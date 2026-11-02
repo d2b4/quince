@@ -2,11 +2,8 @@
     polynomial in [cos (ω x + β)] ([char_fn_eq_polyfun_cos]), the first
     step of Lévy's uniqueness theorem by trigonometric approximation.
 
-    A list of pairs [(a, k)] stands for the cosine sum
-    [Σ a cos (k y)] ([cosine_sum]). Cosine sums are closed under products
-    ([cosine_sum_mult]), by [cos u cos v = (cos (u + v) + cos (u - v)) / 2]
-    ([cos_mult_cos]), so a polynomial in [cos y] is a cosine sum
-    ([polyfun_cosine_sum]), by induction on [IsPolyFun]. The expectation of
+    A polynomial in [cos y] is a cosine sum [Σ a cos (k y)]
+    ([polyfun_cosine_sum], in Analysis/CosineSum). The expectation of
     [cos (k (ω x + β))] is [cos (k β) Re φ(k ω) - sin (k β) Im φ(k ω)]
     by the addition formula ([expectation_cos_affine]), so the
     expectation of a cosine sum in [ω x + β] is a sum of values of [φ]
@@ -20,16 +17,14 @@
     route through trigonometric approximation is this library's.
 
     Contents:
-    1. Cosine sums
-    2. Products of cosine sums
-    3. Expectations of cosine sums
-    4. Equal characteristic functions
-    5. Examples
+    1. Expectations of cosine sums
+    2. Equal characteristic functions
+    3. Examples
 
     Layer: Statistics.
     Dependencies: Statistics CharacteristicFunction; Probability
     LebesgueExpectation, ProbabilityMeasure; Measure Integrable,
-    MeasurableReal, Borel, MeasurableMap, SigmaAlgebra; Analysis PolyFun,
+    MeasurableReal, Borel, MeasurableMap, SigmaAlgebra; Analysis CosineSum, PolyFun,
     TrigBounds, TrigDerivative, TrigIdentities, TrigSeries, Complex, Continuity; Numbers Linarith;
     Reals Axioms, Derived, Ring, Order, Inequalities; Hierarchy List,
     Operations, Notations; HoTT Basics, Types, Truncations.Core, ExcludedMiddle.
@@ -41,7 +36,7 @@ From Quince.Hierarchy Require Import List Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities.
 From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Continuity Complex TrigSeries TrigIdentities TrigDerivative
-  TrigBounds PolyFun.
+  TrigBounds PolyFun CosineSum.
 From Quince.Measure Require Import SigmaAlgebra MeasurableMap Borel MeasurableReal Integrable.
 From Quince.Probability Require Import ProbabilityMeasure LebesgueExpectation.
 From Quince.Statistics Require Import CharacteristicFunction.
@@ -52,88 +47,7 @@ Local Open Scope list_scope.
 #[local] Existing Instance measurable_R.
 #[local] Existing Instance issigmaalgebra_R.
 
-(** * 1. Cosine sums *)
-
-(** [(a, k) :: l] stands for [a cos (k y) + Σ l]. *)
-Fixpoint cosine_sum (l : list (R * R)) (y : R) : R
-  := match l with
-     | nil => 0
-     | (a, k) :: l' => a * cos (k * y) + cosine_sum l' y
-     end.
-
-Lemma cosine_sum_app (l1 l2 : list (R * R)) (y : R)
-  : cosine_sum (l1 ++ l2) y = cosine_sum l1 y + cosine_sum l2 y.
-Proof.
-  induction l1 as [|[a k] l1 IH]; cbn.
-  - ring_paths.
-  - rewrite IH. ring_paths.
-Qed.
-
-(** Each term of [l] multiplied by [a cos (k y)], as two terms. *)
-Fixpoint cos_scale (a k : R) (l : list (R * R)) : list (R * R)
-  := match l with
-     | nil => nil
-     | (a', k') :: l' => (/ 2 * (a * a'), k + k') :: (/ 2 * (a * a'), k - k') :: cos_scale a k l'
-     end.
-
-Fixpoint cos_pairs (l1 l2 : list (R * R)) : list (R * R)
-  := match l1 with
-     | nil => nil
-     | (a, k) :: l1' => cos_scale a k l2 ++ cos_pairs l1' l2
-     end.
-
-(** * 2. Products of cosine sums *)
-
-Section Products.
-
-  Context `{ExcludedMiddle}.
-
-  Lemma cos_mult_cos (u v : R) : cos u * cos v = / 2 * cos (u + v) + / 2 * cos (u - v).
-  Proof.
-    pose proof (snd (sin_cos_plus u v)) as p. pose proof (snd (sin_cos_plus u (- v))) as m.
-    rewrite (fst (sin_cos_neg v)), (snd (sin_cos_neg v)) in m.
-    change (u - v) with (u + - v). rewrite p, m.
-    field_paths. exact (Rlt_Req_neq' _ Rlt_0_2).
-  Qed.
-
-  Lemma cosine_sum_scale (a k : R) (l : list (R * R)) (y : R)
-    : cosine_sum (cos_scale a k l) y = a * cos (k * y) * cosine_sum l y.
-  Proof.
-    induction l as [|[a' k'] l IH]; cbn.
-    - ring_paths.
-    - rewrite IH.
-      assert (e1 : (k + k') * y = k * y + k' * y) by ring_paths.
-      assert (e2 : (k - k') * y = k * y - k' * y) by ring_paths.
-      rewrite e1, e2.
-      transitivity (a * a' * (cos (k * y) * cos (k' * y)) + a * cos (k * y) * cosine_sum l y).
-      + rewrite cos_mult_cos. ring_paths.
-      + ring_paths.
-  Qed.
-
-  Lemma cosine_sum_mult (l1 l2 : list (R * R)) (y : R)
-    : cosine_sum l1 y * cosine_sum l2 y = cosine_sum (cos_pairs l1 l2) y.
-  Proof.
-    induction l1 as [|[a k] l1 IH]; cbn.
-    - ring_paths.
-    - rewrite cosine_sum_app, cosine_sum_scale, <- IH. ring_paths.
-  Qed.
-
-  (** A polynomial in [cos y] is a cosine sum. *)
-  Lemma polyfun_cosine_sum (q : R -> R) (hq : IsPolyFun q)
-    : {l : list (R * R) & forall y, q (cos y) = cosine_sum l y}.
-  Proof.
-    induction hq as [c | | f g _ [l1 e1] _ [l2 e2] | f g _ [l1 e1] _ [l2 e2]].
-    - exists ((c, 0) :: nil). intro y. cbn. assert (z : 0 * y = 0) by ring_paths.
-      rewrite z, cos_0. ring_paths.
-    - exists ((1, 1) :: nil). intro y. cbn. assert (z : 1 * y = y) by ring_paths.
-      rewrite z. ring_paths.
-    - exists (l1 ++ l2). intro y. rewrite cosine_sum_app, e1, e2. reflexivity.
-    - exists (cos_pairs l1 l2). intro y. rewrite <- cosine_sum_mult, e1, e2. reflexivity.
-  Qed.
-
-End Products.
-
-(** * 3. Expectations of cosine sums *)
+(** * 1. Expectations of cosine sums *)
 
 Section Expectations.
 
@@ -211,7 +125,7 @@ Section Expectations.
 
 End Expectations.
 
-(** * 4. Equal characteristic functions *)
+(** * 2. Equal characteristic functions *)
 
 Section Equal.
 
@@ -241,20 +155,7 @@ Section Equal.
 
 End Equal.
 
-(** * 5. Examples *)
-
-(** A one-term cosine sum is its term. *)
-Example cosine_sum_one (a k y : R) : cosine_sum ((a, k) :: nil) y = a * cos (k * y) + 0
-  := idpath.
-
-(** [cos_scale] makes two terms of each, with the sum and difference
-    of the frequencies. *)
-Example cos_scale_one (a k a' k' : R)
-  : cos_scale a k ((a', k') :: nil)
-    = (/ 2 * (a * a'), k + k') :: (/ 2 * (a * a'), k - k') :: nil
-  := idpath.
-
-Example cos_pairs_nil (l : list (R * R)) : cos_pairs nil l = nil := idpath.
+(** * 3. Examples *)
 
 Section ExamplesE.
 

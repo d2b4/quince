@@ -168,7 +168,7 @@ Coq-HoTT `Basics`, `Types`, `Truncations`, `HIT`, `Colimits`,
 | Calculus on `R`ⁿ (c): the Hessian, symmetric for continuous second partials; second-order Taylor; at a stationary point a positive definite Hessian gives a local minimum, a minimum a positive semidefinite one | present | Quince `Analysis/SecondDifference`, `SecondPartials`, `LineDerivative`, `Taylor2`, `SecondOrder`, all but `LineDerivative` under `ExcludedMiddle`; original, Spivak, *Calculus on Manifolds*, chapter 2, and Apostol, *Mathematical Analysis*, chapters 12 and 13 |
 | Bolzano–Weierstrass: a bounded real sequence has a convergent subsequence; in `R`ⁿ, coordinatewise | present | Quince `Analysis/MonotoneSubsequence`, `BolzanoWeierstrass`; through monotone subsequences; under `ExcludedMiddle` (docs/literature/choice-principles.md); original, following Lebl, *Basic Analysis I*, version 6.3, Theorem 2.3.8 and Exercise 2.3.10 |
 | Heine–Borel in `R`ⁿ: closed bounded boxes, and so closed bounded subsets, compact | present | Quince `Topology/CompactProduct` (the tube lemma, no `ExcludedMiddle`), `CompactBox` (`heine_borel`, sup metric), `EuclideanCompact` (`heine_borel_euclid`, the same open sets), under `ExcludedMiddle`; landed in section 12's directory; original, following Lebl, *Basic Analysis I*, version 6.3, Theorem 7.4.14 |
-| Trigonometric functions (a): `sin` and `cos` as power series; their derivatives; `sin² + cos² = 1`, parity and the addition formulas; bounded by `1` and 1-Lipschitz | present | Quince `Analysis/TrigSeries`, `TrigDerivative`, `TrigIdentities` (derivatives and identities under `ExcludedMiddle`), `TrigBounds` (2026-11-01, S22-2); original, textbook statements; split 2026-10-21 |
+| Trigonometric functions (a): `sin` and `cos` as power series; their derivatives; `sin² + cos² = 1`, parity and the addition formulas; bounded by `1` and 1-Lipschitz; cosine sums closed under products | present | Quince `Analysis/TrigSeries`, `TrigDerivative`, `TrigIdentities` (derivatives and identities under `ExcludedMiddle`), `TrigBounds` (2026-11-01, S22-2), `CosineSum` (2026-11-01, S22-3); original, textbook statements; split 2026-10-21 |
 | Trigonometric functions (b): the least positive zero of `cos` is the map's `π / 2`; `tan` and `arctan`, and `arctan` as the integral of `1 / (1 + x²)` | present | Quince `Analysis/Reciprocal` (quotient rule, no `ExcludedMiddle`), `CosZero`, `Tan`, `Arctan` (under `ExcludedMiddle`); original, textbook statements; split 2026-10-21 |
 | The Gamma function (a): at the integers, `∫₀^∞ tⁿ e⁻ᵗ dt = n!`, by parts | present | Quince `Analysis/GammaNat`, under `ExcludedMiddle`; original, Flajolet and Sedgewick, appendix B.3, p. 744; split 2026-10-21 |
 | The Gamma function (b1): `Γ s` for real `s > 0`, improper at both ends; agreeing with (a) at `s = n + 1` | present | Quince `Analysis/ImproperShift`, `GammaReal`, under `ExcludedMiddle`; original, Flajolet and Sedgewick, appendix B.3, p. 744; split 2026-10-21 |
@@ -1102,18 +1102,5 @@ None open.
 
 IDs are stable ([reviewing.md](process/reviewing.md)).
 
-S22-3, found by the review of section 22 (2026-11-01):
-`Statistics/CharFnPolynomial` has 273 lines, over the 250-line
-guideline, and holds two subjects: cosine sums as lists of
-`(coefficient, frequency)` pairs closed under products (sections 1–2:
-`cosine_sum`, `cosine_sum_app`, `cos_scale`, `cos_pairs`,
-`cos_mult_cos`, `cosine_sum_scale`, `cosine_sum_mult`,
-`polyfun_cosine_sum`, with the examples `cosine_sum_one`,
-`cos_scale_one`, `cos_pairs_nil`), which is trigonometry with no
-measure in it, and their expectations under a law (sections 3–4).
-Users: the file's own sections 3–4; `CharFnInterval` and `CharFnCompact`
-use only `char_fn_eq_polyfun_cos`. Fix, one batch: move sections 1–2
-and their examples to a new `Analysis/CosineSum` (importing `List`,
-`TrigSeries`, `TrigIdentities`, `PolyFun`), which `CharFnPolynomial`
-imports; statements unchanged.
+None open.
 
