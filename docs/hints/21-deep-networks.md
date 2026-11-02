@@ -301,6 +301,25 @@ t0)`, `s` from `InverseSquares.inverse_squares_summable`. For
 t`; `kappa1_nonneg` takes unused `mup mum` (pass `1 1 Rlt_0_1
 Rlt_0_1`).
 
+**Landed (c3d4b)** 2026-11-01: `DeepLearning/StageDecomposition`,
+Theorem 13. No truncation: `t_thr := NatRound.ceil_nat` of the tower
+replaces `archimedes`. `res_bounded_from` feeds
+`residual_bounded_kappa` with `r' t := r (t_thr + S t)`; `hinc` and
+`hin` rewrite `t_thr + S (S t)` by `nat_add_succ_r`. Instantiating
+`res_inner_le` takes about 13 s, so pass `t` and `ht` explicitly (an
+`exact` with `_` for them timed out at 30 s). `rho_eq` is
+`ρ = r + Σ_m h_m`, `h_sum_le` sums eq. 84, and `bounded_of_from` covers
+`t ≤ t₀` by a finite sum (`leq_dichotomy`, `nat_add_sub_r_cancel`).
+`theorem13_stop` drops `hM` with `MaxMarginStages.stop_stage`. For
+(c3d4c), Theorem 3 (eq. 3, p. 4, rendered): `w(t) - ŵ₀ ln t` is
+`Σ_{1≤m<M} ŵ_m ln∘ᵐ⁺¹ t + ρ(t)`, and `ln∘ᵐ⁺¹ t ≤ ln ln t` where the
+levels are at least 1 (`ln x ≤ x` iterated), so the norm is at most
+`Σ_m ‖ŵ_m‖ ln ln t + C`; `ŵ₀ = st_wh (mm_stage 0)` is the max-margin
+vector of `X` (`st_wh_max_margin`, stage 0 has every point).
+`ImplicitBias.direction_of_bounded_residual` wants a constant bound,
+so the direction needs a variant for `C₁ ln ln t + C` (the ratio
+`ln ln t / ln t → 0`).
+
 **Checked against.** The AFP entry *Sigmoid_Universal_Approximation*,
 p. 25 (rendered); arXiv 2512.03635v1, Lemma 6.1 and Theorem 6.2, p. 7
 (rendered); Costarelli and Spigler not read (closed); the statements
