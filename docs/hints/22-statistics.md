@@ -337,6 +337,21 @@ gives a subsequence and a limit `G`; tightness gives `G`'s limits `0` and
 converging to `F₀ t`" to convergence of `Fₙ t` is not in the library
 (`Sequences.Un_cv_subseq` is the converse); it needs `LEM`.
 
+**Landed (c4)** 2026-11-01: `Analysis/SubsequenceLimit`
+(`iterate_index`, `Un_cv_of_subseq`) and `Statistics/LevyContinuity`
+(`left_tail_le`, `right_tail_le`, `cdf_limit_tail_neg`,
+`cdf_limit_tail_pos`, `right_continuous_seq`, `tight_subseq`,
+`levy_continuity`, `levy_continuity_iff`). The route above held. The
+subsequence principle picks, past each `N`, a term `ε` from the limit
+with `BoundedSearch.minimal_n`, decided by `LEM`, so it needs no choice.
+`tight_subseq` returns its subsequence and law as data, not under
+`merely`: Helly's subsequence is data and the law is
+`law unit_uniform (quantile G …)`. The tails of the Helly limit `G` come
+from continuity points of `G` (`monotone_continuity_point`) beyond `±M`,
+and its right-continuity along `t + 1/(n+1)` from Helly's ε–δ form.
+`levy_continuity` needs `HasTrChoice 0 nat`, through `tight_of_char_fn`
+and the quantile law.
+
 **Checked against.** AHS arXiv 1405.7012v3, pp. 26–31 (LaTeX source
 and PDF text; p. 30 rendered); Gentle p. 88 (text);
 steps 3, 4 and 6 are this hint's routes; step 7's bound was checked
