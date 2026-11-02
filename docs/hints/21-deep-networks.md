@@ -889,6 +889,21 @@ fixed pairing, `sup (A + φ(u_k)) + sup (A - φ(u'_k))` is at most
 the symmetry of the pair. Telgarsky's notes were read at version
 2021-10-27 v0.0-e7150f2d, Lemma 14.1 on p. 100 (rendered).
 
+**Landed (a2)** 2026-11-01: `Combinatorics/FinMember` (`fin_memb`,
+`fin_all`, `fin_memb_all`) and `Learning/RademacherContract`
+(`equiv_flip_at`, `signed_rest`, `urad_coord_step`, `coord_hybrid`,
+`urad_compare`, `urad_contract`). The source is Telgarsky's Lemma 13.3
+(p. 95, rendered), which states the lemma without absolute values and
+without `φ(0) = 0`; Shalev-Shwartz and Ben-David's Lemma 26.9 was not
+read (the host still returned an error page) and is no longer cited.
+`urad_compare` is the general form: if `|F u i - F w i| ≤ |F' u i - F'
+w i|` on `V` for every coordinate, then `URad(F V) ≤ URad(F' V)`; it
+replaces one coordinate at a time along `fin_all n`, and every
+intermediate complexity exists because both maps are bounded by one
+`M`, so `urad_contract` asks for a bounded inhabited `V`. For (a3):
+Theorem 14.1 peels a layer with `urad_contract` (activations with
+`σ(0) = 0`, so `0 ∈` the next class) and then `urad_l1_hull`.
+
 **Checked against.** Bartlett and Mendelson, Theorem 12, p. 469
 (rendered), and Theorem 18, p. 474 (text); Telgarsky's notes,
 Theorem 14.1 and Lemma 14.1, pp. 99–100 (rendered p. 100); Golowich,
