@@ -191,6 +191,21 @@ batch once `derivable_integral` exists. (b) step 4, uniqueness; one
 batch. (c) steps 5–8: Helly, the quantile measure, the truncation
 bound, the continuity theorem; two batches (5–6, then 7–8).
 
+**Landed (a1)** 2026-11-01: `Statistics/CharacteristicFunction`
+(`char_fn`, `char_fn_0`, `char_fn_bound`, `char_fn_add`,
+`char_fn_weak`). The map row is split into (a1), (a2) continuity, (a3)
+the normal, (b) uniqueness and (c) the continuity theorem. `|φ| ≤ 1`
+needs no Jensen: `a² + b² = E (a cos + b sin) ≤ √(a² + b²)`. In
+`char_fn_add` a measurability proof of `cos (t ·)` shared, through
+`pose proof`, between `independent_compose` and `integrable_bounded`
+is a universe inconsistency; pass `measurable_cos_scale t` afresh at
+each use. For (a2): `continuity_pt` is ε-δ and the library has no
+sequential-to-ε-δ converse, so the plan is the tail route: choose `M`
+with `Q (|x| > M)` small by `left_tail` and `right_tail`, then
+`|cos (s x) - cos (t x)| ≤ min (2, |s - t| M)` on `|x| ≤ M`, with the
+Lipschitz bound from the mean value theorem and `|sin| ≤ 1`
+(`sin_abs_le`).
+
 **Checked against.** AHS arXiv 1405.7012v3, pp. 26–31 (LaTeX source
 and PDF text; p. 30 rendered); Gentle p. 88 (text);
 steps 3, 4 and 6 are this hint's routes, and step 7's bound is from
