@@ -674,6 +674,19 @@ and inhabited). (b3b) remains: a countable sum of measures
 member, `IntegralAE.integral_ae_eq` keeps the set integrals), so that
 they are versions under `λ`; then `density_of_sufficient`'s proof with
 `λ` for `mu θ₀`.
+(b3b) landed 2026-11-02: `Measure/MeasureSum` (`measure_sum`, a measure
+by `sup_seq_esum`; `lintegral_measure_sum`; `integral_measure_sum_eq`,
+equal integrals against every term giving equal integrals against the
+sum, through positive and negative parts) and `Statistics/DominatedFactor`.
+Each term of `λ` is `with_density (P_θᵢ) cᵢ`, not `cᵢ · P_θᵢ`, so that
+`λ U` is finite for every `U`, measurable or not, as the `hfin`
+hypotheses of `RaoBlackwell` and `DominatedSufficiency` ask; a common
+version is clamped (`cond_exp_clamp`), is a version under each term by
+`cond_exp_of_density` at a constant density, and under `λ`
+(`cond_exp_hs`). Rather than rerun `density_of_sufficient`'s proof, the
+family with `λ` adjoined (`hs_family`, over `Th + Unit`) is sufficient
+and dominated by `λ`, so `density_of_sufficient` applies to it as is.
+`factor_of_sufficient` is Gentle's form `dP_θ = f_θ · h dν`, `h = dλ/dν`.
 
 **Checked against.** Gentle pp. 222 and 264 (text); Lehmann and Casella
 not read; Halmos–Savage from memory; the statements typechecked at

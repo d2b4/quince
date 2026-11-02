@@ -121,6 +121,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Measure/RadonNikodym.v` | original over `Measure/LebesgueDecompositionFinite` and `SigmaFiniteWeight` [110] |
 | `theories/Measure/RadonNikodymUnique.v` | original over `Measure/WithDensity` and `IntegrableSets` [111] |
 | `theories/Measure/ExtendedArith.v` | original over `Measure/ExtendedReal` and `ExtendedSeries` [112] |
+| `theories/Measure/MeasureSum.v` | original over `Measure/Measure`, `MeasurePlus`'s pattern, `IntegralAdditive`, `Integrable` and `SemiringSubadditive` [116] |
 
 Notes:
 
@@ -239,3 +240,4 @@ Notes:
 113. (`ν(W) = ∫_W g / (1 - g) dμ` on a measurable `W` where `0 ≤ g < 1`: the test functions `(1 + ⋯ + gⁿ) χ_W` and monotone convergence on both sides; Axler (2020), proof of 9.36, pp. 272–273; moved from `LebesgueDecompositionFinite` on 2026-10-29 by the fix of S13-9, statements unchanged)
 114. (a constant map measurable for any σ-algebra on its source, and a finite sum over `Fin n` of measurable real maps measurable, outside a section so that each has its own universes; moved from `MeasurableReal` on 2026-10-29 by the fix of S13-9, statements unchanged)
 115. (`(B χ_D)ᵖ = Bᵖ χ_D`; a measurable function bounded by a multiple of the indicator of a set of finite Lebesgue measure in `Lᵖ`; `(a + b)ᵖ ≤ 2ᵖ (aᵖ + bᵖ)`; moved from `StepFunction` on 2026-10-29 by the fix of S13-9, statements unchanged)
+116. (the sum `Σᵢ mᵢ` of a sequence of measures a measure; the supremum of series whose terms increase is the series of the suprema; `∫ f d(Σ m) = Σᵢ ∫ f dmᵢ` for measurable `f ≥ 0` by the simple approximants; integrable against the sum gives integrable against each term, and equal integrals against every term give equal integrals against the sum; a set null for the sum null for each term; original, extending `MeasurePlus` from two terms to a sequence; 2026-11-02)
