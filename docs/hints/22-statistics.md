@@ -1131,6 +1131,34 @@ measurability of the remainder at `θ̂ₙ` is another obstacle: keep it as
 `S(θ̂ₙ) - S(θ₀) - (θ̂ₙ - θ₀) S'(θ₀)`, a combination of measurable maps,
 not as a Lagrange point.
 
+**Landed (b2b1)** 2026-11-02: `Analysis/TaylorLocal` (`derivative_local`,
+`taylor_local`: `|l t - l a - (t - a) l' a| ≤ M (t - a)²` within `δ`, no
+`½`), `Measure/MeasurableInverse` (`measurable_real_inv`, through
+`/ 0 = 0` and the limit of `y / (y² + 1/(k+1))`) and
+`Probability/ProbabilityAlgebra` (`prob_compl_cv`, `prob_join_cv`,
+`close_off`, `converges_in_probability_plus_zero`,
+`converges_in_probability_mult_zero`, `inv_clip`,
+`converges_in_probability_inv_clip`). Route for (b2b2), with
+`Δ = θ̂ₙ - θ₀`, `S₀ = Σ_{k≤n} ℓ'(θ₀, Y k)`, `D = Σ ℓ''(θ₀, Y k)`,
+`R = Σ M(Y k)`, `c = √I √(n+1)`, `Tₙ = c Δ`, `Zₙ = S₀ / c`:
+
+- `hₙ = (- D + (S₀ + Δ D) · / Δ) / ((n+1) I)`, measurable by
+  `measurable_real_inv`. On `Eₙ` (where `S(θ̂ₙ) = 0`), `Tₙ hₙ = Zₙ`, also
+  when `Δ = 0` (then `S₀ = 0`).
+- On `Eₙ ∩ {|Δ| < δ}`, `S₀ + Δ D = -r` with `|r| ≤ Δ² R` (`taylor_local`
+  summed), so `|hₙ - 1| ≤ |-D/((n+1)I) - 1| + |Δ| R/((n+1)I)`; the right
+  side tends to `0` in probability (`converges_in_probability_of_as` on
+  `sample_average_cv`, `mult_zero`, `plus_zero`), so `hₙ → 1` by
+  `close_off` off `Eₙᶜ ∪ {|Δ| > δ/2}`.
+- `Tₙ hₙ → N(0,1)`: close to `Zₙ` off `Eₙᶜ` (`close_off`,
+  `weak_conv_of_close`, `score_clt`). Then `weak_conv_mult_one` with
+  `inv_clip hₙ → 1`, and `Tₙ hₙ inv_clip hₙ = Tₙ` off `|hₙ - 1| > ½`.
+- Hypotheses: assume `pushforward (Y k) P = pushforward (Y O) P` (all
+  subsets, for `sample_average_cv`), which gives `IdenticalLaws`;
+  `PairwiseIndependentObs` from `IndependentSeq` by
+  `Independence.mutual_pairwise`; `E_θ₀ ℓ'' = - I` as a hypothesis
+  (Quince has no second information identity).
+
 ## The Neyman–Pearson lemma
 
 **Statements.** Gentle, Theorem 7.1 (p. 518; no proof in the draft):
