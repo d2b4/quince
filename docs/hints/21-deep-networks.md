@@ -904,6 +904,23 @@ intermediate complexity exists because both maps are bounded by one
 Theorem 14.1 peels a layer with `urad_contract` (activations with
 `σ(0) = 0`, so `0 ∈` the next class) and then `urad_l1_hull`.
 
+**Landed (a3)** 2026-11-01: `DeepLearning/NetworkRademacher`
+(`layer_class`, `restrict_sample`, `add_zero`, `urad_layer_zero`,
+`restrict_succ_sub`, `layer_bounded`, `urad_layer_class_zero`,
+`urad_layer_class`). The induction runs on each class with `0` added
+(`add_zero`): layer `0` has no `0` of its own, and `urad_l1_hull` needs
+one. Layer `k + 1` with `0` lies in `σ` of the `ℓ¹` hull of layer `k`
+with `0` (the empty combination gives `σ 0 = 0`); for `k ≥ 1` adding
+`0` changes nothing. The base case is `RademacherMassart.massart_lam`
+with `bound_of_lam`, before the division by `n`, so the bound has
+`ln (d + 1)` and needs `0 < d`. The scratch statement's `ln (2d)` is
+not used: the class of layer `0` is the `d` coordinates, without
+signs, as in the notes' proof. Not done: a corollary for
+`Feedforward.ffnet`, whose last map is affine without an activation, so
+its outputs lie in the `ℓ¹` hull of radius `B` of the last hidden layer
+(bound `2B` times `urad_layer_class`), given zero biases and the
+row-wise `ℓ¹` bound.
+
 **Checked against.** Bartlett and Mendelson, Theorem 12, p. 469
 (rendered), and Theorem 18, p. 474 (text); Telgarsky's notes,
 Theorem 14.1 and Lemma 14.1, pp. 99–100 (rendered p. 100); Golowich,
