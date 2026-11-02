@@ -565,9 +565,16 @@ import `StatsBook/`.
   `X = Fin n -> Bool`, the number of successes sufficient.
 
 **Split.** One batch.
+Landed 2026-11-01: `Statistics/Sufficiency`. The masses' laws are
+`FiniteSpace.IsFinProbMass` at each member, not a new class; the
+conditional-law form is `IsCondFree`, equivalent to `IsSufficient`
+(`sufficient_iff_cond_free`); the factorisation's `h` is `q` cut at
+`0` (`Rmax 0 q`), and its backward half, `sufficient_of_factor`, needs
+no law of the masses. The example is two trials, not `n`.
 
-**Checked against.** Gentle pp. 169, 222 and 337 (text; p. 222 rendered);
-Casella and Berger not read; the statements typechecked at `05b6a89`.
+**Checked against.** Gentle pp. 169, 222 and 337 (text; p. 222 rendered,
+again 2026-11-01 with p. 170); Casella and Berger not read; the
+statements typechecked at `05b6a89`.
 
 ## Sufficiency (b)
 
