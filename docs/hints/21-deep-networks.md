@@ -334,6 +334,16 @@ with `D` constant. It needs `D(t)/ln t → 0`; `ln y ≤ 2√y` (from
 `ln √y ≤ √y`) or `exp z ≥ z²/2` gives `ln ln t / ln t → 0`.
 `ŵ ≠ 0` for a nonempty dataset, from its margin constraint.
 
+**Landed (c3d4c2)** 2026-11-01: `DeepLearning/StageDirection`.
+`ln_le_lin` gives `A ln L + C ≤ c L` for `L ≥ L₀ ≥ 1` and any sign
+of `A`, from `ln_le_sub1` at `L/k` with `k = 2|A|/c + 1`, so no
+square root is needed. `direction_of_loglog_residual` runs the proof of
+`direction_of_bounded_residual` with `c = ε‖ŵ‖/(2(2+ε))` and threshold
+`m + S T` (`leq_add_r`, `leq_add_l`). `wh0_pos` is `max_margin_pos`
+at stage 0, whose points are `stage_pts X idmap _` by definition
+(`N := S N` must be given). Theorem 3 is now proved whole for every
+nonempty separable dataset.
+
 **Checked against.** The AFP entry *Sigmoid_Universal_Approximation*,
 p. 25 (rendered); arXiv 2512.03635v1, Lemma 6.1 and Theorem 6.2, p. 7
 (rendered); Costarelli and Spigler not read (closed); the statements
