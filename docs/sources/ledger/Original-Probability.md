@@ -188,6 +188,8 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Statistics/LevyUniqueness.v` | original over `Statistics/CharFnCompact`, `Probability/Ramp` and `DistributionFunction`; Lévy's uniqueness theorem after Avigad, Hölzl and Serafin, arXiv 1405.7012v3 [145] |
 | `theories/Statistics/HellySelection.v` | original over `Analysis/DiagonalSubsequence` and `Measure/RealDense`; Helly's selection theorem after Avigad, Hölzl and Serafin, arXiv 1405.7012v3 [146] |
 | `theories/Statistics/QuantileLaw.v` | original over `Probability/UnitUniform` and `DistributionFunction`; for `G` nondecreasing and right-continuous with limits `0` and `1`, the quantile `inf {t : u ≤ G t}` is measurable and its law under the uniform law has distribution function `G` (hint step 6 for Lévy's continuity theorem) |
+| `theories/Statistics/CharFnRiemann.v` | original over `Statistics/CharacteristicFunction`, `Analysis/RiemannSum` and `Analysis/FTC`; the expectation of a Riemann sum of `cos (· x)` is the Riemann sum of `Re φ`, `\|Re φ(s) - Re φ(t)\| ≤ h M + 2 Q (\|x\| > M)` for `\|s - t\| ≤ h`, and every upper sum of `1 - cos (· x)` on `[-u, u]` is at least `u` when `\|x\| > 2/u` (for `TruncationBound`) |
+| `theories/Statistics/TruncationBound.v` | original over `CharFnRiemann`, `CharFnContinuity` (`tail_small`) and `Analysis/RiemannSum`; the truncation bound `Q {\|x\| > 2/u} ≤ (1/u) ∫_{-u}^{u} (1 - Re φ)` with the integral exchanged by Riemann sums; Mathlib's `measureReal_abs_gt_le_integral_charFun` (commit 56a00585, `MeasureTheory/Measure/IntegralCharFun.lean`) for the statement only (hint step 7 for Lévy's continuity theorem) |
 
 Notes:
 

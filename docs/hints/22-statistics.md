@@ -81,8 +81,8 @@ was not read.
    `dprob (uniform 0 1 _)`, so no Carathéodory extension is needed. Its
    measurability is new: a monotone map has rays as preimages of rays.
 7. Tightness from `φₙ → φ`: the truncation bound
-   `Q {|x| > 2/u} ≤ (1/u) ∫_{-u}^{u} (1 - Re φ)` (the bound is from
-   memory), by `∫_{-u}^{u} cos (t x) dt = 2 sin (u x) / x` and an
+   `Q {|x| > 2/u} ≤ (1/u) ∫_{-u}^{u} (1 - Re φ)` (Mathlib's
+   `measureReal_abs_gt_le_integral_charFun` at `r = 2/u`), by `∫_{-u}^{u} cos (t x) dt = 2 sin (u x) / x` and an
    exchange of the `t`-integral with the expectation; continuity of `φ`
    at `0` makes the right side small.
 8. The continuity theorem, AHS's six steps (p. 30): every subsequence
@@ -294,10 +294,35 @@ hypotheses are those of `DistributionFunction` (right-continuity along
 once its tails are shown. The law needs `HasTrChoice 0 nat`, through
 `ismeasure_lebesgue`.
 
+**Landed (c3a)** 2026-11-01: `Analysis/RiemannSum` (`riemann_sum`,
+`riemann_upper`, `riemann_lower`), `Statistics/CharFnRiemann`
+(`expectation_riemann_cos`, `re_char_fn_dist`, `one_minus_cos_upper`)
+and `Statistics/TruncationBound` (`truncation_approx`,
+`truncation_bound`). Row (c3) is split into (c3a)
+the bound and (c3b) tightness. The bound held as stated (Mathlib's
+`measureReal_abs_gt_le_integral_charFun` at `r = 2/u`, commit
+`56a00585`), with `level_gt (fun x => Rabs x) (2 / u)` for the set. No
+Fubini: for `n + 1` equal pieces and `M` from `tail_small`, the Riemann
+sum of `1 - cos (· x)` plus `2u (h M + 2 [|x| > M])` is an upper sum,
+which `FTC.upper_ge_increment` with `t - sin (t x) / x` puts above `u`
+when `|x| > 2/u`; `E` of that Riemann sum is the Riemann sum of
+`1 - Re φ`, which less `2u (h M + 2 Q (|x| > M))` is a lower sum, so
+below `I`. Plan for (c3b), `tight` as in the lemma list: given `ε`,
+choose `u` with `1 - Re φ₀ < ε/4` on `[-u, u]` (`char_fn_re_continuous`
+at `0`, `char_fn_0`), so `I₀ ≤ u ε / 2`. The integrals `Iₖ` of
+`1 - Re φₖ` exist by continuity (`IntegralContinuous`,
+`RiemannInt_is_integral`) and tend to `I₀` by bounded convergence: write
+each as a Lebesgue integral (`LebesgueContinuous.lebesgue_riemann_continuous`,
+which takes `HasTrChoice 0 nat`) and apply
+`DominatedConvergence.dominated_convergence` with bound `2` on the
+interval. Then `truncation_bound` gives `Qₖ (|x| > 2/u) < ε` for `k ≥ K`,
+and `tail_small` the finitely many `k < K`, taking the largest `M`.
+
 **Checked against.** AHS arXiv 1405.7012v3, pp. 26–31 (LaTeX source
 and PDF text; p. 30 rendered); Gentle p. 88 (text);
-steps 3, 4 and 6 are this hint's routes, and step 7's bound is from
-memory; the statements typechecked at `05b6a89`.
+steps 3, 4 and 6 are this hint's routes; step 7's bound was checked
+against Mathlib's `measureReal_abs_gt_le_integral_charFun` (commit
+`56a00585`); the statements typechecked at `05b6a89`.
 
 ## The delta method
 
