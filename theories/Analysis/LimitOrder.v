@@ -1,8 +1,9 @@
 (** Limits and the order: a limit respects a pointwise inequality
     between two sequences, hence against a constant; the squeeze
     theorem, and a sequence whose squares are bounded by one tending to
-    zero tends to zero; and the Archimedean limit [/ INR (S n)] tends to
-    zero.
+    zero tends to zero; the Archimedean limit [/ INR (S n)] tends to
+    zero; and an eventually constant sequence converges to its value,
+    while a sequence with a positive limit is eventually positive.
 
     Original. The statements follow Rocq Stdlib's SeqProp.v and
     Rlimit.v in shape; nothing is copied, the proofs are written
@@ -12,11 +13,12 @@
     1. Limits respect the order
     2. The squeeze theorem
     3. The Archimedean limit
+    4. Eventually constant and eventually positive sequences
 
     Layer: Analysis.
-    Dependencies: Sequences, Reals Axioms, Derived, Ring, Order, Inequalities,
-    Abs, AbsTriangle, Dist, Archimedean, Hierarchy Operations and Notations, HoTT
-    Basics, Types, Truncations, Spaces.Nat.
+    Dependencies: Sequences, Numbers Linarith, Reals Axioms, Derived, Ring,
+    Order, Inequalities, Abs, AbsTriangle, Dist, Archimedean, Hierarchy
+    Operations and Notations, HoTT Basics, Types, Truncations, Spaces.Nat.
 
     License: MIT (this repository's LICENSE). *)
 
@@ -24,6 +26,7 @@ From HoTT Require Import Basics Types Truncations.Core Spaces.Nat.Core.
 From Quince.Hierarchy Require Import Operations Notations.
 From Quince.Reals Require Import Axioms Derived Ring Order Inequalities Abs AbsTriangle Dist
   Archimedean.
+From Quince.Numbers Require Import Linarith.
 From Quince.Analysis Require Import Sequences.
 From Stdlib Require Import Setoid Morphisms Ring Field.
 Local Open Scope hierarchy_scope.
@@ -92,4 +95,23 @@ Proof.
   apply tr. exists N. intros n Hn.
   refine (Rlt_rewrite_l _ (HN n Hn)).
   exact ((Rdist_0_r _ @ Rabs_pos_eq _ (Rlt_le_incl _ _ (Rinv_pos _ (INR_S_pos n))))^).
+Qed.
+
+(** * 4. Eventually constant and eventually positive sequences *)
+
+Lemma cv_eventually (u : nat -> R) (l : R)
+  (h : merely {N : nat & forall n, (N <= n)%nat -> u n = l})
+  : Un_cv u l.
+Proof.
+  intros eps he. strip_truncations. destruct h as [N h]. apply tr. exists N. intros n hn.
+  rewrite (h n hn). exact (Rlt_rewrite_l (Rdist_eq l)^ he).
+Qed.
+
+(** A sequence with a positive limit is eventually positive. *)
+Lemma cv_eventually_pos (u : nat -> R) (l : R) (c : Un_cv u l) (hl : 0 < l)
+  : merely {N : nat & forall n, (N <= n)%nat -> 0 < u n}.
+Proof.
+  pose proof (c l hl) as h. strip_truncations. destruct h as [N h]. apply tr. exists N.
+  intros n hn. pose proof (h n hn) as k. unfold Rdist in k.
+  pose proof (Rabs_opp_le (u n - l)). linarith.
 Qed.

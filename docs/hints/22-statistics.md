@@ -1241,6 +1241,23 @@ and monotonicity of `integral`, `Measure/WithDensity` (`with_density`,
 **Checked against.** Gentle p. 518 (text and rendered page); Lehmann
 and Romano not read; the statements typechecked at `05b6a89`.
 
+**Landed (a)** 2026-11-02: `Statistics/NeymanPearson` (`IsTest`,
+`np_gap`, `np_reject`, `np_tie`, `np_test`, `np_pointwise`,
+`neyman_pearson`), `Statistics/NeymanPearsonSize` (`np_size`,
+`np_tie_mass`, `np_test_level`, `np_size_anti`, `np_size_small`,
+`np_size_right`, `np_size_left`) and `Statistics/NeymanPearsonLevel`
+(`np_size_zero`, `np_level_exists`), steps 1–3 of the route, with
+`cv_eventually` and `cv_eventually_pos` added to `Analysis/LimitOrder`.
+Departures: the test reads the sign of `p₁ - c p₀` (`level_gt` and
+`measurable_real_eq` give measurability at once); step 3's limit at
+infinity is replaced by Markov's bound `G(c) ≤ ∫ p₁ / c`, so no
+dominated convergence is needed there; the infimum is `- sup` of the
+negated set; and (i) returns a Σ, not `merely`, since `completeness`
+returns one. Gentle p. 518 re-read (rendered page) on 2026-11-02.
+Still open, as row (b): step 4, part (iii); note that it holds only
+off `{p₁ = c p₀}` (on the tie set a most powerful test may randomise
+differently), which Gentle's printed (iii) omits.
+
 ## The normal family
 
 **Statements.** Gentle, section 2.9.1 (p. 186): the `d`-variate normal

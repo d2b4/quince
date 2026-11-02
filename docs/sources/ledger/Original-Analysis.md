@@ -13,7 +13,7 @@ Their history is in `Original.md`; the conventions are in
 | `theories/Analysis/Sqrt.v` | original (defined by cases on trichotomy; `sqrt_exp_ln`, `ln_sqrt`, `sqrt_mult` added 2026-10-18; `sqrt_unique`, `sqrt_square`, `sqrt_mult_nonneg` added and `sqrt_le_mono`, `abs_le_sqrt` moved in from `SeriesThresholds` and `MDP/SoftmaxStep` 2026-10-21) |
 | `theories/Analysis/Sequences.v` | original (`Un_cv` with the truncated existential, a proposition under Funext; Stdlib `Rseries`, `SeqProp` names) |
 | `theories/Analysis/LimitAlgebra.v` | original (the algebra of limits; Stdlib `SeqProp` names) |
-| `theories/Analysis/LimitOrder.v` | original (limits and order, the squeeze, squares bounded by a null sequence (2026-10-20); Stdlib `SeqProp`, `Rlimit` shapes) |
+| `theories/Analysis/LimitOrder.v` | original (limits and order, the squeeze, squares bounded by a null sequence (2026-10-20); eventually constant sequences converge and a positive limit makes a sequence eventually positive (2026-11-02); Stdlib `SeqProp`, `Rlimit` shapes) |
 | `theories/Analysis/Series.v` | original (`infinite_sum` as `Un_cv` of `sum_f_R0`; Stdlib `Rfunctions`, `PartSum` names) |
 | `theories/Analysis/PowLimit.v` | original (`pow_lt_1_zero` through Bernoulli's inequality and a squeeze; Stdlib `Rfunctions` name) |
 | `theories/Analysis/GeometricSeries.v` | original (the finite and infinite geometric series; Stdlib `Rfunctions`, `PartSum` (`tech3`), `Rseries` names) |

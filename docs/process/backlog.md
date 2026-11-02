@@ -95,7 +95,8 @@ maintain status columns. Pitfalls met while proving are in
   and again that day after `Hierarchy/Group` gained the trivial group,
   and after `Algebra/AbHom` gained two homomorphism lemmas, and after
   `Numbers/Int`'s group instance gained a universe, with the same
-  remedy.
+  remedy; again on 2026-11-02 after `Analysis/LimitOrder` gained two
+  lemmas (a `-j3` build, then `make verify`, passed).
 - 2026-10-23: `make verify`'s `dune build -j8` was killed (signal KILL)
   under a session memory cap when an import change to
   `Combinatorics/FiniteSum` rebuilt most of the library; `dune build -j3`
