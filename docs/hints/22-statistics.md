@@ -469,6 +469,11 @@ Theorem central_limit_weak
 **Split.** (a) steps 6 (the bridge and `central_limit_weak`), one
 batch, in `Probability/` beside `CentralLimit`; (b) steps 1–5, one
 batch.
+(a) landed 2026-11-01: `Probability/SmoothRamp` (`smooth_ramp`, the
+cubic `r² (3 - 2r)` of Ramp's ramp `r`, so no glue in `x` is needed;
+at `a` and `b` `derivable_pt_lim_quadratic` gives the derivative) and
+`Probability/CentralLimitWeak` (`smooth_weak`, `weak_conv_of_smooth`,
+`central_limit_weak`, with the statement above). (b) starts at step 1.
 
 **Checked against.** Gentle pp. 94–95 (text; p. 94 rendered); van der
 Vaart not read; the statements typechecked at `05b6a89`.
