@@ -933,6 +933,39 @@ expectations), `Reals/Completeness.is_lub`, `Analysis/Ln.ln`.
 
 **Split.** (a1) steps 1–2, one batch; (a2) steps 3–4, one batch.
 
+**Landed (a1)** 2026-11-02: `Statistics/Affinity` (`hellinger_affinity`,
+`affinity_le_one`, `affinity_one_ae`, `truncated_gibbs`,
+`truncated_gibbs_gap`) and `Statistics/WaldLocal` (`llr`,
+`IsLocalSup`, `local_sup_cv`, `local_sup_negative`). Departures from
+the plan above:
+
+- The model is FisherInformation's: positive `p θ` over a measure `μ`
+  on any `X`, `integral mu (p θ) = 1`, not `Density` over `R`; so
+  neither `DensityKL` nor `expectation_density` is used.
+- Strict Gibbs is not `kl_pos`. Wellner's `g(θ)` may be `-∞`, so the
+  log-likelihood ratio is truncated below at `ln c`, and the bound is
+  `∫ max(ln c, llr θ) p θ₀ ≤ 2 (A - 1 + √c)` with the affinity
+  `A = ∫ √(p θ · p θ₀) < 1`; `√c = (1 - A)/2` makes it negative.
+  Identifiability is Wellner's (e): `ae mu (p θ = p θ₀) -> θ = θ₀`.
+- Wellner's (d) is a hypothesis: measurable `ψ n` with
+  `IsLocalSup dTh p θ₀ θ (/ INR (S n)) (ψ n)`, a least upper bound
+  of `llr θ'` over `dTh θ θ' < 1/(n+1)`. (b) is
+  `p θ' x < p θ x + ε` for `dTh θ θ' < δ`; (c) is `llr θ' ≤ F` with
+  `F · p θ₀` integrable. `dTh θ θ = 0` is assumed, no metric class.
+- Dominated convergence (`|max(ln c, ψ n) p θ₀| ≤ |F p θ₀| + |ln c|
+  p θ₀`) replaces monotone convergence.
+
+`local_sup_negative` returns, merely, `n` and `c > 0` with
+`∫ max(ln c, ψ n) p θ₀ dμ < 0`. For (a2): the observations are
+`Y k : Ω → X` with law `with_density mu (p θ₀)`, and the strong law
+(`Etemadi.etemadi`) runs on the real variables `max(ln c, ψ n) ∘ Y k`,
+so (a2) needs independence of composites (`independent_compose`, per
+(a1) above, for real variables; check it for `X`-valued ones) and
+`E [g ∘ Y] = ∫ g p θ₀ dμ` (`WithDensity.integral_with_density` after
+the law's change of variables). The cover is of
+`{θ | ρ ≤ dTh θ₀ θ}`, which needs a closed subset of a compact space
+to be compact.
+
 **Checked against.** Wellner's handout pp. 2, 4–5 (text; p. 2
 rendered); van der Vaart not read; the statements typechecked at
 `05b6a89`.
