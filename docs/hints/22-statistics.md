@@ -1427,7 +1427,16 @@ Gentle's (a), (c) ⇒ (b) uses `A^{p+1} = A^p ⇒ A² = A`, which needs
 diagonalisation in general; for symmetric `A` with `A³ = A²`,
 `|A²x - Ax|² = 0` (`idempotent_of_cube`).
 
-**Checked against.** Gentle pp. 57, 186, 430–432 and 841 (text; pp. 430
+**Landed (c)** 2026-11-02: `Probability/NormalAffine`
+(`normal_affine_at`, `expectation_normal_affine`:
+`E_{N(m, s²)} g = E_{N(0, 1)} g(m + s ·)` for measurable `g`, by
+`integral_translate` and `integral_dilate` on Lebesgue integrals, so no
+improper Riemann substitution) and `Statistics/NormalSum`
+(`normal_damp`, `char_fn_normal_affine`, `normal_damp_mult`,
+`normal_add`), as step 3 and the proposed statement. Gentle's Table 1.1
+(p. 59, rendered) states the sum rule.
+
+**Checked against.** Gentle pp. 57, 59, 186, 430–432 and 841 (text; pp. 59, 430
 and 841 rendered); step 4's route is this hint's; Casella and Berger
 not read; the statements typechecked at `05b6a89`.
 
